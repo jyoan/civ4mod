@@ -61,10 +61,10 @@ BtS の効果はそのままにして足す。
 | `FreePromotionSets` + `bNoDamagePenalty` の昇進 | 日本の武士道志向 |
 | `bInlandCanals`（2026-11-28 から中立地帯・他国の領土の要塞も） | メフメド２世 |
 | `Water/LakeYieldChanges`、`Water/LakeYieldChangesPerEra` | アステカ |
-| `iEnslavementChance` の昇進 | モンテスマ |
+| `Enslavement/iChance` の昇進 | モンテスマ |
 | `GoldenAge/iAnarchyPercent`、`iCombatPercent` | フランス |
-| `bRiverNavigation`・`bFreeEmbark` の昇進 | ヴァイキング |
-| `bPillageNoMoveCost`・`iPillageHealPercent`・`iPillageExperience` の昇進 | ラグナル |
+| `Movement/bRiverNavigation`・`Movement/bFreeEmbark` の昇進 | ヴァイキング |
+| `Pillage/bNoMoveCost`・`Pillage/iHealPercent`・`Pillage/iExperience` の昇進 | ラグナル |
 | `Hurrys`（`bWondersOnly`・`bIgnoreCostModifier`） | 始皇帝 |
 | `FeatureEffects/Routes`・`FeatureEffects/Maintain` の森 | アメリカ先住民 |
 | `FeatureEffects/Routes`・`FeatureEffects/Maintain`・`FeatureEffects/HealthChanges`・`FeatureEffects/YieldChangeList` のジャングル | クメール |
@@ -84,13 +84,13 @@ BtS の効果はそのままにして足す。
 | `FeatureEffects/GrowthChanges` の森、陸の非戦闘ユニットへのウッドマンⅡ（`FreePromotionSets` の `bFreePromotionNoUnitCombat`） | シッティング・ブル |
 | 外洋艦への目印の昇進と、`bHiddenNationality` の昇進を付け外しする呪文（`PromotionPrereq1`・`AddPromotionType1`・`RemovePromotionType1`・`PyResult`） | エリザベス |
 | `bDefensiveWar` + `YieldModifiers` の生産、航空ユニットへの迎撃Ⅰ（`FreePromotionSets`） | チャーチル |
-| 昇進の `ImpassablePlotPassages` の山岳・`iEnemyHealChange`・`AttackFromTerrains` の山岳 | ハンニバル |
+| 昇進の `Movement/ImpassablePlotPassages` の山岳・`iEnemyHealChange`・`ConditionalCombat/AttackFromTerrains` の山岳 | ハンニバル |
 | `PyOnCityAcquired`・`PyOnPlayerEliminated`（`startGoldenAge`。占領で半分・滅亡で全部の黄金期） | 大キュロス |
 | `UnitCombatProductionModifiers` の銃火器・装甲 | ビスマルク |
 | `UpgradeAnywhereUnitCombats` の白兵戦・銃火器 | 誰も持たない（2026-11-28 にフリードリッヒから外した） |
-| 全戦闘ユニットへの `iStrongerEnemyCombatPercent` の昇進 | フリードリッヒ |
-| 騎乗ユニットへの `BonusCombatPercents`（馬）の昇進 | モンゴル |
-| 昇進の `iOtherReligionCombatPercent`・`iStateReligionCityAttack` | イザベル |
+| 全戦闘ユニットへの `ConditionalCombat/iStrongerEnemy` の昇進 | フリードリッヒ |
+| 騎乗ユニットへの `ConditionalCombat/BonusCombatPercents`（馬）の昇進 | モンゴル |
+| 昇進の `ConditionalCombat/iOtherReligion`・`ConditionalCombat/iStateReligionCityAttack` | イザベル |
 | `NoObsolescence/BuildingClasses` の城壁・城 | ギルガメッシュ |
 | `bNewCityStateReligion`、`bOtherReligionsToCapital` | ザラ・ヤコブ |
 | `Barbarian/bAlly`、`PrereqTech`（騎乗）+ `Barbarian/bVision` | チンギス・ハーン |
@@ -103,7 +103,7 @@ BtS の効果はそのままにして足す。
 | `iCityRadiusChange` | スーリヤヴァルマン2世（アンコールは 2026-11-28 にロシアへ移した）。ロシア |
 | `CityPlotBuildingProductionModifiers` のジャングル・世界遺産、`FeatureEffects/Conversions`（森 → ジャングル）、`StartBias/Features` のジャングル | スーリヤヴァルマン2世 |
 | `CityPlotBuildingProductionModifiers` の丘陵・宗教建築 | エチオピア |
-| `GoldenAge/iLandMovesChange`、`bGoldenAge` + `iCombatPercent`、`GoldenAge/UnitClasses`（大将軍）、`GoldenAge/iUnitsChange`、昇進の `iGoldenAgeAdvantageCombatPercent` | ペルシャ |
+| `GoldenAge/iLandMovesChange`、`bGoldenAge` + `iCombatPercent`、`GoldenAge/UnitClasses`（大将軍）、`GoldenAge/iUnitsChange`、昇進の `ConditionalCombat/iGoldenAgeAdvantage` | ペルシャ |
 | `WorldWonderCommerceChanges` の文化、`iWonderProductionCulturePercent` | ルイ14世 |
 | `Water/RiverEdgeYieldPercents` | シュメール |
 | 偵察ユニットへの `bChooseGoody`・歩哨の昇進、首都の建設時の斥候（`PyOnCityFounded`） | ジョアン2世 |
@@ -112,19 +112,19 @@ BtS の効果はそのままにして足す。
 | `SpecialistYieldChanges`（技術者・聖職者）、`SpecialistCommerceChanges`（科学者・商人・芸術家・スパイ）と定住した偉人 | ギリシャ |
 | `Conquest/bLearnUniqueUnits`、`Conquest/bLearnUniqueBuildings` | アレクサンドロス |
 | `Borders/iRouteMovementModifier` | ローマ |
-| 昇進の `iCombatPercentOverseas`、艦船への `iMovesChange` の昇進と戦闘術Ⅰ、`UnitCombatProductionModifiers` の海洋 | イギリス |
+| 昇進の `ConditionalCombat/iOverseas`、艦船への `iMovesChange` の昇進と戦闘術Ⅰ、`UnitCombatProductionModifiers` の海洋 | イギリス |
 | 都市のタイルを丘陵にする（`PyOnCityFounded` の `makeCityPlotHills`） | エチオピア |
 | `Conscription` の一式（`iMaxConscript`・`iPopulationModifier`・`iMinCityPopulationChange`・`iMinCulturePercentChange`・`iPopAngerChange`・`iAngerLengthPercent`・`bNoExperiencePenalty`） | ズールー |
 | `GlobalWorldWonderCommerceChanges` の研究、`iWonderGreatPeopleTurns` | ヴィクトリア |
 | `iGoldenAgeModifier`、`GoldenAge/iGreatPeopleRateModifier`、`PyOnGreatPersonBorn` の `extendGoldenAge`、`bGoldenAge` + `CommerceModifiers` の文化 | ペリクレス |
-| 昇進の `iCombatGoldStealPercent`・`iCombatGoldPerStrength`（2026-11-28 に `iGoldFromCombat` から替えた） | ブレヌス |
+| 昇進の `CombatSpoils/iGoldStealPercent`・`CombatSpoils/iGoldPerStrength`（2026-11-28 に `CombatSpoils/iGold` から替えた） | ブレヌス |
 | `NoObsolescence/SpecialBuildings` の僧院、`PyOnReligionFounded`、`PyOnBuildingBuilt` の僧院で宣教師、`SpecialBuildingProductionModifiers` の大聖堂 | ユスティニアヌス1世 |
-| 昇進の `BuildingCombatPercents`（国教の僧院・寺院・大聖堂・聖地） | ビザンチン |
+| 昇進の `ConditionalCombat/BuildingCombatPercents`（国教の僧院・寺院・大聖堂・聖地） | ビザンチン |
 | `iStateReligionHappiness`、`iStateReligionHealth` | 誰も持たない（2026-11-28 にアショーカから外した） |
 | `Religion/iExperience` | アショーカ |
 | `GreatPeopleClassRateModifiers` の大技術者、`CultureFlip/bNoRevoltAndNoFlip`、`bNoForeignCultureAnger` | スレイマン |
 | `Borders/iEnemyMoveCost` | オラニエ公ヴィレム1世 |
-| `iRevengeCombatPercent`、`iWarWearinessModifier` -100、全戦闘ユニットへの `iWarWearinessCombatPercent` の昇進 | ブーディカ |
+| `iRevengeCombatPercent`、`iWarWearinessModifier` -100、全戦闘ユニットへの `ConditionalCombat/iWarWeariness` の昇進 | ブーディカ |
 | `KnownTechCost` | ピョートル |
 | `Conquest/bHeal` | ユリウス・カエサル |
 | `CapitalTerrainYieldPercents`、`TerrainTrades` の砂漠 | マリ |
@@ -134,20 +134,20 @@ BtS の効果はそのままにして足す。
 | `SpecialistSlotChanges`（全専門家）、`ConditionalFreeTraits` の `PrereqTech`（教育） | 朝鮮 |
 | `Conquest/iCulturePercent`、`bStackCityDefense` | 王建 |
 | `PyOnCityLost`（`createPartisans`） | ド・ゴール |
-| `bAtWar` + `PyOnGained`（`createCityConscripts`）、陸の戦闘ユニットへの `bRiver` の昇進、全戦闘ユニットへの `iFormerMasterCombatPercent` の昇進 | ワシントン |
+| `bAtWar` + `PyOnGained`（`createCityConscripts`）、陸の戦闘ユニットへの `bRiver` の昇進、全戦闘ユニットへの `ConditionalCombat/iFormerMaster` の昇進 | ワシントン |
 | `bAtWar` + `PyOnLost` で期間つきの志向（`CommerceModifiers` の文化、`iHappiness`） | 徳川家康 |
 | `HealthyCommercePercents`（研究）、`PyOnBuildingBuilt`（`isBuildingClassIn`） | バビロニア |
 | `CivicOptionExtraSlots`（法律） | ハンムラビ |
 | `chooseGreatPeopleByCalendar`（`PyOnBeginTurn`。暦の周期ごとに選んだ偉人。`szTechTrait` で子の志向）、`bLongCountCalendar` | マヤ |
 | `LendLease`（レンドリース） | ルーズヴェルト |
-| 昇進の `Encirclement`（包囲と支援） | シャカ |
+| 昇進の `ConditionalCombat/Encirclement`（包囲と支援） | シャカ |
 | `AttitudeCombatPercents`（AI の態度ごとの戦闘力）、`StackPromotions` の大将軍（`bStackUnitsToo`） | ナポレオン |
 | `TraitGain/bOnCapitalCapture`、`TraitGain/bOnElimination`、`iTradeRoutes` | クビライ |
 | `Deals`（`bBuyCities`・`iGoldValueModifier`）、`iInflationModifier` | ダレイオス1世 |
 | `NearbyCityCommerce`（研究・文化、首都 2 倍）、`iMinCityRangeChange`、`HealthyCommercePercents`（金） | パカル2世 |
 | `CultureFlip`（`bInstantFlip`・`iRevoltChance`）、`GreatPeopleHurry`（偉大な芸術家） | エカチェリーナ2世 |
 | 固有の社会制度（国有化の置換、`bNoForcedCivics`、`FreeTraits`）、`LockedImprovements`（工房）、`PyOnImprovementChanged`（小屋系・農地 → 工房） | 毛沢東 |
-| 固有の大将軍（`UniqueUnits`、`UniqueNames` 12 人、`UnitClassUpgrades` で陸上の全軍事ユニットへ、`FreePromotions` で大将軍の昇進）、`PyOnCreated` の `gainExperience`・`keepExperienceOnUpgrade`、昇進の `iFreeXPPerTurn`・`iFreeXPCap` | シャルルマーニュ |
+| 固有の大将軍（`UniqueUnits`、`UniqueNames` 12 人、`UnitClassUpgrades` で陸上の全軍事ユニットへ、`FreePromotions` で大将軍の昇進）、`PyOnCreated` の `gainExperience`・`keepExperienceOnUpgrade`、昇進の `FreeXP/iPerTurn`・`FreeXP/iCap` | シャルルマーニュ |
 
 ### 新しい志向で決まったこと（2026-11-15）
 
@@ -155,10 +155,10 @@ BtS の効果はそのままにして足す。
 |---|---|---|---|
 | メフメド２世 | 艦隊の山越え: 艦船が、水に面していない要塞・都市にも入れる。どこの領土でもない要塞と、入れる他国の領土（相互通行か戦争中）の要塞にも入れる（2026-11-28） | `bInlandCanals` | 実装済み `TRAIT_OVERLAND_FLEET` |
 | アステカ（文明） | テノチティトラン: 湖のタイルの産出が増える。時代が 1 つ進むごとに湖の商業 +1（2026-11-19 に追加） | `Water/LakeYieldChanges`、`Water/LakeYieldChangesPerEra` | 実装済み `TRAIT_CHINAMPA` |
-| モンテスマ | 花の戦争: 倒した敵を捕虜（労働者）にする | 昇進の `iEnslavementChance` | 実装済み `TRAIT_FLOWER_WAR` |
+| モンテスマ | 花の戦争: 倒した敵を捕虜（労働者）にする | 昇進の `Enslavement/iChance` | 実装済み `TRAIT_FLOWER_WAR` |
 | フランス（文明） | 革命: 無政府期間が明けると黄金期。無政府期間中は全ユニットの戦闘力が上がる | `GoldenAge/iAnarchyPercent`、`iCombatPercent` を持つ志向を `ConditionalFreeTraits` の `bAnarchy` で与える | 実装済み `TRAIT_REVOLUTION` |
-| ヴァイキング（文明） | 作業船・ガレー船・三段櫂船・キャラベル船・ガレオン船・私掠船が川を進める（2026-11-28 から、川の陸のタイルにいる陸のユニットを攻撃・捕獲できる）。乗船・下船で移動力を余分に使わない | `FreePromotionSets` で、`bRiverNavigation`・`bRiverAttack` の昇進を作業船・ガレー船・三段櫂船・キャラベル船・ガレオン船・私掠船に、`bFreeEmbark` の昇進を陸上ユニットに配る | 実装済み `TRAIT_LONGSHIP` |
-| ラグナル | 略奪で移動力を使わない。略奪するとユニットが回復する。自分のチームの領土の外で施設を略奪すると経験値 +3（2026-11-28） | `FreePromotionSets` で、`bPillageNoMoveCost`・`iPillageHealPercent`・`iPillageExperience` の昇進を陸上の戦闘ユニットに配る | 実装済み `TRAIT_RAIDING` |
+| ヴァイキング（文明） | 作業船・ガレー船・三段櫂船・キャラベル船・ガレオン船・私掠船が川を進める（2026-11-28 から、川の陸のタイルにいる陸のユニットを攻撃・捕獲できる）。乗船・下船で移動力を余分に使わない | `FreePromotionSets` で、`Movement/bRiverNavigation`・`Movement/bRiverAttack` の昇進を作業船・ガレー船・三段櫂船・キャラベル船・ガレオン船・私掠船に、`Movement/bFreeEmbark` の昇進を陸上ユニットに配る | 実装済み `TRAIT_LONGSHIP` |
+| ラグナル | 略奪で移動力を使わない。略奪するとユニットが回復する。自分のチームの領土の外で施設を略奪すると経験値 +3（2026-11-28） | `FreePromotionSets` で、`Pillage/bNoMoveCost`・`Pillage/iHealPercent`・`Pillage/iExperience` の昇進を陸上の戦闘ユニットに配る | 実装済み `TRAIT_RAIDING` |
 | 始皇帝 | 奴隷制なしで、遺産（世界遺産・国家遺産）を人口で緊急生産できる。遺産の人口による緊急生産に追加の費用がかからない（生産 0 のときの +50% と人口を使ったときの不満は残る。2026-11-19 に `Hurrys` へ書き換えたので、追加の費用の無視は人口による緊急生産だけになった。以前は資金による緊急生産にも効いていた） | `Hurrys`（`HURRY_POPULATION`、`bWondersOnly`、`bIgnoreCostModifier`） | 実装済み `TRAIT_CORVEE` |
 | アメリカ先住民（文明） | 森に特化: 自国の領土の森を道路として扱う（移動と交易網）。施設を作っても森が残る | `FeatureEffects/Routes`（森 → `ROUTE_ROAD`）、`FeatureEffects/Maintain`（森） | 実装済み `TRAIT_FOREST_PEOPLE` |
 | クメール（文明） | ジャングルに特化: 自国の領土のジャングルを道路として扱う。ジャングルの不衛生がなくなる。ジャングルの食料 +2（BtS の -1 と合わせて +1）。施設を作ってもジャングルが残る | `FeatureEffects/Routes`（ジャングル → `ROUTE_ROAD`）、`FeatureEffects/HealthChanges`（ジャングル +25。BtS の -25 と合わせて 0）、`FeatureEffects/YieldChangeList`（ジャングル 食料 +2）、`FeatureEffects/Maintain`（ジャングル） | 実装済み、ゲームで確認済み `TRAIT_JUNGLE_PEOPLE` |
@@ -173,7 +173,7 @@ BtS の効果はそのままにして足す。
 | ドイツ（文明） | 産業化: 鉄があれば全都市の生産 +5%、石炭 +10%、石油 +10%（2026-11-28 に「産業主義で +10%」から替えた。`TRAIT_INDUSTRIAL_POWER` は誰も持たない） | `ConditionalFreeTraits` の `PrereqBonus` で `TRAIT_INDUSTRY_IRON`・`_COAL`・`_OIL`（`YieldModifiers`） | 実装済み、ゲームで確認済み `TRAIT_INDUSTRIALIZATION` |
 | エジプト（文明） | ナイルの賜物: 氾濫原 生産 +1、不衛生なし。氾濫原のバイアス。工学で労働者が運河を掘れる（自国の領土で、川か湖につながる辺。沿った平地の砂漠は氾濫原に。どのタイルも川の辺は 3 本まで） | `FeatureEffects/YieldChangeList`、`FeatureEffects/HealthChanges`、`StartBias/Features`、作業 `BUILD_NILE_CANAL_*`（`RiverEdge`・`RiverFeature`・`iMaxPlotRiverEdges` 3、`iTime` 1000） | 実装済み `TRAIT_NILE`。運河のボタンは仮（農場） |
 | ロシア（文明） | 広大な大地: 都市圏の半径 +1（3。文化レベルの条件なし）、ツンドラ・雪原の食料 +1（2026-11-28 に文化圏 +1 から替えた。アンコールの効果を移した） | `iCityRadiusChange`、`TerrainYieldChanges` | 実装済み、ゲームで確認済み `TRAIT_VAST_LAND` |
-| モンゴル（文明） | 騎馬の民: 牧草地 食料 +1、騎乗ユニットの経験値 +2。馬のバイアス。騎乗ユニットに昇進「駿馬」: 馬 1 つにつき戦闘力 +10%（輸入した馬も数える。上限 +50%）（2026-11-28） | `ImprovementYieldChanges`、`UnitCombatFreeExperiences`、`StartBias/BonusBiases`、`FreePromotionSets`（`PROMOTION_FINE_HORSES`。`BonusCombatPercents`・`iBonusCombatMaxPercent`） | 実装済み `TRAIT_HORSE_PEOPLE` |
+| モンゴル（文明） | 騎馬の民: 牧草地 食料 +1、騎乗ユニットの経験値 +2。馬のバイアス。騎乗ユニットに昇進「駿馬」: 馬 1 つにつき戦闘力 +10%（輸入した馬も数える。上限 +50%）（2026-11-28） | `ImprovementYieldChanges`、`UnitCombatFreeExperiences`、`StartBias/BonusBiases`、`FreePromotionSets`（`PROMOTION_FINE_HORSES`。`ConditionalCombat/BonusCombatPercents`・`ConditionalCombat/iBonusCombatMaxPercent`） | 実装済み `TRAIT_HORSE_PEOPLE` |
 | ローマ（文明） | アッピア街道: 自国の領土の道路・鉄道の移動コスト -50%（道路で 2 倍進める）。都市を建設すると、陸路 6 タイル以内で首都とつながるなら首都までの道路が最初から敷かれる（技術は不要。Civ6 のローマの能力から。2026-11-23） | `Borders/iRouteMovementModifier`、`PyOnCityFounded` の `buildRouteToCapital(pCity, 'ROUTE_ROAD', 6)` | 実装済み `TRAIT_APPIAN_WAY` |
 | アウグストゥス | パクス・ロマーナ: 首都にある建物を他の都市で建てるとき生産 +50%（2026-11-17 にローマの文明志向から移した） | `iCapitalBuildingProductionModifier` | 実装済み `TRAIT_PAX_ROMANA` |
 | ポルトガル（文明） | 大航海時代: そのターンに初めて見えた海外の陸地 1 タイルにつき、旧世界なら金 +1・研究 +1、新世界なら金 +2・研究 +2（ターンの終わりにまとめて。端数は持ち越し）。艦船に歩哨（2026-11-22 に作り直した。歩哨のほかの前の内容はスペインへ移した。地図によって弱く、外洋に出られるのも遅いので数値は大きめ。数値は仮） | `ExplorationRewards`（`EXPLORE_PLOT_OVERSEAS_OLD_WORLD` 金・研究 100、`EXPLORE_PLOT_OVERSEAS_NEW_WORLD` 金・研究 200）、`FreePromotionSets`（`PROMOTION_SENTRY`） | 実装済み `TRAIT_AGE_OF_DISCOVERY` |
@@ -181,12 +181,12 @@ BtS の効果はそのままにして足す。
 | シッティング・ブル | 森を育む: 領土の森が広がりやすい。陸の非戦闘ユニットにウッドマンⅡ（2026-11-28） | `FeatureEffects/GrowthChanges`、`FreePromotionSets`（`PROMOTION_WOODSMAN2`） | 実装済み `TRAIT_FOREST_KEEPER` |
 | エリザベス | 私掠免状: 外洋に出られる艦（キャラベル船以降。私掠船を除く）が、行動「私掠免状を交付」「私掠免状を返上」で国籍を隠す・戻す（どちらも移動力をすべて使い、1 ターンに 1 回）（2026-11-28 に「フリゲートが国籍を隠す」から替えた） | `FreePromotionSets` で目印の昇進 `PROMOTION_BLUE_WATER`（外洋艦隊）を 12 の艦船のクラスに配る。呪文 `SPELL_ISSUE_LETTERS_OF_MARQUE`（条件は外洋艦隊と `reqNotHasPromotion`）・`SPELL_RETURN_LETTERS_OF_MARQUE` が `PROMOTION_LETTERS_OF_MARQUE`（`bHiddenNationality`）を付け外しし、`PyResult` で `finishMoves`。`Help` | 実装済み、ゲームで確認済み `TRAIT_LETTERS_OF_MARQUE` |
 | チャーチル | ネバーサレンダー（2026-11-28 に「最も輝ける時」から改名。短縮名「不屈」）: 自分に宣戦してきた相手と交戦中は全都市の生産 +15%（2026-11-28 に「戦時」から変更）。航空ユニットに迎撃Ⅰ（2026-11-28） | `bDefensiveWar` で `TRAIT_FINEST_HOUR_WAR`（`YieldModifiers`）、`FreePromotionSets` で `UNITCOMBAT_AIR` に `PROMOTION_INTERCEPTION1` | 実装済み `TRAIT_FINEST_HOUR` |
-| ハンニバル | アルプス越え: 陸上ユニットが山岳に入れる（山岳でターンを迎えると 20% のダメージ）。敵の領土での回復 +10。山岳のタイルから攻撃すると戦闘力 +50%（奇襲。2026-11-28） | 昇進の `ImpassablePlotPassages`・`iEnemyHealChange`・`AttackFromTerrains`（`TERRAIN_PEAK`） | 実装済み `TRAIT_ALPS` |
+| ハンニバル | アルプス越え: 陸上ユニットが山岳に入れる（山岳でターンを迎えると 20% のダメージ）。敵の領土での回復 +10。山岳のタイルから攻撃すると戦闘力 +50%（奇襲。2026-11-28） | 昇進の `Movement/ImpassablePlotPassages`・`iEnemyHealChange`・`ConditionalCombat/AttackFromTerrains`（`TERRAIN_PEAK`） | 実装済み `TRAIT_ALPS` |
 | 大キュロス | 四方世界の王（短縮名「四」。2026-11-26 に寛容王（都市を占領しても人口が減らない。サラディンと印象が重なる）から作り直した）: 都市（蛮族を除く）を占領すると、通常の半分の期間の黄金期。最後の都市を占領して文明を滅ぼすと、通常の期間の黄金期（最後の都市では両方起きる）。黄金期の最中なら延び、次に必要な偉人の数は増えない | `PyOnCityAcquired`・`PyOnPlayerEliminated` の `startGoldenAge`（`getGoldenAgeLength` なのでゲーム速度などの補正が乗る）。Help に手で書く | 実装済み `TRAIT_FOUR_QUARTERS` |
 | ビスマルク | 鉄と血: 銃火器・装甲ユニットの生産 +25% | `UnitCombatProductionModifiers` | 実装済み `TRAIT_BLOOD_AND_IRON` |
 | フリードリッヒ | 軍隊を持つ国家: 白兵戦・銃火器ユニットが戦地でアップグレードできる（2026-11-28 に外した。データは残し、誰も持たない） | `UpgradeAnywhereUnitCombats` | 実装済み `TRAIT_ARMY_STATE` |
-| フリードリッヒ | ブランデンブルクの奇跡（短縮名「奇跡」。2026-11-28）: 軍事力が自分より上の文明との戦闘力 +20% | `FreePromotionSets`（`bFreePromotionAllUnitCombats`）で昇進 `PROMOTION_BRANDENBURG_MIRACLE`（`iStrongerEnemyCombatPercent`） | 実装済み、ゲームで確認済み `TRAIT_BRANDENBURG_MIRACLE` |
-| イザベル | レコンキスタ: 異教徒との戦闘力 +25%、国教の広まった都市への攻撃 +25% | 昇進の `iOtherReligionCombatPercent`・`iStateReligionCityAttack` | 実装済み `TRAIT_RECONQUISTA` |
+| フリードリッヒ | ブランデンブルクの奇跡（短縮名「奇跡」。2026-11-28）: 軍事力が自分より上の文明との戦闘力 +20% | `FreePromotionSets`（`bFreePromotionAllUnitCombats`）で昇進 `PROMOTION_BRANDENBURG_MIRACLE`（`ConditionalCombat/iStrongerEnemy`） | 実装済み、ゲームで確認済み `TRAIT_BRANDENBURG_MIRACLE` |
+| イザベル | レコンキスタ: 異教徒との戦闘力 +25%、国教の広まった都市への攻撃 +25% | 昇進の `ConditionalCombat/iOtherReligion`・`ConditionalCombat/iStateReligionCityAttack` | 実装済み `TRAIT_RECONQUISTA` |
 | ギルガメッシュ | ウルクの城壁: 城壁と城が陳腐化しない | `NoObsolescence/BuildingClasses` | 実装済み `TRAIT_WALLS_OF_URUK` |
 | ザラ・ヤコブ | 信仰の王: 新しい都市に国教が広まる。ほかの文明が宗教を創始すると、首都にその宗教が広まる（さかのぼらない。2026-11-28） | `bNewCityStateReligion`、`bOtherReligionsToCapital` | 実装済み `TRAIT_KING_OF_FAITH` |
 | チンギス・ハーン | 草原の統一: 蛮族と平和。騎乗を得ると蛮族の視界を共有する（蛮族のユニット・動物・都市が見ているタイルが見える。2026-11-19 に追加。視界は強力なので騎乗を条件にした） | `Barbarian/bAlly`、`ConditionalFreeTraits` の `PrereqTech`（`TECH_HORSEBACK_RIDING`）で `TRAIT_STEPPE_UNITY_VISION`（`Barbarian/bVision`） | 実装済み `TRAIT_STEPPE_UNITY` |
@@ -198,7 +198,7 @@ BtS の効果はそのままにして足す。
 | ハトシェプスト | プント遠征: 他国との交易路 +50%。交易路の収入の 25% を食料に、25% を生産にも（2026-11-28 に「遠く離れた都市との交易路 +50%」から替えた） | `iForeignTradeRouteModifier`、`TradeYieldModifiers`（食料 25・生産 25） | 実装済み、ゲームで確認済み `TRAIT_PUNT` |
 | スーリヤヴァルマン2世 | アンコール: 文化レベル「洗練」以上の都市は都市圏の半径 +1（2026-11-28 に外した。効果はロシアの文明の志向へ。データは残し、誰も持たない） | `iCityRadiusChange` + `CityRadiusCultureLevel` | 実装済み、ゲームで確認済み `TRAIT_ANGKOR` |
 | スーリヤヴァルマン2世 | 大寺院（短縮名「寺」。2026-11-28）: 都市圏のジャングル 1 つにつき世界遺産の生産 +5%（自国の領土、施設の下のジャングルも数える）。自国の領土の森が毎ターン 1% でジャングルになる（草原だけ）。開始位置のバイアス ジャングル 1 タイルにつき +10%（文明と合わせて +20%） | `CityPlotBuildingProductionModifiers`（`FEATURE_JUNGLE`・`bWorldWonders`・5）、`FeatureEffects/Conversions`（森 → ジャングル 100）、`StartBias/Features` | 実装済み、ゲームで確認済み `TRAIT_GREAT_TEMPLE` |
-| ペルシャ（文明） | 黄金の帝国（2026-11-26 に作り直した。黄金期を起こしやすく、強くする）: 黄金期は陸上ユニットの移動力 +1、全ユニットの戦闘力 +10%（+15% から下げた）。大将軍でも黄金期を起こせる（偉人とは別の種類）。偉人で起こす黄金期に必要な人数 -1（1・1・2 人…）。自国の黄金期に、黄金期でない文明との戦闘で戦闘力 +20%（戦闘ユニット） | `GoldenAge/iLandMovesChange`、`bGoldenAge` で `TRAIT_GOLDEN_EMPIRE_AGE`（`iCombatPercent` 10）、`GoldenAge/UnitClasses`、`GoldenAge/iUnitsChange` -1、`FreePromotionSets` で `PROMOTION_GOLDEN_EMPIRE`（`iGoldenAgeAdvantageCombatPercent` 20） | 実装済み `TRAIT_GOLDEN_EMPIRE` |
+| ペルシャ（文明） | 黄金の帝国（2026-11-26 に作り直した。黄金期を起こしやすく、強くする）: 黄金期は陸上ユニットの移動力 +1、全ユニットの戦闘力 +10%（+15% から下げた）。大将軍でも黄金期を起こせる（偉人とは別の種類）。偉人で起こす黄金期に必要な人数 -1（1・1・2 人…）。自国の黄金期に、黄金期でない文明との戦闘で戦闘力 +20%（戦闘ユニット） | `GoldenAge/iLandMovesChange`、`bGoldenAge` で `TRAIT_GOLDEN_EMPIRE_AGE`（`iCombatPercent` 10）、`GoldenAge/UnitClasses`、`GoldenAge/iUnitsChange` -1、`FreePromotionSets` で `PROMOTION_GOLDEN_EMPIRE`（`ConditionalCombat/iGoldenAgeAdvantage` 20） | 実装済み `TRAIT_GOLDEN_EMPIRE` |
 | ダレイオス1世 | ダレイコス金貨（短縮名「貨」。2026-11-26。金で領土を得る）: 平時でも AI から都市を金で買える。AI はダレイオスの出す金を 1.25 倍に評価する（都市の値段は 8 割）。インフレ率 -50% | `Deals/bBuyCities`、`Deals/iGoldValueModifier` 25、`iInflationModifier` -50 | 実装済み `TRAIT_DARIC` |
 | ルイ14世 | 太陽王: 世界遺産のある都市は、遺産 1 つにつき文化 +3。世界遺産を生産で完成させると、生産コストの 50% をその都市の文化に足す（2026-11-28） | `WorldWonderCommerceChanges`、`iWonderProductionCulturePercent` 50 | 実装済み、ゲームで確認済み `TRAIT_SUN_KING` |
 | ジョアン2世 | 探検王: 偵察ユニットが部族集落の報酬を選べ、歩哨の昇進も持つ。首都を建設すると斥候 1 体。固有プロジェクト「トルデシリャス条約」（2026-11-24。光学か紙。コスト 300・数値は仮）: 完成時の首都を通る線で地図を東西に分け、選んだ側（AI は陸の多い側）が優先地域。優先地域の他文明の都市 1 つにつき毎ターン金 +1。他文明が優先地域に都市を建てると、建てた側が 25 ×（建てた側の時代 + 1）× 都市の人口（ゲーム速度で変わる）の金を払う・技術を 1 つ渡す・その都市に「教皇の非難」（`BUILDING_TORDESILLAS_VIOLATION`。不満 +3、建設不可、占領されても残る、核で消えない。2026-11-24 に「トルデシリャス条約違反」から改名。条約が教皇の勅書を下敷きにしていたため）が建つ、から選ぶ | `FreePromotionSets`（`bChooseGoody` の昇進 `PROMOTION_EXPLORER_KING`、`PROMOTION_SENTRY`）、`PyOnCityFounded`、`PROJECT_TORDESILLAS`（`PrereqOrTechs`・`PrereqOrTraits`）、`PyOnProjectBuilt` の `chooseTreatyZone`・`PyOnBeginTurn` の `treatyZoneTurn`・`PyOnOtherCityFounded` の `offerTreatyTerms`、`BUILDING_TORDESILLAS_VIOLATION` | 実装済み `TRAIT_EXPLORER_KING` |
@@ -208,24 +208,24 @@ BtS の効果はそのままにして足す。
 | カルタゴ・イギリス・ヴァイキング・日本・ポルトガル・オランダ・スペイン（文明） | 開始位置のバイアス: 沿岸 +100%（2026-11-28 にヴァイキング・日本・ポルトガル・オランダ・スペインを足した） | 文明の `iStartBiasCoastal` | 実装済み、ゲームで確認済み |
 | シュメール（文明） | 両河の間: タイルの川の辺 1 本につき商業 +1、3 本で食料 +1。開始位置のバイアス 川沿い +100%（文明に直接） | `Water/RiverEdgeYieldPercents`（商業 100・食料 34）、文明の `iStartBiasRiver` | 実装済み `TRAIT_MESOPOTAMIA`（バイアスはゲームで確認済み） |
 | アレクサンドロス | オリエンタリズム: 都市を征服すると、奪った相手の文明の固有ユニット・固有建造物を学ぶ（自分の固有がない種類だけ。同じ種類は後に学んだものに替わる）。既存の建物も建て替え（立地の条件は見ない）、作りかけのハンマーも引き継ぐ。今いるユニットはそのまま。ギリシャのファランクス・オデオンは替わらない | `Conquest/bLearnUniqueUnits`、`Conquest/bLearnUniqueBuildings` | 実装済み、ゲームで確認済み `TRAIT_ORIENTALISM` |
-| イギリス（文明） | 日の沈まぬ帝国: 海外（首都と別の地域）で戦うユニットの戦闘力 +15%。艦船の移動力 +1。艦船の生産 +25%、艦船に戦闘術Ⅰ（2026-11-28。作業船は兵科がないので対象外） | 昇進の `iCombatPercentOverseas`（全戦闘ユニット）、BtS の昇進の `iMovesChange`（海洋）、`UnitCombatProductionModifiers`（海洋）、`FreePromotionSets`（`PROMOTION_COMBAT1`） | 実装済み、ゲームで確認済み `TRAIT_SUN_NEVER_SETS` |
+| イギリス（文明） | 日の沈まぬ帝国: 海外（首都と別の地域）で戦うユニットの戦闘力 +15%。艦船の移動力 +1。艦船の生産 +25%、艦船に戦闘術Ⅰ（2026-11-28。作業船は兵科がないので対象外） | 昇進の `ConditionalCombat/iOverseas`（全戦闘ユニット）、BtS の昇進の `iMovesChange`（海洋）、`UnitCombatProductionModifiers`（海洋）、`FreePromotionSets`（`PROMOTION_COMBAT1`） | 実装済み、ゲームで確認済み `TRAIT_SUN_NEVER_SETS` |
 | エチオピア（文明） | 高地の王国: 建設した都市のタイルが平原の丘陵になる（2026-11-19 にアドワの戦い（自国の領土の経験値 +50%・戦闘力 +15%）から作り直した。名前は仮）。岩窟教会: 都市圏の丘陵 1 つにつき宗教建築の生産 +10%（都市のタイルは数えない。2026-11-28） | `PyOnCityFounded` の `makeCityPlotHills`、`CityPlotBuildingProductionModifiers`（`TERRAIN_HILL`・`bReligiousBuildings`・10） | 実装済み `TRAIT_HIGHLAND_KINGDOM` |
 | ズールー（文明） | アマブト（年齢連隊）: 社会制度なしで毎ターン 2 体まで徴兵できる（マップの大きさで補正。デュエル・タイニーでも 1 体）。失う人口の計算 -50%（歩兵・機械化歩兵も 1 人）、必要な人口 -2（徴兵の分と合わせて 4）、必要な自国の文化 -10%（0%）、不満 -1 人（2 人）、不満の期間 -25%、徴兵したユニットも都市の経験値を全部得る（イカンダの +3 で昇進 1 つ）。2026-11-26 に `iFreeExperience` +2 から作り直した | `Conscription` の一式 | 実装済み、ゲームで確認済み `TRAIT_AMABUTHO` |
 | ヴィクトリア | 万国博覧会: 持っている世界遺産 1 つにつき、全都市の研究 +1。世界遺産を生産で完成させると、その都市に遺産の偉人ポイント 10 ターン分（ゲームの速度で調整。2026-11-28） | `GlobalWorldWonderCommerceChanges`、`iWonderGreatPeopleTurns` 10 | 実装済み、ゲームで確認済み `TRAIT_GREAT_EXHIBITION` |
 | ペリクレス | ペリクレス時代: 黄金時代の期間 +50%、黄金時代の偉人ポイント +100%。黄金時代中に偉人（大将軍を除く）が生まれると黄金時代が 2 ターン延びる（ゲームの速度で調整。1 回の黄金時代で通常の長さまで）。黄金時代中は文化 +25%（2026-11-28） | `iGoldenAgeModifier`、`GoldenAge/iGreatPeopleRateModifier`、`PyOnGreatPersonBorn`（`extendGoldenAge`）・`PyOnGoldenAgeStart`（カウンターを 0 に）、`bGoldenAge` で `TRAIT_AGE_OF_PERICLES_GOLDEN`（`CommerceModifiers`）、`Help` | 実装済み、ゲームで確認済み `TRAIT_AGE_OF_PERICLES` |
-| ブレヌス | 敗者に災いあれ: 戦闘に勝つたびに、負けた側の国庫の 5% を奪い、倒したユニットの基本の戦闘力 × 2 の金を得る（生産の速度で調整。2026-11-28 に金 +5 から替えた） | 昇進の `iCombatGoldStealPercent`（上限なし）・`iCombatGoldPerStrength` 200（全戦闘ユニット） | 実装済み、ゲームで確認済み `TRAIT_VAE_VICTIS` |
+| ブレヌス | 敗者に災いあれ: 戦闘に勝つたびに、負けた側の国庫の 5% を奪い、倒したユニットの基本の戦闘力 × 2 の金を得る（生産の速度で調整。2026-11-28 に金 +5 から替えた） | 昇進の `CombatSpoils/iGoldStealPercent`（上限なし）・`CombatSpoils/iGoldPerStrength` 200（全戦闘ユニット） | 実装済み、ゲームで確認済み `TRAIT_VAE_VICTIS` |
 | ユスティニアヌス1世 | ハギア・ソフィア: 僧院が陳腐化しない。宗教を創始すると、聖都にその宗教の宣教師 +2 体（BtS の 1 体と合わせて 3 体。2026-11-22 に追加）。僧院を生産（購入を含む）で建てると、その都市にその宗教の宣教師が 1 体（上限を無視）。大聖堂の生産 +100%（2026-11-28） | `NoObsolescence/SpecialBuildings`（`SPECIALBUILDING_MONASTERY`）、`PyOnReligionFounded`（`createMissionaries(pPlayer, eReligion, 2, pCity)`）、`PyOnBuildingBuilt`（`isSpecialBuildingIn`・`createMissionaries`）、`SpecialBuildingProductionModifiers`（大聖堂）、`Help` | 実装済み `TRAIT_HAGIA_SOPHIA`（僧院はゲームで確認済み） |
-| ビザンチン（文明） | 位階（Civ6 の位階から）: 航空以外の全戦闘ユニットが、国教の僧院 1 つにつき戦闘力 +2%、寺院 +3%、大聖堂 +5%、聖地 +10%（合計の上限 +50%）。陳腐化した僧院は数えないが、ユスティニアヌス1世なら僧院が陳腐化しないので残る | `FreePromotionSets`（`PROMOTION_RANKS`。昇進の `BuildingCombatPercents` の `bStateReligion`、聖地は 7 宗教の建物クラスを 1 つずつ、`iBuildingCombatMaxPercent` 50） | 実装済み `TRAIT_RANKS` |
+| ビザンチン（文明） | 位階（Civ6 の位階から）: 航空以外の全戦闘ユニットが、国教の僧院 1 つにつき戦闘力 +2%、寺院 +3%、大聖堂 +5%、聖地 +10%（合計の上限 +50%）。陳腐化した僧院は数えないが、ユスティニアヌス1世なら僧院が陳腐化しないので残る | `FreePromotionSets`（`PROMOTION_RANKS`。昇進の `ConditionalCombat/BuildingCombatPercents` の `bStateReligion`、聖地は 7 宗教の建物クラスを 1 つずつ、`ConditionalCombat/iBuildingCombatMaxPercent` 50） | 実装済み `TRAIT_RANKS` |
 | アショーカ | ダルマの勅令: 都市の宗教 1 つにつき、その都市で作ったユニットの経験値 +1（2026-11-28 に「国教の都市の幸福 +1・衛生 +1」から替えた） | `Religion/iExperience` | 実装済み、ゲームで確認済み `TRAIT_DHAMMA` |
 | スレイマン | 立法者（2026-11-28 に「大建築家スィナン」から改名。短縮名「立法」）: 大技術者の偉人ポイント +100%。自国の都市が文化で反乱・寝返りを起こさない。他国の文化による不満がない（2026-11-28） | `GreatPeopleClassRateModifiers`（大技術者）、`CultureFlip/bNoRevoltAndNoFlip`、`bNoForeignCultureAnger` | 実装済み、ゲームで確認済み `TRAIT_SINAN` |
 | オラニエ公ヴィレム1世 | 洪水線: 自国の領土では、交戦中の敵の陸上ユニットの移動コスト +1。自国の領土にいる交戦中の敵が毎ターン最大 HP の 10% を失う（50% まで） | `Borders/iEnemyMoveCost`、`Borders/EnemyAttrition` | 実装済み `TRAIT_RELIEF_OF_LEIDEN`（移動コストはゲームで確認済み。2026-11-22 に「ライデンの解放」から改名し、損耗をスターリンから移した） |
-| ブーディカ | 復讐の女王: 自分の都市を一度でも征服した文明との戦闘力 +25%。厭戦感情による不満がない。その相手との厭戦感情が生むはずの不満の割合 1% につき戦闘力 +1%（上限 +50%）（2026-11-28） | `iRevengeCombatPercent`、`iWarWearinessModifier` -100、`FreePromotionSets`（`bFreePromotionAllUnitCombats`）で昇進 `PROMOTION_REVENGE_QUEEN`（`iWarWearinessCombatPercent` 100・`iWarWearinessCombatMaxPercent` 50） | 実装済み、ゲームで確認済み `TRAIT_REVENGE_QUEEN` |
+| ブーディカ | 復讐の女王: 自分の都市を一度でも征服した文明との戦闘力 +25%。厭戦感情による不満がない。その相手との厭戦感情が生むはずの不満の割合 1% につき戦闘力 +1%（上限 +50%）（2026-11-28） | `iRevengeCombatPercent`、`iWarWearinessModifier` -100、`FreePromotionSets`（`bFreePromotionAllUnitCombats`）で昇進 `PROMOTION_REVENGE_QUEEN`（`ConditionalCombat/iWarWeariness` 100・`ConditionalCombat/iWarWearinessMax` 50） | 実装済み、ゲームで確認済み `TRAIT_REVENGE_QUEEN` |
 | ピョートル | 大使節団: その技術を持つ既知の文明 1 つにつき研究費 -10%（-75% まで） | `KnownTechCost` | 実装済み、ゲームで確認済み `TRAIT_GRAND_EMBASSY` |
 | ユリウス・カエサル | 来た、見た、勝った: 都市を征服すると全ユニットが全回復 | `Conquest/bHeal` | 実装済み、ゲームで確認済み `TRAIT_VENI_VIDI_VICI` |
 | マリ（文明） | サハラ交易: 首都の都市圏の砂漠 1 タイルにつき、首都の食料 +0.5・商業 +1（砂漠のタイルそのものは変わらない）。砂漠が交易網をつなぐ。砂漠のバイアス | `CapitalTerrainYieldPercents`（砂漠 食料 50・商業 100）、`TerrainTrades`（砂漠）、`StartBias/Terrains`（砂漠 10） | 実装済み `TRAIT_TRANS_SAHARAN` |
 | カルタゴ（文明） | 傭兵: 普通選挙なしで、資金でユニットを緊急生産できる。資金で緊急生産したユニットは経験値 +2（普通選挙で緊急生産した場合も）（2026-11-19） | `Hurrys`（`HURRY_GOLD`、`bUnitsOnly`、`iExperience` 2） | 実装済み `TRAIT_MERCENARIES` |
 | ド・ゴール | レジスタンス: 都市を占領される（破壊される）と、その近くにパルチザンが（人口 + 2）体現れる。首都で徴兵できるユニットで、都市の文化レベルに応じて戦闘術Ⅰ～Ⅵを持つ（2026-11-19。人口と文化レベルは占領される前のもの） | `PyOnCityLost` で `createPartisans` | 実装済み `TRAIT_RESISTANCE` |
-| ワシントン | ミニットマン: 戦争が始まると（交戦相手がいない状態から）、首都と人口 3 以上の都市に、その都市で徴兵できるユニットが 1 体ずつ現れる（2026-11-19。2026-11-28 に人口 5 → 3）。陸の戦闘ユニットに昇進「デラウェア渡河」（渡河の攻撃の -25% を打ち消す。2026-11-28）。全戦闘ユニットに昇進「自由の息子たち」（現在・かつての宗主国との戦闘力 +25%。数値は仮。2026-11-28） | `bAtWar` で `TRAIT_MINUTEMEN_WAR`、その `PyOnGained` で `createCityConscripts`。`FreePromotionSets` で `bRiver` だけの昇進 `PROMOTION_DELAWARE`、`bFreePromotionAllUnitCombats` で `PROMOTION_SONS_OF_LIBERTY`（`iFormerMasterCombatPercent` 25） | 実装済み `TRAIT_MINUTEMEN` |
+| ワシントン | ミニットマン: 戦争が始まると（交戦相手がいない状態から）、首都と人口 3 以上の都市に、その都市で徴兵できるユニットが 1 体ずつ現れる（2026-11-19。2026-11-28 に人口 5 → 3）。陸の戦闘ユニットに昇進「デラウェア渡河」（渡河の攻撃の -25% を打ち消す。2026-11-28）。全戦闘ユニットに昇進「自由の息子たち」（現在・かつての宗主国との戦闘力 +25%。数値は仮。2026-11-28） | `bAtWar` で `TRAIT_MINUTEMEN_WAR`、その `PyOnGained` で `createCityConscripts`。`FreePromotionSets` で `bRiver` だけの昇進 `PROMOTION_DELAWARE`、`bFreePromotionAllUnitCombats` で `PROMOTION_SONS_OF_LIBERTY`（`ConditionalCombat/iFormerMaster` 25） | 実装済み `TRAIT_MINUTEMEN` |
 | 徳川家康 | 天下泰平: 戦争が終わると（交戦相手がいなくなると）、20 ターン（ゲーム速度で変わる）泰平志向（全都市の文化 +50%、幸福 +1）を得る（2026-11-19。数値は仮） | `bAtWar` で `TRAIT_PAX_TOKUGAWA_WAR`、その `PyOnLost` で `gainTraitForTurns`（`TRAIT_PAX_TOKUGAWA_PEACE`） | 実装済み `TRAIT_PAX_TOKUGAWA` |
 | 朝鮮（文明） | 両班: ゲーム開始時から全都市で全専門家（聖職者・芸術家・科学者・商人・技術者・スパイ）の枠 +1。教育を得ると全専門家の枠が無制限になる（2026-11-21。名前は仮） | `SpecialistSlotChanges`（各 1）、`PrereqTech`（`TECH_EDUCATION`）で `TRAIT_MUNBAN`（文班。`SpecialistSlotChanges` 各 -1） | 実装済み、ゲームで確認済み `TRAIT_YANGBAN` |
 | 王建 | 後三国統一: 征服した都市のほかの文明の文化の 50% を自分の文化に移す。都市の文化による防御と建造物の防御を合計する（2026-11-21。新羅の帰順・甄萱の亡命を受け入れた統一。防衛志向・火車の守りと合わせる） | `Conquest/iCulturePercent` 50、`bStackCityDefense` | 実装済み、ゲームで確認済み `TRAIT_LATER_THREE_KINGDOMS` |
@@ -234,13 +234,13 @@ BtS の効果はそのままにして足す。
 | 神聖ローマ（文明） | 帝国諸侯: 最初の都市を建てると、5 タイル以内にドイツ（指導者はフリードリッヒ）が AI の初期ユニットを連れて参加し、永久同盟で同じチームになる。参加した AI の AI 補正は、どの難易度でも開拓者（最弱。生産・成長のコスト 160% など）（2026-11-23。強いので補正を最弱にした） | `FoundingVassal`（`CIVILIZATION_GERMANY`・`LEADER_FREDERICK`・`HANDICAP_SETTLER`・`iRange` 5） | 実装済み `TRAIT_IMPERIAL_ESTATES` |
 | マヤ（文明） | 長期暦: 神学を得た後、マヤ長期暦の周期（394 年。西暦 830・1224・1618・2012 年）が終わるたびに、偉人を 1 人選んで首都に出す（選んだ偉人は、全員を選ぶまで選べない。全員を選ぶとまた全員を選べる）。神学を得た次のターンから、右上の日付が長期暦になり、マウスを重ねると西暦が出る（Civ5 のマヤ。2026-11-23。2026-11-26 に、暦も偉人と同じ神学から切り替わるようにした。それまではゲーム開始時から長期暦だった） | `PyOnBeginTurn` の `chooseGreatPeopleByCalendar(pPlayer, eTrait, 'TECH_THEOLOGY', 394, 2012, 'TRAIT_LONG_COUNT_CALENDAR')`、子の `TRAIT_LONG_COUNT_CALENDAR`（マヤ暦志向、短縮名「紀」）の `bLongCountCalendar`。技術名は Python の 1 か所だけに書く | 実装済み `TRAIT_LONG_COUNT` |
 | ルーズヴェルト | 民主主義の兵器廠（短縮名「廠」）: 自国の都市にいるユニットを、行動ボタン「レンドリース」で平和な文明の首都に送る（積み荷も一緒、UnitAI は既定に戻る）。送ったユニットの生産コストの 50% を研究、25% を金として得る。送るたびに相手の態度（取引）+1、+4 まで（2026-11-26。数値は仮。財政難にさせる抜け道は防がない） | `LendLease`（`iResearchPercent` 50・`iGoldPercent` 25・`iAttitudeChange` 1） | 実装済み `TRAIT_ARSENAL_OF_DEMOCRACY` |
-| シャカ | 牛の角の陣（短縮名「角」）: 陸上の戦闘ユニットが、攻撃するときは相手の、守るときは自分の周囲にいる自軍の陸上ユニット（戦闘力 1 以上）1 体につき戦闘力 +1%、攻撃側の反対側の 3 タイル（背後）では +2%。1 タイル 10 体まで（横 4 タイルで最大 +40%、背後 3 タイルで +60%、計 +100%）。攻撃側のタイルは数えない。都市の攻撃・防御にも効く（2026-11-26。Civ6 の側面攻撃・支援から） | `FreePromotionSets`（`PROMOTION_BULL_HORNS`。昇進の `Encirclement` 1・2・10。陸上の 8 兵科と `DOMAIN_LAND`） | 実装済み、ゲームで確認済み `TRAIT_BULL_HORNS` |
+| シャカ | 牛の角の陣（短縮名「角」）: 陸上の戦闘ユニットが、攻撃するときは相手の、守るときは自分の周囲にいる自軍の陸上ユニット（戦闘力 1 以上）1 体につき戦闘力 +1%、攻撃側の反対側の 3 タイル（背後）では +2%。1 タイル 10 体まで（横 4 タイルで最大 +40%、背後 3 タイルで +60%、計 +100%）。攻撃側のタイルは数えない。都市の攻撃・防御にも効く（2026-11-26。Civ6 の側面攻撃・支援から） | `FreePromotionSets`（`PROMOTION_BULL_HORNS`。昇進の `ConditionalCombat/Encirclement` 1・2・10。陸上の 8 兵科と `DOMAIN_LAND`） | 実装済み、ゲームで確認済み `TRAIT_BULL_HORNS` |
 | ナポレオン | 大陸軍（短縮名「陸」）: 対仏大同盟 — 自分への態度が「激怒している」AI の文明 1 つにつき全ユニットの戦闘力 +20%、「いらだっている」1 つにつき +10%（上限 +60%。人間・自分のチームは数えない。交戦中かどうかは別に数えない）。大陸軍 — ユニットのままの大将軍と同じタイルにいる白兵戦・騎乗・攻城・銃兵ユニットと、その大将軍自身に昇進「大陸軍」（移動力 +1）（2026-11-26。数値は仮。カリスマ志向の態度 +1 と向きが逆なのは演出として残す） | `AttitudeCombatPercents`、`StackPromotions`（`UNITCLASS_GREAT_GENERAL` → `PROMOTION_GRANDE_ARMEE`、`bStackUnitsToo`） | 実装済み `TRAIT_GRANDE_ARMEE` |
 | クビライ | 大元ウルス（短縮名「元」）: 戦争で相手の首都を占領すると、相手の基本志向のうち持っていないものから 1 つをランダムに得る。相手を滅ぼすと、持っていない基本志向をすべて得る。ジャムチ（駅伝制）— 全都市の交易路 +1（2026-11-26。設計は 2026-11-25。渡るのは基本志向 11 個だけで、文明志向・指導者固有の志向はクセが強いので渡さない。`TraitGain/OnFriendly` は別の文明のために残す） | `TraitGain/bOnCapitalCapture`、`TraitGain/bOnElimination`、`iTradeRoutes` 1 | 実装済み `TRAIT_YUAN_ULUS` |
 | パカル2世 | 密集する都市国家（短縮名「邦」）: 都市どうしの最低距離 -1（間に 1 マスで建てられる）。余剰の衛生 2 につき、その都市の金 +1（2026-11-26 に 1 につき +1 から下げた。都市数の維持費を払い、狭い都市圏で余る拡張志向の衛生 +2 を生かす）。3 タイル以内にある自分のほかの都市 1 つにつき、その都市の研究 +1・文化 +1、首都では 2 倍（都市を詰めて建てる動機。2026-11-26。設計は 2026-11-25。数値は仮。バビロニアの `HealthyCommercePercents` は研究なので重複としない） | `iMinCityRangeChange` -1、`HealthyCommercePercents`（金 50）、`NearbyCityCommerce`（`iRange` 3・研究 1・文化 1・`bDoubleInCapital`） | 実装済み `TRAIT_CITY_STATES` |
 | エカチェリーナ2世 | 啓蒙専制（短縮名「啓」）: ポーランド分割 — 文化で上回った他国の都市は反乱が起きやすく（+100%）、1 回目の反乱で寝返る。エルミタージュ — 都市画面の偉人のプログレスバーをクリックすると、足りない偉人ポイントを 1 ポイントあたり 3 ゴールドで買い、その場で偉大な芸術家が生まれる（1 都市につき 1 ターンに 1 回）。金で芸術家を買い、国境の都市で傑作を使って隣の都市を寝返らせる（スターリンは諜報、ピョートルは技術と分ける。2026-11-26。設計は 2026-11-25。数値は仮） | `CultureFlip`（`bInstantFlip` 1・`iRevoltChance` 100）、`GreatPeopleHurry`（`iGoldPerPoint` 3・`UNITCLASS_ARTIST`） | 実装済み `TRAIT_ENLIGHTENED_ABSOLUTISM` |
 | 毛沢東 | 大躍進（短縮名「進」）: 国有化の代わりに固有の社会制度「大躍進」を採用できる。国有化の効果に加えて工房の生産 +1、決議とスパイによる社会制度の強制を受けない。採用している間は人民公社志向（短縮名「公」）を持つ: 小屋・集落・村・町を工房に替えると金（町で大商人の交易任務の平均の 4 分の 1。交易の利益 5 として `(iBaseTrade + iTradeMultiplier × 5) × 速度 / 4`、通常の速度で 375。村 40%・集落 15%・小屋 5%）、農地を工房に替えるとそのタイルの都市に生産（30 × `iTrainPercent`）。工房はほかの施設に変えられず、自分で略奪もできない（敵の略奪は BtS どおり）。都市の将来を売って、いまの工業を買う。共産主義の前は効果がない（承知の上。設計はユーザー、2026-11-25。2026-11-26） | 固有の社会制度 `CIVIC_GREAT_LEAP`（`ReplacedCivic` 国有化、`PrereqOrTraits`、`bNoForcedCivics`、`FreeTraits`）、`LockedImprovements`、`PyOnImprovementChanged` | 実装済み、ゲームで確認済み `TRAIT_GREAT_LEAP`・`TRAIT_PEOPLES_COMMUNE` |
-| シャルルマーニュ | 十二聖騎士（短縮名「聖騎士」）: 大将軍の代わりに固有の大将軍「聖騎士」が生まれる。『ローランの歌』『狂えるオルランド』の 12 人（ローラン、オリヴィエ、テュルパン、オジエ、ネーム、ルノー、アストルフォ、ブラダマンテ、ルッジェーロ、マルフィーザ、ブランディマルテ、ドゥドーネ）の名前が付き、13 人目からは名前なし。経験値 30・大将軍の昇進・武勇（毎ターン経験値 +1、100 まで）を持ち、陸上の軍事ユニットに無料でアップグレードできる（名前・経験値・昇進は残り、大将軍の能力は失う）。両方の作品にいる人物はフランス語の名前にした（2026-11-26） | `UniqueUnits`、`UnitClassUpgrades`、`FreePromotions`（大将軍の昇進は BtS で `iUpgradeDiscount` 100 なので無料）、`PyOnCreated`（`gainExperience`・`keepExperienceOnUpgrade`。大将軍が合流したユニットの扱いにして、アップグレードで経験値が 10 に切り捨てられないようにした）、昇進の `iFreeXPPerTurn`・`iFreeXPCap` | 実装済み `TRAIT_TWELVE_PALADINS` |
+| シャルルマーニュ | 十二聖騎士（短縮名「聖騎士」）: 大将軍の代わりに固有の大将軍「聖騎士」が生まれる。『ローランの歌』『狂えるオルランド』の 12 人（ローラン、オリヴィエ、テュルパン、オジエ、ネーム、ルノー、アストルフォ、ブラダマンテ、ルッジェーロ、マルフィーザ、ブランディマルテ、ドゥドーネ）の名前が付き、13 人目からは名前なし。経験値 30・大将軍の昇進・武勇（毎ターン経験値 +1、100 まで）を持ち、陸上の軍事ユニットに無料でアップグレードできる（名前・経験値・昇進は残り、大将軍の能力は失う）。両方の作品にいる人物はフランス語の名前にした（2026-11-26） | `UniqueUnits`、`UnitClassUpgrades`、`FreePromotions`（大将軍の昇進は BtS で `iUpgradeDiscount` 100 なので無料）、`PyOnCreated`（`gainExperience`・`keepExperienceOnUpgrade`。大将軍が合流したユニットの扱いにして、アップグレードで経験値が 10 に切り捨てられないようにした）、昇進の `FreeXP/iPerTurn`・`FreeXP/iCap` | 実装済み `TRAIT_TWELVE_PALADINS` |
 
 - 2026-11-15 に XML に入れた。文明志向は文明の `Traits`、指導者志向は指導者の `Traits` の 3 つ目。テキストは `CIV4GameText_ClaudeCivs.xml`。昇進は `PROMOTION_FLOWER_WAR`（花の戦争）・`PROMOTION_LONGSHIP`（ロングシップ）・`PROMOTION_SEA_RAIDER`（上陸の心得）・`PROMOTION_RAIDING`（略奪行）。フランスの無政府期間中の志向は `TRAIT_REVOLUTIONARY_FERVOR`（革命の熱狂）
 - 2 回目（2026-11-15）に入れた 34 件の仮の数値: 砂漠の移動 2 倍・防御 +25%、インカ・アラブ・エジプトのバイアス 1 タイルにつき +10%、馬のバイアス +50%、産業化 +10%、首都の建物 +50%、幹部 +50%、サラディンの建物 +50%、森の広がり +40、戦時の生産 +15%、山岳のダメージ 20%、銃火器・装甲 +25%、異教徒 +25%、損耗 10%（50% まで）、防衛 +10%、敵の厭戦感情 +50%
@@ -312,7 +312,7 @@ civfanatics での公開（`master` を枠組み、この Mod をその使用例
 - 戦闘の結果
   - 倒したユニットの戦闘力に比例した金（昇進。ブレヌス）
   - 他国の領土での略奪で経験値（昇進。ラグナル）
-  - 川の陸のタイルにいる船が陸のユニットを攻撃・捕獲できる（昇進 `bRiverAttack`。ヴァイキング。2026-11-28 に段階 1 の確認で判明し、まとまり B で実装）
+  - 川の陸のタイルにいる船が陸のユニットを攻撃・捕獲できる（昇進 `Movement/bRiverAttack`。ヴァイキング。2026-11-28 に段階 1 の確認で判明し、まとまり B で実装）
 - 都市の宗教の数（インド）: 宗教 1 つにつき商業 %、作ったユニットの経験値、偉人率。僧院なしで宣教師
 - 都市圏の地形・地形の特徴の数による建物の生産 %（指定した建物クラスか分類。エチオピアの宗教建築、クメールの世界遺産。数は Python にも公開）
 - 世界遺産の完成時（`CvCity::popOrder`）: 偉人ポイント × N ターン（ヴィクトリア）、ハンマーの ○% を文化に（ルイ14世）
@@ -325,7 +325,7 @@ civfanatics での公開（`master` を枠組み、この Mod をその使用例
 
 #### 段階 3: 状態を保存する仕組み（`master`。セーブデータが変わる）
 
-2026-11-28: 3 つとも実装し、ゲームで確認した（master `6dbc2cc` 宣戦した側の記録・`bDefensiveWar`・`iDenounceAttitudeChange`、`8aecc0a` かつての宗主国・`iFormerMasterCombatPercent`、`27a52f9` `FoundingVassal` の `CivilizationTypes`・`TraitGain/RandomBasic` の `iTurns` 0）。チャーチル・ガンディー・ワシントンを civ-design で書き換えた。神聖ローマの諸侯の文明は段階 4 で作る（そのとき `TRAIT_IMPERIAL_ESTATES` の `HandicapType` を外し、`CivilizationTypes` に諸侯を並べ、諸侯の指導者に `TraitGain/RandomBasic`（`iTurns` 0・`iCount` 1）の志向を持たせる）。
+2026-11-28: 3 つとも実装し、ゲームで確認した（master `6dbc2cc` 宣戦した側の記録・`bDefensiveWar`・`iDenounceAttitudeChange`、`8aecc0a` かつての宗主国・`ConditionalCombat/iFormerMaster`、`27a52f9` `FoundingVassal` の `CivilizationTypes`・`TraitGain/RandomBasic` の `iTurns` 0）。チャーチル・ガンディー・ワシントンを civ-design で書き換えた。神聖ローマの諸侯の文明は段階 4 で作る（そのとき `TRAIT_IMPERIAL_ESTATES` の `HandicapType` を外し、`CivilizationTypes` に諸侯を並べ、諸侯の指導者に `TraitGain/RandomBasic`（`iTurns` 0・`iCount` 1）の志向を持たせる）。
 
 - 戦争を宣言した側の記録と、`ConditionalFreeTraits` の条件「自分に宣戦した相手と交戦中」（チャーチル）。ガンディーの非難にも使う
 - チームごとのかつての宗主国の記録と、現在・かつての宗主国への戦闘力（ワシントン）
@@ -554,9 +554,9 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 #### ケルト
 
 - 文明のドルイドの森: そのまま
-- ブレヌス: 敗者に災いあれの昇進の、固定の金 +5（`iGoldFromCombat`）を替える
+- ブレヌス: 敗者に災いあれの昇進の、固定の金 +5（`CombatSpoils/iGold`）を替える
   1. 戦利品: 倒したユニットの基本の戦闘力 × 2 の金（ゲームの速度で調整。新しい昇進のタグ。蛮族も対象）
-  2. 身代金: 勝つたびに、負けた側の国庫の 5% を奪う（既存の `iCombatGoldStealPercent`。今は検証用の昇進だけが使っている。上限の `iCombatGoldStealMax` は固定値で時代についてこないので使わない）
+  2. 身代金: 勝つたびに、負けた側の国庫の 5% を奪う（既存の `CombatSpoils/iGoldStealPercent`。今は検証用の昇進だけが使っている。上限の `CombatSpoils/iGoldStealMax` は固定値で時代についてこないので使わない）
 - ブーディカ: 復讐の女王 +25%（`iRevengeCombatPercent`）はそのまま。足す:
   1. 厭戦感情による不満がない（既存の `iWarWearinessModifier` -100）
   2. その相手との厭戦感情の値に比例して、その相手への戦闘力 +%（上限 +50%）。値は `CvTeam::getWarWeariness`（不満が 0 でも数え続ける。戦争中は少しずつ減り、和平で 99% 減る）。新しい志向のタグで、`iRevengeCombatPercent` と同じく戦闘力の計算に入れる。式は実装のときに決める（例: 不満にするはずだった割合 → 戦闘力の %）。相手の `iEnemyWarWearinessModifier`（ガンディーの +100%）は入れない
@@ -607,20 +607,20 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `PROMOTION_ART_OF_WAR`（孫子の兵法） | 戦闘力 +10%、撤退率 +20%。状態の昇進 |
 | `PROMOTION_MOHIST_DEFENSE`（墨守） | 都市防御 +25%。状態の昇進 |
 | `TRAIT_BULL_HORNS`（牛の角の陣志向、短縮名「角」） | シャカの 3 つ目の志向。`FreePromotionSets` で、陸上の戦闘ユニット（弓兵・白兵戦・騎乗・偵察・銃・攻城・装甲・ヘリコプター。`DOMAIN_LAND` に絞る）に `PROMOTION_BULL_HORNS` |
-| `PROMOTION_BULL_HORNS`（牛の角の陣） | `Encirclement`: 横 1 体につき +1%、背後 +2%、1 タイル 10 体まで。`UnitCombats` は空でレベルアップでは選べない。アイコンは側面攻撃Ⅱの流用 |
+| `PROMOTION_BULL_HORNS`（牛の角の陣） | `ConditionalCombat/Encirclement`: 横 1 体につき +1%、背後 +2%、1 タイル 10 体まで。`UnitCombats` は空でレベルアップでは選べない。アイコンは側面攻撃Ⅱの流用 |
 | `TRAIT_GRANDE_ARMEE`（大陸軍志向、短縮名「陸」） | ナポレオンの 3 つ目の志向。`AttitudeCombatPercents`（激怒 +20%・いらだち +10%・上限 60）と `StackPromotions`（大将軍と同じタイルの白兵戦・騎乗・攻城・銃兵に `PROMOTION_GRANDE_ARMEE`、`bStackUnitsToo` で大将軍自身にも） |
 | `PROMOTION_GRANDE_ARMEE`（大陸軍） | 移動力 +1。`UnitCombats` は空でレベルアップでは選べない。アイコンは機動力Ⅰの流用 |
 | `TRAIT_YUAN_ULUS`（大元ウルス志向、短縮名「元」） | クビライの 3 つ目の志向。`iTradeRoutes` 1、`TraitGain/bOnCapitalCapture` 1、`TraitGain/bOnElimination` 1。Help は書かない（3 つともタグの説明文が出る） |
 | `TRAIT_FOUR_QUARTERS`（四方世界の王志向、短縮名「四」） | 大キュロスの 3 つ目の志向（`TRAIT_TOLERANCE` の置き換え。番号は同じ）。`PyOnCityAcquired`（`bConquest` で蛮族以外なら `startGoldenAge(pPlayer, 50)`）、`PyOnPlayerEliminated`（`startGoldenAge(pPlayer)`）。Help `TXT_KEY_TRAIT_FOUR_QUARTERS_HELP` |
 | `TRAIT_DARIC`（ダレイコス金貨志向、短縮名「貨」） | ダレイオス1世の 3 つ目の志向。`Deals`（`bBuyCities` 1、`iGoldValueModifier` 25）、`iInflationModifier` -50 |
-| `PROMOTION_GOLDEN_EMPIRE`（黄金の帝国） | `iGoldenAgeAdvantageCombatPercent` 20。黄金の帝国志向の `FreePromotionSets` で、航空以外の全戦闘ユニット（偵察・弓兵・騎乗・白兵戦・攻城・銃・装甲・ヘリコプター・海洋）に付く。`UnitCombats` は空でレベルアップでは選べない。アイコンは戦闘Ⅰの流用 |
+| `PROMOTION_GOLDEN_EMPIRE`（黄金の帝国） | `ConditionalCombat/iGoldenAgeAdvantage` 20。黄金の帝国志向の `FreePromotionSets` で、航空以外の全戦闘ユニット（偵察・弓兵・騎乗・白兵戦・攻城・銃・装甲・ヘリコプター・海洋）に付く。`UnitCombats` は空でレベルアップでは選べない。アイコンは戦闘Ⅰの流用 |
 | `SPELL_LIANHENG`（連衡） | 張儀だけ。戦争中の文明の都市で、その文明と和平し、張儀は消える |
 | `TRAIT_GREAT_LEAP`（大躍進志向、短縮名「進」） | 毛沢東の 3 つ目の志向。中身はなく、`CIVIC_GREAT_LEAP` の `PrereqOrTraits` の対象（説明文は固有の社会制度の行が出る） |
 | `CIVIC_GREAT_LEAP`（大躍進） | 国有化の複製（共産主義、`ReplacedCivic` 国有化）。工房の産出を食料 +1・生産 +1 に（国有化は食料 +1）。`bNoForcedCivics` 1、`FreeTraits` で人民公社志向 |
 | `TRAIT_PEOPLES_COMMUNE`（人民公社志向、短縮名「公」） | `LockedImprovements`（工房）、`PyOnImprovementChanged`（金・生産とメッセージ `TXT_KEY_PEOPLES_COMMUNE_GOLD`・`_PRODUCTION`。生産は `gainImprovementProduction` で、都市画面の内訳に「施設の転換により」の行）。Help `TXT_KEY_TRAIT_PEOPLES_COMMUNE_HELP` |
 | `TRAIT_TWELVE_PALADINS`（十二聖騎士志向、短縮名「聖騎士」） | シャルルマーニュの 3 つ目の志向。`UniqueUnits` で大将軍を聖騎士に置き換える。`Help` に聖騎士の経験値・アップグレードを書いた |
 | `UNIT_PALADIN`（聖騎士） | 大将軍の複製（合流・定住・陸軍士官学校、グラフィックとボタンも同じ）。`UniqueNames` 12 人（`TXT_KEY_PALADIN_*`）、`UnitClassUpgrades` は陸上で戦闘力と兵科を持つ 36 クラス（偵察・白兵戦・銃・弓兵・騎乗・装甲・ヘリコプター・攻城）、`FreePromotions` 大将軍・武勇、`PyOnCreated` `(gainExperience(pUnit, 30), keepExperienceOnUpgrade(pUnit))` |
-| `PROMOTION_VALOR`（武勇） | `iFreeXPPerTurn` 1、`iFreeXPCap` 100。`UnitCombats` は空でレベルアップでは選べない。アイコンは統率の流用 |
+| `PROMOTION_VALOR`（武勇） | `FreeXP/iPerTurn` 1、`FreeXP/iCap` 100。`UnitCombats` は空でレベルアップでは選べない。アイコンは統率の流用 |
 | `TRAIT_HUMAN_SACRIFICE`（人身供犠志向、短縮名「供犠」） | アステカの文明の志向（`TRAIT_CHINAMPA` の置き換え。チナンパの志向は XML に残し、誰も持たない）。`FreePromotionSets` で `UNITCLASS_WORKER` に `PROMOTION_FORCED_LABOR`。`Help` でマセワリの生贄を説明 |
 | `PROMOTION_FORCED_LABOR`（強制労働） | `bForcedLabor` 1。名前のキーは `TXT_KEY_PROMOTION_FORCED_LABOR_NAME`（`TXT_KEY_PROMOTION_FORCED_LABOR` は master の説明の行）。ボタンは側面攻撃Ⅰ（検証用昇進の複製のまま） |
 | `UNIT_AZTEC_MACEHUALLI`（マセワリ） | アステカの固有の労働者（検証用労働者の複製）。生産の加速 20 + 1×人口、交易任務 20 + 5×交易の利益、傑作 文化 30、`iGreatWorkOccupationTurns` 1。ペディアは労働者のもの |
