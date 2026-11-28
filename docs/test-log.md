@@ -244,3 +244,4 @@
 - 2026-11-29: 志向の Schema の見出しのコメントと 10 個のノード（`Religion`・`GoldenAge`・`Reveal`・`TraitGain`・`Events`・`Regions`・`Borders`・`Barbarian`・`FeatureEffects`・`Water`）への変換後、検証用志向の読み込みと説明文をゲーム内で確認した
 - 2026-11-29: 昇進の Schema の見出しと 8 個のノード、建物・ユニットの `CityPrereqs`・建物の `TechChanges` への変換後、検証用の昇進・ユニット・建物をゲーム内で確認した
 - 2026-11-29: ゲーム開始時に使える志向のプレイヤーがいない固有資源を取り除く処理（`removeUnusedTraitBonuses`）と、コンソールの `ct.bonus()`（資源の数・位置・候補のタイル数）をゲーム内で確認した
+- 2026-11-29: モンゴルの名馬 `BONUS_FAMOUS_HORSE`（畜産なしで見える、移動、ユニット・文化圏で止まって馬に変わる）と騎馬の民の `Reveal/Bonuses` をゲーム内で確認した。初期の数は後で再検討（Pangaea の標準で `iTilesPer` 100 のとき 2 頭、いまは 50）

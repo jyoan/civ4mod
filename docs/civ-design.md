@@ -90,6 +90,7 @@ BtS の効果はそのままにして足す。
 | `UpgradeAnywhereUnitCombats` の白兵戦・銃火器 | 誰も持たない（2026-11-28 にフリードリッヒから外した） |
 | 全戦闘ユニットへの `ConditionalCombat/iStrongerEnemy` の昇進 | フリードリッヒ |
 | 騎乗ユニットへの `ConditionalCombat/BonusCombatPercents`（馬）の昇進 | モンゴル |
+| 移動する資源（`BonusInfo/Wander`）、`Reveal/Bonuses` の馬 | モンゴル |
 | 昇進の `ConditionalCombat/iOtherReligion`・`ConditionalCombat/iStateReligionCityAttack` | イザベル |
 | `NoObsolescence/BuildingClasses` の城壁・城 | ギルガメッシュ |
 | `bNewCityStateReligion`、`bOtherReligionsToCapital` | ザラ・ヤコブ |
@@ -173,7 +174,7 @@ BtS の効果はそのままにして足す。
 | ドイツ（文明） | 産業化: 鉄があれば全都市の生産 +5%、石炭 +10%、石油 +10%（2026-11-28 に「産業主義で +10%」から替えた。`TRAIT_INDUSTRIAL_POWER` は誰も持たない） | `ConditionalFreeTraits` の `PrereqBonus` で `TRAIT_INDUSTRY_IRON`・`_COAL`・`_OIL`（`YieldModifiers`） | 実装済み、ゲームで確認済み `TRAIT_INDUSTRIALIZATION` |
 | エジプト（文明） | ナイルの賜物: 氾濫原 生産 +1、不衛生なし。氾濫原のバイアス。工学で労働者が運河を掘れる（自国の領土で、川か湖につながる辺。沿った平地の砂漠は氾濫原に。どのタイルも川の辺は 3 本まで） | `FeatureEffects/YieldChangeList`、`FeatureEffects/HealthChanges`、`StartBias/Features`、作業 `BUILD_NILE_CANAL_*`（`RiverEdge`・`RiverFeature`・`iMaxPlotRiverEdges` 3、`iTime` 1000） | 実装済み `TRAIT_NILE`。運河のボタンは仮（農場） |
 | ロシア（文明） | 広大な大地: 都市圏の半径 +1（3。文化レベルの条件なし）、ツンドラ・雪原の食料 +1（2026-11-28 に文化圏 +1 から替えた。アンコールの効果を移した） | `iCityRadiusChange`、`TerrainYieldChanges` | 実装済み、ゲームで確認済み `TRAIT_VAST_LAND` |
-| モンゴル（文明） | 騎馬の民: 牧草地 食料 +1、騎乗ユニットの経験値 +2。馬のバイアス。騎乗ユニットに昇進「駿馬」: 馬 1 つにつき戦闘力 +10%（輸入した馬も数える。上限 +50%）（2026-11-28） | `ImprovementYieldChanges`、`UnitCombatFreeExperiences`、`StartBias/BonusBiases`、`FreePromotionSets`（`PROMOTION_FINE_HORSES`。`ConditionalCombat/BonusCombatPercents`・`ConditionalCombat/iBonusCombatMaxPercent`） | 実装済み `TRAIT_HORSE_PEOPLE` |
+| モンゴル（文明） | 騎馬の民: 牧草地 食料 +1、騎乗ユニットの経験値 +2。馬のバイアス。騎乗ユニットに昇進「駿馬」: 馬 1 つにつき戦闘力 +10%（輸入した馬も数える。上限 +50%）（2026-11-28）。移動する固有の資源「名馬」: 5 ターンごとに 3 タイル以内へ移り、モンゴルの文化圏に入るかモンゴルのユニットが同じタイルで手番を終えると馬になる。馬と名馬は畜産なしで見える（2026-11-29） | `ImprovementYieldChanges`、`UnitCombatFreeExperiences`、`StartBias/BonusBiases`、`FreePromotionSets`（`PROMOTION_FINE_HORSES`。`ConditionalCombat/BonusCombatPercents`・`ConditionalCombat/iBonusCombatMaxPercent`）、`Reveal/Bonuses`、資源 `BONUS_FAMOUS_HORSE`（`PrereqOrTraits`・`Wander`） | 実装済み `TRAIT_HORSE_PEOPLE` |
 | ローマ（文明） | アッピア街道: 自国の領土の道路・鉄道の移動コスト -50%（道路で 2 倍進める）。都市を建設すると、陸路 6 タイル以内で首都とつながるなら首都までの道路が最初から敷かれる（技術は不要。Civ6 のローマの能力から。2026-11-23） | `Borders/iRouteMovementModifier`、`PyOnCityFounded` の `buildRouteToCapital(pCity, 'ROUTE_ROAD', 6)` | 実装済み `TRAIT_APPIAN_WAY` |
 | アウグストゥス | パクス・ロマーナ: 首都にある建物を他の都市で建てるとき生産 +50%（2026-11-17 にローマの文明志向から移した） | `iCapitalBuildingProductionModifier` | 実装済み `TRAIT_PAX_ROMANA` |
 | ポルトガル（文明） | 大航海時代: そのターンに初めて見えた海外の陸地 1 タイルにつき、旧世界なら金 +1・研究 +1、新世界なら金 +2・研究 +2（ターンの終わりにまとめて。端数は持ち越し）。艦船に歩哨（2026-11-22 に作り直した。歩哨のほかの前の内容はスペインへ移した。地図によって弱く、外洋に出られるのも遅いので数値は大きめ。数値は仮） | `ExplorationRewards`（`EXPLORE_PLOT_OVERSEAS_OLD_WORLD` 金・研究 100、`EXPLORE_PLOT_OVERSEAS_NEW_WORLD` 金・研究 200）、`FreePromotionSets`（`PROMOTION_SENTRY`） | 実装済み `TRAIT_AGE_OF_DISCOVERY` |
@@ -338,6 +339,7 @@ civfanatics での公開（`master` を枠組み、この Mod をその使用例
 2026-11-28: アステカを作った（master `7cbe66d` 昇進の `bForcedLabor`・ユニットの `iGreatWorkOccupationTurns`。civ-design で人身供犠志向とマセワリ）。
 2026-11-28: アメリカを作った（master `b304722` 志向の `FoundingOverlord`・`iTributeDemandTurns`。civ-design で独立宣言志向と宗主国の「本国」）。
 2026-11-28: エジプトを作った（master `e33e8fb` 作業の `RiverEdge`・`RiverFeature`・`iMaxPlotRiverEdges`。都市を堀で囲めないよう、どのタイルも川の辺は 3 本まで。civ-design でナイルの賜物に運河の作業 4 つ）。
+2026-11-29: モンゴルを作った（master `e68963f` 資源の `Wander`。civ-design で名馬 `BONUS_FAMOUS_HORSE` と騎馬の民の `Reveal/Bonuses`）。
 
 - アステカ: 労働者の小さな偉人化と強制労働
 - アメリカ: 宗主国のダミー文明と独立戦争の黄金期
@@ -483,9 +485,11 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 #### モンゴル
 
 - 文明の騎馬の民: 牧草地の食料 +1、騎乗ユニットの経験値 +2、馬のバイアスはそのまま。移動する固有の資源「名馬」を足す
-  - 既存の `BonusInfo/PrereqOrTraits`（モンゴルだけが見えて使える。モンゴルがゲームにいるときだけ置かれる）。数は BtS の配置の設定で 2〜4
-  - 新しい汎用の `BonusInfo` のタグ（DLL。同期した乱数）: N ターンごとに、同じ地域の M タイル以内のランダムな置ける場所（`CvPlot::canHaveBonus`、その資源の地形。雪原には行かない）へ移る。陸か海かを明示するフラグ。使えるプレイヤーの領土に入ったときに変わる資源（馬）
+  - 既存の `BonusInfo/PrereqOrTraits`（モンゴルだけが見えて使える。モンゴルがゲームにいるときだけ置かれる）。数は BtS の配置の設定で、地図の大きさに比例する（`iTilesPer` 50（250・100 では少なかったので 2026-11-29 に増やした。Pangaea の標準は 64 × 40 で 100 のとき 2 頭）・`iConstAppearance` 100・`iRandApp1` 50。地図は文明より先に作られるので `iPlayer` は効かない。ユーザーが 2026-11-29 に地図の大きさに合わせる案を選んだ）。分類は `BONUSCLASS_GENERAL`、`iUnique` 3、`bNoRiverSide` 0（馬の複製のままだと、分類 RUSH の 4 タイル以内に馬・鉄などがあると置けず、配置の最後なので標準の地図でも 1 頭しか置けなかった）。使い切りで置き直さない。モンゴルがいないゲームでは開始時に取り除く（`removeUnusedTraitBonuses`）
+  - 新しい汎用の `BonusInfo` のタグ（DLL。同期した乱数）: N ターンごとに、同じ地域の M タイル以内のランダムな置ける場所（`CvPlot::canHaveBonus`、その資源の地形。雪原には行かない）へ移る。使えるプレイヤーの領土に入ったときに変わる資源（馬）。陸か海かのフラグは同じ地域の判定で足りるので作らなかった。実装は `Wander`（`iTurns` 5・`iRange` 3・`SettleBonus`）
   - 止まるのはモンゴルの文化圏の中だけ（モンゴルの国境が広がって覆ったときも）。ほかの文化圏は通り抜ける
+  - モンゴルのユニットが同じタイルで手番を終えても止まる（`bStopUnit`。文化圏の外でも馬になる）
+  - `TechReveal` は畜産のまま、騎馬の民の `Reveal/Bonuses` で馬と名馬を畜産なしで見せる
 - 戦闘: 新しい昇進のタグ「資源 1 つにつき戦闘力 +X%（上限あり）」を、`FreePromotionSets` で騎乗ユニットに配る。輸入した馬も数える（交易画面の数、`getNumAvailableBonuses`）
 - 指導者: そのまま
 

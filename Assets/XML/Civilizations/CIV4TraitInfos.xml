@@ -2074,6 +2074,12 @@
 					</FreePromotionUnitCombats>
 				</FreePromotionSet>
 			</FreePromotionSets>
+			<Reveal>
+				<Bonuses>
+					<BonusType>BONUS_HORSE</BonusType>
+					<BonusType>BONUS_FAMOUS_HORSE</BonusType>
+				</Bonuses>
+			</Reveal>
 			<StartBias>
 				<BonusBiases>
 					<StartBiasBonus>
