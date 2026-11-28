@@ -3564,134 +3564,14 @@ bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iUpgradeDiscount, "iUpgradeDiscount");
 	pXML->GetChildXmlValByName(&m_iExperiencePercent, "iExperiencePercent");
 	pXML->GetChildXmlValByName(&m_iKamikazePercent, "iKamikazePercent");
-	pXML->GetChildXmlValByName(&m_iExpireChance, "iExpireChance");
-	pXML->GetChildXmlValByName(&m_bRemovedByCombat, "bRemovedByCombat");
-	// PromotionVictory and PromotionCombatApply name a promotion, so they are read in readPass2
-	pXML->GetChildXmlValByName(&m_iPromotionVictoryChance, "iPromotionVictoryChance", 100);
-	pXML->GetChildXmlValByName(&m_bRemovedWhenHealed, "bRemovedWhenHealed");
-	pXML->GetChildXmlValByName(&m_iPromotionCombatApplyChance, "iPromotionCombatApplyChance", 100);
-	pXML->GetChildXmlValByName(&m_iFreeXPPerTurn, "iFreeXPPerTurn");
-	pXML->GetChildXmlValByName(&m_iFreeXPCap, "iFreeXPCap", 100);
-	pXML->GetChildXmlValByName(&m_iGoldFromCombat, "iGoldFromCombat");
-	pXML->GetChildXmlValByName(&m_iCombatCapturePercent, "iCombatCapturePercent");
-	pXML->GetChildXmlValByName(&m_iCombatHealPercent, "iCombatHealPercent");
-	pXML->GetChildXmlValByName(&m_iEnslavementChance, "iEnslavementChance");
-	pXML->GetChildXmlValByName(szTextVal, "EnslavedUnitClass");
-	m_iEnslavedUnitClass = pXML->FindInInfoClass(szTextVal);
-
-	// EnslavementUnitClasses: <EnslavementUnitClass> with the loser's UnitClassType and the EnslavedUnitClass it becomes
-	// (NONE: not enslaved)
-	m_aiEnslavementUnitClassType.clear();
-	m_aiEnslavementUnitClassEnslaved.clear();
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "EnslavementUnitClasses"))
-	{
-		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "EnslavementUnitClass"))
-		{
-			do
-			{
-				pXML->GetChildXmlValByName(szTextVal, "UnitClassType");
-				int iLoserUnitClass = pXML->FindInInfoClass(szTextVal);
-				pXML->GetChildXmlValByName(szTextVal, "EnslavedUnitClass");
-				int iEnslavedUnitClass = pXML->FindInInfoClass(szTextVal);
-				if (iLoserUnitClass > -1)
-				{
-					m_aiEnslavementUnitClassType.push_back(iLoserUnitClass);
-					m_aiEnslavementUnitClassEnslaved.push_back(iEnslavedUnitClass);
-				}
-			}
-			while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "EnslavementUnitClass"));
-
-			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-		}
-
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-
-	pXML->GetChildXmlValByName(&m_iCombatGoldStealPercent, "iCombatGoldStealPercent");
-	pXML->GetChildXmlValByName(&m_iCombatGoldStealMax, "iCombatGoldStealMax");
-	pXML->GetChildXmlValByName(&m_iCombatPromotionStealChance, "iCombatPromotionStealChance");
-	pXML->GetChildXmlValByName(&m_iCombatPercentInBorders, "iCombatPercentInBorders");
-	pXML->GetChildXmlValByName(&m_iCombatPercentOverseas, "iCombatPercentOverseas");
-	pXML->GetChildXmlValByName(&m_iOtherReligionCombatPercent, "iOtherReligionCombatPercent");
-	pXML->GetChildXmlValByName(&m_iGoldenAgeAdvantageCombatPercent, "iGoldenAgeAdvantageCombatPercent");
-	pXML->GetChildXmlValByName(&m_iStateReligionCityAttack, "iStateReligionCityAttack");
+	// Tags of the mod outside the nodes
 	pXML->GetChildXmlValByName(&m_bRivalTerritory, "bRivalTerritory");
-	pXML->GetChildXmlValByName(&m_bRiverNavigation, "bRiverNavigation");
-	pXML->GetChildXmlValByName(&m_bFreeEmbark, "bFreeEmbark");
-	pXML->GetChildXmlValByName(&m_bPillageNoMoveCost, "bPillageNoMoveCost");
-	pXML->GetChildXmlValByName(&m_iPillageHealPercent, "iPillageHealPercent");
-	pXML->GetChildXmlValByName(&m_iPillageExperience, "iPillageExperience");
-
-	pXML->GetChildXmlValByName(&m_iRiverCrossingDamagePercent, "iRiverCrossingDamagePercent");
 	pXML->GetChildXmlValByName(&m_bNoDamagePenalty, "bNoDamagePenalty");
 	pXML->GetChildXmlValByName(&m_bChooseGoody, "bChooseGoody");
 	pXML->GetChildXmlValByName(&m_bHiddenNationality, "bHiddenNationality");
+	pXML->GetChildXmlValByName(&m_bForcedLabor, "bForcedLabor");
 	// BonusAffinities (added by this mod): resolved in readPass3(), after the bonuses are loaded
 	readTypeStringValueList(pXML, "BonusAffinities", "BonusAffinity", "BonusType", "iAffinity", m_aszBonusAffinityTypes, m_aiBonusAffinityValues);
-
-	// AttackFromTerrains, AttackFromFeatures (added by this mod): the terrains and features are loaded before the promotions
-	readTypeValueList(pXML, "AttackFromTerrains", "AttackFromTerrain", "TerrainType", "iAttackFromTerrain", GC.getNumTerrainInfos(), m_aiAttackFromTerrainPercent);
-	readTypeValueList(pXML, "AttackFromFeatures", "AttackFromFeature", "FeatureType", "iAttackFromFeature", GC.getNumFeatureInfos(), m_aiAttackFromFeaturePercent);
-
-	// BonusCombatPercents (added by this mod): resolved in readPass3(), after the bonuses are loaded
-	readTypeStringValueList(pXML, "BonusCombatPercents", "BonusCombatPercent", "BonusType", "iCombatPercent", m_aszBonusCombatTypes, m_aiBonusCombatValues);
-	pXML->GetChildXmlValByName(&m_iBonusCombatMaxPercent, "iBonusCombatMaxPercent");
-	pXML->GetChildXmlValByName(&m_iWarWearinessCombatPercent, "iWarWearinessCombatPercent");
-	pXML->GetChildXmlValByName(&m_iWarWearinessCombatMaxPercent, "iWarWearinessCombatMaxPercent");
-	pXML->GetChildXmlValByName(&m_iStrongerEnemyCombatPercent, "iStrongerEnemyCombatPercent");
-	pXML->GetChildXmlValByName(&m_iFormerMasterCombatPercent, "iFormerMasterCombatPercent");
-	pXML->GetChildXmlValByName(&m_iCombatGoldPerStrength, "iCombatGoldPerStrength");
-	pXML->GetChildXmlValByName(&m_bRiverAttack, "bRiverAttack");
-	pXML->GetChildXmlValByName(&m_bForcedLabor, "bForcedLabor");
-
-	// BuildingCombatPercents (added by this mod): the building classes and special buildings are resolved in readPass3()
-	m_aiBuildingCombatBuildingClass.clear();
-	m_aiBuildingCombatSpecialBuilding.clear();
-	m_aiBuildingCombatPercent.clear();
-	m_aiBuildingCombatStateReligion.clear();
-	m_aszBuildingCombatBuildingClassTypes.clear();
-	m_aszBuildingCombatSpecialBuildingTypes.clear();
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "BuildingCombatPercents"))
-	{
-		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "BuildingCombatPercent"))
-		{
-			do
-			{
-				CvString szBuildingClass = "";
-				CvString szSpecialBuilding = "";
-				int iBuildingCombatPercent = 0;
-				bool bStateReligion = false;
-
-				pXML->GetChildXmlValByName(szBuildingClass, "BuildingClassType");
-				pXML->GetChildXmlValByName(szSpecialBuilding, "SpecialBuildingType");
-				pXML->GetChildXmlValByName(&iBuildingCombatPercent, "iCombatPercent");
-				pXML->GetChildXmlValByName(&bStateReligion, "bStateReligion");
-
-				if (iBuildingCombatPercent != 0 && (!szBuildingClass.empty() || !szSpecialBuilding.empty()))
-				{
-					m_aszBuildingCombatBuildingClassTypes.push_back(szBuildingClass);
-					m_aszBuildingCombatSpecialBuildingTypes.push_back(szSpecialBuilding);
-					m_aiBuildingCombatPercent.push_back(iBuildingCombatPercent);
-					m_aiBuildingCombatStateReligion.push_back(bStateReligion ? 1 : 0);
-				}
-			}
-			while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "BuildingCombatPercent"));
-
-			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-		}
-
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-	pXML->GetChildXmlValByName(&m_iBuildingCombatMaxPercent, "iBuildingCombatMaxPercent", -1);
-
-	// Encirclement (added by this mod): iSidePercent, iRearPercent, iMaxUnitsPerPlot
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Encirclement"))
-	{
-		pXML->GetChildXmlValByName(&m_iEncirclementSidePercent, "iSidePercent");
-		pXML->GetChildXmlValByName(&m_iEncirclementRearPercent, "iRearPercent");
-		pXML->GetChildXmlValByName(&m_iEncirclementMaxUnitsPerPlot, "iMaxUnitsPerPlot", -1);
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
 
 	// FeatureSpreads (added by this mod): the features are loaded before the promotions
 	m_aiFeatureSpreadFeature.clear();
@@ -3735,46 +3615,208 @@ bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 
-	// ImpassablePlotPassages: terrains and features are loaded before promotions
+	// The nodes of the promotion tags (added by this mod). The defaults are set first, because a left out node reads nothing
+	m_iPromotionVictoryChance = 100;
+	m_iPromotionCombatApplyChance = 100;
+	m_iFreeXPCap = 100;
+	m_iEnslavedUnitClass = NO_UNITCLASS;
+	m_iBuildingCombatMaxPercent = -1;
+	m_aiEnslavementUnitClassType.clear();
+	m_aiEnslavementUnitClassEnslaved.clear();
+	m_aiBuildingCombatBuildingClass.clear();
+	m_aiBuildingCombatSpecialBuilding.clear();
+	m_aiBuildingCombatPercent.clear();
+	m_aiBuildingCombatStateReligion.clear();
+	m_aszBuildingCombatBuildingClassTypes.clear();
+	m_aszBuildingCombatSpecialBuildingTypes.clear();
 	m_aiImpassablePlotPassageTerrain.clear();
 	m_aiImpassablePlotPassageFeature.clear();
 	m_aiImpassablePlotPassageDamage.clear();
 	m_aiImpassablePlotPassageMoveCost.clear();
 	m_aiImpassablePlotPassageRemoveFeature.clear();
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "ImpassablePlotPassages"))
+
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Expire"))
 	{
-		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "ImpassablePlotPassage"))
+		pXML->GetChildXmlValByName(&m_iExpireChance, "iChance");
+		pXML->GetChildXmlValByName(&m_bRemovedByCombat, "bByCombat");
+		pXML->GetChildXmlValByName(&m_bRemovedWhenHealed, "bWhenHealed");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	// CombatPromotions: Victory and Apply name a promotion, so they are read in readPass2
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CombatPromotions"))
+	{
+		pXML->GetChildXmlValByName(&m_iPromotionVictoryChance, "iVictoryChance", 100);
+		pXML->GetChildXmlValByName(&m_iPromotionCombatApplyChance, "iApplyChance", 100);
+		pXML->GetChildXmlValByName(&m_iCombatPromotionStealChance, "iStealChance");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "FreeXP"))
+	{
+		pXML->GetChildXmlValByName(&m_iFreeXPPerTurn, "iPerTurn");
+		pXML->GetChildXmlValByName(&m_iFreeXPCap, "iCap", 100);
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CombatSpoils"))
+	{
+		pXML->GetChildXmlValByName(&m_iGoldFromCombat, "iGold");
+		pXML->GetChildXmlValByName(&m_iCombatGoldStealPercent, "iGoldStealPercent");
+		pXML->GetChildXmlValByName(&m_iCombatGoldStealMax, "iGoldStealMax");
+		pXML->GetChildXmlValByName(&m_iCombatGoldPerStrength, "iGoldPerStrength");
+		pXML->GetChildXmlValByName(&m_iCombatCapturePercent, "iCapturePercent");
+		pXML->GetChildXmlValByName(&m_iCombatHealPercent, "iHealPercent");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Enslavement"))
+	{
+		pXML->GetChildXmlValByName(&m_iEnslavementChance, "iChance");
+		pXML->GetChildXmlValByName(szTextVal, "EnslavedUnitClass");
+		m_iEnslavedUnitClass = pXML->FindInInfoClass(szTextVal);
+		// UnitClasses: <EnslavementUnitClass> with the loser's UnitClassType and the EnslavedUnitClass it becomes
+		// (NONE: not enslaved)
+		m_aiEnslavementUnitClassType.clear();
+		m_aiEnslavementUnitClassEnslaved.clear();
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "UnitClasses"))
 		{
-			do
+			if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "EnslavementUnitClass"))
 			{
-				int iTerrain;
-				int iFeature;
-				int iDamage;
-				int iMoveCost = 0;
-				bool bRemoveFeature = false;
-
-				pXML->GetChildXmlValByName(szTextVal, "TerrainType");
-				iTerrain = pXML->FindInInfoClass(szTextVal);
-				pXML->GetChildXmlValByName(szTextVal, "FeatureType");
-				iFeature = pXML->FindInInfoClass(szTextVal);
-				pXML->GetChildXmlValByName(&iDamage, "iDamagePercent");
-				pXML->GetChildXmlValByName(&iMoveCost, "iExtraMoveCost");
-				pXML->GetChildXmlValByName(&bRemoveFeature, "bRemoveFeature");
-
-				if (iTerrain > -1 || iFeature > -1)
+				do
 				{
-					m_aiImpassablePlotPassageTerrain.push_back(iTerrain);
-					m_aiImpassablePlotPassageFeature.push_back(iFeature);
-					m_aiImpassablePlotPassageDamage.push_back(std::max(0, iDamage));
-					m_aiImpassablePlotPassageMoveCost.push_back(std::max(0, iMoveCost));
-					m_aiImpassablePlotPassageRemoveFeature.push_back(bRemoveFeature ? 1 : 0);
+					pXML->GetChildXmlValByName(szTextVal, "UnitClassType");
+					int iLoserUnitClass = pXML->FindInInfoClass(szTextVal);
+					pXML->GetChildXmlValByName(szTextVal, "EnslavedUnitClass");
+					int iEnslavedUnitClass = pXML->FindInInfoClass(szTextVal);
+					if (iLoserUnitClass > -1)
+					{
+						m_aiEnslavementUnitClassType.push_back(iLoserUnitClass);
+						m_aiEnslavementUnitClassEnslaved.push_back(iEnslavedUnitClass);
+					}
 				}
+				while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "EnslavementUnitClass"));
+
+				gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 			}
-			while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "ImpassablePlotPassage"));
 
 			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 		}
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
 
+	// ConditionalCombat: combat percents under conditions. The terrains and features are loaded before the promotions; the
+	// bonuses, building classes and special buildings are resolved in readPass3()
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "ConditionalCombat"))
+	{
+		pXML->GetChildXmlValByName(&m_iCombatPercentInBorders, "iInBorders");
+		pXML->GetChildXmlValByName(&m_iCombatPercentOverseas, "iOverseas");
+		pXML->GetChildXmlValByName(&m_iOtherReligionCombatPercent, "iOtherReligion");
+		pXML->GetChildXmlValByName(&m_iGoldenAgeAdvantageCombatPercent, "iGoldenAgeAdvantage");
+		pXML->GetChildXmlValByName(&m_iStateReligionCityAttack, "iStateReligionCityAttack");
+		pXML->GetChildXmlValByName(&m_iStrongerEnemyCombatPercent, "iStrongerEnemy");
+		pXML->GetChildXmlValByName(&m_iFormerMasterCombatPercent, "iFormerMaster");
+		// Encirclement: iSidePercent, iRearPercent, iMaxUnitsPerPlot
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Encirclement"))
+		{
+			pXML->GetChildXmlValByName(&m_iEncirclementSidePercent, "iSidePercent");
+			pXML->GetChildXmlValByName(&m_iEncirclementRearPercent, "iRearPercent");
+			pXML->GetChildXmlValByName(&m_iEncirclementMaxUnitsPerPlot, "iMaxUnitsPerPlot", -1);
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+		readTypeValueList(pXML, "AttackFromTerrains", "AttackFromTerrain", "TerrainType", "iAttackFromTerrain", GC.getNumTerrainInfos(), m_aiAttackFromTerrainPercent);
+		readTypeValueList(pXML, "AttackFromFeatures", "AttackFromFeature", "FeatureType", "iAttackFromFeature", GC.getNumFeatureInfos(), m_aiAttackFromFeaturePercent);
+		// BuildingCombatPercents
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "BuildingCombatPercents"))
+		{
+			if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "BuildingCombatPercent"))
+			{
+				do
+				{
+					CvString szBuildingClass = "";
+					CvString szSpecialBuilding = "";
+					int iBuildingCombatPercent = 0;
+					bool bStateReligion = false;
+
+					pXML->GetChildXmlValByName(szBuildingClass, "BuildingClassType");
+					pXML->GetChildXmlValByName(szSpecialBuilding, "SpecialBuildingType");
+					pXML->GetChildXmlValByName(&iBuildingCombatPercent, "iCombatPercent");
+					pXML->GetChildXmlValByName(&bStateReligion, "bStateReligion");
+
+					if (iBuildingCombatPercent != 0 && (!szBuildingClass.empty() || !szSpecialBuilding.empty()))
+					{
+						m_aszBuildingCombatBuildingClassTypes.push_back(szBuildingClass);
+						m_aszBuildingCombatSpecialBuildingTypes.push_back(szSpecialBuilding);
+						m_aiBuildingCombatPercent.push_back(iBuildingCombatPercent);
+						m_aiBuildingCombatStateReligion.push_back(bStateReligion ? 1 : 0);
+					}
+				}
+				while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "BuildingCombatPercent"));
+
+				gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+			}
+
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+		pXML->GetChildXmlValByName(&m_iBuildingCombatMaxPercent, "iBuildingCombatMaxPercent", -1);
+		readTypeStringValueList(pXML, "BonusCombatPercents", "BonusCombatPercent", "BonusType", "iCombatPercent", m_aszBonusCombatTypes, m_aiBonusCombatValues);
+		pXML->GetChildXmlValByName(&m_iBonusCombatMaxPercent, "iBonusCombatMaxPercent");
+		pXML->GetChildXmlValByName(&m_iWarWearinessCombatPercent, "iWarWeariness");
+		pXML->GetChildXmlValByName(&m_iWarWearinessCombatMaxPercent, "iWarWearinessMax");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	// Movement. ImpassablePlotPassages: terrains and features are loaded before promotions
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Movement"))
+	{
+		pXML->GetChildXmlValByName(&m_bRiverNavigation, "bRiverNavigation");
+		pXML->GetChildXmlValByName(&m_bFreeEmbark, "bFreeEmbark");
+		pXML->GetChildXmlValByName(&m_iRiverCrossingDamagePercent, "iRiverCrossingDamagePercent");
+		pXML->GetChildXmlValByName(&m_bRiverAttack, "bRiverAttack");
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "ImpassablePlotPassages"))
+		{
+			if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "ImpassablePlotPassage"))
+			{
+				do
+				{
+					int iTerrain;
+					int iFeature;
+					int iDamage;
+					int iMoveCost = 0;
+					bool bRemoveFeature = false;
+
+					pXML->GetChildXmlValByName(szTextVal, "TerrainType");
+					iTerrain = pXML->FindInInfoClass(szTextVal);
+					pXML->GetChildXmlValByName(szTextVal, "FeatureType");
+					iFeature = pXML->FindInInfoClass(szTextVal);
+					pXML->GetChildXmlValByName(&iDamage, "iDamagePercent");
+					pXML->GetChildXmlValByName(&iMoveCost, "iExtraMoveCost");
+					pXML->GetChildXmlValByName(&bRemoveFeature, "bRemoveFeature");
+
+					if (iTerrain > -1 || iFeature > -1)
+					{
+						m_aiImpassablePlotPassageTerrain.push_back(iTerrain);
+						m_aiImpassablePlotPassageFeature.push_back(iFeature);
+						m_aiImpassablePlotPassageDamage.push_back(std::max(0, iDamage));
+						m_aiImpassablePlotPassageMoveCost.push_back(std::max(0, iMoveCost));
+						m_aiImpassablePlotPassageRemoveFeature.push_back(bRemoveFeature ? 1 : 0);
+					}
+				}
+				while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "ImpassablePlotPassage"));
+
+				gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+			}
+
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Pillage"))
+	{
+		pXML->GetChildXmlValByName(&m_bPillageNoMoveCost, "bNoMoveCost");
+		pXML->GetChildXmlValByName(&m_iPillageHealPercent, "iHealPercent");
+		pXML->GetChildXmlValByName(&m_iPillageExperience, "iExperience");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 
@@ -3803,13 +3845,20 @@ bool CvPromotionInfo::readPass2(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(szTextVal, "PromotionPrereqOr2");
 	m_iPrereqOrPromotion2 = GC.getInfoTypeForString(szTextVal);
 
-	szTextVal = "";
-	pXML->GetChildXmlValByName(szTextVal, "PromotionVictory");
-	m_iPromotionVictory = pXML->FindInInfoClass(szTextVal);
+	// CombatPromotions (added by this mod)
+	m_iPromotionVictory = NO_PROMOTION;
+	m_iPromotionCombatApply = NO_PROMOTION;
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CombatPromotions"))
+	{
+		szTextVal = "";
+		pXML->GetChildXmlValByName(szTextVal, "Victory");
+		m_iPromotionVictory = pXML->FindInInfoClass(szTextVal);
 
-	szTextVal = "";
-	pXML->GetChildXmlValByName(szTextVal, "PromotionCombatApply");
-	m_iPromotionCombatApply = pXML->FindInInfoClass(szTextVal);
+		szTextVal = "";
+		pXML->GetChildXmlValByName(szTextVal, "Apply");
+		m_iPromotionCombatApply = pXML->FindInInfoClass(szTextVal);
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
 
 	return true;
 }
@@ -7550,16 +7599,21 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 
 	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
 
-	// City prerequisites (added by this mod). The terrains, features, bonuses, improvements and culture levels are loaded
-	// before the units
-	pXML->GetChildXmlValByName(&m_iPrereqPopulation, "iPrereqPopulation");
-	pXML->GetChildXmlValByName(szTextVal, "PrereqCultureLevel");
-	m_iPrereqCultureLevel = pXML->FindInInfoClass(szTextVal);
-	readTypeList(pXML, "PrereqOrTerrains", m_aiPrereqOrTerrains);
-	readTypeList(pXML, "PrereqOrFeatures", m_aiPrereqOrFeatures);
-	readTypeList(pXML, "PrereqRawVicinityBonuses", m_aiPrereqRawVicinityBonuses);
-	readTypeList(pXML, "PrereqVicinityBonuses", m_aiPrereqVicinityBonuses);
-	readTypeList(pXML, "PrereqOrImprovements", m_aiPrereqOrImprovements);
+	// CityPrereqs (added by this mod; the same node as the buildings). The terrains, features, bonuses, improvements and
+	// culture levels are loaded before the units
+	m_iPrereqCultureLevel = NO_CULTURELEVEL;
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CityPrereqs"))
+	{
+		pXML->GetChildXmlValByName(&m_iPrereqPopulation, "iPopulation");
+		pXML->GetChildXmlValByName(szTextVal, "CultureLevel");
+		m_iPrereqCultureLevel = pXML->FindInInfoClass(szTextVal);
+		readTypeList(pXML, "OrTerrains", m_aiPrereqOrTerrains);
+		readTypeList(pXML, "OrFeatures", m_aiPrereqOrFeatures);
+		readTypeList(pXML, "RawVicinityBonuses", m_aiPrereqRawVicinityBonuses);
+		readTypeList(pXML, "VicinityBonuses", m_aiPrereqVicinityBonuses);
+		readTypeList(pXML, "OrImprovements", m_aiPrereqOrImprovements);
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
 	// BonusAffinities (added by this mod): the bonuses are loaded before the units
 	readTypeValueList(pXML, "BonusAffinities", "BonusAffinity", "BonusType", "iAffinity", GC.getNumBonusInfos(), m_aiBonusAffinity);
 
@@ -12238,20 +12292,34 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	readSettledSpecialists(pXML, "PrereqOrSettledSpecialists", "PrereqOrSettledSpecialist", m_aiPrereqOrSettledSpecialistType, m_aiPrereqOrSettledSpecialistNum);
 	readTypeList(pXML, "PrereqOrBuildingClasses", m_aiPrereqOrBuildingClasses);
 	readTypeList(pXML, "PrereqNotInCityBuildingClasses", m_aiPrereqNotInCityBuildingClasses);
-	readTypeList(pXML, "PrereqOrTerrains", m_aiPrereqOrTerrains);
-	readTypeList(pXML, "PrereqOrFeatures", m_aiPrereqOrFeatures);
-	readTypeList(pXML, "PrereqOrImprovements", m_aiPrereqOrImprovements);
-	readTypeList(pXML, "PrereqRawVicinityBonuses", m_aiPrereqRawVicinityBonuses);
-	readTypeList(pXML, "PrereqVicinityBonuses", m_aiPrereqVicinityBonuses);
+	// CityPrereqs (the same node as the units)
+	m_iPrereqCultureLevel = NO_CULTURELEVEL;
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CityPrereqs"))
+	{
+		pXML->GetChildXmlValByName(&m_iPrereqPopulation, "iPopulation");
+		pXML->GetChildXmlValByName(szTextVal, "CultureLevel");
+		m_iPrereqCultureLevel = pXML->FindInInfoClass(szTextVal);
+		readTypeList(pXML, "OrTerrains", m_aiPrereqOrTerrains);
+		readTypeList(pXML, "OrFeatures", m_aiPrereqOrFeatures);
+		readTypeList(pXML, "OrImprovements", m_aiPrereqOrImprovements);
+		readTypeList(pXML, "RawVicinityBonuses", m_aiPrereqRawVicinityBonuses);
+		readTypeList(pXML, "VicinityBonuses", m_aiPrereqVicinityBonuses);
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
 	// Civics are loaded after buildings: readPass3() finds the types
 	readTypeList(pXML, "PrereqAndCivics", m_aszPrereqAndCivicTypes);
 	readTypeList(pXML, "PrereqOrCivics", m_aszPrereqOrCivicTypes);
 	m_aBuildingChanges.clear();
-	readBuildingChanges(pXML, "TechCommerceChanges", "TechCommerceChange", "TechType", "CommerceChanges", BUILDINGCHANGE_SOURCE_TECH, BUILDINGCHANGE_EFFECT_COMMERCE, m_aBuildingChanges);
-	readBuildingChanges(pXML, "TechYieldChanges", "TechYieldChange", "TechType", "YieldChanges", BUILDINGCHANGE_SOURCE_TECH, BUILDINGCHANGE_EFFECT_YIELD, m_aBuildingChanges);
-	readBuildingChanges(pXML, "TechHappinessChanges", "TechHappinessChange", "TechType", "iHappiness", BUILDINGCHANGE_SOURCE_TECH, BUILDINGCHANGE_EFFECT_HAPPINESS, m_aBuildingChanges);
-	readBuildingChanges(pXML, "TechHealthChanges", "TechHealthChange", "TechType", "iHealth", BUILDINGCHANGE_SOURCE_TECH, BUILDINGCHANGE_EFFECT_HEALTH, m_aBuildingChanges);
-	readBuildingChanges(pXML, "TechSpecialistChanges", "TechSpecialistChange", "TechType", "iSpecialistCount", BUILDINGCHANGE_SOURCE_TECH, BUILDINGCHANGE_EFFECT_SPECIALIST, m_aBuildingChanges);
+	// TechChanges (added by this mod)
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "TechChanges"))
+	{
+		readBuildingChanges(pXML, "Commerces", "TechCommerceChange", "TechType", "CommerceChanges", BUILDINGCHANGE_SOURCE_TECH, BUILDINGCHANGE_EFFECT_COMMERCE, m_aBuildingChanges);
+		readBuildingChanges(pXML, "Yields", "TechYieldChange", "TechType", "YieldChanges", BUILDINGCHANGE_SOURCE_TECH, BUILDINGCHANGE_EFFECT_YIELD, m_aBuildingChanges);
+		readBuildingChanges(pXML, "Happiness", "TechHappinessChange", "TechType", "iHappiness", BUILDINGCHANGE_SOURCE_TECH, BUILDINGCHANGE_EFFECT_HAPPINESS, m_aBuildingChanges);
+		readBuildingChanges(pXML, "Health", "TechHealthChange", "TechType", "iHealth", BUILDINGCHANGE_SOURCE_TECH, BUILDINGCHANGE_EFFECT_HEALTH, m_aBuildingChanges);
+		readBuildingChanges(pXML, "Specialists", "TechSpecialistChange", "TechType", "iSpecialistCount", BUILDINGCHANGE_SOURCE_TECH, BUILDINGCHANGE_EFFECT_SPECIALIST, m_aBuildingChanges);
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
 	readBuildingChanges(pXML, "BonusCommerceChanges", "BonusCommerceChange", "BonusType", "CommerceChanges", BUILDINGCHANGE_SOURCE_BONUS, BUILDINGCHANGE_EFFECT_COMMERCE, m_aBuildingChanges);
 	readBuildingChanges(pXML, "BonusYieldChanges", "BonusYieldChange", "BonusType", "YieldChanges", BUILDINGCHANGE_SOURCE_BONUS, BUILDINGCHANGE_EFFECT_YIELD, m_aBuildingChanges);
 	readBuildingChanges(pXML, "VicinityBonusYieldChanges", "VicinityBonusYieldChange", "BonusType", "YieldChanges", BUILDINGCHANGE_SOURCE_VICINITY_BONUS, BUILDINGCHANGE_EFFECT_YIELD, m_aBuildingChanges);
@@ -12263,9 +12331,6 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	readCommerceChanges(pXML, "AngryCommerceChanges", &m_piAngryCommerceChange);
 	readYieldChanges(pXML, "UnhealthyYieldChanges", &m_piUnhealthyYieldChange);
 	readCommerceChanges(pXML, "UnhealthyCommerceChanges", &m_piUnhealthyCommerceChange);
-	pXML->GetChildXmlValByName(&m_iPrereqPopulation, "iPrereqPopulation");
-	pXML->GetChildXmlValByName(szTextVal, "PrereqCultureLevel");
-	m_iPrereqCultureLevel = pXML->FindInInfoClass(szTextVal);
 	pXML->GetChildXmlValByName(&m_iPlotRadius, "iPlotRadius");
 	pXML->GetChildXmlValByName(szTextVal, "PlotRadiusCultureLevel");
 	m_iPlotRadiusCultureLevel = pXML->FindInInfoClass(szTextVal);

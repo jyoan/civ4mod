@@ -29042,8 +29042,10 @@
 			<PrereqNotInCityBuildingClasses>
 				<BuildingClassType>BUILDINGCLASS_TEST_RADIUS</BuildingClassType>
 			</PrereqNotInCityBuildingClasses>
-			<iPrereqPopulation>3</iPrereqPopulation>
-			<PrereqCultureLevel>CULTURELEVEL_FLEDGLING</PrereqCultureLevel>
+			<CityPrereqs>
+				<iPopulation>3</iPopulation>
+				<CultureLevel>CULTURELEVEL_FLEDGLING</CultureLevel>
+			</CityPrereqs>
 			<ProductionTraits/>
 			<HappinessTraits/>
 			<NoBonus>NONE</NoBonus>
@@ -29201,26 +29203,28 @@
 			<TechTypes/>
 			<Bonus>NONE</Bonus>
 			<PrereqBonuses/>
-			<PrereqOrTerrains>
-				<TerrainType>TERRAIN_HILL</TerrainType>
-				<TerrainType>TERRAIN_PEAK</TerrainType>
-			</PrereqOrTerrains>
-			<PrereqOrFeatures>
-				<FeatureType>FEATURE_FOREST</FeatureType>
-				<FeatureType>FEATURE_JUNGLE</FeatureType>
-			</PrereqOrFeatures>
-			<PrereqRawVicinityBonuses>
-				<BonusType>BONUS_IRON</BonusType>
-				<BonusType>BONUS_COPPER</BonusType>
-			</PrereqRawVicinityBonuses>
-			<PrereqVicinityBonuses>
-				<BonusType>BONUS_IRON</BonusType>
-				<BonusType>BONUS_COPPER</BonusType>
-			</PrereqVicinityBonuses>
-			<PrereqOrImprovements>
-				<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
-				<ImprovementType>IMPROVEMENT_COTTAGE</ImprovementType>
-			</PrereqOrImprovements>
+			<CityPrereqs>
+				<OrTerrains>
+					<TerrainType>TERRAIN_HILL</TerrainType>
+					<TerrainType>TERRAIN_PEAK</TerrainType>
+				</OrTerrains>
+				<OrFeatures>
+					<FeatureType>FEATURE_FOREST</FeatureType>
+					<FeatureType>FEATURE_JUNGLE</FeatureType>
+				</OrFeatures>
+				<RawVicinityBonuses>
+					<BonusType>BONUS_IRON</BonusType>
+					<BonusType>BONUS_COPPER</BonusType>
+				</RawVicinityBonuses>
+				<VicinityBonuses>
+					<BonusType>BONUS_IRON</BonusType>
+					<BonusType>BONUS_COPPER</BonusType>
+				</VicinityBonuses>
+				<OrImprovements>
+					<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
+					<ImprovementType>IMPROVEMENT_COTTAGE</ImprovementType>
+				</OrImprovements>
+			</CityPrereqs>
 			<ProductionTraits/>
 			<HappinessTraits/>
 			<NoBonus>NONE</NoBonus>
@@ -29672,51 +29676,53 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<TechCommerceChanges>
-				<TechCommerceChange>
-					<TechType>TECH_POTTERY</TechType>
-					<CommerceChanges>
-						<iCommerce>2</iCommerce>
-						<iCommerce>1</iCommerce>
-					</CommerceChanges>
-				</TechCommerceChange>
-			</TechCommerceChanges>
-			<TechYieldChanges>
-				<TechYieldChange>
-					<TechType>TECH_MINING</TechType>
-					<YieldChanges>
-						<iYield>0</iYield>
-						<iYield>2</iYield>
-					</YieldChanges>
-				</TechYieldChange>
-			</TechYieldChanges>
-			<TechHappinessChanges>
-				<TechHappinessChange>
-					<TechType>TECH_MYSTICISM</TechType>
-					<iHappiness>2</iHappiness>
-				</TechHappinessChange>
-				<TechHappinessChange>
-					<TechType>TECH_MASONRY</TechType>
-					<iHappiness>-1</iHappiness>
-				</TechHappinessChange>
-			</TechHappinessChanges>
-			<TechHealthChanges>
-				<TechHealthChange>
-					<TechType>TECH_HUNTING</TechType>
-					<iHealth>2</iHealth>
-				</TechHealthChange>
-				<TechHealthChange>
-					<TechType>TECH_THE_WHEEL</TechType>
-					<iHealth>-1</iHealth>
-				</TechHealthChange>
-			</TechHealthChanges>
-			<TechSpecialistChanges>
-				<TechSpecialistChange>
-					<TechType>TECH_WRITING</TechType>
-					<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
-					<iSpecialistCount>1</iSpecialistCount>
-				</TechSpecialistChange>
-			</TechSpecialistChanges>
+			<TechChanges>
+				<Commerces>
+					<TechCommerceChange>
+						<TechType>TECH_POTTERY</TechType>
+						<CommerceChanges>
+							<iCommerce>2</iCommerce>
+							<iCommerce>1</iCommerce>
+						</CommerceChanges>
+					</TechCommerceChange>
+				</Commerces>
+				<Yields>
+					<TechYieldChange>
+						<TechType>TECH_MINING</TechType>
+						<YieldChanges>
+							<iYield>0</iYield>
+							<iYield>2</iYield>
+						</YieldChanges>
+					</TechYieldChange>
+				</Yields>
+				<Happiness>
+					<TechHappinessChange>
+						<TechType>TECH_MYSTICISM</TechType>
+						<iHappiness>2</iHappiness>
+					</TechHappinessChange>
+					<TechHappinessChange>
+						<TechType>TECH_MASONRY</TechType>
+						<iHappiness>-1</iHappiness>
+					</TechHappinessChange>
+				</Happiness>
+				<Health>
+					<TechHealthChange>
+						<TechType>TECH_HUNTING</TechType>
+						<iHealth>2</iHealth>
+					</TechHealthChange>
+					<TechHealthChange>
+						<TechType>TECH_THE_WHEEL</TechType>
+						<iHealth>-1</iHealth>
+					</TechHealthChange>
+				</Health>
+				<Specialists>
+					<TechSpecialistChange>
+						<TechType>TECH_WRITING</TechType>
+						<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+						<iSpecialistCount>1</iSpecialistCount>
+					</TechSpecialistChange>
+				</Specialists>
+			</TechChanges>
 			<PyOnBuilt>gainGold(pPlayer, 30)</PyOnBuilt>
 		</BuildingInfo>
 		<BuildingInfo>

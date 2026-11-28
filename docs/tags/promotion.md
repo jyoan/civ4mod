@@ -4,13 +4,13 @@
 
 ## 昇進
 
-### `PromotionInfo/iExpireChance`、`bRemovedByCombat`、`PromotionVictory`、`iPromotionVictoryChance`
+### `PromotionInfo/Expire/iChance`、`Expire/bByCombat`、`CombatPromotions/Victory`、`CombatPromotions/iVictoryChance`
 
 - ファイル: `CIV4PromotionInfos.xml`
-- 状態の昇進と戦闘結果（第 1 段階。名前は FFH2 と同じ。`PromotionVictory` / `iPromotionVictoryChance` だけ新規）。
-- `iExpireChance`: 自分のターンの開始時に ○% で消える（`CvUnit::doTurnPromotions`）。
-- `bRemovedByCombat`: 戦闘で生き残ると消える。
-- `PromotionVictory`: 戦闘に勝利すると `iPromotionVictoryChance`%（省略時 100）でその昇進を得る。
+- 状態の昇進と戦闘結果（第 1 段階。名前は FFH2 と同じ。`CombatPromotions/Victory` / `CombatPromotions/iVictoryChance` だけ新規）。
+- `Expire/iChance`: 自分のターンの開始時に ○% で消える（`CvUnit::doTurnPromotions`）。
+- `Expire/bByCombat`: 戦闘で生き残ると消える。
+- `CombatPromotions/Victory`: 戦闘に勝利すると `CombatPromotions/iVictoryChance`%（省略時 100）でその昇進を得る。
 - 戦闘の処理は `CvUnit::doCombatPromotions`（`updateCombat` の決着時、両ユニットがまだ存在するうちに呼ぶ）で、**戦闘中に持っていた昇進**で判定し、戦闘で消える昇進を外してから勝利の効果を与える（勝利で得た昇進はその戦闘では消えない）。
 - 勝利は「相手が倒れて自分が生き残った」とき（自爆ユニットは除く。撤退は勝者なし）。
 - 対象は通常の攻撃・防御だけで、空中戦・迎撃・爆撃・付随ダメージ・核は含まない。
@@ -18,37 +18,37 @@
 - 状態用の昇進は `UnitCombats` を空にしてレベルアップで選べないようにする。
 - 乱数は `getSorenRandNum`。
 - セーブデータは変わらない。
-- `PromotionVictory` は昇進を参照するので `readPass2` で読む
+- `CombatPromotions/Victory` は昇進を参照するので `readPass2` で読む
 
-### `PromotionInfo/bRemovedWhenHealed`、`PromotionCombatApply`、`iPromotionCombatApplyChance`、`iFreeXPPerTurn`、`iFreeXPCap`
+### `PromotionInfo/Expire/bWhenHealed`、`CombatPromotions/Apply`、`CombatPromotions/iApplyChance`、`FreeXP/iPerTurn`、`FreeXP/iCap`
 
 - ファイル: `CIV4PromotionInfos.xml`
-- 第 2 段階（名前は FFH2 と同じ。`iPromotionCombatApplyChance` / `iFreeXPCap` だけ新規）。
-- ターンの開始時（`doTurnPromotions`、回復の後）に、`iFreeXPPerTurn` の経験値を足し（戦闘の経験値ではないので補正・大将軍ポイントなし。**ユニットの経験値が `iFreeXPCap`（省略時 100）に達したらそれ以上増えない**）、`bRemovedWhenHealed` はダメージ 0 なら消える。
-- `PromotionCombatApply`: 戦闘の後、生き残った相手に `iPromotionCombatApplyChance`%（省略時 100）でその昇進を与える（与える側が倒れていても与える。戦闘で消える昇進を外した後、勝利の効果の前）。
-- `PromotionCombatApply` も `readPass2` で読む
+- 第 2 段階（名前は FFH2 と同じ。`CombatPromotions/iApplyChance` / `FreeXP/iCap` だけ新規）。
+- ターンの開始時（`doTurnPromotions`、回復の後）に、`FreeXP/iPerTurn` の経験値を足し（戦闘の経験値ではないので補正・大将軍ポイントなし。**ユニットの経験値が `FreeXP/iCap`（省略時 100）に達したらそれ以上増えない**）、`Expire/bWhenHealed` はダメージ 0 なら消える。
+- `CombatPromotions/Apply`: 戦闘の後、生き残った相手に `CombatPromotions/iApplyChance`%（省略時 100）でその昇進を与える（与える側が倒れていても与える。戦闘で消える昇進を外した後、勝利の効果の前）。
+- `CombatPromotions/Apply` も `readPass2` で読む
 
-### `PromotionInfo/iGoldFromCombat`、`iCombatCapturePercent`
+### `PromotionInfo/CombatSpoils/iGold`、`CombatSpoils/iCapturePercent`
 
 - ファイル: `CIV4PromotionInfos.xml`
 - 第 3 段階（名前は FFH2 と同じ）。
 - どちらも勝者の（戦闘中に持っていた）昇進の値を**足し算**する。
-- `iGoldFromCombat`: 勝利すると合計が正なら資金を得る（メッセージ `TXT_KEY_MISC_GOLD_FROM_COMBAT`）。
-- `iCombatCapturePercent`: 勝利すると合計 % で、倒したユニットと同じ種類のユニットを勝者のタイルに新しく作る（倒したユニットの昇進・経験値は引き継がない。新しいユニットと同じく志向の昇進の組などは付く。そのターンは動けない。メッセージは BtS の `TXT_KEY_MISC_YOU_CAPTURED_UNIT`）。
+- `CombatSpoils/iGold`: 勝利すると合計が正なら資金を得る（メッセージ `TXT_KEY_MISC_GOLD_FROM_COMBAT`）。
+- `CombatSpoils/iCapturePercent`: 勝利すると合計 % で、倒したユニットと同じ種類のユニットを勝者のタイルに新しく作る（倒したユニットの昇進・経験値は引き継がない。新しいユニットと同じく志向の昇進の組などは付く。そのターンは動けない。メッセージは BtS の `TXT_KEY_MISC_YOU_CAPTURED_UNIT`）。
 - 捕獲しないのは、倒したのが動物（領土に入れないため）、陸と海などドメインが違う、陸のユニットが水上から勝った（船からの上陸攻撃）、勝者が蛮族のとき
 
-### `PromotionInfo/iCombatHealPercent`、`iEnslavementChance`、`EnslavedUnitClass`、`EnslavementUnitClasses`、`iCombatGoldStealPercent`、`iCombatGoldStealMax`、`iCombatPromotionStealChance`
+### `PromotionInfo/CombatSpoils/iHealPercent`、`Enslavement/iChance`、`Enslavement/EnslavedUnitClass`、`Enslavement/UnitClasses`、`CombatSpoils/iGoldStealPercent`、`CombatSpoils/iGoldStealMax`、`CombatPromotions/iStealChance`
 
 - ファイル: `CIV4PromotionInfos.xml`
 - 第 4 段階の戦闘結果（勝利の判定は第 1 段階と同じ。志向・建物から与えるときは、この昇進を与える）。
-- `iCombatHealPercent`（FFH2 と同じ名前）: 勝利するとダメージを ○ 回復（合計）。
-- 奴隷化（FFH2 の `iEnslavementChance` を昇進にしたもの。CGE の奴隷制）: 勝利すると、昇進ごとに順に `iEnslavementChance`% で判定し、倒した相手を「`EnslavementUnitClasses`（`<EnslavementUnitClass>` が倒した相手の `UnitClassType` + `EnslavedUnitClass`）で相手のユニットクラスに書いたもの、なければ `EnslavedUnitClass`」のユニットクラス（勝者の文明のユニット）として勝者のタイルに作る（そのターンは動けない）。
-- 対応表で `EnslavedUnitClass` を `NONE` にすると、そのユニットクラスは捕らえない。
-- 捕獲（`iCombatCapturePercent`）が起きたときは奴隷化しない。
+- `CombatSpoils/iHealPercent`（FFH2 と同じ名前）: 勝利するとダメージを ○ 回復（合計）。
+- 奴隷化（FFH2 の `Enslavement/iChance` を昇進にしたもの。CGE の奴隷制）: 勝利すると、昇進ごとに順に `Enslavement/iChance`% で判定し、倒した相手を「`Enslavement/UnitClasses`（`<EnslavementUnitClass>` が倒した相手の `UnitClassType` + `Enslavement/EnslavedUnitClass`）で相手のユニットクラスに書いたもの、なければ `Enslavement/EnslavedUnitClass`」のユニットクラス（勝者の文明のユニット）として勝者のタイルに作る（そのターンは動けない）。
+- 対応表で `Enslavement/EnslavedUnitClass` を `NONE` にすると、そのユニットクラスは捕らえない。
+- 捕獲（`CombatSpoils/iCapturePercent`）が起きたときは奴隷化しない。
 - 捕獲と同じく、動物・勝者が蛮族・倒した相手が消える召喚ユニットのときは不可。
 - 作るユニットがいられないタイル（陸のユニットを海上に、など。勝者の都市・砦は可）と、ユニットクラスの数の上限も不可（`canInitUnitOnPlot`。召喚と共通）。
-- `iCombatGoldStealPercent` / `iCombatGoldStealMax`（CGE の収奪）: 勝利すると、相手の持ち主の国庫の ○% を奪う（最大 ○。0 なら上限なし。どちらも合計）。
-- `iCombatPromotionStealChance`（CGE の武勇）: 勝利すると ○%（合計）で、相手が戦闘中に持っていて自分が持っていない昇進を 1 つ（ランダム）得る。
+- `CombatSpoils/iGoldStealPercent` / `CombatSpoils/iGoldStealMax`（CGE の収奪）: 勝利すると、相手の持ち主の国庫の ○% を奪う（最大 ○。0 なら上限なし。どちらも合計）。
+- `CombatPromotions/iStealChance`（CGE の武勇）: 勝利すると ○%（合計）で、相手が戦闘中に持っていて自分が持っていない昇進を 1 つ（ランダム）得る。
 - 大将軍の昇進（`isLeader`）と状態の昇進（`UnitCombats` が空）は対象外。
 - 奴隷化・国庫・昇進は両者にメッセージ。
 - 処理の順は 勝利の昇進 → 資金 → 国庫 → 回復 → 捕獲 → 奴隷化 → 昇進の奪取（`CvUnit::doCombatPromotions`）
@@ -62,7 +62,7 @@
 - RFC のオランダ「艦船が他国の領土に入れる」。
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=15`
 
-### `PromotionInfo/bRiverNavigation`
+### `PromotionInfo/Movement/bRiverNavigation`
 
 - ファイル: `CIV4PromotionInfos.xml`
 - 艦船が川を進める（ヴァイキングの「川の遡上」）。
@@ -72,7 +72,7 @@
 - 都市は BtS のまま（味方の都市だけ。運河）。
 - 川のタイルの移動コストは、地形・地形の特徴によらず 1 で、道路は使わない（`CvPlot::movementCost`）。
 - 川のタイルは船が行動できる場所になる（`isValidDomainForAction`）ので、攻撃されると自分で守る（地形の防御も受ける）。
-- 船から陸のユニットへの攻撃と、陸の施設の略奪はできない（BtS と同じ。`canMoveInto`・`canPillage`）。攻撃は `bRiverAttack` の昇進があればできる（2026-11-28）。
+- 船から陸のユニットへの攻撃と、陸の施設の略奪はできない（BtS と同じ。`canMoveInto`・`canPillage`）。攻撃は `Movement/bRiverAttack` の昇進があればできる（2026-11-28）。
 - 運んでいる陸上ユニットは、タイルが陸なので普通の移動で降りられ、そこから攻撃しても上陸の不利はない。
 - 全員が川を進めるグループを川のタイルへ動かすと、積んだユニットを上陸させずに船ごと進む。
 - 敵のユニットがいるときは従来どおり上陸攻撃になる（`CvSelectionGroup::isAmphibPlot`）。
@@ -83,7 +83,7 @@
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=17`。
 - Python は `CvPromotionInfo.isRiverNavigation()`、`CyUnit.isRiverNavigation()`
 
-### `PromotionInfo/bFreeEmbark`
+### `PromotionInfo/Movement/bFreeEmbark`
 
 - ファイル: `CIV4PromotionInfos.xml`
 - 陸上ユニットが海上の船に乗るときは移動力を使わず（最小の 1/60）、海上の船から陸へ降りるときは普通の移動と同じ（降りた先の地形のコスト）になる。
@@ -96,20 +96,20 @@
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=17`。
 - Python は `CvPromotionInfo.isFreeEmbark()`、`CyUnit.isFreeEmbark()`
 
-### `PromotionInfo/bPillageNoMoveCost`、`iPillageHealPercent`
+### `PromotionInfo/Pillage/bNoMoveCost`、`Pillage/iHealPercent`
 
 - ファイル: `CIV4PromotionInfos.xml`
 - 略奪（`CvUnit::pillage`）の効果。
-- `bPillageNoMoveCost`: 略奪で移動力を使わない（BtS は 1 使う）。
+- `Pillage/bNoMoveCost`: 略奪で移動力を使わない（BtS は 1 使う）。
 - 略奪を始めるのに移動力が残っている必要があるのは BtS と同じ。
 - 同じタイルの施設と道路を続けて略奪し、そのまま進める。
-- `iPillageHealPercent`: 略奪するたびに最大 HP の ○% を回復（昇進の値の合計）。
+- `Pillage/iHealPercent`: 略奪するたびに最大 HP の ○% を回復（昇進の値の合計）。
 - どちらも略奪するときに昇進を調べる（セーブしない）。
 - 説明文 `TXT_KEY_PROMOTION_PILLAGE_NO_MOVE_COST`・`TXT_KEY_PROMOTION_PILLAGE_HEAL`。
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=17`。
 - Python は `CvPromotionInfo.isPillageNoMoveCost()`・`getPillageHealPercent()`
 
-### `PromotionInfo/iPillageExperience`
+### `PromotionInfo/Pillage/iExperience`
 
 - ファイル: `CIV4PromotionInfos.xml`
 - DoC のタタールの UP から。
@@ -122,7 +122,7 @@
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=18`。
 - Python は `CvPromotionInfo.getPillageExperience()`
 
-### `PromotionInfo/ImpassablePlotPassages`
+### `PromotionInfo/Movement/ImpassablePlotPassages`
 
 - ファイル: `CIV4PromotionInfos.xml`
 - 通行不可タイルに入る昇進。
@@ -143,7 +143,7 @@
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=6`。
 - Python は `CvPromotionInfo.getNumImpassablePlotPassages()` / `getImpassablePlotPassageTerrain(i)` / `Feature` / `Damage`
 
-### `ImpassablePlotPassage` の `iExtraMoveCost`・`bRemoveFeature`、`PromotionInfo/iRiverCrossingDamagePercent`
+### `ImpassablePlotPassage` の `iExtraMoveCost`・`bRemoveFeature`、`PromotionInfo/Movement/iRiverCrossingDamagePercent`
 
 - ファイル: `CIV4PromotionInfos.xml`
 - 砕氷船と吸血鬼のためのもの。
@@ -152,7 +152,7 @@
 - `bRemoveFeature`（省略時 0）: そのタイルに入ると地形の特徴が消える（`CvUnit::move`。移動コストは消える前の分を払う）。
 - 水上の特徴を消すのは船だけで、氷河を歩く陸上ユニットは消さない。
 - 氷河の上に陸上ユニットがいれば、最寄りの有効なタイルへ移る（`CvPlot::verifyUnitValidPlot`）。
-- `iRiverCrossingDamagePercent`: 川を渡るたびに最大 HP の ○% のダメージ（昇進の合計。`CvUnit::move`）。
+- `Movement/iRiverCrossingDamagePercent`: 川を渡るたびに最大 HP の ○% のダメージ（昇進の合計。`CvUnit::move`）。
 - グループの移動の途中なので死なせず、HP 1 で止める。
 - 水陸両用や橋梁建設があっても受ける。
 - AI は避けない。
@@ -244,7 +244,7 @@
 - 撤退はどちらでもない。
 - 昇進は戦闘に持っていたもので判定する（`doCombatPromotions` の前に集めるので、戦闘で外れる昇進も呼ぶ。`CvUnit::doCombatPythonHooks`）。
 - 戦闘のフックでは `pUnit`・`pOpponent` を消したり回復させたりしない。
-- `PyOnBeginTurn`: その昇進を持つユニットの毎ターン、回復の後（`CvUnit::doTurnPromotions`。`iFreeXPPerTurn` などの前）。
+- `PyOnBeginTurn`: その昇進を持つユニットの毎ターン、回復の後（`CvUnit::doTurnPromotions`。`FreeXP/iPerTurn` などの前）。
 - 使える名前は `pUnit`・`pPlayer`（持ち主）・`ePromotion`、戦闘では `pOpponent` も。
 - ユニットを消すときは遅延の `pUnit.kill(True, -1)`。
 - 式は `EntryPoints\CvHookInterface.py` が `eval` する（ファイルの先頭に、フックごとの呼ばれる時点・使える名前・サンプル・決まりをまとめてある）。
@@ -253,21 +253,21 @@
 - キャッシュには文字列で書く。
 - 説明文にはフックの効果を出さないので、`Help` に書く
 
-### `PromotionInfo/iCombatGoldPerStrength`
+### `PromotionInfo/CombatSpoils/iGoldPerStrength`
 
 - ファイル: `CIV4PromotionInfos.xml`
 - 勝つたびに、倒したユニットの種類の基本の戦闘力（`CvUnitInfo::getCombat`）の N% の金（2026-11-28。ブレヌスの戦利品）。
 - 攻撃・防御のどちらで勝っても、蛮族・動物に勝っても得る。
 - ゲームの速度の `iTrainPercent` をかける（標準 100、マラソン 300）。
-- 勝った側の昇進の値の合計。`iGoldFromCombat` と合わせて 1 つのメッセージ（`TXT_KEY_MISC_GOLD_FROM_COMBAT`）。
+- 勝った側の昇進の値の合計。`CombatSpoils/iGold` と合わせて 1 つのメッセージ（`TXT_KEY_MISC_GOLD_FROM_COMBAT`）。
 - 説明文 `TXT_KEY_PROMOTION_COMBAT_GOLD_PER_STRENGTH`。
 - Python は `CvPromotionInfo.getCombatGoldPerStrength()`。
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=23`
 
-### `PromotionInfo/bRiverAttack`
+### `PromotionInfo/Movement/bRiverAttack`
 
 - ファイル: `CIV4PromotionInfos.xml`
-- `bRiverNavigation` で川の陸のタイルに入れる船が、そこにいる陸のユニットを攻撃・捕獲できる（2026-11-28。ヴァイキング）。
+- `Movement/bRiverNavigation` で川の陸のタイルに入れる船が、そこにいる陸のユニットを攻撃・捕獲できる（2026-11-28。ヴァイキング）。
 - `CvUnit::canMoveInto` の `DOMAIN_SEA` で、川のタイルへの攻撃を許す。捕獲は BtS と同じく、攻撃としての移動で起きる。
 - 勝った船はそのタイルに移る。海から攻撃すると、BtS の上陸攻撃の不利（`AMPHIB_ATTACK_MODIFIER`）がかかる。
 - セーブしない値で、`updatePromotionCounts` で数え直す。

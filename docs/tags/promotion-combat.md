@@ -2,7 +2,7 @@
 
 2026-11-28 に `docs/tags/promotion.md` から分けた。戦闘の相手・場所・状態による戦闘力の % のタグ。戦闘の結果（金・捕獲・経験値など）とそのほかの昇進のタグは `docs/tags/promotion.md`。
 
-### `PromotionInfo/iCombatPercentInBorders`
+### `PromotionInfo/ConditionalCombat/iInBorders`
 
 - ファイル: `CIV4PromotionInfos.xml`
 - FFH2 と同じ名前（Civ5 のショショーニ）。
@@ -11,27 +11,27 @@
 - ユニットごとの合計 `CvUnit::m_iCombatPercentInBorders` はセーブに保存せず、読み込み時に昇進から計算する。
 - 説明文 `TXT_KEY_PROMOTION_COMBAT_PERCENT_IN_BORDERS`（「自国の領土で戦闘力+15%」）
 
-### `PromotionInfo/iCombatPercentOverseas`
+### `PromotionInfo/ConditionalCombat/iOverseas`
 
 - ファイル: `CIV4PromotionInfos.xml`
 - 海外（ユニットのいるタイルが、持ち主の首都と別の地域）で戦闘力 %。
-- `iCombatPercentInBorders` と同じく、攻撃でも防御でも**ユニット自身のタイル**で判定する（`CvUnit::getExtraCombatPercent`）。
+- `ConditionalCombat/iInBorders` と同じく、攻撃でも防御でも**ユニット自身のタイル**で判定する（`CvUnit::getExtraCombatPercent`）。
 - 外洋はどの地域にも属さないので海外にならない。
 - セーブしない値で、`updatePromotionCounts` で数え直す。
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=13`
 
-### `PromotionInfo/iOtherReligionCombatPercent`、`iStateReligionCityAttack`
+### `PromotionInfo/ConditionalCombat/iOtherReligion`、`ConditionalCombat/iStateReligionCityAttack`
 
 - ファイル: `CIV4PromotionInfos.xml`
 - 異教徒との戦闘のボーナス。
-- `iOtherReligionCombatPercent`: 持ち主に国教があり、戦う相手の文明の国教がそれと違う（国教なしも違う扱いなので蛮族にも効く）ときの戦闘力 %。
+- `ConditionalCombat/iOtherReligion`: 持ち主に国教があり、戦う相手の文明の国教がそれと違う（国教なしも違う扱いなので蛮族にも効く）ときの戦闘力 %。
 - 攻撃でも防御でも効く（兵科ボーナスと同じく、両方のユニットがわかっている戦闘で `CvUnit::maxCombatStr` に足す）。
-- `iStateReligionCityAttack`: 持ち主の国教が広まっている都市を攻撃するときの都市攻撃 %（`iCityAttack` と同じ位置）。
+- `ConditionalCombat/iStateReligionCityAttack`: 持ち主の国教が広まっている都市を攻撃するときの都市攻撃 %（`iCityAttack` と同じ位置）。
 - 持ち主に国教がなければどちらも効かない。
 - 戦闘のオッズの説明に行を出す（BtS の `CombatDetails` は exe と共有の構造体なので変えていない）。
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=14`
 
-### `PromotionInfo/BuildingCombatPercents`、`iBuildingCombatMaxPercent`
+### `PromotionInfo/ConditionalCombat/BuildingCombatPercents`、`ConditionalCombat/iBuildingCombatMaxPercent`
 
 - ファイル: `CIV4PromotionInfos.xml`
 - 自国の建物の数に応じた戦闘力 %。
@@ -42,7 +42,7 @@
 - 陳腐化させない志向（`bIgnoreBuildingObsolescence`・`NoObsoleteBuildingClasses`・`NoObsoleteSpecialBuildings`）で残っている建物は数える。
 - `bStateReligion`: 既定の建物の宗教（`ReligionType`、なければ `PrereqReligion`）が持ち主の国教と同じ建物クラスだけを数える。
 - 国教がなければ 0、宗教のない建物クラスに付けると常に 0。
-- `iBuildingCombatMaxPercent`（省略時 -1 = 上限なし）: その昇進の項目の合計の上限。
+- `ConditionalCombat/iBuildingCombatMaxPercent`（省略時 -1 = 上限なし）: その昇進の項目の合計の上限。
 - 複数の昇進を持てば、昇進ごとに上限をかけてから足す。
 - 攻撃でも防御でも、場所を問わず効く（`CvUnit::getExtraCombatPercent` に足すので、ユニットの説明の「戦闘力 +○%」と戦闘の勝率の内訳に含まれる）。
 - 数はそのつど数える（`CvUnit::getBuildingCombatPercent`）ので、建物が増減するとすぐ変わる。
@@ -53,7 +53,7 @@
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=19`。
 - Python は `CvPromotionInfo.getNumBuildingCombatPercents()` / `getBuildingCombatBuildingClass(i)` / `SpecialBuilding(i)` / `Percent(i)` / `isBuildingCombatStateReligion(i)` / `getBuildingCombatMaxPercent()`、`CyUnit.getBuildingCombatPercent()`
 
-### `PromotionInfo/Encirclement`（`iSidePercent`・`iRearPercent`・`iMaxUnitsPerPlot`）
+### `PromotionInfo/ConditionalCombat/Encirclement`（`iSidePercent`・`iRearPercent`・`iMaxUnitsPerPlot`）
 
 - ファイル: `CIV4PromotionInfos.xml`
 - 2026-11-26。包囲と支援（Civ6 の側面攻撃・支援ボーナスを Civ4 向けにしたもの）。シャカの「牛の角の陣」用。
@@ -65,16 +65,16 @@
 - 複数の昇進を持てば % は合計し、1 タイルの体数の上限は最も大きいもの（どれかが -1 なら上限なし）。
 - 数はそのつど数える（`CvUnit::getEncirclementPercent`）。持っている昇進の数（`m_iEncirclementCount`）はセーブせず、`updatePromotionCounts` で数え直す。
 - 戦闘の勝率の内訳に `TXT_KEY_COMBAT_PLOT_ENCIRCLEMENT_MOD`（攻撃側「包囲 +30%（横 10%、後 20%）」）・`TXT_KEY_COMBAT_PLOT_SUPPORT_MOD`（守る側「支援 …」）。昇進の説明文 `TXT_KEY_PROMOTION_ENCIRCLEMENT`・`_MAX`。
-- BtS の `FlankingStrikes`（騎乗ユニットの側面攻撃）とは別物なので、名前を `Encirclement` にした。
+- BtS の `FlankingStrikes`（騎乗ユニットの側面攻撃）とは別物なので、名前を `ConditionalCombat/Encirclement` にした。
 - AI の評価は変えていない（勝率の計算には含まれる）。
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=20`。
 - Python は `CvPromotionInfo.getEncirclementSidePercent()` / `getEncirclementRearPercent()` / `getEncirclementMaxUnitsPerPlot()`、`CyUnit.getEncirclementPercent(pCenter, pFront)`（中心のタイルと攻撃側のタイル）
 
-### `PromotionInfo/iGoldenAgeAdvantageCombatPercent`
+### `PromotionInfo/ConditionalCombat/iGoldenAgeAdvantage`
 
 - ファイル: `CIV4PromotionInfos.xml`
 - 2026-11-26（ペルシャの案）。
-- ユニットの持ち主が黄金期で、戦闘の相手のプレイヤーが黄金期でないときの戦闘力 %（`CvUnit::getGoldenAgeAdvantageCombatModifier`。`iOtherReligionCombatPercent` と同じく、攻撃・防御の両方で `maxCombatStr` に入る）。
+- ユニットの持ち主が黄金期で、戦闘の相手のプレイヤーが黄金期でないときの戦闘力 %（`CvUnit::getGoldenAgeAdvantageCombatModifier`。`ConditionalCombat/iOtherReligion` と同じく、攻撃・防御の両方で `maxCombatStr` に入る）。
 - 蛮族は黄金期にならないので、自分が黄金期なら常に対象。
 - 戦闘のたびに昇進の合計を数える（ユニットに値を持たせず、セーブしない）。
 - 戦闘の内訳に「黄金期でない相手（自国は黄金期）: +N%」（`TXT_KEY_COMBAT_PLOT_GOLDEN_AGE_ADVANTAGE_MOD`）。
@@ -82,7 +82,7 @@
 - 昇進のキャッシュの `uiFlag` 21。
 - Python: `CvPromotionInfo.getGoldenAgeAdvantageCombatPercent()`
 
-### `PromotionInfo/AttackFromTerrains`、`AttackFromFeatures`
+### `PromotionInfo/ConditionalCombat/AttackFromTerrains`、`ConditionalCombat/AttackFromFeatures`
 
 - ファイル: `CIV4PromotionInfos.xml`
 - 攻撃する側のいるタイルの地形・地形の特徴による攻撃の戦闘力 %（2026-11-28。ハンニバル）。
@@ -95,13 +95,13 @@
 - Python は `CvPromotionInfo.getAttackFromTerrainPercent(i)` / `getAttackFromFeaturePercent(i)`、`CyUnit.getAttackFromPlotPercent(pPlot)`。
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=22`
 
-### `PromotionInfo/BonusCombatPercents`、`iBonusCombatMaxPercent`
+### `PromotionInfo/ConditionalCombat/BonusCombatPercents`、`ConditionalCombat/iBonusCombatMaxPercent`
 
 - ファイル: `CIV4PromotionInfos.xml`
 - 持ち主がその資源を持つ数 1 つにつき戦闘力 %（2026-11-28。モンゴル）。
 - 書式は `<BonusCombatPercent>` が `BonusType` + `iCombatPercent`。
 - 数は `BonusAffinities` と同じく首都の交易網の中の数（`CvPlayer::getNumAvailableBonuses`。輸入も含む）。
-- `iBonusCombatMaxPercent` は昇進ごとの合計の上限（0 なら上限なし）。昇進が複数あれば、それぞれの値を足す。
+- `ConditionalCombat/iBonusCombatMaxPercent` は昇進ごとの合計の上限（0 なら上限なし）。昇進が複数あれば、それぞれの値を足す。
 - 追加の戦闘力（`CvUnit::getExtraCombatPercent`）に含めるので、そのつど計算され、資源の数が変わるとすぐに変わる。
 - ユニットのマウスオーバーに `TXT_KEY_UNIT_BONUS_COMBAT_NOW`（「（うち資源から +N%）」）。
 - 昇進の説明に `TXT_KEY_PROMOTION_BONUS_COMBAT`・`TXT_KEY_PROMOTION_BONUS_COMBAT_MAX`。
@@ -109,7 +109,7 @@
 - Python は `CvPromotionInfo.getBonusCombatPercent(i)` / `getBonusCombatMaxPercent()`、`CyUnit.getBonusCombatPercent()`。
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=22`
 
-### `PromotionInfo/iWarWearinessCombatPercent`、`iWarWearinessCombatMaxPercent`
+### `PromotionInfo/ConditionalCombat/iWarWeariness`、`ConditionalCombat/iWarWearinessMax`
 
 - ファイル: `CIV4PromotionInfos.xml`
 - その相手との厭戦感情による戦闘力 %（2026-11-28。ブーディカ。最初は志向のタグにしたが、コミット前に昇進に移した）。
@@ -118,14 +118,14 @@
   - 相手の `iEnemyWarWearinessModifier` は入れない
   - 自分の志向・社会制度・建物の `iWarWearinessModifier` をかける前（-100% でも数える）
   - 厭戦感情は不満が 0 でも数え続け、戦争中は少しずつ減り、和平で 99% 減る
-- その割合 × `iWarWearinessCombatPercent` / 100 が戦闘力 %。`iWarWearinessCombatMaxPercent` が上限（0 なら上限なし）。
+- その割合 × `ConditionalCombat/iWarWeariness` / 100 が戦闘力 %。`ConditionalCombat/iWarWearinessMax` が上限（0 なら上限なし）。
 - どちらも持っている昇進の合計（`CvUnit::getWarWearinessCombatModifier`。セーブせず読み込み時に数え直す）。
 - 攻撃・防御のどちらでも効き、勝率の内訳に `TXT_KEY_COMBAT_PLOT_WAR_WEARINESS_MOD`。
 - 昇進の説明に `TXT_KEY_PROMOTION_WAR_WEARINESS_COMBAT`・`_MAX`。
 - Python は `CvPromotionInfo` の getter、`CyUnit.getWarWearinessCombatModifier(ePlayer)`、`CyPlayer.getWarWearinessAngerPercentAgainst(ePlayer)`。
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=22`
 
-### `PromotionInfo/iStrongerEnemyCombatPercent`
+### `PromotionInfo/ConditionalCombat/iStrongerEnemy`
 
 - ファイル: `CIV4PromotionInfos.xml`
 - 軍事力が持ち主より上の文明との戦闘力 %（2026-11-28。フリードリッヒ。最初は志向のタグにしたが、コミット前に昇進に移した）。
@@ -135,7 +135,7 @@
 - Python は `CvPromotionInfo.getStrongerEnemyCombatPercent()`、`CyUnit.getStrongerEnemyCombatModifier(ePlayer)`。
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=22`
 
-### `PromotionInfo/iFormerMasterCombatPercent`
+### `PromotionInfo/ConditionalCombat/iFormerMaster`
 
 - ファイル: `CIV4PromotionInfos.xml`
 - 持ち主のチームの、現在とかつての宗主国のユニットとの戦闘力 %（2026-11-28。ワシントン。志向が `FreePromotionSets` の `bFreePromotionAllUnitCombats` で全戦闘ユニットに配る）。

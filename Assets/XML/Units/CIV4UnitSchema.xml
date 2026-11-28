@@ -46,21 +46,21 @@
 	<ElementType name="PrereqOrTraits" content="eltOnly">
 		<element type="TraitType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
-	<ElementType name="iPrereqPopulation" content="textOnly" dt:type="int"/>
-	<ElementType name="PrereqCultureLevel" content="textOnly"/>
-	<ElementType name="PrereqOrTerrains" content="eltOnly">
+	<ElementType name="iPopulation" content="textOnly" dt:type="int"/>
+	<ElementType name="CultureLevel" content="textOnly"/>
+	<ElementType name="OrTerrains" content="eltOnly">
 		<element type="TerrainType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
-	<ElementType name="PrereqOrFeatures" content="eltOnly">
+	<ElementType name="OrFeatures" content="eltOnly">
 		<element type="FeatureType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
-	<ElementType name="PrereqRawVicinityBonuses" content="eltOnly">
+	<ElementType name="RawVicinityBonuses" content="eltOnly">
 		<element type="BonusType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
-	<ElementType name="PrereqVicinityBonuses" content="eltOnly">
+	<ElementType name="VicinityBonuses" content="eltOnly">
 		<element type="BonusType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
-	<ElementType name="PrereqOrImprovements" content="eltOnly">
+	<ElementType name="OrImprovements" content="eltOnly">
 		<element type="ImprovementType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="ReplacedBuild" content="textOnly"/>
@@ -144,9 +144,8 @@
 	<ElementType name="bRivalTerritory" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bRiverNavigation" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bFreeEmbark" content="textOnly" dt:type="boolean"/>
-	<ElementType name="bPillageNoMoveCost" content="textOnly" dt:type="boolean"/>
-	<ElementType name="iPillageHealPercent" content="textOnly" dt:type="int"/>
-	<ElementType name="iPillageExperience" content="textOnly" dt:type="int"/>
+	<ElementType name="bNoMoveCost" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iExperience" content="textOnly" dt:type="int"/>
 	<ElementType name="bMilitaryHappiness" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bMilitarySupport" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bMilitaryProduction" content="textOnly" dt:type="boolean"/>
@@ -579,12 +578,12 @@
 		<element type="BonusCombatPercent" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="iBonusCombatMaxPercent" content="textOnly" dt:type="int"/>
-	<ElementType name="iWarWearinessCombatPercent" content="textOnly" dt:type="int"/>
-	<ElementType name="iWarWearinessCombatMaxPercent" content="textOnly" dt:type="int"/>
-	<ElementType name="iStrongerEnemyCombatPercent" content="textOnly" dt:type="int"/>
-	<ElementType name="iCombatGoldPerStrength" content="textOnly" dt:type="int"/>
+	<ElementType name="iWarWeariness" content="textOnly" dt:type="int"/>
+	<ElementType name="iWarWearinessMax" content="textOnly" dt:type="int"/>
+	<ElementType name="iStrongerEnemy" content="textOnly" dt:type="int"/>
+	<ElementType name="iGoldPerStrength" content="textOnly" dt:type="int"/>
 	<ElementType name="bRiverAttack" content="textOnly" dt:type="boolean"/>
-	<ElementType name="iFormerMasterCombatPercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iFormerMaster" content="textOnly" dt:type="int"/>
 	<ElementType name="bForcedLabor" content="textOnly" dt:type="boolean"/>
 	<ElementType name="BuildingClassType" content="textOnly"/>
 	<ElementType name="SpecialBuildingType" content="textOnly"/>
@@ -610,6 +609,15 @@
 	<ElementType name="PyOnCreated" content="textOnly"/>
 	<ElementType name="PyOnDeath" content="textOnly"/>
 	<ElementType name="iStationedAttitudeChange" content="textOnly" dt:type="int"/>
+	<ElementType name="CityPrereqs" content="eltOnly">
+		<element type="iPopulation" minOccurs="0"/>
+		<element type="CultureLevel" minOccurs="0"/>
+		<element type="OrTerrains" minOccurs="0"/>
+		<element type="OrFeatures" minOccurs="0"/>
+		<element type="RawVicinityBonuses" minOccurs="0"/>
+		<element type="VicinityBonuses" minOccurs="0"/>
+		<element type="OrImprovements" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="UnitInfo" content="eltOnly">
 		<element type="Class"/>
 		<element type="Type"/>
@@ -688,13 +696,7 @@
 		<element type="BonusType"/>
 		<element type="PrereqBonuses"/>
 		<element type="PrereqOrTraits" minOccurs="0"/>
-		<element type="iPrereqPopulation" minOccurs="0"/>
-		<element type="PrereqCultureLevel" minOccurs="0"/>
-		<element type="PrereqOrTerrains" minOccurs="0"/>
-		<element type="PrereqOrFeatures" minOccurs="0"/>
-		<element type="PrereqRawVicinityBonuses" minOccurs="0"/>
-		<element type="PrereqVicinityBonuses" minOccurs="0"/>
-		<element type="PrereqOrImprovements" minOccurs="0"/>
+		<element type="CityPrereqs" minOccurs="0"/>
 		<element type="BonusAffinities" minOccurs="0"/>
 		<element type="ProductionTraits"/>
 		<element type="Flavors"/>
@@ -891,34 +893,33 @@
 	<ElementType name="PromotionPrereq" content="textOnly"/>
 	<ElementType name="PromotionPrereqOr1" content="textOnly"/>
 	<ElementType name="PromotionPrereqOr2" content="textOnly"/>
-	<ElementType name="iExpireChance" content="textOnly" dt:type="int"/>
-	<ElementType name="bRemovedByCombat" content="textOnly" dt:type="boolean"/>
-	<ElementType name="PromotionVictory" content="textOnly"/>
-	<ElementType name="iPromotionVictoryChance" content="textOnly" dt:type="int"/>
-	<ElementType name="bRemovedWhenHealed" content="textOnly" dt:type="boolean"/>
-	<ElementType name="PromotionCombatApply" content="textOnly"/>
-	<ElementType name="iPromotionCombatApplyChance" content="textOnly" dt:type="int"/>
-	<ElementType name="iFreeXPPerTurn" content="textOnly" dt:type="int"/>
-	<ElementType name="iFreeXPCap" content="textOnly" dt:type="int"/>
-	<ElementType name="iGoldFromCombat" content="textOnly" dt:type="int"/>
-	<ElementType name="iCombatCapturePercent" content="textOnly" dt:type="int"/>
-	<ElementType name="iCombatHealPercent" content="textOnly" dt:type="int"/>
-	<ElementType name="iEnslavementChance" content="textOnly" dt:type="int"/>
+	<ElementType name="iChance" content="textOnly" dt:type="int"/>
+	<ElementType name="bByCombat" content="textOnly" dt:type="boolean"/>
+	<ElementType name="Victory" content="textOnly"/>
+	<ElementType name="iVictoryChance" content="textOnly" dt:type="int"/>
+	<ElementType name="bWhenHealed" content="textOnly" dt:type="boolean"/>
+	<ElementType name="Apply" content="textOnly"/>
+	<ElementType name="iApplyChance" content="textOnly" dt:type="int"/>
+	<ElementType name="iPerTurn" content="textOnly" dt:type="int"/>
+	<ElementType name="iCap" content="textOnly" dt:type="int"/>
+	<ElementType name="iGold" content="textOnly" dt:type="int"/>
+	<ElementType name="iCapturePercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iHealPercent" content="textOnly" dt:type="int"/>
 	<ElementType name="EnslavedUnitClass" content="textOnly"/>
 	<ElementType name="EnslavementUnitClass" content="eltOnly">
 		<element type="UnitClassType"/>
 		<element type="EnslavedUnitClass"/>
 	</ElementType>
-	<ElementType name="EnslavementUnitClasses" content="eltOnly">
+	<ElementType name="UnitClasses" content="eltOnly">
 		<element type="EnslavementUnitClass" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
-	<ElementType name="iCombatGoldStealPercent" content="textOnly" dt:type="int"/>
-	<ElementType name="iCombatGoldStealMax" content="textOnly" dt:type="int"/>
-	<ElementType name="iCombatPromotionStealChance" content="textOnly" dt:type="int"/>
-	<ElementType name="iCombatPercentInBorders" content="textOnly" dt:type="int"/>
-	<ElementType name="iCombatPercentOverseas" content="textOnly" dt:type="int"/>
-	<ElementType name="iOtherReligionCombatPercent" content="textOnly" dt:type="int"/>
-	<ElementType name="iGoldenAgeAdvantageCombatPercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iGoldStealPercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iGoldStealMax" content="textOnly" dt:type="int"/>
+	<ElementType name="iStealChance" content="textOnly" dt:type="int"/>
+	<ElementType name="iInBorders" content="textOnly" dt:type="int"/>
+	<ElementType name="iOverseas" content="textOnly" dt:type="int"/>
+	<ElementType name="iOtherReligion" content="textOnly" dt:type="int"/>
+	<ElementType name="iGoldenAgeAdvantage" content="textOnly" dt:type="int"/>
 	<ElementType name="iStateReligionCityAttack" content="textOnly" dt:type="int"/>
 	<ElementType name="iDamagePercent" content="textOnly" dt:type="int"/>
 	<ElementType name="iExtraMoveCost" content="textOnly" dt:type="int"/>
@@ -1005,17 +1006,80 @@
 	<ElementType name="PyOnCombatWin" content="textOnly"/>
 	<ElementType name="PyOnCombatLoss" content="textOnly"/>
 	<ElementType name="PyOnBeginTurn" content="textOnly"/>
+	<ElementType name="Expire" content="eltOnly">
+		<element type="iChance" minOccurs="0"/>
+		<element type="bByCombat" minOccurs="0"/>
+		<element type="bWhenHealed" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="CombatPromotions" content="eltOnly">
+		<element type="Victory" minOccurs="0"/>
+		<element type="iVictoryChance" minOccurs="0"/>
+		<element type="Apply" minOccurs="0"/>
+		<element type="iApplyChance" minOccurs="0"/>
+		<element type="iStealChance" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="FreeXP" content="eltOnly">
+		<element type="iPerTurn" minOccurs="0"/>
+		<element type="iCap" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="CombatSpoils" content="eltOnly">
+		<element type="iGold" minOccurs="0"/>
+		<element type="iGoldStealPercent" minOccurs="0"/>
+		<element type="iGoldStealMax" minOccurs="0"/>
+		<element type="iGoldPerStrength" minOccurs="0"/>
+		<element type="iCapturePercent" minOccurs="0"/>
+		<element type="iHealPercent" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="Enslavement" content="eltOnly">
+		<element type="iChance" minOccurs="0"/>
+		<element type="EnslavedUnitClass" minOccurs="0"/>
+		<element type="UnitClasses" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="ConditionalCombat" content="eltOnly">
+		<element type="iInBorders" minOccurs="0"/>
+		<element type="iOverseas" minOccurs="0"/>
+		<element type="iOtherReligion" minOccurs="0"/>
+		<element type="iGoldenAgeAdvantage" minOccurs="0"/>
+		<element type="iStateReligionCityAttack" minOccurs="0"/>
+		<element type="iStrongerEnemy" minOccurs="0"/>
+		<element type="iFormerMaster" minOccurs="0"/>
+		<element type="Encirclement" minOccurs="0"/>
+		<element type="AttackFromTerrains" minOccurs="0"/>
+		<element type="AttackFromFeatures" minOccurs="0"/>
+		<element type="BuildingCombatPercents" minOccurs="0"/>
+		<element type="iBuildingCombatMaxPercent" minOccurs="0"/>
+		<element type="BonusCombatPercents" minOccurs="0"/>
+		<element type="iBonusCombatMaxPercent" minOccurs="0"/>
+		<element type="iWarWeariness" minOccurs="0"/>
+		<element type="iWarWearinessMax" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="Movement" content="eltOnly">
+		<element type="bRiverNavigation" minOccurs="0"/>
+		<element type="bFreeEmbark" minOccurs="0"/>
+		<element type="ImpassablePlotPassages" minOccurs="0"/>
+		<element type="iRiverCrossingDamagePercent" minOccurs="0"/>
+		<element type="bRiverAttack" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="Pillage" content="eltOnly">
+		<element type="bNoMoveCost" minOccurs="0"/>
+		<element type="iHealPercent" minOccurs="0"/>
+		<element type="iExperience" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="PromotionInfo" content="eltOnly">
+		<!-- Basic -->
 		<element type="Type"/>
 		<element type="Description"/>
 		<element type="Help" minOccurs="0" maxOccurs="*"/>
 		<element type="Sound"/>
 		<element type="LayerAnimationPath"/>
+		<!-- Prerequisites -->
 		<element type="PromotionPrereq"/>
 		<element type="PromotionPrereqOr1"/>
 		<element type="PromotionPrereqOr2"/>
 		<element type="TechPrereq"/>
 		<element type="StateReligionPrereq"/>
+		<element type="UnitCombats"/>
+		<!-- Abilities -->
 		<element type="bLeader"/>
 		<element type="bBlitz"/>
 		<element type="bAmphib"/>
@@ -1024,93 +1088,64 @@
 		<element type="bAlwaysHeal"/>
 		<element type="bHillsDoubleMove"/>
 		<element type="bImmuneToFirstStrikes"/>
+		<element type="bRivalTerritory" minOccurs="0"/>
+		<element type="bHiddenNationality" minOccurs="0"/>
+		<element type="bNoDamagePenalty" minOccurs="0"/>
+		<element type="bChooseGoody" minOccurs="0"/>
+		<element type="bForcedLabor" minOccurs="0"/>
+		<!-- Movement and visibility -->
 		<element type="iVisibilityChange"/>
 		<element type="iMovesChange"/>
 		<element type="iMoveDiscountChange"/>
+		<element type="TerrainDoubleMoves"/>
+		<element type="FeatureDoubleMoves"/>
+		<element type="Movement" minOccurs="0"/>
+		<!-- Air, cargo and ranged -->
 		<element type="iAirRangeChange"/>
 		<element type="iInterceptChange"/>
 		<element type="iEvasionChange"/>
-		<element type="iWithdrawalChange"/>
 		<element type="iCargoChange"/>
 		<element type="iCollateralDamageChange"/>
 		<element type="iBombardRateChange"/>
+		<!-- Combat -->
+		<element type="iWithdrawalChange"/>
 		<element type="iFirstStrikesChange"/>
 		<element type="iChanceFirstStrikesChange"/>
-		<element type="iEnemyHealChange"/>
-		<element type="iNeutralHealChange"/>
-		<element type="iFriendlyHealChange"/>
-		<element type="iSameTileHealChange"/>
-		<element type="iAdjacentTileHealChange"/>
 		<element type="iCombatPercent"/>
 		<element type="iCityAttack"/>
 		<element type="iCityDefense"/>
 		<element type="iHillsAttack"/>
 		<element type="iHillsDefense"/>
 		<element type="iKamikazePercent"/>
-		<element type="iRevoltProtection"/>
 		<element type="iCollateralDamageProtection"/>
-		<element type="iPillageChange"/>
-		<element type="iUpgradeDiscount"/>
-		<element type="iExperiencePercent"/>
 		<element type="TerrainAttacks"/>
 		<element type="TerrainDefenses"/>
 		<element type="FeatureAttacks"/>
 		<element type="FeatureDefenses"/>
 		<element type="UnitCombatMods"/>
 		<element type="DomainMods"/>
-		<element type="TerrainDoubleMoves"/>
-		<element type="FeatureDoubleMoves"/>
-		<element type="UnitCombats"/>
-		<element type="iExpireChance" minOccurs="0"/>
-		<element type="bRemovedByCombat" minOccurs="0"/>
-		<element type="PromotionVictory" minOccurs="0"/>
-		<element type="iPromotionVictoryChance" minOccurs="0"/>
-		<element type="bRemovedWhenHealed" minOccurs="0"/>
-		<element type="PromotionCombatApply" minOccurs="0"/>
-		<element type="iPromotionCombatApplyChance" minOccurs="0"/>
-		<element type="iFreeXPPerTurn" minOccurs="0"/>
-		<element type="iFreeXPCap" minOccurs="0"/>
-		<element type="iGoldFromCombat" minOccurs="0"/>
-		<element type="iCombatCapturePercent" minOccurs="0"/>
-		<element type="iCombatHealPercent" minOccurs="0"/>
-		<element type="iEnslavementChance" minOccurs="0"/>
-		<element type="EnslavedUnitClass" minOccurs="0"/>
-		<element type="EnslavementUnitClasses" minOccurs="0"/>
-		<element type="iCombatGoldStealPercent" minOccurs="0"/>
-		<element type="iCombatGoldStealMax" minOccurs="0"/>
-		<element type="iCombatPromotionStealChance" minOccurs="0"/>
-		<element type="iCombatPercentInBorders" minOccurs="0"/>
-		<element type="iCombatPercentOverseas" minOccurs="0"/>
-		<element type="iOtherReligionCombatPercent" minOccurs="0"/>
-		<element type="iGoldenAgeAdvantageCombatPercent" minOccurs="0"/>
-		<element type="iStateReligionCityAttack" minOccurs="0"/>
-		<element type="bRivalTerritory" minOccurs="0"/>
-		<element type="bRiverNavigation" minOccurs="0"/>
-		<element type="bFreeEmbark" minOccurs="0"/>
-		<element type="bPillageNoMoveCost" minOccurs="0"/>
-		<element type="iPillageHealPercent" minOccurs="0"/>
-		<element type="iPillageExperience" minOccurs="0"/>
-		<element type="ImpassablePlotPassages" minOccurs="0"/>
-		<element type="iRiverCrossingDamagePercent" minOccurs="0"/>
-		<element type="bNoDamagePenalty" minOccurs="0"/>
-		<element type="bChooseGoody" minOccurs="0"/>
-		<element type="FeatureSpreads" minOccurs="0"/>
-		<element type="bHiddenNationality" minOccurs="0"/>
+		<element type="ConditionalCombat" minOccurs="0"/>
 		<element type="BonusAffinities" minOccurs="0"/>
-		<element type="BuildingCombatPercents" minOccurs="0"/>
-		<element type="iBuildingCombatMaxPercent" minOccurs="0"/>
-		<element type="Encirclement" minOccurs="0"/>
-		<element type="AttackFromTerrains" minOccurs="0"/>
-		<element type="AttackFromFeatures" minOccurs="0"/>
-		<element type="BonusCombatPercents" minOccurs="0"/>
-		<element type="iBonusCombatMaxPercent" minOccurs="0"/>
-		<element type="iWarWearinessCombatPercent" minOccurs="0"/>
-		<element type="iWarWearinessCombatMaxPercent" minOccurs="0"/>
-		<element type="iStrongerEnemyCombatPercent" minOccurs="0"/>
-		<element type="iCombatGoldPerStrength" minOccurs="0"/>
-		<element type="bRiverAttack" minOccurs="0"/>
-		<element type="iFormerMasterCombatPercent" minOccurs="0"/>
-		<element type="bForcedLabor" minOccurs="0"/>
+		<!-- Healing -->
+		<element type="iEnemyHealChange"/>
+		<element type="iNeutralHealChange"/>
+		<element type="iFriendlyHealChange"/>
+		<element type="iSameTileHealChange"/>
+		<element type="iAdjacentTileHealChange"/>
+		<!-- Experience and promotions -->
+		<element type="iExperiencePercent"/>
+		<element type="iUpgradeDiscount"/>
+		<element type="FreeXP" minOccurs="0"/>
+		<element type="Expire" minOccurs="0"/>
+		<element type="CombatPromotions" minOccurs="0"/>
+		<!-- Pillage, spoils and others -->
+		<element type="iRevoltProtection"/>
+		<element type="iPillageChange"/>
+		<element type="Pillage" minOccurs="0"/>
+		<element type="CombatSpoils" minOccurs="0"/>
+		<element type="Enslavement" minOccurs="0"/>
+		<element type="FeatureSpreads" minOccurs="0"/>
+		<!-- Interface -->
 		<element type="HotKey"/>
 		<element type="bAltDown"/>
 		<element type="bShiftDown"/>
@@ -1118,6 +1153,7 @@
 		<element type="iHotKeyPriority"/>
 		<element type="Button" maxOccurs="*"/>
 		<element type="iOrderPriority" minOccurs="0"/>
+		<!-- Python hooks -->
 		<element type="PyOnCombatWin" minOccurs="0"/>
 		<element type="PyOnCombatLoss" minOccurs="0"/>
 		<element type="PyOnBeginTurn" minOccurs="0"/>

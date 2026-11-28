@@ -67,7 +67,7 @@
 ## `BUILDING_TEST_PREREQ` / `BUILDINGCLASS_TEST_PREREQ`（検証用建物（前提））
 
 - 複製元: 検証用建物（偉人）
-- 偉人の前提の代わりに、前提「兵舎 または 穀物庫」（`PrereqOrBuildingClasses`）、「検証用建物（都市圏）がない」（`PrereqNotInCityBuildingClasses`）、人口 3 以上（`iPrereqPopulation`）、文化レベル未熟以上（`PrereqCultureLevel`）。
+- 偉人の前提の代わりに、前提「兵舎 または 穀物庫」（`PrereqOrBuildingClasses`）、「検証用建物（都市圏）がない」（`PrereqNotInCityBuildingClasses`）、人口 3 以上（`CityPrereqs/iPopulation`）、文化レベル未熟以上（`CityPrereqs/CultureLevel`）。
 - 効果はない。
 - 前提の志向なし・費用 20。
 - どの文明も兵舎と検証用建物（都市圏）を技術なしで建てられる
@@ -75,7 +75,7 @@
 ## `BUILDING_TEST_PREREQ_PLOT` / `BUILDINGCLASS_TEST_PREREQ_PLOT`（検証用建物（都市圏の前提））
 
 - 複製元: 検証用建物（前提）
-- 前提の代わりに、都市圏に「丘陵 または 山岳」（`PrereqOrTerrains`）、「森 または ジャングル」（`PrereqOrFeatures`）、「鉄 または 銅」（`PrereqRawVicinityBonuses`）、「開発済みの鉄 または 銅」（`PrereqVicinityBonuses`）、「農場 または 小屋」（`PrereqOrImprovements`）。
+- 前提の代わりに、都市圏に「丘陵 または 山岳」（`CityPrereqs/OrTerrains`）、「森 または ジャングル」（`CityPrereqs/OrFeatures`）、「鉄 または 銅」（`CityPrereqs/RawVicinityBonuses`）、「開発済みの鉄 または 銅」（`CityPrereqs/VicinityBonuses`）、「農場 または 小屋」（`CityPrereqs/OrImprovements`）。
 - はじめの 3 つを満たすまで一覧に出ず、残り 2 つを満たすまで灰色。
 - 効果はない。
 - 前提の志向なし・費用 20。
@@ -352,7 +352,7 @@
 
 - 複製元: 検証用ユニット A
 - アップグレードなし。
-- 前提に人口 3 以上（`iPrereqPopulation`）、文化レベル未熟以上（`PrereqCultureLevel`）。
+- 前提に人口 3 以上（`CityPrereqs/iPopulation`）、文化レベル未熟以上（`CityPrereqs/CultureLevel`）。
 - 満たすまで生産の一覧に灰色で出る。
 - 前提技術・資源・志向なし。
 - AI 評価 -10000
@@ -361,7 +361,7 @@
 
 - 複製元: 検証用ユニット A
 - アップグレードなし。
-- 前提に都市圏の「丘陵 または 山岳」（`PrereqOrTerrains`）、「森 または ジャングル」（`PrereqOrFeatures`）、「鉄 または 銅」（`PrereqRawVicinityBonuses`）、「開発済みの鉄 または 銅」（`PrereqVicinityBonuses`）、「農場 または 小屋」（`PrereqOrImprovements`）。
+- 前提に都市圏の「丘陵 または 山岳」（`CityPrereqs/OrTerrains`）、「森 または ジャングル」（`CityPrereqs/OrFeatures`）、「鉄 または 銅」（`CityPrereqs/RawVicinityBonuses`）、「開発済みの鉄 または 銅」（`CityPrereqs/VicinityBonuses`）、「農場 または 小屋」（`CityPrereqs/OrImprovements`）。
 - はじめの 3 つを満たすまで一覧に出ず、残り 2 つを満たすまで灰色。
 - タイルと資源はワールドビルダーで置く
 
@@ -377,11 +377,11 @@
 - 勝利すると資金 +5、50% で捕獲。
 - 自国の領土で戦闘力 +15%。
 - 検証用資源 1 つにつき戦闘力 +1（`BonusAffinities`。白兵戦の A は種類の分と合わせて +2）。
-- 海外で戦闘力 +25%（`iCombatPercentOverseas`）。
-- 国教が違う文明との戦闘で戦闘力 +20%（`iOtherReligionCombatPercent`）、自国の国教が広まった都市への攻撃 +30%（`iStateReligionCityAttack`）。
-- 自国が黄金期のとき、黄金期でない文明との戦闘で戦闘力 +20%（`iGoldenAgeAdvantageCombatPercent`。2026-11-26）。
-- 2026-11-28 の分: 丘陵から攻撃すると +50%（`AttackFromTerrains` の `TERRAIN_HILL`）、森から攻撃すると +25%（`AttackFromFeatures`）。森の丘陵からなら +75%。検証用資源 1 つにつき戦闘力 +10%、最大 +20%（`BonusCombatPercents`・`iBonusCombatMaxPercent`）。相手との厭戦感情が生むはずの不満の割合 1% につき、その相手との戦闘力 +1%、最大 +50%（`iWarWearinessCombatPercent`・`iWarWearinessCombatMaxPercent`）。軍事力が自分より上の文明との戦闘力 +20%（`iStrongerEnemyCombatPercent`）。
-- 勝つたびに、倒したユニットの基本の戦闘力 × 2 の金（`iCombatGoldPerStrength` 200。標準の速度。2026-11-28）。
+- 海外で戦闘力 +25%（`ConditionalCombat/iOverseas`）。
+- 国教が違う文明との戦闘で戦闘力 +20%（`ConditionalCombat/iOtherReligion`）、自国の国教が広まった都市への攻撃 +30%（`ConditionalCombat/iStateReligionCityAttack`）。
+- 自国が黄金期のとき、黄金期でない文明との戦闘で戦闘力 +20%（`ConditionalCombat/iGoldenAgeAdvantage`。2026-11-26）。
+- 2026-11-28 の分: 丘陵から攻撃すると +50%（`ConditionalCombat/AttackFromTerrains` の `TERRAIN_HILL`）、森から攻撃すると +25%（`ConditionalCombat/AttackFromFeatures`）。森の丘陵からなら +75%。検証用資源 1 つにつき戦闘力 +10%、最大 +20%（`ConditionalCombat/BonusCombatPercents`・`ConditionalCombat/iBonusCombatMaxPercent`）。相手との厭戦感情が生むはずの不満の割合 1% につき、その相手との戦闘力 +1%、最大 +50%（`ConditionalCombat/iWarWeariness`・`ConditionalCombat/iWarWearinessMax`）。軍事力が自分より上の文明との戦闘力 +20%（`ConditionalCombat/iStrongerEnemy`）。
+- 勝つたびに、倒したユニットの基本の戦闘力 × 2 の金（`CombatSpoils/iGoldPerStrength` 200。標準の速度。2026-11-28）。
 - 国境を開いていない他国の領土にも入れる（`bRivalTerritory`）
 
 ## `PROMOTION_TEST_STATE1` / `STATE2`（検証用状態Ⅰ・Ⅱ）
@@ -411,9 +411,9 @@
 
 - 複製元: 検証用昇進（戦闘結果）
 - 状態の昇進（`UnitCombats` は空。ワールドビルダーで付ける）。
-- 山岳に入れて最大 HP の 34% のダメージ（3 回で死ぬ）、氷河に入れてダメージなし（`ImpassablePlotPassages`）。
+- 山岳に入れて最大 HP の 34% のダメージ（3 回で死ぬ）、氷河に入れてダメージなし（`Movement/ImpassablePlotPassages`）。
 - 戦闘の効果はない。
-- 川を渡るたびに最大 HP の 20% のダメージ（`iRiverCrossingDamagePercent`）
+- 川を渡るたびに最大 HP の 20% のダメージ（`Movement/iRiverCrossingDamagePercent`）
 
 ## `PROMOTION_TEST_ICEBREAKER`（検証用昇進（砕氷船））
 
@@ -451,23 +451,23 @@
 ## `PROMOTION_TEST_RIVER`（検証用昇進（川））
 
 - 複製元: 検証用昇進（部族集落）
-- `bRiverNavigation` 1。
-- `bRiverAttack` 1（2026-11-28）: 川の陸のタイルにいる陸のユニットを攻撃・捕獲できる。
+- `Movement/bRiverNavigation` 1。
+- `Movement/bRiverAttack` 1（2026-11-28）: 川の陸のタイルにいる陸のユニットを攻撃・捕獲できる。
 - 検証用志向の昇進の組で、作業船・ガレー船・三段櫂船に付く。
 - ボタンは航海術Ⅰ
 
 ## `PROMOTION_TEST_RAIDER`（検証用昇進（略奪者））
 
 - 複製元: 検証用昇進（部族集落）
-- `bFreeEmbark` 1、`bPillageNoMoveCost` 1、`iPillageHealPercent` 20、`iPillageExperience` 2（2026-11-28 から、自分のチームの領土の略奪では得ない）。
+- `Movement/bFreeEmbark` 1、`Pillage/bNoMoveCost` 1、`Pillage/iHealPercent` 20、`Pillage/iExperience` 2（2026-11-28 から、自分のチームの領土の略奪では得ない）。
 - 検証用志向の昇進の組で、陸上ユニット（弓兵・白兵戦・騎乗・偵察・銃火器・攻城・装甲と、兵科のない陸上ユニット）に付く。
 - ボタンは水陸両用
 
 ## `PROMOTION_TEST_BUILDING`（検証用昇進（建造物））
 
 - 複製元: 検証用昇進（略奪者）
-- `BuildingCombatPercents`: 兵舎 1 つにつき +5%、国教の寺院 1 つにつき +3%（`SPECIALBUILDING_TEMPLE`・`bStateReligion`）、僧院（全宗教）1 つにつき +2%。
-- 合計の上限 +20%（`iBuildingCombatMaxPercent`）。
+- `ConditionalCombat/BuildingCombatPercents`: 兵舎 1 つにつき +5%、国教の寺院 1 つにつき +3%（`SPECIALBUILDING_TEMPLE`・`bStateReligion`）、僧院（全宗教）1 つにつき +2%。
+- 合計の上限 +20%（`ConditionalCombat/iBuildingCombatMaxPercent`）。
 - 検証用志向の昇進の組で騎乗ユニットに付く。
 - 検証用志向は僧院を陳腐化させない（科学的手法の後も僧院の分が残る。陳腐化で外れることは、検証用昇進をワールドビルダーで他の文明のユニットに付けて確かめる）。
 - ボタンは都市守備隊Ⅰ
@@ -475,8 +475,8 @@
 ## `PROMOTION_TEST_ENCIRCLE`（検証用昇進（包囲））
 
 - 複製元: 検証用昇進（建造物）
-- `Encirclement`: 横 1 体につき +5%（`iSidePercent`）、背後 1 体につき +10%（`iRearPercent`）、1 タイル 3 体まで（`iMaxUnitsPerPlot`）。上限の確認用に、シャカの予定（1・2・10）より大きく、体数は少なくしてある。
-- 現在・かつての宗主国との戦闘力 +25%（`iFormerMasterCombatPercent`。2026-11-28）。
+- `ConditionalCombat/Encirclement`: 横 1 体につき +5%（`iSidePercent`）、背後 1 体につき +10%（`iRearPercent`）、1 タイル 3 体まで（`iMaxUnitsPerPlot`）。上限の確認用に、シャカの予定（1・2・10）より大きく、体数は少なくしてある。
+- 現在・かつての宗主国との戦闘力 +25%（`ConditionalCombat/iFormerMaster`。2026-11-28）。
 - 検証用志向の昇進の組で、陸上と海洋のユニット（全兵科と海洋）に付く。
 - ボタンは側面攻撃Ⅰ
 

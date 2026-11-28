@@ -37,7 +37,7 @@
 - 生産の一覧には条件を満たさなくても灰色で出る（`bTestVisible` の後で判定）。
 - 説明文は「必要条件: 定住した偉大な商人1人 と 定住した偉大な芸術家1人」「必要条件: 定住した偉大な科学者1人 または 定住した偉大な技術者2人」（`TXT_KEY_SETTLED_SPECIALIST_NUM` と BtS の `TXT_KEY_AND` / `TXT_KEY_OR`。`CvGameTextMgr::buildPrereqSettledSpecialistsString`）で、ペディアでは常に、ゲーム中はそれぞれ満たさないときだけ表示
 
-### `BuildingInfo/PrereqOrBuildingClasses`、`PrereqNotInCityBuildingClasses`、`iPrereqPopulation`、`PrereqCultureLevel`
+### `BuildingInfo/PrereqOrBuildingClasses`、`PrereqNotInCityBuildingClasses`、`CityPrereqs/iPopulation`、`CityPrereqs/CultureLevel`
 
 - ファイル: `CIV4BuildingInfos.xml`
 - 建物の前提（Caveman2Cosmos の同名に近いタグを参考にした。第 1 段階）。
@@ -46,9 +46,9 @@
 - `PrereqNotInCityBuildingClasses`（同じ書式）: この都市に書いた建物が 1 つもない。
 - 片方向なので、お互いを排他にするには両方の建物に書く。
 - どちらも BtS の `BuildingClassNeededs` と同じく建物クラスで書くので固有建物でも通り、陳腐化した建物も「ある」と数え、その文明に建物がないクラスは無視する（`PrereqOrBuildingClasses` で使えるクラスが 1 つもなければ条件なし）。
-- `iPrereqPopulation`: 都市の人口が ○ 以上。
+- `CityPrereqs/iPopulation`: 都市の人口が ○ 以上。
 - **生産の列に入れるときだけ**確かめる（`bContinue`。奴隷制や飢餓で減っても途中で外れない）。
-- `PrereqCultureLevel`（`CULTURELEVEL_*`）: 都市の文化レベルが ○ 以上。
+- `CityPrereqs/CultureLevel`（`CULTURELEVEL_*`）: 都市の文化レベルが ○ 以上。
 - 4 つとも生産の一覧には灰色で出る（`CvCity::canConstruct` の `bTestVisible` の後で判定）。
 - 人口以外は建築中も確かめ、満たさなくなると生産の列から外れる（生産力は建物に残る）。
 - 両方の排他の建物を列に入れた場合は、先に完成した時点でもう片方が外れる。
@@ -59,7 +59,7 @@
 - C2C の `PrereqInCityBuildings` は BtS の `BuildingClassNeededs` と同じ働きなので作っていない。
 - キャッシュの形式: `CvBuildingInfo` `uiFlag=11`
 
-### `BuildingInfo/PrereqOrTerrains`、`PrereqOrFeatures`、`PrereqRawVicinityBonuses`、`PrereqVicinityBonuses`、`PrereqOrImprovements`
+### `BuildingInfo/CityPrereqs/OrTerrains`、`CityPrereqs/OrFeatures`、`CityPrereqs/RawVicinityBonuses`、`CityPrereqs/VicinityBonuses`、`CityPrereqs/OrImprovements`
 
 - ファイル: `CIV4BuildingInfos.xml`
 - 建物の前提の第 2 段階（C2C の Vicinity を参考にした）。
@@ -68,10 +68,10 @@
 - 書式はそれぞれ `<TerrainType>`・`<FeatureType>`・`<BonusType>`・`<BonusType>`・`<ImprovementType>` の並び。
 - 今の半径の内側（`getNumCityPlots`。3 周目も数える）の、自チームのタイルだけを数える。
 - 別の都市が働かせているタイルも数える。
-- `PrereqOrTerrains`: `TERRAIN_HILL` / `TERRAIN_PEAK` は丘陵・山岳のタイルを指す（丘陵のタイルは元の地形でも数える。山岳のタイルは `TERRAIN_PEAK` だけ）。
-- `PrereqRawVicinityBonuses`: 資源があれば未開発でも可。
+- `CityPrereqs/OrTerrains`: `TERRAIN_HILL` / `TERRAIN_PEAK` は丘陵・山岳のタイルを指す（丘陵のタイルは元の地形でも数える。山岳のタイルは `TERRAIN_PEAK` だけ）。
+- `CityPrereqs/RawVicinityBonuses`: 資源があれば未開発でも可。
 - チームに公開されている資源だけ数える（C2C と違い、一覧から隠れた資源が分からない）。
-- `PrereqVicinityBonuses`: 開発済みの資源。
+- `CityPrereqs/VicinityBonuses`: 開発済みの資源。
 - `CvPlot::updatePlotGroupBonus` の条件のうち陳腐化・技術（`TechCityTrade`）・施設（都市のタイルなら施設なし）だけを見る。
 - C2C と違い、交易網への接続と建物が生む資源は問わない。
 - 表示: 地形・特徴・未開発の資源は満たさないと**一覧に出ない**（`CvCity::canConstruct` の `bTestVisible` より前。都市では変えにくいため）。
@@ -99,7 +99,7 @@
 - 説明文は `TXT_KEY_REQUIRES` + `TXT_KEY_AND` / `TXT_KEY_OR`（「必要条件: 原始部族社会 と 精霊崇拝」「必要条件: 世襲統治 または 検証用社会制度」。`CvGameTextMgr::buildPrereqCivicsString`。ペディアでは常に、ゲーム中は満たしていない条件だけ）。
 - キャッシュの形式: `CvBuildingInfo` `uiFlag=13`
 
-### `BuildingInfo/TechCommerceChanges`、`TechYieldChanges`、`TechHappinessChanges`、`TechHealthChanges`、`TechSpecialistChanges`
+### `BuildingInfo/TechChanges/Commerces`、`TechChanges/Yields`、`TechChanges/Happiness`、`TechChanges/Health`、`TechChanges/Specialists`
 
 - ファイル: `CIV4BuildingInfos.xml`
 - 建物の成長の第 1 段階（C2C の同名タグを参考にした）。
@@ -123,7 +123,7 @@
 - ファイル: `CIV4BuildingInfos.xml`
 - 建物の成長の第 2 段階（C2C の `BonusCommercePercentChanges`・`BonusYieldChanges`・`VicinityBonusYieldChanges` を参考にした。商業は C2C と違い整数）。
 - 書式はそれぞれ `<BonusCommerceChange>`（`BonusType` + `CommerceChanges`）、`<BonusYieldChange>` / `<VicinityBonusYieldChange>`（`BonusType` + `YieldChanges`）を何個でも。
-- `BonusCommerceChanges` / `BonusYieldChanges` は都市がその資源を使えるとき（`hasBonus`。交易網）、`VicinityBonusYieldChanges` は都市圏にその資源が開発済みのとき（`CvCity::hasVicinityBonus`。`PrereqVicinityBonuses` と同じ判定で、交易網への接続は問わない）に、陳腐化していない建物 1 つにつき増える。
+- `BonusCommerceChanges` / `BonusYieldChanges` は都市がその資源を使えるとき（`hasBonus`。交易網）、`VicinityBonusYieldChanges` は都市圏にその資源が開発済みのとき（`CvCity::hasVicinityBonus`。`CityPrereqs/VicinityBonuses` と同じ判定で、交易網への接続は問わない）に、陳腐化していない建物 1 つにつき増える。
 - 第 1 段階と同じ `m_aBuildingChanges` に入る（依存先 `BUILDINGCHANGE_SOURCE_BONUS` / `VICINITY_BONUS`）。
 - 計算し直すのは、資源の増減（`CvCity::updateBuildingChangesForBonus`。`processBonus` の中ではなく呼び出し側に置く。`changeNoBonusCount` は資源を失う前に `processBonus` を呼ぶため）、建物の増減。
 - 都市圏の資源はターンの初め（`CvCity::doTurn`）にも計算し直すので、施設を作ったりタイルを失ったりした分は**次のターンに**反映される。

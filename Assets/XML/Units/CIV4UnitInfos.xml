@@ -24348,8 +24348,10 @@
 			<TechTypes/>
 			<BonusType>NONE</BonusType>
 			<PrereqBonuses/>
-			<iPrereqPopulation>3</iPrereqPopulation>
-			<PrereqCultureLevel>CULTURELEVEL_FLEDGLING</PrereqCultureLevel>
+			<CityPrereqs>
+				<iPopulation>3</iPopulation>
+				<CultureLevel>CULTURELEVEL_FLEDGLING</CultureLevel>
+			</CityPrereqs>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>-10000</iAIWeight>
@@ -24522,26 +24524,28 @@
 			<TechTypes/>
 			<BonusType>NONE</BonusType>
 			<PrereqBonuses/>
-			<PrereqOrTerrains>
-				<TerrainType>TERRAIN_HILL</TerrainType>
-				<TerrainType>TERRAIN_PEAK</TerrainType>
-			</PrereqOrTerrains>
-			<PrereqOrFeatures>
-				<FeatureType>FEATURE_FOREST</FeatureType>
-				<FeatureType>FEATURE_JUNGLE</FeatureType>
-			</PrereqOrFeatures>
-			<PrereqRawVicinityBonuses>
-				<BonusType>BONUS_IRON</BonusType>
-				<BonusType>BONUS_COPPER</BonusType>
-			</PrereqRawVicinityBonuses>
-			<PrereqVicinityBonuses>
-				<BonusType>BONUS_IRON</BonusType>
-				<BonusType>BONUS_COPPER</BonusType>
-			</PrereqVicinityBonuses>
-			<PrereqOrImprovements>
-				<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
-				<ImprovementType>IMPROVEMENT_COTTAGE</ImprovementType>
-			</PrereqOrImprovements>
+			<CityPrereqs>
+				<OrTerrains>
+					<TerrainType>TERRAIN_HILL</TerrainType>
+					<TerrainType>TERRAIN_PEAK</TerrainType>
+				</OrTerrains>
+				<OrFeatures>
+					<FeatureType>FEATURE_FOREST</FeatureType>
+					<FeatureType>FEATURE_JUNGLE</FeatureType>
+				</OrFeatures>
+				<RawVicinityBonuses>
+					<BonusType>BONUS_IRON</BonusType>
+					<BonusType>BONUS_COPPER</BonusType>
+				</RawVicinityBonuses>
+				<VicinityBonuses>
+					<BonusType>BONUS_IRON</BonusType>
+					<BonusType>BONUS_COPPER</BonusType>
+				</VicinityBonuses>
+				<OrImprovements>
+					<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
+					<ImprovementType>IMPROVEMENT_COTTAGE</ImprovementType>
+				</OrImprovements>
+			</CityPrereqs>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>-10000</iAIWeight>

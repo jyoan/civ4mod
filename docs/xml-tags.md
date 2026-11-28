@@ -81,3 +81,66 @@
   - `RiverEdgeYieldPercents` → `Water/RiverEdgeYieldPercents`
   - `LakePlotYieldChanges` → `Water/LakeYieldChanges`
   - `LakePlotYieldChangesPerEra` → `Water/LakeYieldChangesPerEra`
+
+## 昇進・建物・ユニットのノードと旧名（2026-11-29）
+
+- 昇進の Schema（`CIV4UnitSchema.xml` の `PromotionInfo`）も見出しのコメントで並べてある。建物・ユニットはノードだけ（見出しなし）。
+- `CityPrereqs` は建物とユニットで同じノード。
+- 昇進:
+  - `iExpireChance` → `Expire/iChance`
+  - `bRemovedByCombat` → `Expire/bByCombat`
+  - `bRemovedWhenHealed` → `Expire/bWhenHealed`
+  - `PromotionVictory` → `CombatPromotions/Victory`
+  - `iPromotionVictoryChance` → `CombatPromotions/iVictoryChance`
+  - `PromotionCombatApply` → `CombatPromotions/Apply`
+  - `iPromotionCombatApplyChance` → `CombatPromotions/iApplyChance`
+  - `iCombatPromotionStealChance` → `CombatPromotions/iStealChance`
+  - `iFreeXPPerTurn` → `FreeXP/iPerTurn`
+  - `iFreeXPCap` → `FreeXP/iCap`
+  - `iGoldFromCombat` → `CombatSpoils/iGold`
+  - `iCombatGoldStealPercent` → `CombatSpoils/iGoldStealPercent`
+  - `iCombatGoldStealMax` → `CombatSpoils/iGoldStealMax`
+  - `iCombatGoldPerStrength` → `CombatSpoils/iGoldPerStrength`
+  - `iCombatCapturePercent` → `CombatSpoils/iCapturePercent`
+  - `iCombatHealPercent` → `CombatSpoils/iHealPercent`
+  - `iEnslavementChance` → `Enslavement/iChance`
+  - `EnslavedUnitClass` → `Enslavement/EnslavedUnitClass`
+  - `EnslavementUnitClasses` → `Enslavement/UnitClasses`
+  - `iCombatPercentInBorders` → `ConditionalCombat/iInBorders`
+  - `iCombatPercentOverseas` → `ConditionalCombat/iOverseas`
+  - `iOtherReligionCombatPercent` → `ConditionalCombat/iOtherReligion`
+  - `iGoldenAgeAdvantageCombatPercent` → `ConditionalCombat/iGoldenAgeAdvantage`
+  - `iStateReligionCityAttack` → `ConditionalCombat/iStateReligionCityAttack`
+  - `iStrongerEnemyCombatPercent` → `ConditionalCombat/iStrongerEnemy`
+  - `iFormerMasterCombatPercent` → `ConditionalCombat/iFormerMaster`
+  - `Encirclement` → `ConditionalCombat/Encirclement`
+  - `AttackFromTerrains` → `ConditionalCombat/AttackFromTerrains`
+  - `AttackFromFeatures` → `ConditionalCombat/AttackFromFeatures`
+  - `BuildingCombatPercents` → `ConditionalCombat/BuildingCombatPercents`
+  - `iBuildingCombatMaxPercent` → `ConditionalCombat/iBuildingCombatMaxPercent`
+  - `BonusCombatPercents` → `ConditionalCombat/BonusCombatPercents`
+  - `iBonusCombatMaxPercent` → `ConditionalCombat/iBonusCombatMaxPercent`
+  - `iWarWearinessCombatPercent` → `ConditionalCombat/iWarWeariness`
+  - `iWarWearinessCombatMaxPercent` → `ConditionalCombat/iWarWearinessMax`
+  - `bRiverNavigation` → `Movement/bRiverNavigation`
+  - `bFreeEmbark` → `Movement/bFreeEmbark`
+  - `ImpassablePlotPassages` → `Movement/ImpassablePlotPassages`
+  - `iRiverCrossingDamagePercent` → `Movement/iRiverCrossingDamagePercent`
+  - `bRiverAttack` → `Movement/bRiverAttack`
+  - `bPillageNoMoveCost` → `Pillage/bNoMoveCost`
+  - `iPillageHealPercent` → `Pillage/iHealPercent`
+  - `iPillageExperience` → `Pillage/iExperience`
+- 建物:
+  - `iPrereqPopulation` → `CityPrereqs/iPopulation`
+  - `PrereqCultureLevel` → `CityPrereqs/CultureLevel`
+  - `PrereqOrTerrains` → `CityPrereqs/OrTerrains`
+  - `PrereqOrFeatures` → `CityPrereqs/OrFeatures`
+  - `PrereqRawVicinityBonuses` → `CityPrereqs/RawVicinityBonuses`
+  - `PrereqVicinityBonuses` → `CityPrereqs/VicinityBonuses`
+  - `PrereqOrImprovements` → `CityPrereqs/OrImprovements`
+  - `TechCommerceChanges` → `TechChanges/Commerces`
+  - `TechYieldChanges` → `TechChanges/Yields`
+  - `TechHappinessChanges` → `TechChanges/Happiness`
+  - `TechHealthChanges` → `TechChanges/Health`
+  - `TechSpecialistChanges` → `TechChanges/Specialists`
+- ユニット: 建物の `CityPrereqs` と同じ（`PrereqOrImprovements` までの 7 つ）
