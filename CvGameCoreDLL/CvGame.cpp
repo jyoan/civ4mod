@@ -3344,6 +3344,56 @@ void CvGame::updateTraitBonuses()
 }
 
 
+// At the start of a new game, removes the bonuses with PrereqOrTraits that no player has (added by this mod). The map is
+// made before the players, so isTraitBonusInGame places them for a slot with a random civilization or leader, which may
+// become another civilization. Not on the maps of scenarios. A player who gets the trait later gets them again from
+// updateTraitBonuses (but not the wandering bonuses that are used up)
+void CvGame::removeUnusedTraitBonuses()
+{
+	CvPlot* pPlot;
+	BonusTypes eBonus;
+	bool bUsed;
+	int iI, iJ;
+
+	if (GC.getInitCore().getWBMapScript())
+	{
+		return;
+	}
+
+	for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
+	{
+		eBonus = (BonusTypes)iI;
+
+		if (GC.getBonusInfo(eBonus).getNumPrereqOrTraits() == 0 || GC.getMapINLINE().getNumBonuses(eBonus) == 0)
+		{
+			continue;
+		}
+
+		bUsed = false;
+		for (iJ = 0; iJ < MAX_CIV_PLAYERS; iJ++)
+		{
+			if (GET_PLAYER((PlayerTypes)iJ).isAlive() && GET_PLAYER((PlayerTypes)iJ).hasPrereqOrTrait(GC.getBonusInfo(eBonus).getPrereqOrTraitsVector()))
+			{
+				bUsed = true;
+				break;
+			}
+		}
+
+		if (!bUsed)
+		{
+			for (iJ = 0; iJ < GC.getMapINLINE().numPlotsINLINE(); iJ++)
+			{
+				pPlot = GC.getMapINLINE().plotByIndexINLINE(iJ);
+				if (pPlot->getBonusType() == eBonus)
+				{
+					pPlot->setBonusType(NO_BONUS);
+				}
+			}
+		}
+	}
+}
+
+
 // Wandering bonuses (added by this mod). At the end of each turn a bonus with iWanderTurns first checks its stop flags; a
 // stopped bonus turns into WanderSettleBonus (with NONE it only stays while stopped). Otherwise, on turns divisible by
 // iWanderTurns, it moves to a random plot within iWanderRange in the same area where it can be placed (canHaveBonus)
@@ -4797,6 +4847,8 @@ void CvGame::setFinalInitialized(bool bNewValue)
 
 		if (isFinalInitialized())
 		{
+			removeUnusedTraitBonuses();	// added by this mod
+
 			updatePlotGroups();
 
 			GC.getMapINLINE().updateIrrigated();
