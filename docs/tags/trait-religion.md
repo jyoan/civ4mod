@@ -1,8 +1,8 @@
 # 志向のタグ（宗教）
 
-2026-11-28 に作った。宗教の数・宣教師・宗教の伝播・文化による不満のタグ。`iHappinessPerReligion`・`CommercePerReligion` は `docs/tags/trait-economy.md` から移した（`iHealthPerReligion`・`YieldPerReligion` は `trait-economy.md` の `YieldChanges` の項目）。
+2026-11-28 に作った。宗教の数・宣教師・宗教の伝播・文化による不満のタグ。`Religion/iHappiness`・`Religion/Commerces` は `docs/tags/trait-economy.md` から移した（`Religion/iHealth`・`Religion/Yields` は `trait-economy.md` の `YieldChanges` の項目）。
 
-## `TraitInfo/iHappinessPerReligion`、`CommercePerReligion`
+## `TraitInfo/Religion/iHappiness`、`Religion/Commerces`
 
 - ファイル: `CIV4TraitInfos.xml`
 - 都市にある宗教 1 つにつき、その都市の幸福（マイナスなら不満）と商業（`<iCommerce>` は金・研究・文化・諜報の順）を足す（インドの「多宗教の受容」）。
@@ -13,13 +13,13 @@
 - 説明文 `TXT_KEY_TRAIT_HAPPINESS_PER_RELIGION`・`TXT_KEY_TRAIT_COMMERCE_PER_RELIGION`（「都市の宗教1つにつき+1[文化]」）。
 - Python は `CyPlayer` / `CvTraitInfo` の同名の関数
 
-## `TraitInfo/CommercePercentPerReligion`、`iExperiencePerReligion`、`iGreatPeopleRatePerReligion`
+## `TraitInfo/Religion/CommercePercents`、`Religion/iExperience`、`Religion/iGreatPeopleRate`
 
 - ファイル: `CIV4TraitInfos.xml`
 - 都市にある宗教 1 つにつき、その都市の値を足す（2026-11-28。インド）:
-  - `CommercePercentPerReligion`: 商業 %（`<iCommerce>` は金・研究・文化・諜報の順。`CvCity::getTotalCommerceRateModifier`）
-  - `iExperiencePerReligion`: その都市で作ったユニットの経験値（`CvCity::getProductionExperience`。徴兵は BtS どおり半分）
-  - `iGreatPeopleRatePerReligion`: 偉人率 %（`CvCity::getTotalGreatPeopleRateModifier`）
+  - `Religion/CommercePercents`: 商業 %（`<iCommerce>` は金・研究・文化・諜報の順。`CvCity::getTotalCommerceRateModifier`）
+  - `Religion/iExperience`: その都市で作ったユニットの経験値（`CvCity::getProductionExperience`。徴兵は BtS どおり半分）
+  - `Religion/iGreatPeopleRate`: 偉人率 %（`CvCity::getTotalGreatPeopleRateModifier`）
 - その都度数えるので、宗教が広まる・消えるとすぐに変わる。志向の値の合計（`CvPlayer` の同名の関数）。
 - 内訳: 商業の内訳に `TXT_KEY_MISC_HELP_YIELD_RELIGIONS`、偉人の内訳に `TXT_KEY_MISC_HELP_GREATPEOPLE_TRAIT_RELIGIONS`。
 - 都市画面の宗教のアイコンの説明に、宗教ごとの値（「+5%研究」、BtS の `TXT_KEY_RELIGION_BIRTH_RATE_MOD`・`TXT_KEY_RELIGION_FREE_XP`。`CvGameTextMgr::setReligionHelpCity`）。

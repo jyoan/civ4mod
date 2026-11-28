@@ -29,7 +29,7 @@
 - 説明文は「科学者: +1[ICON_FOOD]」「科学者: +2[ICON_GOLD]」のように専門家ごとに 1 行（産出と商業は別の行）。
 - Python は `CvTraitInfo.getSpecialistYieldChange(iSpecialist, iYield)` / `getSpecialistCommerceChange(iSpecialist, iCommerce)`、`CyPlayer.getSpecialistTypeExtraCommerce(eSpecialist, eCommerce)`
 
-## `TraitInfo/TerrainYieldChanges`、`FeatureYieldChanges`
+## `TraitInfo/TerrainYieldChanges`、`FeatureEffects/YieldChangeList`
 
 - ファイル: `CIV4TraitInfos.xml`
 - FFH2 の文明の同名タグと同じ書式（`<TerrainYieldChange>` / `<FeatureYieldChange>` が `TerrainType` / `FeatureType` + `<Yields>`（`<iYield>` は食料・生産・商業の順））。
@@ -60,7 +60,7 @@
 - 説明文は施設を地形・特徴と同じ行にまとめ、川は建物の `TXT_KEY_BUILDING_RIVER_PLOTS`（「河川スクエア: +1[食料]」）。
 - **施設の XML は志向より後に読み込まれる**ので、`read()` では種類を文字列のまま持ち、施設の読み込み直後に `CvXMLLoadUtility::LoadPreMenuGlobals` から呼ぶ `CvTraitInfo::readPass3()` で番号に変える（名前の誤りは XML Error のメッセージで知らせる）
 
-## `TraitInfo/RiverEdgeYieldPercents`
+## `TraitInfo/Water/RiverEdgeYieldPercents`
 
 - ファイル: `CIV4TraitInfos.xml`
 - タイルの辺のうち川が流れている本数（0〜4。`CvPlot::getRiverEdgeCount`: 東西南北の 4 方向の川の渡り `isRiverCrossing`。陸のタイルどうしの辺だけ）に応じた産出（`<iYield>` は食料・生産・商業の順）。
@@ -71,7 +71,7 @@
 - 説明文は本数ごとの値（`TXT_KEY_TRAIT_RIVER_EDGE_YIELD`「川の流れる辺が1・2・3・4本のタイル: 0・0・+1・+1[食料]」）。
 - Python は `CyPlot.getRiverEdgeCount()`、`CyPlayer.getTraitRiverEdgeYieldPercent(eYield)`、`CvTraitInfo.getRiverEdgeYieldPercent(i)`
 
-## `TraitInfo/LakePlotYieldChanges`
+## `TraitInfo/Water/LakeYieldChanges`
 
 - ファイル: `CIV4TraitInfos.xml`
 - 自国の領土の湖のタイルの産出に加算（`<iYield>` は食料・生産・商業の順。東方叙事詩の特定の志向の直書きを汎用のタグにしたもの）。
@@ -80,11 +80,11 @@
 - そのつど合計（`CvPlayer::getTraitLakePlotYieldChange()`）。
 - 説明文は `TXT_KEY_TRAIT_LAKE_PLOTS`（「湖スクエア: +1[生産]」）
 
-## `TraitInfo/LakePlotYieldChangesPerEra`
+## `TraitInfo/Water/LakeYieldChangesPerEra`
 
 - ファイル: `CIV4TraitInfos.xml`
 - 時代が 1 つ進むごとの湖のタイルの産出（2026-11-19。アステカの案）。
-- `LakePlotYieldChanges` と同じ書式で、値 × 今の時代を足す（`TerrainYieldChangesPerEra` と同じく、時代が変わると領土の産出を計算し直す）。
+- `Water/LakeYieldChanges` と同じ書式で、値 × 今の時代を足す（`TerrainYieldChangesPerEra` と同じく、時代が変わると領土の産出を計算し直す）。
 - 説明文「時代が 1 つ進むごとに湖スクエア: +1[商業]」（`TXT_KEY_TRAIT_LAKE_PLOTS_PER_ERA`）。
 - Python は `CvTraitInfo.getLakePlotYieldChangePerEra(iYield)`
 
@@ -129,12 +129,12 @@
 - `CvPlayer::getProductionModifier(BuildingTypes)` で `ProductionTraits` と一緒に足し、生産の内訳と志向の説明文も同じ行に出る（「生産速度 2 倍」など）。
 - 特殊建造物は志向より後に読み込まれるので `readPass3` で番号に変える
 
-## `TraitInfo/iGoldenAgeModifier`、`iGoldenAgeGreatPeopleRateModifier`、`iCapitalBuildingProductionModifier`、`iPillageGoldModifier`、`Conquest/iGoldModifier`
+## `TraitInfo/iGoldenAgeModifier`、`GoldenAge/iGreatPeopleRateModifier`、`iCapitalBuildingProductionModifier`、`iPillageGoldModifier`、`Conquest/iGoldModifier`
 
 - ファイル: `CIV4TraitInfos.xml`
 - Civ5 の文明の能力（ペルシャ・ブラジル・ローマ・ソンガイ）。
 - `iGoldenAgeModifier`: 黄金時代の期間 ○%（建物の同名タグと同じ。`CvPlayer::init` で 1 回だけ適用するので、既存のセーブには効かない。説明文は建物の `TXT_KEY_BUILDING_GOLDENAGE_MOD`）。
-- `iGoldenAgeGreatPeopleRateModifier`: 黄金時代の間、全都市の偉人ポイント ○%（BtS の黄金時代の +100% に足す。`CvCity::getGreatPeopleRateModifier`。偉人ポイントの内訳では「黄金時代のため」の行に含める）。
+- `GoldenAge/iGreatPeopleRateModifier`: 黄金時代の間、全都市の偉人ポイント ○%（BtS の黄金時代の +100% に足す。`CvCity::getGreatPeopleRateModifier`。偉人ポイントの内訳では「黄金時代のため」の行に含める）。
 - `iCapitalBuildingProductionModifier`: 首都にある建物を首都以外の都市で建てるとき生産 ○%（`CvCity::getCapitalBuildingProductionModifier`。首都にその種類の建物があるかで判定。生産の内訳 `TXT_KEY_MISC_HELP_PROD_CAPITAL_BUILDING`）。
 - `iPillageGoldModifier`: 施設の略奪で得る資金 ○%（`CvUnit::pillage`）。
 - `iGoldModifier`（2026-11-23 に `<Conquest>` の子に移し、名前を `iCityCaptureGoldModifier` から変えた（getter と Python の名前は元のまま）。）: 都市を征服したときの資金 ○%（`CvPlayer::acquireCity`）。
@@ -217,20 +217,20 @@
 - 説明文 `TXT_KEY_TRAIT_HAPPY_PERCENT` / `TXT_KEY_TRAIT_HEALTHY_PERCENT`（「余剰の[幸福] 1 につき[金]+1」「…[食料]+0.50」）。
 - Python は `CvTraitInfo` の同名の関数（`getHappyYieldPercent(i)` など）
 
-## `TraitInfo/YieldChanges`、`WorldWonderYieldChanges`、`GlobalWorldWonderYieldChanges`、`iHealthPerReligion`、`YieldPerReligion`
+## `TraitInfo/YieldChanges`、`WorldWonderYieldChanges`、`GlobalWorldWonderYieldChanges`、`Religion/iHealth`、`Religion/Yields`
 
 - ファイル: `CIV4TraitInfos.xml`
 - 片方しかなかったタグの対（2026-11-19）。
 - `YieldChanges`（`<iYield>` の並び）: 全都市の食料・生産・商業 +N（`CommerceChanges` の産出版。建物の `YieldChanges` と同じ）。
 - `WorldWonderYieldChanges` / `GlobalWorldWonderYieldChanges`: 商業版と同じく、その都市の世界遺産 1 つにつき / 持っている世界遺産 1 つにつき全都市の産出 +N。
-- `YieldPerReligion`: 都市の宗教 1 つにつき産出 +N。
+- `Religion/Yields`: 都市の宗教 1 つにつき産出 +N。
 - この 4 つは `CvCity::getTraitYield` で合計し、建物の動的な産出（`calculateDynamicBuildingYield`、セーブ済みの `m_aiDynamicBuildingYield`）に含めて基本産出に足すので、セーブ形式は変わらない。
 - 更新は都市の建設、宗教の伝播・消滅（`setHasReligion`）、世界遺産の数の変化（`updateWorldWonderEffects`）、志向の変化（`updateTraitDependents`）とターンの初め。
 - 産出の内訳では建造物と分け、由来ごとに「都市の宗教（志向）」「世界遺産（志向）」「志向」（`YieldChanges`）の行に出す（`TXT_KEY_MISC_HELP_YIELD_TRAIT_RELIGIONS`・`_TRAIT_WONDERS`・`TXT_KEY_MISC_HELP_YIELD_TRAITS`）。
-- 都市画面の宗教のアイコンの説明には宗教ごとの値（`YieldPerReligion`・`iHealthPerReligion`、既存の `CommercePerReligion`・`iHappinessPerReligion` も。`CvGameTextMgr::setReligionHelpCity`）、建造物の欄の各世界遺産には遺産ごとの値（`WorldWonderYieldChanges`・既存の `WorldWonderCommerceChanges`。陳腐化した遺産も数える。`CvMainInterface.py`）を出す。
+- 都市画面の宗教のアイコンの説明には宗教ごとの値（`Religion/Yields`・`Religion/iHealth`、既存の `Religion/Commerces`・`Religion/iHappiness` も。`CvGameTextMgr::setReligionHelpCity`）、建造物の欄の各世界遺産には遺産ごとの値（`WorldWonderYieldChanges`・既存の `WorldWonderCommerceChanges`。陳腐化した遺産も数える。`CvMainInterface.py`）を出す。
 - 持っている遺産の数による値（`Global…`）は全都市に効くので内訳の行だけ。
 - Python は `CyPlayer.getYieldPerReligion(eYield)`・`getHealthPerReligion()`・`getTraitYieldChange(eYield)`・`getTraitWorldWonderYield(eYield)`・`getTraitGlobalWorldWonderYield(eYield)` も。
-- `iHealthPerReligion`: 都市の宗教 1 つにつき衛生 +N（`CvCity::getTraitReligionHealth`、そのつど計算。衛生の内訳 `TXT_KEY_MISC_GOOD_HEALTH_FROM_TRAIT_RELIGIONS` / `TXT_KEY_MISC_HEALTH_FROM_TRAIT_RELIGIONS`）。
+- `Religion/iHealth`: 都市の宗教 1 つにつき衛生 +N（`CvCity::getTraitReligionHealth`、そのつど計算。衛生の内訳 `TXT_KEY_MISC_GOOD_HEALTH_FROM_TRAIT_RELIGIONS` / `TXT_KEY_MISC_HEALTH_FROM_TRAIT_RELIGIONS`）。
 - 説明文は `TXT_KEY_CIVIC_IN_ALL_CITIES`、商業版のキー（`TXT_KEY_TRAIT_COMMERCE_PER_RELIGION`・`TXT_KEY_TRAIT_PER_CITY_WORLD_WONDER`・`TXT_KEY_TRAIT_PER_WORLD_WONDER`）に産出のアイコンを渡す、`TXT_KEY_TRAIT_HEALTH_PER_RELIGION`。
 - Python は `CvTraitInfo.getYieldChange(i)` などの同名の getter
 
@@ -362,17 +362,17 @@
   - `CyPlayer.getGreatPeopleHurryGold()`・`getGreatPeopleHurryUnit()`（-1 は割合）
   - `CyCity.getTotalGreatPeopleUnitProgress()`・`getGreatPeopleHurryPoints()`・`getGreatPeopleHurryCost()`・`canHurryGreatPeople()`・`hurryGreatPeople()`（最後は全員のコンピューターで呼ぶこと）
 
-## `TraitInfo/GoldenAgeUnitClasses`、`iGoldenAgeUnitsChange`
+## `TraitInfo/GoldenAge/UnitClasses`、`GoldenAge/iUnitsChange`
 
 - ファイル: `CIV4TraitInfos.xml`
 - 2026-11-26（ペルシャの案）。
 - 偉人を消費して起こす黄金期の条件。
 - どちらも省略可。
-- `GoldenAgeUnitClasses`（`UnitClassType` の並び）: その志向を持つプレイヤーの、このクラスのユニットも偉人と同じく黄金期を起こせる（`CvUnit::isGoldenAge` が真になる。行動ボタン・必要な人数の判定・一緒に消費する偉人の選び方は BtS のまま）。
+- `GoldenAge/UnitClasses`（`UnitClassType` の並び）: その志向を持つプレイヤーの、このクラスのユニットも偉人と同じく黄金期を起こせる（`CvUnit::isGoldenAge` が真になる。行動ボタン・必要な人数の判定・一緒に消費する偉人の選び方は BtS のまま）。
 - 違う種類を揃える判定はユニットの型で数えるので、大将軍（`UNIT_GREAT_GENERAL`）は大科学者などと別の 1 種類になる（大将軍 2 人では 2 種類にならない）。
 - 志向を持つプレイヤーのユニットだけで、どれかの志向が持っていれば有効（`hasTraitFlag`）。
 - AI はこのタグを考えない（大将軍を黄金期に使うとは限らない）。
-- `iGoldenAgeUnitsChange`: 黄金期に必要な偉人の数（`CvPlayer::unitsRequiredForGoldenAge`。BtS は `BASE_GOLDEN_AGE_UNITS` 1 + 起こした回数 × `GOLDEN_AGE_UNITS_MULTIPLIER` 1）に志向の合計を足す。最低 1 人。
+- `GoldenAge/iUnitsChange`: 黄金期に必要な偉人の数（`CvPlayer::unitsRequiredForGoldenAge`。BtS は `BASE_GOLDEN_AGE_UNITS` 1 + 起こした回数 × `GOLDEN_AGE_UNITS_MULTIPLIER` 1）に志向の合計を足す。最低 1 人。
 - -1 なら 1・1・2・3… 人。
 - 必要な人数は毎回計算するので、既存のセーブでも効く。
 - 偉人を消費しない黄金期（建物・イベント・`startGoldenAge`）は回数に数えない（BtS どおり）。

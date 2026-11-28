@@ -59,7 +59,7 @@
 - 持っている志向の値の合計で、そのつど合計する（`CvPlayer::getUnitCostModifier()` / `getBuildingCostModifier()`）。
 - 説明文は `TXT_KEY_TRAIT_UNIT_COST_MODIFIER`（「ユニットの生産コスト-20%」）・`TXT_KEY_TRAIT_BUILDING_COST_MODIFIER`
 
-## `TraitInfo/iGoldenAgeLandMovesChange`・`iGoldenAgeSeaMovesChange`
+## `TraitInfo/GoldenAge/iLandMovesChange`・`GoldenAge/iSeaMovesChange`
 
 - ファイル: `CIV4TraitInfos.xml`
 - 黄金期の間、そのプレイヤーの陸上ユニット・艦船（非戦闘ユニットも含む）の移動力に足す（Civ5 のペルシャ）。
@@ -108,7 +108,7 @@
 - 説明文は `TXT_KEY_TRAIT_CONQUEST_LEARN_UNIQUE_UNITS` / `_BUILDINGS`。
 - Python は `CyPlayer.isConquestLearnUniqueUnits` / `isConquestLearnUniqueBuildings` / `getLearnedUnit(iUnitClass)` / `getLearnedBuilding(iBuildingClass)`（なければ -1）
 
-## `TraitInfo/iEnemyMoveCostInBorders`
+## `TraitInfo/Borders/iEnemyMoveCost`
 
 - ファイル: `CIV4TraitInfos.xml`
 - その志向を持つプレイヤーの領土のタイルに入る、交戦中のチームの陸上ユニットの移動コスト +○（`CvPlot::movementCost`。地形のコストに足し、ユニットの移動力全部まで。川を渡るコストと同じ扱い）。
@@ -132,10 +132,10 @@
 - 都市を征服すると、そのプレイヤーの全ユニットが全回復する（`CvUnit::setXY` で `acquireCity` の直後。征服したユニットの持ち主の志向で判定）。
 - 説明文は `TXT_KEY_TRAIT_CONQUEST_HEAL`
 
-## `TraitInfo/EnemyAttrition`
+## `TraitInfo/Borders/EnemyAttrition`
 
 - ファイル: `CIV4TraitInfos.xml`
-- `<EnemyAttrition>` に `iPercent`（必須）と `iLimit`（省略可）を書く。
+- `<Borders/EnemyAttrition>` に `iPercent`（必須）と `iLimit`（省略可）を書く。
 - 2026-11-21 に親タグにまとめた。
 - 自国の領土の敵ユニットの損耗（RFC のロシアの UP を汎用にしたもの。RFC は Python で文明・時期・範囲を決め打ち）。
 - そのプレイヤーのターンのはじめ（`PyOnBeginTurn` の後）に、自国の領土にいる**交戦中**のチーム（蛮族を含む）のユニットが、最大 HP の `iPercent`% を失う（陸・海・空すべて。`CvPlayer::doEnemyAttrition`）。
@@ -230,14 +230,14 @@
 - 説明文 `TXT_KEY_TRAIT_STACK_CITY_DEFENSE`。
 - Python は `CyPlayer.isStackCityDefense()`、`CvTraitInfo.isStackCityDefense()`
 
-## `TraitInfo/bBasicTrait`、`bGainTraitOnCapitalCapture`、`bGainTraitsOnElimination`
+## `TraitInfo/bBasicTrait`、`TraitGain/bOnCapitalCapture`、`TraitGain/bOnElimination`
 
 - ファイル: `CIV4TraitInfos.xml`
 - `bBasicTrait`: 基本志向の印。
 - BtS の指導者の志向 11 個（攻撃・防衛・カリスマ・帝国主義・金融・組織・創造・勤労・哲学・拡張・宗教）に `1` を書いた。
 - 海洋志向・文明固有・指導者固有の志向には書かない。
-- `bGainTraitOnCapitalCapture`: 戦争で相手の首都を占領すると（`acquireCity` の `bConquest`。占領した時点で首都だった都市。その場で破壊しても数える）、相手の基本志向のうち自分が持っていないものから 1 つをランダム（`getSorenRandNum`）に得る。
-- `bGainTraitsOnElimination`: 相手が滅びると（`CvPlayer::setAlive(false)`）、相手の最後の都市を占領したプレイヤー（`CvPlayer::m_eLastConqueror`。都市を占領するたびに書き換える。セーブに保存、`CvPlayer` の `uiFlag=13`）が、相手の基本志向のうち持っていないものをすべて得る。
+- `TraitGain/bOnCapitalCapture`: 戦争で相手の首都を占領すると（`acquireCity` の `bConquest`。占領した時点で首都だった都市。その場で破壊しても数える）、相手の基本志向のうち自分が持っていないものから 1 つをランダム（`getSorenRandNum`）に得る。
+- `TraitGain/bOnElimination`: 相手が滅びると（`CvPlayer::setAlive(false)`）、相手の最後の都市を占領したプレイヤー（`CvPlayer::m_eLastConqueror`。都市を占領するたびに書き換える。セーブに保存、`CvPlayer` の `uiFlag=13`）が、相手の基本志向のうち持っていないものをすべて得る。
 - 滅亡の判定は BtS のまま（完全抹殺のオプションでは、最後のユニットが倒されたときに、最後の都市を占領したプレイヤーが得る）。
 - 候補は相手の指導者と文明の志向（`hasBaseTrait`。相手がゲーム中に得た志向は含まない）。
 - 候補がなければ何も得ない。
@@ -247,11 +247,11 @@
 - 説明文 `TXT_KEY_TRAIT_GAIN_TRAIT_ON_CAPITAL_CAPTURE` / `TXT_KEY_TRAIT_GAIN_TRAITS_ON_ELIMINATION`（基本志向そのものの説明文には何も出さない）。
 - Python は `CvTraitInfo.isBasicTrait()` / `isGainTraitOnCapitalCapture()` / `isGainTraitsOnElimination()`
 
-## `TraitInfo/RandomBasicTraits`
+## `TraitInfo/TraitGain/RandomBasic`
 
 - ファイル: `CIV4TraitInfos.xml`
 - FFH2 の狂気志向から。
-- `<RandomBasicTraits>` に `iTurns`（間隔）と `iCount`（数）を書く（両方必須。要素があればオン）。
+- `<TraitGain/RandomBasic>` に `iTurns`（間隔）と `iCount`（数）を書く（両方必須。要素があればオン）。
 - `iCount` が 1 以上の志向を持つ間、ターンの初め（`CvPlayer::doTurn`。`ConditionalFreeTraits` と期間つきの志向の後、`PyOnBeginTurn` の前）とゲーム開始時（`CvGame::setInitialItems`）に、前回の変化から `iTurns` ターン（ゲーム速度で変わる: × `iGrowthPercent` / 100、最低 1。普通 3 → エピック 4・マラソン 9・迅速 2）が過ぎていれば、前回得た志向の代わりに基本志向（`bBasicTrait`）を `iCount` 個ランダムに（`getSorenRandNum`、重複なし）得る。
 - 初回（ゲーム開始時、またはゲーム中にこの志向を得た次のターンの初め）はすぐに得る。
 - `iTurns` 0: 初回に得たあと入れ替えない（2026-11-28。神聖ローマの諸侯の指導者に基本志向を 1 つランダムに与える用）。複数の志向が持つ場合、間隔は 1 以上の値の最短で、すべて 0 なら入れ替えない。説明文は `TXT_KEY_TRAIT_RANDOM_BASIC_TRAITS_ONCE`（「基本志向を 1 個ランダムに得る（入れ替わらない）」）。
@@ -265,12 +265,12 @@
 - 説明文 `TXT_KEY_TRAIT_RANDOM_BASIC_TRAITS`（「3 ターンごとに、基本志向を 3 個ランダムに得る（前回得た志向と入れ替わる）」。ターン数はゲーム速度を反映）。
 - Python は `CvTraitInfo.isRandomBasicTraits()` / `getRandomBasicTraitTurns()`（`iTurns`、速度の補正前） / `getRandomBasicTraitCount()`（`iCount`）、`CyPlayer.isRandomBasicTrait(eTrait)` / `getRandomBasicTraitTurn()`
 
-## `TraitInfo/GainTraitsOnFriendly`
+## `TraitInfo/TraitGain/OnFriendly`
 
 - ファイル: `CIV4TraitInfos.xml`
-- `<GainTraitsOnFriendly>` を書くとオン。
+- `<TraitGain/OnFriendly>` を書くとオン。
 - 子の `bAll`（省略可、既定 `0`）: `0` = 1 つをランダム（`getSorenRandNum`）、`1` = すべて。
-- この志向を持つ間、自分のターンの初め（`CvPlayer::doTurn`。`RandomBasicTraits` の後、`PyOnBeginTurn` の前）に、出会っている AI のプレイヤー（生存・人間でない・蛮族でない）のうち、自分への本当の態度（`AI_getAttitude(ePlayer, false)`。同じチーム・属国の自動の「親密」は含まない）が親密のものから、その指導者と文明の基本志向（`bBasicTrait`・`hasBaseTrait`）のうち自分が持っていないものを得る（`CvPlayer::gainBasicTraitsOf`。得た志向は失わない）。
+- この志向を持つ間、自分のターンの初め（`CvPlayer::doTurn`。`TraitGain/RandomBasic` の後、`PyOnBeginTurn` の前）に、出会っている AI のプレイヤー（生存・人間でない・蛮族でない）のうち、自分への本当の態度（`AI_getAttitude(ePlayer, false)`。同じチーム・属国の自動の「親密」は含まない）が親密のものから、その指導者と文明の基本志向（`bBasicTrait`・`hasBaseTrait`）のうち自分が持っていないものを得る（`CvPlayer::gainBasicTraitsOf`。得た志向は失わない）。
 - **1 人の AI につき 1 回だけ**: 親密になった時点で印を付け（`CvPlayer::m_abFriendlyTraitGainedFrom`。セーブに保存、`CvPlayer` の `uiFlag=15`）、いったん親密でなくなって再び親密になっても、もう得ない。
 - 候補がすべて重複していて何も得なかったときも印を付ける。
 - すでに親密な AI がいる状態でこの志向を得ると、次のターンの初めに得る。

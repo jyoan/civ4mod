@@ -358,26 +358,26 @@
 	<ElementType name="CityRadiusCultureLevel" content="textOnly"/>
 	<ElementType name="iUnitCostModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iBuildingCostModifier" content="textOnly" dt:type="int"/>
-	<ElementType name="bNoPillageInBorders" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bNoPillage" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iMinCityRangeChange" content="textOnly" dt:type="int"/>
 	<ElementType name="bFoundInForeignTerritory" content="textOnly" dt:type="boolean"/>
-	<ElementType name="bNoGlobalWarmingInBorders" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bNoGlobalWarming" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iReligionSpreadChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iCorporationSpreadChange" content="textOnly" dt:type="int"/>
-	<ElementType name="iGoldenAgeLandMovesChange" content="textOnly" dt:type="int"/>
-	<ElementType name="iGoldenAgeSeaMovesChange" content="textOnly" dt:type="int"/>
-	<ElementType name="iGoldenAgeUnitsChange" content="textOnly" dt:type="int"/>
-	<ElementType name="GoldenAgeUnitClasses" content="eltOnly">
+	<ElementType name="iLandMovesChange" content="textOnly" dt:type="int"/>
+	<ElementType name="iSeaMovesChange" content="textOnly" dt:type="int"/>
+	<ElementType name="iUnitsChange" content="textOnly" dt:type="int"/>
+	<ElementType name="UnitClasses" content="eltOnly">
 		<element type="UnitClassType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="iInflationModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="bInlandCanals" content="textOnly" dt:type="boolean"/>
-	<ElementType name="bBarbarianAlly" content="textOnly" dt:type="boolean"/>
-	<ElementType name="bBarbarianVision" content="textOnly" dt:type="boolean"/>
-	<ElementType name="PassableTerrainsInBorders" content="eltOnly">
+	<ElementType name="bAlly" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bVision" content="textOnly" dt:type="boolean"/>
+	<ElementType name="PassableTerrains" content="eltOnly">
 		<element type="TerrainType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
-	<ElementType name="PassableFeaturesInBorders" content="eltOnly">
+	<ElementType name="PassableFeatures" content="eltOnly">
 		<element type="FeatureType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="iHealChange" content="textOnly" dt:type="int"/>
@@ -385,7 +385,7 @@
 		<element type="FeatureType"/>
 		<element type="iHealChange"/>
 	</ElementType>
-	<ElementType name="FeatureHealChanges" content="eltOnly">
+	<ElementType name="HealChanges" content="eltOnly">
 		<element type="FeatureHealChange" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="iNumUnits" content="textOnly" dt:type="int"/>
@@ -471,13 +471,12 @@
 	<ElementType name="GreatPeopleClassRateModifiers" content="eltOnly">
 		<element type="GreatPeopleClassRateModifier" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
-	<ElementType name="iEnemyMoveCostInBorders" content="textOnly" dt:type="int"/>
+	<ElementType name="iEnemyMoveCost" content="textOnly" dt:type="int"/>
 	<ElementType name="iRevengeCombatPercent" content="textOnly" dt:type="int"/>
-	<ElementType name="CommercePercentPerReligion" content="eltOnly">
+	<ElementType name="CommercePercents" content="eltOnly">
 		<element type="iCommerce" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
-	<ElementType name="iExperiencePerReligion" content="textOnly" dt:type="int"/>
-	<ElementType name="iGreatPeopleRatePerReligion" content="textOnly" dt:type="int"/>
+	<ElementType name="iGreatPeopleRate" content="textOnly" dt:type="int"/>
 	<ElementType name="bNotRequired" content="textOnly" dt:type="boolean"/>
 	<ElementType name="SpecialBuildingNotRequired" content="eltOnly">
 		<element type="SpecialBuildingType"/>
@@ -511,7 +510,7 @@
 		<element type="ConvertFeatureType"/>
 		<element type="iConversionChance"/>
 	</ElementType>
-	<ElementType name="FeatureConversions" content="eltOnly">
+	<ElementType name="Conversions" content="eltOnly">
 		<element type="FeatureConversion" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="PyOnOtherReligionFounded" content="textOnly"/>
@@ -527,9 +526,9 @@
 		<element type="iLimit" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="bStackCityDefense" content="textOnly" dt:type="boolean"/>
-	<ElementType name="bRevealWonderProduction" content="textOnly" dt:type="boolean"/>
-	<ElementType name="bRevealWarPlans" content="textOnly" dt:type="boolean"/>
-	<ElementType name="bRevealHiddenAttitude" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bWonderProduction" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bWarPlans" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bHiddenAttitude" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bLongCountCalendar" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bImprovementUpgradeUnworked" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bUnsettleGreatPeople" content="textOnly" dt:type="boolean"/>
@@ -561,9 +560,9 @@
 		<element type="iGoldPerPoint" minOccurs="0"/>
 		<element type="UnitClassType" minOccurs="0"/>
 	</ElementType>
-	<ElementType name="bIgnoreEvents" content="textOnly" dt:type="boolean"/>
-	<ElementType name="iEventChanceChange" content="textOnly" dt:type="int"/>
-	<ElementType name="bNoFirstEventDelay" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bIgnore" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iChanceChange" content="textOnly" dt:type="int"/>
+	<ElementType name="bNoFirstDelay" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bNoFlip" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bNoRevoltAndNoFlip" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bInstantFlip" content="textOnly" dt:type="boolean"/>
@@ -575,16 +574,16 @@
 		<element type="iRevoltChance" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="bBasicTrait" content="textOnly" dt:type="boolean"/>
-	<ElementType name="bGainTraitOnCapitalCapture" content="textOnly" dt:type="boolean"/>
-	<ElementType name="bGainTraitsOnElimination" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bOnCapitalCapture" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bOnElimination" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iTurns" content="textOnly" dt:type="int"/>
 	<ElementType name="iCount" content="textOnly" dt:type="int"/>
-	<ElementType name="RandomBasicTraits" content="eltOnly">
+	<ElementType name="RandomBasic" content="eltOnly">
 		<element type="iTurns"/>
 		<element type="iCount"/>
 	</ElementType>
 	<ElementType name="bAll" content="textOnly" dt:type="boolean"/>
-	<ElementType name="GainTraitsOnFriendly" content="eltOnly">
+	<ElementType name="OnFriendly" content="eltOnly">
 		<element type="bAll" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="iNewWorldCityPopulation" content="textOnly" dt:type="int"/>
@@ -595,7 +594,7 @@
 		<element type="iPercent"/>
 		<element type="iLimit" minOccurs="0"/>
 	</ElementType>
-	<ElementType name="iAnarchyGoldenAgePercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iAnarchyPercent" content="textOnly" dt:type="int"/>
 	<ElementType name="iTechCostModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iAttitudeChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iDenounceAttitudeChange" content="textOnly" dt:type="int"/>
@@ -621,7 +620,7 @@
 		<element type="iAttitudeChange" minOccurs="0"/>
 		<element type="iAttitudeLimit" minOccurs="0"/>
 	</ElementType>
-	<ElementType name="iRouteMovementModifierInBorders" content="textOnly" dt:type="int"/>
+	<ElementType name="iRouteMovementModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iCombatPercent" content="textOnly" dt:type="int"/>
 	<ElementType name="HurryType" content="textOnly"/>
 	<ElementType name="bUnitsOnly" content="textOnly" dt:type="boolean"/>
@@ -670,7 +669,6 @@
 	<ElementType name="iMaxNationalWondersPerCityForOCC" content="textOnly" dt:type="int"/>
 	<ElementType name="bHumanCanBeVassal" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iGoldenAgeModifier" content="textOnly" dt:type="int"/>
-	<ElementType name="iGoldenAgeGreatPeopleRateModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iCapitalBuildingProductionModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iPillageGoldModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="NewCityCultureLevel" content="textOnly"/>
@@ -745,7 +743,7 @@
 		<element type="FeatureType"/>
 		<element type="bMaintain"/>
 	</ElementType>
-	<ElementType name="MaintainFeatures" content="eltOnly">
+	<ElementType name="Maintain" content="eltOnly">
 		<element type="MaintainFeature" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="RouteType" content="textOnly"/>
@@ -771,7 +769,7 @@
 		<element type="FeatureType"/>
 		<element type="RouteType"/>
 	</ElementType>
-	<ElementType name="FeatureRoutes" content="eltOnly">
+	<ElementType name="Routes" content="eltOnly">
 		<element type="FeatureRoute" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="TerritoryRoute" content="eltOnly">
@@ -827,8 +825,7 @@
 	<ElementType name="PyOnPlayerEliminated" content="textOnly"/>
 	<ElementType name="PyOnImprovementChanged" content="textOnly"/>
 	<ElementType name="PyOnLastReligionClaimed" content="textOnly"/>
-	<ElementType name="iHappinessPerReligion" content="textOnly" dt:type="int"/>
-	<ElementType name="CommercePerReligion" content="eltOnly">
+	<ElementType name="Commerces" content="eltOnly">
 		<element type="iCommerce" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="iDefenseCombatPercent" content="textOnly" dt:type="int"/>
@@ -929,7 +926,7 @@
 		<element type="FeatureType"/>
 		<element type="iProductionChange"/>
 	</ElementType>
-	<ElementType name="FeatureProductionChanges" content="eltOnly">
+	<ElementType name="ProductionChanges" content="eltOnly">
 		<element type="FeatureProductionChange" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="iGrowthChange" content="textOnly" dt:type="int"/>
@@ -937,7 +934,7 @@
 		<element type="FeatureType"/>
 		<element type="iGrowthChange"/>
 	</ElementType>
-	<ElementType name="FeatureGrowthChanges" content="eltOnly">
+	<ElementType name="GrowthChanges" content="eltOnly">
 		<element type="FeatureGrowthChange" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="iHealthPercent" content="textOnly" dt:type="int"/>
@@ -945,10 +942,10 @@
 		<element type="FeatureType"/>
 		<element type="iHealthPercent"/>
 	</ElementType>
-	<ElementType name="FeatureHealthChanges" content="eltOnly">
+	<ElementType name="HealthChanges" content="eltOnly">
 		<element type="FeatureHealthChange" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
-	<ElementType name="FeatureYieldChanges" content="eltOnly">
+	<ElementType name="YieldChangeList" content="eltOnly">
 		<element type="FeatureYieldChange" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="ImprovementYields" content="eltOnly">
@@ -979,10 +976,10 @@
 	<ElementType name="UnhealthyCommerceChanges" content="eltOnly">
 		<element type="iCommerce" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
-	<ElementType name="LakePlotYieldChanges" content="eltOnly">
+	<ElementType name="LakeYieldChanges" content="eltOnly">
 		<element type="iYield" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
-	<ElementType name="LakePlotYieldChangesPerEra" content="eltOnly">
+	<ElementType name="LakeYieldChangesPerEra" content="eltOnly">
 		<element type="iYield" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="BonusType" content="textOnly"/>
@@ -1102,19 +1099,12 @@
 	<ElementType name="HealthyCommercePercents" content="eltOnly">
 		<element type="iCommerce" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
-	<ElementType name="RevealBonuses" content="eltOnly">
-		<element type="BonusType" minOccurs="0" maxOccurs="*"/>
-	</ElementType>
 	<ElementType name="LockedImprovements" content="eltOnly">
 		<element type="ImprovementType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="ProcessType" content="textOnly"/>
 	<ElementType name="NoTechProcesses" content="eltOnly">
 		<element type="ProcessType" minOccurs="0" maxOccurs="*"/>
-	</ElementType>
-	<ElementType name="iHealthPerReligion" content="textOnly" dt:type="int"/>
-	<ElementType name="YieldPerReligion" content="eltOnly">
-		<element type="iYield" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="iHappinessChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iHealthChange" content="textOnly" dt:type="int"/>
@@ -1241,200 +1231,288 @@
 	<ElementType name="CapitalTerrainYieldPercents" content="eltOnly">
 		<element type="CapitalTerrainYieldPercent" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="Religion" content="eltOnly">
+		<element type="iHappiness" minOccurs="0"/>
+		<element type="iHealth" minOccurs="0"/>
+		<element type="Commerces" minOccurs="0"/>
+		<element type="CommercePercents" minOccurs="0"/>
+		<element type="Yields" minOccurs="0"/>
+		<element type="iExperience" minOccurs="0"/>
+		<element type="iGreatPeopleRate" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="GoldenAge" content="eltOnly">
+		<element type="iGreatPeopleRateModifier" minOccurs="0"/>
+		<element type="iLandMovesChange" minOccurs="0"/>
+		<element type="iSeaMovesChange" minOccurs="0"/>
+		<element type="iUnitsChange" minOccurs="0"/>
+		<element type="UnitClasses" minOccurs="0"/>
+		<element type="iAnarchyPercent" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="Reveal" content="eltOnly">
+		<element type="bWonderProduction" minOccurs="0"/>
+		<element type="bWarPlans" minOccurs="0"/>
+		<element type="bHiddenAttitude" minOccurs="0"/>
+		<element type="Bonuses" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="TraitGain" content="eltOnly">
+		<element type="bOnCapitalCapture" minOccurs="0"/>
+		<element type="bOnElimination" minOccurs="0"/>
+		<element type="RandomBasic" minOccurs="0"/>
+		<element type="OnFriendly" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="Events" content="eltOnly">
+		<element type="bIgnore" minOccurs="0"/>
+		<element type="iChanceChange" minOccurs="0"/>
+		<element type="bNoFirstDelay" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="Regions" content="eltOnly">
+		<element type="iNewWorldCityPopulation" minOccurs="0"/>
+		<element type="iOverseasCityPopulation" minOccurs="0"/>
+		<element type="iOverseasMaintenanceModifier" minOccurs="0"/>
+		<element type="iDistantTradeRouteModifier" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="Borders" content="eltOnly">
+		<element type="iEnemyMoveCost" minOccurs="0"/>
+		<element type="iRouteMovementModifier" minOccurs="0"/>
+		<element type="bNoPillage" minOccurs="0"/>
+		<element type="bNoGlobalWarming" minOccurs="0"/>
+		<element type="PassableTerrains" minOccurs="0"/>
+		<element type="PassableFeatures" minOccurs="0"/>
+		<element type="EnemyAttrition" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="Barbarian" content="eltOnly">
+		<element type="bAlly" minOccurs="0"/>
+		<element type="bVision" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="FeatureEffects" content="eltOnly">
+		<element type="Conversions" minOccurs="0"/>
+		<element type="YieldChangeList" minOccurs="0"/>
+		<element type="ProductionChanges" minOccurs="0"/>
+		<element type="GrowthChanges" minOccurs="0"/>
+		<element type="HealthChanges" minOccurs="0"/>
+		<element type="HealChanges" minOccurs="0"/>
+		<element type="Maintain" minOccurs="0"/>
+		<element type="Routes" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="Water" content="eltOnly">
+		<element type="RiverEdgeYieldPercents" minOccurs="0"/>
+		<element type="LakeYieldChanges" minOccurs="0"/>
+		<element type="LakeYieldChangesPerEra" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="TraitInfo" content="eltOnly">
+		<!-- Basic -->
 		<element type="Type"/>
 		<element type="Description"/>
 		<element type="ShortDescription"/>
 		<element type="Help" minOccurs="0"/>
 		<element type="bBasicTrait" minOccurs="0"/>
+		<!-- Happiness and health -->
 		<element type="iHealth" minOccurs="0"/>
 		<element type="iHappiness" minOccurs="0"/>
-		<element type="iMaxAnarchy" minOccurs="0"/>
-		<element type="iUpkeepModifier" minOccurs="0"/>
-		<element type="iLevelExperienceModifier" minOccurs="0"/>
+		<element type="iLargestCityHappiness" minOccurs="0"/>
+		<element type="iHappyPerMilitaryUnit" minOccurs="0"/>
+		<element type="iWeLoveTheKingChance" minOccurs="0"/>
+		<element type="bNoUnhealthyPopulation" minOccurs="0"/>
+		<element type="bBuildingOnlyHealthy" minOccurs="0"/>
+		<element type="CommerceHappinesses" minOccurs="0"/>
+		<element type="CommerceHealths" minOccurs="0"/>
+		<element type="BuildingHappinessChanges" minOccurs="0"/>
+		<element type="BuildingHealthChanges" minOccurs="0"/>
+		<element type="BonusHappinessChanges" minOccurs="0"/>
+		<element type="BonusHealthChanges" minOccurs="0"/>
+		<element type="AngryYieldChanges" minOccurs="0"/>
+		<element type="AngryCommerceChanges" minOccurs="0"/>
+		<element type="UnhealthyYieldChanges" minOccurs="0"/>
+		<element type="UnhealthyCommerceChanges" minOccurs="0"/>
+		<element type="HappyYieldPercents" minOccurs="0"/>
+		<element type="HappyCommercePercents" minOccurs="0"/>
+		<element type="HealthyYieldPercents" minOccurs="0"/>
+		<element type="HealthyCommercePercents" minOccurs="0"/>
+		<!-- Yields and commerce -->
+		<element type="YieldChanges" minOccurs="0"/>
+		<element type="YieldModifiers" minOccurs="0"/>
+		<element type="CommerceChanges" minOccurs="0"/>
+		<element type="CommerceModifiers" minOccurs="0"/>
+		<element type="ExtraYieldThresholds" minOccurs="0"/>
+		<element type="BonusYieldChanges" minOccurs="0"/>
+		<element type="ImprovedBonusYieldChanges" minOccurs="0"/>
+		<element type="FreeBonuses" minOccurs="0"/>
+		<element type="BonusProductionModifiers" minOccurs="0"/>
+		<element type="GoldInterest" minOccurs="0"/>
+		<element type="iInflationModifier" minOccurs="0"/>
+		<element type="iPillageGoldModifier" minOccurs="0"/>
+		<!-- Capital -->
+		<element type="CapitalYieldModifiers" minOccurs="0"/>
+		<element type="CapitalCommerceModifiers" minOccurs="0"/>
+		<element type="CapitalTerrainYieldPercents" minOccurs="0"/>
+		<element type="iCapitalBuildingProductionModifier" minOccurs="0"/>
+		<!-- Terrain, features, rivers and improvements -->
+		<element type="TerrainYieldChanges" minOccurs="0"/>
+		<element type="TerrainYieldChangesPerEra" minOccurs="0"/>
+		<element type="RiverPlotYieldChanges" minOccurs="0"/>
+		<element type="Water" minOccurs="0"/>
+		<element type="FeatureHappinessChanges" minOccurs="0"/>
+		<element type="FeatureEffects" minOccurs="0"/>
+		<element type="TerrainTrades" minOccurs="0"/>
+		<element type="ImprovementYieldChanges" minOccurs="0"/>
+		<element type="iImprovementUpgradeRateModifier" minOccurs="0"/>
+		<element type="bImprovementUpgradeUnworked" minOccurs="0"/>
+		<element type="iWorkerSpeedModifier" minOccurs="0"/>
+		<element type="LockedImprovements" minOccurs="0"/>
+		<element type="TerritoryRoutes" minOccurs="0"/>
+		<!-- Trade routes -->
+		<element type="iTradeRoutes" minOccurs="0"/>
+		<element type="iCoastalTradeRoutes" minOccurs="0"/>
+		<element type="iTradeRouteModifier" minOccurs="0"/>
+		<element type="iForeignTradeRouteModifier" minOccurs="0"/>
+		<element type="TradeYieldModifiers" minOccurs="0"/>
+		<!-- Specialists and great people -->
+		<element type="iFreeSpecialist" minOccurs="0"/>
+		<element type="SpecialistSlotChanges" minOccurs="0"/>
+		<element type="SpecialistExtraYields" minOccurs="0"/>
+		<element type="SpecialistExtraCommerces" minOccurs="0"/>
+		<element type="SpecialistYieldChanges" minOccurs="0"/>
+		<element type="SpecialistCommerceChanges" minOccurs="0"/>
+		<element type="UnsettleSpecialists" minOccurs="0"/>
+		<element type="bUnsettleGreatPeople" minOccurs="0"/>
 		<element type="iGreatPeopleRateModifier" minOccurs="0"/>
 		<element type="iGreatGeneralRateModifier" minOccurs="0"/>
 		<element type="iDomesticGreatGeneralRateModifier" minOccurs="0"/>
+		<element type="GreatPeopleClassRateModifiers" minOccurs="0"/>
+		<element type="GreatPeopleHurry" minOccurs="0"/>
+		<!-- Golden ages -->
+		<element type="iGoldenAgeModifier" minOccurs="0"/>
+		<element type="GoldenAge" minOccurs="0"/>
+		<!-- Buildings and wonders -->
 		<element type="iMaxGlobalBuildingProductionModifier" minOccurs="0"/>
 		<element type="iMaxTeamBuildingProductionModifier" minOccurs="0"/>
 		<element type="iMaxPlayerBuildingProductionModifier" minOccurs="0"/>
-		<element type="iWorkerSpeedModifier" minOccurs="0"/>
-		<element type="iFreeExperience" minOccurs="0"/>
-		<element type="iMilitaryProductionModifier" minOccurs="0"/>
-		<element type="iImprovementUpgradeRateModifier" minOccurs="0"/>
-		<element type="iDistanceMaintenanceModifier" minOccurs="0"/>
-		<element type="iNumCitiesMaintenanceModifier" minOccurs="0"/>
-		<element type="iWarWearinessModifier" minOccurs="0"/>
-		<element type="iFreeSpecialist" minOccurs="0"/>
-		<element type="iTradeRoutes" minOccurs="0"/>
-		<element type="iExpInBorderModifier" minOccurs="0"/>
+		<element type="iBuildingCostModifier" minOccurs="0"/>
+		<element type="SpecialBuildingProductionModifiers" minOccurs="0"/>
+		<element type="SpecialBuildingNotRequireds" minOccurs="0"/>
+		<element type="CityPlotBuildingProductionModifiers" minOccurs="0"/>
+		<element type="iMaxNationalWondersPerCity" minOccurs="0"/>
+		<element type="iMaxNationalWondersPerCityForOCC" minOccurs="0"/>
+		<element type="iWonderGreatPeopleTurns" minOccurs="0"/>
+		<element type="iWonderProductionCulturePercent" minOccurs="0"/>
+		<element type="WorldWonderCommerceChanges" minOccurs="0"/>
+		<element type="GlobalWorldWonderCommerceChanges" minOccurs="0"/>
+		<element type="WorldWonderYieldChanges" minOccurs="0"/>
+		<element type="GlobalWorldWonderYieldChanges" minOccurs="0"/>
+		<element type="UniqueBuildings" minOccurs="0"/>
+		<element type="NoObsolescence" minOccurs="0"/>
+		<!-- Cities and culture -->
 		<element type="iCityRadiusChange" minOccurs="0"/>
 		<element type="CityRadiusCultureLevel" minOccurs="0"/>
 		<element type="iMaxCities" minOccurs="0"/>
 		<element type="iMaxCitiesPercent" minOccurs="0"/>
-		<element type="iSummonDuration" minOccurs="0"/>
 		<element type="iNewCityPopulation" minOccurs="0"/>
 		<element type="bNewCityStateReligion" minOccurs="0"/>
-		<element type="iOccupationTimeModifier" minOccurs="0"/>
-		<element type="Conquest" minOccurs="0"/>
-		<element type="iStateReligionHappiness" minOccurs="0"/>
-		<element type="iStateReligionHealth" minOccurs="0"/>
-		<element type="iStateReligionGreatPeopleRateModifier" minOccurs="0"/>
-		<element type="iStateReligionUnitProductionModifier" minOccurs="0"/>
-		<element type="iStateReligionBuildingProductionModifier" minOccurs="0"/>
-		<element type="iStateReligionFreeExperience" minOccurs="0"/>
-		<element type="iCoastalTradeRoutes" minOccurs="0"/>
-		<element type="iTradeRouteModifier" minOccurs="0"/>
-		<element type="iForeignTradeRouteModifier" minOccurs="0"/>
-		<element type="iAllCityDefense" minOccurs="0"/>
-		<element type="iBombardDefense" minOccurs="0"/>
-		<element type="iEspionageDefense" minOccurs="0"/>
-		<element type="iLargestCityHappiness" minOccurs="0"/>
-		<element type="iHappyPerMilitaryUnit" minOccurs="0"/>
+		<element type="NewCityCultureLevel" minOccurs="0"/>
+		<element type="CityFoundedUnits" minOccurs="0"/>
+		<element type="bFoundInForeignTerritory" minOccurs="0"/>
+		<element type="iMinCityRangeChange" minOccurs="0"/>
 		<element type="iFoodKept" minOccurs="0"/>
-		<element type="bNoUnhealthyPopulation" minOccurs="0"/>
-		<element type="bBuildingOnlyHealthy" minOccurs="0"/>
+		<element type="iCultureRangeChange" minOccurs="0"/>
+		<element type="CultureFlip" minOccurs="0"/>
+		<element type="bNoForeignCultureAnger" minOccurs="0"/>
+		<element type="NearbyCityCommerce" minOccurs="0"/>
+		<element type="Regions" minOccurs="0"/>
+		<!-- Maintenance and unit upkeep -->
+		<element type="iUpkeepModifier" minOccurs="0"/>
+		<element type="iMaintenanceModifier" minOccurs="0"/>
+		<element type="iDistanceMaintenanceModifier" minOccurs="0"/>
+		<element type="iNumCitiesMaintenanceModifier" minOccurs="0"/>
+		<element type="iCorporationMaintenanceModifier" minOccurs="0"/>
 		<element type="iBaseFreeUnits" minOccurs="0"/>
 		<element type="iBaseFreeMilitaryUnits" minOccurs="0"/>
 		<element type="iFreeUnitsPopulationPercent" minOccurs="0"/>
 		<element type="iFreeMilitaryUnitsPopulationPercent" minOccurs="0"/>
 		<element type="iGoldPerUnit" minOccurs="0"/>
 		<element type="iGoldPerMilitaryUnit" minOccurs="0"/>
-		<element type="iCorporationMaintenanceModifier" minOccurs="0"/>
-		<element type="iMaintenanceModifier" minOccurs="0"/>
-		<element type="Conscription" minOccurs="0"/>
-		<element type="bMilitaryFoodProduction" minOccurs="0"/>
-		<element type="iHealRateChange" minOccurs="0"/>
-		<element type="DomainFreeExperiences" minOccurs="0"/>
-		<element type="DomainProductionModifiers" minOccurs="0"/>
-		<element type="FreeBonuses" minOccurs="0"/>
-		<element type="BonusProductionModifiers" minOccurs="0"/>
-		<element type="CommerceHappinesses" minOccurs="0"/>
-		<element type="CommerceHealths" minOccurs="0"/>
-		<element type="TerrainTrades" minOccurs="0"/>
-		<element type="CapitalTerrainYieldPercents" minOccurs="0"/>
-		<element type="GreatPeopleClassRateModifiers" minOccurs="0"/>
-		<element type="iEnemyMoveCostInBorders" minOccurs="0"/>
-		<element type="iRevengeCombatPercent" minOccurs="0"/>
-		<element type="SpecialBuildingProductionModifiers" minOccurs="0"/>
-		<element type="KnownTechCost" minOccurs="0"/>
-		<element type="bStackCityDefense" minOccurs="0"/>
-		<element type="bRevealWonderProduction" minOccurs="0"/>
-		<element type="bRevealWarPlans" minOccurs="0"/>
-		<element type="bRevealHiddenAttitude" minOccurs="0"/>
-		<element type="bLongCountCalendar" minOccurs="0"/>
-		<element type="bImprovementUpgradeUnworked" minOccurs="0"/>
-		<element type="bUnsettleGreatPeople" minOccurs="0"/>
-		<element type="bClaimLastReligion" minOccurs="0"/>
-		<element type="UnsettleSpecialists" minOccurs="0"/>
-		<element type="GreatPeopleHurry" minOccurs="0"/>
-		<element type="StackPromotions" minOccurs="0"/>
-		<element type="bIgnoreEvents" minOccurs="0"/>
-		<element type="iEventChanceChange" minOccurs="0"/>
-		<element type="bNoFirstEventDelay" minOccurs="0"/>
-		<element type="CultureFlip" minOccurs="0"/>
-		<element type="bGainTraitOnCapitalCapture" minOccurs="0"/>
-		<element type="bGainTraitsOnElimination" minOccurs="0"/>
-		<element type="RandomBasicTraits" minOccurs="0"/>
-		<element type="GainTraitsOnFriendly" minOccurs="0"/>
-		<element type="iNewWorldCityPopulation" minOccurs="0"/>
-		<element type="iOverseasCityPopulation" minOccurs="0"/>
-		<element type="iOverseasMaintenanceModifier" minOccurs="0"/>
-		<element type="iDistantTradeRouteModifier" minOccurs="0"/>
-		<element type="EnemyAttrition" minOccurs="0"/>
-		<element type="iAnarchyGoldenAgePercent" minOccurs="0"/>
-		<element type="iTechCostModifier" minOccurs="0"/>
-		<element type="iAttitudeChange" minOccurs="0"/>
-		<element type="iDenounceAttitudeChange" minOccurs="0"/>
-		<element type="iTributeDemandTurns" minOccurs="0"/>
-		<element type="Deals" minOccurs="0"/>
-		<element type="LendLease" minOccurs="0"/>
-		<element type="iRouteMovementModifierInBorders" minOccurs="0"/>
-		<element type="iCombatPercent" minOccurs="0"/>
-		<element type="Hurrys" minOccurs="0"/>
-		<element type="iHappinessPerReligion" minOccurs="0"/>
-		<element type="CommercePerReligion" minOccurs="0"/>
-		<element type="CommercePercentPerReligion" minOccurs="0"/>
-		<element type="iExperiencePerReligion" minOccurs="0"/>
-		<element type="iGreatPeopleRatePerReligion" minOccurs="0"/>
-		<element type="SpecialBuildingNotRequireds" minOccurs="0"/>
-		<element type="bOtherReligionsToCapital" minOccurs="0"/>
-		<element type="bNoForeignCultureAnger" minOccurs="0"/>
-		<element type="CityPlotBuildingProductionModifiers" minOccurs="0"/>
-		<element type="iWonderGreatPeopleTurns" minOccurs="0"/>
-		<element type="iWonderProductionCulturePercent" minOccurs="0"/>
-		<element type="FeatureConversions" minOccurs="0"/>
-		<element type="iDefenseCombatPercent" minOccurs="0"/>
-		<element type="AttitudeCombatPercents" minOccurs="0"/>
-		<element type="WorldWonderCommerceChanges" minOccurs="0"/>
-		<element type="GlobalWorldWonderCommerceChanges" minOccurs="0"/>
-		<element type="iEnemyWarWearinessModifier" minOccurs="0"/>
-		<element type="NearbyCityCommerce" minOccurs="0"/>
-		<element type="NoTechCivics" minOccurs="0"/>
-		<element type="CivicOptionExtraSlots" minOccurs="0"/>
-		<element type="ExplorationRewards" minOccurs="0"/>
-		<element type="iMaxNationalWondersPerCity" minOccurs="0"/>
-		<element type="iMaxNationalWondersPerCityForOCC" minOccurs="0"/>
-		<element type="bHumanCanBeVassal" minOccurs="0"/>
-		<element type="iMaxExperienceAfterUpgrade" minOccurs="0"/>
-		<element type="iExpOutsideBordersChange" minOccurs="0"/>
-		<element type="iWeLoveTheKingChance" minOccurs="0"/>
-		<element type="SpecialistSlotChanges" minOccurs="0"/>
-		<element type="RevealBonuses" minOccurs="0"/>
-		<element type="NoTechProcesses" minOccurs="0"/>
-		<element type="FreeTechs" minOccurs="0"/>
-		<element type="YieldChanges" minOccurs="0"/>
-		<element type="iHealthPerReligion" minOccurs="0"/>
-		<element type="YieldPerReligion" minOccurs="0"/>
-		<element type="FeatureHappinessChanges" minOccurs="0"/>
-		<element type="WorldWonderYieldChanges" minOccurs="0"/>
-		<element type="GlobalWorldWonderYieldChanges" minOccurs="0"/>
-		<element type="SpecialistExtraYields" minOccurs="0"/>
+		<!-- Religions and corporations -->
+		<element type="iStateReligionHappiness" minOccurs="0"/>
+		<element type="iStateReligionHealth" minOccurs="0"/>
+		<element type="iStateReligionGreatPeopleRateModifier" minOccurs="0"/>
+		<element type="iStateReligionUnitProductionModifier" minOccurs="0"/>
+		<element type="iStateReligionBuildingProductionModifier" minOccurs="0"/>
+		<element type="iStateReligionFreeExperience" minOccurs="0"/>
 		<element type="iNonStateReligionHappiness" minOccurs="0"/>
-		<element type="BuildingHappinessChanges" minOccurs="0"/>
-		<element type="BuildingHealthChanges" minOccurs="0"/>
-		<element type="BonusHappinessChanges" minOccurs="0"/>
-		<element type="BonusHealthChanges" minOccurs="0"/>
-		<element type="iGoldenAgeModifier" minOccurs="0"/>
-		<element type="iGoldenAgeGreatPeopleRateModifier" minOccurs="0"/>
-		<element type="iCapitalBuildingProductionModifier" minOccurs="0"/>
-		<element type="iPillageGoldModifier" minOccurs="0"/>
-		<element type="iUnitCostModifier" minOccurs="0"/>
-		<element type="iBuildingCostModifier" minOccurs="0"/>
-		<element type="bNoPillageInBorders" minOccurs="0"/>
-		<element type="iMinCityRangeChange" minOccurs="0"/>
-		<element type="bFoundInForeignTerritory" minOccurs="0"/>
-		<element type="bNoGlobalWarmingInBorders" minOccurs="0"/>
+		<element type="Religion" minOccurs="0"/>
+		<element type="bOtherReligionsToCapital" minOccurs="0"/>
+		<element type="bClaimLastReligion" minOccurs="0"/>
 		<element type="iReligionSpreadChange" minOccurs="0"/>
 		<element type="iCorporationSpreadChange" minOccurs="0"/>
-		<element type="iGoldenAgeLandMovesChange" minOccurs="0"/>
-		<element type="iGoldenAgeSeaMovesChange" minOccurs="0"/>
-		<element type="iGoldenAgeUnitsChange" minOccurs="0"/>
-		<element type="GoldenAgeUnitClasses" minOccurs="0"/>
-		<element type="iInflationModifier" minOccurs="0"/>
+		<!-- Civics, techs and production types -->
+		<element type="iMaxAnarchy" minOccurs="0"/>
+		<element type="ForbiddenCivics" minOccurs="0"/>
+		<element type="NoTechCivics" minOccurs="0"/>
+		<element type="CivicOptionExtraSlots" minOccurs="0"/>
+		<element type="iTechCostModifier" minOccurs="0"/>
+		<element type="KnownTechCost" minOccurs="0"/>
+		<element type="FreeTechs" minOccurs="0"/>
+		<element type="NoTechProcesses" minOccurs="0"/>
+		<element type="Hurrys" minOccurs="0"/>
+		<element type="bLongCountCalendar" minOccurs="0"/>
+		<!-- Units, experience and promotions -->
+		<element type="iUnitCostModifier" minOccurs="0"/>
+		<element type="iMilitaryProductionModifier" minOccurs="0"/>
+		<element type="DomainProductionModifiers" minOccurs="0"/>
+		<element type="UnitCombatProductionModifiers" minOccurs="0"/>
+		<element type="UniqueUnits" minOccurs="0"/>
+		<element type="Conscription" minOccurs="0"/>
+		<element type="bMilitaryFoodProduction" minOccurs="0"/>
+		<element type="iLevelExperienceModifier" minOccurs="0"/>
+		<element type="iFreeExperience" minOccurs="0"/>
+		<element type="iExpInBorderModifier" minOccurs="0"/>
+		<element type="iExpOutsideBordersChange" minOccurs="0"/>
+		<element type="iMaxExperienceAfterUpgrade" minOccurs="0"/>
+		<element type="DomainFreeExperiences" minOccurs="0"/>
+		<element type="UnitCombatFreeExperiences" minOccurs="0"/>
+		<element type="UnitCombatUpgradeDiscounts" minOccurs="0"/>
+		<element type="UpgradeAnywhereUnitCombats" minOccurs="0"/>
+		<element type="FreePromotions" minOccurs="0"/>
+		<element type="FreePromotionUnitCombats" minOccurs="0"/>
+		<element type="FreePromotionSets" minOccurs="0"/>
+		<element type="StackPromotions" minOccurs="0"/>
+		<element type="iSummonDuration" minOccurs="0"/>
+		<!-- Combat, war and movement -->
+		<element type="iCombatPercent" minOccurs="0"/>
+		<element type="iDefenseCombatPercent" minOccurs="0"/>
+		<element type="iRevengeCombatPercent" minOccurs="0"/>
+		<element type="AttitudeCombatPercents" minOccurs="0"/>
+		<element type="iAllCityDefense" minOccurs="0"/>
+		<element type="iBombardDefense" minOccurs="0"/>
+		<element type="bStackCityDefense" minOccurs="0"/>
+		<element type="iHealRateChange" minOccurs="0"/>
+		<element type="iWarWearinessModifier" minOccurs="0"/>
+		<element type="iEnemyWarWearinessModifier" minOccurs="0"/>
+		<element type="iOccupationTimeModifier" minOccurs="0"/>
+		<element type="Conquest" minOccurs="0"/>
+		<element type="Borders" minOccurs="0"/>
 		<element type="bInlandCanals" minOccurs="0"/>
-		<element type="bBarbarianAlly" minOccurs="0"/>
-		<element type="bBarbarianVision" minOccurs="0"/>
-		<element type="PassableTerrainsInBorders" minOccurs="0"/>
-		<element type="PassableFeaturesInBorders" minOccurs="0"/>
-		<element type="FeatureHealChanges" minOccurs="0"/>
-		<element type="StartBias" minOccurs="0"/>
-		<element type="CityFoundedUnits" minOccurs="0"/>
+		<!-- Diplomacy and espionage -->
+		<element type="iEspionageDefense" minOccurs="0"/>
+		<element type="Reveal" minOccurs="0"/>
+		<element type="iAttitudeChange" minOccurs="0"/>
+		<element type="iDenounceAttitudeChange" minOccurs="0"/>
+		<element type="PeaceAnger" minOccurs="0"/>
+		<element type="Deals" minOccurs="0"/>
+		<element type="LendLease" minOccurs="0"/>
+		<element type="bHumanCanBeVassal" minOccurs="0"/>
 		<element type="FoundingVassal" minOccurs="0"/>
 		<element type="FoundingOverlord" minOccurs="0"/>
-
-		<element type="GoldInterest" minOccurs="0"/>
-		<element type="PeaceAnger" minOccurs="0"/>
-		<element type="iCultureRangeChange" minOccurs="0"/>
-		<element type="ForbiddenCivics" minOccurs="0"/>
-		<element type="NewCityCultureLevel" minOccurs="0"/>
-		<element type="MaintainFeatures" minOccurs="0"/>
-		<element type="FeatureRoutes" minOccurs="0"/>
-		<element type="TerritoryRoutes" minOccurs="0"/>
-		<element type="UniqueUnits" minOccurs="0"/>
-		<element type="UniqueBuildings" minOccurs="0"/>
-		<element type="NoObsolescence" minOccurs="0"/>
-		<element type="LockedImprovements" minOccurs="0"/>
+		<element type="iTributeDemandTurns" minOccurs="0"/>
+		<!-- Barbarians and exploration -->
+		<element type="Barbarian" minOccurs="0"/>
+		<element type="ExplorationRewards" minOccurs="0"/>
+		<!-- Start of the game -->
+		<element type="StartBias" minOccurs="0"/>
+		<!-- Random events and gaining traits -->
+		<element type="Events" minOccurs="0"/>
+		<element type="TraitGain" minOccurs="0"/>
+		<element type="ConditionalFreeTraits" minOccurs="0"/>
+		<!-- Python hooks -->
 		<element type="PyOnGameStart" minOccurs="0"/>
 		<element type="PyOnBeginTurn" minOccurs="0"/>
 		<element type="PyOnCityFounded" minOccurs="0"/>
@@ -1463,45 +1541,6 @@
 		<element type="PyOnImprovementChanged" minOccurs="0"/>
 		<element type="PyOnLastReligionClaimed" minOccurs="0"/>
 		<element type="PyOnOtherReligionFounded" minOccurs="0"/>
-		<element type="ConditionalFreeTraits" minOccurs="0"/>
-		<element type="ExtraYieldThresholds" minOccurs="0"/>
-		<element type="TradeYieldModifiers" minOccurs="0"/>
-		<element type="CommerceChanges" minOccurs="0"/>
-		<element type="CommerceModifiers" minOccurs="0"/>
-		<element type="YieldModifiers" minOccurs="0"/>
-		<element type="CapitalYieldModifiers" minOccurs="0"/>
-		<element type="CapitalCommerceModifiers" minOccurs="0"/>
-		<element type="SpecialistExtraCommerces" minOccurs="0"/>
-		<element type="SpecialistYieldChanges" minOccurs="0"/>
-		<element type="SpecialistCommerceChanges" minOccurs="0"/>
-		<element type="UnitCombatFreeExperiences" minOccurs="0"/>
-		<element type="UnitCombatProductionModifiers" minOccurs="0"/>
-		<element type="UnitCombatUpgradeDiscounts" minOccurs="0"/>
-		<element type="UpgradeAnywhereUnitCombats" minOccurs="0"/>
-		<element type="TerrainYieldChanges" minOccurs="0"/>
-		<element type="TerrainYieldChangesPerEra" minOccurs="0"/>
-		<element type="FeatureYieldChanges" minOccurs="0"/>
-		<element type="FeatureProductionChanges" minOccurs="0"/>
-		<element type="FeatureGrowthChanges" minOccurs="0"/>
-		<element type="FeatureHealthChanges" minOccurs="0"/>
-		<element type="ImprovementYieldChanges" minOccurs="0"/>
-		<element type="RiverPlotYieldChanges" minOccurs="0"/>
-		<element type="RiverEdgeYieldPercents" minOccurs="0"/>
-		<element type="LakePlotYieldChanges" minOccurs="0"/>
-		<element type="LakePlotYieldChangesPerEra" minOccurs="0"/>
-		<element type="AngryYieldChanges" minOccurs="0"/>
-		<element type="AngryCommerceChanges" minOccurs="0"/>
-		<element type="UnhealthyYieldChanges" minOccurs="0"/>
-		<element type="UnhealthyCommerceChanges" minOccurs="0"/>
-		<element type="BonusYieldChanges" minOccurs="0"/>
-		<element type="ImprovedBonusYieldChanges" minOccurs="0"/>
-		<element type="HappyYieldPercents" minOccurs="0"/>
-		<element type="HappyCommercePercents" minOccurs="0"/>
-		<element type="HealthyYieldPercents" minOccurs="0"/>
-		<element type="HealthyCommercePercents" minOccurs="0"/>
-		<element type="FreePromotions" minOccurs="0"/>
-		<element type="FreePromotionUnitCombats" minOccurs="0"/>
-		<element type="FreePromotionSets" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="TraitInfos" content="eltOnly">
 		<element type="TraitInfo" maxOccurs="*"/>

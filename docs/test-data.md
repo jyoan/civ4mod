@@ -80,7 +80,7 @@
   - 召喚したユニットが消えるまで +1 ターン
   - 新しい都市の人口 +1・新しい都市に国教・占領した都市の反乱期間 -50%
   - 施設を作っても森・ジャングルが残る
-  - 自国の領土の森・ジャングルを道路として扱う `FeatureRoutes` は書いていない（交易網の確認の邪魔になるため 2026-11-19 に外した。確かめるときは一時的に森・ジャングル → `ROUTE_ROAD` を書く）
+  - 自国の領土の森・ジャングルを道路として扱う `FeatureEffects/Routes` は書いていない（交易網の確認の邪魔になるため 2026-11-19 に外した。確かめるときは一時的に森・ジャングル → `ROUTE_ROAD` を書く）
   - 黄金時代の期間 +50%・黄金時代の偉人ポイント +50%
   - 首都にある建物の生産 +25%
   - 略奪と都市の征服で得る資金 +200%
@@ -100,11 +100,11 @@
 - ユニットの生産コスト -20%・建造物の生産コスト -50%（例: 普通の速度で戦士 15 → 12、兵舎 50 → 25）。
 - 条件つきの志向（`ConditionalFreeTraits`）: 戦時は攻撃志向、平時は哲学志向、仏教が国教なら宗教志向、国教なしなら創造志向、古典～中世なら拡張志向、平時に検証用社会制度を採用していれば組織志向、敵ユニットを累計 2 体倒すとカリスマ志向、都市を累計 1 個占領すると帝国志向、好きな社会制度（検証用指導者は重商主義）を採用中は金融志向。
 - 検証用社会制度を採用中は検証用志向（蛮族）。
-- 自国の領土では他国のユニットが略奪できない（`bNoPillageInBorders`）。
+- 自国の領土では他国のユニットが略奪できない（`Borders/bNoPillage`）。
 - 都市の最低距離 -2（隣接して建てられる。`iMinCityRangeChange`）、他国の文化圏にも都市を建てられる（`bFoundInForeignTerritory`）。
-- 自国の文化圏は地球温暖化の被害を受けない（`bNoGlobalWarmingInBorders`）。
+- 自国の文化圏は地球温暖化の被害を受けない（`Borders/bNoGlobalWarming`）。
 - 宣教師の布教と幹部の企業の進出が必ず成功する（`iReligionSpreadChange`・`iCorporationSpreadChange` 100）。
-- 黄金期の間、陸上ユニットの移動力 +1・艦船の移動力 +2（`iGoldenAgeLandMovesChange`・`iGoldenAgeSeaMovesChange`）。
+- 黄金期の間、陸上ユニットの移動力 +1・艦船の移動力 +2（`GoldenAge/iLandMovesChange`・`GoldenAge/iSeaMovesChange`）。
 - 艦船が水に接していない要塞や都市にも入れる（`bInlandCanals`）。
 - 丘陵のタイルが領土になると道路を敷く（`TerritoryRoutes`。2026-11-28）。`bInlandCanals` は 2026-11-28 から、入れる他国の領土の要塞にも入れる。
 - 毛皮と象牙が陳腐化しない（`NoObsolescence/Bonuses`。鯨は本体どおり）。
@@ -112,33 +112,33 @@
 - `CityFoundedUnits` は書いていない（確認済み。ほかの確認の邪魔になるため 2026-11-23 に外した。確かめるときは一時的に、ガレー船 1 隻（艦船なので沿岸の都市だけ）と戦士 2 体（`bCoastalOnly`）を書く）。
 - 奴隷制を採用できない（`ForbiddenCivics`）。
 - 国庫の利子 3%（最大 25）。
-- 湖のタイルに生産 +1（`LakePlotYieldChanges`）。
+- 湖のタイルに生産 +1（`Water/LakeYieldChanges`）。
 - 平和の不満: 毎ターン 5%・戦争中は毎ターン -10%・上限 20%（`PeaceAnger` の `iPerTurn` 50、`iDecayPerTurn` 100、`iMax` 200）。
 - 怒っている市民 1 人につき研究 +1（`AngryCommerceChanges`）、不衛生 1 につき食料 +1（`UnhealthyYieldChanges`）。
 - 文化圏の広がり +1（`iCultureRangeChange`）。
 - 固有ユニット: 戦士→検証用戦士、大将軍→検証用大将軍、大科学者→検証用大科学者、スパイ→検証用スパイ。
 - 固有建造物: 穀物庫→検証用穀物庫（`UniqueUnits`・`UniqueBuildings`）。
 - 占領した都市: 他の文明の文化の 50% を自分の文化にする（`Conquest/iCulturePercent`）、建物が残る確率 +100%（`Conquest/iBuildingSurviveModifier`）、人口が減らない（`Conquest/bNoPopulationLoss`）、育っていない都市も自動で破壊されない（`Conquest/bNoAutoRaze`）、征服した相手の文明の固有ユニット・固有建造物を学ぶ（`Conquest/bLearnUniqueUnits`・`Conquest/bLearnUniqueBuildings`。戦士と穀物庫の種類は検証用志向自身の固有があるので学ばない）。
-- 国教の広まった都市の幸福 +1・衛生 +1（`iStateReligionHappiness`・`iStateReligionHealth`）、大技術者の偉人ポイント +100%（`GreatPeopleClassRateModifiers`）、自国の領土で交戦中の敵の陸上ユニットの移動コスト +1（`iEnemyMoveCostInBorders`）、都市を征服した相手との戦闘力 +25%（`iRevengeCombatPercent`）、僧院の生産 +100%（`SpecialBuildingProductionModifiers`）、その技術を持つ既知の文明 1 つにつき研究費 -10%（-75% まで。`KnownTechCost`）、都市を征服すると全ユニットが全回復（`Conquest/bHeal`）。
+- 国教の広まった都市の幸福 +1・衛生 +1（`iStateReligionHappiness`・`iStateReligionHealth`）、大技術者の偉人ポイント +100%（`GreatPeopleClassRateModifiers`）、自国の領土で交戦中の敵の陸上ユニットの移動コスト +1（`Borders/iEnemyMoveCost`）、都市を征服した相手との戦闘力 +25%（`iRevengeCombatPercent`）、僧院の生産 +100%（`SpecialBuildingProductionModifiers`）、その技術を持つ既知の文明 1 つにつき研究費 -10%（-75% まで。`KnownTechCost`）、都市を征服すると全ユニットが全回復（`Conquest/bHeal`）。
 - 都市の文化による防御と建造物の防御を合計（`bStackCityDefense`）。
-- 他の文明が建造中の世界遺産と戦争計画が指導者のツールチップとアナウンスに出る（`bRevealWonderProduction`・`bRevealWarPlans`）。
-- AI の態度の隠れた補正が見える（`bRevealHiddenAttitude`）。
+- 他の文明が建造中の世界遺産と戦争計画が指導者のツールチップとアナウンスに出る（`Reveal/bWonderProduction`・`Reveal/bWarPlans`）。
+- AI の態度の隠れた補正が見える（`Reveal/bHiddenAttitude`）。
 - 文化圏の施設が市民を配置しなくても成長する（`bImprovementUpgradeUnworked`）。
 - 外国の都市は自国の文化による 1 回目の反乱で寝返り（`CultureFlip/bInstantFlip`）、その反乱の確率が 2 倍（`CultureFlip/iRevoltChance` 100）。
-- 地形の特徴: 伐採の生産力 森 +10・ジャングル +30（`FeatureProductionChanges`）、領土内で森・ジャングルが広がる確率 隣接 1 つにつき +2%（`FeatureGrowthChanges` 200）、衛生 ジャングル +25（0 になる）・氾濫原 +40（0 になる）（`FeatureHealthChanges`）。
+- 地形の特徴: 伐採の生産力 森 +10・ジャングル +30（`FeatureEffects/ProductionChanges`）、領土内で森・ジャングルが広がる確率 隣接 1 つにつき +2%（`FeatureEffects/GrowthChanges` 200）、衛生 ジャングル +25（0 になる）・氾濫原 +40（0 になる）（`FeatureEffects/HealthChanges`）。
 - 専門家: 科学者 +1 食料（`SpecialistYieldChanges`）・+2 金、大預言者（定住）+3 文化（`SpecialistCommerceChanges`）。
-- 地域: 新世界に建てた都市の人口 +2（`iNewWorldCityPopulation`）、海外に建てた都市の人口 +1（`iOverseasCityPopulation`）、海外の都市の維持費 -50%（`iOverseasMaintenanceModifier`）、遠く離れた都市との交易路の収入 +100%（`iDistantTradeRouteModifier`）。
-- 自国の領土の交戦中の敵ユニットは毎ターン HP 10% を失う（HP 50% まで。`EnemyAttrition` の `iPercent` 10・`iLimit` 50）。
-- 社会制度・宗教の変更による無政府期間が終わると、その長さの 200% の黄金期（`iAnarchyGoldenAgePercent`。黄金期の期間 +50% もかかるので、無政府 2 ターンなら 4 × 1.5 = 6 ターン）。
+- 地域: 新世界に建てた都市の人口 +2（`Regions/iNewWorldCityPopulation`）、海外に建てた都市の人口 +1（`Regions/iOverseasCityPopulation`）、海外の都市の維持費 -50%（`Regions/iOverseasMaintenanceModifier`）、遠く離れた都市との交易路の収入 +100%（`Regions/iDistantTradeRouteModifier`）。
+- 自国の領土の交戦中の敵ユニットは毎ターン HP 10% を失う（HP 50% まで。`Borders/EnemyAttrition` の `iPercent` 10・`iLimit` 50）。
+- 社会制度・宗教の変更による無政府期間が終わると、その長さの 200% の黄金期（`GoldenAge/iAnarchyPercent`。黄金期の期間 +50% もかかるので、無政府 2 ターンなら 4 × 1.5 = 6 ターン）。
 - 技術の研究コスト -40%（`iTechCostModifier`）、ほかの文明からの態度 +3（`iAttitudeChange`）。
 - 採鉱を発見すると勤労志向（`ConditionalFreeTraits` の `PrereqTech`）。
-- 自国の領土の道路の移動コスト -50%（`iRouteMovementModifierInBorders`）、占領した都市に国教と、建設の条件を満たす寺院・大聖堂（修道院は書いていない。`Conquest/bStateReligion`・`Conquest/ReligionBuildings`）、カースト制度・組織化された宗教・奴隷解放を技術なしで採用できる（`NoTechCivics`。奴隷解放はパルチザンの確認用）。
+- 自国の領土の道路の移動コスト -50%（`Borders/iRouteMovementModifier`）、占領した都市に国教と、建設の条件を満たす寺院・大聖堂（修道院は書いていない。`Conquest/bStateReligion`・`Conquest/ReligionBuildings`）、カースト制度・組織化された宗教・奴隷解放を技術なしで採用できる（`NoTechCivics`。奴隷解放はパルチザンの確認用）。
 - 国家遺産の上限は 1 都市に 4、1 つの都市でチャレンジでは無制限（`iMaxNationalWondersPerCity` 4・`iMaxNationalWondersPerCityForOCC` -1）。
 - 人間のプレイヤーでも AI の属国になれる（`bHumanCanBeVassal`）。
 - `ConditionalFreeTraits` の 2026-11-14 に足した条件は、下の検証用条件の志向 10 個で確かめる。
 - 新しい都市の人口 +1 と合わせて、建てた都市の人口は本国 2、海外の旧世界 3、新世界 5。
 - 遺産は奴隷制なしで人口による緊急生産ができ、遺産の緊急生産に追加の費用がかからない（`Hurrys` の `bWondersOnly`・`bIgnoreCostModifier`）。
-- 都市の宗教 1 つにつき幸福 +1・文化 +1、防衛時の戦闘力 +10%、敵の厭戦感情 +50%、企業を設立すると本社にその企業の幹部 3 体（`PyOnCorporationFounded`）、都市の世界遺産 1 つにつき文化 +3・持っている世界遺産 1 つにつき全都市の研究 +1、タイルの川の辺 1 本につき商業 +1・3 本で食料 +1（`RiverEdgeYieldPercents` 食料 34・商業 100）。
+- 都市の宗教 1 つにつき幸福 +1・文化 +1、防衛時の戦闘力 +10%、敵の厭戦感情 +50%、企業を設立すると本社にその企業の幹部 3 体（`PyOnCorporationFounded`）、都市の世界遺産 1 つにつき文化 +3・持っている世界遺産 1 つにつき全都市の研究 +1、タイルの川の辺 1 本につき商業 +1・3 本で食料 +1（`Water/RiverEdgeYieldPercents` 食料 34・商業 100）。
 - 2026-11-18 の分:
   - アップグレードしても経験値がすべて残る（`iMaxExperienceAfterUpgrade` -1）
   - 自国の領土の外での戦闘の経験値 +1（`iExpOutsideBordersChange`）
@@ -150,12 +150,12 @@
   - 余剰の幸福 1 につき金 +1（`HappyCommercePercents` 100）
   - 余剰の衛生 2 につき食料 +1（`HealthyYieldPercents` 50）。
 - 2026-11-19 の分:
-  - 石油・ウランが技術なしで見える（`RevealBonuses`）
+  - 石油・ウランが技術なしで見える（`Reveal/Bonuses`）
   - アルファベット・通貨なしで研究・富を選べる（`NoTechProcesses`）
   - 徴兵したユニットの経験値が半分にならない（`Conscription` の `bNoExperiencePenalty`）
   - ゲーム開始時に車輪・陶器（`FreeTechs`）
   - 全都市の生産 +1（`YieldChanges`）
-  - 都市の宗教 1 つにつき衛生 +1・食料 +1（`iHealthPerReligion`・`YieldPerReligion`）
+  - 都市の宗教 1 つにつき衛生 +1・食料 +1（`Religion/iHealth`・`Religion/Yields`）
   - 都市圏の森 1 つにつき幸福 +1（`FeatureHappinessChanges`）
   - 都市の世界遺産 1 つにつき生産 +2・持っている世界遺産 1 つにつき全都市の食料 +1（`WorldWonderYieldChanges`・`GlobalWorldWonderYieldChanges`）
   - 全専門家の生産 +1（`SpecialistExtraYields`）
@@ -183,12 +183,12 @@
   - 金の配分 10% につき幸福 +1・文化の配分 10% につき衛生 +1（`CommerceHappinesses`・`CommerceHealths`）
   - 山岳が交易網をつなぐ（`TerrainTrades`。2026-11-19 に追加。通行不能でも交易網を止めない。砂漠は交易網の確認の邪魔になるので同じ日に外した）
   - 時代が 1 つ進むごとにツンドラの商業 +1（`TerrainYieldChangesPerEra`）
-  - 自国の領土の山岳にユニットが入れる（`PassableTerrainsInBorders`。ダメージなし）
-  - 森にいるユニットの回復 +20%（`FeatureHealChanges`）
-  - 時代が 1 つ進むごとに湖の商業 +1（`LakePlotYieldChangesPerEra`）
+  - 自国の領土の山岳にユニットが入れる（`Borders/PassableTerrains`。ダメージなし）
+  - 森にいるユニットの回復 +20%（`FeatureEffects/HealChanges`）
+  - 時代が 1 つ進むごとに湖の商業 +1（`Water/LakeYieldChangesPerEra`）
   - 首都の都市圏の砂漠 1 タイルにつき首都の食料 +0.5・商業 +1（`CapitalTerrainYieldPercents` 食料 50・商業 100）。
-- 2026-11-21 の分: 戦争で首都を占領すると相手の基本志向を 1 つ、相手を滅ぼすと基本志向をすべて得る（`bGainTraitOnCapitalCapture`・`bGainTraitsOnElimination`）。
-- 2026-11-22 の分: AI の指導者が親密になると、その指導者の基本志向を 1 つランダムに得る（`GainTraitsOnFriendly` の `bAll` 0。すべてのモードを確かめるときは一時的に `1` にする。ほかの文明からの態度 +3 があるので親密になりやすい）。
+- 2026-11-21 の分: 戦争で首都を占領すると相手の基本志向を 1 つ、相手を滅ぼすと基本志向をすべて得る（`TraitGain/bOnCapitalCapture`・`TraitGain/bOnElimination`）。
+- 2026-11-22 の分: AI の指導者が親密になると、その指導者の基本志向を 1 つランダムに得る（`TraitGain/OnFriendly` の `bAll` 0。すべてのモードを確かめるときは一時的に `1` にする。ほかの文明からの態度 +3 があるので親密になりやすい）。
 - 検証用世襲統治を採用中は検証用志向（狂気）。
 - 2026-11-22 の分（諜報任務の `PrereqOrTraits`・`DisableTraits`）: 水源への毒混入と不満を煽るが、値を 8 → 12 にした検証用の任務（`ESPIONAGEMISSION_TEST_CITY_POISON_WATER`・`ESPIONAGEMISSION_TEST_CITY_UNHAPPINESS`。`PrereqOrTraits` が検証用志向）に置き換わる（元の任務は `DisableTraits` が検証用志向）。
 - 生産の種類の `PrereqOrTraits`: 技術なしで生産「諜報（検証用）」（`PROCESS_TEST_ESPIONAGE`。ハンマーを諜報ポイントに）を選べる。
@@ -207,18 +207,18 @@
 - 社会制度を変えると検証用志向（期間）を 2 ターン（`PyOnCivicChanged`）。
 - 世界一周を 1 番目に達成すると黄金期、2 番目以降なら船の移動力 +1（`PyOnCircumnavigated`。順位をイベントログに出す）。
 - 2026-11-23 に足したフック 12 個は、効果に加えてイベントログに「[検証] フック名: 引数」を出す（`showMessage` と `TXT_KEY_CLAUDE_TEST_HOOK_LOG`。例: 技術の名前・bFirst・カウンター、相手のチーム名、都市と宗教、前と後の社会制度）。
-- ランダムイベントのタグ `bIgnoreEvents`・`iEventChanceChange`・`bNoFirstEventDelay` は書いていない（確認済み。ほかの確認の邪魔になるため 2026-11-23 に外した。確かめるときは一時的に `1`・`100`・`1` を書く。開始直後から毎ターンイベントが来て、画面に「このイベントを無視する」が出る）。
+- ランダムイベントのタグ `Events/bIgnore`・`Events/iChanceChange`・`Events/bNoFirstDelay` は書いていない（確認済み。ほかの確認の邪魔になるため 2026-11-23 に外した。確かめるときは一時的に `1`・`100`・`1` を書く。開始直後から毎ターンイベントが来て、画面に「このイベントを無視する」が出る）。
 - 2026-11-24 の分（`Deals`）: 平時でも AI から首都以外の都市を買える（`bBuyCities`）、取引で得る都市の値段 -50%（`iCityValueModifier`）、AI が出す金の上限 +100%（`iGoldLimitModifier`）、こちらが出す金の AI から見た価値 +50%（`iGoldValueModifier`。AI が求める金は 2/3）
 - 2026-11-26 の分（`LendLease`）: 自国の都市のユニットに行動ボタン「レンドリース」（`bLendLease`）、生産コストの 50% を研究（`iResearchPercent`）・25% を金（`iGoldPercent`）、送るたびに相手の取引の態度 +1（`iAttitudeChange`。上限は省略して 4）。
 - 2026-11-26 の分（`AttitudeCombatPercents`）: 自分への態度が激怒している AI の文明 1 つにつき全ユニットの戦闘力 +20%、いらだっている +10%、警戒している +5%（開始直後から確かめられるように）、上限 +60%。
-- 2026-11-26 の分（ペルシャの案）: 大将軍も黄金期を起こせる（`GoldenAgeUnitClasses`）、黄金期に必要な偉人 -1（`iGoldenAgeUnitsChange`。1・1・2 人）、インフレ率 -50%（`iInflationModifier`）。
+- 2026-11-26 の分（ペルシャの案）: 大将軍も黄金期を起こせる（`GoldenAge/UnitClasses`）、黄金期に必要な偉人 -1（`GoldenAge/iUnitsChange`。1・1・2 人）、インフレ率 -50%（`iInflationModifier`）。
 - 都市を占領すると通常の半分の黄金期（`PyOnCityAcquired` の `startGoldenAge(pPlayer, 50)`。蛮族の都市でも起きる）、最後の都市を占領した文明が滅亡すると通常の黄金期（`PyOnPlayerEliminated`）。どちらもイベントログに「[検証] フック名: 都市名か文明名, golden age turns N」。
 - 2026-11-26 の分（`NearbyCityCommerce`）: 3 タイル以内にある自分のほかの都市 1 つにつき研究 +1・文化 +1、首都では 2 倍（`iRange` 3・`bDoubleInCapital` 1）。
 - 2026-11-26 の分（`GreatPeopleHurry`）: 偉人バーのクリックで足りない偉人ポイントを 1 ポイントあたり 3 ゴールドで購入し、その場で偉大な芸術家が生まれる（`iGoldPerPoint` 3・`UnitClassType` `UNITCLASS_ARTIST`）。種類を指定しない版は `TRAIT_TEST_AI`。
 - 2026-11-26 の分（`bClaimLastReligion`）: 他の文明が最後から 2 番目の宗教を創始すると、最後の宗教の技術を得て創始する。創始すると聖地に大預言者を出し、イベントログに「[検証] PyOnLastReligionClaimed: 都市名, 宗教名」（`PyOnLastReligionClaimed`）。
-- 2026-11-28 の分（インド・ザラ・ヤコブ・スレイマンの案）: 都市の宗教 1 つにつき研究 +5%（`CommercePercentPerReligion`）・その都市で作ったユニットの経験値 +1（`iExperiencePerReligion`）・偉人率 +10%（`iGreatPeopleRatePerReligion`）、僧院なしで宣教師を作れる（`SpecialBuildingNotRequireds`）、ほかの文明が宗教を創始すると首都に広まる（`bOtherReligionsToCapital`）、他国の文化による不満なし（`bNoForeignCultureAnger`）。ほかの文明が宗教を創始すると、イベントログに「[検証] PyOnOtherReligionFounded: 聖地の都市名, 宗教名, 創始した文明」（`PyOnOtherReligionFounded`）。
+- 2026-11-28 の分（インド・ザラ・ヤコブ・スレイマンの案）: 都市の宗教 1 つにつき研究 +5%（`Religion/CommercePercents`）・その都市で作ったユニットの経験値 +1（`Religion/iExperience`）・偉人率 +10%（`Religion/iGreatPeopleRate`）、僧院なしで宣教師を作れる（`SpecialBuildingNotRequireds`）、ほかの文明が宗教を創始すると首都に広まる（`bOtherReligionsToCapital`）、他国の文化による不満なし（`bNoForeignCultureAnger`）。ほかの文明が宗教を創始すると、イベントログに「[検証] PyOnOtherReligionFounded: 聖地の都市名, 宗教名, 創始した文明」（`PyOnOtherReligionFounded`）。
 - 2026-11-28 の分（エチオピア・クメール・ヴィクトリア・ルイ14世の案）: 都市圏の丘陵 1 つにつき宗教建築の生産 +10%、森 1 つにつき世界遺産の生産 +5%（`CityPlotBuildingProductionModifiers`。自国の領土で、都市のタイルは数えない）。世界遺産を生産で建てると、その都市に遺産の偉人ポイント 10 ターン分（`iWonderGreatPeopleTurns`）と、生産コストの 50% の文化（`iWonderProductionCulturePercent`）。穀物製粉所（`CORPORATION_1`）は検証用志向の文明だけが設立できる（企業の `PrereqOrTraits`）。
-- 2026-11-28 の分（クメールの案）: 自国の領土の森が毎ターン 5% でジャングルになる（`FeatureConversions`。ジャングルを置ける草原だけ）。
+- 2026-11-28 の分（クメールの案）: 自国の領土の森が毎ターン 5% でジャングルになる（`FeatureEffects/Conversions`。ジャングルを置ける草原だけ）。
 - 確かめ方: 中世の時代で始めると、古代と古典時代の技術の宗教 5 つは 5 ターン経過後にまとめて創始され（`CvGame::doHolyCity`）、キリスト教（神学 500）とイスラム教（神授王権 1200）が残る。自分では両方を研究しない。
 
 ## `TRAIT_TEST_TEMPORARY`（検証用志向（期間））
@@ -230,7 +230,7 @@
 ## `TRAIT_TEST_BARBARIAN`（検証用志向（蛮族））
 
 - 複製元: 海洋志向
-- `bBarbarianAlly` 1、`bBarbarianVision` 1、`bNoUnhealthyPopulation` 1、`bBuildingOnlyHealthy` 1、`bMilitaryFoodProduction` 1、労働の社会制度を同時に 2 つ採用できる（`CivicOptionExtraSlots` の `CIVICOPTION_LABOR` 1。検証用社会制度をやめると失うので、枠を失ったときの確認用）。
+- `Barbarian/bAlly` 1、`Barbarian/bVision` 1、`bNoUnhealthyPopulation` 1、`bBuildingOnlyHealthy` 1、`bMilitaryFoodProduction` 1、労働の社会制度を同時に 2 つ採用できる（`CivicOptionExtraSlots` の `CIVICOPTION_LABOR` 1。検証用社会制度をやめると失うので、枠を失ったときの確認用）。
 - 検証用志向の `ConditionalFreeTraits` で、検証用社会制度を採用している間だけ付く（蛮族や不衛生を使うほかの確認に影響しないように）
 
 ## `TRAIT_TEST_COND_*`（検証用条件（…）、11 個）
@@ -242,7 +242,7 @@
 
 ## `TRAIT_TEST_INSANE`（検証用志向（狂気））
 
-- 3 ターンごと（ゲーム速度で変わる）に基本志向を 3 個ランダムに得る（`RandomBasicTraits` の `iTurns` 3・`iCount` 3）。
+- 3 ターンごと（ゲーム速度で変わる）に基本志向を 3 個ランダムに得る（`TraitGain/RandomBasic` の `iTurns` 3・`iCount` 3）。
 - 検証用志向の `ConditionalFreeTraits` で、検証用世襲統治（`CIVIC_TEST_HEREDITARY_RULE`）を採用している間だけ付く（ランダムな志向がほかの確認の邪魔をしないように）
 
 ## `TRAIT_TEST_AI`（検証用志向（AI））
@@ -251,7 +251,7 @@
 - ゲーム開始時に `TECH_TEST_DIPLOMACY` を得る（`FreeTechs`）。
 - 都市は文化で寝返らない（反乱は起きる。`CultureFlip/bNoFlip`）。
 - この文明に宣戦して交戦中のチームへの、ほかの文明の態度 -2（`iDenounceAttitudeChange`。2026-11-28）。
-- 基本志向を 1 つランダムに得て、入れ替えない（`RandomBasicTraits` の `iTurns` 0・`iCount` 1。2026-11-28。検証用志向（属国）で参加したときの確認用）。
+- 基本志向を 1 つランダムに得て、入れ替えない（`TraitGain/RandomBasic` の `iTurns` 0・`iCount` 1。2026-11-28。検証用志向（属国）で参加したときの確認用）。
 - 反乱も止める確認は一時的に `CultureFlip/bNoRevoltAndNoFlip` に替える
 - 偉人バーのクリックで足りない偉人ポイントを 1 ポイントあたり 2 ゴールドで購入し、都市の偉人ポイントの割合で選ばれる偉人がその場で生まれる（`GreatPeopleHurry/iGoldPerPoint` 2、`UnitClassType` なし。2026-11-26）。確かめるときは検証用 AI 文明（指導者は検証用指導者（要求）。人間が操作するので要求は来ない）でプレイする
 
@@ -266,7 +266,7 @@
 - 複製元: 検証用志向（海）・検証用指導者（海）
 - 最初の都市を建てると、5 タイル以内に検証用 AI 文明かケルト（ランダム。指導者はその文明の指導者からランダム）が AI の初期ユニット（貴族・古代なら開拓者と戦士か斥候）を連れて参加し、永久同盟でチームに入る。
 - AI 補正はゲームの難易度（`FoundingVassal` の `iRange` 5、`CivilizationTypes` に `CIVILIZATION_TEST_AI`・`CIVILIZATION_CELT`。2026-11-28 に `CIVILIZATION_CELT`・`LEADER_GANDHI`・`HANDICAP_NOBLE` の指定から替えた）。
-- 検証用 AI 文明が参加すると、検証用志向（AI）の `RandomBasicTraits` で基本志向を 1 つ得て、そのまま変わらない。
+- 検証用 AI 文明が参加すると、検証用志向（AI）の `TraitGain/RandomBasic` で基本志向を 1 つ得て、そのまま変わらない。
 - 指導者は `CIVILIZATION_TEST` の指導者に入れてある。
 - 候補がどちらもゲームにいると自動で選ぶ
 

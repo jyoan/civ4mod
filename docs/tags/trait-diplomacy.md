@@ -15,15 +15,15 @@ AI の態度・情報の公開・属国・取引・ユニットの贈与（レ�
 - Python: `CyPlayer.isHumanCanBeVassal()`、`CvTraitInfo.isHumanCanBeVassal()`。
 - 三国志の Mod（The History of Three Kingdoms）にも同様の仕組みがあったはずとユーザーから聞いたが、DLL のソースが同梱されておらず、Python・XML にも見当たらなかった
 
-## `TraitInfo/bRevealWonderProduction`・`bRevealWarPlans`
+## `TraitInfo/Reveal/bWonderProduction`・`Reveal/bWarPlans`
 
 - ファイル: `CIV4TraitInfos.xml`
 - 他の文明の内情が、右下の指導者名と指導者の顔（外交画面・外交顧問）のツールチップに出る。
 - どれかの志向が持っていれば有効（`CvPlayer::isRevealWonderProduction`・`isRevealWarPlans`）。
-- **`bRevealWonderProduction`**: 相手の都市のうち、生産の先頭が世界遺産の都市ごとに「建造中「遺産名」：「都市名」」（`TXT_KEY_REVEALED_WONDER_PRODUCTION`）。
+- **`Reveal/bWonderProduction`**: 相手の都市のうち、生産の先頭が世界遺産の都市ごとに「建造中「遺産名」：「都市名」」（`TXT_KEY_REVEALED_WONDER_PRODUCTION`）。
 - 都市がこちらの地図で未確認なら都市名は「？？？」（`TXT_KEY_REVEALED_UNKNOWN`）。
 - 人間の相手にも出る。
-- **`bRevealWarPlans`**: 相手（AI だけ）のチームが戦争計画（準備中・自分から始めた戦争・応戦のすべて。`CvTeamAI::AI_getWarPlan` が `NO_WARPLAN` 以外）を持っていれば「戦争計画「文明名」・「都市名」」（`TXT_KEY_REVEALED_WAR_PLAN`）。
+- **`Reveal/bWarPlans`**: 相手（AI だけ）のチームが戦争計画（準備中・自分から始めた戦争・応戦のすべて。`CvTeamAI::AI_getWarPlan` が `NO_WARPLAN` 以外）を持っていれば「戦争計画「文明名」・「都市名」」（`TXT_KEY_REVEALED_WAR_PLAN`）。
 - 計画が複数あれば `CvTeamAI::AI_startWarVal` が最も大きいチーム。
 - ただし表示では近さの項（`AI_teamCloseness`）を飛ばす（`bIgnoreCloseness`。都市の AI のキャッシュを書き換えるため、表示から呼ぶと同期がずれうる）。
 - 都市はそのチームの全都市のうち、相手のプレイヤーから見た `CvPlayerAI::AI_targetCityValue`（乱数なし）が最も大きいもの。
@@ -43,7 +43,7 @@ AI の態度・情報の公開・属国・取引・ユニットの贈与（レ�
 - Python は `CyPlayer.isRevealWonderProduction()`・`isRevealWarPlans()`、`CvTraitInfo.isRevealWonderProduction()`・`isRevealWarPlans()`。
 - AI の隠れた挙動の全体は `docs/ai-hidden-behavior.md`
 
-## `TraitInfo/bRevealHiddenAttitude`
+## `TraitInfo/Reveal/bHiddenAttitude`
 
 - ファイル: `CIV4TraitInfos.xml`
 - AI の態度のうち、BtS の外交のツールチップに出ない補正も、ほかの補正と同じく緑（プラス）・赤（マイナス）の行で出す（`CvGameTextMgr::getAttitudeString`）。
@@ -140,7 +140,7 @@ AI の態度・情報の公開・属国・取引・ユニットの贈与（レ�
 - **文明と指導者**: タグの値（組み合わせは自由）。
 - すでに参加した（`isEverAlive`）プレイヤーが使っている、蛮族、`NONE`、省略のときは自動。
 - **候補の文明** `CivilizationTypes`（`CivilizationType` を並べる。2026-11-28、神聖ローマの諸侯用）: `CivilizationType` が使えないか省略のとき、候補のうち使われていない文明からランダムに選ぶ（`bAIPlayable` は見ないので、選べない文明も候補にできる）。候補がすべて使われていれば自動。説明文は「A, B のどれか（ランダム）」（`TXT_KEY_TRAIT_FOUNDING_VASSAL_ONE_OF`）。Python は `CvTraitInfo.getNumFoundingVassalCivilizations()`・`getFoundingVassalCivilizations(i)`。
-- 参加した AI の指導者が `RandomBasicTraits` の志向を持てば、参加したときにすぐ基本志向を得る（`iTurns` 0 で「1 つだけランダムに得て入れ替えない」。神聖ローマの諸侯の指導者用）。
+- 参加した AI の指導者が `TraitGain/RandomBasic` の志向を持てば、参加したときにすぐ基本志向を得る（`iTurns` 0 で「1 つだけランダムに得て入れ替えない」。神聖ローマの諸侯の指導者用）。
 - 文明の自動は植民地の分離と同じ（`getSplitEmpireLeaders`: 自分以外の、未使用で AI がプレイできる文明。`DerivativeCiv` を優先し、あとは乱数）。
 - 指導者の自動は、その文明の指導者（「どの文明の指導者にも」オプションなら全員）→ 全指導者、の順に未使用のものから乱数。
 - **場所**: 最初の都市から `iRange`（省略時 5、最小 1）タイル以内で 3 タイル以上（`iRange` が 3 未満ならその値以上）離れた、同じ大陸の陸地。
@@ -201,7 +201,7 @@ AI の態度・情報の公開・属国・取引・ユニットの贈与（レ�
   - 最初の都市と別の大陸で、陸のタイルが 20 以上ある大陸（`FOUNDING_OVERLORD_MIN_AREA_TILES`）に候補があれば、そちらだけにする（小島を外す）
   - その中でいちばん遠い候補の距離の半分以上離れたタイルに絞り、開始位置としての価値（`AI_foundValue` の `bStartingLoc`）が最も高いタイル
   - 2026-11-28 の確認で、最初の案（価値が最高値の半分以上のうち、いちばん遠いタイル）が北の極地の小島を選んだので、遠さより土地の良さを優先する形に変えた
-- **ユニット**: `FoundingVassal` と同じく、AI の初期ユニットすべて（`addStartingUnits`）。指導者の `RandomBasicTraits` もすぐ得る。
+- **ユニット**: `FoundingVassal` と同じく、AI の初期ユニットすべて（`addStartingUnits`）。指導者の `TraitGain/RandomBasic` もすぐ得る。
 - **属国**: 接触させてから、植民地と同じ `CvTeam::assignVassal` で属国にする（属国の状態と、保存される取引）。人間でも取引の一覧に出て、`PEACE_TREATY_LENGTH` のあと解消できる（宗主国はできない）。`bHumanCanBeVassal` は要らない。
 - `implementDeal` で `TRADE_VASSAL` を渡すと、BtS が内部で作る解消用の取引（`startTeamTrade`）が取引の可否の判定（人間は AI の属国になれない）で作られず、属国の状態だけが残って解消できなくなる（2026-11-28 の確認で判明）。
 - **独立戦争の始まり**: どの形で属国を抜けても宗主国と戦争になる。
