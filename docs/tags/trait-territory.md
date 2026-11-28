@@ -97,9 +97,9 @@
 - 地形（`TerrainType`）・地形の特徴（`FeatureType`）の一覧。
 - `TERRAIN_PEAK` は山岳のタイル。
 - 判定は `CvPlot::isImpassable` と同じ順（山岳 → 地形の特徴 → 地形。`CvPlayer::isTraitPassableInBorders`）。
-- そのチームの領土のタイルだけで、**ダメージも追加の移動コストもない**（昇進の `ImpassablePlotPassages` の `iDamagePercent` 0 と同じ扱い。`CvUnit::getImpassablePlotPassageDamage` / `getImpassablePlotPassageMoveCost` で 0 を返す）。
+- そのチームの領土のタイルだけで、**ダメージも追加の移動コストもない**（昇進の `Movement/ImpassablePlotPassages` の `iDamagePercent` 0 と同じ扱い。`CvUnit::getImpassablePlotPassageDamage` / `getImpassablePlotPassageMoveCost` で 0 を返す）。
 - 陸上ユニットすべて（兵科のない労働者なども）。
-- 昇進の `ImpassablePlotPassages`（ハンニバル）は領土の外でも入れるがダメージを受ける。
+- 昇進の `Movement/ImpassablePlotPassages`（ハンニバル）は領土の外でも入れるがダメージを受ける。
 - 説明文 `TXT_KEY_TRAIT_PASSABLE_IN_BORDERS`。
 - Python は `CvTraitInfo.isPassableTerrainInBorders(i)`・`isPassableFeatureInBorders(i)`
 

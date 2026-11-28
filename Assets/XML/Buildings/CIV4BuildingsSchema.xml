@@ -374,8 +374,8 @@
 	<ElementType name="PrereqNotInCityBuildingClasses" content="eltOnly">
 		<element type="BuildingClassType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
-	<ElementType name="iPrereqPopulation" content="textOnly" dt:type="int"/>
-	<ElementType name="PrereqCultureLevel" content="textOnly"/>
+	<ElementType name="iPopulation" content="textOnly" dt:type="int"/>
+	<ElementType name="CultureLevel" content="textOnly"/>
 	<ElementType name="SpecialistYieldChange" content="eltOnly">
 		<element type="SpecialistType"/>
 		<element type="YieldChanges"/>
@@ -433,19 +433,19 @@
 	</ElementType>
 	<ElementType name="TerrainType" content="textOnly"/>
 	<ElementType name="FeatureType" content="textOnly"/>
-	<ElementType name="PrereqOrTerrains" content="eltOnly">
+	<ElementType name="OrTerrains" content="eltOnly">
 		<element type="TerrainType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
-	<ElementType name="PrereqOrFeatures" content="eltOnly">
+	<ElementType name="OrFeatures" content="eltOnly">
 		<element type="FeatureType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
-	<ElementType name="PrereqOrImprovements" content="eltOnly">
+	<ElementType name="OrImprovements" content="eltOnly">
 		<element type="ImprovementType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
-	<ElementType name="PrereqRawVicinityBonuses" content="eltOnly">
+	<ElementType name="RawVicinityBonuses" content="eltOnly">
 		<element type="BonusType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
-	<ElementType name="PrereqVicinityBonuses" content="eltOnly">
+	<ElementType name="VicinityBonuses" content="eltOnly">
 		<element type="BonusType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="CivicType" content="textOnly"/>
@@ -460,28 +460,28 @@
 		<element type="TechType"/>
 		<element type="CommerceChanges"/>
 	</ElementType>
-	<ElementType name="TechCommerceChanges" content="eltOnly">
+	<ElementType name="Commerces" content="eltOnly">
 		<element type="TechCommerceChange" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="TechYieldChange" content="eltOnly">
 		<element type="TechType"/>
 		<element type="YieldChanges"/>
 	</ElementType>
-	<ElementType name="TechYieldChanges" content="eltOnly">
+	<ElementType name="Yields" content="eltOnly">
 		<element type="TechYieldChange" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="TechHappinessChange" content="eltOnly">
 		<element type="TechType"/>
 		<element type="iHappiness"/>
 	</ElementType>
-	<ElementType name="TechHappinessChanges" content="eltOnly">
+	<ElementType name="Happiness" content="eltOnly">
 		<element type="TechHappinessChange" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="TechHealthChange" content="eltOnly">
 		<element type="TechType"/>
 		<element type="iHealth"/>
 	</ElementType>
-	<ElementType name="TechHealthChanges" content="eltOnly">
+	<ElementType name="Health" content="eltOnly">
 		<element type="TechHealthChange" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="TechSpecialistChange" content="eltOnly">
@@ -489,7 +489,7 @@
 		<element type="SpecialistType"/>
 		<element type="iSpecialistCount"/>
 	</ElementType>
-	<ElementType name="TechSpecialistChanges" content="eltOnly">
+	<ElementType name="Specialists" content="eltOnly">
 		<element type="TechSpecialistChange" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="BonusCommerceChange" content="eltOnly">
@@ -542,6 +542,22 @@
 	</ElementType>
 	<ElementType name="PyOnBuilt" content="textOnly"/>
 	<ElementType name="PyOnBeginTurn" content="textOnly"/>
+	<ElementType name="CityPrereqs" content="eltOnly">
+		<element type="iPopulation" minOccurs="0"/>
+		<element type="CultureLevel" minOccurs="0"/>
+		<element type="OrTerrains" minOccurs="0"/>
+		<element type="OrFeatures" minOccurs="0"/>
+		<element type="RawVicinityBonuses" minOccurs="0"/>
+		<element type="VicinityBonuses" minOccurs="0"/>
+		<element type="OrImprovements" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="TechChanges" content="eltOnly">
+		<element type="Commerces" minOccurs="0"/>
+		<element type="Yields" minOccurs="0"/>
+		<element type="Happiness" minOccurs="0"/>
+		<element type="Health" minOccurs="0"/>
+		<element type="Specialists" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="BuildingInfo" content="eltOnly">
 		<element type="BuildingClass"/>
 		<element type="Type"/>
@@ -576,13 +592,7 @@
 		<element type="PrereqOrSettledSpecialists" minOccurs="0"/>
 		<element type="PrereqOrBuildingClasses" minOccurs="0"/>
 		<element type="PrereqNotInCityBuildingClasses" minOccurs="0"/>
-		<element type="iPrereqPopulation" minOccurs="0"/>
-		<element type="PrereqCultureLevel" minOccurs="0"/>
-		<element type="PrereqOrTerrains" minOccurs="0"/>
-		<element type="PrereqOrFeatures" minOccurs="0"/>
-		<element type="PrereqRawVicinityBonuses" minOccurs="0"/>
-		<element type="PrereqVicinityBonuses" minOccurs="0"/>
-		<element type="PrereqOrImprovements" minOccurs="0"/>
+		<element type="CityPrereqs" minOccurs="0"/>
 		<element type="PrereqAndCivics" minOccurs="0"/>
 		<element type="PrereqOrCivics" minOccurs="0"/>
 		<element type="ProductionTraits"/>
@@ -730,11 +740,7 @@
 		<element type="bNewCityStateReligion" minOccurs="0"/>
 		<element type="iOccupationTimeModifier" minOccurs="0"/>
 		<element type="NewCityCultureLevel" minOccurs="0"/>
-		<element type="TechCommerceChanges" minOccurs="0"/>
-		<element type="TechYieldChanges" minOccurs="0"/>
-		<element type="TechHappinessChanges" minOccurs="0"/>
-		<element type="TechHealthChanges" minOccurs="0"/>
-		<element type="TechSpecialistChanges" minOccurs="0"/>
+		<element type="TechChanges" minOccurs="0"/>
 		<element type="BonusCommerceChanges" minOccurs="0"/>
 		<element type="BonusYieldChanges" minOccurs="0"/>
 		<element type="VicinityBonusYieldChanges" minOccurs="0"/>

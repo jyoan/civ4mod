@@ -14,7 +14,7 @@
 - Schema の位置はユニット・建物が `PrereqBonuses` の後、社会制度が `TechPrereq` の後。
 - ユニットの Schema（`CIV4UnitSchema.xml`）はこのために Mod に追加した
 
-### `UnitInfo/iPrereqPopulation`、`PrereqCultureLevel`、`PrereqOrTerrains`、`PrereqOrFeatures`、`PrereqRawVicinityBonuses`、`PrereqVicinityBonuses`、`PrereqOrImprovements`
+### `UnitInfo/CityPrereqs/iPopulation`、`CityPrereqs/CultureLevel`、`CityPrereqs/OrTerrains`、`CityPrereqs/OrFeatures`、`CityPrereqs/RawVicinityBonuses`、`CityPrereqs/VicinityBonuses`、`CityPrereqs/OrImprovements`
 
 - ファイル: `CIV4UnitInfos.xml`
 - ユニットの都市の前提。

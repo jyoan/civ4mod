@@ -87,7 +87,7 @@ Civ4 本体が MSVC 7.1 ランタイムなので、**新しい MSVC や Windows 
 
 - XML や Schema を変えたら、起動の前に `powershell -ExecutionPolicy Bypass -File tools\check_xml.ps1` を実行する（ゲームと同じ MSXML で形式を検証する。名前の参照は build.bat の check_refs が調べる）
 - XML 内のタグの順序は Schema の順序に合わせる。新しいタグは Schema で `minOccurs="0"` にする
-- 関連するタグはなるべくノードにまとめる（`Conquest`・`Wander` など）。志向の Schema は見出しのコメントで分野ごとに並べてあるので、新しいタグは該当する見出しの下に置く。社会制度・建物と同じ名前のタグはノードに入れない（`docs/xml-tags.md`）
+- 関連するタグはなるべくノードにまとめる（`Conquest`・`Wander` など）。志向と昇進の Schema は見出しのコメントで分野ごとに並べてあるので、新しいタグは該当する見出しの下に置く。社会制度・建物と同じ名前のタグはノードに入れない（`docs/xml-tags.md`）
 - 「なし」を表す値は型名ではなく **`NONE`** と書く（`UPKEEP_NONE` は存在しない）。既存の値を書き換えるときは、元の XML でその要素がどう書かれているかを先に確かめる
 - **後に読み込まれる Info を参照するタグは `readPass3()`（`ProcessInfo` などは `readPass4()`）で番号に変える**。`FindInInfoClass` で引けるのは先に読み込まれた Info だけ（詳細は `docs/xml-rules.md`）
 - Mod の XML は本体の同名ファイルを丸ごと置き換える。`<BTS>` → `<WL>` → `<CIV4>` の順に探して最初に見つかったものを、同じ相対パスで `Assets\XML\...` にコピーしてから編集する（Schema も同様）
