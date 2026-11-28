@@ -98,7 +98,7 @@
 - BtS の「技術を知っている国の数による研究速度」（研究力に足す）とは別に効く。
 - 説明文は `TXT_KEY_TRAIT_KNOWN_TECH_COST_LIMIT` / `TXT_KEY_TRAIT_KNOWN_TECH_COST`
 
-## `TraitInfo/iAnarchyGoldenAgePercent`
+## `TraitInfo/GoldenAge/iAnarchyPercent`
 
 - ファイル: `CIV4TraitInfos.xml`
 - 社会制度・宗教の変更による無政府期間が終わると、その無政府期間のターン数のこの % の黄金期になる（`CvPlayer::changeAnarchyTurns` で無政府が終わったとき）。
@@ -196,20 +196,20 @@
 - 説明文 `TXT_KEY_TRAIT_FREE_TECHS`（「ゲーム開始時に得る技術: 車輪, 陶器」。リンク）。
 - Python は `CvTraitInfo.isFreeTech(iTech)`
 
-## `TraitInfo/bIgnoreEvents`、`iEventChanceChange`、`bNoFirstEventDelay`
+## `TraitInfo/Events/bIgnore`、`Events/iChanceChange`、`Events/bNoFirstDelay`
 
 - ファイル: `CIV4TraitInfos.xml`
 - 2026-11-23。
-- `bIgnoreEvents`: その志向を持つプレイヤーのランダムイベントの画面に、選択肢「このイベントを無視する」（`TXT_KEY_POPUP_IGNORE_EVENT`）が増える（`CvDLLButtonPopup::launchEventPopup`。選べる選択肢が 1 つもなく画面が出ないイベントには出ない）。
+- `Events/bIgnore`: その志向を持つプレイヤーのランダムイベントの画面に、選択肢「このイベントを無視する」（`TXT_KEY_POPUP_IGNORE_EVENT`）が増える（`CvDLLButtonPopup::launchEventPopup`。選べる選択肢が 1 つもなく画面が出ないイベントには出ない）。
 - イベントの XML は変えず、良いイベントにも出る。
 - 選ぶとどの選択肢も適用されず、トリガーは選択肢を選んだときと同じく発生済みになる（繰り返さないトリガーは二度と来ない。グローバル・チームのトリガーは他のプレイヤーでも発生済み。世界ニュースは出さない。トリガーの `PythonCallback` は呼ばれる。BtS のトリガーには設定されていない）（`CvPlayer::ignoreEvent`）。
 - 結果は `ModNetMessage`（`MOD_NET_MESSAGE_IGNORE_EVENT` = -20261126。`CvNetModNetMessage::Execute` が DLL で処理し、Python には渡さない）で全員のコンピューターに送る。
 - 無視できないもの: クエストは断ることになる（完了報酬の画面で選ぶと報酬を失う）、前の選択で予約された後続のイベント（`AdditionalEvent` のカウントダウン。画面なしで適用）、他国の選択による効果。
 - AI は使わない（`AI_chooseEvent` で選ぶ）。
-- `iEventChanceChange`: 毎ターンの新しいイベントの判定（`CvPlayer::doEvents`。100 面のうち時代の `iEventChancePerTurn`。古代 1 〜 未来 10）に志向の合計を足す。
+- `Events/iChanceChange`: 毎ターンの新しいイベントの判定（`CvPlayer::doEvents`。100 面のうち時代の `iEventChancePerTurn`。古代 1 〜 未来 10）に志向の合計を足す。
 - 100 以上なら毎ターン判定に通る（そのうえで発生できるトリガーの重みから 1 つ選ぶ）。
 - 最初の 20 ターン（`FIRST_EVENT_DELAY_TURNS`）は変わらず発生しない。
-- `bNoFirstEventDelay`: その最初の 20 ターンの待ちをなくし、ゲームの開始直後から新しいイベントの判定をする（`doEvents`）。
+- `Events/bNoFirstDelay`: その最初の 20 ターンの待ちをなくし、ゲームの開始直後から新しいイベントの判定をする（`doEvents`）。
 - 説明文 `TXT_KEY_TRAIT_IGNORE_EVENTS`・`TXT_KEY_TRAIT_EVENT_CHANCE_CHANGE`・`TXT_KEY_TRAIT_NO_FIRST_EVENT_DELAY`（`FIRST_EVENT_DELAY_TURNS` の値を渡す）。
 - Python: `CvTraitInfo.isIgnoreEvents()`・`getEventChanceChange()`、`CvTraitInfo.isNoFirstEventDelay()`、`CyPlayer.isIgnoreEvents()`・`getEventChanceChange()`・`isNoFirstEventDelay()`・`ignoreEvent(iEventTriggeredId)`（全員のコンピューターで呼ぶこと）
 

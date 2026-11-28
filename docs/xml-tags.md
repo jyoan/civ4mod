@@ -26,3 +26,58 @@
 - 複数のファイルに同じタグがあるものは、最初のファイルの分野に書く（例: 志向と社会制度にある `UnitCombatUpgradeDiscounts` は志向のファイル）
 - 新しいタグの項目は、該当する分野のファイルの末尾（そのファイルが分野ごとに `##` で分かれていれば、その分野の末尾）に足す。どの分野にも合わない志向のタグは `trait-rules.md` に足す
 - 1 ファイルが 40KB を超えたら、さらに分ける（この索引も直す）
+
+## 志向のタグのノードと旧名（2026-11-29）
+
+- 志向の Schema（`CIV4CivilizationsSchema.xml` の `TraitInfo`）は、分野ごとに見出しのコメント（`<!-- Golden ages -->` など）を入れて並べてある。
+- この Mod 独自の関連するタグはノードにまとめた（`CvTraitInfo::readNodes`・`readNodes2`。getter と Python の名前は旧名のまま）。
+- 社会制度・建物などと同じ名前のタグはノードに入れず、同じ見出しの下でノードの隣に置く。
+- 旧名（`docs/test-log.md` や古いコメントに残る）と新しい書き方:
+  - `iHappinessPerReligion` → `Religion/iHappiness`
+  - `iHealthPerReligion` → `Religion/iHealth`
+  - `CommercePerReligion` → `Religion/Commerces`
+  - `CommercePercentPerReligion` → `Religion/CommercePercents`
+  - `YieldPerReligion` → `Religion/Yields`
+  - `iExperiencePerReligion` → `Religion/iExperience`
+  - `iGreatPeopleRatePerReligion` → `Religion/iGreatPeopleRate`
+  - `iGoldenAgeGreatPeopleRateModifier` → `GoldenAge/iGreatPeopleRateModifier`
+  - `iGoldenAgeLandMovesChange` → `GoldenAge/iLandMovesChange`
+  - `iGoldenAgeSeaMovesChange` → `GoldenAge/iSeaMovesChange`
+  - `iGoldenAgeUnitsChange` → `GoldenAge/iUnitsChange`
+  - `GoldenAgeUnitClasses` → `GoldenAge/UnitClasses`
+  - `iAnarchyGoldenAgePercent` → `GoldenAge/iAnarchyPercent`
+  - `bRevealWonderProduction` → `Reveal/bWonderProduction`
+  - `bRevealWarPlans` → `Reveal/bWarPlans`
+  - `bRevealHiddenAttitude` → `Reveal/bHiddenAttitude`
+  - `RevealBonuses` → `Reveal/Bonuses`
+  - `bGainTraitOnCapitalCapture` → `TraitGain/bOnCapitalCapture`
+  - `bGainTraitsOnElimination` → `TraitGain/bOnElimination`
+  - `RandomBasicTraits` → `TraitGain/RandomBasic`
+  - `GainTraitsOnFriendly` → `TraitGain/OnFriendly`
+  - `bIgnoreEvents` → `Events/bIgnore`
+  - `iEventChanceChange` → `Events/iChanceChange`
+  - `bNoFirstEventDelay` → `Events/bNoFirstDelay`
+  - `iNewWorldCityPopulation` → `Regions/iNewWorldCityPopulation`
+  - `iOverseasCityPopulation` → `Regions/iOverseasCityPopulation`
+  - `iOverseasMaintenanceModifier` → `Regions/iOverseasMaintenanceModifier`
+  - `iDistantTradeRouteModifier` → `Regions/iDistantTradeRouteModifier`
+  - `iEnemyMoveCostInBorders` → `Borders/iEnemyMoveCost`
+  - `iRouteMovementModifierInBorders` → `Borders/iRouteMovementModifier`
+  - `bNoPillageInBorders` → `Borders/bNoPillage`
+  - `bNoGlobalWarmingInBorders` → `Borders/bNoGlobalWarming`
+  - `PassableTerrainsInBorders` → `Borders/PassableTerrains`
+  - `PassableFeaturesInBorders` → `Borders/PassableFeatures`
+  - `EnemyAttrition` → `Borders/EnemyAttrition`
+  - `bBarbarianAlly` → `Barbarian/bAlly`
+  - `bBarbarianVision` → `Barbarian/bVision`
+  - `FeatureConversions` → `FeatureEffects/Conversions`
+  - `FeatureYieldChanges` → `FeatureEffects/YieldChangeList`
+  - `FeatureProductionChanges` → `FeatureEffects/ProductionChanges`
+  - `FeatureGrowthChanges` → `FeatureEffects/GrowthChanges`
+  - `FeatureHealthChanges` → `FeatureEffects/HealthChanges`
+  - `FeatureHealChanges` → `FeatureEffects/HealChanges`
+  - `MaintainFeatures` → `FeatureEffects/Maintain`
+  - `FeatureRoutes` → `FeatureEffects/Routes`
+  - `RiverEdgeYieldPercents` → `Water/RiverEdgeYieldPercents`
+  - `LakePlotYieldChanges` → `Water/LakeYieldChanges`
+  - `LakePlotYieldChangesPerEra` → `Water/LakeYieldChangesPerEra`

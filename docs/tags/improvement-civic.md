@@ -280,7 +280,7 @@
   - `bStopTerritory`: その資源が見える文明の文化圏の中にある
   - `bStopUnit`: その資源が見える文明のユニットが同じタイルにいる（ターンの終わりに。通り抜けは数えない）
   - `bStopImprovement`: その資源を有効にする施設（`isImprovementBonusTrade`）がタイルにある
-- 「見える」は `CvPlot::getBonusType(チーム)`（`PrereqOrTraits` の志向と `TechReveal`。志向の `RevealBonuses` も効く）。
+- 「見える」は `CvPlot::getBonusType(チーム)`（`PrereqOrTraits` の志向と `TechReveal`。志向の `Reveal/Bonuses` も効く）。
 - 止まった資源は `SettleBonus` に変わり、それまでその資源が見えていたプレイヤーにメッセージ（`TXT_KEY_MISC_WANDERING_BONUS_SETTLED`）。
   - 変わった先は普通の資源なので、文化圏の外で変わればほかの文明も国境で覆って取れる。
   - `SettleBonus` が `NONE` なら変わらず、条件を満たしている間だけ動かない。

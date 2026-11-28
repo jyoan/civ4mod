@@ -7,27 +7,27 @@
 - ファイル: `CIV4TraitInfos.xml`
 - 労働者の作業速度 %（文明全体に 1 回だけ適用）
 
-## `TraitInfo/FeatureProductionChanges`、`FeatureGrowthChanges`、`FeatureHealthChanges`
+## `TraitInfo/FeatureEffects/ProductionChanges`、`FeatureEffects/GrowthChanges`、`FeatureEffects/HealthChanges`
 
 - ファイル: `CIV4TraitInfos.xml`
 - 三国志 Mod（The History of Three Kingdoms）の山越・南蛮の志向と同じ名前・同じ書式。
 - どれも `<FeatureProductionChange>` / `<FeatureGrowthChange>` / `<FeatureHealthChange>` を何個でも書け、各項目は `FeatureType` と数値（`iProductionChange` / `iGrowthChange` / `iHealthPercent`）。
 - 志向の合計（`CvPlayer::getFeatureProductionChange` など）。
-- `FeatureProductionChanges`: その特徴を労働者が取り除いたとき（伐採）の生産力に足す（`CvPlot::getFeatureProduction`。都市からの距離による減少の後、`iFeatureProductionModifier`・ゲーム速度・都市の人口の補正の前。生産力を受け取る都市の持ち主の志向で判定）。
+- `FeatureEffects/ProductionChanges`: その特徴を労働者が取り除いたとき（伐採）の生産力に足す（`CvPlot::getFeatureProduction`。都市からの距離による減少の後、`iFeatureProductionModifier`・ゲーム速度・都市の人口の補正の前。生産力を受け取る都市の持ち主の志向で判定）。
 - BtS で生産力の出ないジャングルの伐採でも生産力が出る。
-- `FeatureGrowthChanges`: 地形の特徴が広がる確率（BtS の `iGrowth` と同じ 1/10000 単位。隣接する同じ特徴のタイル 1 つにつき足す。`CvPlot::doFeature`）に足す。
+- `FeatureEffects/GrowthChanges`: 地形の特徴が広がる確率（BtS の `iGrowth` と同じ 1/10000 単位。隣接する同じ特徴のタイル 1 つにつき足す。`CvPlot::doFeature`）に足す。
 - そのタイルの持ち主の志向で判定するので、**領土内だけ**。
 - BtS の森は 8、ジャングルは 16。
 - BtS で広がらない特徴（氾濫原など。`canHaveFeature` を満たす場所だけ）も広がるようになる。
 - UP のゲーム速度の補正もかかる。
-- `FeatureHealthChanges`: 都市圏のその特徴の衛生（BtS の `iHealthPercent`、1/100 単位。森 +50、ジャングル -25、氾濫原 -40、死の灰 -50）に足す（`CvCity::updateFeatureHealth`。都市の持ち主の志向）。
+- `FeatureEffects/HealthChanges`: 都市圏のその特徴の衛生（BtS の `iHealthPercent`、1/100 単位。森 +50、ジャングル -25、氾濫原 -40、死の灰 -50）に足す（`CvCity::updateFeatureHealth`。都市の持ち主の志向）。
 - 足した結果が正なら衛生、負なら不衛生として数える（ジャングルに +25 で 0、+50 で森と同じ +0.25）。
 - 志向が変わったときは全都市で計算し直す（`updateTraitDependents`）。
 - そのつど判定するのでセーブデータは変わらない。
 - 説明文は `TXT_KEY_TRAIT_FEATURE_PRODUCTION_CHANGE`（「ジャングルの伐採で得る生産力+30」）・`TXT_KEY_TRAIT_FEATURE_GROWTH_CHANGE`（確率は % に直して小数で出す）・`TXT_KEY_TRAIT_FEATURE_HEALTH_CHANGE`（衛生も小数で出す）。
 - Python は `CvTraitInfo` / `CyPlayer` の `getFeatureProductionChange(iFeature)`・`getFeatureGrowthChange(iFeature)`・`getFeatureHealthChange(iFeature)`
 
-## `TraitInfo/bNoPillageInBorders`
+## `TraitInfo/Borders/bNoPillage`
 
 - ファイル: `CIV4TraitInfos.xml`
 - その志向を持つプレイヤーの領土では、他のチームのユニット（蛮族を含む）が略奪できない（ex 氏の CivGoldEmpires の防衛志向「領内略奪不可」）。
@@ -37,7 +37,7 @@
 - そのつど判定（`CvPlayer::isNoPillageInBorders()`）。
 - 説明文は `TXT_KEY_TRAIT_NO_PILLAGE_IN_BORDERS`（「自国の領土では他国のユニットが略奪できない」）
 
-## `TraitInfo/bNoGlobalWarmingInBorders`
+## `TraitInfo/Borders/bNoGlobalWarming`
 
 - ファイル: `CIV4TraitInfos.xml`
 - その志向を持つプレイヤーの領土のタイルでは、地球温暖化（`CvGame::doGlobalWarming`）が何も起こさない（地形の特徴の消失、`GLOBAL_WARMING_TERRAIN`（砂漠）への変化、施設の破壊のどれも）。
@@ -64,7 +64,7 @@
 - 説明文 `TXT_KEY_TRAIT_INLAND_CANALS`。
 - Python は `CyPlayer.isInlandCanals()`
 
-## `TraitInfo/bBarbarianAlly`
+## `TraitInfo/Barbarian/bAlly`
 
 - ファイル: `CIV4TraitInfos.xml`
 - 蛮族と平和（FFH2 と同じ名前。FFH2 の `TRAIT_BARBARIAN`）。
@@ -78,19 +78,19 @@
 - 説明文 `TXT_KEY_TRAIT_BARBARIAN_ALLY`。
 - Python は `CyTeam.isBarbarianAlly()`
 
-## `TraitInfo/bBarbarianVision`
+## `TraitInfo/Barbarian/bVision`
 
 - ファイル: `CIV4TraitInfos.xml`
 - 蛮族の視界を共有する（2026-11-19）。
 - 蛮族のユニット（動物も）と都市が見ているタイルが見える（見えないユニットは見えない）。
-- `bBarbarianAlly` と同じく、チームの生きているプレイヤーの誰かが持てばチーム全体に効く（`CvTeam::isBarbarianVision`）。
+- `Barbarian/bAlly` と同じく、チームの生きているプレイヤーの誰かが持てばチーム全体に効く（`CvTeam::isBarbarianVision`）。
 - BtS の「視界を盗む」仕組み（無印のスパイの「計画を盗む」の効果。`CvTeam::setStolenVisibilityTimer`。相手の視界の変化にも追従し、タイマーはチームのセーブにある）を使い、蛮族チームへのタイマーを 2 以上に保つ（`CvTeam::updateBarbarianVision`。志向を得た・失ったときにすぐ反映（`changeFreeTraitCount`）、ゲーム開始時（`PyOnGameStart` の前）、チームの `doTurn` でタイマーが減った直後に補充）。
 - 志向を失うと 0 にするので、スパイが蛮族の都市から計画を盗んだ分の視界も消える。
 - プレイヤーが死んで志向がなくなった場合などは 2 ターン以内に切れる。
 - 説明文 `TXT_KEY_TRAIT_BARBARIAN_VISION`。
 - Python は `CvTraitInfo.isBarbarianVision()`、`CyTeam.isBarbarianVision()`
 
-## `TraitInfo/PassableTerrainsInBorders`、`PassableFeaturesInBorders`
+## `TraitInfo/Borders/PassableTerrains`、`Borders/PassableFeatures`
 
 - ファイル: `CIV4TraitInfos.xml`
 - 自国の領土の通行不能なタイルにユニットが入れる（2026-11-19。カパック・ニャンの案）。
@@ -103,7 +103,7 @@
 - 説明文 `TXT_KEY_TRAIT_PASSABLE_IN_BORDERS`。
 - Python は `CvTraitInfo.isPassableTerrainInBorders(i)`・`isPassableFeatureInBorders(i)`
 
-## `TraitInfo/FeatureHealChanges`
+## `TraitInfo/FeatureEffects/HealChanges`
 
 - ファイル: `CIV4TraitInfos.xml`
 - その地形の特徴にいるユニットの回復 +%（2026-11-19。ドルイドの森の案）。
@@ -112,20 +112,20 @@
 - 説明文 `TXT_KEY_TRAIT_FEATURE_HEAL`（「森にいるユニットの回復 +20%」）。
 - Python は `CvTraitInfo.getFeatureHealChange(iFeature)`
 
-## `TraitInfo/iNewWorldCityPopulation`、`iOverseasCityPopulation`、`iOverseasMaintenanceModifier`、`iDistantTradeRouteModifier`
+## `TraitInfo/Regions/iNewWorldCityPopulation`、`Regions/iOverseasCityPopulation`、`Regions/iOverseasMaintenanceModifier`、`Regions/iDistantTradeRouteModifier`
 
 - ファイル: `CIV4TraitInfos.xml`
 - 地域区分（「タグのない機能」の節）を使う効果。
-- `iNewWorldCityPopulation`: 新世界に建てた都市の人口 +N。
-- `iOverseasCityPopulation`: 海外（首都と別の地域）に建てた都市の人口 +N。
+- `Regions/iNewWorldCityPopulation`: 新世界に建てた都市の人口 +N。
+- `Regions/iOverseasCityPopulation`: 海外（首都と別の地域）に建てた都市の人口 +N。
 - どちらも建設したときだけ（`CvPlayer::found`。`iNewCityPopulation` と合計する）。
 - 最初の都市は首都なので海外にならない。
-- `iOverseasMaintenanceModifier`: 海外の都市の維持費 %（距離・都市数・植民地・企業の維持費すべてにかかる）。
+- `Regions/iOverseasMaintenanceModifier`: 海外の都市の維持費 %（距離・都市数・植民地・企業の維持費すべてにかかる）。
 - `CvCity::getMaintenanceModifier` に足すので、維持費の計算・都市画面の説明・財務顧問がすべて含む。
 - 都市画面の維持費の説明には内訳の 1 行（`TXT_KEY_MISC_OVERSEAS_MAINT_MODIFIER`）も出す。
 - 遷都すると海外かどうかが変わり、BtS の遷都の処理が維持費を計算し直す。
 - BtS の植民地の維持費（首都と別の陸塊 `CvArea`）はそのまま。
-- `iDistantTradeRouteModifier`: 遠く離れた都市との交易路の収入 %。
+- `Regions/iDistantTradeRouteModifier`: 遠く離れた都市との交易路の収入 %。
 - 交易路の 2 つの都市の距離が、マップの最大距離の `REGION_DISTANT_PERCENT`% 以上のとき（`CvCity::isDistantTradeRoute`。首都は関係ない。`CvCity::totalTradeModifier`。交易路の説明にも 1 行）。
 - 自国の都市にも外国の都市にも効く。
 - 志向が変わったときは `updateTraitDependents` が維持費と交易路を計算し直す。
@@ -152,18 +152,18 @@
 - `parseTraitExplorationRewards`。
 - Python: `CvTraitInfo.getNumExplorationRewards` / `getExplorationRewardPlotType` / `getExplorationRewardCommerceType` / `getExplorationRewardPercent` / `getExplorationRewardPercentFor`、`CyPlayer.getExploredPlotCount`
 
-## `TraitInfo/iRouteMovementModifierInBorders`、`Conquest/bStateReligion`、`Conquest/ReligionBuildings`、`NoTechCivics`
+## `TraitInfo/Borders/iRouteMovementModifier`、`Conquest/bStateReligion`、`Conquest/ReligionBuildings`、`NoTechCivics`
 
 - ファイル: `CIV4TraitInfos.xml`
 - RFC の固有能力から。
-- `iRouteMovementModifierInBorders`: 自国のチームの領土の 2 タイルの間の道路・鉄道の移動コスト %（`CvPlot::movementCost`。-50 で 2 倍の速さ: BtS の道路は移動力 1 で 2 タイル、-50 なら 4 タイル。鉄道の 0 コストの移動はそのまま。経路探索も同じ。RFC のローマ）。
+- `Borders/iRouteMovementModifier`: 自国のチームの領土の 2 タイルの間の道路・鉄道の移動コスト %（`CvPlot::movementCost`。-50 で 2 倍の速さ: BtS の道路は移動力 1 で 2 タイル、-50 なら 4 タイル。鉄道の 0 コストの移動はそのまま。経路探索も同じ。RFC のローマ）。
 - `bStateReligion`（2026-11-23 に `<Conquest>` の子に移し、名前を `bConquestStateReligion`・`ConquestReligionBuildings` から変えた（getter と Python の名前は元のまま）。）: 占領した都市に国教が広まる。
 - `ReligionBuildings`: 占領した都市に建てる国教の建物を、特殊建造物（`SpecialBuildingType`。`SPECIALBUILDING_TEMPLE`・`_MONASTERY`・`_CATHEDRAL`）で何個でも書く。
 - 国教でその特殊建造物の建物（文明の固有建物ならその版）を、**建設の条件を満たすときだけ**建てる（`CvCity::canConstruct` の費用以外の判定: 技術、都市の宗教、大聖堂に要る寺院の数など。ここで建てた寺院も数えるように 2 回まわす）。
 - どちらも征服のときだけ（`CvPlayer::acquireCity`。RFC のアラビア）。
 - `NoTechCivics`: 技術なしで採用できる社会制度（`CivicType` を何個でも。`CvPlayer::canDoCivics`。社会制度の説明にも志向の名前。RFC のエジプト）
 
-## `TraitInfo/MaintainFeatures`
+## `TraitInfo/FeatureEffects/Maintain`
 
 - ファイル: `CIV4TraitInfos.xml`
 - FFH2 の文明の同名タグと同じ書式（`<MaintainFeature>` が `FeatureType` + `bMaintain`）。
@@ -177,7 +177,7 @@
 - AI の作業の判断は変えていない。
 - 説明文は `TXT_KEY_TRAIT_MAINTAIN_FEATURES`（「施設を作っても残る: 森, ジャングル」）
 
-## `TraitInfo/FeatureRoutes`
+## `TraitInfo/FeatureEffects/Routes`
 
 - ファイル: `CIV4TraitInfos.xml`
 - `<FeatureRoute>`（`FeatureType` + `RouteType`）を何個でも書ける。
@@ -191,7 +191,7 @@
 - そのつど判定（`CvPlayer::getFeatureRouteType`）。
 - 説明文は `TXT_KEY_TRAIT_FEATURE_ROUTES`（「自国の領土で道路として扱う（移動と交易網）: 森, ジャングル」）
 
-## `TraitInfo/RevealBonuses`
+## `TraitInfo/Reveal/Bonuses`
 
 - ファイル: `CIV4TraitInfos.xml`
 - 資源の種類（`BonusType`）を何個でも書ける。
@@ -252,7 +252,7 @@
 - **制覇勝利**: まだ最初の都市を建てていない海で開始したプレイヤーは、都市を持つチームと同じく制覇勝利を妨げる（`CvGame::testVictory`。BtS は都市を持つチームがほかにいなければ成立するので、AI が上陸する前に人間が都市を建てると勝利になった）。
 - 乗ったユニットは移動力が残るので 1 ターン目に降ろせる。
 - **効かない場合**: 上級スタート（`GAMEOPTION_ADVANCED_START`）、開始位置を決めてあるシナリオ（WB マップでプレイヤーを含むもの）。
-- 指導者・文明の志向だけが対象（`RandomBasicTraits`・`ConditionalFreeTraits` で得る志向は初期ユニットの後に付くので効かない）。
+- 指導者・文明の志向だけが対象（`TraitGain/RandomBasic`・`ConditionalFreeTraits` で得る志向は初期ユニットの後に付くので効かない）。
 - 複数の志向が持つときは番号の小さい志向の船。
 - 説明文: `TXT_KEY_TRAIT_SEA_START`（船なしは `TXT_KEY_TRAIT_SEA_START_NO_SHIP`）。
 - Python: `CvTraitInfo.isSeaStart()`・`getSeaStartUnitClass()`
@@ -279,7 +279,7 @@
 - 説明文 `TXT_KEY_TRAIT_TERRITORY_ROUTES`（「領土になったタイルに道路を敷く: 丘陵」）。
 - Python は `CvTraitInfo.getTerritoryRouteType(iTerrain)`
 
-## `TraitInfo/FeatureConversions`
+## `TraitInfo/FeatureEffects/Conversions`
 
 - ファイル: `CIV4TraitInfos.xml`
 - `<FeatureConversion>`（`FeatureType` + `ConvertFeatureType` + `iConversionChance`）を何個でも書ける（2026-11-28。スーリヤヴァルマン2世の森のジャングル化）。

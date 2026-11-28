@@ -203,3 +203,4 @@
 - 2026-11-28: 志向の `FoundingOverlord`（遠くの大陸に宗主国、`assignVassal` の属国、外交アドバイザーからの解消と属国のままの宣戦で独立戦争、宗主国の都市を持って講和で黄金期 2 倍）と `iTributeDemandTurns` をゲーム内で確認した（検証用志向（宗主国））
 - 2026-11-28: 作業の `RiverEdge`・`RiverFeature`・`iMaxPlotRiverEdges`（川・湖につながる辺だけ掘れる、川の描画と支流の合流、氾濫原）をゲーム内で確認した（検証用運河（北の辺）など）
 - 2026-11-28: 資源の `Wander`（毎ターンの移動、ユニット・文化圏で止まり馬に変わる、メッセージ、ほかの文明の文化圏の通り抜け、ペディアの行）をゲーム内で確認した（検証用資源（移動））
+- 2026-11-29: 志向の Schema の見出しのコメントと 10 個のノード（`Religion`・`GoldenAge`・`Reveal`・`TraitGain`・`Events`・`Regions`・`Borders`・`Barbarian`・`FeatureEffects`・`Water`）への変換後、検証用志向の読み込みと説明文をゲーム内で確認した

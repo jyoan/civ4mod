@@ -5436,6 +5436,8 @@ public:
 	void readUnitAndCityValues(CvXMLLoadUtility* pXML);	// added by this mod: a part of read()
 	void readRevealAndStartValues(CvXMLLoadUtility* pXML);	// added by this mod: a part of read()
 	void readCounterpartValues(CvXMLLoadUtility* pXML);	// added by this mod: a part of read()
+	void readNodes(CvXMLLoadUtility* pXML);	// added by this mod: a part of read() (the nodes of the tags)
+	void readNodes2(CvXMLLoadUtility* pXML);	// added by this mod: a part of read()
 	bool readPass3();
 	void readUniqueUnits();							// added by this mod: after the units are loaded
 	void readFoundingVassalTypes();					// added by this mod: after the civilizations are loaded

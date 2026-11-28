@@ -122,7 +122,7 @@
   - 対象: `BuildingClassType`・`SpecialBuildingType`・`bReligiousBuildings`（宗教の建物すべて。寺院・僧院・大聖堂など）・`bWorldWonders`（世界遺産すべて）のどれか
   - `iProductionModifier`
 - 数えるタイルは、都市圏のうち自国の領土のもの。都市のタイルは数えない。働いているかは問わない（`CvCity::countCityPlots`）。
-- 丘陵は `TERRAIN_HILL` と下の地形の両方、山岳は `TERRAIN_PEAK` として数える。施設の下に残る地形の特徴（`MaintainFeatures`）も数える。
+- 丘陵は `TERRAIN_HILL` と下の地形の両方、山岳は `TERRAIN_PEAK` として数える。施設の下に残る地形の特徴（`FeatureEffects/Maintain`）も数える。
 - `CvCity::getProductionModifier(BuildingTypes)` に足す。その都度数えるので、タイルが変わるとすぐに変わる。
 - 生産の内訳に `TXT_KEY_MISC_HELP_PROD_CITY_PLOTS`、志向の説明文に `TXT_KEY_TRAIT_CITY_PLOT_BUILDING_PRODUCTION`。
 - 建物クラスと特別な建物は志向より後に読み込まれるので、`readPass3()` で番号に変える。

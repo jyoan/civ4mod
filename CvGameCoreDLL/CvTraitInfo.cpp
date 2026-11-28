@@ -3047,29 +3047,16 @@ void CvTraitInfo::readModValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iMaxCitiesPercent, "iMaxCitiesPercent");
 	pXML->GetChildXmlValByName(&m_iSummonDuration, "iSummonDuration");
 	pXML->GetChildXmlValByName(&m_iGoldenAgeModifier, "iGoldenAgeModifier");
-	pXML->GetChildXmlValByName(&m_iGoldenAgeGreatPeopleRateModifier, "iGoldenAgeGreatPeopleRateModifier");
 	pXML->GetChildXmlValByName(&m_iCapitalBuildingProductionModifier, "iCapitalBuildingProductionModifier");
 	pXML->GetChildXmlValByName(&m_iPillageGoldModifier, "iPillageGoldModifier");
 	pXML->GetChildXmlValByName(&m_iUnitCostModifier, "iUnitCostModifier");
 	pXML->GetChildXmlValByName(&m_iBuildingCostModifier, "iBuildingCostModifier");
-	pXML->GetChildXmlValByName(&m_bNoPillageInBorders, "bNoPillageInBorders");
 	pXML->GetChildXmlValByName(&m_iMinCityRangeChange, "iMinCityRangeChange");
 	pXML->GetChildXmlValByName(&m_bFoundInForeignTerritory, "bFoundInForeignTerritory");
-	pXML->GetChildXmlValByName(&m_bNoGlobalWarmingInBorders, "bNoGlobalWarmingInBorders");
 	pXML->GetChildXmlValByName(&m_iReligionSpreadChange, "iReligionSpreadChange");
 	pXML->GetChildXmlValByName(&m_iCorporationSpreadChange, "iCorporationSpreadChange");
-	pXML->GetChildXmlValByName(&m_iGoldenAgeLandMovesChange, "iGoldenAgeLandMovesChange");
-	pXML->GetChildXmlValByName(&m_iGoldenAgeSeaMovesChange, "iGoldenAgeSeaMovesChange");
-	pXML->GetChildXmlValByName(&m_iGoldenAgeUnitsChange, "iGoldenAgeUnitsChange");
-	readTypeList(pXML, "GoldenAgeUnitClasses", m_aiGoldenAgeUnitClasses);	// the unit classes are loaded before the traits
 	pXML->GetChildXmlValByName(&m_iInflationModifier, "iInflationModifier");
 	pXML->GetChildXmlValByName(&m_bInlandCanals, "bInlandCanals");
-	pXML->GetChildXmlValByName(&m_bBarbarianAlly, "bBarbarianAlly");
-	pXML->GetChildXmlValByName(&m_bBarbarianVision, "bBarbarianVision");
-	// The terrains and features are loaded before the traits
-	readTypeList(pXML, "PassableTerrainsInBorders", m_aiPassableTerrainsInBorders);
-	readTypeList(pXML, "PassableFeaturesInBorders", m_aiPassableFeaturesInBorders);
-	readTypeValueList(pXML, "FeatureHealChanges", "FeatureHealChange", "FeatureType", "iHealChange", GC.getNumFeatureInfos(), m_aiFeatureHealChange);
 }
 
 // The part of read() for CityFoundedUnits (added by this mod)
@@ -3392,7 +3379,6 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iStateReligionUnitProductionModifier, "iStateReligionUnitProductionModifier");
 	pXML->GetChildXmlValByName(&m_iStateReligionBuildingProductionModifier, "iStateReligionBuildingProductionModifier");
 	pXML->GetChildXmlValByName(&m_iStateReligionFreeExperience, "iStateReligionFreeExperience");
-	pXML->GetChildXmlValByName(&m_iEnemyMoveCostInBorders, "iEnemyMoveCostInBorders");
 	pXML->GetChildXmlValByName(&m_iRevengeCombatPercent, "iRevengeCombatPercent");
 	// KnownTechCost: iModifier, iLimit (0 = no limit)
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "KnownTechCost"))
@@ -3402,18 +3388,12 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 	pXML->GetChildXmlValByName(&m_bStackCityDefense, "bStackCityDefense");
-	pXML->GetChildXmlValByName(&m_bRevealWonderProduction, "bRevealWonderProduction");
-	pXML->GetChildXmlValByName(&m_bRevealWarPlans, "bRevealWarPlans");
-	pXML->GetChildXmlValByName(&m_bRevealHiddenAttitude, "bRevealHiddenAttitude");
 	pXML->GetChildXmlValByName(&m_bLongCountCalendar, "bLongCountCalendar");
 	pXML->GetChildXmlValByName(&m_bImprovementUpgradeUnworked, "bImprovementUpgradeUnworked");
 	pXML->GetChildXmlValByName(&m_bUnsettleGreatPeople, "bUnsettleGreatPeople");
 	pXML->GetChildXmlValByName(&m_bClaimLastReligion, "bClaimLastReligion");
 	readTypeList(pXML, "UnsettleSpecialists", m_aiUnsettleSpecialists);	// specialists are loaded before traits
 	readStackPromotions(pXML, m_aStackPromotionSets);
-	pXML->GetChildXmlValByName(&m_bIgnoreEvents, "bIgnoreEvents");
-	pXML->GetChildXmlValByName(&m_iEventChanceChange, "iEventChanceChange");
-	pXML->GetChildXmlValByName(&m_bNoFirstEventDelay, "bNoFirstEventDelay");
 	// CultureFlip: bNoFlip, bNoRevoltAndNoFlip, bInstantFlip, iRevoltChance
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CultureFlip"))
 	{
@@ -3426,18 +3406,6 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 	// GreatPeopleClassRateModifiers: the unit classes are loaded before the traits
 	readTypeValueList(pXML, "GreatPeopleClassRateModifiers", "GreatPeopleClassRateModifier", "UnitClassType", "iGreatPeopleRateModifier", GC.getNumUnitClassInfos(), m_aiGreatPeopleClassRateModifier);
 	readSpecialBuildingProductionModifiers(pXML);
-	pXML->GetChildXmlValByName(&m_iNewWorldCityPopulation, "iNewWorldCityPopulation");
-	pXML->GetChildXmlValByName(&m_iOverseasCityPopulation, "iOverseasCityPopulation");
-	pXML->GetChildXmlValByName(&m_iOverseasMaintenanceModifier, "iOverseasMaintenanceModifier");
-	pXML->GetChildXmlValByName(&m_iDistantTradeRouteModifier, "iDistantTradeRouteModifier");
-	// EnemyAttrition: iPercent, iLimit (100 when left out)
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "EnemyAttrition"))
-	{
-		pXML->GetChildXmlValByName(&m_iEnemyAttritionInBorders, "iPercent");
-		pXML->GetChildXmlValByName(&m_iEnemyAttritionLimit, "iLimit", 100);
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-	pXML->GetChildXmlValByName(&m_iAnarchyGoldenAgePercent, "iAnarchyGoldenAgePercent");
 	pXML->GetChildXmlValByName(&m_iTechCostModifier, "iTechCostModifier");
 	pXML->GetChildXmlValByName(&m_iAttitudeChange, "iAttitudeChange");
 	pXML->GetChildXmlValByName(&m_iDenounceAttitudeChange, "iDenounceAttitudeChange");
@@ -3471,54 +3439,13 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 		m_iGreatPeopleHurryUnitClass = szUnitClass.empty() ? NO_UNITCLASS : pXML->FindInInfoClass(szUnitClass);
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
-	pXML->GetChildXmlValByName(&m_iRouteMovementModifierInBorders, "iRouteMovementModifierInBorders");
 	pXML->GetChildXmlValByName(&m_iCombatPercent, "iCombatPercent");
-	pXML->GetChildXmlValByName(&m_iHappinessPerReligion, "iHappinessPerReligion");
-	readCommerceChanges(pXML, "CommercePerReligion", &m_paiCommercePerReligion);
-	readCommerceChanges(pXML, "CommercePercentPerReligion", &m_paiCommercePercentPerReligion);
-	pXML->GetChildXmlValByName(&m_iExperiencePerReligion, "iExperiencePerReligion");
-	pXML->GetChildXmlValByName(&m_iGreatPeopleRatePerReligion, "iGreatPeopleRatePerReligion");
 	// SpecialBuildingNotRequireds: the special buildings are loaded after the traits, so readPass3() finds them
 	readTypeStringValueList(pXML, "SpecialBuildingNotRequireds", "SpecialBuildingNotRequired", "SpecialBuildingType", "bNotRequired", m_aszSpecialBuildingNotRequiredTypes, m_aiSpecialBuildingNotRequiredValues);
 	pXML->GetChildXmlValByName(&m_bOtherReligionsToCapital, "bOtherReligionsToCapital");
 	pXML->GetChildXmlValByName(&m_bNoForeignCultureAnger, "bNoForeignCultureAnger");
 	pXML->GetChildXmlValByName(&m_iWonderGreatPeopleTurns, "iWonderGreatPeopleTurns");
 	pXML->GetChildXmlValByName(&m_iWonderProductionCulturePercent, "iWonderProductionCulturePercent");
-
-	// FeatureConversions: the features are loaded before the traits. An item with a missing feature or no chance is dropped
-	m_aiFeatureConversionFrom.clear();
-	m_aiFeatureConversionTo.clear();
-	m_aiFeatureConversionChance.clear();
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "FeatureConversions"))
-	{
-		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "FeatureConversion"))
-		{
-			do
-			{
-				CvString szConvertText;
-				int iConvertFrom;
-				int iConvertTo;
-				int iConvertChance = 0;
-				pXML->GetChildXmlValByName(szConvertText, "FeatureType");
-				iConvertFrom = pXML->FindInInfoClass(szConvertText);
-				szConvertText = "";
-				pXML->GetChildXmlValByName(szConvertText, "ConvertFeatureType");
-				iConvertTo = pXML->FindInInfoClass(szConvertText);
-				pXML->GetChildXmlValByName(&iConvertChance, "iConversionChance", 0);
-				if (iConvertFrom > -1 && iConvertTo > -1 && iConvertFrom != iConvertTo && iConvertChance > 0)
-				{
-					m_aiFeatureConversionFrom.push_back(iConvertFrom);
-					m_aiFeatureConversionTo.push_back(iConvertTo);
-					m_aiFeatureConversionChance.push_back(iConvertChance);
-				}
-			}
-			while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "FeatureConversion"));
-
-			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-		}
-
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
 
 	// CityPlotBuildingProductionModifiers: the terrains and features are loaded before the traits, the building classes and
 	// special buildings after them (readPass3())
@@ -3594,29 +3521,9 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iMaxNationalWondersPerCityForOCC, "iMaxNationalWondersPerCityForOCC");
 	pXML->GetChildXmlValByName(&m_bHumanCanBeVassal, "bHumanCanBeVassal");
 	pXML->GetChildXmlValByName(&m_bBasicTrait, "bBasicTrait");
-	pXML->GetChildXmlValByName(&m_bGainTraitOnCapitalCapture, "bGainTraitOnCapitalCapture");
-	pXML->GetChildXmlValByName(&m_bGainTraitsOnElimination, "bGainTraitsOnElimination");
-	// RandomBasicTraits: iTurns and iCount; on when the element is there
-	m_bRandomBasicTraits = false;
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "RandomBasicTraits"))
-	{
-		m_bRandomBasicTraits = true;
-		pXML->GetChildXmlValByName(&m_iRandomBasicTraitTurns, "iTurns");
-		pXML->GetChildXmlValByName(&m_iRandomBasicTraitCount, "iCount");
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-	// GainTraitsOnFriendly: bAll; on when the element is there
-	m_bGainTraitsOnFriendly = false;
-	m_bGainTraitsOnFriendlyAll = false;
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "GainTraitsOnFriendly"))
-	{
-		m_bGainTraitsOnFriendly = true;
-		pXML->GetChildXmlValByName(&m_bGainTraitsOnFriendlyAll, "bAll");
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
 }
 
-// The part of read() for the yield and commerce arrays, the unit combat arrays, the free promotions and MaintainFeatures (added by this mod)
+// The part of read() for the yield and commerce arrays, the unit combat arrays and the free promotions (added by this mod)
 void CvTraitInfo::readYieldAndUnitArrays(CvXMLLoadUtility* pXML)
 {
 	readYieldChanges(pXML, "ExtraYieldThresholds", &m_paiExtraYieldThreshold);
@@ -3636,44 +3543,15 @@ void CvTraitInfo::readYieldAndUnitArrays(CvXMLLoadUtility* pXML)
 	pXML->SetVariableListTagPair(&m_pabFreePromotion, "FreePromotions", sizeof(GC.getPromotionInfo((PromotionTypes)0)), GC.getNumPromotionInfos());
 
 	pXML->SetVariableListTagPair(&m_pabFreePromotionUnitCombat, "FreePromotionUnitCombats", sizeof(GC.getUnitCombatInfo((UnitCombatTypes)0)), GC.getNumUnitCombatInfos());
-
-	pXML->SetVariableListTagPair(&m_pabMaintainFeatures, "MaintainFeatures", sizeof(GC.getFeatureInfo((FeatureTypes)0)), GC.getNumFeatureInfos());
 }
 
-// The part of read() for FeatureRoutes (added by this mod)
+// The part of read() for the unique units and buildings and TerritoryRoutes (added by this mod; FeatureRoutes moved to readNodes2)
 void CvTraitInfo::readFeatureRoutes(CvXMLLoadUtility* pXML)
 {
 	CvString szTextVal;
 
-	// FeatureRoutes: <FeatureRoute> with a FeatureType and a RouteType. The route types are loaded after the traits, so
-	// readPass3() finds them
-	m_aiFeatureRouteFeatures.clear();
-	m_aszFeatureRouteTypes.clear();
 	readUniqueTypes(pXML, "UniqueUnits", "UniqueUnit", "UnitClassType", "UnitType", m_aszUniqueUnitClassTypes, m_aszUniqueUnitTypes);
 	readUniqueTypes(pXML, "UniqueBuildings", "UniqueBuilding", "BuildingClassType", "BuildingType", m_aszUniqueBuildingClassTypes, m_aszUniqueBuildingTypes);
-
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "FeatureRoutes"))
-	{
-		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "FeatureRoute"))
-		{
-			do
-			{
-				pXML->GetChildXmlValByName(szTextVal, "FeatureType");
-				int iFeature = pXML->FindInInfoClass(szTextVal);
-				pXML->GetChildXmlValByName(szTextVal, "RouteType");
-				if (iFeature > -1)
-				{
-					m_aiFeatureRouteFeatures.push_back(iFeature);
-					m_aszFeatureRouteTypes.push_back(szTextVal);
-				}
-			}
-			while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "FeatureRoute"));
-
-			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-		}
-
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
 
 	// TerritoryRoutes (added by this mod): <TerritoryRoute> with a TerrainType and a RouteType. The terrains are loaded before
 	// the traits, the route types after them (readPass3())
@@ -3907,12 +3785,6 @@ void CvTraitInfo::readPlotYieldChanges(CvXMLLoadUtility* pXML)
 	resolveYieldChanges("TerrainYieldChanges", aszTypes, aaiYields, GC.getNumTerrainInfos(), m_aaiTerrainYieldChange);
 	readYieldChanges(pXML, "TerrainYieldChangesPerEra", "TerrainYieldChangePerEra", "TerrainType", "Yields", aszTypes, aaiYields);
 	resolveYieldChanges("TerrainYieldChangesPerEra", aszTypes, aaiYields, GC.getNumTerrainInfos(), m_aaiTerrainYieldChangePerEra);
-	readYieldChanges(pXML, "FeatureYieldChanges", "FeatureYieldChange", "FeatureType", "Yields", aszTypes, aaiYields);
-	resolveYieldChanges("FeatureYieldChanges", aszTypes, aaiYields, GC.getNumFeatureInfos(), m_aaiFeatureYieldChange);
-	// The features are loaded before the traits
-	readTypeValueList(pXML, "FeatureProductionChanges", "FeatureProductionChange", "FeatureType", "iProductionChange", GC.getNumFeatureInfos(), m_aiFeatureProductionChange);
-	readTypeValueList(pXML, "FeatureGrowthChanges", "FeatureGrowthChange", "FeatureType", "iGrowthChange", GC.getNumFeatureInfos(), m_aiFeatureGrowthChange);
-	readTypeValueList(pXML, "FeatureHealthChanges", "FeatureHealthChange", "FeatureType", "iHealthPercent", GC.getNumFeatureInfos(), m_aiFeatureHealthChange);
 	// The same format as the building SpecialistYieldChanges. The specialists are loaded before the traits
 	readYieldChanges(pXML, "SpecialistYieldChanges", "SpecialistYieldChange", "SpecialistType", "YieldChanges", aszTypes, aaiYields);
 	resolveYieldChanges("SpecialistYieldChanges", aszTypes, aaiYields, GC.getNumSpecialistInfos(), m_aaiSpecialistYieldChange);
@@ -3923,9 +3795,6 @@ void CvTraitInfo::readPlotYieldChanges(CvXMLLoadUtility* pXML)
 	// Same format as TerrainYieldChanges. Resolved in readPass3()
 	readYieldChanges(pXML, "BonusYieldChanges", "BonusYieldChange", "BonusType", "Yields", m_aszBonusYieldChangeTypes, m_aaiBonusYieldChangeValues);
 	readYieldChanges(pXML, "RiverPlotYieldChanges", &m_paiRiverPlotYieldChange);
-	readYieldChanges(pXML, "RiverEdgeYieldPercents", &m_paiRiverEdgeYieldPercent);
-	readYieldChanges(pXML, "LakePlotYieldChanges", &m_paiLakePlotYieldChange);
-	readYieldChanges(pXML, "LakePlotYieldChangesPerEra", &m_paiLakePlotYieldChangePerEra);
 	readYieldChanges(pXML, "AngryYieldChanges", &m_paiAngryYieldChange);
 	readCommerceChanges(pXML, "AngryCommerceChanges", &m_paiAngryCommerceChange);
 	readYieldChanges(pXML, "UnhealthyYieldChanges", &m_paiUnhealthyYieldChange);
@@ -3955,7 +3824,6 @@ void CvTraitInfo::readUnitAndCityValues(CvXMLLoadUtility* pXML)
 void CvTraitInfo::readRevealAndStartValues(CvXMLLoadUtility* pXML)
 {
 	// Bonuses: readPass3(). Processes are loaded with LoadPostMenuGlobals: readPass4()
-	readTypeList(pXML, "RevealBonuses", m_aszRevealBonusTypes);
 	readTypeList(pXML, "NoTechProcesses", m_aszNoTechProcessTypes);
 	// Same format as FreeTechs of the civilizations. The techs are loaded before the traits
 	pXML->SetVariableListTagPair(&m_pabFreeTech, "FreeTechs", sizeof(GC.getTechInfo((TechTypes)0)), GC.getNumTechInfos());
@@ -4045,8 +3913,6 @@ static void readTraitHurrys(CvXMLLoadUtility* pXML, std::vector<TraitHurry>& aHu
 void CvTraitInfo::readCounterpartValues(CvXMLLoadUtility* pXML)
 {
 	readYieldChanges(pXML, "YieldChanges", &m_paiYieldChange);
-	pXML->GetChildXmlValByName(&m_iHealthPerReligion, "iHealthPerReligion");
-	readYieldChanges(pXML, "YieldPerReligion", &m_paiYieldPerReligion);
 	// The features are loaded before the traits. Same format as the civics
 	readTypeValueList(pXML, "FeatureHappinessChanges", "FeatureHappinessChange", "FeatureType", "iHappinessChange", GC.getNumFeatureInfos(), m_aiFeatureHappinessChange);
 	readYieldChanges(pXML, "WorldWonderYieldChanges", &m_paiWorldWonderYieldChange);
@@ -4151,6 +4017,229 @@ void CvTraitInfo::readPass4()
 	resolveTypeList("NoTechProcesses", m_aszNoTechProcessTypes, GC.getNumProcessInfos(), &m_pabNoTechProcess);
 }
 
+// The nodes of the trait tags (added by this mod): related tags of the mod are grouped under one element. The getters keep
+// the old names. A list that is an array is set to zero when its node is left out
+void CvTraitInfo::readNodes(CvXMLLoadUtility* pXML)
+{
+	// Religion: the effects per religion in the cities
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Religion"))
+	{
+		pXML->GetChildXmlValByName(&m_iHappinessPerReligion, "iHappiness");
+		pXML->GetChildXmlValByName(&m_iHealthPerReligion, "iHealth");
+		readCommerceChanges(pXML, "Commerces", &m_paiCommercePerReligion);
+		readCommerceChanges(pXML, "CommercePercents", &m_paiCommercePercentPerReligion);
+		readYieldChanges(pXML, "Yields", &m_paiYieldPerReligion);
+		pXML->GetChildXmlValByName(&m_iExperiencePerReligion, "iExperience");
+		pXML->GetChildXmlValByName(&m_iGreatPeopleRatePerReligion, "iGreatPeopleRate");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+	else
+	{
+		pXML->InitList(&m_paiCommercePerReligion, NUM_COMMERCE_TYPES);
+		pXML->InitList(&m_paiCommercePercentPerReligion, NUM_COMMERCE_TYPES);
+		pXML->InitList(&m_paiYieldPerReligion, NUM_YIELD_TYPES);
+	}
+
+	// GoldenAge (iGoldenAgeModifier stays outside: the buildings have the same tag)
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "GoldenAge"))
+	{
+		pXML->GetChildXmlValByName(&m_iGoldenAgeGreatPeopleRateModifier, "iGreatPeopleRateModifier");
+		pXML->GetChildXmlValByName(&m_iGoldenAgeLandMovesChange, "iLandMovesChange");
+		pXML->GetChildXmlValByName(&m_iGoldenAgeSeaMovesChange, "iSeaMovesChange");
+		pXML->GetChildXmlValByName(&m_iGoldenAgeUnitsChange, "iUnitsChange");
+		readTypeList(pXML, "UnitClasses", m_aiGoldenAgeUnitClasses);	// the unit classes are loaded before the traits
+		pXML->GetChildXmlValByName(&m_iAnarchyGoldenAgePercent, "iAnarchyPercent");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	// Reveal. Bonuses: readPass3()
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Reveal"))
+	{
+		pXML->GetChildXmlValByName(&m_bRevealWonderProduction, "bWonderProduction");
+		pXML->GetChildXmlValByName(&m_bRevealWarPlans, "bWarPlans");
+		pXML->GetChildXmlValByName(&m_bRevealHiddenAttitude, "bHiddenAttitude");
+		readTypeList(pXML, "Bonuses", m_aszRevealBonusTypes);
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	// TraitGain
+	m_bRandomBasicTraits = false;
+	m_bGainTraitsOnFriendly = false;
+	m_bGainTraitsOnFriendlyAll = false;
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "TraitGain"))
+	{
+		pXML->GetChildXmlValByName(&m_bGainTraitOnCapitalCapture, "bOnCapitalCapture");
+		pXML->GetChildXmlValByName(&m_bGainTraitsOnElimination, "bOnElimination");
+		// RandomBasic: iTurns and iCount; on when the element is there
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "RandomBasic"))
+		{
+			m_bRandomBasicTraits = true;
+			pXML->GetChildXmlValByName(&m_iRandomBasicTraitTurns, "iTurns");
+			pXML->GetChildXmlValByName(&m_iRandomBasicTraitCount, "iCount");
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+		// OnFriendly: bAll; on when the element is there
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "OnFriendly"))
+		{
+			m_bGainTraitsOnFriendly = true;
+			pXML->GetChildXmlValByName(&m_bGainTraitsOnFriendlyAll, "bAll");
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	// Events: random events
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Events"))
+	{
+		pXML->GetChildXmlValByName(&m_bIgnoreEvents, "bIgnore");
+		pXML->GetChildXmlValByName(&m_iEventChanceChange, "iChanceChange");
+		pXML->GetChildXmlValByName(&m_bNoFirstEventDelay, "bNoFirstDelay");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+}
+
+void CvTraitInfo::readNodes2(CvXMLLoadUtility* pXML)
+{
+	CvString szTextVal;
+	std::vector<CvString> aszTypes;
+	std::vector< std::vector<int> > aaiYields;
+
+	// Regions: the effects that use the regions
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Regions"))
+	{
+		pXML->GetChildXmlValByName(&m_iNewWorldCityPopulation, "iNewWorldCityPopulation");
+		pXML->GetChildXmlValByName(&m_iOverseasCityPopulation, "iOverseasCityPopulation");
+		pXML->GetChildXmlValByName(&m_iOverseasMaintenanceModifier, "iOverseasMaintenanceModifier");
+		pXML->GetChildXmlValByName(&m_iDistantTradeRouteModifier, "iDistantTradeRouteModifier");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	// Borders: the effects in the own territory. The terrains and features are loaded before the traits
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Borders"))
+	{
+		pXML->GetChildXmlValByName(&m_iEnemyMoveCostInBorders, "iEnemyMoveCost");
+		pXML->GetChildXmlValByName(&m_iRouteMovementModifierInBorders, "iRouteMovementModifier");
+		pXML->GetChildXmlValByName(&m_bNoPillageInBorders, "bNoPillage");
+		pXML->GetChildXmlValByName(&m_bNoGlobalWarmingInBorders, "bNoGlobalWarming");
+		readTypeList(pXML, "PassableTerrains", m_aiPassableTerrainsInBorders);
+		readTypeList(pXML, "PassableFeatures", m_aiPassableFeaturesInBorders);
+		// EnemyAttrition: iPercent, iLimit (100 when left out)
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "EnemyAttrition"))
+		{
+			pXML->GetChildXmlValByName(&m_iEnemyAttritionInBorders, "iPercent");
+			pXML->GetChildXmlValByName(&m_iEnemyAttritionLimit, "iLimit", 100);
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	// Barbarian
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Barbarian"))
+	{
+		pXML->GetChildXmlValByName(&m_bBarbarianAlly, "bAlly");
+		pXML->GetChildXmlValByName(&m_bBarbarianVision, "bVision");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	// FeatureEffects (FeatureHappinessChanges stays outside: the civics have the same tag). The features are loaded before
+	// the traits, the route types after them (readPass3())
+	m_aiFeatureConversionFrom.clear();
+	m_aiFeatureConversionTo.clear();
+	m_aiFeatureConversionChance.clear();
+	m_aiFeatureRouteFeatures.clear();
+	m_aszFeatureRouteTypes.clear();
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "FeatureEffects"))
+	{
+		// Conversions: the features are loaded before the traits. An item with a missing feature or no chance is dropped
+		m_aiFeatureConversionFrom.clear();
+		m_aiFeatureConversionTo.clear();
+		m_aiFeatureConversionChance.clear();
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Conversions"))
+		{
+			if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "FeatureConversion"))
+			{
+				do
+				{
+					CvString szConvertText;
+					int iConvertFrom;
+					int iConvertTo;
+					int iConvertChance = 0;
+					pXML->GetChildXmlValByName(szConvertText, "FeatureType");
+					iConvertFrom = pXML->FindInInfoClass(szConvertText);
+					szConvertText = "";
+					pXML->GetChildXmlValByName(szConvertText, "ConvertFeatureType");
+					iConvertTo = pXML->FindInInfoClass(szConvertText);
+					pXML->GetChildXmlValByName(&iConvertChance, "iConversionChance", 0);
+					if (iConvertFrom > -1 && iConvertTo > -1 && iConvertFrom != iConvertTo && iConvertChance > 0)
+					{
+						m_aiFeatureConversionFrom.push_back(iConvertFrom);
+						m_aiFeatureConversionTo.push_back(iConvertTo);
+						m_aiFeatureConversionChance.push_back(iConvertChance);
+					}
+				}
+				while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "FeatureConversion"));
+
+				gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+			}
+
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+
+		readYieldChanges(pXML, "YieldChangeList", "FeatureYieldChange", "FeatureType", "Yields", aszTypes, aaiYields);
+		resolveYieldChanges("FeatureEffects/YieldChangeList", aszTypes, aaiYields, GC.getNumFeatureInfos(), m_aaiFeatureYieldChange);
+		readTypeValueList(pXML, "ProductionChanges", "FeatureProductionChange", "FeatureType", "iProductionChange", GC.getNumFeatureInfos(), m_aiFeatureProductionChange);
+		readTypeValueList(pXML, "GrowthChanges", "FeatureGrowthChange", "FeatureType", "iGrowthChange", GC.getNumFeatureInfos(), m_aiFeatureGrowthChange);
+		readTypeValueList(pXML, "HealthChanges", "FeatureHealthChange", "FeatureType", "iHealthPercent", GC.getNumFeatureInfos(), m_aiFeatureHealthChange);
+		readTypeValueList(pXML, "HealChanges", "FeatureHealChange", "FeatureType", "iHealChange", GC.getNumFeatureInfos(), m_aiFeatureHealChange);
+		pXML->SetVariableListTagPair(&m_pabMaintainFeatures, "Maintain", sizeof(GC.getFeatureInfo((FeatureTypes)0)), GC.getNumFeatureInfos());
+
+		// Routes: <FeatureRoute> with a FeatureType and a RouteType
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Routes"))
+		{
+			if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "FeatureRoute"))
+			{
+				do
+				{
+					pXML->GetChildXmlValByName(szTextVal, "FeatureType");
+					int iFeature = pXML->FindInInfoClass(szTextVal);
+					pXML->GetChildXmlValByName(szTextVal, "RouteType");
+					if (iFeature > -1)
+					{
+						m_aiFeatureRouteFeatures.push_back(iFeature);
+						m_aszFeatureRouteTypes.push_back(szTextVal);
+					}
+				}
+				while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "FeatureRoute"));
+
+				gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+			}
+
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+	else
+	{
+		pXML->InitList(&m_pabMaintainFeatures, GC.getNumFeatureInfos());
+	}
+
+	// Water: rivers and lakes (RiverPlotYieldChanges stays outside: the buildings have the same tag)
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Water"))
+	{
+		readYieldChanges(pXML, "RiverEdgeYieldPercents", &m_paiRiverEdgeYieldPercent);
+		readYieldChanges(pXML, "LakeYieldChanges", &m_paiLakePlotYieldChange);
+		readYieldChanges(pXML, "LakeYieldChangesPerEra", &m_paiLakePlotYieldChangePerEra);
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+	else
+	{
+		pXML->InitList(&m_paiRiverEdgeYieldPercent, NUM_YIELD_TYPES);
+		pXML->InitList(&m_paiLakePlotYieldChange, NUM_YIELD_TYPES);
+		pXML->InitList(&m_paiLakePlotYieldChangePerEra, NUM_YIELD_TYPES);
+	}
+}
+
 bool CvTraitInfo::read(CvXMLLoadUtility* pXML)
 {
 	CvString szTextVal;
@@ -4187,6 +4276,8 @@ bool CvTraitInfo::read(CvXMLLoadUtility* pXML)
 	readUnitAndCityValues(pXML);
 	readRevealAndStartValues(pXML);
 	readCounterpartValues(pXML);
+	readNodes(pXML);
+	readNodes2(pXML);
 
 	return true;
 }
@@ -4357,7 +4448,7 @@ bool CvTraitInfo::readPass3()
 			iRoute = GC.getInfoTypeForString(m_aszFeatureRouteTypes[i].GetCString(), true);
 			if (iRoute < 0 && !m_aszFeatureRouteTypes[i].empty() && m_aszFeatureRouteTypes[i] != "NONE")
 			{
-				sprintf(szMessage, "Tag: %s in FeatureRoutes of CIV4TraitInfos.xml was incorrect", m_aszFeatureRouteTypes[i].GetCString());
+				sprintf(szMessage, "Tag: %s in FeatureEffects/Routes of CIV4TraitInfos.xml was incorrect", m_aszFeatureRouteTypes[i].GetCString());
 				gDLL->MessageBox(szMessage, "XML Error");
 			}
 			m_paiFeatureRoute[m_aiFeatureRouteFeatures[i]] = std::max(iRoute, (int)NO_ROUTE);
@@ -4441,7 +4532,7 @@ bool CvTraitInfo::readPass3()
 	m_aszNoTechCivicTypes.clear();
 	resolveTypeList("Conquest/ReligionBuildings", m_aszConquestReligionBuildingTypes, GC.getNumSpecialBuildingInfos(), &m_pabConquestReligionBuilding);
 	m_aszConquestReligionBuildingTypes.clear();
-	resolveTypeList("RevealBonuses", m_aszRevealBonusTypes, GC.getNumBonusInfos(), &m_pabRevealBonus);
+	resolveTypeList("Reveal/Bonuses", m_aszRevealBonusTypes, GC.getNumBonusInfos(), &m_pabRevealBonus);
 	m_aszRevealBonusTypes.clear();
 	resolveTypeList("LockedImprovements", m_aszLockedImprovementTypes, GC.getNumImprovementInfos(), &m_pabLockedImprovement);
 	m_aszLockedImprovementTypes.clear();

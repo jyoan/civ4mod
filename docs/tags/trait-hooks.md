@@ -201,7 +201,7 @@
 
 - ファイル: `CIV4TraitInfos.xml`
 - 2026-11-26（大キュロスの案）。
-- そのプレイヤーが最後の都市を占領した相手が滅亡した後（`CvPlayer::setAlive(false)`。`bGainTraitsOnElimination` と同じく `m_eLastConqueror` で判定し、その処理の後）に呼ぶ。
+- そのプレイヤーが最後の都市を占領した相手が滅亡した後（`CvPlayer::setAlive(false)`。`TraitGain/bOnElimination` と同じく `m_eLastConqueror` で判定し、その処理の後）に呼ぶ。
 - 名前は `pPlayer`（志向の持ち主）・`eTrait`・`iEliminatedPlayer`。
 - 占領した相手の最後の都市がほかの理由（文化による寝返り・取引など）で失われたときも、最後に都市を占領したプレイヤーに呼ぶ。
 - 「完全な征服」のオプションでは、ユニットもすべて失って滅亡したときに呼ぶ。
