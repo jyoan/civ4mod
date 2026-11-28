@@ -7,6 +7,8 @@
 #   ct.dow(t)        I declare war on team t
 #   ct.peace(t)      peace between me and team t
 #   ct.free(t)       team t becomes my former master (I become its vassal, then the vassal state ends)
+#   ct.bonus(s)      the plots of bonus type s on the whole map (default BONUS_FAMOUS_HORSE): count, x, y, owner, terrain.
+#                    Also written to PythonDbg.log (LoggingEnabled = 1 in CivilizationIV.ini)
 
 from CvPythonExtensions import *
 
@@ -64,6 +66,38 @@ def dow(eTeam):
 def peace(eTeam):
 	gc.getTeam(me()).makePeace(eTeam)
 	ls()
+
+
+def bonus(szType = 'BONUS_FAMOUS_HORSE'):
+	eBonus = gc.getInfoTypeForString(szType)
+	if eBonus < 0:
+		show('ct.bonus: unknown type %s' % szType)
+		return
+	pMap = CyMap()
+	kBonus = gc.getBonusInfo(eBonus)
+	lRows = []
+	iCandidates = 0
+	for iPlot in range(pMap.numPlots()):
+		pPlot = pMap.plotByIndex(iPlot)
+		if pPlot.canHaveBonus(eBonus, False):
+			iCandidates += 1
+		if pPlot.getBonusType(-1) == eBonus:
+			szOwner = 'none'
+			if pPlot.isOwned():
+				szOwner = gc.getCivilizationInfo(gc.getPlayer(pPlot.getOwner()).getCivilizationType()).getType()
+			lRows.append('  (%d, %d) area %d owner %s %s' % (pPlot.getX(), pPlot.getY(), pPlot.getArea(), szOwner, gc.getTerrainInfo(pPlot.getTerrainType()).getType()))
+	szText = '%s: %d on the map (turn %d, map %d x %d)' % (szType, len(lRows), gc.getGame().getGameTurn(), pMap.getGridWidth(), pMap.getGridHeight())
+	# The count of CvMapGenerator::calculateNumBonusesToAdd from the plots that can have it now (iPlayer left out: the
+	# players are not alive when the map is made). Fewer on the map: canPlaceBonusAt (no other bonus adjacent, iUnique ...)
+	if kBonus.getTilesPer() > 0:
+		iBaseMin = kBonus.getConstAppearance()
+		iBaseMax = iBaseMin + max(0, kBonus.getRandAppearance1() - 1) + max(0, kBonus.getRandAppearance2() - 1) + max(0, kBonus.getRandAppearance3() - 1) + max(0, kBonus.getRandAppearance4() - 1)
+		iTiles = iCandidates / kBonus.getTilesPer()
+		szText += '\n  candidate plots now %d, iTilesPer %d: count by the formula %d - %d' % (iCandidates, kBonus.getTilesPer(), max(1, iBaseMin * iTiles / 100), max(1, iBaseMax * iTiles / 100))
+	if lRows:
+		szText += '\n' + '\n'.join(lRows)
+	show(szText)
+	print(szText)
 
 
 def free(eTeam):
