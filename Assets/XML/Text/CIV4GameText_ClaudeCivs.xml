@@ -3935,4 +3935,103 @@
 		<Spanish>Keeps foreign units out and your land unknown to others. It does not stop enemies at war, spies or units of hidden nationality, and civilizations with Satellites see your land.</Spanish>
 		<Japanese>&#20182;&#22269;&#12398;&#12518;&#12491;&#12483;&#12488;&#12434;&#32224;&#12417;&#20986;&#12375;&#12289;&#22269;&#22303;&#12434;&#20182;&#22269;&#12395;&#30693;&#12425;&#12428;&#12394;&#12356;&#12424;&#12358;&#12395;&#12377;&#12427;&#12290;&#25126;&#20105;&#20013;&#12398;&#25973;&#12289;&#12473;&#12497;&#12452;&#12289;&#22269;&#31821;&#12434;&#38560;&#12375;&#12383;&#12518;&#12491;&#12483;&#12488;&#12399;&#38450;&#12370;&#12378;&#12289;&#20154;&#24037;&#34907;&#26143;&#12434;&#25345;&#12388;&#25991;&#26126;&#12395;&#12399;&#22269;&#22303;&#12364;&#35211;&#12360;&#12427;&#12290;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_PHILOSOPHICAL_CLASSIC</Tag>
+		<English>Philosophical (Classic)</English>
+		<French>Philosophical (Classic)</French>
+		<German>Philosophical (Classic)</German>
+		<Italian>Philosophical (Classic)</Italian>
+		<Spanish>Philosophical (Classic)</Spanish>
+		<Japanese>&#21746;&#23398;&#24535;&#21521;&#65288;&#26087;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_AGGRESSIVE_CLASSIC</Tag>
+		<English>Aggressive (Classic)</English>
+		<French>Aggressive (Classic)</French>
+		<German>Aggressive (Classic)</German>
+		<Italian>Aggressive (Classic)</Italian>
+		<Spanish>Aggressive (Classic)</Spanish>
+		<Japanese>&#25915;&#25731;&#24535;&#21521;&#65288;&#26087;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SPIRITUAL_CLASSIC</Tag>
+		<English>Spiritual (Classic)</English>
+		<French>Spiritual (Classic)</French>
+		<German>Spiritual (Classic)</German>
+		<Italian>Spiritual (Classic)</Italian>
+		<Spanish>Spiritual (Classic)</Spanish>
+		<Japanese>&#23447;&#25945;&#24535;&#21521;&#65288;&#26087;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_EXPANSIVE_CLASSIC</Tag>
+		<English>Expansive (Classic)</English>
+		<French>Expansive (Classic)</French>
+		<German>Expansive (Classic)</German>
+		<Italian>Expansive (Classic)</Italian>
+		<Spanish>Expansive (Classic)</Spanish>
+		<Japanese>&#25313;&#24373;&#24535;&#21521;&#65288;&#26087;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_INDUSTRIOUS_CLASSIC</Tag>
+		<English>Industrious (Classic)</English>
+		<French>Industrious (Classic)</French>
+		<German>Industrious (Classic)</German>
+		<Italian>Industrious (Classic)</Italian>
+		<Spanish>Industrious (Classic)</Spanish>
+		<Japanese>&#21220;&#21172;&#24535;&#21521;&#65288;&#26087;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CREATIVE_CLASSIC</Tag>
+		<English>Creative (Classic)</English>
+		<French>Creative (Classic)</French>
+		<German>Creative (Classic)</German>
+		<Italian>Creative (Classic)</Italian>
+		<Spanish>Creative (Classic)</Spanish>
+		<Japanese>&#21109;&#36896;&#24535;&#21521;&#65288;&#26087;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_FINANCIAL_CLASSIC</Tag>
+		<English>Financial (Classic)</English>
+		<French>Financial (Classic)</French>
+		<German>Financial (Classic)</German>
+		<Italian>Financial (Classic)</Italian>
+		<Spanish>Financial (Classic)</Spanish>
+		<Japanese>&#37329;&#34701;&#24535;&#21521;&#65288;&#26087;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_ORGANIZED_CLASSIC</Tag>
+		<English>Organized (Classic)</English>
+		<French>Organized (Classic)</French>
+		<German>Organized (Classic)</German>
+		<Italian>Organized (Classic)</Italian>
+		<Spanish>Organized (Classic)</Spanish>
+		<Japanese>&#32068;&#32340;&#24535;&#21521;&#65288;&#26087;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CHARISMATIC_CLASSIC</Tag>
+		<English>Charismatic (Classic)</English>
+		<French>Charismatic (Classic)</French>
+		<German>Charismatic (Classic)</German>
+		<Italian>Charismatic (Classic)</Italian>
+		<Spanish>Charismatic (Classic)</Spanish>
+		<Japanese>&#12459;&#12522;&#12473;&#12510;&#24535;&#21521;&#65288;&#26087;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_PROTECTIVE_CLASSIC</Tag>
+		<English>Protective (Classic)</English>
+		<French>Protective (Classic)</French>
+		<German>Protective (Classic)</German>
+		<Italian>Protective (Classic)</Italian>
+		<Spanish>Protective (Classic)</Spanish>
+		<Japanese>&#38450;&#34907;&#24535;&#21521;&#65288;&#26087;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_IMPERIALIST_CLASSIC</Tag>
+		<English>Imperialist (Classic)</English>
+		<French>Imperialist (Classic)</French>
+		<German>Imperialist (Classic)</German>
+		<Italian>Imperialist (Classic)</Italian>
+		<Spanish>Imperialist (Classic)</Spanish>
+		<Japanese>&#24093;&#22269;&#20027;&#32681;&#24535;&#21521;&#65288;&#26087;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>
