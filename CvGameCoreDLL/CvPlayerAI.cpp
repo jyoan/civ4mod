@@ -9148,7 +9148,7 @@ int CvPlayerAI::AI_missionaryValue(CvArea* pArea, ReligionTypes eReligion, Playe
 	
 	// The traits that give something for each religion in a city (added by this mod): any religion is worth spreading in
 	// our cities
-	iSpreadInternalValue += 2 * AI_religionCountValue();
+	iSpreadInternalValue += 3 * AI_religionCountValue();
 
 	if (kTeam.hasHolyCity(eReligion))
 	{
@@ -9163,6 +9163,12 @@ int CvPlayerAI::AI_missionaryValue(CvArea* pArea, ReligionTypes eReligion, Playe
 			iSpreadExternalValue += 5 * std::max(0, (iGoldMultiplier - 150));
 		}
 	}
+	
+	// iReligionSpreadChange of the traits (added by this mod): fewer missionaries fail, so each one is worth more (up to
+	// double at +100, where none fails)
+	int iSpreadChange = range(sumTraitValues(&CvTraitInfo::getReligionSpreadChange), -50, 100);
+	iSpreadInternalValue = (iSpreadInternalValue * (100 + iSpreadChange)) / 100;
+	iSpreadExternalValue = (iSpreadExternalValue * (100 + iSpreadChange)) / 100;
 	
 	int iOurCitiesHave = 0;
 	int iOurCitiesCount = 0;
@@ -10197,6 +10203,8 @@ EspionageMissionTypes CvPlayerAI::AI_bestPlotEspionage(CvPlot* pSpyPlot, PlayerT
 
 	EspionageMissionTypes eBestMission = NO_ESPIONAGEMISSION;
 	int iBestValue = 0;
+	// Killing or kidnapping a settled great person we cannot pay yet (added by this mod): see the end
+	int iBestSaveValue = 0;
 	
 	if (pSpyPlot->isOwned())
 	{
@@ -10319,8 +10327,11 @@ EspionageMissionTypes CvPlayerAI::AI_bestPlotEspionage(CvPlot* pSpyPlot, PlayerT
 						{
 							CvEspionageMissionInfo& kMissionInfo = GC.getEspionageMissionInfo((EspionageMissionTypes)iMission);
 							{
+								// Unhappiness only for the missions of the traits (PrereqOrTraits, added by this mod): the AI of
+								// the base game never used it
 								if ((kMissionInfo.getCityPoisonWaterCounter() > 0) || (kMissionInfo.getDestroyProductionCostFactor() > 0)
-									|| (kMissionInfo.getStealTreasuryTypes() > 0))
+									|| (kMissionInfo.getStealTreasuryTypes() > 0)
+									|| (kMissionInfo.getCityUnhappinessCounter() > 0 && !kMissionInfo.getPrereqOrTraitsVector().empty()))
 								{
 									int iValue = AI_espionageVal(pSpyPlot->getOwnerINLINE(), (EspionageMissionTypes)iMission, pSpyPlot, -1);
 									
@@ -10358,6 +10369,52 @@ EspionageMissionTypes CvPlayerAI::AI_bestPlotEspionage(CvPlot* pSpyPlot, PlayerT
 							}
 						}
 					}
+
+					// The missions of this mod with extra data: kill or kidnap a settled great person (the specialist),
+					// force any civic (bSwitchAnyCivic) or religion (bSwitchAnyReligion; GC.getNumReligionInfos() for
+					// bSwitchNoReligion). AI_espionageVal returns 0 for the data the mission cannot take
+					for (int iMission = 0; iMission < GC.getNumEspionageMissionInfos(); ++iMission)
+					{
+						CvEspionageMissionInfo& kMissionInfo = GC.getEspionageMissionInfo((EspionageMissionTypes)iMission);
+						int iNumData = 0;
+
+						if (kMissionInfo.isKillGreatPerson() || kMissionInfo.isKidnapGreatPerson())
+						{
+							iNumData = GC.getNumSpecialistInfos();
+						}
+						else if (kMissionInfo.isSwitchAnyCivic())
+						{
+							iNumData = GC.getNumCivicInfos();
+						}
+						else if (kMissionInfo.isSwitchAnyReligion() || kMissionInfo.isSwitchNoReligion())
+						{
+							iNumData = GC.getNumReligionInfos() + 1;
+						}
+
+						for (int iMissionData = 0; iMissionData < iNumData; iMissionData++)
+						{
+							if ((kMissionInfo.isKillGreatPerson() || kMissionInfo.isKidnapGreatPerson()) && pCity->getAddedFreeSpecialistCount((SpecialistTypes)iMissionData) <= 0)
+							{
+								continue;
+							}
+
+							int iValue = AI_espionageVal(pSpyPlot->getOwnerINLINE(), (EspionageMissionTypes)iMission, pSpyPlot, iMissionData);
+
+							if (iValue == 0 && (kMissionInfo.isKillGreatPerson() || kMissionInfo.isKidnapGreatPerson()))
+							{
+								iBestSaveValue = std::max(iBestSaveValue, AI_espionageVal(pSpyPlot->getOwnerINLINE(), (EspionageMissionTypes)iMission, pSpyPlot, iMissionData, true));
+							}
+
+							if (iValue > iBestValue)
+							{
+								iBestValue = iValue;
+								eBestMission = (EspionageMissionTypes)iMission;
+								eTargetPlayer = pSpyPlot->getOwnerINLINE();
+								pPlot = pSpyPlot;
+								iData = iMissionData;
+							}
+						}
+					}
 				}
 				
 				//Steal Technology
@@ -10385,11 +10442,21 @@ EspionageMissionTypes CvPlayerAI::AI_bestPlotEspionage(CvPlot* pSpyPlot, PlayerT
 			}
 		}
 	}
+
+	// Killing or kidnapping a settled great person is worth more than what we can pay now (added by this mod): no mission,
+	// so the spy stays in the city (AI_spyMove skips the turn) and the espionage points add up. Otherwise the cheap
+	// missions (cost 120) always use the points before they reach the cost of these (500, 800)
+	if (iBestSaveValue > iBestValue)
+	{
+		pPlot = NULL;
+		iData = -1;
+		return NO_ESPIONAGEMISSION;
+	}
 	
 	return eBestMission;
 }
 
-int CvPlayerAI::AI_espionageVal(PlayerTypes eTargetPlayer, EspionageMissionTypes eMission, CvPlot* pPlot, int iData) const
+int CvPlayerAI::AI_espionageVal(PlayerTypes eTargetPlayer, EspionageMissionTypes eMission, CvPlot* pPlot, int iData, bool bIgnoreCost) const
 {
 	TeamTypes eTargetTeam = GET_PLAYER(eTargetPlayer).getTeam();
 
@@ -10402,7 +10469,12 @@ int CvPlayerAI::AI_espionageVal(PlayerTypes eTargetPlayer, EspionageMissionTypes
 
 	if (!canDoEspionageMission(eMission, eTargetPlayer, pPlot, iData, NULL))
 	{
-		return 0;
+		// bIgnoreCost (added by this mod): also the value of a mission we cannot pay yet (the other conditions of
+		// canDoEspionageMission are the tech and a cost of -1 for a mission not possible here)
+		if (!bIgnoreCost || iCost < 0 || (GC.getEspionageMissionInfo(eMission).getTechPrereq() != NO_TECH && !GET_TEAM(getTeam()).isHasTech((TechTypes)GC.getEspionageMissionInfo(eMission).getTechPrereq())))
+		{
+			return 0;
+		}
 	}
 
 //	if (GET_TEAM(getTeam()).getEspionagePointsAgainstTeam(eTargetTeam) - iCost < GET_TEAM(GET_PLAYER(eTargetPlayer).getTeam()).getEspionagePointsAgainstTeam(getTeam()))
@@ -10606,6 +10678,7 @@ int CvPlayerAI::AI_espionageVal(PlayerTypes eTargetPlayer, EspionageMissionTypes
 
 			if (NULL != pCity)
 			{
+/* original BTS code (never reached: the AI did not consider the mission)
 				int iCityUnhappy = pCity->unhappyLevel();
 				if (iCityUnhappy > 0)
 				{
@@ -10613,6 +10686,17 @@ int CvPlayerAI::AI_espionageVal(PlayerTypes eTargetPlayer, EspionageMissionTypes
 					
 					iValue += 7 * iBaseAnger * iBaseAnger;
 				}
+*/
+				// Changed by this mod: the angry citizens over the turns of the counter (it falls by 1 each turn), beyond
+				// the happiness the city has to spare. 16 for each angry citizen in a turn
+				int iBaseAnger = GC.getEspionageMissionInfo(eMission).getCityUnhappinessCounter();
+				int iSpareHappy = pCity->happyLevel() - pCity->unhappyLevel(0);
+				int iAngryTurns = 0;
+				for (int iAnger = 1; iAnger <= iBaseAnger; iAnger++)
+				{
+					iAngryTurns += range(iAnger - iSpareHappy, 0, pCity->getPopulation());
+				}
+				iValue += 16 * iAngryTurns;
 			}
 		}
 	}
@@ -10642,15 +10726,90 @@ int CvPlayerAI::AI_espionageVal(PlayerTypes eTargetPlayer, EspionageMissionTypes
 		}
 	}
 
-	if (GC.getEspionageMissionInfo(eMission).getSwitchCivicCostFactor() > 0)
+	// bKillGreatPerson and bKidnapGreatPerson (added by this mod): the target loses what the settled great person gives
+	// each turn for good (250 for each point; food and production count double, great people points half). Kidnapping
+	// also gives us the great person: the same again, and as much as our next great person costs
+	if (GC.getEspionageMissionInfo(eMission).isKillGreatPerson() || GC.getEspionageMissionInfo(eMission).isKidnapGreatPerson())
 	{
-		iValue += AI_civicTradeVal((CivicTypes)iData, eTargetPlayer);
+		if (NULL != pPlot)
+		{
+			SpecialistTypes eSpecialist = getSpyGreatPersonTarget(pPlot->getPlotCity(), iData);
+			if (NO_SPECIALIST != eSpecialist)
+			{
+				CvSpecialistInfo& kSpecialist = GC.getSpecialistInfo(eSpecialist);
+				int iPoints = kSpecialist.getGreatPeopleRateChange() / 2;
+				int iI;
+				for (iI = 0; iI < NUM_YIELD_TYPES; iI++)
+				{
+					iPoints += kSpecialist.getYieldChange(iI) * ((iI == YIELD_COMMERCE) ? 1 : 2);
+				}
+				for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
+				{
+					iPoints += kSpecialist.getCommerceChange(iI);
+				}
+				iValue += 250 * std::max(1, iPoints);
+
+				if (GC.getEspionageMissionInfo(eMission).isKidnapGreatPerson())
+				{
+					iValue += 250 * std::max(1, iPoints) + greatPeopleThreshold(false);
+				}
+			}
+		}
 	}
 
-	// The extra data of bSwitchNoReligion is GC.getNumReligionInfos() (checked by this mod; the AI does not use it)
-	if (GC.getEspionageMissionInfo(eMission).getSwitchReligionCostFactor() > 0 && iData >= 0 && iData < GC.getNumReligionInfos())
+	if (GC.getEspionageMissionInfo(eMission).getSwitchCivicCostFactor() > 0)
 	{
-		iValue += AI_religionTradeVal((ReligionTypes)iData, eTargetPlayer);
+		if (GC.getEspionageMissionInfo(eMission).isSwitchAnyCivic())
+		{
+			// bSwitchAnyCivic (added by this mod): only a civic worse for the target than the one it runs in the option,
+			// valued as the price the target asks in trade (AI_civicTradeVal)
+			CivicTypes eCivic = (CivicTypes)iData;
+			CivicTypes eCurrentCivic = GET_PLAYER(eTargetPlayer).getCivics((CivicOptionTypes)GC.getCivicInfo(eCivic).getCivicOptionType());
+			if (eCurrentCivic != NO_CIVIC)
+			{
+				int iLoss = GET_PLAYER(eTargetPlayer).AI_civicValue(eCurrentCivic) - GET_PLAYER(eTargetPlayer).AI_civicValue(eCivic);
+				if (iLoss > 0)
+				{
+					iValue += 2 * GET_PLAYER(eTargetPlayer).getTotalPopulation() + 2 * iLoss;
+				}
+			}
+		}
+		else
+		{
+			iValue += AI_civicTradeVal((CivicTypes)iData, eTargetPlayer);
+		}
+	}
+
+	if (GC.getEspionageMissionInfo(eMission).getSwitchReligionCostFactor() > 0)
+	{
+		if (GC.getEspionageMissionInfo(eMission).isSwitchAnyReligion() || GC.getEspionageMissionInfo(eMission).isSwitchNoReligion())
+		{
+			// bSwitchAnyReligion and bSwitchNoReligion (added by this mod; GC.getNumReligionInfos() abolishes the state
+			// religion): the religion value the target loses (AI_religionValue). Our own state religion is worth more for
+			// the attitude; taking away our own state religion is not done
+			ReligionTypes eCurrentReligion = GET_PLAYER(eTargetPlayer).getStateReligion();
+			if (eCurrentReligion != NO_RELIGION && eCurrentReligion != getStateReligion())
+			{
+				int iLoss = GET_PLAYER(eTargetPlayer).AI_religionValue(eCurrentReligion);
+				if (iData >= 0 && iData < GC.getNumReligionInfos())
+				{
+					iLoss -= GET_PLAYER(eTargetPlayer).AI_religionValue((ReligionTypes)iData);
+					if (iData == getStateReligion())
+					{
+						iLoss += 2 * GET_PLAYER(eTargetPlayer).getTotalPopulation();
+					}
+				}
+				if (iLoss > 0)
+				{
+					iValue += 3 * GET_PLAYER(eTargetPlayer).getTotalPopulation() + iLoss;
+				}
+			}
+		}
+		// The extra data of bSwitchNoReligion is GC.getNumReligionInfos() (checked by this mod)
+		else if (iData >= 0 && iData < GC.getNumReligionInfos())
+		{
+			iValue += AI_religionTradeVal((ReligionTypes)iData, eTargetPlayer);
+		}
 	}
 
 	if (GC.getEspionageMissionInfo(eMission).getPlayerAnarchyCounter() > 0)
