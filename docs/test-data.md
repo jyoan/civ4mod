@@ -89,6 +89,7 @@
   - 城・大図書館・僧院が陳腐化しない（`NoObsolescence/BuildingClasses` / `NoObsolescence/SpecialBuildings`。`NoObsolescence/bAllBuildings` は書いていない。確かめるときは一時的に `1` にする）。
 - Python フック（説明は `Help` の `TXT_KEY_TRAIT_TEST_HELP`）:
   - ゲーム開始時に資金 +100（開始時代が 1 つ後になるごとに +50。ゲーム速度で変わる: `scaleBySpeed(..., 'Train')`。普通 100、エピック 150）
+  - ゲーム開始時にゲームオプション「征服後の寝返り」を有効にする（`forceGameOption`。「都市の寝返りなし」が有効なら矛盾の通知だけ。すでに有効なら「すでに有効」の通知）。「部族の村なし」も試す（開始後は効かないので「効かない」の通知だけ）
   - 5 ターンごとに首都に戦士
   - 建設した都市に城壁と 3 ターンの検証用志向（期間）と、陸路 6 タイル以内なら首都への道路（`buildRouteToCapital`。道を敷いたタイル数をイベントログに出す。経路がなければ -1）
   - 獲得した都市に兵舎
