@@ -39,6 +39,7 @@
 - 指導者・文明から得る分も、ゲーム中に得る分（`TraitGain`・`ConditionalFreeTraits`・期間つき・建物などの `FreeTraits`・Python）も置き換わる。
 - 数は元の志向に記録し、効果（`processTrait`・Python フックなど）は旧版で出す（`changeFreeTraitCount`。`CvGame::getActiveTrait`）。
 - 置き換える前の「持っているか」は `CvPlayer::hasTraitSource`。基本志向を得る候補（`TraitGain`）はこれで判定するので、旧版で持つ志向は候補にならない。
+- ほかの Info が志向を名指しする値（建物・ユニット・特殊建物の `ProductionTraits`、建物の `HappinessTraits`）は志向そのものに付くので、旧版でも元の志向の分が効く（`hasTraitSource`。幸福は `processTrait` で旧版が置き換えた志向の分も足す）。旧版の説明文にもその分を出す。
 - 旧版は自分の `Description` を持つ（ペディアの一覧に別の志向として出るため、名前で区別する）。
 - 旧版は元の志向から逆に引ける（`CvTraitInfo::getClassicOf`。読み込みの最後に作る）。
 - 元の志向の説明文に `TXT_KEY_TRAIT_CLASSIC_TRAIT`（「ゲームオプション「旧志向」では○○に置き換わる」。リンク）。

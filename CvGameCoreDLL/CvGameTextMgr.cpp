@@ -3938,22 +3938,26 @@ void CvGameTextMgr::parseTraitsWithTurns(CvWStringBuffer &szHelpString, TraitTyp
 			}
 		}
 
+		// The production and happiness values of the other infos belong to the trait: a ClassicTrait shows those of the trait it
+		// replaces (added by this mod)
+		TraitTypes eSourceTrait = ((GC.getTraitInfo(eTrait).getNumClassicOf() > 0) ? (TraitTypes)GC.getTraitInfo(eTrait).getClassicOf(0) : eTrait);
+
 		// Increase Building/Unit Production Speeds
 		iLast = 0;
 		for (iI = 0; iI < GC.getNumSpecialUnitInfos(); ++iI)
 		{
-			if (GC.getSpecialUnitInfo((SpecialUnitTypes) iI).getProductionTraits(eTrait) != 0)
+			if (GC.getSpecialUnitInfo((SpecialUnitTypes) iI).getProductionTraits(eSourceTrait) != 0)
 			{
-				if (GC.getSpecialUnitInfo((SpecialUnitTypes) iI).getProductionTraits(eTrait) == 100)
+				if (GC.getSpecialUnitInfo((SpecialUnitTypes) iI).getProductionTraits(eSourceTrait) == 100)
 				{
 					szText = gDLL->getText("TXT_KEY_TRAIT_DOUBLE_SPEED");
 				}
 				else
 				{
-					szText = gDLL->getText("TXT_KEY_TRAIT_PRODUCTION_MODIFIER", GC.getSpecialUnitInfo((SpecialUnitTypes) iI).getProductionTraits(eTrait));
+					szText = gDLL->getText("TXT_KEY_TRAIT_PRODUCTION_MODIFIER", GC.getSpecialUnitInfo((SpecialUnitTypes) iI).getProductionTraits(eSourceTrait));
 				}
-				setListHelp(szHelpString, szText.GetCString(), GC.getSpecialUnitInfo((SpecialUnitTypes) iI).getDescription(), L", ", (GC.getSpecialUnitInfo((SpecialUnitTypes) iI).getProductionTraits(eTrait) != iLast));
-				iLast = GC.getSpecialUnitInfo((SpecialUnitTypes) iI).getProductionTraits(eTrait);
+				setListHelp(szHelpString, szText.GetCString(), GC.getSpecialUnitInfo((SpecialUnitTypes) iI).getDescription(), L", ", (GC.getSpecialUnitInfo((SpecialUnitTypes) iI).getProductionTraits(eSourceTrait) != iLast));
+				iLast = GC.getSpecialUnitInfo((SpecialUnitTypes) iI).getProductionTraits(eSourceTrait);
 			}
 		}
 
@@ -3972,20 +3976,20 @@ void CvGameTextMgr::parseTraitsWithTurns(CvWStringBuffer &szHelpString, TraitTyp
 
 			if (eLoopUnit != NO_UNIT && !isWorldUnitClass((UnitClassTypes)iI))
 			{
-				if (GC.getUnitInfo(eLoopUnit).getProductionTraits(eTrait) != 0)
+				if (GC.getUnitInfo(eLoopUnit).getProductionTraits(eSourceTrait) != 0)
 				{
-					if (GC.getUnitInfo(eLoopUnit).getProductionTraits(eTrait) == 100)
+					if (GC.getUnitInfo(eLoopUnit).getProductionTraits(eSourceTrait) == 100)
 					{
 						szText = gDLL->getText("TXT_KEY_TRAIT_DOUBLE_SPEED");
 					}
 					else
 					{
-						szText = gDLL->getText("TXT_KEY_TRAIT_PRODUCTION_MODIFIER", GC.getUnitInfo(eLoopUnit).getProductionTraits(eTrait));
+						szText = gDLL->getText("TXT_KEY_TRAIT_PRODUCTION_MODIFIER", GC.getUnitInfo(eLoopUnit).getProductionTraits(eSourceTrait));
 					}
 					CvWString szUnit;
 					szUnit.Format(L"<link=literal>%s</link>", GC.getUnitInfo(eLoopUnit).getDescription());
-					setListHelp(szHelpString, szText.GetCString(), szUnit, L", ", (GC.getUnitInfo(eLoopUnit).getProductionTraits(eTrait) != iLast));
-					iLast = GC.getUnitInfo(eLoopUnit).getProductionTraits(eTrait);
+					setListHelp(szHelpString, szText.GetCString(), szUnit, L", ", (GC.getUnitInfo(eLoopUnit).getProductionTraits(eSourceTrait) != iLast));
+					iLast = GC.getUnitInfo(eLoopUnit).getProductionTraits(eSourceTrait);
 				}
 			}
 		}
@@ -3995,7 +3999,7 @@ void CvGameTextMgr::parseTraitsWithTurns(CvWStringBuffer &szHelpString, TraitTyp
 		for (iI = 0; iI < GC.getNumSpecialBuildingInfos(); ++iI)
 		{
 			// with SpecialBuildingProductionModifiers of the trait (changed by this mod)
-			int iSpecialBuildingProduction = GC.getSpecialBuildingInfo((SpecialBuildingTypes) iI).getProductionTraits(eTrait) + GC.getTraitInfo(eTrait).getSpecialBuildingProductionModifier(iI);
+			int iSpecialBuildingProduction = GC.getSpecialBuildingInfo((SpecialBuildingTypes) iI).getProductionTraits(eSourceTrait) + GC.getTraitInfo(eTrait).getSpecialBuildingProductionModifier(iI);
 			if (iSpecialBuildingProduction != 0)
 			{
 				if (iSpecialBuildingProduction == 100)
@@ -4026,21 +4030,21 @@ void CvGameTextMgr::parseTraitsWithTurns(CvWStringBuffer &szHelpString, TraitTyp
 
 			if (eLoopBuilding != NO_BUILDING && !isWorldWonderClass((BuildingClassTypes)iI))
 			{
-				if (GC.getBuildingInfo(eLoopBuilding).getProductionTraits(eTrait) != 0)
+				if (GC.getBuildingInfo(eLoopBuilding).getProductionTraits(eSourceTrait) != 0)
 				{
-					if (GC.getBuildingInfo(eLoopBuilding).getProductionTraits(eTrait) == 100)
+					if (GC.getBuildingInfo(eLoopBuilding).getProductionTraits(eSourceTrait) == 100)
 					{
 						szText = gDLL->getText("TXT_KEY_TRAIT_DOUBLE_SPEED");
 					}
 					else
 					{
-						szText = gDLL->getText("TXT_KEY_TRAIT_PRODUCTION_MODIFIER", GC.getBuildingInfo(eLoopBuilding).getProductionTraits(eTrait));
+						szText = gDLL->getText("TXT_KEY_TRAIT_PRODUCTION_MODIFIER", GC.getBuildingInfo(eLoopBuilding).getProductionTraits(eSourceTrait));
 					}
 
 					CvWString szBuilding;
 					szBuilding.Format(L"<link=literal>%s</link>", GC.getBuildingInfo(eLoopBuilding).getDescription());
-					setListHelp(szHelpString, szText.GetCString(), szBuilding, L", ", (GC.getBuildingInfo(eLoopBuilding).getProductionTraits(eTrait) != iLast));
-					iLast = GC.getBuildingInfo(eLoopBuilding).getProductionTraits(eTrait);
+					setListHelp(szHelpString, szText.GetCString(), szBuilding, L", ", (GC.getBuildingInfo(eLoopBuilding).getProductionTraits(eSourceTrait) != iLast));
+					iLast = GC.getBuildingInfo(eLoopBuilding).getProductionTraits(eSourceTrait);
 				}
 			}
 		}
@@ -4060,7 +4064,7 @@ void CvGameTextMgr::parseTraitsWithTurns(CvWStringBuffer &szHelpString, TraitTyp
 
 			if (eLoopBuilding != NO_BUILDING && !isWorldWonderClass((BuildingClassTypes)iI))
 			{
-				int iHappiness = GC.getBuildingInfo(eLoopBuilding).getHappinessTraits(eTrait);
+				int iHappiness = GC.getBuildingInfo(eLoopBuilding).getHappinessTraits(eSourceTrait);
 				if (iHappiness != 0)
 				{
 					if (iHappiness > 0)

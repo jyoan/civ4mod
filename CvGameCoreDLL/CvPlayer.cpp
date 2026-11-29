@@ -7556,9 +7556,10 @@ int CvPlayer::getProductionModifier(UnitTypes eUnit) const
 		iMultiplier += getMilitaryProductionModifier();
 	}
 
+	// The ProductionTraits of the units belong to the trait, not to its ClassicTrait (hasTraitSource, added by this mod)
 	for (int iI = 0; iI < GC.getNumTraitInfos(); iI++)
 	{
-		if (hasTrait((TraitTypes)iI))
+		if (hasTraitSource((TraitTypes)iI))
 		{
 			iMultiplier += GC.getUnitInfo(eUnit).getProductionTraits(iI);
 
@@ -7582,16 +7583,21 @@ int CvPlayer::getProductionModifier(BuildingTypes eBuilding) const
 	int iMultiplier = 0;
 	for (int iI = 0; iI < GC.getNumTraitInfos(); iI++)
 	{
-		if (hasTrait((TraitTypes)iI))
+		// The ProductionTraits of the buildings belong to the trait, not to its ClassicTrait (hasTraitSource, added by this mod)
+		if (hasTraitSource((TraitTypes)iI))
 		{
 			iMultiplier += GC.getBuildingInfo(eBuilding).getProductionTraits(iI);
 
 			if (GC.getBuildingInfo(eBuilding).getSpecialBuildingType() != NO_SPECIALBUILDING)
 			{
 				iMultiplier += GC.getSpecialBuildingInfo((SpecialBuildingTypes) GC.getBuildingInfo(eBuilding).getSpecialBuildingType()).getProductionTraits(iI);
-				// SpecialBuildingProductionModifiers of the trait (added by this mod): the same thing written in the trait
-				iMultiplier += GC.getTraitInfo((TraitTypes)iI).getSpecialBuildingProductionModifier(GC.getBuildingInfo(eBuilding).getSpecialBuildingType());
 			}
+		}
+
+		// SpecialBuildingProductionModifiers of the trait (added by this mod): the same thing written in the trait
+		if (hasTrait((TraitTypes)iI) && GC.getBuildingInfo(eBuilding).getSpecialBuildingType() != NO_SPECIALBUILDING)
+		{
+			iMultiplier += GC.getTraitInfo((TraitTypes)iI).getSpecialBuildingProductionModifier(GC.getBuildingInfo(eBuilding).getSpecialBuildingType());
 		}
 	}
 
@@ -18214,6 +18220,16 @@ void CvPlayer::processTrait(TraitTypes eTrait, int iChange)
 	for (iJ = 0; iJ < GC.getNumBuildingInfos(); iJ++)
 	{
 		changeExtraBuildingHappiness((BuildingTypes)iJ, GC.getBuildingInfo((BuildingTypes)iJ).getHappinessTraits(eTrait) * iChange);
+
+		// The HappinessTraits of the buildings belong to the trait: a ClassicTrait in place of a trait under
+		// GAMEOPTION_CLASSIC_TRAITS also gives those of the traits it replaces (added by this mod)
+		if (GC.getGameINLINE().isOption(GAMEOPTION_CLASSIC_TRAITS))
+		{
+			for (iI = 0; iI < kTrait.getNumClassicOf(); iI++)
+			{
+				changeExtraBuildingHappiness((BuildingTypes)iJ, GC.getBuildingInfo((BuildingTypes)iJ).getHappinessTraits(kTrait.getClassicOf(iI)) * iChange);
+			}
+		}
 	}
 
 	changeUpkeepModifier(kTrait.getUpkeepModifier() * iChange);
