@@ -1469,6 +1469,12 @@ void CvUnitAI::AI_workerMove()
 		}
 	}
 
+	// RiverEdge of the builds (added by this mod): after the improvements of the cities, before roads and irrigation
+	if (AI_digRiverTerritory())
+	{
+		return;
+	}
+
 	if (bCanRoute)
 	{
 		if (AI_routeTerritory(true))
@@ -14063,6 +14069,254 @@ bool CvUnitAI::AI_irrigateTerritory()
 
 	return false;
 }
+
+// RiverEdge of the builds (added by this mod): the value of digging the edge of eBuild from pPlot, for the two plots of the
+// edge that belong to a city of the owner (twice for a plot being worked), in yield points weighted food 3, production 2,
+// commerce 1: RiverFeature where it would come (as CvPlot::digRiver), fresh water for a farm (a flat plot without
+// irrigation yet), the river yields of a plot without a river and the fresh water health of a city plot. 0 unless a feature
+// or fresh water would come: the build takes long, the river commerce alone is not worth it
+static int getDigRiverValue(const CvPlot* pPlot, BuildTypes eBuild, PlayerTypes ePlayer)
+{
+	static const int aiYieldWeight[NUM_YIELD_TYPES] = {3, 2, 1};
+	const CvPlot* apPlots[2];
+	FeatureTypes eFeature;
+	TeamTypes eTeam;
+	bool bMain;
+	int iValue;
+	int iPlotValue;
+	int iI, iJ;
+
+	apPlots[0] = pPlot;
+	apPlots[1] = plotDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), (DirectionTypes)GC.getBuildInfo(eBuild).getRiverEdge());
+	if (apPlots[1] == NULL)
+	{
+		return 0;
+	}
+
+	eFeature = (FeatureTypes)GC.getBuildInfo(eBuild).getRiverFeature();
+	eTeam = GET_PLAYER(ePlayer).getTeam();
+	bMain = false;
+	iValue = 0;
+
+	for (iI = 0; iI < 2; iI++)
+	{
+		const CvPlot* pLoopPlot = apPlots[iI];
+		if (pLoopPlot->getOwnerINLINE() != ePlayer || pLoopPlot->getWorkingCity() == NULL)
+		{
+			continue;
+		}
+
+		iPlotValue = 0;
+
+		if (eFeature != NO_FEATURE && pLoopPlot->getFeatureType() == NO_FEATURE && pLoopPlot->getTeam() == eTeam && pLoopPlot->canHaveFeature(eFeature, true))
+		{
+			for (iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
+			{
+				iPlotValue += aiYieldWeight[iJ] * GC.getFeatureInfo(eFeature).getYieldChange(iJ);
+			}
+			bMain = true;
+		}
+
+		if (!pLoopPlot->isRiver())
+		{
+			for (iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
+			{
+				iPlotValue += aiYieldWeight[iJ] * GC.getTerrainInfo(pLoopPlot->getTerrainType()).getRiverYieldChange(iJ);
+			}
+
+			if (pLoopPlot->isCity())
+			{
+				if (!pLoopPlot->isFreshWater())
+				{
+					iPlotValue += 6;
+					bMain = true;
+				}
+			}
+			else if (pLoopPlot->isFlatlands() && !pLoopPlot->isIrrigationAvailable())
+			{
+				iPlotValue += aiYieldWeight[YIELD_FOOD];
+				bMain = true;
+			}
+		}
+
+		if (pLoopPlot->isBeingWorked())
+		{
+			iPlotValue *= 2;
+		}
+
+		iValue += iPlotValue;
+	}
+
+	return (bMain ? iValue : 0);
+}
+
+
+// RiverEdge of the builds (added by this mod): the best value (getDigRiverValue) of an edge that digging eBuild from pPlot
+// would open: an edge at a corner of it that no river edge or lake touches yet. So the AI also digs an edge without a value
+// of its own (around a lake the plots already have fresh water) toward plots that gain from the next edge
+static int getDigRiverOpenedValue(const CvPlot* pPlot, BuildTypes eBuild, PlayerTypes ePlayer, const std::vector<BuildTypes>& aeBuilds)
+{
+	const CvPlot* apEdgePlots[4];
+	DirectionTypes aeEdges[4];
+	const CvPlot* pDugPlot;
+	CvPlot* pCorner;
+	DirectionTypes eEdge;
+	DirectionTypes eDugEdge;
+	TeamTypes eTeam;
+	int iBestValue;
+	int iI, iJ;
+	unsigned int uiK;
+
+	eTeam = GET_PLAYER(ePlayer).getTeam();
+	eEdge = (DirectionTypes)GC.getBuildInfo(eBuild).getRiverEdge();
+
+	// The dug edge as the south or east edge of a plot, as the edges at a corner below
+	pDugPlot = pPlot;
+	eDugEdge = eEdge;
+	if (eEdge == DIRECTION_NORTH || eEdge == DIRECTION_WEST)
+	{
+		pDugPlot = plotDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), eEdge);
+		eDugEdge = (eEdge == DIRECTION_NORTH) ? DIRECTION_SOUTH : DIRECTION_EAST;
+	}
+
+	iBestValue = 0;
+
+	for (iI = 0; iI < 2; iI++)
+	{
+		pCorner = pPlot->getRiverEdgeCorner(eEdge, iI);
+		if (pCorner == NULL || pCorner->isRiverCorner())
+		{
+			continue;
+		}
+
+		// The four edges at the corner (the southeast corner of pCorner): the south and east edges of pCorner, the south edge
+		// of the plot to its east and the east edge of the plot to its south
+		apEdgePlots[0] = pCorner;
+		aeEdges[0] = DIRECTION_SOUTH;
+		apEdgePlots[1] = pCorner;
+		aeEdges[1] = DIRECTION_EAST;
+		apEdgePlots[2] = plotDirection(pCorner->getX_INLINE(), pCorner->getY_INLINE(), DIRECTION_EAST);
+		aeEdges[2] = DIRECTION_SOUTH;
+		apEdgePlots[3] = plotDirection(pCorner->getX_INLINE(), pCorner->getY_INLINE(), DIRECTION_SOUTH);
+		aeEdges[3] = DIRECTION_EAST;
+
+		for (iJ = 0; iJ < 4; iJ++)
+		{
+			if (apEdgePlots[iJ] == NULL || (apEdgePlots[iJ] == pDugPlot && aeEdges[iJ] == eDugEdge))
+			{
+				continue;
+			}
+
+			for (uiK = 0; uiK < aeBuilds.size(); uiK++)
+			{
+				if (GC.getBuildInfo(aeBuilds[uiK]).getRiverEdge() == aeEdges[iJ] && apEdgePlots[iJ]->canDigRiver(aeBuilds[uiK], eTeam, true))
+				{
+					iBestValue = std::max(iBestValue, getDigRiverValue(apEdgePlots[iJ], aeBuilds[uiK], ePlayer));
+					break;
+				}
+			}
+		}
+	}
+
+	return iBestValue;
+}
+
+
+// Returns true if a mission was pushed...
+// RiverEdge of the builds (added by this mod): the worker digs the river edge of the highest value (getDigRiverValue, and
+// half the value of the best edge it would open, getDigRiverOpenedValue) in the
+// cities of its owner, divided by the path turns, unless another unit goes to build on either plot of the edge
+bool CvUnitAI::AI_digRiverTerritory()
+{
+	PROFILE_FUNC();
+
+	std::vector<BuildTypes> aeBuilds;
+	CvPlot* pLoopPlot;
+	CvPlot* pBestPlot;
+	CvPlot* pOtherPlot;
+	BuildTypes eBestBuild;
+	int iBestValue;
+	int iValue;
+	int iPathTurns;
+	int iI;
+	unsigned int uiJ;
+
+	for (iI = 0; iI < GC.getNumBuildInfos(); iI++)
+	{
+		const CvBuildInfo& kBuild = GC.getBuildInfo((BuildTypes)iI);
+		if (kBuild.getRiverEdge() != NO_DIRECTION && m_pUnitInfo->getBuilds(iI) && (kBuild.getTechPrereq() == NO_TECH || GET_TEAM(getTeam()).isHasTech((TechTypes)kBuild.getTechPrereq())) && GET_PLAYER(getOwnerINLINE()).hasPrereqOrTrait(kBuild.getPrereqOrTraitsVector()))
+		{
+			aeBuilds.push_back((BuildTypes)iI);
+		}
+	}
+
+	if (aeBuilds.empty())
+	{
+		return false;
+	}
+
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	iBestValue = 0;
+	pBestPlot = NULL;
+	eBestBuild = NO_BUILD;
+
+	for (iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
+	{
+		pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iI);
+
+		if (pLoopPlot->getOwnerINLINE() != getOwnerINLINE() || pLoopPlot->getWorkingCity() == NULL || !AI_plotValid(pLoopPlot))
+		{
+			continue;
+		}
+
+		for (uiJ = 0; uiJ < aeBuilds.size(); uiJ++)
+		{
+			if (!canBuild(pLoopPlot, aeBuilds[uiJ]))
+			{
+				continue;
+			}
+
+			iValue = getDigRiverValue(pLoopPlot, aeBuilds[uiJ], getOwnerINLINE()) + getDigRiverOpenedValue(pLoopPlot, aeBuilds[uiJ], getOwnerINLINE(), aeBuilds) / 2;
+			if (iValue <= 0)
+			{
+				continue;
+			}
+
+			if (pLoopPlot->isVisibleEnemyUnit(this) || kOwner.AI_plotTargetMissionAIs(pLoopPlot, MISSIONAI_BUILD, getGroup()) > 0)
+			{
+				continue;
+			}
+
+			if (pLoopPlot->getRiverEdgeOtherBuild(aeBuilds[uiJ], &pOtherPlot) != NO_BUILD && kOwner.AI_plotTargetMissionAIs(pOtherPlot, MISSIONAI_BUILD, getGroup()) > 0)
+			{
+				continue;
+			}
+
+			if (generatePath(pLoopPlot, 0, true, &iPathTurns))
+			{
+				iValue *= 1000;
+				iValue /= (iPathTurns + 1);
+
+				if (iValue > iBestValue)
+				{
+					iBestValue = iValue;
+					pBestPlot = pLoopPlot;
+					eBestBuild = aeBuilds[uiJ];
+				}
+			}
+		}
+	}
+
+	if (pBestPlot != NULL)
+	{
+		getGroup()->pushMission(MISSION_ROUTE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_BUILD, pBestPlot);
+		getGroup()->pushMission(MISSION_BUILD, eBestBuild, -1, 0, (getGroup()->getLengthMissionQueue() > 0), false, MISSIONAI_BUILD, pBestPlot);
+		return true;
+	}
+
+	return false;
+}
+
 
 bool CvUnitAI::AI_fortTerritory(bool bCanal, bool bAirbase)
 {

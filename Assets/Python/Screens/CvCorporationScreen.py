@@ -51,6 +51,10 @@ class CvCorporationScreen:
 		self.LEFT_EDGE_TEXT = 10
 		self.X_CORPORATION_START = 155
 		self.DX_CORPORATION = 116
+		# Changed by this mod: with more corporations the columns get narrower and start further left (setCorporationColumns)
+		self.aiShownCorporations = []
+		self.X_CORPORATION_START_MIN = 130
+		self.X_CORPORATION_END_MARGIN = 55
 		self.Y_CORPORATION = 35
 		self.Y_GREAT_PERSON = 57
 		self.Y_BONUSES = 77
@@ -127,24 +131,44 @@ class CvCorporationScreen:
 		self.drawCityInfo(self.iCorporationSelected)
 
 	# Draws the Corporation buttons and information		
+	# Added by this mod: the corporations shown, as on the city screen (CvMainInterface.py): a corporation that cannot appear
+	# in this game (PrereqOrTraits that no player has, CyGame.isCorporationInGame) is left out unless it was founded. Then
+	# the column spacing, so that all of them fit in the panel (the original 116 pixels from 155 hold 7 corporations)
+	def setCorporationColumns(self):
+		self.aiShownCorporations = []
+		for i in range(gc.getNumCorporationInfos()):
+			if CyGame().isCorporationInGame(i) or gc.getGame().getCorporationGameTurnFounded(i) >= 0:
+				self.aiShownCorporations.append(i)
+		self.X_CORPORATION_START = 155
+		self.DX_CORPORATION = 116
+		iNum = len(self.aiShownCorporations)
+		if iNum < 2:
+			return
+		if self.X_CORPORATION_START + (iNum - 1) * self.DX_CORPORATION <= self.W_CORPORATION_AREA - self.X_CORPORATION_END_MARGIN:
+			return
+		self.X_CORPORATION_START = self.X_CORPORATION_START_MIN
+		self.DX_CORPORATION = min(116, (self.W_CORPORATION_AREA - self.X_CORPORATION_END_MARGIN - self.X_CORPORATION_START) / (iNum - 1))
+
 	def drawCorporationInfo(self):
 			
 		screen = self.getScreen()
 				
+		self.setCorporationColumns()
+
 		# Put everything on a scrollable area
 		szArea = self.CORPORATION_PANEL_ID
 		screen.addPanel(szArea, "", "", False, True, self.X_CORPORATION_AREA, self.Y_CORPORATION_AREA, self.W_CORPORATION_AREA, self.H_CORPORATION_AREA, PanelStyles.PANEL_STYLE_MAIN)
 			
 		# Corporation buttons at the top
 		xLoop = self.X_CORPORATION_START
-		for i in range(gc.getNumCorporationInfos()):
+		for i in self.aiShownCorporations:
 			szButtonName = self.getCorporationButtonName(i)
 			screen.addCheckBoxGFC(szButtonName, gc.getCorporationInfo(i).getButton(), ArtFileMgr.getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(), self.X_CORPORATION_AREA + xLoop - self.BUTTON_SIZE/2, self.Y_CORPORATION_AREA + self.Y_CORPORATION - self.BUTTON_SIZE/2, self.BUTTON_SIZE, self.BUTTON_SIZE, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_LABEL)
 			xLoop += self.DX_CORPORATION
 
 		# Great Person				
 		xLoop = self.X_CORPORATION_START
-		for i in range(gc.getNumCorporationInfos()):
+		for i in self.aiShownCorporations:
 			szGreatPerson = ""
 			for iBuilding in range(gc.getNumBuildingInfos()):
 				if (gc.getBuildingInfo(iBuilding).getFoundsCorporation() == i):
@@ -159,7 +183,7 @@ class CvCorporationScreen:
 
 		# Bonuses
 		xLoop = self.X_CORPORATION_START
-		for i in range(gc.getNumCorporationInfos()):
+		for i in self.aiShownCorporations:
 			szListLabels = []				
 			iNum = 0
 			szList = u""
@@ -193,7 +217,7 @@ class CvCorporationScreen:
 
 		# Date Founded:
 		xLoop = self.X_CORPORATION_START
-		for i in range(gc.getNumCorporationInfos()):
+		for i in self.aiShownCorporations:
 			if (gc.getGame().getCorporationGameTurnFounded(i) < 0):
 				szFounded = localText.getText("TXT_KEY_RELIGION_SCREEN_NOT_FOUNDED", ())
 			else:
@@ -206,7 +230,7 @@ class CvCorporationScreen:
 		screen.setLabelAt("", szArea, localText.getText("TXT_KEY_CORPORATION_SCREEN_HEADQUARTERS", ()), CvUtil.FONT_LEFT_JUSTIFY, self.LEFT_EDGE_TEXT, self.Y_HEADQUARTERS, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 		xLoop = self.X_CORPORATION_START
-		for i in range(gc.getNumCorporationInfos()):
+		for i in self.aiShownCorporations:
 			pHeadquarters = gc.getGame().getHeadquarters(i)
 			if pHeadquarters.isNone():
 				szFounded = u"-"
@@ -245,7 +269,7 @@ class CvCorporationScreen:
 
 
 		szArea = self.CORPORATION_PANEL_ID
-		for i in range(gc.getNumCorporationInfos()):
+		for i in self.aiShownCorporations:
 			if (self.iCorporationSelected == i):
 				screen.setState(self.getCorporationButtonName(i), True)
 			else:

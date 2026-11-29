@@ -4,6 +4,10 @@
 
 - 社会制度の画面（`CvCivicsScreen.py`）: 元は各区分の枠が 5 行分の固定の高さで、6 行目がはみ出していた。`updateLayout()` で一番行数の多い区分に合わせて上の枠を伸ばし、大きいアイコンと説明の枠を下にずらす（5 行以下なら元と同じ座標）。9 行以上は説明の枠を 170 ピクセル残すため行の間隔を詰める。`isCivicShown()` で、前提の志向（`PrereqOrTraits`）を持たない社会制度は一覧から外す（今採用中のものは表示）。`bFavoriteCivic` で志向が付く制度の名前は黄色（`CyPlayer.isFavoriteCivicWithTraits`）
 
+## 企業担当相の画面
+
+- `CvCorporationScreen.py`: 元は企業の列が 155 ピクセルから 116 ピクセルおきの固定で、7 つまでしか枠に入らない（8 つ目の東インド会社がはみ出した）。`setCorporationColumns()` で、入らないときだけ 130 ピクセルから始め、右端の余白 55 を残して列の間隔を詰める（7 つ以下なら元と同じ座標）。出す企業は都市画面と同じく、創設済みか、前提の志向（`PrereqOrTraits`）を持つプレイヤーが生きているもの（`CyGame.isCorporationInGame`）だけで、列はその数で詰める。2026-11-29
+
 ## 文明のペディア
 
 - `CvPediaCivilization.py`: 固有の施設がある文明だけ、上の枠と歴史の文の間に「固有の施設」の段（高さ 110）を足し、歴史の文の枠をその分だけ下げて縮める。施設がない文明の配置は元のまま。アイコンはクリックで施設のページへ移動する
@@ -21,7 +25,7 @@
 
 元の Python ファイルをどこからコピーしたか（`Assets\Python\` からの相対パス）。
 
-- BtS(J) のコピーに追記: `Screens\CvPediaMain.py`・`Screens\CvPediaCivilization.py`・`Screens\CvScreenEnums.py`・`EntryPoints\CvScreensInterface.py`・`Screens\CvVictoryScreen.py`・`Screens\CvMainInterface.py`・`Screens\CvTechChooser.py`・`CvEventManager.py`・`CvGameUtils.py`（`updateColoredPlots` から優先地域の色分け。2026-11-24）
+- BtS(J) のコピーに追記: `Screens\CvCorporationScreen.py`・`Screens\CvPediaMain.py`・`Screens\CvPediaCivilization.py`・`Screens\CvScreenEnums.py`・`EntryPoints\CvScreensInterface.py`・`Screens\CvVictoryScreen.py`・`Screens\CvMainInterface.py`・`Screens\CvTechChooser.py`・`CvEventManager.py`・`CvGameUtils.py`（`updateColoredPlots` から優先地域の色分け。2026-11-24）
 - 無印 Civ4(J) のコピーに追記: `Screens\CvCivicsScreen.py`（BtS(J)・Warlords(J) には無く、無印のものが使われている）
 - Warlords(J) のコピーに追記: `Screens\CvFinanceAdvisor.py`（BtS(J) には無い）
 - BtS(J) のコピーに Unofficial Patch の修正: `CvAdvisorUtils.py`・`Screens\CvDomesticAdvisor.py`・`EntryPoints\CvRandomEventInterface.py`
