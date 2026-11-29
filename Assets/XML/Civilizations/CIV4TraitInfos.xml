@@ -2349,6 +2349,9 @@
 			<Type>TRAIT_EMANCIPATION</Type>
 			<Description>TXT_KEY_TRAIT_EMANCIPATION</Description>
 			<ShortDescription>TXT_KEY_TRAIT_EMANCIPATION_SHORT</ShortDescription>
+			<NoAnarchyCivics>
+				<CivicType>CIVIC_EMANCIPATION</CivicType>
+			</NoAnarchyCivics>
 			<ConditionalFreeTraits>
 				<ConditionalFreeTrait>
 					<TraitType>TRAIT_EMANCIPATION_ACT</TraitType>
