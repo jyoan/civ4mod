@@ -526,7 +526,6 @@ public:
 	int getHappinessPerReligion();	// added by this mod
 	int getCommercePerReligion(int /*CommerceTypes*/ eCommerce);	// added by this mod
 	int getAttitudeCombatCount(int /*AttitudeTypes*/ eAttitude);	// added by this mod
-	int getAttitudeCombatPercent();	// added by this mod
 	bool isNoForcedCivics();	// added by this mod
 	bool isForcedCivicOption(int /*CivicOptionTypes*/ eCivicOption);	// added by this mod
 	bool isLockedImprovement(int /*ImprovementTypes*/ eImprovement);	// added by this mod

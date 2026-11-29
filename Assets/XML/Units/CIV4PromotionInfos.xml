@@ -4497,6 +4497,21 @@
 				<iStrongerEnemy>20</iStrongerEnemy>
 				<iRevenge>25</iRevenge>
 				<iDefense>10</iDefense>
+				<AttitudeCombatPercents>
+					<AttitudeCombatPercent>
+						<AttitudeType>ATTITUDE_FURIOUS</AttitudeType>
+						<iCombatPercent>20</iCombatPercent>
+					</AttitudeCombatPercent>
+					<AttitudeCombatPercent>
+						<AttitudeType>ATTITUDE_ANNOYED</AttitudeType>
+						<iCombatPercent>10</iCombatPercent>
+					</AttitudeCombatPercent>
+					<AttitudeCombatPercent>
+						<AttitudeType>ATTITUDE_CAUTIOUS</AttitudeType>
+						<iCombatPercent>5</iCombatPercent>
+					</AttitudeCombatPercent>
+					<iMaxPercent>60</iMaxPercent>
+				</AttitudeCombatPercents>
 				<AttackFromTerrains>
 					<AttackFromTerrain>
 						<TerrainType>TERRAIN_HILL</TerrainType>

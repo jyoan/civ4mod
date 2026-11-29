@@ -42,23 +42,23 @@ static char* szErrorMsg;
 
 // PrereqOrTraits and ReplacedBuild of the builds (added by this mod): the help lists the builds of the active player. Without
 // one (the pedia from the main menu) it lists them all.
-// AttitudeCombatPercents of the traits (added by this mod): for the combat odds, a line for each attitude with AI players
-// ("<attitude> civs: +X%"), and a line for the part over the caps of the traits
-static void appendAttitudeCombatLines(CvWStringBuffer& szString, PlayerTypes eOwner)
+// AttitudeCombatPercents of the promotions (added by this mod): for the combat odds, a line for each attitude with AI players
+// ("<attitude> civs: +X%"), and a line for the part over the caps of the promotions
+static void appendAttitudeCombatLines(CvWStringBuffer& szString, const CvUnit* pUnit)
 {
-	const CvPlayer& kOwner = GET_PLAYER(eOwner);
+	int iTotal = pUnit->getAttitudeCombatPercent();
 	int iRaw = 0;
 	int iPercent;
 	int iI;
 
-	if (kOwner.getAttitudeCombatPercent() == 0)
+	if (iTotal == 0)
 	{
 		return;
 	}
 
 	for (iI = 0; iI < NUM_ATTITUDE_TYPES; iI++)
 	{
-		iPercent = kOwner.getAttitudeCombatPercentOf((AttitudeTypes)iI);
+		iPercent = pUnit->getAttitudeCombatPercentOf((AttitudeTypes)iI);
 		if (iPercent != 0)
 		{
 			iRaw += iPercent;
@@ -67,10 +67,10 @@ static void appendAttitudeCombatLines(CvWStringBuffer& szString, PlayerTypes eOw
 		}
 	}
 
-	if (kOwner.getAttitudeCombatPercent() != iRaw)
+	if (iTotal != iRaw)
 	{
 		szString.append(NEWLINE);
-		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_ATTITUDE_CAP", kOwner.getAttitudeCombatPercent() - iRaw));
+		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_ATTITUDE_CAP", iTotal - iRaw));
 	}
 }
 
@@ -1025,10 +1025,10 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 				szString.append(gDLL->getText("TXT_KEY_UNIT_BONUS_COMBAT_NOW", pUnit->getBonusCombatPercent()));
 			}
 
-			// AttitudeCombatPercents of the traits (added by this mod): the part from the attitudes of the AI players
-			if (GET_PLAYER(pUnit->getOwnerINLINE()).getAttitudeCombatPercent() != 0)
+			// AttitudeCombatPercents of the promotions (added by this mod): the part from the attitudes of the AI players
+			if (pUnit->getAttitudeCombatPercent() != 0)
 			{
-				szString.append(gDLL->getText("TXT_KEY_UNIT_ATTITUDE_COMBAT_NOW", GET_PLAYER(pUnit->getOwnerINLINE()).getAttitudeCombatPercent()));
+				szString.append(gDLL->getText("TXT_KEY_UNIT_ATTITUDE_COMBAT_NOW", pUnit->getAttitudeCombatPercent()));
 			}
 		}
 
@@ -1937,8 +1937,8 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 
 			szString.append(L' ');//XXX
 
-			// AttitudeCombatPercents of the traits (added by this mod): shown on their own lines
-			iModifier = pAttacker->getExtraCombatPercent() - GET_PLAYER(pAttacker->getOwnerINLINE()).getAttitudeCombatPercent();
+			// AttitudeCombatPercents of the promotions (added by this mod): shown on their own lines
+			iModifier = pAttacker->getExtraCombatPercent() - pAttacker->getAttitudeCombatPercent();
 
 			if (iModifier != 0)
 			{
@@ -1946,7 +1946,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 				szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_EXTRA_STRENGTH", iModifier));
 			}
 
-			appendAttitudeCombatLines(szString, pAttacker->getOwnerINLINE());
+			appendAttitudeCombatLines(szString, pAttacker);
 
 			iModifier = pAttacker->unitClassAttackModifier(pDefender->getUnitClassType());
 
@@ -2196,8 +2196,8 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 				}
 			}
 
-			// AttitudeCombatPercents of the traits (added by this mod): shown on their own lines
-			iModifier = pDefender->getExtraCombatPercent() - GET_PLAYER(pDefender->getOwnerINLINE()).getAttitudeCombatPercent();
+			// AttitudeCombatPercents of the promotions (added by this mod): shown on their own lines
+			iModifier = pDefender->getExtraCombatPercent() - pDefender->getAttitudeCombatPercent();
 
 			if (iModifier != 0)
 			{
@@ -2205,7 +2205,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 				szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_EXTRA_STRENGTH", iModifier));
 			}
 
-			appendAttitudeCombatLines(szString, pDefender->getOwnerINLINE());
+			appendAttitudeCombatLines(szString, pDefender);
 
 			iModifier = pDefender->unitClassDefenseModifier(pAttacker->getUnitClassType());
 
@@ -4857,6 +4857,8 @@ void CvGameTextMgr::parsePromotionMapEffects(CvWStringBuffer& szBuffer, Promotio
 // The part of parsePromotionHelp for special abilities (bHiddenNationality, bChooseGoody, bNoDamagePenalty, iCombatPercentInBorders, PromotionVictory) (added by this mod)
 void CvGameTextMgr::parsePromotionSpecialEffects(CvWStringBuffer& szBuffer, PromotionTypes ePromotion, const wchar* pcNewline)
 {
+	int iAttitude;
+
 	// BonusAffinities (added by this mod)
 	for (int iAffinityBonus = 0; iAffinityBonus < GC.getNumBonusInfos(); ++iAffinityBonus)
 	{
@@ -4923,6 +4925,21 @@ void CvGameTextMgr::parsePromotionSpecialEffects(CvWStringBuffer& szBuffer, Prom
 	{
 		szBuffer.append(pcNewline);
 		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_DEFENSE_COMBAT", GC.getPromotionInfo(ePromotion).getDefenseCombatPercent()));
+	}
+
+	// ConditionalCombat/AttitudeCombatPercents (added by this mod): from furious to friendly, then the cap
+	for (iAttitude = 0; iAttitude < NUM_ATTITUDE_TYPES; iAttitude++)
+	{
+		if (GC.getPromotionInfo(ePromotion).getAttitudeCombatPercent(iAttitude) != 0)
+		{
+			szBuffer.append(pcNewline);
+			szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_ATTITUDE_COMBAT", GC.getAttitudeInfo((AttitudeTypes)iAttitude).getTextKeyWide(), GC.getPromotionInfo(ePromotion).getAttitudeCombatPercent(iAttitude)));
+		}
+	}
+	if (GC.getPromotionInfo(ePromotion).isAttitudeCombat() && GC.getPromotionInfo(ePromotion).getAttitudeCombatMaxPercent() >= 0)
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_ATTITUDE_COMBAT_MAX", GC.getPromotionInfo(ePromotion).getAttitudeCombatMaxPercent()));
 	}
 
 	// AttackFromTerrains / AttackFromFeatures (added by this mod): the terrains have no Civilopedia link here (TERRAIN_HILL and

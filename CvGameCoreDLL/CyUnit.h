@@ -182,6 +182,7 @@ public:
 	int getFormerMasterCombatModifier(int ePlayer);	// added by this mod
 	int getRevengeCombatModifier(int ePlayer);	// added by this mod
 	int getDefenseCombatPercent();	// added by this mod
+	int getAttitudeCombatPercent();	// added by this mod
 	int getEncirclementPercent(CyPlot* pCenter, CyPlot* pFront);	// added by this mod
 	bool isFreeEmbark();	// added by this mod
 	bool isMilitaryHappiness();

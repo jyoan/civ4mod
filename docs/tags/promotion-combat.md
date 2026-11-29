@@ -164,3 +164,22 @@
 - 勝率の内訳の防衛側に `TXT_KEY_COMBAT_PLOT_DEFENSE_COMBAT_MOD`（「防衛」）、昇進の説明に `TXT_KEY_PROMOTION_DEFENSE_COMBAT`。
 - Python は `CvPromotionInfo.getDefenseCombatPercent()`、`CyUnit.getDefenseCombatPercent()`。
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=26`
+
+### `PromotionInfo/ConditionalCombat/AttitudeCombatPercents`
+
+- ファイル: `CIV4PromotionInfos.xml`
+- 2026-11-26 に志向のタグとして作り（ナポレオンの「対仏大同盟」。嫌われるほど強い）、2026-11-29 に昇進へ移した。
+- `<AttitudeCombatPercent>`（`AttitudeType`・`iCombatPercent`）を何個でも書き、最後に `<iMaxPercent>`（省略可。省略すると -1 = 上限なし）を書く。
+- 持ち主に、その態度を持つ AI の文明 1 つにつき戦闘力 ○%（マイナスも可）。攻撃でも防御でも効く。
+- 数えるのは、生きていて出会っている AI の文明。人間・蛮族・自分のチームのメンバーは数えない。態度は外交画面に出るもの（`AI_getAttitude` の既定。属国は友好的になる）。
+- 昇進ごとに合計してから `iMaxPercent` で頭打ちにし、昇進どうしを足す（`CvUnit::getAttitudeCombatPercent`）。
+- 戦闘のたびに数えると重いので、態度ごとの文明の数を `CvPlayer::m_aiAttitudeCombatCount` に持つ（`CvPlayer::updateAttitudeCombatCounts`。蛮族以外の全プレイヤーの分）。数え直すのは次のとき:
+  - そのプレイヤーのターンの初め（`CvPlayer::doTurn`）
+  - 宣戦と講和のあと、全プレイヤー（`CvTeam::declareWar`・`makePeace`。宣戦は「宣戦された」の記憶が付いたあとなので、宣戦した直後の攻撃から効く）
+  - それ以外の態度の変化（要求を断る、宗教・社会制度を変える、新しい文明と出会うなど）は次のターンの初めまで待つ
+- 数はセーブに入る（`CvPlayer` の `uiFlag` 20）。ロードのときに数え直すと、ターンの途中のセーブの前後で戦闘力が変わるため。
+- `CvUnit::getExtraCombatPercent` に足す。ユニットの説明の「戦闘力 +X%」に「（うち AI の態度から+X%）」（`TXT_KEY_UNIT_ATTITUDE_COMBAT_NOW`）。
+- 戦闘の勝率の内訳では「戦闘力により」の行から除き、態度ごとに 1 行「「いらだっている」の文明より: +10%」（`TXT_KEY_COMBAT_PLOT_ATTITUDE_STRENGTH`）。上限で削られた分は「上限を超えた分: -X%」（`TXT_KEY_COMBAT_PLOT_ATTITUDE_CAP`）。
+- 昇進の説明は態度ごとに `TXT_KEY_PROMOTION_ATTITUDE_COMBAT`（「激怒している AI の文明 1 つにつき戦闘力+20%」）、上限は `TXT_KEY_PROMOTION_ATTITUDE_COMBAT_MAX`（「AI の態度による戦闘力は最大+60%」）。
+- Python: `CvPromotionInfo.getAttitudeCombatPercent(eAttitude)`・`getAttitudeCombatMaxPercent()`、`CyUnit.getAttitudeCombatPercent()`、`CyPlayer.getAttitudeCombatCount(eAttitude)`
+- キャッシュの形式: `CvPromotionInfo` `uiFlag=27`

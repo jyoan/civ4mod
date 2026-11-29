@@ -167,7 +167,6 @@ m_bOtherReligionsToCapital(false),
 m_bNoForeignCultureAnger(false),
 m_iWonderGreatPeopleTurns(0),
 m_iWonderProductionCulturePercent(0),
-m_iAttitudeCombatMaxPercent(-1),
 m_paiWorldWonderCommerceChange(NULL),
 m_paiGlobalWorldWonderCommerceChange(NULL),
 m_iEnemyWarWearinessModifier(0),
@@ -1499,26 +1498,6 @@ int CvTraitInfo::getFeatureConversionTo(int i) const
 int CvTraitInfo::getFeatureConversionChance(int i) const
 {
 	return (i > -1 && i < (int)m_aiFeatureConversionChance.size()) ? m_aiFeatureConversionChance[i] : 0;
-}
-
-// AttitudeCombatPercents (added by this mod): combat % of all the units of the player for each AI player (alive, met, not
-// barbarian, not on the team of the player) with this attitude toward the player, counted at the start of the turn of the
-// player and when a war is declared or peace is made (CvPlayer::updateAttitudeCombatCounts, CvPlayer::getAttitudeCombatPercent)
-int CvTraitInfo::getAttitudeCombatPercent(int eAttitude) const
-{
-	return (eAttitude >= 0 && eAttitude < (int)m_aiAttitudeCombatPercent.size()) ? m_aiAttitudeCombatPercent[eAttitude] : 0;
-}
-
-// AttitudeCombatPercents/iMaxPercent (added by this mod): the cap of the total of AttitudeCombatPercents of this trait (-1: no
-// cap)
-int CvTraitInfo::getAttitudeCombatMaxPercent() const
-{
-	return m_iAttitudeCombatMaxPercent;
-}
-
-bool CvTraitInfo::isAttitudeCombat() const
-{
-	return !m_aiAttitudeCombatPercent.empty();
 }
 
 // WorldWonderCommerceChanges and GlobalWorldWonderCommerceChanges (added by this mod, as the tags of the buildings): commerce
@@ -3477,14 +3456,6 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 		}
 
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-	// AttitudeCombatPercents: any number of AttitudeCombatPercent (AttitudeType, iCombatPercent), then iMaxPercent (-1 when
-	// left out). The attitudes are loaded before the traits
-	readTypeValueList(pXML, "AttitudeCombatPercents", "AttitudeCombatPercent", "AttitudeType", "iCombatPercent", NUM_ATTITUDE_TYPES, m_aiAttitudeCombatPercent);
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "AttitudeCombatPercents"))
-	{
-		pXML->GetChildXmlValByName(&m_iAttitudeCombatMaxPercent, "iMaxPercent", -1);
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 	readCommerceChanges(pXML, "WorldWonderCommerceChanges", &m_paiWorldWonderCommerceChange);

@@ -3325,7 +3325,7 @@ void CvPlayer::doTurn()
 	doTraitTurns();	// temporary traits (added by this mod)
 	doRandomBasicTraits();	// RandomBasicTraits of the traits (added by this mod)
 	doGainTraitsOnFriendly();	// GainTraitsOnFriendly of the traits (added by this mod)
-	updateAttitudeCombatCounts();	// AttitudeCombatPercents of the traits (added by this mod)
+	updateAttitudeCombatCounts();	// AttitudeCombatPercents of the promotions (added by this mod)
 	doTraitPythonHook(TRAIT_PYHOOK_BEGIN_TURN);	// PyOnBeginTurn (added by this mod)
 	doEnemyAttrition();	// EnemyAttrition/iPercent of the traits (added by this mod)
 	checkIndependenceWar();	// FoundingOverlord of the traits (added by this mod): any way out of the vassal state
@@ -18208,13 +18208,6 @@ void CvPlayer::processTrait(TraitTypes eTrait, int iChange)
 	if (iChange < 0)
 	{
 		verifyCivicSlots();
-	}
-
-	// AttitudeCombatPercents (added by this mod): count now rather than at the start of the next turn (hasTrait already has
-	// the new state here)
-	if (kTrait.isAttitudeCombat())
-	{
-		updateAttitudeCombatCounts();
 	}
 
 	// StackPromotions (added by this mod): hasTrait already has the new state here

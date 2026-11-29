@@ -2341,11 +2341,6 @@ int CyPlayer::getAttitudeCombatCount(int /*AttitudeTypes*/ eAttitude)
 	return m_pPlayer ? m_pPlayer->getAttitudeCombatCount((AttitudeTypes)eAttitude) : 0;
 }
 
-int CyPlayer::getAttitudeCombatPercent()
-{
-	return m_pPlayer ? m_pPlayer->getAttitudeCombatPercent() : 0;
-}
-
 bool CyPlayer::isNoForcedCivics()
 {
 	return m_pPlayer ? m_pPlayer->isNoForcedCivics() : false;

@@ -684,6 +684,11 @@ int CyUnit::getDefenseCombatPercent()
 	return m_pUnit ? m_pUnit->getDefenseCombatPercent() : 0;
 }
 
+int CyUnit::getAttitudeCombatPercent()
+{
+	return m_pUnit ? m_pUnit->getAttitudeCombatPercent() : 0;
+}
+
 // Encirclement of the promotions (added by this mod): pCenter is the plot of the defender, pFront the plot of the attacker
 int CyUnit::getEncirclementPercent(CyPlot* pCenter, CyPlot* pFront)
 {

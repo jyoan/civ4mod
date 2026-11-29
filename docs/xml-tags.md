@@ -151,3 +151,4 @@
 
 - `TraitInfo/iRevengeCombatPercent` → `PromotionInfo/ConditionalCombat/iRevenge`
 - `TraitInfo/iDefenseCombatPercent` → `PromotionInfo/ConditionalCombat/iDefense`
+- `TraitInfo/AttitudeCombatPercents` → `PromotionInfo/ConditionalCombat/AttitudeCombatPercents`（態度ごとの文明の数は全プレイヤーで数える）
