@@ -472,7 +472,6 @@
 		<element type="GreatPeopleClassRateModifier" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="iEnemyMoveCost" content="textOnly" dt:type="int"/>
-	<ElementType name="iRevengeCombatPercent" content="textOnly" dt:type="int"/>
 	<ElementType name="CommercePercents" content="eltOnly">
 		<element type="iCommerce" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
@@ -621,7 +620,6 @@
 		<element type="iAttitudeLimit" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="iRouteMovementModifier" content="textOnly" dt:type="int"/>
-	<ElementType name="iCombatPercent" content="textOnly" dt:type="int"/>
 	<ElementType name="HurryType" content="textOnly"/>
 	<ElementType name="bUnitsOnly" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bBuildingsOnly" content="textOnly" dt:type="boolean"/>
@@ -827,16 +825,6 @@
 	<ElementType name="PyOnLastReligionClaimed" content="textOnly"/>
 	<ElementType name="Commerces" content="eltOnly">
 		<element type="iCommerce" minOccurs="0" maxOccurs="*"/>
-	</ElementType>
-	<ElementType name="iDefenseCombatPercent" content="textOnly" dt:type="int"/>
-	<ElementType name="AttitudeCombatPercent" content="eltOnly">
-		<element type="AttitudeType"/>
-		<element type="iCombatPercent"/>
-	</ElementType>
-	<ElementType name="iMaxPercent" content="textOnly" dt:type="int"/>
-	<ElementType name="AttitudeCombatPercents" content="eltOnly">
-		<element type="AttitudeCombatPercent" minOccurs="0" maxOccurs="*"/>
-		<element type="iMaxPercent" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="WorldWonderCommerceChanges" content="eltOnly">
 		<element type="iCommerce" minOccurs="0" maxOccurs="*"/>
@@ -1477,10 +1465,6 @@
 		<element type="StackPromotions" minOccurs="0"/>
 		<element type="iSummonDuration" minOccurs="0"/>
 		<!-- Combat, war and movement -->
-		<element type="iCombatPercent" minOccurs="0"/>
-		<element type="iDefenseCombatPercent" minOccurs="0"/>
-		<element type="iRevengeCombatPercent" minOccurs="0"/>
-		<element type="AttitudeCombatPercents" minOccurs="0"/>
 		<element type="iAllCityDefense" minOccurs="0"/>
 		<element type="iBombardDefense" minOccurs="0"/>
 		<element type="bStackCityDefense" minOccurs="0"/>

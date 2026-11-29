@@ -1997,7 +1997,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	{
 		learnConquestUniques(pOldCity->getOwnerINLINE());
 
-		// iRevengeCombatPercent of the traits of the old owner (added by this mod)
+		// ConditionalCombat/iRevenge of the promotions of the old owner's units (added by this mod)
 		GET_PLAYER(pOldCity->getOwnerINLINE()).setCityConqueredBy(getID(), true);
 	}
 
@@ -3325,7 +3325,7 @@ void CvPlayer::doTurn()
 	doTraitTurns();	// temporary traits (added by this mod)
 	doRandomBasicTraits();	// RandomBasicTraits of the traits (added by this mod)
 	doGainTraitsOnFriendly();	// GainTraitsOnFriendly of the traits (added by this mod)
-	updateAttitudeCombatCounts();	// AttitudeCombatPercents of the traits (added by this mod)
+	updateAttitudeCombatCounts();	// AttitudeCombatPercents of the promotions (added by this mod)
 	doTraitPythonHook(TRAIT_PYHOOK_BEGIN_TURN);	// PyOnBeginTurn (added by this mod)
 	doEnemyAttrition();	// EnemyAttrition/iPercent of the traits (added by this mod)
 	checkIndependenceWar();	// FoundingOverlord of the traits (added by this mod): any way out of the vassal state
@@ -18210,13 +18210,6 @@ void CvPlayer::processTrait(TraitTypes eTrait, int iChange)
 		verifyCivicSlots();
 	}
 
-	// AttitudeCombatPercents (added by this mod): count now rather than at the start of the next turn (hasTrait already has
-	// the new state here)
-	if (kTrait.isAttitudeCombat())
-	{
-		updateAttitudeCombatCounts();
-	}
-
 	// StackPromotions (added by this mod): hasTrait already has the new state here
 	if (kTrait.getNumStackPromotionSets() > 0)
 	{
@@ -18775,7 +18768,7 @@ void CvPlayer::read(FDataStreamBase* pStream)
 		pStream->Read(GC.getNumBuildingClassInfos(), m_paiLearnedBuilding);
 	}
 
-	// iRevengeCombatPercent of the traits (uiFlag 11)
+	// the players that have conquered a city of this player, for ConditionalCombat/iRevenge of the promotions (uiFlag 11)
 	if (uiFlag > 10)
 	{
 		pStream->Read(MAX_PLAYERS, m_abCityConqueredBy);

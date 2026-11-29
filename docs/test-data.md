@@ -119,7 +119,7 @@
 - 固有ユニット: 戦士→検証用戦士、大将軍→検証用大将軍、大科学者→検証用大科学者、スパイ→検証用スパイ。
 - 固有建造物: 穀物庫→検証用穀物庫（`UniqueUnits`・`UniqueBuildings`）。
 - 占領した都市: 他の文明の文化の 50% を自分の文化にする（`Conquest/iCulturePercent`）、建物が残る確率 +100%（`Conquest/iBuildingSurviveModifier`）、人口が減らない（`Conquest/bNoPopulationLoss`）、育っていない都市も自動で破壊されない（`Conquest/bNoAutoRaze`）、征服した相手の文明の固有ユニット・固有建造物を学ぶ（`Conquest/bLearnUniqueUnits`・`Conquest/bLearnUniqueBuildings`。戦士と穀物庫の種類は検証用志向自身の固有があるので学ばない）。
-- 国教の広まった都市の幸福 +1・衛生 +1（`iStateReligionHappiness`・`iStateReligionHealth`）、大技術者の偉人ポイント +100%（`GreatPeopleClassRateModifiers`）、自国の領土で交戦中の敵の陸上ユニットの移動コスト +1（`Borders/iEnemyMoveCost`）、都市を征服した相手との戦闘力 +25%（`iRevengeCombatPercent`）、僧院の生産 +100%（`SpecialBuildingProductionModifiers`）、その技術を持つ既知の文明 1 つにつき研究費 -10%（-75% まで。`KnownTechCost`）、都市を征服すると全ユニットが全回復（`Conquest/bHeal`）。
+- 国教の広まった都市の幸福 +1・衛生 +1（`iStateReligionHappiness`・`iStateReligionHealth`）、大技術者の偉人ポイント +100%（`GreatPeopleClassRateModifiers`）、自国の領土で交戦中の敵の陸上ユニットの移動コスト +1（`Borders/iEnemyMoveCost`）、僧院の生産 +100%（`SpecialBuildingProductionModifiers`）、その技術を持つ既知の文明 1 つにつき研究費 -10%（-75% まで。`KnownTechCost`）、都市を征服すると全ユニットが全回復（`Conquest/bHeal`）。
 - 都市の文化による防御と建造物の防御を合計（`bStackCityDefense`）。
 - 他の文明が建造中の世界遺産と戦争計画が指導者のツールチップとアナウンスに出る（`Reveal/bWonderProduction`・`Reveal/bWarPlans`）。
 - AI の態度の隠れた補正が見える（`Reveal/bHiddenAttitude`）。
@@ -138,7 +138,7 @@
 - `ConditionalFreeTraits` の 2026-11-14 に足した条件は、下の検証用条件の志向 10 個で確かめる。
 - 新しい都市の人口 +1 と合わせて、建てた都市の人口は本国 2、海外の旧世界 3、新世界 5。
 - 遺産は奴隷制なしで人口による緊急生産ができ、遺産の緊急生産に追加の費用がかからない（`Hurrys` の `bWondersOnly`・`bIgnoreCostModifier`）。
-- 都市の宗教 1 つにつき幸福 +1・文化 +1、防衛時の戦闘力 +10%、敵の厭戦感情 +50%、企業を設立すると本社にその企業の幹部 3 体（`PyOnCorporationFounded`）、都市の世界遺産 1 つにつき文化 +3・持っている世界遺産 1 つにつき全都市の研究 +1、タイルの川の辺 1 本につき商業 +1・3 本で食料 +1（`Water/RiverEdgeYieldPercents` 食料 34・商業 100）。
+- 都市の宗教 1 つにつき幸福 +1・文化 +1、敵の厭戦感情 +50%、企業を設立すると本社にその企業の幹部 3 体（`PyOnCorporationFounded`）、都市の世界遺産 1 つにつき文化 +3・持っている世界遺産 1 つにつき全都市の研究 +1、タイルの川の辺 1 本につき商業 +1・3 本で食料 +1（`Water/RiverEdgeYieldPercents` 食料 34・商業 100）。
 - 2026-11-18 の分:
   - アップグレードしても経験値がすべて残る（`iMaxExperienceAfterUpgrade` -1）
   - 自国の領土の外での戦闘の経験値 +1（`iExpOutsideBordersChange`）
@@ -210,7 +210,6 @@
 - ランダムイベントのタグ `Events/bIgnore`・`Events/iChanceChange`・`Events/bNoFirstDelay` は書いていない（確認済み。ほかの確認の邪魔になるため 2026-11-23 に外した。確かめるときは一時的に `1`・`100`・`1` を書く。開始直後から毎ターンイベントが来て、画面に「このイベントを無視する」が出る）。
 - 2026-11-24 の分（`Deals`）: 平時でも AI から首都以外の都市を買える（`bBuyCities`）、取引で得る都市の値段 -50%（`iCityValueModifier`）、AI が出す金の上限 +100%（`iGoldLimitModifier`）、こちらが出す金の AI から見た価値 +50%（`iGoldValueModifier`。AI が求める金は 2/3）
 - 2026-11-26 の分（`LendLease`）: 自国の都市のユニットに行動ボタン「レンドリース」（`bLendLease`）、生産コストの 50% を研究（`iResearchPercent`）・25% を金（`iGoldPercent`）、送るたびに相手の取引の態度 +1（`iAttitudeChange`。上限は省略して 4）。
-- 2026-11-26 の分（`AttitudeCombatPercents`）: 自分への態度が激怒している AI の文明 1 つにつき全ユニットの戦闘力 +20%、いらだっている +10%、警戒している +5%（開始直後から確かめられるように）、上限 +60%。
 - 2026-11-26 の分（ペルシャの案）: 大将軍も黄金期を起こせる（`GoldenAge/UnitClasses`）、黄金期に必要な偉人 -1（`GoldenAge/iUnitsChange`。1・1・2 人）、インフレ率 -50%（`iInflationModifier`）。
 - 都市を占領すると通常の半分の黄金期（`PyOnCityAcquired` の `startGoldenAge(pPlayer, 50)`。蛮族の都市でも起きる）、最後の都市を占領した文明が滅亡すると通常の黄金期（`PyOnPlayerEliminated`）。どちらもイベントログに「[検証] フック名: 都市名か文明名, golden age turns N」。
 - 2026-11-26 の分（`NearbyCityCommerce`）: 3 タイル以内にある自分のほかの都市 1 つにつき研究 +1・文化 +1、首都では 2 倍（`iRange` 3・`bDoubleInCapital` 1）。
@@ -235,7 +234,7 @@
 
 ## `TRAIT_TEST_COND_*`（検証用条件（…）、11 個）
 
-- 効果なし（`_ANARCHY` だけ、全ユニットの戦闘力 +25%（`iCombatPercent`）。無政府期間中だけ付くので、付け外しで今いるユニットの戦闘力が変わることを確かめる）。
+- 効果なし（`_ANARCHY` の全ユニットの戦闘力 +25% は、2026-11-29 に検証用昇進の `ConditionalCombat/iAnarchy` に移した）。
 - 検証用志向の `ConditionalFreeTraits` で、条件を満たす間だけ付く。
 - 外交顧問（F4）で自分の指導者アイコンにカーソルを置くと出る志向の一覧で、どの条件を満たしているかがわかる: `_GOLDEN_AGE`（`bGoldenAge`）、`_ANARCHY`（`bAnarchy`）、`_NORMAL`（`bNoGoldenAge` + `bNoAnarchy`）、`_CITIES`（`iMinCities` 3 + `iMaxCities` 4）、`_BONUS`（`PrereqBonus` 馬）、`_BUILDING`（`PrereqBuildingClass` 兵舎）、`_VASSAL`（`bVassal`）、`_MASTER`（`bHasVassal`）、`_RANK`（`iMinScoreRank` 2）、`_PYTHON`（`PyCondition` `pPlayer.getGold() >= 200`、説明は `PyConditionText` の `TXT_KEY_CONDITION_TEST_GOLD`「資金が200以上」）、`_DEFENSIVE_WAR`（`bDefensiveWar`。2026-11-28）。
 - 略称はすべて `TXT_KEY_TRAIT_TEST_COND_SHORT`（TC）

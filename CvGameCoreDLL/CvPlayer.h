@@ -283,11 +283,8 @@ public:
 	int getAttitudeChange() const;			// Exposed to Python (added by this mod)
 	int getDenounceAttitudeChange() const;	// Exposed to Python (added by this mod)
 	int getRouteMovementModifierInBorders() const;	// Exposed to Python (added by this mod)
-	int getTraitCombatPercent() const;			// Exposed to Python (added by this mod)
-	void updateAttitudeCombatCounts();			// AttitudeCombatPercents of the traits (added by this mod)
+	void updateAttitudeCombatCounts();			// AttitudeCombatPercents of the promotions (added by this mod)
 	int getAttitudeCombatCount(AttitudeTypes eAttitude) const;	// Exposed to Python (added by this mod)
-	int getAttitudeCombatPercent() const;		// Exposed to Python (added by this mod)
-	int getAttitudeCombatPercentOf(AttitudeTypes eAttitude) const;	// added by this mod: before the caps, for the help texts
 	int getHappinessPerReligion() const;	// Exposed to Python (added by this mod)
 	int getCommercePerReligion(CommerceTypes eCommerce) const;	// Exposed to Python (added by this mod)
 	int getCommercePercentPerReligion(CommerceTypes eCommerce) const;	// Exposed to Python (added by this mod)
@@ -298,7 +295,6 @@ public:
 	int getWonderGreatPeopleTurns() const;	// added by this mod
 	int getWonderProductionCulturePercent() const;	// added by this mod
 	int getFeatureConversionChance(FeatureTypes eFrom, FeatureTypes eTo) const;	// added by this mod: FeatureConversions of the traits
-	int getTraitDefenseCombatPercent() const;	// Exposed to Python (added by this mod)
 	int getTraitWorldWonderCommerce(CommerceTypes eCommerce) const;	// Exposed to Python (added by this mod)
 	int getTraitGlobalWorldWonderCommerce(CommerceTypes eCommerce) const;	// Exposed to Python (added by this mod)
 	int getNearbyCityCommerce(const CvCity* pCity, CommerceTypes eCommerce) const;	// added by this mod: NearbyCityCommerce of the traits
@@ -437,7 +433,6 @@ public:
 	int getGreatPeopleClassRateModifier(UnitClassTypes eUnitClass) const;	// Exposed to Python
 	bool isAnyGreatPeopleClassRateModifier() const;
 	int getEnemyMoveCostInBorders() const;			// Exposed to Python
-	int getRevengeCombatModifier(PlayerTypes ePlayer) const;	// Exposed to Python
 	bool isCityConqueredBy(PlayerTypes ePlayer) const;	// Exposed to Python
 	void setCityConqueredBy(PlayerTypes ePlayer, bool bNewValue);
 	int getSpecialBuildingProductionModifier(SpecialBuildingTypes eSpecialBuilding) const;	// Exposed to Python
@@ -1565,7 +1560,7 @@ protected:
 	int* m_paiLearnedUnit;					// the unit learned by conquest per unit class, NO_UNIT if none (added by this mod)
 	int* m_paiLearnedBuilding;				// the building learned by conquest per building class, NO_BUILDING if none (added by this mod)
 	PlayerTypes m_eLastConqueror;			// the player that conquered the last city of this player (bGainTraitsOnElimination, added by this mod)
-	bool* m_abCityConqueredBy;				// the players that have conquered a city of this player (iRevengeCombatPercent, added by this mod)
+	bool* m_abCityConqueredBy;				// the players that have conquered a city of this player (ConditionalCombat/iRevenge of the promotions, added by this mod)
 	bool* m_abFriendlyTraitGainedFrom;		// the AI players whose traits were checked when they became friendly (GainTraitsOnFriendly, added by this mod)
 	int* m_paiRandomBasicTrait;				// 1 for the traits given by RandomBasicTraits now (added by this mod)
 	int m_iRandomBasicTraitTurn;			// game turn of the last change of RandomBasicTraits, -1 if none (added by this mod)

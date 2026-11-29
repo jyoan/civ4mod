@@ -1047,15 +1047,6 @@
 		<Japanese>&#29305;&#21029;&#12394;&#26465;&#20214;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TRAIT_COMBAT_PERCENT</Tag>
-		<English>[ICON_BULLET]%D1_Percent%% Strength for all units</English>
-		<French>[ICON_BULLET]%D1_Percent%% Strength for all units</French>
-		<German>[ICON_BULLET]%D1_Percent%% Strength for all units</German>
-		<Italian>[ICON_BULLET]%D1_Percent%% Strength for all units</Italian>
-		<Spanish>[ICON_BULLET]%D1_Percent%% Strength for all units</Spanish>
-		<Japanese>[ICON_BULLET]&#20840;&#12518;&#12491;&#12483;&#12488;&#12398;&#25126;&#38360;&#21147;%D1_Percent%%</Japanese>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_TRAIT_HAPPINESS_PER_RELIGION</Tag>
 		<English>[ICON_BULLET]%D1[ICON_HAPPY] for each religion in a city</English>
 		<French>[ICON_BULLET]%D1[ICON_HAPPY] for each religion in a city</French>
@@ -1072,60 +1063,6 @@
 		<Italian>[ICON_BULLET]%D1%F2 for each religion in a city</Italian>
 		<Spanish>[ICON_BULLET]%D1%F2 for each religion in a city</Spanish>
 		<Japanese>[ICON_BULLET]&#37117;&#24066;&#12398;&#23447;&#25945;1&#12388;&#12395;&#12388;&#12365;%D1%F2</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TRAIT_DEFENSE_COMBAT_PERCENT</Tag>
-		<English>[ICON_BULLET]%D1_Percent%% Strength when defending</English>
-		<French>[ICON_BULLET]%D1_Percent%% Strength when defending</French>
-		<German>[ICON_BULLET]%D1_Percent%% Strength when defending</German>
-		<Italian>[ICON_BULLET]%D1_Percent%% Strength when defending</Italian>
-		<Spanish>[ICON_BULLET]%D1_Percent%% Strength when defending</Spanish>
-		<Japanese>[ICON_BULLET]&#38450;&#34907;&#26178;&#12398;&#25126;&#38360;&#21147;%D1_Percent%%</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TRAIT_ATTITUDE_COMBAT_PERCENT</Tag>
-		<English>[ICON_BULLET]%D2_Percent%% Strength for all units for each AI civ that is %s1 toward you</English>
-		<French>[ICON_BULLET]%D2_Percent%% Strength for all units for each AI civ that is %s1 toward you</French>
-		<German>[ICON_BULLET]%D2_Percent%% Strength for all units for each AI civ that is %s1 toward you</German>
-		<Italian>[ICON_BULLET]%D2_Percent%% Strength for all units for each AI civ that is %s1 toward you</Italian>
-		<Spanish>[ICON_BULLET]%D2_Percent%% Strength for all units for each AI civ that is %s1 toward you</Spanish>
-		<Japanese>[ICON_BULLET]%s1 AI &#12398;&#25991;&#26126; 1 &#12388;&#12395;&#12388;&#12365;&#20840;&#12518;&#12491;&#12483;&#12488;&#12398;&#25126;&#38360;&#21147;%D2_Percent%%</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TRAIT_ATTITUDE_COMBAT_MAX_PERCENT</Tag>
-		<English>[ICON_BULLET]Strength from the attitudes of AI civs: up to %D1_Percent%%</English>
-		<French>[ICON_BULLET]Strength from the attitudes of AI civs: up to %D1_Percent%%</French>
-		<German>[ICON_BULLET]Strength from the attitudes of AI civs: up to %D1_Percent%%</German>
-		<Italian>[ICON_BULLET]Strength from the attitudes of AI civs: up to %D1_Percent%%</Italian>
-		<Spanish>[ICON_BULLET]Strength from the attitudes of AI civs: up to %D1_Percent%%</Spanish>
-		<Japanese>[ICON_BULLET]AI &#12398;&#24907;&#24230;&#12395;&#12424;&#12427;&#25126;&#38360;&#21147;&#12399;&#26368;&#22823;%D1_Percent%%</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_COMBAT_PLOT_ATTITUDE_STRENGTH</Tag>
-		<English>[ICON_BULLET]From %s1 civs: %D2%%</English>
-		<French>[ICON_BULLET]From %s1 civs: %D2%%</French>
-		<German>[ICON_BULLET]From %s1 civs: %D2%%</German>
-		<Italian>[ICON_BULLET]From %s1 civs: %D2%%</Italian>
-		<Spanish>[ICON_BULLET]From %s1 civs: %D2%%</Spanish>
-		<Japanese>[ICON_BULLET]&#12300;%s1&#12301;&#12398;&#25991;&#26126;&#12424;&#12426;: %D2%%</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_COMBAT_PLOT_ATTITUDE_CAP</Tag>
-		<English>[ICON_BULLET]Over the cap: %D1%%</English>
-		<French>[ICON_BULLET]Over the cap: %D1%%</French>
-		<German>[ICON_BULLET]Over the cap: %D1%%</German>
-		<Italian>[ICON_BULLET]Over the cap: %D1%%</Italian>
-		<Spanish>[ICON_BULLET]Over the cap: %D1%%</Spanish>
-		<Japanese>[ICON_BULLET]&#19978;&#38480;&#12434;&#36229;&#12360;&#12383;&#20998;: %D1%%</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_ATTITUDE_COMBAT_NOW</Tag>
-		<English> (%D1%% from the attitudes of AI civs)</English>
-		<French> (%D1%% from the attitudes of AI civs)</French>
-		<German> (%D1%% from the attitudes of AI civs)</German>
-		<Italian> (%D1%% from the attitudes of AI civs)</Italian>
-		<Spanish> (%D1%% from the attitudes of AI civs)</Spanish>
-		<Japanese>&#65288;&#12358;&#12385; AI &#12398;&#24907;&#24230;&#12363;&#12425;%D1%%&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PER_CITY_WORLD_WONDER</Tag>
@@ -1216,15 +1153,6 @@
 		<Italian>[ICON_BULLET]Enemy land units at war spend %d1 extra [ICON_MOVES] on each plot of your territory</Italian>
 		<Spanish>[ICON_BULLET]Enemy land units at war spend %d1 extra [ICON_MOVES] on each plot of your territory</Spanish>
 		<Japanese>[ICON_BULLET]&#33258;&#22269;&#12398;&#38936;&#22303;&#12391;&#12399;&#12289;&#20132;&#25126;&#20013;&#12398;&#25973;&#12398;&#38520;&#19978;&#12518;&#12491;&#12483;&#12488;&#12398;&#31227;&#21205;&#12467;&#12473;&#12488; +%d1[ICON_MOVES]</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TRAIT_REVENGE_COMBAT</Tag>
-		<English>[ICON_BULLET]%D1%% [ICON_STRENGTH] against civilizations that have conquered a city of yours</English>
-		<French>[ICON_BULLET]%D1%% [ICON_STRENGTH] against civilizations that have conquered a city of yours</French>
-		<German>[ICON_BULLET]%D1%% [ICON_STRENGTH] against civilizations that have conquered a city of yours</German>
-		<Italian>[ICON_BULLET]%D1%% [ICON_STRENGTH] against civilizations that have conquered a city of yours</Italian>
-		<Spanish>[ICON_BULLET]%D1%% [ICON_STRENGTH] against civilizations that have conquered a city of yours</Spanish>
-		<Japanese>[ICON_BULLET]&#33258;&#22269;&#12398;&#37117;&#24066;&#12434;&#24449;&#26381;&#12375;&#12383;&#12371;&#12392;&#12398;&#12354;&#12427;&#25991;&#26126;&#12392;&#12398;&#25126;&#38360;&#12391;[ICON_STRENGTH] %D1%%</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_KNOWN_TECH_COST_LIMIT</Tag>

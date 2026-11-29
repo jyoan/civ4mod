@@ -1630,13 +1630,13 @@
 		<Japanese>[ICON_UNHAPPY]+%d1_Change:&#37117;&#24066;&#12398;&#23447;&#25945;&#12398;&#25968;&#12395;&#12424;&#12426;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_COMBAT_PLOT_TRAIT_DEFENSE_MOD</Tag>
-		<English>[ICON_BULLET]%D1%% Defending (Trait)</English>
-		<French>[ICON_BULLET]%D1%% Defending (Trait)</French>
-		<German>[ICON_BULLET]%D1%% Defending (Trait)</German>
-		<Italian>[ICON_BULLET]%D1%% Defending (Trait)</Italian>
-		<Spanish>[ICON_BULLET]%D1%% Defending (Trait)</Spanish>
-		<Japanese>[ICON_BULLET]&#38450;&#34907;&#65288;&#24535;&#21521;&#65289;: %D1%%</Japanese>
+		<Tag>TXT_KEY_COMBAT_PLOT_DEFENSE_COMBAT_MOD</Tag>
+		<English>[ICON_BULLET]%D1%% Defending</English>
+		<French>[ICON_BULLET]%D1%% Defending</French>
+		<German>[ICON_BULLET]%D1%% Defending</German>
+		<Italian>[ICON_BULLET]%D1%% Defending</Italian>
+		<Spanish>[ICON_BULLET]%D1%% Defending</Spanish>
+		<Japanese>[ICON_BULLET]&#38450;&#34907;: %D1%%</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_HELP_TRAIT_WONDER_COMMERCE</Tag>
@@ -1694,12 +1694,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_COMBAT_PLOT_REVENGE_MOD</Tag>
-		<English>[ICON_BULLET]%D1%% Revenge (Trait)</English>
-		<French>[ICON_BULLET]%D1%% Revenge (Trait)</French>
-		<German>[ICON_BULLET]%D1%% Revenge (Trait)</German>
-		<Italian>[ICON_BULLET]%D1%% Revenge (Trait)</Italian>
-		<Spanish>[ICON_BULLET]%D1%% Revenge (Trait)</Spanish>
-		<Japanese>[ICON_BULLET]&#24489;&#35728;&#65288;&#24535;&#21521;&#65289;: %D1%%</Japanese>
+		<English>[ICON_BULLET]%D1%% Revenge</English>
+		<French>[ICON_BULLET]%D1%% Revenge</French>
+		<German>[ICON_BULLET]%D1%% Revenge</German>
+		<Italian>[ICON_BULLET]%D1%% Revenge</Italian>
+		<Spanish>[ICON_BULLET]%D1%% Revenge</Spanish>
+		<Japanese>[ICON_BULLET]&#24489;&#35728;: %D1%%</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_COMBAT_PLOT_ENCIRCLEMENT_MOD</Tag>

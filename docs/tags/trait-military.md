@@ -116,15 +116,6 @@
 - 経路探索も同じ。
 - 説明文は `TXT_KEY_TRAIT_ENEMY_MOVE_COST_IN_BORDERS`
 
-## `TraitInfo/iRevengeCombatPercent`
-
-- ファイル: `CIV4TraitInfos.xml`
-- 自分の都市を一度でも征服したことのあるプレイヤーのユニットと戦うときの戦闘力 %。
-- 征服（`acquireCity` の `bConquest`）で都市を失ったとき、失った側の `CvPlayer` に奪った相手を記録する（`m_abCityConqueredBy`、セーブする。uiFlag 11。取り返しても消えない）。
-- 攻撃でも防御でも効く（`CvUnit::maxCombatStr` の防御側の計算で、両方の持ち主の分を足し引きする）。
-- 戦闘の勝率の内訳に「復讐（志向）」の行（`TXT_KEY_COMBAT_PLOT_REVENGE_MOD`）。
-- 説明文は `TXT_KEY_TRAIT_REVENGE_COMBAT`
-
 ## `TraitInfo/Conquest/bHeal`
 
 - ファイル: `CIV4TraitInfos.xml`
@@ -150,28 +141,15 @@
 - そのつど合計（`CvPlayer::getSummonDuration`）。
 - 説明文は `TXT_KEY_TRAIT_SUMMON_DURATION`
 
-## `TraitInfo/iCombatPercent`
-
-- ファイル: `CIV4TraitInfos.xml`
-- その志向を持つ間、そのプレイヤーの全ユニットの戦闘力 ○%（マイナスも可）。
-- 攻撃でも防御でも効く。
-- 昇進の `ConditionalCombat/iInBorders` と同じく `CvUnit::getExtraCombatPercent` に足すので、ユニットの説明の戦闘力と、戦闘の勝率の内訳にも含まれる。
-- 志向の値の合計をそのつど求める（`CvPlayer::getTraitCombatPercent`）ので、`ConditionalFreeTraits` で志向を付け外しすると、今いるユニットにもすぐ効く（ユニットを作ったときに付く昇進の組との違い。フランスの「無政府期間中の戦闘力」を `bAnarchy` で作るためのもの）。
-- セーブデータは変わらない。
-- 説明文 `TXT_KEY_TRAIT_COMBAT_PERCENT`（「全ユニットの戦闘力+25%」）。
-- Python は `CyPlayer.getTraitCombatPercent()`、`CvTraitInfo.getCombatPercent()`
-
-## `TraitInfo/iDefenseCombatPercent`、`iEnemyWarWearinessModifier`
+## `TraitInfo/iEnemyWarWearinessModifier`
 
 - ファイル: `CIV4TraitInfos.xml`
 - ガンジーの「非暴力不服従」。
-- `iDefenseCombatPercent`: そのプレイヤーのユニットが防衛するときの戦闘力 ○%（`CvUnit::maxCombatStr` の防衛側の補正。志向の値の合計 `CvPlayer::getTraitDefenseCombatPercent`、その都度合計する）。
-- 戦闘の勝率の説明の防衛側に「防衛（志向）」の行（`TXT_KEY_COMBAT_PLOT_TRAIT_DEFENSE_MOD`）。
+- 防衛時の戦闘力（旧 `iDefenseCombatPercent`）は 2026-11-29 に昇進の `ConditionalCombat/iDefense` に移した。
 - `iEnemyWarWearinessModifier`（建物の同名タグと同じ。ゼウス像）: そのプレイヤーのチームと交戦中のチームが、このチームとの戦争で受ける厭戦感情 ○%。
 - BtS のチームの値（`CvTeam::changeEnemyWarWearinessModifier`。セーブに入る）に `processTrait` で足し引きする。
 - 永久同盟でチームが変わるときは、志向の分も新しいチームへ移す（`CvPlayer::setTeam`）。
-- 説明文は `TXT_KEY_TRAIT_DEFENSE_COMBAT_PERCENT`、建物の `TXT_KEY_BUILDING_ENEMY_WAR_WEAR`。
-- Python は `CyPlayer.getTraitDefenseCombatPercent()`、`CvTraitInfo` の同名の関数
+- 説明文は建物の `TXT_KEY_BUILDING_ENEMY_WAR_WEAR`。
 
 ## `TraitInfo/iMaxExperienceAfterUpgrade`、`iExpOutsideBordersChange`
 
@@ -311,22 +289,3 @@
 - 昇進はどう得たかを見ずに外すので、この用途だけの状態の昇進（`UnitCombats` が空）を使う。
 - 説明文は組ごとに 1 行 `TXT_KEY_TRAIT_STACK_PROMOTION`（「検証用学派Bと同じタイルにいる白兵戦ユニット: 検証用随行」。ユニットクラスは `TXT_KEY_OR` でつなぐ。兵科の省略時は `TXT_KEY_TRAIT_STACK_PROMOTION_UNITS`「ユニット」）。
 - Python: `CvTraitInfo.getNumStackPromotionSets()`、`getStackPromotionSetNumUnitClasses(i)`・`getStackPromotionSetUnitClass(i, j)`、`getStackPromotionSetNumPromotions(i)`・`getStackPromotionSetPromotion(i, j)`、`getStackPromotionSetNumUnitCombats(i)`・`getStackPromotionSetUnitCombat(i, j)`
-
-## `TraitInfo/AttitudeCombatPercents`
-
-- ファイル: `CIV4TraitInfos.xml`
-- 2026-11-26。ナポレオンの「対仏大同盟」（嫌われるほど強い）。
-- `<AttitudeCombatPercent>`（`AttitudeType`・`iCombatPercent`）を何個でも書き、最後に `<iMaxPercent>`（省略可。省略すると -1 = 上限なし）を書く。
-- その志向を持つ間、そのプレイヤーの全ユニットの戦闘力が、自分にその態度を持つ AI の文明 1 つにつき ○%（マイナスも可）。攻撃でも防御でも効く。
-- 数えるのは、生きていて出会っている AI の文明。人間・蛮族・自分のチームのメンバーは数えない。態度は外交画面に出るもの（`AI_getAttitude` の既定。属国は友好的になる）。
-- 志向ごとに合計してから `iMaxPercent` で頭打ちにし、志向どうしを足す。
-- 戦闘のたびに計算すると重いので、態度ごとの文明の数を `CvPlayer::m_aiAttitudeCombatCount` に持つ（`CvPlayer::updateAttitudeCombatCounts`）。数え直すのは次のとき:
-  - そのプレイヤーのターンの初め（`CvPlayer::doTurn`）
-  - 宣戦と講和のあと、全プレイヤー（`CvTeam::declareWar`・`makePeace`。宣戦は「宣戦された」の記憶が付いたあとなので、宣戦した直後の攻撃から効く）
-  - その志向を得た・失ったとき（`CvPlayer::processTrait`）
-  - それ以外の態度の変化（要求を断る、宗教・社会制度を変える、新しい文明と出会うなど）は次のターンの初めまで待つ
-- 数はセーブに入る（`CvPlayer` の `uiFlag` 20）。ロードのときに数え直すと、ターンの途中のセーブの前後で戦闘力が変わるため。古いセーブでは次のターンの初めまで 0。
-- `CvUnit::getExtraCombatPercent` に足す（`CvPlayer::getAttitudeCombatPercent`）。ユニットの説明の「戦闘力 +X%」に「（うち AI の態度から+X%）」（`TXT_KEY_UNIT_ATTITUDE_COMBAT_NOW`）。
-- 戦闘の勝率の内訳では「戦闘力により」の行から除き、態度ごとに 1 行「「いらだっている」の文明より: +10%」（`TXT_KEY_COMBAT_PLOT_ATTITUDE_STRENGTH`）。上限で削られた分は「上限を超えた分: -X%」（`TXT_KEY_COMBAT_PLOT_ATTITUDE_CAP`）。
-- 説明文は態度ごとに `TXT_KEY_TRAIT_ATTITUDE_COMBAT_PERCENT`（「激怒している AI の文明 1 つにつき全ユニットの戦闘力+20%」）、上限は `TXT_KEY_TRAIT_ATTITUDE_COMBAT_MAX_PERCENT`（「AI の態度による戦闘力は最大+60%」）。
-- Python: `CvTraitInfo.getAttitudeCombatPercent(eAttitude)`・`getAttitudeCombatMaxPercent()`、`CyPlayer.getAttitudeCombatCount(eAttitude)`・`getAttitudeCombatPercent()`

@@ -636,6 +636,18 @@ public:
 	int getStrongerEnemyCombatPercent() const;				// Exposed to Python
 	// iFormerMasterCombatPercent (added by this mod): combat % against the current and former masters of the team
 	int getFormerMasterCombatPercent() const;				// Exposed to Python
+	// ConditionalCombat/iRevenge (added by this mod): combat % against the players that have conquered a city of the owner
+	int getRevengeCombatPercent() const;					// Exposed to Python
+	// ConditionalCombat/iDefense (added by this mod): combat % when the unit defends
+	int getDefenseCombatPercent() const;					// Exposed to Python
+	// ConditionalCombat/AttitudeCombatPercents (added by this mod): combat % for each AI player with the attitude toward the
+	// owner (CvPlayer::getAttitudeCombatCount); iMaxPercent caps the total of the promotion (-1: no cap)
+	int getAttitudeCombatPercent(int eAttitude) const;		// Exposed to Python
+	int getAttitudeCombatMaxPercent() const;				// Exposed to Python
+	bool isAttitudeCombat() const;							// has AttitudeCombatPercents
+	// ConditionalCombat/iAnarchy, iGoldenAge (added by this mod): combat % while the owner is in anarchy / a golden age
+	int getAnarchyCombatPercent() const;					// Exposed to Python
+	int getGoldenAgeCombatPercent() const;					// Exposed to Python
 	// iCombatGoldPerStrength (added by this mod): gold for a win, a % of the base strength of the loser's unit type
 	int getCombatGoldPerStrength() const;					// Exposed to Python
 	// bRiverAttack (added by this mod): a ship with bRiverNavigation may attack (and capture) land units on river plots
@@ -779,6 +791,12 @@ protected:
 	int m_iStrongerEnemyCombatPercent;		// added by this mod
 	int m_iCombatGoldPerStrength;			// added by this mod
 	int m_iFormerMasterCombatPercent;		// added by this mod
+	int m_iRevengeCombatPercent;			// added by this mod
+	int m_iDefenseCombatPercent;			// added by this mod
+	std::vector<int> m_aiAttitudeCombatPercent;	// added by this mod: [attitude], empty when not set
+	int m_iAttitudeCombatMaxPercent;		// added by this mod: -1 = no cap
+	int m_iAnarchyCombatPercent;			// added by this mod
+	int m_iGoldenAgeCombatPercent;			// added by this mod
 	bool m_bRiverAttack;					// added by this mod
 	bool m_bForcedLabor;					// added by this mod
 
@@ -5109,7 +5127,6 @@ public:
 	int getGreatPeopleClassRateModifier(int iUnitClass) const;	// Exposed to Python
 	bool isAnyGreatPeopleClassRateModifier() const;
 	int getEnemyMoveCostInBorders() const;			// Exposed to Python
-	int getRevengeCombatPercent() const;			// Exposed to Python
 	int getSpecialBuildingProductionModifier(int iSpecialBuilding) const;	// Exposed to Python
 	int getKnownTechCostModifier() const;			// Exposed to Python
 	int getKnownTechCostLimit() const;				// Exposed to Python
@@ -5163,7 +5180,6 @@ public:
 	int getAttitudeChange() const;			// Exposed to Python (added by this mod)
 	int getDenounceAttitudeChange() const;	// Exposed to Python (added by this mod)
 	int getRouteMovementModifierInBorders() const;	// Exposed to Python (added by this mod)
-	int getCombatPercent() const;			// Exposed to Python (added by this mod)
 	int getHappinessPerReligion() const;		// Exposed to Python (added by this mod)
 	int getCommercePerReligion(int i) const;	// Exposed to Python (added by this mod)
 	int getCommercePercentPerReligion(int i) const;	// Exposed to Python (added by this mod)
@@ -5191,10 +5207,6 @@ public:
 	int getFeatureConversionFrom(int i) const;		// Exposed to Python
 	int getFeatureConversionTo(int i) const;		// Exposed to Python
 	int getFeatureConversionChance(int i) const;	// Exposed to Python
-	int getDefenseCombatPercent() const;		// Exposed to Python (added by this mod)
-	int getAttitudeCombatPercent(int eAttitude) const;	// Exposed to Python (AttitudeCombatPercents, added by this mod)
-	int getAttitudeCombatMaxPercent() const;	// Exposed to Python (AttitudeCombatPercents/iMaxPercent, added by this mod)
-	bool isAttitudeCombat() const;			// has AttitudeCombatPercents (added by this mod)
 	int getWorldWonderCommerceChange(int i) const;	// Exposed to Python (added by this mod)
 	int getGlobalWorldWonderCommerceChange(int i) const;	// Exposed to Python (added by this mod)
 	int* getWorldWonderCommerceChangeArray() const;	// added by this mod
@@ -5560,7 +5572,6 @@ protected:
 	int m_iStateReligionBuildingProductionModifier;	// added by this mod
 	int m_iStateReligionFreeExperience;	// added by this mod
 	int m_iEnemyMoveCostInBorders;	// added by this mod
-	int m_iRevengeCombatPercent;	// added by this mod
 	int m_iKnownTechCostModifier;	// added by this mod
 	int m_iKnownTechCostLimit;	// added by this mod
 	bool m_bConquestHeal;	// added by this mod
@@ -5607,7 +5618,6 @@ protected:
 	int m_iAttitudeChange;	// added by this mod
 	int m_iDenounceAttitudeChange;	// added by this mod
 	int m_iRouteMovementModifierInBorders;	// added by this mod
-	int m_iCombatPercent;	// added by this mod
 	int m_iHappinessPerReligion;	// added by this mod
 	int* m_paiCommercePerReligion;	// added by this mod: [commerce]
 	int* m_paiCommercePercentPerReligion;	// added by this mod: [commerce]
@@ -5632,9 +5642,6 @@ protected:
 	std::vector<int> m_aiFeatureConversionFrom;	// FeatureConversions (added by this mod)
 	std::vector<int> m_aiFeatureConversionTo;
 	std::vector<int> m_aiFeatureConversionChance;
-	int m_iDefenseCombatPercent;	// added by this mod
-	std::vector<int> m_aiAttitudeCombatPercent;	// added by this mod: per attitude, empty when not set
-	int m_iAttitudeCombatMaxPercent;	// added by this mod: -1 = no cap
 	int* m_paiWorldWonderCommerceChange;	// added by this mod: [commerce]
 	int* m_paiGlobalWorldWonderCommerceChange;	// added by this mod: [commerce]
 	int m_iEnemyWarWearinessModifier;	// added by this mod

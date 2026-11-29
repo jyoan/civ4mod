@@ -116,7 +116,6 @@ m_iStateReligionUnitProductionModifier(0),
 m_iStateReligionBuildingProductionModifier(0),
 m_iStateReligionFreeExperience(0),
 m_iEnemyMoveCostInBorders(0),
-m_iRevengeCombatPercent(0),
 m_iKnownTechCostModifier(0),
 m_iKnownTechCostLimit(0),
 m_bConquestHeal(false),
@@ -157,7 +156,6 @@ m_iTechCostModifier(0),
 m_iAttitudeChange(0),
 m_iDenounceAttitudeChange(0),
 m_iRouteMovementModifierInBorders(0),
-m_iCombatPercent(0),
 m_iHappinessPerReligion(0),
 m_paiCommercePerReligion(NULL),
 m_paiCommercePercentPerReligion(NULL),
@@ -168,8 +166,6 @@ m_bOtherReligionsToCapital(false),
 m_bNoForeignCultureAnger(false),
 m_iWonderGreatPeopleTurns(0),
 m_iWonderProductionCulturePercent(0),
-m_iDefenseCombatPercent(0),
-m_iAttitudeCombatMaxPercent(-1),
 m_paiWorldWonderCommerceChange(NULL),
 m_paiGlobalWorldWonderCommerceChange(NULL),
 m_iEnemyWarWearinessModifier(0),
@@ -996,12 +992,6 @@ int CvTraitInfo::getEnemyMoveCostInBorders() const
 	return m_iEnemyMoveCostInBorders;
 }
 
-// iRevengeCombatPercent (added by this mod): combat % against the players that have conquered a city of the player
-int CvTraitInfo::getRevengeCombatPercent() const
-{
-	return m_iRevengeCombatPercent;
-}
-
 // SpecialBuildingProductionModifiers (added by this mod): production % of the buildings of a special building type
 int CvTraitInfo::getSpecialBuildingProductionModifier(int iSpecialBuilding) const
 {
@@ -1369,13 +1359,6 @@ int CvTraitInfo::getRouteMovementModifierInBorders() const
 	return m_iRouteMovementModifierInBorders;
 }
 
-// iCombatPercent (added by this mod): combat % of all the units of the player while it has the trait, in attack and defense
-// (CvUnit::getExtraCombatPercent). Summed when asked, so a trait given and taken by conditions changes the existing units
-int CvTraitInfo::getCombatPercent() const
-{
-	return m_iCombatPercent;
-}
-
 // iHappinessPerReligion and CommercePerReligion (added by this mod): happiness and commerce of each city of the player for each
 // religion in the city (CvCity::getTraitReligionHappiness, getTraitReligionCommerce)
 int CvTraitInfo::getHappinessPerReligion() const
@@ -1507,32 +1490,6 @@ int CvTraitInfo::getFeatureConversionTo(int i) const
 int CvTraitInfo::getFeatureConversionChance(int i) const
 {
 	return (i > -1 && i < (int)m_aiFeatureConversionChance.size()) ? m_aiFeatureConversionChance[i] : 0;
-}
-
-// iDefenseCombatPercent (added by this mod): combat % of the units of the player when they defend (CvUnit::maxCombatStr)
-int CvTraitInfo::getDefenseCombatPercent() const
-{
-	return m_iDefenseCombatPercent;
-}
-
-// AttitudeCombatPercents (added by this mod): combat % of all the units of the player for each AI player (alive, met, not
-// barbarian, not on the team of the player) with this attitude toward the player, counted at the start of the turn of the
-// player and when a war is declared or peace is made (CvPlayer::updateAttitudeCombatCounts, CvPlayer::getAttitudeCombatPercent)
-int CvTraitInfo::getAttitudeCombatPercent(int eAttitude) const
-{
-	return (eAttitude >= 0 && eAttitude < (int)m_aiAttitudeCombatPercent.size()) ? m_aiAttitudeCombatPercent[eAttitude] : 0;
-}
-
-// AttitudeCombatPercents/iMaxPercent (added by this mod): the cap of the total of AttitudeCombatPercents of this trait (-1: no
-// cap)
-int CvTraitInfo::getAttitudeCombatMaxPercent() const
-{
-	return m_iAttitudeCombatMaxPercent;
-}
-
-bool CvTraitInfo::isAttitudeCombat() const
-{
-	return !m_aiAttitudeCombatPercent.empty();
 }
 
 // WorldWonderCommerceChanges and GlobalWorldWonderCommerceChanges (added by this mod, as the tags of the buildings): commerce
@@ -3379,7 +3336,6 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iStateReligionUnitProductionModifier, "iStateReligionUnitProductionModifier");
 	pXML->GetChildXmlValByName(&m_iStateReligionBuildingProductionModifier, "iStateReligionBuildingProductionModifier");
 	pXML->GetChildXmlValByName(&m_iStateReligionFreeExperience, "iStateReligionFreeExperience");
-	pXML->GetChildXmlValByName(&m_iRevengeCombatPercent, "iRevengeCombatPercent");
 	// KnownTechCost: iModifier, iLimit (0 = no limit)
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "KnownTechCost"))
 	{
@@ -3439,7 +3395,6 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 		m_iGreatPeopleHurryUnitClass = szUnitClass.empty() ? NO_UNITCLASS : pXML->FindInInfoClass(szUnitClass);
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
-	pXML->GetChildXmlValByName(&m_iCombatPercent, "iCombatPercent");
 	// SpecialBuildingNotRequireds: the special buildings are loaded after the traits, so readPass3() finds them
 	readTypeStringValueList(pXML, "SpecialBuildingNotRequireds", "SpecialBuildingNotRequired", "SpecialBuildingType", "bNotRequired", m_aszSpecialBuildingNotRequiredTypes, m_aiSpecialBuildingNotRequiredValues);
 	pXML->GetChildXmlValByName(&m_bOtherReligionsToCapital, "bOtherReligionsToCapital");
@@ -3492,15 +3447,6 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 		}
 
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-	pXML->GetChildXmlValByName(&m_iDefenseCombatPercent, "iDefenseCombatPercent");
-	// AttitudeCombatPercents: any number of AttitudeCombatPercent (AttitudeType, iCombatPercent), then iMaxPercent (-1 when
-	// left out). The attitudes are loaded before the traits
-	readTypeValueList(pXML, "AttitudeCombatPercents", "AttitudeCombatPercent", "AttitudeType", "iCombatPercent", NUM_ATTITUDE_TYPES, m_aiAttitudeCombatPercent);
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "AttitudeCombatPercents"))
-	{
-		pXML->GetChildXmlValByName(&m_iAttitudeCombatMaxPercent, "iMaxPercent", -1);
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 	readCommerceChanges(pXML, "WorldWonderCommerceChanges", &m_paiWorldWonderCommerceChange);

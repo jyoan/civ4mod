@@ -1039,23 +1039,6 @@
 				</FreePromotionSet>
 			</FreePromotionSets>
 			<iSummonDuration>1</iSummonDuration>
-			<iDefenseCombatPercent>10</iDefenseCombatPercent>
-			<iRevengeCombatPercent>25</iRevengeCombatPercent>
-			<AttitudeCombatPercents>
-				<AttitudeCombatPercent>
-					<AttitudeType>ATTITUDE_FURIOUS</AttitudeType>
-					<iCombatPercent>20</iCombatPercent>
-				</AttitudeCombatPercent>
-				<AttitudeCombatPercent>
-					<AttitudeType>ATTITUDE_ANNOYED</AttitudeType>
-					<iCombatPercent>10</iCombatPercent>
-				</AttitudeCombatPercent>
-				<AttitudeCombatPercent>
-					<AttitudeType>ATTITUDE_CAUTIOUS</AttitudeType>
-					<iCombatPercent>5</iCombatPercent>
-				</AttitudeCombatPercent>
-				<iMaxPercent>60</iMaxPercent>
-			</AttitudeCombatPercents>
 			<iAllCityDefense>25</iAllCityDefense>
 			<iBombardDefense>50</iBombardDefense>
 			<bStackCityDefense>1</bStackCityDefense>
@@ -1331,7 +1314,6 @@
 			<Type>TRAIT_TEST_COND_ANARCHY</Type>
 			<Description>TXT_KEY_TRAIT_TEST_COND_ANARCHY</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TEST_COND_SHORT</ShortDescription>
-			<iCombatPercent>25</iCombatPercent>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_TEST_COND_NORMAL</Type>

@@ -249,3 +249,6 @@
 - 2026-11-29: 「どの指導者でも全文明を指導できる」オプションで、予約された指導者（選べない文明にしかいない指導者）がゲーム開始時の AI に付かないこと、FoundingVassal で参加した AI が自分の文明の指導者になることをゲーム内で確認した
 - 2026-11-29: 神聖ローマの帝国諸侯で、諸侯の 6 文明（シャルルマーニュのシナリオの絵）のどれかが参加し、指導者が封臣志向と基本志向 1 つを持つことをゲーム内で確認した
 - 2026-11-29: 昇進の XML で `Type`・`Description` 以外を省略できること（`PROMOTION_TEST_FORCED_LABOR` を 4 行にし、`Sound` なし）をゲーム内で確認した
+- 2026-11-29: 昇進の `ConditionalCombat/iRevenge`・`iDefense`（志向の `iRevengeCombatPercent`・`iDefenseCombatPercent` から移した）をゲーム内で確認した（昇進の説明と戦闘の勝率の内訳に出て、志向の説明から消えた）
+- 2026-11-29: 昇進の `ConditionalCombat/AttitudeCombatPercents`（志向から移した。態度ごとの文明の数は全プレイヤーで数える）をゲーム内で確認した
+- 2026-11-29: 昇進の `ConditionalCombat/iAnarchy`・`iGoldenAge`（無政府期間中・黄金期中だけの戦闘力。戦闘の勝率の内訳に「無政府状態」「黄金期」の行）をゲーム内で確認した
