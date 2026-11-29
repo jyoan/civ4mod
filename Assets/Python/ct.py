@@ -21,6 +21,8 @@
 #                    build, progress / time and turns left
 #   ct.corp(s)       corporation s (default CORPORATION_VOC): founded turn, headquarters, for each player the cities with it
 #                    (coastal ones in brackets) and its executives with unit AI and plot
+#   ct.ships(p)      ships of player p (default: every alive player) on land plots (a river with bRiverNavigation, a fort or
+#                    city with bInlandCanals): unit, unit AI, plot, what is there
 
 from CvPythonExtensions import *
 
@@ -263,6 +265,33 @@ def corp(szType = 'CORPORATION_VOC'):
 			lRows.append('  player %d %s: cities %d / %d (coastal %d / %d), executives %d' % (iPlayer, gc.getCivilizationInfo(pPlayer.getCivilizationType()).getType(), iHave, pPlayer.getNumCities(), iCoastalHave, iCoastal, len(lUnits)))
 			for szUnit in lUnits:
 				lRows.append('    ' + szUnit)
+	szText = '\n'.join(lRows)
+	show(szText)
+	print(szText)
+
+def ships(ePlayer = -1):
+	lRows = ['ships on land, turn %d' % gc.getGame().getGameTurn()]
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		pPlayer = gc.getPlayer(iPlayer)
+		if not pPlayer.isAlive() or (ePlayer >= 0 and iPlayer != ePlayer):
+			continue
+		(pUnit, iter) = pPlayer.firstUnit(False)
+		while pUnit:
+			pPlot = pUnit.plot()
+			if pUnit.getDomainType() == DomainTypes.DOMAIN_SEA and not pPlot.isWater():
+				szWhat = 'land'
+				if pPlot.isCity():
+					szWhat = 'city'
+					if not pPlot.isCoastalLand():
+						szWhat = 'inland city'
+				elif pPlot.getImprovementType() >= 0 and gc.getImprovementInfo(pPlot.getImprovementType()).isActsAsCity():
+					szWhat = 'fort'
+					if not pPlot.isCoastalLand():
+						szWhat = 'inland fort'
+				elif pPlot.isRiver():
+					szWhat = 'river'
+				lRows.append('player %d %s AI %d at (%d, %d) %s, owner %d' % (iPlayer, gc.getUnitInfo(pUnit.getUnitType()).getType(), pUnit.getUnitAIType(), pPlot.getX(), pPlot.getY(), szWhat, pPlot.getOwner()))
+			(pUnit, iter) = pPlayer.nextUnit(iter, False)
 	szText = '\n'.join(lRows)
 	show(szText)
 	print(szText)
