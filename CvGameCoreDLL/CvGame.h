@@ -134,6 +134,7 @@ public:
 
 	DllExport TeamTypes getActiveTeam() const;																		// Exposed to Python
 	bool isTraitBonusInGame(BonusTypes eBonus) const;				// added by this mod: PrereqOrTraits of the bonus
+	bool isTraitListInGame(const std::vector<int>& aiTraits) const;	// added by this mod
 	void updateTraitBonuses();										// added by this mod
 	void removeUnusedTraitBonuses();								// added by this mod
 	void doWanderingBonuses();										// added by this mod: iWanderTurns of the bonuses

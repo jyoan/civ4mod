@@ -1308,7 +1308,16 @@ void CvCityAI::AI_chooseProduction()
 			return;
 		}
 	}
-	
+
+	// Great people of a trait built with hammers (added by this mod): the better production cities, half of the time
+	if (!bDanger && (iProductionRank <= ((kPlayer.getNumCities() / 3) + 1)))
+	{
+		if (AI_chooseTraitGreatPerson(50))
+		{
+			return;
+		}
+	}
+
 	//minimal defense.
 	if (plot()->plotCount(PUF_isUnitAIType, UNITAI_CITY_DEFENSE, -1, getOwnerINLINE()) < (AI_minDefenders() + iPlotSettlerCount))
 	{
@@ -5026,7 +5035,8 @@ void CvCityAI::AI_updateBestBuild()
 							bool bIgnoreFeature = false;
 							if (pLoopPlot->getFeatureType() != NO_FEATURE)
 							{
-								if (GC.getBuildInfo(eBuild).isFeatureRemove(pLoopPlot->getFeatureType()))
+								// Not when MaintainFeatures of the traits keeps the feature (added by this mod, as FFH2)
+								if (GC.getBuildInfo(eBuild).isFeatureRemove(pLoopPlot->getFeatureType()) && !pLoopPlot->isBuildKeepsFeature(eBuild))
 								{
 									bIgnoreFeature = true;
 								}
@@ -6161,6 +6171,62 @@ bool CvCityAI::AI_chooseUnit(UnitTypes eUnit, UnitAITypes eUnitAI)
 }
 
 
+// A unit built with hammers that joins a city as a great person and needs a trait (PrereqOrTraits and GreatPeoples of the
+// unit; e.g. the thinkers of the Hundred Schools, added by this mod). The BtS AI never trains the great person unit AIs
+// (AI_unitValue gives them nothing). The cheapest one, with iOdds % chance. The unit then joins a city with its unit AI
+// (AI_join of CvUnitAI)
+bool CvCityAI::AI_chooseTraitGreatPerson(int iOdds)
+{
+	UnitTypes eBestUnit = NO_UNIT;
+	int iBestCost = MAX_INT;
+	int iI;
+	int iJ;
+
+	if (GC.getGameINLINE().getSorenRandNum(100, "AI choose trait great person") >= iOdds)
+	{
+		return false;
+	}
+
+	for (iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
+	{
+		UnitTypes eUnit = (UnitTypes)GET_PLAYER(getOwnerINLINE()).getCivilizationUnit(iI);
+		if (eUnit == NO_UNIT)
+		{
+			continue;
+		}
+
+		CvUnitInfo& kUnit = GC.getUnitInfo(eUnit);
+		if (kUnit.getNumPrereqOrTraits() <= 0 || kUnit.getProductionCost() <= 0)
+		{
+			continue;
+		}
+
+		bool bJoins = false;
+		for (iJ = 0; iJ < GC.getNumSpecialistInfos(); iJ++)
+		{
+			if (kUnit.getGreatPeoples(iJ))
+			{
+				bJoins = true;
+				break;
+			}
+		}
+
+		if (bJoins && canTrain(eUnit) && getProductionNeeded(eUnit) < iBestCost)
+		{
+			iBestCost = getProductionNeeded(eUnit);
+			eBestUnit = eUnit;
+		}
+	}
+
+	if (eBestUnit == NO_UNIT)
+	{
+		return false;
+	}
+
+	return AI_chooseUnit(eBestUnit, (UnitAITypes)GC.getUnitInfo(eBestUnit).getDefaultUnitAIType());
+}
+
+
 bool CvCityAI::AI_chooseDefender()
 {
 	if (plot()->plotCheck(PUF_isUnitAIType, UNITAI_CITY_SPECIAL, -1, getOwnerINLINE()) == NULL)
@@ -6244,7 +6310,8 @@ bool CvCityAI::AI_bestSpreadUnit(bool bMissionary, bool bExecutive, int iBaseCha
 				{
 					iRoll += 25;
 				}
-				else if (!kTeam.hasHolyCity(eReligion) && !(kPlayer.getStateReligion() == eReligion))
+				// Not lowered with traits that give something for each religion in a city (changed by this mod)
+				else if (!kTeam.hasHolyCity(eReligion) && !(kPlayer.getStateReligion() == eReligion) && kPlayer.AI_religionCountValue() <= 0)
 				{
 					iRoll /= 2;
 					if (kPlayer.isNoNonStateReligionSpread())
@@ -7808,7 +7875,8 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 
 					if (pPlot->getFeatureType() != NO_FEATURE)
 					{
-						if (GC.getBuildInfo(eBestTempBuild).isFeatureRemove(pPlot->getFeatureType()))
+						// Not when MaintainFeatures of the traits keeps the feature (added by this mod, as FFH2)
+						if (GC.getBuildInfo(eBestTempBuild).isFeatureRemove(pPlot->getFeatureType()) && !pPlot->isBuildKeepsFeature(eBestTempBuild))
 						{
 							bIgnoreFeature = true;
 
@@ -8044,7 +8112,8 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 						{
 							if (pPlot->getFeatureType() != NO_FEATURE)
 							{
-								if (GC.getBuildInfo(eBestTempBuild).isFeatureRemove(pPlot->getFeatureType()))
+								// Not when MaintainFeatures of the traits keeps the feature (added by this mod, as FFH2)
+								if (GC.getBuildInfo(eBestTempBuild).isFeatureRemove(pPlot->getFeatureType()) && !pPlot->isBuildKeepsFeature(eBestTempBuild))
 								{
 									iValue += pPlot->getFeatureProduction(eBestTempBuild, getTeam(), &pCity) * 2;
 									FAssert(pCity == this);
@@ -8117,7 +8186,8 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 
 					if (GC.getBuildInfo(eBuild).getImprovement() == NO_IMPROVEMENT)
 					{
-						if (GC.getBuildInfo(eBuild).isFeatureRemove(pPlot->getFeatureType()))
+						// Never clear a feature kept by MaintainFeatures of the traits (added by this mod, as FFH2)
+						if (GC.getBuildInfo(eBuild).isFeatureRemove(pPlot->getFeatureType()) && !GET_PLAYER(getOwnerINLINE()).isMaintainFeatures(pPlot->getFeatureType()))
 						{
 							if (GET_PLAYER(getOwnerINLINE()).canBuild(pPlot, eBuild))
 							{
@@ -8150,7 +8220,8 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
             eBuild = ((BuildTypes)iI);
             if (GC.getBuildInfo(eBuild).getImprovement() == NO_IMPROVEMENT)
             {
-                if (GC.getBuildInfo(eBuild).isFeatureRemove(pPlot->getFeatureType()))
+                // Never chop a feature kept by MaintainFeatures of the traits (added by this mod, as FFH2)
+                if (GC.getBuildInfo(eBuild).isFeatureRemove(pPlot->getFeatureType()) && !GET_PLAYER(getOwnerINLINE()).isMaintainFeatures(pPlot->getFeatureType()))
                 {
                     if (GET_PLAYER(getOwnerINLINE()).canBuild(pPlot, eBuild))
                     {

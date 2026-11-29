@@ -164,6 +164,7 @@ protected:
 	bool AI_chooseUnit(UnitAITypes eUnitAI = NO_UNITAI);
 	bool AI_chooseUnit(UnitTypes eUnit, UnitAITypes eUnitAI);
 	
+	bool AI_chooseTraitGreatPerson(int iOdds);	// added by this mod
 	bool AI_chooseDefender();
 	bool AI_chooseLeastRepresentedUnit(UnitTypeWeightArray &allowedTypes);
 	bool AI_chooseBuilding(int iFocusFlags = 0, int iMaxTurns = MAX_INT, int iMinThreshold = 0);

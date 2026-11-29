@@ -2010,6 +2010,9 @@
 			<ImprovementPillage/>
 			<ImprovementUpgrade/>
 			<iUniqueChance>100</iUniqueChance>
+			<PrereqOrTraits>
+				<TraitType>TRAIT_TEST</TraitType>
+			</PrereqOrTraits>
 			<TechYieldChanges/>
 			<RouteYieldChanges/>
 			<bGraphicalOnly>0</bGraphicalOnly>
@@ -2086,6 +2089,9 @@
 			<ImprovementPillage/>
 			<ImprovementUpgrade/>
 			<iUniqueChance>100</iUniqueChance>
+			<PrereqOrTraits>
+				<TraitType>TRAIT_TEST</TraitType>
+			</PrereqOrTraits>
 			<bImpassable>1</bImpassable>
 			<TechYieldChanges/>
 			<RouteYieldChanges/>
@@ -2159,6 +2165,9 @@
 			<ImprovementPillage/>
 			<ImprovementUpgrade/>
 			<iUniqueChance>100</iUniqueChance>
+			<PrereqOrTraits>
+				<TraitType>TRAIT_TEST</TraitType>
+			</PrereqOrTraits>
 			<TechYieldChanges/>
 			<RouteYieldChanges/>
 			<bGraphicalOnly>0</bGraphicalOnly>

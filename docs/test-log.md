@@ -212,3 +212,5 @@
 - 2026-11-29: 昇進の `ConditionalCombat/iRevenge`・`iDefense`（志向の `iRevengeCombatPercent`・`iDefenseCombatPercent` から移した）をゲーム内で確認した（昇進の説明と戦闘の勝率の内訳に出て、志向の説明から消えた）
 - 2026-11-29: 昇進の `ConditionalCombat/AttitudeCombatPercents`（志向から移した。態度ごとの文明の数は全プレイヤーで数える）をゲーム内で確認した
 - 2026-11-29: 昇進の `ConditionalCombat/iAnarchy`・`iGoldenAge`（無政府期間中・黄金期中だけの戦闘力。戦闘の勝率の内訳に「無政府状態」「黄金期」の行）をゲーム内で確認した
+- 2026-11-29: AI の判断（better_trait_mod の AI を観戦モードで確認）: `GreatPeopleHurry` の偉人の購入（`CvPlayerAI::AI_doGreatPeopleHurry`。観戦中は購入の通知が観戦者にも出る）、`iMinCityRangeChange`・`NearbyCityCommerce` を持つ文明の都市の密集（`AI_foundValue`。自分の都市と重なるタイルは半分と数える）、`MaintainFeatures` の地形の特徴を伐採しない（FFH2 と同じ形、`CvCityAI`）、前提の志向のある定住する偉人ユニットの生産（`CvCityAI::AI_chooseTraitGreatPerson`）と `bExclusiveSettle` の偉人を別々の都市に定住させる（`CvUnitAI::AI_join`）をゲーム内で確認した
+- 2026-11-29: 検証用データを検証用文明だけに絞ったこと（`TECH_TEST` の `bDisable`、蛮族が `bDisable` の技術を自動で得ない、ワールドビルダーの時代ごとの技術の付与から `bDisable` を外す、検証用建物 12 件と検証用ユニット 3 件の `PrereqOrTraits`）、マヤ暦の偉人の候補から前提の志向のあるユニットを外したこと、施設の `PrereqOrTraits`（検証用の名所が検証用文明のいないゲームに配置されない）をゲーム内で確認した

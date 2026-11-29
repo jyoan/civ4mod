@@ -3265,10 +3265,16 @@ TeamTypes CvGame::getActiveTeam() const
 // mod). The map is made before the players are, so this asks the slots; a slot with a random civilization or leader counts
 bool CvGame::isTraitBonusInGame(BonusTypes eBonus) const
 {
-	const CvBonusInfo& kBonus = GC.getBonusInfo(eBonus);
+	return isTraitListInGame(GC.getBonusInfo(eBonus).getPrereqOrTraitsVector());
+}
+
+// True if the list is empty or a civilization or leader in the game has one of the traits (added by this mod): see
+// isTraitBonusInGame. Also for PrereqOrTraits of the improvements with iUniqueChance (CvMapGenerator::addUniqueImprovements)
+bool CvGame::isTraitListInGame(const std::vector<int>& aiTraits) const
+{
 	int iI, iJ;
 
-	if (kBonus.getNumPrereqOrTraits() == 0)
+	if (aiTraits.empty())
 	{
 		return true;
 	}
@@ -3287,9 +3293,9 @@ bool CvGame::isTraitBonusInGame(BonusTypes eBonus) const
 				return true;
 			}
 
-			for (iJ = 0; iJ < kBonus.getNumPrereqOrTraits(); iJ++)
+			for (iJ = 0; iJ < (int)aiTraits.size(); iJ++)
 			{
-				if (GC.getCivilizationInfo(eCiv).hasTrait((TraitTypes)kBonus.getPrereqOrTraits(iJ)) || GC.getLeaderHeadInfo(eLeader).hasTrait((TraitTypes)kBonus.getPrereqOrTraits(iJ)))
+				if (GC.getCivilizationInfo(eCiv).hasTrait((TraitTypes)aiTraits[iJ]) || GC.getLeaderHeadInfo(eLeader).hasTrait((TraitTypes)aiTraits[iJ]))
 				{
 					return true;
 				}

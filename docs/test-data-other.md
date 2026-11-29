@@ -43,14 +43,14 @@
 
 - 複製元: 検証用建物
 - `iPlotRadius` 3（文化レベル未熟以上で）。
-- 前提の志向なし（どの文明も建てられる）・費用 20。
-- 検証用文明は志向で半径 3 になるので、建物の効果は他の文明（日本など）で確かめる
+- 前提の志向 `TRAIT_TEST`（2026-11-29 から。AI に作らせないため。ほかの文明で確かめるときは、ワールドビルダーで検証用技術を与える）・費用 20。
+- 検証用文明は志向で半径 3 になるので、建物の効果は他の文明（日本など）で確かめていた（確認済み）。確かめ直すときは、一時的に前提の志向を外す
 
 ## `BUILDING_TEST_CITY` / `BUILDINGCLASS_TEST_CITY`（検証用建物（新しい都市））
 
 - 複製元: 検証用建物（都市圏）
 - 都市圏の半径の代わりに、新しい都市の人口 +2・新しい都市に国教・占領した都市の反乱期間 +100%。
-- 前提の志向なし・費用 20。
+- 前提の志向 `TRAIT_TEST`（2026-11-29 から。AI に作らせないため。ほかの文明で確かめるときは、ワールドビルダーで検証用技術を与える）・費用 20。
 - 新しい都市は文化レベル発展途上から。
 - 志向と合わせると、検証用文明の新しい都市は人口 4（1 + 志向 1 + 建物 2）、反乱期間は +50%（-50 + 100）、文化レベルは発展途上（志向の未熟より高い方）。
 - 陳腐化していないものをどこかの都市に持つ間、博愛志向を得る（`FreeTraits`）。
@@ -61,7 +61,7 @@
 - 複製元: 検証用建物（新しい都市）
 - 新しい都市の効果の代わりに、前提「定住した偉大な商人 1 人 と 偉大な芸術家 1 人」（`PrereqAndSettledSpecialists`）と「定住した偉大な科学者 1 人 または 偉大な技術者 2 人」（`PrereqOrSettledSpecialists`）。
 - 効果はない。
-- 前提の志向なし・費用 20。
+- 前提の志向 `TRAIT_TEST`（2026-11-29 から。AI に作らせないため。ほかの文明で確かめるときは、ワールドビルダーで検証用技術を与える）・費用 20。
 - 偉人はワールドビルダーで置いて定住させる
 
 ## `BUILDING_TEST_PREREQ` / `BUILDINGCLASS_TEST_PREREQ`（検証用建物（前提））
@@ -69,8 +69,8 @@
 - 複製元: 検証用建物（偉人）
 - 偉人の前提の代わりに、前提「兵舎 または 穀物庫」（`PrereqOrBuildingClasses`）、「検証用建物（都市圏）がない」（`PrereqNotInCityBuildingClasses`）、人口 3 以上（`CityPrereqs/iPopulation`）、文化レベル未熟以上（`CityPrereqs/CultureLevel`）。
 - 効果はない。
-- 前提の志向なし・費用 20。
-- どの文明も兵舎と検証用建物（都市圏）を技術なしで建てられる
+- 前提の志向 `TRAIT_TEST`（2026-11-29 から。AI に作らせないため。ほかの文明で確かめるときは、ワールドビルダーで検証用技術を与える）・費用 20。
+- 兵舎と検証用建物（都市圏）は技術なしで建てられる
 
 ## `BUILDING_TEST_PREREQ_PLOT` / `BUILDINGCLASS_TEST_PREREQ_PLOT`（検証用建物（都市圏の前提））
 
@@ -78,7 +78,7 @@
 - 前提の代わりに、都市圏に「丘陵 または 山岳」（`CityPrereqs/OrTerrains`）、「森 または ジャングル」（`CityPrereqs/OrFeatures`）、「鉄 または 銅」（`CityPrereqs/RawVicinityBonuses`）、「開発済みの鉄 または 銅」（`CityPrereqs/VicinityBonuses`）、「農場 または 小屋」（`CityPrereqs/OrImprovements`）。
 - はじめの 3 つを満たすまで一覧に出ず、残り 2 つを満たすまで灰色。
 - 効果はない。
-- 前提の志向なし・費用 20。
+- 前提の志向 `TRAIT_TEST`（2026-11-29 から。AI に作らせないため。ほかの文明で確かめるときは、ワールドビルダーで検証用技術を与える）・費用 20。
 - タイルと資源はワールドビルダーで置く
 
 ## `BUILDING_TEST_PREREQ_CIVIC` / `BUILDINGCLASS_TEST_PREREQ_CIVIC`（検証用建物（社会制度の前提））
@@ -86,46 +86,47 @@
 - 複製元: 検証用建物（前提）
 - 前提の代わりに、「原始部族社会 と 精霊崇拝」（`PrereqAndCivics`。初期の社会制度なので最初は満たす）と「世襲統治 または 検証用社会制度」（`PrereqOrCivics`）。
 - 効果はない。
-- 前提の志向なし・費用 20。
+- 前提の志向 `TRAIT_TEST`（2026-11-29 から。AI に作らせないため。ほかの文明で確かめるときは、ワールドビルダーで検証用技術を与える）・費用 20。
 - 検証用文明なら検証用社会制度を技術なしで採用できる
 
 ## `BUILDING_TEST_GROWTH` / `BUILDINGCLASS_TEST_GROWTH`（検証用建物（成長））
 
 - 複製元: 検証用建物（前提）
-- 前提なし（どの文明も最初から建てられる）・費用 20。
+- 前提の建物などはない。前提の志向 `TRAIT_TEST`（2026-11-29 から。AI に作らせないため。ほかの文明で確かめるときは、ワールドビルダーで検証用技術を与える）・費用 20。
 - 技術で伸びる効果: `TECH_POTTERY` で金 +2・研究 +1、`TECH_MINING` で生産 +2、`TECH_MYSTICISM` で幸福 +2、`TECH_MASONRY` で不幸 +1（幸福 -1）、`TECH_HUNTING` で衛生 +2、`TECH_THE_WHEEL` で不衛生 +1（衛生 -1）、`TECH_WRITING` で科学者の枠 +1。
 - 完成すると資金 +30（`PyOnBuilt`: `gainGold(pPlayer, 30)`）
 
 ## `BUILDING_TEST_GROWTH_BONUS` / `BUILDINGCLASS_TEST_GROWTH_BONUS`（検証用建物（資源で成長））
 
 - 複製元: 検証用建物（成長）
-- 前提なし・費用 20。
+- 前提の志向 `TRAIT_TEST`（2026-11-29 から。AI に作らせないため。ほかの文明で確かめるときは、ワールドビルダーで検証用技術を与える）・費用 20。
 - 銅を使えると金 +2（`BonusCommerceChanges`）、鉄を使えると生産 +1（`BonusYieldChanges`）、都市圏に鉄が開発済みなら食料 +2（`VicinityBonusYieldChanges`）。
 - 鉄の鉱山を道路でつながないと、都市圏の分だけが効く
 
 ## `BUILDING_TEST_GROWTH_POP` / `BUILDINGCLASS_TEST_GROWTH_POP`（検証用建物（人口で成長））
 
 - 複製元: 検証用建物（成長）
-- 前提なし・費用 20。
+- 前提の志向 `TRAIT_TEST`（2026-11-29 から。AI に作らせないため。ほかの文明で確かめるときは、ワールドビルダーで検証用技術を与える）・費用 20。
 - 人口 2 につき幸福 +1（`iHappinessPercentPerPopulation` 50）、人口 4 につき不衛生 +1（`iHealthPercentPerPopulation` -25）
 
 ## `BUILDING_TEST_GROWTH_GLOBAL` / `BUILDINGCLASS_TEST_GROWTH_GLOBAL`（検証用建物（全都市の商業））
 
 - 複製元: 検証用建物（成長）
-- 前提なし・費用 20。
+- 前提の志向 `TRAIT_TEST`（2026-11-29 から。AI に作らせないため。ほかの文明で確かめるときは、ワールドビルダーで検証用技術を与える）・費用 20。
 - 持つ間、全都市の兵舎 1 つにつき金 +1、検証用建物（都市圏）1 つにつき研究 +2（`GlobalBuildingExtraCommerces`）。
 - `TECH_WRITING` で陳腐化する（陳腐化で効果が消えることの確認用）
 
 ## `BUILDING_TEST_MISERY` / `BUILDINGCLASS_TEST_MISERY`（検証用建物（怒りの恩恵））
 
 - 複製元: 検証用建物（全都市の商業）
-- 前提なし・費用 20。
+- 前提の志向 `TRAIT_TEST`（2026-11-29 から。AI に作らせないため。ほかの文明で確かめるときは、ワールドビルダーで検証用技術を与える）・費用 20。
 - 怒っている市民 1 人につき生産 +1（`AngryYieldChanges`）、不衛生 1 につき金 +2（`UnhealthyCommerceChanges`）
 
 ## `BUILDING_TEST_GRANARY`（検証用穀物庫）
 
 - 複製元: 穀物庫
 - クラスは穀物庫のまま。
+- 前提の志向 `TRAIT_TEST`（2026-11-29 から）。
 - 費用 30。
 - 検証用志向の固有建造物
 
@@ -134,9 +135,10 @@
 - 複製元: 神秘主義
 - 技術ツリーの 1 列目の空き（`iGridX` 1・`iGridY` 9）。
 - 前提なし・費用 10・古代。
-- 交換できない・小屋から出ない（`bTrade` / `bGoodyTech` 0）・AI 評価 -10000。
+- 研究できない（`bDisable`。2026-11-29 から。蛮族が自動で得たり、ワールドビルダーの時代ごとの付与に入ったりしないように）・交換できない・小屋から出ない（`bTrade` / `bGoodyTech` 0）・AI 評価 -10000。
+- 与えるときはワールドビルダーで 1 つずつ選ぶ
 - チームが持つ間、検証用志向を得る（`FreeTraits`）。
-- 日本などで研究すると検証用志向の効果がすべて付く（検証用文明は元から持つので変わらない）。
+- 日本などに与えると検証用志向の効果がすべて付く（検証用文明は元から持つので変わらない）。
 - 得ると資金 +20、最初に得たチームなら +50（`PyOnDiscovered`: `gainGold(pPlayer, 20 + 30 * bFirst)`）
 
 ## `TECH_TEST_DIPLOMACY`（検証用技術（外交））
@@ -200,6 +202,7 @@
 
 - 複製元: 検証用施設（トンネル）
 - どれも `iUniqueChance` 100、`bPermanent` 1。
+- どれも `PrereqOrTraits` `TRAIT_TEST`（2026-11-29 から）: 検証用文明がゲームにいるときだけ配置される。いないゲーム（better_trait_mod のふつうのゲームなど）には出ない
 - 名所は草原と平原で食料 +2・商業 +3（砦の見た目）。
 - 自然遺産は草原と平原で `bImpassable`、生産 +2・商業 +4（風車の見た目）。
 - 名峰は山岳で商業 +6（水車の見た目）
@@ -285,7 +288,8 @@
 - 前提技術・資源なし。
 - A は B にだけアップグレードできる（1 ターン目からアップグレード関連を試せる）。
 - AI 評価 -10000。
-- B だけ前提の志向 `TRAIT_TEST` または `TRAIT_AGGRESSIVE`（「どれか 1 つ」の確認用。攻撃志向の徳川の日本でも作れる）。
+- B は前提の志向 `TRAIT_TEST` または `TRAIT_AGGRESSIVE`（「どれか 1 つ」の確認用。攻撃志向の徳川の日本でも作れる）。
+- A は前提の志向 `TRAIT_TEST`（2026-11-29 から。それまでは前提がなく、蛮族や AI が作っていた）。検証用文明は B を作れるので、A は生産候補に出ない
 - B を作れる文明では A は生産候補に出ない（BtS の仕様: アップグレード先がすべて作れるユニットは候補から外れる。`CvCity::canTrain` → `allUpgradesAvailable`）。
 - A のアップグレードは検証用文明の開始ユニットで試す。
 - A は検証用資源 1 つにつき戦闘力 +1（`BonusAffinities`）。
@@ -354,7 +358,7 @@
 - アップグレードなし。
 - 前提に人口 3 以上（`CityPrereqs/iPopulation`）、文化レベル未熟以上（`CityPrereqs/CultureLevel`）。
 - 満たすまで生産の一覧に灰色で出る。
-- 前提技術・資源・志向なし。
+- 前提技術・資源なし。前提の志向 `TRAIT_TEST`（2026-11-29 から。AI に作らせないため）。
 - AI 評価 -10000
 
 ## `UNIT_TEST_PREREQ_PLOT` / `UNITCLASS_TEST_PREREQ_PLOT`（検証用ユニット（都市圏の前提））
@@ -363,6 +367,7 @@
 - アップグレードなし。
 - 前提に都市圏の「丘陵 または 山岳」（`CityPrereqs/OrTerrains`）、「森 または ジャングル」（`CityPrereqs/OrFeatures`）、「鉄 または 銅」（`CityPrereqs/RawVicinityBonuses`）、「開発済みの鉄 または 銅」（`CityPrereqs/VicinityBonuses`）、「農場 または 小屋」（`CityPrereqs/OrImprovements`）。
 - はじめの 3 つを満たすまで一覧に出ず、残り 2 つを満たすまで灰色。
+- 前提の志向 `TRAIT_TEST`（2026-11-29 から。AI に作らせないため）。
 - タイルと資源はワールドビルダーで置く
 
 ## `PROMOTION_TEST`（検証用昇進）

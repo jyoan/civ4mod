@@ -469,13 +469,15 @@ def calendarCyclesEnded(iCycleYears, iCycleEndYear):
 	return max(0, iYear / iCycleYears - iOldYear / iCycleYears)
 
 def greatPeopleUnitClasses():
-	"The unit classes whose default unit can join a city as a great person (GreatPeoples of CIV4UnitInfos.xml), in the order of CIV4UnitClassInfos.xml (at most GREAT_PERSON_CHOICE_BITS)"
+	"The unit classes whose default unit can join a city as a great person (GreatPeoples of CIV4UnitInfos.xml), in the order of CIV4UnitClassInfos.xml (at most GREAT_PERSON_CHOICE_BITS). Not a unit with PrereqOrTraits: it belongs to the civilizations with the trait (e.g. thinkers built with hammers, test units)"
 	lUnitClasses = []
 	for iUnitClass in range(gc.getNumUnitClassInfos()):
 		eUnit = gc.getUnitClassInfo(iUnitClass).getDefaultUnitIndex()
 		if eUnit == -1:
 			continue
 		kUnit = gc.getUnitInfo(eUnit)
+		if kUnit.getNumPrereqOrTraits() > 0:
+			continue
 		for iSpecialist in range(gc.getNumSpecialistInfos()):
 			if kUnit.getGreatPeoples(iSpecialist):
 				lUnitClasses.append(iUnitClass)

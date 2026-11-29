@@ -59,6 +59,9 @@ public:
 	void AI_doTurnUnitsPre();
 	void AI_doTurnUnitsPost();
 	void AI_doSpells();
+	void AI_doGreatPeopleHurry();	// added by this mod
+	int AI_nearbyCityFoundValue(int iX, int iY) const;	// added by this mod
+	int AI_religionCountValue() const;	// added by this mod
 
 	void AI_doPeace();
 

@@ -3536,6 +3536,9 @@ public:
 	void setImprovementPillage(int i);
 	int getImprovementUpgrade() const;				// Exposed to Python
 	int getUniqueChance() const;					// Exposed to Python: iUniqueChance (added by this mod)
+	int getNumPrereqOrTraits() const;				// Exposed to Python: PrereqOrTraits (added by this mod)
+	int getPrereqOrTraits(int i) const;				// Exposed to Python
+	const std::vector<int>& getPrereqOrTraitsVector() const;
 	bool isImpassable() const;					// Exposed to Python: bImpassable (added by this mod)
 	// AdjacentImprovementYieldChanges, AdjacentFeatureYieldChanges, iUniqueRange, iMaxPerCity, iMaxPerPlayer (added by this mod)
 	int getAdjacentImprovementYieldChange(int iImprovement, int iYield) const;	// Exposed to Python
@@ -3642,6 +3645,7 @@ protected:
 	bool m_bMakesPassable;
 	int m_iPassageMoveCost;
 	int m_iUniqueChance;
+	std::vector<int> m_aiPrereqOrTraits;	// added by this mod
 	bool m_bImpassable;
 	std::vector< std::vector<int> > m_aaiAdjacentImprovementYieldChange;	// [improvement][yield], empty when not set (added by this mod)
 	std::vector< std::vector<int> > m_aaiAdjacentFeatureYieldChange;	// [feature][yield], empty when not set (added by this mod)

@@ -358,6 +358,7 @@ void CvPlayerAI::AI_doTurnPost()
 	}
 
 	AI_doDiplo();
+	AI_doGreatPeopleHurry();	// GreatPeopleHurry of the traits (added by this mod)
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                       06/16/09                                jdog5000      */
 /*                                                                                              */
@@ -537,6 +538,140 @@ void CvPlayerAI::AI_doTurnUnitsPost()
 /* UNOFFICIAL_PATCH                        END                                                  */
 /************************************************************************************************/
 
+}
+
+
+// The value for the AI of one more religion in one of its cities by the traits that give something for each religion in
+// a city (added by this mod): HappinessPerReligion, CommercePerReligion, CommercePercentPerReligion, ExperiencePerReligion,
+// GreatPeopleRatePerReligion, HealthPerReligion, YieldPerReligion. Rough weights: 100 for 1 commerce or 5% of commerce.
+// 0 without such traits. Used for missionaries (AI_missionaryValue, CvCityAI::AI_bestSpreadUnit)
+int CvPlayerAI::AI_religionCountValue() const
+{
+	int iValue = 0;
+	int iI;
+
+	iValue += 200 * getHappinessPerReligion();
+	iValue += 100 * getHealthPerReligion();
+	iValue += 50 * getExperiencePerReligion();
+	iValue += 10 * getGreatPeopleRatePerReligion();
+
+	for (iI = 0; iI < NUM_YIELD_TYPES; iI++)
+	{
+		iValue += 150 * getYieldPerReligion((YieldTypes)iI);
+	}
+
+	for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
+	{
+		iValue += getCommercePerReligion((CommerceTypes)iI) * AI_commerceWeight((CommerceTypes)iI);
+		iValue += (20 * getCommercePercentPerReligion((CommerceTypes)iI) * AI_commerceWeight((CommerceTypes)iI)) / 100;
+	}
+
+	return std::max(0, iValue);
+}
+
+
+// NearbyCityCommerce of the traits (added by this mod): the found value of the commerce a new city at (iX, iY) would give
+// and get with the other cities of the player within the range of each trait (CvPlayer::getNearbyCityCommerce). Both
+// sides gain, and the capital doubles its part with bDoubleInCapital. 400 per commerce point, weighted by
+// AI_commerceWeight like the other commerce of the AI
+int CvPlayerAI::AI_nearbyCityFoundValue(int iX, int iY) const
+{
+	CvCity* pLoopCity;
+	int iValue = 0;
+	int iCount;
+	int iCapitalCount;
+	int iCommerce;
+	int iLoop;
+	int iI;
+	int iJ;
+
+	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	{
+		if (!hasTrait((TraitTypes)iI))
+		{
+			continue;
+		}
+
+		CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iI);
+		if (kTrait.getNearbyCityRange() <= 0)
+		{
+			continue;
+		}
+
+		iCount = 0;
+		iCapitalCount = 0;
+		for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+		{
+			if (plotDistance(iX, iY, pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()) <= kTrait.getNearbyCityRange())
+			{
+				iCount++;
+				if (kTrait.isNearbyCityDoubleInCapital() && pLoopCity->isCapital())
+				{
+					iCapitalCount++;
+				}
+			}
+		}
+
+		if (iCount == 0)
+		{
+			continue;
+		}
+
+		iCommerce = 0;
+		for (iJ = 0; iJ < NUM_COMMERCE_TYPES; iJ++)
+		{
+			iCommerce += kTrait.getNearbyCityCommerce(iJ) * AI_commerceWeight((CommerceTypes)iJ);
+		}
+
+		// The new city gets it for each nearby city, and each nearby city (the capital twice) gets it for the new city. x4:
+		// the commerce lasts for the whole game and makes up for the tiles shared with the nearby cities, which the found
+		// value does not count
+		iValue += 4 * iCommerce * (2 * iCount + iCapitalCount);
+	}
+
+	return std::max(0, iValue);
+}
+
+
+// GreatPeopleHurry of the traits (added by this mod): the AI buys the great people of its cities with the gold above its
+// gold target (AI_goldTarget), the cheapest purchase first, and none while in financial trouble. Each purchase empties the
+// bar of the city, so a city buys at most once per turn. Called on every computer like the rest of the AI turn
+void CvPlayerAI::AI_doGreatPeopleHurry()
+{
+	CvCity* pLoopCity;
+	CvCity* pBestCity;
+	int iBestCost;
+	int iCost;
+	int iLoop;
+
+	if (getGreatPeopleHurryGold() <= 0 || AI_isFinancialTrouble())
+	{
+		return;
+	}
+
+	while (true)
+	{
+		pBestCity = NULL;
+		iBestCost = MAX_INT;
+
+		for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+		{
+			if (pLoopCity->canHurryGreatPeople())
+			{
+				iCost = pLoopCity->getGreatPeopleHurryCost();
+				if (getGold() - iCost >= AI_goldTarget() && iCost < iBestCost)
+				{
+					iBestCost = iCost;
+					pBestCity = pLoopCity;
+				}
+			}
+		}
+
+		if (pBestCity == NULL || !pBestCity->hurryGreatPeople())
+		{
+			return;
+		}
+	}
 }
 
 
@@ -1715,6 +1850,10 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 	int iGreed;
 	int iNumAreaCities;
 
+	// A player with iMinCityRangeChange < 0 or NearbyCityCommerce of the traits packs its cities: more shared tiles and a
+	// shorter distance to the nearest city are accepted (added by this mod)
+	bool bDenseCities = !bStartingLoc && (getMinCityRange() < GC.getMIN_CITY_RANGE() || sumTraitValues(&CvTraitInfo::getNearbyCityRange) > 0);
+
 	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
 	
 	if (!canFound(iX, iY))
@@ -1963,16 +2102,21 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 /************************************************************************************************/
     
     int iYieldLostHere = 0;
+	// Dense cities (added by this mod): a tile in the radius of one of our cities is shared, not lost. It counts as half
+	// a taken tile and half its value (one of the two cities works it)
+	int iSharedTiles = 0;
+	bool bSharedTile;
 
 	for (iI = 0; iI < iNumCityPlots; iI++)
 	{
 		pLoopPlot = plotCity(iX, iY, iI);
+		bSharedTile = (bDenseCities && pLoopPlot != NULL && !abCitySiteRadius[iI] && pLoopPlot->isCityRadius() && pLoopPlot->getOwnerINLINE() == getID());
 
 		if (pLoopPlot == NULL)
 		{
 			iTakenTiles++;
 		}
-		else if (pLoopPlot->isCityRadius() || abCitySiteRadius[iI])
+		else if ((pLoopPlot->isCityRadius() || abCitySiteRadius[iI]) && !bSharedTile)
 		{
 			iTakenTiles++;
 
@@ -2145,6 +2289,13 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 			iTempValue *= iCultureMultiplier;
 			iTempValue /= 100;
 
+			// A tile shared with one of our cities: half the value (added by this mod)
+			if (bSharedTile)
+			{
+				iTempValue /= 2;
+				iSharedTiles++;
+			}
+
 			iValue += iTempValue;
 
 			if (iCultureMultiplier > 33) //ignore hopelessly entrenched tiles.
@@ -2228,14 +2379,23 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 
 	iValue += std::max(0, iResourceValue);
 
-	if (iTakenTiles > (iNumCityPlots / 3) && iResourceValue < 250)
+	// Dense cities (added by this mod): a shared tile counts as half a taken tile, up to half of the tiles may be taken, and
+	// more tiles of planned city sites
+	iTakenTiles += iSharedTiles / 2;
+	if (iTakenTiles > (iNumCityPlots / (bDenseCities ? 2 : 3)) && iResourceValue < 250)
 	{
 		return 0;
 	}
 
-	if (iTeammateTakenTiles > 1)
+	if (iTeammateTakenTiles > (bDenseCities ? 3 : 1))
 	{
 		return 0;
+	}
+
+	// NearbyCityCommerce of the traits (added by this mod)
+	if (bDenseCities)
+	{
+		iValue += AI_nearbyCityFoundValue(iX, iY);
 	}
 
 	iValue += (iHealth / 5);
@@ -2449,13 +2609,15 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 		{
 		    int iDistance = plotDistance(iX, iY, pNearestCity->getX_INLINE(), pNearestCity->getY_INLINE());
 		    int iNumCities = getNumCities();
-		    if (iDistance > 5)
+			// Dense cities (added by this mod): the best distance is 3 to 4 instead of 4 to 5
+			int iBestMinDistance = bDenseCities ? 3 : 4;
+		    if (iDistance > iBestMinDistance + 1)
 		    {
-		    	iValue -= (iDistance - 5) * 500;		    	
+		    	iValue -= (iDistance - (iBestMinDistance + 1)) * 500;
 		    }
-		    else if (iDistance < 4)
+		    else if (iDistance < iBestMinDistance)
 		    {
-		    	iValue -= (4 - iDistance) * 2000;
+		    	iValue -= (iBestMinDistance - iDistance) * 2000;
 		    }
 			iValue *= (8 + iNumCities * 4);
 			iValue /= (2 + (iNumCities * 4) + iDistance);
@@ -8984,6 +9146,10 @@ int CvPlayerAI::AI_missionaryValue(CvArea* pArea, ReligionTypes eReligion, Playe
 		iSpreadInternalValue += (500 * getHasReligionCount(eReligion)) / std::max(1, getNumCities());
 	}
 	
+	// The traits that give something for each religion in a city (added by this mod): any religion is worth spreading in
+	// our cities
+	iSpreadInternalValue += 2 * AI_religionCountValue();
+
 	if (kTeam.hasHolyCity(eReligion))
 	{
 		iSpreadInternalValue += bStateReligion ? 1000 : 200;

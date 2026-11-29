@@ -9,6 +9,9 @@
 #   ct.free(t)       team t becomes my former master (I become its vassal, then the vassal state ends)
 #   ct.bonus(s)      the plots of bonus type s on the whole map (default BONUS_FAMOUS_HORSE): count, x, y, owner, terrain.
 #                    Also written to PythonDbg.log (LoggingEnabled = 1 in CivilizationIV.ini)
+#   ct.gp(p)         great people of player p (default: every alive player): the settled ones in each city (free
+#                    specialists from joining) and the units that can settle (GreatPeoples), with their unit AI and
+#                    plot. Also written to PythonDbg.log
 
 from CvPythonExtensions import *
 
@@ -96,6 +99,36 @@ def bonus(szType = 'BONUS_FAMOUS_HORSE'):
 		szText += '\n  candidate plots now %d, iTilesPer %d: count by the formula %d - %d' % (iCandidates, kBonus.getTilesPer(), max(1, iBaseMin * iTiles / 100), max(1, iBaseMax * iTiles / 100))
 	if lRows:
 		szText += '\n' + '\n'.join(lRows)
+	show(szText)
+	print(szText)
+
+
+def gp(ePlayer = -1):
+	lRows = ['great people, turn %d' % gc.getGame().getGameTurn()]
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		pPlayer = gc.getPlayer(iPlayer)
+		if not pPlayer.isAlive() or (ePlayer >= 0 and iPlayer != ePlayer):
+			continue
+		lRows.append('player %d %s' % (iPlayer, gc.getCivilizationInfo(pPlayer.getCivilizationType()).getType()))
+		(pCity, iter) = pPlayer.firstCity(False)
+		while pCity:
+			lSettled = []
+			for iSpecialist in range(gc.getNumSpecialistInfos()):
+				iCount = pCity.getFreeSpecialistCount(iSpecialist)
+				if iCount > 0:
+					lSettled.append('%s x%d' % (gc.getSpecialistInfo(iSpecialist).getType(), iCount))
+			if lSettled:
+				lRows.append('  city %s: %s' % (pCity.getName(), ', '.join(lSettled)))
+			(pCity, iter) = pPlayer.nextCity(iter, False)
+		(pUnit, iter) = pPlayer.firstUnit(False)
+		while pUnit:
+			kUnit = gc.getUnitInfo(pUnit.getUnitType())
+			for iSpecialist in range(gc.getNumSpecialistInfos()):
+				if kUnit.getGreatPeoples(iSpecialist):
+					lRows.append('  unit %s AI %d at (%d, %d)' % (kUnit.getType(), pUnit.getUnitAIType(), pUnit.getX(), pUnit.getY()))
+					break
+			(pUnit, iter) = pPlayer.nextUnit(iter, False)
+	szText = '\n'.join(lRows)
 	show(szText)
 	print(szText)
 
