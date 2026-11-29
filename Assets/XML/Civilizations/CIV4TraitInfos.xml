@@ -2117,6 +2117,7 @@
 						<UnitClassType>UNITCLASS_EXECUTIVE_5</UnitClassType>
 						<UnitClassType>UNITCLASS_EXECUTIVE_6</UnitClassType>
 						<UnitClassType>UNITCLASS_EXECUTIVE_7</UnitClassType>
+						<UnitClassType>UNITCLASS_EXECUTIVE_VOC</UnitClassType>
 					</FreePromotionUnitClasses>
 				</FreePromotionSet>
 			</FreePromotionSets>

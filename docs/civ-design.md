@@ -340,6 +340,7 @@ civfanatics での公開（`master` を枠組み、この Mod をその使用例
 2026-11-28: アメリカを作った（master `b304722` 志向の `FoundingOverlord`・`iTributeDemandTurns`。civ-design で独立宣言志向と宗主国の「本国」）。
 2026-11-28: エジプトを作った（master `e33e8fb` 作業の `RiverEdge`・`RiverFeature`・`iMaxPlotRiverEdges`。都市を堀で囲めないよう、どのタイルも川の辺は 3 本まで。civ-design でナイルの賜物に運河の作業 4 つ）。
 2026-11-29: モンゴルを作った（master `e68963f` 資源の `Wander`。civ-design で名馬 `BONUS_FAMOUS_HORSE` と騎馬の民の `Reveal/Bonuses`）。
+2026-11-29: オランダを作った（master で企業の前提資源 6 つ、都市画面と技術ツリーで出ない企業を隠す `isCorporationInGame`・`isCorporationTraitAllowed`。civ-design で東インド会社 `CORPORATION_VOC`）。
 
 - アステカ: 労働者の小さな偉人化と強制労働
 - アメリカ: 宗主国のダミー文明と独立戦争の黄金期
@@ -465,6 +466,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
   - 重役は海上ユニットなので、沿岸の都市にしか広まらない。本社の建物は `bWater`（沿岸だけ）
   - アイコン: GameFont.tga に 2 つ（企業と本社）足す。8 つ目の企業を足しても、ほかのフォントの記号はずれない（`CvGameTextMgr` が行を詰めて割り当てる）。絵はユーザーが描くか、フリーのものを探す
   - 今の 3 つの効果（重役の成功率 +50%、ライバルの領土に入れる昇進、設立で重役 3 体）はそのまま
+- 実装（2026-11-29）: `CORPORATION_VOC`（`iMaintenance` 30・本社に金 +2（`HeadquarterCommerce`）、本社 `BUILDING_CORPORATION_VOC`（経済学、`bWater`、大商人とワンガラ商人が建てる）、重役「東インド会社の船」`UNIT_EXECUTIVE_VOC`（`DOMAIN_SEA`、移動力 4、ガレオン船の見た目、東インド会社志向の昇進を `FreePromotionSets` で得る）。アイコンは仮にシド寿司の絵を `Assets\res\Fonts\` の GameFont に複製した。維持費が金を上回ることがある（地図・人口・難易度で増える）のは妥協した（ユーザーの判断）
 - AI: 海上の重役の AI コードが要る
 
 #### ドイツ

@@ -245,5 +245,42 @@
 			<Sound>AS2D_BUILD_BANK</Sound>
 		</CorporationInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
+		<CorporationInfo>
+			<Type>CORPORATION_VOC</Type>
+			<Description>TXT_KEY_CORPORATION_VOC</Description>
+			<Civilopedia>TXT_KEY_CORPORATION_VOC_PEDIA</Civilopedia>
+			<TechPrereq>NONE</TechPrereq>
+			<FreeUnitClass>NONE</FreeUnitClass>
+			<iSpreadFactor>200</iSpreadFactor>
+			<iSpreadCost>50</iSpreadCost>
+			<iMaintenance>30</iMaintenance>
+			<PrereqBonuses>
+				<BonusType>BONUS_BANANA</BonusType>
+				<BonusType>BONUS_DYE</BonusType>
+				<BonusType>BONUS_INCENSE</BonusType>
+				<BonusType>BONUS_SILK</BonusType>
+				<BonusType>BONUS_SPICES</BonusType>
+				<BonusType>BONUS_SUGAR</BonusType>
+			</PrereqBonuses>
+			<HeadquarterCommerces>
+				<iHeadquarterCommerce>2</iHeadquarterCommerce>
+			</HeadquarterCommerces>
+			<BonusProduced>NONE</BonusProduced>
+			<CommercesProduced>
+				<iCommerceProduced>100</iCommerceProduced>
+				<iCommerceProduced>0</iCommerceProduced>
+				<iCommerceProduced>100</iCommerceProduced>
+			</CommercesProduced>
+			<YieldsProduced>
+				<iYieldProduced>0</iYieldProduced>
+			</YieldsProduced>
+			<Button>,Art/Interface/Buttons/TechTree/Corporation.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,2,6</Button>
+			<MovieFile>NONE</MovieFile>
+			<MovieSound>NONE</MovieSound>
+			<Sound>AS2D_BUILD_BANK</Sound>
+			<PrereqOrTraits>
+				<TraitType>TRAIT_VOC</TraitType>
+			</PrereqOrTraits>
+		</CorporationInfo>
 	</CorporationInfos>
 </Civ4CorporationInfo>
