@@ -320,6 +320,8 @@ public:
 	PlayerTypes findJoiningPlayerSlot() const;	// FoundingVassal and FoundingOverlord (added by this mod)
 	bool chooseJoiningCivAndLeader(CivilizationTypes eTagCiv, const std::vector<int>& aiCandidates, LeaderHeadTypes eTagLeader, CivilizationTypes& eCiv, LeaderHeadTypes& eLeader) const;
 	void initJoiningPlayer(PlayerTypes eNewPlayer, CivilizationTypes eCiv, LeaderHeadTypes eLeader, HandicapTypes eAIHandicap);
+	static bool isReservedLeader(LeaderHeadTypes eLeader);	// added by this mod: a leader of no playable civilization
+	void replaceReservedLeader();	// added by this mod: Lead Any Civ gave a reserved leader to an AI at the start
 	// FoundingOverlord of the traits (added by this mod, CvPlayerTraits.cpp)
 	void doFoundingOverlord(CvCity* pCity);
 	CvPlot* findFoundingOverlordPlot(const CvCity* pCity, PlayerTypes eNewPlayer) const;

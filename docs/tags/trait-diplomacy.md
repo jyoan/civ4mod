@@ -142,7 +142,8 @@ AI の態度・情報の公開・属国・取引・ユニットの贈与（レ�
 - **候補の文明** `CivilizationTypes`（`CivilizationType` を並べる。2026-11-28、神聖ローマの諸侯用）: `CivilizationType` が使えないか省略のとき、候補のうち使われていない文明からランダムに選ぶ（`bAIPlayable` は見ないので、選べない文明も候補にできる）。候補がすべて使われていれば自動。説明文は「A, B のどれか（ランダム）」（`TXT_KEY_TRAIT_FOUNDING_VASSAL_ONE_OF`）。Python は `CvTraitInfo.getNumFoundingVassalCivilizations()`・`getFoundingVassalCivilizations(i)`。
 - 参加した AI の指導者が `TraitGain/RandomBasic` の志向を持てば、参加したときにすぐ基本志向を得る（`iTurns` 0 で「1 つだけランダムに得て入れ替えない」。神聖ローマの諸侯の指導者用）。
 - 文明の自動は植民地の分離と同じ（`getSplitEmpireLeaders`: 自分以外の、未使用で AI がプレイできる文明。`DerivativeCiv` を優先し、あとは乱数）。
-- 指導者の自動は、その文明の指導者（「どの文明の指導者にも」オプションなら全員）→ 全指導者、の順に未使用のものから乱数。
+- 指導者の自動は、その文明の指導者 → 予約された指導者以外の全指導者、の順に未使用のものから乱数（2026-11-29 から「どの指導者でも全文明を指導できる」オプションでも文明の指導者を先に選ぶ。諸侯が自分の指導者になるように）。
+- **予約された指導者**（`CvPlayer::isReservedLeader`）: `bPlayable`・`bAIPlayable` がどちらも 0 の文明にしかいない指導者（参加する文明の指導者、蛮族の指導者）。「どの指導者でも全文明を指導できる」オプションでも、ほかの文明には付かない。ゲーム開始時に exe が AI に付けたものは `CvPlayer::init` の冒頭の `replaceReservedLeader` が未使用の指導者（その文明の指導者を優先）に替え、植民地の分離（`getSplitEmpireLeaders`）でも選ばない。人間が選んだものはそのまま。
 - **場所**: 最初の都市から `iRange`（省略時 5、最小 1）タイル以内で 3 タイル以上（`iRange` が 3 未満ならその値以上）離れた、同じ大陸の陸地。
 - 通行可能、誰の領土でもない、ユニットがいない、部族集落がないタイル。
 - その中で、新しい AI の開始位置としての価値（`AI_foundValue` の `bStartingLoc`）が最大のタイル。

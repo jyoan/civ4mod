@@ -172,6 +172,8 @@ void CvPlayer::init(PlayerTypes eID)
 
 	if ((GC.getInitCore().getSlotStatus(getID()) == SS_TAKEN) || (GC.getInitCore().getSlotStatus(getID()) == SS_COMPUTER))
 	{
+		replaceReservedLeader();	// added by this mod: before the leader is used (personality, traits)
+
 		setAlive(true);
 
 		if (GC.getGameINLINE().isOption(GAMEOPTION_RANDOM_PERSONALITIES))
@@ -6616,7 +6618,9 @@ bool CvPlayer::chooseJoiningCivAndLeader(CivilizationTypes eTagCiv, const std::v
 					continue;
 				}
 
-				if (iJ == 0 && !GC.getCivilizationInfo(eCiv).isLeaders(iI) && !GC.getGameINLINE().isOption(GAMEOPTION_LEAD_ANY_CIV))
+				// The leaders of the civilization first, also with Lead Any Civ (a vassal prince keeps its own leader);
+				// then any leader that is not reserved for a civilization nobody can choose
+				if ((iJ == 0) ? !GC.getCivilizationInfo(eCiv).isLeaders(iI) : isReservedLeader((LeaderHeadTypes)iI))
 				{
 					continue;
 				}
@@ -6637,6 +6641,97 @@ bool CvPlayer::chooseJoiningCivAndLeader(CivilizationTypes eTagCiv, const std::v
 	}
 
 	return true;
+}
+
+// Added by this mod: a leader of no civilization a human or a random AI can choose (bPlayable and bAIPlayable both 0), such
+// as the leaders of the civilizations that join by FoundingVassal or FoundingOverlord, and the barbarian leader. Lead Any
+// Civ must not give them to other civilizations
+bool CvPlayer::isReservedLeader(LeaderHeadTypes eLeader)
+{
+	int iI;
+
+	if (eLeader == NO_LEADER)
+	{
+		return false;
+	}
+
+	for (iI = 0; iI < GC.getNumCivilizationInfos(); iI++)
+	{
+		const CvCivilizationInfo& kCiv = GC.getCivilizationInfo((CivilizationTypes)iI);
+		if (kCiv.isLeaders(eLeader) && (kCiv.isPlayable() || kCiv.isAIPlayable()))
+		{
+			return false;
+		}
+	}
+
+	return true;
+}
+
+// Added by this mod: with Lead Any Civ, the game (the exe) may give a random AI a reserved leader (isReservedLeader) that
+// its civilization does not have. Called by CvPlayer::init before the leader is used: the leader becomes a random unused
+// one, a leader of the civilization first. Humans keep the leader they chose
+void CvPlayer::replaceReservedLeader()
+{
+	std::vector<LeaderHeadTypes> aeCandidates;
+	LeaderHeadTypes eLeader;
+	bool bUsed;
+	int iI, iJ, iPass;
+
+	eLeader = getLeaderType();
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_LEAD_ANY_CIV) || isBarbarian() || GC.getInitCore().getHuman(getID()))
+	{
+		return;
+	}
+
+	if (eLeader == NO_LEADER || getCivilizationType() == NO_CIVILIZATION)
+	{
+		return;
+	}
+
+	if (GC.getCivilizationInfo(getCivilizationType()).isLeaders(eLeader) || !isReservedLeader(eLeader))
+	{
+		return;
+	}
+
+	for (iPass = 0; iPass < 2 && aeCandidates.empty(); iPass++)
+	{
+		for (iI = 0; iI < GC.getNumLeaderHeadInfos(); iI++)
+		{
+			if (isReservedLeader((LeaderHeadTypes)iI))
+			{
+				continue;
+			}
+
+			if (iPass == 0 && !GC.getCivilizationInfo(getCivilizationType()).isLeaders(iI))
+			{
+				continue;
+			}
+
+			bUsed = false;
+			for (iJ = 0; iJ < MAX_PLAYERS; iJ++)
+			{
+				if (iJ != getID() && GC.getInitCore().getLeader((PlayerTypes)iJ) == iI && (GC.getInitCore().getSlotStatus((PlayerTypes)iJ) == SS_TAKEN || GC.getInitCore().getSlotStatus((PlayerTypes)iJ) == SS_COMPUTER))
+				{
+					bUsed = true;
+					break;
+				}
+			}
+
+			if (!bUsed)
+			{
+				aeCandidates.push_back((LeaderHeadTypes)iI);
+			}
+		}
+	}
+
+	if (aeCandidates.empty())
+	{
+		return;
+	}
+
+	eLeader = aeCandidates[GC.getGameINLINE().getSorenRandNum((int)aeCandidates.size(), "Replace reserved leader")];
+	GC.getInitCore().setLeader(getID(), eLeader);
+	GC.getInitCore().setLeaderName(getID(), GC.getLeaderHeadInfo(eLeader).getTextKeyWide());
 }
 
 // FoundingVassal and FoundingOverlord of the traits (added by this mod): adds the new AI to the game, with its starting gold.
@@ -22026,6 +22121,12 @@ bool CvPlayer::getSplitEmpireLeaders(CivLeaderArray& aLeaders) const
 			{
 				bool bLeaderValid = true;
 				if (!GC.getCivilizationInfo((CivilizationTypes)i).isLeaders(j) && !GC.getGameINLINE().isOption(GAMEOPTION_LEAD_ANY_CIV))
+				{
+					bLeaderValid = false;
+				}
+
+				// Lead Any Civ: not a leader reserved for a civilization nobody can choose (added by this mod)
+				if (bLeaderValid && !GC.getCivilizationInfo((CivilizationTypes)i).isLeaders(j) && isReservedLeader((LeaderHeadTypes)j))
 				{
 					bLeaderValid = false;
 				}
