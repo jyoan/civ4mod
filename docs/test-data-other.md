@@ -486,6 +486,7 @@
 - `bForcedLabor` 1。ほかの効果なし。
 - 検証用労働者の `FreePromotions` で付く。
 - ボタンは側面攻撃Ⅰ（複製元のまま）
+- 2026-11-29: 省略できる項目の確認用に、`Type`・`Description`・`bForcedLabor`・`Button` だけにした（`Sound` もなし）
 
 ## 検証用呪文（`SPELL_TEST_*`）は無効
 
