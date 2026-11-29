@@ -92,7 +92,7 @@ BtS の効果はそのままにして足す。
 | 騎乗ユニットへの `ConditionalCombat/BonusCombatPercents`（馬）の昇進 | モンゴル |
 | 移動する資源（`BonusInfo/Wander`）、`Reveal/Bonuses` の馬 | モンゴル |
 | 昇進の `ConditionalCombat/iOtherReligion`・`ConditionalCombat/iStateReligionCityAttack` | イザベル |
-| `NoObsolescence/BuildingClasses` の城壁・城 | ギルガメッシュ |
+| `NoObsolescence/BuildingClasses` の城壁・城、`BuildingHappinessChanges` の城壁・城 | ギルガメッシュ |
 | `bNewCityStateReligion`、`bOtherReligionsToCapital` | ザラ・ヤコブ |
 | `Barbarian/bAlly`、`PrereqTech`（騎乗）+ `Barbarian/bVision` | チンギス・ハーン |
 | `Borders/EnemyAttrition` | オラニエ公ヴィレム1世 |
@@ -188,7 +188,7 @@ BtS の効果はそのままにして足す。
 | フリードリッヒ | 軍隊を持つ国家: 白兵戦・銃火器ユニットが戦地でアップグレードできる（2026-11-28 に外した。データは残し、誰も持たない） | `UpgradeAnywhereUnitCombats` | 実装済み `TRAIT_ARMY_STATE` |
 | フリードリッヒ | ブランデンブルクの奇跡（短縮名「奇跡」。2026-11-28）: 軍事力が自分より上の文明との戦闘力 +20% | `FreePromotionSets`（`bFreePromotionAllUnitCombats`）で昇進 `PROMOTION_BRANDENBURG_MIRACLE`（`ConditionalCombat/iStrongerEnemy`） | 実装済み、ゲームで確認済み `TRAIT_BRANDENBURG_MIRACLE` |
 | イザベル | レコンキスタ: 異教徒との戦闘力 +25%、国教の広まった都市への攻撃 +25% | 昇進の `ConditionalCombat/iOtherReligion`・`ConditionalCombat/iStateReligionCityAttack` | 実装済み `TRAIT_RECONQUISTA` |
-| ギルガメッシュ | ウルクの城壁: 城壁と城が陳腐化しない | `NoObsolescence/BuildingClasses` | 実装済み `TRAIT_WALLS_OF_URUK` |
+| ギルガメッシュ | ウルクの城壁: 城壁と城が陳腐化しない。城壁・城に幸福 +1 ずつ（2026-11-29） | `NoObsolescence/BuildingClasses`、`BuildingHappinessChanges` | 実装済み `TRAIT_WALLS_OF_URUK` |
 | ザラ・ヤコブ | 信仰の王: 新しい都市に国教が広まる。ほかの文明が宗教を創始すると、首都にその宗教が広まる（さかのぼらない。2026-11-28） | `bNewCityStateReligion`、`bOtherReligionsToCapital` | 実装済み `TRAIT_KING_OF_FAITH` |
 | チンギス・ハーン | 草原の統一: 蛮族と平和。騎乗を得ると蛮族の視界を共有する（蛮族のユニット・動物・都市が見ているタイルが見える。2026-11-19 に追加。視界は強力なので騎乗を条件にした） | `Barbarian/bAlly`、`ConditionalFreeTraits` の `PrereqTech`（`TECH_HORSEBACK_RIDING`）で `TRAIT_STEPPE_UNITY_VISION`（`Barbarian/bVision`） | 実装済み `TRAIT_STEPPE_UNITY` |
 | スターリン | チェカ: 最初から生産「諜報」（ハンマーを諜報ポイントに）を選べる。固有ユニット「チェキスト」（スパイ。移動力 2、コスト 30）。諜報ポイント +25%。諜報任務「要人の殺害」「要人の誘拐」「体制転覆」（相手が採用できる社会制度を何でも押し付ける）「国教転覆」（自分の国教でない宗教か国教なしを押し付ける）を使える（ほかの文明は使えない。後の 2 つは 2026-11-23 に追加）。水源への毒混入・不満を煽るの値が 8 → 12 | 生産の `PrereqOrTraits`（`PROCESS_ESPIONAGE`）、`UniqueUnits`（`UNIT_CHEKIST`）、`CommerceModifiers`、諜報任務の `PrereqOrTraits`・`DisableTraits`（`ESPIONAGEMISSION_CHEKA_CITY_POISON_WATER`・`_UNHAPPINESS`） | 実装済み `TRAIT_CHEKA`（2026-11-22。焦土 `TRAIT_SCORCHED_EARTH` は同日に削除し、`Borders/EnemyAttrition` はヴィレムへ移した） |

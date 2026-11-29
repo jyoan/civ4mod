@@ -2200,6 +2200,16 @@
 			<Type>TRAIT_WALLS_OF_URUK</Type>
 			<Description>TXT_KEY_TRAIT_WALLS_OF_URUK</Description>
 			<ShortDescription>TXT_KEY_TRAIT_WALLS_OF_URUK_SHORT</ShortDescription>
+			<BuildingHappinessChanges>
+				<BuildingHappinessChange>
+					<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
+					<iHappinessChange>1</iHappinessChange>
+				</BuildingHappinessChange>
+				<BuildingHappinessChange>
+					<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
+					<iHappinessChange>1</iHappinessChange>
+				</BuildingHappinessChange>
+			</BuildingHappinessChanges>
 			<NoObsolescence>
 				<BuildingClasses>
 					<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
