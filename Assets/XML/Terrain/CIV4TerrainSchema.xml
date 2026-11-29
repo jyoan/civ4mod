@@ -532,6 +532,7 @@
 		<element type="bMakesPassable" minOccurs="0"/>
 		<element type="iPassageMoveCost" minOccurs="0"/>
 		<element type="iUniqueChance" minOccurs="0"/>
+		<element type="PrereqOrTraits" minOccurs="0"/>
 		<element type="bImpassable" minOccurs="0"/>
 		<element type="AdjacentImprovementYieldChanges" minOccurs="0"/>
 		<element type="AdjacentFeatureYieldChanges" minOccurs="0"/>

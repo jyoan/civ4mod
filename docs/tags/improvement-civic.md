@@ -96,12 +96,13 @@
 - 略奪されると、上の陸上ユニットは近くの陸へ移る（`verifyUnitValidPlot`）。
 - タイルは水のままなので、船も通れる
 
-### `ImprovementInfo/iUniqueChance`、`bImpassable`
+### `ImprovementInfo/iUniqueChance`、`PrereqOrTraits`、`bImpassable`
 
 - ファイル: `CIV4ImprovementInfos.xml`
 - 世界に 1 つだけの名所（FFH2 の旧所名跡、Civ5 の自然遺産）。
 - `iUniqueChance` は地図の生成時に 1 つ置かれる確率 %（100 なら必ず）。
 - FFH2 の `bUnique` は全施設で共通の確率だが、施設ごとに書ける形にした。
+- `PrereqOrTraits`（2026-11-29）: どれかの志向を持つ文明・指導者がゲームにいるときだけ置く（資源の `PrereqOrTraits` と同じ判定 `CvGame::isTraitListInGame`。地図は文明より先に作られるので、プレイヤーの枠の文明と指導者で調べる。ランダムの枠は「いる」とみなす）。確率の判定のあとで調べるので、ほかの施設の地図の乱数は変わらない。検証用の名所が検証用文明のいないゲーム（better_trait_mod など）に出ないようにするため。キャッシュの `uiFlag` 8
 - 配置は `CvMapGenerator::addUniqueImprovements`（`addGoodies` の直後なので再生成にも効く。シナリオの地図は通らない）。
 - 候補は資源と施設がなく、隣接タイルにも施設がなく、`canHaveImprovement` が通るタイルで、そこからランダムに選ぶ。
 - 置くと地形の特徴を消す。

@@ -11794,6 +11794,11 @@ bool CvCity::hurryGreatPeople()
 
 	CvWString szBuffer = gDLL->getText("TXT_KEY_GREAT_PEOPLE_HURRY_BOUGHT", getNameKey(), getGreatPeopleHurryCost(), iPoints);
 	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE());
+	// The AI observe mode also shows the purchases of the AI to the observer
+	if (GC.getGameINLINE().isObserveMode() && GC.getGameINLINE().getActivePlayer() != getOwnerINLINE())
+	{
+		gDLL->getInterfaceIFace()->addMessage(GC.getGameINLINE().getActivePlayer(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE());
+	}
 
 	kOwner.changeGold(-getGreatPeopleHurryCost());
 	changeGreatPeopleProgress(iPoints);

@@ -6750,7 +6750,7 @@
 			<iPower>0</iPower>
 			<bRepeat>0</bRepeat>
 			<bTrade>0</bTrade>
-			<bDisable>0</bDisable>
+			<bDisable>1</bDisable>
 			<bGoodyTech>0</bGoodyTech>
 			<bExtraWaterSeeFrom>0</bExtraWaterSeeFrom>
 			<bMapCentering>0</bMapCentering>

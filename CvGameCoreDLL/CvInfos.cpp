@@ -16091,6 +16091,24 @@ int CvImprovementInfo::getUniqueChance() const
 	return m_iUniqueChance;
 }
 
+// PrereqOrTraits (added by this mod): with iUniqueChance, the improvement is placed only if a civilization or leader in the
+// game has one of the traits (CvGame::isTraitListInGame). Test data use it so that the games without the test civilization
+// do not get them
+int CvImprovementInfo::getNumPrereqOrTraits() const
+{
+	return (int)m_aiPrereqOrTraits.size();
+}
+
+int CvImprovementInfo::getPrereqOrTraits(int i) const
+{
+	return (i > -1 && i < getNumPrereqOrTraits()) ? m_aiPrereqOrTraits[i] : -1;
+}
+
+const std::vector<int>& CvImprovementInfo::getPrereqOrTraitsVector() const
+{
+	return m_aiPrereqOrTraits;
+}
+
 // The plot is impassable while it has this improvement (added by this mod): see CvPlot::isImpassable()
 bool CvImprovementInfo::isImpassable() const
 {
@@ -16672,13 +16690,20 @@ void CvImprovementInfo::read(FDataStreamBase* stream)
 		stream->Read(&m_iCulture);
 		stream->Read(&m_iCultureRange);
 	}
+
+	// uiFlag < 8: cache written before PrereqOrTraits existed
+	m_aiPrereqOrTraits.clear();
+	if (uiFlag > 7)
+	{
+		readPrereqOrTraits(stream, m_aiPrereqOrTraits);
+	}
 }
 
 void CvImprovementInfo::write(FDataStreamBase* stream)
 {
 	CvInfoBase::write(stream);
 
-	uint uiFlag=7;	// 1: AdjacentPeakYieldChanges, 2: ReplacedImprovement, 3: bMakesPassable, iPassageMoveCost, 4: iUniqueChance, bImpassable, 5: adjacent yields, iUniqueRange, iMaxPerCity, iMaxPerPlayer, 6: iRange, iHealRateChange, iRangeDefenseModifier, iPlotVisibilityChange, 7: iCulture, iCultureRange (added by this mod)
+	uint uiFlag=8;	// 8: PrereqOrTraits, 1: AdjacentPeakYieldChanges, 2: ReplacedImprovement, 3: bMakesPassable, iPassageMoveCost, 4: iUniqueChance, bImpassable, 5: adjacent yields, iUniqueRange, iMaxPerCity, iMaxPerPlayer, 6: iRange, iHealRateChange, iRangeDefenseModifier, iPlotVisibilityChange, 7: iCulture, iCultureRange (added by this mod)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iAdvancedStartCost);
@@ -16757,6 +16782,7 @@ void CvImprovementInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iPlotVisibilityChange);
 	stream->Write(m_iCulture);
 	stream->Write(m_iCultureRange);
+	writePrereqOrTraits(stream, m_aiPrereqOrTraits);
 }
 bool CvImprovementInfo::read(CvXMLLoadUtility* pXML)
 {
@@ -16998,6 +17024,7 @@ bool CvImprovementInfo::readPass2(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bMakesPassable, "bMakesPassable");
 	pXML->GetChildXmlValByName(&m_iPassageMoveCost, "iPassageMoveCost");
 	pXML->GetChildXmlValByName(&m_iUniqueChance, "iUniqueChance");
+	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
 	pXML->GetChildXmlValByName(&m_bImpassable, "bImpassable");
 
 	// AdjacentImprovementYieldChanges (here, because it can name improvements later in the file), AdjacentFeatureYieldChanges,

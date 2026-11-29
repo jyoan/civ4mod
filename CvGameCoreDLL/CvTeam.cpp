@@ -908,7 +908,8 @@ void CvTeam::doTurn()
 	{
 		for (iI = 0; iI < GC.getNumTechInfos(); iI++)
 		{
-			if (!isHasTech((TechTypes)iI))
+			// Not the techs nobody can research (bDisable, e.g. the test techs; added by this mod)
+			if (!isHasTech((TechTypes)iI) && !GC.getTechInfo((TechTypes)iI).isDisable())
 			{
 				iCount = 0;
 				iPossibleCount = 0;

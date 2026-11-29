@@ -954,7 +954,9 @@ void CvMapGenerator::addUniqueImprovements()
 
 	for (iI = 0; iI < GC.getNumImprovementInfos(); iI++)
 	{
-		if (GC.getImprovementInfo((ImprovementTypes)iI).getUniqueChance() > GC.getGameINLINE().getMapRand().get(100, "Unique Improvement Chance"))
+		// PrereqOrTraits (added by this mod): only if a civilization or leader in the game has one of the traits. Checked
+		// after the roll, so the map random numbers stay the same for the other improvements
+		if (GC.getImprovementInfo((ImprovementTypes)iI).getUniqueChance() > GC.getGameINLINE().getMapRand().get(100, "Unique Improvement Chance") && GC.getGameINLINE().isTraitListInGame(GC.getImprovementInfo((ImprovementTypes)iI).getPrereqOrTraitsVector()))
 		{
 			pBestPlot = NULL;
 			iBestValue = -1;

@@ -23344,6 +23344,9 @@
 			<TechTypes/>
 			<BonusType>NONE</BonusType>
 			<PrereqBonuses/>
+			<PrereqOrTraits>
+				<TraitType>TRAIT_TEST</TraitType>
+			</PrereqOrTraits>
 			<BonusAffinities>
 				<BonusAffinity>
 					<BonusType>BONUS_TEST</BonusType>
@@ -24352,6 +24355,9 @@
 			<TechTypes/>
 			<BonusType>NONE</BonusType>
 			<PrereqBonuses/>
+			<PrereqOrTraits>
+				<TraitType>TRAIT_TEST</TraitType>
+			</PrereqOrTraits>
 			<CityPrereqs>
 				<iPopulation>3</iPopulation>
 				<CultureLevel>CULTURELEVEL_FLEDGLING</CultureLevel>
@@ -24528,6 +24534,9 @@
 			<TechTypes/>
 			<BonusType>NONE</BonusType>
 			<PrereqBonuses/>
+			<PrereqOrTraits>
+				<TraitType>TRAIT_TEST</TraitType>
+			</PrereqOrTraits>
 			<CityPrereqs>
 				<OrTerrains>
 					<TerrainType>TERRAIN_HILL</TerrainType>

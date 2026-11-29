@@ -9455,6 +9455,14 @@ bool CvUnitAI::AI_join(int iMaxCount)
 							if (GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(pLoopCity->plot(), 2) == 0)
 							{
 								iValue = pLoopCity->AI_specialistValue(((SpecialistTypes)iI), pLoopCity->AI_avoidGrowth(), false);
+								// bExclusiveSettle of the specialists (added by this mod): one in a city, so any free city
+								// has a value, the bigger first. AI_specialistValue does not count the city effects of the
+								// specialists added by this mod and is often 0 outside the city with the best great people
+								// rate, where the others could not join after the first one
+								if (GC.getSpecialistInfo((SpecialistTypes)iI).isExclusiveSettle())
+								{
+									iValue = std::max(0, iValue) + 10 * pLoopCity->getPopulation() + 1;
+								}
 								if (iValue > iBestValue)
 								{
 									iBestValue = iValue;

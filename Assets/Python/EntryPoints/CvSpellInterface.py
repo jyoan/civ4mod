@@ -41,13 +41,18 @@ def reqNotHasPromotion(pCaster, szPromotion):
 	return not pCaster.isHasPromotion(gc.getInfoTypeForString(szPromotion))
 
 def reqInWarEnemyCity(pCaster):
-	"True if the caster is in a city of a team at war with its team, and the war can be ended (not a vassal, no trait forbids peace)"
+	"True if the caster is in a city of a team at war with its team, and the war can be ended (not a vassal, no trait forbids peace). The AI also needs to be doing no better in the war than the other team (war success)"
 	pPlot = pCaster.plot()
 	if not pPlot.isCity():
 		return False
 	eOtherTeam = pPlot.getTeam()
 	pTeam = gc.getTeam(pCaster.getTeam())
-	return pTeam.isAtWar(eOtherTeam) and pTeam.canChangeWarPeace(eOtherTeam)
+	if not (pTeam.isAtWar(eOtherTeam) and pTeam.canChangeWarPeace(eOtherTeam)):
+		return False
+	if not gc.getPlayer(pCaster.getOwner()).isHuman():
+		if pTeam.AI_getWarSuccess(eOtherTeam) > gc.getTeam(eOtherTeam).AI_getWarSuccess(pCaster.getTeam()):
+			return False
+	return True
 
 ## Common functions for PyResult and PyMiscast
 
