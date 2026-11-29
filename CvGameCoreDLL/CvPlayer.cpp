@@ -3062,9 +3062,30 @@ CvSelectionGroup* CvPlayer::cycleSelectionGroups(CvUnit* pUnit, bool bForward, b
 
 
 // The traits of the leader and the civilization, and the traits given during the game (added by this mod)
+// Under GAMEOPTION_CLASSIC_TRAITS (added by this mod), a trait with a ClassicTrait is replaced by it: the player does not have
+// the trait, and has the classic trait instead (hasTraitSource of a trait it replaces)
 bool CvPlayer::hasTrait(TraitTypes eTrait) const
 {
-	return (hasBaseTrait(eTrait) || (getFreeTraitCount(eTrait) > 0));
+	const CvTraitInfo& kTrait = GC.getTraitInfo(eTrait);
+	int iI;
+
+	if ((kTrait.getClassicTrait() != NO_TRAIT || kTrait.getNumClassicOf() > 0) && GC.getGameINLINE().isOption(GAMEOPTION_CLASSIC_TRAITS))
+	{
+		if (kTrait.getClassicTrait() != NO_TRAIT)
+		{
+			return false;
+		}
+
+		for (iI = 0; iI < kTrait.getNumClassicOf(); iI++)
+		{
+			if (hasTraitSource((TraitTypes)kTrait.getClassicOf(iI)))
+			{
+				return true;
+			}
+		}
+	}
+
+	return hasTraitSource(eTrait);
 }
 
 bool CvPlayer::isHuman() const

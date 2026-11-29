@@ -135,6 +135,8 @@ public:
 	DllExport TeamTypes getActiveTeam() const;																		// Exposed to Python
 	bool isTraitBonusInGame(BonusTypes eBonus) const;				// added by this mod: PrereqOrTraits of the bonus
 	bool isTraitListInGame(const std::vector<int>& aiTraits) const;	// added by this mod
+	bool isStartingTrait(CivilizationTypes eCivilization, LeaderHeadTypes eLeader, TraitTypes eTrait) const;	// added by this mod
+	TraitTypes getActiveTrait(TraitTypes eTrait) const;	// added by this mod: GAMEOPTION_CLASSIC_TRAITS
 	void updateTraitBonuses();										// added by this mod
 	void removeUnusedTraitBonuses();								// added by this mod
 	void doWanderingBonuses();										// added by this mod: iWanderTurns of the bonuses

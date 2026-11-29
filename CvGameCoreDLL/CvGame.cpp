@@ -3268,11 +3268,40 @@ bool CvGame::isTraitBonusInGame(BonusTypes eBonus) const
 	return isTraitListInGame(GC.getBonusInfo(eBonus).getPrereqOrTraitsVector());
 }
 
+// Whether a player with the civilization and the leader starts with the trait (added by this mod): the traits of the leader
+// and the civilization in the XML, without the civilization traits under GAMEOPTION_NO_CIV_TRAITS and without the leader
+// traits that are not basic traits (bBasicTrait) under GAMEOPTION_NO_LEADER_TRAITS. Not replaced by the ClassicTrait yet
+// (getActiveTrait, CvPlayer::hasTrait). Also before the game starts (the options of the setup screen)
+bool CvGame::isStartingTrait(CivilizationTypes eCivilization, LeaderHeadTypes eLeader, TraitTypes eTrait) const
+{
+	if (eLeader != NO_LEADER && GC.getLeaderHeadInfo(eLeader).hasTrait(eTrait))
+	{
+		if (!isOption(GAMEOPTION_NO_LEADER_TRAITS) || GC.getTraitInfo(eTrait).isBasicTrait())
+		{
+			return true;
+		}
+	}
+
+	return (eCivilization != NO_CIVILIZATION && !isOption(GAMEOPTION_NO_CIV_TRAITS) && GC.getCivilizationInfo(eCivilization).hasTrait(eTrait));
+}
+
+// The trait that takes the place of eTrait in this game (added by this mod): its ClassicTrait under GAMEOPTION_CLASSIC_TRAITS,
+// otherwise eTrait itself
+TraitTypes CvGame::getActiveTrait(TraitTypes eTrait) const
+{
+	if (eTrait != NO_TRAIT && GC.getTraitInfo(eTrait).getClassicTrait() != NO_TRAIT && isOption(GAMEOPTION_CLASSIC_TRAITS))
+	{
+		return (TraitTypes)GC.getTraitInfo(eTrait).getClassicTrait();
+	}
+
+	return eTrait;
+}
+
 // True if the list is empty or a civilization or leader in the game has one of the traits (added by this mod): see
 // isTraitBonusInGame. Also for PrereqOrTraits of the improvements with iUniqueChance (CvMapGenerator::addUniqueImprovements)
 bool CvGame::isTraitListInGame(const std::vector<int>& aiTraits) const
 {
-	int iI, iJ;
+	int iI, iJ, iK;
 
 	if (aiTraits.empty())
 	{
@@ -3295,9 +3324,13 @@ bool CvGame::isTraitListInGame(const std::vector<int>& aiTraits) const
 
 			for (iJ = 0; iJ < (int)aiTraits.size(); iJ++)
 			{
-				if (GC.getCivilizationInfo(eCiv).hasTrait((TraitTypes)aiTraits[iJ]) || GC.getLeaderHeadInfo(eLeader).hasTrait((TraitTypes)aiTraits[iJ]))
+				// The trait options (added by this mod): only the traits the player starts with, and their ClassicTrait
+				for (iK = 0; iK < GC.getNumTraitInfos(); iK++)
 				{
-					return true;
+					if (getActiveTrait((TraitTypes)iK) == (TraitTypes)aiTraits[iJ] && isStartingTrait(eCiv, eLeader, (TraitTypes)iK))
+					{
+						return true;
+					}
 				}
 			}
 		}

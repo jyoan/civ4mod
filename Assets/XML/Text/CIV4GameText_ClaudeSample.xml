@@ -616,6 +616,69 @@
 		<Japanese>AI&#12398;&#25991;&#26126;&#12393;&#12358;&#12375;&#12399;&#12289;&#20986;&#20250;&#12358;&#12392;&#25126;&#20105;&#12395;&#12394;&#12426;&#12289;&#12466;&#12540;&#12512;&#32066;&#20102;&#12414;&#12391;&#21644;&#24179;&#12391;&#12365;&#12414;&#12379;&#12435;&#12290;&#20154;&#38291;&#12398;&#12503;&#12524;&#12452;&#12516;&#12540;&#12392;&#12398;&#22806;&#20132;&#12399;&#36890;&#24120;&#12393;&#12362;&#12426;&#12391;&#12377;&#12290;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_CLASSIC_TRAITS</Tag>
+		<English>Classic Traits</English>
+		<French>Classic Traits</French>
+		<German>Classic Traits</German>
+		<Italian>Classic Traits</Italian>
+		<Spanish>Classic Traits</Spanish>
+		<Japanese>&#26087;&#24535;&#21521;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_CLASSIC_TRAITS_HELP</Tag>
+		<English>The basic traits (Aggressive, Creative and so on) have their original Beyond the Sword strength: each trait that names a classic version (ClassicTrait) is replaced by it, also when it is gained during the game.</English>
+		<French>The basic traits (Aggressive, Creative and so on) have their original Beyond the Sword strength: each trait that names a classic version (ClassicTrait) is replaced by it, also when it is gained during the game.</French>
+		<German>The basic traits (Aggressive, Creative and so on) have their original Beyond the Sword strength: each trait that names a classic version (ClassicTrait) is replaced by it, also when it is gained during the game.</German>
+		<Italian>The basic traits (Aggressive, Creative and so on) have their original Beyond the Sword strength: each trait that names a classic version (ClassicTrait) is replaced by it, also when it is gained during the game.</Italian>
+		<Spanish>The basic traits (Aggressive, Creative and so on) have their original Beyond the Sword strength: each trait that names a classic version (ClassicTrait) is replaced by it, also when it is gained during the game.</Spanish>
+		<Japanese>&#22522;&#26412;&#24535;&#21521;&#65288;&#25915;&#25731;&#24535;&#21521;&#12394;&#12393;&#65289;&#12364; Beyond the Sword &#12398;&#20803;&#12398;&#24375;&#12373;&#12395;&#12394;&#12426;&#12414;&#12377;&#65288;&#26087;&#29256;&#12364;&#25351;&#23450;&#12373;&#12428;&#12390;&#12356;&#12427;&#24535;&#21521;&#12399;&#12289;&#12466;&#12540;&#12512;&#20013;&#12395;&#24471;&#12383;&#12418;&#12398;&#12418;&#21547;&#12417;&#12390;&#26087;&#29256;&#12395;&#32622;&#12365;&#25563;&#12431;&#12426;&#12414;&#12377;&#65289;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_NO_CIV_TRAITS</Tag>
+		<English>No Civilization Traits</English>
+		<French>No Civilization Traits</French>
+		<German>No Civilization Traits</German>
+		<Italian>No Civilization Traits</Italian>
+		<Spanish>No Civilization Traits</Spanish>
+		<Japanese>&#25991;&#26126;&#24535;&#21521;&#12458;&#12501;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_NO_CIV_TRAITS_HELP</Tag>
+		<English>The civilizations have no traits. The traits of the leaders stay.</English>
+		<French>The civilizations have no traits. The traits of the leaders stay.</French>
+		<German>The civilizations have no traits. The traits of the leaders stay.</German>
+		<Italian>The civilizations have no traits. The traits of the leaders stay.</Italian>
+		<Spanish>The civilizations have no traits. The traits of the leaders stay.</Spanish>
+		<Japanese>&#25991;&#26126;&#12398;&#24535;&#21521;&#12364;&#28961;&#21177;&#12395;&#12394;&#12426;&#12414;&#12377;&#12290;&#25351;&#23566;&#32773;&#12398;&#24535;&#21521;&#12399;&#27531;&#12426;&#12414;&#12377;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_NO_LEADER_TRAITS</Tag>
+		<English>No Leader Traits</English>
+		<French>No Leader Traits</French>
+		<German>No Leader Traits</German>
+		<Italian>No Leader Traits</Italian>
+		<Spanish>No Leader Traits</Spanish>
+		<Japanese>&#25351;&#23566;&#32773;&#24535;&#21521;&#12458;&#12501;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_NO_LEADER_TRAITS_HELP</Tag>
+		<English>The unique traits of the leaders are turned off. The basic traits (Aggressive, Creative and so on) stay.</English>
+		<French>The unique traits of the leaders are turned off. The basic traits (Aggressive, Creative and so on) stay.</French>
+		<German>The unique traits of the leaders are turned off. The basic traits (Aggressive, Creative and so on) stay.</German>
+		<Italian>The unique traits of the leaders are turned off. The basic traits (Aggressive, Creative and so on) stay.</Italian>
+		<Spanish>The unique traits of the leaders are turned off. The basic traits (Aggressive, Creative and so on) stay.</Spanish>
+		<Japanese>&#25351;&#23566;&#32773;&#12398;&#22266;&#26377;&#12398;&#24535;&#21521;&#12364;&#28961;&#21177;&#12395;&#12394;&#12426;&#12414;&#12377;&#12290;&#22522;&#26412;&#24535;&#21521;&#65288;&#25915;&#25731;&#24535;&#21521;&#12394;&#12393;&#65289;&#12399;&#27531;&#12426;&#12414;&#12377;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CLASSIC_TRAIT</Tag>
+		<English>Replaced by %s1_Trait under the game option %s2_Option</English>
+		<French>Replaced by %s1_Trait under the game option %s2_Option</French>
+		<German>Replaced by %s1_Trait under the game option %s2_Option</German>
+		<Italian>Replaced by %s1_Trait under the game option %s2_Option</Italian>
+		<Spanish>Replaced by %s1_Trait under the game option %s2_Option</Spanish>
+		<Japanese>&#12466;&#12540;&#12512;&#12458;&#12503;&#12471;&#12519;&#12531;&#12300;%s2_Option&#12301;&#12391;&#12399;%s1_Trait&#12395;&#32622;&#12365;&#25563;&#12431;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CIVIC_CONDITIONAL_FREE_TRAIT</Tag>
 		<English>[ICON_BULLET]With %s1_Source: gains %s2_Trait</English>
 		<French>[ICON_BULLET]With %s1_Source: gains %s2_Trait</French>

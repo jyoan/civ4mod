@@ -732,6 +732,9 @@ enum GameOptionTypes				// Exposed to Python
 	GAMEOPTION_NO_ESPIONAGE,
 	GAMEOPTION_MULTIPLE_PRODUCTION,	// added by this mod
 	GAMEOPTION_ALWAYS_WAR_AI,		// added by this mod
+	GAMEOPTION_CLASSIC_TRAITS,		// added by this mod
+	GAMEOPTION_NO_CIV_TRAITS,		// added by this mod
+	GAMEOPTION_NO_LEADER_TRAITS,	// added by this mod
 
 #ifdef _USRDLL
 	NUM_GAMEOPTION_TYPES

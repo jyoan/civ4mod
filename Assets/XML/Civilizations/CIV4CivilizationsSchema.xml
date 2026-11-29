@@ -573,6 +573,7 @@
 		<element type="iRevoltChance" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="bBasicTrait" content="textOnly" dt:type="boolean"/>
+	<ElementType name="ClassicTrait" content="textOnly"/>
 	<ElementType name="bOnCapitalCapture" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bOnElimination" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iTurns" content="textOnly" dt:type="int"/>
@@ -1297,6 +1298,7 @@
 		<element type="ShortDescription"/>
 		<element type="Help" minOccurs="0"/>
 		<element type="bBasicTrait" minOccurs="0"/>
+		<element type="ClassicTrait" minOccurs="0"/>
 		<!-- Happiness and health -->
 		<element type="iHealth" minOccurs="0"/>
 		<element type="iHappiness" minOccurs="0"/>

@@ -310,3 +310,10 @@
 - 黄金期の % は省略（100・200・300）。
 - `iTributeDemandTurns` 5（標準の速度で 5 ターンに 1 回まで）。
 - 指導者は `CIVILIZATION_TEST` の指導者に入れてある
+
+## `TRAIT_TEST_CLASSIC`（検証用志向（旧））
+
+- 2026-11-29。検証用志向の `ClassicTrait`。
+- 健康 +3・幸福 +3 だけ。
+- ゲームオプション「旧志向」で、検証用文明は検証用志向の代わりにこれを持つ（検証用志向の効果はすべて消える）。
+- 志向の状態は `ct.traits()`（`hasTrait`・`hasTraitSource`・`hasBaseTrait`・ゲーム中に得た数）、ゲーム中に得る場合は `ct.trait('TRAIT_TEST')` で確かめる。

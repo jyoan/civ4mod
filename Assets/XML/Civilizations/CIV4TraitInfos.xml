@@ -214,6 +214,7 @@
 			<Description>TXT_KEY_TRAIT_TEST</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TEST_SHORT</ShortDescription>
 			<Help>TXT_KEY_TRAIT_TEST_HELP</Help>
+			<ClassicTrait>TRAIT_TEST_CLASSIC</ClassicTrait>
 			<iLargestCityHappiness>1</iLargestCityHappiness>
 			<iHappyPerMilitaryUnit>1</iHappyPerMilitaryUnit>
 			<iWeLoveTheKingChance>100</iWeLoveTheKingChance>
@@ -1498,6 +1499,13 @@
 				<CivilizationType>CIVILIZATION_TEST_AI</CivilizationType>
 			</FoundingOverlord>
 			<iTributeDemandTurns>5</iTributeDemandTurns>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_CLASSIC</Type>
+			<Description>TXT_KEY_TRAIT_TEST_CLASSIC</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_CLASSIC_SHORT</ShortDescription>
+			<iHealth>3</iHealth>
+			<iHappiness>3</iHappiness>
 		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>

@@ -37,17 +37,21 @@
 #include "CvDLLFAStarIFaceBase.h"
 #include "CvDLLPythonIFaceBase.h"
 
-// The traits the player starts with: the leader's, and the civilization's (<Traits> in CIV4CivilizationInfos.xml)
+// The traits the player starts with: the leader's, and the civilization's (<Traits> in CIV4CivilizationInfos.xml), without the
+// ones GAMEOPTION_NO_CIV_TRAITS and GAMEOPTION_NO_LEADER_TRAITS turn off (CvGame::isStartingTrait). Not replaced by the
+// ClassicTrait (hasTrait does it)
 bool CvPlayer::hasBaseTrait(TraitTypes eTrait) const
 {
 	FAssertMsg((getLeaderType() >= 0), "getLeaderType() is less than zero");
 	FAssertMsg((eTrait >= 0), "eTrait is less than zero");
-	if (GC.getLeaderHeadInfo(getLeaderType()).hasTrait(eTrait))
-	{
-		return true;
-	}
+	return GC.getGameINLINE().isStartingTrait(getCivilizationType(), getLeaderType(), eTrait);
+}
 
-	return ((getCivilizationType() != NO_CIVILIZATION) && GC.getCivilizationInfo(getCivilizationType()).hasTrait(eTrait));
+// The player has the trait from the leader, the civilization or during the game (added by this mod): hasTrait before
+// GAMEOPTION_CLASSIC_TRAITS replaces the trait by its ClassicTrait. For the trait counts and the candidates of the gained traits
+bool CvPlayer::hasTraitSource(TraitTypes eTrait) const
+{
+	return (hasBaseTrait(eTrait) || (getFreeTraitCount(eTrait) > 0));
 }
 
 // How many times the trait is given during the game (added by this mod). The player has the trait while it is above 0.
@@ -61,11 +65,14 @@ int CvPlayer::getFreeTraitCount(TraitTypes eTrait) const
 // Gives (iChange > 0) or takes away (iChange < 0) the trait during the game (added by this mod). When the player gains or
 // loses the trait (it is not one of the base traits), its effects are added or removed: the values of processTrait, and
 // the stored values that depend on the traits (updateTraitDependents). The other trait effects are summed up when used.
+// Under GAMEOPTION_CLASSIC_TRAITS the count stays on eTrait and the effects are those of its ClassicTrait (eActive).
 // Must be called on every computer of a multiplayer game (not from the interface code).
 void CvPlayer::changeFreeTraitCount(TraitTypes eTrait, int iChange)
 {
 	std::vector<bool> abOldObsoleteBuilding;
+	TraitTypes eActive;
 	bool bOldHasTrait;
+	bool bNewHasTrait;
 	bool bUpdate;
 	int iI;
 
@@ -84,10 +91,14 @@ void CvPlayer::changeFreeTraitCount(TraitTypes eTrait, int iChange)
 		return;
 	}
 
-	bOldHasTrait = hasTrait(eTrait);
+	eActive = GC.getGameINLINE().getActiveTrait(eTrait);
+	bOldHasTrait = hasTrait(eActive);
+	m_paiFreeTraitCount[eTrait] += iChange;
+	bNewHasTrait = hasTrait(eActive);
+	m_paiFreeTraitCount[eTrait] -= iChange;
 
 	// While updateTraitDependents runs (a building it processes gives or takes away a trait), it also handles this change
-	bUpdate = (!m_bUpdatingTraitDependents && (bOldHasTrait != (hasBaseTrait(eTrait) || (getFreeTraitCount(eTrait) + iChange > 0))));
+	bUpdate = (!m_bUpdatingTraitDependents && (bOldHasTrait != bNewHasTrait));
 	if (bUpdate)
 	{
 		// Before the change: which buildings are obsolete in our cities (a trait can keep them from becoming obsolete)
@@ -98,31 +109,31 @@ void CvPlayer::changeFreeTraitCount(TraitTypes eTrait, int iChange)
 	}
 
 	// PrereqOrTraits of the bonuses (added by this mod)
-	if (bOldHasTrait != (hasBaseTrait(eTrait) || (getFreeTraitCount(eTrait) + iChange > 0)))
+	if (bOldHasTrait != bNewHasTrait)
 	{
-		updateTraitBonusPlots(eTrait, false);
+		updateTraitBonusPlots(eActive, false);
 	}
 
 	m_paiFreeTraitCount[eTrait] += iChange;
 	FAssert(getFreeTraitCount(eTrait) >= 0);
 
-	if (bOldHasTrait != hasTrait(eTrait))
+	if (bOldHasTrait != hasTrait(eActive))
 	{
-		updateTraitBonusPlots(eTrait, true);
+		updateTraitBonusPlots(eActive, true);
 
 		// bBarbarianAlly (added by this mod)
-		if (GC.getTraitInfo(eTrait).isBarbarianAlly())
+		if (GC.getTraitInfo(eActive).isBarbarianAlly())
 		{
 			GET_TEAM(getTeam()).updateBarbarianAlly();
 		}
 
 		// bBarbarianVision (added by this mod)
-		if (GC.getTraitInfo(eTrait).isBarbarianVision())
+		if (GC.getTraitInfo(eActive).isBarbarianVision())
 		{
 			GET_TEAM(getTeam()).updateBarbarianVision();
 		}
 
-		processTrait(eTrait, (hasTrait(eTrait) ? 1 : -1));
+		processTrait(eActive, (hasTrait(eActive) ? 1 : -1));
 
 		if (bUpdate)
 		{
@@ -130,12 +141,12 @@ void CvPlayer::changeFreeTraitCount(TraitTypes eTrait, int iChange)
 		}
 
 		// The traits this trait gives while their conditions hold
-		if (GC.getTraitInfo(eTrait).getNumConditionalFreeTraits() > 0)
+		if (GC.getTraitInfo(eActive).getNumConditionalFreeTraits() > 0)
 		{
 			updateConditionalTraits();
 		}
 
-		doTraitGainedPythonHook(eTrait, hasTrait(eTrait));	// PyOnGained / PyOnLost (added by this mod)
+		doTraitGainedPythonHook(eActive, hasTrait(eActive));	// PyOnGained / PyOnLost (added by this mod)
 	}
 }
 
@@ -153,6 +164,7 @@ int CvPlayer::getTraitTurns(TraitTypes eTrait) const
 void CvPlayer::setTraitTurns(TraitTypes eTrait, int iTurns)
 {
 	CvWString szBuffer;
+	TraitTypes eActive;
 	bool bOldHasTrait;
 	int iOldTurns;
 
@@ -175,17 +187,18 @@ void CvPlayer::setTraitTurns(TraitTypes eTrait, int iTurns)
 
 	if ((iOldTurns == 0) || (iTurns == 0))
 	{
-		bOldHasTrait = hasTrait(eTrait);
+		eActive = GC.getGameINLINE().getActiveTrait(eTrait);	// GAMEOPTION_CLASSIC_TRAITS (added by this mod)
+		bOldHasTrait = hasTrait(eActive);
 		changeFreeTraitCount(eTrait, ((iTurns > 0) ? 1 : -1));
 
-		if (!bOldHasTrait && hasTrait(eTrait))
+		if (!bOldHasTrait && hasTrait(eActive))
 		{
-			szBuffer = gDLL->getText("TXT_KEY_MISC_TEMPORARY_TRAIT_GAINED", GC.getTraitInfo(eTrait).getTextKeyWide(), iTurns);
+			szBuffer = gDLL->getText("TXT_KEY_MISC_TEMPORARY_TRAIT_GAINED", GC.getTraitInfo(eActive).getTextKeyWide(), iTurns);
 			gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_GOLDAGESTART", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 		}
-		else if (bOldHasTrait && !hasTrait(eTrait))
+		else if (bOldHasTrait && !hasTrait(eActive))
 		{
-			szBuffer = gDLL->getText("TXT_KEY_MISC_TEMPORARY_TRAIT_ENDED", GC.getTraitInfo(eTrait).getTextKeyWide());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_TEMPORARY_TRAIT_ENDED", GC.getTraitInfo(eActive).getTextKeyWide());
 			gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_GOLDAGEEND", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
 		}
 	}
@@ -590,6 +603,7 @@ void CvPlayer::updateConditionalTraits(bool bNotify)
 {
 	std::vector<int> aiCount;
 	CvWString szBuffer;
+	TraitTypes eActive;
 	bool bChanged;
 	bool bOldHasTrait;
 	int iPass;
@@ -628,14 +642,15 @@ void CvPlayer::updateConditionalTraits(bool bNotify)
 			iChange = aiCount[iI] - m_paiConditionalTraitCount[iI];
 			if (iChange != 0)
 			{
-				bOldHasTrait = hasTrait((TraitTypes)iI);
+				eActive = GC.getGameINLINE().getActiveTrait((TraitTypes)iI);	// GAMEOPTION_CLASSIC_TRAITS (added by this mod)
+				bOldHasTrait = hasTrait(eActive);
 				m_paiConditionalTraitCount[iI] = aiCount[iI];
 				changeFreeTraitCount((TraitTypes)iI, iChange);
 				bChanged = true;
 
-				if (bNotify && !bOldHasTrait && hasTrait((TraitTypes)iI))
+				if (bNotify && !bOldHasTrait && hasTrait(eActive))
 				{
-					szBuffer = gDLL->getText("TXT_KEY_MISC_TRAIT_GAINED_BY_RECORD", GC.getTraitInfo((TraitTypes)iI).getTextKeyWide());
+					szBuffer = gDLL->getText("TXT_KEY_MISC_TRAIT_GAINED_BY_RECORD", GC.getTraitInfo(eActive).getTextKeyWide());
 					gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_GOLDAGESTART", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 				}
 			}
@@ -1929,7 +1944,7 @@ void CvPlayer::gainBasicTraitsOf(PlayerTypes eFrom, bool bAll, const char* szMes
 
 	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
 	{
-		if (GC.getTraitInfo((TraitTypes)iI).isBasicTrait() && GET_PLAYER(eFrom).hasBaseTrait((TraitTypes)iI) && !hasTrait((TraitTypes)iI))
+		if (GC.getTraitInfo((TraitTypes)iI).isBasicTrait() && GET_PLAYER(eFrom).hasBaseTrait((TraitTypes)iI) && !hasTraitSource((TraitTypes)iI))
 		{
 			aeTraits.push_back((TraitTypes)iI);
 		}

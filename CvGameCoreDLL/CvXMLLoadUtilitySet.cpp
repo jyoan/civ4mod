@@ -647,6 +647,14 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 		// improvements, building classes and civics are loaded after traits
 		GC.getTraitInfo((TraitTypes)i).readPass3();
 	}
+	// ClassicTrait of the traits (added by this mod): the classic trait knows the traits it replaces
+	for (int iClassic = 0; iClassic < GC.getNumTraitInfos(); ++iClassic)
+	{
+		if (GC.getTraitInfo((TraitTypes)iClassic).getClassicTrait() != NO_TRAIT)
+		{
+			GC.getTraitInfo((TraitTypes)GC.getTraitInfo((TraitTypes)iClassic).getClassicTrait()).addClassicOf(iClassic);
+		}
+	}
 	for (int i=0; i < GC.getNumBuildingInfos(); ++i)
 	{
 		// Building PrereqAndCivics and PrereqOrCivics (added by this mod): civics are loaded after buildings
