@@ -3329,6 +3329,7 @@ void CvPlayer::doTurn()
 	doTraitPythonHook(TRAIT_PYHOOK_BEGIN_TURN);	// PyOnBeginTurn (added by this mod)
 	doEnemyAttrition();	// EnemyAttrition/iPercent of the traits (added by this mod)
 	checkIndependenceWar();	// FoundingOverlord of the traits (added by this mod): any way out of the vassal state
+	doHiddenTerritory();	// bHiddenTerritory of the civics (added by this mod)
 
 
 	doUpdateCacheOnTurn();
@@ -8648,6 +8649,82 @@ bool CvPlayer::isNoForcedCivics() const
 	}
 
 	return false;
+}
+
+// A civic the player runs has the flag (added by this mod)
+bool CvPlayer::hasCivicFlag(bool (CvCivicInfo::*pGetter)() const) const
+{
+	int iI;
+
+	for (iI = 0; iI < getNumCivicEntries(); iI++)
+	{
+		if (getCivicByEntry(iI) != NO_CIVIC && (GC.getCivicInfo(getCivicByEntry(iI)).*pGetter)())
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+// bHiddenTerritory of the civics (added by this mod): the plots of this player that another team does not see now become
+// unrevealed for that team (the cities on them too). Not for this team, its vassals and master (isFriendlyTerritory), the
+// barbarians, and the teams that know a tech with bMapVisible
+void CvPlayer::doHiddenTerritory()
+{
+	PROFILE_FUNC();
+
+	bool abChanged[MAX_TEAMS];
+	bool abHideFrom[MAX_TEAMS];
+	bool bAny;
+	CvPlot* pLoopPlot;
+	int iI;
+	int iJ;
+
+	if (!hasCivicFlag(&CvCivicInfo::isHiddenTerritory))
+	{
+		return;
+	}
+
+	bAny = false;
+	for (iI = 0; iI < MAX_TEAMS; iI++)
+	{
+		abChanged[iI] = false;
+		abHideFrom[iI] = (iI != getTeam() && GET_TEAM((TeamTypes)iI).isAlive() && !GET_TEAM((TeamTypes)iI).isBarbarian() &&
+			!GET_TEAM((TeamTypes)iI).isFriendlyTerritory(getTeam()) && !GET_TEAM((TeamTypes)iI).hasMapVisibleTech());
+		bAny = (bAny || abHideFrom[iI]);
+	}
+
+	if (!bAny)
+	{
+		return;
+	}
+
+	for (iJ = 0; iJ < GC.getMapINLINE().numPlotsINLINE(); iJ++)
+	{
+		pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iJ);
+
+		if (pLoopPlot->getOwnerINLINE() == getID())
+		{
+			for (iI = 0; iI < MAX_TEAMS; iI++)
+			{
+				if (abHideFrom[iI] && pLoopPlot->isRevealed((TeamTypes)iI, false) && !pLoopPlot->isVisible((TeamTypes)iI, false))
+				{
+					pLoopPlot->setRevealed((TeamTypes)iI, false, false, NO_TEAM, false);
+					abChanged[iI] = true;
+				}
+			}
+		}
+	}
+
+	// The trade networks of the players of the teams pass only revealed plots
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive() && abChanged[GET_PLAYER((PlayerTypes)iI).getTeam()])
+		{
+			GET_PLAYER((PlayerTypes)iI).updatePlotGroups();
+		}
+	}
 }
 
 // The resolutions force a civic of the civic option on this player (added by this mod): CvGame::isForceCivicOption, unless
@@ -13995,6 +14072,12 @@ void CvPlayer::setCivicSlot(CivicOptionTypes eIndex, int iSlot, CivicTypes eNewV
 		}
 
 		GC.getGameINLINE().updateSecretaryGeneral();
+
+		// bClosedBorders (added by this mod): the units of other teams leave the territory
+		if (getCivicSlot(eIndex, iSlot) != NO_CIVIC && GC.getCivicInfo(getCivicSlot(eIndex, iSlot)).isClosedBorders() && GC.getGameINLINE().isFinalInitialized())
+		{
+			GC.getMapINLINE().verifyUnitValidPlot();
+		}
 
 		GC.getGameINLINE().AI_makeAssignWorkDirty();
 

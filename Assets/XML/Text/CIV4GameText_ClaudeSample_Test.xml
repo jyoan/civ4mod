@@ -1363,6 +1363,15 @@
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#24375;&#21046;&#12394;&#12375;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_SAKOKU</Tag>
+		<English>Test Civic (Sakoku)</English>
+		<French>Test Civic (Sakoku)</French>
+		<German>Test Civic (Sakoku)</German>
+		<Italian>Test Civic (Sakoku)</Italian>
+		<Spanish>Test Civic (Sakoku)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#37782;&#22269;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_SPELL_TEST_FORCE_CIVICS</Tag>
 		<English>Test Spell (Force Civics)</English>
 		<French>Test Spell (Force Civics)</French>

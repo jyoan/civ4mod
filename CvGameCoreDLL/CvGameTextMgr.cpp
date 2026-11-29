@@ -5955,6 +5955,18 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 		szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_NO_FORCED_CIVICS"));
 	}
 
+	// bClosedBorders and bHiddenTerritory (added by this mod)
+	if (GC.getCivicInfo(eCivic).isClosedBorders())
+	{
+		szHelpText.append(NEWLINE);
+		szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_CLOSED_BORDERS"));
+	}
+	if (GC.getCivicInfo(eCivic).isHiddenTerritory())
+	{
+		szHelpText.append(NEWLINE);
+		szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_HIDDEN_TERRITORY"));
+	}
+
 	// bFavoriteCivic of ConditionalFreeTraits (added by this mod): in the game, for the active player
 	if (bPlayerContext && !bCivilopediaText && GC.getGameINLINE().getActivePlayer() != NO_PLAYER)
 	{

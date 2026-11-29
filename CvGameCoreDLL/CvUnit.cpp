@@ -4141,6 +4141,13 @@ bool CvUnit::canEnterTerritory(TeamTypes eTeam, bool bIgnoreRightOfPassage) cons
 		return true;
 	}
 
+	// bClosedBorders of the civics (added by this mod): only the units nobody can tell the nationality of. Not the units with
+	// bRivalTerritory but visible (promotions), nor with open borders
+	if (GET_TEAM(eTeam).hasPlayerCivicFlag(&CvCivicInfo::isClosedBorders))
+	{
+		return (alwaysInvisible() || isHiddenNationality() || GET_TEAM(getTeam()).isBarbarian());
+	}
+
 	if (isRivalTerritory())
 	{
 		return true;

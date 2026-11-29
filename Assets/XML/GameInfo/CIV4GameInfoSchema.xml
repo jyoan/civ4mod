@@ -801,6 +801,8 @@
 	<ElementType name="PyOnAdopt" content="textOnly"/>
 	<ElementType name="PyOnRevoke" content="textOnly"/>
 	<ElementType name="bNoForcedCivics" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bClosedBorders" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bHiddenTerritory" content="textOnly" dt:type="boolean"/>
 	<ElementType name="CivicInfo" content="eltOnly">
 		<element type="CivicOptionType"/>
 		<element type="Type"/>
@@ -880,6 +882,8 @@
 		<element type="PyOnAdopt" minOccurs="0"/>
 		<element type="PyOnRevoke" minOccurs="0"/>
 		<element type="bNoForcedCivics" minOccurs="0"/>
+		<element type="bClosedBorders" minOccurs="0"/>
+		<element type="bHiddenTerritory" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="CivicInfos" content="eltOnly">
 		<element type="CivicInfo" maxOccurs="*"/>

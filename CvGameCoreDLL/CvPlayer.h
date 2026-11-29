@@ -29,6 +29,7 @@ struct ConditionalFreeTrait;		// CvInfos.h (added by this mod)
 
 class CvTraitInfo;
 class CvBonusInfo;	// added by this mod
+class CvCivicInfo;	// added by this mod
 
 class CvPlayer
 {
@@ -379,6 +380,7 @@ public:
 	int getTraitDomainFreeExperience(DomainTypes eDomain) const;	// Exposed to Python
 	int getTraitDomainProductionModifier(DomainTypes eDomain) const;	// Exposed to Python
 	void doEnemyAttrition();	// added by this mod
+	void doHiddenTerritory();	// added by this mod
 	ExplorePlotTypes getExplorePlotType(const CvPlot* pPlot) const;	// added by this mod: ExplorationRewards of the traits
 	int getExploredPlotCount(ExplorePlotTypes eExplorePlot) const;	// Exposed to Python (added by this mod)
 	void onPlotExplored(const CvPlot* pPlot);	// added by this mod: called by CvPlot::setRevealed
@@ -554,6 +556,7 @@ public:
 
 	bool isCivic(CivicTypes eCivic) const;																																// Exposed to Python
 	bool isNoForcedCivics() const;	// Exposed to Python: bNoForcedCivics of a civic the player runs (added by this mod)
+	bool hasCivicFlag(bool (CvCivicInfo::*pGetter)() const) const;	// added by this mod: a civic the player runs has the flag
 	bool isForcedCivicOption(CivicOptionTypes eCivicOption) const;	// Exposed to Python: the resolutions force the civic option on this player (added by this mod)
 	bool canDoCivics(CivicTypes eCivic) const;																														// Exposed to Python
 	DllExport bool canRevolution(CivicTypes* paeNewCivics) const;																					// Exposed to Python
