@@ -224,6 +224,7 @@ public:
 	void clearHolyCity(int /*ReligionTypes*/ eIndex);
 
 	CyCity* getHeadquarters(int /*CorporationTypes*/ eIndex);
+	bool isCorporationInGame(int /*CorporationTypes*/ eCorporation);	// added by this mod
 	void setHeadquarters(int /*CorporationTypes*/ eIndex, CyCity* pNewValue, bool bAnnounce);
 	void clearHeadquarters(int /*CorporationTypes*/ eIndex);
 

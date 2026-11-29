@@ -1000,6 +1000,20 @@ bool CvPlayer::hasPrereqOrTrait(const std::vector<int>& aiPrereqOrTraits) const
 	return false;
 }
 
+// PrereqOrTraits of the corporation (added by this mod): the player may found it. False for an unused player slot (no leader)
+// when the corporation has traits
+bool CvPlayer::isCorporationTraitAllowed(CorporationTypes eCorporation) const
+{
+	const std::vector<int>& aiTraits = GC.getCorporationInfo(eCorporation).getPrereqOrTraitsVector();
+
+	if (getLeaderType() == NO_LEADER)
+	{
+		return aiTraits.empty();
+	}
+
+	return hasPrereqOrTrait(aiTraits);
+}
+
 // A trait the player has says yes (added by this mod). False for an unused player slot (no leader)
 bool CvPlayer::hasTraitFlag(bool (CvTraitInfo::*pGetter)() const) const
 {

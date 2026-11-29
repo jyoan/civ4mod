@@ -216,6 +216,7 @@ void CyGamePythonInterface()
 		.def("clearHolyCity", &CyGame::clearHolyCity, "void (int eIndex) - clears the holy city for religion eIndex")
 
 		.def("getHeadquarters", &CyGame::getHeadquarters, python::return_value_policy<python::manage_new_object>(), "CyCity getHeadquarters()")
+		.def("isCorporationInGame", &CyGame::isCorporationInGame, "bool (int eCorporation) - founded, or a living player has a trait of its PrereqOrTraits (added by this mod)")
 		.def("setHeadquarters", &CyGame::setHeadquarters, "void (int eIndex, CyCity *pNewValue, bAnnounce) - Sets headquarters for corporation eIndex to pNewValue")
 		.def("clearHeadquarters", &CyGame::clearHeadquarters, "void (int eIndex) - clears the headquarters for corporation eIndex")
 

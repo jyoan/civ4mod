@@ -483,6 +483,7 @@ public:
 	bool testVictory(VictoryTypes eVictory, TeamTypes eTeam, bool* pbEndScore = NULL) const;
 
 	bool isCompetingCorporation(CorporationTypes eCorporation1, CorporationTypes eCorporation2) const;
+	bool isCorporationInGame(CorporationTypes eCorporation);	// Exposed to Python: founded, or a living player meets PrereqOrTraits (added by this mod)
 
 	int getShrineBuildingCount(ReligionTypes eReligion = NO_RELIGION);
 	BuildingTypes getShrineBuilding(int eIndex, ReligionTypes eReligion = NO_RELIGION);

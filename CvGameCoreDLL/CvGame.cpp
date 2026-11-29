@@ -8640,6 +8640,28 @@ bool CvGame::isCompetingCorporation(CorporationTypes eCorporation1, CorporationT
 	return false;
 }
 
+// Added by this mod: the corporation can appear in this game. False for a corporation with PrereqOrTraits that is not founded
+// while no living player has one of the traits (the interface hides it)
+bool CvGame::isCorporationInGame(CorporationTypes eCorporation)
+{
+	int iI;
+
+	if (isCorporationFounded(eCorporation))
+	{
+		return true;
+	}
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).isCorporationTraitAllowed(eCorporation))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
 int CvGame::getPlotExtraYield(int iX, int iY, YieldTypes eYield) const
 {
 	for (std::vector<PlotExtraYield>::const_iterator it = m_aPlotExtraYields.begin(); it != m_aPlotExtraYields.end(); ++it)

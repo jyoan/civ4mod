@@ -33,4 +33,9 @@
 		<DefineName>REGION_DISTANT_PERCENT</DefineName>
 		<iDefineIntVal>30</iDefineIntVal>
 	</Define>
+	<!-- Changed by this mod: BtS 5. The Netherlands East India Company (civ-design) needs 6 resources. -->
+	<Define>
+		<DefineName>NUM_CORPORATION_PREREQ_BONUSES</DefineName>
+		<iDefineIntVal>6</iDefineIntVal>
+	</Define>
 </Civ4Defines>

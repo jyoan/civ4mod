@@ -86,6 +86,7 @@
 - `RIVER_CROSSING_MOVE_COST`: 陸上ユニットが川を渡るときの追加の移動コスト（移動力。0 で BtS と同じ）。`CvPlot::movementCost` で地形のコストに足し、ユニットの移動力が上限（大きな値にすると渡河で移動が終わる。移動力 1 のユニットはもともと 1 タイルで止まるので変わらない）。経路探索も同じ関数なので、AI も避ける。払わないのは、川の戦闘ペナルティを無視するユニット（`isRiver`。水陸両用）、地形のコストを無視するユニット（`ignoreTerrainCost`）、橋梁建設を持ち道路でつながっている移動（道路のコストが優先）
 - `REGION_MIN_LAND_PLOTS`（10）: 地域区分で、陸地がこの数未満の地域を近くの大きな地域にまとめる（`CvMap::calculateRegions`）。ゲーム開始時の計算に使うので、途中で変えても既存のゲームの地域は変わらない
 - `REGION_DISTANT_PERCENT`（30）: 首都からの距離が、マップの最大距離のこの % 以上のタイルを「首都から遠い」とする（`CvPlot::isDistant`）。志向の `Regions/iDistantTradeRouteModifier` の「遠く離れた都市」（交易路の 2 つの都市の距離）にも使う
+- `NUM_CORPORATION_PREREQ_BONUSES`（BtS 5 → 6）: 企業の前提資源の数（`docs/tags/corporation.md`）
 
 ## BtS 本体の修正
 

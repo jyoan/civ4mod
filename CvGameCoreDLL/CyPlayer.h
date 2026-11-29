@@ -531,6 +531,7 @@ public:
 	bool isNoForcedCivics();	// added by this mod
 	bool isForcedCivicOption(int /*CivicOptionTypes*/ eCivicOption);	// added by this mod
 	bool isLockedImprovement(int /*ImprovementTypes*/ eImprovement);	// added by this mod
+	bool isCorporationTraitAllowed(int /*CorporationTypes*/ eCorporation);	// added by this mod
 	int getTraitRiverEdgeYieldPercent(int /*YieldTypes*/ eYield);	// added by this mod
 	int getTraitWorldWonderCommerce(int /*CommerceTypes*/ eCommerce);	// added by this mod
 	int getTraitGlobalWorldWonderCommerce(int /*CommerceTypes*/ eCommerce);	// added by this mod

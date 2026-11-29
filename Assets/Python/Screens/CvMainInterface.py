@@ -9,6 +9,14 @@ import time
 
 # globals
 gc = CyGlobalContext()
+
+# Added by this mod: x of the i-th religion or corporation icon of the city screen.
+# More than 7 icons are squeezed so that the last one still fits on the screen.
+def getCityIconX(xResolution, i, iNum):
+	iSpacing = 34
+	if (iNum > 7):
+		iSpacing = 204 / (iNum - 1)
+	return xResolution - 242 + (i * iSpacing)
 ArtFileMgr = CyArtFileMgr()
 localText = CyTranslator()
 
@@ -503,14 +511,14 @@ class CvMainInterface:
 
 		# Holy City Overlay
 		for i in range( gc.getNumReligionInfos() ):
-			xCoord = xResolution - 242 + (i * 34)
+			xCoord = getCityIconX(xResolution, i, gc.getNumReligionInfos())
 			yCoord = 42
 			szName = "ReligionHolyCityDDS" + str(i)
 			screen.addDDSGFC( szName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_HOLYCITY_OVERLAY").getPath(), xCoord, yCoord, 24, 24, WidgetTypes.WIDGET_HELP_RELIGION_CITY, i, -1 )
 			screen.hide( szName )
 
 		for i in range( gc.getNumCorporationInfos() ):
-			xCoord = xResolution - 242 + (i * 34)
+			xCoord = getCityIconX(xResolution, i, gc.getNumCorporationInfos())
 			yCoord = 66
 			szName = "CorporationHeadquarterDDS" + str(i)
 			screen.addDDSGFC( szName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_HOLYCITY_OVERLAY").getPath(), xCoord, yCoord, 24, 24, WidgetTypes.WIDGET_HELP_CORPORATION_CITY, i, -1 )
@@ -2356,7 +2364,7 @@ class CvMainInterface:
 				szBuffer = u""
 
 				for i in range(gc.getNumReligionInfos()):
-					xCoord = xResolution - 242 + (i * 34)
+					xCoord = getCityIconX(xResolution, i, gc.getNumReligionInfos())
 					yCoord = 42
 					
 					bEnable = True
@@ -2406,8 +2414,16 @@ class CvMainInterface:
 					screen.enable( szName, bEnable )
 					screen.show( szName )
 
+				# Changed by this mod: a corporation that cannot appear in this game (PrereqOrTraits) is hidden, and the others close up
+				aiCorporations = []
 				for i in range(gc.getNumCorporationInfos()):
-					xCoord = xResolution - 242 + (i * 34)
+					if (pHeadSelectedCity.isHasCorporation(i) or CyGame().isCorporationInGame(i)):
+						aiCorporations.append(i)
+					else:
+						screen.hide( "CorporationDDS" + str(i) )
+				for iPos in range(len(aiCorporations)):
+					i = aiCorporations[iPos]
+					xCoord = getCityIconX(xResolution, iPos, len(aiCorporations))
 					yCoord = 66
 					
 					bEnable = True
@@ -2416,6 +2432,9 @@ class CvMainInterface:
 						if (pHeadSelectedCity.isHeadquartersByType(i)):
 							szTempBuffer = u"%c" %(gc.getCorporationInfo(i).getHeadquarterChar())
 							szName = "CorporationHeadquarterDDS" + str(i)
+							# Changed by this mod: the overlay follows the icon, which can close up
+							screen.deleteWidget( szName )
+							screen.addDDSGFC( szName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_HOLYCITY_OVERLAY").getPath(), xCoord, yCoord, 24, 24, WidgetTypes.WIDGET_HELP_CORPORATION_CITY, i, -1 )
 							screen.show( szName )
 						else:
 							szTempBuffer = u"%c" %(gc.getCorporationInfo(i).getChar())
