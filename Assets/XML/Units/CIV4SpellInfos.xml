@@ -240,6 +240,8 @@
 			<UnitPrereq>UNIT_ZHANG_YI</UnitPrereq>
 			<PyResult>spellForcePeaceWithCityOwner(pCaster)</PyResult>
 			<PyRequirement>reqInWarEnemyCity(pCaster)</PyRequirement>
+			<bAllowAI>1</bAllowAI>
+			<iAIWeight>100</iAIWeight>
 			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
 			<Button>Art/Interface/Buttons/Process/ProcessResearch.dds</Button>
 		</SpellInfo>
