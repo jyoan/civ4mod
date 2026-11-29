@@ -1754,8 +1754,9 @@ static void getRiverEdgeCorners(const CvPlot* pPlot, DirectionTypes eEdge, CvPlo
 
 
 // The build may dig its river edge here: both plots of the edge are land of eTeam without a river on the edge, neither
-// would have more river edges than iMaxPlotRiverEdges, and a corner of the edge touches a river edge or a lake
-bool CvPlot::canDigRiver(BuildTypes eBuild, TeamTypes eTeam) const
+// would have more river edges than iMaxPlotRiverEdges, and a corner of the edge touches a river edge or a lake (not with
+// bIgnoreCorners: the AI looks at the edges a dig would open, CvUnitAI::AI_digRiverTerritory)
+bool CvPlot::canDigRiver(BuildTypes eBuild, TeamTypes eTeam, bool bIgnoreCorners) const
 {
 	CvPlot* pOtherPlot;
 	CvPlot* pCorner1;
@@ -1794,6 +1795,11 @@ bool CvPlot::canDigRiver(BuildTypes eBuild, TeamTypes eTeam) const
 		{
 			return false;
 		}
+	}
+
+	if (bIgnoreCorners)
+	{
+		return true;
 	}
 
 	getRiverEdgeCorners(this, eEdge, &pCorner1, &eFlow1, &pCorner2, &eFlow2);
@@ -1889,6 +1895,93 @@ void CvPlot::digRiver(BuildTypes eBuild, TeamTypes eTeam)
 	}
 
 	GC.getGameINLINE().updatePlotGroups();
+}
+
+
+// RiverEdge (added by this mod): the build that digs the same edge from the plot on the other side of the edge (the build with
+// the opposite RiverEdge and the same RiverFeature, iMaxPlotRiverEdges, iTime and PrereqTech), with that plot in ppOtherPlot.
+// NO_BUILD for a build without RiverEdge or without such a build. The progress of the edge is kept once: the builds of the
+// south and east edges keep it as the build of the north or west edge of the other plot (getBuildProgress)
+BuildTypes CvPlot::getRiverEdgeOtherBuild(BuildTypes eBuild, CvPlot** ppOtherPlot) const
+{
+	CvPlot* pOtherPlot;
+	DirectionTypes eEdge;
+	int iOppositeEdge;
+	int iI;
+
+	*ppOtherPlot = NULL;
+
+	if (eBuild == NO_BUILD)
+	{
+		return NO_BUILD;
+	}
+
+	const CvBuildInfo& kBuild = GC.getBuildInfo(eBuild);
+	eEdge = (DirectionTypes)kBuild.getRiverEdge();
+	if (eEdge == NO_DIRECTION)
+	{
+		return NO_BUILD;
+	}
+
+	pOtherPlot = plotDirection(getX_INLINE(), getY_INLINE(), eEdge);
+	if (pOtherPlot == NULL)
+	{
+		return NO_BUILD;
+	}
+
+	iOppositeEdge = (eEdge + NUM_DIRECTION_TYPES / 2) % NUM_DIRECTION_TYPES;
+
+	for (iI = 0; iI < GC.getNumBuildInfos(); iI++)
+	{
+		const CvBuildInfo& kLoopBuild = GC.getBuildInfo((BuildTypes)iI);
+		if (kLoopBuild.getRiverEdge() == iOppositeEdge && kLoopBuild.getRiverFeature() == kBuild.getRiverFeature() && kLoopBuild.getMaxPlotRiverEdges() == kBuild.getMaxPlotRiverEdges() && kLoopBuild.getTime() == kBuild.getTime() && kLoopBuild.getTechPrereq() == kBuild.getTechPrereq())
+		{
+			*ppOtherPlot = pOtherPlot;
+			return (BuildTypes)iI;
+		}
+	}
+
+	return NO_BUILD;
+}
+
+
+// RiverEdge (added by this mod): the progress of eBuild is kept on the other plot of its edge (south and east edges)
+bool CvPlot::isRiverEdgeStoredOnOtherPlot(BuildTypes eBuild) const
+{
+	CvPlot* pOtherPlot;
+
+	if (eBuild == NO_BUILD)
+	{
+		return false;
+	}
+
+	int iEdge = GC.getBuildInfo(eBuild).getRiverEdge();
+	if (iEdge != DIRECTION_SOUTH && iEdge != DIRECTION_EAST)
+	{
+		return false;
+	}
+
+	return (getRiverEdgeOtherBuild(eBuild, &pOtherPlot) != NO_BUILD);
+}
+
+
+// RiverEdge (added by this mod): corner 0 or 1 of the edge eEdge of this plot, as the plot with the corner at its southeast
+CvPlot* CvPlot::getRiverEdgeCorner(DirectionTypes eEdge, int iIndex) const
+{
+	CvPlot* pCorner1;
+	CvPlot* pCorner2;
+	CardinalDirectionTypes eFlow1;
+	CardinalDirectionTypes eFlow2;
+
+	getRiverEdgeCorners(this, eEdge, &pCorner1, &eFlow1, &pCorner2, &eFlow2);
+	return ((iIndex == 0) ? pCorner1 : pCorner2);
+}
+
+
+// RiverEdge (added by this mod): a river edge or a lake touches the southeast corner of this plot (a new river edge may start there)
+bool CvPlot::isRiverCorner() const
+{
+	return (getRiverCornerValue(this) > 0);
 }
 
 
@@ -3104,6 +3197,29 @@ int CvPlot::getBuildTurnsLeft(BuildTypes eBuild, int iNowExtra, int iThenExtra) 
 		}
 	}
 
+	// RiverEdge (added by this mod): the workers digging the same edge from the other plot
+	CvPlot* pOtherPlot;
+	BuildTypes eOtherBuild = getRiverEdgeOtherBuild(eBuild, &pOtherPlot);
+	if (eOtherBuild != NO_BUILD)
+	{
+		pUnitNode = pOtherPlot->headUnitNode();
+
+		while (pUnitNode != NULL)
+		{
+			pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = pOtherPlot->nextUnitNode(pUnitNode);
+
+			if (pLoopUnit->getBuildType() == eOtherBuild)
+			{
+				if (pLoopUnit->canMove())
+				{
+					iNowBuildRate += pLoopUnit->workRate(false);
+				}
+				iThenBuildRate += pLoopUnit->workRate(true);
+			}
+		}
+	}
+
 	if (iThenBuildRate == 0)
 	{
 		//this means it will take forever under current circumstances
@@ -4174,7 +4290,7 @@ bool CvPlot::isFighting() const
 }
 
 
-bool CvPlot::canHaveFeature(FeatureTypes eFeature) const
+bool CvPlot::canHaveFeature(FeatureTypes eFeature, bool bAsRiver) const
 {
 	CvPlot* pAdjacentPlot;
 	int iI;
@@ -4211,7 +4327,7 @@ bool CvPlot::canHaveFeature(FeatureTypes eFeature) const
 		return false;
 	}
 
-	if (GC.getFeatureInfo(eFeature).isNoRiver() && isRiver())
+	if (GC.getFeatureInfo(eFeature).isNoRiver() && (isRiver() || bAsRiver))
 	{
 		return false;
 	}
@@ -4237,7 +4353,7 @@ bool CvPlot::canHaveFeature(FeatureTypes eFeature) const
 		}
 	}
 
-	if (GC.getFeatureInfo(eFeature).isRequiresRiver() && !isRiver())
+	if (GC.getFeatureInfo(eFeature).isRequiresRiver() && !isRiver() && !bAsRiver)
 	{
 		return false;
 	}
@@ -8685,6 +8801,14 @@ void CvPlot::setRevealedRouteType(TeamTypes eTeam, RouteTypes eNewValue)
 
 int CvPlot::getBuildProgress(BuildTypes eBuild) const
 {
+	// RiverEdge (added by this mod): the south and east edges keep their progress on the other plot (getRiverEdgeOtherBuild)
+	if (isRiverEdgeStoredOnOtherPlot(eBuild))
+	{
+		CvPlot* pOtherPlot;
+		BuildTypes eOtherBuild = getRiverEdgeOtherBuild(eBuild, &pOtherPlot);
+		return pOtherPlot->getBuildProgress(eOtherBuild);
+	}
+
 	if (NULL == m_paiBuildProgress)
 	{
 		return 0;
@@ -8703,6 +8827,14 @@ bool CvPlot::changeBuildProgress(BuildTypes eBuild, int iChange, TeamTypes eTeam
 	bool bFinished;
 
 	bFinished = false;
+
+	// RiverEdge (added by this mod): the south and east edges keep their progress on the other plot, which digs the edge
+	if (isRiverEdgeStoredOnOtherPlot(eBuild))
+	{
+		CvPlot* pOtherPlot;
+		BuildTypes eOtherBuild = getRiverEdgeOtherBuild(eBuild, &pOtherPlot);
+		return pOtherPlot->changeBuildProgress(eOtherBuild, iChange, eTeam);
+	}
 
 	if (iChange != 0)
 	{

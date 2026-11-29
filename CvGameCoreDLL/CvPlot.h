@@ -118,8 +118,12 @@ public:
 	int getRiverEdgeCount() const;	// Exposed to Python (added by this mod): the edges with a river, 0 to 4
 	// Digging rivers (RiverEdge of a build, added by this mod)
 	bool isRiverEdge(DirectionTypes eEdge) const;	// Exposed to Python
-	bool canDigRiver(BuildTypes eBuild, TeamTypes eTeam) const;
+	bool canDigRiver(BuildTypes eBuild, TeamTypes eTeam, bool bIgnoreCorners = false) const;
 	void digRiver(BuildTypes eBuild, TeamTypes eTeam);
+	BuildTypes getRiverEdgeOtherBuild(BuildTypes eBuild, CvPlot** ppOtherPlot) const;	// added by this mod: the same edge seen from the other plot
+	bool isRiverEdgeStoredOnOtherPlot(BuildTypes eBuild) const;
+	CvPlot* getRiverEdgeCorner(DirectionTypes eEdge, int iIndex) const;	// added by this mod: corner 0 or 1 of the edge, as the plot with it at its southeast
+	bool isRiverCorner() const;	// added by this mod: a river edge or a lake touches the southeast corner of this plot	// added by this mod: south and east edges keep their progress there
 
 	CvPlot* getNearestLandPlotInternal(int iDistance) const;
 	int getNearestLandArea() const;																															// Exposed to Python
@@ -201,7 +205,7 @@ public:
 	bool isVisibleOtherUnit(PlayerTypes ePlayer) const;																								// Exposed to Python
 	DllExport bool isFighting() const;																																// Exposed to Python
 
-	bool canHaveFeature(FeatureTypes eFeature) const;																				// Exposed to Python
+	bool canHaveFeature(FeatureTypes eFeature, bool bAsRiver = false) const;	// bAsRiver (added by this mod): as if the plot had a river																				// Exposed to Python
 
 	DllExport bool isRoute() const;																																		// Exposed to Python
 	bool isValidRoute(const CvUnit* pUnit) const;																											// Exposed to Python

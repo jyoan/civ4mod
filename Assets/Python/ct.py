@@ -16,6 +16,9 @@
 #   ct.workers(p)    workers (units of UNITCLASS_WORKER) and cities of player p (default: every alive player)
 #   ct.indep()       FoundingOverlord: each player with a master of its trait, the state (1 vassal, 2 war, 3 over), its
 #                    power and the master's (both without vassals) and whether its team prepares a total war
+#   ct.tech(p, s)    player p gets tech s (default TECH_ENGINEERING) for its team
+#   ct.digs(p)       units digging a river edge (BuildInfo RiverEdge) for player p (default: every alive player): plot,
+#                    build, progress / time and turns left
 
 from CvPythonExtensions import *
 
@@ -191,6 +194,32 @@ def indep():
 		if pTeam.getWarPlanCount(WarPlanTypes.WARPLAN_PREPARING_TOTAL, True) > 0:
 			szPlan = ', preparing a total war'
 		lRows.append('player %d %s: state %d, power %d, master %d power %d, may declare %s%s' % (iPlayer, gc.getCivilizationInfo(pPlayer.getCivilizationType()).getType(), pPlayer.getIndependenceState(), pTeam.getPower(False), pPlayer.getFoundingOverlord(), gc.getTeam(pMaster.getTeam()).getPower(False), str(pPlayer.canDeclareIndependenceWar()), szPlan))
+	szText = '\n'.join(lRows)
+	show(szText)
+	print(szText)
+
+def tech(ePlayer, szType = 'TECH_ENGINEERING'):
+	eTech = gc.getInfoTypeForString(szType)
+	if eTech < 0:
+		show('ct.tech: unknown tech %s' % szType)
+		return
+	gc.getTeam(gc.getPlayer(ePlayer).getTeam()).setHasTech(eTech, True, ePlayer, False, False)
+	show('ct.tech: %s to player %d' % (szType, ePlayer))
+
+
+def digs(ePlayer = -1):
+	lRows = ['river digs, turn %d' % gc.getGame().getGameTurn()]
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		pPlayer = gc.getPlayer(iPlayer)
+		if not pPlayer.isAlive() or (ePlayer >= 0 and iPlayer != ePlayer):
+			continue
+		(pUnit, iter) = pPlayer.firstUnit(False)
+		while pUnit:
+			eBuild = pUnit.getBuildType()
+			if eBuild >= 0 and gc.getBuildInfo(eBuild).getRiverEdge() >= 0:
+				pPlot = pUnit.plot()
+				lRows.append('player %d unit %s at (%d, %d) %s %d / %d, turns left %d' % (iPlayer, gc.getUnitInfo(pUnit.getUnitType()).getType(), pPlot.getX(), pPlot.getY(), gc.getBuildInfo(eBuild).getType(), pPlot.getBuildProgress(eBuild), pPlot.getBuildTime(eBuild), pPlot.getBuildTurnsLeft(eBuild, 0, 0)))
+			(pUnit, iter) = pPlayer.nextUnit(iter, False)
 	szText = '\n'.join(lRows)
 	show(szText)
 	print(szText)
