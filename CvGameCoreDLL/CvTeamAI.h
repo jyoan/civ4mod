@@ -191,6 +191,7 @@ protected:
 
 	void AI_doCounter();
 	void AI_doWar();
+	void AI_doIndependenceWar();	// added by this mod
 
 
 	// added so under cheat mode we can call protected functions for testing
