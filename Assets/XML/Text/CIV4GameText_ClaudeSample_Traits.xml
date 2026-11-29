@@ -858,6 +858,15 @@
 		<Japanese>[ICON_BULLET]&#25216;&#34899;&#12394;&#12375;&#12391;&#25505;&#29992;&#12391;&#12365;&#12427;&#31038;&#20250;&#21046;&#24230;: </Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_NO_ANARCHY_CIVICS</Tag>
+		<English>[ICON_BULLET]Can change to without anarchy: </English>
+		<French>[ICON_BULLET]Can change to without anarchy: </French>
+		<German>[ICON_BULLET]Can change to without anarchy: </German>
+		<Italian>[ICON_BULLET]Can change to without anarchy: </Italian>
+		<Spanish>[ICON_BULLET]Can change to without anarchy: </Spanish>
+		<Japanese>[ICON_BULLET]&#28961;&#25919;&#24220;&#29366;&#24907;&#12395;&#12394;&#12425;&#12378;&#12395;&#22793;&#26356;&#12391;&#12365;&#12427;&#31038;&#20250;&#21046;&#24230;: </Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_CIVIC_OPTION_EXTRA_SLOTS</Tag>
 		<English>[ICON_BULLET]Can adopt %d2 more civics of %s1 at the same time</English>
 		<French>[ICON_BULLET]Can adopt %d2 more civics of %s1 at the same time</French>

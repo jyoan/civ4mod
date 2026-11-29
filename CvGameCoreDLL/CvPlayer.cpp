@@ -9300,7 +9300,7 @@ int CvPlayer::getCivicAnarchyLength(CivicTypes* paeNewCivics) const
 	// not run yet adds its anarchy
 	for (iI = 0; iI < GC.getNumCivicOptionInfos(); iI++)
 	{
-		if (isCivicOptionChanged(paeNewCivics, (CivicOptionTypes)iI))
+		if (isCivicOptionChanged(paeNewCivics, (CivicOptionTypes)iI) && !isNoAnarchyCivicOptionChange(paeNewCivics, (CivicOptionTypes)iI))
 		{
 			bChange = true;
 		}
@@ -9308,7 +9308,8 @@ int CvPlayer::getCivicAnarchyLength(CivicTypes* paeNewCivics) const
 
 	for (iI = 0; iI < getNumCivicEntries(); iI++)
 	{
-		if (paeNewCivics[iI] != NO_CIVIC && !isCivic(paeNewCivics[iI]))
+		// NoAnarchyCivics of the traits (added by this mod): the civic adds no anarchy
+		if (paeNewCivics[iI] != NO_CIVIC && !isCivic(paeNewCivics[iI]) && !isNoAnarchyCivic(paeNewCivics[iI]))
 		{
 			iAnarchyLength += GC.getCivicInfo(paeNewCivics[iI]).getAnarchyLength();
 		}

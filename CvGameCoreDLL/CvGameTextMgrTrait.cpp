@@ -797,6 +797,19 @@ void CvGameTextMgr::parseTraitEconomyEffects(CvWStringBuffer& szHelpString, Trai
 		}
 	}
 
+	// NoAnarchyCivics: "Can adopt without anarchy: Emancipation" (added by this mod)
+	bFirstCivic = true;
+	for (iI = 0; iI < GC.getNumCivicInfos(); iI++)
+	{
+		if (kTrait.isNoAnarchyCivic(iI))
+		{
+			szTempBuffer.Format(L"%s  %s", NEWLINE, gDLL->getText("TXT_KEY_TRAIT_NO_ANARCHY_CIVICS").c_str());
+			szText = getLinkText(GC.getCivicInfo((CivicTypes)iI).getDescription());
+			setListHelp(szHelpString, szTempBuffer.GetCString(), szText.GetCString(), L", ", bFirstCivic);
+			bFirstCivic = false;
+		}
+	}
+
 	// CivicOptionExtraSlots: "Can adopt 1 more civics of Legal at the same time" (added by this mod)
 	for (iI = 0; iI < GC.getNumCivicOptionInfos(); iI++)
 	{

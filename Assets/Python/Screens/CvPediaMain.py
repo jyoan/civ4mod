@@ -537,6 +537,9 @@ class CvPediaMain( CvPediaScreen.CvPediaScreen ):
 		for item in listCopy:
 			if item[1] == gc.getDefineINT("BARBARIAN_LEADER"):
 				list.remove(item)
+			# Leaders of no playable civilization (the HRE princes, the American mother country; added by this mod), like placeCivs
+			elif not self.isLeaderOfPlayableCiv(item[1]):
+				list.remove(item)
 			elif gc.getDefineINT("CIVILOPEDIA_SHOW_ACTIVE_CIVS_ONLY") and gc.getGame().isFinalInitialized():
 				if not gc.getGame().isLeaderEverActive(item[1]):
 					list.remove(item)
@@ -574,6 +577,14 @@ class CvPediaMain( CvPediaScreen.CvPediaScreen ):
 
 			screen.setTableText(tableName, iColumn, iRow, u"<font=3>" + item[0] + u"</font>", gc.getLeaderHeadInfo(item[1]).getButton(), WidgetTypes.WIDGET_PEDIA_JUMP_TO_LEADER, item[1], iLeaderCiv, CvUtil.FONT_LEFT_JUSTIFY)
 			iCounter += 1
+
+	# True if a playable civilization has the leader (added by this mod)
+	def isLeaderOfPlayableCiv(self, iLeader):
+		for iCiv in range(gc.getNumCivilizationInfos()):
+			civ = gc.getCivilizationInfo(iCiv)
+			if civ.isPlayable() and civ.isLeaders(iLeader):
+				return True
+		return False
 
 	def placeTraits(self):
 		screen = self.getScreen()

@@ -175,6 +175,7 @@ m_bNearbyCityDoubleInCapital(false),
 m_bConquestStateReligion(false),
 m_pabConquestReligionBuilding(NULL),
 m_pabNoTechCivic(NULL),
+m_pabNoAnarchyCivic(NULL),
 m_iMaxNationalWondersPerCity(0),
 m_iMaxNationalWondersPerCityForOCC(0),
 m_bHumanCanBeVassal(false),
@@ -312,6 +313,7 @@ CvTraitInfo::~CvTraitInfo()
 	SAFE_DELETE_ARRAY(m_piStartBiasBonuses);
 	SAFE_DELETE_ARRAY(m_pabForbiddenCivic);
 	SAFE_DELETE_ARRAY(m_pabNoTechCivic);
+	SAFE_DELETE_ARRAY(m_pabNoAnarchyCivic);
 	SAFE_DELETE_ARRAY(m_pabConquestReligionBuilding);
 	SAFE_DELETE_ARRAY(m_paiHappyYieldPercent);
 	SAFE_DELETE_ARRAY(m_paiHappyCommercePercent);
@@ -1567,6 +1569,14 @@ bool CvTraitInfo::isNoTechCivic(int i) const
 	FAssertMsg(i < GC.getNumCivicInfos(), "Index out of bounds");
 	FAssertMsg(i > -1, "Index out of bounds");
 	return m_pabNoTechCivic ? m_pabNoTechCivic[i] : false;
+}
+
+// NoAnarchyCivics (added by this mod): changing to the civic causes no anarchy (CvPlayer::getCivicAnarchyLength)
+bool CvTraitInfo::isNoAnarchyCivic(int i) const
+{
+	FAssertMsg(i < GC.getNumCivicInfos(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	return m_pabNoAnarchyCivic ? m_pabNoAnarchyCivic[i] : false;
 }
 
 // CivicOptionExtraSlots (added by this mod): more civics of the civic option the player can adopt at the same time
@@ -3461,6 +3471,7 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 	readTypeList(pXML, "NoTechCivics", m_aszNoTechCivicTypes);	// civics are loaded later: readPass3()
+	readTypeList(pXML, "NoAnarchyCivics", m_aszNoAnarchyCivicTypes);	// civics are loaded later: readPass3()
 	readCivicOptionExtraSlots(pXML);
 	readExplorationRewards(pXML);
 	pXML->GetChildXmlValByName(&m_iMaxNationalWondersPerCity, "iMaxNationalWondersPerCity");
@@ -4476,6 +4487,8 @@ bool CvTraitInfo::readPass3()
 	m_aszForbiddenCivicTypes.clear();
 	resolveTypeList("NoTechCivics", m_aszNoTechCivicTypes, GC.getNumCivicInfos(), &m_pabNoTechCivic);
 	m_aszNoTechCivicTypes.clear();
+	resolveTypeList("NoAnarchyCivics", m_aszNoAnarchyCivicTypes, GC.getNumCivicInfos(), &m_pabNoAnarchyCivic);
+	m_aszNoAnarchyCivicTypes.clear();
 	resolveTypeList("Conquest/ReligionBuildings", m_aszConquestReligionBuildingTypes, GC.getNumSpecialBuildingInfos(), &m_pabConquestReligionBuilding);
 	m_aszConquestReligionBuildingTypes.clear();
 	resolveTypeList("Reveal/Bonuses", m_aszRevealBonusTypes, GC.getNumBonusInfos(), &m_pabRevealBonus);

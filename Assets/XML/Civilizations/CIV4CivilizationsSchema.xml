@@ -644,6 +644,9 @@
 	<ElementType name="NoTechCivics" content="eltOnly">
 		<element type="CivicType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="NoAnarchyCivics" content="eltOnly">
+		<element type="CivicType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="CivicOptionType" content="textOnly"/>
 	<ElementType name="iExtraSlots" content="textOnly" dt:type="int"/>
 	<ElementType name="CivicOptionExtraSlot" content="eltOnly">
@@ -1435,6 +1438,7 @@
 		<element type="iMaxAnarchy" minOccurs="0"/>
 		<element type="ForbiddenCivics" minOccurs="0"/>
 		<element type="NoTechCivics" minOccurs="0"/>
+		<element type="NoAnarchyCivics" minOccurs="0"/>
 		<element type="CivicOptionExtraSlots" minOccurs="0"/>
 		<element type="iTechCostModifier" minOccurs="0"/>
 		<element type="KnownTechCost" minOccurs="0"/>

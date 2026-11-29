@@ -5222,6 +5222,7 @@ public:
 	bool isConquestStateReligion() const;		// Exposed to Python (added by this mod)
 	bool isConquestReligionBuilding(int iSpecialBuilding) const;	// Exposed to Python (added by this mod)
 	bool isNoTechCivic(int i) const;		// Exposed to Python (added by this mod)
+	bool isNoAnarchyCivic(int i) const;		// Exposed to Python (added by this mod)
 	int getCivicOptionExtraSlots(int iCivicOption) const;	// Exposed to Python (added by this mod): see CvPlayer::getNumCivicSlots
 	int getNumExplorationRewards() const;	// Exposed to Python (added by this mod): see CvPlayer::doExplorationRewards
 	int getExplorationRewardPlotType(int iIndex) const;	// Exposed to Python (added by this mod): ExplorePlotTypes
@@ -5657,6 +5658,8 @@ protected:
 	std::vector<CvString> m_aszConquestReligionBuildingTypes;	// read() keeps the types as strings until readPass3()
 	bool* m_pabNoTechCivic;	// added by this mod, NULL when not set
 	std::vector<CvString> m_aszNoTechCivicTypes;	// read() keeps the types as strings until readPass3() (civics are loaded later)
+	bool* m_pabNoAnarchyCivic;	// added by this mod, NULL when not set
+	std::vector<CvString> m_aszNoAnarchyCivicTypes;	// read() keeps the types as strings until readPass3() (civics are loaded later)
 	std::vector<int> m_aiCivicOptionExtraSlots;	// added by this mod: [civic option], empty when not set
 	std::vector<CvString> m_aszCivicOptionExtraSlotTypes;	// as strings until readPass3() (civic options are loaded after traits)
 	std::vector<int> m_aiCivicOptionExtraSlotValues;
