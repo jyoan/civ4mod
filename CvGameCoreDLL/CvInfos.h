@@ -1843,6 +1843,8 @@ public:
 	const TCHAR* getPyOnAdopt() const;	// Exposed to Python
 	const TCHAR* getPyOnRevoke() const;	// Exposed to Python
 	bool isNoForcedCivics() const;	// Exposed to Python: bNoForcedCivics (added by this mod)
+	bool isClosedBorders() const;	// Exposed to Python: bClosedBorders (added by this mod)
+	bool isHiddenTerritory() const;	// Exposed to Python: bHiddenTerritory (added by this mod)
 	int getBuildingHappinessChanges(int i) const;				// Exposed to Python
 	int getBuildingHealthChanges(int i) const;				// Exposed to Python
 	int getFeatureHappinessChanges(int i) const;				// Exposed to Python
@@ -1919,6 +1921,8 @@ protected:
 	CvString m_szPyOnAdopt;	// added by this mod
 	CvString m_szPyOnRevoke;	// added by this mod
 	bool m_bNoForcedCivics;	// added by this mod
+	bool m_bClosedBorders;	// added by this mod
+	bool m_bHiddenTerritory;	// added by this mod
 	int* m_piCapitalCommerceModifier;
 	int* m_piAngryYieldChange;
 	int* m_piAngryCommerceChange;

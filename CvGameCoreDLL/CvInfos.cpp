@@ -8222,6 +8222,8 @@ m_piCommerceModifier(NULL),
 m_piCapitalCommerceModifier(NULL),
 m_iReplacedCivic(NO_CIVIC),
 m_bNoForcedCivics(false),
+m_bClosedBorders(false),
+m_bHiddenTerritory(false),
 m_piAngryYieldChange(NULL),
 m_piAngryCommerceChange(NULL),
 m_piUnhealthyYieldChange(NULL),
@@ -8781,6 +8783,20 @@ bool CvCivicInfo::isNoForcedCivics() const
 	return m_bNoForcedCivics;
 }
 
+// bClosedBorders (added by this mod): the units of other teams cannot enter the territory of the team of a player running
+// the civic, even with open borders, unless at war, invisible (spies) or of hidden nationality (CvUnit::canEnterTerritory)
+bool CvCivicInfo::isClosedBorders() const
+{
+	return m_bClosedBorders;
+}
+
+// bHiddenTerritory (added by this mod): each turn the plots of a player running the civic that another team does not see
+// become unrevealed for that team, unless that team knows a tech with bMapVisible (CvPlayer::doHiddenTerritory)
+bool CvCivicInfo::isHiddenTerritory() const
+{
+	return m_bHiddenTerritory;
+}
+
 void CvCivicInfo::read(FDataStreamBase* stream)
 {
 	CvInfoBase::read(stream);
@@ -9003,13 +9019,22 @@ void CvCivicInfo::read(FDataStreamBase* stream)
 	{
 		stream->Read(&m_bNoForcedCivics);
 	}
+
+	// uiFlag < 10: cache written before bClosedBorders and bHiddenTerritory existed (added by this mod)
+	m_bClosedBorders = false;
+	m_bHiddenTerritory = false;
+	if (uiFlag > 9)
+	{
+		stream->Read(&m_bClosedBorders);
+		stream->Read(&m_bHiddenTerritory);
+	}
 }
 
 void CvCivicInfo::write(FDataStreamBase* stream)
 {
 	CvInfoBase::write(stream);
 
-	uint uiFlag=9;	// 5: FreeTraits, 6: changes per angry citizen and per unhealthiness, 7: ReplacedCivic, 8: Python hooks, 9: bNoForcedCivics (added by this mod)
+	uint uiFlag=10;	// 5: FreeTraits, 6: changes per angry citizen and per unhealthiness, 7: ReplacedCivic, 8: Python hooks, 9: bNoForcedCivics, 10: bClosedBorders and bHiddenTerritory (added by this mod)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iCivicOptionType);
@@ -9095,6 +9120,8 @@ void CvCivicInfo::write(FDataStreamBase* stream)
 	stream->WriteString(m_szPyOnAdopt);
 	stream->WriteString(m_szPyOnRevoke);
 	stream->Write(m_bNoForcedCivics);
+	stream->Write(m_bClosedBorders);
+	stream->Write(m_bHiddenTerritory);
 }
 
 // Reads <UpgradeAnywhereUnitCombats> (used by traits, civics and buildings). Each <UpgradeAnywhereUnitCombat>
@@ -9139,6 +9166,8 @@ bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(m_szPyOnAdopt, "PyOnAdopt");
 	pXML->GetChildXmlValByName(m_szPyOnRevoke, "PyOnRevoke");
 	pXML->GetChildXmlValByName(&m_bNoForcedCivics, "bNoForcedCivics");
+	pXML->GetChildXmlValByName(&m_bClosedBorders, "bClosedBorders");
+	pXML->GetChildXmlValByName(&m_bHiddenTerritory, "bHiddenTerritory");
 
 	CvString szTextVal;
 	if (!CvInfoBase::read(pXML))

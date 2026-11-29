@@ -913,6 +913,24 @@
 		<Japanese>[ICON_BULLET]&#27770;&#35696;&#12420;&#12473;&#12497;&#12452;&#12395;&#12424;&#12427;&#31038;&#20250;&#21046;&#24230;&#12398;&#24375;&#21046;&#12434;&#21463;&#12369;&#12394;&#12356;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_CIVIC_CLOSED_BORDERS</Tag>
+		<English>[ICON_BULLET]Units of other civilizations cannot enter your territory, even with Open Borders (except enemies at war, spies and units of hidden nationality)</English>
+		<French>[ICON_BULLET]Units of other civilizations cannot enter your territory, even with Open Borders (except enemies at war, spies and units of hidden nationality)</French>
+		<German>[ICON_BULLET]Units of other civilizations cannot enter your territory, even with Open Borders (except enemies at war, spies and units of hidden nationality)</German>
+		<Italian>[ICON_BULLET]Units of other civilizations cannot enter your territory, even with Open Borders (except enemies at war, spies and units of hidden nationality)</Italian>
+		<Spanish>[ICON_BULLET]Units of other civilizations cannot enter your territory, even with Open Borders (except enemies at war, spies and units of hidden nationality)</Spanish>
+		<Japanese>[ICON_BULLET]&#30456;&#20114;&#36890;&#34892;&#12434;&#32080;&#12435;&#12391;&#12356;&#12390;&#12418;&#12289;&#20182;&#22269;&#12398;&#12518;&#12491;&#12483;&#12488;&#12399;&#38936;&#22303;&#12395;&#20837;&#12428;&#12394;&#12356;&#65288;&#25126;&#20105;&#20013;&#12398;&#30456;&#25163;&#12289;&#12473;&#12497;&#12452;&#12289;&#22269;&#31821;&#12434;&#38560;&#12375;&#12383;&#12518;&#12491;&#12483;&#12488;&#12434;&#38500;&#12367;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_HIDDEN_TERRITORY</Tag>
+		<English>[ICON_BULLET]Each turn your territory becomes unexplored for other civilizations that do not see it (except civilizations that know Satellites)</English>
+		<French>[ICON_BULLET]Each turn your territory becomes unexplored for other civilizations that do not see it (except civilizations that know Satellites)</French>
+		<German>[ICON_BULLET]Each turn your territory becomes unexplored for other civilizations that do not see it (except civilizations that know Satellites)</German>
+		<Italian>[ICON_BULLET]Each turn your territory becomes unexplored for other civilizations that do not see it (except civilizations that know Satellites)</Italian>
+		<Spanish>[ICON_BULLET]Each turn your territory becomes unexplored for other civilizations that do not see it (except civilizations that know Satellites)</Spanish>
+		<Japanese>[ICON_BULLET]&#38936;&#22303;&#12399;&#12289;&#35211;&#12360;&#12390;&#12356;&#12394;&#12356;&#20182;&#22269;&#12398;&#22320;&#22259;&#12391;&#12399;&#27598;&#12479;&#12540;&#12531;&#26410;&#25506;&#32034;&#12395;&#25147;&#12427;&#65288;&#20154;&#24037;&#34907;&#26143;&#12398;&#25216;&#34899;&#12434;&#25345;&#12388;&#25991;&#26126;&#12434;&#38500;&#12367;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_ESPIONAGE_NO_FORCED_CIVICS</Tag>
 		<English>%s1_Name runs %s2_Name: the missions that force civics cannot be used.</English>
 		<French>%s1_Name runs %s2_Name: the missions that force civics cannot be used.</French>

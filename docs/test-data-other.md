@@ -31,6 +31,13 @@
 - `bNoForcedCivics` のほかは地方分権と同じ。
 - 人間のスパイが検証用 AI 文明に体制変革を使えないことを確かめる
 
+## `CIVIC_TEST_SAKOKU`（検証用社会制度（鎖国））
+
+- 複製元: 重商主義
+- 前提の志向 `TRAIT_TEST`（検証用文明）、技術なし、`ReplacedCivic` が重商主義。
+- `bClosedBorders`・`bHiddenTerritory` のほかは重商主義と同じ。
+- 確かめること: 採用で国内の他国のユニットが押し出される、相互通行の相手のユニットが入れない（戦争中・スパイ・私掠船は入れる）、AI 側から見て国土が未探索に戻る（`CyMap().plot(x, y).isRevealed(iTeam, False)` で確かめる）、人工衛星を持つ AI には戻らない
+
 ## `BUILDING_TEST` / `BUILDINGCLASS_TEST`（検証用建物）
 
 - 複製元: 兵舎

@@ -379,3 +379,21 @@
 - 説明文 `TXT_KEY_CIVIC_NO_FORCED_CIVICS`。
 - キャッシュの形式: `CvCivicInfo` `uiFlag=9`。
 - Python: `CvCivicInfo.isNoForcedCivics()`、`CyPlayer.isNoForcedCivics()`・`isForcedCivicOption(eCivicOption)`、`CyGame.changeForceCivicCount(eCivic, iChange)`（決議と同じく強制する。検証用・シナリオ用）
+
+### `CivicInfo/bClosedBorders`、`bHiddenTerritory`
+
+- ファイル: `CIV4CivicInfos.xml`
+- 2026-11-29（徳川の鎖国の案）。
+- `bClosedBorders`: その社会制度を採用しているプレイヤーのチームの領土に、他のチームのユニットは相互通行があっても入れない（`CvUnit::canEnterTerritory`。チームの誰かが採用していれば `CvTeam::hasPlayerCivicFlag`）。
+  - 入れるのは、戦争中の相手（`isEnemy`）、常に不可視のユニット（`alwaysInvisible`。スパイ・大スパイ）、国籍を隠したユニット（`isHiddenNationality`。私掠船・昇進の `bHiddenNationality`）、蛮族、同じチーム・属国と宗主国（`isFriendlyTerritory`）。
+  - 昇進の `bRivalTerritory`（オランダの東インド会社の船など）や、ユニットの `bRivalTerritory` だけで不可視でないユニットは入れない。大商人・宣教師・重役も入れない。
+  - 採用した時点で中にいる他国のユニットは、`CvMap::verifyUnitValidPlot` で外に押し出す（`setCivicSlot`）。
+  - 自国のユニットが他国に入るのは変えない。
+- `bHiddenTerritory`: その社会制度を採用しているプレイヤーの毎ターンの処理（`CvPlayer::doTurn` → `doHiddenTerritory`）に、そのプレイヤーのタイルのうち、他のチームに今見えていないものを、そのチームの未探索に戻す（`setRevealed(false)`。持ち主・施設・道路・都市の表示も消える）。
+  - 対象外のチーム: 自分のチーム、属国と宗主国（`isFriendlyTerritory`）、蛮族、`bMapVisible` の技術（人工衛星）を持つチーム（`CvTeam::hasMapVisibleTech`）。
+  - 交易網は明らかなタイルしか通らないので、他国との交易網・資源の取引が切れやすい（戻したチームのプレイヤーの `updatePlotGroups` を呼ぶ）。
+  - AI が狙う都市は `isRevealed` で選ぶので、攻められにくくなる。
+  - 探検の報酬（`ExplorationRewards`）は、明らかになり直したタイルも数える（承知の上）。
+- 説明文 `TXT_KEY_CIVIC_CLOSED_BORDERS`・`TXT_KEY_CIVIC_HIDDEN_TERRITORY`。
+- キャッシュの形式: `CvCivicInfo` `uiFlag=10`。
+- Python: `CvCivicInfo.isClosedBorders()`・`isHiddenTerritory()`

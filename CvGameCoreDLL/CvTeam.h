@@ -9,6 +9,7 @@
 
 class CvArea;
 class CvTraitInfo;		// CvInfos.h (added by this mod)
+class CvCivicInfo;		// CvInfos.h (added by this mod)
 
 class CvTeam
 {
@@ -98,6 +99,8 @@ public:
 	bool isBonusObsolescenceIgnored(BonusTypes eBonus) const;	// added by this mod: a trait of a player of the team keeps the bonus
 	bool hasPlayerTraitFlag(bool (CvTraitInfo::*pGetter)() const) const;			// added by this mod
 	bool hasPlayerTraitFlag(bool (CvTraitInfo::*pGetter)(int) const, int iArg) const;	// added by this mod
+	bool hasPlayerCivicFlag(bool (CvCivicInfo::*pGetter)() const) const;	// added by this mod
+	bool hasMapVisibleTech() const;	// added by this mod: the team knows a tech with bMapVisible
 
 	bool isHuman() const;																																// Exposed to Python
 	bool isBarbarian() const;																														// Exposed to Python

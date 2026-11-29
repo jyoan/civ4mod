@@ -2784,6 +2784,38 @@ bool CvTeam::hasPlayerTraitFlag(bool (CvTraitInfo::*pGetter)(int) const, int iAr
 	return false;
 }
 
+// A living player of the team runs a civic with the flag (added by this mod)
+bool CvTeam::hasPlayerCivicFlag(bool (CvCivicInfo::*pGetter)() const) const
+{
+	int iI;
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).getTeam() == getID() && GET_PLAYER((PlayerTypes)iI).hasCivicFlag(pGetter))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+// The team knows a tech with bMapVisible (added by this mod): bHiddenTerritory of the civics no longer hides plots from it
+bool CvTeam::hasMapVisibleTech() const
+{
+	int iI;
+
+	for (iI = 0; iI < GC.getNumTechInfos(); iI++)
+	{
+		if (GC.getTechInfo((TechTypes)iI).isMapVisible() && isHasTech((TechTypes)iI))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
 // A living player of the team has a trait with bIgnoreBonusObsolescence, or the bonus in NoObsoleteBonuses (added by this mod)
 bool CvTeam::isBonusObsolescenceIgnored(BonusTypes eBonus) const
 {
