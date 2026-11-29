@@ -17203,7 +17203,13 @@ bool CvUnitAI::AI_plotValid(CvPlot* pPlot)
 		{
 			return true;
 		}
-		else if (pPlot->isFriendlyCity(*this, true) && pPlot->isCoastalLand())
+		else if (pPlot->isFriendlyCity(*this, true) && (pPlot->isCoastalLand() || GET_PLAYER(getOwnerINLINE()).isInlandCanals()))
+		{
+			return true;
+		}
+		// Added by this mod: land plots the ship may sail into, as CvUnit::canMoveInto (the river with bRiverNavigation, the
+		// forts outside the territory with bInlandCanals), so the AI also looks for targets and destinations there
+		else if (canSailOnRiver(pPlot) || canEnterForeignCanalFort(pPlot))
 		{
 			return true;
 		}

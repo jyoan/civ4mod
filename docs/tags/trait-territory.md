@@ -60,6 +60,7 @@
   - 海に面した要塞が上陸地点と見なされないよう、`CvSelectionGroup::isAmphibPlot` でも同じ判定を使う
 - 以前この項目に書いていた「どこの領土でもない場所」は誤りだった（本体の判定では入れなかった）
 - 前半の条件と、船を作れる都市（水に接した都市）は本体のまま。
+- AI: `CvUnitAI::AI_plotValid` で、入れる内陸の要塞・都市も船の行き先の候補になる（2026-11-29）。AI の労働者が要塞を並べて内陸の運河を作ることはしない（BtS の `AI_getPlotCanalValue` は 1 つで 2 つの水域をつなぐ要塞だけ。活躍が限られるので見送り）
 - 船の持ち主の志向で判定する。
 - 説明文 `TXT_KEY_TRAIT_INLAND_CANALS`。
 - Python は `CyPlayer.isInlandCanals()`
