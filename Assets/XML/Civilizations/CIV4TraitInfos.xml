@@ -2783,9 +2783,16 @@
 			<Type>TRAIT_DHAMMA</Type>
 			<Description>TXT_KEY_TRAIT_DHAMMA</Description>
 			<ShortDescription>TXT_KEY_TRAIT_DHAMMA_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_PAX_TOKUGAWA_HELP</Help>
 			<Religion>
 				<iExperience>1</iExperience>
 			</Religion>
+			<ConditionalFreeTraits>
+				<ConditionalFreeTrait>
+					<TraitType>TRAIT_PAX_TOKUGAWA_WAR</TraitType>
+					<bAtWar>1</bAtWar>
+				</ConditionalFreeTrait>
+			</ConditionalFreeTraits>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_SINAN</Type>

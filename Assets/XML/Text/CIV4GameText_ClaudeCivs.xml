@@ -409,20 +409,20 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PAX_ROMANA</Tag>
-		<English>Pax Romana</English>
-		<French>Pax Romana</French>
-		<German>Pax Romana</German>
-		<Italian>Pax Romana</Italian>
-		<Spanish>Pax Romana</Spanish>
-		<Japanese>&#12497;&#12463;&#12473;&#12539;&#12525;&#12510;&#12540;&#12490;&#24535;&#21521;</Japanese>
+		<English>The Glory of Rome</English>
+		<French>The Glory of Rome</French>
+		<German>The Glory of Rome</German>
+		<Italian>The Glory of Rome</Italian>
+		<Spanish>The Glory of Rome</Spanish>
+		<Japanese>&#12525;&#12540;&#12510;&#12398;&#26628;&#20809;&#24535;&#21521;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PAX_ROMANA_SHORT</Tag>
-		<English>Pax</English>
-		<French>Pax</French>
-		<German>Pax</German>
-		<Italian>Pax</Italian>
-		<Spanish>Pax</Spanish>
+		<English>Rom</English>
+		<French>Rom</French>
+		<German>Rom</German>
+		<Italian>Rom</Italian>
+		<Spanish>Rom</Spanish>
 		<Japanese>&#32645;</Japanese>
 	</TEXT>
 	<TEXT>
@@ -1471,21 +1471,21 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PAX_TOKUGAWA_HELP</Tag>
-		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]When all wars end, Peace for 20 turns (scaled by game speed)</English>
-		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]When all wars end, Peace for 20 turns (scaled by game speed)</French>
-		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]When all wars end, Peace for 20 turns (scaled by game speed)</German>
-		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]When all wars end, Peace for 20 turns (scaled by game speed)</Italian>
-		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]When all wars end, Peace for 20 turns (scaled by game speed)</Spanish>
-		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#25126;&#20105;&#12364;&#32066;&#12431;&#12427;&#12392;&#65288;&#20132;&#25126;&#30456;&#25163;&#12364;&#12356;&#12394;&#12367;&#12394;&#12427;&#12392;&#65289;&#12289;20 &#12479;&#12540;&#12531;&#65288;&#12466;&#12540;&#12512;&#36895;&#24230;&#12391;&#22793;&#12431;&#12427;&#65289;&#27888;&#24179;&#24535;&#21521;&#12434;&#24471;&#12427;</Japanese>
+		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]When all wars end, Rule of Dhamma for 20 turns (scaled by game speed)</English>
+		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]When all wars end, Rule of Dhamma for 20 turns (scaled by game speed)</French>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]When all wars end, Rule of Dhamma for 20 turns (scaled by game speed)</German>
+		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]When all wars end, Rule of Dhamma for 20 turns (scaled by game speed)</Italian>
+		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]When all wars end, Rule of Dhamma for 20 turns (scaled by game speed)</Spanish>
+		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#25126;&#20105;&#12364;&#32066;&#12431;&#12427;&#12392;&#65288;&#20132;&#25126;&#30456;&#25163;&#12364;&#12356;&#12394;&#12367;&#12394;&#12427;&#12392;&#65289;&#12289;20 &#12479;&#12540;&#12531;&#65288;&#12466;&#12540;&#12512;&#36895;&#24230;&#12391;&#22793;&#12431;&#12427;&#65289;&#12480;&#12523;&#12510;&#12398;&#27835;&#19990;&#24535;&#21521;&#12434;&#24471;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PAX_TOKUGAWA_WAR</Tag>
-		<English>Pax Tokugawa (at war)</English>
-		<French>Pax Tokugawa (at war)</French>
-		<German>Pax Tokugawa (at war)</German>
-		<Italian>Pax Tokugawa (at war)</Italian>
-		<Spanish>Pax Tokugawa (at war)</Spanish>
-		<Japanese>&#22825;&#19979;&#27888;&#24179;&#65288;&#25126;&#26178;&#65289;</Japanese>
+		<English>Edicts of Dhamma (at war)</English>
+		<French>Edicts of Dhamma (at war)</French>
+		<German>Edicts of Dhamma (at war)</German>
+		<Italian>Edicts of Dhamma (at war)</Italian>
+		<Spanish>Edicts of Dhamma (at war)</Spanish>
+		<Japanese>&#12480;&#12523;&#12510;&#12398;&#21189;&#20196;&#65288;&#25126;&#26178;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PAX_TOKUGAWA_WAR_SHORT</Tag>
@@ -1498,21 +1498,21 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PAX_TOKUGAWA_WAR_HELP</Tag>
-		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]When lost, Peace for 20 turns (scaled by game speed)</English>
-		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]When lost, Peace for 20 turns (scaled by game speed)</French>
-		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]When lost, Peace for 20 turns (scaled by game speed)</German>
-		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]When lost, Peace for 20 turns (scaled by game speed)</Italian>
-		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]When lost, Peace for 20 turns (scaled by game speed)</Spanish>
-		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#22833;&#12358;&#12392;&#12289;20 &#12479;&#12540;&#12531;&#65288;&#12466;&#12540;&#12512;&#36895;&#24230;&#12391;&#22793;&#12431;&#12427;&#65289;&#27888;&#24179;&#24535;&#21521;&#12434;&#24471;&#12427;</Japanese>
+		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]When lost, Rule of Dhamma for 20 turns (scaled by game speed)</English>
+		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]When lost, Rule of Dhamma for 20 turns (scaled by game speed)</French>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]When lost, Rule of Dhamma for 20 turns (scaled by game speed)</German>
+		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]When lost, Rule of Dhamma for 20 turns (scaled by game speed)</Italian>
+		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]When lost, Rule of Dhamma for 20 turns (scaled by game speed)</Spanish>
+		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#22833;&#12358;&#12392;&#12289;20 &#12479;&#12540;&#12531;&#65288;&#12466;&#12540;&#12512;&#36895;&#24230;&#12391;&#22793;&#12431;&#12427;&#65289;&#12480;&#12523;&#12510;&#12398;&#27835;&#19990;&#24535;&#21521;&#12434;&#24471;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PAX_TOKUGAWA_PEACE</Tag>
-		<English>Peace</English>
-		<French>Peace</French>
-		<German>Peace</German>
-		<Italian>Peace</Italian>
-		<Spanish>Peace</Spanish>
-		<Japanese>&#27888;&#24179;&#24535;&#21521;</Japanese>
+		<English>Rule of Dhamma</English>
+		<French>Rule of Dhamma</French>
+		<German>Rule of Dhamma</German>
+		<Italian>Rule of Dhamma</Italian>
+		<Spanish>Rule of Dhamma</Spanish>
+		<Japanese>&#12480;&#12523;&#12510;&#12398;&#27835;&#19990;&#24535;&#21521;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PAX_TOKUGAWA_PEACE_SHORT</Tag>
@@ -1804,29 +1804,29 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_RANKS</Tag>
-		<English>Court Ranks</English>
-		<French>Court Ranks</French>
-		<German>Court Ranks</German>
-		<Italian>Court Ranks</Italian>
-		<Spanish>Court Ranks</Spanish>
+		<English>Taxis</English>
+		<French>Taxis</French>
+		<German>Taxis</German>
+		<Italian>Taxis</Italian>
+		<Spanish>Taxis</Spanish>
 		<Japanese>&#20301;&#38542;&#24535;&#21521;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_RANKS_SHORT</Tag>
-		<English>Rnk</English>
-		<French>Rnk</French>
-		<German>Rnk</German>
-		<Italian>Rnk</Italian>
-		<Spanish>Rnk</Spanish>
+		<English>Txs</English>
+		<French>Txs</French>
+		<German>Txs</German>
+		<Italian>Txs</Italian>
+		<Spanish>Txs</Spanish>
 		<Japanese>&#20301;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_RANKS</Tag>
-		<English>Court Ranks</English>
-		<French>Court Ranks</French>
-		<German>Court Ranks</German>
-		<Italian>Court Ranks</Italian>
-		<Spanish>Court Ranks</Spanish>
+		<English>Taxis</English>
+		<French>Taxis</French>
+		<German>Taxis</German>
+		<Italian>Taxis</Italian>
+		<Spanish>Taxis</Spanish>
 		<Japanese>&#20301;&#38542;</Japanese>
 	</TEXT>
 	<TEXT>
