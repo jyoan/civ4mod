@@ -3881,4 +3881,49 @@
 		<Spanish>Bamberg</Spanish>
 		<Japanese>&#12496;&#12531;&#12505;&#12523;&#12463;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SAKOKU</Tag>
+		<English>Sakoku</English>
+		<French>Sakoku</French>
+		<German>Sakoku</German>
+		<Italian>Sakoku</Italian>
+		<Spanish>Sakoku</Spanish>
+		<Japanese>&#37782;&#22269;&#24535;&#21521;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SAKOKU_SHORT</Tag>
+		<English>Sak</English>
+		<French>Sak</French>
+		<German>Sak</German>
+		<Italian>Sak</Italian>
+		<Spanish>Sak</Spanish>
+		<Japanese>&#37782;&#22269;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_SAKOKU</Tag>
+		<English>Sakoku</English>
+		<French>Sakoku</French>
+		<German>Sakoku</German>
+		<Italian>Sakoku</Italian>
+		<Spanish>Sakoku</Spanish>
+		<Japanese>&#37782;&#22269;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_SAKOKU_PEDIA</Tag>
+		<English>The foreign policy of the Tokugawa shogunate from 1639 to 1854. Japanese could neither leave nor return, and foreign trade was confined to Dejima in Nagasaki and a few other places. It ended with the arrival of Commodore Perry.</English>
+		<French>The foreign policy of the Tokugawa shogunate from 1639 to 1854. Japanese could neither leave nor return, and foreign trade was confined to Dejima in Nagasaki and a few other places. It ended with the arrival of Commodore Perry.</French>
+		<German>The foreign policy of the Tokugawa shogunate from 1639 to 1854. Japanese could neither leave nor return, and foreign trade was confined to Dejima in Nagasaki and a few other places. It ended with the arrival of Commodore Perry.</German>
+		<Italian>The foreign policy of the Tokugawa shogunate from 1639 to 1854. Japanese could neither leave nor return, and foreign trade was confined to Dejima in Nagasaki and a few other places. It ended with the arrival of Commodore Perry.</Italian>
+		<Spanish>The foreign policy of the Tokugawa shogunate from 1639 to 1854. Japanese could neither leave nor return, and foreign trade was confined to Dejima in Nagasaki and a few other places. It ended with the arrival of Commodore Perry.</Spanish>
+		<Japanese>&#27743;&#25144;&#24149;&#24220;&#12364; 1639 &#24180;&#12363;&#12425; 1854 &#24180;&#12414;&#12391;&#32154;&#12369;&#12383;&#23550;&#22806;&#25919;&#31574;&#12290;&#26085;&#26412;&#20154;&#12398;&#20986;&#20837;&#22269;&#12434;&#31105;&#12376;&#12289;&#22806;&#22269;&#12392;&#12398;&#36031;&#26131;&#12399;&#38263;&#23822;&#12398;&#20986;&#23798;&#12394;&#12393;&#12395;&#38480;&#12387;&#12383;&#12290;&#12506;&#12522;&#12540;&#12398;&#26469;&#33322;&#12434;&#27231;&#12395;&#32066;&#12431;&#12387;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_SAKOKU_STRATEGY</Tag>
+		<English>Keeps foreign units out and your land unknown to others. It does not stop enemies at war, spies or units of hidden nationality, and civilizations with Satellites see your land.</English>
+		<French>Keeps foreign units out and your land unknown to others. It does not stop enemies at war, spies or units of hidden nationality, and civilizations with Satellites see your land.</French>
+		<German>Keeps foreign units out and your land unknown to others. It does not stop enemies at war, spies or units of hidden nationality, and civilizations with Satellites see your land.</German>
+		<Italian>Keeps foreign units out and your land unknown to others. It does not stop enemies at war, spies or units of hidden nationality, and civilizations with Satellites see your land.</Italian>
+		<Spanish>Keeps foreign units out and your land unknown to others. It does not stop enemies at war, spies or units of hidden nationality, and civilizations with Satellites see your land.</Spanish>
+		<Japanese>&#20182;&#22269;&#12398;&#12518;&#12491;&#12483;&#12488;&#12434;&#32224;&#12417;&#20986;&#12375;&#12289;&#22269;&#22303;&#12434;&#20182;&#22269;&#12395;&#30693;&#12425;&#12428;&#12394;&#12356;&#12424;&#12358;&#12395;&#12377;&#12427;&#12290;&#25126;&#20105;&#20013;&#12398;&#25973;&#12289;&#12473;&#12497;&#12452;&#12289;&#22269;&#31821;&#12434;&#38560;&#12375;&#12383;&#12518;&#12491;&#12483;&#12488;&#12399;&#38450;&#12370;&#12378;&#12289;&#20154;&#24037;&#34907;&#26143;&#12434;&#25345;&#12388;&#25991;&#26126;&#12395;&#12399;&#22269;&#22303;&#12364;&#35211;&#12360;&#12427;&#12290;</Japanese>
+	</TEXT>
 </Civ4GameText>

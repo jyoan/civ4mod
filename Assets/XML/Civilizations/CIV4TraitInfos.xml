@@ -3574,5 +3574,10 @@
 				</RandomBasic>
 			</TraitGain>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_SAKOKU</Type>
+			<Description>TXT_KEY_TRAIT_SAKOKU</Description>
+			<ShortDescription>TXT_KEY_TRAIT_SAKOKU_SHORT</ShortDescription>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>
