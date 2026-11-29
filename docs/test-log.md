@@ -211,3 +211,4 @@
 - 2026-11-29: 昇進の XML で `Type`・`Description` 以外を省略できること（`PROMOTION_TEST_FORCED_LABOR` を 4 行にし、`Sound` なし）をゲーム内で確認した
 - 2026-11-29: 昇進の `ConditionalCombat/iRevenge`・`iDefense`（志向の `iRevengeCombatPercent`・`iDefenseCombatPercent` から移した）をゲーム内で確認した（昇進の説明と戦闘の勝率の内訳に出て、志向の説明から消えた）
 - 2026-11-29: 昇進の `ConditionalCombat/AttitudeCombatPercents`（志向から移した。態度ごとの文明の数は全プレイヤーで数える）をゲーム内で確認した
+- 2026-11-29: 昇進の `ConditionalCombat/iAnarchy`・`iGoldenAge`（無政府期間中・黄金期中だけの戦闘力。戦闘の勝率の内訳に「無政府状態」「黄金期」の行）をゲーム内で確認した

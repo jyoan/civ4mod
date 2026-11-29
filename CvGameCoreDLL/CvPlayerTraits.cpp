@@ -3407,12 +3407,6 @@ int CvPlayer::getRouteMovementModifierInBorders() const
 	return sumTraitValues(&CvTraitInfo::getRouteMovementModifierInBorders);
 }
 
-// iCombatPercent of the traits (added by this mod): combat % of all the units of the player (CvUnit::getExtraCombatPercent)
-int CvPlayer::getTraitCombatPercent() const
-{
-	return sumTraitValues(&CvTraitInfo::getCombatPercent);
-}
-
 // AttitudeCombatPercents of the promotions (added by this mod): counts the AI players (alive, met, not barbarian, not on the team of
 // this player) by their attitude toward this player (AI_getAttitude, as the diplomacy screen shows it). Called at the start of
 // the turn of this player and after a war is declared or peace is made (CvTeam::declareWar, CvTeam::makePeace). The counts are

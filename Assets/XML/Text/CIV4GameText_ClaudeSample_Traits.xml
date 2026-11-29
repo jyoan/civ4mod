@@ -1047,15 +1047,6 @@
 		<Japanese>&#29305;&#21029;&#12394;&#26465;&#20214;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TRAIT_COMBAT_PERCENT</Tag>
-		<English>[ICON_BULLET]%D1_Percent%% Strength for all units</English>
-		<French>[ICON_BULLET]%D1_Percent%% Strength for all units</French>
-		<German>[ICON_BULLET]%D1_Percent%% Strength for all units</German>
-		<Italian>[ICON_BULLET]%D1_Percent%% Strength for all units</Italian>
-		<Spanish>[ICON_BULLET]%D1_Percent%% Strength for all units</Spanish>
-		<Japanese>[ICON_BULLET]&#20840;&#12518;&#12491;&#12483;&#12488;&#12398;&#25126;&#38360;&#21147;%D1_Percent%%</Japanese>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_TRAIT_HAPPINESS_PER_RELIGION</Tag>
 		<English>[ICON_BULLET]%D1[ICON_HAPPY] for each religion in a city</English>
 		<French>[ICON_BULLET]%D1[ICON_HAPPY] for each religion in a city</French>

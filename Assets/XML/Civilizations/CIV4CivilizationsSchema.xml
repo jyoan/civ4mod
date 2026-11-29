@@ -620,7 +620,6 @@
 		<element type="iAttitudeLimit" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="iRouteMovementModifier" content="textOnly" dt:type="int"/>
-	<ElementType name="iCombatPercent" content="textOnly" dt:type="int"/>
 	<ElementType name="HurryType" content="textOnly"/>
 	<ElementType name="bUnitsOnly" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bBuildingsOnly" content="textOnly" dt:type="boolean"/>
@@ -1466,7 +1465,6 @@
 		<element type="StackPromotions" minOccurs="0"/>
 		<element type="iSummonDuration" minOccurs="0"/>
 		<!-- Combat, war and movement -->
-		<element type="iCombatPercent" minOccurs="0"/>
 		<element type="iAllCityDefense" minOccurs="0"/>
 		<element type="iBombardDefense" minOccurs="0"/>
 		<element type="bStackCityDefense" minOccurs="0"/>

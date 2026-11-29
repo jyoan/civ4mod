@@ -440,6 +440,8 @@ public:
 	int getDefenseCombatPercent() const;	// added by this mod: ConditionalCombat/iDefense of the promotions. Exposed to Python
 	int getAttitudeCombatPercent() const;	// added by this mod: AttitudeCombatPercents of the promotions, after the caps. Exposed to Python
 	int getAttitudeCombatPercentOf(AttitudeTypes eAttitude) const;	// added by this mod: the part of eAttitude before the caps, for the help texts
+	int getAnarchyCombatModifier() const;	// added by this mod: ConditionalCombat/iAnarchy of the promotions, now. Exposed to Python
+	int getGoldenAgeCombatModifier() const;	// added by this mod: ConditionalCombat/iGoldenAge of the promotions, now. Exposed to Python
 	int getEncirclementPercent(const CvPlot* pCenter, const CvPlot* pFront, int* piSide = NULL, int* piRear = NULL) const;	// added by this mod: Encirclement of the promotions. Exposed to Python
 	void doFeatureSpreads();	// added by this mod: FeatureSpreads of the promotions
 	bool isHiddenNationality() const;	// added by this mod: bHiddenNationality of the unit or of its promotions. Exposed to Python
@@ -916,6 +918,8 @@ protected:
 	int m_iRevengeCombatPercent;			// added by this mod: sum over the promotions (not saved)
 	int m_iDefenseCombatPercent;			// added by this mod: sum over the promotions (not saved)
 	int m_iAttitudeCombatCount;				// added by this mod: promotions with AttitudeCombatPercents (not saved)
+	int m_iAnarchyCombatPercent;			// added by this mod: sum over the promotions (not saved)
+	int m_iGoldenAgeCombatPercent;			// added by this mod: sum over the promotions (not saved)
 	std::vector<int> m_aiBonusAffinity;	// added by this mod: BonusAffinities of the unit and its promotions, [bonus], empty when none (not saved)
 	int m_iNoDamagePenaltyCount;		// added by this mod: promotions with bNoDamagePenalty (not saved)
 	int m_iHiddenNationalityCount;		// added by this mod: promotions with bHiddenNationality (not saved)

@@ -1937,8 +1937,8 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 
 			szString.append(L' ');//XXX
 
-			// AttitudeCombatPercents of the promotions (added by this mod): shown on their own lines
-			iModifier = pAttacker->getExtraCombatPercent() - pAttacker->getAttitudeCombatPercent();
+			// AttitudeCombatPercents, iAnarchy and iGoldenAge of the promotions (added by this mod): shown on their own lines
+			iModifier = pAttacker->getExtraCombatPercent() - pAttacker->getAttitudeCombatPercent() - pAttacker->getAnarchyCombatModifier() - pAttacker->getGoldenAgeCombatModifier();
 
 			if (iModifier != 0)
 			{
@@ -1947,6 +1947,20 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 			}
 
 			appendAttitudeCombatLines(szString, pAttacker);
+
+			iModifier = pAttacker->getAnarchyCombatModifier();
+			if (iModifier != 0)
+			{
+				szString.append(NEWLINE);
+				szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_ANARCHY_MOD", iModifier));
+			}
+
+			iModifier = pAttacker->getGoldenAgeCombatModifier();
+			if (iModifier != 0)
+			{
+				szString.append(NEWLINE);
+				szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_GOLDEN_AGE_MOD", iModifier));
+			}
 
 			iModifier = pAttacker->unitClassAttackModifier(pDefender->getUnitClassType());
 
@@ -2196,8 +2210,8 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 				}
 			}
 
-			// AttitudeCombatPercents of the promotions (added by this mod): shown on their own lines
-			iModifier = pDefender->getExtraCombatPercent() - pDefender->getAttitudeCombatPercent();
+			// AttitudeCombatPercents, iAnarchy and iGoldenAge of the promotions (added by this mod): shown on their own lines
+			iModifier = pDefender->getExtraCombatPercent() - pDefender->getAttitudeCombatPercent() - pDefender->getAnarchyCombatModifier() - pDefender->getGoldenAgeCombatModifier();
 
 			if (iModifier != 0)
 			{
@@ -2206,6 +2220,20 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 			}
 
 			appendAttitudeCombatLines(szString, pDefender);
+
+			iModifier = pDefender->getAnarchyCombatModifier();
+			if (iModifier != 0)
+			{
+				szString.append(NEWLINE);
+				szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_ANARCHY_MOD", iModifier));
+			}
+
+			iModifier = pDefender->getGoldenAgeCombatModifier();
+			if (iModifier != 0)
+			{
+				szString.append(NEWLINE);
+				szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_GOLDEN_AGE_MOD", iModifier));
+			}
 
 			iModifier = pDefender->unitClassDefenseModifier(pAttacker->getUnitClassType());
 
@@ -4940,6 +4968,18 @@ void CvGameTextMgr::parsePromotionSpecialEffects(CvWStringBuffer& szBuffer, Prom
 	{
 		szBuffer.append(pcNewline);
 		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_ATTITUDE_COMBAT_MAX", GC.getPromotionInfo(ePromotion).getAttitudeCombatMaxPercent()));
+	}
+
+	// ConditionalCombat/iAnarchy and iGoldenAge (added by this mod)
+	if (GC.getPromotionInfo(ePromotion).getAnarchyCombatPercent() != 0)
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_ANARCHY_COMBAT", GC.getPromotionInfo(ePromotion).getAnarchyCombatPercent()));
+	}
+	if (GC.getPromotionInfo(ePromotion).getGoldenAgeCombatPercent() != 0)
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_GOLDEN_AGE_COMBAT", GC.getPromotionInfo(ePromotion).getGoldenAgeCombatPercent()));
 	}
 
 	// AttackFromTerrains / AttackFromFeatures (added by this mod): the terrains have no Civilopedia link here (TERRAIN_HILL and

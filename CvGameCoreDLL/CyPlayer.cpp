@@ -2321,11 +2321,6 @@ int CyPlayer::getRouteMovementModifierInBorders()
 	return m_pPlayer ? m_pPlayer->getRouteMovementModifierInBorders() : 0;
 }
 
-int CyPlayer::getTraitCombatPercent()
-{
-	return m_pPlayer ? m_pPlayer->getTraitCombatPercent() : 0;
-}
-
 int CyPlayer::getHappinessPerReligion()
 {
 	return m_pPlayer ? m_pPlayer->getHappinessPerReligion() : 0;

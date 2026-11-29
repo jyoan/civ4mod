@@ -1268,7 +1268,6 @@
 			<Type>TRAIT_TEST_COND_ANARCHY</Type>
 			<Description>TXT_KEY_TRAIT_TEST_COND_ANARCHY</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TEST_COND_SHORT</ShortDescription>
-			<iCombatPercent>25</iCombatPercent>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_TEST_COND_NORMAL</Type>

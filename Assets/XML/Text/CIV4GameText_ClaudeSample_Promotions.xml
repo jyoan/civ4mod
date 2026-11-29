@@ -579,6 +579,42 @@
 		<Japanese>[ICON_BULLET]AI &#12398;&#24907;&#24230;&#12395;&#12424;&#12427;&#25126;&#38360;&#21147;&#12399;&#26368;&#22823;%D1_Percent%%</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ANARCHY_COMBAT</Tag>
+		<English>[ICON_BULLET]%D1_Percent%% Strength during anarchy</English>
+		<French>[ICON_BULLET]%D1_Percent%% Strength during anarchy</French>
+		<German>[ICON_BULLET]%D1_Percent%% Strength during anarchy</German>
+		<Italian>[ICON_BULLET]%D1_Percent%% Strength during anarchy</Italian>
+		<Spanish>[ICON_BULLET]%D1_Percent%% Strength during anarchy</Spanish>
+		<Japanese>[ICON_BULLET]&#28961;&#25919;&#24220;&#26399;&#38291;&#20013;&#12398;&#25126;&#38360;&#21147;%D1_Percent%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_GOLDEN_AGE_COMBAT</Tag>
+		<English>[ICON_BULLET]%D1_Percent%% Strength during a golden age</English>
+		<French>[ICON_BULLET]%D1_Percent%% Strength during a golden age</French>
+		<German>[ICON_BULLET]%D1_Percent%% Strength during a golden age</German>
+		<Italian>[ICON_BULLET]%D1_Percent%% Strength during a golden age</Italian>
+		<Spanish>[ICON_BULLET]%D1_Percent%% Strength during a golden age</Spanish>
+		<Japanese>[ICON_BULLET]&#40644;&#37329;&#26399;&#20013;&#12398;&#25126;&#38360;&#21147;%D1_Percent%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMBAT_PLOT_ANARCHY_MOD</Tag>
+		<English>[ICON_BULLET]%D1%% Anarchy</English>
+		<French>[ICON_BULLET]%D1%% Anarchy</French>
+		<German>[ICON_BULLET]%D1%% Anarchy</German>
+		<Italian>[ICON_BULLET]%D1%% Anarchy</Italian>
+		<Spanish>[ICON_BULLET]%D1%% Anarchy</Spanish>
+		<Japanese>[ICON_BULLET]&#28961;&#25919;&#24220;&#29366;&#24907;: %D1%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMBAT_PLOT_GOLDEN_AGE_MOD</Tag>
+		<English>[ICON_BULLET]%D1%% Golden Age</English>
+		<French>[ICON_BULLET]%D1%% Golden Age</French>
+		<German>[ICON_BULLET]%D1%% Golden Age</German>
+		<Italian>[ICON_BULLET]%D1%% Golden Age</Italian>
+		<Spanish>[ICON_BULLET]%D1%% Golden Age</Spanish>
+		<Japanese>[ICON_BULLET]&#40644;&#37329;&#26399;: %D1%%</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_COMBAT_PLOT_ATTITUDE_STRENGTH</Tag>
 		<English>[ICON_BULLET]From %s1 civs: %D2%%</English>
 		<French>[ICON_BULLET]From %s1 civs: %D2%%</French>

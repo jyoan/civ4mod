@@ -141,17 +141,6 @@
 - そのつど合計（`CvPlayer::getSummonDuration`）。
 - 説明文は `TXT_KEY_TRAIT_SUMMON_DURATION`
 
-## `TraitInfo/iCombatPercent`
-
-- ファイル: `CIV4TraitInfos.xml`
-- その志向を持つ間、そのプレイヤーの全ユニットの戦闘力 ○%（マイナスも可）。
-- 攻撃でも防御でも効く。
-- 昇進の `ConditionalCombat/iInBorders` と同じく `CvUnit::getExtraCombatPercent` に足すので、ユニットの説明の戦闘力と、戦闘の勝率の内訳にも含まれる。
-- 志向の値の合計をそのつど求める（`CvPlayer::getTraitCombatPercent`）ので、`ConditionalFreeTraits` で志向を付け外しすると、今いるユニットにもすぐ効く（ユニットを作ったときに付く昇進の組との違い。フランスの「無政府期間中の戦闘力」を `bAnarchy` で作るためのもの）。
-- セーブデータは変わらない。
-- 説明文 `TXT_KEY_TRAIT_COMBAT_PERCENT`（「全ユニットの戦闘力+25%」）。
-- Python は `CyPlayer.getTraitCombatPercent()`、`CvTraitInfo.getCombatPercent()`
-
 ## `TraitInfo/iEnemyWarWearinessModifier`
 
 - ファイル: `CIV4TraitInfos.xml`

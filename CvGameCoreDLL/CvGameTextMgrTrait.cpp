@@ -809,9 +809,6 @@ void CvGameTextMgr::parseTraitEconomyEffects(CvWStringBuffer& szHelpString, Trai
 	// iRouteMovementModifierInBorders, bConquestStateReligion, bConquestReligionBuildings (added by this mod)
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_ROUTE_MOVEMENT_IN_BORDERS", kTrait.getRouteMovementModifierInBorders());
 
-	// iCombatPercent (added by this mod)
-	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_COMBAT_PERCENT", kTrait.getCombatPercent());
-
 	// iHappinessPerReligion, CommercePerReligion, iEnemyWarWearinessModifier (added by this mod)
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_HAPPINESS_PER_RELIGION", kTrait.getHappinessPerReligion());
 	// CommercePercentPerReligion, iExperiencePerReligion, iGreatPeopleRatePerReligion, SpecialBuildingNotRequireds,

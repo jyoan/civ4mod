@@ -1957,6 +1957,8 @@ m_iFormerMasterCombatPercent(0),
 m_iRevengeCombatPercent(0),
 m_iDefenseCombatPercent(0),
 m_iAttitudeCombatMaxPercent(-1),
+m_iAnarchyCombatPercent(0),
+m_iGoldenAgeCombatPercent(0),
 m_bRiverAttack(false),
 m_bForcedLabor(false),
 m_iRiverCrossingDamagePercent(0),
@@ -2605,6 +2607,18 @@ int CvPromotionInfo::getAttitudeCombatMaxPercent() const
 bool CvPromotionInfo::isAttitudeCombat() const
 {
 	return !m_aiAttitudeCombatPercent.empty();
+}
+
+// ConditionalCombat/iAnarchy (added by this mod): see CvUnit::getExtraCombatPercent
+int CvPromotionInfo::getAnarchyCombatPercent() const
+{
+	return m_iAnarchyCombatPercent;
+}
+
+// ConditionalCombat/iGoldenAge (added by this mod): see CvUnit::getExtraCombatPercent
+int CvPromotionInfo::getGoldenAgeCombatPercent() const
+{
+	return m_iGoldenAgeCombatPercent;
 }
 
 // iCombatGoldPerStrength (added by this mod): see CvUnit::doCombatResultPromotions
@@ -3351,13 +3365,22 @@ void CvPromotionInfo::read(FDataStreamBase* stream)
 		readPrereqOrTraits(stream, m_aiAttitudeCombatPercent);
 		stream->Read(&m_iAttitudeCombatMaxPercent);
 	}
+
+	// uiFlag < 28: cache written before ConditionalCombat/iAnarchy and iGoldenAge existed
+	m_iAnarchyCombatPercent = 0;
+	m_iGoldenAgeCombatPercent = 0;
+	if (uiFlag > 27)
+	{
+		stream->Read(&m_iAnarchyCombatPercent);
+		stream->Read(&m_iGoldenAgeCombatPercent);
+	}
 }
 
 void CvPromotionInfo::write(FDataStreamBase* stream)
 {
 	CvHotkeyInfo::write(stream);
 
-	uint uiFlag = 27;	// 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents (added by this mod)
+	uint uiFlag = 28;	// 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by this mod)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iLayerAnimationPath);			
@@ -3517,6 +3540,8 @@ void CvPromotionInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iDefenseCombatPercent);
 	writePrereqOrTraits(stream, m_aiAttitudeCombatPercent);
 	stream->Write(m_iAttitudeCombatMaxPercent);
+	stream->Write(m_iAnarchyCombatPercent);
+	stream->Write(m_iGoldenAgeCombatPercent);
 }
 
 // Reads a list like <BonusAffinities> (szListTag): any number of szItemTag with szTypeTag and the number szValueTag. The
@@ -3774,6 +3799,8 @@ bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iFormerMasterCombatPercent, "iFormerMaster");
 		pXML->GetChildXmlValByName(&m_iRevengeCombatPercent, "iRevenge");
 		pXML->GetChildXmlValByName(&m_iDefenseCombatPercent, "iDefense");
+		pXML->GetChildXmlValByName(&m_iAnarchyCombatPercent, "iAnarchy");
+		pXML->GetChildXmlValByName(&m_iGoldenAgeCombatPercent, "iGoldenAge");
 		// AttitudeCombatPercents: any number of AttitudeCombatPercent (AttitudeType, iCombatPercent), then iMaxPercent (-1 when
 		// left out). The attitudes are loaded before the promotions
 		readTypeValueList(pXML, "AttitudeCombatPercents", "AttitudeCombatPercent", "AttitudeType", "iCombatPercent", NUM_ATTITUDE_TYPES, m_aiAttitudeCombatPercent);

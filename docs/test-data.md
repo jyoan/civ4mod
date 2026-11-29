@@ -234,7 +234,7 @@
 
 ## `TRAIT_TEST_COND_*`（検証用条件（…）、11 個）
 
-- 効果なし（`_ANARCHY` だけ、全ユニットの戦闘力 +25%（`iCombatPercent`）。無政府期間中だけ付くので、付け外しで今いるユニットの戦闘力が変わることを確かめる）。
+- 効果なし（`_ANARCHY` の全ユニットの戦闘力 +25% は、2026-11-29 に検証用昇進の `ConditionalCombat/iAnarchy` に移した）。
 - 検証用志向の `ConditionalFreeTraits` で、条件を満たす間だけ付く。
 - 外交顧問（F4）で自分の指導者アイコンにカーソルを置くと出る志向の一覧で、どの条件を満たしているかがわかる: `_GOLDEN_AGE`（`bGoldenAge`）、`_ANARCHY`（`bAnarchy`）、`_NORMAL`（`bNoGoldenAge` + `bNoAnarchy`）、`_CITIES`（`iMinCities` 3 + `iMaxCities` 4）、`_BONUS`（`PrereqBonus` 馬）、`_BUILDING`（`PrereqBuildingClass` 兵舎）、`_VASSAL`（`bVassal`）、`_MASTER`（`bHasVassal`）、`_RANK`（`iMinScoreRank` 2）、`_PYTHON`（`PyCondition` `pPlayer.getGold() >= 200`、説明は `PyConditionText` の `TXT_KEY_CONDITION_TEST_GOLD`「資金が200以上」）、`_DEFENSIVE_WAR`（`bDefensiveWar`。2026-11-28）。
 - 略称はすべて `TXT_KEY_TRAIT_TEST_COND_SHORT`（TC）

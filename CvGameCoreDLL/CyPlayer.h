@@ -522,7 +522,6 @@ public:
 	int getAttitudeChange();	// added by this mod
 	int getDenounceAttitudeChange();	// added by this mod
 	int getRouteMovementModifierInBorders();	// added by this mod
-	int getTraitCombatPercent();	// added by this mod
 	int getHappinessPerReligion();	// added by this mod
 	int getCommercePerReligion(int /*CommerceTypes*/ eCommerce);	// added by this mod
 	int getAttitudeCombatCount(int /*AttitudeTypes*/ eAttitude);	// added by this mod

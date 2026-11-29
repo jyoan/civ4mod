@@ -355,6 +355,8 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iRevengeCombatPercent = 0;
 	m_iDefenseCombatPercent = 0;
 	m_iAttitudeCombatCount = 0;
+	m_iAnarchyCombatPercent = 0;
+	m_iGoldenAgeCombatPercent = 0;
 	m_iNoDamagePenaltyCount = 0;
 	m_iHiddenNationalityCount = 0;
 	m_iExtraCityAttackPercent = 0;
@@ -11386,6 +11388,8 @@ void CvUnit::updatePromotionCounts()
 	m_iRevengeCombatPercent = sumPromotionValues(&CvPromotionInfo::getRevengeCombatPercent);
 	m_iDefenseCombatPercent = sumPromotionValues(&CvPromotionInfo::getDefenseCombatPercent);
 	m_iAttitudeCombatCount = countPromotions(&CvPromotionInfo::isAttitudeCombat);
+	m_iAnarchyCombatPercent = sumPromotionValues(&CvPromotionInfo::getAnarchyCombatPercent);
+	m_iGoldenAgeCombatPercent = sumPromotionValues(&CvPromotionInfo::getGoldenAgeCombatPercent);
 	m_iNoDamagePenaltyCount = countPromotions(&CvPromotionInfo::isNoDamagePenalty);
 	m_iHiddenNationalityCount = countPromotions(&CvPromotionInfo::isHiddenNationality);
 
@@ -11713,6 +11717,29 @@ int CvUnit::getAttitudeCombatPercent() const
 	}
 
 	return iPercent;
+}
+
+// ConditionalCombat/iAnarchy of the promotions (added by this mod): while the owner is in anarchy, so the existing units
+// change at once
+int CvUnit::getAnarchyCombatModifier() const
+{
+	if (m_iAnarchyCombatPercent == 0 || getOwnerINLINE() == NO_PLAYER || !GET_PLAYER(getOwnerINLINE()).isAnarchy())
+	{
+		return 0;
+	}
+
+	return m_iAnarchyCombatPercent;
+}
+
+// ConditionalCombat/iGoldenAge of the promotions (added by this mod): while the owner is in a golden age
+int CvUnit::getGoldenAgeCombatModifier() const
+{
+	if (m_iGoldenAgeCombatPercent == 0 || getOwnerINLINE() == NO_PLAYER || !GET_PLAYER(getOwnerINLINE()).isGoldenAge())
+	{
+		return 0;
+	}
+
+	return m_iGoldenAgeCombatPercent;
 }
 
 // AttitudeCombatPercents of the promotions (added by this mod): the % of eAttitude of all the promotions times the AI players
@@ -13733,8 +13760,9 @@ int CvUnit::getExtraCombatPercent() const
 	// BonusCombatPercents of the promotions (added by this mod)
 	iPercent += getBonusCombatPercent();
 
-	// iCombatPercent of the traits of the owner (added by this mod)
-	iPercent += GET_PLAYER(getOwnerINLINE()).getTraitCombatPercent();
+	// ConditionalCombat/iAnarchy and iGoldenAge of the promotions (added by this mod)
+	iPercent += getAnarchyCombatModifier();
+	iPercent += getGoldenAgeCombatModifier();
 
 	// AttitudeCombatPercents of the promotions (added by this mod)
 	iPercent += getAttitudeCombatPercent();
@@ -14773,6 +14801,8 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 		m_iRevengeCombatPercent += GC.getPromotionInfo(eIndex).getRevengeCombatPercent() * iChange;
 		m_iDefenseCombatPercent += GC.getPromotionInfo(eIndex).getDefenseCombatPercent() * iChange;
 		m_iAttitudeCombatCount += (GC.getPromotionInfo(eIndex).isAttitudeCombat() ? iChange : 0);
+		m_iAnarchyCombatPercent += GC.getPromotionInfo(eIndex).getAnarchyCombatPercent() * iChange;
+		m_iGoldenAgeCombatPercent += GC.getPromotionInfo(eIndex).getGoldenAgeCombatPercent() * iChange;
 		m_iNoDamagePenaltyCount += (GC.getPromotionInfo(eIndex).isNoDamagePenalty() ? iChange : 0);
 
 		// BonusAffinities (added by this mod)

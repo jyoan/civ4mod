@@ -183,3 +183,15 @@
 - 昇進の説明は態度ごとに `TXT_KEY_PROMOTION_ATTITUDE_COMBAT`（「激怒している AI の文明 1 つにつき戦闘力+20%」）、上限は `TXT_KEY_PROMOTION_ATTITUDE_COMBAT_MAX`（「AI の態度による戦闘力は最大+60%」）。
 - Python: `CvPromotionInfo.getAttitudeCombatPercent(eAttitude)`・`getAttitudeCombatMaxPercent()`、`CyUnit.getAttitudeCombatPercent()`、`CyPlayer.getAttitudeCombatCount(eAttitude)`
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=27`
+
+### `PromotionInfo/ConditionalCombat/iAnarchy`、`iGoldenAge`
+
+- ファイル: `CIV4PromotionInfos.xml`
+- 2026-11-29。持ち主が無政府期間中（`iAnarchy`）・黄金期中（`iGoldenAge`）の間だけの戦闘力 %。攻撃でも防御でも効く。
+- 志向の `iCombatPercent` を `ConditionalFreeTraits` の `bAnarchy`・`bGoldenAge` で付け外ししていた形（フランスの革命・黄金帝国）の代わり。昇進はいつも付いたままで、効果だけがその間に出る。
+- 持っている昇進の合計を `CvUnit::getExtraCombatPercent` に足し、そのつど `CvPlayer::isAnarchy`・`isGoldenAge` を見るので、今いるユニットにもすぐ効く（`CvUnit::getAnarchyCombatModifier`・`getGoldenAgeCombatModifier`）。ユニットの説明の戦闘力に含まれる。
+- 戦闘の勝率の内訳では「戦闘力により」の行から除き、「無政府状態: +X%」（`TXT_KEY_COMBAT_PLOT_ANARCHY_MOD`）・「黄金期: +X%」（`TXT_KEY_COMBAT_PLOT_GOLDEN_AGE_MOD`）の行に出す。
+- 昇進の説明に `TXT_KEY_PROMOTION_ANARCHY_COMBAT`・`TXT_KEY_PROMOTION_GOLDEN_AGE_COMBAT`。
+- 黄金期でない相手に対してだけ効く `iGoldenAgeAdvantage` とは別のタグ。
+- Python は `CvPromotionInfo.getAnarchyCombatPercent()`・`getGoldenAgeCombatPercent()`、`CyUnit.getAnarchyCombatModifier()`・`getGoldenAgeCombatModifier()`。
+- キャッシュの形式: `CvPromotionInfo` `uiFlag=28`

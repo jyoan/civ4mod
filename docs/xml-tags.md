@@ -152,3 +152,4 @@
 - `TraitInfo/iRevengeCombatPercent` → `PromotionInfo/ConditionalCombat/iRevenge`
 - `TraitInfo/iDefenseCombatPercent` → `PromotionInfo/ConditionalCombat/iDefense`
 - `TraitInfo/AttitudeCombatPercents` → `PromotionInfo/ConditionalCombat/AttitudeCombatPercents`（態度ごとの文明の数は全プレイヤーで数える）
+- `TraitInfo/iCombatPercent` → 削除。条件付きの志向で付け外ししていた使い方は、昇進の `ConditionalCombat/iAnarchy`・`iGoldenAge` にした。常に効く戦闘力は BtS の昇進の `iCombatPercent` を配る

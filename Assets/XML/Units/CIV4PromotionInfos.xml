@@ -4512,6 +4512,8 @@
 					</AttitudeCombatPercent>
 					<iMaxPercent>60</iMaxPercent>
 				</AttitudeCombatPercents>
+				<iAnarchy>25</iAnarchy>
+				<iGoldenAge>10</iGoldenAge>
 				<AttackFromTerrains>
 					<AttackFromTerrain>
 						<TerrainType>TERRAIN_HILL</TerrainType>

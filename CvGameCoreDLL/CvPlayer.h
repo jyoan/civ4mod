@@ -283,7 +283,6 @@ public:
 	int getAttitudeChange() const;			// Exposed to Python (added by this mod)
 	int getDenounceAttitudeChange() const;	// Exposed to Python (added by this mod)
 	int getRouteMovementModifierInBorders() const;	// Exposed to Python (added by this mod)
-	int getTraitCombatPercent() const;			// Exposed to Python (added by this mod)
 	void updateAttitudeCombatCounts();			// AttitudeCombatPercents of the promotions (added by this mod)
 	int getAttitudeCombatCount(AttitudeTypes eAttitude) const;	// Exposed to Python (added by this mod)
 	int getHappinessPerReligion() const;	// Exposed to Python (added by this mod)

@@ -586,6 +586,8 @@
 	<ElementType name="iFormerMaster" content="textOnly" dt:type="int"/>
 	<ElementType name="iRevenge" content="textOnly" dt:type="int"/>
 	<ElementType name="iDefense" content="textOnly" dt:type="int"/>
+	<ElementType name="iAnarchy" content="textOnly" dt:type="int"/>
+	<ElementType name="iGoldenAge" content="textOnly" dt:type="int"/>
 	<ElementType name="AttitudeType" content="textOnly"/>
 	<ElementType name="AttitudeCombatPercent" content="eltOnly">
 		<element type="AttitudeType"/>
@@ -1058,6 +1060,8 @@
 		<element type="iRevenge" minOccurs="0"/>
 		<element type="iDefense" minOccurs="0"/>
 		<element type="AttitudeCombatPercents" minOccurs="0"/>
+		<element type="iAnarchy" minOccurs="0"/>
+		<element type="iGoldenAge" minOccurs="0"/>
 		<element type="Encirclement" minOccurs="0"/>
 		<element type="AttackFromTerrains" minOccurs="0"/>
 		<element type="AttackFromFeatures" minOccurs="0"/>

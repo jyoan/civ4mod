@@ -156,7 +156,6 @@ m_iTechCostModifier(0),
 m_iAttitudeChange(0),
 m_iDenounceAttitudeChange(0),
 m_iRouteMovementModifierInBorders(0),
-m_iCombatPercent(0),
 m_iHappinessPerReligion(0),
 m_paiCommercePerReligion(NULL),
 m_paiCommercePercentPerReligion(NULL),
@@ -1358,13 +1357,6 @@ int CvTraitInfo::getDenounceAttitudeChange() const
 int CvTraitInfo::getRouteMovementModifierInBorders() const
 {
 	return m_iRouteMovementModifierInBorders;
-}
-
-// iCombatPercent (added by this mod): combat % of all the units of the player while it has the trait, in attack and defense
-// (CvUnit::getExtraCombatPercent). Summed when asked, so a trait given and taken by conditions changes the existing units
-int CvTraitInfo::getCombatPercent() const
-{
-	return m_iCombatPercent;
 }
 
 // iHappinessPerReligion and CommercePerReligion (added by this mod): happiness and commerce of each city of the player for each
@@ -3403,7 +3395,6 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 		m_iGreatPeopleHurryUnitClass = szUnitClass.empty() ? NO_UNITCLASS : pXML->FindInInfoClass(szUnitClass);
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
-	pXML->GetChildXmlValByName(&m_iCombatPercent, "iCombatPercent");
 	// SpecialBuildingNotRequireds: the special buildings are loaded after the traits, so readPass3() finds them
 	readTypeStringValueList(pXML, "SpecialBuildingNotRequireds", "SpecialBuildingNotRequired", "SpecialBuildingType", "bNotRequired", m_aszSpecialBuildingNotRequiredTypes, m_aiSpecialBuildingNotRequiredValues);
 	pXML->GetChildXmlValByName(&m_bOtherReligionsToCapital, "bOtherReligionsToCapital");
