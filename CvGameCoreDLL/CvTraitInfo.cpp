@@ -180,6 +180,7 @@ m_iMaxNationalWondersPerCity(0),
 m_iMaxNationalWondersPerCityForOCC(0),
 m_bHumanCanBeVassal(false),
 m_bBasicTrait(false),
+m_iClassicTrait(NO_TRAIT),
 m_bGainTraitOnCapitalCapture(false),
 m_bGainTraitsOnElimination(false),
 m_bRandomBasicTraits(false),
@@ -1650,6 +1651,30 @@ bool CvTraitInfo::isHumanCanBeVassal() const
 bool CvTraitInfo::isBasicTrait() const
 {
 	return m_bBasicTrait;
+}
+
+// ClassicTrait (added by this mod): under GAMEOPTION_CLASSIC_TRAITS this trait is replaced by the classic trait wherever a
+// player has it (from the leader, the civilization or during the game; CvPlayer::hasTrait). NO_TRAIT: not replaced
+int CvTraitInfo::getClassicTrait() const
+{
+	return m_iClassicTrait;
+}
+
+// The traits whose ClassicTrait is this one (added by this mod)
+int CvTraitInfo::getNumClassicOf() const
+{
+	return (int)m_aiClassicOf.size();
+}
+
+int CvTraitInfo::getClassicOf(int i) const
+{
+	FAssertMsg(i >= 0 && i < getNumClassicOf(), "Index out of bounds");
+	return m_aiClassicOf[i];
+}
+
+void CvTraitInfo::addClassicOf(int iTrait)
+{
+	m_aiClassicOf.push_back(iTrait);
 }
 
 // bGainTraitOnCapitalCapture (added by this mod): conquering the capital of a player gives one random basic trait of that
@@ -3478,6 +3503,8 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iMaxNationalWondersPerCityForOCC, "iMaxNationalWondersPerCityForOCC");
 	pXML->GetChildXmlValByName(&m_bHumanCanBeVassal, "bHumanCanBeVassal");
 	pXML->GetChildXmlValByName(&m_bBasicTrait, "bBasicTrait");
+	// ClassicTrait (added by this mod): a later trait can be named, readPass3() finds the type
+	pXML->GetChildXmlValByName(m_szClassicTrait, "ClassicTrait");
 }
 
 // The part of read() for the yield and commerce arrays, the unit combat arrays and the free promotions (added by this mod)
@@ -4449,6 +4476,19 @@ bool CvTraitInfo::readPass3()
 	resolveYieldChanges("BonusYieldChanges", m_aszBonusYieldChangeTypes, m_aaiBonusYieldChangeValues, GC.getNumBonusInfos(), m_aaiBonusYieldChange);
 	m_aszBonusYieldChangeTypes.clear();
 	m_aaiBonusYieldChangeValues.clear();
+
+	m_iClassicTrait = NO_TRAIT;
+	if (!m_szClassicTrait.empty() && m_szClassicTrait != "NONE")
+	{
+		m_iClassicTrait = GC.getInfoTypeForString(m_szClassicTrait.GetCString(), true);
+		if (m_iClassicTrait < 0)
+		{
+			sprintf(szMessage, "Tag: %s in ClassicTrait of CIV4TraitInfos.xml was incorrect", m_szClassicTrait.GetCString());
+			gDLL->MessageBox(szMessage, "XML Error");
+			m_iClassicTrait = NO_TRAIT;
+		}
+	}
+	m_aiClassicOf.clear();	// addClassicOf fills it after readPass3 of all the traits
 
 	m_iNewCityCultureLevel = NO_CULTURELEVEL;
 	if (!m_szNewCityCultureLevel.empty() && m_szNewCityCultureLevel != "NONE")

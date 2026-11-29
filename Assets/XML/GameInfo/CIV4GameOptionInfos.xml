@@ -188,5 +188,26 @@
 			<bDefault>0</bDefault>
 			<bVisible>1</bVisible>
 		</GameOptionInfo>
+		<GameOptionInfo>
+			<Type>GAMEOPTION_CLASSIC_TRAITS</Type>
+			<Description>TXT_KEY_GAME_OPTION_CLASSIC_TRAITS</Description>
+			<Help>TXT_KEY_GAME_OPTION_CLASSIC_TRAITS_HELP</Help>
+			<bDefault>0</bDefault>
+			<bVisible>1</bVisible>
+		</GameOptionInfo>
+		<GameOptionInfo>
+			<Type>GAMEOPTION_NO_CIV_TRAITS</Type>
+			<Description>TXT_KEY_GAME_OPTION_NO_CIV_TRAITS</Description>
+			<Help>TXT_KEY_GAME_OPTION_NO_CIV_TRAITS_HELP</Help>
+			<bDefault>0</bDefault>
+			<bVisible>1</bVisible>
+		</GameOptionInfo>
+		<GameOptionInfo>
+			<Type>GAMEOPTION_NO_LEADER_TRAITS</Type>
+			<Description>TXT_KEY_GAME_OPTION_NO_LEADER_TRAITS</Description>
+			<Help>TXT_KEY_GAME_OPTION_NO_LEADER_TRAITS_HELP</Help>
+			<bDefault>0</bDefault>
+			<bVisible>1</bVisible>
+		</GameOptionInfo>
 	</GameOptionInfos>
 </Civ4GameOptionInfos>

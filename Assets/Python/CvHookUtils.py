@@ -482,6 +482,11 @@ UNFORCEABLE_GAME_OPTIONS = [
 	'GAMEOPTION_NEW_RANDOM_SEED',
 	'GAMEOPTION_LOCK_MODS',
 	'GAMEOPTION_NO_GOODY_HUTS',
+	# The trait options: the traits the players start with are processed before PyOnGameStart, so changing them later would
+	# leave those effects behind
+	'GAMEOPTION_CLASSIC_TRAITS',
+	'GAMEOPTION_NO_CIV_TRAITS',
+	'GAMEOPTION_NO_LEADER_TRAITS',
 ]
 
 # The pairs of game options that contradict each other. forceGameOption does not turn on one of them while the other is

@@ -4105,8 +4105,41 @@ void CvGameTextMgr::parsePlayerLeaderTraits(CvWStringBuffer &szHelpString, Playe
 	buildLeaderTraitsString(szHelpString, GET_PLAYER(ePlayer).getLeaderType(), GET_PLAYER(ePlayer).getCivilizationType(), ePlayer, bDawnOfMan, false);
 }
 
+static bool isTraitOfLeaderCivilizations(LeaderHeadTypes eLeader, int iTrait);
+
+// The trait options of the setup screen in the lists of the traits before the game (added by this mod): whether the leader
+// (and the civilization eCivilization, or with bAllLeaderCivilizations all the civilizations of the leader) starts with
+// iTrait (CvGame::isStartingTrait), or with a trait that GAMEOPTION_CLASSIC_TRAITS replaces by iTrait
+static bool isStartingTraitShown(LeaderHeadTypes eLeader, CivilizationTypes eCivilization, bool bAllLeaderCivilizations, int iTrait)
+{
+	int iI;
+
+	for (iI = 0; iI < GC.getNumTraitInfos(); ++iI)
+	{
+		if (GC.getGameINLINE().getActiveTrait((TraitTypes)iI) != (TraitTypes)iTrait)
+		{
+			continue;
+		}
+
+		if (GC.getGameINLINE().isStartingTrait(NO_CIVILIZATION, eLeader, (TraitTypes)iI))
+		{
+			return true;
+		}
+
+		if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_CIV_TRAITS))
+		{
+			if (bAllLeaderCivilizations ? isTraitOfLeaderCivilizations(eLeader, iI) : (eCivilization != NO_CIVILIZATION && GC.getCivilizationInfo(eCivilization).hasTrait(iI)))
+			{
+				return true;
+			}
+		}
+	}
+
+	return false;
+}
+
 // parseLeaderTraits: the traits of the leader and the civilization. With ePlayer (added by this mod): the traits the player
-// has now (CvPlayer::hasTrait)
+// has now (CvPlayer::hasTrait). Without ePlayer, outside the Civilopedia: with the trait options (isStartingTraitShown)
 void CvGameTextMgr::buildLeaderTraitsString(CvWStringBuffer &szHelpString, LeaderHeadTypes eLeader, CivilizationTypes eCivilization, PlayerTypes ePlayer, bool bDawnOfMan, bool bCivilopediaText)
 {
 	PROFILE_FUNC();
@@ -4132,7 +4165,8 @@ void CvGameTextMgr::buildLeaderTraitsString(CvWStringBuffer &szHelpString, Leade
 		bool bFirst = true;
 		for (iI = 0; iI < GC.getNumTraitInfos(); ++iI)
 		{
-			if ((ePlayer != NO_PLAYER) ? GET_PLAYER(ePlayer).hasTrait((TraitTypes)iI) : (GC.getLeaderHeadInfo(eLeader).hasTrait(iI) || (bCivTraits && GC.getCivilizationInfo(eCivilization).hasTrait(iI))))
+			if ((ePlayer != NO_PLAYER) ? GET_PLAYER(ePlayer).hasTrait((TraitTypes)iI) :
+				(bCivilopediaText ? GC.getLeaderHeadInfo(eLeader).hasTrait(iI) : isStartingTraitShown(eLeader, (bCivTraits ? eCivilization : NO_CIVILIZATION), false, iI)))
 			{
 				if (!bFirst)
 				{
@@ -4198,7 +4232,7 @@ void CvGameTextMgr::parseLeaderShortTraits(CvWStringBuffer &szHelpString, Leader
 		bool bFirst = true;
 		for (iI = 0; iI < GC.getNumTraitInfos(); ++iI)
 		{
-			if (GC.getLeaderHeadInfo(eLeader).hasTrait(iI) || isTraitOfLeaderCivilizations(eLeader, iI))
+			if (isStartingTraitShown(eLeader, NO_CIVILIZATION, true, iI))	// with the trait options (added by this mod)
 			{
 				if (!bFirst)
 				{
@@ -4264,11 +4298,12 @@ void CvGameTextMgr::parseCivInfos(CvWStringBuffer &szInfoText, CivilizationTypes
 				szInfoText.append(szBuffer);
 			}
 
-			// Civilization Traits (only shown when the civilization has any)
+			// Civilization Traits (only shown when the civilization has any). Outside the Civilopedia (bLinks), not under
+			// GAMEOPTION_NO_CIV_TRAITS (added by this mod)
 			bFound = false;
 			for (int iTrait = 0; iTrait < GC.getNumTraitInfos(); ++iTrait)
 			{
-				if (GC.getCivilizationInfo(eCivilization).hasTrait(iTrait))
+				if (GC.getCivilizationInfo(eCivilization).hasTrait(iTrait) && (bLinks || !GC.getGameINLINE().isOption(GAMEOPTION_NO_CIV_TRAITS)))
 				{
 					if (!bFound)
 					{
