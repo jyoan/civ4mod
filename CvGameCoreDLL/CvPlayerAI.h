@@ -210,7 +210,7 @@ public:
 	int AI_religionValue(ReligionTypes eReligion) const;
 
 	EspionageMissionTypes AI_bestPlotEspionage(CvPlot* pSpyPlot, PlayerTypes& eTargetPlayer, CvPlot*& pPlot, int& iData) const;
-	int AI_espionageVal(PlayerTypes eTargetPlayer, EspionageMissionTypes eMission, CvPlot* pPlot, int iData) const;
+	int AI_espionageVal(PlayerTypes eTargetPlayer, EspionageMissionTypes eMission, CvPlot* pPlot, int iData, bool bIgnoreCost = false) const;	// bIgnoreCost added by this mod
 
 	int AI_getPeaceWeight() const;
 	void AI_setPeaceWeight(int iNewValue);

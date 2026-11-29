@@ -23533,7 +23533,6 @@
 			<PrereqBonuses/>
 			<PrereqOrTraits>
 				<TraitType>TRAIT_TEST</TraitType>
-				<TraitType>TRAIT_AGGRESSIVE</TraitType>
 			</PrereqOrTraits>
 			<ProductionTraits/>
 			<Flavors/>
