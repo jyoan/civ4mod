@@ -257,3 +257,4 @@
 - 2026-11-29: AI の判断（better_trait_mod の AI で確認）: 都市の宗教の数で効く志向を持つ文明が国教以外の宣教師も作って自分の都市に広める（`AI_religionCountValue` の 3 倍、`iReligionSpreadChange` で宣教の価値を増減）、スパイが前提の志向のある不満の任務と要人の誘拐を使う（要人の任務は評価値が上ならポイントが貯まるまで都市で待つ、`AI_bestPlotEspionage`）をゲーム内で確認した
 - 2026-11-29: AI の判断（better_trait_mod の AI で確認）: 偉人の任務を持つ労働者（アステカのマセワリ）が、大陸の必要数を超えた分を世界遺産の加速・交易任務・傑作に使う（`CvUnitAI::AI_workerSacrifice`）、`FoundingOverlord` の属国（アメリカ）が宗主国と同じ戦力になると全面戦争を準備して独立戦争を宣言する（`CvTeamAI::AI_doIndependenceWar`）をゲーム内で確認した
 - 2026-11-29: 運河の作業の進み具合を辺ごとに合算すること（南・東の辺は隣のタイルの北・西の作業として保存）、AI の労働者が運河を掘ること（川沿いと湖から。`CvUnitAI::AI_digRiverTerritory`）、企業担当相の画面で前提の志向を持つプレイヤーがいない企業を出さず、8 つでも枠に収まること（`CvCorporationScreen.py`）をゲーム内で確認した
+- 2026-11-29: AI のオランダが東インド会社を創設し、海上の重役（`UNIT_EXECUTIVE_VOC`）で沿岸の都市に広めることを、BtS の重役の AI のまま（判断コードの追加なし）ゲーム内で確認した（`ct.corp()` で確認）

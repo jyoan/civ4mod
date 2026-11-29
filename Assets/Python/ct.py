@@ -19,6 +19,8 @@
 #   ct.tech(p, s)    player p gets tech s (default TECH_ENGINEERING) for its team
 #   ct.digs(p)       units digging a river edge (BuildInfo RiverEdge) for player p (default: every alive player): plot,
 #                    build, progress / time and turns left
+#   ct.corp(s)       corporation s (default CORPORATION_VOC): founded turn, headquarters, for each player the cities with it
+#                    (coastal ones in brackets) and its executives with unit AI and plot
 
 from CvPythonExtensions import *
 
@@ -220,6 +222,47 @@ def digs(ePlayer = -1):
 				pPlot = pUnit.plot()
 				lRows.append('player %d unit %s at (%d, %d) %s %d / %d, turns left %d' % (iPlayer, gc.getUnitInfo(pUnit.getUnitType()).getType(), pPlot.getX(), pPlot.getY(), gc.getBuildInfo(eBuild).getType(), pPlot.getBuildProgress(eBuild), pPlot.getBuildTime(eBuild), pPlot.getBuildTurnsLeft(eBuild, 0, 0)))
 			(pUnit, iter) = pPlayer.nextUnit(iter, False)
+	szText = '\n'.join(lRows)
+	show(szText)
+	print(szText)
+
+def corp(szType = 'CORPORATION_VOC'):
+	eCorp = gc.getInfoTypeForString(szType)
+	if eCorp < 0:
+		show('ct.corp: unknown corporation %s' % szType)
+		return
+	pGame = gc.getGame()
+	lRows = ['%s, turn %d: founded turn %d, in game %s' % (szType, pGame.getGameTurn(), pGame.getCorporationGameTurnFounded(eCorp), str(pGame.isCorporationInGame(eCorp)))]
+	pHQ = pGame.getHeadquarters(eCorp)
+	if not pHQ.isNone():
+		lRows.append('  headquarters %s (player %d)' % (pHQ.getName(), pHQ.getOwner()))
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		pPlayer = gc.getPlayer(iPlayer)
+		if not pPlayer.isAlive():
+			continue
+		iHave = 0
+		iCoastalHave = 0
+		iCoastal = 0
+		(pCity, iter) = pPlayer.firstCity(False)
+		while pCity:
+			bCoastal = pCity.isCoastal(gc.getMIN_WATER_SIZE_FOR_OCEAN())
+			if bCoastal:
+				iCoastal += 1
+			if pCity.isHasCorporation(eCorp):
+				iHave += 1
+				if bCoastal:
+					iCoastalHave += 1
+			(pCity, iter) = pPlayer.nextCity(iter, False)
+		lUnits = []
+		(pUnit, iter) = pPlayer.firstUnit(False)
+		while pUnit:
+			if gc.getUnitInfo(pUnit.getUnitType()).getCorporationSpreads(eCorp) > 0:
+				lUnits.append('%s AI %d at (%d, %d)' % (gc.getUnitInfo(pUnit.getUnitType()).getType(), pUnit.getUnitAIType(), pUnit.getX(), pUnit.getY()))
+			(pUnit, iter) = pPlayer.nextUnit(iter, False)
+		if iHave > 0 or lUnits:
+			lRows.append('  player %d %s: cities %d / %d (coastal %d / %d), executives %d' % (iPlayer, gc.getCivilizationInfo(pPlayer.getCivilizationType()).getType(), iHave, pPlayer.getNumCities(), iCoastalHave, iCoastal, len(lUnits)))
+			for szUnit in lUnits:
+				lRows.append('    ' + szUnit)
 	szText = '\n'.join(lRows)
 	show(szText)
 	print(szText)
