@@ -2374,6 +2374,15 @@ bool CyPlayer::isLockedImprovement(int /*ImprovementTypes*/ eImprovement)
 	return m_pPlayer->isLockedImprovement((ImprovementTypes)eImprovement);
 }
 
+bool CyPlayer::isCorporationTraitAllowed(int /*CorporationTypes*/ eCorporation)
+{
+	if (m_pPlayer == NULL || eCorporation < 0 || eCorporation >= GC.getNumCorporationInfos())
+	{
+		return false;
+	}
+	return m_pPlayer->isCorporationTraitAllowed((CorporationTypes)eCorporation);
+}
+
 int CyPlayer::getTraitRiverEdgeYieldPercent(int /*YieldTypes*/ eYield)
 {
 	return m_pPlayer ? m_pPlayer->getTraitRiverEdgeYieldPercent((YieldTypes)eYield) : 0;

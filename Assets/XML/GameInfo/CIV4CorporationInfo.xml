@@ -36,9 +36,6 @@
 			<MovieFile>NONE</MovieFile>
 			<MovieSound>NONE</MovieSound>
 			<Sound>AS2D_BUILD_BANK</Sound>
-			<PrereqOrTraits>
-				<TraitType>TRAIT_TEST</TraitType>
-			</PrereqOrTraits>
 		</CorporationInfo>
 		<CorporationInfo>
 			<Type>CORPORATION_2</Type>
@@ -247,5 +244,6 @@
 			<MovieSound>NONE</MovieSound>
 			<Sound>AS2D_BUILD_BANK</Sound>
 		</CorporationInfo>
+	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</CorporationInfos>
 </Civ4CorporationInfo>

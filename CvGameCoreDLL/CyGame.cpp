@@ -930,6 +930,15 @@ CyCity* CyGame::getHeadquarters(int /*CorporationTypes*/ eIndex)
 	return m_pGame ? new CyCity(m_pGame->getHeadquarters((CorporationTypes) eIndex)) : NULL;
 }
 
+bool CyGame::isCorporationInGame(int /*CorporationTypes*/ eCorporation)
+{
+	if (m_pGame == NULL || eCorporation < 0 || eCorporation >= GC.getNumCorporationInfos())
+	{
+		return false;
+	}
+	return m_pGame->isCorporationInGame((CorporationTypes)eCorporation);
+}
+
 void CyGame::setHeadquarters(int /*CorporationTypes*/ eIndex, CyCity* pNewValue, bool bAnnounce)
 {
 	if (m_pGame)

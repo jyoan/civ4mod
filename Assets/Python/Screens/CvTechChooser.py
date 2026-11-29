@@ -156,6 +156,13 @@ class CvTechChooser:
 				return True
 		return False
 
+	# Added by this mod: the headquarters of a corporation the player may not found (PrereqOrTraits of the corporation) is not shown
+	def isBuildingOfPlayer (self, pPlayer, eBuilding):
+		eCorporation = gc.getBuildingInfo(eBuilding).getFoundsCorporation()
+		if (eCorporation == -1):
+			return True
+		return pPlayer.isCorporationTraitAllowed(eCorporation)
+
 	def placeTechs (self):
 	
 		iMaxX = 0
@@ -240,7 +247,7 @@ class CvTechChooser:
 				eLoopBuilding = gc.getActivePlayer().getCivilizationBuilding(j)
 
 				if (eLoopBuilding != -1):
-					if (gc.getBuildingInfo(eLoopBuilding).getPrereqAndTech() == i):
+					if (gc.getBuildingInfo(eLoopBuilding).getPrereqAndTech() == i and self.isBuildingOfPlayer(gc.getActivePlayer(), eLoopBuilding)):
 						szBuildingButton = "Building" + str(j)
 						screen.addDDSGFCAt( szBuildingButton, szTechRecord, gc.getBuildingInfo(eLoopBuilding).getButton(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, eLoopBuilding, 1, True )
 						fX += X_INCREMENT
