@@ -341,6 +341,7 @@ civfanatics での公開（`master` を枠組み、この Mod をその使用例
 2026-11-28: エジプトを作った（master `e33e8fb` 作業の `RiverEdge`・`RiverFeature`・`iMaxPlotRiverEdges`。都市を堀で囲めないよう、どのタイルも川の辺は 3 本まで。civ-design でナイルの賜物に運河の作業 4 つ）。
 2026-11-29: モンゴルを作った（master `e68963f` 資源の `Wander`。civ-design で名馬 `BONUS_FAMOUS_HORSE` と騎馬の民の `Reveal/Bonuses`）。
 2026-11-29: オランダを作った（master で企業の前提資源 6 つ、都市画面と技術ツリーで出ない企業を隠す `isCorporationInGame`・`isCorporationTraitAllowed`。civ-design で東インド会社 `CORPORATION_VOC`）。
+2026-11-29: 神聖ローマを作った（master `efcef8f` 予約された指導者を「どの指導者でも全文明を指導できる」から外す。civ-design でシャルルマーニュのシナリオの諸侯 6 文明と封臣志向 `TRAIT_IMPERIAL_PRINCE`）。これで段階 4 は終わり。
 
 - アステカ: 労働者の小さな偉人化と強制労働
 - アメリカ: 宗主国のダミー文明と独立戦争の黄金期
@@ -351,7 +352,7 @@ civfanatics での公開（`master` を枠組み、この Mod をその使用例
 
 #### そのあと
 
-- 昇進の XML で、使わない項目（値 0 や NONE）も書かないといけないのを、省略できるようにする（Schema の `minOccurs="0"` と読み込みの既定値。2026-11-28 にユーザーの要望）
+- 昇進の XML で、使わない項目（値 0 や NONE）も書かないといけないのを、省略できるようにする（Schema の `minOccurs="0"` と読み込みの既定値。2026-11-28 にユーザーの要望）→ 2026-11-29 に完了（master `02f091b`。省略できないのは `Type`・`Description` だけ。Mod で足した昇進から 0・NONE・空のタグを消した。BtS の元の昇進はそのまま）
 - 既存の志向の戦闘のタグ（`iRevengeCombatPercent`・`AttitudeCombatPercents`・`iCombatPercent`・`iDefenseCombatPercent` など）を、昇進のタグにして志向が `FreePromotionSets` で配る形に移す（2026-11-28 に方針を決定。兵科・領域で絞れ、ほかの Info からも配れる）。兵科を並べて全戦闘ユニットに配っている志向（ブレヌス・ハンニバルなど）も `bFreePromotionAllUnitCombats` に書き換える
 - 運河の作業の進み具合を、同じ辺を掟んだ 2 つのタイルで合算するか検討する（今はタイルごとに別々。北・西の辺を隣のタイルの南・東の辺に読み替える。AI の労働者に掘らせるときに一緒に。ユーザーが検討する予定、2026-11-28）
 - AI への対応。判断コードが要るもの: アステカの生贄と強制労働、アメリカの独立、インドのほかの宗教の宣教師、オランダの海上の重役
