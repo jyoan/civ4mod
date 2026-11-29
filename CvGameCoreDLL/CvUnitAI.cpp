@@ -1251,6 +1251,13 @@ void CvUnitAI::AI_workerMove()
 	bCanRoute = canBuildRoute();
 	bNextCity = false;
 
+	// Workers with the missions of great people (added by this mod): before the retreat below, which would stop a trade
+	// mission on its way through foreign land every turn
+	if (AI_workerSacrifice())
+	{
+		return;
+	}
+
 	// XXX could be trouble...
 	if (plot()->getOwnerINLINE() != getOwnerINLINE())
 	{
@@ -9738,6 +9745,54 @@ bool CvUnitAI::AI_hurry()
 			getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_HURRY, pBestHurryPlot);
 			return true;
 		}
+	}
+
+	return false;
+}
+
+
+// Returns true if a mission was pushed...
+// Workers with the missions of great people (the Aztec Macehualli, added by this mod): the AI sacrifices a worker that the
+// area does not need, as a great person would: hurry a wonder (AI_hurry), a trade mission worth at least half the cost of
+// the unit (AI_trade) or a great work in a city under culture pressure (AI_greatWork). Only a unit alone in its group,
+// because the mission is done by every unit of the group that can do it
+bool CvUnitAI::AI_workerSacrifice()
+{
+	PROFILE_FUNC();
+
+	if (isHuman() || getGroup()->getNumUnits() > 1)
+	{
+		return false;
+	}
+
+	bool bHurry = (m_pUnitInfo->getBaseHurry() > 0 || m_pUnitInfo->getHurryMultiplier() > 0);
+	bool bTrade = (m_pUnitInfo->getBaseTrade() > 0 || m_pUnitInfo->getTradeMultiplier() > 0);
+	bool bGreatWork = (m_pUnitInfo->getGreatWorkCulture() > 0);
+
+	if (!bHurry && !bTrade && !bGreatWork)
+	{
+		return false;
+	}
+
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	if (kOwner.AI_totalAreaUnitAIs(area(), UNITAI_WORKER) <= kOwner.AI_neededWorkers(area()))
+	{
+		return false;
+	}
+
+	if (bHurry && AI_hurry())
+	{
+		return true;
+	}
+
+	if (bTrade && AI_trade(std::max(1, kOwner.getProductionNeeded(getUnitType()) / 2)))
+	{
+		return true;
+	}
+
+	if (bGreatWork && AI_greatWork())
+	{
+		return true;
 	}
 
 	return false;

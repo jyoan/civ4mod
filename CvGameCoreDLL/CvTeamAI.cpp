@@ -3230,6 +3230,50 @@ void CvTeamAI::AI_doCounter()
 }
 
 
+// FoundingOverlord of the traits (added by this mod): an AI vassal that may declare the war of independence on its master
+// (CvTeam::canDeclareIndependenceWar) prepares a total war once its power reaches the power of the master (both without
+// vassals) and declares it after the preparation time of a total war in AI_doWar. It drops the plan when its power falls
+// below 3/4 of the master's. AI_doWar does nothing else for a vassal
+void CvTeamAI::AI_doIndependenceWar()
+{
+	int iI;
+
+	for (iI = 0; iI < MAX_CIV_TEAMS; iI++)
+	{
+		TeamTypes eMaster = (TeamTypes)iI;
+
+		if (!GET_TEAM(eMaster).isAlive() || !canDeclareIndependenceWar(eMaster))
+		{
+			continue;
+		}
+
+		int iOurPower = getPower(false);
+		int iMasterPower = GET_TEAM(eMaster).getPower(false);
+
+		if (AI_getWarPlan(eMaster) == NO_WARPLAN)
+		{
+			if (iOurPower >= iMasterPower)
+			{
+				AI_setWarPlan(eMaster, WARPLAN_PREPARING_TOTAL);
+			}
+		}
+		else if (AI_getWarPlan(eMaster) == WARPLAN_PREPARING_TOTAL)
+		{
+			int iPrepareTurns = (10 * (50 + GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getTrainPercent())) / 150;
+
+			if (4 * iOurPower < 3 * iMasterPower)
+			{
+				AI_setWarPlan(eMaster, NO_WARPLAN);
+			}
+			else if (AI_getWarPlanStateCounter(eMaster) > iPrepareTurns)
+			{
+				declareWar(eMaster, true, WARPLAN_TOTAL);
+			}
+		}
+	}
+}
+
+
 void CvTeamAI::AI_doWar()
 {
 	PROFILE_FUNC();
@@ -3254,6 +3298,7 @@ void CvTeamAI::AI_doWar()
 
 	if (isAVassal())
 	{
+		AI_doIndependenceWar();	// added by this mod
 		return;
 	}
 

@@ -136,6 +136,7 @@ protected:
 	bool AI_construct(int iMaxCount = MAX_INT, int iMaxSingleBuildingCount = MAX_INT, int iThreshold = 15);
 	bool AI_switchHurry();
 	bool AI_hurry();
+	bool AI_workerSacrifice();	// added by this mod
 	bool AI_greatWork();
 	bool AI_offensiveAirlift();
 	bool AI_paradrop(int iRange);

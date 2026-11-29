@@ -12,6 +12,10 @@
 #   ct.gp(p)         great people of player p (default: every alive player): the settled ones in each city (free
 #                    specialists from joining) and the units that can settle (GreatPeoples), with their unit AI and
 #                    plot. Also written to PythonDbg.log
+#   ct.give(p, s, n) n units of type s (default UNITCLASS_WORKER of the civilization of p) in the capital of player p
+#   ct.workers(p)    workers (units of UNITCLASS_WORKER) and cities of player p (default: every alive player)
+#   ct.indep()       FoundingOverlord: each player with a master of its trait, the state (1 vassal, 2 war, 3 over), its
+#                    power and the master's (both without vassals) and whether its team prepares a total war
 
 from CvPythonExtensions import *
 
@@ -138,3 +142,55 @@ def free(eTeam):
 	pMyTeam.setVassal(eTeam, True, False)
 	pMyTeam.setVassal(eTeam, False, False)
 	ls()
+
+def civUnit(ePlayer, szClass):
+	eClass = gc.getInfoTypeForString(szClass)
+	return gc.getCivilizationInfo(gc.getPlayer(ePlayer).getCivilizationType()).getCivilizationUnits(eClass)
+
+
+def give(ePlayer, szType = '', iNum = 1):
+	pPlayer = gc.getPlayer(ePlayer)
+	pCity = pPlayer.getCapitalCity()
+	if pCity is None or pCity.isNone():
+		show('ct.give: player %d has no capital' % ePlayer)
+		return
+	if szType:
+		eUnit = gc.getInfoTypeForString(szType)
+	else:
+		eUnit = civUnit(ePlayer, 'UNITCLASS_WORKER')
+	if eUnit < 0:
+		show('ct.give: unknown unit %s' % szType)
+		return
+	for i in range(iNum):
+		pPlayer.initUnit(eUnit, pCity.getX(), pCity.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+	show('ct.give: %d %s to player %d in %s' % (iNum, gc.getUnitInfo(eUnit).getType(), ePlayer, pCity.getName()))
+
+
+def workers(ePlayer = -1):
+	eClass = gc.getInfoTypeForString('UNITCLASS_WORKER')
+	lRows = ['workers, turn %d' % gc.getGame().getGameTurn()]
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		pPlayer = gc.getPlayer(iPlayer)
+		if not pPlayer.isAlive() or (ePlayer >= 0 and iPlayer != ePlayer):
+			continue
+		lRows.append('player %d %s: workers %d, cities %d' % (iPlayer, gc.getCivilizationInfo(pPlayer.getCivilizationType()).getType(), pPlayer.getUnitClassCount(eClass), pPlayer.getNumCities()))
+	szText = '\n'.join(lRows)
+	show(szText)
+	print(szText)
+
+
+def indep():
+	lRows = ['independence, turn %d' % gc.getGame().getGameTurn()]
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		pPlayer = gc.getPlayer(iPlayer)
+		if not pPlayer.isAlive() or pPlayer.getFoundingOverlord() < 0:
+			continue
+		pMaster = gc.getPlayer(pPlayer.getFoundingOverlord())
+		pTeam = gc.getTeam(pPlayer.getTeam())
+		szPlan = ''
+		if pTeam.getWarPlanCount(WarPlanTypes.WARPLAN_PREPARING_TOTAL, True) > 0:
+			szPlan = ', preparing a total war'
+		lRows.append('player %d %s: state %d, power %d, master %d power %d, may declare %s%s' % (iPlayer, gc.getCivilizationInfo(pPlayer.getCivilizationType()).getType(), pPlayer.getIndependenceState(), pTeam.getPower(False), pPlayer.getFoundingOverlord(), gc.getTeam(pMaster.getTeam()).getPower(False), str(pPlayer.canDeclareIndependenceWar()), szPlan))
+	szText = '\n'.join(lRows)
+	show(szText)
+	print(szText)
