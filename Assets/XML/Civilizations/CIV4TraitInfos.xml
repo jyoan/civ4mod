@@ -3566,10 +3566,16 @@
 			<Description>TXT_KEY_TRAIT_IMPERIAL_ESTATES</Description>
 			<ShortDescription>TXT_KEY_TRAIT_IMPERIAL_ESTATES_SHORT</ShortDescription>
 			<FoundingVassal>
-				<CivilizationType>CIVILIZATION_GERMANY</CivilizationType>
-				<LeaderType>LEADER_FREDERICK</LeaderType>
 				<HandicapType>HANDICAP_SETTLER</HandicapType>
 				<iRange>5</iRange>
+				<CivilizationTypes>
+					<CivilizationType>CIVILIZATION_NEUSTRIA</CivilizationType>
+					<CivilizationType>CIVILIZATION_AQUITAINE</CivilizationType>
+					<CivilizationType>CIVILIZATION_BURGUNDY</CivilizationType>
+					<CivilizationType>CIVILIZATION_LOMBARDY</CivilizationType>
+					<CivilizationType>CIVILIZATION_SAXONY</CivilizationType>
+					<CivilizationType>CIVILIZATION_BAVARIA</CivilizationType>
+				</CivilizationTypes>
 			</FoundingVassal>
 		</TraitInfo>
 		<TraitInfo>
@@ -3913,6 +3919,17 @@
 				<LeaderType>LEADER_KING</LeaderType>
 			</FoundingOverlord>
 			<iTributeDemandTurns>10</iTributeDemandTurns>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_IMPERIAL_PRINCE</Type>
+			<Description>TXT_KEY_TRAIT_IMPERIAL_PRINCE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_IMPERIAL_PRINCE_SHORT</ShortDescription>
+			<TraitGain>
+				<RandomBasic>
+					<iTurns>0</iTurns>
+					<iCount>1</iCount>
+				</RandomBasic>
+			</TraitGain>
 		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

@@ -2945,4 +2945,958 @@
 		<Spanish>East Indiaman</Spanish>
 		<Japanese>&#26481;&#12452;&#12531;&#12489;&#20250;&#31038;&#12398;&#33337;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_IMPERIAL_PRINCE</Tag>
+		<English>Vassal Prince</English>
+		<French>Vassal Prince</French>
+		<German>Vassal Prince</German>
+		<Italian>Vassal Prince</Italian>
+		<Spanish>Vassal Prince</Spanish>
+		<Japanese>&#23553;&#33251;&#24535;&#21521;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_IMPERIAL_PRINCE_SHORT</Tag>
+		<English>Vas</English>
+		<French>Vas</French>
+		<German>Vas</German>
+		<Italian>Vas</Italian>
+		<Spanish>Vas</Spanish>
+		<Japanese>&#23553;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_NEUSTRIA_DESC</Tag>
+		<English>the Kingdom of Neustria</English>
+		<French>the Kingdom of Neustria</French>
+		<German>the Kingdom of Neustria</German>
+		<Italian>the Kingdom of Neustria</Italian>
+		<Spanish>the Kingdom of Neustria</Spanish>
+		<Japanese>&#12493;&#12454;&#12473;&#12488;&#12522;&#12450;&#29579;&#22269;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_NEUSTRIA_SHORT_DESC</Tag>
+		<English>Neustria</English>
+		<French>Neustria</French>
+		<German>Neustria</German>
+		<Italian>Neustria</Italian>
+		<Spanish>Neustria</Spanish>
+		<Japanese>&#12493;&#12454;&#12473;&#12488;&#12522;&#12450;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_NEUSTRIA_ADJECTIVE</Tag>
+		<English>Neustrian</English>
+		<French>Neustrian</French>
+		<German>Neustrian</German>
+		<Italian>Neustrian</Italian>
+		<Spanish>Neustrian</Spanish>
+		<Japanese>&#12493;&#12454;&#12473;&#12488;&#12522;&#12450;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_NEUSTRIA_PEDIA</Tag>
+		<English>The western kingdom of the Franks, centred on Paris and Soissons, long the rival of Austrasia. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</English>
+		<French>The western kingdom of the Franks, centred on Paris and Soissons, long the rival of Austrasia. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</French>
+		<German>The western kingdom of the Franks, centred on Paris and Soissons, long the rival of Austrasia. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</German>
+		<Italian>The western kingdom of the Franks, centred on Paris and Soissons, long the rival of Austrasia. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</Italian>
+		<Spanish>The western kingdom of the Franks, centred on Paris and Soissons, long the rival of Austrasia. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</Spanish>
+		<Japanese>&#12497;&#12522;&#12392;&#12477;&#12527;&#12477;&#12531;&#12434;&#20013;&#24515;&#12392;&#12377;&#12427;&#12501;&#12521;&#12531;&#12463;&#20154;&#12398;&#35199;&#12398;&#29579;&#22269;&#12290;&#38263;&#12367;&#12450;&#12454;&#12473;&#12488;&#12521;&#12471;&#12450;&#12392;&#20105;&#12387;&#12383;&#12290;&#31070;&#32854;&#12525;&#12540;&#12510;&#12398;&#24093;&#22269;&#35576;&#20399;&#24535;&#21521;&#12391;&#21442;&#21152;&#12377;&#12427;&#12290;&#36984;&#12406;&#12371;&#12392;&#12399;&#12391;&#12365;&#12378;&#12289;&#12521;&#12531;&#12480;&#12512;&#12398; AI &#12395;&#12418;&#12394;&#12425;&#12394;&#12356;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_CHILPERIC</Tag>
+		<English>Chilperic I</English>
+		<French>Chilperic I</French>
+		<German>Chilperic I</German>
+		<Italian>Chilperic I</Italian>
+		<Spanish>Chilperic I</Spanish>
+		<Japanese>&#12461;&#12523;&#12506;&#12522;&#12463;1&#19990;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_CHILPERIC_PEDIA</Tag>
+		<English>King of the Franks in Neustria (561-584). He fought a long war against his brother Sigebert, king of Austrasia.</English>
+		<French>King of the Franks in Neustria (561-584). He fought a long war against his brother Sigebert, king of Austrasia.</French>
+		<German>King of the Franks in Neustria (561-584). He fought a long war against his brother Sigebert, king of Austrasia.</German>
+		<Italian>King of the Franks in Neustria (561-584). He fought a long war against his brother Sigebert, king of Austrasia.</Italian>
+		<Spanish>King of the Franks in Neustria (561-584). He fought a long war against his brother Sigebert, king of Austrasia.</Spanish>
+		<Japanese>&#12493;&#12454;&#12473;&#12488;&#12522;&#12450;&#12398;&#12501;&#12521;&#12531;&#12463;&#29579;&#65288;&#22312;&#20301; 561&#12316;584 &#24180;&#65289;&#12290;&#20804;&#24351;&#12398;&#12450;&#12454;&#12473;&#12488;&#12521;&#12471;&#12450;&#29579;&#12471;&#12462;&#12505;&#12523;&#12488;&#12392;&#38263;&#12367;&#20105;&#12387;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_PARIS</Tag>
+		<English>Paris</English>
+		<French>Paris</French>
+		<German>Paris</German>
+		<Italian>Paris</Italian>
+		<Spanish>Paris</Spanish>
+		<Japanese>&#12497;&#12522;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_SOISSONS</Tag>
+		<English>Soissons</English>
+		<French>Soissons</French>
+		<German>Soissons</German>
+		<Italian>Soissons</Italian>
+		<Spanish>Soissons</Spanish>
+		<Japanese>&#12477;&#12527;&#12477;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_ROUEN</Tag>
+		<English>Rouen</English>
+		<French>Rouen</French>
+		<German>Rouen</German>
+		<Italian>Rouen</Italian>
+		<Spanish>Rouen</Spanish>
+		<Japanese>&#12523;&#12540;&#12450;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_BIBRAX</Tag>
+		<English>Bibrax</English>
+		<French>Bibrax</French>
+		<German>Bibrax</German>
+		<Italian>Bibrax</Italian>
+		<Spanish>Bibrax</Spanish>
+		<Japanese>&#12499;&#12502;&#12521;&#12463;&#12473;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_VERDUN</Tag>
+		<English>Verdun</English>
+		<French>Verdun</French>
+		<German>Verdun</German>
+		<Italian>Verdun</Italian>
+		<Spanish>Verdun</Spanish>
+		<Japanese>&#12532;&#12455;&#12523;&#12480;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_CAEN</Tag>
+		<English>Caen</English>
+		<French>Caen</French>
+		<German>Caen</German>
+		<Italian>Caen</Italian>
+		<Spanish>Caen</Spanish>
+		<Japanese>&#12459;&#12540;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_LE_MANS</Tag>
+		<English>Le Mans</English>
+		<French>Le Mans</French>
+		<German>Le Mans</German>
+		<Italian>Le Mans</Italian>
+		<Spanish>Le Mans</Spanish>
+		<Japanese>&#12523;&#12539;&#12510;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_RENNES</Tag>
+		<English>Rennes</English>
+		<French>Rennes</French>
+		<German>Rennes</German>
+		<Italian>Rennes</Italian>
+		<Spanish>Rennes</Spanish>
+		<Japanese>&#12524;&#12531;&#12492;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_LILLE</Tag>
+		<English>Lille</English>
+		<French>Lille</French>
+		<German>Lille</German>
+		<Italian>Lille</Italian>
+		<Spanish>Lille</Spanish>
+		<Japanese>&#12522;&#12540;&#12523;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_BRUGGE</Tag>
+		<English>Brugge</English>
+		<French>Brugge</French>
+		<German>Brugge</German>
+		<Italian>Brugge</Italian>
+		<Spanish>Brugge</Spanish>
+		<Japanese>&#12502;&#12523;&#12483;&#12504;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_GENT</Tag>
+		<English>Gent</English>
+		<French>Gent</French>
+		<German>Gent</German>
+		<Italian>Gent</Italian>
+		<Spanish>Gent</Spanish>
+		<Japanese>&#12504;&#12531;&#12488;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_AMIENS</Tag>
+		<English>Amiens</English>
+		<French>Amiens</French>
+		<German>Amiens</German>
+		<Italian>Amiens</Italian>
+		<Spanish>Amiens</Spanish>
+		<Japanese>&#12450;&#12511;&#12450;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_AQUITAINE_DESC</Tag>
+		<English>the Duchy of Aquitaine</English>
+		<French>the Duchy of Aquitaine</French>
+		<German>the Duchy of Aquitaine</German>
+		<Italian>the Duchy of Aquitaine</Italian>
+		<Spanish>the Duchy of Aquitaine</Spanish>
+		<Japanese>&#12450;&#12461;&#12486;&#12540;&#12492;&#20844;&#22269;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_AQUITAINE_SHORT_DESC</Tag>
+		<English>Aquitaine</English>
+		<French>Aquitaine</French>
+		<German>Aquitaine</German>
+		<Italian>Aquitaine</Italian>
+		<Spanish>Aquitaine</Spanish>
+		<Japanese>&#12450;&#12461;&#12486;&#12540;&#12492;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_AQUITAINE_ADJECTIVE</Tag>
+		<English>Aquitanian</English>
+		<French>Aquitanian</French>
+		<German>Aquitanian</German>
+		<Italian>Aquitanian</Italian>
+		<Spanish>Aquitanian</Spanish>
+		<Japanese>&#12450;&#12461;&#12486;&#12540;&#12492;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_AQUITAINE_PEDIA</Tag>
+		<English>The duchy of south-western Gaul along the Garonne, which rose again and again against the rule of the Franks. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</English>
+		<French>The duchy of south-western Gaul along the Garonne, which rose again and again against the rule of the Franks. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</French>
+		<German>The duchy of south-western Gaul along the Garonne, which rose again and again against the rule of the Franks. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</German>
+		<Italian>The duchy of south-western Gaul along the Garonne, which rose again and again against the rule of the Franks. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</Italian>
+		<Spanish>The duchy of south-western Gaul along the Garonne, which rose again and again against the rule of the Franks. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</Spanish>
+		<Japanese>&#12460;&#12525;&#12531;&#12492;&#24029;&#12398;&#27969;&#22495;&#12434;&#21344;&#12417;&#12427;&#12460;&#12522;&#12450;&#21335;&#35199;&#37096;&#12398;&#20844;&#22269;&#12290;&#12501;&#12521;&#12531;&#12463;&#20154;&#12398;&#25903;&#37197;&#12395;&#20309;&#24230;&#12418;&#21453;&#25239;&#12375;&#12383;&#12290;&#31070;&#32854;&#12525;&#12540;&#12510;&#12398;&#24093;&#22269;&#35576;&#20399;&#24535;&#21521;&#12391;&#21442;&#21152;&#12377;&#12427;&#12290;&#36984;&#12406;&#12371;&#12392;&#12399;&#12391;&#12365;&#12378;&#12289;&#12521;&#12531;&#12480;&#12512;&#12398; AI &#12395;&#12418;&#12394;&#12425;&#12394;&#12356;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_ELEANOR</Tag>
+		<English>Eleanor</English>
+		<French>Eleanor</French>
+		<German>Eleanor</German>
+		<Italian>Eleanor</Italian>
+		<Spanish>Eleanor</Spanish>
+		<Japanese>&#12450;&#12522;&#12456;&#12494;&#12540;&#12523;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_ELEANOR_PEDIA</Tag>
+		<English>Duchess of Aquitaine (1137-1204). Queen of Louis VII of France and later of Henry II of England, she shaped the politics of both kingdoms.</English>
+		<French>Duchess of Aquitaine (1137-1204). Queen of Louis VII of France and later of Henry II of England, she shaped the politics of both kingdoms.</French>
+		<German>Duchess of Aquitaine (1137-1204). Queen of Louis VII of France and later of Henry II of England, she shaped the politics of both kingdoms.</German>
+		<Italian>Duchess of Aquitaine (1137-1204). Queen of Louis VII of France and later of Henry II of England, she shaped the politics of both kingdoms.</Italian>
+		<Spanish>Duchess of Aquitaine (1137-1204). Queen of Louis VII of France and later of Henry II of England, she shaped the politics of both kingdoms.</Spanish>
+		<Japanese>&#12450;&#12461;&#12486;&#12540;&#12492;&#22899;&#20844;&#65288;1137&#12316;1204 &#24180;&#65289;&#12290;&#12501;&#12521;&#12531;&#12473;&#29579;&#12523;&#12452;7&#19990;&#12289;&#12398;&#12385;&#12395;&#12452;&#12531;&#12464;&#12521;&#12531;&#12489;&#29579;&#12504;&#12531;&#12522;&#12540;2&#19990;&#12398;&#22915;&#12392;&#12394;&#12426;&#12289;&#20108;&#12388;&#12398;&#29579;&#22269;&#12398;&#25919;&#27835;&#12434;&#21205;&#12363;&#12375;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_BORDEAUX</Tag>
+		<English>Bordeaux</English>
+		<French>Bordeaux</French>
+		<German>Bordeaux</German>
+		<Italian>Bordeaux</Italian>
+		<Spanish>Bordeaux</Spanish>
+		<Japanese>&#12508;&#12523;&#12489;&#12540;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_AUCH</Tag>
+		<English>Auch</English>
+		<French>Auch</French>
+		<German>Auch</German>
+		<Italian>Auch</Italian>
+		<Spanish>Auch</Spanish>
+		<Japanese>&#12458;&#12540;&#12471;&#12517;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_POITIERS</Tag>
+		<English>Poitiers</English>
+		<French>Poitiers</French>
+		<German>Poitiers</German>
+		<Italian>Poitiers</Italian>
+		<Spanish>Poitiers</Spanish>
+		<Japanese>&#12509;&#12527;&#12486;&#12451;&#12456;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_LOURDES</Tag>
+		<English>Lourdes</English>
+		<French>Lourdes</French>
+		<German>Lourdes</German>
+		<Italian>Lourdes</Italian>
+		<Spanish>Lourdes</Spanish>
+		<Japanese>&#12523;&#12523;&#12489;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_BAYONNE</Tag>
+		<English>Bayonne</English>
+		<French>Bayonne</French>
+		<German>Bayonne</German>
+		<Italian>Bayonne</Italian>
+		<Spanish>Bayonne</Spanish>
+		<Japanese>&#12496;&#12452;&#12520;&#12531;&#12492;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_MONT_DE_MARSAN</Tag>
+		<English>Mont-de-Marsan</English>
+		<French>Mont-de-Marsan</French>
+		<German>Mont-de-Marsan</German>
+		<Italian>Mont-de-Marsan</Italian>
+		<Spanish>Mont-de-Marsan</Spanish>
+		<Japanese>&#12514;&#12531;&#12539;&#12489;&#12539;&#12510;&#12523;&#12469;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_BIARRITZ</Tag>
+		<English>Biarritz</English>
+		<French>Biarritz</French>
+		<German>Biarritz</German>
+		<Italian>Biarritz</Italian>
+		<Spanish>Biarritz</Spanish>
+		<Japanese>&#12499;&#12450;&#12522;&#12483;&#12484;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_PERIGUEUX</Tag>
+		<English>Perigueux</English>
+		<French>Perigueux</French>
+		<German>Perigueux</German>
+		<Italian>Perigueux</Italian>
+		<Spanish>Perigueux</Spanish>
+		<Japanese>&#12506;&#12522;&#12464;&#12540;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_AGEN</Tag>
+		<English>Agen</English>
+		<French>Agen</French>
+		<German>Agen</German>
+		<Italian>Agen</Italian>
+		<Spanish>Agen</Spanish>
+		<Japanese>&#12450;&#12472;&#12515;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_TOULOUSE</Tag>
+		<English>Toulouse</English>
+		<French>Toulouse</French>
+		<German>Toulouse</German>
+		<Italian>Toulouse</Italian>
+		<Spanish>Toulouse</Spanish>
+		<Japanese>&#12488;&#12453;&#12540;&#12523;&#12540;&#12474;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_LUCHON</Tag>
+		<English>Luchon</English>
+		<French>Luchon</French>
+		<German>Luchon</German>
+		<Italian>Luchon</Italian>
+		<Spanish>Luchon</Spanish>
+		<Japanese>&#12522;&#12517;&#12471;&#12519;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_PAU</Tag>
+		<English>Pau</English>
+		<French>Pau</French>
+		<German>Pau</German>
+		<Italian>Pau</Italian>
+		<Spanish>Pau</Spanish>
+		<Japanese>&#12509;&#12540;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BURGUNDY_DESC</Tag>
+		<English>the Kingdom of Burgundy</English>
+		<French>the Kingdom of Burgundy</French>
+		<German>the Kingdom of Burgundy</German>
+		<Italian>the Kingdom of Burgundy</Italian>
+		<Spanish>the Kingdom of Burgundy</Spanish>
+		<Japanese>&#12502;&#12523;&#12464;&#12531;&#12488;&#29579;&#22269;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BURGUNDY_SHORT_DESC</Tag>
+		<English>Burgundy</English>
+		<French>Burgundy</French>
+		<German>Burgundy</German>
+		<Italian>Burgundy</Italian>
+		<Spanish>Burgundy</Spanish>
+		<Japanese>&#12502;&#12523;&#12464;&#12531;&#12488;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BURGUNDY_ADJECTIVE</Tag>
+		<English>Burgundian</English>
+		<French>Burgundian</French>
+		<German>Burgundian</German>
+		<Italian>Burgundian</Italian>
+		<Spanish>Burgundian</Spanish>
+		<Japanese>&#12502;&#12523;&#12464;&#12531;&#12488;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BURGUNDY_PEDIA</Tag>
+		<English>The kingdom of the Burgundians in the Rhone valley, annexed by the Franks in the sixth century. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</English>
+		<French>The kingdom of the Burgundians in the Rhone valley, annexed by the Franks in the sixth century. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</French>
+		<German>The kingdom of the Burgundians in the Rhone valley, annexed by the Franks in the sixth century. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</German>
+		<Italian>The kingdom of the Burgundians in the Rhone valley, annexed by the Franks in the sixth century. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</Italian>
+		<Spanish>The kingdom of the Burgundians in the Rhone valley, annexed by the Franks in the sixth century. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</Spanish>
+		<Japanese>&#12525;&#12540;&#12492;&#24029;&#12398;&#27969;&#22495;&#12395;&#24314;&#12390;&#12425;&#12428;&#12383;&#12502;&#12523;&#12464;&#12531;&#12488;&#20154;&#12398;&#29579;&#22269;&#12290;6 &#19990;&#32000;&#12395;&#12501;&#12521;&#12531;&#12463;&#20154;&#12395;&#20341;&#21512;&#12373;&#12428;&#12383;&#12290;&#31070;&#32854;&#12525;&#12540;&#12510;&#12398;&#24093;&#22269;&#35576;&#20399;&#24535;&#21521;&#12391;&#21442;&#21152;&#12377;&#12427;&#12290;&#36984;&#12406;&#12371;&#12392;&#12399;&#12391;&#12365;&#12378;&#12289;&#12521;&#12531;&#12480;&#12512;&#12398; AI &#12395;&#12418;&#12394;&#12425;&#12394;&#12356;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_GUNDOBAD</Tag>
+		<English>Gundobad</English>
+		<French>Gundobad</French>
+		<German>Gundobad</German>
+		<Italian>Gundobad</Italian>
+		<Spanish>Gundobad</Spanish>
+		<Japanese>&#12464;&#12531;&#12489;&#12496;&#12489;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_GUNDOBAD_PEDIA</Tag>
+		<English>King of the Burgundians (474-516). He issued the Burgundian law code, which ruled both Burgundians and Romans.</English>
+		<French>King of the Burgundians (474-516). He issued the Burgundian law code, which ruled both Burgundians and Romans.</French>
+		<German>King of the Burgundians (474-516). He issued the Burgundian law code, which ruled both Burgundians and Romans.</German>
+		<Italian>King of the Burgundians (474-516). He issued the Burgundian law code, which ruled both Burgundians and Romans.</Italian>
+		<Spanish>King of the Burgundians (474-516). He issued the Burgundian law code, which ruled both Burgundians and Romans.</Spanish>
+		<Japanese>&#12502;&#12523;&#12464;&#12531;&#12488;&#29579;&#65288;&#22312;&#20301; 474&#12316;516 &#24180;&#65289;&#12290;&#12502;&#12523;&#12464;&#12531;&#12488;&#20154;&#12392;&#12525;&#12540;&#12510;&#20154;&#12398;&#21452;&#26041;&#12434;&#27835;&#12417;&#12427;&#27861;&#20856;&#65288;&#12502;&#12523;&#12464;&#12531;&#12488;&#27861;&#20856;&#65289;&#12434;&#23450;&#12417;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_ORLEANS</Tag>
+		<English>Orleans</English>
+		<French>Orleans</French>
+		<German>Orleans</German>
+		<Italian>Orleans</Italian>
+		<Spanish>Orleans</Spanish>
+		<Japanese>&#12458;&#12523;&#12524;&#12450;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_WORMS</Tag>
+		<English>Worms</English>
+		<French>Worms</French>
+		<German>Worms</German>
+		<Italian>Worms</Italian>
+		<Spanish>Worms</Spanish>
+		<Japanese>&#12532;&#12457;&#12523;&#12512;&#12473;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_LYONS</Tag>
+		<English>Lyons</English>
+		<French>Lyons</French>
+		<German>Lyons</German>
+		<Italian>Lyons</Italian>
+		<Spanish>Lyons</Spanish>
+		<Japanese>&#12522;&#12520;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_MACON</Tag>
+		<English>Macon</English>
+		<French>Macon</French>
+		<German>Macon</German>
+		<Italian>Macon</Italian>
+		<Spanish>Macon</Spanish>
+		<Japanese>&#12510;&#12467;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_VIENNE</Tag>
+		<English>Vienne</English>
+		<French>Vienne</French>
+		<German>Vienne</German>
+		<Italian>Vienne</Italian>
+		<Spanish>Vienne</Spanish>
+		<Japanese>&#12532;&#12451;&#12456;&#12531;&#12492;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_ARLES</Tag>
+		<English>Arles</English>
+		<French>Arles</French>
+		<German>Arles</German>
+		<Italian>Arles</Italian>
+		<Spanish>Arles</Spanish>
+		<Japanese>&#12450;&#12523;&#12523;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_FRAXINETUM</Tag>
+		<English>Fraxinetum</English>
+		<French>Fraxinetum</French>
+		<German>Fraxinetum</German>
+		<Italian>Fraxinetum</Italian>
+		<Spanish>Fraxinetum</Spanish>
+		<Japanese>&#12501;&#12521;&#12463;&#12471;&#12493;&#12488;&#12453;&#12512;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_AUTUN</Tag>
+		<English>Autun</English>
+		<French>Autun</French>
+		<German>Autun</German>
+		<Italian>Autun</Italian>
+		<Spanish>Autun</Spanish>
+		<Japanese>&#12458;&#12540;&#12479;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_AUXERRE</Tag>
+		<English>Auxerre</English>
+		<French>Auxerre</French>
+		<German>Auxerre</German>
+		<Italian>Auxerre</Italian>
+		<Spanish>Auxerre</Spanish>
+		<Japanese>&#12458;&#12475;&#12540;&#12523;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_VALAIS</Tag>
+		<English>Valais</English>
+		<French>Valais</French>
+		<German>Valais</German>
+		<Italian>Valais</Italian>
+		<Spanish>Valais</Spanish>
+		<Japanese>&#12532;&#12449;&#12524;&#12540;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_CLUNY</Tag>
+		<English>Cluny</English>
+		<French>Cluny</French>
+		<German>Cluny</German>
+		<Italian>Cluny</Italian>
+		<Spanish>Cluny</Spanish>
+		<Japanese>&#12463;&#12522;&#12517;&#12491;&#12540;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_VEZELAY</Tag>
+		<English>Vezelay</English>
+		<French>Vezelay</French>
+		<German>Vezelay</German>
+		<Italian>Vezelay</Italian>
+		<Spanish>Vezelay</Spanish>
+		<Japanese>&#12532;&#12455;&#12474;&#12524;&#12540;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_LOMBARDY_DESC</Tag>
+		<English>the Kingdom of the Lombards</English>
+		<French>the Kingdom of the Lombards</French>
+		<German>the Kingdom of the Lombards</German>
+		<Italian>the Kingdom of the Lombards</Italian>
+		<Spanish>the Kingdom of the Lombards</Spanish>
+		<Japanese>&#12521;&#12531;&#12468;&#12496;&#12523;&#12489;&#29579;&#22269;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_LOMBARDY_SHORT_DESC</Tag>
+		<English>Lombardy</English>
+		<French>Lombardy</French>
+		<German>Lombardy</German>
+		<Italian>Lombardy</Italian>
+		<Spanish>Lombardy</Spanish>
+		<Japanese>&#12521;&#12531;&#12468;&#12496;&#12523;&#12489;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_LOMBARDY_ADJECTIVE</Tag>
+		<English>Lombard</English>
+		<French>Lombard</French>
+		<German>Lombard</German>
+		<Italian>Lombard</Italian>
+		<Spanish>Lombard</Spanish>
+		<Japanese>&#12521;&#12531;&#12468;&#12496;&#12523;&#12489;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_LOMBARDY_PEDIA</Tag>
+		<English>The kingdom the Lombards founded in northern Italy in 568, conquered by Charlemagne in 774. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</English>
+		<French>The kingdom the Lombards founded in northern Italy in 568, conquered by Charlemagne in 774. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</French>
+		<German>The kingdom the Lombards founded in northern Italy in 568, conquered by Charlemagne in 774. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</German>
+		<Italian>The kingdom the Lombards founded in northern Italy in 568, conquered by Charlemagne in 774. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</Italian>
+		<Spanish>The kingdom the Lombards founded in northern Italy in 568, conquered by Charlemagne in 774. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</Spanish>
+		<Japanese>568 &#24180;&#12395;&#21271;&#12452;&#12479;&#12522;&#12450;&#12395;&#20837;&#12387;&#12383;&#12521;&#12531;&#12468;&#12496;&#12523;&#12489;&#20154;&#12398;&#29579;&#22269;&#12290;774 &#24180;&#12395;&#12459;&#12540;&#12523;&#22823;&#24093;&#12395;&#24449;&#26381;&#12373;&#12428;&#12383;&#12290;&#31070;&#32854;&#12525;&#12540;&#12510;&#12398;&#24093;&#22269;&#35576;&#20399;&#24535;&#21521;&#12391;&#21442;&#21152;&#12377;&#12427;&#12290;&#36984;&#12406;&#12371;&#12392;&#12399;&#12391;&#12365;&#12378;&#12289;&#12521;&#12531;&#12480;&#12512;&#12398; AI &#12395;&#12418;&#12394;&#12425;&#12394;&#12356;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_ALBOIN</Tag>
+		<English>Alboin</English>
+		<French>Alboin</French>
+		<German>Alboin</German>
+		<Italian>Alboin</Italian>
+		<Spanish>Alboin</Spanish>
+		<Japanese>&#12450;&#12523;&#12508;&#12452;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_ALBOIN_PEDIA</Tag>
+		<English>King of the Lombards (about 560-572). In 568 he led the Lombards across the Alps and conquered northern Italy.</English>
+		<French>King of the Lombards (about 560-572). In 568 he led the Lombards across the Alps and conquered northern Italy.</French>
+		<German>King of the Lombards (about 560-572). In 568 he led the Lombards across the Alps and conquered northern Italy.</German>
+		<Italian>King of the Lombards (about 560-572). In 568 he led the Lombards across the Alps and conquered northern Italy.</Italian>
+		<Spanish>King of the Lombards (about 560-572). In 568 he led the Lombards across the Alps and conquered northern Italy.</Spanish>
+		<Japanese>&#12521;&#12531;&#12468;&#12496;&#12523;&#12489;&#29579;&#65288;&#22312;&#20301; 560 &#24180;&#38915;&#12316;572 &#24180;&#65289;&#12290;568 &#24180;&#12395;&#12521;&#12531;&#12468;&#12496;&#12523;&#12489;&#20154;&#12434;&#29575;&#12356;&#12390;&#12450;&#12523;&#12503;&#12473;&#12434;&#36234;&#12360;&#12289;&#21271;&#12452;&#12479;&#12522;&#12450;&#12434;&#24449;&#26381;&#12375;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_MILAN</Tag>
+		<English>Milan</English>
+		<French>Milan</French>
+		<German>Milan</German>
+		<Italian>Milan</Italian>
+		<Spanish>Milan</Spanish>
+		<Japanese>&#12511;&#12521;&#12494;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_IVREA</Tag>
+		<English>Ivrea</English>
+		<French>Ivrea</French>
+		<German>Ivrea</German>
+		<Italian>Ivrea</Italian>
+		<Spanish>Ivrea</Spanish>
+		<Japanese>&#12452;&#12532;&#12524;&#12540;&#12450;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_VERONA</Tag>
+		<English>Verona</English>
+		<French>Verona</French>
+		<German>Verona</German>
+		<Italian>Verona</Italian>
+		<Spanish>Verona</Spanish>
+		<Japanese>&#12532;&#12455;&#12525;&#12540;&#12490;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_PAVIA</Tag>
+		<English>Pavia</English>
+		<French>Pavia</French>
+		<German>Pavia</German>
+		<Italian>Pavia</Italian>
+		<Spanish>Pavia</Spanish>
+		<Japanese>&#12497;&#12532;&#12451;&#12450;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_GENOA</Tag>
+		<English>Genoa</English>
+		<French>Genoa</French>
+		<German>Genoa</German>
+		<Italian>Genoa</Italian>
+		<Spanish>Genoa</Spanish>
+		<Japanese>&#12472;&#12455;&#12494;&#12532;&#12449;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_LUCCA</Tag>
+		<English>Lucca</English>
+		<French>Lucca</French>
+		<German>Lucca</German>
+		<Italian>Lucca</Italian>
+		<Spanish>Lucca</Spanish>
+		<Japanese>&#12523;&#12483;&#12459;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_PISA</Tag>
+		<English>Pisa</English>
+		<French>Pisa</French>
+		<German>Pisa</German>
+		<Italian>Pisa</Italian>
+		<Spanish>Pisa</Spanish>
+		<Japanese>&#12500;&#12469;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_ANCONA</Tag>
+		<English>Ancona</English>
+		<French>Ancona</French>
+		<German>Ancona</German>
+		<Italian>Ancona</Italian>
+		<Spanish>Ancona</Spanish>
+		<Japanese>&#12450;&#12531;&#12467;&#12540;&#12490;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_SPOLETO</Tag>
+		<English>Spoleto</English>
+		<French>Spoleto</French>
+		<German>Spoleto</German>
+		<Italian>Spoleto</Italian>
+		<Spanish>Spoleto</Spanish>
+		<Japanese>&#12473;&#12509;&#12524;&#12540;&#12488;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_BRESCIA</Tag>
+		<English>Brescia</English>
+		<French>Brescia</French>
+		<German>Brescia</German>
+		<Italian>Brescia</Italian>
+		<Spanish>Brescia</Spanish>
+		<Japanese>&#12502;&#12524;&#12471;&#12450;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_MONZA</Tag>
+		<English>Monza</English>
+		<French>Monza</French>
+		<German>Monza</German>
+		<Italian>Monza</Italian>
+		<Spanish>Monza</Spanish>
+		<Japanese>&#12514;&#12531;&#12484;&#12449;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_BERGAMO</Tag>
+		<English>Bergamo</English>
+		<French>Bergamo</French>
+		<German>Bergamo</German>
+		<Italian>Bergamo</Italian>
+		<Spanish>Bergamo</Spanish>
+		<Japanese>&#12505;&#12523;&#12460;&#12514;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SAXONY_DESC</Tag>
+		<English>the Duchy of Saxony</English>
+		<French>the Duchy of Saxony</French>
+		<German>the Duchy of Saxony</German>
+		<Italian>the Duchy of Saxony</Italian>
+		<Spanish>the Duchy of Saxony</Spanish>
+		<Japanese>&#12470;&#12463;&#12475;&#12531;&#20844;&#22269;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SAXONY_SHORT_DESC</Tag>
+		<English>Saxony</English>
+		<French>Saxony</French>
+		<German>Saxony</German>
+		<Italian>Saxony</Italian>
+		<Spanish>Saxony</Spanish>
+		<Japanese>&#12470;&#12463;&#12475;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SAXONY_ADJECTIVE</Tag>
+		<English>Saxon</English>
+		<French>Saxon</French>
+		<German>Saxon</German>
+		<Italian>Saxon</Italian>
+		<Spanish>Saxon</Spanish>
+		<Japanese>&#12470;&#12463;&#12475;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SAXONY_PEDIA</Tag>
+		<English>The land of the Saxons in northern Germany, joined to the Frankish realm after more than thirty years of war with Charlemagne. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</English>
+		<French>The land of the Saxons in northern Germany, joined to the Frankish realm after more than thirty years of war with Charlemagne. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</French>
+		<German>The land of the Saxons in northern Germany, joined to the Frankish realm after more than thirty years of war with Charlemagne. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</German>
+		<Italian>The land of the Saxons in northern Germany, joined to the Frankish realm after more than thirty years of war with Charlemagne. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</Italian>
+		<Spanish>The land of the Saxons in northern Germany, joined to the Frankish realm after more than thirty years of war with Charlemagne. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</Spanish>
+		<Japanese>&#21271;&#12489;&#12452;&#12484;&#12398;&#12470;&#12463;&#12475;&#12531;&#20154;&#12398;&#22320;&#12290;&#12459;&#12540;&#12523;&#22823;&#24093;&#12392;&#12398; 30 &#24180;&#12354;&#12414;&#12426;&#12398;&#25126;&#20105;&#12398;&#12398;&#12385;&#12289;&#12501;&#12521;&#12531;&#12463;&#29579;&#22269;&#12395;&#32068;&#12415;&#36796;&#12414;&#12428;&#12383;&#12290;&#31070;&#32854;&#12525;&#12540;&#12510;&#12398;&#24093;&#22269;&#35576;&#20399;&#24535;&#21521;&#12391;&#21442;&#21152;&#12377;&#12427;&#12290;&#36984;&#12406;&#12371;&#12392;&#12399;&#12391;&#12365;&#12378;&#12289;&#12521;&#12531;&#12480;&#12512;&#12398; AI &#12395;&#12418;&#12394;&#12425;&#12394;&#12356;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_WIDUKIND</Tag>
+		<English>Widukind</English>
+		<French>Widukind</French>
+		<German>Widukind</German>
+		<Italian>Widukind</Italian>
+		<Spanish>Widukind</Spanish>
+		<Japanese>&#12532;&#12451;&#12489;&#12453;&#12461;&#12531;&#12488;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_WIDUKIND_PEDIA</Tag>
+		<English>Leader of the Saxons. He resisted Charlemagne from 777, until he surrendered and was baptised in 785.</English>
+		<French>Leader of the Saxons. He resisted Charlemagne from 777, until he surrendered and was baptised in 785.</French>
+		<German>Leader of the Saxons. He resisted Charlemagne from 777, until he surrendered and was baptised in 785.</German>
+		<Italian>Leader of the Saxons. He resisted Charlemagne from 777, until he surrendered and was baptised in 785.</Italian>
+		<Spanish>Leader of the Saxons. He resisted Charlemagne from 777, until he surrendered and was baptised in 785.</Spanish>
+		<Japanese>&#12470;&#12463;&#12475;&#12531;&#20154;&#12398;&#25351;&#23566;&#32773;&#12290;777 &#24180;&#12363;&#12425;&#12459;&#12540;&#12523;&#22823;&#24093;&#12395;&#25269;&#25239;&#12434;&#32154;&#12369;&#12383;&#12364;&#12289;785 &#24180;&#12395;&#38477;&#20239;&#12375;&#12390;&#27927;&#31036;&#12434;&#21463;&#12369;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_HAMBURG</Tag>
+		<English>Hamburg</English>
+		<French>Hamburg</French>
+		<German>Hamburg</German>
+		<Italian>Hamburg</Italian>
+		<Spanish>Hamburg</Spanish>
+		<Japanese>&#12495;&#12531;&#12502;&#12523;&#12463;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_BREMEN</Tag>
+		<English>Bremen</English>
+		<French>Bremen</French>
+		<German>Bremen</German>
+		<Italian>Bremen</Italian>
+		<Spanish>Bremen</Spanish>
+		<Japanese>&#12502;&#12524;&#12540;&#12513;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_LUNEBURG</Tag>
+		<English>Luneburg</English>
+		<French>Luneburg</French>
+		<German>Luneburg</German>
+		<Italian>Luneburg</Italian>
+		<Spanish>Luneburg</Spanish>
+		<Japanese>&#12522;&#12517;&#12540;&#12493;&#12502;&#12523;&#12463;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_OLDENBURG</Tag>
+		<English>Oldenburg</English>
+		<French>Oldenburg</French>
+		<German>Oldenburg</German>
+		<Italian>Oldenburg</Italian>
+		<Spanish>Oldenburg</Spanish>
+		<Japanese>&#12458;&#12523;&#12487;&#12531;&#12502;&#12523;&#12463;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_OSNABRUCK</Tag>
+		<English>Osnabruck</English>
+		<French>Osnabruck</French>
+		<German>Osnabruck</German>
+		<Italian>Osnabruck</Italian>
+		<Spanish>Osnabruck</Spanish>
+		<Japanese>&#12458;&#12473;&#12490;&#12502;&#12522;&#12517;&#12483;&#12463;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_HANOVER</Tag>
+		<English>Hanover</English>
+		<French>Hanover</French>
+		<German>Hanover</German>
+		<Italian>Hanover</Italian>
+		<Spanish>Hanover</Spanish>
+		<Japanese>&#12495;&#12494;&#12540;&#12501;&#12449;&#12540;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_BRUNSWICK</Tag>
+		<English>Brunswick</English>
+		<French>Brunswick</French>
+		<German>Brunswick</German>
+		<Italian>Brunswick</Italian>
+		<Spanish>Brunswick</Spanish>
+		<Japanese>&#12502;&#12521;&#12454;&#12531;&#12471;&#12517;&#12532;&#12449;&#12452;&#12463;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_MUNSTER</Tag>
+		<English>Munster</English>
+		<French>Munster</French>
+		<German>Munster</German>
+		<Italian>Munster</Italian>
+		<Spanish>Munster</Spanish>
+		<Japanese>&#12511;&#12517;&#12531;&#12473;&#12479;&#12540;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_DORTMUND</Tag>
+		<English>Dortmund</English>
+		<French>Dortmund</French>
+		<German>Dortmund</German>
+		<Italian>Dortmund</Italian>
+		<Spanish>Dortmund</Spanish>
+		<Japanese>&#12489;&#12523;&#12488;&#12512;&#12531;&#12488;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_GOTTINGEN</Tag>
+		<English>Gottingen</English>
+		<French>Gottingen</French>
+		<German>Gottingen</German>
+		<Italian>Gottingen</Italian>
+		<Spanish>Gottingen</Spanish>
+		<Japanese>&#12466;&#12483;&#12486;&#12451;&#12531;&#12466;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BAVARIA_DESC</Tag>
+		<English>the Duchy of Bavaria</English>
+		<French>the Duchy of Bavaria</French>
+		<German>the Duchy of Bavaria</German>
+		<Italian>the Duchy of Bavaria</Italian>
+		<Spanish>the Duchy of Bavaria</Spanish>
+		<Japanese>&#12496;&#12452;&#12456;&#12523;&#12531;&#20844;&#22269;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BAVARIA_SHORT_DESC</Tag>
+		<English>Bavaria</English>
+		<French>Bavaria</French>
+		<German>Bavaria</German>
+		<Italian>Bavaria</Italian>
+		<Spanish>Bavaria</Spanish>
+		<Japanese>&#12496;&#12452;&#12456;&#12523;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BAVARIA_ADJECTIVE</Tag>
+		<English>Bavarian</English>
+		<French>Bavarian</French>
+		<German>Bavarian</German>
+		<Italian>Bavarian</Italian>
+		<Spanish>Bavarian</Spanish>
+		<Japanese>&#12496;&#12452;&#12456;&#12523;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BAVARIA_PEDIA</Tag>
+		<English>The duchy of the Bavarians on the upper Danube, ruled directly by Charlemagne after he deposed Tassilo III in 788. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</English>
+		<French>The duchy of the Bavarians on the upper Danube, ruled directly by Charlemagne after he deposed Tassilo III in 788. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</French>
+		<German>The duchy of the Bavarians on the upper Danube, ruled directly by Charlemagne after he deposed Tassilo III in 788. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</German>
+		<Italian>The duchy of the Bavarians on the upper Danube, ruled directly by Charlemagne after he deposed Tassilo III in 788. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</Italian>
+		<Spanish>The duchy of the Bavarians on the upper Danube, ruled directly by Charlemagne after he deposed Tassilo III in 788. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</Spanish>
+		<Japanese>&#12489;&#12490;&#12454;&#24029;&#19978;&#27969;&#12398;&#12496;&#12452;&#12456;&#12523;&#12531;&#20154;&#12398;&#20844;&#22269;&#12290;788 &#24180;&#12395;&#12459;&#12540;&#12523;&#22823;&#24093;&#12364;&#12479;&#12471;&#12525;3&#19990;&#12434;&#24259;&#12375;&#12390;&#30452;&#25509;&#25903;&#37197;&#12375;&#12383;&#12290;&#31070;&#32854;&#12525;&#12540;&#12510;&#12398;&#24093;&#22269;&#35576;&#20399;&#24535;&#21521;&#12391;&#21442;&#21152;&#12377;&#12427;&#12290;&#36984;&#12406;&#12371;&#12392;&#12399;&#12391;&#12365;&#12378;&#12289;&#12521;&#12531;&#12480;&#12512;&#12398; AI &#12395;&#12418;&#12394;&#12425;&#12394;&#12356;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_TASSILO</Tag>
+		<English>Tassilo III</English>
+		<French>Tassilo III</French>
+		<German>Tassilo III</German>
+		<Italian>Tassilo III</Italian>
+		<Spanish>Tassilo III</Spanish>
+		<Japanese>&#12479;&#12471;&#12525;3&#19990;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_TASSILO_PEDIA</Tag>
+		<English>Duke of Bavaria (748-788). He refused to submit to Charlemagne, who deposed him in 788 and sent him to a monastery.</English>
+		<French>Duke of Bavaria (748-788). He refused to submit to Charlemagne, who deposed him in 788 and sent him to a monastery.</French>
+		<German>Duke of Bavaria (748-788). He refused to submit to Charlemagne, who deposed him in 788 and sent him to a monastery.</German>
+		<Italian>Duke of Bavaria (748-788). He refused to submit to Charlemagne, who deposed him in 788 and sent him to a monastery.</Italian>
+		<Spanish>Duke of Bavaria (748-788). He refused to submit to Charlemagne, who deposed him in 788 and sent him to a monastery.</Spanish>
+		<Japanese>&#12496;&#12452;&#12456;&#12523;&#12531;&#22823;&#20844;&#65288;&#22312;&#20301; 748&#12316;788 &#24180;&#65289;&#12290;&#12459;&#12540;&#12523;&#22823;&#24093;&#12395;&#24467;&#12358;&#12371;&#12392;&#12434;&#25298;&#12415;&#12289;788 &#24180;&#12395;&#24259;&#12373;&#12428;&#12390;&#20462;&#36947;&#38498;&#12395;&#36865;&#12425;&#12428;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_SALZBURG</Tag>
+		<English>Salzburg</English>
+		<French>Salzburg</French>
+		<German>Salzburg</German>
+		<Italian>Salzburg</Italian>
+		<Spanish>Salzburg</Spanish>
+		<Japanese>&#12470;&#12523;&#12484;&#12502;&#12523;&#12463;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_NUREMBERG</Tag>
+		<English>Nuremberg</English>
+		<French>Nuremberg</French>
+		<German>Nuremberg</German>
+		<Italian>Nuremberg</Italian>
+		<Spanish>Nuremberg</Spanish>
+		<Japanese>&#12491;&#12517;&#12523;&#12531;&#12505;&#12523;&#12463;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_AUGSBURG</Tag>
+		<English>Augsburg</English>
+		<French>Augsburg</French>
+		<German>Augsburg</German>
+		<Italian>Augsburg</Italian>
+		<Spanish>Augsburg</Spanish>
+		<Japanese>&#12450;&#12454;&#12463;&#12473;&#12502;&#12523;&#12463;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_LANDSHUT</Tag>
+		<English>Landshut</English>
+		<French>Landshut</French>
+		<German>Landshut</German>
+		<Italian>Landshut</Italian>
+		<Spanish>Landshut</Spanish>
+		<Japanese>&#12521;&#12531;&#12484;&#12501;&#12540;&#12488;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_REGENSBURG</Tag>
+		<English>Regensburg</English>
+		<French>Regensburg</French>
+		<German>Regensburg</German>
+		<Italian>Regensburg</Italian>
+		<Spanish>Regensburg</Spanish>
+		<Japanese>&#12524;&#12540;&#12466;&#12531;&#12473;&#12502;&#12523;&#12463;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_FREISING</Tag>
+		<English>Freising</English>
+		<French>Freising</French>
+		<German>Freising</German>
+		<Italian>Freising</Italian>
+		<Spanish>Freising</Spanish>
+		<Japanese>&#12501;&#12521;&#12452;&#12472;&#12531;&#12464;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_EICHSTATT</Tag>
+		<English>Eichstatt</English>
+		<French>Eichstatt</French>
+		<German>Eichstatt</German>
+		<Italian>Eichstatt</Italian>
+		<Spanish>Eichstatt</Spanish>
+		<Japanese>&#12450;&#12452;&#12498;&#12471;&#12517;&#12486;&#12483;&#12488;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_PASSAU</Tag>
+		<English>Passau</English>
+		<French>Passau</French>
+		<German>Passau</German>
+		<Italian>Passau</Italian>
+		<Spanish>Passau</Spanish>
+		<Japanese>&#12497;&#12483;&#12469;&#12454;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_INGOLSTADT</Tag>
+		<English>Ingolstadt</English>
+		<French>Ingolstadt</French>
+		<German>Ingolstadt</German>
+		<Italian>Ingolstadt</Italian>
+		<Spanish>Ingolstadt</Spanish>
+		<Japanese>&#12452;&#12531;&#12468;&#12523;&#12471;&#12517;&#12479;&#12483;&#12488;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HRE_BAMBERG</Tag>
+		<English>Bamberg</English>
+		<French>Bamberg</French>
+		<German>Bamberg</German>
+		<Italian>Bamberg</Italian>
+		<Spanish>Bamberg</Spanish>
+		<Japanese>&#12496;&#12531;&#12505;&#12523;&#12463;</Japanese>
+	</TEXT>
 </Civ4GameText>

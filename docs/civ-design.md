@@ -232,7 +232,7 @@ BtS の効果はそのままにして足す。
 | 王建 | 後三国統一: 征服した都市のほかの文明の文化の 50% を自分の文化に移す。都市の文化による防御と建造物の防御を合計する（2026-11-21。新羅の帰順・甄萱の亡命を受け入れた統一。防衛志向・火車の守りと合わせる） | `Conquest/iCulturePercent` 50、`bStackCityDefense` | 実装済み、ゲームで確認済み `TRAIT_LATER_THREE_KINGDOMS` |
 | バビロニア（文明） | 空中庭園: 余剰の衛生 2 につき、その都市の研究 +1。穀物庫・水道橋・雑貨商・病院・リサイクル施設を生産で建てるたびに、その都市の人口 +1（2026-11-22） | `HealthyCommercePercents`（研究 50）、`PyOnBuildingBuilt` で `isBuildingClassIn` と `pCity.changePopulation(1)` | 実装済み、ゲームで確認済み `TRAIT_HANGING_GARDENS` |
 | ハンムラビ | 法典: 法律の社会制度を同時にさらに 1 つ採用できる | `CivicOptionExtraSlots`（`CIVICOPTION_LEGAL` 1） | 実装済み、ゲームで確認済み `TRAIT_LAW_CODE` |
-| 神聖ローマ（文明） | 帝国諸侯: 最初の都市を建てると、5 タイル以内にドイツ（指導者はフリードリッヒ）が AI の初期ユニットを連れて参加し、永久同盟で同じチームになる。参加した AI の AI 補正は、どの難易度でも開拓者（最弱。生産・成長のコスト 160% など）（2026-11-23。強いので補正を最弱にした） | `FoundingVassal`（`CIVILIZATION_GERMANY`・`LEADER_FREDERICK`・`HANDICAP_SETTLER`・`iRange` 5） | 実装済み `TRAIT_IMPERIAL_ESTATES` |
+| 神聖ローマ（文明） | 帝国諸侯: 最初の都市を建てると、5 タイル以内に諸侯の 6 文明のどれか（2026-11-29 から。それまではドイツ・フリードリッヒ）が AI の初期ユニットを連れて参加し、永久同盟で同じチームになる。参加した AI の AI 補正は、どの難易度でも開拓者（最弱。生産・成長のコスト 160% など）（2026-11-23。強いので補正を最弱にした） | `FoundingVassal`（`HANDICAP_SETTLER`・`iRange` 5・`CivilizationTypes` 諸侯の 6 文明） | 実装済み `TRAIT_IMPERIAL_ESTATES` |
 | マヤ（文明） | 長期暦: 神学を得た後、マヤ長期暦の周期（394 年。西暦 830・1224・1618・2012 年）が終わるたびに、偉人を 1 人選んで首都に出す（選んだ偉人は、全員を選ぶまで選べない。全員を選ぶとまた全員を選べる）。神学を得た次のターンから、右上の日付が長期暦になり、マウスを重ねると西暦が出る（Civ5 のマヤ。2026-11-23。2026-11-26 に、暦も偉人と同じ神学から切り替わるようにした。それまではゲーム開始時から長期暦だった） | `PyOnBeginTurn` の `chooseGreatPeopleByCalendar(pPlayer, eTrait, 'TECH_THEOLOGY', 394, 2012, 'TRAIT_LONG_COUNT_CALENDAR')`、子の `TRAIT_LONG_COUNT_CALENDAR`（マヤ暦志向、短縮名「紀」）の `bLongCountCalendar`。技術名は Python の 1 か所だけに書く | 実装済み `TRAIT_LONG_COUNT` |
 | ルーズヴェルト | 民主主義の兵器廠（短縮名「廠」）: 自国の都市にいるユニットを、行動ボタン「レンドリース」で平和な文明の首都に送る（積み荷も一緒、UnitAI は既定に戻る）。送ったユニットの生産コストの 50% を研究、25% を金として得る。送るたびに相手の態度（取引）+1、+4 まで（2026-11-26。数値は仮。財政難にさせる抜け道は防がない） | `LendLease`（`iResearchPercent` 50・`iGoldPercent` 25・`iAttitudeChange` 1） | 実装済み `TRAIT_ARSENAL_OF_DEMOCRACY` |
 | シャカ | 牛の角の陣（短縮名「角」）: 陸上の戦闘ユニットが、攻撃するときは相手の、守るときは自分の周囲にいる自軍の陸上ユニット（戦闘力 1 以上）1 体につき戦闘力 +1%、攻撃側の反対側の 3 タイル（背後）では +2%。1 タイル 10 体まで（横 4 タイルで最大 +40%、背後 3 タイルで +60%、計 +100%）。攻撃側のタイルは数えない。都市の攻撃・防御にも効く（2026-11-26。Civ6 の側面攻撃・支援から） | `FreePromotionSets`（`PROMOTION_BULL_HORNS`。昇進の `ConditionalCombat/Encirclement` 1・2・10。陸上の 8 兵科と `DOMAIN_LAND`） | 実装済み、ゲームで確認済み `TRAIT_BULL_HORNS` |
@@ -516,6 +516,13 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
   - 諸侯の文明: 選べず、ランダムの AI にもならない。文明の志向なし。指導者は毎回、BtS の基本志向から 1 つだけランダムに得る
   - AI 補正は省略可能にする（省略時はほかの AI と同じ）
 - シャルルマーニュ: 実装済み
+- 実装（2026-11-29、XML だけ）: ネウストリア王国（キルペリク1世）・アキテーヌ公国（アリエノール）・ブルグント王国（グンドバド）・ランゴバルド王国（アルボイン）・ザクセン公国（ヴィドゥキント）・バイエルン公国（タシロ3世）。ザクセンとバイエルンの指導者はシナリオでは名前がないので、史実の人物にした（ユーザーの選択）
+  - 文明はシナリオの定義を元に、自分のキー・`bPlayable`・`bAIPlayable` 0・初期ユニットは開拓者 1 だけ（シナリオは開拓者 3・弓兵 3）・文明の志向なし。初期の技術・色・都市の見た目はシナリオのまま
+  - 都市名はカタカナ（ユーザーの選択。キーは `TXT_KEY_CITY_NAME_HRE_*`）。シナリオの綴りの誤りは直した（Tolouse → Toulouse、Angsburg → Augsburg）。バイエルンにないヴィッテンはランツフートに替えた
+  - 指導者はシナリオの AI の性格を元に、志向を封臣志向 `TRAIT_IMPERIAL_PRINCE` だけにした（`TraitGain/RandomBasic` の `iTurns` 0・`iCount` 1）
+  - 絵: `CIV4ArtDefines_Civilization.xml`・`CIV4ArtDefines_Leaderhead.xml` を Mod に入れ、シナリオの行（BtS 本体の `Charlemagne_Scenario/*.dds`・`Charlemagne_Atlas.dds`・`FlagDECAL_*.dds` を指す）を複製した
+  - テキストはシナリオ（`Mods\Charlemagne` 側、英語だけ）を使わず、`CIV4GameText_ClaudeCivs.xml` に書いた
+  - AI 補正は開拓者のまま（ユーザーの選択）
 
 #### オスマン
 
@@ -633,6 +640,9 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_DECLARATION_OF_INDEPENDENCE`（独立宣言志向、短縮名「独立」） | アメリカの文明の志向（`TRAIT_HOMESTEAD` の置き換え。ホームステッド法の志向は XML に残し、誰も持たない）。`FoundingOverlord`（`CIVILIZATION_MOTHER_COUNTRY`・`LEADER_KING`）、`iTributeDemandTurns` 10 |
 | `CIVILIZATION_MOTHER_COUNTRY`（本国） | アメリカの宗主国のダミー文明（イギリスの複製）。`bPlayable`・`bAIPlayable` 0、指導者は国王だけ、文明の志向なし。ペディアは `TXT_KEY_CIV_MOTHER_COUNTRY_PEDIA` |
 | `LEADER_KING`（国王） | 本国の指導者（ヴィクトリアの複製。帝国志向・金融志向、絵は仮にヴィクトリア） |
+| `TRAIT_IMPERIAL_PRINCE`（封臣志向、短縮名「封」） | 神聖ローマの諸侯の指導者の志向。`TraitGain/RandomBasic`（`iTurns` 0・`iCount` 1）で、参加したときに基本志向を 1 つランダムに得る |
+| `CIVILIZATION_NEUSTRIA`・`AQUITAINE`・`BURGUNDY`・`LOMBARDY`・`SAXONY`・`BAVARIA` | 神聖ローマの諸侯（公式シナリオ Charlemagne の文明の複製）。`bPlayable`・`bAIPlayable` 0、文明の志向なし。帝国諸侯志向の `CivilizationTypes` |
+| `LEADER_CHILPERIC`・`ELEANOR`・`GUNDOBAD`・`ALBOIN`・`WIDUKIND`・`TASSILO` | 諸侯の指導者（シナリオの指導者の複製、志向は封臣志向だけ）。絵はシナリオの静止画 `ART_DEF_LEADER_*` |
 | `TRAIT_LAST_PROPHET`（最後の預言者志向、短縮名「預言者」） | アラブの文明の志向（`TRAIT_BEDOUIN` の置き換え。ベドウィンの志向は XML に残し、誰も持たない）。`bClaimLastReligion` 1、`PyOnLastReligionClaimed` で聖地に大預言者 1 人 |
 
 ## 確認の記録

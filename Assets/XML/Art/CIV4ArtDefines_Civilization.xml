@@ -222,5 +222,41 @@
 			<Path>Art/Interface/TeamColor/FlagDECAL_Skull.dds</Path>
 			<bWhiteFlag>0</bWhiteFlag>
 		</CivilizationArtInfo>
+		<CivilizationArtInfo>
+			<Type>ART_DEF_CIVILIZATION_NEUSTRIA</Type>
+			<Button>,Art/Interface/Buttons/Civilizations/Minor.dds,Art/Interface/Buttons/Charlemagne_Atlas.dds,6,3</Button>
+			<Path>Art/Interface/TeamColor/FlagDECAL_Neustria.dds</Path>
+			<bWhiteFlag>0</bWhiteFlag>
+		</CivilizationArtInfo>
+		<CivilizationArtInfo>
+			<Type>ART_DEF_CIVILIZATION_AQUITAINE</Type>
+			<Button>,Art/Interface/Buttons/Civilizations/Minor.dds,Art/Interface/Buttons/Charlemagne_Atlas.dds,1,3</Button>
+			<Path>Art/Interface/TeamColor/FlagDECAL_Aquitaine.dds</Path>
+			<bWhiteFlag>0</bWhiteFlag>
+		</CivilizationArtInfo>
+		<CivilizationArtInfo>
+			<Type>ART_DEF_CIVILIZATION_BURGUNDY</Type>
+			<Button>,Art/Interface/Buttons/Civilizations/Minor.dds,Art/Interface/Buttons/Charlemagne_Atlas.dds,3,3</Button>
+			<Path>Art/Interface/TeamColor/FlagDECAL_Burgundy.dds</Path>
+			<bWhiteFlag>0</bWhiteFlag>
+		</CivilizationArtInfo>
+		<CivilizationArtInfo>
+			<Type>ART_DEF_CIVILIZATION_LOMBARDY</Type>
+			<Button>,Art/Interface/Buttons/Civilizations/Minor.dds,Art/Interface/Buttons/Charlemagne_Atlas.dds,5,3</Button>
+			<Path>Art/Interface/TeamColor/FlagDECAL_Lombardy.dds</Path>
+			<bWhiteFlag>0</bWhiteFlag>
+		</CivilizationArtInfo>
+		<CivilizationArtInfo>
+			<Type>ART_DEF_CIVILIZATION_SAXONY</Type>
+			<Button>,Art/Interface/Buttons/Civilizations/Minor.dds,Art/Interface/Buttons/Charlemagne_Atlas.dds,7,3</Button>
+			<Path>Art/Interface/TeamColor/FlagDECAL_Saxon.dds</Path>
+			<bWhiteFlag>0</bWhiteFlag>
+		</CivilizationArtInfo>
+		<CivilizationArtInfo>
+			<Type>ART_DEF_CIVILIZATION_BAVARIA</Type>
+			<Button>,Art/Interface/Buttons/Civilizations/Minor.dds,Art/Interface/Buttons/Charlemagne_Atlas.dds,2,3</Button>
+			<Path>Art/Interface/TeamColor/FlagDECAL_Bavarian.dds</Path>
+			<bWhiteFlag>0</bWhiteFlag>
+		</CivilizationArtInfo>
 	</CivilizationArtInfos>
 </Civ4ArtDefines>
