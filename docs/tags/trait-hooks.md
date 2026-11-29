@@ -50,6 +50,12 @@
 - 例: `bConquest and createConscripts(pPlayer, pCity, 1 + countCityReligions(pCity, pPlayer.getStateReligion()))`。
 - 共通関数 `isSpecialBuildingIn(eBuilding, ['SPECIALBUILDING_MONASTERY'])`（2026-11-28。ユスティニアヌス1世）: その建物の特別な分類が一覧のどれか（すべての宗教の僧院など）。宗教は `gc.getBuildingInfo(eBuilding).getReligionType()`。
 - 共通関数 `extendGoldenAge(pPlayer, eTrait, iTurns)`（2026-11-28。ペリクレス）: 黄金時代のあいだなら iTurns ターン延ばす。1 回の黄金時代で延ばす合計は通常の黄金時代の長さ（`CyPlayer.getGoldenAgeLength`）まで。延ばした合計は志向のカウンターに入れるので、`<PyOnGoldenAgeStart>pPlayer.setTraitCounter(eTrait, 0)</PyOnGoldenAgeStart>` で 0 に戻す。延ばしたら本人にメッセージ（`TXT_KEY_MISC_GOLDEN_AGE_EXTENDED`。延びたターン数。都市の偉人はプレイヤーのターンの終わりの、黄金時代の残りを 1 減らす前に生まれるので、画面の残りターンは減らずに同じ数のままになる）。延ばしたターン数を返す。
+- 共通関数 `forceGameOption(pPlayer, eTrait, 'GAMEOPTION_RAGING_BARBARIANS')`（2026-11-29。チンギス・ハーンの破壊的な蛮族）: ゲームオプションを有効にする（`CyGame().setOption`）。オプションはゲーム全体に 1 つなので、志向を持つプレイヤーだけでなく全員に効く（AI の志向でも有効にする）。セーブに入り、志向を失っても戻さない。`PyOnGameStart` から呼ぶ。
+- 有効にできるのは `CvHookUtils.py` の `FORCEABLE_GAME_OPTIONS` だけ（使うたびに毎回確かめるオプション。DLL と Python でオプションを確かめているところをすべて見て分けた）。1 都市チャレンジは従来どおり人間のプレイヤーにだけ効く。永久戦争・AI どうしの永久戦争は出会ったときに宣戦する（開始時の `CvGame::initDiplomacy` はもう終わっている）。
+- `UNFORCEABLE_GAME_OPTIONS`（アドバンス・スタート、どの文明でも指導者、ランダムな性格、新しい乱数の種、Mod のロック、部族の村なし）は `PyOnGameStart` より前にしか使われないので、有効にしない。どちらの一覧にもないオプションも有効にしない。
+- 矛盾する組み合わせは `CONFLICTING_GAME_OPTIONS` に手で書いてある: 蛮族なしと破壊的な蛮族、永久戦争と永久平和、AI どうしの永久戦争と永久平和、永久戦争と恒久同盟、都市の寝返りなしと征服後の寝返り、1 都市チャレンジと都市の破壊なし（1 都市チャレンジは占領した都市を必ず破壊する）。片方が有効なら、もう片方は有効にしない（ゲームの設定が優先、志向どうしは先にフックが呼ばれたほうが優先）。
+- **ゲームオプションを足したら**、DLL と Python でそのオプションを確かめているところを読み、2 つの一覧のどちらかに入れ、矛盾する組み合わせを足す（自動では調べられない）。
+- 全員の人間のプレイヤーに、イベントログのメッセージと「OK」のポップアップ（`BUTTONPOPUP_TEXT`。`PyOnGameStart` のメッセージは画面が出る前なのでイベントログにしか残らないため）で知らせる（`%s1` 指導者名（プレイヤー名ではない）、`%s2` 志向、`%s3` オプション）: 有効にした `TXT_KEY_HOOK_GAME_OPTION_ON`（緑）、すでに有効 `_ALREADY_ON`、矛盾 `_CONFLICT`（`%s4` 矛盾するオプション）、開始後は効かない `_INEFFECTIVE`、未確認 `_UNCHECKED`（赤）。オプションが有効なら True を返す。
 - 1 つのフックで 2 つのことをするには、タプルで書く（`(addBuilding(pCity, 'BUILDINGCLASS_WALLS'), gainTraitForTurns(pPlayer, 'TRAIT_X', 3))`）。
 - どれも `CvEventManager` のイベントと同じく全マシンで呼ばれるので、乱数は `getSorenRandNum`。
 - `CvTraitInterface.py` の共通関数: 値 `scaleBySpeed(iValue, 'Train')`（ゲーム速度の `iTrainPercent` などで掛ける）・`startEra()`・`isEveryTurns(iTurns)`・`capitalPlot(pPlayer)`、効果 `gainGold`・`createUnits(pPlayer, 'UNITCLASS_X', iNum, pPlot)`（文明のユニット）・`addBuilding(pCity, 'BUILDINGCLASS_X')`（文明の建物）。
