@@ -1615,6 +1615,9 @@
 					</FreePromotionDomains>
 				</FreePromotionSet>
 			</FreePromotionSets>
+			<StartBias>
+				<iRiver>100</iRiver>
+			</StartBias>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_RAIDING</Type>
@@ -1828,6 +1831,18 @@
 			<Type>TRAIT_INDUSTRIALIZATION</Type>
 			<Description>TXT_KEY_TRAIT_INDUSTRIALIZATION</Description>
 			<ShortDescription>TXT_KEY_TRAIT_INDUSTRIALIZATION_SHORT</ShortDescription>
+			<StartBias>
+				<BonusBiases>
+					<StartBiasBonus>
+						<BonusType>BONUS_IRON</BonusType>
+						<iStartBias>50</iStartBias>
+					</StartBiasBonus>
+					<StartBiasBonus>
+						<BonusType>BONUS_COAL</BonusType>
+						<iStartBias>50</iStartBias>
+					</StartBiasBonus>
+				</BonusBiases>
+			</StartBias>
 			<ConditionalFreeTraits>
 				<ConditionalFreeTrait>
 					<TraitType>TRAIT_INDUSTRY_IRON</TraitType>
@@ -2444,6 +2459,7 @@
 			<Hurrys>
 				<Hurry>
 					<HurryType>HURRY_GOLD</HurryType>
+					<bBuildingsOnly>1</bBuildingsOnly>
 				</Hurry>
 			</Hurrys>
 			<UniqueUnits>
@@ -2660,6 +2676,14 @@
 					<iProductionModifier>10</iProductionModifier>
 				</CityPlotBuildingProductionModifier>
 			</CityPlotBuildingProductionModifiers>
+			<StartBias>
+				<Terrains>
+					<StartBiasTerrain>
+						<TerrainType>TERRAIN_HILL</TerrainType>
+						<iStartBias>10</iStartBias>
+					</StartBiasTerrain>
+				</Terrains>
+			</StartBias>
 			<PyOnCityFounded>makeCityPlotHills(pCity, 'TERRAIN_PLAINS')</PyOnCityFounded>
 		</TraitInfo>
 		<TraitInfo>
@@ -2835,6 +2859,7 @@
 				</TerrainTrade>
 			</TerrainTrades>
 			<StartBias>
+				<iRiver>100</iRiver>
 				<Terrains>
 					<StartBiasTerrain>
 						<TerrainType>TERRAIN_DESERT</TerrainType>
@@ -3384,6 +3409,20 @@
 			<ShortDescription>TXT_KEY_TRAIT_LAST_PROPHET_SHORT</ShortDescription>
 			<Help>TXT_KEY_TRAIT_LAST_PROPHET_HELP</Help>
 			<bClaimLastReligion>1</bClaimLastReligion>
+			<StartBias>
+				<Terrains>
+					<StartBiasTerrain>
+						<TerrainType>TERRAIN_DESERT</TerrainType>
+						<iStartBias>10</iStartBias>
+					</StartBiasTerrain>
+				</Terrains>
+				<Features>
+					<StartBiasFeature>
+						<FeatureType>FEATURE_OASIS</FeatureType>
+						<iStartBias>10</iStartBias>
+					</StartBiasFeature>
+				</Features>
+			</StartBias>
 			<PyOnLastReligionClaimed>createUnits(pPlayer, 'UNITCLASS_PROPHET', 1, pCity.plot())</PyOnLastReligionClaimed>
 		</TraitInfo>
 		<TraitInfo>
