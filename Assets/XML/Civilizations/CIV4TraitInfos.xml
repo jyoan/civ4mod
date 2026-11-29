@@ -2232,6 +2232,7 @@
 			<Type>TRAIT_STEPPE_UNITY</Type>
 			<Description>TXT_KEY_TRAIT_STEPPE_UNITY</Description>
 			<ShortDescription>TXT_KEY_TRAIT_STEPPE_UNITY_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_STEPPE_UNITY_HELP</Help>
 			<Barbarian>
 				<bAlly>1</bAlly>
 			</Barbarian>
@@ -2241,6 +2242,7 @@
 					<PrereqTech>TECH_HORSEBACK_RIDING</PrereqTech>
 				</ConditionalFreeTrait>
 			</ConditionalFreeTraits>
+			<PyOnGameStart>forceGameOption(pPlayer, eTrait, 'GAMEOPTION_RAGING_BARBARIANS')</PyOnGameStart>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_MULTI_RELIGION</Type>

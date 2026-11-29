@@ -678,6 +678,15 @@
 		<Japanese>&#33609;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_STEPPE_UNITY_HELP</Tag>
+		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of the game, turns on the game option Raging Barbarians for the whole game, also when the AI leads this civilization (not while No Barbarians is on)</English>
+		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of the game, turns on the game option Raging Barbarians for the whole game, also when the AI leads this civilization (not while No Barbarians is on)</French>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of the game, turns on the game option Raging Barbarians for the whole game, also when the AI leads this civilization (not while No Barbarians is on)</German>
+		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of the game, turns on the game option Raging Barbarians for the whole game, also when the AI leads this civilization (not while No Barbarians is on)</Italian>
+		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of the game, turns on the game option Raging Barbarians for the whole game, also when the AI leads this civilization (not while No Barbarians is on)</Spanish>
+		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#12466;&#12540;&#12512;&#38283;&#22987;&#26178;&#12395;&#12289;&#12466;&#12540;&#12512;&#20840;&#20307;&#12398;&#12466;&#12540;&#12512;&#12458;&#12503;&#12471;&#12519;&#12531;&#12300;&#30772;&#22730;&#30340;&#12394;&#34542;&#26063;&#12301;&#12434;&#26377;&#21177;&#12395;&#12377;&#12427;&#65288;AI &#12398;&#25351;&#23566;&#32773;&#12391;&#12418;&#12290;&#12300;&#34542;&#26063;&#12394;&#12375;&#12301;&#12364;&#26377;&#21177;&#12394;&#12425;&#20309;&#12418;&#12375;&#12394;&#12356;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_BEDOUIN</Tag>
 		<English>Bedouin</English>
 		<French>Bedouin</French>
