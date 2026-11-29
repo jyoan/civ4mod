@@ -537,6 +537,7 @@ public:
 	bool isConquestStateReligion();	// added by this mod
 	bool isConquestReligionBuilding(int /*SpecialBuildingTypes*/ eSpecialBuilding);	// added by this mod
 	bool isNoTechCivic(int /*CivicTypes*/ eCivic);	// added by this mod
+	bool isNoAnarchyCivic(int /*CivicTypes*/ eCivic);	// added by this mod
 	int getMaxNationalWondersPerCity();	// added by this mod
 	bool isHumanCanBeVassal();	// added by this mod
 	bool isConquestLearnUniqueUnits();	// added by this mod

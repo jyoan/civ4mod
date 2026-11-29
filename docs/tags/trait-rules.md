@@ -26,6 +26,18 @@
 - 社会制度は志向より後に読み込まれるので `readPass3()` で番号に変える。
 - そのつど判定（`CvPlayer::isForbiddenCivic`）
 
+## `TraitInfo/NoAnarchyCivics`
+
+- ファイル: `CIV4TraitInfos.xml`
+- `<CivicType>` を何個でも書ける。
+- その志向を持つプレイヤーは、書いた社会制度に変えても無政府状態にならない（2026-11-29、リンカーンの奴隷解放用）。
+- `CvPlayer::getCivicAnarchyLength` で、書いた社会制度の `iAnarchyLength` を足さず、区分の変更も数えない（`BASE_CIVIC_ANARCHY_LENGTH` と都市数の分）。
+- 同時にほかの社会制度も変えたときは、その分だけ無政府状態になる。区分の判定は `CvPlayer::isNoAnarchyCivicOptionChange`（その区分で新しく採用する社会制度がすべてこのタグのものなら変更として数えない。追加の枠の社会制度をやめるだけの変更は数える）。
+- 社会制度の画面の無政府期間の表示と、AI の社会制度の変更の判断も同じ関数を使うので、そのまま反映される。
+- 説明文: 志向に `TXT_KEY_TRAIT_NO_ANARCHY_CIVICS`（「無政府状態にならずに変更できる社会制度: 奴隷解放」）、社会制度に `TXT_KEY_CIVIC_NO_ANARCHY_TRAITS`（ペディアではすべての志向、ゲーム中は自分の志向だけ。`NoTechCivics` と同じ）。
+- 社会制度は志向より後に読み込まれるので `readPass3()` で番号に変える。
+- Python は `CvTraitInfo.isNoAnarchyCivic(i)`、`CyPlayer.isNoAnarchyCivic(eCivic)`。
+
 ## `TraitInfo/CivicOptionExtraSlots`
 
 - ファイル: `CIV4TraitInfos.xml`

@@ -6051,6 +6051,24 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 		}
 	}
 
+	// The traits that change to the civic without anarchy (NoAnarchyCivics; added by this mod): in the game, those of the active player
+	bool bFirstNoAnarchyTrait = true;
+	for (iI = 0; iI < GC.getNumTraitInfos(); ++iI)
+	{
+		if (GC.getTraitInfo((TraitTypes)iI).isNoAnarchyCivic(eCivic))
+		{
+			if (bCivilopediaText || !bPlayerContext || GC.getGameINLINE().getActivePlayer() == NO_PLAYER || GET_PLAYER(GC.getGameINLINE().getActivePlayer()).hasTrait((TraitTypes)iI))
+			{
+				CvWString szNoAnarchyStart;
+				CvWString szNoAnarchyTrait;
+				szNoAnarchyStart.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_CIVIC_NO_ANARCHY_TRAITS").c_str());
+				szNoAnarchyTrait.Format(L"<link=literal>%s</link>", GC.getTraitInfo((TraitTypes)iI).getDescription());
+				setListHelp(szHelpText, szNoAnarchyStart, szNoAnarchyTrait, L", ", bFirstNoAnarchyTrait);
+				bFirstNoAnarchyTrait = false;
+			}
+		}
+	}
+
 	// Special Building Not Required...
 	for (iI = 0; iI < GC.getNumSpecialBuildingInfos(); ++iI)
 	{

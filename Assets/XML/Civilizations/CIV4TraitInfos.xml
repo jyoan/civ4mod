@@ -768,6 +768,10 @@
 				<CivicType>CIVIC_ORGANIZED_RELIGION</CivicType>
 				<CivicType>CIVIC_EMANCIPATION</CivicType>
 			</NoTechCivics>
+			<NoAnarchyCivics>
+				<CivicType>CIVIC_EMANCIPATION</CivicType>
+				<CivicType>CIVIC_CASTE_SYSTEM</CivicType>
+			</NoAnarchyCivics>
 			<CivicOptionExtraSlots>
 				<CivicOptionExtraSlot>
 					<CivicOptionType>CIVICOPTION_LEGAL</CivicOptionType>

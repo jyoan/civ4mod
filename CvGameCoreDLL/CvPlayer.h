@@ -334,6 +334,8 @@ public:
 	bool isConquestStateReligion() const;		// Exposed to Python (added by this mod)
 	bool isConquestReligionBuilding(SpecialBuildingTypes eSpecialBuilding) const;	// Exposed to Python (added by this mod)
 	bool isNoTechCivic(CivicTypes eCivic) const;	// Exposed to Python (added by this mod)
+	bool isNoAnarchyCivic(CivicTypes eCivic) const;	// Exposed to Python (added by this mod)
+	bool isNoAnarchyCivicOptionChange(CivicTypes* paeNewCivics, CivicOptionTypes eCivicOption) const;	// added by this mod
 	int getMaxNationalWondersPerCity() const;	// Exposed to Python (added by this mod)
 	bool isHumanCanBeVassal() const;	// Exposed to Python (added by this mod)
 	// Batch of 2026-11-18 (added by this mod)

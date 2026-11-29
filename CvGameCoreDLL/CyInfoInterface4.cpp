@@ -14,6 +14,7 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("getTerritoryRouteType", &CvTraitInfo::getTerritoryRouteType, "int (int iTerrain) - TerritoryRoutes, NO_ROUTE if none (added by this mod)")
 		.def("getCommercePercentPerReligion", &CvTraitInfo::getCommercePercentPerReligion, "int (int eCommerce) - (added by this mod)")
 		.def("getExperiencePerReligion", &CvTraitInfo::getExperiencePerReligion, "int () - (added by this mod)")
+		.def("isNoAnarchyCivic", &CvTraitInfo::isNoAnarchyCivic, "bool (int i) - NoAnarchyCivics (added by this mod)")
 		.def("getGreatPeopleRatePerReligion", &CvTraitInfo::getGreatPeopleRatePerReligion, "int () - (added by this mod)")
 		.def("isSpecialBuildingNotRequired", &CvTraitInfo::isSpecialBuildingNotRequired, "bool (int eSpecialBuilding) - SpecialBuildingNotRequireds (added by this mod)")
 		.def("isOtherReligionsToCapital", &CvTraitInfo::isOtherReligionsToCapital, "bool () - (added by this mod)")

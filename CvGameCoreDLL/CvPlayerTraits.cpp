@@ -4117,6 +4117,46 @@ bool CvPlayer::isNoTechCivic(CivicTypes eCivic) const
 	return false;
 }
 
+// NoAnarchyCivics of the traits (added by this mod): changing to the civic causes no anarchy
+bool CvPlayer::isNoAnarchyCivic(CivicTypes eCivic) const
+{
+	int iI;
+
+	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	{
+		if (GC.getTraitInfo((TraitTypes)iI).isNoAnarchyCivic(eCivic) && hasTrait((TraitTypes)iI))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+// NoAnarchyCivics of the traits (added by this mod): the change of the civic option only adopts civics of NoAnarchyCivics,
+// so it does not count as a change for the anarchy (a change that only drops civics of extra slots still counts)
+bool CvPlayer::isNoAnarchyCivicOptionChange(CivicTypes* paeNewCivics, CivicOptionTypes eCivicOption) const
+{
+	bool bNewCivic;
+	int iI;
+
+	bNewCivic = false;
+
+	for (iI = 0; iI < getNumCivicEntries(); iI++)
+	{
+		if (paeNewCivics[iI] != NO_CIVIC && !isCivic(paeNewCivics[iI]) && GC.getCivicInfo(paeNewCivics[iI]).getCivicOptionType() == eCivicOption)
+		{
+			if (!isNoAnarchyCivic(paeNewCivics[iI]))
+			{
+				return false;
+			}
+			bNewCivic = true;
+		}
+	}
+
+	return bNewCivic;
+}
+
 // EnemyAttrition/iLimit of the traits with EnemyAttrition/iPercent (added by this mod): the largest one, 0 to 100
 int CvPlayer::getEnemyAttritionLimit() const
 {
