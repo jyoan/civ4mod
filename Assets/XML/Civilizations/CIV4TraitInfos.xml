@@ -1508,44 +1508,11 @@
 							<bFreePromotion>1</bFreePromotion>
 						</FreePromotion>
 					</FreePromotions>
-					<FreePromotionUnitCombats>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-					</FreePromotionUnitCombats>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+					<FreePromotionDomains>
+						<DomainType>DOMAIN_LAND</DomainType>
+						<DomainType>DOMAIN_SEA</DomainType>
+					</FreePromotionDomains>
 				</FreePromotionSet>
 			</FreePromotionSets>
 		</TraitInfo>
@@ -1584,36 +1551,10 @@
 							<bFreePromotion>1</bFreePromotion>
 						</FreePromotion>
 					</FreePromotions>
-					<FreePromotionUnitCombats>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-					</FreePromotionUnitCombats>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+					<FreePromotionDomains>
+						<DomainType>DOMAIN_LAND</DomainType>
+					</FreePromotionDomains>
 				</FreePromotionSet>
 			</FreePromotionSets>
 		</TraitInfo>
@@ -1624,18 +1565,17 @@
 			<GoldenAge>
 				<iAnarchyPercent>200</iAnarchyPercent>
 			</GoldenAge>
-			<ConditionalFreeTraits>
-				<ConditionalFreeTrait>
-					<TraitType>TRAIT_REVOLUTIONARY_FERVOR</TraitType>
-					<bAnarchy>1</bAnarchy>
-				</ConditionalFreeTrait>
-			</ConditionalFreeTraits>
-		</TraitInfo>
-		<TraitInfo>
-			<Type>TRAIT_REVOLUTIONARY_FERVOR</Type>
-			<Description>TXT_KEY_TRAIT_REVOLUTIONARY_FERVOR</Description>
-			<ShortDescription>TXT_KEY_TRAIT_REVOLUTIONARY_FERVOR_SHORT</ShortDescription>
-			<iCombatPercent>25</iCombatPercent>
+			<FreePromotionSets>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_REVOLUTIONARY_FERVOR</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+				</FreePromotionSet>
+			</FreePromotionSets>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_LONGSHIP</Type>
@@ -1665,36 +1605,10 @@
 							<bFreePromotion>1</bFreePromotion>
 						</FreePromotion>
 					</FreePromotions>
-					<FreePromotionUnitCombats>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-					</FreePromotionUnitCombats>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+					<FreePromotionDomains>
+						<DomainType>DOMAIN_LAND</DomainType>
+					</FreePromotionDomains>
 					<bFreePromotionNoUnitCombat>1</bFreePromotionNoUnitCombat>
 					<FreePromotionDomains>
 						<DomainType>DOMAIN_LAND</DomainType>
@@ -1714,36 +1628,10 @@
 							<bFreePromotion>1</bFreePromotion>
 						</FreePromotion>
 					</FreePromotions>
-					<FreePromotionUnitCombats>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-					</FreePromotionUnitCombats>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+					<FreePromotionDomains>
+						<DomainType>DOMAIN_LAND</DomainType>
+					</FreePromotionDomains>
 				</FreePromotionSet>
 			</FreePromotionSets>
 		</TraitInfo>
@@ -2224,36 +2112,10 @@
 							<bFreePromotion>1</bFreePromotion>
 						</FreePromotion>
 					</FreePromotions>
-					<FreePromotionUnitCombats>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-					</FreePromotionUnitCombats>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+					<FreePromotionDomains>
+						<DomainType>DOMAIN_LAND</DomainType>
+					</FreePromotionDomains>
 					<bFreePromotionNoUnitCombat>1</bFreePromotionNoUnitCombat>
 					<FreePromotionDomains>
 						<DomainType>DOMAIN_LAND</DomainType>
@@ -2311,44 +2173,11 @@
 							<bFreePromotion>1</bFreePromotion>
 						</FreePromotion>
 					</FreePromotions>
-					<FreePromotionUnitCombats>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-					</FreePromotionUnitCombats>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+					<FreePromotionDomains>
+						<DomainType>DOMAIN_LAND</DomainType>
+						<DomainType>DOMAIN_SEA</DomainType>
+					</FreePromotionDomains>
 				</FreePromotionSet>
 			</FreePromotionSets>
 		</TraitInfo>
@@ -2548,58 +2377,13 @@
 							<bFreePromotion>1</bFreePromotion>
 						</FreePromotion>
 					</FreePromotions>
-					<FreePromotionUnitCombats>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-					</FreePromotionUnitCombats>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+					<FreePromotionDomains>
+						<DomainType>DOMAIN_LAND</DomainType>
+						<DomainType>DOMAIN_SEA</DomainType>
+					</FreePromotionDomains>
 				</FreePromotionSet>
 			</FreePromotionSets>
-			<ConditionalFreeTraits>
-				<ConditionalFreeTrait>
-					<TraitType>TRAIT_GOLDEN_EMPIRE_AGE</TraitType>
-					<bGoldenAge>1</bGoldenAge>
-				</ConditionalFreeTrait>
-			</ConditionalFreeTraits>
-		</TraitInfo>
-		<TraitInfo>
-			<Type>TRAIT_GOLDEN_EMPIRE_AGE</Type>
-			<Description>TXT_KEY_TRAIT_GOLDEN_EMPIRE_AGE</Description>
-			<ShortDescription>TXT_KEY_TRAIT_GOLDEN_EMPIRE_AGE_SHORT</ShortDescription>
-			<iCombatPercent>10</iCombatPercent>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_SUN_KING</Type>
@@ -2838,44 +2622,11 @@
 							<bFreePromotion>1</bFreePromotion>
 						</FreePromotion>
 					</FreePromotions>
-					<FreePromotionUnitCombats>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-					</FreePromotionUnitCombats>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+					<FreePromotionDomains>
+						<DomainType>DOMAIN_LAND</DomainType>
+						<DomainType>DOMAIN_SEA</DomainType>
+					</FreePromotionDomains>
 				</FreePromotionSet>
 				<FreePromotionSet>
 					<FreePromotions>
@@ -2967,44 +2718,11 @@
 							<bFreePromotion>1</bFreePromotion>
 						</FreePromotion>
 					</FreePromotions>
-					<FreePromotionUnitCombats>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-					</FreePromotionUnitCombats>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+					<FreePromotionDomains>
+						<DomainType>DOMAIN_LAND</DomainType>
+						<DomainType>DOMAIN_SEA</DomainType>
+					</FreePromotionDomains>
 				</FreePromotionSet>
 			</FreePromotionSets>
 		</TraitInfo>
@@ -3077,7 +2795,6 @@
 					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
 				</FreePromotionSet>
 			</FreePromotionSets>
-			<iRevengeCombatPercent>25</iRevengeCombatPercent>
 			<iWarWearinessModifier>-100</iWarWearinessModifier>
 		</TraitInfo>
 		<TraitInfo>
@@ -3146,36 +2863,10 @@
 							<bFreePromotion>1</bFreePromotion>
 						</FreePromotion>
 					</FreePromotions>
-					<FreePromotionUnitCombats>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-					</FreePromotionUnitCombats>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+					<FreePromotionDomains>
+						<DomainType>DOMAIN_LAND</DomainType>
+					</FreePromotionDomains>
 				</FreePromotionSet>
 				<FreePromotionSet>
 					<FreePromotions>
@@ -3277,40 +2968,10 @@
 							<bFreePromotion>1</bFreePromotion>
 						</FreePromotion>
 					</FreePromotions>
-					<FreePromotionUnitCombats>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-					</FreePromotionUnitCombats>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+					<FreePromotionDomains>
+						<DomainType>DOMAIN_LAND</DomainType>
+					</FreePromotionDomains>
 				</FreePromotionSet>
 			</FreePromotionSets>
 			<StartBias>
@@ -3502,44 +3163,11 @@
 							<bFreePromotion>1</bFreePromotion>
 						</FreePromotion>
 					</FreePromotions>
-					<FreePromotionUnitCombats>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-					</FreePromotionUnitCombats>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+					<FreePromotionDomains>
+						<DomainType>DOMAIN_LAND</DomainType>
+						<DomainType>DOMAIN_SEA</DomainType>
+					</FreePromotionDomains>
 				</FreePromotionSet>
 			</FreePromotionSets>
 		</TraitInfo>
@@ -3622,40 +3250,10 @@
 							<bFreePromotion>1</bFreePromotion>
 						</FreePromotion>
 					</FreePromotions>
-					<FreePromotionUnitCombats>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-						<FreePromotionUnitCombat>
-							<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
-							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-						</FreePromotionUnitCombat>
-					</FreePromotionUnitCombats>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+					<FreePromotionDomains>
+						<DomainType>DOMAIN_LAND</DomainType>
+					</FreePromotionDomains>
 					<FreePromotionDomains>
 						<DomainType>DOMAIN_LAND</DomainType>
 					</FreePromotionDomains>
@@ -3666,6 +3264,17 @@
 			<Type>TRAIT_GRANDE_ARMEE</Type>
 			<Description>TXT_KEY_TRAIT_GRANDE_ARMEE</Description>
 			<ShortDescription>TXT_KEY_TRAIT_GRANDE_ARMEE_SHORT</ShortDescription>
+			<FreePromotionSets>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_COALITION</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+				</FreePromotionSet>
+			</FreePromotionSets>
 			<StackPromotions>
 				<StackPromotion>
 					<StackUnitClasses>
@@ -3683,17 +3292,6 @@
 					<bStackUnitsToo>1</bStackUnitsToo>
 				</StackPromotion>
 			</StackPromotions>
-			<AttitudeCombatPercents>
-				<AttitudeCombatPercent>
-					<AttitudeType>ATTITUDE_FURIOUS</AttitudeType>
-					<iCombatPercent>20</iCombatPercent>
-				</AttitudeCombatPercent>
-				<AttitudeCombatPercent>
-					<AttitudeType>ATTITUDE_ANNOYED</AttitudeType>
-					<iCombatPercent>10</iCombatPercent>
-				</AttitudeCombatPercent>
-				<iMaxPercent>60</iMaxPercent>
-			</AttitudeCombatPercents>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_YUAN_ULUS</Type>

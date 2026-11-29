@@ -5049,6 +5049,7 @@
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<ConditionalCombat>
 				<iGoldenAgeAdvantage>20</iGoldenAgeAdvantage>
+				<iGoldenAge>10</iGoldenAge>
 			</ConditionalCombat>
 			<Button>,Art/Interface/Buttons/Promotions/Combat1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,8,2</Button>
 		</PromotionInfo>
@@ -5095,6 +5096,7 @@
 			<Description>TXT_KEY_PROMOTION_REVENGE_QUEEN</Description>
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<ConditionalCombat>
+				<iRevenge>25</iRevenge>
 				<iWarWeariness>100</iWarWeariness>
 				<iWarWearinessMax>50</iWarWearinessMax>
 			</ConditionalCombat>
@@ -5124,6 +5126,34 @@
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<bForcedLabor>1</bForcedLabor>
 			<Button>,Art/Interface/Buttons/Promotions/Flanking1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,6,3</Button>
+		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_REVOLUTIONARY_FERVOR</Type>
+			<Description>TXT_KEY_PROMOTION_REVOLUTIONARY_FERVOR</Description>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<ConditionalCombat>
+				<iAnarchy>25</iAnarchy>
+			</ConditionalCombat>
+			<Button>,Art/Interface/Buttons/Promotions/Combat1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,8,2</Button>
+		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_COALITION</Type>
+			<Description>TXT_KEY_PROMOTION_COALITION</Description>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<ConditionalCombat>
+				<AttitudeCombatPercents>
+					<AttitudeCombatPercent>
+						<AttitudeType>ATTITUDE_FURIOUS</AttitudeType>
+						<iCombatPercent>20</iCombatPercent>
+					</AttitudeCombatPercent>
+					<AttitudeCombatPercent>
+						<AttitudeType>ATTITUDE_ANNOYED</AttitudeType>
+						<iCombatPercent>10</iCombatPercent>
+					</AttitudeCombatPercent>
+					<iMaxPercent>60</iMaxPercent>
+				</AttitudeCombatPercents>
+			</ConditionalCombat>
+			<Button>,Art/Interface/Buttons/Promotions/Combat5.dds,Art/Interface/Buttons/Warlords_Atlas_1.dds,5,16</Button>
 		</PromotionInfo>
 	</PromotionInfos>
 </Civ4PromotionInfos>

@@ -102,22 +102,13 @@
 		<Japanese>&#38761;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TRAIT_REVOLUTIONARY_FERVOR</Tag>
+		<Tag>TXT_KEY_PROMOTION_REVOLUTIONARY_FERVOR</Tag>
 		<English>Revolutionary Fervor</English>
 		<French>Revolutionary Fervor</French>
 		<German>Revolutionary Fervor</German>
 		<Italian>Revolutionary Fervor</Italian>
 		<Spanish>Revolutionary Fervor</Spanish>
 		<Japanese>&#38761;&#21629;&#12398;&#29105;&#29378;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TRAIT_REVOLUTIONARY_FERVOR_SHORT</Tag>
-		<English>Fer</English>
-		<French>Fer</French>
-		<German>Fer</German>
-		<Italian>Fer</Italian>
-		<Spanish>Fer</Spanish>
-		<Japanese>&#29105;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_LONGSHIP</Tag>
@@ -919,24 +910,6 @@
 		<Italian>Gol</Italian>
 		<Spanish>Gol</Spanish>
 		<Japanese>&#26628;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TRAIT_GOLDEN_EMPIRE_AGE</Tag>
-		<English>Golden Empire (Golden Age)</English>
-		<French>Golden Empire (Golden Age)</French>
-		<German>Golden Empire (Golden Age)</German>
-		<Italian>Golden Empire (Golden Age)</Italian>
-		<Spanish>Golden Empire (Golden Age)</Spanish>
-		<Japanese>&#40644;&#37329;&#12398;&#24093;&#22269;&#65288;&#40644;&#37329;&#26178;&#20195;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TRAIT_GOLDEN_EMPIRE_AGE_SHORT</Tag>
-		<English>Age</English>
-		<French>Age</French>
-		<German>Age</German>
-		<Italian>Age</Italian>
-		<Spanish>Age</Spanish>
-		<Japanese>&#21191;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_SUN_KING</Tag>
@@ -2188,6 +2161,15 @@
 		<Italian>Grande Armee</Italian>
 		<Spanish>Grande Armee</Spanish>
 		<Japanese>&#22823;&#38520;&#36557;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_COALITION</Tag>
+		<English>Coalitions</English>
+		<French>Coalitions</French>
+		<German>Coalitions</German>
+		<Italian>Coalitions</Italian>
+		<Spanish>Coalitions</Spanish>
+		<Japanese>&#23550;&#20175;&#22823;&#21516;&#30431;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_GRANDE_ARMEE</Tag>
