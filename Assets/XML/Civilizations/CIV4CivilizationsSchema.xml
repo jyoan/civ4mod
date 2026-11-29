@@ -472,7 +472,6 @@
 		<element type="GreatPeopleClassRateModifier" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="iEnemyMoveCost" content="textOnly" dt:type="int"/>
-	<ElementType name="iRevengeCombatPercent" content="textOnly" dt:type="int"/>
 	<ElementType name="CommercePercents" content="eltOnly">
 		<element type="iCommerce" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
@@ -828,7 +827,6 @@
 	<ElementType name="Commerces" content="eltOnly">
 		<element type="iCommerce" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
-	<ElementType name="iDefenseCombatPercent" content="textOnly" dt:type="int"/>
 	<ElementType name="AttitudeCombatPercent" content="eltOnly">
 		<element type="AttitudeType"/>
 		<element type="iCombatPercent"/>
@@ -1478,8 +1476,6 @@
 		<element type="iSummonDuration" minOccurs="0"/>
 		<!-- Combat, war and movement -->
 		<element type="iCombatPercent" minOccurs="0"/>
-		<element type="iDefenseCombatPercent" minOccurs="0"/>
-		<element type="iRevengeCombatPercent" minOccurs="0"/>
 		<element type="AttitudeCombatPercents" minOccurs="0"/>
 		<element type="iAllCityDefense" minOccurs="0"/>
 		<element type="iBombardDefense" minOccurs="0"/>

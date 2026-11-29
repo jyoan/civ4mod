@@ -525,7 +525,6 @@ public:
 	int getTraitCombatPercent();	// added by this mod
 	int getHappinessPerReligion();	// added by this mod
 	int getCommercePerReligion(int /*CommerceTypes*/ eCommerce);	// added by this mod
-	int getTraitDefenseCombatPercent();	// added by this mod
 	int getAttitudeCombatCount(int /*AttitudeTypes*/ eAttitude);	// added by this mod
 	int getAttitudeCombatPercent();	// added by this mod
 	bool isNoForcedCivics();	// added by this mod
@@ -549,7 +548,6 @@ public:
 	int getTraitStateReligionHealth();	// added by this mod
 	int getGreatPeopleClassRateModifier(int iUnitClass);	// added by this mod
 	int getEnemyMoveCostInBorders();	// added by this mod
-	int getRevengeCombatModifier(int ePlayer);	// added by this mod
 	int getWarWearinessAngerPercentAgainst(int ePlayer);	// added by this mod
 	bool isCityConqueredBy(int ePlayer);	// added by this mod
 	int getSpecialBuildingProductionModifier(int eSpecialBuilding);	// added by this mod

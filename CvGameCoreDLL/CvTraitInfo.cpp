@@ -116,7 +116,6 @@ m_iStateReligionUnitProductionModifier(0),
 m_iStateReligionBuildingProductionModifier(0),
 m_iStateReligionFreeExperience(0),
 m_iEnemyMoveCostInBorders(0),
-m_iRevengeCombatPercent(0),
 m_iKnownTechCostModifier(0),
 m_iKnownTechCostLimit(0),
 m_bConquestHeal(false),
@@ -168,7 +167,6 @@ m_bOtherReligionsToCapital(false),
 m_bNoForeignCultureAnger(false),
 m_iWonderGreatPeopleTurns(0),
 m_iWonderProductionCulturePercent(0),
-m_iDefenseCombatPercent(0),
 m_iAttitudeCombatMaxPercent(-1),
 m_paiWorldWonderCommerceChange(NULL),
 m_paiGlobalWorldWonderCommerceChange(NULL),
@@ -996,12 +994,6 @@ int CvTraitInfo::getEnemyMoveCostInBorders() const
 	return m_iEnemyMoveCostInBorders;
 }
 
-// iRevengeCombatPercent (added by this mod): combat % against the players that have conquered a city of the player
-int CvTraitInfo::getRevengeCombatPercent() const
-{
-	return m_iRevengeCombatPercent;
-}
-
 // SpecialBuildingProductionModifiers (added by this mod): production % of the buildings of a special building type
 int CvTraitInfo::getSpecialBuildingProductionModifier(int iSpecialBuilding) const
 {
@@ -1507,12 +1499,6 @@ int CvTraitInfo::getFeatureConversionTo(int i) const
 int CvTraitInfo::getFeatureConversionChance(int i) const
 {
 	return (i > -1 && i < (int)m_aiFeatureConversionChance.size()) ? m_aiFeatureConversionChance[i] : 0;
-}
-
-// iDefenseCombatPercent (added by this mod): combat % of the units of the player when they defend (CvUnit::maxCombatStr)
-int CvTraitInfo::getDefenseCombatPercent() const
-{
-	return m_iDefenseCombatPercent;
 }
 
 // AttitudeCombatPercents (added by this mod): combat % of all the units of the player for each AI player (alive, met, not
@@ -3379,7 +3365,6 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iStateReligionUnitProductionModifier, "iStateReligionUnitProductionModifier");
 	pXML->GetChildXmlValByName(&m_iStateReligionBuildingProductionModifier, "iStateReligionBuildingProductionModifier");
 	pXML->GetChildXmlValByName(&m_iStateReligionFreeExperience, "iStateReligionFreeExperience");
-	pXML->GetChildXmlValByName(&m_iRevengeCombatPercent, "iRevengeCombatPercent");
 	// KnownTechCost: iModifier, iLimit (0 = no limit)
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "KnownTechCost"))
 	{
@@ -3494,7 +3479,6 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
-	pXML->GetChildXmlValByName(&m_iDefenseCombatPercent, "iDefenseCombatPercent");
 	// AttitudeCombatPercents: any number of AttitudeCombatPercent (AttitudeType, iCombatPercent), then iMaxPercent (-1 when
 	// left out). The attitudes are loaded before the traits
 	readTypeValueList(pXML, "AttitudeCombatPercents", "AttitudeCombatPercent", "AttitudeType", "iCombatPercent", NUM_ATTITUDE_TYPES, m_aiAttitudeCombatPercent);

@@ -1993,8 +1993,8 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 				szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_GOLDEN_AGE_ADVANTAGE_MOD", iModifier));
 			}
 
-			// iRevengeCombatPercent of the traits of the attacker's owner (added by this mod)
-			iModifier = GET_PLAYER(pAttacker->getOwnerINLINE()).getRevengeCombatModifier(pDefender->getOwnerINLINE());
+			// ConditionalCombat/iRevenge of the promotions of the attacker (added by this mod)
+			iModifier = pAttacker->getRevengeCombatModifier(pDefender->getOwnerINLINE());
 
 			if (iModifier != 0)
 			{
@@ -2244,13 +2244,13 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 				szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_GOLDEN_AGE_ADVANTAGE_MOD", iModifier));
 			}
 
-			// iDefenseCombatPercent of the traits of the defender's owner (added by this mod)
-			iModifier = GET_PLAYER(pDefender->getOwnerINLINE()).getTraitDefenseCombatPercent();
+			// ConditionalCombat/iDefense of the promotions of the defender (added by this mod)
+			iModifier = pDefender->getDefenseCombatPercent();
 
 			if (iModifier != 0)
 			{
 				szString.append(NEWLINE);
-				szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_TRAIT_DEFENSE_MOD", iModifier));
+				szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_DEFENSE_COMBAT_MOD", iModifier));
 			}
 
 			// Encirclement of the promotions of the defender (added by this mod)
@@ -2262,8 +2262,8 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 				szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_SUPPORT_MOD", iModifier, iEncircleSide, iEncircleRear));
 			}
 
-			// iRevengeCombatPercent of the traits of the defender's owner (added by this mod)
-			iModifier = GET_PLAYER(pDefender->getOwnerINLINE()).getRevengeCombatModifier(pAttacker->getOwnerINLINE());
+			// ConditionalCombat/iRevenge of the promotions of the defender (added by this mod)
+			iModifier = pDefender->getRevengeCombatModifier(pAttacker->getOwnerINLINE());
 
 			if (iModifier != 0)
 			{
@@ -4909,6 +4909,20 @@ void CvGameTextMgr::parsePromotionSpecialEffects(CvWStringBuffer& szBuffer, Prom
 	{
 		szBuffer.append(pcNewline);
 		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_FORMER_MASTER_COMBAT", GC.getPromotionInfo(ePromotion).getFormerMasterCombatPercent()));
+	}
+
+	// ConditionalCombat/iRevenge (added by this mod)
+	if (GC.getPromotionInfo(ePromotion).getRevengeCombatPercent() != 0)
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_REVENGE_COMBAT", GC.getPromotionInfo(ePromotion).getRevengeCombatPercent()));
+	}
+
+	// ConditionalCombat/iDefense (added by this mod)
+	if (GC.getPromotionInfo(ePromotion).getDefenseCombatPercent() != 0)
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_DEFENSE_COMBAT", GC.getPromotionInfo(ePromotion).getDefenseCombatPercent()));
 	}
 
 	// AttackFromTerrains / AttackFromFeatures (added by this mod): the terrains have no Civilopedia link here (TERRAIN_HILL and

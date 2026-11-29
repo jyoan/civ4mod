@@ -584,6 +584,8 @@
 	<ElementType name="iGoldPerStrength" content="textOnly" dt:type="int"/>
 	<ElementType name="bRiverAttack" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iFormerMaster" content="textOnly" dt:type="int"/>
+	<ElementType name="iRevenge" content="textOnly" dt:type="int"/>
+	<ElementType name="iDefense" content="textOnly" dt:type="int"/>
 	<ElementType name="bForcedLabor" content="textOnly" dt:type="boolean"/>
 	<ElementType name="BuildingClassType" content="textOnly"/>
 	<ElementType name="SpecialBuildingType" content="textOnly"/>
@@ -1043,6 +1045,8 @@
 		<element type="iStateReligionCityAttack" minOccurs="0"/>
 		<element type="iStrongerEnemy" minOccurs="0"/>
 		<element type="iFormerMaster" minOccurs="0"/>
+		<element type="iRevenge" minOccurs="0"/>
+		<element type="iDefense" minOccurs="0"/>
 		<element type="Encirclement" minOccurs="0"/>
 		<element type="AttackFromTerrains" minOccurs="0"/>
 		<element type="AttackFromFeatures" minOccurs="0"/>

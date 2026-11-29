@@ -2148,18 +2148,6 @@ int CvPlayer::getEnemyMoveCostInBorders() const
 	return sumTraitValues(&CvTraitInfo::getEnemyMoveCostInBorders);
 }
 
-// iRevengeCombatPercent of the traits (added by this mod): combat % of the units of this player against the units of ePlayer,
-// when ePlayer has ever conquered a city of this player (acquireCity records it)
-int CvPlayer::getRevengeCombatModifier(PlayerTypes ePlayer) const
-{
-	if (ePlayer == NO_PLAYER || ePlayer == getID() || !isCityConqueredBy(ePlayer))
-	{
-		return 0;
-	}
-
-	return sumTraitValues(&CvTraitInfo::getRevengeCombatPercent);
-}
-
 bool CvPlayer::isCityConqueredBy(PlayerTypes ePlayer) const
 {
 	return (ePlayer >= 0 && ePlayer < MAX_PLAYERS) ? m_abCityConqueredBy[ePlayer] : false;
@@ -3526,7 +3514,7 @@ int CvPlayer::getAttitudeCombatPercent() const
 	return iTotal;
 }
 
-// iHappinessPerReligion, CommercePerReligion and iDefenseCombatPercent of the traits (added by this mod)
+// iHappinessPerReligion and CommercePerReligion of the traits (added by this mod)
 int CvPlayer::getHappinessPerReligion() const
 {
 	return sumTraitValues(&CvTraitInfo::getHappinessPerReligion);
@@ -3600,11 +3588,6 @@ int CvPlayer::getFeatureConversionChance(FeatureTypes eFrom, FeatureTypes eTo) c
 	}
 
 	return iChance;
-}
-
-int CvPlayer::getTraitDefenseCombatPercent() const
-{
-	return sumTraitValues(&CvTraitInfo::getDefenseCombatPercent);
 }
 
 // WorldWonderCommerceChanges and GlobalWorldWonderCommerceChanges of the traits (added by this mod): CvCity::getTraitWorldWonderCommerce

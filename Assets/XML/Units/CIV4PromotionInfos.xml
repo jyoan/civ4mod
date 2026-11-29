@@ -4495,6 +4495,8 @@
 				<iGoldenAgeAdvantage>20</iGoldenAgeAdvantage>
 				<iStateReligionCityAttack>30</iStateReligionCityAttack>
 				<iStrongerEnemy>20</iStrongerEnemy>
+				<iRevenge>25</iRevenge>
+				<iDefense>10</iDefense>
 				<AttackFromTerrains>
 					<AttackFromTerrain>
 						<TerrainType>TERRAIN_HILL</TerrainType>

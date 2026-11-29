@@ -116,15 +116,6 @@
 - 経路探索も同じ。
 - 説明文は `TXT_KEY_TRAIT_ENEMY_MOVE_COST_IN_BORDERS`
 
-## `TraitInfo/iRevengeCombatPercent`
-
-- ファイル: `CIV4TraitInfos.xml`
-- 自分の都市を一度でも征服したことのあるプレイヤーのユニットと戦うときの戦闘力 %。
-- 征服（`acquireCity` の `bConquest`）で都市を失ったとき、失った側の `CvPlayer` に奪った相手を記録する（`m_abCityConqueredBy`、セーブする。uiFlag 11。取り返しても消えない）。
-- 攻撃でも防御でも効く（`CvUnit::maxCombatStr` の防御側の計算で、両方の持ち主の分を足し引きする）。
-- 戦闘の勝率の内訳に「復讐（志向）」の行（`TXT_KEY_COMBAT_PLOT_REVENGE_MOD`）。
-- 説明文は `TXT_KEY_TRAIT_REVENGE_COMBAT`
-
 ## `TraitInfo/Conquest/bHeal`
 
 - ファイル: `CIV4TraitInfos.xml`
@@ -161,17 +152,15 @@
 - 説明文 `TXT_KEY_TRAIT_COMBAT_PERCENT`（「全ユニットの戦闘力+25%」）。
 - Python は `CyPlayer.getTraitCombatPercent()`、`CvTraitInfo.getCombatPercent()`
 
-## `TraitInfo/iDefenseCombatPercent`、`iEnemyWarWearinessModifier`
+## `TraitInfo/iEnemyWarWearinessModifier`
 
 - ファイル: `CIV4TraitInfos.xml`
 - ガンジーの「非暴力不服従」。
-- `iDefenseCombatPercent`: そのプレイヤーのユニットが防衛するときの戦闘力 ○%（`CvUnit::maxCombatStr` の防衛側の補正。志向の値の合計 `CvPlayer::getTraitDefenseCombatPercent`、その都度合計する）。
-- 戦闘の勝率の説明の防衛側に「防衛（志向）」の行（`TXT_KEY_COMBAT_PLOT_TRAIT_DEFENSE_MOD`）。
+- 防衛時の戦闘力（旧 `iDefenseCombatPercent`）は 2026-11-29 に昇進の `ConditionalCombat/iDefense` に移した。
 - `iEnemyWarWearinessModifier`（建物の同名タグと同じ。ゼウス像）: そのプレイヤーのチームと交戦中のチームが、このチームとの戦争で受ける厭戦感情 ○%。
 - BtS のチームの値（`CvTeam::changeEnemyWarWearinessModifier`。セーブに入る）に `processTrait` で足し引きする。
 - 永久同盟でチームが変わるときは、志向の分も新しいチームへ移す（`CvPlayer::setTeam`）。
-- 説明文は `TXT_KEY_TRAIT_DEFENSE_COMBAT_PERCENT`、建物の `TXT_KEY_BUILDING_ENEMY_WAR_WEAR`。
-- Python は `CyPlayer.getTraitDefenseCombatPercent()`、`CvTraitInfo` の同名の関数
+- 説明文は建物の `TXT_KEY_BUILDING_ENEMY_WAR_WEAR`。
 
 ## `TraitInfo/iMaxExperienceAfterUpgrade`、`iExpOutsideBordersChange`
 

@@ -2336,11 +2336,6 @@ int CyPlayer::getCommercePerReligion(int /*CommerceTypes*/ eCommerce)
 	return m_pPlayer ? m_pPlayer->getCommercePerReligion((CommerceTypes)eCommerce) : 0;
 }
 
-int CyPlayer::getTraitDefenseCombatPercent()
-{
-	return m_pPlayer ? m_pPlayer->getTraitDefenseCombatPercent() : 0;
-}
-
 int CyPlayer::getAttitudeCombatCount(int /*AttitudeTypes*/ eAttitude)
 {
 	return m_pPlayer ? m_pPlayer->getAttitudeCombatCount((AttitudeTypes)eAttitude) : 0;
@@ -2466,11 +2461,6 @@ int CyPlayer::getGreatPeopleClassRateModifier(int iUnitClass)
 int CyPlayer::getEnemyMoveCostInBorders()
 {
 	return m_pPlayer ? m_pPlayer->getEnemyMoveCostInBorders() : 0;
-}
-
-int CyPlayer::getRevengeCombatModifier(int ePlayer)
-{
-	return m_pPlayer ? m_pPlayer->getRevengeCombatModifier((PlayerTypes)ePlayer) : 0;
 }
 
 int CyPlayer::getWarWearinessAngerPercentAgainst(int ePlayer)

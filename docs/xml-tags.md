@@ -144,3 +144,10 @@
   - `TechHealthChanges` → `TechChanges/Health`
   - `TechSpecialistChanges` → `TechChanges/Specialists`
 - ユニット: 建物の `CityPrereqs` と同じ（`PrereqOrImprovements` までの 7 つ）
+
+## 志向から昇進に移したタグ（2026-11-29〜）
+
+志向の戦闘のタグは昇進のタグにし、志向が `FreePromotionSets` で配る（兵科・領域で絞れ、ほかの Info からも配れる）。志向の側のタグは削除した。
+
+- `TraitInfo/iRevengeCombatPercent` → `PromotionInfo/ConditionalCombat/iRevenge`
+- `TraitInfo/iDefenseCombatPercent` → `PromotionInfo/ConditionalCombat/iDefense`

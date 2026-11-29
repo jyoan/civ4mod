@@ -1954,6 +1954,8 @@ m_iWarWearinessCombatMaxPercent(0),
 m_iStrongerEnemyCombatPercent(0),
 m_iCombatGoldPerStrength(0),
 m_iFormerMasterCombatPercent(0),
+m_iRevengeCombatPercent(0),
+m_iDefenseCombatPercent(0),
 m_bRiverAttack(false),
 m_bForcedLabor(false),
 m_iRiverCrossingDamagePercent(0),
@@ -2573,6 +2575,18 @@ int CvPromotionInfo::getStrongerEnemyCombatPercent() const
 int CvPromotionInfo::getFormerMasterCombatPercent() const
 {
 	return m_iFormerMasterCombatPercent;
+}
+
+// ConditionalCombat/iRevenge (added by this mod): see CvUnit::getRevengeCombatModifier
+int CvPromotionInfo::getRevengeCombatPercent() const
+{
+	return m_iRevengeCombatPercent;
+}
+
+// ConditionalCombat/iDefense (added by this mod): see CvUnit::maxCombatStr
+int CvPromotionInfo::getDefenseCombatPercent() const
+{
+	return m_iDefenseCombatPercent;
 }
 
 // iCombatGoldPerStrength (added by this mod): see CvUnit::doCombatResultPromotions
@@ -3301,13 +3315,22 @@ void CvPromotionInfo::read(FDataStreamBase* stream)
 	{
 		stream->Read(&m_bForcedLabor);
 	}
+
+	// uiFlag < 26: cache written before ConditionalCombat/iRevenge and iDefense existed
+	m_iRevengeCombatPercent = 0;
+	m_iDefenseCombatPercent = 0;
+	if (uiFlag > 25)
+	{
+		stream->Read(&m_iRevengeCombatPercent);
+		stream->Read(&m_iDefenseCombatPercent);
+	}
 }
 
 void CvPromotionInfo::write(FDataStreamBase* stream)
 {
 	CvHotkeyInfo::write(stream);
 
-	uint uiFlag = 25;	// 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor (added by this mod)
+	uint uiFlag = 26;	// 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent (added by this mod)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iLayerAnimationPath);			
@@ -3463,6 +3486,8 @@ void CvPromotionInfo::write(FDataStreamBase* stream)
 	stream->Write(m_bRiverAttack);
 	stream->Write(m_iFormerMasterCombatPercent);
 	stream->Write(m_bForcedLabor);
+	stream->Write(m_iRevengeCombatPercent);
+	stream->Write(m_iDefenseCombatPercent);
 }
 
 // Reads a list like <BonusAffinities> (szListTag): any number of szItemTag with szTypeTag and the number szValueTag. The
@@ -3716,6 +3741,8 @@ bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iStateReligionCityAttack, "iStateReligionCityAttack");
 		pXML->GetChildXmlValByName(&m_iStrongerEnemyCombatPercent, "iStrongerEnemy");
 		pXML->GetChildXmlValByName(&m_iFormerMasterCombatPercent, "iFormerMaster");
+		pXML->GetChildXmlValByName(&m_iRevengeCombatPercent, "iRevenge");
+		pXML->GetChildXmlValByName(&m_iDefenseCombatPercent, "iDefense");
 		// Encirclement: iSidePercent, iRearPercent, iMaxUnitsPerPlot
 		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Encirclement"))
 		{

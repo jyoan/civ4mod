@@ -993,8 +993,6 @@
 				</FreePromotionSet>
 			</FreePromotionSets>
 			<iSummonDuration>1</iSummonDuration>
-			<iDefenseCombatPercent>10</iDefenseCombatPercent>
-			<iRevengeCombatPercent>25</iRevengeCombatPercent>
 			<AttitudeCombatPercents>
 				<AttitudeCombatPercent>
 					<AttitudeType>ATTITUDE_FURIOUS</AttitudeType>

@@ -352,6 +352,8 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iWarWearinessCombatMaxPercent = 0;
 	m_iStrongerEnemyCombatPercent = 0;
 	m_iFormerMasterCombatPercent = 0;
+	m_iRevengeCombatPercent = 0;
+	m_iDefenseCombatPercent = 0;
 	m_iNoDamagePenaltyCount = 0;
 	m_iHiddenNationalityCount = 0;
 	m_iExtraCityAttackPercent = 0;
@@ -10387,15 +10389,15 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 			iTempModifier += getGoldenAgeAdvantageCombatModifier(pAttacker->getOwnerINLINE());
 			iTempModifier -= pAttacker->getGoldenAgeAdvantageCombatModifier(getOwnerINLINE());
 
-			// iDefenseCombatPercent of the traits of the owner of this unit, the defender (added by this mod)
-			iTempModifier += GET_PLAYER(getOwnerINLINE()).getTraitDefenseCombatPercent();
+			// ConditionalCombat/iDefense of the promotions of this unit, the defender (added by this mod)
+			iTempModifier += getDefenseCombatPercent();
 
 			// Encirclement of the promotions of this unit, the defender: its units around itself (added by this mod)
 			iTempModifier += getEncirclementPercent(pAttackedPlot, pAttacker->plot());
 
-			// iRevengeCombatPercent of the traits of both owners (added by this mod)
-			iTempModifier += GET_PLAYER(getOwnerINLINE()).getRevengeCombatModifier(pAttacker->getOwnerINLINE());
-			iTempModifier -= GET_PLAYER(pAttacker->getOwnerINLINE()).getRevengeCombatModifier(getOwnerINLINE());
+			// ConditionalCombat/iRevenge of the promotions of both units (added by this mod)
+			iTempModifier += getRevengeCombatModifier(pAttacker->getOwnerINLINE());
+			iTempModifier -= pAttacker->getRevengeCombatModifier(getOwnerINLINE());
 
 			// iWarWearinessCombatPercent and iStrongerEnemyCombatPercent of the promotions of both units (added by this mod)
 			iTempModifier += getWarWearinessCombatModifier(pAttacker->getOwnerINLINE());
@@ -11380,6 +11382,8 @@ void CvUnit::updatePromotionCounts()
 	m_iWarWearinessCombatMaxPercent = sumPromotionValues(&CvPromotionInfo::getWarWearinessCombatMaxPercent);
 	m_iStrongerEnemyCombatPercent = sumPromotionValues(&CvPromotionInfo::getStrongerEnemyCombatPercent);
 	m_iFormerMasterCombatPercent = sumPromotionValues(&CvPromotionInfo::getFormerMasterCombatPercent);
+	m_iRevengeCombatPercent = sumPromotionValues(&CvPromotionInfo::getRevengeCombatPercent);
+	m_iDefenseCombatPercent = sumPromotionValues(&CvPromotionInfo::getDefenseCombatPercent);
 	m_iNoDamagePenaltyCount = countPromotions(&CvPromotionInfo::isNoDamagePenalty);
 	m_iHiddenNationalityCount = countPromotions(&CvPromotionInfo::isHiddenNationality);
 
@@ -11643,6 +11647,24 @@ int CvUnit::getFormerMasterCombatModifier(PlayerTypes ePlayer) const
 	}
 
 	return GET_TEAM(getTeam()).isMasterOrFormerMaster(GET_PLAYER(ePlayer).getTeam()) ? m_iFormerMasterCombatPercent : 0;
+}
+
+// ConditionalCombat/iRevenge of the promotions (added by this mod): combat % against the units of ePlayer when ePlayer has
+// ever conquered a city of the owner (CvPlayer::isCityConqueredBy, recorded by acquireCity)
+int CvUnit::getRevengeCombatModifier(PlayerTypes ePlayer) const
+{
+	if (m_iRevengeCombatPercent == 0 || getOwnerINLINE() == NO_PLAYER || ePlayer == NO_PLAYER || ePlayer == getOwnerINLINE())
+	{
+		return 0;
+	}
+
+	return GET_PLAYER(getOwnerINLINE()).isCityConqueredBy(ePlayer) ? m_iRevengeCombatPercent : 0;
+}
+
+// ConditionalCombat/iDefense of the promotions (added by this mod): combat % when this unit defends (CvUnit::maxCombatStr)
+int CvUnit::getDefenseCombatPercent() const
+{
+	return m_iDefenseCombatPercent;
 }
 
 // Encirclement of the promotions (added by this mod): around pCenter, the units of the team of this unit that can fight,
@@ -14677,6 +14699,8 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 		m_iWarWearinessCombatMaxPercent += GC.getPromotionInfo(eIndex).getWarWearinessCombatMaxPercent() * iChange;
 		m_iStrongerEnemyCombatPercent += GC.getPromotionInfo(eIndex).getStrongerEnemyCombatPercent() * iChange;
 		m_iFormerMasterCombatPercent += GC.getPromotionInfo(eIndex).getFormerMasterCombatPercent() * iChange;
+		m_iRevengeCombatPercent += GC.getPromotionInfo(eIndex).getRevengeCombatPercent() * iChange;
+		m_iDefenseCombatPercent += GC.getPromotionInfo(eIndex).getDefenseCombatPercent() * iChange;
 		m_iNoDamagePenaltyCount += (GC.getPromotionInfo(eIndex).isNoDamagePenalty() ? iChange : 0);
 
 		// BonusAffinities (added by this mod)

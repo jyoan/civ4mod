@@ -1997,7 +1997,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	{
 		learnConquestUniques(pOldCity->getOwnerINLINE());
 
-		// iRevengeCombatPercent of the traits of the old owner (added by this mod)
+		// ConditionalCombat/iRevenge of the promotions of the old owner's units (added by this mod)
 		GET_PLAYER(pOldCity->getOwnerINLINE()).setCityConqueredBy(getID(), true);
 	}
 
@@ -18775,7 +18775,7 @@ void CvPlayer::read(FDataStreamBase* pStream)
 		pStream->Read(GC.getNumBuildingClassInfos(), m_paiLearnedBuilding);
 	}
 
-	// iRevengeCombatPercent of the traits (uiFlag 11)
+	// the players that have conquered a city of this player, for ConditionalCombat/iRevenge of the promotions (uiFlag 11)
 	if (uiFlag > 10)
 	{
 		pStream->Read(MAX_PLAYERS, m_abCityConqueredBy);

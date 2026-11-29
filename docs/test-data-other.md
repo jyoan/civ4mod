@@ -381,6 +381,7 @@
 - 国教が違う文明との戦闘で戦闘力 +20%（`ConditionalCombat/iOtherReligion`）、自国の国教が広まった都市への攻撃 +30%（`ConditionalCombat/iStateReligionCityAttack`）。
 - 自国が黄金期のとき、黄金期でない文明との戦闘で戦闘力 +20%（`ConditionalCombat/iGoldenAgeAdvantage`。2026-11-26）。
 - 2026-11-28 の分: 丘陵から攻撃すると +50%（`ConditionalCombat/AttackFromTerrains` の `TERRAIN_HILL`）、森から攻撃すると +25%（`ConditionalCombat/AttackFromFeatures`）。森の丘陵からなら +75%。検証用資源 1 つにつき戦闘力 +10%、最大 +20%（`ConditionalCombat/BonusCombatPercents`・`ConditionalCombat/iBonusCombatMaxPercent`）。相手との厭戦感情が生むはずの不満の割合 1% につき、その相手との戦闘力 +1%、最大 +50%（`ConditionalCombat/iWarWeariness`・`ConditionalCombat/iWarWearinessMax`）。軍事力が自分より上の文明との戦闘力 +20%（`ConditionalCombat/iStrongerEnemy`）。
+- 2026-11-29 の分（志向の検証用データから移した）: 自国の都市を征服した相手との戦闘力 +25%（`ConditionalCombat/iRevenge`）、防衛時の戦闘力 +10%（`ConditionalCombat/iDefense`）。
 - 勝つたびに、倒したユニットの基本の戦闘力 × 2 の金（`CombatSpoils/iGoldPerStrength` 200。標準の速度。2026-11-28）。
 - 国境を開いていない他国の領土にも入れる（`bRivalTerritory`）
 

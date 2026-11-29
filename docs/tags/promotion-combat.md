@@ -145,3 +145,22 @@
 - 勝率の内訳に `TXT_KEY_COMBAT_PLOT_FORMER_MASTER_MOD`、昇進の説明に `TXT_KEY_PROMOTION_FORMER_MASTER_COMBAT`。
 - Python は `CvPromotionInfo.getFormerMasterCombatPercent()`、`CyUnit.getFormerMasterCombatModifier(ePlayer)`、`CyTeam.isFormerMaster(eTeam)`・`isMasterOrFormerMaster(eTeam)`。
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=24`
+
+### `PromotionInfo/ConditionalCombat/iRevenge`
+
+- ファイル: `CIV4PromotionInfos.xml`
+- 持ち主の都市を一度でも征服したことのあるプレイヤーのユニットとの戦闘力 %（2026-11-29 に志向の `iRevengeCombatPercent` から移した。ブーディカ）。
+- 征服（`acquireCity` の `bConquest`）で都市を失ったとき、失った側の `CvPlayer` に奪った相手を記録する（`m_abCityConqueredBy`、`isCityConqueredBy`。セーブする、`CvPlayer` の uiFlag 11。取り返しても消えない）。
+- 持っている昇進の合計（`CvUnit::getRevengeCombatModifier`）。攻撃・防御のどちらでも効く。
+- 勝率の内訳に `TXT_KEY_COMBAT_PLOT_REVENGE_MOD`（「復讐」）、昇進の説明に `TXT_KEY_PROMOTION_REVENGE_COMBAT`。
+- Python は `CvPromotionInfo.getRevengeCombatPercent()`、`CyUnit.getRevengeCombatModifier(ePlayer)`、`CyPlayer.isCityConqueredBy(ePlayer)`。
+- キャッシュの形式: `CvPromotionInfo` `uiFlag=26`
+
+### `PromotionInfo/ConditionalCombat/iDefense`
+
+- ファイル: `CIV4PromotionInfos.xml`
+- そのユニットが防衛するときの戦闘力 %（2026-11-29 に志向の `iDefenseCombatPercent` から移した）。
+- 持っている昇進の合計（`CvUnit::getDefenseCombatPercent`）。`CvUnit::maxCombatStr` の防衛側の補正。
+- 勝率の内訳の防衛側に `TXT_KEY_COMBAT_PLOT_DEFENSE_COMBAT_MOD`（「防衛」）、昇進の説明に `TXT_KEY_PROMOTION_DEFENSE_COMBAT`。
+- Python は `CvPromotionInfo.getDefenseCombatPercent()`、`CyUnit.getDefenseCombatPercent()`。
+- キャッシュの形式: `CvPromotionInfo` `uiFlag=26`

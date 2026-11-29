@@ -543,6 +543,24 @@
 		<Japanese>[ICON_BULLET]&#29694;&#22312;&#12539;&#12363;&#12388;&#12390;&#12398;&#23447;&#20027;&#22269;&#12392;&#12398;&#25126;&#38360;&#12391;[ICON_STRENGTH] %D1%%</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_REVENGE_COMBAT</Tag>
+		<English>[ICON_BULLET]%D1%% [ICON_STRENGTH] against civilizations that have conquered a city of yours</English>
+		<French>[ICON_BULLET]%D1%% [ICON_STRENGTH] against civilizations that have conquered a city of yours</French>
+		<German>[ICON_BULLET]%D1%% [ICON_STRENGTH] against civilizations that have conquered a city of yours</German>
+		<Italian>[ICON_BULLET]%D1%% [ICON_STRENGTH] against civilizations that have conquered a city of yours</Italian>
+		<Spanish>[ICON_BULLET]%D1%% [ICON_STRENGTH] against civilizations that have conquered a city of yours</Spanish>
+		<Japanese>[ICON_BULLET]&#33258;&#22269;&#12398;&#37117;&#24066;&#12434;&#24449;&#26381;&#12375;&#12383;&#12371;&#12392;&#12398;&#12354;&#12427;&#25991;&#26126;&#12392;&#12398;&#25126;&#38360;&#12391;[ICON_STRENGTH] %D1%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_DEFENSE_COMBAT</Tag>
+		<English>[ICON_BULLET]%D1_Percent%% Strength when defending</English>
+		<French>[ICON_BULLET]%D1_Percent%% Strength when defending</French>
+		<German>[ICON_BULLET]%D1_Percent%% Strength when defending</German>
+		<Italian>[ICON_BULLET]%D1_Percent%% Strength when defending</Italian>
+		<Spanish>[ICON_BULLET]%D1_Percent%% Strength when defending</Spanish>
+		<Japanese>[ICON_BULLET]&#38450;&#34907;&#26178;&#12398;&#25126;&#38360;&#21147;%D1_Percent%%</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_RIVER_ATTACK</Tag>
 		<English>[ICON_BULLET]Can attack and capture land units on river plots</English>
 		<French>[ICON_BULLET]Can attack and capture land units on river plots</French>
