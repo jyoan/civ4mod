@@ -537,6 +537,8 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_eOwner = eOwner;
 	m_ePreviousOwner = NO_PLAYER;
 	m_eOriginalOwner = eOwner;
+	m_eFormerCapitalOwner = NO_PLAYER;
+	m_bAcquiredByConquest = false;
 	m_eCultureLevel = NO_CULTURELEVEL;
 	m_iCultureRange = NO_CULTURELEVEL;
 	m_eHurriedUnit = NO_UNIT;
@@ -3495,6 +3497,9 @@ int CvCity::getProductionModifier(BuildingTypes eBuilding) const
 	// CityPlotBuildingProductionModifiers of the traits of the owner (added by this mod)
 	iMultiplier += getCityPlotBuildingProductionModifier(eBuilding);
 
+	// FormerCapitalBuildingProductionModifiers of the traits of the owner (added by this mod)
+	iMultiplier += getFormerCapitalBuildingProductionModifier(eBuilding);
+
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                       05/10/10                             jdog5000         */
 /*                                                                                              */
@@ -3664,6 +3669,18 @@ int CvCity::getCapitalBuildingProductionModifier(BuildingTypes eBuilding) const
 	}
 
 	return GET_PLAYER(getOwnerINLINE()).getCapitalBuildingProductionModifier();
+}
+
+// FormerCapitalBuildingProductionModifiers of the traits of the owner (added by this mod): in a city that was the capital of
+// another player (isFormerForeignCapital)
+int CvCity::getFormerCapitalBuildingProductionModifier(BuildingTypes eBuilding) const
+{
+	if (eBuilding == NO_BUILDING || !isFormerForeignCapital())
+	{
+		return 0;
+	}
+
+	return GET_PLAYER(getOwnerINLINE()).getFormerCapitalBuildingProductionModifier((BuildingClassTypes)GC.getBuildingInfo(eBuilding).getBuildingClassType());
 }
 
 
@@ -8922,6 +8939,37 @@ PlayerTypes CvCity::getOriginalOwner() const
 void CvCity::setOriginalOwner(PlayerTypes eNewValue)
 {
 	m_eOriginalOwner = eNewValue;
+}
+
+// The last player whose capital this city was (added by this mod): set by CvPlayer::setCapitalCity and carried over by
+// CvPlayer::acquireCity. Saves made before it existed know only the capitals moved after loading
+PlayerTypes CvCity::getFormerCapitalOwner() const
+{
+	return m_eFormerCapitalOwner;
+}
+
+void CvCity::setFormerCapitalOwner(PlayerTypes eNewValue)
+{
+	m_eFormerCapitalOwner = eNewValue;
+}
+
+// A city that was the capital of a player other than the owner (FormerCapitalBuildingProductionModifiers of the traits,
+// added by this mod). The capital the owner itself left does not count
+bool CvCity::isFormerForeignCapital() const
+{
+	return (m_eFormerCapitalOwner != NO_PLAYER && m_eFormerCapitalOwner != getOwnerINLINE());
+}
+
+// Whether the owner took the city by conquest, not by trade, gift or culture (Liberation of the traits, added by this mod).
+// Set by CvPlayer::acquireCity; a liberated city goes to the new owner by trade, so liberating it again gives nothing
+bool CvCity::isAcquiredByConquest() const
+{
+	return m_bAcquiredByConquest;
+}
+
+void CvCity::setAcquiredByConquest(bool bNewValue)
+{
+	m_bAcquiredByConquest = bNewValue;
 }
 
 
@@ -14489,6 +14537,15 @@ void CvCity::read(FDataStreamBase* pStream)
 		pStream->Read(&m_iImprovementProduction);
 	}
 
+	// uiFlag < 8: saved before m_eFormerCapitalOwner and m_bAcquiredByConquest existed (added by this mod)
+	m_eFormerCapitalOwner = NO_PLAYER;
+	m_bAcquiredByConquest = false;
+	if (uiFlag > 7)
+	{
+		pStream->Read((int*)&m_eFormerCapitalOwner);
+		pStream->Read(&m_bAcquiredByConquest);
+	}
+
 	// not saved (added by this mod): the wonder in production when the game was saved counts as announced
 	m_eRevealedWonderProduction = getProductionBuilding();
 	if (m_eRevealedWonderProduction != NO_BUILDING && !isWorldWonderClass((BuildingClassTypes)GC.getBuildingInfo(m_eRevealedWonderProduction).getBuildingClassType()))
@@ -14548,7 +14605,7 @@ void CvCity::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag=7;	// 1: plot radius, 2: m_aiDynamicBuildingYield, 3: m_paiBuildingChangeSpecialist, 4: m_aiAngryYield, m_aiUnhealthyYield, m_aiAngryCommerce, m_aiUnhealthyCommerce, 5: m_iCultureRange, 6: m_eHurriedUnit, m_eHurriedUnitHurry, 7: m_iImprovementProduction (added by this mod)
+	uint uiFlag=8;	// 8: m_eFormerCapitalOwner, m_bAcquiredByConquest, 1: plot radius, 2: m_aiDynamicBuildingYield, 3: m_paiBuildingChangeSpecialist, 4: m_aiAngryYield, m_aiUnhealthyYield, m_aiAngryCommerce, m_aiUnhealthyCommerce, 5: m_iCultureRange, 6: m_eHurriedUnit, m_eHurriedUnitHurry, 7: m_iImprovementProduction (added by this mod)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iID);
@@ -14775,6 +14832,8 @@ void CvCity::write(FDataStreamBase* pStream)
 	pStream->Write(m_eHurriedUnit);
 	pStream->Write(m_eHurriedUnitHurry);
 	pStream->Write(m_iImprovementProduction);
+	pStream->Write(m_eFormerCapitalOwner);
+	pStream->Write(m_bAcquiredByConquest);
 }
 
 
@@ -16082,6 +16141,9 @@ void CvCity::liberate(bool bConquest)
 
 	if (NO_PLAYER != ePlayer)
 	{
+		// Liberation of the traits of the owner (added by this mod): only for a city the owner took by conquest. Read before
+		// acquireCity deletes this city
+		bool bLiberationTraits = isAcquiredByConquest();
 		int iOldOwnerCulture = getCultureTimes100(eOwner);
 		int iOldMasterLand = 0;
 		int iOldVassalLand = 0;
@@ -16106,6 +16168,11 @@ void CvCity::liberate(bool bConquest)
 
 		GET_PLAYER(ePlayer).acquireCity(this, false, true, true);
 		GET_PLAYER(ePlayer).AI_changeMemoryCount(eOwner, MEMORY_LIBERATED_CITIES, 1);
+
+		if (bLiberationTraits)
+		{
+			GET_PLAYER(eOwner).doLiberationTraits(ePlayer);	// added by this mod
+		}
 
 		if (GET_TEAM(GET_PLAYER(ePlayer).getTeam()).isVassal(GET_PLAYER(eOwner).getTeam()))
 		{

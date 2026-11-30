@@ -500,6 +500,21 @@
 	<ElementType name="CityPlotBuildingProductionModifiers" content="eltOnly">
 		<element type="CityPlotBuildingProductionModifier" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="iMaxChange" content="textOnly" dt:type="int"/>
+	<ElementType name="NationalWonderMaxChange" content="eltOnly">
+		<element type="BuildingClassType"/>
+		<element type="iMaxChange"/>
+	</ElementType>
+	<ElementType name="NationalWonderMaxChanges" content="eltOnly">
+		<element type="NationalWonderMaxChange" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="FormerCapitalBuildingProductionModifier" content="eltOnly">
+		<element type="BuildingClassType"/>
+		<element type="iProductionModifier"/>
+	</ElementType>
+	<ElementType name="FormerCapitalBuildingProductionModifiers" content="eltOnly">
+		<element type="FormerCapitalBuildingProductionModifier" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="iWonderGreatPeopleTurns" content="textOnly" dt:type="int"/>
 	<ElementType name="iWonderProductionCulturePercent" content="textOnly" dt:type="int"/>
 	<ElementType name="ConvertFeatureType" content="textOnly"/>
@@ -619,6 +634,11 @@
 		<element type="iGoldPercent" minOccurs="0"/>
 		<element type="iAttitudeChange" minOccurs="0"/>
 		<element type="iAttitudeLimit" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="iGreatGenerals" content="textOnly" dt:type="int"/>
+	<ElementType name="Liberation" content="eltOnly">
+		<element type="iGreatGenerals" minOccurs="0"/>
+		<element type="iAttitudeChange" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="iRouteMovementModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="HurryType" content="textOnly"/>
@@ -1384,6 +1404,8 @@
 		<element type="SpecialBuildingProductionModifiers" minOccurs="0"/>
 		<element type="SpecialBuildingNotRequireds" minOccurs="0"/>
 		<element type="CityPlotBuildingProductionModifiers" minOccurs="0"/>
+		<element type="NationalWonderMaxChanges" minOccurs="0"/>
+		<element type="FormerCapitalBuildingProductionModifiers" minOccurs="0"/>
 		<element type="iMaxNationalWondersPerCity" minOccurs="0"/>
 		<element type="iMaxNationalWondersPerCityForOCC" minOccurs="0"/>
 		<element type="iWonderGreatPeopleTurns" minOccurs="0"/>
@@ -1489,6 +1511,7 @@
 		<element type="PeaceAnger" minOccurs="0"/>
 		<element type="Deals" minOccurs="0"/>
 		<element type="LendLease" minOccurs="0"/>
+		<element type="Liberation" minOccurs="0"/>
 		<element type="bHumanCanBeVassal" minOccurs="0"/>
 		<element type="FoundingVassal" minOccurs="0"/>
 		<element type="FoundingOverlord" minOccurs="0"/>

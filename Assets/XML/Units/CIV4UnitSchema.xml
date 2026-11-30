@@ -935,6 +935,7 @@
 	<ElementType name="iOtherReligion" content="textOnly" dt:type="int"/>
 	<ElementType name="iGoldenAgeAdvantage" content="textOnly" dt:type="int"/>
 	<ElementType name="iStateReligionCityAttack" content="textOnly" dt:type="int"/>
+	<ElementType name="iConqueredCityAttack" content="textOnly" dt:type="int"/>
 	<ElementType name="iDamagePercent" content="textOnly" dt:type="int"/>
 	<ElementType name="iExtraMoveCost" content="textOnly" dt:type="int"/>
 	<ElementType name="bRemoveFeature" content="textOnly" dt:type="boolean"/>
@@ -1055,6 +1056,7 @@
 		<element type="iOtherReligion" minOccurs="0"/>
 		<element type="iGoldenAgeAdvantage" minOccurs="0"/>
 		<element type="iStateReligionCityAttack" minOccurs="0"/>
+		<element type="iConqueredCityAttack" minOccurs="0"/>
 		<element type="iStrongerEnemy" minOccurs="0"/>
 		<element type="iFormerMaster" minOccurs="0"/>
 		<element type="iRevenge" minOccurs="0"/>

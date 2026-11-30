@@ -128,6 +128,7 @@ public:
 	int getCapitalBuildingProductionModifier(BuildingTypes eBuilding) const;	// added by this mod
 	int countCityPlots(TerrainTypes eTerrain, FeatureTypes eFeature) const;	// added by this mod. Exposed to Python
 	int getCityPlotBuildingProductionModifier(BuildingTypes eBuilding) const;	// added by this mod. Exposed to Python
+	int getFormerCapitalBuildingProductionModifier(BuildingTypes eBuilding) const;	// added by this mod. Exposed to Python
 	void doWonderCompletedTraits(BuildingTypes eBuilding, int iProductionNeeded);	// added by this mod
 	int getProductionModifier(ProjectTypes eProject) const;												// Exposed to Python
 
@@ -634,6 +635,12 @@ public:
 
 	PlayerTypes getOriginalOwner() const;																	// Exposed to Python
 	void setOriginalOwner(PlayerTypes eNewValue);
+
+	PlayerTypes getFormerCapitalOwner() const;	// Exposed to Python: the last player whose capital this city was (added by this mod)
+	void setFormerCapitalOwner(PlayerTypes eNewValue);	// added by this mod
+	bool isFormerForeignCapital() const;	// Exposed to Python: the capital of a player other than the owner (added by this mod)
+	bool isAcquiredByConquest() const;	// Exposed to Python: the owner took the city by conquest (added by this mod)
+	void setAcquiredByConquest(bool bNewValue);	// added by this mod
 
 	CultureLevelTypes getCultureLevel() const;														// Exposed to Python
 	int getCultureRange() const;																// Exposed to Python: how far the borders reach (added by this mod)
@@ -1142,6 +1149,8 @@ protected:
 	PlayerTypes m_eOwner;
 	PlayerTypes m_ePreviousOwner;
 	PlayerTypes m_eOriginalOwner;
+	PlayerTypes m_eFormerCapitalOwner;	// the last player that had this city as its capital, NO_PLAYER if none (added by this mod)
+	bool m_bAcquiredByConquest;	// the owner took the city by conquest (Liberation of the traits, added by this mod)
 	CultureLevelTypes m_eCultureLevel;
 	int m_iCultureRange;	// the culture level with iCultureRangeChange of the owner, as counted in the plots (added by this mod)
 	BuildingTypes m_eRevealedWonderProduction;	// the world wonder of the production at the last check, not saved (bRevealWonderProduction, added by this mod)

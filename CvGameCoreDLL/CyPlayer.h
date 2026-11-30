@@ -522,6 +522,8 @@ public:
 	int getTechCostModifier();	// added by this mod
 	int getAttitudeChange();	// added by this mod
 	int getDenounceAttitudeChange();	// added by this mod
+	int getLiberationAttitude(int /*PlayerTypes*/ ePlayer);	// added by this mod
+	int getMaxPlayerBuildingClassInstances(int /*BuildingClassTypes*/ eBuildingClass);	// added by this mod
 	int getRouteMovementModifierInBorders();	// added by this mod
 	int getHappinessPerReligion();	// added by this mod
 	int getCommercePerReligion(int /*CommerceTypes*/ eCommerce);	// added by this mod

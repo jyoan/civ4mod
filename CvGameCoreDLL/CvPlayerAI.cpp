@@ -5183,6 +5183,7 @@ int CvPlayerAI::AI_getAttitudeVal(PlayerTypes ePlayer, bool bForced) const
 	iAttitude += GET_PLAYER(ePlayer).getAttitudeChange();	// iAttitudeChange of the traits of ePlayer (added by this mod)
 	iAttitude += AI_getStationedUnitAttitude(ePlayer);	// iStationedAttitudeChange of the units (added by this mod)
 	iAttitude += AI_getDenounceAttitude(ePlayer);	// iDenounceAttitudeChange of the traits (added by this mod)
+	iAttitude += getLiberationAttitude(ePlayer);	// Liberation/iAttitudeChange of the traits of ePlayer (added by this mod)
 
 	return range(iAttitude, -100, 100);
 }

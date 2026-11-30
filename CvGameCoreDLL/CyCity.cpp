@@ -2350,3 +2350,25 @@ int CyCity::getCityPlotBuildingProductionModifier(int /*BuildingTypes*/ eBuildin
 {
 	return m_pCity ? m_pCity->getCityPlotBuildingProductionModifier((BuildingTypes)eBuilding) : 0;
 }
+
+// FormerCapitalBuildingProductionModifiers of the traits (added by this mod)
+int CyCity::getFormerCapitalBuildingProductionModifier(int /*BuildingTypes*/ eBuilding)
+{
+	return m_pCity ? m_pCity->getFormerCapitalBuildingProductionModifier((BuildingTypes)eBuilding) : 0;
+}
+
+int CyCity::getFormerCapitalOwner()
+{
+	return m_pCity ? m_pCity->getFormerCapitalOwner() : -1;
+}
+
+bool CyCity::isFormerForeignCapital()
+{
+	return m_pCity ? m_pCity->isFormerForeignCapital() : false;
+}
+
+// Liberation of the traits (added by this mod)
+bool CyCity::isAcquiredByConquest()
+{
+	return m_pCity ? m_pCity->isAcquiredByConquest() : false;
+}

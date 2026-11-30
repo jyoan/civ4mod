@@ -659,6 +659,18 @@
 					<iProductionModifier>5</iProductionModifier>
 				</CityPlotBuildingProductionModifier>
 			</CityPlotBuildingProductionModifiers>
+			<NationalWonderMaxChanges>
+				<NationalWonderMaxChange>
+					<BuildingClassType>BUILDINGCLASS_GREAT_PALACE</BuildingClassType>
+					<iMaxChange>2</iMaxChange>
+				</NationalWonderMaxChange>
+			</NationalWonderMaxChanges>
+			<FormerCapitalBuildingProductionModifiers>
+				<FormerCapitalBuildingProductionModifier>
+					<BuildingClassType>BUILDINGCLASS_GREAT_PALACE</BuildingClassType>
+					<iProductionModifier>100</iProductionModifier>
+				</FormerCapitalBuildingProductionModifier>
+			</FormerCapitalBuildingProductionModifiers>
 			<iMaxNationalWondersPerCity>4</iMaxNationalWondersPerCity>
 			<iMaxNationalWondersPerCityForOCC>-1</iMaxNationalWondersPerCityForOCC>
 			<iWonderGreatPeopleTurns>10</iWonderGreatPeopleTurns>
@@ -1119,6 +1131,10 @@
 				<iGoldPercent>25</iGoldPercent>
 				<iAttitudeChange>1</iAttitudeChange>
 			</LendLease>
+			<Liberation>
+				<iGreatGenerals>1</iGreatGenerals>
+				<iAttitudeChange>2</iAttitudeChange>
+			</Liberation>
 			<bHumanCanBeVassal>1</bHumanCanBeVassal>
 			<ExplorationRewards>
 				<ExplorationReward>

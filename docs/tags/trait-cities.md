@@ -138,3 +138,31 @@
 - どちらもイベントログにメッセージ（`TXT_KEY_MISC_WONDER_GREAT_PEOPLE`。偉人の種類も出す。`TXT_KEY_MISC_WONDER_CULTURE`）。
 - 説明文 `TXT_KEY_TRAIT_WONDER_GREAT_PEOPLE_TURNS`・`TXT_KEY_TRAIT_WONDER_PRODUCTION_CULTURE`。
 - Python は `CvTraitInfo` の同名の getter
+
+## `TraitInfo/NationalWonderMaxChanges`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 国家遺産を建てられる数を増やす（2026-11-30。王建の三京制で紫禁城を 3 つ）。
+- `<NationalWonderMaxChange>` を何個でも書ける。各項目は `BuildingClassType` と `iMaxChange`（足す数。負なら減る。0 未満にはならない）。
+- 建物クラスの `iMaxPlayerInstances` に足す（`CvPlayer::getMaxPlayerBuildingClassInstances`）。上限のない建物（-1）には効かない。
+- 判定は `CvPlayer::isBuildingClassMaxedOut`。AI も同じ判定で建てる（紫禁城の価値は BtS の `AI_buildingValue` のまま）。
+- 建物の説明の「あと N 個建設できます」も増えた数で出す。ゲーム開始前（プレイヤーなし）の説明は BtS の数のまま。
+- 志向を失って上限より多く持っている場合、建物は残る（新しく建てられないだけ）。
+- 紫禁城（`bGovernmentCenter`）が複数あると、遠い都市の維持費はいちばん近い政府の中心からの距離で決まる（BtS の計算のまま）。
+- 志向の説明文に `TXT_KEY_TRAIT_NATIONAL_WONDER_MAX`（「紫禁城を 3 つまで建設できる」）。
+- 建物クラスは志向より後に読み込まれるので、`readPass3()` で番号に変える。
+- Python は `CyPlayer.getMaxPlayerBuildingClassInstances(eBuildingClass)`、`CvTraitInfo.getNationalWonderMaxChange(iBuildingClass)`
+
+## `TraitInfo/FormerCapitalBuildingProductionModifiers`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 他の文明の首都だった都市で、建物クラスの生産 %（2026-11-30。王建の西京で紫禁城 +100%）。
+- `<FormerCapitalBuildingProductionModifier>` を何個でも書ける。各項目は `BuildingClassType` と `iProductionModifier`。
+- 都市は最後にその都市を首都にしたプレイヤーを覚える（`CvCity::getFormerCapitalOwner`）:
+  - `CvPlayer::setCapitalCity` で記録し、`CvPlayer::acquireCity` で新しい持ち主に引き継ぐ（征服・取引・文化による寝返り・解放のどれでも）。
+  - 対象は、その記録が今の持ち主以外の都市（`CvCity::isFormerForeignCapital`）。占領した首都も、相手が遷都する前の古い首都も入る。
+  - 自分が遷都で離れた首都は入らない。自分の首都を奪われて取り返したときも入らない。
+  - セーブデータ（`CvCity` の `uiFlag` 8）。それより前のセーブでは、読み込んだあとに首都が変わった都市しか記録がない。
+- `CvCity::getProductionModifier(BuildingTypes)` に足す。生産の内訳に `TXT_KEY_MISC_HELP_PROD_FORMER_CAPITAL`、志向の説明文に `TXT_KEY_TRAIT_FORMER_CAPITAL_BUILDING_PRODUCTION`。
+- 建物クラスは志向より後に読み込まれるので、`readPass3()` で番号に変える。
+- Python は `CyCity.getFormerCapitalBuildingProductionModifier(eBuilding)`・`getFormerCapitalOwner()`・`isFormerForeignCapital()`、`CvTraitInfo.getFormerCapitalBuildingProductionModifier(iBuildingClass)`

@@ -284,6 +284,14 @@ public:
 	int getTechCostModifier() const;			// Exposed to Python (added by this mod)
 	int getAttitudeChange() const;			// Exposed to Python (added by this mod)
 	int getDenounceAttitudeChange() const;	// Exposed to Python (added by this mod)
+	int getLiberationGreatGenerals() const;	// Exposed to Python (added by this mod)
+	int getLiberationAttitudeChange() const;	// Exposed to Python (added by this mod)
+	void doLiberationTraits(PlayerTypes eLiberatedPlayer);	// added by this mod
+	int getLiberationAttitude(PlayerTypes ePlayer) const;	// Exposed to Python (added by this mod)
+	void changeLiberationAttitude(PlayerTypes ePlayer, int iChange);	// added by this mod
+	int getNationalWonderMaxChange(BuildingClassTypes eBuildingClass) const;	// Exposed to Python (added by this mod)
+	int getMaxPlayerBuildingClassInstances(BuildingClassTypes eBuildingClass) const;	// Exposed to Python (added by this mod)
+	int getFormerCapitalBuildingProductionModifier(BuildingClassTypes eBuildingClass) const;	// Exposed to Python (added by this mod)
 	int getRouteMovementModifierInBorders() const;	// Exposed to Python (added by this mod)
 	void updateAttitudeCombatCounts();			// AttitudeCombatPercents of the promotions (added by this mod)
 	int getAttitudeCombatCount(AttitudeTypes eAttitude) const;	// Exposed to Python (added by this mod)
@@ -1571,6 +1579,7 @@ protected:
 	int* m_paiRandomBasicTrait;				// 1 for the traits given by RandomBasicTraits now (added by this mod)
 	int m_iRandomBasicTraitTurn;			// game turn of the last change of RandomBasicTraits, -1 if none (added by this mod)
 	int m_aiAttitudeCombatCount[NUM_ATTITUDE_TYPES];	// AI players with each attitude toward this player (AttitudeCombatPercents, added by this mod)
+	int m_aiLiberationAttitude[MAX_PLAYERS];	// lasting attitude of this player toward each player for the cities it liberated to this player (Liberation of the traits, added by this mod)
 	int m_aiExploredPlotCount[NUM_EXPLORE_PLOT_TYPES];	// plots revealed during this turn, per kind (ExplorationRewards, added by this mod)
 	int m_aiExplorationRemainder[NUM_EXPLORE_PLOT_TYPES * NUM_COMMERCE_TYPES];	// 1/100 of the rewards carried to the next turn
 	int* m_paiTraitTurns;					// turns left of the temporary traits, 0 if not temporary (added by this mod)

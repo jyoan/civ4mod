@@ -3416,6 +3416,108 @@ int CvPlayer::getDenounceAttitudeChange() const
 	return sumTraitValues(&CvTraitInfo::getDenounceAttitudeChange);
 }
 
+// Liberation of the traits (added by this mod): see doLiberationTraits
+int CvPlayer::getLiberationGreatGenerals() const
+{
+	return sumTraitValues(&CvTraitInfo::getLiberationGreatGenerals);
+}
+
+int CvPlayer::getLiberationAttitudeChange() const
+{
+	return sumTraitValues(&CvTraitInfo::getLiberationAttitudeChange);
+}
+
+// Liberation of the traits (added by this mod): called by CvCity::liberate after this player gave eLiberatedPlayer a city
+// it took by conquest. eLiberatedPlayer gets a lasting attitude toward this player (iAttitudeChange, added for each city),
+// and iGreatGenerals great generals are born in the capital of this player, free (the great general threshold does not
+// grow). The great general is the first unit with a leader promotion, as the unit of its class for this civilization
+void CvPlayer::doLiberationTraits(PlayerTypes eLiberatedPlayer)
+{
+	CvCity* pCapital;
+	UnitTypes eGeneral = NO_UNIT;
+	int iGenerals;
+	int iI;
+
+	if (eLiberatedPlayer == NO_PLAYER || eLiberatedPlayer == getID())
+	{
+		return;
+	}
+
+	if (getLiberationAttitudeChange() != 0)
+	{
+		GET_PLAYER(eLiberatedPlayer).changeLiberationAttitude(getID(), getLiberationAttitudeChange());
+	}
+
+	iGenerals = getLiberationGreatGenerals();
+	pCapital = getCapitalCity();
+	if (iGenerals <= 0 || pCapital == NULL)
+	{
+		return;
+	}
+
+	for (iI = 0; iI < GC.getNumUnitInfos(); iI++)
+	{
+		if (GC.getUnitInfo((UnitTypes)iI).getLeaderPromotion() != NO_PROMOTION)
+		{
+			eGeneral = (UnitTypes)getCivilizationUnit(GC.getUnitInfo((UnitTypes)iI).getUnitClassType());
+			if (eGeneral != NO_UNIT)
+			{
+				break;
+			}
+		}
+	}
+
+	if (eGeneral == NO_UNIT)
+	{
+		return;
+	}
+
+	for (iI = 0; iI < iGenerals; iI++)
+	{
+		pCapital->createGreatPeople(eGeneral, false, false);
+	}
+}
+
+// Liberation/iAttitudeChange of the traits of ePlayer (added by this mod): the attitude of this player toward ePlayer for the
+// cities ePlayer liberated to it. Saved, never decays (CvPlayerAI::AI_getAttitudeVal)
+int CvPlayer::getLiberationAttitude(PlayerTypes ePlayer) const
+{
+	FAssert(ePlayer >= 0 && ePlayer < MAX_PLAYERS);
+	return m_aiLiberationAttitude[ePlayer];
+}
+
+void CvPlayer::changeLiberationAttitude(PlayerTypes ePlayer, int iChange)
+{
+	FAssert(ePlayer >= 0 && ePlayer < MAX_PLAYERS);
+	m_aiLiberationAttitude[ePlayer] += iChange;
+}
+
+// NationalWonderMaxChanges of the traits (added by this mod): added to iMaxPlayerInstances of the national wonder class
+// (isBuildingClassMaxedOut, the building help). Not for building classes without a player limit
+int CvPlayer::getNationalWonderMaxChange(BuildingClassTypes eBuildingClass) const
+{
+	return sumTraitValues(&CvTraitInfo::getNationalWonderMaxChange, eBuildingClass);
+}
+
+int CvPlayer::getMaxPlayerBuildingClassInstances(BuildingClassTypes eBuildingClass) const
+{
+	int iMax = GC.getBuildingClassInfo(eBuildingClass).getMaxPlayerInstances();
+
+	if (iMax == -1)
+	{
+		return -1;
+	}
+
+	return std::max(0, iMax + getNationalWonderMaxChange(eBuildingClass));
+}
+
+// FormerCapitalBuildingProductionModifiers of the traits (added by this mod): see
+// CvCity::getFormerCapitalBuildingProductionModifier
+int CvPlayer::getFormerCapitalBuildingProductionModifier(BuildingClassTypes eBuildingClass) const
+{
+	return sumTraitValues(&CvTraitInfo::getFormerCapitalBuildingProductionModifier, eBuildingClass);
+}
+
 // iRouteMovementModifierInBorders of the traits (added by this mod): see CvPlot::movementCost
 int CvPlayer::getRouteMovementModifierInBorders() const
 {
