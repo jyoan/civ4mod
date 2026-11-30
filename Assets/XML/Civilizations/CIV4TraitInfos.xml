@@ -2272,6 +2272,7 @@
 					<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
 				</BuildingClasses>
 			</NoObsolescence>
+			<bStackCityDefense>1</bStackCityDefense>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_KING_OF_FAITH</Type>
@@ -2954,6 +2955,21 @@
 			<Description>TXT_KEY_TRAIT_RESISTANCE</Description>
 			<ShortDescription>TXT_KEY_TRAIT_RESISTANCE_SHORT</ShortDescription>
 			<Help>TXT_KEY_TRAIT_RESISTANCE_HELP</Help>
+			<FreePromotionSets>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_LIBERATOR</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+				</FreePromotionSet>
+			</FreePromotionSets>
+			<Liberation>
+				<iGreatGenerals>1</iGreatGenerals>
+				<iAttitudeChange>2</iAttitudeChange>
+			</Liberation>
 			<PyOnCityLost>bConquest and createPartisans(pPlayer, pCity, 2 + iPopulation, iCultureLevel)</PyOnCityLost>
 		</TraitInfo>
 		<TraitInfo>
@@ -3201,7 +3217,18 @@
 			<Type>TRAIT_LATER_THREE_KINGDOMS</Type>
 			<Description>TXT_KEY_TRAIT_LATER_THREE_KINGDOMS</Description>
 			<ShortDescription>TXT_KEY_TRAIT_LATER_THREE_KINGDOMS_SHORT</ShortDescription>
-			<bStackCityDefense>1</bStackCityDefense>
+			<NationalWonderMaxChanges>
+				<NationalWonderMaxChange>
+					<BuildingClassType>BUILDINGCLASS_GREAT_PALACE</BuildingClassType>
+					<iMaxChange>2</iMaxChange>
+				</NationalWonderMaxChange>
+			</NationalWonderMaxChanges>
+			<FormerCapitalBuildingProductionModifiers>
+				<FormerCapitalBuildingProductionModifier>
+					<BuildingClassType>BUILDINGCLASS_GREAT_PALACE</BuildingClassType>
+					<iProductionModifier>100</iProductionModifier>
+				</FormerCapitalBuildingProductionModifier>
+			</FormerCapitalBuildingProductionModifiers>
 			<Conquest>
 				<iCulturePercent>50</iCulturePercent>
 			</Conquest>

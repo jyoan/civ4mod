@@ -87,12 +87,12 @@ BtS の効果はそのままにして足す。
 | 昇進の `Movement/ImpassablePlotPassages` の山岳・`iEnemyHealChange`・`ConditionalCombat/AttackFromTerrains` の山岳 | ハンニバル |
 | `PyOnCityAcquired`・`PyOnPlayerEliminated`（`startGoldenAge`。占領で半分・滅亡で全部の黄金期） | 大キュロス |
 | `UnitCombatProductionModifiers` の銃火器・装甲 | ビスマルク |
-| `UpgradeAnywhereUnitCombats` の白兵戦・銃火器 | 誰も持たない（2026-11-28 にフリードリッヒから外した） |
-| 全戦闘ユニットへの `ConditionalCombat/iStrongerEnemy` の昇進 | フリードリッヒ |
+| `UpgradeAnywhereUnitCombats` の白兵戦・銃火器 | 誰も持たない（2026-11-28 にフリードリッヒから外した） |
+| 全戦闘ユニットへの `ConditionalCombat/iStrongerEnemy` の昇進 | フリードリッヒ |
 | 騎乗ユニットへの `ConditionalCombat/BonusCombatPercents`（馬）の昇進 | モンゴル |
 | 移動する資源（`BonusInfo/Wander`）、`Reveal/Bonuses` の馬 | モンゴル |
 | 昇進の `ConditionalCombat/iOtherReligion`・`ConditionalCombat/iStateReligionCityAttack` | イザベル |
-| `NoObsolescence/BuildingClasses` の城壁・城、`BuildingHappinessChanges` の城壁・城 | ギルガメッシュ |
+| `NoObsolescence/BuildingClasses` の城壁・城、`BuildingHappinessChanges` の城壁・城、`bStackCityDefense`（2026-11-30 に王建から移した） | ギルガメッシュ |
 | `bNewCityStateReligion`、`bOtherReligionsToCapital` | ザラ・ヤコブ |
 | `Barbarian/bAlly`、`PrereqTech`（騎乗）+ `Barbarian/bVision` | チンギス・ハーン |
 | `Borders/EnemyAttrition` | オラニエ公ヴィレム1世 |
@@ -133,8 +133,8 @@ BtS の効果はそのままにして足す。
 | 昇進の `FeatureDoubleMoves`・`FeatureDefenses` の森、`FeatureHappinessChanges`・`StartBias/Features`・`FeatureEffects/HealChanges` の森 | ケルト |
 | `TerrainTrades` の丘陵・山岳、`Borders/PassableTerrains` の山岳、陸の非戦闘ユニットへのゲリラⅡ | ワイナ・カパック |
 | `SpecialistSlotChanges`（全専門家）、`ConditionalFreeTraits` の `PrereqTech`（教育） | 朝鮮 |
-| `Conquest/iCulturePercent`、`bStackCityDefense` | 王建 |
-| `PyOnCityLost`（`createPartisans`） | ド・ゴール |
+| `Conquest/iCulturePercent`、`NationalWonderMaxChanges`・`FormerCapitalBuildingProductionModifiers` の紫禁城 | 王建 |
+| `PyOnCityLost`（`createPartisans`）、昇進の `ConditionalCombat/iConqueredCityAttack`、`Liberation` | ド・ゴール |
 | `bAtWar` + `PyOnGained`（`createCityConscripts`）、陸の戦闘ユニットへの `bRiver` の昇進、全戦闘ユニットへの `ConditionalCombat/iFormerMaster` の昇進 | ワシントン |
 | `bAtWar` + `PyOnLost` で期間つきの志向（`CommerceModifiers` の文化、`iHappiness`） | 徳川家康 |
 | `HealthyCommercePercents`（研究）、`PyOnBuildingBuilt`（`isBuildingClassIn`） | バビロニア |
@@ -185,10 +185,10 @@ BtS の効果はそのままにして足す。
 | ハンニバル | アルプス越え: 陸上ユニットが山岳に入れる（山岳でターンを迎えると 20% のダメージ）。敵の領土での回復 +10。山岳のタイルから攻撃すると戦闘力 +50%（奇襲。2026-11-28） | 昇進の `Movement/ImpassablePlotPassages`・`iEnemyHealChange`・`ConditionalCombat/AttackFromTerrains`（`TERRAIN_PEAK`） | 実装済み `TRAIT_ALPS` |
 | 大キュロス | 四方世界の王（短縮名「四」。2026-11-26 に寛容王（都市を占領しても人口が減らない。サラディンと印象が重なる）から作り直した）: 都市（蛮族を除く）を占領すると、通常の半分の期間の黄金期。最後の都市を占領して文明を滅ぼすと、通常の期間の黄金期（最後の都市では両方起きる）。黄金期の最中なら延び、次に必要な偉人の数は増えない | `PyOnCityAcquired`・`PyOnPlayerEliminated` の `startGoldenAge`（`getGoldenAgeLength` なのでゲーム速度などの補正が乗る）。Help に手で書く | 実装済み `TRAIT_FOUR_QUARTERS` |
 | ビスマルク | 鉄と血: 銃火器・装甲ユニットの生産 +25% | `UnitCombatProductionModifiers` | 実装済み `TRAIT_BLOOD_AND_IRON` |
-| フリードリッヒ | 軍隊を持つ国家: 白兵戦・銃火器ユニットが戦地でアップグレードできる（2026-11-28 に外した。データは残し、誰も持たない） | `UpgradeAnywhereUnitCombats` | 実装済み `TRAIT_ARMY_STATE` |
+| フリードリッヒ | 軍隊を持つ国家: 白兵戦・銃火器ユニットが戦地でアップグレードできる（2026-11-28 に外した。データは残し、誰も持たない） | `UpgradeAnywhereUnitCombats` | 実装済み `TRAIT_ARMY_STATE` |
 | フリードリッヒ | ブランデンブルクの奇跡（短縮名「奇跡」。2026-11-28）: 軍事力が自分より上の文明との戦闘力 +20% | `FreePromotionSets`（`bFreePromotionAllUnitCombats`）で昇進 `PROMOTION_BRANDENBURG_MIRACLE`（`ConditionalCombat/iStrongerEnemy`） | 実装済み、ゲームで確認済み `TRAIT_BRANDENBURG_MIRACLE` |
 | イザベル | レコンキスタ: 異教徒との戦闘力 +25%、国教の広まった都市への攻撃 +25% | 昇進の `ConditionalCombat/iOtherReligion`・`ConditionalCombat/iStateReligionCityAttack` | 実装済み `TRAIT_RECONQUISTA` |
-| ギルガメッシュ | ウルクの城壁: 城壁と城が陳腐化しない。城壁・城に幸福 +1 ずつ（2026-11-29） | `NoObsolescence/BuildingClasses`、`BuildingHappinessChanges` | 実装済み `TRAIT_WALLS_OF_URUK` |
+| ギルガメッシュ | ウルクの城壁: 城壁と城が陳腐化しない。城壁・城に幸福 +1 ずつ（2026-11-29）。都市の文化による防御と建造物の防御を合計する（2026-11-30 に王建から移した） | `NoObsolescence/BuildingClasses`、`BuildingHappinessChanges`、`bStackCityDefense` | 実装済み `TRAIT_WALLS_OF_URUK` |
 | ザラ・ヤコブ | 信仰の王: 新しい都市に国教が広まる。ほかの文明が宗教を創始すると、首都にその宗教が広まる（さかのぼらない。2026-11-28） | `bNewCityStateReligion`、`bOtherReligionsToCapital` | 実装済み `TRAIT_KING_OF_FAITH` |
 | チンギス・ハーン | 草原の統一: 蛮族と平和。騎乗を得ると蛮族の視界を共有する（蛮族のユニット・動物・都市が見ているタイルが見える。2026-11-19 に追加。視界は強力なので騎乗を条件にした）。ゲーム開始時にゲーム全体を破壊的な蛮族にする（2026-11-29。AI のチンギスでも。「蛮族なし」が有効なら何もしない） | `Barbarian/bAlly`、`ConditionalFreeTraits` の `PrereqTech`（`TECH_HORSEBACK_RIDING`）で `TRAIT_STEPPE_UNITY_VISION`（`Barbarian/bVision`）、`PyOnGameStart` の `forceGameOption(pPlayer, eTrait, 'GAMEOPTION_RAGING_BARBARIANS')`。Help `TXT_KEY_TRAIT_STEPPE_UNITY_HELP` | 実装済み `TRAIT_STEPPE_UNITY` |
 | スターリン | チェカ: 最初から生産「諜報」（ハンマーを諜報ポイントに）を選べる。固有ユニット「チェキスト」（スパイ。移動力 2、コスト 30）。諜報ポイント +25%。諜報任務「要人の殺害」「要人の誘拐」「体制転覆」（相手が採用できる社会制度を何でも押し付ける）「国教転覆」（自分の国教でない宗教か国教なしを押し付ける）を使える（ほかの文明は使えない。後の 2 つは 2026-11-23 に追加）。水源への毒混入・不満を煽るの値が 8 → 12 | 生産の `PrereqOrTraits`（`PROCESS_ESPIONAGE`）、`UniqueUnits`（`UNIT_CHEKIST`）、`CommerceModifiers`、諜報任務の `PrereqOrTraits`・`DisableTraits`（`ESPIONAGEMISSION_CHEKA_CITY_POISON_WATER`・`_UNHAPPINESS`） | 実装済み `TRAIT_CHEKA`（2026-11-22。焦土 `TRAIT_SCORCHED_EARTH` は同日に削除し、`Borders/EnemyAttrition` はヴィレムへ移した） |
@@ -225,11 +225,11 @@ BtS の効果はそのままにして足す。
 | ユリウス・カエサル | 来た、見た、勝った: 都市を征服すると全ユニットが全回復 | `Conquest/bHeal` | 実装済み、ゲームで確認済み `TRAIT_VENI_VIDI_VICI` |
 | マリ（文明） | サハラ交易: 首都の都市圏の砂漠 1 タイルにつき、首都の食料 +0.5・商業 +1（砂漠のタイルそのものは変わらない）。砂漠が交易網をつなぐ。砂漠のバイアス | `CapitalTerrainYieldPercents`（砂漠 食料 50・商業 100）、`TerrainTrades`（砂漠）、`StartBias/Terrains`（砂漠 10） | 実装済み `TRAIT_TRANS_SAHARAN` |
 | カルタゴ（文明） | 傭兵: 普通選挙なしで、資金でユニットを緊急生産できる。資金で緊急生産したユニットは経験値 +2（普通選挙で緊急生産した場合も）（2026-11-19） | `Hurrys`（`HURRY_GOLD`、`bUnitsOnly`、`iExperience` 2） | 実装済み `TRAIT_MERCENARIES` |
-| ド・ゴール | レジスタンス: 都市を占領される（破壊される）と、その近くにパルチザンが（人口 + 2）体現れる。首都で徴兵できるユニットで、都市の文化レベルに応じて戦闘術Ⅰ～Ⅵを持つ（2026-11-19。人口と文化レベルは占領される前のもの） | `PyOnCityLost` で `createPartisans` | 実装済み `TRAIT_RESISTANCE` |
+| ド・ゴール | レジスタンス: 都市を占領される（破壊される）と、その近くにパルチザンが（人口 + 2）体現れる。首都で徴兵できるユニットで、都市の文化レベルに応じて戦闘術Ⅰ～Ⅵを持つ（2026-11-19。人口と文化レベルは占領される前のもの）。解放者（2026-11-30）: 元の持ち主から奪われた都市への攻撃 +25%（全戦闘ユニットに昇進「解放者」）。征服した都市を解放すると、首都に無償の大将軍 1 人、受け取った文明の態度 +2（ずっと） | `PyOnCityLost` で `createPartisans`、`FreePromotionSets` で `PROMOTION_LIBERATOR`（`ConditionalCombat/iConqueredCityAttack` 25）、`Liberation`（`iGreatGenerals` 1・`iAttitudeChange` 2） | 実装済み `TRAIT_RESISTANCE` |
 | ワシントン | ミニットマン: 戦争が始まると（交戦相手がいない状態から）、首都と人口 3 以上の都市に、その都市で徴兵できるユニットが 1 体ずつ現れる（2026-11-19。2026-11-28 に人口 5 → 3）。陸の戦闘ユニットに昇進「デラウェア渡河」（渡河の攻撃の -25% を打ち消す。2026-11-28）。全戦闘ユニットに昇進「自由の息子たち」（現在・かつての宗主国との戦闘力 +25%。数値は仮。2026-11-28） | `bAtWar` で `TRAIT_MINUTEMEN_WAR`、その `PyOnGained` で `createCityConscripts`。`FreePromotionSets` で `bRiver` だけの昇進 `PROMOTION_DELAWARE`、`bFreePromotionAllUnitCombats` で `PROMOTION_SONS_OF_LIBERTY`（`ConditionalCombat/iFormerMaster` 25） | 実装済み `TRAIT_MINUTEMEN` |
 | 徳川家康 | 鎖国: 固有の社会制度「鎖国」が重商主義に替わる（2026-11-29 に天下泰平から替えた）。重商主義の効果（都市ごとに専門家 1 人、外国との交易路なし、外国の企業なし）に加えて、相互通行があっても他国のユニットは領土に入れない（戦争中の相手、スパイ・大スパイ、私掠船など国籍を隠したユニットは入れる。オランダの東インド会社の船・大商人・宣教師は入れない）。領土は、見えていない他国の地図では毎ターン未探索に戻る（人工衛星を持つ文明には戻らない）。ポルトガルの探検の報酬で毎ターン稼げるのは承知の上。元の天下泰平の本体 `TRAIT_PAX_TOKUGAWA` は使わずに残し、子の志向はアショーカが使う | `CIVIC_SAKOKU`（`PrereqOrTraits`・`ReplacedCivic` が重商主義、`bClosedBorders`・`bHiddenTerritory`） | 実装済み `TRAIT_SAKOKU` |
 | 朝鮮（文明） | 両班: ゲーム開始時から全都市で全専門家（聖職者・芸術家・科学者・商人・技術者・スパイ）の枠 +1。教育を得ると全専門家の枠が無制限になる（2026-11-21。名前は仮） | `SpecialistSlotChanges`（各 1）、`PrereqTech`（`TECH_EDUCATION`）で `TRAIT_MUNBAN`（文班。`SpecialistSlotChanges` 各 -1） | 実装済み、ゲームで確認済み `TRAIT_YANGBAN` |
-| 王建 | 後三国統一: 征服した都市のほかの文明の文化の 50% を自分の文化に移す。都市の文化による防御と建造物の防御を合計する（2026-11-21。新羅の帰順・甄萱の亡命を受け入れた統一。防衛志向・火車の守りと合わせる） | `Conquest/iCulturePercent` 50、`bStackCityDefense` | 実装済み、ゲームで確認済み `TRAIT_LATER_THREE_KINGDOMS` |
+| 王建 | 後三国統一: 征服した都市のほかの文明の文化の 50% を自分の文化に移す（2026-11-21。新羅の帰順・甄萱の亡命を受け入れた統一）。文化と建造物の防御の合計は 2026-11-30 にギルガメッシュへ移した。三京制・西京（2026-11-30。開京・西京・東京）: 紫禁城を 3 つまで建設でき、他国の首都だった都市では紫禁城の生産 +100% | `Conquest/iCulturePercent` 50、`NationalWonderMaxChanges`（紫禁城 +2）、`FormerCapitalBuildingProductionModifiers`（紫禁城 100） | 実装済み、ゲームで確認済み `TRAIT_LATER_THREE_KINGDOMS` |
 | バビロニア（文明） | 空中庭園: 余剰の衛生 2 につき、その都市の研究 +1。穀物庫・水道橋・雑貨商・病院・リサイクル施設を生産で建てるたびに、その都市の人口 +1（2026-11-22） | `HealthyCommercePercents`（研究 50）、`PyOnBuildingBuilt` で `isBuildingClassIn` と `pCity.changePopulation(1)` | 実装済み、ゲームで確認済み `TRAIT_HANGING_GARDENS` |
 | ハンムラビ | 法典: 法律の社会制度を同時にさらに 1 つ採用できる | `CivicOptionExtraSlots`（`CIVICOPTION_LEGAL` 1） | 実装済み、ゲームで確認済み `TRAIT_LAW_CODE` |
 | 神聖ローマ（文明） | 帝国諸侯: 最初の都市を建てると、5 タイル以内に諸侯の 6 文明のどれか（2026-11-29 から。それまではドイツ・フリードリッヒ）が AI の初期ユニットを連れて参加し、永久同盟で同じチームになる。参加した AI の AI 補正は、どの難易度でも開拓者（最弱。生産・成長のコスト 160% など）（2026-11-23。強いので補正を最弱にした） | `FoundingVassal`（`HANDICAP_SETTLER`・`iRange` 5・`CivilizationTypes` 諸侯の 6 文明） | 実装済み `TRAIT_IMPERIAL_ESTATES` |

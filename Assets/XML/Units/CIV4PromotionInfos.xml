@@ -5156,5 +5156,14 @@
 			</ConditionalCombat>
 			<Button>,Art/Interface/Buttons/Promotions/Combat5.dds,Art/Interface/Buttons/Warlords_Atlas_1.dds,5,16</Button>
 		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_LIBERATOR</Type>
+			<Description>TXT_KEY_PROMOTION_LIBERATOR</Description>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<ConditionalCombat>
+				<iConqueredCityAttack>25</iConqueredCityAttack>
+			</ConditionalCombat>
+			<Button>,Art/Interface/Buttons/Promotions/CityRaider1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,5,2</Button>
+		</PromotionInfo>
 	</PromotionInfos>
 </Civ4PromotionInfos>

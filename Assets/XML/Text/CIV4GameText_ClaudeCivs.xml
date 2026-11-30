@@ -4034,4 +4034,13 @@
 		<Spanish>Imperialist (Classic)</Spanish>
 		<Japanese>&#24093;&#22269;&#20027;&#32681;&#24535;&#21521;&#65288;&#26087;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_LIBERATOR</Tag>
+		<English>Liberator</English>
+		<French>Liberator</French>
+		<German>Liberator</German>
+		<Italian>Liberator</Italian>
+		<Spanish>Liberator</Spanish>
+		<Japanese>&#35299;&#25918;&#32773;</Japanese>
+	</TEXT>
 </Civ4GameText>
