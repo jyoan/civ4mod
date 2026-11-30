@@ -5244,10 +5244,6 @@ public:
 	int getMaxNationalWondersPerCityForOCC() const;	// Exposed to Python (added by this mod)
 	bool isHumanCanBeVassal() const;	// Exposed to Python (added by this mod)
 	bool isBasicTrait() const;	// Exposed to Python (added by this mod)
-	int getClassicTrait() const;	// Exposed to Python (added by this mod): the trait that replaces this one under GAMEOPTION_CLASSIC_TRAITS
-	int getNumClassicOf() const;	// Exposed to Python (added by this mod): the traits this one is the ClassicTrait of
-	int getClassicOf(int i) const;	// Exposed to Python (added by this mod)
-	void addClassicOf(int iTrait);	// added by this mod: after readPass3 of all the traits
 	bool isGainTraitOnCapitalCapture() const;	// Exposed to Python (added by this mod)
 	bool isGainTraitsOnElimination() const;	// Exposed to Python (added by this mod)
 	bool isRandomBasicTraits() const;	// Exposed to Python (added by this mod)
@@ -5687,9 +5683,6 @@ protected:
 	int m_iMaxNationalWondersPerCityForOCC;	// added by this mod: 0 = not set, -1 = no limit
 	bool m_bHumanCanBeVassal;	// added by this mod
 	bool m_bBasicTrait;	// added by this mod
-	int m_iClassicTrait;	// added by this mod
-	CvString m_szClassicTrait;	// added by this mod: read() keeps the type as a string until readPass3()
-	std::vector<int> m_aiClassicOf;	// added by this mod
 	bool m_bGainTraitOnCapitalCapture;	// added by this mod
 	bool m_bGainTraitsOnElimination;	// added by this mod
 	bool m_bRandomBasicTraits;	// added by this mod

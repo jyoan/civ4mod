@@ -471,7 +471,6 @@ public:
 	int getBuildingCostModifier();
 	bool isMaxCitiesReached();
 	bool hasBaseTrait(int /*TraitTypes*/ eTrait);
-	bool hasTraitSource(int /*TraitTypes*/ eTrait);
 	int getConditionalTraitCount(int /*TraitTypes*/ eTrait);
 	int getTraitTurns(int /*TraitTypes*/ eTrait);
 	void setTraitTurns(int /*TraitTypes*/ eTrait, int iTurns);

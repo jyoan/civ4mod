@@ -30,31 +30,16 @@
 - AI 観戦モードと組み合わせると、AI どうしの戦争を眺められる。
 - セーブの形式: `CvInitCore` の `uiSaveFlag=3`（古いセーブではオフ）
 
-### `GAMEOPTION_CLASSIC_TRAITS`（ゲームオプション「旧志向」）、`TraitInfo/ClassicTrait`
-
-- ファイル: `CIV4GameOptionInfos.xml`、`CIV4TraitInfos.xml`（2026-11-29）
-- `ClassicTrait`: このオプションのとき、この志向の代わりに使う志向（旧版）。後の志向も書ける（`readPass3()`）。
-- better_trait_mod で強化した基本志向に、BtS の値だけの旧版を指定する用。
-- オプションがオンなら、プレイヤーはこの志向を持たず、旧版を持つ（`CvPlayer::hasTrait`）。
-- 指導者・文明から得る分も、ゲーム中に得る分（`TraitGain`・`ConditionalFreeTraits`・期間つき・建物などの `FreeTraits`・Python）も置き換わる。
-- 数は元の志向に記録し、効果（`processTrait`・Python フックなど）は旧版で出す（`changeFreeTraitCount`。`CvGame::getActiveTrait`）。
-- 置き換える前の「持っているか」は `CvPlayer::hasTraitSource`。基本志向を得る候補（`TraitGain`）はこれで判定するので、旧版で持つ志向は候補にならない。
-- ほかの Info が志向を名指しする値（建物・ユニット・特殊建物の `ProductionTraits`、建物の `HappinessTraits`）は志向そのものに付くので、旧版でも元の志向の分が効く（`hasTraitSource`。幸福は `processTrait` で旧版が置き換えた志向の分も足す）。旧版の説明文にもその分を出す。
-- 旧版は自分の `Description` を持つ（ペディアの一覧に別の志向として出るため、名前で区別する）。
-- 旧版は元の志向から逆に引ける（`CvTraitInfo::getClassicOf`。読み込みの最後に作る）。
-- 元の志向の説明文に `TXT_KEY_TRAIT_CLASSIC_TRAIT`（「ゲームオプション「旧志向」では○○に置き換わる」。リンク）。
-- Python: `CvTraitInfo.getClassicTrait()` / `getNumClassicOf()` / `getClassicOf(i)`、`CyPlayer.hasTraitSource(eTrait)`。
-
 ### `GAMEOPTION_NO_CIV_TRAITS`（「文明志向オフ」）、`GAMEOPTION_NO_LEADER_TRAITS`（「指導者志向オフ」）
 
 - ファイル: `CIV4GameOptionInfos.xml`（2026-11-29）
 - 文明志向オフ: 文明の志向（`CIV4CivilizationInfos.xml` の `Traits`）を持たない。
 - 指導者志向オフ: 指導者の志向のうち、基本志向（`bBasicTrait`）でないものを持たない。
 - どちらも開始時に持つ志向の判定 `CvGame::isStartingTrait`（`CvPlayer::hasBaseTrait` から呼ぶ）で外す。ゲーム中に得る志向には効かない。
-- 志向だけの資源を置くかの判定（`CvGame::isTraitListInGame`）も同じ判定と旧版の置き換えに従う。
+- 志向だけの資源を置くかの判定（`CvGame::isTraitListInGame`）も同じ判定に従う。
 - 文明・指導者を選ぶ画面の志向の一覧（省略名と説明欄）は XML のまま（オプションに連動しない）。この画面の間 DLL が読むオプションの値は前回のゲームのままで、画面のチェックを切り替えても変わらないため（2026-11-29 に連動させたが、前回のゲームの状態が出たので戻した）。
-- 3 つとも `forceGameOption` では有効にできない（`UNFORCEABLE_GAME_OPTIONS`。開始時の志向の効果が残るため）。
-- セーブの形式: `CvInitCore` の `uiSaveFlag=4`（古いセーブではオフ）
+- 2 つとも `forceGameOption` では有効にできない（`UNFORCEABLE_GAME_OPTIONS`。開始時の志向の効果が残るため）。
+- セーブの形式: `CvInitCore` の `uiSaveFlag=5`（古いセーブではオフ。4 は廃止したオプション「旧志向」（2026-11-29〜30）を含むので、読み込み時に飛ばす）
 
 ## タグのない機能
 
