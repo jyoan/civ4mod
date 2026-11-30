@@ -195,3 +195,13 @@
 - 黄金期でない相手に対してだけ効く `iGoldenAgeAdvantage` とは別のタグ。
 - Python は `CvPromotionInfo.getAnarchyCombatPercent()`・`getGoldenAgeCombatPercent()`、`CyUnit.getAnarchyCombatModifier()`・`getGoldenAgeCombatModifier()`。
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=28`
+
+### `PromotionInfo/ConditionalCombat/iConqueredCityAttack`
+
+- ファイル: `CIV4PromotionInfos.xml`
+- 元の持ち主（建設した文明）と今の持ち主が違う都市を攻撃するときの都市攻撃 %（2026-11-30。ド・ゴールの解放者）。
+- 自分が建設して奪われた都市にも、ほかの文明どうしの戦争で奪われた都市にも効く。
+- `iCityAttack`・`iStateReligionCityAttack` と同じ位置（`CvUnit::maxCombatStr`）なので、AI の勝率の予測にも入る。
+- 戦闘のオッズの説明に `TXT_KEY_COMBAT_PLOT_CONQUERED_CITY_MOD`、昇進の説明に `TXT_KEY_PROMOTION_CONQUERED_CITY_ATTACK`。
+- キャッシュの形式: `CvPromotionInfo` `uiFlag=29`
+- Python は `CvPromotionInfo.getConqueredCityAttack()`

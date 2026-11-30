@@ -2078,6 +2078,15 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 					szString.append(NEWLINE);
 					szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_STATE_RELIGION_CITY_MOD", iModifier));
 				}
+
+				// iConqueredCityAttack (added by this mod)
+				iModifier = pAttacker->getConqueredCityAttackModifier(pPlot->getPlotCity());
+
+				if (iModifier != 0)
+				{
+					szString.append(NEWLINE);
+					szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_CONQUERED_CITY_MOD", iModifier));
+				}
 			}
 
 			if (pPlot->isHills())
@@ -5166,6 +5175,13 @@ void CvGameTextMgr::parsePromotionSpecialEffects(CvWStringBuffer& szBuffer, Prom
 	{
 		szBuffer.append(pcNewline);
 		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_STATE_RELIGION_CITY_ATTACK", GC.getPromotionInfo(ePromotion).getStateReligionCityAttack()));
+	}
+
+	// iConqueredCityAttack (added by this mod)
+	if (GC.getPromotionInfo(ePromotion).getConqueredCityAttack() != 0)
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_CONQUERED_CITY_ATTACK", GC.getPromotionInfo(ePromotion).getConqueredCityAttack()));
 	}
 
 	if (GC.getPromotionInfo(ePromotion).getPromotionVictory() != NO_PROMOTION)
@@ -8573,7 +8589,8 @@ void CvGameTextMgr::setBuildingHelp(CvWStringBuffer &szBuffer, BuildingTypes eBu
 			else
 			{
 				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_NATIONAL_WONDER_LEFT", (GC.getBuildingClassInfo((BuildingClassTypes) kBuilding.getBuildingClassType()).getMaxPlayerInstances() - GET_PLAYER(ePlayer).getBuildingClassCountPlusMaking((BuildingClassTypes)(kBuilding.getBuildingClassType())))));
+				// NationalWonderMaxChanges of the traits (added by this mod): getMaxPlayerBuildingClassInstances
+				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_NATIONAL_WONDER_LEFT", (GET_PLAYER(ePlayer).getMaxPlayerBuildingClassInstances((BuildingClassTypes) kBuilding.getBuildingClassType()) - GET_PLAYER(ePlayer).getBuildingClassCountPlusMaking((BuildingClassTypes)(kBuilding.getBuildingClassType())))));
 			}
 		}
 	}
@@ -13944,6 +13961,15 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 			szBuffer.append(szTempBuffer);
 		}
 
+		// Liberation/iAttitudeChange of the traits of eTargetPlayer, for the cities it liberated to this player (added by this mod)
+		iAttitudeChange = kPlayer.getLiberationAttitude(eTargetPlayer);
+		if ((iPass == 0) ? (iAttitudeChange > 0) : (iAttitudeChange < 0))
+		{
+			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_LIBERATOR", iAttitudeChange).GetCString());
+			szBuffer.append(NEWLINE);
+			szBuffer.append(szTempBuffer);
+		}
+
 		// iDenounceAttitudeChange of the traits of the players eTargetPlayer declared war on (added by this mod)
 		iAttitudeChange = kPlayer.AI_getDenounceAttitude(eTargetPlayer);
 		if ((iPass == 0) ? (iAttitudeChange > 0) : (iAttitudeChange < 0))
@@ -14754,6 +14780,15 @@ void CvGameTextMgr::setProductionHelp(CvWStringBuffer &szBuffer, CvCity& city)
 			szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_PROD_CITY_PLOTS", iCityPlotBuildingMod));
 			szBuffer.append(NEWLINE);
 			iBaseModifier += iCityPlotBuildingMod;
+		}
+
+		// FormerCapitalBuildingProductionModifiers of the traits (added by this mod)
+		int iFormerCapitalMod = city.getFormerCapitalBuildingProductionModifier(eBuilding);
+		if (0 != iFormerCapitalMod)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_PROD_FORMER_CAPITAL", iFormerCapitalMod));
+			szBuffer.append(NEWLINE);
+			iBaseModifier += iFormerCapitalMod;
 		}
 
 		// Buildings the capital has (iCapitalBuildingProductionModifier of traits, added by this mod)

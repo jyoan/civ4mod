@@ -654,6 +654,7 @@ public:
 	int getOtherReligionCombatModifier(PlayerTypes ePlayer) const;	// added by this mod
 	int getGoldenAgeAdvantageCombatModifier(PlayerTypes ePlayer) const;	// added by this mod
 	int getStateReligionCityAttackModifier(const CvCity* pCity) const;	// added by this mod
+	int getConqueredCityAttackModifier(const CvCity* pCity) const;	// added by this mod
 	void changeExtraCombatPercent(int iChange);
 
 	int getExtraCityAttackPercent() const;																										// Exposed to Python
@@ -902,6 +903,7 @@ protected:
 	int m_iCombatPercentOverseas;		// added by this mod: iCombatPercentOverseas of the promotions (not saved)
 	int m_iOtherReligionCombatPercent;	// added by this mod: of the promotions (not saved)
 	int m_iStateReligionCityAttack;	// added by this mod: of the promotions (not saved)
+	int m_iConqueredCityAttack;	// added by this mod: of the promotions (not saved)
 	int m_iRivalTerritoryCount;	// added by this mod: promotions with bRivalTerritory (not saved)
 	int m_iRiverNavigationCount;	// added by this mod: promotions with bRiverNavigation (not saved)
 	int m_iRiverAttackCount;	// added by this mod: promotions with bRiverAttack (not saved)

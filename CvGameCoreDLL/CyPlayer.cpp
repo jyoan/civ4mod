@@ -2321,6 +2321,18 @@ int CyPlayer::getDenounceAttitudeChange()
 	return m_pPlayer ? m_pPlayer->getDenounceAttitudeChange() : 0;
 }
 
+// Liberation/iAttitudeChange of the traits of ePlayer (added by this mod)
+int CyPlayer::getLiberationAttitude(int /*PlayerTypes*/ ePlayer)
+{
+	return (m_pPlayer && ePlayer >= 0 && ePlayer < MAX_PLAYERS) ? m_pPlayer->getLiberationAttitude((PlayerTypes)ePlayer) : 0;
+}
+
+// NationalWonderMaxChanges of the traits (added by this mod)
+int CyPlayer::getMaxPlayerBuildingClassInstances(int /*BuildingClassTypes*/ eBuildingClass)
+{
+	return (m_pPlayer && eBuildingClass >= 0 && eBuildingClass < GC.getNumBuildingClassInfos()) ? m_pPlayer->getMaxPlayerBuildingClassInstances((BuildingClassTypes)eBuildingClass) : -1;
+}
+
 int CyPlayer::getRouteMovementModifierInBorders()
 {
 	return m_pPlayer ? m_pPlayer->getRouteMovementModifierInBorders() : 0;

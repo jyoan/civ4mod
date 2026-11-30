@@ -87,6 +87,10 @@
   - 石材・馬・鉄のタイルに生産 +1
   - 新しい都市は文化レベル未熟から
   - 城・大図書館・僧院が陳腐化しない（`NoObsolescence/BuildingClasses` / `NoObsolescence/SpecialBuildings`。`NoObsolescence/bAllBuildings` は書いていない。確かめるときは一時的に `1` にする）。
+- 2026-11-30 の分:
+  - 紫禁城を 3 つまで建設できる（`NationalWonderMaxChanges` +2）
+  - 他国の首都だった都市で紫禁城の生産 +100%（`FormerCapitalBuildingProductionModifiers`）
+  - 征服した都市を解放すると、首都に大将軍 1 人、受け取った文明の態度 +2（`Liberation`）
 - Python フック（説明は `Help` の `TXT_KEY_TRAIT_TEST_HELP`）:
   - ゲーム開始時に資金 +100（開始時代が 1 つ後になるごとに +50。ゲーム速度で変わる: `scaleBySpeed(..., 'Train')`。普通 100、エピック 150）
   - ゲーム開始時にゲームオプション「征服後の寝返り」を有効にする（`forceGameOption`。「都市の寝返りなし」が有効なら矛盾の通知だけ。すでに有効なら「すでに有効」の通知）。「部族の村なし」も試す（開始後は効かないので「効かない」の通知だけ）

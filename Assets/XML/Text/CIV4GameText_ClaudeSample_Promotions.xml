@@ -668,4 +668,13 @@
 		<Spanish>[ICON_BULLET]Each victory gives [ICON_GOLD] %d1%% of the base [ICON_STRENGTH] of the defeated unit (scaled by game speed)</Spanish>
 		<Japanese>[ICON_BULLET]&#21213;&#12388;&#12383;&#12403;&#12395;&#12289;&#20498;&#12375;&#12383;&#12518;&#12491;&#12483;&#12488;&#12398;&#22522;&#26412;&#12398;[ICON_STRENGTH]&#12398; %d1%% &#12398;[ICON_GOLD]&#65288;&#12466;&#12540;&#12512;&#12398;&#36895;&#24230;&#12391;&#22793;&#12431;&#12427;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_CONQUERED_CITY_ATTACK</Tag>
+		<English>[ICON_BULLET]%D1_Bonus%% City Attack against cities taken from their founders</English>
+		<French>[ICON_BULLET]%D1_Bonus%% City Attack against cities taken from their founders</French>
+		<German>[ICON_BULLET]%D1_Bonus%% City Attack against cities taken from their founders</German>
+		<Italian>[ICON_BULLET]%D1_Bonus%% City Attack against cities taken from their founders</Italian>
+		<Spanish>[ICON_BULLET]%D1_Bonus%% City Attack against cities taken from their founders</Spanish>
+		<Japanese>[ICON_BULLET]&#20803;&#12398;&#25345;&#12385;&#20027;&#12363;&#12425;&#22890;&#12431;&#12428;&#12383;&#37117;&#24066;&#12408;&#12398;&#25915;&#25731;%D1_Bonus%%</Japanese>
+	</TEXT>
 </Civ4GameText>

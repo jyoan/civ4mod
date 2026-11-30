@@ -155,6 +155,8 @@ m_iAnarchyGoldenAgePercent(0),
 m_iTechCostModifier(0),
 m_iAttitudeChange(0),
 m_iDenounceAttitudeChange(0),
+m_iLiberationGreatGenerals(0),
+m_iLiberationAttitudeChange(0),
 m_iRouteMovementModifierInBorders(0),
 m_iHappinessPerReligion(0),
 m_paiCommercePerReligion(NULL),
@@ -1355,6 +1357,21 @@ int CvTraitInfo::getDenounceAttitudeChange() const
 	return m_iDenounceAttitudeChange;
 }
 
+// Liberation/iGreatGenerals (added by this mod): great generals (the unit of the class for the civilization) born in the
+// capital of the player when it liberates a city it took by conquest (CvPlayer::doLiberationTraits)
+int CvTraitInfo::getLiberationGreatGenerals() const
+{
+	return m_iLiberationGreatGenerals;
+}
+
+// Liberation/iAttitudeChange (added by this mod): lasting attitude of the player that gets the liberated city toward the
+// liberator, added for each such city (CvPlayer::getLiberationAttitude)
+int CvTraitInfo::getLiberationAttitudeChange() const
+{
+	return m_iLiberationAttitudeChange;
+}
+
+
 // iRouteMovementModifierInBorders (added by this mod): % to the movement cost of routes between plots of the team of the
 // player (CvPlot::movementCost). -50: the roads of the player are twice as fast there
 int CvTraitInfo::getRouteMovementModifierInBorders() const
@@ -1872,6 +1889,20 @@ int CvTraitInfo::getBuildingHappinessChange(int iBuildingClass) const
 int CvTraitInfo::getBuildingHealthChange(int iBuildingClass) const
 {
 	return getVectorValue(m_aiBuildingHealthChange, iBuildingClass);
+}
+
+// NationalWonderMaxChanges (added by this mod): more (or fewer) copies of the national wonders of the building class the
+// player can have (CvPlayer::getMaxPlayerBuildingClassInstances)
+int CvTraitInfo::getNationalWonderMaxChange(int iBuildingClass) const
+{
+	return getVectorValue(m_aiNationalWonderMaxChange, iBuildingClass);
+}
+
+// FormerCapitalBuildingProductionModifiers (added by this mod): production % of the buildings of the class in the cities
+// that were the capital of another player (CvCity::getFormerCapitalBuildingProductionModifier)
+int CvTraitInfo::getFormerCapitalBuildingProductionModifier(int iBuildingClass) const
+{
+	return getVectorValue(m_aiFormerCapitalBuildingProductionModifier, iBuildingClass);
 }
 
 // BonusHappinessChanges / BonusHealthChanges (added by this mod): as the buildings, for each city with the bonus
@@ -3421,6 +3452,13 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iLendLeaseAttitudeLimit, "iAttitudeLimit");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
+	// Liberation: iGreatGenerals, iAttitudeChange
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Liberation"))
+	{
+		pXML->GetChildXmlValByName(&m_iLiberationGreatGenerals, "iGreatGenerals");
+		pXML->GetChildXmlValByName(&m_iLiberationAttitudeChange, "iAttitudeChange");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
 	// GreatPeopleHurry: iGoldPerPoint, UnitClassType (the unit classes are loaded before the traits)
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "GreatPeopleHurry"))
 	{
@@ -3906,6 +3944,8 @@ void CvTraitInfo::readCounterpartValues(CvXMLLoadUtility* pXML)
 	// Building classes and bonuses are loaded after the traits: readPass3()
 	readTypeStringValueList(pXML, "BuildingHappinessChanges", "BuildingHappinessChange", "BuildingClassType", "iHappinessChange", m_aszBuildingHappinessChangeTypes, m_aiBuildingHappinessChangeValues);
 	readTypeStringValueList(pXML, "BuildingHealthChanges", "BuildingHealthChange", "BuildingClassType", "iHealthChange", m_aszBuildingHealthChangeTypes, m_aiBuildingHealthChangeValues);
+	readTypeStringValueList(pXML, "NationalWonderMaxChanges", "NationalWonderMaxChange", "BuildingClassType", "iMaxChange", m_aszNationalWonderMaxChangeTypes, m_aiNationalWonderMaxChangeValues);
+	readTypeStringValueList(pXML, "FormerCapitalBuildingProductionModifiers", "FormerCapitalBuildingProductionModifier", "BuildingClassType", "iProductionModifier", m_aszFormerCapitalBuildingProductionTypes, m_aiFormerCapitalBuildingProductionValues);
 	readTypeStringValueList(pXML, "BonusHappinessChanges", "BonusHappinessChange", "BonusType", "iHappinessChange", m_aszBonusHappinessChangeTypes, m_aiBonusHappinessChangeValues);
 	readTypeStringValueList(pXML, "BonusHealthChanges", "BonusHealthChange", "BonusType", "iHealthChange", m_aszBonusHealthChangeTypes, m_aiBonusHealthChangeValues);
 	// TerrainTrades (the format of the techs) and CapitalTerrainYieldPercents (the format of TerrainYieldChanges). The
@@ -4537,6 +4577,8 @@ bool CvTraitInfo::readPass3()
 	m_aszLockedImprovementTypes.clear();
 	resolveTypeValueList("BuildingHappinessChanges", m_aszBuildingHappinessChangeTypes, m_aiBuildingHappinessChangeValues, GC.getNumBuildingClassInfos(), m_aiBuildingHappinessChange);
 	resolveTypeValueList("BuildingHealthChanges", m_aszBuildingHealthChangeTypes, m_aiBuildingHealthChangeValues, GC.getNumBuildingClassInfos(), m_aiBuildingHealthChange);
+	resolveTypeValueList("NationalWonderMaxChanges", m_aszNationalWonderMaxChangeTypes, m_aiNationalWonderMaxChangeValues, GC.getNumBuildingClassInfos(), m_aiNationalWonderMaxChange);
+	resolveTypeValueList("FormerCapitalBuildingProductionModifiers", m_aszFormerCapitalBuildingProductionTypes, m_aiFormerCapitalBuildingProductionValues, GC.getNumBuildingClassInfos(), m_aiFormerCapitalBuildingProductionModifier);
 	resolveTypeValueList("BonusHappinessChanges", m_aszBonusHappinessChangeTypes, m_aiBonusHappinessChangeValues, GC.getNumBonusInfos(), m_aiBonusHappinessChange);
 	resolveTypeValueList("BonusHealthChanges", m_aszBonusHealthChangeTypes, m_aiBonusHealthChangeValues, GC.getNumBonusInfos(), m_aiBonusHealthChange);
 	resolveTypeValueList("FreeBonuses", m_aszFreeBonusTypes, m_aiFreeBonusValues, GC.getNumBonusInfos(), m_aiFreeBonus);

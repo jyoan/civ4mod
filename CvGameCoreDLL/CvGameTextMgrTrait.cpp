@@ -443,6 +443,9 @@ void CvGameTextMgr::parseTraitCityFoundingEffects(CvWStringBuffer& szHelpString,
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_TECH_COST", kTrait.getTechCostModifier());
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_ATTITUDE_CHANGE", kTrait.getAttitudeChange());
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_DENOUNCE_ATTITUDE", kTrait.getDenounceAttitudeChange());
+	// Liberation (added by this mod)
+	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_LIBERATION_GREAT_GENERALS", kTrait.getLiberationGreatGenerals());
+	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_LIBERATION_ATTITUDE", kTrait.getLiberationAttitudeChange());
 
 	// iAnarchyGoldenAgePercent (added by this mod)
 	if (kTrait.getAnarchyGoldenAgePercent() > 0)
@@ -883,6 +886,18 @@ void CvGameTextMgr::parseTraitEconomyEffects(CvWStringBuffer& szHelpString, Trai
 		if (!szPlot.empty() && !szTarget.empty() && kTrait.getCityPlotBuildingProductionModifier(iI) != 0)
 		{
 			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_CITY_PLOT_BUILDING_PRODUCTION", szPlot.GetCString(), szTarget.GetCString(), kTrait.getCityPlotBuildingProductionModifier(iI)));
+		}
+	}
+	// NationalWonderMaxChanges, FormerCapitalBuildingProductionModifiers (added by this mod)
+	for (iI = 0; iI < GC.getNumBuildingClassInfos(); ++iI)
+	{
+		if (kTrait.getNationalWonderMaxChange(iI) != 0 && isNationalWonderClass((BuildingClassTypes)iI))
+		{
+			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_NATIONAL_WONDER_MAX", getLinkText(GC.getBuildingClassInfo((BuildingClassTypes)iI).getDescription()).GetCString(), std::max(0, GC.getBuildingClassInfo((BuildingClassTypes)iI).getMaxPlayerInstances() + kTrait.getNationalWonderMaxChange(iI))));
+		}
+		if (kTrait.getFormerCapitalBuildingProductionModifier(iI) != 0)
+		{
+			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_FORMER_CAPITAL_BUILDING_PRODUCTION", getLinkText(GC.getBuildingClassInfo((BuildingClassTypes)iI).getDescription()).GetCString(), kTrait.getFormerCapitalBuildingProductionModifier(iI)));
 		}
 	}
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_WONDER_GREAT_PEOPLE_TURNS", kTrait.getWonderGreatPeopleTurns());

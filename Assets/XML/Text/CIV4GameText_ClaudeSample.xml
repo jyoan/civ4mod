@@ -2637,4 +2637,31 @@
 		<Spanish>%s1_Wonder gives %d2[ICON_CULTURE] to %s3!</Spanish>
 		<Japanese>%s1_Wonder&#12395;&#12424;&#12426;%s3&#12395;[ICON_CULTURE]%d2</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMBAT_PLOT_CONQUERED_CITY_MOD</Tag>
+		<English>[ICON_BULLET]%D1%% City Attack (taken from its founder)</English>
+		<French>[ICON_BULLET]%D1%% City Attack (taken from its founder)</French>
+		<German>[ICON_BULLET]%D1%% City Attack (taken from its founder)</German>
+		<Italian>[ICON_BULLET]%D1%% City Attack (taken from its founder)</Italian>
+		<Spanish>[ICON_BULLET]%D1%% City Attack (taken from its founder)</Spanish>
+		<Japanese>[ICON_BULLET]&#20803;&#12398;&#25345;&#12385;&#20027;&#12363;&#12425;&#22890;&#12431;&#12428;&#12383;&#37117;&#24066;&#12408;&#12398;&#25915;&#25731;: %D1%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_HELP_PROD_FORMER_CAPITAL</Tag>
+		<English>[ICON_BULLET]%D1%%[ICON_PRODUCTION] in a Former Capital of Another Civilization (Trait)</English>
+		<French>[ICON_BULLET]%D1%%[ICON_PRODUCTION] in a Former Capital of Another Civilization (Trait)</French>
+		<German>[ICON_BULLET]%D1%%[ICON_PRODUCTION] in a Former Capital of Another Civilization (Trait)</German>
+		<Italian>[ICON_BULLET]%D1%%[ICON_PRODUCTION] in a Former Capital of Another Civilization (Trait)</Italian>
+		<Spanish>[ICON_BULLET]%D1%%[ICON_PRODUCTION] in a Former Capital of Another Civilization (Trait)</Spanish>
+		<Japanese>[ICON_BULLET]&#20182;&#22269;&#12398;&#39318;&#37117;&#12384;&#12387;&#12383;&#37117;&#24066;&#65288;&#24535;&#21521;&#65289;[ICON_PRODUCTION]%D1%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_LIBERATOR</Tag>
+		<English>%D1: You liberated our cities</English>
+		<French>%D1: You liberated our cities</French>
+		<German>%D1: You liberated our cities</German>
+		<Italian>%D1: You liberated our cities</Italian>
+		<Spanish>%D1: You liberated our cities</Spanish>
+		<Japanese>%D1: &#25105;&#12293;&#12398;&#37117;&#24066;&#12434;&#35299;&#25918;&#12375;&#12390;&#12367;&#12428;&#12383;</Japanese>
+	</TEXT>
 </Civ4GameText>

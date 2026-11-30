@@ -339,6 +339,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iCombatPercentOverseas = 0;
 	m_iOtherReligionCombatPercent = 0;
 	m_iStateReligionCityAttack = 0;
+	m_iConqueredCityAttack = 0;
 	m_iRivalTerritoryCount = 0;
 	m_iRiverNavigationCount = 0;
 	m_iRiverAttackCount = 0;
@@ -10293,6 +10294,9 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 			// iStateReligionCityAttack of the promotions of the attacker (added by this mod)
 			iTempModifier -= pAttacker->getStateReligionCityAttackModifier(pAttackedPlot->getPlotCity());
 
+			// iConqueredCityAttack of the promotions of the attacker (added by this mod)
+			iTempModifier -= pAttacker->getConqueredCityAttackModifier(pAttackedPlot->getPlotCity());
+
 			if (pAttacker->isBarbarian())
 			{
 				iExtraModifier = GC.getDefineINT("CITY_BARBARIAN_DEFENSE_MODIFIER");
@@ -11379,6 +11383,7 @@ void CvUnit::updatePromotionCounts()
 	m_iCombatPercentOverseas = sumPromotionValues(&CvPromotionInfo::getCombatPercentOverseas);
 	m_iOtherReligionCombatPercent = sumPromotionValues(&CvPromotionInfo::getOtherReligionCombatPercent);
 	m_iStateReligionCityAttack = sumPromotionValues(&CvPromotionInfo::getStateReligionCityAttack);
+	m_iConqueredCityAttack = sumPromotionValues(&CvPromotionInfo::getConqueredCityAttack);
 	m_iRivalTerritoryCount = countPromotions(&CvPromotionInfo::isRivalTerritory);
 	m_iRiverNavigationCount = countPromotions(&CvPromotionInfo::isRiverNavigation);
 	m_iRiverAttackCount = countPromotions(&CvPromotionInfo::isRiverAttack);
@@ -13744,6 +13749,18 @@ int CvUnit::getStateReligionCityAttackModifier(const CvCity* pCity) const
 	return m_iStateReligionCityAttack;
 }
 
+// ConditionalCombat/iConqueredCityAttack of the promotions (added by this mod): attacking a city whose owner is not its
+// original owner (a city someone took from its founder), also when the attacker is the original owner
+int CvUnit::getConqueredCityAttackModifier(const CvCity* pCity) const
+{
+	if (m_iConqueredCityAttack == 0 || pCity == NULL || pCity->getOriginalOwner() == pCity->getOwnerINLINE())
+	{
+		return 0;
+	}
+
+	return m_iConqueredCityAttack;
+}
+
 // With iCombatPercentInBorders of the promotions on the plots of the owner (added by this mod, as FFH2), and
 // iCombatPercentOverseas in another region than the capital of the owner (added by this mod). The plot of the unit, as an
 // attacker too
@@ -14792,6 +14809,7 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 		m_iCombatPercentOverseas += GC.getPromotionInfo(eIndex).getCombatPercentOverseas() * iChange;
 		m_iOtherReligionCombatPercent += GC.getPromotionInfo(eIndex).getOtherReligionCombatPercent() * iChange;
 		m_iStateReligionCityAttack += GC.getPromotionInfo(eIndex).getStateReligionCityAttack() * iChange;
+		m_iConqueredCityAttack += GC.getPromotionInfo(eIndex).getConqueredCityAttack() * iChange;
 		m_iRivalTerritoryCount += (GC.getPromotionInfo(eIndex).isRivalTerritory() ? iChange : 0);
 		m_iRiverNavigationCount += (GC.getPromotionInfo(eIndex).isRiverNavigation() ? iChange : 0);
 		m_iRiverAttackCount += (GC.getPromotionInfo(eIndex).isRiverAttack() ? iChange : 0);

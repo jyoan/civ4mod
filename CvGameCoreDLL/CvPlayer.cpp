@@ -596,6 +596,10 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	{
 		m_aiAttitudeCombatCount[iI] = 0;
 	}
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		m_aiLiberationAttitude[iI] = 0;
+	}
 	for (iI = 0; iI < NUM_EXPLORE_PLOT_TYPES * NUM_COMMERCE_TYPES; iI++)
 	{
 		m_aiExplorationRemainder[iI] = 0;
@@ -1990,6 +1994,8 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 
 	// bGainTraitOnCapitalCapture of the traits (added by this mod): before the old owner moves its palace
 	bCapitalConquest = (bConquest && pOldCity->isCapital());
+	// The player whose capital the city was (FormerCapitalBuildingProductionModifiers of the traits, added by this mod)
+	PlayerTypes eFormerCapitalOwner = pOldCity->getFormerCapitalOwner();
 
 	// bConquestLearnUniqueUnits and bConquestLearnUniqueBuildings of the traits (added by this mod): learn the uniques of the old
 	// owner first, so that the buildings of this city are given below as the learned ones
@@ -2262,6 +2268,8 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	pNewCity->setPreviousOwner(eOldOwner);
 	pNewCity->setOriginalOwner(eOriginalOwner);
 	pNewCity->setGameTurnFounded(iGameTurnFounded);
+	pNewCity->setFormerCapitalOwner(eFormerCapitalOwner);	// added by this mod
+	pNewCity->setAcquiredByConquest(bConquest);	// Liberation of the traits (added by this mod)
 	// bNoConquestPopulationLoss of the traits (added by this mod): the city keeps its population
 	pNewCity->setPopulation((bConquest && !bRecapture && !isNoConquestPopulationLoss()) ? std::max(1, (iPopulation - 1)) : iPopulation);
 	pNewCity->setHighestPopulation(iHighestPopulation);
@@ -11349,6 +11357,13 @@ void CvPlayer::setCapitalCity(CvCity* pNewCapitalCity)
 
 	if (pOldCapitalCity != pNewCapitalCity)
 	{
+		// The city remembers whose capital it was, also after it changes hands (FormerCapitalBuildingProductionModifiers of
+		// the traits, added by this mod)
+		if (pNewCapitalCity != NULL)
+		{
+			pNewCapitalCity->setFormerCapitalOwner(getID());
+		}
+
 		bUpdatePlotGroups = ((pOldCapitalCity == NULL) || (pNewCapitalCity == NULL) || (pOldCapitalCity->plot()->getOwnerPlotGroup() != pNewCapitalCity->plot()->getOwnerPlotGroup()));
 
 		if (bUpdatePlotGroups)
@@ -13328,9 +13343,9 @@ bool CvPlayer::isBuildingClassMaxedOut(BuildingClassTypes eIndex, int iExtra) co
 		return false;
 	}
 
-	FAssertMsg(getBuildingClassCount(eIndex) <= (GC.getBuildingClassInfo(eIndex).getMaxPlayerInstances() + GC.getBuildingClassInfo(eIndex).getExtraPlayerInstances()), "BuildingClassCount is expected to be less than or match the number of max player instances plus extra player instances");
-
-	return ((getBuildingClassCount(eIndex) + iExtra) >= (GC.getBuildingClassInfo(eIndex).getMaxPlayerInstances() + GC.getBuildingClassInfo(eIndex).getExtraPlayerInstances()));
+	// NationalWonderMaxChanges of the traits (added by this mod): getMaxPlayerBuildingClassInstances. A lost trait can leave
+	// more than the maximum, so no assert on the count
+	return ((getBuildingClassCount(eIndex) + iExtra) >= (getMaxPlayerBuildingClassInstances(eIndex) + GC.getBuildingClassInfo(eIndex).getExtraPlayerInstances()));
 }
 
 
@@ -18965,6 +18980,12 @@ void CvPlayer::read(FDataStreamBase* pStream)
 		pStream->Read(&m_iIndependenceWarTurn);
 		pStream->Read(&m_iLastTributeDemandTurn);
 	}
+
+	// Liberation of the traits (uiFlag 22). Older saves: none (reset)
+	if (uiFlag > 21)
+	{
+		pStream->Read(MAX_PLAYERS, m_aiLiberationAttitude);
+	}
 }
 
 //
@@ -18975,7 +18996,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 21;	// 21: m_bFoundingOverlordDone, m_eFoundingOverlord, m_iIndependenceState, m_iIndependenceWarTurn and m_iLastTributeDemandTurn. 20: m_aiAttitudeCombatCount. 19: m_paiTraitCounter. 18: m_bFoundingVassalDone, m_bFoundingVassal and m_eAIHandicap. 17: m_aiExploredPlotCount and m_aiExplorationRemainder. 16: the civic slots after slot 0 (m_paeCivics). 2: FEAT_GLOBAL_SPELL, 3: m_paiFreeTraitCount, 4: m_paiConditionalTraitCount, 5: m_paiBuildingClassExtraCommerce, 6: m_iPeaceAngerTimes100, 7: m_iNumUnitsKilled and m_iNumCitiesConquered, 8: m_paiSpecialistTypeExtraCommerce, 9: m_iRevolutionAnarchyTurns and m_iAnarchyTurnsSpent, 10: m_paiLearnedUnit and m_paiLearnedBuilding, 11: m_abCityConqueredBy, 12: m_paiTraitTurns, 13: m_eLastConqueror, 14: m_iRandomBasicTraitTurn and m_paiRandomBasicTrait, 15: m_abFriendlyTraitGainedFrom (added by this mod)
+	uint uiFlag = 22;	// 22: m_aiLiberationAttitude. 21: m_bFoundingOverlordDone, m_eFoundingOverlord, m_iIndependenceState, m_iIndependenceWarTurn and m_iLastTributeDemandTurn. 20: m_aiAttitudeCombatCount. 19: m_paiTraitCounter. 18: m_bFoundingVassalDone, m_bFoundingVassal and m_eAIHandicap. 17: m_aiExploredPlotCount and m_aiExplorationRemainder. 16: the civic slots after slot 0 (m_paeCivics). 2: FEAT_GLOBAL_SPELL, 3: m_paiFreeTraitCount, 4: m_paiConditionalTraitCount, 5: m_paiBuildingClassExtraCommerce, 6: m_iPeaceAngerTimes100, 7: m_iNumUnitsKilled and m_iNumCitiesConquered, 8: m_paiSpecialistTypeExtraCommerce, 9: m_iRevolutionAnarchyTurns and m_iAnarchyTurnsSpent, 10: m_paiLearnedUnit and m_paiLearnedBuilding, 11: m_abCityConqueredBy, 12: m_paiTraitTurns, 13: m_eLastConqueror, 14: m_iRandomBasicTraitTurn and m_paiRandomBasicTrait, 15: m_abFriendlyTraitGainedFrom (added by this mod)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iStartingX);
@@ -19427,6 +19448,9 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	pStream->Write(m_iIndependenceState);
 	pStream->Write(m_iIndependenceWarTurn);
 	pStream->Write(m_iLastTributeDemandTurn);
+
+	// Liberation of the traits (uiFlag 22, added by this mod)
+	pStream->Write(MAX_PLAYERS, m_aiLiberationAttitude);
 }
 
 void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThreshold, bool bIncrementExperience, int iX, int iY)

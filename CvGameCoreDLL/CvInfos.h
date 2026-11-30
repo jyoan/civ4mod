@@ -572,6 +572,7 @@ public:
 	int getOtherReligionCombatPercent() const;			// Exposed to Python (added by this mod)
 	int getGoldenAgeAdvantageCombatPercent() const;	// Exposed to Python (added by this mod)
 	int getStateReligionCityAttack() const;			// Exposed to Python (added by this mod)
+	int getConqueredCityAttack() const;			// Exposed to Python (added by this mod)
 	bool isRivalTerritory() const;			// Exposed to Python (added by this mod)
 	bool isRiverNavigation() const;			// Exposed to Python (added by this mod)
 	bool isFreeEmbark() const;			// Exposed to Python (added by this mod)
@@ -740,6 +741,7 @@ protected:
 	int m_iOtherReligionCombatPercent;	// added by this mod
 	int m_iGoldenAgeAdvantageCombatPercent;	// added by this mod
 	int m_iStateReligionCityAttack;	// added by this mod
+	int m_iConqueredCityAttack;	// added by this mod
 	bool m_bRivalTerritory;	// added by this mod
 	bool m_bRiverNavigation;	// added by this mod
 	bool m_bFreeEmbark;	// added by this mod
@@ -5187,6 +5189,11 @@ public:
 	int getTechCostModifier() const;			// Exposed to Python (added by this mod)
 	int getAttitudeChange() const;			// Exposed to Python (added by this mod)
 	int getDenounceAttitudeChange() const;	// Exposed to Python (added by this mod)
+	// Liberation (added by this mod): when the player liberates a city it took by conquest (CvPlayer::doLiberationTraits)
+	int getLiberationGreatGenerals() const;	// Exposed to Python
+	int getLiberationAttitudeChange() const;	// Exposed to Python
+	int getNationalWonderMaxChange(int iBuildingClass) const;	// Exposed to Python (added by this mod)
+	int getFormerCapitalBuildingProductionModifier(int iBuildingClass) const;	// Exposed to Python (added by this mod)
 	int getRouteMovementModifierInBorders() const;	// Exposed to Python (added by this mod)
 	int getHappinessPerReligion() const;		// Exposed to Python (added by this mod)
 	int getCommercePerReligion(int i) const;	// Exposed to Python (added by this mod)
@@ -5630,6 +5637,8 @@ protected:
 	int m_iTechCostModifier;	// added by this mod
 	int m_iAttitudeChange;	// added by this mod
 	int m_iDenounceAttitudeChange;	// added by this mod
+	int m_iLiberationGreatGenerals;	// added by this mod
+	int m_iLiberationAttitudeChange;	// added by this mod
 	int m_iRouteMovementModifierInBorders;	// added by this mod
 	int m_iHappinessPerReligion;	// added by this mod
 	int* m_paiCommercePerReligion;	// added by this mod: [commerce]
@@ -5760,6 +5769,8 @@ protected:
 	int m_iEspionageDefense;	// added by this mod
 	std::vector<int> m_aiBuildingHappinessChange;	// added by this mod: [building class], empty when not set
 	std::vector<int> m_aiBuildingHealthChange;	// added by this mod: [building class], empty when not set
+	std::vector<int> m_aiNationalWonderMaxChange;	// added by this mod: [building class], empty when not set
+	std::vector<int> m_aiFormerCapitalBuildingProductionModifier;	// added by this mod: [building class], empty when not set
 	std::vector<int> m_aiBonusHappinessChange;	// added by this mod: [bonus], empty when not set
 	std::vector<int> m_aiBonusHealthChange;	// added by this mod: [bonus], empty when not set
 	// As strings and values until readPass3() (building classes and bonuses are loaded after traits)
@@ -5767,6 +5778,10 @@ protected:
 	std::vector<int> m_aiBuildingHappinessChangeValues;
 	std::vector<CvString> m_aszBuildingHealthChangeTypes;
 	std::vector<int> m_aiBuildingHealthChangeValues;
+	std::vector<CvString> m_aszNationalWonderMaxChangeTypes;
+	std::vector<int> m_aiNationalWonderMaxChangeValues;
+	std::vector<CvString> m_aszFormerCapitalBuildingProductionTypes;
+	std::vector<int> m_aiFormerCapitalBuildingProductionValues;
 	std::vector<CvString> m_aszBonusHappinessChangeTypes;
 	std::vector<int> m_aiBonusHappinessChangeValues;
 	std::vector<CvString> m_aszBonusHealthChangeTypes;

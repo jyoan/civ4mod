@@ -233,3 +233,23 @@ AI の態度・情報の公開・属国・取引・ユニットの贈与（レ�
 - 最後に要求されたターンをセーブする（`m_iLastTributeDemandTurn`）。要求の内容と、拒否したときの宣戦は BtS どおり。
 - 説明文 `TXT_KEY_TRAIT_TRIBUTE_DEMAND_TURNS`。
 - Python: `CvTraitInfo.getTributeDemandTurns`、`CyPlayer.getTributeDemandTurns`（調整後）・`isTributeDemandWaiting`。
+
+## `TraitInfo/Liberation`（`iGreatGenerals`・`iAttitudeChange`）
+
+- ファイル: `CIV4TraitInfos.xml`
+- 征服した都市を解放したときの見返り（2026-11-30。ド・ゴールの解放者）。
+- 解放は BtS の `CvCity::liberate`: 外交画面で都市を解放先の文明に渡す（取引の「解放」）か、都市を占領したときのポップアップで解放を選ぶ。
+- 対象は、今の持ち主が征服で得た都市だけ（`CvCity::isAcquiredByConquest`。`acquireCity` の `bConquest` を記録する）:
+  - 取引・贈与・文化による寝返りで得た都市は入らない。
+  - 解放された都市は取引で渡るので、取り返して解放し直しても何も起きない（同じ都市で何度も得られない）。
+  - セーブデータ（`CvCity` の `uiFlag` 8）。それより前のセーブの都市は、征服で得たものでも入らない。
+- `iGreatGenerals`: 解放した側の首都に大将軍が生まれる（`CvPlayer::doLiberationTraits`）:
+  - ユニットは、指導者の昇進を持つ最初のユニットの、その文明のユニット（固有の大将軍に置き換わる文明はそれ）。
+  - 無償。大将軍の閾値は上がらない（`createGreatPeople` の `bIncrementExperience` なし）。首都がなければ生まれない。
+- `iAttitudeChange`: 都市を受け取った文明の、解放した側への態度が 1 都市ごとにずっと ○ 上がる（減らない）:
+  - 受け取った側に記録する（`CvPlayer::getLiberationAttitude`。セーブデータ、`CvPlayer` の `uiFlag` 22）。
+  - `CvPlayerAI::AI_getAttitudeVal` に足す。外交の態度の説明に `TXT_KEY_MISC_ATTITUDE_LIBERATOR`（「我々の都市を解放してくれた」）。
+  - BtS の「都市を解放してくれた」の記憶（`MEMORY_LIBERATED_CITIES`。少しずつ減る）はこれまでどおり別に付く。
+- どちらも志向の合計。志向の説明文に `TXT_KEY_TRAIT_LIBERATION_GREAT_GENERALS`・`TXT_KEY_TRAIT_LIBERATION_ATTITUDE`。
+- AI は解放をあまり行わないので、主にプレイヤー向け。
+- Python は `CyPlayer.getLiberationAttitude(ePlayer)`・`CyCity.isAcquiredByConquest()`、`CvTraitInfo.getLiberationGreatGenerals()`・`getLiberationAttitudeChange()`
