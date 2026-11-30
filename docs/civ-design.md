@@ -23,23 +23,9 @@
 
 数文明で型を作ってから広げる。試作は日本・エジプト・モンゴル・オランダ。遊ぶたびに違いが出るよう、効果の重複を避ける（下の「使った効果」と照らし合わせる）。作った能力はあとで入れ替えることもある。
 
-### 11 志向の強化
+### 11 志向の強化（廃止）
 
-BtS の効果はそのままにして足す。
-
-| 志向 | 足した効果 | タグ |
-|---|---|---|
-| 攻撃 | 略奪で得る資金 +100%、都市を征服したときの資金 +100% | `iPillageGoldModifier` 100、`Conquest/iGoldModifier` 100 |
-| 防衛 | 自国の領土では敵が略奪できない、弓兵のアップグレード費 -50% | `Borders/bNoPillage`、`UnitCombatUpgradeDiscounts` 弓兵 50 |
-| 拡張 | 新しい都市の人口 +1、労働者の作業速度 +25% | `iNewCityPopulation` 1、`iWorkerSpeedModifier` 25 |
-| 金融 | 国庫の利子 毎ターン 1%（上限なし）、交易路の収入 +25% | `GoldInterest` の `iPercent` 1、`TradeYieldModifiers` 商業 25 |
-| 組織 | 距離による維持費 -25%、都市数による維持費 -25% | `iDistanceMaintenanceModifier` -25、`iNumCitiesMaintenanceModifier` -25 |
-| 哲学 | 専門家 1 人につき研究 +1 | `SpecialistExtraCommerces` 研究 1 |
-| 宗教 | 宣教師の布教の成功率 +25% | `iReligionSpreadChange` 25 |
-| 創造 | 新しい都市が文化レベル「未熟」から始まる | `NewCityCultureLevel` `CULTURELEVEL_FLEDGLING` |
-| 勤労 | 1 都市の国家遺産の上限 3、森林の伐採で得る生産 +10 | `iMaxNationalWondersPerCity` 3、`FeatureEffects/ProductionChanges` 森林 10 |
-| カリスマ | ほかの文明（AI）からの態度 +2、厭戦感情 -25% | `iAttitudeChange` 2、`iWarWearinessModifier` -25 |
-| 帝国主義 | 占領した都市の反乱期間 -50%、海外の都市の維持費 -50% | `iOccupationTimeModifier` -50、`Regions/iOverseasMaintenanceModifier` -50 |
+2026-11-30 に廃止。基本志向 11 個は BtS の効果だけに戻した（ゲームオプション「旧志向」と旧版の志向 `TRAIT_*_CLASSIC` も削除）。強化に使っていたタグは、ほかの志向で使ってよい。
 
 ### 使った効果（重複を避けるための一覧）
 
@@ -47,17 +33,6 @@ BtS の効果はそのままにして足す。
 
 | 効果（タグ） | 使ったところ |
 |---|---|
-| `iPillageGoldModifier`、`Conquest/iGoldModifier` | 攻撃志向 |
-| `Borders/bNoPillage`、`UnitCombatUpgradeDiscounts` | 防衛志向 |
-| `iNewCityPopulation`、`iWorkerSpeedModifier` | 拡張志向 |
-| `GoldInterest`、`TradeYieldModifiers` | 金融志向 |
-| `iDistanceMaintenanceModifier`、`iNumCitiesMaintenanceModifier` | 組織志向 |
-| `SpecialistExtraCommerces` | 哲学志向 |
-| `iReligionSpreadChange` | 宗教志向 |
-| `NewCityCultureLevel` | 創造志向 |
-| `iMaxNationalWondersPerCity`、`FeatureEffects/ProductionChanges` | 勤労志向 |
-| `iAttitudeChange`、`iWarWearinessModifier` | カリスマ志向 |
-| `iOccupationTimeModifier`、`Regions/iOverseasMaintenanceModifier` | 帝国主義志向 |
 | `FreePromotionSets` + `bNoDamagePenalty` の昇進 | 日本の武士道 |
 | `bInlandCanals`（2026-11-28 から中立地帯・他国の領土の要塞も） | メフメド２世 |
 | `Water/LakeYieldChanges`、`Water/LakeYieldChangesPerEra` | アステカ |

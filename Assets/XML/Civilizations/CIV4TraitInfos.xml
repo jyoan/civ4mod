@@ -11,11 +11,6 @@
 			<Description>TXT_KEY_TRAIT_PHILOSOPHICAL</Description>
 			<ShortDescription>TXT_KEY_TRAIT_PHILOSOPHICAL_SHORT</ShortDescription>
 			<bBasicTrait>1</bBasicTrait>
-			<ClassicTrait>TRAIT_PHILOSOPHICAL_CLASSIC</ClassicTrait>
-			<SpecialistExtraCommerces>
-				<iCommerce>0</iCommerce>
-				<iCommerce>1</iCommerce>
-			</SpecialistExtraCommerces>
 			<iGreatPeopleRateModifier>100</iGreatPeopleRateModifier>
 		</TraitInfo>
 		<TraitInfo>
@@ -23,8 +18,6 @@
 			<Description>TXT_KEY_TRAIT_AGGRESSIVE</Description>
 			<ShortDescription>TXT_KEY_TRAIT_AGGRESSIVE_SHORT</ShortDescription>
 			<bBasicTrait>1</bBasicTrait>
-			<ClassicTrait>TRAIT_AGGRESSIVE_CLASSIC</ClassicTrait>
-			<iPillageGoldModifier>100</iPillageGoldModifier>
 			<FreePromotions>
 				<FreePromotion>
 					<PromotionType>PROMOTION_COMBAT1</PromotionType>
@@ -41,17 +34,12 @@
 					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
 				</FreePromotionUnitCombat>
 			</FreePromotionUnitCombats>
-			<Conquest>
-				<iGoldModifier>100</iGoldModifier>
-			</Conquest>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_SPIRITUAL</Type>
 			<Description>TXT_KEY_TRAIT_SPIRITUAL</Description>
 			<ShortDescription>TXT_KEY_TRAIT_SPIRITUAL_SHORT</ShortDescription>
 			<bBasicTrait>1</bBasicTrait>
-			<ClassicTrait>TRAIT_SPIRITUAL_CLASSIC</ClassicTrait>
-			<iReligionSpreadChange>25</iReligionSpreadChange>
 			<iMaxAnarchy>0</iMaxAnarchy>
 		</TraitInfo>
 		<TraitInfo>
@@ -59,96 +47,59 @@
 			<Description>TXT_KEY_TRAIT_EXPANSIVE</Description>
 			<ShortDescription>TXT_KEY_TRAIT_EXPANSIVE_SHORT</ShortDescription>
 			<bBasicTrait>1</bBasicTrait>
-			<ClassicTrait>TRAIT_EXPANSIVE_CLASSIC</ClassicTrait>
 			<iHealth>2</iHealth>
-			<iWorkerSpeedModifier>25</iWorkerSpeedModifier>
-			<iNewCityPopulation>1</iNewCityPopulation>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_INDUSTRIOUS</Type>
 			<Description>TXT_KEY_TRAIT_INDUSTRIOUS</Description>
 			<ShortDescription>TXT_KEY_TRAIT_INDUSTRIOUS_SHORT</ShortDescription>
 			<bBasicTrait>1</bBasicTrait>
-			<ClassicTrait>TRAIT_INDUSTRIOUS_CLASSIC</ClassicTrait>
-			<FeatureEffects>
-				<ProductionChanges>
-					<FeatureProductionChange>
-						<FeatureType>FEATURE_FOREST</FeatureType>
-						<iProductionChange>10</iProductionChange>
-					</FeatureProductionChange>
-				</ProductionChanges>
-			</FeatureEffects>
 			<iMaxGlobalBuildingProductionModifier>50</iMaxGlobalBuildingProductionModifier>
 			<iMaxTeamBuildingProductionModifier>50</iMaxTeamBuildingProductionModifier>
 			<iMaxPlayerBuildingProductionModifier>50</iMaxPlayerBuildingProductionModifier>
-			<iMaxNationalWondersPerCity>3</iMaxNationalWondersPerCity>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_CREATIVE</Type>
 			<Description>TXT_KEY_TRAIT_CREATIVE</Description>
 			<ShortDescription>TXT_KEY_TRAIT_CREATIVE_SHORT</ShortDescription>
 			<bBasicTrait>1</bBasicTrait>
-			<ClassicTrait>TRAIT_CREATIVE_CLASSIC</ClassicTrait>
 			<CommerceChanges>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>2</iCommerce>
 			</CommerceChanges>
-			<NewCityCultureLevel>CULTURELEVEL_FLEDGLING</NewCityCultureLevel>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_FINANCIAL</Type>
 			<Description>TXT_KEY_TRAIT_FINANCIAL</Description>
 			<ShortDescription>TXT_KEY_TRAIT_FINANCIAL_SHORT</ShortDescription>
 			<bBasicTrait>1</bBasicTrait>
-			<ClassicTrait>TRAIT_FINANCIAL_CLASSIC</ClassicTrait>
 			<ExtraYieldThresholds>
 				<iExtraYieldThreshold>0</iExtraYieldThreshold>
 				<iExtraYieldThreshold>0</iExtraYieldThreshold>
 				<iExtraYieldThreshold>2</iExtraYieldThreshold>
 			</ExtraYieldThresholds>
-			<GoldInterest>
-				<iPercent>1</iPercent>
-			</GoldInterest>
-			<TradeYieldModifiers>
-				<iYield>0</iYield>
-				<iYield>0</iYield>
-				<iYield>25</iYield>
-			</TradeYieldModifiers>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_ORGANIZED</Type>
 			<Description>TXT_KEY_TRAIT_ORGANIZED</Description>
 			<ShortDescription>TXT_KEY_TRAIT_ORGANIZED_SHORT</ShortDescription>
 			<bBasicTrait>1</bBasicTrait>
-			<ClassicTrait>TRAIT_ORGANIZED_CLASSIC</ClassicTrait>
 			<iUpkeepModifier>-50</iUpkeepModifier>
-			<iDistanceMaintenanceModifier>-25</iDistanceMaintenanceModifier>
-			<iNumCitiesMaintenanceModifier>-25</iNumCitiesMaintenanceModifier>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_CHARISMATIC</Type>
 			<Description>TXT_KEY_TRAIT_CHARISMATIC</Description>
 			<ShortDescription>TXT_KEY_TRAIT_CHARISMATIC_SHORT</ShortDescription>
 			<bBasicTrait>1</bBasicTrait>
-			<ClassicTrait>TRAIT_CHARISMATIC_CLASSIC</ClassicTrait>
 			<iHappiness>1</iHappiness>
 			<iLevelExperienceModifier>-25</iLevelExperienceModifier>
-			<iWarWearinessModifier>-25</iWarWearinessModifier>
-			<iAttitudeChange>2</iAttitudeChange>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_PROTECTIVE</Type>
 			<Description>TXT_KEY_TRAIT_PROTECTIVE</Description>
 			<ShortDescription>TXT_KEY_TRAIT_PROTECTIVE_SHORT</ShortDescription>
 			<bBasicTrait>1</bBasicTrait>
-			<ClassicTrait>TRAIT_PROTECTIVE_CLASSIC</ClassicTrait>
-			<UnitCombatUpgradeDiscounts>
-				<UnitCombatUpgradeDiscount>
-					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-					<iUpgradeDiscount>50</iUpgradeDiscount>
-				</UnitCombatUpgradeDiscount>
-			</UnitCombatUpgradeDiscounts>
 			<FreePromotions>
 				<FreePromotion>
 					<PromotionType>PROMOTION_CITY_GARRISON1</PromotionType>
@@ -169,21 +120,13 @@
 					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
 				</FreePromotionUnitCombat>
 			</FreePromotionUnitCombats>
-			<Borders>
-				<bNoPillage>1</bNoPillage>
-			</Borders>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_IMPERIALIST</Type>
 			<Description>TXT_KEY_TRAIT_IMPERIALIST</Description>
 			<ShortDescription>TXT_KEY_TRAIT_IMPERIALIST_SHORT</ShortDescription>
 			<bBasicTrait>1</bBasicTrait>
-			<ClassicTrait>TRAIT_IMPERIALIST_CLASSIC</ClassicTrait>
 			<iGreatGeneralRateModifier>100</iGreatGeneralRateModifier>
-			<Regions>
-				<iOverseasMaintenanceModifier>-50</iOverseasMaintenanceModifier>
-			</Regions>
-			<iOccupationTimeModifier>-50</iOccupationTimeModifier>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_MARITIME</Type>
@@ -3654,117 +3597,6 @@
 			<Type>TRAIT_SAKOKU</Type>
 			<Description>TXT_KEY_TRAIT_SAKOKU</Description>
 			<ShortDescription>TXT_KEY_TRAIT_SAKOKU_SHORT</ShortDescription>
-		</TraitInfo>
-		<TraitInfo>
-			<Type>TRAIT_PHILOSOPHICAL_CLASSIC</Type>
-			<Description>TXT_KEY_TRAIT_PHILOSOPHICAL_CLASSIC</Description>
-			<ShortDescription>TXT_KEY_TRAIT_PHILOSOPHICAL_SHORT</ShortDescription>
-			<iGreatPeopleRateModifier>100</iGreatPeopleRateModifier>
-		</TraitInfo>
-		<TraitInfo>
-			<Type>TRAIT_AGGRESSIVE_CLASSIC</Type>
-			<Description>TXT_KEY_TRAIT_AGGRESSIVE_CLASSIC</Description>
-			<ShortDescription>TXT_KEY_TRAIT_AGGRESSIVE_SHORT</ShortDescription>
-			<FreePromotions>
-				<FreePromotion>
-					<PromotionType>PROMOTION_COMBAT1</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
-			</FreePromotions>
-			<FreePromotionUnitCombats>
-				<FreePromotionUnitCombat>
-					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-				</FreePromotionUnitCombat>
-				<FreePromotionUnitCombat>
-					<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-				</FreePromotionUnitCombat>
-			</FreePromotionUnitCombats>
-		</TraitInfo>
-		<TraitInfo>
-			<Type>TRAIT_SPIRITUAL_CLASSIC</Type>
-			<Description>TXT_KEY_TRAIT_SPIRITUAL_CLASSIC</Description>
-			<ShortDescription>TXT_KEY_TRAIT_SPIRITUAL_SHORT</ShortDescription>
-			<iMaxAnarchy>0</iMaxAnarchy>
-		</TraitInfo>
-		<TraitInfo>
-			<Type>TRAIT_EXPANSIVE_CLASSIC</Type>
-			<Description>TXT_KEY_TRAIT_EXPANSIVE_CLASSIC</Description>
-			<ShortDescription>TXT_KEY_TRAIT_EXPANSIVE_SHORT</ShortDescription>
-			<iHealth>2</iHealth>
-		</TraitInfo>
-		<TraitInfo>
-			<Type>TRAIT_INDUSTRIOUS_CLASSIC</Type>
-			<Description>TXT_KEY_TRAIT_INDUSTRIOUS_CLASSIC</Description>
-			<ShortDescription>TXT_KEY_TRAIT_INDUSTRIOUS_SHORT</ShortDescription>
-			<iMaxGlobalBuildingProductionModifier>50</iMaxGlobalBuildingProductionModifier>
-			<iMaxTeamBuildingProductionModifier>50</iMaxTeamBuildingProductionModifier>
-			<iMaxPlayerBuildingProductionModifier>50</iMaxPlayerBuildingProductionModifier>
-		</TraitInfo>
-		<TraitInfo>
-			<Type>TRAIT_CREATIVE_CLASSIC</Type>
-			<Description>TXT_KEY_TRAIT_CREATIVE_CLASSIC</Description>
-			<ShortDescription>TXT_KEY_TRAIT_CREATIVE_SHORT</ShortDescription>
-			<CommerceChanges>
-				<iCommerce>0</iCommerce>
-				<iCommerce>0</iCommerce>
-				<iCommerce>2</iCommerce>
-			</CommerceChanges>
-		</TraitInfo>
-		<TraitInfo>
-			<Type>TRAIT_FINANCIAL_CLASSIC</Type>
-			<Description>TXT_KEY_TRAIT_FINANCIAL_CLASSIC</Description>
-			<ShortDescription>TXT_KEY_TRAIT_FINANCIAL_SHORT</ShortDescription>
-			<ExtraYieldThresholds>
-				<iExtraYieldThreshold>0</iExtraYieldThreshold>
-				<iExtraYieldThreshold>0</iExtraYieldThreshold>
-				<iExtraYieldThreshold>2</iExtraYieldThreshold>
-			</ExtraYieldThresholds>
-		</TraitInfo>
-		<TraitInfo>
-			<Type>TRAIT_ORGANIZED_CLASSIC</Type>
-			<Description>TXT_KEY_TRAIT_ORGANIZED_CLASSIC</Description>
-			<ShortDescription>TXT_KEY_TRAIT_ORGANIZED_SHORT</ShortDescription>
-			<iUpkeepModifier>-50</iUpkeepModifier>
-		</TraitInfo>
-		<TraitInfo>
-			<Type>TRAIT_CHARISMATIC_CLASSIC</Type>
-			<Description>TXT_KEY_TRAIT_CHARISMATIC_CLASSIC</Description>
-			<ShortDescription>TXT_KEY_TRAIT_CHARISMATIC_SHORT</ShortDescription>
-			<iHappiness>1</iHappiness>
-			<iLevelExperienceModifier>-25</iLevelExperienceModifier>
-		</TraitInfo>
-		<TraitInfo>
-			<Type>TRAIT_PROTECTIVE_CLASSIC</Type>
-			<Description>TXT_KEY_TRAIT_PROTECTIVE_CLASSIC</Description>
-			<ShortDescription>TXT_KEY_TRAIT_PROTECTIVE_SHORT</ShortDescription>
-			<FreePromotions>
-				<FreePromotion>
-					<PromotionType>PROMOTION_CITY_GARRISON1</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
-				<FreePromotion>
-					<PromotionType>PROMOTION_DRILL1</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
-			</FreePromotions>
-			<FreePromotionUnitCombats>
-				<FreePromotionUnitCombat>
-					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-				</FreePromotionUnitCombat>
-				<FreePromotionUnitCombat>
-					<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
-				</FreePromotionUnitCombat>
-			</FreePromotionUnitCombats>
-		</TraitInfo>
-		<TraitInfo>
-			<Type>TRAIT_IMPERIALIST_CLASSIC</Type>
-			<Description>TXT_KEY_TRAIT_IMPERIALIST_CLASSIC</Description>
-			<ShortDescription>TXT_KEY_TRAIT_IMPERIALIST_SHORT</ShortDescription>
-			<iGreatGeneralRateModifier>100</iGreatGeneralRateModifier>
 		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>
