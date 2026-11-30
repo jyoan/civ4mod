@@ -1938,12 +1938,25 @@ void CvInitCore::read(FDataStreamBase* pStream)
 
 
 	// uiSaveFlag 0: saved before GAMEOPTION_NO_ESPIONAGE, 1: before GAMEOPTION_MULTIPLE_PRODUCTION, 2: before
-	// GAMEOPTION_ALWAYS_WAR_AI, 3: before GAMEOPTION_CLASSIC_TRAITS, NO_CIV_TRAITS and NO_LEADER_TRAITS (added by this mod)
-	int iNumSavedOptions = NUM_GAMEOPTION_TYPES - std::max(0, 3 - (int)uiSaveFlag) - ((uiSaveFlag < 4) ? 3 : 0);
-	pStream->Read(iNumSavedOptions, m_abOptions);
-	for (int iOption = iNumSavedOptions; iOption < NUM_GAMEOPTION_TYPES; iOption++)
+	// GAMEOPTION_ALWAYS_WAR_AI, 3: before GAMEOPTION_NO_CIV_TRAITS and NO_LEADER_TRAITS, 4: with the removed option Classic
+	// Traits in front of GAMEOPTION_NO_CIV_TRAITS (added by this mod)
+	if (uiSaveFlag == 4)
 	{
-		m_abOptions[iOption] = false;
+		bool abSavedOptions[NUM_GAMEOPTION_TYPES + 1];
+		pStream->Read(NUM_GAMEOPTION_TYPES + 1, abSavedOptions);
+		for (int iOption = 0; iOption < NUM_GAMEOPTION_TYPES; iOption++)
+		{
+			m_abOptions[iOption] = abSavedOptions[(iOption < GAMEOPTION_NO_CIV_TRAITS) ? iOption : (iOption + 1)];
+		}
+	}
+	else
+	{
+		int iNumSavedOptions = NUM_GAMEOPTION_TYPES - std::max(0, 3 - (int)uiSaveFlag) - ((uiSaveFlag < 4) ? 2 : 0);
+		pStream->Read(iNumSavedOptions, m_abOptions);
+		for (int iOption = iNumSavedOptions; iOption < NUM_GAMEOPTION_TYPES; iOption++)
+		{
+			m_abOptions[iOption] = false;
+		}
 	}
 	pStream->Read(NUM_MPOPTION_TYPES, m_abMPOptions);
 
@@ -2005,7 +2018,7 @@ void CvInitCore::read(FDataStreamBase* pStream)
 
 void CvInitCore::write(FDataStreamBase* pStream)
 {
-	uint uiSaveFlag=4;	// 2: GAMEOPTION_MULTIPLE_PRODUCTION, 3: GAMEOPTION_ALWAYS_WAR_AI, 4: the 3 trait options (added by this mod)
+	uint uiSaveFlag=5;	// 2: GAMEOPTION_MULTIPLE_PRODUCTION, 3: GAMEOPTION_ALWAYS_WAR_AI, 4: the 3 trait options, 5: without Classic Traits (added by this mod)
 	pStream->Write(uiSaveFlag);		// flag for expansion, see SaveBits)
 
 	// GAME DATA

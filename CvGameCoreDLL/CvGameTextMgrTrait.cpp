@@ -395,13 +395,6 @@ void CvGameTextMgr::parseTraitConditionalFreeTraits(CvWStringBuffer& szHelpStrin
 	PlayerTypes eActivePlayer = GC.getGameINLINE().getActivePlayer();
 	bool bShowRecord = (GC.getGameINLINE().isFinalInitialized() && eActivePlayer != NO_PLAYER && GET_PLAYER(eActivePlayer).getLeaderType() != NO_LEADER && GET_PLAYER(eActivePlayer).hasTrait(eTrait));
 
-	// ClassicTrait: "Replaced by Aggressive (Classic) under Classic Traits" (added by this mod)
-	if (kTrait.getClassicTrait() != NO_TRAIT)
-	{
-		szText = getLinkText(GC.getTraitInfo((TraitTypes)kTrait.getClassicTrait()).getDescription());
-		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_CLASSIC_TRAIT", szText.GetCString(), GC.getGameOptionInfo(GAMEOPTION_CLASSIC_TRAITS).getTextKeyWide()));
-	}
-
 	// ConditionalFreeTraits: "Gains Aggressive (at war, Buddhism is the state religion)" (added by this mod)
 	for (iI = 0; iI < kTrait.getNumConditionalFreeTraits(); iI++)
 	{

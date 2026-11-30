@@ -2213,11 +2213,6 @@ bool CyPlayer::hasBaseTrait(int /*TraitTypes*/ eTrait)
 	return m_pPlayer ? m_pPlayer->hasBaseTrait((TraitTypes)eTrait) : false;
 }
 
-bool CyPlayer::hasTraitSource(int /*TraitTypes*/ eTrait)
-{
-	return m_pPlayer ? m_pPlayer->hasTraitSource((TraitTypes)eTrait) : false;
-}
-
 int CyPlayer::getFreeTraitCount(int /*TraitTypes*/ eTrait)
 {
 	return m_pPlayer ? m_pPlayer->getFreeTraitCount((TraitTypes)eTrait) : -1;

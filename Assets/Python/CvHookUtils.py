@@ -484,7 +484,6 @@ UNFORCEABLE_GAME_OPTIONS = [
 	'GAMEOPTION_NO_GOODY_HUTS',
 	# The trait options: the traits the players start with are processed before PyOnGameStart, so changing them later would
 	# leave those effects behind
-	'GAMEOPTION_CLASSIC_TRAITS',
 	'GAMEOPTION_NO_CIV_TRAITS',
 	'GAMEOPTION_NO_LEADER_TRAITS',
 ]

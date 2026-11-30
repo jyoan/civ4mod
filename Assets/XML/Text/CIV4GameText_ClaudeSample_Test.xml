@@ -1165,24 +1165,6 @@
 		<Japanese>&#26908; &#23447;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TRAIT_TEST_CLASSIC</Tag>
-		<English>Test Trait (Classic)</English>
-		<French>Test Trait (Classic)</French>
-		<German>Test Trait (Classic)</German>
-		<Italian>Test Trait (Classic)</Italian>
-		<Spanish>Test Trait (Classic)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#26087;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TRAIT_TEST_CLASSIC_SHORT</Tag>
-		<English>TCls</English>
-		<French>TCls</French>
-		<German>TCls</German>
-		<Italian>TCls</Italian>
-		<Spanish>TCls</Spanish>
-		<Japanese>&#26908; &#26087;</Japanese>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_LEADER_TEST_VASSAL</Tag>
 		<English>Test Leader (Vassal)</English>
 		<French>Test Leader (Vassal)</French>

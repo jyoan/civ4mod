@@ -23,8 +23,8 @@
 #                    (coastal ones in brackets) and its executives with unit AI and plot
 #   ct.ships(p)      ships of player p (default: every alive player) on land plots (a river with bRiverNavigation, a fort or
 #                    city with bInlandCanals): unit, unit AI, plot, what is there
-#   ct.traits(p)     traits of player p (default: the active player): for each trait it has from some source, hasTrait,
-#                    hasTraitSource (before GAMEOPTION_CLASSIC_TRAITS), hasBaseTrait and the free count
+#   ct.traits(p)     traits of player p (default: the active player): for each trait it has, hasBaseTrait and the free
+#                    count
 #   ct.trait(s, n, p) changeFreeTraitCount(trait s, n) for player p (default n 1, the active player), then ct.traits(p)
 
 from CvPythonExtensions import *
@@ -305,13 +305,13 @@ def traits(ePlayer = -1):
 		ePlayer = gc.getGame().getActivePlayer()
 	pPlayer = gc.getPlayer(ePlayer)
 	lOptions = []
-	for szOption in ('GAMEOPTION_CLASSIC_TRAITS', 'GAMEOPTION_NO_CIV_TRAITS', 'GAMEOPTION_NO_LEADER_TRAITS'):
+	for szOption in ('GAMEOPTION_NO_CIV_TRAITS', 'GAMEOPTION_NO_LEADER_TRAITS'):
 		if gc.getGame().isOption(gc.getInfoTypeForString(szOption)):
 			lOptions.append(szOption)
 	lRows = ['traits of player %d, options: %s' % (ePlayer, ', '.join(lOptions))]
 	for eTrait in range(gc.getNumTraitInfos()):
-		if pPlayer.hasTrait(eTrait) or pPlayer.hasTraitSource(eTrait):
-			lRows.append('%s: has %d, source %d, base %d, free %d' % (gc.getTraitInfo(eTrait).getType(), pPlayer.hasTrait(eTrait), pPlayer.hasTraitSource(eTrait), pPlayer.hasBaseTrait(eTrait), pPlayer.getFreeTraitCount(eTrait)))
+		if pPlayer.hasTrait(eTrait):
+			lRows.append('%s: base %d, free %d' % (gc.getTraitInfo(eTrait).getType(), pPlayer.hasBaseTrait(eTrait), pPlayer.getFreeTraitCount(eTrait)))
 	szText = '\n'.join(lRows)
 	show(szText)
 	print(szText)
