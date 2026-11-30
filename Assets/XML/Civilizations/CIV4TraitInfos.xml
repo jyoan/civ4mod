@@ -1544,6 +1544,22 @@
 			<Description>TXT_KEY_TRAIT_OVERLAND_FLEET</Description>
 			<ShortDescription>TXT_KEY_TRAIT_OVERLAND_FLEET_SHORT</ShortDescription>
 			<bInlandCanals>1</bInlandCanals>
+			<FreePromotionSets>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_CITY_RAIDER1</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<FreePromotionUnitCombats>
+						<FreePromotionUnitCombat>
+							<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+						</FreePromotionUnitCombat>
+					</FreePromotionUnitCombats>
+				</FreePromotionSet>
+			</FreePromotionSets>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_CHINAMPA</Type>
@@ -1945,6 +1961,7 @@
 				</TerrainYieldChange>
 			</TerrainYieldChanges>
 			<iCityRadiusChange>1</iCityRadiusChange>
+			<CityRadiusCultureLevel>CULTURELEVEL_REFINED</CityRadiusCultureLevel>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_HORSE_PEOPLE</Type>
@@ -2251,7 +2268,7 @@
 			<Type>TRAIT_STEPPE_UNITY</Type>
 			<Description>TXT_KEY_TRAIT_STEPPE_UNITY</Description>
 			<ShortDescription>TXT_KEY_TRAIT_STEPPE_UNITY_SHORT</ShortDescription>
-			<Help>TXT_KEY_TRAIT_STEPPE_UNITY_HELP</Help>
+			<!-- Raging Barbarians turned off for the release (left for players to find): <Help>TXT_KEY_TRAIT_STEPPE_UNITY_HELP</Help> -->
 			<Barbarian>
 				<bAlly>1</bAlly>
 			</Barbarian>
@@ -2261,7 +2278,7 @@
 					<PrereqTech>TECH_HORSEBACK_RIDING</PrereqTech>
 				</ConditionalFreeTrait>
 			</ConditionalFreeTraits>
-			<PyOnGameStart>forceGameOption(pPlayer, eTrait, 'GAMEOPTION_RAGING_BARBARIANS')</PyOnGameStart>
+			<!-- <PyOnGameStart>forceGameOption(pPlayer, eTrait, 'GAMEOPTION_RAGING_BARBARIANS')</PyOnGameStart> -->
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_MULTI_RELIGION</Type>
@@ -2638,6 +2655,9 @@
 					<iYield>100</iYield>
 				</RiverEdgeYieldPercents>
 			</Water>
+			<StartBias>
+				<iRiver>100</iRiver>
+			</StartBias>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_ORIENTALISM</Type>

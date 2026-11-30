@@ -9,7 +9,7 @@
 		<German>Bushido</German>
 		<Italian>Bushido</Italian>
 		<Spanish>Bushido</Spanish>
-		<Japanese>&#27494;&#22763;&#36947;&#24535;&#21521;</Japanese>
+		<Japanese>&#27494;&#22763;&#36947;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_BUSHIDO_SHORT</Tag>
@@ -18,7 +18,7 @@
 		<German>Bus</German>
 		<Italian>Bus</Italian>
 		<Spanish>Bus</Spanish>
-		<Japanese>&#27494;</Japanese>
+		<Japanese>&#27494;&#22763;&#36947;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_BUSHIDO</Tag>
@@ -31,21 +31,21 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_OVERLAND_FLEET</Tag>
-		<English>Overland Fleet</English>
-		<French>Overland Fleet</French>
-		<German>Overland Fleet</German>
-		<Italian>Overland Fleet</Italian>
-		<Spanish>Overland Fleet</Spanish>
-		<Japanese>&#33382;&#38538;&#12398;&#23665;&#36234;&#12360;&#24535;&#21521;</Japanese>
+		<English>Siege of Constantinople</English>
+		<French>Siege of Constantinople</French>
+		<German>Siege of Constantinople</German>
+		<Italian>Siege of Constantinople</Italian>
+		<Spanish>Siege of Constantinople</Spanish>
+		<Japanese>&#12467;&#12531;&#12473;&#12479;&#12531;&#12486;&#12451;&#12494;&#12540;&#12503;&#12523;&#25915;&#22478;&#25126;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_OVERLAND_FLEET_SHORT</Tag>
-		<English>Ovr</English>
-		<French>Ovr</French>
-		<German>Ovr</German>
-		<Italian>Ovr</Italian>
-		<Spanish>Ovr</Spanish>
-		<Japanese>&#33382;</Japanese>
+		<English>Sie</English>
+		<French>Sie</French>
+		<German>Sie</German>
+		<Italian>Sie</Italian>
+		<Spanish>Sie</Spanish>
+		<Japanese>&#25915;&#22478;&#25126;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_CHINAMPA</Tag>
@@ -54,7 +54,7 @@
 		<German>Chinampa</German>
 		<Italian>Chinampa</Italian>
 		<Spanish>Chinampa</Spanish>
-		<Japanese>&#12481;&#12490;&#12531;&#12497;&#24535;&#21521;</Japanese>
+		<Japanese>&#12481;&#12490;&#12531;&#12497;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_CHINAMPA_SHORT</Tag>
@@ -63,7 +63,7 @@
 		<German>Chi</German>
 		<Italian>Chi</Italian>
 		<Spanish>Chi</Spanish>
-		<Japanese>&#28246;</Japanese>
+		<Japanese>&#28246;&#30033;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_FLOWER_WAR</Tag>
@@ -72,7 +72,7 @@
 		<German>Flower War</German>
 		<Italian>Flower War</Italian>
 		<Spanish>Flower War</Spanish>
-		<Japanese>&#33457;&#12398;&#25126;&#20105;&#24535;&#21521;</Japanese>
+		<Japanese>&#33457;&#12398;&#25126;&#20105;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_FLOWER_WAR_SHORT</Tag>
@@ -81,7 +81,7 @@
 		<German>Flo</German>
 		<Italian>Flo</Italian>
 		<Spanish>Flo</Spanish>
-		<Japanese>&#33457;</Japanese>
+		<Japanese>&#33457;&#25126;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_REVOLUTION</Tag>
@@ -90,7 +90,7 @@
 		<German>Revolution</German>
 		<Italian>Revolution</Italian>
 		<Spanish>Revolution</Spanish>
-		<Japanese>&#38761;&#21629;&#24535;&#21521;</Japanese>
+		<Japanese>&#38761;&#21629;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_REVOLUTION_SHORT</Tag>
@@ -99,7 +99,7 @@
 		<German>Rev</German>
 		<Italian>Rev</Italian>
 		<Spanish>Rev</Spanish>
-		<Japanese>&#38761;</Japanese>
+		<Japanese>&#38761;&#21629;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_REVOLUTIONARY_FERVOR</Tag>
@@ -117,7 +117,7 @@
 		<German>Longship</German>
 		<Italian>Longship</Italian>
 		<Spanish>Longship</Spanish>
-		<Japanese>&#12525;&#12531;&#12464;&#12471;&#12483;&#12503;&#24535;&#21521;</Japanese>
+		<Japanese>&#12525;&#12531;&#12464;&#12471;&#12483;&#12503;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_LONGSHIP_SHORT</Tag>
@@ -126,7 +126,7 @@
 		<German>Lon</German>
 		<Italian>Lon</Italian>
 		<Spanish>Lon</Spanish>
-		<Japanese>&#33337;</Japanese>
+		<Japanese>&#38263;&#33337;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_RAIDING</Tag>
@@ -135,7 +135,7 @@
 		<German>Raiding</German>
 		<Italian>Raiding</Italian>
 		<Spanish>Raiding</Spanish>
-		<Japanese>&#30053;&#22890;&#34892;&#24535;&#21521;</Japanese>
+		<Japanese>&#30053;&#22890;&#34892;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_RAIDING_SHORT</Tag>
@@ -144,7 +144,7 @@
 		<German>Rai</German>
 		<Italian>Rai</Italian>
 		<Spanish>Rai</Spanish>
-		<Japanese>&#30053;</Japanese>
+		<Japanese>&#30053;&#22890;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_CORVEE</Tag>
@@ -153,7 +153,7 @@
 		<German>Corvee</German>
 		<Italian>Corvee</Italian>
 		<Spanish>Corvee</Spanish>
-		<Japanese>&#36070;&#24441;&#24535;&#21521;</Japanese>
+		<Japanese>&#36070;&#24441;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_CORVEE_SHORT</Tag>
@@ -162,7 +162,7 @@
 		<German>Cor</German>
 		<Italian>Cor</Italian>
 		<Spanish>Cor</Spanish>
-		<Japanese>&#36070;</Japanese>
+		<Japanese>&#36070;&#24441;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_FOREST_PEOPLE</Tag>
@@ -171,7 +171,7 @@
 		<German>People of the Forest</German>
 		<Italian>People of the Forest</Italian>
 		<Spanish>People of the Forest</Spanish>
-		<Japanese>&#26862;&#12398;&#27665;&#24535;&#21521;</Japanese>
+		<Japanese>&#26862;&#12398;&#27665;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_FOREST_PEOPLE_SHORT</Tag>
@@ -180,7 +180,7 @@
 		<German>For</German>
 		<Italian>For</Italian>
 		<Spanish>For</Spanish>
-		<Japanese>&#26862;</Japanese>
+		<Japanese>&#26862;&#27665;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_JUNGLE_PEOPLE</Tag>
@@ -189,7 +189,7 @@
 		<German>People of the Jungle</German>
 		<Italian>People of the Jungle</Italian>
 		<Spanish>People of the Jungle</Spanish>
-		<Japanese>&#23494;&#26519;&#12398;&#27665;&#24535;&#21521;</Japanese>
+		<Japanese>&#23494;&#26519;&#12398;&#27665;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_JUNGLE_PEOPLE_SHORT</Tag>
@@ -198,7 +198,7 @@
 		<German>Jun</German>
 		<Italian>Jun</Italian>
 		<Spanish>Jun</Spanish>
-		<Japanese>&#23494;</Japanese>
+		<Japanese>&#23494;&#26519;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_FLOWER_WAR</Tag>
@@ -243,7 +243,7 @@
 		<German>Bedouin</German>
 		<Italian>Bedouin</Italian>
 		<Spanish>Bedouin</Spanish>
-		<Japanese>&#12505;&#12489;&#12454;&#12451;&#12531;&#24535;&#21521;</Japanese>
+		<Japanese>&#12505;&#12489;&#12454;&#12451;&#12531;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_BEDOUIN_SHORT</Tag>
@@ -252,7 +252,7 @@
 		<German>Bed</German>
 		<Italian>Bed</Italian>
 		<Spanish>Bed</Spanish>
-		<Japanese>&#30722;</Japanese>
+		<Japanese>&#36938;&#29287;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_ANDES</Tag>
@@ -261,7 +261,7 @@
 		<German>People of the Andes</German>
 		<Italian>People of the Andes</Italian>
 		<Spanish>People of the Andes</Spanish>
-		<Japanese>&#12450;&#12531;&#12487;&#12473;&#12398;&#27665;&#24535;&#21521;</Japanese>
+		<Japanese>&#12450;&#12531;&#12487;&#12473;&#12398;&#27665;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_ANDES_SHORT</Tag>
@@ -270,7 +270,7 @@
 		<German>And</German>
 		<Italian>And</Italian>
 		<Spanish>And</Spanish>
-		<Japanese>&#23665;</Japanese>
+		<Japanese>&#23665;&#27665;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_INDUSTRIALIZATION</Tag>
@@ -279,7 +279,7 @@
 		<German>Industrialization</German>
 		<Italian>Industrialization</Italian>
 		<Spanish>Industrialization</Spanish>
-		<Japanese>&#29987;&#26989;&#21270;&#24535;&#21521;</Japanese>
+		<Japanese>&#29987;&#26989;&#21270;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_INDUSTRIALIZATION_SHORT</Tag>
@@ -288,7 +288,7 @@
 		<German>Ind</German>
 		<Italian>Ind</Italian>
 		<Spanish>Ind</Spanish>
-		<Japanese>&#29987;</Japanese>
+		<Japanese>&#29987;&#26989;&#21270;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_INDUSTRIAL_POWER</Tag>
@@ -306,7 +306,7 @@
 		<German>Pow</German>
 		<Italian>Pow</Italian>
 		<Spanish>Pow</Spanish>
-		<Japanese>&#24037;</Japanese>
+		<Japanese>&#29987;&#26989;&#22269;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_NILE</Tag>
@@ -315,7 +315,7 @@
 		<German>Gift of the Nile</German>
 		<Italian>Gift of the Nile</Italian>
 		<Spanish>Gift of the Nile</Spanish>
-		<Japanese>&#12490;&#12452;&#12523;&#12398;&#36060;&#29289;&#24535;&#21521;</Japanese>
+		<Japanese>&#12490;&#12452;&#12523;&#12398;&#36060;&#29289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_NILE_SHORT</Tag>
@@ -324,7 +324,7 @@
 		<German>Nil</German>
 		<Italian>Nil</Italian>
 		<Spanish>Nil</Spanish>
-		<Japanese>&#27710;</Japanese>
+		<Japanese>&#12490;&#12452;&#12523;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILD_NILE_CANAL_NORTH</Tag>
@@ -369,7 +369,7 @@
 		<German>Vast Land</German>
 		<Italian>Vast Land</Italian>
 		<Spanish>Vast Land</Spanish>
-		<Japanese>&#24195;&#22823;&#12394;&#22823;&#22320;&#24535;&#21521;</Japanese>
+		<Japanese>&#24195;&#22823;&#12394;&#22823;&#22320;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_VAST_LAND_SHORT</Tag>
@@ -378,7 +378,7 @@
 		<German>Vas</German>
 		<Italian>Vas</Italian>
 		<Spanish>Vas</Spanish>
-		<Japanese>&#22823;</Japanese>
+		<Japanese>&#22823;&#22320;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BONUS_FAMOUS_HORSE</Tag>
@@ -396,7 +396,7 @@
 		<German>Horse People</German>
 		<Italian>Horse People</Italian>
 		<Spanish>Horse People</Spanish>
-		<Japanese>&#39438;&#39340;&#12398;&#27665;&#24535;&#21521;</Japanese>
+		<Japanese>&#39438;&#39340;&#12398;&#27665;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_HORSE_PEOPLE_SHORT</Tag>
@@ -405,7 +405,7 @@
 		<German>Hor</German>
 		<Italian>Hor</Italian>
 		<Spanish>Hor</Spanish>
-		<Japanese>&#39340;</Japanese>
+		<Japanese>&#39438;&#39340;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PAX_ROMANA</Tag>
@@ -414,7 +414,7 @@
 		<German>The Glory of Rome</German>
 		<Italian>The Glory of Rome</Italian>
 		<Spanish>The Glory of Rome</Spanish>
-		<Japanese>&#12525;&#12540;&#12510;&#12398;&#26628;&#20809;&#24535;&#21521;</Japanese>
+		<Japanese>&#12525;&#12540;&#12510;&#12398;&#26628;&#20809;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PAX_ROMANA_SHORT</Tag>
@@ -423,7 +423,7 @@
 		<German>Rom</German>
 		<Italian>Rom</Italian>
 		<Spanish>Rom</Spanish>
-		<Japanese>&#32645;</Japanese>
+		<Japanese>&#26628;&#20809;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_VOC</Tag>
@@ -432,7 +432,7 @@
 		<German>East India Company</German>
 		<Italian>East India Company</Italian>
 		<Spanish>East India Company</Spanish>
-		<Japanese>&#26481;&#12452;&#12531;&#12489;&#20250;&#31038;&#24535;&#21521;</Japanese>
+		<Japanese>&#26481;&#12452;&#12531;&#12489;&#20250;&#31038;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_VOC_SHORT</Tag>
@@ -441,7 +441,7 @@
 		<German>VOC</German>
 		<Italian>VOC</Italian>
 		<Spanish>VOC</Spanish>
-		<Japanese>&#21830;</Japanese>
+		<Japanese>&#26481;&#21360;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_COEXISTENCE</Tag>
@@ -450,7 +450,7 @@
 		<German>Coexistence</German>
 		<Italian>Coexistence</Italian>
 		<Spanish>Coexistence</Spanish>
-		<Japanese>&#20849;&#23384;&#24535;&#21521;</Japanese>
+		<Japanese>&#20849;&#23384;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_COEXISTENCE_SHORT</Tag>
@@ -459,7 +459,7 @@
 		<German>Coe</German>
 		<Italian>Coe</Italian>
 		<Spanish>Coe</Spanish>
-		<Japanese>&#20849;</Japanese>
+		<Japanese>&#20849;&#23384;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_FOREST_KEEPER</Tag>
@@ -468,7 +468,7 @@
 		<German>Keeper of the Forest</German>
 		<Italian>Keeper of the Forest</Italian>
 		<Spanish>Keeper of the Forest</Spanish>
-		<Japanese>&#26862;&#12434;&#32946;&#12416;&#24535;&#21521;</Japanese>
+		<Japanese>&#26862;&#12434;&#32946;&#12416;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_FOREST_KEEPER_SHORT</Tag>
@@ -477,7 +477,7 @@
 		<German>Kee</German>
 		<Italian>Kee</Italian>
 		<Spanish>Kee</Spanish>
-		<Japanese>&#32946;</Japanese>
+		<Japanese>&#32946;&#26862;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_LETTERS_OF_MARQUE</Tag>
@@ -486,7 +486,7 @@
 		<German>Letters of Marque</German>
 		<Italian>Letters of Marque</Italian>
 		<Spanish>Letters of Marque</Spanish>
-		<Japanese>&#31169;&#25504;&#20813;&#29366;&#24535;&#21521;</Japanese>
+		<Japanese>&#31169;&#25504;&#20813;&#29366;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_LETTERS_OF_MARQUE_SHORT</Tag>
@@ -495,7 +495,7 @@
 		<German>Mar</German>
 		<Italian>Mar</Italian>
 		<Spanish>Mar</Spanish>
-		<Japanese>&#31169;</Japanese>
+		<Japanese>&#31169;&#25504;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_FINEST_HOUR</Tag>
@@ -504,7 +504,7 @@
 		<German>Never Surrender</German>
 		<Italian>Never Surrender</Italian>
 		<Spanish>Never Surrender</Spanish>
-		<Japanese>&#12493;&#12496;&#12540;&#12469;&#12524;&#12531;&#12480;&#12540;&#24535;&#21521;</Japanese>
+		<Japanese>&#12493;&#12496;&#12540;&#12469;&#12524;&#12531;&#12480;&#12540;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_FINEST_HOUR_SHORT</Tag>
@@ -531,7 +531,7 @@
 		<German>War</German>
 		<Italian>War</Italian>
 		<Spanish>War</Spanish>
-		<Japanese>&#25126;</Japanese>
+		<Japanese>&#36637;&#26178;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_ALPS</Tag>
@@ -540,7 +540,7 @@
 		<German>Crossing the Alps</German>
 		<Italian>Crossing the Alps</Italian>
 		<Spanish>Crossing the Alps</Spanish>
-		<Japanese>&#12450;&#12523;&#12503;&#12473;&#36234;&#12360;&#24535;&#21521;</Japanese>
+		<Japanese>&#12450;&#12523;&#12503;&#12473;&#36234;&#12360;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_ALPS_SHORT</Tag>
@@ -549,7 +549,7 @@
 		<German>Alp</German>
 		<Italian>Alp</Italian>
 		<Spanish>Alp</Spanish>
-		<Japanese>&#36234;</Japanese>
+		<Japanese>&#23665;&#36234;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_FOUR_QUARTERS</Tag>
@@ -558,7 +558,7 @@
 		<German>King of the Four Quarters</German>
 		<Italian>King of the Four Quarters</Italian>
 		<Spanish>King of the Four Quarters</Spanish>
-		<Japanese>&#22235;&#26041;&#19990;&#30028;&#12398;&#29579;&#24535;&#21521;</Japanese>
+		<Japanese>&#22235;&#26041;&#19990;&#30028;&#12398;&#29579;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_FOUR_QUARTERS_SHORT</Tag>
@@ -567,7 +567,7 @@
 		<German>Fou</German>
 		<Italian>Fou</Italian>
 		<Spanish>Fou</Spanish>
-		<Japanese>&#22235;</Japanese>
+		<Japanese>&#22235;&#26041;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_BLOOD_AND_IRON</Tag>
@@ -576,7 +576,7 @@
 		<German>Blood and Iron</German>
 		<Italian>Blood and Iron</Italian>
 		<Spanish>Blood and Iron</Spanish>
-		<Japanese>&#37444;&#12392;&#34880;&#24535;&#21521;</Japanese>
+		<Japanese>&#37444;&#12392;&#34880;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_BLOOD_AND_IRON_SHORT</Tag>
@@ -585,7 +585,7 @@
 		<German>Iro</German>
 		<Italian>Iro</Italian>
 		<Spanish>Iro</Spanish>
-		<Japanese>&#37444;</Japanese>
+		<Japanese>&#37444;&#34880;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_ARMY_STATE</Tag>
@@ -594,7 +594,7 @@
 		<German>An Army with a State</German>
 		<Italian>An Army with a State</Italian>
 		<Spanish>An Army with a State</Spanish>
-		<Japanese>&#36557;&#38538;&#12434;&#25345;&#12388;&#22269;&#23478;&#24535;&#21521;</Japanese>
+		<Japanese>&#36557;&#38538;&#12434;&#25345;&#12388;&#22269;&#23478;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_ARMY_STATE_SHORT</Tag>
@@ -603,7 +603,7 @@
 		<German>Arm</German>
 		<Italian>Arm</Italian>
 		<Spanish>Arm</Spanish>
-		<Japanese>&#36557;</Japanese>
+		<Japanese>&#36557;&#22269;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_RECONQUISTA</Tag>
@@ -612,7 +612,7 @@
 		<German>Reconquista</German>
 		<Italian>Reconquista</Italian>
 		<Spanish>Reconquista</Spanish>
-		<Japanese>&#12524;&#12467;&#12531;&#12461;&#12473;&#12479;&#24535;&#21521;</Japanese>
+		<Japanese>&#12524;&#12467;&#12531;&#12461;&#12473;&#12479;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_RECONQUISTA_SHORT</Tag>
@@ -621,7 +621,7 @@
 		<German>Rec</German>
 		<Italian>Rec</Italian>
 		<Spanish>Rec</Spanish>
-		<Japanese>&#20877;</Japanese>
+		<Japanese>&#20877;&#24449;&#26381;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_WALLS_OF_URUK</Tag>
@@ -630,7 +630,7 @@
 		<German>Walls of Uruk</German>
 		<Italian>Walls of Uruk</Italian>
 		<Spanish>Walls of Uruk</Spanish>
-		<Japanese>&#12454;&#12523;&#12463;&#12398;&#22478;&#22721;&#24535;&#21521;</Japanese>
+		<Japanese>&#12454;&#12523;&#12463;&#12398;&#22478;&#22721;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_WALLS_OF_URUK_SHORT</Tag>
@@ -639,7 +639,7 @@
 		<German>Uru</German>
 		<Italian>Uru</Italian>
 		<Spanish>Uru</Spanish>
-		<Japanese>&#22721;</Japanese>
+		<Japanese>&#22478;&#22721;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_KING_OF_FAITH</Tag>
@@ -648,7 +648,7 @@
 		<German>King of Faith</German>
 		<Italian>King of Faith</Italian>
 		<Spanish>King of Faith</Spanish>
-		<Japanese>&#20449;&#20208;&#12398;&#29579;&#24535;&#21521;</Japanese>
+		<Japanese>&#20449;&#20208;&#12398;&#29579;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_KING_OF_FAITH_SHORT</Tag>
@@ -657,7 +657,7 @@
 		<German>Fai</German>
 		<Italian>Fai</Italian>
 		<Spanish>Fai</Spanish>
-		<Japanese>&#20449;</Japanese>
+		<Japanese>&#20449;&#20208;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_STEPPE_UNITY</Tag>
@@ -666,7 +666,7 @@
 		<German>Unity of the Steppe</German>
 		<Italian>Unity of the Steppe</Italian>
 		<Spanish>Unity of the Steppe</Spanish>
-		<Japanese>&#33609;&#21407;&#12398;&#32113;&#19968;&#24535;&#21521;</Japanese>
+		<Japanese>&#33609;&#21407;&#12398;&#32113;&#19968;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_STEPPE_UNITY_SHORT</Tag>
@@ -675,7 +675,7 @@
 		<German>Ste</German>
 		<Italian>Ste</Italian>
 		<Spanish>Ste</Spanish>
-		<Japanese>&#33609;</Japanese>
+		<Japanese>&#33609;&#21407;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_STEPPE_UNITY_HELP</Tag>
@@ -738,7 +738,7 @@
 		<German>Many Faiths</German>
 		<Italian>Many Faiths</Italian>
 		<Spanish>Many Faiths</Spanish>
-		<Japanese>&#22810;&#23447;&#25945;&#12398;&#21463;&#23481;&#24535;&#21521;</Japanese>
+		<Japanese>&#22810;&#23447;&#25945;&#12398;&#21463;&#23481;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_MULTI_RELIGION_SHORT</Tag>
@@ -747,7 +747,7 @@
 		<German>Fai</German>
 		<Italian>Fai</Italian>
 		<Spanish>Fai</Spanish>
-		<Japanese>&#22810;</Japanese>
+		<Japanese>&#22810;&#23447;&#25945;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_SATYAGRAHA</Tag>
@@ -756,7 +756,7 @@
 		<German>Satyagraha</German>
 		<Italian>Satyagraha</Italian>
 		<Spanish>Satyagraha</Spanish>
-		<Japanese>&#38750;&#26292;&#21147;&#19981;&#26381;&#24467;&#24535;&#21521;</Japanese>
+		<Japanese>&#38750;&#26292;&#21147;&#19981;&#26381;&#24467;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_SATYAGRAHA_SHORT</Tag>
@@ -765,7 +765,7 @@
 		<German>Sat</German>
 		<Italian>Sat</Italian>
 		<Spanish>Sat</Spanish>
-		<Japanese>&#38750;</Japanese>
+		<Japanese>&#38750;&#26292;&#21147;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_AGE_OF_DISCOVERY</Tag>
@@ -774,7 +774,7 @@
 		<German>Age of Discovery</German>
 		<Italian>Age of Discovery</Italian>
 		<Spanish>Age of Discovery</Spanish>
-		<Japanese>&#22823;&#33322;&#28023;&#26178;&#20195;&#24535;&#21521;</Japanese>
+		<Japanese>&#22823;&#33322;&#28023;&#26178;&#20195;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_AGE_OF_DISCOVERY_SHORT</Tag>
@@ -783,7 +783,7 @@
 		<German>Dis</German>
 		<Italian>Dis</Italian>
 		<Spanish>Dis</Spanish>
-		<Japanese>&#33322;</Japanese>
+		<Japanese>&#22823;&#33322;&#28023;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_VOC_HELP</Tag>
@@ -801,7 +801,7 @@
 		<German>My Name Is Ozymandias</German>
 		<Italian>My Name Is Ozymandias</Italian>
 		<Spanish>My Name Is Ozymandias</Spanish>
-		<Japanese>&#25105;&#12364;&#21517;&#12399;&#12458;&#12472;&#12510;&#12531;&#12487;&#12451;&#12450;&#12473;&#24535;&#21521;</Japanese>
+		<Japanese>&#25105;&#12364;&#21517;&#12399;&#12458;&#12472;&#12510;&#12531;&#12487;&#12451;&#12450;&#12473;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_ETERNAL_MONUMENTS_SHORT</Tag>
@@ -810,7 +810,7 @@
 		<German>Ozy</German>
 		<Italian>Ozy</Italian>
 		<Spanish>Ozy</Spanish>
-		<Japanese>&#29579;</Japanese>
+		<Japanese>&#29579;&#20013;&#29579;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_EMANCIPATION</Tag>
@@ -819,7 +819,7 @@
 		<German>Emancipation</German>
 		<Italian>Emancipation</Italian>
 		<Spanish>Emancipation</Spanish>
-		<Japanese>&#22900;&#38583;&#35299;&#25918;&#24535;&#21521;</Japanese>
+		<Japanese>&#22900;&#38583;&#35299;&#25918;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_EMANCIPATION_SHORT</Tag>
@@ -828,7 +828,7 @@
 		<German>Ema</German>
 		<Italian>Ema</Italian>
 		<Spanish>Ema</Spanish>
-		<Japanese>&#35299;</Japanese>
+		<Japanese>&#35299;&#25918;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_EMANCIPATION_ACT</Tag>
@@ -846,7 +846,7 @@
 		<German>Pro</German>
 		<Italian>Pro</Italian>
 		<Spanish>Pro</Spanish>
-		<Japanese>&#23459;</Japanese>
+		<Japanese>&#23459;&#35328;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_HOMESTEAD</Tag>
@@ -855,7 +855,7 @@
 		<German>Homestead Act</German>
 		<Italian>Homestead Act</Italian>
 		<Spanish>Homestead Act</Spanish>
-		<Japanese>&#12507;&#12540;&#12512;&#12473;&#12486;&#12483;&#12489;&#27861;&#24535;&#21521;</Japanese>
+		<Japanese>&#12507;&#12540;&#12512;&#12473;&#12486;&#12483;&#12489;&#27861;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_HOMESTEAD_SHORT</Tag>
@@ -864,7 +864,7 @@
 		<German>Hom</German>
 		<Italian>Hom</Italian>
 		<Spanish>Hom</Spanish>
-		<Japanese>&#38283;</Japanese>
+		<Japanese>&#38283;&#25299;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PUNT</Tag>
@@ -873,7 +873,7 @@
 		<German>Expedition to Punt</German>
 		<Italian>Expedition to Punt</Italian>
 		<Spanish>Expedition to Punt</Spanish>
-		<Japanese>&#12503;&#12531;&#12488;&#36960;&#24449;&#24535;&#21521;</Japanese>
+		<Japanese>&#12503;&#12531;&#12488;&#36960;&#24449;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PUNT_SHORT</Tag>
@@ -882,7 +882,7 @@
 		<German>Pun</German>
 		<Italian>Pun</Italian>
 		<Spanish>Pun</Spanish>
-		<Japanese>&#36960;</Japanese>
+		<Japanese>&#12503;&#12531;&#12488;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_ANGKOR</Tag>
@@ -891,7 +891,7 @@
 		<German>Angkor</German>
 		<Italian>Angkor</Italian>
 		<Spanish>Angkor</Spanish>
-		<Japanese>&#12450;&#12531;&#12467;&#12540;&#12523;&#24535;&#21521;</Japanese>
+		<Japanese>&#12450;&#12531;&#12467;&#12540;&#12523;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_ANGKOR_SHORT</Tag>
@@ -900,7 +900,7 @@
 		<German>Ang</German>
 		<Italian>Ang</Italian>
 		<Spanish>Ang</Spanish>
-		<Japanese>&#37117;</Japanese>
+		<Japanese>&#29579;&#37117;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_GOLDEN_EMPIRE</Tag>
@@ -909,7 +909,7 @@
 		<German>Golden Empire</German>
 		<Italian>Golden Empire</Italian>
 		<Spanish>Golden Empire</Spanish>
-		<Japanese>&#40644;&#37329;&#12398;&#24093;&#22269;&#24535;&#21521;</Japanese>
+		<Japanese>&#40644;&#37329;&#12398;&#24093;&#22269;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_GOLDEN_EMPIRE_SHORT</Tag>
@@ -918,7 +918,7 @@
 		<German>Gol</German>
 		<Italian>Gol</Italian>
 		<Spanish>Gol</Spanish>
-		<Japanese>&#26628;</Japanese>
+		<Japanese>&#40644;&#37329;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_SUN_KING</Tag>
@@ -927,7 +927,7 @@
 		<German>Sun King</German>
 		<Italian>Sun King</Italian>
 		<Spanish>Sun King</Spanish>
-		<Japanese>&#22826;&#38525;&#29579;&#24535;&#21521;</Japanese>
+		<Japanese>&#22826;&#38525;&#29579;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_SUN_KING_SHORT</Tag>
@@ -936,7 +936,7 @@
 		<German>Sun</German>
 		<Italian>Sun</Italian>
 		<Spanish>Sun</Spanish>
-		<Japanese>&#38525;</Japanese>
+		<Japanese>&#22826;&#38525;&#29579;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_EXPLORER_KING</Tag>
@@ -945,7 +945,7 @@
 		<German>Explorer King</German>
 		<Italian>Explorer King</Italian>
 		<Spanish>Explorer King</Spanish>
-		<Japanese>&#25506;&#26908;&#29579;&#24535;&#21521;</Japanese>
+		<Japanese>&#25506;&#26908;&#29579;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_EXPLORER_KING_SHORT</Tag>
@@ -954,7 +954,7 @@
 		<German>Exp</German>
 		<Italian>Exp</Italian>
 		<Spanish>Exp</Spanish>
-		<Japanese>&#25506;</Japanese>
+		<Japanese>&#25506;&#26908;&#29579;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_GOLDEN_PILGRIMAGE</Tag>
@@ -963,7 +963,7 @@
 		<German>Golden Pilgrimage</German>
 		<Italian>Golden Pilgrimage</Italian>
 		<Spanish>Golden Pilgrimage</Spanish>
-		<Japanese>&#40644;&#37329;&#12398;&#24033;&#31036;&#24535;&#21521;</Japanese>
+		<Japanese>&#40644;&#37329;&#12398;&#24033;&#31036;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_GOLDEN_PILGRIMAGE_SHORT</Tag>
@@ -972,7 +972,7 @@
 		<German>Pil</German>
 		<Italian>Pil</Italian>
 		<Spanish>Pil</Spanish>
-		<Japanese>&#24033;</Japanese>
+		<Japanese>&#24033;&#31036;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_DEVSHIRME</Tag>
@@ -981,7 +981,7 @@
 		<German>Devshirme</German>
 		<Italian>Devshirme</Italian>
 		<Spanish>Devshirme</Spanish>
-		<Japanese>&#12487;&#12532;&#12471;&#12523;&#12513;&#24535;&#21521;</Japanese>
+		<Japanese>&#12487;&#12532;&#12471;&#12523;&#12513;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_DEVSHIRME_SHORT</Tag>
@@ -990,7 +990,7 @@
 		<German>Dev</German>
 		<Italian>Dev</Italian>
 		<Spanish>Dev</Spanish>
-		<Japanese>&#24500;</Japanese>
+		<Japanese>&#24500;&#38598;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_AGORA</Tag>
@@ -999,7 +999,7 @@
 		<German>Agora</German>
 		<Italian>Agora</Italian>
 		<Spanish>Agora</Spanish>
-		<Japanese>&#12450;&#12468;&#12521;&#24535;&#21521;</Japanese>
+		<Japanese>&#12450;&#12468;&#12521;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_AGORA_SHORT</Tag>
@@ -1008,7 +1008,7 @@
 		<German>Ago</German>
 		<Italian>Ago</Italian>
 		<Spanish>Ago</Spanish>
-		<Japanese>&#24066;</Japanese>
+		<Japanese>&#12450;&#12468;&#12521;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_EXPLORER_KING</Tag>
@@ -1053,7 +1053,7 @@
 		<German>Between the Rivers</German>
 		<Italian>Between the Rivers</Italian>
 		<Spanish>Between the Rivers</Spanish>
-		<Japanese>&#20001;&#27827;&#12398;&#38291;&#24535;&#21521;</Japanese>
+		<Japanese>&#20001;&#27827;&#12398;&#38291;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_MESOPOTAMIA_SHORT</Tag>
@@ -1062,7 +1062,7 @@
 		<German>Mes</German>
 		<Italian>Mes</Italian>
 		<Spanish>Mes</Spanish>
-		<Japanese>&#27827;</Japanese>
+		<Japanese>&#20001;&#27827;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_ORIENTALISM</Tag>
@@ -1071,7 +1071,7 @@
 		<German>Orientalism</German>
 		<Italian>Orientalism</Italian>
 		<Spanish>Orientalism</Spanish>
-		<Japanese>&#12458;&#12522;&#12456;&#12531;&#12479;&#12522;&#12474;&#12512;&#24535;&#21521;</Japanese>
+		<Japanese>&#12458;&#12522;&#12456;&#12531;&#12479;&#12522;&#12474;&#12512;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_ORIENTALISM_SHORT</Tag>
@@ -1080,7 +1080,7 @@
 		<German>Ori</German>
 		<Italian>Ori</Italian>
 		<Spanish>Ori</Spanish>
-		<Japanese>&#26481;</Japanese>
+		<Japanese>&#26481;&#26041;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_APPIAN_WAY</Tag>
@@ -1089,7 +1089,7 @@
 		<German>Appian Way</German>
 		<Italian>Appian Way</Italian>
 		<Spanish>Appian Way</Spanish>
-		<Japanese>&#12450;&#12483;&#12500;&#12450;&#34903;&#36947;&#24535;&#21521;</Japanese>
+		<Japanese>&#12450;&#12483;&#12500;&#12450;&#34903;&#36947;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_APPIAN_WAY_SHORT</Tag>
@@ -1098,7 +1098,7 @@
 		<German>App</German>
 		<Italian>App</Italian>
 		<Spanish>App</Spanish>
-		<Japanese>&#36947;</Japanese>
+		<Japanese>&#34903;&#36947;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_APPIAN_WAY_HELP</Tag>
@@ -1116,7 +1116,7 @@
 		<German>The Empire on which the Sun Never Sets</German>
 		<Italian>The Empire on which the Sun Never Sets</Italian>
 		<Spanish>The Empire on which the Sun Never Sets</Spanish>
-		<Japanese>&#26085;&#12398;&#27784;&#12414;&#12396;&#24093;&#22269;&#24535;&#21521;</Japanese>
+		<Japanese>&#26085;&#12398;&#27784;&#12414;&#12396;&#24093;&#22269;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_SUN_NEVER_SETS_SHORT</Tag>
@@ -1125,7 +1125,7 @@
 		<German>Sun</German>
 		<Italian>Sun</Italian>
 		<Spanish>Sun</Spanish>
-		<Japanese>&#38525;</Japanese>
+		<Japanese>&#27784;&#12414;&#12396;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_AMABUTHO</Tag>
@@ -1134,7 +1134,7 @@
 		<German>Amabutho</German>
 		<Italian>Amabutho</Italian>
 		<Spanish>Amabutho</Spanish>
-		<Japanese>&#12450;&#12510;&#12502;&#12488;&#24535;&#21521;</Japanese>
+		<Japanese>&#12450;&#12510;&#12502;&#12488;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_AMABUTHO_SHORT</Tag>
@@ -1143,7 +1143,7 @@
 		<German>Ama</German>
 		<Italian>Ama</Italian>
 		<Spanish>Ama</Spanish>
-		<Japanese>&#36899;</Japanese>
+		<Japanese>&#36899;&#38538;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_GREAT_EXHIBITION</Tag>
@@ -1152,7 +1152,7 @@
 		<German>Great Exhibition</German>
 		<Italian>Great Exhibition</Italian>
 		<Spanish>Great Exhibition</Spanish>
-		<Japanese>&#19975;&#22269;&#21338;&#35239;&#20250;&#24535;&#21521;</Japanese>
+		<Japanese>&#19975;&#22269;&#21338;&#35239;&#20250;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_GREAT_EXHIBITION_SHORT</Tag>
@@ -1161,7 +1161,7 @@
 		<German>Exh</German>
 		<Italian>Exh</Italian>
 		<Spanish>Exh</Spanish>
-		<Japanese>&#21338;</Japanese>
+		<Japanese>&#19975;&#21338;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_AGE_OF_PERICLES</Tag>
@@ -1170,7 +1170,7 @@
 		<German>Age of Pericles</German>
 		<Italian>Age of Pericles</Italian>
 		<Spanish>Age of Pericles</Spanish>
-		<Japanese>&#12506;&#12522;&#12463;&#12524;&#12473;&#26178;&#20195;&#24535;&#21521;</Japanese>
+		<Japanese>&#12506;&#12522;&#12463;&#12524;&#12473;&#26178;&#20195;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_AGE_OF_PERICLES_SHORT</Tag>
@@ -1179,7 +1179,7 @@
 		<German>Per</German>
 		<Italian>Per</Italian>
 		<Spanish>Per</Spanish>
-		<Japanese>&#40644;</Japanese>
+		<Japanese>&#20840;&#30427;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_VAE_VICTIS</Tag>
@@ -1188,7 +1188,7 @@
 		<German>Vae Victis</German>
 		<Italian>Vae Victis</Italian>
 		<Spanish>Vae Victis</Spanish>
-		<Japanese>&#25943;&#32773;&#12395;&#28797;&#12356;&#12354;&#12428;&#24535;&#21521;</Japanese>
+		<Japanese>&#25943;&#32773;&#12395;&#28797;&#12356;&#12354;&#12428;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_VAE_VICTIS_SHORT</Tag>
@@ -1197,7 +1197,7 @@
 		<German>Vae</German>
 		<Italian>Vae</Italian>
 		<Spanish>Vae</Spanish>
-		<Japanese>&#28797;</Japanese>
+		<Japanese>&#25943;&#32773;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_HAGIA_SOPHIA</Tag>
@@ -1206,7 +1206,7 @@
 		<German>Hagia Sophia</German>
 		<Italian>Hagia Sophia</Italian>
 		<Spanish>Hagia Sophia</Spanish>
-		<Japanese>&#12495;&#12462;&#12450;&#12539;&#12477;&#12501;&#12451;&#12450;&#24535;&#21521;</Japanese>
+		<Japanese>&#12495;&#12462;&#12450;&#12539;&#12477;&#12501;&#12451;&#12450;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_HAGIA_SOPHIA_SHORT</Tag>
@@ -1215,7 +1215,7 @@
 		<German>Hag</German>
 		<Italian>Hag</Italian>
 		<Spanish>Hag</Spanish>
-		<Japanese>&#32854;</Japanese>
+		<Japanese>&#21473;&#26234;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_HAGIA_SOPHIA_HELP</Tag>
@@ -1260,7 +1260,7 @@
 		<German>Edicts of Dhamma</German>
 		<Italian>Edicts of Dhamma</Italian>
 		<Spanish>Edicts of Dhamma</Spanish>
-		<Japanese>&#12480;&#12523;&#12510;&#12398;&#21189;&#20196;&#24535;&#21521;</Japanese>
+		<Japanese>&#12480;&#12523;&#12510;&#12398;&#21189;&#20196;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_DHAMMA_SHORT</Tag>
@@ -1269,7 +1269,7 @@
 		<German>Dha</German>
 		<Italian>Dha</Italian>
 		<Spanish>Dha</Spanish>
-		<Japanese>&#27861;</Japanese>
+		<Japanese>&#21189;&#20196;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_SINAN</Tag>
@@ -1278,7 +1278,7 @@
 		<German>Kanuni</German>
 		<Italian>Kanuni</Italian>
 		<Spanish>Kanuni</Spanish>
-		<Japanese>&#31435;&#27861;&#32773;&#24535;&#21521;</Japanese>
+		<Japanese>&#31435;&#27861;&#32773;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_SINAN_SHORT</Tag>
@@ -1296,7 +1296,7 @@
 		<German>Water Line</German>
 		<Italian>Water Line</Italian>
 		<Spanish>Water Line</Spanish>
-		<Japanese>&#27946;&#27700;&#32218;&#24535;&#21521;</Japanese>
+		<Japanese>&#27946;&#27700;&#32218;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_RELIEF_OF_LEIDEN_SHORT</Tag>
@@ -1305,7 +1305,7 @@
 		<German>Wat</German>
 		<Italian>Wat</Italian>
 		<Spanish>Wat</Spanish>
-		<Japanese>&#27700;</Japanese>
+		<Japanese>&#27946;&#27700;&#32218;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_REVENGE_QUEEN</Tag>
@@ -1314,7 +1314,7 @@
 		<German>Queen of Revenge</German>
 		<Italian>Queen of Revenge</Italian>
 		<Spanish>Queen of Revenge</Spanish>
-		<Japanese>&#24489;&#35728;&#12398;&#22899;&#29579;&#24535;&#21521;</Japanese>
+		<Japanese>&#24489;&#35728;&#12398;&#22899;&#29579;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_REVENGE_QUEEN_SHORT</Tag>
@@ -1323,7 +1323,7 @@
 		<German>Rev</German>
 		<Italian>Rev</Italian>
 		<Spanish>Rev</Spanish>
-		<Japanese>&#35728;</Japanese>
+		<Japanese>&#24489;&#35728;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_GRAND_EMBASSY</Tag>
@@ -1332,7 +1332,7 @@
 		<German>Grand Embassy</German>
 		<Italian>Grand Embassy</Italian>
 		<Spanish>Grand Embassy</Spanish>
-		<Japanese>&#22823;&#20351;&#31680;&#22243;&#24535;&#21521;</Japanese>
+		<Japanese>&#22823;&#20351;&#31680;&#22243;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_GRAND_EMBASSY_SHORT</Tag>
@@ -1341,7 +1341,7 @@
 		<German>Emb</German>
 		<Italian>Emb</Italian>
 		<Spanish>Emb</Spanish>
-		<Japanese>&#20351;</Japanese>
+		<Japanese>&#20351;&#31680;&#22243;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_VENI_VIDI_VICI</Tag>
@@ -1350,7 +1350,7 @@
 		<German>Veni, Vidi, Vici</German>
 		<Italian>Veni, Vidi, Vici</Italian>
 		<Spanish>Veni, Vidi, Vici</Spanish>
-		<Japanese>&#26469;&#12383;&#12289;&#35211;&#12383;&#12289;&#21213;&#12387;&#12383;&#24535;&#21521;</Japanese>
+		<Japanese>&#26469;&#12383;&#12289;&#35211;&#12383;&#12289;&#21213;&#12387;&#12383;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_VENI_VIDI_VICI_SHORT</Tag>
@@ -1359,7 +1359,7 @@
 		<German>Ven</German>
 		<Italian>Ven</Italian>
 		<Spanish>Ven</Spanish>
-		<Japanese>&#21213;</Japanese>
+		<Japanese>&#26469;&#35211;&#21213;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TRANS_SAHARAN</Tag>
@@ -1368,7 +1368,7 @@
 		<German>Trans-Saharan Trade</German>
 		<Italian>Trans-Saharan Trade</Italian>
 		<Spanish>Trans-Saharan Trade</Spanish>
-		<Japanese>&#12469;&#12495;&#12521;&#20132;&#26131;&#24535;&#21521;</Japanese>
+		<Japanese>&#12469;&#12495;&#12521;&#20132;&#26131;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TRANS_SAHARAN_SHORT</Tag>
@@ -1377,7 +1377,7 @@
 		<German>Sah</German>
 		<Italian>Sah</Italian>
 		<Spanish>Sah</Spanish>
-		<Japanese>&#30722;</Japanese>
+		<Japanese>&#38538;&#21830;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_RESISTANCE</Tag>
@@ -1386,7 +1386,7 @@
 		<German>Resistance</German>
 		<Italian>Resistance</Italian>
 		<Spanish>Resistance</Spanish>
-		<Japanese>&#12524;&#12472;&#12473;&#12479;&#12531;&#12473;&#24535;&#21521;</Japanese>
+		<Japanese>&#12524;&#12472;&#12473;&#12479;&#12531;&#12473;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_RESISTANCE_SHORT</Tag>
@@ -1395,7 +1395,7 @@
 		<German>Res</German>
 		<Italian>Res</Italian>
 		<Spanish>Res</Spanish>
-		<Japanese>&#25239;</Japanese>
+		<Japanese>&#25269;&#25239;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_RESISTANCE_HELP</Tag>
@@ -1413,7 +1413,7 @@
 		<German>Minutemen</German>
 		<Italian>Minutemen</Italian>
 		<Spanish>Minutemen</Spanish>
-		<Japanese>&#12511;&#12491;&#12483;&#12488;&#12510;&#12531;&#24535;&#21521;</Japanese>
+		<Japanese>&#12511;&#12491;&#12483;&#12488;&#12510;&#12531;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_MINUTEMEN_SHORT</Tag>
@@ -1422,7 +1422,7 @@
 		<German>Min</German>
 		<Italian>Min</Italian>
 		<Spanish>Min</Spanish>
-		<Japanese>&#27665;</Japanese>
+		<Japanese>&#27665;&#20853;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_MINUTEMEN_HELP</Tag>
@@ -1449,7 +1449,7 @@
 		<German>War</German>
 		<Italian>War</Italian>
 		<Spanish>War</Spanish>
-		<Japanese>&#25126;</Japanese>
+		<Japanese>&#34562;&#36215;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_MINUTEMEN_WAR_HELP</Tag>
@@ -1467,7 +1467,7 @@
 		<German>Pax Tokugawa</German>
 		<Italian>Pax Tokugawa</Italian>
 		<Spanish>Pax Tokugawa</Spanish>
-		<Japanese>&#22825;&#19979;&#27888;&#24179;&#24535;&#21521;</Japanese>
+		<Japanese>&#22825;&#19979;&#27888;&#24179;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PAX_TOKUGAWA_SHORT</Tag>
@@ -1476,7 +1476,7 @@
 		<German>Pax</German>
 		<Italian>Pax</Italian>
 		<Spanish>Pax</Spanish>
-		<Japanese>&#27888;</Japanese>
+		<Japanese>&#27888;&#24179;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PAX_TOKUGAWA_HELP</Tag>
@@ -1485,7 +1485,7 @@
 		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]When all wars end, Rule of Dhamma for 20 turns (scaled by game speed)</German>
 		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]When all wars end, Rule of Dhamma for 20 turns (scaled by game speed)</Italian>
 		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]When all wars end, Rule of Dhamma for 20 turns (scaled by game speed)</Spanish>
-		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#25126;&#20105;&#12364;&#32066;&#12431;&#12427;&#12392;&#65288;&#20132;&#25126;&#30456;&#25163;&#12364;&#12356;&#12394;&#12367;&#12394;&#12427;&#12392;&#65289;&#12289;20 &#12479;&#12540;&#12531;&#65288;&#12466;&#12540;&#12512;&#36895;&#24230;&#12391;&#22793;&#12431;&#12427;&#65289;&#12480;&#12523;&#12510;&#12398;&#27835;&#19990;&#24535;&#21521;&#12434;&#24471;&#12427;</Japanese>
+		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#25126;&#20105;&#12364;&#32066;&#12431;&#12427;&#12392;&#65288;&#20132;&#25126;&#30456;&#25163;&#12364;&#12356;&#12394;&#12367;&#12394;&#12427;&#12392;&#65289;&#12289;20 &#12479;&#12540;&#12531;&#65288;&#12466;&#12540;&#12512;&#36895;&#24230;&#12391;&#22793;&#12431;&#12427;&#65289;&#12480;&#12523;&#12510;&#12398;&#27835;&#19990;&#12434;&#24471;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PAX_TOKUGAWA_WAR</Tag>
@@ -1503,7 +1503,7 @@
 		<German>War</German>
 		<Italian>War</Italian>
 		<Spanish>War</Spanish>
-		<Japanese>&#25126;</Japanese>
+		<Japanese>&#25126;&#26178;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PAX_TOKUGAWA_WAR_HELP</Tag>
@@ -1512,7 +1512,7 @@
 		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]When lost, Rule of Dhamma for 20 turns (scaled by game speed)</German>
 		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]When lost, Rule of Dhamma for 20 turns (scaled by game speed)</Italian>
 		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]When lost, Rule of Dhamma for 20 turns (scaled by game speed)</Spanish>
-		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#22833;&#12358;&#12392;&#12289;20 &#12479;&#12540;&#12531;&#65288;&#12466;&#12540;&#12512;&#36895;&#24230;&#12391;&#22793;&#12431;&#12427;&#65289;&#12480;&#12523;&#12510;&#12398;&#27835;&#19990;&#24535;&#21521;&#12434;&#24471;&#12427;</Japanese>
+		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#22833;&#12358;&#12392;&#12289;20 &#12479;&#12540;&#12531;&#65288;&#12466;&#12540;&#12512;&#36895;&#24230;&#12391;&#22793;&#12431;&#12427;&#65289;&#12480;&#12523;&#12510;&#12398;&#27835;&#19990;&#12434;&#24471;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PAX_TOKUGAWA_PEACE</Tag>
@@ -1521,7 +1521,7 @@
 		<German>Rule of Dhamma</German>
 		<Italian>Rule of Dhamma</Italian>
 		<Spanish>Rule of Dhamma</Spanish>
-		<Japanese>&#12480;&#12523;&#12510;&#12398;&#27835;&#19990;&#24535;&#21521;</Japanese>
+		<Japanese>&#12480;&#12523;&#12510;&#12398;&#27835;&#19990;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PAX_TOKUGAWA_PEACE_SHORT</Tag>
@@ -1530,7 +1530,7 @@
 		<German>Pea</German>
 		<Italian>Pea</Italian>
 		<Spanish>Pea</Spanish>
-		<Japanese>&#24179;</Japanese>
+		<Japanese>&#27835;&#19990;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_STEPPE_UNITY_VISION</Tag>
@@ -1548,7 +1548,7 @@
 		<German>Hor</German>
 		<Italian>Hor</Italian>
 		<Spanish>Hor</Spanish>
-		<Japanese>&#39438;</Japanese>
+		<Japanese>&#36960;&#26395;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_MERCENARIES</Tag>
@@ -1557,7 +1557,7 @@
 		<German>Mercenaries</German>
 		<Italian>Mercenaries</Italian>
 		<Spanish>Mercenaries</Spanish>
-		<Japanese>&#20653;&#20853;&#24535;&#21521;</Japanese>
+		<Japanese>&#20653;&#20853;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_MERCENARIES_SHORT</Tag>
@@ -1566,7 +1566,7 @@
 		<German>Mer</German>
 		<Italian>Mer</Italian>
 		<Spanish>Mer</Spanish>
-		<Japanese>&#20653;</Japanese>
+		<Japanese>&#20653;&#20853;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_HIGHLAND_KINGDOM</Tag>
@@ -1575,7 +1575,7 @@
 		<German>Highland Kingdom</German>
 		<Italian>Highland Kingdom</Italian>
 		<Spanish>Highland Kingdom</Spanish>
-		<Japanese>&#39640;&#22320;&#12398;&#29579;&#22269;&#24535;&#21521;</Japanese>
+		<Japanese>&#39640;&#22320;&#12398;&#29579;&#22269;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_HIGHLAND_KINGDOM_SHORT</Tag>
@@ -1584,7 +1584,7 @@
 		<German>Hig</German>
 		<Italian>Hig</Italian>
 		<Spanish>Hig</Spanish>
-		<Japanese>&#39640;</Japanese>
+		<Japanese>&#39640;&#22320;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_HIGHLAND_KINGDOM_HELP</Tag>
@@ -1602,7 +1602,7 @@
 		<German>Druid Forest</German>
 		<Italian>Druid Forest</Italian>
 		<Spanish>Druid Forest</Spanish>
-		<Japanese>&#12489;&#12523;&#12452;&#12489;&#12398;&#26862;&#24535;&#21521;</Japanese>
+		<Japanese>&#12489;&#12523;&#12452;&#12489;&#12398;&#26862;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_DRUID_FOREST_SHORT</Tag>
@@ -1611,7 +1611,7 @@
 		<German>Dru</German>
 		<Italian>Dru</Italian>
 		<Spanish>Dru</Spanish>
-		<Japanese>&#26862;</Japanese>
+		<Japanese>&#32854;&#26519;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_DRUID_FOREST</Tag>
@@ -1629,7 +1629,7 @@
 		<German>Qhapaq Nan</German>
 		<Italian>Qhapaq Nan</Italian>
 		<Spanish>Qhapaq Nan</Spanish>
-		<Japanese>&#12459;&#12497;&#12483;&#12463;&#12539;&#12491;&#12515;&#12531;&#24535;&#21521;</Japanese>
+		<Japanese>&#12459;&#12497;&#12483;&#12463;&#12539;&#12491;&#12515;&#12531;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_QHAPAQ_NAN_SHORT</Tag>
@@ -1638,7 +1638,7 @@
 		<German>Qha</German>
 		<Italian>Qha</Italian>
 		<Spanish>Qha</Spanish>
-		<Japanese>&#36947;</Japanese>
+		<Japanese>&#29579;&#36947;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_YANGBAN</Tag>
@@ -1647,7 +1647,7 @@
 		<German>Yangban</German>
 		<Italian>Yangban</Italian>
 		<Spanish>Yangban</Spanish>
-		<Japanese>&#20001;&#29677;&#24535;&#21521;</Japanese>
+		<Japanese>&#20001;&#29677;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_YANGBAN_SHORT</Tag>
@@ -1656,7 +1656,7 @@
 		<German>Yan</German>
 		<Italian>Yan</Italian>
 		<Spanish>Yan</Spanish>
-		<Japanese>&#29677;</Japanese>
+		<Japanese>&#20001;&#29677;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_MUNBAN</Tag>
@@ -1674,7 +1674,7 @@
 		<German>Mun</German>
 		<Italian>Mun</Italian>
 		<Spanish>Mun</Spanish>
-		<Japanese>&#25991;</Japanese>
+		<Japanese>&#25991;&#29677;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_LATER_THREE_KINGDOMS</Tag>
@@ -1683,7 +1683,7 @@
 		<German>Unification of the Later Three Kingdoms</German>
 		<Italian>Unification of the Later Three Kingdoms</Italian>
 		<Spanish>Unification of the Later Three Kingdoms</Spanish>
-		<Japanese>&#24460;&#19977;&#22269;&#32113;&#19968;&#24535;&#21521;</Japanese>
+		<Japanese>&#24460;&#19977;&#22269;&#32113;&#19968;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_LATER_THREE_KINGDOMS_SHORT</Tag>
@@ -1692,7 +1692,7 @@
 		<German>Uni</German>
 		<Italian>Uni</Italian>
 		<Spanish>Uni</Spanish>
-		<Japanese>&#32113;</Japanese>
+		<Japanese>&#32113;&#19968;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_CHEKA</Tag>
@@ -1701,7 +1701,7 @@
 		<German>Cheka</German>
 		<Italian>Cheka</Italian>
 		<Spanish>Cheka</Spanish>
-		<Japanese>&#12481;&#12455;&#12459;&#24535;&#21521;</Japanese>
+		<Japanese>&#12481;&#12455;&#12459;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_CHEKA_SHORT</Tag>
@@ -1710,7 +1710,7 @@
 		<German>Che</German>
 		<Italian>Che</Italian>
 		<Spanish>Che</Spanish>
-		<Japanese>&#12481;</Japanese>
+		<Japanese>&#12481;&#12455;&#12459;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CHEKIST</Tag>
@@ -1746,7 +1746,7 @@
 		<German>Hanging Gardens</German>
 		<Italian>Hanging Gardens</Italian>
 		<Spanish>Hanging Gardens</Spanish>
-		<Japanese>&#31354;&#20013;&#24237;&#22290;&#24535;&#21521;</Japanese>
+		<Japanese>&#31354;&#20013;&#24237;&#22290;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_HANGING_GARDENS_SHORT</Tag>
@@ -1755,7 +1755,7 @@
 		<German>Gar</German>
 		<Italian>Gar</Italian>
 		<Spanish>Gar</Spanish>
-		<Japanese>&#24237;</Japanese>
+		<Japanese>&#24237;&#22290;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_HANGING_GARDENS_HELP</Tag>
@@ -1773,7 +1773,7 @@
 		<German>Law Code</German>
 		<Italian>Law Code</Italian>
 		<Spanish>Law Code</Spanish>
-		<Japanese>&#27861;&#20856;&#24535;&#21521;</Japanese>
+		<Japanese>&#27861;&#20856;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_LAW_CODE_SHORT</Tag>
@@ -1782,7 +1782,7 @@
 		<German>Code</German>
 		<Italian>Code</Italian>
 		<Spanish>Code</Spanish>
-		<Japanese>&#20856;</Japanese>
+		<Japanese>&#27861;&#20856;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_NEW_WORLD_EXPLORATION</Tag>
@@ -1791,7 +1791,7 @@
 		<German>New World Exploration</German>
 		<Italian>New World Exploration</Italian>
 		<Spanish>New World Exploration</Spanish>
-		<Japanese>&#26032;&#19990;&#30028;&#25506;&#26908;&#24535;&#21521;</Japanese>
+		<Japanese>&#26032;&#19990;&#30028;&#25506;&#26908;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_NEW_WORLD_EXPLORATION_SHORT</Tag>
@@ -1800,7 +1800,7 @@
 		<German>NWE</German>
 		<Italian>NWE</Italian>
 		<Spanish>NWE</Spanish>
-		<Japanese>&#25506;</Japanese>
+		<Japanese>&#26032;&#19990;&#30028;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_NEW_WORLD_EXPLORATION_HELP</Tag>
@@ -1818,7 +1818,7 @@
 		<German>Taxis</German>
 		<Italian>Taxis</Italian>
 		<Spanish>Taxis</Spanish>
-		<Japanese>&#20301;&#38542;&#24535;&#21521;</Japanese>
+		<Japanese>&#20301;&#38542;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_RANKS_SHORT</Tag>
@@ -1827,7 +1827,7 @@
 		<German>Txs</German>
 		<Italian>Txs</Italian>
 		<Spanish>Txs</Spanish>
-		<Japanese>&#20301;</Japanese>
+		<Japanese>&#20301;&#38542;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_RANKS</Tag>
@@ -1845,7 +1845,7 @@
 		<German>Imperial Estates</German>
 		<Italian>Imperial Estates</Italian>
 		<Spanish>Imperial Estates</Spanish>
-		<Japanese>&#24093;&#22269;&#35576;&#20399;&#24535;&#21521;</Japanese>
+		<Japanese>&#24093;&#22269;&#35576;&#20399;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_IMPERIAL_ESTATES_SHORT</Tag>
@@ -1854,7 +1854,7 @@
 		<German>Est</German>
 		<Italian>Est</Italian>
 		<Spanish>Est</Spanish>
-		<Japanese>&#35576;</Japanese>
+		<Japanese>&#35576;&#20399;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_LONG_COUNT</Tag>
@@ -1863,7 +1863,7 @@
 		<German>Long Count</German>
 		<Italian>Long Count</Italian>
 		<Spanish>Long Count</Spanish>
-		<Japanese>&#38263;&#26399;&#26278;&#24535;&#21521;</Japanese>
+		<Japanese>&#38263;&#26399;&#26278;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_LONG_COUNT_SHORT</Tag>
@@ -1872,7 +1872,7 @@
 		<German>LC</German>
 		<Italian>LC</Italian>
 		<Spanish>LC</Spanish>
-		<Japanese>&#26278;</Japanese>
+		<Japanese>&#38263;&#26399;&#26278;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_LONG_COUNT_HELP</Tag>
@@ -1881,7 +1881,7 @@
 		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]After Theology, each time a cycle of the Maya Long Count ends (394 years: AD 830, 1224, 1618, 2012), choose a great person who appears in the capital (one chosen cannot be chosen again until all of them have been chosen). With Theology, the date at the top right also changes to the Maya Long Count (Maya Calendar)</German>
 		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]After Theology, each time a cycle of the Maya Long Count ends (394 years: AD 830, 1224, 1618, 2012), choose a great person who appears in the capital (one chosen cannot be chosen again until all of them have been chosen). With Theology, the date at the top right also changes to the Maya Long Count (Maya Calendar)</Italian>
 		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]After Theology, each time a cycle of the Maya Long Count ends (394 years: AD 830, 1224, 1618, 2012), choose a great person who appears in the capital (one chosen cannot be chosen again until all of them have been chosen). With Theology, the date at the top right also changes to the Maya Long Count (Maya Calendar)</Spanish>
-		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#31070;&#23398;&#12434;&#24471;&#12383;&#24460;&#12289;&#12510;&#12516;&#38263;&#26399;&#26278;&#12398;&#21608;&#26399;&#65288;394 &#24180;&#12290;&#35199;&#26278; 830&#12539;1224&#12539;1618&#12539;2012 &#24180;&#65289;&#12364;&#32066;&#12431;&#12427;&#12383;&#12403;&#12395;&#12289;&#20553;&#20154;&#12434; 1 &#20154;&#36984;&#12435;&#12391;&#39318;&#37117;&#12395;&#20986;&#12377;&#65288;&#36984;&#12435;&#12384;&#20553;&#20154;&#12399;&#12289;&#20840;&#21729;&#12434;&#36984;&#12406;&#12414;&#12391;&#36984;&#12409;&#12394;&#12356;&#65289;&#12290;&#31070;&#23398;&#12434;&#24471;&#12427;&#12392;&#12289;&#21491;&#19978;&#12398;&#26085;&#20184;&#12418;&#12510;&#12516;&#38263;&#26399;&#26278;&#12395;&#12394;&#12427;&#65288;&#12510;&#12516;&#26278;&#24535;&#21521;&#65289;</Japanese>
+		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#31070;&#23398;&#12434;&#24471;&#12383;&#24460;&#12289;&#12510;&#12516;&#38263;&#26399;&#26278;&#12398;&#21608;&#26399;&#65288;394 &#24180;&#12290;&#35199;&#26278; 830&#12539;1224&#12539;1618&#12539;2012 &#24180;&#65289;&#12364;&#32066;&#12431;&#12427;&#12383;&#12403;&#12395;&#12289;&#20553;&#20154;&#12434; 1 &#20154;&#36984;&#12435;&#12391;&#39318;&#37117;&#12395;&#20986;&#12377;&#65288;&#36984;&#12435;&#12384;&#20553;&#20154;&#12399;&#12289;&#20840;&#21729;&#12434;&#36984;&#12406;&#12414;&#12391;&#36984;&#12409;&#12394;&#12356;&#65289;&#12290;&#31070;&#23398;&#12434;&#24471;&#12427;&#12392;&#12289;&#21491;&#19978;&#12398;&#26085;&#20184;&#12418;&#12510;&#12516;&#38263;&#26399;&#26278;&#12395;&#12394;&#12427;&#65288;&#12510;&#12516;&#26278;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROJECT_TORDESILLAS</Tag>
@@ -1935,7 +1935,7 @@
 		<German>Hundred Schools</German>
 		<Italian>Hundred Schools</Italian>
 		<Spanish>Hundred Schools</Spanish>
-		<Japanese>&#35576;&#23376;&#30334;&#23478;&#24535;&#21521;</Japanese>
+		<Japanese>&#35576;&#23376;&#30334;&#23478;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_HUNDRED_SCHOOLS_SHORT</Tag>
@@ -1944,7 +1944,7 @@
 		<German>Hundred</German>
 		<Italian>Hundred</Italian>
 		<Spanish>Hundred</Spanish>
-		<Japanese>&#30334;</Japanese>
+		<Japanese>&#30334;&#23478;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_HUNDRED_SCHOOLS_HELP</Tag>
@@ -2124,7 +2124,7 @@
 		<German>Arsenal of Democracy</German>
 		<Italian>Arsenal of Democracy</Italian>
 		<Spanish>Arsenal of Democracy</Spanish>
-		<Japanese>&#27665;&#20027;&#20027;&#32681;&#12398;&#20853;&#22120;&#24288;&#24535;&#21521;</Japanese>
+		<Japanese>&#27665;&#20027;&#20027;&#32681;&#12398;&#20853;&#22120;&#24288;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_ARSENAL_OF_DEMOCRACY_SHORT</Tag>
@@ -2133,7 +2133,7 @@
 		<German>Arsenal</German>
 		<Italian>Arsenal</Italian>
 		<Spanish>Arsenal</Spanish>
-		<Japanese>&#24288;</Japanese>
+		<Japanese>&#20853;&#22120;&#24288;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_BULL_HORNS</Tag>
@@ -2151,7 +2151,7 @@
 		<German>Horns of the Buffalo</German>
 		<Italian>Horns of the Buffalo</Italian>
 		<Spanish>Horns of the Buffalo</Spanish>
-		<Japanese>&#29275;&#12398;&#35282;&#12398;&#38499;&#24535;&#21521;</Japanese>
+		<Japanese>&#29275;&#12398;&#35282;&#12398;&#38499;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_BULL_HORNS_SHORT</Tag>
@@ -2160,7 +2160,7 @@
 		<German>Horns</German>
 		<Italian>Horns</Italian>
 		<Spanish>Horns</Spanish>
-		<Japanese>&#35282;</Japanese>
+		<Japanese>&#29275;&#35282;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_GRANDE_ARMEE</Tag>
@@ -2187,7 +2187,7 @@
 		<German>Grande Armee</German>
 		<Italian>Grande Armee</Italian>
 		<Spanish>Grande Armee</Spanish>
-		<Japanese>&#22823;&#38520;&#36557;&#24535;&#21521;</Japanese>
+		<Japanese>&#22823;&#38520;&#36557;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_GRANDE_ARMEE_SHORT</Tag>
@@ -2196,7 +2196,7 @@
 		<German>Armee</German>
 		<Italian>Armee</Italian>
 		<Spanish>Armee</Spanish>
-		<Japanese>&#38520;</Japanese>
+		<Japanese>&#22823;&#38520;&#36557;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_YUAN_ULUS</Tag>
@@ -2205,7 +2205,7 @@
 		<German>Great Yuan Ulus</German>
 		<Italian>Great Yuan Ulus</Italian>
 		<Spanish>Great Yuan Ulus</Spanish>
-		<Japanese>&#22823;&#20803;&#12454;&#12523;&#12473;&#24535;&#21521;</Japanese>
+		<Japanese>&#22823;&#20803;&#12454;&#12523;&#12473;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_YUAN_ULUS_SHORT</Tag>
@@ -2214,7 +2214,7 @@
 		<German>Yuan</German>
 		<Italian>Yuan</Italian>
 		<Spanish>Yuan</Spanish>
-		<Japanese>&#20803;</Japanese>
+		<Japanese>&#22823;&#20803;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_FOUR_QUARTERS_HELP</Tag>
@@ -2232,7 +2232,7 @@
 		<German>Daric</German>
 		<Italian>Daric</Italian>
 		<Spanish>Daric</Spanish>
-		<Japanese>&#12480;&#12524;&#12452;&#12467;&#12473;&#37329;&#36008;&#24535;&#21521;</Japanese>
+		<Japanese>&#12480;&#12524;&#12452;&#12467;&#12473;&#37329;&#36008;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_DARIC_SHORT</Tag>
@@ -2241,7 +2241,7 @@
 		<German>Dar</German>
 		<Italian>Dar</Italian>
 		<Spanish>Dar</Spanish>
-		<Japanese>&#36008;</Japanese>
+		<Japanese>&#37329;&#36008;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_GOLDEN_EMPIRE</Tag>
@@ -2259,7 +2259,7 @@
 		<German>Dense City-States</German>
 		<Italian>Dense City-States</Italian>
 		<Spanish>Dense City-States</Spanish>
-		<Japanese>&#23494;&#38598;&#12377;&#12427;&#37117;&#24066;&#22269;&#23478;&#24535;&#21521;</Japanese>
+		<Japanese>&#23494;&#38598;&#12377;&#12427;&#37117;&#24066;&#22269;&#23478;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_CITY_STATES_SHORT</Tag>
@@ -2268,7 +2268,7 @@
 		<German>Cty</German>
 		<Italian>Cty</Italian>
 		<Spanish>Cty</Spanish>
-		<Japanese>&#37030;</Japanese>
+		<Japanese>&#37117;&#24066;&#22269;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_LONG_COUNT_CALENDAR_TRAIT</Tag>
@@ -2277,7 +2277,7 @@
 		<German>Maya Calendar</German>
 		<Italian>Maya Calendar</Italian>
 		<Spanish>Maya Calendar</Spanish>
-		<Japanese>&#12510;&#12516;&#26278;&#24535;&#21521;</Japanese>
+		<Japanese>&#12510;&#12516;&#26278;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_LONG_COUNT_CALENDAR_TRAIT_SHORT</Tag>
@@ -2286,7 +2286,7 @@
 		<German>MCa</German>
 		<Italian>MCa</Italian>
 		<Spanish>MCa</Spanish>
-		<Japanese>&#32000;</Japanese>
+		<Japanese>&#12510;&#12516;&#26278;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_ENLIGHTENED_ABSOLUTISM</Tag>
@@ -2295,7 +2295,7 @@
 		<German>Enlightened Absolutism</German>
 		<Italian>Enlightened Absolutism</Italian>
 		<Spanish>Enlightened Absolutism</Spanish>
-		<Japanese>&#21843;&#33945;&#23554;&#21046;&#24535;&#21521;</Japanese>
+		<Japanese>&#21843;&#33945;&#23554;&#21046;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_ENLIGHTENED_ABSOLUTISM_SHORT</Tag>
@@ -2304,7 +2304,7 @@
 		<German>Enl</German>
 		<Italian>Enl</Italian>
 		<Spanish>Enl</Spanish>
-		<Japanese>&#21843;</Japanese>
+		<Japanese>&#21843;&#33945;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_GREAT_LEAP</Tag>
@@ -2313,7 +2313,7 @@
 		<German>Great Leap Forward</German>
 		<Italian>Great Leap Forward</Italian>
 		<Spanish>Great Leap Forward</Spanish>
-		<Japanese>&#22823;&#36493;&#36914;&#24535;&#21521;</Japanese>
+		<Japanese>&#22823;&#36493;&#36914;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_GREAT_LEAP_SHORT</Tag>
@@ -2322,7 +2322,7 @@
 		<German>Lea</German>
 		<Italian>Lea</Italian>
 		<Spanish>Lea</Spanish>
-		<Japanese>&#36914;</Japanese>
+		<Japanese>&#36493;&#36914;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PEOPLES_COMMUNE</Tag>
@@ -2331,7 +2331,7 @@
 		<German>People's Commune</German>
 		<Italian>People's Commune</Italian>
 		<Spanish>People's Commune</Spanish>
-		<Japanese>&#20154;&#27665;&#20844;&#31038;&#24535;&#21521;</Japanese>
+		<Japanese>&#20154;&#27665;&#20844;&#31038;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PEOPLES_COMMUNE_SHORT</Tag>
@@ -2340,7 +2340,7 @@
 		<German>Com</German>
 		<Italian>Com</Italian>
 		<Spanish>Com</Spanish>
-		<Japanese>&#20844;</Japanese>
+		<Japanese>&#20844;&#31038;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PEOPLES_COMMUNE_HELP</Tag>
@@ -2403,7 +2403,7 @@
 		<German>Twelve Paladins</German>
 		<Italian>Twelve Paladins</Italian>
 		<Spanish>Twelve Paladins</Spanish>
-		<Japanese>&#21313;&#20108;&#32854;&#39438;&#22763;&#24535;&#21521;</Japanese>
+		<Japanese>&#21313;&#20108;&#32854;&#39438;&#22763;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TWELVE_PALADINS_SHORT</Tag>
@@ -2556,7 +2556,7 @@
 		<German>Last Prophet</German>
 		<Italian>Last Prophet</Italian>
 		<Spanish>Last Prophet</Spanish>
-		<Japanese>&#26368;&#24460;&#12398;&#38928;&#35328;&#32773;&#24535;&#21521;</Japanese>
+		<Japanese>&#26368;&#24460;&#12398;&#38928;&#35328;&#32773;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_LAST_PROPHET_SHORT</Tag>
@@ -2619,7 +2619,7 @@
 		<German>Ind</German>
 		<Italian>Ind</Italian>
 		<Spanish>Ind</Spanish>
-		<Japanese>&#24037;</Japanese>
+		<Japanese>&#35069;&#37444;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_INDUSTRY_COAL</Tag>
@@ -2637,7 +2637,7 @@
 		<German>Ind</German>
 		<Italian>Ind</Italian>
 		<Spanish>Ind</Spanish>
-		<Japanese>&#24037;</Japanese>
+		<Japanese>&#30707;&#28845;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_INDUSTRY_OIL</Tag>
@@ -2655,7 +2655,7 @@
 		<German>Ind</German>
 		<Italian>Ind</Italian>
 		<Spanish>Ind</Spanish>
-		<Japanese>&#24037;</Japanese>
+		<Japanese>&#30707;&#27833;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_AGE_OF_PERICLES_GOLDEN</Tag>
@@ -2673,7 +2673,7 @@
 		<German>Age</German>
 		<Italian>Age</Italian>
 		<Spanish>Age</Spanish>
-		<Japanese>&#26178;</Japanese>
+		<Japanese>&#40644;&#37329;&#26399;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_BLUE_WATER</Tag>
@@ -2727,7 +2727,7 @@
 		<German>Miracle of the House of Brandenburg</German>
 		<Italian>Miracle of the House of Brandenburg</Italian>
 		<Spanish>Miracle of the House of Brandenburg</Spanish>
-		<Japanese>&#12502;&#12521;&#12531;&#12487;&#12531;&#12502;&#12523;&#12463;&#12398;&#22855;&#36321;&#24535;&#21521;</Japanese>
+		<Japanese>&#12502;&#12521;&#12531;&#12487;&#12531;&#12502;&#12523;&#12463;&#12398;&#22855;&#36321;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_BRANDENBURG_MIRACLE_SHORT</Tag>
@@ -2772,7 +2772,7 @@
 		<German>Great Temple</German>
 		<Italian>Great Temple</Italian>
 		<Spanish>Great Temple</Spanish>
-		<Japanese>&#22823;&#23546;&#38498;&#24535;&#21521;</Japanese>
+		<Japanese>&#22823;&#23546;&#38498;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_GREAT_TEMPLE_SHORT</Tag>
@@ -2781,7 +2781,7 @@
 		<German>Tem</German>
 		<Italian>Tem</Italian>
 		<Spanish>Tem</Spanish>
-		<Japanese>&#23546;</Japanese>
+		<Japanese>&#22823;&#23546;&#38498;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_HUMAN_SACRIFICE</Tag>
@@ -2790,7 +2790,7 @@
 		<German>Human Sacrifice</German>
 		<Italian>Human Sacrifice</Italian>
 		<Spanish>Human Sacrifice</Spanish>
-		<Japanese>&#20154;&#36523;&#20379;&#29344;&#24535;&#21521;</Japanese>
+		<Japanese>&#20154;&#36523;&#20379;&#29344;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_HUMAN_SACRIFICE_SHORT</Tag>
@@ -2835,7 +2835,7 @@
 		<German>Declaration of Independence</German>
 		<Italian>Declaration of Independence</Italian>
 		<Spanish>Declaration of Independence</Spanish>
-		<Japanese>&#29420;&#31435;&#23459;&#35328;&#24535;&#21521;</Japanese>
+		<Japanese>&#29420;&#31435;&#23459;&#35328;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_DECLARATION_OF_INDEPENDENCE_SHORT</Tag>
@@ -2880,7 +2880,7 @@
 		<German>The distant crown that rules the colonies across the ocean. It joins the game when America founds its first city, and America becomes its vassal (the Declaration of Independence trait). It cannot be chosen, and no random AI plays it.</German>
 		<Italian>The distant crown that rules the colonies across the ocean. It joins the game when America founds its first city, and America becomes its vassal (the Declaration of Independence trait). It cannot be chosen, and no random AI plays it.</Italian>
 		<Spanish>The distant crown that rules the colonies across the ocean. It joins the game when America founds its first city, and America becomes its vassal (the Declaration of Independence trait). It cannot be chosen, and no random AI plays it.</Spanish>
-		<Japanese>&#28023;&#12398;&#21521;&#12371;&#12358;&#12398;&#26893;&#27665;&#22320;&#12434;&#27835;&#12417;&#12427;&#36960;&#12356;&#29579;&#22269;&#12290;&#12450;&#12513;&#12522;&#12459;&#12364;&#26368;&#21021;&#12398;&#37117;&#24066;&#12434;&#24314;&#12390;&#12427;&#12392;&#12466;&#12540;&#12512;&#12395;&#21442;&#21152;&#12375;&#12289;&#12450;&#12513;&#12522;&#12459;&#12399;&#12381;&#12398;&#23646;&#22269;&#12395;&#12394;&#12427;&#65288;&#29420;&#31435;&#23459;&#35328;&#24535;&#21521;&#65289;&#12290;&#36984;&#12406;&#12371;&#12392;&#12399;&#12391;&#12365;&#12378;&#12289;&#12521;&#12531;&#12480;&#12512;&#12398; AI &#12395;&#12418;&#12394;&#12425;&#12394;&#12356;&#12290;</Japanese>
+		<Japanese>&#28023;&#12398;&#21521;&#12371;&#12358;&#12398;&#26893;&#27665;&#22320;&#12434;&#27835;&#12417;&#12427;&#36960;&#12356;&#29579;&#22269;&#12290;&#12450;&#12513;&#12522;&#12459;&#12364;&#26368;&#21021;&#12398;&#37117;&#24066;&#12434;&#24314;&#12390;&#12427;&#12392;&#12466;&#12540;&#12512;&#12395;&#21442;&#21152;&#12375;&#12289;&#12450;&#12513;&#12522;&#12459;&#12399;&#12381;&#12398;&#23646;&#22269;&#12395;&#12394;&#12427;&#65288;&#29420;&#31435;&#23459;&#35328;&#65289;&#12290;&#36984;&#12406;&#12371;&#12392;&#12399;&#12391;&#12365;&#12378;&#12289;&#12521;&#12531;&#12480;&#12512;&#12398; AI &#12395;&#12418;&#12394;&#12425;&#12394;&#12356;&#12290;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_KING</Tag>
@@ -2943,7 +2943,7 @@
 		<German>Vassal Prince</German>
 		<Italian>Vassal Prince</Italian>
 		<Spanish>Vassal Prince</Spanish>
-		<Japanese>&#23553;&#33251;&#24535;&#21521;</Japanese>
+		<Japanese>&#23553;&#33251;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_IMPERIAL_PRINCE_SHORT</Tag>
@@ -2952,7 +2952,7 @@
 		<German>Vas</German>
 		<Italian>Vas</Italian>
 		<Spanish>Vas</Spanish>
-		<Japanese>&#23553;</Japanese>
+		<Japanese>&#23553;&#33251;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_NEUSTRIA_DESC</Tag>
@@ -2988,7 +2988,7 @@
 		<German>The western kingdom of the Franks, centred on Paris and Soissons, long the rival of Austrasia. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</German>
 		<Italian>The western kingdom of the Franks, centred on Paris and Soissons, long the rival of Austrasia. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</Italian>
 		<Spanish>The western kingdom of the Franks, centred on Paris and Soissons, long the rival of Austrasia. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</Spanish>
-		<Japanese>&#12497;&#12522;&#12392;&#12477;&#12527;&#12477;&#12531;&#12434;&#20013;&#24515;&#12392;&#12377;&#12427;&#12501;&#12521;&#12531;&#12463;&#20154;&#12398;&#35199;&#12398;&#29579;&#22269;&#12290;&#38263;&#12367;&#12450;&#12454;&#12473;&#12488;&#12521;&#12471;&#12450;&#12392;&#20105;&#12387;&#12383;&#12290;&#31070;&#32854;&#12525;&#12540;&#12510;&#12398;&#24093;&#22269;&#35576;&#20399;&#24535;&#21521;&#12391;&#21442;&#21152;&#12377;&#12427;&#12290;&#36984;&#12406;&#12371;&#12392;&#12399;&#12391;&#12365;&#12378;&#12289;&#12521;&#12531;&#12480;&#12512;&#12398; AI &#12395;&#12418;&#12394;&#12425;&#12394;&#12356;&#12290;</Japanese>
+		<Japanese>&#12497;&#12522;&#12392;&#12477;&#12527;&#12477;&#12531;&#12434;&#20013;&#24515;&#12392;&#12377;&#12427;&#12501;&#12521;&#12531;&#12463;&#20154;&#12398;&#35199;&#12398;&#29579;&#22269;&#12290;&#38263;&#12367;&#12450;&#12454;&#12473;&#12488;&#12521;&#12471;&#12450;&#12392;&#20105;&#12387;&#12383;&#12290;&#31070;&#32854;&#12525;&#12540;&#12510;&#12398;&#24093;&#22269;&#35576;&#20399;&#12391;&#21442;&#21152;&#12377;&#12427;&#12290;&#36984;&#12406;&#12371;&#12392;&#12399;&#12391;&#12365;&#12378;&#12289;&#12521;&#12531;&#12480;&#12512;&#12398; AI &#12395;&#12418;&#12394;&#12425;&#12394;&#12356;&#12290;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_CHILPERIC</Tag>
@@ -3150,7 +3150,7 @@
 		<German>The duchy of south-western Gaul along the Garonne, which rose again and again against the rule of the Franks. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</German>
 		<Italian>The duchy of south-western Gaul along the Garonne, which rose again and again against the rule of the Franks. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</Italian>
 		<Spanish>The duchy of south-western Gaul along the Garonne, which rose again and again against the rule of the Franks. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</Spanish>
-		<Japanese>&#12460;&#12525;&#12531;&#12492;&#24029;&#12398;&#27969;&#22495;&#12434;&#21344;&#12417;&#12427;&#12460;&#12522;&#12450;&#21335;&#35199;&#37096;&#12398;&#20844;&#22269;&#12290;&#12501;&#12521;&#12531;&#12463;&#20154;&#12398;&#25903;&#37197;&#12395;&#20309;&#24230;&#12418;&#21453;&#25239;&#12375;&#12383;&#12290;&#31070;&#32854;&#12525;&#12540;&#12510;&#12398;&#24093;&#22269;&#35576;&#20399;&#24535;&#21521;&#12391;&#21442;&#21152;&#12377;&#12427;&#12290;&#36984;&#12406;&#12371;&#12392;&#12399;&#12391;&#12365;&#12378;&#12289;&#12521;&#12531;&#12480;&#12512;&#12398; AI &#12395;&#12418;&#12394;&#12425;&#12394;&#12356;&#12290;</Japanese>
+		<Japanese>&#12460;&#12525;&#12531;&#12492;&#24029;&#12398;&#27969;&#22495;&#12434;&#21344;&#12417;&#12427;&#12460;&#12522;&#12450;&#21335;&#35199;&#37096;&#12398;&#20844;&#22269;&#12290;&#12501;&#12521;&#12531;&#12463;&#20154;&#12398;&#25903;&#37197;&#12395;&#20309;&#24230;&#12418;&#21453;&#25239;&#12375;&#12383;&#12290;&#31070;&#32854;&#12525;&#12540;&#12510;&#12398;&#24093;&#22269;&#35576;&#20399;&#12391;&#21442;&#21152;&#12377;&#12427;&#12290;&#36984;&#12406;&#12371;&#12392;&#12399;&#12391;&#12365;&#12378;&#12289;&#12521;&#12531;&#12480;&#12512;&#12398; AI &#12395;&#12418;&#12394;&#12425;&#12394;&#12356;&#12290;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_ELEANOR</Tag>
@@ -3312,7 +3312,7 @@
 		<German>The kingdom of the Burgundians in the Rhone valley, annexed by the Franks in the sixth century. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</German>
 		<Italian>The kingdom of the Burgundians in the Rhone valley, annexed by the Franks in the sixth century. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</Italian>
 		<Spanish>The kingdom of the Burgundians in the Rhone valley, annexed by the Franks in the sixth century. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</Spanish>
-		<Japanese>&#12525;&#12540;&#12492;&#24029;&#12398;&#27969;&#22495;&#12395;&#24314;&#12390;&#12425;&#12428;&#12383;&#12502;&#12523;&#12464;&#12531;&#12488;&#20154;&#12398;&#29579;&#22269;&#12290;6 &#19990;&#32000;&#12395;&#12501;&#12521;&#12531;&#12463;&#20154;&#12395;&#20341;&#21512;&#12373;&#12428;&#12383;&#12290;&#31070;&#32854;&#12525;&#12540;&#12510;&#12398;&#24093;&#22269;&#35576;&#20399;&#24535;&#21521;&#12391;&#21442;&#21152;&#12377;&#12427;&#12290;&#36984;&#12406;&#12371;&#12392;&#12399;&#12391;&#12365;&#12378;&#12289;&#12521;&#12531;&#12480;&#12512;&#12398; AI &#12395;&#12418;&#12394;&#12425;&#12394;&#12356;&#12290;</Japanese>
+		<Japanese>&#12525;&#12540;&#12492;&#24029;&#12398;&#27969;&#22495;&#12395;&#24314;&#12390;&#12425;&#12428;&#12383;&#12502;&#12523;&#12464;&#12531;&#12488;&#20154;&#12398;&#29579;&#22269;&#12290;6 &#19990;&#32000;&#12395;&#12501;&#12521;&#12531;&#12463;&#20154;&#12395;&#20341;&#21512;&#12373;&#12428;&#12383;&#12290;&#31070;&#32854;&#12525;&#12540;&#12510;&#12398;&#24093;&#22269;&#35576;&#20399;&#12391;&#21442;&#21152;&#12377;&#12427;&#12290;&#36984;&#12406;&#12371;&#12392;&#12399;&#12391;&#12365;&#12378;&#12289;&#12521;&#12531;&#12480;&#12512;&#12398; AI &#12395;&#12418;&#12394;&#12425;&#12394;&#12356;&#12290;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_GUNDOBAD</Tag>
@@ -3474,7 +3474,7 @@
 		<German>The kingdom the Lombards founded in northern Italy in 568, conquered by Charlemagne in 774. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</German>
 		<Italian>The kingdom the Lombards founded in northern Italy in 568, conquered by Charlemagne in 774. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</Italian>
 		<Spanish>The kingdom the Lombards founded in northern Italy in 568, conquered by Charlemagne in 774. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</Spanish>
-		<Japanese>568 &#24180;&#12395;&#21271;&#12452;&#12479;&#12522;&#12450;&#12395;&#20837;&#12387;&#12383;&#12521;&#12531;&#12468;&#12496;&#12523;&#12489;&#20154;&#12398;&#29579;&#22269;&#12290;774 &#24180;&#12395;&#12459;&#12540;&#12523;&#22823;&#24093;&#12395;&#24449;&#26381;&#12373;&#12428;&#12383;&#12290;&#31070;&#32854;&#12525;&#12540;&#12510;&#12398;&#24093;&#22269;&#35576;&#20399;&#24535;&#21521;&#12391;&#21442;&#21152;&#12377;&#12427;&#12290;&#36984;&#12406;&#12371;&#12392;&#12399;&#12391;&#12365;&#12378;&#12289;&#12521;&#12531;&#12480;&#12512;&#12398; AI &#12395;&#12418;&#12394;&#12425;&#12394;&#12356;&#12290;</Japanese>
+		<Japanese>568 &#24180;&#12395;&#21271;&#12452;&#12479;&#12522;&#12450;&#12395;&#20837;&#12387;&#12383;&#12521;&#12531;&#12468;&#12496;&#12523;&#12489;&#20154;&#12398;&#29579;&#22269;&#12290;774 &#24180;&#12395;&#12459;&#12540;&#12523;&#22823;&#24093;&#12395;&#24449;&#26381;&#12373;&#12428;&#12383;&#12290;&#31070;&#32854;&#12525;&#12540;&#12510;&#12398;&#24093;&#22269;&#35576;&#20399;&#12391;&#21442;&#21152;&#12377;&#12427;&#12290;&#36984;&#12406;&#12371;&#12392;&#12399;&#12391;&#12365;&#12378;&#12289;&#12521;&#12531;&#12480;&#12512;&#12398; AI &#12395;&#12418;&#12394;&#12425;&#12394;&#12356;&#12290;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_ALBOIN</Tag>
@@ -3636,7 +3636,7 @@
 		<German>The land of the Saxons in northern Germany, joined to the Frankish realm after more than thirty years of war with Charlemagne. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</German>
 		<Italian>The land of the Saxons in northern Germany, joined to the Frankish realm after more than thirty years of war with Charlemagne. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</Italian>
 		<Spanish>The land of the Saxons in northern Germany, joined to the Frankish realm after more than thirty years of war with Charlemagne. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</Spanish>
-		<Japanese>&#21271;&#12489;&#12452;&#12484;&#12398;&#12470;&#12463;&#12475;&#12531;&#20154;&#12398;&#22320;&#12290;&#12459;&#12540;&#12523;&#22823;&#24093;&#12392;&#12398; 30 &#24180;&#12354;&#12414;&#12426;&#12398;&#25126;&#20105;&#12398;&#12398;&#12385;&#12289;&#12501;&#12521;&#12531;&#12463;&#29579;&#22269;&#12395;&#32068;&#12415;&#36796;&#12414;&#12428;&#12383;&#12290;&#31070;&#32854;&#12525;&#12540;&#12510;&#12398;&#24093;&#22269;&#35576;&#20399;&#24535;&#21521;&#12391;&#21442;&#21152;&#12377;&#12427;&#12290;&#36984;&#12406;&#12371;&#12392;&#12399;&#12391;&#12365;&#12378;&#12289;&#12521;&#12531;&#12480;&#12512;&#12398; AI &#12395;&#12418;&#12394;&#12425;&#12394;&#12356;&#12290;</Japanese>
+		<Japanese>&#21271;&#12489;&#12452;&#12484;&#12398;&#12470;&#12463;&#12475;&#12531;&#20154;&#12398;&#22320;&#12290;&#12459;&#12540;&#12523;&#22823;&#24093;&#12392;&#12398; 30 &#24180;&#12354;&#12414;&#12426;&#12398;&#25126;&#20105;&#12398;&#12398;&#12385;&#12289;&#12501;&#12521;&#12531;&#12463;&#29579;&#22269;&#12395;&#32068;&#12415;&#36796;&#12414;&#12428;&#12383;&#12290;&#31070;&#32854;&#12525;&#12540;&#12510;&#12398;&#24093;&#22269;&#35576;&#20399;&#12391;&#21442;&#21152;&#12377;&#12427;&#12290;&#36984;&#12406;&#12371;&#12392;&#12399;&#12391;&#12365;&#12378;&#12289;&#12521;&#12531;&#12480;&#12512;&#12398; AI &#12395;&#12418;&#12394;&#12425;&#12394;&#12356;&#12290;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_WIDUKIND</Tag>
@@ -3780,7 +3780,7 @@
 		<German>The duchy of the Bavarians on the upper Danube, ruled directly by Charlemagne after he deposed Tassilo III in 788. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</German>
 		<Italian>The duchy of the Bavarians on the upper Danube, ruled directly by Charlemagne after he deposed Tassilo III in 788. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</Italian>
 		<Spanish>The duchy of the Bavarians on the upper Danube, ruled directly by Charlemagne after he deposed Tassilo III in 788. It joins the game through the Imperial Estates trait of the Holy Roman Empire. It cannot be chosen, and no random AI plays it.</Spanish>
-		<Japanese>&#12489;&#12490;&#12454;&#24029;&#19978;&#27969;&#12398;&#12496;&#12452;&#12456;&#12523;&#12531;&#20154;&#12398;&#20844;&#22269;&#12290;788 &#24180;&#12395;&#12459;&#12540;&#12523;&#22823;&#24093;&#12364;&#12479;&#12471;&#12525;3&#19990;&#12434;&#24259;&#12375;&#12390;&#30452;&#25509;&#25903;&#37197;&#12375;&#12383;&#12290;&#31070;&#32854;&#12525;&#12540;&#12510;&#12398;&#24093;&#22269;&#35576;&#20399;&#24535;&#21521;&#12391;&#21442;&#21152;&#12377;&#12427;&#12290;&#36984;&#12406;&#12371;&#12392;&#12399;&#12391;&#12365;&#12378;&#12289;&#12521;&#12531;&#12480;&#12512;&#12398; AI &#12395;&#12418;&#12394;&#12425;&#12394;&#12356;&#12290;</Japanese>
+		<Japanese>&#12489;&#12490;&#12454;&#24029;&#19978;&#27969;&#12398;&#12496;&#12452;&#12456;&#12523;&#12531;&#20154;&#12398;&#20844;&#22269;&#12290;788 &#24180;&#12395;&#12459;&#12540;&#12523;&#22823;&#24093;&#12364;&#12479;&#12471;&#12525;3&#19990;&#12434;&#24259;&#12375;&#12390;&#30452;&#25509;&#25903;&#37197;&#12375;&#12383;&#12290;&#31070;&#32854;&#12525;&#12540;&#12510;&#12398;&#24093;&#22269;&#35576;&#20399;&#12391;&#21442;&#21152;&#12377;&#12427;&#12290;&#36984;&#12406;&#12371;&#12392;&#12399;&#12391;&#12365;&#12378;&#12289;&#12521;&#12531;&#12480;&#12512;&#12398; AI &#12395;&#12418;&#12394;&#12425;&#12394;&#12356;&#12290;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_TASSILO</Tag>
@@ -3897,7 +3897,7 @@
 		<German>Sakoku</German>
 		<Italian>Sakoku</Italian>
 		<Spanish>Sakoku</Spanish>
-		<Japanese>&#37782;&#22269;&#24535;&#21521;</Japanese>
+		<Japanese>&#37782;&#22269;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_SAKOKU_SHORT</Tag>
