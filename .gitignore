@@ -17,3 +17,11 @@ __pycache__/
 
 # Claude Code personal settings
 .claude/settings.local.json
+
+# Image work files (Codex): large source images, intermediates, references taken from the base game
+/art-src/*.png
+/art-src/civ4_promotion_icons_zip/
+/art-src/converted/
+/art-src/converted-rgba32/
+/art-src/quality-test/
+/art-src/reference/
