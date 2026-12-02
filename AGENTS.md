@@ -67,13 +67,13 @@ Codex は以下の作業のみを担当する。
 
 完成画像:
 
-- 形式: DDS
+- 形式: DDS（非圧縮 A8R8G8B8、32bit）
 - サイズ: 64 x 64
-- 圧縮形式: DXT5 (BC3)
 - ミップマップ: なし
-- 出力先: Assets/Art/Interface/Buttons/
+- 出力先: `Assets/Art/Interface/Buttons/<分類>/<Type名>.dds`
+  - 分類のフォルダ: 昇進 `Promotions/`、社会制度 `Civics/`、ユニット `Units/`、建物 `Buildings/` など。既存のフォルダ名に合わせる
+  - 例: `Assets/Art/Interface/Buttons/Promotions/PROMOTION_BUSHIDO.dds`
 
-画像一覧と生成用プロンプトは `docs/graphics-list.md` を参照すること。このファイルは変更しない。
 
 ## 7. 画像処理スクリプト
 
@@ -101,3 +101,24 @@ Codex は以下の作業のみを担当する。
 - 個別の題材に応じた配色や構図の調整を許可する。
 - ユーザーが画像生成AIに貼り付けられる完成プロンプトを出力できるようにする。
 - 共通プロンプトの変更はユーザーの指示に基づいて行う。
+
+## 10. Claude Code への引き継ぎ
+
+DDS を配置したら、作業の最後に次の形でユーザーに報告する（ユーザーがそのまま Claude Code に渡す）。
+
+- 配置したファイルの一覧と、検証の結果（ヘッダーの形式・サイズ・ミップマップ、変換元とのバイト一致）
+- 対象の XML ファイルと、Type 名ごとの `<Button>` の値の表:
+
+| Type 名 | `<Button>` に設定する相対パス |
+|---|---|
+| PROMOTION_BUSHIDO | Art/Interface/Buttons/Promotions/PROMOTION_BUSHIDO.dds |
+
+- 先行して反映済みで、変更しないものがあれば明記する
+- `docs/graphics-list.md` の一覧と食い違う点（Type 名の不一致、未作成の画像）があれば報告する。graphics-list.md は自分では直さない
+
+## 11. git で管理されるもの
+
+- 管理される: `Assets/Art/` の DDS、`tools/image/`、`art-src/templates/`、`art-src/prompts/`
+- 管理されない（`.gitignore`）: `art-src/` 直下の PNG、`art-src/civ4_promotion_icons_zip/`、`art-src/converted*/`、`art-src/quality-test/`、`art-src/reference/`
+- 管理されない元画像は git から復元できない。削除・上書きしない
+- `tools/image/`・`art-src/templates/`・`art-src/prompts/` の変更は、Claude Code が master にコミットする。作業中のブランチは気にしなくてよい
