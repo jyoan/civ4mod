@@ -145,6 +145,18 @@ Civ4 本体が MSVC 7.1 ランタイムなので、**新しい MSVC や Windows 
 - `core.autocrlf=false`。既存ファイルは CRLF なので、新しいテキストファイルも CRLF で作る
 - リモートは `origin`（非公開）。**コミットはユーザーの指示があったときに行い、そのあとの push は Claude が行ってよい**
 
+## Codex との並行作業
+
+このリポジトリでは OpenAI Codex CLI も使う。Codex の担当は**画像関連作業に限る**。Claude Code は C++、DLL、XML、ゲーム内 Python、ビルド、配置、Git 管理を担当する。
+
+- 原則として Codex が管理するもの: `art-src/`、`tools/image/`、`Assets/Art/Interface/Buttons/` 内の Codex が生成する画像
+- Codex の作業中にブランチを切り替えない
+- Codex の画像変換中にビルド・配置を行わない
+- Codex の作業ファイルを無断で変更・削除しない
+- `git add .` や `git add -A` は原則として使わず、コミット対象を明示する
+- Codex が作成した画像のコミットは、ユーザーの指示に基づいて Claude Code が行う
+- `AGENTS.md` は Codex 専用の指示ファイルとして扱う（Claude は編集しない）
+
 ## 詳細ドキュメント（docs/）
 
 該当する作業のときだけ、必要な部分を読む。
