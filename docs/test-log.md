@@ -274,3 +274,4 @@
 - 2026-11-30: 基本志向 11 個が BtS の効果だけ（元の名前、強化分なし）になり、ゲームオプション「旧志向」が一覧から消えたことをゲーム内で確認した
 - 2026-11-30: 毛沢東の好みの社会制度を大躍進、徳川家康を鎖国に変えたことをゲーム内で確認した
 - 2026-12-03: civ-design の固有の昇進 32 個に専用のアイコン（`Art/Interface/Buttons/Promotions/<Type名>.dds`、非圧縮 DDS を単体パスで指定）が表示されることをゲーム内で確認した
+- 2026-12-03: civ-design: CIVIC_GREAT_LEAP and CIVIC_SAKOKU now use single-file button DDS (Buttons/Civics/), and PROMOTION_REVENGE_QUEEN icon was replaced; confirmed in game

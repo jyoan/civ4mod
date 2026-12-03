@@ -2151,7 +2151,7 @@
 			<Description>TXT_KEY_CIVIC_GREAT_LEAP</Description>
 			<Civilopedia>TXT_KEY_CIVIC_GREAT_LEAP_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_GREAT_LEAP_STRATEGY</Strategy>
-			<Button>,Art/Interface/Buttons/Civics/State_Property.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,5,3</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_GREAT_LEAP.dds</Button>
 			<TechPrereq>TECH_UTOPIA</TechPrereq>
 			<PrereqOrTraits>
 				<TraitType>TRAIT_GREAT_LEAP</TraitType>
@@ -2245,7 +2245,7 @@
 			<Description>TXT_KEY_CIVIC_SAKOKU</Description>
 			<Civilopedia>TXT_KEY_CIVIC_SAKOKU_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_SAKOKU_STRATEGY</Strategy>
-			<Button>,Art/Interface/Buttons/Civics/Mercantilism.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,4,3</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_SAKOKU.dds</Button>
 			<TechPrereq>TECH_BANKING</TechPrereq>
 			<PrereqOrTraits>
 				<TraitType>TRAIT_SAKOKU</TraitType>
