@@ -12475,7 +12475,18 @@ void CvPlayer::setTeam(TeamTypes eTeam)
 	int iTraitEnemyWarWeariness = (isEverAlive() ? sumTraitValues(&CvTraitInfo::getEnemyWarWearinessModifier) : 0);
 	GET_TEAM(getTeam()).changeEnemyWarWearinessModifier(-iTraitEnemyWarWeariness);
 
+	// TerrainTrades and Abilities of the traits are counts of the team: they go with the player (added by this mod)
+	if (isEverAlive())
+	{
+		moveTraitTeamEffects(-1);
+	}
+
 	GC.getInitCore().setTeam(getID(), eTeam);
+
+	if (isEverAlive())
+	{
+		moveTraitTeamEffects(1);
+	}
 
 	GET_TEAM(getTeam()).changeEnemyWarWearinessModifier(iTraitEnemyWarWeariness);
 
@@ -18289,15 +18300,7 @@ void CvPlayer::processTrait(TraitTypes eTrait, int iChange)
 	changeGoldPerMilitaryUnit(kTrait.getGoldPerMilitaryUnit() * iChange);
 	changeCorporationMaintenanceModifier(kTrait.getCorporationMaintenanceModifier() * iChange);
 
-	// TerrainTrades (added by this mod): the count of the team, as the techs (it updates the trade networks)
-	for (iI = 0; iI < GC.getNumTerrainInfos(); iI++)
-	{
-		if (kTrait.isTerrainTrade(iI))
-		{
-			GET_TEAM(getTeam()).changeTerrainTradeCount((TerrainTypes)iI, iChange);
-		}
-	}
-	processTraitAbilities(kTrait, iChange);	// Abilities (added by this mod)
+	processTraitTeamEffects(kTrait, iChange);	// TerrainTrades and Abilities (added by this mod)
 	processTraitCivicRules(kTrait, iChange);	// CivicRules (added by this mod)
 	processTraitBuildingEffects(kTrait, iChange);	// BuildingEffects (added by this mod)
 	// iMaxConscript with the modifier of the world size, as getWorldSizeMaxConscript for the civics

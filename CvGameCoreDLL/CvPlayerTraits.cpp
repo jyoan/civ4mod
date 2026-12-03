@@ -932,8 +932,6 @@ void CvPlayer::callTraitPythonHook(TraitTypes eTrait, TraitPythonHookTypes eHook
 	}
 }
 
-// Abilities of the traits (added by this mod): what the techs do to the team (CvTeam::processTech), added (iChange 1) or
-// removed (-1) with the trait. The counts are of the team, so each player of a team that has the ability adds one
 // BuildingEffects (added by this mod): the player values that a building changes in CvPlayer::processBuilding, changed by the
 // trait the same way. The values per city (iHurryAngerModifier, iAirUnitCapacity, iAirlift) are summed by the city when it needs
 // them, and bNukeImmuneBuildings is read by CvPlot::nuke
@@ -941,7 +939,8 @@ void CvPlayer::processTraitBuildingEffects(const CvTraitInfo& kTrait, int iChang
 {
 	int iI;
 
-	changeAnarchyModifier(kTrait.getAnarchyModifier() * iChange);
+	// Not changeAnarchyModifier: it scales the running timers, which a trait gained and lost would not undo
+	m_iAnarchyModifier += kTrait.getAnarchyModifier() * iChange;
 
 	for (iI = 0; iI < NUM_YIELD_TYPES; iI++)
 	{
@@ -991,6 +990,39 @@ void CvPlayer::processTraitCivicRules(const CvTraitInfo& kTrait, int iChange)
 	}
 }
 
+// TerrainTrades and Abilities of a trait (added by this mod): what a trait does to the team, as the techs do (CvTeam::processTech).
+// The counts are of the team, so each player of a team that has the trait adds one. CvPlayer::setTeam moves them with the player
+void CvPlayer::processTraitTeamEffects(const CvTraitInfo& kTrait, int iChange)
+{
+	int iI;
+
+	// TerrainTrades: it updates the trade networks
+	for (iI = 0; iI < GC.getNumTerrainInfos(); iI++)
+	{
+		if (kTrait.isTerrainTrade(iI))
+		{
+			GET_TEAM(getTeam()).changeTerrainTradeCount((TerrainTypes)iI, iChange);
+		}
+	}
+
+	processTraitAbilities(kTrait, iChange);
+}
+
+void CvPlayer::moveTraitTeamEffects(int iChange)
+{
+	int iI;
+
+	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	{
+		if (hasTrait((TraitTypes)iI))
+		{
+			processTraitTeamEffects(GC.getTraitInfo((TraitTypes)iI), iChange);
+		}
+	}
+}
+
+// Abilities of the traits (added by this mod): what the techs do to the team (CvTeam::processTech), added (iChange 1) or
+// removed (-1) with the trait. The counts are of the team, so each player of a team that has the ability adds one
 void CvPlayer::processTraitAbilities(const CvTraitInfo& kTrait, int iChange)
 {
 	CvTeam& kTeam = GET_TEAM(getTeam());

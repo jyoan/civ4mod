@@ -258,8 +258,9 @@
 - `PyOnUnitPromoted`（`pUnit`・`ePromotion`）: プレイヤーが昇進を選んだとき（`CvUnit::promote`）。志向や社会制度が与える無料の昇進（`setHasPromotion`）では呼ばない。
 - `PyOnPillage`（`pUnit`・`eImprovement`・`eRoute`・`iPlotOwner`）: 略奪した側。壊した施設・道がある略奪だけ。
 - `PyOnPillaged`（`pPlot`・`eImprovement`・`eRoute`・`iPillager`）: 略奪された側（タイルの持ち主が略奪した本人でないとき）。
-- `PyOnCombatWon`・`PyOnCombatLost`（`pUnit`・`pEnemy`・`bAttacker`）: 通常の戦闘（`CvUnit::resolveCombat`）の勝者・敗者のフック。`pUnit` はそのプレイヤーのユニット、`pEnemy` は相手、`bAttacker` は `pUnit` が攻撃側か。どちらもまだ生きている。爆撃・空爆・核は含まない。
-- Python の式から、倒された・負けたユニットの数値は読めるが、ユニットを動かす・消すのは避ける（戦闘の途中）。
+- `PyOnCombatWon`・`PyOnCombatLost`（`pUnit`・`pEnemy`・`bAttacker`）: 通常の戦闘（`CvUnit::updateCombat`）の勝者・敗者のフック。`pUnit` はそのプレイヤーのユニット、`pEnemy` は相手、`bAttacker` は `pUnit` が攻撃側か。どちらもまだ生きている。爆撃・空爆・核は含まない。
+- 撤退（双方が生き残る）ではどちらのフックも呼ばない。
+- 注意: `PyOnCombatWon`・`PyOnCombatLost`・`PyOnUnitBuilt` の式で、`pUnit` や `pEnemy` を動かす・消す・アップグレードしない（呼んだ側の処理がそのあともそのユニットを使う）。数値を読む・別の物（資金・経験値・別のユニットの作成）に作用するのは構わない。
 
 ## `TraitInfo/PyOnCityRazed` ほか（都市のフック）
 

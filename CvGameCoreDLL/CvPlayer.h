@@ -1697,6 +1697,8 @@ protected:
 	void processTrait(TraitTypes eTrait, int iChange);
 	void processTraitBuildingEffects(const CvTraitInfo& kTrait, int iChange);	// added by this mod: BuildingEffects of the traits (what the buildings do to all the cities)
 	void processTraitCivicRules(const CvTraitInfo& kTrait, int iChange);	// added by this mod: CivicRules of the traits (what the civics do to the player)
+	void processTraitTeamEffects(const CvTraitInfo& kTrait, int iChange);	// added by this mod: the effects of a trait on the team (TerrainTrades, Abilities)
+	void moveTraitTeamEffects(int iChange);	// added by this mod: all of them for the traits of the player, for CvPlayer::setTeam
 	void processTraitAbilities(const CvTraitInfo& kTrait, int iChange);	// added by this mod: Abilities of the traits (what the techs do to the team)
 	void updateTraitDependents(std::vector<bool>& abObsoleteBuilding);
 

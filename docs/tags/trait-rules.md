@@ -301,6 +301,7 @@
 - 説明文は技術の説明のテキストキーを流用する（`TXT_KEY_MISC_ENABLES_...`・`TXT_KEY_MISC_EXTRA_MOVES`・`TXT_KEY_MISC_ADJUST_COMMERCE_RATE`・`TXT_KEY_FEATURE_PRODUCTION_MODIFIER`）。能力を足すときの手順は `CvEnums.h` の `TRAIT_ABILITY_LIST` のコメントのとおり（表に 1 行、Schema、`processTraitAbilities`、この項目）。
 - 技術が持つ `bMapCentering`・`bMapVisible` と、技術が最初に得たときの `FirstFreeUnitClass`・`FirstFreeTechs` は、一度きりの効果なのでこのノードには入れない（フックで書く）。
 - 志向を持つかどうかで能力が決まるので、AI も同じ規則で使う（取引の条件に `CvTeam` の `isOpenBordersTrading` などをそのまま使うため、AI 側の追加はない）。
+- チームが合流しても（`CvTeam::addTeam`。属国の合流・永久同盟）、プレイヤーの志向のチームの値は合流先に移る（`CvPlayer::setTeam` が `moveTraitTeamEffects` で外して付け直す。`TerrainTrades` も同じ）。
 - Python: `CvTraitInfo.isAbilityByTag('bIrrigation')`・`getDomainExtraMoves(iDomain)`・`isCommerceFlexible(iCommerce)`・`getFeatureProductionModifier()`
 
 ## `TraitInfo/CivicRules`（社会制度の規則）
@@ -326,7 +327,7 @@
 - ファイル: `CIV4TraitInfos.xml`
 - 2026-12-03。建物が持つ「全都市またはプレイヤー全体に効く値」を、志向からも与える。タグ名と書式は `CIV4BuildingInfos.xml` と同じ（`CIV4CivilizationsSchema.xml` の `BuildingEffects`）。
 - どれも省略可。値は志向の合計。
-  - `iAnarchyModifier`（無政府期間と社会制度・国教の変更の待ち時間の増減 %。-100 で無政府なし）。`CvPlayer::changeAnarchyModifier` を志向の得失で足し引きする（`CvPlayer::processTraitBuildingEffects`）。
+  - `iAnarchyModifier`（無政府期間と社会制度・国教の変更の待ち時間の増減 %。-100 で無政府なし）。志向の得失で `CvPlayer::m_iAnarchyModifier` を足し引きする（`CvPlayer::processTraitBuildingEffects`）。建物（`changeAnarchyModifier`）と違い、いま進んでいる革命・改宗のタイマーは変えない（得て失うと元に戻らなくなるため）。
   - `iHurryAngerModifier`（緊急生産の怒りの持続の増減 %）。`CvCity::getHurryAngerModifier` が建物の値に足す。
   - `iAirUnitCapacity`（都市に置ける空軍ユニットの数）。`CvCity::getAirUnitCapacity` が足す。
   - `iAirlift`（空輸の数）。`CvCity::getMaxAirlift` が足す。全都市が空輸の出発地・到着地になる。
@@ -335,6 +336,7 @@
   - `GlobalSeaPlotYieldChanges`（全都市の海タイルの産出。`iYield` を食料・生産・商業の順に）。`CvPlayer::changeSeaPlotYield`。
 - 全都市に置く建物（ダミー建物）の代わりになる。説明文は建物のテキストキーを流用する（`TXT_KEY_BUILDING_ANARCHY_MOD` など）。`bNukeImmuneBuildings` だけ `TXT_KEY_TRAIT_NUKE_IMMUNE_BUILDINGS`。
 - 建物と違い、都市ごとの値（緊急生産の怒り・空軍の数・空輸）はそのつど志向を合計するので、志向を得た後に建てた都市にも、失ったときにも自動で反映される。セーブデータは変わらない。
+- 志向を失って空軍の上限が下がっても、超えた空軍ユニットを追い出す処理はない。緊急生産の怒りの残りの期間は、志向の得失では比率で調整し直さない。
 - AI は BtS と同じ関数で値を見るので、AI 側の追加はない。
 - Python: `CvTraitInfo.getAnarchyModifier()`・`getHurryAngerModifier()`・`getAirUnitCapacity()`・`getAirlift()`・`isAllowsNukes()`・`isNukeImmuneBuildings()`・`getGlobalSeaPlotYieldChange(i)`
 
