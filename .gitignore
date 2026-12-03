@@ -1,5 +1,6 @@
 # Build intermediates (CvGameCoreDLL\Makefile)
 /CvGameCoreDLL/Release/
+/CvGameCoreDLL/Release_en/
 
 # Output directories and files if CvGameCoreDLL.vcproj is opened in Visual Studio
 /CvGameCoreDLL/Debug/

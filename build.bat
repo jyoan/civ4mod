@@ -6,6 +6,9 @@ rem   build.bat           incremental Release build, then deploy
 rem   build.bat rebuild   clean + full Release build, then deploy
 rem   build.bat deploy    deploy only (no build)
 rem   build.bat clean     delete CvGameCoreDLL\Release\
+rem   build.bat en [rebuild|clean]
+rem                       English edition: build without CYBERFRONT into CvGameCoreDLL\Release_en\.
+rem                       Nothing is copied to Assets\ and nothing is deployed (the Japanese exe cannot use it).
 rem
 rem Exit code: 0 = done, 1 = build or deploy failed,
 rem            2 = built but not deployed because Civ4 is running (quit it, then "build.bat deploy")
@@ -26,8 +29,15 @@ set "PATH=%TOOLKIT%\bin;%PSDK%\Bin;%SystemRoot%\system32;%SystemRoot%"
 set "INCLUDE="
 set "LIB="
 
+set "EDITION="
+if /i "%~1"=="en" (
+	set "EDITION=EN"
+	shift
+)
+
 set "SRCDIR=%~dp0CvGameCoreDLL"
 set "DLL=%SRCDIR%\Release\CvGameCoreDLL.dll"
+if defined EDITION set "DLL=%SRCDIR%\Release_en\CvGameCoreDLL.dll"
 set "ASSETS=%~dp0Assets"
 set "MODDIR=%BTS%\Mods\%MODNAME%"
 
@@ -51,6 +61,12 @@ rem Civ4 ships with the MSVC 7.1 runtime; reject a DLL linked against anything e
 "%TOOLKIT%\bin\link.exe" /dump /dependents "%DLL%" | findstr /i /r /c:"MSVC[RP][89]" /c:"MSVC[RP]1[0-9]" /c:"VCRUNTIME" >nul && (
 	echo ERROR: CvGameCoreDLL.dll depends on a newer MSVC runtime
 	goto fail
+)
+
+if defined EDITION (
+	echo.
+	echo Build succeeded ^(English edition, not copied to Assets, not deployed^): %DLL%
+	goto done
 )
 
 if not exist "%ASSETS%" mkdir "%ASSETS%"
