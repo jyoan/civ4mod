@@ -41,10 +41,13 @@ def run(arguments):
 	return subprocess.call([sys.executable, '-I'] + arguments)
 
 
-def civ4_running():
-	output = subprocess.run(['tasklist', '/NH', '/FI', 'IMAGENAME eq Civ4BeyondSword.exe'],
+def civ4_running(folder):
+	"""True if a Civ4BeyondSword.exe of that game folder is running (the Japanese edition elsewhere does not count)."""
+	output = subprocess.run(['powershell', '-NoProfile', '-Command',
+		'(Get-Process -Name Civ4BeyondSword -ErrorAction SilentlyContinue).Path'],
 		capture_output=True, text=True).stdout
-	return 'Civ4BeyondSword.exe' in output
+	folder = os.path.normcase(os.path.abspath(folder)) + os.sep
+	return any(os.path.normcase(line.strip()).startswith(folder) for line in output.splitlines() if line.strip())
 
 
 def build_stage(repo, en_bts, stage):
@@ -103,7 +106,7 @@ def main(argv):
 			return 1
 		target = os.path.join(mods, mod_name)
 		# A running Civ4 keeps the DLL of the mod it loaded open; a folder without a DLL is not in use
-		if civ4_running() and os.path.isfile(os.path.join(target, 'Assets', 'CvGameCoreDLL.dll')):
+		if civ4_running(en_bts) and os.path.isfile(os.path.join(target, 'Assets', 'CvGameCoreDLL.dll')):
 			print('SKIPPED: Civ4 is running. Quit it and run this again.')
 			return 2
 		code = subprocess.call(['robocopy', os.path.join(stage, 'Assets'), os.path.join(target, 'Assets'),
