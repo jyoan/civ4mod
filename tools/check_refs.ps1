@@ -1,6 +1,8 @@
 # Checks the names the mod refers to in its XML and Python, and the format of its source files.
 # build.bat runs it after each build (the errors do not stop the deploy). By hand:
 #   powershell -ExecutionPolicy Bypass -File tools\check_refs.ps1
+# With -Assets "<folder>" it checks that Assets folder (a package made by tools\package.py) instead of the repository:
+# only the XML, Python and the format of those files are checked.
 #
 # The game reads each XML file from the first of Mod, BtS, Warlords and Civ4 that has it (ModularLoading = 0), so the
 # names defined are collected from those files: <Type> (and the other defining elements below), the names listed in
@@ -22,7 +24,7 @@
 # has is only counted, not shown.
 # Exit code: 0 = no errors, 1 = errors.
 
-param([string]$Bts = '')
+param([string]$Bts = '', [string]$Assets = '')
 
 $repo = Split-Path -Parent $PSScriptRoot
 if ($Bts -eq '') {
@@ -33,7 +35,11 @@ if ($Bts -eq '') {
 	}
 }
 $civ4 = Split-Path -Parent $Bts
-$roots = @((Join-Path $repo 'Assets'), (Join-Path $Bts 'Assets'), (Join-Path $civ4 'Warlords(J)\Assets'), (Join-Path $civ4 'Assets'))
+$modAssets = Join-Path $repo 'Assets'
+if ($Assets -ne '') {
+	$modAssets = (Resolve-Path $Assets).Path
+}
+$roots = @($modAssets, (Join-Path $Bts 'Assets'), (Join-Path $civ4 'Warlords(J)\Assets'), (Join-Path $civ4 'Assets'))
 if (-not (Test-Path (Join-Path $roots[1] 'XML'))) {
 	Write-Output "check_refs: the game is not found at $Bts; skipped"
 	exit 0
@@ -394,13 +400,19 @@ if (Test-Path $modPython) {
 $nonAscii = New-Object Text.RegularExpressions.Regex('[^\x00-\x7F]')
 $bareLf = New-Object Text.RegularExpressions.Regex('(?<!\r)\n')
 $formatFiles = @()
-$formatFiles += Get-ChildItem (Join-Path $repo 'Assets') -Recurse -Include *.xml, *.py
-$formatFiles += Get-ChildItem (Join-Path $repo 'CvGameCoreDLL') -File | Where-Object { $_.Extension -match '^\.(cpp|h|inl|def)$' -or $_.Name -eq 'Makefile' }
-$formatFiles += Get-Item (Join-Path $repo 'build.bat'), (Join-Path $repo 'claude_sample.ini')
-$formatFiles += Get-ChildItem (Join-Path $repo 'tools') -File -Filter *.ps1
+$formatFiles += Get-ChildItem $modAssets -Recurse -Include *.xml, *.py
+$displayBase = $repo
+if ($Assets -eq '') {
+	$formatFiles += Get-ChildItem (Join-Path $repo 'CvGameCoreDLL') -File | Where-Object { $_.Extension -match '^\.(cpp|h|inl|def)$' -or $_.Name -eq 'Makefile' }
+	$formatFiles += Get-Item (Join-Path $repo 'build.bat'), (Join-Path $repo 'claude_sample.ini')
+	$formatFiles += Get-ChildItem (Join-Path $repo 'tools') -File -Filter *.ps1
+}
+else {
+	$displayBase = Split-Path -Parent $modAssets
+}
 foreach ($f in $formatFiles) {
 	$text = Read-Text $f.FullName
-	$display = $f.FullName.Substring($repo.Length + 1)
+	$display = $f.FullName.Substring($displayBase.Length + 1)
 	$m = $nonAscii.Match($text)
 	if ($m.Success) {
 		Write-Problem 'error' $display ($text.Substring(0, $m.Index).Split("`n").Count) 'a character that is not ASCII (write Japanese as &#NNNNN; in the text XML, English elsewhere)'

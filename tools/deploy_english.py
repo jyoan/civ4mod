@@ -47,12 +47,8 @@ def civ4_running():
 	return 'Civ4BeyondSword.exe' in output
 
 
-def main(argv):
-	if len(argv) != 2:
-		print(__doc__)
-		return 1
-	repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-	en_bts = os.path.abspath(argv[1])
+def build_stage(repo, en_bts, stage):
+	"""Put the English edition of the mod into stage/Assets (and the .ini next to it). Returns 0, or 1 on an error."""
 	en_root = os.path.dirname(en_bts)
 	bts = read_setting(repo, 'BTS')
 	mod_name = read_setting(repo, 'MODNAME')
@@ -71,30 +67,39 @@ def main(argv):
 	if os.path.getmtime(dll) < newest_source(dll_folder):
 		print('ERROR: %s is older than the sources. Run build.bat en first.' % dll)
 		return 1
+	shutil.copytree(os.path.join(repo, 'Assets'), os.path.join(stage, 'Assets'),
+		ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+	if run([os.path.join(repo, 'tools', 'make_english.py'), stage]) != 0:
+		return 1
+	jp_folders = ';'.join([os.path.join(bts, 'Assets'), os.path.join(jp_root, 'Warlords(J)', 'Assets'), os.path.join(jp_root, 'Assets')])
+	en_folders = ';'.join([os.path.join(en_bts, 'Assets'), os.path.join(en_root, 'Warlords', 'Assets'), os.path.join(en_root, 'Assets')])
+	if run([os.path.join(repo, 'tools', 'make_english_font.py'), jp_folders, en_folders, stage]) != 0:
+		return 1
+	shutil.copyfile(dll, os.path.join(stage, 'Assets', 'CvGameCoreDLL.dll'))
+	shutil.copyfile(os.path.join(repo, mod_name + '.ini'), os.path.join(stage, mod_name + '.ini'))
+	# The Japanese edition marker must not be left in the Python files
+	for folder, dirs, files in os.walk(os.path.join(stage, 'Assets', 'Python')):
+		for name in files:
+			if name.endswith('.py') and b'CYBERFRONT' in open(os.path.join(folder, name), 'rb').read():
+				print('ERROR: CYBERFRONT is left in %s' % os.path.join(folder, name))
+				return 1
+	return 0
 
+
+def main(argv):
+	if len(argv) != 2:
+		print(__doc__)
+		return 1
+	repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+	en_bts = os.path.abspath(argv[1])
+	mod_name = read_setting(repo, 'MODNAME')
+	mods = os.path.join(en_bts, 'Mods')
+	if not os.path.isdir(mods):
+		print('ERROR: %s does not exist' % mods)
+		return 1
 	stage = tempfile.mkdtemp(prefix='civ4_english_')
 	try:
-		shutil.copytree(os.path.join(repo, 'Assets'), os.path.join(stage, 'Assets'),
-			ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
-		if run([os.path.join(repo, 'tools', 'make_english.py'), stage]) != 0:
-			return 1
-		jp_folders = ';'.join([bts + '\\Assets', os.path.join(jp_root, 'Warlords(J)', 'Assets'), os.path.join(jp_root, 'Assets')])
-		en_folders = ';'.join([os.path.join(en_bts, 'Assets'), os.path.join(en_root, 'Warlords', 'Assets'), os.path.join(en_root, 'Assets')])
-		if run([os.path.join(repo, 'tools', 'make_english_font.py'), jp_folders, en_folders, stage]) != 0:
-			return 1
-		shutil.copyfile(dll, os.path.join(stage, 'Assets', 'CvGameCoreDLL.dll'))
-		shutil.copyfile(os.path.join(repo, mod_name + '.ini'), os.path.join(stage, mod_name + '.ini'))
-
-		# The Japanese edition marker must not be left in the Python files
-		for folder, dirs, files in os.walk(os.path.join(stage, 'Assets', 'Python')):
-			for name in files:
-				if name.endswith('.py') and b'CYBERFRONT' in open(os.path.join(folder, name), 'rb').read():
-					print('ERROR: CYBERFRONT is left in %s' % os.path.join(folder, name))
-					return 1
-
-		mods = os.path.join(en_bts, 'Mods')
-		if not os.path.isdir(mods):
-			print('ERROR: %s does not exist' % mods)
+		if build_stage(repo, en_bts, stage) != 0:
 			return 1
 		target = os.path.join(mods, mod_name)
 		# A running Civ4 keeps the DLL of the mod it loaded open; a folder without a DLL is not in use

@@ -1,9 +1,10 @@
 # Starts Civ4 BtS(J) with the mod that build.bat deploys (MODNAME in build.bat).
 # Exit codes: 0 = launched, 1 = error, 2 = Civ4 is already running (not launched).
 # Never closes a running game; the new DLL only loads at startup.
+# With -Mod <name> it starts the mod of that name in Mods instead of MODNAME of build.bat (for a package checked by hand).
 # With -EnglishBts "<English BtS folder>" it starts that English install instead (see tools\deploy_english.py).
 
-param([string]$EnglishBts = '')
+param([string]$EnglishBts = '', [string]$Mod = '')
 
 $ErrorActionPreference = 'Stop'
 
@@ -20,6 +21,9 @@ if ($null -eq $line) {
 	exit 1
 }
 $modName = $line.Matches[0].Groups[1].Value
+if ($Mod -ne '') {
+	$modName = $Mod
+}
 
 if (-not (Test-Path $exe)) {
 	Write-Output "launch: exe not found: $exe"
