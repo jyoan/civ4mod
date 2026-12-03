@@ -80,7 +80,7 @@
   - 召喚したユニットが消えるまで +1 ターン
   - 新しい都市の人口 +1・新しい都市に国教・占領した都市の反乱期間 -50%
   - 施設を作っても森・ジャングルが残る
-  - 自国の領土の森・ジャングルを道路として扱う `FeatureEffects/Routes` は書いていない（交易網の確認の邪魔になるため 2026-11-19 に外した。確かめるときは一時的に森・ジャングル → `ROUTE_ROAD` を書く）
+  - 自国の領土の森・ジャングルを道路として扱う `FeatureEffects/Routes` は書いていない（交易網の確認の邪魔になるため 2026-11-19 に外した）。2026-12-03 から、別の検証用志向 `TRAIT_TEST_FEATURE_ROUTES`（森・ジャングル → `ROUTE_ROAD`）を、検証用社会制度（森の道）`CIVIC_TEST_FEATURE_ROUTES` の採用中だけ得る
   - 黄金時代の期間 +50%・黄金時代の偉人ポイント +50%
   - 首都にある建物の生産 +25%
   - 略奪と都市の征服で得る資金 +200%
@@ -213,6 +213,7 @@
 - 社会制度を変えると検証用志向（期間）を 2 ターン（`PyOnCivicChanged`）。
 - 世界一周を 1 番目に達成すると黄金期、2 番目以降なら船の移動力 +1（`PyOnCircumnavigated`。順位をイベントログに出す）。
 - 2026-11-23 に足したフック 12 個は、効果に加えてイベントログに「[検証] フック名: 引数」を出す（`showMessage` と `TXT_KEY_CLAUDE_TEST_HOOK_LOG`。例: 技術の名前・bFirst・カウンター、相手のチーム名、都市と宗教、前と後の社会制度）。
+- 2026-12-03 に足したフック 22 個（`PyOnUnitBuilt`・`PyOnUnitKilled`・`PyOnUnitLost`・`PyOnUnitPromoted`・`PyOnPillage`・`PyOnPillaged`・`PyOnCombatWon`・`PyOnCombatLost`・`PyOnCityRazed`・`PyOnCityGrowth`・`PyOnCultureExpansion`・`PyOnCityHurry`・`PyOnVassalLost`・`PyOnBecameVassal`・`PyOnFreedFromMaster`・`PyOnStateReligionChanged`・`PyOnAnarchyStart`・`PyOnAnarchyEnd`・`PyOnEndTurn`・`PyOnGoodyReceived`・`PyOnOtherWonderBuilt`・`PyOnCorporationSpread`）は、効果なしでイベントログに「[検証] フック名: 引数」を出すだけ（`PyOnEndTurn` は 5 ターンに 1 回）。
 - ランダムイベントのタグ `Events/bIgnore`・`Events/iChanceChange`・`Events/bNoFirstDelay` は書いていない（確認済み。ほかの確認の邪魔になるため 2026-11-23 に外した。確かめるときは一時的に `1`・`100`・`1` を書く。開始直後から毎ターンイベントが来て、画面に「このイベントを無視する」が出る）。
 - 2026-11-24 の分（`Deals`）: 平時でも AI から首都以外の都市を買える（`bBuyCities`）、取引で得る都市の値段 -50%（`iCityValueModifier`）、AI が出す金の上限 +100%（`iGoldLimitModifier`）、こちらが出す金の AI から見た価値 +50%（`iGoldValueModifier`。AI が求める金は 2/3）
 - 2026-11-26 の分（`LendLease`）: 自国の都市のユニットに行動ボタン「レンドリース」（`bLendLease`）、生産コストの 50% を研究（`iResearchPercent`）・25% を金（`iGoldPercent`）、送るたびに相手の取引の態度 +1（`iAttitudeChange`。上限は省略して 4）。
@@ -315,3 +316,29 @@
 - 黄金期の % は省略（100・200・300）。
 - `iTributeDemandTurns` 5（標準の速度で 5 ターンに 1 回まで）。
 - 指導者は `CIVILIZATION_TEST` の指導者に入れてある
+## `TRAIT_TEST_ABILITIES`（検証用志向（能力））
+
+- 2026-12-03。`Abilities` の確認用（複製元なし）。検証用社会制度 `CIVIC_TEST` を採用している間だけ持つ（`FreeTraits`。やめると全部元に戻る）。
+- 真偽の 13 個をすべて 1（`bOpenBordersTrading`・`bDefensivePactTrading`・`bPermanentAllianceTrading`・`bVassalStateTrading`・`bMapTrading`・`bTechTrading`・`bGoldTrading`・`bBridgeBuilding`・`bIrrigation`・`bIgnoreIrrigation`・`bWaterWork`・`bExtraWaterSeeFrom`・`bRiverTrade`）。
+- `iFeatureProductionModifier` 50、`DomainExtraMoves` に海 +1、`CommerceFlexible` は文化だけ 1。
+- 確認: 説明文に各行が出る、外交画面で取引の項目が増える、海の移動力 +1、文化のスライダーを動かせる、森の伐採の生産 +50%、`CIVIC_TEST` をやめると消える。
+- 取引の項目は検証用技術（外交）（`TECH_TEST_DIPLOMACY`）が開始時に両文明にあるため、確認の前にコンソールで `import ct`・`ct.untech(0)`・`ct.untech(1)`（両文明から外す）を実行する
+
+## `TRAIT_TEST_CIVIC_RULES`（検証用志向（社会制度の規則））
+
+- 2026-12-03。`CivicRules` の確認用（複製元なし）。検証用社会制度（宗教の規則）`CIVIC_TEST_RELIGION_RULES` を採用している間だけ持つ（`FreeTraits`。やめると消える）。コンソールは使わない。
+- 真偽の 5 個をすべて 1（`bNoForeignTrade`・`bNoCorporations`・`bNoForeignCorporations`・`bNoNonStateReligionSpread`・`bStateReligion`）。
+- 確認: 志向の説明文に 5 行が出る、外国との交易路が作れなくなる（都市の交易路の一覧）、企業の効果が止まる、国教以外の宗教が広まらなくなる、社会制度自体は国教を許さない（`bStateReligion` 0）のに国教を選べる、別の宗教の社会制度に変えると全部戻る。
+
+## `TRAIT_TEST_BUILDING_EFFECTS`（検証用志向（建物の効果））
+
+- 2026-12-03。`BuildingEffects` の確認用（複製元なし）。検証用社会制度 `CIVIC_TEST` を採用している間だけ持つ（`FreeTraits`）。
+- `iAnarchyModifier` -50、`iHurryAngerModifier` -50、`iAirUnitCapacity` 4、`iAirlift` 1、`bAllowsNukes` 1、`bNukeImmuneBuildings` 1、`GlobalSeaPlotYieldChanges` は食料 +1・商業 +1。
+- 確認: 説明文に各行が出る、無政府期間が半分になる（別の社会制度に変える）、緊急生産の怒りの持続が半分になる、空軍基地のない都市にも空軍ユニットが 4 つ置ける（標準は 4 に足して 8）、空輸が空港のない都市から空港のない都市へできる（1 ターンに 1 ユニット）、核が最初から作れる（技術は必要）、核攻撃を受けても建物が壊れない、海タイルの食料と商業が全都市で +1、`CIVIC_TEST` をやめると消える。
+
+## `TRAIT_TEST_FEATURE_ROUTES`（検証用志向（森の道））
+
+- 2026-12-03。`FeatureEffects/Routes` の確認用（複製元なし）。検証用社会制度（森の道）`CIVIC_TEST_FEATURE_ROUTES` を採用している間だけ持つ（`FreeTraits`。法律の区分）。
+- 森とジャングルを `ROUTE_ROAD` として扱う。
+- 確認: 領土の森で道の移動力、森の中の資源（鹿など）が道路なしで交易網につながる、領土の外では効かない、`CIVIC_TEST_FEATURE_ROUTES` をやめると戻る。ほかの交易網の確認をするときは採用しない。
+

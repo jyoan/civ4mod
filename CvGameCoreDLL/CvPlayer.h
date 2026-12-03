@@ -28,6 +28,30 @@ typedef std::vector< std::pair<CivilizationTypes, LeaderHeadTypes> > CivLeaderAr
 struct ConditionalFreeTrait;		// CvInfos.h (added by this mod)
 
 class CvTraitInfo;
+
+// The arguments of a Python hook of a trait after pPlayer and eTrait, in the order they are added (added by this mod). The
+// names of the arguments are in CvTraitInterface.py. A city, unit or plot may be NULL: Python gets an object whose isNone() is true
+class CvTraitHookArgs
+{
+public:
+	CvTraitHookArgs& addInt(int iValue);
+	CvTraitHookArgs& addCity(CvCity* pCity);
+	CvTraitHookArgs& addUnit(CvUnit* pUnit);
+	CvTraitHookArgs& addPlot(const CvPlot* pPlot);
+
+protected:
+	enum ArgKinds { ARG_INT, ARG_CITY, ARG_UNIT, ARG_PLOT };
+	struct Arg
+	{
+		ArgKinds eKind;
+		int iValue;
+		void* pValue;
+	};
+	std::vector<Arg> m_aArgs;
+
+	friend class CvPlayer;
+};
+
 class CvBonusInfo;	// added by this mod
 class CvCivicInfo;	// added by this mod
 
@@ -98,15 +122,15 @@ public:
 	bool isFriendlyTraitGainedFrom(PlayerTypes ePlayer) const;	// Exposed to Python: the traits of ePlayer were checked when it became friendly
 	void doGainTraitsOnFriendly();
 	void doTraitGainedPythonHook(TraitTypes eTrait, bool bGained);	// PyOnGained / PyOnLost of the trait
+	void callTraitPythonHook(TraitTypes eTrait, TraitPythonHookTypes eHook, const CvTraitHookArgs& kArgs);	// one trait; used by doTraitPythonHook
 	bool isConditionalFreeTraitActive(const ConditionalFreeTrait& kCondition) const;
 	void updateConditionalTraits(bool bNotify = false);								// Exposed to Python
 	int getNumUnitsKilled() const;								// Exposed to Python: iMinUnitsKilled of ConditionalFreeTraits
 	void changeNumUnitsKilled(int iChange);
 	int getNumCitiesConquered() const;							// Exposed to Python: iMinCitiesConquered of ConditionalFreeTraits
 	void changeNumCitiesConquered(int iChange);
-	void doTraitPythonHook(TraitPythonHookTypes eHook, CvCity* pCity = NULL, PlayerTypes eOldOwner = NO_PLAYER, bool bConquest = false, bool bTrade = false, CorporationTypes eCorporation = NO_CORPORATION, int iPopulation = 0, CultureLevelTypes eCultureLevel = NO_CULTURELEVEL, BuildingTypes eBuilding = NO_BUILDING, ReligionTypes eReligion = NO_RELIGION);	// PyOnGameStart etc. of the traits
-	void doTraitPythonHookInts(TraitPythonHookTypes eHook, int iNumArgs = 0, int iArg1 = 0, int iArg2 = 0);	// the hooks with only ints after pPlayer and eTrait
-	void callTraitPythonHook(TraitPythonHookTypes eHook, CvUnit* pUnit, CvCity* pCity, const std::vector<int>& aiArgs);	// the common part of the two above
+	void doTraitPythonHook(TraitPythonHookTypes eHook);	// PyOnGameStart etc. of the traits, with no arguments after pPlayer and eTrait
+	void doTraitPythonHook(TraitPythonHookTypes eHook, const CvTraitHookArgs& kArgs);	// the same with the arguments (cities, units, plots, ints)
 	void doTechPythonHook(TechTypes eTech, bool bFirst);	// added by this mod: PyOnDiscovered
 	void doCivicPythonHook(CivicTypes eCivic, bool bAdopt);	// added by this mod: PyOnAdopt / PyOnRevoke
 	DllExport bool isHuman() const;																																							// Exposed to Python						
@@ -424,6 +448,7 @@ public:
 	int sumTraitValues(int (CvTraitInfo::*pGetter)(int) const, int iArg) const;				// added by this mod
 	int sumTraitValues(int (CvTraitInfo::*pGetter)(int, int) const, int iArg1, int iArg2) const;	// added by this mod
 	bool hasTraitFlag(bool (CvTraitInfo::*pGetter)() const) const;						// added by this mod
+	TraitTypes findTraitWithFlag(bool (CvTraitInfo::*pGetter)() const) const;				// added by this mod: the first trait with the flag, or NO_TRAIT
 	bool hasTraitFlag(bool (CvTraitInfo::*pGetter)(int) const, int iArg) const;			// added by this mod
 	int getCultureRangeChange() const;							// Exposed to Python: iCultureRangeChange of the traits
 	bool isObserver() const;										// added by this mod: the player watching in the AI observe mode
@@ -1670,6 +1695,11 @@ protected:
 	void processCivics(CivicTypes eCivic, int iChange);
 	void arrangeCivicSlots(CivicTypes* paeNewCivics) const;	// added by this mod: kept civics stay in their slots
 	void processTrait(TraitTypes eTrait, int iChange);
+	void processTraitBuildingEffects(const CvTraitInfo& kTrait, int iChange);	// added by this mod: BuildingEffects of the traits (what the buildings do to all the cities)
+	void processTraitCivicRules(const CvTraitInfo& kTrait, int iChange);	// added by this mod: CivicRules of the traits (what the civics do to the player)
+	void processTraitTeamEffects(const CvTraitInfo& kTrait, int iChange);	// added by this mod: the effects of a trait on the team (TerrainTrades, Abilities)
+	void moveTraitTeamEffects(int iChange);	// added by this mod: all of them for the traits of the player, for CvPlayer::setTeam
+	void processTraitAbilities(const CvTraitInfo& kTrait, int iChange);	// added by this mod: Abilities of the traits (what the techs do to the team)
 	void updateTraitDependents(std::vector<bool>& abObsoleteBuilding);
 
 	// for serialization

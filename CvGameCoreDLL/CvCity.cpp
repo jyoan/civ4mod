@@ -3899,6 +3899,9 @@ void CvCity::hurry(HurryTypes eHurry)
 
 	// Python Event
 	CvEventReporter::getInstance().cityHurry(this, eHurry);
+
+	// PyOnCityHurry of the traits of the owner (added by this mod)
+	GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_CITY_HURRY, CvTraitHookArgs().addCity(this).addInt(eHurry));
 }
 
 
@@ -7137,7 +7140,8 @@ void CvCity::changeWarWearinessModifier(int iChange)
 
 int CvCity::getHurryAngerModifier() const
 {
-	return m_iHurryAngerModifier;
+	// BuildingEffects/iHurryAngerModifier of the traits of the owner (added by this mod)
+	return m_iHurryAngerModifier + GET_PLAYER(getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getHurryAngerModifier);
 }
 
 
@@ -8377,7 +8381,8 @@ void CvCity::changeCurrAirlift(int iChange)
 
 int CvCity::getMaxAirlift() const
 {
-	return m_iMaxAirlift;
+	// BuildingEffects/iAirlift of the traits of the owner (added by this mod)
+	return std::max(0, m_iMaxAirlift + GET_PLAYER(getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getAirlift));
 }
 
 
@@ -8399,7 +8404,8 @@ void CvCity::changeAirModifier(int iChange)
 
 int CvCity::getAirUnitCapacity(TeamTypes eTeam) const
 {
-	return (getTeam() == eTeam ? m_iAirUnitCapacity : GC.getDefineINT("CITY_AIR_UNIT_CAPACITY"));
+	// BuildingEffects/iAirUnitCapacity of the traits of the owner (added by this mod)
+	return (getTeam() == eTeam ? std::max(0, m_iAirUnitCapacity + GET_PLAYER(getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getAirUnitCapacity)) : GC.getDefineINT("CITY_AIR_UNIT_CAPACITY"));
 }
 
 void CvCity::changeAirUnitCapacity(int iChange)
@@ -9123,6 +9129,9 @@ void CvCity::setCultureLevel(CultureLevelTypes eNewValue, bool bUpdatePlotGroups
 
 				// ONEVENT - Culture growth
 				CvEventReporter::getInstance().cultureExpansion(this, getOwnerINLINE());
+
+				// PyOnCultureExpansion of the traits of the owner (added by this mod)
+				GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_CULTURE_EXPANSION, CvTraitHookArgs().addCity(this).addInt(getCultureLevel()));
 				
 				//Stop Build Culture
 /************************************************************************************************/
@@ -12623,9 +12632,7 @@ void CvCity::setHasReligion(ReligionTypes eIndex, bool bNewValue, bool bAnnounce
 			// a city keeps when it changes hands. Not before the game starts, nor in the world builder
 			if (bAnnounce && GC.getGameINLINE().isFinalInitialized() && !(gDLL->GetWorldBuilderMode()))
 			{
-				std::vector<int> aiArgs;
-				aiArgs.push_back(eIndex);
-				GET_PLAYER(getOwnerINLINE()).callTraitPythonHook(TRAIT_PYHOOK_RELIGION_SPREAD, NULL, this, aiArgs);
+				GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_RELIGION_SPREAD, CvTraitHookArgs().addCity(this).addInt(eIndex));
 			}
 		}
 		else
@@ -12811,6 +12818,9 @@ void CvCity::setHasCorporation(CorporationTypes eIndex, bool bNewValue, bool bAn
 		{
 			// Python Event
 			CvEventReporter::getInstance().corporationSpread(eIndex, getOwnerINLINE(), this);
+
+			// PyOnCorporationSpread of the traits of the owner (added by this mod)
+			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_CORPORATION_SPREAD, CvTraitHookArgs().addCity(this).addInt(eIndex));
 		}
 		else
 		{
@@ -13232,6 +13242,9 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 
 			CvEventReporter::getInstance().unitBuilt(this, pUnit);
 
+			// PyOnUnitBuilt of the traits of the owner (added by this mod): a unit trained here, not one that is created otherwise
+			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_UNIT_BUILT, CvTraitHookArgs().addCity(this).addUnit(pUnit));
+
 			if (GC.getUnitInfo(eTrainUnit).getDomainType() == DOMAIN_AIR)
 			{
 				if (plot()->countNumAirUnits(getTeam()) > getAirUnitCapacity(getTeam()))
@@ -13309,7 +13322,21 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 				doBuildingPythonHook(eConstructBuilding, true);
 			}
 			// PyOnBuildingBuilt of the traits of the owner (added by this mod): the same buildings as PyOnBuilt
-			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_BUILDING_BUILT, this, NO_PLAYER, false, false, NO_CORPORATION, 0, NO_CULTURELEVEL, eConstructBuilding);
+			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_BUILDING_BUILT, CvTraitHookArgs().addCity(this).addInt(eConstructBuilding));
+
+			// PyOnOtherWonderBuilt of the traits of the other players (added by this mod): the same buildings as PyOnBuildingBuilt,
+			// the wonders (world, team and national)
+			if (isLimitedWonderClass((BuildingClassTypes)GC.getBuildingInfo(eConstructBuilding).getBuildingClassType()))
+			{
+				int iHookPlayer;
+				for (iHookPlayer = 0; iHookPlayer < MAX_PLAYERS; iHookPlayer++)
+				{
+					if (iHookPlayer != getOwnerINLINE() && GET_PLAYER((PlayerTypes)iHookPlayer).isAlive())
+					{
+						GET_PLAYER((PlayerTypes)iHookPlayer).doTraitPythonHook(TRAIT_PYHOOK_OTHER_WONDER_BUILT, CvTraitHookArgs().addCity(this).addInt(eConstructBuilding).addInt(getOwnerINLINE()));
+					}
+				}
+			}
 
 			CvEventReporter::getInstance().buildingBuilt(this, eConstructBuilding);
 		}
@@ -13328,11 +13355,7 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 			GET_TEAM(getTeam()).changeProjectCount(eCreateProject, 1);
 
 			// PyOnProjectBuilt of the traits of the owner (added by this mod): after the effects of the project
-			{
-				std::vector<int> aiArgs;
-				aiArgs.push_back(eCreateProject);
-				GET_PLAYER(getOwnerINLINE()).callTraitPythonHook(TRAIT_PYHOOK_PROJECT_BUILT, NULL, this, aiArgs);
-			}
+			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_PROJECT_BUILT, CvTraitHookArgs().addCity(this).addInt(eCreateProject));
 
 			if (GC.getProjectInfo(eCreateProject).isSpaceship())
 			{
@@ -13653,6 +13676,9 @@ void CvCity::doGrowth()
 
 			// ONEVENT - City growth
 			CvEventReporter::getInstance().cityGrowth(this, getOwnerINLINE());
+
+			// PyOnCityGrowth of the traits of the owner (added by this mod)
+			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_CITY_GROWTH, CvTraitHookArgs().addCity(this));
 		}
 	}
 	else if (getFood() < 0)

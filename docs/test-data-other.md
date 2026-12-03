@@ -15,6 +15,8 @@
 - 採用すると首都に労働者（`PyOnAdopt`）、やめると資金 +20（`PyOnRevoke`）
 - 採用している間、検証用志向（大躍進）も得る（`FreeTraits`）。
 - 採用している間、決議とスパイによる社会制度の強制を受けない（`bNoForcedCivics`）
+- 採用している間、検証用志向（能力）も得る（`FreeTraits`）。
+- 採用している間、検証用志向（建物の効果）も得る（`FreeTraits`）。
 
 ## `CIVIC_TEST_DESPOTISM`・`CIVIC_TEST_HEREDITARY_RULE`（検証用専制政治・検証用世襲統治）
 
@@ -37,6 +39,18 @@
 - 前提の志向 `TRAIT_TEST`（検証用文明）、技術なし、`ReplacedCivic` が重商主義。
 - `bClosedBorders`・`bHiddenTerritory` のほかは重商主義と同じ。
 - 確かめること: 採用で国内の他国のユニットが押し出される、相互通行の相手のユニットが入れない（戦争中・スパイ・私掠船は入れる）、AI 側から見て国土が未探索に戻る（`CyMap().plot(x, y).isRevealed(iTeam, False)` で確かめる）、人工衛星を持つ AI には戻らない
+
+## `CIVIC_TEST_RELIGION_RULES`（検証用社会制度（宗教の規則））
+
+- 複製元: 検証用社会制度（鎖国）（宗教の選択肢に移し、ほかの値は 0）
+- 前提の志向 `TRAIT_TEST`（検証用文明）、技術なし、`ReplacedCivic` が宗教の自由、選択肢は `CIVICOPTION_RELIGION`。
+- 社会制度自体は国教を許さない（`bStateReligion` 0）。採用している間は `FreeTraits` で `TRAIT_TEST_CIVIC_RULES`（志向の `CivicRules`）を得る。
+
+## `CIVIC_TEST_FEATURE_ROUTES`（検証用社会制度（森の道））
+
+- 複製元: 検証用社会制度（宗教の規則）（法律の区分に移し、`ReplacedCivic` は官僚制）
+- 前提の志向 `TRAIT_TEST`（検証用文明）、技術なし。ほかの値は 0。
+- 採用している間は `FreeTraits` で `TRAIT_TEST_FEATURE_ROUTES`（志向の `FeatureEffects/Routes`）を得る。
 
 ## `BUILDING_TEST` / `BUILDINGCLASS_TEST`（検証用建物）
 

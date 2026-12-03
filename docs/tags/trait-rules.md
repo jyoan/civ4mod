@@ -274,4 +274,69 @@
 - `PyOnLastReligionClaimed` の名前: `pPlayer`・`eTrait`・`pCity`（聖地）・`eReligion`。
 - 例（聖地に大預言者）: `createUnits(pPlayer, 'UNITCLASS_PROPHET', 1, pCity.plot())`（偉人の誕生に数えないので、次の偉人に必要なポイントは増えない）。
 - 説明文 `TXT_KEY_TRAIT_CLAIM_LAST_RELIGION`。フックの効果は自動で出ないので `Help` に書く。
-- Python: `CvTraitInfo.isClaimLastReligion()`・`getPyOnLastReligionClaimed()`
+- Python: `CvTraitInfo.isClaimLastReligion()`・`getPythonHookByTag('PyOnLastReligionClaimed')`
+## `TraitInfo/Abilities`（技術の能力）
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-03。技術が持つ能力のうち、志向になかったものを 1 つのノードにまとめた。タグ名と書き方は `CIV4TechInfos.xml` と同じ（`CIV4TechnologiesSchema.xml` の技術のタグ）。
+- 技術の能力はチーム単位の数（`CvTeam` の `m_i...Count`）で、志向を得る・失うときに `CvPlayer::processTraitAbilities` が増減する（技術の `CvTeam::processTech` と同じ関数を呼ぶ）。同じチームの複数のプレイヤーが同じ能力を持てば、持つ人数だけ数が増える（1 人が失っても残る）。
+- 真偽のタグ（どれも省略可。1 で有効）:
+  - `bOpenBordersTrading`（相互通行条約の取引）
+  - `bDefensivePactTrading`（防衛協定）
+  - `bPermanentAllianceTrading`（永久同盟。ゲームオプション `GAMEOPTION_PERMANENT_ALLIANCES` も要る）
+  - `bVassalStateTrading`（属国の取引）
+  - `bMapTrading`（地図の取引）
+  - `bTechTrading`（技術の取引）
+  - `bGoldTrading`（資金の取引）
+  - `bBridgeBuilding`（川の上に道を作れる）
+  - `bIrrigation`（農地の灌漑が連鎖して広がる）
+  - `bIgnoreIrrigation`（水がなくても農地を作れる）
+  - `bWaterWork`（水上のタイルを使える）
+  - `bExtraWaterSeeFrom`（水上の視界 +1）
+  - `bRiverTrade`（河川で交易網がつながる）
+- `iFeatureProductionModifier`（労働者が森の伐採で得る生産の %。`CvPlayer::changeFeatureProductionModifier`。技術の同名のタグ）。
+- `DomainExtraMoves`（`DomainExtraMove` に `DomainType` と `iExtraMoves`。そのチームの領域ごとの追加の移動力。技術と同じ書き方）。
+- `CommerceFlexible`（`bFlexible` を商業の順（資金・研究・文化・諜報）に 4 つ。1 の商業のスライダーを調整できる。技術と同じ書き方）。
+- `TerrainTrades` は以前からのタグなので、ノードに移さずにそのまま（`TraitInfo/TerrainTrades`）。
+- 説明文は技術の説明のテキストキーを流用する（`TXT_KEY_MISC_ENABLES_...`・`TXT_KEY_MISC_EXTRA_MOVES`・`TXT_KEY_MISC_ADJUST_COMMERCE_RATE`・`TXT_KEY_FEATURE_PRODUCTION_MODIFIER`）。能力を足すときの手順は `CvEnums.h` の `TRAIT_ABILITY_LIST` のコメントのとおり（表に 1 行、Schema、`processTraitAbilities`、この項目）。
+- 技術が持つ `bMapCentering`・`bMapVisible` と、技術が最初に得たときの `FirstFreeUnitClass`・`FirstFreeTechs` は、一度きりの効果なのでこのノードには入れない（フックで書く）。
+- 志向を持つかどうかで能力が決まるので、AI も同じ規則で使う（取引の条件に `CvTeam` の `isOpenBordersTrading` などをそのまま使うため、AI 側の追加はない）。
+- チームが合流しても（`CvTeam::addTeam`。属国の合流・永久同盟）、プレイヤーの志向のチームの値は合流先に移る（`CvPlayer::setTeam` が `moveTraitTeamEffects` で外して付け直す。`TerrainTrades` も同じ）。
+- Python: `CvTraitInfo.isAbilityByTag('bIrrigation')`・`getDomainExtraMoves(iDomain)`・`isCommerceFlexible(iCommerce)`・`getFeatureProductionModifier()`
+
+## `TraitInfo/CivicRules`（社会制度の規則）
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-03。社会制度が持つ「文明全体の規則」の真偽のタグを、志向からも与える。タグ名は `CIV4CivicInfos.xml` と同じ。
+- 志向を得る・失うときに `CvPlayer::processTraitCivicRules` が、社会制度（`CvPlayer::processCivics`）と同じ数（`CvPlayer` の `m_i...Count`）を足し引きする。社会制度と志向のどちらかが持っていれば有効（重なっても 1 つ失っただけでは消えない）。
+- 真偽のタグ（どれも省略可。1 で有効）:
+  - `bNoForeignTrade`（外国との交易路が作れない）
+  - `bNoCorporations`（企業の効果がない）
+  - `bNoForeignCorporations`（外国の企業の効果がない）
+  - `bNoNonStateReligionSpread`（国教以外の宗教が広まらない）
+  - `bStateReligion`（国教を持てる。BtS では異教・組織宗教・神権政治・平和主義が国教を許し、宗教の自由だけが許さないので、宗教の自由を採用していても国教を持たせたいときに使う）
+- 専門家の無制限（`SpecialistValids`）は `SpecialistSlotChanges` の `-1` で同じことができるので、このノードには入れない（`TraitInfo/iWeLoveTheKingChance`、`SpecialistSlotChanges`）。
+- 説明文は社会制度のテキストキーを流用する（`TXT_KEY_CIVIC_NO_FOREIGN_TRADE` など）。`bStateReligion` だけ `TXT_KEY_TRAIT_CIVIC_RULE_STATE_RELIGION`（「国教を採用できる」）。
+- 規則を足すときの手順は `CvEnums.h` の `TRAIT_CIVIC_RULE_LIST` のコメントのとおり（表に 1 行、Schema、`processTraitCivicRules`、この項目）。
+- 国教を採用できる志向を失うと、国教を持っていても社会制度の側が持たなければ BtS の仕組みで国教の効果が止まる（`CvPlayer::isStateReligion`）。
+- AI は規則の有無を BtS と同じ関数で見るので、AI 側の追加はない。
+- Python: `CvTraitInfo.isCivicRuleByTag('bNoForeignTrade')`
+
+## `TraitInfo/BuildingEffects`（建物の効果）
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-03。建物が持つ「全都市またはプレイヤー全体に効く値」を、志向からも与える。タグ名と書式は `CIV4BuildingInfos.xml` と同じ（`CIV4CivilizationsSchema.xml` の `BuildingEffects`）。
+- どれも省略可。値は志向の合計。
+  - `iAnarchyModifier`（無政府期間と社会制度・国教の変更の待ち時間の増減 %。-100 で無政府なし）。志向の得失で `CvPlayer::m_iAnarchyModifier` を足し引きする（`CvPlayer::processTraitBuildingEffects`）。建物（`changeAnarchyModifier`）と違い、いま進んでいる革命・改宗のタイマーは変えない（得て失うと元に戻らなくなるため）。
+  - `iHurryAngerModifier`（緊急生産の怒りの持続の増減 %）。`CvCity::getHurryAngerModifier` が建物の値に足す。
+  - `iAirUnitCapacity`（都市に置ける空軍ユニットの数）。`CvCity::getAirUnitCapacity` が足す。
+  - `iAirlift`（空輸の数）。`CvCity::getMaxAirlift` が足す。全都市が空輸の出発地・到着地になる。
+  - `bAllowsNukes`（核が使えるようになる）。志向を得たときに `CvGame::makeNukesValid(true)`。建物・プロジェクトと同じく全プレイヤーが対象で、あとで失っても戻らない。核のユニットの技術は別に必要。
+  - `bNukeImmuneBuildings`（核攻撃を受けたこの志向のプレイヤーの都市で、建物が壊れない）。`CvPlot::nuke`。建物の `bNukeImmune` を都市全体に広げたもの。ユニットと人口は影響を受ける。
+  - `GlobalSeaPlotYieldChanges`（全都市の海タイルの産出。`iYield` を食料・生産・商業の順に）。`CvPlayer::changeSeaPlotYield`。
+- 全都市に置く建物（ダミー建物）の代わりになる。説明文は建物のテキストキーを流用する（`TXT_KEY_BUILDING_ANARCHY_MOD` など）。`bNukeImmuneBuildings` だけ `TXT_KEY_TRAIT_NUKE_IMMUNE_BUILDINGS`。
+- 建物と違い、都市ごとの値（緊急生産の怒り・空軍の数・空輸）はそのつど志向を合計するので、志向を得た後に建てた都市にも、失ったときにも自動で反映される。セーブデータは変わらない。
+- 志向を失って空軍の上限が下がっても、超えた空軍ユニットを追い出す処理はない。緊急生産の怒りの残りの期間は、志向の得失では比率で調整し直さない。
+- AI は BtS と同じ関数で値を見るので、AI 側の追加はない。
+- Python: `CvTraitInfo.getAnarchyModifier()`・`getHurryAngerModifier()`・`getAirUnitCapacity()`・`getAirlift()`・`isAllowsNukes()`・`isNukeImmuneBuildings()`・`getGlobalSeaPlotYieldChange(i)`
+

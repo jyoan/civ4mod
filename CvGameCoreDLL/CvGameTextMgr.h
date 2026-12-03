@@ -184,6 +184,9 @@ public:
 	void parseTraitMiseryAndLakeEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
 	void parseTraitUnitAndCityEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
 	void parseTraitRevealAndStartEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
+	void parseTraitBuildingEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod: BuildingEffects
+	void parseTraitCivicRuleEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod: CivicRules
+	void parseTraitAbilityEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod: Abilities
 	void parseTraitExplorationRewards(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
 	void parseTraitEspionageMissions(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
 	void parseTraitCounterpartEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod

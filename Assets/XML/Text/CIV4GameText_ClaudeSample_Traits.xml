@@ -2405,4 +2405,22 @@
 		<Spanish>[ICON_BULLET]Liberating a city you took by conquest: lasting %D1 attitude of the civilization that gets it</Spanish>
 		<Japanese>[ICON_BULLET]&#24449;&#26381;&#12375;&#12383;&#37117;&#24066;&#12434;&#35299;&#25918;&#12377;&#12427;&#12392;&#12289;&#21463;&#12369;&#21462;&#12387;&#12383;&#25991;&#26126;&#12363;&#12425;&#12398;&#24907;&#24230; %D1&#65288;&#12378;&#12387;&#12392;&#32154;&#12367;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CIVIC_RULE_STATE_RELIGION</Tag>
+		<English>[ICON_BULLET]Can adopt a state [ICON_RELIGION]</English>
+		<French>[ICON_BULLET]Can adopt a state [ICON_RELIGION]</French>
+		<German>[ICON_BULLET]Can adopt a state [ICON_RELIGION]</German>
+		<Italian>[ICON_BULLET]Can adopt a state [ICON_RELIGION]</Italian>
+		<Spanish>[ICON_BULLET]Can adopt a state [ICON_RELIGION]</Spanish>
+		<Japanese>[ICON_BULLET]&#22269;&#25945;&#12434;&#25505;&#29992;&#12391;&#12365;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_NUKE_IMMUNE_BUILDINGS</Tag>
+		<English>[ICON_BULLET]Buildings are not destroyed by nuclear attacks</English>
+		<French>[ICON_BULLET]Buildings are not destroyed by nuclear attacks</French>
+		<German>[ICON_BULLET]Buildings are not destroyed by nuclear attacks</German>
+		<Italian>[ICON_BULLET]Buildings are not destroyed by nuclear attacks</Italian>
+		<Spanish>[ICON_BULLET]Buildings are not destroyed by nuclear attacks</Spanish>
+		<Japanese>[ICON_BULLET]&#26680;&#25915;&#25731;&#12391;&#24314;&#29289;&#12364;&#30772;&#22730;&#12373;&#12428;&#12394;&#12356;</Japanese>
+	</TEXT>
 </Civ4GameText>

@@ -2796,39 +2796,117 @@ enum ImprovementLimitTypes
 	IMPROVEMENT_LIMIT_PLAYER,
 };
 
-// Python hooks of traits (added by this mod): Python expressions of CIV4TraitInfos.xml, evaluated in CvTraitInterface.py
+// Python hooks of traits (added by this mod): Python expressions of CIV4TraitInfos.xml, evaluated in CvTraitInterface.py.
+// One entry per hook: the end of the TRAIT_PYHOOK_ name and the tag in the XML. To add a hook: add a line here (at the
+// end), the names of its arguments in CvTraitInterface.py, the element in CIV4CivilizationsSchema.xml, and call
+// CvPlayer::doTraitPythonHook where it happens.
+#define TRAIT_PYHOOK_LIST(X) \
+	X(GAME_START, "PyOnGameStart") \
+	X(BEGIN_TURN, "PyOnBeginTurn") \
+	X(CITY_FOUNDED, "PyOnCityFounded") \
+	X(CITY_ACQUIRED, "PyOnCityAcquired") \
+	X(CORPORATION_FOUNDED, "PyOnCorporationFounded") \
+	X(CITY_LOST, "PyOnCityLost") \
+	X(BUILDING_BUILT, "PyOnBuildingBuilt") \
+	X(RELIGION_FOUNDED, "PyOnReligionFounded") \
+	X(GAINED, "PyOnGained") \
+	X(LOST, "PyOnLost") \
+	X(TECH_ACQUIRED, "PyOnTechAcquired") \
+	X(GREAT_PERSON_BORN, "PyOnGreatPersonBorn") \
+	X(GOLDEN_AGE_START, "PyOnGoldenAgeStart") \
+	X(GOLDEN_AGE_END, "PyOnGoldenAgeEnd") \
+	X(WAR_DECLARED, "PyOnWarDeclared") \
+	X(PEACE_MADE, "PyOnPeaceMade") \
+	X(ERA_CHANGED, "PyOnEraChanged") \
+	X(FIRST_CONTACT, "PyOnFirstContact") \
+	X(PROJECT_BUILT, "PyOnProjectBuilt") \
+	X(VASSAL_GAINED, "PyOnVassalGained") \
+	X(RELIGION_SPREAD, "PyOnReligionSpread") \
+	X(CIVIC_CHANGED, "PyOnCivicChanged") \
+	X(CIRCUMNAVIGATED, "PyOnCircumnavigated") \
+	X(OTHER_CITY_FOUNDED, "PyOnOtherCityFounded") \
+	X(PLAYER_ELIMINATED, "PyOnPlayerEliminated") \
+	X(IMPROVEMENT_CHANGED, "PyOnImprovementChanged") \
+	X(LAST_RELIGION_CLAIMED, "PyOnLastReligionClaimed") \
+	X(OTHER_RELIGION_FOUNDED, "PyOnOtherReligionFounded") \
+	X(UNIT_BUILT, "PyOnUnitBuilt") \
+	X(UNIT_KILLED, "PyOnUnitKilled") \
+	X(UNIT_LOST, "PyOnUnitLost") \
+	X(UNIT_PROMOTED, "PyOnUnitPromoted") \
+	X(PILLAGE, "PyOnPillage") \
+	X(PILLAGED, "PyOnPillaged") \
+	X(COMBAT_WON, "PyOnCombatWon") \
+	X(COMBAT_LOST, "PyOnCombatLost") \
+	X(CITY_RAZED, "PyOnCityRazed") \
+	X(CITY_GROWTH, "PyOnCityGrowth") \
+	X(CULTURE_EXPANSION, "PyOnCultureExpansion") \
+	X(CITY_HURRY, "PyOnCityHurry") \
+	X(VASSAL_LOST, "PyOnVassalLost") \
+	X(BECAME_VASSAL, "PyOnBecameVassal") \
+	X(FREED_FROM_MASTER, "PyOnFreedFromMaster") \
+	X(STATE_RELIGION_CHANGED, "PyOnStateReligionChanged") \
+	X(ANARCHY_START, "PyOnAnarchyStart") \
+	X(ANARCHY_END, "PyOnAnarchyEnd") \
+	X(END_TURN, "PyOnEndTurn") \
+	X(GOODY_RECEIVED, "PyOnGoodyReceived") \
+	X(OTHER_WONDER_BUILT, "PyOnOtherWonderBuilt") \
+	X(CORPORATION_SPREAD, "PyOnCorporationSpread")
+
 enum TraitPythonHookTypes
 {
-	TRAIT_PYHOOK_GAME_START,		// PyOnGameStart
-	TRAIT_PYHOOK_BEGIN_TURN,		// PyOnBeginTurn
-	TRAIT_PYHOOK_CITY_FOUNDED,		// PyOnCityFounded
-	TRAIT_PYHOOK_CITY_ACQUIRED,		// PyOnCityAcquired
-	TRAIT_PYHOOK_CORPORATION_FOUNDED,	// PyOnCorporationFounded
-	TRAIT_PYHOOK_CITY_LOST,			// PyOnCityLost
-	TRAIT_PYHOOK_BUILDING_BUILT,	// PyOnBuildingBuilt
-	TRAIT_PYHOOK_RELIGION_FOUNDED,	// PyOnReligionFounded
-	TRAIT_PYHOOK_GAINED,			// PyOnGained
-	TRAIT_PYHOOK_LOST,				// PyOnLost
-	TRAIT_PYHOOK_TECH_ACQUIRED,		// PyOnTechAcquired
-	TRAIT_PYHOOK_GREAT_PERSON_BORN,	// PyOnGreatPersonBorn
-	TRAIT_PYHOOK_GOLDEN_AGE_START,	// PyOnGoldenAgeStart
-	TRAIT_PYHOOK_GOLDEN_AGE_END,	// PyOnGoldenAgeEnd
-	TRAIT_PYHOOK_WAR_DECLARED,		// PyOnWarDeclared
-	TRAIT_PYHOOK_PEACE_MADE,		// PyOnPeaceMade
-	TRAIT_PYHOOK_ERA_CHANGED,		// PyOnEraChanged
-	TRAIT_PYHOOK_FIRST_CONTACT,		// PyOnFirstContact
-	TRAIT_PYHOOK_PROJECT_BUILT,		// PyOnProjectBuilt
-	TRAIT_PYHOOK_VASSAL_GAINED,		// PyOnVassalGained
-	TRAIT_PYHOOK_RELIGION_SPREAD,	// PyOnReligionSpread
-	TRAIT_PYHOOK_CIVIC_CHANGED,		// PyOnCivicChanged
-	TRAIT_PYHOOK_CIRCUMNAVIGATED,	// PyOnCircumnavigated
-	TRAIT_PYHOOK_OTHER_CITY_FOUNDED,	// PyOnOtherCityFounded
-	TRAIT_PYHOOK_PLAYER_ELIMINATED,	// PyOnPlayerEliminated
-	TRAIT_PYHOOK_IMPROVEMENT_CHANGED,	// PyOnImprovementChanged
-	TRAIT_PYHOOK_LAST_RELIGION_CLAIMED,	// PyOnLastReligionClaimed
-	TRAIT_PYHOOK_OTHER_RELIGION_FOUNDED,	// PyOnOtherReligionFounded
+#define TRAIT_PYHOOK_ENUM(eName, szTag) TRAIT_PYHOOK_##eName,
+	TRAIT_PYHOOK_LIST(TRAIT_PYHOOK_ENUM)
+#undef TRAIT_PYHOOK_ENUM
 
 	NUM_TRAIT_PYHOOK_TYPES
+};
+
+// The abilities of the techs that a trait can give (TraitInfo/Abilities; added by this mod): the team gets them as it gets
+// them from a tech (CvPlayer::processTraitAbilities). One entry per ability: the end of the TRAIT_ABILITY_ name, the XML tag
+// and the text key of the line of the help (NULL: written in code). To add one: add a line here (at the end), the element
+// in CIV4CivilizationsSchema.xml, the call in CvPlayer::processTraitAbilities, and the docs.
+#define TRAIT_ABILITY_LIST(X) \
+	X(OPEN_BORDERS_TRADING, "bOpenBordersTrading", "TXT_KEY_MISC_ENABLES_OPEN_BORDERS") \
+	X(DEFENSIVE_PACT_TRADING, "bDefensivePactTrading", "TXT_KEY_MISC_ENABLES_DEFENSIVE_PACTS") \
+	X(PERMANENT_ALLIANCE_TRADING, "bPermanentAllianceTrading", "TXT_KEY_MISC_ENABLES_PERM_ALLIANCES") \
+	X(VASSAL_STATE_TRADING, "bVassalStateTrading", "TXT_KEY_MISC_ENABLES_VASSAL_STATES") \
+	X(MAP_TRADING, "bMapTrading", "TXT_KEY_MISC_ENABLES_MAP_TRADING") \
+	X(TECH_TRADING, "bTechTrading", "TXT_KEY_MISC_ENABLES_TECH_TRADING") \
+	X(GOLD_TRADING, "bGoldTrading", "TXT_KEY_MISC_ENABLES_GOLD_TRADING") \
+	X(BRIDGE_BUILDING, "bBridgeBuilding", "TXT_KEY_MISC_ENABLES_BRIDGE_BUILDING") \
+	X(IRRIGATION, "bIrrigation", "TXT_KEY_MISC_SPREAD_IRRIGATION") \
+	X(IGNORE_IRRIGATION, "bIgnoreIrrigation", "TXT_KEY_MISC_IRRIGATION_ANYWHERE") \
+	X(WATER_WORK, "bWaterWork", "TXT_KEY_MISC_WATER_WORK") \
+	X(EXTRA_WATER_SEE_FROM, "bExtraWaterSeeFrom", "TXT_KEY_UNIT_EXTRA_SIGHT") \
+	X(RIVER_TRADE, "bRiverTrade", NULL)
+
+enum TraitAbilityTypes
+{
+#define TRAIT_ABILITY_ENUM(eName, szTag, szTextKey) TRAIT_ABILITY_##eName,
+	TRAIT_ABILITY_LIST(TRAIT_ABILITY_ENUM)
+#undef TRAIT_ABILITY_ENUM
+
+	NUM_TRAIT_ABILITY_TYPES
+};
+
+// The rules of the civics that a trait can give (TraitInfo/CivicRules; added by this mod): the player gets them as it gets
+// them from a civic (CvPlayer::processTraitCivicRules). One entry per rule: the end of the TRAIT_CIVIC_RULE_ name, the XML
+// tag and the text key of the line of the help. To add one: add a line here (at the end), the element in
+// CIV4CivilizationsSchema.xml, the call in CvPlayer::processTraitCivicRules, and the docs.
+#define TRAIT_CIVIC_RULE_LIST(X) \
+	X(NO_FOREIGN_TRADE, "bNoForeignTrade", "TXT_KEY_CIVIC_NO_FOREIGN_TRADE") \
+	X(NO_CORPORATIONS, "bNoCorporations", "TXT_KEY_CIVIC_NO_CORPORATIONS") \
+	X(NO_FOREIGN_CORPORATIONS, "bNoForeignCorporations", "TXT_KEY_CIVIC_NO_FOREIGN_CORPORATIONS") \
+	X(NO_NON_STATE_RELIGION_SPREAD, "bNoNonStateReligionSpread", "TXT_KEY_CIVIC_NO_NON_STATE_SPREAD") \
+	X(STATE_RELIGION, "bStateReligion", "TXT_KEY_TRAIT_CIVIC_RULE_STATE_RELIGION")
+
+enum TraitCivicRuleTypes
+{
+#define TRAIT_CIVIC_RULE_ENUM(eName, szTag, szTextKey) TRAIT_CIVIC_RULE_##eName,
+	TRAIT_CIVIC_RULE_LIST(TRAIT_CIVIC_RULE_ENUM)
+#undef TRAIT_CIVIC_RULE_ENUM
+
+	NUM_TRAIT_CIVIC_RULE_TYPES
 };
 
 // Kinds of plots of ExplorationRewards of the traits (added by this mod): see CvPlayer::getExplorePlotType. The names are

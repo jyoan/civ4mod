@@ -284,3 +284,10 @@
 - 2026-12-03: unit iCostGrowthPercent / CostGrowthUnitClasses (test school A and B: the cost went from 16 to 24 after building one, compounding x1.5); confirmed in game
 - 2026-12-03: civ-design: Hundred Schools without prerequisite tech; AI China settling Han Feizi in its only city no longer crashes (AI_averageGreatPeopleMultiplier 0, fixed on master 58953e1); confirmed in game
 - 2026-12-03: civ-design: 神聖ローマの帝国諸侯 `bTechCostMember` 1（諸侯の参加で研究コスト 1.5 倍）、墨子の強化（都市防御 +100%・砲撃への耐性 100%・生産 +3）、孫武・墨子・孫子の兵法・墨守・外洋艦隊の説明文、諸子百家の戦略の文の差し替え。ゲームで確認済み
+- 2026-12-03: 志向の Python フックの表化・`CvTraitHookArgs`・`CvHookUtils.py` の分割のあと、`PyOnImprovementChanged`（`CIVIC_TEST` が必要）を含む既存のフックがすべて動くことを確認した
+- 2026-12-03: 志向の `Abilities`（技術の能力。`TRAIT_TEST_ABILITIES`）。`ct.untech` で外交技術を外した状態で `CIVIC_TEST` を採用すると取引の項目が出ること、動作に問題がないことを確認した。解禁した取引の項目が消えても、結んだ国境開放と毎ターンの金銭の取引は続く
+- 2026-12-03: 志向の `CivicRules`（`TRAIT_TEST_CIVIC_RULES`。検証用社会制度（宗教の規則）の採用中だけ得る）。外国交易路なし・企業なし・外国企業なし・国教以外の拡散なし・国教を許さない社会制度でも国教を選べることを確認した
+- 2026-12-03: 志向の `BuildingEffects`（`TRAIT_TEST_BUILDING_EFFECTS`。`CIVIC_TEST` の採用中だけ得る）。無政府期間・緊急生産の怒り・空軍の数・空輸・海タイルの産出・説明文の動作を確認した（核の許可・核での建物破壊の免除はコードの確認のみ）
+- 2026-12-03: 志向の Python フック 22 個（`PyOnUnitBuilt`・`PyOnUnitKilled`・`PyOnUnitLost`・`PyOnUnitPromoted`・`PyOnPillage`・`PyOnPillaged`・`PyOnCombatWon`・`PyOnCombatLost`・`PyOnCityRazed`・`PyOnCityGrowth`・`PyOnCultureExpansion`・`PyOnCityHurry`・`PyOnVassalLost`・`PyOnBecameVassal`・`PyOnFreedFromMaster`・`PyOnStateReligionChanged`・`PyOnAnarchyStart`・`PyOnAnarchyEnd`・`PyOnEndTurn`・`PyOnGoodyReceived`・`PyOnOtherWonderBuilt`・`PyOnCorporationSpread`）がイベントログに出ることを確認した（`PyOnUnitLost` はアップグレードで出ず、解散・都市建設などで出る）
+- 2026-12-03: `FeatureEffects/Routes`（`TRAIT_TEST_FEATURE_ROUTES`。検証用社会制度（森の道）の採用中だけ得る）で、森の中の資源が道路なしで使えることを確認した
+- 2026-12-03: 志向の Schema の `ElementType` の宣言を見出しごとに並べ直し、`TRAIT_TEST` に見出しのコメントを入れたあとも、XML のエラーなしで起動し、`TRAIT_TEST` の説明文が変わらないことを確認

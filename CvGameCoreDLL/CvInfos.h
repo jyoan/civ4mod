@@ -5016,6 +5016,15 @@ struct StackPromotionSet
 	StackPromotionSet() : bStackUnitsToo(false) {}
 };
 
+// The XML tag of a trait hook ("PyOnGameStart"); the table is TRAIT_PYHOOK_LIST in CvEnums.h (added by this mod)
+const char* getTraitPythonHookTag(TraitPythonHookTypes eHook);
+// The XML tag and the text key (NULL if none) of a trait ability; the table is TRAIT_ABILITY_LIST in CvEnums.h (added by this mod)
+const char* getTraitAbilityTag(TraitAbilityTypes eAbility);
+const char* getTraitAbilityTextKey(TraitAbilityTypes eAbility);
+// The XML tag and the text key of a rule of the civics that a trait gives; the table is TRAIT_CIVIC_RULE_LIST in CvEnums.h (added by this mod)
+const char* getTraitCivicRuleTag(TraitCivicRuleTypes eRule);
+const char* getTraitCivicRuleTextKey(TraitCivicRuleTypes eRule);
+
 class CvTraitInfo :
 	public CvInfoBase
 {
@@ -5406,35 +5415,23 @@ public:
 	bool isIgnoreBonusObsolescence() const;		// Exposed to Python
 	bool isNoObsoleteBonus(int i) const;			// Exposed to Python
 	bool isBonusObsolescenceIgnored(int iBonus) const;	// added by this mod: bIgnoreBonusObsolescence or NoObsoleteBonuses
-	const TCHAR* getPythonHook(TraitPythonHookTypes eHook) const;
-	const TCHAR* getPyOnGameStart() const;			// Exposed to Python
-	const TCHAR* getPyOnBeginTurn() const;			// Exposed to Python
-	const TCHAR* getPyOnCityFounded() const;		// Exposed to Python
-	const TCHAR* getPyOnCityAcquired() const;		// Exposed to Python
-	const TCHAR* getPyOnCorporationFounded() const;	// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnCityLost() const;			// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnBuildingBuilt() const;		// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnReligionFounded() const;	// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnGained() const;			// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnLost() const;				// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnTechAcquired() const;		// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnGreatPersonBorn() const;	// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnGoldenAgeStart() const;	// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnGoldenAgeEnd() const;		// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnWarDeclared() const;		// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnPeaceMade() const;			// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnEraChanged() const;		// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnFirstContact() const;		// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnProjectBuilt() const;		// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnVassalGained() const;		// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnReligionSpread() const;	// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnCivicChanged() const;		// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnCircumnavigated() const;	// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnOtherCityFounded() const;	// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnPlayerEliminated() const;	// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnImprovementChanged() const;	// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnLastReligionClaimed() const;	// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnOtherReligionFounded() const;	// Exposed to Python (added by this mod)
+	const TCHAR* getPythonHook(TraitPythonHookTypes eHook) const;	// the expression of PyOnGameStart etc., or an empty string
+	bool isAbility(TraitAbilityTypes eAbility) const;	// Abilities (added by this mod)
+	bool isAbilityByTag(const char* szTag) const;	// Exposed to Python: Abilities, by the XML tag ("bIrrigation")
+	int getDomainExtraMoves(int iDomain) const;	// Exposed to Python: Abilities/DomainExtraMoves (added by this mod)
+	bool isCommerceFlexible(int iCommerce) const;	// Exposed to Python: Abilities/CommerceFlexible (added by this mod)
+	int getFeatureProductionModifier() const;	// Exposed to Python: Abilities/iFeatureProductionModifier (added by this mod)
+	bool isCivicRule(TraitCivicRuleTypes eRule) const;	// CivicRules (added by this mod)
+	bool isCivicRuleByTag(const char* szTag) const;	// Exposed to Python: CivicRules, by the XML tag ("bNoForeignTrade")
+	int getAnarchyModifier() const;	// Exposed to Python: BuildingEffects/iAnarchyModifier (added by this mod)
+	int getHurryAngerModifier() const;	// Exposed to Python: BuildingEffects/iHurryAngerModifier (added by this mod)
+	int getAirUnitCapacity() const;	// Exposed to Python: BuildingEffects/iAirUnitCapacity (added by this mod)
+	int getAirlift() const;	// Exposed to Python: BuildingEffects/iAirlift (added by this mod)
+	bool isAllowsNukes() const;	// Exposed to Python: BuildingEffects/bAllowsNukes (added by this mod)
+	bool isNukeImmuneBuildings() const;	// Exposed to Python: BuildingEffects/bNukeImmuneBuildings (added by this mod)
+	int getGlobalSeaPlotYieldChange(int i) const;	// Exposed to Python: BuildingEffects/GlobalSeaPlotYieldChanges (added by this mod)
+	int* getGlobalSeaPlotYieldChangeArray() const;
+	const TCHAR* getPythonHookByTag(const char* szTag) const;	// Exposed to Python: the same by the XML tag ("PyOnBeginTurn")
 	int getNumConditionalFreeTraits() const;		// Exposed to Python
 	int getConditionalFreeTraitType(int i) const;	// Exposed to Python
 	const ConditionalFreeTrait& getConditionalFreeTrait(int i) const;
@@ -5471,6 +5468,9 @@ public:
 	void readCounterpartValues(CvXMLLoadUtility* pXML);	// added by this mod: a part of read()
 	void readNodes(CvXMLLoadUtility* pXML);	// added by this mod: a part of read() (the nodes of the tags)
 	void readNodes2(CvXMLLoadUtility* pXML);	// added by this mod: a part of read()
+	void readAbilities(CvXMLLoadUtility* pXML);	// added by this mod: a part of read() (the node Abilities)
+	void readCivicRules(CvXMLLoadUtility* pXML);	// added by this mod: a part of read() (the node CivicRules)
+	void readBuildingEffects(CvXMLLoadUtility* pXML);	// added by this mod: a part of read() (the node BuildingEffects)
 	bool readPass3();
 	void readUniqueUnits();							// added by this mod: after the units are loaded
 	void readFoundingVassalTypes();					// added by this mod: after the civilizations are loaded
@@ -5849,6 +5849,18 @@ protected:
 	std::vector<CvString> m_aszNoObsoleteBuildingClassTypes;	// read() keeps the types as strings until readPass3(),
 	std::vector<CvString> m_aszNoObsoleteSpecialBuildingTypes;	// because building classes are loaded after traits
 	CvString m_aszPythonHook[NUM_TRAIT_PYHOOK_TYPES];
+	bool m_abAbility[NUM_TRAIT_ABILITY_TYPES];	// added by this mod: Abilities
+	int m_aiDomainExtraMoves[NUM_DOMAIN_TYPES];	// added by this mod: Abilities/DomainExtraMoves
+	bool m_abCommerceFlexible[NUM_COMMERCE_TYPES];	// added by this mod: Abilities/CommerceFlexible
+	int m_iFeatureProductionModifier;	// added by this mod: Abilities/iFeatureProductionModifier
+	bool m_abCivicRule[NUM_TRAIT_CIVIC_RULE_TYPES];	// added by this mod: CivicRules
+	int m_iAnarchyModifier;	// added by this mod: BuildingEffects/iAnarchyModifier
+	int m_iHurryAngerModifier;	// added by this mod: BuildingEffects/iHurryAngerModifier
+	int m_iAirUnitCapacity;	// added by this mod: BuildingEffects/iAirUnitCapacity
+	int m_iAirlift;	// added by this mod: BuildingEffects/iAirlift
+	bool m_bAllowsNukes;	// added by this mod: BuildingEffects/bAllowsNukes
+	bool m_bNukeImmuneBuildings;	// added by this mod: BuildingEffects/bNukeImmuneBuildings
+	int* m_paiGlobalSeaPlotYieldChange;	// added by this mod: BuildingEffects/GlobalSeaPlotYieldChanges
 	std::vector<ConditionalFreeTrait> m_aConditionalFreeTraits;
 	std::vector<CvString> m_aszConditionalFreeTraitTypes;	// read() keeps the types as strings until readPass3() (traits
 														// after this one, civics): 5 per item (trait, state religion, eras, civic)

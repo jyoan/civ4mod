@@ -1389,4 +1389,94 @@
 		<Spanish>[ICON_BULLET]Forces Free Speech and Environmentalism as resolutions do, or stops forcing them</Spanish>
 		<Japanese>[ICON_BULLET]&#35328;&#35542;&#12398;&#33258;&#30001;&#12392;&#29872;&#22659;&#20445;&#35703;&#20027;&#32681;&#12434;&#27770;&#35696;&#12392;&#21516;&#12376;&#12424;&#12358;&#12395;&#24375;&#21046;&#12377;&#12427;&#65288;&#24375;&#21046;&#20013;&#12394;&#12425;&#35299;&#38500;&#12377;&#12427;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_ABILITIES</Tag>
+		<English>Test Trait (Abilities)</English>
+		<French>Test Trait (Abilities)</French>
+		<German>Test Trait (Abilities)</German>
+		<Italian>Test Trait (Abilities)</Italian>
+		<Spanish>Test Trait (Abilities)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#33021;&#21147;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_ABILITIES_SHORT</Tag>
+		<English>Abl</English>
+		<French>Abl</French>
+		<German>Abl</German>
+		<Italian>Abl</Italian>
+		<Spanish>Abl</Spanish>
+		<Japanese>&#33021;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_CIVIC_RULES</Tag>
+		<English>Test Trait (Civic Rules)</English>
+		<French>Test Trait (Civic Rules)</French>
+		<German>Test Trait (Civic Rules)</German>
+		<Italian>Test Trait (Civic Rules)</Italian>
+		<Spanish>Test Trait (Civic Rules)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#31038;&#20250;&#21046;&#24230;&#12398;&#35215;&#21063;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_CIVIC_RULES_SHORT</Tag>
+		<English>Rul</English>
+		<French>Rul</French>
+		<German>Rul</German>
+		<Italian>Rul</Italian>
+		<Spanish>Rul</Spanish>
+		<Japanese>&#21063;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_RELIGION_RULES</Tag>
+		<English>Test Civic (Religion Rules)</English>
+		<French>Test Civic (Religion Rules)</French>
+		<German>Test Civic (Religion Rules)</German>
+		<Italian>Test Civic (Religion Rules)</Italian>
+		<Spanish>Test Civic (Religion Rules)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#23447;&#25945;&#12398;&#35215;&#21063;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_BUILDING_EFFECTS</Tag>
+		<English>Test Trait (Building Effects)</English>
+		<French>Test Trait (Building Effects)</French>
+		<German>Test Trait (Building Effects)</German>
+		<Italian>Test Trait (Building Effects)</Italian>
+		<Spanish>Test Trait (Building Effects)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#24314;&#29289;&#12398;&#21177;&#26524;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_BUILDING_EFFECTS_SHORT</Tag>
+		<English>Bld</English>
+		<French>Bld</French>
+		<German>Bld</German>
+		<Italian>Bld</Italian>
+		<Spanish>Bld</Spanish>
+		<Japanese>&#24314;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_FEATURE_ROUTES</Tag>
+		<English>Test Trait (Feature Routes)</English>
+		<French>Test Trait (Feature Routes)</French>
+		<German>Test Trait (Feature Routes)</German>
+		<Italian>Test Trait (Feature Routes)</Italian>
+		<Spanish>Test Trait (Feature Routes)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#26862;&#12398;&#36947;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_FEATURE_ROUTES_SHORT</Tag>
+		<English>Rte</English>
+		<French>Rte</French>
+		<German>Rte</German>
+		<Italian>Rte</Italian>
+		<Spanish>Rte</Spanish>
+		<Japanese>&#36947;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_FEATURE_ROUTES</Tag>
+		<English>Test Civic (Feature Routes)</English>
+		<French>Test Civic (Feature Routes)</French>
+		<German>Test Civic (Feature Routes)</German>
+		<Italian>Test Civic (Feature Routes)</Italian>
+		<Spanish>Test Civic (Feature Routes)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#26862;&#12398;&#36947;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

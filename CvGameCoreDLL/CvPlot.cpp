@@ -952,7 +952,8 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit)
 					{
 						if (pLoopCity->getNumRealBuilding((BuildingTypes)iI) > 0)
 						{
-							if (!(GC.getBuildingInfo((BuildingTypes) iI).isNukeImmune()))
+							// BuildingEffects/bNukeImmuneBuildings of the owner (added by this mod)
+							if (!(GC.getBuildingInfo((BuildingTypes) iI).isNukeImmune()) && !GET_PLAYER(pLoopCity->getOwnerINLINE()).hasTraitFlag(&CvTraitInfo::isNukeImmuneBuildings))
 							{
 								if (GC.getGameINLINE().getSorenRandNum(100, "Building Nuked") < GC.getDefineINT("NUKE_BUILDING_DESTRUCTION_PROB"))
 								{

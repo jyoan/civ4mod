@@ -168,6 +168,7 @@
 			<Description>TXT_KEY_TRAIT_TEST</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TEST_SHORT</ShortDescription>
 			<Help>TXT_KEY_TRAIT_TEST_HELP</Help>
+			<!-- Happiness and health -->
 			<iLargestCityHappiness>1</iLargestCityHappiness>
 			<iHappyPerMilitaryUnit>1</iHappyPerMilitaryUnit>
 			<iWeLoveTheKingChance>100</iWeLoveTheKingChance>
@@ -220,6 +221,7 @@
 			<HealthyYieldPercents>
 				<iYield>50</iYield>
 			</HealthyYieldPercents>
+			<!-- Yields and commerce -->
 			<YieldChanges>
 				<iYield>0</iYield>
 				<iYield>1</iYield>
@@ -296,6 +298,7 @@
 			</GoldInterest>
 			<iInflationModifier>-50</iInflationModifier>
 			<iPillageGoldModifier>200</iPillageGoldModifier>
+			<!-- Capital -->
 			<CapitalYieldModifiers>
 				<iYield>0</iYield>
 				<iYield>25</iYield>
@@ -314,6 +317,7 @@
 				</CapitalTerrainYieldPercent>
 			</CapitalTerrainYieldPercents>
 			<iCapitalBuildingProductionModifier>25</iCapitalBuildingProductionModifier>
+			<!-- Terrain, features, rivers and improvements -->
 			<TerrainYieldChanges>
 				<TerrainYieldChange>
 					<TerrainType>TERRAIN_DESERT</TerrainType>
@@ -500,10 +504,12 @@
 					<RouteType>ROUTE_ROAD</RouteType>
 				</TerritoryRoute>
 			</TerritoryRoutes>
+			<!-- Trade routes -->
 			<iTradeRoutes>1</iTradeRoutes>
 			<iCoastalTradeRoutes>1</iCoastalTradeRoutes>
 			<iTradeRouteModifier>25</iTradeRouteModifier>
 			<iForeignTradeRouteModifier>50</iForeignTradeRouteModifier>
+			<!-- Specialists and great people -->
 			<iFreeSpecialist>1</iFreeSpecialist>
 			<SpecialistSlotChanges>
 				<SpecialistSlotChange>
@@ -565,6 +571,7 @@
 				<iGoldPerPoint>3</iGoldPerPoint>
 				<UnitClassType>UNITCLASS_ARTIST</UnitClassType>
 			</GreatPeopleHurry>
+			<!-- Golden ages -->
 			<iGoldenAgeModifier>50</iGoldenAgeModifier>
 			<GoldenAge>
 				<iGreatPeopleRateModifier>50</iGreatPeopleRateModifier>
@@ -576,6 +583,7 @@
 				</UnitClasses>
 				<iAnarchyPercent>200</iAnarchyPercent>
 			</GoldenAge>
+			<!-- Buildings and wonders -->
 			<iBuildingCostModifier>-50</iBuildingCostModifier>
 			<SpecialBuildingProductionModifiers>
 				<SpecialBuildingProductionModifier>
@@ -655,6 +663,7 @@
 					<BonusType>BONUS_IVORY</BonusType>
 				</Bonuses>
 			</NoObsolescence>
+			<!-- Cities and culture -->
 			<iCityRadiusChange>1</iCityRadiusChange>
 			<CityRadiusCultureLevel>CULTURELEVEL_FLEDGLING</CityRadiusCultureLevel>
 			<iNewCityPopulation>1</iNewCityPopulation>
@@ -685,6 +694,7 @@
 				<iOverseasMaintenanceModifier>-50</iOverseasMaintenanceModifier>
 				<iDistantTradeRouteModifier>100</iDistantTradeRouteModifier>
 			</Regions>
+			<!-- Maintenance and unit upkeep -->
 			<iMaintenanceModifier>-20</iMaintenanceModifier>
 			<iDistanceMaintenanceModifier>-25</iDistanceMaintenanceModifier>
 			<iNumCitiesMaintenanceModifier>-25</iNumCitiesMaintenanceModifier>
@@ -695,6 +705,7 @@
 			<iFreeMilitaryUnitsPopulationPercent>10</iFreeMilitaryUnitsPopulationPercent>
 			<iGoldPerUnit>-1</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>1</iGoldPerMilitaryUnit>
+			<!-- Religions and corporations -->
 			<iStateReligionHappiness>1</iStateReligionHappiness>
 			<iStateReligionHealth>1</iStateReligionHealth>
 			<iStateReligionGreatPeopleRateModifier>25</iStateReligionGreatPeopleRateModifier>
@@ -726,6 +737,7 @@
 			<bClaimLastReligion>1</bClaimLastReligion>
 			<iReligionSpreadChange>100</iReligionSpreadChange>
 			<iCorporationSpreadChange>100</iCorporationSpreadChange>
+			<!-- Civics, techs and production types -->
 			<ForbiddenCivics>
 				<CivicType>CIVIC_SLAVERY</CivicType>
 			</ForbiddenCivics>
@@ -776,6 +788,7 @@
 					<iExperience>3</iExperience>
 				</Hurry>
 			</Hurrys>
+			<!-- Units, experience and promotions -->
 			<iUnitCostModifier>-20</iUnitCostModifier>
 			<iMilitaryProductionModifier>10</iMilitaryProductionModifier>
 			<DomainProductionModifiers>
@@ -1009,6 +1022,7 @@
 				</FreePromotionSet>
 			</FreePromotionSets>
 			<iSummonDuration>1</iSummonDuration>
+			<!-- Combat, war and movement -->
 			<iAllCityDefense>25</iAllCityDefense>
 			<iBombardDefense>50</iBombardDefense>
 			<bStackCityDefense>1</bStackCityDefense>
@@ -1045,6 +1059,7 @@
 				</EnemyAttrition>
 			</Borders>
 			<bInlandCanals>1</bInlandCanals>
+			<!-- Diplomacy and espionage -->
 			<iEspionageDefense>50</iEspionageDefense>
 			<Reveal>
 				<bWonderProduction>1</bWonderProduction>
@@ -1078,6 +1093,7 @@
 				<iAttitudeChange>2</iAttitudeChange>
 			</Liberation>
 			<bHumanCanBeVassal>1</bHumanCanBeVassal>
+			<!-- Barbarians and exploration -->
 			<ExplorationRewards>
 				<ExplorationReward>
 					<ExplorePlotType>EXPLORE_PLOT_WATER</ExplorePlotType>
@@ -1105,6 +1121,7 @@
 					<iPercent>250</iPercent>
 				</ExplorationReward>
 			</ExplorationRewards>
+			<!-- Start of the game -->
 			<StartBias>
 				<iRiver>50</iRiver>
 				<Terrains>
@@ -1130,6 +1147,7 @@
 					</StartBiasBonus>
 				</BonusBiases>
 			</StartBias>
+			<!-- Random events and gaining traits -->
 			<TraitGain>
 				<bOnCapitalCapture>1</bOnCapitalCapture>
 				<bOnElimination>1</bOnElimination>
@@ -1236,6 +1254,7 @@
 					<bDefensiveWar>1</bDefensiveWar>
 				</ConditionalFreeTrait>
 			</ConditionalFreeTraits>
+			<!-- Python hooks -->
 			<PyOnGameStart>(gainGold(pPlayer, scaleBySpeed(100 + 50 * startEra(), 'Train')), forceGameOption(pPlayer, eTrait, 'GAMEOPTION_FLIPPING_AFTER_CONQUEST'), forceGameOption(pPlayer, eTrait, 'GAMEOPTION_NO_GOODY_HUTS'))</PyOnGameStart>
 			<PyOnBeginTurn>isEveryTurns(5) and createUnits(pPlayer, 'UNITCLASS_WARRIOR', 1, capitalPlot(pPlayer))</PyOnBeginTurn>
 			<PyOnCityFounded>(addBuilding(pCity, 'BUILDINGCLASS_WALLS'), gainTraitForTurns(pPlayer, 'TRAIT_TEST_TEMPORARY', 3), showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('buildRouteToCapital', str(buildRouteToCapital(pCity, 'ROUTE_ROAD', 6)))))</PyOnCityFounded>
@@ -1260,6 +1279,28 @@
 			<PyOnPlayerEliminated>(startGoldenAge(pPlayer), showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnPlayerEliminated', gc.getPlayer(iEliminatedPlayer).getCivilizationShortDescription(0) + ', golden age turns ' + str(pPlayer.getGoldenAgeTurns()))))</PyOnPlayerEliminated>
 			<PyOnLastReligionClaimed>(createUnits(pPlayer, 'UNITCLASS_PROPHET', 1, pCity.plot()), showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnLastReligionClaimed', cityName(pCity) + ', ' + infoDescription('Religion', eReligion))))</PyOnLastReligionClaimed>
 			<PyOnOtherReligionFounded>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnOtherReligionFounded', cityName(pCity) + ', ' + infoDescription('Religion', eReligion) + ', ' + gc.getPlayer(iFounder).getCivilizationShortDescription(0)))</PyOnOtherReligionFounded>
+			<PyOnUnitBuilt>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnUnitBuilt', cityName(pCity) + ', ' + pUnit.getName()))</PyOnUnitBuilt>
+			<PyOnUnitKilled>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnUnitKilled', pUnit.getName() + ', ' + (iVictimOwner >= 0 and gc.getPlayer(iVictimOwner).getCivilizationShortDescription(0) or '-')))</PyOnUnitKilled>
+			<PyOnUnitLost>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnUnitLost', pUnit.getName() + ', killer ' + (iKiller >= 0 and gc.getPlayer(iKiller).getCivilizationShortDescription(0) or '-')))</PyOnUnitLost>
+			<PyOnUnitPromoted>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnUnitPromoted', pUnit.getName() + ', ' + infoDescription('Promotion', ePromotion)))</PyOnUnitPromoted>
+			<PyOnPillage>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnPillage', pUnit.getName() + ', ' + infoDescription('Improvement', eImprovement) + ', ' + infoDescription('Route', eRoute) + ', owner ' + (iPlotOwner >= 0 and gc.getPlayer(iPlotOwner).getCivilizationShortDescription(0) or '-')))</PyOnPillage>
+			<PyOnPillaged>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnPillaged', '(' + str(pPlot.getX()) + ',' + str(pPlot.getY()) + ') ' + infoDescription('Improvement', eImprovement) + ', ' + infoDescription('Route', eRoute) + ', ' + (iPillager >= 0 and gc.getPlayer(iPillager).getCivilizationShortDescription(0) or '-')))</PyOnPillaged>
+			<PyOnCombatWon>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnCombatWon', pUnit.getName() + ' vs ' + pEnemy.getName() + ', bAttacker ' + str(bAttacker)))</PyOnCombatWon>
+			<PyOnCombatLost>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnCombatLost', pUnit.getName() + ' vs ' + pEnemy.getName() + ', bAttacker ' + str(bAttacker)))</PyOnCombatLost>
+			<PyOnCityRazed>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnCityRazed', cityName(pCity) + ', previous owner ' + (iPreviousOwner >= 0 and gc.getPlayer(iPreviousOwner).getCivilizationShortDescription(0) or '-')))</PyOnCityRazed>
+			<PyOnCityGrowth>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnCityGrowth', cityName(pCity) + ', ' + str(pCity.getPopulation())))</PyOnCityGrowth>
+			<PyOnCultureExpansion>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnCultureExpansion', cityName(pCity) + ', level ' + str(iCultureLevel)))</PyOnCultureExpansion>
+			<PyOnCityHurry>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnCityHurry', cityName(pCity) + ', ' + infoDescription('Hurry', eHurry)))</PyOnCityHurry>
+			<PyOnVassalLost>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnVassalLost', gc.getTeam(iVassalTeam).getName()))</PyOnVassalLost>
+			<PyOnBecameVassal>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnBecameVassal', gc.getTeam(iMasterTeam).getName() + ', bCapitulated ' + str(bCapitulated)))</PyOnBecameVassal>
+			<PyOnFreedFromMaster>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnFreedFromMaster', gc.getTeam(iMasterTeam).getName()))</PyOnFreedFromMaster>
+			<PyOnStateReligionChanged>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnStateReligionChanged', infoDescription('Religion', eReligion) + ' from ' + infoDescription('Religion', iOldReligion)))</PyOnStateReligionChanged>
+			<PyOnAnarchyStart>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnAnarchyStart', '-'))</PyOnAnarchyStart>
+			<PyOnAnarchyEnd>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnAnarchyEnd', '-'))</PyOnAnarchyEnd>
+			<PyOnGoodyReceived>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnGoodyReceived', '(' + str(pPlot.getX()) + ',' + str(pPlot.getY()) + ') ' + infoDescription('Goody', eGoody)))</PyOnGoodyReceived>
+			<PyOnOtherWonderBuilt>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnOtherWonderBuilt', cityName(pCity) + ', ' + infoDescription('Building', eBuilding) + ', ' + (iBuilder >= 0 and gc.getPlayer(iBuilder).getCivilizationShortDescription(0) or '-')))</PyOnOtherWonderBuilt>
+			<PyOnCorporationSpread>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnCorporationSpread', cityName(pCity) + ', ' + infoDescription('Corporation', eCorporation)))</PyOnCorporationSpread>
+			<PyOnEndTurn>isEveryTurns(5) and showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnEndTurn', 'every 5 turns'))</PyOnEndTurn>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_TEST_BARBARIAN</Type>
@@ -1469,6 +1510,86 @@
 				<CivilizationType>CIVILIZATION_TEST_AI</CivilizationType>
 			</FoundingOverlord>
 			<iTributeDemandTurns>5</iTributeDemandTurns>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_ABILITIES</Type>
+			<Description>TXT_KEY_TRAIT_TEST_ABILITIES</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_ABILITIES_SHORT</ShortDescription>
+			<Abilities>
+				<bOpenBordersTrading>1</bOpenBordersTrading>
+				<bDefensivePactTrading>1</bDefensivePactTrading>
+				<bPermanentAllianceTrading>1</bPermanentAllianceTrading>
+				<bVassalStateTrading>1</bVassalStateTrading>
+				<bMapTrading>1</bMapTrading>
+				<bTechTrading>1</bTechTrading>
+				<bGoldTrading>1</bGoldTrading>
+				<bBridgeBuilding>1</bBridgeBuilding>
+				<bIrrigation>1</bIrrigation>
+				<bIgnoreIrrigation>1</bIgnoreIrrigation>
+				<bWaterWork>1</bWaterWork>
+				<bExtraWaterSeeFrom>1</bExtraWaterSeeFrom>
+				<bRiverTrade>1</bRiverTrade>
+				<iFeatureProductionModifier>50</iFeatureProductionModifier>
+				<DomainExtraMoves>
+					<DomainExtraMove>
+						<DomainType>DOMAIN_SEA</DomainType>
+						<iExtraMoves>1</iExtraMoves>
+					</DomainExtraMove>
+				</DomainExtraMoves>
+				<CommerceFlexible>
+					<bFlexible>0</bFlexible>
+					<bFlexible>0</bFlexible>
+					<bFlexible>1</bFlexible>
+					<bFlexible>0</bFlexible>
+				</CommerceFlexible>
+			</Abilities>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_CIVIC_RULES</Type>
+			<Description>TXT_KEY_TRAIT_TEST_CIVIC_RULES</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_CIVIC_RULES_SHORT</ShortDescription>
+			<CivicRules>
+				<bNoForeignTrade>1</bNoForeignTrade>
+				<bNoCorporations>1</bNoCorporations>
+				<bNoForeignCorporations>1</bNoForeignCorporations>
+				<bNoNonStateReligionSpread>1</bNoNonStateReligionSpread>
+				<bStateReligion>1</bStateReligion>
+			</CivicRules>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_BUILDING_EFFECTS</Type>
+			<Description>TXT_KEY_TRAIT_TEST_BUILDING_EFFECTS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_BUILDING_EFFECTS_SHORT</ShortDescription>
+			<BuildingEffects>
+				<iAnarchyModifier>-50</iAnarchyModifier>
+				<iHurryAngerModifier>-50</iHurryAngerModifier>
+				<iAirUnitCapacity>4</iAirUnitCapacity>
+				<iAirlift>1</iAirlift>
+				<bAllowsNukes>1</bAllowsNukes>
+				<bNukeImmuneBuildings>1</bNukeImmuneBuildings>
+				<GlobalSeaPlotYieldChanges>
+					<iYield>1</iYield>
+					<iYield>0</iYield>
+					<iYield>1</iYield>
+				</GlobalSeaPlotYieldChanges>
+			</BuildingEffects>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_FEATURE_ROUTES</Type>
+			<Description>TXT_KEY_TRAIT_TEST_FEATURE_ROUTES</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_FEATURE_ROUTES_SHORT</ShortDescription>
+			<FeatureEffects>
+				<Routes>
+					<FeatureRoute>
+						<FeatureType>FEATURE_FOREST</FeatureType>
+						<RouteType>ROUTE_ROAD</RouteType>
+					</FeatureRoute>
+					<FeatureRoute>
+						<FeatureType>FEATURE_JUNGLE</FeatureType>
+						<RouteType>ROUTE_ROAD</RouteType>
+					</FeatureRoute>
+				</Routes>
+			</FeatureEffects>
 		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>

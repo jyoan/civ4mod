@@ -270,8 +270,34 @@ m_pabNoObsoleteBuildingClass(NULL),
 m_pabNoObsoleteSpecialBuilding(NULL),
 m_bIgnoreBonusObsolescence(false),
 m_pabNoObsoleteBonus(NULL),
-m_pabForbiddenCivic(NULL)
+m_pabForbiddenCivic(NULL),
+m_iFeatureProductionModifier(0),
+m_iAnarchyModifier(0),
+m_iHurryAngerModifier(0),
+m_iAirUnitCapacity(0),
+m_iAirlift(0),
+m_bAllowsNukes(false),
+m_bNukeImmuneBuildings(false),
+m_paiGlobalSeaPlotYieldChange(NULL)
 {
+	int iI;
+
+	for (iI = 0; iI < NUM_TRAIT_ABILITY_TYPES; iI++)
+	{
+		m_abAbility[iI] = false;
+	}
+	for (iI = 0; iI < NUM_TRAIT_CIVIC_RULE_TYPES; iI++)
+	{
+		m_abCivicRule[iI] = false;
+	}
+	for (iI = 0; iI < NUM_DOMAIN_TYPES; iI++)
+	{
+		m_aiDomainExtraMoves[iI] = 0;
+	}
+	for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
+	{
+		m_abCommerceFlexible[iI] = false;
+	}
 }
 
 //------------------------------------------------------------------------------------------------------
@@ -289,6 +315,7 @@ CvTraitInfo::~CvTraitInfo()
 	SAFE_DELETE_ARRAY(m_paiCommerceModifier);
 	SAFE_DELETE_ARRAY(m_paiYieldModifier);
 	SAFE_DELETE_ARRAY(m_paiCapitalYieldModifier);
+	SAFE_DELETE_ARRAY(m_paiGlobalSeaPlotYieldChange);
 	SAFE_DELETE_ARRAY(m_paiCapitalCommerceModifier);
 	SAFE_DELETE_ARRAY(m_paiSpecialistExtraCommerce);
 	SAFE_DELETE_ARRAY(m_paiUnitCombatFreeExperience);
@@ -2438,149 +2465,176 @@ const TCHAR* CvTraitInfo::getPythonHook(TraitPythonHookTypes eHook) const
 	return m_aszPythonHook[eHook];
 }
 
-const TCHAR* CvTraitInfo::getPyOnGameStart() const
+const TCHAR* CvTraitInfo::getPythonHookByTag(const char* szTag) const
 {
-	return m_aszPythonHook[TRAIT_PYHOOK_GAME_START];
+	int iI;
+
+	for (iI = 0; iI < NUM_TRAIT_PYHOOK_TYPES; iI++)
+	{
+		if (strcmp(getTraitPythonHookTag((TraitPythonHookTypes)iI), szTag) == 0)
+		{
+			return m_aszPythonHook[iI];
+		}
+	}
+
+	FAssertMsg(false, "Unknown trait hook");
+	return "";
 }
 
-const TCHAR* CvTraitInfo::getPyOnBeginTurn() const
+const char* getTraitPythonHookTag(TraitPythonHookTypes eHook)
 {
-	return m_aszPythonHook[TRAIT_PYHOOK_BEGIN_TURN];
+#define TRAIT_PYHOOK_TAG(eName, szTag) szTag,
+	static const char* const aszTags[NUM_TRAIT_PYHOOK_TYPES] = { TRAIT_PYHOOK_LIST(TRAIT_PYHOOK_TAG) };
+#undef TRAIT_PYHOOK_TAG
+
+	FAssertMsg(eHook >= 0 && eHook < NUM_TRAIT_PYHOOK_TYPES, "Index out of bounds");
+	return aszTags[eHook];
 }
 
-const TCHAR* CvTraitInfo::getPyOnCityFounded() const
+// Abilities (added by this mod): what a tech does to the team, given by the trait (CvPlayer::processTraitAbilities)
+bool CvTraitInfo::isAbility(TraitAbilityTypes eAbility) const
 {
-	return m_aszPythonHook[TRAIT_PYHOOK_CITY_FOUNDED];
+	FAssertMsg(eAbility >= 0 && eAbility < NUM_TRAIT_ABILITY_TYPES, "Index out of bounds");
+	return m_abAbility[eAbility];
 }
 
-const TCHAR* CvTraitInfo::getPyOnCityAcquired() const
+bool CvTraitInfo::isAbilityByTag(const char* szTag) const
 {
-	return m_aszPythonHook[TRAIT_PYHOOK_CITY_ACQUIRED];
+	int iI;
+
+	for (iI = 0; iI < NUM_TRAIT_ABILITY_TYPES; iI++)
+	{
+		if (strcmp(getTraitAbilityTag((TraitAbilityTypes)iI), szTag) == 0)
+		{
+			return m_abAbility[iI];
+		}
+	}
+
+	FAssertMsg(false, "Unknown trait ability");
+	return false;
 }
 
-const TCHAR* CvTraitInfo::getPyOnCorporationFounded() const
+int CvTraitInfo::getDomainExtraMoves(int iDomain) const
 {
-	return m_aszPythonHook[TRAIT_PYHOOK_CORPORATION_FOUNDED];
+	FAssertMsg(iDomain >= 0 && iDomain < NUM_DOMAIN_TYPES, "Index out of bounds");
+	return m_aiDomainExtraMoves[iDomain];
 }
 
-const TCHAR* CvTraitInfo::getPyOnCityLost() const
+bool CvTraitInfo::isCommerceFlexible(int iCommerce) const
 {
-	return m_aszPythonHook[TRAIT_PYHOOK_CITY_LOST];
+	FAssertMsg(iCommerce >= 0 && iCommerce < NUM_COMMERCE_TYPES, "Index out of bounds");
+	return m_abCommerceFlexible[iCommerce];
 }
 
-const TCHAR* CvTraitInfo::getPyOnBuildingBuilt() const
+int CvTraitInfo::getFeatureProductionModifier() const
 {
-	return m_aszPythonHook[TRAIT_PYHOOK_BUILDING_BUILT];
+	return m_iFeatureProductionModifier;
 }
 
-const TCHAR* CvTraitInfo::getPyOnReligionFounded() const
+const char* getTraitAbilityTag(TraitAbilityTypes eAbility)
 {
-	return m_aszPythonHook[TRAIT_PYHOOK_RELIGION_FOUNDED];
+#define TRAIT_ABILITY_TAG(eName, szTag, szTextKey) szTag,
+	static const char* const aszTags[NUM_TRAIT_ABILITY_TYPES] = { TRAIT_ABILITY_LIST(TRAIT_ABILITY_TAG) };
+#undef TRAIT_ABILITY_TAG
+
+	FAssertMsg(eAbility >= 0 && eAbility < NUM_TRAIT_ABILITY_TYPES, "Index out of bounds");
+	return aszTags[eAbility];
 }
 
-const TCHAR* CvTraitInfo::getPyOnGained() const
+const char* getTraitAbilityTextKey(TraitAbilityTypes eAbility)
 {
-	return m_aszPythonHook[TRAIT_PYHOOK_GAINED];
+#define TRAIT_ABILITY_TEXT_KEY(eName, szTag, szTextKey) szTextKey,
+	static const char* const aszTextKeys[NUM_TRAIT_ABILITY_TYPES] = { TRAIT_ABILITY_LIST(TRAIT_ABILITY_TEXT_KEY) };
+#undef TRAIT_ABILITY_TEXT_KEY
+
+	FAssertMsg(eAbility >= 0 && eAbility < NUM_TRAIT_ABILITY_TYPES, "Index out of bounds");
+	return aszTextKeys[eAbility];
 }
 
-const TCHAR* CvTraitInfo::getPyOnLost() const
+// CivicRules (added by this mod): what a civic does to the player, given by the trait (CvPlayer::processTraitCivicRules)
+bool CvTraitInfo::isCivicRule(TraitCivicRuleTypes eRule) const
 {
-	return m_aszPythonHook[TRAIT_PYHOOK_LOST];
+	FAssertMsg(eRule >= 0 && eRule < NUM_TRAIT_CIVIC_RULE_TYPES, "Index out of bounds");
+	return m_abCivicRule[eRule];
 }
 
-const TCHAR* CvTraitInfo::getPyOnTechAcquired() const
+bool CvTraitInfo::isCivicRuleByTag(const char* szTag) const
 {
-	return m_aszPythonHook[TRAIT_PYHOOK_TECH_ACQUIRED];
+	int iI;
+
+	for (iI = 0; iI < NUM_TRAIT_CIVIC_RULE_TYPES; iI++)
+	{
+		if (strcmp(getTraitCivicRuleTag((TraitCivicRuleTypes)iI), szTag) == 0)
+		{
+			return m_abCivicRule[iI];
+		}
+	}
+
+	FAssertMsg(false, "Unknown trait civic rule");
+	return false;
 }
 
-const TCHAR* CvTraitInfo::getPyOnGreatPersonBorn() const
+const char* getTraitCivicRuleTag(TraitCivicRuleTypes eRule)
 {
-	return m_aszPythonHook[TRAIT_PYHOOK_GREAT_PERSON_BORN];
+#define TRAIT_CIVIC_RULE_TAG(eName, szTag, szTextKey) szTag,
+	static const char* const aszTags[NUM_TRAIT_CIVIC_RULE_TYPES] = { TRAIT_CIVIC_RULE_LIST(TRAIT_CIVIC_RULE_TAG) };
+#undef TRAIT_CIVIC_RULE_TAG
+
+	FAssertMsg(eRule >= 0 && eRule < NUM_TRAIT_CIVIC_RULE_TYPES, "Index out of bounds");
+	return aszTags[eRule];
 }
 
-const TCHAR* CvTraitInfo::getPyOnGoldenAgeStart() const
+const char* getTraitCivicRuleTextKey(TraitCivicRuleTypes eRule)
 {
-	return m_aszPythonHook[TRAIT_PYHOOK_GOLDEN_AGE_START];
+#define TRAIT_CIVIC_RULE_TEXT_KEY(eName, szTag, szTextKey) szTextKey,
+	static const char* const aszTextKeys[NUM_TRAIT_CIVIC_RULE_TYPES] = { TRAIT_CIVIC_RULE_LIST(TRAIT_CIVIC_RULE_TEXT_KEY) };
+#undef TRAIT_CIVIC_RULE_TEXT_KEY
+
+	FAssertMsg(eRule >= 0 && eRule < NUM_TRAIT_CIVIC_RULE_TYPES, "Index out of bounds");
+	return aszTextKeys[eRule];
 }
 
-const TCHAR* CvTraitInfo::getPyOnGoldenAgeEnd() const
+// BuildingEffects (added by this mod): what a building does to all the cities or to the player, given by the trait
+// (CvPlayer::processTraitBuildingEffects, CvCity::getHurryAngerModifier / getMaxAirlift / getAirUnitCapacity, CvPlot::nuke)
+int CvTraitInfo::getAnarchyModifier() const
 {
-	return m_aszPythonHook[TRAIT_PYHOOK_GOLDEN_AGE_END];
+	return m_iAnarchyModifier;
 }
 
-const TCHAR* CvTraitInfo::getPyOnWarDeclared() const
+int CvTraitInfo::getHurryAngerModifier() const
 {
-	return m_aszPythonHook[TRAIT_PYHOOK_WAR_DECLARED];
+	return m_iHurryAngerModifier;
 }
 
-const TCHAR* CvTraitInfo::getPyOnPeaceMade() const
+int CvTraitInfo::getAirUnitCapacity() const
 {
-	return m_aszPythonHook[TRAIT_PYHOOK_PEACE_MADE];
+	return m_iAirUnitCapacity;
 }
 
-const TCHAR* CvTraitInfo::getPyOnEraChanged() const
+int CvTraitInfo::getAirlift() const
 {
-	return m_aszPythonHook[TRAIT_PYHOOK_ERA_CHANGED];
+	return m_iAirlift;
 }
 
-const TCHAR* CvTraitInfo::getPyOnFirstContact() const
+bool CvTraitInfo::isAllowsNukes() const
 {
-	return m_aszPythonHook[TRAIT_PYHOOK_FIRST_CONTACT];
+	return m_bAllowsNukes;
 }
 
-const TCHAR* CvTraitInfo::getPyOnProjectBuilt() const
+bool CvTraitInfo::isNukeImmuneBuildings() const
 {
-	return m_aszPythonHook[TRAIT_PYHOOK_PROJECT_BUILT];
+	return m_bNukeImmuneBuildings;
 }
 
-const TCHAR* CvTraitInfo::getPyOnVassalGained() const
+int CvTraitInfo::getGlobalSeaPlotYieldChange(int i) const
 {
-	return m_aszPythonHook[TRAIT_PYHOOK_VASSAL_GAINED];
+	FAssertMsg(i >= 0 && i < NUM_YIELD_TYPES, "Index out of bounds");
+	return m_paiGlobalSeaPlotYieldChange ? m_paiGlobalSeaPlotYieldChange[i] : 0;
 }
 
-const TCHAR* CvTraitInfo::getPyOnReligionSpread() const
+int* CvTraitInfo::getGlobalSeaPlotYieldChangeArray() const
 {
-	return m_aszPythonHook[TRAIT_PYHOOK_RELIGION_SPREAD];
-}
-
-const TCHAR* CvTraitInfo::getPyOnCivicChanged() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_CIVIC_CHANGED];
-}
-
-const TCHAR* CvTraitInfo::getPyOnCircumnavigated() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_CIRCUMNAVIGATED];
-}
-
-// PyOnOtherCityFounded (added by this mod): another player founded a city (CvPlayer::found)
-const TCHAR* CvTraitInfo::getPyOnOtherCityFounded() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_OTHER_CITY_FOUNDED];
-}
-
-// PyOnPlayerEliminated (added by this mod): a player whose last city this player conquered was eliminated (CvPlayer::setAlive)
-const TCHAR* CvTraitInfo::getPyOnPlayerEliminated() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_PLAYER_ELIMINATED];
-}
-
-// PyOnImprovementChanged (added by this mod): the improvement of a plot of the player changed (CvPlot::setImprovementType)
-const TCHAR* CvTraitInfo::getPyOnImprovementChanged() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_IMPROVEMENT_CHANGED];
-}
-
-// PyOnLastReligionClaimed (added by this mod): the player founded a religion by bClaimLastReligion (CvPlayer::claimLastReligion)
-const TCHAR* CvTraitInfo::getPyOnLastReligionClaimed() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_LAST_RELIGION_CLAIMED];
-}
-
-// PyOnOtherReligionFounded (added by this mod): another player founded a religion (CvPlayer::foundReligion)
-const TCHAR* CvTraitInfo::getPyOnOtherReligionFounded() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_OTHER_RELIGION_FOUNDED];
+	return m_paiGlobalSeaPlotYieldChange;
 }
 
 // ConditionalFreeTraits (added by this mod): the traits the player has while the conditions hold
@@ -3590,6 +3644,8 @@ void CvTraitInfo::readFeatureRoutes(CvXMLLoadUtility* pXML)
 // The part of read() for the obsolescence lists and the Python hooks (added by this mod)
 void CvTraitInfo::readObsolescenceAndHooks(CvXMLLoadUtility* pXML)
 {
+	int iHook;
+
 	// NoObsolescence: bAllBuildings, BuildingClasses, SpecialBuildings, bAllBonuses, Bonuses.
 	// Building classes and bonuses are loaded after the traits, so readPass3() finds the types
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "NoObsolescence"))
@@ -3606,34 +3662,83 @@ void CvTraitInfo::readObsolescenceAndHooks(CvXMLLoadUtility* pXML)
 	readTypeList(pXML, "LockedImprovements", m_aszLockedImprovementTypes);
 
 	// Python hooks: expressions evaluated in CvTraitInterface.py
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_GAME_START], "PyOnGameStart");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_BEGIN_TURN], "PyOnBeginTurn");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_CITY_FOUNDED], "PyOnCityFounded");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_CITY_ACQUIRED], "PyOnCityAcquired");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_CORPORATION_FOUNDED], "PyOnCorporationFounded");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_CITY_LOST], "PyOnCityLost");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_BUILDING_BUILT], "PyOnBuildingBuilt");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_RELIGION_FOUNDED], "PyOnReligionFounded");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_GAINED], "PyOnGained");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_LOST], "PyOnLost");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_TECH_ACQUIRED], "PyOnTechAcquired");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_GREAT_PERSON_BORN], "PyOnGreatPersonBorn");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_GOLDEN_AGE_START], "PyOnGoldenAgeStart");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_GOLDEN_AGE_END], "PyOnGoldenAgeEnd");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_WAR_DECLARED], "PyOnWarDeclared");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_PEACE_MADE], "PyOnPeaceMade");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_ERA_CHANGED], "PyOnEraChanged");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_FIRST_CONTACT], "PyOnFirstContact");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_PROJECT_BUILT], "PyOnProjectBuilt");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_VASSAL_GAINED], "PyOnVassalGained");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_RELIGION_SPREAD], "PyOnReligionSpread");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_CIVIC_CHANGED], "PyOnCivicChanged");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_CIRCUMNAVIGATED], "PyOnCircumnavigated");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_OTHER_CITY_FOUNDED], "PyOnOtherCityFounded");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_PLAYER_ELIMINATED], "PyOnPlayerEliminated");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_IMPROVEMENT_CHANGED], "PyOnImprovementChanged");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_LAST_RELIGION_CLAIMED], "PyOnLastReligionClaimed");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_OTHER_RELIGION_FOUNDED], "PyOnOtherReligionFounded");
+	for (iHook = 0; iHook < NUM_TRAIT_PYHOOK_TYPES; iHook++)
+	{
+		pXML->GetChildXmlValByName(m_aszPythonHook[iHook], getTraitPythonHookTag((TraitPythonHookTypes)iHook));
+	}
+}
+
+// The part of read() for the node Abilities (added by this mod): the tags of the techs that the trait gives to the team,
+// in the format of CIV4TechInfos.xml (DomainExtraMoves, CommerceFlexible)
+void CvTraitInfo::readAbilities(CvXMLLoadUtility* pXML)
+{
+	int* piDomainExtraMoves = NULL;
+	bool* pabCommerceFlexible = NULL;
+	int iI;
+
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Abilities"))
+	{
+		for (iI = 0; iI < NUM_TRAIT_ABILITY_TYPES; iI++)
+		{
+			pXML->GetChildXmlValByName(&m_abAbility[iI], getTraitAbilityTag((TraitAbilityTypes)iI));
+		}
+
+		pXML->GetChildXmlValByName(&m_iFeatureProductionModifier, "iFeatureProductionModifier");
+
+		pXML->SetVariableListTagPair(&piDomainExtraMoves, "DomainExtraMoves", sizeof(GC.getDomainInfo((DomainTypes)0)), NUM_DOMAIN_TYPES);
+		for (iI = 0; iI < NUM_DOMAIN_TYPES; iI++)
+		{
+			m_aiDomainExtraMoves[iI] = piDomainExtraMoves[iI];
+		}
+		SAFE_DELETE_ARRAY(piDomainExtraMoves);
+
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CommerceFlexible"))
+		{
+			pXML->SetCommerce(&pabCommerceFlexible);
+			for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
+			{
+				m_abCommerceFlexible[iI] = pabCommerceFlexible[iI];
+			}
+			SAFE_DELETE_ARRAY(pabCommerceFlexible);
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+}
+
+// The part of read() for the node CivicRules (added by this mod): the tags of the civics that the trait gives to the player
+void CvTraitInfo::readCivicRules(CvXMLLoadUtility* pXML)
+{
+	int iI;
+
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CivicRules"))
+	{
+		for (iI = 0; iI < NUM_TRAIT_CIVIC_RULE_TYPES; iI++)
+		{
+			pXML->GetChildXmlValByName(&m_abCivicRule[iI], getTraitCivicRuleTag((TraitCivicRuleTypes)iI));
+		}
+
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+}
+
+// The part of read() for the node BuildingEffects (added by this mod): the tags of the buildings that the trait gives to all
+// the cities or to the player, in the format of CIV4BuildingInfos.xml
+void CvTraitInfo::readBuildingEffects(CvXMLLoadUtility* pXML)
+{
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "BuildingEffects"))
+	{
+		pXML->GetChildXmlValByName(&m_iAnarchyModifier, "iAnarchyModifier");
+		pXML->GetChildXmlValByName(&m_iHurryAngerModifier, "iHurryAngerModifier");
+		pXML->GetChildXmlValByName(&m_iAirUnitCapacity, "iAirUnitCapacity");
+		pXML->GetChildXmlValByName(&m_iAirlift, "iAirlift");
+		pXML->GetChildXmlValByName(&m_bAllowsNukes, "bAllowsNukes");
+		pXML->GetChildXmlValByName(&m_bNukeImmuneBuildings, "bNukeImmuneBuildings");
+		readYieldChanges(pXML, "GlobalSeaPlotYieldChanges", &m_paiGlobalSeaPlotYieldChange);
+
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
 }
 
 // The part of read() for ConditionalFreeTraits (added by this mod)
@@ -4277,6 +4382,9 @@ bool CvTraitInfo::read(CvXMLLoadUtility* pXML)
 	readYieldAndUnitArrays(pXML);
 	readFeatureRoutes(pXML);
 	readObsolescenceAndHooks(pXML);
+	readAbilities(pXML);
+	readCivicRules(pXML);
+	readBuildingEffects(pXML);
 	readConditionalFreeTraits(pXML);
 	readFreePromotionSets(pXML);
 	readPlotYieldChanges(pXML);

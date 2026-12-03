@@ -1,7 +1,7 @@
 ## Sid Meier's Civilization 4
 ## CvTraitInterface.py (added by this mod)
 ##
-## The DLL calls the functions below for the Python hooks of the traits (Assets/XML/Civilizations/CIV4TraitInfos.xml).
+## The DLL calls onTraitHook below for the Python hooks of the traits (Assets/XML/Civilizations/CIV4TraitInfos.xml).
 ## A hook is a Python expression evaluated here, for each player that has the trait (traits given by civics, buildings
 ## and techs with FreeTraits count too). The names an expression can use:
 ##   PyOnGameStart     pPlayer (CyPlayer), eTrait: once at the start of the game, after the starting gold and units
@@ -84,115 +84,68 @@ from CvHookUtils import *
 
 gc = CyGlobalContext()
 
-def onGameStart(argsList):
-	pPlayer, eTrait = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnGameStart())
+# The names an expression can use after pPlayer and eTrait, in the order the DLL gives them (CvTraitHookArgs in CvPlayer.h),
+# for each hook (the tags of TRAIT_PYHOOK_LIST in CvEnums.h). To add a hook, add its line here
+HOOK_ARGUMENTS = {
+	'PyOnGameStart': (),
+	'PyOnBeginTurn': (),
+	'PyOnCityFounded': ('pCity',),
+	'PyOnCityAcquired': ('pCity', 'iOldOwner', 'bConquest', 'bTrade'),
+	'PyOnCorporationFounded': ('pCity', 'eCorporation'),
+	'PyOnCityLost': ('pCity', 'iNewOwner', 'bConquest', 'bTrade', 'iPopulation', 'iCultureLevel'),
+	'PyOnBuildingBuilt': ('pCity', 'eBuilding'),
+	'PyOnReligionFounded': ('pCity', 'eReligion'),
+	'PyOnGained': (),
+	'PyOnLost': (),
+	'PyOnTechAcquired': ('eTech', 'bFirst'),
+	'PyOnGreatPersonBorn': ('pUnit', 'pCity'),
+	'PyOnGoldenAgeStart': (),
+	'PyOnGoldenAgeEnd': (),
+	'PyOnWarDeclared': ('iOtherTeam', 'bAggressor'),
+	'PyOnPeaceMade': ('iOtherTeam',),
+	'PyOnEraChanged': ('eEra', 'iOldEra'),
+	'PyOnFirstContact': ('iOtherTeam',),
+	'PyOnProjectBuilt': ('pCity', 'eProject'),
+	'PyOnVassalGained': ('iVassalTeam', 'bCapitulated'),
+	'PyOnReligionSpread': ('pCity', 'eReligion'),
+	'PyOnCivicChanged': ('eCivic', 'iOldCivic'),
+	'PyOnCircumnavigated': ('iOrder',),
+	'PyOnOtherCityFounded': ('pCity',),
+	'PyOnPlayerEliminated': ('iEliminatedPlayer',),
+	'PyOnImprovementChanged': ('pPlot', 'eOld', 'eNew'),
+	'PyOnLastReligionClaimed': ('pCity', 'eReligion'),
+	'PyOnOtherReligionFounded': ('pCity', 'eReligion', 'iFounder'),
+	'PyOnUnitBuilt': ('pCity', 'pUnit'),
+	'PyOnUnitKilled': ('pUnit', 'iVictimOwner'),
+	'PyOnUnitLost': ('pUnit', 'iKiller'),
+	'PyOnUnitPromoted': ('pUnit', 'ePromotion'),
+	'PyOnPillage': ('pUnit', 'eImprovement', 'eRoute', 'iPlotOwner'),
+	'PyOnPillaged': ('pPlot', 'eImprovement', 'eRoute', 'iPillager'),
+	'PyOnCombatWon': ('pUnit', 'pEnemy', 'bAttacker'),
+	'PyOnCombatLost': ('pUnit', 'pEnemy', 'bAttacker'),
+	'PyOnCityRazed': ('pCity', 'iPreviousOwner'),
+	'PyOnCityGrowth': ('pCity',),
+	'PyOnCultureExpansion': ('pCity', 'iCultureLevel'),
+	'PyOnCityHurry': ('pCity', 'eHurry'),
+	'PyOnVassalLost': ('iVassalTeam',),
+	'PyOnBecameVassal': ('iMasterTeam', 'bCapitulated'),
+	'PyOnFreedFromMaster': ('iMasterTeam',),
+	'PyOnStateReligionChanged': ('eReligion', 'iOldReligion'),
+	'PyOnAnarchyStart': (),
+	'PyOnAnarchyEnd': (),
+	'PyOnEndTurn': (),
+	'PyOnGoodyReceived': ('pPlot', 'eGoody'),
+	'PyOnOtherWonderBuilt': ('pCity', 'eBuilding', 'iBuilder'),
+	'PyOnCorporationSpread': ('pCity', 'eCorporation'),
+}
 
-def onBeginTurn(argsList):
-	pPlayer, eTrait = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnBeginTurn())
-
-def onCityFounded(argsList):
-	pPlayer, eTrait, pCity = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnCityFounded())
-
-def onCityAcquired(argsList):
-	pPlayer, eTrait, pCity, iOldOwner, bConquest, bTrade = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnCityAcquired())
-
-def onCorporationFounded(argsList):
-	pPlayer, eTrait, pCity, eCorporation = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnCorporationFounded())
-
-def onCityLost(argsList):
-	pPlayer, eTrait, pCity, iNewOwner, bConquest, bTrade, iPopulation, iCultureLevel = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnCityLost())
-
-def onBuildingBuilt(argsList):
-	pPlayer, eTrait, pCity, eBuilding = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnBuildingBuilt())
-
-def onReligionFounded(argsList):
-	pPlayer, eTrait, pCity, eReligion = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnReligionFounded())
-
-def onGained(argsList):
-	pPlayer, eTrait = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnGained())
-
-def onLost(argsList):
-	pPlayer, eTrait = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnLost())
-
-def onTechAcquired(argsList):
-	pPlayer, eTrait, eTech, bFirst = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnTechAcquired())
-
-def onGreatPersonBorn(argsList):
-	pPlayer, eTrait, pUnit, pCity = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnGreatPersonBorn())
-
-def onGoldenAgeStart(argsList):
-	pPlayer, eTrait = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnGoldenAgeStart())
-
-def onGoldenAgeEnd(argsList):
-	pPlayer, eTrait = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnGoldenAgeEnd())
-
-def onWarDeclared(argsList):
-	pPlayer, eTrait, iOtherTeam, bAggressor = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnWarDeclared())
-
-def onPeaceMade(argsList):
-	pPlayer, eTrait, iOtherTeam = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnPeaceMade())
-
-def onEraChanged(argsList):
-	pPlayer, eTrait, eEra, iOldEra = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnEraChanged())
-
-def onFirstContact(argsList):
-	pPlayer, eTrait, iOtherTeam = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnFirstContact())
-
-def onProjectBuilt(argsList):
-	pPlayer, eTrait, pCity, eProject = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnProjectBuilt())
-
-def onVassalGained(argsList):
-	pPlayer, eTrait, iVassalTeam, bCapitulated = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnVassalGained())
-
-def onReligionSpread(argsList):
-	pPlayer, eTrait, pCity, eReligion = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnReligionSpread())
-
-def onCivicChanged(argsList):
-	pPlayer, eTrait, eCivic, iOldCivic = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnCivicChanged())
-
-def onCircumnavigated(argsList):
-	pPlayer, eTrait, iOrder = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnCircumnavigated())
-
-def onOtherCityFounded(argsList):
-	pPlayer, eTrait, pCity = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnOtherCityFounded())
-
-def onPlayerEliminated(argsList):
-	pPlayer, eTrait, iEliminatedPlayer = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnPlayerEliminated())
-
-def onImprovementChanged(argsList):
-	pPlayer, eTrait, iX, iY, eOld, eNew = argsList
-	pPlot = CyMap().plot(iX, iY)
-	eval(gc.getTraitInfo(eTrait).getPyOnImprovementChanged())
-
-def onLastReligionClaimed(argsList):
-	pPlayer, eTrait, pCity, eReligion = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnLastReligionClaimed())
-
-def onOtherReligionFounded(argsList):
-	pPlayer, eTrait, pCity, eReligion, iFounder = argsList
-	eval(gc.getTraitInfo(eTrait).getPyOnOtherReligionFounded())
+# Called by the DLL (CvPlayer::callTraitPythonHook) for each hook of each trait of the player: the tag of the hook, its
+# expression, pPlayer, eTrait and the arguments of the hook
+def onTraitHook(argsList):
+	szTag = argsList[0]
+	szExpression = argsList[1]
+	lszNames = ('pPlayer', 'eTrait') + HOOK_ARGUMENTS[szTag]
+	dNames = globals().copy()
+	for i in range(len(lszNames)):
+		dNames[lszNames[i]] = argsList[2 + i]
+	eval(szExpression, dNames)

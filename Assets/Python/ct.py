@@ -17,6 +17,7 @@
 #   ct.indep()       FoundingOverlord: each player with a master of its trait, the state (1 vassal, 2 war, 3 over), its
 #                    power and the master's (both without vassals) and whether its team prepares a total war
 #   ct.tech(p, s)    player p gets tech s (default TECH_ENGINEERING) for its team
+#   ct.untech(p, s)  player p loses tech s (default TECH_TEST_DIPLOMACY) for its team, to test the abilities that unlock trades
 #   ct.digs(p)       units digging a river edge (BuildInfo RiverEdge) for player p (default: every alive player): plot,
 #                    build, progress / time and turns left
 #   ct.corp(s)       corporation s (default CORPORATION_VOC): founded turn, headquarters, for each player the cities with it
@@ -213,6 +214,14 @@ def tech(ePlayer, szType = 'TECH_ENGINEERING'):
 	gc.getTeam(gc.getPlayer(ePlayer).getTeam()).setHasTech(eTech, True, ePlayer, False, False)
 	show('ct.tech: %s to player %d' % (szType, ePlayer))
 
+
+def untech(ePlayer, szType = 'TECH_TEST_DIPLOMACY'):
+	eTech = gc.getInfoTypeForString(szType)
+	if eTech < 0:
+		show('ct.untech: unknown tech %s' % szType)
+		return
+	gc.getTeam(gc.getPlayer(ePlayer).getTeam()).setHasTech(eTech, False, ePlayer, False, False)
+	show('ct.untech: %s from player %d' % (szType, ePlayer))
 
 def digs(ePlayer = -1):
 	lRows = ['river digs, turn %d' % gc.getGame().getGameTurn()]

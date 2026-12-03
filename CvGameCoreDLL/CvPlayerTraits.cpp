@@ -429,24 +429,14 @@ void CvPlayer::doRandomBasicTraits()
 // traits, Python). Not for the traits the player has when the game starts.
 void CvPlayer::doTraitGainedPythonHook(TraitTypes eTrait, bool bGained)
 {
-	TraitPythonHookTypes eHook = (bGained ? TRAIT_PYHOOK_GAINED : TRAIT_PYHOOK_LOST);
+	CvTraitHookArgs kNoArgs;
 
-	if (isObserver() || !GC.getGameINLINE().isFinalInitialized())
+	if (!GC.getGameINLINE().isFinalInitialized())
 	{
 		return;
 	}
 
-	if (CvString(GC.getTraitInfo(eTrait).getPythonHook(eHook)).empty())
-	{
-		return;
-	}
-
-	CyPlayer* pyPlayer = new CyPlayer(this);
-	CyArgsList argsList;
-	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyPlayer));
-	argsList.add((int)eTrait);
-	gDLL->getPythonIFace()->callFunction(PYTraitModule, (bGained ? "onGained" : "onLost"), argsList.makeFunctionArgs());
-	delete pyPlayer;	// the python function must not hold on to it
+	callTraitPythonHook(eTrait, (bGained ? TRAIT_PYHOOK_GAINED : TRAIT_PYHOOK_LOST), kNoArgs);
 }
 
 // The part of getFreeTraitCount given by the ConditionalFreeTraits of the traits of the player (added by this mod)
@@ -774,12 +764,6 @@ void CvPlayer::updateTraitDependents(std::vector<bool>& abObsoleteBuilding)
 	}
 }
 
-// Python hooks of the traits (added by this mod): for each trait of the player with the expression of the hook
-// (PyOnGameStart etc.), calls the function of CvTraitInterface.py that evaluates it. The arguments are the player and the
-// trait, then the city (PyOnCityFounded, PyOnCityAcquired), then the old owner, bConquest and bTrade (PyOnCityAcquired).
-// PyOnCityLost: the city (now of the new owner), the new owner (in eOldOwner), bConquest, bTrade, and the population and
-// the culture level of the city before it was lost. PyOnBuildingBuilt: the city and the building it completed.
-// Called where CvEventReporter reports the Python events, which happens the same way on every computer.
 // PyOnDiscovered of a tech (added by this mod): CvHookInterface.py evaluates the expression with pPlayer, eTech and bFirst
 // (the team of the player is the first to have it)
 void CvPlayer::doTechPythonHook(TechTypes eTech, bool bFirst)
@@ -815,127 +799,306 @@ void CvPlayer::doCivicPythonHook(CivicTypes eCivic, bool bAdopt)
 	delete pyPlayer;	// the python function must not hold on to it
 }
 
-void CvPlayer::doTraitPythonHook(TraitPythonHookTypes eHook, CvCity* pCity, PlayerTypes eOldOwner, bool bConquest, bool bTrade, CorporationTypes eCorporation, int iPopulation, CultureLevelTypes eCultureLevel, BuildingTypes eBuilding, ReligionTypes eReligion)
+CvTraitHookArgs& CvTraitHookArgs::addInt(int iValue)
 {
-	// Not for the player watching in the AI observe mode, who has nothing to act on
-	if (isObserver())
-	{
-		return;
-	}
-
-	std::vector<int> aiArgs;
-
-	if (eHook == TRAIT_PYHOOK_CITY_ACQUIRED)
-	{
-		aiArgs.push_back((int)eOldOwner);
-		aiArgs.push_back(bConquest ? 1 : 0);
-		aiArgs.push_back(bTrade ? 1 : 0);
-	}
-	else if (eHook == TRAIT_PYHOOK_CITY_LOST)
-	{
-		aiArgs.push_back((int)eOldOwner);
-		aiArgs.push_back(bConquest ? 1 : 0);
-		aiArgs.push_back(bTrade ? 1 : 0);
-		aiArgs.push_back(iPopulation);
-		aiArgs.push_back((int)eCultureLevel);
-	}
-	else if (eHook == TRAIT_PYHOOK_CORPORATION_FOUNDED)
-	{
-		aiArgs.push_back((int)eCorporation);
-	}
-	else if (eHook == TRAIT_PYHOOK_BUILDING_BUILT)
-	{
-		aiArgs.push_back((int)eBuilding);
-	}
-	else if (eHook == TRAIT_PYHOOK_RELIGION_FOUNDED || eHook == TRAIT_PYHOOK_LAST_RELIGION_CLAIMED)
-	{
-		aiArgs.push_back((int)eReligion);
-	}
-	else if (eHook == TRAIT_PYHOOK_OTHER_RELIGION_FOUNDED)
-	{
-		aiArgs.push_back((int)eReligion);
-		aiArgs.push_back((int)eOldOwner);	// the founder
-	}
-
-	callTraitPythonHook(eHook, NULL, pCity, aiArgs);
+	Arg kArg;
+	kArg.eKind = ARG_INT;
+	kArg.iValue = iValue;
+	kArg.pValue = NULL;
+	m_aArgs.push_back(kArg);
+	return *this;
 }
 
-// The trait hooks whose arguments after pPlayer and eTrait are up to two ints (added by this mod): PyOnTechAcquired (eTech,
-// bFirst), PyOnGoldenAgeStart / End (none), PyOnWarDeclared (iOtherTeam, bAggressor), PyOnPeaceMade (iOtherTeam),
-// PyOnEraChanged (eEra, iOldEra)
-void CvPlayer::doTraitPythonHookInts(TraitPythonHookTypes eHook, int iNumArgs, int iArg1, int iArg2)
+CvTraitHookArgs& CvTraitHookArgs::addCity(CvCity* pCity)
 {
-	std::vector<int> aiArgs;
-
-	if (iNumArgs > 0)
-	{
-		aiArgs.push_back(iArg1);
-	}
-	if (iNumArgs > 1)
-	{
-		aiArgs.push_back(iArg2);
-	}
-
-	callTraitPythonHook(eHook, NULL, NULL, aiArgs);
+	Arg kArg;
+	kArg.eKind = ARG_CITY;
+	kArg.iValue = 0;
+	kArg.pValue = pCity;
+	m_aArgs.push_back(kArg);
+	return *this;
 }
 
-// The common part of the trait hooks (added by this mod): for each trait of the player with the expression of the hook,
-// calls the function of CvTraitInterface.py with pPlayer, eTrait, then the unit (PyOnGreatPersonBorn), the city (when
-// pCity is given; always for PyOnGreatPersonBorn, which may have none: CyCity.isNone), then the ints of aiArgs
-void CvPlayer::callTraitPythonHook(TraitPythonHookTypes eHook, CvUnit* pUnit, CvCity* pCity, const std::vector<int>& aiArgs)
+CvTraitHookArgs& CvTraitHookArgs::addUnit(CvUnit* pUnit)
 {
-	// Not for the player watching in the AI observe mode, who has nothing to act on
-	if (isObserver())
-	{
-		return;
-	}
+	Arg kArg;
+	kArg.eKind = ARG_UNIT;
+	kArg.iValue = 0;
+	kArg.pValue = pUnit;
+	m_aArgs.push_back(kArg);
+	return *this;
+}
 
-	static const char* aszFunctions[NUM_TRAIT_PYHOOK_TYPES] = { "onGameStart", "onBeginTurn", "onCityFounded", "onCityAcquired", "onCorporationFounded", "onCityLost", "onBuildingBuilt", "onReligionFounded", "onGained", "onLost", "onTechAcquired", "onGreatPersonBorn", "onGoldenAgeStart", "onGoldenAgeEnd", "onWarDeclared", "onPeaceMade", "onEraChanged", "onFirstContact", "onProjectBuilt", "onVassalGained", "onReligionSpread", "onCivicChanged", "onCircumnavigated", "onOtherCityFounded", "onPlayerEliminated", "onImprovementChanged", "onLastReligionClaimed", "onOtherReligionFounded" };	// onGained and onLost: doTraitGainedPythonHook
-	bool bHasUnit = (eHook == TRAIT_PYHOOK_GREAT_PERSON_BORN);
-	bool bHasCity = (pCity != NULL || eHook == TRAIT_PYHOOK_GREAT_PERSON_BORN);
-	CyPlayer* pyPlayer;
-	CyUnit* pyUnit;
-	CyCity* pyCity;
+CvTraitHookArgs& CvTraitHookArgs::addPlot(const CvPlot* pPlot)
+{
+	Arg kArg;
+	kArg.eKind = ARG_PLOT;
+	kArg.iValue = 0;
+	kArg.pValue = const_cast<CvPlot*>(pPlot);	// CyPlot takes a plain pointer; Python only reads through it
+	m_aArgs.push_back(kArg);
+	return *this;
+}
+
+// Python hooks of the traits (added by this mod): for each trait of the player with the expression of the hook (PyOnGameStart
+// etc.), calls onTraitHook of CvTraitInterface.py, which evaluates it. Called where CvEventReporter reports the Python
+// events, which happens the same way on every computer
+void CvPlayer::doTraitPythonHook(TraitPythonHookTypes eHook)
+{
+	CvTraitHookArgs kNoArgs;
+
+	doTraitPythonHook(eHook, kNoArgs);
+}
+
+void CvPlayer::doTraitPythonHook(TraitPythonHookTypes eHook, const CvTraitHookArgs& kArgs)
+{
 	int iI;
-	int iJ;
 
 	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
 	{
-		if (hasTrait((TraitTypes)iI) && !CvString(GC.getTraitInfo((TraitTypes)iI).getPythonHook(eHook)).empty())
+		if (hasTrait((TraitTypes)iI))
 		{
-			CyArgsList argsList;
-
-			pyPlayer = new CyPlayer(this);
-			argsList.add(gDLL->getPythonIFace()->makePythonObject(pyPlayer));
-			argsList.add(iI);
-
-			pyUnit = NULL;
-			if (bHasUnit)
-			{
-				pyUnit = new CyUnit(pUnit);
-				argsList.add(gDLL->getPythonIFace()->makePythonObject(pyUnit));
-			}
-
-			pyCity = NULL;
-			if (bHasCity)
-			{
-				pyCity = new CyCity(pCity);
-				argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));
-			}
-
-			for (iJ = 0; iJ < (int)aiArgs.size(); iJ++)
-			{
-				argsList.add(aiArgs[iJ]);
-			}
-
-			gDLL->getPythonIFace()->callFunction(PYTraitModule, aszFunctions[eHook], argsList.makeFunctionArgs());
-
-			// The python functions must not hold on to these pointers
-			delete pyPlayer;
-			SAFE_DELETE(pyUnit);
-			SAFE_DELETE(pyCity);
+			callTraitPythonHook((TraitTypes)iI, eHook, kArgs);
 		}
 	}
+}
+
+// One trait of the player, if it has the expression of the hook: calls onTraitHook(szTag, szExpression, pPlayer, eTrait, the
+// arguments of kArgs in order). The python functions must not hold on to the objects made here
+void CvPlayer::callTraitPythonHook(TraitTypes eTrait, TraitPythonHookTypes eHook, const CvTraitHookArgs& kArgs)
+{
+	// Not for the player watching in the AI observe mode, who has nothing to act on
+	if (isObserver())
+	{
+		return;
+	}
+
+	const TCHAR* szExpression = GC.getTraitInfo(eTrait).getPythonHook(eHook);
+	if (szExpression[0] == '\0')
+	{
+		return;
+	}
+
+	CyArgsList argsList;
+	CyPlayer* pyPlayer = new CyPlayer(this);
+	std::vector<CyCity*> apyCities;
+	std::vector<CyUnit*> apyUnits;
+	std::vector<CyPlot*> apyPlots;
+	int iI;
+
+	argsList.add(getTraitPythonHookTag(eHook));
+	argsList.add(szExpression);
+	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyPlayer));
+	argsList.add((int)eTrait);
+
+	for (iI = 0; iI < (int)kArgs.m_aArgs.size(); iI++)
+	{
+		const CvTraitHookArgs::Arg& kArg = kArgs.m_aArgs[iI];
+
+		if (kArg.eKind == CvTraitHookArgs::ARG_INT)
+		{
+			argsList.add(kArg.iValue);
+		}
+		else if (kArg.eKind == CvTraitHookArgs::ARG_CITY)
+		{
+			apyCities.push_back(new CyCity((CvCity*)kArg.pValue));
+			argsList.add(gDLL->getPythonIFace()->makePythonObject(apyCities.back()));
+		}
+		else if (kArg.eKind == CvTraitHookArgs::ARG_UNIT)
+		{
+			apyUnits.push_back(new CyUnit((CvUnit*)kArg.pValue));
+			argsList.add(gDLL->getPythonIFace()->makePythonObject(apyUnits.back()));
+		}
+		else
+		{
+			apyPlots.push_back(new CyPlot((CvPlot*)kArg.pValue));
+			argsList.add(gDLL->getPythonIFace()->makePythonObject(apyPlots.back()));
+		}
+	}
+
+	gDLL->getPythonIFace()->callFunction(PYTraitModule, "onTraitHook", argsList.makeFunctionArgs());
+
+	delete pyPlayer;
+	for (iI = 0; iI < (int)apyCities.size(); iI++)
+	{
+		delete apyCities[iI];
+	}
+	for (iI = 0; iI < (int)apyUnits.size(); iI++)
+	{
+		delete apyUnits[iI];
+	}
+	for (iI = 0; iI < (int)apyPlots.size(); iI++)
+	{
+		delete apyPlots[iI];
+	}
+}
+
+// BuildingEffects (added by this mod): the player values that a building changes in CvPlayer::processBuilding, changed by the
+// trait the same way. The values per city (iHurryAngerModifier, iAirUnitCapacity, iAirlift) are summed by the city when it needs
+// them, and bNukeImmuneBuildings is read by CvPlot::nuke
+void CvPlayer::processTraitBuildingEffects(const CvTraitInfo& kTrait, int iChange)
+{
+	int iI;
+
+	// Not changeAnarchyModifier: it scales the running timers, which a trait gained and lost would not undo
+	m_iAnarchyModifier += kTrait.getAnarchyModifier() * iChange;
+
+	for (iI = 0; iI < NUM_YIELD_TYPES; iI++)
+	{
+		changeSeaPlotYield((YieldTypes)iI, kTrait.getGlobalSeaPlotYieldChange(iI) * iChange);
+	}
+
+	// As the building: once the nukes are allowed, they stay allowed for everybody (CvGame::makeNukesValid)
+	if (kTrait.isAllowsNukes() && iChange > 0)
+	{
+		GC.getGameINLINE().makeNukesValid(true);
+	}
+}
+
+// CivicRules (added by this mod): the counts that a civic changes in CvPlayer::processCivics, changed by the trait the same way
+void CvPlayer::processTraitCivicRules(const CvTraitInfo& kTrait, int iChange)
+{
+	int iI;
+
+	for (iI = 0; iI < NUM_TRAIT_CIVIC_RULE_TYPES; iI++)
+	{
+		if (!kTrait.isCivicRule((TraitCivicRuleTypes)iI))
+		{
+			continue;
+		}
+
+		switch ((TraitCivicRuleTypes)iI)
+		{
+		case TRAIT_CIVIC_RULE_NO_FOREIGN_TRADE:
+			changeNoForeignTradeCount(iChange);
+			break;
+		case TRAIT_CIVIC_RULE_NO_CORPORATIONS:
+			changeNoCorporationsCount(iChange);
+			break;
+		case TRAIT_CIVIC_RULE_NO_FOREIGN_CORPORATIONS:
+			changeNoForeignCorporationsCount(iChange);
+			break;
+		case TRAIT_CIVIC_RULE_NO_NON_STATE_RELIGION_SPREAD:
+			changeNoNonStateReligionSpreadCount(iChange);
+			break;
+		case TRAIT_CIVIC_RULE_STATE_RELIGION:
+			changeStateReligionCount(iChange);
+			break;
+		default:
+			FAssertMsg(false, "A trait civic rule without its effect in processTraitCivicRules");
+			break;
+		}
+	}
+}
+
+// TerrainTrades and Abilities of a trait (added by this mod): what a trait does to the team, as the techs do (CvTeam::processTech).
+// The counts are of the team, so each player of a team that has the trait adds one. CvPlayer::setTeam moves them with the player
+void CvPlayer::processTraitTeamEffects(const CvTraitInfo& kTrait, int iChange)
+{
+	int iI;
+
+	// TerrainTrades: it updates the trade networks
+	for (iI = 0; iI < GC.getNumTerrainInfos(); iI++)
+	{
+		if (kTrait.isTerrainTrade(iI))
+		{
+			GET_TEAM(getTeam()).changeTerrainTradeCount((TerrainTypes)iI, iChange);
+		}
+	}
+
+	processTraitAbilities(kTrait, iChange);
+}
+
+void CvPlayer::moveTraitTeamEffects(int iChange)
+{
+	int iI;
+
+	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	{
+		if (hasTrait((TraitTypes)iI))
+		{
+			processTraitTeamEffects(GC.getTraitInfo((TraitTypes)iI), iChange);
+		}
+	}
+}
+
+// Abilities of the traits (added by this mod): what the techs do to the team (CvTeam::processTech), added (iChange 1) or
+// removed (-1) with the trait. The counts are of the team, so each player of a team that has the ability adds one
+void CvPlayer::processTraitAbilities(const CvTraitInfo& kTrait, int iChange)
+{
+	CvTeam& kTeam = GET_TEAM(getTeam());
+	int iI;
+
+	for (iI = 0; iI < NUM_TRAIT_ABILITY_TYPES; iI++)
+	{
+		if (!kTrait.isAbility((TraitAbilityTypes)iI))
+		{
+			continue;
+		}
+
+		switch ((TraitAbilityTypes)iI)
+		{
+		case TRAIT_ABILITY_OPEN_BORDERS_TRADING:
+			kTeam.changeOpenBordersTradingCount(iChange);
+			break;
+		case TRAIT_ABILITY_DEFENSIVE_PACT_TRADING:
+			kTeam.changeDefensivePactTradingCount(iChange);
+			break;
+		case TRAIT_ABILITY_PERMANENT_ALLIANCE_TRADING:
+			kTeam.changePermanentAllianceTradingCount(iChange);
+			break;
+		case TRAIT_ABILITY_VASSAL_STATE_TRADING:
+			kTeam.changeVassalTradingCount(iChange);
+			break;
+		case TRAIT_ABILITY_MAP_TRADING:
+			kTeam.changeMapTradingCount(iChange);
+			break;
+		case TRAIT_ABILITY_TECH_TRADING:
+			kTeam.changeTechTradingCount(iChange);
+			break;
+		case TRAIT_ABILITY_GOLD_TRADING:
+			kTeam.changeGoldTradingCount(iChange);
+			break;
+		case TRAIT_ABILITY_BRIDGE_BUILDING:
+			kTeam.changeBridgeBuildingCount(iChange);
+			break;
+		case TRAIT_ABILITY_IRRIGATION:
+			kTeam.changeIrrigationCount(iChange);
+			break;
+		case TRAIT_ABILITY_IGNORE_IRRIGATION:
+			kTeam.changeIgnoreIrrigationCount(iChange);
+			break;
+		case TRAIT_ABILITY_WATER_WORK:
+			kTeam.changeWaterWorkCount(iChange);
+			break;
+		case TRAIT_ABILITY_EXTRA_WATER_SEE_FROM:
+			kTeam.changeExtraWaterSeeFromCount(iChange);
+			break;
+		case TRAIT_ABILITY_RIVER_TRADE:
+			kTeam.changeRiverTradeCount(iChange);
+			break;
+		default:
+			FAssertMsg(false, "A trait ability without its effect in processTraitAbilities");
+			break;
+		}
+	}
+
+	for (iI = 0; iI < NUM_DOMAIN_TYPES; iI++)
+	{
+		if (kTrait.getDomainExtraMoves(iI) != 0)
+		{
+			kTeam.changeExtraMoves((DomainTypes)iI, kTrait.getDomainExtraMoves(iI) * iChange);
+		}
+	}
+
+	for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
+	{
+		if (kTrait.isCommerceFlexible(iI))
+		{
+			kTeam.changeCommerceFlexibleCount((CommerceTypes)iI, iChange);
+		}
+	}
+
+	changeFeatureProductionModifier(kTrait.getFeatureProductionModifier() * iChange);
 }
 
 bool CvPlayer::hasPrereqAndCivics(BuildingTypes eBuilding) const
@@ -1011,24 +1174,30 @@ bool CvPlayer::isCorporationTraitAllowed(CorporationTypes eCorporation) const
 }
 
 // A trait the player has says yes (added by this mod). False for an unused player slot (no leader)
-bool CvPlayer::hasTraitFlag(bool (CvTraitInfo::*pGetter)() const) const
+// The first trait (by number) the player has with the flag, or NO_TRAIT (added by this mod)
+TraitTypes CvPlayer::findTraitWithFlag(bool (CvTraitInfo::*pGetter)() const) const
 {
 	int iI;
 
 	if (getLeaderType() == NO_LEADER)
 	{
-		return false;
+		return NO_TRAIT;
 	}
 
 	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
 	{
 		if ((GC.getTraitInfo((TraitTypes)iI).*pGetter)() && hasTrait((TraitTypes)iI))
 		{
-			return true;
+			return (TraitTypes)iI;
 		}
 	}
 
-	return false;
+	return NO_TRAIT;
+}
+
+bool CvPlayer::hasTraitFlag(bool (CvTraitInfo::*pGetter)() const) const
+{
+	return (findTraitWithFlag(pGetter) != NO_TRAIT);
 }
 
 bool CvPlayer::hasTraitFlag(bool (CvTraitInfo::*pGetter)(int) const, int iArg) const
@@ -1251,20 +1420,7 @@ int CvPlayer::getSummonDuration() const
 
 bool CvPlayer::isMaintainFeatures(FeatureTypes eFeature) const
 {
-	int iI;
-
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
-	{
-		if (hasTrait((TraitTypes)iI))
-		{
-			if (GC.getTraitInfo((TraitTypes)iI).isMaintainFeatures(eFeature))
-			{
-				return true;
-			}
-		}
-	}
-
-	return false;
+	return hasTraitFlag(&CvTraitInfo::isMaintainFeatures, eFeature);
 }
 
 // A trait keeps the building from becoming obsolete for this player (bIgnoreBuildingObsolescence,
@@ -2289,7 +2445,7 @@ void CvPlayer::claimLastReligion(ReligionTypes eSlotReligion)
 	pHolyCity = GC.getGameINLINE().getHolyCity(eReligion);
 	if (pHolyCity != NULL && pHolyCity->getOwnerINLINE() == getID())
 	{
-		doTraitPythonHook(TRAIT_PYHOOK_LAST_RELIGION_CLAIMED, pHolyCity, NO_PLAYER, false, false, NO_CORPORATION, 0, NO_CULTURELEVEL, NO_BUILDING, eReligion);
+		doTraitPythonHook(TRAIT_PYHOOK_LAST_RELIGION_CLAIMED, CvTraitHookArgs().addCity(pHolyCity).addInt(eReligion));
 	}
 }
 
@@ -3057,17 +3213,7 @@ void CvPlayer::doPeaceAnger()
 // of the turn when the player gains such a trait
 bool CvPlayer::isForbiddenCivic(CivicTypes eCivic) const
 {
-	int iI;
-
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
-	{
-		if (hasTrait((TraitTypes)iI) && GC.getTraitInfo((TraitTypes)iI).isForbiddenCivic(eCivic))
-		{
-			return true;
-		}
-	}
-
-	return false;
+	return hasTraitFlag(&CvTraitInfo::isForbiddenCivic, eCivic);
 }
 
 int CvPlayer::getMaxCities() const
@@ -3877,16 +4023,10 @@ bool CvPlayer::isLockedImprovement(ImprovementTypes eImprovement) const
 }
 
 // PyOnImprovementChanged of the traits (added by this mod): pPlot is a plot of this player, eOldImprovement and
-// eNewImprovement may be NO_IMPROVEMENT. The plot goes to Python as its coordinates
+// eNewImprovement may be NO_IMPROVEMENT
 void CvPlayer::doImprovementChangedPythonHook(const CvPlot* pPlot, ImprovementTypes eOldImprovement, ImprovementTypes eNewImprovement)
 {
-	std::vector<int> aiArgs;
-
-	aiArgs.push_back(pPlot->getX_INLINE());
-	aiArgs.push_back(pPlot->getY_INLINE());
-	aiArgs.push_back((int)eOldImprovement);
-	aiArgs.push_back((int)eNewImprovement);
-	callTraitPythonHook(TRAIT_PYHOOK_IMPROVEMENT_CHANGED, NULL, NULL, aiArgs);
+	doTraitPythonHook(TRAIT_PYHOOK_IMPROVEMENT_CHANGED, CvTraitHookArgs().addPlot(pPlot).addInt(eOldImprovement).addInt(eNewImprovement));
 }
 
 // NoTechProcesses of the traits (added by this mod): the cities can maintain the process without its tech
@@ -4181,54 +4321,24 @@ bool CvPlayer::isConquestStateReligion() const
 // ConquestReligionBuildings of the traits (added by this mod): see acquireCity
 bool CvPlayer::isConquestReligionBuilding(SpecialBuildingTypes eSpecialBuilding) const
 {
-	int iI;
-
 	if (eSpecialBuilding == NO_SPECIALBUILDING)
 	{
 		return false;
 	}
 
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
-	{
-		if (GC.getTraitInfo((TraitTypes)iI).isConquestReligionBuilding(eSpecialBuilding) && hasTrait((TraitTypes)iI))
-		{
-			return true;
-		}
-	}
-
-	return false;
+	return hasTraitFlag(&CvTraitInfo::isConquestReligionBuilding, eSpecialBuilding);
 }
 
 // NoTechCivics of the traits (added by this mod): the player can adopt the civic without its tech
 bool CvPlayer::isNoTechCivic(CivicTypes eCivic) const
 {
-	int iI;
-
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
-	{
-		if (GC.getTraitInfo((TraitTypes)iI).isNoTechCivic(eCivic) && hasTrait((TraitTypes)iI))
-		{
-			return true;
-		}
-	}
-
-	return false;
+	return hasTraitFlag(&CvTraitInfo::isNoTechCivic, eCivic);
 }
 
 // NoAnarchyCivics of the traits (added by this mod): changing to the civic causes no anarchy
 bool CvPlayer::isNoAnarchyCivic(CivicTypes eCivic) const
 {
-	int iI;
-
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
-	{
-		if (GC.getTraitInfo((TraitTypes)iI).isNoAnarchyCivic(eCivic) && hasTrait((TraitTypes)iI))
-		{
-			return true;
-		}
-	}
-
-	return false;
+	return hasTraitFlag(&CvTraitInfo::isNoAnarchyCivic, eCivic);
 }
 
 // NoAnarchyCivics of the traits (added by this mod): the change of the civic option only adopts civics of NoAnarchyCivics,

@@ -597,6 +597,12 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 	{
 		CvEventReporter::getInstance().unitKilled(this, ePlayer);
 
+		// PyOnUnitKilled of the traits of the killer (added by this mod): once, not for a unit that is already about to die
+		if (ePlayer != getOwnerINLINE() && !isDelayedDeath() && !s_bReplacingUnit && !gDLL->GetWorldBuilderMode() && GET_PLAYER(ePlayer).isAlive())
+		{
+			GET_PLAYER(ePlayer).doTraitPythonHook(TRAIT_PYHOOK_UNIT_KILLED, CvTraitHookArgs().addUnit(this).addInt(getOwnerINLINE()));
+		}
+
 		if (NO_UNIT != getLeaderUnitType())
 		{
 			for (int iI = 0; iI < MAX_PLAYERS; iI++)
@@ -615,6 +621,14 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 	if (!isDelayedDeath() && !s_bReplacingUnit && !gDLL->GetWorldBuilderMode() && GET_PLAYER(getOwnerINLINE()).isAlive() && getUnitInfo().getPyOnDeath()[0] != '\0')
 	{
 		doUnitPythonHook(false, ePlayer);
+	}
+
+	// PyOnUnitLost of the traits of the owner (added by this mod): once, like PyOnDeath of the unit (not for a unit already about
+	// to die, so not for the old unit of an upgrade: convert() kills it with a delay). Every way a unit ends (killed, disbanded,
+	// used up, captured). The unit is still on its plot
+	if (!isDelayedDeath() && !s_bReplacingUnit && !gDLL->GetWorldBuilderMode() && GET_PLAYER(getOwnerINLINE()).isAlive())
+	{
+		GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_UNIT_LOST, CvTraitHookArgs().addUnit(this).addInt(ePlayer));
 	}
 
 	if (bDelay)
@@ -1990,6 +2004,10 @@ void CvUnit::updateCombat(bool bQuick)
 
 			// report event to Python, along with some other key state
 			CvEventReporter::getInstance().combatResult(pDefender, this);
+
+			// PyOnCombatWon / PyOnCombatLost of the traits (added by this mod): the defender won, this attacker lost
+			GET_PLAYER(pDefender->getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_COMBAT_WON, CvTraitHookArgs().addUnit(pDefender).addUnit(this).addInt(0));
+			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_COMBAT_LOST, CvTraitHookArgs().addUnit(this).addUnit(pDefender).addInt(1));
 		}
 		else if (pDefender->isDead())
 		{
@@ -2020,6 +2038,10 @@ void CvUnit::updateCombat(bool bQuick)
 
 			// report event to Python, along with some other key state
 			CvEventReporter::getInstance().combatResult(this, pDefender);
+
+			// PyOnCombatWon / PyOnCombatLost of the traits (added by this mod): this attacker won, the defender lost
+			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_COMBAT_WON, CvTraitHookArgs().addUnit(this).addUnit(pDefender).addInt(1));
+			GET_PLAYER(pDefender->getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_COMBAT_LOST, CvTraitHookArgs().addUnit(pDefender).addUnit(this).addInt(0));
 
 			bool bAdvance = false;
 
@@ -6931,6 +6953,13 @@ bool CvUnit::pillage()
 	if (eTempImprovement != NO_IMPROVEMENT || eTempRoute != NO_ROUTE)
 	{
 		CvEventReporter::getInstance().unitPillage(this, eTempImprovement, eTempRoute, getOwnerINLINE());
+
+		// PyOnPillage of the traits of the pillager and PyOnPillaged of the traits of the owner of the plot (added by this mod)
+		GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_PILLAGE, CvTraitHookArgs().addUnit(this).addInt(eTempImprovement).addInt(eTempRoute).addInt(pPlot->getOwnerINLINE()));
+		if (pPlot->getOwnerINLINE() != NO_PLAYER && pPlot->getOwnerINLINE() != getOwnerINLINE())
+		{
+			GET_PLAYER(pPlot->getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_PILLAGED, CvTraitHookArgs().addPlot(pPlot).addInt(eTempImprovement).addInt(eTempRoute).addInt(getOwnerINLINE()));
+		}
 	}
 
 	return true;
@@ -8968,6 +8997,9 @@ void CvUnit::promote(PromotionTypes ePromotion, int iLeaderUnitId)
 	}
 
 	CvEventReporter::getInstance().unitPromoted(this, ePromotion);
+
+	// PyOnUnitPromoted of the traits of the owner (added by this mod): a promotion chosen by the player, not a free one
+	GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_UNIT_PROMOTED, CvTraitHookArgs().addUnit(this).addInt(ePromotion));
 }
 
 bool CvUnit::lead(int iUnitId)
