@@ -33555,10 +33555,10 @@
 			</DiplomacyMusicWar>
 		</LeaderHeadInfo>
 		<LeaderHeadInfo>
-			<Type>LEADER_ELEANOR</Type>
-			<Description>TXT_KEY_LEADER_ELEANOR</Description>
-			<Civilopedia>TXT_KEY_LEADER_ELEANOR_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_ELEANOR</ArtDefineTag>
+			<Type>LEADER_WAIFAR</Type>
+			<Description>TXT_KEY_LEADER_WAIFAR</Description>
+			<Civilopedia>TXT_KEY_LEADER_WAIFAR_PEDIA</Civilopedia>
+			<ArtDefineTag>ART_DEF_LEADER_WAIFAR</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>1</iBasePeaceWeight>

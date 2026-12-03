@@ -439,11 +439,11 @@
 			<BackgroundKFM>art/LeaderHeads/Mansa_Musa/Mansa_Musa_BG.kfm</BackgroundKFM>
 		</LeaderheadArtInfo>
 		<LeaderheadArtInfo>
-			<Type>ART_DEF_LEADER_ELEANOR</Type>
-			<Button>,Art/interface/LeaderHeads/Btn_LH_Mali_MansaMusa.dds,Art/Interface/Buttons/Charlemagne_Atlas.dds,5,4</Button>
-			<NIF>art/LeaderHeads/Charlemagne_Scenario/Eleanor.dds</NIF>
+			<Type>ART_DEF_LEADER_WAIFAR</Type>
+			<Button>,Art/interface/LeaderHeads/Btn_LH_Mali_MansaMusa.dds,Art/Interface/Buttons/Charlemagne_Atlas.dds,1,4</Button>
+			<NIF>art/LeaderHeads/Charlemagne_Scenario/Anglo_Saxon.dds</NIF>
 			<KFM>art/LeaderHeads/Zara Yaqob/Zara Yaqob.kfm</KFM>
-			<NoShaderNIF>art/LeaderHeads/Charlemagne_Scenario/Eleanor.dds</NoShaderNIF>
+			<NoShaderNIF>art/LeaderHeads/Charlemagne_Scenario/Anglo_Saxon.dds</NoShaderNIF>
 			<BackgroundKFM>art/LeaderHeads/Mansa_Musa/Mansa_Musa_BG.kfm</BackgroundKFM>
 		</LeaderheadArtInfo>
 		<LeaderheadArtInfo>

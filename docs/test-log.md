@@ -279,3 +279,4 @@
 - 2026-12-03: civ-design: LEADER_KING 2D portrait (two expressions on a copy of the BtS His Holiness nif, planes 3% taller to remove the red line at the top) and leader button; confirmed in game
 - 2026-12-03: civ-design: 12 unit buttons (own unit art defines per era, models kept) and 6 Hundred Schools specialist icons; city screen textures must be DXT3 (uncompressed RGBA32 crashed the city screen); confirmed in game
 - 2026-12-03: civ-design: spell buttons for SPELL_LIANHENG and the letters of marque (issue, return); confirmed in game
+- 2026-12-03: civ-design: Aquitaine leader changed from Eleanor to Waifer (LEADER_WAIFAR, Anglo_Saxon.dds of the Charlemagne scenario); name, art, button and pedia confirmed in game (pedia shown with a temporary change)
