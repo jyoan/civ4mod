@@ -86,11 +86,10 @@ SPECIALIST_CONFUCIUS / HAN_FEIZI / SUN_WU / MOZI / LAOZI / ZOU_YAN。C の肖像
 - `<Button>`: `Art/Interface/Buttons/Specialists/<Type>.dds`（ボタンの仕様どおり非圧縮）
 - `<Texture>`（都市画面の右側に 24×24 で出る）: `Art/Interface/MainScreen/CityScreen/<Type>.dds`。**64×64・DXT3・ミップマップなし（4,224 バイト）**。非圧縮の RGBA32 にすると、都市画面を開いた時点で強制終了する
 
-### E. 命令・呪文（ボタンが無い、または流用。諜報任務は元のゲームにも個別のアイコンが無いので作らない）
+### E. 命令・呪文（完了。諜報任務は元のゲームにも個別のアイコンが無いので作らない。COMMAND_CAST はボタンが表示されないので作らない）
 
 | Type | 今 | 図柄の案 |
 |---|---|---|
-| COMMAND_CAST | なし | 光る手 |
 | SPELL_LIANHENG | ProcessResearch | 結んだ紐（連衡） |
 | SPELL_ISSUE_LETTERS_OF_MARQUE | Sentry | 書状を渡す手 |
 | SPELL_RETURN_LETTERS_OF_MARQUE | Sentry | 破れた書状 |
@@ -120,7 +119,7 @@ SPECIALIST_CONFUCIUS / HAN_FEIZI / SUN_WU / MOZI / LAOZI / ZOU_YAN。C の肖像
 | 社会制度 | 2（完了） |
 | ユニット | 12（完了） |
 | 専門家 | 6（C から流用。完了） |
-| 命令・呪文 | 4 |
+| 命令・呪文 | 3（完了） |
 | 建設・プロジェクト・企業・資源 | 9（完了） |
 | 国王 | 2＋ボタン（完了） |
 | 合計（新しく描く枚数） | 約 60 |
@@ -208,7 +207,6 @@ UNIT_WANGARA_TRADER 以降の 5 つは、肖像の共通を使い、`bust` を `
 
 | Type | {subject} |
 |---|---|
-| COMMAND_CAST | an open hand emitting soft golden light |
 | SPELL_LIANHENG | two hands tied together with a red cord |
 | SPELL_ISSUE_LETTERS_OF_MARQUE | a hand giving a sealed parchment letter |
 | SPELL_RETURN_LETTERS_OF_MARQUE | a torn sealed parchment letter |

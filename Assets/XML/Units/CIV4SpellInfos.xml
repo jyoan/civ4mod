@@ -243,7 +243,7 @@
 			<bAllowAI>1</bAllowAI>
 			<iAIWeight>100</iAIWeight>
 			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
-			<Button>Art/Interface/Buttons/Process/ProcessResearch.dds</Button>
+			<Button>Art/Interface/Buttons/Spells/SPELL_LIANHENG.dds</Button>
 		</SpellInfo>
 		<SpellInfo>
 			<Type>SPELL_ISSUE_LETTERS_OF_MARQUE</Type>
@@ -255,7 +255,7 @@
 			<PyResult>pCaster.finishMoves()</PyResult>
 			<PyRequirement>reqNotHasPromotion(pCaster, 'PROMOTION_LETTERS_OF_MARQUE')</PyRequirement>
 			<AddPromotionType1>PROMOTION_LETTERS_OF_MARQUE</AddPromotionType1>
-			<Button>,Art/Interface/Buttons/Promotions/Sentry.dds,Art/Interface/Buttons/Promotions_Atlas.dds,5,6</Button>
+			<Button>Art/Interface/Buttons/Spells/SPELL_ISSUE_LETTERS_OF_MARQUE.dds</Button>
 		</SpellInfo>
 		<SpellInfo>
 			<Type>SPELL_RETURN_LETTERS_OF_MARQUE</Type>
@@ -266,7 +266,7 @@
 			<bBuffCasterOnly>1</bBuffCasterOnly>
 			<PyResult>pCaster.finishMoves()</PyResult>
 			<RemovePromotionType1>PROMOTION_LETTERS_OF_MARQUE</RemovePromotionType1>
-			<Button>,Art/Interface/Buttons/Promotions/Sentry.dds,Art/Interface/Buttons/Promotions_Atlas.dds,5,6</Button>
+			<Button>Art/Interface/Buttons/Spells/SPELL_RETURN_LETTERS_OF_MARQUE.dds</Button>
 		</SpellInfo>
 	</SpellInfos>
 </Civ4SpellInfos>
