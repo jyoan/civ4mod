@@ -106,7 +106,7 @@ SPECIALIST_CONFUCIUS / HAN_FEIZI / SUN_WU / MOZI / LAOZI / ZOU_YAN。今は偉�
 
 | 項目 | 内容 |
 |---|---|
-| LEADER_KING（宗主国の国王） | 512×512 の一枚絵。ジョージ 3 世の肖像のイメージ。ボタン（64×64）も同じ絵から作る |
+| LEADER_KING（宗主国の国王） | 完了。ジョージ 3 世の肖像のイメージの 2D の絵で、表情 2 枚（`Art/LeaderHeads/King/King_Happy.dds`・`King_Angry.dds`）を態度で切り替える。BtS の教皇の `HisHoliness.nif` を複製して使う（板を縦に 3% 伸ばし、画面上端の赤い線を消した）。ボタン（64×64）は `Art/Interface/Buttons/LeaderHeads/LEADER_KING.dds` |
 | シャルルマーニュのチーム文明（6） | 本体の `Charlemagne_Scenario`・`Charlemagne_Atlas.dds`・`FlagDECAL_*.dds` を、同じパスで Mod の `Assets/Art` にコピーして含める（英語版でも確実に表示させるため） |
 
 ## 枚数
@@ -119,7 +119,7 @@ SPECIALIST_CONFUCIUS / HAN_FEIZI / SUN_WU / MOZI / LAOZI / ZOU_YAN。今は偉�
 | 専門家 | 6（C から流用） |
 | 命令・呪文 | 4 |
 | 建設・プロジェクト・企業・資源 | 9 |
-| 国王 | 1＋ボタン |
+| 国王 | 2＋ボタン（完了） |
 | 合計（新しく描く枚数） | 約 60 |
 
 ## プロンプト
@@ -222,7 +222,11 @@ UNIT_WANGARA_TRADER 以降の 5 つは、肖像の共通を使い、`bust` を `
 
 VOC の組み文字は AI が崩すので、生成した絵に後から合成する。
 
-### G. 国王（512×512）
+### G. 国王（完了）
+
+- 形式: 512×512、DXT1、ミップマップなし（131,200 バイト）。2 枚は表情以外を完全に同じにする（透明度で混ぜて表示される）
+- 会話画面では縦に約 1.29 倍伸びて表示されるので、512×660 の縦長の絵を描いてから縦だけ縮めて 512×512 にする
+- ボタンは縦に縮める前の絵から作る
 
 - Positive: `oil painting portrait of a late 18th century British king, powdered white wig, red coronation robe with ermine collar, Order of the Garter sash, crown on a table beside him, half body, regal pose, Allan Ramsay style, dark background`
 - 縮小して 64×64 のボタンも作る
