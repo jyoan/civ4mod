@@ -294,3 +294,4 @@
 - 2026-12-03: ペディアの志向・指導者・文明のページで、`CvPediaTextWrap` が折り返した行が `•` の後ろにそろうことを確認（`TRAIT_TEST_GREAT_LEAP` の `Help` も名前の次の行に出る）
 - 2026-12-03: 国王と神聖ローマの 6 人（`AI_DIPLOCOMMENT_FIRST_CONTACT` の応答を `CIV4DiplomacyInfos.xml` に追加）の初対面のセリフが出ることを確認した（BtS の指導者には専用の応答だけがあり、ない指導者は空白になる）
 - 2026-12-03: 英語版（Steam の BtS 3.19）で `build.bat en` の DLL・`make_english.py` で変換した Python・`make_english_font.py` のフォントを入れた Mod（`tools\deploy_english.py` で配置）が、エラーなしで起動して動くことを確認した（日本語版と英語版で、置き換えている XML・流用画像は同一、違うのはフォントだけ）
+- 2026-12-03: `tools\package.py ja` で検証用データを外した配布物（リーダー 66→60、志向 146→119）を Mods に入れて起動し、エラーなしで動くことを確認した（文明の選択画面とゲーム開始が通る）。英語版の zip も同じ手順で作れ、日本語版との違いは DLL・Python 4 ファイル・フォントだけ
