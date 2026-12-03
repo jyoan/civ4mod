@@ -15768,7 +15768,8 @@ void CvPlayerAI::AI_calculateAverages() const
 			FAssert(m_aiAverageCommerceMultiplier[iI] > 0);	
 		}
 		m_iAverageGreatPeopleMultiplier /= iTotalPopulation;
-		FAssert(m_iAverageGreatPeopleMultiplier > 0);
+		// the average is a divisor (CvCityAI::AI_specialistValue): never 0 (crashed with a division by zero), added by this mod
+		m_iAverageGreatPeopleMultiplier = std::max(1, m_iAverageGreatPeopleMultiplier);
 	}
 	else
 	{
