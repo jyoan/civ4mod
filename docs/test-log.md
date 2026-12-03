@@ -234,3 +234,4 @@
 - 2026-12-03: `FeatureEffects/Routes`（`TRAIT_TEST_FEATURE_ROUTES`。検証用社会制度（森の道）の採用中だけ得る）で、森の中の資源が道路なしで使えることを確認した
 - 2026-12-03: 志向の Schema の `ElementType` の宣言を見出しごとに並べ直し、`TRAIT_TEST` に見出しのコメントを入れたあとも、XML のエラーなしで起動し、`TRAIT_TEST` の説明文が変わらないことを確認
 - 2026-12-03: ペディアの志向・指導者・文明のページで、`CvPediaTextWrap` が折り返した行が `•` の後ろにそろうことを確認（`TRAIT_TEST_GREAT_LEAP` の `Help` も名前の次の行に出る）
+- 2026-12-03: 英語版（Steam の BtS 3.19）で `build.bat en` の DLL・`make_english.py` で変換した Python・`make_english_font.py` のフォントを入れた Mod（`tools\deploy_english.py` で配置）が、エラーなしで起動して動くことを確認した（日本語版と英語版で、置き換えている XML・流用画像は同一、違うのはフォントだけ）

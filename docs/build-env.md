@@ -17,6 +17,9 @@ CLAUDE.md の「ビルド」「配置」の補足。ビルドや配置で困っ�
 
 - DLL: `build.bat en`（`en rebuild`・`en clean` も可）。`Makefile` が `EDITION=EN` のとき `CYBERFRONT` を定義せず、出力を `CvGameCoreDLL\Release_en\` に分ける（日本語版の `Release\` と上書きし合わない）。`Assets\` へのコピーも配置もしない（日本語版 exe では動かない）。全ビルド約 2 分
 - Python: `tools\make_english.py`（Python 3、`-I` で実行）。`# >>> CYBERFRONT` と `# <<< CYBERFRONT` の間で、行頭が `#` の行（元の英語版の行）の `#` を外し、それ以外の行（日本語版で足した行）を捨てる。`--check` は囲みの対応だけを調べる。`python -I tools\make_english.py OUT_DIR` は、変更したファイルだけを `OUT_DIR\Assets\Python\...` に書く
+- フォント: `tools\make_english_font.py`。英語版の `GameFont.tga`・`GameFont_75.tga` は日本語版と少し違う（狭い範囲）。Mod が足したシンボルは別の範囲なので、英語版のシートに、Mod が変えたピクセル（Mod と日本語版の元ファイルの差）だけを貼り込んで作る。範囲が重なったら失敗にする
+- 英語版の Mod フォルダへの配置: `python -I tools\deploy_english.py "<英語版の Beyond the Sword フォルダ>"`。`Assets\` を一時フォルダに複製し、Python・フォント・DLL を英語版に差し替えて、`<英語版>\Mods\<MODNAME>\` へミラー同期する（先に `build.bat en`）。起動は `tools\launch.ps1 -EnglishBts "<同じフォルダ>"`
+- 英語版の環境（Steam）: `C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization IV Beyond the Sword\Beyond the Sword`。日本語版の元ファイルとの比較（2026-12-03）: Python は変換後に英語版と一致（この Mod が使うファイルはすべて）、置き換えている XML 37 ファイルは日本語版と英語版で同一、流用している画像も同一、違うのはフォントだけ
 - 英語版の Python は git に入れず、配布物を作るときに生成する。この Mod が足した行は囲みの外にあるので、そのまま残る
 - 未確認: 英語版 3.19 の元ファイルが、囲み以外の部分でも日本語版と違うかどうか（英語版のファイルがないと確かめられない）。英語版 exe での動作確認は、英語版の環境かテスターが必要
 
