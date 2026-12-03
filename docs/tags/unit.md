@@ -63,3 +63,14 @@
 - 傑作の文化の量と文化の更新のタイマーは BtS のまま。
 - ユニットの説明（ペディア・生産の候補）の傑作の行の下に `TXT_KEY_UNIT_GREAT_WORK_OCCUPATION`（「大作は反乱を終わらせず、反乱の期間を N ターン短くする」）。
 - 偉人の 3 つの任務（`iBaseHurry`・`iBaseTrade`・`iGreatWorkCulture`）は BtS でも偉人かどうかを見ないので、値を書けば労働者など偉人でないユニットも使える（新しいコードは不要）。
+
+### `UnitInfo/iCostGrowthPercent`・`UnitInfo/CostGrowthUnitClasses`
+
+- ファイル: `CIV4UnitInfos.xml`
+- 2026-12-03（中国の諸子百家の 7 人）。
+- `CostGrowthUnitClasses` に書いたユニットクラスのユニットを都市で完成させるたびに、このユニットの生産コストが `iCostGrowthPercent`% ずつ**複利**で増える（50 なら 60、90、135…）。`CvPlayer::getProductionNeeded(UnitTypes)`。
+- 数えるのはプレイヤーごとの「都市で完成させた数」（`CvPlayer::m_paiUnitClassTrained`、`CvCity::popOrder`）。死んだり定住したりしても減らない。イベント・呪文・買収などで得たユニットは数えない。
+- 世界ユニット（`iMaxGlobalInstances` 1）のようにクラスごとに 1 体しか作れないユニットを、まとめて 1 つの系列として数えるためのタグ（`iInstanceCostModifier` は今いる数なのでこの用途に使えない）。
+- ユニットの説明（ペディア・生産の候補）に `TXT_KEY_UNIT_COST_GROWTH`（「作るたびにコストが 50% ずつ増える（複利）」）。
+- セーブ: `CvPlayer` `uiFlag=23`。キャッシュ: `CvUnitInfo` `uiFlag=8`。
+- Python: `CvUnitInfo.getCostGrowthPercent()`

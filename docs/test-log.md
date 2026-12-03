@@ -225,3 +225,4 @@
 - 2026-11-29: ゲームオプション「旧志向」（`ClassicTrait`。検証用志向が検証用志向（旧）に置き換わる）・「文明志向オフ」・「指導者志向オフ」（検証用指導者（海）の志向が消え、AI の基本志向は残る）と、文明・指導者を選ぶ画面の志向の一覧、オプションなしのゲームが今までどおりであることをゲーム内で確認した
 - 2026-11-29: 文明・指導者を選ぶ画面の志向の一覧が、ゲームオプションに関係なく XML のまますべて出ることを確認した（連動させると前回のゲームのオプションの状態が出たので戻した）
 - 2026-11-30: 国家遺産の数（`NationalWonderMaxChanges`。紫禁城を 3 つ）、他国の首都だった都市の生産（`FormerCapitalBuildingProductionModifiers`）、奪われた都市への攻撃（`ConditionalCombat/iConqueredCityAttack`）、解放の見返り（`Liberation`。大将軍と態度。都市圏に敵ユニットがいると解放先なしになることも）をゲーム内で確認した
+- 2026-12-03: unit iCostGrowthPercent / CostGrowthUnitClasses (test school A and B: the cost went from 16 to 24 after building one, compounding x1.5); confirmed in game

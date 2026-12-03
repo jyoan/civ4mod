@@ -76,6 +76,7 @@ CvPlayer::CvPlayer()
 	m_paiFeatureHappiness = NULL;
 	m_paiUnitClassCount = NULL;
 	m_paiUnitClassMaking = NULL;
+	m_paiUnitClassTrained = NULL;
 	m_paiBuildingClassCount = NULL;
 	m_paiBuildingClassMaking = NULL;
 	m_paiHurryCount = NULL;
@@ -303,6 +304,7 @@ void CvPlayer::uninit()
 	SAFE_DELETE_ARRAY(m_paiFeatureHappiness);
 	SAFE_DELETE_ARRAY(m_paiUnitClassCount);
 	SAFE_DELETE_ARRAY(m_paiUnitClassMaking);
+	SAFE_DELETE_ARRAY(m_paiUnitClassTrained);
 	SAFE_DELETE_ARRAY(m_paiBuildingClassCount);
 	SAFE_DELETE_ARRAY(m_paiBuildingClassMaking);
 	SAFE_DELETE_ARRAY(m_paiHurryCount);
@@ -715,10 +717,13 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 		m_paiUnitClassCount = new int [GC.getNumUnitClassInfos()];
 		FAssertMsg(m_paiUnitClassMaking==NULL, "about to leak memory, CvPlayer::m_paiUnitClassMaking");
 		m_paiUnitClassMaking = new int [GC.getNumUnitClassInfos()];
+		FAssertMsg(m_paiUnitClassTrained==NULL, "about to leak memory, CvPlayer::m_paiUnitClassTrained");
+		m_paiUnitClassTrained = new int [GC.getNumUnitClassInfos()];
 		for (iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
 		{
 			m_paiUnitClassCount[iI] = 0;
 			m_paiUnitClassMaking[iI] = 0;
+			m_paiUnitClassTrained[iI] = 0;
 		}
 
 		FAssertMsg(m_paiBuildingClassCount==NULL, "about to leak memory, CvPlayer::m_paiBuildingClassCount");
@@ -7407,6 +7412,23 @@ int CvPlayer::getProductionNeeded(UnitTypes eUnit) const
 	iProductionNeeded *= 100 + getUnitClassCount(eUnitClass) * GC.getUnitClassInfo(eUnitClass).getInstanceCostModifier();
 	iProductionNeeded /= 100;
 
+	// iCostGrowthPercent of the unit (added by this mod): x(100 + percent)% for every unit of CostGrowthUnitClasses completed
+	if (GC.getUnitInfo(eUnit).getCostGrowthPercent() != 0)
+	{
+		const std::vector<int>& aiClasses = GC.getUnitInfo(eUnit).getCostGrowthUnitClassesVector();
+		int iTrained = 0;
+		int iGrowth;
+		for (iGrowth = 0; iGrowth < (int)aiClasses.size(); iGrowth++)
+		{
+			iTrained += getUnitClassTrained((UnitClassTypes)aiClasses[iGrowth]);
+		}
+		for (iGrowth = 0; iGrowth < iTrained; iGrowth++)
+		{
+			iProductionNeeded *= 100 + GC.getUnitInfo(eUnit).getCostGrowthPercent();
+			iProductionNeeded /= 100;
+		}
+	}
+
 	iProductionNeeded *= GC.getDefineINT("UNIT_PRODUCTION_PERCENT");
 	iProductionNeeded /= 100;
 
@@ -13257,6 +13279,22 @@ bool CvPlayer::isUnitClassMaxedOut(UnitClassTypes eIndex, int iExtra) const
 }
 
 
+// The number of units of the class this player has completed in its cities, also those that are dead or settled. Used by
+// iCostGrowthPercent of the units (added by this mod)
+int CvPlayer::getUnitClassTrained(UnitClassTypes eIndex) const
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < GC.getNumUnitClassInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
+	return m_paiUnitClassTrained[eIndex];
+}
+
+void CvPlayer::changeUnitClassTrained(UnitClassTypes eIndex, int iChange)
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < GC.getNumUnitClassInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
+	m_paiUnitClassTrained[eIndex] += iChange;
+}
+
 void CvPlayer::changeUnitClassCount(UnitClassTypes eIndex, int iChange)
 {
 	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
@@ -18949,6 +18987,12 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	{
 		pStream->Read(MAX_PLAYERS, m_aiLiberationAttitude);
 	}
+
+	// m_paiUnitClassTrained for iCostGrowthPercent of the units (uiFlag 23). Older saves: none (reset)
+	if (uiFlag > 22)
+	{
+		pStream->Read(GC.getNumUnitClassInfos(), m_paiUnitClassTrained);
+	}
 }
 
 //
@@ -18959,7 +19003,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 22;	// 22: m_aiLiberationAttitude. 21: m_bFoundingOverlordDone, m_eFoundingOverlord, m_iIndependenceState, m_iIndependenceWarTurn and m_iLastTributeDemandTurn. 20: m_aiAttitudeCombatCount. 19: m_paiTraitCounter. 18: m_bFoundingVassalDone, m_bFoundingVassal and m_eAIHandicap. 17: m_aiExploredPlotCount and m_aiExplorationRemainder. 16: the civic slots after slot 0 (m_paeCivics). 2: FEAT_GLOBAL_SPELL, 3: m_paiFreeTraitCount, 4: m_paiConditionalTraitCount, 5: m_paiBuildingClassExtraCommerce, 6: m_iPeaceAngerTimes100, 7: m_iNumUnitsKilled and m_iNumCitiesConquered, 8: m_paiSpecialistTypeExtraCommerce, 9: m_iRevolutionAnarchyTurns and m_iAnarchyTurnsSpent, 10: m_paiLearnedUnit and m_paiLearnedBuilding, 11: m_abCityConqueredBy, 12: m_paiTraitTurns, 13: m_eLastConqueror, 14: m_iRandomBasicTraitTurn and m_paiRandomBasicTrait, 15: m_abFriendlyTraitGainedFrom (added by this mod)
+	uint uiFlag = 23;	// 23: m_paiUnitClassTrained. 22: m_aiLiberationAttitude. 21: m_bFoundingOverlordDone, m_eFoundingOverlord, m_iIndependenceState, m_iIndependenceWarTurn and m_iLastTributeDemandTurn. 20: m_aiAttitudeCombatCount. 19: m_paiTraitCounter. 18: m_bFoundingVassalDone, m_bFoundingVassal and m_eAIHandicap. 17: m_aiExploredPlotCount and m_aiExplorationRemainder. 16: the civic slots after slot 0 (m_paeCivics). 2: FEAT_GLOBAL_SPELL, 3: m_paiFreeTraitCount, 4: m_paiConditionalTraitCount, 5: m_paiBuildingClassExtraCommerce, 6: m_iPeaceAngerTimes100, 7: m_iNumUnitsKilled and m_iNumCitiesConquered, 8: m_paiSpecialistTypeExtraCommerce, 9: m_iRevolutionAnarchyTurns and m_iAnarchyTurnsSpent, 10: m_paiLearnedUnit and m_paiLearnedBuilding, 11: m_abCityConqueredBy, 12: m_paiTraitTurns, 13: m_eLastConqueror, 14: m_iRandomBasicTraitTurn and m_paiRandomBasicTrait, 15: m_abFriendlyTraitGainedFrom (added by this mod)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iStartingX);
@@ -19414,6 +19458,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 
 	// Liberation of the traits (uiFlag 22, added by this mod)
 	pStream->Write(MAX_PLAYERS, m_aiLiberationAttitude);
+	pStream->Write(GC.getNumUnitClassInfos(), m_paiUnitClassTrained);
 }
 
 void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThreshold, bool bIncrementExperience, int iX, int iY)

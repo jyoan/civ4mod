@@ -7308,6 +7308,13 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 		}
 	}
 
+	// iCostGrowthPercent (added by this mod)
+	if (GC.getUnitInfo(eUnit).getCostGrowthPercent() != 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_COST_GROWTH", GC.getUnitInfo(eUnit).getCostGrowthPercent()));
+	}
+
 
 	if (GC.getUnitInfo(eUnit).getEspionagePoints() > 0)
 	{

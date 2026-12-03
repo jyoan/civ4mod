@@ -5353,6 +5353,7 @@ m_iPrereqPopulation(0),
 m_iStationedAttitudeChange(0),
 m_iUpgradeDiscount(0),
 m_iGreatWorkOccupationTurns(0),
+m_iCostGrowthPercent(0),
 m_iPrereqCultureLevel(NO_CULTURELEVEL),
 m_iGroupSize(0),
 m_iGroupDefinitions(0),
@@ -6135,6 +6136,18 @@ int CvUnitInfo::getUpgradeDiscount() const
 int CvUnitInfo::getGreatWorkOccupationTurns() const
 {
 	return m_iGreatWorkOccupationTurns;
+}
+
+// iCostGrowthPercent and CostGrowthUnitClasses (added by this mod): the production cost grows by the percent (compound) for
+// every unit of the listed unit classes the player has completed (CvPlayer::getProductionNeeded)
+int CvUnitInfo::getCostGrowthPercent() const
+{
+	return m_iCostGrowthPercent;
+}
+
+const std::vector<int>& CvUnitInfo::getCostGrowthUnitClassesVector() const
+{
+	return m_aiCostGrowthUnitClasses;
 }
 
 int CvUnitInfo::getPrereqCultureLevel() const
@@ -7279,13 +7292,22 @@ void CvUnitInfo::read(FDataStreamBase* stream)
 	{
 		stream->Read(&m_iGreatWorkOccupationTurns);
 	}
+
+	// uiFlag < 8: cache written before iCostGrowthPercent existed (added by this mod)
+	m_iCostGrowthPercent = 0;
+	m_aiCostGrowthUnitClasses.clear();
+	if (uiFlag > 7)
+	{
+		stream->Read(&m_iCostGrowthPercent);
+		readPrereqOrTraits(stream, m_aiCostGrowthUnitClasses);
+	}
 }
 
 void CvUnitInfo::write(FDataStreamBase* stream)
 {
 	CvHotkeyInfo::write(stream);
 
-	uint uiFlag=7;	// 1: PrereqOrTraits, 2: city prerequisites, 3: BonusAffinities, 4: Python hooks, 5: iStationedAttitudeChange, 6: iUpgradeDiscount, 7: iGreatWorkOccupationTurns (added by this mod)
+	uint uiFlag=8;	// 8: iCostGrowthPercent and CostGrowthUnitClasses, 1: PrereqOrTraits, 2: city prerequisites, 3: BonusAffinities, 4: Python hooks, 5: iStationedAttitudeChange, 6: iUpgradeDiscount, 7: iGreatWorkOccupationTurns (added by this mod)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iAIWeight);
@@ -7470,6 +7492,8 @@ void CvUnitInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iStationedAttitudeChange);
 	stream->Write(m_iUpgradeDiscount);
 	stream->Write(m_iGreatWorkOccupationTurns);
+	stream->Write(m_iCostGrowthPercent);
+	writePrereqOrTraits(stream, m_aiCostGrowthUnitClasses);
 }
 
 
@@ -7484,6 +7508,8 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iStationedAttitudeChange, "iStationedAttitudeChange");
 	pXML->GetChildXmlValByName(&m_iUpgradeDiscount, "iUpgradeDiscount");
 	pXML->GetChildXmlValByName(&m_iGreatWorkOccupationTurns, "iGreatWorkOccupationTurns");
+	pXML->GetChildXmlValByName(&m_iCostGrowthPercent, "iCostGrowthPercent");
+	readTypeList(pXML, "CostGrowthUnitClasses", m_aiCostGrowthUnitClasses);
 
 	CvString szTextVal;
 	if (!CvHotkeyInfo::read(pXML))

@@ -1548,6 +1548,15 @@
 		<Japanese>[ICON_BULLET]&#22823;&#20316;&#12399;&#21453;&#20081;&#12434;&#32066;&#12431;&#12425;&#12379;&#12378;&#12289;&#21453;&#20081;&#12398;&#26399;&#38291;&#12434; %d1 &#12479;&#12540;&#12531;&#30701;&#12367;&#12377;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_COST_GROWTH</Tag>
+		<English>[ICON_BULLET]Each one built raises the production cost of the next by %d1%% (compounding)</English>
+		<French>[ICON_BULLET]Each one built raises the production cost of the next by %d1%% (compounding)</French>
+		<German>[ICON_BULLET]Each one built raises the production cost of the next by %d1%% (compounding)</German>
+		<Italian>[ICON_BULLET]Each one built raises the production cost of the next by %d1%% (compounding)</Italian>
+		<Spanish>[ICON_BULLET]Each one built raises the production cost of the next by %d1%% (compounding)</Spanish>
+		<Japanese>[ICON_BULLET]&#20316;&#12427;&#12383;&#12403;&#12395;&#29983;&#29987;&#12467;&#12473;&#12488;&#12364; %d1%% &#12378;&#12388;&#22679;&#12360;&#12427;&#65288;&#35079;&#21033;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_STATIONED_ATTITUDE</Tag>
 		<English>[ICON_BULLET]While in a city of another civilization, its attitude toward us %D1</English>
 		<French>[ICON_BULLET]While in a city of another civilization, its attitude toward us %D1</French>
