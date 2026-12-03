@@ -3899,6 +3899,9 @@ void CvCity::hurry(HurryTypes eHurry)
 
 	// Python Event
 	CvEventReporter::getInstance().cityHurry(this, eHurry);
+
+	// PyOnCityHurry of the traits of the owner (added by this mod)
+	GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_CITY_HURRY, CvTraitHookArgs().addCity(this).addInt(eHurry));
 }
 
 
@@ -9126,6 +9129,9 @@ void CvCity::setCultureLevel(CultureLevelTypes eNewValue, bool bUpdatePlotGroups
 
 				// ONEVENT - Culture growth
 				CvEventReporter::getInstance().cultureExpansion(this, getOwnerINLINE());
+
+				// PyOnCultureExpansion of the traits of the owner (added by this mod)
+				GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_CULTURE_EXPANSION, CvTraitHookArgs().addCity(this).addInt(getCultureLevel()));
 				
 				//Stop Build Culture
 /************************************************************************************************/
@@ -12812,6 +12818,9 @@ void CvCity::setHasCorporation(CorporationTypes eIndex, bool bNewValue, bool bAn
 		{
 			// Python Event
 			CvEventReporter::getInstance().corporationSpread(eIndex, getOwnerINLINE(), this);
+
+			// PyOnCorporationSpread of the traits of the owner (added by this mod)
+			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_CORPORATION_SPREAD, CvTraitHookArgs().addCity(this).addInt(eIndex));
 		}
 		else
 		{
@@ -13233,6 +13242,9 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 
 			CvEventReporter::getInstance().unitBuilt(this, pUnit);
 
+			// PyOnUnitBuilt of the traits of the owner (added by this mod): a unit trained here, not one that is created otherwise
+			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_UNIT_BUILT, CvTraitHookArgs().addCity(this).addUnit(pUnit));
+
 			if (GC.getUnitInfo(eTrainUnit).getDomainType() == DOMAIN_AIR)
 			{
 				if (plot()->countNumAirUnits(getTeam()) > getAirUnitCapacity(getTeam()))
@@ -13311,6 +13323,20 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 			}
 			// PyOnBuildingBuilt of the traits of the owner (added by this mod): the same buildings as PyOnBuilt
 			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_BUILDING_BUILT, CvTraitHookArgs().addCity(this).addInt(eConstructBuilding));
+
+			// PyOnOtherWonderBuilt of the traits of the other players (added by this mod): the same buildings as PyOnBuildingBuilt,
+			// the wonders (world, team and national)
+			if (isLimitedWonderClass((BuildingClassTypes)GC.getBuildingInfo(eConstructBuilding).getBuildingClassType()))
+			{
+				int iHookPlayer;
+				for (iHookPlayer = 0; iHookPlayer < MAX_PLAYERS; iHookPlayer++)
+				{
+					if (iHookPlayer != getOwnerINLINE() && GET_PLAYER((PlayerTypes)iHookPlayer).isAlive())
+					{
+						GET_PLAYER((PlayerTypes)iHookPlayer).doTraitPythonHook(TRAIT_PYHOOK_OTHER_WONDER_BUILT, CvTraitHookArgs().addCity(this).addInt(eConstructBuilding).addInt(getOwnerINLINE()));
+					}
+				}
+			}
 
 			CvEventReporter::getInstance().buildingBuilt(this, eConstructBuilding);
 		}
@@ -13650,6 +13676,9 @@ void CvCity::doGrowth()
 
 			// ONEVENT - City growth
 			CvEventReporter::getInstance().cityGrowth(this, getOwnerINLINE());
+
+			// PyOnCityGrowth of the traits of the owner (added by this mod)
+			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_CITY_GROWTH, CvTraitHookArgs().addCity(this));
 		}
 	}
 	else if (getFood() < 0)

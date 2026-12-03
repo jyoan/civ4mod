@@ -1452,4 +1452,31 @@
 		<Spanish>Bld</Spanish>
 		<Japanese>&#24314;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_FEATURE_ROUTES</Tag>
+		<English>Test Trait (Feature Routes)</English>
+		<French>Test Trait (Feature Routes)</French>
+		<German>Test Trait (Feature Routes)</German>
+		<Italian>Test Trait (Feature Routes)</Italian>
+		<Spanish>Test Trait (Feature Routes)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#26862;&#12398;&#36947;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_FEATURE_ROUTES_SHORT</Tag>
+		<English>Rte</English>
+		<French>Rte</French>
+		<German>Rte</German>
+		<Italian>Rte</Italian>
+		<Spanish>Rte</Spanish>
+		<Japanese>&#36947;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_FEATURE_ROUTES</Tag>
+		<English>Test Civic (Feature Routes)</English>
+		<French>Test Civic (Feature Routes)</French>
+		<German>Test Civic (Feature Routes)</German>
+		<Italian>Test Civic (Feature Routes)</Italian>
+		<Spanish>Test Civic (Feature Routes)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#26862;&#12398;&#36947;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

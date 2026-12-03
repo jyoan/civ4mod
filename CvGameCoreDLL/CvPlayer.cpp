@@ -3410,6 +3410,8 @@ void CvPlayer::doTurn()
 	AI_doTurnPost();
 
 	CvEventReporter::getInstance().endPlayerTurn( GC.getGameINLINE().getGameTurn(),  getID());
+
+	doTraitPythonHook(TRAIT_PYHOOK_END_TURN);	// PyOnEndTurn (added by this mod)
 }
 
 
@@ -5523,6 +5525,9 @@ void CvPlayer::raze(CvCity* pCity)
 	// Report this event
 	CvEventReporter::getInstance().cityRazed(pCity, getID());
 
+	// PyOnCityRazed of the traits of the player that razes it (added by this mod): before the city is gone
+	doTraitPythonHook(TRAIT_PYHOOK_CITY_RAZED, CvTraitHookArgs().addCity(pCity).addInt(pCity->getPreviousOwner()));
+
 	disband(pCity);
 
 	updateConditionalTraits();	// iMinCities, iMaxCities, PrereqBuildingClass of ConditionalFreeTraits (added by this mod)
@@ -5898,6 +5903,7 @@ void CvPlayer::doRandomGoody(CvPlot* pPlot, CvUnit* pUnit)
 
 				// Python Event
 				CvEventReporter::getInstance().goodyReceived(getID(), pPlot, pUnit, eGoody);
+				doTraitPythonHook(TRAIT_PYHOOK_GOODY_RECEIVED, CvTraitHookArgs().addPlot(pPlot).addInt(eGoody));	// PyOnGoodyReceived (added by this mod)
 				break;
 			}
 		}
@@ -5990,6 +5996,7 @@ bool CvPlayer::launchChooseGoodyPopup(CvPlot* pPlot, CvUnit* pUnit)
 	{
 		receiveGoody(pPlot, eOnlyGoody, pUnit);
 		CvEventReporter::getInstance().goodyReceived(getID(), pPlot, pUnit, eOnlyGoody);
+		doTraitPythonHook(TRAIT_PYHOOK_GOODY_RECEIVED, CvTraitHookArgs().addPlot(pPlot).addInt(eOnlyGoody));	// PyOnGoodyReceived (added by this mod)
 		return true;
 	}
 
@@ -6040,6 +6047,7 @@ void CvPlayer::receiveChosenGoody(int iPlotIndex, int iUnitID, GoodyTypes eGoody
 	{
 		receiveGoody(pPlot, eGoody, pUnit);
 		CvEventReporter::getInstance().goodyReceived(getID(), pPlot, pUnit, eGoody);
+		doTraitPythonHook(TRAIT_PYHOOK_GOODY_RECEIVED, CvTraitHookArgs().addPlot(pPlot).addInt(eGoody));	// PyOnGoodyReceived (added by this mod)
 	}
 	else
 	{
@@ -10002,6 +10010,8 @@ void CvPlayer::changeAnarchyTurns(int iChange)
 			if (isAnarchy())
 			{
 				gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MISC_REVOLUTION_HAS_BEGUN").GetCString(), "AS2D_REVOLTSTART", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
+
+				doTraitPythonHook(TRAIT_PYHOOK_ANARCHY_START);	// PyOnAnarchyStart (added by this mod)
 			}
 			else
 			{
@@ -10023,6 +10033,8 @@ void CvPlayer::changeAnarchyTurns(int iChange)
 					iGoldenAgeTimes100 = (iGoldenAgeTimes100 * std::max(0, 100 + getGoldenAgeModifier())) / 100;
 					changeGoldenAgeTurns(std::max(1, (iGoldenAgeTimes100 + 50) / 100));
 				}
+
+				doTraitPythonHook(TRAIT_PYHOOK_ANARCHY_END);	// PyOnAnarchyEnd (added by this mod)
 			}
 
 			if (getID() == GC.getGameINLINE().getActivePlayer())
@@ -12407,6 +12419,9 @@ void CvPlayer::setLastStateReligion(ReligionTypes eNewValue)
 
 			// Python Event
 			CvEventReporter::getInstance().playerChangeStateReligion(getID(), eNewValue, eOldReligion);
+
+			// PyOnStateReligionChanged (added by this mod): eReligion and iOldReligion are -1 for no state religion
+			doTraitPythonHook(TRAIT_PYHOOK_STATE_RELIGION_CHANGED, CvTraitHookArgs().addInt(eNewValue).addInt(eOldReligion));
 		}
 	}
 }

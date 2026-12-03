@@ -1385,6 +1385,28 @@
 		<element type="LakeYieldChanges" minOccurs="0"/>
 		<element type="LakeYieldChangesPerEra" minOccurs="0"/>
 	</ElementType>
+	<ElementType name="PyOnUnitBuilt" content="textOnly"/>
+	<ElementType name="PyOnUnitKilled" content="textOnly"/>
+	<ElementType name="PyOnUnitLost" content="textOnly"/>
+	<ElementType name="PyOnUnitPromoted" content="textOnly"/>
+	<ElementType name="PyOnPillage" content="textOnly"/>
+	<ElementType name="PyOnPillaged" content="textOnly"/>
+	<ElementType name="PyOnCombatWon" content="textOnly"/>
+	<ElementType name="PyOnCombatLost" content="textOnly"/>
+	<ElementType name="PyOnCityRazed" content="textOnly"/>
+	<ElementType name="PyOnCityGrowth" content="textOnly"/>
+	<ElementType name="PyOnCultureExpansion" content="textOnly"/>
+	<ElementType name="PyOnCityHurry" content="textOnly"/>
+	<ElementType name="PyOnVassalLost" content="textOnly"/>
+	<ElementType name="PyOnBecameVassal" content="textOnly"/>
+	<ElementType name="PyOnFreedFromMaster" content="textOnly"/>
+	<ElementType name="PyOnStateReligionChanged" content="textOnly"/>
+	<ElementType name="PyOnAnarchyStart" content="textOnly"/>
+	<ElementType name="PyOnAnarchyEnd" content="textOnly"/>
+	<ElementType name="PyOnEndTurn" content="textOnly"/>
+	<ElementType name="PyOnGoodyReceived" content="textOnly"/>
+	<ElementType name="PyOnOtherWonderBuilt" content="textOnly"/>
+	<ElementType name="PyOnCorporationSpread" content="textOnly"/>
 	<ElementType name="TraitInfo" content="eltOnly">
 		<!-- Basic -->
 		<element type="Type"/>
@@ -1632,6 +1654,28 @@
 		<element type="PyOnImprovementChanged" minOccurs="0"/>
 		<element type="PyOnLastReligionClaimed" minOccurs="0"/>
 		<element type="PyOnOtherReligionFounded" minOccurs="0"/>
+		<element type="PyOnUnitBuilt" minOccurs="0"/>
+		<element type="PyOnUnitKilled" minOccurs="0"/>
+		<element type="PyOnUnitLost" minOccurs="0"/>
+		<element type="PyOnUnitPromoted" minOccurs="0"/>
+		<element type="PyOnPillage" minOccurs="0"/>
+		<element type="PyOnPillaged" minOccurs="0"/>
+		<element type="PyOnCombatWon" minOccurs="0"/>
+		<element type="PyOnCombatLost" minOccurs="0"/>
+		<element type="PyOnCityRazed" minOccurs="0"/>
+		<element type="PyOnCityGrowth" minOccurs="0"/>
+		<element type="PyOnCultureExpansion" minOccurs="0"/>
+		<element type="PyOnCityHurry" minOccurs="0"/>
+		<element type="PyOnVassalLost" minOccurs="0"/>
+		<element type="PyOnBecameVassal" minOccurs="0"/>
+		<element type="PyOnFreedFromMaster" minOccurs="0"/>
+		<element type="PyOnStateReligionChanged" minOccurs="0"/>
+		<element type="PyOnAnarchyStart" minOccurs="0"/>
+		<element type="PyOnAnarchyEnd" minOccurs="0"/>
+		<element type="PyOnEndTurn" minOccurs="0"/>
+		<element type="PyOnGoodyReceived" minOccurs="0"/>
+		<element type="PyOnOtherWonderBuilt" minOccurs="0"/>
+		<element type="PyOnCorporationSpread" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="TraitInfos" content="eltOnly">
 		<element type="TraitInfo" maxOccurs="*"/>

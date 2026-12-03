@@ -4460,6 +4460,35 @@ void CvTeam::setVassal(TeamTypes eIndex, bool bNewValue, bool bCapitulated)
 		{
 			CvEventReporter::getInstance().vassalState(eIndex, getID(), bNewValue);
 
+			// PyOnBecameVassal and PyOnFreedFromMaster of the traits of the players of this team (the vassal), PyOnVassalLost of
+			// those of the master team eIndex (added by this mod)
+			{
+				int iHookPlayer;
+				for (iHookPlayer = 0; iHookPlayer < MAX_PLAYERS; iHookPlayer++)
+				{
+					CvPlayer& kHookPlayer = GET_PLAYER((PlayerTypes)iHookPlayer);
+					if (!kHookPlayer.isAlive())
+					{
+						continue;
+					}
+					if (kHookPlayer.getTeam() == getID())
+					{
+						if (bNewValue)
+						{
+							kHookPlayer.doTraitPythonHook(TRAIT_PYHOOK_BECAME_VASSAL, CvTraitHookArgs().addInt(eIndex).addInt(bCapitulated));
+						}
+						else
+						{
+							kHookPlayer.doTraitPythonHook(TRAIT_PYHOOK_FREED_FROM_MASTER, CvTraitHookArgs().addInt(eIndex));
+						}
+					}
+					else if (!bNewValue && kHookPlayer.getTeam() == eIndex)
+					{
+						kHookPlayer.doTraitPythonHook(TRAIT_PYHOOK_VASSAL_LOST, CvTraitHookArgs().addInt(getID()));
+					}
+				}
+			}
+
 			// PyOnVassalGained of the traits of the players of the master team eIndex (added by this mod): with this team
 			// (the vassal) and bCapitulated
 			if (bNewValue)

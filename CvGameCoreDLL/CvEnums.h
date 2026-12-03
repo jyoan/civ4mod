@@ -2828,7 +2828,29 @@ enum ImprovementLimitTypes
 	X(PLAYER_ELIMINATED, "PyOnPlayerEliminated") \
 	X(IMPROVEMENT_CHANGED, "PyOnImprovementChanged") \
 	X(LAST_RELIGION_CLAIMED, "PyOnLastReligionClaimed") \
-	X(OTHER_RELIGION_FOUNDED, "PyOnOtherReligionFounded")
+	X(OTHER_RELIGION_FOUNDED, "PyOnOtherReligionFounded") \
+	X(UNIT_BUILT, "PyOnUnitBuilt") \
+	X(UNIT_KILLED, "PyOnUnitKilled") \
+	X(UNIT_LOST, "PyOnUnitLost") \
+	X(UNIT_PROMOTED, "PyOnUnitPromoted") \
+	X(PILLAGE, "PyOnPillage") \
+	X(PILLAGED, "PyOnPillaged") \
+	X(COMBAT_WON, "PyOnCombatWon") \
+	X(COMBAT_LOST, "PyOnCombatLost") \
+	X(CITY_RAZED, "PyOnCityRazed") \
+	X(CITY_GROWTH, "PyOnCityGrowth") \
+	X(CULTURE_EXPANSION, "PyOnCultureExpansion") \
+	X(CITY_HURRY, "PyOnCityHurry") \
+	X(VASSAL_LOST, "PyOnVassalLost") \
+	X(BECAME_VASSAL, "PyOnBecameVassal") \
+	X(FREED_FROM_MASTER, "PyOnFreedFromMaster") \
+	X(STATE_RELIGION_CHANGED, "PyOnStateReligionChanged") \
+	X(ANARCHY_START, "PyOnAnarchyStart") \
+	X(ANARCHY_END, "PyOnAnarchyEnd") \
+	X(END_TURN, "PyOnEndTurn") \
+	X(GOODY_RECEIVED, "PyOnGoodyReceived") \
+	X(OTHER_WONDER_BUILT, "PyOnOtherWonderBuilt") \
+	X(CORPORATION_SPREAD, "PyOnCorporationSpread")
 
 enum TraitPythonHookTypes
 {

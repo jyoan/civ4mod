@@ -46,6 +46,12 @@
 - 前提の志向 `TRAIT_TEST`（検証用文明）、技術なし、`ReplacedCivic` が宗教の自由、選択肢は `CIVICOPTION_RELIGION`。
 - 社会制度自体は国教を許さない（`bStateReligion` 0）。採用している間は `FreeTraits` で `TRAIT_TEST_CIVIC_RULES`（志向の `CivicRules`）を得る。
 
+## `CIVIC_TEST_FEATURE_ROUTES`（検証用社会制度（森の道））
+
+- 複製元: 検証用社会制度（宗教の規則）（法律の区分に移し、`ReplacedCivic` は官僚制）
+- 前提の志向 `TRAIT_TEST`（検証用文明）、技術なし。ほかの値は 0。
+- 採用している間は `FreeTraits` で `TRAIT_TEST_FEATURE_ROUTES`（志向の `FeatureEffects/Routes`）を得る。
+
 ## `BUILDING_TEST` / `BUILDINGCLASS_TEST`（検証用建物）
 
 - 複製元: 兵舎

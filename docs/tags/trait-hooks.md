@@ -247,3 +247,50 @@
 - アップグレードした後のユニットも同じ扱い（`CvUnit::convert` が引き継ぐ）。
 - 大将軍が合流したユニットと同じく、倒されると全プレイヤーに「将軍が戦死」のメッセージ（`TXT_KEY_MISC_GENERAL_KILLED`）が出て、戦闘の演出と守るユニットの選択（同じ強さなら合流したユニットが後）も変わる。
 - 大将軍の昇進（`PROMOTION_LEADER`）は付けない（必要ならユニットの `FreePromotions` で付ける。BtS の大将軍の昇進は `iUpgradeDiscount` 100 で、アップグレードが無料になる）
+
+## `TraitInfo/PyOnUnitBuilt` ほか（ユニット・戦闘・略奪・昇進のフック）
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-03（段階 3）。BtS の Python イベント（`CvEventReporter`）が呼ばれる場所で、志向のフックを呼ぶ。式の書き方・名前は他のフックと同じ（`pPlayer`・`eTrait` と下の引数）。マルチプレイでも全員の PC で同じ順に呼ばれる。
+- `PyOnUnitBuilt`（`pCity`・`pUnit`）: 都市で訓練して出来上がったユニット（`CvCity::popOrder`。偉人の誕生・イベント・小屋・ほかの作り方は含まない）。
+- `PyOnUnitKilled`（`pUnit`・`iVictimOwner`）: 倒した側のフック。`pUnit` は倒された敵ユニットで、まだ消えていない（式を抜けると消える）。自分のユニットを自分で倒す・遅延した死の 2 度目・アップグレードによる置き換えは呼ばない。
+- `PyOnUnitLost`（`pUnit`・`iKiller`）: 自分のユニットが無くなるとき。倒された以外に、解散・使い切り（開拓者の都市建設・偉人の参加など）・捕獲も含む。`iKiller` は倒した側のプレイヤー（いなければ -1）。アップグレードによる置き換え（古いユニットは遅延して消される）、遅延した死の 2 度目、プレイヤーが死んだあと、ワールドビルダーでは呼ばない。`PyOnDeath`（ユニットの Python フック）と同じ時点で、ユニットはまだ地図の上にある（`pUnit.plot()` が使える）。
+- `PyOnUnitPromoted`（`pUnit`・`ePromotion`）: プレイヤーが昇進を選んだとき（`CvUnit::promote`）。志向や社会制度が与える無料の昇進（`setHasPromotion`）では呼ばない。
+- `PyOnPillage`（`pUnit`・`eImprovement`・`eRoute`・`iPlotOwner`）: 略奪した側。壊した施設・道がある略奪だけ。
+- `PyOnPillaged`（`pPlot`・`eImprovement`・`eRoute`・`iPillager`）: 略奪された側（タイルの持ち主が略奪した本人でないとき）。
+- `PyOnCombatWon`・`PyOnCombatLost`（`pUnit`・`pEnemy`・`bAttacker`）: 通常の戦闘（`CvUnit::resolveCombat`）の勝者・敗者のフック。`pUnit` はそのプレイヤーのユニット、`pEnemy` は相手、`bAttacker` は `pUnit` が攻撃側か。どちらもまだ生きている。爆撃・空爆・核は含まない。
+- Python の式から、倒された・負けたユニットの数値は読めるが、ユニットを動かす・消すのは避ける（戦闘の途中）。
+
+## `TraitInfo/PyOnCityRazed` ほか（都市のフック）
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-03（段階 3）。
+- `PyOnCityRazed`（`pCity`・`iPreviousOwner`）: 都市を破壊する側。都市が消える直前に呼ぶ（征服した都市を破壊するとき。`iPreviousOwner` はその前の持ち主で、-1 のこともある）。破壊された側は従来どおり `PyOnCityLost`。
+- `PyOnCityGrowth`（`pCity`）: 食料がたまって人口が増えたとき（`CvCity::doGrowth`。移民・緊急生産の人口は含まない）。
+- `PyOnCultureExpansion`（`pCity`・`iCultureLevel`）: 文化レベルが上がって国境が広がったとき。
+- `PyOnCityHurry`（`pCity`・`eHurry`）: 都市の緊急生産（人口・資金）。
+- `PyOnCorporationSpread`（`pCity`・`eCorporation`）: 都市に企業が広まったとき（本社の創設は `PyOnCorporationFounded`）。
+- `PyOnOtherWonderBuilt`（`pCity`・`eBuilding`・`iBuilder`）: 他のプレイヤーが世界遺産・チーム遺産・国家遺産を完成させたとき（`PyOnBuildingBuilt` と同じ作り方のもの）。作った本人には呼ばない。
+
+## `TraitInfo/PyOnVassalLost` ほか（外交・内政のフック）
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-03（段階 3）。
+- `PyOnVassalLost`（`iVassalTeam`）: 宗主国側。属国との関係が終わったとき（独立・解放・属国の消滅）。
+- `PyOnBecameVassal`（`iMasterTeam`・`bCapitulated`）: 属国側。宗主国に従ったとき（宗主国側は従来どおり `PyOnVassalGained`）。
+- `PyOnFreedFromMaster`（`iMasterTeam`）: 属国側。宗主国から離れたとき。
+- `PyOnStateReligionChanged`（`eReligion`・`iOldReligion`）: 国教が変わったとき（なしは -1）。
+- `PyOnAnarchyStart`・`PyOnAnarchyEnd`（引数なし）: 無政府状態が始まる・終わるとき（社会制度・国教の変更、スパイによるものも）。終わるときは無政府のあとの黄金時代の処理のあとに呼ぶ。
+- `PyOnEndTurn`（引数なし）: そのプレイヤーのターンの終わり（`CvPlayer::doTurn` の最後）。AI も呼ぶ。
+- `PyOnGoodyReceived`（`pPlot`・`eGoody`）: 小屋（村）の報酬を受け取ったとき。
+
+## `TraitInfo` の Python フックの一覧（2026-12-03 時点）
+
+- `PyOnGameStart`・`PyOnBeginTurn`・`PyOnEndTurn`・`PyOnGained`・`PyOnLost`
+- 都市: `PyOnCityFounded`・`PyOnCityAcquired`・`PyOnCityLost`・`PyOnCityRazed`・`PyOnCityGrowth`・`PyOnCultureExpansion`・`PyOnCityHurry`・`PyOnBuildingBuilt`・`PyOnProjectBuilt`・`PyOnOtherCityFounded`・`PyOnOtherWonderBuilt`
+- ユニット・戦闘: `PyOnUnitBuilt`・`PyOnUnitKilled`・`PyOnUnitLost`・`PyOnUnitPromoted`・`PyOnPillage`・`PyOnPillaged`・`PyOnCombatWon`・`PyOnCombatLost`・`PyOnGreatPersonBorn`・`PyOnGoodyReceived`
+- 宗教・企業: `PyOnReligionFounded`・`PyOnReligionSpread`・`PyOnLastReligionClaimed`・`PyOnOtherReligionFounded`・`PyOnStateReligionChanged`・`PyOnCorporationFounded`・`PyOnCorporationSpread`
+- 技術・時代・社会制度: `PyOnTechAcquired`・`PyOnEraChanged`・`PyOnCivicChanged`・`PyOnAnarchyStart`・`PyOnAnarchyEnd`・`PyOnGoldenAgeStart`・`PyOnGoldenAgeEnd`・`PyOnImprovementChanged`
+- 外交: `PyOnWarDeclared`・`PyOnPeaceMade`・`PyOnFirstContact`・`PyOnVassalGained`・`PyOnVassalLost`・`PyOnBecameVassal`・`PyOnFreedFromMaster`・`PyOnPlayerEliminated`・`PyOnCircumnavigated`
+- 追加の手順は `CvEnums.h` の `TRAIT_PYHOOK_LIST` のコメントのとおり（表に 1 行、`CvTraitInterface.py` の `HOOK_ARGUMENTS`、Schema、呼ぶ場所）。
+
