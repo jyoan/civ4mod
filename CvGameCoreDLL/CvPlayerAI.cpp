@@ -15768,8 +15768,8 @@ void CvPlayerAI::AI_calculateAverages() const
 			FAssert(m_aiAverageCommerceMultiplier[iI] > 0);	
 		}
 		m_iAverageGreatPeopleMultiplier /= iTotalPopulation;
-		// the average is a divisor (CvCityAI::AI_specialistValue): never 0 (crashed with a division by zero), added by this mod
-		m_iAverageGreatPeopleMultiplier = std::max(1, m_iAverageGreatPeopleMultiplier);
+		// 0 when every city has -100% or less (SPECIALIST_HAN_FEIZI in the only city): the callers check it (added by this mod)
+		FAssert(m_iAverageGreatPeopleMultiplier >= 0);
 	}
 	else
 	{

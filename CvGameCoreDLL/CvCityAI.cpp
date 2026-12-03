@@ -556,8 +556,17 @@ int CvCityAI::AI_specialistValue(SpecialistTypes eSpecialist, bool bAvoidGrowth,
                 iTempValue += ((iGreatPeopleRate * iBestSpreadValue));
             }
 		}
-		iTempValue *= 100;
-		iTempValue /= GET_PLAYER(getOwnerINLINE()).AI_averageGreatPeopleMultiplier();
+		// the average is 0 when no city of the player makes great people (iGreatPeopleRateModifier -100 of a specialist):
+		// then the points are worth nothing (this mod; BtS divided by zero)
+		if (GET_PLAYER(getOwnerINLINE()).AI_averageGreatPeopleMultiplier() > 0)
+		{
+			iTempValue *= 100;
+			iTempValue /= GET_PLAYER(getOwnerINLINE()).AI_averageGreatPeopleMultiplier();
+		}
+		else
+		{
+			iTempValue = 0;
+		}
 		
 		iTempValue /= (1 + iEmphasisCount);
 		iValue += iTempValue;
@@ -5261,8 +5270,13 @@ void CvCityAI::AI_updateBestBuild()
 	iCommerceMultiplier *= 100;
 	iCommerceMultiplier /= iProductionAdvantage;
 	
-	int iGreatPeopleAdvantage = 100 * getTotalGreatPeopleRateModifier();
-	iGreatPeopleAdvantage /= kPlayer.AI_averageGreatPeopleMultiplier();
+	// the average is 0 when no city of the player makes great people: no advantage (this mod; BtS divided by zero)
+	int iGreatPeopleAdvantage = 100;
+	if (kPlayer.AI_averageGreatPeopleMultiplier() > 0)
+	{
+		iGreatPeopleAdvantage = 100 * getTotalGreatPeopleRateModifier();
+		iGreatPeopleAdvantage /= kPlayer.AI_averageGreatPeopleMultiplier();
+	}
 	iGreatPeopleAdvantage = ((iGreatPeopleAdvantage * (iNumCities - 1) + 200) / (iNumCities + 1));
 	iGreatPeopleAdvantage += 200; //gpp multipliers are larger than others so lets not go overboard
 	iGreatPeopleAdvantage /= 3;
