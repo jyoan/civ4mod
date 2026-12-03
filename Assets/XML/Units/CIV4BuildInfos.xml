@@ -962,7 +962,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>,Art/Interface/Buttons/Builds/BuildFarm.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,3,7</Button>
+			<Button>Art/Interface/Buttons/Builds/BUILD_NILE_CANAL_NORTH.dds</Button>
 			<PrereqOrTraits>
 				<TraitType>TRAIT_NILE</TraitType>
 			</PrereqOrTraits>
@@ -988,7 +988,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>,Art/Interface/Buttons/Builds/BuildFarm.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,3,7</Button>
+			<Button>Art/Interface/Buttons/Builds/BUILD_NILE_CANAL_EAST.dds</Button>
 			<PrereqOrTraits>
 				<TraitType>TRAIT_NILE</TraitType>
 			</PrereqOrTraits>
@@ -1014,7 +1014,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>,Art/Interface/Buttons/Builds/BuildFarm.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,3,7</Button>
+			<Button>Art/Interface/Buttons/Builds/BUILD_NILE_CANAL_SOUTH.dds</Button>
 			<PrereqOrTraits>
 				<TraitType>TRAIT_NILE</TraitType>
 			</PrereqOrTraits>
@@ -1040,7 +1040,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>,Art/Interface/Buttons/Builds/BuildFarm.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,3,7</Button>
+			<Button>Art/Interface/Buttons/Builds/BUILD_NILE_CANAL_WEST.dds</Button>
 			<PrereqOrTraits>
 				<TraitType>TRAIT_NILE</TraitType>
 			</PrereqOrTraits>

@@ -275,3 +275,4 @@
 - 2026-11-30: 毛沢東の好みの社会制度を大躍進、徳川家康を鎖国に変えたことをゲーム内で確認した
 - 2026-12-03: civ-design の固有の昇進 32 個に専用のアイコン（`Art/Interface/Buttons/Promotions/<Type名>.dds`、非圧縮 DDS を単体パスで指定）が表示されることをゲーム内で確認した
 - 2026-12-03: civ-design: CIVIC_GREAT_LEAP and CIVIC_SAKOKU now use single-file button DDS (Buttons/Civics/), and PROMOTION_REVENGE_QUEEN icon was replaced; confirmed in game
+- 2026-12-03: civ-design: F-section buttons (Nile canal builds x4, Tordesillas project and violation building, VOC corporation and HQ building, famous horse bonus via own art defines), VOC font symbols and VOC HQ sign texture (CorporationHQ_VOC.nif); confirmed in game

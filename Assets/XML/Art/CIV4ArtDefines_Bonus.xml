@@ -396,5 +396,15 @@
 			<Button>,Art/Interface/Buttons/WorldBuilder/Music.dds,Art/Interface/Buttons/Warlords_Atlas_1.dds,6,13</Button>
 			<FontButtonIndex>42</FontButtonIndex>
 		</BonusArtInfo>
+		<BonusArtInfo>
+			<Type>ART_DEF_BONUS_FAMOUS_HORSE</Type>
+			<fScale>1.2</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
+			<NIF>Art/Terrain/Resources/Horse/Horse.nif</NIF>
+			<KFM>Art/Terrain/Resources/Horse/Horse.kfm</KFM>
+			<SHADERNIF>Art/Terrain/Resources/Horse/Horse_FX.nif</SHADERNIF>
+			<Button>Art/Interface/Buttons/Resources/BONUS_FAMOUS_HORSE.dds</Button>
+			<FontButtonIndex>3</FontButtonIndex>
+		</BonusArtInfo>
 	</BonusArtInfos>
 </Civ4ArtDefines>

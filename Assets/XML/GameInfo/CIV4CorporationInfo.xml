@@ -274,7 +274,7 @@
 			<YieldsProduced>
 				<iYieldProduced>0</iYieldProduced>
 			</YieldsProduced>
-			<Button>,Art/Interface/Buttons/TechTree/Corporation.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,2,6</Button>
+			<Button>Art/Interface/Buttons/Corporations/CORPORATION_VOC.dds</Button>
 			<MovieFile>NONE</MovieFile>
 			<MovieSound>NONE</MovieSound>
 			<Sound>AS2D_BUILD_BANK</Sound>

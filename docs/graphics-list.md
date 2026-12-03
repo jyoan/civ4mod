@@ -83,16 +83,10 @@
 
 SPECIALIST_CONFUCIUS / HAN_FEIZI / SUN_WU / MOZI / LAOZI / ZOU_YAN。今は偉人の専門家のアイコン（`MainScreen/CityScreen/Great_*.dds`）を流用している。C の肖像を縮小して使う。元のアイコンのサイズは、作る前に確かめる。
 
-### E. 諜報任務・命令・呪文（ボタンが無い、または流用）
+### E. 命令・呪文（ボタンが無い、または流用。諜報任務は元のゲームにも個別のアイコンが無いので作らない）
 
 | Type | 今 | 図柄の案 |
 |---|---|---|
-| ESPIONAGEMISSION_KILL_GREAT_PERSON | なし | 短剣と星 |
-| ESPIONAGEMISSION_KIDNAP_GREAT_PERSON | なし | 袋と星 |
-| ESPIONAGEMISSION_SUBVERT_CIVIC | なし | 割れた巻物 |
-| ESPIONAGEMISSION_SUBVERT_RELIGION | なし | 割れた聖印 |
-| ESPIONAGEMISSION_CHEKA_CITY_POISON_WATER | なし | 毒の瓶と井戸 |
-| ESPIONAGEMISSION_CHEKA_CITY_UNHAPPINESS | なし | 怒った顔とビラ |
 | COMMAND_CAST | なし | 光る手 |
 | SPELL_LIANHENG | ProcessResearch | 結んだ紐（連衡） |
 | SPELL_ISSUE_LETTERS_OF_MARQUE | Sentry | 書状を渡す手 |
@@ -123,10 +117,10 @@ SPECIALIST_CONFUCIUS / HAN_FEIZI / SUN_WU / MOZI / LAOZI / ZOU_YAN。今は偉�
 | 社会制度 | 2 |
 | ユニット | 12 |
 | 専門家 | 6（C から流用） |
-| 諜報任務・命令・呪文 | 10 |
+| 命令・呪文 | 4 |
 | 建設・プロジェクト・企業・資源 | 9 |
 | 国王 | 1＋ボタン |
-| 合計（新しく描く枚数） | 約 66 |
+| 合計（新しく描く枚数） | 約 60 |
 
 ## プロンプト
 
@@ -137,7 +131,7 @@ SDXL を想定している。共通の部分は固定し、`{subject}` だけを
 - Positive: `game icon, {subject}, single object, centered, bold silhouette, painterly, oil painting style, rich colors, dramatic rim lighting, dark vignette background, high contrast, readable at small size, no text, no border`
 - Negative: `text, letters, watermark, signature, frame, border, multiple objects, cluttered, busy background, photo, blurry, low contrast, cropped`
 - 設定の目安: 1024×1024、シードを固定する。気に入った 1 枚ができたら、それを参照にして残りを作る（IP-Adapter または img2img、denoise 0.5 前後）
-- 色の系統の目安: 昇進は赤みのある金、社会制度は青みのある灰、諜報任務は暗い緑、肖像は茶系。背景の色を分類ごとに揃えると、ゲーム内で見分けやすい
+- 色の系統の目安: 昇進は赤みのある金、社会制度は青みのある灰、肖像は茶系。背景の色を分類ごとに揃えると、ゲーム内で見分けやすい
 
 ### 共通（肖像のボタン・一枚絵）
 
@@ -207,16 +201,10 @@ SDXL を想定している。共通の部分は固定し、`{subject}` だけを
 
 UNIT_WANGARA_TRADER 以降の 5 つは、肖像の共通を使い、`bust` を `half body` に替える。
 
-### E. 諜報任務・命令・呪文
+### E. 命令・呪文
 
 | Type | {subject} |
 |---|---|
-| ESPIONAGEMISSION_KILL_GREAT_PERSON | a dagger stabbing a golden star |
-| ESPIONAGEMISSION_KIDNAP_GREAT_PERSON | a tied sack with a golden star glowing inside |
-| ESPIONAGEMISSION_SUBVERT_CIVIC | a torn parchment law scroll |
-| ESPIONAGEMISSION_SUBVERT_RELIGION | a cracked golden holy symbol |
-| ESPIONAGEMISSION_CHEKA_CITY_POISON_WATER | a green poison bottle over a stone well |
-| ESPIONAGEMISSION_CHEKA_CITY_UNHAPPINESS | scattered propaganda leaflets and an angry fist |
 | COMMAND_CAST | an open hand emitting soft golden light |
 | SPELL_LIANHENG | two hands tied together with a red cord |
 | SPELL_ISSUE_LETTERS_OF_MARQUE | a hand giving a sealed parchment letter |

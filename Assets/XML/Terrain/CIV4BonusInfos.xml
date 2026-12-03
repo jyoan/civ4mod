@@ -2099,7 +2099,7 @@
 			<Description>TXT_KEY_BONUS_FAMOUS_HORSE</Description>
 			<Civilopedia>TXT_KEY_BONUS_HORSE_PEDIA</Civilopedia>
 			<BonusClassType>BONUSCLASS_GENERAL</BonusClassType>
-			<ArtDefineTag>ART_DEF_BONUS_HORSE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BONUS_FAMOUS_HORSE</ArtDefineTag>
 			<TechReveal>TECH_ANIMAL_HUSBANDRY</TechReveal>
 			<TechCityTrade>TECH_ANIMAL_HUSBANDRY</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>

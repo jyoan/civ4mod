@@ -30627,7 +30627,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_TORDESILLAS_VIOLATION_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_TORDESILLAS_VIOLATION_PEDIA</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_COURTHOUSE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_TORDESILLAS_VIOLATION</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -30784,7 +30784,7 @@
 			<Civilopedia>TXT_KEY_CORPORATION_VOC_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CORPORATION_VOC_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CORPORATION_2</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_CORPORATION_VOC</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
