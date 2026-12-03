@@ -276,3 +276,4 @@
 - 2026-12-03: civ-design の固有の昇進 32 個に専用のアイコン（`Art/Interface/Buttons/Promotions/<Type名>.dds`、非圧縮 DDS を単体パスで指定）が表示されることをゲーム内で確認した
 - 2026-12-03: civ-design: CIVIC_GREAT_LEAP and CIVIC_SAKOKU now use single-file button DDS (Buttons/Civics/), and PROMOTION_REVENGE_QUEEN icon was replaced; confirmed in game
 - 2026-12-03: civ-design: F-section buttons (Nile canal builds x4, Tordesillas project and violation building, VOC corporation and HQ building, famous horse bonus via own art defines), VOC font symbols and VOC HQ sign texture (CorporationHQ_VOC.nif); confirmed in game
+- 2026-12-03: civ-design: LEADER_KING 2D portrait (two expressions on a copy of the BtS His Holiness nif, planes 3% taller to remove the red line at the top) and leader button; confirmed in game

@@ -478,5 +478,13 @@
 			<NoShaderNIF>art/LeaderHeads/Charlemagne_Scenario/Bavarian.dds</NoShaderNIF>
 			<BackgroundKFM>art/LeaderHeads/Mansa_Musa/Mansa_Musa_BG.kfm</BackgroundKFM>
 		</LeaderheadArtInfo>
+		<LeaderheadArtInfo>
+			<Type>ART_DEF_LEADER_KING</Type>
+			<Button>Art/Interface/Buttons/LeaderHeads/LEADER_KING.dds</Button>
+			<NIF>art/LeaderHeads/King/HisHoliness.nif</NIF>
+			<KFM>art/LeaderHeads/King/HisHoliness.kfm</KFM>
+			<NoShaderNIF>art/LeaderHeads/King/HisHoliness.nif</NoShaderNIF>
+			<BackgroundKFM>art/LeaderHeads/King/HisHoliness.kfm</BackgroundKFM>
+		</LeaderheadArtInfo>
 	</LeaderheadArtInfos>
 </Civ4ArtDefines>

@@ -32487,7 +32487,7 @@
 			<Type>LEADER_KING</Type>
 			<Description>TXT_KEY_LEADER_KING</Description>
 			<Civilopedia>TXT_KEY_LEADER_KING_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_VICTORIA</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_KING</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
