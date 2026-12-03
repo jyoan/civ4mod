@@ -501,7 +501,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 #### 神聖ローマ
 
 - 文明の帝国諸侯: `FoundingVassal` で参加するのを、ドイツ・フリードリッヒから、毎回ランダムな諸侯の文明に替える
-  - 諸侯は公式シナリオ「Charlemagne」から。絵は BtS 本体の Assets にある（`Art/Leaderheads/Charlemagne_Scenario/*.dds` の 2D の静止画、`Art/Interface/Buttons/Charlemagne_Atlas.dds`）ので、パスで参照してコピーしない。readme にクレジットを書く
+  - 諸侯は公式シナリオ「Charlemagne」から。絵は BtS 本体の Assets にある（`Art/Leaderheads/Charlemagne_Scenario/*.dds` の 2D の静止画、`Art/Interface/Buttons/Charlemagne_Atlas.dds`）。英語版でも確実に表示させるため、使う 13 ファイル（指導者の絵 6・アトラス・旗 6）を同じパスで Mod の `Assets/Art` にコピーした（2026-12-03）。readme にクレジットを書く
   - 候補: アウストラシア（シナリオの指導者がシャルルマーニュ本人）以外の公国すべて（ネウストリア・キルペリク1世、アキテーヌ・ワイファリウス、ブルグント・グンドバド、ランゴバルド・アルボイン、ザクセン、バイエルン）
   - 諸侯の文明: 選べず、ランダムの AI にもならない。文明の志向なし。指導者は毎回、BtS の基本志向から 1 つだけランダムに得る
   - AI 補正は省略可能にする（省略時はほかの AI と同じ）

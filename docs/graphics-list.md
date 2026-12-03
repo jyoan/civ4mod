@@ -109,7 +109,7 @@ SPECIALIST_CONFUCIUS / HAN_FEIZI / SUN_WU / MOZI / LAOZI / ZOU_YAN。C の肖像
 | 項目 | 内容 |
 |---|---|
 | LEADER_KING（宗主国の国王） | 完了。ジョージ 3 世の肖像のイメージの 2D の絵で、表情 2 枚（`Art/LeaderHeads/King/King_Happy.dds`・`King_Angry.dds`）を態度で切り替える。BtS の教皇の `HisHoliness.nif` を複製して使う（板を縦に 3% 伸ばし、画面上端の赤い線を消した）。ボタン（64×64）は `Art/Interface/Buttons/LeaderHeads/LEADER_KING.dds` |
-| シャルルマーニュのチーム文明（6） | 本体の `Charlemagne_Scenario`・`Charlemagne_Atlas.dds`・`FlagDECAL_*.dds` を、同じパスで Mod の `Assets/Art` にコピーして含める（英語版でも確実に表示させるため） |
+| シャルルマーニュのチーム文明（6） | 完了。本体の `Charlemagne_Scenario` の指導者の絵 6 枚（アキテーヌはワイファリウスで `Anglo_Saxon.dds`）・`Charlemagne_Atlas.dds`・`FlagDECAL_*.dds` 6 枚を、同じパスで Mod の `Assets/Art` にコピーした（英語版でも確実に表示させるため） |
 
 ## 枚数
 

@@ -280,3 +280,4 @@
 - 2026-12-03: civ-design: 12 unit buttons (own unit art defines per era, models kept) and 6 Hundred Schools specialist icons; city screen textures must be DXT3 (uncompressed RGBA32 crashed the city screen); confirmed in game
 - 2026-12-03: civ-design: spell buttons for SPELL_LIANHENG and the letters of marque (issue, return); confirmed in game
 - 2026-12-03: civ-design: Aquitaine leader changed from Eleanor to Waifer (LEADER_WAIFAR, Anglo_Saxon.dds of the Charlemagne scenario); name, art, button and pedia confirmed in game (pedia shown with a temporary change)
+- 2026-12-03: civ-design: Charlemagne scenario art used by the HRE princes (6 leader images, Charlemagne_Atlas.dds, 6 flags) copied into the mod; display unchanged in the Japanese edition
