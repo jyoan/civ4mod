@@ -60,7 +60,9 @@
 | CIVIC_GREAT_LEAP | State_Property | 溶鉱炉と赤い星 |
 | CIVIC_SAKOKU | Mercantilism | 閉じた港と出島 |
 
-### C. ユニットのボタン（3D は流用、ボタンだけ作る）
+### C. ユニットのボタン（完了。3D は流用、ボタンだけ作る）
+
+ボタンは `Art/Interface/Buttons/Units/<Type>.dds`。共有の ArtDefine は変えず、ユニットごとに専用の定義（時代でモデルが変わるものは `_EARLY`・`_MIDDLE`・`_LATE`）を複製して、ボタンだけを差し替えた。
 
 | Type | 3D の流用元 | 図柄の案 |
 |---|---|---|
@@ -70,18 +72,19 @@
 | UNIT_MOZI | 技術者 | 墨子の肖像 |
 | UNIT_LAOZI | 預言者 | 老子と牛 |
 | UNIT_ZOU_YAN | 科学者 | 鄒衍と陰陽 |
-| UNIT_ZHANG_YI | （未確認） | 張儀の肖像 |
+| UNIT_ZHANG_YI | 古代のスパイ / スパイ | 張儀の肖像 |
 | UNIT_WANGARA_TRADER | 商人 | 金の砂袋を持つ商人 |
 | UNIT_CHEKIST | 古代のスパイ | 黒い革コートの男 |
 | UNIT_PALADIN | 大将軍 | 騎士と剣 |
 | UNIT_AZTEC_MACEHUALLI | 労働者 | 鍬を持つ農民 |
 | UNIT_EXECUTIVE_VOC | ガレオン船 | VOC の旗の船 |
 
-ユニットのボタンは今も空欄にはならないので、優先度は低い。
+### D. 専門家（完了。6、都市画面のアイコン）
 
-### D. 専門家（6、都市画面のアイコン）
+SPECIALIST_CONFUCIUS / HAN_FEIZI / SUN_WU / MOZI / LAOZI / ZOU_YAN。C の肖像から作った。
 
-SPECIALIST_CONFUCIUS / HAN_FEIZI / SUN_WU / MOZI / LAOZI / ZOU_YAN。今は偉人の専門家のアイコン（`MainScreen/CityScreen/Great_*.dds`）を流用している。C の肖像を縮小して使う。元のアイコンのサイズは、作る前に確かめる。
+- `<Button>`: `Art/Interface/Buttons/Specialists/<Type>.dds`（ボタンの仕様どおり非圧縮）
+- `<Texture>`（都市画面の右側に 24×24 で出る）: `Art/Interface/MainScreen/CityScreen/<Type>.dds`。**64×64・DXT3・ミップマップなし（4,224 バイト）**。非圧縮の RGBA32 にすると、都市画面を開いた時点で強制終了する
 
 ### E. 命令・呪文（ボタンが無い、または流用。諜報任務は元のゲームにも個別のアイコンが無いので作らない）
 
@@ -113,12 +116,12 @@ SPECIALIST_CONFUCIUS / HAN_FEIZI / SUN_WU / MOZI / LAOZI / ZOU_YAN。今は偉�
 
 | 分類 | 枚数 |
 |---|---|
-| 昇進 | 32 |
-| 社会制度 | 2 |
-| ユニット | 12 |
-| 専門家 | 6（C から流用） |
+| 昇進 | 32（完了） |
+| 社会制度 | 2（完了） |
+| ユニット | 12（完了） |
+| 専門家 | 6（C から流用。完了） |
 | 命令・呪文 | 4 |
-| 建設・プロジェクト・企業・資源 | 9 |
+| 建設・プロジェクト・企業・資源 | 9（完了） |
 | 国王 | 2＋ボタン（完了） |
 | 合計（新しく描く枚数） | 約 60 |
 
