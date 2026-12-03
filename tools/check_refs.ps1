@@ -226,7 +226,7 @@ foreach ($rel in ($xmlFiles.Keys | Sort-Object)) {
 			}
 			continue
 		}
-		if ($prefixes.Contains($prefix) -and -not $defined.Contains($value)) {
+		if ($prefixes.Contains($prefix) -and -not $defined.Contains($value) -and -not $textTags.Contains($value)) {
 			if ($baseText.Contains($m.Value)) {
 				$inherited++
 			}
