@@ -14,7 +14,9 @@
 #      the text file CIV4GameText_ClaudeSample_Test.xml and the console helper Python\ct.py
 #   3. checks the result: no word TEST is left in the XML and in the code of the Python, and
 #      tools\check_refs.ps1 -Assets finds no error
-#   4. writes OUT.zip with the folder <MODNAME>\ (the mod name is MODNAME of build.bat) holding Assets\ and the .ini
+#   4. adds the modder manual of the edition (docs\manual\ja or docs\manual\en, as <MODNAME>\Manual\) when the branch has it,
+#      and checks it: the links between the chapters, and no name of the test data
+#   5. writes OUT.zip with the folder <MODNAME>\ (the mod name is MODNAME of build.bat) holding Assets\, Manual\ and the .ini
 #
 # Exit code: 0 = done, 1 = failed (no zip is written).
 
@@ -34,6 +36,11 @@ TAG = re.compile(r'<!--.*?-->|<\?.*?\?>|<(/?)([A-Za-z_][\w.-]*)[^>]*?(/?)>', re.
 COMMENT = re.compile(r'<!--.*?-->', re.S)
 # a one-line element whose value is a name, e.g. <TraitType>TRAIT_TEST</TraitType>
 REFERENCE = re.compile(r'(?m)^[ \t]*<(\w+)>([A-Z][A-Z0-9_]*)</\1>[ \t]*\r?$')
+
+# a name of the test data in the manual (TRAIT_TEST_FOO, TEST_FOO); the names of the base game that have the word are allowed
+MANUAL_TEST_NAME = re.compile(r'(?<![A-Za-z0-9])(?:[A-Z0-9]+_)*TEST(?:_[A-Z0-9]+)*(?![A-Za-z0-9])')
+MANUAL_ALLOWED_NAMES = ['REVOLT_TEST_PROB']
+MANUAL_LINK = re.compile(r'\]\(([^)#\s]+\.md)(?:#[^)\s]*)?\)')
 
 REMOVED_FILES = ['XML/Text/CIV4GameText_ClaudeSample_Test.xml', 'Python/ct.py']
 
@@ -155,12 +162,30 @@ def left_over(assets):
 	return found
 
 
+def check_manual(manual):
+	"""The problems of a staged manual folder: a link to a chapter that is missing, a name of the test data."""
+	found = []
+	names = set(os.listdir(manual))
+	for name in sorted(names):
+		if not name.endswith('.md'):
+			continue
+		text = open(os.path.join(manual, name), 'rb').read().decode('utf-8')
+		for target in MANUAL_LINK.findall(text):
+			if target not in names:
+				found.append('%s: the link to %s has no file' % (name, target))
+		for number, line in enumerate(text.splitlines(), 1):
+			for m in MANUAL_TEST_NAME.finditer(line):
+				if m.group(0) not in MANUAL_ALLOWED_NAMES:
+					found.append('%s line %d: %s' % (name, number, m.group(0)))
+	return found
+
+
 def git_state(repo):
 	def git(*arguments):
 		return subprocess.run(['git', '-C', repo] + list(arguments), capture_output=True, text=True).stdout.strip()
 	branch = git('branch', '--show-current')
 	commit = git('rev-parse', '--short', 'HEAD')
-	dirty = [l for l in git('status', '--porcelain', '--', 'Assets', 'CvGameCoreDLL', '*.ini').splitlines()
+	dirty = [l for l in git('status', '--porcelain', '--', 'Assets', 'CvGameCoreDLL', '*.ini', 'docs/manual').splitlines()
 		if not l.endswith('Assets/CvGameCoreDLL.dll')]
 	return branch, commit, dirty
 
@@ -224,6 +249,19 @@ def main(argv):
 				os.path.join(repo, 'tools', 'check_refs.ps1'), '-Bts', bts, '-Assets', assets]) != 0:
 			print('ERROR: check_refs found errors in the package')
 			return 1
+
+		manual = os.path.join(repo, 'docs', 'manual', edition)
+		if os.path.isdir(manual):
+			shutil.copytree(manual, os.path.join(stage, 'Manual'))
+			problems = check_manual(os.path.join(stage, 'Manual'))
+			if problems:
+				print('ERROR: problems in the manual:')
+				for line in problems:
+					print('  ' + line)
+				return 1
+			print('added the manual (%d files)' % len(os.listdir(os.path.join(stage, 'Manual'))))
+		else:
+			print('no manual in this branch (docs\\manual\\%s)' % edition)
 
 		if os.path.isfile(output):
 			os.remove(output)
