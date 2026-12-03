@@ -1,0 +1,291 @@
+# 志向のタグ: Python フックと条件
+
+志向は、ゲーム中に何かが起きたときに Python の式を実行できます（フック、`PyOn...`）。また、条件が成り立ったときにプレイヤーへ志向を与えることもできます（`ConditionalFreeTraits`）。この章では、フックと、フックの中で呼べる共通関数（`CvHookUtils.py`）、カウンターと期間つきの志向、条件を説明します。タグはすべて省略できます。スキーマは `CIV4CivilizationsSchema.xml`、志向は `CIV4TraitInfos.xml` にあります。
+
+タグとフックの使い分け: 1 つの文明だけが使う、出来事で 1 回起きる効果（都市の建設・獲得、技術、宣戦、ゲーム開始など）は、フックで書くのが簡単です。ゲーム中ずっと効く数値（産出・戦闘力・維持費・移動力など）、タイルごと・戦闘ごと・産出の計算のたびに呼ばれるもの（Python では重い）、許可を決めるもの、状態を保存するものは、ほかの章のタグにします。
+
+## フックの仕組み
+
+- フックは XML に書く Python の式です。`EntryPoints\CvTraitInterface.py` が評価します（呪文の `PyResult` と同じ方式）。Python 2.4 には条件式（`a if c else b`）がないので、`条件 and 処理(...)` と書きます。
+- その志向を持つプレイヤーごとに、志向の番号順に呼びます。社会制度・建物・技術が `FreeTraits` で与えた志向でも呼ばれます。
+- 式で使える名前: `pPlayer`（`CyPlayer`）、`eTrait`（志向の番号）、フックごとの引数（下の表）。`CvHookUtils.py` のすべての関数を、接頭辞なしで呼べます。`Cy` 型の引数（`pCity`・`pUnit`・`pPlot`）は、式が終わるとゲームが解放するので、保存しないでください。
+- 1 つのフックで 2 つのことをするには、タプルで書きます: `(addBuilding(pCity, 'BUILDINGCLASS_WALLS'), gainTraitForTurns(pPlayer, 'TRAIT_EXAMPLE', 3))`。
+- マルチプレイでは、どのフックも全員のコンピューターで同じ順に呼ばれます（`CvEventManager` のイベントと同じ）。乱数は `CyGame().getSorenRandNum(iNum, "reason")` を使います。
+- **フックの説明文は自動では出ません。** 効果の説明は志向の `Help` に書きます（元のゲームの志向のテキストは `[NEWLINE][SPACE][SPACE][ICON_BULLET]` で始まります）。
+- ゲームの初期化前とワールドビルダーでは、フックは呼ばれません（書いてあるものを除く）。
+- Python から式を読むには `CvTraitInfo.getPythonHookByTag('PyOnBeginTurn')`。
+
+```xml
+<PyOnBuildingBuilt>isBuildingClassIn(eBuilding, ['BUILDINGCLASS_GRANARY']) and pCity.changePopulation(1)</PyOnBuildingBuilt>
+```
+
+## フックの一覧
+
+表の「名前」は、`pPlayer`・`eTrait` のほかに式で使える名前です。
+
+### 時間とプレイヤー
+
+| フック | 呼ばれるとき | 名前 |
+|---|---|---|
+| `PyOnGameStart` | ゲーム開始時に 1 回（開始時の資金とユニットを配ったあと）。シナリオでは呼ばない（シナリオは開始時の配布がない）。開始時に持つ志向だけ（初期の社会制度・技術の `FreeTraits` と、`ConditionalFreeTraits` で与えた志向を含む）。`FoundingVassal` で参加した AI には呼ばない。 | なし |
+| `PyOnBeginTurn` | そのプレイヤーのターンの初め。 | なし |
+| `PyOnEndTurn` | そのプレイヤーのターンの終わり（AI も）。 | なし |
+| `PyOnGained` | ゲーム中にその志向を得たとき（`ConditionalFreeTraits` の条件、`FreeTraits`、期間つきの志向、Python）。 | なし |
+| `PyOnLost` | その志向を失ったとき。 | なし |
+
+`PyOnGained` と `PyOnLost` は、プレイヤーがその志向を持つようになった・持たなくなったときだけ呼ばれます。ゲーム開始時に持っている志向では呼ばれず、指導者・文明がすでに与えている志向をほかから得たときも呼ばれません。
+
+### 都市と建物
+
+| フック | 呼ばれるとき | 名前 |
+|---|---|---|
+| `PyOnCityFounded` | プレイヤーが都市を建設したあと。 | `pCity` |
+| `PyOnCityAcquired` | プレイヤーが都市を獲得したあと（征服・取引・文化）。征服した都市は、そのあとで破壊されることがある。 | `pCity`, `iOldOwner`, `bConquest`, `bTrade`（1 か 0） |
+| `PyOnCityLost` | プレイヤーが都市を失ったあと（征服・取引・文化）。元の持ち主が生きているときだけ。あとで破壊される都市でも呼ばれる。 | `pCity`（もう新しい持ち主の都市）, `iNewOwner`, `bConquest`, `bTrade`, `iPopulation`, `iCultureLevel`（征服で人口が 1 減る前の人口と、元の持ち主にとっての文化レベル） |
+| `PyOnCityRazed` | 都市を破壊する側。都市が消える直前に呼ぶ。 | `pCity`, `iPreviousOwner`（-1 のこともある） |
+| `PyOnOtherCityFounded` | **ほかのプレイヤー**が都市を建設したあと、生きているほかの全プレイヤー（蛮族も含む）について呼ぶ。 | `pCity`（建てたプレイヤーは `pCity.getOwner()`） |
+| `PyOnCityGrowth` | 食料がたまって人口が増えたとき（移民・緊急生産の人口は含まない）。 | `pCity` |
+| `PyOnCultureExpansion` | 文化レベルが上がって国境が広がったとき。 | `pCity`, `iCultureLevel` |
+| `PyOnCityHurry` | 都市の緊急生産（人口・資金）。 | `pCity`, `eHurry` |
+| `PyOnBuildingBuilt` | プレイヤーの都市が生産で建物を完成したあと（無料の建物・イベント・Python で置いた建物は呼ばない。建物の `PyOnBuilt` と同じ建物）。 | `pCity`, `eBuilding` |
+| `PyOnProjectBuilt` | 都市がプロジェクトを完成したあと。 | `pCity`, `eProject` |
+| `PyOnOtherWonderBuilt` | 他のプレイヤーが世界遺産・チーム遺産・国家遺産を完成させたとき（作った本人には呼ばない）。 | `pCity`, `eBuilding`, `iBuilder` |
+| `PyOnImprovementChanged` | プレイヤーのタイルの施設が変わったあと（作業員の建設、小屋の成長、略奪、イベントなど）。持ち主のいないタイルでは呼ばない。持ち主は国境が変わる前のプレイヤー。 | `pPlot`（`CyPlot`）, `eOld`, `eNew`（なしは -1） |
+
+### ユニットと戦闘
+
+元のゲームの Python イベントが呼ばれる場所で呼びます。
+
+| フック | 呼ばれるとき | 名前 |
+|---|---|---|
+| `PyOnUnitBuilt` | 都市で訓練して出来上がったユニット（偉人の誕生・イベント・小屋・ほかの作り方は含まない）。 | `pCity`, `pUnit` |
+| `PyOnUnitKilled` | 倒した側のフック。`pUnit` は倒された敵ユニットで、まだ消えていない（式を抜けると消える）。自分のユニットを自分で倒す・遅延した死の 2 度目・アップグレードによる置き換えは呼ばない。 | `pUnit`, `iVictimOwner` |
+| `PyOnUnitLost` | 自分のユニットが無くなるとき。倒された以外に、解散・使い切り（開拓者の都市建設・偉人の参加など）・捕獲も含む。`iKiller` は倒した側のプレイヤー（いなければ -1）。アップグレードによる置き換え、遅延した死の 2 度目、プレイヤーが死んだあと、ワールドビルダーでは呼ばない。ユニットの `PyOnDeath` と同じ時点で、ユニットはまだ地図の上にある（`pUnit.plot()` が使える）。 | `pUnit`, `iKiller` |
+| `PyOnUnitPromoted` | プレイヤーが昇進を選んだとき。志向や社会制度が与える無料の昇進では呼ばない。 | `pUnit`, `ePromotion` |
+| `PyOnPillage` | 略奪した側のフック。壊した施設・道がある略奪だけ。 | `pUnit`, `eImprovement`, `eRoute`, `iPlotOwner` |
+| `PyOnPillaged` | 略奪されたタイルの持ち主のフック（持ち主が略奪した本人のときは呼ばない）。 | `pPlot`, `eImprovement`, `eRoute`, `iPillager` |
+| `PyOnCombatWon`, `PyOnCombatLost` | 通常の戦闘の勝者・敗者のフック。どちらもまだ生きている。爆撃・空爆・核は含まない。撤退（双方が生き残る）ではどちらも呼ばない。 | `pUnit`（そのプレイヤーのユニット）, `pEnemy`, `bAttacker`（`pUnit` が攻撃側なら 1） |
+| `PyOnGreatPersonBorn` | 偉人が生まれたあと（戦闘で生まれた偉大な将軍のように都市がないときも呼ぶ）。 | `pUnit`, `pCity`（都市がなければ `pCity.isNone()` が真） |
+| `PyOnGoodyReceived` | 小屋（村）の報酬を受け取ったとき。 | `pPlot`, `eGoody` |
+
+**注意:** `PyOnCombatWon`・`PyOnCombatLost`・`PyOnUnitBuilt` の式で、`pUnit` や `pEnemy` を動かす・消す・アップグレードしないでください（呼んだ側の処理がそのあともそのユニットを使います）。数値を読む・別の物（資金・経験値・別のユニットの作成）に作用するのは構いません。
+
+### 宗教と企業
+
+| フック | 呼ばれるとき | 名前 |
+|---|---|---|
+| `PyOnReligionFounded` | プレイヤーが宗教を創始したあと（聖都を決め、宗教の無料のユニット（元のゲームでは宣教師 1 体）を配ったあと）。技術で創始したとき、宗教を選ぶオプションで選んだとき、開始時代が遅いゲームで聖都のない宗教が割り当てられたとき（無料のユニットはない）も呼ぶ。 | `pCity`（聖都）, `eReligion` |
+| `PyOnReligionSpread` | プレイヤーの都市に宗教が広まったあと（自然な伝播・宣教師・聖都・イベントなど、告知するときだけ。都市の持ち主が変わって引き継ぐ宗教では呼ばない）。 | `pCity`, `eReligion` |
+| `PyOnLastReligionClaimed` | `trait-rules.md` の `bClaimLastReligion` を参照。 | `pCity`, `eReligion` |
+| `PyOnOtherReligionFounded` | `trait-religion.md` を参照。 | `pCity`, `eReligion`, `iFounder` |
+| `PyOnStateReligionChanged` | 国教が変わったとき。 | `eReligion`, `iOldReligion`（なしは -1） |
+| `PyOnCorporationFounded` | プレイヤーが企業を設立したあと（本社の都市が初めて企業を持ったとき）。 | `pCity`（本社）, `eCorporation` |
+| `PyOnCorporationSpread` | 都市に企業が広まったとき（本社の創設は `PyOnCorporationFounded`）。 | `pCity`, `eCorporation` |
+
+### 技術・時代・社会制度
+
+| フック | 呼ばれるとき | 名前 |
+|---|---|---|
+| `PyOnTechAcquired` | チームが技術を得たあと（研究・取引・小屋・諜報・Python と経路を問わない。技術の `PyOnDiscovered` と同じ場所）。開始時の技術では呼ばない。 | `eTech`, `bFirst`（そのチームが最初に得たなら 1） |
+| `PyOnEraChanged` | プレイヤーが新しい時代に入ったあと（後の時代の技術を得ると時代を飛ばすことがある）。開始時の時代では呼ばない。 | `eEra`, `iOldEra` |
+| `PyOnCivicChanged` | プレイヤーが社会制度を変えたあと（社会制度の `PyOnAdopt` の後。変わった枠ごとに 1 回）。 | `eCivic`, `iOldCivic`（`CivicOptionExtraSlots` の空いた枠は -1） |
+| `PyOnAnarchyStart`, `PyOnAnarchyEnd` | 無政府状態が始まる・終わるとき（社会制度・国教の変更、スパイによるものも）。終わるときは、無政府のあとの黄金時代の処理のあとに呼ぶ。 | なし |
+| `PyOnGoldenAgeStart`, `PyOnGoldenAgeEnd` | 黄金時代が始まった・終わったとき（延長では呼ばない）。 | なし |
+| `PyOnCircumnavigated` | プレイヤーのチームが世界一周を達成したあと（下の補足を参照）。 | `iOrder` |
+
+### 外交と戦争
+
+| フック | 呼ばれるとき | 名前 |
+|---|---|---|
+| `PyOnWarDeclared` | 戦争が始まったあと、両方のチームのプレイヤーについて呼ぶ。 | `iOtherTeam`, `bAggressor`（宣戦した側なら 1。防衛協定や属国で参戦したチームも宣戦した側になる） |
+| `PyOnPeaceMade` | 講和したあと、両方のチームのプレイヤーについて呼ぶ。 | `iOtherTeam` |
+| `PyOnFirstContact` | プレイヤーのチームがほかのチームと初めて出会ったあと（ユニットでも連絡先の取引でも。蛮族は除く）。 | `iOtherTeam` |
+| `PyOnVassalGained` | ほかのチームがプレイヤーのチームの属国になったあと。 | `iVassalTeam`, `bCapitulated`（降伏による属国なら 1） |
+| `PyOnVassalLost` | 宗主国側。属国との関係が終わったとき（独立・解放・属国の消滅）。 | `iVassalTeam` |
+| `PyOnBecameVassal` | 属国側。宗主国に従ったとき。 | `iMasterTeam`, `bCapitulated` |
+| `PyOnFreedFromMaster` | 属国側。宗主国から離れたとき。 | `iMasterTeam` |
+| `PyOnPlayerEliminated` | プレイヤーが最後の都市を占領した相手が滅亡したあと（下の補足を参照）。 | `iEliminatedPlayer` |
+
+### 一部のフックの補足
+
+- **`PyOnCircumnavigated`:** 世界一周の判定は**チームごと**にしましたが、ゲームのルールは元のままです。移動力 +`CIRCUMNAVIGATE_FREE_MOVES` と通知は 1 番目のチームだけで、2 番目以降のチームは志向のフックの効果だけを得ます（通知もありません）。`iOrder` は 1 番目なら 1、2 番目なら 2 です。プレイヤーごとに呼ばれるので、この志向を持つ 2 人のチームでは 2 回得ます。ゲーム開始時に達成していた世界一周では呼びません。このタグを足す前のセーブで達成済みのゲームでは、誰が 1 番目か分からないので、2 番目以降は起きません。
+- **`PyOnPlayerEliminated`:** プレイヤーが最後の都市を占領した相手が滅亡したあと、志向のほかの処理（`TraitGain/bOnElimination`）の後に呼びます。占領した相手の最後の都市がほかの理由（文化による寝返り・取引など）で失われたときも、最後に都市を占領したプレイヤーに呼びます。「完全な征服」のオプションでは、ユニットもすべて失って滅亡したときに呼びます。最後の都市の占領では、先に `PyOnCityAcquired` が呼ばれます（両方に書けば両方の効果が起きます）。
+
+## 期間つきの志向とカウンター
+
+- **期間つきの志向:** `CyPlayer.setTraitTurns(eTrait, iTurns)` で、その志向を `iTurns` ターン持ちます（0 で終わる）。残りターンが 1 以上の間は志向の持ち元の 1 つに数えるので、ほかからも得ている志向は、期間が終わっても残ります。そのプレイヤーのターンの初め（`PyOnBeginTurn` の前）に 1 ずつ減ります。得たとき・終わったときに本人へメッセージが出ます。ゲーム中の指導者の説明では、志向の名前のあとに「（残り N ターン）」と出ます。セーブされます。Python は `getTraitTurns(eTrait)`・`setTraitTurns(eTrait, iTurns)`、共通関数 `gainTraitForTurns(pPlayer, 'TRAIT_X', iTurns)`（すでに期間つきなら長いほう。重ねません。ゲーム速度で変えるなら `scaleBySpeed(iTurns, 'GoldenAge')`）。
+- **永続的に与える:** `gainTrait(pPlayer, 'TRAIT_X')`（すでに持っていれば何もしない。与えたら `True`）。
+- **カウンター:** プレイヤーごと・志向ごとの整数です（セーブされる。古いセーブは 0 から）。ゲームは使わず、フックの式で数えるためのものです。志向を失っても残り、同じ志向のフックは 1 つのカウンターを共有します。Python は `CyPlayer.getTraitCounter(eTrait)`・`setTraitCounter(eTrait, iValue)`・`changeTraitCounter(eTrait, iChange)`、共通関数 `addTraitCounter(pPlayer, eTrait, iChange)`（足して新しい値を返す。`eTrait` は志向の名前の文字列でもよい）・`countEvery(pPlayer, eTrait, iEvery)`（1 足して `iEvery` 回目に真を返し、0 に戻す）。
+
+## 共通関数
+
+どれも `CvHookUtils.py`（とその末尾で読み込むファイル）にあり、志向のフックの式、`PyCondition`、建物・昇進・技術・社会制度・ユニットの Python フックの中で呼べます。名前は文字列（`'UNITCLASS_WARRIOR'`）で書き、`tools\check_refs.ps1` が確かめます。ゲームを変える関数は、マルチプレイでは全員のコンピューターで呼ばれます。
+
+### 値と判定
+
+| 関数 | 意味 |
+|---|---|
+| `scaleBySpeed(iValue, szPercent)` | `iValue` にゲーム速度の割合を掛ける（`'Train'`・`'Construct'`・`'Research'`・`'Growth'`・`'GreatPeople'`・`'GoldenAge'` など。`CIV4GameSpeedInfo.xml` のタグから `i` と `Percent` を除いたもの）。 |
+| `startEra()` | ゲームを開始した時代（古代は 0）。 |
+| `isEveryTurns(iTurns)` | ゲームのターン数が `iTurns` の倍数のとき真。 |
+| `capitalPlot(pPlayer)` | 首都のタイル（首都がなければ `None`）。 |
+| `isCoastalCity(pCity)` | 都市が海（湖でなく外洋）に面している。 |
+| `isOverseasCity(pCity)`, `isNewWorldCity(pCity)` | 都市が持ち主の首都と別の地域にある / どのプレイヤーも開始しなかった地域にある（地域は `trait-territory.md`）。 |
+| `isBuildingClassIn(eBuilding, [...])`, `isSpecialBuildingIn(eBuilding, [...])` | その建物が、建物クラスの一覧（固有建物も）/ 特別建物の一覧（すべての宗教の僧院など）のどれかである。 |
+| `isUnitClassIn(pUnit, [...])`, `isTechIn(eTech, [...])`, `isCivicIn(eCivic, [...])` | ユニットクラス・技術・社会制度について同様。 |
+| `isOnFeature(pUnit, 'FEATURE_FOREST')` | ユニットがその地形の特徴のあるタイルにいる。 |
+| `countCityReligions(pCity, eExceptReligion)` | 都市にある宗教の数。`eExceptReligion` は数えない（省略か -1 ならすべて数える。`pPlayer.getStateReligion()` を渡すと、国教がないときはすべて数える）。 |
+| `infoDescription('Tech', eTech)`, `cityName(pCity)` | Info の名前（-1 なら `'-'`）、都市の名前（都市がなければ `'-'`）。 |
+| `showMessage(pPlayer, 'TXT_KEY_X', (引数, ...))` | そのプレイヤーのイベントログにテキストを出す。引数はテキストの `%s1`・`%s2`…。 |
+
+### 効果
+
+| 関数 | 意味 |
+|---|---|
+| `gainGold(pPlayer, iGold)` | 金（負で失う）。 |
+| `gainProduction(pCity, iProduction)` | 都市がいま作っているもの（ユニット・建物・プロジェクト）に生産を足す。作るものがないとき、富などの仕事のとき、`pCity.isNone()` のときは何もしない。 |
+| `gainImprovementProduction(pCity, iProduction)` | 伐採の生産と同じく都市に貯め、次の生産に生産の補正込みで足す（仕事をしている間も残る）。都市の生産の内訳に「施設の転換により」の行が出る。 |
+| `createUnits(pPlayer, 'UNITCLASS_X', iNum, pPlot)` | その文明のそのクラスのユニットを作る。 |
+| `createExecutives(pPlayer, eCorporation, iNum, pCity)`, `createMissionaries(pPlayer, eReligion, iNum, pCity)` | その企業・宗教を広めるユニットを作る。 |
+| `createConscripts(pPlayer, pCity, iNum)` | その都市で今徴兵できるユニットを `iNum` 体出す。出した数を返す（なければ 0）。 |
+| `createCityConscripts(pPlayer, iMinPopulation)` | 首都と人口 `iMinPopulation` 以上の都市に、徴兵できるユニットを 1 体ずつ出し、本人に数のメッセージを出す。 |
+| `createPartisans(pPlayer, pCity, iNum, iCultureLevel)` | 首都で今徴兵できるユニットを `iNum` 体、都市の隣のタイルにランダムに置く（陸で、通行不能でも都市でもなく、そのプレイヤーと交戦中のユニットがいないタイル。隣に 1 つもなければ 2 タイル先）。文化レベルの段階まで戦闘術を与える（貧弱で戦闘術Ⅰ … 伝説でⅠ～Ⅵ）。本人にメッセージ。首都・徴兵できるユニット・置けるタイルのどれかがなければ何もしない。 |
+| `addBuilding(pCity, 'BUILDINGCLASS_X')` | 持ち主の文明のその建物を与える。 |
+| `addCulture(pCity, iCulture)` | 持ち主の文化（文化範囲のタイルにも）。 |
+| `addPromotion(pUnit, 'PROMOTION_X')` | 昇進を与える。 |
+| `healUnit(pUnit, iPercent)` | 最大体力のこの割合だけ回復する。 |
+| `gainExperience(pUnit, iExperience)` | ユニットの経験値 +N。戦闘の経験値ではないので、経験値の補正・大将軍ポイント・上限なし。 |
+| `keepExperienceOnUpgrade(pUnit)` | ユニットを、自分と同じ種類の大将軍が合流したユニットとして扱う。元のゲームはアップグレードのとき、大将軍が合流していないユニットの経験値を `MAX_EXPERIENCE_AFTER_UPGRADE`（10）で切り捨てるが、このユニットは切り捨てられない（アップグレードした後も同じ）。大将軍が合流したユニットと同じく、倒されると「将軍が戦死」のメッセージが出て、戦闘の演出と守るユニットの選択（同じ強さなら合流したユニットが後）も変わる。大将軍の昇進（`PROMOTION_LEADER`）は付けない（必要ならユニットの `FreePromotions` で付ける。元のゲームのその昇進は `iUpgradeDiscount` 100 で、アップグレードが無料になる）。ユニットの `PyOnCreated` から使う。 |
+| `makeCityPlotHills(pCity, 'TERRAIN_PLAINS')` | 都市のタイルをその地形の丘陵にする（`PyOnCityFounded` から。残せない地形の特徴は消す）。 |
+| `buildRouteToCapital(pCity, 'ROUTE_ROAD', iMaxDistance)` | 首都から陸路 `iMaxDistance` タイル以内でつながる都市なら、首都までその道を敷く（`PyOnCityFounded` から。技術は問わない）。経路は同じ陸地の、通行不能でなく、持ち主がいないか自チームのタイルだけを通り、`iMaxDistance` タイル以内の経路のうち、労働者の経路のようなコストが最小のものです。同等以上の道があるタイルは 1、ないタイルは地形（または地形の特徴 + 丘陵）の移動コスト × 10、川を渡ると +30、斜めに（川の角で）渡るとさらに +30。同等以上の道があるタイル（鉄道は道路で置き換えない）と都市のタイルはそのまま。道を敷いたタイル数を返す（経路がなければ -1）。 |
+| `startGoldenAge(pPlayer, iPercent = 100)` | 通常の長さのこの割合の黄金時代を始める（ゲーム速度などの補正込み。最低 1 ターン）。進行中なら延びる（`PyOnGoldenAgeStart` は呼ばれない）。偉人を消費した回数に数えないので、次に必要な偉人の数は増えない。 |
+| `extendGoldenAge(pPlayer, eTrait, iTurns)` | 黄金時代のあいだなら `iTurns` ターン延ばす（黄金時代でなければ何もしない）。1 回の黄金時代で延ばす合計は、通常の黄金時代の長さまで。延ばした合計は志向のカウンターに入れるので、`<PyOnGoldenAgeStart>pPlayer.setTraitCounter(eTrait, 0)</PyOnGoldenAgeStart>` で 0 に戻します。延ばしたら本人にメッセージを出し、延ばしたターン数を返す。（都市の偉人はプレイヤーのターンの終わりの、黄金時代の残りを 1 減らす前に生まれるので、画面の残りターンは減らずに同じ数のままになる。） |
+| `gainCircumnavigationMoves(pPlayer)` | そのプレイヤーのチームが、1 番目に世界一周したチームと同じ移動力のボーナスと通知を得る。 |
+| `forceGameOption(pPlayer, eTrait, 'GAMEOPTION_X')` | ゲームオプションを有効にする（下記）。 |
+| `improvementReplacedValue(eOld, eNew, szNew, dValues)` | `PyOnImprovementChanged` 用。新しい施設が `szNew` なら、辞書 `dValues`（施設の種類 → 数）の古い施設の値。ほかは 0。 |
+| `greatMerchantTradeGold(iTradeProfit)` | 大商人の交易任務の金。`(iBaseTrade + iTradeMultiplier × iTradeProfit)` にゲーム速度の交易の割合を掛ける（ゲームと同じ）。`iTradeProfit` は行き先の交易路の利益の代わりの値（5 で外国の人口 12 程度の都市）。 |
+
+例:
+
+```xml
+<PyOnCityLost>bConquest and createPartisans(pPlayer, pCity, 2 + iPopulation, iCultureLevel)</PyOnCityLost>
+<PyOnCityAcquired>bConquest and createConscripts(pPlayer, pCity, 1 + countCityReligions(pCity, pPlayer.getStateReligion()))</PyOnCityAcquired>
+<PyOnReligionFounded>createMissionaries(pPlayer, eReligion, 2, pCity)</PyOnReligionFounded>
+<PyOnCircumnavigated>iOrder &gt; 1 and gainCircumnavigationMoves(pPlayer)</PyOnCircumnavigated>
+<PyOnImprovementChanged>gainImprovementProduction(pPlot.getWorkingCity(), improvementReplacedValue(eOld, eNew, 'IMPROVEMENT_WORKSHOP', {'IMPROVEMENT_FARM': scaleBySpeed(30, 'Train')}))</PyOnImprovementChanged>
+```
+
+### forceGameOption
+
+- ゲームオプションをゲーム全体で有効にします。オプションはゲーム全体に 1 つなので、志向を持つプレイヤーだけでなく全員に効きます（AI の志向でも有効にします）。セーブに入り、志向を失っても戻しません。`PyOnGameStart` から呼びます。
+- 有効にできるのは `CvHookGameOptions.py` の `FORCEABLE_GAME_OPTIONS` にあるオプションだけです: `NO_CITY_RAZING`・`NO_CITY_FLIPPING`・`FLIPPING_AFTER_CONQUEST`・`NO_BARBARIANS`・`RAGING_BARBARIANS`・`AGGRESSIVE_AI`・`PICK_RELIGION`・`NO_TECH_TRADING`・`NO_TECH_BROKERING`・`PERMANENT_ALLIANCES`・`ALWAYS_WAR`・`ALWAYS_WAR_AI`・`ALWAYS_PEACE`・`ONE_CITY_CHALLENGE`・`NO_CHANGING_WAR_PEACE`・`COMPLETE_KILLS`・`NO_VASSAL_STATES`・`NO_EVENTS`・`NO_ESPIONAGE`・`MULTIPLE_PRODUCTION`（すべて接頭辞 `GAMEOPTION_` を付けます）。ゲームが、使うたびに毎回確かめているオプションです。1 都市チャレンジは従来どおり人間のプレイヤーにだけ効きます。永久戦争は、出会ったときに宣戦します（開始時の外交はもう終わっています）。
+- `PyOnGameStart` より前にしか使われないオプション（アドバンス・スタート、どの文明でも指導者、ランダムな性格、新しい乱数の種、Mod のロック、部族の村なし、文明の志向なし・指導者の志向なしのオプション）は `UNFORCEABLE_GAME_OPTIONS` にあり、断られます。どちらの一覧にもないオプションも断られます。
+- 矛盾する組み合わせは `CONFLICTING_GAME_OPTIONS` に手で書いてあります: 蛮族なしと破壊的な蛮族、永久戦争と永久平和（どちらの永久戦争も）、永久戦争と恒久同盟、都市の寝返りなしと征服後の寝返り、1 都市チャレンジと都市の破壊なし（1 都市チャレンジは占領した都市を必ず破壊する）。片方が有効なら、もう片方は有効にしません（ゲームの設定が優先、志向どうしは先にフックが呼ばれたほうが優先）。
+- **ゲームオプションを足したら**、DLL と Python でそのオプションを確かめているところを読み、2 つの一覧のどちらかに入れ、矛盾する組み合わせを足してください（自動では調べられません）。
+- 全員の人間のプレイヤーに、イベントログのメッセージと「OK」のポップアップで知らせます（`PyOnGameStart` のメッセージは画面が出る前なので、イベントログにしか残らないため）。有効にした（緑）、すでに有効、矛盾、開始後は効かない、未確認（赤）の 5 種類です。オプションが有効なら `True` を返します。
+
+```xml
+<PyOnGameStart>forceGameOption(pPlayer, eTrait, 'GAMEOPTION_RAGING_BARBARIANS')</PyOnGameStart>
+```
+
+## 暦による偉人
+
+### chooseGreatPeopleByCalendar(pPlayer, eTrait, szTech, iCycleYears, iCycleEndYear, szTechTrait)
+
+- `PyOnBeginTurn` に書く関数です（`CvHookCalendar.py`）。チームが `szTech` を持っていれば（`None` なら最初から）、暦の周期が終わるたびに偉人を 1 人選び、首都に出します。`szTechTrait` は省略できます。
+- 周期は `iCycleYears` 年で、`iCycleEndYear` 年に 1 つ終わり、その前後も `iCycleYears` 年ごとに終わります（フックはゲームのターンが進む前に呼ばれるので、次のターンの年と今のターンの年をはさむ区切りを数えます。暦はゲーム速度ごとに年の進み方が違うので、速度の補正は要りません）。そのターンに終わった周期の数を返す（0 なら終わっていない）ので、式で `and` につなげられます。
+- 選べるのは、既定のユニットが偉人として都市に定住できる（`GreatPeoples` を持つ）ユニットクラス（元のゲームでは預言者・芸術家・科学者・商人・技術者・大将軍・大スパイの 7 種）のうち、その文明にユニットがあるものです（固有ユニットで出します）。一度選んだものは、全員を選ぶまで選べず、全員を選ぶとまた全員を選べます。
+- 人間は選択の画面（Esc では閉じられない。ボタンはユニットの名前とアイコン）で選びます。選んだ結果はモッドのネットメッセージで全員のコンピューターに届き、そこでユニットを出すので、マルチプレイでずれません。AI は乱数で選びます。
+- 首都がないときや、選ぶ前にロードして画面が消えたとき（選択の画面はセーブされない）は未選択のまま残り、次のターンの初めにもう一度画面を出します。未選択が 2 つ以上なら、1 つ選ぶたびに次の画面を出します。出したときに本人にメッセージ（首都の位置。偉人の誕生の音）が出ます。
+- `szTechTrait`（省略可）: チームが `szTech` を持っていれば、その志向を永続的に与えます（`gainTrait`）。与えるのは、技術を得た次のターンの初めです。`bLongCountCalendar` を持つ志向を書けば、偉人を解禁するのと同じ技術で暦が切り替わります（技術名を 1 か所に書けます）。
+- フックの説明文は自動では出ないので、志向の `Help` に書きます。
+
+```xml
+<PyOnBeginTurn>chooseGreatPeopleByCalendar(pPlayer, eTrait, 'TECH_WRITING', 394, 2012, 'TRAIT_EXAMPLE_LONG_COUNT')</PyOnBeginTurn>
+```
+
+### TraitInfo/bLongCountCalendar
+
+- 値: boolean。
+- そのプレイヤーの画面の右上の日付を、年の代わりにマヤの長期暦（`長期暦 13.0.0.0.0`。バクトゥン.カトゥン.トゥン.ウィナル.キン）で出します。
+- 西暦 2012 年 12 月 21 日を 13.0.0.0.0 とし（GMT 相関）、ターンの月から日数を数えます（1 か月 = 365.2425 / 12 日）。紀元前 3114 年 8 月 11 日の基準日より前は、その前の周期（同じく 13.0.0.0.0 で終わる）で数えます。ゲームの暦は細かくても月までなので、下の 2 桁はおおよその値です。暦がターン数（`CALENDAR_TURNS`）のときは変えません。
+- 日付にマウスを重ねると、ゲームの暦の日付（「紀元前3760年」など）が出ます。イベントログ・リプレイ・セーブ名・勝利の画面などの日付は西暦のままです。
+- `chooseGreatPeopleByCalendar` とは別のタグなので、片方だけでも使えます。
+- Python: `CyPlayer.isLongCountCalendar()`、`CvTraitInfo.isLongCountCalendar()`。
+
+## 優先地域（条約）
+
+世界を 2 つの半分に分ける条約（トルデシリャス条約のようなもの）のための関数です（`CvHookTreaty.py`）。効果は志向の説明文には自動で出ません。
+
+| 関数 | 書く場所 | 意味 |
+|---|---|---|
+| `chooseTreatyZone(pPlayer, eTrait)` | 1 回だけ（たとえば `PyOnProjectBuilt`） | その時点の首都の x を線として固定し、地図の西半分か東半分をそのプレイヤーの地域に選ぶ。人間はポップアップで選び、AI は陸のタイルが多い側（同数なら西）。選ぶと全員にメッセージが出る。首都が移っても線は動かない。東西につながった地図では、線の列と地球の反対側の列は両方に入り、残りを半分ずつ分ける。つながっていない地図では、線の位置で分ける（均等にならない）。状態は志向のカウンターに入る。選択待ちのままロードしたら、`treatyZoneTurn` が次のターンにもう一度出す。 |
+| `treatyZoneTurn(pPlayer, eTrait, iGoldPerCity, szSource)` | `PyOnBeginTurn` | 地域にあるほかのプレイヤー（蛮族を除く）の都市 1 つにつき、金 `iGoldPerCity`。金を得たターンは本人に「（`szSource` の名前）より[金]N を取得。」と出る（`szSource` は `'PROJECT_TORDESILLAS'` のような種類の名前で、接頭辞でプロジェクト・建物・志向・社会制度・技術を見分ける。省略すると志向の名前）。いつ誰が建てた都市でも、占領・譲渡で持ち主が変わった都市でも、そのときの状態で数える。都市の数を返す。 |
+| `offerTreatyTerms(pPlayer, eTrait, pCity, iGold, 'BUILDINGCLASS_X')` | `PyOnOtherCityFounded` | ほかのプレイヤー（蛮族・同じチームを除く）が地域に都市を建てたら、建てた側が 1 つ選ぶ: `iGold` ゴールドを払う（それだけの資金があるときだけ）、建てた側のチームが持ち、志向の持ち主のチームが持たない技術をランダムに 1 つ渡す（今研究できるものがあればその中から）、その都市にその種類の建物（既定の建物）が建つ。人間はポップアップ、AI はランダム。結果は両方にメッセージが出る。ポップアップに答える前にロードすると、条件はなくなる（もう一度は出ない）。 |
+
+- **色分け:** 開拓者など都市を建てられるユニットを選んでいる間、地域の見えている陸のタイルを、地域の持ち主のメインの色で塗ります。ゲームが消す層に描くので、選択を外すと消えます。`PyOnBeginTurn` に `treatyZoneTurn` を書いた志向が対象です。
+
+```xml
+<PyOnProjectBuilt>chooseTreatyZone(pPlayer, eTrait)</PyOnProjectBuilt>
+<PyOnBeginTurn>treatyZoneTurn(pPlayer, eTrait, 2, 'PROJECT_TORDESILLAS')</PyOnBeginTurn>
+<PyOnOtherCityFounded>offerTreatyTerms(pPlayer, eTrait, pCity, 100, 'BUILDINGCLASS_WALLS')</PyOnOtherCityFounded>
+```
+
+## TraitInfo/ConditionalFreeTraits
+
+- 値: `<ConditionalFreeTrait>` のリスト。何個でも書けます。
+- この志向を持つ間、各項目は条件を満たすときにその志向を与えます。各項目は `TraitType`（与える志向）と条件（どれも省略可）を持ち、**書いた条件のすべて**を満たすときに与えます。
+- 与えた志向がさらに `ConditionalFreeTraits` を持っていてもかまいません（変化がなくなるまで繰り返します）。ただし輪（A が B を、B が A を与える。ほかの志向を経由する場合と、自分自身を与える場合も）にすると、一度得た志向が互いを与え合い、条件が外れても残ります（`tools\check_refs.ps1` が警告します）。
+- 既存のセーブでは、次のターンの初めに与えます。
+
+**条件**
+
+| タグ | 意味 |
+|---|---|
+| `bAtWar` | 蛮族・小文明以外のどこかと交戦中（チーム単位）。 |
+| `bAtPeace` | 交戦していない。 |
+| `bDefensiveWar` | 自分のチームに宣戦してきた、蛮族・小文明以外のチームと交戦中。 |
+| `StateReligion` | その宗教が国教。 |
+| `bNoStateReligion` | 国教なし。 |
+| `EraMin`, `EraMax` | そのプレイヤーの今の時代が範囲内。 |
+| `PrereqCivic` | その社会制度を採用中。 |
+| `bFavoriteCivic` | 指導者の `FavoriteCivic` を採用中（`ReplacedCivic` で置き換えた制度も採用中として扱う）。AI の性格ではなくプレイヤーの指導者で引くので、性格ランダムのオプションでも変わらない。制度をやめると外れる。説明文には、読んでいるプレイヤーがその志向を持っていれば、その指導者の制度名も出す。社会制度の画面では、その制度の名前を黄色にし、説明欄に行を出す。同じ項目のほかの条件は見ない。 |
+| `iMinUnitsKilled` | ゲーム全体で倒した敵ユニットの累計が N 体以上（蛮族・動物も数える。倒した側のプレイヤーに数え、輸送中のユニットも 1 体ずつ数える。捕獲は数えない）。 |
+| `iMinCitiesConquered` | 占領した都市の累計が N 個以上（征服で数えるので、奪い返しも破壊した都市も数え、文化による転向と取引は数えない。解放で元の持ち主に戻った場合は受け取った側に数える）。 |
+| `PrereqTech` | チームがその技術を持っている（技術で目覚める志向用）。 |
+| `bGoldenAge`, `bNoGoldenAge` | 黄金時代中 / 黄金時代でない。 |
+| `bAnarchy`, `bNoAnarchy` | 無政府状態中 / 無政府状態でない。 |
+| `iMinCities`, `iMaxCities` | 都市数が N 以上 / N 以下（0 は制限なし）。 |
+| `PrereqBonus` | その資源を使える（首都の交易網の資源で、交易画面と同じ数え方）。ターンの初めにだけ更新するので、反映は最大 1 ターン遅れる。 |
+| `PrereqBuildingClass` | その建物クラスの建物をどこかの都市に持つ（陳腐化していても数える）。生産で完成したときと都市の取得・破壊で更新し、無料の建物・イベント・Python で置いた建物はターンの初めに反映する。 |
+| `bVassal`, `bHasVassal` | チームが属国である / 属国を持つ。人間のプレイヤーが属国になるには `bHumanCanBeVassal` が要る（`trait-diplomacy.md`）。 |
+| `iMinScoreRank` | スコアの順位が N 位以下（1 が首位）。ターンの初めにだけ更新する。 |
+| `PyCondition` | Python の式（名前は `pPlayer` と、与える志向 `eTrait`）。ほかの条件をすべて満たすときに最後に評価し、真なら満たす。ゲームを変えてはいけない。判定し直すのは下に書いた時点とターンの初めなので、資金や人口の条件は次のターンに反映される。 |
+| `PyConditionText` | 説明文に出す条件のテキストキー（省略すると「特別な条件」）。 |
+
+- **戦績:** 2 つの累計は減らないので、この 2 つの条件だけの志向は、一度得ると失いません（成長する志向）。条件を満たした瞬間に志向を与え、本人にだけメッセージが出ます。
+- **条件を判定し直すとき:** 戦争の開始・終了、戦績の増加、国教の変更、時代の変化、社会制度の変更、黄金時代・無政府状態の開始・終了、都市の建設・獲得・破壊、技術の取得、属国の変化、`ConditionalFreeTraits` を持つ志向を得た・失ったとき、ゲーム開始時（`PyOnGameStart` の前）、ターンの初め（`PyOnBeginTurn` の前。ほかの経路の変化もここで反映）です。志向そのものが条件を変える組み合わせ（例: 都市数で得た志向が都市数を変える）は付け外しを繰り返しえますが、判定するのはこの時点だけなので、止まらなくなることはありません。
+- **説明文:** 志向に「攻撃志向を得る（戦時）」のような行が出ます（志向・宗教・社会制度はリンク）。戦績の条件・都市数・スコアの順位は、読んでいるプレイヤーがその志向を持っていれば、現在の値も出します。建物は建物クラスの既定の建物の名前です。`PrereqCivic` の項目は、その社会制度の説明にも出ます（「X があれば Y を得る（平時）」。置き換えた制度の説明にも出る。ゲーム中は操作中のプレイヤーの志向の分だけ、ペディアでは全部）。
+- Python: `CyPlayer.getConditionalTraitCount(eTrait)`・`updateConditionalTraits()`・`getNumUnitsKilled()`・`getNumCitiesConquered()`、`CvTraitInfo.getNumConditionalFreeTraits()`・`getConditionalFreeTraitType(i)`。
+
+```xml
+<ConditionalFreeTraits>
+	<ConditionalFreeTrait>
+		<TraitType>TRAIT_AGGRESSIVE</TraitType>
+		<bAtWar>1</bAtWar>
+	</ConditionalFreeTrait>
+	<ConditionalFreeTrait>
+		<TraitType>TRAIT_EXAMPLE_VETERAN</TraitType>
+		<iMinUnitsKilled>50</iMinUnitsKilled>
+	</ConditionalFreeTrait>
+	<ConditionalFreeTrait>
+		<TraitType>TRAIT_EXAMPLE_RICH</TraitType>
+		<bNoAnarchy>1</bNoAnarchy>
+		<PyCondition>pPlayer.getGold() &gt;= 200</PyCondition>
+	</ConditionalFreeTrait>
+</ConditionalFreeTraits>
+```
+
+## DLL にフックを足すには
+
+DLL を改造して新しいフックを足すときは、次を行います。`CvEnums.h` の `TRAIT_PYHOOK_LIST` の末尾に 1 行。`CvTraitInterface.py` の `HOOK_ARGUMENTS` に 1 行（`pPlayer`・`eTrait` の後の引数の名前）。`CIV4CivilizationsSchema.xml` の `ElementType` と `TraitInfo` の `element`。出来事が起きる場所で `CvPlayer::doTraitPythonHook(eHook)`（引数があるときは `doTraitPythonHook(eHook, CvTraitHookArgs().addCity(pCity).addInt(eX))`。引数は順に足す。都市・ユニット・マップ上の位置・整数）を呼びます。読み込みと名前の表は自動で増えます。
