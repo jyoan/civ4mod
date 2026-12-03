@@ -27,6 +27,7 @@ build.bat            差分ビルド → Assets\CvGameCoreDLL.dll にコピー �
 build.bat rebuild    クリーン後に全ビルド → 配置
 build.bat deploy     配置だけ（ビルドしない）
 build.bat clean      CvGameCoreDLL\Release\ を削除（配置はしない）
+build.bat en         英語版 DLL を CvGameCoreDLL\Release_en\ にビルド（`CYBERFRONT` なし。コピーも配置もしない。`en rebuild`・`en clean` も可）
 ```
 
 - Claude のツールからはフルパスで実行する。Bash: `cmd //c 'C:\claudeCode\civ4mod\build.bat'`、PowerShell: `& 'C:\claudeCode\civ4mod\build.bat'`
@@ -40,7 +41,7 @@ build.bat clean      CvGameCoreDLL\Release\ を削除（配置はしない）
   - `CyInfoInterface3.cpp`（C1204。同じファイルの別の関数に分けても出る）→ `CvTraitInfo` は `CyInfoInterface4.cpp` の `CyInfoPythonInterfaceTrait2` に書く
 - 新しい `.cpp` を追加したら Makefile の `OBJS` に 1 行足す（ワイルドカードは使っていない）
 - `Makefile` と `build.bat` は ASCII のみ・CRLF
-- `CYBERFRONT` と `FINAL_RELEASE` の定義は外さない（日本語版 exe に合わせた構成）
+- `CYBERFRONT` と `FINAL_RELEASE` の定義は外さない（日本語版 exe に合わせた構成）。英語版は `build.bat en` で `CYBERFRONT` だけを外す。Python の英語版は `tools\make_english.py` が日本語版から生成する（詳細は `docs/build-env.md`）
 - 詳細（出力・check_refs が調べる項目・配置の仕組み・ツールチェーンの場所）は `docs/build-env.md`
 
 ## ゲーム本体と Mod の配置先

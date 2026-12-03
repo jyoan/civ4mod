@@ -11,6 +11,15 @@ CLAUDE.md の「ビルド」「配置」の補足。ビルドや配置で困っ�
 - Debug 構成は未整備（Release のみ）。Release では `FAssert` は無効
 - ビルド対象外: `CvTextScreens.cpp`（vcproj 未登録）、`CvGameCoreDLL.rc`（MFC の afxres.h が必要。中身はバージョン情報のみ）
 
+## 英語版（2026-12-03 に方式を決定）
+
+日本語版と英語版は、ブランチを分けず **1 つのソースからビルドと配布のときに切り替える**。差分は DLL の `CYBERFRONT`（5 ファイル 30 行。文字コード・日付・GameSpy・exe とのインターフェースの型）と、Python 4 ファイルの `CYBERFRONT` の囲みだけで、テキスト XML は両言語が同居している。
+
+- DLL: `build.bat en`（`en rebuild`・`en clean` も可）。`Makefile` が `EDITION=EN` のとき `CYBERFRONT` を定義せず、出力を `CvGameCoreDLL\Release_en\` に分ける（日本語版の `Release\` と上書きし合わない）。`Assets\` へのコピーも配置もしない（日本語版 exe では動かない）。全ビルド約 2 分
+- Python: `tools\make_english.py`（Python 3、`-I` で実行）。`# >>> CYBERFRONT` と `# <<< CYBERFRONT` の間で、行頭が `#` の行（元の英語版の行）の `#` を外し、それ以外の行（日本語版で足した行）を捨てる。`--check` は囲みの対応だけを調べる。`python -I tools\make_english.py OUT_DIR` は、変更したファイルだけを `OUT_DIR\Assets\Python\...` に書く
+- 英語版の Python は git に入れず、配布物を作るときに生成する。この Mod が足した行は囲みの外にあるので、そのまま残る
+- 未確認: 英語版 3.19 の元ファイルが、囲み以外の部分でも日本語版と違うかどうか（英語版のファイルがないと確かめられない）。英語版 exe での動作確認は、英語版の環境かテスターが必要
+
 ## check_refs.ps1
 
 build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.bat deploy` では実行しない）。エラーがあっても配置は続け、終了コードも変えない。

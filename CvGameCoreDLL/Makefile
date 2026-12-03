@@ -9,6 +9,10 @@
 #
 # Targets: all (default), clean
 #
+# Edition: the default is the Japanese edition (CYBERFRONT defined, output in Release\).
+# With EDITION=EN (build.bat en) CYBERFRONT is not defined, for the English exe, and
+# the output goes to Release_en\ so that the two builds do not overwrite each other.
+#
 # Not built:
 #   CvTextScreens.cpp  - not part of CvGameCoreDLL.vcproj
 #   CvGameCoreDLL.rc   - version info only; needs MFC's afxres.h
@@ -20,7 +24,13 @@
 !ERROR PSDK is not set. Run ..\build.bat instead of calling nmake directly.
 !ENDIF
 
+!IF "$(EDITION)" == "EN"
+INTDIR = Release_en
+EDITION_DEFINES =
+!ELSE
 INTDIR = Release
+EDITION_DEFINES = /D CYBERFRONT
+!ENDIF
 TARGET = $(INTDIR)\CvGameCoreDLL.dll
 PCH    = $(INTDIR)\CvGameCoreDLL.pch
 
@@ -35,7 +45,7 @@ INCLUDES = /X \
 	/I "$(PSDK)\Include"
 
 DEFINES = /D WIN32 /D NDEBUG /D _WINDOWS /D _USRDLL /D _MBCS \
-	/D CVGAMECOREDLL_EXPORTS /D FINAL_RELEASE /D CYBERFRONT
+	/D CVGAMECOREDLL_EXPORTS /D FINAL_RELEASE $(EDITION_DEFINES)
 
 CFLAGS = /nologo /c /MD /O2 /Og /Oi /Oy /G7 /GR /EHsc /Gy /W3 /Zi \
 	/Fd"$(INTDIR)\vc70.pdb" $(INCLUDES) $(DEFINES)
