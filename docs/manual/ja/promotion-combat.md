@@ -1,0 +1,174 @@
+# 昇進のタグ: 戦闘力
+
+この Mod が `Assets\XML\Units\CIV4PromotionInfos.xml` の `PromotionInfo` の `ConditionalCombat` ノードに足したタグ。戦闘の相手・場所・持ち主の状態によって、戦闘力を % で変える。戦闘の結果（金・捕獲・経験値など）とそのほかの昇進のタグは `promotion.md`。
+
+- タグはすべて省略でき、`<ConditionalCombat>` の中に Schema の順序で書く。省略すると 0（書いてあるものは「上限なし」）になる。
+- 特に書いていなければ、補正は攻撃でも防御でも効き、ユニットのほかの戦闘力の補正に足され、ユニットの持つすべての昇進の値が合計される。
+- 値は戦闘のたびに（戦闘力を表示するたびに）数えるので、すぐに変わる。AI が計算する勝率には含まれるが、AI の昇進の評価は変えていない。
+- 昇進の説明文に効果が出て、戦闘の勝率の内訳には補正ごとに 1 行出る。相手によらない補正は、ユニットの説明の「戦闘力 +X%」にも含まれる。
+- 昇進をユニットに与えるには、`UnitInfo/FreePromotions` か、志向の昇進の組（`FreePromotionSets`。`bFreePromotionAllUnitCombats` で全戦闘ユニットに配れる）を使う。
+
+```xml
+<ConditionalCombat>
+	<iInBorders>15</iInBorders>
+	<iOtherReligion>10</iOtherReligion>
+	<iGoldenAge>10</iGoldenAge>
+</ConditionalCombat>
+```
+
+## 場所・時期
+
+値はすべて整数（%）。
+
+| タグ | 意味 |
+|---|---|
+| `iInBorders` | ユニットのいるタイルが自国の領土（タイルの持ち主がユニットの持ち主）。攻撃でも、ユニット自身のいるタイルで判定する。 |
+| `iOverseas` | ユニットのいるタイルが、持ち主の首都とは別の地域。外洋はどの地域にも属さないので海外にならない。攻撃でも、ユニット自身のいるタイルで判定する。 |
+| `iAnarchy` | 持ち主が無政府状態の間。 |
+| `iGoldenAge` | 持ち主が黄金期の間。 |
+| `iGoldenAgeAdvantage` | 持ち主が黄金期で、戦闘の相手のプレイヤーが黄金期でないとき（蛮族は黄金期にならないので常に当てはまる）。`iGoldenAge` とは別のタグ。 |
+| `iDefense` | そのユニットが防衛するとき。 |
+
+- `iAnarchy` と `iGoldenAge` は、`ConditionalFreeTraits` で戦闘力の補正を持つ志向を付け外しする形の代わり。昇進は付いたままで、効果だけがその間に出るので、今いるユニットにもすぐ効く。
+
+## 相手
+
+| タグ | 意味 |
+|---|---|
+| `iOtherReligion` | 持ち主に国教があり、相手の文明の国教がそれと違うとき。国教なしも違う扱いなので、蛮族にも効く。 |
+| `iStateReligionCityAttack` | 持ち主の国教が広まっている都市を攻撃するとき。都市攻撃の補正（`iCityAttack` と同じ位置）。持ち主に国教がなければ効かない。 |
+| `iConqueredCityAttack` | 元の持ち主（建設した文明）と今の持ち主が違う都市を攻撃するとき。都市攻撃の補正。自分が建設して奪われた都市にも、ほかの文明どうしの戦争で奪われた都市にも効く。 |
+| `iStrongerEnemy` | 相手が、持ち主より軍事力が上の文明のとき（ゲーム情報の画面の軍事力）。蛮族のチームは対象外。 |
+| `iFormerMaster` | 相手が、持ち主のチームの現在またはかつての宗主国のとき。属国は宗主国と戦争できないので、実際に効くのはかつての宗主国。属国の状態が終わったとき（独立、降伏の解消、解放）に宗主国を記録し、ゲームの終わりまで残す。古いセーブには記録がない。 |
+| `iRevenge` | 相手が、持ち主の都市を一度でも征服したことのあるプレイヤーのとき（征服が対象。取り返しても記録は消えない）。 |
+
+値はすべて整数（%）。相手との厭戦感情は次の節。
+
+### ConditionalCombat/iWarWeariness、iWarWearinessMax
+
+- 値: 整数。`iWarWeariness` は % にかける係数、`iWarWearinessMax` は結果の上限（%。0 なら上限なし）。
+- 相手のチームとの厭戦感情を、それが生むはずの不満の割合（%）にする。厭戦感情による不満と同じ計算だが、相手のチームの分だけ。相手の `iEnemyWarWearinessModifier` は入れない。自分の志向・社会制度・建物の `iWarWearinessModifier` はかけない（-100% でも数える）。厭戦感情は不満が 0 でも数え続け、戦争中は少しずつ減り、和平で 99% 減る。
+- 戦闘力の補正は、その割合 × `iWarWeariness` / 100。`iWarWearinessMax` で頭打ちにする。
+- 昇進が複数あれば、どちらの値も足す。
+
+```xml
+<iWarWeariness>50</iWarWeariness>
+<iWarWearinessMax>100</iWarWearinessMax>
+```
+
+## ConditionalCombat/AttitudeCombatPercents
+
+- 値: `<AttitudeCombatPercent>`（`<AttitudeType>` と `<iCombatPercent>`）のリスト。最後に `<iMaxPercent>`（省略できる。既定 -1 = 上限なし）。
+- 持ち主に対してその態度を持つ AI の文明 1 つにつき、戦闘力が `iCombatPercent`% 変わる（マイナスも可）。攻撃でも防御でも効く。
+- 数えるのは、生きていて出会っている AI の文明。人間・蛮族・自分のチームのメンバーは数えない。態度は外交画面に出るもの（属国は友好的になる）。
+- 昇進ごとに値を合計して `iMaxPercent` で頭打ちにし、そのあと昇進どうしを足す。
+- 態度ごとの文明の数は、そのプレイヤーのターンの初めと、宣戦・講和のあとに数え直す（宣戦した直後の攻撃から、新しい値が効く）。ほかの態度の変化（要求を断る、宗教・社会制度を変える、新しい文明と出会うなど）は、次のターンの初めまで待つ。数はセーブに保存される。
+- ユニットの説明に「（うち AI の態度から +X%）」と出る。勝率の内訳には態度ごとに 1 行（たとえば「「いらだっている」の文明より: +10%」）、上限で削られた分は「上限を超えた分: -X%」と出る。
+- Python: `CvPromotionInfo.getAttitudeCombatPercent(eAttitude)`、`getAttitudeCombatMaxPercent()`、`CyUnit.getAttitudeCombatPercent()`、`CyPlayer.getAttitudeCombatCount(eAttitude)`。
+
+```xml
+<AttitudeCombatPercents>
+	<AttitudeCombatPercent>
+		<AttitudeType>ATTITUDE_FURIOUS</AttitudeType>
+		<iCombatPercent>20</iCombatPercent>
+	</AttitudeCombatPercent>
+	<AttitudeCombatPercent>
+		<AttitudeType>ATTITUDE_ANNOYED</AttitudeType>
+		<iCombatPercent>10</iCombatPercent>
+	</AttitudeCombatPercent>
+	<iMaxPercent>60</iMaxPercent>
+</AttitudeCombatPercents>
+```
+
+## ConditionalCombat/AttackFromTerrains、AttackFromFeatures
+
+- 値: `<AttackFromTerrain>`（`<TerrainType>` と `<iAttackFromTerrain>`）のリストと、`<AttackFromFeature>`（`<FeatureType>` と `<iAttackFromFeature>`）のリスト。
+- **攻撃する側**のいるタイルの地形・地形の特徴によって、攻撃の戦闘力（%）が変わる。防御には効かない。
+- 山岳は `TERRAIN_PEAK` で書く（その下の地形は数えない）。丘陵は、下の地形と `TERRAIN_HILL` の両方を数える。地形の特徴の分も足す。
+- Python: `CvPromotionInfo.getAttackFromTerrainPercent(i)`、`getAttackFromFeaturePercent(i)`、`CyUnit.getAttackFromPlotPercent(pPlot)`。
+
+```xml
+<AttackFromTerrains>
+	<AttackFromTerrain>
+		<TerrainType>TERRAIN_HILL</TerrainType>
+		<iAttackFromTerrain>25</iAttackFromTerrain>
+	</AttackFromTerrain>
+</AttackFromTerrains>
+<AttackFromFeatures>
+	<AttackFromFeature>
+		<FeatureType>FEATURE_FOREST</FeatureType>
+		<iAttackFromFeature>25</iAttackFromFeature>
+	</AttackFromFeature>
+</AttackFromFeatures>
+```
+
+## 持ち主が持っているもの
+
+### ConditionalCombat/BuildingCombatPercents、iBuildingCombatMaxPercent
+
+- 値: `<BuildingCombatPercent>` のリストと、整数の `iBuildingCombatMaxPercent`（既定 -1 = 上限なし）。
+- 各項目は `<BuildingClassType>` **か** `<SpecialBuildingType>` のどちらか（両方書けば建物クラス）、`<iCombatPercent>`（建物 1 つあたり）、`<bStateReligion>`（省略できる。既定 0）を持つ。
+- 持ち主の全都市にあるその建物 1 つにつき、戦闘力が `iCombatPercent`% 変わる。場所を問わず、攻撃でも防御でも効く。
+- 特別な建物は、既定の建物がそれに属する建物クラスをすべて数える（`SPECIALBUILDING_TEMPLE` なら 7 宗教の寺院）。
+- **陳腐化した建物は数えない**。陳腐化させない志向（`bIgnoreBuildingObsolescence`・`NoObsoleteBuildingClasses`・`NoObsoleteSpecialBuildings`）で残っている建物は数える。
+- `bStateReligion`: 宗教が持ち主の国教と同じ建物クラスだけを数える。国教がなければ 0。宗教のない建物クラスに付けると常に 0。
+- `iBuildingCombatMaxPercent` は、その昇進の項目の合計の上限。昇進が複数あれば、昇進ごとに上限をかけてから足す。
+- 説明文に「自国の兵舎 1 つにつき戦闘力 +5%」「（国教のもの）」「自国の建造物による戦闘力は最大 +20%」と出る。ユニットのマウスオーバーには「（うち建造物から +8%）」。
+- Python: `CvPromotionInfo.getNumBuildingCombatPercents()`、`getBuildingCombatBuildingClass(i)`、`getBuildingCombatSpecialBuilding(i)`、`getBuildingCombatPercent(i)`、`isBuildingCombatStateReligion(i)`、`getBuildingCombatMaxPercent()`、`CyUnit.getBuildingCombatPercent()`。
+
+```xml
+<BuildingCombatPercents>
+	<BuildingCombatPercent>
+		<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
+		<iCombatPercent>5</iCombatPercent>
+	</BuildingCombatPercent>
+	<BuildingCombatPercent>
+		<SpecialBuildingType>SPECIALBUILDING_TEMPLE</SpecialBuildingType>
+		<iCombatPercent>3</iCombatPercent>
+		<bStateReligion>1</bStateReligion>
+	</BuildingCombatPercent>
+</BuildingCombatPercents>
+<iBuildingCombatMaxPercent>20</iBuildingCombatMaxPercent>
+```
+
+### ConditionalCombat/BonusCombatPercents、iBonusCombatMaxPercent
+
+- 値: `<BonusCombatPercent>`（`<BonusType>` と `<iCombatPercent>`）のリストと、整数の `iBonusCombatMaxPercent`（昇進ごとの上限。0 なら上限なし）。
+- 持ち主がその資源を持つ数 1 つにつき、戦闘力が `iCombatPercent`% 変わる。数は `BonusAffinities` と同じく、首都の交易網の中の数（輸入も含む）。
+- 昇進が複数あれば、昇進ごとに上限をかけてから足す。
+- ユニットのマウスオーバーに「（うち資源から +N%）」と出る。
+- Python: `CvPromotionInfo.getBonusCombatPercent(i)`、`getBonusCombatMaxPercent()`、`CyUnit.getBonusCombatPercent()`。
+
+```xml
+<BonusCombatPercents>
+	<BonusCombatPercent>
+		<BonusType>BONUS_HORSE</BonusType>
+		<iCombatPercent>5</iCombatPercent>
+	</BonusCombatPercent>
+</BonusCombatPercents>
+<iBonusCombatMaxPercent>25</iBonusCombatMaxPercent>
+```
+
+資源によって基本の戦闘力そのものを変えるには、`promotion.md` の `BonusAffinities` を使う。
+
+## ConditionalCombat/Encirclement
+
+- 値: `iSidePercent`・`iRearPercent`・`iMaxUnitsPerPlot`（どれも整数。省略できる）を持つノード。
+- 包囲と支援。周囲の味方のユニットが戦闘力を足す（攻撃側は側面攻撃、守る側は支援）。
+- **中心**のタイルは、攻撃するときは守る側のタイル、守るときは自分のタイル。中心の周囲 8 タイルのうち、攻撃側のいるタイルを除く 7 タイルにいる、自分と同じチームのユニットを数える。
+- 攻撃側のいるタイルから見て中心の向こう側の 3 タイル（135° と 180°）が**背後**で、1 体につき `iRearPercent`。残りの 4 タイルが**横**で、1 体につき `iSidePercent`。
+- 1 タイルで数えるのは `iMaxUnitsPerPlot` 体まで（既定 -1 = 上限なし）。全体の上限はない。横 10%・背後 20%・1 タイル 1 体なら、最大で 4 × 10% + 3 × 20% = +100%。
+- 数えるユニット: 戦うことができる（戦闘力 1 以上）、同じドメイン（陸なら陸、海なら海。航空は数えない）、輸送中でない。移動を終えたユニット、要塞化・負傷したユニットも数える。同盟国・属国のユニットは数えない。
+- 攻撃でも防御でも効く。都市への攻撃、都市での防御にも効く。
+- 昇進が複数あれば、% は合計し、1 タイルの体数の上限は最も大きいもの（どれかが -1 なら上限なし）。
+- 勝率の内訳に、攻撃側は「包囲 +30%（横 10%、後 20%）」、守る側は「支援 …」と出る。
+- 本体の騎乗ユニットの側面攻撃（`FlankingStrikes`）とは別物なので、名前を `Encirclement` にした。
+- Python: `CvPromotionInfo.getEncirclementSidePercent()`、`getEncirclementRearPercent()`、`getEncirclementMaxUnitsPerPlot()`、`CyUnit.getEncirclementPercent(pCenter, pFront)`（中心のタイルと攻撃側のタイル）。
+
+```xml
+<Encirclement>
+	<iSidePercent>10</iSidePercent>
+	<iRearPercent>20</iRearPercent>
+	<iMaxUnitsPerPlot>1</iMaxUnitsPerPlot>
+</Encirclement>
+```
