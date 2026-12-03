@@ -1048,12 +1048,14 @@
 	<ElementType name="CivilizationTypes" content="eltOnly">
 		<element type="CivilizationType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="bTechCostMember" content="textOnly" dt:type="boolean"/>
 	<ElementType name="FoundingVassal" content="eltOnly">
 		<element type="CivilizationType" minOccurs="0"/>
 		<element type="LeaderType" minOccurs="0"/>
 		<element type="HandicapType" minOccurs="0"/>
 		<element type="iRange" minOccurs="0"/>
 		<element type="CivilizationTypes" minOccurs="0"/>
+		<element type="bTechCostMember" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="iPeaceGoldenAgePercent" content="textOnly" dt:type="int"/>
 	<ElementType name="iCityGoldenAgePercent" content="textOnly" dt:type="int"/>

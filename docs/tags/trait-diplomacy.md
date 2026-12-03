@@ -161,6 +161,7 @@ AI の態度・情報の公開・属国・取引・ユニットの贈与（レ�
 - AI 補正を読む CvPlayer・CvPlayerAI・CvUnit の 34 か所を `getAIHandicapType()` に変えた（チーム単位の `iAIDeclareWarProb` はゲームの難易度のまま）。
 - 研究はチームで共有するので、研究コストには効かない。
 - **チームへの影響**: 参加した AI（`CvPlayer::isFoundingVassal`）は、研究コストのメンバー数の補正（`TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER`）と、チームの難易度の平均（`CvTeam::getHandicapType`。研究コストに使う）に数えない（参加した AI しか生きていなければ数える）。
+- **`bTechCostMember`**（2026-12-03、神聖ローマが 1 ターン目から研究 2 倍になるため）: 1 にすると、参加した AI も研究コストのメンバー数の補正に数える（通常の永久同盟と同じ。チームの難易度の平均には今までどおり数えない）。チームの参加していないメンバーのだれかが、この値が 1 の `FoundingVassal` を持つ志向を持てば、チームの参加した AI すべてを数える。説明文の行 `TXT_KEY_TRAIT_FOUNDING_VASSAL_TECH_COST`（`%d1` は `TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER`）。Python は `CvTraitInfo.isFoundingVassalTechCostMember`。
 - そのほかはチーム戦の仕様どおり（AI の指導者の志向のうちチームで効くもの、諜報任務のコストがメンバー数倍など）。
 - 参加した AI の志向に `FoundingVassal` があっても発動しない。
 - ゲーム開始時の志向のフック（`PyOnGameStart`）は、参加した AI では呼ばれない。

@@ -661,6 +661,10 @@ void CvGameTextMgr::parseTraitTerritoryEffects(CvWStringBuffer& szHelpString, Tr
 		CvWString szCiv = getFoundingCivText(kTrait.getFoundingVassalCivilization(), kTrait.getFoundingVassalCivilizationsVector(), kTrait.getFoundingVassalLeader());
 		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_FOUNDING_VASSAL", szCiv.GetCString(), std::max(1, kTrait.getFoundingVassalRange())));
 		appendFoundingHandicapLine(szHelpString, kTrait.getFoundingVassalHandicap());
+		if (kTrait.isFoundingVassalTechCostMember())
+		{
+			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_FOUNDING_VASSAL_TECH_COST", GC.getDefineINT("TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER")));
+		}
 	}
 
 	// FoundingOverlord (added by this mod): "When founding the first city, ... joins the game far away and you become its
