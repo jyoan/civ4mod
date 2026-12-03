@@ -207,7 +207,7 @@
 | 王建 | 後三国統一: 征服した都市のほかの文明の文化の 50% を自分の文化に移す（2026-11-21。新羅の帰順・甄萱の亡命を受け入れた統一）。文化と建造物の防御の合計は 2026-11-30 にギルガメッシュへ移した。三京制・西京（2026-11-30。開京・西京・東京）: 紫禁城を 3 つまで建設でき、他国の首都だった都市では紫禁城の生産 +100% | `Conquest/iCulturePercent` 50、`NationalWonderMaxChanges`（紫禁城 +2）、`FormerCapitalBuildingProductionModifiers`（紫禁城 100） | 実装済み、ゲームで確認済み `TRAIT_LATER_THREE_KINGDOMS` |
 | バビロニア（文明） | 空中庭園: 余剰の衛生 2 につき、その都市の研究 +1。穀物庫・水道橋・雑貨商・病院・リサイクル施設を生産で建てるたびに、その都市の人口 +1（2026-11-22） | `HealthyCommercePercents`（研究 50）、`PyOnBuildingBuilt` で `isBuildingClassIn` と `pCity.changePopulation(1)` | 実装済み、ゲームで確認済み `TRAIT_HANGING_GARDENS` |
 | ハンムラビ | 法典: 法律の社会制度を同時にさらに 1 つ採用できる | `CivicOptionExtraSlots`（`CIVICOPTION_LEGAL` 1） | 実装済み、ゲームで確認済み `TRAIT_LAW_CODE` |
-| 神聖ローマ（文明） | 帝国諸侯: 最初の都市を建てると、5 タイル以内に諸侯の 6 文明のどれか（2026-11-29 から。それまではドイツ・フリードリッヒ）が AI の初期ユニットを連れて参加し、永久同盟で同じチームになる。参加した AI の AI 補正は、どの難易度でも開拓者（最弱。生産・成長のコスト 160% など）（2026-11-23。強いので補正を最弱にした） | `FoundingVassal`（`HANDICAP_SETTLER`・`iRange` 5・`CivilizationTypes` 諸侯の 6 文明） | 実装済み `TRAIT_IMPERIAL_ESTATES` |
+| 神聖ローマ（文明） | 帝国諸侯: 最初の都市を建てると、5 タイル以内に諸侯の 6 文明のどれか（2026-11-29 から。それまではドイツ・フリードリッヒ）が AI の初期ユニットを連れて参加し、永久同盟で同じチームになる。参加した AI の AI 補正は、どの難易度でも開拓者（最弱。生産・成長のコスト 160% など）（2026-11-23。強いので補正を最弱にした） | `FoundingVassal`（`HANDICAP_SETTLER`・`iRange` 5・`CivilizationTypes` 諸侯の 6 文明・`bTechCostMember` 1。2026-12-03 から参加した AI も研究コストのチームの人数に数える。1 ターン目から研究がほぼ 2 倍になり強すぎたため） | 実装済み `TRAIT_IMPERIAL_ESTATES` |
 | マヤ（文明） | 長期暦: 神学を得た後、マヤ長期暦の周期（394 年。西暦 830・1224・1618・2012 年）が終わるたびに、偉人を 1 人選んで首都に出す（選んだ偉人は、全員を選ぶまで選べない。全員を選ぶとまた全員を選べる）。神学を得た次のターンから、右上の日付が長期暦になり、マウスを重ねると西暦が出る（Civ5 のマヤ。2026-11-23。2026-11-26 に、暦も偉人と同じ神学から切り替わるようにした。それまではゲーム開始時から長期暦だった） | `PyOnBeginTurn` の `chooseGreatPeopleByCalendar(pPlayer, eTrait, 'TECH_THEOLOGY', 394, 2012, 'TRAIT_LONG_COUNT_CALENDAR')`、子の `TRAIT_LONG_COUNT_CALENDAR`（マヤ暦、短縮名「マヤ暦」）の `bLongCountCalendar`。技術名は Python の 1 か所だけに書く | 実装済み `TRAIT_LONG_COUNT` |
 | ルーズヴェルト | 民主主義の兵器廠（短縮名「廠」）: 自国の都市にいるユニットを、行動ボタン「レンドリース」で平和な文明の首都に送る（積み荷も一緒、UnitAI は既定に戻る）。送ったユニットの生産コストの 50% を研究、25% を金として得る。送るたびに相手の態度（取引）+1、+4 まで（2026-11-26。数値は仮。財政難にさせる抜け道は防がない） | `LendLease`（`iResearchPercent` 50・`iGoldPercent` 25・`iAttitudeChange` 1） | 実装済み `TRAIT_ARSENAL_OF_DEMOCRACY` |
 | シャカ | 牛の角の陣（短縮名「角」）: 陸上の戦闘ユニットが、攻撃するときは相手の、守るときは自分の周囲にいる自軍の陸上ユニット（戦闘力 1 以上）1 体につき戦闘力 +1%、攻撃側の反対側の 3 タイル（背後）では +2%。1 タイル 10 体まで（横 4 タイルで最大 +40%、背後 3 タイルで +60%、計 +100%）。攻撃側のタイルは数えない。都市の攻撃・防御にも効く（2026-11-26。Civ6 の側面攻撃・支援から） | `FreePromotionSets`（`PROMOTION_BULL_HORNS`。昇進の `ConditionalCombat/Encirclement` 1・2・10。陸上の 8 兵科と `DOMAIN_LAND`） | 実装済み、ゲームで確認済み `TRAIT_BULL_HORNS` |
@@ -603,7 +603,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `UNIT_CONFUCIUS`・`SPECIALIST_CONFUCIUS`（孔子（儒家）） | 法律。幸福 +2、この都市の専門家 1 人につき金 +1・研究 +1（`ExtraSpecialistCommerces`） |
 | `UNIT_HAN_FEIZI`・`SPECIALIST_HAN_FEIZI`（韓非子（法家）） | 君主政治。生産 +25%、維持費 -50%、諜報への防御 +50%、不満なし、偉人ポイント -100% |
 | `UNIT_SUN_WU`・`SPECIALIST_SUN_WU`（孫武（兵家）） | 鉄器。新しいユニットに経験値 +4、大将軍の偉人ポイント +3、都市圏での戦闘の大将軍ポイント +100% |
-| `UNIT_MOZI`・`SPECIALIST_MOZI`（墨子（墨家）） | 数学。都市防御 +50%、砲撃への耐性 50% |
+| `UNIT_MOZI`・`SPECIALIST_MOZI`（墨子（墨家）） | 数学。都市防御 +100%、砲撃への耐性 100%、生産 +3（2026-12-03 に +50%・50% から強化）。ユニットの Help `TXT_KEY_UNIT_MOZI_HELP` で墨守を説明 |
 | `UNIT_LAOZI`・`SPECIALIST_LAOZI`（老子（道家）） | 哲学。食料 +20%、都市圏の森 1 つにつき幸福 +1、無政府状態でも止まらない |
 | `UNIT_ZOU_YAN`・`SPECIALIST_ZOU_YAN`（鄒衍（陰陽家）） | 天文学。天文暦法: 研究 +25%（`CommerceModifiers`）、無償の科学者 1 人（`FreeSpecialistCounts`。偉人ではない） |
 | `UNIT_ZHANG_YI`（張儀（縦横家）） | 筆記。スパイの複製（見えない、諜報任務）。`bInvestigate`（都市の様子）、`iStationedAttitudeChange` 3。定住しない |

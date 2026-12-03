@@ -282,3 +282,5 @@
 - 2026-12-03: civ-design: Aquitaine leader changed from Eleanor to Waifer (LEADER_WAIFAR, Anglo_Saxon.dds of the Charlemagne scenario); name, art, button and pedia confirmed in game (pedia shown with a temporary change)
 - 2026-12-03: civ-design: Charlemagne scenario art used by the HRE princes (6 leader images, Charlemagne_Atlas.dds, 6 flags) copied into the mod; display unchanged in the Japanese edition
 - 2026-12-03: unit iCostGrowthPercent / CostGrowthUnitClasses (test school A and B: the cost went from 16 to 24 after building one, compounding x1.5); confirmed in game
+- 2026-12-03: civ-design: Hundred Schools without prerequisite tech; AI China settling Han Feizi in its only city no longer crashes (AI_averageGreatPeopleMultiplier 0, fixed on master 58953e1); confirmed in game
+- 2026-12-03: civ-design: 神聖ローマの帝国諸侯 `bTechCostMember` 1（諸侯の参加で研究コスト 1.5 倍）、墨子の強化（都市防御 +100%・砲撃への耐性 100%・生産 +3）、孫武・墨子・孫子の兵法・墨守・外洋艦隊の説明文、諸子百家の戦略の文の差し替え。ゲームで確認済み

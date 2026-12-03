@@ -5012,6 +5012,7 @@
 		<PromotionInfo>
 			<Type>PROMOTION_ART_OF_WAR</Type>
 			<Description>TXT_KEY_PROMOTION_ART_OF_WAR</Description>
+			<Help>TXT_KEY_PROMOTION_ART_OF_WAR_HELP</Help>
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<iWithdrawalChange>20</iWithdrawalChange>
 			<iCombatPercent>10</iCombatPercent>
@@ -5020,6 +5021,7 @@
 		<PromotionInfo>
 			<Type>PROMOTION_MOHIST_DEFENSE</Type>
 			<Description>TXT_KEY_PROMOTION_MOHIST_DEFENSE</Description>
+			<Help>TXT_KEY_PROMOTION_MOHIST_DEFENSE_HELP</Help>
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<iCityDefense>25</iCityDefense>
 			<Button>Art/Interface/Buttons/Promotions/PROMOTION_MOHIST_DEFENSE.dds</Button>
@@ -5074,6 +5076,7 @@
 		<PromotionInfo>
 			<Type>PROMOTION_BLUE_WATER</Type>
 			<Description>TXT_KEY_PROMOTION_BLUE_WATER</Description>
+			<Help>TXT_KEY_PROMOTION_BLUE_WATER_HELP</Help>
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<Button>Art/Interface/Buttons/Promotions/PROMOTION_BLUE_WATER.dds</Button>
 		</PromotionInfo>

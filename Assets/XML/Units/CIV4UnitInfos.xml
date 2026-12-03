@@ -25873,7 +25873,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_CONFUCIUS</Description>
 			<Civilopedia>TXT_KEY_UNIT_HUNDRED_SCHOOLS_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GREAT_SCIENTIST_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_HUNDRED_SCHOOLS_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -26064,7 +26064,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_HAN_FEIZI</Description>
 			<Civilopedia>TXT_KEY_UNIT_HUNDRED_SCHOOLS_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GREAT_SCIENTIST_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_HUNDRED_SCHOOLS_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -26255,7 +26255,8 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_SUN_WU</Description>
 			<Civilopedia>TXT_KEY_UNIT_HUNDRED_SCHOOLS_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GREAT_SCIENTIST_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_HUNDRED_SCHOOLS_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_SUN_WU_HELP</Help>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -26446,7 +26447,8 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MOZI</Description>
 			<Civilopedia>TXT_KEY_UNIT_HUNDRED_SCHOOLS_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GREAT_SCIENTIST_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_HUNDRED_SCHOOLS_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_MOZI_HELP</Help>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -26637,7 +26639,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_LAOZI</Description>
 			<Civilopedia>TXT_KEY_UNIT_HUNDRED_SCHOOLS_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GREAT_SCIENTIST_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_HUNDRED_SCHOOLS_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -26828,7 +26830,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_ZOU_YAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_HUNDRED_SCHOOLS_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GREAT_SCIENTIST_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_HUNDRED_SCHOOLS_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -27019,7 +27021,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_ZHANG_YI</Description>
 			<Civilopedia>TXT_KEY_UNIT_HUNDRED_SCHOOLS_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_SPY_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_HUNDRED_SCHOOLS_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>

@@ -3255,6 +3255,7 @@
 					<CivilizationType>CIVILIZATION_SAXONY</CivilizationType>
 					<CivilizationType>CIVILIZATION_BAVARIA</CivilizationType>
 				</CivilizationTypes>
+				<bTechCostMember>1</bTechCostMember>
 			</FoundingVassal>
 		</TraitInfo>
 		<TraitInfo>

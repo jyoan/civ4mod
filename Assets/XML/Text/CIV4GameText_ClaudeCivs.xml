@@ -2001,6 +2001,60 @@
 		<Japanese>&#22696;&#23376;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_MOZI_HELP</Tag>
+		<English>[ICON_BULLET]Units on the same plot get the promotion Mohist Defense</English>
+		<French>[ICON_BULLET]Units on the same plot get the promotion Mohist Defense</French>
+		<German>[ICON_BULLET]Units on the same plot get the promotion Mohist Defense</German>
+		<Italian>[ICON_BULLET]Units on the same plot get the promotion Mohist Defense</Italian>
+		<Spanish>[ICON_BULLET]Units on the same plot get the promotion Mohist Defense</Spanish>
+		<Japanese>[ICON_BULLET]&#21516;&#12376;&#12479;&#12452;&#12523;&#12398;&#12518;&#12491;&#12483;&#12488;&#12395;&#26119;&#36914;&#12300;&#22696;&#23432;&#12301;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HUNDRED_SCHOOLS_STRATEGY</Tag>
+		<English>A thinker of the Hundred Schools. All but Zhang Yi give the effect of their school when settled in a city.</English>
+		<French>A thinker of the Hundred Schools. All but Zhang Yi give the effect of their school when settled in a city.</French>
+		<German>A thinker of the Hundred Schools. All but Zhang Yi give the effect of their school when settled in a city.</German>
+		<Italian>A thinker of the Hundred Schools. All but Zhang Yi give the effect of their school when settled in a city.</Italian>
+		<Spanish>A thinker of the Hundred Schools. All but Zhang Yi give the effect of their school when settled in a city.</Spanish>
+		<Japanese>&#35576;&#23376;&#30334;&#23478;&#12398;&#24605;&#24819;&#23478;&#12290;&#24373;&#20736;&#20197;&#22806;&#12399;&#37117;&#24066;&#12395;&#23450;&#20303;&#12373;&#12379;&#12427;&#12392;&#12289;&#12381;&#12398;&#23398;&#27966;&#12398;&#21177;&#26524;&#12364;&#24471;&#12425;&#12428;&#12427;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SUN_WU_HELP</Tag>
+		<English>[ICON_BULLET]Units on the same plot get the promotion Art of War</English>
+		<French>[ICON_BULLET]Units on the same plot get the promotion Art of War</French>
+		<German>[ICON_BULLET]Units on the same plot get the promotion Art of War</German>
+		<Italian>[ICON_BULLET]Units on the same plot get the promotion Art of War</Italian>
+		<Spanish>[ICON_BULLET]Units on the same plot get the promotion Art of War</Spanish>
+		<Japanese>[ICON_BULLET]&#21516;&#12376;&#12479;&#12452;&#12523;&#12398;&#12518;&#12491;&#12483;&#12488;&#12395;&#26119;&#36914;&#12300;&#23403;&#23376;&#12398;&#20853;&#27861;&#12301;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ART_OF_WAR_HELP</Tag>
+		<English>[ICON_BULLET]Units have it while on the same plot as Sun Wu</English>
+		<French>[ICON_BULLET]Units have it while on the same plot as Sun Wu</French>
+		<German>[ICON_BULLET]Units have it while on the same plot as Sun Wu</German>
+		<Italian>[ICON_BULLET]Units have it while on the same plot as Sun Wu</Italian>
+		<Spanish>[ICON_BULLET]Units have it while on the same plot as Sun Wu</Spanish>
+		<Japanese>[ICON_BULLET]&#23403;&#27494;&#12392;&#21516;&#12376;&#12479;&#12452;&#12523;&#12395;&#12356;&#12427;&#12354;&#12356;&#12384;&#24471;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_MOHIST_DEFENSE_HELP</Tag>
+		<English>[ICON_BULLET]Units have it while on the same plot as Mozi</English>
+		<French>[ICON_BULLET]Units have it while on the same plot as Mozi</French>
+		<German>[ICON_BULLET]Units have it while on the same plot as Mozi</German>
+		<Italian>[ICON_BULLET]Units have it while on the same plot as Mozi</Italian>
+		<Spanish>[ICON_BULLET]Units have it while on the same plot as Mozi</Spanish>
+		<Japanese>[ICON_BULLET]&#22696;&#23376;&#12392;&#21516;&#12376;&#12479;&#12452;&#12523;&#12395;&#12356;&#12427;&#12354;&#12356;&#12384;&#24471;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_BLUE_WATER_HELP</Tag>
+		<English>[ICON_BULLET]Can issue and return letters of marque (hide and show its nationality)</English>
+		<French>[ICON_BULLET]Can issue and return letters of marque (hide and show its nationality)</French>
+		<German>[ICON_BULLET]Can issue and return letters of marque (hide and show its nationality)</German>
+		<Italian>[ICON_BULLET]Can issue and return letters of marque (hide and show its nationality)</Italian>
+		<Spanish>[ICON_BULLET]Can issue and return letters of marque (hide and show its nationality)</Spanish>
+		<Japanese>[ICON_BULLET]&#34892;&#21205;&#12300;&#31169;&#25504;&#20813;&#29366;&#12434;&#20132;&#20184;&#12301;&#12300;&#31169;&#25504;&#20813;&#29366;&#12434;&#36820;&#19978;&#12301;&#12391;&#22269;&#31821;&#12434;&#38560;&#12377;&#12539;&#25147;&#12377;&#12371;&#12392;&#12364;&#12391;&#12365;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_LAOZI</Tag>
 		<English>Laozi</English>
 		<French>Laozi</French>

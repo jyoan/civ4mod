@@ -514,7 +514,7 @@
 			<Type>SPECIALIST_CONFUCIUS</Type>
 			<Description>TXT_KEY_SPECIALIST_CONFUCIUS</Description>
 			<Civilopedia>TXT_KEY_UNIT_HUNDRED_SCHOOLS_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_SPECIALIST_GREAT_PRIEST_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_HUNDRED_SCHOOLS_STRATEGY</Strategy>
 			<Help/>
 			<Texture>Art/Interface/MainScreen/CityScreen/SPECIALIST_CONFUCIUS.dds</Texture>
 			<bVisible>0</bVisible>
@@ -550,7 +550,7 @@
 			<Type>SPECIALIST_HAN_FEIZI</Type>
 			<Description>TXT_KEY_SPECIALIST_HAN_FEIZI</Description>
 			<Civilopedia>TXT_KEY_UNIT_HUNDRED_SCHOOLS_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_SPECIALIST_GREAT_MERCHANT_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_HUNDRED_SCHOOLS_STRATEGY</Strategy>
 			<Help/>
 			<Texture>Art/Interface/MainScreen/CityScreen/SPECIALIST_HAN_FEIZI.dds</Texture>
 			<bVisible>0</bVisible>
@@ -589,7 +589,7 @@
 			<Type>SPECIALIST_SUN_WU</Type>
 			<Description>TXT_KEY_SPECIALIST_SUN_WU</Description>
 			<Civilopedia>TXT_KEY_UNIT_HUNDRED_SCHOOLS_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_SPECIALIST_GREAT_GENERAL_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_HUNDRED_SCHOOLS_STRATEGY</Strategy>
 			<Help/>
 			<Texture>Art/Interface/MainScreen/CityScreen/SPECIALIST_SUN_WU.dds</Texture>
 			<bVisible>0</bVisible>
@@ -620,7 +620,7 @@
 			<Type>SPECIALIST_MOZI</Type>
 			<Description>TXT_KEY_SPECIALIST_MOZI</Description>
 			<Civilopedia>TXT_KEY_UNIT_HUNDRED_SCHOOLS_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_SPECIALIST_GREAT_ENGINEER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_HUNDRED_SCHOOLS_STRATEGY</Strategy>
 			<Help/>
 			<Texture>Art/Interface/MainScreen/CityScreen/SPECIALIST_MOZI.dds</Texture>
 			<bVisible>0</bVisible>
@@ -628,7 +628,7 @@
 			<iGreatPeopleRateChange>0</iGreatPeopleRateChange>
 			<Yields>
 				<iYield>0</iYield>
-				<iYield>0</iYield>
+				<iYield>3</iYield>
 				<iYield>0</iYield>
 			</Yields>
 			<Commerces>
@@ -637,8 +637,8 @@
 				<iCommerce>0</iCommerce>
 			</Commerces>
 			<iExperience>0</iExperience>
-			<iDefense>50</iDefense>
-			<iBombardDefense>50</iBombardDefense>
+			<iDefense>100</iDefense>
+			<iBombardDefense>100</iBombardDefense>
 			<bExclusiveSettle>1</bExclusiveSettle>
 			<Flavors/>
 			<HotKey/>
@@ -652,7 +652,7 @@
 			<Type>SPECIALIST_LAOZI</Type>
 			<Description>TXT_KEY_SPECIALIST_LAOZI</Description>
 			<Civilopedia>TXT_KEY_UNIT_HUNDRED_SCHOOLS_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_SPECIALIST_GREAT_PRIEST_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_HUNDRED_SCHOOLS_STRATEGY</Strategy>
 			<Help/>
 			<Texture>Art/Interface/MainScreen/CityScreen/SPECIALIST_LAOZI.dds</Texture>
 			<bVisible>0</bVisible>
@@ -694,7 +694,7 @@
 			<Type>SPECIALIST_ZOU_YAN</Type>
 			<Description>TXT_KEY_SPECIALIST_ZOU_YAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_HUNDRED_SCHOOLS_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_SPECIALIST_GREAT_SCIENTIST_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_HUNDRED_SCHOOLS_STRATEGY</Strategy>
 			<Help/>
 			<Texture>Art/Interface/MainScreen/CityScreen/SPECIALIST_ZOU_YAN.dds</Texture>
 			<bVisible>0</bVisible>
