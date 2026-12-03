@@ -25939,7 +25939,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<PrereqBuilding>NONE</PrereqBuilding>
-			<PrereqTech>TECH_CODE_OF_LAWS</PrereqTech>
+			<PrereqTech>NONE</PrereqTech>
 			<TechTypes/>
 			<BonusType>NONE</BonusType>
 			<PrereqBonuses/>
@@ -26040,6 +26040,16 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<iCostGrowthPercent>50</iCostGrowthPercent>
+			<CostGrowthUnitClasses>
+				<UnitClassType>UNITCLASS_CONFUCIUS</UnitClassType>
+				<UnitClassType>UNITCLASS_HAN_FEIZI</UnitClassType>
+				<UnitClassType>UNITCLASS_SUN_WU</UnitClassType>
+				<UnitClassType>UNITCLASS_MOZI</UnitClassType>
+				<UnitClassType>UNITCLASS_LAOZI</UnitClassType>
+				<UnitClassType>UNITCLASS_ZOU_YAN</UnitClassType>
+				<UnitClassType>UNITCLASS_ZHANG_YI</UnitClassType>
+			</CostGrowthUnitClasses>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_HAN_FEIZI</Class>
@@ -26120,7 +26130,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<PrereqBuilding>NONE</PrereqBuilding>
-			<PrereqTech>TECH_MONARCHY</PrereqTech>
+			<PrereqTech>NONE</PrereqTech>
 			<TechTypes/>
 			<BonusType>NONE</BonusType>
 			<PrereqBonuses/>
@@ -26221,6 +26231,16 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<iCostGrowthPercent>50</iCostGrowthPercent>
+			<CostGrowthUnitClasses>
+				<UnitClassType>UNITCLASS_CONFUCIUS</UnitClassType>
+				<UnitClassType>UNITCLASS_HAN_FEIZI</UnitClassType>
+				<UnitClassType>UNITCLASS_SUN_WU</UnitClassType>
+				<UnitClassType>UNITCLASS_MOZI</UnitClassType>
+				<UnitClassType>UNITCLASS_LAOZI</UnitClassType>
+				<UnitClassType>UNITCLASS_ZOU_YAN</UnitClassType>
+				<UnitClassType>UNITCLASS_ZHANG_YI</UnitClassType>
+			</CostGrowthUnitClasses>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_SUN_WU</Class>
@@ -26301,7 +26321,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<PrereqBuilding>NONE</PrereqBuilding>
-			<PrereqTech>TECH_IRON_WORKING</PrereqTech>
+			<PrereqTech>NONE</PrereqTech>
 			<TechTypes/>
 			<BonusType>NONE</BonusType>
 			<PrereqBonuses/>
@@ -26402,6 +26422,16 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<iCostGrowthPercent>50</iCostGrowthPercent>
+			<CostGrowthUnitClasses>
+				<UnitClassType>UNITCLASS_CONFUCIUS</UnitClassType>
+				<UnitClassType>UNITCLASS_HAN_FEIZI</UnitClassType>
+				<UnitClassType>UNITCLASS_SUN_WU</UnitClassType>
+				<UnitClassType>UNITCLASS_MOZI</UnitClassType>
+				<UnitClassType>UNITCLASS_LAOZI</UnitClassType>
+				<UnitClassType>UNITCLASS_ZOU_YAN</UnitClassType>
+				<UnitClassType>UNITCLASS_ZHANG_YI</UnitClassType>
+			</CostGrowthUnitClasses>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MOZI</Class>
@@ -26482,7 +26512,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<PrereqBuilding>NONE</PrereqBuilding>
-			<PrereqTech>TECH_MATHEMATICS</PrereqTech>
+			<PrereqTech>NONE</PrereqTech>
 			<TechTypes/>
 			<BonusType>NONE</BonusType>
 			<PrereqBonuses/>
@@ -26583,6 +26613,16 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<iCostGrowthPercent>50</iCostGrowthPercent>
+			<CostGrowthUnitClasses>
+				<UnitClassType>UNITCLASS_CONFUCIUS</UnitClassType>
+				<UnitClassType>UNITCLASS_HAN_FEIZI</UnitClassType>
+				<UnitClassType>UNITCLASS_SUN_WU</UnitClassType>
+				<UnitClassType>UNITCLASS_MOZI</UnitClassType>
+				<UnitClassType>UNITCLASS_LAOZI</UnitClassType>
+				<UnitClassType>UNITCLASS_ZOU_YAN</UnitClassType>
+				<UnitClassType>UNITCLASS_ZHANG_YI</UnitClassType>
+			</CostGrowthUnitClasses>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_LAOZI</Class>
@@ -26663,7 +26703,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<PrereqBuilding>NONE</PrereqBuilding>
-			<PrereqTech>TECH_PHILOSOPHY</PrereqTech>
+			<PrereqTech>NONE</PrereqTech>
 			<TechTypes/>
 			<BonusType>NONE</BonusType>
 			<PrereqBonuses/>
@@ -26764,6 +26804,16 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<iCostGrowthPercent>50</iCostGrowthPercent>
+			<CostGrowthUnitClasses>
+				<UnitClassType>UNITCLASS_CONFUCIUS</UnitClassType>
+				<UnitClassType>UNITCLASS_HAN_FEIZI</UnitClassType>
+				<UnitClassType>UNITCLASS_SUN_WU</UnitClassType>
+				<UnitClassType>UNITCLASS_MOZI</UnitClassType>
+				<UnitClassType>UNITCLASS_LAOZI</UnitClassType>
+				<UnitClassType>UNITCLASS_ZOU_YAN</UnitClassType>
+				<UnitClassType>UNITCLASS_ZHANG_YI</UnitClassType>
+			</CostGrowthUnitClasses>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ZOU_YAN</Class>
@@ -26844,7 +26894,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<PrereqBuilding>NONE</PrereqBuilding>
-			<PrereqTech>TECH_ASTRONOMY</PrereqTech>
+			<PrereqTech>NONE</PrereqTech>
 			<TechTypes/>
 			<BonusType>NONE</BonusType>
 			<PrereqBonuses/>
@@ -26945,6 +26995,16 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<iCostGrowthPercent>50</iCostGrowthPercent>
+			<CostGrowthUnitClasses>
+				<UnitClassType>UNITCLASS_CONFUCIUS</UnitClassType>
+				<UnitClassType>UNITCLASS_HAN_FEIZI</UnitClassType>
+				<UnitClassType>UNITCLASS_SUN_WU</UnitClassType>
+				<UnitClassType>UNITCLASS_MOZI</UnitClassType>
+				<UnitClassType>UNITCLASS_LAOZI</UnitClassType>
+				<UnitClassType>UNITCLASS_ZOU_YAN</UnitClassType>
+				<UnitClassType>UNITCLASS_ZHANG_YI</UnitClassType>
+			</CostGrowthUnitClasses>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ZHANG_YI</Class>
@@ -27020,7 +27080,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<PrereqBuilding>NONE</PrereqBuilding>
-			<PrereqTech>TECH_WRITING</PrereqTech>
+			<PrereqTech>NONE</PrereqTech>
 			<TechTypes/>
 			<BonusType>NONE</BonusType>
 			<PrereqBonuses/>
@@ -27127,6 +27187,16 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iStationedAttitudeChange>3</iStationedAttitudeChange>
+			<iCostGrowthPercent>50</iCostGrowthPercent>
+			<CostGrowthUnitClasses>
+				<UnitClassType>UNITCLASS_CONFUCIUS</UnitClassType>
+				<UnitClassType>UNITCLASS_HAN_FEIZI</UnitClassType>
+				<UnitClassType>UNITCLASS_SUN_WU</UnitClassType>
+				<UnitClassType>UNITCLASS_MOZI</UnitClassType>
+				<UnitClassType>UNITCLASS_LAOZI</UnitClassType>
+				<UnitClassType>UNITCLASS_ZOU_YAN</UnitClassType>
+				<UnitClassType>UNITCLASS_ZHANG_YI</UnitClassType>
+			</CostGrowthUnitClasses>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_GREAT_GENERAL</Class>

@@ -599,7 +599,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 |---|---|
 | `TRAIT_BUSHIDO`（武士道、短縮名「武士道」） | `FreePromotionSets` で、航空以外の全戦闘ユニット（偵察・弓兵・騎乗・白兵戦・攻城・銃・装甲・ヘリコプター・海洋）に `PROMOTION_BUSHIDO` を配る |
 | `PROMOTION_BUSHIDO`（武士道） | `bNoDamagePenalty` 1。`UnitCombats` は空でレベルアップでは選べない。アイコンはコマンドーの流用 |
-| `TRAIT_HUNDRED_SCHOOLS`（諸子百家、短縮名「百家」） | 7 人の世界ユニット（生産 60、`PrereqOrTraits` でこの志向だけ）を作れる。張儀以外の 6 人は専用の専門家として定住し（`bExclusiveSettle` で 1 都市 1 人）、`UnsettleSpecialists` でユニットに戻せる。`StackPromotions` で孫武と同じタイルに孫子の兵法、墨子と同じタイルに墨守 |
+| `TRAIT_HUNDRED_SCHOOLS`（諸子百家、短縮名「百家」） | 7 人の世界ユニット（生産 60、前提技術なし、`PrereqOrTraits` でこの志向だけ）を作れる。1 人作るたびに次の 1 人のコストが 1.5 倍（`iCostGrowthPercent` 50、7 クラスを合算、2026-12-03）。張儀以外の 6 人は専用の専門家として定住し（`bExclusiveSettle` で 1 都市 1 人）、`UnsettleSpecialists` でユニットに戻せる。`StackPromotions` で孫武と同じタイルに孫子の兵法、墨子と同じタイルに墨守 |
 | `UNIT_CONFUCIUS`・`SPECIALIST_CONFUCIUS`（孔子（儒家）） | 法律。幸福 +2、この都市の専門家 1 人につき金 +1・研究 +1（`ExtraSpecialistCommerces`） |
 | `UNIT_HAN_FEIZI`・`SPECIALIST_HAN_FEIZI`（韓非子（法家）） | 君主政治。生産 +25%、維持費 -50%、諜報への防御 +50%、不満なし、偉人ポイント -100% |
 | `UNIT_SUN_WU`・`SPECIALIST_SUN_WU`（孫武（兵家）） | 鉄器。新しいユニットに経験値 +4、大将軍の偉人ポイント +3、都市圏での戦闘の大将軍ポイント +100% |
