@@ -1,0 +1,379 @@
+# 志向のタグ: ルール
+
+この Mod が `CIV4TraitInfos.xml` の `TraitInfo` に追加したタグのうち、社会制度・技術・陳腐化・固有ユニット・急使・ランダムイベント・ゲームのルールに関するものです（スキーマは `CIV4CivilizationsSchema.xml`）。タグはすべて省略でき、書かなければ 0・false・空のリストになります。タグはスキーマの順に書きます。志向の章に共通のルール（すべての志向の値が合計される）は `trait-economy.md` と同じです。Python フックと `ConditionalFreeTraits` は `trait-hooks.md`、外交は `trait-diplomacy.md` にあります。
+
+## 社会制度
+
+### TraitInfo/ForbiddenCivics
+
+- 値: `<CivicType>` のリスト。省略可。
+- この志向を持つプレイヤーは、書かれた社会制度を採用できません。社会制度の分野を 1 つに固定したいときは、その分野の残りの社会制度をすべて書きます。
+- 社会制度の画面では採用できない社会制度として表示されます。技術を覚えたときの社会制度の確認ポップアップは、その社会制度には出ません。
+- ゲーム中に志向を得たときは、次のターンの開始時に、その分野の社会制度が採用できる最初のものに無政府状態なしで変わります（採用できるものがなければそのまま）。ゲーム開始時の社会制度は止められません。
+- 志向の説明文に「採用できない社会制度: 奴隷制」と出ます。社会制度の説明文には「次の志向では採用できない: …」と出ます（ペディアはすべての志向、ゲーム中は自分の志向だけ）。
+
+```xml
+<ForbiddenCivics>
+	<CivicType>CIVIC_SLAVERY</CivicType>
+</ForbiddenCivics>
+```
+
+### TraitInfo/NoAnarchyCivics
+
+- 値: `<CivicType>` のリスト。省略可。
+- この志向を持つプレイヤーは、書かれた社会制度に変えても無政府状態になりません。社会制度の `iAnarchyLength` は足されず、その分野の変更も数えられません（基本の期間と都市数による分）。
+- ほかの社会制度も同時に変えるときは、無政府状態はそちらの分だけです。分野の変更が数えられないのは、その分野で新しく採用する社会制度がすべてこのリストにあるときだけです（追加の枠の社会制度を外すだけの変更は数えられます）。
+- 社会制度の画面に出る無政府状態の期間と AI の判断も、同じルールです。
+- 志向の説明文に「無政府状態なしで変更できる社会制度: 解放」と出ます。社会制度の説明文には志向が出ます（`NoTechCivics` と同様）。
+- Python: `CvTraitInfo.isNoAnarchyCivic(i)`、`CyPlayer.isNoAnarchyCivic(eCivic)`。
+
+### TraitInfo/CivicOptionExtraSlots
+
+- 値: `<CivicOptionExtraSlot>` のリスト。それぞれに `<CivicOptionType>` と `<iExtraSlots>`。省略可。
+- その分野の社会制度を `1 + iExtraSlots` 個まで同時に採用できます（志向の合計。上限は `MAX_CIVIC_SLOTS` の 3）。書かれていない分野は 1 のままです。
+- **ルール:** 同じ社会制度を 2 つの枠に入れることはできません。2 番目以降の枠は空でもかまいません（ゲーム中に志向を得た直後は空です）。維持費は社会制度ごとに払います。無政府状態は、分野の社会制度の組が変わると 1 つの分野の変更として数え（枠を入れ替えるだけなら変更ではありません）、以前に採用していなかった社会制度ごとにその `iAnarchyLength` が足されます。決議で分野が強制されている間は、0 番目の枠だけを使います（ほかの枠は空）。
+- 志向を失うと、なくなった枠の社会制度は無政府状態なしで外されます（社会制度の変更で `PrereqCivic` の志向を失うときは、同じ革命で選んだ枠も外されます）。
+- 外交での社会制度の変更要求、技術を覚えたあとのポップアップ、AI、スパイ、Python の `setCivics` は、その社会制度がどの枠にもなければ 0 番目の枠に入れます（`setCivics` で 2 番目の枠にある社会制度を指定すると、それが 0 番目に移り、0 番目にあったものは外れます）。AI は 2 番目以降の枠を使いません。
+- **画面:** 枠が 2 つ以上ある分野は見出しに「(2)」などと出ます。社会制度をクリックすると追加・解除します（最後の 1 つは外せません。枠が埋まっているときは最後の枠を置き換えます）。ヘルプには、そのクリックでの無政府状態と維持費が出ます。
+- Python: `CyPlayer.getNumCivicSlots(eOption)`・`getCivicSlot(eOption, iSlot)`・`getMaxCivicSlots()`。Python の `getCivicAnarchyLength`・`getCivicUpkeep`・`sendUpdateCivics` はすべての枠のリストを受け取ります（分野ごとに 1 つのリストを渡すと、ほかの枠はそのままです）。古いセーブでは 2 番目以降の枠は空です。
+
+```xml
+<CivicOptionExtraSlots>
+	<CivicOptionExtraSlot>
+		<CivicOptionType>CIVICOPTION_LEGAL</CivicOptionType>
+		<iExtraSlots>1</iExtraSlots>
+	</CivicOptionExtraSlot>
+</CivicOptionExtraSlots>
+```
+
+### TraitInfo/CivicRules
+
+- 社会制度が文明全体に与える真偽値のルールをまとめたノードです。名前は `CIV4CivicInfos.xml` と同じです。社会制度か志向のどちらかが持っていれば有効です（両方が持っているときは、片方を失っても切れません）。説明文は社会制度のものです。
+
+| タグ | 意味 |
+|---|---|
+| `bNoForeignTrade` | 外国の都市との交易路がなくなる。 |
+| `bNoCorporations` | 企業の効果がなくなる。 |
+| `bNoForeignCorporations` | 外国の企業の効果がなくなる。 |
+| `bNoNonStateReligionSpread` | 国教以外の宗教が広まらない。 |
+| `bStateReligion` | 国教を持てる。元のゲームでは、自由宗教だけが国教を持てず、ほかの社会制度（異教・組織宗教・神権政治・平和主義など）では持てる。自由宗教でも国教を持たせたいときにこのタグを使う。説明文は「国教を持てる」。 |
+
+- 国教を持てる志向を失い、社会制度も許していないときは、国教の効果が止まります（元のゲームと同じ）。
+- 無制限の専門家（`SpecialistValids`）は `SpecialistSlotChanges` の `-1` で書けるので、このノードにはありません。
+- Python: `CvTraitInfo.isCivicRuleByTag('bNoForeignTrade')`。
+
+```xml
+<CivicRules>
+	<bStateReligion>1</bStateReligion>
+</CivicRules>
+```
+
+### TraitInfo/PeaceAnger
+
+- 値: `iPerTurn`（必須）・`iDecayPerTurn`（省略可）・`iMax`（必須）を持つノード。
+- 平和によって都市が不満を持つ効果です（戦争疲弊の反対）。どの文明とも戦争していないターンごとに `iPerTurn` ずつ増え（小さい文明は数えません）、戦争中のターンごとに `iDecayPerTurn` ずつ減ります。上限は `iMax` です（0 なら効果なし）。
+- 単位は社会制度の `iCivicPercentAnger` と同じで、人口の 0.1%（50 なら 5%）です。蛮族との戦争は数えません。増加と減少はゲームスピードの `iGrowthPercent` で割ります（マラソンなら 3 分の 1）。戦争疲弊の補正は受けません。複数の志向の値は足されます。
+- 値はプレイヤーごとに保存されます。
+- 説明文に 1 行出て、都市の不満の内訳にもその行が出ます。
+- Python: `getPeaceAngerPercentAnger()`。
+
+```xml
+<PeaceAnger>
+	<iPerTurn>2</iPerTurn>
+	<iDecayPerTurn>10</iDecayPerTurn>
+	<iMax>100</iMax>
+</PeaceAnger>
+```
+
+### TraitInfo/GoldenAge/iAnarchyPercent
+
+- 値: int（%）。ノード `GoldenAge` の中（`trait-economy.md` を参照）。
+- 社会制度または宗教の変更による無政府状態が終わると、その無政府状態のターン数のこの割合の長さの黄金時代が始まります。
+- ゲームスピードは元のゲームの黄金時代と同じ比率で適用します。無政府状態のターン数をスピードの `iAnarchyPercent` で割って標準スピードにそろえ、`iGoldenAgePercent` を掛けます（エピック: 無政府 150%・黄金時代 125%、クイック: 67% と 80%）。黄金時代の長さの補正 `iGoldenAgeModifier` も掛かります。100 分の 1 ターンまで計算し、最後に四捨五入して、最低 1 ターンです。
+- マップの大きさ・都市の数・開始時代は、無政府状態の長さを通じて効きます（志向に独自の補正はありません）。
+- 数えるのは、社会制度または宗教の変更で足された分を上限に、実際に無政府状態だったターン数です（スパイの工作による無政府状態は数えません）。無政府状態がなければ黄金時代もありません（精神的志向とゼウス像は発動しません）。
+
+### TraitInfo/BuildingEffects
+
+- 建物が全都市またはプレイヤーに与える値を、志向で与えるためのノードです。名前と形式は `CIV4BuildingInfos.xml` と同じです。全都市に置くダミー建物の代わりになります。志向の値は合計されます。説明文は建物のものです。
+
+| タグ | 値 | 意味 |
+|---|---|---|
+| `iAnarchyModifier` | int（%） | 無政府状態の長さと、社会制度・国教の変更の待ち時間。-100 で無政府状態なし。建物と違い、進行中の革命・改宗のタイマーは変えない。 |
+| `iHurryAngerModifier` | int（%） | 急使による不満の長さ。 |
+| `iAirUnitCapacity` | int | 都市が収容できる航空ユニットの数。 |
+| `iAirlift` | int | 空輸の回数。全都市が空輸の出発地・到着地になれる。 |
+| `bAllowsNukes` | boolean | 核兵器を使えるようになる。建物やプロジェクトと同じく全プレイヤーに効き、あとで志向を失っても戻らない。核ユニットの技術は別に必要。 |
+| `bNukeImmuneBuildings` | boolean | このプレイヤーの都市が核攻撃を受けても建物が壊れない（建物のタグ `bNukeImmune` を都市全体に与える）。ユニットと人口は影響を受ける。 |
+| `GlobalSeaPlotYieldChanges` | `<iYield>` のリスト | 全都市の海タイルの産出（食料・生産・商業）。 |
+
+- 都市ごとの値（急使による不満・航空ユニット・空輸）はそのつど合計するので、志向を得たあとに建てた都市にも、失ったときにも効きます。
+- 航空ユニットの上限が下がっても、超えた分は追い出されません。急使による不満の残りターンは、志向を得たとき・失ったときに調整されません。
+- Python: `CvTraitInfo.getAnarchyModifier()`・`getHurryAngerModifier()`・`getAirUnitCapacity()`・`getAirlift()`・`isAllowsNukes()`・`isNukeImmuneBuildings()`・`getGlobalSeaPlotYieldChange(i)`。
+
+```xml
+<BuildingEffects>
+	<iAnarchyModifier>-50</iAnarchyModifier>
+	<GlobalSeaPlotYieldChanges>
+		<iYield>0</iYield>
+		<iYield>0</iYield>
+		<iYield>1</iYield>
+	</GlobalSeaPlotYieldChanges>
+</BuildingEffects>
+```
+
+## 技術と研究
+
+### TraitInfo/KnownTechCost
+
+- 値: `iModifier`（必須）と `iLimit`（省略可）を持つノード。
+- 研究コスト（%）です。その技術を持っていて、出会っているほかのチーム（生存しているもの。小さい文明と蛮族は除く）ごとに、コストが `iModifier` ずつ変わります（-10 なら -10%）。合計は `iLimit` で止まります（-75 なら -75% まで）。`iLimit` が 0 なら上限なしです（研究コストは最低 1）。
+- チームの研究コストに掛けます。チームのメンバーのうち、最も安くなるものを使います。
+- 元のゲームの「その技術を知っているチームの数による研究速度」（研究力に加わるもの）とは別に、上乗せで働きます。
+- 説明文に 1 行出ます。
+
+```xml
+<KnownTechCost>
+	<iModifier>-10</iModifier>
+	<iLimit>-75</iLimit>
+</KnownTechCost>
+```
+
+### TraitInfo/iTechCostModifier
+
+- 値: int（%）。
+- 技術の研究コストで、最後に適用します（チームの生存メンバーの平均）。一部の時代だけ効かせたいとき（たとえば「中世の終わりまで -40%」）は、`ConditionalFreeTraits` の `EraMax` と組み合わせます。
+
+### TraitInfo/FreeTechs
+
+- 値: `<FreeTech>`（`<TechType>` と `<bFreeTech>`）のリスト。文明の `FreeTechs` と同じ形式。
+- ゲーム開始時にチームがその技術を得ます（`ConditionalFreeTraits` のあと、`PyOnGameStart` の前。条件で開始時に得た志向も数えます）。文明の開始時の技術と同じく、前提技術は調べません。ゲーム中に得た志向では与えられません。
+- 技術の価値は開始時代で変わります（後の時代から始めるなら、すでに持っています）。
+- 説明文に「ゲーム開始時の技術: 車輪、陶器」（リンク）と出ます。
+- Python: `CvTraitInfo.isFreeTech(eTech)`。
+
+### TraitInfo/NoTechProcesses
+
+- 値: `<ProcessType>`（富・研究・文化）のリスト。
+- 都市が、その `TechPrereq` なしでその仕事を選べます（アルファベットなしで研究、通貨なしで富）。
+- 志向を失うと、都市が続けられるかを次に調べたときに、その仕事が外れます（元のゲームと同じ）。
+- 仕事の情報はゲーム開始時に読み込まれるので、ゲーム開始前（文明選択画面など）では説明文が出ません。
+- 説明文に「技術なしで選べる仕事: 富、研究」と出ます。
+- Python: `CyPlayer.isNoTechProcess(eProcess)`、`CvTraitInfo.isNoTechProcess(eProcess)`。
+
+### TraitInfo/Abilities
+
+- 技術の能力のうち、志向になかったものをまとめたノードです。名前と形式は `CIV4TechInfos.xml` と同じです。志向を得たときにチームへ与えられ、失ったときに外されます。同じチームの複数のプレイヤーが同じ能力を持つときは、プレイヤーごとにカウントが増えます（1 人が失っても外れません）。
+- 真偽値のタグ（すべて省略可。1 で有効）:
+
+| タグ | 意味 |
+|---|---|
+| `bOpenBordersTrading` | 国境開放条約を交渉できる。 |
+| `bDefensivePactTrading` | 防衛協定。 |
+| `bPermanentAllianceTrading` | 恒久同盟（ゲームオプション `GAMEOPTION_PERMANENT_ALLIANCES` も必要）。 |
+| `bVassalStateTrading` | 属国を取引できる。 |
+| `bMapTrading` | 地図を取引できる。 |
+| `bTechTrading` | 技術を取引できる。 |
+| `bGoldTrading` | 金を取引できる。 |
+| `bBridgeBuilding` | 川の上に道路を作れる。 |
+| `bIrrigation` | 農場から農場へ灌漑が広がる。 |
+| `bIgnoreIrrigation` | 水がなくても農場を作れる。 |
+| `bWaterWork` | 水タイルを働かせられる。 |
+| `bExtraWaterSeeFrom` | 水上の視界 +1。 |
+| `bRiverTrade` | 川が交易網につながる。 |
+
+- `iFeatureProductionModifier`: 森林を伐採したときに労働者が得る生産力（%）。技術のタグと同じです。
+- `DomainExtraMoves`: `<DomainExtraMove>`（`<DomainType>` と `<iExtraMoves>`）のリスト。チームのユニットの領域ごとの移動力の追加。
+- `CommerceFlexible`: `<bFlexible>` が 4 つ。順は金・研究・文化・スパイ。1 にすると、その商業のスライダーを動かせます。
+- `TerrainTrades` は古いタグで、このノードの外にあります（`TraitInfo/TerrainTrades`、`trait-territory.md`）。
+- 説明文は技術のものです。
+- 一度だけ起きる技術の能力（`bMapCentering`・`bMapVisible`、最初に技術を得たときの無料ユニット・技術）はこのノードにはありません。フックで書きます。
+- 取引の条件はチームの関数を使うので、AI も同じルールに従います。
+- チームが合流するとき（属国の合流、恒久同盟）、プレイヤーの志向の値は新しいチームに移ります。
+- Python: `CvTraitInfo.isAbilityByTag('bIrrigation')`・`getDomainExtraMoves(eDomain)`・`isCommerceFlexible(eCommerce)`・`getFeatureProductionModifier()`。
+
+```xml
+<Abilities>
+	<bBridgeBuilding>1</bBridgeBuilding>
+	<DomainExtraMoves>
+		<DomainExtraMove>
+			<DomainType>DOMAIN_SEA</DomainType>
+			<iExtraMoves>1</iExtraMoves>
+		</DomainExtraMove>
+	</DomainExtraMoves>
+</Abilities>
+```
+
+## 宗教
+
+### TraitInfo/iReligionSpreadChange, iCorporationSpreadChange
+
+- 値: int（%）。
+- 宣教師が宗教を広める確率と、幹部が企業を広める確率に足します。元のゲームの確率（ユニットの `ReligionSpreads`・`CorporationSpreads`、他チームの都市では半分、宗教や企業が少ない都市ほど高い）を先に計算し、そこに足すので、100 なら必ず成功します。
+- 企業を広げる費用は元のゲームのままです。都市から都市への宗教の自然な伝播には影響しません。確率は画面に出ません（元のゲームと同じ）。
+- 説明文は、100 以上なら「必ず成功する」、それ以外は変化量を表示します。
+
+### TraitInfo/bClaimLastReligion, PyOnLastReligionClaimed
+
+- 値: `bClaimLastReligion` は boolean。`PyOnLastReligionClaimed` は Python の式（フック）。
+- 対象は、技術で創始される宗教のうち、枠がまだ空いていて、その技術をどのチームもまだ持っていないものです。ほかのチームが宗教を創始して、残りが**1 つ**になると、志向を持つプレイヤーはその技術を無料で得て、その宗教を創始します。創始は通常どおり行われ（聖都・無料の宣教師・`PyOnReligionFounded`）、そのあとで `PyOnLastReligionClaimed` が呼ばれます。
+- **割り込み:** 残りが 2 つのとき、ほかのチームがそのうち 1 つの技術を最初に得ると、志向の持ち主が先に取るかどうかを判定します。第三のチーム（そのチームでも志向の持ち主のチームでもない）のプレイヤーがもう 1 つの宗教の技術を研究中で、1 ターン以内に終わりそうで（`getResearchTurnsLeft` が 1 で研究力が正）、いま得た技術の基本研究コストのほうが高いときは、志向の持ち主がその宗教を先に取ります。技術を得たチームは技術だけを得て、宗教は得ません。もう 1 つの宗教は、研究した文明が通常どおり創始します。研究コストが同じか低ければ割り込みは起きず、通常どおり創始されたあとに、持ち主が最後の 1 つを取ります。この予測は外れることがあり（技術の交換・偉人による研究・研究の変更）、そのときは割り込みが起きないか、持ち主が 1 つ取ったあとに残りがもう 1 つだけになります。
+- 技術は、そのチームの「最初の発見」ボーナスのあとに与えられるので、志向の持ち主は 2 番目に得ることになります。
+- 残った宗教を持ち主自身のチームが創始したときは何も起きません。複数のプレイヤーが志向を持つときは、プレイヤー番号が最も小さい 1 人だけです。都市のないプレイヤーと蛮族は除きます。
+- ゲームオプション「宗教を選ぶ」では、枠（技術）を数え、創始される宗教は AI が選ぶ方法で決まります（人間にもポップアップは出ません）。ゲームの初期化前と WorldBuilder では何も起きません。
+- フックで使える名前は `pPlayer`・`eTrait`・`pCity`（聖都）・`eReligion` です。フックの説明文は自動では出ないので、`Help` に書きます。
+- 例（聖都に偉大な預言者が現れる。偉人の誕生としては数えないので、次の偉人のポイントは増えません）:
+
+```xml
+<bClaimLastReligion>1</bClaimLastReligion>
+<PyOnLastReligionClaimed>createUnits(pPlayer, 'UNITCLASS_PROPHET', 1, pCity.plot())</PyOnLastReligionClaimed>
+```
+
+## ユニット・建物・生産
+
+### TraitInfo/UniqueUnits, UniqueBuildings
+
+- 値: `<UniqueUnit>`（`<UnitClassType>`・`<UnitType>`）と `<UniqueBuilding>`（`<BuildingClassType>`・`<BuildingType>`）のリスト。文明の XML と同じく、クラスごとに書きます。
+- 志向の固有ユニット・固有建物です。ユニットはそのクラスに属している必要があります（違うとゲーム開始時にエラーになります）。
+- **志向は文明の固有のものより優先されます。** 複数の志向が同じクラスを持つときは、XML の順で最初のものを使います。偉人・偉大な将軍も固有にできます。
+- プレイヤーが知る範囲のどこでも働きます（Python の `CyPlayer` に同名の関数があります）。文明のペディアのページのように文明ごとに表示するものは、文明の XML のままです。
+- ゲーム中に志向を得たときは、そのあとの生産から固有のものに変わります。すでにあるユニットと建物はそのままで、生産キューにあった古いものは続けられません。
+- 元のゲームの偉大な将軍は `iLeaderExperience` などを持つすべてのユニットからランダムに選ばれますが、プレイヤーのユニットに変換されるように直してあります（文明の固有の偉大な将軍も働きます）。
+- 志向の説明文に、それぞれ 1 行出ます。ユニット・建物の説明文には志向の名前が出ます。
+- 変わらないもの: Mod に入れていない BtS の Python ファイル（`CvAdvisorUtils`・`CvRandomEventInterface`・`CvTechSplashScreen`）と、捕獲したユニット（`getCaptureUnitType`）は、文明の XML を使います。
+
+```xml
+<UniqueUnits>
+	<UniqueUnit>
+		<UnitClassType>UNITCLASS_SWORDSMAN</UnitClassType>
+		<UnitType>UNIT_EXAMPLE_SWORDSMAN</UnitType>
+	</UniqueUnit>
+</UniqueUnits>
+```
+
+### TraitInfo/NoObsolescence
+
+陳腐化を止めるノードです。
+
+| タグ | 値 | 意味 |
+|---|---|---|
+| `bAllBuildings` | boolean | どの建物も陳腐化しない。 |
+| `BuildingClasses` | `<BuildingClassType>` のリスト | これらのクラスの建物は陳腐化しない（固有建物も）。 |
+| `SpecialBuildings` | `<SpecialBuildingType>` のリスト | 特別建物で同じことをする。修道院は宗教ごとに建物クラスが違うので、`SPECIALBUILDING_MONASTERY` と書く。 |
+| `bAllBonuses` | boolean | どの資源も陳腐化しない。 |
+| `Bonuses` | `<BonusType>` のリスト | これらの資源は陳腐化しない。 |
+
+- **建物:** 志向を持つプレイヤーの都市では、その建物は陳腐化しません。建物の `ObsoleteTech` も、特別建物の `ObsoleteTech` も無視されます。陳腐化しない建物は、その技術のあとでも建てられます。陳腐化はチーム単位ですが、効果が残るのは志向を持つメンバーの都市だけです。ゲーム中は、志向で無視される建物には建物の「X で陳腐化」も技術の「X を陳腐化する」も出ません（ペディアは常に出します）。資源（`TechObsolete`。元のゲームのデータでは使われていません）とイベント（`ObsoleteTechs`）は対象外です。
+- **新しいゲームで確かめてください:** 既存のセーブで志向を与えると、すでに陳腐化で消えた効果は戻らず、その建物が壊れたときの値もずれます。
+- **資源:** 元のゲームで陳腐化する資源は、毛皮（プラスチック）・象牙（産業主義）・鯨（内燃機関）です。陳腐化はチーム単位なので、チームの生存プレイヤーのだれかが志向を持っていれば、チーム全体で陳腐化しません。ゲーム中に志向を得る・失うと、そのチームのタイルの資源が数え直されます。交易は元のゲームと同じで、受け取る側で陳腐化している資源は取引できません。
+- 説明文に「建物は陳腐化しない」または「陳腐化しない: 城、大図書館、修道院」（リンク）と出ます。資源も同様です。
+
+```xml
+<NoObsolescence>
+	<BuildingClasses>
+		<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
+	</BuildingClasses>
+	<SpecialBuildings>
+		<SpecialBuildingType>SPECIALBUILDING_MONASTERY</SpecialBuildingType>
+	</SpecialBuildings>
+	<Bonuses>
+		<BonusType>BONUS_IVORY</BonusType>
+	</Bonuses>
+</NoObsolescence>
+```
+
+### TraitInfo/iMaxNationalWondersPerCity, iMaxNationalWondersPerCityForOCC
+
+- 値: int。
+- 1 つの都市が建てられる国家遺産の最大数です。志向を持つプレイヤーでは、`GlobalDefines.xml` の `MAX_NATIONAL_WONDERS_PER_CITY`（通常 2）と `MAX_NATIONAL_WONDERS_PER_CITY_FOR_OCC`（1 都市チャレンジの人間プレイヤー用。通常 5）を**置き換えます**（define より小さい値も有効です）。
+- `-1` は無制限、`0`（既定）は未設定で define を使います。複数の志向があるときは、最も緩いものを使います（`-1` が最優先、なければ最大値）。
+- ゲーム中に志向が変わると、すぐ反映されます。上限を下げても、すでに建てた国家遺産は消えません。
+- Python: `CyPlayer.getMaxNationalWondersPerCity()`。
+
+### TraitInfo/Hurrys
+
+- 値: `<Hurry>` のリスト。省略可。
+- 急使の種類を開放し、その内容を変えます。各項目は `<HurryType>` と、次の省略可のタグを持ちます。
+
+| タグ | 意味 |
+|---|---|
+| `bUnitsOnly` | ユニットだけ。 |
+| `bBuildingsOnly` | 建物だけ（すべての種類）。 |
+| `bWondersOnly` | 遺産だけ（世界・チーム・国家）。 |
+| `bWorldWondersOnly` | 世界遺産だけ。 |
+| `bNationalWondersOnly` | 国家遺産だけ。 |
+| `iCostModifier` | その急使の費用（%）。 |
+| `bIgnoreCostModifier` | 遺産などの追加費用（`iHurryCostModifier`）を無視する。割引は残る。 |
+| `iExperience` | この方法で急使したユニットの経験値（そのほかには効果なし。エラーにもならない）。 |
+
+- 対象を決める 5 つのタグがどれも書かれていないときは、ユニットとすべての建物が対象です。複数書いたときは、どれかに当てはまればよい扱いです。
+- 対象に合う項目があれば、社会制度なしでその急使を使えます。費用・追加費用の無視・経験値は、社会制度が開放した急使にも働きます。
+- 費用は急使の種類を渡して適用するので、人口による急使でも生産力が完成まで足されます（AI の見積もりの一部は種類を渡しません）。
+- 経験値は、急使した都市で次に完成する同じ種類のユニットに与えられます。
+- 説明文に、たとえば「社会制度なしで金による急使ができる（ユニット）: 費用 -25%、急使したユニットの経験値 +3」と出ます。
+- Python: `CvTraitInfo.getNumHurrys()`・`getHurryType(i)`・`getHurryCostModifier(i)`・`getHurryExperience(i)`、`CyPlayer.isTraitHurry(eHurry, eUnit, eBuilding)`・`getTraitHurryCostModifier(eHurry, eUnit, eBuilding)`・`getTraitHurryExperience(eHurry, eUnit)`。
+
+```xml
+<Hurrys>
+	<Hurry>
+		<HurryType>HURRY_GOLD</HurryType>
+		<bUnitsOnly>1</bUnitsOnly>
+		<iCostModifier>-25</iCostModifier>
+		<iExperience>3</iExperience>
+	</Hurry>
+</Hurrys>
+```
+
+### TraitInfo/LockedImprovements
+
+- 値: `<ImprovementType>` のリスト。省略可。
+- プレイヤーのタイルでは、これらの改善をほかの改善に置き換えられません（同じチームの労働者を含め、だれがやっても）。道路と、地形の特徴を取り除くだけの作業は許されます。
+- 持ち主のユニットは、その改善のあるタイルを略奪できません（道路も略奪できません）。ほかのプレイヤーによる略奪は元のゲームと同じで、略奪されたあとはほかの改善を建てられます。
+- 社会制度が `FreeTraits` で志向を与えているときは、社会制度を外すとロックも終わります。
+- 説明文に「ほかの改善に変更できず、自分で略奪もできない改善: 工房」と出ます。
+- Python: `CvTraitInfo.isLockedImprovement(eImprovement)`、`CyPlayer.isLockedImprovement(eImprovement)`。
+
+```xml
+<LockedImprovements>
+	<ImprovementType>IMPROVEMENT_WORKSHOP</ImprovementType>
+</LockedImprovements>
+```
+
+## ランダムイベント
+
+### TraitInfo/Events
+
+3 つのタグを持つノードです。
+
+| タグ | 値 | 意味 |
+|---|---|---|
+| `bIgnore` | boolean | ランダムイベントのウィンドウに「このイベントを無視する」という選択肢が加わる。選べる選択肢がなく、ウィンドウが出ないイベントには加わらない。イベントの XML は変えず、良いイベントにも出る。 |
+| `iChanceChange` | int | 毎ターンの新しいイベントの確率に足す（時代の `iEventChancePerTurn`。100 分の 1 の単位で、古代 1 から未来 10）。100 以上なら毎ターン判定を通る（そのうえで、起きうるトリガーから重みで 1 つが選ばれる）。最初の 20 ターン（`FIRST_EVENT_DELAY_TURNS`）は、それでもイベントが起きない。 |
+| `bNoFirstDelay` | boolean | 最初の 20 ターンの待ち時間をなくす。ゲーム開始直後からイベントを判定する。 |
+
+- **無視:** 選択肢の効果は何も適用されず、トリガーは、選択肢を選んだときと同じく起きたものとして数えます（繰り返さないトリガーは二度と来ない。世界・チームのトリガーはほかのプレイヤーにも数えられる。世界ニュースは出ない。トリガーの `PythonCallback` は呼ばれる。ただし BtS のトリガーにはない）。
+- 無視できないもの: クエスト（無視は辞退を意味する。報酬のウィンドウで選ぶと報酬を失う）、前の選択で予約された後続のイベント（`AdditionalEvent` のカウントダウン。ウィンドウなしで適用される）、他国の選択による効果。
+- マルチプレイでは同期されます。AI は使いません（`AI_chooseEvent` で選ぶ）。
+- 説明文にそれぞれ 1 行出ます（`bNoFirstDelay` は `FIRST_EVENT_DELAY_TURNS` の値を表示）。
+- Python: `CvTraitInfo.isIgnoreEvents()`・`getEventChanceChange()`・`isNoFirstEventDelay()`、`CyPlayer.isIgnoreEvents()`・`getEventChanceChange()`・`isNoFirstEventDelay()`・`ignoreEvent(iEventTriggeredId)`（マルチプレイでは全員のコンピュータで呼ぶ）。
+
+```xml
+<Events>
+	<bIgnore>1</bIgnore>
+	<iChanceChange>10</iChanceChange>
+	<bNoFirstDelay>1</bNoFirstDelay>
+</Events>
+```
+
+## そのほか
+
+### TraitInfo/iInflationModifier
+
+- 値: int（%）。
+- インフレ率の補正です。志向の合計を補正に足します（イベントの `iInflationModifier` と同様）。-50 で半分、-100 でインフレなし。AI の難易度の `iAIInflationPercent` に足されます。
+- そのつど計算するので、既存のセーブでも、志向を得た・失ったターンから効きます。
+- Python: `CvTraitInfo.getInflationModifier()`（プレイヤーのインフレ率は元のゲームの `CyPlayer.calculateInflationRate()`）。
+
+### TraitInfo/iAttitudeChange
+
+- 値: int。ほかのプレイヤー（AI）のこのプレイヤーに対する態度が +N されます。外交画面の態度の一覧に「志向による印象」の行が出ます。
