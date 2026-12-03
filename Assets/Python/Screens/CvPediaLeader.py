@@ -4,6 +4,7 @@
 ## Alex Mantzaris / Jesse Smith 09-2005
 from CvPythonExtensions import *
 import CvUtil
+import CvPediaTextWrap
 import ScreenInput
 import CvScreenEnums
 import random
@@ -120,6 +121,8 @@ class CvPediaLeader:
 		else:		
 			szSpecialText = CyGameTextMgr().parseLeaderTraits(self.iLeader, -1, False, True)
 		szSpecialText = szSpecialText[1:]
+		# Wrapped here so that the wrapped part of a line starts under the text after the bullet (added by this mod)
+		szSpecialText = CvPediaTextWrap.wrapText(szSpecialText, self.W_TRAITS-10)
 		screen.addMultilineText(listName, szSpecialText, self.X_TRAITS+5, self.Y_TRAITS+30, self.W_TRAITS-10, self.H_TRAITS-35, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)	
 		
 	def placeCivic(self):		

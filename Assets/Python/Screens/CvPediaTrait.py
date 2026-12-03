@@ -4,6 +4,7 @@
 
 from CvPythonExtensions import *
 import CvUtil
+import CvPediaTextWrap
 import ScreenInput
 import CvScreenEnums
 
@@ -171,6 +172,8 @@ class CvPediaTrait:
 		else:
 			szSpecialText = u""
 
+		# Wrapped here so that the wrapped part of a line starts under the text after the bullet (added by this mod)
+		szSpecialText = CvPediaTextWrap.wrapText(szSpecialText, self.W_SPECIAL_PANE-10)
 		listName = self.top.getNextWidgetName()
 		screen.addMultilineText(listName, szSpecialText, self.X_SPECIAL_PANE+5, self.Y_SPECIAL_PANE+30, self.W_SPECIAL_PANE-10, self.H_SPECIAL_PANE-35, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 

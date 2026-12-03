@@ -1346,12 +1346,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_GREAT_LEAP_HELP</Tag>
-		<English>[ICON_BULLET]Replacing a cottage, hamlet, village or town by a workshop gives gold, a farm gives hammers to the city</English>
-		<French>[ICON_BULLET]Replacing a cottage, hamlet, village or town by a workshop gives gold, a farm gives hammers to the city</French>
-		<German>[ICON_BULLET]Replacing a cottage, hamlet, village or town by a workshop gives gold, a farm gives hammers to the city</German>
-		<Italian>[ICON_BULLET]Replacing a cottage, hamlet, village or town by a workshop gives gold, a farm gives hammers to the city</Italian>
-		<Spanish>[ICON_BULLET]Replacing a cottage, hamlet, village or town by a workshop gives gold, a farm gives hammers to the city</Spanish>
-		<Japanese>[ICON_BULLET]&#23567;&#23627;&#12539;&#38598;&#33853;&#12539;&#26449;&#12539;&#30010;&#12434;&#24037;&#25151;&#12395;&#32622;&#12365;&#25563;&#12360;&#12427;&#12392;&#37329;&#12289;&#36786;&#22320;&#12434;&#24037;&#25151;&#12395;&#32622;&#12365;&#25563;&#12360;&#12427;&#12392;&#37117;&#24066;&#12395;&#29983;&#29987;</Japanese>
+		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]Replacing a cottage, hamlet, village or town by a workshop gives gold, a farm gives hammers to the city</English>
+		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]Replacing a cottage, hamlet, village or town by a workshop gives gold, a farm gives hammers to the city</French>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]Replacing a cottage, hamlet, village or town by a workshop gives gold, a farm gives hammers to the city</German>
+		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]Replacing a cottage, hamlet, village or town by a workshop gives gold, a farm gives hammers to the city</Italian>
+		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]Replacing a cottage, hamlet, village or town by a workshop gives gold, a farm gives hammers to the city</Spanish>
+		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#23567;&#23627;&#12539;&#38598;&#33853;&#12539;&#26449;&#12539;&#30010;&#12434;&#24037;&#25151;&#12395;&#32622;&#12365;&#25563;&#12360;&#12427;&#12392;&#37329;&#12289;&#36786;&#22320;&#12434;&#24037;&#25151;&#12395;&#32622;&#12365;&#25563;&#12360;&#12427;&#12392;&#37117;&#24066;&#12395;&#29983;&#29987;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_TEST_NO_FORCED</Tag>

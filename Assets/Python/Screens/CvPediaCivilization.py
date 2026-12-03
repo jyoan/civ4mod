@@ -2,6 +2,7 @@
 ## Copyright Firaxis Games 2005
 from CvPythonExtensions import *
 import CvUtil
+import CvPediaTextWrap
 import ScreenInput
 import CvScreenEnums
 
@@ -227,6 +228,8 @@ class CvPediaCivilization:
 			szText = szText[1:]
 
 		iX = self.X_TEXT + 20 + self.W_TRAIT_LIST
+		# Wrapped here so that the wrapped part of a line starts under the text after the bullet
+		szText = CvPediaTextWrap.wrapText(szText, self.X_TEXT + self.W_TEXT - iX - 10)
 		screen.addMultilineText(self.top.getNextWidgetName(), szText, iX, iY + 30, self.X_TEXT + self.W_TEXT - iX - 10, self.H_TRAIT - 35, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
 	def placeLeader(self):

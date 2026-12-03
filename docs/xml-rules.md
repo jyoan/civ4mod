@@ -26,6 +26,7 @@ CLAUDE.md の「XML」の補足。Info の読み込み順に関わるタグを�
   - それ以外（メッセージ、建物、社会制度、ゲームオプションなど）: `CIV4GameText_ClaudeSample.xml`
   - `civ-design` ブランチ: `CIV4GameText_ClaudeCivs.xml`
 - 商業・産出のアイコン（`GC.getCommerceInfo(e).getChar()` など）を引数で渡すときは `%F2` と書く（`%c2` ではアイコンが「?」になる。BtS の「建造物により%F2%D1」と同じ）
+- 志向の `Help` は志向の名前のすぐ後ろに付く（DLL の自動の行より前）。自動の行（`appendTraitLine` が `改行 + 空白 2 つ` を付ける）と同じ形にするため、各行を `[NEWLINE][SPACE][SPACE][ICON_BULLET]` で始める。その下の補足は `[NEWLINE][SPACE][SPACE][SPACE][SPACE][ICON_BULLET]`。ペディアは `Screens\CvPediaTextWrap.py` が折り返した部分を `•` の後ろにそろえるが、そろうのは `•` で始まる行だけ（2026-12-03）
 - テキストの中で同じ引数を 2 回使わない（`%s1_Feature … %s1_Feature`）。ゲームは片方しか置き換えず、もう片方が `%s1_Feature` のまま出る。2 回目はコードから同じ値を別の番号（`%s3`）で渡す
 - 日本語版の用語: Trait は「〜志向」（例: `TRAIT_INDUSTRIOUS` = 勤労志向）。ペディアの見出し `TXT_KEY_PEDIA_TRAITS` は「特性」
 
