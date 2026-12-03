@@ -516,7 +516,7 @@
 			<Civilopedia>TXT_KEY_UNIT_HUNDRED_SCHOOLS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_SPECIALIST_GREAT_PRIEST_STRATEGY</Strategy>
 			<Help/>
-			<Texture>Art/Interface/MainScreen/CityScreen/Great_Priest.dds</Texture>
+			<Texture>Art/Interface/MainScreen/CityScreen/SPECIALIST_CONFUCIUS.dds</Texture>
 			<bVisible>0</bVisible>
 			<GreatPeopleUnitClass>NONE</GreatPeopleUnitClass>
 			<iGreatPeopleRateChange>0</iGreatPeopleRateChange>
@@ -544,7 +544,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/MainScreen/CityScreen/Great_Priest.dds</Button>
+			<Button>Art/Interface/Buttons/Specialists/SPECIALIST_CONFUCIUS.dds</Button>
 		</SpecialistInfo>
 		<SpecialistInfo>
 			<Type>SPECIALIST_HAN_FEIZI</Type>
@@ -552,7 +552,7 @@
 			<Civilopedia>TXT_KEY_UNIT_HUNDRED_SCHOOLS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_SPECIALIST_GREAT_MERCHANT_STRATEGY</Strategy>
 			<Help/>
-			<Texture>Art/Interface/MainScreen/CityScreen/Great_Merchant.dds</Texture>
+			<Texture>Art/Interface/MainScreen/CityScreen/SPECIALIST_HAN_FEIZI.dds</Texture>
 			<bVisible>0</bVisible>
 			<GreatPeopleUnitClass>NONE</GreatPeopleUnitClass>
 			<iGreatPeopleRateChange>0</iGreatPeopleRateChange>
@@ -583,7 +583,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/MainScreen/CityScreen/Great_Merchant.dds</Button>
+			<Button>Art/Interface/Buttons/Specialists/SPECIALIST_HAN_FEIZI.dds</Button>
 		</SpecialistInfo>
 		<SpecialistInfo>
 			<Type>SPECIALIST_SUN_WU</Type>
@@ -591,7 +591,7 @@
 			<Civilopedia>TXT_KEY_UNIT_HUNDRED_SCHOOLS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_SPECIALIST_GREAT_GENERAL_STRATEGY</Strategy>
 			<Help/>
-			<Texture>Art/Interface/MainScreen/CityScreen/Great_Engineer.dds</Texture>
+			<Texture>Art/Interface/MainScreen/CityScreen/SPECIALIST_SUN_WU.dds</Texture>
 			<bVisible>0</bVisible>
 			<GreatPeopleUnitClass>UNITCLASS_GREAT_GENERAL</GreatPeopleUnitClass>
 			<iGreatPeopleRateChange>3</iGreatPeopleRateChange>
@@ -614,7 +614,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/MainScreen/CityScreen/Great_Engineer.dds</Button>
+			<Button>Art/Interface/Buttons/Specialists/SPECIALIST_SUN_WU.dds</Button>
 		</SpecialistInfo>
 		<SpecialistInfo>
 			<Type>SPECIALIST_MOZI</Type>
@@ -622,7 +622,7 @@
 			<Civilopedia>TXT_KEY_UNIT_HUNDRED_SCHOOLS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_SPECIALIST_GREAT_ENGINEER_STRATEGY</Strategy>
 			<Help/>
-			<Texture>Art/Interface/MainScreen/CityScreen/Great_Engineer.dds</Texture>
+			<Texture>Art/Interface/MainScreen/CityScreen/SPECIALIST_MOZI.dds</Texture>
 			<bVisible>0</bVisible>
 			<GreatPeopleUnitClass>NONE</GreatPeopleUnitClass>
 			<iGreatPeopleRateChange>0</iGreatPeopleRateChange>
@@ -646,7 +646,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/MainScreen/CityScreen/Great_Engineer.dds</Button>
+			<Button>Art/Interface/Buttons/Specialists/SPECIALIST_MOZI.dds</Button>
 		</SpecialistInfo>
 		<SpecialistInfo>
 			<Type>SPECIALIST_LAOZI</Type>
@@ -654,7 +654,7 @@
 			<Civilopedia>TXT_KEY_UNIT_HUNDRED_SCHOOLS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_SPECIALIST_GREAT_PRIEST_STRATEGY</Strategy>
 			<Help/>
-			<Texture>Art/Interface/MainScreen/CityScreen/Great_Priest.dds</Texture>
+			<Texture>Art/Interface/MainScreen/CityScreen/SPECIALIST_LAOZI.dds</Texture>
 			<bVisible>0</bVisible>
 			<GreatPeopleUnitClass>NONE</GreatPeopleUnitClass>
 			<iGreatPeopleRateChange>0</iGreatPeopleRateChange>
@@ -688,7 +688,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/MainScreen/CityScreen/Great_Priest.dds</Button>
+			<Button>Art/Interface/Buttons/Specialists/SPECIALIST_LAOZI.dds</Button>
 		</SpecialistInfo>
 		<SpecialistInfo>
 			<Type>SPECIALIST_ZOU_YAN</Type>
@@ -696,7 +696,7 @@
 			<Civilopedia>TXT_KEY_UNIT_HUNDRED_SCHOOLS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_SPECIALIST_GREAT_SCIENTIST_STRATEGY</Strategy>
 			<Help/>
-			<Texture>Art/Interface/MainScreen/CityScreen/Great_Scientist.dds</Texture>
+			<Texture>Art/Interface/MainScreen/CityScreen/SPECIALIST_ZOU_YAN.dds</Texture>
 			<bVisible>0</bVisible>
 			<GreatPeopleUnitClass>NONE</GreatPeopleUnitClass>
 			<iGreatPeopleRateChange>0</iGreatPeopleRateChange>
@@ -729,7 +729,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/MainScreen/CityScreen/Great_Scientist.dds</Button>
+			<Button>Art/Interface/Buttons/Specialists/SPECIALIST_ZOU_YAN.dds</Button>
 		</SpecialistInfo>
 	</SpecialistInfos>
 </Civ4SpecialistInfos>

@@ -25658,8 +25658,8 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_WANGARA_TRADER_EARLY</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_WANGARA_TRADER_LATE</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -25831,8 +25831,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SPY</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_CHEKIST_EARLY</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_CHEKIST_LATE</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -26017,8 +26017,8 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_PROPHET</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_PROPHET</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_CONFUCIUS</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_CONFUCIUS</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -26198,8 +26198,8 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_HAN_FEIZI</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_HAN_FEIZI</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -26379,8 +26379,8 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SUN_WU</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SUN_WU</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -26560,8 +26560,8 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_MOZI</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_MOZI</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -26741,8 +26741,8 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_PROPHET</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_PROPHET</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_LAOZI</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_LAOZI</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -26922,8 +26922,8 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_ZOU_YAN_EARLY</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_ZOU_YAN_LATE</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -27098,8 +27098,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SPY</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_ZHANG_YI_EARLY</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_ZHANG_YI_LATE</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -27445,9 +27445,9 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL</MiddleArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_PALADIN_EARLY</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_PALADIN_LATE</LateArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_PALADIN_MIDDLE</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -27711,8 +27711,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKERMODERN</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_AZTEC_MACEHUALLI_EARLY</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_AZTEC_MACEHUALLI_LATE</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -27880,7 +27880,7 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_GALLEON</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_EXECUTIVE_VOC</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_MACHINE</FormationType>

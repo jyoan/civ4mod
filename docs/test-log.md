@@ -277,3 +277,4 @@
 - 2026-12-03: civ-design: CIVIC_GREAT_LEAP and CIVIC_SAKOKU now use single-file button DDS (Buttons/Civics/), and PROMOTION_REVENGE_QUEEN icon was replaced; confirmed in game
 - 2026-12-03: civ-design: F-section buttons (Nile canal builds x4, Tordesillas project and violation building, VOC corporation and HQ building, famous horse bonus via own art defines), VOC font symbols and VOC HQ sign texture (CorporationHQ_VOC.nif); confirmed in game
 - 2026-12-03: civ-design: LEADER_KING 2D portrait (two expressions on a copy of the BtS His Holiness nif, planes 3% taller to remove the red line at the top) and leader button; confirmed in game
+- 2026-12-03: civ-design: 12 unit buttons (own unit art defines per era, models kept) and 6 Hundred Schools specialist icons; city screen textures must be DXT3 (uncompressed RGBA32 crashed the city screen); confirmed in game
