@@ -19,6 +19,7 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("isSpecialBuildingNotRequired", &CvTraitInfo::isSpecialBuildingNotRequired, "bool (int eSpecialBuilding) - SpecialBuildingNotRequireds (added by this mod)")
 		.def("isOtherReligionsToCapital", &CvTraitInfo::isOtherReligionsToCapital, "bool () - (added by this mod)")
 		.def("isNoForeignCultureAnger", &CvTraitInfo::isNoForeignCultureAnger, "bool () - (added by this mod)")
+		.def("isCivicRuleByTag", &CvTraitInfo::isCivicRuleByTag, "bool (string szTag) - CivicRules, by the XML tag, e.g. bNoForeignTrade (added by this mod)")
 		.def("isAbilityByTag", &CvTraitInfo::isAbilityByTag, "bool (string szTag) - Abilities, by the XML tag, e.g. bIrrigation (added by this mod)")
 		.def("getDomainExtraMoves", &CvTraitInfo::getDomainExtraMoves, "int (int iDomain) - Abilities/DomainExtraMoves (added by this mod)")
 		.def("isCommerceFlexible", &CvTraitInfo::isCommerceFlexible, "bool (int iCommerce) - Abilities/CommerceFlexible (added by this mod)")

@@ -1407,4 +1407,31 @@
 		<Spanish>Abl</Spanish>
 		<Japanese>&#33021;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_CIVIC_RULES</Tag>
+		<English>Test Trait (Civic Rules)</English>
+		<French>Test Trait (Civic Rules)</French>
+		<German>Test Trait (Civic Rules)</German>
+		<Italian>Test Trait (Civic Rules)</Italian>
+		<Spanish>Test Trait (Civic Rules)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#31038;&#20250;&#21046;&#24230;&#12398;&#35215;&#21063;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_CIVIC_RULES_SHORT</Tag>
+		<English>Rul</English>
+		<French>Rul</French>
+		<German>Rul</German>
+		<Italian>Rul</Italian>
+		<Spanish>Rul</Spanish>
+		<Japanese>&#21063;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_RELIGION_RULES</Tag>
+		<English>Test Civic (Religion Rules)</English>
+		<French>Test Civic (Religion Rules)</French>
+		<German>Test Civic (Religion Rules)</German>
+		<Italian>Test Civic (Religion Rules)</Italian>
+		<Spanish>Test Civic (Religion Rules)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#23447;&#25945;&#12398;&#35215;&#21063;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

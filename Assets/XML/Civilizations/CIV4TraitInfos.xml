@@ -1503,6 +1503,18 @@
 				</CommerceFlexible>
 			</Abilities>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_CIVIC_RULES</Type>
+			<Description>TXT_KEY_TRAIT_TEST_CIVIC_RULES</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_CIVIC_RULES_SHORT</ShortDescription>
+			<CivicRules>
+				<bNoForeignTrade>1</bNoForeignTrade>
+				<bNoCorporations>1</bNoCorporations>
+				<bNoForeignCorporations>1</bNoForeignCorporations>
+				<bNoNonStateReligionSpread>1</bNoNonStateReligionSpread>
+				<bStateReligion>1</bStateReligion>
+			</CivicRules>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

@@ -279,6 +279,10 @@ m_iFeatureProductionModifier(0)
 	{
 		m_abAbility[iI] = false;
 	}
+	for (iI = 0; iI < NUM_TRAIT_CIVIC_RULE_TYPES; iI++)
+	{
+		m_abCivicRule[iI] = false;
+	}
 	for (iI = 0; iI < NUM_DOMAIN_TYPES; iI++)
 	{
 		m_aiDomainExtraMoves[iI] = 0;
@@ -2539,6 +2543,49 @@ const char* getTraitAbilityTextKey(TraitAbilityTypes eAbility)
 	return aszTextKeys[eAbility];
 }
 
+// CivicRules (added by this mod): what a civic does to the player, given by the trait (CvPlayer::processTraitCivicRules)
+bool CvTraitInfo::isCivicRule(TraitCivicRuleTypes eRule) const
+{
+	FAssertMsg(eRule >= 0 && eRule < NUM_TRAIT_CIVIC_RULE_TYPES, "Index out of bounds");
+	return m_abCivicRule[eRule];
+}
+
+bool CvTraitInfo::isCivicRuleByTag(const char* szTag) const
+{
+	int iI;
+
+	for (iI = 0; iI < NUM_TRAIT_CIVIC_RULE_TYPES; iI++)
+	{
+		if (strcmp(getTraitCivicRuleTag((TraitCivicRuleTypes)iI), szTag) == 0)
+		{
+			return m_abCivicRule[iI];
+		}
+	}
+
+	FAssertMsg(false, "Unknown trait civic rule");
+	return false;
+}
+
+const char* getTraitCivicRuleTag(TraitCivicRuleTypes eRule)
+{
+#define TRAIT_CIVIC_RULE_TAG(eName, szTag, szTextKey) szTag,
+	static const char* const aszTags[NUM_TRAIT_CIVIC_RULE_TYPES] = { TRAIT_CIVIC_RULE_LIST(TRAIT_CIVIC_RULE_TAG) };
+#undef TRAIT_CIVIC_RULE_TAG
+
+	FAssertMsg(eRule >= 0 && eRule < NUM_TRAIT_CIVIC_RULE_TYPES, "Index out of bounds");
+	return aszTags[eRule];
+}
+
+const char* getTraitCivicRuleTextKey(TraitCivicRuleTypes eRule)
+{
+#define TRAIT_CIVIC_RULE_TEXT_KEY(eName, szTag, szTextKey) szTextKey,
+	static const char* const aszTextKeys[NUM_TRAIT_CIVIC_RULE_TYPES] = { TRAIT_CIVIC_RULE_LIST(TRAIT_CIVIC_RULE_TEXT_KEY) };
+#undef TRAIT_CIVIC_RULE_TEXT_KEY
+
+	FAssertMsg(eRule >= 0 && eRule < NUM_TRAIT_CIVIC_RULE_TYPES, "Index out of bounds");
+	return aszTextKeys[eRule];
+}
+
 // ConditionalFreeTraits (added by this mod): the traits the player has while the conditions hold
 int CvTraitInfo::getNumConditionalFreeTraits() const
 {
@@ -3609,6 +3656,22 @@ void CvTraitInfo::readAbilities(CvXMLLoadUtility* pXML)
 	}
 }
 
+// The part of read() for the node CivicRules (added by this mod): the tags of the civics that the trait gives to the player
+void CvTraitInfo::readCivicRules(CvXMLLoadUtility* pXML)
+{
+	int iI;
+
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CivicRules"))
+	{
+		for (iI = 0; iI < NUM_TRAIT_CIVIC_RULE_TYPES; iI++)
+		{
+			pXML->GetChildXmlValByName(&m_abCivicRule[iI], getTraitCivicRuleTag((TraitCivicRuleTypes)iI));
+		}
+
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+}
+
 // The part of read() for ConditionalFreeTraits (added by this mod)
 void CvTraitInfo::readConditionalFreeTraits(CvXMLLoadUtility* pXML)
 {
@@ -4251,6 +4314,7 @@ bool CvTraitInfo::read(CvXMLLoadUtility* pXML)
 	readFeatureRoutes(pXML);
 	readObsolescenceAndHooks(pXML);
 	readAbilities(pXML);
+	readCivicRules(pXML);
 	readConditionalFreeTraits(pXML);
 	readFreePromotionSets(pXML);
 	readPlotYieldChanges(pXML);

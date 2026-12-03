@@ -3773,6 +3773,7 @@ void CvGameTextMgr::parseTraitsWithTurns(CvWStringBuffer &szHelpString, TraitTyp
 		parseTraitUnitAndCityEffects(szHelpString, eTrait);
 		parseTraitRevealAndStartEffects(szHelpString, eTrait);
 		parseTraitAbilityEffects(szHelpString, eTrait);
+		parseTraitCivicRuleEffects(szHelpString, eTrait);
 		parseTraitEspionageMissions(szHelpString, eTrait);
 		parseTraitCounterpartEffects(szHelpString, eTrait);
 		parseTraitUniqueImprovements(szHelpString, eTrait);

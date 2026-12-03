@@ -323,3 +323,9 @@
 - 確認: 説明文に各行が出る、外交画面で取引の項目が増える、海の移動力 +1、文化のスライダーを動かせる、森の伐採の生産 +50%、`CIVIC_TEST` をやめると消える。
 - 取引の項目は検証用技術（外交）（`TECH_TEST_DIPLOMACY`）が開始時に両文明にあるため、確認の前にコンソールで `import ct`・`ct.untech(0)`・`ct.untech(1)`（両文明から外す）を実行する
 
+## `TRAIT_TEST_CIVIC_RULES`（検証用志向（社会制度の規則））
+
+- 2026-12-03。`CivicRules` の確認用（複製元なし）。検証用社会制度（宗教の規則）`CIVIC_TEST_RELIGION_RULES` を採用している間だけ持つ（`FreeTraits`。やめると消える）。コンソールは使わない。
+- 真偽の 5 個をすべて 1（`bNoForeignTrade`・`bNoCorporations`・`bNoForeignCorporations`・`bNoNonStateReligionSpread`・`bStateReligion`）。
+- 確認: 志向の説明文に 5 行が出る、外国との交易路が作れなくなる（都市の交易路の一覧）、企業の効果が止まる、国教以外の宗教が広まらなくなる、社会制度自体は国教を許さない（`bStateReligion` 0）のに国教を選べる、別の宗教の社会制度に変えると全部戻る。
+

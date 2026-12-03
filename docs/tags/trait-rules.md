@@ -303,3 +303,21 @@
 - 志向を持つかどうかで能力が決まるので、AI も同じ規則で使う（取引の条件に `CvTeam` の `isOpenBordersTrading` などをそのまま使うため、AI 側の追加はない）。
 - Python: `CvTraitInfo.isAbilityByTag('bIrrigation')`・`getDomainExtraMoves(iDomain)`・`isCommerceFlexible(iCommerce)`・`getFeatureProductionModifier()`
 
+## `TraitInfo/CivicRules`（社会制度の規則）
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-03。社会制度が持つ「文明全体の規則」の真偽のタグを、志向からも与える。タグ名は `CIV4CivicInfos.xml` と同じ。
+- 志向を得る・失うときに `CvPlayer::processTraitCivicRules` が、社会制度（`CvPlayer::processCivics`）と同じ数（`CvPlayer` の `m_i...Count`）を足し引きする。社会制度と志向のどちらかが持っていれば有効（重なっても 1 つ失っただけでは消えない）。
+- 真偽のタグ（どれも省略可。1 で有効）:
+  - `bNoForeignTrade`（外国との交易路が作れない）
+  - `bNoCorporations`（企業の効果がない）
+  - `bNoForeignCorporations`（外国の企業の効果がない）
+  - `bNoNonStateReligionSpread`（国教以外の宗教が広まらない）
+  - `bStateReligion`（国教を持てる。BtS では異教・組織宗教・神権政治・平和主義が国教を許し、宗教の自由だけが許さないので、宗教の自由を採用していても国教を持たせたいときに使う）
+- 専門家の無制限（`SpecialistValids`）は `SpecialistSlotChanges` の `-1` で同じことができるので、このノードには入れない（`TraitInfo/iWeLoveTheKingChance`、`SpecialistSlotChanges`）。
+- 説明文は社会制度のテキストキーを流用する（`TXT_KEY_CIVIC_NO_FOREIGN_TRADE` など）。`bStateReligion` だけ `TXT_KEY_TRAIT_CIVIC_RULE_STATE_RELIGION`（「国教を採用できる」）。
+- 規則を足すときの手順は `CvEnums.h` の `TRAIT_CIVIC_RULE_LIST` のコメントのとおり（表に 1 行、Schema、`processTraitCivicRules`、この項目）。
+- 国教を採用できる志向を失うと、国教を持っていても社会制度の側が持たなければ BtS の仕組みで国教の効果が止まる（`CvPlayer::isStateReligion`）。
+- AI は規則の有無を BtS と同じ関数で見るので、AI 側の追加はない。
+- Python: `CvTraitInfo.isCivicRuleByTag('bNoForeignTrade')`
+

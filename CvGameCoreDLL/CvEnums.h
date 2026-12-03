@@ -2867,6 +2867,26 @@ enum TraitAbilityTypes
 	NUM_TRAIT_ABILITY_TYPES
 };
 
+// The rules of the civics that a trait can give (TraitInfo/CivicRules; added by this mod): the player gets them as it gets
+// them from a civic (CvPlayer::processTraitCivicRules). One entry per rule: the end of the TRAIT_CIVIC_RULE_ name, the XML
+// tag and the text key of the line of the help. To add one: add a line here (at the end), the element in
+// CIV4CivilizationsSchema.xml, the call in CvPlayer::processTraitCivicRules, and the docs.
+#define TRAIT_CIVIC_RULE_LIST(X) \
+	X(NO_FOREIGN_TRADE, "bNoForeignTrade", "TXT_KEY_CIVIC_NO_FOREIGN_TRADE") \
+	X(NO_CORPORATIONS, "bNoCorporations", "TXT_KEY_CIVIC_NO_CORPORATIONS") \
+	X(NO_FOREIGN_CORPORATIONS, "bNoForeignCorporations", "TXT_KEY_CIVIC_NO_FOREIGN_CORPORATIONS") \
+	X(NO_NON_STATE_RELIGION_SPREAD, "bNoNonStateReligionSpread", "TXT_KEY_CIVIC_NO_NON_STATE_SPREAD") \
+	X(STATE_RELIGION, "bStateReligion", "TXT_KEY_TRAIT_CIVIC_RULE_STATE_RELIGION")
+
+enum TraitCivicRuleTypes
+{
+#define TRAIT_CIVIC_RULE_ENUM(eName, szTag, szTextKey) TRAIT_CIVIC_RULE_##eName,
+	TRAIT_CIVIC_RULE_LIST(TRAIT_CIVIC_RULE_ENUM)
+#undef TRAIT_CIVIC_RULE_ENUM
+
+	NUM_TRAIT_CIVIC_RULE_TYPES
+};
+
 // Kinds of plots of ExplorationRewards of the traits (added by this mod): see CvPlayer::getExplorePlotType. The names are
 // the values of <ExplorePlotType> in the XML
 enum ExplorePlotTypes

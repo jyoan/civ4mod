@@ -2174,6 +2174,18 @@ void CvGameTextMgr::parseTraitFeatureAndObsolescenceEffects(CvWStringBuffer& szH
 	}
 }
 
+// CivicRules (added by this mod): the lines of the civics that the trait gives to the player, with the text keys of the civic help
+void CvGameTextMgr::parseTraitCivicRuleEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait)
+{
+	CvTraitInfo& kTrait = GC.getTraitInfo(eTrait);
+	int iI;
+
+	for (iI = 0; iI < NUM_TRAIT_CIVIC_RULE_TYPES; iI++)
+	{
+		appendTraitFlagLine(szHelpString, getTraitCivicRuleTextKey((TraitCivicRuleTypes)iI), kTrait.isCivicRule((TraitCivicRuleTypes)iI));
+	}
+}
+
 // Abilities (added by this mod): the lines of the techs that the trait gives to the team, with the text keys of the tech help
 void CvGameTextMgr::parseTraitAbilityEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait)
 {

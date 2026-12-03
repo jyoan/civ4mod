@@ -5021,6 +5021,9 @@ const char* getTraitPythonHookTag(TraitPythonHookTypes eHook);
 // The XML tag and the text key (NULL if none) of a trait ability; the table is TRAIT_ABILITY_LIST in CvEnums.h (added by this mod)
 const char* getTraitAbilityTag(TraitAbilityTypes eAbility);
 const char* getTraitAbilityTextKey(TraitAbilityTypes eAbility);
+// The XML tag and the text key of a rule of the civics that a trait gives; the table is TRAIT_CIVIC_RULE_LIST in CvEnums.h (added by this mod)
+const char* getTraitCivicRuleTag(TraitCivicRuleTypes eRule);
+const char* getTraitCivicRuleTextKey(TraitCivicRuleTypes eRule);
 
 class CvTraitInfo :
 	public CvInfoBase
@@ -5418,6 +5421,8 @@ public:
 	int getDomainExtraMoves(int iDomain) const;	// Exposed to Python: Abilities/DomainExtraMoves (added by this mod)
 	bool isCommerceFlexible(int iCommerce) const;	// Exposed to Python: Abilities/CommerceFlexible (added by this mod)
 	int getFeatureProductionModifier() const;	// Exposed to Python: Abilities/iFeatureProductionModifier (added by this mod)
+	bool isCivicRule(TraitCivicRuleTypes eRule) const;	// CivicRules (added by this mod)
+	bool isCivicRuleByTag(const char* szTag) const;	// Exposed to Python: CivicRules, by the XML tag ("bNoForeignTrade")
 	const TCHAR* getPythonHookByTag(const char* szTag) const;	// Exposed to Python: the same by the XML tag ("PyOnBeginTurn")
 	int getNumConditionalFreeTraits() const;		// Exposed to Python
 	int getConditionalFreeTraitType(int i) const;	// Exposed to Python
@@ -5456,6 +5461,7 @@ public:
 	void readNodes(CvXMLLoadUtility* pXML);	// added by this mod: a part of read() (the nodes of the tags)
 	void readNodes2(CvXMLLoadUtility* pXML);	// added by this mod: a part of read()
 	void readAbilities(CvXMLLoadUtility* pXML);	// added by this mod: a part of read() (the node Abilities)
+	void readCivicRules(CvXMLLoadUtility* pXML);	// added by this mod: a part of read() (the node CivicRules)
 	bool readPass3();
 	void readUniqueUnits();							// added by this mod: after the units are loaded
 	void readFoundingVassalTypes();					// added by this mod: after the civilizations are loaded
@@ -5838,6 +5844,7 @@ protected:
 	int m_aiDomainExtraMoves[NUM_DOMAIN_TYPES];	// added by this mod: Abilities/DomainExtraMoves
 	bool m_abCommerceFlexible[NUM_COMMERCE_TYPES];	// added by this mod: Abilities/CommerceFlexible
 	int m_iFeatureProductionModifier;	// added by this mod: Abilities/iFeatureProductionModifier
+	bool m_abCivicRule[NUM_TRAIT_CIVIC_RULE_TYPES];	// added by this mod: CivicRules
 	std::vector<ConditionalFreeTrait> m_aConditionalFreeTraits;
 	std::vector<CvString> m_aszConditionalFreeTraitTypes;	// read() keeps the types as strings until readPass3() (traits
 														// after this one, civics): 5 per item (trait, state religion, eras, civic)

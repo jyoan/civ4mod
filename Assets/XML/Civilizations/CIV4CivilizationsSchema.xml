@@ -1287,6 +1287,17 @@
 	<ElementType name="CommerceFlexible" content="eltOnly">
 		<element type="bFlexible" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="bNoForeignTrade" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bNoCorporations" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bNoForeignCorporations" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bNoNonStateReligionSpread" content="textOnly" dt:type="boolean"/>
+	<ElementType name="CivicRules" content="eltOnly">
+		<element type="bNoForeignTrade" minOccurs="0"/>
+		<element type="bNoCorporations" minOccurs="0"/>
+		<element type="bNoForeignCorporations" minOccurs="0"/>
+		<element type="bNoNonStateReligionSpread" minOccurs="0"/>
+		<element type="bStateReligion" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="Abilities" content="eltOnly">
 		<element type="bOpenBordersTrading" minOccurs="0"/>
 		<element type="bDefensivePactTrading" minOccurs="0"/>
@@ -1508,6 +1519,7 @@
 		<element type="NoTechCivics" minOccurs="0"/>
 		<element type="NoAnarchyCivics" minOccurs="0"/>
 		<element type="CivicOptionExtraSlots" minOccurs="0"/>
+		<element type="CivicRules" minOccurs="0"/>
 		<element type="iTechCostModifier" minOccurs="0"/>
 		<element type="KnownTechCost" minOccurs="0"/>
 		<element type="FreeTechs" minOccurs="0"/>

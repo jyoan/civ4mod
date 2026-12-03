@@ -934,6 +934,42 @@ void CvPlayer::callTraitPythonHook(TraitTypes eTrait, TraitPythonHookTypes eHook
 
 // Abilities of the traits (added by this mod): what the techs do to the team (CvTeam::processTech), added (iChange 1) or
 // removed (-1) with the trait. The counts are of the team, so each player of a team that has the ability adds one
+// CivicRules (added by this mod): the counts that a civic changes in CvPlayer::processCivics, changed by the trait the same way
+void CvPlayer::processTraitCivicRules(const CvTraitInfo& kTrait, int iChange)
+{
+	int iI;
+
+	for (iI = 0; iI < NUM_TRAIT_CIVIC_RULE_TYPES; iI++)
+	{
+		if (!kTrait.isCivicRule((TraitCivicRuleTypes)iI))
+		{
+			continue;
+		}
+
+		switch ((TraitCivicRuleTypes)iI)
+		{
+		case TRAIT_CIVIC_RULE_NO_FOREIGN_TRADE:
+			changeNoForeignTradeCount(iChange);
+			break;
+		case TRAIT_CIVIC_RULE_NO_CORPORATIONS:
+			changeNoCorporationsCount(iChange);
+			break;
+		case TRAIT_CIVIC_RULE_NO_FOREIGN_CORPORATIONS:
+			changeNoForeignCorporationsCount(iChange);
+			break;
+		case TRAIT_CIVIC_RULE_NO_NON_STATE_RELIGION_SPREAD:
+			changeNoNonStateReligionSpreadCount(iChange);
+			break;
+		case TRAIT_CIVIC_RULE_STATE_RELIGION:
+			changeStateReligionCount(iChange);
+			break;
+		default:
+			FAssertMsg(false, "A trait civic rule without its effect in processTraitCivicRules");
+			break;
+		}
+	}
+}
+
 void CvPlayer::processTraitAbilities(const CvTraitInfo& kTrait, int iChange)
 {
 	CvTeam& kTeam = GET_TEAM(getTeam());
