@@ -1770,6 +1770,7 @@
 				<TraitType>TRAIT_FINANCIAL</TraitType>
 				<TraitType>TRAIT_TEST_GREAT_LEAP</TraitType>
 				<TraitType>TRAIT_TEST_ABILITIES</TraitType>
+				<TraitType>TRAIT_TEST_BUILDING_EFFECTS</TraitType>
 			</FreeTraits>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>NONE</Upkeep>

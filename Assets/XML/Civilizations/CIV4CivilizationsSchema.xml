@@ -1298,6 +1298,24 @@
 		<element type="bNoNonStateReligionSpread" minOccurs="0"/>
 		<element type="bStateReligion" minOccurs="0"/>
 	</ElementType>
+	<ElementType name="iAnarchyModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="iHurryAngerModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="iAirUnitCapacity" content="textOnly" dt:type="int"/>
+	<ElementType name="iAirlift" content="textOnly" dt:type="int"/>
+	<ElementType name="bAllowsNukes" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bNukeImmuneBuildings" content="textOnly" dt:type="boolean"/>
+	<ElementType name="GlobalSeaPlotYieldChanges" content="eltOnly">
+		<element type="iYield" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="BuildingEffects" content="eltOnly">
+		<element type="iAnarchyModifier" minOccurs="0"/>
+		<element type="iHurryAngerModifier" minOccurs="0"/>
+		<element type="iAirUnitCapacity" minOccurs="0"/>
+		<element type="iAirlift" minOccurs="0"/>
+		<element type="bAllowsNukes" minOccurs="0"/>
+		<element type="bNukeImmuneBuildings" minOccurs="0"/>
+		<element type="GlobalSeaPlotYieldChanges" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="Abilities" content="eltOnly">
 		<element type="bOpenBordersTrading" minOccurs="0"/>
 		<element type="bDefensivePactTrading" minOccurs="0"/>
@@ -1528,6 +1546,8 @@
 		<element type="bLongCountCalendar" minOccurs="0"/>
 		<!-- Abilities of the techs (given to the team) -->
 		<element type="Abilities" minOccurs="0"/>
+		<!-- Effects of the buildings (given to all the cities or to the player) -->
+		<element type="BuildingEffects" minOccurs="0"/>
 		<!-- Units, experience and promotions -->
 		<element type="iUnitCostModifier" minOccurs="0"/>
 		<element type="iMilitaryProductionModifier" minOccurs="0"/>

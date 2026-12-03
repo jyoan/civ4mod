@@ -18284,6 +18284,7 @@ void CvPlayer::processTrait(TraitTypes eTrait, int iChange)
 	}
 	processTraitAbilities(kTrait, iChange);	// Abilities (added by this mod)
 	processTraitCivicRules(kTrait, iChange);	// CivicRules (added by this mod)
+	processTraitBuildingEffects(kTrait, iChange);	// BuildingEffects (added by this mod)
 	// iMaxConscript with the modifier of the world size, as getWorldSizeMaxConscript for the civics
 	changeMaxConscript(((kTrait.getMaxConscript() * std::max(0, (GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getMaxConscriptModifier() + 100))) / 100) * iChange);
 	GET_TEAM(getTeam()).changeEnemyWarWearinessModifier(kTrait.getEnemyWarWearinessModifier() * iChange);	// added by this mod (the team value of the buildings)

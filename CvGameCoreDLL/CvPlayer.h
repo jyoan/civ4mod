@@ -1695,6 +1695,7 @@ protected:
 	void processCivics(CivicTypes eCivic, int iChange);
 	void arrangeCivicSlots(CivicTypes* paeNewCivics) const;	// added by this mod: kept civics stay in their slots
 	void processTrait(TraitTypes eTrait, int iChange);
+	void processTraitBuildingEffects(const CvTraitInfo& kTrait, int iChange);	// added by this mod: BuildingEffects of the traits (what the buildings do to all the cities)
 	void processTraitCivicRules(const CvTraitInfo& kTrait, int iChange);	// added by this mod: CivicRules of the traits (what the civics do to the player)
 	void processTraitAbilities(const CvTraitInfo& kTrait, int iChange);	// added by this mod: Abilities of the traits (what the techs do to the team)
 	void updateTraitDependents(std::vector<bool>& abObsoleteBuilding);

@@ -7137,7 +7137,8 @@ void CvCity::changeWarWearinessModifier(int iChange)
 
 int CvCity::getHurryAngerModifier() const
 {
-	return m_iHurryAngerModifier;
+	// BuildingEffects/iHurryAngerModifier of the traits of the owner (added by this mod)
+	return m_iHurryAngerModifier + GET_PLAYER(getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getHurryAngerModifier);
 }
 
 
@@ -8377,7 +8378,8 @@ void CvCity::changeCurrAirlift(int iChange)
 
 int CvCity::getMaxAirlift() const
 {
-	return m_iMaxAirlift;
+	// BuildingEffects/iAirlift of the traits of the owner (added by this mod)
+	return std::max(0, m_iMaxAirlift + GET_PLAYER(getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getAirlift));
 }
 
 
@@ -8399,7 +8401,8 @@ void CvCity::changeAirModifier(int iChange)
 
 int CvCity::getAirUnitCapacity(TeamTypes eTeam) const
 {
-	return (getTeam() == eTeam ? m_iAirUnitCapacity : GC.getDefineINT("CITY_AIR_UNIT_CAPACITY"));
+	// BuildingEffects/iAirUnitCapacity of the traits of the owner (added by this mod)
+	return (getTeam() == eTeam ? std::max(0, m_iAirUnitCapacity + GET_PLAYER(getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getAirUnitCapacity)) : GC.getDefineINT("CITY_AIR_UNIT_CAPACITY"));
 }
 
 void CvCity::changeAirUnitCapacity(int iChange)

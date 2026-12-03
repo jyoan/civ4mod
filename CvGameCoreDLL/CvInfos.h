@@ -5423,6 +5423,14 @@ public:
 	int getFeatureProductionModifier() const;	// Exposed to Python: Abilities/iFeatureProductionModifier (added by this mod)
 	bool isCivicRule(TraitCivicRuleTypes eRule) const;	// CivicRules (added by this mod)
 	bool isCivicRuleByTag(const char* szTag) const;	// Exposed to Python: CivicRules, by the XML tag ("bNoForeignTrade")
+	int getAnarchyModifier() const;	// Exposed to Python: BuildingEffects/iAnarchyModifier (added by this mod)
+	int getHurryAngerModifier() const;	// Exposed to Python: BuildingEffects/iHurryAngerModifier (added by this mod)
+	int getAirUnitCapacity() const;	// Exposed to Python: BuildingEffects/iAirUnitCapacity (added by this mod)
+	int getAirlift() const;	// Exposed to Python: BuildingEffects/iAirlift (added by this mod)
+	bool isAllowsNukes() const;	// Exposed to Python: BuildingEffects/bAllowsNukes (added by this mod)
+	bool isNukeImmuneBuildings() const;	// Exposed to Python: BuildingEffects/bNukeImmuneBuildings (added by this mod)
+	int getGlobalSeaPlotYieldChange(int i) const;	// Exposed to Python: BuildingEffects/GlobalSeaPlotYieldChanges (added by this mod)
+	int* getGlobalSeaPlotYieldChangeArray() const;
 	const TCHAR* getPythonHookByTag(const char* szTag) const;	// Exposed to Python: the same by the XML tag ("PyOnBeginTurn")
 	int getNumConditionalFreeTraits() const;		// Exposed to Python
 	int getConditionalFreeTraitType(int i) const;	// Exposed to Python
@@ -5462,6 +5470,7 @@ public:
 	void readNodes2(CvXMLLoadUtility* pXML);	// added by this mod: a part of read()
 	void readAbilities(CvXMLLoadUtility* pXML);	// added by this mod: a part of read() (the node Abilities)
 	void readCivicRules(CvXMLLoadUtility* pXML);	// added by this mod: a part of read() (the node CivicRules)
+	void readBuildingEffects(CvXMLLoadUtility* pXML);	// added by this mod: a part of read() (the node BuildingEffects)
 	bool readPass3();
 	void readUniqueUnits();							// added by this mod: after the units are loaded
 	void readFoundingVassalTypes();					// added by this mod: after the civilizations are loaded
@@ -5845,6 +5854,13 @@ protected:
 	bool m_abCommerceFlexible[NUM_COMMERCE_TYPES];	// added by this mod: Abilities/CommerceFlexible
 	int m_iFeatureProductionModifier;	// added by this mod: Abilities/iFeatureProductionModifier
 	bool m_abCivicRule[NUM_TRAIT_CIVIC_RULE_TYPES];	// added by this mod: CivicRules
+	int m_iAnarchyModifier;	// added by this mod: BuildingEffects/iAnarchyModifier
+	int m_iHurryAngerModifier;	// added by this mod: BuildingEffects/iHurryAngerModifier
+	int m_iAirUnitCapacity;	// added by this mod: BuildingEffects/iAirUnitCapacity
+	int m_iAirlift;	// added by this mod: BuildingEffects/iAirlift
+	bool m_bAllowsNukes;	// added by this mod: BuildingEffects/bAllowsNukes
+	bool m_bNukeImmuneBuildings;	// added by this mod: BuildingEffects/bNukeImmuneBuildings
+	int* m_paiGlobalSeaPlotYieldChange;	// added by this mod: BuildingEffects/GlobalSeaPlotYieldChanges
 	std::vector<ConditionalFreeTrait> m_aConditionalFreeTraits;
 	std::vector<CvString> m_aszConditionalFreeTraitTypes;	// read() keeps the types as strings until readPass3() (traits
 														// after this one, civics): 5 per item (trait, state religion, eras, civic)

@@ -229,3 +229,4 @@
 - 2026-12-03: 志向の Python フックの表化・`CvTraitHookArgs`・`CvHookUtils.py` の分割のあと、`PyOnImprovementChanged`（`CIVIC_TEST` が必要）を含む既存のフックがすべて動くことを確認した
 - 2026-12-03: 志向の `Abilities`（技術の能力。`TRAIT_TEST_ABILITIES`）。`ct.untech` で外交技術を外した状態で `CIVIC_TEST` を採用すると取引の項目が出ること、動作に問題がないことを確認した。解禁した取引の項目が消えても、結んだ国境開放と毎ターンの金銭の取引は続く
 - 2026-12-03: 志向の `CivicRules`（`TRAIT_TEST_CIVIC_RULES`。検証用社会制度（宗教の規則）の採用中だけ得る）。外国交易路なし・企業なし・外国企業なし・国教以外の拡散なし・国教を許さない社会制度でも国教を選べることを確認した
+- 2026-12-03: 志向の `BuildingEffects`（`TRAIT_TEST_BUILDING_EFFECTS`。`CIVIC_TEST` の採用中だけ得る）。無政府期間・緊急生産の怒り・空軍の数・空輸・海タイルの産出・説明文の動作を確認した（核の許可・核での建物破壊の免除はコードの確認のみ）

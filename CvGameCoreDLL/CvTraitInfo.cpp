@@ -271,7 +271,14 @@ m_pabNoObsoleteSpecialBuilding(NULL),
 m_bIgnoreBonusObsolescence(false),
 m_pabNoObsoleteBonus(NULL),
 m_pabForbiddenCivic(NULL),
-m_iFeatureProductionModifier(0)
+m_iFeatureProductionModifier(0),
+m_iAnarchyModifier(0),
+m_iHurryAngerModifier(0),
+m_iAirUnitCapacity(0),
+m_iAirlift(0),
+m_bAllowsNukes(false),
+m_bNukeImmuneBuildings(false),
+m_paiGlobalSeaPlotYieldChange(NULL)
 {
 	int iI;
 
@@ -308,6 +315,7 @@ CvTraitInfo::~CvTraitInfo()
 	SAFE_DELETE_ARRAY(m_paiCommerceModifier);
 	SAFE_DELETE_ARRAY(m_paiYieldModifier);
 	SAFE_DELETE_ARRAY(m_paiCapitalYieldModifier);
+	SAFE_DELETE_ARRAY(m_paiGlobalSeaPlotYieldChange);
 	SAFE_DELETE_ARRAY(m_paiCapitalCommerceModifier);
 	SAFE_DELETE_ARRAY(m_paiSpecialistExtraCommerce);
 	SAFE_DELETE_ARRAY(m_paiUnitCombatFreeExperience);
@@ -2586,6 +2594,49 @@ const char* getTraitCivicRuleTextKey(TraitCivicRuleTypes eRule)
 	return aszTextKeys[eRule];
 }
 
+// BuildingEffects (added by this mod): what a building does to all the cities or to the player, given by the trait
+// (CvPlayer::processTraitBuildingEffects, CvCity::getHurryAngerModifier / getMaxAirlift / getAirUnitCapacity, CvPlot::nuke)
+int CvTraitInfo::getAnarchyModifier() const
+{
+	return m_iAnarchyModifier;
+}
+
+int CvTraitInfo::getHurryAngerModifier() const
+{
+	return m_iHurryAngerModifier;
+}
+
+int CvTraitInfo::getAirUnitCapacity() const
+{
+	return m_iAirUnitCapacity;
+}
+
+int CvTraitInfo::getAirlift() const
+{
+	return m_iAirlift;
+}
+
+bool CvTraitInfo::isAllowsNukes() const
+{
+	return m_bAllowsNukes;
+}
+
+bool CvTraitInfo::isNukeImmuneBuildings() const
+{
+	return m_bNukeImmuneBuildings;
+}
+
+int CvTraitInfo::getGlobalSeaPlotYieldChange(int i) const
+{
+	FAssertMsg(i >= 0 && i < NUM_YIELD_TYPES, "Index out of bounds");
+	return m_paiGlobalSeaPlotYieldChange ? m_paiGlobalSeaPlotYieldChange[i] : 0;
+}
+
+int* CvTraitInfo::getGlobalSeaPlotYieldChangeArray() const
+{
+	return m_paiGlobalSeaPlotYieldChange;
+}
+
 // ConditionalFreeTraits (added by this mod): the traits the player has while the conditions hold
 int CvTraitInfo::getNumConditionalFreeTraits() const
 {
@@ -3672,6 +3723,24 @@ void CvTraitInfo::readCivicRules(CvXMLLoadUtility* pXML)
 	}
 }
 
+// The part of read() for the node BuildingEffects (added by this mod): the tags of the buildings that the trait gives to all
+// the cities or to the player, in the format of CIV4BuildingInfos.xml
+void CvTraitInfo::readBuildingEffects(CvXMLLoadUtility* pXML)
+{
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "BuildingEffects"))
+	{
+		pXML->GetChildXmlValByName(&m_iAnarchyModifier, "iAnarchyModifier");
+		pXML->GetChildXmlValByName(&m_iHurryAngerModifier, "iHurryAngerModifier");
+		pXML->GetChildXmlValByName(&m_iAirUnitCapacity, "iAirUnitCapacity");
+		pXML->GetChildXmlValByName(&m_iAirlift, "iAirlift");
+		pXML->GetChildXmlValByName(&m_bAllowsNukes, "bAllowsNukes");
+		pXML->GetChildXmlValByName(&m_bNukeImmuneBuildings, "bNukeImmuneBuildings");
+		readYieldChanges(pXML, "GlobalSeaPlotYieldChanges", &m_paiGlobalSeaPlotYieldChange);
+
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+}
+
 // The part of read() for ConditionalFreeTraits (added by this mod)
 void CvTraitInfo::readConditionalFreeTraits(CvXMLLoadUtility* pXML)
 {
@@ -4315,6 +4384,7 @@ bool CvTraitInfo::read(CvXMLLoadUtility* pXML)
 	readObsolescenceAndHooks(pXML);
 	readAbilities(pXML);
 	readCivicRules(pXML);
+	readBuildingEffects(pXML);
 	readConditionalFreeTraits(pXML);
 	readFreePromotionSets(pXML);
 	readPlotYieldChanges(pXML);

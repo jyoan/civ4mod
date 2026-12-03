@@ -2414,4 +2414,13 @@
 		<Spanish>[ICON_BULLET]Can adopt a state [ICON_RELIGION]</Spanish>
 		<Japanese>[ICON_BULLET]&#22269;&#25945;&#12434;&#25505;&#29992;&#12391;&#12365;&#12427;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_NUKE_IMMUNE_BUILDINGS</Tag>
+		<English>[ICON_BULLET]Buildings are not destroyed by nuclear attacks</English>
+		<French>[ICON_BULLET]Buildings are not destroyed by nuclear attacks</French>
+		<German>[ICON_BULLET]Buildings are not destroyed by nuclear attacks</German>
+		<Italian>[ICON_BULLET]Buildings are not destroyed by nuclear attacks</Italian>
+		<Spanish>[ICON_BULLET]Buildings are not destroyed by nuclear attacks</Spanish>
+		<Japanese>[ICON_BULLET]&#26680;&#25915;&#25731;&#12391;&#24314;&#29289;&#12364;&#30772;&#22730;&#12373;&#12428;&#12394;&#12356;</Japanese>
+	</TEXT>
 </Civ4GameText>

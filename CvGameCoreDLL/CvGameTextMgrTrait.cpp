@@ -2174,6 +2174,39 @@ void CvGameTextMgr::parseTraitFeatureAndObsolescenceEffects(CvWStringBuffer& szH
 	}
 }
 
+// BuildingEffects (added by this mod): the lines of the buildings that the trait gives to all the cities or to the player, with the
+// text keys of the building help
+void CvGameTextMgr::parseTraitBuildingEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait)
+{
+	CvTraitInfo& kTrait = GC.getTraitInfo(eTrait);
+	CvWString szTempBuffer;
+
+	if (kTrait.getAnarchyModifier() == -100)
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_BUILDING_NO_ANARCHY"));
+	}
+	else if (kTrait.getAnarchyModifier() != 0)
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_BUILDING_ANARCHY_MOD", kTrait.getAnarchyModifier()));
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_BUILDING_ANARCHY_TIMER_MOD", kTrait.getAnarchyModifier()));
+	}
+
+	if (kTrait.getAirlift() > 0)
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_BUILDING_AIRLIFT", kTrait.getAirlift()));
+	}
+	appendTraitValueLine(szHelpString, "TXT_KEY_BUILDING_AIR_UNIT_CAPACITY", kTrait.getAirUnitCapacity());
+	appendTraitValueLine(szHelpString, "TXT_KEY_BUILDING_HURRY_ANGER_MOD", kTrait.getHurryAngerModifier());
+	appendTraitFlagLine(szHelpString, "TXT_KEY_PROJECT_ENABLES_NUKES", kTrait.isAllowsNukes());
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_NUKE_IMMUNE_BUILDINGS", kTrait.isNukeImmuneBuildings());
+
+	szTempBuffer.Format(L"%s  %c", NEWLINE, gDLL->getSymbolID(BULLET_CHAR));
+	if (kTrait.getGlobalSeaPlotYieldChangeArray() != NULL)
+	{
+		setYieldChangeHelp(szHelpString, szTempBuffer, L"", L" " + gDLL->getText("TXT_KEY_BUILDING_WATER_PLOTS_ALL_CITIES"), kTrait.getGlobalSeaPlotYieldChangeArray(), false, false);
+	}
+}
+
 // CivicRules (added by this mod): the lines of the civics that the trait gives to the player, with the text keys of the civic help
 void CvGameTextMgr::parseTraitCivicRuleEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait)
 {

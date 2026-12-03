@@ -1515,6 +1515,24 @@
 				<bStateReligion>1</bStateReligion>
 			</CivicRules>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_BUILDING_EFFECTS</Type>
+			<Description>TXT_KEY_TRAIT_TEST_BUILDING_EFFECTS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_BUILDING_EFFECTS_SHORT</ShortDescription>
+			<BuildingEffects>
+				<iAnarchyModifier>-50</iAnarchyModifier>
+				<iHurryAngerModifier>-50</iHurryAngerModifier>
+				<iAirUnitCapacity>4</iAirUnitCapacity>
+				<iAirlift>1</iAirlift>
+				<bAllowsNukes>1</bAllowsNukes>
+				<bNukeImmuneBuildings>1</bNukeImmuneBuildings>
+				<GlobalSeaPlotYieldChanges>
+					<iYield>1</iYield>
+					<iYield>0</iYield>
+					<iYield>1</iYield>
+				</GlobalSeaPlotYieldChanges>
+			</BuildingEffects>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

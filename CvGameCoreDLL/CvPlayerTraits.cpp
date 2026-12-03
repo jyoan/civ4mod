@@ -934,6 +934,27 @@ void CvPlayer::callTraitPythonHook(TraitTypes eTrait, TraitPythonHookTypes eHook
 
 // Abilities of the traits (added by this mod): what the techs do to the team (CvTeam::processTech), added (iChange 1) or
 // removed (-1) with the trait. The counts are of the team, so each player of a team that has the ability adds one
+// BuildingEffects (added by this mod): the player values that a building changes in CvPlayer::processBuilding, changed by the
+// trait the same way. The values per city (iHurryAngerModifier, iAirUnitCapacity, iAirlift) are summed by the city when it needs
+// them, and bNukeImmuneBuildings is read by CvPlot::nuke
+void CvPlayer::processTraitBuildingEffects(const CvTraitInfo& kTrait, int iChange)
+{
+	int iI;
+
+	changeAnarchyModifier(kTrait.getAnarchyModifier() * iChange);
+
+	for (iI = 0; iI < NUM_YIELD_TYPES; iI++)
+	{
+		changeSeaPlotYield((YieldTypes)iI, kTrait.getGlobalSeaPlotYieldChange(iI) * iChange);
+	}
+
+	// As the building: once the nukes are allowed, they stay allowed for everybody (CvGame::makeNukesValid)
+	if (kTrait.isAllowsNukes() && iChange > 0)
+	{
+		GC.getGameINLINE().makeNukesValid(true);
+	}
+}
+
 // CivicRules (added by this mod): the counts that a civic changes in CvPlayer::processCivics, changed by the trait the same way
 void CvPlayer::processTraitCivicRules(const CvTraitInfo& kTrait, int iChange)
 {

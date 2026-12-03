@@ -329,3 +329,9 @@
 - 真偽の 5 個をすべて 1（`bNoForeignTrade`・`bNoCorporations`・`bNoForeignCorporations`・`bNoNonStateReligionSpread`・`bStateReligion`）。
 - 確認: 志向の説明文に 5 行が出る、外国との交易路が作れなくなる（都市の交易路の一覧）、企業の効果が止まる、国教以外の宗教が広まらなくなる、社会制度自体は国教を許さない（`bStateReligion` 0）のに国教を選べる、別の宗教の社会制度に変えると全部戻る。
 
+## `TRAIT_TEST_BUILDING_EFFECTS`（検証用志向（建物の効果））
+
+- 2026-12-03。`BuildingEffects` の確認用（複製元なし）。検証用社会制度 `CIVIC_TEST` を採用している間だけ持つ（`FreeTraits`）。
+- `iAnarchyModifier` -50、`iHurryAngerModifier` -50、`iAirUnitCapacity` 4、`iAirlift` 1、`bAllowsNukes` 1、`bNukeImmuneBuildings` 1、`GlobalSeaPlotYieldChanges` は食料 +1・商業 +1。
+- 確認: 説明文に各行が出る、無政府期間が半分になる（別の社会制度に変える）、緊急生産の怒りの持続が半分になる、空軍基地のない都市にも空軍ユニットが 4 つ置ける（標準は 4 に足して 8）、空輸が空港のない都市から空港のない都市へできる（1 ターンに 1 ユニット）、核が最初から作れる（技術は必要）、核攻撃を受けても建物が壊れない、海タイルの食料と商業が全都市で +1、`CIVIC_TEST` をやめると消える。
+
