@@ -30,6 +30,8 @@
 ## 志向のタグのノードと旧名（2026-11-29）
 
 - 志向の Schema（`CIV4CivilizationsSchema.xml` の `TraitInfo`）は、分野ごとに見出しのコメント（`<!-- Golden ages -->` など）を入れて並べてある。
+- その前の `ElementType` の宣言も同じ見出し（`<!-- Trait tags: Golden ages -->`）で分けてある（2026-12-03）。先頭の `Child elements shared by ...` には、複数の見出しや文明・指導者の Info から使われる子要素（`iYield`・`BuildingClassType` など）を置く。新しいタグの宣言は該当する見出しの下に、子要素を親より先に書く。
+- 検証用の `TRAIT_TEST`（`CIV4TraitInfos.xml`）にも同じ見出しのコメントを入れてある。値を足すときは該当する見出しの下に置く（`TraitInfo` の直下のコメントは、DLL がタグ名で子要素を探すので読み込みに影響しない）。
 - この Mod 独自の関連するタグはノードにまとめた（`CvTraitInfo::readNodes`・`readNodes2`。getter と Python の名前は旧名のまま）。
 - 社会制度・建物などと同じ名前のタグはノードに入れず、同じ見出しの下でノードの隣に置く。
 - 旧名（`docs/test-log.md` や古いコメントに残る）と新しい書き方:
