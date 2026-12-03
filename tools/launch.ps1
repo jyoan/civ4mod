@@ -1,12 +1,18 @@
 # Starts Civ4 BtS(J) with the mod that build.bat deploys (MODNAME in build.bat).
 # Exit codes: 0 = launched, 1 = error, 2 = Civ4 is already running (not launched).
 # Never closes a running game; the new DLL only loads at startup.
+# With -EnglishBts "<English BtS folder>" it starts that English install instead (see tools\deploy_english.py).
+
+param([string]$EnglishBts = '')
 
 $ErrorActionPreference = 'Stop'
 
 $root = Split-Path -Parent $PSScriptRoot
 $bat = Join-Path $root 'build.bat'
 $exe = "C:\Program Files (x86)\CYBERFRONT\Sid Meier's Civilization 4(J)\Beyond the Sword(J)\Civ4BeyondSword.exe"
+if ($EnglishBts -ne '') {
+	$exe = Join-Path $EnglishBts 'Civ4BeyondSword.exe'
+}
 
 $line = Select-String -Path $bat -Pattern '^set "MODNAME=(.+)"' | Select-Object -First 1
 if ($null -eq $line) {
