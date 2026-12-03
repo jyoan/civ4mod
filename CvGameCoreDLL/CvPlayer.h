@@ -1695,6 +1695,7 @@ protected:
 	void processCivics(CivicTypes eCivic, int iChange);
 	void arrangeCivicSlots(CivicTypes* paeNewCivics) const;	// added by this mod: kept civics stay in their slots
 	void processTrait(TraitTypes eTrait, int iChange);
+	void processTraitAbilities(const CvTraitInfo& kTrait, int iChange);	// added by this mod: Abilities of the traits (what the techs do to the team)
 	void updateTraitDependents(std::vector<bool>& abObsoleteBuilding);
 
 	// for serialization

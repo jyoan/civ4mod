@@ -1261,6 +1261,50 @@
 		<element type="UnitClasses" minOccurs="0"/>
 		<element type="iAnarchyPercent" minOccurs="0"/>
 	</ElementType>
+	<ElementType name="bOpenBordersTrading" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bDefensivePactTrading" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bPermanentAllianceTrading" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bVassalStateTrading" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bMapTrading" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bTechTrading" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bGoldTrading" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bBridgeBuilding" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bIrrigation" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bIgnoreIrrigation" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bWaterWork" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bExtraWaterSeeFrom" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bRiverTrade" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iFeatureProductionModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="iExtraMoves" content="textOnly" dt:type="int"/>
+	<ElementType name="DomainExtraMove" content="eltOnly">
+		<element type="DomainType"/>
+		<element type="iExtraMoves"/>
+	</ElementType>
+	<ElementType name="DomainExtraMoves" content="eltOnly">
+		<element type="DomainExtraMove" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="bFlexible" content="textOnly" dt:type="boolean"/>
+	<ElementType name="CommerceFlexible" content="eltOnly">
+		<element type="bFlexible" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="Abilities" content="eltOnly">
+		<element type="bOpenBordersTrading" minOccurs="0"/>
+		<element type="bDefensivePactTrading" minOccurs="0"/>
+		<element type="bPermanentAllianceTrading" minOccurs="0"/>
+		<element type="bVassalStateTrading" minOccurs="0"/>
+		<element type="bMapTrading" minOccurs="0"/>
+		<element type="bTechTrading" minOccurs="0"/>
+		<element type="bGoldTrading" minOccurs="0"/>
+		<element type="bBridgeBuilding" minOccurs="0"/>
+		<element type="bIrrigation" minOccurs="0"/>
+		<element type="bIgnoreIrrigation" minOccurs="0"/>
+		<element type="bWaterWork" minOccurs="0"/>
+		<element type="bExtraWaterSeeFrom" minOccurs="0"/>
+		<element type="bRiverTrade" minOccurs="0"/>
+		<element type="iFeatureProductionModifier" minOccurs="0"/>
+		<element type="DomainExtraMoves" minOccurs="0"/>
+		<element type="CommerceFlexible" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="Reveal" content="eltOnly">
 		<element type="bWonderProduction" minOccurs="0"/>
 		<element type="bWarPlans" minOccurs="0"/>
@@ -1470,6 +1514,8 @@
 		<element type="NoTechProcesses" minOccurs="0"/>
 		<element type="Hurrys" minOccurs="0"/>
 		<element type="bLongCountCalendar" minOccurs="0"/>
+		<!-- Abilities of the techs (given to the team) -->
+		<element type="Abilities" minOccurs="0"/>
 		<!-- Units, experience and promotions -->
 		<element type="iUnitCostModifier" minOccurs="0"/>
 		<element type="iMilitaryProductionModifier" minOccurs="0"/>

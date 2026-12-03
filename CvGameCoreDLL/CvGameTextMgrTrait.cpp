@@ -2173,3 +2173,42 @@ void CvGameTextMgr::parseTraitFeatureAndObsolescenceEffects(CvWStringBuffer& szH
 		}
 	}
 }
+
+// Abilities (added by this mod): the lines of the techs that the trait gives to the team, with the text keys of the tech help
+void CvGameTextMgr::parseTraitAbilityEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait)
+{
+	CvTraitInfo& kTrait = GC.getTraitInfo(eTrait);
+	int iI;
+
+	for (iI = 0; iI < NUM_TRAIT_ABILITY_TYPES; iI++)
+	{
+		if (getTraitAbilityTextKey((TraitAbilityTypes)iI) != NULL)
+		{
+			appendTraitFlagLine(szHelpString, getTraitAbilityTextKey((TraitAbilityTypes)iI), kTrait.isAbility((TraitAbilityTypes)iI));
+		}
+	}
+
+	// RiverTrade has no text of its own: "Enables [trade] on Rivers", as the tech help
+	if (kTrait.isAbility(TRAIT_ABILITY_RIVER_TRADE))
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_MISC_ENABLES_ON_TERRAIN", gDLL->getSymbolID(TRADE_CHAR), gDLL->getText("TXT_KEY_MISC_RIVERS").GetCString()));
+	}
+
+	for (iI = 0; iI < NUM_DOMAIN_TYPES; iI++)
+	{
+		if (kTrait.getDomainExtraMoves(iI) != 0)
+		{
+			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_MISC_EXTRA_MOVES", kTrait.getDomainExtraMoves(iI), GC.getDomainInfo((DomainTypes)iI).getTextKeyWide()));
+		}
+	}
+
+	for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
+	{
+		if (kTrait.isCommerceFlexible(iI))
+		{
+			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_MISC_ADJUST_COMMERCE_RATE", GC.getCommerceInfo((CommerceTypes)iI).getChar()));
+		}
+	}
+
+	appendTraitValueLine(szHelpString, "TXT_KEY_FEATURE_PRODUCTION_MODIFIER", kTrait.getFeatureProductionModifier());
+}

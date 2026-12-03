@@ -315,3 +315,11 @@
 - 黄金期の % は省略（100・200・300）。
 - `iTributeDemandTurns` 5（標準の速度で 5 ターンに 1 回まで）。
 - 指導者は `CIVILIZATION_TEST` の指導者に入れてある
+## `TRAIT_TEST_ABILITIES`（検証用志向（能力））
+
+- 2026-12-03。`Abilities` の確認用（複製元なし）。検証用社会制度 `CIVIC_TEST` を採用している間だけ持つ（`FreeTraits`。やめると全部元に戻る）。
+- 真偽の 13 個をすべて 1（`bOpenBordersTrading`・`bDefensivePactTrading`・`bPermanentAllianceTrading`・`bVassalStateTrading`・`bMapTrading`・`bTechTrading`・`bGoldTrading`・`bBridgeBuilding`・`bIrrigation`・`bIgnoreIrrigation`・`bWaterWork`・`bExtraWaterSeeFrom`・`bRiverTrade`）。
+- `iFeatureProductionModifier` 50、`DomainExtraMoves` に海 +1、`CommerceFlexible` は文化だけ 1。
+- 確認: 説明文に各行が出る、外交画面で取引の項目が増える、海の移動力 +1、文化のスライダーを動かせる、森の伐採の生産 +50%、`CIVIC_TEST` をやめると消える。
+- 取引の項目は検証用技術（外交）（`TECH_TEST_DIPLOMACY`）が開始時に両文明にあるため、確認の前にコンソールで `import ct`・`ct.untech(0)`・`ct.untech(1)`（両文明から外す）を実行する
+

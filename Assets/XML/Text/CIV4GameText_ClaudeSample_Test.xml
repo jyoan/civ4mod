@@ -1389,4 +1389,22 @@
 		<Spanish>[ICON_BULLET]Forces Free Speech and Environmentalism as resolutions do, or stops forcing them</Spanish>
 		<Japanese>[ICON_BULLET]&#35328;&#35542;&#12398;&#33258;&#30001;&#12392;&#29872;&#22659;&#20445;&#35703;&#20027;&#32681;&#12434;&#27770;&#35696;&#12392;&#21516;&#12376;&#12424;&#12358;&#12395;&#24375;&#21046;&#12377;&#12427;&#65288;&#24375;&#21046;&#20013;&#12394;&#12425;&#35299;&#38500;&#12377;&#12427;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_ABILITIES</Tag>
+		<English>Test Trait (Abilities)</English>
+		<French>Test Trait (Abilities)</French>
+		<German>Test Trait (Abilities)</German>
+		<Italian>Test Trait (Abilities)</Italian>
+		<Spanish>Test Trait (Abilities)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#33021;&#21147;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_ABILITIES_SHORT</Tag>
+		<English>Abl</English>
+		<French>Abl</French>
+		<German>Abl</German>
+		<Italian>Abl</Italian>
+		<Spanish>Abl</Spanish>
+		<Japanese>&#33021;</Japanese>
+	</TEXT>
 </Civ4GameText>

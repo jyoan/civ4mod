@@ -5018,6 +5018,9 @@ struct StackPromotionSet
 
 // The XML tag of a trait hook ("PyOnGameStart"); the table is TRAIT_PYHOOK_LIST in CvEnums.h (added by this mod)
 const char* getTraitPythonHookTag(TraitPythonHookTypes eHook);
+// The XML tag and the text key (NULL if none) of a trait ability; the table is TRAIT_ABILITY_LIST in CvEnums.h (added by this mod)
+const char* getTraitAbilityTag(TraitAbilityTypes eAbility);
+const char* getTraitAbilityTextKey(TraitAbilityTypes eAbility);
 
 class CvTraitInfo :
 	public CvInfoBase
@@ -5410,6 +5413,11 @@ public:
 	bool isNoObsoleteBonus(int i) const;			// Exposed to Python
 	bool isBonusObsolescenceIgnored(int iBonus) const;	// added by this mod: bIgnoreBonusObsolescence or NoObsoleteBonuses
 	const TCHAR* getPythonHook(TraitPythonHookTypes eHook) const;	// the expression of PyOnGameStart etc., or an empty string
+	bool isAbility(TraitAbilityTypes eAbility) const;	// Abilities (added by this mod)
+	bool isAbilityByTag(const char* szTag) const;	// Exposed to Python: Abilities, by the XML tag ("bIrrigation")
+	int getDomainExtraMoves(int iDomain) const;	// Exposed to Python: Abilities/DomainExtraMoves (added by this mod)
+	bool isCommerceFlexible(int iCommerce) const;	// Exposed to Python: Abilities/CommerceFlexible (added by this mod)
+	int getFeatureProductionModifier() const;	// Exposed to Python: Abilities/iFeatureProductionModifier (added by this mod)
 	const TCHAR* getPythonHookByTag(const char* szTag) const;	// Exposed to Python: the same by the XML tag ("PyOnBeginTurn")
 	int getNumConditionalFreeTraits() const;		// Exposed to Python
 	int getConditionalFreeTraitType(int i) const;	// Exposed to Python
@@ -5447,6 +5455,7 @@ public:
 	void readCounterpartValues(CvXMLLoadUtility* pXML);	// added by this mod: a part of read()
 	void readNodes(CvXMLLoadUtility* pXML);	// added by this mod: a part of read() (the nodes of the tags)
 	void readNodes2(CvXMLLoadUtility* pXML);	// added by this mod: a part of read()
+	void readAbilities(CvXMLLoadUtility* pXML);	// added by this mod: a part of read() (the node Abilities)
 	bool readPass3();
 	void readUniqueUnits();							// added by this mod: after the units are loaded
 	void readFoundingVassalTypes();					// added by this mod: after the civilizations are loaded
@@ -5825,6 +5834,10 @@ protected:
 	std::vector<CvString> m_aszNoObsoleteBuildingClassTypes;	// read() keeps the types as strings until readPass3(),
 	std::vector<CvString> m_aszNoObsoleteSpecialBuildingTypes;	// because building classes are loaded after traits
 	CvString m_aszPythonHook[NUM_TRAIT_PYHOOK_TYPES];
+	bool m_abAbility[NUM_TRAIT_ABILITY_TYPES];	// added by this mod: Abilities
+	int m_aiDomainExtraMoves[NUM_DOMAIN_TYPES];	// added by this mod: Abilities/DomainExtraMoves
+	bool m_abCommerceFlexible[NUM_COMMERCE_TYPES];	// added by this mod: Abilities/CommerceFlexible
+	int m_iFeatureProductionModifier;	// added by this mod: Abilities/iFeatureProductionModifier
 	std::vector<ConditionalFreeTrait> m_aConditionalFreeTraits;
 	std::vector<CvString> m_aszConditionalFreeTraitTypes;	// read() keeps the types as strings until readPass3() (traits
 														// after this one, civics): 5 per item (trait, state religion, eras, civic)

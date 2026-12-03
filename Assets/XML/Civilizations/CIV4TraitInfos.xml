@@ -1470,6 +1470,39 @@
 			</FoundingOverlord>
 			<iTributeDemandTurns>5</iTributeDemandTurns>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_ABILITIES</Type>
+			<Description>TXT_KEY_TRAIT_TEST_ABILITIES</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_ABILITIES_SHORT</ShortDescription>
+			<Abilities>
+				<bOpenBordersTrading>1</bOpenBordersTrading>
+				<bDefensivePactTrading>1</bDefensivePactTrading>
+				<bPermanentAllianceTrading>1</bPermanentAllianceTrading>
+				<bVassalStateTrading>1</bVassalStateTrading>
+				<bMapTrading>1</bMapTrading>
+				<bTechTrading>1</bTechTrading>
+				<bGoldTrading>1</bGoldTrading>
+				<bBridgeBuilding>1</bBridgeBuilding>
+				<bIrrigation>1</bIrrigation>
+				<bIgnoreIrrigation>1</bIgnoreIrrigation>
+				<bWaterWork>1</bWaterWork>
+				<bExtraWaterSeeFrom>1</bExtraWaterSeeFrom>
+				<bRiverTrade>1</bRiverTrade>
+				<iFeatureProductionModifier>50</iFeatureProductionModifier>
+				<DomainExtraMoves>
+					<DomainExtraMove>
+						<DomainType>DOMAIN_SEA</DomainType>
+						<iExtraMoves>1</iExtraMoves>
+					</DomainExtraMove>
+				</DomainExtraMoves>
+				<CommerceFlexible>
+					<bFlexible>0</bFlexible>
+					<bFlexible>0</bFlexible>
+					<bFlexible>1</bFlexible>
+					<bFlexible>0</bFlexible>
+				</CommerceFlexible>
+			</Abilities>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

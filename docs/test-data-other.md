@@ -15,6 +15,7 @@
 - 採用すると首都に労働者（`PyOnAdopt`）、やめると資金 +20（`PyOnRevoke`）
 - 採用している間、検証用志向（大躍進）も得る（`FreeTraits`）。
 - 採用している間、決議とスパイによる社会制度の強制を受けない（`bNoForcedCivics`）
+- 採用している間、検証用志向（能力）も得る（`FreeTraits`）。
 
 ## `CIVIC_TEST_DESPOTISM`・`CIVIC_TEST_HEREDITARY_RULE`（検証用専制政治・検証用世襲統治）
 

@@ -274,4 +274,32 @@
 - `PyOnLastReligionClaimed` の名前: `pPlayer`・`eTrait`・`pCity`（聖地）・`eReligion`。
 - 例（聖地に大預言者）: `createUnits(pPlayer, 'UNITCLASS_PROPHET', 1, pCity.plot())`（偉人の誕生に数えないので、次の偉人に必要なポイントは増えない）。
 - 説明文 `TXT_KEY_TRAIT_CLAIM_LAST_RELIGION`。フックの効果は自動で出ないので `Help` に書く。
-- Python: `CvTraitInfo.isClaimLastReligion()`・`getPyOnLastReligionClaimed()`
+- Python: `CvTraitInfo.isClaimLastReligion()`・`getPythonHookByTag('PyOnLastReligionClaimed')`
+## `TraitInfo/Abilities`（技術の能力）
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-03。技術が持つ能力のうち、志向になかったものを 1 つのノードにまとめた。タグ名と書き方は `CIV4TechInfos.xml` と同じ（`CIV4TechnologiesSchema.xml` の技術のタグ）。
+- 技術の能力はチーム単位の数（`CvTeam` の `m_i...Count`）で、志向を得る・失うときに `CvPlayer::processTraitAbilities` が増減する（技術の `CvTeam::processTech` と同じ関数を呼ぶ）。同じチームの複数のプレイヤーが同じ能力を持てば、持つ人数だけ数が増える（1 人が失っても残る）。
+- 真偽のタグ（どれも省略可。1 で有効）:
+  - `bOpenBordersTrading`（相互通行条約の取引）
+  - `bDefensivePactTrading`（防衛協定）
+  - `bPermanentAllianceTrading`（永久同盟。ゲームオプション `GAMEOPTION_PERMANENT_ALLIANCES` も要る）
+  - `bVassalStateTrading`（属国の取引）
+  - `bMapTrading`（地図の取引）
+  - `bTechTrading`（技術の取引）
+  - `bGoldTrading`（資金の取引）
+  - `bBridgeBuilding`（川の上に道を作れる）
+  - `bIrrigation`（農地の灌漑が連鎖して広がる）
+  - `bIgnoreIrrigation`（水がなくても農地を作れる）
+  - `bWaterWork`（水上のタイルを使える）
+  - `bExtraWaterSeeFrom`（水上の視界 +1）
+  - `bRiverTrade`（河川で交易網がつながる）
+- `iFeatureProductionModifier`（労働者が森の伐採で得る生産の %。`CvPlayer::changeFeatureProductionModifier`。技術の同名のタグ）。
+- `DomainExtraMoves`（`DomainExtraMove` に `DomainType` と `iExtraMoves`。そのチームの領域ごとの追加の移動力。技術と同じ書き方）。
+- `CommerceFlexible`（`bFlexible` を商業の順（資金・研究・文化・諜報）に 4 つ。1 の商業のスライダーを調整できる。技術と同じ書き方）。
+- `TerrainTrades` は以前からのタグなので、ノードに移さずにそのまま（`TraitInfo/TerrainTrades`）。
+- 説明文は技術の説明のテキストキーを流用する（`TXT_KEY_MISC_ENABLES_...`・`TXT_KEY_MISC_EXTRA_MOVES`・`TXT_KEY_MISC_ADJUST_COMMERCE_RATE`・`TXT_KEY_FEATURE_PRODUCTION_MODIFIER`）。能力を足すときの手順は `CvEnums.h` の `TRAIT_ABILITY_LIST` のコメントのとおり（表に 1 行、Schema、`processTraitAbilities`、この項目）。
+- 技術が持つ `bMapCentering`・`bMapVisible` と、技術が最初に得たときの `FirstFreeUnitClass`・`FirstFreeTechs` は、一度きりの効果なのでこのノードには入れない（フックで書く）。
+- 志向を持つかどうかで能力が決まるので、AI も同じ規則で使う（取引の条件に `CvTeam` の `isOpenBordersTrading` などをそのまま使うため、AI 側の追加はない）。
+- Python: `CvTraitInfo.isAbilityByTag('bIrrigation')`・`getDomainExtraMoves(iDomain)`・`isCommerceFlexible(iCommerce)`・`getFeatureProductionModifier()`
+

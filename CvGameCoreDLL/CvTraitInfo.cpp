@@ -270,8 +270,23 @@ m_pabNoObsoleteBuildingClass(NULL),
 m_pabNoObsoleteSpecialBuilding(NULL),
 m_bIgnoreBonusObsolescence(false),
 m_pabNoObsoleteBonus(NULL),
-m_pabForbiddenCivic(NULL)
+m_pabForbiddenCivic(NULL),
+m_iFeatureProductionModifier(0)
 {
+	int iI;
+
+	for (iI = 0; iI < NUM_TRAIT_ABILITY_TYPES; iI++)
+	{
+		m_abAbility[iI] = false;
+	}
+	for (iI = 0; iI < NUM_DOMAIN_TYPES; iI++)
+	{
+		m_aiDomainExtraMoves[iI] = 0;
+	}
+	for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
+	{
+		m_abCommerceFlexible[iI] = false;
+	}
 }
 
 //------------------------------------------------------------------------------------------------------
@@ -2464,6 +2479,66 @@ const char* getTraitPythonHookTag(TraitPythonHookTypes eHook)
 	return aszTags[eHook];
 }
 
+// Abilities (added by this mod): what a tech does to the team, given by the trait (CvPlayer::processTraitAbilities)
+bool CvTraitInfo::isAbility(TraitAbilityTypes eAbility) const
+{
+	FAssertMsg(eAbility >= 0 && eAbility < NUM_TRAIT_ABILITY_TYPES, "Index out of bounds");
+	return m_abAbility[eAbility];
+}
+
+bool CvTraitInfo::isAbilityByTag(const char* szTag) const
+{
+	int iI;
+
+	for (iI = 0; iI < NUM_TRAIT_ABILITY_TYPES; iI++)
+	{
+		if (strcmp(getTraitAbilityTag((TraitAbilityTypes)iI), szTag) == 0)
+		{
+			return m_abAbility[iI];
+		}
+	}
+
+	FAssertMsg(false, "Unknown trait ability");
+	return false;
+}
+
+int CvTraitInfo::getDomainExtraMoves(int iDomain) const
+{
+	FAssertMsg(iDomain >= 0 && iDomain < NUM_DOMAIN_TYPES, "Index out of bounds");
+	return m_aiDomainExtraMoves[iDomain];
+}
+
+bool CvTraitInfo::isCommerceFlexible(int iCommerce) const
+{
+	FAssertMsg(iCommerce >= 0 && iCommerce < NUM_COMMERCE_TYPES, "Index out of bounds");
+	return m_abCommerceFlexible[iCommerce];
+}
+
+int CvTraitInfo::getFeatureProductionModifier() const
+{
+	return m_iFeatureProductionModifier;
+}
+
+const char* getTraitAbilityTag(TraitAbilityTypes eAbility)
+{
+#define TRAIT_ABILITY_TAG(eName, szTag, szTextKey) szTag,
+	static const char* const aszTags[NUM_TRAIT_ABILITY_TYPES] = { TRAIT_ABILITY_LIST(TRAIT_ABILITY_TAG) };
+#undef TRAIT_ABILITY_TAG
+
+	FAssertMsg(eAbility >= 0 && eAbility < NUM_TRAIT_ABILITY_TYPES, "Index out of bounds");
+	return aszTags[eAbility];
+}
+
+const char* getTraitAbilityTextKey(TraitAbilityTypes eAbility)
+{
+#define TRAIT_ABILITY_TEXT_KEY(eName, szTag, szTextKey) szTextKey,
+	static const char* const aszTextKeys[NUM_TRAIT_ABILITY_TYPES] = { TRAIT_ABILITY_LIST(TRAIT_ABILITY_TEXT_KEY) };
+#undef TRAIT_ABILITY_TEXT_KEY
+
+	FAssertMsg(eAbility >= 0 && eAbility < NUM_TRAIT_ABILITY_TYPES, "Index out of bounds");
+	return aszTextKeys[eAbility];
+}
+
 // ConditionalFreeTraits (added by this mod): the traits the player has while the conditions hold
 int CvTraitInfo::getNumConditionalFreeTraits() const
 {
@@ -3495,6 +3570,45 @@ void CvTraitInfo::readObsolescenceAndHooks(CvXMLLoadUtility* pXML)
 	}
 }
 
+// The part of read() for the node Abilities (added by this mod): the tags of the techs that the trait gives to the team,
+// in the format of CIV4TechInfos.xml (DomainExtraMoves, CommerceFlexible)
+void CvTraitInfo::readAbilities(CvXMLLoadUtility* pXML)
+{
+	int* piDomainExtraMoves = NULL;
+	bool* pabCommerceFlexible = NULL;
+	int iI;
+
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Abilities"))
+	{
+		for (iI = 0; iI < NUM_TRAIT_ABILITY_TYPES; iI++)
+		{
+			pXML->GetChildXmlValByName(&m_abAbility[iI], getTraitAbilityTag((TraitAbilityTypes)iI));
+		}
+
+		pXML->GetChildXmlValByName(&m_iFeatureProductionModifier, "iFeatureProductionModifier");
+
+		pXML->SetVariableListTagPair(&piDomainExtraMoves, "DomainExtraMoves", sizeof(GC.getDomainInfo((DomainTypes)0)), NUM_DOMAIN_TYPES);
+		for (iI = 0; iI < NUM_DOMAIN_TYPES; iI++)
+		{
+			m_aiDomainExtraMoves[iI] = piDomainExtraMoves[iI];
+		}
+		SAFE_DELETE_ARRAY(piDomainExtraMoves);
+
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CommerceFlexible"))
+		{
+			pXML->SetCommerce(&pabCommerceFlexible);
+			for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
+			{
+				m_abCommerceFlexible[iI] = pabCommerceFlexible[iI];
+			}
+			SAFE_DELETE_ARRAY(pabCommerceFlexible);
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+}
+
 // The part of read() for ConditionalFreeTraits (added by this mod)
 void CvTraitInfo::readConditionalFreeTraits(CvXMLLoadUtility* pXML)
 {
@@ -4136,6 +4250,7 @@ bool CvTraitInfo::read(CvXMLLoadUtility* pXML)
 	readYieldAndUnitArrays(pXML);
 	readFeatureRoutes(pXML);
 	readObsolescenceAndHooks(pXML);
+	readAbilities(pXML);
 	readConditionalFreeTraits(pXML);
 	readFreePromotionSets(pXML);
 	readPlotYieldChanges(pXML);

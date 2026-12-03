@@ -932,6 +932,86 @@ void CvPlayer::callTraitPythonHook(TraitTypes eTrait, TraitPythonHookTypes eHook
 	}
 }
 
+// Abilities of the traits (added by this mod): what the techs do to the team (CvTeam::processTech), added (iChange 1) or
+// removed (-1) with the trait. The counts are of the team, so each player of a team that has the ability adds one
+void CvPlayer::processTraitAbilities(const CvTraitInfo& kTrait, int iChange)
+{
+	CvTeam& kTeam = GET_TEAM(getTeam());
+	int iI;
+
+	for (iI = 0; iI < NUM_TRAIT_ABILITY_TYPES; iI++)
+	{
+		if (!kTrait.isAbility((TraitAbilityTypes)iI))
+		{
+			continue;
+		}
+
+		switch ((TraitAbilityTypes)iI)
+		{
+		case TRAIT_ABILITY_OPEN_BORDERS_TRADING:
+			kTeam.changeOpenBordersTradingCount(iChange);
+			break;
+		case TRAIT_ABILITY_DEFENSIVE_PACT_TRADING:
+			kTeam.changeDefensivePactTradingCount(iChange);
+			break;
+		case TRAIT_ABILITY_PERMANENT_ALLIANCE_TRADING:
+			kTeam.changePermanentAllianceTradingCount(iChange);
+			break;
+		case TRAIT_ABILITY_VASSAL_STATE_TRADING:
+			kTeam.changeVassalTradingCount(iChange);
+			break;
+		case TRAIT_ABILITY_MAP_TRADING:
+			kTeam.changeMapTradingCount(iChange);
+			break;
+		case TRAIT_ABILITY_TECH_TRADING:
+			kTeam.changeTechTradingCount(iChange);
+			break;
+		case TRAIT_ABILITY_GOLD_TRADING:
+			kTeam.changeGoldTradingCount(iChange);
+			break;
+		case TRAIT_ABILITY_BRIDGE_BUILDING:
+			kTeam.changeBridgeBuildingCount(iChange);
+			break;
+		case TRAIT_ABILITY_IRRIGATION:
+			kTeam.changeIrrigationCount(iChange);
+			break;
+		case TRAIT_ABILITY_IGNORE_IRRIGATION:
+			kTeam.changeIgnoreIrrigationCount(iChange);
+			break;
+		case TRAIT_ABILITY_WATER_WORK:
+			kTeam.changeWaterWorkCount(iChange);
+			break;
+		case TRAIT_ABILITY_EXTRA_WATER_SEE_FROM:
+			kTeam.changeExtraWaterSeeFromCount(iChange);
+			break;
+		case TRAIT_ABILITY_RIVER_TRADE:
+			kTeam.changeRiverTradeCount(iChange);
+			break;
+		default:
+			FAssertMsg(false, "A trait ability without its effect in processTraitAbilities");
+			break;
+		}
+	}
+
+	for (iI = 0; iI < NUM_DOMAIN_TYPES; iI++)
+	{
+		if (kTrait.getDomainExtraMoves(iI) != 0)
+		{
+			kTeam.changeExtraMoves((DomainTypes)iI, kTrait.getDomainExtraMoves(iI) * iChange);
+		}
+	}
+
+	for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
+	{
+		if (kTrait.isCommerceFlexible(iI))
+		{
+			kTeam.changeCommerceFlexibleCount((CommerceTypes)iI, iChange);
+		}
+	}
+
+	changeFeatureProductionModifier(kTrait.getFeatureProductionModifier() * iChange);
+}
+
 bool CvPlayer::hasPrereqAndCivics(BuildingTypes eBuilding) const
 {
 	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);

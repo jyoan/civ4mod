@@ -226,3 +226,5 @@
 - 2026-11-29: 文明・指導者を選ぶ画面の志向の一覧が、ゲームオプションに関係なく XML のまますべて出ることを確認した（連動させると前回のゲームのオプションの状態が出たので戻した）
 - 2026-11-30: 国家遺産の数（`NationalWonderMaxChanges`。紫禁城を 3 つ）、他国の首都だった都市の生産（`FormerCapitalBuildingProductionModifiers`）、奪われた都市への攻撃（`ConditionalCombat/iConqueredCityAttack`）、解放の見返り（`Liberation`。大将軍と態度。都市圏に敵ユニットがいると解放先なしになることも）をゲーム内で確認した
 - 2026-12-03: unit iCostGrowthPercent / CostGrowthUnitClasses (test school A and B: the cost went from 16 to 24 after building one, compounding x1.5); confirmed in game
+- 2026-12-03: 志向の Python フックの表化・`CvTraitHookArgs`・`CvHookUtils.py` の分割のあと、`PyOnImprovementChanged`（`CIVIC_TEST` が必要）を含む既存のフックがすべて動くことを確認した
+- 2026-12-03: 志向の `Abilities`（技術の能力。`TRAIT_TEST_ABILITIES`）。`ct.untech` で外交技術を外した状態で `CIVIC_TEST` を採用すると取引の項目が出ること、動作に問題がないことを確認した。解禁した取引の項目が消えても、結んだ国境開放と毎ターンの金銭の取引は続く

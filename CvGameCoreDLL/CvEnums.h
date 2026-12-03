@@ -2839,6 +2839,34 @@ enum TraitPythonHookTypes
 	NUM_TRAIT_PYHOOK_TYPES
 };
 
+// The abilities of the techs that a trait can give (TraitInfo/Abilities; added by this mod): the team gets them as it gets
+// them from a tech (CvPlayer::processTraitAbilities). One entry per ability: the end of the TRAIT_ABILITY_ name, the XML tag
+// and the text key of the line of the help (NULL: written in code). To add one: add a line here (at the end), the element
+// in CIV4CivilizationsSchema.xml, the call in CvPlayer::processTraitAbilities, and the docs.
+#define TRAIT_ABILITY_LIST(X) \
+	X(OPEN_BORDERS_TRADING, "bOpenBordersTrading", "TXT_KEY_MISC_ENABLES_OPEN_BORDERS") \
+	X(DEFENSIVE_PACT_TRADING, "bDefensivePactTrading", "TXT_KEY_MISC_ENABLES_DEFENSIVE_PACTS") \
+	X(PERMANENT_ALLIANCE_TRADING, "bPermanentAllianceTrading", "TXT_KEY_MISC_ENABLES_PERM_ALLIANCES") \
+	X(VASSAL_STATE_TRADING, "bVassalStateTrading", "TXT_KEY_MISC_ENABLES_VASSAL_STATES") \
+	X(MAP_TRADING, "bMapTrading", "TXT_KEY_MISC_ENABLES_MAP_TRADING") \
+	X(TECH_TRADING, "bTechTrading", "TXT_KEY_MISC_ENABLES_TECH_TRADING") \
+	X(GOLD_TRADING, "bGoldTrading", "TXT_KEY_MISC_ENABLES_GOLD_TRADING") \
+	X(BRIDGE_BUILDING, "bBridgeBuilding", "TXT_KEY_MISC_ENABLES_BRIDGE_BUILDING") \
+	X(IRRIGATION, "bIrrigation", "TXT_KEY_MISC_SPREAD_IRRIGATION") \
+	X(IGNORE_IRRIGATION, "bIgnoreIrrigation", "TXT_KEY_MISC_IRRIGATION_ANYWHERE") \
+	X(WATER_WORK, "bWaterWork", "TXT_KEY_MISC_WATER_WORK") \
+	X(EXTRA_WATER_SEE_FROM, "bExtraWaterSeeFrom", "TXT_KEY_UNIT_EXTRA_SIGHT") \
+	X(RIVER_TRADE, "bRiverTrade", NULL)
+
+enum TraitAbilityTypes
+{
+#define TRAIT_ABILITY_ENUM(eName, szTag, szTextKey) TRAIT_ABILITY_##eName,
+	TRAIT_ABILITY_LIST(TRAIT_ABILITY_ENUM)
+#undef TRAIT_ABILITY_ENUM
+
+	NUM_TRAIT_ABILITY_TYPES
+};
+
 // Kinds of plots of ExplorationRewards of the traits (added by this mod): see CvPlayer::getExplorePlotType. The names are
 // the values of <ExplorePlotType> in the XML
 enum ExplorePlotTypes
