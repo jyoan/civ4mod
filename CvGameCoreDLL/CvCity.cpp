@@ -13192,6 +13192,9 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 
 			pUnit->finishMoves();
 
+			// for iCostGrowthPercent of the units (added by this mod)
+			GET_PLAYER(getOwnerINLINE()).changeUnitClassTrained((UnitClassTypes)GC.getUnitInfo(eTrainUnit).getUnitClassType(), 1);
+
 			addProductionExperience(pUnit);
 
 			// iExperience of Hurrys of the traits (added by this mod): the first such unit completed after the hurry

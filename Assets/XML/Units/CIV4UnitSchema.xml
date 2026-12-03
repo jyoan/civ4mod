@@ -401,6 +401,10 @@
 	<ElementType name="iPillageChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iUpgradeDiscount" content="textOnly" dt:type="int"/>
 	<ElementType name="iGreatWorkOccupationTurns" content="textOnly" dt:type="int"/>
+	<ElementType name="iCostGrowthPercent" content="textOnly" dt:type="int"/>
+	<ElementType name="CostGrowthUnitClasses" content="eltOnly">
+		<element type="UnitClassType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="iExperiencePercent" content="textOnly" dt:type="int"/>
 	<ElementType name="bTerrainNative" content="textOnly" dt:type="boolean"/>
 	<ElementType name="TerrainNative" content="eltOnly">
@@ -796,6 +800,8 @@
 		<element type="iStationedAttitudeChange" minOccurs="0"/>
 		<element type="iUpgradeDiscount" minOccurs="0"/>
 		<element type="iGreatWorkOccupationTurns" minOccurs="0"/>
+		<element type="iCostGrowthPercent" minOccurs="0"/>
+		<element type="CostGrowthUnitClasses" minOccurs="0"/>
 	</ElementType>
 
 	<ElementType name="UnitInfos" content="eltOnly">

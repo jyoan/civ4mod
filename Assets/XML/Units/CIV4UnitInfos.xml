@@ -25006,6 +25006,11 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<iCostGrowthPercent>50</iCostGrowthPercent>
+			<CostGrowthUnitClasses>
+				<UnitClassType>UNITCLASS_TEST_SCHOOL_A</UnitClassType>
+				<UnitClassType>UNITCLASS_TEST_SCHOOL_B</UnitClassType>
+			</CostGrowthUnitClasses>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_TEST_SCHOOL_B</Class>
@@ -25187,6 +25192,11 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<iCostGrowthPercent>50</iCostGrowthPercent>
+			<CostGrowthUnitClasses>
+				<UnitClassType>UNITCLASS_TEST_SCHOOL_A</UnitClassType>
+				<UnitClassType>UNITCLASS_TEST_SCHOOL_B</UnitClassType>
+			</CostGrowthUnitClasses>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_WORKER</Class>

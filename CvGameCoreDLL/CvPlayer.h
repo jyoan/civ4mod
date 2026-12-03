@@ -1076,6 +1076,8 @@ public:
 	int getUnitClassCount(UnitClassTypes eIndex) const;																								// Exposed to Python
 	bool isUnitClassMaxedOut(UnitClassTypes eIndex, int iExtra = 0) const;														// Exposed to Python
 	void changeUnitClassCount(UnitClassTypes eIndex, int iChange);
+	int getUnitClassTrained(UnitClassTypes eIndex) const;	// units of the class completed in the cities (added by this mod)
+	void changeUnitClassTrained(UnitClassTypes eIndex, int iChange);
 	int getUnitClassMaking(UnitClassTypes eIndex) const;																							// Exposed to Python
 	void changeUnitClassMaking(UnitClassTypes eIndex, int iChange);
 	int getUnitClassCountPlusMaking(UnitClassTypes eIndex) const;																			// Exposed to Python
@@ -1591,6 +1593,7 @@ protected:
 	int* m_paiFeatureHappiness;
 	int* m_paiUnitClassCount;
 	int* m_paiUnitClassMaking;
+	int* m_paiUnitClassTrained;	// added by this mod
 	int* m_paiBuildingClassCount;
 	int* m_paiBuildingClassMaking;
 	int* m_paiHurryCount;

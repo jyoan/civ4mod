@@ -1348,6 +1348,8 @@ public:
 	int getStationedAttitudeChange() const;				// Exposed to Python (iStationedAttitudeChange, added by this mod)
 	int getUpgradeDiscount() const;				// Exposed to Python (iUpgradeDiscount, added by this mod)
 	int getGreatWorkOccupationTurns() const;	// Exposed to Python (iGreatWorkOccupationTurns, added by this mod)
+	int getCostGrowthPercent() const;	// Exposed to Python (iCostGrowthPercent, added by this mod)
+	const std::vector<int>& getCostGrowthUnitClassesVector() const;
 	int getPrereqPopulation() const;				// Exposed to Python
 	int getPrereqCultureLevel() const;				// Exposed to Python
 	int getNumPrereqOrTerrains() const;				// Exposed to Python
@@ -1562,6 +1564,8 @@ protected:
 	int m_iStationedAttitudeChange;	// added by this mod
 	int m_iUpgradeDiscount;	// added by this mod
 	int m_iGreatWorkOccupationTurns;	// added by this mod
+	int m_iCostGrowthPercent;	// added by this mod
+	std::vector<int> m_aiCostGrowthUnitClasses;	// [unit class], added by this mod
 	int m_iPrereqCultureLevel;	// added by this mod
 	std::vector<int> m_aiBonusAffinity;	// [bonus], empty when not set (added by this mod)
 	CvString m_szPyOnCreated;	// added by this mod
