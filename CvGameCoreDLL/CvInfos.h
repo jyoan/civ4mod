@@ -5099,6 +5099,7 @@ public:
 	int getFoundingVassalLeader() const;			// Exposed to Python: NO_LEADER = chosen by the game
 	int getFoundingVassalHandicap() const;			// Exposed to Python: NO_HANDICAP = the difficulty of the game
 	int getFoundingVassalRange() const;				// Exposed to Python
+	bool isFoundingVassalTechCostMember() const;	// Exposed to Python: FoundingVassal/bTechCostMember
 	int getNumFoundingVassalCivilizations() const;	// Exposed to Python: FoundingVassal/CivilizationTypes, the candidates
 	int getFoundingVassalCivilizations(int i) const;	// Exposed to Python
 	const std::vector<int>& getFoundingVassalCivilizationsVector() const;	// added by this mod
@@ -5545,6 +5546,7 @@ protected:
 	int m_iFoundingVassalLeader;
 	int m_iFoundingVassalHandicap;
 	int m_iFoundingVassalRange;
+	bool m_bFoundingVassalTechCostMember;
 	CvString m_szFoundingVassalCivilization;	// read() keeps the types as strings until readPass3() (loaded after the traits)
 	CvString m_szFoundingVassalLeader;
 	CvString m_szFoundingVassalHandicap;

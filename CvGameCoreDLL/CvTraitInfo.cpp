@@ -86,6 +86,7 @@ m_iFoundingVassalCivilization(NO_CIVILIZATION),
 m_iFoundingVassalLeader(NO_LEADER),
 m_iFoundingVassalHandicap(NO_HANDICAP),
 m_iFoundingVassalRange(0),
+m_bFoundingVassalTechCostMember(false),
 m_bFoundingOverlord(false),
 m_iFoundingOverlordCivilization(NO_CIVILIZATION),
 m_iFoundingOverlordLeader(NO_LEADER),
@@ -714,6 +715,13 @@ int CvTraitInfo::getFoundingVassalHandicap() const
 int CvTraitInfo::getFoundingVassalRange() const
 {
 	return m_iFoundingVassalRange;
+}
+
+// FoundingVassal/bTechCostMember (added by this mod): the joined AI counts as a member of the team for the research cost
+// (TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER, CvTeam::getResearchCost), as in any permanent alliance
+bool CvTraitInfo::isFoundingVassalTechCostMember() const
+{
+	return m_bFoundingVassalTechCostMember;
 }
 
 // FoundingVassal/CivilizationTypes (added by this mod): the civilization is chosen at random among these (the ones no player
@@ -3290,6 +3298,7 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 	// FoundingVassal: the types stay strings until readPass3(). iRange: 5 when not set
 	m_bFoundingVassal = false;
 	m_iFoundingVassalRange = 0;
+	m_bFoundingVassalTechCostMember = false;
 	m_szFoundingVassalCivilization.clear();
 	m_szFoundingVassalLeader.clear();
 	m_szFoundingVassalHandicap.clear();
@@ -3302,6 +3311,7 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(m_szFoundingVassalHandicap, "HandicapType");
 		pXML->GetChildXmlValByName(&m_iFoundingVassalRange, "iRange", 5);
 		readTypeList(pXML, "CivilizationTypes", m_aszFoundingVassalCivilizations);
+		pXML->GetChildXmlValByName(&m_bFoundingVassalTechCostMember, "bTechCostMember");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 

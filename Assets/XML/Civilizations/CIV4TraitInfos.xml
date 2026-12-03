@@ -1393,6 +1393,7 @@
 					<CivilizationType>CIVILIZATION_TEST_AI</CivilizationType>
 					<CivilizationType>CIVILIZATION_CELT</CivilizationType>
 				</CivilizationTypes>
+				<bTechCostMember>1</bTechCostMember>
 			</FoundingVassal>
 		</TraitInfo>
 		<TraitInfo>

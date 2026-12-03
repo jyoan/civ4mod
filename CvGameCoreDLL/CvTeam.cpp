@@ -2601,9 +2601,21 @@ int CvTeam::getResearchCost(TechTypes eTech) const
 	iCost *= GC.getEraInfo(GC.getGameINLINE().getStartEra()).getResearchPercent();
 	iCost /= 100;
 
-	// The members that joined by FoundingVassal of the traits do not count (added by this mod)
+	// The members that joined by FoundingVassal of the traits do not count (added by this mod), unless a member that did not
+	// join that way has a trait with FoundingVassal/bTechCostMember
 	int iCostMembers = getNumMembers();
-	for (int iMember = 0; iMember < MAX_PLAYERS; iMember++)
+	bool bVassalsCount = false;
+	int iMember;
+	for (iMember = 0; iMember < MAX_PLAYERS; iMember++)
+	{
+		if (GET_PLAYER((PlayerTypes)iMember).getTeam() == getID() && !GET_PLAYER((PlayerTypes)iMember).isFoundingVassal()
+			&& GET_PLAYER((PlayerTypes)iMember).hasTraitFlag(&CvTraitInfo::isFoundingVassalTechCostMember))
+		{
+			bVassalsCount = true;
+			break;
+		}
+	}
+	for (iMember = 0; !bVassalsCount && iMember < MAX_PLAYERS; iMember++)
 	{
 		if (GET_PLAYER((PlayerTypes)iMember).getTeam() == getID() && GET_PLAYER((PlayerTypes)iMember).isFoundingVassal())
 		{
