@@ -58,6 +58,9 @@ copy /y "%DLL%" "%ASSETS%\CvGameCoreDLL.dll" >nul || goto fail
 echo.
 echo Build succeeded: %ASSETS%\CvGameCoreDLL.dll
 
+rem Keep the DLL and its .pdb of every build for tools\crashdump.py (symbols\, ignored by git).
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\save_symbols.ps1" -Dll "%DLL%" || echo WARNING: tools\save_symbols.ps1 failed; the symbols of this build are not kept.
+
 rem Check the names the XML and Python refer to, and the format of the sources.
 rem The errors are reported but do not stop the deploy.
 "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\check_refs.ps1" -Bts "%BTS%" || echo WARNING: tools\check_refs.ps1 found errors, see above. Deploying anyway.

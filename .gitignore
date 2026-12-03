@@ -33,3 +33,6 @@ __pycache__/
 /art-src/specialist-cityscreen/
 /art-src/unit-specialist-samples/
 /art-src/spell-buttons/
+
+# DLL and .pdb of every build, for tools/crashdump.py (tools/save_symbols.ps1)
+/symbols/

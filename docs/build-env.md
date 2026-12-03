@@ -39,6 +39,14 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
 - `Mods\` は Users に書き込み権限があるので、管理者権限なしで配置できる（VirtualStore へのリダイレクトも起きない）
 - `<BTS>\Assets\CvGameCoreDLL.dll` は製品版 DLL。上書きしない。`<BTS>\CvGameCoreDLL\` はインストール済みの SDK で、リポジトリの `2b1bf36` と同一
 
+## クラッシュの分析
+
+- ビルドが成功するたびに、`tools\save_symbols.ps1` が DLL と `.pdb` を `symbols\<日時>_<PE のタイムスタンプ>\` に保存する（git の対象外、新しい 40 個だけ残す）。`build.txt` にブランチとコミット（`CvGameCoreDLL` に未コミットの変更があればその旨）
+- Civ4 が強制終了したら `python -I tools\crashdump.py`（引数なしで `%LOCALAPPDATA%\CrashDumps` の最新の `Civ4BeyondSword.exe.*.dmp`）。例外の種類・レジスタ・落ちた関数とソースの行・呼び出しの流れを出す
+- シンボルはダンプに記録された DLL のタイムスタンプで `symbols\` から選ぶ。見つからなければ `CvGameCoreDLL\Release` を使って警告を出す（再ビルドでコードの位置がずれるので、関数名が違うことがある）
+- 呼び出しの流れはスタックの走査（call 命令の直後のアドレスだけ）なので、古い値が少し混じる。デバッガは不要（Windows の `dbghelp.dll` を使う）
+- ゲームのログ（`PythonErr.log` など）には DLL のクラッシュは残らない
+
 ## ツールチェーン（MSVC 7.1 固定）
 
 | ツール | 場所 | 備考 |
