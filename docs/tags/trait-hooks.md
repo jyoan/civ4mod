@@ -69,7 +69,10 @@
 - `PyOnWarDeclared` は戦争が始まった後（`CvTeam::declareWar` の `changeWar` の後。`CvTeam::doWarPeaceTraitPythonHooks`）に両方のチームのプレイヤーについて呼び、名前は `pPlayer`・`eTrait`・`iOtherTeam`・`bAggressor`（宣戦した側なら 1。防衛協定や属国で参戦したチームも宣戦した側になる）。
 - `PyOnPeaceMade` は講和した後（`CvTeam::makePeace`）に両方のチームのプレイヤーについて呼び、名前は `pPlayer`・`eTrait`・`iOtherTeam`。
 - `PyOnEraChanged` は新しい時代に入った後（`CvPlayer::setCurrentEra`。後の時代の技術を得ると時代を飛ばすことがある。開始時の時代では呼ばない）で、名前は `pPlayer`・`eTrait`・`eEra`・`iOldEra`。
-- DLL では、引数が整数だけのフックは `CvPlayer::doTraitPythonHookInts`、共通部分は `callTraitPythonHook`（ユニット・都市・整数の並び）。
+- DLL では `CvPlayer::doTraitPythonHook(eHook)`（引数なし）か `doTraitPythonHook(eHook, CvTraitHookArgs().addCity(pCity).addInt(eX))`（引数を順に足す。都市・ユニット・マップ上の位置・整数）で呼ぶ。1 つの志向にだけ呼ぶ共通部分は `callTraitPythonHook`。
+- Python では `CvTraitInterface.py` の `onTraitHook` が式を評価する。DLL がフックのタグ・式・`pPlayer`・`eTrait`・引数を渡し、引数の名前は同じファイルの `HOOK_ARGUMENTS` の表で決まる（式の中の名前は 2026-12-03 の前と同じ。ただし `argsList` と、`PyOnImprovementChanged` の `iX`・`iY` は見えなくなった（`pPlot` を使う）。式は `CvHookUtils` の名前と引数を 1 つの名前空間に入れて評価するので、式の中の lambda や内包表記からも引数が見える。`pPlot` などの Cy 型の引数は式が終わると DLL が解放するので、保存しない）。
+- Python から式を引くには `CvTraitInfo.getPythonHookByTag('PyOnBeginTurn')`（旧 `getPyOnBeginTurn` などの getter は削除した）。
+- **フックを足す手順**（2026-12-03 に表にした）: `CvEnums.h` の `TRAIT_PYHOOK_LIST` に 1 行（末尾）、`CvTraitInterface.py` の `HOOK_ARGUMENTS` に 1 行、`CIV4CivilizationsSchema.xml` の `ElementType` と `TraitInfo` の `element`、呼ぶ場所で `doTraitPythonHook`、この docs に項目。読み込みと名前の表は自動で増える。
 - **志向のカウンター**（2026-11-23）: プレイヤーごと・志向ごとの整数（`CvPlayer::m_paiTraitCounter`、セーブに保存、`uiFlag=19`。古いセーブは 0）。
 - DLL は使わず、フックの式で数えるためのもの。
 - 志向を失っても残る。

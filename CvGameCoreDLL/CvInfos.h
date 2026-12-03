@@ -5016,6 +5016,9 @@ struct StackPromotionSet
 	StackPromotionSet() : bStackUnitsToo(false) {}
 };
 
+// The XML tag of a trait hook ("PyOnGameStart"); the table is TRAIT_PYHOOK_LIST in CvEnums.h (added by this mod)
+const char* getTraitPythonHookTag(TraitPythonHookTypes eHook);
+
 class CvTraitInfo :
 	public CvInfoBase
 {
@@ -5406,35 +5409,8 @@ public:
 	bool isIgnoreBonusObsolescence() const;		// Exposed to Python
 	bool isNoObsoleteBonus(int i) const;			// Exposed to Python
 	bool isBonusObsolescenceIgnored(int iBonus) const;	// added by this mod: bIgnoreBonusObsolescence or NoObsoleteBonuses
-	const TCHAR* getPythonHook(TraitPythonHookTypes eHook) const;
-	const TCHAR* getPyOnGameStart() const;			// Exposed to Python
-	const TCHAR* getPyOnBeginTurn() const;			// Exposed to Python
-	const TCHAR* getPyOnCityFounded() const;		// Exposed to Python
-	const TCHAR* getPyOnCityAcquired() const;		// Exposed to Python
-	const TCHAR* getPyOnCorporationFounded() const;	// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnCityLost() const;			// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnBuildingBuilt() const;		// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnReligionFounded() const;	// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnGained() const;			// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnLost() const;				// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnTechAcquired() const;		// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnGreatPersonBorn() const;	// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnGoldenAgeStart() const;	// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnGoldenAgeEnd() const;		// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnWarDeclared() const;		// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnPeaceMade() const;			// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnEraChanged() const;		// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnFirstContact() const;		// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnProjectBuilt() const;		// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnVassalGained() const;		// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnReligionSpread() const;	// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnCivicChanged() const;		// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnCircumnavigated() const;	// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnOtherCityFounded() const;	// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnPlayerEliminated() const;	// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnImprovementChanged() const;	// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnLastReligionClaimed() const;	// Exposed to Python (added by this mod)
-	const TCHAR* getPyOnOtherReligionFounded() const;	// Exposed to Python (added by this mod)
+	const TCHAR* getPythonHook(TraitPythonHookTypes eHook) const;	// the expression of PyOnGameStart etc., or an empty string
+	const TCHAR* getPythonHookByTag(const char* szTag) const;	// Exposed to Python: the same by the XML tag ("PyOnBeginTurn")
 	int getNumConditionalFreeTraits() const;		// Exposed to Python
 	int getConditionalFreeTraitType(int i) const;	// Exposed to Python
 	const ConditionalFreeTrait& getConditionalFreeTrait(int i) const;

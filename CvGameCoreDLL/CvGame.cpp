@@ -5636,7 +5636,7 @@ void CvGame::makeCorporationFounded(CorporationTypes eIndex, PlayerTypes ePlayer
 		CvCity* pHeadquarters = getHeadquarters(eIndex);
 		if (ePlayer != NO_PLAYER && pHeadquarters != NULL && isFinalInitialized() && !gDLL->GetWorldBuilderMode())
 		{
-			GET_PLAYER(ePlayer).doTraitPythonHook(TRAIT_PYHOOK_CORPORATION_FOUNDED, pHeadquarters, NO_PLAYER, false, false, eIndex);
+			GET_PLAYER(ePlayer).doTraitPythonHook(TRAIT_PYHOOK_CORPORATION_FOUNDED, CvTraitHookArgs().addCity(pHeadquarters).addInt(eIndex));
 		}
 	}
 }

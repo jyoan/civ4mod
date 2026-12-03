@@ -12623,9 +12623,7 @@ void CvCity::setHasReligion(ReligionTypes eIndex, bool bNewValue, bool bAnnounce
 			// a city keeps when it changes hands. Not before the game starts, nor in the world builder
 			if (bAnnounce && GC.getGameINLINE().isFinalInitialized() && !(gDLL->GetWorldBuilderMode()))
 			{
-				std::vector<int> aiArgs;
-				aiArgs.push_back(eIndex);
-				GET_PLAYER(getOwnerINLINE()).callTraitPythonHook(TRAIT_PYHOOK_RELIGION_SPREAD, NULL, this, aiArgs);
+				GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_RELIGION_SPREAD, CvTraitHookArgs().addCity(this).addInt(eIndex));
 			}
 		}
 		else
@@ -13309,7 +13307,7 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 				doBuildingPythonHook(eConstructBuilding, true);
 			}
 			// PyOnBuildingBuilt of the traits of the owner (added by this mod): the same buildings as PyOnBuilt
-			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_BUILDING_BUILT, this, NO_PLAYER, false, false, NO_CORPORATION, 0, NO_CULTURELEVEL, eConstructBuilding);
+			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_BUILDING_BUILT, CvTraitHookArgs().addCity(this).addInt(eConstructBuilding));
 
 			CvEventReporter::getInstance().buildingBuilt(this, eConstructBuilding);
 		}
@@ -13328,11 +13326,7 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 			GET_TEAM(getTeam()).changeProjectCount(eCreateProject, 1);
 
 			// PyOnProjectBuilt of the traits of the owner (added by this mod): after the effects of the project
-			{
-				std::vector<int> aiArgs;
-				aiArgs.push_back(eCreateProject);
-				GET_PLAYER(getOwnerINLINE()).callTraitPythonHook(TRAIT_PYHOOK_PROJECT_BUILT, NULL, this, aiArgs);
-			}
+			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_PROJECT_BUILT, CvTraitHookArgs().addCity(this).addInt(eCreateProject));
 
 			if (GC.getProjectInfo(eCreateProject).isSpaceship())
 			{

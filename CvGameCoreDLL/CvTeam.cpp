@@ -1570,11 +1570,22 @@ void CvTeam::declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan)
 void CvTeam::doWarPeaceTraitPythonHooks(TeamTypes eTeam, bool bWar)
 {
 	TraitPythonHookTypes eHook = (bWar ? TRAIT_PYHOOK_WAR_DECLARED : TRAIT_PYHOOK_PEACE_MADE);
+	CvTraitHookArgs aThisSide;
+	CvTraitHookArgs aOtherSide;
 	int iI;
 
 	if (!(GC.getGameINLINE().isFinalInitialized()) || gDLL->GetWorldBuilderMode())
 	{
 		return;
+	}
+
+	// iOtherTeam, and for a war bAggressor
+	aThisSide.addInt(eTeam);
+	aOtherSide.addInt(getID());
+	if (bWar)
+	{
+		aThisSide.addInt(1);
+		aOtherSide.addInt(0);
 	}
 
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
@@ -1584,11 +1595,11 @@ void CvTeam::doWarPeaceTraitPythonHooks(TeamTypes eTeam, bool bWar)
 		{
 			if (kPlayer.getTeam() == getID())
 			{
-				kPlayer.doTraitPythonHookInts(eHook, (bWar ? 2 : 1), eTeam, 1);
+				kPlayer.doTraitPythonHook(eHook, aThisSide);
 			}
 			else if (kPlayer.getTeam() == eTeam)
 			{
-				kPlayer.doTraitPythonHookInts(eHook, (bWar ? 2 : 1), getID(), 0);
+				kPlayer.doTraitPythonHook(eHook, aOtherSide);
 			}
 		}
 	}
@@ -3940,7 +3951,7 @@ void CvTeam::makeHasMet(TeamTypes eIndex, bool bNewDiplo)
 			{
 				if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
 				{
-					GET_PLAYER((PlayerTypes)iI).doTraitPythonHookInts(TRAIT_PYHOOK_FIRST_CONTACT, 1, eIndex);
+					GET_PLAYER((PlayerTypes)iI).doTraitPythonHook(TRAIT_PYHOOK_FIRST_CONTACT, CvTraitHookArgs().addInt(eIndex));
 				}
 			}
 		}
@@ -4458,7 +4469,7 @@ void CvTeam::setVassal(TeamTypes eIndex, bool bNewValue, bool bCapitulated)
 					CvPlayer& kMasterPlayer = GET_PLAYER((PlayerTypes)iPlayer);
 					if (kMasterPlayer.isAlive() && kMasterPlayer.getTeam() == eIndex)
 					{
-						kMasterPlayer.doTraitPythonHookInts(TRAIT_PYHOOK_VASSAL_GAINED, 2, getID(), (bCapitulated ? 1 : 0));
+						kMasterPlayer.doTraitPythonHook(TRAIT_PYHOOK_VASSAL_GAINED, CvTraitHookArgs().addInt(getID()).addInt(bCapitulated));
 					}
 				}
 			}
@@ -5750,7 +5761,7 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 					{
 						GET_PLAYER((PlayerTypes)iI).doTechPythonHook(eIndex, bFirstToHave);
 					}
-					GET_PLAYER((PlayerTypes)iI).doTraitPythonHookInts(TRAIT_PYHOOK_TECH_ACQUIRED, 2, eIndex, (bFirstToHave ? 1 : 0));
+					GET_PLAYER((PlayerTypes)iI).doTraitPythonHook(TRAIT_PYHOOK_TECH_ACQUIRED, CvTraitHookArgs().addInt(eIndex).addInt(bFirstToHave));
 				}
 			}
 		}
@@ -6135,7 +6146,7 @@ void CvTeam::testCircumnavigated()
 		{
 			if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
 			{
-				GET_PLAYER((PlayerTypes)iI).doTraitPythonHookInts(TRAIT_PYHOOK_CIRCUMNAVIGATED, 1, iOrder);
+				GET_PLAYER((PlayerTypes)iI).doTraitPythonHook(TRAIT_PYHOOK_CIRCUMNAVIGATED, CvTraitHookArgs().addInt(iOrder));
 			}
 		}
 	}

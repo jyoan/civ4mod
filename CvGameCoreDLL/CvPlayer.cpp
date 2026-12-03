@@ -1500,28 +1500,20 @@ bool CvPlayer::isSeaStart() const
 UnitTypes CvPlayer::getSeaStartShip() const
 {
 	UnitTypes eShip;
-	int iI;
+	TraitTypes eTrait = findTraitWithFlag(&CvTraitInfo::isSeaStart);
 
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	if (eTrait == NO_TRAIT || GC.getTraitInfo(eTrait).getSeaStartUnitClass() == NO_UNITCLASS)
 	{
-		if (GC.getTraitInfo((TraitTypes)iI).isSeaStart() && hasTrait((TraitTypes)iI))
-		{
-			if (GC.getTraitInfo((TraitTypes)iI).getSeaStartUnitClass() == NO_UNITCLASS)
-			{
-				return NO_UNIT;
-			}
-
-			eShip = (UnitTypes)getCivilizationUnit(GC.getTraitInfo((TraitTypes)iI).getSeaStartUnitClass());
-			if (eShip == NO_UNIT || GC.getUnitInfo(eShip).getDomainType() != DOMAIN_SEA)
-			{
-				return NO_UNIT;
-			}
-
-			return eShip;
-		}
+		return NO_UNIT;
 	}
 
-	return NO_UNIT;
+	eShip = (UnitTypes)getCivilizationUnit(GC.getTraitInfo(eTrait).getSeaStartUnitClass());
+	if (eShip == NO_UNIT || GC.getUnitInfo(eShip).getDomainType() != DOMAIN_SEA)
+	{
+		return NO_UNIT;
+	}
+
+	return eShip;
 }
 
 // A plot of the terrain where SeaStart may put the player: water of an ocean (not a lake), passable (no ice), that the ship
@@ -2544,11 +2536,11 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	}
 
 	CvEventReporter::getInstance().cityAcquired(eOldOwner, getID(), pNewCity, bConquest, bTrade);
-	doTraitPythonHook(TRAIT_PYHOOK_CITY_ACQUIRED, pNewCity, eOldOwner, bConquest, bTrade);	// PyOnCityAcquired (added by this mod)
+	doTraitPythonHook(TRAIT_PYHOOK_CITY_ACQUIRED, CvTraitHookArgs().addCity(pNewCity).addInt(eOldOwner).addInt(bConquest).addInt(bTrade));	// PyOnCityAcquired (added by this mod)
 	// PyOnCityLost of the old owner (added by this mod): before the city can be razed, so a razed city calls it too
 	if (eOldOwner != NO_PLAYER && GET_PLAYER(eOldOwner).isAlive())
 	{
-		GET_PLAYER(eOldOwner).doTraitPythonHook(TRAIT_PYHOOK_CITY_LOST, pNewCity, getID(), bConquest, bTrade, NO_CORPORATION, iPopulation, eOldCultureLevel);
+		GET_PLAYER(eOldOwner).doTraitPythonHook(TRAIT_PYHOOK_CITY_LOST, CvTraitHookArgs().addCity(pNewCity).addInt(getID()).addInt(bConquest).addInt(bTrade).addInt(iPopulation).addInt(eOldCultureLevel));
 	}
 
 	SAFE_DELETE_ARRAY(pabHasReligion);
@@ -6346,14 +6338,14 @@ void CvPlayer::found(int iX, int iY)
 	updateConditionalTraits();
 
 	CvEventReporter::getInstance().cityBuilt(pCity);
-	doTraitPythonHook(TRAIT_PYHOOK_CITY_FOUNDED, pCity);	// PyOnCityFounded (added by this mod)
+	doTraitPythonHook(TRAIT_PYHOOK_CITY_FOUNDED, CvTraitHookArgs().addCity(pCity));	// PyOnCityFounded (added by this mod)
 
 	// PyOnOtherCityFounded of the traits of the other players alive (added by this mod): pCity is the city of this player
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
 	{
 		if (iI != getID() && GET_PLAYER((PlayerTypes)iI).isAlive())
 		{
-			GET_PLAYER((PlayerTypes)iI).doTraitPythonHook(TRAIT_PYHOOK_OTHER_CITY_FOUNDED, pCity);
+			GET_PLAYER((PlayerTypes)iI).doTraitPythonHook(TRAIT_PYHOOK_OTHER_CITY_FOUNDED, CvTraitHookArgs().addCity(pCity));
 		}
 	}
 
@@ -6792,16 +6784,7 @@ void CvPlayer::doFoundingVassal(CvCity* pCity)
 		return;
 	}
 
-	eTrait = NO_TRAIT;
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
-	{
-		if (GC.getTraitInfo((TraitTypes)iI).isFoundingVassal() && hasTrait((TraitTypes)iI))
-		{
-			eTrait = (TraitTypes)iI;
-			break;
-		}
-	}
-
+	eTrait = findTraitWithFlag(&CvTraitInfo::isFoundingVassal);
 	if (eTrait == NO_TRAIT)
 	{
 		return;
@@ -9251,7 +9234,7 @@ void CvPlayer::foundReligion(ReligionTypes eReligion, ReligionTypes eSlotReligio
 		// starts, as the other hooks
 		if (GC.getGameINLINE().isFinalInitialized() && !gDLL->GetWorldBuilderMode())
 		{
-			doTraitPythonHook(TRAIT_PYHOOK_RELIGION_FOUNDED, pBestCity, NO_PLAYER, false, false, NO_CORPORATION, 0, NO_CULTURELEVEL, NO_BUILDING, eReligion);
+			doTraitPythonHook(TRAIT_PYHOOK_RELIGION_FOUNDED, CvTraitHookArgs().addCity(pBestCity).addInt(eReligion));
 
 			// bOtherReligionsToCapital and PyOnOtherReligionFounded of the traits of the other players alive (added by this
 			// mod): the religion spreads to their capital (not for the religions founded before), then the hook with the
@@ -9273,7 +9256,7 @@ void CvPlayer::foundReligion(ReligionTypes eReligion, ReligionTypes eSlotReligio
 					}
 				}
 
-				kOther.doTraitPythonHook(TRAIT_PYHOOK_OTHER_RELIGION_FOUNDED, pBestCity, getID(), false, false, NO_CORPORATION, 0, NO_CULTURELEVEL, NO_BUILDING, eReligion);
+				kOther.doTraitPythonHook(TRAIT_PYHOOK_OTHER_RELIGION_FOUNDED, CvTraitHookArgs().addCity(pBestCity).addInt(eReligion).addInt(getID()));
 			}
 		}
 	}
@@ -9921,7 +9904,7 @@ void CvPlayer::changeGoldenAgeTurns(int iChange)
 			// PyOnGoldenAgeStart / PyOnGoldenAgeEnd of the traits (added by this mod): not when a golden age only gets longer
 			if (GC.getGameINLINE().isFinalInitialized() && !(gDLL->GetWorldBuilderMode()))
 			{
-				doTraitPythonHookInts(isGoldenAge() ? TRAIT_PYHOOK_GOLDEN_AGE_START : TRAIT_PYHOOK_GOLDEN_AGE_END);
+				doTraitPythonHook(isGoldenAge() ? TRAIT_PYHOOK_GOLDEN_AGE_START : TRAIT_PYHOOK_GOLDEN_AGE_END);
 			}
 
 			for (iI = 0; iI < MAX_PLAYERS; iI++)
@@ -11829,7 +11812,7 @@ void CvPlayer::setAlive(bool bNewValue)
 			// PyOnPlayerEliminated of the traits of the player who conquered our last city (added by this mod)
 			if (m_eLastConqueror != NO_PLAYER && m_eLastConqueror != getID() && GET_PLAYER(m_eLastConqueror).isAlive())
 			{
-				GET_PLAYER(m_eLastConqueror).doTraitPythonHookInts(TRAIT_PYHOOK_PLAYER_ELIMINATED, 1, getID());
+				GET_PLAYER(m_eLastConqueror).doTraitPythonHook(TRAIT_PYHOOK_PLAYER_ELIMINATED, CvTraitHookArgs().addInt(getID()));
 			}
 			m_eLastConqueror = NO_PLAYER;
 		}
@@ -12346,7 +12329,7 @@ void CvPlayer::setCurrentEra(EraTypes eNewValue)
 		// PyOnEraChanged of the traits (added by this mod): not for the era of the start of the game
 		if (isAlive() && GC.getGameINLINE().isFinalInitialized() && !(gDLL->GetWorldBuilderMode()))
 		{
-			doTraitPythonHookInts(TRAIT_PYHOOK_ERA_CHANGED, 2, eNewValue, eOldEra);
+			doTraitPythonHook(TRAIT_PYHOOK_ERA_CHANGED, CvTraitHookArgs().addInt(eNewValue).addInt(eOldEra));
 		}
 	}
 }
@@ -14120,7 +14103,7 @@ void CvPlayer::setCivicSlot(CivicOptionTypes eIndex, int iSlot, CivicTypes eNewV
 			// PyOnCivicChanged of the traits (added by this mod): once per slot that changes
 			if (!(gDLL->GetWorldBuilderMode()))
 			{
-				doTraitPythonHookInts(TRAIT_PYHOOK_CIVIC_CHANGED, 2, getCivicSlot(eIndex, iSlot), eOldCivic);
+				doTraitPythonHook(TRAIT_PYHOOK_CIVIC_CHANGED, CvTraitHookArgs().addInt(getCivicSlot(eIndex, iSlot)).addInt(eOldCivic));
 			}
 		}
 
@@ -19546,8 +19529,7 @@ void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThre
 	// from combat), with no city
 	if (GC.getGameINLINE().isFinalInitialized() && !(gDLL->GetWorldBuilderMode()))
 	{
-		std::vector<int> aiNoArgs;
-		callTraitPythonHook(TRAIT_PYHOOK_GREAT_PERSON_BORN, pGreatPeopleUnit, pCity, aiNoArgs);
+		doTraitPythonHook(TRAIT_PYHOOK_GREAT_PERSON_BORN, CvTraitHookArgs().addUnit(pGreatPeopleUnit).addCity(pCity));
 	}
 
 }

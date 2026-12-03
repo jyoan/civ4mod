@@ -2796,37 +2796,45 @@ enum ImprovementLimitTypes
 	IMPROVEMENT_LIMIT_PLAYER,
 };
 
-// Python hooks of traits (added by this mod): Python expressions of CIV4TraitInfos.xml, evaluated in CvTraitInterface.py
+// Python hooks of traits (added by this mod): Python expressions of CIV4TraitInfos.xml, evaluated in CvTraitInterface.py.
+// One entry per hook: the end of the TRAIT_PYHOOK_ name and the tag in the XML. To add a hook: add a line here (at the
+// end), the names of its arguments in CvTraitInterface.py, the element in CIV4CivilizationsSchema.xml, and call
+// CvPlayer::doTraitPythonHook where it happens.
+#define TRAIT_PYHOOK_LIST(X) \
+	X(GAME_START, "PyOnGameStart") \
+	X(BEGIN_TURN, "PyOnBeginTurn") \
+	X(CITY_FOUNDED, "PyOnCityFounded") \
+	X(CITY_ACQUIRED, "PyOnCityAcquired") \
+	X(CORPORATION_FOUNDED, "PyOnCorporationFounded") \
+	X(CITY_LOST, "PyOnCityLost") \
+	X(BUILDING_BUILT, "PyOnBuildingBuilt") \
+	X(RELIGION_FOUNDED, "PyOnReligionFounded") \
+	X(GAINED, "PyOnGained") \
+	X(LOST, "PyOnLost") \
+	X(TECH_ACQUIRED, "PyOnTechAcquired") \
+	X(GREAT_PERSON_BORN, "PyOnGreatPersonBorn") \
+	X(GOLDEN_AGE_START, "PyOnGoldenAgeStart") \
+	X(GOLDEN_AGE_END, "PyOnGoldenAgeEnd") \
+	X(WAR_DECLARED, "PyOnWarDeclared") \
+	X(PEACE_MADE, "PyOnPeaceMade") \
+	X(ERA_CHANGED, "PyOnEraChanged") \
+	X(FIRST_CONTACT, "PyOnFirstContact") \
+	X(PROJECT_BUILT, "PyOnProjectBuilt") \
+	X(VASSAL_GAINED, "PyOnVassalGained") \
+	X(RELIGION_SPREAD, "PyOnReligionSpread") \
+	X(CIVIC_CHANGED, "PyOnCivicChanged") \
+	X(CIRCUMNAVIGATED, "PyOnCircumnavigated") \
+	X(OTHER_CITY_FOUNDED, "PyOnOtherCityFounded") \
+	X(PLAYER_ELIMINATED, "PyOnPlayerEliminated") \
+	X(IMPROVEMENT_CHANGED, "PyOnImprovementChanged") \
+	X(LAST_RELIGION_CLAIMED, "PyOnLastReligionClaimed") \
+	X(OTHER_RELIGION_FOUNDED, "PyOnOtherReligionFounded")
+
 enum TraitPythonHookTypes
 {
-	TRAIT_PYHOOK_GAME_START,		// PyOnGameStart
-	TRAIT_PYHOOK_BEGIN_TURN,		// PyOnBeginTurn
-	TRAIT_PYHOOK_CITY_FOUNDED,		// PyOnCityFounded
-	TRAIT_PYHOOK_CITY_ACQUIRED,		// PyOnCityAcquired
-	TRAIT_PYHOOK_CORPORATION_FOUNDED,	// PyOnCorporationFounded
-	TRAIT_PYHOOK_CITY_LOST,			// PyOnCityLost
-	TRAIT_PYHOOK_BUILDING_BUILT,	// PyOnBuildingBuilt
-	TRAIT_PYHOOK_RELIGION_FOUNDED,	// PyOnReligionFounded
-	TRAIT_PYHOOK_GAINED,			// PyOnGained
-	TRAIT_PYHOOK_LOST,				// PyOnLost
-	TRAIT_PYHOOK_TECH_ACQUIRED,		// PyOnTechAcquired
-	TRAIT_PYHOOK_GREAT_PERSON_BORN,	// PyOnGreatPersonBorn
-	TRAIT_PYHOOK_GOLDEN_AGE_START,	// PyOnGoldenAgeStart
-	TRAIT_PYHOOK_GOLDEN_AGE_END,	// PyOnGoldenAgeEnd
-	TRAIT_PYHOOK_WAR_DECLARED,		// PyOnWarDeclared
-	TRAIT_PYHOOK_PEACE_MADE,		// PyOnPeaceMade
-	TRAIT_PYHOOK_ERA_CHANGED,		// PyOnEraChanged
-	TRAIT_PYHOOK_FIRST_CONTACT,		// PyOnFirstContact
-	TRAIT_PYHOOK_PROJECT_BUILT,		// PyOnProjectBuilt
-	TRAIT_PYHOOK_VASSAL_GAINED,		// PyOnVassalGained
-	TRAIT_PYHOOK_RELIGION_SPREAD,	// PyOnReligionSpread
-	TRAIT_PYHOOK_CIVIC_CHANGED,		// PyOnCivicChanged
-	TRAIT_PYHOOK_CIRCUMNAVIGATED,	// PyOnCircumnavigated
-	TRAIT_PYHOOK_OTHER_CITY_FOUNDED,	// PyOnOtherCityFounded
-	TRAIT_PYHOOK_PLAYER_ELIMINATED,	// PyOnPlayerEliminated
-	TRAIT_PYHOOK_IMPROVEMENT_CHANGED,	// PyOnImprovementChanged
-	TRAIT_PYHOOK_LAST_RELIGION_CLAIMED,	// PyOnLastReligionClaimed
-	TRAIT_PYHOOK_OTHER_RELIGION_FOUNDED,	// PyOnOtherReligionFounded
+#define TRAIT_PYHOOK_ENUM(eName, szTag) TRAIT_PYHOOK_##eName,
+	TRAIT_PYHOOK_LIST(TRAIT_PYHOOK_ENUM)
+#undef TRAIT_PYHOOK_ENUM
 
 	NUM_TRAIT_PYHOOK_TYPES
 };

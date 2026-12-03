@@ -2438,149 +2438,30 @@ const TCHAR* CvTraitInfo::getPythonHook(TraitPythonHookTypes eHook) const
 	return m_aszPythonHook[eHook];
 }
 
-const TCHAR* CvTraitInfo::getPyOnGameStart() const
+const TCHAR* CvTraitInfo::getPythonHookByTag(const char* szTag) const
 {
-	return m_aszPythonHook[TRAIT_PYHOOK_GAME_START];
+	int iI;
+
+	for (iI = 0; iI < NUM_TRAIT_PYHOOK_TYPES; iI++)
+	{
+		if (strcmp(getTraitPythonHookTag((TraitPythonHookTypes)iI), szTag) == 0)
+		{
+			return m_aszPythonHook[iI];
+		}
+	}
+
+	FAssertMsg(false, "Unknown trait hook");
+	return "";
 }
 
-const TCHAR* CvTraitInfo::getPyOnBeginTurn() const
+const char* getTraitPythonHookTag(TraitPythonHookTypes eHook)
 {
-	return m_aszPythonHook[TRAIT_PYHOOK_BEGIN_TURN];
-}
+#define TRAIT_PYHOOK_TAG(eName, szTag) szTag,
+	static const char* const aszTags[NUM_TRAIT_PYHOOK_TYPES] = { TRAIT_PYHOOK_LIST(TRAIT_PYHOOK_TAG) };
+#undef TRAIT_PYHOOK_TAG
 
-const TCHAR* CvTraitInfo::getPyOnCityFounded() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_CITY_FOUNDED];
-}
-
-const TCHAR* CvTraitInfo::getPyOnCityAcquired() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_CITY_ACQUIRED];
-}
-
-const TCHAR* CvTraitInfo::getPyOnCorporationFounded() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_CORPORATION_FOUNDED];
-}
-
-const TCHAR* CvTraitInfo::getPyOnCityLost() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_CITY_LOST];
-}
-
-const TCHAR* CvTraitInfo::getPyOnBuildingBuilt() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_BUILDING_BUILT];
-}
-
-const TCHAR* CvTraitInfo::getPyOnReligionFounded() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_RELIGION_FOUNDED];
-}
-
-const TCHAR* CvTraitInfo::getPyOnGained() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_GAINED];
-}
-
-const TCHAR* CvTraitInfo::getPyOnLost() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_LOST];
-}
-
-const TCHAR* CvTraitInfo::getPyOnTechAcquired() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_TECH_ACQUIRED];
-}
-
-const TCHAR* CvTraitInfo::getPyOnGreatPersonBorn() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_GREAT_PERSON_BORN];
-}
-
-const TCHAR* CvTraitInfo::getPyOnGoldenAgeStart() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_GOLDEN_AGE_START];
-}
-
-const TCHAR* CvTraitInfo::getPyOnGoldenAgeEnd() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_GOLDEN_AGE_END];
-}
-
-const TCHAR* CvTraitInfo::getPyOnWarDeclared() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_WAR_DECLARED];
-}
-
-const TCHAR* CvTraitInfo::getPyOnPeaceMade() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_PEACE_MADE];
-}
-
-const TCHAR* CvTraitInfo::getPyOnEraChanged() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_ERA_CHANGED];
-}
-
-const TCHAR* CvTraitInfo::getPyOnFirstContact() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_FIRST_CONTACT];
-}
-
-const TCHAR* CvTraitInfo::getPyOnProjectBuilt() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_PROJECT_BUILT];
-}
-
-const TCHAR* CvTraitInfo::getPyOnVassalGained() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_VASSAL_GAINED];
-}
-
-const TCHAR* CvTraitInfo::getPyOnReligionSpread() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_RELIGION_SPREAD];
-}
-
-const TCHAR* CvTraitInfo::getPyOnCivicChanged() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_CIVIC_CHANGED];
-}
-
-const TCHAR* CvTraitInfo::getPyOnCircumnavigated() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_CIRCUMNAVIGATED];
-}
-
-// PyOnOtherCityFounded (added by this mod): another player founded a city (CvPlayer::found)
-const TCHAR* CvTraitInfo::getPyOnOtherCityFounded() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_OTHER_CITY_FOUNDED];
-}
-
-// PyOnPlayerEliminated (added by this mod): a player whose last city this player conquered was eliminated (CvPlayer::setAlive)
-const TCHAR* CvTraitInfo::getPyOnPlayerEliminated() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_PLAYER_ELIMINATED];
-}
-
-// PyOnImprovementChanged (added by this mod): the improvement of a plot of the player changed (CvPlot::setImprovementType)
-const TCHAR* CvTraitInfo::getPyOnImprovementChanged() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_IMPROVEMENT_CHANGED];
-}
-
-// PyOnLastReligionClaimed (added by this mod): the player founded a religion by bClaimLastReligion (CvPlayer::claimLastReligion)
-const TCHAR* CvTraitInfo::getPyOnLastReligionClaimed() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_LAST_RELIGION_CLAIMED];
-}
-
-// PyOnOtherReligionFounded (added by this mod): another player founded a religion (CvPlayer::foundReligion)
-const TCHAR* CvTraitInfo::getPyOnOtherReligionFounded() const
-{
-	return m_aszPythonHook[TRAIT_PYHOOK_OTHER_RELIGION_FOUNDED];
+	FAssertMsg(eHook >= 0 && eHook < NUM_TRAIT_PYHOOK_TYPES, "Index out of bounds");
+	return aszTags[eHook];
 }
 
 // ConditionalFreeTraits (added by this mod): the traits the player has while the conditions hold
@@ -3590,6 +3471,8 @@ void CvTraitInfo::readFeatureRoutes(CvXMLLoadUtility* pXML)
 // The part of read() for the obsolescence lists and the Python hooks (added by this mod)
 void CvTraitInfo::readObsolescenceAndHooks(CvXMLLoadUtility* pXML)
 {
+	int iHook;
+
 	// NoObsolescence: bAllBuildings, BuildingClasses, SpecialBuildings, bAllBonuses, Bonuses.
 	// Building classes and bonuses are loaded after the traits, so readPass3() finds the types
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "NoObsolescence"))
@@ -3606,34 +3489,10 @@ void CvTraitInfo::readObsolescenceAndHooks(CvXMLLoadUtility* pXML)
 	readTypeList(pXML, "LockedImprovements", m_aszLockedImprovementTypes);
 
 	// Python hooks: expressions evaluated in CvTraitInterface.py
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_GAME_START], "PyOnGameStart");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_BEGIN_TURN], "PyOnBeginTurn");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_CITY_FOUNDED], "PyOnCityFounded");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_CITY_ACQUIRED], "PyOnCityAcquired");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_CORPORATION_FOUNDED], "PyOnCorporationFounded");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_CITY_LOST], "PyOnCityLost");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_BUILDING_BUILT], "PyOnBuildingBuilt");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_RELIGION_FOUNDED], "PyOnReligionFounded");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_GAINED], "PyOnGained");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_LOST], "PyOnLost");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_TECH_ACQUIRED], "PyOnTechAcquired");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_GREAT_PERSON_BORN], "PyOnGreatPersonBorn");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_GOLDEN_AGE_START], "PyOnGoldenAgeStart");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_GOLDEN_AGE_END], "PyOnGoldenAgeEnd");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_WAR_DECLARED], "PyOnWarDeclared");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_PEACE_MADE], "PyOnPeaceMade");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_ERA_CHANGED], "PyOnEraChanged");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_FIRST_CONTACT], "PyOnFirstContact");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_PROJECT_BUILT], "PyOnProjectBuilt");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_VASSAL_GAINED], "PyOnVassalGained");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_RELIGION_SPREAD], "PyOnReligionSpread");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_CIVIC_CHANGED], "PyOnCivicChanged");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_CIRCUMNAVIGATED], "PyOnCircumnavigated");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_OTHER_CITY_FOUNDED], "PyOnOtherCityFounded");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_PLAYER_ELIMINATED], "PyOnPlayerEliminated");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_IMPROVEMENT_CHANGED], "PyOnImprovementChanged");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_LAST_RELIGION_CLAIMED], "PyOnLastReligionClaimed");
-	pXML->GetChildXmlValByName(m_aszPythonHook[TRAIT_PYHOOK_OTHER_RELIGION_FOUNDED], "PyOnOtherReligionFounded");
+	for (iHook = 0; iHook < NUM_TRAIT_PYHOOK_TYPES; iHook++)
+	{
+		pXML->GetChildXmlValByName(m_aszPythonHook[iHook], getTraitPythonHookTag((TraitPythonHookTypes)iHook));
+	}
 }
 
 // The part of read() for ConditionalFreeTraits (added by this mod)

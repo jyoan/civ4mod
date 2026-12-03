@@ -33,5 +33,5 @@
 - BtS(J) のコピーに Unofficial Patch の修正: `CvAdvisorUtils.py`・`Screens\CvDomesticAdvisor.py`・`EntryPoints\CvRandomEventInterface.py`
 - Warlords(J) のコピーに Unofficial Patch の修正: `CvMapGeneratorUtil.py`
 - 無印 Civ4(J) のコピーに Unofficial Patch の修正: `pyHelper\Popup.py`
-- 新規: `Screens\CvPediaTrait.py`・`Screens\CvPediaSpell.py`・`EntryPoints\CvSpellInterface.py`・`EntryPoints\CvTraitInterface.py`・`EntryPoints\CvHookInterface.py`・`CvHookUtils.py`（XML の Python の式の共通の関数は `CvHookUtils.py`）
+- 新規: `Screens\CvPediaTrait.py`・`Screens\CvPediaSpell.py`・`EntryPoints\CvSpellInterface.py`・`EntryPoints\CvTraitInterface.py`・`EntryPoints\CvHookInterface.py`・`CvHookUtils.py`・`CvHookGameOptions.py`・`CvHookCalendar.py`・`CvHookTreaty.py`（XML の Python の式の共通の関数は `CvHookUtils.py`。ゲームオプション・暦の偉人・優先地域の部分は 2026-12-03 に別ファイルに分け、`CvHookUtils.py` の末尾で `import *` するので、式とポップアップのコールバックの名前は変わらない。新しい共通関数は、分野が合えばそのファイルに、合わなければ `CvHookUtils.py` に足す）
 - 新規・検証用（配布には入れない）: `ct.py`（Python コンソール用の短いコマンド。`import ct` のあと `ct.ls()`（プレイヤーとチームの一覧、戦争・宣戦した側・宗主国の印）・`ct.war(t)`（チーム t が自分に宣戦）・`ct.dow(t)`（自分が t に宣戦）・`ct.peace(t)`・`ct.free(t)`（t をかつての宗主国にする）。2026-11-28。コンソールはコピペがきかないため。コンソールを開くには `CivilizationIV.ini` の `CheatCode = chipotle` と Shift + ~）
