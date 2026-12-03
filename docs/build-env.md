@@ -20,6 +20,10 @@ CLAUDE.md の「ビルド」「配置」の補足。ビルドや配置で困っ�
 - フォント: `tools\make_english_font.py`。英語版の `GameFont.tga`・`GameFont_75.tga` は日本語版と少し違う（狭い範囲）。Mod が足したシンボルは別の範囲なので、英語版のシートに、Mod が変えたピクセル（Mod と日本語版の元ファイルの差）だけを貼り込んで作る。範囲が重なったら失敗にする
 - 英語版の Mod フォルダへの配置: `python -I tools\deploy_english.py "<英語版の Beyond the Sword フォルダ>"`。`Assets\` を一時フォルダに複製し、Python・フォント・DLL を英語版に差し替えて、`<英語版>\Mods\<MODNAME>\` へミラー同期する（先に `build.bat en`）。起動は `tools\launch.ps1 -EnglishBts "<同じフォルダ>"`
 - 英語版の環境（Steam）: `C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization IV Beyond the Sword\Beyond the Sword`。日本語版の元ファイルとの比較（2026-12-03）: Python は変換後に英語版と一致（この Mod が使うファイルはすべて）、置き換えている XML 37 ファイルは日本語版と英語版で同一、流用している画像も同一、違うのはフォントだけ
+- 配布物（zip）: `python -I tools\package.py ja OUT.zip` / `python -I tools\package.py en OUT.zip --english-bts "<英語版の Beyond the Sword フォルダ>"`（先に `build.bat` / `build.bat en`）。今のブランチの Mod を、検証用データを外して `<MODNAME>\` の下に `Assets\` と `.ini` を入れた zip にする。コミットしていない変更があると失敗する
+  - 外すもの: `<Type>` に単語の `TEST` を含む Info（`TRAIT_TEST_...`・`CIVILIZATION_TEST` など。`PROTEST` は対象外）、`<Tag>` に含む文言、含むコメント（無効にした検証用の呪文など）、ほかの Info に残った `TRAIT_TEST` のような 1 行の参照、`CIV4GameText_ClaudeSample_Test.xml`、`Python\ct.py`
+  - 検査: XML と Python のコードに `TEST` が残っていないこと（Python の説明コメントは除く）、`tools\check_refs.ps1 -Assets <Assets>` のエラーが 0 件であること。どれかが失敗すると zip は作らない
+  - 確認用に配布物を Mods に入れて起動するときは `tools\launch.ps1 -Mod <フォルダ名>`。Info の数が変わるので XML キャッシュを消す
 - 英語版の Python は git に入れず、配布物を作るときに生成する。この Mod が足した行は囲みの外にあるので、そのまま残る
 - 未確認: 英語版 3.19 の元ファイルが、囲み以外の部分でも日本語版と違うかどうか（英語版のファイルがないと確かめられない）。英語版 exe での動作確認は、英語版の環境かテスターが必要
 
