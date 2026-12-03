@@ -3998,4 +3998,22 @@
 		<Spanish>Liberator</Spanish>
 		<Japanese>&#35299;&#25918;&#32773;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_KING_1</Tag>
+		<English>Greetings, [CT_NAME]. We are [OUR_NAME], sovereign of [OUR_CIV_SHORT] by the grace of God. Our colonies across the sea owe us loyalty and tribute. We trust you will not be as forgetful of your duties as they are.</English>
+		<French>Greetings, [CT_NAME]. We are [OUR_NAME], sovereign of [OUR_CIV_SHORT] by the grace of God. Our colonies across the sea owe us loyalty and tribute. We trust you will not be as forgetful of your duties as they are.</French>
+		<German>Greetings, [CT_NAME]. We are [OUR_NAME], sovereign of [OUR_CIV_SHORT] by the grace of God. Our colonies across the sea owe us loyalty and tribute. We trust you will not be as forgetful of your duties as they are.</German>
+		<Italian>Greetings, [CT_NAME]. We are [OUR_NAME], sovereign of [OUR_CIV_SHORT] by the grace of God. Our colonies across the sea owe us loyalty and tribute. We trust you will not be as forgetful of your duties as they are.</Italian>
+		<Spanish>Greetings, [CT_NAME]. We are [OUR_NAME], sovereign of [OUR_CIV_SHORT] by the grace of God. Our colonies across the sea owe us loyalty and tribute. We trust you will not be as forgetful of your duties as they are.</Spanish>
+		<Japanese>&#12424;&#12367;&#21442;&#12387;&#12383;&#12289;[CT_NAME]&#12290;&#20313;&#12399;[OUR_NAME]&#12289;&#31070;&#12398;&#24605;&#23541;&#12395;&#12424;&#12426;[OUR_CIV_SHORT]&#12434;&#32113;&#12409;&#12427;&#32773;&#12391;&#12354;&#12427;&#12290;&#28023;&#12398;&#21521;&#12371;&#12358;&#12398;&#26893;&#27665;&#22320;&#12399;&#12289;&#20313;&#12395;&#24544;&#35488;&#12392;&#36002;&#32013;&#12434;&#36000;&#12358;&#12390;&#12362;&#12427;&#12290;&#36020;&#20844;&#12399;&#24444;&#12425;&#12398;&#12424;&#12358;&#12395;&#21220;&#12417;&#12434;&#24536;&#12428;&#12396;&#12371;&#12392;&#12434;&#26395;&#12416;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_PRINCE_1</Tag>
+		<English>Greetings, [CT_NAME]. I am [OUR_NAME], lord of [OUR_CIV_SHORT]. This land is held by right of blood and by the sword. I would gladly speak of friendship, so long as it is an honorable one.</English>
+		<French>Greetings, [CT_NAME]. I am [OUR_NAME], lord of [OUR_CIV_SHORT]. This land is held by right of blood and by the sword. I would gladly speak of friendship, so long as it is an honorable one.</French>
+		<German>Greetings, [CT_NAME]. I am [OUR_NAME], lord of [OUR_CIV_SHORT]. This land is held by right of blood and by the sword. I would gladly speak of friendship, so long as it is an honorable one.</German>
+		<Italian>Greetings, [CT_NAME]. I am [OUR_NAME], lord of [OUR_CIV_SHORT]. This land is held by right of blood and by the sword. I would gladly speak of friendship, so long as it is an honorable one.</Italian>
+		<Spanish>Greetings, [CT_NAME]. I am [OUR_NAME], lord of [OUR_CIV_SHORT]. This land is held by right of blood and by the sword. I would gladly speak of friendship, so long as it is an honorable one.</Spanish>
+		<Japanese>&#12424;&#12358;&#12371;&#12381;&#12289;[CT_NAME]&#27583;&#12290;&#25105;&#12399;[OUR_NAME]&#12289;[OUR_CIV_SHORT]&#12398;&#38936;&#20027;&#12391;&#12354;&#12427;&#12290;&#12371;&#12398;&#22320;&#12399;&#34880;&#12392;&#21091;&#12395;&#12424;&#12387;&#12390;&#21463;&#12369;&#32153;&#12356;&#12384;&#12418;&#12398;&#12290;&#21517;&#35465;&#12354;&#12427;&#35441;&#12391;&#12354;&#12428;&#12400;&#12289;&#21916;&#12435;&#12391;&#21451;&#35504;&#12434;&#35486;&#12429;&#12358;&#12290;</Japanese>
+	</TEXT>
 </Civ4GameText>
