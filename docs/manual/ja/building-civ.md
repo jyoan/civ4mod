@@ -1,0 +1,327 @@
+# 建物・文明のタグ
+
+この Mod が `CIV4BuildingInfos.xml` の `BuildingInfo`（スキーマは `CIV4BuildingsSchema.xml`）と、`CIV4CivilizationInfos.xml` の `CivilizationInfo`（スキーマは `CIV4CivilizationsSchema.xml`）に追加したタグです。タグはすべて省略できます。タグはスキーマの順に書きます。志向や社会制度にも同じタグがあるものは、そのつど書いてあります。
+
+建物の効果は、特に書かれていなければ、陳腐化していない間だけ働きます。「その建物クラスの建物」は、そのクラスのどの建物でもよく、固有建物も含みます。
+
+関連するタグはほかの章にあります。都市の建設・占領に関する建物のタグ（`iNewCityPopulation`・`bNewCityStateReligion`・`NewCityCultureLevel`・`iOccupationTimeModifier`）は志向のタグと一緒に `trait-cities.md`、建物の `FreeTraits` は `improvement-civic.md`、`CityPrereqs` はユニットにも同じタグがあります（`unit.md`）。
+
+## 建物
+
+### BuildingInfo/iPlotRadius, PlotRadiusCultureLevel
+
+- 値: `iPlotRadius` は int（最大 3）、`PlotRadiusCultureLevel` は `CULTURELEVEL_...`（省略可）。
+- この建物がある都市は、都市圏の半径を `iPlotRadius` にします。持ち主の半径（`trait-cities.md` の `iCityRadiusChange`）のほうが広ければ、そちらを使います。建設は止めません。
+- `PlotRadiusCultureLevel` を書くと、都市の文化レベルがそのレベル以上のときだけ効きます。
+- 説明文は「都市圏の半径3」、文化レベルがあれば「文化レベルが未熟以上で都市圏の半径3」のように出ます。FFH2 と同じ名前です。
+
+```xml
+<iPlotRadius>3</iPlotRadius>
+<PlotRadiusCultureLevel>CULTURELEVEL_DEVELOPING</PlotRadiusCultureLevel>
+```
+
+### AngryYieldChanges, AngryCommerceChanges, UnhealthyYieldChanges, UnhealthyCommerceChanges
+
+- 値: `<iYield>` のリスト（食料・生産・商業）と `<iCommerce>` のリスト（金・研究・文化・スパイ）。`BuildingInfo`・`TraitInfo`・`CivicInfo` にあります。
+- 怒っている市民 1 人につき、または不衛生 1（それで減る食料の分）につき、この産出や商業を足します。負の値は減らします。
+- 建物はその都市だけに効き（建物の数と陳腐化を反映）、志向と社会制度は全都市に効きます。
+- 基本値に足すので、都市の産出や商業の修正を受けます。
+- 都市のターンの初め（成長と生産の前）と、人間のプレイヤーの都市の作業が変わったときに計算します。怒りや不衛生が変わるときに、ゲームが市民の配置を計算し直す場合（人口・建物・社会制度・幸福など）も、それに合わせて計算し直します。そうでない変化（地形の特徴の健康の変化など）は次のターンから反映されます。AI の都市はターンの初めだけです。
+- 都市画面の建物の一覧にも出ます。産出や商業の内訳では、怒りと不衛生が別の行になります。
+- 説明文は「怒っている市民1人につき」「不衛生1につき」のように出ます。
+- Python: `CyCity.getMiseryYieldByBuilding(eBuilding, eYield)`・`getMiseryCommerceByBuilding(eBuilding, eCommerce)`。
+
+```xml
+<AngryYieldChanges>
+	<iYield>0</iYield>
+	<iYield>1</iYield>
+</AngryYieldChanges>
+<UnhealthyCommerceChanges>
+	<iCommerce>0</iCommerce>
+	<iCommerce>1</iCommerce>
+</UnhealthyCommerceChanges>
+```
+
+### BuildingInfo/WorldWonderYieldChanges, WorldWonderCommerceChanges, GlobalWorldWonderYieldChanges, GlobalWorldWonderCommerceChanges
+
+- 値: `<iYield>` と `<iCommerce>` のリスト。志向にも同じタグがあります（`trait-economy.md`）。
+- 世界遺産の数に比例する効果です。`WorldWonder…` はその都市にある世界遺産 1 つにつき、`GlobalWorldWonder…` は持ち主の全都市の世界遺産 1 つにつき効きます。`…YieldChanges` は都市の産出に、`…CommerceChanges` は建物の商業に足します。
+- 陳腐化した世界遺産も数えます（元のゲームの 1 都市の世界遺産の上限と同じ数え方）。効果を持つ建物は、陳腐化していない間だけ効きます。
+- 既存のセーブで建物にこのタグを足したときは、産出の分は、次に世界遺産か効果を持つ建物が増減したときに付きます。
+- 説明文は「この都市の世界遺産1つにつき: +4[商業]」「所有する世界遺産1つにつき: +1[文化]」のように出ます。
+- Python: `CyPlayer.getNumWorldWonders()`。
+
+```xml
+<WorldWonderCommerceChanges>
+	<iCommerce>0</iCommerce>
+	<iCommerce>0</iCommerce>
+	<iCommerce>4</iCommerce>
+</WorldWonderCommerceChanges>
+```
+
+### BuildingInfo/iHappinessPercentPerPopulation, iHealthPercentPerPopulation
+
+- 値: int（%。負の値も可）。
+- 都市の人口に比例する幸福・衛生です。建物 1 つにつき、人口 × N ÷ 100 を（0 に向けて切り捨てて）足します。50 なら人口 2 につき +1、-25 なら人口 4 につき不幸（不衛生）+1 です。
+- 人口が変わったとき、建物を建てた・壊した・陳腐化したときに、計算し直します。
+- 説明文は「人口2につき: +1[幸福]」のように出ます。100 を割り切れない値は「人口100につき: +30[幸福]」と出ます。
+
+### BuildingInfo/GlobalBuildingExtraCommerces
+
+- 値: `<GlobalBuildingExtraCommerce>` のリスト。それぞれに `<BuildingClassType>` と `<CommerceChanges>`（整数。金・研究・文化・スパイの順）。
+- この建物を持つ間、持ち主の**全都市**の、指定した建物クラスの建物が、1 つにつき +N の商業を出します。この建物を複数持てば足し算です。効果を受ける建物も、陳腐化していない間だけ効きます。
+- 都市画面の建物の一覧にも出ます。
+- 説明文は「全都市の図書館: +1[研究]」のように出ます（その文明に建物がないクラスは出しません）。
+- Python: `CyPlayer.getBuildingClassExtraCommerce(eBuildingClass, eCommerce)`、`CvBuildingInfo.getNumGlobalBuildingExtraCommerces()`・`getGlobalBuildingExtraCommerceClass(i)`・`getGlobalBuildingExtraCommerceType(i)`・`getGlobalBuildingExtraCommerceValue(i)`。
+
+```xml
+<GlobalBuildingExtraCommerces>
+	<GlobalBuildingExtraCommerce>
+		<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
+		<CommerceChanges>
+			<iCommerce>0</iCommerce>
+			<iCommerce>1</iCommerce>
+		</CommerceChanges>
+	</GlobalBuildingExtraCommerce>
+</GlobalBuildingExtraCommerces>
+```
+
+### 成長する建物の効果
+
+何かが起きると建物が強くなるタグです。技術を覚えたとき、資源が使えるときに効果が増えます。効果は建物（陳腐化していないもの）1 つにつきで、それぞれ項目のリストを持ちます。ここでの商業は、元のゲームと同じ整数です（1 で商業 +1）。
+
+#### BuildingInfo/TechChanges
+
+- 値: 5 つのリストを持つノード。各項目は 1 つの技術に対応し、チームがその技術を持つ間、効果が増えます。
+
+| リスト | 項目 | 効果 |
+|---|---|---|
+| `Commerces` | `<TechCommerceChange>`: `<TechType>`・`<CommerceChanges>` | 建物の商業。 |
+| `Yields` | `<TechYieldChange>`: `<TechType>`・`<YieldChanges>` | 都市の産出。 |
+| `Happiness` | `<TechHappinessChange>`: `<TechType>`・`<iHappiness>` | 幸福（負の値も可）。 |
+| `Health` | `<TechHealthChange>`: `<TechType>`・`<iHealth>` | 衛生（負の値も可）。 |
+| `Specialists` | `<TechSpecialistChange>`: `<TechType>`・`<SpecialistType>`・`<iSpecialistCount>` | 専門家の枠。 |
+
+- 建物の増減・陳腐化のとき、チームの技術が変わったときに計算し直します。
+- 産出は、都市画面の産出の内訳の「建造物」の小計に含まれます。
+- 説明文は、すべての項目を常に出します（「陶器: +2[金] +1[研究]」「筆記: 科学者の枠+1」のように）。
+- Python: `CvBuildingInfo.getNumBuildingChanges()`、項目 `i` について `getBuildingChangeSourceType(i)`・`getBuildingChangeSource(i)`・`getBuildingChangeEffect(i)`・`getBuildingChangeIndex(i)`・`getBuildingChangeValue(i)`。
+
+```xml
+<TechChanges>
+	<Commerces>
+		<TechCommerceChange>
+			<TechType>TECH_POTTERY</TechType>
+			<CommerceChanges>
+				<iCommerce>2</iCommerce>
+				<iCommerce>1</iCommerce>
+			</CommerceChanges>
+		</TechCommerceChange>
+	</Commerces>
+	<Specialists>
+		<TechSpecialistChange>
+			<TechType>TECH_WRITING</TechType>
+			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+			<iSpecialistCount>1</iSpecialistCount>
+		</TechSpecialistChange>
+	</Specialists>
+</TechChanges>
+```
+
+#### BuildingInfo/BonusCommerceChanges, BonusYieldChanges, VicinityBonusYieldChanges
+
+- 値: `<BonusCommerceChange>`（`<BonusType>`・`<CommerceChanges>`）、`<BonusYieldChange>`・`<VicinityBonusYieldChange>`（`<BonusType>`・`<YieldChanges>`）のリスト。
+- `BonusCommerceChanges` と `BonusYieldChanges` は、都市がその資源を使えるとき（交易網につながっているとき）に効きます。`VicinityBonusYieldChanges` は、都市圏にその資源が開発済みであるときに効きます（`CityPrereqs/VicinityBonuses` と同じ判定で、交易網への接続は問いません）。
+- 陳腐化していない建物 1 つにつき増えます。
+- 資源が増減したとき、建物が増減したときに計算し直します。都市圏の資源はターンの初めにも計算し直すので、施設を作ったりタイルを失ったりした分は**次のターンに**反映されます。ただし、その変化で都市が資源を使えるようになった・使えなくなったときは、同じ建物が `BonusCommerceChanges` / `BonusYieldChanges` でその資源に依存していれば、すべてをその場で計算し直すので、都市圏の分もその時点で変わります。
+- 説明文は「銅: +2[金]」「鉄が都市圏で開発済み: +2[食料]」のように出ます。
+
+```xml
+<BonusYieldChanges>
+	<BonusYieldChange>
+		<BonusType>BONUS_COPPER</BonusType>
+		<YieldChanges>
+			<iYield>0</iYield>
+			<iYield>1</iYield>
+		</YieldChanges>
+	</BonusYieldChange>
+</BonusYieldChanges>
+<VicinityBonusYieldChanges>
+	<VicinityBonusYieldChange>
+		<BonusType>BONUS_IRON</BonusType>
+		<YieldChanges>
+			<iYield>2</iYield>
+		</YieldChanges>
+	</VicinityBonusYieldChange>
+</VicinityBonusYieldChanges>
+```
+
+### 建てる条件
+
+以下の条件は、建てる都市について調べます。ほかのタグの条件と合わせて、すべて満たす必要があります。リストの中は、書いてあるものは「どれか 1 つ」です。生産の一覧では、条件を満たさない建物は灰色で出ます（書いてあるものを除く）。ペディアでは条件を常に表示し、ゲーム中は満たしていない条件だけを表示します。そのつど判定するので、既存のセーブでも効きます。無料で配られる建物には効かず、すでに建っている建物が条件を失って消えることもありません。
+
+生産中に調べる条件は、建築中に満たさなくなると、生産の列から外れます（生産力は建物に残ります）。
+
+#### BuildingInfo/PrereqAndSettledSpecialists, PrereqOrSettledSpecialists
+
+- 値: `<PrereqAndSettledSpecialist>` / `<PrereqOrSettledSpecialist>` のリスト。それぞれに `<SpecialistType>` と `<iNumSettled>`（省略時 1）。
+- `PrereqAndSettledSpecialists` は、書いた**すべて**の種類の偉人が、`PrereqOrSettledSpecialists` は、**どれか 1 つ**の種類の偉人が、その都市に N 人以上定住している必要があります（両方を書くと両方が必要）。
+- 数えるのは定住した偉人だけです（建物が与える無償の専門家は含めません）。
+- 都市の定住した偉人は占領でも引き継がれて減らないので、実際に生産の列から外れるのは、Python やイベントで減らしたときだけです。
+- 説明文は「必要条件: 定住した偉大な商人1人 と 定住した偉大な芸術家1人」「必要条件: 定住した偉大な科学者1人 または 定住した偉大な技術者2人」のように出ます。
+
+```xml
+<PrereqAndSettledSpecialists>
+	<PrereqAndSettledSpecialist>
+		<SpecialistType>SPECIALIST_GREAT_MERCHANT</SpecialistType>
+	</PrereqAndSettledSpecialist>
+</PrereqAndSettledSpecialists>
+<PrereqOrSettledSpecialists>
+	<PrereqOrSettledSpecialist>
+		<SpecialistType>SPECIALIST_GREAT_SCIENTIST</SpecialistType>
+	</PrereqOrSettledSpecialist>
+	<PrereqOrSettledSpecialist>
+		<SpecialistType>SPECIALIST_GREAT_ENGINEER</SpecialistType>
+		<iNumSettled>2</iNumSettled>
+	</PrereqOrSettledSpecialist>
+</PrereqOrSettledSpecialists>
+```
+
+#### BuildingInfo/PrereqOrBuildingClasses, PrereqNotInCityBuildingClasses
+
+- 値: `<BuildingClassType>` のリスト。
+- `PrereqOrBuildingClasses` は、その都市に**どれか**の建物があること。`PrereqNotInCityBuildingClasses` は、その都市に書いた建物が**1 つもない**こと。
+- 片方向なので、お互いを排他にするには両方の建物に書きます。
+- 元のゲームの `BuildingClassNeededs` と同じく建物クラスで書くので、固有建物でも通り、陳腐化した建物も「ある」と数え、その文明に建物がないクラスは無視します（`PrereqOrBuildingClasses` で使えるクラスが 1 つもなければ条件なし）。
+- 排他の 2 つの建物を両方とも列に入れた場合は、先に完成した時点でもう片方が外れます。
+- 説明文は「必要条件: 兵舎 または 穀物庫」「同じ都市に建てられない: 兵舎, 城」のように出ます。
+- （Caveman2Cosmos の `PrereqInCityBuildings` は、元のゲームの `BuildingClassNeededs` と同じ働きなので、この Mod にはありません。）
+
+```xml
+<PrereqOrBuildingClasses>
+	<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
+	<BuildingClassType>BUILDINGCLASS_GRANARY</BuildingClassType>
+</PrereqOrBuildingClasses>
+<PrereqNotInCityBuildingClasses>
+	<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
+</PrereqNotInCityBuildingClasses>
+```
+
+#### BuildingInfo/CityPrereqs
+
+- 建物を建てる都市への条件です。ノードもタグも `UnitInfo/CityPrereqs` と同じで、同じように働きます。タグ（`iPopulation`・`CultureLevel`・`OrTerrains`・`OrFeatures`・`RawVicinityBonuses`・`VicinityBonuses`・`OrImprovements`）は `unit.md` を見てください。
+- 建物に特有の点:
+  - `iPopulation` は、建物を生産の列に入れるときだけ確かめます（奴隷制や飢餓で人口が減っても外れません）。そのほかは生産中にも確かめます。
+  - 地形・地形の特徴・未開発の資源の条件を満たさない建物は、一覧に出ません（都市では変えにくい条件のため）。開発済みの資源・施設・文化レベル・人口は灰色で出ます。
+  - この条件は、建物が都市に残れるかの判定には入れていないので、占領した都市の建物は残ります。
+  - 説明文は「必要条件: 人口3以上」「必要条件: 文化レベル未熟以上」「必要条件: 都市圏に 森 または ジャングル」「必要条件: 都市圏に開発済みの 鉄 または 銅」のように出ます。
+
+#### BuildingInfo/PrereqAndCivics, PrereqOrCivics
+
+- 値: `<CivicType>` のリスト。
+- `PrereqAndCivics` は書いた社会制度を**すべて**、`PrereqOrCivics` は**どれか 1 つ**を、採用していないと建てられません。
+- すでに建っている建物の効果は、社会制度を変えても残ります（Caveman2Cosmos の `bRequiresActiveCivics` に当たるタグはありません）。
+- 名前の誤りは、ログの XML Error で知らせます。
+- 説明文は「必要条件: 原始部族社会 と 精霊崇拝」「必要条件: 世襲統治 または 代議制」のように出ます。
+
+```xml
+<PrereqOrCivics>
+	<CivicType>CIVIC_HEREDITARY_RULE</CivicType>
+	<CivicType>CIVIC_REPRESENTATION</CivicType>
+</PrereqOrCivics>
+```
+
+### BuildingInfo/PyOnBuilt, PyOnBeginTurn
+
+- 値: Python の式（フック）。
+- `PyOnBuilt`: 都市が生産で建物を完成したとき（無料の建物・イベント・Python で置いた建物では呼ばない）。
+- `PyOnBeginTurn`: その建物を持つ都市（陳腐化していないもの）の毎ターン、成長と生産の前。建物 1 種類につき 1 回。
+- 使える名前は `pCity`・`pPlayer`（持ち主）・`eBuilding` です。フックで都市を消さないでください。ワールドビルダーでは呼びません。
+- `CvHookUtils.py` の共通関数が呼べます（`gainGold`・`createUnits`・`addPromotion`・`healUnit`・`addCulture`・`isOnFeature` など。志向のフックと同じ関数で、`trait-hooks.md` を参照）。`EntryPoints\CvHookInterface.py` の先頭に、すべての種類のフックについて、呼ばれる時点・使える名前・サンプルがまとめてあります。
+- 説明文にはフックの効果が出ないので、建物の `Help` に書きます。
+
+```xml
+<PyOnBuilt>gainGold(pPlayer, 30)</PyOnBuilt>
+<PyOnBeginTurn>isEveryTurns(5) and addCulture(pCity, 10)</PyOnBeginTurn>
+```
+
+## 文明
+
+### CivilizationInfo/Traits
+
+- 値: `<TraitType>` のリスト。書式は指導者の `<Traits>` と同じ。
+- 文明が持つ志向です。プレイヤーは、指導者**または**文明が持っていれば、その志向を持ちます。両方が同じ志向を持っても、効果は 1 回分です。
+- カスタムゲームの指導者の一覧の志向の略称には、指導者の志向だけでなく文明の志向も出ます。指導者が複数の文明に属するときは、すべての文明に共通する志向だけです。「どの指導者でも全文明を指導できる」で別の文明と組み合わせても、略称は元の文明のままです。
+
+```xml
+<Traits>
+	<Trait>
+		<TraitType>TRAIT_EXAMPLE</TraitType>
+		<bTrait>1</bTrait>
+	</Trait>
+</Traits>
+```
+
+### CivilizationInfo/UniqueBuilds
+
+- 値: `<UniqueBuild>` のリスト。それぞれに `<BuildType>` と `<bUniqueBuild>`。
+- 文明に固有の作業（施設）を設定します。書いた作業は、その文明のプレイヤーが実行できます。
+- `BuildInfo` の `PrereqOrTraits` と併用すると、どちらかを満たせばよくなります。
+- どの文明にも書かれず `PrereqOrTraits` もない作業は、従来どおり全員ができます。**どこかの文明に書かれた作業は、その文明（と `PrereqOrTraits` の志向）だけ**になります。
+- 作業に `ReplacedBuild` を書けば、その文明では元の作業の代わりに出ます。`UnitsFromBuild`・`ReplacedImprovement` などはこれまでと同じです（`improvement-civic.md`）。
+- 作業は文明より先に読み込まれるので、名前を直接書けます。
+- 文明の説明文に固有の施設が出ます（施設がある文明だけ。文明の志向で得る施設も含み、指導者の志向は含みません）。施設の説明文には、その文明が出ます。ペディアの文明のページに「固有の施設」の段が出ます（施設がない文明は従来と同じ配置）。
+- 道路などの施設でない作業も設定できますが、説明文とペディアには出ません。
+- Python: `CvCivilizationInfo.isUniqueBuild(i)`・`isBuildOfCivilization(i)`。
+
+```xml
+<UniqueBuilds>
+	<UniqueBuild>
+		<BuildType>BUILD_EXAMPLE_TERRACE</BuildType>
+		<bUniqueBuild>1</bUniqueBuild>
+	</UniqueBuild>
+</UniqueBuilds>
+```
+
+### 開始位置のバイアス
+
+各プレイヤーの開始位置は、都市を建てる価値（found value）が一番高いタイルです。このタグは、文明や志向が好むタイルの価値に % を足します（合計が -100% 未満なら 0）。文明は `StartBias…` と書き、志向は同じものを、接頭辞なしで `StartBias` ノードの中に書きます。
+
+| `CivilizationInfo` | `TraitInfo/StartBias` | 意味 |
+|---|---|---|
+| `iStartBiasCoastal` | `iCoastal` | 開始タイルが海（湖でない。`MIN_WATER_SIZE_FOR_OCEAN`）に面していれば。 |
+| `iStartBiasRiver` | `iRiver` | 開始タイルが川沿いなら。 |
+| `StartBiasTerrains`: `<StartBiasTerrain>`（`<TerrainType>`・`<iStartBias>`） | `Terrains`: `<StartBiasTerrain>` | 都市圏（既定の半径の 21 タイル）の、その地形のタイル 1 つごとに。 |
+| `StartBiasFeatures`: `<StartBiasFeature>`（`<FeatureType>`・`<iStartBias>`） | `Features`: `<StartBiasFeature>` | 地形の特徴について同じ。 |
+| `StartBiasBonuses`: `<StartBiasBonus>`（`<BonusType>`・`<iStartBias>`） | `BonusBiases`: `<StartBiasBonus>` | 資源について同じ。（志向で `BonusBiases` なのは、`Bonuses` が `NoObsolescence` の要素名とすでに重なるため。） |
+
+- 丘陵は `TERRAIN_HILL` と下の地形の両方、山岳は `TERRAIN_PEAK` として数えます。
+- 文明と、そのプレイヤーの志向（指導者・文明・開始時の志向）の値を合計します。マイナスで避けます。大きな値ならほぼ必ずそこになります。
+- 志向の `StartBias` ノードには `SeaStart` も書けます（`trait-territory.md`）。
+- **開始位置を決めたあとの調整:** 元のゲームは、開始地域を調整します。`normalizeRemoveBadFeatures` は、食料も生産も上がらない特徴（ジャングルなど）を都市圏からすべて、その外側 2 タイルからは半分ほど消し、`normalizeRemoveBadTerrain` は食料の少ない地形（砂漠など）を変え、`normalizeRemovePeaks` は 3 タイル以内の山岳を丘陵にします。このため元のゲームでは、ジャングルや砂漠や山岳のバイアスがほとんど効きませんでした。この Mod では、そのプレイヤーのバイアスが正の特徴・地形・山岳は、消さず、変えません。
+- **地図:** Python で開始位置を決める地図スクリプトの多く（Pangaea・Terra・Earth2・Tectonics・Archipelago・Highlands など）は、共通の `CvMapGeneratorUtil.findStartingPlot` を呼ぶので、そこでも同じバイアスを掛けます（`CyPlayer.hasStartBias()`・`getStartBiasValue(pPlot, iFoundValue)`。`CvMapGeneratorUtil.py` は Warlords(J) のコピー）。独自の方法で開始位置を決める地図スクリプト（Inland Sea、`assignStartingPlots` を上書きするものの一部）や、上の調整を Python で置き換えるものでは効きません。DLL の開始位置（Continents・Fractal など）は、先に `findStartingArea` で大陸を選び、その中でだけバイアスを掛けます（選ばれた大陸に好む地形がなければ効きません）。チームの仲間を近づける開始位置の入れ替えで崩れることがあります。
+- 志向の説明文に「開始位置の好み: …」の行が、文明の説明文に見出し「開始位置の好み」の下に同じものが出ます（開始時の画面では出ません）。
+
+```xml
+<iStartBiasCoastal>500</iStartBiasCoastal>
+<StartBiasTerrains>
+	<StartBiasTerrain>
+		<TerrainType>TERRAIN_GRASS</TerrainType>
+		<iStartBias>10</iStartBias>
+	</StartBiasTerrain>
+</StartBiasTerrains>
+```
+
+志向では次のように書きます。
+
+```xml
+<StartBias>
+	<iCoastal>500</iCoastal>
+	<Terrains>
+		<StartBiasTerrain>
+			<TerrainType>TERRAIN_GRASS</TerrainType>
+			<iStartBias>10</iStartBias>
+		</StartBiasTerrain>
+	</Terrains>
+</StartBias>
+```
