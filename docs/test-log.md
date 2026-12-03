@@ -292,3 +292,4 @@
 - 2026-12-03: `FeatureEffects/Routes`（`TRAIT_TEST_FEATURE_ROUTES`。検証用社会制度（森の道）の採用中だけ得る）で、森の中の資源が道路なしで使えることを確認した
 - 2026-12-03: 志向の Schema の `ElementType` の宣言を見出しごとに並べ直し、`TRAIT_TEST` に見出しのコメントを入れたあとも、XML のエラーなしで起動し、`TRAIT_TEST` の説明文が変わらないことを確認
 - 2026-12-03: ペディアの志向・指導者・文明のページで、`CvPediaTextWrap` が折り返した行が `•` の後ろにそろうことを確認（`TRAIT_TEST_GREAT_LEAP` の `Help` も名前の次の行に出る）
+- 2026-12-03: 国王と神聖ローマの 6 人（`AI_DIPLOCOMMENT_FIRST_CONTACT` の応答を `CIV4DiplomacyInfos.xml` に追加）の初対面のセリフが出ることを確認した（BtS の指導者には専用の応答だけがあり、ない指導者は空白になる）
