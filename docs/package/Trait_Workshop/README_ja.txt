@@ -24,7 +24,7 @@ XML を書くだけで、新しい効果を持つ文明・指導者・ユニッ�
 - Unofficial 3.19 Patch 1.6 を取り込んでいます。
 
 この配布物は枠組みそのもので、新しい文明は入っていません。
-「Better Traits」（better_trait_mod）は、この枠組みで作った別の Mod で、
+「Trait Workshop: Civilizations」は、この枠組みで作った別の Mod で、
 ゲームの文明と指導者に新しい志向を与えています。タグの使い方の大きな例にも
 なっています。
 

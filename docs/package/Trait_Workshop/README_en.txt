@@ -26,7 +26,7 @@ writing XML, without writing C++.
 - The Unofficial 3.19 Patch 1.6 is included.
 
 This package is the framework itself. It does not add new civilizations.
-"Better Traits" (better_trait_mod) is a separate mod built on this framework:
+"Trait Workshop: Civilizations" is a separate mod built on this framework:
 it gives the civilizations and leaders of the game new traits, and it is a
 large example of how the tags are used.
 
