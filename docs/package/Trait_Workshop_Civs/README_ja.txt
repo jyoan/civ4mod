@@ -1,9 +1,9 @@
 ﻿Trait Workshop: Civilizations（トレイトワークショップ：シヴィライゼーションズ）
 Civilization IV: Beyond the Sword 日本語版（3.19）用 Mod
 
-バージョン: <VERSION>
-作者: <AUTHOR>
-連絡先: <CONTACT>
+バージョン: 1.0
+作者: jyoan
+連絡先: jyoantager@gmail.com
 
 
 1. この Mod について
@@ -108,3 +108,4 @@ Trait Workshop: Civilizations のクレジットを書いてください。
 - Kael 氏と Fall from Heaven 2 のチーム: 呪文の仕組みと、いくつかのタグの
   名前（資源・施設・昇進の効果）。
 - Caveman2Cosmos のチーム: いくつかのタグの名前。
+- 新しいボタンなどの画像の多くは、OpenAI Codex で作成しました。

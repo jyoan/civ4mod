@@ -1,9 +1,9 @@
 Trait Workshop: Civilizations
 A mod for Civilization IV: Beyond the Sword 3.19
 
-Version: <VERSION>
-Author: <AUTHOR>
-Contact: <CONTACT>
+Version: 1.0
+Author: jyoan
+Contact: jyoantager@gmail.com
 
 
 1. What it is
@@ -109,3 +109,4 @@ This does not apply to the parts made by others:
 - Kael and the team of Fall from Heaven 2: the spell system, and the names of
   several tags (the effects of resources, improvements and promotions).
 - The team of Caveman2Cosmos: the names of several tags.
+- Most of the new buttons and other images were made with OpenAI Codex.
