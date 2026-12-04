@@ -49,7 +49,7 @@ build.bat en         英語版 DLL を CvGameCoreDLL\Release_en\ にビルド（
 `<CIV4>` = `C:\Program Files (x86)\CYBERFRONT\Sid Meier's Civilization 4(J)`、`<BTS>` = `<CIV4>\Beyond the Sword(J)`、`<WL>` = `<CIV4>\Warlords(J)`。
 
 - 元ファイルを探す順は **`<BTS>` → `<WL>` → `<CIV4>`**（`Assets\XML\`・`Assets\Python\`）。最初に見つかったものが実際に使われている（BtS(J) は自分に無いファイルを Warlords(J)、無印から読む）
-- 配置先は `<BTS>\Mods\Trait_Workshop\`（`civ-design` ブランチは `Mods\better_trait_mod\`）。`Assets\` を robocopy `/MIR` でミラー同期する
+- 配置先は `<BTS>\Mods\Trait_Workshop\`（`civ-design` ブランチは `Mods\Trait_Workshop_Civs\`）。`Assets\` を robocopy `/MIR` でミラー同期する
 - **Mod フォルダ側で直接編集しない**（次の配置で消える）。`<BTS>\Assets\CvGameCoreDLL.dll`（製品版）は上書きしない
 - ゲームのログは `%USERPROFILE%\Documents\My Games\Beyond the Sword(J)\Logs`（`xml.log`・`PythonErr.log` など）
 

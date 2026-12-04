@@ -4,7 +4,7 @@ CLAUDE.md の「git」の補足。マージするとき、`civ-design` で作業
 
 ## ブランチ
 
-- `master` がベース（DLL・Schema・Python の機能、タグ、検証用データ）。実在の文明のデザイン（日本の武士道など）は `civ-design` に入れる。`civ-design` は別の Mod（`Mods\better_trait_mod`）として配置する
+- `master` がベース（DLL・Schema・Python の機能、タグ、検証用データ）。実在の文明のデザイン（日本の武士道など）は `civ-design` に入れる。`civ-design` は別の Mod（`Mods\Trait_Workshop_Civs`）として配置する
 - 機能を足すときは `master` で実装してコミットし、そのあと `civ-design` で `git merge master` する。文明のデザインの途中で新しいタグが要るとわかったときも、先に `master` に入れる
 - `civ-design` では `CvGameCoreDLL/`・Schema・`Assets/CvGameCoreDLL.dll` を変更しない（DLL の衝突を防ぐ）
 - `build.bat` が配置するのは**今のブランチ**の `Assets\` なので、ブランチを切り替えたら配置し直し、Info の数が違うのでキャッシュも消す
