@@ -3,7 +3,7 @@ Civilization IV: Beyond the Sword 日本語版（3.19）用 Mod
 
 バージョン: 1.0
 作者: jyoan
-連絡先: jyoantager@gmail.com
+連絡先: https://forums.civfanatics.com/members/jyoan.292259/（civfanatics のアカウント）
 
 
 1. この Mod について

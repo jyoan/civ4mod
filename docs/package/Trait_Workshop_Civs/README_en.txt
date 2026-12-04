@@ -3,7 +3,7 @@ A mod for Civilization IV: Beyond the Sword 3.19
 
 Version: 1.0
 Author: jyoan
-Contact: jyoantager@gmail.com
+Contact: https://forums.civfanatics.com/members/jyoan.292259/ (account on civfanatics)
 
 
 1. What it is
