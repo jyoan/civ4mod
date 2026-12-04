@@ -16,7 +16,10 @@
 #      tools\check_refs.ps1 -Assets finds no error
 #   4. adds the modder manual of the edition (docs\manual\ja or docs\manual\en, as <MODNAME>\Manual\) when the branch has it,
 #      and checks it: the links between the chapters, and no name of the test data
-#   5. writes OUT.zip with the folder <MODNAME>\ (the mod name is MODNAME of build.bat) holding Assets\, Manual\ and the .ini
+#   5. adds docs\package\<MODNAME>\README_<edition>.txt as <MODNAME>\README.txt, with <MODNAME> in the text replaced by the mod
+#      name (fails when the file is missing; warns about the placeholders <VERSION>, <AUTHOR>, <CONTACT> that are left)
+#   6. writes OUT.zip with the folder <MODNAME>\ (the mod name is MODNAME of build.bat) holding Assets\, Manual\, README.txt
+#      and the .ini
 #
 # Exit code: 0 = done, 1 = failed (no zip is written).
 
@@ -41,6 +44,8 @@ REFERENCE = re.compile(r'(?m)^[ \t]*<(\w+)>([A-Z][A-Z0-9_]*)</\1>[ \t]*\r?$')
 MANUAL_TEST_NAME = re.compile(r'(?<![A-Za-z0-9])(?:[A-Z0-9]+_)*TEST(?:_[A-Z0-9]+)*(?![A-Za-z0-9])')
 MANUAL_ALLOWED_NAMES = ['REVOLT_TEST_PROB']
 MANUAL_LINK = re.compile(r'\]\(([^)#\s]+\.md)(?:#[^)\s]*)?\)')
+
+README_PLACEHOLDERS = ['<VERSION>', '<AUTHOR>', '<CONTACT>']
 
 REMOVED_FILES = ['XML/Text/CIV4GameText_ClaudeSample_Test.xml', 'Python/ct.py']
 
@@ -185,7 +190,7 @@ def git_state(repo):
 		return subprocess.run(['git', '-C', repo] + list(arguments), capture_output=True, text=True).stdout.strip()
 	branch = git('branch', '--show-current')
 	commit = git('rev-parse', '--short', 'HEAD')
-	dirty = [l for l in git('status', '--porcelain', '--', 'Assets', 'CvGameCoreDLL', '*.ini', 'docs/manual').splitlines()
+	dirty = [l for l in git('status', '--porcelain', '--', 'Assets', 'CvGameCoreDLL', '*.ini', 'docs/manual', 'docs/package').splitlines()
 		if not l.endswith('Assets/CvGameCoreDLL.dll')]
 	return branch, commit, dirty
 
@@ -262,6 +267,16 @@ def main(argv):
 			print('added the manual (%d files)' % len(os.listdir(os.path.join(stage, 'Manual'))))
 		else:
 			print('no manual in this branch (docs\\manual\\%s)' % edition)
+
+		readme = os.path.join(repo, 'docs', 'package', mod_name, 'README_%s.txt' % edition)
+		if not os.path.isfile(readme):
+			print('ERROR: %s is missing' % readme)
+			return 1
+		data = open(readme, 'rb').read().replace(b'<MODNAME>', mod_name.encode('ascii'))
+		open(os.path.join(stage, 'README.txt'), 'wb').write(data)
+		left = [p for p in README_PLACEHOLDERS if p.encode('ascii') in data]
+		if left:
+			print('WARNING: the README still has %s' % ', '.join(left))
 
 		if os.path.isfile(output):
 			os.remove(output)
