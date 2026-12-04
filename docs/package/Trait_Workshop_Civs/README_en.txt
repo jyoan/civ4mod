@@ -45,6 +45,9 @@ framework for modders (start with Manual\README.md).
 ---------------
 
 1. Extract the zip file into the folder Mods of Beyond the Sword, for example:
+     Steam:
+     C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization IV Beyond the Sword\Beyond the Sword\Mods\
+     Disc:
      C:\Program Files (x86)\2K Games\Firaxis Games\Sid Meier's Civilization 4\Beyond the Sword\Mods\
    You get the folder Mods\<MODNAME>\ with Assets, Manual and <MODNAME>.ini.
 2. Start Beyond the Sword and choose Advanced > Load a Mod > <MODNAME>.
