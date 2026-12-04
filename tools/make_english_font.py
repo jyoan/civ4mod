@@ -9,6 +9,7 @@
 #   python -I tools\make_english_font.py JP_ASSETS_DIRS EN_ASSETS_DIRS OUT_DIR
 # where JP_ASSETS_DIRS / EN_ASSETS_DIRS are Assets folders joined with ";" in the order the game looks for files
 # (BtS, Warlords, base), and OUT_DIR gets Assets\res\Fonts\GameFont.tga and GameFont_75.tga.
+# A sheet that the mod does not have is skipped: the English edition then uses its own.
 # Exit code: 0 = done, 1 = a sheet cannot be made.
 
 import os
@@ -81,8 +82,12 @@ def main(argv):
 		jp = find(jp_folders, relative)
 		en = find(en_folders, relative)
 		mod = os.path.join(repo, 'Assets', relative)
+		if not os.path.isfile(mod):
+			# The mod keeps the font of the game, so the English edition uses its own sheet
+			print('%s: not in the mod, the English edition keeps its own' % name)
+			continue
 		if jp is None or en is None or not os.path.isfile(mod):
-			print('ERROR: %s is not found in all of the Japanese edition, the English edition and the mod' % name)
+			print('ERROR: %s is in the mod but not found in the Japanese or the English edition' % name)
 			failed = True
 			continue
 		try:
