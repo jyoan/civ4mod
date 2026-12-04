@@ -1,9 +1,9 @@
 ﻿Trait Workshop（トレイトワークショップ）
 Civilization IV: Beyond the Sword 日本語版（3.19）用 Mod
 
-バージョン: <VERSION>
-作者: <AUTHOR>
-連絡先: <CONTACT>
+バージョン: 1.0
+作者: jyoan
+連絡先: jyoantager@gmail.com
 
 
 1. この Mod について
