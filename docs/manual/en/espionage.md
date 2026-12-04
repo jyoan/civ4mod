@@ -1,0 +1,128 @@
+# Espionage mission tags
+
+Tags this mod adds to `EspionageMissionInfo` in `CIV4EspionageMissionInfo.xml` (the schema is `GameInfo\CIV4GameInfoSchema.xml`). All of them are optional and go at the end of the `<EspionageMissionInfo>` element, in the order below. A tag you leave out is 0, false, or an empty list.
+
+## EspionageMissionInfo/PrereqOrTraits
+
+- File: `CIV4EspionageMissionInfo.xml`
+- Value: a list of `<TraitType>` elements. Optional (the default is an empty list = no restriction).
+- Only a player who has **at least one** of the listed traits can use the mission. The trait may come from the leader or from the civilization.
+- It works on the list of missions of the spy, on the cost shown by the espionage advisor, and on the AI.
+- The text of a trait shows a line "Enabled espionage missions: ..." with the names of the missions that list the trait.
+- The civilization selection screen does not show this line, because the missions are loaded when the game starts.
+
+```xml
+<EspionageMissionInfo>
+	...
+	<PrereqOrTraits>
+		<TraitType>TRAIT_SECRET_POLICE</TraitType>
+	</PrereqOrTraits>
+</EspionageMissionInfo>
+```
+
+## EspionageMissionInfo/DisableTraits
+
+- Value: a list of `<TraitType>` elements. Optional.
+- A player who has **at least one** of the listed traits cannot use the mission, even if it is allowed by `PrereqOrTraits`.
+- The text of a trait shows a line "Disabled espionage missions: ...".
+- Use it to remove a mission from a civilization, for example a mission of a peaceful civilization that does not use spies for sabotage.
+
+```xml
+<DisableTraits>
+	<TraitType>TRAIT_PEACEFUL</TraitType>
+</DisableTraits>
+```
+
+### Python
+
+- `CyPlayer.isEspionageMissionAllowed(eMission)`: true if the player may use the mission, by `PrereqOrTraits` and `DisableTraits`.
+
+## EspionageMissionInfo/bKillGreatPerson
+
+- Value: boolean. Default false.
+- The mission kills a great person that is settled in the target city. What is removed is one free specialist that does not come from a building, that is, a settled great person (specialists that come from events count too).
+- The mission must have `bIsTwoPhases` 1. In the first phase the spy chooses the kind of specialist (the kinds that the city has).
+- The cost is `iCost`, changed by the game speed in the same way as the other missions that are paid with research (a slower game costs more).
+- The target is told that a great person was killed.
+
+## EspionageMissionInfo/bKidnapGreatPerson
+
+- Value: boolean. Default false.
+- The mission removes a settled great person in the target city, like `bKillGreatPerson`, and the great person unit is created for the player who did the mission, in the capital of that player.
+- A player who has no capital cannot kidnap.
+- The mission must have `bIsTwoPhases` 1, to choose the kind of specialist.
+- Both sides are told by messages.
+
+```xml
+<EspionageMissionInfo>
+	<Type>ESPIONAGEMISSION_KIDNAP_GREAT_PERSON</Type>
+	...
+	<iCost>800</iCost>
+	<bIsTwoPhases>1</bIsTwoPhases>
+	<bTargetsCity>1</bTargetsCity>
+	<iDifficultyMod>50</iDifficultyMod>
+	...
+	<bKidnapGreatPerson>1</bKidnapGreatPerson>
+</EspionageMissionInfo>
+```
+
+### Python
+
+- `CyPlayer.getGreatPersonUnit(eSpecialist)`: the unit that a great person of this specialist type becomes.
+
+### Missions that the mod adds
+
+| Mission | iCost | iDifficultyMod |
+|---|---|---|
+| `ESPIONAGEMISSION_KILL_GREAT_PERSON` | 500 | 25 |
+| `ESPIONAGEMISSION_KIDNAP_GREAT_PERSON` | 800 | 50 |
+
+Anyone can use them, as nothing is written in `PrereqOrTraits`. Give them a `PrereqOrTraits` to make them a special ability.
+
+## EspionageMissionInfo/bSwitchAnyCivic, iSwitchCivicCostFactor
+
+- Value: `bSwitchAnyCivic` is a boolean (default false), `iSwitchCivicCostFactor` is an int (default 0).
+- The mission forces the target player to change to a civic that the player can adopt and does not have now. The base game mission can only force a civic that the spy's civilization has; this tag allows **any** civic that the target can adopt.
+- The mission must have `bIsTwoPhases` 1. In the first phase the spy chooses the civic.
+- If the civic option has several slots (see `CivicOptionExtraSlots`), the civic in the first slot is replaced.
+- `iSwitchCivicCostFactor` is the factor of the cost, in the same way as in the base game missions that change a civic (the base game uses 60000). The cost is also changed by `iDifficultyMod`.
+
+```xml
+<iSwitchCivicCostFactor>90000</iSwitchCivicCostFactor>
+...
+<bSwitchAnyCivic>1</bSwitchAnyCivic>
+```
+
+### Mission that the mod adds
+
+`ESPIONAGEMISSION_SUBVERT_CIVIC`: factor 90000 (60000 in the base game mission), `iDifficultyMod` 50.
+
+## EspionageMissionInfo/bSwitchAnyReligion, bSwitchNoReligion, iSwitchReligionCostFactor
+
+- Value: `bSwitchAnyReligion` and `bSwitchNoReligion` are booleans (default false), `iSwitchReligionCostFactor` is an int (default 0).
+- `bSwitchAnyReligion`: the mission forces the target player to change the state religion to any religion that exists in a city of the target, and that is not the state religion now.
+- `bSwitchNoReligion`: "no state religion" is also in the list of choices.
+- The mission must have `bIsTwoPhases` 1, to choose the religion.
+- `iSwitchReligionCostFactor` is the factor of the cost (the base game uses 60000), like `iSwitchCivicCostFactor`.
+- If the state religion is abolished, the target is told that "enemy spies took over the clergy and abolished our state religion".
+
+```xml
+<iSwitchReligionCostFactor>90000</iSwitchReligionCostFactor>
+...
+<bSwitchAnyReligion>1</bSwitchAnyReligion>
+<bSwitchNoReligion>1</bSwitchNoReligion>
+```
+
+### Mission that the mod adds
+
+`ESPIONAGEMISSION_SUBVERT_RELIGION`: factor 90000 (60000 in the base game mission), `iDifficultyMod` 50.
+
+## The AI
+
+The AI uses the missions of this mod when it evaluates the targets of its spies:
+
+- A mission that makes the target unhappy is valued only if the mission has `PrereqOrTraits`, that is, if it is a special ability. The value is 16 for each turn of each angry citizen that the mission causes beyond the happiness that the target has to spare.
+- Killing a great person and kidnapping a great person are valued by 250 for each great person point. Kidnapping adds the same value again, and the value of the great people threshold. The AI may stay in the city and save espionage points until it can pay for the mission.
+- Changing a civic is done only to a civic that is worse for the target. The value is 2 for each citizen of the target plus 2 times the loss.
+- Changing the religion is valued by the loss of the religion values, plus 3 for each citizen and the loss. The AI never removes its own state religion.
+- The anarchy counter of a mission is not used by the AI.

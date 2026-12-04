@@ -1,0 +1,74 @@
+# Mod 作者向けマニュアル: 目次
+
+このマニュアルは、この Mod が Civilization IV: Beyond the Sword に追加した XML のタグ、Python のフック、ルールを説明します。この Mod の狙いは、XML から設定できる要素を増やすことです。新しい効果は、Info（主に志向 `TraitInfo`）のタグとして足し、特定の文明だけのための専用コードを DLL に書きません。タグを書けば、DLL と Python が働きます。
+
+章は分野ごとに分かれています。作りたいものに合う章を開き、タグの見出しを読んでください。どのタグも同じ形式で、値、働き、XML の例、読み出す Python 関数の順に書いてあります。
+
+## 章の一覧
+
+### 志向
+
+志向（`CIV4TraitInfos.xml` の `TraitInfo`）は、新しい効果を置く主な場所です。プレイヤーが持つすべての志向の値は合計されます。
+
+| 章 | 内容 |
+|---|---|
+| [trait-economy.md](trait-economy.md) | 産出、商業、幸福、衛生、専門家、偉人、黄金期、交易路。志向の章に共通のルールもあるので、最初に読んでください。 |
+| [trait-military.md](trait-military.md) | ユニット、戦闘、征服、昇進、経験値、維持費、ほかの指導者の基本志向を得る `TraitGain`。 |
+| [trait-cities.md](trait-cities.md) | 都市の建設、都市圏、国境と文化、占領した都市、都市の建物。 |
+| [trait-territory.md](trait-territory.md) | 地域区分（新世界・海外・遠方）、地形と地形の特徴、移動、蛮族、資源の発見、開始位置。 |
+| [trait-religion.md](trait-religion.md) | 都市の宗教、宣教師、宗教の伝播、他国の文化による不満。 |
+| [trait-diplomacy.md](trait-diplomacy.md) | 他国の情報、AI の態度、交易（取引を含む）、属国、ユニットの貸与。 |
+| [trait-rules.md](trait-rules.md) | 社会制度、技術、陳腐化、固有ユニット、急ぎ、ランダムイベント、そのほかのゲームルール。 |
+| [trait-hooks.md](trait-hooks.md) | Python のフック（`PyOn...`）、`CvHookUtils.py` の共通関数、一時的な志向とカウンター、暦による偉人、条約圏、`ConditionalFreeTraits`。 |
+
+### そのほかの Info
+
+| 章 | 内容 |
+|---|---|
+| [promotion.md](promotion.md) | 昇進のタグ: 経験値と期限、戦闘の結果、移動、略奪、そのほかの能力、Python のフック。 |
+| [promotion-combat.md](promotion-combat.md) | 戦闘力を % で変える昇進のタグ（`ConditionalCombat`）。 |
+| [unit.md](unit.md) | ユニットのタグ: ユニットを許す志向、アップグレードの割引、費用の増加、都市がユニットを作る条件（`CityPrereqs`）など。 |
+| [building-civ.md](building-civ.md) | 建物と文明のタグ: 都市圏の半径、世界遺産、建設の条件、固有の建造物、開始位置の好み。 |
+| [improvement-civic.md](improvement-civic.md) | 施設、作業、専門家、社会制度、資源、イベントのトリガー、生産の種類、プロジェクト、`FreeTraits`、技術・社会制度・ユニットのフック。 |
+| [corporation.md](corporation.md) | 企業のタグ。 |
+| [espionage.md](espionage.md) | 諜報任務のタグ。 |
+| [spell.md](spell.md) | 呪文: ボタンで使うユニットの行動（FFH2 の仕組み）。 |
+
+### Trait Workshop: Civilizations
+
+| 章 | 内容 |
+|---|---|
+| [civilizations.md](civilizations.md) | Trait Workshop: Civilizations の 34 文明・52 人の指導者の志向: それぞれの効果と、魅力・ほかとの違い。 |
+
+### Mod 全体
+
+| 章 | 内容 |
+|---|---|
+| [misc.md](misc.md) | ゲームオプション、AI 観戦、ゲーム中の志向の付け外し、`GlobalDefinesAlt.xml` の値、BtS 本体の修正（Unofficial Patch を含む）、画面の表示の追加。 |
+
+## 目的から探す
+
+| やりたいこと | 読む章 |
+|---|---|
+| 文明に新しいボーナスや新しいルールを与える | 志向の章。上の表から分野を探す。 |
+| 出来事が起きたときに 1 回だけ何かをする（都市の建設、技術の獲得、宣戦など） | `trait-hooks.md`（志向）、`improvement-civic.md` の末尾のフック（技術・社会制度・ユニット）。 |
+| 固有の建物・ユニット・施設・社会制度・資源を作る | `building-civ.md`、`unit.md`、`improvement-civic.md`（固有版は `PrereqOrTraits` か置換のタグ）。 |
+| 戦闘を変える昇進を作る | `promotion-combat.md`、`promotion.md`。 |
+| 呪文やユニットの行動を足す | `spell.md`。 |
+| 地図で効果を変える（新世界・海外・遠方） | `trait-territory.md`。 |
+| ゲーム全体のルールを変える | `misc.md`（ゲームオプション、`GlobalDefinesAlt.xml`）。 |
+
+## 共通のルール
+
+次のルールは、どの章でも同じです。
+
+- **タグはすべて省略できます。** 省略したタグは 0・偽・空のリストです。初期値でないタグだけを書いてください。「なし」は `NONE` と書きます（`UPKEEP_NONE` のような値はありません）。
+- **タグの順序**は、スキーマ（`CIV4*Schema.xml`）の順です。この Mod のスキーマは `Assets\XML\` にあります。新しいタグは、スキーマで `minOccurs="0"` です。スキーマには見出しのコメント（「幸福と衛生」など）があり、タグを置く場所がわかります。
+- **リスト。** `<iYield>` のリストの順は、食料・生産・商業です。`<iCommerce>` のリストの順は、金・研究・文化・諜報です。リストは項目数より短くてもよく、残りは 0 です。
+- **Mod のファイルは、同じ名前の本体のファイルを置き換えます。** 本体の XML や Python を変えるには、まず `Assets\` の下の同じ相対パスにコピーしてから、そのコピーを編集します。XML は ASCII で、改行は CRLF のまま保ってください。本体の Python は Python 2.4 なので、`with` 文、条件式（`a if c else b`）、`except E as e`、`str.format` は使えません。
+- **新しい Info は、ファイルの末尾に足します。** Info の番号はファイルの順なので、新しい志向・昇進・技術・ユニットは、必ず末尾に足します。Info の数が変わったら、ゲームを終了した状態で、ゲームのキャッシュ（ローカルのアプリケーションデータの `My Games\Beyond the Sword` の `cache` フォルダの `*.dat`）を消してください。
+- **あとで読み込まれる Info。** あとで読み込まれる Info を参照するタグは、DLL で特別な手順（`readPass3`）が必要です。このマニュアルのタグには、すでに入っています。C++ で自分のタグを足すときにだけ関係します。
+- **テキスト。** 名前と説明文は `Assets\XML\Text\` にあります。Python のフックの説明は志向の `Help` に自動では出ないので、フックの働きは自分で書いてください。
+- **マルチプレイ。** ゲーム状態を変える乱数は、`CyGame().getSorenRandNum(iNum, "reason")` を使います。`random` や `rand()` は使いません。フックと呪文は、すべてのマシンで同じ順に呼ばれます。
+- **既存のセーブ。** ゲーム開始時にプレイヤーへ足す値（志向の章の表の「start」の印）は、それなしで始めたセーブには与えられません。そのようなタグは、新しいゲームで確かめてください。そのほかは、そのつど計算するので、古いセーブでも効きます。
+- **例。** XML の例では `TRAIT_EXAMPLE` のような名前を使っています。自分の Info の名前に置き換えてください。例は、その節のタグだけを示しています。実際の Info には、本体のタグも必要です。

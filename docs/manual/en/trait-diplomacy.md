@@ -1,0 +1,226 @@
+# Trait tags: diplomacy
+
+Tags this mod adds to `TraitInfo` in `CIV4TraitInfos.xml` (the schema is `CIV4CivilizationsSchema.xml`) about the attitude of the AI, information about other civilizations, vassals, trade and lending units. Every tag is optional and a tag you leave out is 0, false, or an empty list. Write the tags in the order of the schema. The common rules of the trait chapters (the values of all the traits are added up) are the same as in `trait-economy.md`.
+
+Other diplomacy tags are in other chapters: `iAttitudeChange` and `PeaceAnger` in `trait-rules.md`, `Reveal/Bonuses` in `trait-territory.md`, the trade abilities (`bTechTrading` and so on) in the node `Abilities` of `trait-rules.md`, and espionage in `espionage.md`.
+
+## Information about other civilizations
+
+### TraitInfo/Reveal
+
+A node with three tags that show the inside of other civilizations in the tooltip of the leader name (the bottom right of the main screen) and of the leader face (the diplomacy screen and the foreign advisor). A tag is on if any of the traits of the player has it. (The tag `Bonuses` of this node is in `trait-territory.md`.)
+
+| Tag | Meaning |
+|---|---|
+| `bWonderProduction` | Shows the world wonders that the cities of the other civilization are building. |
+| `bWarPlans` | Shows the war plans of the other civilization (AI only). |
+| `bHiddenAttitude` | Shows the parts of the attitude of the AI that the base game hides. |
+
+**`bWonderProduction`**
+
+- For each city of the other civilization that has a world wonder at the head of its production, the tooltip shows "Building 'Pyramids': 'City name'". If you have not seen the city on your map, the city name is "???".
+- It shows also for a human player.
+- **Announcement:** a human player who has the trait (and has met the other team) gets a message with the name of the civilization, for example "Mongols: building 'Pyramids': '???'". If the city is visible, an arrow points to it. It is shown at the end of the city's turn when the world wonder at the head of the production is different from the one at the last check. It is shown again when the city switches to another wonder, and when it switches back. It is not shown just after loading a saved game.
+
+**`bWarPlans`**
+
+- If the team of the other civilization has a war plan (preparing, a war it started, or a war it was drawn into), the tooltip shows "War plan 'Civilization name': 'City name'". If there are several plans, the one the AI wants most is shown.
+- The city is the one of the target team that is the most valuable to the AI as a target. The civilization name is the owner of that city (the leader of the team if there is no city). A civilization you have not met and a city you have not seen are "???".
+- It is shown in the line of an AI civilization only when the viewer is the player you are playing (not in the relations between the AIs in the foreign advisor). A human civilization shows it in the same tooltip.
+- **Announcement:** a human player who has the trait gets a message when the team of an AI civilization that had no plan gets a new plan (preparing, war or a response; a change from preparing to total war is not announced). The city is chosen as seen from the leader of the team.
+
+**`bHiddenAttitude`**
+
+- Shows the parts of the AI's attitude that the base game's tooltip does not show, in green (plus) and red (minus) lines like the other parts. It is decided by the traits of the player you are playing, so it also shows for the relations between the AIs in the foreign advisor.
+- The parts: the character of the leader (`iBaseAttitude`), the difficulty (`iAttitudeChange` of the difficulty of the other), nearness in the attitude toward peace (between AIs only), respect for warmongering (between AIs only), the difference in the number of team members, the difference in rank (`iWorseRankDifferenceAttitudeChange`, `iBetterRankDifferenceAttitudeChange`), both being at the bottom (+1), and being on the losing side of a war (`iLostWarAttitudeChange`).
+- The sum of the lines shown is the value of the attitude (before it is limited to -100 to 100).
+
+- The texts show one line for each tag.
+- Python: `CyPlayer.isRevealWonderProduction()`, `isRevealWarPlans()`, `isRevealHiddenAttitude()`, and the same names in `CvTraitInfo`.
+
+```xml
+<Reveal>
+	<bWonderProduction>1</bWonderProduction>
+	<bWarPlans>1</bWarPlans>
+	<bHiddenAttitude>1</bHiddenAttitude>
+</Reveal>
+```
+
+## Attitude of the AI
+
+### TraitInfo/iDenounceAttitudeChange
+
+- Value: int.
+- The attitude of the other players (the AI) toward a player whose team declared war on a player with this trait changes by this value (a negative value lowers it). It lasts only while that war goes on (it ends with peace; it is not a memory).
+- Not counted: the team of the player with the trait (the base game already has a memory of "declared war on us"), the team that declared war, and the teams that have not met the team with the trait.
+- If a team declared war on several teams, the values are added.
+- The breakdown of the attitude shows "-2: war declared against ... (denounced)".
+- Python: `CvTraitInfo.getDenounceAttitudeChange()`, `CyPlayer.getDenounceAttitudeChange()`.
+- **Who declared war:** the game now records, for each team, whether it declared the current war. A defensive pact that brings a team into a war does not make it the one that declared it (nor the wars that follow from that). If a vassal of the declaring team joins in, the vassal counts as the one that declared it. A war declared on a vassal or a master of the other side also counts as declared. A team that joins a war (a permanent alliance, becoming or getting a vassal) copies the record of the team it joins. Wars from the start of the game (barbarians, scenarios) count as declared by neither. Python: `CyTeam.isWarDeclaredOn(eTeam)`, `isAtDefensiveWar()` (at war with a team that declared war on your team, other than barbarians and minor civilizations; the same as `bDefensiveWar` of `ConditionalFreeTraits`).
+
+### TraitInfo/Liberation
+
+- Value: a node with `iGreatGenerals` and `iAttitudeChange` (both optional).
+- A reward when you liberate a city that you conquered. Liberation is the base game's: give the city to the civilization it is liberated for in the diplomacy screen (the trade item "liberate"), or choose liberation in the popup when you capture a city.
+- It covers only the cities that the present owner got by conquest. A city that came by trade, gift or cultural revolt does not count. A liberated city is passed on by a trade, so taking it back and liberating it again gives nothing (the same city cannot give the reward twice). A city in a saved game from before the tag was added does not count, even if it was conquered.
+- `iGreatGenerals`: that many great generals appear in the capital of the liberator. The unit is that civilization's unit of the first unit that has a leader promotion (a unique great general replaces it). It is free: the threshold for the next great general does not go up. If there is no capital, none appears.
+- `iAttitudeChange`: the attitude of the civilization that got the city toward the liberator goes up by this value for each city, permanently (it does not decay). The breakdown of the attitude shows "liberated our city". The base game's memory of liberated cities (which fades) is added separately.
+- The values of several traits are added. The AI seldom liberates, so this is mainly for human players.
+- The text shows a line for each.
+- Python: `CyPlayer.getLiberationAttitude(ePlayer)`, `CyCity.isAcquiredByConquest()`, `CvTraitInfo.getLiberationGreatGenerals()`, `getLiberationAttitudeChange()`.
+
+```xml
+<Liberation>
+	<iGreatGenerals>1</iGreatGenerals>
+	<iAttitudeChange>2</iAttitudeChange>
+</Liberation>
+```
+
+## Trade
+
+### TraitInfo/Deals
+
+- Value: a node with four optional tags. Conditions of trading with the AI. The values of several traits are added (`bBuyCities` is on if any trait has it). They do not work in trades between two AIs (if the player with the trait is an AI, they work when another AI trades with that player).
+
+| Tag | Value | Meaning |
+|---|---|---|
+| `bBuyCities` | boolean | The AI sells cities to this player even in peacetime. (The base AI gives up a city only in a trade that ends a war.) |
+| `iCityValueModifier` | int (%) | The price of a city that this player receives in a trade (-50 is half price). It works also when you ask for a city in a trade that ends a war. It does not change what this player gets for a city that it gives to the AI. |
+| `iGoldLimitModifier` | int (%) | The most gold that the AI gives this player in one trade (both a lump sum and per turn). It is multiplied after the limit of the leader (`iMaxGoldTradePercent` and so on). The limits by the gold, the stored research and the income of the AI stay. |
+| `iGoldValueModifier` | int (%) | The value that the AI puts on the gold this player gives (a lump sum and per turn). In the base game 1 gold is worth 2, and 3 when the AI is in financial trouble. With 50, the AI asks for 2/3 of the gold. It is used for evaluating a deal, for the AI's counter proposal and for the AI's offer of a technology trade. |
+
+- **`bBuyCities`:** the limits of the base game stay: no capitals, no vassals, and the game option that forbids removing cities. The AI sells when the price (see below) is matched. The base diplomacy screen cannot combine a city with other items in a trade between a human and the AI in peacetime. If either player has `bBuyCities`, a city can be in the same trade with items that are not per turn (gold, technologies and so on; not with per-turn items, as in the base game). The importance of the city (a holy city, wonders) is not in the price (the base formula stays).
+- **The price on the screen:** when you put the cursor on a city of the AI in the diplomacy screen, it shows "Price: [gold]N (value V)" (for every city of an AI, whatever the traits). V is the value for the receiver, and N is V divided by the worth the AI gives to your gold, rounded up. In peacetime a trade with only N gold is accepted. During a war the value of ending the war is added, so it is not a guide.
+- Python: `CyPlayer.isBuyCities()`, `getDealCityValueModifier()`, `getDealGoldLimitModifier()`, `getDealGoldValueModifier()`.
+
+```xml
+<Deals>
+	<bBuyCities>1</bBuyCities>
+	<iCityValueModifier>-50</iCityValueModifier>
+	<iGoldValueModifier>50</iGoldValueModifier>
+</Deals>
+```
+
+### TraitInfo/LendLease
+
+- Value: a node with five optional tags. Lend-lease: send a unit in your city to the capital of a civilization that is at peace, and the unit becomes theirs. The values of several traits are added (`bLendLease` is on if any trait has it). The AI does not use it. It does not stop a player from sending so much that the other falls into financial trouble.
+
+| Tag | Value | Meaning |
+|---|---|---|
+| `bLendLease` | boolean | Units in your cities get an action button "Lend-lease" (the picture is the same as "gift"). It is not shown outside a city. |
+| `iResearchPercent` | int (%) | You get this percent of the total production cost of the units sent (with cargo) as research. |
+| `iGoldPercent` | int (%) | The same, as gold. |
+| `iAttitudeChange` | int | Each time you send (any number of units counts once), the "trade" part of the other's attitude toward you goes up by exactly this value. |
+| `iAttitudeLimit` | int | The upper limit of what `iAttitudeChange` raises. Omitted (0) or 5 or more means 4 (the limit of the base game). |
+
+- **The button:** it is disabled if there is no civilization that you can send to. Pressing it opens a popup to choose the destination. The list has the civilizations that are alive, that you have met, that you are not at war with, and that have a capital (teammates and vassals included; not barbarians). Each button shows the name of the leader (and the civilization), the civilizations that it is at war with (those that you have met), its attitude (AI only) and the expected research and gold. If only some of the units can be sent, the button shows "M of N units". A civilization that cannot get any unit is listed in gray text with the reason (the reason of the first unit that could not be sent).
+- **Conditions for each unit:** it is in your city; it is not a corporate executive; a ship needs the capital of the other to be on the coast (next to water of `MIN_WATER_SIZE_FOR_OCEAN` tiles or more); the other has not reached the limit of the unit class (team and player); the other AI accepts it (an AI in financial trouble accepts only the workers, work boats and missionaries it needs).
+- **What happens:** the selected units are made into one group (as for a move order) and sent. The units that meet the conditions, and their cargo, are sent. The units appear in the capital of the other. The cargo appears unloaded; cargo that cannot be sent is unloaded in the city it was in. Experience, promotions, damage and the movement left are kept. The UnitAI becomes the default UnitAI of the unit (in the base game a gift keeps the UnitAI of the giver). The Python event `unitGifted` is called for each unit. `PyOnCreated` and `PyOnDeath` of the unit are not called. The "helped us" value that a base gift adds (1/5 of the production cost) is not added (use `iAttitudeChange`).
+- **`iResearchPercent`, `iGoldPercent`:** the production cost is the giver's cost (with the modifiers of game speed, era and so on), summed before sending, and the percent is applied once to the sum. Research goes to the technology being researched, or to the overflow if there is none.
+- **`iAttitudeChange`:** the "trade" attitude of the base game is (aid value + difference of trade value) / ((turns since meeting + 1) x 5), from 0 to 4, and normal trades share the same limit. The value does not decrease, but the divisor grows each turn, so the effect fades with time (as in the base game). As in the base game, the attitude of civilizations at war with the receiver may go down.
+- Python: `CyPlayer.isLendLease()`, `getLendLeaseResearchPercent()`, `getLendLeaseGoldPercent()`, `getLendLeaseAttitudeChange()`, `getLendLeaseAttitudeLimit()`, `canLendLeaseTo(ePlayer)`, `CommandTypes.COMMAND_LEND_LEASE`.
+
+```xml
+<LendLease>
+	<bLendLease>1</bLendLease>
+	<iResearchPercent>25</iResearchPercent>
+	<iGoldPercent>25</iGoldPercent>
+	<iAttitudeChange>1</iAttitudeChange>
+</LendLease>
+```
+
+## Vassals
+
+### TraitInfo/bHumanCanBeVassal
+
+- Value: boolean.
+- A human player can become the vassal of an AI player (a peaceful vassal or surrender). The base game makes only a human a vassal of a human (it looks at the trait of the player that would become the vassal).
+- An AI master accepts as it does between AIs: only if it is able to take over the war and peace of the vassal. Otherwise it accepts as it accepts a gift. The side of the vassal is a human, so that decision passes.
+- After that it is the same as a vassal between humans in the base game: the vassal joins the wars of the master, cannot declare war or make peace alone, a peaceful vassal can end it after `PEACE_TREATY_LENGTH` turns, a surrendered vassal can end it when it meets the conditions for a vassal revolt, and the master cannot end it.
+- The AI never asks a human to become a vassal or to surrender.
+- Combine it with `bVassal` of `ConditionalFreeTraits`.
+- Python: `CyPlayer.isHumanCanBeVassal()`, `CvTraitInfo.isHumanCanBeVassal()`.
+
+### TraitInfo/FoundingVassal
+
+- Value: a node (all tags optional; if you write the node the effect is on).
+- When the player founds the first city, an AI civilization joins the game near it and joins the team as a permanent ally.
+
+| Tag | Meaning |
+|---|---|
+| `CivilizationType` | The civilization that joins. |
+| `LeaderType` | Its leader. |
+| `HandicapType` | The difficulty of this AI (see below). |
+| `iRange` | The distance from the first city (default 5, at least 1). |
+| `CivilizationTypes` | A list of candidate civilizations. |
+| `bTechCostMember` | 1 counts the joined AI in the research cost by the number of team members. |
+
+- **When:** at the end of founding the city (after `PyOnCityFounded` and `CityFoundedUnits`). Only once for each player (even if the player loses all cities and founds again, and even if nothing happened). If several traits have it, the one with the smallest number is used. Barbarians and minor civilizations are excluded. In an advanced start it happens when the first city is placed (the AI stays even if the city is sold back).
+- **Slot of the player:** a slot that has never joined, then the slot of a dead player (when its team is dead too), the same as the split of a colony. If there is no free slot nothing happens.
+- **Civilization and leader:** the civilization and the leader may be combined freely. The value is not used if it is used by a player that has already joined, if it is barbarian, `NONE` or not written; then it is chosen automatically. With `CivilizationTypes`, if `CivilizationType` cannot be used or is not written, one is chosen at random from the unused civilizations in the list (`bAIPlayable` is not checked, so a civilization that you cannot choose can be a candidate). If all candidates are used, it is automatic. The text shows "one of A, B (random)". The automatic civilization is chosen as for the split of a colony: a civilization other than yourself that is unused and playable by the AI, preferring those with `DerivativeCiv`, then at random. The automatic leader is chosen at random from unused leaders: the leaders of that civilization first, then all leaders except the reserved ones (the leader of the civilization is chosen first even with the game option "Lead Any Civ" turned on, so that a joined civilization gets its own leader).
+- **Reserved leaders:** the leaders that exist only in civilizations that have both `bPlayable` and `bAIPlayable` at 0 (the leaders of the civilizations that join, and barbarian leaders). Even with the game option "Lead Any Civ", they are not given to other civilizations. If the game gave one to an AI at the start, it is replaced by an unused leader (the leader of that civilization first); a leader chosen by a human stays.
+- **Place:** land of the same continent within `iRange` tiles of the first city and at least 3 tiles away (at least `iRange` if that is less than 3), passable, with no owner, no unit and no tribal village. Of those, the tile with the highest value as a start position for the new AI (the value is 0 everywhere: the nearest tile). If there is no candidate nothing happens (it is checked before the player is added).
+- **How it joins:** the player is added (as in the split of a colony), gets the starting gold, the start position, joins the team (like a permanent alliance: technologies, maps, contact and wars are shared), and gets units.
+- **Units:** all the starting units that an AI of that difficulty has at the start of a game: the starting units of the civilization times (the era's `iStartingUnitMultiplier` + the `iAIStartingUnitMultiplier` of `HandicapType`), and defenders, workers and explorers, each the era's value + the value of the difficulty + the `iAI...` value of `HandicapType`. The kinds are decided by the technologies of the team. At Noble in the Ancient era: 1 settler and 1 explorer (a warrior or a scout). A game with an advanced start gives units, not points.
+- **The difficulty of the AI:** it is the standard difficulty (Noble). If you write `HandicapType`, the AI bonuses of this AI (`iAITrainPercent`, `iAIGrowthPercent`, `iAIUnitCostPercent` and so on) are those of that difficulty instead of the game's. `NONE` or not written uses the game's difficulty, like the other AIs. (`iAIDeclareWarProb`, which works for the team, stays with the game's difficulty.) The research is shared by the team, so it does not change the research cost.
+- **Effect on the team:** the joined AI is not counted in the research cost by the number of team members (`TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER`) and not in the average difficulty of the team (used for the research cost), unless only the joined AIs are alive. With `bTechCostMember` 1 the joined AI is counted in the number of team members (as for a normal permanent alliance), and still not in the average difficulty. If one of the members of the team that did not join has a trait whose `FoundingVassal` has `bTechCostMember` 1, all the joined AIs of the team are counted. The text shows a line for it. Everything else follows the rules of team games (the traits of the AI leader that work for the team, the espionage cost that is multiplied by the number of members, and so on).
+- The joined AI does not start `FoundingVassal` even if its traits have it. The hook for the start of the game (`PyOnGameStart`) is not called for the joined AI. If the leader of the joined AI has a trait with `TraitGain/RandomBasic`, it gets a basic trait at once when it joins (`iTurns` 0 gives one at random without replacing; used for the princes of the Holy Roman Empire).
+- **Message:** "(Leader) of (Civilization) made a permanent alliance with (you) and joined the game" is shown to the players who know the team, and kept in the replay.
+- Python: `CvTraitInfo.isFoundingVassal()`, `getFoundingVassalCivilization()`, `getFoundingVassalLeader()`, `getFoundingVassalHandicap()`, `getFoundingVassalRange()`, `getNumFoundingVassalCivilizations()`, `getFoundingVassalCivilizations(i)`, `isFoundingVassalTechCostMember()`, `CyPlayer.getAIHandicapType()`, `isFoundingVassal()`.
+
+```xml
+<FoundingVassal>
+	<CivilizationTypes>
+		<CivilizationType>CIVILIZATION_EXAMPLE_A</CivilizationType>
+		<CivilizationType>CIVILIZATION_EXAMPLE_B</CivilizationType>
+	</CivilizationTypes>
+	<HandicapType>HANDICAP_NOBLE</HandicapType>
+	<iRange>6</iRange>
+</FoundingVassal>
+```
+
+### TraitInfo/FoundingOverlord
+
+- Value: a node (all tags optional; if you write the node the effect is on).
+- When the player founds the first city, an AI civilization joins the game far away, and this player becomes its vassal (a vassal by trade). It is for a colony that later becomes independent.
+
+| Tag | Meaning |
+|---|---|
+| `CivilizationType`, `LeaderType`, `HandicapType`, `CivilizationTypes` | The same as `FoundingVassal`. |
+| `iPeaceGoldenAgePercent` | Golden age (%) when the war of independence ends with a peace in which you did better than the master. Default 100. |
+| `iCityGoldenAgePercent` | Golden age (%) when peace is made while you hold a city that you took from the master in this war. Default 200. |
+| `iEliminateGoldenAgePercent` | Golden age (%) when you destroy the master without making peace. Default 300. |
+
+- **When:** right after `FoundingVassal`, at the end of founding the first city. Once for each player. If several traits have it, the smallest number is used. Nothing happens when: the game option for no vassals is on, the player is already a vassal, there is no free slot, no civilization or leader is left, or there is no place.
+- **Slot, civilization, leader, AI bonuses:** the same as `FoundingVassal`.
+- **Technologies:** the same free technologies as at the start of a game (the `FreeTechs` and `AIFreeTechs` of the difficulty, the technologies of the eras before the start era, and the `FreeTechs` of the civilization). The technologies of the player are not inherited.
+- **Place:** land, passable, with no owner, no unit and no tribal village. If a continent other than the one of the first city has 20 land tiles or more and has a candidate, only those are used (small islands are dropped). Of those, the tiles at least half as far as the farthest candidate are chosen, and from them the tile with the highest value as a start position. (The first idea, the farthest tile among those with at least half the best value, chose a small island at the north pole, so good land now comes before distance.)
+- **Units:** the same as `FoundingVassal` (all the starting units of the AI). The `TraitGain/RandomBasic` of the leader is gained at once too.
+- **Vassal:** the two meet, and then the player becomes a vassal in the same way as a colony (the state of a vassal and a saved trade). It appears in the trade list even for a human, and can be ended after `PEACE_TREATY_LENGTH` turns (the master cannot end it). `bHumanCanBeVassal` is not needed.
+- **War of independence begins:** however the player leaves the vassalage, it is at war with the master. If the player cancels the trade, the master declares war after the trade is gone. If the player refuses a demand, the master declares war as in the base game. The player can also declare war on the master while still a vassal (from the time the vassal trade can be cancelled, after `PEACE_TREATY_LENGTH` turns): the declaration in diplomacy, the confirmation when entering territory, and a request from another civilization to declare war all work. Other ways of leaving (the master becomes the vassal of another civilization, for example) make the master declare war at the start of the turn. A war with the master becomes a war of independence, and the turn it began is recorded. A message tells that it has begun.
+- **War of independence ends** (only once):
+  - You destroyed the master without making peace (the master died during the war): `iEliminateGoldenAgePercent`.
+  - At peace, you hold a city that you took from the master in this war (a city founded by your own team does not count): `iCityGoldenAgePercent`.
+  - At peace, your war success (units killed and cities captured raise it; a declaration of war resets it to 0) is greater than the master's: `iPeaceGoldenAgePercent`.
+  - Any other peace: no golden age.
+  - The golden age is a percent of the normal length. A message tells the result. If the master dies before the war of independence, it ends there (no golden age).
+- The text shows a line for the civilization, the difficulty, the war of independence and the three results.
+- Python: `CvTraitInfo.isFoundingOverlord()`, `getFoundingOverlordCivilization()`, `getFoundingOverlordLeader()`, `getFoundingOverlordHandicap()`, `getNumFoundingOverlordCivilizations()`, `getFoundingOverlordCivilizations(i)`, `getIndependencePeaceGoldenAgePercent()`, `getIndependenceCityGoldenAgePercent()`, `getIndependenceEliminateGoldenAgePercent()`, `CyPlayer.getFoundingOverlord()`, `getIndependenceState()` (0 none, 1 vassal, 2 war of independence, 3 ended).
+- The AI does not make use of it: a colony that is an AI always accepts demands and never leaves by itself (that would need decision code in the AI).
+
+```xml
+<FoundingOverlord>
+	<CivilizationType>CIVILIZATION_EXAMPLE_MOTHER_COUNTRY</CivilizationType>
+	<iPeaceGoldenAgePercent>100</iPeaceGoldenAgePercent>
+	<iCityGoldenAgePercent>200</iCityGoldenAgePercent>
+	<iEliminateGoldenAgePercent>300</iEliminateGoldenAgePercent>
+</FoundingOverlord>
+```
+
+### TraitInfo/iTributeDemandTurns
+
+- Value: int (turns).
+- An AI master demands a resource from this player at most once in N turns (adjusted by `iGrowthPercent` of the game speed). The base AI master demands a resource every turn if the vassal can trade one that the master does not have. This works for any master of the player.
+- The last turn of a demand is saved. The contents of the demand, and the declaration of war when it is refused, are as in the base game.
+- The text shows a line for it.
+- Python: `CvTraitInfo.getTributeDemandTurns()`, `CyPlayer.getTributeDemandTurns()` (after the adjustment), `isTributeDemandWaiting()`.

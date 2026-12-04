@@ -1,0 +1,416 @@
+# 志向のタグ（経済）
+
+この Mod が `CIV4TraitInfos.xml` の `TraitInfo` に足したタグ（Schema は `CIV4CivilizationsSchema.xml`）のうち、産出・商業・幸福・健康・専門家・偉人・黄金期・交易路に関するもの。すべて省略できる。省略すると 0・偽・空のリストになる。タグは Schema の順序で書く。Schema には見出しのコメント（「Happiness and health」「Yields and commerce」など）があり、新しいタグを置く場所の目安になる。
+
+共通の規則:
+
+- 志向は指導者のものでも文明のものでもよく、プレイヤーが持つ志向の値は合計される。
+- `<iYield>` のリストの順序は食料・生産・商業。`<iCommerce>` のリストの順序は金・研究・文化・諜報。リストは項目の数より短くてよい。残りは 0。
+- 多くのタグは、社会制度・建物のタグの志向版で、同じ名前・同じ効果。説明文は社会制度・建物の文を流用している。
+- **既存のセーブ:** ゲーム開始時（や志向を得たとき）にプレイヤーへ足す値（下の表で「開始時」としたもの）は、その志向なしで始めたセーブには入らないので、新しいゲームで確かめる。ゲーム中に得た志向は、これらの値を正しく足し引きする。それ以外の値はそのつど計算するので、既存のセーブにも効く（ただしタイルの産出はセーブに保存されているので、そのタイルが計算し直されるときに変わる）。
+
+## 社会制度・建物のタグと同じ働きのタグ
+
+効果は、`CivicInfo` / `BuildingInfo` の同名のタグと同じ。文明全体に効く。
+
+| タグ | 値 | 意味 | 既存のセーブ |
+|---|---|---|---|
+| `iFreeExperience` | 整数 | 新しいユニットの経験値。都市で生産したユニットだけで、ゲーム開始時に配られるユニットには付かない。 | 開始時 |
+| `iMilitaryProductionModifier` | 整数（%） | 軍事ユニットの生産。 | 開始時 |
+| `iImprovementUpgradeRateModifier` | 整数（%） | 小屋などの施設の成長速度。 | 開始時 |
+| `iDistanceMaintenanceModifier` | 整数（%） | 首都からの距離による維持費。 | 開始時 |
+| `iNumCitiesMaintenanceModifier` | 整数（%） | 都市の数による維持費。 | 開始時 |
+| `iWarWearinessModifier` | 整数（%） | 厭戦感情。 | 開始時 |
+| `iFreeSpecialist` | 整数 | 全都市の無償の専門家。 | 開始時 |
+| `iTradeRoutes` | 整数 | 全都市の交易路。 | 開始時 |
+| `iExpInBorderModifier` | 整数（%） | 国境内の戦闘の経験値。 | 開始時 |
+| `YieldModifiers` | `<iYield>` のリスト | 全都市の産出の補正（%）。 | 開始時 |
+| `CapitalYieldModifiers` | `<iYield>` のリスト | 首都の産出の補正（%）。 | 開始時 |
+| `CapitalCommerceModifiers` | `<iCommerce>` のリスト | 首都の商業の補正（%）。 | 開始時 |
+| `SpecialistExtraCommerces` | `<iCommerce>` のリスト | 専門家（どの種類でも）1 人あたりの商業。 | 開始時 |
+| `SpecialistExtraYields` | `<iYield>` のリスト | 専門家（どの種類でも）1 人あたりの産出。 | 開始時 |
+| `YieldChanges` | `<iYield>` のリスト | 全都市の産出（固定値）。 | そのつど |
+| `iGoldenAgeModifier` | 整数（%） | 黄金期の期間。 | 開始時 |
+| `iStateReligionHappiness` | 整数 | 国教が広まった都市の幸福。 | 開始時 |
+| `iStateReligionHealth` | 整数 | 国教が広まった都市の健康（マイナスなら不衛生）。 | そのつど |
+| `iStateReligionGreatPeopleRateModifier` | 整数（%） | 国教が広まった都市の偉人率。 | 開始時 |
+| `iStateReligionUnitProductionModifier` | 整数（%） | その都市のユニットの生産。 | 開始時 |
+| `iStateReligionBuildingProductionModifier` | 整数（%） | その都市の建物の生産。 | 開始時 |
+| `iStateReligionFreeExperience` | 整数 | その都市で作ったユニットの経験値。 | 開始時 |
+| `iNonStateReligionHappiness` | 整数 | 国教でない宗教 1 つにつき、都市の幸福。 | そのつど |
+| `FeatureHappinessChanges` | `<FeatureHappinessChange>`（`<FeatureType>`、`<iHappinessChange>`）のリスト | 都市圏のその地形の特徴 1 つにつき幸福。 | そのつど |
+| `iCoastalTradeRoutes` | 整数 | 沿岸の全都市の交易路。 | 開始時 |
+| `iTradeRouteModifier` | 整数（%） | 交易路の収入。 | そのつど |
+| `iForeignTradeRouteModifier` | 整数（%） | 外国との交易路の収入。 | そのつど |
+| `iAllCityDefense` | 整数（%） | 全都市の防御。 | 開始時 |
+| `iBombardDefense` | 整数（%） | 砲撃によって都市の防御が下がる量を減らす（建物のタグと同じ。本体どおり火薬ユニットの砲撃には効かない）。 | そのつど |
+| `iEspionageDefense` | 整数（%） | 諜報への防御。 | そのつど |
+| `iLargestCityHappiness` | 整数 | 人口の多い都市（マップが許す数まで）の幸福。 | 開始時 |
+| `iHappyPerMilitaryUnit` | 整数 | 都市にいる軍事ユニット 1 つにつき幸福。 | 開始時 |
+| `bNoUnhealthyPopulation` | 真偽 | 人口による不衛生なし。 | 開始時 |
+| `bBuildingOnlyHealthy` | 真偽 | 建物による不衛生なし。 | 開始時 |
+| `iFoodKept` | 整数（%） | 成長後に残す食料。全都市。建物の分と合わせて 100 まで。 | そのつど |
+
+- `iStateReligionHealth` は、衛生の内訳に「国教（志向）により」の行で出る。
+- `iTradeRouteModifier` は、交易路の説明に「志向により」の行で出る。
+- 説明文は、社会制度・建物のタグの文。
+
+```xml
+<YieldModifiers>
+	<iYield>0</iYield>
+	<iYield>10</iYield>
+</YieldModifiers>
+<iFreeExperience>2</iFreeExperience>
+```
+
+## タイルの産出
+
+次のタグは、プレイヤーの領土のタイルの産出に足す。施設・道路の産出と同じ段階で計算するので、金融志向の閾値や黄金期の判定にも効く。タイルの産出はセーブに保存されているので、既存のセーブでは、そのタイルが計算し直されるときに変わる。
+
+`<Yields>` と `<ImprovementYields>` のリストはどれも、食料・生産・商業の順。
+
+### TraitInfo/TerrainYieldChanges、FeatureEffects/YieldChangeList
+
+- `TerrainYieldChanges`: `<TerrainYieldChange>`（`<TerrainType>` と `<Yields>`）のリスト。
+- `FeatureEffects/YieldChangeList`: `<FeatureYieldChange>`（`<FeatureType>` と `<Yields>`）のリスト。地形の特徴のほかの効果を持つ `FeatureEffects` ノードの中に書く。
+- `TERRAIN_HILL` と `TERRAIN_PEAK` は**丘陵・山岳のタイル**を指す（本体ではタイルの地形として使われない）。丘陵のタイルは、元の地形の分と丘陵の分の両方を受ける。
+- 通行できないタイル（山岳・氷河）は本体では産出が 0 なので、山岳の分と、通行できなくしている地形の特徴（氷河）の分だけが効き、下の地形の分は効かない。産出があれば都市で働かせられるので、**山岳・氷河も都市で働かせられる**。
+- タイルの地形と地形の特徴は、両方足される。
+- 説明文は社会制度の文を使い、たとえば「次のものより生産 +1: 雪原、ツンドラ」と出る。
+
+```xml
+<TerrainYieldChanges>
+	<TerrainYieldChange>
+		<TerrainType>TERRAIN_PEAK</TerrainType>
+		<Yields>
+			<iYield>0</iYield>
+			<iYield>1</iYield>
+		</Yields>
+	</TerrainYieldChange>
+</TerrainYieldChanges>
+<FeatureEffects>
+	<YieldChangeList>
+		<FeatureYieldChange>
+			<FeatureType>FEATURE_FOREST</FeatureType>
+			<Yields>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+				<iYield>1</iYield>
+			</Yields>
+		</FeatureYieldChange>
+	</YieldChangeList>
+</FeatureEffects>
+```
+
+### TraitInfo/TerrainYieldChangesPerEra
+
+- 値: `<TerrainYieldChangePerEra>`（`<TerrainType>` と `<Yields>`）のリスト。
+- `TerrainYieldChanges` と同じだが、値にプレイヤーの今の時代（古代 0、古典 1 …）をかけて、同じタイルに足す。時代が変わると、産出を計算し直す。
+- 説明文は別の行で、「時代が 1 つ進むごとに、次のものより商業 +1: 山岳」と出る。
+- Python: `CvTraitInfo.getTerrainYieldChangePerEra(eTerrain, eYield)`。
+
+### TraitInfo/ImprovementYieldChanges、RiverPlotYieldChanges
+
+- `ImprovementYieldChanges`: 社会制度のタグと同じ。`<ImprovementYieldChange>`（`<ImprovementType>` と `<ImprovementYields>`）のリスト。施設の持ち主の施設の産出に足される（労働者の作業の説明「この施設で +N」にも出る）。
+- `RiverPlotYieldChanges`: 建物のタグと同じ。`<iYield>` のリスト。建物と同じく、川沿いの通行できるタイルに足される。
+- 説明文は、施設を地形・地形の特徴と同じ行にまとめる。川は「河川スクエア: +1 食料」と出る。
+
+### TraitInfo/Water
+
+水に関する 3 つのタグを持つノード。
+
+| タグ | 値 | 意味 |
+|---|---|---|
+| `RiverEdgeYieldPercents` | `<iYield>` のリスト | タイルの辺のうち川が流れている本数（0〜4。陸のタイルどうしの辺だけ）に応じた産出。値は川の辺 1 本につき産出の何 % か。本数をかけて 100 で割り、切り捨てる（100 なら 1 本につき +1、34 なら 3 本で +1、50 なら 2 本で +1）。プレイヤーの領土の、川沿いの通行できるタイルに足す。 |
+| `LakeYieldChanges` | `<iYield>` のリスト | プレイヤーの領土の湖のタイルの産出。湖は小さな水域（`LAKE_MAX_AREA_SIZE` 以下）。 |
+| `LakeYieldChangesPerEra` | `<iYield>` のリスト | `LakeYieldChanges` と同じだが、今の時代をかける。 |
+
+- `RiverEdgeYieldPercents` の説明文は、本数ごとの値で出る（たとえば「川の流れる辺が 1・2・3・4 本のタイル: 0・0・+1・+1 食料」）。
+- Python: `CyPlot.getRiverEdgeCount()`、`CvTraitInfo.getRiverEdgeYieldPercent(i)`、`CyPlayer.getTraitRiverEdgeYieldPercent(eYield)`、`CvTraitInfo.getLakePlotYieldChangePerEra(eYield)`。
+
+```xml
+<Water>
+	<RiverEdgeYieldPercents>
+		<iYield>34</iYield>
+	</RiverEdgeYieldPercents>
+	<LakeYieldChanges>
+		<iYield>0</iYield>
+		<iYield>1</iYield>
+	</LakeYieldChanges>
+</Water>
+```
+
+### TraitInfo/BonusYieldChanges
+
+- 値: `<BonusYieldChange>`（`<BonusType>` と `<Yields>`）のリスト。
+- プレイヤーの領土の、その資源のあるタイルの産出に足す。資源はタイルの持ち主から見えているもの（それを見せる技術を持つ）が対象で、使えるか（施設・技術）は問わない。
+- 説明文は、地形・地形の特徴・施設と同じ行にまとめる。
+
+### TraitInfo/ImprovedBonusYieldChanges
+
+- 値: `<ImprovedBonusYieldChange>`（`<BonusType>` と `<Yields>`）のリスト。
+- そのタイルに資源があり、その資源を使える施設（金なら鉱山、小麦なら農場）があるとき、施設の産出に足す。施設の持ち主が志向を持ち、資源が持ち主から見えている必要がある。労働者の作業の説明にも出る。
+- `BonusYieldChanges` は施設を問わない。
+- 平和なときだけ効かせるには、`ConditionalFreeTraits` の `bAtPeace` を使う。
+- 説明文は、たとえば「開発済みの次の資源より商業 +3: 銅、…」（産出と値ごとに 1 行）。
+
+```xml
+<ImprovedBonusYieldChanges>
+	<ImprovedBonusYieldChange>
+		<BonusType>BONUS_COPPER</BonusType>
+		<Yields>
+			<iYield>0</iYield>
+			<iYield>0</iYield>
+			<iYield>3</iYield>
+		</Yields>
+	</ImprovedBonusYieldChange>
+</ImprovedBonusYieldChanges>
+```
+
+## 専門家と偉人
+
+### TraitInfo/SpecialistYieldChanges、SpecialistCommerceChanges
+
+- 専門家の**種類ごと**の産出・商業（`SpecialistExtraCommerces` は全専門家で共通）。
+- `SpecialistYieldChanges`: `<SpecialistYieldChange>`（`<SpecialistType>` と `<YieldChanges>`）のリスト（建物のタグと同じ書式）。
+- `SpecialistCommerceChanges`: `<SpecialistCommerceChange>`（`<SpecialistType>` と `<CommerceChanges>`）のリスト。
+- その種類の専門家 1 人につき足す。都市に定住した偉人（無償の専門家）も 1 人として数える。
+- 商業は都市の基本の商業に足され、商業の内訳と AI の見積もりにも入る。
+- 説明文は専門家ごとに 1 行（たとえば「科学者: +1 食料」）。
+- 既存のセーブ: 開始時。
+- Python: `CvTraitInfo.getSpecialistYieldChange(eSpecialist, eYield)`、`getSpecialistCommerceChange(eSpecialist, eCommerce)`、`CyPlayer.getSpecialistTypeExtraCommerce(eSpecialist, eCommerce)`。
+
+```xml
+<SpecialistCommerceChanges>
+	<SpecialistCommerceChange>
+		<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+		<CommerceChanges>
+			<iCommerce>0</iCommerce>
+			<iCommerce>0</iCommerce>
+			<iCommerce>2</iCommerce>
+		</CommerceChanges>
+	</SpecialistCommerceChange>
+</SpecialistCommerceChanges>
+```
+
+### TraitInfo/SpecialistSlotChanges
+
+- 値: `<SpecialistSlotChange>`（`<SpecialistType>` と `<iSlots>`）のリスト。
+- 全都市で、その専門家の枠をこの数だけ増やす（建物の `SpecialistCounts` の枠に足す）。都市画面・AI・Python もこれを使う。
+- `-1`（マイナスの値）で、カースト制のように無制限になる。どれかの志向が `-1` なら無制限。
+- 志向を失って枠を超えたときは、本体の仕組みで市民に戻る。
+- 「首都だけ」という指定はできない。
+- 説明文は、増える枠の数と、`-1` のときは「無制限」で出る。
+- Python: `CyPlayer.getTraitSpecialistSlotChange(eSpecialist)`、`CvTraitInfo.getSpecialistSlotChange(i)`。
+
+### TraitInfo/GreatPeopleClassRateModifiers
+
+- 値: `<GreatPeopleClassRateModifier>`（`<UnitClassType>` と `<iGreatPeopleRateModifier>`）のリスト。
+- 都市の専門家・建物が出す、そのクラスの偉人のポイントに、この % をかける。その偉人が生まれる確率の重みと、都市の偉人ポイントの合計の両方に使う。
+- 偉人ポイントの内訳に「専門家ごとの補正（志向）」の行が出る。
+
+### TraitInfo/GoldenAge
+
+黄金期に関するノード。中のタグはすべて省略できる。
+
+| タグ | 値 | 意味 |
+|---|---|---|
+| `iGreatPeopleRateModifier` | 整数（%） | 黄金期の間の、全都市の偉人ポイント。本体の黄金期の +100% に足す。内訳では「黄金期のため」の行に含まれる。 |
+| `UnitClasses` | `<UnitClassType>` のリスト | このクラスのユニットも、偉人と同じく黄金期を起こせる。行動ボタン・必要な人数・一緒に消費する偉人の選び方は本体のまま。 |
+| `iUnitsChange` | 整数 | 黄金期に必要な偉人の数（本体は 1 + 偉人で起こした回数）に足す。最低 1 人。-1 なら 1・1・2・3… 人。 |
+
+- `UnitClasses`: 違う種類を揃える判定はユニットの型で数えるので、大将軍は大科学者などと別の 1 種類になる（大将軍 2 人では 2 種類にならない）。志向を持つプレイヤーのユニットだけに効く。AI はこのタグを考えない。
+- `iUnitsChange`: 偉人を消費しない黄金期（建物・イベント）は回数に数えない（本体どおり）。
+- このノードのほかのタグは、マニュアルの別の章にある。
+
+```xml
+<GoldenAge>
+	<iGreatPeopleRateModifier>50</iGreatPeopleRateModifier>
+	<iUnitsChange>-1</iUnitsChange>
+	<UnitClasses>
+		<UnitClassType>UNITCLASS_GREAT_GENERAL</UnitClassType>
+	</UnitClasses>
+</GoldenAge>
+```
+
+### TraitInfo/GreatPeopleHurry
+
+- 値: `iGoldPerPoint` と `UnitClassType`（省略できる）を持つノード。
+- 金で**偉人を買える**。都市画面の偉人のプログレスバー（本体ではクリックしても何も起きない）をクリックすると確認の画面が出る。「はい」で、足りない偉人ポイント（閾値 − 今のポイント）を金で買い、**その場で偉人が生まれる**。
+- 値段は、足りないポイント × `iGoldPerPoint`。必要なポイントは偉人が生まれるたびに増えるので、値段も上がる。ゲーム速度は閾値に入っている。
+- `UnitClassType` を書くと、買ったポイントはすべてそのクラスの文明のユニットに入る（固有の偉人にも対応）。必ずその偉人が生まれる。ほかの種類の溜まっていたポイントは、ふだんの誕生と同じく消える。
+- 省略すると（または文明にそのクラスのユニットがないと）、今の種類ごとのポイントの割合で配り、本体と同じ抽選で偉人が決まる。
+- 使えないとき: 都市の種類ごとのポイントの合計が 0 のとき、金が足りないとき。偉人バーのマウスオーバーに、値段か使えない理由が出る。
+- 買うとバーが 0 になるので、1 都市につき 1 ターンに 1 回。
+- 暴動中の都市でも買える。
+- `iGoldPerPoint` は志向の合計（0 以下なら使えない）。クラスは、`iGoldPerPoint` が正でクラスを書いた最初の志向のもの。
+- マルチプレイでも同期する。AI は使わない。
+- Python: `CvTraitInfo.getGreatPeopleHurryGold()`、`getGreatPeopleHurryUnitClass()`、`CyPlayer.getGreatPeopleHurryGold()`、`getGreatPeopleHurryUnit()`（-1 は割合）、`CyCity.getTotalGreatPeopleUnitProgress()`、`getGreatPeopleHurryPoints()`、`getGreatPeopleHurryCost()`、`canHurryGreatPeople()`、`hurryGreatPeople()`（最後はマルチプレイでは全員のコンピューターで呼ぶ）。
+
+```xml
+<GreatPeopleHurry>
+	<iGoldPerPoint>3</iGoldPerPoint>
+	<UnitClassType>UNITCLASS_ARTIST</UnitClassType>
+</GreatPeopleHurry>
+```
+
+### TraitInfo/bUnsettleGreatPeople、UnsettleSpecialists
+
+- `bUnsettleGreatPeople`: 真偽。都市に定住した偉人をユニットに戻せる。
+- `UnsettleSpecialists`: `<SpecialistType>` のリスト。同じだが、書いた専門家として定住した偉人だけ。どちらかが許せば戻せる。
+- 都市画面の右下の、定住した専門家のアイコン（本体ではクリックしても何も起きない）をクリックすると、確認の画面が出る。「はい」で、無料の専門家が 1 人減り、その都市に偉人ユニットが出る。ユニットは偉人の誘拐と同じもの（文明の固有ユニット）。
+- ユニットはそのターンから動け、技術・黄金期・別の都市への定住など何にでも使える（制限なし）。
+- 戻せる数は、建物に由来しない無料の専門家の数（イベントで得たものも含む）。
+- 世界ユニット（`iMaxGlobalInstances`）でも戻せる。本体の上限は「作った数」で数え、減らないので、定住しても作り直せず、戻しても数は変わらない。
+- マルチプレイでも同期する。AI は使わない。
+- `UnsettleSpecialists` の説明文は、`bUnsettleGreatPeople` があるときは出ない。
+- Python: `CvTraitInfo.isUnsettleGreatPeople()`、`isUnsettleSpecialist(eSpecialist)`、`CyPlayer.isUnsettleGreatPeople()`、`canUnsettleSpecialist(eSpecialist)`、`CyCity.canUnsettleGreatPerson(eSpecialist)`、`unsettleGreatPerson(eSpecialist)`（最後はマルチプレイでは全員のコンピューターで呼ぶ）。
+
+```xml
+<UnsettleSpecialists>
+	<SpecialistType>SPECIALIST_ARTIST</SpecialistType>
+</UnsettleSpecialists>
+```
+
+## 商業・金・生産
+
+### TraitInfo/GoldInterest
+
+- 値: `iPercent`（必須）と `iMax`（省略できる）を持つノード。
+- 国庫の利子。毎ターン、国庫の `iPercent`%（切り捨て）の金を得る。1 ターンの上限は `iMax`（0 で上限なし）。
+- 複数の志向があれば、志向ごとに計算して足す。国庫が 0 以下なら 0。
+- ターンの収入に含まれるので、画面上部の 1 ターンの資金と AI の見積もりに入る。財務アドバイザーの収入に「利子」の行が出る。
+- 説明文は、たとえば「毎ターン国庫の 3% の金を得る（最大 25）」。
+
+```xml
+<GoldInterest>
+	<iPercent>3</iPercent>
+	<iMax>25</iMax>
+</GoldInterest>
+```
+
+### TraitInfo/SpecialBuildingProductionModifiers
+
+- 値: `<SpecialBuildingProductionModifier>`（`<SpecialBuildingType>` と `<iProductionModifier>`）のリスト。
+- 特別な建物（`SPECIALBUILDING_TEMPLE` など）の建物の生産（%）。本体の特別な建物の `ProductionTraits` の志向版で、その値に足される。生産の内訳と志向の説明文に、同じ行で出る（「生産速度 2 倍」など）。
+
+### TraitInfo/iCapitalBuildingProductionModifier
+
+- 値: 整数（%）。
+- 首都にすでにある種類の建物を、首都以外の都市で建てるときの生産。
+
+### TraitInfo/iPillageGoldModifier、Conquest/iGoldModifier
+
+- `iPillageGoldModifier`（整数、%）: 施設の略奪で得る資金。
+- `Conquest/iGoldModifier`（整数、%）: 都市を征服したときの資金。別の章にある `Conquest` ノードの中に書く。
+- Python の関数（`doPillageGold`、`doCityCaptureGold`）の結果にかける。-100 以下で 0。
+
+### TraitInfo/BonusProductionModifiers
+
+- 値: `<BonusProductionModifier>`（`<BonusType>`、`<iProductionModifier>`、`<bWorldWondersOnly>`（省略できる））のリスト。
+- その資源を使える都市の生産（%）。`bWorldWondersOnly` なしならユニット・建物・プロジェクトのすべて、ありなら世界遺産だけ（建物の「大理石で遺産の生産」のような使い方）。
+- 生産の内訳に「○○を使えるため（志向）」の行が出る。
+
+### TraitInfo/FreeBonuses
+
+- 値: `<FreeBonus>`（`<BonusType>` と `<iNumBonuses>`）のリスト。
+- その資源をその数だけ持つ。輸入した資源と同じく首都の交易網に数えるので、遷都しても新しい首都に移り、交易にも出せる。
+
+```xml
+<FreeBonuses>
+	<FreeBonus>
+		<BonusType>BONUS_HORSE</BonusType>
+		<iNumBonuses>1</iNumBonuses>
+	</FreeBonus>
+</FreeBonuses>
+```
+
+### TraitInfo/WorldWonderCommerceChanges、GlobalWorldWonderCommerceChanges、WorldWonderYieldChanges、GlobalWorldWonderYieldChanges
+
+同じ名前の建物のタグの志向版。前の 2 つは `<iCommerce>` のリスト、後の 2 つは `<iYield>` のリスト。
+
+- `WorldWonderCommerceChanges`・`WorldWonderYieldChanges`: 各都市で、その都市にある世界遺産 1 つにつき。
+- `GlobalWorldWonderCommerceChanges`・`GlobalWorldWonderYieldChanges`: 全都市で、プレイヤーが持つ世界遺産 1 つにつき。
+- 陳腐化した世界遺産も数える。
+- 都市の基本の商業・産出に足す。建物の商業とは別の要素で、内訳に「世界遺産（志向）により」の行が出る。
+- 都市ごとのタグは、都市画面の建造物の欄に、世界遺産ごとの値も出る。
+
+```xml
+<WorldWonderCommerceChanges>
+	<iCommerce>0</iCommerce>
+	<iCommerce>0</iCommerce>
+	<iCommerce>2</iCommerce>
+</WorldWonderCommerceChanges>
+```
+
+### TraitInfo/NearbyCityCommerce
+
+- 値: `iRange`（タイル数）、`CommerceChanges`（`<iCommerce>` のリスト）、`bDoubleInCapital` を持つノード。
+- プレイヤーの各都市が、`iRange` タイル以内にある自分のほかの都市 1 つにつき、商業を得る。距離はタイルの距離（都市圏と同じ形。範囲 3 なら 37 タイル）。海の向こうや別の大陸の都市も数える。自分自身は数えない。
+- `bDoubleInCapital` が 1 なら、首都では値を 2 倍にする。
+- 複数の志向があれば、志向ごとにその範囲で数え、首都の 2 倍も志向ごとにかけてから足す。
+- そのつど数え直す。都市の建設・喪失、遷都、志向の変化で更新される。
+- 内訳に「近隣の都市（志向）」の行が出る。
+
+```xml
+<NearbyCityCommerce>
+	<iRange>3</iRange>
+	<CommerceChanges>
+		<iCommerce>0</iCommerce>
+		<iCommerce>0</iCommerce>
+		<iCommerce>1</iCommerce>
+	</CommerceChanges>
+	<bDoubleInCapital>1</bDoubleInCapital>
+</NearbyCityCommerce>
+```
+
+## 幸福・健康
+
+### TraitInfo/iWeLoveTheKingChance
+
+- 値: 整数（%、0〜100）。
+- 国王感謝祭の確率。毎ターン決め直す。本体の条件（反乱中でない、怒っている市民がいない、不衛生でない、人口が `WE_LOVE_THE_KING_POPULATION_MIN_POPULATION`（8）以上）を満たす都市は、先にこの % で判定し、外れたら本体の判定をする。
+- 100 なら必ず開く（乱数を使わない）。値は志向の合計。
+
+### TraitInfo/HappyYieldPercents、HappyCommercePercents、HealthyYieldPercents、HealthyCommercePercents
+
+- 値: `HappyYieldPercents` と `HealthyYieldPercents` は `<iYield>` のリスト、`HappyCommercePercents` と `HealthyCommercePercents` は `<iCommerce>` のリスト。
+- **余剰の幸福**（幸福 − 不満、正のとき）・**余剰の健康**（健康 − 不衛生、正のとき）1 につき、都市が産出・商業を得る。
+- 単位は 1/100。100 なら 1 につき +1、50 なら 2 につき +1。志向の値を合計してから、余剰の数をかけて 100 で割り、切り捨てる。
+- `AngryYieldChanges` の逆で、同じ仕組み。都市のターンの初めと、人間のプレイヤーの都市の作業が変わったときに計算する。
+- 内訳の行は、怒っている市民がいれば「怒り」、いなければ「余剰の幸福」（健康も同じ）。
+- 志向だけのタグ（建物・社会制度にはない）。
+- 特定の時代だけ効かせるには、`ConditionalFreeTraits` の `EraMax` を使う。
+- 説明文は、たとえば「余剰の幸福 1 につき金 +1」「余剰の健康 1 につき食料 +0.50」。
+
+```xml
+<HealthyYieldPercents>
+	<iYield>50</iYield>
+</HealthyYieldPercents>
+```
+
+### TraitInfo/BuildingHappinessChanges、BuildingHealthChanges
+
+- 値: `<BuildingHappinessChange>`（`<BuildingClassType>`、`<iHappinessChange>`）と `<BuildingHealthChange>`（`<BuildingClassType>`、`<iHealthChange>`）のリスト。
+- その建物クラスの建物の幸福・健康。社会制度のタグの志向版だが、建物クラスで引くので、固有建造物や、学んだ・占領した他の文明の建物にも効く。
+
+### TraitInfo/BonusHappinessChanges、BonusHealthChanges
+
+- 値: `<BonusHappinessChange>`（`<BonusType>`、`<iHappinessChange>`）と `<BonusHealthChange>`（`<BonusType>`、`<iHealthChange>`）のリスト。
+- その資源を持つ全都市の幸福・健康。資源ごとに、正の値は幸福、負の値は不満として数える。
+- 内訳に「資源（志向）により」の行が出る。都市画面の資源の欄の値にも含まれる。
+
+### TraitInfo/CommerceHappinesses、CommerceHealths
+
+- 値: `<iCommerce>` のリスト。
+- 商業の配分による幸福（健康）。建物のタグと同じで、値は配分 100% あたりの幸福（10 なら配分 10% につき +1）。`CommerceHealths` はその健康版で、この Mod が新しく足した。
+- 幸福は、内訳の本体の行に合算される。健康は内訳に「商業の配分（志向）により」の行が別に出て、都市画面の配分の欄にも出る。
+- Python: `CvTraitInfo.getCommerceHappiness(i)`、`getCommerceHealth(i)`、`CyPlayer.getTraitCommerceHealth(eCommerce)`。
+
+```xml
+<CommerceHappinesses>
+	<iCommerce>0</iCommerce>
+	<iCommerce>0</iCommerce>
+	<iCommerce>10</iCommerce>
+</CommerceHappinesses>
+```

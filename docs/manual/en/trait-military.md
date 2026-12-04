@@ -1,0 +1,366 @@
+# Trait tags: military
+
+Tags this mod adds to `TraitInfo` in `CIV4TraitInfos.xml` (the schema is `CIV4CivilizationsSchema.xml`) about units, combat, conquest, promotions, experience and upkeep. Every tag is optional and a tag you leave out is 0, false, or an empty list. Write the tags in the order of the schema. The common rules of the trait chapters (values of all the traits are added up, the order of `<iYield>` and `<iCommerce>`) are the same as in `trait-economy.md`.
+
+Several nodes are shared with other chapters: `Conquest` and `Borders` have more tags in `trait-territory.md` and `trait-economy.md`, and `GoldenAge` is in `trait-economy.md`.
+
+## Promotions of units
+
+### TraitInfo/FreePromotionSets
+
+- Value: a list of `<FreePromotionSet>`. Optional.
+- A trait gives promotions to the units that it trains or gets (a unit that is created; it also works in existing saved games for new units). It can be used together with `FreePromotions` and `FreePromotionUnitCombats` of the trait.
+- Each set has `<FreePromotions>` (needed, a list of promotion types) and a way to say **which units** get them. All of these are optional:
+
+| Tag | Meaning |
+|---|---|
+| `FreePromotionUnitCombats` | A list of unit combat types (the same format as the existing tag). |
+| `FreePromotionUnitClasses` | A list of `<UnitClassType>`. A unit without a unit combat type, like a worker or a settler, can be given too. |
+| `bFreePromotionNoUnitCombat` | All the units that have no unit combat type: workers, settlers, missionaries, executives, great people, spies, work boats and so on. |
+| `bFreePromotionAllUnitCombats` | All the units that have a unit combat type (the combat units). |
+| `FreePromotionDomains` | A list of `<DomainType>`. If it is written, only the units of those domains get the promotions (this works with the other tags too). `bFreePromotionAllUnitCombats` without domains means all domains: land, sea and air. |
+
+- A unit gets all the promotions of the set if it matches any one of the ways.
+- It is not checked whether the unit could take the promotion by itself.
+- Use `bFreePromotionAllUnitCombats` to give an effect to all the combat units, for example a combat strength modifier of a promotion.
+
+```xml
+<FreePromotionSets>
+	<FreePromotionSet>
+		<FreePromotions>
+			<PromotionType>PROMOTION_EXAMPLE</PromotionType>
+		</FreePromotions>
+		<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+		<FreePromotionDomains>
+			<DomainType>DOMAIN_LAND</DomainType>
+		</FreePromotionDomains>
+	</FreePromotionSet>
+</FreePromotionSets>
+```
+
+### TraitInfo/StackPromotions
+
+- Value: a list of `<StackPromotion>`. Optional.
+- Units get a promotion while another unit of yours stands on the same tile (an escort: a great general that gives his army promotions, for example). Each set has:
+
+| Tag | Meaning |
+|---|---|
+| `StackUnitClasses` | Needed. A list of `<UnitClassType>`. The set is active when at least one of your units of these classes is on the tile. |
+| `StackPromotionTypes` | Needed. A list of `<PromotionType>`. All the promotions are given. |
+| `StackUnitCombats` | A list of `<UnitCombatType>`: the units that get the promotions. If it is left out, all the units that have a unit combat type. |
+| `bStackUnitsToo` | If 1, the units of `StackUnitClasses` also get the promotions while an other unit of yours that the set applies to is on the tile (so it works for a great general, who has no unit combat type, to keep him in step with the army). |
+
+- A target unit has the promotions while a unit of those classes (not the unit itself) is on the same tile, and loses them when it is not.
+- If the same promotion is in several sets, it is kept while any set applies.
+- The promotions are updated each time a unit enters or leaves a tile (also when a unit is created or dies), and for all units when the trait is gained or lost. When a stack moves, the update is made after all the units have moved.
+- The cost of a move is paid before moving, so the step that leaves the tile of the set unit is still helped by the promotion (movement, `bEnemyRoute`, `iMoveDiscountChange`), and the promotion is removed on arrival. The step onto the tile of the set unit is not helped; it is given after arriving.
+- The promotions are removed whatever way they were given, so use a promotion that is only for this (an empty `UnitCombats`).
+- The text shows one line for each set, for example "Units on the same tile as Great General: Escort".
+
+```xml
+<StackPromotions>
+	<StackPromotion>
+		<StackUnitClasses>
+			<UnitClassType>UNITCLASS_GREAT_GENERAL</UnitClassType>
+		</StackUnitClasses>
+		<StackPromotionTypes>
+			<PromotionType>PROMOTION_ESCORT</PromotionType>
+		</StackPromotionTypes>
+		<bStackUnitsToo>1</bStackUnitsToo>
+	</StackPromotion>
+</StackPromotions>
+```
+
+- Python: `CvTraitInfo.getNumStackPromotionSets()`, `getStackPromotionSetNumUnitClasses(i)`, `getStackPromotionSetUnitClass(i, j)`, `getStackPromotionSetNumPromotions(i)`, `getStackPromotionSetPromotion(i, j)`, `getStackPromotionSetNumUnitCombats(i)`, `getStackPromotionSetUnitCombat(i, j)`, `isStackPromotionSetStackUnitsToo(i)`.
+
+## Experience, production and upgrades by unit type
+
+### TraitInfo/UnitCombatFreeExperiences, UnitCombatProductionModifiers
+
+- The same tag `UnitCombatProductionModifiers` exists in `CivicInfo` (`CIV4CivicInfos.xml`).
+- `UnitCombatFreeExperiences`: a list of `<UnitCombatFreeExperience>` with `<UnitCombatType>` and `<iExperience>` (the same format as the building tag). The experience of new units of that unit combat type. Only units that are trained in cities.
+- `UnitCombatProductionModifiers`: a list of `<UnitCombatProductionModifier>` with `<UnitCombatType>` and `<iProductionModifier>`. The production (%) of units of that unit combat type.
+- They are added on top of `iFreeExperience` and `iMilitaryProductionModifier`.
+- The values are summed each time over the traits of the player and the civics that the player has now, so a change of civics counts at once, and existing saved games work.
+- In the production breakdown, the part of the traits is in the line of the traits, and the part of the civics has its own line.
+
+```xml
+<UnitCombatProductionModifiers>
+	<UnitCombatProductionModifier>
+		<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+		<iProductionModifier>25</iProductionModifier>
+	</UnitCombatProductionModifier>
+</UnitCombatProductionModifiers>
+```
+
+### TraitInfo/DomainFreeExperiences, DomainProductionModifiers, iHealRateChange
+
+The trait versions of the building tags with the same names. They work in all the cities.
+
+- `DomainFreeExperiences`: a list of `<DomainFreeExperience>` with `<DomainType>` and `<iExperience>`. Experience of new units of that domain.
+- `DomainProductionModifiers`: a list of `<DomainProductionModifier>` with `<DomainType>` and `<iProductionModifier>`. Production (%) of units of that domain; it is added to the "xx units" line of the production breakdown.
+- `iHealRateChange`: int (%). Healing of the units in a city.
+
+### TraitInfo/UnitCombatUpgradeDiscounts
+
+- The same tag exists in `CivicInfo`.
+- Value: a list of `<UnitCombatUpgradeDiscount>` with `<UnitCombatType>` and `<iUpgradeDiscount>` (percent; a negative value raises the cost).
+- The unit combat type is that of the unit that is **upgraded from**.
+- This discount is **added** to the discount of the promotions of the unit (and `UnitInfo/iUpgradeDiscount`), and the total is taken off once. A total of 100% or more is free.
+- The values are summed each time over the traits and the civics, so it works for existing saved games.
+- The text shows it as a change of the cost, for example "-50%".
+
+### TraitInfo/UpgradeAnywhereUnitCombats
+
+- The same tag exists in `CivicInfo` and `BuildingInfo`.
+- Value: a list of `<UpgradeAnywhereUnitCombat>` with `<UnitCombatType>`, `<bUpgradeAnywhere>` and `<bExcludeEnemyTerritory>` (optional, default 0).
+- Units of that unit combat type (the unit that is upgraded from) **can be upgraded outside the territory of their own team**. With `bExcludeEnemyTerritory` 1 it is not allowed in the territory of a team that you are at war with.
+- It is active when the player has the trait, adopts the civic, or has the building (not obsolete) in any city. If several allow it and any one of them allows enemy territory, it is allowed there.
+- Only two conditions are loosened: that the unit is in its own territory, and that the nearest city is on the same continent or body of water. The movement points, the cost, and the need for a city of your own team near the unit that can train the new unit (a coastal city for ships) are as in the base game.
+
+```xml
+<UpgradeAnywhereUnitCombats>
+	<UpgradeAnywhereUnitCombat>
+		<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
+		<bUpgradeAnywhere>1</bUpgradeAnywhere>
+		<bExcludeEnemyTerritory>1</bExcludeEnemyTerritory>
+	</UpgradeAnywhereUnitCombat>
+</UpgradeAnywhereUnitCombats>
+```
+
+### TraitInfo/iMaxExperienceAfterUpgrade, iExpOutsideBordersChange
+
+- `iMaxExperienceAfterUpgrade` (int): the most experience that a unit keeps after it is upgraded. In the base game it is cut to `MAX_EXPERIENCE_AFTER_UPGRADE` (`GlobalDefines.xml`, 10); a unit that has a great general joined to it is not cut. This value replaces it. `-1` is no cut (all the experience stays), and `0` (the default) uses the define. With several traits, `-1` wins, and otherwise the largest value is used.
+- `iExpOutsideBordersChange` (int): added to the experience of a combat when the combat tile (the tile of the defender) is not in your own territory. It works like `iExpInBorderModifier` of the base game: for all the experience of combat (a win, a withdrawal, an interception), and the Leadership percent is applied to it. The limit of the experience from barbarians is as in the base game. It does not count for great general points.
+
+### TraitInfo/iUnitCostModifier, iBuildingCostModifier
+
+- Value: int (%).
+- The production cost of all units, or of all buildings (wonders too). It is applied after the modifiers of the base game (game speed, start era, AI difficulty, and for units the extra cost of settlers and so on). -100 or less makes the cost 0, but not below 1.
+- The cost of upgrades and of buying with gold, which are computed from the production cost, changes too.
+- It is a different value from the speed of production (`iMilitaryProductionModifier` and so on).
+- The text shows, for example, "Production cost of units -20%".
+
+## Conscription and unit upkeep
+
+### TraitInfo/Conscription
+
+A node with the conditions of conscription. The conditions come from `GlobalDefines.xml`, and these tags add to or subtract from them (with several traits the values are summed).
+
+| Tag | Value | Meaning |
+|---|---|---|
+| `iMaxConscript` | int | The number of units that can be drafted each turn (adjusted by `iMaxConscriptModifier` of the map size, as for civics). A player can draft even without a civic like Nationhood. Applied at the start of the game ("start"). |
+| `iPopulationModifier` | int (%) | Changes the production cost of the unit that is used to compute the population lost (the cost is divided by `CONSCRIPT_POPULATION_PER_COST`, 60; at least 1 citizen is still lost). |
+| `iMinCityPopulationChange` | int | Added to the base population a city needs, `CONSCRIPT_MIN_CITY_POPULATION` (5); not below 0. The needed population is this plus the population lost. |
+| `iMinCulturePercentChange` | int | Added to the percent of your culture that the city tile needs, `CONSCRIPT_MIN_CULTURE_PERCENT` (10); between 0 and 100. |
+| `iPopAngerChange` | int | Added to the number of unhappy citizens for one draft, `CONSCRIPT_POP_ANGER` (3); not below 0. With 0 there is no unhappiness. |
+| `iAngerLengthPercent` | int (%) | Changes the length of that unhappiness, `CONSCRIPT_ANGER_DIVISOR` (10 turns x game speed); at least 1 turn. |
+| `bNoExperiencePenalty` | boolean | A drafted unit gets all the experience of the city (barracks and so on) instead of half. |
+
+- The help text of the draft button and the decisions of the AI use the same values.
+- Python: `CvTraitInfo.getConscriptPopulationModifier()`, `getConscriptMinCityPopulationChange()`, `getConscriptMinCulturePercentChange()`, `getConscriptPopAngerChange()`, `getConscriptAngerLengthPercent()`, `isNoConscriptExperiencePenalty()`, `CyPlayer.isNoConscriptExperiencePenalty()`.
+
+```xml
+<Conscription>
+	<iMaxConscript>2</iMaxConscript>
+	<iPopAngerChange>-3</iPopAngerChange>
+	<bNoExperiencePenalty>1</bNoExperiencePenalty>
+</Conscription>
+```
+
+### TraitInfo/bMilitaryFoodProduction
+
+- Value: boolean. The trait version of the civic tag: spare food goes to the production of military units. Applied at the start of the game ("start").
+
+### TraitInfo/iBaseFreeUnits, iBaseFreeMilitaryUnits, iFreeUnitsPopulationPercent, iFreeMilitaryUnitsPopulationPercent, iGoldPerUnit, iGoldPerMilitaryUnit, iCorporationMaintenanceModifier, iMaintenanceModifier
+
+The trait versions of the tags with the same names in civics and buildings.
+
+| Tag | Value | Meaning |
+|---|---|---|
+| `iBaseFreeUnits` | int | Units that are supported for free. |
+| `iBaseFreeMilitaryUnits` | int | Military units that are supported for free. |
+| `iFreeUnitsPopulationPercent` | int (%) | Units supported for free, as a percent of the total population. |
+| `iFreeMilitaryUnitsPopulationPercent` | int (%) | The same for military units. |
+| `iGoldPerUnit` | int | Gold for each unit over the free number (the difficulty's `iUnitCostPercent` is applied). |
+| `iGoldPerMilitaryUnit` | int | The same for each military unit. |
+| `iCorporationMaintenanceModifier` | int (%) | Maintenance of corporations (-100 or less: none). |
+| `iMaintenanceModifier` | int (%) | Maintenance of cities, all cities. Computed each time. |
+
+- All except `iMaintenanceModifier` are applied at the start of the game ("start").
+
+## Combat
+
+### TraitInfo/bStackCityDefense
+
+- Value: boolean. Default false.
+- For the defense of a city, the defense by culture (`iCityDefenseModifier` of the culture level) and the defense by buildings (walls and so on) are **added**, instead of using the larger one as in the base game. The defense of the whole player (like Chichen Itza) is added as before.
+- Units that ignore the defense of buildings (gunpowder and later) face only the defense by culture, as in the base game.
+- The city defense is higher, so more bombardment is needed to make it 0.
+- It is active if any trait has it. The AI does not reduce the value of defense buildings because of the culture defense.
+
+### TraitInfo/Borders/iEnemyMoveCost
+
+- Value: int. It is inside the node `Borders`, which has other tags in `trait-territory.md`.
+- A land unit of a team at war with you pays this much more movement cost to enter a tile of your territory (added to the cost of the terrain, up to the whole movement of the unit; it is treated like the cost of crossing a river). An enemy cannot use your roads, so roads do not avoid it. The path finding takes it into account.
+
+### TraitInfo/Borders/EnemyAttrition
+
+- Value: a node with `iPercent` (needed) and `iLimit` (optional), inside `Borders`.
+- Attrition for enemy units in your territory. At the start of your turn, units of teams that are at war with you (barbarians too) lose `iPercent`% of their maximum HP when they are in your territory (land, sea and air).
+- The damage does not go past `iLimit` (default 100): with 50 the HP stops at 50%.
+- With 100, a unit that has no HP left dies, and the player who caused the attrition is the one who killed it.
+- With several traits, the attrition is summed and the limit is the largest of the traits that have attrition.
+
+```xml
+<Borders>
+	<iEnemyMoveCost>1</iEnemyMoveCost>
+	<EnemyAttrition>
+		<iPercent>10</iPercent>
+		<iLimit>50</iLimit>
+	</EnemyAttrition>
+</Borders>
+```
+
+### TraitInfo/iEnemyWarWearinessModifier
+
+- The same as the building tag with the same name.
+- Value: int (%). The war weariness that a team at war with yours gets from this war changes by this percent.
+- If the team changes by a permanent alliance, the value moves to the new team.
+
+### TraitInfo/iSummonDuration
+
+- Value: int (turns). Added to the number of turns before a unit that was summoned by a spell disappears. The same name as in FFH2.
+
+### TraitInfo/GoldenAge/iLandMovesChange, iSeaMovesChange
+
+- Values: ints. They are in the node `GoldenAge` (see `trait-economy.md`).
+- While the player is in a golden age, the movement of land units (`iLandMovesChange`) or ships (`iSeaMovesChange`), also of non-combat units, grows by this value.
+- Movement points that were used are counted, so it grows from the middle of the turn in which the golden age begins and goes back when it ends.
+- Units with 0 movement and air units (they move by range) are not affected.
+- The movement in the text of the unit includes it.
+- Python: `CyPlayer.getGoldenAgeMovesChange(eDomain)`.
+
+## Conquest
+
+All of these are in the node `Conquest`, which also has tags in the other chapters. They work when a city is taken by conquest (not by a deal or by culture flip).
+
+```xml
+<Conquest>
+	<iCulturePercent>50</iCulturePercent>
+	<iBuildingSurviveModifier>25</iBuildingSurviveModifier>
+	<bNoPopulationLoss>1</bNoPopulationLoss>
+	<bNoAutoRaze>1</bNoAutoRaze>
+	<bLearnUniqueUnits>1</bLearnUniqueUnits>
+	<bLearnUniqueBuildings>1</bLearnUniqueBuildings>
+	<bHeal>1</bHeal>
+</Conquest>
+```
+
+### Conquest/iCulturePercent
+
+- Value: int (%, 0 to 100, summed over the traits).
+- The culture of all the other players in the city, and the culture of the former owner on the tiles of the city area, are partly moved to the conqueror: this percent of it.
+- It is done before the length of the revolt is computed (from the share of the culture of your team), so the revolt becomes shorter.
+
+### Conquest/iBuildingSurviveModifier
+
+- Value: int (%, summed).
+- A modifier of the chance that a building survives (`iConquestProbability` of the building in the base game): the chance is multiplied by (100 + value) / 100 and kept between 0 and 100. A negative value makes buildings break more easily.
+- A building with a chance of 0 (the palace and so on) and `bNeverCapture` buildings are not changed. When a city is taken back, all the buildings stay, as in the base game.
+
+### Conquest/bNoPopulationLoss
+
+- Value: boolean.
+- The city does not lose 1 population when it is conquered (in the base game it loses 1, except when taken back). The rule that destroys a city of population 1 that never grew is removed by `bNoAutoRaze`.
+
+### Conquest/bNoAutoRaze
+
+- Value: boolean.
+- A conquered city is not destroyed automatically even if it has never had a population of 2 or more (the record of the highest population is taken over from the former owner). The conqueror's trait is checked.
+- A human player gets the usual window to destroy the city or keep it, and the AI decides by itself.
+- In a game with a limit on the number of cities that can be removed, and for a human player in a one-city challenge, the base game rule is not changed.
+- Python: `CyPlayer.getConquestCulturePercent()`, `getConquestBuildingSurviveModifier()`, `isNoConquestPopulationLoss()`, `isNoAutoRaze()`, and the functions with the same names in `CvTraitInfo`.
+
+### Conquest/bLearnUniqueUnits, bLearnUniqueBuildings
+
+- Value: booleans.
+- When a city is conquered (not by cession, culture flip, or from barbarians), the player learns the unique units and the unique buildings of the civilization that lost it (of the civilization XML; the unique things of the other player's traits are not counted).
+- Only for kinds where the player has no unique one. The unit or building of a kind is chosen in this order: the trait's `UniqueUnits` / `UniqueBuildings`, the unique of the civilization, the learned one, the normal one.
+- If the same kind is learned again, the later one replaces the earlier one (after China's pavilion, conquering Byzantium gives the Hippodrome in the slot of the theater).
+- The learned things are saved for each player and used only while the player has the trait.
+- Units that exist are not changed. In all your cities, buildings of that kind are rebuilt as the learned building (the builder and the time are kept; the conditions of location like coastal are not checked). Free buildings are not changed. Units and buildings in a production queue become the learned ones and the production stays. The buildings of the conquered city itself are handed over after learning, so they are the learned ones too.
+- A message is shown when something is learned.
+- Python: `CyPlayer.isConquestLearnUniqueUnits()`, `isConquestLearnUniqueBuildings()`, `getLearnedUnit(eUnitClass)`, `getLearnedBuilding(eBuildingClass)` (-1 if none).
+
+### Conquest/bHeal
+
+- Value: boolean.
+- When a city is conquered, all the units of the player are fully healed (the owner of the unit that conquered is checked).
+
+## Gaining traits
+
+A trait can give the player other traits during the game. The gained trait is not lost.
+
+### TraitInfo/bBasicTrait
+
+- Value: boolean.
+- Marks a basic trait. The 11 leader traits of the base game (Aggressive, Protective, Charismatic, Imperialistic, Financial, Organized, Creative, Industrious, Philosophical, Expansive, Spiritual) have `1`. Do not write it for the Seafaring trait or for unique traits of civilizations and leaders.
+
+### TraitInfo/TraitGain/bOnCapitalCapture, bOnElimination
+
+- `bOnCapitalCapture`: when you take the capital of an enemy in a war (the city that was the capital when it was taken, even if you destroy it at once), you gain one of the enemy's basic traits that you do not have, chosen at random.
+- `bOnElimination`: when an enemy is eliminated, the player who took the last city of the enemy gains all the basic traits of the enemy that he does not have. The rule for elimination is as in the base game (with the complete kill option, when the last unit is killed, the player who took the last city gains them).
+- The candidates are the traits of the enemy's leader and civilization (traits that the enemy gained during the game are not included). If there are none, nothing is gained.
+- If the capital is the last city, the player gains one trait for the capital, and the rest by the elimination.
+- The player gets a message, for example "You took the capital of Tokugawa Ieyasu and gained the Aggressive trait!".
+- The text of the trait shows a line about it; the basic trait itself shows nothing.
+- Python: `CvTraitInfo.isBasicTrait()`, `isGainTraitOnCapitalCapture()`, `isGainTraitsOnElimination()`.
+
+```xml
+<TraitGain>
+	<bOnCapitalCapture>1</bOnCapitalCapture>
+	<bOnElimination>1</bOnElimination>
+</TraitGain>
+```
+
+### TraitInfo/TraitGain/RandomBasic
+
+- Value: a node with `iTurns` and `iCount` (both needed; if the node is there it is on).
+- While the player has a trait with `iCount` of 1 or more, at the start of the game and at the start of a turn, when `iTurns` turns have passed since the last change, the player gains `iCount` basic traits at random (no duplicates) in place of the traits gained last time.
+- `iTurns` changes with the game speed (multiplied by `iGrowthPercent` / 100, at least 1; 3 on normal becomes 4 on epic, 9 on marathon, 2 on quick).
+- The first time (at the start of the game, or at the start of the turn after the player got this trait during the game) the traits are gained at once.
+- With `iTurns` 0, the traits are gained the first time and are not replaced. With several traits, the interval is the shortest of the values of 1 or more; if all are 0 nothing is replaced. The text says "gains one basic trait at random (does not change)".
+- The candidates are the basic traits that the player does not have in other ways (leader, civilization, conditions, civics and so on), and the traits gained last time are candidates again. If there are not enough, as many as possible are given. If the same trait is chosen again it is kept, and its effects and `PyOnLost` / `PyOnGained` do not run.
+- If the player loses this trait, all the gained traits are removed at the start of the next turn.
+- With several traits, the counts are summed and the interval is the shortest.
+- The player gets a message with the traits that were gained.
+- The text shows, for example, "Every 3 turns you gain 3 basic traits at random (they replace the traits gained last time)"; the number of turns reflects the game speed.
+- Python: `CvTraitInfo.isRandomBasicTraits()`, `getRandomBasicTraitTurns()` (`iTurns`, before the game speed), `getRandomBasicTraitCount()`, `CyPlayer.isRandomBasicTrait(eTrait)`, `getRandomBasicTraitTurn()`.
+
+```xml
+<TraitGain>
+	<RandomBasic>
+		<iTurns>3</iTurns>
+		<iCount>2</iCount>
+	</RandomBasic>
+</TraitGain>
+```
+
+### TraitInfo/TraitGain/OnFriendly
+
+- Value: a node with `bAll` (optional, default 0). If the node is there it is on.
+- At the start of your turn, for each AI player that you have met (living, not human, not barbarian) whose true attitude toward you is Friendly (the automatic Friendly of a teammate or vassal does not count), you gain basic traits of that leader and civilization that you do not have. `bAll` 0 gives one at random, `bAll` 1 gives all.
+- **Only once for each AI:** it is marked when the AI becomes Friendly, and if the AI stops being Friendly and becomes Friendly again, nothing is gained again. It is marked also when all the candidates were duplicates and nothing was gained.
+- If you get the trait while an AI is already Friendly, you gain at the start of the next turn.
+- With several traits, if any has `bAll` 1, all are gained.
+- The player gets a message, for example "You became friends with Tokugawa Ieyasu and gained the Aggressive trait!".
+- Python: `CvTraitInfo.isGainTraitsOnFriendly()`, `isGainTraitsOnFriendlyAll()`, `CyPlayer.isFriendlyTraitGainedFrom(ePlayer)`.
+
+```xml
+<TraitGain>
+	<OnFriendly>
+		<bAll>1</bAll>
+	</OnFriendly>
+</TraitGain>
+```

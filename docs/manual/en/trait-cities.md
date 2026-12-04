@@ -1,0 +1,191 @@
+# Trait tags: cities and culture
+
+Tags this mod adds to `TraitInfo` in `CIV4TraitInfos.xml` (the schema is `CIV4CivilizationsSchema.xml`) about founding cities, the area of a city, borders, conquered cities and buildings in cities. Every tag is optional and a tag you leave out is 0, false, or an empty list. Write the tags in the order of the schema (the headings "Cities and culture" and "Buildings and wonders" show where they go). The common rules of the trait chapters (the values of all the traits are added up) are the same as in `trait-economy.md`.
+
+Some tags have a building version with the same name; it is noted where it applies. The building tags are in `building-civ.md`.
+
+## City area (radius)
+
+### TraitInfo/iCityRadiusChange, CityRadiusCultureLevel
+
+- Value: `iCityRadiusChange` is an int, `CityRadiusCultureLevel` is a `CULTURELEVEL_...` (optional).
+- The radius of the city area grows by this value. In the base game every city has radius 2 (21 tiles). In this mod each city has its own radius: the default is 2 and the largest is 3 (37 tiles; the third ring is added). The radius of a city is the radius of its owner (2 plus the sum of `iCityRadiusChange` of the traits, between 1 and 3), or the `iPlotRadius` of a building that the city has if that is larger.
+- With `CityRadiusCultureLevel`, the change works only for cities whose culture level is at least that level. (The culture level is used, not the culture points, because the thresholds differ with the game speed.) A city in revolt has culture level 0, so such a change does not work until the revolt ends. The base radius (2) does not depend on the culture level.
+- New cities and conquered cities get the radius of the new owner. Existing cities change in their next turn (also in existing saved games). When the radius becomes smaller, the citizens on the tiles that fall out are removed from them.
+- A tile of the third ring can be worked only inside your own borders, as in the base game. The borders grow to 3 tiles at culture level 3 (culture 100 on normal speed).
+- The culture bar of the city screen shows "City radius: 2 (3 at culture level Fledgling)" in its help text. When the city screen opens, the camera zooms out a little more for a city that can work a tile of the third ring.
+- The text shows, for example, "City radius +1 (at most 3)".
+- Python: `CyCity.getPlotRadius()`, `getNumCityPlots()`.
+
+```xml
+<iCityRadiusChange>1</iCityRadiusChange>
+<CityRadiusCultureLevel>CULTURELEVEL_DEVELOPING</CityRadiusCultureLevel>
+```
+
+### TraitInfo/iCultureRangeChange
+
+- Value: int (a negative value is fine).
+- The reach of the culture (the borders) of all cities, +N. In the base game the culture level number is the reach, and this is added to it. A city that has culture never loses its neighboring tiles (culture level 1 or more means a reach of at least 1).
+- When the value is positive, a city that has no culture yet (just founded) is counted as culture level 1, and when the city is founded the tiles inside the reach (beyond the neighboring tiles) get the same starting culture as the neighboring tiles (`FREE_CITY_ADJACENT_CULTURE`), so the borders grow at once when the city is founded (without this, they grew in the next turn).
+- The thresholds of the culture levels and the radius of the city area (`iCityRadiusChange`) are not changed. The culture that is added to the tiles (`CITY_FREE_CULTURE_GROWTH_FACTOR`) grows too, because the reach is larger.
+- The range in which the culture of other players spreads to the tile does not change (only the owner's).
+- A tile that is newly in the reach becomes territory in the next turn, after the culture is added.
+- Python: `CyCity.getCultureRange()`, `CyPlayer.getCultureRangeChange()`.
+
+## Founding cities
+
+### TraitInfo/iMaxCities, iMaxCitiesPercent
+
+- Value: ints. Default 0 (no limit when both are 0).
+- The most cities that the player can found. The limit is `iMaxCities` plus `iMaxCitiesPercent`% of `iTargetNumCities` of the map size (`CIV4WorldInfo.xml`: Duel and Tiny 4, Small and Standard 5, Large and Huge 6), rounded down, at least 1.
+- With several traits the smallest limit is used.
+- When the number of cities (conquered cities too) reaches the limit, the same things stop as in the One-City Challenge of the base game: founding a city (also not a candidate for the AI), training a settler (a unit with `bFound`; it disappears from the production list), a settler from a tribal village, and the settlers at the start of the game (the cities and settlers together are up to the limit).
+- You can get cities over the limit by conquest, a trade or a culture flip. While you are over it, you cannot found cities. Settlers that were made before the limit was reached stay (but cannot found).
+- The text shows "You can found up to 3 cities", and with `iMaxCitiesPercent` "(changes with the map size)"; the number is computed for the map size of the game.
+- Python: `CyPlayer.getMaxCities()` (-1 is no limit), `isMaxCitiesReached()`.
+
+```xml
+<iMaxCities>2</iMaxCities>
+<iMaxCitiesPercent>50</iMaxCitiesPercent>
+```
+
+### TraitInfo/iMinCityRangeChange, bFoundInForeignTerritory
+
+- `iMinCityRangeChange` (int): added to the least distance between cities, `MIN_CITY_RANGE` (`GlobalDefines.xml`; 2 in the base game, which needs 2 tiles between cities). The sum of the traits; never below 0. -1 means 1 tile between cities, -2 means adjacent cities are allowed. A positive value makes it stricter. A city within the range still blocks founding (only cities on the same continent are counted), as in the base game. The text of the found button ("a city within N tiles") uses the value.
+- `bFoundInForeignTerritory` (boolean): you can found a city also in the culture of another nation (also in peace, if your unit can enter that territory; in peace open borders are needed). The city tile becomes your territory, and the tiles around it go to the side with more culture, as in the base game. A culture flip can still happen.
+- The AI does not aim to use these.
+- The text shows the distance computed from the value of the trait only, and a line for `bFoundInForeignTerritory`.
+- Python: `CyPlayer.getMinCityRange()`, `isFoundInForeignTerritory()`, `CvTraitInfo.getMinCityRangeChange()`, `isFoundInForeignTerritory()`.
+
+### TraitInfo/iNewCityPopulation, bNewCityStateReligion
+
+- The same tags exist in `BuildingInfo` (`CIV4BuildingInfos.xml`).
+- `iNewCityPopulation` (int): population of a city that you found (with a settler and so on; not a conquered city) +N. At least 1 in total. In Advanced Start this population cannot be sold.
+- `bNewCityStateReligion` (boolean): the state religion spreads to a city that you found (if you have a state religion; a message is shown).
+- It is active when the player has the trait, or has the building (not obsolete) in any city. A building counts once whatever the number of cities that have it. Values are added up (the state religion works if any one has it).
+- Computed each time, so it works for existing saved games.
+- The text shows "Population of new cities +1" and the like. The same text is used for traits and buildings.
+
+### TraitInfo/NewCityCultureLevel
+
+- The same tag exists in `BuildingInfo`.
+- Value: a `CULTURELEVEL_...`.
+- The culture of a city that you found (not a conquered one) is raised to the threshold of that culture level (for the game speed). If it has more, nothing changes. The borders grow to the range of that culture level, and the growth of the city area that has a culture level condition (`CityRadiusCultureLevel` and so on) works from the start.
+- It is active with the trait and with the building (not obsolete, in any city); the highest culture level is used.
+- The text shows "New cities start at culture level Fledgling".
+
+### TraitInfo/CityFoundedUnits
+
+- Value: a list of `<CityFoundedUnit>`, each with `<UnitClassType>`, `<iNumUnits>` (optional, default 1) and `<bCoastalOnly>` (optional).
+- A unit that you get each time you found a city. The unit is a unit of your civilization (a unique unit of the civilization or the trait replaces it). It appears in the new city after `PyOnCityFounded`.
+- `bCoastalOnly`: only when the city is coastal (next to water of at least `MIN_WATER_SIZE_FOR_OCEAN`). A ship is given only to a coastal city, even without `bCoastalOnly`, because it cannot move in an inland city.
+- The first city is counted too. A city that you conquered or got by a trade does not give it.
+- The text shows a line for each unit (the unit name is that of the default unit; ships and `bCoastalOnly` say "coastal cities").
+
+```xml
+<CityFoundedUnits>
+	<CityFoundedUnit>
+		<UnitClassType>UNITCLASS_WORKER</UnitClassType>
+		<iNumUnits>1</iNumUnits>
+	</CityFoundedUnit>
+	<CityFoundedUnit>
+		<UnitClassType>UNITCLASS_WORK_BOAT</UnitClassType>
+		<bCoastalOnly>1</bCoastalOnly>
+	</CityFoundedUnit>
+</CityFoundedUnits>
+```
+
+## Conquered cities and culture flip
+
+### TraitInfo/iOccupationTimeModifier
+
+- The same tag exists in `BuildingInfo`.
+- Value: int (%). The length of the revolt (occupation) of a conquered city (the value of the conqueror). It is multiplied with the revolt length of the base game, (3 + 50% of the population) x (100 - the share of your team's culture)%. -100 or less means no revolt.
+- If the conquered city was already in revolt (in a back-and-forth fight), the remaining turns are also multiplied by this percent (so that "no revolt" is -100). When the city is taken back (`bRecapture`) the remaining turns are not carried over, as in the base game. With a trade or a culture flip they are carried over unchanged.
+- It is active with the trait, or with the building (not obsolete, in any city). Values are added up.
+- The text shows, for example, "Revolt of conquered cities -50%".
+
+### TraitInfo/CultureFlip
+
+A node about revolts and culture flips caused by culture. In the base game, a city that is not occupied and whose culture is beaten by another team (the cultural owner is another team) is tested each turn with the chance `REVOLT_TEST_PROB` x (100 - the revolt protection of units)%, and when `rand(cultureStrength) > cultureGarrison` it revolts (the defending units lose half of their HP). A city flips to the other side when: the "No city flipping" option is off, the other side is not the original owner (the "Flip after conquest" option ignores this), and that side has caused revolts at least `NUM_WARNING_REVOLTS` (1) times; if not, the count of revolts goes up by one and the city is occupied.
+
+| Tag | Value | Who | Meaning |
+|---|---|---|---|
+| `bNoFlip` | boolean | The owner of the city | The city does not flip. Revolt, occupation and damage still happen. |
+| `bNoRevoltAndNoFlip` | boolean | The owner of the city | The chance of a revolt is 0, so neither a revolt nor a flip happens. |
+| `bInstantFlip` | boolean | The side with more culture | Removes only the condition of the number of revolts: the city flips at the first revolt. The option and the condition of the original owner remain. |
+| `iRevoltChance` | int (%) | The side with more culture (summed) | Makes `REVOLT_TEST_PROB` (100 + value)% (before the revolt protection of units; never below 0). Also shown in the "chance of a revolt" in the help text of the culture on the city screen. |
+
+- A barbarian city always flips, as in the base game.
+- The text shows a line for each; if a trait has both `bNoFlip` and `bNoRevoltAndNoFlip`, only the latter is shown.
+- Python: `CvTraitInfo.isNoCultureFlip()`, `isNoRevoltAndNoCultureFlip()`, `isInstantCultureFlip()`, `getCultureRevoltChance()`, and the functions with the same names in `CyPlayer`.
+
+```xml
+<CultureFlip>
+	<bNoFlip>1</bNoFlip>
+	<iRevoltChance>-50</iRevoltChance>
+</CultureFlip>
+```
+
+## Buildings and wonders in cities
+
+### TraitInfo/CityPlotBuildingProductionModifiers
+
+- Value: a list of `<CityPlotBuildingProductionModifier>`. Optional.
+- Production (%) of some buildings, for each terrain or feature tile in the city area.
+- Each item has:
+  - the tile: `TerrainType`, `FeatureType` (either, or both; with both, a tile that matches both);
+  - the target, one of: `BuildingClassType`, `SpecialBuildingType`, `bReligiousBuildings` (all religious buildings: temples, monasteries, cathedrals and so on), `bWorldWonders` (all world wonders);
+  - `iProductionModifier`.
+- The counted tiles are the tiles of the city area that are in your territory. The city tile is not counted. It does not matter whether the tile is worked.
+- A hill counts as `TERRAIN_HILL` and as the terrain under it; a peak counts as `TERRAIN_PEAK`. A feature that stays under an improvement (`FeatureEffects/Maintain`) is counted too.
+- Counted each time, so it changes at once when the tiles change. The production breakdown has a line for it.
+- Python: `CyCity.countCityPlots(eTerrain, eFeature)`, `getCityPlotBuildingProductionModifier(eBuilding)`.
+
+```xml
+<CityPlotBuildingProductionModifiers>
+	<CityPlotBuildingProductionModifier>
+		<TerrainType>TERRAIN_HILL</TerrainType>
+		<bReligiousBuildings>1</bReligiousBuildings>
+		<iProductionModifier>5</iProductionModifier>
+	</CityPlotBuildingProductionModifier>
+</CityPlotBuildingProductionModifiers>
+```
+
+### TraitInfo/FormerCapitalBuildingProductionModifiers
+
+- Value: a list of `<FormerCapitalBuildingProductionModifier>` with `<BuildingClassType>` and `<iProductionModifier>`.
+- Production (%) of a building class in a city that was the capital of another civilization.
+- Each city remembers the player who last made it a capital. The record is made when the capital is set, and it goes to the new owner when the city changes hands (conquest, a trade, a culture flip, liberation). A city counts if the record is a player other than the present owner. A captured capital counts, and an old capital of the enemy from before he moved the capital counts too. A capital that you left yourself by moving the capital does not count, and neither does your own capital that was taken and then taken back.
+- Saved games from before this tag have a record only for cities whose capital changed after loading.
+- The production breakdown has a line for it.
+- Python: `CyCity.getFormerCapitalBuildingProductionModifier(eBuilding)`, `getFormerCapitalOwner()`, `isFormerForeignCapital()`.
+
+### TraitInfo/iWonderGreatPeopleTurns, iWonderProductionCulturePercent
+
+When a world wonder is completed by production in a city of the player:
+
+- `iWonderGreatPeopleTurns` (int): the great person points of the wonder (`iGreatPeopleRateChange`) x N turns are added to the great person points of the city, and to the points of that kind of great person. No modifier is applied; the game speed's `iGreatPeoplePercent` is applied.
+- `iWonderProductionCulturePercent` (int, %): N% of the production cost of the wonder (for the game speed) is added to the culture of the city.
+- A wonder that you got by conquest, the holy shrine that a great prophet builds, and the headquarters of a corporation that is placed by founding are not completed by production, so they do not count.
+- A message is shown in the event log for each.
+- Python: the getters of `CvTraitInfo` with the same names.
+
+### TraitInfo/NationalWonderMaxChanges
+
+- Value: a list of `<NationalWonderMaxChange>` with `<BuildingClassType>` and `<iMaxChange>` (the number that is added; a negative value lowers it; the limit never goes below 0).
+- Raises the number of national wonders that the player can build. It is added to `iMaxPlayerInstances` of the building class; it does not work for a building without a limit (-1).
+- The AI uses the same check to build them. The text of the building ("You can build N more") uses the larger number; before the game starts (no player), it shows the number of the base game.
+- If the player loses the trait while owning more than the limit, the buildings stay (no new ones can be built).
+- If there are several buildings with `bGovernmentCenter`, the maintenance of far cities depends on the distance to the nearest government center (as in the base game).
+- The text shows, for example, "You can build up to 3 Forbidden Palaces".
+- Python: `CyPlayer.getMaxPlayerBuildingClassInstances(eBuildingClass)`, `CvTraitInfo.getNationalWonderMaxChange(eBuildingClass)`.
+
+```xml
+<NationalWonderMaxChanges>
+	<NationalWonderMaxChange>
+		<BuildingClassType>BUILDINGCLASS_FORBIDDEN_PALACE</BuildingClassType>
+		<iMaxChange>2</iMaxChange>
+	</NationalWonderMaxChange>
+</NationalWonderMaxChanges>
+```

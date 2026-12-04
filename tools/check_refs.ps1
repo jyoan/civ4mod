@@ -19,7 +19,7 @@
 #   warning  ConditionalFreeTraits of the traits in a loop (TRAIT_A gives TRAIT_B, TRAIT_B gives TRAIT_A, or a trait
 #            gives itself): once gained, the traits of the loop keep each other when the conditions no longer hold
 #   error    a character that is not ASCII, or a line that does not end with CRLF, in the XML, Python, C++ sources,
-#            Makefile, build.bat, claude_sample.ini and tools
+#            Makefile, build.bat, Trait_Workshop.ini and tools
 # A file the mod copied from the base game keeps the mistakes of the original: a reference the base game file also
 # has is only counted, not shown.
 # Exit code: 0 = no errors, 1 = errors.
@@ -404,7 +404,7 @@ $formatFiles += Get-ChildItem $modAssets -Recurse -Include *.xml, *.py
 $displayBase = $repo
 if ($Assets -eq '') {
 	$formatFiles += Get-ChildItem (Join-Path $repo 'CvGameCoreDLL') -File | Where-Object { $_.Extension -match '^\.(cpp|h|inl|def)$' -or $_.Name -eq 'Makefile' }
-	$formatFiles += Get-Item (Join-Path $repo 'build.bat'), (Join-Path $repo 'claude_sample.ini')
+	$formatFiles += Get-Item (Join-Path $repo 'build.bat'), (Join-Path $repo 'Trait_Workshop.ini')
 	$formatFiles += Get-ChildItem (Join-Path $repo 'tools') -File -Filter *.ps1
 }
 else {

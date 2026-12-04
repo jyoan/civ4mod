@@ -1,0 +1,226 @@
+# 志向のタグ: 外交
+
+この Mod が `CIV4TraitInfos.xml` の `TraitInfo` に追加したタグのうち、AI の態度・ほかの文明の情報・属国・取引・ユニットの貸与に関するものです（スキーマは `CIV4CivilizationsSchema.xml`）。タグはすべて省略でき、書かなければ 0・false・空のリストになります。タグはスキーマの順に書きます。志向の章に共通のルール（すべての志向の値が合計される）は `trait-economy.md` と同じです。
+
+外交に関するほかのタグは別の章にあります。`iAttitudeChange` と `PeaceAnger` は `trait-rules.md`、`Reveal/Bonuses` は `trait-territory.md`、取引の能力（`bTechTrading` など）は `trait-rules.md` のノード `Abilities`、スパイは `espionage.md` です。
+
+## ほかの文明の情報
+
+### TraitInfo/Reveal
+
+ほかの文明の内情を、指導者名（メイン画面の右下）と指導者の顔（外交画面・外交顧問）のツールチップに出す、3 つのタグを持つノードです。プレイヤーの志向のどれかが持っていれば有効です（このノードの `Bonuses` は `trait-territory.md` にあります）。
+
+| タグ | 意味 |
+|---|---|
+| `bWonderProduction` | 相手の都市が建造中の世界遺産を表示する。 |
+| `bWarPlans` | 相手の戦争計画を表示する（AI のみ）。 |
+| `bHiddenAttitude` | 元のゲームが隠している AI の態度の内訳を表示する。 |
+
+**`bWonderProduction`**
+
+- 相手の都市のうち、生産の先頭が世界遺産の都市ごとに、ツールチップに「建造中「ピラミッド」：「都市名」」と出ます。こちらの地図でその都市が未確認なら、都市名は「？？？」です。
+- 人間の相手にも出ます。
+- **アナウンス:** 志向を持つ人間のプレイヤー（相手のチームと接触済み）に、文明名を付けたメッセージが出ます。例「モンゴル：建造中「ピラミッド」：「？？？」」。都市が見えていれば、矢印でその場所を示します。都市のターンの終わりに、生産の先頭の世界遺産が前回の判定から変わっていたときに出ます。別の遺産に切り替えたとき、切り替えて戻ったときにも出ます。セーブを読み込んだ直後には出ません。
+
+**`bWarPlans`**
+
+- 相手のチームが戦争計画（準備中・自分から始めた戦争・応戦のすべて）を持っていれば、ツールチップに「戦争計画「文明名」・「都市名」」と出ます。計画が複数あれば、AI がいちばん狙っているものを出します。
+- 都市は、狙われたチームの全都市のうち、AI にとって標的としての価値が最も高いものです。文明名はその都市の持ち主（都市がなければチームのリーダー）です。未接触の文明と未確認の都市は「？？？」です。
+- AI の文明の行は、見ている側が操作中のプレイヤーのときだけ出ます（外交顧問の AI 同士の関係には出ません）。人間の文明では同じツールチップに出ます。
+- **アナウンス:** 志向を持つ人間のプレイヤーに、AI のチームが計画なしから新しい計画を持ったときにメッセージが出ます（準備中・戦争・応戦のどれでも。準備中から総力戦への切り替えでは出ません）。都市はチームのリーダーから見て選びます。
+
+**`bHiddenAttitude`**
+
+- 元のゲームのツールチップに出ない AI の態度の補正も、ほかの補正と同じく緑（プラス）・赤（マイナス）の行で出します。操作中のプレイヤーの志向で決まるので、外交顧問での AI 同士の態度にも出ます。
+- 項目: 指導者の性格（`iBaseAttitude`）、難易度（相手の難易度の `iAttitudeChange`）、和平への姿勢の近さ（AI 同士だけ）、好戦性への敬意（AI 同士だけ）、チームの人数の差、順位の差（`iWorseRankDifferenceAttitudeChange`・`iBetterRankDifferenceAttitudeChange`）、ともに下位（+1）、戦争での劣勢（`iLostWarAttitudeChange`）。
+- 表示される行の合計が態度の値になります（-100〜100 に収める前）。
+
+- 説明文には、タグごとに 1 行出ます。
+- Python: `CyPlayer.isRevealWonderProduction()`・`isRevealWarPlans()`・`isRevealHiddenAttitude()`、`CvTraitInfo` にも同名。
+
+```xml
+<Reveal>
+	<bWonderProduction>1</bWonderProduction>
+	<bWarPlans>1</bWarPlans>
+	<bHiddenAttitude>1</bHiddenAttitude>
+</Reveal>
+```
+
+## AI の態度
+
+### TraitInfo/iDenounceAttitudeChange
+
+- 値: int。
+- この志向を持つプレイヤーに宣戦したチームのプレイヤーへの、ほかのプレイヤー（AI）の態度が、この値だけ変わります（負の値で下がる）。その戦争が続く間だけ効きます（講和で消える。記憶ではありません）。
+- 数えないもの: 志向を持つプレイヤーのチーム自身（元のゲームに「宣戦された」の記憶があるため）、宣戦したチーム自身、志向を持つチームと出会っていないチーム。
+- 複数のチームに宣戦していれば、その分を合計します。
+- 態度の内訳に「-2: 宣戦した戦争への非難」と出ます。
+- Python: `CvTraitInfo.getDenounceAttitudeChange()`、`CyPlayer.getDenounceAttitudeChange()`。
+- **宣戦した側の記録:** チームごとに「今の戦争を自分が宣戦したか」を記録します。防衛協定で参戦したチームは、宣戦した側にしません（そこから続けて起きる参戦も同じ）。宣戦した側の属国が付き合って宣戦した場合は、属国も宣戦した側です。宣戦された側の属国・宗主国に宣戦した場合も、宣戦した側です。戦争中に加わったチーム（永久同盟の合流、属国になった・属国を得た）は、加わった先のチームの記録を写します。ゲーム開始時からの戦争（蛮族・シナリオ）は、どちらも宣戦した側ではありません。Python: `CyTeam.isWarDeclaredOn(eTeam)`・`isAtDefensiveWar()`（自分のチームに宣戦した、蛮族・小文明以外のチームと交戦中。`ConditionalFreeTraits` の `bDefensiveWar` と同じ）。
+
+### TraitInfo/Liberation
+
+- 値: `iGreatGenerals` と `iAttitudeChange`（どちらも省略可）を持つノード。
+- 征服した都市を解放したときの見返りです。解放は元のゲームのもので、外交画面で都市を解放先の文明に渡す（取引の「解放」）か、都市を占領したときのポップアップで解放を選びます。
+- 対象は、今の持ち主が征服で得た都市だけです。取引・贈与・文化による寝返りで得た都市は入りません。解放された都市は取引で渡るので、取り返して解放し直しても何も起きません（同じ都市で何度も得られません）。このタグを足す前のセーブの都市は、征服で得たものでも入りません。
+- `iGreatGenerals`: 解放した側の首都に、この数の大将軍が生まれます。ユニットは、指導者の昇進を持つ最初のユニットの、その文明のユニットです（固有の大将軍に置き換わる文明ではそれ）。無償で、次の大将軍の閾値は上がりません。首都がなければ生まれません。
+- `iAttitudeChange`: 都市を受け取った文明の、解放した側への態度が、1 都市ごとにこの値だけずっと上がります（減りません）。態度の内訳に「我々の都市を解放してくれた」と出ます。元のゲームの「都市を解放してくれた」の記憶（少しずつ減る）は、これとは別に付きます。
+- 複数の志向の値は足されます。AI は解放をあまり行わないので、主に人間のプレイヤー向けです。
+- 説明文に、それぞれ 1 行出ます。
+- Python: `CyPlayer.getLiberationAttitude(ePlayer)`、`CyCity.isAcquiredByConquest()`、`CvTraitInfo.getLiberationGreatGenerals()`・`getLiberationAttitudeChange()`。
+
+```xml
+<Liberation>
+	<iGreatGenerals>1</iGreatGenerals>
+	<iAttitudeChange>2</iAttitudeChange>
+</Liberation>
+```
+
+## 取引
+
+### TraitInfo/Deals
+
+- 値: 4 つの省略可のタグを持つノード。AI との取引の条件です。複数の志向の値は足されます（`bBuyCities` はどれかが持っていれば有効）。AI 同士の取引には効きません（志向を持つプレイヤーが AI でも、ほかの AI がそのプレイヤーと取引するときには効きます）。
+
+| タグ | 値 | 意味 |
+|---|---|---|
+| `bBuyCities` | boolean | 平時でも AI がこのプレイヤーに都市を売る（元の AI は、戦争を終える取引でしか都市を出さない）。 |
+| `iCityValueModifier` | int（%） | このプレイヤーが取引で受け取る都市の値段（-50 で半額）。戦争を終える取引で都市を要求するときにも効く。このプレイヤーが AI に都市を渡すときは変わらない。 |
+| `iGoldLimitModifier` | int（%） | AI がこのプレイヤーに 1 回の取引で出す金の上限（一括・毎ターンの両方）。指導者の `iMaxGoldTradePercent` などの後に掛ける。AI の所持金・研究の蓄え・収入による上限はそのまま。 |
+| `iGoldValueModifier` | int（%） | このプレイヤーが出す金（一括・毎ターン）を AI が評価する価値。元のゲームでは金 1 が価値 2（財政難なら 3）。50 なら AI が求める金は 2/3 になる。取引の評価・AI の逆提案・AI からの技術取引の提案で使われる。 |
+
+- **`bBuyCities`:** 首都・属国・「都市の排除」のゲームオプションの制限は元のままです。AI は都市の値段（下記）と釣り合えば売ります。元の外交画面は、平時の人間と AI の取引で、都市を都市としか組み合わせられません。どちらかのプレイヤーが `bBuyCities` を持つときは、都市を毎ターンでない品物（金・技術など）と同じ取引に載せられます（毎ターンの品物とは元のとおり組み合わせられません）。都市の重要さ（聖都・遺産）は値段に入りません（元の式のまま）。
+- **画面の値段:** 外交画面で AI の都市にカーソルを乗せると「値段の目安: [金]N（価値 V）」と出ます（志向に関係なく、相手が AI の都市すべて）。V は受け取る側から見た価値で、N は V を AI がこちらの金につける価値で割って切り上げた額です。平時は金 N だけで取引が成立します。戦争中は戦争を終える価値が加わるので、目安になりません。
+- Python: `CyPlayer.isBuyCities()`・`getDealCityValueModifier()`・`getDealGoldLimitModifier()`・`getDealGoldValueModifier()`。
+
+```xml
+<Deals>
+	<bBuyCities>1</bBuyCities>
+	<iCityValueModifier>-50</iCityValueModifier>
+	<iGoldValueModifier>50</iGoldValueModifier>
+</Deals>
+```
+
+### TraitInfo/LendLease
+
+- 値: 5 つの省略可のタグを持つノード。レンドリース: 自国の都市にいるユニットを、平和な文明の首都に送って、その文明のものにします。複数の志向の値は足されます（`bLendLease` はどれかが持っていれば有効）。AI は使いません。大量に送って相手を財政難にすることは防いでいません。
+
+| タグ | 値 | 意味 |
+|---|---|---|
+| `bLendLease` | boolean | 自国の都市にいるユニットに、行動ボタン「レンドリース」が出る（絵は「贈る」と同じ）。都市の外では出ない。 |
+| `iResearchPercent` | int（%） | 送ったユニット（積み荷を含む）の生産コストの合計のこの割合を、研究として得る。 |
+| `iGoldPercent` | int（%） | 同じく、金として得る。 |
+| `iAttitudeChange` | int | 1 回送るごと（何体でも 1 回）に、相手の、こちらへの態度のうち「取引」の分が、ちょうどこの値だけ上がる。 |
+| `iAttitudeLimit` | int | `iAttitudeChange` で上げる上限。省略（0）か 5 以上なら 4（元のゲームの上限）。 |
+
+- **ボタン:** 送れる文明が 1 つもなければ無効になります。押すと送り先を選ぶポップアップが出ます。一覧に出る文明は、生きていて、出会っていて、戦争中でなく、首都がある文明です（チームメイト・属国も含み、蛮族は含みません）。各ボタンには、指導者名（と文明名）、その文明が戦争中の相手（こちらが出会っている文明）、態度（AI だけ）、研究と金の見込みが出ます。一部のユニットだけ送れるときは、ボタンに「N 体中 M 体」と出ます。1 体も送れない文明は、本文に灰色の文字で理由と一緒に並びます（最初に送れなかったユニットの理由）。
+- **ユニットごとの条件:** 自国の都市にいる。企業の幹部でない。艦船は、相手の首都が沿岸（`MIN_WATER_SIZE_FOR_OCEAN` 以上の水域に接する）。相手のユニットクラスの数の上限（チーム・プレイヤー）に達していない。相手の AI が受け取る（財政難の AI は、必要な労働者・作業船・宣教師しか受け取らない）。
+- **送ったあと:** 選択中のユニットを（移動の命令と同じく）1 つのグループにまとめて送ります。送るのは、そのグループのユニットとその積み荷のうち、条件を満たすものです。ユニットは相手の首都に現れます。積み荷は降ろした状態で現れ、送れない積み荷は元の都市に降ろされます。経験値・昇進・ダメージ・残りの移動力は引き継ぎます。UnitAI はそのユニットの既定の UnitAI になります（元の「贈る」は贈った側の UnitAI を引き継ぎます）。Python のイベント `unitGifted` はユニットごとに出ます。ユニットの `PyOnCreated` / `PyOnDeath` は呼ばれません。元の「贈る」が足す「援助してくれた」の値（生産コストの 1/5）は足しません（`iAttitudeChange` で決めます）。
+- **`iResearchPercent`・`iGoldPercent`:** 生産コストは贈る側のもの（ゲーム速度・時代などの補正込み）で、送る前にまとめて計算し、合計に 1 回だけ割合を掛けます。研究は研究中の技術に入り、研究中の技術がなければ繰り越しに入ります。
+- **`iAttitudeChange`:** 元のゲームの「取引」の態度は、(援助の値 + 貿易の値の差) / ((出会ってからのターン数 + 1) × 5) で 0〜4 です。普通の取引で上がった分と上限を共有します。値は減りませんが、割る数が毎ターン増えるので、時間とともに薄れます（元のゲームどおり）。元のゲームどおり、受け取った文明と戦争中の文明からの態度が下がることがあります。
+- Python: `CyPlayer.isLendLease()`・`getLendLeaseResearchPercent()`・`getLendLeaseGoldPercent()`・`getLendLeaseAttitudeChange()`・`getLendLeaseAttitudeLimit()`・`canLendLeaseTo(ePlayer)`、`CommandTypes.COMMAND_LEND_LEASE`。
+
+```xml
+<LendLease>
+	<bLendLease>1</bLendLease>
+	<iResearchPercent>25</iResearchPercent>
+	<iGoldPercent>25</iGoldPercent>
+	<iAttitudeChange>1</iAttitudeChange>
+</LendLease>
+```
+
+## 属国
+
+### TraitInfo/bHumanCanBeVassal
+
+- 値: boolean。
+- 人間のプレイヤーが、AI のプレイヤーの属国（平和的な属国・降伏）になれます。元のゲームは、人間を人間の属国にしかしません（属国になる側のプレイヤーの志向を見ます）。
+- AI の宗主国は、AI 同士のときと同じく、属国の戦争・和平を引き受けられるときだけ受け入れます。それ以外は贈り物と同じく受け入れます。属国の側は人間なので、その側の判定は素通りです。
+- 属国になったあとは、元のゲームの人間どうしの属国と同じです。宗主国の戦争に加わり、単独で宣戦・和平できず、平和的な属国は `PEACE_TREATY_LENGTH` ターン後に解消でき、降伏は属国の反乱の条件を満たすと解消でき、宗主国は解消できません。
+- AI の側から人間に属国化・降伏を求めることはありません。
+- `ConditionalFreeTraits` の `bVassal` と組み合わせます。
+- Python: `CyPlayer.isHumanCanBeVassal()`、`CvTraitInfo.isHumanCanBeVassal()`。
+
+### TraitInfo/FoundingVassal
+
+- 値: ノード（すべて省略可。ノードを書けば有効）。
+- 最初の都市を建てると、AI の文明がその近くでゲームに参加し、永久同盟としてチームに加わります。
+
+| タグ | 意味 |
+|---|---|
+| `CivilizationType` | 参加する文明。 |
+| `LeaderType` | その指導者。 |
+| `HandicapType` | この AI の難易度（下記）。 |
+| `iRange` | 最初の都市からの距離（省略時 5、最小 1）。 |
+| `CivilizationTypes` | 候補の文明のリスト。 |
+| `bTechCostMember` | 1 にすると、参加した AI も研究コストのメンバー数の補正に数える。 |
+
+- **発動:** 都市を建てる処理の最後（`PyOnCityFounded` と `CityFoundedUnits` の後）です。1 プレイヤーにつき 1 回だけです（都市をすべて失って建て直しても発動せず、何も起きなかったときも済みになります）。複数の志向が持つときは、番号の小さい志向を使います。蛮族と小さい文明は対象外です。上級スタートでは、最初の都市を置いた時点で発動します（都市を売り戻しても AI は残ります）。
+- **プレイヤーの枠:** 一度も参加していない枠、次に滅んだプレイヤーの枠（チームも滅んでいるもの）の順です（植民地の分離と同じ）。空きがなければ何も起きません。
+- **文明と指導者:** 組み合わせは自由です。すでに参加したプレイヤーが使っている、蛮族、`NONE`、省略のときは、自動で選びます。`CivilizationTypes` を書いたときは、`CivilizationType` が使えないか省略のとき、候補のうち使われていない文明からランダムに選びます（`bAIPlayable` は見ないので、選べない文明も候補にできます）。候補がすべて使われていれば自動です。説明文は「A, B のどれか（ランダム）」です。文明の自動は植民地の分離と同じで、自分以外の、未使用で AI がプレイできる文明から、`DerivativeCiv` を優先し、あとは乱数で選びます。指導者の自動は、未使用のものから乱数で、その文明の指導者を先に、次に予約された指導者以外の全指導者を選びます（ゲームオプション「どの指導者でも全文明を指導できる」でも文明の指導者を先に選ぶので、参加した文明は自分の指導者になります）。
+- **予約された指導者:** `bPlayable` と `bAIPlayable` がどちらも 0 の文明にしかいない指導者です（参加する文明の指導者、蛮族の指導者）。ゲームオプション「どの指導者でも全文明を指導できる」でも、ほかの文明には付きません。ゲーム開始時にゲームが AI に付けたものは、未使用の指導者（その文明の指導者を優先）に替えます。人間が選んだものはそのままです。
+- **場所:** 最初の都市から `iRange` タイル以内で、3 タイル以上（`iRange` が 3 未満ならその値以上）離れた、同じ大陸の陸地です。通行可能で、誰の領土でもなく、ユニットがおらず、部族集落がないタイルです。その中で、新しい AI の開始位置としての価値が最大のタイルを選びます（価値がどれも 0 なら最も近いタイル）。候補がなければ何も起きません（プレイヤーを足す前に調べます）。
+- **参加の処理:** プレイヤーを足し（植民地の分離と同じ）、開始時の資金、開始位置を与え、チームに加え（永久同盟の合流と同じ。技術・地図・接触・戦争をチームで共有）、ユニットを与えます。
+- **ユニット:** その難易度の AI がゲーム開始時に持つ初期ユニットすべてです。文明の初期ユニット × （時代の `iStartingUnitMultiplier` + `HandicapType` の `iAIStartingUnitMultiplier`）、防衛ユニット・労働者・探索ユニットをそれぞれ、時代の値 + 自分の難易度の値 + `HandicapType` の `iAI〜` 体です。種類はチームの技術で決まります。貴族・古代なら、開拓者 1 体と探索ユニット（戦士か斥候）1 体です。上級スタートのゲームでも、開始ポイントではなくユニットを出します。
+- **AI の難易度:** AI 自身の難易度は標準（貴族）です。`HandicapType` を書くと、この AI の AI 補正（`iAITrainPercent`・`iAIGrowthPercent`・`iAIUnitCostPercent` など）は、ゲームの難易度ではなくその難易度のものになります。`NONE` または省略ならゲームの難易度で、ほかの AI と同じです（チーム単位の `iAIDeclareWarProb` はゲームの難易度のままです）。研究はチームで共有するので、研究コストには効きません。
+- **チームへの影響:** 参加した AI は、研究コストのメンバー数の補正（`TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER`）と、チームの難易度の平均（研究コストに使う）に数えません（参加した AI しか生きていなければ数えます）。`bTechCostMember` を 1 にすると、参加した AI も研究コストのメンバー数の補正に数えます（通常の永久同盟と同じ。チームの難易度の平均には今までどおり数えません）。チームの参加していないメンバーのだれかが、`bTechCostMember` が 1 の `FoundingVassal` を持つ志向を持てば、チームの参加した AI すべてを数えます。説明文に行が出ます。そのほかはチーム戦の仕様どおりです（AI の指導者の志向のうちチームで効くもの、諜報任務のコストがメンバー数倍になることなど）。
+- 参加した AI の志向に `FoundingVassal` があっても発動しません。ゲーム開始時の志向のフック（`PyOnGameStart`）は、参加した AI では呼ばれません。参加した AI の指導者が `TraitGain/RandomBasic` の志向を持てば、参加したときにすぐ基本志向を得ます（`iTurns` 0 で「1 つだけランダムに得て入れ替えない」。神聖ローマの諸侯用）。
+- **メッセージ:** 「（文明）の（指導者）が（自分）と永久同盟を結び、ゲームに参加」を、そのチームを知るプレイヤーに出し、リプレイにも残します。
+- Python: `CvTraitInfo.isFoundingVassal()`・`getFoundingVassalCivilization()`・`getFoundingVassalLeader()`・`getFoundingVassalHandicap()`・`getFoundingVassalRange()`・`getNumFoundingVassalCivilizations()`・`getFoundingVassalCivilizations(i)`・`isFoundingVassalTechCostMember()`、`CyPlayer.getAIHandicapType()`・`isFoundingVassal()`。
+
+```xml
+<FoundingVassal>
+	<CivilizationTypes>
+		<CivilizationType>CIVILIZATION_EXAMPLE_A</CivilizationType>
+		<CivilizationType>CIVILIZATION_EXAMPLE_B</CivilizationType>
+	</CivilizationTypes>
+	<HandicapType>HANDICAP_NOBLE</HandicapType>
+	<iRange>6</iRange>
+</FoundingVassal>
+```
+
+### TraitInfo/FoundingOverlord
+
+- 値: ノード（すべて省略可。ノードを書けば有効）。
+- 最初の都市を建てると、AI の文明が遠くでゲームに参加し、このプレイヤーはその属国（取引による属国）になります。あとで独立する植民地向けです。
+
+| タグ | 意味 |
+|---|---|
+| `CivilizationType`・`LeaderType`・`HandicapType`・`CivilizationTypes` | `FoundingVassal` と同じ。 |
+| `iPeaceGoldenAgePercent` | 独立戦争が、宗主国より戦果が多い状態での講和で終わったときの黄金期（%）。省略時 100。 |
+| `iCityGoldenAgePercent` | この戦争で宗主国から奪った都市を持った状態で講和したときの黄金期（%）。省略時 200。 |
+| `iEliminateGoldenAgePercent` | 講和せずに宗主国を滅ぼしたときの黄金期（%）。省略時 300。 |
+
+- **発動:** `FoundingVassal` の次に、最初の都市を建てる処理の最後で起きます。1 プレイヤーにつき 1 回です。複数の志向が持つときは、番号の小さい志向を使います。何も起きないとき: 属国なしのゲームオプション、すでに誰かの属国、空きの枠がない、文明か指導者が残っていない、置ける場所がない。
+- **枠・文明・指導者・AI の補正:** `FoundingVassal` と同じです。
+- **技術:** ゲーム開始時と同じ無料の技術です（難易度の `FreeTechs`・`AIFreeTechs`、開始時代より前の時代の技術、文明の `FreeTechs`）。プレイヤーの技術は受け継ぎません。
+- **場所:** 陸で、通行可能で、誰の領土でもなく、ユニットがおらず、部族集落がないタイルです。最初の都市と別の大陸で、陸のタイルが 20 以上ある大陸に候補があれば、そちらだけにします（小島を外す）。その中で、いちばん遠い候補の距離の半分以上離れたタイルに絞り、開始位置としての価値が最も高いタイルを選びます。（最初の案「価値が最高値の半分以上のうち、いちばん遠いタイル」が北の極地の小島を選んだので、遠さより土地の良さを優先する形にしました。）
+- **ユニット:** `FoundingVassal` と同じく、AI の初期ユニットすべてです。指導者の `TraitGain/RandomBasic` もすぐ得ます。
+- **属国:** 接触させてから、植民地と同じ方法で属国にします（属国の状態と、保存される取引）。人間でも取引の一覧に出て、`PEACE_TREATY_LENGTH` ターン後に解消できます（宗主国はできません）。`bHumanCanBeVassal` は要りません。
+- **独立戦争の始まり:** どの形で属国を抜けても、宗主国と戦争になります。取引を解消したら、取引が消えたあとに宗主国が宣戦します。要求を拒否したときは、元のゲームどおり宗主国が宣戦します。属国のまま宗主国に宣戦することもできます（属国の取引を解消できる時期から。`PEACE_TREATY_LENGTH` ターン後）。外交の会話の宣戦、領土に入るときの宣戦の確認、ほかの文明からの宣戦の依頼が使えます。そのほかの抜け方（宗主国がほかの国の属国になったなど）は、ターンの始めに宗主国が宣戦します。宗主国との戦争が始まると独立戦争になり、始まったターンを記録します。始まったことはメッセージで知らされます。
+- **独立戦争の終わり**（1 回きり）:
+  - 講和せずに宗主国を滅ぼした（戦争中に宗主国が滅んだ）: `iEliminateGoldenAgePercent`。
+  - 講和の時点で、この戦争で宗主国から奪った都市（自分のチームが建てた都市は除く）を持っている: `iCityGoldenAgePercent`。
+  - 講和の時点で、こちらの戦果（ユニットを倒す・都市を占領すると増え、宣戦で 0 に戻る）が宗主国より多い: `iPeaceGoldenAgePercent`。
+  - それ以外の講和: 黄金期なし。
+  - 黄金期は通常の長さの % です。結果はメッセージで知らされます。独立戦争の前に宗主国が滅んだら、それで終わりです（黄金期なし）。
+- 説明文に、文明・難易度・独立戦争・3 つの結果の行が出ます。
+- Python: `CvTraitInfo.isFoundingOverlord()`・`getFoundingOverlordCivilization()`・`getFoundingOverlordLeader()`・`getFoundingOverlordHandicap()`・`getNumFoundingOverlordCivilizations()`・`getFoundingOverlordCivilizations(i)`・`getIndependencePeaceGoldenAgePercent()`・`getIndependenceCityGoldenAgePercent()`・`getIndependenceEliminateGoldenAgePercent()`、`CyPlayer.getFoundingOverlord()`・`getIndependenceState()`（0 なし、1 属国、2 独立戦争、3 終わり）。
+- AI はこのタグを使いこなしません。AI の植民地は要求にいつも応じ、自分から属国を抜けません（それには AI の判断コードが要ります）。
+
+```xml
+<FoundingOverlord>
+	<CivilizationType>CIVILIZATION_EXAMPLE_MOTHER_COUNTRY</CivilizationType>
+	<iPeaceGoldenAgePercent>100</iPeaceGoldenAgePercent>
+	<iCityGoldenAgePercent>200</iCityGoldenAgePercent>
+	<iEliminateGoldenAgePercent>300</iEliminateGoldenAgePercent>
+</FoundingOverlord>
+```
+
+### TraitInfo/iTributeDemandTurns
+
+- 値: int（ターン）。
+- AI の宗主国がこのプレイヤーに資源を要求するのは、N ターンに 1 回までになります（ゲーム速度の `iGrowthPercent` で調整）。元の AI の宗主国は、属国が取引できて自分にない資源があれば、毎ターンでも要求します。どの宗主国にも効きます。
+- 最後に要求されたターンは保存されます。要求の内容と、拒否したときの宣戦は元のゲームどおりです。
+- 説明文に 1 行出ます。
+- Python: `CvTraitInfo.getTributeDemandTurns()`、`CyPlayer.getTributeDemandTurns()`（調整後）・`isTributeDemandWaiting()`。

@@ -2,12 +2,12 @@
 
 `master` の機能を使って、実在の文明を XML でデザインする。機能の追加は `master` に入れてからマージする（`CLAUDE.md` の git の節）。
 
-## Mod：better_trait_mod
+## Mod：Trait Workshop: Civilizations（旧 better_trait_mod）
 
-このブランチは、既存の BtS 文明を強化する Mod「better_trait_mod」として配置する（2026-11-14 から）。
+このブランチは、既存の BtS 文明を強化する Mod「Trait Workshop: Civilizations」として配置する（2026-11-14 から。2026-12-04 に better_trait_mod から改名）。
 
-- 配置先は `<BTS>\Mods\better_trait_mod\`。`build.bat` の `MODNAME` をこのブランチだけ `better_trait_mod` にし、設定ファイル `better_trait_mod.ini` を置いた（中身は `claude_sample.ini` と同じ）。`master` は今までどおり `claude_sample` に配置する
-- 起動: `& "<BTS>\Civ4BeyondSword.exe" "mod= mods\better_trait_mod"`
+- 配置先は `<BTS>\Mods\Trait_Workshop_Civs\`。`build.bat` の `MODNAME` をこのブランチだけ `Trait_Workshop_Civs` にし、設定ファイル `Trait_Workshop_Civs.ini` を置いた（中身は `Trait_Workshop.ini` と同じ）。`master` は `Trait_Workshop` に配置する
+- 起動: `& "<BTS>\Civ4BeyondSword.exe" "mod= mods\Trait_Workshop_Civs"`
 - ブランチを切り替えたら、配置し直してキャッシュを消す（`CLAUDE.md`）
 - `master` から入る検証用データ（検証用文明など）も含まれる。配布するときに外す
 

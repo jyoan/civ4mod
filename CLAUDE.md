@@ -16,7 +16,7 @@ Civilization IV: Beyond the Sword 日本語版（CyberFront 版）向けの Mod�
 |---|---|
 | `CvGameCoreDLL/` | 公式 SDK ソース（日本語版、`CYBERFRONT` 定義）。`Boost-1.32.0/` と `Python24/` 同梱。`Makefile` は nmake 用 |
 | `build.bat` | ビルドと Mod フォルダへの配置の入口 |
-| `claude_sample.ini` | Mod 設定（`ModularLoading = 0` など）。配置時に Mod フォルダへコピーされる |
+| `Trait_Workshop.ini` | Mod 設定（`ModularLoading = 0` など）。配置時に Mod フォルダへコピーされる |
 | `Assets/` | Mod 本体（XML・Python・ビルドした `CvGameCoreDLL.dll`） |
 | `tools/` | `check_refs.ps1`（名前の参照）・`check_xml.ps1`（XML の形式）・`launch.ps1`（Mod を指定して Civ4 を起動。起動中なら終了コード 2 で何もしない）・`crashdump.py`（強制終了のダンプを読む。`docs/build-env.md`） |
 
@@ -49,7 +49,7 @@ build.bat en         英語版 DLL を CvGameCoreDLL\Release_en\ にビルド（
 `<CIV4>` = `C:\Program Files (x86)\CYBERFRONT\Sid Meier's Civilization 4(J)`、`<BTS>` = `<CIV4>\Beyond the Sword(J)`、`<WL>` = `<CIV4>\Warlords(J)`。
 
 - 元ファイルを探す順は **`<BTS>` → `<WL>` → `<CIV4>`**（`Assets\XML\`・`Assets\Python\`）。最初に見つかったものが実際に使われている（BtS(J) は自分に無いファイルを Warlords(J)、無印から読む）
-- 配置先は `<BTS>\Mods\claude_sample\`（`civ-design` ブランチは `Mods\better_trait_mod\`）。`Assets\` を robocopy `/MIR` でミラー同期する
+- 配置先は `<BTS>\Mods\Trait_Workshop\`（`civ-design` ブランチは `Mods\Trait_Workshop_Civs\`）。`Assets\` を robocopy `/MIR` でミラー同期する
 - **Mod フォルダ側で直接編集しない**（次の配置で消える）。`<BTS>\Assets\CvGameCoreDLL.dll`（製品版）は上書きしない
 - ゲームのログは `%USERPROFILE%\Documents\My Games\Beyond the Sword(J)\Logs`（`xml.log`・`PythonErr.log` など）
 

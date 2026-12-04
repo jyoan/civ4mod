@@ -4,7 +4,7 @@ CLAUDE.md の「ビルド」「配置」の補足。ビルドや配置で困っ�
 
 ## ビルド
 
-- 出力: `CvGameCoreDLL\Release\CvGameCoreDLL.dll`（と `.pdb`）。成功時に `Assets\CvGameCoreDLL.dll` へコピーし、続けて `<BTS>\Mods\claude_sample\` へ配置する
+- 出力: `CvGameCoreDLL\Release\CvGameCoreDLL.dll`（と `.pdb`）。成功時に `Assets\CvGameCoreDLL.dll` へコピーし、続けて `<BTS>\Mods\Trait_Workshop\` へ配置する
 - 全ビルド約 2 分、変更なしなら 0 秒。ヘッダを 1 つでも変えると PCH 経由で全再コンパイルになる
 - build.bat はビルド後に依存 DLL を検査し、MSVCR71.dll に依存しない／MSVCR80 以降に依存する DLL は失敗扱いにしてコピーしない
 - `Makefile` は `CvGameCoreDLL.vcproj` の **Final Release**（製品版 DLL と同じ構成）を再現したもの。`CvGameCoreDLL.vcproj` は設定の参照用。新しい Visual Studio で開くと別のコンパイラ用に変換されるので開かない
@@ -20,7 +20,7 @@ CLAUDE.md の「ビルド」「配置」の補足。ビルドや配置で困っ�
 - フォント: `tools\make_english_font.py`。英語版の `GameFont.tga`・`GameFont_75.tga` は日本語版と少し違う（狭い範囲）。Mod が足したシンボルは別の範囲なので、英語版のシートに、Mod が変えたピクセル（Mod と日本語版の元ファイルの差）だけを貼り込んで作る。範囲が重なったら失敗にする
 - 英語版の Mod フォルダへの配置: `python -I tools\deploy_english.py "<英語版の Beyond the Sword フォルダ>"`。`Assets\` を一時フォルダに複製し、Python・フォント・DLL を英語版に差し替えて、`<英語版>\Mods\<MODNAME>\` へミラー同期する（先に `build.bat en`）。起動は `tools\launch.ps1 -EnglishBts "<同じフォルダ>"`
 - 英語版の環境（Steam）: `C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization IV Beyond the Sword\Beyond the Sword`。日本語版の元ファイルとの比較（2026-12-03）: Python は変換後に英語版と一致（この Mod が使うファイルはすべて）、置き換えている XML 37 ファイルは日本語版と英語版で同一、流用している画像も同一、違うのはフォントだけ
-- 配布物（zip）: `python -I tools\package.py ja OUT.zip` / `python -I tools\package.py en OUT.zip --english-bts "<英語版の Beyond the Sword フォルダ>"`（先に `build.bat` / `build.bat en`）。今のブランチの Mod を、検証用データを外して `<MODNAME>\` の下に `Assets\` と `.ini` を入れた zip にする。コミットしていない変更があると失敗する
+- 配布物（zip）: `python -I tools\package.py ja OUT.zip` / `python -I tools\package.py en OUT.zip --english-bts "<英語版の Beyond the Sword フォルダ>"`（先に `build.bat` / `build.bat en`）。今のブランチの Mod を、検証用データを外して `<MODNAME>\` の下に `Assets\` と `.ini` を入れた zip にする。`docs\manual\<ja または en>\`（Mod 作者向けマニュアル）があれば `<MODNAME>\Manual\` として入れ、章どうしのリンク切れと検証用データの名前（`TRAIT_TEST_〜` など。本体の `REVOLT_TEST_PROB` は除く）を調べる（ブランチにマニュアルがなければ飛ばす）。`docs\package\<MODNAME>\README_<ja または en>.txt` を `<MODNAME>\README.txt` として入れ、文中の `<MODNAME>` を Mod 名に置き換える（ファイルがなければ失敗。`<VERSION>`・`<AUTHOR>`・`<CONTACT>` が残っていれば警告）。コミットしていない変更（`docs\manual` を含む）があると失敗する
   - 外すもの: `<Type>` に単語の `TEST` を含む Info（`TRAIT_TEST_...`・`CIVILIZATION_TEST` など。`PROTEST` は対象外）、`<Tag>` に含む文言、含むコメント（無効にした検証用の呪文など）、ほかの Info に残った `TRAIT_TEST` のような 1 行の参照、`CIV4GameText_ClaudeSample_Test.xml`、`Python\ct.py`
   - 検査: XML と Python のコードに `TEST` が残っていないこと（Python の説明コメントは除く）、`tools\check_refs.ps1 -Assets <Assets>` のエラーが 0 件であること。どれかが失敗すると zip は作らない
   - 確認用に配布物を Mods に入れて起動するときは `tools\launch.ps1 -Mod <フォルダ名>`。Info の数が変わるので XML キャッシュを消す
@@ -45,9 +45,9 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
 
 ## 配置
 
-- `Assets\` → `Mods\claude_sample\Assets\` を robocopy `/MIR` で**ミラー同期**する。リポジトリから消したファイルは Mod 側からも消える（`*EXTRA File` と表示される）
-- `claude_sample.ini`（`ModularLoading = 0` など）→ `Mods\claude_sample\claude_sample.ini` を上書きコピーする。Mod フォルダ直下のその他のファイル（`claude_sample.ini.bak` など）には触れない
-- `Mods\claude_sample\` は普通のフォルダ（ジャンクションではない）
+- `Assets\` → `Mods\Trait_Workshop\Assets\` を robocopy `/MIR` で**ミラー同期**する。リポジトリから消したファイルは Mod 側からも消える（`*EXTRA File` と表示される）
+- `Trait_Workshop.ini`（`ModularLoading = 0` など）→ `Mods\Trait_Workshop\Trait_Workshop.ini` を上書きコピーする。Mod フォルダ直下のその他のファイル（`Trait_Workshop.ini.bak` など）には触れない
+- `Mods\Trait_Workshop\` は普通のフォルダ（ジャンクションではない）
 - Civ4 の起動中に、それでもファイルがロックされていた場合は `DEPLOY FAILED`（終了コード `1`）。ゲームを終了してから `build.bat deploy` を実行する
 - Civ4 は DLL を起動時に読み込むので、起動中のゲームに新しい DLL は反映されない（反映には再起動が必要）
 - `<BTS>\Mods` が無い環境では警告を出して配置をスキップする（ビルドは成功扱い）
