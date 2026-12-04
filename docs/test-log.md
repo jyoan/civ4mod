@@ -235,7 +235,4 @@
 - 2026-12-03: 志向の Schema の `ElementType` の宣言を見出しごとに並べ直し、`TRAIT_TEST` に見出しのコメントを入れたあとも、XML のエラーなしで起動し、`TRAIT_TEST` の説明文が変わらないことを確認
 - 2026-12-03: ペディアの志向・指導者・文明のページで、`CvPediaTextWrap` が折り返した行が `•` の後ろにそろうことを確認（`TRAIT_TEST_GREAT_LEAP` の `Help` も名前の次の行に出る）
 - 2026-12-03: 英語版（Steam の BtS 3.19）で `build.bat en` の DLL・`make_english.py` で変換した Python・`make_english_font.py` のフォントを入れた Mod（`tools\deploy_english.py` で配置）が、エラーなしで起動して動くことを確認した（日本語版と英語版で、置き換えている XML・流用画像は同一、違うのはフォントだけ）
-- 2026-12-03: `tools\package.py ja` で検証用データを外した配布物（リーダー 66→60、志向 146→119）を Mods に入れて起動し、エラーなしで動くことを確認した（文明の選択画面とゲーム開始が通る）。英語版の zip も同じ手順で作れ、日本語版との違いは DLL・Python 4 ファイル・フォントだけ
-- 2026-12-03: 英語版（Steam）のペディアの志向一覧で、振り直した志向名（`Dutch Water Line` など）が読める形で出ることを確認した（略称は 1 語に変更。文明選択画面の `/` 区切りの並びは、全指導者を再現して重複がないことを確認）
-- 2026-12-04: 改名後の Trait_Workshop_Civs を英語版（Steam）に `tools\deploy_english.py` で入れて起動し、エラーなしで動くことを確認した（日本語版も Mod 一覧と読み込みを確認）
 - 2026-12-04: `tools\package.py en` で作った master（Trait_Workshop）の配布用 zip を英語版（Steam）の Mods に展開して起動し、エラーなしで動くことを確認した（Mod にフォントが無いときは英語版のフォントをそのまま使う）
