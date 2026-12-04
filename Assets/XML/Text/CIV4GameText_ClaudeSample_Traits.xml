@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
-<!-- claude_sample: text for the traits (TXT_KEY_TRAIT_*, TXT_KEY_CONDITION_*, TXT_KEY_START_BIAS*) -->
+<!-- Trait Workshop: text for the traits (TXT_KEY_TRAIT_*, TXT_KEY_CONDITION_*, TXT_KEY_START_BIAS*) -->
 <!-- Japanese text is written as decimal character references (ASCII file) -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>

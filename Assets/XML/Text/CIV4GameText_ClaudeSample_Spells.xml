@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
-<!-- claude_sample: text for the spells (TXT_KEY_SPELL_*) -->
+<!-- Trait Workshop: text for the spells (TXT_KEY_SPELL_*) -->
 <!-- Japanese text is written as decimal character references (ASCII file) -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>

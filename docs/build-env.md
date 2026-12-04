@@ -4,7 +4,7 @@ CLAUDE.md の「ビルド」「配置」の補足。ビルドや配置で困っ�
 
 ## ビルド
 
-- 出力: `CvGameCoreDLL\Release\CvGameCoreDLL.dll`（と `.pdb`）。成功時に `Assets\CvGameCoreDLL.dll` へコピーし、続けて `<BTS>\Mods\claude_sample\` へ配置する
+- 出力: `CvGameCoreDLL\Release\CvGameCoreDLL.dll`（と `.pdb`）。成功時に `Assets\CvGameCoreDLL.dll` へコピーし、続けて `<BTS>\Mods\Trait_Workshop\` へ配置する
 - 全ビルド約 2 分、変更なしなら 0 秒。ヘッダを 1 つでも変えると PCH 経由で全再コンパイルになる
 - build.bat はビルド後に依存 DLL を検査し、MSVCR71.dll に依存しない／MSVCR80 以降に依存する DLL は失敗扱いにしてコピーしない
 - `Makefile` は `CvGameCoreDLL.vcproj` の **Final Release**（製品版 DLL と同じ構成）を再現したもの。`CvGameCoreDLL.vcproj` は設定の参照用。新しい Visual Studio で開くと別のコンパイラ用に変換されるので開かない
@@ -45,9 +45,9 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
 
 ## 配置
 
-- `Assets\` → `Mods\claude_sample\Assets\` を robocopy `/MIR` で**ミラー同期**する。リポジトリから消したファイルは Mod 側からも消える（`*EXTRA File` と表示される）
-- `claude_sample.ini`（`ModularLoading = 0` など）→ `Mods\claude_sample\claude_sample.ini` を上書きコピーする。Mod フォルダ直下のその他のファイル（`claude_sample.ini.bak` など）には触れない
-- `Mods\claude_sample\` は普通のフォルダ（ジャンクションではない）
+- `Assets\` → `Mods\Trait_Workshop\Assets\` を robocopy `/MIR` で**ミラー同期**する。リポジトリから消したファイルは Mod 側からも消える（`*EXTRA File` と表示される）
+- `Trait_Workshop.ini`（`ModularLoading = 0` など）→ `Mods\Trait_Workshop\Trait_Workshop.ini` を上書きコピーする。Mod フォルダ直下のその他のファイル（`Trait_Workshop.ini.bak` など）には触れない
+- `Mods\Trait_Workshop\` は普通のフォルダ（ジャンクションではない）
 - Civ4 の起動中に、それでもファイルがロックされていた場合は `DEPLOY FAILED`（終了コード `1`）。ゲームを終了してから `build.bat deploy` を実行する
 - Civ4 は DLL を起動時に読み込むので、起動中のゲームに新しい DLL は反映されない（反映には再起動が必要）
 - `<BTS>\Mods` が無い環境では警告を出して配置をスキップする（ビルドは成功扱い）

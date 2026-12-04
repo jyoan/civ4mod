@@ -1,6 +1,6 @@
 @echo off
 rem Build CvGameCoreDLL.dll with MSVC 7.1, install it as Assets\CvGameCoreDLL.dll,
-rem then deploy the mod (claude_sample.ini + Assets\) to the Civ4 Mods folder.
+rem then deploy the mod (Trait_Workshop.ini + Assets\) to the Civ4 Mods folder.
 rem
 rem   build.bat           incremental Release build, then deploy
 rem   build.bat rebuild   clean + full Release build, then deploy
@@ -13,14 +13,14 @@ rem
 rem Exit code: 0 = done, 1 = build or deploy failed,
 rem            2 = built but not deployed because Civ4 is running (quit it, then "build.bat deploy")
 rem
-rem Mods\claude_sample\Assets\ is mirrored from Assets\: files that are not in
+rem Mods\Trait_Workshop\Assets\ is mirrored from Assets\: files that are not in
 rem Assets\ are deleted there. Edit files in this repository, not in Mods\.
 
 setlocal
 set "TOOLKIT=C:\Program Files (x86)\Microsoft Visual C++ Toolkit 2003"
 set "PSDK=C:\Program Files\Microsoft Platform SDK"
 set "BTS=C:\Program Files (x86)\CYBERFRONT\Sid Meier's Civilization 4(J)\Beyond the Sword(J)"
-set "MODNAME=claude_sample"
+set "MODNAME=Trait_Workshop"
 set "CIV4EXE=Civ4BeyondSword.exe"
 
 rem Only the 2003-era toolchain may be visible. A newer cl.exe / link.exe on PATH,
