@@ -7,7 +7,7 @@
 #   ct.dow(t)        I declare war on team t
 #   ct.peace(t)      peace between me and team t
 #   ct.free(t)       team t becomes my former master (I become its vassal, then the vassal state ends)
-#   ct.bonus(s)      the plots of bonus type s on the whole map (default BONUS_FAMOUS_HORSE): count, x, y, owner, terrain.
+#   ct.bonus(s)      the plots of bonus type s on the whole map (no default; BONUS_FAMOUS_HORSE on civ-design): count, x, y, owner, terrain.
 #                    Also written to PythonDbg.log (LoggingEnabled = 1 in CivilizationIV.ini)
 #   ct.gp(p)         great people of player p (default: every alive player): the settled ones in each city (free
 #                    specialists from joining) and the units that can settle (GreatPeoples), with their unit AI and
@@ -20,7 +20,7 @@
 #   ct.untech(p, s)  player p loses tech s (default TECH_TEST_DIPLOMACY) for its team, to test the abilities that unlock trades
 #   ct.digs(p)       units digging a river edge (BuildInfo RiverEdge) for player p (default: every alive player): plot,
 #                    build, progress / time and turns left
-#   ct.corp(s)       corporation s (default CORPORATION_VOC): founded turn, headquarters, for each player the cities with it
+#   ct.corp(s)       corporation s (no default; CORPORATION_VOC on civ-design): founded turn, headquarters, for each player the cities with it
 #                    (coastal ones in brackets) and its executives with unit AI and plot
 #   ct.ships(p)      ships of player p (default: every alive player) on land plots (a river with bRiverNavigation, a fort or
 #                    city with bInlandCanals): unit, unit AI, plot, what is there
@@ -86,7 +86,9 @@ def peace(eTeam):
 	ls()
 
 
-def bonus(szType = 'BONUS_FAMOUS_HORSE'):
+# The default is a civ-design name, so check_refs reports it on master
+# def bonus(szType = 'BONUS_FAMOUS_HORSE'):
+def bonus(szType):
 	eBonus = gc.getInfoTypeForString(szType)
 	if eBonus < 0:
 		show('ct.bonus: unknown type %s' % szType)
@@ -240,7 +242,9 @@ def digs(ePlayer = -1):
 	show(szText)
 	print(szText)
 
-def corp(szType = 'CORPORATION_VOC'):
+# The default is a civ-design name, so check_refs reports it on master
+# def corp(szType = 'CORPORATION_VOC'):
+def corp(szType):
 	eCorp = gc.getInfoTypeForString(szType)
 	if eCorp < 0:
 		show('ct.corp: unknown corporation %s' % szType)
