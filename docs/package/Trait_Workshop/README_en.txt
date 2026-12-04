@@ -1,9 +1,9 @@
 Trait Workshop
 A mod for Civilization IV: Beyond the Sword 3.19
 
-Version: <VERSION>
-Author: <AUTHOR>
-Contact: <CONTACT>
+Version: 1.0
+Author: jyoan
+Contact: jyoantager@gmail.com
 
 
 1. What it is
