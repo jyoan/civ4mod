@@ -247,20 +247,20 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_FEATURE_SPREAD_AROUND</Tag>
-		<English>[ICON_BULLET]At the end of the turn: %d1_Num%% chance of %s2_Feature on each plot within %d3_Range tiles (not its own)</English>
-		<French>[ICON_BULLET]At the end of the turn: %d1_Num%% chance of %s2_Feature on each plot within %d3_Range tiles (not its own)</French>
-		<German>[ICON_BULLET]At the end of the turn: %d1_Num%% chance of %s2_Feature on each plot within %d3_Range tiles (not its own)</German>
-		<Italian>[ICON_BULLET]At the end of the turn: %d1_Num%% chance of %s2_Feature on each plot within %d3_Range tiles (not its own)</Italian>
-		<Spanish>[ICON_BULLET]At the end of the turn: %d1_Num%% chance of %s2_Feature on each plot within %d3_Range tiles (not its own)</Spanish>
+		<English>[ICON_BULLET]At the end of the turn: %d1_Num%% chance of %s2_Feature on each plot within %d3_Range [NUM3:tile:tiles] (not its own)</English>
+		<French>[ICON_BULLET]At the end of the turn: %d1_Num%% chance of %s2_Feature on each plot within %d3_Range [NUM3:tile:tiles] (not its own)</French>
+		<German>[ICON_BULLET]At the end of the turn: %d1_Num%% chance of %s2_Feature on each plot within %d3_Range [NUM3:tile:tiles] (not its own)</German>
+		<Italian>[ICON_BULLET]At the end of the turn: %d1_Num%% chance of %s2_Feature on each plot within %d3_Range [NUM3:tile:tiles] (not its own)</Italian>
+		<Spanish>[ICON_BULLET]At the end of the turn: %d1_Num%% chance of %s2_Feature on each plot within %d3_Range [NUM3:tile:tiles] (not its own)</Spanish>
 		<Japanese>[ICON_BULLET]&#12479;&#12540;&#12531;&#32066;&#20102;&#26178;&#12289;&#21608;&#22258;%d3_Range&#12510;&#12473;&#12398;&#21508;&#12479;&#12452;&#12523;&#12395;%d1_Num%%&#12398;&#30906;&#29575;&#12391;%s2_Feature&#12434;&#32622;&#12367;&#65288;&#12356;&#12427;&#12479;&#12452;&#12523;&#12399;&#38500;&#12367;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_FEATURE_SPREAD_AREA</Tag>
-		<English>[ICON_BULLET]At the end of the turn: %d1_Num%% chance of %s2_Feature on its plot and each plot within %d3_Range tiles</English>
-		<French>[ICON_BULLET]At the end of the turn: %d1_Num%% chance of %s2_Feature on its plot and each plot within %d3_Range tiles</French>
-		<German>[ICON_BULLET]At the end of the turn: %d1_Num%% chance of %s2_Feature on its plot and each plot within %d3_Range tiles</German>
-		<Italian>[ICON_BULLET]At the end of the turn: %d1_Num%% chance of %s2_Feature on its plot and each plot within %d3_Range tiles</Italian>
-		<Spanish>[ICON_BULLET]At the end of the turn: %d1_Num%% chance of %s2_Feature on its plot and each plot within %d3_Range tiles</Spanish>
+		<English>[ICON_BULLET]At the end of the turn: %d1_Num%% chance of %s2_Feature on its plot and each plot within %d3_Range [NUM3:tile:tiles]</English>
+		<French>[ICON_BULLET]At the end of the turn: %d1_Num%% chance of %s2_Feature on its plot and each plot within %d3_Range [NUM3:tile:tiles]</French>
+		<German>[ICON_BULLET]At the end of the turn: %d1_Num%% chance of %s2_Feature on its plot and each plot within %d3_Range [NUM3:tile:tiles]</German>
+		<Italian>[ICON_BULLET]At the end of the turn: %d1_Num%% chance of %s2_Feature on its plot and each plot within %d3_Range [NUM3:tile:tiles]</Italian>
+		<Spanish>[ICON_BULLET]At the end of the turn: %d1_Num%% chance of %s2_Feature on its plot and each plot within %d3_Range [NUM3:tile:tiles]</Spanish>
 		<Japanese>[ICON_BULLET]&#12479;&#12540;&#12531;&#32066;&#20102;&#26178;&#12289;&#12356;&#12427;&#12479;&#12452;&#12523;&#12392;&#21608;&#22258;%d3_Range&#12510;&#12473;&#12398;&#21508;&#12479;&#12452;&#12523;&#12395;%d1_Num%%&#12398;&#30906;&#29575;&#12391;%s2_Feature&#12434;&#32622;&#12367;</Japanese>
 	</TEXT>
 	<TEXT>
@@ -454,11 +454,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_ENCIRCLEMENT_MAX</Tag>
-		<English>[ICON_BULLET]Encirclement: up to %d1 units on each plot</English>
-		<French>[ICON_BULLET]Encirclement: up to %d1 units on each plot</French>
-		<German>[ICON_BULLET]Encirclement: up to %d1 units on each plot</German>
-		<Italian>[ICON_BULLET]Encirclement: up to %d1 units on each plot</Italian>
-		<Spanish>[ICON_BULLET]Encirclement: up to %d1 units on each plot</Spanish>
+		<English>[ICON_BULLET]Encirclement: up to %d1 [NUM1:unit:units] on each plot</English>
+		<French>[ICON_BULLET]Encirclement: up to %d1 [NUM1:unit:units] on each plot</French>
+		<German>[ICON_BULLET]Encirclement: up to %d1 [NUM1:unit:units] on each plot</German>
+		<Italian>[ICON_BULLET]Encirclement: up to %d1 [NUM1:unit:units] on each plot</Italian>
+		<Spanish>[ICON_BULLET]Encirclement: up to %d1 [NUM1:unit:units] on each plot</Spanish>
 		<Japanese>[ICON_BULLET]&#21253;&#22258;&#12391;&#25968;&#12360;&#12427;&#12398;&#12399; 1 &#12479;&#12452;&#12523;&#12395;&#12388;&#12365; %d1 &#20307;&#12414;&#12391;</Japanese>
 	</TEXT>
 	<TEXT>

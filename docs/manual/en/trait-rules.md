@@ -310,7 +310,7 @@ A node that stops obsolescence.
 - If there is an item for the target, the player can use that hurry without a civic. The cost, the ignoring of extra cost and the experience also work for the hurry that a civic opened.
 - The cost is applied with the kind of hurry, so hurrying by population also takes the production to completion. (Some of the AI's estimates do not pass the kind.)
 - The experience goes to the next unit of the same kind that is completed in the city that was hurried.
-- The text shows, for example, "Can hurry with gold without a civic (units): cost -25%, experience of hurried units +3".
+- The text shows, for example, "Without the civic: Can Spend Gold to Finish Production in a City (units); cost -25%, +3 experience for a hurried unit".
 - Python: `CvTraitInfo.getNumHurrys()`, `getHurryType(i)`, `getHurryCostModifier(i)`, `getHurryExperience(i)`, `CyPlayer.isTraitHurry(eHurry, eUnit, eBuilding)`, `getTraitHurryCostModifier(eHurry, eUnit, eBuilding)`, `getTraitHurryExperience(eHurry, eUnit)`.
 
 ```xml
