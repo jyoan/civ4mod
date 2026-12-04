@@ -328,11 +328,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONDITION_CITIES_CONQUERED</Tag>
-		<English>after conquering %d1_Num cities</English>
-		<French>after conquering %d1_Num cities</French>
-		<German>after conquering %d1_Num cities</German>
-		<Italian>after conquering %d1_Num cities</Italian>
-		<Spanish>after conquering %d1_Num cities</Spanish>
+		<English>after conquering %d1_Num [NUM1:city:cities]</English>
+		<French>after conquering %d1_Num [NUM1:city:cities]</French>
+		<German>after conquering %d1_Num [NUM1:city:cities]</German>
+		<Italian>after conquering %d1_Num [NUM1:city:cities]</Italian>
+		<Spanish>after conquering %d1_Num [NUM1:city:cities]</Spanish>
 		<Japanese>&#37117;&#24066;&#12434;&#32047;&#35336;%d1_Num&#20491;&#21344;&#38936;</Japanese>
 	</TEXT>
 	<TEXT>
@@ -364,20 +364,20 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_MIN_CITY_RANGE</Tag>
-		<English>[ICON_BULLET]Can found cities with %d1_Num tiles between them (normally %d2_Num)</English>
-		<French>[ICON_BULLET]Can found cities with %d1_Num tiles between them (normally %d2_Num)</French>
-		<German>[ICON_BULLET]Can found cities with %d1_Num tiles between them (normally %d2_Num)</German>
-		<Italian>[ICON_BULLET]Can found cities with %d1_Num tiles between them (normally %d2_Num)</Italian>
-		<Spanish>[ICON_BULLET]Can found cities with %d1_Num tiles between them (normally %d2_Num)</Spanish>
+		<English>[ICON_BULLET]Can found cities with %d1_Num [NUM1:tile:tiles] between them (normally %d2_Num)</English>
+		<French>[ICON_BULLET]Can found cities with %d1_Num [NUM1:tile:tiles] between them (normally %d2_Num)</French>
+		<German>[ICON_BULLET]Can found cities with %d1_Num [NUM1:tile:tiles] between them (normally %d2_Num)</German>
+		<Italian>[ICON_BULLET]Can found cities with %d1_Num [NUM1:tile:tiles] between them (normally %d2_Num)</Italian>
+		<Spanish>[ICON_BULLET]Can found cities with %d1_Num [NUM1:tile:tiles] between them (normally %d2_Num)</Spanish>
 		<Japanese>[ICON_BULLET]&#12411;&#12363;&#12398;&#37117;&#24066;&#12392;&#12398;&#38291;&#12395;%d1_Num&#12510;&#12473;&#31354;&#12369;&#12428;&#12400;&#37117;&#24066;&#12434;&#24314;&#12390;&#12425;&#12428;&#12427;&#65288;&#36890;&#24120;&#12399;%d2_Num&#12510;&#12473;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_MIN_CITY_RANGE_ZERO</Tag>
-		<English>[ICON_BULLET]Can found cities next to other cities (normally %d1_Num tiles between them)</English>
-		<French>[ICON_BULLET]Can found cities next to other cities (normally %d1_Num tiles between them)</French>
-		<German>[ICON_BULLET]Can found cities next to other cities (normally %d1_Num tiles between them)</German>
-		<Italian>[ICON_BULLET]Can found cities next to other cities (normally %d1_Num tiles between them)</Italian>
-		<Spanish>[ICON_BULLET]Can found cities next to other cities (normally %d1_Num tiles between them)</Spanish>
+		<English>[ICON_BULLET]Can found cities next to other cities (normally %d1_Num [NUM1:tile:tiles] between them)</English>
+		<French>[ICON_BULLET]Can found cities next to other cities (normally %d1_Num [NUM1:tile:tiles] between them)</French>
+		<German>[ICON_BULLET]Can found cities next to other cities (normally %d1_Num [NUM1:tile:tiles] between them)</German>
+		<Italian>[ICON_BULLET]Can found cities next to other cities (normally %d1_Num [NUM1:tile:tiles] between them)</Italian>
+		<Spanish>[ICON_BULLET]Can found cities next to other cities (normally %d1_Num [NUM1:tile:tiles] between them)</Spanish>
 		<Japanese>[ICON_BULLET]&#12411;&#12363;&#12398;&#37117;&#24066;&#12398;&#38563;&#12395;&#12418;&#37117;&#24066;&#12434;&#24314;&#12390;&#12425;&#12428;&#12427;&#65288;&#36890;&#24120;&#12399;&#38291;&#12395;%d1_Num&#12510;&#12473;&#24517;&#35201;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
@@ -868,11 +868,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_CIVIC_OPTION_EXTRA_SLOTS</Tag>
-		<English>[ICON_BULLET]Can adopt %d2 more civics of %s1 at the same time</English>
-		<French>[ICON_BULLET]Can adopt %d2 more civics of %s1 at the same time</French>
-		<German>[ICON_BULLET]Can adopt %d2 more civics of %s1 at the same time</German>
-		<Italian>[ICON_BULLET]Can adopt %d2 more civics of %s1 at the same time</Italian>
-		<Spanish>[ICON_BULLET]Can adopt %d2 more civics of %s1 at the same time</Spanish>
+		<English>[ICON_BULLET]Can adopt %d2 more %s1 [NUM2:civic:civics] at the same time</English>
+		<French>[ICON_BULLET]Can adopt %d2 more %s1 [NUM2:civic:civics] at the same time</French>
+		<German>[ICON_BULLET]Can adopt %d2 more %s1 [NUM2:civic:civics] at the same time</German>
+		<Italian>[ICON_BULLET]Can adopt %d2 more %s1 [NUM2:civic:civics] at the same time</Italian>
+		<Spanish>[ICON_BULLET]Can adopt %d2 more %s1 [NUM2:civic:civics] at the same time</Spanish>
 		<Japanese>[ICON_BULLET]%s1&#12398;&#31038;&#20250;&#21046;&#24230;&#12434;&#21516;&#26178;&#12395;&#12373;&#12425;&#12395;%d2&#12388;&#25505;&#29992;&#12391;&#12365;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
@@ -967,11 +967,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONDITION_CITIES_RANGE</Tag>
-		<English>%d1_Min to %d2_Max cities</English>
-		<French>%d1_Min to %d2_Max cities</French>
-		<German>%d1_Min to %d2_Max cities</German>
-		<Italian>%d1_Min to %d2_Max cities</Italian>
-		<Spanish>%d1_Min to %d2_Max cities</Spanish>
+		<English>%d1_Min to %d2_Max [NUM2:city:cities]</English>
+		<French>%d1_Min to %d2_Max [NUM2:city:cities]</French>
+		<German>%d1_Min to %d2_Max [NUM2:city:cities]</German>
+		<Italian>%d1_Min to %d2_Max [NUM2:city:cities]</Italian>
+		<Spanish>%d1_Min to %d2_Max [NUM2:city:cities]</Spanish>
 		<Japanese>&#37117;&#24066;&#12364;%d1_Min&#65374;%d2_Max</Japanese>
 	</TEXT>
 	<TEXT>
@@ -1084,20 +1084,20 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_NEARBY_CITY_COMMERCE</Tag>
-		<English>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 tiles</English>
-		<French>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 tiles</French>
-		<German>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 tiles</German>
-		<Italian>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 tiles</Italian>
-		<Spanish>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 tiles</Spanish>
+		<English>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 [NUM3:tile:tiles]</English>
+		<French>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 [NUM3:tile:tiles]</French>
+		<German>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 [NUM3:tile:tiles]</German>
+		<Italian>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 [NUM3:tile:tiles]</Italian>
+		<Spanish>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 [NUM3:tile:tiles]</Spanish>
 		<Japanese>[ICON_BULLET]&#21508;&#37117;&#24066;&#12391;&#12289;%d3&#12479;&#12452;&#12523;&#20197;&#20869;&#12395;&#12354;&#12427;&#33258;&#20998;&#12398;&#12411;&#12363;&#12398;&#37117;&#24066;1&#12388;&#12395;&#12388;&#12365;%D1%F2</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_NEARBY_CITY_COMMERCE_CAPITAL</Tag>
-		<English>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 tiles (doubled in the capital)</English>
-		<French>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 tiles (doubled in the capital)</French>
-		<German>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 tiles (doubled in the capital)</German>
-		<Italian>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 tiles (doubled in the capital)</Italian>
-		<Spanish>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 tiles (doubled in the capital)</Spanish>
+		<English>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 [NUM3:tile:tiles] (doubled in the capital)</English>
+		<French>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 [NUM3:tile:tiles] (doubled in the capital)</French>
+		<German>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 [NUM3:tile:tiles] (doubled in the capital)</German>
+		<Italian>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 [NUM3:tile:tiles] (doubled in the capital)</Italian>
+		<Spanish>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 [NUM3:tile:tiles] (doubled in the capital)</Spanish>
 		<Japanese>[ICON_BULLET]&#21508;&#37117;&#24066;&#12391;&#12289;%d3&#12479;&#12452;&#12523;&#20197;&#20869;&#12395;&#12354;&#12427;&#33258;&#20998;&#12398;&#12411;&#12363;&#12398;&#37117;&#24066;1&#12388;&#12395;&#12388;&#12365;%D1%F2&#65288;&#39318;&#37117;&#12391;&#12399;2&#20493;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
@@ -1489,11 +1489,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_HURRY</Tag>
-		<English>[ICON_BULLET]Can hurry with %s1_Hurry without the civic%s2_Targets%s3_Extras</English>
-		<French>[ICON_BULLET]Can hurry with %s1_Hurry without the civic%s2_Targets%s3_Extras</French>
-		<German>[ICON_BULLET]Can hurry with %s1_Hurry without the civic%s2_Targets%s3_Extras</German>
-		<Italian>[ICON_BULLET]Can hurry with %s1_Hurry without the civic%s2_Targets%s3_Extras</Italian>
-		<Spanish>[ICON_BULLET]Can hurry with %s1_Hurry without the civic%s2_Targets%s3_Extras</Spanish>
+		<English>[ICON_BULLET]Without the civic: %s1_Hurry%s2_Targets%s3_Extras</English>
+		<French>[ICON_BULLET]Without the civic: %s1_Hurry%s2_Targets%s3_Extras</French>
+		<German>[ICON_BULLET]Without the civic: %s1_Hurry%s2_Targets%s3_Extras</German>
+		<Italian>[ICON_BULLET]Without the civic: %s1_Hurry%s2_Targets%s3_Extras</Italian>
+		<Spanish>[ICON_BULLET]Without the civic: %s1_Hurry%s2_Targets%s3_Extras</Spanish>
 		<Japanese>[ICON_BULLET]&#31038;&#20250;&#21046;&#24230;&#12394;&#12375;&#12391;%s1_Hurry&#12395;&#12424;&#12427;&#32202;&#24613;&#29983;&#29987;&#12364;&#12391;&#12365;&#12427;%s2_Targets%s3_Extras</Japanese>
 	</TEXT>
 	<TEXT>
@@ -1507,11 +1507,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_HURRY_EXTRAS</Tag>
-		<English>: %s1_Extras</English>
-		<French>: %s1_Extras</French>
-		<German>: %s1_Extras</German>
-		<Italian>: %s1_Extras</Italian>
-		<Spanish>: %s1_Extras</Spanish>
+		<English>; %s1_Extras</English>
+		<French>; %s1_Extras</French>
+		<German>; %s1_Extras</German>
+		<Italian>; %s1_Extras</Italian>
+		<Spanish>; %s1_Extras</Spanish>
 		<Japanese>&#65306;%s1_Extras</Japanese>
 	</TEXT>
 	<TEXT>
@@ -1606,11 +1606,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TURNS_LEFT</Tag>
-		<English> (%d1 turns left)</English>
-		<French> (%d1 turns left)</French>
-		<German> (%d1 turns left)</German>
-		<Italian> (%d1 turns left)</Italian>
-		<Spanish> (%d1 turns left)</Spanish>
+		<English> (%d1 [NUM1:turn:turns] left)</English>
+		<French> (%d1 [NUM1:turn:turns] left)</French>
+		<German> (%d1 [NUM1:turn:turns] left)</German>
+		<Italian> (%d1 [NUM1:turn:turns] left)</Italian>
+		<Spanish> (%d1 [NUM1:turn:turns] left)</Spanish>
 		<Japanese>&#65288;&#27531;&#12426; %d1 &#12479;&#12540;&#12531;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
@@ -1696,11 +1696,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_RANDOM_BASIC_TRAITS</Tag>
-		<English>[ICON_BULLET]Every %d1 turns, gains %d2 random basic traits in place of the last ones</English>
-		<French>[ICON_BULLET]Every %d1 turns, gains %d2 random basic traits in place of the last ones</French>
-		<German>[ICON_BULLET]Every %d1 turns, gains %d2 random basic traits in place of the last ones</German>
-		<Italian>[ICON_BULLET]Every %d1 turns, gains %d2 random basic traits in place of the last ones</Italian>
-		<Spanish>[ICON_BULLET]Every %d1 turns, gains %d2 random basic traits in place of the last ones</Spanish>
+		<English>[ICON_BULLET]Every %d1 [NUM1:turn:turns], gains %d2 random basic [NUM2:trait:traits] in place of the last ones</English>
+		<French>[ICON_BULLET]Every %d1 [NUM1:turn:turns], gains %d2 random basic [NUM2:trait:traits] in place of the last ones</French>
+		<German>[ICON_BULLET]Every %d1 [NUM1:turn:turns], gains %d2 random basic [NUM2:trait:traits] in place of the last ones</German>
+		<Italian>[ICON_BULLET]Every %d1 [NUM1:turn:turns], gains %d2 random basic [NUM2:trait:traits] in place of the last ones</Italian>
+		<Spanish>[ICON_BULLET]Every %d1 [NUM1:turn:turns], gains %d2 random basic [NUM2:trait:traits] in place of the last ones</Spanish>
 		<Japanese>[ICON_BULLET]%d1 &#12479;&#12540;&#12531;&#12372;&#12392;&#12395;&#12289;&#22522;&#26412;&#24535;&#21521;&#12434; %d2 &#20491;&#12521;&#12531;&#12480;&#12512;&#12395;&#24471;&#12427;&#65288;&#21069;&#22238;&#24471;&#12383;&#24535;&#21521;&#12392;&#20837;&#12428;&#26367;&#12431;&#12427;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
@@ -1732,11 +1732,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_FOUNDING_VASSAL</Tag>
-		<English>[ICON_BULLET]When founding the first city, %s1 joins the game within %d2 tiles of it with the starting units of an AI (settlers, defenders and others), and joins the team in a permanent alliance (if a player slot is free)</English>
-		<French>[ICON_BULLET]When founding the first city, %s1 joins the game within %d2 tiles of it with the starting units of an AI (settlers, defenders and others), and joins the team in a permanent alliance (if a player slot is free)</French>
-		<German>[ICON_BULLET]When founding the first city, %s1 joins the game within %d2 tiles of it with the starting units of an AI (settlers, defenders and others), and joins the team in a permanent alliance (if a player slot is free)</German>
-		<Italian>[ICON_BULLET]When founding the first city, %s1 joins the game within %d2 tiles of it with the starting units of an AI (settlers, defenders and others), and joins the team in a permanent alliance (if a player slot is free)</Italian>
-		<Spanish>[ICON_BULLET]When founding the first city, %s1 joins the game within %d2 tiles of it with the starting units of an AI (settlers, defenders and others), and joins the team in a permanent alliance (if a player slot is free)</Spanish>
+		<English>[ICON_BULLET]When founding the first city, %s1 joins the game within %d2 [NUM2:tile:tiles] of it with the starting units of an AI (settlers, defenders and others), and joins the team in a permanent alliance (if a player slot is free)</English>
+		<French>[ICON_BULLET]When founding the first city, %s1 joins the game within %d2 [NUM2:tile:tiles] of it with the starting units of an AI (settlers, defenders and others), and joins the team in a permanent alliance (if a player slot is free)</French>
+		<German>[ICON_BULLET]When founding the first city, %s1 joins the game within %d2 [NUM2:tile:tiles] of it with the starting units of an AI (settlers, defenders and others), and joins the team in a permanent alliance (if a player slot is free)</German>
+		<Italian>[ICON_BULLET]When founding the first city, %s1 joins the game within %d2 [NUM2:tile:tiles] of it with the starting units of an AI (settlers, defenders and others), and joins the team in a permanent alliance (if a player slot is free)</Italian>
+		<Spanish>[ICON_BULLET]When founding the first city, %s1 joins the game within %d2 [NUM2:tile:tiles] of it with the starting units of an AI (settlers, defenders and others), and joins the team in a permanent alliance (if a player slot is free)</Spanish>
 		<Japanese>[ICON_BULLET]&#26368;&#21021;&#12398;&#37117;&#24066;&#12434;&#24314;&#12390;&#12427;&#12392;&#12289;%s1&#12364;&#12381;&#12398;%d2&#12479;&#12452;&#12523;&#20197;&#20869;&#12395;AI&#12398;&#21021;&#26399;&#12518;&#12491;&#12483;&#12488;&#65288;&#38283;&#25299;&#32773;&#12539;&#38450;&#34907;&#12518;&#12491;&#12483;&#12488;&#12394;&#12393;&#65289;&#12434;&#36899;&#12428;&#12390;&#12466;&#12540;&#12512;&#12395;&#21442;&#21152;&#12375;&#12289;&#27704;&#20037;&#21516;&#30431;&#12434;&#32080;&#12435;&#12391;&#21516;&#12376;&#12481;&#12540;&#12512;&#12395;&#12394;&#12427;&#65288;&#12503;&#12524;&#12452;&#12516;&#12540;&#12395;&#31354;&#12365;&#12364;&#12354;&#12427;&#22580;&#21512;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
@@ -1840,11 +1840,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TRIBUTE_DEMAND_TURNS</Tag>
-		<English>[ICON_BULLET]An AI master demands resources at most once every %d1 turns (scaled by game speed)</English>
-		<French>[ICON_BULLET]An AI master demands resources at most once every %d1 turns (scaled by game speed)</French>
-		<German>[ICON_BULLET]An AI master demands resources at most once every %d1 turns (scaled by game speed)</German>
-		<Italian>[ICON_BULLET]An AI master demands resources at most once every %d1 turns (scaled by game speed)</Italian>
-		<Spanish>[ICON_BULLET]An AI master demands resources at most once every %d1 turns (scaled by game speed)</Spanish>
+		<English>[ICON_BULLET]An AI master demands resources at most once every %d1 [NUM1:turn:turns] (scaled by game speed)</English>
+		<French>[ICON_BULLET]An AI master demands resources at most once every %d1 [NUM1:turn:turns] (scaled by game speed)</French>
+		<German>[ICON_BULLET]An AI master demands resources at most once every %d1 [NUM1:turn:turns] (scaled by game speed)</German>
+		<Italian>[ICON_BULLET]An AI master demands resources at most once every %d1 [NUM1:turn:turns] (scaled by game speed)</Italian>
+		<Spanish>[ICON_BULLET]An AI master demands resources at most once every %d1 [NUM1:turn:turns] (scaled by game speed)</Spanish>
 		<Japanese>[ICON_BULLET]AI &#12398;&#23447;&#20027;&#22269;&#12364;&#36039;&#28304;&#12434;&#35201;&#27714;&#12377;&#12427;&#12398;&#12399; %d1 &#12479;&#12540;&#12531;&#12395; 1 &#22238;&#12414;&#12391;&#65288;&#12466;&#12540;&#12512;&#12398;&#36895;&#24230;&#12391;&#22793;&#12431;&#12427;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
@@ -2092,11 +2092,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_NO_FIRST_EVENT_DELAY</Tag>
-		<English>[ICON_BULLET]Random events can occur from the start of the game (normally none in the first %d1 turns)</English>
-		<French>[ICON_BULLET]Random events can occur from the start of the game (normally none in the first %d1 turns)</French>
-		<German>[ICON_BULLET]Random events can occur from the start of the game (normally none in the first %d1 turns)</German>
-		<Italian>[ICON_BULLET]Random events can occur from the start of the game (normally none in the first %d1 turns)</Italian>
-		<Spanish>[ICON_BULLET]Random events can occur from the start of the game (normally none in the first %d1 turns)</Spanish>
+		<English>[ICON_BULLET]Random events can occur from the start of the game (normally none in the first %d1 [NUM1:turn:turns])</English>
+		<French>[ICON_BULLET]Random events can occur from the start of the game (normally none in the first %d1 [NUM1:turn:turns])</French>
+		<German>[ICON_BULLET]Random events can occur from the start of the game (normally none in the first %d1 [NUM1:turn:turns])</German>
+		<Italian>[ICON_BULLET]Random events can occur from the start of the game (normally none in the first %d1 [NUM1:turn:turns])</Italian>
+		<Spanish>[ICON_BULLET]Random events can occur from the start of the game (normally none in the first %d1 [NUM1:turn:turns])</Spanish>
 		<Japanese>[ICON_BULLET]&#12466;&#12540;&#12512;&#12398;&#38283;&#22987;&#30452;&#24460;&#12363;&#12425;&#12521;&#12531;&#12480;&#12512;&#12452;&#12505;&#12531;&#12488;&#12364;&#36215;&#12365;&#12427;&#65288;&#36890;&#24120;&#12399;&#26368;&#21021;&#12398; %d1 &#12479;&#12540;&#12531;&#12399;&#36215;&#12365;&#12394;&#12356;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
@@ -2344,11 +2344,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_WONDER_GREAT_PEOPLE_TURNS</Tag>
-		<English>[ICON_BULLET]A world wonder built gives its city its [ICON_GREATPEOPLE] points of %d1 turns</English>
-		<French>[ICON_BULLET]A world wonder built gives its city its [ICON_GREATPEOPLE] points of %d1 turns</French>
-		<German>[ICON_BULLET]A world wonder built gives its city its [ICON_GREATPEOPLE] points of %d1 turns</German>
-		<Italian>[ICON_BULLET]A world wonder built gives its city its [ICON_GREATPEOPLE] points of %d1 turns</Italian>
-		<Spanish>[ICON_BULLET]A world wonder built gives its city its [ICON_GREATPEOPLE] points of %d1 turns</Spanish>
+		<English>[ICON_BULLET]A world wonder built gives its city its [ICON_GREATPEOPLE] points of %d1 [NUM1:turn:turns]</English>
+		<French>[ICON_BULLET]A world wonder built gives its city its [ICON_GREATPEOPLE] points of %d1 [NUM1:turn:turns]</French>
+		<German>[ICON_BULLET]A world wonder built gives its city its [ICON_GREATPEOPLE] points of %d1 [NUM1:turn:turns]</German>
+		<Italian>[ICON_BULLET]A world wonder built gives its city its [ICON_GREATPEOPLE] points of %d1 [NUM1:turn:turns]</Italian>
+		<Spanish>[ICON_BULLET]A world wonder built gives its city its [ICON_GREATPEOPLE] points of %d1 [NUM1:turn:turns]</Spanish>
 		<Japanese>[ICON_BULLET]&#19990;&#30028;&#36986;&#29987;&#12434;&#24314;&#12390;&#12427;&#12392;&#12289;&#12381;&#12398;&#37117;&#24066;&#12395;&#12381;&#12398;&#36986;&#29987;&#12398;[ICON_GREATPEOPLE]&#12509;&#12452;&#12531;&#12488; %d1 &#12479;&#12540;&#12531;&#20998;</Japanese>
 	</TEXT>
 	<TEXT>

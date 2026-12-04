@@ -283,11 +283,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPELL_ADD_PROMOTION_AT_RANGE</Tag>
-		<English>[ICON_BULLET]Units within %d2_Range tiles gain [LINK=literal]%s1_Promotion[\LINK]</English>
-		<French>[ICON_BULLET]Units within %d2_Range tiles gain [LINK=literal]%s1_Promotion[\LINK]</French>
-		<German>[ICON_BULLET]Units within %d2_Range tiles gain [LINK=literal]%s1_Promotion[\LINK]</German>
-		<Italian>[ICON_BULLET]Units within %d2_Range tiles gain [LINK=literal]%s1_Promotion[\LINK]</Italian>
-		<Spanish>[ICON_BULLET]Units within %d2_Range tiles gain [LINK=literal]%s1_Promotion[\LINK]</Spanish>
+		<English>[ICON_BULLET]Units within %d2_Range [NUM2:tile:tiles] gain [LINK=literal]%s1_Promotion[\LINK]</English>
+		<French>[ICON_BULLET]Units within %d2_Range [NUM2:tile:tiles] gain [LINK=literal]%s1_Promotion[\LINK]</French>
+		<German>[ICON_BULLET]Units within %d2_Range [NUM2:tile:tiles] gain [LINK=literal]%s1_Promotion[\LINK]</German>
+		<Italian>[ICON_BULLET]Units within %d2_Range [NUM2:tile:tiles] gain [LINK=literal]%s1_Promotion[\LINK]</Italian>
+		<Spanish>[ICON_BULLET]Units within %d2_Range [NUM2:tile:tiles] gain [LINK=literal]%s1_Promotion[\LINK]</Spanish>
 		<Japanese>[ICON_BULLET]%d2_Range&#12479;&#12452;&#12523;&#20197;&#20869;&#12398;&#12518;&#12491;&#12483;&#12488;&#12364;[LINK=literal]%s1_Promotion[\LINK]&#12434;&#24471;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
@@ -301,38 +301,38 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPELL_REMOVE_PROMOTION_AT_RANGE</Tag>
-		<English>[ICON_BULLET]Units within %d2_Range tiles lose [LINK=literal]%s1_Promotion[\LINK]</English>
-		<French>[ICON_BULLET]Units within %d2_Range tiles lose [LINK=literal]%s1_Promotion[\LINK]</French>
-		<German>[ICON_BULLET]Units within %d2_Range tiles lose [LINK=literal]%s1_Promotion[\LINK]</German>
-		<Italian>[ICON_BULLET]Units within %d2_Range tiles lose [LINK=literal]%s1_Promotion[\LINK]</Italian>
-		<Spanish>[ICON_BULLET]Units within %d2_Range tiles lose [LINK=literal]%s1_Promotion[\LINK]</Spanish>
+		<English>[ICON_BULLET]Units within %d2_Range [NUM2:tile:tiles] lose [LINK=literal]%s1_Promotion[\LINK]</English>
+		<French>[ICON_BULLET]Units within %d2_Range [NUM2:tile:tiles] lose [LINK=literal]%s1_Promotion[\LINK]</French>
+		<German>[ICON_BULLET]Units within %d2_Range [NUM2:tile:tiles] lose [LINK=literal]%s1_Promotion[\LINK]</German>
+		<Italian>[ICON_BULLET]Units within %d2_Range [NUM2:tile:tiles] lose [LINK=literal]%s1_Promotion[\LINK]</Italian>
+		<Spanish>[ICON_BULLET]Units within %d2_Range [NUM2:tile:tiles] lose [LINK=literal]%s1_Promotion[\LINK]</Spanish>
 		<Japanese>[ICON_BULLET]%d2_Range&#12479;&#12452;&#12523;&#20197;&#20869;&#12398;&#12518;&#12491;&#12483;&#12488;&#12398;[LINK=literal]%s1_Promotion[\LINK]&#12434;&#22806;&#12377;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPELL_DAMAGE</Tag>
-		<English>[ICON_BULLET]About %d1_Damage%% damage (up to %d2_Limit%%) to units within %d3_Range tiles, except on this tile</English>
-		<French>[ICON_BULLET]About %d1_Damage%% damage (up to %d2_Limit%%) to units within %d3_Range tiles, except on this tile</French>
-		<German>[ICON_BULLET]About %d1_Damage%% damage (up to %d2_Limit%%) to units within %d3_Range tiles, except on this tile</German>
-		<Italian>[ICON_BULLET]About %d1_Damage%% damage (up to %d2_Limit%%) to units within %d3_Range tiles, except on this tile</Italian>
-		<Spanish>[ICON_BULLET]About %d1_Damage%% damage (up to %d2_Limit%%) to units within %d3_Range tiles, except on this tile</Spanish>
+		<English>[ICON_BULLET]About %d1_Damage%% damage (up to %d2_Limit%%) to units within %d3_Range [NUM3:tile:tiles], except on this tile</English>
+		<French>[ICON_BULLET]About %d1_Damage%% damage (up to %d2_Limit%%) to units within %d3_Range [NUM3:tile:tiles], except on this tile</French>
+		<German>[ICON_BULLET]About %d1_Damage%% damage (up to %d2_Limit%%) to units within %d3_Range [NUM3:tile:tiles], except on this tile</German>
+		<Italian>[ICON_BULLET]About %d1_Damage%% damage (up to %d2_Limit%%) to units within %d3_Range [NUM3:tile:tiles], except on this tile</Italian>
+		<Spanish>[ICON_BULLET]About %d1_Damage%% damage (up to %d2_Limit%%) to units within %d3_Range [NUM3:tile:tiles], except on this tile</Spanish>
 		<Japanese>[ICON_BULLET]&#21608;&#22258;%d3_Range&#12479;&#12452;&#12523;&#65288;&#33258;&#20998;&#12398;&#12479;&#12452;&#12523;&#12434;&#38500;&#12367;&#65289;&#12398;&#12518;&#12491;&#12483;&#12488;&#12395;%d1_Damage%%&#21069;&#24460;&#12398;&#12480;&#12513;&#12540;&#12472;&#65288;%d2_Limit%%&#12414;&#12391;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPELL_DAMAGE_LETHAL</Tag>
-		<English>[ICON_BULLET]About %d1_Damage%% damage (can kill) to units within %d2_Range tiles, except on this tile</English>
-		<French>[ICON_BULLET]About %d1_Damage%% damage (can kill) to units within %d2_Range tiles, except on this tile</French>
-		<German>[ICON_BULLET]About %d1_Damage%% damage (can kill) to units within %d2_Range tiles, except on this tile</German>
-		<Italian>[ICON_BULLET]About %d1_Damage%% damage (can kill) to units within %d2_Range tiles, except on this tile</Italian>
-		<Spanish>[ICON_BULLET]About %d1_Damage%% damage (can kill) to units within %d2_Range tiles, except on this tile</Spanish>
+		<English>[ICON_BULLET]About %d1_Damage%% damage (can kill) to units within %d2_Range [NUM2:tile:tiles], except on this tile</English>
+		<French>[ICON_BULLET]About %d1_Damage%% damage (can kill) to units within %d2_Range [NUM2:tile:tiles], except on this tile</French>
+		<German>[ICON_BULLET]About %d1_Damage%% damage (can kill) to units within %d2_Range [NUM2:tile:tiles], except on this tile</German>
+		<Italian>[ICON_BULLET]About %d1_Damage%% damage (can kill) to units within %d2_Range [NUM2:tile:tiles], except on this tile</Italian>
+		<Spanish>[ICON_BULLET]About %d1_Damage%% damage (can kill) to units within %d2_Range [NUM2:tile:tiles], except on this tile</Spanish>
 		<Japanese>[ICON_BULLET]&#21608;&#22258;%d2_Range&#12479;&#12452;&#12523;&#65288;&#33258;&#20998;&#12398;&#12479;&#12452;&#12523;&#12434;&#38500;&#12367;&#65289;&#12398;&#12518;&#12491;&#12483;&#12488;&#12395;%d1_Damage%%&#21069;&#24460;&#12398;&#12480;&#12513;&#12540;&#12472;&#65288;&#20498;&#12377;&#12371;&#12392;&#12418;&#12354;&#12427;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPELL_IMMOBILE_TURNS</Tag>
-		<English>[ICON_BULLET]Units within %d2_Range tiles, except on this tile, cannot move for %d1_Turns turns</English>
-		<French>[ICON_BULLET]Units within %d2_Range tiles, except on this tile, cannot move for %d1_Turns turns</French>
-		<German>[ICON_BULLET]Units within %d2_Range tiles, except on this tile, cannot move for %d1_Turns turns</German>
-		<Italian>[ICON_BULLET]Units within %d2_Range tiles, except on this tile, cannot move for %d1_Turns turns</Italian>
-		<Spanish>[ICON_BULLET]Units within %d2_Range tiles, except on this tile, cannot move for %d1_Turns turns</Spanish>
+		<English>[ICON_BULLET]Units within %d2_Range [NUM2:tile:tiles], except on this tile, cannot move for %d1_Turns [NUM1:turn:turns]</English>
+		<French>[ICON_BULLET]Units within %d2_Range [NUM2:tile:tiles], except on this tile, cannot move for %d1_Turns [NUM1:turn:turns]</French>
+		<German>[ICON_BULLET]Units within %d2_Range [NUM2:tile:tiles], except on this tile, cannot move for %d1_Turns [NUM1:turn:turns]</German>
+		<Italian>[ICON_BULLET]Units within %d2_Range [NUM2:tile:tiles], except on this tile, cannot move for %d1_Turns [NUM1:turn:turns]</Italian>
+		<Spanish>[ICON_BULLET]Units within %d2_Range [NUM2:tile:tiles], except on this tile, cannot move for %d1_Turns [NUM1:turn:turns]</Spanish>
 		<Japanese>[ICON_BULLET]&#21608;&#22258;%d2_Range&#12479;&#12452;&#12523;&#65288;&#33258;&#20998;&#12398;&#12479;&#12452;&#12523;&#12434;&#38500;&#12367;&#65289;&#12398;&#12518;&#12491;&#12483;&#12488;&#12364;%d1_Turns&#12479;&#12540;&#12531;&#21205;&#12369;&#12394;&#12367;&#12394;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
