@@ -299,3 +299,4 @@
 - 2026-12-04: 改名後の Trait_Workshop_Civs を英語版（Steam）に `tools\deploy_english.py` で入れて起動し、エラーなしで動くことを確認した（日本語版も Mod 一覧と読み込みを確認）
 - 2026-12-04: `tools\package.py en` で作った master（Trait_Workshop）の配布用 zip を英語版（Steam）の Mods に展開して起動し、エラーなしで動くことを確認した（Mod にフォントが無いときは英語版のフォントをそのまま使う）
 - 2026-12-05: Steam 版（英語）に非公式日本語化パッチ 1.0.7（Civ4 Multi Wiki）を入れ、`Civ4BeyondSword_japan.exe` で Mod を起動して確認した。パッチは日本語を `<French>` の枠に入れ、フォントは日本語版と同一。英語版フォント・英語版テキストの Mod では、Mod の文言が英語のまま・都市画面のアイコンが消える。日本語版のフォント・Python と、`<French>` を `<Japanese>` の文章に差し替えたテキスト、英語版 DLL を入れると、志向名・アイコンとも正常に出てエラーなしで動いた（配布用の変換は未実装）
+- 2026-12-05: `tools\package.py ja-steam` で作った Trait_Workshop_Civs の zip（テスト用データを外したもの）を Steam 版（英語）の Mods に展開し、日本語化パッチの `Civ4BeyondSword_japan.exe` で起動して、エラーなし・志向名と説明が日本語・アイコン正常で動くことを確認した（XML キャッシュを消して起動）
