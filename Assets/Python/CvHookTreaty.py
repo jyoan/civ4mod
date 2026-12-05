@@ -213,6 +213,12 @@ def treatyTermsChoices(pPlayer, pCity, iGold, eBuilding):
 		iChoices |= (1 << TREATY_TERMS_BUILDING)
 	return iChoices
 
+def treatyTermsGold(pCity, iGoldPerPopulation):
+	"""The gold of the terms of offerTreatyTerms that grows with the city and the era of its founder: iGoldPerPopulation
+	times the population times (the era of the owner + 1), times the game speed ('Train'), e.g.
+	offerTreatyTerms(pPlayer, eTrait, pCity, treatyTermsGold(pCity, 25), 'BUILDINGCLASS_TEST')"""
+	return scaleBySpeed(iGoldPerPopulation * (gc.getPlayer(pCity.getOwner()).getCurrentEra() + 1) * pCity.getPopulation(), 'Train')
+
 def offerTreatyTerms(pPlayer, eTrait, pCity, iGold, szBuildingClass):
 	"""For PyOnOtherCityFounded: when another player (not a barbarian, not of the same team) founds the city in the zone of the
 	player (chooseTreatyZone), the founder chooses one of the terms: pay iGold gold to the player (only with that much gold),

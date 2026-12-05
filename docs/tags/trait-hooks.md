@@ -61,6 +61,7 @@
 - どれも `CvEventManager` のイベントと同じく全マシンで呼ばれるので、乱数は `getSorenRandNum`。
 - `CvTraitInterface.py` の共通関数: 値 `scaleBySpeed(iValue, 'Train')`（ゲーム速度の `iTrainPercent` などで掛ける）・`startEra()`・`isEveryTurns(iTurns)`・`capitalPlot(pPlayer)`、効果 `gainGold`・`createUnits(pPlayer, 'UNITCLASS_X', iNum, pPlot)`（文明のユニット）・`addBuilding(pCity, 'BUILDINGCLASS_X')`（文明の建物）。
 - 2026-11-15 に、都市の判定 `isCoastalCity(pCity)`（海に面する）・`isOverseasCity(pCity)`・`isNewWorldCity(pCity)` と、`createExecutives(pPlayer, eCorporation, iNum, pCity)`（その企業を広める文明のユニット）を足した。
+- `addColonyBuildings(pCity, ['BUILDINGCLASS_LIGHTHOUSE'], ['BUILDINGCLASS_HARBOR'], True)`（2026-12-05。ポルトガルの式を関数にした）: 都市が海外か新大陸なら（`bCoastalOnly` が True なら海に面した都市だけ） 1 つ目の一覧の建物、新大陸ならさらに 2 つ目の一覧の建物を置く（`addBuilding`）。
 - 効果の説明は志向の `Help` に書く（志向の説明文に出る。BtS の志向のテキストと同じく `[NEWLINE][SPACE][SPACE][ICON_BULLET]` で始める）。
 - キャッシュなし（`CvTraitInfo` はストリーム版の `read` / `write` を持たない）。
 - 共通の関数は 2026-11-14 に `CvHookUtils.py` へ移した（`CvTraitInterface.py`・`CvHookInterface.py`・`CvSpellInterface.py` が import する）。
@@ -184,6 +185,7 @@
 - 金を得たターンは本人に「<szSource の名前>より[金]N を取得。」（`TXT_KEY_MISC_TREATY_ZONE_INCOME`。szSource は `'PROJECT_TORDESILLAS'` のような種類の名前で、接頭辞でプロジェクト・建物・志向・社会制度・技術を見分ける。省略すると志向の名前）。
 - いつ誰が建てた都市でも、占領・譲渡で持ち主が変わった都市でも、そのときの状態で数える。
 - 都市の数を返す。
+- 共通関数 `treatyTermsGold(pCity, iGoldPerPopulation)`（2026-12-05。トルデシリャスの式を関数にした）: 条件の金の額。iGoldPerPopulation × 人口 ×（建てた側の時代 + 1）× ゲーム速度（`Train`）。例: `offerTreatyTerms(pPlayer, eTrait, pCity, treatyTermsGold(pCity, 25), 'BUILDINGCLASS_X')`
 - **条件**: `offerTreatyTerms(pPlayer, eTrait, pCity, iGold, 'BUILDINGCLASS_X')`（`PyOnOtherCityFounded`）で、ほかのプレイヤー（蛮族・同じチームを除く）が優先地域に都市を建てたら、建てた側が 1 つ選ぶ: iGold ゴールドを払う（それだけの資金があるときだけ）、建てた側のチームが持ち志向の持ち主のチームが持たない技術をランダムに 1 つ渡す（今研究できるものがあればその中から）、その都市にその種類の建物（既定の建物）が建つ。
 - 人間はポップアップ（`TXT_KEY_POPUP_TREATY_TERMS`。ModNetMessage `-20261127`）、AI はランダム。
 - 結果は両方にメッセージ（`TXT_KEY_MISC_TREATY_TERMS_*`）。
@@ -237,6 +239,7 @@
   - `greatMerchantTradeGold(iTradeProfit)`: 大商人（`UNITCLASS_MERCHANT` の標準ユニット）の交易任務の金。`(iBaseTrade + iTradeMultiplier × iTradeProfit) × iUnitTradePercent / 100`（`CvUnit::getTradeGold` と同じ）。`iTradeProfit` は行き先の交易の利益の代わりの値（5 で外国の人口 12 程度の都市）
 - 例（農地を工房に替えると、そのタイルの都市に生産 30 × 速度）:
   - `gainImprovementProduction(pPlot.getWorkingCity(), improvementReplacedValue(eOld, eNew, 'IMPROVEMENT_WORKSHOP', {'IMPROVEMENT_FARM': scaleBySpeed(30, 'Train')}))`
+- `rewardImprovementReplaced(pPlayer, pPlot, eOld, eNew, 'IMPROVEMENT_WORKSHOP', {'IMPROVEMENT_TOWN': 100}, {'IMPROVEMENT_FARM': 30}, szGoldMessage, szProductionMessage)`（2026-12-05。人民公社の式を関数にした）: 古い施設ごとに、金（大商人の交易任務の金の 1/4 の %）と、タイルを使う都市への施設の転換の生産（× ゲーム速度 `Train`）を与える。テキストキーを渡せばメッセージも出す（金は施設名と金、生産は都市名と生産）。(金, 生産) を返す。
 
 ## `gainExperience(pUnit, iExperience)`、`keepExperienceOnUpgrade(pUnit)`（共通関数）
 
