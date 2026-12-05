@@ -272,13 +272,15 @@ void CvGlobals::init()
 		0,	// CARDINALDIRECTION_WEST
 	};
 
-	// The third ring (indexes 21-36) was added by this mod for the city plot radius, in the same order as FFH2
+	// The third ring (indexes 21-36) was added by this mod for the city plot radius, in the same order as FFH2.
+	// The fourth ring (indexes 37-56, added by this mod) goes the same way: the plots with dX^2 + dY^2 of 13 to 17
 	int aiCityPlotX[NUM_MAX_CITY_PLOTS] =
 	{
 		0,
 		0, 1, 1, 1, 0,-1,-1,-1,
 		0, 1, 2, 2, 2, 1, 0,-1,-2,-2,-2,-1,
 		0, 1, 2, 3, 3, 3, 2, 1, 0,-1,-2,-3,-3,-3,-2,-1,
+		0, 1, 2, 3, 4, 4, 4, 3, 2, 1, 0,-1,-2,-3,-4,-4,-4,-3,-2,-1,
 	};
 
 	int aiCityPlotY[NUM_MAX_CITY_PLOTS] =
@@ -287,6 +289,7 @@ void CvGlobals::init()
 		1, 1, 0,-1,-1,-1, 0, 1,
 		2, 2, 1, 0,-1,-2,-2,-2,-1, 0, 1, 2,
 		3, 3, 2, 1, 0,-1,-2,-3,-3,-3,-2,-1, 0, 1, 2, 3,
+		4, 4, 3, 2, 1, 0,-1,-2,-3,-4,-4,-4,-3,-2,-1, 0, 1, 2, 3, 4,
 	};
 
 	int aiCityPlotPriority[NUM_MAX_CITY_PLOTS] =
@@ -295,24 +298,29 @@ void CvGlobals::init()
 		1, 2, 1, 2, 1, 2, 1, 2,
 		3, 4, 4, 3, 4, 4, 3, 4, 4, 3, 4, 4,
 		5, 6, 7, 6, 5, 6, 7, 6, 5, 6, 7, 6, 5, 6, 7, 6,
+		8, 9, 10, 10, 9, 8, 9, 10, 10, 9, 8, 9, 10, 10, 9, 8, 9, 10, 10, 9,
 	};
 
 	// [iDX + CITY_PLOTS_MAX_RADIUS][iDY + CITY_PLOTS_MAX_RADIUS]
 	int aaiXYCityPlot[CITY_PLOTS_MAX_DIAMETER][CITY_PLOTS_MAX_DIAMETER] =
 	{
-		{-1, -1, 32, 33, 34, -1, -1,},
+		{-1, -1, -1, 51, 52, 53, -1, -1, -1,},
 
-		{-1, 31, 17, 18, 19, 35, -1,},
+		{-1, -1, 50, 32, 33, 34, 54, -1, -1,},
 
-		{30, 16, 6, 7, 8, 20, 36,},
+		{-1, 49, 31, 17, 18, 19, 35, 55, -1,},
 
-		{29, 15, 5, 0, 1, 9, 21,},
+		{48, 30, 16, 6, 7, 8, 20, 36, 56,},
 
-		{28, 14, 4, 3, 2, 10, 22,},
+		{47, 29, 15, 5, 0, 1, 9, 21, 37,},
 
-		{-1, 27, 13, 12, 11, 23, -1,},
+		{46, 28, 14, 4, 3, 2, 10, 22, 38,},
 
-		{-1, -1, 26, 25, 24, -1, -1,}
+		{-1, 45, 27, 13, 12, 11, 23, 39, -1,},
+
+		{-1, -1, 44, 26, 25, 24, 40, -1, -1,},
+
+		{-1, -1, -1, 43, 42, 41, -1, -1, -1,}
 	};
 
 	DirectionTypes aeTurnRightDirection[NUM_DIRECTION_TYPES] =

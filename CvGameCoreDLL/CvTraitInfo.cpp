@@ -53,6 +53,8 @@ m_iCityRadiusChange(0),
 m_iCityRadiusCultureLevel(NO_CULTURELEVEL),
 m_iMaxCities(0),
 m_iMaxCitiesPercent(0),
+m_bOneCityChallenge(false),
+m_iBonusStackLimit(0),
 m_iSummonDuration(0),
 m_iGoldenAgeModifier(0),
 m_iGoldenAgeGreatPeopleRateModifier(0),
@@ -515,6 +517,13 @@ int CvTraitInfo::getMaxCitiesLimit(WorldSizeTypes eWorldSize) const
 	}
 
 	return std::max(1, iLimit);
+}
+
+// bOneCityChallenge (added by this mod): the player plays the One-City Challenge, AI or human, whatever the game option
+// (CvPlayer::isOneCityChallenge)
+bool CvTraitInfo::isOneCityChallenge() const
+{
+	return m_bOneCityChallenge;
 }
 
 int CvTraitInfo::getSummonDuration() const
@@ -1931,6 +1940,13 @@ bool CvTraitInfo::isAnyBonusHappinessOrHealthChange() const
 	return (!m_aiBonusHappinessChange.empty() || !m_aiBonusHealthChange.empty());
 }
 
+// iBonusStackLimit (added by this mod): the happiness and health of a bonus count once per copy the city has, up to this
+// many copies. 0: not set (once, as usual), -1: every copy (CvCity::getTraitBonusHappiness)
+int CvTraitInfo::getBonusStackLimit() const
+{
+	return m_iBonusStackLimit;
+}
+
 // TerrainTrades (added by this mod): as the techs, the terrain connects the trade network of the team (CvPlayer::processTrait)
 bool CvTraitInfo::isTerrainTrade(int iTerrain) const
 {
@@ -3105,6 +3121,7 @@ void CvTraitInfo::readModValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(m_szCityRadiusCultureLevel, "CityRadiusCultureLevel");
 	pXML->GetChildXmlValByName(&m_iMaxCities, "iMaxCities");
 	pXML->GetChildXmlValByName(&m_iMaxCitiesPercent, "iMaxCitiesPercent");
+	pXML->GetChildXmlValByName(&m_bOneCityChallenge, "bOneCityChallenge");
 	pXML->GetChildXmlValByName(&m_iSummonDuration, "iSummonDuration");
 	pXML->GetChildXmlValByName(&m_iGoldenAgeModifier, "iGoldenAgeModifier");
 	pXML->GetChildXmlValByName(&m_iCapitalBuildingProductionModifier, "iCapitalBuildingProductionModifier");
@@ -4036,6 +4053,7 @@ void CvTraitInfo::readCounterpartValues(CvXMLLoadUtility* pXML)
 	readTypeStringValueList(pXML, "FormerCapitalBuildingProductionModifiers", "FormerCapitalBuildingProductionModifier", "BuildingClassType", "iProductionModifier", m_aszFormerCapitalBuildingProductionTypes, m_aiFormerCapitalBuildingProductionValues);
 	readTypeStringValueList(pXML, "BonusHappinessChanges", "BonusHappinessChange", "BonusType", "iHappinessChange", m_aszBonusHappinessChangeTypes, m_aiBonusHappinessChangeValues);
 	readTypeStringValueList(pXML, "BonusHealthChanges", "BonusHealthChange", "BonusType", "iHealthChange", m_aszBonusHealthChangeTypes, m_aiBonusHealthChangeValues);
+	pXML->GetChildXmlValByName(&m_iBonusStackLimit, "iBonusStackLimit");
 	// TerrainTrades (the format of the techs) and CapitalTerrainYieldPercents (the format of TerrainYieldChanges). The
 	// terrains are loaded before the traits
 	pXML->SetVariableListTagPair(&m_pabTerrainTrade, "TerrainTrades", sizeof(GC.getTerrainInfo((TerrainTypes)0)), GC.getNumTerrainInfos(), false);

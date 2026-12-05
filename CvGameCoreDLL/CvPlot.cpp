@@ -9807,7 +9807,7 @@ void CvPlot::doCulture()
 							// warning revolts (added by this mod)
 							if (pCity->isBarbarian() || (!(GC.getGameINLINE().isOption(GAMEOPTION_NO_CITY_FLIPPING)) && !(GET_PLAYER(getOwnerINLINE()).isNoCultureFlip()) && (GC.getGameINLINE().isOption(GAMEOPTION_FLIPPING_AFTER_CONQUEST) || !(pCity->isEverOwned(eCulturalOwner))) && (GET_PLAYER(eCulturalOwner).isInstantCultureFlip() || (pCity->getNumRevolts(eCulturalOwner) >= GC.getDefineINT("NUM_WARNING_REVOLTS")))))
 							{
-								if (GC.getGameINLINE().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && GET_PLAYER(eCulturalOwner).isHuman())
+								if (GET_PLAYER(eCulturalOwner).isOneCityChallenge())
 								{
 									pCity->kill(true);
 								}

@@ -208,6 +208,7 @@
 					<iHealthChange>1</iHealthChange>
 				</BonusHealthChange>
 			</BonusHealthChanges>
+			<iBonusStackLimit>2</iBonusStackLimit>
 			<AngryCommerceChanges>
 				<iCommerce>0</iCommerce>
 				<iCommerce>1</iCommerce>
@@ -664,7 +665,7 @@
 				</Bonuses>
 			</NoObsolescence>
 			<!-- Cities and culture -->
-			<iCityRadiusChange>1</iCityRadiusChange>
+			<iCityRadiusChange>2</iCityRadiusChange>
 			<CityRadiusCultureLevel>CULTURELEVEL_FLEDGLING</CityRadiusCultureLevel>
 			<iNewCityPopulation>1</iNewCityPopulation>
 			<bNewCityStateReligion>1</bNewCityStateReligion>
@@ -672,7 +673,7 @@
 			<bFoundInForeignTerritory>1</bFoundInForeignTerritory>
 			<iMinCityRangeChange>-2</iMinCityRangeChange>
 			<iFoodKept>25</iFoodKept>
-			<iCultureRangeChange>1</iCultureRangeChange>
+			<iCultureRangeChange>2</iCultureRangeChange>
 			<CultureFlip>
 				<bInstantFlip>1</bInstantFlip>
 				<iRevoltChance>100</iRevoltChance>
@@ -1590,6 +1591,12 @@
 					</FeatureRoute>
 				</Routes>
 			</FeatureEffects>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_ONE_CITY</Type>
+			<Description>TXT_KEY_TRAIT_TEST_ONE_CITY</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_ONE_CITY_SHORT</ShortDescription>
+			<bOneCityChallenge>1</bOneCityChallenge>
 		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>

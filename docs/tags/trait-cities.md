@@ -5,10 +5,10 @@
 ## `TraitInfo/iCityRadiusChange`
 
 - ファイル: `CIV4TraitInfos.xml`
-- 都市圏の半径 +○（既定 2、最大 3）。
+- 都市圏の半径 +○（既定 2、最大 4）。
 - FFH2 の `bSprawling` から都市圏の部分だけを取り出したもの（都市数の上限は `iMaxCities` / `iMaxCitiesPercent`）。
 - 仕組みは `docs/city-radius.md`。
-- 説明文は `TXT_KEY_TRAIT_CITY_RADIUS_CHANGE`（「都市圏の半径+1（最大3）」）。
+- 説明文は `TXT_KEY_TRAIT_CITY_RADIUS_CHANGE`（「都市圏の半径+1（最大4）」）。
 - `CityRadiusCultureLevel`（文化レベル）を書くと、その文化レベル以上の都市だけに効く（説明文 `TXT_KEY_TRAIT_CITY_RADIUS_CHANGE_CULTURE`）
 
 ## `TraitInfo/iMaxCities`、`iMaxCitiesPercent`
@@ -23,6 +23,16 @@
 - 上限に達する前に作った開拓者は残る（建設はできない）。
 - 説明文は `TXT_KEY_TRAIT_MAX_CITIES`（「建設できる都市は 3 都市まで」）、`iMaxCitiesPercent` があれば `TXT_KEY_TRAIT_MAX_CITIES_MAP`（「…（マップの大きさで変わる）」）で、数はそのゲームのマップサイズで計算する。
 - Python は `CyPlayer.getMaxCities()`（-1 で上限なし）/ `isMaxCitiesReached()`
+
+## `TraitInfo/bOneCityChallenge`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-05（バチカンの案）。志向を持つプレイヤーは、ゲームオプション「1つの都市でチャレンジ」を選んだのと同じになる。**AI にも効き**、ほかのプレイヤーには効かない（オプションはゲーム全体に 1 つで、人間にしか効かないので、`forceGameOption` では代えられない）。
+- `CvPlayer::isOneCityChallenge()`（オプションが有効で人間、またはこの志向を持つ）で、BtS の「オプションが有効で人間」の判定をすべて置き換えた: 都市の建設（`canFound`）、開拓者の生産（`canTrain`）、小屋の開拓者（`canReceiveGoody`）、開始時の開拓者は 1 体まで（`addFreeUnit`）、取引で都市を受け取れない（`canReceiveTradeCity`）、占領した都市は自動で破壊（`CvCity::isAutoRaze`）、文化の寝返りでは都市が消える（`CvPlot`）、都市を割り当てる投票の対象外（`CvGame`）、国家遺産の前提の建物の数は 1 まで（`getBuildingClassPrereqBuilding`）、世界遺産・チーム遺産・建物の都市ごとの上限なし、国家遺産の上限は `MAX_NATIONAL_WONDERS_PER_CITY_FOR_OCC`（志向の `iMaxNationalWondersPerCityForOCC` で置き換え可）。
+- ランダムイベントの OCC の判定（`CvRandomEventInterface.py` の 10 か所）も `CyPlayer.isOneCityChallenge()` に替えた。
+- 判定はそのつど行うので、ゲーム中に得た・失った志向にもすぐ効く（すでに持っている都市はそのまま）。
+- 説明文は `TXT_KEY_TRAIT_ONE_CITY_CHALLENGE`（「1つの都市でチャレンジ（AI も）: 2 つ目の都市を建設・譲受できず、占領した都市は破壊される」）
+- Python は `CyPlayer.isOneCityChallenge()`
 
 ## `TraitInfo/iMinCityRangeChange`・`bFoundInForeignTerritory`
 

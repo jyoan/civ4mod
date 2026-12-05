@@ -52,6 +52,12 @@
 - 前提の志向 `TRAIT_TEST`（検証用文明）、技術なし。ほかの値は 0。
 - 採用している間は `FreeTraits` で `TRAIT_TEST_FEATURE_ROUTES`（志向の `FeatureEffects/Routes`）を得る。
 
+## `CIVIC_TEST_ONE_CITY`（検証用社会制度（1都市））
+
+- 2026-12-05。複製元: 検証用社会制度（森の道）（労働の区分に移し、`ReplacedCivic` なし）
+- 前提の志向 `TRAIT_TEST`（検証用文明）、技術なし。ほかの値は 0。
+- 採用している間は `FreeTraits` で `TRAIT_TEST_ONE_CITY`（志向の `bOneCityChallenge`）を得る。
+
 ## `BUILDING_TEST` / `BUILDINGCLASS_TEST`（検証用建物）
 
 - 複製元: 兵舎
