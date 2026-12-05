@@ -3,8 +3,9 @@
 # Never closes a running game; the new DLL only loads at startup.
 # With -Mod <name> it starts the mod of that name in Mods instead of MODNAME of build.bat (for a package checked by hand).
 # With -EnglishBts "<English BtS folder>" it starts that English install instead (see tools\deploy_english.py).
+# With -ExeName <file> (with -EnglishBts) it starts that exe in the folder, e.g. Civ4BeyondSword_japan.exe of the Steam Japanese patch.
 
-param([string]$EnglishBts = '', [string]$Mod = '')
+param([string]$EnglishBts = '', [string]$Mod = '', [string]$ExeName = 'Civ4BeyondSword.exe')
 
 $ErrorActionPreference = 'Stop'
 
@@ -12,7 +13,7 @@ $root = Split-Path -Parent $PSScriptRoot
 $bat = Join-Path $root 'build.bat'
 $exe = "C:\Program Files (x86)\CYBERFRONT\Sid Meier's Civilization 4(J)\Beyond the Sword(J)\Civ4BeyondSword.exe"
 if ($EnglishBts -ne '') {
-	$exe = Join-Path $EnglishBts 'Civ4BeyondSword.exe'
+	$exe = Join-Path $EnglishBts $ExeName
 }
 
 $line = Select-String -Path $bat -Pattern '^set "MODNAME=(.+)"' | Select-Object -First 1
@@ -30,7 +31,7 @@ if (-not (Test-Path $exe)) {
 	exit 1
 }
 
-$running = Get-Process -Name 'Civ4BeyondSword' -ErrorAction SilentlyContinue
+$running = Get-Process -Name ([IO.Path]::GetFileNameWithoutExtension($ExeName)) -ErrorAction SilentlyContinue
 if ($null -ne $running) {
 	Write-Output "launch: Civ4 is already running (pid $($running.Id -join ', ')); not launched. Ask the user to close it."
 	exit 2

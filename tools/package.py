@@ -2,9 +2,15 @@
 #
 #   python -I tools\package.py ja OUT.zip
 #   python -I tools\package.py en OUT.zip --english-bts "<English BtS folder>"
+#   python -I tools\package.py ja-steam OUT.zip
 #
 # ja: the Japanese edition. Run "build.bat" first (the DLL is CvGameCoreDLL\Release\CvGameCoreDLL.dll).
 # en: the English edition (see tools\deploy_english.py). Run "build.bat en" first.
+# ja-steam: for the English Steam version with the unofficial Japanese patch (Civ4 Multi Wiki, Civ4BeyondSword_japan.exe).
+#   The patch is the Japanese edition (fonts, Python) with the English DLL interface, and it shows the Japanese texts
+#   in the <French> slot. So the package has the Japanese Python and fonts, the DLL of "build.bat en" (CvGameCoreDLL\Release_en),
+#   and the texts whose <French> is replaced by the <Japanese> of the same entry. The manual is the Japanese one;
+#   the README is README_ja-steam.txt.
 #
 # What it does:
 #   1. stages Assets\ (English: Python, fonts and DLL of the English edition)
@@ -185,6 +191,27 @@ def check_manual(manual):
 	return found
 
 
+def french_from_japanese(text_folder):
+	"""In every text entry that has <Japanese>, put its text into <French>. Returns the number of entries changed."""
+	count = [0]
+	def fix(entry):
+		japanese = re.search(rb'<Japanese>(.*?)</Japanese>', entry.group(0), re.S)
+		if not japanese:
+			return entry.group(0)
+		count[0] += 1
+		return re.sub(rb'<French>.*?</French>', lambda m: b'<French>' + japanese.group(1) + b'</French>',
+			entry.group(0), count=1, flags=re.S)
+	for name in sorted(os.listdir(text_folder)):
+		if not name.lower().endswith('.xml'):
+			continue
+		path = os.path.join(text_folder, name)
+		data = open(path, 'rb').read()
+		changed = re.sub(rb'<TEXT>.*?</TEXT>', fix, data, flags=re.S)
+		if changed != data:
+			open(path, 'wb').write(changed)
+	return count[0]
+
+
 def git_state(repo):
 	def git(*arguments):
 		return subprocess.run(['git', '-C', repo] + list(arguments), capture_output=True, text=True).stdout.strip()
@@ -196,7 +223,7 @@ def git_state(repo):
 
 
 def main(argv):
-	if len(argv) < 3 or argv[1] not in ('ja', 'en'):
+	if len(argv) < 3 or argv[1] not in ('ja', 'en', 'ja-steam'):
 		print(__doc__)
 		return 1
 	edition = argv[1]
@@ -229,14 +256,21 @@ def main(argv):
 			if deploy.build_stage(repo, english_bts, stage) != 0:
 				return 1
 		else:
-			dll = os.path.join(repo, 'CvGameCoreDLL', 'Release', 'CvGameCoreDLL.dll')
+			if edition == 'ja-steam':
+				dll = os.path.join(repo, 'CvGameCoreDLL', 'Release_en', 'CvGameCoreDLL.dll')
+				rebuild = 'build.bat en'
+			else:
+				dll = os.path.join(repo, 'CvGameCoreDLL', 'Release', 'CvGameCoreDLL.dll')
+				rebuild = 'build.bat'
 			if not os.path.isfile(dll) or os.path.getmtime(dll) < deploy.newest_source(os.path.join(repo, 'CvGameCoreDLL')):
-				print('ERROR: %s is missing or older than the sources. Run build.bat first.' % dll)
+				print('ERROR: %s is missing or older than the sources. Run %s first.' % (dll, rebuild))
 				return 1
 			shutil.copytree(os.path.join(repo, 'Assets'), os.path.join(stage, 'Assets'),
 				ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
 			shutil.copyfile(dll, os.path.join(stage, 'Assets', 'CvGameCoreDLL.dll'))
 			shutil.copyfile(os.path.join(repo, mod_name + '.ini'), os.path.join(stage, mod_name + '.ini'))
+			if edition == 'ja-steam':
+				print('put the Japanese text into <French> in %d entries' % french_from_japanese(os.path.join(stage, 'Assets', 'XML', 'Text')))
 		assets = os.path.join(stage, 'Assets')
 
 		references = []
@@ -255,7 +289,7 @@ def main(argv):
 			print('ERROR: check_refs found errors in the package')
 			return 1
 
-		manual = os.path.join(repo, 'docs', 'manual', edition)
+		manual = os.path.join(repo, 'docs', 'manual', 'ja' if edition == 'ja-steam' else edition)
 		if os.path.isdir(manual):
 			shutil.copytree(manual, os.path.join(stage, 'Manual'))
 			problems = check_manual(os.path.join(stage, 'Manual'))
@@ -266,7 +300,7 @@ def main(argv):
 				return 1
 			print('added the manual (%d files)' % len(os.listdir(os.path.join(stage, 'Manual'))))
 		else:
-			print('no manual in this branch (docs\\manual\\%s)' % edition)
+			print('no manual in this branch (docs\\manual\\%s)' % os.path.basename(manual))
 
 		readme = os.path.join(repo, 'docs', 'package', mod_name, 'README_%s.txt' % edition)
 		if not os.path.isfile(readme):

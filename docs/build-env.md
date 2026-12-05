@@ -27,6 +27,16 @@ CLAUDE.md の「ビルド」「配置」の補足。ビルドや配置で困っ�
 - 英語版の Python は git に入れず、配布物を作るときに生成する。この Mod が足した行は囲みの外にあるので、そのまま残る
 - 未確認: 英語版 3.19 の元ファイルが、囲み以外の部分でも日本語版と違うかどうか（英語版のファイルがないと確かめられない）。英語版 exe での動作確認は、英語版の環境かテスターが必要
 
+## Steam 版 + 非公式日本語化パッチ（2026-12-05 に確認）
+
+Steam 版（英語）に Civ4 Multi Wiki の日本語化パッチ（for Steam 1.0.7）を入れた環境向けの配布物は `python -I tools\package.py ja-steam OUT.zip`（先に `build.bat en`）。README は `docs\package\<MODNAME>\README_ja-steam.txt`。
+
+- パッチは正規の exe を変えず、`Civ4BeyondSword_japan.exe` と `Beyond the Sword(J)`・`Warlords(J)`（シンボリックリンク）を足す。`Assets\CvGameCoreDLL.dll` は変えない
+- フォント（`GameFont*.tga`）は日本語版と同一。英語版のフォントを持つ Mod を入れると、都市画面などのアイコンが消える
+- 日本語の文章は `<French>` に入っている（ゲームの言語はフランス語、ini は `Language = 1`）。`<Japanese>` は読まれない
+- そのため配布物は、日本語版の Python とフォント、英語版 DLL（`Release_en`）、`<French>` を同じ項目の `<Japanese>` に差し替えたテキスト（`package.py` の `french_from_japanese`）の組み合わせ。マニュアルは日本語版
+- 起動確認は `tools\launch.ps1 -EnglishBts "<Steam の Beyond the Sword>" -ExeName Civ4BeyondSword_japan.exe`。設定・ログ・キャッシュは `My Games\beyond the sword`（英語版と同じ）
+
 ## check_refs.ps1
 
 build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.bat deploy` では実行しない）。エラーがあっても配置は続け、終了コードも変えない。
