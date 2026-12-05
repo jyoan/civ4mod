@@ -2586,7 +2586,7 @@
 			<PyOnBeginTurn>treatyZoneTurn(pPlayer, eTrait, 1, 'PROJECT_TORDESILLAS')</PyOnBeginTurn>
 			<PyOnCityFounded>pCity.isCapital() and createUnits(pPlayer, 'UNITCLASS_SCOUT', 1, pCity.plot())</PyOnCityFounded>
 			<PyOnProjectBuilt>eProject == gc.getInfoTypeForString('PROJECT_TORDESILLAS') and chooseTreatyZone(pPlayer, eTrait)</PyOnProjectBuilt>
-			<PyOnOtherCityFounded>offerTreatyTerms(pPlayer, eTrait, pCity, scaleBySpeed(25 * (gc.getPlayer(pCity.getOwner()).getCurrentEra() + 1) * pCity.getPopulation(), 'Train'), 'BUILDINGCLASS_TORDESILLAS_VIOLATION')</PyOnOtherCityFounded>
+			<PyOnOtherCityFounded>offerTreatyTerms(pPlayer, eTrait, pCity, treatyTermsGold(pCity, 25), 'BUILDINGCLASS_TORDESILLAS_VIOLATION')</PyOnOtherCityFounded>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_GOLDEN_PILGRIMAGE</Type>
@@ -3345,7 +3345,7 @@
 				<iNewWorldCityPopulation>1</iNewWorldCityPopulation>
 				<iOverseasCityPopulation>1</iOverseasCityPopulation>
 			</Regions>
-			<PyOnCityFounded>[isCoastalCity(pCity) and (isOverseasCity(pCity) or isNewWorldCity(pCity)) and addBuilding(pCity, 'BUILDINGCLASS_LIGHTHOUSE'), isCoastalCity(pCity) and isNewWorldCity(pCity) and addBuilding(pCity, 'BUILDINGCLASS_HARBOR')]</PyOnCityFounded>
+			<PyOnCityFounded>addColonyBuildings(pCity, ['BUILDINGCLASS_LIGHTHOUSE'], ['BUILDINGCLASS_HARBOR'], True)</PyOnCityFounded>
 			<PyOnCircumnavigated>iOrder == 1 and startGoldenAge(pPlayer)</PyOnCircumnavigated>
 		</TraitInfo>
 		<TraitInfo>
@@ -3562,7 +3562,7 @@
 			<LockedImprovements>
 				<ImprovementType>IMPROVEMENT_WORKSHOP</ImprovementType>
 			</LockedImprovements>
-			<PyOnImprovementChanged>(lambda pPlayer, pPlot, eOld, iGold, iHammers: (gainGold(pPlayer, iGold), iGold &gt; 0 and showMessage(pPlayer, 'TXT_KEY_PEOPLES_COMMUNE_GOLD', (infoDescription('Improvement', eOld), iGold)), gainImprovementProduction(pPlot.getWorkingCity(), iHammers), iHammers &gt; 0 and not pPlot.getWorkingCity().isNone() and showMessage(pPlayer, 'TXT_KEY_PEOPLES_COMMUNE_PRODUCTION', (cityName(pPlot.getWorkingCity()), iHammers))))(pPlayer, pPlot, eOld, greatMerchantTradeGold(5) * improvementReplacedValue(eOld, eNew, 'IMPROVEMENT_WORKSHOP', {'IMPROVEMENT_TOWN': 100, 'IMPROVEMENT_VILLAGE': 40, 'IMPROVEMENT_HAMLET': 15, 'IMPROVEMENT_COTTAGE': 5}) / 400, improvementReplacedValue(eOld, eNew, 'IMPROVEMENT_WORKSHOP', {'IMPROVEMENT_FARM': scaleBySpeed(30, 'Train')}))</PyOnImprovementChanged>
+			<PyOnImprovementChanged>rewardImprovementReplaced(pPlayer, pPlot, eOld, eNew, 'IMPROVEMENT_WORKSHOP', {'IMPROVEMENT_TOWN': 100, 'IMPROVEMENT_VILLAGE': 40, 'IMPROVEMENT_HAMLET': 15, 'IMPROVEMENT_COTTAGE': 5}, {'IMPROVEMENT_FARM': 30}, 'TXT_KEY_PEOPLES_COMMUNE_GOLD', 'TXT_KEY_PEOPLES_COMMUNE_PRODUCTION')</PyOnImprovementChanged>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_TWELVE_PALADINS</Type>
