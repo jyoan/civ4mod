@@ -3738,7 +3738,7 @@
 			<iCityRadiusChange>2</iCityRadiusChange>
 			<bOneCityChallenge>1</bOneCityChallenge>
 			<iCultureRangeChange>2</iCultureRangeChange>
-			<PyOnCityFounded>pPlayer.getNumCities() == 1 and not CyGame().isReligionFounded(gc.getInfoTypeForString('RELIGION_CHRISTIANITY')) and pPlayer.foundReligion(gc.getInfoTypeForString('RELIGION_CHRISTIANITY'), gc.getInfoTypeForString('RELIGION_CHRISTIANITY'), True)</PyOnCityFounded>
+			<PyOnCityFounded>foundReligionInFirstCity(pPlayer, 'RELIGION_CHRISTIANITY')</PyOnCityFounded>
 		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

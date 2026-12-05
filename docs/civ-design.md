@@ -644,7 +644,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_LAST_PROPHET`（最後の預言者、短縮名「預言者」） | アラブの文明の志向（`TRAIT_BEDOUIN` の置き換え。ベドウィンの志向は XML に残し、誰も持たない）。`bClaimLastReligion` 1、`PyOnLastReligionClaimed` で聖地に大預言者 1 人 |
 | `CIVILIZATION_VATICAN`（バチカン市国） | 新しい文明（2026-12-05。神聖ローマの複製）。初期技術は神秘主義・狩猟、色は `PLAYERCOLOR_LIGHT_YELLOW`、固有ユニットなし、都市名はバチカン・アヴィニョン・ラヴェンナ・ボローニャ・ペルージャ・アンコーナ。旗と絵は仮に神聖ローマ |
 | `LEADER_INNOCENT`（インノケンティウス3世） | バチカンの指導者。性格はガンジーの複製、外交の音楽はシャルルマーニュ、絵は仮にシャルルマーニュ。好きな宗教はキリスト教、好きな社会制度は神権政治。指導者の志向はまだない |
-| `TRAIT_HOLY_SEE`（聖座、短縮名「聖座」） | バチカンの文明の志向。`bOneCityChallenge`、`iCityRadiusChange` 2・`iCultureRangeChange` 2、`iBonusStackLimit` 2、`iMaxNationalWondersPerCityForOCC` -1、`PyOnCityFounded` で最初の都市にキリスト教を創始（`foundReligion` の枠もキリスト教。すでに創始されていれば何もしない） |
+| `TRAIT_HOLY_SEE`（聖座、短縮名「聖座」） | バチカンの文明の志向。`bOneCityChallenge`、`iCityRadiusChange` 2・`iCultureRangeChange` 2、`iBonusStackLimit` 2、`iMaxNationalWondersPerCityForOCC` -1、`PyOnCityFounded` の `foundReligionInFirstCity(pPlayer, 'RELIGION_CHRISTIANITY')` で最初の都市にキリスト教を創始 |
 | `BUILDING_VATICAN`（バチカン） | バチカンの固有の使徒宮殿（使徒宮殿の複製で `PrereqTech` NONE） |
 
 ## 確認の記録
