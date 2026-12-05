@@ -237,3 +237,4 @@
 - 2026-12-03: 英語版（Steam の BtS 3.19）で `build.bat en` の DLL・`make_english.py` で変換した Python・`make_english_font.py` のフォントを入れた Mod（`tools\deploy_english.py` で配置）が、エラーなしで起動して動くことを確認した（日本語版と英語版で、置き換えている XML・流用画像は同一、違うのはフォントだけ）
 - 2026-12-04: `tools\package.py en` で作った master（Trait_Workshop）の配布用 zip を英語版（Steam）の Mods に展開して起動し、エラーなしで動くことを確認した（Mod にフォントが無いときは英語版のフォントをそのまま使う）
 - 2026-12-05: 都市圏の半径の上限 4（`TRAIT_TEST` の `iCityRadiusChange` 2・`iCultureRangeChange` 2）で、4 周目のタイルが都市圏に入り産出が表示されることを確認。都市画面のカメラは `CAMERA_CITY_ZOOM_IN_DISTANCE_RADIUS_4` 6050 で、上の行が半分見切れるが遊べる範囲（6500 は引きすぎで地図がぼやける）
+- 2026-12-05: 志向の `iBonusStackLimit`（`TRAIT_TEST` 2。同じ資源 2 つで幸福の内訳の「資源（志向）により」が増える）と `bOneCityChallenge`（`CIVIC_TEST_ONE_CITY` の採用中に開拓者が作れず建設できない、占領した都市が破壊される、やめると戻る）を確認

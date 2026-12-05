@@ -2430,6 +2430,16 @@ int CyPlayer::getMaxNationalWondersPerCity()
 	return m_pPlayer ? m_pPlayer->getMaxNationalWondersPerCity() : -1;
 }
 
+bool CyPlayer::isOneCityChallenge()
+{
+	return m_pPlayer ? m_pPlayer->isOneCityChallenge() : false;
+}
+
+int CyPlayer::getBonusStackLimit()
+{
+	return m_pPlayer ? m_pPlayer->getBonusStackLimit() : 0;
+}
+
 bool CyPlayer::isHumanCanBeVassal()
 {
 	return m_pPlayer ? m_pPlayer->isHumanCanBeVassal() : false;

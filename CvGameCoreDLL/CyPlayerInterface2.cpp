@@ -225,5 +225,7 @@ void CyPlayerPythonInterface2(python::class_<CyPlayer>& x)
 		.def("getWarWearinessAngerPercentAgainst", &CyPlayer::getWarWearinessAngerPercentAgainst, "int (int ePlayer) - percent of unhappiness the war weariness against ePlayer would cause, before the war weariness modifiers of this player (added by this mod)")
 		.def("isCorporationTraitAllowed", &CyPlayer::isCorporationTraitAllowed, "bool (int eCorporation) - PrereqOrTraits of the corporation: empty, or the player has one of the traits (added by this mod)")
 		.def("isNoAnarchyCivic", &CyPlayer::isNoAnarchyCivic, "bool (int eCivic) - NoAnarchyCivics of the traits: changing to the civic causes no anarchy (added by this mod)")
+		.def("isOneCityChallenge", &CyPlayer::isOneCityChallenge, "bool () - plays the One-City Challenge: a human player with the game option, or bOneCityChallenge of the traits (added by this mod)")
+		.def("getBonusStackLimit", &CyPlayer::getBonusStackLimit, "int () - iBonusStackLimit of the traits: copies of a bonus whose happiness and health count, -1 every copy, 0 not set (added by this mod)")
 		;
 }

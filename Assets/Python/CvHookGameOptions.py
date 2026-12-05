@@ -16,7 +16,8 @@ gc = CyGlobalContext()
 ## Game options turned on by a trait (forceGameOption)
 
 # The game options that forceGameOption turns on. The game checks them each time they matter, so they work when they are
-# turned on at the start of the game (PyOnGameStart). ONE_CITY_CHALLENGE works only for the human players, as always.
+# turned on at the start of the game (PyOnGameStart). ONE_CITY_CHALLENGE works only for the human players, as always
+# (bOneCityChallenge of the traits makes one player, AI or human, play it).
 # ALWAYS_WAR and ALWAYS_WAR_AI declare the wars when the teams meet (the wars of CvGame::initDiplomacy are already past).
 FORCEABLE_GAME_OPTIONS = [
 	'GAMEOPTION_NO_CITY_RAZING',

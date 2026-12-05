@@ -66,6 +66,33 @@
 		<Japanese>[ICON_BULLET]&#24314;&#35373;&#12391;&#12365;&#12427;&#37117;&#24066;&#12399; %d1 &#37117;&#24066;&#12414;&#12391;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_ONE_CITY_CHALLENGE</Tag>
+		<English>[ICON_BULLET]One-City Challenge (also for the AI): cannot found or receive more cities, captured cities are razed</English>
+		<French>[ICON_BULLET]One-City Challenge (also for the AI): cannot found or receive more cities, captured cities are razed</French>
+		<German>[ICON_BULLET]One-City Challenge (also for the AI): cannot found or receive more cities, captured cities are razed</German>
+		<Italian>[ICON_BULLET]One-City Challenge (also for the AI): cannot found or receive more cities, captured cities are razed</Italian>
+		<Spanish>[ICON_BULLET]One-City Challenge (also for the AI): cannot found or receive more cities, captured cities are razed</Spanish>
+		<Japanese>[ICON_BULLET]1&#12388;&#12398;&#37117;&#24066;&#12391;&#12481;&#12515;&#12524;&#12531;&#12472;&#65288;AI &#12418;&#65289;: 2 &#12388;&#30446;&#12398;&#37117;&#24066;&#12434;&#24314;&#35373;&#12539;&#35698;&#21463;&#12391;&#12365;&#12378;&#12289;&#21344;&#38936;&#12375;&#12383;&#37117;&#24066;&#12399;&#30772;&#22730;&#12373;&#12428;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BONUS_STACK_LIMIT</Tag>
+		<English>[ICON_BULLET]The [ICON_HAPPY] and [ICON_HEALTHY] of a resource count for up to %d1 copies</English>
+		<French>[ICON_BULLET]The [ICON_HAPPY] and [ICON_HEALTHY] of a resource count for up to %d1 copies</French>
+		<German>[ICON_BULLET]The [ICON_HAPPY] and [ICON_HEALTHY] of a resource count for up to %d1 copies</German>
+		<Italian>[ICON_BULLET]The [ICON_HAPPY] and [ICON_HEALTHY] of a resource count for up to %d1 copies</Italian>
+		<Spanish>[ICON_BULLET]The [ICON_HAPPY] and [ICON_HEALTHY] of a resource count for up to %d1 copies</Spanish>
+		<Japanese>[ICON_BULLET]&#21516;&#12376;&#36039;&#28304;&#12398;[ICON_HAPPY]&#12392;[ICON_HEALTHY]&#12434; %d1 &#20491;&#12414;&#12391;&#37325;&#12397;&#12390;&#25968;&#12360;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BONUS_STACK_NO_LIMIT</Tag>
+		<English>[ICON_BULLET]The [ICON_HAPPY] and [ICON_HEALTHY] of a resource count for every copy</English>
+		<French>[ICON_BULLET]The [ICON_HAPPY] and [ICON_HEALTHY] of a resource count for every copy</French>
+		<German>[ICON_BULLET]The [ICON_HAPPY] and [ICON_HEALTHY] of a resource count for every copy</German>
+		<Italian>[ICON_BULLET]The [ICON_HAPPY] and [ICON_HEALTHY] of a resource count for every copy</Italian>
+		<Spanish>[ICON_BULLET]The [ICON_HAPPY] and [ICON_HEALTHY] of a resource count for every copy</Spanish>
+		<Japanese>[ICON_BULLET]&#21516;&#12376;&#36039;&#28304;&#12398;[ICON_HAPPY]&#12392;[ICON_HEALTHY]&#12434;&#25345;&#12387;&#12390;&#12356;&#12427;&#25968;&#12384;&#12369;&#37325;&#12397;&#12390;&#25968;&#12360;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_MAX_CITIES_MAP</Tag>
 		<English>[ICON_BULLET]Can found up to %d1 [NUM1:city:cities] (depends on the map size)</English>
 		<French>[ICON_BULLET]Can found up to %d1 [NUM1:city:cities] (depends on the map size)</French>

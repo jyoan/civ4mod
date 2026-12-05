@@ -33,7 +33,7 @@ def canTriggerBlessedSea(argsList):
 	kTriggeredData = argsList[0]
 	map = gc.getMap()
 		
-	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_ONE_CITY_CHALLENGE) and gc.getPlayer(kTriggeredData.ePlayer).isHuman():
+	if gc.getPlayer(kTriggeredData.ePlayer).isOneCityChallenge():
 		return false
 
 	iMapMinLandmass = 2 * gc.getWorldInfo(map.getWorldSize()).getDefaultPlayers()
@@ -166,7 +166,7 @@ def canTriggerHolyMountain(argsList):
 	kTriggeredData = argsList[0]
 	map = gc.getMap()
 	
-	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_ONE_CITY_CHALLENGE) and gc.getPlayer(kTriggeredData.ePlayer).isHuman():
+	if gc.getPlayer(kTriggeredData.ePlayer).isOneCityChallenge():
 		return false
 
 	plot = gc.getMap().plot(kTriggeredData.iPlotX, kTriggeredData.iPlotY)
@@ -2396,7 +2396,7 @@ def canTriggerTea(argsList):
 def canTriggerHorseWhispering(argsList):
 	kTriggeredData = argsList[0]
 
-	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_ONE_CITY_CHALLENGE) and gc.getPlayer(kTriggeredData.ePlayer).isHuman():
+	if gc.getPlayer(kTriggeredData.ePlayer).isOneCityChallenge():
 		return false
 	
 	return true
@@ -2468,7 +2468,7 @@ def canTriggerHarbormaster(argsList):
 	trigger = gc.getEventTriggerInfo(kTriggeredData.eTrigger)
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
-	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_ONE_CITY_CHALLENGE) and gc.getPlayer(kTriggeredData.ePlayer).isHuman():
+	if gc.getPlayer(kTriggeredData.ePlayer).isOneCityChallenge():
 		return false
 
 	map = gc.getMap()
@@ -2508,7 +2508,7 @@ def canTriggerHarbormasterDone(argsList):
 def canTriggerClassicLiterature(argsList):
 	kTriggeredData = argsList[0]
 	
-	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_ONE_CITY_CHALLENGE) and gc.getPlayer(kTriggeredData.ePlayer).isHuman():
+	if gc.getPlayer(kTriggeredData.ePlayer).isOneCityChallenge():
 		return false
 
 	return true
@@ -2631,7 +2631,7 @@ def applyClassicLiteratureDone3(argsList):
 def canTriggerMasterBlacksmith(argsList):
 	kTriggeredData = argsList[0]
 	
-	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_ONE_CITY_CHALLENGE) and gc.getPlayer(kTriggeredData.ePlayer).isHuman():
+	if gc.getPlayer(kTriggeredData.ePlayer).isOneCityChallenge():
 		return false
 
 	return true
@@ -2738,7 +2738,7 @@ def canApplyMasterBlacksmithDone3(argsList):
 def canTriggerBestDefense(argsList):
 	kTriggeredData = argsList[0]
 	
-	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_ONE_CITY_CHALLENGE) and gc.getPlayer(kTriggeredData.ePlayer).isHuman():
+	if gc.getPlayer(kTriggeredData.ePlayer).isOneCityChallenge():
 		return false
 
 	return true
@@ -2807,7 +2807,7 @@ def canApplyBestDefenseDone3(argsList):
 def canTriggerSportsLeague(argsList):
 	kTriggeredData = argsList[0]
 	
-	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_ONE_CITY_CHALLENGE) and gc.getPlayer(kTriggeredData.ePlayer).isHuman():
+	if gc.getPlayer(kTriggeredData.ePlayer).isOneCityChallenge():
 		return false
 
 	return true
@@ -2860,7 +2860,7 @@ def canTriggerCrusade(argsList):
 	otherPlayer = gc.getPlayer(kTriggeredData.eOtherPlayer)
 	holyCity = gc.getGame().getHolyCity(kTriggeredData.eReligion)
 
-	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_ONE_CITY_CHALLENGE) and gc.getPlayer(kTriggeredData.ePlayer).isHuman():
+	if gc.getPlayer(kTriggeredData.ePlayer).isOneCityChallenge():
 		return false
 
 	if holyCity.getOwner() != kTriggeredData.eOtherPlayer:
@@ -3801,7 +3801,7 @@ def canTriggerHostileTakeover(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
-	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_ONE_CITY_CHALLENGE) and gc.getPlayer(kTriggeredData.ePlayer).isHuman():
+	if gc.getPlayer(kTriggeredData.ePlayer).isOneCityChallenge():
 		return false
 
 	city = gc.getGame().getHeadquarters(kTriggeredData.eCorporation)

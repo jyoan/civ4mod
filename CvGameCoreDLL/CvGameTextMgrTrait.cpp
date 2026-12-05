@@ -424,6 +424,9 @@ void CvGameTextMgr::parseTraitCityFoundingEffects(CvWStringBuffer& szHelpString,
 		appendTraitLine(szHelpString, gDLL->getText(((kTrait.getMaxCitiesPercent() != 0) ? "TXT_KEY_TRAIT_MAX_CITIES_MAP" : "TXT_KEY_TRAIT_MAX_CITIES"), kTrait.getMaxCitiesLimit(GC.getMapINLINE().getWorldSize())));
 	}
 
+	// bOneCityChallenge: "One-City Challenge (also for the AI)"
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_ONE_CITY_CHALLENGE", kTrait.isOneCityChallenge());
+
 	appendTraitValueLine(szHelpString, "TXT_KEY_NEW_CITY_POPULATION", kTrait.getNewCityPopulation());
 
 	// Regions (added by this mod)
@@ -1552,6 +1555,16 @@ void CvGameTextMgr::parseTraitCounterpartEffects(CvWStringBuffer& szHelpString, 
 			setListHelp(szHelpString, szFirstBuffer, szText, L", ", (iValue != iLast));
 			iLast = iValue;
 		}
+	}
+
+	// iBonusStackLimit: "The happiness and health of a resource count for up to 2 copies"
+	if (kTrait.getBonusStackLimit() == -1)
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_BONUS_STACK_NO_LIMIT"));
+	}
+	else if (kTrait.getBonusStackLimit() > 1)
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_BONUS_STACK_LIMIT", kTrait.getBonusStackLimit()));
 	}
 
 	// Trade routes and defense: the building text keys

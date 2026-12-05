@@ -5061,6 +5061,7 @@ public:
 	int getMaxCities() const;					// Exposed to Python
 	int getMaxCitiesPercent() const;			// Exposed to Python
 	int getMaxCitiesLimit(WorldSizeTypes eWorldSize) const;	// Exposed to Python
+	bool isOneCityChallenge() const;	// Exposed to Python (added by this mod)
 	int getSummonDuration() const;				// Exposed to Python
 	// Civ5 abilities (added by this mod)
 	int getGoldenAgeModifier() const;				// Exposed to Python
@@ -5302,6 +5303,7 @@ public:
 	int getBonusHappinessChange(int iBonus) const;	// Exposed to Python
 	int getBonusHealthChange(int iBonus) const;		// Exposed to Python
 	bool isAnyBonusHappinessOrHealthChange() const;
+	int getBonusStackLimit() const;	// Exposed to Python (added by this mod)
 	bool isTerrainTrade(int iTerrain) const;	// Exposed to Python (added by this mod)
 	int getCapitalTerrainYieldPercent(int iTerrain, int iYield) const;	// Exposed to Python (added by this mod)
 	bool isAnyCapitalTerrainYieldPercent() const;
@@ -5503,6 +5505,8 @@ protected:
 	int m_iCityRadiusCultureLevel;
 	int m_iMaxCities;
 	int m_iMaxCitiesPercent;
+	bool m_bOneCityChallenge;	// added by this mod
+	int m_iBonusStackLimit;	// added by this mod: 0 = not set, -1 = no limit
 	int m_iSummonDuration;
 	int m_iGoldenAgeModifier;
 	int m_iGoldenAgeGreatPeopleRateModifier;

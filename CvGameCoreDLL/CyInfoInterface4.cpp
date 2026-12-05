@@ -155,6 +155,8 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("getFoodKept", &CvTraitInfo::getFoodKept, "int ()")
 		.def("isNoUnhealthyPopulation", &CvTraitInfo::isNoUnhealthyPopulation, "bool ()")
 		.def("isBuildingOnlyHealthy", &CvTraitInfo::isBuildingOnlyHealthy, "bool ()")
+		.def("isOneCityChallenge", &CvTraitInfo::isOneCityChallenge, "bool ()")
+		.def("getBonusStackLimit", &CvTraitInfo::getBonusStackLimit, "int ()")
 		.def("getBaseFreeUnits", &CvTraitInfo::getBaseFreeUnits, "int ()")
 		.def("getBaseFreeMilitaryUnits", &CvTraitInfo::getBaseFreeMilitaryUnits, "int ()")
 		.def("getFreeUnitsPopulationPercent", &CvTraitInfo::getFreeUnitsPopulationPercent, "int ()")

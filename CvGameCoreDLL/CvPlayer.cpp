@@ -1070,7 +1070,7 @@ void CvPlayer::addFreeUnit(UnitTypes eUnit, UnitAITypes eUnitAI)
 	int iRandOffset;
 	int iI;
 
-	if (GC.getGameINLINE().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && isHuman())
+	if (isOneCityChallenge())
 	{
 		if ((eUnitAI == UNITAI_SETTLE) || (GC.getUnitInfo(eUnit).getDefaultUnitAIType() == UNITAI_SETTLE))
 		{
@@ -4739,7 +4739,7 @@ bool CvPlayer::canTradeWith(PlayerTypes eWhoTo) const
 
 bool CvPlayer::canReceiveTradeCity() const
 {
-	if (GC.getGameINLINE().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && isHuman())
+	if (isOneCityChallenge())
 	{
 		return false;
 	}
@@ -5617,7 +5617,7 @@ bool CvPlayer::canReceiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit) 
 			}
 		}
 
-		if (GC.getGameINLINE().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && isHuman())
+		if (isOneCityChallenge())
 		{
 			if (GC.getUnitInfo(eUnit).isFound())
 			{
@@ -6083,7 +6083,7 @@ bool CvPlayer::canFound(int iX, int iY, bool bTestVisible) const
 
 	if (GC.getGameINLINE().isFinalInitialized())
 	{
-		if (GC.getGameINLINE().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && isHuman())
+		if (isOneCityChallenge())
 		{
 			if (getNumCities() > 0)
 			{
@@ -6889,7 +6889,7 @@ bool CvPlayer::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool
 		}
 	}
 
-	if (GC.getGameINLINE().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && isHuman())
+	if (isOneCityChallenge())
 	{
 		if (GC.getUnitInfo(eUnit).isFound())
 		{
@@ -7647,7 +7647,7 @@ int CvPlayer::getBuildingClassPrereqBuilding(BuildingTypes eBuilding, BuildingCl
 		iPrereqs *= (getBuildingClassCount((BuildingClassTypes)(GC.getBuildingInfo(eBuilding).getBuildingClassType())) + iExtra + 1);
 	}
 
-	if (GC.getGameINLINE().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && isHuman())
+	if (isOneCityChallenge())
 	{
 		iPrereqs = std::min(1, iPrereqs);
 	}

@@ -265,6 +265,18 @@
 - 資源は志向より後に読み込まれるので `readPass3()` で番号に変える。
 - 説明文は建物の `TXT_KEY_BUILDING_HEALTH_HAPPINESS_CHANGE`
 
+## `TraitInfo/iBonusStackLimit`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-05（バチカンの案）。同じ資源を複数持つ都市で、その資源の幸福・衛生を持っている数だけ重ねて数える。値はその上限の数（2 なら 2 個分まで）。-1 で上限なし、0 は指定なし（BtS どおり 1 個分）。
+- 2 個目以降も 1 個分の値をまるごと数える: 資源そのもの、建物の `BonusHappinessChanges` / `BonusHealthChanges`、志向の `BonusHappinessChanges` / `BonusHealthChanges`（`CvCity::getBonusHappiness` / `getBonusHealth`）。
+- 数は都市が使える数（`getNumBonuses`。交易網の中の数、輸入・企業の分も含む）。
+- `bModifierPerBonus` の資源は対象外（もともと 1 個ごとに数える）。
+- 重ねた分は志向の `BonusHappinessChanges` の合計（`CvCity::getTraitBonusHappiness` / `getTraitBonusHealth`）に入れ、幸福・衛生の内訳の「資源（志向）により」の行に出る。そのつど計算するのでセーブは変わらない。
+- 複数の志向が持つときは最も緩いもの（-1 が優先。`CvPlayer::getBonusStackLimit()`）。
+- 説明文は `TXT_KEY_TRAIT_BONUS_STACK_LIMIT`（「同じ資源の[幸福]と[衛生]を 2 個まで重ねて数える」）、-1 は `TXT_KEY_TRAIT_BONUS_STACK_NO_LIMIT`
+- Python は `CyPlayer.getBonusStackLimit()`
+
 ## `TraitInfo/iStateReligionGreatPeopleRateModifier`、`iStateReligionUnitProductionModifier`、`iStateReligionBuildingProductionModifier`、`iStateReligionFreeExperience`
 
 - ファイル: `CIV4TraitInfos.xml`

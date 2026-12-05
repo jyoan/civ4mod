@@ -1479,4 +1479,31 @@
 		<Spanish>Test Civic (Feature Routes)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#26862;&#12398;&#36947;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_ONE_CITY</Tag>
+		<English>Test Trait (One City)</English>
+		<French>Test Trait (One City)</French>
+		<German>Test Trait (One City)</German>
+		<Italian>Test Trait (One City)</Italian>
+		<Spanish>Test Trait (One City)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;1&#37117;&#24066;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_ONE_CITY_SHORT</Tag>
+		<English>OCC</English>
+		<French>OCC</French>
+		<German>OCC</German>
+		<Italian>OCC</Italian>
+		<Spanish>OCC</Spanish>
+		<Japanese>&#19968;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_ONE_CITY</Tag>
+		<English>Test Civic (One City)</English>
+		<French>Test Civic (One City)</French>
+		<German>Test Civic (One City)</German>
+		<Italian>Test Civic (One City)</Italian>
+		<Spanish>Test Civic (One City)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;1&#37117;&#24066;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

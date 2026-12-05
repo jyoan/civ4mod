@@ -3885,13 +3885,55 @@ int CvPlayer::getStartBiasTerrain(TerrainTypes eTerrain) const
 	return iBias + sumTraitValues(&CvTraitInfo::getStartBiasTerrain, eTerrain);
 }
 
+// The player plays the One-City Challenge (added by this mod): a human player in a game with the option, or any player with
+// bOneCityChallenge of the traits. Replaces the checks of the option and isHuman everywhere
+bool CvPlayer::isOneCityChallenge() const
+{
+	if (GC.getGameINLINE().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && isHuman())
+	{
+		return true;
+	}
+
+	return hasTraitFlag(&CvTraitInfo::isOneCityChallenge);
+}
+
+// iBonusStackLimit of the traits (added by this mod): the most copies of a bonus whose happiness and health count in a city.
+// With several traits, the loosest wins (-1 over any number). 0: not set
+int CvPlayer::getBonusStackLimit() const
+{
+	int iMax = 0;
+	int iValue;
+	int iI;
+
+	if (getLeaderType() == NO_LEADER)
+	{
+		return 0;
+	}
+
+	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	{
+		iValue = GC.getTraitInfo((TraitTypes)iI).getBonusStackLimit();
+		if (iValue != 0 && hasTrait((TraitTypes)iI))
+		{
+			if (iValue == -1)
+			{
+				return -1;
+			}
+
+			iMax = std::max(iMax, iValue);
+		}
+	}
+
+	return iMax;
+}
+
 // The max number of national wonders in a city of the player, -1 for no limit (added by this mod; was in
 // CvCity::isNationalWondersMaxed). MAX_NATIONAL_WONDERS_PER_CITY of GlobalDefines, or MAX_NATIONAL_WONDERS_PER_CITY_FOR_OCC for a
-// human player in a One-City Challenge game. iMaxNationalWondersPerCity (ForOCC) of the traits replaces the define; with several
+// player in the One-City Challenge (isOneCityChallenge). iMaxNationalWondersPerCity (ForOCC) of the traits replaces the define; with several
 // traits, the loosest wins (-1 over any number). 0 in a trait: not set
 int CvPlayer::getMaxNationalWondersPerCity() const
 {
-	bool bOCC = (GC.getGameINLINE().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && isHuman());
+	bool bOCC = isOneCityChallenge();
 	int iMax = 0;
 	int iValue;
 	int iI;

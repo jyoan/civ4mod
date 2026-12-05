@@ -1943,7 +1943,7 @@ UnitTypes CvCity::allUpgradesAvailable(UnitTypes eUnit, int iUpgradeCount) const
 
 bool CvCity::isWorldWondersMaxed() const
 {
-	if (GC.getGameINLINE().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && isHuman())
+	if (GET_PLAYER(getOwnerINLINE()).isOneCityChallenge())
 	{
 		return false;
 	}
@@ -1964,7 +1964,7 @@ bool CvCity::isWorldWondersMaxed() const
 
 bool CvCity::isTeamWondersMaxed() const
 {
-	if (GC.getGameINLINE().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && isHuman())
+	if (GET_PLAYER(getOwnerINLINE()).isOneCityChallenge())
 	{
 		return false;
 	}
@@ -2004,7 +2004,7 @@ bool CvCity::isNationalWondersMaxed() const
 
 bool CvCity::isBuildingsMaxed() const
 {
-	if (GC.getGameINLINE().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && isHuman())
+	if (GET_PLAYER(getOwnerINLINE()).isOneCityChallenge())
 	{
 		return false;
 	}
@@ -5154,15 +5154,21 @@ int CvCity::getTraitReligionHealth() const
 }
 
 // The sum of BonusHappinessChanges (BonusHealthChanges) of the traits of the owner over the bonuses the city has (added by
-// this mod). bGood: the bonuses whose value is positive, else the negative ones, as the buildings in processBonus
-static int getTraitBonusTotal(const CvCity* pCity, int (CvPlayer::*pfValue)(BonusTypes) const, bool bGood)
+// this mod). bGood: the bonuses whose value is positive, else the negative ones, as the buildings in processBonus.
+// With iBonusStackLimit of the traits, the copies after the first also count with their whole value (pfCityValue: the
+// bonus, the buildings and the traits), up to the limit. Not the bonuses with bModifierPerBonus: processBonus already
+// counts every copy of them
+static int getTraitBonusTotal(const CvCity* pCity, int (CvPlayer::*pfValue)(BonusTypes) const, int (CvCity::*pfCityValue)(BonusTypes) const, bool bGood)
 {
 	const CvPlayer& kOwner = GET_PLAYER(pCity->getOwnerINLINE());
+	bool bAnyTraitValue = kOwner.isAnyTraitBonusHappinessOrHealth();
+	int iStackLimit = kOwner.getBonusStackLimit();
 	int iTotal = 0;
 	int iValue;
+	int iCopies;
 	int iI;
 
-	if (!kOwner.isAnyTraitBonusHappinessOrHealth())
+	if (!bAnyTraitValue && iStackLimit == 0)
 	{
 		return 0;
 	}
@@ -5171,7 +5177,22 @@ static int getTraitBonusTotal(const CvCity* pCity, int (CvPlayer::*pfValue)(Bonu
 	{
 		if (pCity->hasBonus((BonusTypes)iI))
 		{
-			iValue = (kOwner.*pfValue)((BonusTypes)iI);
+			iValue = (bAnyTraitValue ? (kOwner.*pfValue)((BonusTypes)iI) : 0);
+
+			if (iStackLimit != 0 && !GC.getBonusInfo((BonusTypes)iI).isModifierPerBonus())
+			{
+				iCopies = pCity->getNumBonuses((BonusTypes)iI);
+				if (iStackLimit > 0)
+				{
+					iCopies = std::min(iCopies, iStackLimit);
+				}
+
+				if (iCopies > 1)
+				{
+					iValue += (iCopies - 1) * (pCity->*pfCityValue)((BonusTypes)iI);
+				}
+			}
+
 			if ((bGood && iValue > 0) || (!bGood && iValue < 0))
 			{
 				iTotal += iValue;
@@ -5184,12 +5205,12 @@ static int getTraitBonusTotal(const CvCity* pCity, int (CvPlayer::*pfValue)(Bonu
 
 int CvCity::getTraitBonusHappiness(bool bGood) const
 {
-	return getTraitBonusTotal(this, &CvPlayer::getTraitBonusHappiness, bGood);
+	return getTraitBonusTotal(this, &CvPlayer::getTraitBonusHappiness, &CvCity::getBonusHappiness, bGood);
 }
 
 int CvCity::getTraitBonusHealth(bool bGood) const
 {
-	return getTraitBonusTotal(this, &CvPlayer::getTraitBonusHealth, bGood);
+	return getTraitBonusTotal(this, &CvPlayer::getTraitBonusHealth, &CvCity::getBonusHealth, bGood);
 }
 
 // YieldChanges, YieldPerReligion, WorldWonderYieldChanges and GlobalWorldWonderYieldChanges of the traits of the owner (added
@@ -10944,6 +10965,13 @@ void CvCity::changeNumBonuses(BonusTypes eIndex, int iChange)
 			updateBuildingChangesForBonus(eIndex);	// added by this mod
 		}
 
+		// iBonusStackLimit of the traits: the happiness and health may change without a change of the effect count
+		if (GET_PLAYER(getOwnerINLINE()).getBonusStackLimit() != 0)
+		{
+			AI_setAssignWorkDirty(true);
+			setInfoDirty(true);
+		}
+
 		if (isCorporationBonus(eIndex))
 		{
 			updateCorporation();
@@ -16413,7 +16441,7 @@ bool CvCity::isAutoRaze() const
 		}
 	}
 
-	if (GC.getGameINLINE().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && isHuman())
+	if (GET_PLAYER(getOwnerINLINE()).isOneCityChallenge())
 	{
 		return true;
 	}

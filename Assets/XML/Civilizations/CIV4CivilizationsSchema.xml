@@ -384,6 +384,7 @@
 	<ElementType name="BonusHealthChanges" content="eltOnly">
 		<element type="BonusHealthChange" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="iBonusStackLimit" content="textOnly" dt:type="int"/>
 	<ElementType name="AngryYieldChanges" content="eltOnly">
 		<element type="iYield" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
@@ -780,6 +781,7 @@
 	<ElementType name="iCityRadiusChange" content="textOnly" dt:type="int"/>
 	<ElementType name="CityRadiusCultureLevel" content="textOnly"/>
 	<ElementType name="iMaxCitiesPercent" content="textOnly" dt:type="int"/>
+	<ElementType name="bOneCityChallenge" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iNewCityPopulation" content="textOnly" dt:type="int"/>
 	<ElementType name="bNewCityStateReligion" content="textOnly" dt:type="boolean"/>
 	<ElementType name="NewCityCultureLevel" content="textOnly"/>
@@ -1451,6 +1453,7 @@
 		<element type="BuildingHealthChanges" minOccurs="0"/>
 		<element type="BonusHappinessChanges" minOccurs="0"/>
 		<element type="BonusHealthChanges" minOccurs="0"/>
+		<element type="iBonusStackLimit" minOccurs="0"/>
 		<element type="AngryYieldChanges" minOccurs="0"/>
 		<element type="AngryCommerceChanges" minOccurs="0"/>
 		<element type="UnhealthyYieldChanges" minOccurs="0"/>
@@ -1539,6 +1542,7 @@
 		<element type="CityRadiusCultureLevel" minOccurs="0"/>
 		<element type="iMaxCities" minOccurs="0"/>
 		<element type="iMaxCitiesPercent" minOccurs="0"/>
+		<element type="bOneCityChallenge" minOccurs="0"/>
 		<element type="iNewCityPopulation" minOccurs="0"/>
 		<element type="bNewCityStateReligion" minOccurs="0"/>
 		<element type="NewCityCultureLevel" minOccurs="0"/>

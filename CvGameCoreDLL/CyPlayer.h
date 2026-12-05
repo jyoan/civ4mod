@@ -541,6 +541,8 @@ public:
 	bool isNoTechCivic(int /*CivicTypes*/ eCivic);	// added by this mod
 	bool isNoAnarchyCivic(int /*CivicTypes*/ eCivic);	// added by this mod
 	int getMaxNationalWondersPerCity();	// added by this mod
+	bool isOneCityChallenge();	// added by this mod
+	int getBonusStackLimit();	// added by this mod
 	bool isHumanCanBeVassal();	// added by this mod
 	bool isConquestLearnUniqueUnits();	// added by this mod
 	bool isConquestLearnUniqueBuildings();	// added by this mod
