@@ -3728,5 +3728,17 @@
 			<Description>TXT_KEY_TRAIT_SAKOKU</Description>
 			<ShortDescription>TXT_KEY_TRAIT_SAKOKU_SHORT</ShortDescription>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_HOLY_SEE</Type>
+			<Description>TXT_KEY_TRAIT_HOLY_SEE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_HOLY_SEE_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_HOLY_SEE_HELP</Help>
+			<iBonusStackLimit>2</iBonusStackLimit>
+			<iMaxNationalWondersPerCityForOCC>-1</iMaxNationalWondersPerCityForOCC>
+			<iCityRadiusChange>2</iCityRadiusChange>
+			<bOneCityChallenge>1</bOneCityChallenge>
+			<iCultureRangeChange>2</iCultureRangeChange>
+			<PyOnCityFounded>pPlayer.getNumCities() == 1 and not CyGame().isReligionFounded(gc.getInfoTypeForString('RELIGION_CHRISTIANITY')) and pPlayer.foundReligion(gc.getInfoTypeForString('RELIGION_CHRISTIANITY'), gc.getInfoTypeForString('RELIGION_CHRISTIANITY'), True)</PyOnCityFounded>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

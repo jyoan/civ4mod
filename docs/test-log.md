@@ -302,3 +302,4 @@
 - 2026-12-05: `tools\package.py ja-steam` で作った Trait_Workshop_Civs の zip（テスト用データを外したもの）を Steam 版（英語）の Mods に展開し、日本語化パッチの `Civ4BeyondSword_japan.exe` で起動して、エラーなし・志向名と説明が日本語・アイコン正常で動くことを確認した（XML キャッシュを消して起動）
 - 2026-12-05: 都市圏の半径の上限 4（`TRAIT_TEST` の `iCityRadiusChange` 2・`iCultureRangeChange` 2）で、4 周目のタイルが都市圏に入り産出が表示されることを確認。都市画面のカメラは `CAMERA_CITY_ZOOM_IN_DISTANCE_RADIUS_4` 6050 で、上の行が半分見切れるが遊べる範囲（6500 は引きすぎで地図がぼやける）
 - 2026-12-05: 志向の `iBonusStackLimit`（`TRAIT_TEST` 2。同じ資源 2 つで幸福の内訳の「資源（志向）により」が増える）と `bOneCityChallenge`（`CIVIC_TEST_ONE_CITY` の採用中に開拓者が作れず建設できない、占領した都市が破壊される、やめると戻る）を確認
+- 2026-12-05: （civ-design）バチカン市国（インノケンティウス3世、志向「聖座」、固有世界遺産バチカン）を確認: 文明選択に出る、最初の都市でキリスト教を創始、開拓者が作れない、都市圏の半径 4、バチカンが神学なしで建てられる

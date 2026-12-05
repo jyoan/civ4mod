@@ -4016,4 +4016,139 @@
 		<Spanish>Greetings, [CT_NAME]. I am [OUR_NAME], lord of [OUR_CIV_SHORT]. This land is held by right of blood and by the sword. I would gladly speak of friendship, so long as it is an honorable one.</Spanish>
 		<Japanese>&#12424;&#12358;&#12371;&#12381;&#12289;[CT_NAME]&#27583;&#12290;&#25105;&#12399;[OUR_NAME]&#12289;[OUR_CIV_SHORT]&#12398;&#38936;&#20027;&#12391;&#12354;&#12427;&#12290;&#12371;&#12398;&#22320;&#12399;&#34880;&#12392;&#21091;&#12395;&#12424;&#12387;&#12390;&#21463;&#12369;&#32153;&#12356;&#12384;&#12418;&#12398;&#12290;&#21517;&#35465;&#12354;&#12427;&#35441;&#12391;&#12354;&#12428;&#12400;&#12289;&#21916;&#12435;&#12391;&#21451;&#35504;&#12434;&#35486;&#12429;&#12358;&#12290;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_VATICAN_DESC</Tag>
+		<English>Vatican City</English>
+		<French>Vatican City</French>
+		<German>Vatican City</German>
+		<Italian>Vatican City</Italian>
+		<Spanish>Vatican City</Spanish>
+		<Japanese>&#12496;&#12481;&#12459;&#12531;&#24066;&#22269;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_VATICAN_SHORT_DESC</Tag>
+		<English>Vatican</English>
+		<French>Vatican</French>
+		<German>Vatican</German>
+		<Italian>Vatican</Italian>
+		<Spanish>Vatican</Spanish>
+		<Japanese>&#12496;&#12481;&#12459;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_VATICAN_ADJECTIVE</Tag>
+		<English>Vatican</English>
+		<French>Vatican</French>
+		<German>Vatican</German>
+		<Italian>Vatican</Italian>
+		<Spanish>Vatican</Spanish>
+		<Japanese>&#12496;&#12481;&#12459;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_VATICAN_PEDIA</Tag>
+		<English>The seat of the Pope, head of the Catholic Church. The smallest state in the world, yet for centuries the popes judged kings, called crusades and wielded excommunication as a weapon.</English>
+		<French>The seat of the Pope, head of the Catholic Church. The smallest state in the world, yet for centuries the popes judged kings, called crusades and wielded excommunication as a weapon.</French>
+		<German>The seat of the Pope, head of the Catholic Church. The smallest state in the world, yet for centuries the popes judged kings, called crusades and wielded excommunication as a weapon.</German>
+		<Italian>The seat of the Pope, head of the Catholic Church. The smallest state in the world, yet for centuries the popes judged kings, called crusades and wielded excommunication as a weapon.</Italian>
+		<Spanish>The seat of the Pope, head of the Catholic Church. The smallest state in the world, yet for centuries the popes judged kings, called crusades and wielded excommunication as a weapon.</Spanish>
+		<Japanese>&#12459;&#12488;&#12522;&#12483;&#12463;&#25945;&#20250;&#12398;&#39318;&#38263;&#12391;&#12354;&#12427;&#25945;&#30343;&#12398;&#24231;&#25152;&#12290;&#19990;&#30028;&#26368;&#23567;&#12398;&#22269;&#23478;&#12384;&#12364;&#12289;&#27508;&#20195;&#12398;&#25945;&#30343;&#12399;&#29579;&#12383;&#12385;&#12434;&#35009;&#12365;&#12289;&#21313;&#23383;&#36557;&#12434;&#21628;&#12403;&#12363;&#12369;&#12289;&#30772;&#38272;&#12434;&#27494;&#22120;&#12392;&#12375;&#12390;&#25391;&#12427;&#12387;&#12390;&#12365;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_INNOCENT</Tag>
+		<English>Innocent III</English>
+		<French>Innocent III</French>
+		<German>Innocent III</German>
+		<Italian>Innocent III</Italian>
+		<Spanish>Innocent III</Spanish>
+		<Japanese>&#12452;&#12531;&#12494;&#12465;&#12531;&#12486;&#12451;&#12454;&#12473;3&#19990;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_INNOCENT_PEDIA</Tag>
+		<English>Pope from 1198 to 1216, at the height of papal power. He likened the pope to the sun and kings to the moon, excommunicated John of England and Philip II of France, called the Fourth Crusade and held the Fourth Lateran Council.</English>
+		<French>Pope from 1198 to 1216, at the height of papal power. He likened the pope to the sun and kings to the moon, excommunicated John of England and Philip II of France, called the Fourth Crusade and held the Fourth Lateran Council.</French>
+		<German>Pope from 1198 to 1216, at the height of papal power. He likened the pope to the sun and kings to the moon, excommunicated John of England and Philip II of France, called the Fourth Crusade and held the Fourth Lateran Council.</German>
+		<Italian>Pope from 1198 to 1216, at the height of papal power. He likened the pope to the sun and kings to the moon, excommunicated John of England and Philip II of France, called the Fourth Crusade and held the Fourth Lateran Council.</Italian>
+		<Spanish>Pope from 1198 to 1216, at the height of papal power. He likened the pope to the sun and kings to the moon, excommunicated John of England and Philip II of France, called the Fourth Crusade and held the Fourth Lateran Council.</Spanish>
+		<Japanese>1198&#24180;&#12363;&#12425;1216&#24180;&#12414;&#12391;&#12398;&#25945;&#30343;&#12391;&#12289;&#25945;&#30343;&#27177;&#12398;&#26368;&#30427;&#26399;&#12434;&#31689;&#12356;&#12383;&#12290;&#12300;&#25945;&#30343;&#12399;&#22826;&#38525;&#12289;&#30343;&#24093;&#12399;&#26376;&#12301;&#12392;&#35500;&#12365;&#12289;&#12452;&#12531;&#12464;&#12521;&#12531;&#12489;&#29579;&#12472;&#12519;&#12531;&#12420;&#12501;&#12521;&#12531;&#12473;&#29579;&#12501;&#12451;&#12522;&#12483;&#12503;2&#19990;&#12434;&#30772;&#38272;&#12375;&#12289;&#31532;4&#22238;&#21313;&#23383;&#36557;&#12434;&#21628;&#12403;&#12363;&#12369;&#12289;&#31532;4&#12521;&#12486;&#12521;&#12494;&#20844;&#20250;&#35696;&#12434;&#38283;&#12356;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_HOLY_SEE</Tag>
+		<English>Holy See</English>
+		<French>Holy See</French>
+		<German>Holy See</German>
+		<Italian>Holy See</Italian>
+		<Spanish>Holy See</Spanish>
+		<Japanese>&#32854;&#24231;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_HOLY_SEE_SHORT</Tag>
+		<English>See</English>
+		<French>See</French>
+		<German>See</German>
+		<Italian>See</Italian>
+		<Spanish>See</Spanish>
+		<Japanese>&#32854;&#24231;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_HOLY_SEE_HELP</Tag>
+		<English>[NEWLINE][ICON_BULLET]Founds [LINK=RELIGION_CHRISTIANITY]Christianity[\LINK] in its first city (in place of the one Theology would found)</English>
+		<French>[NEWLINE][ICON_BULLET]Founds [LINK=RELIGION_CHRISTIANITY]Christianity[\LINK] in its first city (in place of the one Theology would found)</French>
+		<German>[NEWLINE][ICON_BULLET]Founds [LINK=RELIGION_CHRISTIANITY]Christianity[\LINK] in its first city (in place of the one Theology would found)</German>
+		<Italian>[NEWLINE][ICON_BULLET]Founds [LINK=RELIGION_CHRISTIANITY]Christianity[\LINK] in its first city (in place of the one Theology would found)</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]Founds [LINK=RELIGION_CHRISTIANITY]Christianity[\LINK] in its first city (in place of the one Theology would found)</Spanish>
+		<Japanese>[NEWLINE][ICON_BULLET]&#26368;&#21021;&#12398;&#37117;&#24066;&#12391;[LINK=RELIGION_CHRISTIANITY]&#12461;&#12522;&#12473;&#12488;&#25945;[\LINK]&#12434;&#21109;&#22987;&#12377;&#12427;&#65288;&#31070;&#23398;&#12391;&#21109;&#22987;&#12373;&#12428;&#12427;&#26528;&#12434;&#20351;&#12358;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_VATICAN</Tag>
+		<English>Vatican</English>
+		<French>Vatican</French>
+		<German>Vatican</German>
+		<Italian>Vatican</Italian>
+		<Spanish>Vatican</Spanish>
+		<Japanese>&#12496;&#12481;&#12459;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_VATICAN_PEDIA</Tag>
+		<English>The Apostolic Palace of the popes on the Vatican Hill, beside Saint Peter's Basilica. From here the popes have governed the Church and called the princes of Christendom to council.</English>
+		<French>The Apostolic Palace of the popes on the Vatican Hill, beside Saint Peter's Basilica. From here the popes have governed the Church and called the princes of Christendom to council.</French>
+		<German>The Apostolic Palace of the popes on the Vatican Hill, beside Saint Peter's Basilica. From here the popes have governed the Church and called the princes of Christendom to council.</German>
+		<Italian>The Apostolic Palace of the popes on the Vatican Hill, beside Saint Peter's Basilica. From here the popes have governed the Church and called the princes of Christendom to council.</Italian>
+		<Spanish>The Apostolic Palace of the popes on the Vatican Hill, beside Saint Peter's Basilica. From here the popes have governed the Church and called the princes of Christendom to council.</Spanish>
+		<Japanese>&#12469;&#12531;&#12539;&#12500;&#12456;&#12488;&#12525;&#22823;&#32854;&#22530;&#12395;&#38563;&#25509;&#12377;&#12427;&#12289;&#12496;&#12481;&#12459;&#12531;&#12398;&#19992;&#12398;&#25945;&#30343;&#12398;&#23470;&#27583;&#12290;&#27508;&#20195;&#12398;&#25945;&#30343;&#12399;&#12371;&#12371;&#12363;&#12425;&#25945;&#20250;&#12434;&#27835;&#12417;&#12289;&#12461;&#12522;&#12473;&#12488;&#25945;&#19990;&#30028;&#12398;&#21531;&#20027;&#12383;&#12385;&#12434;&#20844;&#20250;&#35696;&#12395;&#21484;&#38598;&#12375;&#12390;&#12365;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_VATICAN</Tag>
+		<English>Vatican</English>
+		<French>Vatican</French>
+		<German>Vatican</German>
+		<Italian>Vatican</Italian>
+		<Spanish>Vatican</Spanish>
+		<Japanese>&#12496;&#12481;&#12459;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_BOLOGNA</Tag>
+		<English>Bologna</English>
+		<French>Bologna</French>
+		<German>Bologna</German>
+		<Italian>Bologna</Italian>
+		<Spanish>Bologna</Spanish>
+		<Japanese>&#12508;&#12525;&#12540;&#12491;&#12515;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_PERUGIA</Tag>
+		<English>Perugia</English>
+		<French>Perugia</French>
+		<German>Perugia</German>
+		<Italian>Perugia</Italian>
+		<Spanish>Perugia</Spanish>
+		<Japanese>&#12506;&#12523;&#12540;&#12472;&#12515;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_ANCONA</Tag>
+		<English>Ancona</English>
+		<French>Ancona</French>
+		<German>Ancona</German>
+		<Italian>Ancona</Italian>
+		<Spanish>Ancona</Spanish>
+		<Japanese>&#12450;&#12531;&#12467;&#12540;&#12490;</Japanese>
+	</TEXT>
 </Civ4GameText>
