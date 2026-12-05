@@ -129,6 +129,10 @@ Civ4 本体が MSVC 7.1 ランタイムなので、**新しい MSVC や Windows 
   - DLL のタグにするもの: ゲーム中ずっと効く数値（産出・戦闘力・維持費・移動力など）、タイルごと・戦闘ごと・産出の計算のたびに呼ばれるもの（Python では重い）、計算の途中に入るもの（建物の残存率など）、許可を決めるもの（生産・通行・緊急生産）、状態を保存するもの
   - Python のフックの説明文は自動で出ないので、志向の `Help` に手で書く。フックは式を書いた志向を持つプレイヤーにだけ呼ばれる
   - 動作確認済みの既存のタグ（`bConquestHeal` など）は Python に移さない
+- **Python のフックの書き方**: XML には共通関数を呼ぶ 1 行だけを書き、処理は `CvHookUtils.py`（仕組みごとのファイルがあればそちら）の関数にする。凝った式（条件の連結・計算式・lambda）を XML に書かない
+  - 種類は文字列で渡す（`'RELIGION_CHRISTIANITY'`・`'BUILDINGCLASS_HARBOR'`）。建物などは一覧で渡す（`['BUILDINGCLASS_LIGHTHOUSE']`）
+  - 文明ごとに変わりそうな条件・数値・テキストキーはパラメータにして、ほかの文明でも使い回せるようにする（例: `addColonyBuildings` の海沿いだけかの `bCoastalOnly`、`rewardImprovementReplaced` の施設ごとの値とメッセージのキー）
+  - 関数は `master` で作って `docs/tags/trait-hooks.md` に書き、`civ-design` で使う
 
 ### 検証用データ
 

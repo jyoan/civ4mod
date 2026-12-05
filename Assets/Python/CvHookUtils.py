@@ -144,6 +144,29 @@ def improvementReplacedValue(eOldImprovement, eNewImprovement, szNewImprovement,
 		return 0
 	return dValues.get(gc.getImprovementInfo(eOldImprovement).getType(), 0)
 
+def rewardImprovementReplaced(pPlayer, pPlot, eOld, eNew, szNewImprovement, dGoldPercents, dProductions, szGoldMessage = '', szProductionMessage = ''):
+	"""For PyOnImprovementChanged: when an improvement of the player is replaced by szNewImprovement, the player gets gold
+	and the city that works the plot gets production by the old improvement (improvementReplacedValue).
+	dGoldPercents: percent of a quarter of the gold of a trade mission of the great merchant (greatMerchantTradeGold(5) / 4),
+	e.g. {'IMPROVEMENT_TOWN': 100}. dProductions: production times the game speed ('Train'), as from chopping
+	(gainImprovementProduction), e.g. {'IMPROVEMENT_FARM': 30}. szGoldMessage (text key with the old improvement and the
+	gold) and szProductionMessage (text key with the city and the production) are shown to the player if given.
+	Returns (gold, production)"""
+	iGold = greatMerchantTradeGold(5) * improvementReplacedValue(eOld, eNew, szNewImprovement, dGoldPercents) / 400
+	iProduction = scaleBySpeed(improvementReplacedValue(eOld, eNew, szNewImprovement, dProductions), 'Train')
+	pCity = pPlot.getWorkingCity()
+	if iGold > 0:
+		gainGold(pPlayer, iGold)
+		if szGoldMessage:
+			showMessage(pPlayer, szGoldMessage, (infoDescription('Improvement', eOld), iGold))
+	if iProduction > 0 and not pCity.isNone():
+		gainImprovementProduction(pCity, iProduction)
+		if szProductionMessage:
+			showMessage(pPlayer, szProductionMessage, (cityName(pCity), iProduction))
+	else:
+		iProduction = 0
+	return (iGold, iProduction)
+
 def startGoldenAge(pPlayer, iPercent = 100):
 	"The player starts a golden age of iPercent % of the usual length (at least 1 turn; like a free golden age: longer if one is going on, and the great people needed for the next one stay the same)"
 	pPlayer.changeGoldenAgeTurns(max(1, pPlayer.getGoldenAgeLength() * iPercent / 100))
@@ -210,6 +233,21 @@ def addBuilding(pCity, szBuildingClass):
 	eBuilding = pOwner.getCivilizationBuilding(gc.getInfoTypeForString(szBuildingClass))
 	if eBuilding != -1:
 		pCity.setNumRealBuilding(eBuilding, 1)
+
+def addColonyBuildings(pCity, lszOverseasBuildings, lszNewWorldBuildings, bCoastalOnly):
+	"""For PyOnCityFounded: a city overseas or in the New World (isOverseasCity, isNewWorldCity) gets the buildings of
+	the classes in lszOverseasBuildings, and one in the New World also those in lszNewWorldBuildings (addBuilding).
+	bCoastalOnly: only a coastal city (isCoastalCity), e.g.
+	addColonyBuildings(pCity, ['BUILDINGCLASS_LIGHTHOUSE'], ['BUILDINGCLASS_HARBOR'], True)"""
+	if bCoastalOnly and not isCoastalCity(pCity):
+		return
+	bNewWorld = isNewWorldCity(pCity)
+	if bNewWorld or isOverseasCity(pCity):
+		for szBuildingClass in lszOverseasBuildings:
+			addBuilding(pCity, szBuildingClass)
+	if bNewWorld:
+		for szBuildingClass in lszNewWorldBuildings:
+			addBuilding(pCity, szBuildingClass)
 
 def addCulture(pCity, iCulture):
 	"The city gains culture for its owner (the plots of its culture range too)"
