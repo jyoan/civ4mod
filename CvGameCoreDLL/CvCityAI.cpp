@@ -9680,10 +9680,16 @@ void CvCityAI::read(FDataStreamBase* pStream)
 	pStream->Read(NUM_COMMERCE_TYPES, m_aiEmphasizeCommerceCount);
 	pStream->Read(&m_bForceEmphasizeCulture);
 	// uiFlag 0: saved before the city plot radius existed, with the 21 plots of radius 2 (changed by this mod)
-	if (uiFlag > 0)
+	// uiFlag < 2: saved before the fourth ring existed, with the 37 plots of radius 3 (changed by this mod)
+	if (uiFlag > 1)
 	{
 		pStream->Read(NUM_MAX_CITY_PLOTS, m_aiBestBuildValue);
 		pStream->Read(NUM_MAX_CITY_PLOTS, (int*)m_aeBestBuild);
+	}
+	else if (uiFlag > 0)
+	{
+		pStream->Read(NUM_RADIUS_3_CITY_PLOTS, m_aiBestBuildValue);
+		pStream->Read(NUM_RADIUS_3_CITY_PLOTS, (int*)m_aeBestBuild);
 	}
 	else
 	{
@@ -9708,7 +9714,7 @@ void CvCityAI::write(FDataStreamBase* pStream)
 {
 	CvCity::write(pStream);
 
-	uint uiFlag=1;
+	uint uiFlag=2;	// 2: fourth ring of city plots (changed by this mod)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iEmphasizeAvoidGrowthCount);

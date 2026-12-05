@@ -10,10 +10,15 @@
 		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
 	<!-- Added by this mod: city screen camera distance for a city that can work plots of its third ring
-		(radius 3 from iCityRadiusChange, inside its borders). Other cities use CAMERA_CITY_ZOOM_IN_DISTANCE. -->
+		(radius 3 or more from iCityRadiusChange or iPlotRadius, inside its borders). Other cities use CAMERA_CITY_ZOOM_IN_DISTANCE. -->
 	<Define>
 		<DefineName>CAMERA_CITY_ZOOM_IN_DISTANCE_RADIUS_3</DefineName>
 		<fDefineFloatVal>4500</fDefineFloatVal>
+	</Define>
+	<!-- Added by this mod: the same for a city that can work plots of its fourth ring (radius 4) -->
+	<Define>
+		<DefineName>CAMERA_CITY_ZOOM_IN_DISTANCE_RADIUS_4</DefineName>
+		<fDefineFloatVal>6050</fDefineFloatVal>
 	</Define>
 	<!-- Added by this mod: extra moves for a land unit to cross a river (0: as BtS). A unit never pays more than all its moves,
 		so a large value ends the move. Units with Amphibious (bRiver) and roads with Bridge Building do not pay. -->

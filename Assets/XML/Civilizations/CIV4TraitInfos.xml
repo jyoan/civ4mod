@@ -664,7 +664,7 @@
 				</Bonuses>
 			</NoObsolescence>
 			<!-- Cities and culture -->
-			<iCityRadiusChange>1</iCityRadiusChange>
+			<iCityRadiusChange>2</iCityRadiusChange>
 			<CityRadiusCultureLevel>CULTURELEVEL_FLEDGLING</CityRadiusCultureLevel>
 			<iNewCityPopulation>1</iNewCityPopulation>
 			<bNewCityStateReligion>1</bNewCityStateReligion>
@@ -672,7 +672,7 @@
 			<bFoundInForeignTerritory>1</bFoundInForeignTerritory>
 			<iMinCityRangeChange>-2</iMinCityRangeChange>
 			<iFoodKept>25</iFoodKept>
-			<iCultureRangeChange>1</iCultureRangeChange>
+			<iCultureRangeChange>2</iCultureRangeChange>
 			<CultureFlip>
 				<bInstantFlip>1</bInstantFlip>
 				<iRevoltChance>100</iRevoltChance>

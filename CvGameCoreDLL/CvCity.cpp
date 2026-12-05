@@ -1253,13 +1253,15 @@ void CvCity::updateSelectedCity(bool bTestProduction)
 
 
 // City screen camera: the exe zooms into a city with the define CAMERA_CITY_ZOOM_IN_DISTANCE. A city that can work
-// a plot of its third ring (radius 3 and the plot inside its borders) gets CAMERA_CITY_ZOOM_IN_DISTANCE_RADIUS_3,
-// so that the outer rows are not hidden under the interface. Called when a city is selected; only the camera of
+// a plot of its third or fourth ring (radius 3 or 4 and the plot inside its borders) gets
+// CAMERA_CITY_ZOOM_IN_DISTANCE_RADIUS_3 or _RADIUS_4 for its outermost such ring, so that the outer rows are not
+// hidden under the interface. Called when a city is selected; only the camera of
 // this machine changes, so the game state stays the same in multiplayer.
 void CvCity::updateCityScreenCamera() const
 {
 	float fDistance = GC.getDefineFLOAT("CAMERA_CITY_ZOOM_IN_DISTANCE_DEFAULT");
 	CvPlot* pLoopPlot;
+	int iRing;
 	int iI;
 
 	if (fDistance <= 0.0f)
@@ -1267,13 +1269,19 @@ void CvCity::updateCityScreenCamera() const
 		return;
 	}
 
-	for (iI = calculateNumCityPlots(CITY_PLOTS_DEFAULT_RADIUS); iI < getNumCityPlots(); iI++)
+	// From the outermost plot inward: the first plot this city can work decides the ring
+	for (iI = getNumCityPlots() - 1; iI >= calculateNumCityPlots(CITY_PLOTS_DEFAULT_RADIUS); iI--)
 	{
 		pLoopPlot = getCityIndexPlot(iI);
 
 		if ((pLoopPlot != NULL) && (pLoopPlot->getWorkingCity() == this))
 		{
-			fDistance = std::max(fDistance, GC.getDefineFLOAT("CAMERA_CITY_ZOOM_IN_DISTANCE_RADIUS_3"));
+			iRing = CITY_PLOTS_DEFAULT_RADIUS + 1;
+			while (calculateNumCityPlots(iRing) <= iI)
+			{
+				iRing++;
+			}
+			fDistance = std::max(fDistance, GC.getDefineFLOAT(CvString::format("CAMERA_CITY_ZOOM_IN_DISTANCE_RADIUS_%d", iRing).c_str()));
 			break;
 		}
 	}
@@ -14440,10 +14448,16 @@ void CvCity::read(FDataStreamBase* pStream)
 	pStream->Read(GC.getNumBuildingInfos(), m_paiNumFreeBuilding);
 
 	// uiFlag 0: saved before the city plot radius existed, with the 21 plots of radius 2 (changed by this mod)
-	if (uiFlag > 0)
+	// uiFlag < 9: saved before the fourth ring existed, with the 37 plots of radius 3 (changed by this mod)
+	if (uiFlag > 8)
 	{
 		pStream->Read(&m_iPlotRadius);
 		pStream->Read(NUM_MAX_CITY_PLOTS, m_pabWorkingPlot);
+	}
+	else if (uiFlag > 0)
+	{
+		pStream->Read(&m_iPlotRadius);
+		pStream->Read(NUM_RADIUS_3_CITY_PLOTS, m_pabWorkingPlot);
 	}
 	else
 	{
@@ -14634,7 +14648,7 @@ void CvCity::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag=8;	// 8: m_eFormerCapitalOwner, m_bAcquiredByConquest, 1: plot radius, 2: m_aiDynamicBuildingYield, 3: m_paiBuildingChangeSpecialist, 4: m_aiAngryYield, m_aiUnhealthyYield, m_aiAngryCommerce, m_aiUnhealthyCommerce, 5: m_iCultureRange, 6: m_eHurriedUnit, m_eHurriedUnitHurry, 7: m_iImprovementProduction (added by this mod)
+	uint uiFlag=9;	// 9: fourth ring of city plots, 8: m_eFormerCapitalOwner, m_bAcquiredByConquest, 1: plot radius, 2: m_aiDynamicBuildingYield, 3: m_paiBuildingChangeSpecialist, 4: m_aiAngryYield, m_aiUnhealthyYield, m_aiAngryCommerce, m_aiUnhealthyCommerce, 5: m_iCultureRange, 6: m_eHurriedUnit, m_eHurriedUnitHurry, 7: m_iImprovementProduction (added by this mod)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iID);

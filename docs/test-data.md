@@ -76,7 +76,7 @@
   - 白兵戦に経験値 +2・生産 +25%・アップグレード割引 50%・領土外アップグレード（敵国でも可）
   - 昇進の組（白兵戦 → `PROMOTION_TEST`、海洋 → 航海術Ⅰ、弓兵 → `PROMOTION_TEST_COMBAT`、偵察 → `PROMOTION_TEST_CHOOSE_GOODY`、騎乗 → `PROMOTION_TEST_BUILDING`、兵科のあるユニットすべての陸上・海洋（`bFreePromotionAllUnitCombats` と `FreePromotionDomains`。2026-11-28 に兵科を並べた書き方から替えた） → `PROMOTION_TEST_ENCIRCLE`、兵科のない陸上ユニット → 森林Ⅱ、作業船（ユニットクラス） → 航海術Ⅰ）
   - タイルの産出（砂漠・ツンドラ・雪原に生産 +1、丘陵に食料 +1、山岳に生産 +2、氷河に食料 +1・商業 +1、森に商業 +1、農場に生産 +1、鉱山に商業 +1、川沿いに食料 +1）
-  - 都市圏の半径 +1（文化レベル未熟以上の都市）
+  - 都市圏の半径 +2（文化レベル未熟以上の都市。半径 4）
   - 召喚したユニットが消えるまで +1 ターン
   - 新しい都市の人口 +1・新しい都市に国教・占領した都市の反乱期間 -50%
   - 施設を作っても森・ジャングルが残る
@@ -121,7 +121,7 @@
 - 湖のタイルに生産 +1（`Water/LakeYieldChanges`）。
 - 平和の不満: 毎ターン 5%・戦争中は毎ターン -10%・上限 20%（`PeaceAnger` の `iPerTurn` 50、`iDecayPerTurn` 100、`iMax` 200）。
 - 怒っている市民 1 人につき研究 +1（`AngryCommerceChanges`）、不衛生 1 につき食料 +1（`UnhealthyYieldChanges`）。
-- 文化圏の広がり +1（`iCultureRangeChange`）。
+- 文化圏の広がり +2（`iCultureRangeChange`。半径 4 の 4 周目を国境に入れるため）。
 - 固有ユニット: 戦士→検証用戦士、大将軍→検証用大将軍、大科学者→検証用大科学者、スパイ→検証用スパイ。
 - 固有建造物: 穀物庫→検証用穀物庫（`UniqueUnits`・`UniqueBuildings`）。
 - 占領した都市: 他の文明の文化の 50% を自分の文化にする（`Conquest/iCulturePercent`）、建物が残る確率 +100%（`Conquest/iBuildingSurviveModifier`）、人口が減らない（`Conquest/bNoPopulationLoss`）、育っていない都市も自動で破壊されない（`Conquest/bNoAutoRaze`）、征服した相手の文明の固有ユニット・固有建造物を学ぶ（`Conquest/bLearnUniqueUnits`・`Conquest/bLearnUniqueBuildings`。戦士と穀物庫の種類は検証用志向自身の固有があるので学ばない）。

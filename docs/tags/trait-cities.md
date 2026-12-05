@@ -5,10 +5,10 @@
 ## `TraitInfo/iCityRadiusChange`
 
 - ファイル: `CIV4TraitInfos.xml`
-- 都市圏の半径 +○（既定 2、最大 3）。
+- 都市圏の半径 +○（既定 2、最大 4）。
 - FFH2 の `bSprawling` から都市圏の部分だけを取り出したもの（都市数の上限は `iMaxCities` / `iMaxCitiesPercent`）。
 - 仕組みは `docs/city-radius.md`。
-- 説明文は `TXT_KEY_TRAIT_CITY_RADIUS_CHANGE`（「都市圏の半径+1（最大3）」）。
+- 説明文は `TXT_KEY_TRAIT_CITY_RADIUS_CHANGE`（「都市圏の半径+1（最大4）」）。
 - `CityRadiusCultureLevel`（文化レベル）を書くと、その文化レベル以上の都市だけに効く（説明文 `TXT_KEY_TRAIT_CITY_RADIUS_CHANGE_CULTURE`）
 
 ## `TraitInfo/iMaxCities`、`iMaxCitiesPercent`
