@@ -25,6 +25,7 @@
 - `PyOnReligionFounded`（2026-11-22 に追加。ユスティニアヌス1世の案）はそのプレイヤーが宗教を創始した後（`CvPlayer::foundReligion` で聖都を決め、宗教の無料のユニット（BtS の宣教師 1 体）を配った後。技術で創始したとき、宗教を選ぶオプションで選んだとき、開始時代が遅いゲームで聖都のない宗教が割り当てられたとき（`CvGame::doHolyCity`。無料のユニットはない）も呼ぶ。ワールドビルダーとゲーム開始前は呼ばない）で、名前は `pPlayer`・`eTrait`・`pCity`（聖都）・`eReligion`。
 - 共通関数 `createMissionaries(pPlayer, eReligion, iNum, pCity)`: その宗教を広める文明のユニット（宣教師）を都市に iNum 体作る（`createExecutives` の宗教版）。
 - 例: `createMissionaries(pPlayer, eReligion, 2, pCity)`。
+- 共通関数 `foundReligionInFirstCity(pPlayer, 'RELIGION_CHRISTIANITY')`（2026-12-05。バチカンの案）: `PyOnCityFounded` で、最初の都市を建てたときにその宗教を創始する（枠もその宗教のもの。その宗教の技術ではもう創始されない）。すでに創始されていれば何もしない。
 - `PyOnGained` / `PyOnLost`（2026-11-19 に追加。Mod Helper の考え方）は、その志向をゲーム中に得た・失ったとき（`CvPlayer::changeFreeTraitCount` で持つかどうかが変わったとき。条件つきの志向、社会制度・建物・技術の `FreeTraits`、期間つきの志向、Python）に、その志向について呼ぶ（`CvPlayer::doTraitGainedPythonHook`）。
 - 名前は `pPlayer`・`eTrait`。
 - ゲーム開始の時点で持っている志向（開始時に条件で得たものも。`isFinalInitialized` の前）では呼ばない。

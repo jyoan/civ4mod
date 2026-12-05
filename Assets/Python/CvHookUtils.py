@@ -195,6 +195,15 @@ def createMissionaries(pPlayer, eReligion, iNum, pCity):
 			createUnits(pPlayer, gc.getUnitClassInfo(iUnitClass).getType(), iNum, pCity.plot())
 			return
 
+def foundReligionInFirstCity(pPlayer, szReligion):
+	"""PyOnCityFounded: when the player founds its first city, founds the religion there with its own slot (the tech of
+	the religion founds nothing afterwards). Nothing if the religion is already founded. Returns True if founded"""
+	eReligion = gc.getInfoTypeForString(szReligion)
+	if eReligion < 0 or pPlayer.getNumCities() != 1 or CyGame().isReligionFounded(eReligion):
+		return False
+	pPlayer.foundReligion(eReligion, eReligion, True)
+	return True
+
 def addBuilding(pCity, szBuildingClass):
 	"The city gets the building of the building class (the building of the owner's civilization)"
 	pOwner = gc.getPlayer(pCity.getOwner())
