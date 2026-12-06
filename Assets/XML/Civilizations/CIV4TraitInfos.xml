@@ -1598,6 +1598,31 @@
 			<ShortDescription>TXT_KEY_TRAIT_TEST_ONE_CITY_SHORT</ShortDescription>
 			<bOneCityChallenge>1</bOneCityChallenge>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_EXCOMMUNICATION</Type>
+			<Description>TXT_KEY_TRAIT_TEST_EXCOMMUNICATION</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_EXCOMMUNICATION_SHORT</ShortDescription>
+			<Excommunication>
+				<AttitudeThreshold>ATTITUDE_ANNOYED</AttitudeThreshold>
+			</Excommunication>
+			<VoteSources>
+				<AlwaysSecretaryGeneral>
+					<DiploVoteType>DIPLOVOTE_POPE</DiploVoteType>
+				</AlwaysSecretaryGeneral>
+				<ExtraVotes>
+					<ExtraVote>
+						<DiploVoteType>DIPLOVOTE_POPE</DiploVoteType>
+						<iPercent>20</iPercent>
+					</ExtraVote>
+				</ExtraVotes>
+				<IntervalPercents>
+					<IntervalPercent>
+						<DiploVoteType>DIPLOVOTE_POPE</DiploVoteType>
+						<iPercent>-50</iPercent>
+					</IntervalPercent>
+				</IntervalPercents>
+			</VoteSources>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
 			<Type>TRAIT_BUSHIDO</Type>

@@ -442,6 +442,29 @@ void CvGameTextMgr::parseTraitCityFoundingEffects(CvWStringBuffer& szHelpString,
 	// Liberation (added by this mod)
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_LIBERATION_GREAT_GENERALS", kTrait.getLiberationGreatGenerals());
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_LIBERATION_ATTITUDE", kTrait.getLiberationAttitudeChange());
+	// Excommunication (added by this mod)
+	if (kTrait.getExcommunicationAttitude() != NO_ATTITUDE)
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_EXCOMMUNICATION", GC.getAttitudeInfo((AttitudeTypes)kTrait.getExcommunicationAttitude()).getTextKeyWide()));
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_EXCOMMUNICATION_DEMAND"));
+	}
+	// VoteSources (added by this mod)
+	for (int iVoteSource = 0; iVoteSource < GC.getNumVoteSourceInfos(); iVoteSource++)
+	{
+		const wchar* szVoteSource = GC.getVoteSourceInfo((VoteSourceTypes)iVoteSource).getTextKeyWide();
+		if (kTrait.isAlwaysSecretaryGeneral(iVoteSource))
+		{
+			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_ALWAYS_SECRETARY_GENERAL", szVoteSource));
+		}
+		if (kTrait.getVoteSourceExtraVotesPercent(iVoteSource) != 0)
+		{
+			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_VOTE_SOURCE_EXTRA_VOTES", szVoteSource, kTrait.getVoteSourceExtraVotesPercent(iVoteSource)));
+		}
+		if (kTrait.getVoteSourceIntervalPercent(iVoteSource) != 0)
+		{
+			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_VOTE_SOURCE_INTERVAL", szVoteSource, kTrait.getVoteSourceIntervalPercent(iVoteSource)));
+		}
+	}
 
 	// iAnarchyGoldenAgePercent (added by this mod)
 	if (kTrait.getAnarchyGoldenAgePercent() > 0)

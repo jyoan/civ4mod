@@ -1062,6 +1062,28 @@ bool CvTeam::canChangeWarPeace(TeamTypes eTeam, bool bAllowVassal) const
 		return false;
 	}
 
+	// Crusade/bNoPeace (added by this mod): a crusader and its heathen at war cannot make peace during the crusade. This also
+	// ends the diplomacy between them (CvPlayer::canContact)
+	if (isAtWar(eTeam))
+	{
+		for (int iPlayer1 = 0; iPlayer1 < MAX_CIV_PLAYERS; ++iPlayer1)
+		{
+			if (GET_PLAYER((PlayerTypes)iPlayer1).getTeam() != getID() && GET_PLAYER((PlayerTypes)iPlayer1).getTeam() != eTeam)
+			{
+				continue;
+			}
+
+			for (int iPlayer2 = 0; iPlayer2 < MAX_CIV_PLAYERS; ++iPlayer2)
+			{
+				TeamTypes eOtherTeam = (GET_PLAYER((PlayerTypes)iPlayer1).getTeam() == getID()) ? eTeam : getID();
+				if (GET_PLAYER((PlayerTypes)iPlayer2).getTeam() == eOtherTeam && GET_PLAYER((PlayerTypes)iPlayer1).isCrusadeNoPeace((PlayerTypes)iPlayer2))
+				{
+					return false;
+				}
+			}
+		}
+	}
+
 	if (isPermanentWarPeace(eTeam) || GET_TEAM(eTeam).isPermanentWarPeace(getID()))
 	{
 		return false;

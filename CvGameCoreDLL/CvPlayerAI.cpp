@@ -5184,6 +5184,8 @@ int CvPlayerAI::AI_getAttitudeVal(PlayerTypes ePlayer, bool bForced) const
 	iAttitude += AI_getStationedUnitAttitude(ePlayer);	// iStationedAttitudeChange of the units (added by this mod)
 	iAttitude += AI_getDenounceAttitude(ePlayer);	// iDenounceAttitudeChange of the traits (added by this mod)
 	iAttitude += getLiberationAttitude(ePlayer);	// Liberation/iAttitudeChange of the traits of ePlayer (added by this mod)
+	iAttitude += GET_PLAYER(ePlayer).getExcommunicatedAttitude(getID());	// ePlayer is excommunicated from our state religion (added by this mod)
+	iAttitude += GET_PLAYER(ePlayer).getCrusadeAttitude(getID());	// we are on a crusade against ePlayer (added by this mod)
 
 	return range(iAttitude, -100, 100);
 }
@@ -5694,6 +5696,41 @@ PlayerVoteTypes CvPlayerAI::AI_diploVote(const VoteSelectionSubData& kVoteData, 
 	{
 		TeamTypes eSecretaryGeneral = GC.getGameINLINE().getSecretaryGeneral(eVoteSource);
 
+		// Excommunication (added by this mod): the target never votes for it, even when friendly to the secretary general
+		if (GC.getVoteInfo(eVote).isExcommunicate() && kVoteData.ePlayer != NO_PLAYER && GET_PLAYER(kVoteData.ePlayer).getTeam() == getTeam())
+		{
+			return PLAYER_VOTE_NO;
+		}
+
+		// Crusade (added by this mod): the heathen votes no. A member that has not met the heathen abstains. A member that likes the heathen (pleased or better), is not at war
+		// with it and is not friendly to the secretary general defies it
+		if (GC.getVoteInfo(eVote).isCrusade() && kVoteData.ePlayer != NO_PLAYER)
+		{
+			TeamTypes eHeathenTeam = GET_PLAYER(kVoteData.ePlayer).getTeam();
+
+			if (eHeathenTeam == getTeam())
+			{
+				return PLAYER_VOTE_NO;
+			}
+
+			// A member that has not met the heathen abstains: it cannot declare war on it, so it has no say
+			if (!GET_TEAM(getTeam()).isHasMet(eHeathenTeam))
+			{
+				return PLAYER_VOTE_ABSTAIN;
+			}
+
+			if (!bPropose && eSecretaryGeneral != getTeam() && !GET_TEAM(getTeam()).isAtWar(eHeathenTeam) && AI_getAttitude(kVoteData.ePlayer) >= ATTITUDE_PLEASED)
+			{
+				if (eSecretaryGeneral == NO_TEAM || GET_TEAM(getTeam()).AI_getAttitude(eSecretaryGeneral) < ATTITUDE_FRIENDLY)
+				{
+					if (canDefyResolution(eVoteSource, kVoteData))
+					{
+						return PLAYER_VOTE_NEVER;
+					}
+				}
+			}
+		}
+
 		if (!bPropose)
 		{
 			if (eSecretaryGeneral != NO_TEAM)
@@ -5878,6 +5915,29 @@ PlayerVoteTypes CvPlayerAI::AI_diploVote(const VoteSelectionSubData& kVoteData, 
 							}
 						}
 					}
+				}
+			}
+			else if (GC.getVoteInfo(eVote).isExcommunicate())
+			{
+				// Excommunication (added by this mod): the judge proposes it; the others vote for it when they are cautious
+				// or worse toward the target
+				FAssert(kVoteData.ePlayer != NO_PLAYER);
+				bValid = (canExcommunicate(kVoteData.ePlayer) || AI_getAttitude(kVoteData.ePlayer) <= ATTITUDE_CAUTIOUS);
+			}
+			else if (GC.getVoteInfo(eVote).isCrusade())
+			{
+				// Crusade (added by this mod): yes when already at war with the heathen, or with the religion of the vote source
+				// as state religion and Crusade/AttitudeThreshold or worse toward the heathen
+				FAssert(kVoteData.ePlayer != NO_PLAYER);
+				ReligionTypes eVoteReligion = GC.getGameINLINE().getVoteSourceReligion(eVoteSource);
+
+				if (GET_TEAM(getTeam()).isAtWar(GET_PLAYER(kVoteData.ePlayer).getTeam()))
+				{
+					bValid = true;
+				}
+				else
+				{
+					bValid = ((eVoteReligion == NO_RELIGION || getStateReligion() == eVoteReligion) && AI_getAttitude(kVoteData.ePlayer) <= GC.getVoteInfo(eVote).getCrusadeAttitudeThreshold());
 				}
 			}
 			else if (GC.getVoteInfo(eVote).isForcePeace())

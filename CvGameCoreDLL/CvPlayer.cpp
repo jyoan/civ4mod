@@ -443,6 +443,13 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	m_iLargestCityHappiness = 0;
 	m_iWarWearinessPercentAnger = 0;
 	m_iPeaceAngerTimes100 = 0;
+	m_eExcommunicationReligion = NO_RELIGION;	// added by this mod
+	m_iExcommunicationUnhappiness = 0;
+	m_iExcommunicationAttitude = 0;
+	m_iExcommunicationDecayTurns = 0;
+	m_iExcommunicationDecayTimer = 0;
+	m_eCrusadeVote = NO_VOTE;	// added by this mod
+	m_iCrusadeTurns = 0;
 	m_iRevolutionAnarchyTurns = 0;
 	m_iAnarchyTurnsSpent = 0;
 	m_iNumUnitsKilled = 0;
@@ -601,6 +608,7 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
 	{
 		m_aiLiberationAttitude[iI] = 0;
+		m_abCrusader[iI] = false;	// added by this mod
 	}
 	for (iI = 0; iI < NUM_EXPLORE_PLOT_TYPES * NUM_COMMERCE_TYPES; iI++)
 	{
@@ -3394,6 +3402,7 @@ void CvPlayer::doTurn()
 
 	updateWarWearinessPercentAnger();
 	doPeaceAnger();	// added by this mod
+	doExcommunicationDecay();	// added by this mod
 
 	doEvents();
 
@@ -4537,6 +4546,34 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 	int iI;
 
 	FAssertMsg(ePlayer != getID(), "shouldn't call this function on ourselves");
+
+	// Excommunication of the traits of ePlayer (added by this mod): the human player ePlayer remembers the demand of this AI
+	// player for tribute, help (maps, technologies, resources), its religion, its civic, joining its war or stopping trade
+	// (accepted or refused) as MEMORY_MADE_DEMAND, which BtS records only for AI players. It lowers the attitude of ePlayer
+	// toward this player (CvPlayer::canExcommunicate). The other memories (war, razed cities, nukes, spies...) are recorded
+	// by BtS for human players too
+	if (GET_PLAYER(ePlayer).getExcommunicationAttitude() != NO_ATTITUDE)
+	{
+		switch (eDiploEvent)
+		{
+		case DIPLOEVENT_GIVE_HELP:
+		case DIPLOEVENT_REFUSED_HELP:
+		case DIPLOEVENT_JOIN_WAR:
+		case DIPLOEVENT_NO_JOIN_WAR:
+		case DIPLOEVENT_STOP_TRADING:
+		case DIPLOEVENT_NO_STOP_TRADING:
+		case DIPLOEVENT_ACCEPT_DEMAND:
+		case DIPLOEVENT_REJECTED_DEMAND:
+		case DIPLOEVENT_CONVERT:
+		case DIPLOEVENT_NO_CONVERT:
+		case DIPLOEVENT_REVOLUTION:
+		case DIPLOEVENT_NO_REVOLUTION:
+			GET_PLAYER(ePlayer).AI_changeMemoryCount(getID(), MEMORY_MADE_DEMAND, 1);
+			break;
+		default:
+			break;
+		}
+	}
 
 	switch (eDiploEvent)
 	{
@@ -18997,6 +19034,28 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	{
 		pStream->Read(GC.getNumUnitClassInfos(), m_paiUnitClassTrained);
 	}
+
+	// Excommunication (uiFlag 24). Older saves: none (reset)
+	if (uiFlag > 23)
+	{
+		int iReligion;
+		pStream->Read(&iReligion);
+		m_eExcommunicationReligion = (ReligionTypes)iReligion;
+		pStream->Read(&m_iExcommunicationUnhappiness);
+		pStream->Read(&m_iExcommunicationAttitude);
+		pStream->Read(&m_iExcommunicationDecayTurns);
+		pStream->Read(&m_iExcommunicationDecayTimer);
+	}
+
+	// Crusade (uiFlag 25). Older saves: none (reset)
+	if (uiFlag > 24)
+	{
+		int iVote;
+		pStream->Read(&iVote);
+		m_eCrusadeVote = (VoteTypes)iVote;
+		pStream->Read(&m_iCrusadeTurns);
+		pStream->Read(MAX_PLAYERS, m_abCrusader);
+	}
 }
 
 //
@@ -19007,7 +19066,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 23;	// 23: m_paiUnitClassTrained. 22: m_aiLiberationAttitude. 21: m_bFoundingOverlordDone, m_eFoundingOverlord, m_iIndependenceState, m_iIndependenceWarTurn and m_iLastTributeDemandTurn. 20: m_aiAttitudeCombatCount. 19: m_paiTraitCounter. 18: m_bFoundingVassalDone, m_bFoundingVassal and m_eAIHandicap. 17: m_aiExploredPlotCount and m_aiExplorationRemainder. 16: the civic slots after slot 0 (m_paeCivics). 2: FEAT_GLOBAL_SPELL, 3: m_paiFreeTraitCount, 4: m_paiConditionalTraitCount, 5: m_paiBuildingClassExtraCommerce, 6: m_iPeaceAngerTimes100, 7: m_iNumUnitsKilled and m_iNumCitiesConquered, 8: m_paiSpecialistTypeExtraCommerce, 9: m_iRevolutionAnarchyTurns and m_iAnarchyTurnsSpent, 10: m_paiLearnedUnit and m_paiLearnedBuilding, 11: m_abCityConqueredBy, 12: m_paiTraitTurns, 13: m_eLastConqueror, 14: m_iRandomBasicTraitTurn and m_paiRandomBasicTrait, 15: m_abFriendlyTraitGainedFrom (added by this mod)
+	uint uiFlag = 25;	// 25: the crusade (m_eCrusadeVote, m_iCrusadeTurns, m_abCrusader). 24: the excommunication (m_eExcommunicationReligion...). 23: m_paiUnitClassTrained. 22: m_aiLiberationAttitude. 21: m_bFoundingOverlordDone, m_eFoundingOverlord, m_iIndependenceState, m_iIndependenceWarTurn and m_iLastTributeDemandTurn. 20: m_aiAttitudeCombatCount. 19: m_paiTraitCounter. 18: m_bFoundingVassalDone, m_bFoundingVassal and m_eAIHandicap. 17: m_aiExploredPlotCount and m_aiExplorationRemainder. 16: the civic slots after slot 0 (m_paeCivics). 2: FEAT_GLOBAL_SPELL, 3: m_paiFreeTraitCount, 4: m_paiConditionalTraitCount, 5: m_paiBuildingClassExtraCommerce, 6: m_iPeaceAngerTimes100, 7: m_iNumUnitsKilled and m_iNumCitiesConquered, 8: m_paiSpecialistTypeExtraCommerce, 9: m_iRevolutionAnarchyTurns and m_iAnarchyTurnsSpent, 10: m_paiLearnedUnit and m_paiLearnedBuilding, 11: m_abCityConqueredBy, 12: m_paiTraitTurns, 13: m_eLastConqueror, 14: m_iRandomBasicTraitTurn and m_paiRandomBasicTrait, 15: m_abFriendlyTraitGainedFrom (added by this mod)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iStartingX);
@@ -19463,6 +19522,14 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	// Liberation of the traits (uiFlag 22, added by this mod)
 	pStream->Write(MAX_PLAYERS, m_aiLiberationAttitude);
 	pStream->Write(GC.getNumUnitClassInfos(), m_paiUnitClassTrained);
+	pStream->Write((int)m_eExcommunicationReligion);	// Excommunication (uiFlag 24, added by this mod)
+	pStream->Write(m_iExcommunicationUnhappiness);
+	pStream->Write(m_iExcommunicationAttitude);
+	pStream->Write(m_iExcommunicationDecayTurns);
+	pStream->Write(m_iExcommunicationDecayTimer);
+	pStream->Write((int)m_eCrusadeVote);	// Crusade (uiFlag 25, added by this mod)
+	pStream->Write(m_iCrusadeTurns);
+	pStream->Write(MAX_PLAYERS, m_abCrusader);
 }
 
 void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThreshold, bool bIncrementExperience, int iX, int iY)
@@ -22870,7 +22937,39 @@ void CvPlayer::processVoteSourceBonus(VoteSourceTypes eVoteSource, bool bActive)
 	}
 }
 
+// VoteSources/ExtraVotes of the traits (added by this mod): the votes of BtS (getBaseVotes) and, in a vote without bVictory
+// while the player has votes, the % of the votes of all players without extra votes
 int CvPlayer::getVotes(VoteTypes eVote, VoteSourceTypes eVoteSource) const
+{
+	int iVotes = getBaseVotes(eVote, eVoteSource);
+	int iPercent;
+	int iTotal;
+	int iI;
+
+	if (NO_VOTE == eVote || iVotes <= 0 || GC.getVoteInfo(eVote).isVictory())
+	{
+		return iVotes;
+	}
+
+	iPercent = getVoteSourceExtraVotesPercent(eVoteSource);
+	if (iPercent == 0)
+	{
+		return iVotes;
+	}
+
+	iTotal = 0;
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive())
+		{
+			iTotal += GET_PLAYER((PlayerTypes)iI).getBaseVotes(eVote, eVoteSource);
+		}
+	}
+
+	return std::max(1, iVotes + (iTotal * iPercent) / 100);
+}
+
+int CvPlayer::getBaseVotes(VoteTypes eVote, VoteSourceTypes eVoteSource) const
 {
 	int iVotes = 0;
 
@@ -22938,7 +23037,9 @@ bool CvPlayer::canDoResolution(VoteSourceTypes eVoteSource, const VoteSelectionS
 {
 	CvTeam& kOurTeam = GET_TEAM(getTeam());
 
-	if (NO_PLAYER != kData.ePlayer)
+	// Crusade (added by this mod): a member that has not met the heathen does not stop the vote, it just cannot declare war
+	// on it (CvPlayer::startCrusade)
+	if (NO_PLAYER != kData.ePlayer && !GC.getVoteInfo(kData.eVote).isCrusade())
 	{
 		if (!kOurTeam.isHasMet(GET_PLAYER(kData.ePlayer).getTeam()))
 		{
@@ -23071,6 +23172,18 @@ bool CvPlayer::canDefyResolution(VoteSourceTypes eVoteSource, const VoteSelectio
 		return false;
 	}
 
+	// Excommunication (added by this mod): cannot be defied
+	if (GC.getVoteInfo(kData.eVote).isExcommunicate())
+	{
+		return false;
+	}
+
+	// Crusade (added by this mod): a member not at war with the heathen can stay out of it
+	if (GC.getVoteInfo(kData.eVote).isCrusade())
+	{
+		return (NO_PLAYER != kData.ePlayer && GET_PLAYER(kData.ePlayer).getTeam() != getTeam() && !::atWar(getTeam(), GET_PLAYER(kData.ePlayer).getTeam()));
+	}
+
 	if (GC.getVoteInfo(kData.eVote).isOpenBorders())
 	{
 		for (int iTeam = 0; iTeam < MAX_CIV_TEAMS; ++iTeam)
@@ -23166,7 +23279,11 @@ void CvPlayer::setDefiedResolution(VoteSourceTypes eVoteSource, const VoteSelect
 		}
 	}
 
-	setLoyalMember(eVoteSource, false);
+	// Crusade (added by this mod): a defier stays a full member, so that it can be excommunicated (CvPlayer::startCrusade)
+	if (!GC.getVoteInfo(kData.eVote).isCrusade())
+	{
+		setLoyalMember(eVoteSource, false);
+	}
 }
 
 

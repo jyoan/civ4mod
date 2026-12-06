@@ -2322,6 +2322,72 @@ int CyPlayer::getLiberationAttitude(int /*PlayerTypes*/ ePlayer)
 	return (m_pPlayer && ePlayer >= 0 && ePlayer < MAX_PLAYERS) ? m_pPlayer->getLiberationAttitude((PlayerTypes)ePlayer) : 0;
 }
 
+// Excommunication of the traits (added by this mod)
+int CyPlayer::getExcommunicationAttitude()
+{
+	return m_pPlayer ? (int)m_pPlayer->getExcommunicationAttitude() : -1;
+}
+
+bool CyPlayer::canExcommunicate(int /*PlayerTypes*/ eTarget)
+{
+	return (m_pPlayer && eTarget >= 0 && eTarget < MAX_PLAYERS) ? m_pPlayer->canExcommunicate((PlayerTypes)eTarget) : false;
+}
+
+bool CyPlayer::isAlwaysSecretaryGeneral(int /*VoteSourceTypes*/ eVoteSource)
+{
+	return (m_pPlayer && eVoteSource >= 0 && eVoteSource < GC.getNumVoteSourceInfos()) ? m_pPlayer->isAlwaysSecretaryGeneral((VoteSourceTypes)eVoteSource) : false;
+}
+
+int CyPlayer::getVoteSourceExtraVotesPercent(int /*VoteSourceTypes*/ eVoteSource)
+{
+	return (m_pPlayer && eVoteSource >= 0 && eVoteSource < GC.getNumVoteSourceInfos()) ? m_pPlayer->getVoteSourceExtraVotesPercent((VoteSourceTypes)eVoteSource) : 0;
+}
+
+int CyPlayer::getVoteSourceIntervalPercent(int /*VoteSourceTypes*/ eVoteSource)
+{
+	return (m_pPlayer && eVoteSource >= 0 && eVoteSource < GC.getNumVoteSourceInfos()) ? m_pPlayer->getVoteSourceIntervalPercent((VoteSourceTypes)eVoteSource) : 0;
+}
+
+int CyPlayer::getExcommunicationReligion()
+{
+	return m_pPlayer ? (int)m_pPlayer->getExcommunicationReligion() : -1;
+}
+
+int CyPlayer::getExcommunicationUnhappiness()
+{
+	return m_pPlayer ? m_pPlayer->getExcommunicationUnhappiness() : 0;
+}
+
+int CyPlayer::getExcommunicatedAttitude(int /*PlayerTypes*/ eFromPlayer)
+{
+	return (m_pPlayer && eFromPlayer >= 0 && eFromPlayer < MAX_PLAYERS) ? m_pPlayer->getExcommunicatedAttitude((PlayerTypes)eFromPlayer) : 0;
+}
+
+int CyPlayer::getCrusadeVote()
+{
+	return m_pPlayer ? (int)m_pPlayer->getCrusadeVote() : -1;
+}
+
+int CyPlayer::getCrusadeTurns()
+{
+	return m_pPlayer ? m_pPlayer->getCrusadeTurns() : 0;
+}
+
+bool CyPlayer::isCrusader(int /*PlayerTypes*/ ePlayer)
+{
+	return m_pPlayer ? m_pPlayer->isCrusader((PlayerTypes)ePlayer) : false;
+}
+
+int CyPlayer::getCrusadeAttitude(int /*PlayerTypes*/ eFromPlayer)
+{
+	return (m_pPlayer && eFromPlayer >= 0 && eFromPlayer < MAX_PLAYERS) ? m_pPlayer->getCrusadeAttitude((PlayerTypes)eFromPlayer) : 0;
+}
+
+int CyPlayer::getExcommunicationJudgeAttitude(int /*PlayerTypes*/ eTarget)
+{
+	return (m_pPlayer && eTarget >= 0 && eTarget < MAX_PLAYERS && eTarget != m_pPlayer->getID()) ? (int)m_pPlayer->getExcommunicationJudgeAttitude((PlayerTypes)eTarget) : -1;
+}
+
 // NationalWonderMaxChanges of the traits (added by this mod)
 int CyPlayer::getMaxPlayerBuildingClassInstances(int /*BuildingClassTypes*/ eBuildingClass)
 {

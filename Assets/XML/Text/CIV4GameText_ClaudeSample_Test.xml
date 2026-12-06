@@ -1237,6 +1237,15 @@
 		<Japanese>&#26908;&#35388;&#29992;&#26119;&#36914;&#65288;&#24375;&#21046;&#21172;&#20685;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TEST_CRUSADE</Tag>
+		<English>Test Promotion (Crusade)</English>
+		<French>Test Promotion (Crusade)</French>
+		<German>Test Promotion (Crusade)</German>
+		<Italian>Test Promotion (Crusade)</Italian>
+		<Spanish>Test Promotion (Crusade)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#26119;&#36914;&#65288;&#21313;&#23383;&#36557;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CLAUDE_TEST_HOOK_LOG</Tag>
 		<English>[Test] %s1: %s2</English>
 		<French>[Test] %s1: %s2</French>
@@ -1505,5 +1514,32 @@
 		<Italian>Test Civic (One City)</Italian>
 		<Spanish>Test Civic (One City)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;1&#37117;&#24066;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_EXCOMMUNICATION</Tag>
+		<English>Test Trait (Excommunication)</English>
+		<French>Test Trait (Excommunication)</French>
+		<German>Test Trait (Excommunication)</German>
+		<Italian>Test Trait (Excommunication)</Italian>
+		<Spanish>Test Trait (Excommunication)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#30772;&#38272;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_EXCOMMUNICATION_SHORT</Tag>
+		<English>Excommunication</English>
+		<French>Excommunication</French>
+		<German>Excommunication</German>
+		<Italian>Excommunication</Italian>
+		<Spanish>Excommunication</Spanish>
+		<Japanese>&#30772;&#38272;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_EXCOMMUNICATION</Tag>
+		<English>Test Civic (Excommunication)</English>
+		<French>Test Civic (Excommunication)</French>
+		<German>Test Civic (Excommunication)</German>
+		<Italian>Test Civic (Excommunication)</Italian>
+		<Spanish>Test Civic (Excommunication)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#30772;&#38272;&#65289;</Japanese>
 	</TEXT>
 </Civ4GameText>

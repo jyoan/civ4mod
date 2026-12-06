@@ -3619,6 +3619,499 @@ void CvPlayer::changeLiberationAttitude(PlayerTypes ePlayer, int iChange)
 	m_aiLiberationAttitude[ePlayer] += iChange;
 }
 
+// Excommunication/AttitudeThreshold of the traits (added by this mod): the best (most lenient) one of the traits.
+// NO_ATTITUDE: the player cannot excommunicate
+AttitudeTypes CvPlayer::getExcommunicationAttitude() const
+{
+	int iBest = NO_ATTITUDE;
+	int iI;
+
+	if (getLeaderType() == NO_LEADER)
+	{
+		return NO_ATTITUDE;
+	}
+
+	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	{
+		if (hasTrait((TraitTypes)iI))
+		{
+			iBest = std::max(iBest, GC.getTraitInfo((TraitTypes)iI).getExcommunicationAttitude());
+		}
+	}
+
+	return (AttitudeTypes)iBest;
+}
+
+// Excommunication (added by this mod): eTarget is another living civilization of another team that this team has met, both
+// have the same state religion, and the attitude of this player toward eTarget (getExcommunicationJudgeAttitude) is the
+// threshold or worse. When the
+// player is human, the demands of AI players on it are remembered as MEMORY_MADE_DEMAND (CvPlayer::handleDiploEvent)
+bool CvPlayer::canExcommunicate(PlayerTypes eTarget) const
+{
+	AttitudeTypes eThreshold = getExcommunicationAttitude();
+
+	if (eThreshold == NO_ATTITUDE || eTarget == NO_PLAYER || eTarget == getID())
+	{
+		return false;
+	}
+
+	const CvPlayerAI& kTarget = GET_PLAYER(eTarget);
+
+	if (!isAlive() || !kTarget.isAlive() || kTarget.isBarbarian() || kTarget.isMinorCiv() || kTarget.getTeam() == getTeam())
+	{
+		return false;
+	}
+
+	if (!GET_TEAM(getTeam()).isHasMet(kTarget.getTeam()))
+	{
+		return false;
+	}
+
+	if (getStateReligion() == NO_RELIGION || kTarget.getStateReligion() != getStateReligion())
+	{
+		return false;
+	}
+
+	return (getExcommunicationJudgeAttitude(eTarget) <= eThreshold);
+}
+
+// Excommunication (added by this mod): the attitude that decides it. An AI player: its usual attitude toward eTarget. A human
+// player: only its memories of eTarget (CvPlayerAI::AI_getMemoryAttitude, with the values of its own leader), so that it
+// starts at cautious with every civilization and only what eTarget did moves it
+AttitudeTypes CvPlayer::getExcommunicationJudgeAttitude(PlayerTypes eTarget) const
+{
+	const CvPlayerAI& kThis = GET_PLAYER(getID());
+	int iValue = 0;
+	int iI;
+
+	if (!isHuman())
+	{
+		return kThis.AI_getAttitude(eTarget);
+	}
+
+	for (iI = 0; iI < NUM_MEMORY_TYPES; iI++)
+	{
+		iValue += kThis.AI_getMemoryAttitude(eTarget, (MemoryTypes)iI);
+	}
+
+	return CvPlayerAI::AI_getAttitudeFromValue(range(iValue, -100, 100));
+}
+
+// Excommunication (added by this mod): the vote eVote (CvVoteInfo::isExcommunicate) of eVoteSource passed against this player.
+// Anarchy, unhappiness in the cities with the religion of the vote source, attitude of the players with that state
+// religion, the voting members stop trading with this team. The players of the team of the secretary general with the
+// trait forget the demands of this player (MEMORY_MADE_DEMAND): it has paid for them
+void CvPlayer::excommunicate(VoteTypes eVote, VoteSourceTypes eVoteSource)
+{
+	const CvVoteInfo& kVote = GC.getVoteInfo(eVote);
+	TeamTypes eSecretaryGeneral = GC.getGameINLINE().getSecretaryGeneral(eVoteSource);
+	ReligionTypes eReligion = GC.getGameINLINE().getVoteSourceReligion(eVoteSource);
+	int iAnarchyPercent = GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getAnarchyPercent();
+	int iTurns;
+	int iI;
+
+	if (eReligion == NO_RELIGION)
+	{
+		eReligion = getStateReligion();
+	}
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		CvPlayerAI& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (!kLoopPlayer.isAlive() || iI == getID())
+		{
+			continue;
+		}
+
+		if (kLoopPlayer.getTeam() == eSecretaryGeneral && kLoopPlayer.getExcommunicationAttitude() != NO_ATTITUDE)
+		{
+			kLoopPlayer.AI_changeMemoryCount(getID(), MEMORY_MADE_DEMAND, -kLoopPlayer.AI_getMemoryCount(getID(), MEMORY_MADE_DEMAND));
+		}
+
+	}
+
+	// bStopTrading: unlike stopTradingWithTeam (bForceNoTrade), also the deals signed less than PEACE_TREATY_LENGTH turns
+	// ago (open borders...). Not the peace deals nor the deals a vassal cannot cancel
+	if (kVote.isExcommunicationStopTrading())
+	{
+		CvDeal* pLoopDeal;
+		int iLoop;
+
+		for (pLoopDeal = GC.getGameINLINE().firstDeal(&iLoop); pLoopDeal != NULL; pLoopDeal = GC.getGameINLINE().nextDeal(&iLoop))
+		{
+			PlayerTypes eOther;
+			if (GET_PLAYER(pLoopDeal->getFirstPlayer()).getTeam() == getTeam())
+			{
+				eOther = pLoopDeal->getSecondPlayer();
+			}
+			else if (GET_PLAYER(pLoopDeal->getSecondPlayer()).getTeam() == getTeam())
+			{
+				eOther = pLoopDeal->getFirstPlayer();
+			}
+			else
+			{
+				continue;
+			}
+
+			if (GET_PLAYER(eOther).getTeam() == getTeam() || !GET_PLAYER(eOther).isVotingMember(eVoteSource) || pLoopDeal->isPeaceDeal())
+			{
+				continue;
+			}
+
+			if (pLoopDeal->isUncancelableVassalDeal(eOther) || pLoopDeal->isUncancelableVassalDeal(getID()))
+			{
+				continue;
+			}
+
+			pLoopDeal->kill();
+		}
+	}
+
+	// rounded up, so that 2 turns stay 2 on the quick speed (67%)
+	iTurns = (kVote.getExcommunicationAnarchyTurns() * iAnarchyPercent + 99) / 100;
+	if (iTurns > 0)
+	{
+		changeAnarchyTurns(iTurns);
+	}
+
+	if (kVote.getExcommunicationUnhappiness() != 0 || kVote.getExcommunicationAttitudeChange() != 0)
+	{
+		if (m_eExcommunicationReligion != eReligion)
+		{
+			m_iExcommunicationUnhappiness = 0;
+			m_iExcommunicationAttitude = 0;
+		}
+		m_eExcommunicationReligion = eReligion;
+		m_iExcommunicationUnhappiness += kVote.getExcommunicationUnhappiness();
+		m_iExcommunicationAttitude += kVote.getExcommunicationAttitudeChange();
+		m_iExcommunicationDecayTurns = (kVote.getExcommunicationDecayTurns() > 0) ? std::max(1, (kVote.getExcommunicationDecayTurns() * iAnarchyPercent) / 100) : 0;
+		m_iExcommunicationDecayTimer = m_iExcommunicationDecayTurns;
+		AI_makeAssignWorkDirty();
+	}
+}
+
+// VoteSources of the traits (added by this mod)
+bool CvPlayer::isAlwaysSecretaryGeneral(VoteSourceTypes eVoteSource) const
+{
+	return (getLeaderType() != NO_LEADER && hasTraitFlag(&CvTraitInfo::isAlwaysSecretaryGeneral, eVoteSource));
+}
+
+int CvPlayer::getVoteSourceExtraVotesPercent(VoteSourceTypes eVoteSource) const
+{
+	return (getLeaderType() != NO_LEADER) ? sumTraitValues(&CvTraitInfo::getVoteSourceExtraVotesPercent, eVoteSource) : 0;
+}
+
+int CvPlayer::getVoteSourceIntervalPercent(VoteSourceTypes eVoteSource) const
+{
+	return (getLeaderType() != NO_LEADER) ? sumTraitValues(&CvTraitInfo::getVoteSourceIntervalPercent, eVoteSource) : 0;
+}
+
+// Excommunication (added by this mod): every m_iExcommunicationDecayTurns turns, the unhappiness and the attitude move 1
+// toward 0. When both are 0, the excommunication is over
+void CvPlayer::doExcommunicationDecay()
+{
+	if (m_eExcommunicationReligion == NO_RELIGION)
+	{
+		return;
+	}
+
+	if (m_iExcommunicationDecayTurns > 0)
+	{
+		m_iExcommunicationDecayTimer--;
+		if (m_iExcommunicationDecayTimer <= 0)
+		{
+			m_iExcommunicationDecayTimer = m_iExcommunicationDecayTurns;
+			if (m_iExcommunicationUnhappiness != 0)
+			{
+				m_iExcommunicationUnhappiness += (m_iExcommunicationUnhappiness > 0) ? -1 : 1;
+				AI_makeAssignWorkDirty();
+			}
+			if (m_iExcommunicationAttitude != 0)
+			{
+				m_iExcommunicationAttitude += (m_iExcommunicationAttitude > 0) ? -1 : 1;
+			}
+		}
+	}
+
+	if (m_iExcommunicationUnhappiness == 0 && m_iExcommunicationAttitude == 0)
+	{
+		m_eExcommunicationReligion = NO_RELIGION;
+	}
+}
+
+// Excommunication (added by this mod): the religion this player is excommunicated from, NO_RELIGION if none
+ReligionTypes CvPlayer::getExcommunicationReligion() const
+{
+	return m_eExcommunicationReligion;
+}
+
+// Excommunication (added by this mod): the unhappiness in each city of this player with the religion
+int CvPlayer::getExcommunicationUnhappiness() const
+{
+	return (m_eExcommunicationReligion != NO_RELIGION) ? m_iExcommunicationUnhappiness : 0;
+}
+
+// Excommunication (added by this mod): the attitude of eFromPlayer toward this player, if eFromPlayer has the religion as
+// its state religion and is of another team (CvPlayerAI::AI_getAttitudeVal)
+int CvPlayer::getExcommunicatedAttitude(PlayerTypes eFromPlayer) const
+{
+	if (m_eExcommunicationReligion == NO_RELIGION || eFromPlayer == NO_PLAYER)
+	{
+		return 0;
+	}
+
+	if (GET_PLAYER(eFromPlayer).getTeam() == getTeam() || GET_PLAYER(eFromPlayer).getStateReligion() != m_eExcommunicationReligion)
+	{
+		return 0;
+	}
+
+	return m_iExcommunicationAttitude;
+}
+
+// Crusade (added by this mod): the vote kData (CvVoteInfo::isCrusade) passed against this player. The voting members that
+// did not defy it (PLAYER_VOTE_NEVER) declare war on it when they can; those at war with it are the crusaders. The other
+// voting members remember each defier as MEMORY_DENIED_JOIN_WAR, Crusade/iDefyMemoryCount times (humans too: the
+// excommunication judges them by their memories). With Crusade/iTurns, the crusade lasts that many turns (times
+// iAnarchyPercent of the game speed): promotion, attitude and no peace (doCrusade, endCrusade)
+void CvPlayer::startCrusade(const VoteTriggeredData& kData)
+{
+	const CvVoteInfo& kVote = GC.getVoteInfo(kData.kVoteOption.eVote);
+	int iAnarchyPercent = GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getAnarchyPercent();
+	int iI;
+	int iJ;
+
+	if (m_eCrusadeVote != NO_VOTE)
+	{
+		endCrusade();
+	}
+
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		CvPlayerAI& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (!kLoopPlayer.isAlive() || kLoopPlayer.getTeam() == getTeam() || !kLoopPlayer.isVotingMember(kData.eVoteSource))
+		{
+			continue;
+		}
+
+		if (GC.getGameINLINE().getPlayerVote((PlayerTypes)iI, kData.getID()) == PLAYER_VOTE_NEVER)
+		{
+			if (kVote.getCrusadeDefyMemoryCount() != 0)
+			{
+				for (iJ = 0; iJ < MAX_CIV_PLAYERS; iJ++)
+				{
+					CvPlayerAI& kJudge = GET_PLAYER((PlayerTypes)iJ);
+					if (kJudge.isAlive() && kJudge.isVotingMember(kData.eVoteSource) && kJudge.getTeam() != kLoopPlayer.getTeam() && kJudge.getTeam() != getTeam())
+					{
+						kJudge.AI_changeMemoryCount((PlayerTypes)iI, MEMORY_DENIED_JOIN_WAR, kVote.getCrusadeDefyMemoryCount());
+					}
+				}
+			}
+			continue;
+		}
+
+		CvTeam& kLoopTeam = GET_TEAM(kLoopPlayer.getTeam());
+		if (!kLoopTeam.isAtWar(getTeam()) && kLoopTeam.canDeclareWar(getTeam()))
+		{
+			kLoopTeam.declareWar(getTeam(), false, WARPLAN_DOGPILE);
+		}
+
+		m_abCrusader[iI] = kLoopTeam.isAtWar(getTeam());
+	}
+
+	if (kVote.getCrusadeTurns() <= 0 || !isAlive())
+	{
+		for (iI = 0; iI < MAX_PLAYERS; iI++)
+		{
+			m_abCrusader[iI] = false;
+		}
+		return;
+	}
+
+	m_eCrusadeVote = kData.kVoteOption.eVote;
+	m_iCrusadeTurns = std::max(1, (kVote.getCrusadeTurns() * iAnarchyPercent) / 100);
+
+	if (kVote.getCrusadePromotion() != NO_PROMOTION)
+	{
+		for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+		{
+			if (m_abCrusader[iI])
+			{
+				GET_PLAYER((PlayerTypes)iI).setCrusadePromotion((PromotionTypes)kVote.getCrusadePromotion(), true);
+			}
+		}
+	}
+}
+
+// Crusade (added by this mod): the crusade against this player is over. The crusaders lose the promotion unless another
+// crusade gives it to them
+void CvPlayer::endCrusade()
+{
+	VoteTypes eVote = m_eCrusadeVote;
+	PromotionTypes ePromotion;
+	CvWString szBuffer;
+	int iI;
+
+	if (eVote == NO_VOTE)
+	{
+		return;
+	}
+
+	ePromotion = (PromotionTypes)GC.getVoteInfo(eVote).getCrusadePromotion();
+	m_eCrusadeVote = NO_VOTE;
+	m_iCrusadeTurns = 0;
+
+	szBuffer = gDLL->getText("TXT_KEY_MISC_CRUSADE_OVER", getCivilizationShortDescriptionKey());
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (!m_abCrusader[iI])
+		{
+			continue;
+		}
+
+		m_abCrusader[iI] = false;
+
+		CvPlayer& kCrusader = GET_PLAYER((PlayerTypes)iI);
+		if (ePromotion != NO_PROMOTION && !kCrusader.hasCrusadePromotion(ePromotion))
+		{
+			kCrusader.setCrusadePromotion(ePromotion, false);
+		}
+
+		if (kCrusader.isAlive())
+		{
+			gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iI, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_NEW_ERA", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+		}
+	}
+
+	if (isAlive())
+	{
+		gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_NEW_ERA", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+	}
+}
+
+// Crusade (added by this mod), every turn for every player (CvGame::doTurn, also for the dead ones): a crusader no longer at
+// war with this player leaves the crusade; the crusade ends after its turns or when this player is dead
+void CvPlayer::doCrusade()
+{
+	PromotionTypes ePromotion;
+	int iI;
+
+	if (m_eCrusadeVote == NO_VOTE)
+	{
+		return;
+	}
+
+	if (!isAlive())
+	{
+		endCrusade();
+		return;
+	}
+
+	ePromotion = (PromotionTypes)GC.getVoteInfo(m_eCrusadeVote).getCrusadePromotion();
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (m_abCrusader[iI] && (!GET_PLAYER((PlayerTypes)iI).isAlive() || !atWar(GET_PLAYER((PlayerTypes)iI).getTeam(), getTeam())))
+		{
+			m_abCrusader[iI] = false;
+			if (ePromotion != NO_PROMOTION && !GET_PLAYER((PlayerTypes)iI).hasCrusadePromotion(ePromotion))
+			{
+				GET_PLAYER((PlayerTypes)iI).setCrusadePromotion(ePromotion, false);
+			}
+		}
+	}
+
+	m_iCrusadeTurns--;
+	if (m_iCrusadeTurns <= 0)
+	{
+		endCrusade();
+	}
+}
+
+// Crusade (added by this mod): the crusade vote against this player, NO_VOTE if none
+VoteTypes CvPlayer::getCrusadeVote() const
+{
+	return m_eCrusadeVote;
+}
+
+// Crusade (added by this mod): the turns left of the crusade against this player
+int CvPlayer::getCrusadeTurns() const
+{
+	return m_iCrusadeTurns;
+}
+
+// Crusade (added by this mod): ePlayer is on the crusade against this player
+bool CvPlayer::isCrusader(PlayerTypes ePlayer) const
+{
+	return (m_eCrusadeVote != NO_VOTE && ePlayer > NO_PLAYER && ePlayer < MAX_PLAYERS && m_abCrusader[ePlayer]);
+}
+
+// Crusade/iAttitudeChange (added by this mod): the attitude of eFromPlayer toward this player, if eFromPlayer is on the
+// crusade against it (CvPlayerAI::AI_getAttitudeVal)
+int CvPlayer::getCrusadeAttitude(PlayerTypes eFromPlayer) const
+{
+	return isCrusader(eFromPlayer) ? GC.getVoteInfo(m_eCrusadeVote).getCrusadeAttitudeChange() : 0;
+}
+
+// Crusade/bNoPeace (added by this mod): ePlayer is on the crusade against this player and cannot make peace with it
+bool CvPlayer::isCrusadeNoPeace(PlayerTypes ePlayer) const
+{
+	return (isCrusader(ePlayer) && GC.getVoteInfo(m_eCrusadeVote).isCrusadeNoPeace());
+}
+
+// Crusade/PromotionType (added by this mod): this player is on a crusade that gives ePromotion
+bool CvPlayer::hasCrusadePromotion(PromotionTypes ePromotion) const
+{
+	int iI;
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		const CvPlayer& kHeathen = GET_PLAYER((PlayerTypes)iI);
+		if (kHeathen.isCrusader(getID()) && GC.getVoteInfo(kHeathen.getCrusadeVote()).getCrusadePromotion() == ePromotion)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+// Crusade/PromotionType (added by this mod): gives ePromotion to the units of this player with a unit combat, or takes it
+// from all its units
+void CvPlayer::setCrusadePromotion(PromotionTypes ePromotion, bool bNewValue)
+{
+	CvUnit* pLoopUnit;
+	int iLoop;
+
+	for (pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+	{
+		if (!bNewValue || pLoopUnit->getUnitCombatType() != NO_UNITCOMBAT)
+		{
+			pLoopUnit->setHasPromotion(ePromotion, bNewValue);
+		}
+	}
+}
+
+// Crusade/PromotionType (added by this mod): a new unit of this player gets the promotions of its crusades (CvUnit::init)
+void CvPlayer::applyCrusadePromotions(CvUnit* pUnit) const
+{
+	int iI;
+
+	if (pUnit == NULL || pUnit->getUnitCombatType() == NO_UNITCOMBAT)
+	{
+		return;
+	}
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		const CvPlayer& kHeathen = GET_PLAYER((PlayerTypes)iI);
+		if (kHeathen.isCrusader(getID()) && GC.getVoteInfo(kHeathen.getCrusadeVote()).getCrusadePromotion() != NO_PROMOTION)
+		{
+			pUnit->setHasPromotion((PromotionTypes)GC.getVoteInfo(kHeathen.getCrusadeVote()).getCrusadePromotion(), true);
+		}
+	}
+}
+
 // NationalWonderMaxChanges of the traits (added by this mod): added to iMaxPlayerInstances of the national wonder class
 // (isBuildingClassMaxedOut, the building help). Not for building classes without a player limit
 int CvPlayer::getNationalWonderMaxChange(BuildingClassTypes eBuildingClass) const

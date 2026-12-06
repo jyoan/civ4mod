@@ -2433,6 +2433,51 @@
 		<Japanese>[ICON_BULLET]&#24449;&#26381;&#12375;&#12383;&#37117;&#24066;&#12434;&#35299;&#25918;&#12377;&#12427;&#12392;&#12289;&#21463;&#12369;&#21462;&#12387;&#12383;&#25991;&#26126;&#12363;&#12425;&#12398;&#24907;&#24230; %D1&#65288;&#12378;&#12387;&#12392;&#32154;&#12367;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_EXCOMMUNICATION</Tag>
+		<English>[ICON_BULLET]Can have a civilization of the same state religion excommunicated when the attitude toward it is %s1 or worse</English>
+		<French>[ICON_BULLET]Can have a civilization of the same state religion excommunicated when the attitude toward it is %s1 or worse</French>
+		<German>[ICON_BULLET]Can have a civilization of the same state religion excommunicated when the attitude toward it is %s1 or worse</German>
+		<Italian>[ICON_BULLET]Can have a civilization of the same state religion excommunicated when the attitude toward it is %s1 or worse</Italian>
+		<Spanish>[ICON_BULLET]Can have a civilization of the same state religion excommunicated when the attitude toward it is %s1 or worse</Spanish>
+		<Japanese>[ICON_BULLET]&#21516;&#12376;&#22269;&#25945;&#12398;&#25991;&#26126;&#12408;&#12398;&#24907;&#24230;&#12364;&#12300;%s1&#12301;&#20197;&#19979;&#12394;&#12425;&#12289;&#12381;&#12398;&#25991;&#26126;&#12434;&#30772;&#38272;&#12398;&#23550;&#35937;&#12395;&#12391;&#12365;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_EXCOMMUNICATION_DEMAND</Tag>
+		<English>[ICON_BULLET]Remembers it when an AI civilization demands tribute or help, a religion, a civic, joining its war or stopping trade (lowers the attitude toward it)</English>
+		<French>[ICON_BULLET]Remembers it when an AI civilization demands tribute or help, a religion, a civic, joining its war or stopping trade (lowers the attitude toward it)</French>
+		<German>[ICON_BULLET]Remembers it when an AI civilization demands tribute or help, a religion, a civic, joining its war or stopping trade (lowers the attitude toward it)</German>
+		<Italian>[ICON_BULLET]Remembers it when an AI civilization demands tribute or help, a religion, a civic, joining its war or stopping trade (lowers the attitude toward it)</Italian>
+		<Spanish>[ICON_BULLET]Remembers it when an AI civilization demands tribute or help, a religion, a civic, joining its war or stopping trade (lowers the attitude toward it)</Spanish>
+		<Japanese>[ICON_BULLET]AI &#12395;&#36002;&#12366;&#29289;&#12539;&#25588;&#21161;&#12539;&#25913;&#23447;&#12539;&#31038;&#20250;&#21046;&#24230;&#12539;&#21442;&#25126;&#12539;&#36890;&#21830;&#20572;&#27490;&#12434;&#35201;&#27714;&#12373;&#12428;&#12427;&#12392;&#12289;&#12300;&#22259;&#12293;&#12375;&#12356;&#35201;&#27714;&#12434;&#12375;&#12383;&#12301;&#12392;&#35352;&#25014;&#12377;&#12427;&#65288;&#12381;&#12398;&#25991;&#26126;&#12408;&#12398;&#24907;&#24230;&#12364;&#19979;&#12364;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_ALWAYS_SECRETARY_GENERAL</Tag>
+		<English>[ICON_BULLET]Always the secretary general of %s1 while a full member (no election)</English>
+		<French>[ICON_BULLET]Always the secretary general of %s1 while a full member (no election)</French>
+		<German>[ICON_BULLET]Always the secretary general of %s1 while a full member (no election)</German>
+		<Italian>[ICON_BULLET]Always the secretary general of %s1 while a full member (no election)</Italian>
+		<Spanish>[ICON_BULLET]Always the secretary general of %s1 while a full member (no election)</Spanish>
+		<Japanese>[ICON_BULLET]%s1&#12398;&#27491;&#24335;&#21152;&#30431;&#22269;&#12398;&#12354;&#12356;&#12384;&#12289;&#24120;&#12395;&#20107;&#21209;&#32207;&#38263;&#12395;&#12394;&#12427;&#65288;&#36984;&#25369;&#12394;&#12375;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_VOTE_SOURCE_EXTRA_VOTES</Tag>
+		<English>[ICON_BULLET]%s1: extra votes, %d2%% of all votes (not in the victory vote)</English>
+		<French>[ICON_BULLET]%s1: extra votes, %d2%% of all votes (not in the victory vote)</French>
+		<German>[ICON_BULLET]%s1: extra votes, %d2%% of all votes (not in the victory vote)</German>
+		<Italian>[ICON_BULLET]%s1: extra votes, %d2%% of all votes (not in the victory vote)</Italian>
+		<Spanish>[ICON_BULLET]%s1: extra votes, %d2%% of all votes (not in the victory vote)</Spanish>
+		<Japanese>[ICON_BULLET]%s1&#12398;&#27770;&#35696;&#12391;&#12289;&#20840;&#20307;&#12398;&#31080;&#12398; %d2%% &#12434;&#36861;&#21152;&#12398;&#31080;&#12392;&#12375;&#12390;&#25345;&#12388;&#65288;&#21213;&#21033;&#12398;&#27770;&#35696;&#12434;&#38500;&#12367;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_VOTE_SOURCE_INTERVAL</Tag>
+		<English>[ICON_BULLET]%s1: %+d2%% turns between votes while secretary general</English>
+		<French>[ICON_BULLET]%s1: %+d2%% turns between votes while secretary general</French>
+		<German>[ICON_BULLET]%s1: %+d2%% turns between votes while secretary general</German>
+		<Italian>[ICON_BULLET]%s1: %+d2%% turns between votes while secretary general</Italian>
+		<Spanish>[ICON_BULLET]%s1: %+d2%% turns between votes while secretary general</Spanish>
+		<Japanese>[ICON_BULLET]&#20107;&#21209;&#32207;&#38263;&#12398;&#12354;&#12356;&#12384;&#12289;%s1&#12398;&#27770;&#35696;&#12398;&#38291;&#38548; %+d2%%</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_CIVIC_RULE_STATE_RELIGION</Tag>
 		<English>[ICON_BULLET]Can adopt a state [ICON_RELIGION]</English>
 		<French>[ICON_BULLET]Can adopt a state [ICON_RELIGION]</French>

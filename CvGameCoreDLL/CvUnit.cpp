@@ -217,6 +217,9 @@ void CvUnit::init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOw
 		}
 	}
 
+	// Crusade/PromotionType of the crusades the owner is on (added by this mod)
+	GET_PLAYER(getOwnerINLINE()).applyCrusadePromotions(this);
+
 	if (getDomainType() == DOMAIN_LAND)
 	{
 		if (baseCombatStr() > 0)

@@ -11297,6 +11297,16 @@ void CvGameTextMgr::setAngerHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		}
 		iOldAnger = iNewAnger;
 
+		// Excommunication (added by this mod)
+		iNewAnger += std::max(0, city.getExcommunicationUnhappiness());
+		iAnger = ((iNewAnger - iOldAnger) + std::min(0, iOldAnger));
+		if (iAnger > 0)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_ANGER_EXCOMMUNICATION", iAnger));
+			szBuffer.append(NEWLINE);
+		}
+		iOldAnger = iNewAnger;
+
 		for (iI = 0; iI < GC.getNumCivicInfos(); ++iI)
 		{
 			iNewAngerPercent += GET_PLAYER(city.getOwnerINLINE()).getCivicPercentAnger((CivicTypes)iI);
@@ -13976,6 +13986,24 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 			szBuffer.append(szTempBuffer);
 		}
 
+		// Excommunication: eTargetPlayer is excommunicated from the state religion of this player (added by this mod)
+		iAttitudeChange = GET_PLAYER(eTargetPlayer).getExcommunicatedAttitude(ePlayer);
+		if ((iPass == 0) ? (iAttitudeChange > 0) : (iAttitudeChange < 0))
+		{
+			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_EXCOMMUNICATED", iAttitudeChange).GetCString());
+			szBuffer.append(NEWLINE);
+			szBuffer.append(szTempBuffer);
+		}
+
+		// Crusade: this player is on a crusade against eTargetPlayer (added by this mod)
+		iAttitudeChange = GET_PLAYER(eTargetPlayer).getCrusadeAttitude(ePlayer);
+		if ((iPass == 0) ? (iAttitudeChange > 0) : (iAttitudeChange < 0))
+		{
+			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_CRUSADE", iAttitudeChange).GetCString());
+			szBuffer.append(NEWLINE);
+			szBuffer.append(szTempBuffer);
+		}
+
 		// iDenounceAttitudeChange of the traits of the players eTargetPlayer declared war on (added by this mod)
 		iAttitudeChange = kPlayer.AI_getDenounceAttitude(eTargetPlayer);
 		if ((iPass == 0) ? (iAttitudeChange > 0) : (iAttitudeChange < 0))
@@ -14027,6 +14055,28 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 		{
 			szBuffer.append(NEWLINE);
 			szBuffer.append(gDLL->getText("TXT_KEY_WAR_WEAR_HELP", iWarWeariness / 10000));
+		}
+
+		// Excommunication of the traits of eTargetPlayer (added by this mod): its own attitude toward ePlayer, which decides
+		// whether it can have ePlayer excommunicated (CvPlayer::canExcommunicate)
+		const CvPlayerAI& kJudge = GET_PLAYER(eTargetPlayer);
+		if (kJudge.getExcommunicationAttitude() != NO_ATTITUDE && kJudge.getTeam() != kPlayer.getTeam())
+		{
+			AttitudeTypes eJudgeAttitude = kJudge.getExcommunicationJudgeAttitude(ePlayer);
+			bool bCan = kJudge.canExcommunicate(ePlayer);
+			const char* szKey = "TXT_KEY_MISC_EXCOMMUNICATION_ATTITUDE";
+			if (bCan)
+			{
+				szKey = "TXT_KEY_MISC_EXCOMMUNICATION_TARGET";
+			}
+			else if (eJudgeAttitude <= kJudge.getExcommunicationAttitude())
+			{
+				// the attitude is low enough, but not the same state religion
+				szKey = "TXT_KEY_MISC_EXCOMMUNICATION_OTHER_RELIGION";
+			}
+			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR(bCan ? "COLOR_NEGATIVE_TEXT" : "COLOR_HIGHLIGHT_TEXT"), gDLL->getText(szKey, kJudge.getNameKey(), GC.getAttitudeInfo(eJudgeAttitude).getTextKeyWide()).GetCString());
+			szBuffer.append(NEWLINE);
+			szBuffer.append(szTempBuffer);
 		}
 	}
 

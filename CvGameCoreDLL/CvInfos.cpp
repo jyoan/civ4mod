@@ -20259,6 +20259,20 @@ m_bForcePeace(false),
 m_bForceNoTrade(false),
 m_bForceWar(false),
 m_bAssignCity(false),
+m_bExcommunicate(false),
+m_iExcommunicationAnarchyTurns(0),
+m_iExcommunicationUnhappiness(0),
+m_iExcommunicationAttitudeChange(0),
+m_iExcommunicationDecayTurns(0),
+m_bExcommunicationStopTrading(false),
+m_bCrusade(false),
+m_bCrusadeNoStateReligion(false),
+m_iCrusadeTurns(0),
+m_bCrusadeNoPeace(false),
+m_iCrusadePromotion(NO_PROMOTION),
+m_iCrusadeAttitudeChange(0),
+m_iCrusadeAttitudeThreshold(ATTITUDE_CAUTIOUS),
+m_iCrusadeDefyMemoryCount(0),
 m_pbForceCivic(NULL),
 m_abVoteSourceTypes(NULL)
 {
@@ -20371,6 +20385,110 @@ bool CvVoteInfo::isVoteSourceType(int i) const
 	return m_abVoteSourceTypes ? m_abVoteSourceTypes[i] : false; 
 }
 
+// Excommunication (added by this mod): the vote is against a full member (VoteSelectionSubData::ePlayer) that a player of
+// the team of the secretary general can excommunicate (CvPlayer::canExcommunicate). Passed: CvPlayer::excommunicate
+bool CvVoteInfo::isExcommunicate() const
+{
+	return m_bExcommunicate;
+}
+
+// Excommunication/iAnarchyTurns: anarchy of the excommunicated player, times iAnarchyPercent of the game speed
+int CvVoteInfo::getExcommunicationAnarchyTurns() const
+{
+	return m_iExcommunicationAnarchyTurns;
+}
+
+// Excommunication/iUnhappiness: unhappiness in its cities with the religion of the vote source
+int CvVoteInfo::getExcommunicationUnhappiness() const
+{
+	return m_iExcommunicationUnhappiness;
+}
+
+// Excommunication/iAttitudeChange: attitude of the players with that state religion toward it (negative)
+int CvVoteInfo::getExcommunicationAttitudeChange() const
+{
+	return m_iExcommunicationAttitudeChange;
+}
+
+// Excommunication/iDecayTurns: every this many turns (times iAnarchyPercent of the game speed) the unhappiness and the
+// attitude move 1 toward 0. 0: they last
+int CvVoteInfo::getExcommunicationDecayTurns() const
+{
+	return m_iExcommunicationDecayTurns;
+}
+
+// Excommunication/bStopTrading: the voting members stop trading with it (as bForceNoTrade)
+bool CvVoteInfo::isExcommunicationStopTrading() const
+{
+	return m_bExcommunicationStopTrading;
+}
+
+// Crusade (added by this mod): the vote is against a heathen (a player met by a full member, not a full member, not a
+// vassal, with another state religion than the religion of the vote source). Passed: CvPlayer::startCrusade
+bool CvVoteInfo::isCrusade() const
+{
+	return m_bCrusade;
+}
+
+// Crusade/bNoStateReligion: the players without a state religion are heathens too
+bool CvVoteInfo::isCrusadeNoStateReligion() const
+{
+	return m_bCrusadeNoStateReligion;
+}
+
+// Crusade/iTurns: length of the crusade, times iAnarchyPercent of the game speed
+int CvVoteInfo::getCrusadeTurns() const
+{
+	return m_iCrusadeTurns;
+}
+
+// Crusade/bNoPeace: the crusaders and the heathen cannot make peace during the crusade
+bool CvVoteInfo::isCrusadeNoPeace() const
+{
+	return m_bCrusadeNoPeace;
+}
+
+// Crusade/PromotionType: the units of the crusaders have it during the crusade
+int CvVoteInfo::getCrusadePromotion() const
+{
+	return m_iCrusadePromotion;
+}
+
+// Crusade/iAttitudeChange: attitude of the crusaders toward the heathen during the crusade
+int CvVoteInfo::getCrusadeAttitudeChange() const
+{
+	return m_iCrusadeAttitudeChange;
+}
+
+// Crusade/AttitudeThreshold: an AI with the religion of the vote source as state religion votes yes when its attitude
+// toward the heathen is this or worse (default ATTITUDE_CAUTIOUS)
+int CvVoteInfo::getCrusadeAttitudeThreshold() const
+{
+	return m_iCrusadeAttitudeThreshold;
+}
+
+// Crusade/iDefyMemoryCount: the other voting members remember a player that defies the crusade as MEMORY_DENIED_JOIN_WAR
+// this many times (humans too, for the excommunication)
+int CvVoteInfo::getCrusadeDefyMemoryCount() const
+{
+	return m_iCrusadeDefyMemoryCount;
+}
+
+int CvVoteInfo::getNumPrereqOrTraits() const
+{
+	return (int)m_aiPrereqOrTraits.size();
+}
+
+int CvVoteInfo::getPrereqOrTraits(int i) const
+{
+	return (i > -1 && i < getNumPrereqOrTraits()) ? m_aiPrereqOrTraits[i] : -1;
+}
+
+const std::vector<int>& CvVoteInfo::getPrereqOrTraitsVector() const
+{
+	return m_aiPrereqOrTraits;
+}
+
 bool CvVoteInfo::read(CvXMLLoadUtility* pXML)
 {
 	if (!CvInfoBase::read(pXML))
@@ -20395,6 +20513,37 @@ bool CvVoteInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bForceNoTrade, "bForceNoTrade");
 	pXML->GetChildXmlValByName(&m_bForceWar, "bForceWar");
 	pXML->GetChildXmlValByName(&m_bAssignCity, "bAssignCity");
+	// Excommunication (added by this mod): iAnarchyTurns, iUnhappiness, iAttitudeChange, iDecayTurns, bStopTrading
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Excommunication"))
+	{
+		m_bExcommunicate = true;
+		pXML->GetChildXmlValByName(&m_iExcommunicationAnarchyTurns, "iAnarchyTurns");
+		pXML->GetChildXmlValByName(&m_iExcommunicationUnhappiness, "iUnhappiness");
+		pXML->GetChildXmlValByName(&m_iExcommunicationAttitudeChange, "iAttitudeChange");
+		pXML->GetChildXmlValByName(&m_iExcommunicationDecayTurns, "iDecayTurns");
+		pXML->GetChildXmlValByName(&m_bExcommunicationStopTrading, "bStopTrading");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+	// Crusade (added by this mod; the promotions and the attitudes are loaded before the votes)
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Crusade"))
+	{
+		CvString szTextVal;
+
+		m_bCrusade = true;
+		pXML->GetChildXmlValByName(&m_bCrusadeNoStateReligion, "bNoStateReligion");
+		pXML->GetChildXmlValByName(&m_iCrusadeTurns, "iTurns");
+		pXML->GetChildXmlValByName(&m_bCrusadeNoPeace, "bNoPeace");
+		pXML->GetChildXmlValByName(szTextVal, "PromotionType");
+		m_iCrusadePromotion = szTextVal.empty() ? NO_PROMOTION : pXML->FindInInfoClass(szTextVal);
+		pXML->GetChildXmlValByName(&m_iCrusadeAttitudeChange, "iAttitudeChange");
+		szTextVal.clear();
+		pXML->GetChildXmlValByName(szTextVal, "AttitudeThreshold");
+		m_iCrusadeAttitudeThreshold = szTextVal.empty() ? ATTITUDE_CAUTIOUS : pXML->FindInInfoClass(szTextVal);
+		pXML->GetChildXmlValByName(&m_iCrusadeDefyMemoryCount, "iDefyMemoryCount");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+	// PrereqOrTraits (added by this mod; the traits are loaded before the votes)
+	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
 
 	pXML->SetVariableListTagPair(&m_pbForceCivic, "ForceCivics", sizeof(GC.getCivicInfo((CivicTypes)0)), GC.getNumCivicInfos());
 	pXML->SetVariableListTagPair(&m_abVoteSourceTypes, "DiploVotes", sizeof(GC.getVoteSourceInfo((VoteSourceTypes)0)), GC.getNumVoteSourceInfos());

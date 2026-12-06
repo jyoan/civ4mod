@@ -1229,6 +1229,33 @@
 		<element type="iGreatGenerals" minOccurs="0"/>
 		<element type="iAttitudeChange" minOccurs="0"/>
 	</ElementType>
+	<ElementType name="AttitudeThreshold" content="textOnly"/>
+	<ElementType name="Excommunication" content="eltOnly">
+		<element type="AttitudeThreshold" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="DiploVoteType" content="textOnly"/>
+	<ElementType name="AlwaysSecretaryGeneral" content="eltOnly">
+		<element type="DiploVoteType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="ExtraVote" content="eltOnly">
+		<element type="DiploVoteType"/>
+		<element type="iPercent"/>
+	</ElementType>
+	<ElementType name="ExtraVotes" content="eltOnly">
+		<element type="ExtraVote" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="IntervalPercent" content="eltOnly">
+		<element type="DiploVoteType"/>
+		<element type="iPercent"/>
+	</ElementType>
+	<ElementType name="IntervalPercents" content="eltOnly">
+		<element type="IntervalPercent" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="VoteSources" content="eltOnly">
+		<element type="AlwaysSecretaryGeneral" minOccurs="0"/>
+		<element type="ExtraVotes" minOccurs="0"/>
+		<element type="IntervalPercents" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="bHumanCanBeVassal" content="textOnly" dt:type="boolean"/>
 	<ElementType name="CivilizationType" content="textOnly"/>
 	<ElementType name="LeaderType" content="textOnly"/>
@@ -1639,6 +1666,8 @@
 		<element type="Deals" minOccurs="0"/>
 		<element type="LendLease" minOccurs="0"/>
 		<element type="Liberation" minOccurs="0"/>
+		<element type="Excommunication" minOccurs="0"/>
+		<element type="VoteSources" minOccurs="0"/>
 		<element type="bHumanCanBeVassal" minOccurs="0"/>
 		<element type="FoundingVassal" minOccurs="0"/>
 		<element type="FoundingOverlord" minOccurs="0"/>

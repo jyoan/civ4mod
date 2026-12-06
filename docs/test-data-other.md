@@ -523,6 +523,12 @@
 - ボタンは側面攻撃Ⅰ（複製元のまま）
 - 2026-11-29: 省略できる項目の確認用に、`Type`・`Description`・`bForcedLabor`・`Button` だけにした（`Sound` もなし）
 
+## `PROMOTION_TEST_CRUSADE`（検証用昇進（十字軍））
+
+- 状態の昇進（`UnitCombats` は空）。戦闘力 +10%。
+- 十字軍の決議 `VOTE_CRUSADE`（`VoteInfo/Crusade/PromotionType`）で、期間中に参加国のユニットが持つ。
+- ボタンは戦闘術Ⅰ
+
 ## 検証用呪文（`SPELL_TEST_*`）は無効
 
 - 2026-11-26 に `CIV4SpellInfos.xml` で項目をすべてコメントアウトした（確認済み。行動ボタンがほかの確認の邪魔になるため）。使うときはコメントの印を外し、キャッシュを消す。

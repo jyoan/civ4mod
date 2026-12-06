@@ -4665,6 +4665,26 @@ public:
 	bool isForceNoTrade() const;	// Exposed to Python
 	bool isForceWar() const;	// Exposed to Python
 	bool isAssignCity() const;	// Exposed to Python
+	// Excommunication (added by this mod): a vote against a full member that the secretary general can excommunicate
+	bool isExcommunicate() const;
+	int getExcommunicationAnarchyTurns() const;
+	int getExcommunicationUnhappiness() const;
+	int getExcommunicationAttitudeChange() const;
+	int getExcommunicationDecayTurns() const;
+	bool isExcommunicationStopTrading() const;
+	// Crusade (added by this mod): the voting members declare war on a heathen (CvPlayer::startCrusade)
+	bool isCrusade() const;
+	bool isCrusadeNoStateReligion() const;
+	int getCrusadeTurns() const;
+	bool isCrusadeNoPeace() const;
+	int getCrusadePromotion() const;
+	int getCrusadeAttitudeChange() const;
+	int getCrusadeAttitudeThreshold() const;
+	int getCrusadeDefyMemoryCount() const;
+	// PrereqOrTraits (added by this mod): the secretary general can choose the vote only if a player of its team has one
+	int getNumPrereqOrTraits() const;
+	int getPrereqOrTraits(int i) const;
+	const std::vector<int>& getPrereqOrTraitsVector() const;
 
 	// Arrays
 
@@ -4692,6 +4712,21 @@ protected:
 	bool m_bForceNoTrade;
 	bool m_bForceWar;
 	bool m_bAssignCity;
+	bool m_bExcommunicate;	// added by this mod
+	int m_iExcommunicationAnarchyTurns;	// added by this mod
+	int m_iExcommunicationUnhappiness;	// added by this mod
+	int m_iExcommunicationAttitudeChange;	// added by this mod
+	int m_iExcommunicationDecayTurns;	// added by this mod
+	bool m_bExcommunicationStopTrading;	// added by this mod
+	bool m_bCrusade;	// added by this mod
+	bool m_bCrusadeNoStateReligion;	// added by this mod
+	int m_iCrusadeTurns;	// added by this mod
+	bool m_bCrusadeNoPeace;	// added by this mod
+	int m_iCrusadePromotion;	// added by this mod
+	int m_iCrusadeAttitudeChange;	// added by this mod
+	int m_iCrusadeAttitudeThreshold;	// added by this mod
+	int m_iCrusadeDefyMemoryCount;	// added by this mod
+	std::vector<int> m_aiPrereqOrTraits;	// added by this mod
 
 	// Arrays
 
@@ -5207,6 +5242,10 @@ public:
 	// Liberation (added by this mod): when the player liberates a city it took by conquest (CvPlayer::doLiberationTraits)
 	int getLiberationGreatGenerals() const;	// Exposed to Python
 	int getLiberationAttitudeChange() const;	// Exposed to Python
+	int getExcommunicationAttitude() const;	// Exposed to Python (added by this mod): Excommunication/AttitudeThreshold
+	bool isAlwaysSecretaryGeneral(int iVoteSource) const;	// Exposed to Python (added by this mod): VoteSources
+	int getVoteSourceExtraVotesPercent(int iVoteSource) const;	// Exposed to Python (added by this mod)
+	int getVoteSourceIntervalPercent(int iVoteSource) const;	// Exposed to Python (added by this mod)
 	int getNationalWonderMaxChange(int iBuildingClass) const;	// Exposed to Python (added by this mod)
 	int getFormerCapitalBuildingProductionModifier(int iBuildingClass) const;	// Exposed to Python (added by this mod)
 	int getRouteMovementModifierInBorders() const;	// Exposed to Python (added by this mod)
@@ -5645,6 +5684,10 @@ protected:
 	int m_iDenounceAttitudeChange;	// added by this mod
 	int m_iLiberationGreatGenerals;	// added by this mod
 	int m_iLiberationAttitudeChange;	// added by this mod
+	int m_iExcommunicationAttitude;	// added by this mod: AttitudeTypes
+	std::vector<int> m_aiAlwaysSecretaryGeneral;	// added by this mod: vote sources
+	std::vector<int> m_aiVoteSourceExtraVotesPercent;	// added by this mod: [vote source] or empty
+	std::vector<int> m_aiVoteSourceIntervalPercent;	// added by this mod: [vote source] or empty
 	int m_iRouteMovementModifierInBorders;	// added by this mod
 	int m_iHappinessPerReligion;	// added by this mod
 	int* m_paiCommercePerReligion;	// added by this mod: [commerce]

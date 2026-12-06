@@ -143,6 +143,32 @@
 	<ElementType name="DiploVotes" content="eltOnly">
 		<element type="DiploVote" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="iAnarchyTurns" content="textOnly" dt:type="int"/>
+	<ElementType name="iUnhappiness" content="textOnly" dt:type="int"/>
+	<ElementType name="iDecayTurns" content="textOnly" dt:type="int"/>
+	<ElementType name="bStopTrading" content="textOnly" dt:type="boolean"/>
+	<ElementType name="Excommunication" content="eltOnly">
+		<element type="iAnarchyTurns" minOccurs="0"/>
+		<element type="iUnhappiness" minOccurs="0"/>
+		<element type="iAttitudeChange" minOccurs="0"/>
+		<element type="iDecayTurns" minOccurs="0"/>
+		<element type="bStopTrading" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="bNoStateReligion" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iTurns" content="textOnly" dt:type="int"/>
+	<ElementType name="bNoPeace" content="textOnly" dt:type="boolean"/>
+	<ElementType name="PromotionType" content="textOnly"/>
+	<ElementType name="AttitudeThreshold" content="textOnly"/>
+	<ElementType name="iDefyMemoryCount" content="textOnly" dt:type="int"/>
+	<ElementType name="Crusade" content="eltOnly">
+		<element type="bNoStateReligion" minOccurs="0"/>
+		<element type="iTurns" minOccurs="0"/>
+		<element type="bNoPeace" minOccurs="0"/>
+		<element type="PromotionType" minOccurs="0"/>
+		<element type="iAttitudeChange" minOccurs="0"/>
+		<element type="AttitudeThreshold" minOccurs="0"/>
+		<element type="iDefyMemoryCount" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="VoteInfo" content="eltOnly">
 		<element type="Type"/>
 		<element type="Description"/>
@@ -162,8 +188,11 @@
 		<element type="bForceNoTrade"/>
 		<element type="bForceWar"/>
 		<element type="bAssignCity"/>
+		<element type="Excommunication" minOccurs="0"/>
+		<element type="Crusade" minOccurs="0"/>
 		<element type="ForceCivics"/>
 		<element type="DiploVotes"/>
+		<element type="PrereqOrTraits" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="ProcessInfos" content="eltOnly">
 		<element type="ProcessInfo" maxOccurs="*"/>

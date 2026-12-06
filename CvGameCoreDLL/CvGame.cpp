@@ -2801,9 +2801,38 @@ int CvGame::getVoteRequired(VoteTypes eVote, VoteSourceTypes eVoteSource) const
 }
 
 
+// VoteSources/AlwaysSecretaryGeneral of the traits (added by this mod): the team of the first full member with it while the
+// vote source is active, or NO_TEAM
+TeamTypes CvGame::getAlwaysSecretaryGeneral(VoteSourceTypes eVoteSource) const
+{
+	int iI;
+
+	if (!isDiploVote(eVoteSource))
+	{
+		return NO_TEAM;
+	}
+
+	for (iI = 0; iI < MAX_CIV_PLAYERS; ++iI)
+	{
+		const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (kLoopPlayer.isAlive() && kLoopPlayer.isAlwaysSecretaryGeneral(eVoteSource) && kLoopPlayer.isFullMember(eVoteSource))
+		{
+			return kLoopPlayer.getTeam();
+		}
+	}
+
+	return NO_TEAM;
+}
+
 TeamTypes CvGame::getSecretaryGeneral(VoteSourceTypes eVoteSource) const
 {
 	int iI;
+
+	// VoteSources/AlwaysSecretaryGeneral of the traits (added by this mod): before any election
+	if (getAlwaysSecretaryGeneral(eVoteSource) != NO_TEAM)
+	{
+		return getAlwaysSecretaryGeneral(eVoteSource);
+	}
 
 	if (!canHaveSecretaryGeneral(eVoteSource))
 	{
@@ -4496,6 +4525,60 @@ bool CvGame::canDoResolution(VoteSourceTypes eVoteSource, const VoteSelectionSub
 	return true;
 }
 
+// Excommunication (added by this mod): a player of the team of the secretary general of eVoteSource that can excommunicate
+// eTarget (CvPlayer::canExcommunicate), or NO_PLAYER
+PlayerTypes CvGame::getExcommunicationJudge(VoteSourceTypes eVoteSource, PlayerTypes eTarget) const
+{
+	TeamTypes eSecretaryGeneral = getSecretaryGeneral(eVoteSource);
+	int iI;
+
+	if (eSecretaryGeneral == NO_TEAM || eTarget == NO_PLAYER)
+	{
+		return NO_PLAYER;
+	}
+
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (kLoopPlayer.isAlive() && kLoopPlayer.getTeam() == eSecretaryGeneral && kLoopPlayer.canExcommunicate(eTarget))
+		{
+			return (PlayerTypes)iI;
+		}
+	}
+
+	return NO_PLAYER;
+}
+
+// PrereqOrTraits of the votes (added by this mod): a player of the team of the secretary general has one of the traits
+bool CvGame::isVoteTraitValid(VoteTypes eVote, VoteSourceTypes eVoteSource) const
+{
+	const std::vector<int>& aiTraits = GC.getVoteInfo(eVote).getPrereqOrTraitsVector();
+	TeamTypes eSecretaryGeneral;
+	int iI;
+
+	if (aiTraits.empty())
+	{
+		return true;
+	}
+
+	eSecretaryGeneral = getSecretaryGeneral(eVoteSource);
+	if (eSecretaryGeneral == NO_TEAM)
+	{
+		return false;
+	}
+
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (kLoopPlayer.isAlive() && kLoopPlayer.getTeam() == eSecretaryGeneral && kLoopPlayer.hasPrereqOrTrait(aiTraits))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
 bool CvGame::isValidVoteSelection(VoteSourceTypes eVoteSource, const VoteSelectionSubData& kData) const
 {
 	if (NO_PLAYER != kData.ePlayer)
@@ -4526,6 +4609,56 @@ bool CvGame::isValidVoteSelection(VoteSourceTypes eVoteSource, const VoteSelecti
 	}
 	if (iNumVoters  < GC.getVoteInfo(kData.eVote).getMinVoters())
 	{
+		return false;
+	}
+
+	// Excommunication (added by this mod): against a full member of another team than the secretary general's, that a player
+	// of that team can excommunicate
+	if (GC.getVoteInfo(kData.eVote).isExcommunicate())
+	{
+		if (NO_PLAYER == kData.ePlayer || !GET_PLAYER(kData.ePlayer).isFullMember(eVoteSource))
+		{
+			return false;
+		}
+
+		return (getExcommunicationJudge(eVoteSource, kData.ePlayer) != NO_PLAYER);
+	}
+
+	// Crusade (added by this mod): against a heathen. Not a full member, not a vassal, its state religion is not the religion
+	// of the vote source (no state religion: only with Crusade/bNoStateReligion), no crusade against it yet, and a full
+	// member of another team has met it and is at war with it or can declare war on it
+	if (GC.getVoteInfo(kData.eVote).isCrusade())
+	{
+		ReligionTypes eReligion = getVoteSourceReligion(eVoteSource);
+
+		if (NO_PLAYER == kData.ePlayer || NO_RELIGION == eReligion)
+		{
+			return false;
+		}
+
+		CvPlayer& kHeathen = GET_PLAYER(kData.ePlayer);
+		if (kHeathen.isFullMember(eVoteSource) || GET_TEAM(kHeathen.getTeam()).isAVassal() || kHeathen.getCrusadeVote() != NO_VOTE)
+		{
+			return false;
+		}
+
+		if (kHeathen.getStateReligion() == eReligion || (kHeathen.getStateReligion() == NO_RELIGION && !GC.getVoteInfo(kData.eVote).isCrusadeNoStateReligion()))
+		{
+			return false;
+		}
+
+		for (int iTeam = 0; iTeam < MAX_CIV_TEAMS; ++iTeam)
+		{
+			CvTeam& kLoopTeam = GET_TEAM((TeamTypes)iTeam);
+			if (iTeam != kHeathen.getTeam() && kLoopTeam.isAlive() && kLoopTeam.isFullMember(eVoteSource) && kLoopTeam.isHasMet(kHeathen.getTeam()))
+			{
+				if (kLoopTeam.isAtWar(kHeathen.getTeam()) || kLoopTeam.canDeclareWar(kHeathen.getTeam()))
+				{
+					return true;
+				}
+			}
+		}
+
 		return false;
 	}
 
@@ -6544,6 +6677,12 @@ void CvGame::doHeadquarters()
 
 void CvGame::doDiploVote()
 {
+	// Crusade (added by this mod): the turns of the crusades, also against the dead players
+	for (int iI = 0; iI < MAX_PLAYERS; ++iI)
+	{
+		GET_PLAYER((PlayerTypes)iI).doCrusade();
+	}
+
 	doVoteResults();
 
 	doVoteSelection();
@@ -7602,7 +7741,23 @@ void CvGame::processVote(const VoteTriggeredData& kData, int iChange)
 
 	if (iChange > 0)
 	{
-		if (kVote.isOpenBorders())
+		// Excommunication (added by this mod)
+		if (kVote.isExcommunicate())
+		{
+			FAssert(NO_PLAYER != kData.kVoteOption.ePlayer);
+			GET_PLAYER(kData.kVoteOption.ePlayer).excommunicate(kData.kVoteOption.eVote, kData.eVoteSource);
+
+			setVoteOutcome(kData, NO_PLAYER_VOTE);
+		}
+		// Crusade (added by this mod)
+		else if (kVote.isCrusade())
+		{
+			FAssert(NO_PLAYER != kData.kVoteOption.ePlayer);
+			GET_PLAYER(kData.kVoteOption.ePlayer).startCrusade(kData);
+
+			setVoteOutcome(kData, NO_PLAYER_VOTE);
+		}
+		else if (kVote.isOpenBorders())
 		{
 			for (int iTeam1 = 0; iTeam1 < MAX_CIV_PLAYERS; ++iTeam1)
 			{
@@ -9024,7 +9179,7 @@ VoteSelectionData* CvGame::addVoteSelection(VoteSourceTypes eVoteSource)
 		{
 			if (GC.getVoteInfo((VoteTypes)iI).isVoteSourceType(eVoteSource))
 			{
-				if (isChooseElection((VoteTypes)iI))
+				if (isChooseElection((VoteTypes)iI) && isVoteTraitValid((VoteTypes)iI, eVoteSource))	// PrereqOrTraits (added by this mod)
 				{
 					VoteSelectionSubData kData;
 					kData.eVote = (VoteTypes)iI;
@@ -9032,7 +9187,35 @@ VoteSelectionData* CvGame::addVoteSelection(VoteSourceTypes eVoteSource)
 					kData.ePlayer = NO_PLAYER;
 					kData.eOtherPlayer = NO_PLAYER;
 
-					if (GC.getVoteInfo(kData.eVote).isOpenBorders())
+					// Excommunication (added by this mod): one option for each player that can be excommunicated
+					if (GC.getVoteInfo(kData.eVote).isExcommunicate())
+					{
+						for (int iPlayer1 = 0; iPlayer1 < MAX_CIV_PLAYERS; ++iPlayer1)
+						{
+							kData.ePlayer = (PlayerTypes)iPlayer1;
+
+							if (isValidVoteSelection(eVoteSource, kData))
+							{
+								kData.szText = gDLL->getText("TXT_KEY_POPUP_ELECTION_EXCOMMUNICATE", GET_PLAYER(kData.ePlayer).getNameKey(), GET_PLAYER(kData.ePlayer).getCivilizationShortDescriptionKey(), getVoteRequired(kData.eVote, eVoteSource), countPossibleVote(kData.eVote, eVoteSource));
+								pData->aVoteOptions.push_back(kData);
+							}
+						}
+					}
+					// Crusade (added by this mod): one option for each heathen
+					else if (GC.getVoteInfo(kData.eVote).isCrusade())
+					{
+						for (int iPlayer1 = 0; iPlayer1 < MAX_CIV_PLAYERS; ++iPlayer1)
+						{
+							kData.ePlayer = (PlayerTypes)iPlayer1;
+
+							if (isValidVoteSelection(eVoteSource, kData))
+							{
+								kData.szText = gDLL->getText("TXT_KEY_POPUP_ELECTION_CRUSADE", GET_PLAYER(kData.ePlayer).getCivilizationShortDescriptionKey(), getVoteRequired(kData.eVote, eVoteSource), countPossibleVote(kData.eVote, eVoteSource));
+								pData->aVoteOptions.push_back(kData);
+							}
+						}
+					}
+					else if (GC.getVoteInfo(kData.eVote).isOpenBorders())
 					{
 						if (isValidVoteSelection(eVoteSource, kData))
 						{
@@ -9326,7 +9509,11 @@ void CvGame::doVoteResults()
 					{
 						if (getPlayerVote((PlayerTypes)iJ, pVoteTriggered->getID()) == PLAYER_VOTE_NEVER)
 						{
-							bPassed = false;
+							// Crusade (added by this mod): a defier does not stop it, it only stays out (CvPlayer::startCrusade)
+							if (!GC.getVoteInfo(eVote).isCrusade())
+							{
+								bPassed = false;
+							}
 
 							GET_PLAYER((PlayerTypes)iJ).setDefiedResolution(eVoteSource, pVoteTriggered->kVoteOption);
 						}
@@ -9451,6 +9638,24 @@ void CvGame::doVoteSelection()
 			{
 				setVoteTimer(eVoteSource, (GC.getVoteSourceInfo(eVoteSource).getVoteInterval() * GC.getGameSpeedInfo(getGameSpeedType()).getVictoryDelayPercent()) / 100);
 
+				// VoteSources/IntervalPercents of the traits of the players of the secretary general's team (added by this mod)
+				if (getSecretaryGeneral(eVoteSource) != NO_TEAM)
+				{
+					int iIntervalPercent = 0;
+					for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; ++iPlayer)
+					{
+						const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+						if (kLoopPlayer.isAlive() && kLoopPlayer.getTeam() == getSecretaryGeneral(eVoteSource))
+						{
+							iIntervalPercent += kLoopPlayer.getVoteSourceIntervalPercent(eVoteSource);
+						}
+					}
+					if (iIntervalPercent != 0)
+					{
+						setVoteTimer(eVoteSource, (getVoteTimer(eVoteSource) * std::max(0, 100 + iIntervalPercent)) / 100);
+					}
+				}
+
 				for (int iTeam1 = 0; iTeam1 < MAX_CIV_TEAMS; ++iTeam1)
 				{
 					CvTeam& kTeam1 = GET_TEAM((TeamTypes)iTeam1);
@@ -9482,7 +9687,8 @@ void CvGame::doVoteSelection()
 				}
 
 				bool bSecretaryGeneralVote = false;
-				if (canHaveSecretaryGeneral(eVoteSource))
+				// no election while a player is always the secretary general (VoteSources/AlwaysSecretaryGeneral, added by this mod)
+				if (canHaveSecretaryGeneral(eVoteSource) && getAlwaysSecretaryGeneral(eVoteSource) == NO_TEAM)
 				{
 					if (getSecretaryGeneralTimer(eVoteSource) > 0)
 					{

@@ -312,6 +312,28 @@ public:
 	void doLiberationTraits(PlayerTypes eLiberatedPlayer);	// added by this mod
 	int getLiberationAttitude(PlayerTypes ePlayer) const;	// Exposed to Python (added by this mod)
 	void changeLiberationAttitude(PlayerTypes ePlayer, int iChange);	// added by this mod
+	AttitudeTypes getExcommunicationAttitude() const;	// Exposed to Python (added by this mod)
+	bool canExcommunicate(PlayerTypes eTarget) const;	// Exposed to Python (added by this mod)
+	AttitudeTypes getExcommunicationJudgeAttitude(PlayerTypes eTarget) const;	// Exposed to Python (added by this mod)
+	void excommunicate(VoteTypes eVote, VoteSourceTypes eVoteSource);	// added by this mod
+	bool isAlwaysSecretaryGeneral(VoteSourceTypes eVoteSource) const;	// Exposed to Python (added by this mod)
+	int getVoteSourceExtraVotesPercent(VoteSourceTypes eVoteSource) const;	// Exposed to Python (added by this mod)
+	int getVoteSourceIntervalPercent(VoteSourceTypes eVoteSource) const;	// Exposed to Python (added by this mod)
+	void doExcommunicationDecay();	// added by this mod
+	ReligionTypes getExcommunicationReligion() const;	// Exposed to Python (added by this mod)
+	int getExcommunicationUnhappiness() const;	// Exposed to Python (added by this mod)
+	int getExcommunicatedAttitude(PlayerTypes eFromPlayer) const;	// Exposed to Python (added by this mod)
+	void startCrusade(const VoteTriggeredData& kData);	// added by this mod
+	void endCrusade();	// added by this mod
+	void doCrusade();	// added by this mod
+	VoteTypes getCrusadeVote() const;	// Exposed to Python (added by this mod)
+	int getCrusadeTurns() const;	// Exposed to Python (added by this mod)
+	bool isCrusader(PlayerTypes ePlayer) const;	// Exposed to Python (added by this mod)
+	int getCrusadeAttitude(PlayerTypes eFromPlayer) const;	// Exposed to Python (added by this mod)
+	bool isCrusadeNoPeace(PlayerTypes ePlayer) const;	// added by this mod
+	bool hasCrusadePromotion(PromotionTypes ePromotion) const;	// added by this mod
+	void setCrusadePromotion(PromotionTypes ePromotion, bool bNewValue);	// added by this mod
+	void applyCrusadePromotions(CvUnit* pUnit) const;	// added by this mod
 	int getNationalWonderMaxChange(BuildingClassTypes eBuildingClass) const;	// Exposed to Python (added by this mod)
 	int getMaxPlayerBuildingClassInstances(BuildingClassTypes eBuildingClass) const;	// Exposed to Python (added by this mod)
 	int getFormerCapitalBuildingProductionModifier(BuildingClassTypes eBuildingClass) const;	// Exposed to Python (added by this mod)
@@ -1324,6 +1346,7 @@ public:
 
 	bool hasShrine(ReligionTypes eReligion);
 	int getVotes(VoteTypes eVote, VoteSourceTypes eVoteSource) const;   // Exposed to Python
+	int getBaseVotes(VoteTypes eVote, VoteSourceTypes eVoteSource) const;	// added by this mod: without VoteSources/ExtraVotes
 	void processVoteSourceBonus(VoteSourceTypes eVoteSource, bool bActive);
 	bool canDoResolution(VoteSourceTypes eVoteSource, const VoteSelectionSubData& kData) const;
 	bool canDefyResolution(VoteSourceTypes eVoteSource, const VoteSelectionSubData& kData) const;
@@ -1621,6 +1644,17 @@ protected:
 	int* m_paiUnitClassCount;
 	int* m_paiUnitClassMaking;
 	int* m_paiUnitClassTrained;	// added by this mod
+	// Excommunication (added by this mod): the religion this player is excommunicated from (NO_RELIGION: none), the
+	// unhappiness in its cities with it, the attitude of the players with it as state religion, and their decay
+	ReligionTypes m_eExcommunicationReligion;
+	int m_iExcommunicationUnhappiness;
+	int m_iExcommunicationAttitude;
+	int m_iExcommunicationDecayTurns;
+	int m_iExcommunicationDecayTimer;
+	// Crusade (added by this mod): the crusade vote against this player (NO_VOTE: none), the turns left, the crusaders
+	VoteTypes m_eCrusadeVote;
+	int m_iCrusadeTurns;
+	bool m_abCrusader[MAX_PLAYERS];
 	int* m_paiBuildingClassCount;
 	int* m_paiBuildingClassMaking;
 	int* m_paiHurryCount;
