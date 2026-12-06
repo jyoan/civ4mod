@@ -266,3 +266,27 @@ AI の態度・情報の公開・属国・取引・ユニットの贈与（レ�
 - 志向が複数あれば、いちばん甘い値（`std::max`）。志向の説明文に `TXT_KEY_TRAIT_EXCOMMUNICATION`（態度の名前）・`TXT_KEY_TRAIT_EXCOMMUNICATION_DEMAND`。
 - 外交の態度の説明（スコアボードなど）で、見ている側が志向を持つとき、相手への自分の態度を `TXT_KEY_MISC_EXCOMMUNICATION_ATTITUDE` で出す。破門の対象なら赤で `TXT_KEY_MISC_EXCOMMUNICATION_TARGET`、態度は条件を満たすが国教が違うなら `TXT_KEY_MISC_EXCOMMUNICATION_OTHER_RELIGION`。
 - Python は `CyPlayer.getExcommunicationAttitude()`・`canExcommunicate(eTarget)`・`getExcommunicationJudgeAttitude(eTarget)`、`CvTraitInfo.getExcommunicationAttitude()`
+
+## `VoteInfo/Excommunication`（`iAnarchyTurns`・`iUnhappiness`・`iAttitudeChange`・`iDecayTurns`・`bStopTrading`）
+
+- ファイル: `CIV4VoteInfo.xml`（BtS からコピー。この Mod で足した決議 `VOTE_EXCOMMUNICATE`「加盟国を破門する」、使徒宮殿）
+- 破門の決議（2026-12-06）。ノードがあれば破門の決議になる（`CvVoteInfo::isExcommunicate`）。
+- 選択肢: 事務総長（使徒宮殿は教皇）のチームのプレイヤーが破門できる（`CvPlayer::canExcommunicate`。志向の `Excommunication`）正式加盟国ごとに 1 つ（`CvGame::addVoteSelection`・`isValidVoteSelection`・`getExcommunicationJudge`）。テキストは `TXT_KEY_POPUP_ELECTION_EXCOMMUNICATE`。
+- 可決（`CvPlayer::excommunicate`）:
+  - `iAnarchyTurns`: 無政府期間のターン数（ゲーム速度の `iAnarchyPercent` を掛けて切り上げ。2 なら迅速 2・通常 2・エピック 3・マラソン 4）。
+  - `iUnhappiness`: 決議の宗教（`getVoteSourceReligion`）がある都市の不満（`CvCity::getExcommunicationUnhappiness`、都市の不満の説明に `TXT_KEY_ANGER_EXCOMMUNICATION`）。
+  - `iAttitudeChange`: その宗教を国教にしている別のチームのプレイヤーの態度（負の値。`CvPlayer::getExcommunicatedAttitude`、態度の説明に `TXT_KEY_MISC_ATTITUDE_EXCOMMUNICATED`）。
+  - `iDecayTurns`: ○ ターンごと（ゲーム速度の `iAnarchyPercent` を掛ける）に不満と態度が 1 ずつ 0 に戻る。0 なら戻らない。両方 0 になると破門は終わる（`CvPlayer::doExcommunicationDecay`）。
+  - `bStopTrading`: 投票できる加盟国とその国のあいだの取引（相互通行条約・資源・資金など）をすべて破棄する。`bForceNoTrade` の `stopTradingWithTeam` と違い、結んでから `PEACE_TREATY_LENGTH` ターンたっていない取引も破棄する。和平の取引と、属国が破棄できない取引は残す。一度きりで、そのあと結び直すのは止めない。
+  - 事務総長のチームで志向を持つプレイヤーは、その国の「図々しい要求をした」（`MEMORY_MADE_DEMAND`）を忘れる。
+  - 再び破門されると不満と態度を足す（宗教が違えば置き換える）。セーブデータ（`CvPlayer` の `uiFlag` 24）。
+- 否決: 何もしない。
+- 拒否（defy）できない（`CvPlayer::canDefyResolution`）。
+- AI の投票（`CvPlayerAI::AI_diploVote`）: 対象は必ず反対（事務総長と友好的でも）。ほかは破門できるか、対象への態度が用心以下なら賛成。AI の事務総長は、自分のチームが賛成する選択肢から BtS どおり無作為に選ぶ。
+- `VOTE_EXCOMMUNICATE` の値: 無政府 2・不満 3・態度 −4・10 ターンごとに戻る・交易停止。`iMinVoters` 3（正式加盟国が 3 未満では出ない）。
+- Python は `CyPlayer.getExcommunicationReligion()`・`getExcommunicationUnhappiness()`・`getExcommunicatedAttitude(eFromPlayer)`（`CvVoteInfo` のタグは Python に出していない）
+
+## `VoteInfo/PrereqOrTraits`
+
+- ファイル: `CIV4VoteInfo.xml`
+- 事務総長のチームのプレイヤーがどれかの志向を持つときだけ、その決議を選べる（`CvGame::isVoteTraitValid`。`addVoteSelection`）。空なら制限なし。`VOTE_EXCOMMUNICATE` には書いていない（志向の `Excommunication` がなければ選択肢が出ない）。

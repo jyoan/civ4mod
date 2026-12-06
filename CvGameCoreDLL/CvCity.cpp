@@ -5084,6 +5084,15 @@ static int getSpecialistTotal(const CvCity* pCity, int (CvSpecialistInfo::*pfVal
 	return iTotal;
 }
 
+// Excommunication (added by this mod): the owner is excommunicated from a religion that the city has
+int CvCity::getExcommunicationUnhappiness() const
+{
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	ReligionTypes eReligion = kOwner.getExcommunicationReligion();
+
+	return ((eReligion != NO_RELIGION && isHasReligion(eReligion)) ? kOwner.getExcommunicationUnhappiness() : 0);
+}
+
 // iHappinessPerReligion and CommercePerReligion of the traits of the owner (added by this mod): for each religion in the city
 int CvCity::getTraitReligionHappiness() const
 {
@@ -5303,6 +5312,7 @@ int CvCity::unhappyLevel(int iExtra) const
 		iUnhappiness -= std::min(0, GC.getHandicapInfo(getHandicapType()).getHappyBonus());
 		iUnhappiness += std::max(0, getVassalUnhappiness());
 		iUnhappiness += std::max(0, getEspionageHappinessCounter());
+		iUnhappiness += std::max(0, getExcommunicationUnhappiness());	// added by this mod
 	}
 
 	return std::max(0, iUnhappiness);

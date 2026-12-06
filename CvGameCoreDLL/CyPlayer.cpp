@@ -2333,6 +2333,21 @@ bool CyPlayer::canExcommunicate(int /*PlayerTypes*/ eTarget)
 	return (m_pPlayer && eTarget >= 0 && eTarget < MAX_PLAYERS) ? m_pPlayer->canExcommunicate((PlayerTypes)eTarget) : false;
 }
 
+int CyPlayer::getExcommunicationReligion()
+{
+	return m_pPlayer ? (int)m_pPlayer->getExcommunicationReligion() : -1;
+}
+
+int CyPlayer::getExcommunicationUnhappiness()
+{
+	return m_pPlayer ? m_pPlayer->getExcommunicationUnhappiness() : 0;
+}
+
+int CyPlayer::getExcommunicatedAttitude(int /*PlayerTypes*/ eFromPlayer)
+{
+	return (m_pPlayer && eFromPlayer >= 0 && eFromPlayer < MAX_PLAYERS) ? m_pPlayer->getExcommunicatedAttitude((PlayerTypes)eFromPlayer) : 0;
+}
+
 int CyPlayer::getExcommunicationJudgeAttitude(int /*PlayerTypes*/ eTarget)
 {
 	return (m_pPlayer && eTarget >= 0 && eTarget < MAX_PLAYERS && eTarget != m_pPlayer->getID()) ? (int)m_pPlayer->getExcommunicationJudgeAttitude((PlayerTypes)eTarget) : -1;

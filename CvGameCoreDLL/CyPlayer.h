@@ -525,6 +525,9 @@ public:
 	int getExcommunicationAttitude();	// added by this mod
 	bool canExcommunicate(int /*PlayerTypes*/ eTarget);	// added by this mod
 	int getExcommunicationJudgeAttitude(int /*PlayerTypes*/ eTarget);	// added by this mod
+	int getExcommunicationReligion();	// added by this mod
+	int getExcommunicationUnhappiness();	// added by this mod
+	int getExcommunicatedAttitude(int /*PlayerTypes*/ eFromPlayer);	// added by this mod
 	int getMaxPlayerBuildingClassInstances(int /*BuildingClassTypes*/ eBuildingClass);	// added by this mod
 	int getRouteMovementModifierInBorders();	// added by this mod
 	int getHappinessPerReligion();	// added by this mod

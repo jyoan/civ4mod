@@ -20259,6 +20259,12 @@ m_bForcePeace(false),
 m_bForceNoTrade(false),
 m_bForceWar(false),
 m_bAssignCity(false),
+m_bExcommunicate(false),
+m_iExcommunicationAnarchyTurns(0),
+m_iExcommunicationUnhappiness(0),
+m_iExcommunicationAttitudeChange(0),
+m_iExcommunicationDecayTurns(0),
+m_bExcommunicationStopTrading(false),
 m_pbForceCivic(NULL),
 m_abVoteSourceTypes(NULL)
 {
@@ -20371,6 +20377,59 @@ bool CvVoteInfo::isVoteSourceType(int i) const
 	return m_abVoteSourceTypes ? m_abVoteSourceTypes[i] : false; 
 }
 
+// Excommunication (added by this mod): the vote is against a full member (VoteSelectionSubData::ePlayer) that a player of
+// the team of the secretary general can excommunicate (CvPlayer::canExcommunicate). Passed: CvPlayer::excommunicate
+bool CvVoteInfo::isExcommunicate() const
+{
+	return m_bExcommunicate;
+}
+
+// Excommunication/iAnarchyTurns: anarchy of the excommunicated player, times iAnarchyPercent of the game speed
+int CvVoteInfo::getExcommunicationAnarchyTurns() const
+{
+	return m_iExcommunicationAnarchyTurns;
+}
+
+// Excommunication/iUnhappiness: unhappiness in its cities with the religion of the vote source
+int CvVoteInfo::getExcommunicationUnhappiness() const
+{
+	return m_iExcommunicationUnhappiness;
+}
+
+// Excommunication/iAttitudeChange: attitude of the players with that state religion toward it (negative)
+int CvVoteInfo::getExcommunicationAttitudeChange() const
+{
+	return m_iExcommunicationAttitudeChange;
+}
+
+// Excommunication/iDecayTurns: every this many turns (times iAnarchyPercent of the game speed) the unhappiness and the
+// attitude move 1 toward 0. 0: they last
+int CvVoteInfo::getExcommunicationDecayTurns() const
+{
+	return m_iExcommunicationDecayTurns;
+}
+
+// Excommunication/bStopTrading: the voting members stop trading with it (as bForceNoTrade)
+bool CvVoteInfo::isExcommunicationStopTrading() const
+{
+	return m_bExcommunicationStopTrading;
+}
+
+int CvVoteInfo::getNumPrereqOrTraits() const
+{
+	return (int)m_aiPrereqOrTraits.size();
+}
+
+int CvVoteInfo::getPrereqOrTraits(int i) const
+{
+	return (i > -1 && i < getNumPrereqOrTraits()) ? m_aiPrereqOrTraits[i] : -1;
+}
+
+const std::vector<int>& CvVoteInfo::getPrereqOrTraitsVector() const
+{
+	return m_aiPrereqOrTraits;
+}
+
 bool CvVoteInfo::read(CvXMLLoadUtility* pXML)
 {
 	if (!CvInfoBase::read(pXML))
@@ -20395,6 +20454,19 @@ bool CvVoteInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bForceNoTrade, "bForceNoTrade");
 	pXML->GetChildXmlValByName(&m_bForceWar, "bForceWar");
 	pXML->GetChildXmlValByName(&m_bAssignCity, "bAssignCity");
+	// Excommunication (added by this mod): iAnarchyTurns, iUnhappiness, iAttitudeChange, iDecayTurns, bStopTrading
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Excommunication"))
+	{
+		m_bExcommunicate = true;
+		pXML->GetChildXmlValByName(&m_iExcommunicationAnarchyTurns, "iAnarchyTurns");
+		pXML->GetChildXmlValByName(&m_iExcommunicationUnhappiness, "iUnhappiness");
+		pXML->GetChildXmlValByName(&m_iExcommunicationAttitudeChange, "iAttitudeChange");
+		pXML->GetChildXmlValByName(&m_iExcommunicationDecayTurns, "iDecayTurns");
+		pXML->GetChildXmlValByName(&m_bExcommunicationStopTrading, "bStopTrading");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+	// PrereqOrTraits (added by this mod; the traits are loaded before the votes)
+	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
 
 	pXML->SetVariableListTagPair(&m_pbForceCivic, "ForceCivics", sizeof(GC.getCivicInfo((CivicTypes)0)), GC.getNumCivicInfos());
 	pXML->SetVariableListTagPair(&m_abVoteSourceTypes, "DiploVotes", sizeof(GC.getVoteSourceInfo((VoteSourceTypes)0)), GC.getNumVoteSourceInfos());

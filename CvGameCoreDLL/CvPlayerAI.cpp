@@ -5184,6 +5184,7 @@ int CvPlayerAI::AI_getAttitudeVal(PlayerTypes ePlayer, bool bForced) const
 	iAttitude += AI_getStationedUnitAttitude(ePlayer);	// iStationedAttitudeChange of the units (added by this mod)
 	iAttitude += AI_getDenounceAttitude(ePlayer);	// iDenounceAttitudeChange of the traits (added by this mod)
 	iAttitude += getLiberationAttitude(ePlayer);	// Liberation/iAttitudeChange of the traits of ePlayer (added by this mod)
+	iAttitude += GET_PLAYER(ePlayer).getExcommunicatedAttitude(getID());	// ePlayer is excommunicated from our state religion (added by this mod)
 
 	return range(iAttitude, -100, 100);
 }
@@ -5694,6 +5695,12 @@ PlayerVoteTypes CvPlayerAI::AI_diploVote(const VoteSelectionSubData& kVoteData, 
 	{
 		TeamTypes eSecretaryGeneral = GC.getGameINLINE().getSecretaryGeneral(eVoteSource);
 
+		// Excommunication (added by this mod): the target never votes for it, even when friendly to the secretary general
+		if (GC.getVoteInfo(eVote).isExcommunicate() && kVoteData.ePlayer != NO_PLAYER && GET_PLAYER(kVoteData.ePlayer).getTeam() == getTeam())
+		{
+			return PLAYER_VOTE_NO;
+		}
+
 		if (!bPropose)
 		{
 			if (eSecretaryGeneral != NO_TEAM)
@@ -5879,6 +5886,13 @@ PlayerVoteTypes CvPlayerAI::AI_diploVote(const VoteSelectionSubData& kVoteData, 
 						}
 					}
 				}
+			}
+			else if (GC.getVoteInfo(eVote).isExcommunicate())
+			{
+				// Excommunication (added by this mod): the judge proposes it; the others vote for it when they are cautious
+				// or worse toward the target
+				FAssert(kVoteData.ePlayer != NO_PLAYER);
+				bValid = (canExcommunicate(kVoteData.ePlayer) || AI_getAttitude(kVoteData.ePlayer) <= ATTITUDE_CAUTIOUS);
 			}
 			else if (GC.getVoteInfo(eVote).isForcePeace())
 			{

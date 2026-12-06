@@ -443,6 +443,11 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	m_iLargestCityHappiness = 0;
 	m_iWarWearinessPercentAnger = 0;
 	m_iPeaceAngerTimes100 = 0;
+	m_eExcommunicationReligion = NO_RELIGION;	// added by this mod
+	m_iExcommunicationUnhappiness = 0;
+	m_iExcommunicationAttitude = 0;
+	m_iExcommunicationDecayTurns = 0;
+	m_iExcommunicationDecayTimer = 0;
 	m_iRevolutionAnarchyTurns = 0;
 	m_iAnarchyTurnsSpent = 0;
 	m_iNumUnitsKilled = 0;
@@ -3394,6 +3399,7 @@ void CvPlayer::doTurn()
 
 	updateWarWearinessPercentAnger();
 	doPeaceAnger();	// added by this mod
+	doExcommunicationDecay();	// added by this mod
 
 	doEvents();
 
@@ -19025,6 +19031,18 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	{
 		pStream->Read(GC.getNumUnitClassInfos(), m_paiUnitClassTrained);
 	}
+
+	// Excommunication (uiFlag 24). Older saves: none (reset)
+	if (uiFlag > 23)
+	{
+		int iReligion;
+		pStream->Read(&iReligion);
+		m_eExcommunicationReligion = (ReligionTypes)iReligion;
+		pStream->Read(&m_iExcommunicationUnhappiness);
+		pStream->Read(&m_iExcommunicationAttitude);
+		pStream->Read(&m_iExcommunicationDecayTurns);
+		pStream->Read(&m_iExcommunicationDecayTimer);
+	}
 }
 
 //
@@ -19035,7 +19053,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 23;	// 23: m_paiUnitClassTrained. 22: m_aiLiberationAttitude. 21: m_bFoundingOverlordDone, m_eFoundingOverlord, m_iIndependenceState, m_iIndependenceWarTurn and m_iLastTributeDemandTurn. 20: m_aiAttitudeCombatCount. 19: m_paiTraitCounter. 18: m_bFoundingVassalDone, m_bFoundingVassal and m_eAIHandicap. 17: m_aiExploredPlotCount and m_aiExplorationRemainder. 16: the civic slots after slot 0 (m_paeCivics). 2: FEAT_GLOBAL_SPELL, 3: m_paiFreeTraitCount, 4: m_paiConditionalTraitCount, 5: m_paiBuildingClassExtraCommerce, 6: m_iPeaceAngerTimes100, 7: m_iNumUnitsKilled and m_iNumCitiesConquered, 8: m_paiSpecialistTypeExtraCommerce, 9: m_iRevolutionAnarchyTurns and m_iAnarchyTurnsSpent, 10: m_paiLearnedUnit and m_paiLearnedBuilding, 11: m_abCityConqueredBy, 12: m_paiTraitTurns, 13: m_eLastConqueror, 14: m_iRandomBasicTraitTurn and m_paiRandomBasicTrait, 15: m_abFriendlyTraitGainedFrom (added by this mod)
+	uint uiFlag = 24;	// 24: the excommunication (m_eExcommunicationReligion...). 23: m_paiUnitClassTrained. 22: m_aiLiberationAttitude. 21: m_bFoundingOverlordDone, m_eFoundingOverlord, m_iIndependenceState, m_iIndependenceWarTurn and m_iLastTributeDemandTurn. 20: m_aiAttitudeCombatCount. 19: m_paiTraitCounter. 18: m_bFoundingVassalDone, m_bFoundingVassal and m_eAIHandicap. 17: m_aiExploredPlotCount and m_aiExplorationRemainder. 16: the civic slots after slot 0 (m_paeCivics). 2: FEAT_GLOBAL_SPELL, 3: m_paiFreeTraitCount, 4: m_paiConditionalTraitCount, 5: m_paiBuildingClassExtraCommerce, 6: m_iPeaceAngerTimes100, 7: m_iNumUnitsKilled and m_iNumCitiesConquered, 8: m_paiSpecialistTypeExtraCommerce, 9: m_iRevolutionAnarchyTurns and m_iAnarchyTurnsSpent, 10: m_paiLearnedUnit and m_paiLearnedBuilding, 11: m_abCityConqueredBy, 12: m_paiTraitTurns, 13: m_eLastConqueror, 14: m_iRandomBasicTraitTurn and m_paiRandomBasicTrait, 15: m_abFriendlyTraitGainedFrom (added by this mod)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iStartingX);
@@ -19491,6 +19509,11 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	// Liberation of the traits (uiFlag 22, added by this mod)
 	pStream->Write(MAX_PLAYERS, m_aiLiberationAttitude);
 	pStream->Write(GC.getNumUnitClassInfos(), m_paiUnitClassTrained);
+	pStream->Write((int)m_eExcommunicationReligion);	// Excommunication (uiFlag 24, added by this mod)
+	pStream->Write(m_iExcommunicationUnhappiness);
+	pStream->Write(m_iExcommunicationAttitude);
+	pStream->Write(m_iExcommunicationDecayTurns);
+	pStream->Write(m_iExcommunicationDecayTimer);
 }
 
 void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThreshold, bool bIncrementExperience, int iX, int iY)
@@ -23095,6 +23118,12 @@ bool CvPlayer::canDoResolution(VoteSourceTypes eVoteSource, const VoteSelectionS
 bool CvPlayer::canDefyResolution(VoteSourceTypes eVoteSource, const VoteSelectionSubData& kData) const
 {
 	if (GC.getGameINLINE().getSecretaryGeneral(eVoteSource) == getTeam())
+	{
+		return false;
+	}
+
+	// Excommunication (added by this mod): cannot be defied
+	if (GC.getVoteInfo(kData.eVote).isExcommunicate())
 	{
 		return false;
 	}

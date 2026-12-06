@@ -315,6 +315,11 @@ public:
 	AttitudeTypes getExcommunicationAttitude() const;	// Exposed to Python (added by this mod)
 	bool canExcommunicate(PlayerTypes eTarget) const;	// Exposed to Python (added by this mod)
 	AttitudeTypes getExcommunicationJudgeAttitude(PlayerTypes eTarget) const;	// Exposed to Python (added by this mod)
+	void excommunicate(VoteTypes eVote, VoteSourceTypes eVoteSource);	// added by this mod
+	void doExcommunicationDecay();	// added by this mod
+	ReligionTypes getExcommunicationReligion() const;	// Exposed to Python (added by this mod)
+	int getExcommunicationUnhappiness() const;	// Exposed to Python (added by this mod)
+	int getExcommunicatedAttitude(PlayerTypes eFromPlayer) const;	// Exposed to Python (added by this mod)
 	int getNationalWonderMaxChange(BuildingClassTypes eBuildingClass) const;	// Exposed to Python (added by this mod)
 	int getMaxPlayerBuildingClassInstances(BuildingClassTypes eBuildingClass) const;	// Exposed to Python (added by this mod)
 	int getFormerCapitalBuildingProductionModifier(BuildingClassTypes eBuildingClass) const;	// Exposed to Python (added by this mod)
@@ -1624,6 +1629,13 @@ protected:
 	int* m_paiUnitClassCount;
 	int* m_paiUnitClassMaking;
 	int* m_paiUnitClassTrained;	// added by this mod
+	// Excommunication (added by this mod): the religion this player is excommunicated from (NO_RELIGION: none), the
+	// unhappiness in its cities with it, the attitude of the players with it as state religion, and their decay
+	ReligionTypes m_eExcommunicationReligion;
+	int m_iExcommunicationUnhappiness;
+	int m_iExcommunicationAttitude;
+	int m_iExcommunicationDecayTurns;
+	int m_iExcommunicationDecayTimer;
 	int* m_paiBuildingClassCount;
 	int* m_paiBuildingClassMaking;
 	int* m_paiHurryCount;

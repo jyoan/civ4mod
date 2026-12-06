@@ -2673,4 +2673,40 @@
 		<Spanish>Attitude of %s1 (excommunication): %s2 - not the same state religion</Spanish>
 		<Japanese>%s1 &#12398;&#24907;&#24230;&#65288;&#30772;&#38272;&#12398;&#21028;&#23450;&#65289;: %s2 &#8213; &#22269;&#25945;&#12364;&#21516;&#12376;&#12391;&#12394;&#12356;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_EXCOMMUNICATE</Tag>
+		<English>Excommunicate a member</English>
+		<French>Excommunicate a member</French>
+		<German>Excommunicate a member</German>
+		<Italian>Excommunicate a member</Italian>
+		<Spanish>Excommunicate a member</Spanish>
+		<Japanese>&#21152;&#30431;&#22269;&#12434;&#30772;&#38272;&#12377;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_ELECTION_EXCOMMUNICATE</Tag>
+		<English>Excommunicate %s1 of %s2 (Requires %d3 of %d4 Total Votes)</English>
+		<French>Excommunicate %s1 of %s2 (Requires %d3 of %d4 Total Votes)</French>
+		<German>Excommunicate %s1 of %s2 (Requires %d3 of %d4 Total Votes)</German>
+		<Italian>Excommunicate %s1 of %s2 (Requires %d3 of %d4 Total Votes)</Italian>
+		<Spanish>Excommunicate %s1 of %s2 (Requires %d3 of %d4 Total Votes)</Spanish>
+		<Japanese>%s2&#12398;%s1&#12434;&#30772;&#38272;&#12377;&#12427;&#65288;&#32207;&#31080;&#25968;%d4&#20013;%d3&#31080;&#24517;&#35201;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ANGER_EXCOMMUNICATION</Tag>
+		<English>+%d1[ICON_UNHAPPY]: "We have been excommunicated!"</English>
+		<French>+%d1[ICON_UNHAPPY]: "We have been excommunicated!"</French>
+		<German>+%d1[ICON_UNHAPPY]: "We have been excommunicated!"</German>
+		<Italian>+%d1[ICON_UNHAPPY]: "We have been excommunicated!"</Italian>
+		<Spanish>+%d1[ICON_UNHAPPY]: "We have been excommunicated!"</Spanish>
+		<Japanese> +%d1[ICON_UNHAPPY]&#65306;&#12300;&#25105;&#12293;&#12399;&#30772;&#38272;&#12373;&#12428;&#12390;&#12375;&#12414;&#12387;&#12383;&#65281;&#12301;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_EXCOMMUNICATED</Tag>
+		<English>%D1: You are excommunicated</English>
+		<French>%D1: You are excommunicated</French>
+		<German>%D1: You are excommunicated</German>
+		<Italian>%D1: You are excommunicated</Italian>
+		<Spanish>%D1: You are excommunicated</Spanish>
+		<Japanese>%D1: &#12362;&#21069;&#12399;&#30772;&#38272;&#12373;&#12428;&#12383;&#32773;&#12384;</Japanese>
+	</TEXT>
 </Civ4GameText>

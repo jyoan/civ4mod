@@ -4665,6 +4665,17 @@ public:
 	bool isForceNoTrade() const;	// Exposed to Python
 	bool isForceWar() const;	// Exposed to Python
 	bool isAssignCity() const;	// Exposed to Python
+	// Excommunication (added by this mod): a vote against a full member that the secretary general can excommunicate
+	bool isExcommunicate() const;
+	int getExcommunicationAnarchyTurns() const;
+	int getExcommunicationUnhappiness() const;
+	int getExcommunicationAttitudeChange() const;
+	int getExcommunicationDecayTurns() const;
+	bool isExcommunicationStopTrading() const;
+	// PrereqOrTraits (added by this mod): the secretary general can choose the vote only if a player of its team has one
+	int getNumPrereqOrTraits() const;
+	int getPrereqOrTraits(int i) const;
+	const std::vector<int>& getPrereqOrTraitsVector() const;
 
 	// Arrays
 
@@ -4692,6 +4703,13 @@ protected:
 	bool m_bForceNoTrade;
 	bool m_bForceWar;
 	bool m_bAssignCity;
+	bool m_bExcommunicate;	// added by this mod
+	int m_iExcommunicationAnarchyTurns;	// added by this mod
+	int m_iExcommunicationUnhappiness;	// added by this mod
+	int m_iExcommunicationAttitudeChange;	// added by this mod
+	int m_iExcommunicationDecayTurns;	// added by this mod
+	bool m_bExcommunicationStopTrading;	// added by this mod
+	std::vector<int> m_aiPrereqOrTraits;	// added by this mod
 
 	// Arrays
 

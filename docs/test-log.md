@@ -240,3 +240,4 @@
 - 2026-12-05: 志向の `iBonusStackLimit`（`TRAIT_TEST` 2。同じ資源 2 つで幸福の内訳の「資源（志向）により」が増える）と `bOneCityChallenge`（`CIVIC_TEST_ONE_CITY` の採用中に開拓者が作れず建設できない、占領した都市が破壊される、やめると戻る）を確認
 
 - 2026-12-06: 志向の `Excommunication`（`CIVIC_TEST_EXCOMMUNICATION`。人間の判定の態度が用心から始まる、AI の要求で下がる、国教が違うと「国教が同じでない」、同じ国教で苛立ち以下なら赤字の「破門の対象」）を確認
+- 2026-12-06: 破門の決議 `VOTE_EXCOMMUNICATE`（`VoteInfo/Excommunication`。教皇の自分が苛立ち以下の同じ国教の AI を選び可決、無政府期間・都市の不満「我々は破門されてしまった！」・同じ国教の AI の態度「お前は破門された者だ −4」・結んだばかりの相互通行条約の破棄）を確認

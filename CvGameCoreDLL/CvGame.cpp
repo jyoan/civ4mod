@@ -4496,6 +4496,60 @@ bool CvGame::canDoResolution(VoteSourceTypes eVoteSource, const VoteSelectionSub
 	return true;
 }
 
+// Excommunication (added by this mod): a player of the team of the secretary general of eVoteSource that can excommunicate
+// eTarget (CvPlayer::canExcommunicate), or NO_PLAYER
+PlayerTypes CvGame::getExcommunicationJudge(VoteSourceTypes eVoteSource, PlayerTypes eTarget) const
+{
+	TeamTypes eSecretaryGeneral = getSecretaryGeneral(eVoteSource);
+	int iI;
+
+	if (eSecretaryGeneral == NO_TEAM || eTarget == NO_PLAYER)
+	{
+		return NO_PLAYER;
+	}
+
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (kLoopPlayer.isAlive() && kLoopPlayer.getTeam() == eSecretaryGeneral && kLoopPlayer.canExcommunicate(eTarget))
+		{
+			return (PlayerTypes)iI;
+		}
+	}
+
+	return NO_PLAYER;
+}
+
+// PrereqOrTraits of the votes (added by this mod): a player of the team of the secretary general has one of the traits
+bool CvGame::isVoteTraitValid(VoteTypes eVote, VoteSourceTypes eVoteSource) const
+{
+	const std::vector<int>& aiTraits = GC.getVoteInfo(eVote).getPrereqOrTraitsVector();
+	TeamTypes eSecretaryGeneral;
+	int iI;
+
+	if (aiTraits.empty())
+	{
+		return true;
+	}
+
+	eSecretaryGeneral = getSecretaryGeneral(eVoteSource);
+	if (eSecretaryGeneral == NO_TEAM)
+	{
+		return false;
+	}
+
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (kLoopPlayer.isAlive() && kLoopPlayer.getTeam() == eSecretaryGeneral && kLoopPlayer.hasPrereqOrTrait(aiTraits))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
 bool CvGame::isValidVoteSelection(VoteSourceTypes eVoteSource, const VoteSelectionSubData& kData) const
 {
 	if (NO_PLAYER != kData.ePlayer)
@@ -4527,6 +4581,18 @@ bool CvGame::isValidVoteSelection(VoteSourceTypes eVoteSource, const VoteSelecti
 	if (iNumVoters  < GC.getVoteInfo(kData.eVote).getMinVoters())
 	{
 		return false;
+	}
+
+	// Excommunication (added by this mod): against a full member of another team than the secretary general's, that a player
+	// of that team can excommunicate
+	if (GC.getVoteInfo(kData.eVote).isExcommunicate())
+	{
+		if (NO_PLAYER == kData.ePlayer || !GET_PLAYER(kData.ePlayer).isFullMember(eVoteSource))
+		{
+			return false;
+		}
+
+		return (getExcommunicationJudge(eVoteSource, kData.ePlayer) != NO_PLAYER);
 	}
 
 	if (GC.getVoteInfo(kData.eVote).isOpenBorders())
@@ -7602,7 +7668,15 @@ void CvGame::processVote(const VoteTriggeredData& kData, int iChange)
 
 	if (iChange > 0)
 	{
-		if (kVote.isOpenBorders())
+		// Excommunication (added by this mod)
+		if (kVote.isExcommunicate())
+		{
+			FAssert(NO_PLAYER != kData.kVoteOption.ePlayer);
+			GET_PLAYER(kData.kVoteOption.ePlayer).excommunicate(kData.kVoteOption.eVote, kData.eVoteSource);
+
+			setVoteOutcome(kData, NO_PLAYER_VOTE);
+		}
+		else if (kVote.isOpenBorders())
 		{
 			for (int iTeam1 = 0; iTeam1 < MAX_CIV_PLAYERS; ++iTeam1)
 			{
@@ -9024,7 +9098,7 @@ VoteSelectionData* CvGame::addVoteSelection(VoteSourceTypes eVoteSource)
 		{
 			if (GC.getVoteInfo((VoteTypes)iI).isVoteSourceType(eVoteSource))
 			{
-				if (isChooseElection((VoteTypes)iI))
+				if (isChooseElection((VoteTypes)iI) && isVoteTraitValid((VoteTypes)iI, eVoteSource))	// PrereqOrTraits (added by this mod)
 				{
 					VoteSelectionSubData kData;
 					kData.eVote = (VoteTypes)iI;
@@ -9032,7 +9106,21 @@ VoteSelectionData* CvGame::addVoteSelection(VoteSourceTypes eVoteSource)
 					kData.ePlayer = NO_PLAYER;
 					kData.eOtherPlayer = NO_PLAYER;
 
-					if (GC.getVoteInfo(kData.eVote).isOpenBorders())
+					// Excommunication (added by this mod): one option for each player that can be excommunicated
+					if (GC.getVoteInfo(kData.eVote).isExcommunicate())
+					{
+						for (int iPlayer1 = 0; iPlayer1 < MAX_CIV_PLAYERS; ++iPlayer1)
+						{
+							kData.ePlayer = (PlayerTypes)iPlayer1;
+
+							if (isValidVoteSelection(eVoteSource, kData))
+							{
+								kData.szText = gDLL->getText("TXT_KEY_POPUP_ELECTION_EXCOMMUNICATE", GET_PLAYER(kData.ePlayer).getNameKey(), GET_PLAYER(kData.ePlayer).getCivilizationShortDescriptionKey(), getVoteRequired(kData.eVote, eVoteSource), countPossibleVote(kData.eVote, eVoteSource));
+								pData->aVoteOptions.push_back(kData);
+							}
+						}
+					}
+					else if (GC.getVoteInfo(kData.eVote).isOpenBorders())
 					{
 						if (isValidVoteSelection(eVoteSource, kData))
 						{

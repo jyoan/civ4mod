@@ -3697,6 +3697,161 @@ AttitudeTypes CvPlayer::getExcommunicationJudgeAttitude(PlayerTypes eTarget) con
 	return CvPlayerAI::AI_getAttitudeFromValue(range(iValue, -100, 100));
 }
 
+// Excommunication (added by this mod): the vote eVote (CvVoteInfo::isExcommunicate) of eVoteSource passed against this player.
+// Anarchy, unhappiness in the cities with the religion of the vote source, attitude of the players with that state
+// religion, the voting members stop trading with this team. The players of the team of the secretary general with the
+// trait forget the demands of this player (MEMORY_MADE_DEMAND): it has paid for them
+void CvPlayer::excommunicate(VoteTypes eVote, VoteSourceTypes eVoteSource)
+{
+	const CvVoteInfo& kVote = GC.getVoteInfo(eVote);
+	TeamTypes eSecretaryGeneral = GC.getGameINLINE().getSecretaryGeneral(eVoteSource);
+	ReligionTypes eReligion = GC.getGameINLINE().getVoteSourceReligion(eVoteSource);
+	int iAnarchyPercent = GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getAnarchyPercent();
+	int iTurns;
+	int iI;
+
+	if (eReligion == NO_RELIGION)
+	{
+		eReligion = getStateReligion();
+	}
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		CvPlayerAI& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (!kLoopPlayer.isAlive() || iI == getID())
+		{
+			continue;
+		}
+
+		if (kLoopPlayer.getTeam() == eSecretaryGeneral && kLoopPlayer.getExcommunicationAttitude() != NO_ATTITUDE)
+		{
+			kLoopPlayer.AI_changeMemoryCount(getID(), MEMORY_MADE_DEMAND, -kLoopPlayer.AI_getMemoryCount(getID(), MEMORY_MADE_DEMAND));
+		}
+
+	}
+
+	// bStopTrading: unlike stopTradingWithTeam (bForceNoTrade), also the deals signed less than PEACE_TREATY_LENGTH turns
+	// ago (open borders...). Not the peace deals nor the deals a vassal cannot cancel
+	if (kVote.isExcommunicationStopTrading())
+	{
+		CvDeal* pLoopDeal;
+		int iLoop;
+
+		for (pLoopDeal = GC.getGameINLINE().firstDeal(&iLoop); pLoopDeal != NULL; pLoopDeal = GC.getGameINLINE().nextDeal(&iLoop))
+		{
+			PlayerTypes eOther;
+			if (GET_PLAYER(pLoopDeal->getFirstPlayer()).getTeam() == getTeam())
+			{
+				eOther = pLoopDeal->getSecondPlayer();
+			}
+			else if (GET_PLAYER(pLoopDeal->getSecondPlayer()).getTeam() == getTeam())
+			{
+				eOther = pLoopDeal->getFirstPlayer();
+			}
+			else
+			{
+				continue;
+			}
+
+			if (GET_PLAYER(eOther).getTeam() == getTeam() || !GET_PLAYER(eOther).isVotingMember(eVoteSource) || pLoopDeal->isPeaceDeal())
+			{
+				continue;
+			}
+
+			if (pLoopDeal->isUncancelableVassalDeal(eOther) || pLoopDeal->isUncancelableVassalDeal(getID()))
+			{
+				continue;
+			}
+
+			pLoopDeal->kill();
+		}
+	}
+
+	// rounded up, so that 2 turns stay 2 on the quick speed (67%)
+	iTurns = (kVote.getExcommunicationAnarchyTurns() * iAnarchyPercent + 99) / 100;
+	if (iTurns > 0)
+	{
+		changeAnarchyTurns(iTurns);
+	}
+
+	if (kVote.getExcommunicationUnhappiness() != 0 || kVote.getExcommunicationAttitudeChange() != 0)
+	{
+		if (m_eExcommunicationReligion != eReligion)
+		{
+			m_iExcommunicationUnhappiness = 0;
+			m_iExcommunicationAttitude = 0;
+		}
+		m_eExcommunicationReligion = eReligion;
+		m_iExcommunicationUnhappiness += kVote.getExcommunicationUnhappiness();
+		m_iExcommunicationAttitude += kVote.getExcommunicationAttitudeChange();
+		m_iExcommunicationDecayTurns = (kVote.getExcommunicationDecayTurns() > 0) ? std::max(1, (kVote.getExcommunicationDecayTurns() * iAnarchyPercent) / 100) : 0;
+		m_iExcommunicationDecayTimer = m_iExcommunicationDecayTurns;
+		AI_makeAssignWorkDirty();
+	}
+}
+
+// Excommunication (added by this mod): every m_iExcommunicationDecayTurns turns, the unhappiness and the attitude move 1
+// toward 0. When both are 0, the excommunication is over
+void CvPlayer::doExcommunicationDecay()
+{
+	if (m_eExcommunicationReligion == NO_RELIGION)
+	{
+		return;
+	}
+
+	if (m_iExcommunicationDecayTurns > 0)
+	{
+		m_iExcommunicationDecayTimer--;
+		if (m_iExcommunicationDecayTimer <= 0)
+		{
+			m_iExcommunicationDecayTimer = m_iExcommunicationDecayTurns;
+			if (m_iExcommunicationUnhappiness != 0)
+			{
+				m_iExcommunicationUnhappiness += (m_iExcommunicationUnhappiness > 0) ? -1 : 1;
+				AI_makeAssignWorkDirty();
+			}
+			if (m_iExcommunicationAttitude != 0)
+			{
+				m_iExcommunicationAttitude += (m_iExcommunicationAttitude > 0) ? -1 : 1;
+			}
+		}
+	}
+
+	if (m_iExcommunicationUnhappiness == 0 && m_iExcommunicationAttitude == 0)
+	{
+		m_eExcommunicationReligion = NO_RELIGION;
+	}
+}
+
+// Excommunication (added by this mod): the religion this player is excommunicated from, NO_RELIGION if none
+ReligionTypes CvPlayer::getExcommunicationReligion() const
+{
+	return m_eExcommunicationReligion;
+}
+
+// Excommunication (added by this mod): the unhappiness in each city of this player with the religion
+int CvPlayer::getExcommunicationUnhappiness() const
+{
+	return (m_eExcommunicationReligion != NO_RELIGION) ? m_iExcommunicationUnhappiness : 0;
+}
+
+// Excommunication (added by this mod): the attitude of eFromPlayer toward this player, if eFromPlayer has the religion as
+// its state religion and is of another team (CvPlayerAI::AI_getAttitudeVal)
+int CvPlayer::getExcommunicatedAttitude(PlayerTypes eFromPlayer) const
+{
+	if (m_eExcommunicationReligion == NO_RELIGION || eFromPlayer == NO_PLAYER)
+	{
+		return 0;
+	}
+
+	if (GET_PLAYER(eFromPlayer).getTeam() == getTeam() || GET_PLAYER(eFromPlayer).getStateReligion() != m_eExcommunicationReligion)
+	{
+		return 0;
+	}
+
+	return m_iExcommunicationAttitude;
+}
+
 // NationalWonderMaxChanges of the traits (added by this mod): added to iMaxPlayerInstances of the national wonder class
 // (isBuildingClassMaxedOut, the building help). Not for building classes without a player limit
 int CvPlayer::getNationalWonderMaxChange(BuildingClassTypes eBuildingClass) const

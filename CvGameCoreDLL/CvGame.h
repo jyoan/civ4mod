@@ -270,6 +270,8 @@ public:
 	void changeDiploVote(VoteSourceTypes eVoteSource, int iChange);																					// Exposed to Python
 	bool canDoResolution(VoteSourceTypes eVoteSource, const VoteSelectionSubData& kData) const;
 	bool isValidVoteSelection(VoteSourceTypes eVoteSource, const VoteSelectionSubData& kData) const;
+	PlayerTypes getExcommunicationJudge(VoteSourceTypes eVoteSource, PlayerTypes eTarget) const;	// added by this mod
+	bool isVoteTraitValid(VoteTypes eVote, VoteSourceTypes eVoteSource) const;	// added by this mod
 
 	DllExport bool isDebugMode() const;																			// Exposed to Python
 	DllExport void toggleDebugMode();																				// Exposed to Python
