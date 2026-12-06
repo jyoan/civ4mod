@@ -328,6 +328,7 @@ public:
 	void doCrusade();	// added by this mod
 	VoteTypes getCrusadeVote() const;	// Exposed to Python (added by this mod)
 	int getCrusadeTurns() const;	// Exposed to Python (added by this mod)
+	int getCrusadeCooldown() const;	// Exposed to Python (added by this mod)
 	bool isCrusader(PlayerTypes ePlayer) const;	// Exposed to Python (added by this mod)
 	int getCrusadeAttitude(PlayerTypes eFromPlayer) const;	// Exposed to Python (added by this mod)
 	bool isCrusadeNoPeace(PlayerTypes ePlayer) const;	// added by this mod
@@ -1654,6 +1655,7 @@ protected:
 	// Crusade (added by this mod): the crusade vote against this player (NO_VOTE: none), the turns left, the crusaders
 	VoteTypes m_eCrusadeVote;
 	int m_iCrusadeTurns;
+	int m_iCrusadeCooldown;
 	bool m_abCrusader[MAX_PLAYERS];
 	int* m_paiBuildingClassCount;
 	int* m_paiBuildingClassMaking;

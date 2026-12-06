@@ -3646,7 +3646,8 @@ void CvCity::doWonderCompletedTraits(BuildingTypes eBuilding, int iProductionNee
 			{
 				changeGreatPeopleUnitProgress(eGreatPerson, iPoints);
 			}
-			szBuffer = gDLL->getText("TXT_KEY_MISC_WONDER_GREAT_PEOPLE", kBuilding.getTextKeyWide(), iPoints, getNameKey(), GC.getUnitClassInfo((UnitClassTypes)kBuilding.getGreatPeopleUnitClass()).getTextKeyWide());
+			// The unit of this civilization: the base game has no text for the key of the unit class of the great merchant
+			szBuffer = gDLL->getText("TXT_KEY_MISC_WONDER_GREAT_PEOPLE", kBuilding.getTextKeyWide(), iPoints, getNameKey(), (eGreatPerson != NO_UNIT) ? GC.getUnitInfo(eGreatPerson).getTextKeyWide() : GC.getUnitClassInfo((UnitClassTypes)kBuilding.getGreatPeopleUnitClass()).getTextKeyWide());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_INFO, kBuilding.getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), getX_INLINE(), getY_INLINE());
 		}
 	}

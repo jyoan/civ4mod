@@ -686,6 +686,8 @@
 				<iAttitudeChange>-2</iAttitudeChange>
 				<AttitudeThreshold>ATTITUDE_CAUTIOUS</AttitudeThreshold>
 				<iDefyMemoryCount>2</iDefyMemoryCount>
+				<bSecretaryGeneralNoWar>1</bSecretaryGeneralNoWar>
+				<iCooldownTurns>5</iCooldownTurns>
 			</Crusade>
 			<ForceCivics/>
 			<DiploVotes>

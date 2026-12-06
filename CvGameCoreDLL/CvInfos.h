@@ -4681,6 +4681,8 @@ public:
 	int getCrusadeAttitudeChange() const;
 	int getCrusadeAttitudeThreshold() const;
 	int getCrusadeDefyMemoryCount() const;
+	bool isCrusadeSecretaryGeneralNoWar() const;
+	int getCrusadeCooldownTurns() const;
 	// PrereqOrTraits (added by this mod): the secretary general can choose the vote only if a player of its team has one
 	int getNumPrereqOrTraits() const;
 	int getPrereqOrTraits(int i) const;
@@ -4726,6 +4728,8 @@ protected:
 	int m_iCrusadeAttitudeChange;	// added by this mod
 	int m_iCrusadeAttitudeThreshold;	// added by this mod
 	int m_iCrusadeDefyMemoryCount;	// added by this mod
+	bool m_bCrusadeSecretaryGeneralNoWar;	// added by this mod
+	int m_iCrusadeCooldownTurns;	// added by this mod
 	std::vector<int> m_aiPrereqOrTraits;	// added by this mod
 
 	// Arrays

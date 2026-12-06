@@ -2373,6 +2373,11 @@ int CyPlayer::getCrusadeTurns()
 	return m_pPlayer ? m_pPlayer->getCrusadeTurns() : 0;
 }
 
+int CyPlayer::getCrusadeCooldown()
+{
+	return m_pPlayer ? m_pPlayer->getCrusadeCooldown() : 0;
+}
+
 bool CyPlayer::isCrusader(int /*PlayerTypes*/ ePlayer)
 {
 	return m_pPlayer ? m_pPlayer->isCrusader((PlayerTypes)ePlayer) : false;
