@@ -680,14 +680,14 @@
 			<bAssignCity>0</bAssignCity>
 			<Crusade>
 				<bNoStateReligion>1</bNoStateReligion>
-				<iTurns>20</iTurns>
+				<iTurns>10</iTurns>
 				<bNoPeace>1</bNoPeace>
-				<PromotionType>PROMOTION_TEST_CRUSADE</PromotionType>
+				<PromotionType>PROMOTION_CRUSADER</PromotionType>
 				<iAttitudeChange>-2</iAttitudeChange>
 				<AttitudeThreshold>ATTITUDE_CAUTIOUS</AttitudeThreshold>
 				<iDefyMemoryCount>2</iDefyMemoryCount>
 				<bSecretaryGeneralNoWar>1</bSecretaryGeneralNoWar>
-				<iCooldownTurns>5</iCooldownTurns>
+				<iCooldownTurns>20</iCooldownTurns>
 			</Crusade>
 			<ForceCivics/>
 			<DiploVotes>
@@ -697,7 +697,7 @@
 				</DiploVote>
 			</DiploVotes>
 			<PrereqOrTraits>
-				<TraitType>TRAIT_TEST_EXCOMMUNICATION</TraitType>
+				<TraitType>TRAIT_PLENITUDO_POTESTATIS</TraitType>
 			</PrereqOrTraits>
 		</VoteInfo>
 	</VoteInfos>

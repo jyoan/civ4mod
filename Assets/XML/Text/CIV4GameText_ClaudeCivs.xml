@@ -4151,4 +4151,40 @@
 		<Spanish>Ancona</Spanish>
 		<Japanese>&#12450;&#12531;&#12467;&#12540;&#12490;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_PLENITUDO_POTESTATIS</Tag>
+		<English>Plenitude of Power</English>
+		<French>Plenitude of Power</French>
+		<German>Plenitude of Power</German>
+		<Italian>Plenitude of Power</Italian>
+		<Spanish>Plenitude of Power</Spanish>
+		<Japanese>&#25945;&#30343;&#27177;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_PLENITUDO_POTESTATIS_SHORT</Tag>
+		<English>Papacy</English>
+		<French>Papacy</French>
+		<German>Papacy</German>
+		<Italian>Papacy</Italian>
+		<Spanish>Papacy</Spanish>
+		<Japanese>&#25945;&#30343;&#27177;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_PLENITUDO_POTESTATIS_HELP</Tag>
+		<English>[NEWLINE][ICON_BULLET]Can call a crusade at the Apostolic Palace: the other members declare war on a heathen (10 turns, no peace, [LINK=PROMOTION_CRUSADER]Crusader[\LINK] promotion); the pope does not join, and the same player cannot be targeted again for 20 turns after it ends</English>
+		<French>[NEWLINE][ICON_BULLET]Can call a crusade at the Apostolic Palace: the other members declare war on a heathen (10 turns, no peace, [LINK=PROMOTION_CRUSADER]Crusader[\LINK] promotion); the pope does not join, and the same player cannot be targeted again for 20 turns after it ends</French>
+		<German>[NEWLINE][ICON_BULLET]Can call a crusade at the Apostolic Palace: the other members declare war on a heathen (10 turns, no peace, [LINK=PROMOTION_CRUSADER]Crusader[\LINK] promotion); the pope does not join, and the same player cannot be targeted again for 20 turns after it ends</German>
+		<Italian>[NEWLINE][ICON_BULLET]Can call a crusade at the Apostolic Palace: the other members declare war on a heathen (10 turns, no peace, [LINK=PROMOTION_CRUSADER]Crusader[\LINK] promotion); the pope does not join, and the same player cannot be targeted again for 20 turns after it ends</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]Can call a crusade at the Apostolic Palace: the other members declare war on a heathen (10 turns, no peace, [LINK=PROMOTION_CRUSADER]Crusader[\LINK] promotion); the pope does not join, and the same player cannot be targeted again for 20 turns after it ends</Spanish>
+		<Japanese>[NEWLINE][ICON_BULLET]&#20351;&#24466;&#23470;&#27583;&#12391;&#21313;&#23383;&#36557;&#12434;&#21628;&#12403;&#12363;&#12369;&#12425;&#12428;&#12427;: &#12411;&#12363;&#12398;&#21152;&#30431;&#22269;&#12364;&#30064;&#25945;&#24466;&#12395;&#23459;&#25126;&#12377;&#12427;&#65288;10 &#12479;&#12540;&#12531;&#12289;&#21644;&#24179;&#19981;&#21487;&#12289;[LINK=PROMOTION_CRUSADER]&#21313;&#23383;&#36557;[\LINK]&#12398;&#26119;&#36914;&#65289;&#12290;&#25945;&#30343;&#12399;&#21442;&#25126;&#12375;&#12394;&#12356;&#12290;&#32066;&#12431;&#12387;&#12390;&#12363;&#12425; 20 &#12479;&#12540;&#12531;&#12399;&#21516;&#12376;&#30456;&#25163;&#12434;&#36984;&#12409;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_CRUSADER</Tag>
+		<English>Crusader</English>
+		<French>Crusader</French>
+		<German>Crusader</German>
+		<Italian>Crusader</Italian>
+		<Spanish>Crusader</Spanish>
+		<Japanese>&#21313;&#23383;&#36557;</Japanese>
+	</TEXT>
 </Civ4GameText>

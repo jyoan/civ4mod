@@ -3765,5 +3765,31 @@
 			<iCultureRangeChange>2</iCultureRangeChange>
 			<PyOnCityFounded>foundReligionInFirstCity(pPlayer, 'RELIGION_CHRISTIANITY')</PyOnCityFounded>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_PLENITUDO_POTESTATIS</Type>
+			<Description>TXT_KEY_TRAIT_PLENITUDO_POTESTATIS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_PLENITUDO_POTESTATIS_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_PLENITUDO_POTESTATIS_HELP</Help>
+			<Excommunication>
+				<AttitudeThreshold>ATTITUDE_ANNOYED</AttitudeThreshold>
+			</Excommunication>
+			<VoteSources>
+				<AlwaysSecretaryGeneral>
+					<DiploVoteType>DIPLOVOTE_POPE</DiploVoteType>
+				</AlwaysSecretaryGeneral>
+				<ExtraVotes>
+					<ExtraVote>
+						<DiploVoteType>DIPLOVOTE_POPE</DiploVoteType>
+						<iPercent>20</iPercent>
+					</ExtraVote>
+				</ExtraVotes>
+				<IntervalPercents>
+					<IntervalPercent>
+						<DiploVoteType>DIPLOVOTE_POPE</DiploVoteType>
+						<iPercent>-50</iPercent>
+					</IntervalPercent>
+				</IntervalPercents>
+			</VoteSources>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

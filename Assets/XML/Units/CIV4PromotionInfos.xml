@@ -5174,5 +5174,14 @@
 			</ConditionalCombat>
 			<Button>Art/Interface/Buttons/Promotions/PROMOTION_LIBERATOR.dds</Button>
 		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_CRUSADER</Type>
+			<Description>TXT_KEY_PROMOTION_CRUSADER</Description>
+			<iCombatPercent>10</iCombatPercent>
+			<iEnemyHealChange>10</iEnemyHealChange>
+			<iNeutralHealChange>10</iNeutralHealChange>
+			<iFriendlyHealChange>10</iFriendlyHealChange>
+			<Button>,Art/Interface/Buttons/Promotions/Combat1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,8,2</Button>
+		</PromotionInfo>
 	</PromotionInfos>
 </Civ4PromotionInfos>

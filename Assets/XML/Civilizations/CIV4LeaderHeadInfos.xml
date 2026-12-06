@@ -36171,7 +36171,12 @@
 			<iFreedomAppreciation>10</iFreedomAppreciation>
 			<FavoriteCivic>CIVIC_THEOCRACY</FavoriteCivic>
 			<FavoriteReligion>RELIGION_CHRISTIANITY</FavoriteReligion>
-			<Traits/>
+			<Traits>
+				<Trait>
+					<TraitType>TRAIT_PLENITUDO_POTESTATIS</TraitType>
+					<bTrait>1</bTrait>
+				</Trait>
+			</Traits>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_CULTURE</FlavorType>
