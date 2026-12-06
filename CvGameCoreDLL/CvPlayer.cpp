@@ -450,6 +450,7 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	m_iExcommunicationDecayTimer = 0;
 	m_eCrusadeVote = NO_VOTE;	// added by this mod
 	m_iCrusadeTurns = 0;
+	m_iCrusadeCooldown = 0;
 	m_iRevolutionAnarchyTurns = 0;
 	m_iAnarchyTurnsSpent = 0;
 	m_iNumUnitsKilled = 0;
@@ -19056,6 +19057,12 @@ void CvPlayer::read(FDataStreamBase* pStream)
 		pStream->Read(&m_iCrusadeTurns);
 		pStream->Read(MAX_PLAYERS, m_abCrusader);
 	}
+
+	// Crusade/iCooldownTurns (uiFlag 26). Older saves: none (reset)
+	if (uiFlag > 25)
+	{
+		pStream->Read(&m_iCrusadeCooldown);
+	}
 }
 
 //
@@ -19066,7 +19073,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 25;	// 25: the crusade (m_eCrusadeVote, m_iCrusadeTurns, m_abCrusader). 24: the excommunication (m_eExcommunicationReligion...). 23: m_paiUnitClassTrained. 22: m_aiLiberationAttitude. 21: m_bFoundingOverlordDone, m_eFoundingOverlord, m_iIndependenceState, m_iIndependenceWarTurn and m_iLastTributeDemandTurn. 20: m_aiAttitudeCombatCount. 19: m_paiTraitCounter. 18: m_bFoundingVassalDone, m_bFoundingVassal and m_eAIHandicap. 17: m_aiExploredPlotCount and m_aiExplorationRemainder. 16: the civic slots after slot 0 (m_paeCivics). 2: FEAT_GLOBAL_SPELL, 3: m_paiFreeTraitCount, 4: m_paiConditionalTraitCount, 5: m_paiBuildingClassExtraCommerce, 6: m_iPeaceAngerTimes100, 7: m_iNumUnitsKilled and m_iNumCitiesConquered, 8: m_paiSpecialistTypeExtraCommerce, 9: m_iRevolutionAnarchyTurns and m_iAnarchyTurnsSpent, 10: m_paiLearnedUnit and m_paiLearnedBuilding, 11: m_abCityConqueredBy, 12: m_paiTraitTurns, 13: m_eLastConqueror, 14: m_iRandomBasicTraitTurn and m_paiRandomBasicTrait, 15: m_abFriendlyTraitGainedFrom (added by this mod)
+	uint uiFlag = 26;	// 26: m_iCrusadeCooldown. 25: the crusade (m_eCrusadeVote, m_iCrusadeTurns, m_abCrusader). 24: the excommunication (m_eExcommunicationReligion...). 23: m_paiUnitClassTrained. 22: m_aiLiberationAttitude. 21: m_bFoundingOverlordDone, m_eFoundingOverlord, m_iIndependenceState, m_iIndependenceWarTurn and m_iLastTributeDemandTurn. 20: m_aiAttitudeCombatCount. 19: m_paiTraitCounter. 18: m_bFoundingVassalDone, m_bFoundingVassal and m_eAIHandicap. 17: m_aiExploredPlotCount and m_aiExplorationRemainder. 16: the civic slots after slot 0 (m_paeCivics). 2: FEAT_GLOBAL_SPELL, 3: m_paiFreeTraitCount, 4: m_paiConditionalTraitCount, 5: m_paiBuildingClassExtraCommerce, 6: m_iPeaceAngerTimes100, 7: m_iNumUnitsKilled and m_iNumCitiesConquered, 8: m_paiSpecialistTypeExtraCommerce, 9: m_iRevolutionAnarchyTurns and m_iAnarchyTurnsSpent, 10: m_paiLearnedUnit and m_paiLearnedBuilding, 11: m_abCityConqueredBy, 12: m_paiTraitTurns, 13: m_eLastConqueror, 14: m_iRandomBasicTraitTurn and m_paiRandomBasicTrait, 15: m_abFriendlyTraitGainedFrom (added by this mod)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iStartingX);
@@ -19530,6 +19537,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	pStream->Write((int)m_eCrusadeVote);	// Crusade (uiFlag 25, added by this mod)
 	pStream->Write(m_iCrusadeTurns);
 	pStream->Write(MAX_PLAYERS, m_abCrusader);
+	pStream->Write(m_iCrusadeCooldown);	// uiFlag 26 (added by this mod)
 }
 
 void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThreshold, bool bIncrementExperience, int iX, int iY)

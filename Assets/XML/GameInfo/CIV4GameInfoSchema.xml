@@ -160,6 +160,8 @@
 	<ElementType name="PromotionType" content="textOnly"/>
 	<ElementType name="AttitudeThreshold" content="textOnly"/>
 	<ElementType name="iDefyMemoryCount" content="textOnly" dt:type="int"/>
+	<ElementType name="bSecretaryGeneralNoWar" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iCooldownTurns" content="textOnly" dt:type="int"/>
 	<ElementType name="Crusade" content="eltOnly">
 		<element type="bNoStateReligion" minOccurs="0"/>
 		<element type="iTurns" minOccurs="0"/>
@@ -168,6 +170,8 @@
 		<element type="iAttitudeChange" minOccurs="0"/>
 		<element type="AttitudeThreshold" minOccurs="0"/>
 		<element type="iDefyMemoryCount" minOccurs="0"/>
+		<element type="bSecretaryGeneralNoWar" minOccurs="0"/>
+		<element type="iCooldownTurns" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="VoteInfo" content="eltOnly">
 		<element type="Type"/>

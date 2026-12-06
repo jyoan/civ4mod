@@ -20273,6 +20273,8 @@ m_iCrusadePromotion(NO_PROMOTION),
 m_iCrusadeAttitudeChange(0),
 m_iCrusadeAttitudeThreshold(ATTITUDE_CAUTIOUS),
 m_iCrusadeDefyMemoryCount(0),
+m_bCrusadeSecretaryGeneralNoWar(false),
+m_iCrusadeCooldownTurns(0),
 m_pbForceCivic(NULL),
 m_abVoteSourceTypes(NULL)
 {
@@ -20474,6 +20476,20 @@ int CvVoteInfo::getCrusadeDefyMemoryCount() const
 	return m_iCrusadeDefyMemoryCount;
 }
 
+// Crusade/bSecretaryGeneralNoWar: the team of the secretary general does not declare war on the heathen (it is a crusader
+// only if already at war with it)
+bool CvVoteInfo::isCrusadeSecretaryGeneralNoWar() const
+{
+	return m_bCrusadeSecretaryGeneralNoWar;
+}
+
+// Crusade/iCooldownTurns: after a crusade ends, no new crusade against the same player for that many turns (times
+// iAnarchyPercent of the game speed)
+int CvVoteInfo::getCrusadeCooldownTurns() const
+{
+	return m_iCrusadeCooldownTurns;
+}
+
 int CvVoteInfo::getNumPrereqOrTraits() const
 {
 	return (int)m_aiPrereqOrTraits.size();
@@ -20540,6 +20556,8 @@ bool CvVoteInfo::read(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(szTextVal, "AttitudeThreshold");
 		m_iCrusadeAttitudeThreshold = szTextVal.empty() ? ATTITUDE_CAUTIOUS : pXML->FindInInfoClass(szTextVal);
 		pXML->GetChildXmlValByName(&m_iCrusadeDefyMemoryCount, "iDefyMemoryCount");
+		pXML->GetChildXmlValByName(&m_bCrusadeSecretaryGeneralNoWar, "bSecretaryGeneralNoWar");
+		pXML->GetChildXmlValByName(&m_iCrusadeCooldownTurns, "iCooldownTurns");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 	// PrereqOrTraits (added by this mod; the traits are loaded before the votes)

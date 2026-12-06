@@ -3872,7 +3872,8 @@ int CvPlayer::getExcommunicatedAttitude(PlayerTypes eFromPlayer) const
 // did not defy it (PLAYER_VOTE_NEVER) declare war on it when they can; those at war with it are the crusaders. The other
 // voting members remember each defier as MEMORY_DENIED_JOIN_WAR, Crusade/iDefyMemoryCount times (humans too: the
 // excommunication judges them by their memories). With Crusade/iTurns, the crusade lasts that many turns (times
-// iAnarchyPercent of the game speed): promotion, attitude and no peace (doCrusade, endCrusade)
+// iAnarchyPercent of the game speed): promotion, attitude and no peace (doCrusade, endCrusade). With
+// Crusade/bSecretaryGeneralNoWar, the team of the secretary general does not declare war (a crusader only if already at war)
 void CvPlayer::startCrusade(const VoteTriggeredData& kData)
 {
 	const CvVoteInfo& kVote = GC.getVoteInfo(kData.kVoteOption.eVote);
@@ -3910,7 +3911,8 @@ void CvPlayer::startCrusade(const VoteTriggeredData& kData)
 		}
 
 		CvTeam& kLoopTeam = GET_TEAM(kLoopPlayer.getTeam());
-		if (!kLoopTeam.isAtWar(getTeam()) && kLoopTeam.canDeclareWar(getTeam()))
+		bool bNoWar = (kVote.isCrusadeSecretaryGeneralNoWar() && kLoopPlayer.getTeam() == GC.getGameINLINE().getSecretaryGeneral(kData.eVoteSource));
+		if (!bNoWar && !kLoopTeam.isAtWar(getTeam()) && kLoopTeam.canDeclareWar(getTeam()))
 		{
 			kLoopTeam.declareWar(getTeam(), false, WARPLAN_DOGPILE);
 		}
@@ -3959,6 +3961,7 @@ void CvPlayer::endCrusade()
 	ePromotion = (PromotionTypes)GC.getVoteInfo(eVote).getCrusadePromotion();
 	m_eCrusadeVote = NO_VOTE;
 	m_iCrusadeTurns = 0;
+	m_iCrusadeCooldown = (GC.getVoteInfo(eVote).getCrusadeCooldownTurns() * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getAnarchyPercent()) / 100;
 
 	szBuffer = gDLL->getText("TXT_KEY_MISC_CRUSADE_OVER", getCivilizationShortDescriptionKey());
 
@@ -3998,6 +4001,11 @@ void CvPlayer::doCrusade()
 
 	if (m_eCrusadeVote == NO_VOTE)
 	{
+		// Crusade/iCooldownTurns: the turns until a new crusade against this player
+		if (m_iCrusadeCooldown > 0)
+		{
+			m_iCrusadeCooldown--;
+		}
 		return;
 	}
 
@@ -4032,6 +4040,12 @@ void CvPlayer::doCrusade()
 VoteTypes CvPlayer::getCrusadeVote() const
 {
 	return m_eCrusadeVote;
+}
+
+// Crusade/iCooldownTurns (added by this mod): the turns left until a new crusade against this player can be voted
+int CvPlayer::getCrusadeCooldown() const
+{
+	return m_iCrusadeCooldown;
 }
 
 // Crusade (added by this mod): the turns left of the crusade against this player

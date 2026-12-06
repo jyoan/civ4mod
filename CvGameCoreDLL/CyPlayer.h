@@ -533,6 +533,7 @@ public:
 	int getExcommunicatedAttitude(int /*PlayerTypes*/ eFromPlayer);	// added by this mod
 	int getCrusadeVote();	// added by this mod
 	int getCrusadeTurns();	// added by this mod
+	int getCrusadeCooldown();	// added by this mod
 	bool isCrusader(int /*PlayerTypes*/ ePlayer);	// added by this mod
 	int getCrusadeAttitude(int /*PlayerTypes*/ eFromPlayer);	// added by this mod
 	int getMaxPlayerBuildingClassInstances(int /*BuildingClassTypes*/ eBuildingClass);	// added by this mod

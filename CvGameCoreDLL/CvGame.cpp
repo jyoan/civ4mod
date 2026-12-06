@@ -4625,8 +4625,9 @@ bool CvGame::isValidVoteSelection(VoteSourceTypes eVoteSource, const VoteSelecti
 	}
 
 	// Crusade (added by this mod): against a heathen. Not a full member, not a vassal, its state religion is not the religion
-	// of the vote source (no state religion: only with Crusade/bNoStateReligion), no crusade against it yet, and a full
-	// member of another team has met it and is at war with it or can declare war on it
+	// of the vote source (no state religion: only with Crusade/bNoStateReligion), no crusade against it yet nor recently (Crusade/iCooldownTurns), and a full
+	// member of another team has met it and is at war with it or can declare war on it (not the secretary general with
+	// Crusade/bSecretaryGeneralNoWar)
 	if (GC.getVoteInfo(kData.eVote).isCrusade())
 	{
 		ReligionTypes eReligion = getVoteSourceReligion(eVoteSource);
@@ -4637,7 +4638,7 @@ bool CvGame::isValidVoteSelection(VoteSourceTypes eVoteSource, const VoteSelecti
 		}
 
 		CvPlayer& kHeathen = GET_PLAYER(kData.ePlayer);
-		if (kHeathen.isFullMember(eVoteSource) || GET_TEAM(kHeathen.getTeam()).isAVassal() || kHeathen.getCrusadeVote() != NO_VOTE)
+		if (kHeathen.isFullMember(eVoteSource) || GET_TEAM(kHeathen.getTeam()).isAVassal() || kHeathen.getCrusadeVote() != NO_VOTE || kHeathen.getCrusadeCooldown() > 0)
 		{
 			return false;
 		}
@@ -4647,10 +4648,13 @@ bool CvGame::isValidVoteSelection(VoteSourceTypes eVoteSource, const VoteSelecti
 			return false;
 		}
 
+		// Crusade/bSecretaryGeneralNoWar: another full member than the team of the secretary general
+		TeamTypes eNoWarTeam = GC.getVoteInfo(kData.eVote).isCrusadeSecretaryGeneralNoWar() ? getSecretaryGeneral(eVoteSource) : NO_TEAM;
+
 		for (int iTeam = 0; iTeam < MAX_CIV_TEAMS; ++iTeam)
 		{
 			CvTeam& kLoopTeam = GET_TEAM((TeamTypes)iTeam);
-			if (iTeam != kHeathen.getTeam() && kLoopTeam.isAlive() && kLoopTeam.isFullMember(eVoteSource) && kLoopTeam.isHasMet(kHeathen.getTeam()))
+			if (iTeam != kHeathen.getTeam() && iTeam != eNoWarTeam && kLoopTeam.isAlive() && kLoopTeam.isFullMember(eVoteSource) && kLoopTeam.isHasMet(kHeathen.getTeam()))
 			{
 				if (kLoopTeam.isAtWar(kHeathen.getTeam()) || kLoopTeam.canDeclareWar(kHeathen.getTeam()))
 				{
