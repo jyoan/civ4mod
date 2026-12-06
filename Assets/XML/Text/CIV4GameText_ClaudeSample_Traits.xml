@@ -2470,12 +2470,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_VOTE_SOURCE_INTERVAL</Tag>
-		<English>[ICON_BULLET]%s1: %+d2%% turns between votes while secretary general</English>
-		<French>[ICON_BULLET]%s1: %+d2%% turns between votes while secretary general</French>
-		<German>[ICON_BULLET]%s1: %+d2%% turns between votes while secretary general</German>
-		<Italian>[ICON_BULLET]%s1: %+d2%% turns between votes while secretary general</Italian>
-		<Spanish>[ICON_BULLET]%s1: %+d2%% turns between votes while secretary general</Spanish>
-		<Japanese>[ICON_BULLET]&#20107;&#21209;&#32207;&#38263;&#12398;&#12354;&#12356;&#12384;&#12289;%s1&#12398;&#27770;&#35696;&#12398;&#38291;&#38548; %+d2%%</Japanese>
+		<English>[ICON_BULLET]%s1: %d2%% turns between votes while secretary general</English>
+		<French>[ICON_BULLET]%s1: %d2%% turns between votes while secretary general</French>
+		<German>[ICON_BULLET]%s1: %d2%% turns between votes while secretary general</German>
+		<Italian>[ICON_BULLET]%s1: %d2%% turns between votes while secretary general</Italian>
+		<Spanish>[ICON_BULLET]%s1: %d2%% turns between votes while secretary general</Spanish>
+		<Japanese>[ICON_BULLET]&#20107;&#21209;&#32207;&#38263;&#12398;&#12354;&#12356;&#12384;&#12289;%s1&#12398;&#27770;&#35696;&#12398;&#38291;&#38548; %d2%%</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_CIVIC_RULE_STATE_RELIGION</Tag>
