@@ -83,6 +83,7 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("getDenounceAttitudeChange", &CvTraitInfo::getDenounceAttitudeChange, "int ()")
 		.def("getLiberationGreatGenerals", &CvTraitInfo::getLiberationGreatGenerals, "int () - Liberation/iGreatGenerals (added by this mod)")
 		.def("getLiberationAttitudeChange", &CvTraitInfo::getLiberationAttitudeChange, "int () - Liberation/iAttitudeChange (added by this mod)")
+		.def("getExcommunicationAttitude", &CvTraitInfo::getExcommunicationAttitude, "int () - Excommunication/AttitudeThreshold (added by this mod)")
 		.def("getNationalWonderMaxChange", &CvTraitInfo::getNationalWonderMaxChange, "int (int iBuildingClass) - NationalWonderMaxChanges (added by this mod)")
 		.def("getFormerCapitalBuildingProductionModifier", &CvTraitInfo::getFormerCapitalBuildingProductionModifier, "int (int iBuildingClass) - FormerCapitalBuildingProductionModifiers (added by this mod)")
 		.def("getLendLeaseAttitudeLimit", &CvTraitInfo::getLendLeaseAttitudeLimit, "int ()")

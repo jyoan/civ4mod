@@ -2322,6 +2322,22 @@ int CyPlayer::getLiberationAttitude(int /*PlayerTypes*/ ePlayer)
 	return (m_pPlayer && ePlayer >= 0 && ePlayer < MAX_PLAYERS) ? m_pPlayer->getLiberationAttitude((PlayerTypes)ePlayer) : 0;
 }
 
+// Excommunication of the traits (added by this mod)
+int CyPlayer::getExcommunicationAttitude()
+{
+	return m_pPlayer ? (int)m_pPlayer->getExcommunicationAttitude() : -1;
+}
+
+bool CyPlayer::canExcommunicate(int /*PlayerTypes*/ eTarget)
+{
+	return (m_pPlayer && eTarget >= 0 && eTarget < MAX_PLAYERS) ? m_pPlayer->canExcommunicate((PlayerTypes)eTarget) : false;
+}
+
+int CyPlayer::getExcommunicationJudgeAttitude(int /*PlayerTypes*/ eTarget)
+{
+	return (m_pPlayer && eTarget >= 0 && eTarget < MAX_PLAYERS && eTarget != m_pPlayer->getID()) ? (int)m_pPlayer->getExcommunicationJudgeAttitude((PlayerTypes)eTarget) : -1;
+}
+
 // NationalWonderMaxChanges of the traits (added by this mod)
 int CyPlayer::getMaxPlayerBuildingClassInstances(int /*BuildingClassTypes*/ eBuildingClass)
 {

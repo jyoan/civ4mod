@@ -348,3 +348,8 @@
 - 2026-12-05。`bOneCityChallenge` の確認用（複製元なし）。検証用社会制度（1都市）`CIVIC_TEST_ONE_CITY` を採用している間だけ持つ（`FreeTraits`。労働の区分）。
 - 確認: 採用中は開拓者が生産の一覧から消え、残っている開拓者で都市を建設できない、占領した都市が自動で破壊される。やめると戻る。
 
+## `TRAIT_TEST_EXCOMMUNICATION`（検証用志向（破門））
+
+- 2026-12-06。`Excommunication` の確認用（複製元なし）。検証用社会制度（破門）`CIVIC_TEST_EXCOMMUNICATION` を採用している間だけ持つ（`FreeTraits`。労働の区分）。
+- `AttitudeThreshold` `ATTITUDE_ANNOYED`。
+- 確認: 検証用 AI 文明（要求の指導者 `LEADER_TEST_DEMANDER`）を相手にし、双方を同じ国教にする。AI へのマウスオーバーに「（破門の判定）」の行が出る。AI の要求に返答すると態度が下がり（`LEADER_TEST` は要求 1 回で −2）、苛立ち以下で赤い「破門の対象」になる。

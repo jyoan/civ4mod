@@ -4538,6 +4538,34 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 
 	FAssertMsg(ePlayer != getID(), "shouldn't call this function on ourselves");
 
+	// Excommunication of the traits of ePlayer (added by this mod): the human player ePlayer remembers the demand of this AI
+	// player for tribute, help (maps, technologies, resources), its religion, its civic, joining its war or stopping trade
+	// (accepted or refused) as MEMORY_MADE_DEMAND, which BtS records only for AI players. It lowers the attitude of ePlayer
+	// toward this player (CvPlayer::canExcommunicate). The other memories (war, razed cities, nukes, spies...) are recorded
+	// by BtS for human players too
+	if (GET_PLAYER(ePlayer).getExcommunicationAttitude() != NO_ATTITUDE)
+	{
+		switch (eDiploEvent)
+		{
+		case DIPLOEVENT_GIVE_HELP:
+		case DIPLOEVENT_REFUSED_HELP:
+		case DIPLOEVENT_JOIN_WAR:
+		case DIPLOEVENT_NO_JOIN_WAR:
+		case DIPLOEVENT_STOP_TRADING:
+		case DIPLOEVENT_NO_STOP_TRADING:
+		case DIPLOEVENT_ACCEPT_DEMAND:
+		case DIPLOEVENT_REJECTED_DEMAND:
+		case DIPLOEVENT_CONVERT:
+		case DIPLOEVENT_NO_CONVERT:
+		case DIPLOEVENT_REVOLUTION:
+		case DIPLOEVENT_NO_REVOLUTION:
+			GET_PLAYER(ePlayer).AI_changeMemoryCount(getID(), MEMORY_MADE_DEMAND, 1);
+			break;
+		default:
+			break;
+		}
+	}
+
 	switch (eDiploEvent)
 	{
 	case DIPLOEVENT_CONTACT:

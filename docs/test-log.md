@@ -238,3 +238,5 @@
 - 2026-12-04: `tools\package.py en` で作った master（Trait_Workshop）の配布用 zip を英語版（Steam）の Mods に展開して起動し、エラーなしで動くことを確認した（Mod にフォントが無いときは英語版のフォントをそのまま使う）
 - 2026-12-05: 都市圏の半径の上限 4（`TRAIT_TEST` の `iCityRadiusChange` 2・`iCultureRangeChange` 2）で、4 周目のタイルが都市圏に入り産出が表示されることを確認。都市画面のカメラは `CAMERA_CITY_ZOOM_IN_DISTANCE_RADIUS_4` 6050 で、上の行が半分見切れるが遊べる範囲（6500 は引きすぎで地図がぼやける）
 - 2026-12-05: 志向の `iBonusStackLimit`（`TRAIT_TEST` 2。同じ資源 2 つで幸福の内訳の「資源（志向）により」が増える）と `bOneCityChallenge`（`CIVIC_TEST_ONE_CITY` の採用中に開拓者が作れず建設できない、占領した都市が破壊される、やめると戻る）を確認
+
+- 2026-12-06: 志向の `Excommunication`（`CIVIC_TEST_EXCOMMUNICATION`。人間の判定の態度が用心から始まる、AI の要求で下がる、国教が違うと「国教が同じでない」、同じ国教で苛立ち以下なら赤字の「破門の対象」）を確認

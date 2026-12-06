@@ -1229,6 +1229,10 @@
 		<element type="iGreatGenerals" minOccurs="0"/>
 		<element type="iAttitudeChange" minOccurs="0"/>
 	</ElementType>
+	<ElementType name="AttitudeThreshold" content="textOnly"/>
+	<ElementType name="Excommunication" content="eltOnly">
+		<element type="AttitudeThreshold" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="bHumanCanBeVassal" content="textOnly" dt:type="boolean"/>
 	<ElementType name="CivilizationType" content="textOnly"/>
 	<ElementType name="LeaderType" content="textOnly"/>
@@ -1639,6 +1643,7 @@
 		<element type="Deals" minOccurs="0"/>
 		<element type="LendLease" minOccurs="0"/>
 		<element type="Liberation" minOccurs="0"/>
+		<element type="Excommunication" minOccurs="0"/>
 		<element type="bHumanCanBeVassal" minOccurs="0"/>
 		<element type="FoundingVassal" minOccurs="0"/>
 		<element type="FoundingOverlord" minOccurs="0"/>

@@ -1598,6 +1598,14 @@
 			<ShortDescription>TXT_KEY_TRAIT_TEST_ONE_CITY_SHORT</ShortDescription>
 			<bOneCityChallenge>1</bOneCityChallenge>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_EXCOMMUNICATION</Type>
+			<Description>TXT_KEY_TRAIT_TEST_EXCOMMUNICATION</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_EXCOMMUNICATION_SHORT</ShortDescription>
+			<Excommunication>
+				<AttitudeThreshold>ATTITUDE_ANNOYED</AttitudeThreshold>
+			</Excommunication>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

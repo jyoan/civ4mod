@@ -160,6 +160,7 @@ m_iAttitudeChange(0),
 m_iDenounceAttitudeChange(0),
 m_iLiberationGreatGenerals(0),
 m_iLiberationAttitudeChange(0),
+m_iExcommunicationAttitude(NO_ATTITUDE),
 m_iRouteMovementModifierInBorders(0),
 m_iHappinessPerReligion(0),
 m_paiCommercePerReligion(NULL),
@@ -1412,6 +1413,13 @@ int CvTraitInfo::getLiberationGreatGenerals() const
 int CvTraitInfo::getLiberationAttitudeChange() const
 {
 	return m_iLiberationAttitudeChange;
+}
+
+// Excommunication/AttitudeThreshold (added by this mod): the player may have a player of the same state religion
+// excommunicated when its own attitude toward that player is this or worse (CvPlayer::canExcommunicate). NO_ATTITUDE: never
+int CvTraitInfo::getExcommunicationAttitude() const
+{
+	return m_iExcommunicationAttitude;
 }
 
 
@@ -3513,6 +3521,14 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 	{
 		pXML->GetChildXmlValByName(&m_iLiberationGreatGenerals, "iGreatGenerals");
 		pXML->GetChildXmlValByName(&m_iLiberationAttitudeChange, "iAttitudeChange");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+	// Excommunication: AttitudeThreshold (the attitudes are loaded before the traits)
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Excommunication"))
+	{
+		CvString szAttitude;
+		pXML->GetChildXmlValByName(szAttitude, "AttitudeThreshold");
+		m_iExcommunicationAttitude = szAttitude.empty() ? NO_ATTITUDE : pXML->FindInInfoClass(szAttitude);
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 	// GreatPeopleHurry: iGoldPerPoint, UnitClassType (the unit classes are loaded before the traits)

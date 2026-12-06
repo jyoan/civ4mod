@@ -2646,4 +2646,31 @@
 		<Spanish>%D1: You liberated our cities</Spanish>
 		<Japanese>%D1: &#25105;&#12293;&#12398;&#37117;&#24066;&#12434;&#35299;&#25918;&#12375;&#12390;&#12367;&#12428;&#12383;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_EXCOMMUNICATION_ATTITUDE</Tag>
+		<English>Attitude of %s1 (excommunication): %s2</English>
+		<French>Attitude of %s1 (excommunication): %s2</French>
+		<German>Attitude of %s1 (excommunication): %s2</German>
+		<Italian>Attitude of %s1 (excommunication): %s2</Italian>
+		<Spanish>Attitude of %s1 (excommunication): %s2</Spanish>
+		<Japanese>%s1 &#12398;&#24907;&#24230;&#65288;&#30772;&#38272;&#12398;&#21028;&#23450;&#65289;: %s2</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_EXCOMMUNICATION_TARGET</Tag>
+		<English>Attitude of %s1 (excommunication): %s2 - can be excommunicated</English>
+		<French>Attitude of %s1 (excommunication): %s2 - can be excommunicated</French>
+		<German>Attitude of %s1 (excommunication): %s2 - can be excommunicated</German>
+		<Italian>Attitude of %s1 (excommunication): %s2 - can be excommunicated</Italian>
+		<Spanish>Attitude of %s1 (excommunication): %s2 - can be excommunicated</Spanish>
+		<Japanese>%s1 &#12398;&#24907;&#24230;&#65288;&#30772;&#38272;&#12398;&#21028;&#23450;&#65289;: %s2 &#8213; &#30772;&#38272;&#12398;&#23550;&#35937;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_EXCOMMUNICATION_OTHER_RELIGION</Tag>
+		<English>Attitude of %s1 (excommunication): %s2 - not the same state religion</English>
+		<French>Attitude of %s1 (excommunication): %s2 - not the same state religion</French>
+		<German>Attitude of %s1 (excommunication): %s2 - not the same state religion</German>
+		<Italian>Attitude of %s1 (excommunication): %s2 - not the same state religion</Italian>
+		<Spanish>Attitude of %s1 (excommunication): %s2 - not the same state religion</Spanish>
+		<Japanese>%s1 &#12398;&#24907;&#24230;&#65288;&#30772;&#38272;&#12398;&#21028;&#23450;&#65289;: %s2 &#8213; &#22269;&#25945;&#12364;&#21516;&#12376;&#12391;&#12394;&#12356;</Japanese>
+	</TEXT>
 </Civ4GameText>

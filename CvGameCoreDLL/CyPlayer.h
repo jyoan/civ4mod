@@ -522,6 +522,9 @@ public:
 	int getAttitudeChange();	// added by this mod
 	int getDenounceAttitudeChange();	// added by this mod
 	int getLiberationAttitude(int /*PlayerTypes*/ ePlayer);	// added by this mod
+	int getExcommunicationAttitude();	// added by this mod
+	bool canExcommunicate(int /*PlayerTypes*/ eTarget);	// added by this mod
+	int getExcommunicationJudgeAttitude(int /*PlayerTypes*/ eTarget);	// added by this mod
 	int getMaxPlayerBuildingClassInstances(int /*BuildingClassTypes*/ eBuildingClass);	// added by this mod
 	int getRouteMovementModifierInBorders();	// added by this mod
 	int getHappinessPerReligion();	// added by this mod

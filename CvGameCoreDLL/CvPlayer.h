@@ -312,6 +312,9 @@ public:
 	void doLiberationTraits(PlayerTypes eLiberatedPlayer);	// added by this mod
 	int getLiberationAttitude(PlayerTypes ePlayer) const;	// Exposed to Python (added by this mod)
 	void changeLiberationAttitude(PlayerTypes ePlayer, int iChange);	// added by this mod
+	AttitudeTypes getExcommunicationAttitude() const;	// Exposed to Python (added by this mod)
+	bool canExcommunicate(PlayerTypes eTarget) const;	// Exposed to Python (added by this mod)
+	AttitudeTypes getExcommunicationJudgeAttitude(PlayerTypes eTarget) const;	// Exposed to Python (added by this mod)
 	int getNationalWonderMaxChange(BuildingClassTypes eBuildingClass) const;	// Exposed to Python (added by this mod)
 	int getMaxPlayerBuildingClassInstances(BuildingClassTypes eBuildingClass) const;	// Exposed to Python (added by this mod)
 	int getFormerCapitalBuildingProductionModifier(BuildingClassTypes eBuildingClass) const;	// Exposed to Python (added by this mod)

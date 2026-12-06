@@ -254,3 +254,15 @@ AI の態度・情報の公開・属国・取引・ユニットの贈与（レ�
 - どちらも志向の合計。志向の説明文に `TXT_KEY_TRAIT_LIBERATION_GREAT_GENERALS`・`TXT_KEY_TRAIT_LIBERATION_ATTITUDE`。
 - AI は解放をあまり行わないので、主にプレイヤー向け。
 - Python は `CyPlayer.getLiberationAttitude(ePlayer)`・`CyCity.isAcquiredByConquest()`、`CvTraitInfo.getLiberationGreatGenerals()`・`getLiberationAttitudeChange()`
+
+## `TraitInfo/Excommunication`（`AttitudeThreshold`）
+
+- ファイル: `CIV4TraitInfos.xml`
+- 破門の条件（2026-12-06。インノケンティウス 3 世。破門の決議は次の段階）。値は `ATTITUDE_FURIOUS`〜`ATTITUDE_FRIENDLY`。書かなければ破門できない。
+- 志向を持つプレイヤーの、相手への態度（`CvPlayer::getExcommunicationJudgeAttitude`）がこの値以下なら、その相手を破門の対象にできる（`CvPlayer::canExcommunicate`）。
+  - ほかの条件: 相手が生きている別のチームの文明（蛮族・小文明でない）、出会っている、双方に国教があって同じ。
+  - 態度: AI はふだんの態度（`CvPlayerAI::AI_getAttitude`）。人間は記憶の部分だけ（`AI_getMemoryAttitude` の合計。値は人間の指導者の `MemoryAttitudePercents`、自然減も同じ）なので、どの文明にも用心から始まり、相手のしたことだけで動く。
+- 志向を持つ人間が AI から貢ぎ物・援助（地図・技術・資源）・改宗・社会制度・参戦・通商停止を要求されると、受け入れても断っても、その AI に `MEMORY_MADE_DEMAND`（「図々しい要求をした」）を 1 記憶する（`CvPlayer::handleDiploEvent`。BtS は AI 側にしか記録しない）。宣戦・都市の破壊・聖都の破壊・核攻撃・スパイの発覚（国籍が判明したとき）・交易の停止・決議の投票などの記憶は、BtS が人間にも記録している。下がる量は人間の指導者の `MemoryAttitudePercents`。AI どうしは要求をしないので、AI が志向を持つ場合は宣戦・スパイ・投票などの記憶と、ほかの態度の部品だけで決まる。
+- 志向が複数あれば、いちばん甘い値（`std::max`）。志向の説明文に `TXT_KEY_TRAIT_EXCOMMUNICATION`（態度の名前）・`TXT_KEY_TRAIT_EXCOMMUNICATION_DEMAND`。
+- 外交の態度の説明（スコアボードなど）で、見ている側が志向を持つとき、相手への自分の態度を `TXT_KEY_MISC_EXCOMMUNICATION_ATTITUDE` で出す。破門の対象なら赤で `TXT_KEY_MISC_EXCOMMUNICATION_TARGET`、態度は条件を満たすが国教が違うなら `TXT_KEY_MISC_EXCOMMUNICATION_OTHER_RELIGION`。
+- Python は `CyPlayer.getExcommunicationAttitude()`・`canExcommunicate(eTarget)`・`getExcommunicationJudgeAttitude(eTarget)`、`CvTraitInfo.getExcommunicationAttitude()`

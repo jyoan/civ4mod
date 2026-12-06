@@ -3619,6 +3619,84 @@ void CvPlayer::changeLiberationAttitude(PlayerTypes ePlayer, int iChange)
 	m_aiLiberationAttitude[ePlayer] += iChange;
 }
 
+// Excommunication/AttitudeThreshold of the traits (added by this mod): the best (most lenient) one of the traits.
+// NO_ATTITUDE: the player cannot excommunicate
+AttitudeTypes CvPlayer::getExcommunicationAttitude() const
+{
+	int iBest = NO_ATTITUDE;
+	int iI;
+
+	if (getLeaderType() == NO_LEADER)
+	{
+		return NO_ATTITUDE;
+	}
+
+	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	{
+		if (hasTrait((TraitTypes)iI))
+		{
+			iBest = std::max(iBest, GC.getTraitInfo((TraitTypes)iI).getExcommunicationAttitude());
+		}
+	}
+
+	return (AttitudeTypes)iBest;
+}
+
+// Excommunication (added by this mod): eTarget is another living civilization of another team that this team has met, both
+// have the same state religion, and the attitude of this player toward eTarget (getExcommunicationJudgeAttitude) is the
+// threshold or worse. When the
+// player is human, the demands of AI players on it are remembered as MEMORY_MADE_DEMAND (CvPlayer::handleDiploEvent)
+bool CvPlayer::canExcommunicate(PlayerTypes eTarget) const
+{
+	AttitudeTypes eThreshold = getExcommunicationAttitude();
+
+	if (eThreshold == NO_ATTITUDE || eTarget == NO_PLAYER || eTarget == getID())
+	{
+		return false;
+	}
+
+	const CvPlayerAI& kTarget = GET_PLAYER(eTarget);
+
+	if (!isAlive() || !kTarget.isAlive() || kTarget.isBarbarian() || kTarget.isMinorCiv() || kTarget.getTeam() == getTeam())
+	{
+		return false;
+	}
+
+	if (!GET_TEAM(getTeam()).isHasMet(kTarget.getTeam()))
+	{
+		return false;
+	}
+
+	if (getStateReligion() == NO_RELIGION || kTarget.getStateReligion() != getStateReligion())
+	{
+		return false;
+	}
+
+	return (getExcommunicationJudgeAttitude(eTarget) <= eThreshold);
+}
+
+// Excommunication (added by this mod): the attitude that decides it. An AI player: its usual attitude toward eTarget. A human
+// player: only its memories of eTarget (CvPlayerAI::AI_getMemoryAttitude, with the values of its own leader), so that it
+// starts at cautious with every civilization and only what eTarget did moves it
+AttitudeTypes CvPlayer::getExcommunicationJudgeAttitude(PlayerTypes eTarget) const
+{
+	const CvPlayerAI& kThis = GET_PLAYER(getID());
+	int iValue = 0;
+	int iI;
+
+	if (!isHuman())
+	{
+		return kThis.AI_getAttitude(eTarget);
+	}
+
+	for (iI = 0; iI < NUM_MEMORY_TYPES; iI++)
+	{
+		iValue += kThis.AI_getMemoryAttitude(eTarget, (MemoryTypes)iI);
+	}
+
+	return CvPlayerAI::AI_getAttitudeFromValue(range(iValue, -100, 100));
+}
+
 // NationalWonderMaxChanges of the traits (added by this mod): added to iMaxPlayerInstances of the national wonder class
 // (isBuildingClassMaxedOut, the building help). Not for building classes without a player limit
 int CvPlayer::getNationalWonderMaxChange(BuildingClassTypes eBuildingClass) const

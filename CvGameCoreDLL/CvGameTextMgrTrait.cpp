@@ -442,6 +442,12 @@ void CvGameTextMgr::parseTraitCityFoundingEffects(CvWStringBuffer& szHelpString,
 	// Liberation (added by this mod)
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_LIBERATION_GREAT_GENERALS", kTrait.getLiberationGreatGenerals());
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_LIBERATION_ATTITUDE", kTrait.getLiberationAttitudeChange());
+	// Excommunication (added by this mod)
+	if (kTrait.getExcommunicationAttitude() != NO_ATTITUDE)
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_EXCOMMUNICATION", GC.getAttitudeInfo((AttitudeTypes)kTrait.getExcommunicationAttitude()).getTextKeyWide()));
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_EXCOMMUNICATION_DEMAND"));
+	}
 
 	// iAnarchyGoldenAgePercent (added by this mod)
 	if (kTrait.getAnarchyGoldenAgePercent() > 0)

@@ -5207,6 +5207,7 @@ public:
 	// Liberation (added by this mod): when the player liberates a city it took by conquest (CvPlayer::doLiberationTraits)
 	int getLiberationGreatGenerals() const;	// Exposed to Python
 	int getLiberationAttitudeChange() const;	// Exposed to Python
+	int getExcommunicationAttitude() const;	// Exposed to Python (added by this mod): Excommunication/AttitudeThreshold
 	int getNationalWonderMaxChange(int iBuildingClass) const;	// Exposed to Python (added by this mod)
 	int getFormerCapitalBuildingProductionModifier(int iBuildingClass) const;	// Exposed to Python (added by this mod)
 	int getRouteMovementModifierInBorders() const;	// Exposed to Python (added by this mod)
@@ -5645,6 +5646,7 @@ protected:
 	int m_iDenounceAttitudeChange;	// added by this mod
 	int m_iLiberationGreatGenerals;	// added by this mod
 	int m_iLiberationAttitudeChange;	// added by this mod
+	int m_iExcommunicationAttitude;	// added by this mod: AttitudeTypes
 	int m_iRouteMovementModifierInBorders;	// added by this mod
 	int m_iHappinessPerReligion;	// added by this mod
 	int* m_paiCommercePerReligion;	// added by this mod: [commerce]

@@ -14028,6 +14028,28 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 			szBuffer.append(NEWLINE);
 			szBuffer.append(gDLL->getText("TXT_KEY_WAR_WEAR_HELP", iWarWeariness / 10000));
 		}
+
+		// Excommunication of the traits of eTargetPlayer (added by this mod): its own attitude toward ePlayer, which decides
+		// whether it can have ePlayer excommunicated (CvPlayer::canExcommunicate)
+		const CvPlayerAI& kJudge = GET_PLAYER(eTargetPlayer);
+		if (kJudge.getExcommunicationAttitude() != NO_ATTITUDE && kJudge.getTeam() != kPlayer.getTeam())
+		{
+			AttitudeTypes eJudgeAttitude = kJudge.getExcommunicationJudgeAttitude(ePlayer);
+			bool bCan = kJudge.canExcommunicate(ePlayer);
+			const char* szKey = "TXT_KEY_MISC_EXCOMMUNICATION_ATTITUDE";
+			if (bCan)
+			{
+				szKey = "TXT_KEY_MISC_EXCOMMUNICATION_TARGET";
+			}
+			else if (eJudgeAttitude <= kJudge.getExcommunicationAttitude())
+			{
+				// the attitude is low enough, but not the same state religion
+				szKey = "TXT_KEY_MISC_EXCOMMUNICATION_OTHER_RELIGION";
+			}
+			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR(bCan ? "COLOR_NEGATIVE_TEXT" : "COLOR_HIGHLIGHT_TEXT"), gDLL->getText(szKey, kJudge.getNameKey(), GC.getAttitudeInfo(eJudgeAttitude).getTextKeyWide()).GetCString());
+			szBuffer.append(NEWLINE);
+			szBuffer.append(szTempBuffer);
+		}
 	}
 
 	// added by this mod: the plans of ePlayer revealed by the traits of the active player. Only when the attitude
