@@ -1422,6 +1422,27 @@ int CvTraitInfo::getExcommunicationAttitude() const
 	return m_iExcommunicationAttitude;
 }
 
+// VoteSources/AlwaysSecretaryGeneral (added by this mod): the team of the player is the secretary general of the vote source
+// while the player is a full member of it (CvGame::getSecretaryGeneral). No election of the secretary general then
+bool CvTraitInfo::isAlwaysSecretaryGeneral(int iVoteSource) const
+{
+	return (std::find(m_aiAlwaysSecretaryGeneral.begin(), m_aiAlwaysSecretaryGeneral.end(), iVoteSource) != m_aiAlwaysSecretaryGeneral.end());
+}
+
+// VoteSources/ExtraVotes (added by this mod): extra votes of the player in each vote of the vote source while it is a voting
+// member, as % of the votes of all players without extra votes. Not in the votes with bVictory (CvPlayer::getVotes)
+int CvTraitInfo::getVoteSourceExtraVotesPercent(int iVoteSource) const
+{
+	return (iVoteSource >= 0 && iVoteSource < (int)m_aiVoteSourceExtraVotesPercent.size()) ? m_aiVoteSourceExtraVotesPercent[iVoteSource] : 0;
+}
+
+// VoteSources/IntervalPercents (added by this mod): % to the turns between two votes of the vote source while the team of the
+// player is its secretary general (CvGame::doVoteSelection). -50: twice as often
+int CvTraitInfo::getVoteSourceIntervalPercent(int iVoteSource) const
+{
+	return (iVoteSource >= 0 && iVoteSource < (int)m_aiVoteSourceIntervalPercent.size()) ? m_aiVoteSourceIntervalPercent[iVoteSource] : 0;
+}
+
 
 // iRouteMovementModifierInBorders (added by this mod): % to the movement cost of routes between plots of the team of the
 // player (CvPlot::movementCost). -50: the roads of the player are twice as fast there
@@ -3529,6 +3550,14 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 		CvString szAttitude;
 		pXML->GetChildXmlValByName(szAttitude, "AttitudeThreshold");
 		m_iExcommunicationAttitude = szAttitude.empty() ? NO_ATTITUDE : pXML->FindInInfoClass(szAttitude);
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+	// VoteSources: AlwaysSecretaryGeneral, ExtraVotes, IntervalPercents (the vote sources are loaded before the traits)
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "VoteSources"))
+	{
+		readTypeList(pXML, "AlwaysSecretaryGeneral", m_aiAlwaysSecretaryGeneral);
+		readTypeValueList(pXML, "ExtraVotes", "ExtraVote", "DiploVoteType", "iPercent", GC.getNumVoteSourceInfos(), m_aiVoteSourceExtraVotesPercent);
+		readTypeValueList(pXML, "IntervalPercents", "IntervalPercent", "DiploVoteType", "iPercent", GC.getNumVoteSourceInfos(), m_aiVoteSourceIntervalPercent);
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 	// GreatPeopleHurry: iGoldPerPoint, UnitClassType (the unit classes are loaded before the traits)

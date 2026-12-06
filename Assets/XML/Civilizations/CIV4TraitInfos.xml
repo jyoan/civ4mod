@@ -1605,6 +1605,23 @@
 			<Excommunication>
 				<AttitudeThreshold>ATTITUDE_ANNOYED</AttitudeThreshold>
 			</Excommunication>
+			<VoteSources>
+				<AlwaysSecretaryGeneral>
+					<DiploVoteType>DIPLOVOTE_POPE</DiploVoteType>
+				</AlwaysSecretaryGeneral>
+				<ExtraVotes>
+					<ExtraVote>
+						<DiploVoteType>DIPLOVOTE_POPE</DiploVoteType>
+						<iPercent>20</iPercent>
+					</ExtraVote>
+				</ExtraVotes>
+				<IntervalPercents>
+					<IntervalPercent>
+						<DiploVoteType>DIPLOVOTE_POPE</DiploVoteType>
+						<iPercent>-50</iPercent>
+					</IntervalPercent>
+				</IntervalPercents>
+			</VoteSources>
 		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>

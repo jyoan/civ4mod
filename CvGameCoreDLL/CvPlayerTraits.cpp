@@ -3790,6 +3790,22 @@ void CvPlayer::excommunicate(VoteTypes eVote, VoteSourceTypes eVoteSource)
 	}
 }
 
+// VoteSources of the traits (added by this mod)
+bool CvPlayer::isAlwaysSecretaryGeneral(VoteSourceTypes eVoteSource) const
+{
+	return (getLeaderType() != NO_LEADER && hasTraitFlag(&CvTraitInfo::isAlwaysSecretaryGeneral, eVoteSource));
+}
+
+int CvPlayer::getVoteSourceExtraVotesPercent(VoteSourceTypes eVoteSource) const
+{
+	return (getLeaderType() != NO_LEADER) ? sumTraitValues(&CvTraitInfo::getVoteSourceExtraVotesPercent, eVoteSource) : 0;
+}
+
+int CvPlayer::getVoteSourceIntervalPercent(VoteSourceTypes eVoteSource) const
+{
+	return (getLeaderType() != NO_LEADER) ? sumTraitValues(&CvTraitInfo::getVoteSourceIntervalPercent, eVoteSource) : 0;
+}
+
 // Excommunication (added by this mod): every m_iExcommunicationDecayTurns turns, the unhappiness and the attitude move 1
 // toward 0. When both are 0, the excommunication is over
 void CvPlayer::doExcommunicationDecay()
@@ -3850,6 +3866,250 @@ int CvPlayer::getExcommunicatedAttitude(PlayerTypes eFromPlayer) const
 	}
 
 	return m_iExcommunicationAttitude;
+}
+
+// Crusade (added by this mod): the vote kData (CvVoteInfo::isCrusade) passed against this player. The voting members that
+// did not defy it (PLAYER_VOTE_NEVER) declare war on it when they can; those at war with it are the crusaders. The other
+// voting members remember each defier as MEMORY_DENIED_JOIN_WAR, Crusade/iDefyMemoryCount times (humans too: the
+// excommunication judges them by their memories). With Crusade/iTurns, the crusade lasts that many turns (times
+// iAnarchyPercent of the game speed): promotion, attitude and no peace (doCrusade, endCrusade)
+void CvPlayer::startCrusade(const VoteTriggeredData& kData)
+{
+	const CvVoteInfo& kVote = GC.getVoteInfo(kData.kVoteOption.eVote);
+	int iAnarchyPercent = GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getAnarchyPercent();
+	int iI;
+	int iJ;
+
+	if (m_eCrusadeVote != NO_VOTE)
+	{
+		endCrusade();
+	}
+
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		CvPlayerAI& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (!kLoopPlayer.isAlive() || kLoopPlayer.getTeam() == getTeam() || !kLoopPlayer.isVotingMember(kData.eVoteSource))
+		{
+			continue;
+		}
+
+		if (GC.getGameINLINE().getPlayerVote((PlayerTypes)iI, kData.getID()) == PLAYER_VOTE_NEVER)
+		{
+			if (kVote.getCrusadeDefyMemoryCount() != 0)
+			{
+				for (iJ = 0; iJ < MAX_CIV_PLAYERS; iJ++)
+				{
+					CvPlayerAI& kJudge = GET_PLAYER((PlayerTypes)iJ);
+					if (kJudge.isAlive() && kJudge.isVotingMember(kData.eVoteSource) && kJudge.getTeam() != kLoopPlayer.getTeam() && kJudge.getTeam() != getTeam())
+					{
+						kJudge.AI_changeMemoryCount((PlayerTypes)iI, MEMORY_DENIED_JOIN_WAR, kVote.getCrusadeDefyMemoryCount());
+					}
+				}
+			}
+			continue;
+		}
+
+		CvTeam& kLoopTeam = GET_TEAM(kLoopPlayer.getTeam());
+		if (!kLoopTeam.isAtWar(getTeam()) && kLoopTeam.canDeclareWar(getTeam()))
+		{
+			kLoopTeam.declareWar(getTeam(), false, WARPLAN_DOGPILE);
+		}
+
+		m_abCrusader[iI] = kLoopTeam.isAtWar(getTeam());
+	}
+
+	if (kVote.getCrusadeTurns() <= 0 || !isAlive())
+	{
+		for (iI = 0; iI < MAX_PLAYERS; iI++)
+		{
+			m_abCrusader[iI] = false;
+		}
+		return;
+	}
+
+	m_eCrusadeVote = kData.kVoteOption.eVote;
+	m_iCrusadeTurns = std::max(1, (kVote.getCrusadeTurns() * iAnarchyPercent) / 100);
+
+	if (kVote.getCrusadePromotion() != NO_PROMOTION)
+	{
+		for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+		{
+			if (m_abCrusader[iI])
+			{
+				GET_PLAYER((PlayerTypes)iI).setCrusadePromotion((PromotionTypes)kVote.getCrusadePromotion(), true);
+			}
+		}
+	}
+}
+
+// Crusade (added by this mod): the crusade against this player is over. The crusaders lose the promotion unless another
+// crusade gives it to them
+void CvPlayer::endCrusade()
+{
+	VoteTypes eVote = m_eCrusadeVote;
+	PromotionTypes ePromotion;
+	CvWString szBuffer;
+	int iI;
+
+	if (eVote == NO_VOTE)
+	{
+		return;
+	}
+
+	ePromotion = (PromotionTypes)GC.getVoteInfo(eVote).getCrusadePromotion();
+	m_eCrusadeVote = NO_VOTE;
+	m_iCrusadeTurns = 0;
+
+	szBuffer = gDLL->getText("TXT_KEY_MISC_CRUSADE_OVER", getCivilizationShortDescriptionKey());
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (!m_abCrusader[iI])
+		{
+			continue;
+		}
+
+		m_abCrusader[iI] = false;
+
+		CvPlayer& kCrusader = GET_PLAYER((PlayerTypes)iI);
+		if (ePromotion != NO_PROMOTION && !kCrusader.hasCrusadePromotion(ePromotion))
+		{
+			kCrusader.setCrusadePromotion(ePromotion, false);
+		}
+
+		if (kCrusader.isAlive())
+		{
+			gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iI, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_NEW_ERA", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+		}
+	}
+
+	if (isAlive())
+	{
+		gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_NEW_ERA", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+	}
+}
+
+// Crusade (added by this mod), every turn for every player (CvGame::doTurn, also for the dead ones): a crusader no longer at
+// war with this player leaves the crusade; the crusade ends after its turns or when this player is dead
+void CvPlayer::doCrusade()
+{
+	PromotionTypes ePromotion;
+	int iI;
+
+	if (m_eCrusadeVote == NO_VOTE)
+	{
+		return;
+	}
+
+	if (!isAlive())
+	{
+		endCrusade();
+		return;
+	}
+
+	ePromotion = (PromotionTypes)GC.getVoteInfo(m_eCrusadeVote).getCrusadePromotion();
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (m_abCrusader[iI] && (!GET_PLAYER((PlayerTypes)iI).isAlive() || !atWar(GET_PLAYER((PlayerTypes)iI).getTeam(), getTeam())))
+		{
+			m_abCrusader[iI] = false;
+			if (ePromotion != NO_PROMOTION && !GET_PLAYER((PlayerTypes)iI).hasCrusadePromotion(ePromotion))
+			{
+				GET_PLAYER((PlayerTypes)iI).setCrusadePromotion(ePromotion, false);
+			}
+		}
+	}
+
+	m_iCrusadeTurns--;
+	if (m_iCrusadeTurns <= 0)
+	{
+		endCrusade();
+	}
+}
+
+// Crusade (added by this mod): the crusade vote against this player, NO_VOTE if none
+VoteTypes CvPlayer::getCrusadeVote() const
+{
+	return m_eCrusadeVote;
+}
+
+// Crusade (added by this mod): the turns left of the crusade against this player
+int CvPlayer::getCrusadeTurns() const
+{
+	return m_iCrusadeTurns;
+}
+
+// Crusade (added by this mod): ePlayer is on the crusade against this player
+bool CvPlayer::isCrusader(PlayerTypes ePlayer) const
+{
+	return (m_eCrusadeVote != NO_VOTE && ePlayer > NO_PLAYER && ePlayer < MAX_PLAYERS && m_abCrusader[ePlayer]);
+}
+
+// Crusade/iAttitudeChange (added by this mod): the attitude of eFromPlayer toward this player, if eFromPlayer is on the
+// crusade against it (CvPlayerAI::AI_getAttitudeVal)
+int CvPlayer::getCrusadeAttitude(PlayerTypes eFromPlayer) const
+{
+	return isCrusader(eFromPlayer) ? GC.getVoteInfo(m_eCrusadeVote).getCrusadeAttitudeChange() : 0;
+}
+
+// Crusade/bNoPeace (added by this mod): ePlayer is on the crusade against this player and cannot make peace with it
+bool CvPlayer::isCrusadeNoPeace(PlayerTypes ePlayer) const
+{
+	return (isCrusader(ePlayer) && GC.getVoteInfo(m_eCrusadeVote).isCrusadeNoPeace());
+}
+
+// Crusade/PromotionType (added by this mod): this player is on a crusade that gives ePromotion
+bool CvPlayer::hasCrusadePromotion(PromotionTypes ePromotion) const
+{
+	int iI;
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		const CvPlayer& kHeathen = GET_PLAYER((PlayerTypes)iI);
+		if (kHeathen.isCrusader(getID()) && GC.getVoteInfo(kHeathen.getCrusadeVote()).getCrusadePromotion() == ePromotion)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+// Crusade/PromotionType (added by this mod): gives ePromotion to the units of this player with a unit combat, or takes it
+// from all its units
+void CvPlayer::setCrusadePromotion(PromotionTypes ePromotion, bool bNewValue)
+{
+	CvUnit* pLoopUnit;
+	int iLoop;
+
+	for (pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+	{
+		if (!bNewValue || pLoopUnit->getUnitCombatType() != NO_UNITCOMBAT)
+		{
+			pLoopUnit->setHasPromotion(ePromotion, bNewValue);
+		}
+	}
+}
+
+// Crusade/PromotionType (added by this mod): a new unit of this player gets the promotions of its crusades (CvUnit::init)
+void CvPlayer::applyCrusadePromotions(CvUnit* pUnit) const
+{
+	int iI;
+
+	if (pUnit == NULL || pUnit->getUnitCombatType() == NO_UNITCOMBAT)
+	{
+		return;
+	}
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		const CvPlayer& kHeathen = GET_PLAYER((PlayerTypes)iI);
+		if (kHeathen.isCrusader(getID()) && GC.getVoteInfo(kHeathen.getCrusadeVote()).getCrusadePromotion() != NO_PROMOTION)
+		{
+			pUnit->setHasPromotion((PromotionTypes)GC.getVoteInfo(kHeathen.getCrusadeVote()).getCrusadePromotion(), true);
+		}
+	}
 }
 
 // NationalWonderMaxChanges of the traits (added by this mod): added to iMaxPlayerInstances of the national wonder class

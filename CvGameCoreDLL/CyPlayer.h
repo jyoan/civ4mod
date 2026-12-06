@@ -526,8 +526,15 @@ public:
 	bool canExcommunicate(int /*PlayerTypes*/ eTarget);	// added by this mod
 	int getExcommunicationJudgeAttitude(int /*PlayerTypes*/ eTarget);	// added by this mod
 	int getExcommunicationReligion();	// added by this mod
+	bool isAlwaysSecretaryGeneral(int /*VoteSourceTypes*/ eVoteSource);	// added by this mod
+	int getVoteSourceExtraVotesPercent(int /*VoteSourceTypes*/ eVoteSource);	// added by this mod
+	int getVoteSourceIntervalPercent(int /*VoteSourceTypes*/ eVoteSource);	// added by this mod
 	int getExcommunicationUnhappiness();	// added by this mod
 	int getExcommunicatedAttitude(int /*PlayerTypes*/ eFromPlayer);	// added by this mod
+	int getCrusadeVote();	// added by this mod
+	int getCrusadeTurns();	// added by this mod
+	bool isCrusader(int /*PlayerTypes*/ ePlayer);	// added by this mod
+	int getCrusadeAttitude(int /*PlayerTypes*/ eFromPlayer);	// added by this mod
 	int getMaxPlayerBuildingClassInstances(int /*BuildingClassTypes*/ eBuildingClass);	// added by this mod
 	int getRouteMovementModifierInBorders();	// added by this mod
 	int getHappinessPerReligion();	// added by this mod

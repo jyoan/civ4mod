@@ -908,6 +908,17 @@ int CvTeamAI::AI_chooseElection(const VoteSelectionData& kVoteSelectionData) con
 		{
 			int iValue = (1 + GC.getGameINLINE().getSorenRandNum(10000, "AI Choose Vote"));
 
+			// Excommunication (added by this mod): a team that can excommunicate someone does it first
+			if (kVoteInfo.isExcommunicate())
+			{
+				iValue += 10000;
+			}
+			// Crusade (added by this mod): next, a crusade its team votes for
+			else if (kVoteInfo.isCrusade())
+			{
+				iValue += 5000;
+			}
+
 			if (iValue > iBestValue)
 			{
 				iBestValue = iValue;

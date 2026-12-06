@@ -2709,4 +2709,40 @@
 		<Spanish>%D1: You are excommunicated</Spanish>
 		<Japanese>%D1: &#12362;&#21069;&#12399;&#30772;&#38272;&#12373;&#12428;&#12383;&#32773;&#12384;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_CRUSADE</Tag>
+		<English>Call a crusade</English>
+		<French>Call a crusade</French>
+		<German>Call a crusade</German>
+		<Italian>Call a crusade</Italian>
+		<Spanish>Call a crusade</Spanish>
+		<Japanese>&#21313;&#23383;&#36557;&#12434;&#21628;&#12403;&#12363;&#12369;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_ELECTION_CRUSADE</Tag>
+		<English>Crusade against %s1 (Requires %d2 of %d3 Total Votes)</English>
+		<French>Crusade against %s1 (Requires %d2 of %d3 Total Votes)</French>
+		<German>Crusade against %s1 (Requires %d2 of %d3 Total Votes)</German>
+		<Italian>Crusade against %s1 (Requires %d2 of %d3 Total Votes)</Italian>
+		<Spanish>Crusade against %s1 (Requires %d2 of %d3 Total Votes)</Spanish>
+		<Japanese>%s1&#12408;&#12398;&#21313;&#23383;&#36557;&#65288;&#32207;&#31080;&#25968;%d3&#20013;%d2&#31080;&#24517;&#35201;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_CRUSADE</Tag>
+		<English>%D1: We are on a crusade against you</English>
+		<French>%D1: We are on a crusade against you</French>
+		<German>%D1: We are on a crusade against you</German>
+		<Italian>%D1: We are on a crusade against you</Italian>
+		<Spanish>%D1: We are on a crusade against you</Spanish>
+		<Japanese>%D1: &#25105;&#12293;&#12399;&#12362;&#21069;&#12383;&#12385;&#12408;&#12398;&#21313;&#23383;&#36557;&#12395;&#12356;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_CRUSADE_OVER</Tag>
+		<English>The crusade against %s1 is over</English>
+		<French>The crusade against %s1 is over</French>
+		<German>The crusade against %s1 is over</German>
+		<Italian>The crusade against %s1 is over</Italian>
+		<Spanish>The crusade against %s1 is over</Spanish>
+		<Japanese>%s1&#12408;&#12398;&#21313;&#23383;&#36557;&#12364;&#32066;&#12431;&#12387;&#12383;</Japanese>
+	</TEXT>
 </Civ4GameText>

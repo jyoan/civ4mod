@@ -267,6 +267,17 @@ AI の態度・情報の公開・属国・取引・ユニットの贈与（レ�
 - 外交の態度の説明（スコアボードなど）で、見ている側が志向を持つとき、相手への自分の態度を `TXT_KEY_MISC_EXCOMMUNICATION_ATTITUDE` で出す。破門の対象なら赤で `TXT_KEY_MISC_EXCOMMUNICATION_TARGET`、態度は条件を満たすが国教が違うなら `TXT_KEY_MISC_EXCOMMUNICATION_OTHER_RELIGION`。
 - Python は `CyPlayer.getExcommunicationAttitude()`・`canExcommunicate(eTarget)`・`getExcommunicationJudgeAttitude(eTarget)`、`CvTraitInfo.getExcommunicationAttitude()`
 
+## `TraitInfo/VoteSources`（`AlwaysSecretaryGeneral`・`ExtraVotes`・`IntervalPercents`）
+
+- ファイル: `CIV4TraitInfos.xml`
+- 決議の機関（`DIPLOVOTE_POPE`・`DIPLOVOTE_UN`）ごとの効果（2026-12-06。インノケンティウス 3 世）。
+- `AlwaysSecretaryGeneral`（`DiploVoteType` の一覧）: その機関が活動していて、志向を持つプレイヤーが正式加盟国なら、そのチームが常に事務総長（`CvGame::getAlwaysSecretaryGeneral`・`getSecretaryGeneral`）。そのあいだ事務総長の選挙は行わない（`CvGame::doVoteSelection`）。国教を変えるなどで正式加盟国でなくなれば、BtS どおりに戻る。
+- `ExtraVotes`（`ExtraVote` に `DiploVoteType`・`iPercent`）: その機関の決議で、票があるとき（加盟国）、全プレイヤーの元の票（`CvPlayer::getBaseVotes`）の合計の ○% を追加の票として持つ（`CvPlayer::getVotes`）。勝利の決議（`bVictory`。宗教勝利・外交勝利）には効かない。人口の少ない 1 都市の文明でも効くように、自分の票ではなく全体の票に対する %。
+- `IntervalPercents`（`IntervalPercent` に `DiploVoteType`・`iPercent`）: 志向を持つプレイヤーのチームが事務総長のとき、その機関の決議の間隔に ○%（−50 で半分。`CvGame::doVoteSelection` でタイマーを設定するとき）。
+- どれも志向の合計（`AlwaysSecretaryGeneral` はどれかが持てば有効）。志向の説明文に `TXT_KEY_TRAIT_ALWAYS_SECRETARY_GENERAL`・`TXT_KEY_TRAIT_VOTE_SOURCE_EXTRA_VOTES`・`TXT_KEY_TRAIT_VOTE_SOURCE_INTERVAL`。
+- AI の事務総長は、破門の選択肢があれば必ずそれを選ぶ（`CvTeamAI::AI_chooseElection`。選択肢が複数なら無作為）。
+- Python は `CyPlayer.isAlwaysSecretaryGeneral(eVoteSource)`・`getVoteSourceExtraVotesPercent(eVoteSource)`・`getVoteSourceIntervalPercent(eVoteSource)`、`CvTraitInfo` の同名の関数
+
 ## `VoteInfo/Excommunication`（`iAnarchyTurns`・`iUnhappiness`・`iAttitudeChange`・`iDecayTurns`・`bStopTrading`）
 
 - ファイル: `CIV4VoteInfo.xml`（BtS からコピー。この Mod で足した決議 `VOTE_EXCOMMUNICATE`「加盟国を破門する」、使徒宮殿）
@@ -282,9 +293,26 @@ AI の態度・情報の公開・属国・取引・ユニットの贈与（レ�
   - 再び破門されると不満と態度を足す（宗教が違えば置き換える）。セーブデータ（`CvPlayer` の `uiFlag` 24）。
 - 否決: 何もしない。
 - 拒否（defy）できない（`CvPlayer::canDefyResolution`）。
-- AI の投票（`CvPlayerAI::AI_diploVote`）: 対象は必ず反対（事務総長と友好的でも）。ほかは破門できるか、対象への態度が用心以下なら賛成。AI の事務総長は、自分のチームが賛成する選択肢から BtS どおり無作為に選ぶ。
+- AI の投票（`CvPlayerAI::AI_diploVote`）: 対象は必ず反対（事務総長と友好的でも）。ほかは破門できるか、対象への態度が用心以下なら賛成。AI の事務総長は、自分のチームが賛成する破門の選択肢を優先して選ぶ（`VoteSources` の項）。
 - `VOTE_EXCOMMUNICATE` の値: 無政府 2・不満 3・態度 −4・10 ターンごとに戻る・交易停止。`iMinVoters` 3（正式加盟国が 3 未満では出ない）。
 - Python は `CyPlayer.getExcommunicationReligion()`・`getExcommunicationUnhappiness()`・`getExcommunicatedAttitude(eFromPlayer)`（`CvVoteInfo` のタグは Python に出していない）
+
+## `VoteInfo/Crusade`（`bNoStateReligion`・`iTurns`・`bNoPeace`・`PromotionType`・`iAttitudeChange`・`AttitudeThreshold`・`iDefyMemoryCount`）
+
+- ファイル: `CIV4VoteInfo.xml`（この Mod で足した決議 `VOTE_CRUSADE`「十字軍を呼びかける」、使徒宮殿）
+- 十字軍の決議（2026-12-06。インノケンティウス 3 世）。ノードがあれば十字軍の決議になる（`CvVoteInfo::isCrusade`）。BtS の宣戦の決議（`bForceWar`）と違い、戦争中でない異教徒にも出せる。
+- 選択肢: 異教徒ごとに 1 つ（`CvGame::addVoteSelection`・`isValidVoteSelection`）。異教徒は、正式加盟国でない、属国でない、国教が決議の宗教以外（国教なしは `bNoStateReligion` のときだけ）、その国への十字軍がまだない、別のチームの正式加盟国が出会っていて戦争中か宣戦できる文明。宗教のない決議の機関（国連）では出ない。テキストは `TXT_KEY_POPUP_ELECTION_CRUSADE`。
+- 可決（`CvPlayer::startCrusade`）: 背かなかった投票できる加盟国が宣戦する（和平条約の期間中など、宣戦できない国は加わらない）。その国と戦争中の国が十字軍の参加国（`CvPlayer::isCrusader`）。
+  - `iTurns`: 十字軍のターン数（ゲーム速度の `iAnarchyPercent` を掛ける）。0 なら宣戦だけで、下の効果はない。期間が終わるか異教徒が滅ぶと、参加国と異教徒に `TXT_KEY_MISC_CRUSADE_OVER`（`CvPlayer::doCrusade`・`endCrusade`。毎ターン `CvGame::doDiploVote` から）。戦争そのものは続く。
+  - `bNoPeace`: 期間中、参加国と異教徒は和平できない（`CvTeam::canChangeWarPeace`。外交の画面も開けない: `CvPlayer::canContact`）。
+  - `PromotionType`: 期間中、参加国のユニット（`UnitCombat` があるもの）が持つ。期間中に作ったユニットも（`CvUnit::init` → `CvPlayer::applyCrusadePromotions`）。期間が終わるか、異教徒と戦争中でなくなった参加国からは外す（同じ昇進を与える別の十字軍に参加していれば残す）。
+  - `iAttitudeChange`: 期間中、参加国の異教徒への態度（`CvPlayer::getCrusadeAttitude`、態度の説明に `TXT_KEY_MISC_ATTITUDE_CRUSADE`）。
+  - セーブデータ（`CvPlayer` の `uiFlag` 25。異教徒の側に決議・残りターン・参加国を持つ）。
+- 背く（defy）: 異教徒と戦争中でない加盟国は背ける（`CvPlayer::canDefyResolution`。教皇のチームと異教徒は背けない）。BtS の決議と違い、背いても十字軍は可決のまま進み、背いた国だけが加わらない（`CvGame::doVoteResults`）。BtS どおり都市に不満が付くが、正式加盟国からは外れない（破門の対象になれるように。`CvPlayer::setDefiedResolution`）。
+  - `iDefyMemoryCount`: ほかの投票できる加盟国（人間も）が、背いた国を「戦争への協力を拒否した」（`MEMORY_DENIED_JOIN_WAR`）としてこの回数覚える。BtS の指導者はこの記憶 1 回で態度 −1（「図々しい要求をした」と同じ）なので、2 なら恐喝 2 回分。人間の教皇の破門の判定（`CvPlayer::getExcommunicationJudgeAttitude`）にも入る。
+- AI の投票（`CvPlayerAI::AI_diploVote`）: 異教徒は反対。異教徒と未接触なら棄権（宣戦できないので）。異教徒と戦争中なら賛成。決議の宗教を国教にしていて、異教徒への態度が `AttitudeThreshold`（省略時は用心）以下なら賛成。異教徒への態度が満足以上で、戦争中でなく、教皇と友好的でない AI は背く。AI の教皇は、破門の次に十字軍を優先して選ぶ（`CvTeamAI::AI_chooseElection`）。
+- `VOTE_CRUSADE` の値（検証用）: 国教なしも異教徒・20 ターン・和平不可・`PROMOTION_TEST_CRUSADE`・態度 −2・閾値 用心・背いた記憶 2。`iPopulationThreshold` 62、`iMinVoters` 3。`PrereqOrTraits` は `TRAIT_TEST_EXCOMMUNICATION`（BtS の使徒宮殿に十字軍を足さない。civ-design ではインノケンティウスの志向に替える）。
+- Python は `CyPlayer.getCrusadeVote()`・`getCrusadeTurns()`・`isCrusader(ePlayer)`・`getCrusadeAttitude(eFromPlayer)`（異教徒の側で呼ぶ）
 
 ## `VoteInfo/PrereqOrTraits`
 

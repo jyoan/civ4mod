@@ -105,6 +105,7 @@ public:
 	TeamTypes findHighestVoteTeam(const VoteTriggeredData& kData) const;
 	int getVoteRequired(VoteTypes eVote, VoteSourceTypes eVoteSource) const;										// Exposed to Python
 	TeamTypes getSecretaryGeneral(VoteSourceTypes eVoteSource) const;												// Exposed to Python
+	TeamTypes getAlwaysSecretaryGeneral(VoteSourceTypes eVoteSource) const;	// added by this mod
 	bool canHaveSecretaryGeneral(VoteSourceTypes eVoteSource) const;												// Exposed to Python
 	void clearSecretaryGeneral(VoteSourceTypes eVoteSource);
 	void updateSecretaryGeneral();

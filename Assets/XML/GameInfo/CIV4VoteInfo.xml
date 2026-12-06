@@ -659,5 +659,44 @@
 				</DiploVote>
 			</DiploVotes>
 		</VoteInfo>
+		<VoteInfo>
+			<Type>VOTE_CRUSADE</Type>
+			<Description>TXT_KEY_VOTE_CRUSADE</Description>
+			<iPopulationThreshold>62</iPopulationThreshold>
+			<bCityVoting>0</bCityVoting>
+			<bCivVoting>0</bCivVoting>
+			<iMinVoters>3</iMinVoters>
+			<iStateReligionVotePercent>100</iStateReligionVotePercent>
+			<iTradeRoutes>0</iTradeRoutes>
+			<bSecretaryGeneral>0</bSecretaryGeneral>
+			<bVictory>0</bVictory>
+			<bFreeTrade>0</bFreeTrade>
+			<bNoNukes>0</bNoNukes>
+			<bDefensivePact>0</bDefensivePact>
+			<bOpenBorders>0</bOpenBorders>
+			<bForcePeace>0</bForcePeace>
+			<bForceNoTrade>0</bForceNoTrade>
+			<bForceWar>0</bForceWar>
+			<bAssignCity>0</bAssignCity>
+			<Crusade>
+				<bNoStateReligion>1</bNoStateReligion>
+				<iTurns>20</iTurns>
+				<bNoPeace>1</bNoPeace>
+				<PromotionType>PROMOTION_TEST_CRUSADE</PromotionType>
+				<iAttitudeChange>-2</iAttitudeChange>
+				<AttitudeThreshold>ATTITUDE_CAUTIOUS</AttitudeThreshold>
+				<iDefyMemoryCount>2</iDefyMemoryCount>
+			</Crusade>
+			<ForceCivics/>
+			<DiploVotes>
+				<DiploVote>
+					<DiploVoteType>DIPLOVOTE_POPE</DiploVoteType>
+					<bValid>1</bValid>
+				</DiploVote>
+			</DiploVotes>
+			<PrereqOrTraits>
+				<TraitType>TRAIT_TEST_EXCOMMUNICATION</TraitType>
+			</PrereqOrTraits>
+		</VoteInfo>
 	</VoteInfos>
 </Civ4VoteInfo>
