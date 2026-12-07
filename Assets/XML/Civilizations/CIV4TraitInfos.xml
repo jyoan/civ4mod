@@ -1623,6 +1623,11 @@
 				</IntervalPercents>
 			</VoteSources>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_NOMAD</Type>
+			<Description>TXT_KEY_TRAIT_TEST_NOMAD</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_NOMAD_SHORT</ShortDescription>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

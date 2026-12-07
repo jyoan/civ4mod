@@ -2745,4 +2745,121 @@
 		<Spanish>The crusade against %s1 is over</Spanish>
 		<Japanese>%s1&#12408;&#12398;&#21313;&#23383;&#36557;&#12364;&#32066;&#12431;&#12387;&#12383;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELOCATE_DIRECTION_NORTH</Tag>
+		<English>north</English>
+		<French>north</French>
+		<German>north</German>
+		<Italian>north</Italian>
+		<Spanish>north</Spanish>
+		<Japanese>&#21271;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELOCATE_DIRECTION_NORTHEAST</Tag>
+		<English>northeast</English>
+		<French>northeast</French>
+		<German>northeast</German>
+		<Italian>northeast</Italian>
+		<Spanish>northeast</Spanish>
+		<Japanese>&#21271;&#26481;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELOCATE_DIRECTION_EAST</Tag>
+		<English>east</English>
+		<French>east</French>
+		<German>east</German>
+		<Italian>east</Italian>
+		<Spanish>east</Spanish>
+		<Japanese>&#26481;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELOCATE_DIRECTION_SOUTHEAST</Tag>
+		<English>southeast</English>
+		<French>southeast</French>
+		<German>southeast</German>
+		<Italian>southeast</Italian>
+		<Spanish>southeast</Spanish>
+		<Japanese>&#21335;&#26481;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELOCATE_DIRECTION_SOUTH</Tag>
+		<English>south</English>
+		<French>south</French>
+		<German>south</German>
+		<Italian>south</Italian>
+		<Spanish>south</Spanish>
+		<Japanese>&#21335;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELOCATE_DIRECTION_SOUTHWEST</Tag>
+		<English>southwest</English>
+		<French>southwest</French>
+		<German>southwest</German>
+		<Italian>southwest</Italian>
+		<Spanish>southwest</Spanish>
+		<Japanese>&#21335;&#35199;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELOCATE_DIRECTION_WEST</Tag>
+		<English>west</English>
+		<French>west</French>
+		<German>west</German>
+		<Italian>west</Italian>
+		<Spanish>west</Spanish>
+		<Japanese>&#35199;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELOCATE_DIRECTION_NORTHWEST</Tag>
+		<English>northwest</English>
+		<French>northwest</French>
+		<German>northwest</German>
+		<Italian>northwest</Italian>
+		<Spanish>northwest</Spanish>
+		<Japanese>&#21271;&#35199;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_RELOCATE_CITY</Tag>
+		<English>[ICON_BULLET]Moves the city one tile %s1_Direction (population, buildings, stored food, great people points and the rest stay)</English>
+		<French>[ICON_BULLET]Moves the city one tile %s1_Direction (population, buildings, stored food, great people points and the rest stay)</French>
+		<German>[ICON_BULLET]Moves the city one tile %s1_Direction (population, buildings, stored food, great people points and the rest stay)</German>
+		<Italian>[ICON_BULLET]Moves the city one tile %s1_Direction (population, buildings, stored food, great people points and the rest stay)</Italian>
+		<Spanish>[ICON_BULLET]Moves the city one tile %s1_Direction (population, buildings, stored food, great people points and the rest stay)</Spanish>
+		<Japanese>[ICON_BULLET]&#37117;&#24066;&#12434;%s1_Direction&#12408;1&#12479;&#12452;&#12523;&#31227;&#12377;&#65288;&#20154;&#21475;&#12539;&#24314;&#36896;&#29289;&#12539;&#33988;&#31309;&#12375;&#12383;&#39135;&#26009;&#12539;&#20553;&#20154;&#12509;&#12452;&#12531;&#12488;&#12394;&#12393;&#12399;&#12381;&#12398;&#12414;&#12414;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_RELOCATE_PLOT</Tag>
+		<English>[ICON_BULLET]New site: %s1_Terrain</English>
+		<French>[ICON_BULLET]New site: %s1_Terrain</French>
+		<German>[ICON_BULLET]New site: %s1_Terrain</German>
+		<Italian>[ICON_BULLET]New site: %s1_Terrain</Italian>
+		<Spanish>[ICON_BULLET]New site: %s1_Terrain</Spanish>
+		<Japanese>[ICON_BULLET]&#31227;&#36578;&#20808;: %s1_Terrain</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_RELOCATE_LOSES</Tag>
+		<English>[ICON_BULLET]Removed at the new site: %s1</English>
+		<French>[ICON_BULLET]Removed at the new site: %s1</French>
+		<German>[ICON_BULLET]Removed at the new site: %s1</German>
+		<Italian>[ICON_BULLET]Removed at the new site: %s1</Italian>
+		<Spanish>[ICON_BULLET]Removed at the new site: %s1</Spanish>
+		<Japanese>[ICON_BULLET]&#31227;&#36578;&#20808;&#12391;&#22833;&#12431;&#12428;&#12427;&#12418;&#12398;: %s1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_CITY_RELOCATED</Tag>
+		<English>%s1_City has moved %s2_Direction.</English>
+		<French>%s1_City has moved %s2_Direction.</French>
+		<German>%s1_City has moved %s2_Direction.</German>
+		<Italian>%s1_City has moved %s2_Direction.</Italian>
+		<Spanish>%s1_City has moved %s2_Direction.</Spanish>
+		<Japanese>%s1_City&#12364;%s2_Direction&#12408;&#31227;&#21205;&#12375;&#12414;&#12375;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_CITY_RELOCATE_FAILED</Tag>
+		<English>%s1_City could not move %s2_Direction: the new site is no longer valid.</English>
+		<French>%s1_City could not move %s2_Direction: the new site is no longer valid.</French>
+		<German>%s1_City could not move %s2_Direction: the new site is no longer valid.</German>
+		<Italian>%s1_City could not move %s2_Direction: the new site is no longer valid.</Italian>
+		<Spanish>%s1_City could not move %s2_Direction: the new site is no longer valid.</Spanish>
+		<Japanese>%s1_City&#12399;%s2_Direction&#12408;&#31227;&#21205;&#12391;&#12365;&#12414;&#12379;&#12435;&#12391;&#12375;&#12383;&#65288;&#31227;&#36578;&#20808;&#12364;&#26465;&#20214;&#12434;&#28288;&#12383;&#12375;&#12390;&#12356;&#12414;&#12379;&#12435;&#65289;&#12290;</Japanese>
+	</TEXT>
 </Civ4GameText>

@@ -2494,6 +2494,16 @@ bool CvCity::canCreate(ProjectTypes eProject, bool bContinue, bool bTestVisible)
 		return false;
 	}
 
+	// RelocateDirection of the project (added by this mod): only toward a plot the city can move to. Hidden otherwise,
+	// so the list shows only the directions that are possible now
+	if (GC.getProjectInfo(eProject).getRelocateDirection() != NO_DIRECTION)
+	{
+		if (!canRelocate((DirectionTypes)GC.getProjectInfo(eProject).getRelocateDirection()))
+		{
+			return false;
+		}
+	}
+
 	pyCity = new CyCity((CvCity*)this);
 	CyArgsList argsList2; // XXX
 	argsList2.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
@@ -13158,6 +13168,8 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 	int iCount;
 	int iProductionNeeded;
 	int iOverflow;
+	DirectionTypes eRelocateDirection = NO_DIRECTION;	// RelocateDirection of the project (added by this mod)
+	bool bRelocated = false;
 
 	bWasFoodProduction = isFoodProduction();
 
@@ -13396,10 +13408,20 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 
 		if (bFinish)
 		{
-			// Event reported to Python before the project is built, so that we can show the movie before awarding free techs, for example
-			CvEventReporter::getInstance().projectBuilt(this, eCreateProject);
+			// RelocateDirection of the project (added by this mod): the city moves one plot. No projectBuilt event (the movie
+			// popup), no count for the team and no announcement to all the players
+			eRelocateDirection = (DirectionTypes)GC.getProjectInfo(eCreateProject).getRelocateDirection();
+			if (eRelocateDirection != NO_DIRECTION)
+			{
+				bRelocated = relocate(eRelocateDirection);
+			}
+			else
+			{
+				// Event reported to Python before the project is built, so that we can show the movie before awarding free techs, for example
+				CvEventReporter::getInstance().projectBuilt(this, eCreateProject);
 
-			GET_TEAM(getTeam()).changeProjectCount(eCreateProject, 1);
+				GET_TEAM(getTeam()).changeProjectCount(eCreateProject, 1);
+			}
 
 			// PyOnProjectBuilt of the traits of the owner (added by this mod): after the effects of the project
 			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_PROJECT_BUILT, CvTraitHookArgs().addCity(this).addInt(eCreateProject));
@@ -13561,7 +13583,15 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 		}
 		else if (eCreateProject != NO_PROJECT)
 		{
-			swprintf(szBuffer, gDLL->getText(((isLimitedProject(eCreateProject)) ? "TXT_KEY_MISC_CREATED_PROJECT_IN_LIMITED" : "TXT_KEY_MISC_CREATED_PROJECT_IN"), GC.getProjectInfo(eCreateProject).getTextKeyWide(), getNameKey()).GetCString());
+			if (eRelocateDirection != NO_DIRECTION)
+			{
+				// RelocateDirection of the project (added by this mod)
+				swprintf(szBuffer, gDLL->getText((bRelocated ? "TXT_KEY_MISC_CITY_RELOCATED" : "TXT_KEY_MISC_CITY_RELOCATE_FAILED"), getNameKey(), getRelocateDirectionTextKey(eRelocateDirection)).GetCString());
+			}
+			else
+			{
+				swprintf(szBuffer, gDLL->getText(((isLimitedProject(eCreateProject)) ? "TXT_KEY_MISC_CREATED_PROJECT_IN_LIMITED" : "TXT_KEY_MISC_CREATED_PROJECT_IN"), GC.getProjectInfo(eCreateProject).getTextKeyWide(), getNameKey()).GetCString());
+			}
 			strcpy(szSound, GC.getProjectInfo(eCreateProject).getCreateSound());
 			szIcon = GC.getProjectInfo(eCreateProject).getButton();
 		}

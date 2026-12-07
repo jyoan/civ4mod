@@ -4791,6 +4791,8 @@ public:
 	int getPrereqOrTraits(int i) const;						// Exposed to Python
 	const std::vector<int>& getPrereqOrTraitsVector() const;
 
+	int getRelocateDirection() const;						// Exposed to Python: RelocateDirection (added by this mod)
+
 	bool read(CvXMLLoadUtility* pXML);
 	bool readPass2(CvXMLLoadUtility* pXML);
 
@@ -4825,6 +4827,7 @@ protected:
 
 	std::vector<int> m_aiPrereqOrTechs;	// added by this mod
 	std::vector<int> m_aiPrereqOrTraits;	// added by this mod
+	int m_iRelocateDirection;	// added by this mod
 
 };
 

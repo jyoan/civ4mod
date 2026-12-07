@@ -1542,4 +1542,103 @@
 		<Spanish>Test Civic (Excommunication)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#30772;&#38272;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_NOMAD</Tag>
+		<English>Test Trait (Nomad)</English>
+		<French>Test Trait (Nomad)</French>
+		<German>Test Trait (Nomad)</German>
+		<Italian>Test Trait (Nomad)</Italian>
+		<Spanish>Test Trait (Nomad)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#36938;&#29287;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_NOMAD_SHORT</Tag>
+		<English>Nomad</English>
+		<French>Nomad</French>
+		<German>Nomad</German>
+		<Italian>Nomad</Italian>
+		<Spanish>Nomad</Spanish>
+		<Japanese>&#36938;&#29287;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_NOMAD</Tag>
+		<English>Test Civic (Nomad)</English>
+		<French>Test Civic (Nomad)</French>
+		<German>Test Civic (Nomad)</German>
+		<Italian>Test Civic (Nomad)</Italian>
+		<Spanish>Test Civic (Nomad)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#36938;&#29287;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_TEST_RELOCATE_NORTH</Tag>
+		<English>Test Relocation (North)</English>
+		<French>Test Relocation (North)</French>
+		<German>Test Relocation (North)</German>
+		<Italian>Test Relocation (North)</Italian>
+		<Spanish>Test Relocation (North)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31227;&#21205;&#65288;&#21271;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_TEST_RELOCATE_NORTHEAST</Tag>
+		<English>Test Relocation (Northeast)</English>
+		<French>Test Relocation (Northeast)</French>
+		<German>Test Relocation (Northeast)</German>
+		<Italian>Test Relocation (Northeast)</Italian>
+		<Spanish>Test Relocation (Northeast)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31227;&#21205;&#65288;&#21271;&#26481;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_TEST_RELOCATE_EAST</Tag>
+		<English>Test Relocation (East)</English>
+		<French>Test Relocation (East)</French>
+		<German>Test Relocation (East)</German>
+		<Italian>Test Relocation (East)</Italian>
+		<Spanish>Test Relocation (East)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31227;&#21205;&#65288;&#26481;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_TEST_RELOCATE_SOUTHEAST</Tag>
+		<English>Test Relocation (Southeast)</English>
+		<French>Test Relocation (Southeast)</French>
+		<German>Test Relocation (Southeast)</German>
+		<Italian>Test Relocation (Southeast)</Italian>
+		<Spanish>Test Relocation (Southeast)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31227;&#21205;&#65288;&#21335;&#26481;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_TEST_RELOCATE_SOUTH</Tag>
+		<English>Test Relocation (South)</English>
+		<French>Test Relocation (South)</French>
+		<German>Test Relocation (South)</German>
+		<Italian>Test Relocation (South)</Italian>
+		<Spanish>Test Relocation (South)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31227;&#21205;&#65288;&#21335;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_TEST_RELOCATE_SOUTHWEST</Tag>
+		<English>Test Relocation (Southwest)</English>
+		<French>Test Relocation (Southwest)</French>
+		<German>Test Relocation (Southwest)</German>
+		<Italian>Test Relocation (Southwest)</Italian>
+		<Spanish>Test Relocation (Southwest)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31227;&#21205;&#65288;&#21335;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_TEST_RELOCATE_WEST</Tag>
+		<English>Test Relocation (West)</English>
+		<French>Test Relocation (West)</French>
+		<German>Test Relocation (West)</German>
+		<Italian>Test Relocation (West)</Italian>
+		<Spanish>Test Relocation (West)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31227;&#21205;&#65288;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_TEST_RELOCATE_NORTHWEST</Tag>
+		<English>Test Relocation (Northwest)</English>
+		<French>Test Relocation (Northwest)</French>
+		<German>Test Relocation (Northwest)</German>
+		<Italian>Test Relocation (Northwest)</Italian>
+		<Spanish>Test Relocation (Northwest)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31227;&#21205;&#65288;&#21271;&#35199;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

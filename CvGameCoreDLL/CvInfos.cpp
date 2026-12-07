@@ -20598,7 +20598,8 @@ m_bAllowsNukes(false),
 m_piBonusProductionModifier(NULL),
 m_piVictoryThreshold(NULL),
 m_piVictoryMinThreshold(NULL),
-m_piProjectsNeeded(NULL)
+m_piProjectsNeeded(NULL),
+m_iRelocateDirection(NO_DIRECTION)
 {
 }
 
@@ -20781,6 +20782,13 @@ const std::vector<int>& CvProjectInfo::getPrereqOrTraitsVector() const
 	return m_aiPrereqOrTraits;
 }
 
+// RelocateDirection (added by this mod): the project moves the city that creates it one plot that way
+// (CvCity::canRelocate, CvCity::relocate). NO_DIRECTION: an ordinary project
+int CvProjectInfo::getRelocateDirection() const
+{
+	return m_iRelocateDirection;
+}
+
 bool CvProjectInfo::read(CvXMLLoadUtility* pXML)
 {
 	CvString szTextVal;
@@ -20813,6 +20821,20 @@ bool CvProjectInfo::read(CvXMLLoadUtility* pXML)
 
 	pXML->GetChildXmlValByName(&m_bSpaceship, "bSpaceship");
 	pXML->GetChildXmlValByName(&m_bAllowsNukes, "bAllowsNukes");
+
+	// RelocateDirection (added by this mod): one of the eight DIRECTION_* of GlobalTypes.xml
+	pXML->GetChildXmlValByName(szTextVal, "RelocateDirection");
+	m_iRelocateDirection = NO_DIRECTION;
+	if (szTextVal.GetLength() > 0 && szTextVal != "NONE")
+	{
+		m_iRelocateDirection = GC.getTypesEnum(szTextVal);
+		if (m_iRelocateDirection < 0 || m_iRelocateDirection >= NUM_DIRECTION_TYPES)
+		{
+			FAssertMsg(false, "RelocateDirection must be one of the DIRECTION_* types");
+			m_iRelocateDirection = NO_DIRECTION;
+		}
+	}
+
 	pXML->GetChildXmlValByName(m_szMovieArtDef, "MovieDefineTag");
 
 	pXML->SetVariableListTagPair(&m_piBonusProductionModifier, "BonusProductionModifiers", sizeof(GC.getBonusInfo((BonusTypes)0)), GC.getNumBonusInfos());

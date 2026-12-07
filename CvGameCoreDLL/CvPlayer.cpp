@@ -6096,6 +6096,31 @@ void CvPlayer::receiveChosenGoody(int iPlotIndex, int iUnitID, GoodyTypes eGoody
 
 bool CvPlayer::canFound(int iX, int iY, bool bTestVisible) const
 {
+	if (GC.getGameINLINE().isFinalInitialized())
+	{
+		if (isOneCityChallenge())
+		{
+			if (getNumCities() > 0)
+			{
+				return false;
+			}
+		}
+
+		// City limit of the traits (added by this mod)
+		if (isMaxCitiesReached())
+		{
+			return false;
+		}
+	}
+
+	return canFoundPlot(iX, iY, bTestVisible, NULL);
+}
+
+// The plot part of canFound (added by this mod): the terrain, the owner and the distance to the other cities, without the
+// limits on the number of cities. pIgnoreCity (a city moved by RelocateDirection of a project) does not count for the
+// distance
+bool CvPlayer::canFoundPlot(int iX, int iY, bool bTestVisible, const CvCity* pIgnoreCity) const
+{
 	CvPlot* pPlot;
 	CvPlot* pLoopPlot;
 	bool bValid;
@@ -6114,23 +6139,6 @@ bool CvPlayer::canFound(int iX, int iY, bool bTestVisible) const
 		gDLL->getPythonIFace()->callFunction(PYGameModule, "cannotFoundCity", argsList.makeFunctionArgs(), &lResult);
 
 		if (lResult == 1)
-		{
-			return false;
-		}
-	}
-
-	if (GC.getGameINLINE().isFinalInitialized())
-	{
-		if (isOneCityChallenge())
-		{
-			if (getNumCities() > 0)
-			{
-				return false;
-			}
-		}
-
-		// City limit of the traits (added by this mod)
-		if (isMaxCitiesReached())
 		{
 			return false;
 		}
@@ -6238,7 +6246,7 @@ bool CvPlayer::canFound(int iX, int iY, bool bTestVisible) const
 
 				if (pLoopPlot != NULL)
 				{
-					if (pLoopPlot->isCity())
+					if (pLoopPlot->isCity() && (pLoopPlot->getPlotCity() != pIgnoreCity))
 					{
 						if (pLoopPlot->area() == pPlot->area())
 						{

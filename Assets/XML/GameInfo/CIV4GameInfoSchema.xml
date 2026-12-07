@@ -573,6 +573,7 @@
 	<ElementType name="PrereqOrTechs" content="eltOnly">
 		<element type="TechType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="RelocateDirection" content="textOnly"/>
 	<ElementType name="ProjectInfo" content="eltOnly">
 		<element type="Type"/>
 		<element type="Description"/>
@@ -592,6 +593,7 @@
 		<element type="EveryoneSpecialBuilding"/>
 		<element type="bSpaceship"/>
 		<element type="bAllowsNukes"/>
+		<element type="RelocateDirection" minOccurs="0"/>
 		<element type="Button"/>
 		<element type="PrereqProjects"/>
 		<element type="VictoryThresholds"/>

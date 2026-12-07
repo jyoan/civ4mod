@@ -29,6 +29,13 @@ public:
 
 	void kill(bool bUpdatePlotGroups);																								// Exposed to Python
 
+	// RelocateDirection of the projects (added by this mod, CvCityRelocate.cpp): the same city moves one plot, keeping all
+	// its data
+	CvPlot* getRelocatePlot(DirectionTypes eDirection) const;	// Exposed to Python: the plot one step that way, or NULL
+	bool canRelocate(DirectionTypes eDirection) const;			// Exposed to Python
+	bool relocate(DirectionTypes eDirection);
+	static const wchar* getRelocateDirectionTextKey(DirectionTypes eDirection);	// the name of the direction
+
 	void doTurn();
 
 	bool isCitySelected();
@@ -646,6 +653,7 @@ public:
 	CultureLevelTypes getCultureLevel() const;														// Exposed to Python
 	int getCultureRange() const;																// Exposed to Python: how far the borders reach (added by this mod)
 	void updateCultureRange(bool bUpdatePlotGroups);										// added by this mod
+	void changeCultureRangeCitiesAround(const CvPlot* pCenter, int iChange);				// added by this mod: the culture range counted around pCenter
 	int getCultureThreshold() const;																	// Exposed to Python
 	static int getCultureThreshold(CultureLevelTypes eLevel);
 	void setCultureLevel(CultureLevelTypes eNewValue, bool bUpdatePlotGroups);

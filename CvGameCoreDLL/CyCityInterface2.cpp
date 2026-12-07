@@ -30,5 +30,7 @@ void CyCityPythonInterface2(python::class_<CyCity>& x)
 		.def("isFormerForeignCapital", &CyCity::isFormerForeignCapital, "bool () - this city was the capital of a player other than the owner (added by this mod)")
 		.def("isAcquiredByConquest", &CyCity::isAcquiredByConquest, "bool () - the owner took this city by conquest (added by this mod)")
 		.def("getCityPlotBuildingProductionModifier", &CyCity::getCityPlotBuildingProductionModifier, "int (int eBuilding) - production % of the building from CityPlotBuildingProductionModifiers of the traits (added by this mod)")
+		.def("canRelocate", &CyCity::canRelocate, "bool (int /*DirectionTypes*/ eDirection) - the city can move one plot that way (RelocateDirection of the projects, added by this mod)")
+		.def("relocate", &CyCity::relocate, "bool (int /*DirectionTypes*/ eDirection) - the city moves one plot that way, keeping all its data; false if it cannot; call it on every computer (added by this mod)")
 		;
 }

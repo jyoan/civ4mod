@@ -10628,6 +10628,40 @@ void CvGameTextMgr::setProjectHelp(CvWStringBuffer &szBuffer, ProjectTypes eProj
 		szBuffer.append(gDLL->getText("TXT_KEY_PROJECT_ENABLES_SPECIAL", GC.getSpecialBuildingInfo((SpecialBuildingTypes)(kProject.getEveryoneSpecialBuilding())).getTextKeyWide()));
 	}
 
+	// RelocateDirection (added by this mod): "Moves this city one tile north". In a city, the terrain of the new plot and
+	// what the city removes there (the feature, as citiesDestroyFeatures returns True in this mod, and the improvement)
+	if (kProject.getRelocateDirection() != NO_DIRECTION)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROJECT_RELOCATE_CITY", CvCity::getRelocateDirectionTextKey((DirectionTypes)kProject.getRelocateDirection())));
+
+		CvPlot* pRelocatePlot = ((pCity != NULL) ? pCity->getRelocatePlot((DirectionTypes)kProject.getRelocateDirection()) : NULL);
+		if (pRelocatePlot != NULL)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_PROJECT_RELOCATE_PLOT", GC.getTerrainInfo(pRelocatePlot->getTerrainType()).getTextKeyWide()));
+
+			szTempBuffer.clear();
+			if (pRelocatePlot->getFeatureType() != NO_FEATURE)
+			{
+				szTempBuffer.append(GC.getFeatureInfo(pRelocatePlot->getFeatureType()).getDescription());
+			}
+			if (pRelocatePlot->getImprovementType() != NO_IMPROVEMENT)
+			{
+				if (!szTempBuffer.empty())
+				{
+					szTempBuffer.append(L", ");
+				}
+				szTempBuffer.append(GC.getImprovementInfo(pRelocatePlot->getImprovementType()).getDescription());
+			}
+			if (!szTempBuffer.empty())
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_PROJECT_RELOCATE_LOSES", szTempBuffer.GetCString()));
+			}
+		}
+	}
+
 	for (iI = 0; iI < GC.getNumVictoryInfos(); ++iI)
 	{
 		if (kProject.getVictoryThreshold(iI) > 0)
