@@ -6,10 +6,15 @@
 // no city lost event, no new name and no palace moved to another city. What depends on the plot is moved: the city
 // plot radius counts, the culture range, the plot groups, the sight, the worked plots, the units in the city and the
 // 3D city. The new plot is prepared as for founding a city (free culture, features and improvement removed, route).
+// The AI (CvCityAI::AI_chooseRelocateProject, at the end of this file) moves a city when a neighbouring site is clearly
+// better.
 
 #include "CvGameCoreDLL.h"
+#include <algorithm>
+#include <functional>
 #include "CvGlobals.h"
 #include "CvCity.h"
+#include "CvCityAI.h"
 #include "CvArea.h"
 #include "CvGameAI.h"
 #include "CvMap.h"
@@ -121,10 +126,12 @@ bool CvCity::relocate(DirectionTypes eDirection)
 {
 	CLLNode<IDInfo>* pUnitNode;
 	CLinkList<IDInfo> oldUnits;
+	CvWString szBuffer;
 	CvPlot* pOldPlot;
 	CvPlot* pNewPlot;
 	CvPlot* pLoopPlot;
 	CvUnit* pLoopUnit;
+	TeamTypes eLoopTeam;
 	int iI;
 
 	if (!canRelocate(eDirection))
@@ -323,5 +330,209 @@ bool CvCity::relocate(DirectionTypes eDirection)
 		gDLL->getInterfaceIFace()->setDirty(SelectionButtons_DIRTY_BIT, true);
 	}
 
+	// The other players who see the old or the new plot are told (the owner gets the message of the project in
+	// CvCity::popOrder)
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive() && (iI != getOwnerINLINE()))
+		{
+			eLoopTeam = GET_PLAYER((PlayerTypes)iI).getTeam();
+
+			if (pOldPlot->isVisible(eLoopTeam, false) || pNewPlot->isVisible(eLoopTeam, false))
+			{
+				szBuffer = gDLL->getText("TXT_KEY_MISC_CITY_RELOCATED_OTHER", getNameKey(), GET_PLAYER(getOwnerINLINE()).getCivilizationAdjectiveKey(), getRelocateDirectionTextKey(eDirection));
+				gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
+			}
+		}
+	}
+
 	return true;
+}
+
+// The AI of RelocateDirection: the value of the site around pCenter for this city. The best plots it would work (its
+// population + 2, at least 3) count, with the plot the city stands on now counted as a plain plot (its nature yields)
+// and the plots shared with another city of the owner at half; plots of other players and city plots do not count.
+// The center plot counts with its yields without feature (a city removes it), fresh water, the coast, hills and a
+// resource; on a new site an improvement destroyed there counts against it. The yields weigh food 3, production 2,
+// commerce 1, as the AI of the river jobs
+int CvCityAI::AI_relocateSiteValue(const CvPlot* pCenter) const
+{
+	static const int aiYieldWeight[NUM_YIELD_TYPES] = {3, 2, 1};
+	std::vector<int> aiPlotValues;
+	CvPlot* pLoopPlot;
+	int iValue;
+	int iTotal;
+	int iCount;
+	int iI, iJ;
+
+	for (iI = 1; iI < getNumCityPlots(); iI++)
+	{
+		pLoopPlot = plotCity(pCenter->getX_INLINE(), pCenter->getY_INLINE(), iI);
+
+		if (pLoopPlot == NULL)
+		{
+			continue;
+		}
+
+		if (pLoopPlot->isOwned() && (pLoopPlot->getOwnerINLINE() != getOwnerINLINE()))
+		{
+			continue;
+		}
+
+		if (pLoopPlot->isCity() && (pLoopPlot != plot()))
+		{
+			continue;
+		}
+
+		iValue = 0;
+		for (iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
+		{
+			if (pLoopPlot == plot())
+			{
+				iValue += pLoopPlot->calculateNatureYield((YieldTypes)iJ, getTeam()) * aiYieldWeight[iJ];
+			}
+			else
+			{
+				iValue += pLoopPlot->getYield((YieldTypes)iJ) * aiYieldWeight[iJ];
+			}
+		}
+		iValue *= 4;
+
+		if (pLoopPlot->getBonusType(getTeam()) != NO_BONUS)
+		{
+			iValue += 8;
+		}
+
+		// Shared with another city of the owner (this city counts where its radius is now)
+		iCount = pLoopPlot->getPlayerCityRadiusCount(getOwnerINLINE());
+		if (getCityPlotIndex(pLoopPlot) != -1)
+		{
+			iCount--;
+		}
+		if (iCount > 0)
+		{
+			iValue /= 2;
+		}
+
+		aiPlotValues.push_back(iValue);
+	}
+
+	std::sort(aiPlotValues.begin(), aiPlotValues.end(), std::greater<int>());
+
+	iTotal = 0;
+	iCount = std::min((int)aiPlotValues.size(), std::max(3, getPopulation() + 2));
+	for (iI = 0; iI < iCount; iI++)
+	{
+		iTotal += aiPlotValues[iI];
+	}
+
+	iValue = 0;
+	for (iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
+	{
+		iValue += pCenter->calculateNatureYield((YieldTypes)iJ, getTeam(), true) * aiYieldWeight[iJ];
+	}
+	iTotal += iValue * 4;
+
+	// Fresh water as a grassland worked (health, irrigation), the coast (harbor, ships, sea trade) and hills (defense)
+	if (pCenter->isFreshWater())
+	{
+		iTotal += 24;
+	}
+
+	if (pCenter->isCoastalLand())
+	{
+		iTotal += 16;
+	}
+
+	if (pCenter->isHills())
+	{
+		iTotal += 12;
+	}
+
+	if (pCenter->getBonusType(getTeam()) != NO_BONUS)
+	{
+		iTotal += 8;
+	}
+
+	if ((pCenter != plot()) && (pCenter->getImprovementType() != NO_IMPROVEMENT))
+	{
+		iValue = 0;
+		for (iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
+		{
+			iValue += std::max(0, pCenter->getYield((YieldTypes)iJ) - pCenter->calculateNatureYield((YieldTypes)iJ, getTeam())) * aiYieldWeight[iJ];
+		}
+		iTotal -= iValue * 4;
+	}
+
+	return iTotal;
+}
+
+// The AI of RelocateDirection: the project toward the best site among the directions the city can take now, if that
+// site is better than the current one by 20 points (a fixed margin: the sites share most of their plots, so a percent
+// of the whole value would ask too much; a margin keeps the city from going back and forth), no enemy is near it and
+// the project takes at most 10 turns (scaled by the game speed)
+bool CvCityAI::AI_chooseRelocateProject()
+{
+	ProjectTypes eBestProject;
+	DirectionTypes eDirection;
+	CvPlot* pNewPlot;
+	int iCurrentValue;
+	int iBestValue;
+	int iValue;
+	int iMaxTurns;
+	int iI;
+
+	eBestProject = NO_PROJECT;
+	iCurrentValue = -1;
+	iBestValue = 0;
+	iMaxTurns = GC.getGameINLINE().AI_turnsPercent(10, GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getCreatePercent());
+
+	for (iI = 0; iI < GC.getNumProjectInfos(); iI++)
+	{
+		eDirection = (DirectionTypes)GC.getProjectInfo((ProjectTypes)iI).getRelocateDirection();
+
+		if (eDirection == NO_DIRECTION)
+		{
+			continue;
+		}
+
+		if (!canCreate((ProjectTypes)iI))
+		{
+			continue;
+		}
+
+		pNewPlot = getRelocatePlot(eDirection);
+
+		if (GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(pNewPlot, 2) > 0)
+		{
+			continue;
+		}
+
+		if (getProductionTurnsLeft((ProjectTypes)iI, 0) > iMaxTurns)
+		{
+			continue;
+		}
+
+		if (iCurrentValue < 0)
+		{
+			iCurrentValue = std::max(0, AI_relocateSiteValue(plot()));
+			iBestValue = iCurrentValue + 20;
+		}
+
+		iValue = AI_relocateSiteValue(pNewPlot);
+
+		if (iValue > iBestValue)
+		{
+			iBestValue = iValue;
+			eBestProject = (ProjectTypes)iI;
+		}
+	}
+
+	if (eBestProject != NO_PROJECT)
+	{
+		pushOrder(ORDER_CREATE, eBestProject, -1, false, false, false);
+		return true;
+	}
+
+	return false;
 }

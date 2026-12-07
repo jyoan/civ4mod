@@ -274,9 +274,17 @@
   - `projectBuilt` イベント（ムービーのポップアップ）、チームのプロジェクト数、全プレイヤーへの完成の通知。
 - 志向の `PyOnProjectBuilt` は呼ぶ（移動に効果を付けられる）。
 - 持ち主へのメッセージ `TXT_KEY_MISC_CITY_RELOCATED`（「X が北へ移動しました。」）。
+- 元のタイルか移転先が見えているほかのプレイヤーには `TXT_KEY_MISC_CITY_RELOCATED_OTHER`（「日本の都市京都が北へ移動しました。」）。
 - 作れる文明は `PrereqOrTraits` で決める。何度でも作れるように `iMaxTeamInstances` と `iMaxGlobalInstances` を -1 にする。
 - 説明文に「都市を北へ 1 タイル移す」（`TXT_KEY_PROJECT_RELOCATE_CITY`）。
 - 都市の中では、移転先の地形と、失われる地形の特徴・施設も出す（`TXT_KEY_PROJECT_RELOCATE_PLOT`・`_LOSES`）。
-- AI はまだ作らない（`CvCityAI::AI_projectValue` が 0）。
+- AI（`CvCityAI::AI_chooseRelocateProject`）は生産を選ぶとき、最初の防衛ユニットと労働者のあと、危険がなければ移動を考える:
+  - 作れる方向ごとに移転先の価値（`AI_relocateSiteValue`）を求め、今の位置より 20 点以上高い最善の方向を作る（固定の差。2 つの位置はタイルの大半が同じなので、全体の % で比べると厳しすぎる。差があるので行ったり来たりしない）。食料 1 の差が 12 点。
+  - 価値は、働かせる見込みのタイル（人口 + 2、最低 3）の産出（食料 3・生産 2・商業 1）と資源。
+  - ほかの自分の都市と共有するタイルは半分、他国のタイルと都市のタイルは数えない。今いるタイルは移動後の素の産出で数える。
+  - 中心のタイル: 地形の特徴を除いた産出、真水 +24（草原 1 つ分）、海沿い +16、丘 +12、資源 +8。移転先で壊れる施設の産出の分を引く。
+  - 移転先の 2 タイル以内に敵がいる方向と、完成まで 10 ターン（ゲーム速度で変わる）を超える方向は選ばない。
+  - 人間の都市の自動生産（総督）は移動を選ばない。
+  - `AI_projectValue` は 0 のままなので、ほかのプロジェクトの選び方からは選ばれない。
 - キャッシュなし。
 - Python: `CvProjectInfo.getRelocateDirection()`、`CyCity.canRelocate(eDirection)`・`relocate(eDirection)`（全マシンで呼ぶ）。

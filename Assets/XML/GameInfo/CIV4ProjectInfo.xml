@@ -477,6 +477,7 @@
 			<TechPrereq>NONE</TechPrereq>
 			<PrereqOrTraits>
 				<TraitType>TRAIT_TEST_NOMAD</TraitType>
+				<TraitType>TRAIT_TEST_AI</TraitType>
 			</PrereqOrTraits>
 			<AnyonePrereqProject>NONE</AnyonePrereqProject>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
@@ -508,6 +509,7 @@
 			<TechPrereq>NONE</TechPrereq>
 			<PrereqOrTraits>
 				<TraitType>TRAIT_TEST_NOMAD</TraitType>
+				<TraitType>TRAIT_TEST_AI</TraitType>
 			</PrereqOrTraits>
 			<AnyonePrereqProject>NONE</AnyonePrereqProject>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
@@ -539,6 +541,7 @@
 			<TechPrereq>NONE</TechPrereq>
 			<PrereqOrTraits>
 				<TraitType>TRAIT_TEST_NOMAD</TraitType>
+				<TraitType>TRAIT_TEST_AI</TraitType>
 			</PrereqOrTraits>
 			<AnyonePrereqProject>NONE</AnyonePrereqProject>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
@@ -570,6 +573,7 @@
 			<TechPrereq>NONE</TechPrereq>
 			<PrereqOrTraits>
 				<TraitType>TRAIT_TEST_NOMAD</TraitType>
+				<TraitType>TRAIT_TEST_AI</TraitType>
 			</PrereqOrTraits>
 			<AnyonePrereqProject>NONE</AnyonePrereqProject>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
@@ -601,6 +605,7 @@
 			<TechPrereq>NONE</TechPrereq>
 			<PrereqOrTraits>
 				<TraitType>TRAIT_TEST_NOMAD</TraitType>
+				<TraitType>TRAIT_TEST_AI</TraitType>
 			</PrereqOrTraits>
 			<AnyonePrereqProject>NONE</AnyonePrereqProject>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
@@ -632,6 +637,7 @@
 			<TechPrereq>NONE</TechPrereq>
 			<PrereqOrTraits>
 				<TraitType>TRAIT_TEST_NOMAD</TraitType>
+				<TraitType>TRAIT_TEST_AI</TraitType>
 			</PrereqOrTraits>
 			<AnyonePrereqProject>NONE</AnyonePrereqProject>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
@@ -663,6 +669,7 @@
 			<TechPrereq>NONE</TechPrereq>
 			<PrereqOrTraits>
 				<TraitType>TRAIT_TEST_NOMAD</TraitType>
+				<TraitType>TRAIT_TEST_AI</TraitType>
 			</PrereqOrTraits>
 			<AnyonePrereqProject>NONE</AnyonePrereqProject>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
@@ -694,6 +701,7 @@
 			<TechPrereq>NONE</TechPrereq>
 			<PrereqOrTraits>
 				<TraitType>TRAIT_TEST_NOMAD</TraitType>
+				<TraitType>TRAIT_TEST_AI</TraitType>
 			</PrereqOrTraits>
 			<AnyonePrereqProject>NONE</AnyonePrereqProject>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>

@@ -2854,6 +2854,15 @@
 		<Japanese>%s1_City&#12364;%s2_Direction&#12408;&#31227;&#21205;&#12375;&#12414;&#12375;&#12383;&#12290;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MISC_CITY_RELOCATED_OTHER</Tag>
+		<English>The %s2_CivAdj city of %s1_City has moved %s3_Direction.</English>
+		<French>The %s2_CivAdj city of %s1_City has moved %s3_Direction.</French>
+		<German>The %s2_CivAdj city of %s1_City has moved %s3_Direction.</German>
+		<Italian>The %s2_CivAdj city of %s1_City has moved %s3_Direction.</Italian>
+		<Spanish>The %s2_CivAdj city of %s1_City has moved %s3_Direction.</Spanish>
+		<Japanese>%s2_CivAdj&#12398;&#37117;&#24066;%s1_City&#12364;%s3_Direction&#12408;&#31227;&#21205;&#12375;&#12414;&#12375;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MISC_CITY_RELOCATE_FAILED</Tag>
 		<English>%s1_City could not move %s2_Direction: the new site is no longer valid.</English>
 		<French>%s1_City could not move %s2_Direction: the new site is no longer valid.</French>

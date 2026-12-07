@@ -1075,6 +1075,15 @@
 		<Japanese>&#26908;&#35388;&#29992;&#25351;&#23566;&#32773;&#65288;&#35201;&#27714;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_LEADER_TEST_NORMAL</Tag>
+		<English>Test Leader (Normal)</English>
+		<French>Test Leader (Normal)</French>
+		<German>Test Leader (Normal)</German>
+		<Italian>Test Leader (Normal)</Italian>
+		<Spanish>Test Leader (Normal)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#25351;&#23566;&#32773;&#65288;&#26222;&#36890;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_AI</Tag>
 		<English>Test Trait (AI)</English>
 		<French>Test Trait (AI)</French>
