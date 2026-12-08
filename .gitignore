@@ -40,3 +40,4 @@ __pycache__/
 
 # DLL and .pdb of every build, for tools/crashdump.py (tools/save_symbols.ps1)
 /symbols/
+/art-src/huns/
