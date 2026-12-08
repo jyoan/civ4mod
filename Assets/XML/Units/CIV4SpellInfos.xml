@@ -268,5 +268,28 @@
 			<RemovePromotionType1>PROMOTION_LETTERS_OF_MARQUE</RemovePromotionType1>
 			<Button>Art/Interface/Buttons/Spells/SPELL_RETURN_LETTERS_OF_MARQUE.dds</Button>
 		</SpellInfo>
+		<SpellInfo>
+			<Type>SPELL_HUN_DISGUISE</Type>
+			<Description>TXT_KEY_SPELL_HUN_DISGUISE</Description>
+			<Help>TXT_KEY_SPELL_HUN_DISGUISE_HELP</Help>
+			<PromotionPrereq1>PROMOTION_HUN_RAIDER</PromotionPrereq1>
+			<bHasCasted>1</bHasCasted>
+			<bBuffCasterOnly>1</bBuffCasterOnly>
+			<PyResult>pCaster.finishMoves()</PyResult>
+			<PyRequirement>reqNotHasPromotion(pCaster, 'PROMOTION_HUN_DISGUISE')</PyRequirement>
+			<AddPromotionType1>PROMOTION_HUN_DISGUISE</AddPromotionType1>
+			<Button>Art/Interface/Buttons/Spells/SPELL_HUN_DISGUISE.dds</Button>
+		</SpellInfo>
+		<SpellInfo>
+			<Type>SPELL_HUN_REVEAL</Type>
+			<Description>TXT_KEY_SPELL_HUN_REVEAL</Description>
+			<Help>TXT_KEY_SPELL_HUN_DISGUISE_HELP</Help>
+			<PromotionPrereq1>PROMOTION_HUN_DISGUISE</PromotionPrereq1>
+			<bHasCasted>1</bHasCasted>
+			<bBuffCasterOnly>1</bBuffCasterOnly>
+			<PyResult>pCaster.finishMoves()</PyResult>
+			<RemovePromotionType1>PROMOTION_HUN_DISGUISE</RemovePromotionType1>
+			<Button>Art/Interface/Buttons/Spells/SPELL_HUN_REVEAL.dds</Button>
+		</SpellInfo>
 	</SpellInfos>
 </Civ4SpellInfos>

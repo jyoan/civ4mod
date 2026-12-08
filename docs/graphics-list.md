@@ -231,3 +231,76 @@ VOC の組み文字は AI が崩すので、生成した絵に後から合成す
 
 - Positive: `oil painting portrait of a late 18th century British king, powdered white wig, red coronation robe with ermine collar, Order of the Garter sash, crown on a table beside him, half body, regal pose, Allan Ramsay style, dark background`
 - 縮小して 64×64 のボタンも作る
+
+## H. フン（2026-12-08 に依頼。同日に接続して確認。昇進 5 枚と旗の変換はリテイク）
+
+`civ-design` の新しい文明フン（指導者アッティラ）の分。接続: 作業・プロジェクト・昇進・呪文は `<Button>` を 1 本のパスに、固有ユニットは専用の `ART_DEF_UNIT_HUN_HORSE_ARCHER`・`_KNIGHT`（弓騎兵・騎士の複製）、文明は `ART_DEF_CIVILIZATION_HUNS`（ボタンと旗）、指導者は `ART_DEF_LEADER_ATTILA`。会話の絵は国王の `Art/LeaderHeads/King/` のモデル一式（板を 3% 伸ばした `HisHoliness.nif` と kfm・kf）を `Art/LeaderHeads/Attila/` に複製し、nif の中のテクスチャ名を `Attila_Happy.dds`・`Attila_Angry.dds` に替えた（名前が 2 文字長いので、文字列の前の長さも書き換えた。20.0.0.4 の nif にはブロックの大きさの表がないので、ずれても読める）。仕様（サイズ・形式・置き場所）は上の「仕様」と同じ。XML の `<Button>` の差し替えと、ユニット・文明・指導者の ArtDefine の複製は Claude が行うので、Codex は画像ファイルだけを置く。
+
+### 一覧（33 枚＋指導者の一枚絵）
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| BUILD_HUN_FARM / FISHING_BOATS / WHALING_BOATS / PASTURE / MINE / WELL / OFFSHORE_PLATFORM / QUARRY / LUMBERMILL / PLANTATION / CAMP / WINERY（12 枚） | `Buttons/Builds/` | 本体の各作業のボタン | **本体の同じ作業のボタンに、共通の印を合成する**（下の「施設の印」）。元のボタンはアトラス `Actions_Builds_LeaderHeads_Specialists_Atlas.dds` から切り出す（`tools/image/extract_button_templates.py`） |
+| PROJECT_HUN_MIGRATE_NORTH / NORTHEAST / EAST / SOUTHEAST / SOUTH / SOUTHWEST / WEST / NORTHWEST（8 枚） | `Buttons/Projects/` | 開拓者 | 共通の絵 1 枚に、8 方向の矢印を後から合成する（ナイルの運河と同じ作り方） |
+| PROMOTION_SCOURGE_MOUNTED / MELEE / ARMOR（3 枚） | `Buttons/Promotions/` | 戦闘 I | 共通の鞭の図柄に、兵科の小さな印（馬の頭・剣・戦車）を添える。3 枚の構図と色を揃える |
+| PROMOTION_HUN_RAIDER | `Buttons/Promotions/` | 突撃 | 昇進のプロンプト |
+| PROMOTION_HUN_DISGUISE | `Buttons/Promotions/` | 待ち伏せ | 昇進のプロンプト |
+| SPELL_HUN_DISGUISE / SPELL_HUN_REVEAL（2 枚） | `Buttons/Spells/` | 待ち伏せ・見張り | 2 枚で対になる構図にする |
+| UNIT_HUN_HORSE_ARCHER / UNIT_HUN_KNIGHT（2 枚） | `Buttons/Units/` | 弓騎兵・騎士 | 肖像の共通（`bust` を `half body` に替える） |
+| LEADER_ATTILA（ボタン） | `Buttons/LeaderHeads/` | チンギス・ハーン | 一枚絵から作る |
+| アッティラの一枚絵（2 枚: `Art/LeaderHeads/Attila/Attila_Happy.dds`・`Attila_Angry.dds`） | `Art/LeaderHeads/Attila/` | チンギス・ハーン | G の国王と同じ形式と手順（512×660 で描いて縦だけ 512 に縮める。2 枚は表情以外を完全に同じにする） |
+| FlagDECAL_Huns.dds（旗） | `Art/Interface/TeamColor/` | モンゴル | 本体の `FlagDECAL_*.dds` と同じ作り（白い図柄、ほかは透明。チームの色はゲームが付ける） |
+| CIVILIZATION_HUNS（文明のボタン） | `Buttons/Civilizations/` | モンゴル | 旗の図柄を、本体の文明のボタンと同じ見た目の 64×64 にする |
+
+### 施設の印（BUILD_HUN_* の 12 枚）
+
+- 目的: 本体の施設と見分けがつき、「使い続けると土地が荒れて施設が変わる（収奪する）」施設だと分かること
+- 図柄: ひび割れた乾いた大地の上に、馬のひづめの跡を 1 つ。赤茶色から黒の暗い色で、縁に明るい輪郭を付ける
+- 位置と大きさ: 右下の隅に、ボタンの約 3 分の 1（直径 20〜24 px 程度）。元の図柄の主要な部分を隠さない
+- 12 枚すべてで、印の絵・位置・大きさを完全に同じにする（印の PNG を 1 枚作って重ねる）
+
+### プロンプト（{subject}。共通の部分は上の「共通（ボタン）」「共通（肖像のボタン・一枚絵）」、昇進は `art-src/prompts/promotion.md`）
+
+| Type | {subject} |
+|---|---|
+| 施設の印 | a hoof print stamped into dry cracked earth, dark reddish brown, small round emblem |
+| PROJECT_HUN_MIGRATE_* | a Hunnic felt tent loaded on a horse-drawn wooden wagon crossing the open steppe |
+| PROMOTION_SCOURGE_MOUNTED | a coiled horseman's whip beside a horse head |
+| PROMOTION_SCOURGE_MELEE | a coiled horseman's whip beside a short iron sword |
+| PROMOTION_SCOURGE_ARMOR | a coiled horseman's whip beside a tank silhouette |
+| PROMOTION_HUN_RAIDER | a recurved Hunnic composite bow over a galloping horse |
+| PROMOTION_HUN_DISGUISE | a horseman's face hidden behind a dark cloth veil |
+| SPELL_HUN_DISGUISE | a hand pulling a dark hood down over a rider's face |
+| SPELL_HUN_REVEAL | a hand pulling a dark hood back to reveal a rider's face |
+| UNIT_HUN_HORSE_ARCHER | a Hunnic horse archer drawing a recurved composite bow at full gallop, fur cap, leather armor |
+| UNIT_HUN_KNIGHT | a Hunnic heavy cavalryman in lamellar armor with a lance and a long sword |
+| LEADER_ATTILA | oil painting portrait of Attila the Hun, 5th century steppe king, broad face, dark beard, fur-trimmed caftan with gold plaques, gold diadem, stern gaze, half body, dark background |
+| FlagDECAL_Huns | a stylized galloping horse in profile, flat white silhouette, heraldic, no background |
+
+- アッティラの怒りの表情: 同じ絵で、眉を寄せて口を引き結んだ表情にする（`Attila_Angry`）
+- 指導者の絵は G の国王と同じく、`HisHoliness.nif` の複製で表示する（Claude が用意する）
+
+### リテイク（2026-12-08 に依頼。昇進 5 枚と旗）
+
+ゲーム内で確かめたところ、神の鞭の 3 枚と草原の略奪者は 64 px で何の絵か分かりにくかった（細い編み目の茶色い鞭や、細部の多い金の馬が、暗い青の地に埋もれる。兵科の印も小さすぎる）。国籍秘匿は、ほかの MOD でよく使われる海賊旗にする。ファイル名と置き場所は今と同じで、上書きする（XML の変更は要らない）。
+
+**昇進のアイコンを簡略にする規則**（このリテイクと、今後のすべての昇進に適用する。Codex は `art-src/prompts/promotion.md` にも反映する）:
+
+- 図柄は 1 つにする（必要なら兵科などの小さな印を 1 つ足す）。場面・人物・小物を描かない
+- 模様や質感（編み目・毛皮・鱗・布のしわ・細かい装飾）を描かない。面は 1〜2 色のべた塗りにして、明るい縁取りと浅い陰影だけを付ける
+- 主な色は、地の暗い青とはっきり違う明るい色（金・白・明るい赤など）にする。茶・暗い赤・紺のような地に近い色を主にしない
+- いちばん細い部分も、64 px で 4 px 以上の太さにする。32 px に縮めても形が分かるかを確かめる
+- 兵科の印は、ボタンの 3 分の 1 以上の大きさにする。白い単色で、図柄と重ならない角に置く
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| PROMOTION_SCOURGE_MOUNTED / MELEE / ARMOR | a single bold whip cracking in a wide S-shaped curve with a short handle, flat bright gold silhouette | 鞭の絵は 3 枚で完全に同じにして、右下に兵科の印（馬の頭・剣・戦車）を今より大きく白で置く |
+| PROMOTION_HUN_RAIDER | a flat silhouette of a galloping horse with one large arrow crossing behind it | 馬は横向きのべた塗り（白または金）。鞍・手綱・たてがみの細部は描かない |
+| PROMOTION_HUN_DISGUISE | a black pirate flag with a white skull and crossed bones on a short pole, flat bold silhouette | 黒い旗が地に埋もれないよう、旗に明るい縁取りを付けるか、地を暗い赤にする |
+
+**旗（`FlagDECAL_Huns.dds`）の変換のやり直し**: ゲーム内で馬の輪郭がギザギザに見え、縁にチームの色の段が出た。元の PNG（`art-src/huns/FlagDECAL_Huns.png`、アルファ 256 段階）は問題ないが、DDS のアルファが 0・51・102・153・204・255 の 6 段階しかない（DXT5 の圧縮で、どのブロックも端点 0 と 255 の 6 値の方式になった）。図柄は描き直さず、元の PNG から変換だけをやり直す。
+
+- 形式は本体の旗（`FlagDECAL_Babylon.dds` など）に合わせる: 128×128、**DXT3**（アルファ 4 ビット）、ミップマップは 1×1 まで全部（8 枚）
+- RGB は全面を白（255, 255, 255）にする。透明の部分も白にする（元の PNG の透明部分は黒なので、そのまま変換しない）
+- 1024 から 128 への縮小は高品質のフィルタ（Lanczos など）で行い、輪郭に 1〜2 px のなめらかなアルファの階調を残す
+- 確かめ方: 変換後の DDS を読み戻し、アルファの値が 17 の倍数で 10 種類以上あり、輪郭の 1 px の内側に 6 段階の段（縁取りのような輪）が出ていないこと

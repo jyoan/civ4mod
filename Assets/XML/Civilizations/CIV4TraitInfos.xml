@@ -3793,5 +3793,64 @@
 				</IntervalPercents>
 			</VoteSources>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_GREAT_MIGRATION</Type>
+			<Description>TXT_KEY_TRAIT_GREAT_MIGRATION</Description>
+			<ShortDescription>TXT_KEY_TRAIT_GREAT_MIGRATION_SHORT</ShortDescription>
+			<iMaxCities>3</iMaxCities>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_SCOURGE_OF_GOD</Type>
+			<Description>TXT_KEY_TRAIT_SCOURGE_OF_GOD</Description>
+			<ShortDescription>TXT_KEY_TRAIT_SCOURGE_OF_GOD_SHORT</ShortDescription>
+			<FreePromotionSets>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_SCOURGE_MOUNTED</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<FreePromotionUnitCombats>
+						<FreePromotionUnitCombat>
+							<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+						</FreePromotionUnitCombat>
+					</FreePromotionUnitCombats>
+				</FreePromotionSet>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_SCOURGE_MELEE</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<FreePromotionUnitCombats>
+						<FreePromotionUnitCombat>
+							<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+						</FreePromotionUnitCombat>
+					</FreePromotionUnitCombats>
+				</FreePromotionSet>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_SCOURGE_ARMOR</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<FreePromotionUnitCombats>
+						<FreePromotionUnitCombat>
+							<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+						</FreePromotionUnitCombat>
+						<FreePromotionUnitCombat>
+							<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
+							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+						</FreePromotionUnitCombat>
+					</FreePromotionUnitCombats>
+				</FreePromotionSet>
+			</FreePromotionSets>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

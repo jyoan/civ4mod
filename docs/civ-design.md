@@ -589,6 +589,22 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 初期技術に瞑想は入れない（初期技術は「最初に取った」扱いにならず、仏教の枠が誰にも創始されなくなる）
 - 固有世界遺産バチカン: 使徒宮殿の置き換えで前提技術なし。勝利条件は変えない（都市 1 つでは文化勝利・制覇勝利は届かない）
 
+#### フン（2026-12-08 に決定。新しい文明）
+
+- コンセプト: 土地を食い尽くして移る民。文明はフン、指導者はアッティラ 1 人。移動と収奪は 2 つで 1 つの循環なので、両方とも文明の志向に置く
+- 文明の志向「民族大移動」:
+  - 建設できる都市は 3 つまで（`iMaxCities` 3）
+  - 都市を隣のタイルへ移すプロジェクト（8 方向、前提技術なし、コスト 60）
+  - 12 の施設が固有になり、主な産出 +1（食料: 農場・漁船・捕鯨船・牧草地、ハンマー: 鉱山・油井・海上油田・採石場・製材所、商業: プランテーション・キャンプ・ワイナリー）
+  - 市民が 10 ターン働くと施設が変化する（`Transform`）。資源は都市が吸収し（都市を奪われると相手に移る）、草原 → 平原 → 砂漠、ツンドラ → 氷原。農場は同じ施設に戻り（淡水のない砂漠ではなくなる）、鉱山は丘陵を平地にしてなくなり、製材所は森を消してなくなる。資源にしか置けない施設は吸収と同時になくなる
+  - 小屋・作業所・風車・水車・森林保護区を作れない（`BuildInfo/DisableTraits`）
+- 存在しない技術（`TechInfo/DisableTraits`）は使わない
+- アッティラ: カリスマ・攻撃（ほかの指導者と重なってもよい。指導者の追加の枠がなくなるため）。基本志向をなしにして固有の志向を強くする案は、遊んでみて物足りなければ検討する
+- アッティラの志向「神の鞭」: 兵科ごとの昇進で、使える資源 1 つにつき戦闘力 +5%、上限 +50%（`ConditionalCombat/BonusCombatPercents`。収奪・施設・輸入のどれも数える）。騎乗は馬・象牙・鉄、白兵戦は銅・鉄、装甲・ヘリコプターは石油・アルミニウム
+- 固有ユニット: フンの弓騎兵（弓騎兵）・フンの重騎兵（騎士）。能力値は本体のまま。目印の昇進「草原の略奪者」を持ち、呪文「国籍を隠す」「国籍を明かす」で昇進「国籍秘匿」（`bHiddenNationality`）を付け外しする（移動力をすべて使う。エリザベスの私掠免状と同じ）。アップグレードしても目印は残る。AI は切り替えない
+- 固有建物なし
+- 画像は Codex に頼む（`docs/graphics-list.md` の H）。2026-12-08 に接続した
+
 #### 未決定の小さな点
 
 実装のときに決めればよい。
@@ -650,6 +666,17 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `PROMOTION_CRUSADER`（十字軍） | 十字軍の決議の参加国のユニットが期間中に持つ昇進。戦闘力 +10%、回復（敵・中立・自国の領土）+10。ボタンは戦闘術Ⅰ |
 | `VOTE_CRUSADE`（civ-design の値） | `iTurns` 10、`PromotionType` `PROMOTION_CRUSADER`、`iCooldownTurns` 20、`PrereqOrTraits` `TRAIT_PLENITUDO_POTESTATIS`（ほかは master の検証用の値のまま） |
 | `BUILDING_VATICAN`（バチカン） | バチカンの固有の使徒宮殿（使徒宮殿の複製で `PrereqTech` NONE） |
+| `CIVILIZATION_HUNS`（フン帝国） | 新しい文明（2026-12-08。モンゴルの複製）。初期技術は狩猟・畜産、色は `PLAYERCOLOR_GREEN_AND_WHITE`（緑と黒は旗が黒地に濃い緑で見づらかったので替えた）、固有ユニットはフンの弓騎兵・フンの重騎兵、固有建物なし、都市名はアッティラの宮廷・アクィンクム・シルミウム・ナイスス・ヴィミナキウム・マルグス（シルミウム・ナイススは本体のキー）。旗とボタンは Codex の画像（`ART_DEF_CIVILIZATION_HUNS`） |
+| `LEADER_ATTILA`（アッティラ） | フンの指導者。チンギス・ハーンの複製（性格・外交の音楽）。絵は 2D の一枚絵（`ART_DEF_LEADER_ATTILA`。国王と同じ `HisHoliness.nif` の複製）。志向は攻撃・カリスマ・神の鞭 |
+| `TRAIT_GREAT_MIGRATION`（民族大移動、短縮名「大移動」） | フンの文明の志向。`iMaxCities` 3。固有の施設と移動のプロジェクトの前提、作れない施設の `DisableTraits` |
+| `TRAIT_SCOURGE_OF_GOD`（神の鞭、短縮名「神の鞭」） | アッティラの志向。`FreePromotionSets` で `PROMOTION_SCOURGE_MOUNTED`（騎乗）・`_MELEE`（白兵戦）・`_ARMOR`（装甲・ヘリコプター） |
+| `PROMOTION_SCOURGE_MOUNTED`・`_MELEE`・`_ARMOR`（神の鞭（騎乗）など） | `ConditionalCombat/BonusCombatPercents` で資源 1 つにつき +5%、`iBonusCombatMaxPercent` 50。騎乗は馬・象牙・鉄、白兵戦は銅・鉄、装甲は石油・アルミニウム。ボタンは Codex の画像 |
+| `PROMOTION_HUN_RAIDER`（草原の略奪者）・`PROMOTION_HUN_DISGUISE`（国籍秘匿） | 固有ユニットの `FreePromotions` の目印と、`bHiddenNationality`。ボタンは Codex の画像 |
+| `SPELL_HUN_DISGUISE`（国籍を隠す）・`SPELL_HUN_REVEAL`（国籍を明かす） | 国籍秘匿の付け外し（`PyResult` で `finishMoves`、AI は使わない） |
+| `UNIT_HUN_HORSE_ARCHER`（フンの弓騎兵）・`UNIT_HUN_KNIGHT`（フンの重騎兵） | 弓騎兵・騎士の複製に `PROMOTION_HUN_RAIDER`。3D は本体のまま、ボタンは専用の `ART_DEF_UNIT_HUN_*` で Codex の画像 |
+| `IMPROVEMENT_HUN_*`・`BUILD_HUN_*`（焼畑・乱獲漁船・乱獲捕鯨船・遊牧地・露天掘り・乱掘油井・乱掘海上油田・乱掘採石場・皆伐・収奪農園・巻狩り場・徴発ワイナリー） | 本体の 12 の施設と作業の複製。施設は `ReplacedImprovement`・主な産出 +1・`Transform`（`iTurns` 10、`bAbsorbBonus`）、作業は `PrereqOrTraits` と `ReplacedBuild`。作業のボタンは Codex の画像（本体のボタンに印）、施設のボタンは本体のまま |
+| `PROJECT_HUN_MIGRATE_*`（移動（北）など 8 個） | `RelocateDirection`、`PrereqOrTraits` に民族大移動、前提技術なし、`iCost` 60。ボタンは Codex の画像 |
+| `BUILD_COTTAGE`・`WORKSHOP`・`WINDMILL`・`WATERMILL`・`FOREST_PRESERVE`（civ-design の値） | `DisableTraits` に民族大移動 |
 
 ## 確認の記録
 

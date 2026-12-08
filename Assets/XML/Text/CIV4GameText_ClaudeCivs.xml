@@ -4187,4 +4187,553 @@
 		<Spanish>Crusader</Spanish>
 		<Japanese>&#21313;&#23383;&#36557;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_HUN_FARM</Tag>
+		<English>Slash-and-Burn Field</English>
+		<French>Slash-and-Burn Field</French>
+		<German>Slash-and-Burn Field</German>
+		<Italian>Slash-and-Burn Field</Italian>
+		<Spanish>Slash-and-Burn Field</Spanish>
+		<Japanese>&#28988;&#30033;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_HUN_FISHING_BOATS</Tag>
+		<English>Overfishing Boats</English>
+		<French>Overfishing Boats</French>
+		<German>Overfishing Boats</German>
+		<Italian>Overfishing Boats</Italian>
+		<Spanish>Overfishing Boats</Spanish>
+		<Japanese>&#20081;&#29554;&#28417;&#33337;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_HUN_WHALING_BOATS</Tag>
+		<English>Overhunting Whalers</English>
+		<French>Overhunting Whalers</French>
+		<German>Overhunting Whalers</German>
+		<Italian>Overhunting Whalers</Italian>
+		<Spanish>Overhunting Whalers</Spanish>
+		<Japanese>&#20081;&#29554;&#25429;&#39912;&#33337;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_HUN_PASTURE</Tag>
+		<English>Nomad Pasture</English>
+		<French>Nomad Pasture</French>
+		<German>Nomad Pasture</German>
+		<Italian>Nomad Pasture</Italian>
+		<Spanish>Nomad Pasture</Spanish>
+		<Japanese>&#36938;&#29287;&#22320;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_HUN_MINE</Tag>
+		<English>Open Pit</English>
+		<French>Open Pit</French>
+		<German>Open Pit</German>
+		<Italian>Open Pit</Italian>
+		<Spanish>Open Pit</Spanish>
+		<Japanese>&#38706;&#22825;&#25496;&#12426;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_HUN_WELL</Tag>
+		<English>Exhausting Oil Well</English>
+		<French>Exhausting Oil Well</French>
+		<German>Exhausting Oil Well</German>
+		<Italian>Exhausting Oil Well</Italian>
+		<Spanish>Exhausting Oil Well</Spanish>
+		<Japanese>&#20081;&#25496;&#27833;&#20117;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_HUN_OFFSHORE_PLATFORM</Tag>
+		<English>Exhausting Offshore Platform</English>
+		<French>Exhausting Offshore Platform</French>
+		<German>Exhausting Offshore Platform</German>
+		<Italian>Exhausting Offshore Platform</Italian>
+		<Spanish>Exhausting Offshore Platform</Spanish>
+		<Japanese>&#20081;&#25496;&#28023;&#19978;&#27833;&#30000;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_HUN_QUARRY</Tag>
+		<English>Exhausting Quarry</English>
+		<French>Exhausting Quarry</French>
+		<German>Exhausting Quarry</German>
+		<Italian>Exhausting Quarry</Italian>
+		<Spanish>Exhausting Quarry</Spanish>
+		<Japanese>&#20081;&#25496;&#25505;&#30707;&#22580;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_HUN_LUMBERMILL</Tag>
+		<English>Clear-Cut</English>
+		<French>Clear-Cut</French>
+		<German>Clear-Cut</German>
+		<Italian>Clear-Cut</Italian>
+		<Spanish>Clear-Cut</Spanish>
+		<Japanese>&#30342;&#20240;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_HUN_PLANTATION</Tag>
+		<English>Exhausting Plantation</English>
+		<French>Exhausting Plantation</French>
+		<German>Exhausting Plantation</German>
+		<Italian>Exhausting Plantation</Italian>
+		<Spanish>Exhausting Plantation</Spanish>
+		<Japanese>&#21454;&#22890;&#36786;&#22290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_HUN_CAMP</Tag>
+		<English>Hunting Circle</English>
+		<French>Hunting Circle</French>
+		<German>Hunting Circle</German>
+		<Italian>Hunting Circle</Italian>
+		<Spanish>Hunting Circle</Spanish>
+		<Japanese>&#24059;&#29417;&#12426;&#22580;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_HUN_WINERY</Tag>
+		<English>Requisition Winery</English>
+		<French>Requisition Winery</French>
+		<German>Requisition Winery</German>
+		<Italian>Requisition Winery</Italian>
+		<Spanish>Requisition Winery</Spanish>
+		<Japanese>&#24500;&#30330;&#12527;&#12452;&#12490;&#12522;&#12540;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_HUN_FARM</Tag>
+		<English>Build [LINK=IMPROVEMENT_HUN_FARM]Slash-and-Burn Field[\LINK]</English>
+		<French>Build [LINK=IMPROVEMENT_HUN_FARM]Slash-and-Burn Field[\LINK]</French>
+		<German>Build [LINK=IMPROVEMENT_HUN_FARM]Slash-and-Burn Field[\LINK]</German>
+		<Italian>Build [LINK=IMPROVEMENT_HUN_FARM]Slash-and-Burn Field[\LINK]</Italian>
+		<Spanish>Build [LINK=IMPROVEMENT_HUN_FARM]Slash-and-Burn Field[\LINK]</Spanish>
+		<Japanese>[LINK=IMPROVEMENT_HUN_FARM]&#28988;&#30033;[\LINK]&#12398;&#24314;&#35373;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_HUN_FISHING_BOATS</Tag>
+		<English>Build [LINK=IMPROVEMENT_HUN_FISHING_BOATS]Overfishing Boats[\LINK]</English>
+		<French>Build [LINK=IMPROVEMENT_HUN_FISHING_BOATS]Overfishing Boats[\LINK]</French>
+		<German>Build [LINK=IMPROVEMENT_HUN_FISHING_BOATS]Overfishing Boats[\LINK]</German>
+		<Italian>Build [LINK=IMPROVEMENT_HUN_FISHING_BOATS]Overfishing Boats[\LINK]</Italian>
+		<Spanish>Build [LINK=IMPROVEMENT_HUN_FISHING_BOATS]Overfishing Boats[\LINK]</Spanish>
+		<Japanese>[LINK=IMPROVEMENT_HUN_FISHING_BOATS]&#20081;&#29554;&#28417;&#33337;[\LINK]&#12398;&#24314;&#35373;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_HUN_WHALING_BOATS</Tag>
+		<English>Build [LINK=IMPROVEMENT_HUN_WHALING_BOATS]Overhunting Whalers[\LINK]</English>
+		<French>Build [LINK=IMPROVEMENT_HUN_WHALING_BOATS]Overhunting Whalers[\LINK]</French>
+		<German>Build [LINK=IMPROVEMENT_HUN_WHALING_BOATS]Overhunting Whalers[\LINK]</German>
+		<Italian>Build [LINK=IMPROVEMENT_HUN_WHALING_BOATS]Overhunting Whalers[\LINK]</Italian>
+		<Spanish>Build [LINK=IMPROVEMENT_HUN_WHALING_BOATS]Overhunting Whalers[\LINK]</Spanish>
+		<Japanese>[LINK=IMPROVEMENT_HUN_WHALING_BOATS]&#20081;&#29554;&#25429;&#39912;&#33337;[\LINK]&#12398;&#24314;&#35373;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_HUN_PASTURE</Tag>
+		<English>Build [LINK=IMPROVEMENT_HUN_PASTURE]Nomad Pasture[\LINK]</English>
+		<French>Build [LINK=IMPROVEMENT_HUN_PASTURE]Nomad Pasture[\LINK]</French>
+		<German>Build [LINK=IMPROVEMENT_HUN_PASTURE]Nomad Pasture[\LINK]</German>
+		<Italian>Build [LINK=IMPROVEMENT_HUN_PASTURE]Nomad Pasture[\LINK]</Italian>
+		<Spanish>Build [LINK=IMPROVEMENT_HUN_PASTURE]Nomad Pasture[\LINK]</Spanish>
+		<Japanese>[LINK=IMPROVEMENT_HUN_PASTURE]&#36938;&#29287;&#22320;[\LINK]&#12398;&#24314;&#35373;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_HUN_MINE</Tag>
+		<English>Build [LINK=IMPROVEMENT_HUN_MINE]Open Pit[\LINK]</English>
+		<French>Build [LINK=IMPROVEMENT_HUN_MINE]Open Pit[\LINK]</French>
+		<German>Build [LINK=IMPROVEMENT_HUN_MINE]Open Pit[\LINK]</German>
+		<Italian>Build [LINK=IMPROVEMENT_HUN_MINE]Open Pit[\LINK]</Italian>
+		<Spanish>Build [LINK=IMPROVEMENT_HUN_MINE]Open Pit[\LINK]</Spanish>
+		<Japanese>[LINK=IMPROVEMENT_HUN_MINE]&#38706;&#22825;&#25496;&#12426;[\LINK]&#12398;&#24314;&#35373;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_HUN_WELL</Tag>
+		<English>Build [LINK=IMPROVEMENT_HUN_WELL]Exhausting Oil Well[\LINK]</English>
+		<French>Build [LINK=IMPROVEMENT_HUN_WELL]Exhausting Oil Well[\LINK]</French>
+		<German>Build [LINK=IMPROVEMENT_HUN_WELL]Exhausting Oil Well[\LINK]</German>
+		<Italian>Build [LINK=IMPROVEMENT_HUN_WELL]Exhausting Oil Well[\LINK]</Italian>
+		<Spanish>Build [LINK=IMPROVEMENT_HUN_WELL]Exhausting Oil Well[\LINK]</Spanish>
+		<Japanese>[LINK=IMPROVEMENT_HUN_WELL]&#20081;&#25496;&#27833;&#20117;[\LINK]&#12398;&#24314;&#35373;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_HUN_OFFSHORE_PLATFORM</Tag>
+		<English>Build [LINK=IMPROVEMENT_HUN_OFFSHORE_PLATFORM]Exhausting Offshore Platform[\LINK]</English>
+		<French>Build [LINK=IMPROVEMENT_HUN_OFFSHORE_PLATFORM]Exhausting Offshore Platform[\LINK]</French>
+		<German>Build [LINK=IMPROVEMENT_HUN_OFFSHORE_PLATFORM]Exhausting Offshore Platform[\LINK]</German>
+		<Italian>Build [LINK=IMPROVEMENT_HUN_OFFSHORE_PLATFORM]Exhausting Offshore Platform[\LINK]</Italian>
+		<Spanish>Build [LINK=IMPROVEMENT_HUN_OFFSHORE_PLATFORM]Exhausting Offshore Platform[\LINK]</Spanish>
+		<Japanese>[LINK=IMPROVEMENT_HUN_OFFSHORE_PLATFORM]&#20081;&#25496;&#28023;&#19978;&#27833;&#30000;[\LINK]&#12398;&#24314;&#35373;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_HUN_QUARRY</Tag>
+		<English>Build [LINK=IMPROVEMENT_HUN_QUARRY]Exhausting Quarry[\LINK]</English>
+		<French>Build [LINK=IMPROVEMENT_HUN_QUARRY]Exhausting Quarry[\LINK]</French>
+		<German>Build [LINK=IMPROVEMENT_HUN_QUARRY]Exhausting Quarry[\LINK]</German>
+		<Italian>Build [LINK=IMPROVEMENT_HUN_QUARRY]Exhausting Quarry[\LINK]</Italian>
+		<Spanish>Build [LINK=IMPROVEMENT_HUN_QUARRY]Exhausting Quarry[\LINK]</Spanish>
+		<Japanese>[LINK=IMPROVEMENT_HUN_QUARRY]&#20081;&#25496;&#25505;&#30707;&#22580;[\LINK]&#12398;&#24314;&#35373;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_HUN_LUMBERMILL</Tag>
+		<English>Build [LINK=IMPROVEMENT_HUN_LUMBERMILL]Clear-Cut[\LINK]</English>
+		<French>Build [LINK=IMPROVEMENT_HUN_LUMBERMILL]Clear-Cut[\LINK]</French>
+		<German>Build [LINK=IMPROVEMENT_HUN_LUMBERMILL]Clear-Cut[\LINK]</German>
+		<Italian>Build [LINK=IMPROVEMENT_HUN_LUMBERMILL]Clear-Cut[\LINK]</Italian>
+		<Spanish>Build [LINK=IMPROVEMENT_HUN_LUMBERMILL]Clear-Cut[\LINK]</Spanish>
+		<Japanese>[LINK=IMPROVEMENT_HUN_LUMBERMILL]&#30342;&#20240;[\LINK]&#12398;&#24314;&#35373;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_HUN_PLANTATION</Tag>
+		<English>Build [LINK=IMPROVEMENT_HUN_PLANTATION]Exhausting Plantation[\LINK]</English>
+		<French>Build [LINK=IMPROVEMENT_HUN_PLANTATION]Exhausting Plantation[\LINK]</French>
+		<German>Build [LINK=IMPROVEMENT_HUN_PLANTATION]Exhausting Plantation[\LINK]</German>
+		<Italian>Build [LINK=IMPROVEMENT_HUN_PLANTATION]Exhausting Plantation[\LINK]</Italian>
+		<Spanish>Build [LINK=IMPROVEMENT_HUN_PLANTATION]Exhausting Plantation[\LINK]</Spanish>
+		<Japanese>[LINK=IMPROVEMENT_HUN_PLANTATION]&#21454;&#22890;&#36786;&#22290;[\LINK]&#12398;&#24314;&#35373;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_HUN_CAMP</Tag>
+		<English>Build [LINK=IMPROVEMENT_HUN_CAMP]Hunting Circle[\LINK]</English>
+		<French>Build [LINK=IMPROVEMENT_HUN_CAMP]Hunting Circle[\LINK]</French>
+		<German>Build [LINK=IMPROVEMENT_HUN_CAMP]Hunting Circle[\LINK]</German>
+		<Italian>Build [LINK=IMPROVEMENT_HUN_CAMP]Hunting Circle[\LINK]</Italian>
+		<Spanish>Build [LINK=IMPROVEMENT_HUN_CAMP]Hunting Circle[\LINK]</Spanish>
+		<Japanese>[LINK=IMPROVEMENT_HUN_CAMP]&#24059;&#29417;&#12426;&#22580;[\LINK]&#12398;&#24314;&#35373;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_HUN_WINERY</Tag>
+		<English>Build [LINK=IMPROVEMENT_HUN_WINERY]Requisition Winery[\LINK]</English>
+		<French>Build [LINK=IMPROVEMENT_HUN_WINERY]Requisition Winery[\LINK]</French>
+		<German>Build [LINK=IMPROVEMENT_HUN_WINERY]Requisition Winery[\LINK]</German>
+		<Italian>Build [LINK=IMPROVEMENT_HUN_WINERY]Requisition Winery[\LINK]</Italian>
+		<Spanish>Build [LINK=IMPROVEMENT_HUN_WINERY]Requisition Winery[\LINK]</Spanish>
+		<Japanese>[LINK=IMPROVEMENT_HUN_WINERY]&#24500;&#30330;&#12527;&#12452;&#12490;&#12522;&#12540;[\LINK]&#12398;&#24314;&#35373;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_HUN_MIGRATE_NORTH</Tag>
+		<English>Migration (North)</English>
+		<French>Migration (North)</French>
+		<German>Migration (North)</German>
+		<Italian>Migration (North)</Italian>
+		<Spanish>Migration (North)</Spanish>
+		<Japanese>&#31227;&#21205;&#65288;&#21271;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_HUN_MIGRATE_NORTHEAST</Tag>
+		<English>Migration (Northeast)</English>
+		<French>Migration (Northeast)</French>
+		<German>Migration (Northeast)</German>
+		<Italian>Migration (Northeast)</Italian>
+		<Spanish>Migration (Northeast)</Spanish>
+		<Japanese>&#31227;&#21205;&#65288;&#21271;&#26481;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_HUN_MIGRATE_EAST</Tag>
+		<English>Migration (East)</English>
+		<French>Migration (East)</French>
+		<German>Migration (East)</German>
+		<Italian>Migration (East)</Italian>
+		<Spanish>Migration (East)</Spanish>
+		<Japanese>&#31227;&#21205;&#65288;&#26481;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_HUN_MIGRATE_SOUTHEAST</Tag>
+		<English>Migration (Southeast)</English>
+		<French>Migration (Southeast)</French>
+		<German>Migration (Southeast)</German>
+		<Italian>Migration (Southeast)</Italian>
+		<Spanish>Migration (Southeast)</Spanish>
+		<Japanese>&#31227;&#21205;&#65288;&#21335;&#26481;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_HUN_MIGRATE_SOUTH</Tag>
+		<English>Migration (South)</English>
+		<French>Migration (South)</French>
+		<German>Migration (South)</German>
+		<Italian>Migration (South)</Italian>
+		<Spanish>Migration (South)</Spanish>
+		<Japanese>&#31227;&#21205;&#65288;&#21335;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_HUN_MIGRATE_SOUTHWEST</Tag>
+		<English>Migration (Southwest)</English>
+		<French>Migration (Southwest)</French>
+		<German>Migration (Southwest)</German>
+		<Italian>Migration (Southwest)</Italian>
+		<Spanish>Migration (Southwest)</Spanish>
+		<Japanese>&#31227;&#21205;&#65288;&#21335;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_HUN_MIGRATE_WEST</Tag>
+		<English>Migration (West)</English>
+		<French>Migration (West)</French>
+		<German>Migration (West)</German>
+		<Italian>Migration (West)</Italian>
+		<Spanish>Migration (West)</Spanish>
+		<Japanese>&#31227;&#21205;&#65288;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_HUN_MIGRATE_NORTHWEST</Tag>
+		<English>Migration (Northwest)</English>
+		<French>Migration (Northwest)</French>
+		<German>Migration (Northwest)</German>
+		<Italian>Migration (Northwest)</Italian>
+		<Spanish>Migration (Northwest)</Spanish>
+		<Japanese>&#31227;&#21205;&#65288;&#21271;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_HUN_MIGRATE_PEDIA</Tag>
+		<English>The whole city moves to the neighbouring plot: its people, stores, culture and buildings go with it. The Huns followed the grass, and left nothing behind.</English>
+		<French>The whole city moves to the neighbouring plot: its people, stores, culture and buildings go with it. The Huns followed the grass, and left nothing behind.</French>
+		<German>The whole city moves to the neighbouring plot: its people, stores, culture and buildings go with it. The Huns followed the grass, and left nothing behind.</German>
+		<Italian>The whole city moves to the neighbouring plot: its people, stores, culture and buildings go with it. The Huns followed the grass, and left nothing behind.</Italian>
+		<Spanish>The whole city moves to the neighbouring plot: its people, stores, culture and buildings go with it. The Huns followed the grass, and left nothing behind.</Spanish>
+		<Japanese>&#37117;&#24066;&#12434;&#20024;&#12372;&#12392;&#38563;&#12398;&#12479;&#12452;&#12523;&#12408;&#31227;&#12377;&#12290;&#20154;&#21475;&#12539;&#33988;&#12360;&#12383;&#39135;&#26009;&#12539;&#25991;&#21270;&#12539;&#24314;&#36896;&#29289;&#12399;&#12381;&#12398;&#12414;&#12414;&#27531;&#12427;&#12290;&#12501;&#12531;&#12399;&#33609;&#12434;&#36861;&#12387;&#12390;&#31227;&#12426;&#12289;&#24460;&#12395;&#12399;&#20309;&#12418;&#27531;&#12373;&#12394;&#12363;&#12387;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_HUN_MIGRATE_STRATEGY</Tag>
+		<English>Move a city away from land your improvements have worn out, toward fresh grass, rivers and resources.</English>
+		<French>Move a city away from land your improvements have worn out, toward fresh grass, rivers and resources.</French>
+		<German>Move a city away from land your improvements have worn out, toward fresh grass, rivers and resources.</German>
+		<Italian>Move a city away from land your improvements have worn out, toward fresh grass, rivers and resources.</Italian>
+		<Spanish>Move a city away from land your improvements have worn out, toward fresh grass, rivers and resources.</Spanish>
+		<Japanese>&#26045;&#35373;&#12391;&#39640;&#12417;&#12383;&#22303;&#22320;&#12364;&#33618;&#12428;&#12383;&#12425;&#12289;&#26032;&#12375;&#12356;&#33609;&#22320;&#12539;&#24029;&#12539;&#36039;&#28304;&#12398;&#12354;&#12427;&#26041;&#12408;&#37117;&#24066;&#12434;&#31227;&#12377;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SCOURGE_MOUNTED</Tag>
+		<English>Scourge of God (Mounted)</English>
+		<French>Scourge of God (Mounted)</French>
+		<German>Scourge of God (Mounted)</German>
+		<Italian>Scourge of God (Mounted)</Italian>
+		<Spanish>Scourge of God (Mounted)</Spanish>
+		<Japanese>&#31070;&#12398;&#38829;&#65288;&#39438;&#20055;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SCOURGE_MELEE</Tag>
+		<English>Scourge of God (Melee)</English>
+		<French>Scourge of God (Melee)</French>
+		<German>Scourge of God (Melee)</German>
+		<Italian>Scourge of God (Melee)</Italian>
+		<Spanish>Scourge of God (Melee)</Spanish>
+		<Japanese>&#31070;&#12398;&#38829;&#65288;&#30333;&#20853;&#25126;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SCOURGE_ARMOR</Tag>
+		<English>Scourge of God (Armor)</English>
+		<French>Scourge of God (Armor)</French>
+		<German>Scourge of God (Armor)</German>
+		<Italian>Scourge of God (Armor)</Italian>
+		<Spanish>Scourge of God (Armor)</Spanish>
+		<Japanese>&#31070;&#12398;&#38829;&#65288;&#35013;&#30002;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_HUN_RAIDER</Tag>
+		<English>Steppe Raider</English>
+		<French>Steppe Raider</French>
+		<German>Steppe Raider</German>
+		<Italian>Steppe Raider</Italian>
+		<Spanish>Steppe Raider</Spanish>
+		<Japanese>&#33609;&#21407;&#12398;&#30053;&#22890;&#32773;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_HUN_RAIDER_HELP</Tag>
+		<English>[ICON_BULLET]Can hide and reveal its nationality with an action</English>
+		<French>[ICON_BULLET]Can hide and reveal its nationality with an action</French>
+		<German>[ICON_BULLET]Can hide and reveal its nationality with an action</German>
+		<Italian>[ICON_BULLET]Can hide and reveal its nationality with an action</Italian>
+		<Spanish>[ICON_BULLET]Can hide and reveal its nationality with an action</Spanish>
+		<Japanese>[ICON_BULLET]&#34892;&#21205;&#12300;&#22269;&#31821;&#12434;&#38560;&#12377;&#12301;&#12300;&#22269;&#31821;&#12434;&#26126;&#12363;&#12377;&#12301;&#12391;&#22269;&#31821;&#12434;&#38560;&#12377;&#12539;&#25147;&#12377;&#12371;&#12392;&#12364;&#12391;&#12365;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_HUN_DISGUISE</Tag>
+		<English>Hidden Nationality</English>
+		<French>Hidden Nationality</French>
+		<German>Hidden Nationality</German>
+		<Italian>Hidden Nationality</Italian>
+		<Spanish>Hidden Nationality</Spanish>
+		<Japanese>&#22269;&#31821;&#31192;&#21311;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_HUN_DISGUISE</Tag>
+		<English>Hide Nationality</English>
+		<French>Hide Nationality</French>
+		<German>Hide Nationality</German>
+		<Italian>Hide Nationality</Italian>
+		<Spanish>Hide Nationality</Spanish>
+		<Japanese>&#22269;&#31821;&#12434;&#38560;&#12377;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_HUN_REVEAL</Tag>
+		<English>Reveal Nationality</English>
+		<French>Reveal Nationality</French>
+		<German>Reveal Nationality</German>
+		<Italian>Reveal Nationality</Italian>
+		<Spanish>Reveal Nationality</Spanish>
+		<Japanese>&#22269;&#31821;&#12434;&#26126;&#12363;&#12377;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_HUN_DISGUISE_HELP</Tag>
+		<English>[ICON_BULLET]Uses all moves of the unit</English>
+		<French>[ICON_BULLET]Uses all moves of the unit</French>
+		<German>[ICON_BULLET]Uses all moves of the unit</German>
+		<Italian>[ICON_BULLET]Uses all moves of the unit</Italian>
+		<Spanish>[ICON_BULLET]Uses all moves of the unit</Spanish>
+		<Japanese>[ICON_BULLET]&#12518;&#12491;&#12483;&#12488;&#12398;&#31227;&#21205;&#21147;&#12434;&#12377;&#12409;&#12390;&#20351;&#12358;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HUN_HORSE_ARCHER</Tag>
+		<English>Hunnic Horse Archer</English>
+		<French>Hunnic Horse Archer</French>
+		<German>Hunnic Horse Archer</German>
+		<Italian>Hunnic Horse Archer</Italian>
+		<Spanish>Hunnic Horse Archer</Spanish>
+		<Japanese>&#12501;&#12531;&#12398;&#24339;&#39438;&#20853;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HUN_HORSE_ARCHER_PEDIA</Tag>
+		<English>Hunnic horse archers shot short, powerful composite bows at full gallop. They burned a village and were gone before anyone could tell whose riders they had been.</English>
+		<French>Hunnic horse archers shot short, powerful composite bows at full gallop. They burned a village and were gone before anyone could tell whose riders they had been.</French>
+		<German>Hunnic horse archers shot short, powerful composite bows at full gallop. They burned a village and were gone before anyone could tell whose riders they had been.</German>
+		<Italian>Hunnic horse archers shot short, powerful composite bows at full gallop. They burned a village and were gone before anyone could tell whose riders they had been.</Italian>
+		<Spanish>Hunnic horse archers shot short, powerful composite bows at full gallop. They burned a village and were gone before anyone could tell whose riders they had been.</Spanish>
+		<Japanese>&#12501;&#12531;&#12398;&#24339;&#39438;&#20853;&#12399;&#12289;&#30701;&#12367;&#24375;&#12356;&#35079;&#21512;&#24339;&#12434;&#30142;&#36208;&#12377;&#12427;&#39340;&#19978;&#12363;&#12425;&#25918;&#12387;&#12383;&#12290;&#26449;&#12434;&#28988;&#12365;&#12289;&#12393;&#12371;&#12398;&#39438;&#20853;&#12384;&#12387;&#12383;&#12398;&#12363;&#20998;&#12363;&#12425;&#12394;&#12356;&#12358;&#12385;&#12395;&#21435;&#12387;&#12390;&#12356;&#12387;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HUN_KNIGHT</Tag>
+		<English>Hunnic Heavy Cavalry</English>
+		<French>Hunnic Heavy Cavalry</French>
+		<German>Hunnic Heavy Cavalry</German>
+		<Italian>Hunnic Heavy Cavalry</Italian>
+		<Spanish>Hunnic Heavy Cavalry</Spanish>
+		<Japanese>&#12501;&#12531;&#12398;&#37325;&#39438;&#20853;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HUN_KNIGHT_PEDIA</Tag>
+		<English>The Hunnic nobles rode in lamellar armour with lances and long swords. Their raids had no banners: only the burning fields told who had passed.</English>
+		<French>The Hunnic nobles rode in lamellar armour with lances and long swords. Their raids had no banners: only the burning fields told who had passed.</French>
+		<German>The Hunnic nobles rode in lamellar armour with lances and long swords. Their raids had no banners: only the burning fields told who had passed.</German>
+		<Italian>The Hunnic nobles rode in lamellar armour with lances and long swords. Their raids had no banners: only the burning fields told who had passed.</Italian>
+		<Spanish>The Hunnic nobles rode in lamellar armour with lances and long swords. Their raids had no banners: only the burning fields told who had passed.</Spanish>
+		<Japanese>&#12501;&#12531;&#12398;&#36020;&#20154;&#12399;&#23567;&#26413;&#12398;&#37799;&#12434;&#30528;&#12390;&#27085;&#12392;&#38263;&#21091;&#12391;&#25126;&#12387;&#12383;&#12290;&#12381;&#12398;&#35186;&#25731;&#12395;&#26071;&#21360;&#12399;&#12394;&#12367;&#12289;&#29123;&#12360;&#12427;&#30033;&#12384;&#12369;&#12364;&#35504;&#12364;&#36890;&#12387;&#12383;&#12363;&#12434;&#21578;&#12370;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_GREAT_MIGRATION</Tag>
+		<English>Great Migration</English>
+		<French>Great Migration</French>
+		<German>Great Migration</German>
+		<Italian>Great Migration</Italian>
+		<Spanish>Great Migration</Spanish>
+		<Japanese>&#27665;&#26063;&#22823;&#31227;&#21205;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_GREAT_MIGRATION_SHORT</Tag>
+		<English>Migration</English>
+		<French>Migration</French>
+		<German>Migration</German>
+		<Italian>Migration</Italian>
+		<Spanish>Migration</Spanish>
+		<Japanese>&#22823;&#31227;&#21205;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SCOURGE_OF_GOD</Tag>
+		<English>Scourge of God</English>
+		<French>Scourge of God</French>
+		<German>Scourge of God</German>
+		<Italian>Scourge of God</Italian>
+		<Spanish>Scourge of God</Spanish>
+		<Japanese>&#31070;&#12398;&#38829;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SCOURGE_OF_GOD_SHORT</Tag>
+		<English>Scourge</English>
+		<French>Scourge</French>
+		<German>Scourge</German>
+		<Italian>Scourge</Italian>
+		<Spanish>Scourge</Spanish>
+		<Japanese>&#31070;&#12398;&#38829;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_ATTILA</Tag>
+		<English>Attila</English>
+		<French>Attila</French>
+		<German>Attila</German>
+		<Italian>Attila</Italian>
+		<Spanish>Attila</Spanish>
+		<Japanese>&#12450;&#12483;&#12486;&#12451;&#12521;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_ATTILA_PEDIA</Tag>
+		<English>King of the Huns from 434 to 453, first with his brother Bleda and then alone. He raided the Eastern Roman Empire again and again and raised its tribute, invaded Gaul in 451 and fought the Romans and Visigoths at the Catalaunian Plains, and the next year invaded Italy but turned back before Rome. He was called the Scourge of God, and it was said that grass never grew again where his horse had trodden.</English>
+		<French>King of the Huns from 434 to 453, first with his brother Bleda and then alone. He raided the Eastern Roman Empire again and again and raised its tribute, invaded Gaul in 451 and fought the Romans and Visigoths at the Catalaunian Plains, and the next year invaded Italy but turned back before Rome. He was called the Scourge of God, and it was said that grass never grew again where his horse had trodden.</French>
+		<German>King of the Huns from 434 to 453, first with his brother Bleda and then alone. He raided the Eastern Roman Empire again and again and raised its tribute, invaded Gaul in 451 and fought the Romans and Visigoths at the Catalaunian Plains, and the next year invaded Italy but turned back before Rome. He was called the Scourge of God, and it was said that grass never grew again where his horse had trodden.</German>
+		<Italian>King of the Huns from 434 to 453, first with his brother Bleda and then alone. He raided the Eastern Roman Empire again and again and raised its tribute, invaded Gaul in 451 and fought the Romans and Visigoths at the Catalaunian Plains, and the next year invaded Italy but turned back before Rome. He was called the Scourge of God, and it was said that grass never grew again where his horse had trodden.</Italian>
+		<Spanish>King of the Huns from 434 to 453, first with his brother Bleda and then alone. He raided the Eastern Roman Empire again and again and raised its tribute, invaded Gaul in 451 and fought the Romans and Visigoths at the Catalaunian Plains, and the next year invaded Italy but turned back before Rome. He was called the Scourge of God, and it was said that grass never grew again where his horse had trodden.</Spanish>
+		<Japanese>434&#24180;&#12363;&#12425;453&#24180;&#12414;&#12391;&#12398;&#12501;&#12531;&#12398;&#29579;&#12290;&#20804;&#12502;&#12524;&#12480;&#12392;&#12392;&#12418;&#12395;&#21363;&#20301;&#12375;&#12289;&#12398;&#12385;&#21336;&#29420;&#12391;&#32113;&#27835;&#12375;&#12383;&#12290;&#26481;&#12525;&#12540;&#12510;&#24093;&#22269;&#12434;&#20309;&#24230;&#12418;&#35186;&#12387;&#12390;&#36002;&#32013;&#12434;&#24341;&#12365;&#19978;&#12370;&#12373;&#12379;&#12289;451&#24180;&#12395;&#12399;&#12460;&#12522;&#12450;&#12395;&#20405;&#20837;&#12375;&#12390;&#12459;&#12479;&#12521;&#12454;&#12492;&#12512;&#12398;&#25126;&#12356;&#12391;&#35199;&#12525;&#12540;&#12510;&#12392;&#35199;&#12468;&#12540;&#12488;&#12398;&#36899;&#21512;&#36557;&#12392;&#25126;&#12387;&#12383;&#12290;&#32716;&#24180;&#12452;&#12479;&#12522;&#12450;&#12395;&#25915;&#12417;&#36796;&#12435;&#12384;&#12364;&#12289;&#12525;&#12540;&#12510;&#12398;&#25163;&#21069;&#12391;&#24341;&#12365;&#36820;&#12375;&#12383;&#12290;&#12300;&#31070;&#12398;&#38829;&#12301;&#12392;&#21628;&#12400;&#12428;&#12289;&#12381;&#12398;&#39340;&#12364;&#36367;&#12435;&#12384;&#22320;&#12395;&#12399;&#33609;&#12418;&#29983;&#12360;&#12394;&#12356;&#12392;&#20253;&#12360;&#12425;&#12428;&#12427;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_HUNS_DESC</Tag>
+		<English>Hunnic Empire</English>
+		<French>Hunnic Empire</French>
+		<German>Hunnic Empire</German>
+		<Italian>Hunnic Empire</Italian>
+		<Spanish>Hunnic Empire</Spanish>
+		<Japanese>&#12501;&#12531;&#24093;&#22269;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_HUNS_SHORT_DESC</Tag>
+		<English>Huns</English>
+		<French>Huns</French>
+		<German>Huns</German>
+		<Italian>Huns</Italian>
+		<Spanish>Huns</Spanish>
+		<Japanese>&#12501;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_HUNS_ADJECTIVE</Tag>
+		<English>Hunnic</English>
+		<French>Hunnic</French>
+		<German>Hunnic</German>
+		<Italian>Hunnic</Italian>
+		<Spanish>Hunnic</Spanish>
+		<Japanese>&#12501;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_HUNS_PEDIA</Tag>
+		<English>Horsemen who came out of the steppes of Central Asia in the 4th century. Driving the Goths before them, they set off the great migration of peoples into the Roman world. Under Attila they took huge tributes from Constantinople and invaded Gaul and Italy, but after his death in 453 their empire fell apart within a few years.</English>
+		<French>Horsemen who came out of the steppes of Central Asia in the 4th century. Driving the Goths before them, they set off the great migration of peoples into the Roman world. Under Attila they took huge tributes from Constantinople and invaded Gaul and Italy, but after his death in 453 their empire fell apart within a few years.</French>
+		<German>Horsemen who came out of the steppes of Central Asia in the 4th century. Driving the Goths before them, they set off the great migration of peoples into the Roman world. Under Attila they took huge tributes from Constantinople and invaded Gaul and Italy, but after his death in 453 their empire fell apart within a few years.</German>
+		<Italian>Horsemen who came out of the steppes of Central Asia in the 4th century. Driving the Goths before them, they set off the great migration of peoples into the Roman world. Under Attila they took huge tributes from Constantinople and invaded Gaul and Italy, but after his death in 453 their empire fell apart within a few years.</Italian>
+		<Spanish>Horsemen who came out of the steppes of Central Asia in the 4th century. Driving the Goths before them, they set off the great migration of peoples into the Roman world. Under Attila they took huge tributes from Constantinople and invaded Gaul and Italy, but after his death in 453 their empire fell apart within a few years.</Spanish>
+		<Japanese>4&#19990;&#32000;&#12395;&#20013;&#22830;&#12450;&#12472;&#12450;&#12398;&#33609;&#21407;&#12363;&#12425;&#29694;&#12428;&#12383;&#39438;&#39340;&#12398;&#27665;&#12290;&#12468;&#12540;&#12488;&#26063;&#12434;&#36861;&#12356;&#31435;&#12390;&#12390;&#12289;&#12525;&#12540;&#12510;&#19990;&#30028;&#12408;&#12398;&#27665;&#26063;&#22823;&#31227;&#21205;&#12398;&#24341;&#12365;&#37329;&#12392;&#12394;&#12387;&#12383;&#12290;&#12450;&#12483;&#12486;&#12451;&#12521;&#12398;&#12418;&#12392;&#12391;&#26481;&#12525;&#12540;&#12510;&#12363;&#12425;&#33707;&#22823;&#12394;&#36002;&#32013;&#12434;&#21462;&#12426;&#12289;&#12460;&#12522;&#12450;&#12392;&#12452;&#12479;&#12522;&#12450;&#12395;&#25915;&#12417;&#36796;&#12435;&#12384;&#12364;&#12289;453&#24180;&#12398;&#24444;&#12398;&#27515;&#24460;&#12289;&#24093;&#22269;&#12399;&#25968;&#24180;&#12391;&#23849;&#12428;&#21435;&#12387;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_ATTILAS_COURT</Tag>
+		<English>Attila&apos;s Court</English>
+		<French>Attila&apos;s Court</French>
+		<German>Attila&apos;s Court</German>
+		<Italian>Attila&apos;s Court</Italian>
+		<Spanish>Attila&apos;s Court</Spanish>
+		<Japanese>&#12450;&#12483;&#12486;&#12451;&#12521;&#12398;&#23470;&#24311;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_AQUINCUM</Tag>
+		<English>Aquincum</English>
+		<French>Aquincum</French>
+		<German>Aquincum</German>
+		<Italian>Aquincum</Italian>
+		<Spanish>Aquincum</Spanish>
+		<Japanese>&#12450;&#12463;&#12451;&#12531;&#12463;&#12512;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_VIMINACIUM</Tag>
+		<English>Viminacium</English>
+		<French>Viminacium</French>
+		<German>Viminacium</German>
+		<Italian>Viminacium</Italian>
+		<Spanish>Viminacium</Spanish>
+		<Japanese>&#12532;&#12451;&#12511;&#12490;&#12461;&#12454;&#12512;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_MARGUS</Tag>
+		<English>Margus</English>
+		<French>Margus</French>
+		<German>Margus</German>
+		<Italian>Margus</Italian>
+		<Spanish>Margus</Spanish>
+		<Japanese>&#12510;&#12523;&#12464;&#12473;</Japanese>
+	</TEXT>
 </Civ4GameText>
