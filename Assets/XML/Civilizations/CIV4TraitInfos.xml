@@ -739,9 +739,6 @@
 			<iReligionSpreadChange>100</iReligionSpreadChange>
 			<iCorporationSpreadChange>100</iCorporationSpreadChange>
 			<!-- Civics, techs and production types -->
-			<ForbiddenCivics>
-				<CivicType>CIVIC_SLAVERY</CivicType>
-			</ForbiddenCivics>
 			<NoTechCivics>
 				<CivicType>CIVIC_CASTE_SYSTEM</CivicType>
 				<CivicType>CIVIC_ORGANIZED_RELIGION</CivicType>
@@ -1201,7 +1198,7 @@
 				</ConditionalFreeTrait>
 				<ConditionalFreeTrait>
 					<TraitType>TRAIT_INDUSTRIOUS</TraitType>
-					<PrereqTech>TECH_MINING</PrereqTech>
+					<PrereqTech>TECH_BRONZE_WORKING</PrereqTech>
 				</ConditionalFreeTrait>
 				<ConditionalFreeTrait>
 					<TraitType>TRAIT_TEST_INSANE</TraitType>

@@ -222,6 +222,11 @@ int CyGame::getImprovementUpgradeTime(int /*ImprovementTypes*/ eImprovement)
 	return m_pGame ? m_pGame->getImprovementUpgradeTime((ImprovementTypes) eImprovement) : -1;
 }
 
+int CyGame::getImprovementTransformTurns(int /*ImprovementTypes*/ eImprovement)
+{
+	return m_pGame ? m_pGame->getImprovementTransformTurns((ImprovementTypes) eImprovement) : -1;
+}
+
 bool CyGame::canTrainNukes()
 {
 	return m_pGame ? m_pGame->canTrainNukes() : false;

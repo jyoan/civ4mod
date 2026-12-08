@@ -465,7 +465,6 @@ public:
 	bool isCivicReplaced(int /*CivicTypes*/ eCivic);
 	bool isFavoriteCivicWithTraits(int /*CivicTypes*/ eCivic);
 	bool canDoCivicByTraits(int /*CivicTypes*/ eCivic);
-	bool isForbiddenCivic(int /*CivicTypes*/ eCivic);
 	bool canBuildByTraits(int /*BuildTypes*/ eBuild);
 	int getUnitCostModifier();
 	int getBuildingCostModifier();

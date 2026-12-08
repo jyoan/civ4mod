@@ -158,3 +158,48 @@
 - AI の労働者は都市の改善のあと、道より前に掘る（`CvUnitAI::AI_digRiverTerritory`）。価値は辺の両側の都市圏のタイルで、`RiverFeature` が置かれる（川があるものとして `canHaveFeature`）、真水で農場を作れるようになる平地、真水を得る都市、川の産出（重みは食料 3・生産 2・商業 1、働いているタイルは 2 倍）。川の商業だけの辺は掘らない。掘ると新しく掘れるようになる辺の価値の半分も足す（湖から伸ばす）
 - キャッシュ: `CvBuildInfo` にストリーム版はない。
 - Python は `CvBuildInfo.getRiverEdge()` / `getRiverFeature()` / `getMaxPlotRiverEdges()`、`CyPlot.isRiverEdge(iDirection)`
+
+### `BuildInfo/DisableTraits`
+
+- ファイル: `CIV4BuildInfos.xml`
+- 2026-12-08（遊牧民の文明の「小屋・保安林を作れない」）。
+- `<TraitType>` を何個でも書ける。どれかの志向を持つプレイヤーは、その作業をできない（`CvPlayer::canBuildByTraits`。`PrereqOrTraits` の後に判定）。
+- 志向を得た・失ったときもそのつど判定する。すでにあるタイルの施設は残り、使える（征服した都市の小屋は育つ）。
+- AI は `canBuild` で判定するので、できる作業から選ぶ。技術ツリーと技術の説明（その技術でできる作業）にも出なくなる。
+- 説明文: 志向に `TXT_KEY_TRAIT_DISABLED_BUILDS`（「作れない施設: 小屋, 保安林」。作業の一覧から作る）、施設に `TXT_KEY_BUILD_DISABLE_TRAITS`（「次の志向を持つと作れない: 検証用志向（遊牧）」）。
+- 志向は作業より先に読み込まれるので `read` で番号に変える。`CvBuildInfo` にストリーム版はない。
+- Python は `CvBuildInfo.getNumDisableTraits()` / `getDisableTraits(i)`
+
+### `ImprovementInfo/Transform`（`iTurns`・`NewImprovementType`・`bAbsorbBonus`・`PlotChanges`・`TerrainChanges`・`FeatureChanges`）
+
+- ファイル: `CIV4ImprovementInfos.xml`
+- 2026-12-08（遊牧民の文明の「荒廃」のために作った。土地を良くする施設にも使える）。
+- 子のタグを `<Transform>` のノードにまとめて書く。`iTurns` と `NewImprovementType` は必須。
+- 市民がそのタイルで働いたターン数の合計が `iTurns` に達すると、施設が変化する。
+- 数えるのは働いたターンだけで、入れ替えても戻らない。施設が変わる（建て替え・略奪・変化）と 0 に戻る。
+- 数えるのは `CvCity::doTurn` の働いているタイルの処理（小屋の成長と同じ所。暴動中は数えない）。
+- `iTurns` はゲーム速度で伸び縮みする（小屋の成長と同じ `GameSpeedInfo` の `iImprovementPercent`、最低 1。`CvGame::getImprovementTransformTurns`）。
+- 変化すると、書いたものがこの順に起きる:
+  1. `bAbsorbBonus`: 施設が交易網に出している資源（見えていて陳腐化しておらず、交易の技術があり、施設がその資源を改善する）は地図から消え、そのタイルで働いていた都市が吸収する。
+  2. `PlotChanges`（`PlotChange` の `PlotType` → `NewPlotType`）: 平地・丘陵が変わる。値は `PLOT_LAND`（平地）・`PLOT_HILLS`（丘陵）・`PLOT_PEAK`（山岳。変化前だけ）。水や山岳にはできない（ユニットを動かさなくてよいように）。
+  3. `TerrainChanges`（`TerrainChange` の `TerrainType` → `NewTerrainType`）: 地形が変わる。陸の地形だけ（水と、丘陵・山岳の見た目用の地形は書けない）。
+  4. 変わった土地に置けない森など（平原のジャングル、丘陵の氾濫原など）はなくなる。
+  5. `FeatureChanges`（`FeatureChange` の `FeatureType` → `NewFeatureType`）: 森などが変わる。`NewFeatureType` が `NONE` ならなくなり、`FeatureType` が `NONE` なら森などのない土地に置く。置けないものは置かず、元のものを残す。
+  6. `NewImprovementType`: 施設がこれになる。`NONE` ならなくなり、同じ施設なら残って 0 から数え直す（ループ）。変わった土地に作れない施設（`canHaveImprovement`。例: 森がなくなった製材所）はなくなる。作業の前提の志向や技術は見ない。
+- 3 つの一覧は、それぞれ最初に合った組だけを使う（1 回の変化で 1 段階。草原 → 平原 → 砂漠なら 2 回で砂漠）。変化前と変化後が同じ組は読み飛ばす。名前の誤りは「XML Error」のメッセージボックス。
+- `NewImprovementType` は同じファイルの後ろの施設も書けるよう、`readPass2` で読む。
+- 吸収した資源（`CvCity::getAbsorbedBonus`）は都市の無償の資源（建物の `FreeBonus` と同じ `getFreeBonus`）に数える。
+  - 都市の交易網で使え、交易にも出せる。
+  - 都市の移動（`RelocateDirection`）で一緒に動く。
+  - 占領・譲渡された都市では新しい持ち主が引き継ぐ（`CvPlayer::acquireCity`）。破壊されると失われる。
+  - 都市のマウスオーバーに「吸収した資源: 小麦, 金 x2」（`TXT_KEY_CITY_BAR_ABSORBED_BONUSES`）。
+- 施設の性質なので、ほかの文明がそのタイルで働いても変化する。
+- 持ち主にメッセージ（何かが変わったときだけ）: 吸収したら「○○が焦畑から小麦を吸収しました。」（`TXT_KEY_MISC_IMPROVEMENT_TRANSFORM_ABSORB`）、そうでなければ「○○がなくなりました。」（`_REMOVED`）・「○○が△△に変わりました。」（`_CHANGED`）・「○○の土地が変わりました。」（`_LAND`）。
+- タイルの説明に「(変化まで 3 ターン)」（`TXT_KEY_PLOT_IMP_TRANSFORM`）。
+- 施設の説明に「市民が 10 ターン働くと変化する」（`TXT_KEY_IMPROVEMENT_TRANSFORM`）と、起きることを 1 つ 1 行。ゲームの前は XML の値、ゲーム中はゲーム速度で変えた値。
+  - 吸収: `_ABSORB_BONUS`
+  - 組ごとに「変化すると、草原が平原になる」（`_CHANGE`）・「森がなくなる」（`_REMOVE`）・「森などのない土地に森ができる」（`_ADD`）。平地・丘陵・山岳の名前は `TXT_KEY_TRANSFORM_PLOT_LAND`・`_HILLS`・`_PEAK`
+  - 施設: 「施設はなくなる」（`_REMOVE_SELF`）・「施設は残り、また同じだけ働くと変化する」（`_REPEAT`）・「施設は△△になる」（`_NEW_IMPROVEMENT`）
+- AI は変化を考えずに働き、施設を建て直す（自動で起きるので AI も使える。都市の移動の AI はタイルの産出で場所を選ぶので、荒れた土地から離れる）。
+- セーブ: `CvPlot`（`uiFlag` 1）に働いたターン数、`CvCity`（`uiFlag` 10）に吸収した資源。キャッシュ: `CvImprovementInfo` の `uiFlag` 9。
+- Python: `CvImprovementInfo.getTransformTurns()`・`getTransformImprovement()`（-1 は `NONE`）・`isTransformAbsorbBonus()`・`getNumTransformPlotChanges()` / `getTransformPlotChangeFrom(i)` / `getTransformPlotChangeTo(i)`（`Terrain`・`Feature` も同じ形。森などの -1 は `NONE`）、`CyGame.getImprovementTransformTurns(eImprovement)`、`CyPlot.getTransformProgress()`・`getTransformTurnsLeft()`、`CyCity.getAbsorbedBonus(eBonus)`

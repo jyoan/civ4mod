@@ -53,6 +53,16 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
 
 本体からコピーしたファイルにある本体と同じ誤りは数えるだけで表示しない。
 
+## 施設の地面の飾り（make_plot_lsystem.ps1、2026-12-08）
+
+- 農場の作物・牧草地の柵・プランテーションの木など、施設の地面の飾りは、本体の `XML\Buildings\CIV4PlotLSystem.xml` が `<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>` のように施設の名前で決めている。そのままだと、ユニークの農場は農家だけが出て畑が出ない
+- `build.bat` が配置の前に（`build.bat deploy` でも）`tools\make_plot_lsystem.ps1` を実行し、本体のファイルから `Assets\XML\Buildings\CIV4PlotLSystem.xml` を作る（git の対象外。手で編集しない）
+- 本体の施設と同じ `ArtDefineTag` を持つ Mod の施設を、その施設の名前の横に足す（`!IMPROVEMENT_FARM` なら `!` 付きで）。各ブランチの施設から作るので、`civ-design` の文明の施設も自動で入る
+- 施設の名前で引かれる `<ArtRef Name="goal:IMPROVEMENT_FARM">`（農家と畑の広さ `iCropAreaMultiplier`。`Improvement` の属性を持たない）も、Mod の施設の名前で複製してすぐ後に置く。これがないと資源のない農場に畑が出ない（資源のある農場は資源ごとの作物の `ArtRef` で出る）
+- 足す施設が 1 つもなければファイルを消し、ゲームは本体のものを使う
+- `tools\package.py` は検証用データを外したあと、配布物の `Assets` でもう一度実行する（検証用の施設の名前を残さない）
+- 見た目を変えたい施設（農場の美術で畑を出したくないなど）が出たら、このスクリプトに除外の仕組みを足す
+
 ## 配置
 
 - `Assets\` → `Mods\Trait_Workshop\Assets\` を robocopy `/MIR` で**ミラー同期**する。リポジトリから消したファイルは Mod 側からも消える（`*EXTRA File` と表示される）

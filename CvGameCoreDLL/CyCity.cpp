@@ -2383,3 +2383,8 @@ bool CyCity::relocate(int /*DirectionTypes*/ eDirection)
 {
 	return m_pCity ? m_pCity->relocate((DirectionTypes)eDirection) : false;
 }
+
+int CyCity::getAbsorbedBonus(int /*BonusTypes*/ eIndex)
+{
+	return m_pCity ? m_pCity->getAbsorbedBonus((BonusTypes)eIndex) : -1;
+}

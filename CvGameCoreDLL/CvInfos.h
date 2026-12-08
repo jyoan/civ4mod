@@ -404,6 +404,10 @@ public:
 	int getNumFreeTraits() const;				// Exposed to Python
 	int getFreeTraits(int i) const;				// Exposed to Python
 	const std::vector<int>& getFreeTraitsVector() const;
+	// DisableTraits (added by this mod): for a team with a player of these traits the tech does not exist (CvTeam::isTechDisabled)
+	int getNumDisableTraits() const;				// Exposed to Python
+	int getDisableTraits(int i) const;				// Exposed to Python
+	const std::vector<int>& getDisableTraitsVector() const;
 	// Python hooks (added by this mod): Python expressions that EntryPoints/CvHookInterface.py evaluates
 	const TCHAR* getPyOnDiscovered() const;	// Exposed to Python
 
@@ -476,6 +480,8 @@ protected:
 	std::vector<int> m_aiFreeTraits;
 	std::vector<CvString> m_aszFreeTraitTypes;		// read() keeps the types as strings until readPass3(), because traits
 													// are loaded after techs (also in the cache, written before that)
+	std::vector<int> m_aiDisableTraits;			// added by this mod
+	std::vector<CvString> m_aszDisableTraitTypes;	// as strings until readPass3(), as the FreeTraits
 	CvString m_szPyOnDiscovered;	// added by this mod
 };
 
@@ -1841,6 +1847,10 @@ public:
 	int getNumPrereqOrTraits() const;				// Exposed to Python
 	int getPrereqOrTraits(int i) const;				// Exposed to Python
 	const std::vector<int>& getPrereqOrTraitsVector() const;
+	// DisableTraits (added by this mod): the players with one of the traits cannot adopt the civic
+	int getNumDisableTraits() const;				// Exposed to Python
+	int getDisableTraits(int i) const;				// Exposed to Python
+	const std::vector<int>& getDisableTraitsVector() const;
 	// FreeTraits (added by this mod): the player has the traits while the civic is adopted
 	int getNumFreeTraits() const;				// Exposed to Python
 	int getFreeTraits(int i) const;				// Exposed to Python
@@ -1941,6 +1951,7 @@ protected:
 	bool* m_pabUpgradeAnywhereUnitCombat;
 	bool* m_pabUpgradeAnywhereExcludeEnemy;
 	std::vector<int> m_aiPrereqOrTraits;
+	std::vector<int> m_aiDisableTraits;
 	std::vector<int> m_aiFreeTraits;
 	int* m_paiBuildingHappinessChanges;
 	int* m_paiBuildingHealthChanges;
@@ -3303,6 +3314,10 @@ public:
 	int getNumPrereqOrTraits() const;				// Exposed to Python
 	int getPrereqOrTraits(int i) const;				// Exposed to Python
 	const std::vector<int>& getPrereqOrTraitsVector() const;
+	// DisableTraits (added by this mod): the players with one of the traits cannot do the build
+	int getNumDisableTraits() const;				// Exposed to Python
+	int getDisableTraits(int i) const;				// Exposed to Python
+	const std::vector<int>& getDisableTraitsVector() const;
 	int getReplacedBuild() const;				// Exposed to Python
 	int getUnitsFromBuild() const;				// Exposed to Python
 	bool isCivilizationUnique() const;			// a civilization has it in UniqueBuilds (added by this mod)
@@ -3340,6 +3355,7 @@ protected:
 	int m_iUnitsFromBuild;
 	bool m_bCivilizationUnique;
 	std::vector<int> m_aiPrereqOrTraits;
+	std::vector<int> m_aiDisableTraits;
 	int m_iRiverEdge;
 	int m_iRiverFeature;
 	int m_iMaxPlotRiverEdges;
@@ -3567,6 +3583,20 @@ public:
 	// iCulture, iCultureRange (added by this mod, names as C2C)
 	int getCulture() const;	// Exposed to Python
 	int getCultureRange() const;	// Exposed to Python
+	// Transform (added by this mod): the improvement transforms after the citizens worked the plot for iTurns turns
+	int getTransformTurns() const;	// Exposed to Python
+	bool isTransformAbsorbBonus() const;	// Exposed to Python
+	int getTransformImprovement() const;	// Exposed to Python: NewImprovementType (NO_IMPROVEMENT: it goes; itself: it stays)
+	// Transform/PlotChanges, TerrainChanges, FeatureChanges: pairs of the type before and after (NO_FEATURE allowed for features)
+	int getNumTransformPlotChanges() const;	// Exposed to Python
+	int getTransformPlotChangeFrom(int i) const;	// Exposed to Python: PlotTypes
+	int getTransformPlotChangeTo(int i) const;	// Exposed to Python
+	int getNumTransformTerrainChanges() const;	// Exposed to Python
+	int getTransformTerrainChangeFrom(int i) const;	// Exposed to Python
+	int getTransformTerrainChangeTo(int i) const;	// Exposed to Python
+	int getNumTransformFeatureChanges() const;	// Exposed to Python
+	int getTransformFeatureChangeFrom(int i) const;	// Exposed to Python
+	int getTransformFeatureChangeTo(int i) const;	// Exposed to Python
 	bool isMakesPassable() const;					// Exposed to Python: bMakesPassable (added by this mod)
 	int getPassageMoveCost() const;				// Exposed to Python: iPassageMoveCost (added by this mod)
 	int getReplacedImprovement() const;				// Exposed to Python: ReplacedImprovement (added by this mod)
@@ -3668,6 +3698,12 @@ protected:
 	int m_iPlotVisibilityChange;	// added by this mod
 	int m_iCulture;	// added by this mod
 	int m_iCultureRange;	// added by this mod
+	int m_iTransformTurns;	// added by this mod
+	bool m_bTransformAbsorbBonus;	// added by this mod
+	int m_iTransformImprovement;	// added by this mod
+	std::vector< std::pair<int, int> > m_aTransformPlotChanges;	// added by this mod
+	std::vector< std::pair<int, int> > m_aTransformTerrainChanges;	// added by this mod
+	std::vector< std::pair<int, int> > m_aTransformFeatureChanges;	// added by this mod
 
 	bool m_bActsAsCity;				
 	bool m_bHillsMakesValid;				
@@ -5172,7 +5208,6 @@ public:
 	int getPeaceAngerDecayPerTurn() const;			// Exposed to Python
 	int getPeaceAngerMax() const;					// Exposed to Python
 	int getCultureRangeChange() const;				// Exposed to Python
-	bool isForbiddenCivic(int i) const;				// Exposed to Python
 	int getNewCityCultureLevel() const;				// Exposed to Python
 	int getNewCityPopulation() const;				// Exposed to Python
 	bool isNewCityStateReligion() const;			// Exposed to Python
@@ -5622,8 +5657,6 @@ protected:
 	int m_iPeaceAngerDecayPerTurn;
 	int m_iPeaceAngerMax;
 	int m_iCultureRangeChange;
-	bool* m_pabForbiddenCivic;					// NULL when not set
-	std::vector<CvString> m_aszForbiddenCivicTypes;	// read() keeps the types as strings until readPass3() (civics are loaded later)
 	int m_iNewCityCultureLevel;
 	CvString m_szNewCityCultureLevel;				// read() keeps the type as a string until readPass3()
 	std::vector< std::vector<int> > m_aaiBonusYieldChange;		// [bonus][yield], empty when not set

@@ -2086,6 +2086,9 @@
 			<PrereqOrTraits>
 				<TraitType>TRAIT_TEST</TraitType>
 			</PrereqOrTraits>
+			<DisableTraits>
+				<TraitType>TRAIT_TEST_NOMAD</TraitType>
+			</DisableTraits>
 			<iAnarchyLength>1</iAnarchyLength>
 			<Upkeep>UPKEEP_MEDIUM</Upkeep>
 			<iAIWeight>0</iAIWeight>

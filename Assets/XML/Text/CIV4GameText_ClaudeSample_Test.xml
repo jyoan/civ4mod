@@ -1111,6 +1111,24 @@
 		<Japanese>&#26908;&#35388;&#29992;&#25216;&#34899;&#65288;&#22806;&#20132;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TECH_TEST_NOMAD_SETTLED</Tag>
+		<English>Test Tech (Settled)</English>
+		<French>Test Tech (Settled)</French>
+		<German>Test Tech (Settled)</German>
+		<Italian>Test Tech (Settled)</Italian>
+		<Spanish>Test Tech (Settled)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#25216;&#34899;&#65288;&#23450;&#20303;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_TEST_NOMAD_AFTER</Tag>
+		<English>Test Tech (After Settled)</English>
+		<French>Test Tech (After Settled)</French>
+		<German>Test Tech (After Settled)</German>
+		<Italian>Test Tech (After Settled)</Italian>
+		<Spanish>Test Tech (After Settled)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#25216;&#34899;&#65288;&#23450;&#20303;&#12398;&#27425;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_SEA</Tag>
 		<English>Test Trait (Sea)</English>
 		<French>Test Trait (Sea)</French>
@@ -1649,5 +1667,59 @@
 		<Italian>Test Relocation (Northwest)</Italian>
 		<Spanish>Test Relocation (Northwest)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31227;&#21205;&#65288;&#21271;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_NOMAD_FARM</Tag>
+		<English>Test Improvement (Slash and Burn)</English>
+		<French>Test Improvement (Slash and Burn)</French>
+		<German>Test Improvement (Slash and Burn)</German>
+		<Italian>Test Improvement (Slash and Burn)</Italian>
+		<Spanish>Test Improvement (Slash and Burn)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#26045;&#35373;&#65288;&#28988;&#30033;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_TEST_NOMAD_FARM</Tag>
+		<English>Build [LINK=IMPROVEMENT_TEST_NOMAD_FARM]Test Improvement (Slash and Burn)[\LINK]</English>
+		<French>Build [LINK=IMPROVEMENT_TEST_NOMAD_FARM]Test Improvement (Slash and Burn)[\LINK]</French>
+		<German>Build [LINK=IMPROVEMENT_TEST_NOMAD_FARM]Test Improvement (Slash and Burn)[\LINK]</German>
+		<Italian>Build [LINK=IMPROVEMENT_TEST_NOMAD_FARM]Test Improvement (Slash and Burn)[\LINK]</Italian>
+		<Spanish>Build [LINK=IMPROVEMENT_TEST_NOMAD_FARM]Test Improvement (Slash and Burn)[\LINK]</Spanish>
+		<Japanese>[LINK=IMPROVEMENT_TEST_NOMAD_FARM]&#26908;&#35388;&#29992;&#26045;&#35373;&#65288;&#28988;&#30033;&#65289;[\LINK]&#12398;&#24314;&#35373;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_NOMAD_MINE</Tag>
+		<English>Test Improvement (Open Pit)</English>
+		<French>Test Improvement (Open Pit)</French>
+		<German>Test Improvement (Open Pit)</German>
+		<Italian>Test Improvement (Open Pit)</Italian>
+		<Spanish>Test Improvement (Open Pit)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#26045;&#35373;&#65288;&#38706;&#22825;&#25496;&#12426;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_TEST_NOMAD_MINE</Tag>
+		<English>Build [LINK=IMPROVEMENT_TEST_NOMAD_MINE]Test Improvement (Open Pit)[\LINK]</English>
+		<French>Build [LINK=IMPROVEMENT_TEST_NOMAD_MINE]Test Improvement (Open Pit)[\LINK]</French>
+		<German>Build [LINK=IMPROVEMENT_TEST_NOMAD_MINE]Test Improvement (Open Pit)[\LINK]</German>
+		<Italian>Build [LINK=IMPROVEMENT_TEST_NOMAD_MINE]Test Improvement (Open Pit)[\LINK]</Italian>
+		<Spanish>Build [LINK=IMPROVEMENT_TEST_NOMAD_MINE]Test Improvement (Open Pit)[\LINK]</Spanish>
+		<Japanese>[LINK=IMPROVEMENT_TEST_NOMAD_MINE]&#26908;&#35388;&#29992;&#26045;&#35373;&#65288;&#38706;&#22825;&#25496;&#12426;&#65289;[\LINK]&#12398;&#24314;&#35373;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_NOMAD_LUMBERMILL</Tag>
+		<English>Test Improvement (Clear Cut)</English>
+		<French>Test Improvement (Clear Cut)</French>
+		<German>Test Improvement (Clear Cut)</German>
+		<Italian>Test Improvement (Clear Cut)</Italian>
+		<Spanish>Test Improvement (Clear Cut)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#26045;&#35373;&#65288;&#30342;&#20240;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_TEST_NOMAD_LUMBERMILL</Tag>
+		<English>Build [LINK=IMPROVEMENT_TEST_NOMAD_LUMBERMILL]Test Improvement (Clear Cut)[\LINK]</English>
+		<French>Build [LINK=IMPROVEMENT_TEST_NOMAD_LUMBERMILL]Test Improvement (Clear Cut)[\LINK]</French>
+		<German>Build [LINK=IMPROVEMENT_TEST_NOMAD_LUMBERMILL]Test Improvement (Clear Cut)[\LINK]</German>
+		<Italian>Build [LINK=IMPROVEMENT_TEST_NOMAD_LUMBERMILL]Test Improvement (Clear Cut)[\LINK]</Italian>
+		<Spanish>Build [LINK=IMPROVEMENT_TEST_NOMAD_LUMBERMILL]Test Improvement (Clear Cut)[\LINK]</Spanish>
+		<Japanese>[LINK=IMPROVEMENT_TEST_NOMAD_LUMBERMILL]&#26908;&#35388;&#29992;&#26045;&#35373;&#65288;&#30342;&#20240;&#65289;[\LINK]&#12398;&#24314;&#35373;</Japanese>
 	</TEXT>
 </Civ4GameText>

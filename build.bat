@@ -82,6 +82,9 @@ rem The errors are reported but do not stop the deploy.
 "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\check_refs.ps1" -Bts "%BTS%" || echo WARNING: tools\check_refs.ps1 found errors, see above. Deploying anyway.
 
 :deploy
+rem The plot L-system with the improvements of the mod next to the base game improvements whose art they use, so that a
+rem unique farm shows the fields (generated: Assets\XML\Buildings\CIV4PlotLSystem.xml, ignored by git).
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\make_plot_lsystem.ps1" -Bts "%BTS%" || echo WARNING: tools\make_plot_lsystem.ps1 failed; the plot L-system is not updated.
 if not exist "%BTS%\Mods" goto nodeploy
 rem A running Civ4 keeps CvGameCoreDLL.dll open, so do not even try to copy.
 tasklist /NH /FI "IMAGENAME eq %CIV4EXE%" | findstr /i /c:"%CIV4EXE%" >nul && goto civ4running

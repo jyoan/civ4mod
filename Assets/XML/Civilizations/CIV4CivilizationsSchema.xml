@@ -868,9 +868,6 @@
 	<ElementType name="iCorporationSpreadChange" content="textOnly" dt:type="int"/>
 	<!-- Trait tags: Civics, techs and production types -->
 	<ElementType name="iMaxAnarchy" content="textOnly" dt:type="int"/>
-	<ElementType name="ForbiddenCivics" content="eltOnly">
-		<element type="CivicType" minOccurs="0" maxOccurs="*"/>
-	</ElementType>
 	<ElementType name="NoTechCivics" content="eltOnly">
 		<element type="CivicType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
@@ -1609,7 +1606,6 @@
 		<element type="iCorporationSpreadChange" minOccurs="0"/>
 		<!-- Civics, techs and production types -->
 		<element type="iMaxAnarchy" minOccurs="0"/>
-		<element type="ForbiddenCivics" minOccurs="0"/>
 		<element type="NoTechCivics" minOccurs="0"/>
 		<element type="NoAnarchyCivics" minOccurs="0"/>
 		<element type="CivicOptionExtraSlots" minOccurs="0"/>

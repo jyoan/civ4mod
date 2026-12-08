@@ -1159,6 +1159,13 @@ bool CvPlayer::hasPrereqOrTrait(const std::vector<int>& aiPrereqOrTraits) const
 	return false;
 }
 
+// DisableTraits of builds, civics and espionage missions: true when the player has one of the traits (an empty list
+// disables nothing)
+bool CvPlayer::hasDisableTrait(const std::vector<int>& aiDisableTraits) const
+{
+	return (!aiDisableTraits.empty() && hasPrereqOrTrait(aiDisableTraits));
+}
+
 // PrereqOrTraits of the corporation (added by this mod): the player may found it. False for an unused player slot (no leader)
 // when the corporation has traits
 bool CvPlayer::isCorporationTraitAllowed(CorporationTypes eCorporation) const
@@ -1900,6 +1907,11 @@ bool CvPlayer::canDoCivicByTraits(CivicTypes eCivic) const
 	int iI;
 
 	if (!hasPrereqOrTrait(GC.getCivicInfo(eCivic).getPrereqOrTraitsVector()))
+	{
+		return false;
+	}
+
+	if (hasDisableTrait(GC.getCivicInfo(eCivic).getDisableTraitsVector()))
 	{
 		return false;
 	}
@@ -3207,13 +3219,6 @@ void CvPlayer::doPeaceAnger()
 	{
 		AI_makeAssignWorkDirty();
 	}
-}
-
-// ForbiddenCivics of the traits (added by this mod): canDoCivics is false, and verifyCivics changes the civic at the start
-// of the turn when the player gains such a trait
-bool CvPlayer::isForbiddenCivic(CivicTypes eCivic) const
-{
-	return hasTraitFlag(&CvTraitInfo::isForbiddenCivic, eCivic);
 }
 
 int CvPlayer::getMaxCities() const

@@ -783,6 +783,9 @@ public:
 
 	int getFreeBonus(BonusTypes eIndex) const;																		// Exposed to Python
 	void changeFreeBonus(BonusTypes eIndex, int iChange);																		// Exposed to Python
+	// Transform of the improvements (added by this mod): bonuses the city absorbed from transformed improvements, part of getFreeBonus
+	int getAbsorbedBonus(BonusTypes eIndex) const;	// Exposed to Python
+	void changeAbsorbedBonus(BonusTypes eIndex, int iChange);
 
 	int getNumBonuses(BonusTypes eIndex) const;																		// Exposed to Python
 	bool hasBonus(BonusTypes eIndex) const;															// Exposed to Python
@@ -1203,6 +1206,7 @@ protected:
 
 	int* m_paiNoBonus;
 	int* m_paiFreeBonus;
+	int* m_paiAbsorbedBonus;	// added by this mod
 	int* m_paiNumBonuses;
 	int* m_paiNumCorpProducedBonuses;
 	int* m_paiProjectProduction;

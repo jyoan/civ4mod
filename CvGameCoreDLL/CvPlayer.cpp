@@ -2172,6 +2172,13 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	iDamage = pOldCity->getDefenseDamage();
 	int iOldCityId = pOldCity->getID();
 
+	// Absorbed bonuses (Transform of the improvements; added by this mod): the new owner keeps them
+	std::vector<int> aiAbsorbedBonus(GC.getNumBonusInfos(), 0);
+	for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
+	{
+		aiAbsorbedBonus[iI] = pOldCity->getAbsorbedBonus((BonusTypes)iI);
+	}
+
 	for (iI = 0; iI < GC.getNumSpecialistInfos(); ++iI)
 	{
 		aeFreeSpecialists.push_back(pOldCity->getAddedFreeSpecialistCount((SpecialistTypes)iI));
@@ -2282,6 +2289,14 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	pNewCity->setName(szName);
 	pNewCity->setNeverLost(false);
 	pNewCity->changeDefenseDamage(iDamage);
+
+	for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
+	{
+		if (aiAbsorbedBonus[iI] > 0)
+		{
+			pNewCity->changeAbsorbedBonus((BonusTypes)iI, aiAbsorbedBonus[iI]);	// added by this mod
+		}
+	}
 
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
 	{
@@ -7839,13 +7854,19 @@ bool CvPlayer::hasBuildPrereq(BuildTypes eBuild) const
 	return hasPrereqOrTrait(kBuild.getPrereqOrTraitsVector());
 }
 
-// PrereqOrTraits, UniqueBuilds and ReplacedBuild of the builds (added by this mod): the player has the build, and no build of
-// the player takes its place. A replacing build without traits or civilizations takes its place for all the players.
+// PrereqOrTraits, UniqueBuilds, ReplacedBuild and DisableTraits of the builds (added by this mod): the player has the build,
+// no trait of the player disables it, and no build of the player takes its place. A replacing build without traits or
+// civilizations takes its place for all the players.
 bool CvPlayer::canBuildByTraits(BuildTypes eBuild) const
 {
 	int iI;
 
 	if (!hasBuildPrereq(eBuild))
+	{
+		return false;
+	}
+
+	if (hasDisableTrait(GC.getBuildInfo(eBuild).getDisableTraitsVector()))
 	{
 		return false;
 	}
@@ -8471,6 +8492,12 @@ bool CvPlayer::canEverResearch(TechTypes eTech) const
 		return false;
 	}
 
+	// DisableTraits of the tech (added by this mod)
+	if (GET_TEAM(getTeam()).isTechDisabled(eTech))
+	{
+		return false;
+	}
+
 	if(GC.getUSE_CANNOT_RESEARCH_CALLBACK())
 	{
 		CyArgsList argsList;
@@ -8522,10 +8549,11 @@ bool CvPlayer::canResearch(TechTypes eTech, bool bTrade) const
 	bFoundPossible = false;
 	bFoundValid = false;
 
+	// A prereq that DisableTraits takes away from the team does not exist for it (added by this mod)
 	for (iI = 0; iI < GC.getNUM_OR_TECH_PREREQS(); iI++)
 	{
 		TechTypes ePrereq = (TechTypes)GC.getTechInfo(eTech).getPrereqOrTechs(iI);
-		if (ePrereq != NO_TECH)
+		if (ePrereq != NO_TECH && !GET_TEAM(getTeam()).isTechDisabled(ePrereq))
 		{
 			bFoundPossible = true;
 
@@ -8548,7 +8576,7 @@ bool CvPlayer::canResearch(TechTypes eTech, bool bTrade) const
 	for (iI = 0; iI < GC.getNUM_AND_TECH_PREREQS(); iI++)
 	{
 		TechTypes ePrereq = (TechTypes)GC.getTechInfo(eTech).getPrereqAndTechs(iI);
-		if (ePrereq != NO_TECH)
+		if (ePrereq != NO_TECH && !GET_TEAM(getTeam()).isTechDisabled(ePrereq))
 		{
 			if (!GET_TEAM(getTeam()).isHasTech(ePrereq))
 			{
@@ -8850,8 +8878,8 @@ bool CvPlayer::canDoCivics(CivicTypes eCivic) const
 		return false;
 	}
 
-	// ForbiddenCivics of the traits (added by this mod)
-	if (isForbiddenCivic(eCivic))
+	// DisableTraits of the civic (added by this mod)
+	if (hasDisableTrait(GC.getCivicInfo(eCivic).getDisableTraitsVector()))
 	{
 		return false;
 	}
@@ -8911,7 +8939,7 @@ bool CvPlayer::canRevolution(CivicTypes* paeNewCivics) const
 	}
 	else
 	{
-		// A new civic the player cannot adopt (PrereqOrTraits, ForbiddenCivics of the traits; added by this mod). BtS
+		// A new civic the player cannot adopt (PrereqOrTraits, DisableTraits of the civics; added by this mod). BtS
 		// relies on the civics screen and the popups to offer only valid civics, but the popup for a new tech offers the
 		// civics of the tech without checking canDoCivics: the revolution set the civic, gave anarchy, and verifyCivics
 		// took the civic back at the start of the turn. This also keeps that popup from appearing.
@@ -14461,12 +14489,12 @@ int CvPlayer::findPathLength(TechTypes eTech, bool bCost) const
 		return 0;
 	}
 
-	//	Cycle through the and paths and add up their tech lengths
+	//	Cycle through the and paths and add up their tech lengths (not a prereq DisableTraits takes away; added by this mod)
 	for (i = 0; i < GC.getNUM_AND_TECH_PREREQS(); i++)
 	{
 		ePreReq = (TechTypes)GC.getTechInfo(eTech).getPrereqAndTechs(i);
 
-		if (ePreReq != NO_TECH)
+		if (ePreReq != NO_TECH && !GET_TEAM(getTeam()).isTechDisabled(ePreReq))
 		{
 			iPathLength += findPathLength(ePreReq, bCost);
 		}
@@ -14480,8 +14508,8 @@ int CvPlayer::findPathLength(TechTypes eTech, bool bCost) const
 		//	Grab the tech
 		ePreReq = (TechTypes)GC.getTechInfo(eTech).getPrereqOrTechs(i);
 
-		//	If this is a valid tech
-		if (ePreReq != NO_TECH)
+		//	If this is a valid tech (not one DisableTraits takes away; added by this mod)
+		if (ePreReq != NO_TECH && !GET_TEAM(getTeam()).isTechDisabled(ePreReq))
 		{
 			//	Recursively find the path length (takes into account all ANDs)
 			iNumSteps = findPathLength(ePreReq, bCost);
@@ -14575,12 +14603,12 @@ bool CvPlayer::pushResearch(TechTypes eTech, bool bClear)
 		clearResearchQueue();
 	}
 
-	//	Add in all the pre-reqs for the and techs...
+	//	Add in all the pre-reqs for the and techs... (not one DisableTraits takes away; added by this mod)
 	for (i = 0; i < GC.getNUM_AND_TECH_PREREQS(); i++)
 	{
 		ePreReq = (TechTypes)GC.getTechInfo(eTech).getPrereqAndTechs(i);
 
-		if (ePreReq != NO_TECH)
+		if (ePreReq != NO_TECH && !GET_TEAM(getTeam()).isTechDisabled(ePreReq))
 		{
 			if (!pushResearch(ePreReq))
 			{
@@ -14598,7 +14626,7 @@ bool CvPlayer::pushResearch(TechTypes eTech, bool bClear)
 	{
 		ePreReq = (TechTypes)GC.getTechInfo(eTech).getPrereqOrTechs(i);
 
-		if (ePreReq != NO_TECH)
+		if (ePreReq != NO_TECH && !GET_TEAM(getTeam()).isTechDisabled(ePreReq))
 		{
 			bOrPrereqFound = true;
 
@@ -23507,7 +23535,7 @@ bool CvPlayer::isEspionageMissionAllowed(EspionageMissionTypes eMission) const
 		return false;
 	}
 
-	if (!kMission.getDisableTraitsVector().empty() && hasPrereqOrTrait(kMission.getDisableTraitsVector()))
+	if (hasDisableTrait(kMission.getDisableTraitsVector()))
 	{
 		return false;
 	}

@@ -446,6 +446,7 @@ public:
 	bool hurryGreatPeople();	// added by this mod
 	bool canRelocate(int /*DirectionTypes*/ eDirection);	// added by this mod
 	bool relocate(int /*DirectionTypes*/ eDirection);	// added by this mod
+	int getAbsorbedBonus(int /*BonusTypes*/ eIndex);	// added by this mod
 	int getImprovementFreeSpecialists(int /*ImprovementTypes*/ iIndex);
 	void changeImprovementFreeSpecialists(int /*ImprovementTypes*/ iIndex, int iChange);
 	int getReligionInfluence(int /*ReligionTypes*/ iIndex);

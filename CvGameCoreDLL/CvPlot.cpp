@@ -160,6 +160,7 @@ void CvPlot::reset(int iX, int iY, bool bConstructorCall)
 	m_iOwnershipDuration = 0;
 	m_iImprovementDuration = 0;
 	m_iUpgradeProgress = 0;
+	m_iTransformProgress = 0;	// added by this mod
 	m_iForceUnownedTimer = 0;
 	m_iCityRadiusCount = 0;
 	m_iRiverID = -1;
@@ -511,6 +512,204 @@ void CvPlot::doImprovementUpgrade()
 					setImprovementType(eImprovementUpdrade);
 				}
 			}
+		}
+	}
+}
+
+// Transform of the improvements (added by this mod): the turns the citizens worked the plot since the improvement was built
+int CvPlot::getTransformProgress() const
+{
+	return m_iTransformProgress;
+}
+
+// Transform of the improvements (added by this mod): turns of work left before the improvement transforms, -1 when it never does
+int CvPlot::getTransformTurnsLeft() const
+{
+	int iTurns;
+
+	if (getImprovementType() == NO_IMPROVEMENT)
+	{
+		return -1;
+	}
+
+	iTurns = GC.getGameINLINE().getImprovementTransformTurns(getImprovementType());
+	if (iTurns <= 0)
+	{
+		return -1;
+	}
+
+	return std::max(0, iTurns - getTransformProgress());
+}
+
+// Transform of the improvements (added by this mod): pCity worked the plot this turn (CvCity::doTurn, not in disorder, as the
+// improvement upgrades). The improvement transforms after Transform/iTurns such turns (game speed scaled)
+void CvPlot::doImprovementTransform(CvCity* pCity)
+{
+	int iTurns;
+
+	if (getImprovementType() == NO_IMPROVEMENT)
+	{
+		return;
+	}
+
+	iTurns = GC.getGameINLINE().getImprovementTransformTurns(getImprovementType());
+	if (iTurns <= 0)
+	{
+		return;
+	}
+
+	m_iTransformProgress++;
+	if (m_iTransformProgress >= iTurns)
+	{
+		transformImprovement(pCity);
+	}
+}
+
+// Transform of the improvements (added by this mod): the citizens worked the improvement for Transform/iTurns turns. With
+// bAbsorbBonus the bonus it provides goes from the map to pCity (CvCity::changeAbsorbedBonus). Then, one step each, the first
+// pair of PlotChanges for the plot type, of TerrainChanges for the terrain and of FeatureChanges for the feature apply, in that
+// order (a feature the new terrain cannot have goes before the feature pairs). Last, the improvement becomes NewImprovementType:
+// NONE removes it, the improvement itself stays and counts again from 0. An improvement the changed plot cannot have goes. The
+// owner gets a message when something changed.
+void CvPlot::transformImprovement(CvCity* pCity)
+{
+	ImprovementTypes eImprovement = getImprovementType();
+	ImprovementTypes eNewImprovement;
+	BonusTypes eAbsorbedBonus = NO_BONUS;
+	BonusTypes eBonus;
+	PlotTypes eOldPlotType;
+	TerrainTypes eOldTerrain;
+	FeatureTypes eOldFeature;
+	FeatureTypes eFeatureBefore;
+	FeatureTypes eNewFeature;
+	CvWString szBuffer;
+	bool bLandChanged;
+	int iI;
+
+	if (eImprovement == NO_IMPROVEMENT)
+	{
+		return;
+	}
+
+	CvImprovementInfo& kImprovement = GC.getImprovementInfo(eImprovement);
+
+	// The bonus the improvement provides, as updatePlotGroupBonus: revealed, not obsolete, the trade tech known
+	if (kImprovement.isTransformAbsorbBonus() && pCity != NULL && isOwned())
+	{
+		eBonus = getNonObsoleteBonusType(getTeam());
+		if (eBonus != NO_BONUS && kImprovement.isImprovementBonusTrade(eBonus))
+		{
+			TechTypes eTradeTech = (TechTypes)GC.getBonusInfo(eBonus).getTechCityTrade();
+			if (eTradeTech == NO_TECH || GET_TEAM(getTeam()).isHasTech(eTradeTech))
+			{
+				eAbsorbedBonus = eBonus;
+			}
+		}
+	}
+
+	if (eAbsorbedBonus != NO_BONUS)
+	{
+		setBonusType(NO_BONUS);
+		pCity->changeAbsorbedBonus(eAbsorbedBonus, 1);
+	}
+
+	eOldPlotType = getPlotType();
+	eOldTerrain = getTerrainType();
+	eOldFeature = getFeatureType();
+
+	// PlotChanges (never to water or to a peak: no area to recalculate, no unit to move)
+	for (iI = 0; iI < kImprovement.getNumTransformPlotChanges(); iI++)
+	{
+		if (kImprovement.getTransformPlotChangeFrom(iI) == eOldPlotType)
+		{
+			setPlotType((PlotTypes)kImprovement.getTransformPlotChangeTo(iI), true, true);
+			break;
+		}
+	}
+
+	// TerrainChanges (land terrains only)
+	for (iI = 0; iI < kImprovement.getNumTransformTerrainChanges(); iI++)
+	{
+		if (kImprovement.getTransformTerrainChangeFrom(iI) == eOldTerrain)
+		{
+			setTerrainType((TerrainTypes)kImprovement.getTransformTerrainChangeTo(iI), true, true);
+			break;
+		}
+	}
+
+	// A feature the changed plot cannot have goes (jungle on plains, a flatland feature on hills)
+	if (getFeatureType() != NO_FEATURE)
+	{
+		CvFeatureInfo& kFeature = GC.getFeatureInfo(getFeatureType());
+		if (isPeak() || !kFeature.isTerrain(getTerrainType()) || (kFeature.isRequiresFlatlands() && isHills()))
+		{
+			setFeatureType(NO_FEATURE);
+		}
+	}
+
+	// FeatureChanges: a new feature the plot cannot have does not appear, and the old one stays
+	eFeatureBefore = getFeatureType();
+	for (iI = 0; iI < kImprovement.getNumTransformFeatureChanges(); iI++)
+	{
+		if (kImprovement.getTransformFeatureChangeFrom(iI) == eFeatureBefore)
+		{
+			eNewFeature = (FeatureTypes)kImprovement.getTransformFeatureChangeTo(iI);
+			setFeatureType(NO_FEATURE);
+			if (eNewFeature != NO_FEATURE)
+			{
+				if (canHaveFeature(eNewFeature))
+				{
+					setFeatureType(eNewFeature);
+				}
+				else if (eFeatureBefore != NO_FEATURE)
+				{
+					setFeatureType(eFeatureBefore);
+				}
+			}
+			break;
+		}
+	}
+
+	bLandChanged = (getPlotType() != eOldPlotType || getTerrainType() != eOldTerrain || getFeatureType() != eOldFeature);
+
+	// NewImprovementType, if the changed plot can have it (a lumbermill goes with the forest)
+	eNewImprovement = (ImprovementTypes)kImprovement.getTransformImprovement();
+	if (eNewImprovement != NO_IMPROVEMENT && !canHaveImprovement(eNewImprovement, getTeam()))
+	{
+		eNewImprovement = NO_IMPROVEMENT;
+	}
+	if (eNewImprovement == eImprovement && getImprovementType() == eImprovement)
+	{
+		// setImprovementType counts again only when the improvement changes
+		m_iTransformProgress = 0;
+	}
+	else
+	{
+		setImprovementType(eNewImprovement);
+	}
+
+	if (isOwned())
+	{
+		if (eAbsorbedBonus != NO_BONUS)
+		{
+			szBuffer = gDLL->getText("TXT_KEY_MISC_IMPROVEMENT_TRANSFORM_ABSORB", pCity->getNameKey(), kImprovement.getTextKeyWide(), GC.getBonusInfo(eAbsorbedBonus).getTextKeyWide());
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MINOR_EVENT, GC.getBonusInfo(eAbsorbedBonus).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
+		}
+		else if (getImprovementType() != eImprovement || bLandChanged)
+		{
+			if (getImprovementType() == NO_IMPROVEMENT)
+			{
+				szBuffer = gDLL->getText("TXT_KEY_MISC_IMPROVEMENT_TRANSFORM_REMOVED", kImprovement.getTextKeyWide());
+			}
+			else if (getImprovementType() != eImprovement)
+			{
+				szBuffer = gDLL->getText("TXT_KEY_MISC_IMPROVEMENT_TRANSFORM_CHANGED", kImprovement.getTextKeyWide(), GC.getImprovementInfo(getImprovementType()).getTextKeyWide());
+			}
+			else
+			{
+				szBuffer = gDLL->getText("TXT_KEY_MISC_IMPROVEMENT_TRANSFORM_LAND", kImprovement.getTextKeyWide());
+			}
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MINOR_EVENT, kImprovement.getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
 		}
 	}
 }
@@ -5991,7 +6190,7 @@ void CvPlot::setPlotType(PlotTypes eNewValue, bool bRecalculate, bool bRebuildGr
 			//gDLL->getEngineIFace()->SetDirty(GlobeTexture_DIRTY_BIT, true);
 
 			updateFeatureSymbol();
-			setLayoutDirty(true);
+			recreatePlotBuilder();	// changed by this mod: was setLayoutDirty(true)
 			updateRouteSymbol(false, true);
 			updateRiverSymbol(false, true);
 		}
@@ -6044,6 +6243,7 @@ void CvPlot::setTerrainType(TerrainTypes eNewValue, bool bRecalculate, bool bReb
 			gDLL->getEngineIFace()->RebuildPlot(getX_INLINE(), getY_INLINE(),false,true);
 			//gDLL->getEngineIFace()->SetDirty(MinimapTexture_DIRTY_BIT, true); //minimap does a partial update
 			//gDLL->getEngineIFace()->SetDirty(GlobeTexture_DIRTY_BIT, true);
+			recreatePlotBuilder();	// added by this mod
 		}
 
 		if (GC.getTerrainInfo(getTerrainType()).isWater() != isWater())
@@ -6359,6 +6559,7 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue)
 		}
 
 		setUpgradeProgress(0);
+		m_iTransformProgress = 0;	// Transform of the improvements (added by this mod)
 
 		for (iI = 0; iI < MAX_TEAMS; ++iI)
 		{
@@ -10214,6 +10415,12 @@ void CvPlot::read(FDataStreamBase* pStream)
 	}
 
 	m_units.Read(pStream);
+
+	// uiFlag < 1: saved before Transform of the improvements existed (added by this mod)
+	if (uiFlag > 0)
+	{
+		pStream->Read(&m_iTransformProgress);
+	}
 }
 
 //
@@ -10224,7 +10431,7 @@ void CvPlot::write(FDataStreamBase* pStream)
 {
 	uint iI;
 
-	uint uiFlag=0;
+	uint uiFlag=1;	// 1: m_iTransformProgress (added by this mod)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iX);
@@ -10447,6 +10654,7 @@ void CvPlot::write(FDataStreamBase* pStream)
 	}
 
 	m_units.Write(pStream);
+	pStream->Write(m_iTransformProgress);	// added by this mod
 }
 
 void CvPlot::setLayoutDirty(bool bDirty)
@@ -10484,6 +10692,25 @@ bool CvPlot::updatePlotBuilder()
 	}
 
 	return false;
+}
+
+// The plot builder lays out the improvement and the bonus of the plot (CIV4PlotLSystem.xml) on the ground it was made on.
+// When the plot type or the terrain changes and the ground is rebuilt, a new one: the old one left the improvement at the
+// old height (sunk into hills that rose) and lost the crops of a farm, also when a farm was built there later (added by this
+// mod)
+void CvPlot::recreatePlotBuilder()
+{
+	if (m_pPlotBuilder != NULL)
+	{
+		gDLL->getPlotBuilderIFace()->destroy(m_pPlotBuilder);
+		m_pPlotBuilder = NULL;
+		if (!updatePlotBuilder())
+		{
+			m_bPlotLayoutDirty = false;
+		}
+	}
+
+	setLayoutDirty(true);
 }
 
 bool CvPlot::isLayoutDirty() const

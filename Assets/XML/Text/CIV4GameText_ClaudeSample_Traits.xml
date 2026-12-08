@@ -156,13 +156,22 @@
 		<Japanese>[ICON_BULLET]&#27598;&#12479;&#12540;&#12531;&#22269;&#24235;&#12398;%d1_Percent%%&#12398;[ICON_GOLD]&#12434;&#24471;&#12427;&#65288;&#26368;&#22823;%d2&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TRAIT_FORBIDDEN_CIVICS</Tag>
+		<Tag>TXT_KEY_TRAIT_DISABLED_CIVICS</Tag>
 		<English>[ICON_BULLET]Cannot adopt: </English>
 		<French>[ICON_BULLET]Cannot adopt: </French>
 		<German>[ICON_BULLET]Cannot adopt: </German>
 		<Italian>[ICON_BULLET]Cannot adopt: </Italian>
 		<Spanish>[ICON_BULLET]Cannot adopt: </Spanish>
 		<Japanese>[ICON_BULLET]&#25505;&#29992;&#12391;&#12365;&#12394;&#12356;&#31038;&#20250;&#21046;&#24230;: </Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_DISABLED_TECHS</Tag>
+		<English>[ICON_BULLET]Techs that do not exist (no research, trade or theft; the techs after them do not need them): </English>
+		<French>[ICON_BULLET]Techs that do not exist (no research, trade or theft; the techs after them do not need them): </French>
+		<German>[ICON_BULLET]Techs that do not exist (no research, trade or theft; the techs after them do not need them): </German>
+		<Italian>[ICON_BULLET]Techs that do not exist (no research, trade or theft; the techs after them do not need them): </Italian>
+		<Spanish>[ICON_BULLET]Techs that do not exist (no research, trade or theft; the techs after them do not need them): </Spanish>
+		<Japanese>[ICON_BULLET]&#23384;&#22312;&#12375;&#12394;&#12356;&#25216;&#34899;&#65288;&#30740;&#31350;&#12539;&#20132;&#25563;&#12539;&#31363;&#30423;&#12391;&#12365;&#12378;&#12289;&#24460;&#12398;&#25216;&#34899;&#12398;&#21069;&#25552;&#12395;&#12418;&#12394;&#12425;&#12394;&#12356;&#65289;: </Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_MAINTAIN_FEATURES</Tag>
@@ -2494,5 +2503,14 @@
 		<Italian>[ICON_BULLET]Buildings are not destroyed by nuclear attacks</Italian>
 		<Spanish>[ICON_BULLET]Buildings are not destroyed by nuclear attacks</Spanish>
 		<Japanese>[ICON_BULLET]&#26680;&#25915;&#25731;&#12391;&#24314;&#29289;&#12364;&#30772;&#22730;&#12373;&#12428;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_DISABLED_BUILDS</Tag>
+		<English>[ICON_BULLET]Cannot build: </English>
+		<French>[ICON_BULLET]Cannot build: </French>
+		<German>[ICON_BULLET]Cannot build: </German>
+		<Italian>[ICON_BULLET]Cannot build: </Italian>
+		<Spanish>[ICON_BULLET]Cannot build: </Spanish>
+		<Japanese>[ICON_BULLET]&#20316;&#12428;&#12394;&#12356;&#26045;&#35373;: </Japanese>
 	</TEXT>
 </Civ4GameText>

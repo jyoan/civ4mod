@@ -46,6 +46,9 @@
 	<ElementType name="PrereqOrTraits" content="eltOnly">
 		<element type="TraitType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="DisableTraits" content="eltOnly">
+		<element type="TraitType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="iPopulation" content="textOnly" dt:type="int"/>
 	<ElementType name="CultureLevel" content="textOnly"/>
 	<ElementType name="OrTerrains" content="eltOnly">
@@ -88,6 +91,7 @@
 		<element type="Button" maxOccurs="*"/>
 		<element type="iOrderPriority" minOccurs="0"/>
 		<element type="PrereqOrTraits" minOccurs="0"/>
+		<element type="DisableTraits" minOccurs="0"/>
 		<element type="ReplacedBuild" minOccurs="0"/>
 		<element type="UnitsFromBuild" minOccurs="0"/>
 		<element type="RiverEdge" minOccurs="0"/>

@@ -66,6 +66,7 @@ CvCity::CvCity()
 
 	m_paiNoBonus = NULL;
 	m_paiFreeBonus = NULL;
+	m_paiAbsorbedBonus = NULL;	// added by this mod
 	m_paiNumBonuses = NULL;
 	m_paiNumCorpProducedBonuses = NULL;
 	m_paiProjectProduction = NULL;
@@ -379,6 +380,7 @@ void CvCity::uninit()
 {
 	SAFE_DELETE_ARRAY(m_paiNoBonus);
 	SAFE_DELETE_ARRAY(m_paiFreeBonus);
+	SAFE_DELETE_ARRAY(m_paiAbsorbedBonus);	// added by this mod
 	SAFE_DELETE_ARRAY(m_paiNumBonuses);
 	SAFE_DELETE_ARRAY(m_paiNumCorpProducedBonuses);
 	SAFE_DELETE_ARRAY(m_paiProjectProduction);
@@ -628,12 +630,14 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 		FAssertMsg((0 < GC.getNumBonusInfos()),  "GC.getNumBonusInfos() is not greater than zero but an array is being allocated in CvCity::reset");
 		m_paiNoBonus = new int[GC.getNumBonusInfos()];
 		m_paiFreeBonus = new int[GC.getNumBonusInfos()];
+		m_paiAbsorbedBonus = new int[GC.getNumBonusInfos()];	// added by this mod
 		m_paiNumBonuses = new int[GC.getNumBonusInfos()];
 		m_paiNumCorpProducedBonuses = new int[GC.getNumBonusInfos()];
 		for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
 		{
 			m_paiNoBonus[iI] = 0;
 			m_paiFreeBonus[iI] = 0;
+			m_paiAbsorbedBonus[iI] = 0;
 			m_paiNumBonuses[iI] = 0;
 			m_paiNumCorpProducedBonuses[iI] = 0;
 		}
@@ -1066,6 +1070,7 @@ void CvCity::doTurn()
 					if (pLoopPlot->isBeingWorked())
 					{
 						pLoopPlot->doImprovement();
+						pLoopPlot->doImprovementTransform(this);	// Transform of the improvements (added by this mod)
 					}
 				}
 			}
@@ -10886,6 +10891,28 @@ void CvCity::changeFreeBonus(BonusTypes eIndex, int iChange)
 	}
 }
 
+// Transform of the improvements (added by this mod): bonuses the city absorbed from transformed improvements. They count as free
+// bonuses of the city (so they move with RelocateDirection) and CvPlayer::acquireCity gives them to the new owner.
+int CvCity::getAbsorbedBonus(BonusTypes eIndex) const
+{
+	FAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
+	FAssertMsg(eIndex < GC.getNumBonusInfos(), "eIndex expected to be < GC.getNumBonusInfos()");
+	return m_paiAbsorbedBonus[eIndex];
+}
+
+void CvCity::changeAbsorbedBonus(BonusTypes eIndex, int iChange)
+{
+	FAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
+	FAssertMsg(eIndex < GC.getNumBonusInfos(), "eIndex expected to be < GC.getNumBonusInfos()");
+
+	if (iChange != 0)
+	{
+		m_paiAbsorbedBonus[eIndex] += iChange;
+		FAssert(getAbsorbedBonus(eIndex) >= 0);
+		changeFreeBonus(eIndex, iChange);
+	}
+}
+
 int CvCity::getNumBonuses(BonusTypes eIndex) const
 {
 	FAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
@@ -14658,6 +14685,12 @@ void CvCity::read(FDataStreamBase* pStream)
 		pStream->Read(&m_bAcquiredByConquest);
 	}
 
+	// uiFlag < 10: saved before the absorbed bonuses existed (added by this mod). m_paiFreeBonus holds them too
+	if (uiFlag > 9)
+	{
+		pStream->Read(GC.getNumBonusInfos(), m_paiAbsorbedBonus);
+	}
+
 	// not saved (added by this mod): the wonder in production when the game was saved counts as announced
 	m_eRevealedWonderProduction = getProductionBuilding();
 	if (m_eRevealedWonderProduction != NO_BUILDING && !isWorldWonderClass((BuildingClassTypes)GC.getBuildingInfo(m_eRevealedWonderProduction).getBuildingClassType()))
@@ -14717,7 +14750,7 @@ void CvCity::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag=9;	// 9: fourth ring of city plots, 8: m_eFormerCapitalOwner, m_bAcquiredByConquest, 1: plot radius, 2: m_aiDynamicBuildingYield, 3: m_paiBuildingChangeSpecialist, 4: m_aiAngryYield, m_aiUnhealthyYield, m_aiAngryCommerce, m_aiUnhealthyCommerce, 5: m_iCultureRange, 6: m_eHurriedUnit, m_eHurriedUnitHurry, 7: m_iImprovementProduction (added by this mod)
+	uint uiFlag=10;	// 10: m_paiAbsorbedBonus, 9: fourth ring of city plots, 8: m_eFormerCapitalOwner, m_bAcquiredByConquest, 1: plot radius, 2: m_aiDynamicBuildingYield, 3: m_paiBuildingChangeSpecialist, 4: m_aiAngryYield, m_aiUnhealthyYield, m_aiAngryCommerce, m_aiUnhealthyCommerce, 5: m_iCultureRange, 6: m_eHurriedUnit, m_eHurriedUnitHurry, 7: m_iImprovementProduction (added by this mod)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iID);
@@ -14946,6 +14979,7 @@ void CvCity::write(FDataStreamBase* pStream)
 	pStream->Write(m_iImprovementProduction);
 	pStream->Write(m_eFormerCapitalOwner);
 	pStream->Write(m_bAcquiredByConquest);
+	pStream->Write(GC.getNumBonusInfos(), m_paiAbsorbedBonus);	// added by this mod
 }
 
 

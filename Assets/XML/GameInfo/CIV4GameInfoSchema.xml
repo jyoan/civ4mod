@@ -848,6 +848,7 @@
 		<element type="Button"/>
 		<element type="TechPrereq"/>
 		<element type="PrereqOrTraits" minOccurs="0"/>
+		<element type="DisableTraits" minOccurs="0"/>
 		<element type="FreeTraits" minOccurs="0"/>
 		<element type="iAnarchyLength"/>
 		<element type="Upkeep"/>

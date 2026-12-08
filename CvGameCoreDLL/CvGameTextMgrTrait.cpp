@@ -760,7 +760,9 @@ void CvGameTextMgr::parseTraitTerritoryEffects(CvWStringBuffer& szHelpString, Tr
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_NO_PILLAGE_IN_BORDERS", kTrait.isNoPillageInBorders());
 }
 
-// The part of the trait help for the economy and the rest (interest, culture range, peace anger, ForbiddenCivics, costs, Civ5 abilities) (added by this mod)
+static bool isTypeInList(const std::vector<int>& aiTypes, int iType);
+
+// The part of the trait help for the economy and the rest (interest, culture range, peace anger, disabled civics, costs, Civ5 abilities) (added by this mod)
 void CvGameTextMgr::parseTraitEconomyEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait)
 {
 	CvTraitInfo& kTrait = GC.getTraitInfo(eTrait);
@@ -804,16 +806,29 @@ void CvGameTextMgr::parseTraitEconomyEffects(CvWStringBuffer& szHelpString, Trai
 		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_PEACE_ANGER", getPerMilleText(kTrait.getPeaceAngerPerTurn()).GetCString(), getPerMilleText(kTrait.getPeaceAngerMax()).GetCString(), getPerMilleText(kTrait.getPeaceAngerDecayPerTurn()).GetCString()));
 	}
 
-	// ForbiddenCivics: "Cannot adopt: Slavery, Serfdom" (added by this mod)
+	// DisableTraits of the civics: "Cannot adopt: Slavery, Serfdom" (added by this mod)
 	bool bFirstCivic = true;
 	for (iI = 0; iI < GC.getNumCivicInfos(); iI++)
 	{
-		if (kTrait.isForbiddenCivic(iI))
+		if (isTypeInList(GC.getCivicInfo((CivicTypes)iI).getDisableTraitsVector(), eTrait))
 		{
-			szTempBuffer.Format(L"%s  %s", NEWLINE, gDLL->getText("TXT_KEY_TRAIT_FORBIDDEN_CIVICS").c_str());
+			szTempBuffer.Format(L"%s  %s", NEWLINE, gDLL->getText("TXT_KEY_TRAIT_DISABLED_CIVICS").c_str());
 			szText = getLinkText(GC.getCivicInfo((CivicTypes)iI).getDescription());
 			setListHelp(szHelpString, szTempBuffer.GetCString(), szText.GetCString(), L", ", bFirstCivic);
 			bFirstCivic = false;
+		}
+	}
+
+	// DisableTraits of the techs: "Techs that do not exist: Pottery" (added by this mod)
+	bool bFirstTech = true;
+	for (iI = 0; iI < GC.getNumTechInfos(); iI++)
+	{
+		if (isTypeInList(GC.getTechInfo((TechTypes)iI).getDisableTraitsVector(), eTrait))
+		{
+			szTempBuffer.Format(L"%s  %s", NEWLINE, gDLL->getText("TXT_KEY_TRAIT_DISABLED_TECHS").c_str());
+			szText = getLinkText(GC.getTechInfo((TechTypes)iI).getDescription());
+			setListHelp(szHelpString, szTempBuffer.GetCString(), szText.GetCString(), L", ", bFirstTech);
+			bFirstTech = false;
 		}
 	}
 
@@ -2072,6 +2087,19 @@ void CvGameTextMgr::parseTraitUniqueImprovements(CvWStringBuffer& szHelpString, 
 				szHelpString.append(szTempBuffer);
 				break;
 			}
+		}
+	}
+
+	// DisableTraits of the builds: "Cannot build: Cottage, Forest Preserve" (added by this mod)
+	bool bFirstDisabledBuild = true;
+	for (iI = 0; iI < GC.getNumBuildInfos(); ++iI)
+	{
+		if (isTypeInList(GC.getBuildInfo((BuildTypes)iI).getDisableTraitsVector(), eTrait))
+		{
+			szTempBuffer.Format(L"%s  %s", NEWLINE, gDLL->getText("TXT_KEY_TRAIT_DISABLED_BUILDS").c_str());
+			szText = getLinkText(getBuildResultDescription(GC.getBuildInfo((BuildTypes)iI)));
+			setListHelp(szHelpString, szTempBuffer.GetCString(), szText.GetCString(), L", ", bFirstDisabledBuild);
+			bFirstDisabledBuild = false;
 		}
 	}
 

@@ -273,7 +273,6 @@ m_pabNoObsoleteBuildingClass(NULL),
 m_pabNoObsoleteSpecialBuilding(NULL),
 m_bIgnoreBonusObsolescence(false),
 m_pabNoObsoleteBonus(NULL),
-m_pabForbiddenCivic(NULL),
 m_iFeatureProductionModifier(0),
 m_iAnarchyModifier(0),
 m_iHurryAngerModifier(0),
@@ -344,7 +343,6 @@ CvTraitInfo::~CvTraitInfo()
 	SAFE_DELETE_ARRAY(m_piStartBiasTerrains);
 	SAFE_DELETE_ARRAY(m_piStartBiasFeatures);
 	SAFE_DELETE_ARRAY(m_piStartBiasBonuses);
-	SAFE_DELETE_ARRAY(m_pabForbiddenCivic);
 	SAFE_DELETE_ARRAY(m_pabNoTechCivic);
 	SAFE_DELETE_ARRAY(m_pabNoAnarchyCivic);
 	SAFE_DELETE_ARRAY(m_pabConquestReligionBuilding);
@@ -922,14 +920,6 @@ int CvTraitInfo::getPeaceAngerMax() const
 int CvTraitInfo::getCultureRangeChange() const
 {
 	return m_iCultureRangeChange;
-}
-
-// The player cannot adopt the civic (added by this mod)
-bool CvTraitInfo::isForbiddenCivic(int i) const
-{
-	FAssertMsg(i < GC.getNumCivicInfos(), "Index out of bounds");
-	FAssertMsg(i > -1, "Index out of bounds");
-	return m_pabForbiddenCivic ? m_pabForbiddenCivic[i] : false;
 }
 
 // The culture level new cities start with (NO_CULTURELEVEL: none)
@@ -3438,7 +3428,7 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 	}
 }
 
-// The part of read() for gold interest, peace anger, culture range, ForbiddenCivics and the new cities (added by this mod)
+// The part of read() for gold interest, peace anger, culture range and the new cities (added by this mod)
 void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 {
 	// GoldInterest: iPercent, iMax (0 = no limit)
@@ -3458,8 +3448,6 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 	pXML->GetChildXmlValByName(&m_iCultureRangeChange, "iCultureRangeChange");
-	// Civics are loaded after the traits: readPass3() finds the types
-	readTypeList(pXML, "ForbiddenCivics", m_aszForbiddenCivicTypes);
 	// The culture levels are loaded after the traits: readPass3() finds the type
 	pXML->GetChildXmlValByName(m_szNewCityCultureLevel, "NewCityCultureLevel");
 	pXML->GetChildXmlValByName(&m_iNewCityPopulation, "iNewCityPopulation");
@@ -4704,8 +4692,6 @@ bool CvTraitInfo::readPass3()
 	m_aConditionalFreeTraits = aConditions;
 	m_aszConditionalFreeTraitTypes.clear();
 
-	resolveTypeList("ForbiddenCivics", m_aszForbiddenCivicTypes, GC.getNumCivicInfos(), &m_pabForbiddenCivic);
-	m_aszForbiddenCivicTypes.clear();
 	resolveTypeList("NoTechCivics", m_aszNoTechCivicTypes, GC.getNumCivicInfos(), &m_pabNoTechCivic);
 	m_aszNoTechCivicTypes.clear();
 	resolveTypeList("NoAnarchyCivics", m_aszNoAnarchyCivicTypes, GC.getNumCivicInfos(), &m_pabNoAnarchyCivic);

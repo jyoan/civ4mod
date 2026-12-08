@@ -3447,6 +3447,12 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 					szString.append(gDLL->getText("TXT_KEY_PLOT_WORK_TO_UPGRADE", GC.getImprovementInfo((ImprovementTypes) GC.getImprovementInfo(eImprovement).getImprovementUpgrade()).getTextKeyWide()));
 				}
 			}
+
+			// Transform of the improvements (added by this mod): "(5 turns until it transforms)", for the improvement the plot really has
+			if (eImprovement == pPlot->getImprovementType() && pPlot->getTransformTurnsLeft() >= 0)
+			{
+				szString.append(gDLL->getText("TXT_KEY_PLOT_IMP_TRANSFORM", pPlot->getTransformTurnsLeft()));
+			}
 		}
 
 		if (pPlot->getRevealedRouteType(GC.getGameINLINE().getActiveTeam(), true) != NO_ROUTE)
@@ -3626,6 +3632,27 @@ void CvGameTextMgr::setCityBarHelp(CvWStringBuffer &szString, CvCity* pCity)
 		if (pCity->getNumRealBuilding((BuildingTypes)iI) > 0)
 		{
 			setListHelp(szString, NEWLINE, GC.getBuildingInfo((BuildingTypes)iI).getDescription(), L", ", bFirst);
+			bFirst = false;
+		}
+	}
+
+	// Absorbed bonuses (Transform of the improvements; added by this mod): "Absorbed resources: Wheat, Gold x2"
+	bFirst = true;
+	for (iI = 0; iI < GC.getNumBonusInfos(); ++iI)
+	{
+		if (pCity->getAbsorbedBonus((BonusTypes)iI) > 0)
+		{
+			if (pCity->getAbsorbedBonus((BonusTypes)iI) > 1)
+			{
+				szTempBuffer.Format(L"%s x%d", GC.getBonusInfo((BonusTypes)iI).getDescription(), pCity->getAbsorbedBonus((BonusTypes)iI));
+			}
+			else
+			{
+				szTempBuffer = GC.getBonusInfo((BonusTypes)iI).getDescription();
+			}
+			CvWString szAbsorbedStart;
+			szAbsorbedStart.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_CITY_BAR_ABSORBED_BONUSES").c_str());
+			setListHelp(szString, szAbsorbedStart.GetCString(), szTempBuffer.GetCString(), L", ", bFirst);
 			bFirst = false;
 		}
 	}
@@ -6046,21 +6073,19 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 
 	buildFreeTraitsString(szHelpText, GC.getCivicInfo(eCivic).getFreeTraitsVector());
 
-	// The traits that forbid the civic (ForbiddenCivics; added by this mod): in the game, those of the active player
-	bool bFirstForbiddingTrait = true;
-	for (iI = 0; iI < GC.getNumTraitInfos(); ++iI)
+	// DisableTraits of the civic (added by this mod): in the game, those of the active player
+	bool bFirstDisableTrait = true;
+	for (iI = 0; iI < GC.getCivicInfo(eCivic).getNumDisableTraits(); ++iI)
 	{
-		if (GC.getTraitInfo((TraitTypes)iI).isForbiddenCivic(eCivic))
+		TraitTypes eDisableTrait = (TraitTypes)GC.getCivicInfo(eCivic).getDisableTraits(iI);
+		if (bCivilopediaText || !bPlayerContext || GC.getGameINLINE().getActivePlayer() == NO_PLAYER || GET_PLAYER(GC.getGameINLINE().getActivePlayer()).hasTrait(eDisableTrait))
 		{
-			if (bCivilopediaText || !bPlayerContext || GC.getGameINLINE().getActivePlayer() == NO_PLAYER || GET_PLAYER(GC.getGameINLINE().getActivePlayer()).hasTrait((TraitTypes)iI))
-			{
-				CvWString szForbiddenStart;
-				CvWString szForbiddenTrait;
-				szForbiddenStart.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_CIVIC_FORBIDDEN_TRAITS").c_str());
-				szForbiddenTrait.Format(L"<link=literal>%s</link>", GC.getTraitInfo((TraitTypes)iI).getDescription());
-				setListHelp(szHelpText, szForbiddenStart, szForbiddenTrait, L", ", bFirstForbiddingTrait);
-				bFirstForbiddingTrait = false;
-			}
+			CvWString szDisableStart;
+			CvWString szDisableTrait;
+			szDisableStart.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_CIVIC_DISABLE_TRAITS").c_str());
+			szDisableTrait.Format(L"<link=literal>%s</link>", GC.getTraitInfo(eDisableTrait).getDescription());
+			setListHelp(szHelpText, szDisableStart, szDisableTrait, L", ", bFirstDisableTrait);
+			bFirstDisableTrait = false;
 		}
 	}
 
@@ -6871,6 +6896,26 @@ void CvGameTextMgr::setTechHelp(CvWStringBuffer &szBuffer, TechTypes eTech, bool
 
 	//	FreeTraits (added by this mod)
 	buildFreeTraitsString(szBuffer, GC.getTechInfo(eTech).getFreeTraitsVector());
+
+	//	DisableTraits (added by this mod): "Cannot be obtained with: Nomad"; in the game, the traits of the active player
+	if (GC.getTechInfo(eTech).getNumDisableTraits() > 0)
+	{
+		bool bFirstDisableTrait = true;
+		int iDisableTrait;
+		for (iDisableTrait = 0; iDisableTrait < GC.getTechInfo(eTech).getNumDisableTraits(); iDisableTrait++)
+		{
+			TraitTypes eDisableTrait = (TraitTypes)GC.getTechInfo(eTech).getDisableTraits(iDisableTrait);
+			if (bCivilopediaText || !bPlayerContext || GC.getGameINLINE().getActivePlayer() == NO_PLAYER || GET_PLAYER(GC.getGameINLINE().getActivePlayer()).hasTrait(eDisableTrait))
+			{
+				CvWString szDisableStart;
+				CvWString szDisableTrait;
+				szDisableStart.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_TECH_DISABLE_TRAITS").c_str());
+				szDisableTrait.Format(L"<link=literal>%s</link>", GC.getTraitInfo(eDisableTrait).getDescription());
+				setListHelp(szBuffer, szDisableStart, szDisableTrait, L", ", bFirstDisableTrait);
+				bFirstDisableTrait = false;
+			}
+		}
+	}
 
 	//	Increases feature production...
 	buildFeatureProductionString(szBuffer, eTech, true, bPlayerContext);
@@ -13408,6 +13453,20 @@ void CvGameTextMgr::setUnitCombatHelp(CvWStringBuffer &szBuffer, UnitCombatTypes
 	szBuffer.append(GC.getUnitCombatInfo(eUnitCombat).getDescription());
 }
 
+// Transform/PlotChanges of the improvements (added by this mod): the name of a plot type
+static const char* getTransformPlotTypeKey(PlotTypes ePlotType)
+{
+	switch (ePlotType)
+	{
+	case PLOT_PEAK:
+		return "TXT_KEY_TRANSFORM_PLOT_PEAK";
+	case PLOT_HILLS:
+		return "TXT_KEY_TRANSFORM_PLOT_HILLS";
+	default:
+		return "TXT_KEY_TRANSFORM_PLOT_LAND";
+	}
+}
+
 void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTypes eImprovement, bool bCivilopediaText)
 {
 	CvWString szTempBuffer;
@@ -13534,6 +13593,62 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 		szBuffer.append(gDLL->getText(((info.getCultureRange() > 0) ? "TXT_KEY_IMPROVEMENT_CULTURE" : "TXT_KEY_IMPROVEMENT_CULTURE_PLOT"), info.getCulture(), info.getCultureRange()));
 	}
 
+	// Transform (added by this mod): the turns with the game speed in a game, the XML value before it (the game speed is unknown)
+	if (info.getTransformTurns() > 0)
+	{
+		int iTransformTurns = GC.getGameINLINE().isFinalInitialized() ? GC.getGameINLINE().getImprovementTransformTurns(eImprovement) : info.getTransformTurns();
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_TRANSFORM", iTransformTurns));
+		if (info.isTransformAbsorbBonus())
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_TRANSFORM_ABSORB_BONUS"));
+		}
+		// "When it transforms, Hills become Flat land", one line per pair
+		for (int iPlotChange = 0; iPlotChange < info.getNumTransformPlotChanges(); iPlotChange++)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_TRANSFORM_CHANGE", gDLL->getText(getTransformPlotTypeKey((PlotTypes)info.getTransformPlotChangeFrom(iPlotChange))).GetCString(), gDLL->getText(getTransformPlotTypeKey((PlotTypes)info.getTransformPlotChangeTo(iPlotChange))).GetCString()));
+		}
+		for (int iTerrainChange = 0; iTerrainChange < info.getNumTransformTerrainChanges(); iTerrainChange++)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_TRANSFORM_CHANGE", getLinkText(GC.getTerrainInfo((TerrainTypes)info.getTransformTerrainChangeFrom(iTerrainChange)).getDescription()).GetCString(), getLinkText(GC.getTerrainInfo((TerrainTypes)info.getTransformTerrainChangeTo(iTerrainChange)).getDescription()).GetCString()));
+		}
+		for (int iFeatureChange = 0; iFeatureChange < info.getNumTransformFeatureChanges(); iFeatureChange++)
+		{
+			FeatureTypes eFrom = (FeatureTypes)info.getTransformFeatureChangeFrom(iFeatureChange);
+			FeatureTypes eTo = (FeatureTypes)info.getTransformFeatureChangeTo(iFeatureChange);
+			szBuffer.append(NEWLINE);
+			if (eFrom == NO_FEATURE)
+			{
+				szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_TRANSFORM_ADD", getLinkText(GC.getFeatureInfo(eTo).getDescription()).GetCString()));
+			}
+			else if (eTo == NO_FEATURE)
+			{
+				szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_TRANSFORM_REMOVE", getLinkText(GC.getFeatureInfo(eFrom).getDescription()).GetCString()));
+			}
+			else
+			{
+				szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_TRANSFORM_CHANGE", getLinkText(GC.getFeatureInfo(eFrom).getDescription()).GetCString(), getLinkText(GC.getFeatureInfo(eTo).getDescription()).GetCString()));
+			}
+		}
+		// NewImprovementType: NONE removes the improvement, the improvement itself stays for another round
+		szBuffer.append(NEWLINE);
+		if (info.getTransformImprovement() == NO_IMPROVEMENT)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_TRANSFORM_REMOVE_SELF"));
+		}
+		else if (info.getTransformImprovement() == eImprovement)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_TRANSFORM_REPEAT"));
+		}
+		else
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_TRANSFORM_NEW_IMPROVEMENT", getLinkText(GC.getImprovementInfo((ImprovementTypes)info.getTransformImprovement()).getDescription()).GetCString()));
+		}
+	}
+
 	// ReplacedImprovement and the PrereqOrTraits of its build (added by this mod)
 	// iUniqueChance, bImpassable (added by this mod)
 	if (info.getUniqueChance() > 0)
@@ -13572,6 +13687,28 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 		if (GC.getBuildInfo((BuildTypes)iBuild).getImprovement() == eImprovement && GC.getBuildInfo((BuildTypes)iBuild).getNumPrereqOrTraits() > 0)
 		{
 			buildPrereqOrTraitsString(szBuffer, GC.getBuildInfo((BuildTypes)iBuild).getPrereqOrTraitsVector());
+			break;
+		}
+	}
+
+	// DisableTraits of the builds (added by this mod): "Cannot be built with: Nomad"
+	for (int iDisabledBuild = 0; iDisabledBuild < GC.getNumBuildInfos(); iDisabledBuild++)
+	{
+		const CvBuildInfo& kDisabledBuild = GC.getBuildInfo((BuildTypes)iDisabledBuild);
+		if (kDisabledBuild.getImprovement() == eImprovement && kDisabledBuild.getNumDisableTraits() > 0)
+		{
+			CvWString szDisableTraits;
+			for (int iDisableTrait = 0; iDisableTrait < kDisabledBuild.getNumDisableTraits(); iDisableTrait++)
+			{
+				if (!szDisableTraits.empty())
+				{
+					szDisableTraits += L", ";
+				}
+				szDisableTraits += getLinkText(GC.getTraitInfo((TraitTypes)kDisabledBuild.getDisableTraits(iDisableTrait)).getDescription());
+			}
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_BUILD_DISABLE_TRAITS"));
+			szBuffer.append(szDisableTraits);
 			break;
 		}
 	}

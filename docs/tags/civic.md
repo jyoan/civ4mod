@@ -288,3 +288,34 @@
   - `AI_projectValue` は 0 のままなので、ほかのプロジェクトの選び方からは選ばれない。
 - キャッシュなし。
 - Python: `CvProjectInfo.getRelocateDirection()`、`CyCity.canRelocate(eDirection)`・`relocate(eDirection)`（全マシンで呼ぶ）。
+
+### `CivicInfo/DisableTraits`
+
+- ファイル: `CIV4CivicInfos.xml`
+- 2026-12-08。それまでの志向の `ForbiddenCivics` を、禁止される側に書く形にした（諜報任務の `DisableTraits` と同じ形。`PrereqOrTraits` と対になる）。
+- `<TraitType>` を何個でも書ける。どれかの志向を持つプレイヤーは、その社会制度を採用できない（ex 氏の CivGoldEmpires の機巧志向「奴隷制採用不可」。ある区分を 1 つに固定するなら、その区分のほかの社会制度にすべて書く）。
+- `CvPlayer::canDoCivics`（`PrereqOrTraits` の後）で判定し、社会制度の画面では採用できない社会制度として出る。技術の一覧の `canDoCivicByTraits` も同じ。
+- 技術を得たときの採用のポップアップは出ない（`canRevolution` の修正。`misc.md` の「BtS 本体の修正」）。
+- ゲームの途中でその志向を得たときは、BtS の `verifyCivics` がターンの初めに、その区分で採用できる最初の社会制度に無政府期間なしで変える（採用できるものがなければそのまま）。
+- 初期の社会制度は止めない。
+- 説明文: 社会制度に `TXT_KEY_CIVIC_DISABLE_TRAITS`（「次の志向を持つと採用できない: 検証用志向（遊牧）」。ペディアではすべての志向、ゲーム中は自分の志向だけ）、志向に `TXT_KEY_TRAIT_DISABLED_CIVICS`（「採用できない社会制度: 検証用社会制度（鎖国）」。社会制度の一覧から作る）。
+- 志向は社会制度より先に読み込まれるので `read` で番号に変える。キャッシュの `uiFlag` 11。
+- 判定は `CvPlayer::hasDisableTrait`（作業・諜報任務と共通）。
+- Python は `CvCivicInfo.getNumDisableTraits()` / `getDisableTraits(i)`
+
+### `TechInfo/DisableTraits`
+
+- ファイル: `CIV4TechInfos.xml`
+- 2026-12-08（遊牧民の文明）。`<TraitType>` を何個でも書ける。
+- どれかの志向を持つプレイヤーのチームでは、その技術は存在しないものとして扱う（`CvTeam::isTechDisabled`）。
+  - 研究・交換・窃盗ができない。小屋・偉人の発見・無料の技術・イベントでも得られない（本体の文明の `DisableTechs` と同じ `CvPlayer::canEverResearch` で止める）。
+  - チームが得ることもない（`CvTeam::setHasTech` で止める。開始時の技術、チームの仲間の研究、永久同盟・属国による技術の共有も）。
+  - 後の技術の前提にならない。`AndPreReqs` からは外し、`OrPreReqs` では無いものとして扱う（すべて無効なら OR の条件なし）。研究の予約（`pushResearch`）と道のりの計算（`findPathLength`）も同じ。
+  - その技術を前提とするユニット・建物・作業などは作れないまま（前提を飛ばすのは技術どうしだけ）。技術で陳腐化する建物は陳腐化しない。
+- 志向を得る前から持っていた技術は失わない。
+- チーム単位なので、同じチームのほかのプレイヤーもその技術を研究できない。
+- 技術ツリーの画面の前提の矢印はそのまま出る（研究できない技術として表示される）。
+- 説明文: 技術に `TXT_KEY_TECH_DISABLE_TRAITS`（「次の志向を持つと存在しない（研究・交換・窃盗できない）: 検証用志向（遊牧）」。ペディアではすべての志向、ゲーム中は自分の志向だけ）、志向に `TXT_KEY_TRAIT_DISABLED_TECHS`（「存在しない技術（研究・交換・窃盗できず、後の技術の前提にもならない）: 検証用技術（定住）」）。
+- 技術は志向より先に読み込まれるので、名前のまま持ち `readPass3` で番号に変える（`FreeTraits` と同じ）。キャッシュの `uiFlag` 3。
+- 判定は `CvPlayer::hasDisableTrait`（社会制度・作業・諜報任務と共通）。
+- Python は `CvTechInfo.getNumDisableTraits()` / `getDisableTraits(i)`
