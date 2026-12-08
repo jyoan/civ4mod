@@ -143,6 +143,8 @@ void CyPlotPythonInterface1(python::class_<CyPlot>& x)
 
 		.def("getUpgradeProgress", &CyPlot::getUpgradeProgress, "int ()")
 		.def("getUpgradeTimeLeft", &CyPlot::getUpgradeTimeLeft, "int (int /*ImprovementTypes*/ eImprovement, int /*PlayerTypes*/ ePlayer)")
+		.def("getTransformProgress", &CyPlot::getTransformProgress, "int () - turns the citizens worked the plot since the improvement was built (Transform of the improvements, added by this mod)")
+		.def("getTransformTurnsLeft", &CyPlot::getTransformTurnsLeft, "int () - turns of work before the improvement transforms, -1 if it never does (added by this mod)")
 
 		.def("setUpgradeProgress", &CyPlot::setUpgradeProgress, "void (int iNewValue)")
 		.def("changeUpgradeProgress", &CyPlot::changeUpgradeProgress, "void (int iChange)")

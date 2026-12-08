@@ -1,163 +1,4 @@
-# 施設・社会制度・資源・イベントのタグ
-
-## 施設・作業
-
-### `ImprovementInfo/AdjacentPeakYieldChanges`
-
-- ファイル: `CIV4ImprovementInfos.xml`
-- 隣接する山岳のタイル 1 つにつき、施設の産出に加算（Civ5 のインカの棚田）。
-- 隣接は 8 方向（`CvPlot::getNumAdjacentPeaks`）。
-- `CvPlot::calculateImprovementYieldChange` で足すので、作業の説明の予測にも含まれる。
-- 山岳はゲーム中ふつう変わらないので、隣のタイルが山岳に変わっても（ワールドビルダーなど）そのタイルの産出が計算し直されるまで反映されない。
-- 説明文は施設の説明に「+1[食料] (隣接する山岳1つにつき)」（`TXT_KEY_MISC_PER_ADJACENT_PEAK`）。
-- キャッシュの形式: `CvImprovementInfo` `uiFlag=1`。
-- 施設の XML と Schema（`Terrain/CIV4ImprovementInfos.xml`・`CIV4TerrainSchema.xml`）はこのために Mod に追加した
-
-### `ImprovementInfo/AdjacentImprovementYieldChanges`、`AdjacentFeatureYieldChanges`
-
-- ファイル: `CIV4ImprovementInfos.xml`
-- 隣接するタイル（8 方向）1 つにつき、施設の産出に加算（Civ6 の隣接ボーナス）。
-- `<AdjacentImprovementYieldChange>`（`ImprovementType` + `Yields`）・`<AdjacentFeatureYieldChange>`（`FeatureType` + `Yields`）を何個でも書ける。
-- 施設は、書いた施設とその上位の施設（コテージなら集落・村・町）を数えるので、同じ系統は一番下の施設だけを書く（両方書くと両方足される）。
-- 自分と同じ施設も書ける（並べるほど強くなる）。
-- 隣接するタイルの持ち主は問わない。
-- `CvPlot::calculateImprovementYieldChange` で足すので、作業の説明の予測にも含まれる。
-- 施設か地形の特徴が変わると、周りの施設の産出を計算し直す（`CvPlot::updateAdjacentImprovementYields`）。
-- 施設が後ろの施設を参照できるように `readPass2` で読む。
-- 説明文は施設の説明とペディアに「(隣接する○○ 1つにつき)」。
-- キャッシュの形式: `CvImprovementInfo` `uiFlag=5`
-
-### `ImprovementInfo/iUniqueRange`、`iMaxPerCity`、`iMaxPerPlayer`
-
-- ファイル: `CIV4ImprovementInfos.xml`
-- 施設の数の制限（`iUniqueRange` は C2C と同じ名前）。
-- どれも同じ系統（最終的な上位の施設が同じ。コテージと集落など）を数え、作業を始めるときと作業中の毎ターンに確かめる（`CvPlot::canBuild` の `bTestVisible` でないとき。`CvPlot::getImprovementLimit`）。
-- 作業のボタンは表示されたまま押せなくなり、ボタンの説明に理由が赤字で出る。
-- 施設の上位への成長は制限しない。
-- `iUniqueRange`: 同じ系統の施設からこの距離以内には作れない（`plotDistance`。1 なら隣接 8 タイル）。
-- `iMaxPerCity`: そのタイルを働かせられる自分の各都市の都市圏に、同じ系統の施設がこの数あると作れない（重なった都市圏では、どの都市にも空きが要る）。
-- `iMaxPerPlayer`: 自国の領土（`CvPlayer::getImprovementCount`。自分が持つタイル）に同じ系統の施設がこの数あると作れない（領土の外の施設は数えない）。
-- 0 は制限なし
-
-### `ImprovementInfo/iRange`、`iHealRateChange`、`iRangeDefenseModifier`
-
-- ファイル: `CIV4ImprovementInfos.xml`
-- 範囲内のユニットへの効果（FFH2 と同じ名前。FFH2 の `iHealRateChange` は施設の上のユニットだけだが、この Mod は `iRange` の範囲に広げた）。
-- 施設のタイルから `iRange`（`plotDistance`。0 なら施設のタイルだけ）以内にいる、**施設のタイルを持つチーム**のユニットの回復（% / ターン。`CvUnit::healRate`）と防御（%。`CvPlot::defenseModifier` に足すので、戦闘のオッズとタイルの説明では地形の防御に含まれ、防御ボーナスを受けないユニットには効かない）。
-- 施設の上に敵のユニットがいる間は効かない。
-- 複数の施設の効果は重ならず、いちばん大きい値だけ（正の値だけ）。
-- 領土の外の施設（持ち主がいない）は効かない。
-- 効果を持つ施設がなければ周りを探さない（`getMaxImprovementRange`）。
-- `CvPlot::getImprovementRangeValue`。
-- キャッシュの形式: `CvImprovementInfo` `uiFlag=6`
-
-### `ImprovementInfo/iPlotVisibilityChange`
-
-- ファイル: `CIV4ImprovementInfos.xml`
-- 施設のタイルの持ち主は、そのタイルから `PLOT_VISIBILITY_RANGE`（1）+ この値のタイルまで見える（見張り台・烽燧台）。
-- ユニットは要らない。
-- FFH2・C2C の `iVisibilityChange`（施設の上にいるユニットの視界）とは別物で、ユニットの視界はユニットが動くたびに計算するため、ユニットがいる間に施設が変わると視界の数がずれる。
-- こちらはタイルの持ち主の視界（`CvPlot::getOwnerVisibilityRange`）に足し、持ち主が変わるとき（`setOwner`）、施設が変わるとき（`setImprovementType`）、地形の特徴が変わるとき（`updateSeeFromSight` の範囲を最大の値まで広げた）に同じ範囲で足し引きする。
-- **ゲームの途中でこの値を変えると、すでにある施設の視界の数がずれる**（新しいゲームで確かめる）
-
-### `ImprovementInfo/iCulture`、`iCultureRange`
-
-- ファイル: `CIV4ImprovementInfos.xml`
-- 施設の文化と国境（名前は C2C と同じ。C2C は文化の仕組みごと作り変えているので、作りは別物）。
-- 施設のタイルの持ち主は、毎ターン、そこから `iCultureRange`（`plotDistance`。0 なら施設のタイルだけ）以内の各タイルに `iCulture` の文化を得る（`CvPlot::doImprovementCulture`。`CvPlot::doTurn` から。他国のタイルにも入るので、他国の国境を押し返す）。
-- BtS はタイルの持ち主を「文化が一番多く、そのタイルを都市の文化圏に含む文明」で決めるので、その範囲を持ち主の文化圏の範囲内として扱う（`CvPlot::isWithinCultureRange` → `isImprovementCultureRange`）。
-- これで、都市の文化圏の外にも国境が広がる。
-- **自国の領土の施設だけ**（持ち主のいないタイルの施設は何もしない。領土の外に建てて国境を主張する仕組みは、後で FFH2 の集落として作る予定）。
-- 施設のタイルの持ち主が変わると、範囲も新しい持ち主のものになる（周りのタイルは次のターンの文化で決め直される）。
-- 施設がなくなると、その範囲のタイルの持ち主をすぐ決め直す（`setImprovementType`）。
-- セーブする値はない。
-- `iCulture` が 0 なら `iCultureRange` も働かない。
-- キャッシュの形式: `CvImprovementInfo` `uiFlag=7`
-
-### `ImprovementInfo/bMakesPassable`、`iPassageMoveCost`
-
-- ファイル: `CIV4ImprovementInfos.xml`
-- 山岳など通れないタイルに作れて、陸上ユニットがその上を通れるようになる施設（Civ6 のインカのトンネル）。
-- 作れる地形は `TerrainMakesValids`（山岳は `TERRAIN_PEAK`）で書く。
-- 通れる相手は国境のふつうのルールのとおり。
-- `iPassageMoveCost` は追加の移動コスト（ユニットの移動力まで）。
-- 道路を引けて、交易路や資源もつながる（`isTradeNetworkImpassable`）。
-- `isImpassable()` は true のままなので、都市は建てられず、タイルの産出も 0 のまま。
-- 作る前の山岳には、その施設を作れる労働者だけが入れる（`CvUnit::canEnterImpassablePlot`）。
-- そのため、作れる範囲の山岳は労働者の経路にも使われる。
-- 略奪されると通れなくなる（上にいるユニットは出られる）。
-- 完成した施設の上では、昇進の `Movement/ImpassablePlotPassages` のダメージを受けず、移動コストも `iPassageMoveCost` だけになる。
-- 説明文は `TXT_KEY_IMPROVEMENT_MAKES_PASSABLE`・`TXT_KEY_IMPROVEMENT_PASSAGE_MOVE_COST`。
-- **水上の施設（`bWater` 1）にも使える**（Civ6 のオランダのポルダー）。
-- 湖と沿岸は `TERRAIN_COAST`。
-- 陸上ユニットがそのタイルを歩け、上陸のペナルティもない。
-- 市民は `isWaterWork` なしで働け、封鎖の影響も受けない。
-- 作る前の水上タイルには、作れる労働者が**陸から**だけ入れる（海を歩けないように）。
-- 略奪されると、上の陸上ユニットは近くの陸へ移る（`verifyUnitValidPlot`）。
-- タイルは水のままなので、船も通れる
-
-### `ImprovementInfo/iUniqueChance`、`PrereqOrTraits`、`bImpassable`
-
-- ファイル: `CIV4ImprovementInfos.xml`
-- 世界に 1 つだけの名所（FFH2 の旧所名跡、Civ5 の自然遺産）。
-- `iUniqueChance` は地図の生成時に 1 つ置かれる確率 %（100 なら必ず）。
-- FFH2 の `bUnique` は全施設で共通の確率だが、施設ごとに書ける形にした。
-- `PrereqOrTraits`（2026-11-29）: どれかの志向を持つ文明・指導者がゲームにいるときだけ置く（資源の `PrereqOrTraits` と同じ判定 `CvGame::isTraitListInGame`。地図は文明より先に作られるので、プレイヤーの枠の文明と指導者で調べる。ランダムの枠は「いる」とみなす）。確率の判定のあとで調べるので、ほかの施設の地図の乱数は変わらない。検証用の名所が検証用文明のいないゲーム（better_trait_mod など）に出ないようにするため。キャッシュの `uiFlag` 8
-- 配置は `CvMapGenerator::addUniqueImprovements`（`addGoodies` の直後なので再生成にも効く。シナリオの地図は通らない）。
-- 候補は資源と施設がなく、隣接タイルにも施設がなく、`canHaveImprovement` が通るタイルで、そこからランダムに選ぶ。
-- 置くと地形の特徴を消す。
-- 地図には名前の看板を立てる（`CvEventManager.onImprovementBuilt` の `CyEngine().addSign`。FFH2 と同じで、`addLandmark` は日本語が化ける）。
-- 山岳に置くなら `TerrainMakesValids` に `TERRAIN_PEAK`。
-- 略奪や上書きを防ぐには BtS の `bPermanent` も書く。
-- 都市は建てられない（`canFound`）。
-- `bImpassable` はそのタイルを通れなくする（`CvPlot::isImpassable`。都市圏にあれば働ける）。
-- タイルの産出は `YieldChanges`。
-- 説明文は `TXT_KEY_IMPROVEMENT_UNIQUE`・`TXT_KEY_IMPROVEMENT_IMPASSABLE`
-
-### `BuildInfo/PrereqOrTraits`・`ReplacedBuild`・`UnitsFromBuild`、`ImprovementInfo/ReplacedImprovement`
-
-- ファイル: `CIV4BuildInfos.xml` / `CIV4ImprovementInfos.xml`
-- 固有の施設（道路などの作業も同じ）。
-- **新規**: 施設と作業を足し、作業に `PrereqOrTraits`（どれか 1 つの志向を持つプレイヤーだけ作業できる。`CvPlayer::canBuildByTraits`）を書く。
-- **置換**: さらに作業に `ReplacedBuild`（例: `BUILD_FARM`）を書くと、その志向を持つプレイヤーには元の作業が出なくなる。
-- 志向のない `ReplacedBuild` は全員の作業を置き換える。
-- 置き換える作業の前提技術が元より遅くても、元の作業は志向を持つ時点で消える（固有ユニットと同じ考え方）。
-- `ReplacedBuild` と `UnitsFromBuild` は**そのファイルで先に書かれた作業**だけを書ける。
-- `UnitsFromBuild`（例: `BUILD_FARM`）: その作業ができるユニットは、この作業もできる（`CvUnitInfo::read`。`ReplacedBuild` も同じ）。
-- 労働者などの `Builds` を書き換えなくてよい。
-- `ReplacedImprovement`（施設の側）: 元の施設への、社会制度と志向の `ImprovementYieldChanges`、建物の `ImprovementFreeSpecialists` を受ける（`CvPlot::calculateImprovementYieldChange`、`CvCity::getImprovementFreeSpecialists`）。
-- イベントの `ImprovementsRequired` と建物の `CityPrereqs/OrImprovements` では元の施設として数える（`CvPlot::isImprovementOrReplacing`）。
-- 施設自身の数値は引き継がないので、元の施設の項目を複製して書く（`TechYieldChanges` も施設の項目なので複製する）。
-- 1 段だけで、連鎖はしない。
-- **作業と施設の置換は別のタグ**（作業の置換だけ書くと元の施設の社会制度の効果は受けない）。
-- すでにあるタイルはそのまま: 元の施設は残り（作業で上書きできる）、固有の施設を占領した相手も使える（作り直しはできない）。
-- 志向を得た・失ったときも同じ。
-- AI は `canBuild` で判定するので、作業できるものから選ぶ。
-- 説明文: 志向に `TXT_KEY_TRAIT_UNIQUE_IMPROVEMENT` / `_REPLACES`、施設に `TXT_KEY_IMPROVEMENT_REPLACES` と前提の志向。
-- ゲーム中の説明文（ユニット、技術、タイルの資源）と技術ツリーは、操作中のプレイヤーの作業だけを出す。
-- 技術ツリーは志向の組み合わせが変わると開いたときに作り直す（`CvTechChooser.getTraitKey`）。
-- キャッシュの形式: `CvImprovementInfo` `uiFlag=2`（`CvBuildInfo` にストリーム版はない）。
-- Python は `CyPlayer.canBuildByTraits(iBuild)`、`CvBuildInfo.getNumPrereqOrTraits()` / `getPrereqOrTraits(i)` / `getReplacedBuild()` / `getUnitsFromBuild()`、`CvImprovementInfo.getReplacedImprovement()`
-
-### `BuildInfo/RiverEdge`・`RiverFeature`・`iMaxPlotRiverEdges`
-
-- ファイル: `CIV4BuildInfos.xml`
-- 川（運河）を掘る作業。完成すると、労働者のいるタイルの `RiverEdge` の辺（`DIRECTION_NORTH`・`_EAST`・`_SOUTH`・`_WEST`）に川ができる（`CvPlot::digRiver`）。施設ではないので、農地などと両立する。
-- 作業できる条件（`CvPlot::canDigRiver`。満たさない作業はボタンを出さない。前提技術がまだなら、ほかの作業と同じく灰色で出る）:
-  - 辺の両側が陸のタイルで、まだ川がない
-  - 両側とも作業するプレイヤーのチームの領土
-  - 辺の両端（角）のどちらかが、既存の川の辺か湖に接している（海は数えない）
-  - `iMaxPlotRiverEdges`（0 は制限なし）: 掘ったあとに、両側のどちらのタイルも川の辺がこの数を超えない（自然の川も数える）。3 にすると、どのタイルも 1 辺は渡河なしで攻められる（都市を堀で囲めない。空き地を囲んでから都市を建てることもできない）。もともと自然の川で囲まれたタイルはそのまま
-- 流れの向き: 湖のある角、なければ川が流れ出る（か海に達する）角、なければ川のある角に向かう。両端とも同じなら北か西の角。
-- `RiverFeature`（例: `FEATURE_FLOOD_PLAINS`）: 辺の両側のタイルのうち、そのチームの領土で、地形の特徴がなく、その特徴を置ける（`canHaveFeature`。氾濫原なら平地の砂漠）タイルに置く。施設が両立しなくなるタイルには置かない。
-- 掘ったあと: 灌漑（`CvMap::updateIrrigated`）、近くの都市の真水の健康、交易網（`CvGame::updatePlotGroups`）を更新する。渡河の攻撃の不利、川の商業、川を上る船（`Movement/bRiverNavigation`）も自然の川と同じ。
-- 4 方向は 4 つの作業として書く。労働者に持たせるには `UnitsFromBuild`（例: `BUILD_ROAD`）、使える文明を絞るには `PrereqOrTraits` を使う。
-- ボタンの説明に「この辺に川を掘る」と `RiverFeature` の行を足した（`CvDLLWidgetData`。`TXT_KEY_ACTION_DIG_RIVER`・`_FEATURE`）。
-- 志向の説明文は「固有の施設」ではなく、4 方向をまとめて「（技術）で、労働者が自国の領土で川を掘れる（川か湖から）」の 1 行（`CvGameTextMgrTrait.cpp`。`TXT_KEY_TRAIT_DIG_RIVER`・`_TECH`）。
-- 作業の進み具合は辺ごとに 1 つ: 南・東の辺の作業は、隣のタイルの北・西の作業として保存する（`CvPlot::getRiverEdgeOtherBuild`。`RiverEdge` が反対向きで、`RiverFeature`・`iMaxPlotRiverEdges`・`iTime`・`PrereqTech` が同じ作業）。両側の労働者の作業が合算され、残りターン数にも両側の労働者が入る。強制労働もそのまま効く。既存のセーブで南・東の作業が途中だった分は 0 に戻る
-- AI の労働者は都市の改善のあと、道より前に掘る（`CvUnitAI::AI_digRiverTerritory`）。価値は辺の両側の都市圏のタイルで、`RiverFeature` が置かれる（川があるものとして `canHaveFeature`）、真水で農場を作れるようになる平地、真水を得る都市、川の産出（重みは食料 3・生産 2・商業 1、働いているタイルは 2 倍）。川の商業だけの辺は掘らない。掘ると新しく掘れるようになる辺の価値の半分も足す（湖から伸ばす）
-- キャッシュ: `CvBuildInfo` にストリーム版はない。
-- Python は `CvBuildInfo.getRiverEdge()` / `getRiverFeature()` / `getMaxPlotRiverEdges()`、`CyPlot.isRiverEdge(iDirection)`
+# 社会制度・専門家・資源・イベント・生産の種類・プロジェクトのタグ
 
 ## 社会制度・資源・イベント
 
@@ -397,3 +238,84 @@
 - 説明文 `TXT_KEY_CIVIC_CLOSED_BORDERS`・`TXT_KEY_CIVIC_HIDDEN_TERRITORY`。
 - キャッシュの形式: `CvCivicInfo` `uiFlag=10`。
 - Python: `CvCivicInfo.isClosedBorders()`・`isHiddenTerritory()`
+
+### `ProjectInfo/RelocateDirection`
+
+- ファイル: `CIV4ProjectInfo.xml`
+- 2026-12-07（遊牧民の文明の、移動する都市の案）。
+- 値は `DIRECTION_NORTH`〜`DIRECTION_NORTHWEST`（`GlobalTypes.xml` の 8 方向）。省略すると普通のプロジェクト。
+- 完成すると、作った都市がその方向へ 1 タイル移る（`CvCity::relocate`。`CvCityRelocate.cpp`）。
+- 同じ `CvCity` のまま座標を書き換える。`kill` / `init` を通さないので、都市のデータはすべて残る。
+  - 人口・蓄積した食料・偉人ポイント・文化・建造物・定住偉人・生産・都市番号など。
+- 廃墟、都市を失ったイベント、新しい都市名、宮殿の移動、反乱は起きない。
+- 移転先の条件（`CvCity::canRelocate`）。満たさない方向は生産の一覧に出さない:
+  - 陸のタイルで、同じ大陸（area）。水上に都市を置ける設定でも海へは移れない。
+  - 見えている敵のユニットがいない。
+  - 都市の建設と同じ判定（`CvPlayer::canFoundPlot`）: 地形、地形の特徴の `bNoCity`、名所、他国の領土、`cannotFoundCity`。
+  - 都市間の距離は持ち主の `getMinCityRange()`（志向の `iMinCityRangeChange` を含む）で判定する。
+  - 移る都市自身は距離に数えない。ほかの文明の志向は見ない（都市の建設と同じ）。
+  - 都市の数の上限（一都市チャレンジ、`iMaxCities`）は見ない。
+- `CvPlayer::canFound` を、都市の数の判定と `canFoundPlot`（タイルの判定）に分けた。
+- 建設中に条件が崩れると、BtS の通常の仕組みでキューから外れる（ハンマーは残る）。
+- 完成時にもう一度確かめ、だめなら移らずに `TXT_KEY_MISC_CITY_RELOCATE_FAILED` を出す。
+- 移転先は都市の建設と同じに整える:
+  - 文化 `FREE_CITY_CULTURE` と隣のタイルの文化、地形の特徴の除去（`citiesDestroyFeatures`）、施設の消滅、道路。
+- 元のタイルは廃墟にしない。道路は残る。氾濫原は戻す（`kill` と同じ）。
+- 文化範囲は新しいタイルの周りで数えてから元のタイルの周りで外す（両方の範囲に入るタイルの持ち主が途中で変わらない）。
+- タイルの文化は動かさない。旧地のまわりの国境は、新しい文化範囲から外れたところだけ縮む。
+- 都市にいたチームのユニットは、グループのまま一緒に移る（積み荷も）。
+- 移れないユニット（内陸へ移ったときの船など）と他のチームのユニットは `verifyUnitValidPlot` が動かす。
+- 都市の視界（属国の宗主国、諜報）は `CvPlot::updateSight` で新しいタイルへ移す。
+- 軍隊による幸福のユニット数は、移転先にいたユニットと移ってきたユニットで数え直す。
+- 働くタイルは選び直す（`AI_assignWorkingPlots`）。
+- 計算し直すもの: 真水と地形の特徴の健康・幸福、電力、維持費（首都からの距離）、交易路、`NearbyCityCommerce`、交易網。
+- 3D の都市はエンティティを作り直す（コンストラクタと `setupGraphical` と同じ手順）。
+- プロジェクトの通常の処理はしない:
+  - `projectBuilt` イベント（ムービーのポップアップ）、チームのプロジェクト数、全プレイヤーへの完成の通知。
+- 志向の `PyOnProjectBuilt` は呼ぶ（移動に効果を付けられる）。
+- 持ち主へのメッセージ `TXT_KEY_MISC_CITY_RELOCATED`（「X が北へ移動しました。」）。
+- 元のタイルか移転先が見えているほかのプレイヤーには `TXT_KEY_MISC_CITY_RELOCATED_OTHER`（「日本の都市京都が北へ移動しました。」）。
+- 作れる文明は `PrereqOrTraits` で決める。何度でも作れるように `iMaxTeamInstances` と `iMaxGlobalInstances` を -1 にする。
+- 説明文に「都市を北へ 1 タイル移す」（`TXT_KEY_PROJECT_RELOCATE_CITY`）。
+- 都市の中では、移転先の地形と、失われる地形の特徴・施設も出す（`TXT_KEY_PROJECT_RELOCATE_PLOT`・`_LOSES`）。
+- AI（`CvCityAI::AI_chooseRelocateProject`）は生産を選ぶとき、最初の防衛ユニットと労働者のあと、危険がなければ移動を考える:
+  - 作れる方向ごとに移転先の価値（`AI_relocateSiteValue`）を求め、今の位置より 20 点以上高い最善の方向を作る（固定の差。2 つの位置はタイルの大半が同じなので、全体の % で比べると厳しすぎる。差があるので行ったり来たりしない）。食料 1 の差が 12 点。
+  - 価値は、働かせる見込みのタイル（人口 + 2、最低 3）の産出（食料 3・生産 2・商業 1）と資源。
+  - ほかの自分の都市と共有するタイルは半分、他国のタイルと都市のタイルは数えない。今いるタイルは移動後の素の産出で数える。
+  - 中心のタイル: 地形の特徴を除いた産出、真水 +24（草原 1 つ分）、海沿い +16、丘 +12、資源 +8。移転先で壊れる施設の産出の分を引く。
+  - 移転先の 2 タイル以内に敵がいる方向と、完成まで 10 ターン（ゲーム速度で変わる）を超える方向は選ばない。
+  - 人間の都市の自動生産（総督）は移動を選ばない。
+  - `AI_projectValue` は 0 のままなので、ほかのプロジェクトの選び方からは選ばれない。
+- キャッシュなし。
+- Python: `CvProjectInfo.getRelocateDirection()`、`CyCity.canRelocate(eDirection)`・`relocate(eDirection)`（全マシンで呼ぶ）。
+
+### `CivicInfo/DisableTraits`
+
+- ファイル: `CIV4CivicInfos.xml`
+- 2026-12-08。それまでの志向の `ForbiddenCivics` を、禁止される側に書く形にした（諜報任務の `DisableTraits` と同じ形。`PrereqOrTraits` と対になる）。
+- `<TraitType>` を何個でも書ける。どれかの志向を持つプレイヤーは、その社会制度を採用できない（ex 氏の CivGoldEmpires の機巧志向「奴隷制採用不可」。ある区分を 1 つに固定するなら、その区分のほかの社会制度にすべて書く）。
+- `CvPlayer::canDoCivics`（`PrereqOrTraits` の後）で判定し、社会制度の画面では採用できない社会制度として出る。技術の一覧の `canDoCivicByTraits` も同じ。
+- 技術を得たときの採用のポップアップは出ない（`canRevolution` の修正。`misc.md` の「BtS 本体の修正」）。
+- ゲームの途中でその志向を得たときは、BtS の `verifyCivics` がターンの初めに、その区分で採用できる最初の社会制度に無政府期間なしで変える（採用できるものがなければそのまま）。
+- 初期の社会制度は止めない。
+- 説明文: 社会制度に `TXT_KEY_CIVIC_DISABLE_TRAITS`（「次の志向を持つと採用できない: 検証用志向（遊牧）」。ペディアではすべての志向、ゲーム中は自分の志向だけ）、志向に `TXT_KEY_TRAIT_DISABLED_CIVICS`（「採用できない社会制度: 検証用社会制度（鎖国）」。社会制度の一覧から作る）。
+- 志向は社会制度より先に読み込まれるので `read` で番号に変える。キャッシュの `uiFlag` 11。
+- 判定は `CvPlayer::hasDisableTrait`（作業・諜報任務と共通）。
+- Python は `CvCivicInfo.getNumDisableTraits()` / `getDisableTraits(i)`
+
+### `TechInfo/DisableTraits`
+
+- ファイル: `CIV4TechInfos.xml`
+- 2026-12-08（遊牧民の文明）。`<TraitType>` を何個でも書ける。
+- どれかの志向を持つプレイヤーのチームでは、その技術は存在しないものとして扱う（`CvTeam::isTechDisabled`）。
+  - 研究・交換・窃盗ができない。小屋・偉人の発見・無料の技術・イベントでも得られない（本体の文明の `DisableTechs` と同じ `CvPlayer::canEverResearch` で止める）。
+  - チームが得ることもない（`CvTeam::setHasTech` で止める。開始時の技術、チームの仲間の研究、永久同盟・属国による技術の共有も）。
+  - 後の技術の前提にならない。`AndPreReqs` からは外し、`OrPreReqs` では無いものとして扱う（すべて無効なら OR の条件なし）。研究の予約（`pushResearch`）と道のりの計算（`findPathLength`）も同じ。
+  - その技術を前提とするユニット・建物・作業などは作れないまま（前提を飛ばすのは技術どうしだけ）。技術で陳腐化する建物は陳腐化しない。
+- 志向を得る前から持っていた技術は失わない。
+- チーム単位なので、同じチームのほかのプレイヤーもその技術を研究できない。
+- 技術ツリーの画面の前提の矢印はそのまま出る（研究できない技術として表示される）。
+- 説明文: 技術に `TXT_KEY_TECH_DISABLE_TRAITS`（「次の志向を持つと存在しない（研究・交換・窃盗できない）: 検証用志向（遊牧）」。ペディアではすべての志向、ゲーム中は自分の志向だけ）、志向に `TXT_KEY_TRAIT_DISABLED_TECHS`（「存在しない技術（研究・交換・窃盗できず、後の技術の前提にもならない）: 検証用技術（定住）」）。
+- 技術は志向より先に読み込まれるので、名前のまま持ち `readPass3` で番号に変える（`FreeTraits` と同じ）。キャッシュの `uiFlag` 3。
+- 判定は `CvPlayer::hasDisableTrait`（社会制度・作業・諜報任務と共通）。
+- Python は `CvTechInfo.getNumDisableTraits()` / `getDisableTraits(i)`

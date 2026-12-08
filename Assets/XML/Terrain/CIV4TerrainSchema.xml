@@ -447,6 +447,41 @@
 	<ElementType name="iPlotVisibilityChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iCulture" content="textOnly" dt:type="int"/>
 	<ElementType name="iCultureRange" content="textOnly" dt:type="int"/>
+	<ElementType name="bAbsorbBonus" content="textOnly" dt:type="boolean"/>
+	<ElementType name="PlotType" content="textOnly"/>
+	<ElementType name="NewPlotType" content="textOnly"/>
+	<ElementType name="PlotChange" content="eltOnly">
+		<element type="PlotType"/>
+		<element type="NewPlotType"/>
+	</ElementType>
+	<ElementType name="PlotChanges" content="eltOnly">
+		<element type="PlotChange" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="NewTerrainType" content="textOnly"/>
+	<ElementType name="TerrainChange" content="eltOnly">
+		<element type="TerrainType"/>
+		<element type="NewTerrainType"/>
+	</ElementType>
+	<ElementType name="TerrainChanges" content="eltOnly">
+		<element type="TerrainChange" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="NewFeatureType" content="textOnly"/>
+	<ElementType name="FeatureChange" content="eltOnly">
+		<element type="FeatureType"/>
+		<element type="NewFeatureType"/>
+	</ElementType>
+	<ElementType name="FeatureChanges" content="eltOnly">
+		<element type="FeatureChange" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="NewImprovementType" content="textOnly"/>
+	<ElementType name="Transform" content="eltOnly">
+		<element type="iTurns"/>
+		<element type="NewImprovementType"/>
+		<element type="bAbsorbBonus" minOccurs="0"/>
+		<element type="PlotChanges" minOccurs="0"/>
+		<element type="TerrainChanges" minOccurs="0"/>
+		<element type="FeatureChanges" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="ImprovementPillage" content="textOnly"/>
 	<ElementType name="ImprovementUpgrade" content="textOnly"/>
 	<ElementType name="bActsAsCity" content="textOnly" dt:type="boolean"/>
@@ -545,6 +580,7 @@
 		<element type="iPlotVisibilityChange" minOccurs="0"/>
 		<element type="iCulture" minOccurs="0"/>
 		<element type="iCultureRange" minOccurs="0"/>
+		<element type="Transform" minOccurs="0"/>
 		<element type="TechYieldChanges"/>
 		<element type="RouteYieldChanges"/>
 		<element type="WorldSoundscapeAudioScript" minOccurs="0"/>

@@ -158,6 +158,11 @@ foreach ($rel in $xmlFiles.Keys) {
 	}
 }
 
+# Names of a C++ enum that the DLL of the mod reads by name and that no XML file defines (PlotChanges of the improvements)
+foreach ($name in @('PLOT_LAND', 'PLOT_HILLS', 'PLOT_PEAK')) {
+	[void]$defined.Add($name)
+}
+
 $prefixes = New-Object 'System.Collections.Generic.HashSet[string]'
 foreach ($name in $defined) {
 	[void]$prefixes.Add($name.Substring(0, $name.IndexOf('_')))

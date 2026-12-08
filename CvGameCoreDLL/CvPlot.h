@@ -111,6 +111,11 @@ public:
 	int getOwnerVisibilityRange() const;	// added by this mod
 	bool isImprovementCultureRange(PlayerTypes ePlayer) const;	// added by this mod
 	void doImprovementCulture();	// added by this mod
+	// Transform of the improvements (added by this mod)
+	int getTransformProgress() const;	// Exposed to Python: turns the citizens worked the plot since the improvement was built
+	int getTransformTurnsLeft() const;	// Exposed to Python: -1 when the improvement does not transform
+	void doImprovementTransform(CvCity* pCity);
+	void transformImprovement(CvCity* pCity);
 	bool isRiverSide() const;																																		// Exposed to Python
 	bool isRiver() const;																																				// Exposed to Python
 	bool isRiverConnection(DirectionTypes eDirection) const;																		// Exposed to Python
@@ -443,6 +448,7 @@ public:
 	DllExport bool isLayoutStateDifferent() const;
 	DllExport void setLayoutStateToCurrent();
 	bool updatePlotBuilder();
+	void recreatePlotBuilder();	// added by this mod
 
 	DllExport void getVisibleImprovementState(ImprovementTypes& eType, bool& bWorked);				// determines how the improvement state is shown in the engine
 	DllExport void getVisibleBonusState(BonusTypes& eType, bool& bImproved, bool& bWorked);		// determines how the bonus state is shown in the engine
@@ -522,6 +528,7 @@ protected:
 	short m_iOwnershipDuration;
 	short m_iImprovementDuration;
 	short m_iUpgradeProgress;
+	short m_iTransformProgress;	// added by this mod
 	short m_iForceUnownedTimer;
 	short m_iCityRadiusCount;
 	int m_iRiverID;

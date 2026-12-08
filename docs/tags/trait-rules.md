@@ -13,19 +13,6 @@
 - 成功率は画面に出ない（本体と同じ）。
 - 説明文: 100 以上は `TXT_KEY_TRAIT_RELIGION_SPREAD_ALWAYS` / `TXT_KEY_TRAIT_CORPORATION_SPREAD_ALWAYS`、それ以外は `_CHANGE`
 
-## `TraitInfo/ForbiddenCivics`
-
-- ファイル: `CIV4TraitInfos.xml`
-- `<CivicType>` を何個でも書ける。
-- その志向を持つプレイヤーは、書いた社会制度を採用できない（ex 氏の CivGoldEmpires の機巧志向「奴隷制採用不可」。ある区分を 1 つに固定するなら、その区分のほかの社会制度をすべて書く）。
-- `CvPlayer::canDoCivics`（`PrereqOrTraits` の後）で判定し、社会制度の画面では採用できない社会制度として出る。
-- 技術を得たときの採用のポップアップは出ない（`canRevolution` の修正。`misc.md` の「BtS 本体の修正」）。
-- ゲームの途中でその志向を得たときは、BtS の `verifyCivics` がターンの初めに、その区分で採用できる最初の社会制度に無政府期間なしで変える（採用できるものがなければそのまま）。
-- 初期の社会制度は止めない。
-- 説明文: 志向に `TXT_KEY_TRAIT_FORBIDDEN_CIVICS`（「採用できない社会制度: 奴隷制」）、社会制度に `TXT_KEY_CIVIC_FORBIDDEN_TRAITS`（「次の志向を持つと採用できない: 検証用志向」。ペディアではすべての志向、ゲーム中は自分の志向だけ）。
-- 社会制度は志向より後に読み込まれるので `readPass3()` で番号に変える。
-- そのつど判定（`CvPlayer::isForbiddenCivic`）
-
 ## `TraitInfo/NoAnarchyCivics`
 
 - ファイル: `CIV4TraitInfos.xml`

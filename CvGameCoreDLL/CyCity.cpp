@@ -2372,3 +2372,19 @@ bool CyCity::isAcquiredByConquest()
 {
 	return m_pCity ? m_pCity->isAcquiredByConquest() : false;
 }
+
+// RelocateDirection of the projects (added by this mod)
+bool CyCity::canRelocate(int /*DirectionTypes*/ eDirection)
+{
+	return m_pCity ? m_pCity->canRelocate((DirectionTypes)eDirection) : false;
+}
+
+bool CyCity::relocate(int /*DirectionTypes*/ eDirection)
+{
+	return m_pCity ? m_pCity->relocate((DirectionTypes)eDirection) : false;
+}
+
+int CyCity::getAbsorbedBonus(int /*BonusTypes*/ eIndex)
+{
+	return m_pCity ? m_pCity->getAbsorbedBonus((BonusTypes)eIndex) : -1;
+}

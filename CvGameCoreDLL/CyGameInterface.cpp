@@ -61,6 +61,7 @@ void CyGamePythonInterface()
 		.def("goldenAgeLength", &CyGame::goldenAgeLength, "int ()")
 		.def("victoryDelay", &CyGame::victoryDelay, "int (int /*VictoryTypes*/ eVictory)")
 		.def("getImprovementUpgradeTime", &CyGame::getImprovementUpgradeTime, "int (int /*ImprovementTypes*/ eImprovement)")
+		.def("getImprovementTransformTurns", &CyGame::getImprovementTransformTurns, "int (int /*ImprovementTypes*/ eImprovement) - Transform/iTurns with the game speed, 0 if it never transforms (added by this mod)")
 		.def("canTrainNukes", &CyGame::canTrainNukes, "bool ()")
 
 		.def("getCurrentEra", &CyGame::getCurrentEra, "int /*EratTypes*/ ()")

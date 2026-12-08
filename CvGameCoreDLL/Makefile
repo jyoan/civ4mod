@@ -73,6 +73,7 @@ OBJS = \
 	$(INTDIR)\CvArtFileMgr.obj \
 	$(INTDIR)\CvCity.obj \
 	$(INTDIR)\CvCityAI.obj \
+	$(INTDIR)\CvCityRelocate.obj \
 	$(INTDIR)\CvDeal.obj \
 	$(INTDIR)\CvDiploParameters.obj \
 	$(INTDIR)\CvDLLButtonPopup.obj \

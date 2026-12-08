@@ -129,6 +129,7 @@ public:
 	int goldenAgeLength() const;																					// Exposed to Python
 	int victoryDelay(VictoryTypes eVictory) const;							// Exposed to Python
 	int getImprovementUpgradeTime(ImprovementTypes eImprovement) const;		// Exposed to Python
+	int getImprovementTransformTurns(ImprovementTypes eImprovement) const;		// Exposed to Python: Transform/iTurns with the game speed (added by this mod)
 
 	bool canTrainNukes() const;																		// Exposed to Python
 	DllExport EraTypes getCurrentEra() const;											// Exposed to Python

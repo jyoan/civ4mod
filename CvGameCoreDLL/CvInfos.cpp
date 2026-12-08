@@ -1515,6 +1515,24 @@ const std::vector<int>& CvTechInfo::getFreeTraitsVector() const
 	return m_aiFreeTraits;
 }
 
+// DisableTraits (added by this mod): for a team with a player of these traits the tech does not exist
+int CvTechInfo::getNumDisableTraits() const
+{
+	return (int)m_aiDisableTraits.size();
+}
+
+int CvTechInfo::getDisableTraits(int i) const
+{
+	FAssertMsg(i < getNumDisableTraits(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	return (i > -1 && i < getNumDisableTraits()) ? m_aiDisableTraits[i] : -1;
+}
+
+const std::vector<int>& CvTechInfo::getDisableTraitsVector() const
+{
+	return m_aiDisableTraits;
+}
+
 static void readPrereqOrTraits(FDataStreamBase* stream, std::vector<int>& aiPrereqOrTraits);	// added by this mod
 static void writePrereqOrTraits(FDataStreamBase* stream, const std::vector<int>& aiPrereqOrTraits);	// added by this mod
 
@@ -1620,6 +1638,23 @@ void CvTechInfo::read(FDataStreamBase* stream)
 	{
 		stream->ReadString(m_szPyOnDiscovered);
 	}
+
+	// uiFlag < 3: cache written before DisableTraits existed (added by this mod). Strings, as the FreeTraits
+	m_aszDisableTraitTypes.clear();
+	m_aiDisableTraits.clear();
+	if (uiFlag > 2)
+	{
+		int iNumTypes;
+		int iType;
+		CvString szType;
+
+		stream->Read(&iNumTypes);
+		for (iType = 0; iType < iNumTypes; iType++)
+		{
+			stream->ReadString(szType);
+			m_aszDisableTraitTypes.push_back(szType);
+		}
+	}
 }
 
 void CvTechInfo::write(FDataStreamBase* stream)
@@ -1628,7 +1663,7 @@ void CvTechInfo::write(FDataStreamBase* stream)
 
 	CvInfoBase::write(stream);
 
-	uint uiFlag=2;	// 1: FreeTraits, 2: PyOnDiscovered (added by this mod)
+	uint uiFlag=3;	// 1: FreeTraits, 2: PyOnDiscovered, 3: DisableTraits (added by this mod)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iAdvisorType);
@@ -1686,6 +1721,11 @@ void CvTechInfo::write(FDataStreamBase* stream)
 		stream->WriteString(m_aszFreeTraitTypes[iType]);
 	}
 	stream->WriteString(m_szPyOnDiscovered);
+	stream->Write((int)m_aszDisableTraitTypes.size());
+	for (iType = 0; iType < (int)m_aszDisableTraitTypes.size(); iType++)
+	{
+		stream->WriteString(m_aszDisableTraitTypes[iType]);
+	}
 }
 
 bool CvTechInfo::read(CvXMLLoadUtility* pXML)
@@ -1769,6 +1809,7 @@ bool CvTechInfo::read(CvXMLLoadUtility* pXML)
 
 	// Traits are loaded after techs: readPass3() finds the types
 	readTypeList(pXML, "FreeTraits", m_aszFreeTraitTypes);
+	readTypeList(pXML, "DisableTraits", m_aszDisableTraitTypes);
 
 	return true;
 }
@@ -1840,33 +1881,40 @@ bool CvTechInfo::readPass2(CvXMLLoadUtility* pXML)
 	return true;
 }
 
-// Traits are loaded after techs (CvXMLLoadUtility::LoadPreMenuGlobals calls this after them, also when the techs come
-// from the cache)
-bool CvTechInfo::readPass3()
+// The traits of a list of the techs (added by this mod)
+static void resolveTechTraitTypes(const std::vector<CvString>& aszTypes, const char* szListTag, std::vector<int>& aiTraits)
 {
 	char szMessage[1024];
 	int iTrait;
 	int i;
 
-	m_aiFreeTraits.clear();
+	aiTraits.clear();
 
-	for (i = 0; i < (int)m_aszFreeTraitTypes.size(); i++)
+	for (i = 0; i < (int)aszTypes.size(); i++)
 	{
-		if (m_aszFreeTraitTypes[i].empty() || m_aszFreeTraitTypes[i] == "NONE")
+		if (aszTypes[i].empty() || aszTypes[i] == "NONE")
 		{
 			continue;
 		}
 
-		iTrait = GC.getInfoTypeForString(m_aszFreeTraitTypes[i].GetCString(), true);
+		iTrait = GC.getInfoTypeForString(aszTypes[i].GetCString(), true);
 		if (iTrait < 0 || iTrait >= GC.getNumTraitInfos())
 		{
-			sprintf(szMessage, "Tag: %s in FreeTraits of CIV4TechInfos.xml was incorrect", m_aszFreeTraitTypes[i].GetCString());
+			sprintf(szMessage, "Tag: %s in %s of CIV4TechInfos.xml was incorrect", aszTypes[i].GetCString(), szListTag);
 			gDLL->MessageBox(szMessage, "XML Error");
 			continue;
 		}
 
-		m_aiFreeTraits.push_back(iTrait);
+		aiTraits.push_back(iTrait);
 	}
+}
+
+// Traits are loaded after techs (CvXMLLoadUtility::LoadPreMenuGlobals calls this after them, also when the techs come
+// from the cache)
+bool CvTechInfo::readPass3()
+{
+	resolveTechTraitTypes(m_aszFreeTraitTypes, "FreeTraits", m_aiFreeTraits);
+	resolveTechTraitTypes(m_aszDisableTraitTypes, "DisableTraits", m_aiDisableTraits);
 
 	return true;
 }
@@ -8739,6 +8787,23 @@ const std::vector<int>& CvCivicInfo::getPrereqOrTraitsVector() const
 	return m_aiPrereqOrTraits;
 }
 
+int CvCivicInfo::getNumDisableTraits() const
+{
+	return (int)m_aiDisableTraits.size();
+}
+
+int CvCivicInfo::getDisableTraits(int i) const
+{
+	FAssertMsg(i < getNumDisableTraits(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	return (i > -1 && i < getNumDisableTraits()) ? m_aiDisableTraits[i] : -1;
+}
+
+const std::vector<int>& CvCivicInfo::getDisableTraitsVector() const
+{
+	return m_aiDisableTraits;
+}
+
 int CvCivicInfo::getNumFreeTraits() const
 {
 	return (int)m_aiFreeTraits.size();
@@ -9071,13 +9136,23 @@ void CvCivicInfo::read(FDataStreamBase* stream)
 		stream->Read(&m_bClosedBorders);
 		stream->Read(&m_bHiddenTerritory);
 	}
+
+	// uiFlag < 11: cache written before DisableTraits existed (added by this mod)
+	if (uiFlag > 10)
+	{
+		readPrereqOrTraits(stream, m_aiDisableTraits);
+	}
+	else
+	{
+		m_aiDisableTraits.clear();
+	}
 }
 
 void CvCivicInfo::write(FDataStreamBase* stream)
 {
 	CvInfoBase::write(stream);
 
-	uint uiFlag=10;	// 5: FreeTraits, 6: changes per angry citizen and per unhealthiness, 7: ReplacedCivic, 8: Python hooks, 9: bNoForcedCivics, 10: bClosedBorders and bHiddenTerritory (added by this mod)
+	uint uiFlag=11;	// 5: FreeTraits, 6: changes per angry citizen and per unhealthiness, 7: ReplacedCivic, 8: Python hooks, 9: bNoForcedCivics, 10: bClosedBorders and bHiddenTerritory, 11: DisableTraits (added by this mod)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iCivicOptionType);
@@ -9165,6 +9240,7 @@ void CvCivicInfo::write(FDataStreamBase* stream)
 	stream->Write(m_bNoForcedCivics);
 	stream->Write(m_bClosedBorders);
 	stream->Write(m_bHiddenTerritory);
+	writePrereqOrTraits(stream, m_aiDisableTraits);
 }
 
 // Reads <UpgradeAnywhereUnitCombats> (used by traits, civics and buildings). Each <UpgradeAnywhereUnitCombat>
@@ -9339,6 +9415,7 @@ bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 	pXML->SetVariableListTagPair(&m_piUnitCombatUpgradeDiscount, "UnitCombatUpgradeDiscounts", sizeof(GC.getUnitCombatInfo((UnitCombatTypes)0)), GC.getNumUnitCombatInfos());
 	readUpgradeAnywhereUnitCombats(pXML, &m_pabUpgradeAnywhereUnitCombat, &m_pabUpgradeAnywhereExcludeEnemy);
 	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
+	readTypeList(pXML, "DisableTraits", m_aiDisableTraits);
 	readTypeList(pXML,"FreeTraits", m_aiFreeTraits);
 
 	pXML->SetVariableListTagPair(&m_pabHurry, "Hurrys", sizeof(GC.getHurryInfo((HurryTypes)0)), GC.getNumHurryInfos());
@@ -15442,6 +15519,23 @@ const std::vector<int>& CvBuildInfo::getPrereqOrTraitsVector() const
 	return m_aiPrereqOrTraits;
 }
 
+int CvBuildInfo::getNumDisableTraits() const
+{
+	return (int)m_aiDisableTraits.size();
+}
+
+int CvBuildInfo::getDisableTraits(int i) const
+{
+	FAssertMsg(i < getNumDisableTraits(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	return (i > -1 && i < getNumDisableTraits()) ? m_aiDisableTraits[i] : -1;
+}
+
+const std::vector<int>& CvBuildInfo::getDisableTraitsVector() const
+{
+	return m_aiDisableTraits;
+}
+
 bool CvBuildInfo::isCivilizationUnique() const
 {
 	return m_bCivilizationUnique;
@@ -15533,6 +15627,7 @@ bool CvBuildInfo::read(CvXMLLoadUtility* pXML)
 
 	// PrereqOrTraits, ReplacedBuild and UnitsFromBuild (added by this mod). A build can only name an earlier one.
 	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
+	readTypeList(pXML, "DisableTraits", m_aiDisableTraits);
 	pXML->GetChildXmlValByName(szTextVal, "ReplacedBuild");
 	m_iReplacedBuild = pXML->FindInInfoClass(szTextVal);
 	pXML->GetChildXmlValByName(szTextVal, "UnitsFromBuild");
@@ -16002,6 +16097,9 @@ m_iRangeDefenseModifier(0),
 m_iPlotVisibilityChange(0),
 m_iCulture(0),
 m_iCultureRange(0),
+m_iTransformTurns(0),
+m_bTransformAbsorbBonus(false),
+m_iTransformImprovement(NO_IMPROVEMENT),
 m_bActsAsCity(true),				
 m_bHillsMakesValid(false),				
 m_bFreshWaterMakesValid(false),	
@@ -16283,6 +16381,196 @@ int CvImprovementInfo::getCulture() const
 int CvImprovementInfo::getCultureRange() const
 {
 	return m_iCultureRange;
+}
+
+// Transform (added by this mod): turns of work before the improvement transforms (0: never; CvGame::getImprovementTransformTurns
+// scales it with the game speed)
+int CvImprovementInfo::getTransformTurns() const
+{
+	return m_iTransformTurns;
+}
+
+// The bonus the improvement uses goes to the city that worked the plot
+bool CvImprovementInfo::isTransformAbsorbBonus() const
+{
+	return m_bTransformAbsorbBonus;
+}
+
+// NewImprovementType: what the improvement becomes. NO_IMPROVEMENT: it goes; itself: it stays and counts again
+int CvImprovementInfo::getTransformImprovement() const
+{
+	return m_iTransformImprovement;
+}
+
+// PlotChanges: the plot type (PLOT_LAND, PLOT_HILLS, PLOT_PEAK before; not PLOT_PEAK after) changes
+int CvImprovementInfo::getNumTransformPlotChanges() const
+{
+	return (int)m_aTransformPlotChanges.size();
+}
+
+int CvImprovementInfo::getTransformPlotChangeFrom(int i) const
+{
+	FAssertMsg(i > -1 && i < getNumTransformPlotChanges(), "Index out of bounds");
+	return (i > -1 && i < getNumTransformPlotChanges()) ? m_aTransformPlotChanges[i].first : NO_PLOT;
+}
+
+int CvImprovementInfo::getTransformPlotChangeTo(int i) const
+{
+	FAssertMsg(i > -1 && i < getNumTransformPlotChanges(), "Index out of bounds");
+	return (i > -1 && i < getNumTransformPlotChanges()) ? m_aTransformPlotChanges[i].second : NO_PLOT;
+}
+
+// TerrainChanges: the land terrain changes
+int CvImprovementInfo::getNumTransformTerrainChanges() const
+{
+	return (int)m_aTransformTerrainChanges.size();
+}
+
+int CvImprovementInfo::getTransformTerrainChangeFrom(int i) const
+{
+	FAssertMsg(i > -1 && i < getNumTransformTerrainChanges(), "Index out of bounds");
+	return (i > -1 && i < getNumTransformTerrainChanges()) ? m_aTransformTerrainChanges[i].first : NO_TERRAIN;
+}
+
+int CvImprovementInfo::getTransformTerrainChangeTo(int i) const
+{
+	FAssertMsg(i > -1 && i < getNumTransformTerrainChanges(), "Index out of bounds");
+	return (i > -1 && i < getNumTransformTerrainChanges()) ? m_aTransformTerrainChanges[i].second : NO_TERRAIN;
+}
+
+// FeatureChanges: the feature changes (NO_FEATURE before: a plot without feature; after: the feature goes)
+int CvImprovementInfo::getNumTransformFeatureChanges() const
+{
+	return (int)m_aTransformFeatureChanges.size();
+}
+
+int CvImprovementInfo::getTransformFeatureChangeFrom(int i) const
+{
+	FAssertMsg(i > -1 && i < getNumTransformFeatureChanges(), "Index out of bounds");
+	return (i > -1 && i < getNumTransformFeatureChanges()) ? m_aTransformFeatureChanges[i].first : NO_FEATURE;
+}
+
+int CvImprovementInfo::getTransformFeatureChangeTo(int i) const
+{
+	FAssertMsg(i > -1 && i < getNumTransformFeatureChanges(), "Index out of bounds");
+	return (i > -1 && i < getNumTransformFeatureChanges()) ? m_aTransformFeatureChanges[i].second : NO_FEATURE;
+}
+
+// Transform/PlotChanges, TerrainChanges, FeatureChanges (added by this mod): the pairs in the cache
+static void readTransformChanges(FDataStreamBase* stream, std::vector< std::pair<int, int> >& aChanges)
+{
+	int iNum;
+	int iFrom;
+	int iTo;
+	int iI;
+
+	aChanges.clear();
+	stream->Read(&iNum);
+	for (iI = 0; iI < iNum; iI++)
+	{
+		stream->Read(&iFrom);
+		stream->Read(&iTo);
+		aChanges.push_back(std::make_pair(iFrom, iTo));
+	}
+}
+
+static void writeTransformChanges(FDataStreamBase* stream, const std::vector< std::pair<int, int> >& aChanges)
+{
+	int iI;
+
+	stream->Write((int)aChanges.size());
+	for (iI = 0; iI < (int)aChanges.size(); iI++)
+	{
+		stream->Write(aChanges[iI].first);
+		stream->Write(aChanges[iI].second);
+	}
+}
+
+// Transform (added by this mod): a type of a pair. Plot types are PLOT_LAND, PLOT_HILLS and PLOT_PEAK, never water; terrains
+// are land terrains (not water, not graphical only like hills and peaks); features may be NONE. Returns false for a wrong
+// type, after the XML Error message
+static bool findTransformChangeType(const CvString& szType, const char* szListTag, int iKind, bool bAfter, int& iType)
+{
+	char szMessage[1024];
+	bool bValid = true;
+
+	iType = -1;
+	if (iKind == 0)
+	{
+		if (szType == "PLOT_LAND")
+		{
+			iType = PLOT_LAND;
+		}
+		else if (szType == "PLOT_HILLS")
+		{
+			iType = PLOT_HILLS;
+		}
+		else if (szType == "PLOT_PEAK" && !bAfter)
+		{
+			iType = PLOT_PEAK;
+		}
+		else
+		{
+			bValid = false;
+		}
+	}
+	else if (szType.empty() || szType == "NONE")
+	{
+		bValid = (iKind == 2);
+	}
+	else
+	{
+		iType = GC.getInfoTypeForString(szType.GetCString(), true);
+		if (iType < 0)
+		{
+			bValid = false;
+		}
+		else if (iKind == 1 && (GC.getTerrainInfo((TerrainTypes)iType).isWater() || GC.getTerrainInfo((TerrainTypes)iType).isGraphicalOnly()))
+		{
+			bValid = false;
+		}
+	}
+
+	if (!bValid)
+	{
+		sprintf(szMessage, "Tag: %s in Transform/%s of CIV4ImprovementInfos.xml was incorrect", szType.GetCString(), szListTag);
+		gDLL->MessageBox(szMessage, "XML Error");
+	}
+	return bValid;
+}
+
+// Transform (added by this mod): <szListTag><szItemTag><szFromTag/><szToTag/></szItemTag>...</szListTag>. iKind 0 plot types,
+// 1 terrains, 2 features. Terrains and features are loaded before the improvements
+static void readTransformChanges(CvXMLLoadUtility* pXML, const char* szListTag, const char* szItemTag, const char* szFromTag, const char* szToTag, int iKind, std::vector< std::pair<int, int> >& aChanges)
+{
+	CvString szFrom;
+	CvString szTo;
+	int iFrom;
+	int iTo;
+
+	aChanges.clear();
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), szListTag))
+	{
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), szItemTag))
+		{
+			do
+			{
+				szFrom.clear();
+				szTo.clear();
+				pXML->GetChildXmlValByName(szFrom, szFromTag);
+				pXML->GetChildXmlValByName(szTo, szToTag);
+				if (findTransformChangeType(szFrom, szListTag, iKind, false, iFrom) && findTransformChangeType(szTo, szListTag, iKind, true, iTo) && iFrom != iTo)
+				{
+					aChanges.push_back(std::make_pair(iFrom, iTo));
+				}
+			}
+			while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), const_cast<TCHAR*>(szItemTag)));
+
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
 }
 
 int CvImprovementInfo::getImprovementUpgrade() const			
@@ -16769,13 +17057,30 @@ void CvImprovementInfo::read(FDataStreamBase* stream)
 	{
 		readPrereqOrTraits(stream, m_aiPrereqOrTraits);
 	}
+
+	// uiFlag < 9: cache written before Transform existed
+	m_iTransformTurns = 0;
+	m_bTransformAbsorbBonus = false;
+	m_iTransformImprovement = NO_IMPROVEMENT;
+	m_aTransformPlotChanges.clear();
+	m_aTransformTerrainChanges.clear();
+	m_aTransformFeatureChanges.clear();
+	if (uiFlag > 8)
+	{
+		stream->Read(&m_iTransformTurns);
+		stream->Read(&m_bTransformAbsorbBonus);
+		stream->Read(&m_iTransformImprovement);
+		readTransformChanges(stream, m_aTransformPlotChanges);
+		readTransformChanges(stream, m_aTransformTerrainChanges);
+		readTransformChanges(stream, m_aTransformFeatureChanges);
+	}
 }
 
 void CvImprovementInfo::write(FDataStreamBase* stream)
 {
 	CvInfoBase::write(stream);
 
-	uint uiFlag=8;	// 8: PrereqOrTraits, 1: AdjacentPeakYieldChanges, 2: ReplacedImprovement, 3: bMakesPassable, iPassageMoveCost, 4: iUniqueChance, bImpassable, 5: adjacent yields, iUniqueRange, iMaxPerCity, iMaxPerPlayer, 6: iRange, iHealRateChange, iRangeDefenseModifier, iPlotVisibilityChange, 7: iCulture, iCultureRange (added by this mod)
+	uint uiFlag=9;	// 9: Transform, 8: PrereqOrTraits, 1: AdjacentPeakYieldChanges, 2: ReplacedImprovement, 3: bMakesPassable, iPassageMoveCost, 4: iUniqueChance, bImpassable, 5: adjacent yields, iUniqueRange, iMaxPerCity, iMaxPerPlayer, 6: iRange, iHealRateChange, iRangeDefenseModifier, iPlotVisibilityChange, 7: iCulture, iCultureRange (added by this mod)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iAdvancedStartCost);
@@ -16855,6 +17160,12 @@ void CvImprovementInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iCulture);
 	stream->Write(m_iCultureRange);
 	writePrereqOrTraits(stream, m_aiPrereqOrTraits);
+	stream->Write(m_iTransformTurns);
+	stream->Write(m_bTransformAbsorbBonus);
+	stream->Write(m_iTransformImprovement);
+	writeTransformChanges(stream, m_aTransformPlotChanges);
+	writeTransformChanges(stream, m_aTransformTerrainChanges);
+	writeTransformChanges(stream, m_aTransformFeatureChanges);
 }
 bool CvImprovementInfo::read(CvXMLLoadUtility* pXML)
 {
@@ -17116,6 +17427,21 @@ bool CvImprovementInfo::readPass2(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iPlotVisibilityChange, "iPlotVisibilityChange");
 	pXML->GetChildXmlValByName(&m_iCulture, "iCulture");
 	pXML->GetChildXmlValByName(&m_iCultureRange, "iCultureRange");
+
+	// Transform (added by this mod)
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Transform"))
+	{
+		pXML->GetChildXmlValByName(&m_iTransformTurns, "iTurns");
+		pXML->GetChildXmlValByName(&m_bTransformAbsorbBonus, "bAbsorbBonus");
+		// NewImprovementType: NONE removes the improvement (readPass2: it can name an improvement later in the file)
+		szTextVal.clear();
+		pXML->GetChildXmlValByName(szTextVal, "NewImprovementType");
+		m_iTransformImprovement = pXML->FindInInfoClass(szTextVal);
+		readTransformChanges(pXML, "PlotChanges", "PlotChange", "PlotType", "NewPlotType", 0, m_aTransformPlotChanges);
+		readTransformChanges(pXML, "TerrainChanges", "TerrainChange", "TerrainType", "NewTerrainType", 1, m_aTransformTerrainChanges);
+		readTransformChanges(pXML, "FeatureChanges", "FeatureChange", "FeatureType", "NewFeatureType", 2, m_aTransformFeatureChanges);
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
 
 	return true;
 }
@@ -20598,7 +20924,8 @@ m_bAllowsNukes(false),
 m_piBonusProductionModifier(NULL),
 m_piVictoryThreshold(NULL),
 m_piVictoryMinThreshold(NULL),
-m_piProjectsNeeded(NULL)
+m_piProjectsNeeded(NULL),
+m_iRelocateDirection(NO_DIRECTION)
 {
 }
 
@@ -20781,6 +21108,13 @@ const std::vector<int>& CvProjectInfo::getPrereqOrTraitsVector() const
 	return m_aiPrereqOrTraits;
 }
 
+// RelocateDirection (added by this mod): the project moves the city that creates it one plot that way
+// (CvCity::canRelocate, CvCity::relocate). NO_DIRECTION: an ordinary project
+int CvProjectInfo::getRelocateDirection() const
+{
+	return m_iRelocateDirection;
+}
+
 bool CvProjectInfo::read(CvXMLLoadUtility* pXML)
 {
 	CvString szTextVal;
@@ -20813,6 +21147,20 @@ bool CvProjectInfo::read(CvXMLLoadUtility* pXML)
 
 	pXML->GetChildXmlValByName(&m_bSpaceship, "bSpaceship");
 	pXML->GetChildXmlValByName(&m_bAllowsNukes, "bAllowsNukes");
+
+	// RelocateDirection (added by this mod): one of the eight DIRECTION_* of GlobalTypes.xml
+	pXML->GetChildXmlValByName(szTextVal, "RelocateDirection");
+	m_iRelocateDirection = NO_DIRECTION;
+	if (szTextVal.GetLength() > 0 && szTextVal != "NONE")
+	{
+		m_iRelocateDirection = GC.getTypesEnum(szTextVal);
+		if (m_iRelocateDirection < 0 || m_iRelocateDirection >= NUM_DIRECTION_TYPES)
+		{
+			FAssertMsg(false, "RelocateDirection must be one of the DIRECTION_* types");
+			m_iRelocateDirection = NO_DIRECTION;
+		}
+	}
+
 	pXML->GetChildXmlValByName(m_szMovieArtDef, "MovieDefineTag");
 
 	pXML->SetVariableListTagPair(&m_piBonusProductionModifier, "BonusProductionModifiers", sizeof(GC.getBonusInfo((BonusTypes)0)), GC.getNumBonusInfos());

@@ -1075,6 +1075,15 @@
 		<Japanese>&#26908;&#35388;&#29992;&#25351;&#23566;&#32773;&#65288;&#35201;&#27714;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_LEADER_TEST_NORMAL</Tag>
+		<English>Test Leader (Normal)</English>
+		<French>Test Leader (Normal)</French>
+		<German>Test Leader (Normal)</German>
+		<Italian>Test Leader (Normal)</Italian>
+		<Spanish>Test Leader (Normal)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#25351;&#23566;&#32773;&#65288;&#26222;&#36890;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_AI</Tag>
 		<English>Test Trait (AI)</English>
 		<French>Test Trait (AI)</French>
@@ -1100,6 +1109,24 @@
 		<Italian>Test Diplomacy</Italian>
 		<Spanish>Test Diplomacy</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#25216;&#34899;&#65288;&#22806;&#20132;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_TEST_NOMAD_SETTLED</Tag>
+		<English>Test Tech (Settled)</English>
+		<French>Test Tech (Settled)</French>
+		<German>Test Tech (Settled)</German>
+		<Italian>Test Tech (Settled)</Italian>
+		<Spanish>Test Tech (Settled)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#25216;&#34899;&#65288;&#23450;&#20303;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_TEST_NOMAD_AFTER</Tag>
+		<English>Test Tech (After Settled)</English>
+		<French>Test Tech (After Settled)</French>
+		<German>Test Tech (After Settled)</German>
+		<Italian>Test Tech (After Settled)</Italian>
+		<Spanish>Test Tech (After Settled)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#25216;&#34899;&#65288;&#23450;&#20303;&#12398;&#27425;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_SEA</Tag>
@@ -1541,5 +1568,158 @@
 		<Italian>Test Civic (Excommunication)</Italian>
 		<Spanish>Test Civic (Excommunication)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#30772;&#38272;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_NOMAD</Tag>
+		<English>Test Trait (Nomad)</English>
+		<French>Test Trait (Nomad)</French>
+		<German>Test Trait (Nomad)</German>
+		<Italian>Test Trait (Nomad)</Italian>
+		<Spanish>Test Trait (Nomad)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#36938;&#29287;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_NOMAD_SHORT</Tag>
+		<English>Nomad</English>
+		<French>Nomad</French>
+		<German>Nomad</German>
+		<Italian>Nomad</Italian>
+		<Spanish>Nomad</Spanish>
+		<Japanese>&#36938;&#29287;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_NOMAD</Tag>
+		<English>Test Civic (Nomad)</English>
+		<French>Test Civic (Nomad)</French>
+		<German>Test Civic (Nomad)</German>
+		<Italian>Test Civic (Nomad)</Italian>
+		<Spanish>Test Civic (Nomad)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#36938;&#29287;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_TEST_RELOCATE_NORTH</Tag>
+		<English>Test Relocation (North)</English>
+		<French>Test Relocation (North)</French>
+		<German>Test Relocation (North)</German>
+		<Italian>Test Relocation (North)</Italian>
+		<Spanish>Test Relocation (North)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31227;&#21205;&#65288;&#21271;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_TEST_RELOCATE_NORTHEAST</Tag>
+		<English>Test Relocation (Northeast)</English>
+		<French>Test Relocation (Northeast)</French>
+		<German>Test Relocation (Northeast)</German>
+		<Italian>Test Relocation (Northeast)</Italian>
+		<Spanish>Test Relocation (Northeast)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31227;&#21205;&#65288;&#21271;&#26481;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_TEST_RELOCATE_EAST</Tag>
+		<English>Test Relocation (East)</English>
+		<French>Test Relocation (East)</French>
+		<German>Test Relocation (East)</German>
+		<Italian>Test Relocation (East)</Italian>
+		<Spanish>Test Relocation (East)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31227;&#21205;&#65288;&#26481;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_TEST_RELOCATE_SOUTHEAST</Tag>
+		<English>Test Relocation (Southeast)</English>
+		<French>Test Relocation (Southeast)</French>
+		<German>Test Relocation (Southeast)</German>
+		<Italian>Test Relocation (Southeast)</Italian>
+		<Spanish>Test Relocation (Southeast)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31227;&#21205;&#65288;&#21335;&#26481;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_TEST_RELOCATE_SOUTH</Tag>
+		<English>Test Relocation (South)</English>
+		<French>Test Relocation (South)</French>
+		<German>Test Relocation (South)</German>
+		<Italian>Test Relocation (South)</Italian>
+		<Spanish>Test Relocation (South)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31227;&#21205;&#65288;&#21335;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_TEST_RELOCATE_SOUTHWEST</Tag>
+		<English>Test Relocation (Southwest)</English>
+		<French>Test Relocation (Southwest)</French>
+		<German>Test Relocation (Southwest)</German>
+		<Italian>Test Relocation (Southwest)</Italian>
+		<Spanish>Test Relocation (Southwest)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31227;&#21205;&#65288;&#21335;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_TEST_RELOCATE_WEST</Tag>
+		<English>Test Relocation (West)</English>
+		<French>Test Relocation (West)</French>
+		<German>Test Relocation (West)</German>
+		<Italian>Test Relocation (West)</Italian>
+		<Spanish>Test Relocation (West)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31227;&#21205;&#65288;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_TEST_RELOCATE_NORTHWEST</Tag>
+		<English>Test Relocation (Northwest)</English>
+		<French>Test Relocation (Northwest)</French>
+		<German>Test Relocation (Northwest)</German>
+		<Italian>Test Relocation (Northwest)</Italian>
+		<Spanish>Test Relocation (Northwest)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31227;&#21205;&#65288;&#21271;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_NOMAD_FARM</Tag>
+		<English>Test Improvement (Slash and Burn)</English>
+		<French>Test Improvement (Slash and Burn)</French>
+		<German>Test Improvement (Slash and Burn)</German>
+		<Italian>Test Improvement (Slash and Burn)</Italian>
+		<Spanish>Test Improvement (Slash and Burn)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#26045;&#35373;&#65288;&#28988;&#30033;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_TEST_NOMAD_FARM</Tag>
+		<English>Build [LINK=IMPROVEMENT_TEST_NOMAD_FARM]Test Improvement (Slash and Burn)[\LINK]</English>
+		<French>Build [LINK=IMPROVEMENT_TEST_NOMAD_FARM]Test Improvement (Slash and Burn)[\LINK]</French>
+		<German>Build [LINK=IMPROVEMENT_TEST_NOMAD_FARM]Test Improvement (Slash and Burn)[\LINK]</German>
+		<Italian>Build [LINK=IMPROVEMENT_TEST_NOMAD_FARM]Test Improvement (Slash and Burn)[\LINK]</Italian>
+		<Spanish>Build [LINK=IMPROVEMENT_TEST_NOMAD_FARM]Test Improvement (Slash and Burn)[\LINK]</Spanish>
+		<Japanese>[LINK=IMPROVEMENT_TEST_NOMAD_FARM]&#26908;&#35388;&#29992;&#26045;&#35373;&#65288;&#28988;&#30033;&#65289;[\LINK]&#12398;&#24314;&#35373;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_NOMAD_MINE</Tag>
+		<English>Test Improvement (Open Pit)</English>
+		<French>Test Improvement (Open Pit)</French>
+		<German>Test Improvement (Open Pit)</German>
+		<Italian>Test Improvement (Open Pit)</Italian>
+		<Spanish>Test Improvement (Open Pit)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#26045;&#35373;&#65288;&#38706;&#22825;&#25496;&#12426;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_TEST_NOMAD_MINE</Tag>
+		<English>Build [LINK=IMPROVEMENT_TEST_NOMAD_MINE]Test Improvement (Open Pit)[\LINK]</English>
+		<French>Build [LINK=IMPROVEMENT_TEST_NOMAD_MINE]Test Improvement (Open Pit)[\LINK]</French>
+		<German>Build [LINK=IMPROVEMENT_TEST_NOMAD_MINE]Test Improvement (Open Pit)[\LINK]</German>
+		<Italian>Build [LINK=IMPROVEMENT_TEST_NOMAD_MINE]Test Improvement (Open Pit)[\LINK]</Italian>
+		<Spanish>Build [LINK=IMPROVEMENT_TEST_NOMAD_MINE]Test Improvement (Open Pit)[\LINK]</Spanish>
+		<Japanese>[LINK=IMPROVEMENT_TEST_NOMAD_MINE]&#26908;&#35388;&#29992;&#26045;&#35373;&#65288;&#38706;&#22825;&#25496;&#12426;&#65289;[\LINK]&#12398;&#24314;&#35373;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_NOMAD_LUMBERMILL</Tag>
+		<English>Test Improvement (Clear Cut)</English>
+		<French>Test Improvement (Clear Cut)</French>
+		<German>Test Improvement (Clear Cut)</German>
+		<Italian>Test Improvement (Clear Cut)</Italian>
+		<Spanish>Test Improvement (Clear Cut)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#26045;&#35373;&#65288;&#30342;&#20240;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_TEST_NOMAD_LUMBERMILL</Tag>
+		<English>Build [LINK=IMPROVEMENT_TEST_NOMAD_LUMBERMILL]Test Improvement (Clear Cut)[\LINK]</English>
+		<French>Build [LINK=IMPROVEMENT_TEST_NOMAD_LUMBERMILL]Test Improvement (Clear Cut)[\LINK]</French>
+		<German>Build [LINK=IMPROVEMENT_TEST_NOMAD_LUMBERMILL]Test Improvement (Clear Cut)[\LINK]</German>
+		<Italian>Build [LINK=IMPROVEMENT_TEST_NOMAD_LUMBERMILL]Test Improvement (Clear Cut)[\LINK]</Italian>
+		<Spanish>Build [LINK=IMPROVEMENT_TEST_NOMAD_LUMBERMILL]Test Improvement (Clear Cut)[\LINK]</Spanish>
+		<Japanese>[LINK=IMPROVEMENT_TEST_NOMAD_LUMBERMILL]&#26908;&#35388;&#29992;&#26045;&#35373;&#65288;&#30342;&#20240;&#65289;[\LINK]&#12398;&#24314;&#35373;</Japanese>
 	</TEXT>
 </Civ4GameText>

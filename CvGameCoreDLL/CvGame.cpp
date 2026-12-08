@@ -3220,6 +3220,23 @@ int CvGame::getImprovementUpgradeTime(ImprovementTypes eImprovement) const
 	return iTime;
 }
 
+// Transform/iTurns of the improvement (added by this mod) scaled by the game speed as the improvement upgrades (cottages),
+// at least 1. 0 when the improvement never transforms
+int CvGame::getImprovementTransformTurns(ImprovementTypes eImprovement) const
+{
+	int iTurns = GC.getImprovementInfo(eImprovement).getTransformTurns();
+
+	if (iTurns <= 0)
+	{
+		return 0;
+	}
+
+	iTurns *= GC.getGameSpeedInfo(getGameSpeedType()).getImprovementPercent();
+	iTurns /= 100;
+
+	return std::max(1, iTurns);
+}
+
 
 bool CvGame::canTrainNukes() const
 {

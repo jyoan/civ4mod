@@ -38,6 +38,7 @@
 - 複製元: 重商主義
 - 前提の志向 `TRAIT_TEST`（検証用文明）、技術なし、`ReplacedCivic` が重商主義。
 - `bClosedBorders`・`bHiddenTerritory` のほかは重商主義と同じ。
+- 検証用志向（遊牧）`TRAIT_TEST_NOMAD` を持つと採用できない（`DisableTraits`。2026-12-08）。
 - 確かめること: 採用で国内の他国のユニットが押し出される、相互通行の相手のユニットが入れない（戦争中・スパイ・私掠船は入れる）、AI 側から見て国土が未探索に戻る（`CyMap().plot(x, y).isRevealed(iTeam, False)` で確かめる）、人工衛星を持つ AI には戻らない
 
 ## `CIVIC_TEST_RELIGION_RULES`（検証用社会制度（宗教の規則））
@@ -178,6 +179,13 @@
 - 取引の解禁はどちらかのチームが持てばよいが、属国は宗主国の側が持つ必要がある（`CvPlayer::canTradeItem`）。
 - 永久同盟はゲームオプション「永久同盟」が必要
 
+## `TECH_TEST_NOMAD_SETTLED`・`_AFTER`（検証用技術（定住）・検証用技術（定住の次））
+
+- 複製元: 検証用技術。こちらは研究・交換ができ、小屋からも出る（費用 30・古代・AI 評価 0。`FreeTraits` と `PyOnDiscovered` なし）
+- 2026-12-08。`TechInfo/DisableTraits` の確認用。技術ツリーの `iGridX` 1・2、`iGridY` 17。
+- 定住: 検証用志向（遊牧）`TRAIT_TEST_NOMAD` を持つと存在しない（`DisableTraits`）。
+- 定住の次: 定住が前提（`AndPreReqs`）
+
 ## `IMPROVEMENT_TEST_TERRACE`（検証用施設（棚田））
 
 - 複製元: 農場
@@ -234,6 +242,15 @@
 - 自然遺産は草原と平原で `bImpassable`、生産 +2・商業 +4（風車の見た目）。
 - 名峰は山岳で商業 +6（水車の見た目）
 
+## `IMPROVEMENT_TEST_NOMAD_FARM`・`_MINE`・`_LUMBERMILL`（検証用施設（焼畑）・検証用施設（露天掘り）・検証用施設（皆伐））
+
+- 複製元: 農場・鉱山・製材所
+- 2026-12-08。`Transform` の確認用。`ReplacedImprovement` がそれぞれの複製元。
+- どれも市民が 3 ターン働くと変化する（`iTurns` 3）。地形は草原 → 平原、平原 → 砂漠、ツンドラ → 氷原（`TerrainChanges`）。
+- 焼畑: 同じ施設に戻る（ループ）、`bAbsorbBonus`。
+- 露天掘り: `NONE`（なくなる）、`bAbsorbBonus`、丘陵 → 平地。
+- 皆伐: 露天掘りになる、森 → `NONE`、平地 → 丘陵
+
 ## `BONUS_TEST`（検証用資源）
 
 - 複製元: 銀
@@ -266,6 +283,7 @@
 - 複製元: 農場の建設
 - 前提の志向 `TRAIT_TEST`、`UnitsFromBuild` が農場の建設（新規のパターン。労働者の `Builds` は書き換えていない）。
 - 前提技術なし、ホットキーなし
+- 検証用志向（遊牧）`TRAIT_TEST_NOMAD` を持つとできない（`DisableTraits`。2026-12-08）
 
 ## `BUILD_TEST_TUNNEL`（検証用施設（トンネル）の建設）
 
@@ -298,6 +316,11 @@
 - 新規。前提の志向 `TRAIT_TEST`、`UnitsFromBuild` が道路の建設（労働者ならどれでも）。
 - `RiverEdge` がそれぞれの方向、`RiverFeature` が氾濫原、`iMaxPlotRiverEdges` 3。
 - 前提技術なし、作業時間 100（エジプト用は工学・1000 の予定）、ホットキーなし。ボタンは農場の仮のもの
+
+## `BUILD_TEST_NOMAD_FARM`・`_MINE`・`_LUMBERMILL`（検証用施設（焼畑）などの建設）
+
+- 複製元: 農場・鉱山・製材所の建設
+- 2026-12-08。前提の志向 `TRAIT_TEST_NOMAD`、`ReplacedBuild` がそれぞれの複製元（置換のパターン）。作業時間は複製元のまま。前提技術は焼畑・露天掘りが複製元のまま（農業・採鉱。検証用文明は最初から持つ）、皆伐はなし（2026-12-08。複製元の技術はルネサンスで、最初から持たせると時代が進むため）
 
 ## `EVENTTRIGGER_TEST_TRAIT` / `EVENT_TEST_TRAIT`（検証用志向の固有イベント）
 

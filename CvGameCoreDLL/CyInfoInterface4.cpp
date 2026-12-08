@@ -222,5 +222,6 @@ void CyInfoPythonInterfaceProject2(python::class_<CvProjectInfo, python::bases<C
 		.def("getPrereqOrTechs", &CvProjectInfo::getPrereqOrTechs, "int (int i)")
 		.def("getNumPrereqOrTraits", &CvProjectInfo::getNumPrereqOrTraits, "int ()")
 		.def("getPrereqOrTraits", &CvProjectInfo::getPrereqOrTraits, "int (int i)")
+		.def("getRelocateDirection", &CvProjectInfo::getRelocateDirection, "int () - DirectionTypes the project moves the city, -1 if none (added by this mod)")
 		;
 }

@@ -2066,11 +2066,6 @@ bool CyPlayer::canDoCivicByTraits(int /*CivicTypes*/ eCivic)
 	return m_pPlayer ? m_pPlayer->canDoCivicByTraits((CivicTypes)eCivic) : false;
 }
 
-bool CyPlayer::isForbiddenCivic(int /*CivicTypes*/ eCivic)
-{
-	return m_pPlayer ? m_pPlayer->isForbiddenCivic((CivicTypes)eCivic) : false;
-}
-
 bool CyPlayer::canBuildByTraits(int /*BuildTypes*/ eBuild)
 {
 	return m_pPlayer ? m_pPlayer->canBuildByTraits((BuildTypes)eBuild) : false;

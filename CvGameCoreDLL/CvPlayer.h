@@ -100,6 +100,7 @@ public:
 
 	bool hasTrait(TraitTypes eTrait) const;																																			// Exposed to Python						
 	bool hasPrereqOrTrait(const std::vector<int>& aiPrereqOrTraits) const;	// PrereqOrTraits: empty, or the player has one of the traits
+	bool hasDisableTrait(const std::vector<int>& aiDisableTraits) const;	// DisableTraits: not empty, and the player has one of the traits
 	bool isCorporationTraitAllowed(CorporationTypes eCorporation) const;	// Exposed to Python: PrereqOrTraits of the corporation (added by this mod)
 	bool hasPrereqAndCivics(BuildingTypes eBuilding) const;	// PrereqAndCivics of the building: the player runs every civic
 	bool hasPrereqOrCivics(BuildingTypes eBuilding) const;	// PrereqOrCivics of the building: empty, or the player runs one of the civics
@@ -252,6 +253,7 @@ public:
 	void doGoody(CvPlot* pPlot, CvUnit* pUnit);																											// Exposed to Python
 
 	DllExport bool canFound(int iX, int iY, bool bTestVisible = false) const;															// Exposed to Python			
+	bool canFoundPlot(int iX, int iY, bool bTestVisible, const CvCity* pIgnoreCity) const;	// added by this mod: canFound without the city count limits
 	void found(int iX, int iY);																																			// Exposed to Python			
 
 	DllExport bool canTrain(UnitTypes eUnit, bool bContinue = false, bool bTestVisible = false, bool bIgnoreCost = false) const;										// Exposed to Python
@@ -543,12 +545,11 @@ public:
 	bool isInstantCultureFlip() const;				// Exposed to Python
 	int getCultureRevoltChance() const;				// Exposed to Python: iCultureRevoltChance of the traits
 	bool isCivicReplaced(CivicTypes eCivic) const;				// Exposed to Python: ReplacedCivic
-	bool canDoCivicByTraits(CivicTypes eCivic) const;			// Exposed to Python: PrereqOrTraits and ReplacedCivic, without the techs
+	bool canDoCivicByTraits(CivicTypes eCivic) const;			// Exposed to Python: PrereqOrTraits, DisableTraits and ReplacedCivic, without the techs
 	bool isCivicOrReplacing(CivicTypes eCivic) const;			// added by this mod
 	void getFavoriteCivicTraits(CivicTypes eCivic, std::vector<TraitTypes>& aeTraits) const;	// added by this mod
 	bool isFavoriteCivicWithTraits(CivicTypes eCivic) const;	// Exposed to Python: bFavoriteCivic
 	CivicTypes getInitialCivic(CivicOptionTypes eCivicOption) const;	// added by this mod
-	bool isForbiddenCivic(CivicTypes eCivic) const;					// Exposed to Python: ForbiddenCivics of the traits
 	bool isMaxCitiesReached() const;									// Exposed to Python
 	bool isIgnoreObsoleteBuilding(BuildingTypes eBuilding) const;		// Exposed to Python
 	bool isIgnoreObsoleteSpecialBuilding(SpecialBuildingTypes eSpecialBuilding) const;	// Exposed to Python

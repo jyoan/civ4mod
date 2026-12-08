@@ -2798,6 +2798,30 @@ bool CvTeam::isBonusObsolete(BonusTypes eBonus) const
 	return false;
 }
 
+// DisableTraits of the techs (added by this mod): a living player of the team has one of the traits. For the team the tech
+// does not exist: it cannot have it (setHasTech: no research, trade, theft, free tech or tech of a team member), and the techs
+// after it do not need it (CvPlayer::canResearch)
+bool CvTeam::isTechDisabled(TechTypes eTech) const
+{
+	const std::vector<int>& aiTraits = GC.getTechInfo(eTech).getDisableTraitsVector();
+	int iI;
+
+	if (aiTraits.empty())
+	{
+		return false;
+	}
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).getTeam() == getID() && GET_PLAYER((PlayerTypes)iI).hasDisableTrait(aiTraits))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
 // A living player of the team has a trait that says yes (CvPlayer::hasTraitFlag; added by this mod)
 bool CvTeam::hasPlayerTraitFlag(bool (CvTraitInfo::*pGetter)() const) const
 {
@@ -5341,6 +5365,12 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 	ReligionTypes eClaimSlot = NO_RELIGION;
 
 	if (eIndex == NO_TECH)
+	{
+		return;
+	}
+
+	// DisableTraits of the tech (added by this mod): the team cannot have it
+	if (bNewValue && !isHasTech(eIndex) && isTechDisabled(eIndex))
 	{
 		return;
 	}

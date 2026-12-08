@@ -1021,6 +1021,13 @@ void CvCityAI::AI_chooseProduction()
     	}
     }
 	
+	// RelocateDirection of the projects (added by this mod): the city moves when a neighbouring site is clearly better.
+	// After the first defender and the first worker, and not in danger
+	if (!bDanger && AI_chooseRelocateProject())
+	{
+		return;
+	}
+
 	int iPercentOfDomination = 0;
 	int iOurPopPercent = 100 * GET_TEAM(getTeam()).getTotalPopulation() / std::max(1, GC.getGameINLINE().getTotalPopulation());
 	

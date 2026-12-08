@@ -518,6 +518,16 @@ int CyPlot::getUpgradeTimeLeft(int /*ImprovementTypes*/ eImprovement, int /*Play
 	return m_pPlot ? m_pPlot->getUpgradeTimeLeft((ImprovementTypes) eImprovement, (PlayerTypes) ePlayer) : -1;
 }
 
+int CyPlot::getTransformProgress()
+{
+	return m_pPlot ? m_pPlot->getTransformProgress() : -1;
+}
+
+int CyPlot::getTransformTurnsLeft()
+{
+	return m_pPlot ? m_pPlot->getTransformTurnsLeft() : -1;
+}
+
 void CyPlot::setUpgradeProgress(int iNewValue)
 {
 	if (m_pPlot)

@@ -278,6 +278,11 @@ def main(argv):
 		print('removed %d test elements and comments' % removed)
 		for line in references:
 			print('removed a reference: ' + line)
+		# The plot L-system again, without the test improvements
+		if subprocess.call(['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
+				os.path.join(repo, 'tools', 'make_plot_lsystem.ps1'), '-Bts', bts, '-Assets', assets]) != 0:
+			print('ERROR: make_plot_lsystem failed for the package')
+			return 1
 		problems = left_over(assets)
 		if problems:
 			print('ERROR: the word TEST is left:')

@@ -71,6 +71,7 @@ public:
 	int goldenAgeLength();
 	int victoryDelay(int /*VictoryTypes*/ eVictory);
 	int getImprovementUpgradeTime(int /* ImprovementTypes*/ eImprovement);
+	int getImprovementTransformTurns(int /* ImprovementTypes*/ eImprovement);	// added by this mod
 	bool canTrainNukes();
 
 	int /* EraTypes */ getCurrentEra();
