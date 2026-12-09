@@ -36605,7 +36605,7 @@
 			<Type>LEADER_INNOCENT</Type>
 			<Description>TXT_KEY_LEADER_INNOCENT</Description>
 			<Civilopedia>TXT_KEY_LEADER_INNOCENT_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_CHARLEMAGNE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_INNOCENT</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
 			<iBaseAttitude>2</iBaseAttitude>
 			<iBasePeaceWeight>10</iBasePeaceWeight>

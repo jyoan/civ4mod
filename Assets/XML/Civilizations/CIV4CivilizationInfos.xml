@@ -5683,7 +5683,7 @@
 			<Adjective>TXT_KEY_CIV_VATICAN_ADJECTIVE</Adjective>
 			<Civilopedia>TXT_KEY_CIV_VATICAN_PEDIA</Civilopedia>
 			<DefaultPlayerColor>PLAYERCOLOR_LIGHT_YELLOW</DefaultPlayerColor>
-			<ArtDefineTag>ART_DEF_CIVILIZATION_HOLY_ROMAN</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_VATICAN</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_EUROPEAN</UnitArtStyleType>
 			<bPlayable>1</bPlayable>

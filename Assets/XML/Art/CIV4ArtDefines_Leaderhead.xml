@@ -494,5 +494,13 @@
 			<NoShaderNIF>art/LeaderHeads/Attila/HisHoliness.nif</NoShaderNIF>
 			<BackgroundKFM>art/LeaderHeads/Attila/HisHoliness.kfm</BackgroundKFM>
 		</LeaderheadArtInfo>
+		<LeaderheadArtInfo>
+			<Type>ART_DEF_LEADER_INNOCENT</Type>
+			<Button>Art/Interface/Buttons/LeaderHeads/LEADER_INNOCENT.dds</Button>
+			<NIF>art/LeaderHeads/Innocent/HisHoliness.nif</NIF>
+			<KFM>art/LeaderHeads/Innocent/HisHoliness.kfm</KFM>
+			<NoShaderNIF>art/LeaderHeads/Innocent/HisHoliness.nif</NoShaderNIF>
+			<BackgroundKFM>art/LeaderHeads/Innocent/HisHoliness.kfm</BackgroundKFM>
+		</LeaderheadArtInfo>
 	</LeaderheadArtInfos>
 </Civ4ArtDefines>

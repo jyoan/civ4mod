@@ -304,3 +304,30 @@ VOC の組み文字は AI が崩すので、生成した絵に後から合成す
 - RGB は全面を白（255, 255, 255）にする。透明の部分も白にする（元の PNG の透明部分は黒なので、そのまま変換しない）
 - 1024 から 128 への縮小は高品質のフィルタ（Lanczos など）で行い、輪郭に 1〜2 px のなめらかなアルファの階調を残す
 - 確かめ方: 変換後の DDS を読み戻し、アルファの値が 17 の倍数で 10 種類以上あり、輪郭の 1 px の内側に 6 段階の段（縁取りのような輪）が出ていないこと
+
+## I. バチカン（2026-12-08 に依頼。同日に接続）
+
+`civ-design` の文明バチカン市国（指導者インノケンティウス3世）の分。作業は 6 項目・7 ファイル。仕様と作り方はフン（H）と同じで、ボタンは `AGENTS.md` の形式（非圧縮 A8R8G8B8、64×64、ミップマップなし）。XML の `<Button>` の差し替え、ArtDefine の複製、会話の絵のモデル（nif）の用意は Claude が行うので、Codex は画像ファイルだけを置く。
+
+### 一覧
+
+ボタンは `Assets/Art/Interface/Buttons/` に直接置く。指導者の一枚絵と旗は Codex の書き込み範囲の外なので、`art-src/vatican/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/vatican/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Innocent_Happy.dds / Innocent_Angry.dds（指導者の一枚絵、2 枚） | `art-src/vatican/handoff/Art/LeaderHeads/Innocent/` | シャルルマーニュ | G の国王と同じ形式と手順（512×512、DXT1、ミップマップなし、131,200 バイト。512×660 で描いて縦だけ 512 に縮める。2 枚は表情以外を完全に同じにする） |
+| LEADER_INNOCENT（ボタン） | `Buttons/LeaderHeads/` | シャルルマーニュ | 縦に縮める前の一枚絵から作る |
+| FlagDECAL_Vatican.dds（旗） | `art-src/vatican/handoff/Art/Interface/TeamColor/` | 神聖ローマ | H の「旗の変換のやり直し」と同じ形式（128×128、DXT3、ミップマップは 1×1 まで全部、RGB は全面が白、Lanczos で縮小）。チームの色（薄い黄色）はゲームが付ける |
+| CIVILIZATION_VATICAN（文明のボタン） | `Buttons/Civilizations/` | 神聖ローマ | 旗の図柄を、本体の文明のボタンと同じ見た目にする |
+| PROMOTION_CRUSADER（十字軍） | `Buttons/Promotions/` | 戦闘術Ⅰ | 昇進のプロンプト（`art-src/prompts/promotion.md`） |
+| BUILDING_VATICAN（固有の使徒宮殿） | `Buttons/Buildings/` | 使徒宮殿 | 共通（ボタン） |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| 指導者の一枚絵 | oil painting portrait of Pope Innocent III, early 13th century pope in his late thirties, clean-shaven, narrow face, tall white conical papal tiara with a single gold crown band, white pallium with black crosses over a red chasuble, one hand raised in blessing, half body, solemn and commanding, medieval fresco colors, dark background | 長いひげや三重冠にしない（後の時代の教皇に見える） |
+| Innocent_Angry | 同じ絵で、眉を寄せて口を引き結び、見下ろすような厳しい目にする | 祝福の手などの構図は変えない |
+| FlagDECAL_Vatican | the two crossed keys of Saint Peter under a papal tiara, flat white silhouette, heraldic, no background | 鍵の歯と輪が 128 px でつぶれない太さにする |
+| PROMOTION_CRUSADER | a single large red cross on a white heater shield, flat bold silhouette | レコンキスタ（赤い十字の旗と城の塔）と見分けられるように、旗や塔を描かない |
+| BUILDING_VATICAN | the great dome of Saint Peter's Basilica glowing in golden light | 小さくても丸屋根と分かる大きさにする |

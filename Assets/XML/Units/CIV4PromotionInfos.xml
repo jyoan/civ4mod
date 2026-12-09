@@ -5181,7 +5181,7 @@
 			<iEnemyHealChange>10</iEnemyHealChange>
 			<iNeutralHealChange>10</iNeutralHealChange>
 			<iFriendlyHealChange>10</iFriendlyHealChange>
-			<Button>,Art/Interface/Buttons/Promotions/Combat1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,8,2</Button>
+			<Button>Art/Interface/Buttons/Promotions/PROMOTION_CRUSADER.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SCOURGE_MOUNTED</Type>

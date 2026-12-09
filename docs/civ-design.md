@@ -659,13 +659,13 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `CIVILIZATION_NEUSTRIA`・`AQUITAINE`・`BURGUNDY`・`LOMBARDY`・`SAXONY`・`BAVARIA` | 神聖ローマの諸侯（公式シナリオ Charlemagne の文明の複製）。`bPlayable`・`bAIPlayable` 0、文明の志向なし。帝国諸侯の `CivilizationTypes` |
 | `LEADER_CHILPERIC`・`WAIFAR`・`GUNDOBAD`・`ALBOIN`・`WIDUKIND`・`TASSILO` | 諸侯の指導者（シナリオの指導者の複製、志向は封臣だけ）。絵はシナリオの静止画 `ART_DEF_LEADER_*` |
 | `TRAIT_LAST_PROPHET`（最後の預言者、短縮名「預言者」） | アラブの文明の志向（`TRAIT_BEDOUIN` の置き換え。ベドウィンの志向は XML に残し、誰も持たない）。`bClaimLastReligion` 1、`PyOnLastReligionClaimed` で聖地に大預言者 1 人 |
-| `CIVILIZATION_VATICAN`（バチカン市国） | 新しい文明（2026-12-05。神聖ローマの複製）。初期技術は神秘主義・狩猟、色は `PLAYERCOLOR_LIGHT_YELLOW`、固有ユニットなし、都市名はバチカン・アヴィニョン・ラヴェンナ・ボローニャ・ペルージャ・アンコーナ。旗と絵は仮に神聖ローマ |
-| `LEADER_INNOCENT`（インノケンティウス3世） | バチカンの指導者。性格はガンジーの複製、外交の音楽はシャルルマーニュ、絵は仮にシャルルマーニュ。好きな宗教はキリスト教、好きな社会制度は神権政治。指導者の志向は `TRAIT_PLENITUDO_POTESTATIS` |
+| `CIVILIZATION_VATICAN`（バチカン市国） | 新しい文明（2026-12-05。神聖ローマの複製）。初期技術は神秘主義・狩猟、色は `PLAYERCOLOR_LIGHT_YELLOW`、固有ユニットなし、都市名はバチカン・アヴィニョン・ラヴェンナ・ボローニャ・ペルージャ・アンコーナ。旗とボタンは Codex の画像（`ART_DEF_CIVILIZATION_VATICAN`） |
+| `LEADER_INNOCENT`（インノケンティウス3世） | バチカンの指導者。性格はガンジーの複製、外交の音楽はシャルルマーニュ、絵は 2D の一枚絵（`ART_DEF_LEADER_INNOCENT`。国王と同じ `HisHoliness.nif` の複製）。好きな宗教はキリスト教、好きな社会制度は神権政治。指導者の志向は `TRAIT_PLENITUDO_POTESTATIS` |
 | `TRAIT_HOLY_SEE`（聖座、短縮名「聖座」） | バチカンの文明の志向。`bOneCityChallenge`、`iCityRadiusChange` 2・`iCultureRangeChange` 2、`iBonusStackLimit` 2、`iMaxNationalWondersPerCityForOCC` -1、`PyOnCityFounded` の `foundReligionInFirstCity(pPlayer, 'RELIGION_CHRISTIANITY')` で最初の都市にキリスト教を創始 |
 | `TRAIT_PLENITUDO_POTESTATIS`（教皇権、短縮名「教皇権」） | インノケンティウス3世の志向。`Excommunication`（`AttitudeThreshold` 苛立ち）、`VoteSources`（使徒宮殿で常に事務総長、追加の票 20%、決議の間隔 −50%）。`VOTE_CRUSADE` の `PrereqOrTraits`。十字軍の説明は `Help` に手で書く |
-| `PROMOTION_CRUSADER`（十字軍） | 十字軍の決議の参加国のユニットが期間中に持つ昇進。戦闘力 +10%、回復（敵・中立・自国の領土）+10。ボタンは戦闘術Ⅰ |
+| `PROMOTION_CRUSADER`（十字軍） | 十字軍の決議の参加国のユニットが期間中に持つ昇進。戦闘力 +10%、回復（敵・中立・自国の領土）+10。ボタンは Codex の画像 |
 | `VOTE_CRUSADE`（civ-design の値） | `iTurns` 10、`PromotionType` `PROMOTION_CRUSADER`、`iCooldownTurns` 20、`PrereqOrTraits` `TRAIT_PLENITUDO_POTESTATIS`（ほかは master の検証用の値のまま） |
-| `BUILDING_VATICAN`（バチカン） | バチカンの固有の使徒宮殿（使徒宮殿の複製で `PrereqTech` NONE） |
+| `BUILDING_VATICAN`（バチカン） | バチカンの固有の使徒宮殿（使徒宮殿の複製で `PrereqTech` NONE）。3D は使徒宮殿のまま、ボタンは専用の `ART_DEF_BUILDING_VATICAN` で Codex の画像 |
 | `CIVILIZATION_HUNS`（フン帝国） | 新しい文明（2026-12-08。モンゴルの複製）。初期技術は狩猟・畜産、色は `PLAYERCOLOR_GREEN_AND_WHITE`（緑と黒は旗が黒地に濃い緑で見づらかったので替えた）、固有ユニットはフンの弓騎兵・フンの重騎兵、固有建物なし、都市名はアッティラの宮廷・アクィンクム・シルミウム・ナイスス・ヴィミナキウム・マルグス（シルミウム・ナイススは本体のキー）。旗とボタンは Codex の画像（`ART_DEF_CIVILIZATION_HUNS`） |
 | `LEADER_ATTILA`（アッティラ） | フンの指導者。チンギス・ハーンの複製（性格・外交の音楽）。絵は 2D の一枚絵（`ART_DEF_LEADER_ATTILA`。国王と同じ `HisHoliness.nif` の複製）。志向は攻撃・カリスマ・神の鞭 |
 | `TRAIT_GREAT_MIGRATION`（民族大移動、短縮名「大移動」） | フンの文明の志向。`iMaxCities` 3。固有の施設と移動のプロジェクトの前提、作れない施設の `DisableTraits` |

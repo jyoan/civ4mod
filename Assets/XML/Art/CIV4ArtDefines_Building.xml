@@ -1627,5 +1627,15 @@
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/BUILDING_CORPORATION_VOC.dds</Button>
 		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_VATICAN</Type>
+			<LSystem>LSYSTEM_2x4</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.28</fScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Apostolic_Palace/Apostolic_Palace.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BUILDING_VATICAN.dds</Button>
+		</BuildingArtInfo>
 	</BuildingArtInfos>
 </Civ4ArtDefines>
