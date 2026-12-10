@@ -179,8 +179,7 @@
 - その生産の `TechPrereq` なしで都市が選べる（`CvPlayer::canMaintain`）。
 - アルファベットなしで研究、通貨なしで富。
 - 志向を失うと、次に都市が生産を続けられるか確かめたときに外れる（BtS の判定）。
-- 生産の種類は `LoadPostMenuGlobals`（ゲームを始めるとき）で読み込まれるので、`CvTraitInfo::readPass4()` で番号に変える（文字列を残しておき、読み込み直されても同じ結果になる）。
-- このため文明選択の画面など、ゲームの前の説明文には出ない。
+- 生産の種類は `readPass3()` より後に読み込まれるので、`CvTraitInfo::readPass4()` で番号に変える。
 - 説明文 `TXT_KEY_TRAIT_NO_TECH_PROCESSES`（「技術なしで選べる生産: 富, 研究」）。
 - Python は `CyPlayer.isNoTechProcess(eProcess)`、`CvTraitInfo.isNoTechProcess(iProcess)`
 

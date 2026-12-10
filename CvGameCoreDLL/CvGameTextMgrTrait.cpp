@@ -1871,8 +1871,7 @@ void CvGameTextMgr::parseTraitRevealAndStartEffects(CvWStringBuffer& szHelpStrin
 		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_LEND_LEASE_ATTITUDE", kTrait.getLendLeaseAttitudeChange(), ((kTrait.getLendLeaseAttitudeLimit() <= 0 || kTrait.getLendLeaseAttitudeLimit() > 4) ? 4 : kTrait.getLendLeaseAttitudeLimit())));
 	}
 
-	// "Can build without the technology: Research". The processes are loaded when a game is launched: none on the screens
-	// before (GC.getNumProcessInfos() is 0)
+	// "Can build without the technology: Research"
 	bFirst = true;
 	for (iI = 0; iI < GC.getNumProcessInfos(); iI++)
 	{
@@ -1971,22 +1970,32 @@ static bool isTypeInList(const std::vector<int>& aiTypes, int iType)
 }
 
 // The part of the trait help for PrereqOrTraits and DisableTraits of the espionage missions and PrereqOrTraits of the
-// processes (added by this mod). The missions and the processes are loaded when a game is launched: none on the screens
-// before (GC.getNumEspionageMissionInfos() is 0)
+// processes (added by this mod)
 void CvGameTextMgr::parseTraitEspionageMissions(CvWStringBuffer& szHelpString, TraitTypes eTrait)
 {
 	CvWString szTempBuffer;
+	CvWString szProcess;
 	bool bFirst;
 	int iI;
+	int iJ;
 
-	// "Unique process: Espionage"
+	// "Unique process: Espionage (100% of the production into espionage)"
 	bFirst = true;
 	for (iI = 0; iI < GC.getNumProcessInfos(); iI++)
 	{
-		if (isTypeInList(GC.getProcessInfo((ProcessTypes)iI).getPrereqOrTraitsVector(), eTrait))
+		CvProcessInfo& kProcess = GC.getProcessInfo((ProcessTypes)iI);
+		if (isTypeInList(kProcess.getPrereqOrTraitsVector(), eTrait))
 		{
+			szProcess = kProcess.getDescription();
+			for (iJ = 0; iJ < NUM_COMMERCE_TYPES; iJ++)
+			{
+				if (kProcess.getProductionToCommerceModifier(iJ) != 0)
+				{
+					szProcess += gDLL->getText("TXT_KEY_TRAIT_PROCESS_CONVERTS", kProcess.getProductionToCommerceModifier(iJ), GC.getYieldInfo(YIELD_PRODUCTION).getChar(), GC.getCommerceInfo((CommerceTypes)iJ).getChar());
+				}
+			}
 			szTempBuffer.Format(L"%s  %s", NEWLINE, gDLL->getText("TXT_KEY_TRAIT_UNIQUE_PROCESSES").c_str());
-			setListHelp(szHelpString, szTempBuffer.GetCString(), GC.getProcessInfo((ProcessTypes)iI).getDescription(), L", ", bFirst);
+			setListHelp(szHelpString, szTempBuffer.GetCString(), szProcess.GetCString(), L", ", bFirst);
 			bFirst = false;
 		}
 	}

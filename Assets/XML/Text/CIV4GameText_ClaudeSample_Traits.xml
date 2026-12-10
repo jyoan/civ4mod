@@ -2118,6 +2118,15 @@
 		<Japanese>[ICON_BULLET]&#22266;&#26377;&#12398;&#29983;&#29987;: </Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_PROCESS_CONVERTS</Tag>
+		<English>[SPACE](%d1%% of %F2 into %F3)</English>
+		<French>[SPACE](%d1%% of %F2 into %F3)</French>
+		<German>[SPACE](%d1%% of %F2 into %F3)</German>
+		<Italian>[SPACE](%d1%% of %F2 into %F3)</Italian>
+		<Spanish>[SPACE](%d1%% of %F2 into %F3)</Spanish>
+		<Japanese>&#65288;%F2&#12398;%d1%%&#12434;%F3&#12395;&#22793;&#25563;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_EXPLORATION_REWARD</Tag>
 		<English>[ICON_BULLET]+%s3%F4 for each %d2 %s1 revealed during the turn</English>
 		<French>[ICON_BULLET]+%s3%F4 for each %d2 %s1 revealed during the turn</French>

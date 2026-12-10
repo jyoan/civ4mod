@@ -20559,7 +20559,7 @@ bool CvProcessInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(szTextVal, "TechPrereq");
 	m_iTechPrereq = pXML->FindInInfoClass(szTextVal);
 
-	// PrereqOrTraits (added by this mod): the traits are loaded before the processes (LoadPostMenuGlobals)
+	// PrereqOrTraits (added by this mod): the traits are loaded before the processes
 	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
 
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(),"ProductionToCommerceModifiers"))
@@ -28288,7 +28288,7 @@ bool CvEspionageMissionInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iCounterespionageNumTurns, "iCounterespionageNumTurns");
 	pXML->GetChildXmlValByName(&m_iCounterespionageMod, "iCounterespionageMod");
 	pXML->GetChildXmlValByName(&m_iDifficultyMod, "iDifficultyMod");
-	// Added by this mod. The traits are loaded before the espionage missions (LoadPostMenuGlobals)
+	// Added by this mod. The traits are loaded before the espionage missions
 	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
 	readTypeList(pXML, "DisableTraits", m_aiDisableTraits);
 	pXML->GetChildXmlValByName(&m_bKillGreatPerson, "bKillGreatPerson");
