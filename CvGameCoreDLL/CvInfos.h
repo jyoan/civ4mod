@@ -5427,7 +5427,7 @@ public:
 	bool isNoTechProcess(int iProcess) const;	// Exposed to Python
 	bool isNoConscriptExperiencePenalty() const;	// Exposed to Python
 	bool isFreeTech(int iTech) const;			// Exposed to Python
-	void readPass4();	// added by this mod: the types loaded with LoadPostMenuGlobals (processes)
+	void readPass4();	// added by this mod: the types loaded after readPass3() (processes)
 	// Batch of 2026-11-19, the counterparts of the tags that existed for only one of happiness/health or yield/commerce
 	int getYieldChange(int i) const;			// Exposed to Python
 	int* getYieldChangeArray() const;
@@ -5859,7 +5859,7 @@ protected:
 	std::vector<CvString> m_aszLockedImprovementTypes;	// as strings until readPass3() (improvements are loaded after traits)
 	std::vector<CvString> m_aszRevealBonusTypes;	// as strings until readPass3() (bonuses are loaded after traits)
 	bool* m_pabNoTechProcess;	// added by this mod: NoTechProcesses, [process], NULL when not set
-	std::vector<CvString> m_aszNoTechProcessTypes;	// kept for readPass4() (processes are loaded with LoadPostMenuGlobals)
+	std::vector<CvString> m_aszNoTechProcessTypes;	// kept for readPass4() (processes are loaded after readPass3())
 	bool m_bNoConscriptExperiencePenalty;	// added by this mod
 	bool* m_pabFreeTech;	// added by this mod: FreeTechs, [tech]
 	int* m_paiYieldChange;	// added by this mod: YieldChanges, [yield]

@@ -4122,7 +4122,7 @@ void CvTraitInfo::readUnitAndCityValues(CvXMLLoadUtility* pXML)
 // the start of the game (added by this mod)
 void CvTraitInfo::readRevealAndStartValues(CvXMLLoadUtility* pXML)
 {
-	// Bonuses: readPass3(). Processes are loaded with LoadPostMenuGlobals: readPass4()
+	// Bonuses: readPass3(). Processes are loaded after that: readPass4()
 	readTypeList(pXML, "NoTechProcesses", m_aszNoTechProcessTypes);
 	// Same format as FreeTechs of the civilizations. The techs are loaded before the traits
 	pXML->SetVariableListTagPair(&m_pabFreeTech, "FreeTechs", sizeof(GC.getTechInfo((TechTypes)0)), GC.getNumTechInfos());
@@ -4507,8 +4507,7 @@ static void resolveTypeValueList(const TCHAR* szListTag, std::vector<CvString>& 
 	aiValues.clear();
 }
 
-// NoTechProcesses (added by this mod): CvXMLLoadUtility::LoadPostMenuGlobals calls this after it loads the processes. The
-// types stay as strings, in case it runs again
+// NoTechProcesses (added by this mod): CvXMLLoadUtility::LoadPreMenuGlobals calls this after it loads the processes
 void CvTraitInfo::readPass4()
 {
 	resolveTypeList("NoTechProcesses", m_aszNoTechProcessTypes, GC.getNumProcessInfos(), &m_pabNoTechProcess);

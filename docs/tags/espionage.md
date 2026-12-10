@@ -12,7 +12,7 @@
 - `CvPlayer::getEspionageMissionBaseCost` が -1（無効）を返すので、スパイの任務の一覧・諜報顧問の費用・AI のどれにも効く（諜報顧問の一覧には費用なしの行として残る。BtS で `iCost` が -1 でない任務は一覧に出るため）。
 - 志向は諜報任務より先に読み込まれるので `read` で番号に変える。
 - 志向の説明文に、その志向が `PrereqOrTraits` にある任務を `TXT_KEY_TRAIT_ENABLED_ESPIONAGE_MISSIONS`（「使える諜報任務: 水源への毒混入（検証用）, …」）、`DisableTraits` にある任務を `TXT_KEY_TRAIT_DISABLED_ESPIONAGE_MISSIONS`（「使えない諜報任務: 水源への毒混入, …」）で出す。
-- 諜報任務は `LoadPostMenuGlobals`（ゲームを始めるとき）で読み込まれるので、文明選択の画面など、ゲームの前の説明文には出ない。
+- 諜報任務は `LoadPreMenuGlobals` で読み込むので、メインメニューのシヴィロペディアや文明選択の画面の説明文にも出る（2026-12-10。BtS ではゲームを始めるときに読み込まれ、それまでは出なかった）。
 - Python は `CyPlayer.isEspionageMissionAllowed(eMission)`（任務のタグは Python に公開していない）
 
 ## `EspionageMissionInfo/bKillGreatPerson`・`bKidnapGreatPerson`

@@ -426,7 +426,7 @@ Several tags in `SpecialistInfo` give a specialist the same effect as the buildi
 - `CIV4ProcessInfo.xml` is the one of Warlords (J) (BtS (J) does not have it).
 - If you set `TechPrereq` to `NONE`, it can be chosen without a technology (the base game did not consider `NONE`).
 - The base game has no production of espionage points, but if you add a process with a value in the fourth entry of `ProductionToCommerceModifiers` (espionage), hammers can be turned into espionage points.
-- The text of the trait shows "Unique production: Espionage" (not in the text before the game starts).
+- The text of the trait shows "Unique process: Espionage (100% of [production] into [espionage])".
 
 ```xml
 <ProcessInfo>

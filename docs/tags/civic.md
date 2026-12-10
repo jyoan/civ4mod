@@ -186,11 +186,11 @@
 - ファイル: `CIV4ProcessInfo.xml`
 - 生産の種類（富・研究など）の固有。
 - `<TraitType>` を何個でも書け、どれかの志向を持つプレイヤーだけが都市で選べる（`CvPlayer::canMaintain`。省略で誰でも）。
-- 生産の種類は `LoadPostMenuGlobals` で読み込まれるので `read` で番号に変える。
+- 生産の種類は志向より後に読み込まれるので `read` で番号に変える。
 - `CIV4ProcessInfo.xml` は Warlords(J) のものを Mod に入れた（BtS(J) には無い）。
 - あわせて `TechPrereq` を `NONE` にすると技術なしで選べるようにした（BtS では `NONE` を考えていない）。
 - BtS には諜報ポイントの生産が無いので、`ProductionToCommerceModifiers` の 4 つ目（諜報）に値を書いた生産を足せば、ハンマーを諜報ポイントに変えられる（検証用 `PROCESS_TEST_ESPIONAGE`）。
-- 志向の説明文に `TXT_KEY_TRAIT_UNIQUE_PROCESSES`（「固有の生産: 諜報（検証用）」。ゲームの前の説明文には出ない）
+- 志向の説明文に `TXT_KEY_TRAIT_UNIQUE_PROCESSES` と `TXT_KEY_TRAIT_PROCESS_CONVERTS`（「固有の生産: 諜報（検証用）（[生産]の100%を[諜報]に変換）」）。2026-12-10 から、メインメニューのシヴィロペディアや文明選択の画面にも出る（`docs/xml-rules.md`）
 
 ### `ProjectInfo/PrereqOrTechs`、`PrereqOrTraits`
 

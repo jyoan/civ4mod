@@ -696,6 +696,16 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	// Spells (added by this mod, same file as FFH2). They refer to promotions, units, techs and civilizations, so they are loaded after them
 	LoadGlobalClassInfo(GC.getSpellInfo(), "CIV4SpellInfos", "Units", "Civ4SpellInfos/SpellInfos/SpellInfo", false);
 
+	// Moved here from LoadPostMenuGlobals by this mod: the trait help lists the processes and the espionage missions of the
+	// trait, also in the Civilopedia of the main menu and when the player chooses a leader
+	LoadGlobalClassInfo(GC.getProcessInfo(), "CIV4ProcessInfo", "GameInfo", "Civ4ProcessInfo/ProcessInfos/ProcessInfo", false);
+	for (int iProcessTrait = 0; iProcessTrait < GC.getNumTraitInfos(); ++iProcessTrait)
+	{
+		// Trait NoTechProcesses (added by this mod): processes are loaded after traits
+		GC.getTraitInfo((TraitTypes)iProcessTrait).readPass4();
+	}
+	LoadGlobalClassInfo(GC.getEspionageMissionInfo(), "CIV4EspionageMissionInfo", "GameInfo", "Civ4EspionageMissionInfo/EspionageMissionInfos/EspionageMissionInfo", false);
+
 	// add types to global var system
 	for (int i = 0; i < GC.getNumCursorInfos(); ++i)
 	{
@@ -794,14 +804,7 @@ bool CvXMLLoadUtility::LoadPostMenuGlobals()
 	LoadGlobalClassInfo(GC.getCameraOverlayInfo(), "CIV4CameraOverlayInfos", "Misc", "Civ4CameraOverlayInfos/CameraOverlayInfos/CameraOverlayInfo", false);
 
 
-	UpdateProgressCB("Global Process");
-
-	LoadGlobalClassInfo(GC.getProcessInfo(), "CIV4ProcessInfo", "GameInfo", "Civ4ProcessInfo/ProcessInfos/ProcessInfo", false);
-	for (int iTrait = 0; iTrait < GC.getNumTraitInfos(); ++iTrait)
-	{
-		// Trait NoTechProcesses (added by this mod): processes are loaded after traits
-		GC.getTraitInfo((TraitTypes)iTrait).readPass4();
-	}
+	UpdateProgressCB("Global Process");	// this mod loads the processes in LoadPreMenuGlobals
 
 	UpdateProgressCB("Global Emphasize");
 
@@ -838,7 +841,7 @@ bool CvXMLLoadUtility::LoadPostMenuGlobals()
 	LoadGlobalClassInfo(GC.getQuestInfo(), "Civ4QuestInfos", "Misc", "Civ4QuestInfos/QuestInfo", false);
 	LoadGlobalClassInfo(GC.getTutorialInfo(), "Civ4TutorialInfos", "Misc", "Civ4TutorialInfos/TutorialInfo", false);
 
-	LoadGlobalClassInfo(GC.getEspionageMissionInfo(), "CIV4EspionageMissionInfo", "GameInfo", "Civ4EspionageMissionInfo/EspionageMissionInfos/EspionageMissionInfo", false);
+	// This mod loads the espionage missions in LoadPreMenuGlobals
 
 	DestroyFXml();
 	return true;
