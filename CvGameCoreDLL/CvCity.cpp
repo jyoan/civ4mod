@@ -5775,6 +5775,8 @@ int CvCity::badHealth(bool bNoAngry, int iExtra) const
 	iTotalHealth += std::min(0, getTraitCommerceHealth());	// CommerceHealths of the traits (added by this mod)
 	iTotalHealth += std::min(0, getCityEffectHealth());	// iHealth of the CityEffects of the traits (added by this mod)
 
+	// With getExtraBuildingBadHealth(). BtS added that once more at the end of this function, even with isBuildingOnlyHealthy()
+	// (fixed by this mod)
 	iHealth = totalBadBuildingHealth();
 	if (iHealth < 0)
 	{
@@ -5788,12 +5790,6 @@ int CvCity::badHealth(bool bNoAngry, int iExtra) const
 	}
 
 	iHealth = GC.getHandicapInfo(getHandicapType()).getHealthBonus();
-	if (iHealth < 0)
-	{
-		iTotalHealth += iHealth;
-	}
-
-	iHealth = getExtraBuildingBadHealth();
 	if (iHealth < 0)
 	{
 		iTotalHealth += iHealth;
