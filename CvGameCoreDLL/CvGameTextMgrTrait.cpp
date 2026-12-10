@@ -127,6 +127,43 @@ CvWString getLinkText(const wchar* szName)
 	return CvWString::format(L"<link=literal>%s</link>", szName);
 }
 
+// The unit of a unit class that a trait gives (SeaStart, CityFoundedUnits), for its help (added by this mod): the unit of
+// eCivilization. Without a civilization (the page of the trait), the unit of the civilizations that have the trait when
+// they share it, else the default unit. NO_UNIT: the civilization does not have the class
+static UnitTypes getTraitHelpUnit(TraitTypes eTrait, int iUnitClass, CivilizationTypes eCivilization)
+{
+	UnitTypes eUnit = NO_UNIT;
+	UnitTypes eLoopUnit;
+	bool bFound = false;
+	int iI;
+
+	if (iUnitClass == NO_UNITCLASS)
+	{
+		return NO_UNIT;
+	}
+
+	if (eCivilization != NO_CIVILIZATION)
+	{
+		return (UnitTypes)GC.getCivilizationInfo(eCivilization).getCivilizationUnits(iUnitClass);
+	}
+
+	for (iI = 0; iI < GC.getNumCivilizationInfos(); iI++)
+	{
+		if (GC.getCivilizationInfo((CivilizationTypes)iI).hasTrait(eTrait))
+		{
+			eLoopUnit = (UnitTypes)GC.getCivilizationInfo((CivilizationTypes)iI).getCivilizationUnits(iUnitClass);
+			if (bFound && eLoopUnit != eUnit)
+			{
+				return (UnitTypes)GC.getUnitClassInfo((UnitClassTypes)iUnitClass).getDefaultUnitIndex();
+			}
+			eUnit = eLoopUnit;
+			bFound = true;
+		}
+	}
+
+	return (bFound ? eUnit : (UnitTypes)GC.getUnitClassInfo((UnitClassTypes)iUnitClass).getDefaultUnitIndex());
+}
+
 // One entry of TerrainYieldChanges and the like: "+1 food: Forest, Jungle". iLast starts a new line when the value changes
 // (added by this mod)
 static void appendTraitPlotYieldChange(CvWStringBuffer& szHelpString, int iChange, int iYield, const wchar* szName, int& iLast, const char* szKey = "TXT_KEY_CIVIC_IMPROVEMENT_YIELD_CHANGE")
@@ -567,7 +604,7 @@ void CvGameTextMgr::parseTraitCityFoundingEffects(CvWStringBuffer& szHelpString,
 }
 
 // The part of the trait help for spreads and units (iReligionSpreadChange, golden age moves, CityFoundedUnits) (added by this mod)
-void CvGameTextMgr::parseTraitSpreadAndUnitEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait)
+void CvGameTextMgr::parseTraitSpreadAndUnitEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait, CivilizationTypes eCivilization)
 {
 	CvTraitInfo& kTrait = GC.getTraitInfo(eTrait);
 	CvWString szTempBuffer;
@@ -618,14 +655,14 @@ void CvGameTextMgr::parseTraitSpreadAndUnitEffects(CvWStringBuffer& szHelpString
 	// always needs the coast
 	for (iI = 0; iI < kTrait.getNumCityFoundedUnits(); iI++)
 	{
-		int iFoundedUnit = GC.getUnitClassInfo((UnitClassTypes)kTrait.getCityFoundedUnitClass(iI)).getDefaultUnitIndex();
-		if (iFoundedUnit == NO_UNIT)
+		UnitTypes eFoundedUnit = getTraitHelpUnit(eTrait, kTrait.getCityFoundedUnitClass(iI), eCivilization);
+		if (eFoundedUnit == NO_UNIT)
 		{
 			continue;
 		}
-		szText = getLinkText(GC.getUnitInfo((UnitTypes)iFoundedUnit).getDescription());
+		szText = getLinkText(GC.getUnitInfo(eFoundedUnit).getDescription());
 		CityCondition kFoundedUnitCondition = kTrait.getCityFoundedUnitCondition(iI);
-		if (GC.getUnitInfo((UnitTypes)iFoundedUnit).getDomainType() == DOMAIN_SEA)
+		if (GC.getUnitInfo(eFoundedUnit).getDomainType() == DOMAIN_SEA)
 		{
 			kFoundedUnitCondition.bCoastal = true;
 		}
@@ -639,7 +676,7 @@ void CvGameTextMgr::parseTraitSpreadAndUnitEffects(CvWStringBuffer& szHelpString
 }
 
 // The part of the trait help for the territory (start bias, bBarbarianAlly, bInlandCanals, global warming, pillage) (added by this mod)
-void CvGameTextMgr::parseTraitTerritoryEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait)
+void CvGameTextMgr::parseTraitTerritoryEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait, CivilizationTypes eCivilization)
 {
 	CvTraitInfo& kTrait = GC.getTraitInfo(eTrait);
 	CvWString szTempBuffer;
@@ -670,14 +707,10 @@ void CvGameTextMgr::parseTraitTerritoryEffects(CvWStringBuffer& szHelpString, Tr
 	// SeaStart (added by this mod): "Starts at sea with the starting units on Galleons (...)"
 	if (kTrait.isSeaStart())
 	{
-		int iShip = NO_UNIT;
-		if (kTrait.getSeaStartUnitClass() != NO_UNITCLASS)
+		UnitTypes eShip = getTraitHelpUnit(eTrait, kTrait.getSeaStartUnitClass(), eCivilization);
+		if (eShip != NO_UNIT)
 		{
-			iShip = GC.getUnitClassInfo((UnitClassTypes)kTrait.getSeaStartUnitClass()).getDefaultUnitIndex();
-		}
-		if (iShip != NO_UNIT)
-		{
-			CvWString szShip = getLinkText(GC.getUnitInfo((UnitTypes)iShip).getDescription());
+			CvWString szShip = getLinkText(GC.getUnitInfo(eShip).getDescription());
 			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_SEA_START", szShip.GetCString()));
 		}
 		else
