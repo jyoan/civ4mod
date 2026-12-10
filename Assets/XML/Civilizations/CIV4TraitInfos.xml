@@ -4129,5 +4129,66 @@
 				</FreePromotionSet>
 			</FreePromotionSets>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_WAYFINDING</Type>
+			<Description>TXT_KEY_TRAIT_WAYFINDING</Description>
+			<ShortDescription>TXT_KEY_TRAIT_WAYFINDING_SHORT</ShortDescription>
+			<TerrainYieldChanges>
+				<TerrainYieldChange>
+					<TerrainType>TERRAIN_OCEAN</TerrainType>
+					<Yields>
+						<iYield>1</iYield>
+					</Yields>
+				</TerrainYieldChange>
+			</TerrainYieldChanges>
+			<TerrainTrades>
+				<TerrainTrade>
+					<TerrainType>TERRAIN_OCEAN</TerrainType>
+					<bTerrainTrade>1</bTerrainTrade>
+				</TerrainTrade>
+			</TerrainTrades>
+			<bStockEspionageBeforeContact>1</bStockEspionageBeforeContact>
+			<ExplorationRewards>
+				<ExplorationReward>
+					<ExplorePlotType>EXPLORE_PLOT_WATER</ExplorePlotType>
+					<CommerceType>COMMERCE_RESEARCH</CommerceType>
+					<iPercent>50</iPercent>
+				</ExplorationReward>
+				<ExplorationReward>
+					<ExplorePlotType>EXPLORE_PLOT_WATER</ExplorePlotType>
+					<CommerceType>COMMERCE_GOLD</CommerceType>
+					<iPercent>25</iPercent>
+				</ExplorationReward>
+				<ExplorationReward>
+					<ExplorePlotType>EXPLORE_PLOT_WATER</ExplorePlotType>
+					<CommerceType>COMMERCE_ESPIONAGE</CommerceType>
+					<iPercent>25</iPercent>
+				</ExplorationReward>
+			</ExplorationRewards>
+			<StartBias>
+				<SeaStart>
+					<ShipUnitClass>UNITCLASS_GALLEY</ShipUnitClass>
+				</SeaStart>
+			</StartBias>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_SPLINTERED_PADDLE</Type>
+			<Description>TXT_KEY_TRAIT_SPLINTERED_PADDLE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_SPLINTERED_PADDLE_SHORT</ShortDescription>
+			<CityEffects>
+				<CityEffect>
+					<CityCondition>
+						<bOverseas>1</bOverseas>
+					</CityCondition>
+					<iHappiness>1</iHappiness>
+				</CityEffect>
+			</CityEffects>
+			<Regions>
+				<iOverseasMaintenanceModifier>-50</iOverseasMaintenanceModifier>
+			</Regions>
+			<Borders>
+				<bNoPillage>1</bNoPillage>
+			</Borders>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

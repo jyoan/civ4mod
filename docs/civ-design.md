@@ -112,7 +112,9 @@
 | `PyOnCityLost`（`createPartisans`）、昇進の `ConditionalCombat/iConqueredCityAttack`、`Liberation` | ド・ゴール |
 | `bAtWar` + `PyOnGained`（`createCityConscripts`）、陸の戦闘ユニットへの `bRiver` の昇進、全戦闘ユニットへの `ConditionalCombat/iFormerMaster` の昇進 | ワシントン |
 | `bAtWar` + `PyOnLost` で期間つきの志向（`CommerceModifiers` の文化、`iHappiness`） | アショーカ（2026-11-29 に徳川家康から移った） |
-| `bStockEspionageBeforeContact`（接触前の諜報の蓄積） | スターリン（ハワイにも付ける。ユーザーの指定） |
+| `bStockEspionageBeforeContact`（接触前の諜報の蓄積） | スターリンとハワイ（2 つに付けるのはユーザーの指定） |
+| `StartBias/SeaStart`、`ExplorationRewards` の水のタイル（研究・金・諜報）、`TerrainYieldChanges`・`TerrainTrades` の外洋 | ハワイ |
+| `Borders/bNoPillage`、`Regions/iOverseasMaintenanceModifier`、`CityEffects` の `bOverseas` + `iHappiness` | カメハメハ1世 |
 | `HealthyCommercePercents`（研究）、`PyOnBuildingBuilt`（`isBuildingClassIn`） | バビロニア |
 | `CivicOptionExtraSlots`（法律） | ハンムラビ |
 | `chooseGreatPeopleByCalendar`（`PyOnBeginTurn`。暦の周期ごとに選んだ偉人。`szTechTrait` で子の志向）、`bLongCountCalendar` | マヤ |
@@ -606,6 +608,21 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 固有建物なし
 - 画像は Codex に頼む（`docs/graphics-list.md` の H）。2026-12-08 に接続した
 
+#### ハワイ（2026-12-10 に決定。新しい文明。数値は仮）
+
+- コンセプト: 船に乗って外洋から始まり、海を探検しながら島々に広がる。文明はハワイ王国、指導者はカメハメハ1世 1 人
+- 文明の志向「星の航海術」:
+  - 外洋で、双胴カヌーに乗って始まる（`SeaStart`。陸から 2〜5 タイル。上級スタートと、開始位置の決まったシナリオでは陸で始まる）
+  - 水のタイルを見つけると、2 枚につき研究 +1、4 枚につき金 +1・諜報 +1。都市がない間も貯まる。水のタイルが 3,000 枚の地図なら、全部で研究 1,500・金 750・諜報 750
+  - ほかの文明と接触する前の諜報も貯まる（接触が遅いことへの救済。ユーザーの指定）
+  - 外洋のタイルの食料 +1、外洋を交易網が通る
+- カメハメハ1世: 海洋・拡張（海洋志向を持つ指導者はカメハメハ1世だけ）。志向「砕けた櫂の法」: 敵は自国の領土で略奪できない（艦船による漁船の破壊も）、海外の都市の維持費 -50%・幸福 +1
+- 固有ユニット「双胴カヌー」: ガレー船の代わり。外洋に入れるほかは同じ（移動 2・積載 2・コスト 50。海洋志向の航海術Ⅰで移動 3）。外洋に入れないと近海から始まる（開始位置は船が入れるタイルから選ぶ）ので、この能力は外せない
+- 固有建物「養魚池」: 灯台の代わり。都市圏で開発した魚・蟹・貝の種類ごとに食料 +2
+- 共通の仕様（諜報の蓄積・都市がない間の基礎研究）は変えない
+- 承知しておくこと: 大陸が 1 つの地図では海外の都市がほとんどできず、「砕けた櫂の法」は略奪の禁止だけになりやすい。最初から外洋に出られるので、世界一周を取りやすい（スペインの黄金期と競合する）。家康の鎖国の領土は毎ターン未探索に戻るので、その海では繰り返し報酬を得る（ポルトガルと同じ）。探検の報酬はゲーム速度で変わらないので、迅速では相対的に強く、マラソンでは弱い（これもポルトガルと同じ）
+- 画像は仮のもの。Codex に頼む（`docs/graphics-list.md` の J）
+
 #### 未決定の小さな点
 
 実装のときに決めればよい。
@@ -678,6 +695,12 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `IMPROVEMENT_HUN_*`・`BUILD_HUN_*`（焼畑・乱獲漁船・乱獲捕鯨船・遊牧地・露天掘り・乱掘油井・乱掘海上油田・乱掘採石場・皆伐・収奪農園・巻狩り場・徴発ワイナリー） | 本体の 12 の施設と作業の複製。施設は `ReplacedImprovement`・主な産出 +1・`Transform`（`iTurns` 10、`bAbsorbBonus`）、作業は `PrereqOrTraits` と `ReplacedBuild`。作業のボタンは Codex の画像（本体のボタンに印）、施設のボタンは本体のまま |
 | `PROJECT_HUN_MIGRATE_*`（移動（北）など 8 個） | `RelocateDirection`、`PrereqOrTraits` に民族大移動、前提技術なし、`iCost` 60。ボタンは Codex の画像 |
 | `BUILD_COTTAGE`・`WORKSHOP`・`WINDMILL`・`WATERMILL`・`FOREST_PRESERVE`（civ-design の値） | `DisableTraits` に民族大移動 |
+| `CIVILIZATION_HAWAII`（ハワイ王国） | 新しい文明（2026-12-10。フンの複製）。初期技術は漁業・帆走、色は `PLAYERCOLOR_DARK_CYAN_AND_LEMON`、都市とユニットの見た目は南アメリカ、声はアメリカ先住民、都市名 24（首都はカイルア・コナ。ホノルルは本体のキー）。旗とボタンは仮（`ART_DEF_CIVILIZATION_HAWAII`。旗は `FlagDECAL_NewEarth.dds`、ボタンは小文明） |
+| `LEADER_KAMEHAMEHA`（カメハメハ1世） | ハワイの指導者。ジョアン2世の複製（`UNITAI_EXPLORE_SEA` +100 で海をよく探検する）で、遺産の優先度・戦争と平和の傾向・フレーバー（成長 5・軍事 2）などを変えた。好きな社会制度は世襲制、好きな宗教はなし。外交の音楽はシッティング・ブル、絵は仮にワイナ・カパック。志向は海洋・拡張・砕けた櫂の法 |
+| `TRAIT_WAYFINDING`（星の航海術、短縮名「星読み」） | ハワイの文明の志向。`StartBias/SeaStart`（`UNITCLASS_GALLEY`）、`ExplorationRewards`（`EXPLORE_PLOT_WATER`: 研究 50・金 25・諜報 25）、`bStockEspionageBeforeContact`、`TerrainYieldChanges`（外洋の食料 +1）、`TerrainTrades`（外洋） |
+| `TRAIT_SPLINTERED_PADDLE`（砕けた櫂の法、短縮名「櫂の法」） | カメハメハ1世の志向。`Borders/bNoPillage`、`Regions/iOverseasMaintenanceModifier` -50、`CityEffects`（`bOverseas`）の `iHappiness` 1 |
+| `UNIT_HAWAII_DOUBLE_CANOE`（双胴カヌー） | ハワイの固有のガレー船（複製で `TerrainImpassables` なし）。`UnitAIs` に `UNITAI_EXPLORE_SEA` を足した（積載 2 の船は、書かないと AI が探検用に作らない）。3D はガレー船（`ART_DEF_UNIT_HAWAII_DOUBLE_CANOE`、`fScale` 0.14）、ボタンは仮にガレー船 |
+| `BUILDING_HAWAII_FISHPOND`（養魚池） | ハワイの固有の灯台（複製に `VicinityBonusYieldChanges`: `BONUS_FISH`・`BONUS_CRAB`・`BONUS_CLAM` で食料 +2 ずつ。漁船で開発した資源だけ、種類ごとに 1 回）。3D はクメールのバライ（`ART_DEF_BUILDING_HAWAII_FISHPOND`）、ボタンは仮に灯台 |
 
 ## 確認の記録
 
@@ -686,3 +709,4 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 2026-11-29: 既定値のタグを消した文明の昇進と検証用の昇進が、エラーなく読み込まれることを確認した（ユーザーの確認）
 - 2026-11-29: 志向の戦闘のタグを昇進に移したあとの文明（フランス・ペルシャ・ナポレオン・ブーディカ、兵科を並べていた 14 の組）を確認した（ユーザーの確認）
 - 2026-12-10: スターリンのチェカの接触前の諜報の蓄積（説明の行）と、インノケンティウス3世の勤労・哲学を、指導者を選ぶ画面で確認した（ユーザーの確認）
+- 2026-12-10: ハワイ（カメハメハ1世）をゲーム内で確認した（ユーザーの確認。人間のハワイで、外洋の開始から。AI のハワイは未確認）

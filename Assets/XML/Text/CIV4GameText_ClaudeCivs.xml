@@ -4736,4 +4736,355 @@
 		<Spanish>Margus</Spanish>
 		<Japanese>&#12510;&#12523;&#12464;&#12473;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_HAWAII_DESC</Tag>
+		<English>Kingdom of Hawaii</English>
+		<French>Kingdom of Hawaii</French>
+		<German>Kingdom of Hawaii</German>
+		<Italian>Kingdom of Hawaii</Italian>
+		<Spanish>Kingdom of Hawaii</Spanish>
+		<Japanese>&#12495;&#12527;&#12452;&#29579;&#22269;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_HAWAII_SHORT_DESC</Tag>
+		<English>Hawaii</English>
+		<French>Hawaii</French>
+		<German>Hawaii</German>
+		<Italian>Hawaii</Italian>
+		<Spanish>Hawaii</Spanish>
+		<Japanese>&#12495;&#12527;&#12452;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_HAWAII_ADJECTIVE</Tag>
+		<English>Hawaiian</English>
+		<French>Hawaiian</French>
+		<German>Hawaiian</German>
+		<Italian>Hawaiian</Italian>
+		<Spanish>Hawaiian</Spanish>
+		<Japanese>&#12495;&#12527;&#12452;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_HAWAII_PEDIA</Tag>
+		<English>Islands settled by Polynesian voyagers who crossed the open Pacific in double-hulled canoes, finding their way by the stars, the swells and the birds. Their people grew taro in flooded fields and raised fish in ponds along the shore. Rival chiefs divided the islands until Kamehameha I united them in one kingdom by 1810. The monarchy was overthrown in 1893, and the United States annexed the islands in 1898.</English>
+		<French>Islands settled by Polynesian voyagers who crossed the open Pacific in double-hulled canoes, finding their way by the stars, the swells and the birds. Their people grew taro in flooded fields and raised fish in ponds along the shore. Rival chiefs divided the islands until Kamehameha I united them in one kingdom by 1810. The monarchy was overthrown in 1893, and the United States annexed the islands in 1898.</French>
+		<German>Islands settled by Polynesian voyagers who crossed the open Pacific in double-hulled canoes, finding their way by the stars, the swells and the birds. Their people grew taro in flooded fields and raised fish in ponds along the shore. Rival chiefs divided the islands until Kamehameha I united them in one kingdom by 1810. The monarchy was overthrown in 1893, and the United States annexed the islands in 1898.</German>
+		<Italian>Islands settled by Polynesian voyagers who crossed the open Pacific in double-hulled canoes, finding their way by the stars, the swells and the birds. Their people grew taro in flooded fields and raised fish in ponds along the shore. Rival chiefs divided the islands until Kamehameha I united them in one kingdom by 1810. The monarchy was overthrown in 1893, and the United States annexed the islands in 1898.</Italian>
+		<Spanish>Islands settled by Polynesian voyagers who crossed the open Pacific in double-hulled canoes, finding their way by the stars, the swells and the birds. Their people grew taro in flooded fields and raised fish in ponds along the shore. Rival chiefs divided the islands until Kamehameha I united them in one kingdom by 1810. The monarchy was overthrown in 1893, and the United States annexed the islands in 1898.</Spanish>
+		<Japanese>&#12509;&#12522;&#12493;&#12471;&#12450;&#12398;&#33322;&#28023;&#32773;&#12383;&#12385;&#12364;&#12289;&#26143;&#12392;&#12358;&#12397;&#12426;&#12392;&#40165;&#12434;&#38972;&#12426;&#12395;&#12289;&#21452;&#33012;&#12398;&#12459;&#12492;&#12540;&#12391;&#22826;&#24179;&#27915;&#12434;&#28193;&#12387;&#12390;&#20303;&#12415;&#30528;&#12356;&#12383;&#23798;&#12293;&#12290;&#20154;&#12293;&#12399;&#12479;&#12525;&#12452;&#12514;&#12398;&#27700;&#30000;&#12392;&#28023;&#36794;&#12398;&#39178;&#39770;&#27744;&#12434;&#21942;&#12415;&#12289;&#23798;&#12372;&#12392;&#12395;&#39318;&#38263;&#12364;&#20105;&#12387;&#12390;&#12356;&#12383;&#12364;&#12289;&#12459;&#12513;&#12495;&#12513;&#12495;1&#19990;&#12364;1810&#24180;&#12414;&#12391;&#12395;&#32113;&#19968;&#12375;&#12390;&#19968;&#12388;&#12398;&#29579;&#22269;&#12395;&#12375;&#12383;&#12290;&#29579;&#25919;&#12399;1893&#24180;&#12395;&#20498;&#12373;&#12428;&#12289;1898&#24180;&#12395;&#12450;&#12513;&#12522;&#12459;&#21512;&#34886;&#22269;&#12395;&#20341;&#21512;&#12373;&#12428;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_KAMEHAMEHA</Tag>
+		<English>Kamehameha I</English>
+		<French>Kamehameha I</French>
+		<German>Kamehameha I</German>
+		<Italian>Kamehameha I</Italian>
+		<Spanish>Kamehameha I</Spanish>
+		<Japanese>&#12459;&#12513;&#12495;&#12513;&#12495;1&#19990;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_KAMEHAMEHA_PEDIA</Tag>
+		<English>A chief born in Kohala on the island of Hawaii. With cannon and advisers from Western ships he conquered Maui and Oahu, and in 1810 the king of Kauai submitted to him: for the first time, the Hawaiian Islands were one kingdom. As a young man he chased some fishermen, caught his foot in a cleft of the rocks, and was struck on the head so hard that the paddle broke. Years later he pardoned the man, and decreed that the old, the women and the children should be able to lie down by the roadside in safety: the Law of the Splintered Paddle.</English>
+		<French>A chief born in Kohala on the island of Hawaii. With cannon and advisers from Western ships he conquered Maui and Oahu, and in 1810 the king of Kauai submitted to him: for the first time, the Hawaiian Islands were one kingdom. As a young man he chased some fishermen, caught his foot in a cleft of the rocks, and was struck on the head so hard that the paddle broke. Years later he pardoned the man, and decreed that the old, the women and the children should be able to lie down by the roadside in safety: the Law of the Splintered Paddle.</French>
+		<German>A chief born in Kohala on the island of Hawaii. With cannon and advisers from Western ships he conquered Maui and Oahu, and in 1810 the king of Kauai submitted to him: for the first time, the Hawaiian Islands were one kingdom. As a young man he chased some fishermen, caught his foot in a cleft of the rocks, and was struck on the head so hard that the paddle broke. Years later he pardoned the man, and decreed that the old, the women and the children should be able to lie down by the roadside in safety: the Law of the Splintered Paddle.</German>
+		<Italian>A chief born in Kohala on the island of Hawaii. With cannon and advisers from Western ships he conquered Maui and Oahu, and in 1810 the king of Kauai submitted to him: for the first time, the Hawaiian Islands were one kingdom. As a young man he chased some fishermen, caught his foot in a cleft of the rocks, and was struck on the head so hard that the paddle broke. Years later he pardoned the man, and decreed that the old, the women and the children should be able to lie down by the roadside in safety: the Law of the Splintered Paddle.</Italian>
+		<Spanish>A chief born in Kohala on the island of Hawaii. With cannon and advisers from Western ships he conquered Maui and Oahu, and in 1810 the king of Kauai submitted to him: for the first time, the Hawaiian Islands were one kingdom. As a young man he chased some fishermen, caught his foot in a cleft of the rocks, and was struck on the head so hard that the paddle broke. Years later he pardoned the man, and decreed that the old, the women and the children should be able to lie down by the roadside in safety: the Law of the Splintered Paddle.</Spanish>
+		<Japanese>&#12495;&#12527;&#12452;&#23798;&#12398;&#12467;&#12495;&#12521;&#12395;&#29983;&#12414;&#12428;&#12383;&#39318;&#38263;&#12290;&#35199;&#27915;&#12398;&#33337;&#12363;&#12425;&#22823;&#30770;&#12392;&#21161;&#35328;&#32773;&#12434;&#24471;&#12390;&#12510;&#12454;&#12452;&#23798;&#12392;&#12458;&#12450;&#12501;&#23798;&#12434;&#25915;&#12417;&#21462;&#12426;&#12289;1810&#24180;&#12395;&#12399;&#12459;&#12454;&#12450;&#12452;&#23798;&#12398;&#29579;&#12418;&#24467;&#12431;&#12379;&#12390;&#12289;&#21021;&#12417;&#12390;&#12495;&#12527;&#12452;&#35576;&#23798;&#12434;&#19968;&#12388;&#12398;&#29579;&#22269;&#12395;&#12414;&#12392;&#12417;&#12383;&#12290;&#33509;&#12356;&#12371;&#12429;&#12289;&#28417;&#24107;&#12434;&#36861;&#12387;&#12390;&#23721;&#12398;&#21106;&#12428;&#30446;&#12395;&#36275;&#12434;&#21462;&#12425;&#12428;&#12289;&#27330;&#12364;&#25240;&#12428;&#12427;&#12411;&#12393;&#38957;&#12434;&#25171;&#12383;&#12428;&#12383;&#12290;&#12398;&#12385;&#12395;&#12381;&#12398;&#28417;&#24107;&#12434;&#35377;&#12375;&#12289;&#12300;&#32769;&#20154;&#12418;&#22899;&#12418;&#23376;&#20379;&#12418;&#12289;&#36947;&#31471;&#12391;&#23433;&#24515;&#12375;&#12390;&#27178;&#12395;&#12394;&#12428;&#12427;&#12424;&#12358;&#12395;&#12301;&#12392;&#23450;&#12417;&#12383;&#12290;&#12371;&#12428;&#12364;&#12300;&#30741;&#12369;&#12383;&#27330;&#12398;&#27861;&#12301;&#12391;&#12354;&#12427;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_WAYFINDING</Tag>
+		<English>Wayfinding</English>
+		<French>Wayfinding</French>
+		<German>Wayfinding</German>
+		<Italian>Wayfinding</Italian>
+		<Spanish>Wayfinding</Spanish>
+		<Japanese>&#26143;&#12398;&#33322;&#28023;&#34899;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_WAYFINDING_SHORT</Tag>
+		<English>Stars</English>
+		<French>Stars</French>
+		<German>Stars</German>
+		<Italian>Stars</Italian>
+		<Spanish>Stars</Spanish>
+		<Japanese>&#26143;&#35501;&#12415;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SPLINTERED_PADDLE</Tag>
+		<English>Law of the Splintered Paddle</English>
+		<French>Law of the Splintered Paddle</French>
+		<German>Law of the Splintered Paddle</German>
+		<Italian>Law of the Splintered Paddle</Italian>
+		<Spanish>Law of the Splintered Paddle</Spanish>
+		<Japanese>&#30741;&#12369;&#12383;&#27330;&#12398;&#27861;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SPLINTERED_PADDLE_SHORT</Tag>
+		<English>Paddle</English>
+		<French>Paddle</French>
+		<German>Paddle</German>
+		<Italian>Paddle</Italian>
+		<Spanish>Paddle</Spanish>
+		<Japanese>&#27330;&#12398;&#27861;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HAWAII_DOUBLE_CANOE</Tag>
+		<English>Double-Hulled Canoe</English>
+		<French>Double-Hulled Canoe</French>
+		<German>Double-Hulled Canoe</German>
+		<Italian>Double-Hulled Canoe</Italian>
+		<Spanish>Double-Hulled Canoe</Spanish>
+		<Japanese>&#21452;&#33012;&#12459;&#12492;&#12540;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HAWAII_DOUBLE_CANOE_PEDIA</Tag>
+		<English>Two hulls lashed together with crossbeams, with a deck and sails above them. Such canoes carried families with their dogs, pigs, chickens and taro shoots across thousands of kilometres of open ocean. The navigators read the rising stars, the swells and the flight of the birds to find islands beyond the horizon.</English>
+		<French>Two hulls lashed together with crossbeams, with a deck and sails above them. Such canoes carried families with their dogs, pigs, chickens and taro shoots across thousands of kilometres of open ocean. The navigators read the rising stars, the swells and the flight of the birds to find islands beyond the horizon.</French>
+		<German>Two hulls lashed together with crossbeams, with a deck and sails above them. Such canoes carried families with their dogs, pigs, chickens and taro shoots across thousands of kilometres of open ocean. The navigators read the rising stars, the swells and the flight of the birds to find islands beyond the horizon.</German>
+		<Italian>Two hulls lashed together with crossbeams, with a deck and sails above them. Such canoes carried families with their dogs, pigs, chickens and taro shoots across thousands of kilometres of open ocean. The navigators read the rising stars, the swells and the flight of the birds to find islands beyond the horizon.</Italian>
+		<Spanish>Two hulls lashed together with crossbeams, with a deck and sails above them. Such canoes carried families with their dogs, pigs, chickens and taro shoots across thousands of kilometres of open ocean. The navigators read the rising stars, the swells and the flight of the birds to find islands beyond the horizon.</Spanish>
+		<Japanese>2&#33368;&#12398;&#33337;&#20307;&#12434;&#27178;&#26408;&#12391;&#32080;&#12403;&#12289;&#30002;&#26495;&#12392;&#24070;&#12434;&#36617;&#12379;&#12383;&#33322;&#28023;&#29992;&#12398;&#12459;&#12492;&#12540;&#12290;&#23478;&#26063;&#12392;&#12289;&#29356;&#12289;&#35930;&#12289;&#40335;&#12289;&#12479;&#12525;&#12452;&#12514;&#12398;&#33495;&#12434;&#31309;&#12435;&#12391;&#12289;&#20309;&#21315;&#12461;&#12525;&#12418;&#12398;&#22806;&#27915;&#12434;&#28193;&#12387;&#12383;&#12290;&#33322;&#28023;&#32773;&#12399;&#26143;&#12398;&#26119;&#12427;&#20301;&#32622;&#12392;&#12358;&#12397;&#12426;&#12289;&#40165;&#12398;&#39131;&#12406;&#26041;&#35282;&#12434;&#35501;&#12435;&#12391;&#12289;&#27700;&#24179;&#32218;&#12398;&#21521;&#12371;&#12358;&#12398;&#23798;&#12434;&#35211;&#12388;&#12369;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HAWAII_DOUBLE_CANOE_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Double-Hulled Canoe[COLOR_REVERT], the Hawaiian replacement for the [COLOR_UNIT_TEXT]Galley[COLOR_REVERT], can transport 2 land units and, unlike the [COLOR_UNIT_TEXT]Galley[COLOR_REVERT], can enter ocean spaces.</English>
+		<French>The [COLOR_UNIT_TEXT]Double-Hulled Canoe[COLOR_REVERT], the Hawaiian replacement for the [COLOR_UNIT_TEXT]Galley[COLOR_REVERT], can transport 2 land units and, unlike the [COLOR_UNIT_TEXT]Galley[COLOR_REVERT], can enter ocean spaces.</French>
+		<German>The [COLOR_UNIT_TEXT]Double-Hulled Canoe[COLOR_REVERT], the Hawaiian replacement for the [COLOR_UNIT_TEXT]Galley[COLOR_REVERT], can transport 2 land units and, unlike the [COLOR_UNIT_TEXT]Galley[COLOR_REVERT], can enter ocean spaces.</German>
+		<Italian>The [COLOR_UNIT_TEXT]Double-Hulled Canoe[COLOR_REVERT], the Hawaiian replacement for the [COLOR_UNIT_TEXT]Galley[COLOR_REVERT], can transport 2 land units and, unlike the [COLOR_UNIT_TEXT]Galley[COLOR_REVERT], can enter ocean spaces.</Italian>
+		<Spanish>The [COLOR_UNIT_TEXT]Double-Hulled Canoe[COLOR_REVERT], the Hawaiian replacement for the [COLOR_UNIT_TEXT]Galley[COLOR_REVERT], can transport 2 land units and, unlike the [COLOR_UNIT_TEXT]Galley[COLOR_REVERT], can enter ocean spaces.</Spanish>
+		<Japanese>[COLOR_UNIT_TEXT]&#21452;&#33012;&#12459;&#12492;&#12540;[COLOR_REVERT]&#12399;[COLOR_UNIT_TEXT]&#12460;&#12524;&#12540;&#33337;[COLOR_REVERT]&#12395;&#26367;&#12431;&#12427;&#12495;&#12527;&#12452;&#12398;&#12518;&#12491;&#12483;&#12488;&#12391;&#12377;&#12290;&#38520;&#19978;&#12518;&#12491;&#12483;&#12488;&#12434;2&#12388;&#36664;&#36865;&#12391;&#12365;&#12289;[COLOR_UNIT_TEXT]&#12460;&#12524;&#12540;&#33337;[COLOR_REVERT]&#12392;&#36949;&#12387;&#12390;&#22806;&#27915;&#28023;&#22495;&#12395;&#12418;&#20837;&#12428;&#12414;&#12377;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_HAWAII_FISHPOND</Tag>
+		<English>Fishpond</English>
+		<French>Fishpond</French>
+		<German>Fishpond</German>
+		<Italian>Fishpond</Italian>
+		<Spanish>Fishpond</Spanish>
+		<Japanese>&#39178;&#39770;&#27744;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_HAWAII_FISHPOND_PEDIA</Tag>
+		<English>A stretch of shore walled off with stones and fitted with a sluice gate of lashed poles. Small fish swim in from the sea, and once they have grown they can no longer pass through the grate. The Hawaiians built hundreds of these ponds around the islands.</English>
+		<French>A stretch of shore walled off with stones and fitted with a sluice gate of lashed poles. Small fish swim in from the sea, and once they have grown they can no longer pass through the grate. The Hawaiians built hundreds of these ponds around the islands.</French>
+		<German>A stretch of shore walled off with stones and fitted with a sluice gate of lashed poles. Small fish swim in from the sea, and once they have grown they can no longer pass through the grate. The Hawaiians built hundreds of these ponds around the islands.</German>
+		<Italian>A stretch of shore walled off with stones and fitted with a sluice gate of lashed poles. Small fish swim in from the sea, and once they have grown they can no longer pass through the grate. The Hawaiians built hundreds of these ponds around the islands.</Italian>
+		<Spanish>A stretch of shore walled off with stones and fitted with a sluice gate of lashed poles. Small fish swim in from the sea, and once they have grown they can no longer pass through the grate. The Hawaiians built hundreds of these ponds around the islands.</Spanish>
+		<Japanese>&#28023;&#23736;&#12434;&#30707;&#31309;&#12415;&#12398;&#22721;&#12391;&#22258;&#12356;&#12289;&#26408;&#12398;&#26684;&#23376;&#12398;&#27700;&#38272;&#12434;&#20184;&#12369;&#12383;&#27744;&#12290;&#28023;&#12363;&#12425;&#20837;&#12387;&#12383;&#23567;&#12373;&#12394;&#39770;&#12399;&#12289;&#32946;&#12388;&#12392;&#26684;&#23376;&#12434;&#36890;&#12428;&#12394;&#12367;&#12394;&#12427;&#12290;&#12495;&#12527;&#12452;&#12398;&#20154;&#12293;&#12399;&#12289;&#12371;&#12398;&#12424;&#12358;&#12394;&#27744;&#12434;&#23798;&#12293;&#12398;&#21508;&#22320;&#12395;&#20309;&#30334;&#12418;&#31689;&#12356;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_HAWAII_FISHPOND_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Fishpond[COLOR_REVERT], the Hawaiian replacement for the [COLOR_BUILDING_TEXT]Lighthouse[COLOR_REVERT], improves the food output of water plots, and gives the city more food for each kind of seafood (Fish, Crab and Clam) that is improved in the city radius.</English>
+		<French>The [COLOR_BUILDING_TEXT]Fishpond[COLOR_REVERT], the Hawaiian replacement for the [COLOR_BUILDING_TEXT]Lighthouse[COLOR_REVERT], improves the food output of water plots, and gives the city more food for each kind of seafood (Fish, Crab and Clam) that is improved in the city radius.</French>
+		<German>The [COLOR_BUILDING_TEXT]Fishpond[COLOR_REVERT], the Hawaiian replacement for the [COLOR_BUILDING_TEXT]Lighthouse[COLOR_REVERT], improves the food output of water plots, and gives the city more food for each kind of seafood (Fish, Crab and Clam) that is improved in the city radius.</German>
+		<Italian>The [COLOR_BUILDING_TEXT]Fishpond[COLOR_REVERT], the Hawaiian replacement for the [COLOR_BUILDING_TEXT]Lighthouse[COLOR_REVERT], improves the food output of water plots, and gives the city more food for each kind of seafood (Fish, Crab and Clam) that is improved in the city radius.</Italian>
+		<Spanish>The [COLOR_BUILDING_TEXT]Fishpond[COLOR_REVERT], the Hawaiian replacement for the [COLOR_BUILDING_TEXT]Lighthouse[COLOR_REVERT], improves the food output of water plots, and gives the city more food for each kind of seafood (Fish, Crab and Clam) that is improved in the city radius.</Spanish>
+		<Japanese>[COLOR_BUILDING_TEXT]&#39178;&#39770;&#27744;[COLOR_REVERT]&#12399;[COLOR_BUILDING_TEXT]&#28783;&#21488;[COLOR_REVERT]&#12395;&#26367;&#12431;&#12427;&#12495;&#12527;&#12452;&#12398;&#24314;&#36896;&#29289;&#12391;&#12377;&#12290;&#28023;&#27915;&#12473;&#12463;&#12456;&#12450;&#12398;&#12296;&#39135;&#26009;&#12297;&#29987;&#20986;&#37327;&#12434;&#22679;&#22823;&#12373;&#12379;&#12414;&#12377;&#12290;&#12373;&#12425;&#12395;&#12289;&#37117;&#24066;&#22287;&#12391;&#38283;&#30330;&#12375;&#12383;&#28023;&#12398;&#24184;&#65288;&#39770;&#12289;&#34809;&#12289;&#35997;&#65289;&#12398;&#31278;&#39006;&#12372;&#12392;&#12395;&#12289;&#37117;&#24066;&#12398;&#12296;&#39135;&#26009;&#12297;&#12364;&#22679;&#12360;&#12414;&#12377;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_KAILUA_KONA</Tag>
+		<English>Kailua-Kona</English>
+		<French>Kailua-Kona</French>
+		<German>Kailua-Kona</German>
+		<Italian>Kailua-Kona</Italian>
+		<Spanish>Kailua-Kona</Spanish>
+		<Japanese>&#12459;&#12452;&#12523;&#12450;&#12539;&#12467;&#12490;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_LAHAINA</Tag>
+		<English>Lahaina</English>
+		<French>Lahaina</French>
+		<German>Lahaina</German>
+		<Italian>Lahaina</Italian>
+		<Spanish>Lahaina</Spanish>
+		<Japanese>&#12521;&#12495;&#12452;&#12490;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HILO</Tag>
+		<English>Hilo</English>
+		<French>Hilo</French>
+		<German>Hilo</German>
+		<Italian>Hilo</Italian>
+		<Spanish>Hilo</Spanish>
+		<Japanese>&#12498;&#12525;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_WAILUKU</Tag>
+		<English>Wailuku</English>
+		<French>Wailuku</French>
+		<German>Wailuku</German>
+		<Italian>Wailuku</Italian>
+		<Spanish>Wailuku</Spanish>
+		<Japanese>&#12527;&#12452;&#12523;&#12463;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_KAWAIHAE</Tag>
+		<English>Kawaihae</English>
+		<French>Kawaihae</French>
+		<German>Kawaihae</German>
+		<Italian>Kawaihae</Italian>
+		<Spanish>Kawaihae</Spanish>
+		<Japanese>&#12459;&#12527;&#12452;&#12495;&#12456;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_WAIMEA</Tag>
+		<English>Waimea</English>
+		<French>Waimea</French>
+		<German>Waimea</German>
+		<Italian>Waimea</Italian>
+		<Spanish>Waimea</Spanish>
+		<Japanese>&#12527;&#12452;&#12513;&#12450;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HANA</Tag>
+		<English>Hana</English>
+		<French>Hana</French>
+		<German>Hana</German>
+		<Italian>Hana</Italian>
+		<Spanish>Hana</Spanish>
+		<Japanese>&#12495;&#12490;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_KOHALA</Tag>
+		<English>Kohala</English>
+		<French>Kohala</French>
+		<German>Kohala</German>
+		<Italian>Kohala</Italian>
+		<Spanish>Kohala</Spanish>
+		<Japanese>&#12467;&#12495;&#12521;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_WAIKIKI</Tag>
+		<English>Waikiki</English>
+		<French>Waikiki</French>
+		<German>Waikiki</German>
+		<Italian>Waikiki</Italian>
+		<Spanish>Waikiki</Spanish>
+		<Japanese>&#12527;&#12452;&#12461;&#12461;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_KEALAKEKUA</Tag>
+		<English>Kealakekua</English>
+		<French>Kealakekua</French>
+		<German>Kealakekua</German>
+		<Italian>Kealakekua</Italian>
+		<Spanish>Kealakekua</Spanish>
+		<Japanese>&#12465;&#12450;&#12521;&#12465;&#12463;&#12450;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HANALEI</Tag>
+		<English>Hanalei</English>
+		<French>Hanalei</French>
+		<German>Hanalei</German>
+		<Italian>Hanalei</Italian>
+		<Spanish>Hanalei</Spanish>
+		<Japanese>&#12495;&#12490;&#12524;&#12452;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_WAILUA</Tag>
+		<English>Wailua</English>
+		<French>Wailua</French>
+		<German>Wailua</German>
+		<Italian>Wailua</Italian>
+		<Spanish>Wailua</Spanish>
+		<Japanese>&#12527;&#12452;&#12523;&#12450;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_KAUNAKAKAI</Tag>
+		<English>Kaunakakai</English>
+		<French>Kaunakakai</French>
+		<German>Kaunakakai</German>
+		<Italian>Kaunakakai</Italian>
+		<Spanish>Kaunakakai</Spanish>
+		<Japanese>&#12459;&#12454;&#12490;&#12459;&#12459;&#12452;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HONAUNAU</Tag>
+		<English>Honaunau</English>
+		<French>Honaunau</French>
+		<German>Honaunau</German>
+		<Italian>Honaunau</Italian>
+		<Spanish>Honaunau</Spanish>
+		<Japanese>&#12507;&#12490;&#12454;&#12490;&#12454;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_WAIPIO</Tag>
+		<English>Waipio</English>
+		<French>Waipio</French>
+		<German>Waipio</German>
+		<Italian>Waipio</Italian>
+		<Spanish>Waipio</Spanish>
+		<Japanese>&#12527;&#12452;&#12500;&#12458;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_KOLOA</Tag>
+		<English>Koloa</English>
+		<French>Koloa</French>
+		<German>Koloa</German>
+		<Italian>Koloa</Italian>
+		<Spanish>Koloa</Spanish>
+		<Japanese>&#12467;&#12525;&#12450;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_KAHULUI</Tag>
+		<English>Kahului</English>
+		<French>Kahului</French>
+		<German>Kahului</German>
+		<Italian>Kahului</Italian>
+		<Spanish>Kahului</Spanish>
+		<Japanese>&#12459;&#12501;&#12523;&#12452;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_LIHUE</Tag>
+		<English>Lihue</English>
+		<French>Lihue</French>
+		<German>Lihue</German>
+		<Italian>Lihue</Italian>
+		<Spanish>Lihue</Spanish>
+		<Japanese>&#12522;&#12501;&#12456;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HALEIWA</Tag>
+		<English>Haleiwa</English>
+		<French>Haleiwa</French>
+		<German>Haleiwa</German>
+		<Italian>Haleiwa</Italian>
+		<Spanish>Haleiwa</Spanish>
+		<Japanese>&#12495;&#12524;&#12452;&#12527;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_KAPAA</Tag>
+		<English>Kapaa</English>
+		<French>Kapaa</French>
+		<German>Kapaa</German>
+		<Italian>Kapaa</Italian>
+		<Spanish>Kapaa</Spanish>
+		<Japanese>&#12459;&#12497;&#12450;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HANAPEPE</Tag>
+		<English>Hanapepe</English>
+		<French>Hanapepe</French>
+		<German>Hanapepe</German>
+		<Italian>Hanapepe</Italian>
+		<Spanish>Hanapepe</Spanish>
+		<Japanese>&#12495;&#12490;&#12506;&#12506;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_KALAUPAPA</Tag>
+		<English>Kalaupapa</English>
+		<French>Kalaupapa</French>
+		<German>Kalaupapa</German>
+		<Italian>Kalaupapa</Italian>
+		<Spanish>Kalaupapa</Spanish>
+		<Japanese>&#12459;&#12521;&#12454;&#12497;&#12497;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_LANAI_CITY</Tag>
+		<English>Lanai City</English>
+		<French>Lanai City</French>
+		<German>Lanai City</German>
+		<Italian>Lanai City</Italian>
+		<Spanish>Lanai City</Spanish>
+		<Japanese>&#12521;&#12490;&#12452;&#12539;&#12471;&#12486;&#12451;</Japanese>
+	</TEXT>
 </Civ4GameText>

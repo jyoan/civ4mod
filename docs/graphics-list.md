@@ -331,3 +331,30 @@ VOC の組み文字は AI が崩すので、生成した絵に後から合成す
 | FlagDECAL_Vatican | the two crossed keys of Saint Peter under a papal tiara, flat white silhouette, heraldic, no background | 鍵の歯と輪が 128 px でつぶれない太さにする |
 | PROMOTION_CRUSADER | a single large red cross on a white heater shield, flat bold silhouette | レコンキスタ（赤い十字の旗と城の塔）と見分けられるように、旗や塔を描かない |
 | BUILDING_VATICAN | the great dome of Saint Peter's Basilica glowing in golden light | 小さくても丸屋根と分かる大きさにする |
+
+## J. ハワイ（未依頼。秀吉・パチャクティの分とまとめて頼む予定）
+
+`civ-design` の文明ハワイ王国（指導者カメハメハ1世）の分。作業は 6 項目・7 ファイル。仕様と作り方はフン（H）・バチカン（I）と同じで、ボタンは `AGENTS.md` の形式（非圧縮 A8R8G8B8、64×64、ミップマップなし）。XML の `<Button>` の差し替え、会話の絵のモデル（nif）の用意は Claude が行うので、Codex は画像ファイルだけを置く。文明・ユニット・建物の ArtDefine は専用のもの（`ART_DEF_CIVILIZATION_HAWAII`・`ART_DEF_UNIT_HAWAII_DOUBLE_CANOE`・`ART_DEF_BUILDING_HAWAII_FISHPOND`）が既にあり、画像だけが仮のもの。
+
+### 一覧
+
+ボタンは `Assets/Art/Interface/Buttons/` に直接置く。指導者の一枚絵と旗は Codex の書き込み範囲の外なので、`art-src/hawaii/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/hawaii/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Kamehameha_Happy.dds / Kamehameha_Angry.dds（指導者の一枚絵、2 枚） | `art-src/hawaii/handoff/Art/LeaderHeads/Kamehameha/` | ワイナ・カパック | G の国王と同じ形式と手順（512×512、DXT1、ミップマップなし、131,200 バイト。512×660 で描いて縦だけ 512 に縮める。2 枚は表情以外を完全に同じにする） |
+| LEADER_KAMEHAMEHA（ボタン） | `Buttons/LeaderHeads/` | ワイナ・カパック | 縦に縮める前の一枚絵から作る |
+| FlagDECAL_Hawaii.dds（旗） | `art-src/hawaii/handoff/Art/Interface/TeamColor/` | 地球（`FlagDECAL_NewEarth.dds`） | H の「旗の変換のやり直し」と同じ形式（128×128、DXT3、ミップマップは 1×1 まで全部、RGB は全面が白、Lanczos で縮小）。チームの色（暗い青緑とレモン色）はゲームが付ける |
+| CIVILIZATION_HAWAII（文明のボタン） | `Buttons/Civilizations/` | 小文明 | 旗の図柄を、本体の文明のボタンと同じ見た目にする |
+| UNIT_HAWAII_DOUBLE_CANOE（双胴カヌー） | `Buttons/Units/` | ガレー船 | 共通（ボタン） |
+| BUILDING_HAWAII_FISHPOND（養魚池） | `Buttons/Buildings/` | 灯台 | 共通（ボタン） |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| 指導者の一枚絵 | oil painting portrait of King Kamehameha I of Hawaii, late 18th century Polynesian warrior king in his forties, powerful build, broad face, brown skin, short dark hair, clean-shaven, crested feather helmet (mahiole) in red and yellow, long golden-yellow feather cloak with red crescents over one bare shoulder, holding a wooden spear, half body, calm and commanding, dark background with a faint sea horizon | 兜の高い飾りが上端で切れないようにする。花の首飾り・アロハシャツ・ティキ像など、観光の絵にしない |
+| Kamehameha_Angry | 同じ絵で、眉を寄せて口を引き結び、正面をにらむ目にする | 槍・兜・マントなどの構図は変えない |
+| FlagDECAL_Hawaii | a double-hulled Polynesian voyaging canoe with one tall crab-claw sail under a single large star, flat white silhouette, heraldic, no background | 2 つの船体と、上が開いたカニのはさみ形の帆が 128 px で分かる太さにする。索具や人は描かない |
+| UNIT_HAWAII_DOUBLE_CANOE | a double-hulled Polynesian voyaging canoe with a reddish-brown crab-claw sail riding a deep blue ocean swell under a starry twilight sky | ガレー船（四角い帆と並んだ櫂）と見分けられるように、帆の形をはっきりさせる |
+| BUILDING_HAWAII_FISHPOND | an ancient Hawaiian fishpond, a curved dark lava rock wall enclosing calm turquoise water at the sea shore, small wooden sluice gate, seen from above at an angle | 弧を描く石の壁と、内側の静かな水面が小さくても分かるようにする。家や人は描かない |
