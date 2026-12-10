@@ -566,7 +566,7 @@
 ## `PROMOTION_TEST_CRUSADE`（検証用昇進（十字軍））
 
 - 状態の昇進（`UnitCombats` は空）。戦闘力 +10%。
-- 十字軍の決議 `VOTE_CRUSADE`（`VoteInfo/Crusade/PromotionType`）で、期間中に参加国のユニットが持つ。
+- 十字軍の決議 `VOTE_TEST_CRUSADE`（`VoteInfo/Crusade/PromotionType`。前提は `TRAIT_TEST_EXCOMMUNICATION`）で、期間中に参加国のユニットが持つ。
 - ボタンは戦闘術Ⅰ
 
 ## 検証用呪文（`SPELL_TEST_*`）は無効

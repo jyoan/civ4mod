@@ -660,7 +660,7 @@
 			</DiploVotes>
 		</VoteInfo>
 		<VoteInfo>
-			<Type>VOTE_CRUSADE</Type>
+			<Type>VOTE_TEST_CRUSADE</Type>
 			<Description>TXT_KEY_VOTE_CRUSADE</Description>
 			<iPopulationThreshold>62</iPopulationThreshold>
 			<bCityVoting>0</bCityVoting>
@@ -700,5 +700,6 @@
 				<TraitType>TRAIT_TEST_EXCOMMUNICATION</TraitType>
 			</PrereqOrTraits>
 		</VoteInfo>
+	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</VoteInfos>
 </Civ4VoteInfo>

@@ -299,7 +299,7 @@ AI の態度・情報の公開・属国・取引・ユニットの贈与（レ�
 
 ## `VoteInfo/Crusade`（`bNoStateReligion`・`iTurns`・`bNoPeace`・`PromotionType`・`iAttitudeChange`・`AttitudeThreshold`・`iDefyMemoryCount`・`bSecretaryGeneralNoWar`・`iCooldownTurns`）
 
-- ファイル: `CIV4VoteInfo.xml`（この Mod で足した決議 `VOTE_CRUSADE`「十字軍を呼びかける」、使徒宮殿）
+- ファイル: `CIV4VoteInfo.xml`（この Mod で足した決議「十字軍を呼びかける」、使徒宮殿。master の `VOTE_TEST_CRUSADE` は検証用で、配布物には入らない。インノケンティウス 3 世の決議は civ-design の `VOTE_CRUSADE`）
 - 十字軍の決議（2026-12-06。インノケンティウス 3 世）。ノードがあれば十字軍の決議になる（`CvVoteInfo::isCrusade`）。BtS の宣戦の決議（`bForceWar`）と違い、戦争中でない異教徒にも出せる。
 - 選択肢: 異教徒ごとに 1 つ（`CvGame::addVoteSelection`・`isValidVoteSelection`）。異教徒は、正式加盟国でない、属国でない、国教が決議の宗教以外（国教なしは `bNoStateReligion` のときだけ）、その国への十字軍がまだない、別のチームの正式加盟国が出会っていて戦争中か宣戦できる文明。宗教のない決議の機関（国連）では出ない。テキストは `TXT_KEY_POPUP_ELECTION_CRUSADE`。
 - 可決（`CvPlayer::startCrusade`）: 背かなかった投票できる加盟国が宣戦する（和平条約の期間中など、宣戦できない国は加わらない）。その国と戦争中の国が十字軍の参加国（`CvPlayer::isCrusader`）。
@@ -313,7 +313,7 @@ AI の態度・情報の公開・属国・取引・ユニットの贈与（レ�
   - `iCooldownTurns`: 十字軍が終わってから、同じ文明への十字軍を選択肢に出さないターン数（ゲーム速度の `iAnarchyPercent` を掛ける。異教徒の側に持つ `CvPlayer::getCrusadeCooldown`、セーブは `CvPlayer` の `uiFlag` 26。`CvPlayer::endCrusade` で設定、`doCrusade` で減らす）。戦争が続いていても、すぐに次の十字軍を重ねないため。
   - `iDefyMemoryCount`: ほかの投票できる加盟国（人間も）が、背いた国を「戦争への協力を拒否した」（`MEMORY_DENIED_JOIN_WAR`）としてこの回数覚える。BtS の指導者はこの記憶 1 回で態度 −1（「図々しい要求をした」と同じ）なので、2 なら恐喝 2 回分。人間の教皇の破門の判定（`CvPlayer::getExcommunicationJudgeAttitude`）にも入る。
 - AI の投票（`CvPlayerAI::AI_diploVote`）: 異教徒は反対。異教徒と未接触なら棄権（宣戦できないので）。異教徒と戦争中なら賛成。決議の宗教を国教にしていて、異教徒への態度が `AttitudeThreshold`（省略時は用心）以下なら賛成。異教徒への態度が満足以上で、戦争中でなく、教皇と友好的でない AI は背く。AI の教皇は、破門の次に十字軍を優先して選ぶ（`CvTeamAI::AI_chooseElection`）。
-- `VOTE_CRUSADE` の値（検証用）: 国教なしも異教徒・20 ターン・和平不可・`PROMOTION_TEST_CRUSADE`・態度 −2・閾値 用心・背いた記憶 2・事務総長は宣戦しない・終了後 5 ターンは出ない。`iPopulationThreshold` 62、`iMinVoters` 3。`PrereqOrTraits` は `TRAIT_TEST_EXCOMMUNICATION`（BtS の使徒宮殿に十字軍を足さない。civ-design ではインノケンティウスの志向に替える）。
+- `VOTE_TEST_CRUSADE` の値（検証用）: 国教なしも異教徒・20 ターン・和平不可・`PROMOTION_TEST_CRUSADE`・態度 −2・閾値 用心・背いた記憶 2・事務総長は宣戦しない・終了後 5 ターンは出ない。`iPopulationThreshold` 62、`iMinVoters` 3。`PrereqOrTraits` は `TRAIT_TEST_EXCOMMUNICATION`（BtS の使徒宮殿に十字軍を足さない）。2026-12-10 までは `VOTE_CRUSADE` という名前で、配布物では検証用の志向だけが外れて前提が空になり、どの使徒宮殿でも十字軍を提案できた。
 - Python は `CyPlayer.getCrusadeVote()`・`getCrusadeTurns()`・`getCrusadeCooldown()`・`isCrusader(ePlayer)`・`getCrusadeAttitude(eFromPlayer)`（異教徒の側で呼ぶ）
 
 ## `VoteInfo/PrereqOrTraits`
