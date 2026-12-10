@@ -4790,6 +4790,18 @@
 			<iCombatPercent>10</iCombatPercent>
 			<Button>,Art/Interface/Buttons/Promotions/Combat1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,8,2</Button>
 		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_TEST_CONSTRUCTION</Type>
+			<Description>TXT_KEY_PROMOTION_TEST_CONSTRUCTION</Description>
+			<Construction>
+				<BuildTypes>
+					<BuildType>BUILD_ROAD</BuildType>
+					<BuildType>BUILD_TEST_FIELD_FORT</BuildType>
+				</BuildTypes>
+				<iWorkRate>150</iWorkRate>
+			</Construction>
+			<Button>,Art/Interface/Buttons/Promotions/Combat1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,8,2</Button>
+		</PromotionInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<PromotionInfo>
 			<Type>PROMOTION_BUSHIDO</Type>

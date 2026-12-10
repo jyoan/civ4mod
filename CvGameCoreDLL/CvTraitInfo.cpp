@@ -69,6 +69,8 @@ m_bFoundInForeignTerritory(false),
 m_bNoGlobalWarmingInBorders(false),
 m_iReligionSpreadChange(0),
 m_iCorporationSpreadChange(0),
+m_iLandMovesChange(0),
+m_iSeaMovesChange(0),
 m_iGoldenAgeLandMovesChange(0),
 m_iGoldenAgeSeaMovesChange(0),
 m_iGoldenAgeUnitsChange(0),
@@ -607,6 +609,17 @@ int CvTraitInfo::getReligionSpreadChange() const
 int CvTraitInfo::getCorporationSpreadChange() const
 {
 	return m_iCorporationSpreadChange;
+}
+
+// iLandMovesChange / iSeaMovesChange (added by this mod): added to the moves of the land and sea units of the player
+int CvTraitInfo::getLandMovesChange() const
+{
+	return m_iLandMovesChange;
+}
+
+int CvTraitInfo::getSeaMovesChange() const
+{
+	return m_iSeaMovesChange;
 }
 
 // Added to the moves of the land and sea units of the player during a golden age (added by this mod)
@@ -4259,6 +4272,8 @@ void CvTraitInfo::readCounterpartValues(CvXMLLoadUtility* pXML)
 	}
 	pXML->GetChildXmlValByName(&m_bMilitaryFoodProduction, "bMilitaryFoodProduction");
 	pXML->GetChildXmlValByName(&m_iHealRateChange, "iHealRateChange");
+	pXML->GetChildXmlValByName(&m_iLandMovesChange, "iLandMovesChange");
+	pXML->GetChildXmlValByName(&m_iSeaMovesChange, "iSeaMovesChange");
 	readTypeValueList(pXML, "DomainFreeExperiences", "DomainFreeExperience", "DomainType", "iExperience", NUM_DOMAIN_TYPES, m_aiDomainFreeExperience);
 	readTypeValueList(pXML, "DomainProductionModifiers", "DomainProductionModifier", "DomainType", "iProductionModifier", NUM_DOMAIN_TYPES, m_aiDomainProductionModifier);
 	// Cities and population, as the civics and buildings

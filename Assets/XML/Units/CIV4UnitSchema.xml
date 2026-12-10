@@ -607,6 +607,13 @@
 		<element type="iMaxPercent" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="bForcedLabor" content="textOnly" dt:type="boolean"/>
+	<ElementType name="BuildTypes" content="eltOnly">
+		<element type="BuildType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="Construction" content="eltOnly">
+		<element type="BuildTypes" minOccurs="0"/>
+		<element type="iWorkRate" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="BuildingClassType" content="textOnly"/>
 	<ElementType name="SpecialBuildingType" content="textOnly"/>
 	<ElementType name="bStateReligion" content="textOnly" dt:type="boolean"/>
@@ -1124,6 +1131,7 @@
 		<element type="bNoDamagePenalty" minOccurs="0"/>
 		<element type="bChooseGoody" minOccurs="0"/>
 		<element type="bForcedLabor" minOccurs="0"/>
+		<element type="Construction" minOccurs="0"/>
 		<!-- Movement and visibility -->
 		<element type="iVisibilityChange" minOccurs="0"/>
 		<element type="iMovesChange" minOccurs="0"/>

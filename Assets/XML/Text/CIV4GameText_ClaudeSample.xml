@@ -1349,6 +1349,24 @@
 		<Japanese>[ICON_BULLET]&#65288;&#33258;&#12481;&#12540;&#12512;&#12398;&#38936;&#22303;&#12398;&#26045;&#35373;&#12391;&#12289;&#26045;&#35373;&#12398;&#19978;&#12395;&#25973;&#12364;&#12356;&#12394;&#12356;&#12392;&#12365;&#12290;&#35079;&#25968;&#12398;&#26045;&#35373;&#12398;&#21177;&#26524;&#12399;&#37325;&#12394;&#12425;&#12394;&#12356;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_ENEMY_TERRITORY</Tag>
+		<English>[ICON_BULLET]Can also be built in the territory of an enemy at war, where the defense and the healing work for your units on it (it is no city there)</English>
+		<French>[ICON_BULLET]Can also be built in the territory of an enemy at war, where the defense and the healing work for your units on it (it is no city there)</French>
+		<German>[ICON_BULLET]Can also be built in the territory of an enemy at war, where the defense and the healing work for your units on it (it is no city there)</German>
+		<Italian>[ICON_BULLET]Can also be built in the territory of an enemy at war, where the defense and the healing work for your units on it (it is no city there)</Italian>
+		<Spanish>[ICON_BULLET]Can also be built in the territory of an enemy at war, where the defense and the healing work for your units on it (it is no city there)</Spanish>
+		<Japanese>[ICON_BULLET]&#20132;&#25126;&#20013;&#12398;&#25973;&#12398;&#38936;&#22303;&#12395;&#12418;&#36896;&#12427;&#12371;&#12392;&#12364;&#12391;&#12365;&#12289;&#12381;&#12371;&#12391;&#12418;&#19978;&#12395;&#12356;&#12427;&#33258;&#36557;&#12398;&#12518;&#12491;&#12483;&#12488;&#12395;&#38450;&#24481;&#12392;&#22238;&#24489;&#12364;&#21177;&#12367;&#65288;&#37117;&#24066;&#12392;&#12375;&#12390;&#12399;&#27231;&#33021;&#12375;&#12394;&#12356;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_NEEDS_ENEMY_TERRITORY</Tag>
+		<English>[COLOR_WARNING_TEXT]Must be outside rival Cultural Borders, or in those of an enemy at war.[COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT]Must be outside rival Cultural Borders, or in those of an enemy at war.[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]Must be outside rival Cultural Borders, or in those of an enemy at war.[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]Must be outside rival Cultural Borders, or in those of an enemy at war.[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]Must be outside rival Cultural Borders, or in those of an enemy at war.[COLOR_REVERT]</Spanish>
+		<Japanese>[COLOR_WARNING_TEXT]&#12521;&#12452;&#12496;&#12523;&#12398;&#25991;&#21270;&#22287;&#12398;&#22806;&#12363;&#12289;&#20132;&#25126;&#20013;&#12398;&#25973;&#12398;&#25991;&#21270;&#22287;&#12398;&#20013;&#12391;&#12394;&#12367;&#12390;&#12399;&#12394;&#12426;&#12414;&#12379;&#12435;&#12290;[COLOR_REVERT]</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_PLOT_VISIBILITY</Tag>
 		<English>[ICON_BULLET]%D1 sight range from this tile for its owner</English>
 		<French>[ICON_BULLET]%D1 sight range from this tile for its owner</French>

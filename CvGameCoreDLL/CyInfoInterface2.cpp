@@ -333,6 +333,7 @@ void CyInfoPythonInterface2()
 		.def("getTransformFeatureChangeFrom", &CvImprovementInfo::getTransformFeatureChangeFrom, "int (int i) - -1: a plot without feature")
 		.def("getTransformFeatureChangeTo", &CvImprovementInfo::getTransformFeatureChangeTo, "int (int i) - -1: the feature goes")
 		.def("isMakesPassable", &CvImprovementInfo::isMakesPassable, "bool ()")
+		.def("isEnemyTerritory", &CvImprovementInfo::isEnemyTerritory, "bool ()")
 		.def("getPassageMoveCost", &CvImprovementInfo::getPassageMoveCost, "int ()")
 		.def("getReplacedImprovement", &CvImprovementInfo::getReplacedImprovement, "int ()")
 

@@ -59,6 +59,17 @@
 - 持っている志向の値の合計で、そのつど合計する（`CvPlayer::getUnitCostModifier()` / `getBuildingCostModifier()`）。
 - 説明文は `TXT_KEY_TRAIT_UNIT_COST_MODIFIER`（「ユニットの生産コスト-20%」）・`TXT_KEY_TRAIT_BUILDING_COST_MODIFIER`
 
+## `TraitInfo/iLandMovesChange`・`iSeaMovesChange`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-10（豊臣秀吉の中国大返し）。そのプレイヤーの陸上ユニット・艦船（非戦闘ユニットも含む）の移動力に足す。下の `GoldenAge` の同じ名前のタグと違い、いつも効く。
+- 志向の合計。マイナスも書けるが、1 より下にはならない。移動力が 0 のユニットと航空ユニットは対象外。
+- 「戦争が始まってから数ターン」のような期間つきの効果は、このタグを持つ志向を作り、フックから `gainTraitForTurns` で与える（例: `PyOnWarDeclared` で `gainTraitForTurns(pPlayer, 'TRAIT_TEST_MARCH', scaleBySpeed(4, 'GoldenAge'))`）。
+- Civ4 は使った移動力を数えるので、志向を得たターンの途中から増える。
+- `CvUnit::baseMoves`・`CvPlayer::getTraitMovesChange`。経路の計算で何度も呼ばれるので、タグを持つ志向だけを見る。
+- 説明文 `TXT_KEY_TRAIT_LAND_MOVES` / `TXT_KEY_TRAIT_SEA_MOVES`。
+- Python は `CvTraitInfo.getLandMovesChange()`・`getSeaMovesChange()`
+
 ## `TraitInfo/GoldenAge/iLandMovesChange`・`GoldenAge/iSeaMovesChange`
 
 - ファイル: `CIV4TraitInfos.xml`

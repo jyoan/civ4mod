@@ -660,6 +660,24 @@
 		<Japanese>[ICON_BULLET]&#20316;&#26989;&#12364;&#12377;&#12368;&#12395;&#32066;&#12431;&#12426;&#12289;&#26412;&#26469;&#12363;&#12363;&#12387;&#12383;&#12479;&#12540;&#12531;&#25968;&#12384;&#12369;&#21205;&#12369;&#12394;&#12367;&#12394;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_CONSTRUCTION_BUILDS</Tag>
+		<English>[ICON_BULLET]Can do the work of workers: %s1</English>
+		<French>[ICON_BULLET]Can do the work of workers: %s1</French>
+		<German>[ICON_BULLET]Can do the work of workers: %s1</German>
+		<Italian>[ICON_BULLET]Can do the work of workers: %s1</Italian>
+		<Spanish>[ICON_BULLET]Can do the work of workers: %s1</Spanish>
+		<Japanese>[ICON_BULLET]&#21172;&#20685;&#32773;&#12398;&#20316;&#26989;&#12364;&#12391;&#12365;&#12427;: %s1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_CONSTRUCTION_WORK_RATE</Tag>
+		<English>[ICON_BULLET]%D1 work rate (a worker has 100)</English>
+		<French>[ICON_BULLET]%D1 work rate (a worker has 100)</French>
+		<German>[ICON_BULLET]%D1 work rate (a worker has 100)</German>
+		<Italian>[ICON_BULLET]%D1 work rate (a worker has 100)</Italian>
+		<Spanish>[ICON_BULLET]%D1 work rate (a worker has 100)</Spanish>
+		<Japanese>[ICON_BULLET]&#20316;&#26989;&#36895;&#24230; %D1&#65288;&#21172;&#20685;&#32773;&#12399; 100&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_COMBAT_GOLD_PER_STRENGTH</Tag>
 		<English>[ICON_BULLET]Each victory gives [ICON_GOLD] %d1%% of the base [ICON_STRENGTH] of the defeated unit (scaled by game speed)</English>
 		<French>[ICON_BULLET]Each victory gives [ICON_GOLD] %d1%% of the base [ICON_STRENGTH] of the defeated unit (scaled by game speed)</French>

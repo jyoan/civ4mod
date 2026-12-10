@@ -661,6 +661,13 @@ public:
 	bool isRiverAttack() const;								// Exposed to Python
 	// bForcedLabor (added by this mod): a build finishes at once, and the workers stay immobile for the turns it would have taken
 	bool isForcedLabor() const;								// Exposed to Python
+	// Construction (added by this mod): the builds the unit can do besides those of its type, and the work rate added to it
+	bool isConstruction() const;							// Exposed to Python
+	int getConstructionWorkRate() const;					// Exposed to Python
+	int getNumConstructionBuilds() const;					// Exposed to Python
+	int getConstructionBuild(int i) const;					// Exposed to Python
+	bool isConstructionBuild(int iBuild) const;				// Exposed to Python
+	void readConstructionBuilds();		// after the builds are loaded
 	bool readPass3();					// added by this mod: the bonuses and building classes are loaded after the promotions
 
 	const TCHAR* getSound() const;				// Exposed to Python
@@ -807,6 +814,9 @@ protected:
 	int m_iGoldenAgeCombatPercent;			// added by this mod
 	bool m_bRiverAttack;					// added by this mod
 	bool m_bForcedLabor;					// added by this mod
+	std::vector<CvString> m_aszConstructionBuildTypes;	// added by this mod: kept as strings, also in the cache
+	std::vector<int> m_aiConstructionBuilds;	// added by this mod: from readConstructionBuilds()
+	int m_iConstructionWorkRate;			// added by this mod
 
 	bool m_bLeader;
 	bool m_bBlitz;									
@@ -3599,6 +3609,7 @@ public:
 	int getTransformFeatureChangeFrom(int i) const;	// Exposed to Python
 	int getTransformFeatureChangeTo(int i) const;	// Exposed to Python
 	bool isMakesPassable() const;					// Exposed to Python: bMakesPassable (added by this mod)
+	bool isEnemyTerritory() const;					// Exposed to Python: bEnemyTerritory (added by this mod)
 	int getPassageMoveCost() const;				// Exposed to Python: iPassageMoveCost (added by this mod)
 	int getReplacedImprovement() const;				// Exposed to Python: ReplacedImprovement (added by this mod)
 	void setImprovementUpgrade(int i);
@@ -3684,6 +3695,7 @@ protected:
 	int m_iImprovementUpgrade;
 	int m_iReplacedImprovement;
 	bool m_bMakesPassable;
+	bool m_bEnemyTerritory;	// added by this mod
 	int m_iPassageMoveCost;
 	int m_iUniqueChance;
 	std::vector<int> m_aiPrereqOrTraits;	// added by this mod
@@ -5220,6 +5232,8 @@ public:
 	bool isNoGlobalWarmingInBorders() const;		// Exposed to Python
 	int getReligionSpreadChange() const;			// Exposed to Python
 	int getCorporationSpreadChange() const;		// Exposed to Python
+	int getLandMovesChange() const;					// Exposed to Python (added by this mod)
+	int getSeaMovesChange() const;					// Exposed to Python (added by this mod)
 	int getGoldenAgeLandMovesChange() const;		// Exposed to Python
 	int getGoldenAgeSeaMovesChange() const;		// Exposed to Python
 	int getGoldenAgeUnitsChange() const;			// Exposed to Python (added by this mod)
@@ -5664,6 +5678,8 @@ protected:
 	bool m_bNoGlobalWarmingInBorders;
 	int m_iReligionSpreadChange;
 	int m_iCorporationSpreadChange;
+	int m_iLandMovesChange;	// added by this mod
+	int m_iSeaMovesChange;	// added by this mod
 	int m_iGoldenAgeLandMovesChange;
 	int m_iGoldenAgeSeaMovesChange;
 	int m_iGoldenAgeUnitsChange;	// added by this mod

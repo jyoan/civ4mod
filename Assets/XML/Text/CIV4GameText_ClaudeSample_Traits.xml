@@ -489,6 +489,24 @@
 		<Japanese>[ICON_BULLET]&#40644;&#37329;&#26399;&#12398;&#38291;&#12289;&#33382;&#33337;&#12398;&#31227;&#21205;&#21147;%D1_Num[ICON_MOVES]</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_LAND_MOVES</Tag>
+		<English>[ICON_BULLET]%D1_Num[ICON_MOVES] for land units</English>
+		<French>[ICON_BULLET]%D1_Num[ICON_MOVES] for land units</French>
+		<German>[ICON_BULLET]%D1_Num[ICON_MOVES] for land units</German>
+		<Italian>[ICON_BULLET]%D1_Num[ICON_MOVES] for land units</Italian>
+		<Spanish>[ICON_BULLET]%D1_Num[ICON_MOVES] for land units</Spanish>
+		<Japanese>[ICON_BULLET]&#38520;&#19978;&#12518;&#12491;&#12483;&#12488;&#12398;&#31227;&#21205;&#21147;%D1_Num[ICON_MOVES]</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SEA_MOVES</Tag>
+		<English>[ICON_BULLET]%D1_Num[ICON_MOVES] for naval units</English>
+		<French>[ICON_BULLET]%D1_Num[ICON_MOVES] for naval units</French>
+		<German>[ICON_BULLET]%D1_Num[ICON_MOVES] for naval units</German>
+		<Italian>[ICON_BULLET]%D1_Num[ICON_MOVES] for naval units</Italian>
+		<Spanish>[ICON_BULLET]%D1_Num[ICON_MOVES] for naval units</Spanish>
+		<Japanese>[ICON_BULLET]&#33382;&#33337;&#12398;&#31227;&#21205;&#21147;%D1_Num[ICON_MOVES]</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_GOLDEN_AGE_UNIT_CLASSES</Tag>
 		<English>[ICON_BULLET]%s1 can start a golden age like great people (each counts as another kind)</English>
 		<French>[ICON_BULLET]%s1 can start a golden age like great people (each counts as another kind)</French>

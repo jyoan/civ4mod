@@ -184,6 +184,8 @@ protected:
 	bool AI_connectCity();
 	bool AI_routeCity();
 	bool AI_routeTerritory(bool bImprovementOnly = false);
+	bool AI_soldierRoute(int iMaxPath);	// added by this mod: Construction of the promotions, roads in peace
+	bool AI_soldierFort();	// added by this mod: Construction of the promotions, a fort (bEnemyTerritory) beside an enemy city
 	bool AI_travelToUpgradeCity();
 	bool AI_retreatToCity(bool bPrimary = false, bool bAirlift = false, int iMaxPath = MAX_INT);
 	bool AI_pickup(UnitAITypes eUnitAI);

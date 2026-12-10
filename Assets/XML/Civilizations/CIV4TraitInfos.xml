@@ -1877,6 +1877,36 @@
 				</CityEffect>
 			</CityEffects>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_FIELD_FORT</Type>
+			<Description>TXT_KEY_TRAIT_TEST_FIELD_FORT</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_FIELD_FORT_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_TEST_FIELD_FORT_HELP</Help>
+			<FreePromotionSets>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_TEST_CONSTRUCTION</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<FreePromotionUnitCombats>
+						<FreePromotionUnitCombat>
+							<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+						</FreePromotionUnitCombat>
+					</FreePromotionUnitCombats>
+				</FreePromotionSet>
+			</FreePromotionSets>
+			<PyOnWarDeclared>(gainTraitForTurns(pPlayer, 'TRAIT_TEST_MARCH', scaleBySpeed(4, 'GoldenAge')), showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnWarDeclared', gc.getTeam(iOtherTeam).getName() + ', bAggressor ' + str(bAggressor) + ', TRAIT_TEST_MARCH turns ' + str(scaleBySpeed(4, 'GoldenAge')))))</PyOnWarDeclared>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_MARCH</Type>
+			<Description>TXT_KEY_TRAIT_TEST_MARCH</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_MARCH_SHORT</ShortDescription>
+			<iLandMovesChange>2</iLandMovesChange>
+			<iSeaMovesChange>3</iSeaMovesChange>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
 			<Type>TRAIT_BUSHIDO</Type>

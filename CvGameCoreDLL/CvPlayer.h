@@ -465,6 +465,7 @@ public:
 	int getMinCityRange() const;									// Exposed to Python: MIN_CITY_RANGE with iMinCityRangeChange of the traits
 	bool isFoundInForeignTerritory() const;							// Exposed to Python: bFoundInForeignTerritory of the traits
 	bool isNoGlobalWarmingInBorders() const;							// Exposed to Python: bNoGlobalWarmingInBorders of the traits
+	int getTraitMovesChange(DomainTypes eDomain) const;					// added by this mod: iLandMovesChange / iSeaMovesChange of the traits
 	int getGoldenAgeMovesChange(DomainTypes eDomain) const;				// Exposed to Python: iGoldenAgeLandMovesChange / iGoldenAgeSeaMovesChange of the traits
 	bool isInlandCanals() const;										// Exposed to Python: bInlandCanals of the traits
 	int getGoldInterest() const;									// Exposed to Python: gold of this turn from the traits

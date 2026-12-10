@@ -2010,6 +2010,7 @@ m_iAnarchyCombatPercent(0),
 m_iGoldenAgeCombatPercent(0),
 m_bRiverAttack(false),
 m_bForcedLabor(false),
+m_iConstructionWorkRate(0),
 m_iRiverCrossingDamagePercent(0),
 m_bRemovedByCombat(false),
 m_bRemovedWhenHealed(false),
@@ -2686,6 +2687,72 @@ bool CvPromotionInfo::isRiverAttack() const
 bool CvPromotionInfo::isForcedLabor() const
 {
 	return m_bForcedLabor;
+}
+
+// Construction (added by this mod): see CvUnit::hasBuild and CvUnit::workRate
+bool CvPromotionInfo::isConstruction() const
+{
+	return !m_aiConstructionBuilds.empty();
+}
+
+int CvPromotionInfo::getConstructionWorkRate() const
+{
+	return m_iConstructionWorkRate;
+}
+
+int CvPromotionInfo::getNumConstructionBuilds() const
+{
+	return (int)m_aiConstructionBuilds.size();
+}
+
+int CvPromotionInfo::getConstructionBuild(int i) const
+{
+	return ((i >= 0 && i < getNumConstructionBuilds()) ? m_aiConstructionBuilds[i] : NO_BUILD);
+}
+
+// A listed build, or one that takes its units from a listed build (ReplacedBuild, UnitsFromBuild), as the builds of the units
+bool CvPromotionInfo::isConstructionBuild(int iBuild) const
+{
+	CvBuildInfo& kBuild = GC.getBuildInfo((BuildTypes)iBuild);
+	int i;
+
+	for (i = 0; i < getNumConstructionBuilds(); i++)
+	{
+		if (m_aiConstructionBuilds[i] == iBuild || m_aiConstructionBuilds[i] == kBuild.getReplacedBuild() || m_aiConstructionBuilds[i] == kBuild.getUnitsFromBuild())
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+// Construction/BuildTypes: the builds are loaded long after the promotions and their readPass3()
+void CvPromotionInfo::readConstructionBuilds()
+{
+	char szMessage[1024];
+	int iBuild;
+	int i;
+
+	m_aiConstructionBuilds.clear();
+
+	for (i = 0; i < (int)m_aszConstructionBuildTypes.size(); i++)
+	{
+		if (m_aszConstructionBuildTypes[i].empty() || m_aszConstructionBuildTypes[i] == "NONE")
+		{
+			continue;
+		}
+
+		iBuild = GC.getInfoTypeForString(m_aszConstructionBuildTypes[i].GetCString(), true);
+		if (iBuild < 0)
+		{
+			sprintf(szMessage, "Tag: %s in Construction of CIV4PromotionInfos.xml was incorrect", m_aszConstructionBuildTypes[i].GetCString());
+			gDLL->MessageBox(szMessage, "XML Error");
+			continue;
+		}
+
+		m_aiConstructionBuilds.push_back(iBuild);
+	}
 }
 
 // BonusAffinities and BuildingCombatPercents: the bonuses, special buildings and building classes are loaded after the
@@ -3437,13 +3504,31 @@ void CvPromotionInfo::read(FDataStreamBase* stream)
 	{
 		stream->Read(&m_iConqueredCityAttack);
 	}
+
+	// uiFlag < 30: cache written before Construction existed. The types are strings: readConstructionBuilds() finds them
+	m_aszConstructionBuildTypes.clear();
+	m_iConstructionWorkRate = 0;
+	if (uiFlag > 29)
+	{
+		CvString szBuild;
+		int iNumBuilds = 0;
+		int iBuild;
+
+		stream->Read(&m_iConstructionWorkRate);
+		stream->Read(&iNumBuilds);
+		for (iBuild = 0; iBuild < iNumBuilds; iBuild++)
+		{
+			stream->ReadString(szBuild);
+			m_aszConstructionBuildTypes.push_back(szBuild);
+		}
+	}
 }
 
 void CvPromotionInfo::write(FDataStreamBase* stream)
 {
 	CvHotkeyInfo::write(stream);
 
-	uint uiFlag = 29;	// 29: iConqueredCityAttack, 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by this mod)
+	uint uiFlag = 30;	// 30: Construction, 29: iConqueredCityAttack, 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by this mod)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iLayerAnimationPath);			
@@ -3606,6 +3691,12 @@ void CvPromotionInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iAnarchyCombatPercent);
 	stream->Write(m_iGoldenAgeCombatPercent);
 	stream->Write(m_iConqueredCityAttack);
+	stream->Write(m_iConstructionWorkRate);
+	stream->Write((int)m_aszConstructionBuildTypes.size());
+	for (int iConstruction = 0; iConstruction < (int)m_aszConstructionBuildTypes.size(); iConstruction++)
+	{
+		stream->WriteString(m_aszConstructionBuildTypes[iConstruction]);
+	}
 }
 
 // Reads a list like <BonusAffinities> (szListTag): any number of szItemTag with szTypeTag and the number szValueTag. The
@@ -3713,6 +3804,13 @@ bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bChooseGoody, "bChooseGoody");
 	pXML->GetChildXmlValByName(&m_bHiddenNationality, "bHiddenNationality");
 	pXML->GetChildXmlValByName(&m_bForcedLabor, "bForcedLabor");
+	// Construction (added by this mod): the builds are found in readConstructionBuilds(), after they are loaded
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Construction"))
+	{
+		readTypeList(pXML, "BuildTypes", m_aszConstructionBuildTypes);
+		pXML->GetChildXmlValByName(&m_iConstructionWorkRate, "iWorkRate");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
 	// BonusAffinities (added by this mod): resolved in readPass3(), after the bonuses are loaded
 	readTypeStringValueList(pXML, "BonusAffinities", "BonusAffinity", "BonusType", "iAffinity", m_aszBonusAffinityTypes, m_aiBonusAffinityValues);
 
@@ -16103,6 +16201,7 @@ m_iImprovementPillage(NO_IMPROVEMENT),
 m_iImprovementUpgrade(NO_IMPROVEMENT),
 m_iReplacedImprovement(NO_IMPROVEMENT),
 m_bMakesPassable(false),
+m_bEnemyTerritory(false),
 m_iPassageMoveCost(0),
 m_iUniqueChance(0),
 m_bImpassable(false),
@@ -16265,6 +16364,12 @@ int CvImprovementInfo::getReplacedImprovement() const
 bool CvImprovementInfo::isMakesPassable() const
 {
 	return m_bMakesPassable;
+}
+
+// bEnemyTerritory (added by this mod): see CvPlot::isEnemyTerritoryImprovement
+bool CvImprovementInfo::isEnemyTerritory() const
+{
+	return m_bEnemyTerritory;
 }
 
 int CvImprovementInfo::getPassageMoveCost() const
@@ -17092,13 +17197,20 @@ void CvImprovementInfo::read(FDataStreamBase* stream)
 		readTransformChanges(stream, m_aTransformTerrainChanges);
 		readTransformChanges(stream, m_aTransformFeatureChanges);
 	}
+
+	// uiFlag < 10: cache written before bEnemyTerritory existed
+	m_bEnemyTerritory = false;
+	if (uiFlag > 9)
+	{
+		stream->Read(&m_bEnemyTerritory);
+	}
 }
 
 void CvImprovementInfo::write(FDataStreamBase* stream)
 {
 	CvInfoBase::write(stream);
 
-	uint uiFlag=9;	// 9: Transform, 8: PrereqOrTraits, 1: AdjacentPeakYieldChanges, 2: ReplacedImprovement, 3: bMakesPassable, iPassageMoveCost, 4: iUniqueChance, bImpassable, 5: adjacent yields, iUniqueRange, iMaxPerCity, iMaxPerPlayer, 6: iRange, iHealRateChange, iRangeDefenseModifier, iPlotVisibilityChange, 7: iCulture, iCultureRange (added by this mod)
+	uint uiFlag=10;	// 10: bEnemyTerritory, 9: Transform, 8: PrereqOrTraits, 1: AdjacentPeakYieldChanges, 2: ReplacedImprovement, 3: bMakesPassable, iPassageMoveCost, 4: iUniqueChance, bImpassable, 5: adjacent yields, iUniqueRange, iMaxPerCity, iMaxPerPlayer, 6: iRange, iHealRateChange, iRangeDefenseModifier, iPlotVisibilityChange, 7: iCulture, iCultureRange (added by this mod)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iAdvancedStartCost);
@@ -17184,6 +17296,7 @@ void CvImprovementInfo::write(FDataStreamBase* stream)
 	writeTransformChanges(stream, m_aTransformPlotChanges);
 	writeTransformChanges(stream, m_aTransformTerrainChanges);
 	writeTransformChanges(stream, m_aTransformFeatureChanges);
+	stream->Write(m_bEnemyTerritory);
 }
 bool CvImprovementInfo::read(CvXMLLoadUtility* pXML)
 {
@@ -17423,6 +17536,7 @@ bool CvImprovementInfo::readPass2(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(szTextVal, "ReplacedImprovement");
 	m_iReplacedImprovement = pXML->FindInInfoClass(szTextVal);
 	pXML->GetChildXmlValByName(&m_bMakesPassable, "bMakesPassable");
+	pXML->GetChildXmlValByName(&m_bEnemyTerritory, "bEnemyTerritory");
 	pXML->GetChildXmlValByName(&m_iPassageMoveCost, "iPassageMoveCost");
 	pXML->GetChildXmlValByName(&m_iUniqueChance, "iUniqueChance");
 	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);

@@ -51,6 +51,20 @@
 - `CvPlot::getImprovementRangeValue`。
 - キャッシュの形式: `CvImprovementInfo` `uiFlag=6`
 
+### `ImprovementInfo/bEnemyTerritory`
+
+- ファイル: `CIV4ImprovementInfos.xml`
+- 2026-12-10（豊臣秀吉の一夜城）。交戦中の敵の領土にも造れる施設。**`bOutsideBorders` 1 と一緒に書く**（BtS の砦は、中立の土地には造れるが、他国の領土には造れず、他国の領土にある砦は防御も効かない）。
+- 敵の領土にある間も、施設の上にいる「持ち主と交戦中のチーム」のユニットに、`iDefenseModifier`・`iHealRateChange`・`iRangeDefenseModifier` が効く。範囲（`iRange`）は広がらず、施設のタイルだけ。
+- 中立の土地でも、上のユニットに `iHealRateChange`・`iRangeDefenseModifier` が効く（書かない施設は持ち主がいないと効かない）。
+- 元の施設は壊れる（`bPermanent` の施設と、持ち主の志向の `LockedImprovements` の施設は置き換えられない）。
+- `bActsAsCity` は変えない。敵の領土では都市として機能せず、都市用の回復・昇進・駐留の効果は付かない。タイルの持ち主は、ふつうの自国の施設として使える。
+- AI は、自分が使える `bEnemyTerritory` の施設を略奪しない（`CvUnitAI::AI_pillageValue`）。造る AI は昇進の `Construction`（`docs/tags/promotion.md`）。
+- `CvPlot::isEnemyTerritoryImprovement(eTeam)`。`canBuild`・`defenseModifier`・`getImprovementRangeValue` が見る。
+- 説明文 `TXT_KEY_IMPROVEMENT_ENEMY_TERRITORY`（`iRange` が 0 なら `TXT_KEY_IMPROVEMENT_RANGE_NOTE` は出さない）。作業できない理由は `TXT_KEY_ACTION_NEEDS_ENEMY_TERRITORY`。
+- Python は `CvImprovementInfo.isEnemyTerritory()`。
+- キャッシュの形式: `CvImprovementInfo` `uiFlag=10`
+
 ### `ImprovementInfo/iPlotVisibilityChange`
 
 - ファイル: `CIV4ImprovementInfos.xml`

@@ -2725,6 +2725,14 @@ static int getMaxImprovementPlotVisibilityChange()
 	return std::max(0, iMaxChange);
 }
 
+// bEnemyTerritory of the improvement (added by this mod): a field fort in the territory of a team at war with eTeam. It can be
+// built there, and iDefenseModifier, iHealRateChange and iRangeDefenseModifier count for the units of eTeam on this plot. It is
+// no city for them (isCity), and the owner of the plot uses it as any improvement of its own
+bool CvPlot::isEnemyTerritoryImprovement(TeamTypes eTeam) const
+{
+	return (getImprovementType() != NO_IMPROVEMENT && GC.getImprovementInfo(getImprovementType()).isEnemyTerritory() && eTeam != NO_TEAM && getTeam() != NO_TEAM && atWar(eTeam, getTeam()));
+}
+
 // iHealRateChange and iRangeDefenseModifier of the improvements (added by this mod, as FFH2): the best value (pfValue)
 // among the improvements within their iRange of this plot (plotDistance) whose plot eTeam owns and has no enemy unit on it.
 // They do not add up, and only positive values count
@@ -2741,6 +2749,15 @@ int CvPlot::getImprovementRangeValue(TeamTypes eTeam, int (CvImprovementInfo::*p
 	if (iMaxRange < 0 || eTeam == NO_TEAM)
 	{
 		return 0;
+	}
+
+	// bEnemyTerritory: on the plot itself, in enemy territory and in no territory
+	if (getImprovementType() != NO_IMPROVEMENT && GC.getImprovementInfo(getImprovementType()).isEnemyTerritory())
+	{
+		if (getTeam() == NO_TEAM || isEnemyTerritoryImprovement(eTeam))
+		{
+			iBest = std::max(0, (GC.getImprovementInfo(getImprovementType()).*pfValue)());
+		}
 	}
 
 	for (iDX = -iMaxRange; iDX <= iMaxRange; iDX++)
@@ -3228,7 +3245,8 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible)
 				//outside borders can't be built in other's culture
 				if (GC.getImprovementInfo(eImprovement).isOutsideBorders())
 				{
-					if (getTeam() != NO_TEAM)
+					// bEnemyTerritory (added by this mod): also in the territory of a team we are at war with
+					if (getTeam() != NO_TEAM && !(GC.getImprovementInfo(eImprovement).isEnemyTerritory() && atWar(GET_PLAYER(ePlayer).getTeam(), getTeam())))
 					{
 						return false;
 					}
@@ -3651,7 +3669,8 @@ int CvPlot::defenseModifier(TeamTypes eDefender, bool bIgnoreBuilding, bool bHel
 
 	if (eImprovement != NO_IMPROVEMENT)
 	{
-		if (eDefender != NO_TEAM && (getTeam() == NO_TEAM || GET_TEAM(eDefender).isFriendlyTerritory(getTeam())))
+		// bEnemyTerritory added by this mod
+		if (eDefender != NO_TEAM && (getTeam() == NO_TEAM || GET_TEAM(eDefender).isFriendlyTerritory(getTeam()) || (GC.getImprovementInfo(eImprovement).isEnemyTerritory() && atWar(eDefender, getTeam()))))
 		{
 			iModifier += GC.getImprovementInfo(eImprovement).getDefenseModifier();
 		}

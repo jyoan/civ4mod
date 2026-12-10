@@ -2634,7 +2634,16 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 						{
 							if (GC.getImprovementInfo(eImprovement).isOutsideBorders())
 							{
-								if (pMissionPlot->getTeam() != NO_TEAM)
+								// bEnemyTerritory (added by this mod)
+								if (GC.getImprovementInfo(eImprovement).isEnemyTerritory())
+								{
+									if (pMissionPlot->getTeam() != NO_TEAM && !atWar(pMissionPlot->getTeam(), pHeadSelectedUnit->getTeam()))
+									{
+										szBuffer.append(NEWLINE);
+										szBuffer.append(gDLL->getText("TXT_KEY_ACTION_NEEDS_ENEMY_TERRITORY"));
+									}
+								}
+								else if (pMissionPlot->getTeam() != NO_TEAM)
 								{
 									szBuffer.append(NEWLINE);
 									szBuffer.append(gDLL->getText("TXT_KEY_ACTION_NEEDS_OUT_RIVAL_CULTURE_BORDER"));

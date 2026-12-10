@@ -287,3 +287,21 @@
 - 兵科のない労働者には、ユニットの `FreePromotions` か、志向の `FreePromotionSets`（`FreePromotionUnitClasses`）で配る。昇進の選択の画面には出ない（兵科がないので取れない）。
 - 昇進の説明に `TXT_KEY_PROMOTION_FORCED_LABOR`。
 - セーブしない数（`CvUnit::m_iForcedLaborCount`。`updatePromotionCounts` で数え直す）。
+
+### `PromotionInfo/Construction`（`BuildTypes`・`iWorkRate`）
+
+- ファイル: `CIV4PromotionInfos.xml`
+- 2026-12-10（豊臣秀吉の一夜城）。この昇進を持つユニットは、ユニットの種類の `Builds` に加えて `BuildTypes` に書いた作業（`BuildType` を何個でも）もできる。兵科のあるユニットに道路や砦を造らせるのに使う。
+- 書いた作業を `ReplacedBuild`・`UnitsFromBuild` に持つ作業（固有の作業）もできる（ユニットの `Builds` と同じ扱い）。
+- `iWorkRate` はユニットの作業速度に足す（労働者は 100。兵科のあるユニットは 0 なので、書かないと作業が進まない）。昇進の合計。
+- 前提技術・領土・労働者速度の補正（志向・難易度）は労働者と同じ。
+- `CvUnit::hasBuild`（`canBuild`・`canBuildRoute`・`canEnterImpassablePlot` が使う）・`CvUnit::workRate`。「道路を敷きながら移動」も使える（`CvSelectionGroup::canDoInterfaceMode`）。労働者の自動化のボタンは出ない。
+- 昇進はアップグレードしても残るので、配った兵科でなくなったユニットも作業できる。
+- AI は、労働者の役割（`UNITAI_WORKER`）にはしない（攻撃や防衛に加わらなくなるため）。軍の AI に 2 つの行動を足した。
+  - `CvUnitAI::AI_soldierRoute`: 戦争も戦争の準備もしていないとき、1 体だけの攻撃・予備の役割のユニットが、3 ターン以内で行ける自国のタイルのうち、都市か道路の隣に道路を敷く。資源の施設、ほかの施設、何もないタイルの順
+  - `CvUnitAI::AI_soldierFort`: 都市を攻める部隊が敵の都市の隣にいて、すぐには攻め落とせないとき、`bEnemyTerritory` の施設を 2 ターン以内に造れるなら造る。砲撃するユニットがいれば、砲撃と同じターンに造る
+- 作業は昇進よりずっと後に読み込まれるので、`BuildTypes` は文字列のまま持ち、作業の読み込みの直後に番号に変える（`CvPromotionInfo::readConstructionBuilds`。`CvXMLLoadUtilitySet.cpp`）。
+- 説明文 `TXT_KEY_PROMOTION_CONSTRUCTION_BUILDS`・`TXT_KEY_PROMOTION_CONSTRUCTION_WORK_RATE`。
+- セーブしない値（`CvUnit::m_iConstructionCount`・`m_iConstructionWorkRate`。`updatePromotionCounts` で数え直す）。
+- Python は `CvPromotionInfo.isConstruction()`・`getConstructionWorkRate()`・`getNumConstructionBuilds()`・`getConstructionBuild(i)`・`isConstructionBuild(iBuild)`。
+- キャッシュの形式: `CvPromotionInfo` `uiFlag=30`

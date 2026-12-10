@@ -247,6 +247,11 @@ void CyInfoPythonInterface1()
 		.def("getCombatGoldPerStrength", &CvPromotionInfo::getCombatGoldPerStrength, "int () - (added by this mod)")
 		.def("isRiverAttack", &CvPromotionInfo::isRiverAttack, "bool () - (added by this mod)")
 		.def("isForcedLabor", &CvPromotionInfo::isForcedLabor, "bool () - (added by this mod)")
+		.def("isConstruction", &CvPromotionInfo::isConstruction, "bool () - (added by this mod)")
+		.def("getConstructionWorkRate", &CvPromotionInfo::getConstructionWorkRate, "int () - Construction/iWorkRate (added by this mod)")
+		.def("getNumConstructionBuilds", &CvPromotionInfo::getNumConstructionBuilds, "int () - (added by this mod)")
+		.def("getConstructionBuild", &CvPromotionInfo::getConstructionBuild, "int (int i) - (added by this mod)")
+		.def("isConstructionBuild", &CvPromotionInfo::isConstructionBuild, "bool (int iBuild) - (added by this mod)")
 
 		.def("getSound", &CvPromotionInfo::getSound, "string ()")
 
