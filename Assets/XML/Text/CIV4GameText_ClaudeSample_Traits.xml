@@ -607,21 +607,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_CITY_FOUNDED_UNIT</Tag>
-		<English>[ICON_BULLET]Each city founded gets %d2_Num %s1_Unit</English>
-		<French>[ICON_BULLET]Each city founded gets %d2_Num %s1_Unit</French>
-		<German>[ICON_BULLET]Each city founded gets %d2_Num %s1_Unit</German>
-		<Italian>[ICON_BULLET]Each city founded gets %d2_Num %s1_Unit</Italian>
-		<Spanish>[ICON_BULLET]Each city founded gets %d2_Num %s1_Unit</Spanish>
-		<Japanese>[ICON_BULLET]&#37117;&#24066;&#12434;&#24314;&#35373;&#12377;&#12427;&#12392;%s1_Unit&#12434;%d2_Num&#20307;&#24471;&#12427;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TRAIT_CITY_FOUNDED_UNIT_COASTAL</Tag>
-		<English> (cities on the coast only)</English>
-		<French> (cities on the coast only)</French>
-		<German> (cities on the coast only)</German>
-		<Italian> (cities on the coast only)</Italian>
-		<Spanish> (cities on the coast only)</Spanish>
-		<Japanese>&#65288;&#27839;&#23736;&#12398;&#37117;&#24066;&#12398;&#12415;&#65289;</Japanese>
+		<English>[ICON_BULLET]Founding a city gives %d2_Num %s1_Unit%s3</English>
+		<French>[ICON_BULLET]Founding a city gives %d2_Num %s1_Unit%s3</French>
+		<German>[ICON_BULLET]Founding a city gives %d2_Num %s1_Unit%s3</German>
+		<Italian>[ICON_BULLET]Founding a city gives %d2_Num %s1_Unit%s3</Italian>
+		<Spanish>[ICON_BULLET]Founding a city gives %d2_Num %s1_Unit%s3</Spanish>
+		<Japanese>[ICON_BULLET]&#37117;&#24066;&#12434;&#24314;&#35373;&#12377;&#12427;&#12392;%s1_Unit&#12434;%d2_Num&#20307;&#24471;&#12427;%s3</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_DIG_RIVER</Tag>
@@ -1162,6 +1153,51 @@
 		<Italian>Cities on a River</Italian>
 		<Spanish>Cities on a River</Spanish>
 		<Japanese>&#24029;&#27839;&#12356;&#12398;&#37117;&#24066;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_CONDITION_HILLS</Tag>
+		<English>Cities on Hills</English>
+		<French>Cities on Hills</French>
+		<German>Cities on Hills</German>
+		<Italian>Cities on Hills</Italian>
+		<Spanish>Cities on Hills</Spanish>
+		<Japanese>&#19992;&#38517;&#12398;&#37117;&#24066;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_CONDITION_OVERSEAS</Tag>
+		<English>Overseas Cities</English>
+		<French>Overseas Cities</French>
+		<German>Overseas Cities</German>
+		<Italian>Overseas Cities</Italian>
+		<Spanish>Overseas Cities</Spanish>
+		<Japanese>&#28023;&#22806;&#12398;&#37117;&#24066;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_CONDITION_CONQUERED</Tag>
+		<English>Conquered Cities</English>
+		<French>Conquered Cities</French>
+		<German>Conquered Cities</German>
+		<Italian>Conquered Cities</Italian>
+		<Spanish>Conquered Cities</Spanish>
+		<Japanese>&#21344;&#38936;&#12375;&#12383;&#37117;&#24066;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_CONDITION_STATE_RELIGION</Tag>
+		<English>Cities with State [ICON_RELIGION]</English>
+		<French>Cities with State [ICON_RELIGION]</French>
+		<German>Cities with State [ICON_RELIGION]</German>
+		<Italian>Cities with State [ICON_RELIGION]</Italian>
+		<Spanish>Cities with State [ICON_RELIGION]</Spanish>
+		<Japanese>&#22269;&#25945;[ICON_RELIGION]&#12434;&#25345;&#12388;&#37117;&#24066;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_CONDITION_MIN_POPULATION</Tag>
+		<English>Cities of Population %d1 or More</English>
+		<French>Cities of Population %d1 or More</French>
+		<German>Cities of Population %d1 or More</German>
+		<Italian>Cities of Population %d1 or More</Italian>
+		<Spanish>Cities of Population %d1 or More</Spanish>
+		<Japanese>&#20154;&#21475;%d1&#20197;&#19978;&#12398;&#37117;&#24066;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_CONDITION_IN</Tag>

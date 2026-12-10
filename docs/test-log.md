@@ -251,3 +251,4 @@
 - 2026-12-10: 志向の `CityEffects`（`TRAIT_TEST_CITY_EFFECTS`）と、v1.0 の旧タグ 5 つの読み替え（`TRAIT_TEST_OLD_CITY_TAGS`）を確認。説明文の行と行末の条件、xml.log の `Deprecated tag` の 5 行、検証用 AI 文明・検証用指導者（普通）の 2 都市での内訳（首都・海・淡水・川沿い・条件 2 つ・条件なし、近隣の都市の商業）。遷都での移動と `bFormerCapital`（他国の首都の占領）は任意の項目としたので、確かめたかは記録なし
 - 2026-12-10: 都市を失うと、その都市の定額の商業（志向の `CommerceChanges` など）が元の持ち主の収入からなくなること（`CvCity::kill`）を確認。検証用社会制度（都市の条件の追加）の全都市 +10 で、都市を 1 つ消したあとの財務担当相の税金が、残った都市の金の合計と合う
 - 2026-12-10: 中世から始めても検証用技術（`bDisable`）が配られず、検証用志向が付かないこと（`CvGame::isStartEraTech`）を、検証用 AI 文明・検証用指導者（普通）で確認
+- 2026-12-10: `CityCondition` に足した 5 つの条件と、`CityFoundedUnits` の `CityCondition`（`TRAIT_TEST_CITY_CONDITIONS`）を確認。都市の内訳（丘陵・国教・人口 3 以上・海外・占領した都市・条件 2 つ）、都市を建てたときのユニット（平地で戦士 1 体、丘陵でさらに斥候 2 体）、xml.log の `Deprecated tag` の 6 行。旧タグの `bCoastalOnly` のゲーム内の動作と、川を掘った直後の更新は任意の項目としたので、確かめたかは記録なし

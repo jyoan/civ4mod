@@ -787,11 +787,36 @@
 	<ElementType name="iNewCityPopulation" content="textOnly" dt:type="int"/>
 	<ElementType name="bNewCityStateReligion" content="textOnly" dt:type="boolean"/>
 	<ElementType name="NewCityCultureLevel" content="textOnly"/>
+	<!-- CityCondition: the cities an item of CityEffects or CityFoundedUnits is for, those that meet all that is set (v2). No
+	     condition: every city -->
+	<ElementType name="bCapital" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bCoastal" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bFreshWater" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bRiver" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bFormerCapital" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bHills" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bOverseas" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bConquered" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iMinPopulation" content="textOnly" dt:type="int"/>
+	<ElementType name="CityCondition" content="eltOnly">
+		<element type="bCapital" minOccurs="0"/>
+		<element type="bCoastal" minOccurs="0"/>
+		<element type="bFreshWater" minOccurs="0"/>
+		<element type="bRiver" minOccurs="0"/>
+		<element type="bFormerCapital" minOccurs="0"/>
+		<element type="bHills" minOccurs="0"/>
+		<element type="bOverseas" minOccurs="0"/>
+		<element type="bConquered" minOccurs="0"/>
+		<element type="bStateReligion" minOccurs="0"/>
+		<element type="iMinPopulation" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="iNumUnits" content="textOnly" dt:type="int"/>
+	<!-- bCoastalOnly: deprecated in v2 (CityCondition/bCoastal) -->
 	<ElementType name="bCoastalOnly" content="textOnly" dt:type="boolean"/>
 	<ElementType name="CityFoundedUnit" content="eltOnly">
 		<element type="UnitClassType"/>
 		<element type="iNumUnits" minOccurs="0"/>
+		<element type="CityCondition" minOccurs="0"/>
 		<element type="bCoastalOnly" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="CityFoundedUnits" content="eltOnly">
@@ -819,19 +844,7 @@
 		<element type="CommerceChanges" minOccurs="0"/>
 		<element type="bDoubleInCapital" minOccurs="0"/>
 	</ElementType>
-	<!-- CityEffects: effects in the cities that meet the CityCondition of each item (v2). No condition: every city -->
-	<ElementType name="bCapital" content="textOnly" dt:type="boolean"/>
-	<ElementType name="bCoastal" content="textOnly" dt:type="boolean"/>
-	<ElementType name="bFreshWater" content="textOnly" dt:type="boolean"/>
-	<ElementType name="bRiver" content="textOnly" dt:type="boolean"/>
-	<ElementType name="bFormerCapital" content="textOnly" dt:type="boolean"/>
-	<ElementType name="CityCondition" content="eltOnly">
-		<element type="bCapital" minOccurs="0"/>
-		<element type="bCoastal" minOccurs="0"/>
-		<element type="bFreshWater" minOccurs="0"/>
-		<element type="bRiver" minOccurs="0"/>
-		<element type="bFormerCapital" minOccurs="0"/>
-	</ElementType>
+	<!-- CityEffects: effects in the cities that meet the CityCondition of each item (v2) -->
 	<ElementType name="TerrainYieldPercent" content="eltOnly">
 		<element type="TerrainType"/>
 		<element type="Yields"/>

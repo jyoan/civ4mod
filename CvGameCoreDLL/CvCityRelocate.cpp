@@ -309,6 +309,7 @@ bool CvCity::relocate(DirectionTypes eDirection)
 	updateFeatureHappiness();
 	updatePowerHealth();
 	updateDynamicBuildingYields();	// YieldChanges of the traits (added by this mod)
+	updateCityEffects();	// CityCondition of the traits: the conditions about the plot
 	updateEspionageVisibility(true);
 
 	GET_PLAYER(getOwnerINLINE()).updateMaintenance();

@@ -17,7 +17,7 @@ const wchar* getBuildResultDescription(const CvBuildInfo& kBuild);
 CvWString getLinkText(const wchar* szName);
 // The conditions of an item of ConditionalFreeTraits as text (see CvGameTextMgrTrait.cpp)
 CvWString getConditionalFreeTraitConditions(const ConditionalFreeTrait& kCondition, bool bShowRecord, PlayerTypes eActivePlayer, int iSkipCivic);
-// The CityCondition of a CityEffect as the end of a line: " (in Capital)" (added by this mod; see CvGameTextMgrTrait.cpp)
+// A CityCondition as the end of a line: " in Capital" (added by this mod; see CvGameTextMgrTrait.cpp)
 CvWString getCityConditionText(const CityCondition& kCondition);
 
 // The start bias of a civilization or a trait as a list: "Coast +200%, Desert +40% per tile" (added by this mod)

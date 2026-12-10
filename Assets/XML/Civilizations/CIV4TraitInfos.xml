@@ -1683,7 +1683,7 @@
 				</CityEffect>
 			</CityEffects>
 		</TraitInfo>
-		<!-- The tags of v1.0 that CityEffects replaces, to test reading them. Remove it with the tags -->
+		<!-- The tags of v1.0 that CityEffects and CityCondition replace, to test reading them. Remove it with the tags -->
 		<TraitInfo>
 			<Type>TRAIT_TEST_OLD_CITY_TAGS</Type>
 			<Description>TXT_KEY_TRAIT_TEST_OLD_CITY_TAGS</Description>
@@ -1711,6 +1711,12 @@
 					<iProductionModifier>88</iProductionModifier>
 				</FormerCapitalBuildingProductionModifier>
 			</FormerCapitalBuildingProductionModifiers>
+			<CityFoundedUnits>
+				<CityFoundedUnit>
+					<UnitClassType>UNITCLASS_WARRIOR</UnitClassType>
+					<bCoastalOnly>1</bCoastalOnly>
+				</CityFoundedUnit>
+			</CityFoundedUnits>
 			<NearbyCityCommerce>
 				<iRange>3</iRange>
 				<CommerceChanges>
@@ -1719,6 +1725,90 @@
 				</CommerceChanges>
 				<bDoubleInCapital>1</bDoubleInCapital>
 			</NearbyCityCommerce>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_CITY_CONDITIONS</Type>
+			<Description>TXT_KEY_TRAIT_TEST_CITY_CONDITIONS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_CITY_CONDITIONS_SHORT</ShortDescription>
+			<CommerceChanges>
+				<iCommerce>10</iCommerce>
+				<iCommerce>10</iCommerce>
+				<iCommerce>10</iCommerce>
+				<iCommerce>10</iCommerce>
+			</CommerceChanges>
+			<CityFoundedUnits>
+				<CityFoundedUnit>
+					<UnitClassType>UNITCLASS_WARRIOR</UnitClassType>
+				</CityFoundedUnit>
+				<CityFoundedUnit>
+					<UnitClassType>UNITCLASS_SCOUT</UnitClassType>
+					<iNumUnits>2</iNumUnits>
+					<CityCondition>
+						<bHills>1</bHills>
+					</CityCondition>
+				</CityFoundedUnit>
+			</CityFoundedUnits>
+			<CityEffects>
+				<CityEffect>
+					<CityCondition>
+						<bHills>1</bHills>
+					</CityCondition>
+					<YieldModifiers>
+						<iYield>0</iYield>
+						<iYield>15</iYield>
+					</YieldModifiers>
+				</CityEffect>
+				<CityEffect>
+					<CityCondition>
+						<bStateReligion>1</bStateReligion>
+					</CityCondition>
+					<CommerceModifiers>
+						<iCommerce>25</iCommerce>
+					</CommerceModifiers>
+				</CityEffect>
+				<CityEffect>
+					<CityCondition>
+						<iMinPopulation>3</iMinPopulation>
+					</CityCondition>
+					<CommerceModifiers>
+						<iCommerce>0</iCommerce>
+						<iCommerce>35</iCommerce>
+					</CommerceModifiers>
+				</CityEffect>
+				<CityEffect>
+					<CityCondition>
+						<bOverseas>1</bOverseas>
+					</CityCondition>
+					<CommerceModifiers>
+						<iCommerce>0</iCommerce>
+						<iCommerce>0</iCommerce>
+						<iCommerce>45</iCommerce>
+					</CommerceModifiers>
+				</CityEffect>
+				<CityEffect>
+					<CityCondition>
+						<bConquered>1</bConquered>
+					</CityCondition>
+					<CommerceModifiers>
+						<iCommerce>0</iCommerce>
+						<iCommerce>0</iCommerce>
+						<iCommerce>0</iCommerce>
+						<iCommerce>65</iCommerce>
+					</CommerceModifiers>
+				</CityEffect>
+				<CityEffect>
+					<CityCondition>
+						<bStateReligion>1</bStateReligion>
+						<iMinPopulation>3</iMinPopulation>
+					</CityCondition>
+					<BuildingProductionModifiers>
+						<BuildingProductionModifier>
+							<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
+							<iProductionModifier>75</iProductionModifier>
+						</BuildingProductionModifier>
+					</BuildingProductionModifiers>
+				</CityEffect>
+			</CityEffects>
 		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>

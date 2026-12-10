@@ -711,9 +711,12 @@ int CvTraitInfo::getCityFoundedUnitNum(int i) const
 	return (i > -1 && i < getNumCityFoundedUnits()) ? m_aiCityFoundedUnitNums[i] : 0;
 }
 
-bool CvTraitInfo::isCityFoundedUnitCoastalOnly(int i) const
+// CityCondition of the item: the founded city must meet it
+const CityCondition& CvTraitInfo::getCityFoundedUnitCondition(int i) const
 {
-	return (i > -1 && i < getNumCityFoundedUnits()) ? m_abCityFoundedUnitCoastalOnly[i] : false;
+	FAssertMsg(i < getNumCityFoundedUnits(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	return m_aCityFoundedUnitConditions[i];
 }
 
 // FoundingVassal (added by this mod): when the player founds its first city, an AI civilization joins the game near it,
@@ -1953,6 +1956,11 @@ const CityEffect& CvTraitInfo::getCityEffect(int i) const
 	return m_aCityEffects[i];
 }
 
+bool CvTraitInfo::isAnyCityEffect() const
+{
+	return !m_aCityEffects.empty();
+}
+
 bool CvTraitInfo::isAnyCityTerrainYieldPercent() const
 {
 	int iI;
@@ -1991,7 +1999,20 @@ bool CityCondition::isEmpty() const
 
 int CityCondition::getNumSet() const
 {
-	return ((bCapital ? 1 : 0) + (bCoastal ? 1 : 0) + (bFreshWater ? 1 : 0) + (bRiver ? 1 : 0) + (bFormerCapital ? 1 : 0));
+	int iNum = 0;
+
+	iNum += (bCapital ? 1 : 0);
+	iNum += (bCoastal ? 1 : 0);
+	iNum += (bFreshWater ? 1 : 0);
+	iNum += (bRiver ? 1 : 0);
+	iNum += (bFormerCapital ? 1 : 0);
+	iNum += (bHills ? 1 : 0);
+	iNum += (bOverseas ? 1 : 0);
+	iNum += (bConquered ? 1 : 0);
+	iNum += (bStateReligion ? 1 : 0);
+	iNum += ((iMinPopulation > 0) ? 1 : 0);
+
+	return iNum;
 }
 
 // Reads the node CityCondition under the current node, if it is there
@@ -2004,6 +2025,11 @@ void CityCondition::read(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&bFreshWater, "bFreshWater");
 		pXML->GetChildXmlValByName(&bRiver, "bRiver");
 		pXML->GetChildXmlValByName(&bFormerCapital, "bFormerCapital");
+		pXML->GetChildXmlValByName(&bHills, "bHills");
+		pXML->GetChildXmlValByName(&bOverseas, "bOverseas");
+		pXML->GetChildXmlValByName(&bConquered, "bConquered");
+		pXML->GetChildXmlValByName(&bStateReligion, "bStateReligion");
+		pXML->GetChildXmlValByName(&iMinPopulation, "iMinPopulation");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 }
@@ -3189,15 +3215,21 @@ void CvTraitInfo::readModValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bInlandCanals, "bInlandCanals");
 }
 
-// The part of read() for CityFoundedUnits (added by this mod)
+// Defined with readCityEffects below
+static bool hasChildTag(CvXMLLoadUtility* pXML, const TCHAR* szTag);
+static void logDeprecatedCityTag(const TCHAR* szTraitType, const TCHAR* szOldTag, const TCHAR* szNewTags);
+
+// The part of read() for CityFoundedUnits (added by this mod). bCoastalOnly of v1.0 is read as CityCondition/bCoastal, with a
+// line in xml.log; the next release removes it
 void CvTraitInfo::readCityFoundedUnits(CvXMLLoadUtility* pXML)
 {
 	CvString szTextVal;
+	bool bCoastalOnlyFound = false;
 
 	// CityFoundedUnits (added by this mod): the unit classes are loaded before the traits
 	m_aiCityFoundedUnitClasses.clear();
 	m_aiCityFoundedUnitNums.clear();
-	m_abCityFoundedUnitCoastalOnly.clear();
+	m_aCityFoundedUnitConditions.clear();
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CityFoundedUnits"))
 	{
 		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CityFoundedUnit"))
@@ -3206,18 +3238,25 @@ void CvTraitInfo::readCityFoundedUnits(CvXMLLoadUtility* pXML)
 			{
 				int iFoundedUnitClass;
 				int iFoundedUnitNum = 1;
-				bool bFoundedUnitCoastalOnly = false;
+				CityCondition kFoundedUnitCondition;
 
 				pXML->GetChildXmlValByName(szTextVal, "UnitClassType");
 				iFoundedUnitClass = pXML->FindInInfoClass(szTextVal);
 				pXML->GetChildXmlValByName(&iFoundedUnitNum, "iNumUnits", 1);
-				pXML->GetChildXmlValByName(&bFoundedUnitCoastalOnly, "bCoastalOnly");
+				kFoundedUnitCondition.read(pXML);
+				if (hasChildTag(pXML, "bCoastalOnly"))
+				{
+					bool bCoastalOnly = false;
+					pXML->GetChildXmlValByName(&bCoastalOnly, "bCoastalOnly");
+					kFoundedUnitCondition.bCoastal = (kFoundedUnitCondition.bCoastal || bCoastalOnly);
+					bCoastalOnlyFound = true;
+				}
 
 				if (iFoundedUnitClass > -1 && iFoundedUnitNum > 0)
 				{
 					m_aiCityFoundedUnitClasses.push_back(iFoundedUnitClass);
 					m_aiCityFoundedUnitNums.push_back(iFoundedUnitNum);
-					m_abCityFoundedUnitCoastalOnly.push_back(bFoundedUnitCoastalOnly);
+					m_aCityFoundedUnitConditions.push_back(kFoundedUnitCondition);
 				}
 			}
 			while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "CityFoundedUnit"));
@@ -3226,6 +3265,11 @@ void CvTraitInfo::readCityFoundedUnits(CvXMLLoadUtility* pXML)
 		}
 
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	if (bCoastalOnlyFound)
+	{
+		logDeprecatedCityTag(getType(), "CityFoundedUnits/CityFoundedUnit/bCoastalOnly", "CityFoundedUnits/CityFoundedUnit/CityCondition/bCoastal");
 	}
 }
 
@@ -4232,8 +4276,8 @@ static void readNearbyCityCommerce(CvXMLLoadUtility* pXML, CityEffect& kEffect, 
 	}
 }
 
-// A tag of v1.0 that CityEffects replaces (added by this mod): one line in xml.log for each trait that has it. v2 reads it
-// into CityEffects; the next release removes it
+// A tag of v1.0 that CityEffects or CityCondition replaces (added by this mod): one line in xml.log for each trait that has it.
+// v2 reads it as the new tags; the next release removes it
 static void logDeprecatedCityTag(const TCHAR* szTraitType, const TCHAR* szOldTag, const TCHAR* szNewTags)
 {
 	CvString szMsg;

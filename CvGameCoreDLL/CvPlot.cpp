@@ -2089,6 +2089,7 @@ void CvPlot::digRiver(BuildTypes eBuild, TeamTypes eTeam)
 				if (pLoopCity != NULL)
 				{
 					pLoopCity->updateFreshWaterHealth();
+					pLoopCity->updateCityEffects();	// CityCondition/bRiver and bFreshWater of the traits
 				}
 			}
 		}

@@ -5094,9 +5094,10 @@ struct StackPromotionSet
 	StackPromotionSet() : bStackUnitsToo(false) {}
 };
 
-// CityCondition of a CityEffect (added by this mod): a city meets it when it meets every condition that is set (nothing set:
-// every city). Checked whenever an effect is counted (CvCity::isCityConditionMet), so a new capital or a captured city
-// follows at once. Shared by the infos that get CityEffects (traits for now)
+// CityCondition of a CityEffect or a CityFoundedUnit (added by this mod): a city meets it when it meets every condition that
+// is set (nothing set: every city). Checked whenever an effect is counted (CvCity::isCityConditionMet), so a new capital or a
+// captured city follows at once; CvCity::updateCityEffects counts the values the game keeps again. Shared by the infos that
+// get CityEffects (traits for now)
 struct CityCondition
 {
 	bool bCapital;			// the capital of its owner
@@ -5104,8 +5105,13 @@ struct CityCondition
 	bool bFreshWater;		// the city plot has fresh water (CvPlot::isFreshWater: a river, a lake or an oasis)
 	bool bRiver;			// the city plot is next to a river (CvPlot::isRiver)
 	bool bFormerCapital;	// the city was the capital of another player (CvCity::isFormerForeignCapital)
+	bool bHills;			// the city plot is hills (CvPlot::isHills)
+	bool bOverseas;			// in another region than the capital (CvPlot::isOverseas)
+	bool bConquered;		// the owner conquered it from another player who founded it (CvCity::isConqueredForeignCity)
+	bool bStateReligion;	// the city has the state religion of its owner
+	int iMinPopulation;		// the population is this or more, 0 when not set
 
-	CityCondition() : bCapital(false), bCoastal(false), bFreshWater(false), bRiver(false), bFormerCapital(false) {}
+	CityCondition() : bCapital(false), bCoastal(false), bFreshWater(false), bRiver(false), bFormerCapital(false), bHills(false), bOverseas(false), bConquered(false), bStateReligion(false), iMinPopulation(0) {}
 	bool isEmpty() const;
 	int getNumSet() const;
 	void read(CvXMLLoadUtility* pXML);
@@ -5222,7 +5228,7 @@ public:
 	int getNumCityFoundedUnits() const;			// Exposed to Python: CityFoundedUnits (added by this mod)
 	int getCityFoundedUnitClass(int i) const;		// Exposed to Python
 	int getCityFoundedUnitNum(int i) const;			// Exposed to Python
-	bool isCityFoundedUnitCoastalOnly(int i) const;	// Exposed to Python
+	const CityCondition& getCityFoundedUnitCondition(int i) const;
 	bool isFoundingVassal() const;					// Exposed to Python: FoundingVassal (added by this mod)
 	int getFoundingVassalCivilization() const;		// Exposed to Python: NO_CIVILIZATION = chosen by the game
 	int getFoundingVassalLeader() const;			// Exposed to Python: NO_LEADER = chosen by the game
@@ -5425,6 +5431,7 @@ public:
 	bool isTerrainTrade(int iTerrain) const;	// Exposed to Python (added by this mod)
 	int getNumCityEffects() const;	// Exposed to Python (added by this mod): CityEffects
 	const CityEffect& getCityEffect(int i) const;	// added by this mod
+	bool isAnyCityEffect() const;	// added by this mod: CityEffects is not empty
 	bool isAnyCityTerrainYieldPercent() const;	// added by this mod: a CityEffect has TerrainYieldPercents
 	bool isAnyNearbyCityCommerce() const;	// added by this mod: a CityEffect has NearbyCityCommerce
 	int getNumHurrys() const;	// Exposed to Python (added by this mod)
@@ -5661,7 +5668,7 @@ protected:
 	int m_iSeaStartUnitClass;				// SeaStart/ShipUnitClass, NO_UNITCLASS without SeaStart or for NONE
 	std::vector<int> m_aiCityFoundedUnitClasses;	// CityFoundedUnits (added by this mod)
 	std::vector<int> m_aiCityFoundedUnitNums;
-	std::vector<bool> m_abCityFoundedUnitCoastalOnly;
+	std::vector<CityCondition> m_aCityFoundedUnitConditions;
 	bool m_bFoundingVassal;					// FoundingVassal (added by this mod)
 	int m_iFoundingVassalCivilization;
 	int m_iFoundingVassalLeader;

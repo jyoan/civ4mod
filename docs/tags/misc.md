@@ -73,7 +73,7 @@
 - 外洋と通れない水タイルはどの地域にも属さず（`getRegion` が -1）、新世界・海外にもならない。
 - Python: `CyPlot.getRegion` / `isNewWorld` / `isOverseas` / `isDistant`、`CyMap.getNumRegions` / `isRegionNewWorld`。
 - 表示は「画面の表示の追加」の地球儀ビューのレイヤー。
-- 使う効果のタグ: 志向の `Regions/iNewWorldCityPopulation`・`Regions/iOverseasCityPopulation`・`Regions/iOverseasMaintenanceModifier`・`Regions/iDistantTradeRouteModifier`・`ExplorationRewards`、昇進の `ConditionalCombat/iOverseas`。
+- 使う効果のタグ: 志向の `Regions/iNewWorldCityPopulation`・`Regions/iOverseasCityPopulation`・`Regions/iOverseasMaintenanceModifier`・`Regions/iDistantTradeRouteModifier`・`ExplorationRewards`・`CityCondition/bOverseas`（`CityEffects`・`CityFoundedUnits`）、昇進の `ConditionalCombat/iOverseas`。
 - ペディアの概念「地域区分」（`CONCEPT_REGIONS`。`BasicInfos/CIV4NewConceptInfos.xml` に足した。ペディアの「BtS の新しい概念」の分類）で、地域・本国と海外・新世界と旧世界を説明する。
 - 説明文からは `<link=literal>` でリンクできる（名前は `TXT_KEY_CONCEPT_REGIONS`）
 

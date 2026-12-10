@@ -4433,6 +4433,24 @@ void CvPlayer::updateNearbyCityCommerce()
 	}
 }
 
+// CityEffects of the traits (added by this mod): a CityCondition may have changed in every city (the capital, the state
+// religion)
+void CvPlayer::updateCityEffects()
+{
+	CvCity* pLoopCity;
+	int iLoop;
+
+	if (!hasTraitFlag(&CvTraitInfo::isAnyCityEffect))
+	{
+		return;
+	}
+
+	for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	{
+		pLoopCity->updateCityEffects();
+	}
+}
+
 // The start bias of the player for a feature or a terrain (added by this mod): StartBiasFeatures / StartBiasTerrains of the
 // civilization and of the traits of the player. The normalization of the starting plots keeps what the player likes
 // (CvGame::normalizeRemovePeaks, normalizeRemoveBadFeatures, normalizeRemoveBadTerrain)

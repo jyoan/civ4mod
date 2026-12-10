@@ -188,7 +188,8 @@ public:
 	bool isCapital() const;																				// Exposed to Python
 	bool isCoastal(int iMinWaterSize) const;																									// Exposed to Python
 	bool isCityConditionMet(const CityCondition& kCondition) const;	// added by this mod: CityCondition of the CityEffects
-	static bool isCityConditionMetAt(const CityCondition& kCondition, const CvPlot* pPlot, bool bCapital, bool bFormerCapital);	// added by this mod
+	static bool isNewCityConditionMet(const CityCondition& kCondition, const CvPlot* pPlot, PlayerTypes ePlayer);	// added by this mod
+	void updateCityEffects();	// added by this mod: CityEffects of the traits
 	bool isDisorder() const;																			// Exposed to Python				 
 	bool isHolyCity(ReligionTypes eIndex) const;									// Exposed to Python				
 	bool isHolyCity() const;																			// Exposed to Python				
@@ -653,6 +654,7 @@ public:
 	void setFormerCapitalOwner(PlayerTypes eNewValue);	// added by this mod
 	bool isFormerForeignCapital() const;	// Exposed to Python: the capital of a player other than the owner (added by this mod)
 	bool isAcquiredByConquest() const;	// Exposed to Python: the owner took the city by conquest (added by this mod)
+	bool isConqueredForeignCity() const;	// added by this mod: the same, and the owner did not found it
 	void setAcquiredByConquest(bool bNewValue);	// added by this mod
 
 	CultureLevelTypes getCultureLevel() const;														// Exposed to Python
