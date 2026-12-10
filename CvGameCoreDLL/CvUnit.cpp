@@ -347,6 +347,8 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iRiverNavigationCount = 0;
 	m_iRiverAttackCount = 0;
 	m_iForcedLaborCount = 0;
+	m_iConstructionCount = 0;
+	m_iConstructionWorkRate = 0;
 	m_iFreeEmbarkCount = 0;
 	m_iBuildingCombatCount = 0;
 	m_iEncirclementCount = 0;
@@ -8776,7 +8778,7 @@ bool CvUnit::goldenAge()
 bool CvUnit::canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestVisible) const
 {
     FAssertMsg(eBuild < GC.getNumBuildInfos(), "Index out of bounds");
-	if (!(m_pUnitInfo->getBuilds(eBuild)))
+	if (!hasBuild(eBuild))	// changed by this mod: Construction of the promotions
 	{
 		return false;
 	}
@@ -9647,6 +9649,16 @@ int CvUnit::baseMoves() const
 		iMoves += GET_PLAYER(getOwnerINLINE()).getGoldenAgeMovesChange(getDomainType());
 	}
 
+	// iLandMovesChange / iSeaMovesChange of the traits of the owner (added by this mod), never below one move
+	if (m_pUnitInfo->getMoves() > 0)
+	{
+		int iTraitMoves = GET_PLAYER(getOwnerINLINE()).getTraitMovesChange(getDomainType());
+		if (iTraitMoves != 0)
+		{
+			iMoves = std::max(1, iMoves + iTraitMoves);
+		}
+	}
+
 	return iMoves;
 }
 
@@ -9711,7 +9723,7 @@ bool CvUnit::canBuildRoute() const
 	{
 		if (GC.getBuildInfo((BuildTypes)iI).getRoute() != NO_ROUTE)
 		{
-			if (m_pUnitInfo->getBuilds(iI))
+			if (hasBuild((BuildTypes)iI))	// changed by this mod
 			{
 				if (GET_TEAM(getTeam()).isHasTech((TechTypes)(GC.getBuildInfo((BuildTypes)iI).getTechPrereq())))
 				{
@@ -9804,7 +9816,7 @@ int CvUnit::workRate(bool bMax) const
 		}
 	}
 
-	iRate = m_pUnitInfo->getWorkRate();
+	iRate = m_pUnitInfo->getWorkRate() + m_iConstructionWorkRate;	// Construction of the promotions (added by this mod)
 
 	iRate *= std::max(0, (GET_PLAYER(getOwnerINLINE()).getWorkerSpeedModifier() + 100));
 	iRate /= 100;
@@ -9872,6 +9884,36 @@ bool CvUnit::isRiverAttack() const
 bool CvUnit::isForcedLabor() const
 {
 	return (m_iForcedLaborCount > 0);
+}
+
+// With Construction of the promotions (added by this mod): a soldier that can build
+bool CvUnit::isConstruction() const
+{
+	return (m_iConstructionCount > 0);
+}
+
+// A build of the unit type, or of Construction of the promotions (added by this mod)
+bool CvUnit::hasBuild(BuildTypes eBuild) const
+{
+	int iI;
+
+	if (m_pUnitInfo->getBuilds(eBuild))
+	{
+		return true;
+	}
+
+	if (isConstruction())
+	{
+		for (iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+		{
+			if (GC.getPromotionInfo((PromotionTypes)iI).isConstruction() && isHasPromotion((PromotionTypes)iI) && GC.getPromotionInfo((PromotionTypes)iI).isConstructionBuild(eBuild))
+			{
+				return true;
+			}
+		}
+	}
+
+	return false;
 }
 
 // bInlandCanals of the traits of the owner (added by this mod): this ship may enter a fort (bActsAsCity) outside the territory
@@ -11423,6 +11465,8 @@ void CvUnit::updatePromotionCounts()
 	m_iRiverNavigationCount = countPromotions(&CvPromotionInfo::isRiverNavigation);
 	m_iRiverAttackCount = countPromotions(&CvPromotionInfo::isRiverAttack);
 	m_iForcedLaborCount = countPromotions(&CvPromotionInfo::isForcedLabor);
+	m_iConstructionCount = countPromotions(&CvPromotionInfo::isConstruction);
+	m_iConstructionWorkRate = sumPromotionValues(&CvPromotionInfo::getConstructionWorkRate);
 	m_iFreeEmbarkCount = countPromotions(&CvPromotionInfo::isFreeEmbark);
 	m_iBuildingCombatCount = countPromotions(&CvPromotionInfo::isBuildingCombat);
 	m_iEncirclementCount = countPromotions(&CvPromotionInfo::isEncirclement);
@@ -11965,7 +12009,7 @@ bool CvUnit::canEnterImpassablePlot(const CvPlot* pPlot) const
 		{
 			for (iI = 0; iI < GC.getNumBuildInfos(); iI++)
 			{
-				if (m_pUnitInfo->getBuilds(iI) && GC.getBuildInfo((BuildTypes)iI).getImprovement() != NO_IMPROVEMENT && GC.getImprovementInfo((ImprovementTypes)GC.getBuildInfo((BuildTypes)iI).getImprovement()).isMakesPassable())
+				if (hasBuild((BuildTypes)iI) && GC.getBuildInfo((BuildTypes)iI).getImprovement() != NO_IMPROVEMENT && GC.getImprovementInfo((ImprovementTypes)GC.getBuildInfo((BuildTypes)iI).getImprovement()).isMakesPassable())
 				{
 					if (GET_PLAYER(getOwnerINLINE()).canBuild(pPlot, (BuildTypes)iI))
 					{
@@ -14849,6 +14893,8 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 		m_iRiverNavigationCount += (GC.getPromotionInfo(eIndex).isRiverNavigation() ? iChange : 0);
 		m_iRiverAttackCount += (GC.getPromotionInfo(eIndex).isRiverAttack() ? iChange : 0);
 		m_iForcedLaborCount += (GC.getPromotionInfo(eIndex).isForcedLabor() ? iChange : 0);
+		m_iConstructionCount += (GC.getPromotionInfo(eIndex).isConstruction() ? iChange : 0);
+		m_iConstructionWorkRate += GC.getPromotionInfo(eIndex).getConstructionWorkRate() * iChange;
 		m_iFreeEmbarkCount += (GC.getPromotionInfo(eIndex).isFreeEmbark() ? iChange : 0);
 		m_iBuildingCombatCount += (GC.getPromotionInfo(eIndex).isBuildingCombat() ? iChange : 0);
 		m_iEncirclementCount += (GC.getPromotionInfo(eIndex).isEncirclement() ? iChange : 0);

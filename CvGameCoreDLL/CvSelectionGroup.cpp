@@ -1920,7 +1920,7 @@ bool CvSelectionGroup::canDoInterfaceMode(InterfaceModeTypes eInterfaceMode)
 			break;
 
 		case INTERFACEMODE_ROUTE_TO:
-			if (pLoopUnit->AI_getUnitAIType() == UNITAI_WORKER)
+			if (pLoopUnit->AI_getUnitAIType() == UNITAI_WORKER || pLoopUnit->isConstruction())	// Construction added by this mod
 			{
 				if (pLoopUnit->canBuildRoute())
 				{

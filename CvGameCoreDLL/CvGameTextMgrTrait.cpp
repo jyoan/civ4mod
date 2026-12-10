@@ -629,6 +629,10 @@ void CvGameTextMgr::parseTraitSpreadAndUnitEffects(CvWStringBuffer& szHelpString
 		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_CORPORATION_SPREAD_CHANGE", kTrait.getCorporationSpreadChange()));
 	}
 
+	// iLandMovesChange / iSeaMovesChange (added by this mod)
+	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_LAND_MOVES", kTrait.getLandMovesChange());
+	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_SEA_MOVES", kTrait.getSeaMovesChange());
+
 	// iGoldenAgeLandMovesChange / iGoldenAgeSeaMovesChange (added by this mod)
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_GOLDEN_AGE_LAND_MOVES", kTrait.getGoldenAgeLandMovesChange());
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_GOLDEN_AGE_SEA_MOVES", kTrait.getGoldenAgeSeaMovesChange());

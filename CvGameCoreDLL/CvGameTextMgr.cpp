@@ -5159,6 +5159,28 @@ void CvGameTextMgr::parsePromotionSpecialEffects(CvWStringBuffer& szBuffer, Prom
 		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_FORCED_LABOR"));
 	}
 
+	// Construction (added by this mod)
+	if (GC.getPromotionInfo(ePromotion).isConstruction())
+	{
+		CvWString szBuilds;
+		for (int iBuild = 0; iBuild < GC.getPromotionInfo(ePromotion).getNumConstructionBuilds(); iBuild++)
+		{
+			if (!szBuilds.empty())
+			{
+				szBuilds += L", ";
+			}
+			szBuilds += GC.getBuildInfo((BuildTypes)GC.getPromotionInfo(ePromotion).getConstructionBuild(iBuild)).getDescription();
+		}
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_CONSTRUCTION_BUILDS", szBuilds.GetCString()));
+	}
+
+	if (GC.getPromotionInfo(ePromotion).getConstructionWorkRate() != 0)
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_CONSTRUCTION_WORK_RATE", GC.getPromotionInfo(ePromotion).getConstructionWorkRate()));
+	}
+
 	if (GC.getPromotionInfo(ePromotion).isFreeEmbark())
 	{
 		szBuffer.append(pcNewline);
@@ -13610,7 +13632,8 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 		szBuffer.append(gDLL->getText(((info.getRange() > 0) ? "TXT_KEY_IMPROVEMENT_RANGE_DEFENSE" : "TXT_KEY_IMPROVEMENT_PLOT_DEFENSE"), info.getRangeDefenseModifier(), info.getRange()));
 	}
 
-	if (info.getHealRateChange() > 0 || info.getRangeDefenseModifier() > 0)
+	// bEnemyTerritory on its own plot only: TXT_KEY_IMPROVEMENT_ENEMY_TERRITORY says where it works
+	if ((info.getHealRateChange() > 0 || info.getRangeDefenseModifier() > 0) && !(info.isEnemyTerritory() && info.getRange() <= 0))
 	{
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_RANGE_NOTE"));
@@ -13850,6 +13873,13 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 	{
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_DEFENSE_MODIFIER_EXTRA"));
+	}
+
+	// bEnemyTerritory (added by this mod)
+	if (info.isEnemyTerritory())
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_ENEMY_TERRITORY"));
 	}
 
 	if (info.getFeatureGrowthProbability() > 0)

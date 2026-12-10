@@ -1782,6 +1782,50 @@ bool CvPlayer::isFoundInForeignTerritory() const
 	return hasTraitFlag(&CvTraitInfo::isFoundInForeignTerritory);
 }
 
+// iLandMovesChange / iSeaMovesChange of the traits (added by this mod): the moves the units of the domain get. CvUnit::baseMoves
+// asks all the time (paths), so only the traits with the tags are looked at. The infos do not change: the list is made once
+int CvPlayer::getTraitMovesChange(DomainTypes eDomain) const
+{
+	static std::vector<int> aiTraits;
+	static bool bInit = false;
+	int iMoves = 0;
+	int iI;
+
+	if (!bInit && GC.getNumTraitInfos() > 0)
+	{
+		bInit = true;
+		for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+		{
+			if (GC.getTraitInfo((TraitTypes)iI).getLandMovesChange() != 0 || GC.getTraitInfo((TraitTypes)iI).getSeaMovesChange() != 0)
+			{
+				aiTraits.push_back(iI);
+			}
+		}
+	}
+
+	if (aiTraits.empty() || getLeaderType() == NO_LEADER)
+	{
+		return 0;
+	}
+
+	for (iI = 0; iI < (int)aiTraits.size(); iI++)
+	{
+		if (hasTrait((TraitTypes)aiTraits[iI]))
+		{
+			if (eDomain == DOMAIN_LAND)
+			{
+				iMoves += GC.getTraitInfo((TraitTypes)aiTraits[iI]).getLandMovesChange();
+			}
+			else if (eDomain == DOMAIN_SEA)
+			{
+				iMoves += GC.getTraitInfo((TraitTypes)aiTraits[iI]).getSeaMovesChange();
+			}
+		}
+	}
+
+	return iMoves;
+}
+
 // iGoldenAgeLandMovesChange / iGoldenAgeSeaMovesChange of the traits (added by this mod): the moves the units of the domain get
 // during a golden age. CvUnit::baseMoves asks only during a golden age
 int CvPlayer::getGoldenAgeMovesChange(DomainTypes eDomain) const

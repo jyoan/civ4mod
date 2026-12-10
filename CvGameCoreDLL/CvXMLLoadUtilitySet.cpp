@@ -662,6 +662,11 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	LoadGlobalClassInfo(GC.getEffectInfo(), "CIV4EffectInfos", "Misc", "Civ4EffectInfos/EffectInfos/EffectInfo", false);
 	LoadGlobalClassInfo(GC.getEntityEventInfo(), "CIV4EntityEventInfos", "Units", "Civ4EntityEventInfos/EntityEventInfos/EntityEventInfo", false);
 	LoadGlobalClassInfo(GC.getBuildInfo(), "CIV4BuildInfos", "Units", "Civ4BuildInfos/BuildInfos/BuildInfo", false);
+	// Construction of the promotions (added by this mod)
+	for (int iConstructionPromotion = 0; iConstructionPromotion < GC.getNumPromotionInfos(); ++iConstructionPromotion)
+	{
+		GC.getPromotionInfo((PromotionTypes)iConstructionPromotion).readConstructionBuilds();
+	}
 	LoadGlobalClassInfo(GC.getUnitInfo(), "CIV4UnitInfos", "Units", "Civ4UnitInfos/UnitInfos/UnitInfo", false, &CvDLLUtilityIFaceBase::createUnitInfoCacheObject);
 	// UniqueUnits of the traits (added by this mod)
 	for (int iUniqueTrait = 0; iUniqueTrait < GC.getNumTraitInfos(); ++iUniqueTrait)

@@ -75,6 +75,11 @@
 - 2026-12-10。複製元: 検証用社会制度（都市の条件の追加）（前提の志向も区分も同じ。アイコンは国民国家）
 - 採用している間は `FreeTraits` で `TRAIT_TEST_MORE_CITY_EFFECTS` を得る（`docs/test-data.md`）。
 
+## `CIVIC_TEST_FIELD_FORT`（検証用社会制度（築城））
+
+- 2026-12-10。複製元: 検証用社会制度（都市の効果の追加）（前提の志向も区分も同じ。アイコンは主従制）
+- 採用している間は `FreeTraits` で `TRAIT_TEST_FIELD_FORT` を得る（`docs/test-data.md`）。
+
 ## `BUILDING_TEST` / `BUILDINGCLASS_TEST`（検証用建物）
 
 - 複製元: 兵舎
@@ -250,6 +255,12 @@
 - `ReplacedImprovement` が砦。
 - 作業は `BUILD_TEST_CIV_FORT`
 
+## `IMPROVEMENT_TEST_FIELD_FORT`（検証用の陣城）
+
+- 複製元: 検証用砦（2026-12-10）
+- `bEnemyTerritory` 1、防御 +35%、上のユニットの回復 +15%（`iHealRateChange`。範囲なし）。視界・文化・`ReplacedImprovement` はなし。
+- 作業は `BUILD_TEST_FIELD_FORT`
+
 ## `IMPROVEMENT_TEST_LANDMARK`・`IMPROVEMENT_TEST_WONDER`・`IMPROVEMENT_TEST_PEAK_WONDER`（検証用名所・検証用自然遺産・検証用名峰）
 
 - 複製元: 検証用施設（トンネル）
@@ -327,6 +338,12 @@
 - `ReplacedBuild` が砦の建設。
 - 作業時間 300（砦は 1000）、ホットキーなし。
 - 前提技術は数学のまま
+
+## `BUILD_TEST_FIELD_FORT`（検証用の陣城の建設）
+
+- 複製元: 検証用砦の建設（2026-12-10）
+- 前提の志向 `TRAIT_TEST_FIELD_FORT`、前提技術なし。`ReplacedBuild`・`UnitsFromBuild` がないので、労働者は造れず、`PROMOTION_TEST_CONSTRUCTION` のユニットだけが造る。
+- 作業時間 600（標準の速度で 1 体なら 4 ターン、4 体で 1 ターン。労働者速度の補正がないとき）
 
 ## `BUILD_TEST_CANAL_NORTH`・`_EAST`・`_SOUTH`・`_WEST`（検証用運河（北の辺）など）
 
@@ -562,6 +579,12 @@
 - 検証用労働者の `FreePromotions` で付く。
 - ボタンは側面攻撃Ⅰ（複製元のまま）
 - 2026-11-29: 省略できる項目の確認用に、`Type`・`Description`・`bForcedLabor`・`Button` だけにした（`Sound` もなし）
+
+## `PROMOTION_TEST_CONSTRUCTION`（検証用昇進（築城））
+
+- 2026-12-10。`Construction`: 道路の建設と検証用の陣城の建設、`iWorkRate` 150。ほかの効果なし。
+- `TRAIT_TEST_FIELD_FORT` が白兵のユニットに配る。
+- ボタンは戦闘術Ⅰ
 
 ## `PROMOTION_TEST_CRUSADE`（検証用昇進（十字軍））
 
