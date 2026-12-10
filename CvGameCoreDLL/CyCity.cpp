@@ -2351,10 +2351,10 @@ int CyCity::getCityPlotBuildingProductionModifier(int /*BuildingTypes*/ eBuildin
 	return m_pCity ? m_pCity->getCityPlotBuildingProductionModifier((BuildingTypes)eBuilding) : 0;
 }
 
-// FormerCapitalBuildingProductionModifiers of the traits (added by this mod)
-int CyCity::getFormerCapitalBuildingProductionModifier(int /*BuildingTypes*/ eBuilding)
+// BuildingProductionModifiers of the CityEffects of the traits (added by this mod)
+int CyCity::getCityEffectBuildingProductionModifier(int /*BuildingTypes*/ eBuilding)
 {
-	return m_pCity ? m_pCity->getFormerCapitalBuildingProductionModifier((BuildingTypes)eBuilding) : 0;
+	return m_pCity ? m_pCity->getCityEffectBuildingProductionModifier((BuildingTypes)eBuilding) : 0;
 }
 
 int CyCity::getFormerCapitalOwner()

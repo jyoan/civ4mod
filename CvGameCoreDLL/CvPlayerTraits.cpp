@@ -750,6 +750,9 @@ void CvPlayer::updateTraitDependents(std::vector<bool>& abObsoleteBuilding)
 	updateMaintenance();
 	updateTradeRoutes();
 
+	// YieldModifiers of the CityEffects: counted in CvCity::getBaseYieldRateModifier, which the yield ranks cache
+	invalidateYieldRankCache();
+
 	for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 	{
 		pLoopCity->AI_setAssignWorkDirty(true);
@@ -1270,6 +1273,75 @@ int CvPlayer::sumTraitValues(int (CvTraitInfo::*pGetter)(int, int) const, int iA
 		if (hasTrait((TraitTypes)iI))
 		{
 			iSum += (GC.getTraitInfo((TraitTypes)iI).*pGetter)(iArg1, iArg2);
+		}
+	}
+
+	return iSum;
+}
+
+// CityEffects of the traits (added by this mod): the sum of a value of the items of the traits of the player (only eTrait
+// unless NO_TRAIT) whose CityCondition pCity meets. Counted whenever it is used, so a new capital or a captured city follows
+// at once; the cached rates of the city are updated where a condition can change (CvPlayer::setCapitalCity)
+int CvPlayer::sumCityEffectValues(const CvCity* pCity, int (CityEffect::*pGetter)(int) const, int iArg, TraitTypes eTrait) const
+{
+	int iSum = 0;
+	int iI, iJ;
+
+	if (pCity == NULL || getLeaderType() == NO_LEADER)
+	{
+		return 0;
+	}
+
+	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	{
+		const CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iI);
+
+		if (kTrait.getNumCityEffects() == 0 || (eTrait != NO_TRAIT && iI != eTrait) || !hasTrait((TraitTypes)iI))
+		{
+			continue;
+		}
+
+		for (iJ = 0; iJ < kTrait.getNumCityEffects(); iJ++)
+		{
+			const CityEffect& kEffect = kTrait.getCityEffect(iJ);
+
+			if (pCity->isCityConditionMet(kEffect.kCondition))
+			{
+				iSum += (kEffect.*pGetter)(iArg);
+			}
+		}
+	}
+
+	return iSum;
+}
+
+int CvPlayer::sumCityEffectValues(const CvCity* pCity, int (CityEffect::*pGetter)(int, int) const, int iArg1, int iArg2) const
+{
+	int iSum = 0;
+	int iI, iJ;
+
+	if (pCity == NULL || getLeaderType() == NO_LEADER)
+	{
+		return 0;
+	}
+
+	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	{
+		const CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iI);
+
+		if (kTrait.getNumCityEffects() == 0 || !hasTrait((TraitTypes)iI))
+		{
+			continue;
+		}
+
+		for (iJ = 0; iJ < kTrait.getNumCityEffects(); iJ++)
+		{
+			const CityEffect& kEffect = kTrait.getCityEffect(iJ);
+
+			if (pCity->isCityConditionMet(kEffect.kCondition))
+			{
+				iSum += (kEffect.*pGetter)(iArg1, iArg2);
+			}
 		}
 	}
 
@@ -4150,13 +4222,6 @@ int CvPlayer::getMaxPlayerBuildingClassInstances(BuildingClassTypes eBuildingCla
 	return std::max(0, iMax + getNationalWonderMaxChange(eBuildingClass));
 }
 
-// FormerCapitalBuildingProductionModifiers of the traits (added by this mod): see
-// CvCity::getFormerCapitalBuildingProductionModifier
-int CvPlayer::getFormerCapitalBuildingProductionModifier(BuildingClassTypes eBuildingClass) const
-{
-	return sumTraitValues(&CvTraitInfo::getFormerCapitalBuildingProductionModifier, eBuildingClass);
-}
-
 // iRouteMovementModifierInBorders of the traits (added by this mod): see CvPlot::movementCost
 int CvPlayer::getRouteMovementModifierInBorders() const
 {
@@ -4295,43 +4360,39 @@ int CvPlayer::getTraitGlobalWorldWonderCommerce(CommerceTypes eCommerce) const
 	return sumTraitValues(&CvTraitInfo::getGlobalWorldWonderCommerceChange, eCommerce);
 }
 
-// NearbyCityCommerce of the traits (added by this mod): commerce of pCity for the other cities of the player within the
-// range of each trait (CvCity::getNearbyCityCommerce). Each trait counts with its own range, and doubles its own part in
-// the capital with bDoubleInCapital. Counted whenever the commerce is calculated, so nothing is saved; the cities are
-// updated when one is added or removed (updateNearbyCityCommerce), and setCapitalCity updates the old and the new capital
+// NearbyCityCommerce of the CityEffects of the traits (added by this mod): commerce of pCity for the other cities of the
+// player within the range of each item whose CityCondition pCity meets (CvCity::getNearbyCityCommerce). Each item counts
+// with its own range. Counted whenever the commerce is calculated, so nothing is saved; the cities are updated when one is
+// added or removed (updateNearbyCityCommerce), and setCapitalCity updates the old and the new capital
 int CvPlayer::getNearbyCityCommerce(const CvCity* pCity, CommerceTypes eCommerce) const
 {
 	int iCommerce = 0;
-	int iI;
+	int iI, iJ;
 
-	if (pCity == NULL || sumTraitValues(&CvTraitInfo::getNearbyCityRange) <= 0)
+	if (pCity == NULL || !hasTraitFlag(&CvTraitInfo::isAnyNearbyCityCommerce))
 	{
 		return 0;
 	}
 
 	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
 	{
-		if (!hasTrait((TraitTypes)iI))
+		const CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iI);
+
+		if (!kTrait.isAnyNearbyCityCommerce() || !hasTrait((TraitTypes)iI))
 		{
 			continue;
 		}
 
-		CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iI);
-		int iChange = kTrait.getNearbyCityCommerce(eCommerce);
-
-		if (iChange == 0 || kTrait.getNearbyCityRange() <= 0)
+		for (iJ = 0; iJ < kTrait.getNumCityEffects(); iJ++)
 		{
-			continue;
+			const CityEffect& kEffect = kTrait.getCityEffect(iJ);
+			int iChange = kEffect.getNearbyCityCommerce(eCommerce);
+
+			if (iChange != 0 && pCity->isCityConditionMet(kEffect.kCondition))
+			{
+				iCommerce += iChange * countNearbyCities(pCity, kEffect.iNearbyCityRange);
+			}
 		}
-
-		int iValue = iChange * countNearbyCities(pCity, kTrait.getNearbyCityRange());
-
-		if (kTrait.isNearbyCityDoubleInCapital() && pCity->isCapital())
-		{
-			iValue *= 2;
-		}
-
-		iCommerce += iValue;
 	}
 
 	return iCommerce;
@@ -4361,7 +4422,7 @@ void CvPlayer::updateNearbyCityCommerce()
 	CvCity* pLoopCity;
 	int iLoop;
 
-	if (sumTraitValues(&CvTraitInfo::getNearbyCityRange) <= 0)
+	if (!hasTraitFlag(&CvTraitInfo::isAnyNearbyCityCommerce))
 	{
 		return;
 	}
@@ -4691,17 +4752,6 @@ int CvPlayer::getTraitFoodKept() const
 int CvPlayer::getTraitMaintenanceModifier() const
 {
 	return sumTraitValues(&CvTraitInfo::getMaintenanceModifier);
-}
-
-// CapitalTerrainYieldPercents of the traits (added by this mod): see CvCity::getTraitCapitalTerrainYield
-int CvPlayer::getTraitCapitalTerrainYieldPercent(TerrainTypes eTerrain, YieldTypes eYield) const
-{
-	return sumTraitValues(&CvTraitInfo::getCapitalTerrainYieldPercent, eTerrain, eYield);
-}
-
-bool CvPlayer::isAnyTraitCapitalTerrainYieldPercent() const
-{
-	return hasTraitFlag(&CvTraitInfo::isAnyCapitalTerrainYieldPercent);
 }
 
 // Hurrys of the traits (added by this mod): an item of a trait of the player for eHurry that applies to the unit or building

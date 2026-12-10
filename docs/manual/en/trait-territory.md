@@ -222,12 +222,10 @@ A node with tags about your territory. `iEnemyMoveCost` and `EnemyAttrition` are
 - It is added to the team count of the technology, so the network is computed again at once. Existing saves: start. When teams join by a permanent alliance, the traits of the side that joins are not counted again.
 - The text shows "Terrains that join the trade network: Desert".
 
-### TraitInfo/CapitalTerrainYieldPercents
+### TraitInfo/CapitalTerrainYieldPercents (deprecated in v2)
 
-- Value: a list of `<CapitalTerrainYieldPercent>` with `<TerrainType>` and `<Yields>` (food, production, commerce), in 1/100.
-- For each tile of that terrain in the area of the capital (only in your territory; the city tile counts too), the capital gets the yield, summed and then rounded down. The yield of the terrain tiles themselves does not change.
-- It is updated at the start of the turn, when the trait changes, and when the capital moves. The breakdown shows "terrains in the area of the capital (trait)".
-- The text shows, for example, "For each desert tile in the area of the capital: +0.50 food, +1 commerce".
+- Yield of the capital (in 1/100) for each tile of a terrain in its area. In v2, write `TerrainYieldPercents` in a `bCapital` item of [CityEffects](trait-cities.md#traitinfocityeffects) (the same format, with `<TerrainYieldPercent>` for `<CapitalTerrainYieldPercent>`).
+- The old form is still read, with a line in xml.log, and it will be removed in the next release.
 
 ### TraitInfo/TerritoryRoutes
 

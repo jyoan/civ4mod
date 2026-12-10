@@ -2000,7 +2000,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 
 	// bGainTraitOnCapitalCapture of the traits (added by this mod): before the old owner moves its palace
 	bCapitalConquest = (bConquest && pOldCity->isCapital());
-	// The player whose capital the city was (FormerCapitalBuildingProductionModifiers of the traits, added by this mod)
+	// The player whose capital the city was (CityCondition/bFormerCapital of the traits, added by this mod)
 	PlayerTypes eFormerCapitalOwner = pOldCity->getFormerCapitalOwner();
 
 	// bConquestLearnUniqueUnits and bConquestLearnUniqueBuildings of the traits (added by this mod): learn the uniques of the old
@@ -11421,8 +11421,8 @@ void CvPlayer::setCapitalCity(CvCity* pNewCapitalCity)
 
 	if (pOldCapitalCity != pNewCapitalCity)
 	{
-		// The city remembers whose capital it was, also after it changes hands (FormerCapitalBuildingProductionModifiers of
-		// the traits, added by this mod)
+		// The city remembers whose capital it was, also after it changes hands (CityCondition/bFormerCapital of the traits,
+		// added by this mod)
 		if (pNewCapitalCity != NULL)
 		{
 			pNewCapitalCity->setFormerCapitalOwner(getID());
@@ -11466,14 +11466,20 @@ void CvPlayer::setCapitalCity(CvCity* pNewCapitalCity)
 		updateMaintenance();
 		updateTradeRoutes();
 
+		// CityEffects of the traits with CityCondition/bCapital (added by this mod): the yield modifiers are counted when used
+		// (the yield ranks cache them), the terrain yields are a part of the dynamic yields
+		invalidateYieldRankCache();
+
 		if (pOldCapitalCity != NULL)
 		{
+			pOldCapitalCity->updateDynamicBuildingYields();	// added by this mod
 			pOldCapitalCity->updateCommerce();
 
 			pOldCapitalCity->setInfoDirty(true);
 		}
 		if (pNewCapitalCity != NULL)
 		{
+			pNewCapitalCity->updateDynamicBuildingYields();	// added by this mod
 			pNewCapitalCity->updateCommerce();
 
 			pNewCapitalCity->setInfoDirty(true);
@@ -18385,14 +18391,12 @@ void CvPlayer::processTrait(TraitTypes eTrait, int iChange)
 	{
 		changeTradeYieldModifier(((YieldTypes)iJ), kTrait.getTradeYieldModifier(iJ) * iChange);
 		changeYieldRateModifier(((YieldTypes)iJ), kTrait.getYieldModifier(iJ) * iChange);
-		changeCapitalYieldRateModifier(((YieldTypes)iJ), kTrait.getCapitalYieldModifier(iJ) * iChange);
 	}
 
 	for (iJ = 0; iJ < NUM_COMMERCE_TYPES; iJ++)
 	{
 		changeFreeCityCommerce(((CommerceTypes)iJ), kTrait.getCommerceChange(iJ) * iChange);
 		changeCommerceRateModifier(((CommerceTypes)iJ), kTrait.getCommerceModifier(iJ) * iChange);
-		changeCapitalCommerceRateModifier(((CommerceTypes)iJ), kTrait.getCapitalCommerceModifier(iJ) * iChange);
 		changeSpecialistExtraCommerce(((CommerceTypes)iJ), kTrait.getSpecialistExtraCommerce(iJ) * iChange);
 	}
 

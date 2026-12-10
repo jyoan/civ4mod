@@ -5094,6 +5094,47 @@ struct StackPromotionSet
 	StackPromotionSet() : bStackUnitsToo(false) {}
 };
 
+// CityCondition of a CityEffect (added by this mod): a city meets it when it meets every condition that is set (nothing set:
+// every city). Checked whenever an effect is counted (CvCity::isCityConditionMet), so a new capital or a captured city
+// follows at once. Shared by the infos that get CityEffects (traits for now)
+struct CityCondition
+{
+	bool bCapital;			// the capital of its owner
+	bool bCoastal;			// next to the sea: CvCity::isCoastal with MIN_WATER_SIZE_FOR_OCEAN (a small lake is not enough)
+	bool bFreshWater;		// the city plot has fresh water (CvPlot::isFreshWater: a river, a lake or an oasis)
+	bool bRiver;			// the city plot is next to a river (CvPlot::isRiver)
+	bool bFormerCapital;	// the city was the capital of another player (CvCity::isFormerForeignCapital)
+
+	CityCondition() : bCapital(false), bCoastal(false), bFreshWater(false), bRiver(false), bFormerCapital(false) {}
+	bool isEmpty() const;
+	int getNumSet() const;
+	void read(CvXMLLoadUtility* pXML);
+};
+
+// One CityEffect of the node CityEffects of a trait (added by this mod): effects in each city of the player that meets
+// kCondition. The arrays are empty when not set
+struct CityEffect
+{
+	CityCondition kCondition;
+	std::vector<int> aiYieldModifiers;				// YieldModifiers: % of the yield rates of the city [yield]
+	std::vector<int> aiCommerceModifiers;			// CommerceModifiers: % of the commerce rates of the city [commerce]
+	std::vector< std::vector<int> > aaiTerrainYieldPercents;	// TerrainYieldPercents [terrain][yield]: yield of the city in 1/100 for each plot of the terrain in its city radius
+	std::vector<int> aiBuildingProductionModifiers;	// BuildingProductionModifiers: % of the production [building class]
+	int iNearbyCityRange;							// NearbyCityCommerce/iRange, 0 when not set
+	std::vector<int> aiNearbyCityCommerce;			// NearbyCityCommerce/CommerceChanges: for each other city of the player within the range [commerce]
+	std::vector<CvString> aszBuildingProductionTypes;	// BuildingProductionModifiers as strings until CvTraitInfo::readPass3()
+	std::vector<int> aiBuildingProductionValues;
+
+	CityEffect() : iNearbyCityRange(0) {}
+	int getYieldModifier(int iYield) const;
+	int getCommerceModifier(int iCommerce) const;
+	int getTerrainYieldPercent(int iTerrain, int iYield) const;
+	int getBuildingProductionModifier(int iBuildingClass) const;
+	int getNearbyCityCommerce(int iCommerce) const;	// 0 without a range
+	bool isNearbyCityCommerce() const;				// a range and a commerce
+	bool isEmpty() const;
+};
+
 // The XML tag of a trait hook ("PyOnGameStart"); the table is TRAIT_PYHOOK_LIST in CvEnums.h (added by this mod)
 const char* getTraitPythonHookTag(TraitPythonHookTypes eHook);
 // The XML tag and the text key (NULL if none) of a trait ability; the table is TRAIT_ABILITY_LIST in CvEnums.h (added by this mod)
@@ -5289,7 +5330,6 @@ public:
 	int getVoteSourceExtraVotesPercent(int iVoteSource) const;	// Exposed to Python (added by this mod)
 	int getVoteSourceIntervalPercent(int iVoteSource) const;	// Exposed to Python (added by this mod)
 	int getNationalWonderMaxChange(int iBuildingClass) const;	// Exposed to Python (added by this mod)
-	int getFormerCapitalBuildingProductionModifier(int iBuildingClass) const;	// Exposed to Python (added by this mod)
 	int getRouteMovementModifierInBorders() const;	// Exposed to Python (added by this mod)
 	int getHappinessPerReligion() const;		// Exposed to Python (added by this mod)
 	int getCommercePerReligion(int i) const;	// Exposed to Python (added by this mod)
@@ -5323,9 +5363,6 @@ public:
 	int* getWorldWonderCommerceChangeArray() const;	// added by this mod
 	int* getGlobalWorldWonderCommerceChangeArray() const;	// added by this mod
 	int getEnemyWarWearinessModifier() const;	// Exposed to Python (added by this mod)
-	int getNearbyCityRange() const;	// Exposed to Python (added by this mod)
-	int getNearbyCityCommerce(int i) const;	// Exposed to Python (added by this mod)
-	bool isNearbyCityDoubleInCapital() const;	// Exposed to Python (added by this mod)
 	bool isConquestStateReligion() const;		// Exposed to Python (added by this mod)
 	bool isConquestReligionBuilding(int iSpecialBuilding) const;	// Exposed to Python (added by this mod)
 	bool isNoTechCivic(int i) const;		// Exposed to Python (added by this mod)
@@ -5386,8 +5423,10 @@ public:
 	bool isAnyBonusHappinessOrHealthChange() const;
 	int getBonusStackLimit() const;	// Exposed to Python (added by this mod)
 	bool isTerrainTrade(int iTerrain) const;	// Exposed to Python (added by this mod)
-	int getCapitalTerrainYieldPercent(int iTerrain, int iYield) const;	// Exposed to Python (added by this mod)
-	bool isAnyCapitalTerrainYieldPercent() const;
+	int getNumCityEffects() const;	// Exposed to Python (added by this mod): CityEffects
+	const CityEffect& getCityEffect(int i) const;	// added by this mod
+	bool isAnyCityTerrainYieldPercent() const;	// added by this mod: a CityEffect has TerrainYieldPercents
+	bool isAnyNearbyCityCommerce() const;	// added by this mod: a CityEffect has NearbyCityCommerce
 	int getNumHurrys() const;	// Exposed to Python (added by this mod)
 	const TraitHurry& getHurry(int i) const;
 	int getHurryType(int i) const;	// Exposed to Python (added by this mod)
@@ -5440,10 +5479,6 @@ public:
 	int getCommerceModifier(int i) const;				// Exposed to Python
 	int getYieldModifier(int i) const;				// Exposed to Python
 	int* getYieldModifierArray() const;
-	int getCapitalYieldModifier(int i) const;				// Exposed to Python
-	int* getCapitalYieldModifierArray() const;
-	int getCapitalCommerceModifier(int i) const;				// Exposed to Python
-	int* getCapitalCommerceModifierArray() const;
 	int getSpecialistExtraCommerce(int i) const;				// Exposed to Python
 	int* getSpecialistExtraCommerceArray() const;
 	int getUnitCombatFreeExperience(int i) const;				// Exposed to Python
@@ -5549,6 +5584,7 @@ public:
 	void readUnitAndCityValues(CvXMLLoadUtility* pXML);	// added by this mod: a part of read()
 	void readRevealAndStartValues(CvXMLLoadUtility* pXML);	// added by this mod: a part of read()
 	void readCounterpartValues(CvXMLLoadUtility* pXML);	// added by this mod: a part of read()
+	void readCityEffects(CvXMLLoadUtility* pXML);	// added by this mod: a part of read() (CityEffects and the tags it replaces)
 	void readNodes(CvXMLLoadUtility* pXML);	// added by this mod: a part of read() (the nodes of the tags)
 	void readNodes2(CvXMLLoadUtility* pXML);	// added by this mod: a part of read()
 	void readAbilities(CvXMLLoadUtility* pXML);	// added by this mod: a part of read() (the node Abilities)
@@ -5756,9 +5792,6 @@ protected:
 	int* m_paiWorldWonderCommerceChange;	// added by this mod: [commerce]
 	int* m_paiGlobalWorldWonderCommerceChange;	// added by this mod: [commerce]
 	int m_iEnemyWarWearinessModifier;	// added by this mod
-	int m_iNearbyCityRange;	// added by this mod: NearbyCityCommerce/iRange
-	int* m_paiNearbyCityCommerce;	// added by this mod: NearbyCityCommerce/CommerceChanges [commerce]
-	bool m_bNearbyCityDoubleInCapital;	// added by this mod: NearbyCityCommerce/bDoubleInCapital
 	bool m_bConquestStateReligion;	// added by this mod
 	bool* m_pabConquestReligionBuilding;	// added by this mod: [special building], NULL when not set
 	std::vector<CvString> m_aszConquestReligionBuildingTypes;	// read() keeps the types as strings until readPass3()
@@ -5811,7 +5844,7 @@ protected:
 	int* m_paiSpecialistExtraYield;	// added by this mod: SpecialistExtraYields, [yield]
 	int m_iNonStateReligionHappiness;	// added by this mod
 	bool* m_pabTerrainTrade;	// added by this mod: TerrainTrades, [terrain]
-	std::vector< std::vector<int> > m_aaiCapitalTerrainYieldPercent;	// added by this mod: [terrain][yield] in 1/100, empty when not set
+	std::vector<CityEffect> m_aCityEffects;	// added by this mod: CityEffects (and the old tags read into it)
 	std::vector<TraitHurry> m_aHurrys;	// added by this mod: Hurrys
 	std::vector<CvString> m_aszHurryTypes;	// the HurryType of each item as a string until readPass3() (hurries are loaded after traits)
 	std::vector<int> m_aiFreeBonus;	// added by this mod: FreeBonuses, [bonus], empty when not set
@@ -5856,7 +5889,6 @@ protected:
 	std::vector<int> m_aiBuildingHappinessChange;	// added by this mod: [building class], empty when not set
 	std::vector<int> m_aiBuildingHealthChange;	// added by this mod: [building class], empty when not set
 	std::vector<int> m_aiNationalWonderMaxChange;	// added by this mod: [building class], empty when not set
-	std::vector<int> m_aiFormerCapitalBuildingProductionModifier;	// added by this mod: [building class], empty when not set
 	std::vector<int> m_aiBonusHappinessChange;	// added by this mod: [bonus], empty when not set
 	std::vector<int> m_aiBonusHealthChange;	// added by this mod: [bonus], empty when not set
 	// As strings and values until readPass3() (building classes and bonuses are loaded after traits)
@@ -5866,8 +5898,6 @@ protected:
 	std::vector<int> m_aiBuildingHealthChangeValues;
 	std::vector<CvString> m_aszNationalWonderMaxChangeTypes;
 	std::vector<int> m_aiNationalWonderMaxChangeValues;
-	std::vector<CvString> m_aszFormerCapitalBuildingProductionTypes;
-	std::vector<int> m_aiFormerCapitalBuildingProductionValues;
 	std::vector<CvString> m_aszBonusHappinessChangeTypes;
 	std::vector<int> m_aiBonusHappinessChangeValues;
 	std::vector<CvString> m_aszBonusHealthChangeTypes;
@@ -5883,8 +5913,6 @@ protected:
 	int* m_paiCommerceChange;
 	int* m_paiCommerceModifier;
 	int* m_paiYieldModifier;
-	int* m_paiCapitalYieldModifier;
-	int* m_paiCapitalCommerceModifier;
 	int* m_paiSpecialistExtraCommerce;
 	int* m_paiUnitCombatFreeExperience;
 	int* m_paiUnitCombatProductionModifier;

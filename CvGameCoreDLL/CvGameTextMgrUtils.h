@@ -3,12 +3,13 @@
 // CvGameTextMgrUtils.h (added by this mod)
 //
 // Help text helpers shared by CvGameTextMgr.cpp and CvGameTextMgrTrait.cpp. getBuildResultDescription is defined in
-// CvGameTextMgr.cpp, getLinkText and getConditionalFreeTraitConditions in CvGameTextMgrTrait.cpp.
+// CvGameTextMgr.cpp, getLinkText, getConditionalFreeTraitConditions and getCityConditionText in CvGameTextMgrTrait.cpp.
 
 #ifndef CV_GAME_TEXT_MGR_UTILS_H
 #define CV_GAME_TEXT_MGR_UTILS_H
 
 struct ConditionalFreeTrait;
+struct CityCondition;
 
 // What the build makes: the improvement, the route, or the build itself
 const wchar* getBuildResultDescription(const CvBuildInfo& kBuild);
@@ -16,6 +17,8 @@ const wchar* getBuildResultDescription(const CvBuildInfo& kBuild);
 CvWString getLinkText(const wchar* szName);
 // The conditions of an item of ConditionalFreeTraits as text (see CvGameTextMgrTrait.cpp)
 CvWString getConditionalFreeTraitConditions(const ConditionalFreeTrait& kCondition, bool bShowRecord, PlayerTypes eActivePlayer, int iSkipCivic);
+// The CityCondition of a CityEffect as the end of a line: " (in Capital)" (added by this mod; see CvGameTextMgrTrait.cpp)
+CvWString getCityConditionText(const CityCondition& kCondition);
 
 // The start bias of a civilization or a trait as a list: "Coast +200%, Desert +40% per tile" (added by this mod)
 template <class T>

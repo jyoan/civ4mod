@@ -25,8 +25,8 @@
 | `iTradeRoutes` | 整数 | 全都市の交易路。 | 開始時 |
 | `iExpInBorderModifier` | 整数（%） | 国境内の戦闘の経験値。 | 開始時 |
 | `YieldModifiers` | `<iYield>` のリスト | 全都市の産出の補正（%）。 | 開始時 |
-| `CapitalYieldModifiers` | `<iYield>` のリスト | 首都の産出の補正（%）。 | 開始時 |
-| `CapitalCommerceModifiers` | `<iCommerce>` のリスト | 首都の商業の補正（%）。 | 開始時 |
+| `CapitalYieldModifiers` | `<iYield>` のリスト | 首都の産出の補正（%）。**v2 で非推奨**: [CityEffects](trait-cities.md#traitinfocityeffects) の `bCapital` の項目の `YieldModifiers` に書く。 | そのつど |
+| `CapitalCommerceModifiers` | `<iCommerce>` のリスト | 首都の商業の補正（%）。**v2 で非推奨**: `CityEffects` の `bCapital` の項目の `CommerceModifiers` に書く。 | そのつど |
 | `SpecialistExtraCommerces` | `<iCommerce>` のリスト | 専門家（どの種類でも）1 人あたりの商業。 | 開始時 |
 | `SpecialistExtraYields` | `<iYield>` のリスト | 専門家（どの種類でも）1 人あたりの産出。 | 開始時 |
 | `YieldChanges` | `<iYield>` のリスト | 全都市の産出（固定値）。 | そのつど |
@@ -345,10 +345,11 @@
 
 ### TraitInfo/NearbyCityCommerce
 
-- 値: `iRange`（タイル数）、`CommerceChanges`（`<iCommerce>` のリスト）、`bDoubleInCapital` を持つノード。
+- 値: `iRange`（タイル数）、`CommerceChanges`（`<iCommerce>` のリスト）を持つノード。
 - プレイヤーの各都市が、`iRange` タイル以内にある自分のほかの都市 1 つにつき、商業を得る。距離はタイルの距離（都市圏と同じ形。範囲 3 なら 37 タイル）。海の向こうや別の大陸の都市も数える。自分自身は数えない。
-- `bDoubleInCapital` が 1 なら、首都では値を 2 倍にする。
-- 複数の志向があれば、志向ごとにその範囲で数え、首都の 2 倍も志向ごとにかけてから足す。
+- v2 から [CityEffects](trait-cities.md#traitinfocityeffects) の `CityEffect` の中にも書ける。そのときは条件を満たす都市だけが受け取る（数える相手の都市には条件をかけない）。
+- 複数の志向・項目があれば、それぞれの範囲で数えて足す。
+- **`bDoubleInCapital`（v2 で非推奨）**: 1 なら首都では値を 2 倍にする。v2 では同じ `NearbyCityCommerce` を `bCapital` の `CityEffect` にもう 1 つ書く。古い書き方も読めるが、xml.log に 1 行出て、次の版で削除する。
 - そのつど数え直す。都市の建設・喪失、遷都、志向の変化で更新される。
 - 内訳に「近隣の都市（志向）」の行が出る。
 
@@ -360,7 +361,6 @@
 		<iCommerce>0</iCommerce>
 		<iCommerce>1</iCommerce>
 	</CommerceChanges>
-	<bDoubleInCapital>1</bDoubleInCapital>
 </NearbyCityCommerce>
 ```
 

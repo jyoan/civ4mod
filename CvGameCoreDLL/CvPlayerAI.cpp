@@ -570,63 +570,72 @@ int CvPlayerAI::AI_religionCountValue() const
 }
 
 
-// NearbyCityCommerce of the traits (added by this mod): the found value of the commerce a new city at (iX, iY) would give
-// and get with the other cities of the player within the range of each trait (CvPlayer::getNearbyCityCommerce). Both
-// sides gain, and the capital doubles its part with bDoubleInCapital. 400 per commerce point, weighted by
-// AI_commerceWeight like the other commerce of the AI
+// NearbyCityCommerce of the CityEffects of the traits (added by this mod): the found value of the commerce a new city at
+// (iX, iY) would give and get with the other cities of the player within the range of each item
+// (CvPlayer::getNearbyCityCommerce). The new city gets it for each nearby city if it would meet the CityCondition of the
+// item (a new city is not the capital nor a former capital), and each nearby city that meets it gets it for the new city.
+// 400 per commerce point, weighted by AI_commerceWeight like the other commerce of the AI
 int CvPlayerAI::AI_nearbyCityFoundValue(int iX, int iY) const
 {
+	CvPlot* pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
 	CvCity* pLoopCity;
+	bool bNewCityMeets;
 	int iValue = 0;
 	int iCount;
-	int iCapitalCount;
+	int iMeetCount;
 	int iCommerce;
 	int iLoop;
-	int iI;
-	int iJ;
+	int iI, iJ, iK;
 
 	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
 	{
-		if (!hasTrait((TraitTypes)iI))
+		const CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iI);
+
+		if (!kTrait.isAnyNearbyCityCommerce() || !hasTrait((TraitTypes)iI))
 		{
 			continue;
 		}
 
-		CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iI);
-		if (kTrait.getNearbyCityRange() <= 0)
+		for (iJ = 0; iJ < kTrait.getNumCityEffects(); iJ++)
 		{
-			continue;
-		}
+			const CityEffect& kEffect = kTrait.getCityEffect(iJ);
 
-		iCount = 0;
-		iCapitalCount = 0;
-		for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
-		{
-			if (plotDistance(iX, iY, pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()) <= kTrait.getNearbyCityRange())
+			if (!kEffect.isNearbyCityCommerce())
 			{
-				iCount++;
-				if (kTrait.isNearbyCityDoubleInCapital() && pLoopCity->isCapital())
+				continue;
+			}
+
+			iCount = 0;
+			iMeetCount = 0;
+			for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+			{
+				if (plotDistance(iX, iY, pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()) <= kEffect.iNearbyCityRange)
 				{
-					iCapitalCount++;
+					iCount++;
+					if (pLoopCity->isCityConditionMet(kEffect.kCondition))
+					{
+						iMeetCount++;
+					}
 				}
 			}
-		}
 
-		if (iCount == 0)
-		{
-			continue;
-		}
+			if (iCount == 0)
+			{
+				continue;
+			}
 
-		iCommerce = 0;
-		for (iJ = 0; iJ < NUM_COMMERCE_TYPES; iJ++)
-		{
-			iCommerce += kTrait.getNearbyCityCommerce(iJ) * AI_commerceWeight((CommerceTypes)iJ);
-		}
+			iCommerce = 0;
+			for (iK = 0; iK < NUM_COMMERCE_TYPES; iK++)
+			{
+				iCommerce += kEffect.getNearbyCityCommerce(iK) * AI_commerceWeight((CommerceTypes)iK);
+			}
 
-		// The new city gets it for each nearby city, and each nearby city (the capital twice) gets it for the new city. x4:
-		// the commerce lasts for the whole game and makes up for the tiles shared with the nearby cities, which the found
-		// value does not count
-		iValue += 4 * iCommerce * (2 * iCount + iCapitalCount);
+			bNewCityMeets = CvCity::isCityConditionMetAt(kEffect.kCondition, pPlot, false, false);
+
+			// x4: the commerce lasts for the whole game and makes up for the tiles shared with the nearby cities, which the
+			// found value does not count
+			iValue += 4 * iCommerce * ((bNewCityMeets ? iCount : 0) + iMeetCount);
+		}
 	}
 
 	return std::max(0, iValue);
@@ -1852,7 +1861,7 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 
 	// A player with iMinCityRangeChange < 0 or NearbyCityCommerce of the traits packs its cities: more shared tiles and a
 	// shorter distance to the nearest city are accepted (added by this mod)
-	bool bDenseCities = !bStartingLoc && (getMinCityRange() < GC.getMIN_CITY_RANGE() || sumTraitValues(&CvTraitInfo::getNearbyCityRange) > 0);
+	bool bDenseCities = !bStartingLoc && (getMinCityRange() < GC.getMIN_CITY_RANGE() || hasTraitFlag(&CvTraitInfo::isAnyNearbyCityCommerce));
 
 	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
 	

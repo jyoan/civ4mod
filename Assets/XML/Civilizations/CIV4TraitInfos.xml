@@ -299,24 +299,7 @@
 			</GoldInterest>
 			<iInflationModifier>-50</iInflationModifier>
 			<iPillageGoldModifier>200</iPillageGoldModifier>
-			<!-- Capital -->
-			<CapitalYieldModifiers>
-				<iYield>0</iYield>
-				<iYield>25</iYield>
-			</CapitalYieldModifiers>
-			<CapitalCommerceModifiers>
-				<iCommerce>25</iCommerce>
-			</CapitalCommerceModifiers>
-			<CapitalTerrainYieldPercents>
-				<CapitalTerrainYieldPercent>
-					<TerrainType>TERRAIN_DESERT</TerrainType>
-					<Yields>
-						<iYield>50</iYield>
-						<iYield>0</iYield>
-						<iYield>100</iYield>
-					</Yields>
-				</CapitalTerrainYieldPercent>
-			</CapitalTerrainYieldPercents>
+			<!-- Capital (CityEffects and the old tags it replaces: TRAIT_TEST_CITY_EFFECTS, TRAIT_TEST_OLD_CITY_TAGS) -->
 			<iCapitalBuildingProductionModifier>25</iCapitalBuildingProductionModifier>
 			<!-- Terrain, features, rivers and improvements -->
 			<TerrainYieldChanges>
@@ -616,12 +599,6 @@
 					<iMaxChange>2</iMaxChange>
 				</NationalWonderMaxChange>
 			</NationalWonderMaxChanges>
-			<FormerCapitalBuildingProductionModifiers>
-				<FormerCapitalBuildingProductionModifier>
-					<BuildingClassType>BUILDINGCLASS_GREAT_PALACE</BuildingClassType>
-					<iProductionModifier>100</iProductionModifier>
-				</FormerCapitalBuildingProductionModifier>
-			</FormerCapitalBuildingProductionModifiers>
 			<iMaxNationalWondersPerCity>4</iMaxNationalWondersPerCity>
 			<iMaxNationalWondersPerCityForOCC>-1</iMaxNationalWondersPerCityForOCC>
 			<iWonderGreatPeopleTurns>10</iWonderGreatPeopleTurns>
@@ -679,16 +656,6 @@
 				<iRevoltChance>100</iRevoltChance>
 			</CultureFlip>
 			<bNoForeignCultureAnger>1</bNoForeignCultureAnger>
-			<NearbyCityCommerce>
-				<iRange>3</iRange>
-				<CommerceChanges>
-					<iCommerce>0</iCommerce>
-					<iCommerce>1</iCommerce>
-					<iCommerce>1</iCommerce>
-					<iCommerce>0</iCommerce>
-				</CommerceChanges>
-				<bDoubleInCapital>1</bDoubleInCapital>
-			</NearbyCityCommerce>
 			<Regions>
 				<iNewWorldCityPopulation>2</iNewWorldCityPopulation>
 				<iOverseasCityPopulation>1</iOverseasCityPopulation>
@@ -1624,6 +1591,134 @@
 			<Type>TRAIT_TEST_NOMAD</Type>
 			<Description>TXT_KEY_TRAIT_TEST_NOMAD</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TEST_NOMAD_SHORT</ShortDescription>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_CITY_EFFECTS</Type>
+			<Description>TXT_KEY_TRAIT_TEST_CITY_EFFECTS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_CITY_EFFECTS_SHORT</ShortDescription>
+			<CityEffects>
+				<CityEffect>
+					<BuildingProductionModifiers>
+						<BuildingProductionModifier>
+							<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
+							<iProductionModifier>22</iProductionModifier>
+						</BuildingProductionModifier>
+					</BuildingProductionModifiers>
+				</CityEffect>
+				<CityEffect>
+					<CityCondition>
+						<bCapital>1</bCapital>
+					</CityCondition>
+					<YieldModifiers>
+						<iYield>0</iYield>
+						<iYield>33</iYield>
+					</YieldModifiers>
+					<TerrainYieldPercents>
+						<TerrainYieldPercent>
+							<TerrainType>TERRAIN_GRASS</TerrainType>
+							<Yields>
+								<iYield>50</iYield>
+								<iYield>0</iYield>
+								<iYield>100</iYield>
+							</Yields>
+						</TerrainYieldPercent>
+					</TerrainYieldPercents>
+					<NearbyCityCommerce>
+						<iRange>3</iRange>
+						<CommerceChanges>
+							<iCommerce>0</iCommerce>
+							<iCommerce>2</iCommerce>
+						</CommerceChanges>
+					</NearbyCityCommerce>
+				</CityEffect>
+				<CityEffect>
+					<CityCondition>
+						<bCoastal>1</bCoastal>
+					</CityCondition>
+					<CommerceModifiers>
+						<iCommerce>44</iCommerce>
+					</CommerceModifiers>
+				</CityEffect>
+				<CityEffect>
+					<CityCondition>
+						<bFreshWater>1</bFreshWater>
+					</CityCondition>
+					<CommerceModifiers>
+						<iCommerce>0</iCommerce>
+						<iCommerce>55</iCommerce>
+					</CommerceModifiers>
+				</CityEffect>
+				<CityEffect>
+					<CityCondition>
+						<bRiver>1</bRiver>
+					</CityCondition>
+					<CommerceModifiers>
+						<iCommerce>0</iCommerce>
+						<iCommerce>0</iCommerce>
+						<iCommerce>66</iCommerce>
+					</CommerceModifiers>
+				</CityEffect>
+				<CityEffect>
+					<CityCondition>
+						<bCapital>1</bCapital>
+						<bFreshWater>1</bFreshWater>
+					</CityCondition>
+					<CommerceModifiers>
+						<iCommerce>0</iCommerce>
+						<iCommerce>0</iCommerce>
+						<iCommerce>0</iCommerce>
+						<iCommerce>77</iCommerce>
+					</CommerceModifiers>
+				</CityEffect>
+				<CityEffect>
+					<CityCondition>
+						<bFormerCapital>1</bFormerCapital>
+					</CityCondition>
+					<BuildingProductionModifiers>
+						<BuildingProductionModifier>
+							<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
+							<iProductionModifier>88</iProductionModifier>
+						</BuildingProductionModifier>
+					</BuildingProductionModifiers>
+				</CityEffect>
+			</CityEffects>
+		</TraitInfo>
+		<!-- The tags of v1.0 that CityEffects replaces, to test reading them. Remove it with the tags -->
+		<TraitInfo>
+			<Type>TRAIT_TEST_OLD_CITY_TAGS</Type>
+			<Description>TXT_KEY_TRAIT_TEST_OLD_CITY_TAGS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_OLD_CITY_TAGS_SHORT</ShortDescription>
+			<CapitalYieldModifiers>
+				<iYield>0</iYield>
+				<iYield>33</iYield>
+			</CapitalYieldModifiers>
+			<CapitalCommerceModifiers>
+				<iCommerce>44</iCommerce>
+			</CapitalCommerceModifiers>
+			<CapitalTerrainYieldPercents>
+				<CapitalTerrainYieldPercent>
+					<TerrainType>TERRAIN_GRASS</TerrainType>
+					<Yields>
+						<iYield>50</iYield>
+						<iYield>0</iYield>
+						<iYield>100</iYield>
+					</Yields>
+				</CapitalTerrainYieldPercent>
+			</CapitalTerrainYieldPercents>
+			<FormerCapitalBuildingProductionModifiers>
+				<FormerCapitalBuildingProductionModifier>
+					<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
+					<iProductionModifier>88</iProductionModifier>
+				</FormerCapitalBuildingProductionModifier>
+			</FormerCapitalBuildingProductionModifiers>
+			<NearbyCityCommerce>
+				<iRange>3</iRange>
+				<CommerceChanges>
+					<iCommerce>0</iCommerce>
+					<iCommerce>2</iCommerce>
+				</CommerceChanges>
+				<bDoubleInCapital>1</bDoubleInCapital>
+			</NearbyCityCommerce>
 		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>

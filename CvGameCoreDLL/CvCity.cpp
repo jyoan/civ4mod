@@ -3520,8 +3520,8 @@ int CvCity::getProductionModifier(BuildingTypes eBuilding) const
 	// CityPlotBuildingProductionModifiers of the traits of the owner (added by this mod)
 	iMultiplier += getCityPlotBuildingProductionModifier(eBuilding);
 
-	// FormerCapitalBuildingProductionModifiers of the traits of the owner (added by this mod)
-	iMultiplier += getFormerCapitalBuildingProductionModifier(eBuilding);
+	// BuildingProductionModifiers of the CityEffects of the traits of the owner (added by this mod)
+	iMultiplier += getCityEffectBuildingProductionModifier(eBuilding);
 
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                       05/10/10                             jdog5000         */
@@ -3695,16 +3695,16 @@ int CvCity::getCapitalBuildingProductionModifier(BuildingTypes eBuilding) const
 	return GET_PLAYER(getOwnerINLINE()).getCapitalBuildingProductionModifier();
 }
 
-// FormerCapitalBuildingProductionModifiers of the traits of the owner (added by this mod): in a city that was the capital of
-// another player (isFormerForeignCapital)
-int CvCity::getFormerCapitalBuildingProductionModifier(BuildingTypes eBuilding) const
+// BuildingProductionModifiers of the CityEffects of the traits of the owner (added by this mod): % for the class of the
+// building, in a city that meets the CityCondition of the item (a former capital of another player with bFormerCapital)
+int CvCity::getCityEffectBuildingProductionModifier(BuildingTypes eBuilding) const
 {
-	if (eBuilding == NO_BUILDING || !isFormerForeignCapital())
+	if (eBuilding == NO_BUILDING)
 	{
 		return 0;
 	}
 
-	return GET_PLAYER(getOwnerINLINE()).getFormerCapitalBuildingProductionModifier((BuildingClassTypes)GC.getBuildingInfo(eBuilding).getBuildingClassType());
+	return GET_PLAYER(getOwnerINLINE()).sumCityEffectValues(this, &CityEffect::getBuildingProductionModifier, GC.getBuildingInfo(eBuilding).getBuildingClassType());
 }
 
 
@@ -4787,6 +4787,46 @@ bool CvCity::isCoastal(int iMinWaterSize) const
 	return plot()->isCoastalLand(iMinWaterSize);
 }
 
+// CityCondition of the CityEffects of the traits (added by this mod): true if the city meets every condition that is set
+bool CvCity::isCityConditionMet(const CityCondition& kCondition) const
+{
+	return isCityConditionMetAt(kCondition, plot(), isCapital(), isFormerForeignCapital());
+}
+
+// The same check for a city on pPlot (bCapital: it is the capital of its owner; bFormerCapital: it was the capital of
+// another player), also for a city that is not founded yet (CvPlayerAI::AI_nearbyCityFoundValue). The conditions are
+// checked here only
+bool CvCity::isCityConditionMetAt(const CityCondition& kCondition, const CvPlot* pPlot, bool bCapital, bool bFormerCapital)
+{
+	if (kCondition.bCapital && !bCapital)
+	{
+		return false;
+	}
+	if (kCondition.bFormerCapital && !bFormerCapital)
+	{
+		return false;
+	}
+	if (pPlot == NULL)
+	{
+		return (!kCondition.bCoastal && !kCondition.bFreshWater && !kCondition.bRiver);
+	}
+	// The sea, as the harbors (a lake smaller than MIN_WATER_SIZE_FOR_OCEAN is not enough)
+	if (kCondition.bCoastal && !pPlot->isCoastalLand(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+	{
+		return false;
+	}
+	if (kCondition.bFreshWater && !pPlot->isFreshWater())
+	{
+		return false;
+	}
+	if (kCondition.bRiver && !pPlot->isRiver())
+	{
+		return false;
+	}
+
+	return true;
+}
+
 
 bool CvCity::isDisorder() const
 {
@@ -5249,22 +5289,23 @@ int CvCity::getTraitYield(YieldTypes eIndex) const
 	iYield += kOwner.getYieldPerReligion(eIndex) * getReligionCount();
 	iYield += kOwner.getTraitWorldWonderYield(eIndex) * getNumWorldWonders();
 	iYield += kOwner.getTraitGlobalWorldWonderYield(eIndex) * kOwner.getNumWorldWonders();
-	iYield += getTraitCapitalTerrainYield(eIndex);
+	iYield += getTraitCityTerrainYield(eIndex);
 
 	return iYield;
 }
 
-// CapitalTerrainYieldPercents of the traits of the owner (added by this mod): in the capital, the sum of the values (1/100)
-// of the terrains of the plots of its city radius the owner owns, rounded down. The city plot counts too. A part of the
-// dynamic yield: updated at the start of the turn, when the traits change and when the capital moves
-int CvCity::getTraitCapitalTerrainYield(YieldTypes eIndex) const
+// TerrainYieldPercents of the CityEffects of the traits of the owner (added by this mod): in a city that meets the
+// CityCondition of the item, the sum of the values (1/100) of the terrains of the plots of its city radius the owner owns,
+// rounded down. The city plot counts too. A part of the dynamic yield: updated at the start of the turn, when the traits
+// change and when the capital moves (CvPlayer::setCapitalCity)
+int CvCity::getTraitCityTerrainYield(YieldTypes eIndex) const
 {
 	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
 	CvPlot* pLoopPlot;
 	int iTimes100 = 0;
 	int iI;
 
-	if (!isCapital() || !kOwner.isAnyTraitCapitalTerrainYieldPercent())
+	if (!kOwner.hasTraitFlag(&CvTraitInfo::isAnyCityTerrainYieldPercent))
 	{
 		return 0;
 	}
@@ -5274,11 +5315,24 @@ int CvCity::getTraitCapitalTerrainYield(YieldTypes eIndex) const
 		pLoopPlot = getCityIndexPlot(iI);
 		if (pLoopPlot != NULL && pLoopPlot->getOwnerINLINE() == getOwnerINLINE() && pLoopPlot->getTerrainType() != NO_TERRAIN)
 		{
-			iTimes100 += kOwner.getTraitCapitalTerrainYieldPercent(pLoopPlot->getTerrainType(), eIndex);
+			iTimes100 += kOwner.sumCityEffectValues(this, &CityEffect::getTerrainYieldPercent, pLoopPlot->getTerrainType(), eIndex);
 		}
 	}
 
 	return iTimes100 / 100;
+}
+
+// YieldModifiers / CommerceModifiers of the CityEffects of the traits of the owner (added by this mod): % in a city that
+// meets the CityCondition of the item (only eTrait unless NO_TRAIT). Counted when used: the yield ranks cache the yield
+// (CvPlayer::setCapitalCity and updateTraitDependents invalidate them), and updateCommerce stores the commerce
+int CvCity::getCityEffectYieldModifier(YieldTypes eIndex) const
+{
+	return GET_PLAYER(getOwnerINLINE()).sumCityEffectValues(this, &CityEffect::getYieldModifier, eIndex);
+}
+
+int CvCity::getCityEffectCommerceModifier(CommerceTypes eIndex, TraitTypes eTrait) const
+{
+	return GET_PLAYER(getOwnerINLINE()).sumCityEffectValues(this, &CityEffect::getCommerceModifier, eIndex, eTrait);
 }
 
 int CvCity::unhappyLevel(int iExtra) const
@@ -9014,8 +9068,8 @@ void CvCity::setFormerCapitalOwner(PlayerTypes eNewValue)
 	m_eFormerCapitalOwner = eNewValue;
 }
 
-// A city that was the capital of a player other than the owner (FormerCapitalBuildingProductionModifiers of the traits,
-// added by this mod). The capital the owner itself left does not count
+// A city that was the capital of a player other than the owner (CityCondition/bFormerCapital of the CityEffects of the
+// traits, added by this mod). The capital the owner itself left does not count
 bool CvCity::isFormerForeignCapital() const
 {
 	return (m_eFormerCapitalOwner != NO_PLAYER && m_eFormerCapitalOwner != getOwnerINLINE());
@@ -9336,6 +9390,9 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra) const
 	{
 		iModifier += GET_PLAYER(getOwnerINLINE()).getCapitalYieldRateModifier(eIndex);
 	}
+
+	// YieldModifiers of the CityEffects of the traits of the owner (added by this mod)
+	iModifier += getCityEffectYieldModifier(eIndex);
 
 	iModifier += iExtra;
 
@@ -9823,7 +9880,10 @@ int CvCity::getTotalCommerceRateModifier(CommerceTypes eIndex) const
 	// CommercePercentPerReligion of the traits of the owner (added by this mod): for each religion in the city
 	int iReligionModifier = GET_PLAYER(getOwnerINLINE()).getCommercePercentPerReligion(eIndex) * getReligionCount();
 
-	return std::max(0, (getCommerceRateModifier(eIndex) + GET_PLAYER(getOwnerINLINE()).getCommerceRateModifier(eIndex) + ((isCapital()) ? GET_PLAYER(getOwnerINLINE()).getCapitalCommerceRateModifier(eIndex) : 0) + iReligionModifier + 100));
+	// CommerceModifiers of the CityEffects of the traits of the owner (added by this mod)
+	int iCityEffectModifier = getCityEffectCommerceModifier(eIndex);
+
+	return std::max(0, (getCommerceRateModifier(eIndex) + GET_PLAYER(getOwnerINLINE()).getCommerceRateModifier(eIndex) + ((isCapital()) ? GET_PLAYER(getOwnerINLINE()).getCapitalCommerceRateModifier(eIndex) : 0) + iReligionModifier + iCityEffectModifier + 100));
 }
 
 

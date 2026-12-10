@@ -14,6 +14,7 @@ class CvArea;
 class CvGenericBuilding;
 class CvArtInfoBuilding;
 class CvSpecialistInfo;	// added by this mod
+struct CityCondition;	// CvInfos.h (added by this mod)
 
 class CvCity : public CvDLLEntity
 {
@@ -135,7 +136,7 @@ public:
 	int getCapitalBuildingProductionModifier(BuildingTypes eBuilding) const;	// added by this mod
 	int countCityPlots(TerrainTypes eTerrain, FeatureTypes eFeature) const;	// added by this mod. Exposed to Python
 	int getCityPlotBuildingProductionModifier(BuildingTypes eBuilding) const;	// added by this mod. Exposed to Python
-	int getFormerCapitalBuildingProductionModifier(BuildingTypes eBuilding) const;	// added by this mod. Exposed to Python
+	int getCityEffectBuildingProductionModifier(BuildingTypes eBuilding) const;	// added by this mod: CityEffects of the traits. Exposed to Python
 	void doWonderCompletedTraits(BuildingTypes eBuilding, int iProductionNeeded);	// added by this mod
 	int getProductionModifier(ProjectTypes eProject) const;												// Exposed to Python
 
@@ -186,6 +187,8 @@ public:
 
 	bool isCapital() const;																				// Exposed to Python
 	bool isCoastal(int iMinWaterSize) const;																									// Exposed to Python
+	bool isCityConditionMet(const CityCondition& kCondition) const;	// added by this mod: CityCondition of the CityEffects
+	static bool isCityConditionMetAt(const CityCondition& kCondition, const CvPlot* pPlot, bool bCapital, bool bFormerCapital);	// added by this mod
 	bool isDisorder() const;																			// Exposed to Python				 
 	bool isHolyCity(ReligionTypes eIndex) const;									// Exposed to Python				
 	bool isHolyCity() const;																			// Exposed to Python				
@@ -450,7 +453,9 @@ public:
 	int getTraitReligionHealth() const;	// added by this mod: iHealthPerReligion of the traits
 	int getTraitBonusHappiness(bool bGood) const;	// added by this mod: BonusHappinessChanges of the traits
 	int getTraitBonusHealth(bool bGood) const;	// added by this mod: BonusHealthChanges of the traits
-	int getTraitCapitalTerrainYield(YieldTypes eIndex) const;	// added by this mod: CapitalTerrainYieldPercents of the traits
+	int getTraitCityTerrainYield(YieldTypes eIndex) const;	// added by this mod: TerrainYieldPercents of the CityEffects of the traits
+	int getCityEffectYieldModifier(YieldTypes eIndex) const;	// added by this mod: YieldModifiers of the CityEffects of the traits
+	int getCityEffectCommerceModifier(CommerceTypes eIndex, TraitTypes eTrait = NO_TRAIT) const;	// added by this mod: CommerceModifiers of the CityEffects
 	int getTraitCommerceHealth() const;	// added by this mod: CommerceHealths of the traits
 	int getTraitYield(YieldTypes eIndex) const;	// added by this mod: YieldChanges, YieldPerReligion, (Global)WorldWonderYieldChanges of the traits
 	int getGreatPeopleUnitRateWithTraits(UnitTypes eIndex) const;	// added by this mod: GreatPeopleClassRateModifiers of the traits

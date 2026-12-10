@@ -1722,4 +1722,58 @@
 		<Spanish>Build [LINK=IMPROVEMENT_TEST_NOMAD_LUMBERMILL]Test Improvement (Clear Cut)[\LINK]</Spanish>
 		<Japanese>[LINK=IMPROVEMENT_TEST_NOMAD_LUMBERMILL]&#26908;&#35388;&#29992;&#26045;&#35373;&#65288;&#30342;&#20240;&#65289;[\LINK]&#12398;&#24314;&#35373;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_CITY_EFFECTS</Tag>
+		<English>Test Trait (City Conditions)</English>
+		<French>Test Trait (City Conditions)</French>
+		<German>Test Trait (City Conditions)</German>
+		<Italian>Test Trait (City Conditions)</Italian>
+		<Spanish>Test Trait (City Conditions)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#37117;&#24066;&#12398;&#26465;&#20214;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_CITY_EFFECTS_SHORT</Tag>
+		<English>Cty</English>
+		<French>Cty</French>
+		<German>Cty</German>
+		<Italian>Cty</Italian>
+		<Spanish>Cty</Spanish>
+		<Japanese>&#37117;&#24066;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_CITY_EFFECTS</Tag>
+		<English>Test Civic (City Conditions)</English>
+		<French>Test Civic (City Conditions)</French>
+		<German>Test Civic (City Conditions)</German>
+		<Italian>Test Civic (City Conditions)</Italian>
+		<Spanish>Test Civic (City Conditions)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#37117;&#24066;&#12398;&#26465;&#20214;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_OLD_CITY_TAGS</Tag>
+		<English>Test Trait (Old City Tags)</English>
+		<French>Test Trait (Old City Tags)</French>
+		<German>Test Trait (Old City Tags)</German>
+		<Italian>Test Trait (Old City Tags)</Italian>
+		<Spanish>Test Trait (Old City Tags)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#37117;&#24066;&#12398;&#26087;&#12479;&#12464;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_OLD_CITY_TAGS_SHORT</Tag>
+		<English>Old</English>
+		<French>Old</French>
+		<German>Old</German>
+		<Italian>Old</Italian>
+		<Spanish>Old</Spanish>
+		<Japanese>&#26087;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_OLD_CITY_TAGS</Tag>
+		<English>Test Civic (Old City Tags)</English>
+		<French>Test Civic (Old City Tags)</French>
+		<German>Test Civic (Old City Tags)</German>
+		<Italian>Test Civic (Old City Tags)</Italian>
+		<Spanish>Test Civic (Old City Tags)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#37117;&#24066;&#12398;&#26087;&#12479;&#12464;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

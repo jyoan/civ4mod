@@ -152,14 +152,10 @@ A node about revolts and culture flips caused by culture. In the base game, a ci
 </CityPlotBuildingProductionModifiers>
 ```
 
-### TraitInfo/FormerCapitalBuildingProductionModifiers
+### TraitInfo/FormerCapitalBuildingProductionModifiers (deprecated in v2)
 
-- Value: a list of `<FormerCapitalBuildingProductionModifier>` with `<BuildingClassType>` and `<iProductionModifier>`.
-- Production (%) of a building class in a city that was the capital of another civilization.
-- Each city remembers the player who last made it a capital. The record is made when the capital is set, and it goes to the new owner when the city changes hands (conquest, a trade, a culture flip, liberation). A city counts if the record is a player other than the present owner. A captured capital counts, and an old capital of the enemy from before he moved the capital counts too. A capital that you left yourself by moving the capital does not count, and neither does your own capital that was taken and then taken back.
-- Saved games from before this tag have a record only for cities whose capital changed after loading.
-- The production breakdown has a line for it.
-- Python: `CyCity.getFormerCapitalBuildingProductionModifier(eBuilding)`, `getFormerCapitalOwner()`, `isFormerForeignCapital()`.
+- Production (%) of a building class in a city that was the capital of another civilization. In v2, write `BuildingProductionModifiers` in a `bFormerCapital` item of [CityEffects](#traitinfocityeffects) (with `<BuildingProductionModifier>` for `<FormerCapitalBuildingProductionModifier>`).
+- The old form is still read, with a line in xml.log, and it will be removed in the next release.
 
 ### TraitInfo/iWonderGreatPeopleTurns, iWonderProductionCulturePercent
 
@@ -188,4 +184,75 @@ When a world wonder is completed by production in a city of the player:
 		<iMaxChange>2</iMaxChange>
 	</NationalWonderMaxChange>
 </NationalWonderMaxChanges>
+```
+
+## Effects by city condition (v2)
+
+### TraitInfo/CityEffects
+
+- Value: a list of `<CityEffect>`. Each item has a condition `<CityCondition>` and effect tags. Only the cities that meet the condition get the effects of the item.
+- `CityCondition` (all booleans; a city must meet every one that is set; without `CityCondition`, every city):
+  - `bCapital`: the capital.
+  - `bCoastal`: a city on the sea (the same check as for building a harbor; a small lake does not count).
+  - `bFreshWater`: a city with fresh water (a river, a lake or an oasis).
+  - `bRiver`: a city on a river.
+  - `bFormerCapital`: a city that was the capital of another civilization. Each city remembers the player who last made it a capital. The record is made when the capital is set, and it goes to the new owner when the city changes hands (conquest, a trade, a culture flip, liberation). A city counts if the record is a player other than the present owner. A captured capital counts, and an old capital of the enemy from before it moved its capital counts too. A capital that you left yourself by moving the capital does not count, and neither does your own capital that was taken and then taken back.
+- Effect tags (a tag with the name of a civic or building tag has the same effect):
+  - `YieldModifiers` (`<iYield>` list): yield modifier (%).
+  - `CommerceModifiers` (`<iCommerce>` list): commerce modifier (%).
+  - `TerrainYieldPercents`: a list of `<TerrainYieldPercent>` with `<TerrainType>` and `<Yields>`, in 1/100. For each tile of that terrain in the area of the city (only in your territory; the city tile counts too), the city gets the yield, summed and then rounded down. The yield of the tiles themselves does not change. It is updated at the start of the turn, when the trait changes and when the capital moves.
+  - `BuildingProductionModifiers`: a list of `<BuildingProductionModifier>` with `<BuildingClassType>` and `<iProductionModifier>`. Production (%) of the building class.
+  - `NearbyCityCommerce`: the same as the tag directly under the trait ([economy](trait-economy.md#traitinfonearbycitycommerce)). Only the cities that meet the condition get it.
+- It is computed each time, so it works in existing saved games, and it moves at once when the capital moves or a city is captured.
+- The text has one line for each effect, ending with the condition (" in Capital", " in All Cities", " in Cities That Are All of: Coastal Cities, Cities on a River"). The city breakdowns have lines for it too.
+- **Old tags of v1.0 (deprecated in v2)**: v2 still reads these tags and turns them into items of `CityEffects`, with a `Deprecated tag: ...` line in xml.log for each trait. They will be removed in the next release, so rewrite them as `CityEffects`. If you write both forms, the effects are added.
+  - `CapitalYieldModifiers`, `CapitalCommerceModifiers`, `CapitalTerrainYieldPercents` → `YieldModifiers`, `CommerceModifiers`, `TerrainYieldPercents` in a `bCapital` item
+  - `FormerCapitalBuildingProductionModifiers` → `BuildingProductionModifiers` in a `bFormerCapital` item
+  - `bDoubleInCapital` of `NearbyCityCommerce` → one more `bCapital` item with the same `NearbyCityCommerce`
+- A v1.0 saved game started with a trait that has `CapitalYieldModifiers` or `CapitalCommerceModifiers` counts the capital part twice in v2. Start a new game.
+- Python: `CvTraitInfo.getNumCityEffects()`, `CyCity.getCityEffectBuildingProductionModifier(eBuilding)`, `getFormerCapitalOwner()`, `isFormerForeignCapital()`. Removed in v2: `CvTraitInfo.getCapitalYieldModifier(i)`, `getCapitalCommerceModifier(i)`, `getCapitalTerrainYieldPercent(iTerrain, iYield)`, `getFormerCapitalBuildingProductionModifier(iBuildingClass)`, `getNearbyCityRange()`, `getNearbyCityCommerce(i)`, `isNearbyCityDoubleInCapital()`, `CyCity.getFormerCapitalBuildingProductionModifier(eBuilding)`.
+
+```xml
+<CityEffects>
+	<CityEffect>
+		<CityCondition>
+			<bCapital>1</bCapital>
+		</CityCondition>
+		<YieldModifiers>
+			<iYield>0</iYield>
+			<iYield>25</iYield>
+		</YieldModifiers>
+		<TerrainYieldPercents>
+			<TerrainYieldPercent>
+				<TerrainType>TERRAIN_DESERT</TerrainType>
+				<Yields>
+					<iYield>50</iYield>
+					<iYield>0</iYield>
+					<iYield>100</iYield>
+				</Yields>
+			</TerrainYieldPercent>
+		</TerrainYieldPercents>
+	</CityEffect>
+	<CityEffect>
+		<CityCondition>
+			<bCoastal>1</bCoastal>
+			<bRiver>1</bRiver>
+		</CityCondition>
+		<CommerceModifiers>
+			<iCommerce>0</iCommerce>
+			<iCommerce>50</iCommerce>
+		</CommerceModifiers>
+	</CityEffect>
+	<CityEffect>
+		<CityCondition>
+			<bFormerCapital>1</bFormerCapital>
+		</CityCondition>
+		<BuildingProductionModifiers>
+			<BuildingProductionModifier>
+				<BuildingClassType>BUILDINGCLASS_GREAT_PALACE</BuildingClassType>
+				<iProductionModifier>100</iProductionModifier>
+			</BuildingProductionModifier>
+		</BuildingProductionModifiers>
+	</CityEffect>
+</CityEffects>
 ```

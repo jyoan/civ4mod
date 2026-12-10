@@ -26,6 +26,7 @@ typedef std::vector< std::pair<UnitClassTypes, PromotionTypes> > UnitClassPromot
 typedef std::vector< std::pair<CivilizationTypes, LeaderHeadTypes> > CivLeaderArray;
 
 struct ConditionalFreeTrait;		// CvInfos.h (added by this mod)
+struct CityEffect;					// CvInfos.h (added by this mod)
 
 class CvTraitInfo;
 
@@ -339,7 +340,6 @@ public:
 	void applyCrusadePromotions(CvUnit* pUnit) const;	// added by this mod
 	int getNationalWonderMaxChange(BuildingClassTypes eBuildingClass) const;	// Exposed to Python (added by this mod)
 	int getMaxPlayerBuildingClassInstances(BuildingClassTypes eBuildingClass) const;	// Exposed to Python (added by this mod)
-	int getFormerCapitalBuildingProductionModifier(BuildingClassTypes eBuildingClass) const;	// Exposed to Python (added by this mod)
 	int getRouteMovementModifierInBorders() const;	// Exposed to Python (added by this mod)
 	void updateAttitudeCombatCounts();			// AttitudeCombatPercents of the promotions (added by this mod)
 	int getAttitudeCombatCount(AttitudeTypes eAttitude) const;	// Exposed to Python (added by this mod)
@@ -425,8 +425,6 @@ public:
 	int getTraitEspionageDefense() const;			// Exposed to Python
 	int getTraitFoodKept() const;	// Exposed to Python
 	int getTraitMaintenanceModifier() const;	// Exposed to Python
-	int getTraitCapitalTerrainYieldPercent(TerrainTypes eTerrain, YieldTypes eYield) const;	// Exposed to Python
-	bool isAnyTraitCapitalTerrainYieldPercent() const;
 	bool isTraitHurry(HurryTypes eHurry, UnitTypes eUnit, BuildingTypes eBuilding) const;	// Exposed to Python
 	int getTraitHurryCostModifier(HurryTypes eHurry, UnitTypes eUnit, BuildingTypes eBuilding) const;	// Exposed to Python
 	bool isTraitHurryIgnoreCostModifier(HurryTypes eHurry, UnitTypes eUnit, BuildingTypes eBuilding) const;
@@ -474,6 +472,9 @@ public:
 	int sumTraitValues(int (CvTraitInfo::*pGetter)() const) const;								// added by this mod
 	int sumTraitValues(int (CvTraitInfo::*pGetter)(int) const, int iArg) const;				// added by this mod
 	int sumTraitValues(int (CvTraitInfo::*pGetter)(int, int) const, int iArg1, int iArg2) const;	// added by this mod
+	// CityEffects of the traits (added by this mod): the sum of a value of the items whose CityCondition pCity meets
+	int sumCityEffectValues(const CvCity* pCity, int (CityEffect::*pGetter)(int) const, int iArg, TraitTypes eTrait = NO_TRAIT) const;
+	int sumCityEffectValues(const CvCity* pCity, int (CityEffect::*pGetter)(int, int) const, int iArg1, int iArg2) const;
 	bool hasTraitFlag(bool (CvTraitInfo::*pGetter)() const) const;						// added by this mod
 	TraitTypes findTraitWithFlag(bool (CvTraitInfo::*pGetter)() const) const;				// added by this mod: the first trait with the flag, or NO_TRAIT
 	bool hasTraitFlag(bool (CvTraitInfo::*pGetter)(int) const, int iArg) const;			// added by this mod

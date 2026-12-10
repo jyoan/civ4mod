@@ -152,14 +152,10 @@
 </CityPlotBuildingProductionModifiers>
 ```
 
-### TraitInfo/FormerCapitalBuildingProductionModifiers
+### TraitInfo/FormerCapitalBuildingProductionModifiers（v2 で非推奨）
 
-- 値: `<FormerCapitalBuildingProductionModifier>`（`<BuildingClassType>` と `<iProductionModifier>`）のリスト。
-- ほかの文明の首都だった都市での、建物クラスの生産（%）。
-- 都市は、最後にその都市を首都にしたプレイヤーを覚える。首都にしたときに記録し、都市の持ち主が変わるとき（征服・取引・文化による寝返り・解放）に、新しい持ち主へ引き継ぐ。記録が今の持ち主以外の都市が対象。占領した首都も、相手が遷都する前の古い首都も入る。自分が遷都で離れた首都は入らない。自分の首都を奪われて取り返したときも入らない。
-- このタグより前のセーブでは、読み込んだあとに首都が変わった都市しか記録がない。
-- 生産の内訳に行が出る。
-- Python: `CyCity.getFormerCapitalBuildingProductionModifier(eBuilding)`、`getFormerCapitalOwner()`、`isFormerForeignCapital()`。
+- ほかの文明の首都だった都市での、建物クラスの生産（%）。v2 では [CityEffects](#traitinfocityeffects) の `bFormerCapital` の項目の `BuildingProductionModifiers` に書く（`<FormerCapitalBuildingProductionModifier>` が `<BuildingProductionModifier>` になる）。
+- 古い書き方も読めるが、xml.log に 1 行出て、次の版で削除する。
 
 ### TraitInfo/iWonderGreatPeopleTurns、iWonderProductionCulturePercent
 
@@ -188,4 +184,75 @@
 		<iMaxChange>2</iMaxChange>
 	</NationalWonderMaxChange>
 </NationalWonderMaxChanges>
+```
+
+## 都市の条件ごとの効果（v2）
+
+### TraitInfo/CityEffects
+
+- 値: `<CityEffect>` のリスト。各項目は、条件 `<CityCondition>` と効果のタグを持つ。条件を満たす都市にだけ、その項目の効果が出る。
+- `CityCondition`（すべて真偽。書いたものをすべて満たす都市。`CityCondition` を書かなければ全都市）:
+  - `bCapital`: 首都。
+  - `bCoastal`: 海に面した都市（港を建てられるのと同じ判定。小さい湖は入らない）。
+  - `bFreshWater`: 淡水のある都市（川・湖・オアシス）。
+  - `bRiver`: 川沿いの都市。
+  - `bFormerCapital`: ほかの文明の首都だった都市。都市は、最後にその都市を首都にしたプレイヤーを覚える。首都にしたときに記録し、都市の持ち主が変わるとき（征服・取引・文化による寝返り・解放）に、新しい持ち主へ引き継ぐ。記録が今の持ち主以外の都市が対象。占領した首都も、相手が遷都する前の古い首都も入る。自分が遷都で離れた首都は入らない。自分の首都を奪われて取り返したときも入らない。
+- 効果のタグ（社会制度・建物と同じ名前のものは、効果も同じ）:
+  - `YieldModifiers`（`<iYield>` のリスト）: 産出の補正（%）。
+  - `CommerceModifiers`（`<iCommerce>` のリスト）: 商業の補正（%）。
+  - `TerrainYieldPercents`: `<TerrainYieldPercent>`（`<TerrainType>` と `<Yields>`）のリスト。単位は 1/100。都市圏にあるその地形のタイル（自国の領土だけ。都市のタイルも数える）1 つにつき、都市の産出に足す（合計してから切り捨て）。タイルそのものの産出は変わらない。ターンの初め・志向の変化・遷都のときに更新される。
+  - `BuildingProductionModifiers`: `<BuildingProductionModifier>`（`<BuildingClassType>` と `<iProductionModifier>`）のリスト。建物クラスの生産（%）。
+  - `NearbyCityCommerce`: 志向の直下の同名のタグ（[経済](trait-economy.md#traitinfonearbycitycommerce)）と同じ。条件を満たす都市だけが受け取る。
+- そのつど計算するので、既存のセーブにも効き、遷都や都市の獲得ですぐに移る。
+- 説明文は効果ごとに 1 行で、行末に条件が付く（「（首都で）」「（全都市で）」「（次のすべてに当てはまる都市で: 海に面した都市、川沿いの都市）」）。都市の内訳にも行が出る。
+- **v1.0 の旧タグ（v2 で非推奨）**: 次のタグは v2 でも読めて、読み込むときに `CityEffects` の項目に読み替える。志向ごとに xml.log に `Deprecated tag: ...` の行が出る。次の版で削除するので、`CityEffects` に書き直す。新旧を両方書くと、効果は足される。
+  - `CapitalYieldModifiers`・`CapitalCommerceModifiers`・`CapitalTerrainYieldPercents` → `bCapital` の項目の `YieldModifiers`・`CommerceModifiers`・`TerrainYieldPercents`
+  - `FormerCapitalBuildingProductionModifiers` → `bFormerCapital` の項目の `BuildingProductionModifiers`
+  - `NearbyCityCommerce` の `bDoubleInCapital` → 同じ `NearbyCityCommerce` を持つ `bCapital` の項目をもう 1 つ
+- v1.0 の `CapitalYieldModifiers`・`CapitalCommerceModifiers` を持つ志向で始めた v1.0 のセーブを v2 で続けると、首都の分が二重になる。新しいゲームで始める。
+- Python: `CvTraitInfo.getNumCityEffects()`、`CyCity.getCityEffectBuildingProductionModifier(eBuilding)`、`getFormerCapitalOwner()`、`isFormerForeignCapital()`。v2 で次を削除した: `CvTraitInfo.getCapitalYieldModifier(i)`、`getCapitalCommerceModifier(i)`、`getCapitalTerrainYieldPercent(iTerrain, iYield)`、`getFormerCapitalBuildingProductionModifier(iBuildingClass)`、`getNearbyCityRange()`、`getNearbyCityCommerce(i)`、`isNearbyCityDoubleInCapital()`、`CyCity.getFormerCapitalBuildingProductionModifier(eBuilding)`。
+
+```xml
+<CityEffects>
+	<CityEffect>
+		<CityCondition>
+			<bCapital>1</bCapital>
+		</CityCondition>
+		<YieldModifiers>
+			<iYield>0</iYield>
+			<iYield>25</iYield>
+		</YieldModifiers>
+		<TerrainYieldPercents>
+			<TerrainYieldPercent>
+				<TerrainType>TERRAIN_DESERT</TerrainType>
+				<Yields>
+					<iYield>50</iYield>
+					<iYield>0</iYield>
+					<iYield>100</iYield>
+				</Yields>
+			</TerrainYieldPercent>
+		</TerrainYieldPercents>
+	</CityEffect>
+	<CityEffect>
+		<CityCondition>
+			<bCoastal>1</bCoastal>
+			<bRiver>1</bRiver>
+		</CityCondition>
+		<CommerceModifiers>
+			<iCommerce>0</iCommerce>
+			<iCommerce>50</iCommerce>
+		</CommerceModifiers>
+	</CityEffect>
+	<CityEffect>
+		<CityCondition>
+			<bFormerCapital>1</bFormerCapital>
+		</CityCondition>
+		<BuildingProductionModifiers>
+			<BuildingProductionModifier>
+				<BuildingClassType>BUILDINGCLASS_GREAT_PALACE</BuildingClassType>
+				<iProductionModifier>100</iProductionModifier>
+			</BuildingProductionModifier>
+		</BuildingProductionModifiers>
+	</CityEffect>
+</CityEffects>
 ```

@@ -1119,22 +1119,94 @@
 		<Japanese>[ICON_BULLET]&#21508;&#37117;&#24066;&#12391;&#12289;&#12381;&#12398;&#37117;&#24066;&#12398;&#19990;&#30028;&#36986;&#29987;1&#12388;&#12395;&#12388;&#12365;%D1%F2</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TRAIT_NEARBY_CITY_COMMERCE</Tag>
-		<English>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 [NUM3:tile:tiles]</English>
-		<French>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 [NUM3:tile:tiles]</French>
-		<German>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 [NUM3:tile:tiles]</German>
-		<Italian>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 [NUM3:tile:tiles]</Italian>
-		<Spanish>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 [NUM3:tile:tiles]</Spanish>
-		<Japanese>[ICON_BULLET]&#21508;&#37117;&#24066;&#12391;&#12289;%d3&#12479;&#12452;&#12523;&#20197;&#20869;&#12395;&#12354;&#12427;&#33258;&#20998;&#12398;&#12411;&#12363;&#12398;&#37117;&#24066;1&#12388;&#12395;&#12388;&#12365;%D1%F2</Japanese>
+		<Tag>TXT_KEY_CITY_CONDITION_CAPITAL</Tag>
+		<English>Capital</English>
+		<French>Capital</French>
+		<German>Capital</German>
+		<Italian>Capital</Italian>
+		<Spanish>Capital</Spanish>
+		<Japanese>&#39318;&#37117;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TRAIT_NEARBY_CITY_COMMERCE_CAPITAL</Tag>
-		<English>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 [NUM3:tile:tiles] (doubled in the capital)</English>
-		<French>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 [NUM3:tile:tiles] (doubled in the capital)</French>
-		<German>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 [NUM3:tile:tiles] (doubled in the capital)</German>
-		<Italian>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 [NUM3:tile:tiles] (doubled in the capital)</Italian>
-		<Spanish>[ICON_BULLET]%D1%F2 in each city for each other city of yours within %d3 [NUM3:tile:tiles] (doubled in the capital)</Spanish>
-		<Japanese>[ICON_BULLET]&#21508;&#37117;&#24066;&#12391;&#12289;%d3&#12479;&#12452;&#12523;&#20197;&#20869;&#12395;&#12354;&#12427;&#33258;&#20998;&#12398;&#12411;&#12363;&#12398;&#37117;&#24066;1&#12388;&#12395;&#12388;&#12365;%D1%F2&#65288;&#39318;&#37117;&#12391;&#12399;2&#20493;&#65289;</Japanese>
+		<Tag>TXT_KEY_CITY_CONDITION_FORMER_CAPITAL</Tag>
+		<English>Former Capitals of Other Civilizations</English>
+		<French>Former Capitals of Other Civilizations</French>
+		<German>Former Capitals of Other Civilizations</German>
+		<Italian>Former Capitals of Other Civilizations</Italian>
+		<Spanish>Former Capitals of Other Civilizations</Spanish>
+		<Japanese>&#20182;&#22269;&#12398;&#39318;&#37117;&#12384;&#12387;&#12383;&#37117;&#24066;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_CONDITION_COASTAL</Tag>
+		<English>Coastal Cities</English>
+		<French>Coastal Cities</French>
+		<German>Coastal Cities</German>
+		<Italian>Coastal Cities</Italian>
+		<Spanish>Coastal Cities</Spanish>
+		<Japanese>&#28023;&#12395;&#38754;&#12375;&#12383;&#37117;&#24066;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_CONDITION_FRESH_WATER</Tag>
+		<English>Cities with Fresh Water</English>
+		<French>Cities with Fresh Water</French>
+		<German>Cities with Fresh Water</German>
+		<Italian>Cities with Fresh Water</Italian>
+		<Spanish>Cities with Fresh Water</Spanish>
+		<Japanese>&#28129;&#27700;&#12398;&#12354;&#12427;&#37117;&#24066;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_CONDITION_RIVER</Tag>
+		<English>Cities on a River</English>
+		<French>Cities on a River</French>
+		<German>Cities on a River</German>
+		<Italian>Cities on a River</Italian>
+		<Spanish>Cities on a River</Spanish>
+		<Japanese>&#24029;&#27839;&#12356;&#12398;&#37117;&#24066;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_CONDITION_IN</Tag>
+		<English>[SPACE]in %s1</English>
+		<French>[SPACE]in %s1</French>
+		<German>[SPACE]in %s1</German>
+		<Italian>[SPACE]in %s1</Italian>
+		<Spanish>[SPACE]in %s1</Spanish>
+		<Japanese>[SPACE]&#65288;%s1&#12391;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_CONDITION_IN_ALL</Tag>
+		<English>[SPACE]in Cities That Are All of: %s1</English>
+		<French>[SPACE]in Cities That Are All of: %s1</French>
+		<German>[SPACE]in Cities That Are All of: %s1</German>
+		<Italian>[SPACE]in Cities That Are All of: %s1</Italian>
+		<Spanish>[SPACE]in Cities That Are All of: %s1</Spanish>
+		<Japanese>[SPACE]&#65288;&#27425;&#12398;&#12377;&#12409;&#12390;&#12395;&#24403;&#12390;&#12399;&#12414;&#12427;&#37117;&#24066;&#12391;: %s1&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CITY_TERRAIN_YIELD</Tag>
+		<English>[ICON_BULLET]%s2_Yields for each %s1_Terrain in the city radius%s3</English>
+		<French>[ICON_BULLET]%s2_Yields for each %s1_Terrain in the city radius%s3</French>
+		<German>[ICON_BULLET]%s2_Yields for each %s1_Terrain in the city radius%s3</German>
+		<Italian>[ICON_BULLET]%s2_Yields for each %s1_Terrain in the city radius%s3</Italian>
+		<Spanish>[ICON_BULLET]%s2_Yields for each %s1_Terrain in the city radius%s3</Spanish>
+		<Japanese>[ICON_BULLET]&#37117;&#24066;&#22287;&#12398;%s1_Terrain 1 &#12479;&#12452;&#12523;&#12395;&#12388;&#12365;%s2_Yields%s3</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CITY_BUILDING_PRODUCTION</Tag>
+		<English>[ICON_BULLET]%D2%% production of %s1%s3</English>
+		<French>[ICON_BULLET]%D2%% production of %s1%s3</French>
+		<German>[ICON_BULLET]%D2%% production of %s1%s3</German>
+		<Italian>[ICON_BULLET]%D2%% production of %s1%s3</Italian>
+		<Spanish>[ICON_BULLET]%D2%% production of %s1%s3</Spanish>
+		<Japanese>[ICON_BULLET]%s1&#12398;&#29983;&#29987; %D2%%%s3</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CITY_NEARBY_CITY_COMMERCE</Tag>
+		<English>[ICON_BULLET]%D1%F2 for each other city of yours within %d3 [NUM3:tile:tiles]%s4</English>
+		<French>[ICON_BULLET]%D1%F2 for each other city of yours within %d3 [NUM3:tile:tiles]%s4</French>
+		<German>[ICON_BULLET]%D1%F2 for each other city of yours within %d3 [NUM3:tile:tiles]%s4</German>
+		<Italian>[ICON_BULLET]%D1%F2 for each other city of yours within %d3 [NUM3:tile:tiles]%s4</Italian>
+		<Spanish>[ICON_BULLET]%D1%F2 for each other city of yours within %d3 [NUM3:tile:tiles]%s4</Spanish>
+		<Japanese>[ICON_BULLET]%d3&#12479;&#12452;&#12523;&#20197;&#20869;&#12395;&#12354;&#12427;&#33258;&#20998;&#12398;&#12411;&#12363;&#12398;&#37117;&#24066;1&#12388;&#12395;&#12388;&#12365;%D1%F2%s4</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PER_WORLD_WONDER</Tag>
@@ -1630,15 +1702,6 @@
 		<Italian>[ICON_BULLET]Connects the trade network: </Italian>
 		<Spanish>[ICON_BULLET]Connects the trade network: </Spanish>
 		<Japanese>[ICON_BULLET]&#20132;&#26131;&#32178;&#12434;&#12388;&#12394;&#12368;&#22320;&#24418;: </Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TRAIT_CAPITAL_TERRAIN_YIELD</Tag>
-		<English>[ICON_BULLET]%s2_Yields in the capital for each %s1_Terrain in its city radius</English>
-		<French>[ICON_BULLET]%s2_Yields in the capital for each %s1_Terrain in its city radius</French>
-		<German>[ICON_BULLET]%s2_Yields in the capital for each %s1_Terrain in its city radius</German>
-		<Italian>[ICON_BULLET]%s2_Yields in the capital for each %s1_Terrain in its city radius</Italian>
-		<Spanish>[ICON_BULLET]%s2_Yields in the capital for each %s1_Terrain in its city radius</Spanish>
-		<Japanese>[ICON_BULLET]&#39318;&#37117;&#12398;&#37117;&#24066;&#22287;&#12398;%s1_Terrain 1 &#12479;&#12452;&#12523;&#12395;&#12388;&#12365;&#12289;&#39318;&#37117;&#12391;%s2_Yields</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TURNS_LEFT</Tag>
@@ -2413,15 +2476,6 @@
 		<Italian>[ICON_BULLET]Can build up to %d2 %s1</Italian>
 		<Spanish>[ICON_BULLET]Can build up to %d2 %s1</Spanish>
 		<Japanese>[ICON_BULLET]%s1&#12434;%d2&#12388;&#12414;&#12391;&#24314;&#35373;&#12391;&#12365;&#12427;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TRAIT_FORMER_CAPITAL_BUILDING_PRODUCTION</Tag>
-		<English>[ICON_BULLET]%D2%% production of %s1 in cities that were the capital of another civilization</English>
-		<French>[ICON_BULLET]%D2%% production of %s1 in cities that were the capital of another civilization</French>
-		<German>[ICON_BULLET]%D2%% production of %s1 in cities that were the capital of another civilization</German>
-		<Italian>[ICON_BULLET]%D2%% production of %s1 in cities that were the capital of another civilization</Italian>
-		<Spanish>[ICON_BULLET]%D2%% production of %s1 in cities that were the capital of another civilization</Spanish>
-		<Japanese>[ICON_BULLET]&#20182;&#22269;&#12398;&#39318;&#37117;&#12384;&#12387;&#12383;&#37117;&#24066;&#12391;%s1&#12398;&#29983;&#29987; %D2%%</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_LIBERATION_GREAT_GENERALS</Tag>
