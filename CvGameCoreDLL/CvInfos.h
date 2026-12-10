@@ -1851,6 +1851,7 @@ public:
 	int getNumDisableTraits() const;				// Exposed to Python
 	int getDisableTraits(int i) const;				// Exposed to Python
 	const std::vector<int>& getDisableTraitsVector() const;
+	void addDisableTrait(int iTrait);				// for ForbiddenCivics of the traits, the tag of v1.0 (CvTraitInfo::readPass3)
 	// FreeTraits (added by this mod): the player has the traits while the civic is adopted
 	int getNumFreeTraits() const;				// Exposed to Python
 	int getFreeTraits(int i) const;				// Exposed to Python
@@ -5491,6 +5492,7 @@ public:
 	int getAllCityDefense() const;	// Exposed to Python (added by this mod)
 	int getBombardDefense() const;	// Exposed to Python (added by this mod)
 	int getEspionageDefense() const;	// Exposed to Python (added by this mod)
+	bool isStockEspionageBeforeContact() const;	// Exposed to Python (added by this mod)
 
 	const TCHAR* getShortDescription() const;				// Exposed to Python
 	void setShortDescription(const TCHAR* szVal);			
@@ -5821,6 +5823,7 @@ protected:
 	std::vector<CvString> m_aszConquestReligionBuildingTypes;	// read() keeps the types as strings until readPass3()
 	bool* m_pabNoTechCivic;	// added by this mod, NULL when not set
 	std::vector<CvString> m_aszNoTechCivicTypes;	// read() keeps the types as strings until readPass3() (civics are loaded later)
+	std::vector<CvString> m_aszForbiddenCivicTypes;	// the tag of v1.0: readPass3() adds the trait to DisableTraits of the civics
 	bool* m_pabNoAnarchyCivic;	// added by this mod, NULL when not set
 	std::vector<CvString> m_aszNoAnarchyCivicTypes;	// read() keeps the types as strings until readPass3() (civics are loaded later)
 	std::vector<int> m_aiCivicOptionExtraSlots;	// added by this mod: [civic option], empty when not set
@@ -5910,6 +5913,7 @@ protected:
 	int m_iAllCityDefense;	// added by this mod
 	int m_iBombardDefense;	// added by this mod
 	int m_iEspionageDefense;	// added by this mod
+	bool m_bStockEspionageBeforeContact;	// added by this mod
 	std::vector<int> m_aiBuildingHappinessChange;	// added by this mod: [building class], empty when not set
 	std::vector<int> m_aiBuildingHealthChange;	// added by this mod: [building class], empty when not set
 	std::vector<int> m_aiNationalWonderMaxChange;	// added by this mod: [building class], empty when not set

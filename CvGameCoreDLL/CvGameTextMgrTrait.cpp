@@ -1608,6 +1608,7 @@ void CvGameTextMgr::parseTraitCounterpartEffects(CvWStringBuffer& szHelpString, 
 	}
 
 	appendTraitValueLine(szHelpString, "TXT_KEY_BUILDING_ESPIONAGE_DEFENSE_MOD", kTrait.getEspionageDefense());
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_STOCK_ESPIONAGE_BEFORE_CONTACT", kTrait.isStockEspionageBeforeContact());
 
 	// The world size of the game, also on the screens before a game, where it may not be set yet
 	WorldSizeTypes eWorldSize = GC.getMapINLINE().getWorldSize();

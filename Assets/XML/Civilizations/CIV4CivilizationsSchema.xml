@@ -936,6 +936,11 @@
 	<ElementType name="iCorporationSpreadChange" content="textOnly" dt:type="int"/>
 	<!-- Trait tags: Civics, techs and production types -->
 	<ElementType name="iMaxAnarchy" content="textOnly" dt:type="int"/>
+	<!-- ForbiddenCivics is deprecated in v2 (DisableTraits of the civics, CIV4GameInfoSchema.xml) and will be removed in the
+	     next release -->
+	<ElementType name="ForbiddenCivics" content="eltOnly">
+		<element type="CivicType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="NoTechCivics" content="eltOnly">
 		<element type="CivicType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
@@ -1250,6 +1255,7 @@
 	<ElementType name="bInlandCanals" content="textOnly" dt:type="boolean"/>
 	<!-- Trait tags: Diplomacy and espionage -->
 	<ElementType name="iEspionageDefense" content="textOnly" dt:type="int"/>
+	<ElementType name="bStockEspionageBeforeContact" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bWonderProduction" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bWarPlans" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bHiddenAttitude" content="textOnly" dt:type="boolean"/>
@@ -1675,6 +1681,7 @@
 		<element type="iCorporationSpreadChange" minOccurs="0"/>
 		<!-- Civics, techs and production types -->
 		<element type="iMaxAnarchy" minOccurs="0"/>
+		<element type="ForbiddenCivics" minOccurs="0"/>
 		<element type="NoTechCivics" minOccurs="0"/>
 		<element type="NoAnarchyCivics" minOccurs="0"/>
 		<element type="CivicOptionExtraSlots" minOccurs="0"/>
@@ -1724,6 +1731,7 @@
 		<element type="bInlandCanals" minOccurs="0"/>
 		<!-- Diplomacy and espionage -->
 		<element type="iEspionageDefense" minOccurs="0"/>
+		<element type="bStockEspionageBeforeContact" minOccurs="0"/>
 		<element type="Reveal" minOccurs="0"/>
 		<element type="iAttitudeChange" minOccurs="0"/>
 		<element type="iDenounceAttitudeChange" minOccurs="0"/>

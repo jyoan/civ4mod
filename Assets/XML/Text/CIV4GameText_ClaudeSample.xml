@@ -2170,6 +2170,24 @@
 		<Japanese>&#25506;&#26908;&#12398;&#22577;&#37228;: %s1</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MISC_EXPLORATION_REWARD_KEPT</Tag>
+		<English>[SPACE](kept until your first city: %d1_Research[ICON_RESEARCH])</English>
+		<French>[SPACE](kept until your first city: %d1_Research[ICON_RESEARCH])</French>
+		<German>[SPACE](kept until your first city: %d1_Research[ICON_RESEARCH])</German>
+		<Italian>[SPACE](kept until your first city: %d1_Research[ICON_RESEARCH])</Italian>
+		<Spanish>[SPACE](kept until your first city: %d1_Research[ICON_RESEARCH])</Spanish>
+		<Japanese>&#65288;&#26368;&#21021;&#12398;&#37117;&#24066;&#12434;&#24314;&#12390;&#12427;&#12414;&#12391;&#12398;&#33988;&#12360;: %d1_Research[ICON_RESEARCH]&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_STOCKED_ESPIONAGE</Tag>
+		<English>The %d1_Points[ICON_ESPIONAGE] saved before your first contact can now be used against the civilizations you have met</English>
+		<French>The %d1_Points[ICON_ESPIONAGE] saved before your first contact can now be used against the civilizations you have met</French>
+		<German>The %d1_Points[ICON_ESPIONAGE] saved before your first contact can now be used against the civilizations you have met</German>
+		<Italian>The %d1_Points[ICON_ESPIONAGE] saved before your first contact can now be used against the civilizations you have met</Italian>
+		<Spanish>The %d1_Points[ICON_ESPIONAGE] saved before your first contact can now be used against the civilizations you have met</Spanish>
+		<Japanese>&#25509;&#35302;&#12377;&#12427;&#21069;&#12395;&#33988;&#12360;&#12383;%d1_Points[ICON_ESPIONAGE]&#12434;&#12289;&#20986;&#20250;&#12387;&#12383;&#25991;&#26126;&#12395;&#23550;&#12375;&#12390;&#20351;&#12360;&#12427;&#12424;&#12358;&#12395;&#12394;&#12426;&#12414;&#12375;&#12383;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_REGIONS</Tag>
 		<English>Regions</English>
 		<French>Regions</French>

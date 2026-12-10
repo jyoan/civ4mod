@@ -1,6 +1,6 @@
 # 志向のタグ（外交）
 
-AI の態度・情報の公開・属国・取引・ユニットの贈与（レンドリース）。2026-11-26 に `trait-rules.md` から分けた。
+AI の態度・情報の公開・接触前の諜報・属国・取引・ユニットの贈与（レンドリース）。2026-11-26 に `trait-rules.md` から分けた。
 
 ## `TraitInfo/bHumanCanBeVassal`
 
@@ -55,6 +55,21 @@ AI の態度・情報の公開・属国・取引・ユニットの贈与（レ�
 - テキストは `TXT_KEY_MISC_ATTITUDE_HIDDEN_*`（`CIV4GameText_ClaudeSample.xml`）。
 - 説明文 `TXT_KEY_TRAIT_REVEAL_HIDDEN_ATTITUDE`。
 - Python は `CyPlayer.isRevealHiddenAttitude()`、`CvTraitInfo.isRevealHiddenAttitude()`
+
+## `TraitInfo/bStockEspionageBeforeContact`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-10。どの文明とも接触していない間の諜報（宮殿・建物などの商業と、志向の `ExplorationRewards`）を貯めておき、最初の接触の次の `doTurn` で、出会った文明に比重で分ける。志向がなければ BtS のまま、接触前の分は失われる。
+- 最初は `GlobalDefinesAlt.xml` の全文明共通のルールとして作ったが、「共通のゲームの仕様は変えない」というユーザーの指示で志向のタグにした。
+- `CvPlayer::receiveEspionage`（接触していて分けたか、貯めたら true）・`divideEspionage`（BtS の `doEspionagePoints` のループ）・`doEspionagePoints`。どれかの志向が持っていれば有効（`hasTraitFlag`）。
+- 「出会った」は、生きている別のチームに 1 つでも会っていること（`isHasMet`）。会ったチームがすべて滅びると、また貯める。
+- 貯めた後で志向を失っても、貯めた分は次の接触で配られる。
+- 諜報のスライダーは、BtS のまま接触するまで動かせない（`CvPlayer::isCommerceFlexible`）。
+- 金は国庫、研究は `changeOverflowResearch` に入るので、都市や接触がなくても元から失われない（志向は要らない）。
+- 人間には、分けたときに `TXT_KEY_MISC_STOCKED_ESPIONAGE`。説明文 `TXT_KEY_TRAIT_STOCK_ESPIONAGE_BEFORE_CONTACT`。
+- セーブは `CvPlayer::m_iStockedEspionage`（`uiFlag` 27）。
+- Python: `CvTraitInfo.isStockEspionageBeforeContact()`、貯めている量は `CyPlayer.getStockedEspionage()`。
+- 使う志向の予定（civ-design）: スターリンの志向と、接触が遅いハワイの志向
 
 ## `TraitInfo/Deals`（`bBuyCities`・`iCityValueModifier`・`iGoldLimitModifier`・`iGoldValueModifier`）
 

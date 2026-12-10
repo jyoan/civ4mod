@@ -542,6 +542,8 @@ public:
 	void lendLease(PlayerTypes eTarget, int iUnitID);	// added by this mod: LendLease of the traits
 	void changeLendLeaseAttitude(PlayerTypes eTarget);	// added by this mod: LendLease of the traits
 	void receiveResearch(int iResearch);			// added by this mod: research for the current tech, or the overflow
+	bool receiveEspionage(int iPoints);				// added by this mod: espionage points for the teams the player has met, or kept until then (traits). False if they are lost
+	int getStockedEspionage() const;				// Exposed to Python: the points kept before the first contact (added by this mod)
 	void ignoreEvent(int iEventTriggeredId);		// Exposed to Python: bIgnoreEvents of the traits (added by this mod)
 	bool isNoCultureFlip() const;					// Exposed to Python: bNoCultureFlip or bNoRevoltAndNoCultureFlip of the traits
 	bool isNoRevoltAndNoCultureFlip() const;		// Exposed to Python
@@ -1660,6 +1662,7 @@ protected:
 	VoteTypes m_eCrusadeVote;
 	int m_iCrusadeTurns;
 	int m_iCrusadeCooldown;
+	int m_iStockedEspionage;				// espionage points kept until the first contact (bStockEspionageBeforeContact of the traits, added by this mod)
 	bool m_abCrusader[MAX_PLAYERS];
 	int* m_paiBuildingClassCount;
 	int* m_paiBuildingClassMaking;
@@ -1721,6 +1724,7 @@ protected:
 	void doGold();
 	void doResearch();
 	void doEspionagePoints();
+	bool divideEspionage(int iPoints);	// added by this mod
 	void doWarnings();
 	void doEvents();
 

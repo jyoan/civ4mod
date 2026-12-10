@@ -68,11 +68,12 @@
 - 書けるのは同じ区分で、ファイル内で先に書かれた社会制度だけ。
 - **置換先を採用できるときだけ**元が消える（`CvPlayer::isCivicReplaced`）ので、置換先の技術がまだなら元を採用できる。
 - 元を採用中に置換先が採用できるようになると、次のターンに無政府状態なしで切り替わる（`verifyCivics`）。
-- 初期の社会制度は、技術のいらない置換先があればそれから始まる（`getInitialCivic`）。
+- 初期の社会制度は、技術のいらない置換先があればそれから始まる（`getInitialCivic`。置換先が志向の `DisableTraits` で採用できないときは元から。2026-12-10）。
 - 建物の前提（`PrereqAndCivics`・`PrereqOrCivics`）、志向の条件、イベント、投票の前提では、置換先を元として数える（`isCivicOrReplacing`）。
 - 効果は引き継がないので、置換先に複製して書く。
 - AI の好みの社会制度と、国連で強制される社会制度は元のまま。
-- 画面・技術ツリー・技術の説明は `canDoCivicByTraits` で絞る。
+- 技術ツリー・技術の説明は `canDoCivicByTraits`、社会制度の画面は `CvCivicsScreen.isCivicShown` で絞る。
+- 置換先が志向の `DisableTraits` で採用できないときは、どの画面でも置換先を出さず、元を出す（2026-12-10、ユーザーの指摘。それまでは、社会制度の画面に両方が出て、技術ツリー・技術の説明にはどちらも出なかった）。
 - 技術ツリーは永続画面なので、志向の組み合わせが変わると開いたときに作り直す（`CvTechChooser.getTraitKey`）。
 - これは固有ユニット・固有建造物・固有の施設のアイコンにも効く。
 - 説明文は `TXT_KEY_TRAIT_UNIQUE_CIVIC`・`TXT_KEY_TRAIT_UNIQUE_CIVIC_REPLACES`・`TXT_KEY_CIVIC_REPLACES`
@@ -294,13 +295,14 @@
 - ファイル: `CIV4CivicInfos.xml`
 - 2026-12-08。それまでの志向の `ForbiddenCivics` を、禁止される側に書く形にした（諜報任務の `DisableTraits` と同じ形。`PrereqOrTraits` と対になる）。
 - `<TraitType>` を何個でも書ける。どれかの志向を持つプレイヤーは、その社会制度を採用できない（ex 氏の CivGoldEmpires の機巧志向「奴隷制採用不可」。ある区分を 1 つに固定するなら、その区分のほかの社会制度にすべて書く）。
-- `CvPlayer::canDoCivics`（`PrereqOrTraits` の後）で判定し、社会制度の画面では採用できない社会制度として出る。技術の一覧の `canDoCivicByTraits` も同じ。
+- `CvPlayer::canDoCivics`（`PrereqOrTraits` の後）で判定し、社会制度の画面では採用できない社会制度として出る。ただし、ほかの社会制度を置き換えるもの（`ReplacedCivic`）は出さず、元の社会制度が出る（2026-12-10）。技術の一覧（`canDoCivicByTraits`）には、どちらも出さない。
 - 技術を得たときの採用のポップアップは出ない（`canRevolution` の修正。`misc.md` の「BtS 本体の修正」）。
 - ゲームの途中でその志向を得たときは、BtS の `verifyCivics` がターンの初めに、その区分で採用できる最初の社会制度に無政府期間なしで変える（採用できるものがなければそのまま）。
 - 初期の社会制度は止めない。
 - 説明文: 社会制度に `TXT_KEY_CIVIC_DISABLE_TRAITS`（「次の志向を持つと採用できない: 検証用志向（遊牧）」。ペディアではすべての志向、ゲーム中は自分の志向だけ）、志向に `TXT_KEY_TRAIT_DISABLED_CIVICS`（「採用できない社会制度: 検証用社会制度（鎖国）」。社会制度の一覧から作る）。
 - 志向は社会制度より先に読み込まれるので `read` で番号に変える。キャッシュの `uiFlag` 11。
 - 判定は `CvPlayer::hasDisableTrait`（作業・諜報任務と共通）。
+- **v1.0 の志向の `ForbiddenCivics`** は、v2 では読めるが非推奨（2026-12-10）。志向の `readPass3` で、書かれた社会制度の `DisableTraits` にその志向を足す（`CvCivicInfo::addDisableTrait`。キャッシュには入らない）。志向ごとに xml.log に `Deprecated tag: ForbiddenCivics of ...` の行が出る。次の版で削除する。
 - Python は `CvCivicInfo.getNumDisableTraits()` / `getDisableTraits(i)`
 
 ### `TechInfo/DisableTraits`

@@ -451,6 +451,7 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	m_eCrusadeVote = NO_VOTE;	// added by this mod
 	m_iCrusadeTurns = 0;
 	m_iCrusadeCooldown = 0;
+	m_iStockedEspionage = 0;	// added by this mod
 	m_iRevolutionAnarchyTurns = 0;
 	m_iAnarchyTurnsSpent = 0;
 	m_iNumUnitsKilled = 0;
@@ -15387,32 +15388,75 @@ void CvPlayer::doResearch()
 
 void CvPlayer::doEspionagePoints()
 {
+	// The points kept before the first contact (added by this mod)
+	if (m_iStockedEspionage > 0 && divideEspionage(m_iStockedEspionage))
+	{
+		if (isHuman())
+		{
+			gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MISC_STOCKED_ESPIONAGE", m_iStockedEspionage), NULL, MESSAGE_TYPE_MINOR_EVENT);
+		}
+		m_iStockedEspionage = 0;
+	}
+
 	if (getCommerceRate(COMMERCE_ESPIONAGE) > 0)
 	{
-		GET_TEAM(getTeam()).changeEspionagePointsEver(getCommerceRate(COMMERCE_ESPIONAGE));
+		receiveEspionage(getCommerceRate(COMMERCE_ESPIONAGE));	// changed by this mod: the loop of BtS is in divideEspionage
+	}	
+}
 
-		int iSpending = 0;
+// Added by this mod: the espionage points of the turn (the commerce, ExplorationRewards of the traits). Without contact they
+// are lost as in BtS (returns false), or kept until the player has met a team with bStockEspionageBeforeContact of the traits
+bool CvPlayer::receiveEspionage(int iPoints)
+{
+	GET_TEAM(getTeam()).changeEspionagePointsEver(iPoints);
 
-		// Divide up Espionage between Teams
-		for (int iLoop = 0; iLoop < MAX_CIV_TEAMS; iLoop++)
+	if (divideEspionage(iPoints))
+	{
+		return true;
+	}
+
+	if (hasTraitFlag(&CvTraitInfo::isStockEspionageBeforeContact))
+	{
+		m_iStockedEspionage += iPoints;
+		return true;
+	}
+
+	return false;
+}
+
+int CvPlayer::getStockedEspionage() const
+{
+	return m_iStockedEspionage;
+}
+
+// Divide up Espionage between Teams: the loop of BtS for any number of points (added by this mod). False if the player has met
+// no living team: nothing is given
+bool CvPlayer::divideEspionage(int iPoints)
+{
+	bool bMet = false;
+
+	for (int iLoop = 0; iLoop < MAX_CIV_TEAMS; iLoop++)
+	{
+		if (getTeam() != iLoop)
 		{
-			if (getTeam() != iLoop)
+			if (GET_TEAM((TeamTypes)iLoop).isAlive())
 			{
-				if (GET_TEAM((TeamTypes)iLoop).isAlive())
+				if (GET_TEAM(getTeam()).isHasMet((TeamTypes)iLoop))
 				{
-					if (GET_TEAM(getTeam()).isHasMet((TeamTypes)iLoop))
-					{
-						iSpending = getEspionageSpending((TeamTypes)iLoop);
+					int iSpending = getEspionageSpending((TeamTypes)iLoop, iPoints);
 
-						if (iSpending > 0)
-						{
-							GET_TEAM(getTeam()).changeEspionagePointsAgainstTeam((TeamTypes)iLoop, iSpending);
-						}
+					if (iSpending > 0)
+					{
+						GET_TEAM(getTeam()).changeEspionagePointsAgainstTeam((TeamTypes)iLoop, iSpending);
 					}
+
+					bMet = true;
 				}
 			}
 		}
-	}	
+	}
+
+	return bMet;
 }
 
 int CvPlayer::getEspionageSpending(TeamTypes eAgainstTeam, int iTotalPoints) const
@@ -19109,6 +19153,12 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	{
 		pStream->Read(&m_iCrusadeCooldown);
 	}
+
+	// bStockEspionageBeforeContact of the traits (uiFlag 27). Older saves: none (reset)
+	if (uiFlag > 26)
+	{
+		pStream->Read(&m_iStockedEspionage);
+	}
 }
 
 //
@@ -19119,7 +19169,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 26;	// 26: m_iCrusadeCooldown. 25: the crusade (m_eCrusadeVote, m_iCrusadeTurns, m_abCrusader). 24: the excommunication (m_eExcommunicationReligion...). 23: m_paiUnitClassTrained. 22: m_aiLiberationAttitude. 21: m_bFoundingOverlordDone, m_eFoundingOverlord, m_iIndependenceState, m_iIndependenceWarTurn and m_iLastTributeDemandTurn. 20: m_aiAttitudeCombatCount. 19: m_paiTraitCounter. 18: m_bFoundingVassalDone, m_bFoundingVassal and m_eAIHandicap. 17: m_aiExploredPlotCount and m_aiExplorationRemainder. 16: the civic slots after slot 0 (m_paeCivics). 2: FEAT_GLOBAL_SPELL, 3: m_paiFreeTraitCount, 4: m_paiConditionalTraitCount, 5: m_paiBuildingClassExtraCommerce, 6: m_iPeaceAngerTimes100, 7: m_iNumUnitsKilled and m_iNumCitiesConquered, 8: m_paiSpecialistTypeExtraCommerce, 9: m_iRevolutionAnarchyTurns and m_iAnarchyTurnsSpent, 10: m_paiLearnedUnit and m_paiLearnedBuilding, 11: m_abCityConqueredBy, 12: m_paiTraitTurns, 13: m_eLastConqueror, 14: m_iRandomBasicTraitTurn and m_paiRandomBasicTrait, 15: m_abFriendlyTraitGainedFrom (added by this mod)
+	uint uiFlag = 27;	// 27: m_iStockedEspionage. 26: m_iCrusadeCooldown. 25: the crusade (m_eCrusadeVote, m_iCrusadeTurns, m_abCrusader). 24: the excommunication (m_eExcommunicationReligion...). 23: m_paiUnitClassTrained. 22: m_aiLiberationAttitude. 21: m_bFoundingOverlordDone, m_eFoundingOverlord, m_iIndependenceState, m_iIndependenceWarTurn and m_iLastTributeDemandTurn. 20: m_aiAttitudeCombatCount. 19: m_paiTraitCounter. 18: m_bFoundingVassalDone, m_bFoundingVassal and m_eAIHandicap. 17: m_aiExploredPlotCount and m_aiExplorationRemainder. 16: the civic slots after slot 0 (m_paeCivics). 2: FEAT_GLOBAL_SPELL, 3: m_paiFreeTraitCount, 4: m_paiConditionalTraitCount, 5: m_paiBuildingClassExtraCommerce, 6: m_iPeaceAngerTimes100, 7: m_iNumUnitsKilled and m_iNumCitiesConquered, 8: m_paiSpecialistTypeExtraCommerce, 9: m_iRevolutionAnarchyTurns and m_iAnarchyTurnsSpent, 10: m_paiLearnedUnit and m_paiLearnedBuilding, 11: m_abCityConqueredBy, 12: m_paiTraitTurns, 13: m_eLastConqueror, 14: m_iRandomBasicTraitTurn and m_paiRandomBasicTrait, 15: m_abFriendlyTraitGainedFrom (added by this mod)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iStartingX);
@@ -19584,6 +19634,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	pStream->Write(m_iCrusadeTurns);
 	pStream->Write(MAX_PLAYERS, m_abCrusader);
 	pStream->Write(m_iCrusadeCooldown);	// uiFlag 26 (added by this mod)
+	pStream->Write(m_iStockedEspionage);	// uiFlag 27 (added by this mod)
 }
 
 void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThreshold, bool bIncrementExperience, int iX, int iY)

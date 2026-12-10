@@ -54,8 +54,10 @@ A node with four tags.
 | `EXPLORE_PLOT_OVERSEAS_NEW_WORLD` | Overseas land in the New World. |
 
 - Home comes first. If the capital is in the New World, that region is your home (it happens easily with a civilization that starts at sea). The kind is decided when the tile is revealed.
-- The rewards: gold goes to the treasury. Research goes to the technology that is researched (if none, to the overflow research; the research modifier is applied when it is used, so the value is divided by it when it is put in). Culture goes to the capital (lost if there is no capital). Espionage is divided among the other players by the usual weights.
-- A human player gets one message, "Exploration reward: +3 gold".
+- The rewards: gold goes to the treasury. Research goes to the technology that is researched (if none, to the overflow research; the research modifier is applied when it is used, so the value is divided by it when it is put in). Culture goes to the capital. Espionage is divided among the other players by the usual weights (with the option No Espionage it becomes culture).
+- The rewards before the first city are not lost. Research is kept and is used when the first city is founded. Culture is carried until there is a capital (in v1.0 the culture without a capital was lost).
+- Espionage before the first contact with another civilization is lost, as the espionage of the original game, and is not in the message. With `bStockEspionageBeforeContact` of the traits it is kept until the first contact (see [trait-diplomacy.md](trait-diplomacy.md)).
+- A human player gets one message, "Exploration reward: +3 gold". Before the first city it also shows how much research is kept.
 - **Not counted:** before the game starts (the view at the start), tiles from another team (a map trade, merging by a permanent alliance, independence of a colony), terrain only (`bMapVisible` of a technology, the view bought in Advanced Start), and a player in Advanced Start.
 - A map from a tribal village and the growth of the borders are counted (the growth of the borders happens during the turn change, so it counts in the next turn).
 - The counters are kept for all players, whatever their traits, and are saved.

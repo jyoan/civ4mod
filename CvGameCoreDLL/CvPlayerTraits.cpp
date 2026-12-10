@@ -2004,7 +2004,8 @@ bool CvPlayer::canDoCivicByTraits(CivicTypes eCivic) const
 
 	for (iI = 0; iI < GC.getNumCivicInfos(); iI++)
 	{
-		if (GC.getCivicInfo((CivicTypes)iI).getReplacedCivic() == eCivic && hasPrereqOrTrait(GC.getCivicInfo((CivicTypes)iI).getPrereqOrTraitsVector()))
+		// As isCivicReplaced: a replacement that a trait forbids (DisableTraits) leaves the replaced civic
+		if (GC.getCivicInfo((CivicTypes)iI).getReplacedCivic() == eCivic && canDoCivicByTraits((CivicTypes)iI))
 		{
 			return false;
 		}
@@ -2042,7 +2043,8 @@ CivicTypes CvPlayer::getInitialCivic(CivicOptionTypes eCivicOption) const
 
 	for (iI = 0; iI < GC.getNumCivicInfos(); iI++)
 	{
-		if (GC.getCivicInfo((CivicTypes)iI).getReplacedCivic() == eCivic && GC.getCivicInfo((CivicTypes)iI).getTechPrereq() == NO_TECH && hasPrereqOrTrait(GC.getCivicInfo((CivicTypes)iI).getPrereqOrTraitsVector()))
+		const CvCivicInfo& kCivic = GC.getCivicInfo((CivicTypes)iI);
+		if (kCivic.getReplacedCivic() == eCivic && kCivic.getTechPrereq() == NO_TECH && hasPrereqOrTrait(kCivic.getPrereqOrTraitsVector()) && !hasDisableTrait(kCivic.getDisableTraitsVector()))
 		{
 			eCivic = (CivicTypes)iI;
 		}
@@ -5136,16 +5138,18 @@ void CvPlayer::onPlotExplored(const CvPlot* pPlot)
 // ExplorationRewards of the traits (added by this mod): at the end of the turn of this player (the start of doTurn), each
 // plot revealed during the turn gives the sum of iPercent of its kind and the commerce in 1/100. What is less than 1 is
 // carried to the next turn. Gold to the treasury, research to the current research (to the overflow without one), culture
-// to the capital, espionage divided among the teams by the espionage weights. Then the counts start again from 0
+// to the capital (carried whole until there is one), espionage divided among the teams by the espionage weights (before the
+// first contact see receiveEspionage). Then the counts start again from 0
 void CvPlayer::doExplorationRewards()
 {
 	CvWString szRewards;
 	CvWString szTemp;
-	CvCity* pCapital;
+	CvCity* pCapital = getCapitalCity();
+	bool bNoEspionage = GC.getGameINLINE().isOption(GAMEOPTION_NO_ESPIONAGE);
 	int aiReward[NUM_COMMERCE_TYPES];
 	int iPercent;
 	int iTotal;
-	int iSpending;
+	int iReward;
 	int iI;
 	int iJ;
 
@@ -5165,7 +5169,14 @@ void CvPlayer::doExplorationRewards()
 			}
 
 			iTotal = m_aiExploredPlotCount[iI] * iPercent + m_aiExplorationRemainder[iI * NUM_COMMERCE_TYPES + iJ];
-			aiReward[iJ] += iTotal / 100;
+			// Without espionage it is culture, as the commerce of BtS (CvPlayer::getCommerceRate)
+			iReward = ((bNoEspionage && iJ == COMMERCE_ESPIONAGE) ? COMMERCE_CULTURE : iJ);
+			if (iReward == COMMERCE_CULTURE && pCapital == NULL)
+			{
+				m_aiExplorationRemainder[iI * NUM_COMMERCE_TYPES + iJ] = iTotal;
+				continue;
+			}
+			aiReward[iReward] += iTotal / 100;
 			m_aiExplorationRemainder[iI * NUM_COMMERCE_TYPES + iJ] = iTotal % 100;
 		}
 	}
@@ -5187,31 +5198,12 @@ void CvPlayer::doExplorationRewards()
 
 	if (aiReward[COMMERCE_CULTURE] > 0)
 	{
-		pCapital = getCapitalCity();
-		if (pCapital != NULL)
-		{
-			pCapital->changeCulture(getID(), aiReward[COMMERCE_CULTURE], true, true);
-		}
-		else
-		{
-			aiReward[COMMERCE_CULTURE] = 0;
-		}
+		pCapital->changeCulture(getID(), aiReward[COMMERCE_CULTURE], true, true);
 	}
 
-	if (aiReward[COMMERCE_ESPIONAGE] > 0)
+	if (aiReward[COMMERCE_ESPIONAGE] > 0 && !receiveEspionage(aiReward[COMMERCE_ESPIONAGE]))
 	{
-		GET_TEAM(getTeam()).changeEspionagePointsEver(aiReward[COMMERCE_ESPIONAGE]);
-		for (iI = 0; iI < MAX_CIV_TEAMS; iI++)
-		{
-			if (iI != getTeam() && GET_TEAM((TeamTypes)iI).isAlive() && GET_TEAM(getTeam()).isHasMet((TeamTypes)iI))
-			{
-				iSpending = getEspionageSpending((TeamTypes)iI, aiReward[COMMERCE_ESPIONAGE]);
-				if (iSpending > 0)
-				{
-					GET_TEAM(getTeam()).changeEspionagePointsAgainstTeam((TeamTypes)iI, iSpending);
-				}
-			}
-		}
+		aiReward[COMMERCE_ESPIONAGE] = 0;	// lost: not in the message
 	}
 
 	// One message for the turn
@@ -5228,7 +5220,13 @@ void CvPlayer::doExplorationRewards()
 
 		if (!szRewards.empty())
 		{
-			gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MISC_EXPLORATION_REWARD", szRewards.GetCString()), NULL, MESSAGE_TYPE_MINOR_EVENT);
+			szTemp = gDLL->getText("TXT_KEY_MISC_EXPLORATION_REWARD", szRewards.GetCString());
+			// Before the first city the screen shows neither the research nor the overflow: say how much is kept
+			if (aiReward[COMMERCE_RESEARCH] > 0 && !isFoundedFirstCity() && getOverflowResearch() > 0)
+			{
+				szTemp += gDLL->getText("TXT_KEY_MISC_EXPLORATION_REWARD_KEPT", getOverflowResearch());
+			}
+			gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szTemp, NULL, MESSAGE_TYPE_MINOR_EVENT);
 		}
 	}
 }

@@ -3176,6 +3176,11 @@ int CyPlayer::getExploredPlotCount(int /*ExplorePlotTypes*/ eExplorePlot)
 	return m_pPlayer ? m_pPlayer->getExploredPlotCount((ExplorePlotTypes)eExplorePlot) : 0;
 }
 
+int CyPlayer::getStockedEspionage()
+{
+	return m_pPlayer ? m_pPlayer->getStockedEspionage() : 0;
+}
+
 int CyPlayer::getCivicSlot(int /*CivicOptionTypes*/ eCivicOption, int iSlot)
 {
 	if (m_pPlayer == NULL || eCivicOption < 0 || eCivicOption >= GC.getNumCivicOptionInfos() || iSlot < 0 || iSlot >= MAX_CIVIC_SLOTS)

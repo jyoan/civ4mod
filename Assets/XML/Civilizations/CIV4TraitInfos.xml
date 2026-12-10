@@ -132,6 +132,8 @@
 			<Type>TRAIT_MARITIME</Type>
 			<Description>TXT_KEY_TRAIT_MARITIME</Description>
 			<ShortDescription>TXT_KEY_TRAIT_MARITIME_SHORT</ShortDescription>
+			<bBasicTrait>1</bBasicTrait>
+			<iCoastalTradeRoutes>1</iCoastalTradeRoutes>
 			<FreePromotionSets>
 				<FreePromotionSet>
 					<FreePromotions>
@@ -1383,6 +1385,24 @@
 			<Type>TRAIT_TEST_SEA</Type>
 			<Description>TXT_KEY_TRAIT_TEST_SEA</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TEST_SEA_SHORT</ShortDescription>
+			<bStockEspionageBeforeContact>1</bStockEspionageBeforeContact>
+			<ExplorationRewards>
+				<ExplorationReward>
+					<ExplorePlotType>EXPLORE_PLOT_WATER</ExplorePlotType>
+					<CommerceType>COMMERCE_RESEARCH</CommerceType>
+					<iPercent>100</iPercent>
+				</ExplorationReward>
+				<ExplorationReward>
+					<ExplorePlotType>EXPLORE_PLOT_WATER</ExplorePlotType>
+					<CommerceType>COMMERCE_ESPIONAGE</CommerceType>
+					<iPercent>50</iPercent>
+				</ExplorationReward>
+				<ExplorationReward>
+					<ExplorePlotType>EXPLORE_PLOT_WATER</ExplorePlotType>
+					<CommerceType>COMMERCE_CULTURE</CommerceType>
+					<iPercent>25</iPercent>
+				</ExplorationReward>
+			</ExplorationRewards>
 			<StartBias>
 				<SeaStart>
 					<ShipUnitClass>UNITCLASS_GALLEON</ShipUnitClass>
@@ -1725,6 +1745,9 @@
 				</CommerceChanges>
 				<bDoubleInCapital>1</bDoubleInCapital>
 			</NearbyCityCommerce>
+			<ForbiddenCivics>
+				<CivicType>CIVIC_TEST_SAKOKU</CivicType>
+			</ForbiddenCivics>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_TEST_CITY_CONDITIONS</Type>

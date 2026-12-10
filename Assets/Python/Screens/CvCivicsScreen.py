@@ -257,7 +257,8 @@ class CvCivicsScreen:
 					
 							
 	# Added by this mod: civics that need a trait (PrereqOrTraits) the player does not have, or that another civic
-	# replaces for the player (ReplacedCivic), are not listed.
+	# replaces for the player (ReplacedCivic), are not listed. Nor is a civic that replaces another one while a trait
+	# forbids it (DisableTraits): the player has the replaced civic in its place.
 	# The civic the player has now is always listed.
 	def isCivicShown(self, iCivic):
 		info = gc.getCivicInfo(iCivic)
@@ -266,6 +267,10 @@ class CvCivicsScreen:
 		activePlayer = gc.getPlayer(self.iActivePlayer)
 		if activePlayer.isCivicReplaced(iCivic):
 			return False
+		if info.getReplacedCivic() != -1:
+			for i in range(info.getNumDisableTraits()):
+				if activePlayer.hasTrait(info.getDisableTraits(i)):
+					return False
 		if info.getNumPrereqOrTraits() == 0:
 			return True
 		for i in range(info.getNumPrereqOrTraits()):

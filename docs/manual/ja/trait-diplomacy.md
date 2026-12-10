@@ -1,6 +1,6 @@
 # 志向のタグ: 外交
 
-この Mod が `CIV4TraitInfos.xml` の `TraitInfo` に追加したタグのうち、AI の態度・ほかの文明の情報・属国・取引・ユニットの貸与に関するものです（スキーマは `CIV4CivilizationsSchema.xml`）。タグはすべて省略でき、書かなければ 0・false・空のリストになります。タグはスキーマの順に書きます。志向の章に共通のルール（すべての志向の値が合計される）は `trait-economy.md` と同じです。
+この Mod が `CIV4TraitInfos.xml` の `TraitInfo` に追加したタグのうち、AI の態度・ほかの文明の情報・接触前の諜報・属国・取引・ユニットの貸与に関するものです（スキーマは `CIV4CivilizationsSchema.xml`）。タグはすべて省略でき、書かなければ 0・false・空のリストになります。タグはスキーマの順に書きます。志向の章に共通のルール（すべての志向の値が合計される）は `trait-economy.md` と同じです。
 
 外交に関するほかのタグは別の章にあります。`iAttitudeChange` と `PeaceAnger` は `trait-rules.md`、`Reveal/Bonuses` は `trait-territory.md`、取引の能力（`bTechTrading` など）は `trait-rules.md` のノード `Abilities`、スパイは `espionage.md` です。
 
@@ -45,6 +45,18 @@
 	<bHiddenAttitude>1</bHiddenAttitude>
 </Reveal>
 ```
+
+## 諜報
+
+### TraitInfo/bStockEspionageBeforeContact
+
+- 値: boolean。v2 で追加しました。
+- ほかの文明と接触する前に出た諜報ポイント（宮殿・建物、志向の `ExplorationRewards`）を貯めておきます。最初の接触の次のターンに、出会った文明に対するポイントとして、いつもの比重で分けます。元のゲームでは、接触前の分は失われます。
+- 会った文明がすべて滅びると、次の接触まで、また貯めます。
+- 諜報のスライダーは、元のゲームと同じで、接触するまで動かせません。
+- 金と研究は、元のゲームでも、接触や都市の前に失われることはありません。
+- 人間には、貯めた分を使えるようになったときにメッセージが出ます。志向の説明文に 1 行出ます。
+- Python: `CvTraitInfo.isStockEspionageBeforeContact()`、貯めている量は `CyPlayer.getStockedEspionage()`。
 
 ## AI の態度
 

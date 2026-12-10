@@ -1,6 +1,6 @@
 # Trait tags: diplomacy
 
-Tags this mod adds to `TraitInfo` in `CIV4TraitInfos.xml` (the schema is `CIV4CivilizationsSchema.xml`) about the attitude of the AI, information about other civilizations, vassals, trade and lending units. Every tag is optional and a tag you leave out is 0, false, or an empty list. Write the tags in the order of the schema. The common rules of the trait chapters (the values of all the traits are added up) are the same as in `trait-economy.md`.
+Tags this mod adds to `TraitInfo` in `CIV4TraitInfos.xml` (the schema is `CIV4CivilizationsSchema.xml`) about the attitude of the AI, information about other civilizations, espionage before the first contact, vassals, trade and lending units. Every tag is optional and a tag you leave out is 0, false, or an empty list. Write the tags in the order of the schema. The common rules of the trait chapters (the values of all the traits are added up) are the same as in `trait-economy.md`.
 
 Other diplomacy tags are in other chapters: `iAttitudeChange` and `PeaceAnger` in `trait-rules.md`, `Reveal/Bonuses` in `trait-territory.md`, the trade abilities (`bTechTrading` and so on) in the node `Abilities` of `trait-rules.md`, and espionage in `espionage.md`.
 
@@ -45,6 +45,18 @@ A node with three tags that show the inside of other civilizations in the toolti
 	<bHiddenAttitude>1</bHiddenAttitude>
 </Reveal>
 ```
+
+## Espionage
+
+### TraitInfo/bStockEspionageBeforeContact
+
+- Value: boolean. New in v2.
+- The espionage points that the player makes before it has met another civilization (the palace, buildings, `ExplorationRewards` of the traits) are kept. On the turn after the first contact they are divided among the civilizations it has met, by the usual weights. In the original game the points from before the contact are lost.
+- If all the civilizations it has met are destroyed, the points are kept again until the next contact.
+- The espionage slider cannot be moved before the first contact, as in the original game.
+- Gold and research are not lost before the first contact or the first city, also in the original game.
+- A human player gets a message when the points can be used. The text of the trait shows a line.
+- Python: `CvTraitInfo.isStockEspionageBeforeContact()`, and `CyPlayer.getStockedEspionage()` for the points that are kept.
 
 ## Attitude of the AI
 

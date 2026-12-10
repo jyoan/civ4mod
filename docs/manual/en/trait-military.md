@@ -305,7 +305,7 @@ A trait can give the player other traits during the game. The gained trait is no
 ### TraitInfo/bBasicTrait
 
 - Value: boolean.
-- Marks a basic trait. The 11 leader traits of the base game (Aggressive, Protective, Charismatic, Imperialistic, Financial, Organized, Creative, Industrious, Philosophical, Expansive, Spiritual) have `1`. Do not write it for the Seafaring trait or for unique traits of civilizations and leaders.
+- Marks a basic trait. The 11 leader traits of the base game (Aggressive, Protective, Charismatic, Imperialistic, Financial, Organized, Creative, Industrious, Philosophical, Expansive, Spiritual) and the Maritime trait ([misc.md](misc.md)) have `1`. Do not write it for unique traits of civilizations and leaders.
 
 ### TraitInfo/TraitGain/bOnCapitalCapture, bOnElimination
 

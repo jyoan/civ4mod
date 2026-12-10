@@ -8804,6 +8804,24 @@ const std::vector<int>& CvCivicInfo::getDisableTraitsVector() const
 	return m_aiDisableTraits;
 }
 
+void CvCivicInfo::addDisableTrait(int iTrait)
+{
+	int iI;
+
+	for (iI = 0; iI < getNumDisableTraits(); iI++)
+	{
+		if (m_aiDisableTraits[iI] == iTrait)
+		{
+			return;
+		}
+	}
+
+	if (iTrait > -1)
+	{
+		m_aiDisableTraits.push_back(iTrait);
+	}
+}
+
 int CvCivicInfo::getNumFreeTraits() const
 {
 	return (int)m_aiFreeTraits.size();
