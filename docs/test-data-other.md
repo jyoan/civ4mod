@@ -70,6 +70,11 @@
 - 2026-12-10。複製元: 検証用社会制度（都市の条件）（前提の志向も区分も同じ。アイコンは官僚制）
 - 採用している間は `FreeTraits` で `TRAIT_TEST_CITY_CONDITIONS` を得る（`docs/test-data.md`）。
 
+## `CIVIC_TEST_MORE_CITY_EFFECTS`（検証用社会制度（都市の効果の追加））
+
+- 2026-12-10。複製元: 検証用社会制度（都市の条件の追加）（前提の志向も区分も同じ。アイコンは国民国家）
+- 採用している間は `FreeTraits` で `TRAIT_TEST_MORE_CITY_EFFECTS` を得る（`docs/test-data.md`）。
+
 ## `BUILDING_TEST` / `BUILDINGCLASS_TEST`（検証用建物）
 
 - 複製元: 兵舎

@@ -1803,4 +1803,31 @@
 		<Spanish>Test Civic (More City Conditions)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#37117;&#24066;&#12398;&#26465;&#20214;&#12398;&#36861;&#21152;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_MORE_CITY_EFFECTS</Tag>
+		<English>Test Trait (More City Effects)</English>
+		<French>Test Trait (More City Effects)</French>
+		<German>Test Trait (More City Effects)</German>
+		<Italian>Test Trait (More City Effects)</Italian>
+		<Spanish>Test Trait (More City Effects)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#37117;&#24066;&#12398;&#21177;&#26524;&#12398;&#36861;&#21152;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_MORE_CITY_EFFECTS_SHORT</Tag>
+		<English>Eff</English>
+		<French>Eff</French>
+		<German>Eff</German>
+		<Italian>Eff</Italian>
+		<Spanish>Eff</Spanish>
+		<Japanese>&#21177;&#26524;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_MORE_CITY_EFFECTS</Tag>
+		<English>Test Civic (More City Effects)</English>
+		<French>Test Civic (More City Effects)</French>
+		<German>Test Civic (More City Effects)</German>
+		<Italian>Test Civic (More City Effects)</Italian>
+		<Spanish>Test Civic (More City Effects)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#37117;&#24066;&#12398;&#21177;&#26524;&#12398;&#36861;&#21152;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

@@ -1023,8 +1023,9 @@ void CvCity::doTurn()
 	// VicinityBonusYieldChanges of buildings (added by this mod): the plots of the city radius may have changed
 	updateDynamicBuildingYields();
 
-	// CityEffects of the traits (added by this mod): a CityCondition may have changed without a refresh of its own
-	updateCityEffects();
+	// CityEffects of the traits (added by this mod): a CityCondition may have changed without a refresh of its own. Not the
+	// trade routes: CvPlayer::doTurn updates them after the cities
+	updateCityEffects(false);
 
 	// AngryYieldChanges and the like (added by this mod): before the growth and the production of this turn
 	updateMiseryChanges();
@@ -4876,16 +4877,26 @@ bool CvCity::isNewCityConditionMet(const CityCondition& kCondition, const CvPlot
 	return isCityPlotConditionMet(kCondition, pPlot, ePlayer);
 }
 
-// CityEffects of the traits of the owner (added by this mod): counts the values the game keeps again (TerrainYieldPercents in
-// the base yield rates, the commerce rates, the yield ranks); the rest is counted when used. Called where a CityCondition may
-// change: the population, the religions, the state religion, the capital, the owner and the plot of the city, a river dug next
-// to it. The start of the turn does the rest (e.g. an oasis that appears next to the city)
-void CvCity::updateCityEffects()
+// CityEffects of the traits of the owner (added by this mod): counts the values the game keeps again (the flat yields and
+// TerrainYieldPercents in the base yield rates, the commerce rates, the yield ranks, the trade routes); the rest is counted when
+// used. Called where a CityCondition may change: the population, the religions, the state religion, the capital, the owner and
+// the plot of the city, a river dug next to it. The start of the turn does the rest (e.g. an oasis that appears next to the
+// city). bTradeRoutes: false when the caller updates the trade routes of all the cities
+void CvCity::updateCityEffects(bool bTradeRoutes)
 {
-	if (getPopulation() > 0 && GET_PLAYER(getOwnerINLINE()).hasTraitFlag(&CvTraitInfo::isAnyCityEffect))
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+
+	if (getPopulation() > 0 && kOwner.hasTraitFlag(&CvTraitInfo::isAnyCityEffect))
 	{
 		updateDynamicBuildingYields();
 		updateCommerce();
+
+		if (bTradeRoutes && kOwner.hasTraitFlag(&CvTraitInfo::isAnyCityTradeRoutes))
+		{
+			updateTradeRoutes();
+		}
+
+		AI_setAssignWorkDirty(true);	// iHappiness, iHealth and iFreeSpecialist: how many citizens work
 
 		setInfoDirty(true);
 	}
@@ -5342,8 +5353,9 @@ int CvCity::getTraitBonusHealth(bool bGood) const
 	return getTraitBonusTotal(this, &CvPlayer::getTraitBonusHealth, &CvCity::getBonusHealth, bGood);
 }
 
-// YieldChanges, YieldPerReligion, WorldWonderYieldChanges and GlobalWorldWonderYieldChanges of the traits of the owner (added
-// by this mod). A part of calculateDynamicBuildingYield, so updateDynamicBuildingYields adds it to the base yield rate
+// YieldChanges, YieldPerReligion, WorldWonderYieldChanges and GlobalWorldWonderYieldChanges of the traits of the owner, and
+// TerrainYieldPercents, YieldChanges and PopulationYieldPercents of their CityEffects (added by this mod). A part of
+// calculateDynamicBuildingYield, so updateDynamicBuildingYields adds it to the base yield rate
 int CvCity::getTraitYield(YieldTypes eIndex) const
 {
 	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
@@ -5354,6 +5366,8 @@ int CvCity::getTraitYield(YieldTypes eIndex) const
 	iYield += kOwner.getTraitWorldWonderYield(eIndex) * getNumWorldWonders();
 	iYield += kOwner.getTraitGlobalWorldWonderYield(eIndex) * kOwner.getNumWorldWonders();
 	iYield += getTraitCityTerrainYield(eIndex);
+	iYield += getCityEffectYield(eIndex);
+	iYield += getPopulationYield(eIndex);
 
 	return iYield;
 }
@@ -5384,6 +5398,53 @@ int CvCity::getTraitCityTerrainYield(YieldTypes eIndex) const
 	}
 
 	return iTimes100 / 100;
+}
+
+// iHappiness, iHealth, iFreeSpecialist and iTradeRoutes of the CityEffects of the traits of the owner (added by this mod): the
+// sum over the items whose CityCondition the city meets. Counted when used
+int CvCity::getCityEffectHappiness() const
+{
+	return GET_PLAYER(getOwnerINLINE()).sumCityEffectValues(this, &CityEffect::getHappiness);
+}
+
+int CvCity::getCityEffectHealth() const
+{
+	return GET_PLAYER(getOwnerINLINE()).sumCityEffectValues(this, &CityEffect::getHealth);
+}
+
+int CvCity::getCityEffectFreeSpecialist() const
+{
+	return GET_PLAYER(getOwnerINLINE()).sumCityEffectValues(this, &CityEffect::getFreeSpecialist);
+}
+
+int CvCity::getCityEffectTradeRoutes() const
+{
+	return GET_PLAYER(getOwnerINLINE()).sumCityEffectValues(this, &CityEffect::getTradeRoutes);
+}
+
+// YieldChanges / CommerceChanges of the CityEffects (added by this mod): flat yield and commerce of the city. The yield is a
+// part of getTraitYield, the commerce of getBaseCommerceRateTimes100
+int CvCity::getCityEffectYield(YieldTypes eIndex) const
+{
+	return GET_PLAYER(getOwnerINLINE()).sumCityEffectValues(this, &CityEffect::getYieldChange, eIndex);
+}
+
+int CvCity::getCityEffectCommerce(CommerceTypes eIndex) const
+{
+	return GET_PLAYER(getOwnerINLINE()).sumCityEffectValues(this, &CityEffect::getCommerceChange, eIndex);
+}
+
+// PopulationYieldPercents / PopulationCommercePercents of the CityEffects (added by this mod): the values (1/100) for each
+// population of the city, angry citizens too. The yield is added up and rounded down; the commerce keeps its fraction, as the
+// game counts it in 1/100
+int CvCity::getPopulationYield(YieldTypes eIndex) const
+{
+	return (GET_PLAYER(getOwnerINLINE()).sumCityEffectValues(this, &CityEffect::getPopulationYieldPercent, eIndex) * getPopulation()) / 100;
+}
+
+int CvCity::getPopulationCommerceTimes100(CommerceTypes eIndex) const
+{
+	return GET_PLAYER(getOwnerINLINE()).sumCityEffectValues(this, &CityEffect::getPopulationCommercePercent, eIndex) * getPopulation();
 }
 
 // YieldModifiers / CommerceModifiers of the CityEffects of the traits of the owner (added by this mod): % in a city that
@@ -5438,6 +5499,7 @@ int CvCity::unhappyLevel(int iExtra) const
 		iUnhappiness -= std::min(0, getSpecialistBadHappiness());	// added by this mod
 		iUnhappiness -= std::min(0, getTraitReligionHappiness());	// added by this mod
 		iUnhappiness -= getTraitBonusHappiness(false);	// added by this mod
+		iUnhappiness -= std::min(0, getCityEffectHappiness());	// added by this mod
 		iUnhappiness -= std::min(0, getReligionBadHappiness());
 		iUnhappiness -= std::min(0, getCommerceHappiness());
 		iUnhappiness -= std::min(0, area()->getBuildingHappiness(getOwnerINLINE()));
@@ -5469,6 +5531,7 @@ int CvCity::happyLevel() const
 	iHappiness += std::max(0, getSpecialistGoodHappiness());	// added by this mod
 	iHappiness += std::max(0, getTraitReligionHappiness());	// added by this mod
 	iHappiness += getTraitBonusHappiness(true);	// added by this mod
+	iHappiness += std::max(0, getCityEffectHappiness());	// added by this mod
 	iHappiness += std::max(0, getReligionGoodHappiness());
 	iHappiness += std::max(0, getCommerceHappiness());
 	iHappiness += std::max(0, area()->getBuildingHappiness(getOwnerINLINE()));
@@ -5518,6 +5581,10 @@ int CvCity::totalFreeSpecialists() const
 				iCount += iNumSpecialistsPerImprovement * countNumImprovedPlots((ImprovementTypes)iImprovement);
 			}
 		}
+
+		// iFreeSpecialist of the CityEffects of the traits (added by this mod): a negative one takes free specialists away, but no
+		// citizens
+		iCount = std::max(0, iCount + getCityEffectFreeSpecialist());
 	}
 
 	return iCount;
@@ -5623,6 +5690,7 @@ int CvCity::goodHealth() const
 	}
 	iTotalHealth += getTraitBonusHealth(true);
 	iTotalHealth += std::max(0, getTraitCommerceHealth());	// CommerceHealths of the traits (added by this mod)
+	iTotalHealth += std::max(0, getCityEffectHealth());	// iHealth of the CityEffects of the traits (added by this mod)
 
 	iHealth = totalGoodBuildingHealth();
 	if (iHealth > 0)
@@ -5705,6 +5773,7 @@ int CvCity::badHealth(bool bNoAngry, int iExtra) const
 	}
 	iTotalHealth += getTraitBonusHealth(false);
 	iTotalHealth += std::min(0, getTraitCommerceHealth());	// CommerceHealths of the traits (added by this mod)
+	iTotalHealth += std::min(0, getCityEffectHealth());	// iHealth of the CityEffects of the traits (added by this mod)
 
 	iHealth = totalBadBuildingHealth();
 	if (iHealth < 0)
@@ -9876,6 +9945,7 @@ int CvCity::getBaseCommerceRateTimes100(CommerceTypes eIndex) const
 	iBaseCommerceRate += 100 * (getAngryCommerce(eIndex) + getUnhealthyCommerce(eIndex));	// added by this mod
 	iBaseCommerceRate += 100 * getTraitWorldWonderCommerce(eIndex);	// added by this mod
 	iBaseCommerceRate += 100 * getNearbyCityCommerce(eIndex);	// NearbyCityCommerce of the traits (added by this mod)
+	iBaseCommerceRate += 100 * getCityEffectCommerce(eIndex) + getPopulationCommerceTimes100(eIndex);	// CityEffects of the traits (added by this mod)
 
 	return iBaseCommerceRate;
 }
@@ -13067,8 +13137,9 @@ int CvCity::getTradeRoutes() const
 		iTradeRoutes += GET_PLAYER(getOwnerINLINE()).getCoastalTradeRoutes();
 	}
 	iTradeRoutes += getExtraTradeRoutes();
+	iTradeRoutes += getCityEffectTradeRoutes();	// iTradeRoutes of the CityEffects of the traits (added by this mod)
 
-	return std::min(iTradeRoutes, GC.getDefineINT("MAX_TRADE_ROUTES"));
+	return range(iTradeRoutes, 0, GC.getDefineINT("MAX_TRADE_ROUTES"));	// at least 0: changed by this mod
 }
 
 

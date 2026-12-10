@@ -742,11 +742,11 @@ void CvPlayer::updateTraitDependents(std::vector<bool>& abObsoleteBuilding)
 		pLoopCity->updateExtraBuildingHappiness();	// BuildingHappinessChanges
 		pLoopCity->updateExtraBuildingHealth();	// BuildingHealthChanges
 		pLoopCity->updateReligionHappiness();	// iNonStateReligionHappiness
-		pLoopCity->updateDynamicBuildingYields();	// YieldChanges, YieldPerReligion, (Global)WorldWonderYieldChanges
+		pLoopCity->updateDynamicBuildingYields();	// YieldChanges, YieldPerReligion, (Global)WorldWonderYieldChanges, CityEffects
 	}
 
-	// Maintenance of the overseas cities (iOverseasMaintenanceModifier) and trade routes with distant cities
-	// (iDistantTradeRouteModifier)
+	// Maintenance of the overseas cities (iOverseasMaintenanceModifier), trade routes with distant cities
+	// (iDistantTradeRouteModifier) and the number of trade routes (iTradeRoutes of the CityEffects)
 	updateMaintenance();
 	updateTradeRoutes();
 
@@ -1279,15 +1279,43 @@ int CvPlayer::sumTraitValues(int (CvTraitInfo::*pGetter)(int, int) const, int iA
 	return iSum;
 }
 
-// CityEffects of the traits (added by this mod): the sum of a value of the items of the traits of the player (only eTrait
-// unless NO_TRAIT) whose CityCondition pCity meets. Counted whenever it is used, so a new capital or a captured city follows
-// at once; the cached rates of the city are updated where a condition can change (CvPlayer::setCapitalCity)
-int CvPlayer::sumCityEffectValues(const CvCity* pCity, int (CityEffect::*pGetter)(int) const, int iArg, TraitTypes eTrait) const
+// A getter of CityEffect with its arguments, for sumCityEffects (added by this mod)
+struct CityEffectValue0
+{
+	int (CityEffect::*pGetter)() const;
+
+	int get(const CityEffect& kEffect) const { return (kEffect.*pGetter)(); }
+};
+
+struct CityEffectValue1
+{
+	int (CityEffect::*pGetter)(int) const;
+	int iArg;
+
+	int get(const CityEffect& kEffect) const { return (kEffect.*pGetter)(iArg); }
+};
+
+struct CityEffectValue2
+{
+	int (CityEffect::*pGetter)(int, int) const;
+	int iArg1;
+	int iArg2;
+
+	int get(const CityEffect& kEffect) const { return (kEffect.*pGetter)(iArg1, iArg2); }
+};
+
+// CityEffects of the traits (added by this mod): the sum of a value of the items of the traits of kPlayer (only eTrait unless
+// NO_TRAIT) whose CityCondition pCity meets. Counted whenever it is used, so a new capital or a captured city follows at once;
+// CvCity::updateCityEffects counts the values the game keeps again. The happiness and the specialists are counted very often:
+// the condition is only checked for the items that have the value
+template <class T>
+static int sumCityEffects(const CvPlayer& kPlayer, const CvCity* pCity, const T& kValue, TraitTypes eTrait)
 {
 	int iSum = 0;
+	int iValue;
 	int iI, iJ;
 
-	if (pCity == NULL || getLeaderType() == NO_LEADER)
+	if (pCity == NULL || kPlayer.getLeaderType() == NO_LEADER)
 	{
 		return 0;
 	}
@@ -1296,7 +1324,7 @@ int CvPlayer::sumCityEffectValues(const CvCity* pCity, int (CityEffect::*pGetter
 	{
 		const CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iI);
 
-		if (kTrait.getNumCityEffects() == 0 || (eTrait != NO_TRAIT && iI != eTrait) || !hasTrait((TraitTypes)iI))
+		if (kTrait.getNumCityEffects() == 0 || (eTrait != NO_TRAIT && iI != eTrait) || !kPlayer.hasTrait((TraitTypes)iI))
 		{
 			continue;
 		}
@@ -1305,9 +1333,10 @@ int CvPlayer::sumCityEffectValues(const CvCity* pCity, int (CityEffect::*pGetter
 		{
 			const CityEffect& kEffect = kTrait.getCityEffect(iJ);
 
-			if (pCity->isCityConditionMet(kEffect.kCondition))
+			iValue = kValue.get(kEffect);
+			if (iValue != 0 && pCity->isCityConditionMet(kEffect.kCondition))
 			{
-				iSum += (kEffect.*pGetter)(iArg);
+				iSum += iValue;
 			}
 		}
 	}
@@ -1315,37 +1344,22 @@ int CvPlayer::sumCityEffectValues(const CvCity* pCity, int (CityEffect::*pGetter
 	return iSum;
 }
 
+int CvPlayer::sumCityEffectValues(const CvCity* pCity, int (CityEffect::*pGetter)() const) const
+{
+	CityEffectValue0 kValue = { pGetter };
+	return sumCityEffects(*this, pCity, kValue, NO_TRAIT);
+}
+
+int CvPlayer::sumCityEffectValues(const CvCity* pCity, int (CityEffect::*pGetter)(int) const, int iArg, TraitTypes eTrait) const
+{
+	CityEffectValue1 kValue = { pGetter, iArg };
+	return sumCityEffects(*this, pCity, kValue, eTrait);
+}
+
 int CvPlayer::sumCityEffectValues(const CvCity* pCity, int (CityEffect::*pGetter)(int, int) const, int iArg1, int iArg2) const
 {
-	int iSum = 0;
-	int iI, iJ;
-
-	if (pCity == NULL || getLeaderType() == NO_LEADER)
-	{
-		return 0;
-	}
-
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
-	{
-		const CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iI);
-
-		if (kTrait.getNumCityEffects() == 0 || !hasTrait((TraitTypes)iI))
-		{
-			continue;
-		}
-
-		for (iJ = 0; iJ < kTrait.getNumCityEffects(); iJ++)
-		{
-			const CityEffect& kEffect = kTrait.getCityEffect(iJ);
-
-			if (pCity->isCityConditionMet(kEffect.kCondition))
-			{
-				iSum += (kEffect.*pGetter)(iArg1, iArg2);
-			}
-		}
-	}
-
-	return iSum;
+	CityEffectValue2 kValue = { pGetter, iArg1, iArg2 };
+	return sumCityEffects(*this, pCity, kValue, NO_TRAIT);
 }
 
 int CvPlayer::getUnitCombatFreeExperience(UnitCombatTypes eUnitCombat) const
@@ -4447,7 +4461,13 @@ void CvPlayer::updateCityEffects()
 
 	for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 	{
-		pLoopCity->updateCityEffects();
+		pLoopCity->updateCityEffects(false);
+	}
+
+	// iTradeRoutes: all the cities at once, as the cities of a player share the foreign cities to trade with
+	if (hasTraitFlag(&CvTraitInfo::isAnyCityTradeRoutes))
+	{
+		updateTradeRoutes();
 	}
 }
 

@@ -859,8 +859,22 @@
 	<ElementType name="BuildingProductionModifiers" content="eltOnly">
 		<element type="BuildingProductionModifier" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="PopulationYieldPercents" content="eltOnly">
+		<element type="iYield" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="PopulationCommercePercents" content="eltOnly">
+		<element type="iCommerce" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="CityEffect" content="eltOnly">
 		<element type="CityCondition" minOccurs="0"/>
+		<element type="iHappiness" minOccurs="0"/>
+		<element type="iHealth" minOccurs="0"/>
+		<element type="iFreeSpecialist" minOccurs="0"/>
+		<element type="iTradeRoutes" minOccurs="0"/>
+		<element type="YieldChanges" minOccurs="0"/>
+		<element type="CommerceChanges" minOccurs="0"/>
+		<element type="PopulationYieldPercents" minOccurs="0"/>
+		<element type="PopulationCommercePercents" minOccurs="0"/>
 		<element type="YieldModifiers" minOccurs="0"/>
 		<element type="CommerceModifiers" minOccurs="0"/>
 		<element type="TerrainYieldPercents" minOccurs="0"/>

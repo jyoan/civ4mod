@@ -207,7 +207,15 @@
   - `bConquered`: 占領した都市。今の持ち主が征服で得た、ほかのプレイヤー（蛮族も）が建てた都市。取引・贈与・文化による寝返りで得た都市は入らない。自分が建てた都市を奪われて取り返したときも入らない。
   - `bStateReligion`: 持ち主の国教が広まっている都市。国教がなければ、どの都市も当てはまらない。
   - `iMinPopulation`: 人口が N 以上の都市（0 は条件なし）。
-- 効果のタグ（社会制度・建物と同じ名前のものは、効果も同じ）:
+- 効果のタグ（社会制度・建物と同じ名前のものは、効果も同じ）。同じ効果を持つ項目がいくつも当てはまる都市では、値を合計する:
+  - `iHappiness`（整数）: 幸福。合計がマイナスなら不満になる。
+  - `iHealth`（整数）: 衛生。合計がマイナスなら不衛生になる。
+  - `iFreeSpecialist`（整数）: 無償の専門家（種類は自由）。マイナスの値は、建物などで得たほかの無償の専門家を減らす。市民は減らない。
+  - `iTradeRoutes`（整数）: 交易路の数。ほかの交易路と合わせて、`MAX_TRADE_ROUTES` が上限。
+  - `YieldChanges`（`<iYield>` のリスト）: 都市の産出に足す固定値。建物などの % が掛かる。
+  - `CommerceChanges`（`<iCommerce>` のリスト）: 都市の商業に足す固定値。建物などの % が掛かる。
+  - `PopulationYieldPercents`（`<iYield>` のリスト）: その都市の人口 1 につき足す産出。単位は 1/100（50 なら人口 2 につき +1）。合計してから切り捨てる。怒っている市民も数える。
+  - `PopulationCommercePercents`（`<iCommerce>` のリスト）: その都市の人口 1 につき足す商業。単位は 1/100。商業は端数も数えるので、切り捨てない。
   - `YieldModifiers`（`<iYield>` のリスト）: 産出の補正（%）。
   - `CommerceModifiers`（`<iCommerce>` のリスト）: 商業の補正（%）。
   - `TerrainYieldPercents`: `<TerrainYieldPercent>`（`<TerrainType>` と `<Yields>`）のリスト。単位は 1/100。都市圏にあるその地形のタイル（自国の領土だけ。都市のタイルも数える）1 つにつき、都市の産出に足す（合計してから切り捨て）。タイルそのものの産出は変わらない。ターンの初めと、志向や都市の条件（首都・人口・宗教など）が変わったときに更新される。
@@ -228,6 +236,8 @@
 		<CityCondition>
 			<bCapital>1</bCapital>
 		</CityCondition>
+		<iHappiness>2</iHappiness>
+		<iTradeRoutes>1</iTradeRoutes>
 		<YieldModifiers>
 			<iYield>0</iYield>
 			<iYield>25</iYield>
@@ -258,6 +268,11 @@
 			<bStateReligion>1</bStateReligion>
 			<iMinPopulation>6</iMinPopulation>
 		</CityCondition>
+		<iFreeSpecialist>1</iFreeSpecialist>
+		<PopulationCommercePercents>
+			<iCommerce>0</iCommerce>
+			<iCommerce>50</iCommerce>
+		</PopulationCommercePercents>
 		<CommerceModifiers>
 			<iCommerce>10</iCommerce>
 		</CommerceModifiers>

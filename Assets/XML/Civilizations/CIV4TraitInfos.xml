@@ -1810,6 +1810,50 @@
 				</CityEffect>
 			</CityEffects>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_MORE_CITY_EFFECTS</Type>
+			<Description>TXT_KEY_TRAIT_TEST_MORE_CITY_EFFECTS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_MORE_CITY_EFFECTS_SHORT</ShortDescription>
+			<CityEffects>
+				<CityEffect>
+					<iHappiness>4</iHappiness>
+					<PopulationCommercePercents>
+						<iCommerce>0</iCommerce>
+						<iCommerce>75</iCommerce>
+					</PopulationCommercePercents>
+				</CityEffect>
+				<CityEffect>
+					<CityCondition>
+						<bCapital>1</bCapital>
+					</CityCondition>
+					<iHealth>5</iHealth>
+					<iFreeSpecialist>2</iFreeSpecialist>
+					<iTradeRoutes>3</iTradeRoutes>
+					<YieldChanges>
+						<iYield>0</iYield>
+						<iYield>6</iYield>
+					</YieldChanges>
+					<PopulationYieldPercents>
+						<iYield>50</iYield>
+						<iYield>0</iYield>
+						<iYield>100</iYield>
+					</PopulationYieldPercents>
+				</CityEffect>
+				<CityEffect>
+					<CityCondition>
+						<iMinPopulation>3</iMinPopulation>
+					</CityCondition>
+					<iHappiness>-7</iHappiness>
+					<iHealth>-9</iHealth>
+					<iFreeSpecialist>-1</iFreeSpecialist>
+					<CommerceChanges>
+						<iCommerce>0</iCommerce>
+						<iCommerce>0</iCommerce>
+						<iCommerce>8</iCommerce>
+					</CommerceChanges>
+				</CityEffect>
+			</CityEffects>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

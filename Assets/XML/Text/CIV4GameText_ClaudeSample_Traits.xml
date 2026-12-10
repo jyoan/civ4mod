@@ -1218,6 +1218,51 @@
 		<Japanese>[SPACE]&#65288;&#27425;&#12398;&#12377;&#12409;&#12390;&#12395;&#24403;&#12390;&#12399;&#12414;&#12427;&#37117;&#24066;&#12391;: %s1&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CITY_HAPPINESS</Tag>
+		<English>[ICON_BULLET]%D1[ICON_HAPPY]%s2</English>
+		<French>[ICON_BULLET]%D1[ICON_HAPPY]%s2</French>
+		<German>[ICON_BULLET]%D1[ICON_HAPPY]%s2</German>
+		<Italian>[ICON_BULLET]%D1[ICON_HAPPY]%s2</Italian>
+		<Spanish>[ICON_BULLET]%D1[ICON_HAPPY]%s2</Spanish>
+		<Japanese>[ICON_BULLET]%D1[ICON_HAPPY]%s2</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CITY_HEALTH</Tag>
+		<English>[ICON_BULLET]%D1[ICON_HEALTHY]%s2</English>
+		<French>[ICON_BULLET]%D1[ICON_HEALTHY]%s2</French>
+		<German>[ICON_BULLET]%D1[ICON_HEALTHY]%s2</German>
+		<Italian>[ICON_BULLET]%D1[ICON_HEALTHY]%s2</Italian>
+		<Spanish>[ICON_BULLET]%D1[ICON_HEALTHY]%s2</Spanish>
+		<Japanese>[ICON_BULLET]%D1[ICON_HEALTHY]%s2</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CITY_FREE_SPECIALIST</Tag>
+		<English>[ICON_BULLET]%D1 Free [NUM1:Specialist:Specialists]%s2</English>
+		<French>[ICON_BULLET]%D1 Free [NUM1:Specialist:Specialists]%s2</French>
+		<German>[ICON_BULLET]%D1 Free [NUM1:Specialist:Specialists]%s2</German>
+		<Italian>[ICON_BULLET]%D1 Free [NUM1:Specialist:Specialists]%s2</Italian>
+		<Spanish>[ICON_BULLET]%D1 Free [NUM1:Specialist:Specialists]%s2</Spanish>
+		<Japanese>[ICON_BULLET]&#28961;&#20767;&#12398;&#23554;&#38272;&#23478;%D1%s2</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CITY_TRADE_ROUTES</Tag>
+		<English>[ICON_BULLET]%D1 Trade [NUM1:Route:Routes] ([ICON_TRADE])%s2</English>
+		<French>[ICON_BULLET]%D1 Trade [NUM1:Route:Routes] ([ICON_TRADE])%s2</French>
+		<German>[ICON_BULLET]%D1 Trade [NUM1:Route:Routes] ([ICON_TRADE])%s2</German>
+		<Italian>[ICON_BULLET]%D1 Trade [NUM1:Route:Routes] ([ICON_TRADE])%s2</Italian>
+		<Spanish>[ICON_BULLET]%D1 Trade [NUM1:Route:Routes] ([ICON_TRADE])%s2</Spanish>
+		<Japanese>[ICON_BULLET]&#20132;&#26131;&#36335;&#65288;[ICON_TRADE]&#65289;%D1%s2</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CITY_PER_POPULATION</Tag>
+		<English>[ICON_BULLET]%s1_Yields per population%s2</English>
+		<French>[ICON_BULLET]%s1_Yields per population%s2</French>
+		<German>[ICON_BULLET]%s1_Yields per population%s2</German>
+		<Italian>[ICON_BULLET]%s1_Yields per population%s2</Italian>
+		<Spanish>[ICON_BULLET]%s1_Yields per population%s2</Spanish>
+		<Japanese>[ICON_BULLET]&#37117;&#24066;&#12398;&#20154;&#21475;1&#12395;&#12388;&#12365;%s1_Yields%s2</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_CITY_TERRAIN_YIELD</Tag>
 		<English>[ICON_BULLET]%s2_Yields for each %s1_Terrain in the city radius%s3</English>
 		<French>[ICON_BULLET]%s2_Yields for each %s1_Terrain in the city radius%s3</French>

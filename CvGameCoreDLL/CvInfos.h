@@ -5122,6 +5122,14 @@ struct CityCondition
 struct CityEffect
 {
 	CityCondition kCondition;
+	int iHappiness;									// iHappiness: happiness of the city, unhappiness when negative
+	int iHealth;									// iHealth: health of the city, unhealthiness when negative
+	int iFreeSpecialist;							// iFreeSpecialist: free specialists of the city, of any type
+	int iTradeRoutes;								// iTradeRoutes: trade routes of the city
+	std::vector<int> aiYieldChanges;				// YieldChanges: yield of the city [yield]
+	std::vector<int> aiCommerceChanges;				// CommerceChanges: commerce of the city [commerce]
+	std::vector<int> aiPopulationYieldPercents;		// PopulationYieldPercents: yield of the city in 1/100 for each population [yield]
+	std::vector<int> aiPopulationCommercePercents;	// PopulationCommercePercents: commerce of the city in 1/100 for each population [commerce]
 	std::vector<int> aiYieldModifiers;				// YieldModifiers: % of the yield rates of the city [yield]
 	std::vector<int> aiCommerceModifiers;			// CommerceModifiers: % of the commerce rates of the city [commerce]
 	std::vector< std::vector<int> > aaiTerrainYieldPercents;	// TerrainYieldPercents [terrain][yield]: yield of the city in 1/100 for each plot of the terrain in its city radius
@@ -5131,7 +5139,15 @@ struct CityEffect
 	std::vector<CvString> aszBuildingProductionTypes;	// BuildingProductionModifiers as strings until CvTraitInfo::readPass3()
 	std::vector<int> aiBuildingProductionValues;
 
-	CityEffect() : iNearbyCityRange(0) {}
+	CityEffect() : iHappiness(0), iHealth(0), iFreeSpecialist(0), iTradeRoutes(0), iNearbyCityRange(0) {}
+	int getHappiness() const;
+	int getHealth() const;
+	int getFreeSpecialist() const;
+	int getTradeRoutes() const;
+	int getYieldChange(int iYield) const;
+	int getCommerceChange(int iCommerce) const;
+	int getPopulationYieldPercent(int iYield) const;
+	int getPopulationCommercePercent(int iCommerce) const;
 	int getYieldModifier(int iYield) const;
 	int getCommerceModifier(int iCommerce) const;
 	int getTerrainYieldPercent(int iTerrain, int iYield) const;
@@ -5434,6 +5450,7 @@ public:
 	bool isAnyCityEffect() const;	// added by this mod: CityEffects is not empty
 	bool isAnyCityTerrainYieldPercent() const;	// added by this mod: a CityEffect has TerrainYieldPercents
 	bool isAnyNearbyCityCommerce() const;	// added by this mod: a CityEffect has NearbyCityCommerce
+	bool isAnyCityTradeRoutes() const;	// added by this mod: a CityEffect has iTradeRoutes
 	int getNumHurrys() const;	// Exposed to Python (added by this mod)
 	const TraitHurry& getHurry(int i) const;
 	int getHurryType(int i) const;	// Exposed to Python (added by this mod)

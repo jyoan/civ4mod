@@ -169,7 +169,7 @@
 ## `TraitInfo/CityEffects`
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-09（v2 の都市系のタグの整理の段階 1）。都市の条件ごとの効果。2026-12-10 に条件を 5 つ足した（段階 2a。`bHills` から下）。
+- 2026-12-09（v2 の都市系のタグの整理の段階 1）。都市の条件ごとの効果。2026-12-10 に条件を 5 つ（段階 2a。`bHills` から下）と、効果を 8 つ（段階 2b。`iHappiness` から `PopulationCommercePercents` まで）足した。
 - `<CityEffect>` を何個でも書ける。各項目は `CityCondition`（条件）と効果のタグ。条件を満たす都市にだけ、その項目の効果が出る。
 - `CityCondition` の子要素（`iMinPopulation` のほかは真偽。書いたものをすべて満たす都市。書かなければ全都市。`CityFoundedUnits` でも使う）:
   - `bCapital`: 首都
@@ -183,24 +183,35 @@
   - `bStateReligion`: 持ち主の国教が広まっている都市。国教がなければどの都市も入らない
   - `iMinPopulation`: 人口が N 以上の都市（0 は条件なし）
   - `bCapital` は建物の Schema の BtS のタグ（宮殿の印）と同じ名前だが、別の Schema なので衝突しない（意味も違う）
-- 効果のタグ（社会制度・建物と同じ名前のタグも、`CityEffect` の中にだけは置く。ノードに入れない規則の例外）:
+- 効果のタグ（社会制度・建物と同じ名前のタグも、`CityEffect` の中にだけは置く。ノードに入れない規則の例外）。どれも、条件を満たす項目の値を合計してから使う（+4 と -7 なら -3）:
+  - `iHappiness`・`iHealth`: 都市の幸福・衛生。合計がマイナスなら不満・不衛生（`happyLevel`・`unhappyLevel`・`goodHealth`・`badHealth`）
+  - `iFreeSpecialist`: 無償の専門家（種類は自由）。`CvCity::totalFreeSpecialists` に足す。マイナスはほかの無償の専門家を減らすだけで、合計は 0 より下がらない（市民は減らない）
+  - `iTradeRoutes`: 交易路の数。`CvCity::getTradeRoutes` に足す（0 以上、`MAX_TRADE_ROUTES` 以下）
+  - `YieldChanges`・`CommerceChanges`: 都市の産出・商業に足す固定値。志向の直下の同名タグ（全都市）と同じ扱いで、建物などの % が掛かる
+  - `PopulationYieldPercents`（`<iYield>`）・`PopulationCommercePercents`（`<iCommerce>`）: その都市の人口 1 につき足す産出・商業。値は 1/100。怒っている市民も数える。産出は合計してから切り捨て、商業は端数のまま足す（BtS も商業を 1/100 単位で持つ）。% は固定値と同じく掛かる
   - `YieldModifiers`: 産出 %（`<iYield>` は食料・生産・商業）。`CvCity::getBaseYieldRateModifier` に足す
   - `CommerceModifiers`: 商業 %（金・研究・文化・諜報）。`CvCity::getTotalCommerceRateModifier` に足す
   - `TerrainYieldPercents`: `<TerrainYieldPercent>` が `TerrainType` + `<Yields>`（値は 1/100）。都市圏にあるその地形のタイル（自国の領土だけ。都市のタイルも数える）1 つにつき都市の産出に足す（合計してから切り捨て。タイルそのものの産出は変わらない）。都市の動的な産出に含めるので、更新はターンの初めと、志向や都市の条件が変わったとき（下の `updateCityEffects`）
   - `BuildingProductionModifiers`: `<BuildingProductionModifier>` が `BuildingClassType` + `iProductionModifier`。建物クラスの生産 %（`CvCity::getProductionModifier(BuildingTypes)`）。建物クラスは志向より後に読み込まれるので `readPass3()` で番号に変える
   - `NearbyCityCommerce`: 志向の直下の同名タグと同じ書き方（`trait-economy.md`）。条件を満たす都市だけが受け取る
-- 条件の判定は `CvCity::isCityConditionMet`。そのうち都市のタイルの条件（海・淡水・川・丘陵・海外）は `isCityPlotConditionMet` に分けてあり、都市を建てる前の AI の評価 `isNewCityConditionMet` も使う（首都・旧首都・占領・国教の条件は満たさないものとし、人口は見ない。都市は育つため）。値の合計は `CvPlayer::sumCityEffectValues(pCity, &CityEffect::getFoo, ...)`。
-- 保存しない。使うたびに数えるので、遷都・都市の獲得・人口や宗教の変化にすぐに従う。都市が覚えている値（産出の順位・商業・動的な産出）は `CvCity::updateCityEffects` で数え直す。呼ぶのは条件が変わるところ:
+- 条件の判定は `CvCity::isCityConditionMet`。そのうち都市のタイルの条件（海・淡水・川・丘陵・海外）は `isCityPlotConditionMet` に分けてあり、都市を建てる前の AI の評価 `isNewCityConditionMet` も使う（首都・旧首都・占領・国教の条件は満たさないものとし、人口は見ない。都市は育つため）。値の合計は `CvPlayer::sumCityEffectValues(pCity, &CityEffect::getFoo, ...)`（引数 0〜2 個。ループは `sumCityEffects` の 1 つ）。幸福・専門家は AI が何度も数えるので、条件を調べるのはその値を持つ項目だけ。
+- 保存しない。使うたびに数えるので、遷都・都市の獲得・人口や宗教の変化にすぐに従う。都市が覚えている値（産出の順位・商業・動的な産出・交易路）は `CvCity::updateCityEffects` で数え直し、市民の割り当ても見直させる（`AI_setAssignWorkDirty`。幸福・衛生・無償の専門家のため）。交易路を選び直すのは `iTradeRoutes` を持つ志向があるときだけで、全都市のときは最後に 1 回（`CvPlayer::updateTradeRoutes`）。呼ぶのは条件が変わるところ:
   - 都市 1 つ: 人口（`setPopulation`）、宗教（`setHasReligion`）、都市の獲得（`CvPlayer::acquireCity`）、都市の移動（`relocate`）、隣に川を掘る（`CvPlot::digRiver`。段階 1 では漏れていた）
   - 全都市（`CvPlayer::updateCityEffects`）: 遷都（`setCapitalCity`）、国教（`setLastStateReligion`・`changeStateReligionCount`）
   - ほかの変化（都市の隣にオアシスができるなど）はターンの初め（`doTurn`）に追いつく。志向の変化は `updateTraitDependents`
   - **条件を足すときは、それが変わるところから `updateCityEffects` を呼ぶ**
+  - **効果を足すときは**、`CityEffect` のメンバと getter、`CityEffect::isEmpty`（漏れると、その効果だけの項目が捨てられる）、`readCityEffects`、Schema、`parseTraitCityEffects`、都市の内訳。都市が覚える値なら `updateCityEffects` にも足す
 - 旧首都の記録（`bFormerCapital`。2026-11-30 の `FormerCapitalBuildingProductionModifiers` から）:
   - 都市は最後にその都市を首都にしたプレイヤーを覚える（`CvCity::getFormerCapitalOwner`）。`CvPlayer::setCapitalCity` で記録し、`CvPlayer::acquireCity` で新しい持ち主に引き継ぐ（征服・取引・文化による寝返り・解放のどれでも）。
   - 対象は、その記録が今の持ち主以外の都市（`CvCity::isFormerForeignCapital`）。占領した首都も、相手が遷都する前の古い首都も入る。自分が遷都で離れた首都、自分の首都を奪われて取り返したときは入らない。
   - セーブデータ（`CvCity` の `uiFlag` 8）。それより前のセーブでは、読み込んだあとに首都が変わった都市しか記録がない。
-- 説明文: 効果ごとに 1 行で、行末に条件（「（首都で）」「（全都市で）」。2 つ以上なら「（次のすべてに当てはまる都市で: 海に面した都市、川沿いの都市）」。`getCityConditionText`・`CvGameTextMgr::parseTraitCityEffects`）。産出 %・商業 % は社会制度と同じ書き方（`setYieldChangeHelp`）。ほかは `TXT_KEY_TRAIT_CITY_TERRAIN_YIELD`・`TXT_KEY_TRAIT_CITY_BUILDING_PRODUCTION`・`TXT_KEY_TRAIT_CITY_NEARBY_CITY_COMMERCE`、条件の名前は `TXT_KEY_CITY_CONDITION_*`。XML の値だけを使う。
-- 内訳: 産出 % は「志向」の行（`TXT_KEY_MISC_HELP_YIELD_TRAIT_MODIFIER`）、商業 % は志向ごとの行、地形の産出は「都市圏の地形（志向）」（`TXT_KEY_MISC_HELP_YIELD_TRAIT_CITY_TERRAIN`）、建物の生産は「都市の条件（志向）」（`TXT_KEY_MISC_HELP_PROD_CITY_EFFECTS`）。
+- 説明文: 効果ごとに 1 行で、行末に条件（「（首都で）」「（全都市で）」。2 つ以上なら「（次のすべてに当てはまる都市で: 海に面した都市、川沿いの都市）」。`getCityConditionText`・`CvGameTextMgr::parseTraitCityEffects`）。産出・商業（固定値と %）は社会制度と同じ書き方（`setYieldChangeHelp`）。ほかは `TXT_KEY_TRAIT_CITY_*`（`HAPPINESS`・`HEALTH`・`FREE_SPECIALIST`・`TRADE_ROUTES`・`PER_POPULATION`・`TERRAIN_YIELD`・`BUILDING_PRODUCTION`・`NEARBY_CITY_COMMERCE`）、条件の名前は `TXT_KEY_CITY_CONDITION_*`。XML の値だけを使う。
+- 内訳:
+  - 幸福・不満・衛生・不衛生・商業の固定値・建物の生産: 「都市の条件（志向）」（`TXT_KEY_HAPPY_CITY_EFFECTS`・`TXT_KEY_ANGER_CITY_EFFECTS`・`TXT_KEY_MISC_GOOD_HEALTH_FROM_CITY_EFFECTS`・`TXT_KEY_MISC_HEALTH_FROM_CITY_EFFECTS`・`TXT_KEY_MISC_HELP_CITY_EFFECT_COMMERCE`・`TXT_KEY_MISC_HELP_PROD_CITY_EFFECTS`）
+  - 人口 1 につきの産出・商業: 「都市の人口（志向）」（`TXT_KEY_MISC_HELP_YIELD_TRAIT_POPULATION`・`TXT_KEY_MISC_HELP_POPULATION_COMMERCE`）
+  - 産出の固定値: 「志向」の行（`TXT_KEY_MISC_HELP_YIELD_TRAITS`。志向の直下の `YieldChanges` と合わせた数）
+  - 産出 % は「志向」の行（`TXT_KEY_MISC_HELP_YIELD_TRAIT_MODIFIER`）、商業 % は志向ごとの行、地形の産出は「都市圏の地形（志向）」（`TXT_KEY_MISC_HELP_YIELD_TRAIT_CITY_TERRAIN`）
+  - 交易路と無償の専門家の数には、BtS にも内訳がない
 - 旧タグ（v1.0。`CityFoundedUnits` の `bCoastalOnly` と合わせて 6 つ）: v2 では読めるが非推奨で、次の版で削除する（2026-12-08 の方針 B）。読み込むときに `CityEffects` の項目に読み替え、志向ごとに xml.log に 1 行（`Deprecated tag: ... It will be removed in the next release.`）。新旧を両方書くと効果は足される:
   - `CapitalYieldModifiers`・`CapitalCommerceModifiers`・`CapitalTerrainYieldPercents` → `CityCondition/bCapital` の項目の `YieldModifiers`・`CommerceModifiers`・`TerrainYieldPercents`（3 つで 1 項目）
   - `FormerCapitalBuildingProductionModifiers` → `CityCondition/bFormerCapital` の項目の `BuildingProductionModifiers`

@@ -474,6 +474,7 @@ public:
 	int sumTraitValues(int (CvTraitInfo::*pGetter)(int) const, int iArg) const;				// added by this mod
 	int sumTraitValues(int (CvTraitInfo::*pGetter)(int, int) const, int iArg1, int iArg2) const;	// added by this mod
 	// CityEffects of the traits (added by this mod): the sum of a value of the items whose CityCondition pCity meets
+	int sumCityEffectValues(const CvCity* pCity, int (CityEffect::*pGetter)() const) const;
 	int sumCityEffectValues(const CvCity* pCity, int (CityEffect::*pGetter)(int) const, int iArg, TraitTypes eTrait = NO_TRAIT) const;
 	int sumCityEffectValues(const CvCity* pCity, int (CityEffect::*pGetter)(int, int) const, int iArg1, int iArg2) const;
 	bool hasTraitFlag(bool (CvTraitInfo::*pGetter)() const) const;						// added by this mod
