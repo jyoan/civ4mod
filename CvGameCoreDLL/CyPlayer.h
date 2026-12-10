@@ -483,6 +483,7 @@ public:
 	int getGreatPersonUnit(int /*SpecialistTypes*/ eSpecialist);	// added by this mod
 	int getNumCivicSlots(int /*CivicOptionTypes*/ eCivicOption);	// added by this mod (civic slots)
 	int getExploredPlotCount(int /*ExplorePlotTypes*/ eExplorePlot);	// added by this mod (ExplorationRewards)
+	int getStockedEspionage();	// added by this mod (bStockEspionageBeforeContact of the traits)
 	int getCivicSlot(int /*CivicOptionTypes*/ eCivicOption, int iSlot);	// added by this mod (civic slots)
 	int getMaxCivicSlots();	// added by this mod (civic slots)
 	int getAIHandicapType();	// added by this mod (FoundingVassal)

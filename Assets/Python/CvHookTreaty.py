@@ -216,7 +216,7 @@ def treatyTermsChoices(pPlayer, pCity, iGold, eBuilding):
 def treatyTermsGold(pCity, iGoldPerPopulation):
 	"""The gold of the terms of offerTreatyTerms that grows with the city and the era of its founder: iGoldPerPopulation
 	times the population times (the era of the owner + 1), times the game speed ('Train'), e.g.
-	offerTreatyTerms(pPlayer, eTrait, pCity, treatyTermsGold(pCity, 25), 'BUILDINGCLASS_TEST')"""
+	offerTreatyTerms(pPlayer, eTrait, pCity, treatyTermsGold(pCity, 25), 'BUILDINGCLASS_COURTHOUSE')"""
 	return scaleBySpeed(iGoldPerPopulation * (gc.getPlayer(pCity.getOwner()).getCurrentEra() + 1) * pCity.getPopulation(), 'Train')
 
 def offerTreatyTerms(pPlayer, eTrait, pCity, iGold, szBuildingClass):

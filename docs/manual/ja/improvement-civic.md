@@ -272,6 +272,23 @@
 </CivicInfo>
 ```
 
+### CivicInfo/DisableTraits
+
+- 値: `<TraitType>` のリスト（`PrereqOrTraits` と同じ書式）。v2 で追加しました。
+- どれかの志向を持つプレイヤーは、この社会制度を採用できません。`PrereqOrTraits`（持っていると採用できる）と対になります。社会制度の区分を 1 つに固定したいときは、その区分の残りの社会制度すべてに、その志向を書きます。
+- 社会制度の画面では、採用できない社会制度として出ます。ただし、ほかの社会制度を置き換えるもの（`ReplacedCivic`）は画面に出ず、元の社会制度が出ます。技術を得たときの「○○を採用しますか？」のポップアップは、その社会制度には出ません。
+- ゲーム中に志向を得たときは、次のターンの初めに、その区分で採用できる最初の社会制度に、無政府状態なしで変わります（採用できるものがなければそのまま）。ゲーム開始時の社会制度は止められません。
+- 社会制度の説明文に「次の志向を持つと採用できない: …」（ペディアはすべての志向、ゲーム中は自分の志向だけ）、志向の説明文に「採用できない社会制度: 奴隷制」と出ます。
+- v1.0 の、志向の側の `ForbiddenCivics` も v2 では読めます（非推奨。[trait-rules.md](trait-rules.md)）。
+- Python: `CvCivicInfo.getNumDisableTraits()`、`getDisableTraits(i)`。
+
+```xml
+<!-- CIVIC_SLAVERY -->
+<DisableTraits>
+	<TraitType>TRAIT_EXAMPLE</TraitType>
+</DisableTraits>
+```
+
 ### CivicInfo/bNoForcedCivics
 
 - 値: boolean。

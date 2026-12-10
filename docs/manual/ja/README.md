@@ -17,7 +17,7 @@
 | [trait-cities.md](trait-cities.md) | 都市の建設、都市圏、国境と文化、占領した都市、都市の建物。 |
 | [trait-territory.md](trait-territory.md) | 地域区分（新世界・海外・遠方）、地形と地形の特徴、移動、蛮族、資源の発見、開始位置。 |
 | [trait-religion.md](trait-religion.md) | 都市の宗教、宣教師、宗教の伝播、他国の文化による不満。 |
-| [trait-diplomacy.md](trait-diplomacy.md) | 他国の情報、AI の態度、交易（取引を含む）、属国、ユニットの貸与。 |
+| [trait-diplomacy.md](trait-diplomacy.md) | 他国の情報、接触前の諜報、AI の態度、交易（取引を含む）、属国、ユニットの貸与。 |
 | [trait-rules.md](trait-rules.md) | 社会制度、技術、陳腐化、固有ユニット、急ぎ、ランダムイベント、そのほかのゲームルール。 |
 | [trait-hooks.md](trait-hooks.md) | Python のフック（`PyOn...`）、`CvHookUtils.py` の共通関数、一時的な志向とカウンター、暦による偉人、条約圏、`ConditionalFreeTraits`。 |
 

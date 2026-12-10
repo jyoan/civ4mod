@@ -272,6 +272,23 @@ Several tags in `SpecialistInfo` give a specialist the same effect as the buildi
 </CivicInfo>
 ```
 
+### CivicInfo/DisableTraits
+
+- Value: a list of `<TraitType>` (the same form as `PrereqOrTraits`). New in v2.
+- A player who has one of the traits cannot adopt this civic. It is the counterpart of `PrereqOrTraits` (a player needs one of the traits to adopt the civic). To fix a civic option to one civic, write the trait in all the other civics of that option.
+- The civics screen shows it as a civic that cannot be adopted. But a civic that replaces another (`ReplacedCivic`) is not shown: the original is shown in its place. The popup "Adopt X?" that appears when a technology is learned is not shown for it.
+- If the player gains the trait during the game, at the start of the next turn the civic of that option is changed to the first one that can be adopted, without anarchy (if none can be adopted, it stays). The starting civics are not stopped.
+- The text of the civic shows "Cannot be adopted with: ..." (the Civilopedia shows all the traits; in the game only your own traits), and the text of the trait shows "Cannot adopt: Slavery".
+- v2 still reads `ForbiddenCivics` of v1.0, which was written in the trait (deprecated, see [trait-rules.md](trait-rules.md)).
+- Python: `CvCivicInfo.getNumDisableTraits()`, `getDisableTraits(i)`.
+
+```xml
+<!-- CIVIC_SLAVERY -->
+<DisableTraits>
+	<TraitType>TRAIT_EXAMPLE</TraitType>
+</DisableTraits>
+```
+
 ### CivicInfo/bNoForcedCivics
 
 - Value: boolean.

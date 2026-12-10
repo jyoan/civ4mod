@@ -664,7 +664,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_HOLY_SEE`（聖座、短縮名「聖座」） | バチカンの文明の志向。`bOneCityChallenge`、`iCityRadiusChange` 2・`iCultureRangeChange` 2、`iBonusStackLimit` 2、`iMaxNationalWondersPerCityForOCC` -1、`PyOnCityFounded` の `foundReligionInFirstCity(pPlayer, 'RELIGION_CHRISTIANITY')` で最初の都市にキリスト教を創始 |
 | `TRAIT_PLENITUDO_POTESTATIS`（教皇権、短縮名「教皇権」） | インノケンティウス3世の志向。`Excommunication`（`AttitudeThreshold` 苛立ち）、`VoteSources`（使徒宮殿で常に事務総長、追加の票 20%、決議の間隔 −50%）。`VOTE_CRUSADE` の `PrereqOrTraits`。十字軍の説明は `Help` に手で書く |
 | `PROMOTION_CRUSADER`（十字軍） | 十字軍の決議の参加国のユニットが期間中に持つ昇進。戦闘力 +10%、回復（敵・中立・自国の領土）+10。ボタンは Codex の画像 |
-| `VOTE_CRUSADE`（civ-design の値） | `iTurns` 10、`PromotionType` `PROMOTION_CRUSADER`、`iCooldownTurns` 20、`PrereqOrTraits` `TRAIT_PLENITUDO_POTESTATIS`（ほかは master の検証用の値のまま） |
+| `VOTE_CRUSADE`（十字軍を呼びかける） | `iTurns` 10、`PromotionType` `PROMOTION_CRUSADER`、`iCooldownTurns` 20、`PrereqOrTraits` `TRAIT_PLENITUDO_POTESTATIS`。ほかは master の検証用の決議 `VOTE_TEST_CRUSADE` と同じ値（2026-12-10 に分けた。それまでは master の同じ決議の値を書き換えていた） |
 | `BUILDING_VATICAN`（バチカン） | バチカンの固有の使徒宮殿（使徒宮殿の複製で `PrereqTech` NONE）。3D は使徒宮殿のまま、ボタンは専用の `ART_DEF_BUILDING_VATICAN` で Codex の画像 |
 | `CIVILIZATION_HUNS`（フン帝国） | 新しい文明（2026-12-08。モンゴルの複製）。初期技術は狩猟・畜産、色は `PLAYERCOLOR_GREEN_AND_WHITE`（緑と黒は旗が黒地に濃い緑で見づらかったので替えた）、固有ユニットはフンの弓騎兵・フンの重騎兵、固有建物なし、都市名はアッティラの宮廷・アクィンクム・シルミウム・ナイスス・ヴィミナキウム・マルグス（シルミウム・ナイススは本体のキー）。旗とボタンは Codex の画像（`ART_DEF_CIVILIZATION_HUNS`） |
 | `LEADER_ATTILA`（アッティラ） | フンの指導者。チンギス・ハーンの複製（性格・外交の音楽）。絵は 2D の一枚絵（`ART_DEF_LEADER_ATTILA`。国王と同じ `HisHoliness.nif` の複製）。志向は攻撃・カリスマ・神の鞭 |

@@ -144,8 +144,11 @@
 - **種類**（`CvPlayer::getExplorePlotType`）: `EXPLORE_PLOT_WATER`（水タイルすべて。外洋・沿岸・湖）、`EXPLORE_PLOT_HOME`（本国の陸地。`!isOverseas`）、`EXPLORE_PLOT_OVERSEAS_OLD_WORLD`（海外で新世界でない陸地）、`EXPLORE_PLOT_OVERSEAS_NEW_WORLD`（海外で新世界の陸地）。
 - 本国が優先するので、首都が新世界にあればその地域は本国（SeaStart の文明で起こりやすい）。
 - 種類は明らかになった時点で決める。
-- **報酬**: 金は国庫、研究は研究中の技術（なければ `changeOverflowResearch`。使うときに研究の補正が掛かるので、補正を割って入れる）、文化は首都（首都がなければ失う）、諸報は `doEspionagePoints` と同じく相手ごとの比重で分ける（`getEspionageSpending` に配る総量の引数を足した）。
-- 人間には「探検の報酬: +3[金]」のメッセージを 1 行出す。
+- **報酬**: 金は国庫、研究は研究中の技術（なければ `changeOverflowResearch`。使うときに研究の補正が掛かるので、補正を割って入れる）、文化は首都、諜報は BtS の商業と同じく相手ごとの比重で分ける（`receiveEspionage`。`getEspionageSpending` に配る総量の引数を足した）。
+- **最初の都市の前**（2026-12-10）: 報酬は失われない。金は国庫、研究は溢れた研究に入り、最初の都市を建てると使われる。文化は、首都ができるまで端数ごと持ち越す（`m_aiExplorationRemainder`）。
+- **最初の接触の前**: 諜報は BtS の商業と同じく失われ、メッセージにも出ない（2026-12-10 までは、失われるのに出ていた）。志向の `bStockEspionageBeforeContact`（`trait-diplomacy.md`）があれば、最初の接触まで貯まる。
+- 諜報なしのオプションでは、諜報の報酬を文化にする（BtS の商業と同じ）。
+- 人間には「探検の報酬: +3[金]」のメッセージを 1 行出す。最初の都市を建てるまでは研究の画面が出ないので、研究の報酬があれば「（最初の都市を建てるまでの蓄え: 12[研究]）」を続ける（`TXT_KEY_MISC_EXPLORATION_REWARD_KEPT`）。
 - **数えないもの**: ゲーム開始前（`isFinalInitialized` が false。開始時の視界）、他のチームから（`eFromTeam` あり。地図の取引・永久同盟の合流・植民地の独立）、地形だけ（`bTerrainOnly`。技術の `bMapVisible`、Advanced Start で買う視界）、Advanced Start 中のプレイヤー（視界を売り戻せる）。
 - 部族集落の地図・国境の拡大は数える（国境の拡大は `doTurn` 中なので次のターンの分）。
 - カウンタは志向に関係なく全プレイヤーが持ち、セーブする（`CvPlayer` の `uiFlag=17`）。

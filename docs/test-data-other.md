@@ -38,7 +38,7 @@
 - 複製元: 重商主義
 - 前提の志向 `TRAIT_TEST`（検証用文明）、技術なし、`ReplacedCivic` が重商主義。
 - `bClosedBorders`・`bHiddenTerritory` のほかは重商主義と同じ。
-- 検証用志向（遊牧）`TRAIT_TEST_NOMAD` を持つと採用できない（`DisableTraits`。2026-12-08）。
+- 検証用志向（遊牧）`TRAIT_TEST_NOMAD` を持つと採用できない（`DisableTraits`。2026-12-08）。検証用志向（都市の旧タグ）`TRAIT_TEST_OLD_CITY_TAGS` でも採用できない（志向の側の旧タグ `ForbiddenCivics`。2026-12-10）。どちらの場合も、社会制度の画面から消えて重商主義が出る（重商主義を置き換えるため）。
 - 確かめること: 採用で国内の他国のユニットが押し出される、相互通行の相手のユニットが入れない（戦争中・スパイ・私掠船は入れる）、AI 側から見て国土が未探索に戻る（`CyMap().plot(x, y).isRevealed(iTeam, False)` で確かめる）、人工衛星を持つ AI には戻らない
 
 ## `CIVIC_TEST_RELIGION_RULES`（検証用社会制度（宗教の規則））
@@ -566,7 +566,7 @@
 ## `PROMOTION_TEST_CRUSADE`（検証用昇進（十字軍））
 
 - 状態の昇進（`UnitCombats` は空）。戦闘力 +10%。
-- 十字軍の決議 `VOTE_CRUSADE`（`VoteInfo/Crusade/PromotionType`）で、期間中に参加国のユニットが持つ。
+- 十字軍の決議 `VOTE_TEST_CRUSADE`（`VoteInfo/Crusade/PromotionType`。前提は `TRAIT_TEST_EXCOMMUNICATION`）で、期間中に参加国のユニットが持つ。
 - ボタンは戦闘術Ⅰ
 
 ## 検証用呪文（`SPELL_TEST_*`）は無効

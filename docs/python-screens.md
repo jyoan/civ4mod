@@ -2,7 +2,7 @@
 
 ## 社会制度の画面
 
-- 社会制度の画面（`CvCivicsScreen.py`）: 元は各区分の枠が 5 行分の固定の高さで、6 行目がはみ出していた。`updateLayout()` で一番行数の多い区分に合わせて上の枠を伸ばし、大きいアイコンと説明の枠を下にずらす（5 行以下なら元と同じ座標）。9 行以上は説明の枠を 170 ピクセル残すため行の間隔を詰める。`isCivicShown()` で、前提の志向（`PrereqOrTraits`）を持たない社会制度は一覧から外す（今採用中のものは表示）。`bFavoriteCivic` で志向が付く制度の名前は黄色（`CyPlayer.isFavoriteCivicWithTraits`）
+- 社会制度の画面（`CvCivicsScreen.py`）: 元は各区分の枠が 5 行分の固定の高さで、6 行目がはみ出していた。`updateLayout()` で一番行数の多い区分に合わせて上の枠を伸ばし、大きいアイコンと説明の枠を下にずらす（5 行以下なら元と同じ座標）。9 行以上は説明の枠を 170 ピクセル残すため行の間隔を詰める。`isCivicShown()` で、前提の志向（`PrereqOrTraits`）を持たない社会制度、置換先を採用できる元の社会制度（`ReplacedCivic`）、志向で採用できない（`DisableTraits`）置換先を一覧から外す（今採用中のものは表示）。`bFavoriteCivic` で志向が付く制度の名前は黄色（`CyPlayer.isFavoriteCivicWithTraits`）
 
 ## 企業担当相の画面
 

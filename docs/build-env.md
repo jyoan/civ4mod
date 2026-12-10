@@ -22,7 +22,7 @@ CLAUDE.md の「ビルド」「配置」の補足。ビルドや配置で困っ�
 - 英語版の環境（Steam）: `C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization IV Beyond the Sword\Beyond the Sword`。日本語版の元ファイルとの比較（2026-12-03）: Python は変換後に英語版と一致（この Mod が使うファイルはすべて）、置き換えている XML 37 ファイルは日本語版と英語版で同一、流用している画像も同一、違うのはフォントだけ
 - 配布物（zip）: `python -I tools\package.py ja OUT.zip` / `python -I tools\package.py en OUT.zip --english-bts "<英語版の Beyond the Sword フォルダ>"`（先に `build.bat` / `build.bat en`）。今のブランチの Mod を、検証用データを外して `<MODNAME>\` の下に `Assets\` と `.ini` を入れた zip にする。`docs\manual\<ja または en>\`（Mod 作者向けマニュアル）があれば `<MODNAME>\Manual\` として入れ、章どうしのリンク切れと検証用データの名前（`TRAIT_TEST_〜` など。本体の `REVOLT_TEST_PROB` は除く）を調べる（ブランチにマニュアルがなければ飛ばす）。`docs\package\<MODNAME>\README_<ja または en>.txt` を `<MODNAME>\README.txt` として入れ、文中の `<MODNAME>` を Mod 名に置き換える（ファイルがなければ失敗。`<VERSION>`・`<AUTHOR>`・`<CONTACT>` が残っていれば警告）。コミットしていない変更（`docs\manual` を含む）があると失敗する
   - 外すもの: `<Type>` に単語の `TEST` を含む Info（`TRAIT_TEST_...`・`CIVILIZATION_TEST` など。`PROTEST` は対象外）、`<Tag>` に含む文言、含むコメント（無効にした検証用の呪文など）、ほかの Info に残った `TRAIT_TEST` のような 1 行の参照、`CIV4GameText_ClaudeSample_Test.xml`、`Python\ct.py`
-  - 検査: XML と Python のコードに `TEST` が残っていないこと（Python の説明コメントは除く）、`tools\check_refs.ps1 -Assets <Assets>` のエラーが 0 件であること。どれかが失敗すると zip は作らない
+  - 検査: 検証用の志向だけを書いた `PrereqOrTraits` などの前提の一覧が空になっていないこと（空の前提は「だれでも使える」になる。その Info の名前に `TEST` を入れて、丸ごと外れるようにする。2026-12-10）、XML と Python のコードに `TEST` が残っていないこと（Python の説明コメントは除く）、`tools\check_refs.ps1 -Assets <Assets>` のエラーが 0 件であること。どれかが失敗すると zip は作らない
   - 確認用に配布物を Mods に入れて起動するときは `tools\launch.ps1 -Mod <フォルダ名>`。Info の数が変わるので XML キャッシュを消す
 - 英語版の Python は git に入れず、配布物を作るときに生成する。この Mod が足した行は囲みの外にあるので、そのまま残る
 - 未確認: 英語版 3.19 の元ファイルが、囲み以外の部分でも日本語版と違うかどうか（英語版のファイルがないと確かめられない）。英語版 exe での動作確認は、英語版の環境かテスターが必要

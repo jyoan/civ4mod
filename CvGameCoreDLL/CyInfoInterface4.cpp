@@ -144,6 +144,7 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("getAllCityDefense", &CvTraitInfo::getAllCityDefense, "int ()")
 		.def("getBombardDefense", &CvTraitInfo::getBombardDefense, "int ()")
 		.def("getEspionageDefense", &CvTraitInfo::getEspionageDefense, "int ()")
+		.def("isStockEspionageBeforeContact", &CvTraitInfo::isStockEspionageBeforeContact, "bool ()")
 		.def("getCivicOptionExtraSlots", &CvTraitInfo::getCivicOptionExtraSlots, "int (int iCivicOption)")
 		.def("getNumExplorationRewards", &CvTraitInfo::getNumExplorationRewards, "int ()")
 		.def("getExplorationRewardPlotType", &CvTraitInfo::getExplorationRewardPlotType, "int (int iIndex) - 0 water, 1 home, 2 overseas old world, 3 overseas new world")

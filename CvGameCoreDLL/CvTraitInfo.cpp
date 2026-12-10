@@ -239,6 +239,7 @@ m_iForeignTradeRouteModifier(0),
 m_iAllCityDefense(0),
 m_iBombardDefense(0),
 m_iEspionageDefense(0),
+m_bStockEspionageBeforeContact(false),
 m_bNewCityStateReligion(false),
 m_paiExtraYieldThreshold(NULL),
 m_paiYieldModifier(NULL),
@@ -2396,6 +2397,13 @@ int CvTraitInfo::getEspionageDefense() const
 	return m_iEspionageDefense;
 }
 
+// bStockEspionageBeforeContact (added by this mod): the espionage points the player makes before it has met another
+// civilization are kept for the civilizations it meets, in BtS they are lost (CvPlayer::receiveEspionage)
+bool CvTraitInfo::isStockEspionageBeforeContact() const
+{
+	return m_bStockEspionageBeforeContact;
+}
+
 // ImprovedBonusYieldChanges (added by this mod): yields of a plot with the bonus and an improvement that trades it
 int CvTraitInfo::getImprovedBonusYieldChange(int iBonus, int iYield) const
 {
@@ -3273,7 +3281,7 @@ void CvTraitInfo::readModValues(CvXMLLoadUtility* pXML)
 
 // Defined with readCityEffects below
 static bool hasChildTag(CvXMLLoadUtility* pXML, const TCHAR* szTag);
-static void logDeprecatedCityTag(const TCHAR* szTraitType, const TCHAR* szOldTag, const TCHAR* szNewTags);
+static void logDeprecatedTag(const TCHAR* szTraitType, const TCHAR* szOldTag, const TCHAR* szNewTags);
 
 // The part of read() for CityFoundedUnits (added by this mod). bCoastalOnly of v1.0 is read as CityCondition/bCoastal, with a
 // line in xml.log; the next release removes it
@@ -3325,7 +3333,7 @@ void CvTraitInfo::readCityFoundedUnits(CvXMLLoadUtility* pXML)
 
 	if (bCoastalOnlyFound)
 	{
-		logDeprecatedCityTag(getType(), "CityFoundedUnits/CityFoundedUnit/bCoastalOnly", "CityFoundedUnits/CityFoundedUnit/CityCondition/bCoastal");
+		logDeprecatedTag(getType(), "CityFoundedUnits/CityFoundedUnit/bCoastalOnly", "CityFoundedUnits/CityFoundedUnit/CityCondition/bCoastal");
 	}
 }
 
@@ -3749,6 +3757,11 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 	readCommerceChanges(pXML, "GlobalWorldWonderCommerceChanges", &m_paiGlobalWorldWonderCommerceChange);
 	pXML->GetChildXmlValByName(&m_iEnemyWarWearinessModifier, "iEnemyWarWearinessModifier");
 	// NearbyCityCommerce: readCityEffects
+	readTypeList(pXML, "ForbiddenCivics", m_aszForbiddenCivicTypes);	// the tag of v1.0: readPass3()
+	if (!m_aszForbiddenCivicTypes.empty())
+	{
+		logDeprecatedTag(getType(), "ForbiddenCivics", "DisableTraits of the civics in CIV4CivicInfos.xml");
+	}
 	readTypeList(pXML, "NoTechCivics", m_aszNoTechCivicTypes);	// civics are loaded later: readPass3()
 	readTypeList(pXML, "NoAnarchyCivics", m_aszNoAnarchyCivicTypes);	// civics are loaded later: readPass3()
 	readCivicOptionExtraSlots(pXML);
@@ -4261,6 +4274,7 @@ void CvTraitInfo::readCounterpartValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iAllCityDefense, "iAllCityDefense");
 	pXML->GetChildXmlValByName(&m_iBombardDefense, "iBombardDefense");
 	pXML->GetChildXmlValByName(&m_iEspionageDefense, "iEspionageDefense");
+	pXML->GetChildXmlValByName(&m_bStockEspionageBeforeContact, "bStockEspionageBeforeContact");
 }
 
 // Whether the current node has a child szTag (added by this mod)
@@ -4332,9 +4346,9 @@ static void readNearbyCityCommerce(CvXMLLoadUtility* pXML, CityEffect& kEffect, 
 	}
 }
 
-// A tag of v1.0 that CityEffects or CityCondition replaces (added by this mod): one line in xml.log for each trait that has it.
-// v2 reads it as the new tags; the next release removes it
-static void logDeprecatedCityTag(const TCHAR* szTraitType, const TCHAR* szOldTag, const TCHAR* szNewTags)
+// A tag of v1.0 that CityEffects, CityCondition or DisableTraits of the civics replaces (added by this mod): one line in
+// xml.log for each trait that has it. v2 reads it as the new tags; the next release removes it
+static void logDeprecatedTag(const TCHAR* szTraitType, const TCHAR* szOldTag, const TCHAR* szNewTags)
 {
 	CvString szMsg;
 	szMsg.Format("Deprecated tag: %s of %s in CIV4TraitInfos.xml, read as %s. It will be removed in the next release.", szOldTag, szTraitType, szNewTags);
@@ -4388,7 +4402,7 @@ void CvTraitInfo::readCityEffects(CvXMLLoadUtility* pXML)
 				}
 				if (bDoubleFound)
 				{
-					logDeprecatedCityTag(getType(), "CityEffects/CityEffect/NearbyCityCommerce/bDoubleInCapital", "one more CityEffect with CityCondition/bCapital");
+					logDeprecatedTag(getType(), "CityEffects/CityEffect/NearbyCityCommerce/bDoubleInCapital", "one more CityEffect with CityCondition/bCapital");
 				}
 				if (bDouble && !kEffect.kCondition.bCapital && kEffect.isNearbyCityCommerce())
 				{
@@ -4414,15 +4428,15 @@ void CvTraitInfo::readCityEffects(CvXMLLoadUtility* pXML)
 		kEffect.kCondition.bCapital = true;
 		if (readCityEffectArray(pXML, "CapitalYieldModifiers", false, kEffect.aiYieldModifiers))
 		{
-			logDeprecatedCityTag(getType(), "CapitalYieldModifiers", "CityEffects/CityEffect with CityCondition/bCapital and YieldModifiers");
+			logDeprecatedTag(getType(), "CapitalYieldModifiers", "CityEffects/CityEffect with CityCondition/bCapital and YieldModifiers");
 		}
 		if (readCityEffectArray(pXML, "CapitalCommerceModifiers", true, kEffect.aiCommerceModifiers))
 		{
-			logDeprecatedCityTag(getType(), "CapitalCommerceModifiers", "CityEffects/CityEffect with CityCondition/bCapital and CommerceModifiers");
+			logDeprecatedTag(getType(), "CapitalCommerceModifiers", "CityEffects/CityEffect with CityCondition/bCapital and CommerceModifiers");
 		}
 		if (hasChildTag(pXML, "CapitalTerrainYieldPercents"))
 		{
-			logDeprecatedCityTag(getType(), "CapitalTerrainYieldPercents", "CityEffects/CityEffect with CityCondition/bCapital and TerrainYieldPercents");
+			logDeprecatedTag(getType(), "CapitalTerrainYieldPercents", "CityEffects/CityEffect with CityCondition/bCapital and TerrainYieldPercents");
 			readYieldChanges(pXML, "CapitalTerrainYieldPercents", "CapitalTerrainYieldPercent", "TerrainType", "Yields", aszTypes, aaiYields);
 			resolveYieldChanges("CapitalTerrainYieldPercents", aszTypes, aaiYields, GC.getNumTerrainInfos(), kEffect.aaiTerrainYieldPercents);
 		}
@@ -4437,7 +4451,7 @@ void CvTraitInfo::readCityEffects(CvXMLLoadUtility* pXML)
 	{
 		CityEffect kEffect;
 		kEffect.kCondition.bFormerCapital = true;
-		logDeprecatedCityTag(getType(), "FormerCapitalBuildingProductionModifiers", "CityEffects/CityEffect with CityCondition/bFormerCapital and BuildingProductionModifiers");
+		logDeprecatedTag(getType(), "FormerCapitalBuildingProductionModifiers", "CityEffects/CityEffect with CityCondition/bFormerCapital and BuildingProductionModifiers");
 		readTypeStringValueList(pXML, "FormerCapitalBuildingProductionModifiers", "FormerCapitalBuildingProductionModifier", "BuildingClassType", "iProductionModifier", kEffect.aszBuildingProductionTypes, kEffect.aiBuildingProductionValues);
 		if (!kEffect.isEmpty())
 		{
@@ -4455,7 +4469,7 @@ void CvTraitInfo::readCityEffects(CvXMLLoadUtility* pXML)
 		}
 		if (bDoubleFound)
 		{
-			logDeprecatedCityTag(getType(), "NearbyCityCommerce/bDoubleInCapital", "one more CityEffect with CityCondition/bCapital and the same NearbyCityCommerce");
+			logDeprecatedTag(getType(), "NearbyCityCommerce/bDoubleInCapital", "one more CityEffect with CityCondition/bCapital and the same NearbyCityCommerce");
 		}
 		if (bDouble && !kEffect.isEmpty())
 		{
@@ -5013,6 +5027,21 @@ bool CvTraitInfo::readPass3()
 	m_aConditionalFreeTraits = aConditions;
 	m_aszConditionalFreeTraitTypes.clear();
 
+	// ForbiddenCivics, the tag of v1.0: the same as DisableTraits of these civics with this trait
+	bool* pabForbiddenCivic = NULL;
+	resolveTypeList("ForbiddenCivics", m_aszForbiddenCivicTypes, GC.getNumCivicInfos(), &pabForbiddenCivic);
+	if (pabForbiddenCivic != NULL)
+	{
+		for (i = 0; i < GC.getNumCivicInfos(); i++)
+		{
+			if (pabForbiddenCivic[i])
+			{
+				GC.getCivicInfo((CivicTypes)i).addDisableTrait(GC.getInfoTypeForString(getType()));
+			}
+		}
+	}
+	SAFE_DELETE_ARRAY(pabForbiddenCivic);
+	m_aszForbiddenCivicTypes.clear();
 	resolveTypeList("NoTechCivics", m_aszNoTechCivicTypes, GC.getNumCivicInfos(), &m_pabNoTechCivic);
 	m_aszNoTechCivicTypes.clear();
 	resolveTypeList("NoAnarchyCivics", m_aszNoAnarchyCivicTypes, GC.getNumCivicInfos(), &m_pabNoAnarchyCivic);

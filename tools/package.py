@@ -17,7 +17,8 @@
 #   2. removes the test data (see docs\test-data.md): every Info whose <Type> has the word TEST (TRAIT_TEST_GREAT_LEAP,
 #      CIVILIZATION_TEST, ...; PROTEST is not a match), every text whose <Tag> has it, every XML comment that has it
 #      (disabled test entries), every one-line reference to such a name left in the other Infos (a TRAIT_TEST in a list),
-#      the text file CIV4GameText_ClaudeSample_Test.xml and the console helper Python\ct.py
+#      the text file CIV4GameText_ClaudeSample_Test.xml and the console helper Python\ct.py. Fails when a list of conditions
+#      (PrereqOrTraits, ...) had only such references: empty, it is no condition, so everybody could use the Info
 #   3. checks the result: no word TEST is left in the XML and in the code of the Python, and
 #      tools\check_refs.ps1 -Assets finds no error
 #   4. adds the modder manual of the edition (docs\manual\ja or docs\manual\en, as <MODNAME>\Manual\) when the branch has it,
@@ -45,6 +46,9 @@ TAG = re.compile(r'<!--.*?-->|<\?.*?\?>|<(/?)([A-Za-z_][\w.-]*)[^>]*?(/?)>', re.
 COMMENT = re.compile(r'<!--.*?-->', re.S)
 # a one-line element whose value is a name, e.g. <TraitType>TRAIT_TEST</TraitType>
 REFERENCE = re.compile(r'(?m)^[ \t]*<(\w+)>([A-Z][A-Z0-9_]*)</\1>[ \t]*\r?$')
+# a list of conditions with nothing in it, e.g. <PrereqOrTraits></PrereqOrTraits>
+EMPTY_CONDITION = re.compile(r'<(\w*(?i:prereq)\w*)>\s*</\1>')
+INFO_TYPE = re.compile(r'<Type>(\w+)</Type>')
 
 # a name of the test data in the manual (TRAIT_TEST_FOO, TEST_FOO); the names of the base game that have the word are allowed
 MANUAL_TEST_NAME = re.compile(r'(?<![A-Za-z0-9])(?:[A-Z0-9]+_)*TEST(?:_[A-Z0-9]+)*(?![A-Za-z0-9])')
@@ -123,6 +127,15 @@ def strip_references(text, name, report):
 	return remove_ranges(text, ranges)
 
 
+def empty_conditions(text):
+	"""The lists of conditions that have nothing in them, as 'TYPE of the Info: tag'."""
+	found = []
+	for m in EMPTY_CONDITION.finditer(text):
+		types = INFO_TYPE.findall(text, 0, m.start())
+		found.append('%s: %s' % (types[-1] if types else '?', m.group(1)))
+	return found
+
+
 def strip_tests(assets, report):
 	"""Remove the test data from a staged Assets folder. Returns the number of removed elements and comments."""
 	total = 0
@@ -151,7 +164,11 @@ def strip_tests(assets, report):
 				raise ValueError('%s: %s' % (relative, e))
 			total += count
 			if key == 'Type':
+				empty = empty_conditions(text)
 				text = strip_references(text, relative, report)
+				lost = [c for c in empty_conditions(text) if c not in empty]
+				if lost:
+					raise ValueError('%s: only test entries in the conditions of %s (give the Info a TEST name)' % (relative, ', '.join(lost)))
 			open(path, 'wb').write(text.encode('ascii'))
 	return total
 
