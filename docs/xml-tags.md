@@ -87,7 +87,7 @@
 
 ## 都市の条件ごとの効果 `CityEffects` と v1.0 の旧タグ（v2、2026-12-09）
 
-- 都市系の効果は、志向の `CityEffects/CityEffect` に「条件 `CityCondition` + 効果のタグ」で書く（`docs/tags/trait-cities.md`）。条件は `bCapital`・`bCoastal`・`bFreshWater`・`bRiver`・`bFormerCapital`・`bHills`・`bOverseas`・`bConquered`・`bStateReligion`・`iMinPopulation`（書いたものをすべて満たす都市。なしは全都市）。
+- 都市系の効果は、志向の `CityEffects/CityEffect` に「条件 `CityCondition` + 効果のタグ」で書く（`docs/tags/trait-cities.md`）。条件は `bCapital`・`bCoastal`・`bFreshWater`・`bRiver`・`bFormerCapital`・`bHills`・`bOverseas`・`bConquered`・`bStateReligion`・`iMinPopulation`（書いたものをすべて満たす都市。なしは全都市）。効果は `iHappiness`・`iHealth`・`iFreeSpecialist`・`iTradeRoutes`・`YieldChanges`・`CommerceChanges`・`PopulationYieldPercents`・`PopulationCommercePercents`・`YieldModifiers`・`CommerceModifiers`・`TerrainYieldPercents`・`BuildingProductionModifiers`・`NearbyCityCommerce`。
 - 都市の条件を持つ新しいタグは、`bCoastalOnly` のような専用の真偽を作らず `CityCondition` を使う（読み込みは `CityCondition::read`、判定は `CvCity::isCityConditionMet`、説明文は `getCityConditionText`）。`CityFoundedUnits` がその例。
 - `CityEffect` の中の効果のタグは BtS の名前（`YieldModifiers`・`CommerceModifiers` など）を使う。「社会制度・建物と同じ名前のタグはノードに入れない」規則の例外で、`CityEffect` の中だけ。
 - 首都や沿岸に固定だった v1.0 のタグは v2 では読めるが非推奨（xml.log に 1 行）で、次の版で削除する:

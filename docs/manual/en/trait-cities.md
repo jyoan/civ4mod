@@ -207,7 +207,15 @@ When a world wonder is completed by production in a city of the player:
   - `bConquered`: a conquered city: the present owner took it by conquest, and another player (or the barbarians) founded it. A city from a trade, a gift or a culture flip does not count, and neither does a city that you founded, lost and then took back.
   - `bStateReligion`: a city that has the state religion of its owner. Without a state religion, no city meets it.
   - `iMinPopulation`: a city with a population of N or more (0 is no condition).
-- Effect tags (a tag with the name of a civic or building tag has the same effect):
+- Effect tags (a tag with the name of a civic or building tag has the same effect). When a city meets several items with the same effect, the values are added:
+  - `iHappiness` (integer): happiness. A negative sum is unhappiness.
+  - `iHealth` (integer): health. A negative sum is unhealthiness.
+  - `iFreeSpecialist` (integer): free specialists of any type. A negative value takes away other free specialists, such as those from buildings, but never citizens.
+  - `iTradeRoutes` (integer): number of trade routes. `MAX_TRADE_ROUTES` still limits the total of the city.
+  - `YieldChanges` (`<iYield>` list): flat yield of the city. The modifiers (%) of buildings and the like apply to it.
+  - `CommerceChanges` (`<iCommerce>` list): flat commerce of the city. The modifiers (%) of buildings and the like apply to it.
+  - `PopulationYieldPercents` (`<iYield>` list): yield for each population of the city, in 1/100 (50 is +1 for every 2 population), summed and then rounded down. Angry citizens count too.
+  - `PopulationCommercePercents` (`<iCommerce>` list): commerce for each population of the city, in 1/100. The game keeps fractions of commerce, so it is not rounded.
   - `YieldModifiers` (`<iYield>` list): yield modifier (%).
   - `CommerceModifiers` (`<iCommerce>` list): commerce modifier (%).
   - `TerrainYieldPercents`: a list of `<TerrainYieldPercent>` with `<TerrainType>` and `<Yields>`, in 1/100. For each tile of that terrain in the area of the city (only in your territory; the city tile counts too), the city gets the yield, summed and then rounded down. The yield of the tiles themselves does not change. It is updated at the start of the turn, and when the trait or a condition of the city (the capital, the population, a religion and so on) changes.
@@ -228,6 +236,8 @@ When a world wonder is completed by production in a city of the player:
 		<CityCondition>
 			<bCapital>1</bCapital>
 		</CityCondition>
+		<iHappiness>2</iHappiness>
+		<iTradeRoutes>1</iTradeRoutes>
 		<YieldModifiers>
 			<iYield>0</iYield>
 			<iYield>25</iYield>
@@ -258,6 +268,11 @@ When a world wonder is completed by production in a city of the player:
 			<bStateReligion>1</bStateReligion>
 			<iMinPopulation>6</iMinPopulation>
 		</CityCondition>
+		<iFreeSpecialist>1</iFreeSpecialist>
+		<PopulationCommercePercents>
+			<iCommerce>0</iCommerce>
+			<iCommerce>50</iCommerce>
+		</PopulationCommercePercents>
 		<CommerceModifiers>
 			<iCommerce>10</iCommerce>
 		</CommerceModifiers>

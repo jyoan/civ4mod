@@ -189,7 +189,7 @@ public:
 	bool isCoastal(int iMinWaterSize) const;																									// Exposed to Python
 	bool isCityConditionMet(const CityCondition& kCondition) const;	// added by this mod: CityCondition of the CityEffects
 	static bool isNewCityConditionMet(const CityCondition& kCondition, const CvPlot* pPlot, PlayerTypes ePlayer);	// added by this mod
-	void updateCityEffects();	// added by this mod: CityEffects of the traits
+	void updateCityEffects(bool bTradeRoutes = true);	// added by this mod: CityEffects of the traits
 	bool isDisorder() const;																			// Exposed to Python				 
 	bool isHolyCity(ReligionTypes eIndex) const;									// Exposed to Python				
 	bool isHolyCity() const;																			// Exposed to Python				
@@ -455,6 +455,15 @@ public:
 	int getTraitBonusHappiness(bool bGood) const;	// added by this mod: BonusHappinessChanges of the traits
 	int getTraitBonusHealth(bool bGood) const;	// added by this mod: BonusHealthChanges of the traits
 	int getTraitCityTerrainYield(YieldTypes eIndex) const;	// added by this mod: TerrainYieldPercents of the CityEffects of the traits
+	// The CityEffects of the traits of the owner whose condition the city meets (added by this mod)
+	int getCityEffectHappiness() const;	// iHappiness
+	int getCityEffectHealth() const;	// iHealth
+	int getCityEffectFreeSpecialist() const;	// iFreeSpecialist
+	int getCityEffectTradeRoutes() const;	// iTradeRoutes
+	int getCityEffectYield(YieldTypes eIndex) const;	// YieldChanges
+	int getCityEffectCommerce(CommerceTypes eIndex) const;	// CommerceChanges
+	int getPopulationYield(YieldTypes eIndex) const;	// PopulationYieldPercents
+	int getPopulationCommerceTimes100(CommerceTypes eIndex) const;	// PopulationCommercePercents
 	int getCityEffectYieldModifier(YieldTypes eIndex) const;	// added by this mod: YieldModifiers of the CityEffects of the traits
 	int getCityEffectCommerceModifier(CommerceTypes eIndex, TraitTypes eTrait = NO_TRAIT) const;	// added by this mod: CommerceModifiers of the CityEffects
 	int getTraitCommerceHealth() const;	// added by this mod: CommerceHealths of the traits

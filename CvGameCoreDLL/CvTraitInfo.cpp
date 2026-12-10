@@ -1991,6 +1991,21 @@ bool CvTraitInfo::isAnyNearbyCityCommerce() const
 	return false;
 }
 
+bool CvTraitInfo::isAnyCityTradeRoutes() const
+{
+	int iI;
+
+	for (iI = 0; iI < getNumCityEffects(); iI++)
+	{
+		if (m_aCityEffects[iI].iTradeRoutes != 0)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
 // CityCondition (added by this mod): see CvInfos.h. CvCity::isCityConditionMet checks it
 bool CityCondition::isEmpty() const
 {
@@ -2035,6 +2050,46 @@ void CityCondition::read(CvXMLLoadUtility* pXML)
 }
 
 // CityEffect (added by this mod): see CvInfos.h
+int CityEffect::getHappiness() const
+{
+	return iHappiness;
+}
+
+int CityEffect::getHealth() const
+{
+	return iHealth;
+}
+
+int CityEffect::getFreeSpecialist() const
+{
+	return iFreeSpecialist;
+}
+
+int CityEffect::getTradeRoutes() const
+{
+	return iTradeRoutes;
+}
+
+int CityEffect::getYieldChange(int iYield) const
+{
+	return getVectorValue(aiYieldChanges, iYield);
+}
+
+int CityEffect::getCommerceChange(int iCommerce) const
+{
+	return getVectorValue(aiCommerceChanges, iCommerce);
+}
+
+int CityEffect::getPopulationYieldPercent(int iYield) const
+{
+	return getVectorValue(aiPopulationYieldPercents, iYield);
+}
+
+int CityEffect::getPopulationCommercePercent(int iCommerce) const
+{
+	return getVectorValue(aiPopulationCommercePercents, iCommerce);
+}
+
 int CityEffect::getYieldModifier(int iYield) const
 {
 	return getVectorValue(aiYieldModifiers, iYield);
@@ -2069,9 +2124,10 @@ bool CityEffect::isNearbyCityCommerce() const
 	return (iNearbyCityRange > 0 && !aiNearbyCityCommerce.empty());
 }
 
+// No effect at all: readCityEffects leaves the item out, so every effect must be checked here
 bool CityEffect::isEmpty() const
 {
-	return (aiYieldModifiers.empty() && aiCommerceModifiers.empty() && aaiTerrainYieldPercents.empty() && aiBuildingProductionModifiers.empty() && aszBuildingProductionTypes.empty() && !isNearbyCityCommerce());
+	return (iHappiness == 0 && iHealth == 0 && iFreeSpecialist == 0 && iTradeRoutes == 0 && aiYieldChanges.empty() && aiCommerceChanges.empty() && aiPopulationYieldPercents.empty() && aiPopulationCommercePercents.empty() && aiYieldModifiers.empty() && aiCommerceModifiers.empty() && aaiTerrainYieldPercents.empty() && aiBuildingProductionModifiers.empty() && aszBuildingProductionTypes.empty() && !isNearbyCityCommerce());
 }
 
 // The item applies to the unit or building (added by this mod). No flag: any unit or building
@@ -4285,9 +4341,8 @@ static void logDeprecatedCityTag(const TCHAR* szTraitType, const TCHAR* szOldTag
 	gDLL->logMsg("xml.log", szMsg.c_str());
 }
 
-// CityEffects (added by this mod): any number of CityEffect, each a CityCondition and its effects (YieldModifiers,
-// CommerceModifiers, TerrainYieldPercents, BuildingProductionModifiers, NearbyCityCommerce). The tags of v1.0 that it
-// replaces are read into it here, with a line in xml.log; the next release removes them:
+// CityEffects (added by this mod): any number of CityEffect, each a CityCondition and its effects (see CityEffect in
+// CvInfos.h). The tags of v1.0 that it replaces are read into it here, with a line in xml.log; the next release removes them:
 //   CapitalYieldModifiers, CapitalCommerceModifiers, CapitalTerrainYieldPercents: an item with CityCondition/bCapital
 //   FormerCapitalBuildingProductionModifiers: an item with CityCondition/bFormerCapital and BuildingProductionModifiers
 //   NearbyCityCommerce/bDoubleInCapital: one more item with CityCondition/bCapital and the same NearbyCityCommerce
@@ -4310,6 +4365,14 @@ void CvTraitInfo::readCityEffects(CvXMLLoadUtility* pXML)
 			{
 				CityEffect kEffect;
 				kEffect.kCondition.read(pXML);
+				pXML->GetChildXmlValByName(&kEffect.iHappiness, "iHappiness");
+				pXML->GetChildXmlValByName(&kEffect.iHealth, "iHealth");
+				pXML->GetChildXmlValByName(&kEffect.iFreeSpecialist, "iFreeSpecialist");
+				pXML->GetChildXmlValByName(&kEffect.iTradeRoutes, "iTradeRoutes");
+				readCityEffectArray(pXML, "YieldChanges", false, kEffect.aiYieldChanges);
+				readCityEffectArray(pXML, "CommerceChanges", true, kEffect.aiCommerceChanges);
+				readCityEffectArray(pXML, "PopulationYieldPercents", false, kEffect.aiPopulationYieldPercents);
+				readCityEffectArray(pXML, "PopulationCommercePercents", true, kEffect.aiPopulationCommercePercents);
 				readCityEffectArray(pXML, "YieldModifiers", false, kEffect.aiYieldModifiers);
 				readCityEffectArray(pXML, "CommerceModifiers", true, kEffect.aiCommerceModifiers);
 				// The terrains are loaded before the traits

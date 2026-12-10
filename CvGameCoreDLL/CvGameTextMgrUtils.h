@@ -3,7 +3,8 @@
 // CvGameTextMgrUtils.h (added by this mod)
 //
 // Help text helpers shared by CvGameTextMgr.cpp and CvGameTextMgrTrait.cpp. getBuildResultDescription is defined in
-// CvGameTextMgr.cpp, getLinkText, getConditionalFreeTraitConditions and getCityConditionText in CvGameTextMgrTrait.cpp.
+// CvGameTextMgr.cpp; getLinkText, getConditionalFreeTraitConditions, getCityConditionText and formatHundredths in
+// CvGameTextMgrTrait.cpp.
 
 #ifndef CV_GAME_TEXT_MGR_UTILS_H
 #define CV_GAME_TEXT_MGR_UTILS_H
@@ -19,6 +20,8 @@ CvWString getLinkText(const wchar* szName);
 CvWString getConditionalFreeTraitConditions(const ConditionalFreeTrait& kCondition, bool bShowRecord, PlayerTypes eActivePlayer, int iSkipCivic);
 // A CityCondition as the end of a line: " in Capital" (added by this mod; see CvGameTextMgrTrait.cpp)
 CvWString getCityConditionText(const CityCondition& kCondition);
+// A value in 1/100 with its sign: "+1" or "+0.50" (added by this mod)
+CvWString formatHundredths(int iValue);
 
 // The start bias of a civilization or a trait as a list: "Coast +200%, Desert +40% per tile" (added by this mod)
 template <class T>

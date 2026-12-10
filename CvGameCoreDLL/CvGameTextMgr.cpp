@@ -11056,6 +11056,14 @@ void CvGameTextMgr::setBadHealthHelp(CvWStringBuffer &szBuffer, CvCity& city)
 			szBuffer.append(NEWLINE);
 		}
 
+		// iHealth of the CityEffects of the traits (added by this mod)
+		iHealth = -(city.getCityEffectHealth());
+		if (iHealth > 0)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_MISC_HEALTH_FROM_CITY_EFFECTS", iHealth));
+			szBuffer.append(NEWLINE);
+		}
+
 		iHealth = -(city.totalBadBuildingHealth());
 		if (iHealth > 0)
 		{
@@ -11196,6 +11204,14 @@ void CvGameTextMgr::setGoodHealthHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		if (iHealth > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_MISC_GOOD_HEALTH_FROM_TRAIT_COMMERCE", iHealth));
+			szBuffer.append(NEWLINE);
+		}
+
+		// iHealth of the CityEffects of the traits (added by this mod)
+		iHealth = city.getCityEffectHealth();
+		if (iHealth > 0)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_MISC_GOOD_HEALTH_FROM_CITY_EFFECTS", iHealth));
 			szBuffer.append(NEWLINE);
 		}
 
@@ -11485,6 +11501,16 @@ void CvGameTextMgr::setAngerHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		}
 		iOldAnger = iNewAnger;
 
+		// iHappiness of the CityEffects of the traits (added by this mod)
+		iNewAnger -= std::min(0, city.getCityEffectHappiness());
+		iAnger = ((iNewAnger - iOldAnger) + std::min(0, iOldAnger));
+		if (iAnger > 0)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_ANGER_CITY_EFFECTS", iAnger));
+			szBuffer.append(NEWLINE);
+		}
+		iOldAnger = iNewAnger;
+
 		iNewAnger -= std::min(0, city.getReligionBadHappiness());
 		iAnger = ((iNewAnger - iOldAnger) + std::min(0, iOldAnger));
 		if (iAnger > 0)
@@ -11639,6 +11665,15 @@ void CvGameTextMgr::setHappyHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		{
 			iTotalHappy += iHappy;
 			szBuffer.append(gDLL->getText("TXT_KEY_HAPPY_TRAIT_BONUSES", iHappy));
+			szBuffer.append(NEWLINE);
+		}
+
+		// iHappiness of the CityEffects of the traits (added by this mod)
+		iHappy = city.getCityEffectHappiness();
+		if (iHappy > 0)
+		{
+			iTotalHappy += iHappy;
+			szBuffer.append(gDLL->getText("TXT_KEY_HAPPY_CITY_EFFECTS", iHappy));
 			szBuffer.append(NEWLINE);
 		}
 
@@ -15438,6 +15473,23 @@ void CvGameTextMgr::setCommerceHelp(CvWStringBuffer &szBuffer, CvCity& city, Com
 		iBaseCommerceRate += 100 * iNearbyCityCommerce;
 	}
 
+	// CommerceChanges and PopulationCommercePercents of the CityEffects of the traits (added by this mod)
+	int iCityEffectCommerce = city.getCityEffectCommerce(eCommerceType);
+	if (0 != iCityEffectCommerce)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_CITY_EFFECT_COMMERCE", iCityEffectCommerce, info.getChar()));
+		szBuffer.append(NEWLINE);
+		iBaseCommerceRate += 100 * iCityEffectCommerce;
+	}
+
+	int iPopulationCommerce = city.getPopulationCommerceTimes100(eCommerceType);
+	if (0 != iPopulationCommerce)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_POPULATION_COMMERCE", formatHundredths(iPopulationCommerce).GetCString(), info.getChar()));
+		szBuffer.append(NEWLINE);
+		iBaseCommerceRate += iPopulationCommerce;
+	}
+
 	// AngryCommerceChanges and UnhealthyCommerceChanges (added by this mod)
 	int iAngryCommerce = city.getAngryCommerce(eCommerceType);
 	if (0 != iAngryCommerce)
@@ -15644,6 +15696,8 @@ void CvGameTextMgr::setBaseYieldBreakdownHelp(CvWStringBuffer &szBuffer, CvCity&
 	int iTraitReligions;
 	int iTraitWonders;
 	int iTraitCityTerrain;
+	int iTraitPopulation;
+	int iTraitOther;
 	int iTradeRoutes = 0;
 	int iCorporations = 0;
 	int iAngry;
@@ -15678,12 +15732,14 @@ void CvGameTextMgr::setBaseYieldBreakdownHelp(CvWStringBuffer &szBuffer, CvCity&
 	}
 	iBuildings += city.getDynamicBuildingYield(eYieldType);
 	// The dynamic yield also holds the flat yields of the traits. Shown by where they come from: the religions, the world
-	// wonders, and the rest (YieldChanges)
+	// wonders, the terrain, the population, and the rest (YieldChanges of the traits and of their CityEffects)
 	iTraits = city.getTraitYield(eYieldType);
 	iBuildings -= iTraits;
 	iTraitReligions = GET_PLAYER(city.getOwnerINLINE()).getYieldPerReligion(eYieldType) * city.getReligionCount();
 	iTraitWonders = GET_PLAYER(city.getOwnerINLINE()).getTraitWorldWonderYield(eYieldType) * city.getNumWorldWonders() + GET_PLAYER(city.getOwnerINLINE()).getTraitGlobalWorldWonderYield(eYieldType) * GET_PLAYER(city.getOwnerINLINE()).getNumWorldWonders();
 	iTraitCityTerrain = city.getTraitCityTerrainYield(eYieldType);
+	iTraitPopulation = city.getPopulationYield(eYieldType);
+	iTraitOther = iTraits - iTraitReligions - iTraitWonders - iTraitCityTerrain - iTraitPopulation;
 
 	iTradeRoutes = city.getTradeYield(eYieldType);
 	iCorporations = city.getCorporationYield(eYieldType);
@@ -15725,9 +15781,15 @@ void CvGameTextMgr::setBaseYieldBreakdownHelp(CvWStringBuffer &szBuffer, CvCity&
 		szBuffer.append(NEWLINE);
 	}
 
-	if (iTraits - iTraitReligions - iTraitWonders - iTraitCityTerrain != 0)
+	if (iTraitPopulation != 0)
 	{
-		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_YIELD_TRAITS", iTraits - iTraitReligions - iTraitWonders - iTraitCityTerrain, info.getChar()));
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_YIELD_TRAIT_POPULATION", iTraitPopulation, info.getChar()));
+		szBuffer.append(NEWLINE);
+	}
+
+	if (iTraitOther != 0)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_YIELD_TRAITS", iTraitOther, info.getChar()));
 		szBuffer.append(NEWLINE);
 	}
 

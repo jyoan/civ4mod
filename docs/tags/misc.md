@@ -115,6 +115,7 @@
   - ほかの文明が持つ技術を蛮族が少しずつ得る処理（`CvTeam::doTurn`。2026-11-29）
   - ワールドビルダーの「時代の技術をまとめて与える」（`CvWorldBuilderScreen.py`。2026-11-29）
 - 都市を失うとき（`CvCity::kill`。占領・取引・破壊・文化による寝返りのどれでも通る）、人口と建物の分の商業はなくなるが、文明が都市ごとに与える定額の商業（志向の `CommerceChanges` など）は残り、元の持ち主の合計（`CvPlayer::getCommerceRate`）に入ったままだった。BtS では創造志向の文化だけなので、金・研究・諜報には影響しなかった。この Mod では志向の `CommerceChanges`・`YieldChanges`・`NearbyCityCommerce`・`CityEffects` の地形の産出などが、都市を失うたびに収入に残っていた。都市を消す直前に、その都市の商業を合計から引く（2026-12-10）。それより前のセーブで残った分は直らない
+- 建物に後から足した不衛生（`CvCity::getExtraBuildingBadHealth`。社会制度・志向の `BuildingHealthChanges`、イベントの `BuildingExtraHealths`、建物の `TechChanges/Health`・`iHealthPercentPerPopulation` のマイナスの値）が、都市の不衛生（`CvCity::badHealth`）に 2 回入っていた。`totalBadBuildingHealth` に含まれているのに、最後にもう一度足していたため。内訳に出るのは 1 回分だけで、合計と合わなかった。リサイクル施設などの `bBuildingOnlyHealthy` で建物の不衛生をなくしても、1 回分が残っていた。この Mod では 1 回だけ数える（2026-12-10）。BtS のデータにマイナスの値はなく、元のゲームの数値は変わらない。幸福と、衛生のプラス側には同じ重複はない
 - シッズ・スシ社の重役のユニットクラス（`UNITCLASS_EXECUTIVE_2`）の名前のキーが、BtS(J) の `CIV4UnitClassInfos.xml` では `CHANGED_TXT_KEY_UNIT_EXECUTIVE_2` で、そのテキストはどこにもなかった（テキストは `CIV4GameText_BTS_Fixed.xml` の `TXT_KEY_UNIT_EXECUTIVE_2`「シド寿司社重役」に改名されている）。ユニットクラスの名前を出す所（志向の `FreePromotionSets` の説明など）に「CHANGED TXT KEY UNIT EXECUTIVE 2」と出ていた。この Mod のコピーで `TXT_KEY_UNIT_EXECUTIVE_2` に直した（2026-11-19）。ほかの `CHANGED_TXT_KEY_*`（企業 2、三段櫂船のペディア）はテキストがある
 
 ## 画面の表示の追加

@@ -1309,7 +1309,7 @@ void CvGameTextMgr::parseTraitMiseryAndLakeEffects(CvWStringBuffer& szHelpString
 }
 
 // A value in 1/100 as "+1" or "+0.50" (added by this mod)
-static CvWString formatHundredths(int iValue)
+CvWString formatHundredths(int iValue)
 {
 	CvWString szValue;
 
@@ -2332,6 +2332,24 @@ CvWString getCityConditionText(const CityCondition& kCondition)
 	return gDLL->getText(((kCondition.getNumSet() > 1) ? "TXT_KEY_CITY_CONDITION_IN_ALL" : "TXT_KEY_CITY_CONDITION_IN"), szList.GetCString());
 }
 
+// One line of a CityEffect with one number (added by this mod), when it is not 0: "+2[happy] in Capital"
+static void appendCityEffectValueLine(CvWStringBuffer& szHelpString, const char* szKey, int iValue, const CvWString& szCondition)
+{
+	if (iValue != 0)
+	{
+		appendTraitLine(szHelpString, gDLL->getText(szKey, iValue, szCondition.GetCString()));
+	}
+}
+
+// The values (1/100) of one thing as "+0.50[food], +1[commerce]" for a CityEffect (added by this mod): appends them to szList
+static void appendHundredths(CvWString& szList, int iValue, int iChar)
+{
+	if (iValue != 0)
+	{
+		szList += (szList.empty() ? L"" : L", ") + CvWString::format(L"%s%c", formatHundredths(iValue).GetCString(), iChar);
+	}
+}
+
 // CityEffects (added by this mod): the effects of each item, each line ending with the condition of the item ("(in
 // Capital)"). The values of the XML only, so it also works before the game starts
 void CvGameTextMgr::parseTraitCityEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait)
@@ -2341,7 +2359,6 @@ void CvGameTextMgr::parseTraitCityEffects(CvWStringBuffer& szHelpString, TraitTy
 	CvWString szCondition;
 	CvWString szText;
 	CvWString szYields;
-	CvWString szOne;
 	int iValue;
 	int iI, iJ, iK;
 
@@ -2351,6 +2368,37 @@ void CvGameTextMgr::parseTraitCityEffects(CvWStringBuffer& szHelpString, TraitTy
 	{
 		const CityEffect& kEffect = kTrait.getCityEffect(iI);
 		szCondition = getCityConditionText(kEffect.kCondition);
+
+		// iHappiness, iHealth, iFreeSpecialist, iTradeRoutes: "+2[happy] in Capital"
+		appendCityEffectValueLine(szHelpString, "TXT_KEY_TRAIT_CITY_HAPPINESS", kEffect.iHappiness, szCondition);
+		appendCityEffectValueLine(szHelpString, "TXT_KEY_TRAIT_CITY_HEALTH", kEffect.iHealth, szCondition);
+		appendCityEffectValueLine(szHelpString, "TXT_KEY_TRAIT_CITY_FREE_SPECIALIST", kEffect.iFreeSpecialist, szCondition);
+		appendCityEffectValueLine(szHelpString, "TXT_KEY_TRAIT_CITY_TRADE_ROUTES", kEffect.iTradeRoutes, szCondition);
+
+		// YieldChanges, CommerceChanges: "+2[production] in Capital"
+		if (!kEffect.aiYieldChanges.empty())
+		{
+			setYieldChangeHelp(szHelpString, szStart, L"", szCondition, &kEffect.aiYieldChanges[0], false, false);
+		}
+		if (!kEffect.aiCommerceChanges.empty())
+		{
+			setCommerceChangeHelp(szHelpString, szStart, L"", szCondition, &kEffect.aiCommerceChanges[0], false, false);
+		}
+
+		// PopulationYieldPercents, PopulationCommercePercents: "+0.50[food], +0.25[research] per population in Capital"
+		szYields.clear();
+		for (iK = 0; iK < NUM_YIELD_TYPES; iK++)
+		{
+			appendHundredths(szYields, kEffect.getPopulationYieldPercent(iK), GC.getYieldInfo((YieldTypes)iK).getChar());
+		}
+		for (iK = 0; iK < NUM_COMMERCE_TYPES; iK++)
+		{
+			appendHundredths(szYields, kEffect.getPopulationCommercePercent(iK), GC.getCommerceInfo((CommerceTypes)iK).getChar());
+		}
+		if (!szYields.empty())
+		{
+			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_CITY_PER_POPULATION", szYields.GetCString(), szCondition.GetCString()));
+		}
 
 		// YieldModifiers, CommerceModifiers: "+25%[production] (in Capital)", as the civics
 		if (!kEffect.aiYieldModifiers.empty())
@@ -2368,12 +2416,7 @@ void CvGameTextMgr::parseTraitCityEffects(CvWStringBuffer& szHelpString, TraitTy
 			szYields.clear();
 			for (iK = 0; iK < NUM_YIELD_TYPES; iK++)
 			{
-				iValue = kEffect.getTerrainYieldPercent(iJ, iK);
-				if (iValue != 0)
-				{
-					szOne.Format(L"%s%c", formatHundredths(iValue).GetCString(), GC.getYieldInfo((YieldTypes)iK).getChar());
-					szYields += (szYields.empty() ? L"" : L", ") + szOne;
-				}
+				appendHundredths(szYields, kEffect.getTerrainYieldPercent(iJ, iK), GC.getYieldInfo((YieldTypes)iK).getChar());
 			}
 			if (!szYields.empty())
 			{
