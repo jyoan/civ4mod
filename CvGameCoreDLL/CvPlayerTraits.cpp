@@ -5446,7 +5446,7 @@ void CvPlayer::doFoundingOverlord(CvCity* pCity)
 	for (iI = 0; iI < GC.getNumTechInfos(); iI++)
 	{
 		bValid = (GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).isFreeTechs(iI) || GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).isAIFreeTechs(iI));
-		bValid = bValid || (GC.getTechInfo((TechTypes)iI).getEra() < GC.getGameINLINE().getStartEra());
+		bValid = bValid || GC.getGameINLINE().isStartEraTech((TechTypes)iI);
 		bValid = bValid || GC.getCivilizationInfo(eCiv).isCivilizationFreeTechs(iI);
 		if (bValid && !GET_TEAM(eNewTeam).isHasTech((TechTypes)iI))
 		{

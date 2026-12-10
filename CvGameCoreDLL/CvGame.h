@@ -322,6 +322,7 @@ public:
 	DllExport void setGameState(GameStateTypes eNewValue);
 
 	DllExport EraTypes getStartEra() const;																			// Exposed to Python
+	bool isStartEraTech(TechTypes eTech) const;	// added by this mod
 
 	DllExport CalendarTypes getCalendar() const;																// Exposed to Python
 
