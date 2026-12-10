@@ -920,6 +920,14 @@ void CvCity::kill(bool bUpdatePlotGroups)
 
 	CvEventReporter::getInstance().cityLost(this);
 
+	// A city without citizens and buildings still has what its owner gives every city (CommerceChanges, YieldChanges and
+	// CityEffects of the traits and the like). The owner must not keep it in its total commerce (added by this mod)
+	for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
+	{
+		GET_PLAYER(getOwnerINLINE()).changeCommerceRate(((CommerceTypes)iI), -(m_aiCommerceRate[iI]));
+		m_aiCommerceRate[iI] = 0;
+	}
+
 	GET_PLAYER(getOwnerINLINE()).deleteCity(getID());
 
 	pPlot->updateCulture(true, false);
