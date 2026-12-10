@@ -456,7 +456,8 @@
 	</ElementType>
 	<ElementType name="iInflationModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iPillageGoldModifier" content="textOnly" dt:type="int"/>
-	<!-- Trait tags: Capital -->
+	<!-- Trait tags: Capital. CapitalYieldModifiers, CapitalCommerceModifiers and CapitalTerrainYieldPercents are deprecated
+	     in v2 (CityEffects with CityCondition/bCapital) and will be removed in the next release -->
 	<ElementType name="CapitalYieldModifiers" content="eltOnly">
 		<element type="iYield" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
@@ -732,6 +733,7 @@
 	<ElementType name="NationalWonderMaxChanges" content="eltOnly">
 		<element type="NationalWonderMaxChange" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<!-- FormerCapitalBuildingProductionModifiers: deprecated in v2 (CityEffects with CityCondition/bFormerCapital) -->
 	<ElementType name="FormerCapitalBuildingProductionModifier" content="eltOnly">
 		<element type="BuildingClassType"/>
 		<element type="iProductionModifier"/>
@@ -810,11 +812,50 @@
 		<element type="iRevoltChance" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="bNoForeignCultureAnger" content="textOnly" dt:type="boolean"/>
+	<!-- bDoubleInCapital: deprecated in v2 (CityEffects with CityCondition/bCapital) -->
 	<ElementType name="bDoubleInCapital" content="textOnly" dt:type="boolean"/>
 	<ElementType name="NearbyCityCommerce" content="eltOnly">
 		<element type="iRange" minOccurs="0"/>
 		<element type="CommerceChanges" minOccurs="0"/>
 		<element type="bDoubleInCapital" minOccurs="0"/>
+	</ElementType>
+	<!-- CityEffects: effects in the cities that meet the CityCondition of each item (v2). No condition: every city -->
+	<ElementType name="bCapital" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bCoastal" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bFreshWater" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bRiver" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bFormerCapital" content="textOnly" dt:type="boolean"/>
+	<ElementType name="CityCondition" content="eltOnly">
+		<element type="bCapital" minOccurs="0"/>
+		<element type="bCoastal" minOccurs="0"/>
+		<element type="bFreshWater" minOccurs="0"/>
+		<element type="bRiver" minOccurs="0"/>
+		<element type="bFormerCapital" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="TerrainYieldPercent" content="eltOnly">
+		<element type="TerrainType"/>
+		<element type="Yields"/>
+	</ElementType>
+	<ElementType name="TerrainYieldPercents" content="eltOnly">
+		<element type="TerrainYieldPercent" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="BuildingProductionModifier" content="eltOnly">
+		<element type="BuildingClassType"/>
+		<element type="iProductionModifier"/>
+	</ElementType>
+	<ElementType name="BuildingProductionModifiers" content="eltOnly">
+		<element type="BuildingProductionModifier" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="CityEffect" content="eltOnly">
+		<element type="CityCondition" minOccurs="0"/>
+		<element type="YieldModifiers" minOccurs="0"/>
+		<element type="CommerceModifiers" minOccurs="0"/>
+		<element type="TerrainYieldPercents" minOccurs="0"/>
+		<element type="BuildingProductionModifiers" minOccurs="0"/>
+		<element type="NearbyCityCommerce" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="CityEffects" content="eltOnly">
+		<element type="CityEffect" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="iNewWorldCityPopulation" content="textOnly" dt:type="int"/>
 	<ElementType name="iOverseasCityPopulation" content="textOnly" dt:type="int"/>
@@ -1499,7 +1540,7 @@
 		<element type="GoldInterest" minOccurs="0"/>
 		<element type="iInflationModifier" minOccurs="0"/>
 		<element type="iPillageGoldModifier" minOccurs="0"/>
-		<!-- Capital -->
+		<!-- Capital (the first three: deprecated in v2) -->
 		<element type="CapitalYieldModifiers" minOccurs="0"/>
 		<element type="CapitalCommerceModifiers" minOccurs="0"/>
 		<element type="CapitalTerrainYieldPercents" minOccurs="0"/>
@@ -1578,6 +1619,7 @@
 		<element type="CultureFlip" minOccurs="0"/>
 		<element type="bNoForeignCultureAnger" minOccurs="0"/>
 		<element type="NearbyCityCommerce" minOccurs="0"/>
+		<element type="CityEffects" minOccurs="0"/>
 		<element type="Regions" minOccurs="0"/>
 		<!-- Maintenance and unit upkeep -->
 		<element type="iUpkeepModifier" minOccurs="0"/>

@@ -9,12 +9,13 @@
 - 文明全体に 1 回だけ適用。
 - `iFreeExperience` は社会制度と同じく**都市で生産したユニットだけ**に付く（ゲーム開始時に配られるユニットには付かない）
 
-## `TraitInfo/YieldModifiers`、`CapitalYieldModifiers`、`CapitalCommerceModifiers`、`SpecialistExtraCommerces`
+## `TraitInfo/YieldModifiers`、`SpecialistExtraCommerces`
 
 - ファイル: `CIV4TraitInfos.xml`
-- 社会制度の同名タグと同じ効果（全都市／首都の産出 %、首都の商業 %、専門家 1 人あたりの商業）。
+- 社会制度の同名タグと同じ効果（全都市の産出 %、専門家 1 人あたりの商業）。
 - `<iYield>` は食料・生産・商業、`<iCommerce>` は金・研究・文化・諜報の順。
 - 文明全体に 1 回だけ適用
+- 首都の産出 %・商業 %（`CapitalYieldModifiers`・`CapitalCommerceModifiers`）は v2 で `CityEffects` に替えた（`trait-cities.md`）
 
 ## `TraitInfo/SpecialistYieldChanges`、`SpecialistCommerceChanges`
 
@@ -395,16 +396,18 @@
 
 - ファイル: `CIV4TraitInfos.xml`
 - 2026-11-26（パカル2世の案）。
-- 子要素: `iRange`（タイルの範囲）、`CommerceChanges`（`<iCommerce>` は金・研究・文化・諜報の順）、`bDoubleInCapital`。
+- 子要素: `iRange`（タイルの範囲）、`CommerceChanges`（`<iCommerce>` は金・研究・文化・諜報の順）、`bDoubleInCapital`（v2 で非推奨）。
 - 自分の各都市に、`iRange` タイル以内にある自分のほかの都市 1 つにつき、商業 +N。
 - 距離は `plotDistance`（都市圏と同じ形。範囲 3 なら 37 タイル）。
 - 別の大陸・海の向こうの都市も数える。自分自身は数えない。
-- `bDoubleInCapital` が 1 なら、首都ではその志向の分を 2 倍にする。
-- 複数の志向が持つときは、志向ごとにその範囲で数え、首都の 2 倍も志向ごとにかけてから足す（`sumTraitValues` ではなく志向のループ）。
+- v2 から `CityEffects/CityEffect` の中にも書ける。そのときは `CityCondition` を満たす都市だけが受け取る（数える相手の都市には条件をかけない）。志向の直下に書いたものは条件なしの項目として読む（`trait-cities.md` の `CityEffects`）。
+- `bDoubleInCapital` が 1 なら首都では 2 倍（v1.0 のタグ。v2 では同じ `NearbyCityCommerce` を持つ `CityCondition/bCapital` の項目をもう 1 つ足すのと同じに読み替え、xml.log に 1 行出す。次の版で削除）。
+- 複数の志向・項目があるときは、項目ごとにその範囲で数えて足す（`sumTraitValues` ではなく項目のループ）。
+- AI: 都市を建てる場所の評価に足す（`CvPlayerAI::AI_nearbyCityFoundValue`。新しい都市が条件を満たす項目は近くの都市の数だけ、近くの都市のうち条件を満たすものの数だけ）。持っていれば都市の間隔を詰める（`AI_foundValue` の `bDenseCities`）。
 - 保存しない。商業の計算のたびに数え直す（`CvPlayer::getNearbyCityCommerce`。`CvCity::getBaseCommerceRateTimes100` で足す）。
 - 都市が増減したら持ち主の全都市の商業を計算し直す（`CvCity::init` と `CvCity::kill` の `CvPlayer::updateNearbyCityCommerce`。占領・譲渡は kill と init なので両方の持ち主）。
 - 遷都は `setCapitalCity` が新旧の首都の商業を計算し直す。志向の変化は `updateTraitDependents`。
 - 既存のセーブでも効く。
 - 都市の商業の内訳の行は「近隣の都市（志向）」（`TXT_KEY_MISC_HELP_NEARBY_CITY_COMMERCE`）。
-- 説明文 `TXT_KEY_TRAIT_NEARBY_CITY_COMMERCE`（首都 2 倍なら `_CAPITAL`）。XML の値だけを使う。
-- Python: `CvTraitInfo.getNearbyCityRange()`・`getNearbyCityCommerce(i)`・`isNearbyCityDoubleInCapital()`
+- 説明文 `TXT_KEY_TRAIT_CITY_NEARBY_CITY_COMMERCE`（行末に条件。「（全都市で）」など。v2 で `TXT_KEY_TRAIT_NEARBY_CITY_COMMERCE`・`_CAPITAL` から替えた）。XML の値だけを使う。
+- Python: なし（v2 で `CvTraitInfo.getNearbyCityRange()`・`getNearbyCityCommerce(i)`・`isNearbyCityDoubleInCapital()` を削除。項目の数は `getNumCityEffects()`）

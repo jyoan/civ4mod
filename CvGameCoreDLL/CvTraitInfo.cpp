@@ -175,9 +175,6 @@ m_iWonderProductionCulturePercent(0),
 m_paiWorldWonderCommerceChange(NULL),
 m_paiGlobalWorldWonderCommerceChange(NULL),
 m_iEnemyWarWearinessModifier(0),
-m_iNearbyCityRange(0),
-m_paiNearbyCityCommerce(NULL),
-m_bNearbyCityDoubleInCapital(false),
 m_bConquestStateReligion(false),
 m_pabConquestReligionBuilding(NULL),
 m_pabNoTechCivic(NULL),
@@ -245,8 +242,6 @@ m_iEspionageDefense(0),
 m_bNewCityStateReligion(false),
 m_paiExtraYieldThreshold(NULL),
 m_paiYieldModifier(NULL),
-m_paiCapitalYieldModifier(NULL),
-m_paiCapitalCommerceModifier(NULL),
 m_paiSpecialistExtraCommerce(NULL),
 m_paiUnitCombatFreeExperience(NULL),
 m_paiUnitCombatProductionModifier(NULL),
@@ -316,9 +311,7 @@ CvTraitInfo::~CvTraitInfo()
 	SAFE_DELETE_ARRAY(m_paiCommerceChange);
 	SAFE_DELETE_ARRAY(m_paiCommerceModifier);
 	SAFE_DELETE_ARRAY(m_paiYieldModifier);
-	SAFE_DELETE_ARRAY(m_paiCapitalYieldModifier);
 	SAFE_DELETE_ARRAY(m_paiGlobalSeaPlotYieldChange);
-	SAFE_DELETE_ARRAY(m_paiCapitalCommerceModifier);
 	SAFE_DELETE_ARRAY(m_paiSpecialistExtraCommerce);
 	SAFE_DELETE_ARRAY(m_paiUnitCombatFreeExperience);
 	SAFE_DELETE_ARRAY(m_paiUnitCombatProductionModifier);
@@ -367,7 +360,6 @@ CvTraitInfo::~CvTraitInfo()
 	SAFE_DELETE_ARRAY(m_pabSpecialBuildingNotRequired);
 	SAFE_DELETE_ARRAY(m_paiWorldWonderCommerceChange);
 	SAFE_DELETE_ARRAY(m_paiGlobalWorldWonderCommerceChange);
-	SAFE_DELETE_ARRAY(m_paiNearbyCityCommerce);
 }
 
 int CvTraitInfo::getHealth() const									
@@ -1601,26 +1593,6 @@ int* CvTraitInfo::getGlobalWorldWonderCommerceChangeArray() const
 	return m_paiGlobalWorldWonderCommerceChange;
 }
 
-// NearbyCityCommerce (added by this mod): each city of the player gets CommerceChanges for each other city of the player
-// within iRange tiles (plotDistance, any area), doubled in the capital with bDoubleInCapital. Each trait counts with its
-// own range (CvCity::getNearbyCityCommerce)
-int CvTraitInfo::getNearbyCityRange() const
-{
-	return m_iNearbyCityRange;
-}
-
-int CvTraitInfo::getNearbyCityCommerce(int i) const
-{
-	FAssertMsg(i < NUM_COMMERCE_TYPES, "Index out of bounds");
-	FAssertMsg(i > -1, "Index out of bounds");
-	return m_paiNearbyCityCommerce ? m_paiNearbyCityCommerce[i] : 0;
-}
-
-bool CvTraitInfo::isNearbyCityDoubleInCapital() const
-{
-	return m_bNearbyCityDoubleInCapital;
-}
-
 // iEnemyWarWearinessModifier (added by this mod, as the tag of the buildings): war weariness % of the teams at war with the team
 // of the player, against that team (CvTeam::changeEnemyWarWearinessModifier in CvPlayer::processTrait)
 int CvTraitInfo::getEnemyWarWearinessModifier() const
@@ -1936,13 +1908,6 @@ int CvTraitInfo::getNationalWonderMaxChange(int iBuildingClass) const
 	return getVectorValue(m_aiNationalWonderMaxChange, iBuildingClass);
 }
 
-// FormerCapitalBuildingProductionModifiers (added by this mod): production % of the buildings of the class in the cities
-// that were the capital of another player (CvCity::getFormerCapitalBuildingProductionModifier)
-int CvTraitInfo::getFormerCapitalBuildingProductionModifier(int iBuildingClass) const
-{
-	return getVectorValue(m_aiFormerCapitalBuildingProductionModifier, iBuildingClass);
-}
-
 // BonusHappinessChanges / BonusHealthChanges (added by this mod): as the buildings, for each city with the bonus
 int CvTraitInfo::getBonusHappinessChange(int iBonus) const
 {
@@ -1974,20 +1939,113 @@ bool CvTraitInfo::isTerrainTrade(int iTerrain) const
 	return m_pabTerrainTrade ? m_pabTerrainTrade[iTerrain] : false;
 }
 
-// CapitalTerrainYieldPercents (added by this mod): yield of the capital, in 1/100, for each plot of the terrain in its city
-// radius (CvCity::getTraitCapitalTerrainYield). Not a change of the plots of the terrain
-int CvTraitInfo::getCapitalTerrainYieldPercent(int iTerrain, int iYield) const
+// CityEffects (added by this mod): effects in the cities of the player that meet the CityCondition of each item
+// (CvPlayer::sumCityEffectValues). readCityEffects also reads the tags of v1.0 it replaces into it
+int CvTraitInfo::getNumCityEffects() const
 {
-	if (iTerrain < 0 || iTerrain >= (int)m_aaiCapitalTerrainYieldPercent.size() || iYield < 0 || iYield >= NUM_YIELD_TYPES)
+	return (int)m_aCityEffects.size();
+}
+
+const CityEffect& CvTraitInfo::getCityEffect(int i) const
+{
+	FAssertMsg(i < getNumCityEffects(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	return m_aCityEffects[i];
+}
+
+bool CvTraitInfo::isAnyCityTerrainYieldPercent() const
+{
+	int iI;
+
+	for (iI = 0; iI < getNumCityEffects(); iI++)
+	{
+		if (!m_aCityEffects[iI].aaiTerrainYieldPercents.empty())
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+bool CvTraitInfo::isAnyNearbyCityCommerce() const
+{
+	int iI;
+
+	for (iI = 0; iI < getNumCityEffects(); iI++)
+	{
+		if (m_aCityEffects[iI].isNearbyCityCommerce())
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+// CityCondition (added by this mod): see CvInfos.h. CvCity::isCityConditionMet checks it
+bool CityCondition::isEmpty() const
+{
+	return (getNumSet() == 0);
+}
+
+int CityCondition::getNumSet() const
+{
+	return ((bCapital ? 1 : 0) + (bCoastal ? 1 : 0) + (bFreshWater ? 1 : 0) + (bRiver ? 1 : 0) + (bFormerCapital ? 1 : 0));
+}
+
+// Reads the node CityCondition under the current node, if it is there
+void CityCondition::read(CvXMLLoadUtility* pXML)
+{
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CityCondition"))
+	{
+		pXML->GetChildXmlValByName(&bCapital, "bCapital");
+		pXML->GetChildXmlValByName(&bCoastal, "bCoastal");
+		pXML->GetChildXmlValByName(&bFreshWater, "bFreshWater");
+		pXML->GetChildXmlValByName(&bRiver, "bRiver");
+		pXML->GetChildXmlValByName(&bFormerCapital, "bFormerCapital");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+}
+
+// CityEffect (added by this mod): see CvInfos.h
+int CityEffect::getYieldModifier(int iYield) const
+{
+	return getVectorValue(aiYieldModifiers, iYield);
+}
+
+int CityEffect::getCommerceModifier(int iCommerce) const
+{
+	return getVectorValue(aiCommerceModifiers, iCommerce);
+}
+
+int CityEffect::getTerrainYieldPercent(int iTerrain, int iYield) const
+{
+	if (iTerrain < 0 || iTerrain >= (int)aaiTerrainYieldPercents.size())
 	{
 		return 0;
 	}
-	return m_aaiCapitalTerrainYieldPercent[iTerrain][iYield];
+	return getVectorValue(aaiTerrainYieldPercents[iTerrain], iYield);
 }
 
-bool CvTraitInfo::isAnyCapitalTerrainYieldPercent() const
+int CityEffect::getBuildingProductionModifier(int iBuildingClass) const
 {
-	return !m_aaiCapitalTerrainYieldPercent.empty();
+	return getVectorValue(aiBuildingProductionModifiers, iBuildingClass);
+}
+
+int CityEffect::getNearbyCityCommerce(int iCommerce) const
+{
+	return ((iNearbyCityRange > 0) ? getVectorValue(aiNearbyCityCommerce, iCommerce) : 0);
+}
+
+bool CityEffect::isNearbyCityCommerce() const
+{
+	return (iNearbyCityRange > 0 && !aiNearbyCityCommerce.empty());
+}
+
+bool CityEffect::isEmpty() const
+{
+	return (aiYieldModifiers.empty() && aiCommerceModifiers.empty() && aaiTerrainYieldPercents.empty() && aiBuildingProductionModifiers.empty() && aszBuildingProductionTypes.empty() && !isNearbyCityCommerce());
 }
 
 // The item applies to the unit or building (added by this mod). No flag: any unit or building
@@ -2358,30 +2416,6 @@ int CvTraitInfo::getYieldModifier(int i) const
 int* CvTraitInfo::getYieldModifierArray() const
 {
 	return m_paiYieldModifier;
-}
-
-int CvTraitInfo::getCapitalYieldModifier(int i) const
-{
-	FAssertMsg(i < NUM_YIELD_TYPES, "Index out of bounds");
-	FAssertMsg(i > -1, "Index out of bounds");
-	return m_paiCapitalYieldModifier ? m_paiCapitalYieldModifier[i] : 0;
-}
-
-int* CvTraitInfo::getCapitalYieldModifierArray() const
-{
-	return m_paiCapitalYieldModifier;
-}
-
-int CvTraitInfo::getCapitalCommerceModifier(int i) const
-{
-	FAssertMsg(i < NUM_COMMERCE_TYPES, "Index out of bounds");
-	FAssertMsg(i > -1, "Index out of bounds");
-	return m_paiCapitalCommerceModifier ? m_paiCapitalCommerceModifier[i] : 0;
-}
-
-int* CvTraitInfo::getCapitalCommerceModifierArray() const
-{
-	return m_paiCapitalCommerceModifier;
 }
 
 int CvTraitInfo::getSpecialistExtraCommerce(int i) const
@@ -3614,14 +3648,7 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 	readCommerceChanges(pXML, "WorldWonderCommerceChanges", &m_paiWorldWonderCommerceChange);
 	readCommerceChanges(pXML, "GlobalWorldWonderCommerceChanges", &m_paiGlobalWorldWonderCommerceChange);
 	pXML->GetChildXmlValByName(&m_iEnemyWarWearinessModifier, "iEnemyWarWearinessModifier");
-	// NearbyCityCommerce: iRange, CommerceChanges, bDoubleInCapital
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "NearbyCityCommerce"))
-	{
-		pXML->GetChildXmlValByName(&m_iNearbyCityRange, "iRange");
-		readCommerceChanges(pXML, "CommerceChanges", &m_paiNearbyCityCommerce);
-		pXML->GetChildXmlValByName(&m_bNearbyCityDoubleInCapital, "bDoubleInCapital");
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
+	// NearbyCityCommerce: readCityEffects
 	readTypeList(pXML, "NoTechCivics", m_aszNoTechCivicTypes);	// civics are loaded later: readPass3()
 	readTypeList(pXML, "NoAnarchyCivics", m_aszNoAnarchyCivicTypes);	// civics are loaded later: readPass3()
 	readCivicOptionExtraSlots(pXML);
@@ -3640,8 +3667,7 @@ void CvTraitInfo::readYieldAndUnitArrays(CvXMLLoadUtility* pXML)
 	readCommerceChanges(pXML, "CommerceChanges", &m_paiCommerceChange);
 	readCommerceChanges(pXML, "CommerceModifiers", &m_paiCommerceModifier);
 	readYieldChanges(pXML, "YieldModifiers", &m_paiYieldModifier);
-	readYieldChanges(pXML, "CapitalYieldModifiers", &m_paiCapitalYieldModifier);
-	readCommerceChanges(pXML, "CapitalCommerceModifiers", &m_paiCapitalCommerceModifier);
+	// CapitalYieldModifiers and CapitalCommerceModifiers: readCityEffects
 	readCommerceChanges(pXML, "SpecialistExtraCommerces", &m_paiSpecialistExtraCommerce);
 
 	pXML->SetVariableListTagPair(&m_paiUnitCombatFreeExperience, "UnitCombatFreeExperiences", sizeof(GC.getUnitCombatInfo((UnitCombatTypes)0)), GC.getNumUnitCombatInfos());
@@ -4083,19 +4109,11 @@ void CvTraitInfo::readCounterpartValues(CvXMLLoadUtility* pXML)
 	readTypeStringValueList(pXML, "BuildingHappinessChanges", "BuildingHappinessChange", "BuildingClassType", "iHappinessChange", m_aszBuildingHappinessChangeTypes, m_aiBuildingHappinessChangeValues);
 	readTypeStringValueList(pXML, "BuildingHealthChanges", "BuildingHealthChange", "BuildingClassType", "iHealthChange", m_aszBuildingHealthChangeTypes, m_aiBuildingHealthChangeValues);
 	readTypeStringValueList(pXML, "NationalWonderMaxChanges", "NationalWonderMaxChange", "BuildingClassType", "iMaxChange", m_aszNationalWonderMaxChangeTypes, m_aiNationalWonderMaxChangeValues);
-	readTypeStringValueList(pXML, "FormerCapitalBuildingProductionModifiers", "FormerCapitalBuildingProductionModifier", "BuildingClassType", "iProductionModifier", m_aszFormerCapitalBuildingProductionTypes, m_aiFormerCapitalBuildingProductionValues);
 	readTypeStringValueList(pXML, "BonusHappinessChanges", "BonusHappinessChange", "BonusType", "iHappinessChange", m_aszBonusHappinessChangeTypes, m_aiBonusHappinessChangeValues);
 	readTypeStringValueList(pXML, "BonusHealthChanges", "BonusHealthChange", "BonusType", "iHealthChange", m_aszBonusHealthChangeTypes, m_aiBonusHealthChangeValues);
 	pXML->GetChildXmlValByName(&m_iBonusStackLimit, "iBonusStackLimit");
-	// TerrainTrades (the format of the techs) and CapitalTerrainYieldPercents (the format of TerrainYieldChanges). The
-	// terrains are loaded before the traits
+	// TerrainTrades (the format of the techs). The terrains are loaded before the traits
 	pXML->SetVariableListTagPair(&m_pabTerrainTrade, "TerrainTrades", sizeof(GC.getTerrainInfo((TerrainTypes)0)), GC.getNumTerrainInfos(), false);
-	{
-		std::vector<CvString> aszTypes;
-		std::vector< std::vector<int> > aaiYields;
-		readYieldChanges(pXML, "CapitalTerrainYieldPercents", "CapitalTerrainYieldPercent", "TerrainType", "Yields", aszTypes, aaiYields);
-		resolveYieldChanges("CapitalTerrainYieldPercents", aszTypes, aaiYields, GC.getNumTerrainInfos(), m_aaiCapitalTerrainYieldPercent);
-	}
 	// Hurrys. The hurries are loaded after the traits: readPass3()
 	readTraitHurrys(pXML, m_aHurrys, m_aszHurryTypes);
 	// Bonuses and commerce rates. The bonuses are loaded after the traits: readPass3()
@@ -4143,6 +4161,201 @@ void CvTraitInfo::readCounterpartValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iAllCityDefense, "iAllCityDefense");
 	pXML->GetChildXmlValByName(&m_iBombardDefense, "iBombardDefense");
 	pXML->GetChildXmlValByName(&m_iEspionageDefense, "iEspionageDefense");
+}
+
+// Whether the current node has a child szTag (added by this mod)
+static bool hasChildTag(CvXMLLoadUtility* pXML, const TCHAR* szTag)
+{
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), szTag))
+	{
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		return true;
+	}
+	return false;
+}
+
+// A list of yields (<iYield>) or commerce (<iCommerce>) under szTag for a CityEffect (added by this mod): aiValues is left
+// empty when the tag is not there or all its values are 0. Returns whether the tag is there
+static bool readCityEffectArray(CvXMLLoadUtility* pXML, const TCHAR* szTag, bool bCommerce, std::vector<int>& aiValues)
+{
+	int* piValues = NULL;
+	int iNum = (bCommerce ? NUM_COMMERCE_TYPES : NUM_YIELD_TYPES);
+	bool bFound = false;
+	int iI;
+
+	aiValues.clear();
+
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), szTag))
+	{
+		bFound = true;
+		if (bCommerce)
+		{
+			pXML->SetCommerce(&piValues);
+		}
+		else
+		{
+			pXML->SetYields(&piValues);
+		}
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	if (piValues != NULL)
+	{
+		for (iI = 0; iI < iNum; iI++)
+		{
+			if (piValues[iI] != 0)
+			{
+				aiValues.assign(piValues, piValues + iNum);
+				break;
+			}
+		}
+		SAFE_DELETE_ARRAY(piValues);
+	}
+
+	return bFound;
+}
+
+// NearbyCityCommerce under the current node (added by this mod): iRange and CommerceChanges. bDoubleInCapital of v1.0 is
+// returned in bDouble (bDoubleFound: the tag is there); the caller adds the copy for the capital
+static void readNearbyCityCommerce(CvXMLLoadUtility* pXML, CityEffect& kEffect, bool& bDouble, bool& bDoubleFound)
+{
+	bDouble = false;
+	bDoubleFound = false;
+
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "NearbyCityCommerce"))
+	{
+		pXML->GetChildXmlValByName(&kEffect.iNearbyCityRange, "iRange");
+		readCityEffectArray(pXML, "CommerceChanges", true, kEffect.aiNearbyCityCommerce);
+		bDoubleFound = hasChildTag(pXML, "bDoubleInCapital");
+		pXML->GetChildXmlValByName(&bDouble, "bDoubleInCapital");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+}
+
+// A tag of v1.0 that CityEffects replaces (added by this mod): one line in xml.log for each trait that has it. v2 reads it
+// into CityEffects; the next release removes it
+static void logDeprecatedCityTag(const TCHAR* szTraitType, const TCHAR* szOldTag, const TCHAR* szNewTags)
+{
+	CvString szMsg;
+	szMsg.Format("Deprecated tag: %s of %s in CIV4TraitInfos.xml, read as %s. It will be removed in the next release.", szOldTag, szTraitType, szNewTags);
+	gDLL->logMsg("xml.log", szMsg.c_str());
+}
+
+// CityEffects (added by this mod): any number of CityEffect, each a CityCondition and its effects (YieldModifiers,
+// CommerceModifiers, TerrainYieldPercents, BuildingProductionModifiers, NearbyCityCommerce). The tags of v1.0 that it
+// replaces are read into it here, with a line in xml.log; the next release removes them:
+//   CapitalYieldModifiers, CapitalCommerceModifiers, CapitalTerrainYieldPercents: an item with CityCondition/bCapital
+//   FormerCapitalBuildingProductionModifiers: an item with CityCondition/bFormerCapital and BuildingProductionModifiers
+//   NearbyCityCommerce/bDoubleInCapital: one more item with CityCondition/bCapital and the same NearbyCityCommerce
+// NearbyCityCommerce directly under the trait is not deprecated: it is an item without a condition. Written both ways, the
+// effects add up
+void CvTraitInfo::readCityEffects(CvXMLLoadUtility* pXML)
+{
+	std::vector<CvString> aszTypes;
+	std::vector< std::vector<int> > aaiYields;
+	bool bDouble;
+	bool bDoubleFound;
+
+	m_aCityEffects.clear();
+
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CityEffects"))
+	{
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CityEffect"))
+		{
+			do
+			{
+				CityEffect kEffect;
+				kEffect.kCondition.read(pXML);
+				readCityEffectArray(pXML, "YieldModifiers", false, kEffect.aiYieldModifiers);
+				readCityEffectArray(pXML, "CommerceModifiers", true, kEffect.aiCommerceModifiers);
+				// The terrains are loaded before the traits
+				readYieldChanges(pXML, "TerrainYieldPercents", "TerrainYieldPercent", "TerrainType", "Yields", aszTypes, aaiYields);
+				resolveYieldChanges("CityEffects/TerrainYieldPercents", aszTypes, aaiYields, GC.getNumTerrainInfos(), kEffect.aaiTerrainYieldPercents);
+				// The building classes are loaded after the traits: readPass3()
+				readTypeStringValueList(pXML, "BuildingProductionModifiers", "BuildingProductionModifier", "BuildingClassType", "iProductionModifier", kEffect.aszBuildingProductionTypes, kEffect.aiBuildingProductionValues);
+				readNearbyCityCommerce(pXML, kEffect, bDouble, bDoubleFound);
+
+				if (!kEffect.isEmpty())
+				{
+					m_aCityEffects.push_back(kEffect);
+				}
+				if (bDoubleFound)
+				{
+					logDeprecatedCityTag(getType(), "CityEffects/CityEffect/NearbyCityCommerce/bDoubleInCapital", "one more CityEffect with CityCondition/bCapital");
+				}
+				if (bDouble && !kEffect.kCondition.bCapital && kEffect.isNearbyCityCommerce())
+				{
+					CityEffect kCapital;
+					kCapital.kCondition = kEffect.kCondition;
+					kCapital.kCondition.bCapital = true;
+					kCapital.iNearbyCityRange = kEffect.iNearbyCityRange;
+					kCapital.aiNearbyCityCommerce = kEffect.aiNearbyCityCommerce;
+					m_aCityEffects.push_back(kCapital);
+				}
+			}
+			while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "CityEffect"));
+
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	// The tags of v1.0 for the capital
+	{
+		CityEffect kEffect;
+		kEffect.kCondition.bCapital = true;
+		if (readCityEffectArray(pXML, "CapitalYieldModifiers", false, kEffect.aiYieldModifiers))
+		{
+			logDeprecatedCityTag(getType(), "CapitalYieldModifiers", "CityEffects/CityEffect with CityCondition/bCapital and YieldModifiers");
+		}
+		if (readCityEffectArray(pXML, "CapitalCommerceModifiers", true, kEffect.aiCommerceModifiers))
+		{
+			logDeprecatedCityTag(getType(), "CapitalCommerceModifiers", "CityEffects/CityEffect with CityCondition/bCapital and CommerceModifiers");
+		}
+		if (hasChildTag(pXML, "CapitalTerrainYieldPercents"))
+		{
+			logDeprecatedCityTag(getType(), "CapitalTerrainYieldPercents", "CityEffects/CityEffect with CityCondition/bCapital and TerrainYieldPercents");
+			readYieldChanges(pXML, "CapitalTerrainYieldPercents", "CapitalTerrainYieldPercent", "TerrainType", "Yields", aszTypes, aaiYields);
+			resolveYieldChanges("CapitalTerrainYieldPercents", aszTypes, aaiYields, GC.getNumTerrainInfos(), kEffect.aaiTerrainYieldPercents);
+		}
+		if (!kEffect.isEmpty())
+		{
+			m_aCityEffects.push_back(kEffect);
+		}
+	}
+
+	// The tag of v1.0 for the former capitals of other players
+	if (hasChildTag(pXML, "FormerCapitalBuildingProductionModifiers"))
+	{
+		CityEffect kEffect;
+		kEffect.kCondition.bFormerCapital = true;
+		logDeprecatedCityTag(getType(), "FormerCapitalBuildingProductionModifiers", "CityEffects/CityEffect with CityCondition/bFormerCapital and BuildingProductionModifiers");
+		readTypeStringValueList(pXML, "FormerCapitalBuildingProductionModifiers", "FormerCapitalBuildingProductionModifier", "BuildingClassType", "iProductionModifier", kEffect.aszBuildingProductionTypes, kEffect.aiBuildingProductionValues);
+		if (!kEffect.isEmpty())
+		{
+			m_aCityEffects.push_back(kEffect);
+		}
+	}
+
+	// NearbyCityCommerce directly under the trait: every city, and the capital once more with bDoubleInCapital of v1.0
+	{
+		CityEffect kEffect;
+		readNearbyCityCommerce(pXML, kEffect, bDouble, bDoubleFound);
+		if (!kEffect.isEmpty())
+		{
+			m_aCityEffects.push_back(kEffect);
+		}
+		if (bDoubleFound)
+		{
+			logDeprecatedCityTag(getType(), "NearbyCityCommerce/bDoubleInCapital", "one more CityEffect with CityCondition/bCapital and the same NearbyCityCommerce");
+		}
+		if (bDouble && !kEffect.isEmpty())
+		{
+			kEffect.kCondition.bCapital = true;
+			m_aCityEffects.push_back(kEffect);
+		}
+	}
 }
 
 // Turns the types and values of readTypeStringValueList() into a value per info (iNumInfos), the vector left empty when
@@ -4444,6 +4657,7 @@ bool CvTraitInfo::read(CvXMLLoadUtility* pXML)
 	readCounterpartValues(pXML);
 	readNodes(pXML);
 	readNodes2(pXML);
+	readCityEffects(pXML);
 
 	return true;
 }
@@ -4705,7 +4919,12 @@ bool CvTraitInfo::readPass3()
 	resolveTypeValueList("BuildingHappinessChanges", m_aszBuildingHappinessChangeTypes, m_aiBuildingHappinessChangeValues, GC.getNumBuildingClassInfos(), m_aiBuildingHappinessChange);
 	resolveTypeValueList("BuildingHealthChanges", m_aszBuildingHealthChangeTypes, m_aiBuildingHealthChangeValues, GC.getNumBuildingClassInfos(), m_aiBuildingHealthChange);
 	resolveTypeValueList("NationalWonderMaxChanges", m_aszNationalWonderMaxChangeTypes, m_aiNationalWonderMaxChangeValues, GC.getNumBuildingClassInfos(), m_aiNationalWonderMaxChange);
-	resolveTypeValueList("FormerCapitalBuildingProductionModifiers", m_aszFormerCapitalBuildingProductionTypes, m_aiFormerCapitalBuildingProductionValues, GC.getNumBuildingClassInfos(), m_aiFormerCapitalBuildingProductionModifier);
+	// CityEffects/BuildingProductionModifiers (added by this mod)
+	for (i = 0; i < (int)m_aCityEffects.size(); i++)
+	{
+		CityEffect& kEffect = m_aCityEffects[i];
+		resolveTypeValueList("CityEffects/BuildingProductionModifiers", kEffect.aszBuildingProductionTypes, kEffect.aiBuildingProductionValues, GC.getNumBuildingClassInfos(), kEffect.aiBuildingProductionModifiers);
+	}
 	resolveTypeValueList("BonusHappinessChanges", m_aszBonusHappinessChangeTypes, m_aiBonusHappinessChangeValues, GC.getNumBonusInfos(), m_aiBonusHappinessChange);
 	resolveTypeValueList("BonusHealthChanges", m_aszBonusHealthChangeTypes, m_aiBonusHealthChangeValues, GC.getNumBonusInfos(), m_aiBonusHealthChange);
 	resolveTypeValueList("FreeBonuses", m_aszFreeBonusTypes, m_aiFreeBonusValues, GC.getNumBonusInfos(), m_aiFreeBonus);

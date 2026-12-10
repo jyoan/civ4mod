@@ -59,6 +59,12 @@
 - 前提の志向 `TRAIT_TEST`（検証用文明）、技術なし。ほかの値は 0。
 - 採用している間は `FreeTraits` で `TRAIT_TEST_ONE_CITY`（志向の `bOneCityChallenge`）を得る。
 
+## `CIVIC_TEST_CITY_EFFECTS`・`CIVIC_TEST_OLD_CITY_TAGS`（検証用社会制度（都市の条件）・（都市の旧タグ））
+
+- 2026-12-10。複製元: 検証用社会制度（遊牧）（法律の区分に移し、`ReplacedCivic` なし、AI 評価 -10000）
+- 前提の志向 `TRAIT_TEST`（検証用文明）か `TRAIT_TEST_AI`（検証用 AI 文明）、技術なし。ほかの値は 0。
+- 採用している間は `FreeTraits` で `TRAIT_TEST_CITY_EFFECTS`・`TRAIT_TEST_OLD_CITY_TAGS` を得る（`docs/test-data.md`）。
+
 ## `BUILDING_TEST` / `BUILDINGCLASS_TEST`（検証用建物）
 
 - 複製元: 兵舎

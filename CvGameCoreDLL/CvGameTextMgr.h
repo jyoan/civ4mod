@@ -180,6 +180,7 @@ public:
 	void parseTraitEconomyEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
 	void parseTraitUnitCombatEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
 	void parseTraitYieldEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
+	void parseTraitCityEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod: CityEffects
 	void parseTraitUniqueElements(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
 	void parseTraitMiseryAndLakeEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
 	void parseTraitUnitAndCityEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod

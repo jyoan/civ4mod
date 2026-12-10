@@ -206,7 +206,7 @@
 - 説明文 `TXT_KEY_TRAIT_REVEAL_BONUSES`（「技術なしで見える資源: 石油, ウラン」。リンク）。
 - Python は `CyPlayer.isTraitRevealBonus(eBonus)`、`CvTraitInfo.isRevealBonus(iBonus)`
 
-## `TraitInfo/TerrainTrades`、`CapitalTerrainYieldPercents`
+## `TraitInfo/TerrainTrades`
 
 - ファイル: `CIV4TraitInfos.xml`
 - 2026-11-19。
@@ -215,13 +215,9 @@
 - `TERRAIN_HILL` / `TERRAIN_PEAK` は丘陵・山岳のタイルを指す（`TerrainYieldChanges` と同じ。2026-11-19 に追加。それまでは本当の地形でだけ判定していたので効かなかった。`CvPlot::isNetworkTerrain`）。
 - `TERRAIN_PEAK` があると、山岳は通行不能でも交易網を止めない（`isTradeNetworkImpassable`）。
 - `CvPlayer::processTrait` で技術と同じ `CvTeam::changeTerrainTradeCount` に足すので、交易網はその場で計算し直される（ゲーム開始時の `init` で適用するので、既存のセーブの指導者・文明に足しても反映されない。永久同盟でチームが合わさると、合わさった側の志向の分は数え直さない）。
-- `CapitalTerrainYieldPercents`: `TerrainYieldChanges` と同じ書式（`<CapitalTerrainYieldPercent>` が `TerrainType` + `<Yields>`）で、値は 1/100。
-- 首都の都市圏にあるその地形のタイル（自国の領土だけ。都市のタイルも数える）1 つにつき、首都の産出に足す（合計してから切り捨て）。
-- 地形のタイルそのものの産出は変わらない（マリの案）。
-- `CvCity::getTraitCapitalTerrainYield` を都市の動的な産出に含めるので、更新はターンの初め・志向の変化・遷都（宮殿の付け外し）のとき。
-- 産出の内訳に「首都の都市圏の地形（志向）」の行（`TXT_KEY_MISC_HELP_YIELD_TRAIT_CAPITAL_TERRAIN`）。
-- 説明文 `TXT_KEY_TRAIT_TERRAIN_TRADE`（「交易網をつなぐ地形: 砂漠」）、`TXT_KEY_TRAIT_CAPITAL_TERRAIN_YIELD`（「首都の都市圏の砂漠 1 タイルにつき、首都で+0.50[食料], +1[商業]」）。
-- Python は `CvTraitInfo.isTerrainTrade(iTerrain)`・`getCapitalTerrainYieldPercent(iTerrain, iYield)`
+- 説明文 `TXT_KEY_TRAIT_TERRAIN_TRADE`（「交易網をつなぐ地形: 砂漠」）。
+- 同じ日に足した `CapitalTerrainYieldPercents`（首都の都市圏の地形 1 タイルにつき首都の産出。マリの案）は、v2 で `CityEffects/CityEffect/TerrainYieldPercents` に替えた（`trait-cities.md`）。
+- Python は `CvTraitInfo.isTerrainTrade(iTerrain)`
 
 ## `TraitInfo/StartBias/SeaStart`
 

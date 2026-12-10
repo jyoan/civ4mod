@@ -71,9 +71,10 @@
 
 ## `TRAIT_TEST`（検証用志向）
 
+- 説明文が長く、足した行や数値を見分けられない。新しいタグは、なるべくここに足さず、専用の小さな検証用志向と、それを配る検証用社会制度に分ける（例: `TRAIT_TEST_CITY_EFFECTS`。2026-12-10）。
 - 志向のタグをすべて持つ:
   - 労働者速度 +50%
-  - 社会制度風の数値 9 個と配列 4 個（新ユニット経験値 +2、軍事生産 +10% など）
+  - 社会制度風の数値 9 個と配列 2 個（新ユニット経験値 +2、軍事生産 +10% など。首都の産出・商業 % は 2026-12-10 に `TRAIT_TEST_CITY_EFFECTS` に移した）
   - 白兵戦に経験値 +2・生産 +25%・アップグレード割引 50%・領土外アップグレード（敵国でも可）
   - 昇進の組（白兵戦 → `PROMOTION_TEST`、海洋 → 航海術Ⅰ、弓兵 → `PROMOTION_TEST_COMBAT`、偵察 → `PROMOTION_TEST_CHOOSE_GOODY`、騎乗 → `PROMOTION_TEST_BUILDING`、兵科のあるユニットすべての陸上・海洋（`bFreePromotionAllUnitCombats` と `FreePromotionDomains`。2026-11-28 に兵科を並べた書き方から替えた） → `PROMOTION_TEST_ENCIRCLE`、兵科のない陸上ユニット → 森林Ⅱ、作業船（ユニットクラス） → 航海術Ⅰ）
   - タイルの産出（砂漠・ツンドラ・雪原に生産 +1、丘陵に食料 +1、山岳に生産 +2、氷河に食料 +1・商業 +1、森に商業 +1、農場に生産 +1、鉱山に商業 +1、川沿いに食料 +1）
@@ -91,7 +92,6 @@
   - 城・大図書館・僧院が陳腐化しない（`NoObsolescence/BuildingClasses` / `NoObsolescence/SpecialBuildings`。`NoObsolescence/bAllBuildings` は書いていない。確かめるときは一時的に `1` にする）。
 - 2026-11-30 の分:
   - 紫禁城を 3 つまで建設できる（`NationalWonderMaxChanges` +2）
-  - 他国の首都だった都市で紫禁城の生産 +100%（`FormerCapitalBuildingProductionModifiers`）
   - 征服した都市を解放すると、首都に大将軍 1 人、受け取った文明の態度 +2（`Liberation`）
 - Python フック（説明は `Help` の `TXT_KEY_TRAIT_TEST_HELP`）:
   - ゲーム開始時に資金 +100（開始時代が 1 つ後になるごとに +50。ゲーム速度で変わる: `scaleBySpeed(..., 'Train')`。普通 100、エピック 150）
@@ -193,7 +193,6 @@
   - 自国の領土の山岳にユニットが入れる（`Borders/PassableTerrains`。ダメージなし）
   - 森にいるユニットの回復 +20%（`FeatureEffects/HealChanges`）
   - 時代が 1 つ進むごとに湖の商業 +1（`Water/LakeYieldChangesPerEra`）
-  - 首都の都市圏の砂漠 1 タイルにつき首都の食料 +0.5・商業 +1（`CapitalTerrainYieldPercents` 食料 50・商業 100）。
 - 2026-11-21 の分: 戦争で首都を占領すると相手の基本志向を 1 つ、相手を滅ぼすと基本志向をすべて得る（`TraitGain/bOnCapitalCapture`・`TraitGain/bOnElimination`）。
 - 2026-11-22 の分: AI の指導者が親密になると、その指導者の基本志向を 1 つランダムに得る（`TraitGain/OnFriendly` の `bAll` 0。すべてのモードを確かめるときは一時的に `1` にする。ほかの文明からの態度 +3 があるので親密になりやすい）。
 - 検証用世襲統治を採用中は検証用志向（狂気）。
@@ -220,13 +219,13 @@
 - 2026-11-26 の分（`LendLease`）: 自国の都市のユニットに行動ボタン「レンドリース」（`bLendLease`）、生産コストの 50% を研究（`iResearchPercent`）・25% を金（`iGoldPercent`）、送るたびに相手の取引の態度 +1（`iAttitudeChange`。上限は省略して 4）。
 - 2026-11-26 の分（ペルシャの案）: 大将軍も黄金期を起こせる（`GoldenAge/UnitClasses`）、黄金期に必要な偉人 -1（`GoldenAge/iUnitsChange`。1・1・2 人）、インフレ率 -50%（`iInflationModifier`）。
 - 都市を占領すると通常の半分の黄金期（`PyOnCityAcquired` の `startGoldenAge(pPlayer, 50)`。蛮族の都市でも起きる）、最後の都市を占領した文明が滅亡すると通常の黄金期（`PyOnPlayerEliminated`）。どちらもイベントログに「[検証] フック名: 都市名か文明名, golden age turns N」。
-- 2026-11-26 の分（`NearbyCityCommerce`）: 3 タイル以内にある自分のほかの都市 1 つにつき研究 +1・文化 +1、首都では 2 倍（`iRange` 3・`bDoubleInCapital` 1）。
 - 2026-11-26 の分（`GreatPeopleHurry`）: 偉人バーのクリックで足りない偉人ポイントを 1 ポイントあたり 3 ゴールドで購入し、その場で偉大な芸術家が生まれる（`iGoldPerPoint` 3・`UnitClassType` `UNITCLASS_ARTIST`）。種類を指定しない版は `TRAIT_TEST_AI`。
 - 2026-11-26 の分（`bClaimLastReligion`）: 他の文明が最後から 2 番目の宗教を創始すると、最後の宗教の技術を得て創始する。創始すると聖地に大預言者を出し、イベントログに「[検証] PyOnLastReligionClaimed: 都市名, 宗教名」（`PyOnLastReligionClaimed`）。
 - 2026-11-28 の分（インド・ザラ・ヤコブ・スレイマンの案）: 都市の宗教 1 つにつき研究 +5%（`Religion/CommercePercents`）・その都市で作ったユニットの経験値 +1（`Religion/iExperience`）・偉人率 +10%（`Religion/iGreatPeopleRate`）、僧院なしで宣教師を作れる（`SpecialBuildingNotRequireds`）、ほかの文明が宗教を創始すると首都に広まる（`bOtherReligionsToCapital`）、他国の文化による不満なし（`bNoForeignCultureAnger`）。ほかの文明が宗教を創始すると、イベントログに「[検証] PyOnOtherReligionFounded: 聖地の都市名, 宗教名, 創始した文明」（`PyOnOtherReligionFounded`）。
 - 2026-11-28 の分（エチオピア・クメール・ヴィクトリア・ルイ14世の案）: 都市圏の丘陵 1 つにつき宗教建築の生産 +10%、森 1 つにつき世界遺産の生産 +5%（`CityPlotBuildingProductionModifiers`。自国の領土で、都市のタイルは数えない）。世界遺産を生産で建てると、その都市に遺産の偉人ポイント 10 ターン分（`iWonderGreatPeopleTurns`）と、生産コストの 50% の文化（`iWonderProductionCulturePercent`）。企業の `PrereqOrTraits` は穀物製粉所（`CORPORATION_1`）で確かめたが、既存の Info なので 2026-11-29 に外した（今は civ-design の東インド会社だけが使う）。
 - 2026-11-28 の分（クメールの案）: 自国の領土の森が毎ターン 5% でジャングルになる（`FeatureEffects/Conversions`。ジャングルを置ける草原だけ）。
 - 確かめ方: 中世の時代で始めると、古代と古典時代の技術の宗教 5 つは 5 ターン経過後にまとめて創始され（`CvGame::doHolyCity`）、キリスト教（神学 500）とイスラム教（神授王権 1200）が残る。自分では両方を研究しない。
+- 都市の条件ごとの効果（`CityEffects`）と、首都に固定の旧タグ・`NearbyCityCommerce` はここにはない（2026-12-10 に `TRAIT_TEST_CITY_EFFECTS`・`TRAIT_TEST_OLD_CITY_TAGS` に移した）。
 
 ## `TRAIT_TEST_TEMPORARY`（検証用志向（期間））
 
@@ -379,6 +378,21 @@
     - 吸収した資源は都市を移動しても残り、セーブとロードの後も残る。都市を占領した側に移る。
   - 確認（禁止）: 鎖国を採用した状態で検証用社会制度（遊牧）を採用すると、次のターンの初めに鎖国が別の経済の社会制度に戻る（無政府なし）。
   - 確認（技術）: 検証用技術（定住）は研究できず、AI が持っていても取引の画面に出ず、諜報の技術の窃盗の対象にもならない。検証用技術（定住の次）は定住なしで研究できる（ほかの文明では定住が前提のまま）。志向の説明に「存在しない技術: 検証用技術（定住）」。
+
+## `TRAIT_TEST_CITY_EFFECTS`（検証用志向（都市の条件））・`TRAIT_TEST_OLD_CITY_TAGS`（検証用志向（都市の旧タグ））
+
+- 2026-12-10。`CityEffects` と、それに読み替える v1.0 の旧タグの確認用（複製元なし）。検証用社会制度（都市の条件）`CIVIC_TEST_CITY_EFFECTS`・（都市の旧タグ）`CIVIC_TEST_OLD_CITY_TAGS` を採用している間だけ持つ（`FreeTraits`。法律の区分なので、どちらか片方）。
+- 数値は項目ごとに変えてあり、どの条件の分かを数字で見分けられる。
+- `TRAIT_TEST_CITY_EFFECTS`:
+  - 条件なし: 兵舎の生産 +22%
+  - 首都: 生産 +33%、都市圏の草原 1 タイルにつき食料 +0.5・商業 +1、3 タイル以内にある自分のほかの都市 1 つにつき研究 +2
+  - 海に面した都市: 金 +44%
+  - 淡水のある都市: 研究 +55%
+  - 川沿いの都市: 文化 +66%
+  - 首都で、淡水がある（条件 2 つ）: 諜報 +77%
+  - 他国の首都だった都市: 兵舎の生産 +88%
+- `TRAIT_TEST_OLD_CITY_TAGS`: 旧タグ 5 つ。首都の生産 +33%、首都の金 +44%、首都の草原、他国の首都だった都市の兵舎 +88%、`NearbyCityCommerce` の研究 +2（首都で 2 倍）。起動時の xml.log に `Deprecated tag: ... of TRAIT_TEST_OLD_CITY_TAGS ...` が 5 行出る。旧タグを削除するときに、この志向と社会制度も消す。
+- 確認: 検証用 AI 文明・検証用指導者（普通）でプレイする（検証用志向がないので、内訳にほかの検証用の値が混ざらない）。検証用文明でも採用できる。採用の前と後で都市の内訳を比べる。
 
 ## `LEADER_TEST_NORMAL`（検証用指導者（普通））
 

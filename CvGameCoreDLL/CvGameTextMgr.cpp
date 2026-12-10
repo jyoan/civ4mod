@@ -3795,6 +3795,7 @@ void CvGameTextMgr::parseTraitsWithTurns(CvWStringBuffer &szHelpString, TraitTyp
 		parseTraitEconomyEffects(szHelpString, eTrait);
 		parseTraitUnitCombatEffects(szHelpString, eTrait);
 		parseTraitYieldEffects(szHelpString, eTrait);
+		parseTraitCityEffects(szHelpString, eTrait);
 		parseTraitUniqueElements(szHelpString, eTrait);
 		parseTraitMiseryAndLakeEffects(szHelpString, eTrait);
 		parseTraitUnitAndCityEffects(szHelpString, eTrait);
@@ -15009,13 +15010,13 @@ void CvGameTextMgr::setProductionHelp(CvWStringBuffer &szBuffer, CvCity& city)
 			iBaseModifier += iCityPlotBuildingMod;
 		}
 
-		// FormerCapitalBuildingProductionModifiers of the traits (added by this mod)
-		int iFormerCapitalMod = city.getFormerCapitalBuildingProductionModifier(eBuilding);
-		if (0 != iFormerCapitalMod)
+		// BuildingProductionModifiers of the CityEffects of the traits (added by this mod)
+		int iCityEffectMod = city.getCityEffectBuildingProductionModifier(eBuilding);
+		if (0 != iCityEffectMod)
 		{
-			szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_PROD_FORMER_CAPITAL", iFormerCapitalMod));
+			szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_PROD_CITY_EFFECTS", iCityEffectMod));
 			szBuffer.append(NEWLINE);
-			iBaseModifier += iFormerCapitalMod;
+			iBaseModifier += iCityEffectMod;
 		}
 
 		// Buildings the capital has (iCapitalBuildingProductionModifier of traits, added by this mod)
@@ -15538,7 +15539,8 @@ void CvGameTextMgr::setCommerceHelp(CvWStringBuffer &szBuffer, CvCity& city, Com
 		if (city.hasTrait((TraitTypes)i))
 		{
 			CvTraitInfo& trait = GC.getTraitInfo((TraitTypes)i);
-			int iTraitMod = trait.getCommerceModifier(eCommerceType);
+			// With CommerceModifiers of its CityEffects whose condition the city meets (added by this mod)
+			int iTraitMod = trait.getCommerceModifier(eCommerceType) + city.getCityEffectCommerceModifier(eCommerceType, (TraitTypes)i);
 			if (0 != iTraitMod)
 			{
 				szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_COMMERCE_TRAIT", iTraitMod, info.getChar(), trait.getTextKeyWide()));
@@ -15641,7 +15643,7 @@ void CvGameTextMgr::setBaseYieldBreakdownHelp(CvWStringBuffer &szBuffer, CvCity&
 	int iTraits = 0;
 	int iTraitReligions;
 	int iTraitWonders;
-	int iTraitCapitalTerrain;
+	int iTraitCityTerrain;
 	int iTradeRoutes = 0;
 	int iCorporations = 0;
 	int iAngry;
@@ -15681,7 +15683,7 @@ void CvGameTextMgr::setBaseYieldBreakdownHelp(CvWStringBuffer &szBuffer, CvCity&
 	iBuildings -= iTraits;
 	iTraitReligions = GET_PLAYER(city.getOwnerINLINE()).getYieldPerReligion(eYieldType) * city.getReligionCount();
 	iTraitWonders = GET_PLAYER(city.getOwnerINLINE()).getTraitWorldWonderYield(eYieldType) * city.getNumWorldWonders() + GET_PLAYER(city.getOwnerINLINE()).getTraitGlobalWorldWonderYield(eYieldType) * GET_PLAYER(city.getOwnerINLINE()).getNumWorldWonders();
-	iTraitCapitalTerrain = city.getTraitCapitalTerrainYield(eYieldType);
+	iTraitCityTerrain = city.getTraitCityTerrainYield(eYieldType);
 
 	iTradeRoutes = city.getTradeYield(eYieldType);
 	iCorporations = city.getCorporationYield(eYieldType);
@@ -15717,15 +15719,15 @@ void CvGameTextMgr::setBaseYieldBreakdownHelp(CvWStringBuffer &szBuffer, CvCity&
 		szBuffer.append(NEWLINE);
 	}
 
-	if (iTraitCapitalTerrain != 0)
+	if (iTraitCityTerrain != 0)
 	{
-		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_YIELD_TRAIT_CAPITAL_TERRAIN", iTraitCapitalTerrain, info.getChar()));
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_YIELD_TRAIT_CITY_TERRAIN", iTraitCityTerrain, info.getChar()));
 		szBuffer.append(NEWLINE);
 	}
 
-	if (iTraits - iTraitReligions - iTraitWonders - iTraitCapitalTerrain != 0)
+	if (iTraits - iTraitReligions - iTraitWonders - iTraitCityTerrain != 0)
 	{
-		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_YIELD_TRAITS", iTraits - iTraitReligions - iTraitWonders - iTraitCapitalTerrain, info.getChar()));
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_YIELD_TRAITS", iTraits - iTraitReligions - iTraitWonders - iTraitCityTerrain, info.getChar()));
 		szBuffer.append(NEWLINE);
 	}
 
@@ -15919,8 +15921,9 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 		iBaseModifier += iCivicMod;
 	}
 
-	// YieldModifiers of the traits (added by this mod): in the yield rate modifier of the player like the civics'
-	int iTraitMod = owner.sumTraitValues(&CvTraitInfo::getYieldModifier, (int)eYieldType);
+	// YieldModifiers of the traits (added by this mod): in the yield rate modifier of the player like the civics', and those
+	// of the CityEffects whose condition the city meets
+	int iTraitMod = owner.sumTraitValues(&CvTraitInfo::getYieldModifier, (int)eYieldType) + city.getCityEffectYieldModifier(eYieldType);
 	if (0 != iTraitMod)
 	{
 		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_YIELD_TRAIT_MODIFIER", iTraitMod, info.getChar()));

@@ -276,7 +276,7 @@ public:
 	void changeImprovementProduction(int iChange);	// added by this mod
 	int countCityPlots(int /*TerrainTypes*/ eTerrain, int /*FeatureTypes*/ eFeature);	// added by this mod
 	int getCityPlotBuildingProductionModifier(int /*BuildingTypes*/ eBuilding);	// added by this mod
-	int getFormerCapitalBuildingProductionModifier(int /*BuildingTypes*/ eBuilding);	// added by this mod
+	int getCityEffectBuildingProductionModifier(int /*BuildingTypes*/ eBuilding);	// added by this mod
 	int getFormerCapitalOwner();	// added by this mod
 	bool isFormerForeignCapital();	// added by this mod
 	bool isAcquiredByConquest();	// added by this mod
