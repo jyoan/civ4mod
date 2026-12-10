@@ -257,8 +257,8 @@ Trait Workshop: Civilizations gives each of the 34 civilizations of BtS one **ci
 ## Mali
 
 **Civilization trait: Trans-Saharan Trade** (`TRAIT_TRANS_SAHARAN`)
-- Effect: +1 food in the capital for each 2 desert tiles in its area, and +1 commerce for each desert tile. Desert joins the trade network. Starts near rivers and desert.
-- In short: desert makes wealth. A capital surrounded by empty desert becomes a rich center of trade.
+- Effect: in all cities, +1 food for each 2 desert tiles in the area of the city, and +1 commerce for each desert tile. Desert joins the trade network. Starts near rivers and desert.
+- In short: desert makes wealth. Desert cities that others avoid become rich centers of trade.
 
 **Mansa Musa** (Spiritual, Financial): **Golden Pilgrimage** (`TRAIT_GOLDEN_PILGRIMAGE`)
 - Effect: buildings can be bought with gold without Universal Suffrage. The Wangara Trader (3 moves, 1.5 times the gold of a trade mission) replaces the Great Merchant.
@@ -271,7 +271,7 @@ Trait Workshop: Civilizations gives each of the 34 civilizations of BtS one **ci
 - In short: great people appear at the turns of the calendar. Reaching Theology before the next turning year is a research goal no other civilization has.
 
 **Pacal II** (Financial, Expansive): **Dense City-States** (`TRAIT_CITY_STATES`)
-- Effect: cities can be one tile closer to each other. +1 research and +1 culture for each of your other cities within 3 tiles (double in the capital). +1 gold for each 2 spare happiness.
+- Effect: cities can be one tile closer to each other. +1 research and +1 culture for each of your other cities within 3 tiles (double in the capital). +1 gold for each 2 spare health.
 - In short: the denser the cities, the stronger. It recreates the Maya, who thrived as a chain of small city-states.
 
 ## Mongolia
