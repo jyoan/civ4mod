@@ -5270,5 +5270,18 @@
 			<bHiddenNationality>1</bHiddenNationality>
 			<Button>Art/Interface/Buttons/Promotions/PROMOTION_HUN_DISGUISE.dds</Button>
 		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_CASTLE_BUILDER</Type>
+			<Description>TXT_KEY_PROMOTION_CASTLE_BUILDER</Description>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<Construction>
+				<BuildTypes>
+					<BuildType>BUILD_ROAD</BuildType>
+					<BuildType>BUILD_OVERNIGHT_CASTLE</BuildType>
+				</BuildTypes>
+				<iWorkRate>100</iWorkRate>
+			</Construction>
+			<Button>,Art/Interface/Buttons/Builds/BuildFort.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,7,9</Button>
+		</PromotionInfo>
 	</PromotionInfos>
 </Civ4PromotionInfos>

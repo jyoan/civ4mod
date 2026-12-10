@@ -115,6 +115,7 @@
 | `bStockEspionageBeforeContact`（接触前の諜報の蓄積） | スターリンとハワイ（2 つに付けるのはユーザーの指定） |
 | `StartBias/SeaStart`、`ExplorationRewards` の水のタイル（研究・金・諜報）、`TerrainYieldChanges`・`TerrainTrades` の外洋 | ハワイ |
 | `Borders/bNoPillage`、`Regions/iOverseasMaintenanceModifier`、`CityEffects` の `bOverseas` + `iHappiness` | カメハメハ1世 |
+| 昇進の `Construction`（白兵・火器の道路と砦）、施設の `bEnemyTerritory`・`iHealRateChange`、`PyOnWarDeclared` で期間つきの志向（`iLandMovesChange`） | 豊臣秀吉 |
 | `HealthyCommercePercents`（研究）、`PyOnBuildingBuilt`（`isBuildingClassIn`） | バビロニア |
 | `CivicOptionExtraSlots`（法律） | ハンムラビ |
 | `chooseGreatPeopleByCalendar`（`PyOnBeginTurn`。暦の周期ごとに選んだ偉人。`szTechTrait` で子の志向）、`bLongCountCalendar` | マヤ |
@@ -623,6 +624,19 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 承知しておくこと: 大陸が 1 つの地図では海外の都市がほとんどできず、「砕けた櫂の法」は略奪の禁止だけになりやすい。最初から外洋に出られるので、世界一周を取りやすい（スペインの黄金期と競合する）。家康の鎖国の領土は毎ターン未探索に戻るので、その海では繰り返し報酬を得る（ポルトガルと同じ）。探検の報酬はゲーム速度で変わらないので、迅速では相対的に強く、マラソンでは弱い（これもポルトガルと同じ）
 - 画像は仮のもの。Codex に頼む（`docs/graphics-list.md` の J）
 
+#### 日本の豊臣秀吉（2026-12-10 に決定。新しい指導者。数値は仮）
+
+- カリスマ・創造。志向「天下人」:
+  - **一夜城**: 白兵と火器のユニットが、労働者と同じ速さで道路と固有の施設「一夜城」を造れる（平時も）。火器にも付けるのはユーザーの指定
+  - 一夜城は要塞の代わり。作業量は要塞の半分（500。標準の速度で 1 体なら 5 ターン、5 体なら 1 ターン）、前提技術は数学のまま。労働者も造れる
+  - 交戦中の敵の領土にも造れて、元の施設は壊れる。上の自軍は防御 +25%・回復 +10（敵の領土なら 5 → 15）。敵の領土では都市として機能しない。タイルの持ち主（敵）は、ふつうの要塞として使える
+  - **大返し**: 戦争が始まると（宣戦した側でもされた側でも、防衛協定や属国の参戦でも）、5 ターン（ゲーム速度で変わる。迅速 4・優雅 6・マラソン 10）陸上ユニットの移動力 +1。期間中に次の戦争が始まると、残りが 5 ターンに戻る（重ならない）。「講和の後」の案は、戦後に移動力が上がるのは微妙なのでやめた（ユーザー）
+- 刀狩りと天下統一は入れない
+- 昇進は生成のときに付き、アップグレードしても残る
+- AI: 敵の都市の隣で、すぐに攻め落とせないときに築城する。平時は手の空いた 1 体のユニットが道路を敷く
+- 志向の名前を「中国大返し」にしなかったのは、文明の中国と紛らわしいため
+- 画像は仮のもの。Codex に頼む（`docs/graphics-list.md` の K）
+
 #### 未決定の小さな点
 
 実装のときに決めればよい。
@@ -633,7 +647,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 
 | 文明 | 追加した要素 | 内容 |
 |---|---|---|
-| `CIVILIZATION_JAPAN`（日本） | 文明の `Traits` に `TRAIT_BUSHIDO` | Civ5 の文明能力「武士道」。指導者（徳川家康）の志向は元のまま |
+| `CIVILIZATION_JAPAN`（日本） | 文明の `Traits` に `TRAIT_BUSHIDO` | Civ5 の文明能力「武士道」。指導者は徳川家康と豊臣秀吉（2026-12-10） |
 | `CIVILIZATION_CHINA`（中国） | 文明の `Traits` に `TRAIT_HUNDRED_SCHOOLS` | 諸子百家（2026-11-24）。指導者の志向は元のまま |
 
 ## 志向と昇進
@@ -701,6 +715,11 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_SPLINTERED_PADDLE`（砕けた櫂の法、短縮名「櫂の法」） | カメハメハ1世の志向。`Borders/bNoPillage`、`Regions/iOverseasMaintenanceModifier` -50、`CityEffects`（`bOverseas`）の `iHappiness` 1 |
 | `UNIT_HAWAII_DOUBLE_CANOE`（双胴カヌー） | ハワイの固有のガレー船（複製で `TerrainImpassables` なし）。`UnitAIs` に `UNITAI_EXPLORE_SEA` を足した（積載 2 の船は、書かないと AI が探検用に作らない）。3D はガレー船（`ART_DEF_UNIT_HAWAII_DOUBLE_CANOE`、`fScale` 0.14）、ボタンは仮にガレー船 |
 | `BUILDING_HAWAII_FISHPOND`（養魚池） | ハワイの固有の灯台（複製に `VicinityBonusYieldChanges`: `BONUS_FISH`・`BONUS_CRAB`・`BONUS_CLAM` で食料 +2 ずつ。漁船で開発した資源だけ、種類ごとに 1 回）。3D はクメールのバライ（`ART_DEF_BUILDING_HAWAII_FISHPOND`）、ボタンは仮に灯台 |
+| `LEADER_HIDEYOSHI`（豊臣秀吉） | 日本の 2 人目の指導者（2026-12-10。クビライの複製）。態度 +1（人たらし）、平和の重み 2、遠くの相手への戦争の戦力比 100（朝鮮出兵）、都市を焼かない、好きな社会制度はカースト制（兵農分離）、好きな宗教は仏教（方広寺の大仏）。フレーバーは軍事 5・文化 2、`UNITAI_ATTACK_CITY` +100。外交の音楽と、仮の絵は徳川家康。志向はカリスマ・創造・天下人 |
+| `TRAIT_TENKABITO`（天下人、短縮名「天下人」） | 秀吉の志向。`FreePromotionSets` で白兵・火器に `PROMOTION_CASTLE_BUILDER`、`PyOnWarDeclared` で `TRAIT_GREAT_RETURN` を `scaleBySpeed(5, 'GoldenAge')` ターン。大返しの行は `Help` に手で書いてある（ターン数を変えたら直す） |
+| `TRAIT_GREAT_RETURN`（大返し） | 期間つきの志向。`iLandMovesChange` 1 |
+| `PROMOTION_CASTLE_BUILDER`（築城） | `Construction`: `BUILD_ROAD`・`BUILD_OVERNIGHT_CASTLE`、`iWorkRate` 100。`UnitCombats` は空。ボタンは仮に要塞の建設 |
+| `IMPROVEMENT_OVERNIGHT_CASTLE`・`BUILD_OVERNIGHT_CASTLE`（一夜城） | 要塞とその建設の複製。施設は `ReplacedImprovement`・`bEnemyTerritory`・`iHealRateChange` 10、作業は `iTime` 500・`PrereqOrTraits`（天下人）・`ReplacedBuild`。3D とボタンは要塞のまま |
 
 ## 確認の記録
 
@@ -710,3 +729,4 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 2026-11-29: 志向の戦闘のタグを昇進に移したあとの文明（フランス・ペルシャ・ナポレオン・ブーディカ、兵科を並べていた 14 の組）を確認した（ユーザーの確認）
 - 2026-12-10: スターリンのチェカの接触前の諜報の蓄積（説明の行）と、インノケンティウス3世の勤労・哲学を、指導者を選ぶ画面で確認した（ユーザーの確認）
 - 2026-12-10: ハワイ（カメハメハ1世）をゲーム内で確認した（ユーザーの確認。人間のハワイで、外洋の開始から。AI のハワイは未確認）
+- 2026-12-10: 豊臣秀吉（天下人、白兵と火器の築城、一夜城、宣戦したとき・されたときの大返し）をゲーム内で確認した（ユーザーの確認。人間の秀吉。AI の築城と道路は未確認）

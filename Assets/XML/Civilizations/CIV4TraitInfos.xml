@@ -4220,5 +4220,38 @@
 				<bNoPillage>1</bNoPillage>
 			</Borders>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TENKABITO</Type>
+			<Description>TXT_KEY_TRAIT_TENKABITO</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TENKABITO_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_TENKABITO_HELP</Help>
+			<FreePromotionSets>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_CASTLE_BUILDER</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<FreePromotionUnitCombats>
+						<FreePromotionUnitCombat>
+							<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+						</FreePromotionUnitCombat>
+						<FreePromotionUnitCombat>
+							<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+						</FreePromotionUnitCombat>
+					</FreePromotionUnitCombats>
+				</FreePromotionSet>
+			</FreePromotionSets>
+			<PyOnWarDeclared>gainTraitForTurns(pPlayer, 'TRAIT_GREAT_RETURN', scaleBySpeed(5, 'GoldenAge'))</PyOnWarDeclared>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_GREAT_RETURN</Type>
+			<Description>TXT_KEY_TRAIT_GREAT_RETURN</Description>
+			<ShortDescription>TXT_KEY_TRAIT_GREAT_RETURN_SHORT</ShortDescription>
+			<iLandMovesChange>1</iLandMovesChange>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

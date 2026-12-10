@@ -358,3 +358,27 @@ VOC の組み文字は AI が崩すので、生成した絵に後から合成す
 | FlagDECAL_Hawaii | a double-hulled Polynesian voyaging canoe with one tall crab-claw sail under a single large star, flat white silhouette, heraldic, no background | 2 つの船体と、上が開いたカニのはさみ形の帆が 128 px で分かる太さにする。索具や人は描かない |
 | UNIT_HAWAII_DOUBLE_CANOE | a double-hulled Polynesian voyaging canoe with a reddish-brown crab-claw sail riding a deep blue ocean swell under a starry twilight sky | ガレー船（四角い帆と並んだ櫂）と見分けられるように、帆の形をはっきりさせる |
 | BUILDING_HAWAII_FISHPOND | an ancient Hawaiian fishpond, a curved dark lava rock wall enclosing calm turquoise water at the sea shore, small wooden sluice gate, seen from above at an angle | 弧を描く石の壁と、内側の静かな水面が小さくても分かるようにする。家や人は描かない |
+
+## K. 豊臣秀吉（未依頼。ハワイ・パチャクティの分とまとめて頼む予定）
+
+`civ-design` の日本の 2 人目の指導者の分。作業は 4 項目・5 ファイル。仕様と作り方は J と同じ（ボタンは非圧縮 A8R8G8B8、64×64、ミップマップなし）。XML の差し替えと、会話の絵のモデル（nif）の用意は Claude が行うので、Codex は画像ファイルだけを置く。
+
+### 一覧
+
+ボタンは `Assets/Art/Interface/Buttons/` に直接置く。指導者の一枚絵は `art-src/hideyoshi/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/hideyoshi/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Hideyoshi_Happy.dds / Hideyoshi_Angry.dds（指導者の一枚絵、2 枚） | `art-src/hideyoshi/handoff/Art/LeaderHeads/Hideyoshi/` | 徳川家康 | G の国王と同じ形式と手順（J の一枚絵と同じ） |
+| LEADER_HIDEYOSHI（ボタン） | `Buttons/LeaderHeads/` | 徳川家康 | 縦に縮める前の一枚絵から作る |
+| BUILD_OVERNIGHT_CASTLE（一夜城の建設。施設のボタンにも使う） | `Buttons/Builds/` | 要塞の建設 | 共通（ボタン） |
+| PROMOTION_CASTLE_BUILDER（築城） | `Buttons/Promotions/` | 要塞の建設 | 共通（昇進のボタン） |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| 指導者の一枚絵 | oil painting portrait of Toyotomi Hideyoshi, late 16th century Japanese ruler in his fifties, small and thin, narrow wrinkled face, sharp lively eyes, thin moustache and small chin beard, tall black court cap, pale formal court robe with subtle paulownia crest pattern over a vivid crimson under-robe, holding a closed folding fan, half body, shrewd and good-humored, background of dim gold leaf folding screen | 徳川家康（太った丸顔、鎧）と一目で見分けられるようにする。猿の顔にしない。冠の上端が切れないようにする |
+| Hideyoshi_Angry | 同じ絵で、眉をつり上げ、口を引き結び、正面をにらむ目にする | 扇・冠・衣などの構図は変えない |
+| BUILD_OVERNIGHT_CASTLE | a small 16th century Japanese field castle on a river bank at dawn, wooden palisade, one white-walled watchtower with a dark tiled roof, morning mist | 西洋の城や大きな天守閣にしない。柵と櫓 1 つが小さくても分かるようにする |
+| PROMOTION_CASTLE_BUILDER | a wooden mallet crossed with a samurai spear in front of a log palisade | 既存の昇進のボタンと同じ縁と色の調子にする |
