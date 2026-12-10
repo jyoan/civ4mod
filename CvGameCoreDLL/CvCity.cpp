@@ -541,6 +541,9 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_eOriginalOwner = eOwner;
 	m_eFormerCapitalOwner = NO_PLAYER;
 	m_bAcquiredByConquest = false;
+	m_iAqueductSourceX = INVALID_PLOT_COORD;	// added by this mod
+	m_iAqueductSourceY = INVALID_PLOT_COORD;	// added by this mod
+	m_bAqueductFreshWater = false;	// added by this mod
 	m_eCultureLevel = NO_CULTURELEVEL;
 	m_iCultureRange = NO_CULTURELEVEL;
 	m_eHurriedUnit = NO_UNIT;
@@ -813,6 +816,8 @@ void CvCity::kill(bool bUpdatePlotGroups)
 		setNumFreeBuilding(((BuildingTypes)iI), 0);
 	}
 
+	updateAqueduct(true);	// LongAqueduct of the traits (added by this mod): gone with the building, here to be safe
+
 	for (iI = 0; iI < GC.getNumSpecialistInfos(); iI++)
 	{
 		setFreeSpecialistCount(((SpecialistTypes)iI), 0);
@@ -1019,6 +1024,8 @@ void CvCity::doTurn()
 	// Existing cities follow the radius of the owner, e.g. in a game saved before the radius changed (added by this mod)
 	updatePlotRadius();
 	updateCultureRange(true);
+
+	updateAqueduct();	// LongAqueduct of the traits (added by this mod): the land may have changed
 
 	// VicinityBonusYieldChanges of buildings (added by this mod): the plots of the city radius may have changed
 	updateDynamicBuildingYields();
@@ -4570,6 +4577,12 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bObsolet
 		GET_PLAYER(getOwnerINLINE()).updateWorldWonderEffects();
 	}
 
+	// LongAqueduct of the traits (added by this mod): the building count and obsolescence are already updated here
+	if (getAqueductSource() != NULL || GET_PLAYER(getOwnerINLINE()).hasTraitFlag(&CvTraitInfo::isLongAqueductBuildingClass, GC.getBuildingInfo(eBuilding).getBuildingClassType()))
+	{
+		updateAqueduct();
+	}
+
 	// Building iPlotRadius (added by this mod): the building count and obsolescence are already updated here
 	if (GC.getBuildingInfo(eBuilding).getPlotRadius() > 0)
 	{
@@ -5691,6 +5704,7 @@ int CvCity::goodHealth() const
 	iTotalHealth += getTraitBonusHealth(true);
 	iTotalHealth += std::max(0, getTraitCommerceHealth());	// CommerceHealths of the traits (added by this mod)
 	iTotalHealth += std::max(0, getCityEffectHealth());	// iHealth of the CityEffects of the traits (added by this mod)
+	iTotalHealth += std::max(0, getAqueductHealth());	// LongAqueduct/iHealthPerPlot of the traits (added by this mod)
 
 	iHealth = totalGoodBuildingHealth();
 	if (iHealth > 0)
@@ -5774,6 +5788,7 @@ int CvCity::badHealth(bool bNoAngry, int iExtra) const
 	iTotalHealth += getTraitBonusHealth(false);
 	iTotalHealth += std::min(0, getTraitCommerceHealth());	// CommerceHealths of the traits (added by this mod)
 	iTotalHealth += std::min(0, getCityEffectHealth());	// iHealth of the CityEffects of the traits (added by this mod)
+	iTotalHealth += std::min(0, getAqueductHealth());	// LongAqueduct/iHealthPerPlot of the traits (added by this mod)
 
 	// With getExtraBuildingBadHealth(). BtS added that once more at the end of this function, even with isBuildingOnlyHealthy()
 	// (fixed by this mod)
@@ -7595,6 +7610,7 @@ int CvCity::getBuildingGoodHealth(BuildingTypes eBuilding) const
 	iHealth += std::max(0, GET_PLAYER(getOwnerINLINE()).getExtraBuildingHealth(eBuilding));
 	iHealth += std::max(0, getBuildingChangeTotal(eBuilding, BUILDINGCHANGE_EFFECT_HEALTH, 0));
 	iHealth += std::max(0, getBuildingPopulationHealth(eBuilding));
+	iHealth += std::max(0, getAqueductHealth(eBuilding));	// LongAqueduct/iHealthPerPlot of the traits (added by this mod)
 
 	return iHealth;
 }
@@ -7611,6 +7627,7 @@ int CvCity::getBuildingBadHealth(BuildingTypes eBuilding) const
 	iHealth += std::min(0, GET_PLAYER(getOwnerINLINE()).getExtraBuildingHealth(eBuilding));
 	iHealth += std::min(0, getBuildingChangeTotal(eBuilding, BUILDINGCHANGE_EFFECT_HEALTH, 0));
 	iHealth += std::min(0, getBuildingPopulationHealth(eBuilding));
+	iHealth += std::min(0, getAqueductHealth(eBuilding));	// LongAqueduct/iHealthPerPlot of the traits (added by this mod)
 
 	return iHealth;
 }
@@ -14891,6 +14908,14 @@ void CvCity::read(FDataStreamBase* pStream)
 		pStream->Read(GC.getNumBonusInfos(), m_paiAbsorbedBonus);
 	}
 
+	// uiFlag < 11: saved before LongAqueduct of the traits existed (added by this mod)
+	if (uiFlag > 10)
+	{
+		pStream->Read(&m_iAqueductSourceX);
+		pStream->Read(&m_iAqueductSourceY);
+		pStream->Read(&m_bAqueductFreshWater);
+	}
+
 	// not saved (added by this mod): the wonder in production when the game was saved counts as announced
 	m_eRevealedWonderProduction = getProductionBuilding();
 	if (m_eRevealedWonderProduction != NO_BUILDING && !isWorldWonderClass((BuildingClassTypes)GC.getBuildingInfo(m_eRevealedWonderProduction).getBuildingClassType()))
@@ -14950,7 +14975,7 @@ void CvCity::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag=10;	// 10: m_paiAbsorbedBonus, 9: fourth ring of city plots, 8: m_eFormerCapitalOwner, m_bAcquiredByConquest, 1: plot radius, 2: m_aiDynamicBuildingYield, 3: m_paiBuildingChangeSpecialist, 4: m_aiAngryYield, m_aiUnhealthyYield, m_aiAngryCommerce, m_aiUnhealthyCommerce, 5: m_iCultureRange, 6: m_eHurriedUnit, m_eHurriedUnitHurry, 7: m_iImprovementProduction (added by this mod)
+	uint uiFlag=11;	// 11: m_iAqueductSourceX, m_iAqueductSourceY, m_bAqueductFreshWater, 10: m_paiAbsorbedBonus, 9: fourth ring of city plots, 8: m_eFormerCapitalOwner, m_bAcquiredByConquest, 1: plot radius, 2: m_aiDynamicBuildingYield, 3: m_paiBuildingChangeSpecialist, 4: m_aiAngryYield, m_aiUnhealthyYield, m_aiAngryCommerce, m_aiUnhealthyCommerce, 5: m_iCultureRange, 6: m_eHurriedUnit, m_eHurriedUnitHurry, 7: m_iImprovementProduction (added by this mod)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iID);
@@ -15180,6 +15205,9 @@ void CvCity::write(FDataStreamBase* pStream)
 	pStream->Write(m_eFormerCapitalOwner);
 	pStream->Write(m_bAcquiredByConquest);
 	pStream->Write(GC.getNumBonusInfos(), m_paiAbsorbedBonus);	// added by this mod
+	pStream->Write(m_iAqueductSourceX);	// added by this mod
+	pStream->Write(m_iAqueductSourceY);	// added by this mod
+	pStream->Write(m_bAqueductFreshWater);	// added by this mod
 }
 
 

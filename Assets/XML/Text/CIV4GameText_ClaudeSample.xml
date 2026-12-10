@@ -1240,6 +1240,33 @@
 		<Japanese>&#39318;&#37117;&#12363;&#12425;&#36960;&#12356;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_PLOT_AQUEDUCT</Tag>
+		<English>Aqueduct</English>
+		<French>Aqueduct</French>
+		<German>Aqueduct</German>
+		<Italian>Aqueduct</Italian>
+		<Spanish>Aqueduct</Spanish>
+		<Japanese>&#27700;&#36947;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PLOT_AQUEDUCT_SOURCE</Tag>
+		<English>Aqueduct of a city here: source %d1 [NUM1:tile:tiles] away</English>
+		<French>Aqueduct of a city here: source %d1 [NUM1:tile:tiles] away</French>
+		<German>Aqueduct of a city here: source %d1 [NUM1:tile:tiles] away</German>
+		<Italian>Aqueduct of a city here: source %d1 [NUM1:tile:tiles] away</Italian>
+		<Spanish>Aqueduct of a city here: source %d1 [NUM1:tile:tiles] away</Spanish>
+		<Japanese>&#12371;&#12371;&#12395;&#37117;&#24066;&#12434;&#24314;&#12390;&#12383;&#12392;&#12365;&#12398;&#27700;&#36947;: &#27700;&#28304;&#12414;&#12391;%d1&#12479;&#12452;&#12523;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PLOT_AQUEDUCT_NO_SOURCE</Tag>
+		<English>Aqueduct of a city here: no source within %d1 [NUM1:tile:tiles]</English>
+		<French>Aqueduct of a city here: no source within %d1 [NUM1:tile:tiles]</French>
+		<German>Aqueduct of a city here: no source within %d1 [NUM1:tile:tiles]</German>
+		<Italian>Aqueduct of a city here: no source within %d1 [NUM1:tile:tiles]</Italian>
+		<Spanish>Aqueduct of a city here: no source within %d1 [NUM1:tile:tiles]</Spanish>
+		<Japanese>&#12371;&#12371;&#12395;&#37117;&#24066;&#12434;&#24314;&#12390;&#12383;&#12392;&#12365;&#12398;&#27700;&#36947;: %d1&#12479;&#12452;&#12523;&#20197;&#20869;&#12395;&#27700;&#28304;&#12394;&#12375;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRADE_ROUTE_MOD_DISTANT</Tag>
 		<English>%D1%%: for a distant city</English>
 		<French>%D1%%: for a distant city</French>
@@ -2708,6 +2735,24 @@
 		<Italian>%D1_Change[ICON_UNHEALTHY] from City Conditions (Trait)</Italian>
 		<Spanish>%D1_Change[ICON_UNHEALTHY] from City Conditions (Trait)</Spanish>
 		<Japanese>&#37117;&#24066;&#12398;&#26465;&#20214;&#65288;&#24535;&#21521;&#65289;&#12395;&#12424;&#12426;[ICON_UNHEALTHY]%D1_Change</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_GOOD_HEALTH_FROM_AQUEDUCT</Tag>
+		<English>%D1_Change[ICON_HEALTHY] from the Length of the Aqueduct (Trait)</English>
+		<French>%D1_Change[ICON_HEALTHY] from the Length of the Aqueduct (Trait)</French>
+		<German>%D1_Change[ICON_HEALTHY] from the Length of the Aqueduct (Trait)</German>
+		<Italian>%D1_Change[ICON_HEALTHY] from the Length of the Aqueduct (Trait)</Italian>
+		<Spanish>%D1_Change[ICON_HEALTHY] from the Length of the Aqueduct (Trait)</Spanish>
+		<Japanese>&#27700;&#36947;&#12398;&#38263;&#12373;&#65288;&#24535;&#21521;&#65289;&#12395;&#12424;&#12427;[ICON_HEALTHY]%D1_Change</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_HEALTH_FROM_AQUEDUCT</Tag>
+		<English>%D1_Change[ICON_UNHEALTHY] from the Length of the Aqueduct (Trait)</English>
+		<French>%D1_Change[ICON_UNHEALTHY] from the Length of the Aqueduct (Trait)</French>
+		<German>%D1_Change[ICON_UNHEALTHY] from the Length of the Aqueduct (Trait)</German>
+		<Italian>%D1_Change[ICON_UNHEALTHY] from the Length of the Aqueduct (Trait)</Italian>
+		<Spanish>%D1_Change[ICON_UNHEALTHY] from the Length of the Aqueduct (Trait)</Spanish>
+		<Japanese>&#27700;&#36947;&#12398;&#38263;&#12373;&#65288;&#24535;&#21521;&#65289;&#12395;&#12424;&#12427;[ICON_UNHEALTHY]%D1_Change</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_HELP_CITY_EFFECT_COMMERCE</Tag>

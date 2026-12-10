@@ -513,6 +513,16 @@ public:
 	DllExport int getSoundScriptId() const;
 	DllExport int get3DAudioScriptFootstepIndex(int iFootstepTag) const;
 	DllExport float getAqueductSourceWeight() const;  // used to place aqueducts on the map
+	// LongAqueduct of the traits (added by this mod): see CvAqueduct.cpp
+	CvPlot* getLongAqueductSource(PlayerTypes ePlayer, TeamTypes eRevealedTeam) const;
+	void getAqueductPlots(const CvPlot* pSource, std::vector<CvPlot*>& apPlots) const;
+	CvPlot* getShortAqueductPlot() const;
+	bool isAqueduct() const;	// Exposed to Python
+	bool isFreshWaterAqueduct() const;
+	void changeAqueductCount(int iChange, bool bFreshWater);
+	bool isAqueductOfPlayer(PlayerTypes ePlayer) const;
+	int getAqueductYieldChange(YieldTypes eYield, PlayerTypes ePlayer) const;
+	void updateFreshWaterIrrigation();
 	DllExport bool shouldDisplayBridge(CvPlot* pToPlot, PlayerTypes ePlayer) const;
 	DllExport bool checkLateEra() const;
 
@@ -530,6 +540,8 @@ protected:
 	short m_iImprovementDuration;
 	short m_iUpgradeProgress;
 	short m_iTransformProgress;	// added by this mod
+	short m_iAqueductCount;	// added by this mod: the long aqueducts that cross the plot or end there
+	short m_iFreshWaterAqueductCount;	// added by this mod: those of them with bFreshWater
 	short m_iForceUnownedTimer;
 	short m_iCityRadiusCount;
 	int m_iRiverID;

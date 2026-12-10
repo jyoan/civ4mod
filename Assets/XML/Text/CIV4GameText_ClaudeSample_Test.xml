@@ -1911,4 +1911,31 @@
 		<Spanish>Test Civic (Field Fort)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#31689;&#22478;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_AQUEDUCT</Tag>
+		<English>Test Trait (Long Aqueducts)</English>
+		<French>Test Trait (Long Aqueducts)</French>
+		<German>Test Trait (Long Aqueducts)</German>
+		<Italian>Test Trait (Long Aqueducts)</Italian>
+		<Spanish>Test Trait (Long Aqueducts)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#38263;&#12356;&#27700;&#36947;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_AQUEDUCT_SHORT</Tag>
+		<English>Aqu</English>
+		<French>Aqu</French>
+		<German>Aqu</German>
+		<Italian>Aqu</Italian>
+		<Spanish>Aqu</Spanish>
+		<Japanese>&#27700;&#36947;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_AQUEDUCT</Tag>
+		<English>Test Civic (Long Aqueducts)</English>
+		<French>Test Civic (Long Aqueducts)</French>
+		<German>Test Civic (Long Aqueducts)</German>
+		<Italian>Test Civic (Long Aqueducts)</Italian>
+		<Spanish>Test Civic (Long Aqueducts)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#38263;&#12356;&#27700;&#36947;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

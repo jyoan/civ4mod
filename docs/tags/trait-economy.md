@@ -89,6 +89,44 @@
 - 説明文「時代が 1 つ進むごとに湖スクエア: +1[商業]」（`TXT_KEY_TRAIT_LAKE_PLOTS_PER_ERA`）。
 - Python は `CvTraitInfo.getLakePlotYieldChangePerEra(iYield)`
 
+## `TraitInfo/Water/LongAqueduct`
+
+- ファイル: `CIV4TraitInfos.xml`。グラフィックの設定は `Assets/XML/Misc/CIV4DetailManager.xml`（BtS のコピー）
+- 2026-12-10。都市の水道橋が、離れた水源まで届く。書式:
+
+```xml
+<Water>
+	<LongAqueduct>
+		<BuildingClassType>BUILDINGCLASS_AQUEDUCT</BuildingClassType>
+		<iRange>4</iRange>
+		<bFreshWater>1</bFreshWater>
+		<iHealthPerPlot>1</iHealthPerPlot>
+		<PlotYieldChanges>
+			<iYield>0</iYield>
+			<iYield>0</iYield>
+			<iYield>1</iYield>
+		</PlotYieldChanges>
+	</LongAqueduct>
+</Water>
+```
+
+- `BuildingClassType`: この種類の建物が都市にあって、陳腐化していない間だけ効く。グラフィックが出るのは BtS の水道橋だけなので、ほかの建物にすると絵は付かない。
+- `iRange`: 水源を探す距離（`plotDistance`）。**最大 4**（`MAX_LONG_AQUEDUCT_RANGE`。それより大きい値は 4 になる）。
+- 水源は範囲の中で**一番遠い**山岳・湖・オアシス（`bAddsFreshWater` の地形の特徴）。同じ距離なら、まっすぐなほう。間に海（湖でない水域）があるものは選ばない。
+- 範囲に山岳・湖・オアシスがなければ、**隣の丘陵**を長さ 1 の水源にする（衛生 1 タイル分と、丘陵のタイルの産出。2026-12-10 のユーザーの要望）。2 タイル以上離れた丘陵は水源にならない。隣の丘陵もなければ何も起きない。
+- 「水道」は、都市と水源を結ぶ直線のタイル（両端を除く）。隣の水源なら水道のタイルはなく、淡水も増えない。
+- `bFreshWater`: 水道のタイルとその隣のタイルが淡水になる（`CvPlot::isFreshWater`）。農場、灌漑、都市の淡水の衛生、`CityCondition/bFreshWater` に効く。**長さ 2 以上なら都市自身も水道の隣なので、淡水の衛生も付く**。タイルの持ち主は問わない（他国の農場にも効く）。
+- `iHealthPerPlot`: 水源までの距離 1 タイルにつき、都市の衛生（長さ 1〜4）。マイナスも書ける。
+- `PlotYieldChanges`: 自分の都市の水道が通る自国のタイルと、終点の水源のタイルの産出（丘陵・湖・オアシス）。水道が何本通っても 1 回。通行できないタイル（山岳）には付かない。
+- 複数の志向にあるときは、`iRange` は最大、衛生と産出は合計、`bFreshWater` はどれか 1 つ。
+- 処理は `CvAqueduct.cpp`。都市が水源の座標を、タイルが通る水道の数（終点も含む。淡水の数は終点を含まない）を保存する（`CvCity` の `uiFlag` 11、`CvPlot` の `uiFlag` 2）。`CvCity::updateAqueduct` が、建物の増減・志向の増減・都市の移動・毎ターンの都市の処理（地形が変わったとき）で引き直す。
+- レンズ: 志向を持つプレイヤーが開拓者を選ぶと、マウスの下のタイルに都市を建てたときの水道（水色）と水源（的）が出る。隣の丘陵もなければ、短い水道橋の向きを灰色の枠で示す（効果はない）。自分の都市を選んだときも出る。探索していないタイルは数えないので、未探索の水源があれば、建てた後の水道と違うことがある。タイルの説明にも水源までの距離が出る。
+- AI: 都市の場所の評価（距離 1 タイルにつき +30。`CvPlayerAI::AI_foundValue`）と、水道橋の評価（衛生の見込み。`CvCityAI::AI_buildingValue`）に入る。
+- グラフィック: exe は `CvPlot::getAqueductSourceWeight` が 0 でないタイルへ水道橋を描くが、どの都市のための質問かを渡さない。質問の順番（都市ごとに x・y の昇順）から都市を割り出し、その都市の水源だけに重みを返す。順番は `AQUEDUCT_PLOT_SEARCH_DIST` で決まるので、**`MAX_LONG_AQUEDUCT_RANGE` と同じ数にする**。
+- `CIV4DetailManager.xml` の変更は全文明に効く: `AQUEDUCT_SOURCE_MAX_DIST` 256 → 1100、`AQUEDUCT_PLOT_SEARCH_DIST` 2 → 4、`AQUEDUCT_SPLIT_NOISE_NORMAL`（曲がり方）を小さくした。志向のない都市は、今までどおり隣のタイルへの短い水道橋。
+- 説明文は `TXT_KEY_TRAIT_LONG_AQUEDUCT` と `_HEALTH`・`_FRESH_WATER`・`_PLOTS`。都市の衛生の内訳は `TXT_KEY_MISC_GOOD_HEALTH_FROM_AQUEDUCT`（「水道の長さ（志向）による」）。
+- Python は `CvTraitInfo.getLongAqueductRange()`・`getLongAqueductBuildingClass()`・`getLongAqueductHealthPerPlot()`・`isLongAqueductFreshWater()`・`getLongAqueductPlotYieldChange(iYield)`、`CyCity.getAqueductLength()`、`CyPlot.isAqueduct()`
+
 ## `TraitInfo/GoldInterest`
 
 - ファイル: `CIV4TraitInfos.xml`

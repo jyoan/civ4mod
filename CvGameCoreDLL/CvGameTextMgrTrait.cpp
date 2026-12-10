@@ -1239,6 +1239,30 @@ void CvGameTextMgr::parseTraitYieldEffects(CvWStringBuffer& szHelpString, TraitT
 			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_RIVER_EDGE_YIELD", iPercent / 100, (2 * iPercent) / 100, (3 * iPercent) / 100, (4 * iPercent) / 100, GC.getYieldInfo((YieldTypes)iI).getChar()));
 		}
 	}
+
+	// Water/LongAqueduct (added by this mod): the building and the range, then one line for each effect
+	if (kTrait.getLongAqueductRange() > 0 && kTrait.getLongAqueductBuildingClass() != NO_BUILDINGCLASS)
+	{
+		CvWString szBuilding = getLinkText(GC.getBuildingClassInfo((BuildingClassTypes)kTrait.getLongAqueductBuildingClass()).getDescription());
+
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_LONG_AQUEDUCT", szBuilding.GetCString(), kTrait.getLongAqueductRange()));
+
+		if (kTrait.getLongAqueductHealthPerPlot() != 0)
+		{
+			appendTraitLine(szHelpString, CvWString(L"    ") + gDLL->getText("TXT_KEY_TRAIT_LONG_AQUEDUCT_HEALTH", kTrait.getLongAqueductHealthPerPlot()));
+		}
+
+		if (kTrait.isLongAqueductFreshWater())
+		{
+			appendTraitLine(szHelpString, CvWString(L"    ") + gDLL->getText("TXT_KEY_TRAIT_LONG_AQUEDUCT_FRESH_WATER"));
+		}
+
+		if (kTrait.getLongAqueductPlotYieldChangeArray() != NULL)
+		{
+			szTempBuffer.Format(L"%s      %s", NEWLINE, gDLL->getText("TXT_KEY_TRAIT_LONG_AQUEDUCT_PLOTS").c_str());
+			setYieldChangeHelp(szHelpString, szTempBuffer, L": ", L"", kTrait.getLongAqueductPlotYieldChangeArray(), false, false);
+		}
+	}
 }
 
 void CvGameTextMgr::parseTraitUniqueElements(CvWStringBuffer& szHelpString, TraitTypes eTrait)

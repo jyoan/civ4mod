@@ -1866,6 +1866,42 @@
 		<Japanese>&#26178;&#20195;&#12364; 1 &#12388;&#36914;&#12416;&#12372;&#12392;&#12395;&#28246;&#12473;&#12463;&#12456;&#12450;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_LONG_AQUEDUCT</Tag>
+		<English>[ICON_BULLET]%s1_Building: water from the farthest peak, lake or oasis within %d2 [NUM2:tile:tiles], or else from an adjacent hill</English>
+		<French>[ICON_BULLET]%s1_Building: water from the farthest peak, lake or oasis within %d2 [NUM2:tile:tiles], or else from an adjacent hill</French>
+		<German>[ICON_BULLET]%s1_Building: water from the farthest peak, lake or oasis within %d2 [NUM2:tile:tiles], or else from an adjacent hill</German>
+		<Italian>[ICON_BULLET]%s1_Building: water from the farthest peak, lake or oasis within %d2 [NUM2:tile:tiles], or else from an adjacent hill</Italian>
+		<Spanish>[ICON_BULLET]%s1_Building: water from the farthest peak, lake or oasis within %d2 [NUM2:tile:tiles], or else from an adjacent hill</Spanish>
+		<Japanese>[ICON_BULLET]%s1_Building: %d2&#12479;&#12452;&#12523;&#20197;&#20869;&#12391;&#26368;&#12418;&#36960;&#12356;&#23665;&#23731;&#12539;&#28246;&#12539;&#12458;&#12450;&#12471;&#12473;&#65288;&#12394;&#12369;&#12428;&#12400;&#38563;&#12398;&#19992;&#38517;&#65289;&#12363;&#12425;&#27700;&#12434;&#24341;&#12367;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_LONG_AQUEDUCT_HEALTH</Tag>
+		<English>[ICON_BULLET]%D1[ICON_HEALTHY] in the city for each tile to the source</English>
+		<French>[ICON_BULLET]%D1[ICON_HEALTHY] in the city for each tile to the source</French>
+		<German>[ICON_BULLET]%D1[ICON_HEALTHY] in the city for each tile to the source</German>
+		<Italian>[ICON_BULLET]%D1[ICON_HEALTHY] in the city for each tile to the source</Italian>
+		<Spanish>[ICON_BULLET]%D1[ICON_HEALTHY] in the city for each tile to the source</Spanish>
+		<Japanese>[ICON_BULLET]&#27700;&#28304;&#12414;&#12391;&#12398;&#36317;&#38626;1&#12479;&#12452;&#12523;&#12395;&#12388;&#12365;&#37117;&#24066;&#12395;%D1[ICON_HEALTHY]</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_LONG_AQUEDUCT_FRESH_WATER</Tag>
+		<English>[ICON_BULLET]Fresh water on the tiles it crosses and the tiles next to them</English>
+		<French>[ICON_BULLET]Fresh water on the tiles it crosses and the tiles next to them</French>
+		<German>[ICON_BULLET]Fresh water on the tiles it crosses and the tiles next to them</German>
+		<Italian>[ICON_BULLET]Fresh water on the tiles it crosses and the tiles next to them</Italian>
+		<Spanish>[ICON_BULLET]Fresh water on the tiles it crosses and the tiles next to them</Spanish>
+		<Japanese>[ICON_BULLET]&#27700;&#36947;&#12364;&#36890;&#12427;&#12479;&#12452;&#12523;&#12392;&#12381;&#12398;&#38563;&#12398;&#12479;&#12452;&#12523;&#12395;&#28129;&#27700;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_LONG_AQUEDUCT_PLOTS</Tag>
+		<English>[ICON_BULLET]Tiles it crosses and the source</English>
+		<French>[ICON_BULLET]Tiles it crosses and the source</French>
+		<German>[ICON_BULLET]Tiles it crosses and the source</German>
+		<Italian>[ICON_BULLET]Tiles it crosses and the source</Italian>
+		<Spanish>[ICON_BULLET]Tiles it crosses and the source</Spanish>
+		<Japanese>[ICON_BULLET]&#27700;&#36947;&#12364;&#36890;&#12427;&#12479;&#12452;&#12523;&#12392;&#27700;&#28304;&#12398;&#12479;&#12452;&#12523;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_GAIN_TRAIT_ON_CAPITAL_CAPTURE</Tag>
 		<English>[ICON_BULLET]Conquering the capital of a civilization gives one basic trait of its leader (at random, among those you do not have)</English>
 		<French>[ICON_BULLET]Conquering the capital of a civilization gives one basic trait of its leader (at random, among those you do not have)</French>

@@ -2455,6 +2455,17 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 		iValue += (GC.getDefineINT("FRESH_WATER_HEALTH_CHANGE") * 30);
 	}
 
+	// LongAqueduct of the traits (added by this mod): the longer the aqueduct, the better. Not for the starting plots, as
+	// nothing is revealed then
+	if (!bStartingLoc && getLongAqueductRange() > 0)
+	{
+		CvPlot* pAqueductSource = pPlot->getLongAqueductSource(getID(), getTeam());
+		if (pAqueductSource != NULL)
+		{
+			iValue += stepDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pAqueductSource->getX_INLINE(), pAqueductSource->getY_INLINE()) * 30;
+		}
+	}
+
 	if (bStartingLoc)
 	{
 		iRange = GREATER_FOUND_RANGE;

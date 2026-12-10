@@ -375,11 +375,11 @@
 	</Fader>
 	<Fader>
 		<Name>AQUEDUCT_SOURCE_MAX_DIST</Name>
-		<Value>256.0</Value>
+		<Value>1100.0</Value>
 	</Fader>
 	<Fader>
 		<Name>AQUEDUCT_PLOT_SEARCH_DIST</Name>
-		<Value>2</Value>
+		<Value>4</Value>
 	</Fader>
 	<Fader>
 		<Name>AQUEDUCT_HEIGHT_CUTOFF</Name> <!-- points in the aqueduct won't be created above this altitutde -->
@@ -404,8 +404,10 @@
 		<Name>AQUEDUCT_SPLIT_NOISE_NORMAL</Name>
 		<!-- segment length VERSUS offset in tangent direction in percentage of length -->
 		<Key>32,	0.0</Key>
-		<Key>90,	0.4</Key>
-		<Key>128,	0.4</Key>
+		<Key>90,	0.2</Key>
+		<Key>180,	0.12</Key>
+		<Key>540,	0.06</Key>
+		<Key>1000,	0.04</Key>
 	</Fader>
 	<!-- controllers for how trees and buildings interact with the aqueduct -->
 	<Fader>

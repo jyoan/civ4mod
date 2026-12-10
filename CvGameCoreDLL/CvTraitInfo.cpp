@@ -253,6 +253,11 @@ m_pabUpgradeAnywhereUnitCombat(NULL),
 m_pabUpgradeAnywhereExcludeEnemy(NULL),
 m_paiRiverPlotYieldChange(NULL),
 m_paiRiverEdgeYieldPercent(NULL),
+m_iLongAqueductRange(0),
+m_iLongAqueductBuildingClass(NO_BUILDINGCLASS),
+m_iLongAqueductHealthPerPlot(0),
+m_bLongAqueductFreshWater(false),
+m_paiLongAqueductPlotYieldChange(NULL),
 m_paiLakePlotYieldChange(NULL),
 m_paiLakePlotYieldChangePerEra(NULL),
 m_paiAngryYieldChange(NULL),
@@ -323,6 +328,7 @@ CvTraitInfo::~CvTraitInfo()
 	SAFE_DELETE_ARRAY(m_pabUpgradeAnywhereExcludeEnemy);
 	SAFE_DELETE_ARRAY(m_paiRiverPlotYieldChange);
 	SAFE_DELETE_ARRAY(m_paiRiverEdgeYieldPercent);
+	SAFE_DELETE_ARRAY(m_paiLongAqueductPlotYieldChange);
 	SAFE_DELETE_ARRAY(m_paiLakePlotYieldChange);
 	SAFE_DELETE_ARRAY(m_paiLakePlotYieldChangePerEra);
 	SAFE_DELETE_ARRAY(m_paiAngryYieldChange);
@@ -3070,6 +3076,45 @@ int CvTraitInfo::getRiverEdgeYieldPercent(int i) const
 	return m_paiRiverEdgeYieldPercent ? m_paiRiverEdgeYieldPercent[i] : 0;
 }
 
+// Water/LongAqueduct (added by this mod): the aqueduct of a city brings the water from the farthest peak, lake or oasis within
+// iRange plots (at most MAX_LONG_AQUEDUCT_RANGE, 0 without the tag), or else from an adjacent hill. See CvAqueduct.cpp
+int CvTraitInfo::getLongAqueductRange() const
+{
+	return m_iLongAqueductRange;
+}
+
+int CvTraitInfo::getLongAqueductBuildingClass() const
+{
+	return m_iLongAqueductBuildingClass;
+}
+
+bool CvTraitInfo::isLongAqueductBuildingClass(int i) const
+{
+	return (m_iLongAqueductRange > 0 && m_iLongAqueductBuildingClass == i);
+}
+
+int CvTraitInfo::getLongAqueductHealthPerPlot() const
+{
+	return m_iLongAqueductHealthPerPlot;
+}
+
+bool CvTraitInfo::isLongAqueductFreshWater() const
+{
+	return m_bLongAqueductFreshWater;
+}
+
+int CvTraitInfo::getLongAqueductPlotYieldChange(int i) const
+{
+	FAssertMsg(i < NUM_YIELD_TYPES, "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	return m_paiLongAqueductPlotYieldChange ? m_paiLongAqueductPlotYieldChange[i] : 0;
+}
+
+int* CvTraitInfo::getLongAqueductPlotYieldChangeArray() const
+{
+	return m_paiLongAqueductPlotYieldChange;
+}
+
 // Yields of the lake plots in the territory of the player (added by this mod, from the Touhou Epic mod)
 int CvTraitInfo::getLakePlotYieldChange(int i) const
 {
@@ -4741,6 +4786,19 @@ void CvTraitInfo::readNodes2(CvXMLLoadUtility* pXML)
 		readYieldChanges(pXML, "RiverEdgeYieldPercents", &m_paiRiverEdgeYieldPercent);
 		readYieldChanges(pXML, "LakeYieldChanges", &m_paiLakePlotYieldChange);
 		readYieldChanges(pXML, "LakeYieldChangesPerEra", &m_paiLakePlotYieldChangePerEra);
+
+		// LongAqueduct. The building classes are loaded after the traits: readPass3()
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "LongAqueduct"))
+		{
+			pXML->GetChildXmlValByName(m_szLongAqueductBuildingClass, "BuildingClassType");
+			pXML->GetChildXmlValByName(&m_iLongAqueductRange, "iRange");
+			m_iLongAqueductRange = range(m_iLongAqueductRange, 0, MAX_LONG_AQUEDUCT_RANGE);
+			pXML->GetChildXmlValByName(&m_bLongAqueductFreshWater, "bFreshWater");
+			pXML->GetChildXmlValByName(&m_iLongAqueductHealthPerPlot, "iHealthPerPlot");
+			readYieldChanges(pXML, "PlotYieldChanges", &m_paiLongAqueductPlotYieldChange);
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 	else
@@ -5124,6 +5182,19 @@ bool CvTraitInfo::readPass3()
 	resolveYieldChanges("ImprovedBonusYieldChanges", m_aszImprovedBonusYieldChangeTypes, m_aaiImprovedBonusYieldChangeValues, GC.getNumBonusInfos(), m_aaiImprovedBonusYieldChange);
 	m_aszImprovedBonusYieldChangeTypes.clear();
 	m_aaiImprovedBonusYieldChangeValues.clear();
+	// Water/LongAqueduct (added by this mod)
+	if (m_iLongAqueductRange > 0)
+	{
+		m_iLongAqueductBuildingClass = GC.getInfoTypeForString(m_szLongAqueductBuildingClass.GetCString(), true);
+		if (m_iLongAqueductBuildingClass < 0)
+		{
+			sprintf(szMessage, "Tag: %s in Water/LongAqueduct of CIV4TraitInfos.xml was incorrect", m_szLongAqueductBuildingClass.GetCString());
+			gDLL->MessageBox(szMessage, "XML Error");
+			m_iLongAqueductBuildingClass = NO_BUILDINGCLASS;
+			m_iLongAqueductRange = 0;
+		}
+	}
+
 	resolveTypeList("NoObsolescence/BuildingClasses", m_aszNoObsoleteBuildingClassTypes, GC.getNumBuildingClassInfos(), &m_pabNoObsoleteBuildingClass);
 	m_aszNoObsoleteBuildingClassTypes.clear();
 	resolveTypeList("NoObsolescence/SpecialBuildings", m_aszNoObsoleteSpecialBuildingTypes, GC.getNumSpecialBuildingInfos(), &m_pabNoObsoleteSpecialBuilding);

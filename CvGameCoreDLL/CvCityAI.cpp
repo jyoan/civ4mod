@@ -3046,7 +3046,7 @@ int CvCityAI::AI_buildingValueThreshold(BuildingTypes eBuilding, int iFocusFlags
 						+ ((std::max(0, iBuildingBadHealth - iBadHealth) + 1) * iHealthModifier);
 				}
 
-				int iBuildingHealth = kBuilding.getHealth();
+				int iBuildingHealth = kBuilding.getHealth() + getAqueductHealth(eBuilding);	// LongAqueduct of the traits (changed by this mod)
 				if (iBuildingHealth != 0)
 				{
 					iValue += (std::min(iBuildingHealth, iBadHealth) * 12)

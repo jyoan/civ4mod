@@ -716,6 +716,12 @@ void CvPlayer::updateTraitDependents(std::vector<bool>& abObsoleteBuilding)
 		pLoopCity->updateCultureRange(true);
 	}
 
+	// Water/LongAqueduct
+	for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	{
+		pLoopCity->updateAqueduct();
+	}
+
 	// Plot yields in our territory (TerrainYieldChanges, FeatureYieldChanges, ImprovementYieldChanges, BonusYieldChanges,
 	// RiverPlotYieldChanges), also of the plots no city works
 	for (iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)

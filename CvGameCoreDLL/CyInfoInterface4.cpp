@@ -209,6 +209,11 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("getIndependenceCityGoldenAgePercent", &CvTraitInfo::getIndependenceCityGoldenAgePercent, "int ()")
 		.def("getIndependenceEliminateGoldenAgePercent", &CvTraitInfo::getIndependenceEliminateGoldenAgePercent, "int ()")
 		.def("getTributeDemandTurns", &CvTraitInfo::getTributeDemandTurns, "int () - iTributeDemandTurns (added by this mod)")
+		.def("getLongAqueductRange", &CvTraitInfo::getLongAqueductRange, "int () - Water/LongAqueduct, 0 without it (added by this mod)")
+		.def("getLongAqueductBuildingClass", &CvTraitInfo::getLongAqueductBuildingClass, "int ()")
+		.def("getLongAqueductHealthPerPlot", &CvTraitInfo::getLongAqueductHealthPerPlot, "int ()")
+		.def("isLongAqueductFreshWater", &CvTraitInfo::isLongAqueductFreshWater, "bool ()")
+		.def("getLongAqueductPlotYieldChange", &CvTraitInfo::getLongAqueductPlotYieldChange, "int (int i)")
 		;
 
 }

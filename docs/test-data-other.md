@@ -80,6 +80,11 @@
 - 2026-12-10。複製元: 検証用社会制度（都市の効果の追加）（前提の志向も区分も同じ。アイコンは主従制）
 - 採用している間は `FreeTraits` で `TRAIT_TEST_FIELD_FORT` を得る（`docs/test-data.md`）。
 
+## `CIVIC_TEST_AQUEDUCT`（検証用社会制度（長い水道））
+
+- 2026-12-10。複製元: 検証用社会制度（築城）（前提の志向も区分も同じ。アイコンは水道橋）
+- 採用している間は `FreeTraits` で `TRAIT_TEST_AQUEDUCT` を得る（`docs/test-data.md`）。
+
 ## `BUILDING_TEST` / `BUILDINGCLASS_TEST`（検証用建物）
 
 - 複製元: 兵舎

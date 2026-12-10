@@ -5544,6 +5544,14 @@ public:
 	int getRiverPlotYieldChange(int i) const;				// Exposed to Python
 	int* getRiverPlotYieldChangeArray() const;
 	int getRiverEdgeYieldPercent(int i) const;			// Exposed to Python (added by this mod)
+	// Water/LongAqueduct (added by this mod, exposed to Python)
+	int getLongAqueductRange() const;
+	int getLongAqueductBuildingClass() const;
+	bool isLongAqueductBuildingClass(int i) const;
+	int getLongAqueductHealthPerPlot() const;
+	bool isLongAqueductFreshWater() const;
+	int getLongAqueductPlotYieldChange(int i) const;
+	int* getLongAqueductPlotYieldChangeArray() const;
 	int getNumUniqueUnits() const;					// Exposed to Python
 	int getUniqueUnitClass(int i) const;				// Exposed to Python
 	int getUniqueUnit(int i) const;					// Exposed to Python
@@ -5977,6 +5985,12 @@ protected:
 	std::vector< std::vector<int> > m_aaiImprovementYieldChangeValues;		// because improvements are loaded after traits
 	int* m_paiRiverPlotYieldChange;
 	int* m_paiRiverEdgeYieldPercent;	// added by this mod: [yield]
+	int m_iLongAqueductRange;	// added by this mod: Water/LongAqueduct
+	CvString m_szLongAqueductBuildingClass;	// as a string until readPass3()
+	int m_iLongAqueductBuildingClass;
+	int m_iLongAqueductHealthPerPlot;
+	bool m_bLongAqueductFreshWater;
+	int* m_paiLongAqueductPlotYieldChange;	// [yield]
 	int* m_paiLakePlotYieldChange;
 	std::vector<CvString> m_aszUniqueUnitClassTypes;		// read(), the classes and units are loaded after the traits
 	std::vector<CvString> m_aszUniqueUnitTypes;
