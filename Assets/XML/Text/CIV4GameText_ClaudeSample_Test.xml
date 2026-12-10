@@ -1877,12 +1877,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_FIELD_FORT_HELP</Tag>
-		<English>[ICON_BULLET]When a war begins: Test Trait (March) for 4 turns (scaled by game speed)</English>
-		<French>[ICON_BULLET]When a war begins: Test Trait (March) for 4 turns (scaled by game speed)</French>
-		<German>[ICON_BULLET]When a war begins: Test Trait (March) for 4 turns (scaled by game speed)</German>
-		<Italian>[ICON_BULLET]When a war begins: Test Trait (March) for 4 turns (scaled by game speed)</Italian>
-		<Spanish>[ICON_BULLET]When a war begins: Test Trait (March) for 4 turns (scaled by game speed)</Spanish>
-		<Japanese>[ICON_BULLET]&#25126;&#20105;&#12364;&#22987;&#12414;&#12427;&#12392;&#12289;4&#12479;&#12540;&#12531;&#65288;&#12466;&#12540;&#12512;&#36895;&#24230;&#12391;&#22793;&#12431;&#12427;&#65289;&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#34892;&#36557;&#65289;&#12434;&#24471;&#12427;</Japanese>
+		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]When a war begins: Test Trait (March) for 4 turns (scaled by game speed)</English>
+		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]When a war begins: Test Trait (March) for 4 turns (scaled by game speed)</French>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]When a war begins: Test Trait (March) for 4 turns (scaled by game speed)</German>
+		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]When a war begins: Test Trait (March) for 4 turns (scaled by game speed)</Italian>
+		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]When a war begins: Test Trait (March) for 4 turns (scaled by game speed)</Spanish>
+		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#25126;&#20105;&#12364;&#22987;&#12414;&#12427;&#12392;&#12289;4&#12479;&#12540;&#12531;&#65288;&#12466;&#12540;&#12512;&#36895;&#24230;&#12391;&#22793;&#12431;&#12427;&#65289;&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#34892;&#36557;&#65289;&#12434;&#24471;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_MARCH</Tag>
