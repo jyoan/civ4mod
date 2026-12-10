@@ -65,6 +65,11 @@
 - 前提の志向 `TRAIT_TEST`（検証用文明）か `TRAIT_TEST_AI`（検証用 AI 文明）、技術なし。ほかの値は 0。
 - 採用している間は `FreeTraits` で `TRAIT_TEST_CITY_EFFECTS`・`TRAIT_TEST_OLD_CITY_TAGS` を得る（`docs/test-data.md`）。
 
+## `CIVIC_TEST_CITY_CONDITIONS`（検証用社会制度（都市の条件の追加））
+
+- 2026-12-10。複製元: 検証用社会制度（都市の条件）（前提の志向も区分も同じ。アイコンは官僚制）
+- 採用している間は `FreeTraits` で `TRAIT_TEST_CITY_CONDITIONS` を得る（`docs/test-data.md`）。
+
 ## `BUILDING_TEST` / `BUILDINGCLASS_TEST`（検証用建物）
 
 - 複製元: 兵舎
@@ -170,6 +175,7 @@
 - 技術ツリーの 1 列目の空き（`iGridX` 1・`iGridY` 9）。
 - 前提なし・費用 10・古代。
 - 研究できない（`bDisable`。2026-11-29 から。蛮族が自動で得たり、ワールドビルダーの時代ごとの付与に入ったりしないように）・交換できない・小屋から出ない（`bTrade` / `bGoodyTech` 0）・AI 評価 -10000。
+- 途中の時代から始めても与えられない（2026-12-10。それまでは古典以降から始めると全文明と蛮族が得て、検証用志向が付いていた。`CvGame::isStartEraTech`）。
 - 与えるときはワールドビルダーで 1 つずつ選ぶ
 - チームが持つ間、検証用志向を得る（`FreeTraits`）。
 - 日本などに与えると検証用志向の効果がすべて付く（検証用文明は元から持つので変わらない）。

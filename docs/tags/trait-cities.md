@@ -95,13 +95,16 @@
 - ファイル: `CIV4TraitInfos.xml`
 - 都市を建設するたびにユニットを得る。
 - `<CityFoundedUnit>` を何個でも書ける。
-- 各項目は `UnitClassType`（そのプレイヤーの文明のユニット。志向の固有ユニットも含む `getCivilizationUnit`）、`iNumUnits`（省略時 1）、`bCoastalOnly`（沿岸の都市のときだけ）。
-- 艦船は `bCoastalOnly` がなくても沿岸の都市のときだけ（内陸の都市では動けないため）。
-- 沿岸は海（`MIN_WATER_SIZE_FOR_OCEAN` 以上の水域）に面していること。
+- 各項目は `UnitClassType`（そのプレイヤーの文明のユニット。志向の固有ユニットも含む `getCivilizationUnit`）、`iNumUnits`（省略時 1）、`CityCondition`（2026-12-10。建設した都市が満たす条件。書き方は `CityEffects` と同じ。省略時はどの都市でも）。
+- 条件は、新しい都市の人口・国教・文化レベル（`iNewCityPopulation`・`bNewCityStateReligion` など）が付いた後に判定する。建設した都市なので `bFormerCapital`・`bConquered` には当てはまらない。
+- 艦船は条件がなくても沿岸の都市のときだけ（内陸の都市では動けないため）。
+- 沿岸は海（`MIN_WATER_SIZE_FOR_OCEAN` 以上の水域）に面していること（`CityCondition/bCoastal` と同じ判定）。
 - 最初の都市も含む。
 - 占領や取引で得た都市には付かない。
 - `PyOnCityFounded` の後に、建設した都市に作る（`CvPlayer::found`）。
-- 説明文 `TXT_KEY_TRAIT_CITY_FOUNDED_UNIT`（艦船と `bCoastalOnly` は `_COASTAL` を添える。ユニット名は既定のユニット）
+- 旧タグ `bCoastalOnly`（v1.0。沿岸の都市のときだけ）: v2 では `CityCondition/bCoastal` と読み替え、志向ごとに xml.log に `Deprecated tag: ...` の 1 行。次の版で削除する（`CityEffects` の旧タグと同じ方針）。
+- 説明文 `TXT_KEY_TRAIT_CITY_FOUNDED_UNIT`（行末に条件。`CityEffects` と同じ `getCityConditionText`。条件がなければ何も付けず、艦船には「（海に面した都市で）」を必ず付ける。ユニット名は既定のユニット）
+- Python: `CvTraitInfo.getNumCityFoundedUnits()`・`getCityFoundedUnitClass(i)`・`getCityFoundedUnitNum(i)`。v2 で `isCityFoundedUnitCoastalOnly(i)` を削除
 
 ## `TraitInfo/CultureFlip`（`bNoFlip`・`bNoRevoltAndNoFlip`・`bInstantFlip`・`iRevoltChance`）
 
@@ -166,30 +169,39 @@
 ## `TraitInfo/CityEffects`
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-09（v2 の都市系のタグの整理の段階 1）。都市の条件ごとの効果。
+- 2026-12-09（v2 の都市系のタグの整理の段階 1）。都市の条件ごとの効果。2026-12-10 に条件を 5 つ足した（段階 2a。`bHills` から下）。
 - `<CityEffect>` を何個でも書ける。各項目は `CityCondition`（条件）と効果のタグ。条件を満たす都市にだけ、その項目の効果が出る。
-- `CityCondition` の子要素（すべて真偽。書いたものをすべて満たす都市。書かなければ全都市）:
+- `CityCondition` の子要素（`iMinPopulation` のほかは真偽。書いたものをすべて満たす都市。書かなければ全都市。`CityFoundedUnits` でも使う）:
   - `bCapital`: 首都
   - `bCoastal`: 海に面した都市（港と同じ判定。`MIN_WATER_SIZE_FOR_OCEAN` より小さい湖は入らない）
   - `bFreshWater`: 淡水のある都市（川・湖・オアシス。`CvPlot::isFreshWater`）
   - `bRiver`: 川沿いの都市
   - `bFormerCapital`: 他の文明の首都だった都市（下の「旧首都の記録」）
+  - `bHills`: 丘陵の都市（都市のタイル。`CvPlot::isHills`）
+  - `bOverseas`: 海外の都市（首都と別の地域。`CvPlot::isOverseas`、地域は `misc.md` の「タグのない機能」）。遷都すると、どの都市が海外かも変わる
+  - `bConquered`: 占領した都市（今の持ち主が征服で得た都市で、建てたのはほかのプレイヤー。蛮族が建てた都市も入る。`CvCity::isConqueredForeignCity`）。取引・贈与・文化による寝返りで得た都市と、自分が建てた都市を取り返したときは入らない。征服の記録は `Liberation` と同じ `isAcquiredByConquest`（`CvCity` の `uiFlag` 8）なので、それより前のセーブで占領した都市は入らない
+  - `bStateReligion`: 持ち主の国教が広まっている都市。国教がなければどの都市も入らない
+  - `iMinPopulation`: 人口が N 以上の都市（0 は条件なし）
   - `bCapital` は建物の Schema の BtS のタグ（宮殿の印）と同じ名前だが、別の Schema なので衝突しない（意味も違う）
 - 効果のタグ（社会制度・建物と同じ名前のタグも、`CityEffect` の中にだけは置く。ノードに入れない規則の例外）:
   - `YieldModifiers`: 産出 %（`<iYield>` は食料・生産・商業）。`CvCity::getBaseYieldRateModifier` に足す
   - `CommerceModifiers`: 商業 %（金・研究・文化・諜報）。`CvCity::getTotalCommerceRateModifier` に足す
-  - `TerrainYieldPercents`: `<TerrainYieldPercent>` が `TerrainType` + `<Yields>`（値は 1/100）。都市圏にあるその地形のタイル（自国の領土だけ。都市のタイルも数える）1 つにつき都市の産出に足す（合計してから切り捨て。タイルそのものの産出は変わらない）。都市の動的な産出に含めるので、更新はターンの初め・志向の変化・遷都のとき
+  - `TerrainYieldPercents`: `<TerrainYieldPercent>` が `TerrainType` + `<Yields>`（値は 1/100）。都市圏にあるその地形のタイル（自国の領土だけ。都市のタイルも数える）1 つにつき都市の産出に足す（合計してから切り捨て。タイルそのものの産出は変わらない）。都市の動的な産出に含めるので、更新はターンの初めと、志向や都市の条件が変わったとき（下の `updateCityEffects`）
   - `BuildingProductionModifiers`: `<BuildingProductionModifier>` が `BuildingClassType` + `iProductionModifier`。建物クラスの生産 %（`CvCity::getProductionModifier(BuildingTypes)`）。建物クラスは志向より後に読み込まれるので `readPass3()` で番号に変える
   - `NearbyCityCommerce`: 志向の直下の同名タグと同じ書き方（`trait-economy.md`）。条件を満たす都市だけが受け取る
-- 条件の判定は `CvCity::isCityConditionMet` の 1 か所（都市を建てる前の AI の評価は同じ判定の `isCityConditionMetAt`）。値の合計は `CvPlayer::sumCityEffectValues(pCity, &CityEffect::getFoo, ...)`。
-- 保存しない。使うたびに数えるので、遷都・都市の獲得ですぐに移る。都市が覚えている値（産出の順位・商業・動的な産出）は `CvPlayer::setCapitalCity` と `updateTraitDependents` で更新する。
+- 条件の判定は `CvCity::isCityConditionMet`。そのうち都市のタイルの条件（海・淡水・川・丘陵・海外）は `isCityPlotConditionMet` に分けてあり、都市を建てる前の AI の評価 `isNewCityConditionMet` も使う（首都・旧首都・占領・国教の条件は満たさないものとし、人口は見ない。都市は育つため）。値の合計は `CvPlayer::sumCityEffectValues(pCity, &CityEffect::getFoo, ...)`。
+- 保存しない。使うたびに数えるので、遷都・都市の獲得・人口や宗教の変化にすぐに従う。都市が覚えている値（産出の順位・商業・動的な産出）は `CvCity::updateCityEffects` で数え直す。呼ぶのは条件が変わるところ:
+  - 都市 1 つ: 人口（`setPopulation`）、宗教（`setHasReligion`）、都市の獲得（`CvPlayer::acquireCity`）、都市の移動（`relocate`）、隣に川を掘る（`CvPlot::digRiver`。段階 1 では漏れていた）
+  - 全都市（`CvPlayer::updateCityEffects`）: 遷都（`setCapitalCity`）、国教（`setLastStateReligion`・`changeStateReligionCount`）
+  - ほかの変化（都市の隣にオアシスができるなど）はターンの初め（`doTurn`）に追いつく。志向の変化は `updateTraitDependents`
+  - **条件を足すときは、それが変わるところから `updateCityEffects` を呼ぶ**
 - 旧首都の記録（`bFormerCapital`。2026-11-30 の `FormerCapitalBuildingProductionModifiers` から）:
   - 都市は最後にその都市を首都にしたプレイヤーを覚える（`CvCity::getFormerCapitalOwner`）。`CvPlayer::setCapitalCity` で記録し、`CvPlayer::acquireCity` で新しい持ち主に引き継ぐ（征服・取引・文化による寝返り・解放のどれでも）。
   - 対象は、その記録が今の持ち主以外の都市（`CvCity::isFormerForeignCapital`）。占領した首都も、相手が遷都する前の古い首都も入る。自分が遷都で離れた首都、自分の首都を奪われて取り返したときは入らない。
   - セーブデータ（`CvCity` の `uiFlag` 8）。それより前のセーブでは、読み込んだあとに首都が変わった都市しか記録がない。
 - 説明文: 効果ごとに 1 行で、行末に条件（「（首都で）」「（全都市で）」。2 つ以上なら「（次のすべてに当てはまる都市で: 海に面した都市、川沿いの都市）」。`getCityConditionText`・`CvGameTextMgr::parseTraitCityEffects`）。産出 %・商業 % は社会制度と同じ書き方（`setYieldChangeHelp`）。ほかは `TXT_KEY_TRAIT_CITY_TERRAIN_YIELD`・`TXT_KEY_TRAIT_CITY_BUILDING_PRODUCTION`・`TXT_KEY_TRAIT_CITY_NEARBY_CITY_COMMERCE`、条件の名前は `TXT_KEY_CITY_CONDITION_*`。XML の値だけを使う。
 - 内訳: 産出 % は「志向」の行（`TXT_KEY_MISC_HELP_YIELD_TRAIT_MODIFIER`）、商業 % は志向ごとの行、地形の産出は「都市圏の地形（志向）」（`TXT_KEY_MISC_HELP_YIELD_TRAIT_CITY_TERRAIN`）、建物の生産は「都市の条件（志向）」（`TXT_KEY_MISC_HELP_PROD_CITY_EFFECTS`）。
-- 旧タグ（v1.0）: v2 では読めるが非推奨で、次の版で削除する（2026-12-08 の方針 B）。読み込むときに `CityEffects` の項目に読み替え、志向ごとに xml.log に 1 行（`Deprecated tag: ... It will be removed in the next release.`）。新旧を両方書くと効果は足される:
+- 旧タグ（v1.0。`CityFoundedUnits` の `bCoastalOnly` と合わせて 6 つ）: v2 では読めるが非推奨で、次の版で削除する（2026-12-08 の方針 B）。読み込むときに `CityEffects` の項目に読み替え、志向ごとに xml.log に 1 行（`Deprecated tag: ... It will be removed in the next release.`）。新旧を両方書くと効果は足される:
   - `CapitalYieldModifiers`・`CapitalCommerceModifiers`・`CapitalTerrainYieldPercents` → `CityCondition/bCapital` の項目の `YieldModifiers`・`CommerceModifiers`・`TerrainYieldPercents`（3 つで 1 項目）
   - `FormerCapitalBuildingProductionModifiers` → `CityCondition/bFormerCapital` の項目の `BuildingProductionModifiers`
   - `NearbyCityCommerce/bDoubleInCapital` → 同じ `NearbyCityCommerce` を持つ `CityCondition/bCapital` の項目をもう 1 つ（志向の直下の `NearbyCityCommerce` 自体は非推奨ではない。条件なしの項目になる）

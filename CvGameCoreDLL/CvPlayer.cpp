@@ -2286,6 +2286,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	// bNoConquestPopulationLoss of the traits (added by this mod): the city keeps its population
 	pNewCity->setPopulation((bConquest && !bRecapture && !isNoConquestPopulationLoss()) ? std::max(1, (iPopulation - 1)) : iPopulation);
 	pNewCity->setHighestPopulation(iHighestPopulation);
+	pNewCity->updateCityEffects();	// CityCondition/bFormerCapital and bConquered of the traits (added by this mod)
 	pNewCity->setName(szName);
 	pNewCity->setNeverLost(false);
 	pNewCity->changeDefenseDamage(iDamage);
@@ -6418,8 +6419,8 @@ void CvPlayer::found(int iX, int iY)
 		}
 	}
 
-	// CityFoundedUnits of the traits (added by this mod): the unit of the civilization of each class, in the city. Ships and
-	// bCoastalOnly only in a city on the coast of an ocean
+	// CityFoundedUnits of the traits (added by this mod): the unit of the civilization of each class, in the city, if it meets
+	// the CityCondition of the item. Ships only in a city on the coast of an ocean
 	bool bCoastalCity = pCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN());
 	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
 	{
@@ -6437,7 +6438,12 @@ void CvPlayer::found(int iX, int iY)
 				continue;
 			}
 
-			if (!bCoastalCity && (kTrait.isCityFoundedUnitCoastalOnly(iFounded) || GC.getUnitInfo(eFoundedUnit).getDomainType() == DOMAIN_SEA))
+			if (!pCity->isCityConditionMet(kTrait.getCityFoundedUnitCondition(iFounded)))
+			{
+				continue;
+			}
+
+			if (!bCoastalCity && GC.getUnitInfo(eFoundedUnit).getDomainType() == DOMAIN_SEA)
 			{
 				continue;
 			}
@@ -11292,6 +11298,7 @@ void CvPlayer::changeStateReligionCount(int iChange)
 		updateMaintenance();
 		updateReligionHappiness();
 		updateReligionCommerce();
+		updateCityEffects();	// CityCondition/bStateReligion of the traits (added by this mod)
 
 		GC.getGameINLINE().AI_makeAssignWorkDirty();
 
@@ -11466,24 +11473,22 @@ void CvPlayer::setCapitalCity(CvCity* pNewCapitalCity)
 		updateMaintenance();
 		updateTradeRoutes();
 
-		// CityEffects of the traits with CityCondition/bCapital (added by this mod): the yield modifiers are counted when used
-		// (the yield ranks cache them), the terrain yields are a part of the dynamic yields
-		invalidateYieldRankCache();
-
 		if (pOldCapitalCity != NULL)
 		{
-			pOldCapitalCity->updateDynamicBuildingYields();	// added by this mod
 			pOldCapitalCity->updateCommerce();
 
 			pOldCapitalCity->setInfoDirty(true);
 		}
 		if (pNewCapitalCity != NULL)
 		{
-			pNewCapitalCity->updateDynamicBuildingYields();	// added by this mod
 			pNewCapitalCity->updateCommerce();
 
 			pNewCapitalCity->setInfoDirty(true);
 		}
+
+		// CityCondition/bCapital and bOverseas of the CityEffects of the traits (added by this mod): every city, as a new capital
+		// in another region changes which cities are overseas
+		updateCityEffects();
 	}
 }
 
@@ -12462,6 +12467,7 @@ void CvPlayer::setLastStateReligion(ReligionTypes eNewValue)
 		updateMaintenance();
 		updateReligionHappiness();
 		updateReligionCommerce();
+		updateCityEffects();	// CityCondition/bStateReligion of the traits (added by this mod)
 
 		GC.getGameINLINE().updateSecretaryGeneral();
 

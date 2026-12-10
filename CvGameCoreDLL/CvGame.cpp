@@ -704,7 +704,7 @@ void CvGame::initFreeState()
 				{
 					if ((GC.getHandicapInfo(getHandicapType()).isFreeTechs(iI)) ||
 						  (!(GET_TEAM((TeamTypes)iJ).isHuman())&& GC.getHandicapInfo(getHandicapType()).isAIFreeTechs(iI)) ||
-						  (GC.getTechInfo((TechTypes)iI).getEra() < getStartEra()))
+						  isStartEraTech((TechTypes)iI))
 					{
 						bValid = true;
 					}
@@ -4275,7 +4275,7 @@ void CvGame::initScoreCalculation()
 	m_iInitTech = 0;
 	for (int i = 0; i < GC.getNumTechInfos(); i++)
 	{
-		if (GC.getTechInfo((TechTypes)i).getEra() < getStartEra())
+		if (isStartEraTech((TechTypes)i))
 		{
 			m_iInitTech += getTechScore((TechTypes)i);
 		}
@@ -5332,6 +5332,15 @@ GameSpeedTypes CvGame::getGameSpeedType() const
 EraTypes CvGame::getStartEra() const
 {
 	return GC.getInitCore().getEra();
+}
+
+
+// A tech every team starts with because of the start era: the techs of the eras before it, but not those nobody can research
+// (bDisable, e.g. the test techs; BtS gave them too). A disabled tech is still given where it is named: FreeTechs of the
+// difficulty, the civilization or a trait (added by this mod)
+bool CvGame::isStartEraTech(TechTypes eTech) const
+{
+	return (GC.getTechInfo(eTech).getEra() < getStartEra() && !GC.getTechInfo(eTech).isDisable());
 }
 
 

@@ -573,7 +573,7 @@ int CvPlayerAI::AI_religionCountValue() const
 // NearbyCityCommerce of the CityEffects of the traits (added by this mod): the found value of the commerce a new city at
 // (iX, iY) would give and get with the other cities of the player within the range of each item
 // (CvPlayer::getNearbyCityCommerce). The new city gets it for each nearby city if it would meet the CityCondition of the
-// item (a new city is not the capital nor a former capital), and each nearby city that meets it gets it for the new city.
+// item (CvCity::isNewCityConditionMet), and each nearby city that meets it gets it for the new city.
 // 400 per commerce point, weighted by AI_commerceWeight like the other commerce of the AI
 int CvPlayerAI::AI_nearbyCityFoundValue(int iX, int iY) const
 {
@@ -630,7 +630,7 @@ int CvPlayerAI::AI_nearbyCityFoundValue(int iX, int iY) const
 				iCommerce += kEffect.getNearbyCityCommerce(iK) * AI_commerceWeight((CommerceTypes)iK);
 			}
 
-			bNewCityMeets = CvCity::isCityConditionMetAt(kEffect.kCondition, pPlot, false, false);
+			bNewCityMeets = CvCity::isNewCityConditionMet(kEffect.kCondition, pPlot, getID());
 
 			// x4: the commerce lasts for the whole game and makes up for the tiles shared with the nearby cities, which the
 			// found value does not count

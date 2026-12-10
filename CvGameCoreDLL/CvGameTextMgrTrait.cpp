@@ -614,7 +614,8 @@ void CvGameTextMgr::parseTraitSpreadAndUnitEffects(CvWStringBuffer& szHelpString
 	// iGoldenAgeUnitsChange (added by this mod)
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_GOLDEN_AGE_UNITS_CHANGE", kTrait.getGoldenAgeUnitsChange());
 
-	// CityFoundedUnits (added by this mod): "Each city founded gets 1 Galley (cities on the coast only)"
+	// CityFoundedUnits (added by this mod): "Founding a city gives 1 Galley in Coastal Cities". No condition: no end. A ship
+	// always needs the coast
 	for (iI = 0; iI < kTrait.getNumCityFoundedUnits(); iI++)
 	{
 		int iFoundedUnit = GC.getUnitClassInfo((UnitClassTypes)kTrait.getCityFoundedUnitClass(iI)).getDefaultUnitIndex();
@@ -623,12 +624,17 @@ void CvGameTextMgr::parseTraitSpreadAndUnitEffects(CvWStringBuffer& szHelpString
 			continue;
 		}
 		szText = getLinkText(GC.getUnitInfo((UnitTypes)iFoundedUnit).getDescription());
-		szTempBuffer = gDLL->getText("TXT_KEY_TRAIT_CITY_FOUNDED_UNIT", szText.GetCString(), kTrait.getCityFoundedUnitNum(iI));
-		if (kTrait.isCityFoundedUnitCoastalOnly(iI) || GC.getUnitInfo((UnitTypes)iFoundedUnit).getDomainType() == DOMAIN_SEA)
+		CityCondition kFoundedUnitCondition = kTrait.getCityFoundedUnitCondition(iI);
+		if (GC.getUnitInfo((UnitTypes)iFoundedUnit).getDomainType() == DOMAIN_SEA)
 		{
-			szTempBuffer += gDLL->getText("TXT_KEY_TRAIT_CITY_FOUNDED_UNIT_COASTAL");
+			kFoundedUnitCondition.bCoastal = true;
 		}
-		appendTraitLine(szHelpString, szTempBuffer);
+		szTempBuffer.clear();
+		if (!kFoundedUnitCondition.isEmpty())
+		{
+			szTempBuffer = getCityConditionText(kFoundedUnitCondition);
+		}
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_CITY_FOUNDED_UNIT", szText.GetCString(), kTrait.getCityFoundedUnitNum(iI), szTempBuffer.GetCString()));
 	}
 }
 
@@ -2287,8 +2293,9 @@ void CvGameTextMgr::parseTraitAbilityEffects(CvWStringBuffer& szHelpString, Trai
 	appendTraitValueLine(szHelpString, "TXT_KEY_FEATURE_PRODUCTION_MODIFIER", kTrait.getFeatureProductionModifier());
 }
 
-// One condition of a CityCondition in the list of getCityConditionText (added by this mod)
-static void appendCityConditionName(CvWString& szList, bool bSet, const char* szKey)
+// One condition of a CityCondition in the list of getCityConditionText (added by this mod). iValue: the number in the text, if
+// it has one
+static void appendCityConditionName(CvWString& szList, bool bSet, const char* szKey, int iValue = 0)
 {
 	if (bSet)
 	{
@@ -2296,12 +2303,12 @@ static void appendCityConditionName(CvWString& szList, bool bSet, const char* sz
 		{
 			szList += gDLL->getText("TXT_KEY_CONDITION_SEPARATOR");
 		}
-		szList += gDLL->getText(szKey);
+		szList += gDLL->getText(szKey, iValue);
 	}
 }
 
-// The condition of a CityEffect as the end of its lines (added by this mod): " (in All Cities)" without a condition,
-// " (in Capital)" with one, "(in cities that meet all of: ...)" with more. Shared by the infos that get CityEffects
+// A CityCondition as the end of the lines of a CityEffect or a CityFoundedUnit (added by this mod): " in All Cities" without a
+// condition, " in Capital" with one, " in Cities That Are All of: ..." with more. Shared by the infos that get CityEffects
 CvWString getCityConditionText(const CityCondition& kCondition)
 {
 	CvWString szList;
@@ -2316,6 +2323,11 @@ CvWString getCityConditionText(const CityCondition& kCondition)
 	appendCityConditionName(szList, kCondition.bCoastal, "TXT_KEY_CITY_CONDITION_COASTAL");
 	appendCityConditionName(szList, kCondition.bFreshWater, "TXT_KEY_CITY_CONDITION_FRESH_WATER");
 	appendCityConditionName(szList, kCondition.bRiver, "TXT_KEY_CITY_CONDITION_RIVER");
+	appendCityConditionName(szList, kCondition.bHills, "TXT_KEY_CITY_CONDITION_HILLS");
+	appendCityConditionName(szList, kCondition.bOverseas, "TXT_KEY_CITY_CONDITION_OVERSEAS");
+	appendCityConditionName(szList, kCondition.bConquered, "TXT_KEY_CITY_CONDITION_CONQUERED");
+	appendCityConditionName(szList, kCondition.bStateReligion, "TXT_KEY_CITY_CONDITION_STATE_RELIGION");
+	appendCityConditionName(szList, (kCondition.iMinPopulation > 0), "TXT_KEY_CITY_CONDITION_MIN_POPULATION", kCondition.iMinPopulation);
 
 	return gDLL->getText(((kCondition.getNumSet() > 1) ? "TXT_KEY_CITY_CONDITION_IN_ALL" : "TXT_KEY_CITY_CONDITION_IN"), szList.GetCString());
 }

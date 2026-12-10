@@ -76,11 +76,14 @@
 
 ### TraitInfo/CityFoundedUnits
 
-- 値: `<CityFoundedUnit>`（`<UnitClassType>`、`<iNumUnits>`（省略できる。既定 1）、`<bCoastalOnly>`（省略できる））のリスト。
+- 値: `<CityFoundedUnit>`（`<UnitClassType>`、`<iNumUnits>`（省略できる。既定 1）、`<CityCondition>`（v2。省略できる））のリスト。
 - 都市を建設するたびに得るユニット。ユニットはそのプレイヤーの文明のユニット（文明や志向の固有ユニットに置き換わる）。`PyOnCityFounded` の後に、建設した都市に作る。
-- `bCoastalOnly`: 沿岸の都市のときだけ（`MIN_WATER_SIZE_FOR_OCEAN` 以上の水域に面していること）。艦船は、`bCoastalOnly` がなくても沿岸の都市のときだけ（内陸の都市では動けないため）。
+- `CityCondition`: 建設した都市が、書いた条件をすべて満たすときだけ。条件の種類は [CityEffects](#traitinfocityeffects) と同じ。新しい都市の人口と国教が決まった後に判定する。建設した都市なので、`bFormerCapital` と `bConquered` には当てはまらない。
+- 艦船は、条件がなくても、海に面した都市のときだけ（内陸の都市では動けないため）。
 - 最初の都市も含む。占領や取引で得た都市には付かない。
-- 説明文はユニットごとに 1 行（ユニット名は既定のユニット。艦船と `bCoastalOnly` は「沿岸の都市」と添える）。
+- 説明文はユニットごとに 1 行（ユニット名は既定のユニット）。条件があれば行末に付く（「（海に面した都市で）」など。艦船にはいつも付く）。
+- **v1.0 の `bCoastalOnly`（v2 で非推奨）**: v2 でも読めて、`CityCondition` の `bCoastal` として扱う。志向ごとに xml.log に `Deprecated tag: ...` の行が出る。次の版で削除するので、`CityCondition` に書き直す。
+- Python: `CvTraitInfo.getNumCityFoundedUnits()`、`getCityFoundedUnitClass(i)`、`getCityFoundedUnitNum(i)`。v2 で `isCityFoundedUnitCoastalOnly(i)` を削除した。
 
 ```xml
 <CityFoundedUnits>
@@ -89,8 +92,10 @@
 		<iNumUnits>1</iNumUnits>
 	</CityFoundedUnit>
 	<CityFoundedUnit>
-		<UnitClassType>UNITCLASS_WORK_BOAT</UnitClassType>
-		<bCoastalOnly>1</bCoastalOnly>
+		<UnitClassType>UNITCLASS_ARCHER</UnitClassType>
+		<CityCondition>
+			<bCoastal>1</bCoastal>
+		</CityCondition>
 	</CityFoundedUnit>
 </CityFoundedUnits>
 ```
@@ -191,21 +196,26 @@
 ### TraitInfo/CityEffects
 
 - 値: `<CityEffect>` のリスト。各項目は、条件 `<CityCondition>` と効果のタグを持つ。条件を満たす都市にだけ、その項目の効果が出る。
-- `CityCondition`（すべて真偽。書いたものをすべて満たす都市。`CityCondition` を書かなければ全都市）:
+- `CityCondition`（`iMinPopulation` は整数、ほかは真偽。書いたものをすべて満たす都市。`CityCondition` を書かなければ全都市）:
   - `bCapital`: 首都。
   - `bCoastal`: 海に面した都市（港を建てられるのと同じ判定。小さい湖は入らない）。
   - `bFreshWater`: 淡水のある都市（川・湖・オアシス）。
   - `bRiver`: 川沿いの都市。
   - `bFormerCapital`: ほかの文明の首都だった都市。都市は、最後にその都市を首都にしたプレイヤーを覚える。首都にしたときに記録し、都市の持ち主が変わるとき（征服・取引・文化による寝返り・解放）に、新しい持ち主へ引き継ぐ。記録が今の持ち主以外の都市が対象。占領した首都も、相手が遷都する前の古い首都も入る。自分が遷都で離れた首都は入らない。自分の首都を奪われて取り返したときも入らない。
+  - `bHills`: 丘陵の都市。
+  - `bOverseas`: 海外の都市（首都と別の地域。地域は [trait-territory.md](trait-territory.md)）。遷都すると、どの都市が海外かも変わる。
+  - `bConquered`: 占領した都市。今の持ち主が征服で得た、ほかのプレイヤー（蛮族も）が建てた都市。取引・贈与・文化による寝返りで得た都市は入らない。自分が建てた都市を奪われて取り返したときも入らない。
+  - `bStateReligion`: 持ち主の国教が広まっている都市。国教がなければ、どの都市も当てはまらない。
+  - `iMinPopulation`: 人口が N 以上の都市（0 は条件なし）。
 - 効果のタグ（社会制度・建物と同じ名前のものは、効果も同じ）:
   - `YieldModifiers`（`<iYield>` のリスト）: 産出の補正（%）。
   - `CommerceModifiers`（`<iCommerce>` のリスト）: 商業の補正（%）。
-  - `TerrainYieldPercents`: `<TerrainYieldPercent>`（`<TerrainType>` と `<Yields>`）のリスト。単位は 1/100。都市圏にあるその地形のタイル（自国の領土だけ。都市のタイルも数える）1 つにつき、都市の産出に足す（合計してから切り捨て）。タイルそのものの産出は変わらない。ターンの初め・志向の変化・遷都のときに更新される。
+  - `TerrainYieldPercents`: `<TerrainYieldPercent>`（`<TerrainType>` と `<Yields>`）のリスト。単位は 1/100。都市圏にあるその地形のタイル（自国の領土だけ。都市のタイルも数える）1 つにつき、都市の産出に足す（合計してから切り捨て）。タイルそのものの産出は変わらない。ターンの初めと、志向や都市の条件（首都・人口・宗教など）が変わったときに更新される。
   - `BuildingProductionModifiers`: `<BuildingProductionModifier>`（`<BuildingClassType>` と `<iProductionModifier>`）のリスト。建物クラスの生産（%）。
   - `NearbyCityCommerce`: 志向の直下の同名のタグ（[経済](trait-economy.md#traitinfonearbycitycommerce)）と同じ。条件を満たす都市だけが受け取る。
-- そのつど計算するので、既存のセーブにも効き、遷都や都市の獲得ですぐに移る。
+- そのつど計算するので、既存のセーブにも効き、遷都・都市の獲得・人口や宗教の変化にすぐに従う。
 - 説明文は効果ごとに 1 行で、行末に条件が付く（「（首都で）」「（全都市で）」「（次のすべてに当てはまる都市で: 海に面した都市、川沿いの都市）」）。都市の内訳にも行が出る。
-- **v1.0 の旧タグ（v2 で非推奨）**: 次のタグは v2 でも読めて、読み込むときに `CityEffects` の項目に読み替える。志向ごとに xml.log に `Deprecated tag: ...` の行が出る。次の版で削除するので、`CityEffects` に書き直す。新旧を両方書くと、効果は足される。
+- **v1.0 の旧タグ（v2 で非推奨）**: 次のタグは v2 でも読めて、読み込むときに `CityEffects` の項目に読み替える。志向ごとに xml.log に `Deprecated tag: ...` の行が出る。次の版で削除するので、`CityEffects` に書き直す。新旧を両方書くと、効果は足される。（[CityFoundedUnits](#traitinfocityfoundedunits) の `bCoastalOnly` も非推奨。）
   - `CapitalYieldModifiers`・`CapitalCommerceModifiers`・`CapitalTerrainYieldPercents` → `bCapital` の項目の `YieldModifiers`・`CommerceModifiers`・`TerrainYieldPercents`
   - `FormerCapitalBuildingProductionModifiers` → `bFormerCapital` の項目の `BuildingProductionModifiers`
   - `NearbyCityCommerce` の `bDoubleInCapital` → 同じ `NearbyCityCommerce` を持つ `bCapital` の項目をもう 1 つ
@@ -241,6 +251,15 @@
 		<CommerceModifiers>
 			<iCommerce>0</iCommerce>
 			<iCommerce>50</iCommerce>
+		</CommerceModifiers>
+	</CityEffect>
+	<CityEffect>
+		<CityCondition>
+			<bStateReligion>1</bStateReligion>
+			<iMinPopulation>6</iMinPopulation>
+		</CityCondition>
+		<CommerceModifiers>
+			<iCommerce>10</iCommerce>
 		</CommerceModifiers>
 	</CityEffect>
 	<CityEffect>

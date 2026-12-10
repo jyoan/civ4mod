@@ -1776,4 +1776,31 @@
 		<Spanish>Test Civic (Old City Tags)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#37117;&#24066;&#12398;&#26087;&#12479;&#12464;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_CITY_CONDITIONS</Tag>
+		<English>Test Trait (More City Conditions)</English>
+		<French>Test Trait (More City Conditions)</French>
+		<German>Test Trait (More City Conditions)</German>
+		<Italian>Test Trait (More City Conditions)</Italian>
+		<Spanish>Test Trait (More City Conditions)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#37117;&#24066;&#12398;&#26465;&#20214;&#12398;&#36861;&#21152;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_CITY_CONDITIONS_SHORT</Tag>
+		<English>Cnd</English>
+		<French>Cnd</French>
+		<German>Cnd</German>
+		<Italian>Cnd</Italian>
+		<Spanish>Cnd</Spanish>
+		<Japanese>&#26465;&#20214;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_CITY_CONDITIONS</Tag>
+		<English>Test Civic (More City Conditions)</English>
+		<French>Test Civic (More City Conditions)</French>
+		<German>Test Civic (More City Conditions)</German>
+		<Italian>Test Civic (More City Conditions)</Italian>
+		<Spanish>Test Civic (More City Conditions)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#37117;&#24066;&#12398;&#26465;&#20214;&#12398;&#36861;&#21152;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

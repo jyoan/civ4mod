@@ -920,6 +920,14 @@ void CvCity::kill(bool bUpdatePlotGroups)
 
 	CvEventReporter::getInstance().cityLost(this);
 
+	// A city without citizens and buildings still has what its owner gives every city (CommerceChanges, YieldChanges and
+	// CityEffects of the traits and the like). The owner must not keep it in its total commerce (added by this mod)
+	for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
+	{
+		GET_PLAYER(getOwnerINLINE()).changeCommerceRate(((CommerceTypes)iI), -(m_aiCommerceRate[iI]));
+		m_aiCommerceRate[iI] = 0;
+	}
+
 	GET_PLAYER(getOwnerINLINE()).deleteCity(getID());
 
 	pPlot->updateCulture(true, false);
@@ -1014,6 +1022,9 @@ void CvCity::doTurn()
 
 	// VicinityBonusYieldChanges of buildings (added by this mod): the plots of the city radius may have changed
 	updateDynamicBuildingYields();
+
+	// CityEffects of the traits (added by this mod): a CityCondition may have changed without a refresh of its own
+	updateCityEffects();
 
 	// AngryYieldChanges and the like (added by this mod): before the growth and the production of this turn
 	updateMiseryChanges();
@@ -4787,28 +4798,13 @@ bool CvCity::isCoastal(int iMinWaterSize) const
 	return plot()->isCoastalLand(iMinWaterSize);
 }
 
-// CityCondition of the CityEffects of the traits (added by this mod): true if the city meets every condition that is set
-bool CvCity::isCityConditionMet(const CityCondition& kCondition) const
+// The conditions of a CityCondition about the place (added by this mod), for a city of ePlayer on pPlot. The conditions are
+// checked here and in isCityConditionMet only
+static bool isCityPlotConditionMet(const CityCondition& kCondition, const CvPlot* pPlot, PlayerTypes ePlayer)
 {
-	return isCityConditionMetAt(kCondition, plot(), isCapital(), isFormerForeignCapital());
-}
-
-// The same check for a city on pPlot (bCapital: it is the capital of its owner; bFormerCapital: it was the capital of
-// another player), also for a city that is not founded yet (CvPlayerAI::AI_nearbyCityFoundValue). The conditions are
-// checked here only
-bool CvCity::isCityConditionMetAt(const CityCondition& kCondition, const CvPlot* pPlot, bool bCapital, bool bFormerCapital)
-{
-	if (kCondition.bCapital && !bCapital)
-	{
-		return false;
-	}
-	if (kCondition.bFormerCapital && !bFormerCapital)
-	{
-		return false;
-	}
 	if (pPlot == NULL)
 	{
-		return (!kCondition.bCoastal && !kCondition.bFreshWater && !kCondition.bRiver);
+		return kCondition.isEmpty();
 	}
 	// The sea, as the harbors (a lake smaller than MIN_WATER_SIZE_FOR_OCEAN is not enough)
 	if (kCondition.bCoastal && !pPlot->isCoastalLand(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
@@ -4823,8 +4819,76 @@ bool CvCity::isCityConditionMetAt(const CityCondition& kCondition, const CvPlot*
 	{
 		return false;
 	}
+	if (kCondition.bHills && !pPlot->isHills())
+	{
+		return false;
+	}
+	if (kCondition.bOverseas && !pPlot->isOverseas(ePlayer))
+	{
+		return false;
+	}
 
 	return true;
+}
+
+// CityCondition of the CityEffects and the CityFoundedUnits of the traits (added by this mod): true if the city meets every
+// condition that is set
+bool CvCity::isCityConditionMet(const CityCondition& kCondition) const
+{
+	if (kCondition.bCapital && !isCapital())
+	{
+		return false;
+	}
+	if (kCondition.bFormerCapital && !isFormerForeignCapital())
+	{
+		return false;
+	}
+	if (kCondition.bConquered && !isConqueredForeignCity())
+	{
+		return false;
+	}
+	if (getPopulation() < kCondition.iMinPopulation)
+	{
+		return false;
+	}
+	if (kCondition.bStateReligion)
+	{
+		ReligionTypes eStateReligion = GET_PLAYER(getOwnerINLINE()).getStateReligion();
+
+		if (eStateReligion == NO_RELIGION || !isHasReligion(eStateReligion))
+		{
+			return false;
+		}
+	}
+
+	return isCityPlotConditionMet(kCondition, plot(), getOwnerINLINE());
+}
+
+// The same for a city ePlayer would found on pPlot (added by this mod; CvPlayerAI::AI_nearbyCityFoundValue): it is not the
+// capital, comes from no other player and has no religion yet. iMinPopulation is left out, as the city grows
+bool CvCity::isNewCityConditionMet(const CityCondition& kCondition, const CvPlot* pPlot, PlayerTypes ePlayer)
+{
+	if (kCondition.bCapital || kCondition.bFormerCapital || kCondition.bConquered || kCondition.bStateReligion)
+	{
+		return false;
+	}
+
+	return isCityPlotConditionMet(kCondition, pPlot, ePlayer);
+}
+
+// CityEffects of the traits of the owner (added by this mod): counts the values the game keeps again (TerrainYieldPercents in
+// the base yield rates, the commerce rates, the yield ranks); the rest is counted when used. Called where a CityCondition may
+// change: the population, the religions, the state religion, the capital, the owner and the plot of the city, a river dug next
+// to it. The start of the turn does the rest (e.g. an oasis that appears next to the city)
+void CvCity::updateCityEffects()
+{
+	if (getPopulation() > 0 && GET_PLAYER(getOwnerINLINE()).hasTraitFlag(&CvTraitInfo::isAnyCityEffect))
+	{
+		updateDynamicBuildingYields();
+		updateCommerce();
+
+		setInfoDirty(true);
+	}
 }
 
 
@@ -6308,6 +6372,7 @@ void CvCity::setPopulation(int iNewValue)
 		plot()->updateYield();
 
 		updateMaintenance();
+		updateCityEffects();	// CityCondition/iMinPopulation of the traits (added by this mod)
 
 		if (((iOldPopulation == 1) && (getPopulation() > 1)) ||
 			  ((getPopulation() == 1) && (iOldPopulation > 1))
@@ -9085,6 +9150,13 @@ bool CvCity::isAcquiredByConquest() const
 void CvCity::setAcquiredByConquest(bool bNewValue)
 {
 	m_bAcquiredByConquest = bNewValue;
+}
+
+// A city the owner conquered and another player founded (CityCondition/bConquered of the traits, added by this mod). A city
+// the owner founded, lost and took back does not count
+bool CvCity::isConqueredForeignCity() const
+{
+	return (isAcquiredByConquest() && getOriginalOwner() != getOwnerINLINE());
 }
 
 
@@ -12720,6 +12792,7 @@ void CvCity::setHasReligion(ReligionTypes eIndex, bool bNewValue, bool bAnnounce
 		updateReligionHappiness();
 		updateReligionCommerce();
 		updateDynamicBuildingYields();	// YieldPerReligion of the traits (added by this mod)
+		updateCityEffects();	// CityCondition/bStateReligion of the traits (added by this mod)
 
 		AI_setAssignWorkDirty(true);
 

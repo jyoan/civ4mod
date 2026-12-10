@@ -76,11 +76,14 @@ Some tags have a building version with the same name; it is noted where it appli
 
 ### TraitInfo/CityFoundedUnits
 
-- Value: a list of `<CityFoundedUnit>`, each with `<UnitClassType>`, `<iNumUnits>` (optional, default 1) and `<bCoastalOnly>` (optional).
+- Value: a list of `<CityFoundedUnit>`, each with `<UnitClassType>`, `<iNumUnits>` (optional, default 1) and `<CityCondition>` (v2, optional).
 - A unit that you get each time you found a city. The unit is a unit of your civilization (a unique unit of the civilization or the trait replaces it). It appears in the new city after `PyOnCityFounded`.
-- `bCoastalOnly`: only when the city is coastal (next to water of at least `MIN_WATER_SIZE_FOR_OCEAN`). A ship is given only to a coastal city, even without `bCoastalOnly`, because it cannot move in an inland city.
+- `CityCondition`: only when the new city meets every condition that is set. The conditions are those of [CityEffects](#traitinfocityeffects). They are checked after the new city has its population and its state religion. A city that you found never meets `bFormerCapital` or `bConquered`.
+- A ship is given only to a city on the sea, even without a condition, because it cannot move in an inland city.
 - The first city is counted too. A city that you conquered or got by a trade does not give it.
-- The text shows a line for each unit (the unit name is that of the default unit; ships and `bCoastalOnly` say "coastal cities").
+- The text shows a line for each unit (the unit name is that of the default unit). A condition is at the end of the line (" in Coastal Cities"; a ship always has this one).
+- **`bCoastalOnly` of v1.0 (deprecated in v2)**: v2 still reads it, as `bCoastal` of `CityCondition`, with a `Deprecated tag: ...` line in xml.log for each trait. It will be removed in the next release, so rewrite it as `CityCondition`.
+- Python: `CvTraitInfo.getNumCityFoundedUnits()`, `getCityFoundedUnitClass(i)`, `getCityFoundedUnitNum(i)`. Removed in v2: `isCityFoundedUnitCoastalOnly(i)`.
 
 ```xml
 <CityFoundedUnits>
@@ -89,8 +92,10 @@ Some tags have a building version with the same name; it is noted where it appli
 		<iNumUnits>1</iNumUnits>
 	</CityFoundedUnit>
 	<CityFoundedUnit>
-		<UnitClassType>UNITCLASS_WORK_BOAT</UnitClassType>
-		<bCoastalOnly>1</bCoastalOnly>
+		<UnitClassType>UNITCLASS_ARCHER</UnitClassType>
+		<CityCondition>
+			<bCoastal>1</bCoastal>
+		</CityCondition>
 	</CityFoundedUnit>
 </CityFoundedUnits>
 ```
@@ -191,21 +196,26 @@ When a world wonder is completed by production in a city of the player:
 ### TraitInfo/CityEffects
 
 - Value: a list of `<CityEffect>`. Each item has a condition `<CityCondition>` and effect tags. Only the cities that meet the condition get the effects of the item.
-- `CityCondition` (all booleans; a city must meet every one that is set; without `CityCondition`, every city):
+- `CityCondition` (`iMinPopulation` is an integer, the others are booleans; a city must meet every one that is set; without `CityCondition`, every city):
   - `bCapital`: the capital.
   - `bCoastal`: a city on the sea (the same check as for building a harbor; a small lake does not count).
   - `bFreshWater`: a city with fresh water (a river, a lake or an oasis).
   - `bRiver`: a city on a river.
   - `bFormerCapital`: a city that was the capital of another civilization. Each city remembers the player who last made it a capital. The record is made when the capital is set, and it goes to the new owner when the city changes hands (conquest, a trade, a culture flip, liberation). A city counts if the record is a player other than the present owner. A captured capital counts, and an old capital of the enemy from before it moved its capital counts too. A capital that you left yourself by moving the capital does not count, and neither does your own capital that was taken and then taken back.
+  - `bHills`: a city on hills.
+  - `bOverseas`: an overseas city (in another region than the capital; the regions are described in [trait-territory.md](trait-territory.md)). When the capital moves, which cities are overseas changes too.
+  - `bConquered`: a conquered city: the present owner took it by conquest, and another player (or the barbarians) founded it. A city from a trade, a gift or a culture flip does not count, and neither does a city that you founded, lost and then took back.
+  - `bStateReligion`: a city that has the state religion of its owner. Without a state religion, no city meets it.
+  - `iMinPopulation`: a city with a population of N or more (0 is no condition).
 - Effect tags (a tag with the name of a civic or building tag has the same effect):
   - `YieldModifiers` (`<iYield>` list): yield modifier (%).
   - `CommerceModifiers` (`<iCommerce>` list): commerce modifier (%).
-  - `TerrainYieldPercents`: a list of `<TerrainYieldPercent>` with `<TerrainType>` and `<Yields>`, in 1/100. For each tile of that terrain in the area of the city (only in your territory; the city tile counts too), the city gets the yield, summed and then rounded down. The yield of the tiles themselves does not change. It is updated at the start of the turn, when the trait changes and when the capital moves.
+  - `TerrainYieldPercents`: a list of `<TerrainYieldPercent>` with `<TerrainType>` and `<Yields>`, in 1/100. For each tile of that terrain in the area of the city (only in your territory; the city tile counts too), the city gets the yield, summed and then rounded down. The yield of the tiles themselves does not change. It is updated at the start of the turn, and when the trait or a condition of the city (the capital, the population, a religion and so on) changes.
   - `BuildingProductionModifiers`: a list of `<BuildingProductionModifier>` with `<BuildingClassType>` and `<iProductionModifier>`. Production (%) of the building class.
   - `NearbyCityCommerce`: the same as the tag directly under the trait ([economy](trait-economy.md#traitinfonearbycitycommerce)). Only the cities that meet the condition get it.
-- It is computed each time, so it works in existing saved games, and it moves at once when the capital moves or a city is captured.
+- It is computed each time, so it works in existing saved games, and it follows at once when the capital moves, a city is captured, or the population or a religion of a city changes.
 - The text has one line for each effect, ending with the condition (" in Capital", " in All Cities", " in Cities That Are All of: Coastal Cities, Cities on a River"). The city breakdowns have lines for it too.
-- **Old tags of v1.0 (deprecated in v2)**: v2 still reads these tags and turns them into items of `CityEffects`, with a `Deprecated tag: ...` line in xml.log for each trait. They will be removed in the next release, so rewrite them as `CityEffects`. If you write both forms, the effects are added.
+- **Old tags of v1.0 (deprecated in v2)**: v2 still reads these tags and turns them into items of `CityEffects`, with a `Deprecated tag: ...` line in xml.log for each trait. They will be removed in the next release, so rewrite them as `CityEffects`. If you write both forms, the effects are added. (`bCoastalOnly` of [CityFoundedUnits](#traitinfocityfoundedunits) is deprecated too.)
   - `CapitalYieldModifiers`, `CapitalCommerceModifiers`, `CapitalTerrainYieldPercents` → `YieldModifiers`, `CommerceModifiers`, `TerrainYieldPercents` in a `bCapital` item
   - `FormerCapitalBuildingProductionModifiers` → `BuildingProductionModifiers` in a `bFormerCapital` item
   - `bDoubleInCapital` of `NearbyCityCommerce` → one more `bCapital` item with the same `NearbyCityCommerce`
@@ -241,6 +251,15 @@ When a world wonder is completed by production in a city of the player:
 		<CommerceModifiers>
 			<iCommerce>0</iCommerce>
 			<iCommerce>50</iCommerce>
+		</CommerceModifiers>
+	</CityEffect>
+	<CityEffect>
+		<CityCondition>
+			<bStateReligion>1</bStateReligion>
+			<iMinPopulation>6</iMinPopulation>
+		</CityCondition>
+		<CommerceModifiers>
+			<iCommerce>10</iCommerce>
 		</CommerceModifiers>
 	</CityEffect>
 	<CityEffect>
