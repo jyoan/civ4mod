@@ -375,7 +375,7 @@ Trait Workshop: Civilizations gives each of the 34 civilizations of BtS one **ci
 - In short: an empress who takes cities by culture. Buy artists with gold and pull the border cities over.
 
 **Stalin** (Industrious, Aggressive): **Cheka** (`TRAIT_CHEKA`)
-- Effect: +25% espionage points. The unique unit Chekist replaces the Spy. The process "Espionage" (production into espionage points) and the missions to kill or kidnap a great person and to force a civic or a religion are available.
+- Effect: +25% espionage points. The unique unit Chekist replaces the Spy. The process "Espionage" (production into espionage points) and the missions to kill or kidnap a great person and to force a civic or a religion are available. Espionage points made before the first contact with another civilization are kept.
 - In short: a leader who moves other countries by espionage. With missions no one else can use, he can change the civics and religion of others.
 
 ## Spain

@@ -3603,6 +3603,7 @@
 					<UnitType>UNIT_CHEKIST</UnitType>
 				</UniqueUnit>
 			</UniqueUnits>
+			<bStockEspionageBeforeContact>1</bStockEspionageBeforeContact>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_HANGING_GARDENS</Type>

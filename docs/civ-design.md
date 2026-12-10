@@ -111,7 +111,8 @@
 | `Conquest/iCulturePercent`、`NationalWonderMaxChanges`・`CityEffects`（`bFormerCapital`）の紫禁城 | 王建 |
 | `PyOnCityLost`（`createPartisans`）、昇進の `ConditionalCombat/iConqueredCityAttack`、`Liberation` | ド・ゴール |
 | `bAtWar` + `PyOnGained`（`createCityConscripts`）、陸の戦闘ユニットへの `bRiver` の昇進、全戦闘ユニットへの `ConditionalCombat/iFormerMaster` の昇進 | ワシントン |
-| `bAtWar` + `PyOnLost` で期間つきの志向（`CommerceModifiers` の文化、`iHappiness`） | 徳川家康 |
+| `bAtWar` + `PyOnLost` で期間つきの志向（`CommerceModifiers` の文化、`iHappiness`） | アショーカ（2026-11-29 に徳川家康から移った） |
+| `bStockEspionageBeforeContact`（接触前の諜報の蓄積） | スターリン（ハワイにも付ける。ユーザーの指定） |
 | `HealthyCommercePercents`（研究）、`PyOnBuildingBuilt`（`isBuildingClassIn`） | バビロニア |
 | `CivicOptionExtraSlots`（法律） | ハンムラビ |
 | `chooseGreatPeopleByCalendar`（`PyOnBeginTurn`。暦の周期ごとに選んだ偉人。`szTechTrait` で子の志向）、`bLongCountCalendar` | マヤ |
@@ -166,7 +167,7 @@
 | ギルガメッシュ | ウルクの城壁: 城壁と城が陳腐化しない。城壁・城に幸福 +1 ずつ（2026-11-29）。都市の文化による防御と建造物の防御を合計する（2026-11-30 に王建から移した） | `NoObsolescence/BuildingClasses`、`BuildingHappinessChanges`、`bStackCityDefense` | 実装済み `TRAIT_WALLS_OF_URUK` |
 | ザラ・ヤコブ | 信仰の王: 新しい都市に国教が広まる。ほかの文明が宗教を創始すると、首都にその宗教が広まる（さかのぼらない。2026-11-28） | `bNewCityStateReligion`、`bOtherReligionsToCapital` | 実装済み `TRAIT_KING_OF_FAITH` |
 | チンギス・ハーン | 草原の統一: 蛮族と平和。騎乗を得ると蛮族の視界を共有する（蛮族のユニット・動物・都市が見ているタイルが見える。2026-11-19 に追加。視界は強力なので騎乗を条件にした）。ゲーム開始時にゲーム全体を破壊的な蛮族にする（2026-11-29。AI のチンギスでも。「蛮族なし」が有効なら何もしない） | `Barbarian/bAlly`、`ConditionalFreeTraits` の `PrereqTech`（`TECH_HORSEBACK_RIDING`）で `TRAIT_STEPPE_UNITY_VISION`（`Barbarian/bVision`）、`PyOnGameStart` の `forceGameOption(pPlayer, eTrait, 'GAMEOPTION_RAGING_BARBARIANS')`。Help `TXT_KEY_TRAIT_STEPPE_UNITY_HELP` | 実装済み `TRAIT_STEPPE_UNITY` |
-| スターリン | チェカ: 最初から生産「諜報」（ハンマーを諜報ポイントに）を選べる。固有ユニット「チェキスト」（スパイ。移動力 2、コスト 30）。諜報ポイント +25%。諜報任務「要人の殺害」「要人の誘拐」「体制転覆」（相手が採用できる社会制度を何でも押し付ける）「国教転覆」（自分の国教でない宗教か国教なしを押し付ける）を使える（ほかの文明は使えない。後の 2 つは 2026-11-23 に追加）。水源への毒混入・不満を煽るの値が 8 → 12 | 生産の `PrereqOrTraits`（`PROCESS_ESPIONAGE`）、`UniqueUnits`（`UNIT_CHEKIST`）、`CommerceModifiers`、諜報任務の `PrereqOrTraits`・`DisableTraits`（`ESPIONAGEMISSION_CHEKA_CITY_POISON_WATER`・`_UNHAPPINESS`） | 実装済み `TRAIT_CHEKA`（2026-11-22。焦土 `TRAIT_SCORCHED_EARTH` は同日に削除し、`Borders/EnemyAttrition` はヴィレムへ移した） |
+| スターリン | チェカ: 最初から生産「諜報」（ハンマーを諜報ポイントに）を選べる。固有ユニット「チェキスト」（スパイ。移動力 2、コスト 30）。諜報ポイント +25%。諜報任務「要人の殺害」「要人の誘拐」「体制転覆」（相手が採用できる社会制度を何でも押し付ける）「国教転覆」（自分の国教でない宗教か国教なしを押し付ける）を使える（ほかの文明は使えない。後の 2 つは 2026-11-23 に追加）。水源への毒混入・不満を煽るの値が 8 → 12。ほかの文明と接触する前の諜報ポイントも貯まる（2026-12-10、ユーザーの指定） | 生産の `PrereqOrTraits`（`PROCESS_ESPIONAGE`）、`UniqueUnits`（`UNIT_CHEKIST`）、`CommerceModifiers`、`bStockEspionageBeforeContact`、諜報任務の `PrereqOrTraits`・`DisableTraits`（`ESPIONAGEMISSION_CHEKA_CITY_POISON_WATER`・`_UNHAPPINESS`） | 実装済み `TRAIT_CHEKA`（2026-11-22。焦土 `TRAIT_SCORCHED_EARTH` は同日に削除し、`Borders/EnemyAttrition` はヴィレムへ移した） |
 | ガンジー | 非暴力不服従: 敵の厭戦感情 +100%。都市の宗教 1 つにつき偉人率 +10%（2026-11-28 に防衛時の戦闘力 +10% を外し、+50% から上げた）。非難: ガンジーに宣戦した文明への、ほかの文明の態度 -2（その戦争が続く間。2026-11-28） | `iEnemyWarWearinessModifier`、`Religion/iGreatPeopleRate`、`iDenounceAttitudeChange` -2 | 実装済み `TRAIT_SATYAGRAHA` |
 | ラムセス２世 | 我が名はオジマンディアス（2026-11-28 に「永遠の記念碑」から改名。短縮名「王」）: すべての世界遺産が陳腐化しない（BtS で陳腐化する 13 個を並べた） | `NoObsolescence/BuildingClasses` | 実装済み `TRAIT_ETERNAL_MONUMENTS` |
 | リンカーン | 奴隷解放: 自由主義を得ると全都市に無償の専門家 +1。奴隷解放の社会制度に変えても無政府状態にならない（2026-11-29、`NoAnarchyCivics`。採用の条件にすると遅すぎるので、専門家はそのまま） | `PrereqTech` で `TRAIT_EMANCIPATION_ACT`（`iFreeSpecialist`） | 実装済み、ゲームで確認済み `TRAIT_EMANCIPATION` |
@@ -582,7 +583,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 
 #### バチカン（2026-12-05 に決定。新しい文明）
 
-- 指導者はインノケンティウス3世。指導者の志向「教皇権」（2026-12-06）: 破門（自分の態度が苛立ち以下の同じ国教の文明）、使徒宮殿で常に事務総長・追加の票 20%・決議の間隔 −50%、十字軍の決議を選べる
+- 指導者はインノケンティウス3世。基本志向は勤労・哲学（2026-12-10 に付けた）。指導者の志向「教皇権」（2026-12-06）: 破門（自分の態度が苛立ち以下の同じ国教の文明）、使徒宮殿で常に事務総長・追加の票 20%・決議の間隔 −50%、十字軍の決議を選べる
 - 十字軍（2026-12-06）: 国教なしも異教徒、10 ターン、和平不可、昇進「十字軍」（戦闘力 +10%・回復 +10）、態度 −2、背いた国を 2 回分覚える、教皇は宣戦しない、終わってから 20 ターンは同じ相手を選べない
 - 文明の志向「聖座」: 1つの都市でチャレンジ（AI も）、都市圏・文化圏 +2（半径 4）、同じ資源の幸福・衛生を 2 個まで重ねる、国家遺産の上限なし、最初の都市でキリスト教を創始
 - 宗教選択の自由のオプションは強制しない（イスラム教を好きな宗教にする指導者が早く取り、アラブの最後の預言者が崩れるため）。キリスト教は神学の枠で創始するので、神学では宗教が創始されず、ほかの宗教は BtS どおり
@@ -660,7 +661,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `LEADER_CHILPERIC`・`WAIFAR`・`GUNDOBAD`・`ALBOIN`・`WIDUKIND`・`TASSILO` | 諸侯の指導者（シナリオの指導者の複製、志向は封臣だけ）。絵はシナリオの静止画 `ART_DEF_LEADER_*` |
 | `TRAIT_LAST_PROPHET`（最後の預言者、短縮名「預言者」） | アラブの文明の志向（`TRAIT_BEDOUIN` の置き換え。ベドウィンの志向は XML に残し、誰も持たない）。`bClaimLastReligion` 1、`PyOnLastReligionClaimed` で聖地に大預言者 1 人 |
 | `CIVILIZATION_VATICAN`（バチカン市国） | 新しい文明（2026-12-05。神聖ローマの複製）。初期技術は神秘主義・狩猟、色は `PLAYERCOLOR_LIGHT_YELLOW`、固有ユニットなし、都市名はバチカン・アヴィニョン・ラヴェンナ・ボローニャ・ペルージャ・アンコーナ。旗とボタンは Codex の画像（`ART_DEF_CIVILIZATION_VATICAN`） |
-| `LEADER_INNOCENT`（インノケンティウス3世） | バチカンの指導者。性格はガンジーの複製、外交の音楽はシャルルマーニュ、絵は 2D の一枚絵（`ART_DEF_LEADER_INNOCENT`。国王と同じ `HisHoliness.nif` の複製）。好きな宗教はキリスト教、好きな社会制度は神権政治。指導者の志向は `TRAIT_PLENITUDO_POTESTATIS` |
+| `LEADER_INNOCENT`（インノケンティウス3世） | バチカンの指導者。性格はガンジーの複製、外交の音楽はシャルルマーニュ、絵は 2D の一枚絵（`ART_DEF_LEADER_INNOCENT`。国王と同じ `HisHoliness.nif` の複製）。好きな宗教はキリスト教、好きな社会制度は神権政治。志向は勤労・哲学・教皇権 `TRAIT_PLENITUDO_POTESTATIS` |
 | `TRAIT_HOLY_SEE`（聖座、短縮名「聖座」） | バチカンの文明の志向。`bOneCityChallenge`、`iCityRadiusChange` 2・`iCultureRangeChange` 2、`iBonusStackLimit` 2、`iMaxNationalWondersPerCityForOCC` -1、`PyOnCityFounded` の `foundReligionInFirstCity(pPlayer, 'RELIGION_CHRISTIANITY')` で最初の都市にキリスト教を創始 |
 | `TRAIT_PLENITUDO_POTESTATIS`（教皇権、短縮名「教皇権」） | インノケンティウス3世の志向。`Excommunication`（`AttitudeThreshold` 苛立ち）、`VoteSources`（使徒宮殿で常に事務総長、追加の票 20%、決議の間隔 −50%）。`VOTE_CRUSADE` の `PrereqOrTraits`。十字軍の説明は `Help` に手で書く |
 | `PROMOTION_CRUSADER`（十字軍） | 十字軍の決議の参加国のユニットが期間中に持つ昇進。戦闘力 +10%、回復（敵・中立・自国の領土）+10。ボタンは Codex の画像 |
@@ -684,3 +685,4 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 2026-11-23: ローマのアッピア街道に、建設した都市から首都への道路を足した（ユーザーの指定。Civ6 のローマの能力。Civ6 の交易路の射程 15 タイルは強すぎるので 6 タイルにした）
 - 2026-11-29: 既定値のタグを消した文明の昇進と検証用の昇進が、エラーなく読み込まれることを確認した（ユーザーの確認）
 - 2026-11-29: 志向の戦闘のタグを昇進に移したあとの文明（フランス・ペルシャ・ナポレオン・ブーディカ、兵科を並べていた 14 の組）を確認した（ユーザーの確認）
+- 2026-12-10: スターリンのチェカの接触前の諜報の蓄積（説明の行）と、インノケンティウス3世の勤労・哲学を、指導者を選ぶ画面で確認した（ユーザーの確認）

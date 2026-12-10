@@ -36685,6 +36685,14 @@
 			<FavoriteReligion>RELIGION_CHRISTIANITY</FavoriteReligion>
 			<Traits>
 				<Trait>
+					<TraitType>TRAIT_INDUSTRIOUS</TraitType>
+					<bTrait>1</bTrait>
+				</Trait>
+				<Trait>
+					<TraitType>TRAIT_PHILOSOPHICAL</TraitType>
+					<bTrait>1</bTrait>
+				</Trait>
+				<Trait>
 					<TraitType>TRAIT_PLENITUDO_POTESTATIS</TraitType>
 					<bTrait>1</bTrait>
 				</Trait>
