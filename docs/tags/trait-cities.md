@@ -103,7 +103,7 @@
 - 占領や取引で得た都市には付かない。
 - `PyOnCityFounded` の後に、建設した都市に作る（`CvPlayer::found`）。
 - 旧タグ `bCoastalOnly`（v1.0。沿岸の都市のときだけ）: v2 では `CityCondition/bCoastal` と読み替え、志向ごとに xml.log に `Deprecated tag: ...` の 1 行。次の版で削除する（`CityEffects` の旧タグと同じ方針）。
-- 説明文 `TXT_KEY_TRAIT_CITY_FOUNDED_UNIT`（行末に条件。`CityEffects` と同じ `getCityConditionText`。条件がなければ何も付けず、艦船には「（海に面した都市で）」を必ず付ける。ユニット名は既定のユニット）
+- 説明文 `TXT_KEY_TRAIT_CITY_FOUNDED_UNIT`（行末に条件。`CityEffects` と同じ `getCityConditionText`。条件がなければ何も付けず、艦船には「（海に面した都市で）」を必ず付ける。ユニット名は `SeaStart` の船と同じ決め方（`trait-territory.md`））
 - Python: `CvTraitInfo.getNumCityFoundedUnits()`・`getCityFoundedUnitClass(i)`・`getCityFoundedUnitNum(i)`。v2 で `isCityFoundedUnitCoastalOnly(i)` を削除
 
 ## `TraitInfo/CultureFlip`（`bNoFlip`・`bNoRevoltAndNoFlip`・`bInstantFlip`・`iRevoltChance`）

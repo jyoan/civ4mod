@@ -255,6 +255,7 @@
 - 指導者・文明の志向だけが対象（`TraitGain/RandomBasic`・`ConditionalFreeTraits` で得る志向は初期ユニットの後に付くので効かない）。
 - 複数の志向が持つときは番号の小さい志向の船。
 - 説明文: `TXT_KEY_TRAIT_SEA_START`（船なしは `TXT_KEY_TRAIT_SEA_START_NO_SHIP`）。
+- 説明文の船の名前（2026-12-10。それまでは常に既定のユニット）: 文明の分かる画面（文明選択・文明のページ・ゲーム中）では、その文明のユニット（固有ユニット）。志向のページでは、この志向を `CivilizationInfo/Traits` に持つ文明のユニットがすべて同じならそのユニット、違うときと持つ文明がないときは既定のユニット（`CvGameTextMgrTrait.cpp` の `getTraitHelpUnit`。`CityFoundedUnits` も使う）。
 - Python: `CvTraitInfo.isSeaStart()`・`getSeaStartUnitClass()`
 
 ## `TraitInfo/bImprovementUpgradeUnworked`

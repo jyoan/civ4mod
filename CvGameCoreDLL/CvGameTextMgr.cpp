@@ -3790,8 +3790,8 @@ void CvGameTextMgr::parseTraitsWithTurns(CvWStringBuffer &szHelpString, TraitTyp
 		parseTraitCivicEffects(szHelpString, eTrait);
 		parseTraitConditionalFreeTraits(szHelpString, eTrait);
 		parseTraitCityFoundingEffects(szHelpString, eTrait);
-		parseTraitSpreadAndUnitEffects(szHelpString, eTrait);
-		parseTraitTerritoryEffects(szHelpString, eTrait);
+		parseTraitSpreadAndUnitEffects(szHelpString, eTrait, eCivilization);
+		parseTraitTerritoryEffects(szHelpString, eTrait, eCivilization);
 		parseTraitEconomyEffects(szHelpString, eTrait);
 		parseTraitUnitCombatEffects(szHelpString, eTrait);
 		parseTraitYieldEffects(szHelpString, eTrait);
