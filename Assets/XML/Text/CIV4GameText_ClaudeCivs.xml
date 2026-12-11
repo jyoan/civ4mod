@@ -5249,4 +5249,31 @@
 		<Spanish>Build [LINK=IMPROVEMENT_ANDENES]Andenes[\LINK]</Spanish>
 		<Japanese>[LINK=IMPROVEMENT_ANDENES]&#12450;&#12531;&#12487;&#12493;&#12473;[\LINK]&#12398;&#24314;&#35373;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_INCA_TUNNEL</Tag>
+		<English>Tunnel</English>
+		<French>Tunnel</French>
+		<German>Tunnel</German>
+		<Italian>Tunnel</Italian>
+		<Spanish>Tunnel</Spanish>
+		<Japanese>&#12488;&#12531;&#12493;&#12523;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_INCA_TUNNEL_PEDIA</Tag>
+		<English>The Inca carried their roads over the Andes on stairs cut into the rock, on rope bridges across the gorges and, where a cliff stood in the way, through short tunnels cut by hand. In the game the tunnels of Pachacuti cross a whole mountain range at once.</English>
+		<French>The Inca carried their roads over the Andes on stairs cut into the rock, on rope bridges across the gorges and, where a cliff stood in the way, through short tunnels cut by hand. In the game the tunnels of Pachacuti cross a whole mountain range at once.</French>
+		<German>The Inca carried their roads over the Andes on stairs cut into the rock, on rope bridges across the gorges and, where a cliff stood in the way, through short tunnels cut by hand. In the game the tunnels of Pachacuti cross a whole mountain range at once.</German>
+		<Italian>The Inca carried their roads over the Andes on stairs cut into the rock, on rope bridges across the gorges and, where a cliff stood in the way, through short tunnels cut by hand. In the game the tunnels of Pachacuti cross a whole mountain range at once.</Italian>
+		<Spanish>The Inca carried their roads over the Andes on stairs cut into the rock, on rope bridges across the gorges and, where a cliff stood in the way, through short tunnels cut by hand. In the game the tunnels of Pachacuti cross a whole mountain range at once.</Spanish>
+		<Japanese>&#12452;&#12531;&#12459;&#12399;&#12289;&#12450;&#12531;&#12487;&#12473;&#12434;&#36234;&#12360;&#12427;&#36947;&#12434;&#12289;&#23721;&#12395;&#21051;&#12435;&#12384;&#38542;&#27573;&#12420;&#35895;&#12395;&#12363;&#12369;&#12383;&#21514;&#12426;&#27211;&#12391;&#36890;&#12375;&#12289;&#23830;&#12364;&#36947;&#12434;&#12405;&#12373;&#12368;&#12392;&#12371;&#12429;&#12391;&#12399;&#25163;&#12391;&#25496;&#12387;&#12383;&#30701;&#12356;&#12488;&#12531;&#12493;&#12523;&#12391;&#25244;&#12369;&#12383;&#12290;&#12466;&#12540;&#12512;&#12391;&#12399;&#12289;&#12497;&#12481;&#12515;&#12463;&#12486;&#12451;&#12398;&#12488;&#12531;&#12493;&#12523;&#12364;&#23665;&#33032;&#12434;&#12402;&#12392;&#24687;&#12395;&#25244;&#12369;&#12427;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_INCA_TUNNEL</Tag>
+		<English>Build a [LINK=IMPROVEMENT_INCA_TUNNEL]Tunnel[\LINK]</English>
+		<French>Build a [LINK=IMPROVEMENT_INCA_TUNNEL]Tunnel[\LINK]</French>
+		<German>Build a [LINK=IMPROVEMENT_INCA_TUNNEL]Tunnel[\LINK]</German>
+		<Italian>Build a [LINK=IMPROVEMENT_INCA_TUNNEL]Tunnel[\LINK]</Italian>
+		<Spanish>Build a [LINK=IMPROVEMENT_INCA_TUNNEL]Tunnel[\LINK]</Spanish>
+		<Japanese>[LINK=IMPROVEMENT_INCA_TUNNEL]&#12488;&#12531;&#12493;&#12523;[\LINK]&#12398;&#24314;&#35373;</Japanese>
+	</TEXT>
 </Civ4GameText>
