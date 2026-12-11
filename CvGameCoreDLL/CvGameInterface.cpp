@@ -11,6 +11,49 @@
 #include "CvGameTextMgr.h"
 #include "CvMessageControl.h"
 
+// Shows the long aqueduct of a city of ePlayer on pCityPlot (Water/LongAqueduct of the traits, added by this mod): the plots on
+// the way are filled, the source has a target. pCityPlot may have no city yet. Without a source in range the plot of the short
+// aqueduct, which has no effect, has a grey box
+static void addAqueductColoredPlots(const CvPlot* pCityPlot, PlayerTypes ePlayer)
+{
+	std::vector<CvPlot*> apPlots;
+	TeamTypes eTeam = GET_PLAYER(ePlayer).getTeam();
+	CvPlot* pSource = NULL;
+	uint uiI;
+
+	if (GET_PLAYER(ePlayer).getLongAqueductRange() == 0)
+	{
+		return;
+	}
+
+	if (pCityPlot->isCity())
+	{
+		pSource = pCityPlot->getPlotCity()->getAqueductSource();
+	}
+	if (pSource == NULL)
+	{
+		pSource = pCityPlot->getLongAqueductSource(ePlayer, eTeam);
+	}
+
+	if (pSource != NULL)
+	{
+		pCityPlot->getAqueductPlots(pSource, apPlots);
+		for (uiI = 0; uiI < apPlots.size(); uiI++)
+		{
+			gDLL->getEngineIFace()->addColoredPlot(apPlots[uiI]->getX_INLINE(), apPlots[uiI]->getY_INLINE(), NiColorA(0.1f, 0.8f, 1.0f, 0.7f), PLOT_STYLE_BOX_FILL, PLOT_LANDSCAPE_LAYER_BASE);
+		}
+		gDLL->getEngineIFace()->addColoredPlot(pSource->getX_INLINE(), pSource->getY_INLINE(), NiColorA(0.1f, 0.8f, 1.0f, 1.0f), PLOT_STYLE_TARGET, PLOT_LANDSCAPE_LAYER_BASE);
+	}
+	else
+	{
+		pSource = pCityPlot->getShortAqueductPlot();
+		if (pSource != NULL && pSource->isRevealed(eTeam, false))
+		{
+			gDLL->getEngineIFace()->addColoredPlot(pSource->getX_INLINE(), pSource->getY_INLINE(), NiColorA(0.6f, 0.6f, 0.6f, 0.9f), PLOT_STYLE_BOX_OUTLINE, PLOT_LANDSCAPE_LAYER_BASE);
+		}
+	}
+}
+
 void CvGame::updateColoredPlots()
 {
 	PROFILE_FUNC();
@@ -126,6 +169,12 @@ void CvGame::updateColoredPlots()
 
 				if (pSelectedCity != NULL)
 				{
+					// LongAqueduct of the traits (added by this mod)
+					if (pSelectedCity->getOwnerINLINE() == getActivePlayer())
+					{
+						addAqueductColoredPlots(pSelectedCity->plot(), getActivePlayer());
+					}
+
 					pRallyPlot = pSelectedCity->getRallyPlot();
 
 					if (pRallyPlot != NULL)
@@ -138,6 +187,22 @@ void CvGame::updateColoredPlots()
 	}
 	else if (pHeadSelectedUnit != NULL)
 	{
+		// LongAqueduct of the traits (added by this mod): a settler shows the aqueduct of a city on the plot under the mouse
+		// (CvGameTextMgr::getPlotHelp asks for the update), or on its own plot
+		if (GET_PLAYER(pHeadSelectedUnit->getOwnerINLINE()).getLongAqueductRange() > 0 && gDLL->getInterfaceIFace()->canSelectionListFound())
+		{
+			pLoopPlot = gDLL->getInterfaceIFace()->getMouseOverPlot();
+			if (pLoopPlot == NULL)
+			{
+				pLoopPlot = pHeadSelectedUnit->plot();
+			}
+			if (pLoopPlot->isRevealed(getActiveTeam(), false) && GET_PLAYER(pHeadSelectedUnit->getOwnerINLINE()).canFound(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
+			{
+				gDLL->getEngineIFace()->addColoredPlot(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), NiColorA(1.0f, 1.0f, 1.0f, 0.8f), PLOT_STYLE_CIRCLE, PLOT_LANDSCAPE_LAYER_BASE);
+				addAqueductColoredPlots(pLoopPlot, pHeadSelectedUnit->getOwnerINLINE());
+			}
+		}
+
 		if (gDLL->getGraphicOption(GRAPHICOPTION_CITY_RADIUS))
 		{
 			if (gDLL->getInterfaceIFace()->canSelectionListFound())

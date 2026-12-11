@@ -169,6 +169,8 @@ bool CvCity::relocate(DirectionTypes eDirection)
 		}
 	}
 
+	updateAqueduct(true);	// LongAqueduct of the traits: found again below
+
 	// The culture range is counted around the new plot before it is taken away around the old one, so the plots in both
 	// ranges keep their owner
 	changeCultureRangeCitiesAround(pNewPlot, 1);
@@ -304,6 +306,7 @@ bool CvCity::relocate(DirectionTypes eDirection)
 	GC.getMapINLINE().updateWorkingCity();
 	GC.getGameINLINE().updatePlotGroups();
 
+	updateAqueduct();	// LongAqueduct of the traits
 	updateFreshWaterHealth();
 	updateFeatureHealth();
 	updateFeatureHappiness();

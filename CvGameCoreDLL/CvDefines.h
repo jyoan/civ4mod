@@ -53,6 +53,10 @@
 #define BARBARIAN_PLAYER											((PlayerTypes)MAX_CIV_PLAYERS)
 #define BARBARIAN_TEAM												((TeamTypes)MAX_CIV_TEAMS)
 
+// The longest aqueduct of Water/LongAqueduct of the traits, in plots. AQUEDUCT_PLOT_SEARCH_DIST of CIV4DetailManager.xml must be
+// the same number, see CvPlot::getAqueductSourceWeight (added by this mod)
+#define MAX_LONG_AQUEDUCT_RANGE								(4)
+
 // Char Count limit for edit boxes
 #define PREFERRED_EDIT_CHAR_COUNT							(15)
 #define MAX_GAMENAME_CHAR_COUNT								(32)

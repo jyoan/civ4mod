@@ -174,7 +174,7 @@
 - `CityCondition` の子要素（`iMinPopulation` のほかは真偽。書いたものをすべて満たす都市。書かなければ全都市。`CityFoundedUnits` でも使う）:
   - `bCapital`: 首都
   - `bCoastal`: 海に面した都市（港と同じ判定。`MIN_WATER_SIZE_FOR_OCEAN` より小さい湖は入らない）
-  - `bFreshWater`: 淡水のある都市（川・湖・オアシス。`CvPlot::isFreshWater`）
+  - `bFreshWater`: 淡水のある都市（川・湖・オアシスと、志向の `Water/LongAqueduct` の水道。`CvPlot::isFreshWater`）
   - `bRiver`: 川沿いの都市
   - `bFormerCapital`: 他の文明の首都だった都市（下の「旧首都の記録」）
   - `bHills`: 丘陵の都市（都市のタイル。`CvPlot::isHills`）

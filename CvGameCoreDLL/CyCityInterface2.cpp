@@ -33,5 +33,6 @@ void CyCityPythonInterface2(python::class_<CyCity>& x)
 		.def("canRelocate", &CyCity::canRelocate, "bool (int /*DirectionTypes*/ eDirection) - the city can move one plot that way (RelocateDirection of the projects, added by this mod)")
 		.def("relocate", &CyCity::relocate, "bool (int /*DirectionTypes*/ eDirection) - the city moves one plot that way, keeping all its data; false if it cannot; call it on every computer (added by this mod)")
 		.def("getAbsorbedBonus", &CyCity::getAbsorbedBonus, "int (int /*BonusTypes*/ eIndex) - bonuses the city absorbed from transformed improvements (Transform of the improvements; also counted in getFreeBonus; added by this mod)")
+		.def("getAqueductLength", &CyCity::getAqueductLength, "int () - plots from the city to the source of its long aqueduct, 0 if it has none (Water/LongAqueduct of the traits, added by this mod)")
 		;
 }

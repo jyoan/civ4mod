@@ -1907,6 +1907,24 @@
 			<iLandMovesChange>2</iLandMovesChange>
 			<iSeaMovesChange>3</iSeaMovesChange>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_AQUEDUCT</Type>
+			<Description>TXT_KEY_TRAIT_TEST_AQUEDUCT</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_AQUEDUCT_SHORT</ShortDescription>
+			<Water>
+				<LongAqueduct>
+					<BuildingClassType>BUILDINGCLASS_AQUEDUCT</BuildingClassType>
+					<iRange>4</iRange>
+					<bFreshWater>1</bFreshWater>
+					<iHealthPerPlot>1</iHealthPerPlot>
+					<PlotYieldChanges>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+					</PlotYieldChanges>
+				</LongAqueduct>
+			</Water>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
 			<Type>TRAIT_BUSHIDO</Type>

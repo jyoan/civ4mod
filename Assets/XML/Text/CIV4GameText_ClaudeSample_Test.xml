@@ -1877,12 +1877,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_FIELD_FORT_HELP</Tag>
-		<English>[ICON_BULLET]When a war begins: Test Trait (March) for 4 turns (scaled by game speed)</English>
-		<French>[ICON_BULLET]When a war begins: Test Trait (March) for 4 turns (scaled by game speed)</French>
-		<German>[ICON_BULLET]When a war begins: Test Trait (March) for 4 turns (scaled by game speed)</German>
-		<Italian>[ICON_BULLET]When a war begins: Test Trait (March) for 4 turns (scaled by game speed)</Italian>
-		<Spanish>[ICON_BULLET]When a war begins: Test Trait (March) for 4 turns (scaled by game speed)</Spanish>
-		<Japanese>[ICON_BULLET]&#25126;&#20105;&#12364;&#22987;&#12414;&#12427;&#12392;&#12289;4&#12479;&#12540;&#12531;&#65288;&#12466;&#12540;&#12512;&#36895;&#24230;&#12391;&#22793;&#12431;&#12427;&#65289;&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#34892;&#36557;&#65289;&#12434;&#24471;&#12427;</Japanese>
+		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]When a war begins: Test Trait (March) for 4 turns (scaled by game speed)</English>
+		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]When a war begins: Test Trait (March) for 4 turns (scaled by game speed)</French>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]When a war begins: Test Trait (March) for 4 turns (scaled by game speed)</German>
+		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]When a war begins: Test Trait (March) for 4 turns (scaled by game speed)</Italian>
+		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]When a war begins: Test Trait (March) for 4 turns (scaled by game speed)</Spanish>
+		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#25126;&#20105;&#12364;&#22987;&#12414;&#12427;&#12392;&#12289;4&#12479;&#12540;&#12531;&#65288;&#12466;&#12540;&#12512;&#36895;&#24230;&#12391;&#22793;&#12431;&#12427;&#65289;&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#34892;&#36557;&#65289;&#12434;&#24471;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_MARCH</Tag>
@@ -1910,5 +1910,32 @@
 		<Italian>Test Civic (Field Fort)</Italian>
 		<Spanish>Test Civic (Field Fort)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#31689;&#22478;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_AQUEDUCT</Tag>
+		<English>Test Trait (Long Aqueducts)</English>
+		<French>Test Trait (Long Aqueducts)</French>
+		<German>Test Trait (Long Aqueducts)</German>
+		<Italian>Test Trait (Long Aqueducts)</Italian>
+		<Spanish>Test Trait (Long Aqueducts)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#38263;&#12356;&#27700;&#36947;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_AQUEDUCT_SHORT</Tag>
+		<English>Aqu</English>
+		<French>Aqu</French>
+		<German>Aqu</German>
+		<Italian>Aqu</Italian>
+		<Spanish>Aqu</Spanish>
+		<Japanese>&#27700;&#36947;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_AQUEDUCT</Tag>
+		<English>Test Civic (Long Aqueducts)</English>
+		<French>Test Civic (Long Aqueducts)</French>
+		<German>Test Civic (Long Aqueducts)</German>
+		<Italian>Test Civic (Long Aqueducts)</Italian>
+		<Spanish>Test Civic (Long Aqueducts)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#38263;&#12356;&#27700;&#36947;&#65289;</Japanese>
 	</TEXT>
 </Civ4GameText>

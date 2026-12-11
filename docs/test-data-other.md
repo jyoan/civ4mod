@@ -80,6 +80,11 @@
 - 2026-12-10。複製元: 検証用社会制度（都市の効果の追加）（前提の志向も区分も同じ。アイコンは主従制）
 - 採用している間は `FreeTraits` で `TRAIT_TEST_FIELD_FORT` を得る（`docs/test-data.md`）。
 
+## `CIVIC_TEST_AQUEDUCT`（検証用社会制度（長い水道））
+
+- 2026-12-10。複製元: 検証用社会制度（築城）（前提の志向も区分も同じ。アイコンは水道橋）
+- 採用している間は `FreeTraits` で `TRAIT_TEST_AQUEDUCT` を得る（`docs/test-data.md`）。
+
 ## `BUILDING_TEST` / `BUILDINGCLASS_TEST`（検証用建物）
 
 - 複製元: 兵舎
@@ -213,6 +218,7 @@
 - 複製元: 農場
 - 隣接する山岳 1 つにつき食料 +1・生産 +1（`AdjacentPeakYieldChanges`）。
 - 隣接する棚田 1 つにつき商業 +1、隣接するコテージ（集落・村・町も）1 つにつき食料 +1（`AdjacentImprovementYieldChanges`）、隣接する森 1 つにつき生産 +1（`AdjacentFeatureYieldChanges`）。
+- 隣接する山岳のタイルに食料 +1（`AdjacentPlotYieldChanges`。2026-12-11）。山岳を働かせるには、検証用志向などで山岳に産出を付ける。
 - 作業は `BUILD_TEST_TERRACE`
 
 ## `IMPROVEMENT_TEST_FARM`（検証用施設（強化農場））

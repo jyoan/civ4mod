@@ -499,10 +499,22 @@
 	<ElementType name="LakeYieldChangesPerEra" content="eltOnly">
 		<element type="iYield" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="iHealthPerPlot" content="textOnly" dt:type="int"/>
+	<ElementType name="PlotYieldChanges" content="eltOnly">
+		<element type="iYield" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="LongAqueduct" content="eltOnly">
+		<element type="BuildingClassType"/>
+		<element type="iRange"/>
+		<element type="bFreshWater" minOccurs="0"/>
+		<element type="iHealthPerPlot" minOccurs="0"/>
+		<element type="PlotYieldChanges" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="Water" content="eltOnly">
 		<element type="RiverEdgeYieldPercents" minOccurs="0"/>
 		<element type="LakeYieldChanges" minOccurs="0"/>
 		<element type="LakeYieldChangesPerEra" minOccurs="0"/>
+		<element type="LongAqueduct" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="FeatureHappinessChange" content="eltOnly">
 		<element type="FeatureType"/>

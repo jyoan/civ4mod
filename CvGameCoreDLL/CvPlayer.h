@@ -359,6 +359,7 @@ public:
 	int countNearbyCities(const CvCity* pCity, int iRange) const;	// added by this mod: NearbyCityCommerce of the traits
 	void updateNearbyCityCommerce();	// added by this mod: NearbyCityCommerce of the traits
 	void updateCityEffects();	// added by this mod: CityEffects of the traits
+	int getLongAqueductRange() const;	// added by this mod: LongAqueduct of the traits (CvAqueduct.cpp)
 	int getStartBiasFeature(FeatureTypes eFeature) const;	// added by this mod: StartBiasFeatures of the civilization and the traits
 	int getStartBiasTerrain(TerrainTypes eTerrain) const;	// added by this mod: StartBiasTerrains of the civilization and the traits
 	bool hasStartBias() const;	// Exposed to Python (added by this mod)

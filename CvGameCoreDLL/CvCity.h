@@ -190,6 +190,12 @@ public:
 	bool isCityConditionMet(const CityCondition& kCondition) const;	// added by this mod: CityCondition of the CityEffects
 	static bool isNewCityConditionMet(const CityCondition& kCondition, const CvPlot* pPlot, PlayerTypes ePlayer);	// added by this mod
 	void updateCityEffects(bool bTradeRoutes = true);	// added by this mod: CityEffects of the traits
+	// LongAqueduct of the traits (added by this mod): see CvAqueduct.cpp
+	CvPlot* getAqueductSource() const;
+	int getAqueductLength() const;	// Exposed to Python
+	int getAqueductHealth() const;
+	int getAqueductHealth(BuildingTypes eBuilding) const;
+	void updateAqueduct(bool bRemove = false);
 	bool isDisorder() const;																			// Exposed to Python				 
 	bool isHolyCity(ReligionTypes eIndex) const;									// Exposed to Python				
 	bool isHolyCity() const;																			// Exposed to Python				
@@ -1179,6 +1185,9 @@ protected:
 	PlayerTypes m_eOriginalOwner;
 	PlayerTypes m_eFormerCapitalOwner;	// the last player that had this city as its capital, NO_PLAYER if none (added by this mod)
 	bool m_bAcquiredByConquest;	// the owner took the city by conquest (Liberation of the traits, added by this mod)
+	int m_iAqueductSourceX;	// the source of the long aqueduct, INVALID_PLOT_COORD if none (LongAqueduct of the traits, added by this mod)
+	int m_iAqueductSourceY;	// added by this mod
+	bool m_bAqueductFreshWater;	// the plots count the long aqueduct as fresh water (added by this mod)
 	CultureLevelTypes m_eCultureLevel;
 	int m_iCultureRange;	// the culture level with iCultureRangeChange of the owner, as counted in the plots (added by this mod)
 	BuildingTypes m_eRevealedWonderProduction;	// the world wonder of the production at the last check, not saved (bRevealWonderProduction, added by this mod)

@@ -3265,6 +3265,31 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 			szString.append(gDLL->getText("TXT_KEY_PLOT_FRESH_WATER"));
 		}
 
+		// LongAqueduct of the traits (added by this mod): an aqueduct crosses the plot or ends there, and the source for a city here while a
+		// settler is selected
+		if (pPlot->isAqueduct())
+		{
+			szString.append(NEWLINE);
+			szString.append(gDLL->getText("TXT_KEY_PLOT_AQUEDUCT"));
+		}
+
+		if (GC.getGameINLINE().getActivePlayer() != NO_PLAYER && GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getLongAqueductRange() > 0)
+		{
+			if (gDLL->getInterfaceIFace()->getHeadSelectedUnit() != NULL && gDLL->getInterfaceIFace()->canSelectionListFound() && GET_PLAYER(GC.getGameINLINE().getActivePlayer()).canFound(pPlot->getX_INLINE(), pPlot->getY_INLINE()))
+			{
+				CvPlot* pSource = pPlot->getLongAqueductSource(GC.getGameINLINE().getActivePlayer(), GC.getGameINLINE().getActiveTeam());
+				szString.append(NEWLINE);
+				if (pSource != NULL)
+				{
+					szString.append(gDLL->getText("TXT_KEY_PLOT_AQUEDUCT_SOURCE", stepDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pSource->getX_INLINE(), pSource->getY_INLINE())));
+				}
+				else
+				{
+					szString.append(gDLL->getText("TXT_KEY_PLOT_AQUEDUCT_NO_SOURCE", GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getLongAqueductRange()));
+				}
+			}
+		}
+
 		if (pPlot->isLake())
 		{
 			szString.append(NEWLINE);
@@ -11086,6 +11111,14 @@ void CvGameTextMgr::setBadHealthHelp(CvWStringBuffer &szBuffer, CvCity& city)
 			szBuffer.append(NEWLINE);
 		}
 
+		// LongAqueduct/iHealthPerPlot of the traits (added by this mod)
+		iHealth = -(city.getAqueductHealth());
+		if (iHealth > 0)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_MISC_HEALTH_FROM_AQUEDUCT", iHealth));
+			szBuffer.append(NEWLINE);
+		}
+
 		iHealth = -(city.totalBadBuildingHealth());
 		if (iHealth > 0)
 		{
@@ -11234,6 +11267,14 @@ void CvGameTextMgr::setGoodHealthHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		if (iHealth > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_MISC_GOOD_HEALTH_FROM_CITY_EFFECTS", iHealth));
+			szBuffer.append(NEWLINE);
+		}
+
+		// LongAqueduct/iHealthPerPlot of the traits (added by this mod)
+		iHealth = city.getAqueductHealth();
+		if (iHealth > 0)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_MISC_GOOD_HEALTH_FROM_AQUEDUCT", iHealth));
 			szBuffer.append(NEWLINE);
 		}
 
@@ -13597,6 +13638,15 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 		if (info.getAdjacentFeatureYieldChangeArray(iAdjacent) != NULL)
 		{
 			setYieldChangeHelp(szBuffer, L"", L"", gDLL->getText("TXT_KEY_MISC_PER_ADJACENT_TYPE", GC.getFeatureInfo((FeatureTypes)iAdjacent).getTextKeyWide()), info.getAdjacentFeatureYieldChangeArray(iAdjacent));
+		}
+	}
+
+	// AdjacentPlotYieldChanges (added by this mod)
+	for (iAdjacent = 0; iAdjacent < GC.getNumTerrainInfos(); iAdjacent++)
+	{
+		if (info.getAdjacentPlotYieldChangeArray(iAdjacent) != NULL)
+		{
+			setYieldChangeHelp(szBuffer, L"", L"", gDLL->getText("TXT_KEY_MISC_TO_ADJACENT_TYPE", GC.getTerrainInfo((TerrainTypes)iAdjacent).getTextKeyWide()), info.getAdjacentPlotYieldChangeArray(iAdjacent));
 		}
 	}
 
@@ -18139,6 +18189,21 @@ void CvGameTextMgr::getGlobeLayerName(GlobeLayerTypes eType, int iOption, CvWStr
 
 void CvGameTextMgr::getPlotHelp(CvPlot* pMouseOverPlot, CvCity* pCity, CvPlot* pFlagPlot, bool bAlt, CvWStringBuffer& strHelp)
 {
+	// LongAqueduct of the traits (added by this mod): the aqueduct that a settler shows follows the mouse
+	// (CvGame::updateColoredPlots)
+	static CvPlot* pLastMouseOverPlot = NULL;
+	if (pMouseOverPlot != pLastMouseOverPlot)
+	{
+		pLastMouseOverPlot = pMouseOverPlot;
+		if (GC.getGameINLINE().getActivePlayer() != NO_PLAYER && GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getLongAqueductRange() > 0)
+		{
+			if (gDLL->getInterfaceIFace()->getHeadSelectedUnit() != NULL && gDLL->getInterfaceIFace()->canSelectionListFound())
+			{
+				gDLL->getInterfaceIFace()->setDirty(ColoredPlots_DIRTY_BIT, true);
+			}
+		}
+	}
+
 	if (gDLL->getInterfaceIFace()->isCityScreenUp())
 	{
 		if (pMouseOverPlot != NULL)

@@ -3583,6 +3583,10 @@ public:
 	int getAdjacentFeatureYieldChange(int iFeature, int iYield) const;	// Exposed to Python
 	const int* getAdjacentFeatureYieldChangeArray(int iFeature) const;	// NULL when not set
 	bool isAdjacentYieldChanges() const;
+	// AdjacentPlotYieldChanges (added by this mod): yields given to the adjacent plots of the terrain
+	int getAdjacentPlotYieldChange(int iTerrain, int iYield) const;	// Exposed to Python
+	const int* getAdjacentPlotYieldChangeArray(int iTerrain) const;	// NULL when not set
+	bool isAdjacentPlotYieldChanges() const;
 	int getUniqueRange() const;	// Exposed to Python
 	int getMaxPerCity() const;	// Exposed to Python
 	int getMaxPerPlayer() const;	// Exposed to Python
@@ -3702,6 +3706,7 @@ protected:
 	bool m_bImpassable;
 	std::vector< std::vector<int> > m_aaiAdjacentImprovementYieldChange;	// [improvement][yield], empty when not set (added by this mod)
 	std::vector< std::vector<int> > m_aaiAdjacentFeatureYieldChange;	// [feature][yield], empty when not set (added by this mod)
+	std::vector< std::vector<int> > m_aaiAdjacentPlotYieldChange;	// [terrain][yield], empty when not set (added by this mod)
 	int m_iUniqueRange;	// added by this mod
 	int m_iMaxPerCity;	// added by this mod
 	int m_iMaxPerPlayer;	// added by this mod
@@ -5544,6 +5549,14 @@ public:
 	int getRiverPlotYieldChange(int i) const;				// Exposed to Python
 	int* getRiverPlotYieldChangeArray() const;
 	int getRiverEdgeYieldPercent(int i) const;			// Exposed to Python (added by this mod)
+	// Water/LongAqueduct (added by this mod, exposed to Python)
+	int getLongAqueductRange() const;
+	int getLongAqueductBuildingClass() const;
+	bool isLongAqueductBuildingClass(int i) const;
+	int getLongAqueductHealthPerPlot() const;
+	bool isLongAqueductFreshWater() const;
+	int getLongAqueductPlotYieldChange(int i) const;
+	int* getLongAqueductPlotYieldChangeArray() const;
 	int getNumUniqueUnits() const;					// Exposed to Python
 	int getUniqueUnitClass(int i) const;				// Exposed to Python
 	int getUniqueUnit(int i) const;					// Exposed to Python
@@ -5977,6 +5990,12 @@ protected:
 	std::vector< std::vector<int> > m_aaiImprovementYieldChangeValues;		// because improvements are loaded after traits
 	int* m_paiRiverPlotYieldChange;
 	int* m_paiRiverEdgeYieldPercent;	// added by this mod: [yield]
+	int m_iLongAqueductRange;	// added by this mod: Water/LongAqueduct
+	CvString m_szLongAqueductBuildingClass;	// as a string until readPass3()
+	int m_iLongAqueductBuildingClass;
+	int m_iLongAqueductHealthPerPlot;
+	bool m_bLongAqueductFreshWater;
+	int* m_paiLongAqueductPlotYieldChange;	// [yield]
 	int* m_paiLakePlotYieldChange;
 	std::vector<CvString> m_aszUniqueUnitClassTypes;		// read(), the classes and units are loaded after the traits
 	std::vector<CvString> m_aszUniqueUnitTypes;

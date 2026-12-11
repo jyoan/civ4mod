@@ -161,6 +161,8 @@ void CvPlot::reset(int iX, int iY, bool bConstructorCall)
 	m_iImprovementDuration = 0;
 	m_iUpgradeProgress = 0;
 	m_iTransformProgress = 0;	// added by this mod
+	m_iAqueductCount = 0;	// added by this mod
+	m_iFreshWaterAqueductCount = 0;	// added by this mod
 	m_iForceUnownedTimer = 0;
 	m_iCityRadiusCount = 0;
 	m_iRiverID = -1;
@@ -1602,6 +1604,12 @@ bool CvPlot::isFreshWater() const
 			if (pLoopPlot != NULL)
 			{
 				if (pLoopPlot->isLake())
+				{
+					return true;
+				}
+
+				// LongAqueduct/bFreshWater of the traits (added by this mod)
+				if (pLoopPlot->isFreshWaterAqueduct())
 				{
 					return true;
 				}
@@ -5899,6 +5907,7 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 
 			updateIrrigated();
 			updateYield();
+			updateAdjacentPlotYields(NO_IMPROVEMENT);	// AdjacentPlotYieldChanges (added by this mod)
 
 			if (bUpdatePlotGroup)
 			{
@@ -6609,6 +6618,7 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue)
 
 		// The improvements around that count this one (AdjacentImprovementYieldChanges, added by this mod)
 		updateAdjacentImprovementYields();
+		updateAdjacentPlotYields(eOldImprovement);	// AdjacentPlotYieldChanges (added by this mod)
 
 		// isTradeNetworkImpassable depends on it (added by this mod)
 		if ((eOldImprovement != NO_IMPROVEMENT && GC.getImprovementInfo(eOldImprovement).isMakesPassable()) || isImprovementPassable())
@@ -7249,6 +7259,92 @@ void CvPlot::updateAdjacentImprovementYields()
 	}
 }
 
+// AdjacentPlotYieldChanges of the improvements on the adjacent plots of ePlayer (added by this mod). The terrain of this plot
+// counts, and TERRAIN_HILL / TERRAIN_PEAK for hill and peak plots. bDisplay: what the active team has seen
+int CvPlot::getAdjacentPlotYieldChange(YieldTypes eYield, PlayerTypes ePlayer, bool bDisplay) const
+{
+	CvPlot* pAdjacentPlot;
+	ImprovementTypes eAdjacentImprovement;
+	PlayerTypes eAdjacentOwner;
+	TerrainTypes eShapeTerrain = NO_TERRAIN;
+	int iYield = 0;
+	int iI;
+
+	if (ePlayer == NO_PLAYER)
+	{
+		return 0;
+	}
+
+	if (isPeak())
+	{
+		eShapeTerrain = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_PEAK", true);
+	}
+	else if (isHills())
+	{
+		eShapeTerrain = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_HILL", true);
+	}
+
+	for (iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		pAdjacentPlot = plotDirection(getX_INLINE(), getY_INLINE(), ((DirectionTypes)iI));
+		if (pAdjacentPlot == NULL)
+		{
+			continue;
+		}
+
+		if (bDisplay)
+		{
+			eAdjacentImprovement = pAdjacentPlot->getRevealedImprovementType(GC.getGameINLINE().getActiveTeam(), false);
+			eAdjacentOwner = pAdjacentPlot->getRevealedOwner(GC.getGameINLINE().getActiveTeam(), false);
+		}
+		else
+		{
+			eAdjacentImprovement = pAdjacentPlot->getImprovementType();
+			eAdjacentOwner = pAdjacentPlot->getOwnerINLINE();
+		}
+
+		if (eAdjacentImprovement == NO_IMPROVEMENT || eAdjacentOwner != ePlayer || !GC.getImprovementInfo(eAdjacentImprovement).isAdjacentPlotYieldChanges())
+		{
+			continue;
+		}
+
+		CvImprovementInfo& kImprovement = GC.getImprovementInfo(eAdjacentImprovement);
+		if (!isPeak())
+		{
+			iYield += kImprovement.getAdjacentPlotYieldChange(getTerrainType(), eYield);
+		}
+		if (eShapeTerrain != NO_TERRAIN)
+		{
+			iYield += kImprovement.getAdjacentPlotYieldChange(eShapeTerrain, eYield);
+		}
+	}
+
+	return iYield;
+}
+
+// The yields of the adjacent plots, when the improvement or the owner of this plot changes (AdjacentPlotYieldChanges, added by
+// this mod). eOldImprovement: the improvement before the change, or NO_IMPROVEMENT
+void CvPlot::updateAdjacentPlotYields(ImprovementTypes eOldImprovement)
+{
+	CvPlot* pAdjacentPlot;
+	int iI;
+
+	if ((eOldImprovement == NO_IMPROVEMENT || !GC.getImprovementInfo(eOldImprovement).isAdjacentPlotYieldChanges()) &&
+		(getImprovementType() == NO_IMPROVEMENT || !GC.getImprovementInfo(getImprovementType()).isAdjacentPlotYieldChanges()))
+	{
+		return;
+	}
+
+	for (iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		pAdjacentPlot = plotDirection(getX_INLINE(), getY_INLINE(), ((DirectionTypes)iI));
+		if (pAdjacentPlot != NULL)
+		{
+			pAdjacentPlot->updateYield();
+		}
+	}
+}
+
 // The limits on the number of an improvement (added by this mod), checked when a build starts and each turn of it
 // (CvPlot::canBuild without bTestVisible; upgrades of improvements are not checked). The same line counts: a hamlet for a
 // cottage.
@@ -7529,6 +7625,7 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay) const
 	if (ePlayer != NO_PLAYER)
 	{
 		iYield += calculateTraitYieldChange(eYield, ePlayer);
+		iYield += getAdjacentPlotYieldChange(eYield, ePlayer, bDisplay);	// AdjacentPlotYieldChanges (added by this mod)
 
 		pCity = getPlotCity();
 
@@ -7670,6 +7767,8 @@ int CvPlot::calculateTraitYieldChange(YieldTypes eYield, PlayerTypes ePlayer) co
 		iYield += kPlayer.getTraitLakePlotYieldChange(eYield);
 		iYield += kPlayer.getTraitLakePlotYieldChangePerEra(eYield) * kPlayer.getCurrentEra();	// LakePlotYieldChangesPerEra (added by this mod)
 	}
+
+	iYield += getAqueductYieldChange(eYield, ePlayer);	// LongAqueduct/PlotYieldChanges (added by this mod)
 
 	// BonusYieldChanges: a bonus the owner can see (its tech reveals it)
 	if (getBonusType(kPlayer.getTeam()) != NO_BONUS)
@@ -10441,6 +10540,13 @@ void CvPlot::read(FDataStreamBase* pStream)
 	{
 		pStream->Read(&m_iTransformProgress);
 	}
+
+	// uiFlag < 2: saved before LongAqueduct of the traits existed (added by this mod)
+	if (uiFlag > 1)
+	{
+		pStream->Read(&m_iAqueductCount);
+		pStream->Read(&m_iFreshWaterAqueductCount);
+	}
 }
 
 //
@@ -10451,7 +10557,7 @@ void CvPlot::write(FDataStreamBase* pStream)
 {
 	uint iI;
 
-	uint uiFlag=1;	// 1: m_iTransformProgress (added by this mod)
+	uint uiFlag=2;	// 1: m_iTransformProgress, 2: m_iAqueductCount, m_iFreshWaterAqueductCount (added by this mod)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iX);
@@ -10675,6 +10781,8 @@ void CvPlot::write(FDataStreamBase* pStream)
 
 	m_units.Write(pStream);
 	pStream->Write(m_iTransformProgress);	// added by this mod
+	pStream->Write(m_iAqueductCount);	// added by this mod
+	pStream->Write(m_iFreshWaterAqueductCount);	// added by this mod
 }
 
 void CvPlot::setLayoutDirty(bool bDirty)
@@ -11582,20 +11690,7 @@ int CvPlot::get3DAudioScriptFootstepIndex(int iFootstepTag) const
 	return -1;
 }
 
-float CvPlot::getAqueductSourceWeight() const
-{
-	float fWeight = 0.0f;
-	if (isLake() || isPeak() || (getFeatureType() != NO_FEATURE && GC.getFeatureInfo(getFeatureType()).isAddsFreshWater()))
-	{
-		fWeight = 1.0f;
-	}
-	else if (isHills())
-	{
-		fWeight = 0.67f;
-	}
-
-	return fWeight;
-}
+// CvPlot::getAqueductSourceWeight is in CvAqueduct.cpp (changed by this mod)
 
 bool CvPlot::shouldDisplayBridge(CvPlot* pToPlot, PlayerTypes ePlayer) const
 {

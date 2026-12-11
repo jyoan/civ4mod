@@ -16452,6 +16452,31 @@ bool CvImprovementInfo::isAdjacentYieldChanges() const
 	return (!m_aaiAdjacentImprovementYieldChange.empty() || !m_aaiAdjacentFeatureYieldChange.empty());
 }
 
+// AdjacentPlotYieldChanges (added by this mod): the yields given to each adjacent plot of the terrain, whatever is on it
+// (CvPlot::getAdjacentPlotYieldChange). TERRAIN_HILL and TERRAIN_PEAK stand for hill and peak plots.
+int CvImprovementInfo::getAdjacentPlotYieldChange(int iTerrain, int iYield) const
+{
+	if (iTerrain < 0 || iTerrain >= (int)m_aaiAdjacentPlotYieldChange.size() || iYield < 0 || iYield >= NUM_YIELD_TYPES)
+	{
+		return 0;
+	}
+	return m_aaiAdjacentPlotYieldChange[iTerrain][iYield];
+}
+
+const int* CvImprovementInfo::getAdjacentPlotYieldChangeArray(int iTerrain) const
+{
+	if (iTerrain < 0 || iTerrain >= (int)m_aaiAdjacentPlotYieldChange.size())
+	{
+		return NULL;
+	}
+	return &m_aaiAdjacentPlotYieldChange[iTerrain][0];
+}
+
+bool CvImprovementInfo::isAdjacentPlotYieldChanges() const
+{
+	return !m_aaiAdjacentPlotYieldChange.empty();
+}
+
 // iUniqueRange (added by this mod, as C2C): no improvement of the same line within this distance (CvPlot::getImprovementLimit)
 int CvImprovementInfo::getUniqueRange() const
 {
@@ -17204,13 +17229,20 @@ void CvImprovementInfo::read(FDataStreamBase* stream)
 	{
 		stream->Read(&m_bEnemyTerritory);
 	}
+
+	// uiFlag < 11: cache written before AdjacentPlotYieldChanges existed
+	m_aaiAdjacentPlotYieldChange.clear();
+	if (uiFlag > 10)
+	{
+		readIntTable(stream, m_aaiAdjacentPlotYieldChange, NUM_YIELD_TYPES);
+	}
 }
 
 void CvImprovementInfo::write(FDataStreamBase* stream)
 {
 	CvInfoBase::write(stream);
 
-	uint uiFlag=10;	// 10: bEnemyTerritory, 9: Transform, 8: PrereqOrTraits, 1: AdjacentPeakYieldChanges, 2: ReplacedImprovement, 3: bMakesPassable, iPassageMoveCost, 4: iUniqueChance, bImpassable, 5: adjacent yields, iUniqueRange, iMaxPerCity, iMaxPerPlayer, 6: iRange, iHealRateChange, iRangeDefenseModifier, iPlotVisibilityChange, 7: iCulture, iCultureRange (added by this mod)
+	uint uiFlag=11;	// 11: AdjacentPlotYieldChanges, 10: bEnemyTerritory, 9: Transform, 8: PrereqOrTraits, 1: AdjacentPeakYieldChanges, 2: ReplacedImprovement, 3: bMakesPassable, iPassageMoveCost, 4: iUniqueChance, bImpassable, 5: adjacent yields, iUniqueRange, iMaxPerCity, iMaxPerPlayer, 6: iRange, iHealRateChange, iRangeDefenseModifier, iPlotVisibilityChange, 7: iCulture, iCultureRange (added by this mod)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iAdvancedStartCost);
@@ -17297,6 +17329,7 @@ void CvImprovementInfo::write(FDataStreamBase* stream)
 	writeTransformChanges(stream, m_aTransformTerrainChanges);
 	writeTransformChanges(stream, m_aTransformFeatureChanges);
 	stream->Write(m_bEnemyTerritory);
+	writeIntTable(stream, m_aaiAdjacentPlotYieldChange, NUM_YIELD_TYPES);
 }
 bool CvImprovementInfo::read(CvXMLLoadUtility* pXML)
 {
@@ -17550,6 +17583,8 @@ bool CvImprovementInfo::readPass2(CvXMLLoadUtility* pXML)
 	resolveYieldChanges("AdjacentImprovementYieldChanges", aszAdjacentTypes, aaiAdjacentYields, GC.getNumImprovementInfos(), m_aaiAdjacentImprovementYieldChange, NUM_YIELD_TYPES, "CIV4ImprovementInfos.xml");
 	readYieldChanges(pXML, "AdjacentFeatureYieldChanges", "AdjacentFeatureYieldChange", "FeatureType", "Yields", aszAdjacentTypes, aaiAdjacentYields);
 	resolveYieldChanges("AdjacentFeatureYieldChanges", aszAdjacentTypes, aaiAdjacentYields, GC.getNumFeatureInfos(), m_aaiAdjacentFeatureYieldChange, NUM_YIELD_TYPES, "CIV4ImprovementInfos.xml");
+	readYieldChanges(pXML, "AdjacentPlotYieldChanges", "AdjacentPlotYieldChange", "TerrainType", "Yields", aszAdjacentTypes, aaiAdjacentYields);
+	resolveYieldChanges("AdjacentPlotYieldChanges", aszAdjacentTypes, aaiAdjacentYields, GC.getNumTerrainInfos(), m_aaiAdjacentPlotYieldChange, NUM_YIELD_TYPES, "CIV4ImprovementInfos.xml");
 	pXML->GetChildXmlValByName(&m_iUniqueRange, "iUniqueRange");
 	pXML->GetChildXmlValByName(&m_iMaxPerCity, "iMaxPerCity");
 	pXML->GetChildXmlValByName(&m_iMaxPerPlayer, "iMaxPerPlayer");

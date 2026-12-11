@@ -1733,6 +1733,16 @@
 					</Yields>
 				</AdjacentFeatureYieldChange>
 			</AdjacentFeatureYieldChanges>
+			<AdjacentPlotYieldChanges>
+				<AdjacentPlotYieldChange>
+					<TerrainType>TERRAIN_PEAK</TerrainType>
+					<Yields>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+					</Yields>
+				</AdjacentPlotYieldChange>
+			</AdjacentPlotYieldChanges>
 			<TechYieldChanges>
 				<TechYieldChange>
 					<PrereqTech>TECH_BIOLOGY</PrereqTech>
