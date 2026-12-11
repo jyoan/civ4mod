@@ -5223,6 +5223,24 @@
 		<Japanese>&#22235;&#24030;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_ITALIAN_CAMPAIGN</Tag>
+		<English>Italian Campaign</English>
+		<French>Italian Campaign</French>
+		<German>Italian Campaign</German>
+		<Italian>Italian Campaign</Italian>
+		<Spanish>Italian Campaign</Spanish>
+		<Japanese>&#12452;&#12479;&#12522;&#12450;&#36960;&#24449;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_ITALIAN_CAMPAIGN_SHORT</Tag>
+		<English>Campaign</English>
+		<French>Campaign</French>
+		<German>Campaign</German>
+		<Italian>Campaign</Italian>
+		<Spanish>Campaign</Spanish>
+		<Japanese>&#36960;&#24449;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_ANDENES</Tag>
 		<English>Andenes</English>
 		<French>Andenes</French>

@@ -4339,5 +4339,42 @@
 				</CityFoundedUnit>
 			</CityFoundedUnits>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_ITALIAN_CAMPAIGN</Type>
+			<Description>TXT_KEY_TRAIT_ITALIAN_CAMPAIGN</Description>
+			<ShortDescription>TXT_KEY_TRAIT_ITALIAN_CAMPAIGN_SHORT</ShortDescription>
+			<iExpOutsideBordersChange>1</iExpOutsideBordersChange>
+			<iMaxExperienceAfterUpgrade>-1</iMaxExperienceAfterUpgrade>
+			<bUpgradeKeepMoves>1</bUpgradeKeepMoves>
+			<bUpgradeWithoutMoves>1</bUpgradeWithoutMoves>
+			<UnitCombatUpgradeDiscounts>
+				<UnitCombatUpgradeDiscount>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iUpgradeDiscount>25</iUpgradeDiscount>
+				</UnitCombatUpgradeDiscount>
+				<UnitCombatUpgradeDiscount>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<iUpgradeDiscount>25</iUpgradeDiscount>
+				</UnitCombatUpgradeDiscount>
+				<UnitCombatUpgradeDiscount>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<iUpgradeDiscount>25</iUpgradeDiscount>
+				</UnitCombatUpgradeDiscount>
+			</UnitCombatUpgradeDiscounts>
+			<UpgradeAnywhereUnitCombats>
+				<UpgradeAnywhereUnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<bUpgradeAnywhere>1</bUpgradeAnywhere>
+				</UpgradeAnywhereUnitCombat>
+				<UpgradeAnywhereUnitCombat>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<bUpgradeAnywhere>1</bUpgradeAnywhere>
+				</UpgradeAnywhereUnitCombat>
+				<UpgradeAnywhereUnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<bUpgradeAnywhere>1</bUpgradeAnywhere>
+				</UpgradeAnywhereUnitCombat>
+			</UpgradeAnywhereUnitCombats>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

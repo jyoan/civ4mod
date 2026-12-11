@@ -10228,6 +10228,10 @@
 					<TraitType>TRAIT_ALPS</TraitType>
 					<bTrait>1</bTrait>
 				</Trait>
+				<Trait>
+					<TraitType>TRAIT_ITALIAN_CAMPAIGN</TraitType>
+					<bTrait>1</bTrait>
+				</Trait>
 			</Traits>
 			<Flavors>
 				<Flavor>
