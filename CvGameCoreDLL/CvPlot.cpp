@@ -5907,6 +5907,7 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 
 			updateIrrigated();
 			updateYield();
+			updateAdjacentPlotYields(NO_IMPROVEMENT);	// AdjacentPlotYieldChanges (added by this mod)
 
 			if (bUpdatePlotGroup)
 			{
@@ -6617,6 +6618,7 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue)
 
 		// The improvements around that count this one (AdjacentImprovementYieldChanges, added by this mod)
 		updateAdjacentImprovementYields();
+		updateAdjacentPlotYields(eOldImprovement);	// AdjacentPlotYieldChanges (added by this mod)
 
 		// isTradeNetworkImpassable depends on it (added by this mod)
 		if ((eOldImprovement != NO_IMPROVEMENT && GC.getImprovementInfo(eOldImprovement).isMakesPassable()) || isImprovementPassable())
@@ -7257,6 +7259,92 @@ void CvPlot::updateAdjacentImprovementYields()
 	}
 }
 
+// AdjacentPlotYieldChanges of the improvements on the adjacent plots of ePlayer (added by this mod). The terrain of this plot
+// counts, and TERRAIN_HILL / TERRAIN_PEAK for hill and peak plots. bDisplay: what the active team has seen
+int CvPlot::getAdjacentPlotYieldChange(YieldTypes eYield, PlayerTypes ePlayer, bool bDisplay) const
+{
+	CvPlot* pAdjacentPlot;
+	ImprovementTypes eAdjacentImprovement;
+	PlayerTypes eAdjacentOwner;
+	TerrainTypes eShapeTerrain = NO_TERRAIN;
+	int iYield = 0;
+	int iI;
+
+	if (ePlayer == NO_PLAYER)
+	{
+		return 0;
+	}
+
+	if (isPeak())
+	{
+		eShapeTerrain = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_PEAK", true);
+	}
+	else if (isHills())
+	{
+		eShapeTerrain = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_HILL", true);
+	}
+
+	for (iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		pAdjacentPlot = plotDirection(getX_INLINE(), getY_INLINE(), ((DirectionTypes)iI));
+		if (pAdjacentPlot == NULL)
+		{
+			continue;
+		}
+
+		if (bDisplay)
+		{
+			eAdjacentImprovement = pAdjacentPlot->getRevealedImprovementType(GC.getGameINLINE().getActiveTeam(), false);
+			eAdjacentOwner = pAdjacentPlot->getRevealedOwner(GC.getGameINLINE().getActiveTeam(), false);
+		}
+		else
+		{
+			eAdjacentImprovement = pAdjacentPlot->getImprovementType();
+			eAdjacentOwner = pAdjacentPlot->getOwnerINLINE();
+		}
+
+		if (eAdjacentImprovement == NO_IMPROVEMENT || eAdjacentOwner != ePlayer || !GC.getImprovementInfo(eAdjacentImprovement).isAdjacentPlotYieldChanges())
+		{
+			continue;
+		}
+
+		CvImprovementInfo& kImprovement = GC.getImprovementInfo(eAdjacentImprovement);
+		if (!isPeak())
+		{
+			iYield += kImprovement.getAdjacentPlotYieldChange(getTerrainType(), eYield);
+		}
+		if (eShapeTerrain != NO_TERRAIN)
+		{
+			iYield += kImprovement.getAdjacentPlotYieldChange(eShapeTerrain, eYield);
+		}
+	}
+
+	return iYield;
+}
+
+// The yields of the adjacent plots, when the improvement or the owner of this plot changes (AdjacentPlotYieldChanges, added by
+// this mod). eOldImprovement: the improvement before the change, or NO_IMPROVEMENT
+void CvPlot::updateAdjacentPlotYields(ImprovementTypes eOldImprovement)
+{
+	CvPlot* pAdjacentPlot;
+	int iI;
+
+	if ((eOldImprovement == NO_IMPROVEMENT || !GC.getImprovementInfo(eOldImprovement).isAdjacentPlotYieldChanges()) &&
+		(getImprovementType() == NO_IMPROVEMENT || !GC.getImprovementInfo(getImprovementType()).isAdjacentPlotYieldChanges()))
+	{
+		return;
+	}
+
+	for (iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		pAdjacentPlot = plotDirection(getX_INLINE(), getY_INLINE(), ((DirectionTypes)iI));
+		if (pAdjacentPlot != NULL)
+		{
+			pAdjacentPlot->updateYield();
+		}
+	}
+}
+
 // The limits on the number of an improvement (added by this mod), checked when a build starts and each turn of it
 // (CvPlot::canBuild without bTestVisible; upgrades of improvements are not checked). The same line counts: a hamlet for a
 // cottage.
@@ -7537,6 +7625,7 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay) const
 	if (ePlayer != NO_PLAYER)
 	{
 		iYield += calculateTraitYieldChange(eYield, ePlayer);
+		iYield += getAdjacentPlotYieldChange(eYield, ePlayer, bDisplay);	// AdjacentPlotYieldChanges (added by this mod)
 
 		pCity = getPlotCity();
 

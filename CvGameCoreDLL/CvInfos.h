@@ -3583,6 +3583,10 @@ public:
 	int getAdjacentFeatureYieldChange(int iFeature, int iYield) const;	// Exposed to Python
 	const int* getAdjacentFeatureYieldChangeArray(int iFeature) const;	// NULL when not set
 	bool isAdjacentYieldChanges() const;
+	// AdjacentPlotYieldChanges (added by this mod): yields given to the adjacent plots of the terrain
+	int getAdjacentPlotYieldChange(int iTerrain, int iYield) const;	// Exposed to Python
+	const int* getAdjacentPlotYieldChangeArray(int iTerrain) const;	// NULL when not set
+	bool isAdjacentPlotYieldChanges() const;
 	int getUniqueRange() const;	// Exposed to Python
 	int getMaxPerCity() const;	// Exposed to Python
 	int getMaxPerPlayer() const;	// Exposed to Python
@@ -3702,6 +3706,7 @@ protected:
 	bool m_bImpassable;
 	std::vector< std::vector<int> > m_aaiAdjacentImprovementYieldChange;	// [improvement][yield], empty when not set (added by this mod)
 	std::vector< std::vector<int> > m_aaiAdjacentFeatureYieldChange;	// [feature][yield], empty when not set (added by this mod)
+	std::vector< std::vector<int> > m_aaiAdjacentPlotYieldChange;	// [terrain][yield], empty when not set (added by this mod)
 	int m_iUniqueRange;	// added by this mod
 	int m_iMaxPerCity;	// added by this mod
 	int m_iMaxPerPlayer;	// added by this mod

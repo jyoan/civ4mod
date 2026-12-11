@@ -27,6 +27,19 @@
 - 説明文は施設の説明とペディアに「(隣接する○○ 1つにつき)」。
 - キャッシュの形式: `CvImprovementInfo` `uiFlag=5`
 
+### `ImprovementInfo/AdjacentPlotYieldChanges`
+
+- ファイル: `CIV4ImprovementInfos.xml`
+- 2026-12-11。隣接するタイル（8 方向）のうち、書いた地形のタイルの産出に加算する（施設のあるタイルではなく、隣のタイルが得る）。パチャクティのアンデネス（隣の山岳の食料 +1）のため。
+- `<AdjacentPlotYieldChange>`（`TerrainType` + `Yields`）を何個でも書ける。`TERRAIN_HILL`・`TERRAIN_PEAK` は丘陵・山岳のタイルを表す（丘陵のタイルは元の地形と `TERRAIN_HILL` の両方、山岳のタイルは `TERRAIN_PEAK` だけが当たる。志向の `TerrainYieldChanges` と同じ）。
+- 隣のタイルの施設・地形の特徴は問わない。複数の施設が隣にあれば、それぞれの分を足す。
+- 施設のタイルと受け取るタイルの持ち主が同じときだけ（持ち主のいないタイルどうしでも足さない）。
+- 受け取るタイルが働かせられないと意味がない（山岳はふつう産出 0 で働かせられない。インカの「アンデスの民」のように、志向で山岳に産出があるときに使う）。
+- `CvPlot::calculateYield` で足す（`CvPlot::getAdjacentPlotYieldChange`）。施設の作業の説明の予測には含まれない（施設のタイルの産出ではないため）。
+- 施設が変わったときと、施設のタイルの持ち主が変わったときに、周りのタイルの産出を計算し直す（`CvPlot::updateAdjacentPlotYields`）。
+- 説明文は施設の説明とペディアに「+1[食料] (隣接する山岳のタイルに)」（`TXT_KEY_MISC_TO_ADJACENT_TYPE`）。
+- キャッシュの形式: `CvImprovementInfo` `uiFlag=11`
+
 ### `ImprovementInfo/iUniqueRange`、`iMaxPerCity`、`iMaxPerPlayer`
 
 - ファイル: `CIV4ImprovementInfos.xml`

@@ -218,6 +218,7 @@
 - 複製元: 農場
 - 隣接する山岳 1 つにつき食料 +1・生産 +1（`AdjacentPeakYieldChanges`）。
 - 隣接する棚田 1 つにつき商業 +1、隣接するコテージ（集落・村・町も）1 つにつき食料 +1（`AdjacentImprovementYieldChanges`）、隣接する森 1 つにつき生産 +1（`AdjacentFeatureYieldChanges`）。
+- 隣接する山岳のタイルに食料 +1（`AdjacentPlotYieldChanges`。2026-12-11）。山岳を働かせるには、検証用志向などで山岳に産出を付ける。
 - 作業は `BUILD_TEST_TERRACE`
 
 ## `IMPROVEMENT_TEST_FARM`（検証用施設（強化農場））

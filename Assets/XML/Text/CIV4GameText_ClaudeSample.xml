@@ -1295,6 +1295,15 @@
 		<Japanese>[SPACE](&#38563;&#25509;&#12377;&#12427;%s1 1&#12388;&#12395;&#12388;&#12365;)</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MISC_TO_ADJACENT_TYPE</Tag>
+		<English>[SPACE]on each adjacent %s1 plot</English>
+		<French>[SPACE]on each adjacent %s1 plot</French>
+		<German>[SPACE]on each adjacent %s1 plot</German>
+		<Italian>[SPACE]on each adjacent %s1 plot</Italian>
+		<Spanish>[SPACE]on each adjacent %s1 plot</Spanish>
+		<Japanese>[SPACE](&#38563;&#25509;&#12377;&#12427;%s1&#12398;&#12479;&#12452;&#12523;&#12395;)</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MISC_PER_ADJACENT_TYPE_LINE</Tag>
 		<English>[SPACE]per adjacent %s1 or an upgrade of it</English>
 		<French>[SPACE]per adjacent %s1 or an upgrade of it</French>

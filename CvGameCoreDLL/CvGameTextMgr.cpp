@@ -13641,6 +13641,15 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 		}
 	}
 
+	// AdjacentPlotYieldChanges (added by this mod)
+	for (iAdjacent = 0; iAdjacent < GC.getNumTerrainInfos(); iAdjacent++)
+	{
+		if (info.getAdjacentPlotYieldChangeArray(iAdjacent) != NULL)
+		{
+			setYieldChangeHelp(szBuffer, L"", L"", gDLL->getText("TXT_KEY_MISC_TO_ADJACENT_TYPE", GC.getTerrainInfo((TerrainTypes)iAdjacent).getTextKeyWide()), info.getAdjacentPlotYieldChangeArray(iAdjacent));
+		}
+	}
+
 	// iUniqueRange, iMaxPerCity, iMaxPerPlayer (added by this mod)
 	if (info.getUniqueRange() > 0)
 	{

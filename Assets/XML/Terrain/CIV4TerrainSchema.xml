@@ -439,6 +439,13 @@
 	<ElementType name="AdjacentFeatureYieldChanges" content="eltOnly">
 		<element type="AdjacentFeatureYieldChange" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="AdjacentPlotYieldChange" content="eltOnly">
+		<element type="TerrainType"/>
+		<element type="Yields"/>
+	</ElementType>
+	<ElementType name="AdjacentPlotYieldChanges" content="eltOnly">
+		<element type="AdjacentPlotYieldChange" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="iUniqueRange" content="textOnly" dt:type="int"/>
 	<ElementType name="iMaxPerCity" content="textOnly" dt:type="int"/>
 	<ElementType name="iMaxPerPlayer" content="textOnly" dt:type="int"/>
@@ -572,6 +579,7 @@
 		<element type="bImpassable" minOccurs="0"/>
 		<element type="AdjacentImprovementYieldChanges" minOccurs="0"/>
 		<element type="AdjacentFeatureYieldChanges" minOccurs="0"/>
+		<element type="AdjacentPlotYieldChanges" minOccurs="0"/>
 		<element type="iUniqueRange" minOccurs="0"/>
 		<element type="iMaxPerCity" minOccurs="0"/>
 		<element type="iMaxPerPlayer" minOccurs="0"/>
