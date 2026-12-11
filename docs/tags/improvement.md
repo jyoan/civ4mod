@@ -101,6 +101,25 @@
 - `iCulture` が 0 なら `iCultureRange` も働かない。
 - キャッシュの形式: `CvImprovementInfo` `uiFlag=7`
 
+### `ImprovementInfo/bTunnel`
+
+- ファイル: `CIV4ImprovementInfos.xml`
+- 2026-12-11。山脈を抜ける近道（Civ6 のトンネル）の入口。パチャクティのトンネルのため。上を歩く `bMakesPassable` とは別の仕組み。
+- 山岳だけに作れる（`TerrainMakesValids` に `TERRAIN_PEAK` を書く。`bMakesPassable` と同じく、通れないタイルに作れる）。作業できる労働者は、作る前の山岳に入れる（`CvUnit::canEnterImpassablePlot`）。
+- **山脈**: 8 方向につながった山岳。番号はタイルごとに `CvMap::calculatePeakRanges` で計算し、セーブしない（地図と施設から同じものが計算される）。山岳か入口が変わると計算し直す。
+- 1 つの山脈に入口が 2 つ以上あると（`CvPlot::isTunnelActive`）、その山脈の山岳はすべて:
+  - 陸上ユニットが通れる（`CvUnit::canUseTunnel`）。道路と同じ判定で、戦争中の相手の領土の山岳は、敵の道路を使えるユニット（特別奇襲など `isEnemyRoute`）だけ。判定はタイルごとなので、山脈が複数の国にまたがると、タイルの持ち主ごとに決まる。ほかの文明も使える
+  - 山岳から山岳への移動は最小のコスト（1/60）。入口に入るときと、山脈から出るときは通常のコスト
+  - 中では止まれない（経路探索の目的地にならない。`pathDestValid`）
+  - 山脈と外のタイルの出入りは入口だけ（`pathValid` と `CvPlot::isTunnelStep`）
+  - 交易網では道路として扱い、外のタイルとは入口でだけつながる（`isNetworkRoute`・`isTradeNetworkImpassable`・`isTradeNetworkConnected`）
+- トンネルがなくても山岳に入れるユニット（`bCanMoveImpassable`、志向の `PassableTerrains` など）には、これまでどおり（止まれる、出入りの制限なし）。
+- 入口ができる・なくなると、全プレイヤーの交易網（`CvPlayer::updatePlotGroups`）と経路のキャッシュを作り直す（`CvPlot::updateTunnels`）。
+- 中で移動が止まったユニット（出口の外に敵が現れたときなど）は、そこにとどまり、次のターンに山脈の中を通って入口から出られる。部隊を近くに移すとき（`jumpToNearestValidPlot`）は、トンネルの中のタイルを選ばない。
+- 説明文は施設の説明とペディアに 1 行（`TXT_KEY_IMPROVEMENT_TUNNEL`）。山岳のタイルの説明に、その山脈の入口の数（`TXT_KEY_PLOT_TUNNEL_ENTRANCES`・`TXT_KEY_PLOT_TUNNEL_ONE_ENTRANCE`）。
+- AI の労働者は入口を作らない（産出がないため。作らせるコードは後で足す）。AI のユニットはトンネルを経路探索で使う。
+- キャッシュの形式: `CvImprovementInfo` `uiFlag=12`
+
 ### `ImprovementInfo/bMakesPassable`、`iPassageMoveCost`
 
 - ファイル: `CIV4ImprovementInfos.xml`

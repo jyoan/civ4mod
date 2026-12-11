@@ -553,6 +553,24 @@
 		<Japanese>&#26908;&#35388;&#29992;&#26045;&#35373;&#65288;&#12488;&#12531;&#12493;&#12523;&#65289;&#12398;&#24314;&#35373;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_RANGE_TUNNEL</Tag>
+		<English>Test Improvement (Range Tunnel)</English>
+		<French>Test Improvement (Range Tunnel)</French>
+		<German>Test Improvement (Range Tunnel)</German>
+		<Italian>Test Improvement (Range Tunnel)</Italian>
+		<Spanish>Test Improvement (Range Tunnel)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#26045;&#35373;&#65288;&#23665;&#33032;&#12398;&#12488;&#12531;&#12493;&#12523;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_TEST_RANGE_TUNNEL</Tag>
+		<English>Build Test Improvement (Range Tunnel)</English>
+		<French>Build Test Improvement (Range Tunnel)</French>
+		<German>Build Test Improvement (Range Tunnel)</German>
+		<Italian>Build Test Improvement (Range Tunnel)</Italian>
+		<Spanish>Build Test Improvement (Range Tunnel)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#26045;&#35373;&#65288;&#23665;&#33032;&#12398;&#12488;&#12531;&#12493;&#12523;&#65289;&#12398;&#24314;&#35373;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_TEST_WARRIOR</Tag>
 		<English>Test Warrior</English>
 		<French>Test Warrior</French>

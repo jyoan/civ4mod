@@ -3431,6 +3431,20 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 
 		eImprovement = pPlot->getRevealedImprovementType(GC.getGameINLINE().getActiveTeam(), true);
 
+		// Tunnel entrances of the mountain range (bTunnel, added by this mod). All the entrances count, seen or not
+		if (pPlot->isPeak() && pPlot->getPeakRangeTunnels() > 0)
+		{
+			szString.append(NEWLINE);
+			if (pPlot->getPeakRangeTunnels() == 1)
+			{
+				szString.append(gDLL->getText("TXT_KEY_PLOT_TUNNEL_ONE_ENTRANCE"));
+			}
+			else
+			{
+				szString.append(gDLL->getText("TXT_KEY_PLOT_TUNNEL_ENTRANCES", pPlot->getPeakRangeTunnels()));
+			}
+		}
+
 		if (eImprovement != NO_IMPROVEMENT)
 		{
 			szString.append(NEWLINE);
@@ -13930,6 +13944,13 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 	{
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_ENEMY_TERRITORY"));
+	}
+
+	// bTunnel (added by this mod)
+	if (info.isTunnel())
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_TUNNEL"));
 	}
 
 	if (info.getFeatureGrowthProbability() > 0)

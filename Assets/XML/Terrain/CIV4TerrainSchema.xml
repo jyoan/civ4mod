@@ -422,6 +422,7 @@
 	<ElementType name="ReplacedImprovement" content="textOnly"/>
 	<ElementType name="bMakesPassable" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bEnemyTerritory" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bTunnel" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iPassageMoveCost" content="textOnly" dt:type="int"/>
 	<ElementType name="iUniqueChance" content="textOnly" dt:type="int"/>
 	<ElementType name="ImprovementType" content="textOnly"/>
@@ -587,6 +588,7 @@
 		<element type="iHealRateChange" minOccurs="0"/>
 		<element type="iRangeDefenseModifier" minOccurs="0"/>
 		<element type="bEnemyTerritory" minOccurs="0"/>
+		<element type="bTunnel" minOccurs="0"/>
 		<element type="iPlotVisibilityChange" minOccurs="0"/>
 		<element type="iCulture" minOccurs="0"/>
 		<element type="iCultureRange" minOccurs="0"/>

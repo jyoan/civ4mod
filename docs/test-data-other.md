@@ -236,6 +236,12 @@
 - 産出なし。
 - 作業は `BUILD_TEST_TUNNEL`
 
+## `IMPROVEMENT_TEST_RANGE_TUNNEL`（検証用施設（山脈のトンネル））
+
+- 2026-12-11。複製元: 検証用施設（トンネル）
+- 山岳だけに作れる。`bTunnel` 1。産出なし。
+- 作業は `BUILD_TEST_RANGE_TUNNEL`
+
 ## `IMPROVEMENT_TEST_POLDER`（検証用施設（ポルダー））
 
 - 複製元: 検証用施設（トンネル）
@@ -322,6 +328,11 @@
 ## `BUILD_TEST_TUNNEL`（検証用施設（トンネル）の建設）
 
 - 複製元: 検証用施設（棚田）の建設
+- 前提の志向 `TRAIT_TEST`、`UnitsFromBuild` が農場の建設（前提技術なし）
+
+## `BUILD_TEST_RANGE_TUNNEL`（検証用施設（山脈のトンネル）の建設）
+
+- 2026-12-11。複製元: 検証用施設（トンネル）の建設
 - 前提の志向 `TRAIT_TEST`、`UnitsFromBuild` が農場の建設（前提技術なし）
 
 ## `BUILD_TEST_POLDER`（検証用施設（ポルダー）の建設）

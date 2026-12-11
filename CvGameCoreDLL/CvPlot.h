@@ -229,6 +229,12 @@ public:
 	bool isValidDomainForLocation(const CvUnit& unit) const;																					// Exposed to Python
 	bool isValidDomainForAction(const CvUnit& unit) const;																						// Exposed to Python
 	bool isImprovementPassable() const;	// bMakesPassable of the improvement (added by this mod)
+	// Tunnels through the mountain ranges (bTunnel of the improvements, added by this mod)
+	bool isTunnelEntrance() const;
+	int getPeakRangeTunnels() const;
+	bool isTunnelActive() const;
+	bool isTunnelStep(const CvPlot* pToPlot) const;
+	void updateTunnels();
 	bool isEnemyTerritoryImprovement(TeamTypes eTeam) const;	// bEnemyTerritory of the improvement (added by this mod)
 	bool isImpassable() const;																															// Exposed to Python
 
