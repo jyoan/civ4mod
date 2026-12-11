@@ -223,6 +223,7 @@ void CyInfoPythonInterface2()
 		.def("getRiverEdge", &CvBuildInfo::getRiverEdge, "int () - DirectionTypes, the edge where the build digs a river (added by this mod)")
 		.def("getRiverFeature", &CvBuildInfo::getRiverFeature, "int ()")
 		.def("getMaxPlotRiverEdges", &CvBuildInfo::getMaxPlotRiverEdges, "int ()")
+		.def("isFromAdjacentPlot", &CvBuildInfo::isFromAdjacentPlot, "bool ()")
 		.def("getEntityEvent", &CvBuildInfo::getEntityEvent, "int ()")
 		.def("getMissionType", &CvBuildInfo::getMissionType, "int ()")
 

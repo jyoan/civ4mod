@@ -1295,6 +1295,15 @@
 		<Japanese>[SPACE](&#38563;&#25509;&#12377;&#12427;%s1 1&#12388;&#12395;&#12388;&#12365;)</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_ACTION_PICK_ADJACENT_PLOT</Tag>
+		<English>Pick the plot: the one of the unit or an adjacent one (the green plots)</English>
+		<French>Pick the plot: the one of the unit or an adjacent one (the green plots)</French>
+		<German>Pick the plot: the one of the unit or an adjacent one (the green plots)</German>
+		<Italian>Pick the plot: the one of the unit or an adjacent one (the green plots)</Italian>
+		<Spanish>Pick the plot: the one of the unit or an adjacent one (the green plots)</Spanish>
+		<Japanese>&#20316;&#12427;&#12479;&#12452;&#12523;&#12434;&#36984;&#12406;: &#12518;&#12491;&#12483;&#12488;&#12398;&#12356;&#12427;&#12479;&#12452;&#12523;&#12363;&#12289;&#38563;&#12398;&#12479;&#12452;&#12523;&#65288;&#32209;&#12398;&#12479;&#12452;&#12523;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_TUNNEL</Tag>
 		<English>[ICON_BULLET]Tunnel entrance: when a mountain range (peaks joined to each other) has two or more entrances, land units go through its peaks without spending moves, but cannot stop there, and the range joins the trade network. Units enter and leave the range only at an entrance. Ranges in the territory of an enemy at war: only for units that can use enemy roads</English>
 		<French>[ICON_BULLET]Tunnel entrance: when a mountain range (peaks joined to each other) has two or more entrances, land units go through its peaks without spending moves, but cannot stop there, and the range joins the trade network. Units enter and leave the range only at an entrance. Ranges in the territory of an enemy at war: only for units that can use enemy roads</French>

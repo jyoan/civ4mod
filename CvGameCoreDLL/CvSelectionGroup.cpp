@@ -902,10 +902,33 @@ bool CvSelectionGroup::canStartMission(int iMission, int iData1, int iData2, CvP
 		case MISSION_BUILD:
 
             FAssertMsg(((BuildTypes)iData1) < GC.getNumBuildInfos(), "Invalid Build");
+			// bFromAdjacentPlot (added by this mod): iData2 is the index of the plot, the one of the group or an adjacent one
+			if (iData2 >= 0)
+			{
+				CvPlot* pBuildPlot = GC.getMapINLINE().plotByIndexINLINE(iData2);
+				if (pBuildPlot != NULL && GC.getBuildInfo((BuildTypes)iData1).isFromAdjacentPlot() && stepDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pBuildPlot->getX_INLINE(), pBuildPlot->getY_INLINE()) <= 1 &&
+					pLoopUnit->canBuild(pBuildPlot, ((BuildTypes)iData1), bTestVisible))
+				{
+					return true;
+				}
+				break;
+			}
             if (pLoopUnit->canBuild(pPlot, ((BuildTypes)iData1), bTestVisible))
             {
                 return true;
             }
+			// The button of a human group: the build on an adjacent plot (bFromAdjacentPlot, added by this mod)
+			if (isHuman() && GC.getBuildInfo((BuildTypes)iData1).isFromAdjacentPlot())
+			{
+				for (int iDirection = 0; iDirection < NUM_DIRECTION_TYPES; iDirection++)
+				{
+					CvPlot* pAdjacentPlot = plotDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), (DirectionTypes)iDirection);
+					if (pAdjacentPlot != NULL && pLoopUnit->canBuild(pAdjacentPlot, ((BuildTypes)iData1), bTestVisible))
+					{
+						return true;
+					}
+				}
+			}
 			break;
 
 		case MISSION_LEAD:
@@ -1550,7 +1573,7 @@ void CvSelectionGroup::continueMission(int iSteps)
 					break;
 
 				case MISSION_BUILD:
-					if (!groupBuild((BuildTypes)(headMissionQueueNode()->m_data.iData1)))
+					if (!groupBuild((BuildTypes)(headMissionQueueNode()->m_data.iData1), headMissionQueueNode()->m_data.iData2))	// iData2: added by this mod
 					{
 						bDone = true;
 					}
@@ -3230,7 +3253,8 @@ bool CvSelectionGroup::groupRoadTo(int iX, int iY, int iFlags)
 
 
 // Returns true if build should continue...
-bool CvSelectionGroup::groupBuild(BuildTypes eBuild)
+// iPlotIndex (added by this mod): the plot of a build with bFromAdjacentPlot, -1 for the plot of the group
+bool CvSelectionGroup::groupBuild(BuildTypes eBuild, int iPlotIndex)
 {
 	CLLNode<IDInfo>* pUnitNode;
 	CvUnit* pLoopUnit;
@@ -3242,7 +3266,11 @@ bool CvSelectionGroup::groupBuild(BuildTypes eBuild)
 
 	bContinue = false;
 
-	pPlot = plot();
+	pPlot = ((iPlotIndex >= 0) ? GC.getMapINLINE().plotByIndexINLINE(iPlotIndex) : NULL);
+	if (pPlot == NULL)
+	{
+		pPlot = plot();
+	}
 
     ImprovementTypes eImprovement = (ImprovementTypes)GC.getBuildInfo(eBuild).getImprovement();
 	if (eImprovement != NO_IMPROVEMENT)
@@ -3285,13 +3313,11 @@ bool CvSelectionGroup::groupBuild(BuildTypes eBuild)
 		pLoopUnit = ::getUnit(pUnitNode->m_data);
 		pUnitNode = nextUnitNode(pUnitNode);
 
-		FAssertMsg(pLoopUnit->atPlot(pPlot), "pLoopUnit is expected to be at pPlot");
-
 		if (pLoopUnit->canBuild(pPlot, eBuild))
 		{
 			bContinue = true;
 
-			if (pLoopUnit->build(eBuild))
+			if (pLoopUnit->build(eBuild, pPlot))
 			{
 				bContinue = false;
 				break;

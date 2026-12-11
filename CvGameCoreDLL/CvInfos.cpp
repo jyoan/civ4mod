@@ -15545,6 +15545,7 @@ m_iRoute(NO_ROUTE),
 m_iEntityEvent(ENTITY_EVENT_NONE),
 m_iMissionType(NO_MISSION),
 m_bKill(false),
+m_bFromAdjacentPlot(false),
 m_iReplacedBuild(NO_BUILD),
 m_bCivilizationUnique(false),
 m_iUnitsFromBuild(NO_BUILD),
@@ -15684,6 +15685,13 @@ int CvBuildInfo::getRiverFeature() const
 }
 
 // No plot gets more river edges than this from the build (0: no limit)
+// bFromAdjacentPlot (added by this mod): the human player picks the plot, the one of the units or an adjacent one
+// (CvGame::handleAction), and the human workers do not walk onto impassable plots to build it (CvUnit::canEnterImpassablePlot)
+bool CvBuildInfo::isFromAdjacentPlot() const
+{
+	return m_bFromAdjacentPlot;
+}
+
 int CvBuildInfo::getMaxPlotRiverEdges() const
 {
 	return m_iMaxPlotRiverEdges;
@@ -15764,6 +15772,7 @@ bool CvBuildInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(szTextVal, "RiverFeature");
 	m_iRiverFeature = pXML->FindInInfoClass(szTextVal);
 	pXML->GetChildXmlValByName(&m_iMaxPlotRiverEdges, "iMaxPlotRiverEdges");
+	pXML->GetChildXmlValByName(&m_bFromAdjacentPlot, "bFromAdjacentPlot");
 
 	pXML->SetFeatureStruct(&m_paiFeatureTech, &m_paiFeatureTime, &m_paiFeatureProduction, &m_pabFeatureRemove);
 

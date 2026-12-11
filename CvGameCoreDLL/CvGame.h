@@ -81,6 +81,9 @@ public:
 	DllExport bool canHandleAction(int iAction, CvPlot* pPlot = NULL, bool bTestVisible = false, bool bUseCache = false) const;
 	DllExport void setupActionCache() const;
 	DllExport void handleAction(int iAction);
+	// bFromAdjacentPlot of the builds (added by this mod): the plot picked in INTERFACEMODE_PYTHON_PICK_PLOT
+	bool isBuildPickPlot(const CvPlot* pPlot) const;
+	bool handleBuildPlotPicked(CvPlot* pPlot);
 
 	bool canDoControl(ControlTypes eControl) const;
 	void doControl(ControlTypes eControl);

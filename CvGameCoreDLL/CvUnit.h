@@ -285,7 +285,7 @@ public:
 	bool goldenAge();
 
 	bool canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestVisible = false) const;				// Exposed to Python
-	bool build(BuildTypes eBuild);
+	bool build(BuildTypes eBuild, CvPlot* pPlot = NULL);	// pPlot (added by this mod): the plot of the build, NULL for the plot of the unit
 	bool forcedLaborBuild(BuildTypes eBuild);	// added by this mod: bForcedLabor of the promotions
 
 	bool canPromote(PromotionTypes ePromotion, int iLeaderUnitId) const;																												// Exposed to Python 

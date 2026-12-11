@@ -334,6 +334,7 @@
 
 - 2026-12-11。複製元: 検証用施設（トンネル）の建設
 - 前提の志向 `TRAIT_TEST`、`UnitsFromBuild` が農場の建設（前提技術なし）
+- `bFromAdjacentPlot` 1（隣のタイルを選んで作る）
 
 ## `BUILD_TEST_POLDER`（検証用施設（ポルダー）の建設）
 
