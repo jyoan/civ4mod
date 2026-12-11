@@ -382,3 +382,25 @@ VOC の組み文字は AI が崩すので、生成した絵に後から合成す
 | Hideyoshi_Angry | 同じ絵で、眉をつり上げ、口を引き結び、正面をにらむ目にする | 扇・冠・衣などの構図は変えない |
 | BUILD_OVERNIGHT_CASTLE | a small 16th century Japanese field castle on a river bank at dawn, wooden palisade, one white-walled watchtower with a dark tiled roof, morning mist | 西洋の城や大きな天守閣にしない。柵と櫓 1 つが小さくても分かるようにする |
 | PROMOTION_CASTLE_BUILDER | a wooden mallet crossed with a samurai spear in front of a log palisade | 既存の昇進のボタンと同じ縁と色の調子にする |
+
+## L. パチャクティ（未依頼。ハワイ・秀吉の分とまとめて頼む予定。トンネルの分は作ってから足す）
+
+`civ-design` のインカの 2 人目の指導者の分。仕様と作り方は K と同じ。
+
+### 一覧
+
+指導者の一枚絵は `art-src/pachacuti/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/pachacuti/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Pachacuti_Happy.dds / Pachacuti_Angry.dds（指導者の一枚絵、2 枚） | `art-src/pachacuti/handoff/Art/LeaderHeads/Pachacuti/` | ワイナ・カパック | G の国王と同じ形式と手順 |
+| LEADER_PACHACUTI（ボタン） | `Buttons/LeaderHeads/` | ワイナ・カパック | 縦に縮める前の一枚絵から作る |
+| BUILD_ANDENES（アンデネスの建設。施設のボタンにも使う） | `Buttons/Builds/` | 農場の建設 | 共通（ボタン） |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| 指導者の一枚絵 | oil painting portrait of Pachacuti, 15th century Inca emperor in his forties, strong broad face, calm stern eyes, large gold ear spools, royal red fringe (mascapaicha) hanging over the forehead from a braided headband, fine tocapu-patterned tunic in red, gold and black, holding a gold-headed mace, half body, background of fitted Inca stone wall and distant snowy Andes peaks | ワイナ・カパック（BtS の絵）と見分けられるようにする。羽根の大きな冠にしない。額の赤い房飾りが切れないようにする |
+| Pachacuti_Angry | 同じ絵で、眉を寄せ、口を引き結び、正面をにらむ目にする | 構図は変えない |
+| BUILD_ANDENES | Inca agricultural terraces of fitted grey stone walls stepping down a steep green mountain slope, small water channel running between the levels, snowy peak behind | 段が 3〜4 段、小さくても分かるようにする。人や建物は描かない。農場（平地の畑）と見分けられるようにする |

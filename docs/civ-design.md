@@ -116,7 +116,7 @@
 | `StartBias/SeaStart`、`ExplorationRewards` の水のタイル（研究・金・諜報）、`TerrainYieldChanges`・`TerrainTrades` の外洋 | ハワイ |
 | `Borders/bNoPillage`、`Regions/iOverseasMaintenanceModifier`、`CityEffects` の `bOverseas` + `iHappiness` | カメハメハ1世 |
 | 昇進の `Construction`（白兵・火器の道路と砦）、施設の `bEnemyTerritory`・`iHealRateChange`、`PyOnWarDeclared` で期間つきの志向（`iLandMovesChange`） | 豊臣秀吉 |
-| `iOccupationTimeModifier`、`iWorkerSpeedModifier`、`CityFoundedUnits`（労働者） | パチャクティ |
+| `iOccupationTimeModifier`、`iWorkerSpeedModifier`、`CityFoundedUnits`（労働者）、施設の `AdjacentPeakYieldChanges`・`AdjacentPlotYieldChanges`（アンデネス） | パチャクティ |
 | `HealthyCommercePercents`（研究）、`PyOnBuildingBuilt`（`isBuildingClassIn`） | バビロニア |
 | `CivicOptionExtraSlots`（法律） | ハンムラビ |
 | `chooseGreatPeopleByCalendar`（`PyOnBeginTurn`。暦の周期ごとに選んだ偉人。`szTechTrait` で子の志向）、`bLongCountCalendar` | マヤ |
@@ -643,7 +643,8 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 
 - 組織・防衛。志向「タワンティンスーユ」（短縮名「四州」）: 占領した都市の反乱の期間 -50%（ミトマ）、都市を建てるたびに労働者 1 人（占領した都市には付かない）・労働者の作業速度 +50%（ミタ）
 - ワイナ・カパック（道・山・移動・交易網）と分けて、「征服した土地を帝国に組み込み、民を働かせる」建国者にした
-- 固有の施設アンデネス・トンネルと、隣のタイルを選んで作る UI は、この後の段階で足す（`docs/v2-ideas.md` の「パチャクティ」）
+- **アンデネス**（固有の施設。2026-12-11）: 丘陵で、灌漑できるタイルにだけ作れる（隣の農場からの灌漑の連鎖でも可。ユーザーが受け入れた妥協）。食料は農場と同じ（灌漑で +1、生物学で +1）で、灌漑を運ぶ。隣接する山岳 1 つにつき食料 +1。隣接する山岳のタイルにも食料 +1（インカの「アンデスの民」で山岳を働かせられる）。農場はそのまま作れる（農場は丘陵に作れないので、丘陵の食料の施設になる）。社会制度・志向の農場への効果も受ける
+- トンネルと、隣のタイルを選んで作る UI は、この後の段階で足す（`docs/v2-ideas.md` の「パチャクティ」）
 - 画像は仮のもの（絵はワイナ・カパック）
 
 #### 未決定の小さな点
@@ -731,6 +732,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `IMPROVEMENT_OVERNIGHT_CASTLE`・`BUILD_OVERNIGHT_CASTLE`（一夜城） | 要塞とその建設の複製。施設は `ReplacedImprovement`・`bEnemyTerritory`・`iHealRateChange` 10、作業は `iTime` 500・`PrereqOrTraits`（天下人）・`ReplacedBuild`。3D とボタンは要塞のまま |
 | `LEADER_PACHACUTI`（パチャクティ） | インカの 2 人目の指導者（2026-12-11。ワイナ・カパックの複製）。遺産の重み 50（コリカンチャ・マチュ・ピチュ）、近くの相手への戦争の戦力比 120（征服）、都市を焼かない（帝国に組み込む）、好きな社会制度は官僚制（4 つの地方の行政）。フレーバーは生産 5・軍事 3。外交の音楽と、仮の絵はワイナ・カパック。志向は組織・防衛・タワンティンスーユ |
 | `TRAIT_TAWANTINSUYU`（タワンティンスーユ、短縮名「四州」） | パチャクティの志向。`iOccupationTimeModifier` -50、`iWorkerSpeedModifier` 50、`CityFoundedUnits`（`UNITCLASS_WORKER`） |
+| `IMPROVEMENT_ANDENES`・`BUILD_ANDENES`（アンデネス） | 農場とその作業の複製（2026-12-11）。施設は `bHillsMakesValid` 1・`bFreshWaterMakesValid` 0・`bRequiresFlatlands` 0・`TerrainMakesValids` なし（丘陵だけ）、`AdjacentPeakYieldChanges` 食料 1、`ReplacedImprovement` 農場、`AdjacentPlotYieldChanges`（`TERRAIN_PEAK` 食料 1）。作業は `PrereqOrTraits`（タワンティンスーユ）・`UnitsFromBuild`（農場。`ReplacedBuild` なしなので農場も残る）、ホットキーなし。3D とボタンは農場のまま |
 
 ## 確認の記録
 
