@@ -1475,6 +1475,11 @@ void CvUnitAI::AI_workerMove()
 		return;
 	}
 
+	if (AI_tunnelTerritory())
+	{
+		return;
+	}
+
 	if (bCanRoute)
 	{
 		if (AI_routeTerritory(true))
@@ -14330,6 +14335,173 @@ bool CvUnitAI::AI_digRiverTerritory()
 	if (pBestPlot != NULL)
 	{
 		getGroup()->pushMission(MISSION_ROUTE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_BUILD, pBestPlot);
+		getGroup()->pushMission(MISSION_BUILD, eBestBuild, -1, 0, (getGroup()->getLengthMissionQueue() > 0), false, MISSIONAI_BUILD, pBestPlot);
+		return true;
+	}
+
+	return false;
+}
+
+// A plot where the AI may build a tunnel entrance (bTunnel, added by this mod): a peak of its owner next to a passable land
+// plot of the owner, from which the units come in and go out
+static bool isTunnelEntranceSite(const CvPlot* pPlot, PlayerTypes ePlayer)
+{
+	CvPlot* pAdjacentPlot;
+	int iI;
+
+	if (!pPlot->isPeak() || pPlot->getOwnerINLINE() != ePlayer || pPlot->isTunnelEntrance())
+	{
+		return false;
+	}
+
+	for (iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		pAdjacentPlot = plotDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), ((DirectionTypes)iI));
+		if (pAdjacentPlot != NULL && !pAdjacentPlot->isWater() && !pAdjacentPlot->isImpassable() && pAdjacentPlot->getOwnerINLINE() == ePlayer)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+// Returns true if a mission was pushed...
+// bTunnel of the improvements (added by this mod): the worker builds the entrance that opens a mountain range, two entrances at
+// least 3 plots apart. On a range with one entrance (of any player) the site farthest from it; on a range without any the
+// site that has another site farthest from it (the second worker builds that one). Ranges with two entrances get no more.
+// The value is the distance between the entrances, divided by the path turns
+bool CvUnitAI::AI_tunnelTerritory()
+{
+	PROFILE_FUNC();
+
+	static const int MIN_TUNNEL_DISTANCE = 3;
+
+	std::vector<BuildTypes> aeBuilds;
+	std::vector<CvPlot*> apSites;
+	std::vector<CvPlot*> apEntrances;
+	CvPlot* pLoopPlot;
+	CvPlot* pOtherPlot;
+	CvPlot* pBestPlot;
+	BuildTypes eBestBuild;
+	int iRange;
+	int iBestValue;
+	int iValue;
+	int iDistance;
+	int iPathTurns;
+	int iI;
+	unsigned int uiJ;
+	unsigned int uiK;
+
+	for (iI = 0; iI < GC.getNumBuildInfos(); iI++)
+	{
+		const CvBuildInfo& kBuild = GC.getBuildInfo((BuildTypes)iI);
+		if (kBuild.getImprovement() != NO_IMPROVEMENT && GC.getImprovementInfo((ImprovementTypes)kBuild.getImprovement()).isTunnel() && hasBuild((BuildTypes)iI) &&
+			(kBuild.getTechPrereq() == NO_TECH || GET_TEAM(getTeam()).isHasTech((TechTypes)kBuild.getTechPrereq())) && GET_PLAYER(getOwnerINLINE()).hasPrereqOrTrait(kBuild.getPrereqOrTraitsVector()))
+		{
+			aeBuilds.push_back((BuildTypes)iI);
+		}
+	}
+
+	if (aeBuilds.empty())
+	{
+		return false;
+	}
+
+	CvMap& kMap = GC.getMapINLINE();
+
+	for (iI = 0; iI < kMap.numPlotsINLINE(); iI++)
+	{
+		pLoopPlot = kMap.plotByIndexINLINE(iI);
+
+		if (!pLoopPlot->isPeak() || pLoopPlot->getPeakRangeTunnels() >= 2)
+		{
+			continue;
+		}
+
+		if (pLoopPlot->isTunnelEntrance())
+		{
+			apEntrances.push_back(pLoopPlot);
+		}
+		else if (isTunnelEntranceSite(pLoopPlot, getOwnerINLINE()))
+		{
+			apSites.push_back(pLoopPlot);
+		}
+	}
+
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	iBestValue = 0;
+	pBestPlot = NULL;
+	eBestBuild = NO_BUILD;
+
+	for (uiJ = 0; uiJ < apSites.size(); uiJ++)
+	{
+		pLoopPlot = apSites[uiJ];
+		iRange = kMap.getPlotPeakRange(kMap.plotNumINLINE(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()));
+
+		// The distance to the entrance of the range, or to the farthest other site
+		iDistance = 0;
+		if (pLoopPlot->getPeakRangeTunnels() == 1)
+		{
+			for (uiK = 0; uiK < apEntrances.size(); uiK++)
+			{
+				pOtherPlot = apEntrances[uiK];
+				if (kMap.getPlotPeakRange(kMap.plotNumINLINE(pOtherPlot->getX_INLINE(), pOtherPlot->getY_INLINE())) == iRange)
+				{
+					iDistance = plotDistance(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), pOtherPlot->getX_INLINE(), pOtherPlot->getY_INLINE());
+				}
+			}
+		}
+		else
+		{
+			for (uiK = 0; uiK < apSites.size(); uiK++)
+			{
+				pOtherPlot = apSites[uiK];
+				if (pOtherPlot != pLoopPlot && kMap.getPlotPeakRange(kMap.plotNumINLINE(pOtherPlot->getX_INLINE(), pOtherPlot->getY_INLINE())) == iRange)
+				{
+					iDistance = std::max(iDistance, plotDistance(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), pOtherPlot->getX_INLINE(), pOtherPlot->getY_INLINE()));
+				}
+			}
+		}
+
+		if (iDistance < MIN_TUNNEL_DISTANCE)
+		{
+			continue;
+		}
+
+		if (!AI_plotValid(pLoopPlot) || pLoopPlot->isVisibleEnemyUnit(this) || kOwner.AI_plotTargetMissionAIs(pLoopPlot, MISSIONAI_BUILD, getGroup()) > 0)
+		{
+			continue;
+		}
+
+		for (uiK = 0; uiK < aeBuilds.size(); uiK++)
+		{
+			if (!canBuild(pLoopPlot, aeBuilds[uiK]))
+			{
+				continue;
+			}
+
+			if (generatePath(pLoopPlot, 0, true, &iPathTurns))
+			{
+				iValue = (iDistance * 1000) / (iPathTurns + 1);
+
+				if (iValue > iBestValue)
+				{
+					iBestValue = iValue;
+					pBestPlot = pLoopPlot;
+					eBestBuild = aeBuilds[uiK];
+				}
+			}
+			break;
+		}
+	}
+
+	if (pBestPlot != NULL)
+	{
+		if (!atPlot(pBestPlot))
+		{
+			getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_BUILD, pBestPlot);
+		}
 		getGroup()->pushMission(MISSION_BUILD, eBestBuild, -1, 0, (getGroup()->getLengthMissionQueue() > 0), false, MISSIONAI_BUILD, pBestPlot);
 		return true;
 	}

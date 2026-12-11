@@ -117,7 +117,7 @@
 - 入口ができる・なくなると、全プレイヤーの交易網（`CvPlayer::updatePlotGroups`）と経路のキャッシュを作り直す（`CvPlot::updateTunnels`）。
 - 中で移動が止まったユニット（出口の外に敵が現れたときなど）は、そこにとどまり、次のターンに山脈の中を通って入口から出られる。部隊を近くに移すとき（`jumpToNearestValidPlot`）は、トンネルの中のタイルを選ばない。
 - 説明文は施設の説明とペディアに 1 行（`TXT_KEY_IMPROVEMENT_TUNNEL`）。山岳のタイルの説明に、その山脈の入口の数（`TXT_KEY_PLOT_TUNNEL_ENTRANCES`・`TXT_KEY_PLOT_TUNNEL_ONE_ENTRANCE`）。
-- AI の労働者は入口を作らない（産出がないため。作らせるコードは後で足す）。AI のユニットはトンネルを経路探索で使う。
+- AI の労働者は、入口が 2 つ未満の山脈に入口を作る（`CvUnitAI::AI_tunnelTerritory`。自国の山で、隣に自国の通れる陸地がある所。既存の入口や他の候補から 3 タイル以上離れた所を選び、遠いほど高く評価する）。AI のユニットはトンネルを経路探索で使う。
 - キャッシュの形式: `CvImprovementInfo` `uiFlag=12`
 
 ### `BuildInfo/bFromAdjacentPlot`
