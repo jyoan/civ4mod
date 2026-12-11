@@ -264,6 +264,11 @@ public:
 	int getPlotRegion(int iPlotIndex) const;
 	bool isRegionNewWorld(int iRegion) const;														// Exposed to Python
 
+	// Mountain ranges for the tunnels (bTunnel of the improvements, added by this mod). See calculatePeakRanges
+	int getPlotPeakRange(int iPlotIndex) const;
+	int getPeakRangeTunnels(int iRange) const;
+	void setPeakRangesDirty();
+
 	void resetPathDistance();																		// Exposed to Python
 	int calculatePathDistance(CvPlot *pSource, CvPlot *pDest);	// Exposed to Python
 
@@ -298,8 +303,15 @@ protected:
 	std::vector<int> m_aiPlotRegion;	// region of each plot, -1 for deep water and impassable water
 	std::vector<bool> m_abRegionNewWorld;	// one entry per region
 
+	// Mountain ranges (added by this mod), not saved: computed again from the map when needed
+	bool m_bPeakRangesCalculated;
+	std::vector<int> m_aiPlotPeakRange;	// range of each plot, -1 for plots that are no peaks
+	std::vector<int> m_aiPeakRangeTunnels;	// tunnel entrances of each range
+
 	void calculateAreas();
 	void ensureRegions() const;
+	void calculatePeakRanges();
+	void ensurePeakRanges() const;
 
 };
 

@@ -198,6 +198,11 @@ void CvMap::reset(CvMapInitData* pInitInfo)
 	m_aiPlotRegion.clear();
 	m_abRegionNewWorld.clear();
 
+	// Mountain ranges (added by this mod)
+	m_bPeakRangesCalculated = false;
+	m_aiPlotPeakRange.clear();
+	m_aiPeakRangeTunnels.clear();
+
 	//
 	// set wrapping
 	//
@@ -1484,6 +1489,100 @@ bool CvMap::isRegionNewWorld(int iRegion) const
 		return false;
 	}
 	return m_abRegionNewWorld[iRegion];
+}
+
+// Mountain ranges for the tunnels (added by this mod): the peaks joined to each other in the 8 directions, and the number of
+// tunnel entrances (improvements with bTunnel) on each range. Not saved: the map and the improvements are, so every computer
+// gets the same ranges. Computed again after a peak or a tunnel entrance changes (setPeakRangesDirty)
+void CvMap::calculatePeakRanges()
+{
+	std::vector<int> aiStack;
+	CvPlot* pPlot;
+	CvPlot* pAdjacentPlot;
+	int iNumPlots = numPlotsINLINE();
+	int iRange;
+	int iIndex;
+	int iAdjacentIndex;
+	int iI;
+	int iJ;
+
+	m_aiPlotPeakRange.assign(iNumPlots, -1);
+	m_aiPeakRangeTunnels.clear();
+
+	for (iI = 0; iI < iNumPlots; iI++)
+	{
+		pPlot = plotByIndexINLINE(iI);
+		if (!pPlot->isPeak() || m_aiPlotPeakRange[iI] != -1)
+		{
+			continue;
+		}
+
+		iRange = (int)m_aiPeakRangeTunnels.size();
+		m_aiPeakRangeTunnels.push_back(0);
+		m_aiPlotPeakRange[iI] = iRange;
+		aiStack.push_back(iI);
+
+		while (!aiStack.empty())
+		{
+			iIndex = aiStack.back();
+			aiStack.pop_back();
+			pPlot = plotByIndexINLINE(iIndex);
+
+			if (pPlot->isTunnelEntrance())
+			{
+				m_aiPeakRangeTunnels[iRange]++;
+			}
+
+			for (iJ = 0; iJ < NUM_DIRECTION_TYPES; iJ++)
+			{
+				pAdjacentPlot = plotDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), ((DirectionTypes)iJ));
+				if (pAdjacentPlot != NULL && pAdjacentPlot->isPeak())
+				{
+					iAdjacentIndex = plotNumINLINE(pAdjacentPlot->getX_INLINE(), pAdjacentPlot->getY_INLINE());
+					if (m_aiPlotPeakRange[iAdjacentIndex] == -1)
+					{
+						m_aiPlotPeakRange[iAdjacentIndex] = iRange;
+						aiStack.push_back(iAdjacentIndex);
+					}
+				}
+			}
+		}
+	}
+
+	m_bPeakRangesCalculated = true;
+}
+
+void CvMap::ensurePeakRanges() const
+{
+	if (!m_bPeakRangesCalculated)
+	{
+		const_cast<CvMap*>(this)->calculatePeakRanges();
+	}
+}
+
+int CvMap::getPlotPeakRange(int iPlotIndex) const
+{
+	ensurePeakRanges();
+	if (iPlotIndex < 0 || iPlotIndex >= (int)m_aiPlotPeakRange.size())
+	{
+		return -1;
+	}
+	return m_aiPlotPeakRange[iPlotIndex];
+}
+
+int CvMap::getPeakRangeTunnels(int iRange) const
+{
+	ensurePeakRanges();
+	if (iRange < 0 || iRange >= (int)m_aiPeakRangeTunnels.size())
+	{
+		return 0;
+	}
+	return m_aiPeakRangeTunnels[iRange];
+}
+
+void CvMap::setPeakRangesDirty()
+{
+	m_bPeakRangesCalculated = false;
 }
 
 

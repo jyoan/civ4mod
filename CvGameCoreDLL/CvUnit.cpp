@@ -4899,7 +4899,8 @@ bool CvUnit::jumpToNearestValidPlot()
 	{
 		pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iI);
 
-		if (pLoopPlot->isValidDomainForLocation(*this))
+		// Not inside a tunnel (added by this mod)
+		if (pLoopPlot->isValidDomainForLocation(*this) && !isTunnelOnlyPlot(pLoopPlot))
 		{
 			if (canMoveInto(pLoopPlot))
 			{
@@ -11991,9 +11992,16 @@ bool CvUnit::isNoDamagePenalty() const
 	return (m_iNoDamagePenaltyCount > 0 && getDomainType() != DOMAIN_AIR);
 }
 
-bool CvUnit::canEnterImpassablePlot(const CvPlot* pPlot) const
+// bTunnel: false to leave out the tunnels (isTunnelOnlyPlot)
+bool CvUnit::canEnterImpassablePlot(const CvPlot* pPlot, bool bTunnel) const
 {
 	int iI;
+
+	// Through a tunnel (added by this mod)
+	if (bTunnel && canUseTunnel(pPlot))
+	{
+		return true;
+	}
 
 	// bMakesPassable of the improvement, on impassable and water plots, and the workers that can build it there and could not
 	// get there otherwise (added by this mod). On water only from land or the plot they are on, or a worker of a civilization
@@ -12009,7 +12017,8 @@ bool CvUnit::canEnterImpassablePlot(const CvPlot* pPlot) const
 		{
 			for (iI = 0; iI < GC.getNumBuildInfos(); iI++)
 			{
-				if (hasBuild((BuildTypes)iI) && GC.getBuildInfo((BuildTypes)iI).getImprovement() != NO_IMPROVEMENT && GC.getImprovementInfo((ImprovementTypes)GC.getBuildInfo((BuildTypes)iI).getImprovement()).isMakesPassable())
+				// bTunnel too (added by this mod): the entrance is built on the peak
+				if (hasBuild((BuildTypes)iI) && GC.getBuildInfo((BuildTypes)iI).getImprovement() != NO_IMPROVEMENT && (GC.getImprovementInfo((ImprovementTypes)GC.getBuildInfo((BuildTypes)iI).getImprovement()).isMakesPassable() || GC.getImprovementInfo((ImprovementTypes)GC.getBuildInfo((BuildTypes)iI).getImprovement()).isTunnel()))
 				{
 					if (GET_PLAYER(getOwnerINLINE()).canBuild(pPlot, (BuildTypes)iI))
 					{
@@ -12021,6 +12030,25 @@ bool CvUnit::canEnterImpassablePlot(const CvPlot* pPlot) const
 	}
 
 	return (getImpassablePlotPassageDamage(pPlot) >= 0);
+}
+
+// A tunnel (bTunnel of the improvements, added by this mod): a land unit goes through the peaks of a range with two entrances
+// or more, as on a road: not in the territory of an enemy at war, unless it can use enemy roads (CvPlot::getUnitRouteType)
+bool CvUnit::canUseTunnel(const CvPlot* pPlot) const
+{
+	if (getDomainType() != DOMAIN_LAND || !pPlot->isTunnelActive())
+	{
+		return false;
+	}
+
+	return (!isEnemy(pPlot->getTeam(), pPlot) || isEnemyRoute());
+}
+
+// A plot that the unit can enter only through the tunnel (added by this mod): it cannot stop there (pathDestValid) and goes in
+// and out of the range only at an entrance (pathValid)
+bool CvUnit::isTunnelOnlyPlot(const CvPlot* pPlot) const
+{
+	return (pPlot->isImpassable() && canUseTunnel(pPlot) && !canMoveImpassable() && !canEnterImpassablePlot(pPlot, false));
 }
 
 bool CvUnit::canMoveImpassable() const

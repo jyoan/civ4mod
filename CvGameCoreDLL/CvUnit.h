@@ -447,7 +447,9 @@ public:
 	int getEncirclementPercent(const CvPlot* pCenter, const CvPlot* pFront, int* piSide = NULL, int* piRear = NULL) const;	// added by this mod: Encirclement of the promotions. Exposed to Python
 	void doFeatureSpreads();	// added by this mod: FeatureSpreads of the promotions
 	bool isHiddenNationality() const;	// added by this mod: bHiddenNationality of the unit or of its promotions. Exposed to Python
-	bool canEnterImpassablePlot(const CvPlot* pPlot) const;	// added by this mod
+	bool canEnterImpassablePlot(const CvPlot* pPlot, bool bTunnel = true) const;	// added by this mod
+	bool canUseTunnel(const CvPlot* pPlot) const;	// added by this mod: bTunnel of the improvements
+	bool isTunnelOnlyPlot(const CvPlot* pPlot) const;	// added by this mod: passable only through the tunnel
 	bool canMoveImpassable() const;																										// Exposed to Python
 	bool canMoveAllTerrain() const;																										// Exposed to Python
 	bool flatMovementCost() const;																										// Exposed to Python

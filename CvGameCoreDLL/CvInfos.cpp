@@ -16202,6 +16202,7 @@ m_iImprovementUpgrade(NO_IMPROVEMENT),
 m_iReplacedImprovement(NO_IMPROVEMENT),
 m_bMakesPassable(false),
 m_bEnemyTerritory(false),
+m_bTunnel(false),
 m_iPassageMoveCost(0),
 m_iUniqueChance(0),
 m_bImpassable(false),
@@ -16370,6 +16371,12 @@ bool CvImprovementInfo::isMakesPassable() const
 bool CvImprovementInfo::isEnemyTerritory() const
 {
 	return m_bEnemyTerritory;
+}
+
+// bTunnel (added by this mod): an entrance of a tunnel through the mountain range (CvPlot::isTunnelActive)
+bool CvImprovementInfo::isTunnel() const
+{
+	return m_bTunnel;
 }
 
 int CvImprovementInfo::getPassageMoveCost() const
@@ -17236,13 +17243,20 @@ void CvImprovementInfo::read(FDataStreamBase* stream)
 	{
 		readIntTable(stream, m_aaiAdjacentPlotYieldChange, NUM_YIELD_TYPES);
 	}
+
+	// uiFlag < 12: cache written before bTunnel existed
+	m_bTunnel = false;
+	if (uiFlag > 11)
+	{
+		stream->Read(&m_bTunnel);
+	}
 }
 
 void CvImprovementInfo::write(FDataStreamBase* stream)
 {
 	CvInfoBase::write(stream);
 
-	uint uiFlag=11;	// 11: AdjacentPlotYieldChanges, 10: bEnemyTerritory, 9: Transform, 8: PrereqOrTraits, 1: AdjacentPeakYieldChanges, 2: ReplacedImprovement, 3: bMakesPassable, iPassageMoveCost, 4: iUniqueChance, bImpassable, 5: adjacent yields, iUniqueRange, iMaxPerCity, iMaxPerPlayer, 6: iRange, iHealRateChange, iRangeDefenseModifier, iPlotVisibilityChange, 7: iCulture, iCultureRange (added by this mod)
+	uint uiFlag=12;	// 12: bTunnel, 11: AdjacentPlotYieldChanges, 10: bEnemyTerritory, 9: Transform, 8: PrereqOrTraits, 1: AdjacentPeakYieldChanges, 2: ReplacedImprovement, 3: bMakesPassable, iPassageMoveCost, 4: iUniqueChance, bImpassable, 5: adjacent yields, iUniqueRange, iMaxPerCity, iMaxPerPlayer, 6: iRange, iHealRateChange, iRangeDefenseModifier, iPlotVisibilityChange, 7: iCulture, iCultureRange (added by this mod)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iAdvancedStartCost);
@@ -17330,6 +17344,7 @@ void CvImprovementInfo::write(FDataStreamBase* stream)
 	writeTransformChanges(stream, m_aTransformFeatureChanges);
 	stream->Write(m_bEnemyTerritory);
 	writeIntTable(stream, m_aaiAdjacentPlotYieldChange, NUM_YIELD_TYPES);
+	stream->Write(m_bTunnel);
 }
 bool CvImprovementInfo::read(CvXMLLoadUtility* pXML)
 {
@@ -17570,6 +17585,7 @@ bool CvImprovementInfo::readPass2(CvXMLLoadUtility* pXML)
 	m_iReplacedImprovement = pXML->FindInInfoClass(szTextVal);
 	pXML->GetChildXmlValByName(&m_bMakesPassable, "bMakesPassable");
 	pXML->GetChildXmlValByName(&m_bEnemyTerritory, "bEnemyTerritory");
+	pXML->GetChildXmlValByName(&m_bTunnel, "bTunnel");
 	pXML->GetChildXmlValByName(&m_iPassageMoveCost, "iPassageMoveCost");
 	pXML->GetChildXmlValByName(&m_iUniqueChance, "iUniqueChance");
 	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);

@@ -3057,8 +3057,8 @@ bool CvPlot::canHaveImprovement(ImprovementTypes eImprovement, TeamTypes eTeam, 
 		return false;
 	}
 
-	// bMakesPassable is for such plots, and iUniqueChance can place a landmark on them (changed by this mod)
-	if (isImpassable() && !GC.getImprovementInfo(eImprovement).isMakesPassable() && GC.getImprovementInfo(eImprovement).getUniqueChance() == 0)
+	// bMakesPassable and bTunnel are for such plots, and iUniqueChance can place a landmark on them (changed by this mod)
+	if (isImpassable() && !GC.getImprovementInfo(eImprovement).isMakesPassable() && !GC.getImprovementInfo(eImprovement).isTunnel() && GC.getImprovementInfo(eImprovement).getUniqueChance() == 0)
 	{
 		return false;
 	}
@@ -3112,7 +3112,7 @@ bool CvPlot::canHaveImprovement(ImprovementTypes eImprovement, TeamTypes eTeam, 
 	}
 
 	// TERRAIN_PEAK stands for peak plots, which have another terrain under the peak (added by this mod). Only bMakesPassable
-	// improvements get here on such plots
+	// and bTunnel improvements get here on such plots
 	if (GC.getImprovementInfo(eImprovement).getTerrainMakesValid(isPeak() ? (TerrainTypes)GC.getInfoTypeForString("TERRAIN_PEAK", true) : getTerrainType()))
 	{
 		bValid = true;
@@ -3745,6 +3745,13 @@ int CvPlot::movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot) const
 	}
 
 	FAssert(pUnit->getDomainType() != DOMAIN_IMMOBILE);
+
+	// Through a tunnel (bTunnel of the improvements, added by this mod): from peak to peak of a range with two entrances, no
+	// moves (the least cost). Entering an entrance and leaving the range cost as usual
+	if (pUnit->canUseTunnel(this) && pUnit->canUseTunnel(pFromPlot))
+	{
+		return 1;
+	}
 
 	if (pUnit->ignoreTerrainCost())
 	{
@@ -4652,6 +4659,13 @@ bool CvPlot::isNetworkRoute(TeamTypes eTeam) const
 		return true;
 	}
 
+	// The peaks of a range with tunnels count as routes (bTunnel, added by this mod). Joined to other plots only at the
+	// entrances (isTradeNetworkConnected)
+	if (isTunnelActive())
+	{
+		return true;
+	}
+
 	return (eTeam != NO_TEAM && getTeam() == eTeam && getFeatureRouteType() != NO_ROUTE);
 }
 
@@ -4680,8 +4694,9 @@ static bool isPlotShapeTerrainTrade(const CvPlot* pPlot, TeamTypes eTeam)
 
 bool CvPlot::isTradeNetworkImpassable(TeamTypes eTeam) const
 {
-	// isImprovementPassable added by this mod; and a peak whose TERRAIN_PEAK connects the trade network (traits, added by this mod)
-	return (isImpassable() && !isImprovementPassable() && !isRiverNetwork(eTeam) && !(isPeak() && isPlotShapeTerrainTrade(this, eTeam)));
+	// isImprovementPassable added by this mod; and a peak whose TERRAIN_PEAK connects the trade network (traits, added by this
+	// mod), or that has tunnels (bTunnel, added by this mod)
+	return (isImpassable() && !isImprovementPassable() && !isRiverNetwork(eTeam) && !(isPeak() && isPlotShapeTerrainTrade(this, eTeam)) && !isTunnelActive());
 }
 
 bool CvPlot::isRiverNetwork(TeamTypes eTeam) const
@@ -4807,10 +4822,11 @@ bool CvPlot::isTradeNetworkConnected(const CvPlot* pPlot, TeamTypes eTeam) const
 		}
 	}
 
-	// Features that count as routes too (FeatureRoutes, added by this mod)
+	// Features that count as routes too (FeatureRoutes, added by this mod). The peaks with tunnels join other plots only at
+	// the entrances (isTunnelStep, added by this mod)
 	if (isNetworkRoute(eTeam))
 	{
-		if (pPlot->isNetworkRoute(eTeam))
+		if (pPlot->isNetworkRoute(eTeam) && isTunnelStep(pPlot))
 		{
 			return true;
 		}
@@ -4910,6 +4926,71 @@ bool CvPlot::isValidDomainForAction(const CvUnit& unit) const
 bool CvPlot::isImprovementPassable() const
 {
 	return (getImprovementType() != NO_IMPROVEMENT && GC.getImprovementInfo(getImprovementType()).isMakesPassable());
+}
+
+// Tunnels through the mountain ranges (bTunnel of the improvements, added by this mod). A range is the peaks joined to each
+// other (CvMap::calculatePeakRanges). With two entrances or more, its peaks are passable for the land units that can use the
+// tunnel there (CvUnit::canUseTunnel: as roads, not in the territory of an enemy at war without isEnemyRoute), at the least
+// cost, but they cannot stop there; they count as routes for the trade network. Units and the trade network go between the
+// range and the other plots only at an entrance.
+bool CvPlot::isTunnelEntrance() const
+{
+	return (isPeak() && getImprovementType() != NO_IMPROVEMENT && GC.getImprovementInfo(getImprovementType()).isTunnel());
+}
+
+int CvPlot::getPeakRangeTunnels() const
+{
+	if (!isPeak())
+	{
+		return 0;
+	}
+
+	return GC.getMapINLINE().getPeakRangeTunnels(GC.getMapINLINE().getPlotPeakRange(GC.getMapINLINE().plotNumINLINE(getX_INLINE(), getY_INLINE())));
+}
+
+bool CvPlot::isTunnelActive() const
+{
+	return (isPeak() && getPeakRangeTunnels() >= 2);
+}
+
+// A step between this plot and the adjacent pToPlot, for the units that go through the tunnel and for the trade network:
+// within a range, or at an entrance
+bool CvPlot::isTunnelStep(const CvPlot* pToPlot) const
+{
+	bool bFrom = isTunnelActive();
+	bool bTo = pToPlot->isTunnelActive();
+
+	if (bFrom == bTo)
+	{
+		return true;	// both in the range (adjacent peaks are in the same one), or neither
+	}
+
+	return (bFrom ? isTunnelEntrance() : pToPlot->isTunnelEntrance());
+}
+
+// After a tunnel entrance or a peak changes: the ranges, the trade network of every player and the paths
+void CvPlot::updateTunnels()
+{
+	int iI;
+
+	GC.getMapINLINE().setPeakRangesDirty();
+
+	// Building the map: the plot groups and the paths come later
+	if (!GC.getGameINLINE().isFinalInitialized())
+	{
+		return;
+	}
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive())
+		{
+			GET_PLAYER((PlayerTypes)iI).updatePlotGroups();
+		}
+	}
+
+	gDLL->getFAStarIFace()->ForceReset(&GC.getPathFinder());
+	gDLL->getFAStarIFace()->ForceReset(&GC.getInterfacePathFinder());
 }
 
 
@@ -6005,7 +6086,15 @@ void CvPlot::setPlotType(PlotTypes eNewValue, bool bRecalculate, bool bRebuildGr
 
 		updateSeeFromSight(false, true);
 
+		// The mountain ranges of the tunnels (added by this mod)
+		bool bPeakChange = ((getPlotType() == PLOT_PEAK) != (eNewValue == PLOT_PEAK));
+
 		m_ePlotType = eNewValue;
+
+		if (bPeakChange)
+		{
+			updateTunnels();
+		}
 
 		updateYield();
 		updatePlotGroup();
@@ -6619,6 +6708,12 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue)
 		// The improvements around that count this one (AdjacentImprovementYieldChanges, added by this mod)
 		updateAdjacentImprovementYields();
 		updateAdjacentPlotYields(eOldImprovement);	// AdjacentPlotYieldChanges (added by this mod)
+
+		// Tunnel entrances (bTunnel, added by this mod)
+		if ((eOldImprovement != NO_IMPROVEMENT && GC.getImprovementInfo(eOldImprovement).isTunnel()) || (eNewValue != NO_IMPROVEMENT && GC.getImprovementInfo(eNewValue).isTunnel()))
+		{
+			updateTunnels();
+		}
 
 		// isTradeNetworkImpassable depends on it (added by this mod)
 		if ((eOldImprovement != NO_IMPROVEMENT && GC.getImprovementInfo(eOldImprovement).isMakesPassable()) || isImprovementPassable())

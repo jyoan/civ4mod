@@ -1274,6 +1274,31 @@ int changeIrrigated(FAStarNode* parent, FAStarNode* node, int data, const void* 
 }
 
 
+// Tunnels (bTunnel of the improvements, added by this mod): a unit of the group that goes through the tunnel there
+static bool isGroupTunnelOnlyPlot(CvSelectionGroup* pSelectionGroup, const CvPlot* pPlot)
+{
+	CLLNode<IDInfo>* pUnitNode = pSelectionGroup->headUnitNode();
+	CvUnit* pLoopUnit;
+
+	if (!pPlot->isTunnelActive())
+	{
+		return false;
+	}
+
+	while (pUnitNode != NULL)
+	{
+		pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pSelectionGroup->nextUnitNode(pUnitNode);
+
+		if (pLoopUnit->isTunnelOnlyPlot(pPlot))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
 int pathDestValid(int iToX, int iToY, const void* pointer, FAStar* finder)
 {
 	PROFILE_FUNC();
@@ -1298,6 +1323,12 @@ int pathDestValid(int iToX, int iToY, const void* pointer, FAStar* finder)
 	}
 
 	if (pSelectionGroup->getDomainType() == DOMAIN_IMMOBILE)
+	{
+		return FALSE;
+	}
+
+	// No stop inside a tunnel (added by this mod)
+	if (isGroupTunnelOnlyPlot(pSelectionGroup, pToPlot))
 	{
 		return FALSE;
 	}
@@ -1571,6 +1602,15 @@ int pathValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointe
 			{
 				return FALSE;
 			}
+		}
+	}
+
+	// In and out of a tunnel only at an entrance (added by this mod)
+	if (!pFromPlot->isTunnelStep(pToPlot))
+	{
+		if (isGroupTunnelOnlyPlot(pSelectionGroup, pFromPlot) || isGroupTunnelOnlyPlot(pSelectionGroup, pToPlot))
+		{
+			return FALSE;
 		}
 	}
 

@@ -3614,6 +3614,7 @@ public:
 	int getTransformFeatureChangeTo(int i) const;	// Exposed to Python
 	bool isMakesPassable() const;					// Exposed to Python: bMakesPassable (added by this mod)
 	bool isEnemyTerritory() const;					// Exposed to Python: bEnemyTerritory (added by this mod)
+	bool isTunnel() const;					// Exposed to Python: bTunnel (added by this mod)
 	int getPassageMoveCost() const;				// Exposed to Python: iPassageMoveCost (added by this mod)
 	int getReplacedImprovement() const;				// Exposed to Python: ReplacedImprovement (added by this mod)
 	void setImprovementUpgrade(int i);
@@ -3700,6 +3701,7 @@ protected:
 	int m_iReplacedImprovement;
 	bool m_bMakesPassable;
 	bool m_bEnemyTerritory;	// added by this mod
+	bool m_bTunnel;	// added by this mod
 	int m_iPassageMoveCost;
 	int m_iUniqueChance;
 	std::vector<int> m_aiPrereqOrTraits;	// added by this mod
