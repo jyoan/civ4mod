@@ -186,6 +186,7 @@ public:
 	void parseTraitUnitAndCityEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
 	void parseTraitRevealAndStartEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
 	void parseTraitBuildingEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod: BuildingEffects
+	void parseTraitSpaceship(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod: Spaceship
 	void parseTraitCivicRuleEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod: CivicRules
 	void parseTraitAbilityEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod: Abilities
 	void parseTraitExplorationRewards(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod

@@ -106,10 +106,11 @@ Tags this mod adds to `TraitInfo` in `CIV4TraitInfos.xml` (the schema is `CIV4Ci
 | `bAllowsNukes` | boolean | Nuclear weapons can be used. It applies to all players as for buildings and projects, and does not go back if the trait is lost later. The technology of the nuclear unit is still needed. |
 | `bNukeImmuneBuildings` | boolean | In the cities of this player that are hit by a nuclear attack, buildings are not destroyed (the building tag `bNukeImmune` for the whole city). Units and population are still affected. |
 | `GlobalSeaPlotYieldChanges` | `<iYield>` list | Yield of the sea tiles of all cities (food, production, commerce). |
+| `iGlobalSpaceProductionModifier` | int (%) | In all cities, a modifier added to the production of spaceship parts (projects with `bSpaceship`). It shows in the production help of a city. |
 
 - The values for each city (the unhappiness from hurrying, air units, airlifts) are summed each time, so they apply also to cities that you build after you get the trait, and when you lose it.
 - If the limit of air units goes down, units over the limit are not forced out. The turns left of the unhappiness from hurrying are not adjusted when the trait is gained or lost.
-- Python: `CvTraitInfo.getAnarchyModifier()`, `getHurryAngerModifier()`, `getAirUnitCapacity()`, `getAirlift()`, `isAllowsNukes()`, `isNukeImmuneBuildings()`, `getGlobalSeaPlotYieldChange(i)`.
+- Python: `CvTraitInfo.getAnarchyModifier()`, `getHurryAngerModifier()`, `getAirUnitCapacity()`, `getAirlift()`, `isAllowsNukes()`, `isNukeImmuneBuildings()`, `getGlobalSeaPlotYieldChange(i)`, `getGlobalSpaceProductionModifier()`.
 
 ```xml
 <BuildingEffects>
@@ -120,6 +121,28 @@ Tags this mod adds to `TraitInfo` in `CIV4TraitInfos.xml` (the schema is `CIV4Ci
 		<iYield>1</iYield>
 	</GlobalSeaPlotYieldChanges>
 </BuildingEffects>
+```
+
+### TraitInfo/Spaceship
+
+- A node for the launch of a spaceship (a victory that you get by completing the parts as projects, launching, and arriving). All the tags are optional. The values of the traits are summed, also over the living players of the same team. The modifier of the production of the parts is `iGlobalSpaceProductionModifier` of `BuildingEffects` above.
+
+| Tag | Value | Meaning |
+|---|---|---|
+| `iLaunchDelayPercent` | int (%) | Change of the turns from the launch to the arrival (the victory). -50 is half, +50 is one and a half times. |
+| `iLaunchSuccessChange` | int | Added to the success rate of the roll at the arrival (percentage points). The rate is at most 100%. A negative value lowers it. |
+
+- Turns to arrive: multiplied with the result of the base calculation (the `VictoryDelayTurns` of the victory, times the game speed and the delay for missing engines and thrusters). It never gets below 10% of the base, and is at least 1 turn. A victory with 0 turns stays 0. It is fixed at the moment of the launch, and losing the trait afterwards does not change it. It shows in the estimated date of the launch confirmation and in the turns of the spaceship screen.
+- Success rate: added to the base calculation (100% minus `iSuccessRate` for each missing casing and so on). Below the minimum number of parts it stays 0%. The roll is made once at the arrival, with the traits of the team at that time. It shows in the "success" of the spaceship screen.
+- The AI uses the same calculation to decide the launch, so it launches with missing parts if the success rate is enough.
+- The text shows a line for each.
+- Python: `CvTraitInfo.getLaunchDelayPercent()`, `getLaunchSuccessChange()`.
+
+```xml
+<Spaceship>
+	<iLaunchDelayPercent>-25</iLaunchDelayPercent>
+	<iLaunchSuccessChange>20</iLaunchSuccessChange>
+</Spaceship>
 ```
 
 ## Technology and research

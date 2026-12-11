@@ -1066,6 +1066,7 @@
 	<ElementType name="GlobalSeaPlotYieldChanges" content="eltOnly">
 		<element type="iYield" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="iGlobalSpaceProductionModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="BuildingEffects" content="eltOnly">
 		<element type="iAnarchyModifier" minOccurs="0"/>
 		<element type="iHurryAngerModifier" minOccurs="0"/>
@@ -1074,6 +1075,14 @@
 		<element type="bAllowsNukes" minOccurs="0"/>
 		<element type="bNukeImmuneBuildings" minOccurs="0"/>
 		<element type="GlobalSeaPlotYieldChanges" minOccurs="0"/>
+		<element type="iGlobalSpaceProductionModifier" minOccurs="0"/>
+	</ElementType>
+	<!-- Trait tags: Spaceship (the launch of a victory with projects) -->
+	<ElementType name="iLaunchDelayPercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iLaunchSuccessChange" content="textOnly" dt:type="int"/>
+	<ElementType name="Spaceship" content="eltOnly">
+		<element type="iLaunchDelayPercent" minOccurs="0"/>
+		<element type="iLaunchSuccessChange" minOccurs="0"/>
 	</ElementType>
 	<!-- Trait tags: Units, experience and promotions -->
 	<ElementType name="iUnitCostModifier" content="textOnly" dt:type="int"/>
@@ -1122,6 +1131,8 @@
 	<ElementType name="iExpInBorderModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iExpOutsideBordersChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iMaxExperienceAfterUpgrade" content="textOnly" dt:type="int"/>
+	<ElementType name="bUpgradeKeepMoves" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bUpgradeWithoutMoves" content="textOnly" dt:type="boolean"/>
 	<ElementType name="DomainFreeExperience" content="eltOnly">
 		<element type="DomainType"/>
 		<element type="iExperience"/>
@@ -1708,6 +1719,8 @@
 		<element type="Abilities" minOccurs="0"/>
 		<!-- Effects of the buildings (given to all the cities or to the player) -->
 		<element type="BuildingEffects" minOccurs="0"/>
+		<!-- Launch of the spaceship -->
+		<element type="Spaceship" minOccurs="0"/>
 		<!-- Units, experience and promotions -->
 		<element type="iUnitCostModifier" minOccurs="0"/>
 		<element type="iMilitaryProductionModifier" minOccurs="0"/>
@@ -1721,6 +1734,8 @@
 		<element type="iExpInBorderModifier" minOccurs="0"/>
 		<element type="iExpOutsideBordersChange" minOccurs="0"/>
 		<element type="iMaxExperienceAfterUpgrade" minOccurs="0"/>
+		<element type="bUpgradeKeepMoves" minOccurs="0"/>
+		<element type="bUpgradeWithoutMoves" minOccurs="0"/>
 		<element type="DomainFreeExperiences" minOccurs="0"/>
 		<element type="UnitCombatFreeExperiences" minOccurs="0"/>
 		<element type="UnitCombatUpgradeDiscounts" minOccurs="0"/>

@@ -9,7 +9,7 @@
 | `docs/tags/trait-territory.md` | 志向: 地形・地形の特徴・国境・移動・運河・道・蛮族・資源の発見 |
 | `docs/tags/trait-religion.md` | 志向: 宗教の数による効果、宣教師、宗教の伝播（`PyOnOtherReligionFounded` も）、文化による不満 |
 | `docs/tags/trait-cities.md` | 志向: 都市・都市圏・都市の数・文化圏・新しい都市・文化による反乱・都市圏の地形による建物の生産・世界遺産の完成時・国家遺産の数・都市の条件ごとの効果 `CityEffects`（首都・海沿い・淡水・川沿い・他国の旧首都・丘陵・海外・占領した都市・国教のある都市・人口） |
-| `docs/tags/trait-rules.md` | 志向: 社会制度・技術・陳腐化・固有ユニット・緊急生産・ランダムイベント・施設の固定、技術の能力 `Abilities`（取引の許可・橋・灌漑・水上の作業・追加の移動力など）、社会制度の規則 `CivicRules`（外国交易路なし・企業なし・国教など）、建物の効果 `BuildingEffects`（無政府期間・空輸・核・海タイルの産出など） |
+| `docs/tags/trait-rules.md` | 志向: 社会制度・技術・陳腐化・固有ユニット・緊急生産・ランダムイベント・施設の固定、技術の能力 `Abilities`（取引の許可・橋・灌漑・水上の作業・追加の移動力など）、社会制度の規則 `CivicRules`（外国交易路なし・企業なし・国教など）、建物の効果 `BuildingEffects`（無政府期間・空輸・核・海タイルの産出・宇宙船の部品の生産など）、宇宙船の打ち上げ `Spaceship`（到着までのターン数・成功率） |
 | `docs/tags/trait-diplomacy.md` | 志向: 外交（属国 `bHumanCanBeVassal`・`FoundingVassal`、情報の公開 `bReveal...`、接触前の諜報の蓄積 `bStockEspionageBeforeContact`、取引 `Deals`、レンドリース `LendLease`、宣戦した側の記録と非難 `iDenounceAttitudeChange`、解放の見返り `Liberation`、破門の条件 `Excommunication`、決議の機関 `VoteSources`（常に事務総長・追加の票・決議の間隔）、破門の決議 `VoteInfo/Excommunication`、十字軍の決議 `VoteInfo/Crusade`・`VoteInfo/PrereqOrTraits`、宗主国と独立戦争 `FoundingOverlord`・`iTributeDemandTurns`） |
 | `docs/tags/trait-hooks.md` | 志向: Python フック（`Py...`）と `CvHookUtils.py` の共通関数（暦の偉人・優先地域）、`ConditionalFreeTraits`、`bLongCountCalendar`、ユニット・戦闘・都市・外交のフック（`PyOnUnitBuilt`・`PyOnCombatWon`・`PyOnCityGrowth`・`PyOnAnarchyStart` など 22 個） |
 | `docs/tags/espionage.md` | 諜報任務: 志向による使用の制限（`PrereqOrTraits`・`DisableTraits`）、この Mod で足した任務（要人の殺害・誘拐、任意の社会制度を押し付ける体制転覆 `bSwitchAnyCivic`、任意の宗教か国教なしを押し付ける国教転覆 `bSwitchAnyReligion`・`bSwitchNoReligion`） |

@@ -1960,6 +1960,27 @@
 				</FreePromotionSet>
 			</FreePromotionSets>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_SPACE</Type>
+			<Description>TXT_KEY_TRAIT_TEST_SPACE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_SPACE_SHORT</ShortDescription>
+			<BuildingEffects>
+				<iGlobalSpaceProductionModifier>100</iGlobalSpaceProductionModifier>
+			</BuildingEffects>
+			<Spaceship>
+				<iLaunchDelayPercent>-50</iLaunchDelayPercent>
+				<iLaunchSuccessChange>40</iLaunchSuccessChange>
+			</Spaceship>
+			<!-- To finish the spaceship in a few turns: the capital gets 3000 production at the start of each turn -->
+			<PyOnBeginTurn>gainProduction(pPlayer.getCapitalCity(), 3000)</PyOnBeginTurn>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_UPGRADE</Type>
+			<Description>TXT_KEY_TRAIT_TEST_UPGRADE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_UPGRADE_SHORT</ShortDescription>
+			<bUpgradeKeepMoves>1</bUpgradeKeepMoves>
+			<bUpgradeWithoutMoves>1</bUpgradeWithoutMoves>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
 			<Type>TRAIT_BUSHIDO</Type>

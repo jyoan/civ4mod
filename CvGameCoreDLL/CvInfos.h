@@ -5441,6 +5441,8 @@ public:
 	bool isGainTraitsOnFriendlyAll() const;	// Exposed to Python (added by this mod)
 	// Batch of 2026-11-18 (added by this mod)
 	int getMaxExperienceAfterUpgrade() const;	// Exposed to Python: 0 = not set (MAX_EXPERIENCE_AFTER_UPGRADE), -1 = keeps all
+	bool isUpgradeKeepMoves() const;			// Exposed to Python (added by this mod)
+	bool isUpgradeWithoutMoves() const;			// Exposed to Python (added by this mod)
 	int getExpOutsideBordersChange() const;		// Exposed to Python
 	int getWeLoveTheKingChance() const;			// Exposed to Python
 	int getSpecialistSlotChange(int iSpecialist) const;	// Exposed to Python: -1 (negative) = no limit
@@ -5615,6 +5617,9 @@ public:
 	bool isNukeImmuneBuildings() const;	// Exposed to Python: BuildingEffects/bNukeImmuneBuildings (added by this mod)
 	int getGlobalSeaPlotYieldChange(int i) const;	// Exposed to Python: BuildingEffects/GlobalSeaPlotYieldChanges (added by this mod)
 	int* getGlobalSeaPlotYieldChangeArray() const;
+	int getGlobalSpaceProductionModifier() const;	// Exposed to Python: BuildingEffects/iGlobalSpaceProductionModifier (added by this mod)
+	int getLaunchDelayPercent() const;	// Exposed to Python: Spaceship/iLaunchDelayPercent (added by this mod)
+	int getLaunchSuccessChange() const;	// Exposed to Python: Spaceship/iLaunchSuccessChange (added by this mod)
 	const TCHAR* getPythonHookByTag(const char* szTag) const;	// Exposed to Python: the same by the XML tag ("PyOnBeginTurn")
 	int getNumConditionalFreeTraits() const;		// Exposed to Python
 	int getConditionalFreeTraitType(int i) const;	// Exposed to Python
@@ -5656,6 +5661,7 @@ public:
 	void readAbilities(CvXMLLoadUtility* pXML);	// added by this mod: a part of read() (the node Abilities)
 	void readCivicRules(CvXMLLoadUtility* pXML);	// added by this mod: a part of read() (the node CivicRules)
 	void readBuildingEffects(CvXMLLoadUtility* pXML);	// added by this mod: a part of read() (the node BuildingEffects)
+	void readSpaceship(CvXMLLoadUtility* pXML);	// added by this mod: a part of read() (the node Spaceship)
 	bool readPass3();
 	void readUniqueUnits();							// added by this mod: after the units are loaded
 	void readFoundingVassalTypes();					// added by this mod: after the civilizations are loaded
@@ -5886,6 +5892,8 @@ protected:
 	bool m_bGainTraitsOnFriendly;	// added by this mod
 	bool m_bGainTraitsOnFriendlyAll;	// added by this mod
 	int m_iMaxExperienceAfterUpgrade;	// added by this mod: 0 = not set, -1 = keeps all
+	bool m_bUpgradeKeepMoves;	// added by this mod
+	bool m_bUpgradeWithoutMoves;	// added by this mod
 	int m_iExpOutsideBordersChange;	// added by this mod
 	int m_iWeLoveTheKingChance;	// added by this mod
 	std::vector<int> m_aiSpecialistSlotChange;	// added by this mod: [specialist], empty when not set
@@ -6052,6 +6060,9 @@ protected:
 	bool m_bAllowsNukes;	// added by this mod: BuildingEffects/bAllowsNukes
 	bool m_bNukeImmuneBuildings;	// added by this mod: BuildingEffects/bNukeImmuneBuildings
 	int* m_paiGlobalSeaPlotYieldChange;	// added by this mod: BuildingEffects/GlobalSeaPlotYieldChanges
+	int m_iGlobalSpaceProductionModifier;	// added by this mod: BuildingEffects/iGlobalSpaceProductionModifier
+	int m_iLaunchDelayPercent;	// added by this mod: Spaceship/iLaunchDelayPercent
+	int m_iLaunchSuccessChange;	// added by this mod: Spaceship/iLaunchSuccessChange
 	std::vector<ConditionalFreeTrait> m_aConditionalFreeTraits;
 	std::vector<CvString> m_aszConditionalFreeTraitTypes;	// read() keeps the types as strings until readPass3() (traits
 														// after this one, civics): 5 per item (trait, state religion, eras, civic)

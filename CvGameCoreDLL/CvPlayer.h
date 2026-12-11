@@ -402,6 +402,8 @@ public:
 	bool isHumanCanBeVassal() const;	// Exposed to Python (added by this mod)
 	// Batch of 2026-11-18 (added by this mod)
 	int getMaxExperienceAfterUpgrade() const;	// Exposed to Python: -1 = keeps all
+	bool isUpgradeKeepMoves() const;			// added by this mod
+	bool isUpgradeWithoutMoves() const;			// added by this mod
 	int getExpOutsideBordersChange() const;		// Exposed to Python
 	int getWeLoveTheKingChance() const;			// Exposed to Python
 	int getTraitSpecialistSlotChange(SpecialistTypes eSpecialist) const;	// Exposed to Python: -1 = no limit

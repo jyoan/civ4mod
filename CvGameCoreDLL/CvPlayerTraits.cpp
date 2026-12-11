@@ -956,6 +956,9 @@ void CvPlayer::processTraitBuildingEffects(const CvTraitInfo& kTrait, int iChang
 		changeSeaPlotYield((YieldTypes)iI, kTrait.getGlobalSeaPlotYieldChange(iI) * iChange);
 	}
 
+	// As the building: CvPlayer::getProductionModifier(ProjectTypes) adds it to the spaceship parts of all the cities
+	changeSpaceProductionModifier(kTrait.getGlobalSpaceProductionModifier() * iChange);
+
 	// As the building: once the nukes are allowed, they stay allowed for everybody (CvGame::makeNukesValid)
 	if (kTrait.isAllowsNukes() && iChange > 0)
 	{
@@ -4632,6 +4635,18 @@ int CvPlayer::getMaxNationalWondersPerCity() const
 bool CvPlayer::isHumanCanBeVassal() const
 {
 	return hasTraitFlag(&CvTraitInfo::isHumanCanBeVassal);
+}
+
+// bUpgradeKeepMoves of the traits (added by this mod): see CvUnit::upgrade
+bool CvPlayer::isUpgradeKeepMoves() const
+{
+	return hasTraitFlag(&CvTraitInfo::isUpgradeKeepMoves);
+}
+
+// bUpgradeWithoutMoves of the traits (added by this mod): see CvUnit::isReadyForUpgrade
+bool CvPlayer::isUpgradeWithoutMoves() const
+{
+	return hasTraitFlag(&CvTraitInfo::isUpgradeWithoutMoves);
 }
 
 // iMaxExperienceAfterUpgrade of the traits (added by this mod): the experience a unit keeps when upgraded (CvUnit::upgrade),

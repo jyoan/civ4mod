@@ -90,6 +90,16 @@
 - 2026-12-11。複製元: 検証用社会制度（長い水道）（前提の志向も区分も同じ。アイコンは言論の自由）
 - 採用している間は `FreeTraits` で `TRAIT_TEST_TECH_GAP` を得る（`docs/test-data.md`）。
 
+## `CIVIC_TEST_SPACE`（検証用社会制度（宇宙船））
+
+- 2026-12-11。複製元: 検証用社会制度（技術の差）（前提の志向も区分も同じ。アイコンは言論の自由）
+- 採用している間は `FreeTraits` で `TRAIT_TEST_SPACE` を得る（`docs/test-data.md`）。
+
+## `CIVIC_TEST_UPGRADE`（検証用社会制度（アップグレード））
+
+- 2026-12-12。複製元: 検証用社会制度（宇宙船）（前提の志向も区分も同じ。アイコンは言論の自由）
+- 採用している間は `FreeTraits` で `TRAIT_TEST_UPGRADE` を得る（`docs/test-data.md`）。
+
 ## `BUILDING_TEST` / `BUILDINGCLASS_TEST`（検証用建物）
 
 - 複製元: 兵舎
