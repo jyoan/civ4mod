@@ -9282,7 +9282,8 @@ bool CvUnit::canUpgrade(UnitTypes eUnit, bool bTestVisible) const
 
 bool CvUnit::isReadyForUpgrade() const
 {
-	if (!canMove())
+	// bUpgradeWithoutMoves of the traits (added by this mod) lifts the need for moves left
+	if (!canMove() && !GET_PLAYER(getOwnerINLINE()).isUpgradeWithoutMoves())
 	{
 		return false;
 	}
@@ -9548,7 +9549,11 @@ void CvUnit::upgrade(UnitTypes eUnit)
 	pUpgradeUnit->convert(this);
 	s_bReplacingUnit = false;
 
-	pUpgradeUnit->finishMoves();
+	// bUpgradeKeepMoves of the traits (added by this mod): convert() has copied the moves of the old unit
+	if (!GET_PLAYER(getOwnerINLINE()).isUpgradeKeepMoves())
+	{
+		pUpgradeUnit->finishMoves();
+	}
 
 	if (pUpgradeUnit->getLeaderUnitType() == NO_UNIT)
 	{

@@ -261,3 +261,4 @@
 - 2026-12-10: 志向の `Water/LongAqueduct` を、検証用 AI 文明・検証用指導者（普通）の検証用社会制度（長い水道）で、確認用のシナリオを使って確認。水道橋が 4 タイル以内で一番遠い山岳・湖・オアシスへ伸びる、長さの衛生と淡水の衛生、水道のタイルの商業と農場の食料、遠い水源がないときの隣の丘陵（衛生 +1 と丘陵の商業 +1）、開拓者のレンズ、社会制度を戻したときとロードの後。AI の都市の場所選び、都市を失ったとき、都市の移動（`RelocateDirection`）との組み合わせは、ゲームではまだ見ていない
 - 2026-12-11: 昇進の `ConditionalCombat/TechGap`（`iPerTech`・`iPerTechCost`・`iMax`）を、検証用社会制度（技術の差）で確認（手順は `docs/test-data.md` の `TRAIT_TEST_TECH_GAP`）。相手のほうが技術が進んでいるときだけ戦闘の勝率の内訳に「技術の差」が出る
 - 2026-12-11: 志向の `BuildingEffects/iGlobalSpaceProductionModifier` と `Spaceship`（`iLaunchDelayPercent`・`iLaunchSuccessChange`）を、検証用社会制度（宇宙船）で確認（手順は `docs/test-data.md` の `TRAIT_TEST_SPACE`）。宇宙船の画面の成功率（ケーシング 1 個で 20% → 60%）・予想航行時間（半分）・部品の生産補正（+100%）が効く。AI の宇宙勝利の判断は、ゲームではまだ見ていない
+- 2026-12-12: 志向の `bUpgradeKeepMoves`・`bUpgradeWithoutMoves` を、検証用社会制度（アップグレード）で確認（手順は `docs/test-data.md` の `TRAIT_TEST_UPGRADE`）。アップグレードしても移動力が残り同じターンに続けてアップグレードできる、移動力を使い切ったユニットもアップグレードできる、採用を外すと本体どおり

@@ -300,3 +300,18 @@
 - 昇進はどう得たかを見ずに外すので、この用途だけの状態の昇進（`UnitCombats` が空）を使う。
 - 説明文は組ごとに 1 行 `TXT_KEY_TRAIT_STACK_PROMOTION`（「検証用学派Bと同じタイルにいる白兵戦ユニット: 検証用随行」。ユニットクラスは `TXT_KEY_OR` でつなぐ。兵科の省略時は `TXT_KEY_TRAIT_STACK_PROMOTION_UNITS`「ユニット」）。
 - Python: `CvTraitInfo.getNumStackPromotionSets()`、`getStackPromotionSetNumUnitClasses(i)`・`getStackPromotionSetUnitClass(i, j)`、`getStackPromotionSetNumPromotions(i)`・`getStackPromotionSetPromotion(i, j)`、`getStackPromotionSetNumUnitCombats(i)`・`getStackPromotionSetUnitCombat(i, j)`
+
+## `TraitInfo/bUpgradeKeepMoves`、`bUpgradeWithoutMoves`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-12。ハンニバルのイタリア遠征のために足した。
+- `bUpgradeKeepMoves`: アップグレードしても移動力が残る。
+- BtS は `CvUnit::upgrade` で新しいユニットの移動力を使い切らせる（`finishMoves`）。これを飛ばす。
+- 新しいユニットは `convert` で古いユニットの使った移動力を引き継ぐので、残りの移動力はアップグレードの前と同じ。
+- 移動力が残るので、同じターンに何段も続けてアップグレードできる（費用はそのたびにかかる）。制限はしない（2026-12-12 にユーザーが決めた）。
+- `bUpgradeWithoutMoves`: 移動力を使い切ったユニットもアップグレードできる（`CvUnit::isReadyForUpgrade` の `canMove` の条件を外す）。
+- 領土・費用・アップグレード先を作れる都市の条件は BtS どおり（`UpgradeAnywhereUnitCombats` と組み合わせられる）。
+- どちらも、どれかの志向が持っていれば有効（`CvPlayer::isUpgradeKeepMoves`・`isUpgradeWithoutMoves`）。そのつど調べるのでセーブデータは変わらない。
+- AI のアップグレード（`CvUnitAI::AI_upgrade`）も同じ判定を通るので効く。
+- 説明文 `TXT_KEY_TRAIT_UPGRADE_KEEP_MOVES`・`TXT_KEY_TRAIT_UPGRADE_WITHOUT_MOVES`。
+- Python: `CvTraitInfo.isUpgradeKeepMoves()`・`isUpgradeWithoutMoves()`

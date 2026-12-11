@@ -1131,6 +1131,8 @@
 	<ElementType name="iExpInBorderModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iExpOutsideBordersChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iMaxExperienceAfterUpgrade" content="textOnly" dt:type="int"/>
+	<ElementType name="bUpgradeKeepMoves" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bUpgradeWithoutMoves" content="textOnly" dt:type="boolean"/>
 	<ElementType name="DomainFreeExperience" content="eltOnly">
 		<element type="DomainType"/>
 		<element type="iExperience"/>
@@ -1732,6 +1734,8 @@
 		<element type="iExpInBorderModifier" minOccurs="0"/>
 		<element type="iExpOutsideBordersChange" minOccurs="0"/>
 		<element type="iMaxExperienceAfterUpgrade" minOccurs="0"/>
+		<element type="bUpgradeKeepMoves" minOccurs="0"/>
+		<element type="bUpgradeWithoutMoves" minOccurs="0"/>
 		<element type="DomainFreeExperiences" minOccurs="0"/>
 		<element type="UnitCombatFreeExperiences" minOccurs="0"/>
 		<element type="UnitCombatUpgradeDiscounts" minOccurs="0"/>

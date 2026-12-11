@@ -133,6 +133,12 @@ The trait versions of the building tags with the same names. They work in all th
 - `iMaxExperienceAfterUpgrade` (int): the most experience that a unit keeps after it is upgraded. In the base game it is cut to `MAX_EXPERIENCE_AFTER_UPGRADE` (`GlobalDefines.xml`, 10); a unit that has a great general joined to it is not cut. This value replaces it. `-1` is no cut (all the experience stays), and `0` (the default) uses the define. With several traits, `-1` wins, and otherwise the largest value is used.
 - `iExpOutsideBordersChange` (int): added to the experience of a combat when the combat tile (the tile of the defender) is not in your own territory. It works like `iExpInBorderModifier` of the base game: for all the experience of combat (a win, a withdrawal, an interception), and the Leadership percent is applied to it. The limit of the experience from barbarians is as in the base game. It does not count for great general points.
 
+### TraitInfo/bUpgradeKeepMoves, bUpgradeWithoutMoves
+
+- `bUpgradeKeepMoves` (0/1): a unit keeps its movement points when it is upgraded (in the base game it uses them all). It has as many left as before the upgrade, so it can be upgraded again in the same turn (each upgrade costs gold).
+- `bUpgradeWithoutMoves` (0/1): a unit with no movement points left can be upgraded. The territory, the cost and the city that can train the new unit are as in the base game.
+- Either works if any of your traits has it. The AI's upgrades follow it too.
+
 ### TraitInfo/iUnitCostModifier, iBuildingCostModifier
 
 - Value: int (%).

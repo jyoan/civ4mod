@@ -112,6 +112,8 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("getLakePlotYieldChangePerEra", &CvTraitInfo::getLakePlotYieldChangePerEra, "int (int iYield) - times the current era")
 		.def("getTerrainYieldChangePerEra", &CvTraitInfo::getTerrainYieldChangePerEra, "int (int iTerrain, int iYield) - times the current era")
 		.def("getMaxExperienceAfterUpgrade", &CvTraitInfo::getMaxExperienceAfterUpgrade, "int () - 0 = not set, -1 = keeps all")
+		.def("isUpgradeKeepMoves", &CvTraitInfo::isUpgradeKeepMoves, "bool ()")
+		.def("isUpgradeWithoutMoves", &CvTraitInfo::isUpgradeWithoutMoves, "bool ()")
 		.def("getExpOutsideBordersChange", &CvTraitInfo::getExpOutsideBordersChange, "int ()")
 		.def("getWeLoveTheKingChance", &CvTraitInfo::getWeLoveTheKingChance, "int ()")
 		.def("getSpecialistSlotChange", &CvTraitInfo::getSpecialistSlotChange, "int (int iSpecialist) - -1 = no limit")

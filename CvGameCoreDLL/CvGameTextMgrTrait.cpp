@@ -1405,6 +1405,9 @@ void CvGameTextMgr::parseTraitUnitAndCityEffects(CvWStringBuffer& szHelpString, 
 		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_MAX_UPGRADE_EXPERIENCE", iValue));
 	}
 
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_UPGRADE_KEEP_MOVES", kTrait.isUpgradeKeepMoves());
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_UPGRADE_WITHOUT_MOVES", kTrait.isUpgradeWithoutMoves());
+
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_EXP_OUTSIDE_BORDERS", kTrait.getExpOutsideBordersChange());
 
 	iValue = kTrait.getWeLoveTheKingChance();

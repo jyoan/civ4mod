@@ -4637,6 +4637,18 @@ bool CvPlayer::isHumanCanBeVassal() const
 	return hasTraitFlag(&CvTraitInfo::isHumanCanBeVassal);
 }
 
+// bUpgradeKeepMoves of the traits (added by this mod): see CvUnit::upgrade
+bool CvPlayer::isUpgradeKeepMoves() const
+{
+	return hasTraitFlag(&CvTraitInfo::isUpgradeKeepMoves);
+}
+
+// bUpgradeWithoutMoves of the traits (added by this mod): see CvUnit::isReadyForUpgrade
+bool CvPlayer::isUpgradeWithoutMoves() const
+{
+	return hasTraitFlag(&CvTraitInfo::isUpgradeWithoutMoves);
+}
+
 // iMaxExperienceAfterUpgrade of the traits (added by this mod): the experience a unit keeps when upgraded (CvUnit::upgrade),
 // MAX_EXPERIENCE_AFTER_UPGRADE replaced by the traits. -1 (keeps all) wins, then the largest value; 0 = not set
 int CvPlayer::getMaxExperienceAfterUpgrade() const

@@ -5441,6 +5441,8 @@ public:
 	bool isGainTraitsOnFriendlyAll() const;	// Exposed to Python (added by this mod)
 	// Batch of 2026-11-18 (added by this mod)
 	int getMaxExperienceAfterUpgrade() const;	// Exposed to Python: 0 = not set (MAX_EXPERIENCE_AFTER_UPGRADE), -1 = keeps all
+	bool isUpgradeKeepMoves() const;			// Exposed to Python (added by this mod)
+	bool isUpgradeWithoutMoves() const;			// Exposed to Python (added by this mod)
 	int getExpOutsideBordersChange() const;		// Exposed to Python
 	int getWeLoveTheKingChance() const;			// Exposed to Python
 	int getSpecialistSlotChange(int iSpecialist) const;	// Exposed to Python: -1 (negative) = no limit
@@ -5890,6 +5892,8 @@ protected:
 	bool m_bGainTraitsOnFriendly;	// added by this mod
 	bool m_bGainTraitsOnFriendlyAll;	// added by this mod
 	int m_iMaxExperienceAfterUpgrade;	// added by this mod: 0 = not set, -1 = keeps all
+	bool m_bUpgradeKeepMoves;	// added by this mod
+	bool m_bUpgradeWithoutMoves;	// added by this mod
 	int m_iExpOutsideBordersChange;	// added by this mod
 	int m_iWeLoveTheKingChance;	// added by this mod
 	std::vector<int> m_aiSpecialistSlotChange;	// added by this mod: [specialist], empty when not set

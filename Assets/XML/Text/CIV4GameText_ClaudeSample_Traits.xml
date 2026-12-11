@@ -1488,6 +1488,24 @@
 		<Japanese>[ICON_BULLET]&#12450;&#12483;&#12503;&#12464;&#12524;&#12540;&#12489;&#12375;&#12390;&#12418;&#32076;&#39443;&#20516;&#12364;&#12377;&#12409;&#12390;&#27531;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_UPGRADE_KEEP_MOVES</Tag>
+		<English>[ICON_BULLET]Units keep their movement points when upgraded</English>
+		<French>[ICON_BULLET]Units keep their movement points when upgraded</French>
+		<German>[ICON_BULLET]Units keep their movement points when upgraded</German>
+		<Italian>[ICON_BULLET]Units keep their movement points when upgraded</Italian>
+		<Spanish>[ICON_BULLET]Units keep their movement points when upgraded</Spanish>
+		<Japanese>[ICON_BULLET]&#12450;&#12483;&#12503;&#12464;&#12524;&#12540;&#12489;&#12375;&#12390;&#12418;&#31227;&#21205;&#21147;&#12364;&#27531;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_UPGRADE_WITHOUT_MOVES</Tag>
+		<English>[ICON_BULLET]Units can upgrade with no movement points left</English>
+		<French>[ICON_BULLET]Units can upgrade with no movement points left</French>
+		<German>[ICON_BULLET]Units can upgrade with no movement points left</German>
+		<Italian>[ICON_BULLET]Units can upgrade with no movement points left</Italian>
+		<Spanish>[ICON_BULLET]Units can upgrade with no movement points left</Spanish>
+		<Japanese>[ICON_BULLET]&#31227;&#21205;&#21147;&#12434;&#20351;&#12356;&#20999;&#12387;&#12383;&#12518;&#12491;&#12483;&#12488;&#12418;&#12450;&#12483;&#12503;&#12464;&#12524;&#12540;&#12489;&#12391;&#12365;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_MAX_UPGRADE_EXPERIENCE</Tag>
 		<English>[ICON_BULLET]Units keep up to %d1 experience when upgraded</English>
 		<French>[ICON_BULLET]Units keep up to %d1 experience when upgraded</French>

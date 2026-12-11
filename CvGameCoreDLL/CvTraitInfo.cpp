@@ -193,6 +193,8 @@ m_iRandomBasicTraitCount(0),
 m_bGainTraitsOnFriendly(false),
 m_bGainTraitsOnFriendlyAll(false),
 m_iMaxExperienceAfterUpgrade(0),
+m_bUpgradeKeepMoves(false),
+m_bUpgradeWithoutMoves(false),
 m_iExpOutsideBordersChange(0),
 m_iWeLoveTheKingChance(0),
 m_paiHappyYieldPercent(NULL),
@@ -1780,6 +1782,18 @@ bool CvTraitInfo::isGainTraitsOnFriendlyAll() const
 int CvTraitInfo::getMaxExperienceAfterUpgrade() const
 {
 	return m_iMaxExperienceAfterUpgrade;
+}
+
+// bUpgradeKeepMoves (added by this mod): an upgraded unit keeps the moves it had (CvUnit::upgrade)
+bool CvTraitInfo::isUpgradeKeepMoves() const
+{
+	return m_bUpgradeKeepMoves;
+}
+
+// bUpgradeWithoutMoves (added by this mod): a unit with no moves left can upgrade (CvUnit::isReadyForUpgrade)
+bool CvTraitInfo::isUpgradeWithoutMoves() const
+{
+	return m_bUpgradeWithoutMoves;
 }
 
 // iExpOutsideBordersChange (added by this mod): experience added to the combat experience outside our borders
@@ -4197,6 +4211,8 @@ void CvTraitInfo::readPlotYieldChanges(CvXMLLoadUtility* pXML)
 void CvTraitInfo::readUnitAndCityValues(CvXMLLoadUtility* pXML)
 {
 	pXML->GetChildXmlValByName(&m_iMaxExperienceAfterUpgrade, "iMaxExperienceAfterUpgrade");
+	pXML->GetChildXmlValByName(&m_bUpgradeKeepMoves, "bUpgradeKeepMoves");
+	pXML->GetChildXmlValByName(&m_bUpgradeWithoutMoves, "bUpgradeWithoutMoves");
 	pXML->GetChildXmlValByName(&m_iExpOutsideBordersChange, "iExpOutsideBordersChange");
 	pXML->GetChildXmlValByName(&m_iWeLoveTheKingChance, "iWeLoveTheKingChance");
 	// The specialists are loaded before the traits

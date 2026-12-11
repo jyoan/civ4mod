@@ -2028,4 +2028,31 @@
 		<Spanish>Test Civic (Spaceship)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#23431;&#23449;&#33337;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_UPGRADE</Tag>
+		<English>Test Trait (Upgrade)</English>
+		<French>Test Trait (Upgrade)</French>
+		<German>Test Trait (Upgrade)</German>
+		<Italian>Test Trait (Upgrade)</Italian>
+		<Spanish>Test Trait (Upgrade)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#12450;&#12483;&#12503;&#12464;&#12524;&#12540;&#12489;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_UPGRADE_SHORT</Tag>
+		<English>Upgrade</English>
+		<French>Upgrade</French>
+		<German>Upgrade</German>
+		<Italian>Upgrade</Italian>
+		<Spanish>Upgrade</Spanish>
+		<Japanese>&#26356;&#26032;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_UPGRADE</Tag>
+		<English>Test Civic (Upgrade)</English>
+		<French>Test Civic (Upgrade)</French>
+		<German>Test Civic (Upgrade)</German>
+		<Italian>Test Civic (Upgrade)</Italian>
+		<Spanish>Test Civic (Upgrade)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#12450;&#12483;&#12503;&#12464;&#12524;&#12540;&#12489;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

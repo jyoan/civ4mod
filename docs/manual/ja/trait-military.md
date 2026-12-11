@@ -133,6 +133,12 @@
 - `iMaxExperienceAfterUpgrade`（整数）: アップグレードしたあとに残る経験値の上限。本体は `MAX_EXPERIENCE_AFTER_UPGRADE`（`GlobalDefines.xml`、10）で切り詰める（大将軍が加わったユニットは切り詰めない）。この値で置き換える。`-1` は切り詰めない（全部残る）、`0`（既定）は define のまま。複数の志向では、`-1` が最優先で、ほかは最大値。
 - `iExpOutsideBordersChange`（整数）: 戦ったタイル（防御側のタイル）が自分の領土でないときに、戦闘の経験値に足す。本体の `iExpInBorderModifier` と同じ扱いで、勝ったとき・撤退したとき・迎撃など、戦闘の経験値すべてに効き、指揮官（Leadership）の % もかかる。蛮族からの経験値の上限は本体どおり。大将軍のポイントには数えない。
 
+### TraitInfo/bUpgradeKeepMoves、bUpgradeWithoutMoves
+
+- `bUpgradeKeepMoves`（0/1）: アップグレードしても移動力が残る（本体は使い切る）。残りの移動力はアップグレードの前と同じ。同じターンに何段も続けてアップグレードできる（費用はそのたびにかかる）。
+- `bUpgradeWithoutMoves`（0/1）: 移動力を使い切ったユニットもアップグレードできる。領土・費用・アップグレード先を生産できる都市の条件は本体どおり。
+- どちらも、どれかの志向が持っていれば有効。AI のアップグレードにも効く。
+
 ### TraitInfo/iUnitCostModifier、iBuildingCostModifier
 
 - 値: 整数（%）。
