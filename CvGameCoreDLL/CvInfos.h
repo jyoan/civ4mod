@@ -647,6 +647,12 @@ public:
 	int getRevengeCombatPercent() const;					// Exposed to Python
 	// ConditionalCombat/iDefense (added by this mod): combat % when the unit defends
 	int getDefenseCombatPercent() const;					// Exposed to Python
+	// ConditionalCombat/TechGap (added by this mod): combat % against the players whose team knows more technologies than the
+	// team of the owner. PerTech: % for each technology of the difference. PerTechCost: % for each average technology of the
+	// difference of the research costs. MaxPercent caps the total of the unit (0: no cap)
+	int getTechGapPerTech() const;							// Exposed to Python
+	int getTechGapPerTechCost() const;						// Exposed to Python
+	int getTechGapMaxPercent() const;						// Exposed to Python
 	// ConditionalCombat/AttitudeCombatPercents (added by this mod): combat % for each AI player with the attitude toward the
 	// owner (CvPlayer::getAttitudeCombatCount); iMaxPercent caps the total of the promotion (-1: no cap)
 	int getAttitudeCombatPercent(int eAttitude) const;		// Exposed to Python
@@ -808,6 +814,9 @@ protected:
 	int m_iFormerMasterCombatPercent;		// added by this mod
 	int m_iRevengeCombatPercent;			// added by this mod
 	int m_iDefenseCombatPercent;			// added by this mod
+	int m_iTechGapPerTech;				// added by this mod: ConditionalCombat/TechGap
+	int m_iTechGapPerTechCost;			// added by this mod
+	int m_iTechGapMaxPercent;			// added by this mod: 0 = no cap
 	std::vector<int> m_aiAttitudeCombatPercent;	// added by this mod: [attitude], empty when not set
 	int m_iAttitudeCombatMaxPercent;		// added by this mod: -1 = no cap
 	int m_iAnarchyCombatPercent;			// added by this mod

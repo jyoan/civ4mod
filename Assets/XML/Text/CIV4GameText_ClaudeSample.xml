@@ -2683,6 +2683,15 @@
 		<Japanese>[ICON_BULLET]&#12363;&#12388;&#12390;&#12398;&#23447;&#20027;&#22269;: %D1%%</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_COMBAT_PLOT_TECH_GAP_MOD</Tag>
+		<English>[ICON_BULLET]%D1%% Technology Gap</English>
+		<French>[ICON_BULLET]%D1%% Technology Gap</French>
+		<German>[ICON_BULLET]%D1%% Technology Gap</German>
+		<Italian>[ICON_BULLET]%D1%% Technology Gap</Italian>
+		<Spanish>[ICON_BULLET]%D1%% Technology Gap</Spanish>
+		<Japanese>[ICON_BULLET]&#25216;&#34899;&#12398;&#24046;: %D1%%</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_COMBAT_PLOT_ATTACK_FROM_MOD</Tag>
 		<English>[ICON_BULLET]%D1%% Attacking from Terrain</English>
 		<French>[ICON_BULLET]%D1%% Attacking from Terrain</French>

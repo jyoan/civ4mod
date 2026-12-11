@@ -360,6 +360,9 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iFormerMasterCombatPercent = 0;
 	m_iRevengeCombatPercent = 0;
 	m_iDefenseCombatPercent = 0;
+	m_iTechGapPerTech = 0;
+	m_iTechGapPerTechCost = 0;
+	m_iTechGapMaxPercent = 0;
 	m_iAttitudeCombatCount = 0;
 	m_iAnarchyCombatPercent = 0;
 	m_iGoldenAgeCombatPercent = 0;
@@ -10507,6 +10510,10 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 			iTempModifier += getFormerMasterCombatModifier(pAttacker->getOwnerINLINE());
 			iTempModifier -= pAttacker->getFormerMasterCombatModifier(getOwnerINLINE());
 
+			// ConditionalCombat/TechGap of the promotions of both units (added by this mod)
+			iTempModifier += getTechGapCombatModifier(pAttacker->getOwnerINLINE());
+			iTempModifier -= pAttacker->getTechGapCombatModifier(getOwnerINLINE());
+
 			if (pAttacker->isAnimal())
 			{
 				iExtraModifier = animalCombatModifier();
@@ -11485,6 +11492,9 @@ void CvUnit::updatePromotionCounts()
 	m_iFormerMasterCombatPercent = sumPromotionValues(&CvPromotionInfo::getFormerMasterCombatPercent);
 	m_iRevengeCombatPercent = sumPromotionValues(&CvPromotionInfo::getRevengeCombatPercent);
 	m_iDefenseCombatPercent = sumPromotionValues(&CvPromotionInfo::getDefenseCombatPercent);
+	m_iTechGapPerTech = sumPromotionValues(&CvPromotionInfo::getTechGapPerTech);
+	m_iTechGapPerTechCost = sumPromotionValues(&CvPromotionInfo::getTechGapPerTechCost);
+	m_iTechGapMaxPercent = sumPromotionValues(&CvPromotionInfo::getTechGapMaxPercent);
 	m_iAttitudeCombatCount = countPromotions(&CvPromotionInfo::isAttitudeCombat);
 	m_iAnarchyCombatPercent = sumPromotionValues(&CvPromotionInfo::getAnarchyCombatPercent);
 	m_iGoldenAgeCombatPercent = sumPromotionValues(&CvPromotionInfo::getGoldenAgeCombatPercent);
@@ -11763,6 +11773,95 @@ int CvUnit::getRevengeCombatModifier(PlayerTypes ePlayer) const
 	}
 
 	return GET_PLAYER(getOwnerINLINE()).isCityConqueredBy(ePlayer) ? m_iRevengeCombatPercent : 0;
+}
+
+// ConditionalCombat/TechGap of the promotions (added by this mod): combat % against the units of ePlayer when its team knows
+// more technologies than the team of the owner. The technologies are counted twice: iPerTech is the % for each technology of
+// the difference of their numbers; iPerTechCost is the % for each average technology of the difference of their research costs
+// (the base costs of the XML, not CvTeam::getResearchCost, which changes with the handicap, the cities and the game speed). The
+// average technology is the total cost of all the technologies / their number. iMax caps the total (0: no cap). The barbarians
+// are a team like any other. A technology with no cost cannot be researched and is not counted
+int CvUnit::getTechGapCombatModifier(PlayerTypes ePlayer) const
+{
+	int iNumTechs;
+	int iTotalCost;
+	int iOwnCount;
+	int iEnemyCount;
+	int iOwnCost;
+	int iEnemyCost;
+	int iCost;
+	int iAverageCost;
+	int iPercent;
+	int iI;
+
+	if ((m_iTechGapPerTech == 0 && m_iTechGapPerTechCost == 0) || getOwnerINLINE() == NO_PLAYER || ePlayer == NO_PLAYER || ePlayer == getOwnerINLINE())
+	{
+		return 0;
+	}
+
+	if (GET_PLAYER(ePlayer).getTeam() == getTeam())
+	{
+		return 0;
+	}
+
+	const CvTeam& kOwnTeam = GET_TEAM(getTeam());
+	const CvTeam& kEnemyTeam = GET_TEAM(GET_PLAYER(ePlayer).getTeam());
+
+	iNumTechs = 0;
+	iTotalCost = 0;
+	iOwnCount = 0;
+	iEnemyCount = 0;
+	iOwnCost = 0;
+	iEnemyCost = 0;
+
+	for (iI = 0; iI < GC.getNumTechInfos(); iI++)
+	{
+		iCost = GC.getTechInfo((TechTypes)iI).getResearchCost();
+
+		if (iCost > 0)
+		{
+			iNumTechs++;
+			iTotalCost += iCost;
+
+			if (kOwnTeam.isHasTech((TechTypes)iI))
+			{
+				iOwnCount++;
+				iOwnCost += iCost;
+			}
+
+			if (kEnemyTeam.isHasTech((TechTypes)iI))
+			{
+				iEnemyCount++;
+				iEnemyCost += iCost;
+			}
+		}
+	}
+
+	if (iNumTechs == 0)
+	{
+		return 0;
+	}
+
+	iPercent = 0;
+
+	if (iEnemyCount > iOwnCount)
+	{
+		iPercent += (iEnemyCount - iOwnCount) * m_iTechGapPerTech;
+	}
+
+	if (iEnemyCost > iOwnCost)
+	{
+		// the difference in hundredths of an average technology
+		iAverageCost = std::max(1, iTotalCost / iNumTechs);
+		iPercent += ((iEnemyCost - iOwnCost) * 100 / iAverageCost) * m_iTechGapPerTechCost / 100;
+	}
+
+	if (m_iTechGapMaxPercent > 0 && iPercent > m_iTechGapMaxPercent)
+	{
+		iPercent = m_iTechGapMaxPercent;
+	}
+
+	return iPercent;
 }
 
 // ConditionalCombat/iDefense of the promotions (added by this mod): combat % when this unit defends (CvUnit::maxCombatStr)
@@ -14942,6 +15041,9 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 		m_iFormerMasterCombatPercent += GC.getPromotionInfo(eIndex).getFormerMasterCombatPercent() * iChange;
 		m_iRevengeCombatPercent += GC.getPromotionInfo(eIndex).getRevengeCombatPercent() * iChange;
 		m_iDefenseCombatPercent += GC.getPromotionInfo(eIndex).getDefenseCombatPercent() * iChange;
+		m_iTechGapPerTech += GC.getPromotionInfo(eIndex).getTechGapPerTech() * iChange;
+		m_iTechGapPerTechCost += GC.getPromotionInfo(eIndex).getTechGapPerTechCost() * iChange;
+		m_iTechGapMaxPercent += GC.getPromotionInfo(eIndex).getTechGapMaxPercent() * iChange;
 		m_iAttitudeCombatCount += (GC.getPromotionInfo(eIndex).isAttitudeCombat() ? iChange : 0);
 		m_iAnarchyCombatPercent += GC.getPromotionInfo(eIndex).getAnarchyCombatPercent() * iChange;
 		m_iGoldenAgeCombatPercent += GC.getPromotionInfo(eIndex).getGoldenAgeCombatPercent() * iChange;

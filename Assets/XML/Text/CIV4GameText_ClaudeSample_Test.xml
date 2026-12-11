@@ -1956,4 +1956,49 @@
 		<Spanish>Test Civic (Long Aqueducts)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#38263;&#12356;&#27700;&#36947;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TEST_TECH_GAP</Tag>
+		<English>Test Promotion (Tech Gap)</English>
+		<French>Test Promotion (Tech Gap)</French>
+		<German>Test Promotion (Tech Gap)</German>
+		<Italian>Test Promotion (Tech Gap)</Italian>
+		<Spanish>Test Promotion (Tech Gap)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#26119;&#36914;&#65288;&#25216;&#34899;&#12398;&#24046;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TEST_TECH_GAP_COST</Tag>
+		<English>Test Promotion (Tech Gap, Cost)</English>
+		<French>Test Promotion (Tech Gap, Cost)</French>
+		<German>Test Promotion (Tech Gap, Cost)</German>
+		<Italian>Test Promotion (Tech Gap, Cost)</Italian>
+		<Spanish>Test Promotion (Tech Gap, Cost)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#26119;&#36914;&#65288;&#25216;&#34899;&#12398;&#24046;&#12539;&#36027;&#29992;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_TECH_GAP</Tag>
+		<English>Test Trait (Tech Gap)</English>
+		<French>Test Trait (Tech Gap)</French>
+		<German>Test Trait (Tech Gap)</German>
+		<Italian>Test Trait (Tech Gap)</Italian>
+		<Spanish>Test Trait (Tech Gap)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#25216;&#34899;&#12398;&#24046;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_TECH_GAP_SHORT</Tag>
+		<English>Gap</English>
+		<French>Gap</French>
+		<German>Gap</German>
+		<Italian>Gap</Italian>
+		<Spanish>Gap</Spanish>
+		<Japanese>&#25216;&#24046;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_TECH_GAP</Tag>
+		<English>Test Civic (Tech Gap)</English>
+		<French>Test Civic (Tech Gap)</French>
+		<German>Test Civic (Tech Gap)</German>
+		<Italian>Test Civic (Tech Gap)</Italian>
+		<Spanish>Test Civic (Tech Gap)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#25216;&#34899;&#12398;&#24046;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

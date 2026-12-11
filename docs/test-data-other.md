@@ -85,6 +85,11 @@
 - 2026-12-10。複製元: 検証用社会制度（築城）（前提の志向も区分も同じ。アイコンは水道橋）
 - 採用している間は `FreeTraits` で `TRAIT_TEST_AQUEDUCT` を得る（`docs/test-data.md`）。
 
+## `CIVIC_TEST_TECH_GAP`（検証用社会制度（技術の差））
+
+- 2026-12-11。複製元: 検証用社会制度（長い水道）（前提の志向も区分も同じ。アイコンは言論の自由）
+- 採用している間は `FreeTraits` で `TRAIT_TEST_TECH_GAP` を得る（`docs/test-data.md`）。
+
 ## `BUILDING_TEST` / `BUILDINGCLASS_TEST`（検証用建物）
 
 - 複製元: 兵舎
@@ -609,6 +614,13 @@
 - 状態の昇進（`UnitCombats` は空）。戦闘力 +10%。
 - 十字軍の決議 `VOTE_TEST_CRUSADE`（`VoteInfo/Crusade/PromotionType`。前提は `TRAIT_TEST_EXCOMMUNICATION`）で、期間中に参加国のユニットが持つ。
 - ボタンは戦闘術Ⅰ
+
+## `PROMOTION_TEST_TECH_GAP`（検証用昇進（技術の差））・`PROMOTION_TEST_TECH_GAP_COST`（検証用昇進（技術の差・費用））
+
+- 2026-12-11。複製元なし。`ConditionalCombat/TechGap` の確認用。
+- `PROMOTION_TEST_TECH_GAP`: `iPerTech` 4、`iMax` 40（技術 10 個の差で頭打ち）。ボタンは戦闘術Ⅰ
+- `PROMOTION_TEST_TECH_GAP_COST`: `iPerTechCost` 6、上限なし。ボタンは戦闘術Ⅲ
+- `TRAIT_TEST_TECH_GAP` が、前者を白兵、後者を弓兵に配る。
 
 ## 検証用呪文（`SPELL_TEST_*`）は無効
 

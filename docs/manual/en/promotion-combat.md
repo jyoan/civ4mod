@@ -56,6 +56,22 @@ All of these are percent (int). The war weariness against the opponent is in the
 <iWarWearinessMax>100</iWarWearinessMax>
 ```
 
+### ConditionalCombat/TechGap
+
+- Value: ints `iPerTech`, `iPerTechCost` and `iMax` inside a `<TechGap>` node (each can be left out).
+- When the opponent's team knows more technologies than the owner's team, the combat strength grows with the difference. It is 0 when the owner is ahead. A team of barbarians counts as an opponent (animals belong to it).
+- `iPerTech`: percent for each technology of the difference of the numbers of known technologies.
+- `iPerTechCost`: percent for each average technology of the difference of the total research cost (the base `iCost` of the XML) of the known technologies. The cost of an average technology is the total cost of all technologies / their number. It does not change with the game speed, the handicap or the number of cities, and a gap in the technologies of later eras counts more.
+- `iMax`: the upper limit of the result in percent (0 is no limit).
+- With several promotions, all three values are summed. When both `iPerTech` and `iPerTechCost` are given, the limit is applied to their sum.
+
+```xml
+<TechGap>
+	<iPerTech>3</iPerTech>
+	<iMax>60</iMax>
+</TechGap>
+```
+
 ## ConditionalCombat/AttitudeCombatPercents
 
 - Value: a list of `<AttitudeCombatPercent>`, each with `<AttitudeType>` and `<iCombatPercent>`, and at the end an optional `<iMaxPercent>` (default -1 = no limit).

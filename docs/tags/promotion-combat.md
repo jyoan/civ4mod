@@ -156,6 +156,26 @@
 - Python は `CvPromotionInfo.getRevengeCombatPercent()`、`CyUnit.getRevengeCombatModifier(ePlayer)`、`CyPlayer.isCityConqueredBy(ePlayer)`。
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=26`
 
+### `PromotionInfo/ConditionalCombat/TechGap`（`iPerTech`・`iPerTechCost`・`iMax`）
+
+- ファイル: `CIV4PromotionInfos.xml`
+- 2026-12-11（マプチェの案。ユーザー）。相手のチームが持つ技術が持ち主のチームより多いほど、戦闘力が増える。
+- 相手のほうが進んでいるときだけ効く。持ち主が進んでいるときは 0（遅れた側の底上げ）。
+- `iPerTech`: 技術の個数の差 1 個につきの戦闘力 %。
+- `iPerTechCost`: 持っている技術の費用の合計の差が、平均的な技術 1 個分につきの戦闘力 %。
+  - 費用は XML の基本値（`CvTechInfo::getResearchCost`）。`CvTeam::getResearchCost` は難易度・都市の数・ゲーム速度で変わるので使わない。
+  - 平均的な技術 1 個の費用 = 全技術の費用の合計 ÷ 技術の数（費用が 0 以下の技術は数えない）。
+  - 差は 1/100 個分まで数える（切り捨て）。後ろの時代の技術の差ほど大きく効く。
+- `iMax`: ユニットの合計の上限（省略時 0 = 上限なし）。昇進が複数あれば、3 つとも足す。
+- `iPerTech` と `iPerTechCost` の両方があれば、足してから上限をかける。
+- 蛮族のチームも相手として数える（動物も蛮族のチーム）。持ち主と同じチームは対象外。
+- 昇進を持つユニットだけ、戦闘のたびに全技術を数える（`CvUnit::getTechGapCombatModifier`）。攻撃・防御のどちらでも効き、AI の勝率の計算も同じ関数を通る。
+- 持っている昇進の合計は `CvUnit::updatePromotionCounts` で数える（セーブしない）。
+- 勝率の内訳に `TXT_KEY_COMBAT_PLOT_TECH_GAP_MOD`（「技術の差」）。
+- 昇進の説明に `TXT_KEY_PROMOTION_TECH_GAP_PER_TECH_COMBAT`・`TXT_KEY_PROMOTION_TECH_GAP_PER_COST_COMBAT`・`TXT_KEY_PROMOTION_TECH_GAP_MAX`。
+- Python は `CvPromotionInfo.getTechGapPerTech()`・`getTechGapPerTechCost()`・`getTechGapMaxPercent()`、`CyUnit.getTechGapCombatModifier(ePlayer)`。
+- キャッシュの形式: `CvPromotionInfo` `uiFlag=31`
+
 ### `PromotionInfo/ConditionalCombat/iDefense`
 
 - ファイル: `CIV4PromotionInfos.xml`
