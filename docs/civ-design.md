@@ -116,6 +116,7 @@
 | `StartBias/SeaStart`、`ExplorationRewards` の水のタイル（研究・金・諜報）、`TerrainYieldChanges`・`TerrainTrades` の外洋 | ハワイ |
 | `Borders/bNoPillage`、`Regions/iOverseasMaintenanceModifier`、`CityEffects` の `bOverseas` + `iHappiness` | カメハメハ1世 |
 | 昇進の `Construction`（白兵・火器の道路と砦）、施設の `bEnemyTerritory`・`iHealRateChange`、`PyOnWarDeclared` で期間つきの志向（`iLandMovesChange`） | 豊臣秀吉 |
+| `iOccupationTimeModifier`、`iWorkerSpeedModifier`、`CityFoundedUnits`（労働者） | パチャクティ |
 | `HealthyCommercePercents`（研究）、`PyOnBuildingBuilt`（`isBuildingClassIn`） | バビロニア |
 | `CivicOptionExtraSlots`（法律） | ハンムラビ |
 | `chooseGreatPeopleByCalendar`（`PyOnBeginTurn`。暦の周期ごとに選んだ偉人。`szTechTrait` で子の志向）、`bLongCountCalendar` | マヤ |
@@ -147,6 +148,7 @@
 | アラブ（文明） | 最後の預言者（短縮名「預言者」。2026-11-27 にベドウィンから替えた）: 他の文明が残り 2 つの宗教の一方を創始すると、最後の宗教の技術を無償で得て創始する。もう一方の技術も 1 ターン以内に第三の文明が終えそうなら、研究費の高い方を先に奪う。創始した聖地に大預言者 | `bClaimLastReligion`、`PyOnLastReligionClaimed` の `createUnits`（大預言者。偉人の誕生に数えない）。Help に大預言者を手で書く | 実装済み `TRAIT_LAST_PROPHET` |
 | インド（文明） | 多宗教の受容: 都市の宗教 1 つにつき幸福 +1・文化 +1・研究 +5%。僧院なしで宣教師を作れる（どの宗教でも。2026-11-28） | `Religion/iHappiness`、`Religion/Commerces`、`Religion/CommercePercents`、`SpecialBuildingNotRequireds`（僧院） | 実装済み `TRAIT_MULTI_RELIGION` |
 | インカ（文明） | アンデスの民: 丘陵 食料 +1、山岳 食料 +2・生産 +1、時代が 1 つ進むごとに山岳の商業 +1（山岳も働かせられる）。丘陵・山岳のバイアス（2026-11-19 に山岳を食料 +1・生産 +1 から変更） | `TerrainYieldChanges`、`TerrainYieldChangesPerEra`、`StartBias/Terrains` | 実装済み `TRAIT_ANDES` |
+| パチャクティ | タワンティンスーユ: 占領した都市の反乱の期間 -50%、都市を建てるたびに労働者 1 人、労働者の作業速度 +50%（2026-12-11） | `iOccupationTimeModifier`、`CityFoundedUnits`、`iWorkerSpeedModifier` | 実装済み `TRAIT_TAWANTINSUYU` |
 | ワイナ・カパック | カパック・ニャン: 丘陵と山岳が交易網をつなぐ（山岳は通行不能でも交易網を止めない）。自国の領土の山岳にユニットが入れる（ダメージなし。ハンニバルは領土の外でも入れるがダメージを受ける）（2026-11-19）。陸の非戦闘ユニットにゲリラⅡ。丘陵のタイルが領土になると道路を敷く（技術不要、1 回だけ）（2026-11-28） | `TerrainTrades`（`TERRAIN_HILL`・`TERRAIN_PEAK`）、`Borders/PassableTerrains`（`TERRAIN_PEAK`）、`FreePromotionSets`（`PROMOTION_GUERILLA2`）、`TerritoryRoutes`（`TERRAIN_HILL` → `ROUTE_ROAD`） | 実装済み `TRAIT_QHAPAQ_NAN` |
 | ケルト（文明） | ドルイドの森: 全陸上ユニットが森で移動 2 倍・防御 +25%、森にいるユニットの回復 +20%、都市圏の森 1 つにつき幸福 +1、森のバイアス（2026-11-19。数値は仮。丘陵は固有ユニット・固有建造物に任せる） | `FreePromotionSets`（`PROMOTION_DRUID_FOREST`: `FeatureDoubleMoves`・`FeatureDefenses`）、`FeatureHappinessChanges`、`StartBias/Features`、`FeatureEffects/HealChanges` | 実装済み `TRAIT_DRUID_FOREST` |
 | オランダ（文明） | 東インド会社: 幹部の成功率 +50%、幹部が国境を閉じた国にも入れる、企業を設立すると本社に幹部 3 体 | `iCorporationSpreadChange`、昇進の `bRivalTerritory`、`PyOnCorporationFounded` | 実装済み `TRAIT_VOC` |
@@ -637,6 +639,13 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 志向の名前を「中国大返し」にしなかったのは、文明の中国と紛らわしいため
 - 画像は仮のもの。Codex に頼む（`docs/graphics-list.md` の K）
 
+#### インカのパチャクティ（2026-12-10 に決定。新しい指導者。数値は仮）
+
+- 組織・防衛。志向「タワンティンスーユ」（短縮名「四州」）: 占領した都市の反乱の期間 -50%（ミトマ）、都市を建てるたびに労働者 1 人（占領した都市には付かない）・労働者の作業速度 +50%（ミタ）
+- ワイナ・カパック（道・山・移動・交易網）と分けて、「征服した土地を帝国に組み込み、民を働かせる」建国者にした
+- 固有の施設アンデネス・トンネルと、隣のタイルを選んで作る UI は、この後の段階で足す（`docs/v2-ideas.md` の「パチャクティ」）
+- 画像は仮のもの（絵はワイナ・カパック）
+
 #### 未決定の小さな点
 
 実装のときに決めればよい。
@@ -720,6 +729,8 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_GREAT_RETURN`（大返し） | 期間つきの志向。`iLandMovesChange` 1 |
 | `PROMOTION_CASTLE_BUILDER`（築城） | `Construction`: `BUILD_ROAD`・`BUILD_OVERNIGHT_CASTLE`、`iWorkRate` 100。`UnitCombats` は空。ボタンは仮に要塞の建設 |
 | `IMPROVEMENT_OVERNIGHT_CASTLE`・`BUILD_OVERNIGHT_CASTLE`（一夜城） | 要塞とその建設の複製。施設は `ReplacedImprovement`・`bEnemyTerritory`・`iHealRateChange` 10、作業は `iTime` 500・`PrereqOrTraits`（天下人）・`ReplacedBuild`。3D とボタンは要塞のまま |
+| `LEADER_PACHACUTI`（パチャクティ） | インカの 2 人目の指導者（2026-12-11。ワイナ・カパックの複製）。遺産の重み 50（コリカンチャ・マチュ・ピチュ）、近くの相手への戦争の戦力比 120（征服）、都市を焼かない（帝国に組み込む）、好きな社会制度は官僚制（4 つの地方の行政）。フレーバーは生産 5・軍事 3。外交の音楽と、仮の絵はワイナ・カパック。志向は組織・防衛・タワンティンスーユ |
+| `TRAIT_TAWANTINSUYU`（タワンティンスーユ、短縮名「四州」） | パチャクティの志向。`iOccupationTimeModifier` -50、`iWorkerSpeedModifier` 50、`CityFoundedUnits`（`UNITCLASS_WORKER`） |
 
 ## 確認の記録
 

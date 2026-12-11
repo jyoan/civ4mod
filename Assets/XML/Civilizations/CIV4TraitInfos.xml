@@ -4253,5 +4253,17 @@
 			<ShortDescription>TXT_KEY_TRAIT_GREAT_RETURN_SHORT</ShortDescription>
 			<iLandMovesChange>1</iLandMovesChange>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TAWANTINSUYU</Type>
+			<Description>TXT_KEY_TRAIT_TAWANTINSUYU</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TAWANTINSUYU_SHORT</ShortDescription>
+			<iWorkerSpeedModifier>50</iWorkerSpeedModifier>
+			<iOccupationTimeModifier>-50</iOccupationTimeModifier>
+			<CityFoundedUnits>
+				<CityFoundedUnit>
+					<UnitClassType>UNITCLASS_WORKER</UnitClassType>
+				</CityFoundedUnit>
+			</CityFoundedUnits>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>
