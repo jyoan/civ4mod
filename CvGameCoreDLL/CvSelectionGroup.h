@@ -99,7 +99,7 @@ public:
 	void groupMove(CvPlot* pPlot, bool bCombat, CvUnit* pCombatUnit = NULL, bool bEndMove = false);
 	bool groupPathTo(int iX, int iY, int iFlags);
 	bool groupRoadTo(int iX, int iY, int iFlags);
-	bool groupBuild(BuildTypes eBuild);
+	bool groupBuild(BuildTypes eBuild, int iPlotIndex = -1);	// iPlotIndex (added by this mod): the plot of a build with bFromAdjacentPlot
 	void setTransportUnit(CvUnit* pTransportUnit);
 
 	bool isAmphibPlot(const CvPlot* pPlot) const;																																		// Exposed to Python

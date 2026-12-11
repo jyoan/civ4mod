@@ -802,6 +802,7 @@
 				<TraitType>TRAIT_TEST</TraitType>
 			</PrereqOrTraits>
 			<UnitsFromBuild>BUILD_FARM</UnitsFromBuild>
+			<bFromAdjacentPlot>1</bFromAdjacentPlot>
 		</BuildInfo>
 		<BuildInfo>
 			<Type>BUILD_TEST_POLDER</Type>

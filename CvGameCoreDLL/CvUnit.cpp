@@ -8798,13 +8798,19 @@ bool CvUnit::canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestVisible)
 }
 
 // Returns true if build finished...
-bool CvUnit::build(BuildTypes eBuild)
+// pPlot (added by this mod): an adjacent plot for a build with bFromAdjacentPlot, NULL for the plot of the unit
+bool CvUnit::build(BuildTypes eBuild, CvPlot* pPlot)
 {
 	bool bFinished;
 
 	FAssertMsg(eBuild < GC.getNumBuildInfos(), "Invalid Build");
 
-	if (!canBuild(plot(), eBuild))
+	if (pPlot == NULL)
+	{
+		pPlot = plot();
+	}
+
+	if (!canBuild(pPlot, eBuild))
 	{
 		return false;
 	}
@@ -8813,16 +8819,16 @@ bool CvUnit::build(BuildTypes eBuild)
 	// that function will notify the entity to stop building.
 	NotifyEntity((MissionTypes)GC.getBuildInfo(eBuild).getMissionType());
 
-	GET_PLAYER(getOwnerINLINE()).changeGold(-(GET_PLAYER(getOwnerINLINE()).getBuildCost(plot(), eBuild)));
+	GET_PLAYER(getOwnerINLINE()).changeGold(-(GET_PLAYER(getOwnerINLINE()).getBuildCost(pPlot, eBuild)));
 
-	// bForcedLabor of the promotions (added by this mod)
-	if (isForcedLabor())
+	// bForcedLabor of the promotions (added by this mod): on the plot of the unit only
+	if (isForcedLabor() && pPlot == plot())
 	{
 		bFinished = forcedLaborBuild(eBuild);
 	}
 	else
 	{
-		bFinished = plot()->changeBuildProgress(eBuild, workRate(false), getTeam());
+		bFinished = pPlot->changeBuildProgress(eBuild, workRate(false), getTeam());
 	}
 
 	finishMoves(); // needs to be at bottom because movesLeft() can affect workRate()...
@@ -12017,8 +12023,10 @@ bool CvUnit::canEnterImpassablePlot(const CvPlot* pPlot, bool bTunnel) const
 		{
 			for (iI = 0; iI < GC.getNumBuildInfos(); iI++)
 			{
-				// bTunnel too (added by this mod): the entrance is built on the peak
-				if (hasBuild((BuildTypes)iI) && GC.getBuildInfo((BuildTypes)iI).getImprovement() != NO_IMPROVEMENT && (GC.getImprovementInfo((ImprovementTypes)GC.getBuildInfo((BuildTypes)iI).getImprovement()).isMakesPassable() || GC.getImprovementInfo((ImprovementTypes)GC.getBuildInfo((BuildTypes)iI).getImprovement()).isTunnel()))
+				// bTunnel too (added by this mod): the entrance is built on the peak. Human units build the ones with
+				// bFromAdjacentPlot from the plot next to it
+				if (hasBuild((BuildTypes)iI) && GC.getBuildInfo((BuildTypes)iI).getImprovement() != NO_IMPROVEMENT && (GC.getImprovementInfo((ImprovementTypes)GC.getBuildInfo((BuildTypes)iI).getImprovement()).isMakesPassable() || GC.getImprovementInfo((ImprovementTypes)GC.getBuildInfo((BuildTypes)iI).getImprovement()).isTunnel()) &&
+					!(isHuman() && GC.getBuildInfo((BuildTypes)iI).isFromAdjacentPlot()))
 				{
 					if (GET_PLAYER(getOwnerINLINE()).canBuild(pPlot, (BuildTypes)iI))
 					{

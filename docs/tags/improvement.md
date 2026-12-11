@@ -120,6 +120,18 @@
 - AI の労働者は入口を作らない（産出がないため。作らせるコードは後で足す）。AI のユニットはトンネルを経路探索で使う。
 - キャッシュの形式: `CvImprovementInfo` `uiFlag=12`
 
+### `BuildInfo/bFromAdjacentPlot`
+
+- ファイル: `CIV4BuildInfos.xml`
+- 2026-12-11。人間のプレイヤーは、作るタイルを選んでから作業する（パラシュート部隊のように）。ユニットのいるタイルか、隣の 8 タイル。パチャクティのトンネルのため。
+- 作業のボタンは、ユニットのいるタイルか隣のタイルのどれかで作業できれば出る（人間のグループだけ。`CvSelectionGroup::canStartMission`）。押すとタイルを選ぶモード（`INTERFACEMODE_PYTHON_PICK_PLOT`）になり、作れるタイルが緑になる（`CvGame::updateColoredPlots`）。クリックすると、そのタイルの作業が始まる（`CvEventReporter::plotPicked` → `CvGame::handleBuildPlotPicked`）。右クリックなどでモードを抜けると取りやめ。
+- 選んだタイルは `MISSION_BUILD` の `iData2`（タイルの番号。BtS では -1）で送るので、マルチプレイでも同期し、命令の列と一緒にセーブされる。ユニットは毎ターン、そのタイルの作業を進める（`CvSelectionGroup::groupBuild`・`CvUnit::build` の `pPlot`）。
+- 人間の労働者は、この作業のために通れないタイル（山岳など）に入らなくなる（`bMakesPassable`・`bTunnel` の施設の作業。`CvUnit::canEnterImpassablePlot`）。
+- AI（自動化した労働者も）は、これまでどおり自分のいるタイルで作業する。
+- 作業のボタンの説明に 1 行（`TXT_KEY_ACTION_PICK_ADJACENT_PLOT`）。ボタンの説明の産出の予測は、ユニットのいるタイルのまま。
+- `bForcedLabor` の昇進の即時完成は、ユニットのいるタイルの作業だけ。
+- 作業の残りターンの表示は、作るタイルにいるユニットだけを数える（BtS のまま）。
+
 ### `ImprovementInfo/bMakesPassable`、`iPassageMoveCost`
 
 - ファイル: `CIV4ImprovementInfos.xml`

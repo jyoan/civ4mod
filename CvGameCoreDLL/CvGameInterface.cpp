@@ -11,6 +11,10 @@
 #include "CvGameTextMgr.h"
 #include "CvMessageControl.h"
 
+// bFromAdjacentPlot of the builds (added by this mod): the build waiting for the player to pick its plot. Interface only, not
+// synchronized: the picked plot is sent as the iData2 of MISSION_BUILD
+static BuildTypes s_ePickBuild = NO_BUILD;
+
 // Shows the long aqueduct of a city of ePlayer on pCityPlot (Water/LongAqueduct of the traits, added by this mod): the plots on
 // the way are filled, the source has a target. pCityPlot may have no city yet. Without a source in range the plot of the short
 // aqueduct, which has no effect, has a grey box
@@ -90,6 +94,31 @@ void CvGame::updateColoredPlots()
 	if (lResult == 1)
 	{
 		return;
+	}
+
+	// bFromAdjacentPlot of the builds (added by this mod): the plots that can be picked. The build is forgotten when the player
+	// leaves the mode
+	if (s_ePickBuild != NO_BUILD)
+	{
+		if (gDLL->getInterfaceIFace()->getInterfaceMode() != INTERFACEMODE_PYTHON_PICK_PLOT || gDLL->getInterfaceIFace()->getHeadSelectedUnit() == NULL)
+		{
+			s_ePickBuild = NO_BUILD;
+		}
+		else
+		{
+			CvPlot* pGroupPlot = gDLL->getInterfaceIFace()->getHeadSelectedUnit()->plot();
+			for (iDX = -1; iDX <= 1; iDX++)
+			{
+				for (iDY = -1; iDY <= 1; iDY++)
+				{
+					pLoopPlot = plotXY(pGroupPlot->getX_INLINE(), pGroupPlot->getY_INLINE(), iDX, iDY);
+					if (pLoopPlot != NULL && isBuildPickPlot(pLoopPlot))
+					{
+						gDLL->getEngineIFace()->addColoredPlot(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), NiColorA(0.1f, 1.0f, 0.2f, 0.6f), PLOT_STYLE_BOX_FILL, PLOT_LANDSCAPE_LAYER_BASE);
+					}
+				}
+			}
+		}
 	}
 
 	// City circles when in Advanced Start
@@ -1248,7 +1277,13 @@ void CvGame::handleAction(int iAction)
 		gDLL->getInterfaceIFace()->setInterfaceMode((InterfaceModeTypes)GC.getActionInfo(iAction).getInterfaceModeType());
 	}
 
-	if (GC.getActionInfo(iAction).getMissionType() != NO_MISSION)
+	// A build with bFromAdjacentPlot (added by this mod): pick the plot first (handleBuildPlotPicked)
+	if (GC.getActionInfo(iAction).getMissionType() == MISSION_BUILD && GC.getBuildInfo((BuildTypes)GC.getActionInfo(iAction).getMissionData()).isFromAdjacentPlot())
+	{
+		s_ePickBuild = (BuildTypes)GC.getActionInfo(iAction).getMissionData();
+		gDLL->getInterfaceIFace()->setInterfaceMode(INTERFACEMODE_PYTHON_PICK_PLOT);
+	}
+	else if (GC.getActionInfo(iAction).getMissionType() != NO_MISSION)
 	{
 		selectionListGameNetMessage(GAMEMESSAGE_PUSH_MISSION, GC.getActionInfo(iAction).getMissionType(), GC.getActionInfo(iAction).getMissionData(), -1, 0, false, bShift);
 	}
@@ -2282,6 +2317,40 @@ void CvGame::applyFlyoutMenu(const CvFlyoutMenuData& kItem)
 	}
 }
 
+// bFromAdjacentPlot of the builds (added by this mod): pPlot can be picked for the waiting build of the selected group
+bool CvGame::isBuildPickPlot(const CvPlot* pPlot) const
+{
+	CvSelectionGroup* pSelectionList = gDLL->getInterfaceIFace()->getSelectionList();
+
+	if (s_ePickBuild == NO_BUILD || pSelectionList == NULL || pSelectionList->getNumUnits() == 0)
+	{
+		return false;
+	}
+
+	return pSelectionList->canStartMission(MISSION_BUILD, s_ePickBuild, GC.getMapINLINE().plotNumINLINE(pPlot->getX_INLINE(), pPlot->getY_INLINE()), pSelectionList->plot());
+}
+
+// The plot picked in INTERFACEMODE_PYTHON_PICK_PLOT (CvEventReporter::plotPicked): the build waiting for it starts there.
+// False when no build waits (the pick is for Python)
+bool CvGame::handleBuildPlotPicked(CvPlot* pPlot)
+{
+	BuildTypes eBuild = s_ePickBuild;
+
+	if (eBuild == NO_BUILD)
+	{
+		return false;
+	}
+
+	if (pPlot != NULL && isBuildPickPlot(pPlot))
+	{
+		selectionListGameNetMessage(GAMEMESSAGE_PUSH_MISSION, MISSION_BUILD, eBuild, GC.getMapINLINE().plotNumINLINE(pPlot->getX_INLINE(), pPlot->getY_INLINE()), 0, false, gDLL->shiftKey());
+		s_ePickBuild = NO_BUILD;
+		gDLL->getInterfaceIFace()->setInterfaceMode(INTERFACEMODE_SELECTION);
+	}
+
+	return true;
+}
+
 CvPlot* CvGame::getNewHighlightPlot() const
 {
 	CvPlot* pNewPlot = NULL;
@@ -2330,6 +2399,14 @@ ColorTypes CvGame::getPlotHighlightColor(CvPlot* pPlot) const
 				if (!pPlot->isRevealed(getActiveTeam(), true))
 				{
 					eColor = NO_COLOR;
+				}
+				else if (s_ePickBuild != NO_BUILD)
+				{
+					// bFromAdjacentPlot of the builds (added by this mod)
+					if (!isBuildPickPlot(pPlot))
+					{
+						eColor = NO_COLOR;
+					}
 				}
 				else
 				{

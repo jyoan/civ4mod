@@ -3337,6 +3337,7 @@ public:
 	int getRiverEdge() const;				// Exposed to Python
 	int getRiverFeature() const;				// Exposed to Python
 	int getMaxPlotRiverEdges() const;				// Exposed to Python
+	bool isFromAdjacentPlot() const;				// Exposed to Python: bFromAdjacentPlot (added by this mod)
 
 	// Arrays
 
@@ -3361,6 +3362,7 @@ protected:
 	int m_iMissionType;
 
 	bool m_bKill;
+	bool m_bFromAdjacentPlot;	// added by this mod
 
 	int m_iReplacedBuild;
 	int m_iUnitsFromBuild;
