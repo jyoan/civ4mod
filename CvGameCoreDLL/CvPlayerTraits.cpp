@@ -956,6 +956,9 @@ void CvPlayer::processTraitBuildingEffects(const CvTraitInfo& kTrait, int iChang
 		changeSeaPlotYield((YieldTypes)iI, kTrait.getGlobalSeaPlotYieldChange(iI) * iChange);
 	}
 
+	// As the building: CvPlayer::getProductionModifier(ProjectTypes) adds it to the spaceship parts of all the cities
+	changeSpaceProductionModifier(kTrait.getGlobalSpaceProductionModifier() * iChange);
+
 	// As the building: once the nukes are allowed, they stay allowed for everybody (CvGame::makeNukesValid)
 	if (kTrait.isAllowsNukes() && iChange > 0)
 	{

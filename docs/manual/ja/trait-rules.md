@@ -106,10 +106,11 @@
 | `bAllowsNukes` | boolean | 核兵器を使えるようになる。建物やプロジェクトと同じく全プレイヤーに効き、あとで志向を失っても戻らない。核ユニットの技術は別に必要。 |
 | `bNukeImmuneBuildings` | boolean | このプレイヤーの都市が核攻撃を受けても建物が壊れない（建物のタグ `bNukeImmune` を都市全体に与える）。ユニットと人口は影響を受ける。 |
 | `GlobalSeaPlotYieldChanges` | `<iYield>` のリスト | 全都市の海タイルの産出（食料・生産・商業）。 |
+| `iGlobalSpaceProductionModifier` | int（%） | 全都市で、宇宙船の部品（`bSpaceship` のプロジェクト）の生産に足す補正。都市の生産の説明にも出る。 |
 
 - 都市ごとの値（急使による不満・航空ユニット・空輸）はそのつど合計するので、志向を得たあとに建てた都市にも、失ったときにも効きます。
 - 航空ユニットの上限が下がっても、超えた分は追い出されません。急使による不満の残りターンは、志向を得たとき・失ったときに調整されません。
-- Python: `CvTraitInfo.getAnarchyModifier()`・`getHurryAngerModifier()`・`getAirUnitCapacity()`・`getAirlift()`・`isAllowsNukes()`・`isNukeImmuneBuildings()`・`getGlobalSeaPlotYieldChange(i)`。
+- Python: `CvTraitInfo.getAnarchyModifier()`・`getHurryAngerModifier()`・`getAirUnitCapacity()`・`getAirlift()`・`isAllowsNukes()`・`isNukeImmuneBuildings()`・`getGlobalSeaPlotYieldChange(i)`・`getGlobalSpaceProductionModifier()`。
 
 ```xml
 <BuildingEffects>
@@ -120,6 +121,28 @@
 		<iYield>1</iYield>
 	</GlobalSeaPlotYieldChanges>
 </BuildingEffects>
+```
+
+### TraitInfo/Spaceship
+
+- 宇宙船（プロジェクトの部品をそろえて打ち上げ、到着すると勝つ勝利条件）の打ち上げに関するノードです。どのタグも省略できます。値は志向の合計で、同じチームの生存しているプレイヤーの分も足します。部品の生産の補正は、上の `BuildingEffects` の `iGlobalSpaceProductionModifier` です。
+
+| タグ | 値 | 意味 |
+|---|---|---|
+| `iLaunchDelayPercent` | int（%） | 打ち上げから到着（勝利）までのターン数の増減。-50 で半分、+50 で 1.5 倍。 |
+| `iLaunchSuccessChange` | int | 到着の判定の成功率に足す値（パーセントポイント）。成功率は 100% が上限。負の値で下がる。 |
+
+- 到着までのターン数: 元の計算（勝利タイプの `VictoryDelayTurns` に、ゲームスピードと、エンジンやスラスターが不足したときの遅れを掛けたもの）の結果に、さらに掛けます。元の 10% より短くはならず、最低 1 ターンです。元から 0 ターンの勝利は 0 のままです。打ち上げの瞬間に決まり、そのあとに志向を失っても変わりません。打ち上げ確認の画面の到着予定日と、宇宙船の画面の日数にも反映されます。
+- 成功率: 元の計算（100% から、ケーシングなどの不足 1 個につき `iSuccessRate` を引く）に足します。最小の部品数に満たないときは 0% のままです。判定は到着のときに 1 回で、そのときのチームの志向で計算します。宇宙船の画面の「成功率」にも反映されます。
+- AI は、打ち上げの判断に同じ計算を使うので、成功率が足りるなら部品が不足していても打ち上げます。
+- 説明文に 1 行ずつ出ます。
+- Python: `CvTraitInfo.getLaunchDelayPercent()`・`getLaunchSuccessChange()`。
+
+```xml
+<Spaceship>
+	<iLaunchDelayPercent>-25</iLaunchDelayPercent>
+	<iLaunchSuccessChange>20</iLaunchSuccessChange>
+</Spaceship>
 ```
 
 ## 技術と研究

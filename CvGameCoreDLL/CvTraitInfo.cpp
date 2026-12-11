@@ -283,7 +283,10 @@ m_iAirUnitCapacity(0),
 m_iAirlift(0),
 m_bAllowsNukes(false),
 m_bNukeImmuneBuildings(false),
-m_paiGlobalSeaPlotYieldChange(NULL)
+m_paiGlobalSeaPlotYieldChange(NULL),
+m_iGlobalSpaceProductionModifier(0),
+m_iLaunchDelayPercent(0),
+m_iLaunchSuccessChange(0)
 {
 	int iI;
 
@@ -2815,6 +2818,24 @@ int* CvTraitInfo::getGlobalSeaPlotYieldChangeArray() const
 	return m_paiGlobalSeaPlotYieldChange;
 }
 
+// BuildingEffects/iGlobalSpaceProductionModifier: CvPlayer::processTraitBuildingEffects adds it to CvPlayer::getSpaceProductionModifier
+int CvTraitInfo::getGlobalSpaceProductionModifier() const
+{
+	return m_iGlobalSpaceProductionModifier;
+}
+
+// Spaceship (added by this mod): what a trait does to the launch of a victory with projects (CvTeam::getVictoryDelay and
+// CvTeam::getLaunchSuccessRate sum the values of the players of the team)
+int CvTraitInfo::getLaunchDelayPercent() const
+{
+	return m_iLaunchDelayPercent;
+}
+
+int CvTraitInfo::getLaunchSuccessChange() const
+{
+	return m_iLaunchSuccessChange;
+}
+
 // ConditionalFreeTraits (added by this mod): the traits the player has while the conditions hold
 int CvTraitInfo::getNumConditionalFreeTraits() const
 {
@@ -3983,6 +4004,19 @@ void CvTraitInfo::readBuildingEffects(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_bAllowsNukes, "bAllowsNukes");
 		pXML->GetChildXmlValByName(&m_bNukeImmuneBuildings, "bNukeImmuneBuildings");
 		readYieldChanges(pXML, "GlobalSeaPlotYieldChanges", &m_paiGlobalSeaPlotYieldChange);
+		pXML->GetChildXmlValByName(&m_iGlobalSpaceProductionModifier, "iGlobalSpaceProductionModifier");
+
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+}
+
+// The part of read() for the node Spaceship (added by this mod): the launch of a victory with projects (the spaceship)
+void CvTraitInfo::readSpaceship(CvXMLLoadUtility* pXML)
+{
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Spaceship"))
+	{
+		pXML->GetChildXmlValByName(&m_iLaunchDelayPercent, "iLaunchDelayPercent");
+		pXML->GetChildXmlValByName(&m_iLaunchSuccessChange, "iLaunchSuccessChange");
 
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
@@ -4842,6 +4876,7 @@ bool CvTraitInfo::read(CvXMLLoadUtility* pXML)
 	readAbilities(pXML);
 	readCivicRules(pXML);
 	readBuildingEffects(pXML);
+	readSpaceship(pXML);
 	readConditionalFreeTraits(pXML);
 	readFreePromotionSets(pXML);
 	readPlotYieldChanges(pXML);

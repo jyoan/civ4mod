@@ -2720,4 +2720,22 @@
 		<Spanish>[ICON_BULLET]Cannot build: </Spanish>
 		<Japanese>[ICON_BULLET]&#20316;&#12428;&#12394;&#12356;&#26045;&#35373;: </Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_LAUNCH_DELAY</Tag>
+		<English>[ICON_BULLET]%D1_Mod%% Turns for the Spaceship to Arrive</English>
+		<French>[ICON_BULLET]%D1_Mod%% Turns for the Spaceship to Arrive</French>
+		<German>[ICON_BULLET]%D1_Mod%% Turns for the Spaceship to Arrive</German>
+		<Italian>[ICON_BULLET]%D1_Mod%% Turns for the Spaceship to Arrive</Italian>
+		<Spanish>[ICON_BULLET]%D1_Mod%% Turns for the Spaceship to Arrive</Spanish>
+		<Japanese>[ICON_BULLET]&#23431;&#23449;&#33337;&#12364;&#21040;&#36948;&#12377;&#12427;&#12414;&#12391;&#12398;&#26399;&#38291; %D1_Mod%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_LAUNCH_SUCCESS</Tag>
+		<English>[ICON_BULLET]%D1_Mod%% Chance of Spaceship Success</English>
+		<French>[ICON_BULLET]%D1_Mod%% Chance of Spaceship Success</French>
+		<German>[ICON_BULLET]%D1_Mod%% Chance of Spaceship Success</German>
+		<Italian>[ICON_BULLET]%D1_Mod%% Chance of Spaceship Success</Italian>
+		<Spanish>[ICON_BULLET]%D1_Mod%% Chance of Spaceship Success</Spanish>
+		<Japanese>[ICON_BULLET]&#23431;&#23449;&#33337;&#12398;&#25104;&#21151;&#29575; %D1_Mod%%</Japanese>
+	</TEXT>
 </Civ4GameText>

@@ -2853,6 +2853,23 @@ bool CvTeam::hasPlayerTraitFlag(bool (CvTraitInfo::*pGetter)(int) const, int iAr
 	return false;
 }
 
+// The sum of a value of the traits (CvPlayer::sumTraitValues) over the living players of the team (added by this mod)
+int CvTeam::sumPlayerTraitValues(int (CvTraitInfo::*pGetter)() const) const
+{
+	int iSum = 0;
+	int iI;
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
+		{
+			iSum += GET_PLAYER((PlayerTypes)iI).sumTraitValues(pGetter);
+		}
+	}
+
+	return iSum;
+}
+
 // A living player of the team runs a civic with the flag (added by this mod)
 bool CvTeam::hasPlayerCivicFlag(bool (CvCivicInfo::*pGetter)() const) const
 {
@@ -5210,7 +5227,17 @@ int CvTeam::getVictoryDelay(VictoryTypes eVictory) const
 		}
 	}
 
-	return (GC.getGameINLINE().victoryDelay(eVictory)  * (100 + iExtraDelayPercent)) / 100;
+	int iDelay = (GC.getGameINLINE().victoryDelay(eVictory)  * (100 + iExtraDelayPercent)) / 100;
+
+	// Spaceship/iLaunchDelayPercent of the traits (added by this mod): the players of the team add up, down to 10% of the turns.
+	// A victory without a delay (0 turns) stays so
+	int iTraitPercent = sumPlayerTraitValues(&CvTraitInfo::getLaunchDelayPercent);
+	if (iTraitPercent != 0 && iDelay > 0)
+	{
+		iDelay = std::max(1, (iDelay * std::max(10, 100 + iTraitPercent)) / 100);
+	}
+
+	return iDelay;
 }
 
 void CvTeam::setCanLaunch(VictoryTypes eVictory, bool bCan)
@@ -5243,6 +5270,14 @@ int CvTeam::getLaunchSuccessRate(VictoryTypes eVictory) const
 				iSuccessRate -= (kProject.getSuccessRate() * (kProject.getVictoryThreshold(eVictory) - iCount));
 			}
 		}
+	}
+
+	// Spaceship/iLaunchSuccessChange of the traits (added by this mod): the players of the team add up. A rate of 100 stays
+	// the best, and a team below the minimum of the parts (returned 0 above) gets nothing
+	int iTraitChange = sumPlayerTraitValues(&CvTraitInfo::getLaunchSuccessChange);
+	if (iTraitChange != 0)
+	{
+		iSuccessRate = std::min(100, iSuccessRate + iTraitChange);
 	}
 
 	return iSuccessRate;

@@ -2001,4 +2001,31 @@
 		<Spanish>Test Civic (Tech Gap)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#25216;&#34899;&#12398;&#24046;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_SPACE</Tag>
+		<English>Test Trait (Spaceship)</English>
+		<French>Test Trait (Spaceship)</French>
+		<German>Test Trait (Spaceship)</German>
+		<Italian>Test Trait (Spaceship)</Italian>
+		<Spanish>Test Trait (Spaceship)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#23431;&#23449;&#33337;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_SPACE_SHORT</Tag>
+		<English>Space</English>
+		<French>Space</French>
+		<German>Space</German>
+		<Italian>Space</Italian>
+		<Spanish>Space</Spanish>
+		<Japanese>&#23431;&#23449;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_SPACE</Tag>
+		<English>Test Civic (Spaceship)</English>
+		<French>Test Civic (Spaceship)</French>
+		<German>Test Civic (Spaceship)</German>
+		<Italian>Test Civic (Spaceship)</Italian>
+		<Spanish>Test Civic (Spaceship)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#23431;&#23449;&#33337;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

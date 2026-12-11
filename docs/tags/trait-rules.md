@@ -320,9 +320,21 @@
   - `bAllowsNukes`（核が使えるようになる）。志向を得たときに `CvGame::makeNukesValid(true)`。建物・プロジェクトと同じく全プレイヤーが対象で、あとで失っても戻らない。核のユニットの技術は別に必要。
   - `bNukeImmuneBuildings`（核攻撃を受けたこの志向のプレイヤーの都市で、建物が壊れない）。`CvPlot::nuke`。建物の `bNukeImmune` を都市全体に広げたもの。ユニットと人口は影響を受ける。
   - `GlobalSeaPlotYieldChanges`（全都市の海タイルの産出。`iYield` を食料・生産・商業の順に）。`CvPlayer::changeSeaPlotYield`。
+  - `iGlobalSpaceProductionModifier`（全都市の宇宙船の部品の生産補正 %）。2026-12-11。志向の得失で `CvPlayer::changeSpaceProductionModifier` を足し引きするので、`getProductionModifier(ProjectTypes)` と都市の生産の説明に自動で出る（建物の `iGlobalSpaceProductionModifier` と同じ）。
 - 全都市に置く建物（ダミー建物）の代わりになる。説明文は建物のテキストキーを流用する（`TXT_KEY_BUILDING_ANARCHY_MOD` など）。`bNukeImmuneBuildings` だけ `TXT_KEY_TRAIT_NUKE_IMMUNE_BUILDINGS`。
 - 建物と違い、都市ごとの値（緊急生産の怒り・空軍の数・空輸）はそのつど志向を合計するので、志向を得た後に建てた都市にも、失ったときにも自動で反映される。セーブデータは変わらない。
 - 志向を失って空軍の上限が下がっても、超えた空軍ユニットを追い出す処理はない。緊急生産の怒りの残りの期間は、志向の得失では比率で調整し直さない。
 - AI は BtS と同じ関数で値を見るので、AI 側の追加はない。
-- Python: `CvTraitInfo.getAnarchyModifier()`・`getHurryAngerModifier()`・`getAirUnitCapacity()`・`getAirlift()`・`isAllowsNukes()`・`isNukeImmuneBuildings()`・`getGlobalSeaPlotYieldChange(i)`
+- Python: `CvTraitInfo.getAnarchyModifier()`・`getHurryAngerModifier()`・`getAirUnitCapacity()`・`getAirlift()`・`isAllowsNukes()`・`isNukeImmuneBuildings()`・`getGlobalSeaPlotYieldChange(i)`・`getGlobalSpaceProductionModifier()`
+
+## `TraitInfo/Spaceship`（宇宙船の打ち上げ）
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-11。宇宙船（プロジェクトの部品 `bSpaceship` を集めて打ち上げ、到着で勝つ勝利条件）の打ち上げに効く志向のノード。どれも省略可。値は志向の合計で、さらに `CvTeam::sumPlayerTraitValues` で同じチームの生存しているプレイヤーの分も足す（チームの計算なので、打ち上げたプレイヤーを区別しない）。部品の生産補正は `BuildingEffects/iGlobalSpaceProductionModifier`。
+  - `iLaunchDelayPercent`（打ち上げから到着までのターン数の増減 %。-50 で半分）。`CvTeam::getVictoryDelay` が元の結果（`VictoryDelayTurns` × ゲームスピード × エンジン・スラスター不足の遅れ）に掛ける。元の 10% が下限、最低 1 ターン、元が 0 のときは 0。`CvPlayer::launch` が打ち上げの瞬間にカウントダウンへ入れるので、そのあと志向を失っても変わらない。打ち上げ確認の到着予定日（`CvDLLButtonPopup`）・宇宙船の画面（Python の `getVictoryDelay`）・AI（`AI_launch`）は同じ関数を呼ぶので自動で反映される。
+  - `iLaunchSuccessChange`（到着の判定の成功率に足すパーセントポイント）。`CvTeam::getLaunchSuccessRate` が元の結果（100% からケーシングなどの不足ぶんを引いたもの）に足し、100% で止める。最小の部品数に満たないときの 0% には足さない。判定は `CvGame::checkVictory` が到着のときに 1 回行い、そのときのチームの志向で計算する。宇宙船の画面の「成功率」・AI の打ち上げ判断も同じ関数。
+- 説明文は新しいキー `TXT_KEY_TRAIT_LAUNCH_DELAY`・`TXT_KEY_TRAIT_LAUNCH_SUCCESS`（`CvGameTextMgr::parseTraitSpaceship`）。
+- セーブデータは変わらない（打ち上げ済みのカウントダウンは元の仕組みで保存される）。
+- AI は元の関数を通じて値を使うので、AI 側の追加はない。
+- Python: `CvTraitInfo.getLaunchDelayPercent()`・`getLaunchSuccessChange()`
 
