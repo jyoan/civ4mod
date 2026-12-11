@@ -1706,6 +1706,7 @@
 				<TraitType>TRAIT_TAWANTINSUYU</TraitType>
 			</PrereqOrTraits>
 			<UnitsFromBuild>BUILD_FARM</UnitsFromBuild>
+			<bFromAdjacentPlot>1</bFromAdjacentPlot>
 		</BuildInfo>
 	</BuildInfos>
 </Civ4BuildInfos>

@@ -645,7 +645,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - ワイナ・カパック（道・山・移動・交易網）と分けて、「征服した土地を帝国に組み込み、民を働かせる」建国者にした
 - **アンデネス**（固有の施設。2026-12-11）: 丘陵で、灌漑できるタイルにだけ作れる（隣の農場からの灌漑の連鎖でも可。ユーザーが受け入れた妥協）。食料は農場と同じ（灌漑で +1、生物学で +1）で、灌漑を運ぶ。隣接する山岳 1 つにつき食料 +1。隣接する山岳のタイルにも食料 +1（インカの「アンデスの民」で山岳を働かせられる）。農場はそのまま作れる（農場は丘陵に作れないので、丘陵の食料の施設になる）。社会制度・志向の農場への効果も受ける
 - **トンネル**（固有の施設。2026-12-11）: 山岳に作る入口。1 つの山脈（つながった山岳）に入口が 2 つ以上あると、陸上ユニットは山脈の中を移動力を使わずに通り抜けられる（中では止まれず、出入りは入口だけ）。山脈は交易網をつなぐ。ほかの文明も使え、戦争中の相手の領土の山岳は、敵の道路を使えるユニット（特別奇襲）だけ。前提技術は石工術、作業量 1000（鉱山と同じ）
-- 今は労働者が山岳に入って入口を作る。隣のタイルを選んで作る UI（できたら人間の労働者は山岳に入れなくする）と、AI に入口を作らせるコードは、この後の段階で足す（`docs/v2-ideas.md` の「パチャクティ」）
+- 人間のプレイヤーは、労働者のいるタイルの隣の山岳を選んで入口を作る（`bFromAdjacentPlot`。人間の労働者は山岳に入らない）。AI の労働者は山岳に入って作る。AI に入口を作らせるコードは、この後の段階で足す（`docs/v2-ideas.md` の「パチャクティ」）
 - 画像は仮のもの（絵はワイナ・カパック）
 
 #### 未決定の小さな点
@@ -734,7 +734,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `LEADER_PACHACUTI`（パチャクティ） | インカの 2 人目の指導者（2026-12-11。ワイナ・カパックの複製）。遺産の重み 50（コリカンチャ・マチュ・ピチュ）、近くの相手への戦争の戦力比 120（征服）、都市を焼かない（帝国に組み込む）、好きな社会制度は官僚制（4 つの地方の行政）。フレーバーは生産 5・軍事 3。外交の音楽と、仮の絵はワイナ・カパック。志向は組織・防衛・タワンティンスーユ |
 | `TRAIT_TAWANTINSUYU`（タワンティンスーユ、短縮名「四州」） | パチャクティの志向。`iOccupationTimeModifier` -50、`iWorkerSpeedModifier` 50、`CityFoundedUnits`（`UNITCLASS_WORKER`） |
 | `IMPROVEMENT_ANDENES`・`BUILD_ANDENES`（アンデネス） | 農場とその作業の複製（2026-12-11）。施設は `bHillsMakesValid` 1・`bFreshWaterMakesValid` 0・`bRequiresFlatlands` 0・`TerrainMakesValids` なし（丘陵だけ）、`AdjacentPeakYieldChanges` 食料 1、`ReplacedImprovement` 農場、`AdjacentPlotYieldChanges`（`TERRAIN_PEAK` 食料 1）。作業は `PrereqOrTraits`（タワンティンスーユ）・`UnitsFromBuild`（農場。`ReplacedBuild` なしなので農場も残る）、ホットキーなし。3D とボタンは農場のまま |
-| `IMPROVEMENT_INCA_TUNNEL`・`BUILD_INCA_TUNNEL`（トンネル） | 検証用施設（山脈のトンネル）とその作業の複製（2026-12-11）。施設は `bTunnel`、山岳だけ（`TerrainMakesValids` の `TERRAIN_PEAK`）、産出なし。作業は前提技術が石工術、`iTime` 1000、`PrereqOrTraits`（タワンティンスーユ）・`UnitsFromBuild`（農場）。3D とボタンは鉱山のまま |
+| `IMPROVEMENT_INCA_TUNNEL`・`BUILD_INCA_TUNNEL`（トンネル） | 検証用施設（山脈のトンネル）とその作業の複製（2026-12-11）。施設は `bTunnel`、山岳だけ（`TerrainMakesValids` の `TERRAIN_PEAK`）、産出なし。作業は前提技術が石工術、`iTime` 1000、`PrereqOrTraits`（タワンティンスーユ）・`UnitsFromBuild`（農場）・`bFromAdjacentPlot`。3D とボタンは鉱山のまま |
 
 ## 確認の記録
 
