@@ -56,6 +56,22 @@
 <iWarWearinessMax>100</iWarWearinessMax>
 ```
 
+### ConditionalCombat/TechGap
+
+- 値: `<TechGap>` ノードの中に、整数の `iPerTech`・`iPerTechCost`・`iMax`（どれも省略できる）。
+- 相手のチームが持つ技術が持ち主のチームより多いとき、その差が開くほど戦闘力が増える。持ち主のほうが進んでいるときは 0。相手が蛮族のチームでも数える（動物も蛮族のチーム）。
+- `iPerTech`: 持っている技術の個数の差 1 個につきの戦闘力 %。
+- `iPerTechCost`: 持っている技術の費用（XML の基本値 `iCost`）の合計の差が、平均的な技術 1 個分につきの戦闘力 %。平均的な技術 1 個の費用は、全技術の費用の合計 ÷ 技術の数。ゲーム速度・難易度・都市の数では変わらず、後ろの時代の技術の差ほど大きく効く。
+- `iMax`: 結果の上限（%。0 なら上限なし）。
+- 昇進が複数あれば、3 つとも足す。`iPerTech` と `iPerTechCost` の両方を書いたときは、足した結果に上限をかける。
+
+```xml
+<TechGap>
+	<iPerTech>3</iPerTech>
+	<iMax>60</iMax>
+</TechGap>
+```
+
 ## ConditionalCombat/AttitudeCombatPercents
 
 - 値: `<AttitudeCombatPercent>`（`<AttitudeType>` と `<iCombatPercent>`）のリスト。最後に `<iMaxPercent>`（省略できる。既定 -1 = 上限なし）。

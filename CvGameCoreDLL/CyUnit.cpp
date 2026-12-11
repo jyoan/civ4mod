@@ -679,6 +679,11 @@ int CyUnit::getRevengeCombatModifier(int ePlayer)
 	return m_pUnit ? m_pUnit->getRevengeCombatModifier((PlayerTypes)ePlayer) : 0;
 }
 
+int CyUnit::getTechGapCombatModifier(int ePlayer)
+{
+	return m_pUnit ? m_pUnit->getTechGapCombatModifier((PlayerTypes)ePlayer) : 0;
+}
+
 int CyUnit::getDefenseCombatPercent()
 {
 	return m_pUnit ? m_pUnit->getDefenseCombatPercent() : 0;

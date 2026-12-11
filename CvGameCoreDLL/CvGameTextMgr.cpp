@@ -2042,6 +2042,15 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 				szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_FORMER_MASTER_MOD", iModifier));
 			}
 
+			// ConditionalCombat/TechGap of the promotions of the attacker (added by this mod)
+			iModifier = pAttacker->getTechGapCombatModifier(pDefender->getOwnerINLINE());
+
+			if (iModifier != 0)
+			{
+				szString.append(NEWLINE);
+				szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_TECH_GAP_MOD", iModifier));
+			}
+
 			// AttackFromTerrains / AttackFromFeatures of the promotions of the attacker (added by this mod)
 			iModifier = pAttacker->getAttackFromPlotPercent(pAttacker->plot());
 
@@ -2332,6 +2341,15 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 			{
 				szString.append(NEWLINE);
 				szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_FORMER_MASTER_MOD", iModifier));
+			}
+
+			// ConditionalCombat/TechGap of the promotions of the defender (added by this mod)
+			iModifier = pDefender->getTechGapCombatModifier(pAttacker->getOwnerINLINE());
+
+			if (iModifier != 0)
+			{
+				szString.append(NEWLINE);
+				szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_TECH_GAP_MOD", iModifier));
 			}
 
 			iModifier = pDefender->domainModifier(pAttacker->getDomainType());
@@ -5018,6 +5036,25 @@ void CvGameTextMgr::parsePromotionSpecialEffects(CvWStringBuffer& szBuffer, Prom
 	{
 		szBuffer.append(pcNewline);
 		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_FORMER_MASTER_COMBAT", GC.getPromotionInfo(ePromotion).getFormerMasterCombatPercent()));
+	}
+
+	// ConditionalCombat/TechGap (added by this mod)
+	if (GC.getPromotionInfo(ePromotion).getTechGapPerTech() != 0)
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_TECH_GAP_PER_TECH_COMBAT", GC.getPromotionInfo(ePromotion).getTechGapPerTech()));
+	}
+
+	if (GC.getPromotionInfo(ePromotion).getTechGapPerTechCost() != 0)
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_TECH_GAP_PER_COST_COMBAT", GC.getPromotionInfo(ePromotion).getTechGapPerTechCost()));
+	}
+
+	if ((GC.getPromotionInfo(ePromotion).getTechGapPerTech() != 0 || GC.getPromotionInfo(ePromotion).getTechGapPerTechCost() != 0) && GC.getPromotionInfo(ePromotion).getTechGapMaxPercent() > 0)
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_TECH_GAP_MAX", GC.getPromotionInfo(ePromotion).getTechGapMaxPercent()));
 	}
 
 	// ConditionalCombat/iRevenge (added by this mod)

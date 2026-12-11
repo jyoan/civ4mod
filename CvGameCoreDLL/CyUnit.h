@@ -181,6 +181,7 @@ public:
 	int getStrongerEnemyCombatModifier(int ePlayer);	// added by this mod
 	int getFormerMasterCombatModifier(int ePlayer);	// added by this mod
 	int getRevengeCombatModifier(int ePlayer);	// added by this mod
+	int getTechGapCombatModifier(int ePlayer);	// added by this mod
 	int getDefenseCombatPercent();	// added by this mod
 	int getAttitudeCombatPercent();	// added by this mod
 	int getAnarchyCombatModifier();	// added by this mod

@@ -439,6 +439,7 @@ public:
 	int getStrongerEnemyCombatModifier(PlayerTypes ePlayer) const;	// added by this mod: iStrongerEnemyCombatPercent of the promotions. Exposed to Python
 	int getFormerMasterCombatModifier(PlayerTypes ePlayer) const;	// added by this mod: iFormerMasterCombatPercent of the promotions. Exposed to Python
 	int getRevengeCombatModifier(PlayerTypes ePlayer) const;	// added by this mod: ConditionalCombat/iRevenge of the promotions. Exposed to Python
+	int getTechGapCombatModifier(PlayerTypes ePlayer) const;	// added by this mod: ConditionalCombat/TechGap of the promotions. Exposed to Python
 	int getDefenseCombatPercent() const;	// added by this mod: ConditionalCombat/iDefense of the promotions. Exposed to Python
 	int getAttitudeCombatPercent() const;	// added by this mod: AttitudeCombatPercents of the promotions, after the caps. Exposed to Python
 	int getAttitudeCombatPercentOf(AttitudeTypes eAttitude) const;	// added by this mod: the part of eAttitude before the caps, for the help texts
@@ -925,6 +926,9 @@ protected:
 	int m_iFormerMasterCombatPercent;		// added by this mod: sum over the promotions (not saved)
 	int m_iRevengeCombatPercent;			// added by this mod: sum over the promotions (not saved)
 	int m_iDefenseCombatPercent;			// added by this mod: sum over the promotions (not saved)
+	int m_iTechGapPerTech;				// added by this mod: sum over the promotions (not saved)
+	int m_iTechGapPerTechCost;			// added by this mod: sum over the promotions (not saved)
+	int m_iTechGapMaxPercent;			// added by this mod: sum over the promotions (not saved)
 	int m_iAttitudeCombatCount;				// added by this mod: promotions with AttitudeCombatPercents (not saved)
 	int m_iAnarchyCombatPercent;			// added by this mod: sum over the promotions (not saved)
 	int m_iGoldenAgeCombatPercent;			// added by this mod: sum over the promotions (not saved)

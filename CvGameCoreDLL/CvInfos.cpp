@@ -2005,6 +2005,9 @@ m_iCombatGoldPerStrength(0),
 m_iFormerMasterCombatPercent(0),
 m_iRevengeCombatPercent(0),
 m_iDefenseCombatPercent(0),
+m_iTechGapPerTech(0),
+m_iTechGapPerTechCost(0),
+m_iTechGapMaxPercent(0),
 m_iAttitudeCombatMaxPercent(-1),
 m_iAnarchyCombatPercent(0),
 m_iGoldenAgeCombatPercent(0),
@@ -2634,6 +2637,22 @@ int CvPromotionInfo::getFormerMasterCombatPercent() const
 int CvPromotionInfo::getRevengeCombatPercent() const
 {
 	return m_iRevengeCombatPercent;
+}
+
+// ConditionalCombat/TechGap (added by this mod): see CvUnit::getTechGapCombatModifier
+int CvPromotionInfo::getTechGapPerTech() const
+{
+	return m_iTechGapPerTech;
+}
+
+int CvPromotionInfo::getTechGapPerTechCost() const
+{
+	return m_iTechGapPerTechCost;
+}
+
+int CvPromotionInfo::getTechGapMaxPercent() const
+{
+	return m_iTechGapMaxPercent;
 }
 
 // ConditionalCombat/iDefense (added by this mod): see CvUnit::maxCombatStr
@@ -3522,13 +3541,24 @@ void CvPromotionInfo::read(FDataStreamBase* stream)
 			m_aszConstructionBuildTypes.push_back(szBuild);
 		}
 	}
+
+	// uiFlag < 31: cache written before ConditionalCombat/TechGap existed
+	m_iTechGapPerTech = 0;
+	m_iTechGapPerTechCost = 0;
+	m_iTechGapMaxPercent = 0;
+	if (uiFlag > 30)
+	{
+		stream->Read(&m_iTechGapPerTech);
+		stream->Read(&m_iTechGapPerTechCost);
+		stream->Read(&m_iTechGapMaxPercent);
+	}
 }
 
 void CvPromotionInfo::write(FDataStreamBase* stream)
 {
 	CvHotkeyInfo::write(stream);
 
-	uint uiFlag = 30;	// 30: Construction, 29: iConqueredCityAttack, 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by this mod)
+	uint uiFlag = 31;	// 31: ConditionalCombat/TechGap, 30: Construction, 29: iConqueredCityAttack, 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by this mod)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iLayerAnimationPath);			
@@ -3697,6 +3727,9 @@ void CvPromotionInfo::write(FDataStreamBase* stream)
 	{
 		stream->WriteString(m_aszConstructionBuildTypes[iConstruction]);
 	}
+	stream->Write(m_iTechGapPerTech);
+	stream->Write(m_iTechGapPerTechCost);
+	stream->Write(m_iTechGapMaxPercent);
 }
 
 // Reads a list like <BonusAffinities> (szListTag): any number of szItemTag with szTypeTag and the number szValueTag. The
@@ -3980,6 +4013,14 @@ bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 			pXML->GetChildXmlValByName(&m_iEncirclementMaxUnitsPerPlot, "iMaxUnitsPerPlot", -1);
 			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 		}
+			// TechGap: iPerTech, iPerTechCost, iMax
+			if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "TechGap"))
+			{
+				pXML->GetChildXmlValByName(&m_iTechGapPerTech, "iPerTech");
+				pXML->GetChildXmlValByName(&m_iTechGapPerTechCost, "iPerTechCost");
+				pXML->GetChildXmlValByName(&m_iTechGapMaxPercent, "iMax");
+				gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+			}
 		readTypeValueList(pXML, "AttackFromTerrains", "AttackFromTerrain", "TerrainType", "iAttackFromTerrain", GC.getNumTerrainInfos(), m_aiAttackFromTerrainPercent);
 		readTypeValueList(pXML, "AttackFromFeatures", "AttackFromFeature", "FeatureType", "iAttackFromFeature", GC.getNumFeatureInfos(), m_aiAttackFromFeaturePercent);
 		// BuildingCombatPercents
