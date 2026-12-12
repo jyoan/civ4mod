@@ -195,6 +195,10 @@
 
 - `iMaintenanceModifier` 以外は、ゲーム開始時に適用する（開始時）。
 
+### TraitInfo/iUnitUpkeepModifier
+
+- 値: 整数（%）。ユニットの維持費（扶養費と国外の補給費）を増減する。-50 で半分、-100 以下で無料。そのつど計算する。
+
 ## 戦闘
 
 ### TraitInfo/bStackCityDefense

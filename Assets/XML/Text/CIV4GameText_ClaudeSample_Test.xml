@@ -2145,4 +2145,31 @@
 		<Spanish>Test Civic (Barbarian Peace)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#34542;&#26063;&#12398;&#24179;&#21644;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_UNIT_UPKEEP</Tag>
+		<English>Test Trait (Unit Upkeep)</English>
+		<French>Test Trait (Unit Upkeep)</French>
+		<German>Test Trait (Unit Upkeep)</German>
+		<Italian>Test Trait (Unit Upkeep)</Italian>
+		<Spanish>Test Trait (Unit Upkeep)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#32173;&#25345;&#36027;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_UNIT_UPKEEP_SHORT</Tag>
+		<English>Upkeep</English>
+		<French>Upkeep</French>
+		<German>Upkeep</German>
+		<Italian>Upkeep</Italian>
+		<Spanish>Upkeep</Spanish>
+		<Japanese>&#32173;&#25345;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_UNIT_UPKEEP</Tag>
+		<English>Test Civic (Unit Upkeep)</English>
+		<French>Test Civic (Unit Upkeep)</French>
+		<German>Test Civic (Unit Upkeep)</German>
+		<Italian>Test Civic (Unit Upkeep)</Italian>
+		<Spanish>Test Civic (Unit Upkeep)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#32173;&#25345;&#36027;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

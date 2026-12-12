@@ -918,6 +918,7 @@
 	<ElementType name="iFreeMilitaryUnitsPopulationPercent" content="textOnly" dt:type="int"/>
 	<ElementType name="iGoldPerUnit" content="textOnly" dt:type="int"/>
 	<ElementType name="iGoldPerMilitaryUnit" content="textOnly" dt:type="int"/>
+	<ElementType name="iUnitUpkeepModifier" content="textOnly" dt:type="int"/>
 	<!-- Trait tags: Religions and corporations -->
 	<ElementType name="iStateReligionHappiness" content="textOnly" dt:type="int"/>
 	<ElementType name="iStateReligionHealth" content="textOnly" dt:type="int"/>
@@ -1704,6 +1705,7 @@
 		<element type="iFreeMilitaryUnitsPopulationPercent" minOccurs="0"/>
 		<element type="iGoldPerUnit" minOccurs="0"/>
 		<element type="iGoldPerMilitaryUnit" minOccurs="0"/>
+		<element type="iUnitUpkeepModifier" minOccurs="0"/>
 		<!-- Religions and corporations -->
 		<element type="iStateReligionHappiness" minOccurs="0"/>
 		<element type="iStateReligionHealth" minOccurs="0"/>

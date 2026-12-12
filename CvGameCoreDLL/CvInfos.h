@@ -5511,6 +5511,7 @@ public:
 	int getFreeMilitaryUnitsPopulationPercent() const;	// Exposed to Python (added by this mod)
 	int getGoldPerUnit() const;	// Exposed to Python (added by this mod)
 	int getGoldPerMilitaryUnit() const;	// Exposed to Python (added by this mod)
+	int getUnitUpkeepModifier() const;	// Exposed to Python (added by this mod)
 	int getCorporationMaintenanceModifier() const;	// Exposed to Python (added by this mod)
 	int getMaintenanceModifier() const;	// Exposed to Python (added by this mod)
 	int getMaxConscript() const;	// Exposed to Python (added by this mod)
@@ -5956,6 +5957,7 @@ protected:
 	int m_iFreeMilitaryUnitsPopulationPercent;	// added by this mod
 	int m_iGoldPerUnit;	// added by this mod
 	int m_iGoldPerMilitaryUnit;	// added by this mod
+	int m_iUnitUpkeepModifier;	// added by this mod
 	int m_iCorporationMaintenanceModifier;	// added by this mod
 	int m_iMaintenanceModifier;	// added by this mod
 	int m_iMaxConscript;	// added by this mod

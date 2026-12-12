@@ -2009,6 +2009,12 @@
 			</Barbarian>
 			<PyOnBeginTurn>testBarbarianPact(pPlayer)</PyOnBeginTurn>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_UNIT_UPKEEP</Type>
+			<Description>TXT_KEY_TRAIT_TEST_UNIT_UPKEEP</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_UNIT_UPKEEP_SHORT</ShortDescription>
+			<iUnitUpkeepModifier>-50</iUnitUpkeepModifier>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

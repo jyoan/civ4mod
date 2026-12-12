@@ -206,6 +206,14 @@
 - 説明文は社会制度の `TXT_KEY_CIVIC_FREE_UNITS`・`TXT_KEY_CIVIC_FREE_MILITARY_UNITS`・`TXT_KEY_CIVIC_SUPPORT_COSTS`・`TXT_KEY_CIVIC_MILITARY_SUPPORT_COSTS`（社会制度の説明は値でなく真偽値を渡しているが、志向では値を渡す）・`TXT_KEY_CIVIC_NO_MAINT_CORPORATION`（-100 以下）/ `_MOD`、建物の `TXT_KEY_BUILDING_MAINT_MOD`、人口の % は `TXT_KEY_TRAIT_FREE_UNITS_POPULATION` / `TXT_KEY_TRAIT_FREE_MILITARY_UNITS_POPULATION`。
 - Python は `CvTraitInfo` の同名の getter
 
+## `TraitInfo/iUnitUpkeepModifier`
+
+- ファイル: `CIV4TraitInfos.xml`
+- ユニットの維持費の %（2026-12-12。ヴァンダルの指導者志向の案）。負の値で安くなる（-50 で半分。-100 以下で無料）。
+- ユニットの扶養費（無料の数を超えた分、軍事ユニットの分、追加分）と、国外の補給費の両方にかける（`CvPlayer::calculateUnitCost`・`calculateUnitSupply`）。内訳の各項目にかけるので、財務の画面の内訳と合計が合う。
+- 複数の志向は合計。そのつど計算する（志向の変更はすぐ反映され、セーブは変わらない）。
+- 説明文 `TXT_KEY_TRAIT_UNIT_UPKEEP`。Python は `CvTraitInfo.getUnitUpkeepModifier()`。
+
 ## `TraitInfo/bStackCityDefense`
 
 - ファイル: `CIV4TraitInfos.xml`

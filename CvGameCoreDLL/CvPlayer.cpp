@@ -8165,6 +8165,12 @@ int CvPlayer::calculateUnitCost(int& iFreeUnits, int& iFreeMilitaryUnits, int& i
 	iMilitaryCost = iPaidMilitaryUnits * getGoldPerMilitaryUnit();
 	iExtraCost = getExtraUnitCost();
 
+	// iUnitUpkeepModifier of the traits (added by this mod): on each part, so that the finance advisor adds up
+	int iUpkeepPercent = std::max(0, 100 + getUnitUpkeepModifier());
+	iBaseUnitCost = (iBaseUnitCost * iUpkeepPercent) / 100;
+	iMilitaryCost = (iMilitaryCost * iUpkeepPercent) / 100;
+	iExtraCost = (iExtraCost * iUpkeepPercent) / 100;
+
 	iSupport = iMilitaryCost + iBaseUnitCost + iExtraCost;
 
 	iSupport *= GC.getHandicapInfo(getHandicapType()).getUnitCostPercent();
@@ -8224,6 +8230,8 @@ int CvPlayer::calculateUnitSupply(int& iPaidUnits, int& iBaseSupplyCost) const
 
 	iBaseSupplyCost = iPaidUnits * GC.getDefineINT("INITIAL_OUTSIDE_UNIT_GOLD_PERCENT");
 	iBaseSupplyCost /= 100;
+	// iUnitUpkeepModifier of the traits (added by this mod)
+	iBaseSupplyCost = (iBaseSupplyCost * std::max(0, 100 + getUnitUpkeepModifier())) / 100;
 
 	iSupply = iBaseSupplyCost;
 

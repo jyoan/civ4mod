@@ -5909,3 +5909,9 @@ int CvPlayer::getBarbarianGatherRange() const
 {
 	return sumTraitValues(&CvTraitInfo::getBarbarianGatherRange);
 }
+
+// iUnitUpkeepModifier of the traits (added by this mod)
+int CvPlayer::getUnitUpkeepModifier() const
+{
+	return sumTraitValues(&CvTraitInfo::getUnitUpkeepModifier);
+}
