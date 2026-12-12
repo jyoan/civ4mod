@@ -23,7 +23,7 @@ NODE_TYPES = ('NiNode', 'NiBillboardNode', 'NiSwitchNode', 'NiLODNode', 'NiSortA
 MESH_TYPES = ('NiTriShape', 'NiTriStrips')
 OBJECT_TYPES = NODE_TYPES + MESH_TYPES + (
     'NiCamera', 'NiPointLight', 'NiAmbientLight', 'NiDirectionalLight', 'NiSpotLight',
-    'NiParticleSystem', 'NiMeshParticleSystem')
+    'NiParticleSystem', 'NiMeshParticleSystem', 'NiTextureEffect')
 
 
 def fpk_index(path):
