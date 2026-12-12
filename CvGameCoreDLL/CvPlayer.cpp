@@ -21707,6 +21707,10 @@ void CvPlayer::doEvents()
 		}
 	}
 
+	// Events/bAvoidBad of the traits (added by this mod): the bad events are left out before the pick, so another event can
+	// come in their place. Not the triggers that fire at once (iWeight -1)
+	bool bAvoidBad = (bNewEventEligible && isAvoidBadEvents());
+
 	std::vector< std::pair<EventTriggeredData*, int> > aePossibleEventTriggerWeights;
 	int iTotalWeight = 0;
 	for (int i = 0; i < GC.getNumEventTriggerInfos(); ++i)
@@ -21721,8 +21725,15 @@ void CvPlayer::doEvents()
 			EventTriggeredData* pTriggerData = initTriggeredData((EventTriggerTypes)i);
 			if (NULL != pTriggerData)
 			{
-				iTotalWeight += iWeight;
-				aePossibleEventTriggerWeights.push_back(std::make_pair(pTriggerData, iTotalWeight));
+				if (bAvoidBad && isBadEventTriggered(*pTriggerData))
+				{
+					deleteEventTriggered(pTriggerData->getID());
+				}
+				else
+				{
+					iTotalWeight += iWeight;
+					aePossibleEventTriggerWeights.push_back(std::make_pair(pTriggerData, iTotalWeight));
+				}
 			}
 		}
 	}
@@ -21792,7 +21803,7 @@ void CvPlayer::doEvents()
 void CvPlayer::expireEvent(EventTypes eEvent, const EventTriggeredData& kTriggeredData, bool bFail)
 {
 	FAssert(getEventOccured(eEvent) == &kTriggeredData);
-	FAssert(GC.getEventInfo(eEvent).isQuest() || GC.getGameINLINE().getGameTurn() - kTriggeredData.m_iTurn <= 4);
+	FAssert(GC.getEventInfo(eEvent).isQuest() || isChainEventTriggered(kTriggeredData) || GC.getGameINLINE().getGameTurn() - kTriggeredData.m_iTurn <= 4);	// changed by this mod: bNoIgnore
 
 	if (GC.getEventInfo(eEvent).isQuest())
 	{
@@ -21839,6 +21850,14 @@ bool CvPlayer::checkExpireEvent(EventTypes eEvent, const EventTriggeredData& kTr
 
 	if (!kEvent.isQuest())
 	{
+		// bNoIgnore of the trigger (added by this mod): the choices of the parts of a chain of events, and the links given by
+		// them (EventTimes), stay recorded, for the later parts (PrereqEvents) and canDoUnchosen. BtS forgets the other
+		// choices after 2 turns
+		if (isChainEventTriggered(kTriggeredData))
+		{
+			return false;
+		}
+
 		if (GC.getGameINLINE().getGameTurn() - kTriggeredData.m_iTurn > 2)
 		{
 			return true;
@@ -21931,10 +21950,10 @@ void CvPlayer::trigger(const EventTriggeredData& kData)
 	else
 	{
 		// bIgnoreEvents of the traits (added by this mod): the AI ignores the event when even its best choice has a negative
-		// value for it
+		// value for it. Not a trigger with bNoIgnore
 		int iBestValue = 0;
 		EventTypes eEvent = GET_PLAYER(getID()).AI_chooseEventAndValue(kData.getID(), iBestValue);
-		if (NO_EVENT != eEvent && iBestValue < 0 && isIgnoreEvents())
+		if (NO_EVENT != eEvent && iBestValue < 0 && isIgnoreEvents() && !GC.getEventTriggerInfo(kData.m_eTrigger).isNoIgnore())
 		{
 			ignoreEvent(kData.getID());
 		}

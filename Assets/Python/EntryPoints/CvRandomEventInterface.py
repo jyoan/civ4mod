@@ -11,6 +11,7 @@
 #
 import CvUtil
 from CvPythonExtensions import *
+import CvHookUtils	# added by this mod: the common functions (the events of the chains below)
 
 gc = CyGlobalContext()
 localText = CyTranslator()
@@ -4139,4 +4140,38 @@ def canTriggerImpeachmentCity(argsList):
 	if city.isCapital():
 		return true
 	return false
+
+######## Chains of events (added by this mod) ########
+# A part of a chain is a trigger with PrereqEvents (all of them chosen before) and iWeight -1 (it comes at once). A link
+# event without effects, given by every choice of the part before (EventTimes: N turns later), lets any choice lead on.
+# bNoIgnore of the trigger keeps the choice of Events/bIgnore of the traits away, so the chain does not stop.
+# The functions of the events of one civilization (civ-design) are short ones that call the functions of CvHookUtils.py.
+
+def canDoUnchosen(argsList):
+	"""PythonCanDo of a choice in a chain of events: the player can choose it only if the same thing was not chosen in another
+	part of the chain. The same thing is the type without its number at the end: EVENT_X_WISH_GOLD_1, EVENT_X_WISH_GOLD_2 and
+	EVENT_X_WISH_GOLD_3 are one wish in three parts. A choice that cannot be chosen stays grey in the popup"""
+	eEvent = argsList[0]
+	kTriggeredData = argsList[1]
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	szType = gc.getEventInfo(eEvent).getType()
+	szPrefix = szType[:szType.rfind('_') + 1]
+	for iEvent in range(gc.getNumEventInfos()):
+		if iEvent != eEvent:
+			szOther = gc.getEventInfo(iEvent).getType()
+			if szOther.startswith(szPrefix) and szOther[len(szPrefix):].isdigit():
+				if player.getEventOccured(iEvent) != None:
+					return False
+	return True
+
+######## Test data (added by this mod) ########
+
+def applyTestChainThieves(argsList):
+	"PythonCallback of the test chain (EVENT_TEST_CHAIN_WISH_*_3): 2 barbarian warriors near the city, with a message of the number"
+	kTriggeredData = argsList[1]
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	iNum = CvHookUtils.createBarbarianUnits(player.getCity(kTriggeredData.iCityId), 'UNITCLASS_WARRIOR', 2, 2)
+	CvHookUtils.showMessage(player, 'TXT_KEY_CLAUDE_TEST_EVENT_BARBARIANS', (iNum,))
+
+# Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git)
 

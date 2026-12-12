@@ -19,6 +19,9 @@
 - 本人にメッセージ `TXT_KEY_MISC_PARTISANS_CREATED`。
 - 首都・徴兵できるユニット・置けるタイルのどれかがなければ何もしない。
 - 例: `bConquest and createPartisans(pPlayer, pCity, 2 + iPopulation, iCultureLevel)`（Python 2.4 は条件式がないので `and` で書く）。
+- 共通関数 `createBarbarianUnits(pCity, 'UNITCLASS_WARRIOR', iNum, iRange)`（2026-12-12。物語のイベントの盗賊など）: 都市から iRange タイル以内の陸（都市のタイル、通行不能、都市、ユニットのいるタイルを除く）に、蛮族の文明のそのユニットを 1 体ずつランダムに置く。置いた数を返す。
+  - 「蛮族なし」のゲームや、置けるタイルがなければ置かない。
+  - イベントの `PythonCallback` からは、`CvRandomEventInterface.py` の短い関数で呼ぶ（`docs/tags/civic.md` の `EventTriggerInfo/bNoIgnore`）。
 - `PyOnBuildingBuilt`（2026-11-22 に追加。バビロニアの案）はそのプレイヤーの都市が生産で建物を完成した後（`CvCity::popOrder` で、建物の `PyOnBuilt` の直後、`onBuildingBuilt` の前。建物の `PyOnBuilt` と同じく、無料の建物・イベント・Python で置いた建物では呼ばない）で、名前は `pPlayer`・`eTrait`・`pCity`・`eBuilding`。
 - 共通関数 `isBuildingClassIn(eBuilding, ['BUILDINGCLASS_GRANARY', ...])`（その建物の種類が一覧のどれか。固有建物も種類で判定する）。
 - 例: `isBuildingClassIn(eBuilding, ['BUILDINGCLASS_GRANARY']) and pCity.changePopulation(1)`。

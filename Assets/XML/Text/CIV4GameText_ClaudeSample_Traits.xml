@@ -2478,6 +2478,15 @@
 		<Japanese>[ICON_BULLET]&#12521;&#12531;&#12480;&#12512;&#12452;&#12505;&#12531;&#12488;&#12434;&#28961;&#35222;&#12391;&#12365;&#12427;&#65288;&#12452;&#12505;&#12531;&#12488;&#12398;&#30011;&#38754;&#12395;&#36984;&#25246;&#32930;&#12364;&#22679;&#12360;&#12427;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_AVOID_BAD_EVENTS</Tag>
+		<English>[ICON_BULLET]Bad random events never happen (another event is picked instead)</English>
+		<French>[ICON_BULLET]Bad random events never happen (another event is picked instead)</French>
+		<German>[ICON_BULLET]Bad random events never happen (another event is picked instead)</German>
+		<Italian>[ICON_BULLET]Bad random events never happen (another event is picked instead)</Italian>
+		<Spanish>[ICON_BULLET]Bad random events never happen (another event is picked instead)</Spanish>
+		<Japanese>[ICON_BULLET]&#24746;&#12356;&#12521;&#12531;&#12480;&#12512;&#12452;&#12505;&#12531;&#12488;&#12364;&#36215;&#12365;&#12394;&#12356;&#65288;&#20195;&#12431;&#12426;&#12395;&#12411;&#12363;&#12398;&#12452;&#12505;&#12531;&#12488;&#12364;&#36984;&#12400;&#12428;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_EVENT_CHANCE_CHANGE</Tag>
 		<English>[ICON_BULLET]%d1%% added to the chance of a random event each turn (1 to 10%% by era)</English>
 		<French>[ICON_BULLET]%d1%% added to the chance of a random event each turn (1 to 10%% by era)</French>

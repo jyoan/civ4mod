@@ -2864,6 +2864,34 @@ bool CvPlayer::isIgnoreEvents() const
 	return hasTraitFlag(&CvTraitInfo::isIgnoreEvents);
 }
 
+// Events/bAvoidBad of the traits (added by this mod): see doEvents
+bool CvPlayer::isAvoidBadEvents() const
+{
+	return hasTraitFlag(&CvTraitInfo::isAvoidBadEvents);
+}
+
+// Events/bAvoidBad of the traits (added by this mod): the triggered event is bad for the player as the AI values it (even its
+// best choice has a negative value, as for the AI with bIgnoreEvents). Never for a trigger with bNoIgnore. The value uses
+// the synchronized random numbers, so call it on every computer
+bool CvPlayer::isBadEventTriggered(const EventTriggeredData& kTriggeredData) const
+{
+	if (kTriggeredData.m_eTrigger == NO_EVENTTRIGGER || GC.getEventTriggerInfo(kTriggeredData.m_eTrigger).isNoIgnore())
+	{
+		return false;
+	}
+
+	int iBestValue = 0;
+	EventTypes eEvent = GET_PLAYER(getID()).AI_chooseEventAndValue(kTriggeredData.getID(), iBestValue);
+	return (NO_EVENT != eEvent && iBestValue < 0);
+}
+
+// bNoIgnore of the triggers (added by this mod): the triggered data is of a part of a chain of events. Its choices (and the
+// links that they give with EventTimes, recorded with the same data) stay recorded (checkExpireEvent)
+bool CvPlayer::isChainEventTriggered(const EventTriggeredData& kTriggeredData) const
+{
+	return (kTriggeredData.m_eTrigger != NO_EVENTTRIGGER && GC.getEventTriggerInfo(kTriggeredData.m_eTrigger).isNoIgnore());
+}
+
 // iEventChanceChange of the traits (added by this mod): see doEvents
 int CvPlayer::getEventChanceChange() const
 {
@@ -3318,6 +3346,12 @@ void CvPlayer::ignoreEvent(int iEventTriggeredId)
 
 	EventTriggeredData* pTriggeredData = getEventTriggered(iEventTriggeredId);
 	if (NULL == pTriggeredData || pTriggeredData->m_eTrigger == NO_EVENTTRIGGER || !isIgnoreEvents())
+	{
+		return;
+	}
+
+	// bNoIgnore of the trigger: it cannot be ignored
+	if (GC.getEventTriggerInfo(pTriggeredData->m_eTrigger).isNoIgnore())
 	{
 		return;
 	}

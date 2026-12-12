@@ -25763,7 +25763,8 @@ CvEventTriggerInfo::CvEventTriggerInfo() :
 	m_bHeadquarters(false),
 	m_bProbabilityUnitMultiply(false),
 	m_bProbabilityBuildingMultiply(false),
-	m_bPrereqEventCity(false)
+	m_bPrereqEventCity(false),
+	m_bNoIgnore(false)
 {
 }
 
@@ -25961,6 +25962,14 @@ int CvEventTriggerInfo::getPrereqOrTraits(int i) const
 const std::vector<int>& CvEventTriggerInfo::getPrereqOrTraitsVector() const
 {
 	return m_aiPrereqOrTraits;
+}
+
+// bNoIgnore (added by this mod): the choice of Events/bIgnore of the traits is not in the popup of this trigger, the AI with
+// bIgnore does not ignore it, and Events/bAvoidBad does not leave it out. For the parts of the chains (stories), which
+// would stop there
+bool CvEventTriggerInfo::isNoIgnore() const
+{
+	return m_bNoIgnore;
 }
 
 int CvEventTriggerInfo::getPrereqAndTechs(int i) const
@@ -26427,13 +26436,20 @@ void CvEventTriggerInfo::read(FDataStreamBase* stream)
 	{
 		m_aiPrereqOrTraits.clear();
 	}
+
+	// uiFlag < 2: cache written before bNoIgnore existed (added by this mod)
+	m_bNoIgnore = false;
+	if (uiFlag > 1)
+	{
+		stream->Read(&m_bNoIgnore);
+	}
 }
 
 void CvEventTriggerInfo::write(FDataStreamBase* stream)
 {
 	CvInfoBase::write(stream);
 
-	uint uiFlag=1;	// 1: PrereqOrTraits (added by this mod)
+	uint uiFlag=2;	// 1: PrereqOrTraits, 2: bNoIgnore (added by this mod)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iPercentGamesActive);
@@ -26578,6 +26594,7 @@ void CvEventTriggerInfo::write(FDataStreamBase* stream)
 	stream->WriteString(m_szPythonCanDoCity);
 	stream->WriteString(m_szPythonCanDoUnit);
 	writePrereqOrTraits(stream, m_aiPrereqOrTraits);
+	stream->Write(m_bNoIgnore);
 }
 
 bool CvEventTriggerInfo::read(CvXMLLoadUtility* pXML)
@@ -26704,8 +26721,9 @@ bool CvEventTriggerInfo::read(CvXMLLoadUtility* pXML)
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 
-	// PrereqOrTraits (added by this mod)
+	// PrereqOrTraits, bNoIgnore (added by this mod)
 	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
+	pXML->GetChildXmlValByName(&m_bNoIgnore, "bNoIgnore");
 
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(),"AndPreReqs"))
 	{

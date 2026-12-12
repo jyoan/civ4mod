@@ -56,6 +56,11 @@
 - 2026-12-12。複製元: 検証用社会制度（蛮族の平和）
 - 採用している間は `FreeTraits` で `TRAIT_TEST_UNIT_UPKEEP` を得る（`docs/test-data.md`）。
 
+## `CIVIC_TEST_STORY_EVENTS`（検証用社会制度（連続イベント））
+
+- 2026-12-12。複製元: 検証用社会制度（維持費）
+- 採用している間は `FreeTraits` で `TRAIT_TEST_STORY_EVENTS` を得る（`docs/test-data.md`）。
+
 ## `BUILDING_TEST` / `BUILDINGCLASS_TEST`（検証用建物）
 
 - 複製元: 兵舎
@@ -354,6 +359,20 @@
 - 選ぶと資金 +10。
 - 検証用文明は最初のターンに起きる。
 - 日本などは検証用技術を得た次のターンに起きる
+
+## `EVENTTRIGGER_TEST_CHAIN_1`〜`3` / `EVENT_TEST_CHAIN_WISH_A_1`〜`C_3`・`EVENT_TEST_CHAIN_PART_1_DONE`・`_2_DONE`（検証用の連続イベント）
+
+- 2026-12-12（ハールーン・アッ＝ラシードの物語のイベントのため）。複製元: 検証用志向の固有イベント。
+- 前提の志向 `TRAIT_TEST_STORY_EVENTS`（`PrereqOrTraits`）。3 つとも `bNoIgnore` 1、都市を 1 つ選ぶ（`bPickCity`）。
+- 1 段目は重み 10000（ほかのイベントより先に選ばれる）。願い A・B・C（資金 +11・+12・+13）。どれも 2 ターン後につなぎ `EVENT_TEST_CHAIN_PART_1_DONE`（効果なし）を予約する（`EventTimes`）。
+- 2 段目は `PrereqEvents` が `PART_1_DONE`、重み -1。願い A・B・C（+21・+22・+23）は `PythonCanDo` が `canDoUnchosen`。どれも 2 ターン後に `PART_2_DONE`。
+- 3 段目は `PrereqEvents` が `PART_2_DONE`、重み -1。願い A・B・C（+31・+32・+33）は `canDoUnchosen`、`PythonCallback` が `applyTestChainThieves`（都市から 2 タイル以内に蛮族の戦士 2 体。「[検証] applyTestChainThieves: 蛮族のユニット 2 体」）。
+
+## `EVENTTRIGGER_TEST_BAD_EVENT` / `EVENT_TEST_BAD_EVENT`（検証用の悪いイベント）
+
+- 2026-12-12。`Events/bAvoidBad` の確認用。複製元: 検証用志向の固有イベント。
+- 前提の志向 `TRAIT_TEST_STORY_EVENTS`。重み 100000（外されなければ、新しいイベントが来るたびにほぼ必ず選ばれる）、都市を 1 つ選ぶ。
+- 選択肢は 1 つ: その都市の幸福 -3（`iHappy`。AI の評価がマイナスになるように `iAIValue` 0）。`bAvoidBad` が効いていれば出ない。
 
 ## `UNIT_TEST_A` / `UNIT_TEST_B`（検証用ユニット A・B）
 

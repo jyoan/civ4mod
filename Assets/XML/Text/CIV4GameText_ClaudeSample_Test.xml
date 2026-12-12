@@ -2100,4 +2100,121 @@
 		<Spanish>[Test] Message 2 after ignoring an event.</Spanish>
 		<Japanese>[&#26908;&#35388;] &#12452;&#12505;&#12531;&#12488;&#12434;&#28961;&#35222;&#12375;&#12383;&#24460;&#12398;&#25991;&#35328; 2</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_STORY_EVENTS</Tag>
+		<English>Test Trait (Story Events)</English>
+		<French>Test Trait (Story Events)</French>
+		<German>Test Trait (Story Events)</German>
+		<Italian>Test Trait (Story Events)</Italian>
+		<Spanish>Test Trait (Story Events)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#36899;&#32154;&#12452;&#12505;&#12531;&#12488;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_STORY_EVENTS_SHORT</Tag>
+		<English>Story Events</English>
+		<French>Story Events</French>
+		<German>Story Events</German>
+		<Italian>Story Events</Italian>
+		<Spanish>Story Events</Spanish>
+		<Japanese>&#36899;&#32154;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_STORY_EVENTS</Tag>
+		<English>Test Civic (Story Events)</English>
+		<French>Test Civic (Story Events)</French>
+		<German>Test Civic (Story Events)</German>
+		<Italian>Test Civic (Story Events)</Italian>
+		<Spanish>Test Civic (Story Events)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#36899;&#32154;&#12452;&#12505;&#12531;&#12488;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_TEST_CHAIN_1</Tag>
+		<English>[Test] Story events, part 1 of 3: choose a wish. Part 2 comes in 2 turns. There is no ignore choice.</English>
+		<French>[Test] Story events, part 1 of 3: choose a wish. Part 2 comes in 2 turns. There is no ignore choice.</French>
+		<German>[Test] Story events, part 1 of 3: choose a wish. Part 2 comes in 2 turns. There is no ignore choice.</German>
+		<Italian>[Test] Story events, part 1 of 3: choose a wish. Part 2 comes in 2 turns. There is no ignore choice.</Italian>
+		<Spanish>[Test] Story events, part 1 of 3: choose a wish. Part 2 comes in 2 turns. There is no ignore choice.</Spanish>
+		<Japanese>[&#26908;&#35388;] &#36899;&#32154;&#12452;&#12505;&#12531;&#12488;&#12398; 1 &#27573;&#30446;&#65288;3 &#27573;&#12398;&#12358;&#12385;&#65289;: &#39000;&#12356;&#12434; 1 &#12388;&#36984;&#12406;&#12290;2 &#12479;&#12540;&#12531;&#24460;&#12395; 2 &#27573;&#30446;&#12364;&#26469;&#12427;&#12290;&#28961;&#35222;&#12398;&#36984;&#25246;&#32930;&#12399;&#20986;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_TEST_CHAIN_2</Tag>
+		<English>[Test] Part 2: the wish chosen in part 1 is grey. Part 3 comes in 2 turns.</English>
+		<French>[Test] Part 2: the wish chosen in part 1 is grey. Part 3 comes in 2 turns.</French>
+		<German>[Test] Part 2: the wish chosen in part 1 is grey. Part 3 comes in 2 turns.</German>
+		<Italian>[Test] Part 2: the wish chosen in part 1 is grey. Part 3 comes in 2 turns.</Italian>
+		<Spanish>[Test] Part 2: the wish chosen in part 1 is grey. Part 3 comes in 2 turns.</Spanish>
+		<Japanese>[&#26908;&#35388;] 2 &#27573;&#30446;: 1 &#27573;&#30446;&#12391;&#36984;&#12435;&#12384;&#39000;&#12356;&#12399;&#28784;&#33394;&#12395;&#12394;&#12427;&#12290;2 &#12479;&#12540;&#12531;&#24460;&#12395; 3 &#27573;&#30446;&#12364;&#26469;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_TEST_CHAIN_3</Tag>
+		<English>[Test] Part 3: only the last wish can be chosen. Two barbarian warriors appear near the city.</English>
+		<French>[Test] Part 3: only the last wish can be chosen. Two barbarian warriors appear near the city.</French>
+		<German>[Test] Part 3: only the last wish can be chosen. Two barbarian warriors appear near the city.</German>
+		<Italian>[Test] Part 3: only the last wish can be chosen. Two barbarian warriors appear near the city.</Italian>
+		<Spanish>[Test] Part 3: only the last wish can be chosen. Two barbarian warriors appear near the city.</Spanish>
+		<Japanese>[&#26908;&#35388;] 3 &#27573;&#30446;: &#27531;&#12426;&#12398;&#39000;&#12356;&#12384;&#12369;&#12364;&#36984;&#12409;&#12427;&#12290;&#37117;&#24066;&#12398;&#36817;&#12367;&#12395;&#34542;&#26063;&#12398;&#25126;&#22763;&#12364; 2 &#20307;&#29694;&#12428;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_TEST_CHAIN_WISH_A</Tag>
+		<English>Wish A</English>
+		<French>Wish A</French>
+		<German>Wish A</German>
+		<Italian>Wish A</Italian>
+		<Spanish>Wish A</Spanish>
+		<Japanese>&#39000;&#12356; A</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_TEST_CHAIN_WISH_B</Tag>
+		<English>Wish B</English>
+		<French>Wish B</French>
+		<German>Wish B</German>
+		<Italian>Wish B</Italian>
+		<Spanish>Wish B</Spanish>
+		<Japanese>&#39000;&#12356; B</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_TEST_CHAIN_WISH_C</Tag>
+		<English>Wish C</English>
+		<French>Wish C</French>
+		<German>Wish C</German>
+		<Italian>Wish C</Italian>
+		<Spanish>Wish C</Spanish>
+		<Japanese>&#39000;&#12356; C</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_TEST_CHAIN_PART_DONE</Tag>
+		<English>[Test] Link between the parts (no effect)</English>
+		<French>[Test] Link between the parts (no effect)</French>
+		<German>[Test] Link between the parts (no effect)</German>
+		<Italian>[Test] Link between the parts (no effect)</Italian>
+		<Spanish>[Test] Link between the parts (no effect)</Spanish>
+		<Japanese>[&#26908;&#35388;] &#27573;&#12398;&#12388;&#12394;&#12366;&#65288;&#21177;&#26524;&#12394;&#12375;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_TEST_BAD_EVENT</Tag>
+		<English>[Test] A bad event. If this comes, Events/bAvoidBad does not work.</English>
+		<French>[Test] A bad event. If this comes, Events/bAvoidBad does not work.</French>
+		<German>[Test] A bad event. If this comes, Events/bAvoidBad does not work.</German>
+		<Italian>[Test] A bad event. If this comes, Events/bAvoidBad does not work.</Italian>
+		<Spanish>[Test] A bad event. If this comes, Events/bAvoidBad does not work.</Spanish>
+		<Japanese>[&#26908;&#35388;] &#24746;&#12356;&#12452;&#12505;&#12531;&#12488;&#12290;&#12371;&#12428;&#12364;&#20986;&#12383;&#12425; Events/bAvoidBad &#12364;&#21177;&#12356;&#12390;&#12356;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_TEST_BAD_EVENT</Tag>
+		<English>Accept the unhappiness</English>
+		<French>Accept the unhappiness</French>
+		<German>Accept the unhappiness</German>
+		<Italian>Accept the unhappiness</Italian>
+		<Spanish>Accept the unhappiness</Spanish>
+		<Japanese>&#19981;&#28288;&#12434;&#21463;&#12369;&#20837;&#12428;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CLAUDE_TEST_EVENT_BARBARIANS</Tag>
+		<English>[Test] applyTestChainThieves: %d1 barbarian units</English>
+		<French>[Test] applyTestChainThieves: %d1 barbarian units</French>
+		<German>[Test] applyTestChainThieves: %d1 barbarian units</German>
+		<Italian>[Test] applyTestChainThieves: %d1 barbarian units</Italian>
+		<Spanish>[Test] applyTestChainThieves: %d1 barbarian units</Spanish>
+		<Japanese>[&#26908;&#35388;] applyTestChainThieves: &#34542;&#26063;&#12398;&#12518;&#12491;&#12483;&#12488; %d1 &#20307;</Japanese>
+	</TEXT>
 </Civ4GameText>

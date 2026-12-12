@@ -2631,6 +2631,11 @@ bool CyPlayer::isIgnoreEvents()
 	return m_pPlayer ? m_pPlayer->isIgnoreEvents() : false;
 }
 
+bool CyPlayer::isAvoidBadEvents()
+{
+	return m_pPlayer ? m_pPlayer->isAvoidBadEvents() : false;
+}
+
 int CyPlayer::getEventChanceChange()
 {
 	return m_pPlayer ? m_pPlayer->getEventChanceChange() : 0;

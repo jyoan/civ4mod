@@ -194,7 +194,7 @@
 - 説明文 `TXT_KEY_TRAIT_FREE_TECHS`（「ゲーム開始時に得る技術: 車輪, 陶器」。リンク）。
 - Python は `CvTraitInfo.isFreeTech(iTech)`
 
-## `TraitInfo/Events/bIgnore`、`Events/iChanceChange`、`Events/bNoFirstDelay`、`Events/iChancePercent`、`Events/IgnoreButton`、`Events/IgnoreMessages`
+## `TraitInfo/Events/bIgnore`、`Events/iChanceChange`、`Events/bNoFirstDelay`、`Events/iChancePercent`、`Events/IgnoreButton`、`Events/IgnoreMessages`、`Events/bAvoidBad`
 
 - ファイル: `CIV4TraitInfos.xml`
 - 2026-11-23。
@@ -216,8 +216,12 @@
 - `Events/IgnoreMessages`（2026-12-12）: `<IgnoreMessage>` にテキストキーを何個でも書く。
   - 人間のプレイヤーがイベントを無視すると、持っている志向すべての文言から 1 つをランダムに選び、小さな画面（`BUTTONPOPUP_TEXT`）で出す（`CvPlayer::ignoreEvent`）。
   - 表示だけなので非同期の乱数（`getASyncRand`）で選び、無視したプレイヤーのコンピューターだけに出す。AI が無視したときは出さない。
-- 説明文 `TXT_KEY_TRAIT_IGNORE_EVENTS`・`TXT_KEY_TRAIT_EVENT_CHANCE_CHANGE`・`TXT_KEY_TRAIT_NO_FIRST_EVENT_DELAY`（`FIRST_EVENT_DELAY_TURNS` の値を渡す）・`TXT_KEY_TRAIT_EVENT_CHANCE_PERCENT`（「毎ターンのランダムイベントの発生率 +200%」）。文言は説明文に出さない。
-- Python: `CvTraitInfo.isIgnoreEvents()`・`getEventChanceChange()`、`CvTraitInfo.isNoFirstEventDelay()`・`getEventChancePercent()`・`getIgnoreEventButton()`・`getNumIgnoreEventMessages()`・`getIgnoreEventMessage(i)`、`CyPlayer.isIgnoreEvents()`・`getEventChanceChange()`・`isNoFirstEventDelay()`・`getEventChancePercent()`・`ignoreEvent(iEventTriggeredId)`（全員のコンピューターで呼ぶこと）
+- `bIgnore` は、トリガーの `bNoIgnore`（連続イベント。`docs/tags/civic.md`）には効かない（2026-12-12）。
+- `Events/bAvoidBad`（2026-12-12。ユーザーの案）: 新しいイベントの抽選の前に、悪いイベント（いちばん良い選択肢でも評価がマイナス。`bIgnore` の AI と同じ評価）を候補から外す。代わりにほかのイベントが選ばれ、画面は出ず、発生率も減らない（`CvPlayer::doEvents`・`isBadEventTriggered`）。
+  - 外さないもの: すぐ起きるトリガー（`iWeight` -1: クエストの完了、連続イベントの続き）と、トリガーの `bNoIgnore`。
+  - 評価は AI と同じく同期の乱数を使う（全員のコンピューターで同じ）。候補ごとに選択肢の `PythonCanDo` が呼ばれる。
+- 説明文 `TXT_KEY_TRAIT_AVOID_BAD_EVENTS`（「悪いランダムイベントが起きない（代わりにほかのイベントが選ばれる）」）・`TXT_KEY_TRAIT_IGNORE_EVENTS`・`TXT_KEY_TRAIT_EVENT_CHANCE_CHANGE`・`TXT_KEY_TRAIT_NO_FIRST_EVENT_DELAY`（`FIRST_EVENT_DELAY_TURNS` の値を渡す）・`TXT_KEY_TRAIT_EVENT_CHANCE_PERCENT`（「毎ターンのランダムイベントの発生率 +200%」）。文言は説明文に出さない。
+- Python: `CvTraitInfo.isIgnoreEvents()`・`isAvoidBadEvents()`・`getEventChanceChange()`、`CyPlayer.isAvoidBadEvents()`、`CvTraitInfo.isNoFirstEventDelay()`・`getEventChancePercent()`・`getIgnoreEventButton()`・`getNumIgnoreEventMessages()`・`getIgnoreEventMessage(i)`、`CyPlayer.isIgnoreEvents()`・`getEventChanceChange()`・`isNoFirstEventDelay()`・`getEventChancePercent()`・`ignoreEvent(iEventTriggeredId)`（全員のコンピューターで呼ぶこと）
 
 ## `TraitInfo/iInflationModifier`
 

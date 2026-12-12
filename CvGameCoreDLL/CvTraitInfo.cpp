@@ -145,6 +145,7 @@ m_bImprovementUpgradeUnworked(false),
 m_bUnsettleGreatPeople(false),
 m_bClaimLastReligion(false),
 m_bIgnoreEvents(false),
+m_bAvoidBadEvents(false),
 m_iEventChanceChange(0),
 m_bNoFirstEventDelay(false),
 m_iEventChancePercent(0),
@@ -1313,6 +1314,14 @@ static void readStackPromotions(CvXMLLoadUtility* pXML, std::vector<StackPromoti
 bool CvTraitInfo::isIgnoreEvents() const
 {
 	return m_bIgnoreEvents;
+}
+
+// Events/bAvoidBad (added by this mod): a new random event whose best choice has a negative value for the player (the value
+// of the AI, as for bIgnore) is left out before the pick, so another event can come in its place. Not for the triggers that
+// fire at once (iWeight -1: quests done, the next parts of the chains) or have bNoIgnore (CvPlayer::doEvents)
+bool CvTraitInfo::isAvoidBadEvents() const
+{
+	return m_bAvoidBadEvents;
 }
 
 // iEventChanceChange (added by this mod): added to iEventChancePerTurn of the era (out of EVENT_PROBABILITY_ROLL_SIDES,
@@ -4827,6 +4836,7 @@ void CvTraitInfo::readNodes(CvXMLLoadUtility* pXML)
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Events"))
 	{
 		pXML->GetChildXmlValByName(&m_bIgnoreEvents, "bIgnore");
+		pXML->GetChildXmlValByName(&m_bAvoidBadEvents, "bAvoidBad");
 		pXML->GetChildXmlValByName(&m_iEventChanceChange, "iChanceChange");
 		pXML->GetChildXmlValByName(&m_bNoFirstEventDelay, "bNoFirstDelay");
 		pXML->GetChildXmlValByName(&m_iEventChancePercent, "iChancePercent");

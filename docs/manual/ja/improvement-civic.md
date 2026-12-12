@@ -419,6 +419,18 @@
 - 説明文には出ません。
 - Python: `CvEventTriggerInfo.getNumPrereqOrTraits()`・`getPrereqOrTraits(i)`。
 
+### EventTriggerInfo/bNoIgnore
+
+- 値: boolean。
+- このトリガーには、志向の `Events/bIgnore` の選択肢が出ません。`bIgnore` を持つ AI も無視せず、`Events/bAvoidBad` でも外されません。連続イベント（物語）が途中で止まらないようにするためのタグです。
+- このトリガーで選んだ選択肢（と、それが `EventTimes` で予約したつなぎ）は、選んだ記録がずっと残ります。BtS では、クエストでない選択肢の記録は 2 ターンを過ぎると消えるので、`bNoIgnore` のない段では数ターン後の続きを条件にできません。
+- 説明文には出ません。Python には出していません。
+- **連続イベントの作り方**（BtS のタグで作れます）:
+  - 2 段目からのトリガーに、`PrereqEvents`（書いた選択肢を全部選んでいると起きる）と `iWeight` -1（条件がそろうとすぐ起きる）を書きます。
+  - 前の段のどの選択肢にも、効果のない「つなぎ」の選択肢を `EventTimes` で付けます。数ターン後（ゲームの速度で伸びる）にウィンドウなしで適用され、次の段の条件になります。どれを選んでも次の段へ進めます。次の段のウィンドウは、つなぎの 1 ターン後に出ます。
+  - 選択肢の `PythonCanDo` に `canDoUnchosen` を書くと、ほかの段で同じ物を選んでいたら選べません（灰色で残ります）。同じ物は、種類の名前から末尾の番号を除いたものです（`EVENT_X_WISH_GOLD_1`・`_2`・`_3` は 3 段にある 1 つの願い）。
+  - イベントの Python の関数は `EntryPoints\CvRandomEventInterface.py` に書きます（ほかのファイルからは引けません）。
+
 ### ProcessInfo/PrereqOrTraits
 
 - 値: `<TraitType>` のリスト。

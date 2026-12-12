@@ -161,6 +161,22 @@
 - キャッシュの形式: `CvEventTriggerInfo` `uiFlag=1`。
 - Python は `CvEventTriggerInfo.getNumPrereqOrTraits()` / `getPrereqOrTraits(i)`
 
+### `EventTriggerInfo/bNoIgnore`、連続イベントの関数 `canDoUnchosen`
+
+- ファイル: `CIV4EventTriggerInfos.xml`
+- 2026-12-12。ハールーン・アッ＝ラシードの物語のイベント（連続イベント）のため。
+- `bNoIgnore` 1 のトリガーには、志向の `Events/bIgnore` の選択肢（無視する・夢にする）が画面に出ず、AI も無視しない。志向の `Events/bAvoidBad` でも外されない（`CvDLLButtonPopup::launchEventPopup`・`CvPlayer::trigger`・`ignoreEvent`・`isBadEventTriggered`）。
+- 連続イベントが途中で止まらないようにするもの。
+- `bNoIgnore` のトリガーで選んだ選択肢と、それが `EventTimes` で予約したつなぎ（同じトリガーのデータで記録される）は、選んだ記録がずっと残る（`CvPlayer::checkExpireEvent`・`isChainEventTriggered`）。BtS では、クエストでない選択肢の記録は 2 ターンを過ぎると消え、その後の `PrereqEvents` や `getEventOccured` では見えなくなる（2026-12-12 の確認で、2 段目が来なかった原因）。
+- 説明文には出ない。Python には出していない（`CyInfoInterface3.cpp` がコンパイラの上限のため）。
+- キャッシュの形式: `CvEventTriggerInfo` `uiFlag=2`。
+- 連続イベントの作り方（BtS のタグ。検証用の `EVENTTRIGGER_TEST_CHAIN_1`〜`3`）:
+  - 2 段目からのトリガーは `PrereqEvents`（書いた選択肢を全部選んでいると起きる。AND）と `iWeight` -1（条件がそろったターンにすぐ起きる。発生率の判定と最初の 20 ターンの待ちを通らない）。
+  - 前の段のどの選択肢にも、効果のない「つなぎ」の選択肢（検証用は `EVENT_TEST_CHAIN_PART_1_DONE`）を `EventTimes` で付ける。N ターン後（ゲームの速度で伸びる）に画面なしで適用され、選んだ記録になる。`EventTimes` だけで予約される（`AdditionalEvents` は要らない）。
+  - つなぎが適用されるのは `CvPlayer::doEvents` のトリガーの判定の後なので、次の段の画面はさらに 1 ターン後に出る。
+- `canDoUnchosen`（`EntryPoints\CvRandomEventInterface.py`。選択肢の `PythonCanDo` に書く）: 同じ物をほかの段で選んでいたら選べない（画面では灰色で残る）。同じ物は、選択肢の種類の名前から末尾の番号を除いたもの（`EVENT_X_WISH_GOLD_1`・`_2`・`_3` は 3 段にある 1 つの願い）。
+- イベントの Python（`PythonCallback`・`PythonCanDo` など）は関数の名前しか書けず、`CvRandomEventInterface.py` の中からしか引けない。文明ごとのイベントの関数は、このファイルの目印（`# Entries of the civ-design branch go below this line`）の下に、`CvHookUtils.py` の共通関数を呼ぶ短い関数として書く。
+
 ### `TechInfo/PyOnDiscovered`、`CivicInfo/PyOnAdopt`・`PyOnRevoke`、`UnitInfo/PyOnCreated`・`PyOnDeath`
 
 - ファイル: `CIV4TechInfos.xml`、`CIV4CivicInfos.xml`、`CIV4UnitInfos.xml`

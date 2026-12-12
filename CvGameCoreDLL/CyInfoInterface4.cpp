@@ -87,6 +87,7 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("getStackPromotionSetNumUnitCombats", &CvTraitInfo::getStackPromotionSetNumUnitCombats, "int (int i)")
 		.def("getStackPromotionSetUnitCombat", &CvTraitInfo::getStackPromotionSetUnitCombat, "int (int i, int j)")
 		.def("isIgnoreEvents", &CvTraitInfo::isIgnoreEvents, "bool ()")
+		.def("isAvoidBadEvents", &CvTraitInfo::isAvoidBadEvents, "bool ()")
 		.def("getEventChanceChange", &CvTraitInfo::getEventChanceChange, "int ()")
 		.def("isNoFirstEventDelay", &CvTraitInfo::isNoFirstEventDelay, "bool ()")
 		.def("getEventChancePercent", &CvTraitInfo::getEventChancePercent, "int ()")
