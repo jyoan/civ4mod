@@ -4256,6 +4256,45 @@ bool CvPlot::isVisibleToCivTeam() const
 }
 
 
+// Barbarian/bSpawnInSight of the traits (added by this mod): as isVisibleToCivTeam, without those teams
+bool CvPlot::isVisibleToSpawnBlockingTeam() const
+{
+	int iI;
+
+	for (iI = 0; iI < MAX_CIV_TEAMS; ++iI)
+	{
+		if (GET_TEAM((TeamTypes)iI).isAlive() && isVisible(((TeamTypes)iI), false) && !GET_TEAM((TeamTypes)iI).isBarbarianSpawnInSight())
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+
+// Barbarian/bSpawnInSight of the traits (added by this mod): whether a unit of a team without it is here
+bool CvPlot::isSpawnBlockingUnit() const
+{
+	CLLNode<IDInfo>* pUnitNode;
+	CvUnit* pLoopUnit;
+
+	pUnitNode = headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = nextUnitNode(pUnitNode);
+
+		if (pLoopUnit != NULL && !GET_TEAM(pLoopUnit->getTeam()).isBarbarianSpawnInSight())
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+
 bool CvPlot::isVisibleToWatchingHuman() const
 {
 	int iI;

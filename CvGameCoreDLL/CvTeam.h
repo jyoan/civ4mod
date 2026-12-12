@@ -117,6 +117,7 @@ public:
 	bool isBarbarianHandOver() const;				// added by this mod: can hand captured cities to the barbarians
 	bool isBarbarianCityView() const;				// added by this mod: can open the screens of the barbarian cities
 	bool isBarbarianUnitsJoin() const;				// added by this mod: barbarians in its lands join it
+	bool isBarbarianSpawnInSight() const;			// added by this mod: barbarians can appear in its sight
 	int getBarbarianGatherRange() const;			// added by this mod: barbarians this near a city walk to it, 0 if none
 	PlayerTypes getLeaderID() const;																										// Exposed to Python
 	PlayerTypes getSecretaryID() const;																									// Exposed to Python

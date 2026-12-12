@@ -2003,6 +2003,7 @@
 				<bShareMilitaryTech>1</bShareMilitaryTech>
 				<bTrade>1</bTrade>
 				<bUseBonuses>1</bUseBonuses>
+				<bSpawnInSight>1</bSpawnInSight>
 			</Barbarian>
 			<PyOnBeginTurn>barbarianTribute(pPlayer, 7)</PyOnBeginTurn>
 		</TraitInfo>

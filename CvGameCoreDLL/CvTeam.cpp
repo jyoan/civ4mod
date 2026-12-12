@@ -3028,6 +3028,12 @@ bool CvTeam::isBarbarianUnitsJoin() const
 	return isBarbarianAlly() && !isAtWar(BARBARIAN_TEAM) && hasPlayerTraitFlag(&CvTraitInfo::isBarbarianUnitsJoin);
 }
 
+// bSpawnInSight of the traits (added by this mod): an ally of the barbarians with such a trait
+bool CvTeam::isBarbarianSpawnInSight() const
+{
+	return isBarbarianAlly() && !isAtWar(BARBARIAN_TEAM) && hasPlayerTraitFlag(&CvTraitInfo::isBarbarianSpawnInSight);
+}
+
 // Barbarian/iGatherRange of the traits (added by this mod): the largest of the players of the team, 0 if the team is not
 // an ally of the barbarians
 int CvTeam::getBarbarianGatherRange() const

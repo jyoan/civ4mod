@@ -1947,6 +1947,15 @@
 		<Japanese>[ICON_BULLET]&#12388;&#12394;&#12364;&#12427;&#34542;&#26063;&#12398;&#37117;&#24066;&#12398;&#36039;&#28304;&#12434;&#20351;&#12360;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BARBARIAN_SPAWN_IN_SIGHT</Tag>
+		<English>[ICON_BULLET]Barbarians can appear in your sight</English>
+		<French>[ICON_BULLET]Barbarians can appear in your sight</French>
+		<German>[ICON_BULLET]Barbarians can appear in your sight</German>
+		<Italian>[ICON_BULLET]Barbarians can appear in your sight</Italian>
+		<Spanish>[ICON_BULLET]Barbarians can appear in your sight</Spanish>
+		<Japanese>[ICON_BULLET]&#33258;&#20998;&#12398;&#35222;&#30028;&#12398;&#20013;&#12395;&#12418;&#34542;&#26063;&#12364;&#29694;&#12428;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_UNIT_SUPPLY</Tag>
 		<English>[ICON_BULLET]%D1_Percent%% unit supply cost</English>
 		<French>[ICON_BULLET]%D1_Percent%% unit supply cost</French>

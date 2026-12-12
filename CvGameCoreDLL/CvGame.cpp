@@ -6941,7 +6941,7 @@ void CvGame::createBarbarianUnits()
 
 					for (iI = 0; iI < iNeededBarbs; iI++)
 					{
-						pPlot = GC.getMapINLINE().syncRandPlot((RANDPLOT_NOT_VISIBLE_TO_CIV | RANDPLOT_ADJACENT_LAND | RANDPLOT_PASSIBLE), pLoopArea->getID(), GC.getDefineINT("MIN_BARBARIAN_STARTING_DISTANCE"));
+						pPlot = GC.getMapINLINE().syncRandPlot((RANDPLOT_BARBARIAN_SPAWN | RANDPLOT_ADJACENT_LAND | RANDPLOT_PASSIBLE), pLoopArea->getID(), GC.getDefineINT("MIN_BARBARIAN_STARTING_DISTANCE"));	// RANDPLOT_BARBARIAN_SPAWN added by this mod
 
 						if (pPlot != NULL)
 						{

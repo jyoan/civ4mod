@@ -89,6 +89,7 @@ m_iBarbarianGatherRange(0),
 m_bBarbarianShareMilitaryTech(false),
 m_bBarbarianTrade(false),
 m_bBarbarianUseBonuses(false),
+m_bBarbarianSpawnInSight(false),
 m_iStartBiasCoastal(0),
 m_iStartBiasRiver(0),
 m_piStartBiasTerrains(NULL),
@@ -949,6 +950,12 @@ bool CvTraitInfo::isBarbarianTrade() const
 bool CvTraitInfo::isBarbarianUseBonuses() const
 {
 	return m_bBarbarianUseBonuses;
+}
+
+// Barbarian/bSpawnInSight (added by this mod): barbarian units can appear in the sight of the team
+bool CvTraitInfo::isBarbarianSpawnInSight() const
+{
+	return m_bBarbarianSpawnInSight;
 }
 
 // PassableTerrainsInBorders / PassableFeaturesInBorders (added by this mod): the units of the player enter these impassable
@@ -4848,6 +4855,7 @@ void CvTraitInfo::readNodes2(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_bBarbarianShareMilitaryTech, "bShareMilitaryTech");
 		pXML->GetChildXmlValByName(&m_bBarbarianTrade, "bTrade");
 		pXML->GetChildXmlValByName(&m_bBarbarianUseBonuses, "bUseBonuses");
+		pXML->GetChildXmlValByName(&m_bBarbarianSpawnInSight, "bSpawnInSight");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 

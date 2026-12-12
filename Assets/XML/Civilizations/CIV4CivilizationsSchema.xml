@@ -1394,6 +1394,7 @@
 	<ElementType name="bShareMilitaryTech" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bTrade" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bUseBonuses" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bSpawnInSight" content="textOnly" dt:type="boolean"/>
 	<ElementType name="Barbarian" content="eltOnly">
 		<element type="bAlly" minOccurs="0"/>
 		<element type="bVision" minOccurs="0"/>
@@ -1408,6 +1409,7 @@
 		<element type="bShareMilitaryTech" minOccurs="0"/>
 		<element type="bTrade" minOccurs="0"/>
 		<element type="bUseBonuses" minOccurs="0"/>
+		<element type="bSpawnInSight" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="ExplorePlotType" content="textOnly"/>
 	<ElementType name="CommerceType" content="textOnly"/>

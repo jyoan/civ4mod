@@ -250,7 +250,7 @@
 
 ### TraitInfo/Barbarian
 
-13 個のタグを持つノード。`bNoAIBonus`・`bNoCityFlip` は、生きているプレイヤーの誰かが志向を持てば世界全体に効く。ほかは、チームの誰かが持てばチーム全体に効く。
+14 個のタグを持つノード。`bNoAIBonus`・`bNoCityFlip` は、生きているプレイヤーの誰かが志向を持てば世界全体に効く。ほかは、チームの誰かが持てばチーム全体に効く。
 
 | タグ | 値 | 意味 |
 |---|---|---|
@@ -267,8 +267,9 @@
 | `bShareMilitaryTech` | 真偽 | `bAlly` と一緒に使う。自分の軍事技術（戦闘ユニットの前提の技術と、その資源を使うための技術）を、ターンの始めに蛮族が覚える。 |
 | `bTrade` | 真偽 | `bAlly` と一緒に使う。道・川・海岸でつながる蛮族の都市と交易路を組める（外国交易路なしでは組めない）。 |
 | `bUseBonuses` | 真偽 | `bAlly` と一緒に使う。首都につながる蛮族の都市の、蛮族の領土にある働けるタイルの資源を使える（改善は要らない）。 |
+| `bSpawnInSight` | 真偽 | `bAlly` と一緒に使う。自分の視界（領土を含む）とユニットの近くにも、蛮族のユニットが現れる。 |
 
-- Python: `CyTeam.isBarbarianAlly()`、`CvTraitInfo.isBarbarianVision()`、`CyTeam.isBarbarianVision()`、`CvTraitInfo.isBarbarianPermanentAlliance()`・`isBarbarianNoAIBonus()`・`isBarbarianNoCityFlip()`・`isBarbarianHeal()`・`isBarbarianHandOverCities()`・`isBarbarianCityView()`・`isBarbarianUnitsJoin()`・`getBarbarianGatherRange()`・`isBarbarianShareMilitaryTech()`・`isBarbarianTrade()`・`isBarbarianUseBonuses()`、`CyCity.getRevoltTestProbability(ePlayer)`。
+- Python: `CyTeam.isBarbarianAlly()`、`CvTraitInfo.isBarbarianVision()`、`CyTeam.isBarbarianVision()`、`CvTraitInfo.isBarbarianPermanentAlliance()`・`isBarbarianNoAIBonus()`・`isBarbarianNoCityFlip()`・`isBarbarianHeal()`・`isBarbarianHandOverCities()`・`isBarbarianCityView()`・`isBarbarianUnitsJoin()`・`getBarbarianGatherRange()`・`isBarbarianShareMilitaryTech()`・`isBarbarianTrade()`・`isBarbarianUseBonuses()`・`isBarbarianSpawnInSight()`、`CyCity.getRevoltTestProbability(ePlayer)`。
 
 ```xml
 <Barbarian>
@@ -285,6 +286,7 @@
 	<bShareMilitaryTech>1</bShareMilitaryTech>
 	<bTrade>1</bTrade>
 	<bUseBonuses>1</bUseBonuses>
+	<bSpawnInSight>1</bSpawnInSight>
 </Barbarian>
 ```
 

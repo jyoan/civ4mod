@@ -182,6 +182,15 @@
 - ターンの始めに数えて（`CvPlayer::updateBarbarianBonuses`）、輸入した資源と同じように首都の交易網に足す（`CvPlot::updatePlotGroupBonus`）。志向の `FreeBonuses` と同じく、ほかの文明への輸出にも使える。セーブする（`CvPlayer` の `uiFlag` 28）。
 - 説明文 `TXT_KEY_TRAIT_BARBARIAN_USE_BONUSES`。Python は `CvTraitInfo.isBarbarianUseBonuses()`。
 
+## `TraitInfo/Barbarian/bSpawnInSight`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 蛮族と平和な間、蛮族のユニットの出現が、このチームの視界とユニットに妨げられない（2026-12-12）。本体では、どの文明のチームにも見えていないタイルで、どのユニットからも `MIN_BARBARIAN_STARTING_DISTANCE`（2）より離れた所にだけ現れる（`CvGame::createBarbarianUnits`・`CvMap::syncRandPlot` の `RANDPLOT_BARBARIAN_SPAWN`）。
+- 自分の領土にも現れる（`bUnitsJoin` があれば、次の自分のターンの始めに配下になる）。ほかの文明に見えているタイル、ほかの文明のユニットの近く、ユニットのいるタイル、文明の都市には現れない。
+- `bVision` で共有する蛮族の視界も、本体の扱いでは出現を妨げる。このタグはそれもなくす。
+- 現れる数は変わらない。蛮族の都市と動物の出現は本体のまま。
+- 説明文 `TXT_KEY_TRAIT_BARBARIAN_SPAWN_IN_SIGHT`。Python は `CvTraitInfo.isBarbarianSpawnInSight()`。
+
 ## `TraitInfo/Borders/PassableTerrains`、`Borders/PassableFeatures`
 
 - ファイル: `CIV4TraitInfos.xml`

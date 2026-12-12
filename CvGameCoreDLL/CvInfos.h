@@ -5273,6 +5273,7 @@ public:
 	bool isBarbarianShareMilitaryTech() const;	// Exposed to Python (added by this mod)
 	bool isBarbarianTrade() const;				// Exposed to Python (added by this mod)
 	bool isBarbarianUseBonuses() const;			// Exposed to Python (added by this mod)
+	bool isBarbarianSpawnInSight() const;		// Exposed to Python (added by this mod)
 	bool isPassableTerrainInBorders(int iTerrain) const;	// Exposed to Python (added by this mod)
 	bool isPassableFeatureInBorders(int iFeature) const;	// Exposed to Python (added by this mod)
 	int getFeatureHealChange(int iFeature) const;			// Exposed to Python (added by this mod)
@@ -5744,6 +5745,7 @@ protected:
 	bool m_bBarbarianShareMilitaryTech;	// added by this mod
 	bool m_bBarbarianTrade;			// added by this mod
 	bool m_bBarbarianUseBonuses;	// added by this mod
+	bool m_bBarbarianSpawnInSight;	// added by this mod
 	std::vector<int> m_aiPassableTerrainsInBorders;
 	std::vector<int> m_aiPassableFeaturesInBorders;
 	std::vector<int> m_aiFeatureHealChange;		// [feature], empty when not set
