@@ -194,7 +194,7 @@
 - 説明文 `TXT_KEY_TRAIT_FREE_TECHS`（「ゲーム開始時に得る技術: 車輪, 陶器」。リンク）。
 - Python は `CvTraitInfo.isFreeTech(iTech)`
 
-## `TraitInfo/Events/bIgnore`、`Events/iChanceChange`、`Events/bNoFirstDelay`
+## `TraitInfo/Events/bIgnore`、`Events/iChanceChange`、`Events/bNoFirstDelay`、`Events/iChancePercent`、`Events/IgnoreButton`、`Events/IgnoreMessages`
 
 - ファイル: `CIV4TraitInfos.xml`
 - 2026-11-23。
@@ -203,13 +203,21 @@
 - 選ぶとどの選択肢も適用されず、トリガーは選択肢を選んだときと同じく発生済みになる（繰り返さないトリガーは二度と来ない。グローバル・チームのトリガーは他のプレイヤーでも発生済み。世界ニュースは出さない。トリガーの `PythonCallback` は呼ばれる。BtS のトリガーには設定されていない）（`CvPlayer::ignoreEvent`）。
 - 結果は `ModNetMessage`（`MOD_NET_MESSAGE_IGNORE_EVENT` = -20261126。`CvNetModNetMessage::Execute` が DLL で処理し、Python には渡さない）で全員のコンピューターに送る。
 - 無視できないもの: クエストは断ることになる（完了報酬の画面で選ぶと報酬を失う）、前の選択で予約された後続のイベント（`AdditionalEvent` のカウントダウン。画面なしで適用）、他国の選択による効果。
-- AI は使わない（`AI_chooseEvent` で選ぶ）。
+- AI は、いちばん良い選択肢でも評価（`CvPlayerAI::AI_eventValue`）がマイナスのときに無視する（2026-12-12。`CvPlayer::trigger`。`AI_chooseEventAndValue` が評価も返す）。0 以上なら BtS どおりいちばん良い選択肢を選ぶ。
 - `Events/iChanceChange`: 毎ターンの新しいイベントの判定（`CvPlayer::doEvents`。100 面のうち時代の `iEventChancePerTurn`。古代 1 〜 未来 10）に志向の合計を足す。
 - 100 以上なら毎ターン判定に通る（そのうえで発生できるトリガーの重みから 1 つ選ぶ）。
 - 最初の 20 ターン（`FIRST_EVENT_DELAY_TURNS`）は変わらず発生しない。
 - `Events/bNoFirstDelay`: その最初の 20 ターンの待ちをなくし、ゲームの開始直後から新しいイベントの判定をする（`doEvents`）。
-- 説明文 `TXT_KEY_TRAIT_IGNORE_EVENTS`・`TXT_KEY_TRAIT_EVENT_CHANCE_CHANGE`・`TXT_KEY_TRAIT_NO_FIRST_EVENT_DELAY`（`FIRST_EVENT_DELAY_TURNS` の値を渡す）。
-- Python: `CvTraitInfo.isIgnoreEvents()`・`getEventChanceChange()`、`CvTraitInfo.isNoFirstEventDelay()`、`CyPlayer.isIgnoreEvents()`・`getEventChanceChange()`・`isNoFirstEventDelay()`・`ignoreEvent(iEventTriggeredId)`（全員のコンピューターで呼ぶこと）
+- `Events/iChancePercent`（2026-12-12。ハールーン・アッ＝ラシードの案）: 新しいイベントの確率（時代の値 + `iChanceChange`）に掛ける %（志向の合計。`× (100 + 合計) / 100`、0 未満にしない）。
+  - 200 で 3 倍（古代 1% → 3%、中世 4% → 12%、未来 10% → 30%）。`iChanceChange` と違い、どの時代でも同じ倍率になる。
+- `Events/IgnoreButton`（2026-12-12）: `bIgnore` の選択肢の文言のテキストキー。`TXT_KEY_POPUP_IGNORE_EVENT` の代わり。
+  - 持っている志向のうち、XML で先にあるものを使う（`CvPlayer::getIgnoreEventButtonText`）。
+  - 色はテキストに書く（元の文言は `[COLOR_YELLOW]…[COLOR_REVERT]`）。
+- `Events/IgnoreMessages`（2026-12-12）: `<IgnoreMessage>` にテキストキーを何個でも書く。
+  - 人間のプレイヤーがイベントを無視すると、持っている志向すべての文言から 1 つをランダムに選び、小さな画面（`BUTTONPOPUP_TEXT`）で出す（`CvPlayer::ignoreEvent`）。
+  - 表示だけなので非同期の乱数（`getASyncRand`）で選び、無視したプレイヤーのコンピューターだけに出す。AI が無視したときは出さない。
+- 説明文 `TXT_KEY_TRAIT_IGNORE_EVENTS`・`TXT_KEY_TRAIT_EVENT_CHANCE_CHANGE`・`TXT_KEY_TRAIT_NO_FIRST_EVENT_DELAY`（`FIRST_EVENT_DELAY_TURNS` の値を渡す）・`TXT_KEY_TRAIT_EVENT_CHANCE_PERCENT`（「毎ターンのランダムイベントの発生率 +200%」）。文言は説明文に出さない。
+- Python: `CvTraitInfo.isIgnoreEvents()`・`getEventChanceChange()`、`CvTraitInfo.isNoFirstEventDelay()`・`getEventChancePercent()`・`getIgnoreEventButton()`・`getNumIgnoreEventMessages()`・`getIgnoreEventMessage(i)`、`CyPlayer.isIgnoreEvents()`・`getEventChanceChange()`・`isNoFirstEventDelay()`・`getEventChancePercent()`・`ignoreEvent(iEventTriggeredId)`（全員のコンピューターで呼ぶこと）
 
 ## `TraitInfo/iInflationModifier`
 

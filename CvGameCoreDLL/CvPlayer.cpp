@@ -21697,8 +21697,11 @@ void CvPlayer::doEvents()
 
 	if (bNewEventEligible)
 	{
-		// iEventChanceChange of the traits is added to the chance of the era (changed by this mod)
-		if (GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("EVENT_PROBABILITY_ROLL_SIDES"), "Global event check") >= GC.getEraInfo(getCurrentEra()).getEventChancePerTurn() + getEventChanceChange())
+		// iEventChanceChange of the traits is added to the chance of the era, then Events/iChancePercent of the traits
+		// multiplies it (changed by this mod)
+		int iEventChance = GC.getEraInfo(getCurrentEra()).getEventChancePerTurn() + getEventChanceChange();
+		iEventChance = (iEventChance * std::max(0, 100 + getEventChancePercent())) / 100;
+		if (GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("EVENT_PROBABILITY_ROLL_SIDES"), "Global event check") >= iEventChance)
 		{
 			bNewEventEligible = false;
 		}
@@ -21927,8 +21930,15 @@ void CvPlayer::trigger(const EventTriggeredData& kData)
 	}
 	else
 	{
-		EventTypes eEvent = AI_chooseEvent(kData.getID());
-		if (NO_EVENT != eEvent)
+		// bIgnoreEvents of the traits (added by this mod): the AI ignores the event when even its best choice has a negative
+		// value for it
+		int iBestValue = 0;
+		EventTypes eEvent = GET_PLAYER(getID()).AI_chooseEventAndValue(kData.getID(), iBestValue);
+		if (NO_EVENT != eEvent && iBestValue < 0 && isIgnoreEvents())
+		{
+			ignoreEvent(kData.getID());
+		}
+		else if (NO_EVENT != eEvent)
 		{
 			applyEvent(eEvent, kData.getID());
 		}

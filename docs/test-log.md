@@ -346,3 +346,4 @@
 - 2026-12-12: 建物のタグ `BuildingInfo/iBaseFreeUnits` を、`civ-design` のヴァンダルの固有建造物「戦士分与地」（値 1）で確認。建てるとユニット費のかからないユニットの数が増える。検証用穀物庫（値 2）では未確認。
 - 2026-12-12: パチャクティ（`TRAIT_TAWANTINSUYU`・アンデネス・トンネル・作るタイルを選ぶ UI。`ImprovementInfo/AdjacentPlotYieldChanges`・`bTunnel`、`BuildInfo/bFromAdjacentPlot`）を `civ-design` で確認（ユーザーの確認）。指導者の説明、都市の建設で労働者、アンデネスの産出、隣のタイルを選んで作る、通り抜け、交易網、戦争中の領土。AI の労働者が入口を作るかと、検証用施設（山脈のトンネル）は未確認。
 - 2026-12-12: 隣のタイルを選んで作る作業（`BuildInfo/bFromAdjacentPlot`）の残りターンの表示と、強制労働（`PromotionInfo/bForcedLabor`）の即時完成を、`civ-design` のパチャクティ（強制労働は「指導者制限なし」でアステカ文明）のトンネルで確認（ユーザーの確認）。
+- 2026-12-12: 志向の `Events/iChancePercent`・`IgnoreButton`・`IgnoreMessages` を、検証用社会制度（イベントの文言）で確認（ユーザーの確認。手順は `docs/test-data.md` の `TRAIT_TEST_EVENT_TEXTS`）。AI が悪いイベントを無視するのは未確認。

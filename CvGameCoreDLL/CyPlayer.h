@@ -584,6 +584,7 @@ public:
 	bool isIgnoreEvents();	// added by this mod
 	int getEventChanceChange();	// added by this mod
 	bool isNoFirstEventDelay();	// added by this mod
+	int getEventChancePercent();	// added by this mod
 	bool isBuyCities();	// added by this mod
 	int getDealCityValueModifier();	// added by this mod
 	int getDealGoldLimitModifier();	// added by this mod

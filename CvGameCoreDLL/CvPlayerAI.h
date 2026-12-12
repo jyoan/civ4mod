@@ -277,6 +277,7 @@ public:
 	void AI_doCommerce();
 
 	EventTypes AI_chooseEvent(int iTriggeredId) const;
+	EventTypes AI_chooseEventAndValue(int iTriggeredId, int& iBestValue) const;	// added by this mod: bIgnoreEvents of the traits
 	virtual void AI_launch(VictoryTypes eVictory);
 
 	int AI_getCultureVictoryStage() const;

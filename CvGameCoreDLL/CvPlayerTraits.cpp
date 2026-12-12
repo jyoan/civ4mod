@@ -2876,6 +2876,33 @@ bool CvPlayer::isNoFirstEventDelay() const
 	return hasTraitFlag(&CvTraitInfo::isNoFirstEventDelay);
 }
 
+// Events/iChancePercent of the traits (added by this mod): see doEvents
+int CvPlayer::getEventChancePercent() const
+{
+	return sumTraitValues(&CvTraitInfo::getEventChancePercent);
+}
+
+// Events/IgnoreButton of the traits (added by this mod): the text of the choice of bIgnoreEvents in the popups of the random
+// events. The first trait of the player (in the XML order) that has one, else TXT_KEY_POPUP_IGNORE_EVENT
+CvWString CvPlayer::getIgnoreEventButtonText() const
+{
+	int iI;
+
+	if (getLeaderType() != NO_LEADER)
+	{
+		for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+		{
+			const TCHAR* szButton = GC.getTraitInfo((TraitTypes)iI).getIgnoreEventButton();
+			if (NULL != szButton && szButton[0] != '\0' && hasTrait((TraitTypes)iI))
+			{
+				return gDLL->getText(szButton);
+			}
+		}
+	}
+
+	return gDLL->getText("TXT_KEY_POPUP_IGNORE_EVENT");
+}
+
 // Deals of the traits (added by this mod): the terms of the deals between the AI and the player. See CvPlayerAI::AI_cityTrade,
 // AI_cityTradeVal, AI_maxGoldTrade, AI_maxGoldPerTurnTrade and AI_goldTradeValuePercent
 bool CvPlayer::isBuyCities() const
@@ -3281,9 +3308,14 @@ void CvPlayer::receiveResearch(int iResearch)
 
 // bIgnoreEvents of the traits (added by this mod): the player chose to ignore the triggered event. No choice is applied.
 // The trigger counts as fired, as when a choice is applied (a trigger that is not recurring does not come again, a global
-// or team trigger is fired for the others too), without the world news. Called on every computer (ModNetMessage)
+// or team trigger is fired for the others too), without the world news. Called on every computer (ModNetMessage), and for the
+// AI by CvPlayer::trigger
 void CvPlayer::ignoreEvent(int iEventTriggeredId)
 {
+	std::vector<CvString> aszMessages;
+	int iI;
+	int iJ;
+
 	EventTriggeredData* pTriggeredData = getEventTriggered(iEventTriggeredId);
 	if (NULL == pTriggeredData || pTriggeredData->m_eTrigger == NO_EVENTTRIGGER || !isIgnoreEvents())
 	{
@@ -3292,6 +3324,33 @@ void CvPlayer::ignoreEvent(int iEventTriggeredId)
 
 	setTriggerFired(*pTriggeredData, true, false);
 	deleteEventTriggered(iEventTriggeredId);
+
+	// Events/IgnoreMessages of the traits: one of the messages, at random, in a popup on the computer of the player. Only
+	// for the display, so the asynchronous random numbers
+	if (getID() == GC.getGameINLINE().getActivePlayer())
+	{
+		for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+		{
+			const CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iI);
+			if (kTrait.getNumIgnoreEventMessages() > 0 && hasTrait((TraitTypes)iI))
+			{
+				for (iJ = 0; iJ < kTrait.getNumIgnoreEventMessages(); iJ++)
+				{
+					aszMessages.push_back(kTrait.getIgnoreEventMessage(iJ));
+				}
+			}
+		}
+
+		if (!aszMessages.empty())
+		{
+			CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_TEXT);
+			if (NULL != pInfo)
+			{
+				pInfo->setText(gDLL->getText(aszMessages[GC.getASyncRand().get((int)aszMessages.size(), "Ignored event message ASYNC")]));
+				gDLL->getInterfaceIFace()->addPopup(pInfo, getID());
+			}
+		}
+	}
 }
 
 // bNoCultureFlip of the traits (added by this mod): the cities of the player do not flip by culture. Also true with

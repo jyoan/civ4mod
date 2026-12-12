@@ -1449,10 +1449,19 @@
 	<ElementType name="bIgnore" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iChanceChange" content="textOnly" dt:type="int"/>
 	<ElementType name="bNoFirstDelay" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iChancePercent" content="textOnly" dt:type="int"/>
+	<ElementType name="IgnoreButton" content="textOnly"/>
+	<ElementType name="IgnoreMessage" content="textOnly"/>
+	<ElementType name="IgnoreMessages" content="eltOnly">
+		<element type="IgnoreMessage" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="Events" content="eltOnly">
 		<element type="bIgnore" minOccurs="0"/>
 		<element type="iChanceChange" minOccurs="0"/>
 		<element type="bNoFirstDelay" minOccurs="0"/>
+		<element type="iChancePercent" minOccurs="0"/>
+		<element type="IgnoreButton" minOccurs="0"/>
+		<element type="IgnoreMessages" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="bOnCapitalCapture" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bOnElimination" content="textOnly" dt:type="boolean"/>

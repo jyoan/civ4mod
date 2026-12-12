@@ -2496,6 +2496,15 @@
 		<Japanese>[ICON_BULLET]&#12466;&#12540;&#12512;&#12398;&#38283;&#22987;&#30452;&#24460;&#12363;&#12425;&#12521;&#12531;&#12480;&#12512;&#12452;&#12505;&#12531;&#12488;&#12364;&#36215;&#12365;&#12427;&#65288;&#36890;&#24120;&#12399;&#26368;&#21021;&#12398; %d1 &#12479;&#12540;&#12531;&#12399;&#36215;&#12365;&#12394;&#12356;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_EVENT_CHANCE_PERCENT</Tag>
+		<English>[ICON_BULLET]%D1%% chance of random events each turn</English>
+		<French>[ICON_BULLET]%D1%% chance of random events each turn</French>
+		<German>[ICON_BULLET]%D1%% chance of random events each turn</German>
+		<Italian>[ICON_BULLET]%D1%% chance of random events each turn</Italian>
+		<Spanish>[ICON_BULLET]%D1%% chance of random events each turn</Spanish>
+		<Japanese>[ICON_BULLET]&#27598;&#12479;&#12540;&#12531;&#12398;&#12521;&#12531;&#12480;&#12512;&#12452;&#12505;&#12531;&#12488;&#12398;&#30330;&#29983;&#29575; %D1%%</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_DEAL_BUY_CITIES</Tag>
 		<English>[ICON_BULLET]AI civilizations sell their cities (except capitals) to you in peacetime, too</English>
 		<French>[ICON_BULLET]AI civilizations sell their cities (except capitals) to you in peacetime, too</French>

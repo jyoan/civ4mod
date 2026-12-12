@@ -1933,6 +1933,8 @@ void CvGameTextMgr::parseTraitRevealAndStartEffects(CvWStringBuffer& szHelpStrin
 
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_EVENT_CHANCE_CHANGE", kTrait.getEventChanceChange());
 
+	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_EVENT_CHANCE_PERCENT", kTrait.getEventChancePercent());
+
 	if (kTrait.isNoFirstEventDelay())
 	{
 		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_NO_FIRST_EVENT_DELAY", GC.getDefineINT("FIRST_EVENT_DELAY_TURNS")));
