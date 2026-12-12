@@ -366,11 +366,12 @@
 
 ### TraitInfo/Events
 
-6 つのタグを持つノードです。
+7 つのタグを持つノードです。
 
 | タグ | 値 | 意味 |
 |---|---|---|
-| `bIgnore` | boolean | ランダムイベントのウィンドウに「このイベントを無視する」という選択肢が加わる。選べる選択肢がなく、ウィンドウが出ないイベントには加わらない。イベントの XML は変えず、良いイベントにも出る。 |
+| `bIgnore` | boolean | ランダムイベントのウィンドウに「このイベントを無視する」という選択肢が加わる。選べる選択肢がなく、ウィンドウが出ないイベントには加わらない。イベントの XML は変えず、良いイベントにも出る。`bNoIgnore` のトリガーには加わらない。 |
+| `bAvoidBad` | boolean | 悪いイベント（いちばん良い選択肢でも AI の評価がマイナス）を、新しいイベントの抽選の前に候補から外す。代わりにほかのイベントが選ばれる。ウィンドウは出ず、発生率も下がらない。すぐ起きるトリガー（`iWeight` -1: クエストの完了、連続イベントの続き）と `bNoIgnore` のトリガーは外さない。 |
 | `iChanceChange` | int | 毎ターンの新しいイベントの確率に足す（時代の `iEventChancePerTurn`。100 分の 1 の単位で、古代 1 から未来 10）。100 以上なら毎ターン判定を通る（そのうえで、起きうるトリガーから重みで 1 つが選ばれる）。最初の 20 ターン（`FIRST_EVENT_DELAY_TURNS`）は、それでもイベントが起きない。 |
 | `bNoFirstDelay` | boolean | 最初の 20 ターンの待ち時間をなくす。ゲーム開始直後からイベントを判定する。 |
 | `iChancePercent` | int | 新しいイベントの確率（時代の値 + `iChanceChange`）に掛ける %。200 で 3 倍（古代 1% → 3%、未来 10% → 30%）。`iChanceChange` と違い、どの時代でも同じ倍率になる。 |
@@ -382,7 +383,7 @@
 - マルチプレイでは同期されます。AI は、いちばん良い選択肢でも評価がマイナスのときに無視します。
 - `IgnoreMessages` のウィンドウは、無視したプレイヤーのコンピューターだけに出ます（表示だけなので同期しません）。AI が無視したときは出ません。
 - 説明文にそれぞれ 1 行出ます（`bNoFirstDelay` は `FIRST_EVENT_DELAY_TURNS` の値を表示）。`IgnoreButton` と `IgnoreMessages` は出ません。
-- Python: `CvTraitInfo.isIgnoreEvents()`・`getEventChanceChange()`・`isNoFirstEventDelay()`・`getEventChancePercent()`・`getIgnoreEventButton()`・`getNumIgnoreEventMessages()`・`getIgnoreEventMessage(i)`、`CyPlayer.isIgnoreEvents()`・`getEventChanceChange()`・`isNoFirstEventDelay()`・`getEventChancePercent()`・`ignoreEvent(iEventTriggeredId)`（マルチプレイでは全員のコンピュータで呼ぶ）。
+- Python: `CvTraitInfo.isIgnoreEvents()`・`isAvoidBadEvents()`・`getEventChanceChange()`・`isNoFirstEventDelay()`・`getEventChancePercent()`・`getIgnoreEventButton()`・`getNumIgnoreEventMessages()`・`getIgnoreEventMessage(i)`、`CyPlayer.isIgnoreEvents()`・`getEventChanceChange()`・`isNoFirstEventDelay()`・`getEventChancePercent()`・`ignoreEvent(iEventTriggeredId)`（マルチプレイでは全員のコンピュータで呼ぶ）。
 
 ```xml
 <Events>

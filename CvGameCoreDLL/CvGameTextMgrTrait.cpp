@@ -1931,6 +1931,8 @@ void CvGameTextMgr::parseTraitRevealAndStartEffects(CvWStringBuffer& szHelpStrin
 
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_IGNORE_EVENTS", kTrait.isIgnoreEvents());
 
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_AVOID_BAD_EVENTS", kTrait.isAvoidBadEvents());
+
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_EVENT_CHANCE_CHANGE", kTrait.getEventChanceChange());
 
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_EVENT_CHANCE_PERCENT", kTrait.getEventChancePercent());

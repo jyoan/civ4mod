@@ -2040,6 +2040,17 @@
 				</IgnoreMessages>
 			</Events>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_STORY_EVENTS</Type>
+			<Description>TXT_KEY_TRAIT_TEST_STORY_EVENTS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_STORY_EVENTS_SHORT</ShortDescription>
+			<Events>
+				<bIgnore>1</bIgnore>
+				<bAvoidBad>1</bAvoidBad>
+				<iChanceChange>30</iChanceChange>
+				<bNoFirstDelay>1</bNoFirstDelay>
+			</Events>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
 			<Type>TRAIT_BUSHIDO</Type>

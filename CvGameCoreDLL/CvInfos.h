@@ -5363,6 +5363,7 @@ public:
 	int getStackPromotionSetNumUnitCombats(int i) const;				// Exposed to Python
 	int getStackPromotionSetUnitCombat(int i, int j) const;				// Exposed to Python
 	bool isIgnoreEvents() const;					// Exposed to Python
+	bool isAvoidBadEvents() const;					// Exposed to Python
 	int getEventChanceChange() const;				// Exposed to Python
 	bool isNoFirstEventDelay() const;				// Exposed to Python
 	int getEventChancePercent() const;				// Exposed to Python
@@ -5833,6 +5834,7 @@ protected:
 	std::vector<int> m_aiUnsettleSpecialists;	// added by this mod
 	std::vector<StackPromotionSet> m_aStackPromotionSets;	// added by this mod
 	bool m_bIgnoreEvents;	// added by this mod
+	bool m_bAvoidBadEvents;	// added by this mod
 	int m_iEventChanceChange;	// added by this mod
 	bool m_bNoFirstEventDelay;	// added by this mod
 	int m_iEventChancePercent;	// added by this mod
@@ -7766,6 +7768,7 @@ public:
 	int getNumPrereqOrTraits() const;			// Exposed to Python: PrereqOrTraits (added by this mod)
 	int getPrereqOrTraits(int i) const;		// Exposed to Python
 	const std::vector<int>& getPrereqOrTraitsVector() const;
+	bool isNoIgnore() const;					// bNoIgnore (added by this mod. Not exposed: CyInfoInterface3.cpp is at the limit of the compiler)
 	int getPrereqAndTechs(int i) const;		// Exposed to Python
 	int getNumPrereqAndTechs() const;			// Exposed to Python
 	int getObsoleteTech(int i) const;				// Exposed to Python
@@ -7898,6 +7901,7 @@ private:
 	bool m_bProbabilityUnitMultiply;
 	bool m_bProbabilityBuildingMultiply;
 	bool m_bPrereqEventCity;
+	bool m_bNoIgnore;	// added by this mod
 
 	CvString m_szPythonCallback;
 	CvString m_szPythonCanDo;

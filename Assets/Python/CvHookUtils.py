@@ -505,6 +505,30 @@ def createPartisans(pPlayer, pCity, iNum, iCultureLevel):
 	szText = CyTranslator().getText("TXT_KEY_MISC_PARTISANS_CREATED", (pCity.getNameKey(), iNum))
 	CyInterface().addMessage(pPlayer.getID(), True, gc.getEVENT_MESSAGE_TIME(), szText, "AS2D_UNIT_BUILD_UNIT", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, gc.getUnitInfo(eUnit).getButton(), gc.getInfoTypeForString("COLOR_GREEN"), pCity.getX(), pCity.getY(), True, True)
 
+def createBarbarianUnits(pCity, szUnitClass, iNum, iRange):
+	"""Creates iNum barbarian units of the unit class (the unit of the barbarians' civilization), each on a random land plot within
+	iRange plots of the city: not the city plot, not impassable, no city, no unit. For the random events (the thieves of a story).
+	Nothing with the option No Barbarians or without a free plot. Returns the number of units created"""
+	if pCity is None or pCity.isNone() or CyGame().isOption(GameOptionTypes.GAMEOPTION_NO_BARBARIANS):
+		return 0
+	pBarbarian = gc.getPlayer(gc.getBARBARIAN_PLAYER())
+	eUnit = pBarbarian.getCivilizationUnit(gc.getInfoTypeForString(szUnitClass))
+	if eUnit == -1:
+		return 0
+	listPlots = []
+	for iDX in range(-iRange, iRange + 1):
+		for iDY in range(-iRange, iRange + 1):
+			pPlot = plotXY(pCity.getX(), pCity.getY(), iDX, iDY)
+			if pPlot.isNone() or pPlot.isWater() or pPlot.isImpassable() or pPlot.isCity() or pPlot.getNumUnits() > 0:
+				continue
+			listPlots.append(pPlot)
+	iCreated = 0
+	while iCreated < iNum and len(listPlots) > 0:
+		pPlot = listPlots.pop(CyGame().getSorenRandNum(len(listPlots), "Barbarian units of an event"))
+		pBarbarian.initUnit(eUnit, pPlot.getX(), pPlot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+		iCreated += 1
+	return iCreated
+
 def receiveModNetMessage(iData1, iData2, iData3, iData4, iData5):
 	"The messages of this file from CvEventManager.onModNetMessage (on every computer). Returns True if the message was one of them"
 	if iData1 == MOD_NET_MESSAGE_CHOOSE_GREAT_PERSON:

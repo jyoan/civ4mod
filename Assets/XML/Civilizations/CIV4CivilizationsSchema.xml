@@ -1447,6 +1447,7 @@
 	</ElementType>
 	<!-- Trait tags: Random events and gaining traits -->
 	<ElementType name="bIgnore" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bAvoidBad" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iChanceChange" content="textOnly" dt:type="int"/>
 	<ElementType name="bNoFirstDelay" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iChancePercent" content="textOnly" dt:type="int"/>
@@ -1457,6 +1458,7 @@
 	</ElementType>
 	<ElementType name="Events" content="eltOnly">
 		<element type="bIgnore" minOccurs="0"/>
+		<element type="bAvoidBad" minOccurs="0"/>
 		<element type="iChanceChange" minOccurs="0"/>
 		<element type="bNoFirstDelay" minOccurs="0"/>
 		<element type="iChancePercent" minOccurs="0"/>

@@ -419,6 +419,18 @@ Several tags in `SpecialistInfo` give a specialist the same effect as the buildi
 - The text does not show it.
 - Python: `CvEventTriggerInfo.getNumPrereqOrTraits()`, `getPrereqOrTraits(i)`.
 
+### EventTriggerInfo/bNoIgnore
+
+- Value: boolean.
+- The choice of `Events/bIgnore` of the traits does not appear for this trigger. An AI with `bIgnore` does not ignore it, and `Events/bAvoidBad` does not leave it out. The tag keeps a chain of events (a story) from stopping halfway.
+- The choices taken in this trigger (and the links that they reserve in `EventTimes`) stay recorded for the rest of the game. In BtS the record of a choice that is not a quest is forgotten after 2 turns, so a part without `bNoIgnore` cannot be the condition of a part some turns later.
+- The text does not show it. It is not exposed to Python.
+- **How to make a chain of events** (with the tags of BtS):
+  - Give the triggers from the second part on `PrereqEvents` (it happens when all the listed choices were taken) and `iWeight` -1 (it comes at once when the conditions are met).
+  - Give every choice of the part before a "link" choice without effects in `EventTimes`. It is applied without a window some turns later (longer at slower game speeds) and is the condition of the next part, so any choice leads on. The window of the next part comes one turn after the link.
+  - With `canDoUnchosen` in the `PythonCanDo` of a choice, it cannot be taken if the same thing was taken in another part (it stays grey). The same thing is the type without its number at the end (`EVENT_X_WISH_GOLD_1`, `_2` and `_3` are one wish in three parts).
+  - The Python functions of events go in `EntryPoints\CvRandomEventInterface.py` (they cannot be found in other files).
+
 ### ProcessInfo/PrereqOrTraits
 
 - Value: a list of `<TraitType>`.

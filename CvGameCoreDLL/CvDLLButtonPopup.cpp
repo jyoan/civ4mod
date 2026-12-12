@@ -2557,8 +2557,9 @@ bool CvDLLButtonPopup::launchEventPopup(CvPopup* pPopup, CvPopupInfo &info)
 		return false;
 	}
 
-	// bIgnoreEvents of the traits (added by this mod): one more choice that ignores the event (OnOkClicked)
-	if (kActivePlayer.isIgnoreEvents())
+	// bIgnoreEvents of the traits (added by this mod): one more choice that ignores the event (OnOkClicked). Not for a trigger
+	// with bNoIgnore
+	if (kActivePlayer.isIgnoreEvents() && !kTrigger.isNoIgnore())
 	{
 		gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, kActivePlayer.getIgnoreEventButtonText().c_str(), ARTFILEMGR.getInterfaceArtInfo("INTERFACE_EVENT_BULLET")->getPath(), GC.getNumEventInfos() + 1, WIDGET_GENERAL, -1, -1);
 	}

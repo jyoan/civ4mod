@@ -366,11 +366,12 @@ A node that stops obsolescence.
 
 ### TraitInfo/Events
 
-A node with six tags.
+A node with seven tags.
 
 | Tag | Value | Meaning |
 |---|---|---|
-| `bIgnore` | boolean | In the window of a random event, a choice "Ignore this event" is added. It is not added to an event that has no choice that can be picked (and so has no window). The XML of the events is not changed, and it appears also for good events. |
+| `bIgnore` | boolean | In the window of a random event, a choice "Ignore this event" is added. It is not added to an event that has no choice that can be picked (and so has no window). The XML of the events is not changed, and it appears also for good events. It is not added to a trigger with `bNoIgnore`. |
+| `bAvoidBad` | boolean | A bad event (even its best choice has a negative value for the AI) is left out before the pick of a new event, so another event is picked instead. No window appears, and the chance of events does not go down. Not for the triggers that come at once (`iWeight` -1: quests done, the next parts of chains) or have `bNoIgnore`. |
 | `iChanceChange` | int | Added to the chance for a new event each turn (the `iEventChancePerTurn` of the era out of 100: Ancient 1 to Future 10). With 100 or more, the check passes every turn (then one trigger is chosen by weight from those that can happen). The first 20 turns (`FIRST_EVENT_DELAY_TURNS`) still have no events. |
 | `bNoFirstDelay` | boolean | Removes the waiting time of the first 20 turns: events are checked from the start of the game. |
 | `iChancePercent` | int | A % that multiplies the chance for a new event (the value of the era + `iChanceChange`). 200 makes it three times (Ancient 1% to 3%, Future 10% to 30%). Unlike `iChanceChange`, the factor is the same in every era. |
@@ -382,7 +383,7 @@ A node with six tags.
 - It is synchronized in multiplayer. The AI ignores an event when even its best choice has a negative value for it.
 - The window of `IgnoreMessages` appears only on the computer of the player who ignored the event (it is only a display, not synchronized). It does not appear when the AI ignores an event.
 - The text shows a line for each (`bNoFirstDelay` gives the value of `FIRST_EVENT_DELAY_TURNS`). `IgnoreButton` and `IgnoreMessages` have no line.
-- Python: `CvTraitInfo.isIgnoreEvents()`, `getEventChanceChange()`, `isNoFirstEventDelay()`, `getEventChancePercent()`, `getIgnoreEventButton()`, `getNumIgnoreEventMessages()`, `getIgnoreEventMessage(i)`, `CyPlayer.isIgnoreEvents()`, `getEventChanceChange()`, `isNoFirstEventDelay()`, `getEventChancePercent()`, `ignoreEvent(iEventTriggeredId)` (call it on every computer in multiplayer).
+- Python: `CvTraitInfo.isIgnoreEvents()`, `isAvoidBadEvents()`, `getEventChanceChange()`, `isNoFirstEventDelay()`, `getEventChancePercent()`, `getIgnoreEventButton()`, `getNumIgnoreEventMessages()`, `getIgnoreEventMessage(i)`, `CyPlayer.isIgnoreEvents()`, `getEventChanceChange()`, `isNoFirstEventDelay()`, `getEventChancePercent()`, `ignoreEvent(iEventTriggeredId)` (call it on every computer in multiplayer).
 
 ```xml
 <Events>

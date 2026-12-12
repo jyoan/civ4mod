@@ -273,6 +273,7 @@
 	<ElementType name="PrereqOrTraits" content="eltOnly">
 		<element type="TraitType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="bNoIgnore" content="textOnly" dt:type="boolean"/>
 	<ElementType name="EventTriggerInfo" content="eltOnly">
 		<element type="Type"/>
 		<element type="WorldNewsTexts"/>
@@ -344,6 +345,7 @@
 		<element type="PythonCanDoUnit"/>
 		<element type="PythonCallback"/>
 		<element type="PrereqOrTraits" minOccurs="0"/>
+		<element type="bNoIgnore" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="EventTriggerInfos" content="eltOnly">
 		<element type="EventTriggerInfo" minOccurs="0" maxOccurs="*"/>

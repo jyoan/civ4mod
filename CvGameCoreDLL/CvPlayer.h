@@ -540,6 +540,9 @@ public:
 	void updateAllStackPromotions(TraitTypes eTrait, int iChange);	// added by this mod
 	bool canUnsettleSpecialist(SpecialistTypes eSpecialist) const;	// Exposed to Python (bUnsettleGreatPeople or UnsettleSpecialists of the traits, added by this mod)
 	bool isIgnoreEvents() const;					// Exposed to Python
+	bool isAvoidBadEvents() const;					// Exposed to Python
+	bool isBadEventTriggered(const EventTriggeredData& kTriggeredData) const;	// added by this mod: Events/bAvoidBad of the traits
+	bool isChainEventTriggered(const EventTriggeredData& kTriggeredData) const;	// added by this mod: bNoIgnore of the triggers
 	int getEventChanceChange() const;				// Exposed to Python
 	bool isNoFirstEventDelay() const;				// Exposed to Python
 	int getEventChancePercent() const;				// Exposed to Python
