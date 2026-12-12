@@ -5268,6 +5268,8 @@ public:
 	bool isBarbarianHeal() const;				// Exposed to Python (added by this mod)
 	bool isBarbarianHandOverCities() const;		// Exposed to Python (added by this mod)
 	bool isBarbarianCityView() const;			// Exposed to Python (added by this mod)
+	bool isBarbarianUnitsJoin() const;			// Exposed to Python (added by this mod)
+	int getBarbarianGatherRange() const;		// Exposed to Python (added by this mod)
 	bool isPassableTerrainInBorders(int iTerrain) const;	// Exposed to Python (added by this mod)
 	bool isPassableFeatureInBorders(int iFeature) const;	// Exposed to Python (added by this mod)
 	int getFeatureHealChange(int iFeature) const;			// Exposed to Python (added by this mod)
@@ -5732,6 +5734,8 @@ protected:
 	bool m_bBarbarianHeal;			// added by this mod
 	bool m_bBarbarianHandOverCities;	// added by this mod
 	bool m_bBarbarianCityView;		// added by this mod
+	bool m_bBarbarianUnitsJoin;		// added by this mod
+	int m_iBarbarianGatherRange;	// added by this mod
 	std::vector<int> m_aiPassableTerrainsInBorders;
 	std::vector<int> m_aiPassableFeaturesInBorders;
 	std::vector<int> m_aiFeatureHealChange;		// [feature], empty when not set

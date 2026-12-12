@@ -3022,6 +3022,36 @@ bool CvTeam::isBarbarianCityView() const
 	return !isBarbarian() && hasPlayerTraitFlag(&CvTraitInfo::isBarbarianCityView);
 }
 
+// bUnitsJoin of the traits (added by this mod): an ally of the barbarians with such a trait
+bool CvTeam::isBarbarianUnitsJoin() const
+{
+	return isBarbarianAlly() && !isAtWar(BARBARIAN_TEAM) && hasPlayerTraitFlag(&CvTraitInfo::isBarbarianUnitsJoin);
+}
+
+// Barbarian/iGatherRange of the traits (added by this mod): the largest of the players of the team, 0 if the team is not
+// an ally of the barbarians
+int CvTeam::getBarbarianGatherRange() const
+{
+	int iRange;
+	int iI;
+
+	if (!isBarbarianAlly() || isAtWar(BARBARIAN_TEAM))
+	{
+		return 0;
+	}
+
+	iRange = 0;
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
+		{
+			iRange = std::max(iRange, GET_PLAYER((PlayerTypes)iI).getBarbarianGatherRange());
+		}
+	}
+
+	return iRange;
+}
+
 // bBarbarianVision of the traits (added by this mod): a living player of the team has such a trait
 bool CvTeam::isBarbarianVision() const
 {

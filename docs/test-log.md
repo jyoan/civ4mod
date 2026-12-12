@@ -264,3 +264,4 @@
 - 2026-12-12: 志向の `bUpgradeKeepMoves`・`bUpgradeWithoutMoves` を、検証用社会制度（アップグレード）で確認（手順は `docs/test-data.md` の `TRAIT_TEST_UPGRADE`）。アップグレードしても移動力が残り同じターンに続けてアップグレードできる、移動力を使い切ったユニットもアップグレードできる、採用を外すと本体どおり
 - 2026-12-12: 志向の `Barbarian/bPermanentAlliance`・`bNoAIBonus`・`bNoCityFlip`・`bHeal` を、検証用社会制度（蛮族の平和）と（蛮族同盟）の切り替えで確認（手順は `docs/test-data.md` の `TRAIT_TEST_BARBARIAN_PACT`）。同盟のほうは蛮族へ宣戦できず確認も出ない、AI に攻撃される蛮族の戦士の戦闘力が 160 → 200、蛮族の都市の反乱の確率が 10 → 0、蛮族の領土で自国と同じ速さで回復する
 - 2026-12-12: 志向の `Barbarian/bHandOverCities`・`bCityView` を、検証用社会制度（蛮族同盟）で確認（手順は `docs/test-data.md` の `TRAIT_TEST_BARBARIAN_PACT`）。占領のポップアップから蛮族に引き渡せて守備の蛮族が置かれる、蛮族の都市の画面が開いて操作できない、蛮族の平和ではどちらもできない。AI の引き渡しは未確認
+- 2026-12-12: 志向の `Barbarian/bUnitsJoin`・`iGatherRange` を、検証用社会制度（蛮族同盟）で確認（手順は `docs/test-data.md` の `TRAIT_TEST_BARBARIAN_PACT`）。領土に置いた蛮族の戦士がターンの始めに配下になる、領土の外の蛮族が都市に寄ってきて配下になる、蛮族の平和ではどちらも起きない

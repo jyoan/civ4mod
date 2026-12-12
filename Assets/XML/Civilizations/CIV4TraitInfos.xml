@@ -1994,6 +1994,8 @@
 				<bHeal>1</bHeal>
 				<bHandOverCities>1</bHandOverCities>
 				<bCityView>1</bCityView>
+				<bUnitsJoin>1</bUnitsJoin>
+				<iGatherRange>8</iGatherRange>
 			</Barbarian>
 			<PyOnBeginTurn>testBarbarianPact(pPlayer)</PyOnBeginTurn>
 		</TraitInfo>

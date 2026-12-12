@@ -3362,6 +3362,7 @@ void CvPlayer::doTurn()
 	doEnemyAttrition();	// EnemyAttrition/iPercent of the traits (added by this mod)
 	checkIndependenceWar();	// FoundingOverlord of the traits (added by this mod): any way out of the vassal state
 	doHiddenTerritory();	// bHiddenTerritory of the civics (added by this mod)
+	doBarbarianUnitsJoin();	// Barbarian/bUnitsJoin of the traits (added by this mod)
 
 
 	doUpdateCacheOnTurn();

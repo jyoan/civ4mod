@@ -161,6 +161,7 @@ public:
 	bool canLendLease(bool bTestVisible = false);					// added by this mod: LendLease of the traits
 	const char* getLendLeaseDenial(PlayerTypes eTarget);			// added by this mod: LendLease of the traits
 	CvUnit* lendLease(PlayerTypes eTarget);							// added by this mod: LendLease of the traits
+	CvUnit* joinPlayer(PlayerTypes eNewOwner);						// added by this mod: Barbarian/bUnitsJoin of the traits
 
 	bool canLoadUnit(const CvUnit* pUnit, const CvPlot* pPlot) const;															// Exposed to Python
 	void loadUnit(CvUnit* pUnit);

@@ -84,6 +84,8 @@ m_bBarbarianNoCityFlip(false),
 m_bBarbarianHeal(false),
 m_bBarbarianHandOverCities(false),
 m_bBarbarianCityView(false),
+m_bBarbarianUnitsJoin(false),
+m_iBarbarianGatherRange(0),
 m_iStartBiasCoastal(0),
 m_iStartBiasRiver(0),
 m_piStartBiasTerrains(NULL),
@@ -912,6 +914,18 @@ bool CvTraitInfo::isBarbarianHandOverCities() const
 bool CvTraitInfo::isBarbarianCityView() const
 {
 	return m_bBarbarianCityView;
+}
+
+// Barbarian/bUnitsJoin (added by this mod): the barbarian units in the lands of the player join it
+bool CvTraitInfo::isBarbarianUnitsJoin() const
+{
+	return m_bBarbarianUnitsJoin;
+}
+
+// Barbarian/iGatherRange (added by this mod): barbarians with nothing to raid walk to a city within this range
+int CvTraitInfo::getBarbarianGatherRange() const
+{
+	return m_iBarbarianGatherRange;
 }
 
 // PassableTerrainsInBorders / PassableFeaturesInBorders (added by this mod): the units of the player enter these impassable
@@ -4792,6 +4806,8 @@ void CvTraitInfo::readNodes2(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_bBarbarianHeal, "bHeal");
 		pXML->GetChildXmlValByName(&m_bBarbarianHandOverCities, "bHandOverCities");
 		pXML->GetChildXmlValByName(&m_bBarbarianCityView, "bCityView");
+		pXML->GetChildXmlValByName(&m_bBarbarianUnitsJoin, "bUnitsJoin");
+		pXML->GetChildXmlValByName(&m_iBarbarianGatherRange, "iGatherRange");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 

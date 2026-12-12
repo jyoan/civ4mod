@@ -150,6 +150,7 @@ protected:
 	bool AI_exploreRange(int iRange);
 	bool AI_targetCity(int iFlags = 0);
 	bool AI_targetBarbCity();
+	bool AI_barbGather();	// added by this mod: Barbarian/iGatherRange of the traits
 	bool AI_bombardCity();
 	bool AI_cityAttack(int iRange, int iOddsThreshold, bool bFollow = false);
 	bool AI_anyAttack(int iRange, int iOddsThreshold, int iMinStack = 0, bool bFollow = false);

@@ -5282,6 +5282,40 @@ CvUnit* CvUnit::lendLease(PlayerTypes eTarget)
 	return pNewUnit;
 }
 
+// A unit of the barbarians becomes a unit of eNewOwner (Barbarian/bUnitsJoin of the traits, added by this mod): the same
+// type on the same plot, with its experience, promotions and damage, and the default unit AI of the type. It has the free
+// promotions of the new owner too. Returns the new unit; this one is gone
+CvUnit* CvUnit::joinPlayer(PlayerTypes eNewOwner)
+{
+	std::vector<bool> abFreePromotion;
+	CvUnit* pNewUnit;
+	int iI;
+
+	s_bReplacingUnit = true;	// no PyOnCreated / PyOnDeath
+	pNewUnit = GET_PLAYER(eNewOwner).initUnit(getUnitType(), getX_INLINE(), getY_INLINE(), ((UnitAITypes)(m_pUnitInfo->getDefaultUnitAIType())));
+	if (pNewUnit != NULL)
+	{
+		// The free promotions of the new owner, which convert takes away
+		for (iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+		{
+			abFreePromotion.push_back(pNewUnit->isHasPromotion((PromotionTypes)iI));
+		}
+
+		pNewUnit->convert(this);
+
+		for (iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+		{
+			if (abFreePromotion[iI])
+			{
+				pNewUnit->setHasPromotion(((PromotionTypes)iI), true);
+			}
+		}
+	}
+	s_bReplacingUnit = false;
+
+	return pNewUnit;
+}
+
 
 bool CvUnit::canLoadUnit(const CvUnit* pUnit, const CvPlot* pPlot) const
 {

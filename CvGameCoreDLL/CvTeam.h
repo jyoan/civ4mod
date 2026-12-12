@@ -116,6 +116,8 @@ public:
 	bool isBarbarianHeal() const;					// added by this mod: heals in the barbarian lands as in its own
 	bool isBarbarianHandOver() const;				// added by this mod: can hand captured cities to the barbarians
 	bool isBarbarianCityView() const;				// added by this mod: can open the screens of the barbarian cities
+	bool isBarbarianUnitsJoin() const;				// added by this mod: barbarians in its lands join it
+	int getBarbarianGatherRange() const;			// added by this mod: barbarians this near a city walk to it, 0 if none
 	PlayerTypes getLeaderID() const;																										// Exposed to Python
 	PlayerTypes getSecretaryID() const;																									// Exposed to Python
 	HandicapTypes getHandicapType() const;																							// Exposed to Python

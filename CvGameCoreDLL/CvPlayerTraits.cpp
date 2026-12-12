@@ -5860,3 +5860,52 @@ void CvPlayer::initBarbarianDefenders(CvCity* pCity)
 		}
 	}
 }
+
+// Barbarian/bUnitsJoin of the traits (added by this mod): the barbarian units in the lands of this player join it, at the
+// start of its turn. Not the animals, nor the units carrying or carried
+void CvPlayer::doBarbarianUnitsJoin()
+{
+	CvWString szBuffer;
+	std::vector<int> aiUnits;
+	CvUnit* pLoopUnit;
+	CvUnit* pNewUnit;
+	int iLoop;
+	uint iI;
+
+	if (!GET_TEAM(getTeam()).isBarbarianUnitsJoin())
+	{
+		return;
+	}
+
+	// The IDs first: a unit that joins leaves the list
+	for (pLoopUnit = GET_PLAYER(BARBARIAN_PLAYER).firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = GET_PLAYER(BARBARIAN_PLAYER).nextUnit(&iLoop))
+	{
+		if (pLoopUnit->plot() != NULL && pLoopUnit->plot()->getOwnerINLINE() == getID() && !pLoopUnit->isDelayedDeath() &&
+			!pLoopUnit->isAnimal() && !pLoopUnit->isCargo() && !pLoopUnit->hasCargo())
+		{
+			aiUnits.push_back(pLoopUnit->getID());
+		}
+	}
+
+	for (iI = 0; iI < aiUnits.size(); iI++)
+	{
+		pLoopUnit = GET_PLAYER(BARBARIAN_PLAYER).getUnit(aiUnits[iI]);
+		if (pLoopUnit == NULL)
+		{
+			continue;
+		}
+
+		pNewUnit = pLoopUnit->joinPlayer(getID());
+		if (pNewUnit != NULL)
+		{
+			szBuffer = gDLL->getText("TXT_KEY_MISC_BARBARIAN_JOINED", pNewUnit->getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNITGIFTED", MESSAGE_TYPE_INFO, pNewUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pNewUnit->getX_INLINE(), pNewUnit->getY_INLINE(), true, true);
+		}
+	}
+}
+
+// Barbarian/iGatherRange of the traits (added by this mod)
+int CvPlayer::getBarbarianGatherRange() const
+{
+	return sumTraitValues(&CvTraitInfo::getBarbarianGatherRange);
+}

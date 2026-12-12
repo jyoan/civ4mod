@@ -502,6 +502,8 @@ public:
 	bool canHandOverToBarbarians(const CvCity* pCity) const;
 	void handOverToBarbarians(CvCity* pCity);	// deletes pCity
 	void initBarbarianDefenders(CvCity* pCity);	// the units the barbarians have in a new city
+	void doBarbarianUnitsJoin();				// Barbarian/bUnitsJoin of the traits (added by this mod)
+	int getBarbarianGatherRange() const;		// Barbarian/iGatherRange of the traits (added by this mod)
 	void gainBasicTraitsOf(PlayerTypes eFrom, bool bAll, const char* szMessageKey);	// bGainTraitOnCapitalCapture / bGainTraitsOnElimination / GainTraitsOnFriendly (added by this mod)
 	// Batch of 2026-11-17 of the traits (added by this mod)
 	int getTraitStateReligionHealth() const;			// Exposed to Python

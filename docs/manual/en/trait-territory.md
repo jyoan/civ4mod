@@ -250,7 +250,7 @@ A node with tags about your territory. `iEnemyMoveCost` and `EnemyAttrition` are
 
 ### TraitInfo/Barbarian
 
-A node with eight tags. `bNoAIBonus` and `bNoCityFlip` work for the whole world if any living player has the trait. The others work for the whole team if any player of the team has it.
+A node with ten tags. `bNoAIBonus` and `bNoCityFlip` work for the whole world if any living player has the trait. The others work for the whole team if any player of the team has it.
 
 | Tag | Value | Meaning |
 |---|---|---|
@@ -262,8 +262,10 @@ A node with eight tags. `bNoAIBonus` and `bNoCityFlip` work for the whole world 
 | `bHeal` | boolean | While at peace with the barbarians, units heal in barbarian lands and cities as in their own. |
 | `bHandOverCities` | boolean | Used with `bAlly`. When you capture a city, you can hand it to the barbarians (barbarian defenders are placed in it). The AI hands over the cities that it would raze. |
 | `bCityView` | boolean | You can open the screen of a barbarian city you have found (view only). |
+| `bUnitsJoin` | boolean | Used with `bAlly`. Barbarian units in your own territory (not animals) join you at the start of your turn. |
+| `iGatherRange` | integer | Used with `bAlly`. Barbarians with nothing to raid nearby come to your cities within this distance. |
 
-- Python: `CyTeam.isBarbarianAlly()`, `CvTraitInfo.isBarbarianVision()`, `CyTeam.isBarbarianVision()`, `CvTraitInfo.isBarbarianPermanentAlliance()`, `isBarbarianNoAIBonus()`, `isBarbarianNoCityFlip()`, `isBarbarianHeal()`, `isBarbarianHandOverCities()`, `isBarbarianCityView()`, `CyCity.getRevoltTestProbability(ePlayer)`.
+- Python: `CyTeam.isBarbarianAlly()`, `CvTraitInfo.isBarbarianVision()`, `CyTeam.isBarbarianVision()`, `CvTraitInfo.isBarbarianPermanentAlliance()`, `isBarbarianNoAIBonus()`, `isBarbarianNoCityFlip()`, `isBarbarianHeal()`, `isBarbarianHandOverCities()`, `isBarbarianCityView()`, `isBarbarianUnitsJoin()`, `getBarbarianGatherRange()`, `CyCity.getRevoltTestProbability(ePlayer)`.
 
 ```xml
 <Barbarian>
@@ -275,6 +277,8 @@ A node with eight tags. `bNoAIBonus` and `bNoCityFlip` work for the whole world 
 	<bHeal>1</bHeal>
 	<bHandOverCities>1</bHandOverCities>
 	<bCityView>1</bCityView>
+	<bUnitsJoin>1</bUnitsJoin>
+	<iGatherRange>8</iGatherRange>
 </Barbarian>
 ```
 

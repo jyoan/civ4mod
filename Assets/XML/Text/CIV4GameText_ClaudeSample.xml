@@ -3258,4 +3258,13 @@
 		<Spanish>You have handed %s1 to the barbarians.</Spanish>
 		<Japanese>%s1&#12434;&#34542;&#26063;&#12395;&#24341;&#12365;&#28193;&#12375;&#12414;&#12375;&#12383;&#12290;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_BARBARIAN_JOINED</Tag>
+		<English>A barbarian %s1 has joined you.</English>
+		<French>A barbarian %s1 has joined you.</French>
+		<German>A barbarian %s1 has joined you.</German>
+		<Italian>A barbarian %s1 has joined you.</Italian>
+		<Spanish>A barbarian %s1 has joined you.</Spanish>
+		<Japanese>&#34542;&#26063;&#12398;%s1&#12364;&#37197;&#19979;&#12395;&#21152;&#12431;&#12426;&#12414;&#12375;&#12383;&#12290;</Japanese>
+	</TEXT>
 </Civ4GameText>

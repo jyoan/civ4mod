@@ -1387,6 +1387,8 @@
 	<ElementType name="bNoCityFlip" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bHandOverCities" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bCityView" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bUnitsJoin" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iGatherRange" content="textOnly" dt:type="int"/>
 	<ElementType name="Barbarian" content="eltOnly">
 		<element type="bAlly" minOccurs="0"/>
 		<element type="bVision" minOccurs="0"/>
@@ -1396,6 +1398,8 @@
 		<element type="bHeal" minOccurs="0"/>
 		<element type="bHandOverCities" minOccurs="0"/>
 		<element type="bCityView" minOccurs="0"/>
+		<element type="bUnitsJoin" minOccurs="0"/>
+		<element type="iGatherRange" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="ExplorePlotType" content="textOnly"/>
 	<ElementType name="CommerceType" content="textOnly"/>

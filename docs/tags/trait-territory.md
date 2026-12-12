@@ -144,6 +144,24 @@
 - 地図の都市の表示にも、生産などの表示が出る。
 - 説明文 `TXT_KEY_TRAIT_BARBARIAN_CITY_VIEW`。Python は `CvTraitInfo.isBarbarianCityView()`。
 
+## `TraitInfo/Barbarian/bUnitsJoin`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 領土に入った蛮族が、自分のターンの始めに配下になる（2026-12-12。ヴァンダルの案）。`Barbarian/bAlly` と一緒に使う（同盟していて、戦争していない間だけ。`CvTeam::isBarbarianUnitsJoin`）。チームの誰かが持てば、チームの全員がそれぞれ自分の領土で配下にする。
+- 対象は、自分が持ち主のタイルにいる蛮族のユニット。動物と、輸送中・輸送しているユニットは除く。
+- 同じ種類のユニットが同じタイルに作り直される（`CvUnit::joinPlayer`）。経験値・昇進・損傷を引き継ぎ、自分の無料昇進（志向など）も付く。UnitAI はユニットの既定。そのターンから行動できる（回復はしない）。
+- 処理は `CvPlayer::doTurn` → `CvPlayer::doBarbarianUnitsJoin`。
+- 説明文 `TXT_KEY_TRAIT_BARBARIAN_UNITS_JOIN`、メッセージ `TXT_KEY_MISC_BARBARIAN_JOINED`。Python は `CvTraitInfo.isBarbarianUnitsJoin()`。
+
+## `TraitInfo/Barbarian/iGatherRange`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 襲う相手が近くにいない蛮族が、この距離（マス。斜めも 1）以内の都市に寄ってくる（2026-12-12）。`Barbarian/bAlly` と一緒に使う。チームの値は、プレイヤーごとの合計の最大（`CvTeam::getBarbarianGatherRange`）。
+- 蛮族の AI（`CvUnitAI::AI_barbGather`）: 近くの攻撃・略奪と、蛮族の都市の守りのほうが先。遠くの敵都市を狙う行動と徘徊よりは、寄ってくるほうが先。陸のユニットは同じ大陸の都市へ、船は都市の隣の水のタイルへ向かう。1 ターン分ずつ動く。
+- 寄ってきた蛮族は、領土に入れば `bUnitsJoin` で配下になる（`bUnitsJoin` がなければ、都市のまわりにとどまる）。
+- 万里の長城があるなど、道がない都市は対象にしない。
+- 説明文 `TXT_KEY_TRAIT_BARBARIAN_GATHER_RANGE`。Python は `CvTraitInfo.getBarbarianGatherRange()`。
+
 ## `TraitInfo/Borders/PassableTerrains`、`Borders/PassableFeatures`
 
 - ファイル: `CIV4TraitInfos.xml`
