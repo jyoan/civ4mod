@@ -343,3 +343,4 @@
 - 2026-12-12: 志向の `iUnitSupplyModifier`（-100。ユニット費の `iUnitUpkeepModifier` -50 と分けた）と、`TRAIT_TEST_AI` の無政府期間 -100%（`BuildingEffects/iAnarchyModifier`）を確認。「維持費」を採用すると無政府にならず、ユニット費が半分、ユニット補給費が 0 になり、次のターンにまた社会制度を変えられる。確認済みの検証用社会制度 14 個を削除した社会制度の画面も確認。
 - 2026-12-12: 志向の `Barbarian/bShareMilitaryTech`・`bTrade`・`bUseBonuses` と、共通関数 `barbarianTribute` を、検証用社会制度（蛮族同盟）で確認（手順は `docs/test-data.md` の `TRAIT_TEST_BARBARIAN_PACT`「連携の確認」）。蛮族が軍事技術を覚え、道でつながる蛮族の都市と交易路ができ、その資源が首都に入り、貢納が入る。
 - 2026-12-12: 志向の `Barbarian/bSpawnInSight` を、検証用社会制度（蛮族同盟）で確認（手順は `docs/test-data.md` の `TRAIT_TEST_BARBARIAN_PACT`「出現」）。自分の視界の中（領土の中やユニットの近く）にも蛮族が現れる。
+- 2026-12-12: 建物のタグ `BuildingInfo/iBaseFreeUnits` を、`civ-design` のヴァンダルの固有建造物「戦士分与地」（値 1）で確認。建てるとユニット費のかからないユニットの数が増える。検証用穀物庫（値 2）では未確認。

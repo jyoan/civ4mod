@@ -4400,6 +4400,8 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bObsolet
 		changeEspionageDefenseModifier(GC.getBuildingInfo(eBuilding).getEspionageDefenseModifier() * iChange);
 		changeGreatPeopleRateModifier(GC.getBuildingInfo(eBuilding).getGreatPeopleRateModifier() * iChange);
 		changeFreeExperience(GC.getBuildingInfo(eBuilding).getFreeExperience() * iChange);
+		// iBaseFreeUnits (added by this mod)
+		GET_PLAYER(getOwnerINLINE()).changeBaseFreeUnits(GC.getBuildingInfo(eBuilding).getBaseFreeUnits() * iChange);
 		changeMaxFoodKeptPercent(GC.getBuildingInfo(eBuilding).getFoodKept() * iChange);
 		changeMaxAirlift(GC.getBuildingInfo(eBuilding).getAirlift() * iChange);
 		changeAirModifier(GC.getBuildingInfo(eBuilding).getAirModifier() * iChange);

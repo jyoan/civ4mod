@@ -186,6 +186,13 @@
 - キャッシュには文字列で書く。
 - 説明文にはフックの効果を出さないので、`Help` に書く
 
+### `BuildingInfo/iBaseFreeUnits`
+
+- 社会制度・志向の同じ名前のタグと同じく、ユニット費のかからないユニットの数。建物 1 つにつきその数だけ増える（都市を失えば減る）。
+- 軍事ユニットの追加の維持費（平和主義）の枠には効かない。
+- 説明文は社会制度の行（`TXT_KEY_CIVIC_FREE_UNITS`）。
+- キャッシュの形式: `CvBuildingInfo` `uiFlag=19`
+
 ## 文明
 
 ### `CivilizationInfo/Traits`

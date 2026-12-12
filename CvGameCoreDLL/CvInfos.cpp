@@ -9974,6 +9974,7 @@ m_iAnarchyModifier(0),
 m_iGoldenAgeModifier(0),							
 m_iGlobalHurryModifier(0),						
 m_iFreeExperience(0),
+m_iBaseFreeUnits(0),	// added by this mod
 m_iGlobalFreeExperience(0),						
 m_iFoodKept(0),
 m_iAirlift(0),
@@ -10358,6 +10359,12 @@ int CvBuildingInfo::getGlobalHurryModifier() const
 int CvBuildingInfo::getFreeExperience() const		
 {
 	return m_iFreeExperience;
+}
+
+// iBaseFreeUnits (added by this mod): as the civics and traits, units the owner supports for free, per building
+int CvBuildingInfo::getBaseFreeUnits() const
+{
+	return m_iBaseFreeUnits;
 }
 
 int CvBuildingInfo::getGlobalFreeExperience() const
@@ -12271,6 +12278,13 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 		stream->ReadString(m_szPyOnBuilt);
 		stream->ReadString(m_szPyOnBeginTurn);
 	}
+
+	// uiFlag < 19: cache written before iBaseFreeUnits existed (added by this mod)
+	m_iBaseFreeUnits = 0;
+	if (uiFlag > 18)
+	{
+		stream->Read(&m_iBaseFreeUnits);
+	}
 }
 
 //
@@ -12280,7 +12294,7 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 {
 	CvHotkeyInfo::write(stream);
 
-	uint uiFlag=18;	// 9: FreeTraits, 10: world wonder changes, 11: city prerequisites, 12: city radius prerequisites, 13: civic prerequisites, 14: building changes, 15: changes per population, 16: GlobalBuildingExtraCommerces, 17: changes per angry citizen and per unhealthiness, 18: Python hooks (added by this mod)
+	uint uiFlag=19;	// 9: FreeTraits, 10: world wonder changes, 11: city prerequisites, 12: city radius prerequisites, 13: civic prerequisites, 14: building changes, 15: changes per population, 16: GlobalBuildingExtraCommerces, 17: changes per angry citizen and per unhealthiness, 18: Python hooks, 19: iBaseFreeUnits (added by this mod)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iBuildingClassType);
@@ -12496,6 +12510,7 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 	stream->Write(NUM_COMMERCE_TYPES, m_piUnhealthyCommerceChange);
 	stream->WriteString(m_szPyOnBuilt);
 	stream->WriteString(m_szPyOnBeginTurn);
+	stream->Write(m_iBaseFreeUnits);
 }
 
 // Turns the civic types of a building list into numbers. A wrong name shows an XML Error message.
@@ -12811,6 +12826,7 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iGoldenAgeModifier, "iGoldenAgeModifier");
 	pXML->GetChildXmlValByName(&m_iGlobalHurryModifier, "iGlobalHurryModifier");
 	pXML->GetChildXmlValByName(&m_iFreeExperience, "iExperience");
+	pXML->GetChildXmlValByName(&m_iBaseFreeUnits, "iBaseFreeUnits");	// added by this mod
 	pXML->GetChildXmlValByName(&m_iGlobalFreeExperience, "iGlobalExperience");
 	pXML->GetChildXmlValByName(&m_iFoodKept, "iFoodKept");
 	pXML->GetChildXmlValByName(&m_iAirlift, "iAirlift");

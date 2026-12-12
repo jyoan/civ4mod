@@ -2140,6 +2140,7 @@ public:
 	int getGoldenAgeModifier() const;				// Exposed to Python
 	int getGlobalHurryModifier() const;				// Exposed to Python
 	int getFreeExperience() const;				// Exposed to Python
+	int getBaseFreeUnits() const;				// Exposed to Python (added by this mod)
 	int getGlobalFreeExperience() const;				// Exposed to Python
 	int getFoodKept() const;				// Exposed to Python
 	int getAirlift() const;				// Exposed to Python
@@ -2440,6 +2441,7 @@ protected:
 	int m_iGoldenAgeModifier;							
 	int m_iGlobalHurryModifier;						
 	int m_iFreeExperience;
+	int m_iBaseFreeUnits;	// added by this mod
 	int m_iGlobalFreeExperience;						
 	int m_iFoodKept;
 	int m_iAirlift;
