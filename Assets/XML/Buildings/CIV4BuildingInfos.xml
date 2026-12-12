@@ -30533,6 +30533,7 @@
 			<iGoldenAgeModifier>0</iGoldenAgeModifier>
 			<iGlobalHurryModifier>0</iGlobalHurryModifier>
 			<iExperience>0</iExperience>
+			<iBaseFreeUnits>2</iBaseFreeUnits>
 			<iGlobalExperience>0</iGlobalExperience>
 			<iFoodKept>50</iFoodKept>
 			<iAirlift>0</iAirlift>

@@ -137,6 +137,7 @@
 	<ElementType name="iGoldenAgeModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iGlobalHurryModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iExperience" content="textOnly" dt:type="int"/>
+	<ElementType name="iBaseFreeUnits" content="textOnly" dt:type="int"/>
 	<ElementType name="iGlobalExperience" content="textOnly" dt:type="int"/>
 	<ElementType name="iFoodKept" content="textOnly" dt:type="int"/>
 	<ElementType name="iAirlift" content="textOnly" dt:type="int"/>
@@ -648,6 +649,7 @@
 		<element type="iGoldenAgeModifier"/>
 		<element type="iGlobalHurryModifier"/>
 		<element type="iExperience"/>
+		<element type="iBaseFreeUnits" minOccurs="0"/>
 		<element type="iGlobalExperience"/>
 		<element type="iFoodKept"/>
 		<element type="iAirlift"/>

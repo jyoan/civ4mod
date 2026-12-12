@@ -8966,6 +8966,13 @@ void CvGameTextMgr::setBuildingHelp(CvWStringBuffer &szBuffer, BuildingTypes eBu
 		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_FREE_XP_UNITS", kBuilding.getFreeExperience()));
 	}
 
+	// iBaseFreeUnits (added by this mod): the line of the civics
+	if (kBuilding.getBaseFreeUnits() != 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_CIVIC_FREE_UNITS", kBuilding.getBaseFreeUnits()));
+	}
+
 	if (kBuilding.getGlobalFreeExperience() != 0)
 	{
 		szBuffer.append(NEWLINE);
