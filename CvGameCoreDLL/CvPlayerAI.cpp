@@ -1503,7 +1503,15 @@ void CvPlayerAI::AI_conquerCity(CvCity* pCity)
                         if (GC.getGameINLINE().getSorenRandNum(100, "AI Raze City") < iRazeValue)
 						{
 							bRaze = true;
-							pCity->doTask(TASK_RAZE);
+							// Barbarian/bHandOverCities of the traits (added by this mod): to the barbarians instead
+							if (canHandOverToBarbarians(pCity))
+							{
+								pCity->doTask(TASK_GIFT, BARBARIAN_PLAYER);
+							}
+							else
+							{
+								pCity->doTask(TASK_RAZE);
+							}
 						}
 					}
 				}

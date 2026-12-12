@@ -114,6 +114,8 @@ public:
 	bool isBarbarianPermanentAlliance() const;		// added by this mod: isBarbarianAlly and a trait with bPermanentAlliance
 	bool isPermanentBarbarianPeace(TeamTypes eTeam) const;	// added by this mod: this team and eTeam cannot go to war
 	bool isBarbarianHeal() const;					// added by this mod: heals in the barbarian lands as in its own
+	bool isBarbarianHandOver() const;				// added by this mod: can hand captured cities to the barbarians
+	bool isBarbarianCityView() const;				// added by this mod: can open the screens of the barbarian cities
 	PlayerTypes getLeaderID() const;																										// Exposed to Python
 	PlayerTypes getSecretaryID() const;																									// Exposed to Python
 	HandicapTypes getHandicapType() const;																							// Exposed to Python

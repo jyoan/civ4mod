@@ -250,7 +250,7 @@
 
 ### TraitInfo/Barbarian
 
-6 つのタグを持つノード。`bNoAIBonus`・`bNoCityFlip` は、生きているプレイヤーの誰かが志向を持てば世界全体に効く。ほかは、チームの誰かが持てばチーム全体に効く。
+8 つのタグを持つノード。`bNoAIBonus`・`bNoCityFlip` は、生きているプレイヤーの誰かが志向を持てば世界全体に効く。ほかは、チームの誰かが持てばチーム全体に効く。
 
 | タグ | 値 | 意味 |
 |---|---|---|
@@ -260,8 +260,10 @@
 | `bNoAIBonus` | 真偽 | 蛮族と戦う AI の戦闘ボーナス（全難易度で +25%）をなくす。動物に対する補正は本体のまま。必勝の回数は変わらない。 |
 | `bNoCityFlip` | 真偽 | 蛮族の都市が文化で反乱・寝返りをしない（持ち主自身の文化でも取り込めない）。 |
 | `bHeal` | 真偽 | 蛮族と平和な間、蛮族の領土と都市で、自国と同じように回復する。 |
+| `bHandOverCities` | 真偽 | `bAlly` と一緒に使う。占領した時に、都市を蛮族に引き渡せる（守備の蛮族が置かれる）。AI は、破壊を選ぶはずの都市を引き渡す。 |
+| `bCityView` | 真偽 | 発見した蛮族の都市の画面を開ける（閲覧のみ）。 |
 
-- Python: `CyTeam.isBarbarianAlly()`、`CvTraitInfo.isBarbarianVision()`、`CyTeam.isBarbarianVision()`、`CvTraitInfo.isBarbarianPermanentAlliance()`・`isBarbarianNoAIBonus()`・`isBarbarianNoCityFlip()`・`isBarbarianHeal()`、`CyCity.getRevoltTestProbability(ePlayer)`。
+- Python: `CyTeam.isBarbarianAlly()`、`CvTraitInfo.isBarbarianVision()`、`CyTeam.isBarbarianVision()`、`CvTraitInfo.isBarbarianPermanentAlliance()`・`isBarbarianNoAIBonus()`・`isBarbarianNoCityFlip()`・`isBarbarianHeal()`・`isBarbarianHandOverCities()`・`isBarbarianCityView()`、`CyCity.getRevoltTestProbability(ePlayer)`。
 
 ```xml
 <Barbarian>
@@ -271,6 +273,8 @@
 	<bNoAIBonus>1</bNoAIBonus>
 	<bNoCityFlip>1</bNoCityFlip>
 	<bHeal>1</bHeal>
+	<bHandOverCities>1</bHandOverCities>
+	<bCityView>1</bCityView>
 </Barbarian>
 ```
 

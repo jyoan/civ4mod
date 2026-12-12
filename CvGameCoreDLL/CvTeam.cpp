@@ -3010,6 +3010,18 @@ bool CvTeam::isBarbarianHeal() const
 	return hasPlayerTraitFlag(&CvTraitInfo::isBarbarianHeal);
 }
 
+// bHandOverCities of the traits (added by this mod): an ally of the barbarians with such a trait
+bool CvTeam::isBarbarianHandOver() const
+{
+	return isBarbarianAlly() && !isAtWar(BARBARIAN_TEAM) && hasPlayerTraitFlag(&CvTraitInfo::isBarbarianHandOverCities);
+}
+
+// bCityView of the traits (added by this mod)
+bool CvTeam::isBarbarianCityView() const
+{
+	return !isBarbarian() && hasPlayerTraitFlag(&CvTraitInfo::isBarbarianCityView);
+}
+
 // bBarbarianVision of the traits (added by this mod): a living player of the team has such a trait
 bool CvTeam::isBarbarianVision() const
 {

@@ -763,6 +763,9 @@ void CvGameTextMgr::parseTraitTerritoryEffects(CvWStringBuffer& szHelpString, Tr
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_NO_AI_BONUS", kTrait.isBarbarianNoAIBonus());
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_NO_CITY_FLIP", kTrait.isBarbarianNoCityFlip());
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_HEAL", kTrait.isBarbarianHeal());
+	// Barbarian/bHandOverCities, bCityView (added by this mod)
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_HAND_OVER_CITIES", kTrait.isBarbarianHandOverCities());
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_CITY_VIEW", kTrait.isBarbarianCityView());
 
 	// PassableTerrainsInBorders / PassableFeaturesInBorders and FeatureHealChanges (added by this mod)
 	{

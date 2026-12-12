@@ -2615,7 +2615,8 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 							|| GET_TEAM(getTeam()).isOpenBorders(GET_PLAYER(eHighestCulturePlayer).getTeam()) 
 							|| GET_TEAM(GET_PLAYER(eHighestCulturePlayer).getTeam()).isVassal(getTeam())));
 
-				if (bRaze || bGift)
+				// Barbarian/bHandOverCities of the traits (added by this mod): the popup offers it too
+				if (bRaze || bGift || canHandOverToBarbarians(pNewCity))
 				{
 					CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_RAZECITY);
 					pInfo->setData1(pNewCity->getID());
@@ -6283,7 +6284,6 @@ void CvPlayer::found(int iX, int iY)
 {
 	CvCity* pCity;
 	BuildingTypes eLoopBuilding;
-	UnitTypes eDefenderUnit;
 	int iI;
 
 	if (!canFound(iX, iY))
@@ -6296,20 +6296,7 @@ void CvPlayer::found(int iX, int iY)
 
 	if (isBarbarian())
 	{
-		eDefenderUnit = pCity->AI_bestUnitAI(UNITAI_CITY_DEFENSE);
-
-		if (eDefenderUnit == NO_UNIT)
-		{
-			eDefenderUnit = pCity->AI_bestUnitAI(UNITAI_ATTACK);
-		}
-
-		if (eDefenderUnit != NO_UNIT)
-		{
-			for (iI = 0; iI < GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).getBarbarianInitialDefenders(); iI++)
-			{
-				initUnit(eDefenderUnit, iX, iY, UNITAI_CITY_DEFENSE);
-			}
-		}
+		initBarbarianDefenders(pCity);	// changed by this mod
 	}
 
 	for (iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)

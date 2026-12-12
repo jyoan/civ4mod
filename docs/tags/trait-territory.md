@@ -126,6 +126,24 @@
 - 回復量は自国の領土の値（`FRIENDLY_HEAL_RATE` 15、昇進の自国での回復、資源の `iHealChange`）。同じ同盟だけでタグがないと、中立の値（10）。
 - 説明文 `TXT_KEY_TRAIT_BARBARIAN_HEAL`。Python は `CvTraitInfo.isBarbarianHeal()`。
 
+## `TraitInfo/Barbarian/bHandOverCities`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 占領した都市を蛮族に引き渡せる（2026-12-12。ヴァンダルの案）。`Barbarian/bAlly` と一緒に使う（同盟していて、戦争していない間だけ。`CvTeam::isBarbarianHandOver`）。チームの誰かが持てば、チーム全体に効く。
+- 占領した時のポップアップに「蛮族に引き渡す」が出る（都市の破壊が選べないときもポップアップが開く）。占領した時だけで、あとからは引き渡せない。自動で破壊される都市（人口が 1 を超えたことのない都市など）は本体どおり破壊される（`Conquest/bNoAutoRaze` を持てば自動で破壊されないので、引き渡せる）。破壊の条件（都市の破壊なしのオプション、自分の文化の割合）とは別なので、破壊を選べない都市も引き渡せる。
+- AI は、破壊を選ぶはずの都市を引き渡す（`CvPlayerAI::AI_conquerCity`）。
+- 引き渡した都市は、贈与と同じ形で蛮族に移る（建物は残る。反乱の残りターンは引き継ぐ。周囲 1 マスの自分の文化は消える）。難易度の `iBarbarianDefenders` の数の守備兵が置かれる（蛮族が建てた都市と同じ）。
+- 処理は `CvCity::doTask` の `TASK_GIFT` に蛮族を指定 → `CvPlayer::handOverToBarbarians`。
+- 説明文 `TXT_KEY_TRAIT_BARBARIAN_HAND_OVER_CITIES`、ボタン `TXT_KEY_POPUP_HAND_OVER_CITY_TO_BARBARIANS`、メッセージ `TXT_KEY_MISC_CITY_HANDED_TO_BARBARIANS`。Python は `CvTraitInfo.isBarbarianHandOverCities()`。
+
+## `TraitInfo/Barbarian/bCityView`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 蛮族の都市の画面を開ける（閲覧のみ。2026-12-12）。
+- チームの誰かが持てば、発見した蛮族の都市をダブルクリックして開ける（`CvCity::canBeSelected`）。スパイの「都市の調査」と同じ画面で、操作はできない。
+- 地図の都市の表示にも、生産などの表示が出る。
+- 説明文 `TXT_KEY_TRAIT_BARBARIAN_CITY_VIEW`。Python は `CvTraitInfo.isBarbarianCityView()`。
+
 ## `TraitInfo/Borders/PassableTerrains`、`Borders/PassableFeatures`
 
 - ファイル: `CIV4TraitInfos.xml`

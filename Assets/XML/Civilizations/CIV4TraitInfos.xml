@@ -1992,6 +1992,8 @@
 				<bNoAIBonus>1</bNoAIBonus>
 				<bNoCityFlip>1</bNoCityFlip>
 				<bHeal>1</bHeal>
+				<bHandOverCities>1</bHandOverCities>
+				<bCityView>1</bCityView>
 			</Barbarian>
 			<PyOnBeginTurn>testBarbarianPact(pPlayer)</PyOnBeginTurn>
 		</TraitInfo>

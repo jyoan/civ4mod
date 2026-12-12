@@ -498,6 +498,10 @@ public:
 	int getLearnedUnit(int iUnitClass) const;			// Exposed to Python: NO_UNIT if none
 	int getLearnedBuilding(int iBuildingClass) const;	// Exposed to Python: NO_BUILDING if none
 	void learnConquestUniques(PlayerTypes eOldOwner);
+	// Barbarian/bHandOverCities of the traits (added by this mod)
+	bool canHandOverToBarbarians(const CvCity* pCity) const;
+	void handOverToBarbarians(CvCity* pCity);	// deletes pCity
+	void initBarbarianDefenders(CvCity* pCity);	// the units the barbarians have in a new city
 	void gainBasicTraitsOf(PlayerTypes eFrom, bool bAll, const char* szMessageKey);	// bGainTraitOnCapitalCapture / bGainTraitsOnElimination / GainTraitsOnFriendly (added by this mod)
 	// Batch of 2026-11-17 of the traits (added by this mod)
 	int getTraitStateReligionHealth() const;			// Exposed to Python

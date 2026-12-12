@@ -59,6 +59,8 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("isBarbarianNoAIBonus", &CvTraitInfo::isBarbarianNoAIBonus, "bool ()")
 		.def("isBarbarianNoCityFlip", &CvTraitInfo::isBarbarianNoCityFlip, "bool ()")
 		.def("isBarbarianHeal", &CvTraitInfo::isBarbarianHeal, "bool ()")
+		.def("isBarbarianHandOverCities", &CvTraitInfo::isBarbarianHandOverCities, "bool ()")
+		.def("isBarbarianCityView", &CvTraitInfo::isBarbarianCityView, "bool ()")
 		.def("isStackCityDefense", &CvTraitInfo::isStackCityDefense, "bool ()")
 		.def("isRevealWonderProduction", &CvTraitInfo::isRevealWonderProduction, "bool ()")
 		.def("isRevealWarPlans", &CvTraitInfo::isRevealWarPlans, "bool ()")

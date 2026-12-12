@@ -5804,3 +5804,59 @@ void CvPlayer::setTributeDemanded()
 {
 	m_iLastTributeDemandTurn = GC.getGameINLINE().getGameTurn();
 }
+
+// Barbarian/bHandOverCities of the traits (added by this mod): whether the city can be handed to the barbarians
+bool CvPlayer::canHandOverToBarbarians(const CvCity* pCity) const
+{
+	return ((pCity != NULL) && (pCity->getOwnerINLINE() == getID()) && GET_TEAM(getTeam()).isBarbarianHandOver() &&
+		GET_PLAYER(BARBARIAN_PLAYER).isAlive());
+}
+
+// Barbarian/bHandOverCities of the traits (added by this mod): the city becomes a barbarian city the way a gift does (the
+// buildings, the revolt, the culture around it), and gets the defenders of a city the barbarians found
+void CvPlayer::handOverToBarbarians(CvCity* pCity)
+{
+	CvWString szBuffer;
+	CvPlot* pPlot;
+	CvCity* pNewCity;
+
+	if (!canHandOverToBarbarians(pCity))
+	{
+		return;
+	}
+
+	pPlot = pCity->plot();
+
+	szBuffer = gDLL->getText("TXT_KEY_MISC_CITY_HANDED_TO_BARBARIANS", pCity->getNameKey());
+	gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+
+	GET_PLAYER(BARBARIAN_PLAYER).acquireCity(pCity, false, true, true);	// deletes pCity
+
+	pNewCity = pPlot->getPlotCity();
+	if (pNewCity != NULL)
+	{
+		GET_PLAYER(BARBARIAN_PLAYER).initBarbarianDefenders(pNewCity);
+	}
+}
+
+// The defenders of a new barbarian city (moved out of found(), added by this mod): iBarbarianDefenders of the handicap
+void CvPlayer::initBarbarianDefenders(CvCity* pCity)
+{
+	UnitTypes eDefenderUnit;
+	int iI;
+
+	eDefenderUnit = pCity->AI_bestUnitAI(UNITAI_CITY_DEFENSE);
+
+	if (eDefenderUnit == NO_UNIT)
+	{
+		eDefenderUnit = pCity->AI_bestUnitAI(UNITAI_ATTACK);
+	}
+
+	if (eDefenderUnit != NO_UNIT)
+	{
+		for (iI = 0; iI < GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).getBarbarianInitialDefenders(); iI++)
+		{
+			initUnit(eDefenderUnit, pCity->getX_INLINE(), pCity->getY_INLINE(), UNITAI_CITY_DEFENSE);
+		}
+	}
+}

@@ -3240,4 +3240,22 @@
 		<Spanish>%s1_City absorbed %s3_Bonus from the %s2_Improvement.</Spanish>
 		<Japanese>%s1_City&#12364;%s2_Improvement&#12363;&#12425;%s3_Bonus&#12434;&#21560;&#21454;&#12375;&#12414;&#12375;&#12383;&#12290;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_HAND_OVER_CITY_TO_BARBARIANS</Tag>
+		<English>Hand it to the barbarians</English>
+		<French>Hand it to the barbarians</French>
+		<German>Hand it to the barbarians</German>
+		<Italian>Hand it to the barbarians</Italian>
+		<Spanish>Hand it to the barbarians</Spanish>
+		<Japanese>&#34542;&#26063;&#12395;&#24341;&#12365;&#28193;&#12377;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_CITY_HANDED_TO_BARBARIANS</Tag>
+		<English>You have handed %s1 to the barbarians.</English>
+		<French>You have handed %s1 to the barbarians.</French>
+		<German>You have handed %s1 to the barbarians.</German>
+		<Italian>You have handed %s1 to the barbarians.</Italian>
+		<Spanish>You have handed %s1 to the barbarians.</Spanish>
+		<Japanese>%s1&#12434;&#34542;&#26063;&#12395;&#24341;&#12365;&#28193;&#12375;&#12414;&#12375;&#12383;&#12290;</Japanese>
+	</TEXT>
 </Civ4GameText>

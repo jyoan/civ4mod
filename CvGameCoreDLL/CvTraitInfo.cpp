@@ -82,6 +82,8 @@ m_bBarbarianPermanentAlliance(false),
 m_bBarbarianNoAIBonus(false),
 m_bBarbarianNoCityFlip(false),
 m_bBarbarianHeal(false),
+m_bBarbarianHandOverCities(false),
+m_bBarbarianCityView(false),
 m_iStartBiasCoastal(0),
 m_iStartBiasRiver(0),
 m_piStartBiasTerrains(NULL),
@@ -898,6 +900,18 @@ bool CvTraitInfo::isBarbarianNoCityFlip() const
 bool CvTraitInfo::isBarbarianHeal() const
 {
 	return m_bBarbarianHeal;
+}
+
+// Barbarian/bHandOverCities (added by this mod): a captured city can be handed to the barbarians
+bool CvTraitInfo::isBarbarianHandOverCities() const
+{
+	return m_bBarbarianHandOverCities;
+}
+
+// Barbarian/bCityView (added by this mod): the screens of the barbarian cities can be opened, read only
+bool CvTraitInfo::isBarbarianCityView() const
+{
+	return m_bBarbarianCityView;
 }
 
 // PassableTerrainsInBorders / PassableFeaturesInBorders (added by this mod): the units of the player enter these impassable
@@ -4776,6 +4790,8 @@ void CvTraitInfo::readNodes2(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_bBarbarianNoAIBonus, "bNoAIBonus");
 		pXML->GetChildXmlValByName(&m_bBarbarianNoCityFlip, "bNoCityFlip");
 		pXML->GetChildXmlValByName(&m_bBarbarianHeal, "bHeal");
+		pXML->GetChildXmlValByName(&m_bBarbarianHandOverCities, "bHandOverCities");
+		pXML->GetChildXmlValByName(&m_bBarbarianCityView, "bCityView");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 

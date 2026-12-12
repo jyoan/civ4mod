@@ -250,7 +250,7 @@ A node with tags about your territory. `iEnemyMoveCost` and `EnemyAttrition` are
 
 ### TraitInfo/Barbarian
 
-A node with six tags. `bNoAIBonus` and `bNoCityFlip` work for the whole world if any living player has the trait. The others work for the whole team if any player of the team has it.
+A node with eight tags. `bNoAIBonus` and `bNoCityFlip` work for the whole world if any living player has the trait. The others work for the whole team if any player of the team has it.
 
 | Tag | Value | Meaning |
 |---|---|---|
@@ -260,8 +260,10 @@ A node with six tags. `bNoAIBonus` and `bNoCityFlip` work for the whole world if
 | `bNoAIBonus` | boolean | The AI loses its combat bonus against the barbarians (+25% at every difficulty). The bonus against animals stays as in the base game, and so does the number of free wins. |
 | `bNoCityFlip` | boolean | Barbarian cities never revolt or flip because of culture (not even to the culture of the owner of the trait). |
 | `bHeal` | boolean | While at peace with the barbarians, units heal in barbarian lands and cities as in their own. |
+| `bHandOverCities` | boolean | Used with `bAlly`. When you capture a city, you can hand it to the barbarians (barbarian defenders are placed in it). The AI hands over the cities that it would raze. |
+| `bCityView` | boolean | You can open the screen of a barbarian city you have found (view only). |
 
-- Python: `CyTeam.isBarbarianAlly()`, `CvTraitInfo.isBarbarianVision()`, `CyTeam.isBarbarianVision()`, `CvTraitInfo.isBarbarianPermanentAlliance()`, `isBarbarianNoAIBonus()`, `isBarbarianNoCityFlip()`, `isBarbarianHeal()`, `CyCity.getRevoltTestProbability(ePlayer)`.
+- Python: `CyTeam.isBarbarianAlly()`, `CvTraitInfo.isBarbarianVision()`, `CyTeam.isBarbarianVision()`, `CvTraitInfo.isBarbarianPermanentAlliance()`, `isBarbarianNoAIBonus()`, `isBarbarianNoCityFlip()`, `isBarbarianHeal()`, `isBarbarianHandOverCities()`, `isBarbarianCityView()`, `CyCity.getRevoltTestProbability(ePlayer)`.
 
 ```xml
 <Barbarian>
@@ -271,6 +273,8 @@ A node with six tags. `bNoAIBonus` and `bNoCityFlip` work for the whole world if
 	<bNoAIBonus>1</bNoAIBonus>
 	<bNoCityFlip>1</bNoCityFlip>
 	<bHeal>1</bHeal>
+	<bHandOverCities>1</bHandOverCities>
+	<bCityView>1</bCityView>
 </Barbarian>
 ```
 
