@@ -5917,9 +5917,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/GreatPeople/Prophet/GreatProphet.nif</NIF>
-			<KFM>Art/Units/GreatPeople/Prophet/GreatProphet.kfm</KFM>
-			<SHADERNIF>Art/Units/GreatPeople/Prophet/GreatProphet_FX.nif</SHADERNIF>
+			<NIF>Art/Units/Confucius/GreatProphet.nif</NIF>
+			<KFM>Art/Units/Confucius/GreatProphet.kfm</KFM>
+			<SHADERNIF>Art/Units/Confucius/GreatProphet_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -5938,14 +5938,14 @@
 			<Type>ART_DEF_UNIT_HAN_FEIZI</Type>
 			<Button>Art/Interface/Buttons/Units/UNIT_HAN_FEIZI.dds</Button>
 			<fScale>0.46</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/GreatPeople/Merchant/GreatMerchantAncient.nif</NIF>
-			<KFM>Art/Units/GreatPeople/Merchant/GreatMerchantAncient.kfm</KFM>
-			<SHADERNIF>Art/Units/GreatPeople/Merchant/GreatMerchantAncient_FX.nif</SHADERNIF>
+			<NIF>Art/Units/HanFeizi/GreatMerchantAncient.nif</NIF>
+			<KFM>Art/Units/HanFeizi/GreatMerchantAncient.kfm</KFM>
+			<SHADERNIF>Art/Units/HanFeizi/GreatMerchantAncient_FX.nif</SHADERNIF>
 			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/GreatMerchantShadow.nif</ShadowNIF>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
 				<fShadowScale>1.0</fShadowScale>
 			</ShadowDef>
@@ -5965,9 +5965,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Warlord_Ancient/Warlord_Ancient.nif</NIF>
-			<KFM>Art/Units/Warlord_Ancient/Warlord_Ancient.kfm</KFM>
-			<SHADERNIF>Art/Units/Warlord_Ancient/Warlord_Ancient_FX.nif</SHADERNIF>
+			<NIF>Art/Units/SunWu/Warlord_Ancient.nif</NIF>
+			<KFM>Art/Units/SunWu/Warlord_Ancient.kfm</KFM>
+			<SHADERNIF>Art/Units/SunWu/Warlord_Ancient_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>Bip01 Pelvis</ShadowAttachNode>
@@ -5989,9 +5989,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/GreatPeople/Engineer/Engineer.nif</NIF>
-			<KFM>Art/Units/GreatPeople/Engineer/Engineer.kfm</KFM>
-			<SHADERNIF>Art/Units/GreatPeople/Engineer/Engineer_FX.nif</SHADERNIF>
+			<NIF>Art/Units/Mozi/engineer.nif</NIF>
+			<KFM>Art/Units/Mozi/engineer.kfm</KFM>
+			<SHADERNIF>Art/Units/Mozi/engineer_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -6013,9 +6013,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/GreatPeople/Prophet/GreatProphet.nif</NIF>
-			<KFM>Art/Units/GreatPeople/Prophet/GreatProphet.kfm</KFM>
-			<SHADERNIF>Art/Units/GreatPeople/Prophet/GreatProphet_FX.nif</SHADERNIF>
+			<NIF>Art/Units/Laozi/GreatProphet.nif</NIF>
+			<KFM>Art/Units/Laozi/GreatProphet.kfm</KFM>
+			<SHADERNIF>Art/Units/Laozi/GreatProphet_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -6037,9 +6037,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/GreatPeople/Scientist/GreatScientistAncient.nif</NIF>
-			<KFM>Art/Units/GreatPeople/Scientist/GreatScientistAncient.kfm</KFM>
-			<SHADERNIF>Art/Units/GreatPeople/Scientist/GreatScientistAncient_FX.nif</SHADERNIF>
+			<NIF>Art/Units/ZouYan/greatscientistancient.nif</NIF>
+			<KFM>Art/Units/ZouYan/greatscientistancient.kfm</KFM>
+			<SHADERNIF>Art/Units/ZouYan/greatscientistancient_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -6085,9 +6085,9 @@
 			<fInterfaceScale>1.1</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/AncientSpy/AncientSpy.nif</NIF>
-			<KFM>Art/Units/AncientSpy/AncientSpy.kfm</KFM>
-			<SHADERNIF>Art/Units/AncientSpy/AncientSpy_FX.nif</SHADERNIF>
+			<NIF>Art/Units/ZhangYi/AncientSpy.nif</NIF>
+			<KFM>Art/Units/ZhangYi/AncientSpy.kfm</KFM>
+			<SHADERNIF>Art/Units/ZhangYi/AncientSpy_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>

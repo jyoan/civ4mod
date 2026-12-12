@@ -332,3 +332,6 @@
 - 2026-12-11: 志向の `BuildingEffects/iGlobalSpaceProductionModifier` と `Spaceship`（`iLaunchDelayPercent`・`iLaunchSuccessChange`）を、検証用社会制度（宇宙船）で確認（手順は `docs/test-data.md` の `TRAIT_TEST_SPACE`）。宇宙船の画面の成功率（ケーシング 1 個で 20% → 60%）・予想航行時間（半分）・部品の生産補正（+100%）が効く。AI の宇宙勝利の判断は、ゲームではまだ見ていない
 - 2026-12-12: 志向の `bUpgradeKeepMoves`・`bUpgradeWithoutMoves` を、検証用社会制度（アップグレード）で確認（手順は `docs/test-data.md` の `TRAIT_TEST_UPGRADE`）。アップグレードしても移動力が残り同じターンに続けてアップグレードできる、移動力を使い切ったユニットもアップグレードできる、採用を外すと本体どおり
 - 2026-12-12: ハンニバルの 4 つ目の志向「イタリア遠征」`TRAIT_ITALIAN_CAMPAIGN` を確認。弓兵・騎乗・白兵戦の領土の外（敵国でも）でのアップグレード、アップグレード費 -25%、領土の外の戦闘の経験値 +1、アップグレードしても経験値と移動力が残る、移動力を使い切ったユニットもアップグレードできる
+- 2026-12-12: ユニットの 3D のテクスチャ差し替えを、老子で確認（大預言者のモデルを `Assets/Art/Units/Laozi/` に複製し、衣を紫にした `Laozi_prophet128.dds` を使う。確認の時点では色は仮）
+- 2026-12-12: 韓非子（大商人のモデル）のラクダが表示されないことを確認（`Assets/Art/Units/HanFeizi/` に複製したモデルで、ラクダのメッシュに非表示フラグ。`tools/copy_unit_art.py`）
+- 2026-12-12: 諸子百家の思想家 7 人の 3D モデルのテクスチャ（Codex 作成。`docs/graphics-list.md` の M）の見た目を確認（ユーザーの確認）。鄒衍・張儀が後の時代も古代の姿のままになることは、確かめたかは記録なし

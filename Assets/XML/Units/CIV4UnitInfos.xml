@@ -26985,7 +26985,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ZOU_YAN_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ZOU_YAN_LATE</LateArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_ZOU_YAN_EARLY</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -27171,7 +27171,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ZHANG_YI_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ZHANG_YI_LATE</LateArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_ZHANG_YI_EARLY</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
