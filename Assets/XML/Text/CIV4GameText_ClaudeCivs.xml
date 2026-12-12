@@ -5294,4 +5294,220 @@
 		<Spanish>Build a [LINK=IMPROVEMENT_INCA_TUNNEL]Tunnel[\LINK]</Spanish>
 		<Japanese>[LINK=IMPROVEMENT_INCA_TUNNEL]&#12488;&#12531;&#12493;&#12523;[\LINK]&#12398;&#24314;&#35373;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_VANDAL_DESC</Tag>
+		<English>Vandal Kingdom</English>
+		<French>Vandal Kingdom</French>
+		<German>Vandal Kingdom</German>
+		<Italian>Vandal Kingdom</Italian>
+		<Spanish>Vandal Kingdom</Spanish>
+		<Japanese>&#12532;&#12449;&#12531;&#12480;&#12523;&#29579;&#22269;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_VANDAL_SHORT_DESC</Tag>
+		<English>Vandals</English>
+		<French>Vandals</French>
+		<German>Vandals</German>
+		<Italian>Vandals</Italian>
+		<Spanish>Vandals</Spanish>
+		<Japanese>&#12532;&#12449;&#12531;&#12480;&#12523;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_VANDAL_ADJECTIVE</Tag>
+		<English>Vandal</English>
+		<French>Vandal</French>
+		<German>Vandal</German>
+		<Italian>Vandal</Italian>
+		<Spanish>Vandal</Spanish>
+		<Japanese>&#12532;&#12449;&#12531;&#12480;&#12523;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_VANDAL_PEDIA</Tag>
+		<English>The Vandals were a Germanic people who, pushed west by the upheavals of the fifth century, crossed the Rhine, passed through Gaul and settled in Spain. In 429 they sailed over to Africa, and ten years later they took Carthage. From there their fleets ruled the western Mediterranean: Sardinia, Corsica, the Balearics and western Sicily came under their crown, and in 455 they sacked Rome itself. The kingdom lasted until the armies of the Eastern Roman general Belisarius destroyed it in 534.</English>
+		<French>The Vandals were a Germanic people who, pushed west by the upheavals of the fifth century, crossed the Rhine, passed through Gaul and settled in Spain. In 429 they sailed over to Africa, and ten years later they took Carthage. From there their fleets ruled the western Mediterranean: Sardinia, Corsica, the Balearics and western Sicily came under their crown, and in 455 they sacked Rome itself. The kingdom lasted until the armies of the Eastern Roman general Belisarius destroyed it in 534.</French>
+		<German>The Vandals were a Germanic people who, pushed west by the upheavals of the fifth century, crossed the Rhine, passed through Gaul and settled in Spain. In 429 they sailed over to Africa, and ten years later they took Carthage. From there their fleets ruled the western Mediterranean: Sardinia, Corsica, the Balearics and western Sicily came under their crown, and in 455 they sacked Rome itself. The kingdom lasted until the armies of the Eastern Roman general Belisarius destroyed it in 534.</German>
+		<Italian>The Vandals were a Germanic people who, pushed west by the upheavals of the fifth century, crossed the Rhine, passed through Gaul and settled in Spain. In 429 they sailed over to Africa, and ten years later they took Carthage. From there their fleets ruled the western Mediterranean: Sardinia, Corsica, the Balearics and western Sicily came under their crown, and in 455 they sacked Rome itself. The kingdom lasted until the armies of the Eastern Roman general Belisarius destroyed it in 534.</Italian>
+		<Spanish>The Vandals were a Germanic people who, pushed west by the upheavals of the fifth century, crossed the Rhine, passed through Gaul and settled in Spain. In 429 they sailed over to Africa, and ten years later they took Carthage. From there their fleets ruled the western Mediterranean: Sardinia, Corsica, the Balearics and western Sicily came under their crown, and in 455 they sacked Rome itself. The kingdom lasted until the armies of the Eastern Roman general Belisarius destroyed it in 534.</Spanish>
+		<Japanese>&#12532;&#12449;&#12531;&#12480;&#12523;&#20154;&#12399;&#12289;5 &#19990;&#32000;&#12398;&#21205;&#20081;&#12391;&#35199;&#12408;&#25276;&#12375;&#20986;&#12373;&#12428;&#12383;&#12466;&#12523;&#12510;&#12531;&#20154;&#12398;&#19968;&#27966;&#12391;&#12289;&#12521;&#12452;&#12531;&#24029;&#12434;&#36234;&#12360;&#12289;&#12460;&#12522;&#12450;&#12434;&#25244;&#12369;&#12390;&#12452;&#12505;&#12522;&#12450;&#21322;&#23798;&#12395;&#31227;&#12426;&#20303;&#12435;&#12384;&#12290;429 &#24180;&#12395;&#12450;&#12501;&#12522;&#12459;&#12408;&#28193;&#12426;&#12289;10 &#24180;&#24460;&#12395;&#12399;&#12459;&#12523;&#12479;&#12468;&#12434;&#25163;&#12395;&#20837;&#12428;&#12427;&#12290;&#12381;&#12371;&#12434;&#26681;&#25312;&#22320;&#12395;&#12375;&#12383;&#33382;&#38538;&#12399;&#35199;&#22320;&#20013;&#28023;&#12434;&#25903;&#37197;&#12375;&#12289;&#12469;&#12523;&#12487;&#12540;&#12491;&#12515;&#12289;&#12467;&#12523;&#12471;&#12459;&#12289;&#12496;&#12524;&#12450;&#12524;&#12473;&#35576;&#23798;&#12289;&#12471;&#12481;&#12522;&#12450;&#35199;&#37096;&#12434;&#38936;&#26377;&#12375;&#12390;&#12289;455 &#24180;&#12395;&#12399;&#12525;&#12540;&#12510;&#12434;&#30053;&#22890;&#12375;&#12383;&#12290;&#29579;&#22269;&#12399; 534 &#24180;&#12289;&#26481;&#12525;&#12540;&#12510;&#12398;&#23558;&#36557;&#12505;&#12522;&#12469;&#12522;&#12454;&#12473;&#12398;&#36960;&#24449;&#12391;&#28357;&#12403;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_GAISERIC</Tag>
+		<English>Gaiseric</English>
+		<French>Gaiseric</French>
+		<German>Gaiseric</German>
+		<Italian>Gaiseric</Italian>
+		<Spanish>Gaiseric</Spanish>
+		<Japanese>&#12460;&#12452;&#12475;&#12522;&#12483;&#12463;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_GAISERIC_PEDIA</Tag>
+		<English>Gaiseric (c. 389-477) became king of the Vandals in 428 and ruled for almost half a century. He led his whole people across the Strait of Gibraltar, took Carthage in 439 and turned a wandering people into a sea power that the Roman Empire could not subdue. In 455 he landed in Italy and plundered Rome for two weeks. Lame after a fall from his horse, sparing of words and a master of diplomacy, he defeated two great fleets sent against him and died at home, undefeated.</English>
+		<French>Gaiseric (c. 389-477) became king of the Vandals in 428 and ruled for almost half a century. He led his whole people across the Strait of Gibraltar, took Carthage in 439 and turned a wandering people into a sea power that the Roman Empire could not subdue. In 455 he landed in Italy and plundered Rome for two weeks. Lame after a fall from his horse, sparing of words and a master of diplomacy, he defeated two great fleets sent against him and died at home, undefeated.</French>
+		<German>Gaiseric (c. 389-477) became king of the Vandals in 428 and ruled for almost half a century. He led his whole people across the Strait of Gibraltar, took Carthage in 439 and turned a wandering people into a sea power that the Roman Empire could not subdue. In 455 he landed in Italy and plundered Rome for two weeks. Lame after a fall from his horse, sparing of words and a master of diplomacy, he defeated two great fleets sent against him and died at home, undefeated.</German>
+		<Italian>Gaiseric (c. 389-477) became king of the Vandals in 428 and ruled for almost half a century. He led his whole people across the Strait of Gibraltar, took Carthage in 439 and turned a wandering people into a sea power that the Roman Empire could not subdue. In 455 he landed in Italy and plundered Rome for two weeks. Lame after a fall from his horse, sparing of words and a master of diplomacy, he defeated two great fleets sent against him and died at home, undefeated.</Italian>
+		<Spanish>Gaiseric (c. 389-477) became king of the Vandals in 428 and ruled for almost half a century. He led his whole people across the Strait of Gibraltar, took Carthage in 439 and turned a wandering people into a sea power that the Roman Empire could not subdue. In 455 he landed in Italy and plundered Rome for two weeks. Lame after a fall from his horse, sparing of words and a master of diplomacy, he defeated two great fleets sent against him and died at home, undefeated.</Spanish>
+		<Japanese>&#12460;&#12452;&#12475;&#12522;&#12483;&#12463;&#65288;389 &#24180;&#12372;&#12429; - 477 &#24180;&#65289;&#12399; 428 &#24180;&#12395;&#12532;&#12449;&#12531;&#12480;&#12523;&#29579;&#12392;&#12394;&#12426;&#12289;&#21322;&#19990;&#32000;&#36817;&#12367;&#22269;&#12434;&#27835;&#12417;&#12383;&#12290;&#19968;&#26063;&#12434;&#29575;&#12356;&#12390;&#12472;&#12502;&#12521;&#12523;&#12479;&#12523;&#28023;&#23777;&#12434;&#28193;&#12426;&#12289;439 &#24180;&#12395;&#12459;&#12523;&#12479;&#12468;&#12434;&#22890;&#12358;&#12392;&#12289;&#27969;&#28010;&#12398;&#27665;&#12434;&#12525;&#12540;&#12510;&#24093;&#22269;&#12391;&#12418;&#25233;&#12360;&#12425;&#12428;&#12394;&#12356;&#28023;&#12398;&#21218;&#21147;&#12395;&#22793;&#12360;&#12383;&#12290;455 &#24180;&#12395;&#12399;&#12452;&#12479;&#12522;&#12450;&#12395;&#19978;&#38520;&#12375;&#12289;2 &#36913;&#38291;&#12395;&#12431;&#12383;&#12387;&#12390;&#12525;&#12540;&#12510;&#12434;&#30053;&#22890;&#12375;&#12383;&#12290;&#33853;&#39340;&#12398;&#12383;&#12417;&#36275;&#12364;&#19981;&#33258;&#30001;&#12391;&#21475;&#25968;&#12399;&#23569;&#12394;&#12363;&#12387;&#12383;&#12364;&#12289;&#22806;&#20132;&#12395;&#12383;&#12369;&#12289;&#24046;&#12375;&#21521;&#12369;&#12425;&#12428;&#12383; 2 &#24230;&#12398;&#22823;&#33382;&#38538;&#12434;&#25171;&#12385;&#30772;&#12387;&#12390;&#12289;&#25943;&#12428;&#12427;&#12371;&#12392;&#12394;&#12367;&#19990;&#12434;&#21435;&#12387;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BARBARIAN_OVERLORD</Tag>
+		<English>Lord of the Barbarians</English>
+		<French>Lord of the Barbarians</French>
+		<German>Lord of the Barbarians</German>
+		<Italian>Lord of the Barbarians</Italian>
+		<Spanish>Lord of the Barbarians</Spanish>
+		<Japanese>&#34542;&#26063;&#12398;&#30431;&#20027;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BARBARIAN_OVERLORD_SHORT</Tag>
+		<English>Overlord</English>
+		<French>Overlord</French>
+		<German>Overlord</German>
+		<Italian>Overlord</Italian>
+		<Spanish>Overlord</Spanish>
+		<Japanese>&#30431;&#20027;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BARBARIAN_OVERLORD_HELP</Tag>
+		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of the game, turns on the game option Raging Barbarians for the whole game, also when the AI leads this civilization (not while No Barbarians is on)[NEWLINE][SPACE][SPACE][ICON_BULLET]+3[ICON_GOLD] per turn for each barbarian city (while at peace with the barbarians)</English>
+		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of the game, turns on the game option Raging Barbarians for the whole game, also when the AI leads this civilization (not while No Barbarians is on)[NEWLINE][SPACE][SPACE][ICON_BULLET]+3[ICON_GOLD] per turn for each barbarian city (while at peace with the barbarians)</French>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of the game, turns on the game option Raging Barbarians for the whole game, also when the AI leads this civilization (not while No Barbarians is on)[NEWLINE][SPACE][SPACE][ICON_BULLET]+3[ICON_GOLD] per turn for each barbarian city (while at peace with the barbarians)</German>
+		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of the game, turns on the game option Raging Barbarians for the whole game, also when the AI leads this civilization (not while No Barbarians is on)[NEWLINE][SPACE][SPACE][ICON_BULLET]+3[ICON_GOLD] per turn for each barbarian city (while at peace with the barbarians)</Italian>
+		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of the game, turns on the game option Raging Barbarians for the whole game, also when the AI leads this civilization (not while No Barbarians is on)[NEWLINE][SPACE][SPACE][ICON_BULLET]+3[ICON_GOLD] per turn for each barbarian city (while at peace with the barbarians)</Spanish>
+		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#12466;&#12540;&#12512;&#38283;&#22987;&#26178;&#12395;&#12289;&#12466;&#12540;&#12512;&#20840;&#20307;&#12398;&#12466;&#12540;&#12512;&#12458;&#12503;&#12471;&#12519;&#12531;&#12300;&#20982;&#26292;&#12394;&#34542;&#26063;&#12301;&#12434;&#26377;&#21177;&#12395;&#12377;&#12427;&#65288;AI &#12398;&#25351;&#23566;&#32773;&#12391;&#12418;&#12290;&#12300;&#34542;&#26063;&#12394;&#12375;&#12301;&#12364;&#26377;&#21177;&#12394;&#12425;&#20309;&#12418;&#12375;&#12394;&#12356;&#65289;[NEWLINE][SPACE][SPACE][ICON_BULLET]&#34542;&#26063;&#12398;&#37117;&#24066; 1 &#12388;&#12395;&#12388;&#12365;&#27598;&#12479;&#12540;&#12531; +3[ICON_GOLD]&#65288;&#34542;&#26063;&#12392;&#24179;&#21644;&#12394;&#38291;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SACK_OF_ROME</Tag>
+		<English>Sack of Rome</English>
+		<French>Sack of Rome</French>
+		<German>Sack of Rome</German>
+		<Italian>Sack of Rome</Italian>
+		<Spanish>Sack of Rome</Spanish>
+		<Japanese>&#12525;&#12540;&#12510;&#30053;&#22890;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SACK_OF_ROME_SHORT</Tag>
+		<English>Sack</English>
+		<French>Sack</French>
+		<German>Sack</German>
+		<Italian>Sack</Italian>
+		<Spanish>Sack</Spanish>
+		<Japanese>&#30053;&#22890;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_SITIFIS</Tag>
+		<English>Sitifis</English>
+		<French>Sitifis</French>
+		<German>Sitifis</German>
+		<Italian>Sitifis</Italian>
+		<Spanish>Sitifis</Spanish>
+		<Japanese>&#12471;&#12486;&#12451;&#12501;&#12451;&#12473;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_CAPSA</Tag>
+		<English>Capsa</English>
+		<French>Capsa</French>
+		<German>Capsa</German>
+		<Italian>Capsa</Italian>
+		<Spanish>Capsa</Spanish>
+		<Japanese>&#12459;&#12503;&#12469;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_SUFETULA</Tag>
+		<English>Sufetula</English>
+		<French>Sufetula</French>
+		<German>Sufetula</German>
+		<Italian>Sufetula</Italian>
+		<Spanish>Sufetula</Spanish>
+		<Japanese>&#12473;&#12501;&#12455;&#12488;&#12453;&#12521;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_THUGGA</Tag>
+		<English>Thugga</English>
+		<French>Thugga</French>
+		<German>Thugga</German>
+		<Italian>Thugga</Italian>
+		<Spanish>Thugga</Spanish>
+		<Japanese>&#12488;&#12453;&#12483;&#12460;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_CALAMA</Tag>
+		<English>Calama</English>
+		<French>Calama</French>
+		<German>Calama</German>
+		<Italian>Calama</Italian>
+		<Spanish>Calama</Spanish>
+		<Japanese>&#12459;&#12521;&#12510;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_SEPTEM</Tag>
+		<English>Septem</English>
+		<French>Septem</French>
+		<German>Septem</German>
+		<Italian>Septem</Italian>
+		<Spanish>Septem</Spanish>
+		<Japanese>&#12475;&#12503;&#12486;&#12512;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_ALERIA</Tag>
+		<English>Aleria</English>
+		<French>Aleria</French>
+		<German>Aleria</German>
+		<Italian>Aleria</Italian>
+		<Spanish>Aleria</Spanish>
+		<Japanese>&#12450;&#12524;&#12522;&#12450;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_VANDAL_FLEET</Tag>
+		<English>Vandal Fleet</English>
+		<French>Vandal Fleet</French>
+		<German>Vandal Fleet</German>
+		<Italian>Vandal Fleet</Italian>
+		<Spanish>Vandal Fleet</Spanish>
+		<Japanese>&#12532;&#12449;&#12531;&#12480;&#12523;&#33337;&#22243;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_VANDAL_FLEET_PEDIA</Tag>
+		<English>When the Vandals took Carthage they also took its shipyards and merchant fleet. Every spring their ships put to sea, landing bands of warriors with their horses on the coasts of Sicily, Italy and Greece and carrying the plunder home before an army could arrive.</English>
+		<French>When the Vandals took Carthage they also took its shipyards and merchant fleet. Every spring their ships put to sea, landing bands of warriors with their horses on the coasts of Sicily, Italy and Greece and carrying the plunder home before an army could arrive.</French>
+		<German>When the Vandals took Carthage they also took its shipyards and merchant fleet. Every spring their ships put to sea, landing bands of warriors with their horses on the coasts of Sicily, Italy and Greece and carrying the plunder home before an army could arrive.</German>
+		<Italian>When the Vandals took Carthage they also took its shipyards and merchant fleet. Every spring their ships put to sea, landing bands of warriors with their horses on the coasts of Sicily, Italy and Greece and carrying the plunder home before an army could arrive.</Italian>
+		<Spanish>When the Vandals took Carthage they also took its shipyards and merchant fleet. Every spring their ships put to sea, landing bands of warriors with their horses on the coasts of Sicily, Italy and Greece and carrying the plunder home before an army could arrive.</Spanish>
+		<Japanese>&#12459;&#12523;&#12479;&#12468;&#12434;&#22890;&#12387;&#12383;&#12532;&#12449;&#12531;&#12480;&#12523;&#20154;&#12399;&#12289;&#12381;&#12398;&#36896;&#33337;&#25152;&#12392;&#21830;&#33337;&#38538;&#12418;&#25163;&#12395;&#20837;&#12428;&#12383;&#12290;&#27598;&#24180;&#26149;&#12395;&#12394;&#12427;&#12392;&#33337;&#22243;&#12434;&#20986;&#12375;&#12289;&#25126;&#22763;&#12392;&#39340;&#12434;&#12471;&#12481;&#12522;&#12450;&#12420;&#12452;&#12479;&#12522;&#12450;&#12289;&#12462;&#12522;&#12471;&#12450;&#12398;&#28023;&#23736;&#12395;&#19978;&#38520;&#12373;&#12379;&#12289;&#36557;&#38538;&#12364;&#39366;&#12369;&#12388;&#12369;&#12427;&#21069;&#12395;&#30053;&#22890;&#21697;&#12434;&#31309;&#12435;&#12391;&#24341;&#12365;&#19978;&#12370;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_VANDAL_FLEET_STRATEGY</Tag>
+		<English>The Vandal Fleet is a galley that carries twice as many units.</English>
+		<French>The Vandal Fleet is a galley that carries twice as many units.</French>
+		<German>The Vandal Fleet is a galley that carries twice as many units.</German>
+		<Italian>The Vandal Fleet is a galley that carries twice as many units.</Italian>
+		<Spanish>The Vandal Fleet is a galley that carries twice as many units.</Spanish>
+		<Japanese>&#12532;&#12449;&#12531;&#12480;&#12523;&#33337;&#22243;&#12399;&#12289;&#12460;&#12524;&#12540;&#33337;&#12398; 2 &#20493;&#12398;&#12518;&#12491;&#12483;&#12488;&#12434;&#36939;&#12409;&#12427;&#12290;&#23569;&#12394;&#12356;&#33337;&#12391;&#12289;&#12414;&#12392;&#12414;&#12387;&#12383;&#37096;&#38538;&#12434;&#19978;&#38520;&#12373;&#12379;&#12424;&#12358;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_VANDAL_ALLOTMENT</Tag>
+		<English>Warrior Allotment</English>
+		<French>Warrior Allotment</French>
+		<German>Warrior Allotment</German>
+		<Italian>Warrior Allotment</Italian>
+		<Spanish>Warrior Allotment</Spanish>
+		<Japanese>&#25126;&#22763;&#20998;&#19982;&#22320;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_VANDAL_ALLOTMENT_PEDIA</Tag>
+		<English>Gaiseric shared out the richest land of Roman Africa among his warriors. These allotments, the sortes Vandalorum, passed from father to son and paid no tax, and the harvests of their estates kept the men ready to sail whenever the king called.</English>
+		<French>Gaiseric shared out the richest land of Roman Africa among his warriors. These allotments, the sortes Vandalorum, passed from father to son and paid no tax, and the harvests of their estates kept the men ready to sail whenever the king called.</French>
+		<German>Gaiseric shared out the richest land of Roman Africa among his warriors. These allotments, the sortes Vandalorum, passed from father to son and paid no tax, and the harvests of their estates kept the men ready to sail whenever the king called.</German>
+		<Italian>Gaiseric shared out the richest land of Roman Africa among his warriors. These allotments, the sortes Vandalorum, passed from father to son and paid no tax, and the harvests of their estates kept the men ready to sail whenever the king called.</Italian>
+		<Spanish>Gaiseric shared out the richest land of Roman Africa among his warriors. These allotments, the sortes Vandalorum, passed from father to son and paid no tax, and the harvests of their estates kept the men ready to sail whenever the king called.</Spanish>
+		<Japanese>&#12460;&#12452;&#12475;&#12522;&#12483;&#12463;&#12399;&#12289;&#12525;&#12540;&#12510;&#38936;&#12450;&#12501;&#12522;&#12459;&#12391;&#12418;&#29305;&#12395;&#35914;&#12363;&#12394;&#22303;&#22320;&#12434;&#25126;&#22763;&#12383;&#12385;&#12395;&#20998;&#12369;&#19982;&#12360;&#12383;&#12290;&#12371;&#12398;&#20998;&#19982;&#22320;&#65288;&#12477;&#12523;&#12486;&#12473;&#12539;&#12454;&#12449;&#12531;&#12480;&#12525;&#12540;&#12523;&#12512;&#65289;&#12399;&#19990;&#35186;&#12391;&#31246;&#12434;&#20813;&#12428;&#12289;&#12381;&#12371;&#12363;&#12425;&#19978;&#12364;&#12427;&#21454;&#31339;&#12364;&#12289;&#29579;&#12398;&#21628;&#12403;&#12363;&#12369;&#12391;&#12356;&#12388;&#12391;&#12418;&#33337;&#12395;&#20055;&#12428;&#12427;&#25126;&#22763;&#12383;&#12385;&#12434;&#25903;&#12360;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_VANDAL_ALLOTMENT_STRATEGY</Tag>
+		<English>The Warrior Allotment is a granary that also supports one more unit for free.</English>
+		<French>The Warrior Allotment is a granary that also supports one more unit for free.</French>
+		<German>The Warrior Allotment is a granary that also supports one more unit for free.</German>
+		<Italian>The Warrior Allotment is a granary that also supports one more unit for free.</Italian>
+		<Spanish>The Warrior Allotment is a granary that also supports one more unit for free.</Spanish>
+		<Japanese>&#25126;&#22763;&#20998;&#19982;&#22320;&#12399;&#31296;&#29289;&#24235;&#12398;&#20195;&#12431;&#12426;&#12391;&#12289;&#12518;&#12491;&#12483;&#12488;&#36027;&#12398;&#12363;&#12363;&#12425;&#12394;&#12356;&#12518;&#12491;&#12483;&#12488;&#12364; 1 &#12388;&#22679;&#12360;&#12427;&#12290;&#22810;&#12367;&#12398;&#37117;&#24066;&#12395;&#24314;&#12390;&#12428;&#12400;&#12289;&#22823;&#36557;&#12434;&#23433;&#12367;&#20445;&#12390;&#12427;&#12290;</Japanese>
+	</TEXT>
 </Civ4GameText>

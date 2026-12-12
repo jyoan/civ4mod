@@ -448,3 +448,16 @@ VOC の組み文字は AI が崩すので、生成した絵に後から合成す
 | 張儀 | 縦横家の遊説の士。深い緑の絹に金の縁 | 暗すぎて元の諜報員と同じに見えないようにする |
 
 張儀と鄒衍は、後の時代も古代の姿のままにする（2026-12-12 に XML で変更）。塗るのは古代のモデルのテクスチャだけ。
+
+## N. ヴァンダル（未依頼。ハワイ・秀吉・パチャクティの分とまとめて頼む予定）
+
+`civ-design` の新しい文明の分。指導者の一枚絵の形式と手順は G の国王と同じ。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| ヴァンダルの旗 | `Interface/TeamColor/` | `FlagDECAL_NewEarth.dds` | ほかの文明の旗と同じ |
+| CIVILIZATION_VANDAL（ボタン） | `Buttons/Civilizations/` | 小文明 | 旗の図柄から作る |
+| Gaiseric_Happy.dds / Gaiseric_Angry.dds（指導者の一枚絵、2 枚） | `art-src/gaiseric/handoff/Art/LeaderHeads/Gaiseric/` | ラグナル（3D） | G の国王と同じ形式と手順 |
+| LEADER_GAISERIC（ボタン） | `Buttons/LeaderHeads/` | ラグナル | 縦に縮める前の一枚絵から作る |
+| UNIT_VANDAL_FLEET（ボタン） | `Buttons/Units/` | ガレー船 | 共通（ボタン） |
+| BUILDING_VANDAL_ALLOTMENT（ボタン） | `Buttons/Buildings/` | 穀物庫 | 共通（ボタン） |

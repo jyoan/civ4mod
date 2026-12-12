@@ -650,6 +650,22 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 人間のプレイヤーは、労働者のいるタイルの隣の山岳を選んで入口を作る（`bFromAdjacentPlot`。人間の労働者は山岳に入らない）。AI の労働者は山岳に入って作る。AI の労働者は、入口が 2 つ未満の自国の山脈に、なるべく離れた 2 か所の入口を作る（`AI_tunnelTerritory`）
 - 画像は仮のもの（絵はワイナ・カパック）
 
+#### ヴァンダル（2026-12-12 に決定。新しい文明。数値は仮）
+
+- コンセプト: 蛮族を味方に付けて、奪いながら戦う海の王国。文明はヴァンダル王国、指導者はガイセリック 1 人
+- 文明の志向「蛮族の盟主」:
+  - ゲームオプション「凶暴な蛮族」を有効にする
+  - 蛮族と平和で、視界を共有し、永久同盟を結ぶ。占領した都市は、占領したときに蛮族へ引き渡せる。蛮族の都市の様子を見られる（閲覧だけ）
+  - 自国の領土に入った蛮族のユニットは自国のものになる。手の空いた蛮族は 8 タイル以内なら国境へ寄ってくる
+  - 蛮族の領土と都市で、自国と同じように回復する。蛮族の都市は文化で寝返らない。AI の蛮族への補正を消す
+  - 軍事技術は自動で蛮族に渡る。蛮族の都市と交易でき、蛮族の土地の資源を使える。蛮族の都市 1 つにつき毎ターン金 +3
+- ガイセリック: 攻撃・海洋。志向「ローマ略奪」: 都市の占領で得る金 +100%、略奪で得る金 +100%、ユニット費 -50%、ユニット補給費 -50%
+- 固有ユニット「ヴァンダル船団」: ガレー船の代わり。輸送容量 +2（2 → 4）
+- 固有建造物「戦士分与地」: 穀物庫の代わり。ユニット費の無料枠 +1（建てた都市の数だけ増える）
+- 視界の中の蛮族の出現（`Barbarian/bSpawnInSight`）は付けない（一度付けて試したが強すぎた。2026-12-12、ユーザー）
+- 承知しておくこと: 本体の蛮族は、マスケット兵・長槍兵・弩兵・騎士・カタパルトなどを作れない。軍事技術を渡しても、蛮族の軍はその分だけ弱いまま
+- 画像は仮のもの（旗は `FlagDECAL_NewEarth.dds`、ボタンは小文明、指導者の絵はラグナル）。`docs/graphics-list.md` の N
+
 #### 未決定の小さな点
 
 実装のときに決めればよい。
@@ -737,6 +753,12 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_TAWANTINSUYU`（タワンティンスーユ、短縮名「四州」） | パチャクティの志向。`iOccupationTimeModifier` -50、`iWorkerSpeedModifier` 50、`CityFoundedUnits`（`UNITCLASS_WORKER`） |
 | `IMPROVEMENT_ANDENES`・`BUILD_ANDENES`（アンデネス） | 農場とその作業の複製（2026-12-11）。施設は `bHillsMakesValid` 1・`bFreshWaterMakesValid` 0・`bRequiresFlatlands` 0・`TerrainMakesValids` なし（丘陵だけ）、`AdjacentPeakYieldChanges` 食料 1、`ReplacedImprovement` 農場、`AdjacentPlotYieldChanges`（`TERRAIN_PEAK` 食料 1）。作業は `PrereqOrTraits`（タワンティンスーユ）・`UnitsFromBuild`（農場。`ReplacedBuild` なしなので農場も残る）、ホットキーなし。3D とボタンは農場のまま |
 | `IMPROVEMENT_INCA_TUNNEL`・`BUILD_INCA_TUNNEL`（トンネル） | 検証用施設（山脈のトンネル）とその作業の複製（2026-12-11）。施設は `bTunnel`、山岳だけ（`TerrainMakesValids` の `TERRAIN_PEAK`）、産出なし。作業は前提技術が石工術、`iTime` 1000、`PrereqOrTraits`（タワンティンスーユ）・`UnitsFromBuild`（農場）・`bFromAdjacentPlot`。3D とボタンは鉱山のまま |
+| `CIVILIZATION_VANDAL`（ヴァンダル王国） | 新しい文明（2026-12-12）。初期技術は漁業・狩猟、色は `PLAYERCOLOR_ORANGE_AND_GREEN`、都市の見た目はギリシャ・ローマ、ユニットの見た目はヨーロッパ、声はドイツ、都市名 24（首都はカルタゴ）。固有ユニットはヴァンダル船団、固有建造物は戦士分与地。旗とボタンは仮（`ART_DEF_CIVILIZATION_VANDAL`） |
+| `LEADER_GAISERIC`（ガイセリック） | ヴァンダルの指導者。ラグナルの複製（`UNITAI_ASSAULT_SEA` +100 で上陸部隊をよく作る）で、略奪（`UNITAI_PILLAGE` +100）を足し、都市を焼く確率 20、好きな社会制度は主従制、好きな宗教はキリスト教（アリウス派）、フレーバーは軍事 5・金 5。外交の音楽はハンニバル、絵は仮にラグナル。志向は攻撃・海洋・ローマ略奪 |
+| `TRAIT_BARBARIAN_OVERLORD`（蛮族の盟主、短縮名「盟主」） | ヴァンダルの文明の志向。`Barbarian` の子タグ（`bSpawnInSight` 以外の全部。`iGatherRange` 8）、`PyOnGameStart` の `forceGameOption`（凶暴な蛮族）、`PyOnBeginTurn` の `barbarianTribute(pPlayer, 3)`。凶暴な蛮族と貢納の行は `Help` に手で書いてある（金額を変えたら直す） |
+| `TRAIT_SACK_OF_ROME`（ローマ略奪、短縮名「略奪」） | ガイセリックの志向。`Conquest/iGoldModifier` 100、`iPillageGoldModifier` 100、`iUnitUpkeepModifier` -50、`iUnitSupplyModifier` -50 |
+| `UNIT_VANDAL_FLEET`（ヴァンダル船団） | ヴァンダルの固有のガレー船（複製で `iCargo` 4）。3D とボタンはガレー船（`ART_DEF_UNIT_VANDAL_FLEET`） |
+| `BUILDING_VANDAL_ALLOTMENT`（戦士分与地） | ヴァンダルの固有の穀物庫（複製に `iBaseFreeUnits` 1）。3D とボタンは穀物庫（`ART_DEF_BUILDING_VANDAL_ALLOTMENT`） |
 
 ## 確認の記録
 
@@ -747,3 +769,4 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 2026-12-10: スターリンのチェカの接触前の諜報の蓄積（説明の行）と、インノケンティウス3世の勤労・哲学を、指導者を選ぶ画面で確認した（ユーザーの確認）
 - 2026-12-10: ハワイ（カメハメハ1世）をゲーム内で確認した（ユーザーの確認。人間のハワイで、外洋の開始から。AI のハワイは未確認）
 - 2026-12-10: 豊臣秀吉（天下人、白兵と火器の築城、一夜城、宣戦したとき・されたときの大返し）をゲーム内で確認した（ユーザーの確認。人間の秀吉。AI の築城と道路は未確認）
+- 2026-12-12: ヴァンダル（ガイセリック）をゲーム内で確認した（ユーザーの確認。戦士分与地の無料ユニット維持枠、ヴァンダル船団の輸送容量 4、視界の中に蛮族が出ないこと。AI のヴァンダルは未確認）

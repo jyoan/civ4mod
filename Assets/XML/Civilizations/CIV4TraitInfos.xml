@@ -4419,5 +4419,39 @@
 				</UpgradeAnywhereUnitCombat>
 			</UpgradeAnywhereUnitCombats>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_BARBARIAN_OVERLORD</Type>
+			<Description>TXT_KEY_TRAIT_BARBARIAN_OVERLORD</Description>
+			<ShortDescription>TXT_KEY_TRAIT_BARBARIAN_OVERLORD_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_BARBARIAN_OVERLORD_HELP</Help>
+			<Barbarian>
+				<bAlly>1</bAlly>
+				<bVision>1</bVision>
+				<bPermanentAlliance>1</bPermanentAlliance>
+				<bNoAIBonus>1</bNoAIBonus>
+				<bNoCityFlip>1</bNoCityFlip>
+				<bHeal>1</bHeal>
+				<bHandOverCities>1</bHandOverCities>
+				<bCityView>1</bCityView>
+				<bUnitsJoin>1</bUnitsJoin>
+				<iGatherRange>8</iGatherRange>
+				<bShareMilitaryTech>1</bShareMilitaryTech>
+				<bTrade>1</bTrade>
+				<bUseBonuses>1</bUseBonuses>
+			</Barbarian>
+			<PyOnGameStart>forceGameOption(pPlayer, eTrait, 'GAMEOPTION_RAGING_BARBARIANS')</PyOnGameStart>
+			<PyOnBeginTurn>barbarianTribute(pPlayer, 3)</PyOnBeginTurn>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_SACK_OF_ROME</Type>
+			<Description>TXT_KEY_TRAIT_SACK_OF_ROME</Description>
+			<ShortDescription>TXT_KEY_TRAIT_SACK_OF_ROME_SHORT</ShortDescription>
+			<iPillageGoldModifier>100</iPillageGoldModifier>
+			<iUnitUpkeepModifier>-50</iUnitUpkeepModifier>
+			<iUnitSupplyModifier>-50</iUnitSupplyModifier>
+			<Conquest>
+				<iGoldModifier>100</iGoldModifier>
+			</Conquest>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>
