@@ -14100,6 +14100,16 @@ int CvPlayerAI::AI_eventValue(EventTypes eEvent, const EventTriggeredData& kTrig
 
 EventTypes CvPlayerAI::AI_chooseEvent(int iTriggeredId) const
 {
+	int iBestValue;
+
+	return AI_chooseEventAndValue(iTriggeredId, iBestValue);
+}
+
+// AI_chooseEvent with the value of the choice (added by this mod): bIgnoreEvents of the traits, see CvPlayer::trigger
+EventTypes CvPlayerAI::AI_chooseEventAndValue(int iTriggeredId, int& iBestValue) const
+{
+	iBestValue = -MAX_INT;
+
 	EventTriggeredData* pTriggeredData = getEventTriggered(iTriggeredId);
 	if (NULL == pTriggeredData)
 	{
@@ -14108,7 +14118,6 @@ EventTypes CvPlayerAI::AI_chooseEvent(int iTriggeredId) const
 
 	CvEventTriggerInfo& kTrigger = GC.getEventTriggerInfo(pTriggeredData->m_eTrigger);
 
-	int iBestValue = -MAX_INT;
 	EventTypes eBestEvent = NO_EVENT;
 
 	for (int i = 0; i < kTrigger.getNumEvents(); i++)

@@ -2024,6 +2024,22 @@
 			<iUnitUpkeepModifier>-50</iUnitUpkeepModifier>
 			<iUnitSupplyModifier>-100</iUnitSupplyModifier>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_EVENT_TEXTS</Type>
+			<Description>TXT_KEY_TRAIT_TEST_EVENT_TEXTS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_EVENT_TEXTS_SHORT</ShortDescription>
+			<Events>
+				<bIgnore>1</bIgnore>
+				<iChanceChange>9</iChanceChange>
+				<bNoFirstDelay>1</bNoFirstDelay>
+				<iChancePercent>400</iChancePercent>
+				<IgnoreButton>TXT_KEY_TEST_IGNORE_EVENT_BUTTON</IgnoreButton>
+				<IgnoreMessages>
+					<IgnoreMessage>TXT_KEY_TEST_IGNORE_EVENT_MESSAGE_1</IgnoreMessage>
+					<IgnoreMessage>TXT_KEY_TEST_IGNORE_EVENT_MESSAGE_2</IgnoreMessage>
+				</IgnoreMessages>
+			</Events>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

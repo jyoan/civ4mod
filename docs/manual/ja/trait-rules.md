@@ -366,25 +366,35 @@
 
 ### TraitInfo/Events
 
-3 つのタグを持つノードです。
+6 つのタグを持つノードです。
 
 | タグ | 値 | 意味 |
 |---|---|---|
 | `bIgnore` | boolean | ランダムイベントのウィンドウに「このイベントを無視する」という選択肢が加わる。選べる選択肢がなく、ウィンドウが出ないイベントには加わらない。イベントの XML は変えず、良いイベントにも出る。 |
 | `iChanceChange` | int | 毎ターンの新しいイベントの確率に足す（時代の `iEventChancePerTurn`。100 分の 1 の単位で、古代 1 から未来 10）。100 以上なら毎ターン判定を通る（そのうえで、起きうるトリガーから重みで 1 つが選ばれる）。最初の 20 ターン（`FIRST_EVENT_DELAY_TURNS`）は、それでもイベントが起きない。 |
 | `bNoFirstDelay` | boolean | 最初の 20 ターンの待ち時間をなくす。ゲーム開始直後からイベントを判定する。 |
+| `iChancePercent` | int | 新しいイベントの確率（時代の値 + `iChanceChange`）に掛ける %。200 で 3 倍（古代 1% → 3%、未来 10% → 30%）。`iChanceChange` と違い、どの時代でも同じ倍率になる。 |
+| `IgnoreButton` | テキストキー | `bIgnore` の選択肢の文言（元は「このイベントを無視する（何も起きない）」）。色はテキストに書く。複数の志向にあれば XML で先の志向のもの。 |
+| `IgnoreMessages` | `<IgnoreMessage>` のリスト（テキストキー） | イベントを無視したときに、小さなウィンドウで出す文言。持っている志向すべての文言から 1 つをランダムに選ぶ。 |
 
 - **無視:** 選択肢の効果は何も適用されず、トリガーは、選択肢を選んだときと同じく起きたものとして数えます（繰り返さないトリガーは二度と来ない。世界・チームのトリガーはほかのプレイヤーにも数えられる。世界ニュースは出ない。トリガーの `PythonCallback` は呼ばれる。ただし BtS のトリガーにはない）。
 - 無視できないもの: クエスト（無視は辞退を意味する。報酬のウィンドウで選ぶと報酬を失う）、前の選択で予約された後続のイベント（`AdditionalEvent` のカウントダウン。ウィンドウなしで適用される）、他国の選択による効果。
-- マルチプレイでは同期されます。AI は使いません（`AI_chooseEvent` で選ぶ）。
-- 説明文にそれぞれ 1 行出ます（`bNoFirstDelay` は `FIRST_EVENT_DELAY_TURNS` の値を表示）。
-- Python: `CvTraitInfo.isIgnoreEvents()`・`getEventChanceChange()`・`isNoFirstEventDelay()`、`CyPlayer.isIgnoreEvents()`・`getEventChanceChange()`・`isNoFirstEventDelay()`・`ignoreEvent(iEventTriggeredId)`（マルチプレイでは全員のコンピュータで呼ぶ）。
+- マルチプレイでは同期されます。AI は、いちばん良い選択肢でも評価がマイナスのときに無視します。
+- `IgnoreMessages` のウィンドウは、無視したプレイヤーのコンピューターだけに出ます（表示だけなので同期しません）。AI が無視したときは出ません。
+- 説明文にそれぞれ 1 行出ます（`bNoFirstDelay` は `FIRST_EVENT_DELAY_TURNS` の値を表示）。`IgnoreButton` と `IgnoreMessages` は出ません。
+- Python: `CvTraitInfo.isIgnoreEvents()`・`getEventChanceChange()`・`isNoFirstEventDelay()`・`getEventChancePercent()`・`getIgnoreEventButton()`・`getNumIgnoreEventMessages()`・`getIgnoreEventMessage(i)`、`CyPlayer.isIgnoreEvents()`・`getEventChanceChange()`・`isNoFirstEventDelay()`・`getEventChancePercent()`・`ignoreEvent(iEventTriggeredId)`（マルチプレイでは全員のコンピュータで呼ぶ）。
 
 ```xml
 <Events>
 	<bIgnore>1</bIgnore>
 	<iChanceChange>10</iChanceChange>
 	<bNoFirstDelay>1</bNoFirstDelay>
+	<iChancePercent>200</iChancePercent>
+	<IgnoreButton>TXT_KEY_MY_IGNORE_EVENT</IgnoreButton>
+	<IgnoreMessages>
+		<IgnoreMessage>TXT_KEY_MY_IGNORE_EVENT_MESSAGE_1</IgnoreMessage>
+		<IgnoreMessage>TXT_KEY_MY_IGNORE_EVENT_MESSAGE_2</IgnoreMessage>
+	</IgnoreMessages>
 </Events>
 ```
 

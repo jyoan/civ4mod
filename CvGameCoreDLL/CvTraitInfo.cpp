@@ -147,6 +147,7 @@ m_bClaimLastReligion(false),
 m_bIgnoreEvents(false),
 m_iEventChanceChange(0),
 m_bNoFirstEventDelay(false),
+m_iEventChancePercent(0),
 m_bBuyCities(false),
 m_iDealCityValueModifier(0),
 m_iDealGoldLimitModifier(0),
@@ -1307,7 +1308,8 @@ static void readStackPromotions(CvXMLLoadUtility* pXML, std::vector<StackPromoti
 }
 
 // bIgnoreEvents (added by this mod): the popup of a random event of the player has one more choice that ignores the event
-// (CvDLLButtonPopup::launchEventPopup, CvPlayer::ignoreEvent). The AI does not use it
+// (CvDLLButtonPopup::launchEventPopup, CvPlayer::ignoreEvent). The AI ignores the events whose best choice has a negative
+// value for it (CvPlayer::trigger)
 bool CvTraitInfo::isIgnoreEvents() const
 {
 	return m_bIgnoreEvents;
@@ -1325,6 +1327,33 @@ int CvTraitInfo::getEventChanceChange() const
 bool CvTraitInfo::isNoFirstEventDelay() const
 {
 	return m_bNoFirstEventDelay;
+}
+
+// Events/iChancePercent (added by this mod): the chance of a new random event each turn (with iChanceChange) is multiplied
+// by 100 + the sum of the traits % (200: three times). See CvPlayer::doEvents
+int CvTraitInfo::getEventChancePercent() const
+{
+	return m_iEventChancePercent;
+}
+
+// Events/IgnoreButton (added by this mod): the text key of the choice of bIgnore in the popups of the random events, in place
+// of TXT_KEY_POPUP_IGNORE_EVENT. Empty if none. See CvPlayer::getIgnoreEventButtonText
+const TCHAR* CvTraitInfo::getIgnoreEventButton() const
+{
+	return m_szIgnoreEventButton;
+}
+
+// Events/IgnoreMessages (added by this mod): text keys; when the human player ignores an event, one of the messages of all
+// its traits, picked at random, is shown in a popup. See CvPlayer::ignoreEvent
+int CvTraitInfo::getNumIgnoreEventMessages() const
+{
+	return (int)m_aszIgnoreEventMessages.size();
+}
+
+const TCHAR* CvTraitInfo::getIgnoreEventMessage(int i) const
+{
+	FAssertMsg(i >= 0 && i < getNumIgnoreEventMessages(), "Index out of bounds");
+	return m_aszIgnoreEventMessages[i];
 }
 
 // Deals/bBuyCities (added by this mod): the AI sells its cities other than the capital to the player in peace, too
@@ -4800,6 +4829,9 @@ void CvTraitInfo::readNodes(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_bIgnoreEvents, "bIgnore");
 		pXML->GetChildXmlValByName(&m_iEventChanceChange, "iChanceChange");
 		pXML->GetChildXmlValByName(&m_bNoFirstEventDelay, "bNoFirstDelay");
+		pXML->GetChildXmlValByName(&m_iEventChancePercent, "iChancePercent");
+		pXML->GetChildXmlValByName(m_szIgnoreEventButton, "IgnoreButton");
+		readTypeList(pXML, "IgnoreMessages", m_aszIgnoreEventMessages);
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 }

@@ -2641,6 +2641,11 @@ bool CyPlayer::isNoFirstEventDelay()
 	return m_pPlayer ? m_pPlayer->isNoFirstEventDelay() : false;
 }
 
+int CyPlayer::getEventChancePercent()
+{
+	return m_pPlayer ? m_pPlayer->getEventChancePercent() : 0;
+}
+
 bool CyPlayer::isBuyCities()
 {
 	return m_pPlayer ? m_pPlayer->isBuyCities() : false;

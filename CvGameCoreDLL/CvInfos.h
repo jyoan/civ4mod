@@ -5365,6 +5365,10 @@ public:
 	bool isIgnoreEvents() const;					// Exposed to Python
 	int getEventChanceChange() const;				// Exposed to Python
 	bool isNoFirstEventDelay() const;				// Exposed to Python
+	int getEventChancePercent() const;				// Exposed to Python
+	const TCHAR* getIgnoreEventButton() const;		// Exposed to Python
+	int getNumIgnoreEventMessages() const;			// Exposed to Python
+	const TCHAR* getIgnoreEventMessage(int i) const;	// Exposed to Python
 	bool isBuyCities() const;						// Exposed to Python
 	int getDealCityValueModifier() const;			// Exposed to Python
 	int getDealGoldLimitModifier() const;			// Exposed to Python
@@ -5831,6 +5835,9 @@ protected:
 	bool m_bIgnoreEvents;	// added by this mod
 	int m_iEventChanceChange;	// added by this mod
 	bool m_bNoFirstEventDelay;	// added by this mod
+	int m_iEventChancePercent;	// added by this mod
+	CvString m_szIgnoreEventButton;	// added by this mod: a text key
+	std::vector<CvString> m_aszIgnoreEventMessages;	// added by this mod: text keys
 	bool m_bBuyCities;	// added by this mod
 	int m_iDealCityValueModifier;	// added by this mod
 	int m_iDealGoldLimitModifier;	// added by this mod

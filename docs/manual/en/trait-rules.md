@@ -366,25 +366,35 @@ A node that stops obsolescence.
 
 ### TraitInfo/Events
 
-A node with three tags.
+A node with six tags.
 
 | Tag | Value | Meaning |
 |---|---|---|
 | `bIgnore` | boolean | In the window of a random event, a choice "Ignore this event" is added. It is not added to an event that has no choice that can be picked (and so has no window). The XML of the events is not changed, and it appears also for good events. |
 | `iChanceChange` | int | Added to the chance for a new event each turn (the `iEventChancePerTurn` of the era out of 100: Ancient 1 to Future 10). With 100 or more, the check passes every turn (then one trigger is chosen by weight from those that can happen). The first 20 turns (`FIRST_EVENT_DELAY_TURNS`) still have no events. |
 | `bNoFirstDelay` | boolean | Removes the waiting time of the first 20 turns: events are checked from the start of the game. |
+| `iChancePercent` | int | A % that multiplies the chance for a new event (the value of the era + `iChanceChange`). 200 makes it three times (Ancient 1% to 3%, Future 10% to 30%). Unlike `iChanceChange`, the factor is the same in every era. |
+| `IgnoreButton` | text key | The text of the `bIgnore` choice (by default "Ignore this event (nothing happens)"). Write the color in the text. If several traits have one, the trait that comes first in the XML wins. |
+| `IgnoreMessages` | list of `<IgnoreMessage>` (text keys) | Texts shown in a small window when an event is ignored. One is picked at random from the texts of all the traits of the player. |
 
 - **Ignore:** nothing of the choices is applied, and the trigger counts as having happened, as when a choice is taken (a trigger that does not repeat never comes again; a global or team trigger also counts for other players; no world news; the `PythonCallback` of the trigger is called, though BtS triggers have none).
 - What cannot be ignored: a quest (ignoring means declining it; choosing it on the reward window loses the reward), a follow-up event that was reserved by a previous choice (the countdown of `AdditionalEvent`; applied without a window), and effects caused by the choice of another nation.
-- It is synchronized in multiplayer. The AI does not use it (it picks with `AI_chooseEvent`).
-- The text shows a line for each (`bNoFirstDelay` gives the value of `FIRST_EVENT_DELAY_TURNS`).
-- Python: `CvTraitInfo.isIgnoreEvents()`, `getEventChanceChange()`, `isNoFirstEventDelay()`, `CyPlayer.isIgnoreEvents()`, `getEventChanceChange()`, `isNoFirstEventDelay()`, `ignoreEvent(iEventTriggeredId)` (call it on every computer in multiplayer).
+- It is synchronized in multiplayer. The AI ignores an event when even its best choice has a negative value for it.
+- The window of `IgnoreMessages` appears only on the computer of the player who ignored the event (it is only a display, not synchronized). It does not appear when the AI ignores an event.
+- The text shows a line for each (`bNoFirstDelay` gives the value of `FIRST_EVENT_DELAY_TURNS`). `IgnoreButton` and `IgnoreMessages` have no line.
+- Python: `CvTraitInfo.isIgnoreEvents()`, `getEventChanceChange()`, `isNoFirstEventDelay()`, `getEventChancePercent()`, `getIgnoreEventButton()`, `getNumIgnoreEventMessages()`, `getIgnoreEventMessage(i)`, `CyPlayer.isIgnoreEvents()`, `getEventChanceChange()`, `isNoFirstEventDelay()`, `getEventChancePercent()`, `ignoreEvent(iEventTriggeredId)` (call it on every computer in multiplayer).
 
 ```xml
 <Events>
 	<bIgnore>1</bIgnore>
 	<iChanceChange>10</iChanceChange>
 	<bNoFirstDelay>1</bNoFirstDelay>
+	<iChancePercent>200</iChancePercent>
+	<IgnoreButton>TXT_KEY_MY_IGNORE_EVENT</IgnoreButton>
+	<IgnoreMessages>
+		<IgnoreMessage>TXT_KEY_MY_IGNORE_EVENT_MESSAGE_1</IgnoreMessage>
+		<IgnoreMessage>TXT_KEY_MY_IGNORE_EVENT_MESSAGE_2</IgnoreMessage>
+	</IgnoreMessages>
 </Events>
 ```
 

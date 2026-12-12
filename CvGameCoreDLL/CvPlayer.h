@@ -542,6 +542,8 @@ public:
 	bool isIgnoreEvents() const;					// Exposed to Python
 	int getEventChanceChange() const;				// Exposed to Python
 	bool isNoFirstEventDelay() const;				// Exposed to Python
+	int getEventChancePercent() const;				// Exposed to Python
+	CvWString getIgnoreEventButtonText() const;		// added by this mod: Events/IgnoreButton of the traits
 	bool isBuyCities() const;						// Exposed to Python
 	int getDealCityValueModifier() const;			// Exposed to Python
 	int getDealGoldLimitModifier() const;			// Exposed to Python
