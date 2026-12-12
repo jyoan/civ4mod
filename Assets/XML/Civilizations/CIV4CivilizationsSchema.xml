@@ -1382,9 +1382,16 @@
 	<!-- Trait tags: Barbarians and exploration -->
 	<ElementType name="bAlly" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bVision" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bPermanentAlliance" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bNoAIBonus" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bNoCityFlip" content="textOnly" dt:type="boolean"/>
 	<ElementType name="Barbarian" content="eltOnly">
 		<element type="bAlly" minOccurs="0"/>
 		<element type="bVision" minOccurs="0"/>
+		<element type="bPermanentAlliance" minOccurs="0"/>
+		<element type="bNoAIBonus" minOccurs="0"/>
+		<element type="bNoCityFlip" minOccurs="0"/>
+		<element type="bHeal" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="ExplorePlotType" content="textOnly"/>
 	<ElementType name="CommerceType" content="textOnly"/>

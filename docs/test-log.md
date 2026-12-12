@@ -262,3 +262,4 @@
 - 2026-12-11: 昇進の `ConditionalCombat/TechGap`（`iPerTech`・`iPerTechCost`・`iMax`）を、検証用社会制度（技術の差）で確認（手順は `docs/test-data.md` の `TRAIT_TEST_TECH_GAP`）。相手のほうが技術が進んでいるときだけ戦闘の勝率の内訳に「技術の差」が出る
 - 2026-12-11: 志向の `BuildingEffects/iGlobalSpaceProductionModifier` と `Spaceship`（`iLaunchDelayPercent`・`iLaunchSuccessChange`）を、検証用社会制度（宇宙船）で確認（手順は `docs/test-data.md` の `TRAIT_TEST_SPACE`）。宇宙船の画面の成功率（ケーシング 1 個で 20% → 60%）・予想航行時間（半分）・部品の生産補正（+100%）が効く。AI の宇宙勝利の判断は、ゲームではまだ見ていない
 - 2026-12-12: 志向の `bUpgradeKeepMoves`・`bUpgradeWithoutMoves` を、検証用社会制度（アップグレード）で確認（手順は `docs/test-data.md` の `TRAIT_TEST_UPGRADE`）。アップグレードしても移動力が残り同じターンに続けてアップグレードできる、移動力を使い切ったユニットもアップグレードできる、採用を外すと本体どおり
+- 2026-12-12: 志向の `Barbarian/bPermanentAlliance`・`bNoAIBonus`・`bNoCityFlip`・`bHeal` を、検証用社会制度（蛮族の平和）と（蛮族同盟）の切り替えで確認（手順は `docs/test-data.md` の `TRAIT_TEST_BARBARIAN_PACT`）。同盟のほうは蛮族へ宣戦できず確認も出ない、AI に攻撃される蛮族の戦士の戦闘力が 160 → 200、蛮族の都市の反乱の確率が 10 → 0、蛮族の領土で自国と同じ速さで回復する

@@ -5754,9 +5754,12 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 
 	iTotalHeal = 0;
 
+	// bHeal of the traits (added by this mod): the barbarian lands and cities count as friendly
+	bool bFriendly = GET_TEAM(getTeam()).isFriendlyTerritory(pPlot->getTeam()) || (pPlot->getTeam() == BARBARIAN_TEAM && GET_TEAM(getTeam()).isBarbarianHeal());
+
 	if (pPlot->isCity(true, getTeam()))
 	{
-		iTotalHeal += GC.getDefineINT("CITY_HEAL_RATE") + (GET_TEAM(getTeam()).isFriendlyTerritory(pPlot->getTeam()) ? getExtraFriendlyHeal() : getExtraNeutralHeal());
+		iTotalHeal += GC.getDefineINT("CITY_HEAL_RATE") + (bFriendly ? getExtraFriendlyHeal() : getExtraNeutralHeal());
 		if (pCity && !pCity->isOccupation())
 		{
 			iTotalHeal += pCity->getHealRate();
@@ -5764,7 +5767,7 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 	}
 	else
 	{
-		if (!GET_TEAM(getTeam()).isFriendlyTerritory(pPlot->getTeam()))
+		if (!bFriendly)
 		{
 			if (isEnemy(pPlot->getTeam(), pPlot))
 			{
@@ -10258,7 +10261,8 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 					pCombatDetails->iBarbarianCombatModifierTB = iExtraModifier;
 				}
 			}
-			else
+			// bNoAIBonus of the traits (added by this mod): not against the animals
+			else if (isAnimal() || !GC.getGameINLINE().hasPlayerTraitFlag(&CvTraitInfo::isBarbarianNoAIBonus))
 			{
 				iExtraModifier = GC.getHandicapInfo(GET_PLAYER(pAttacker->getOwnerINLINE()).getAIHandicapType()).getAIBarbarianCombatModifier();
 				iModifier += iExtraModifier;
@@ -10280,7 +10284,8 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 					pCombatDetails->iBarbarianCombatModifierAB = iExtraModifier;
 				}
 			}
-			else
+			// bNoAIBonus of the traits (added by this mod): not against the animals
+			else if (pAttacker->isAnimal() || !GC.getGameINLINE().hasPlayerTraitFlag(&CvTraitInfo::isBarbarianNoAIBonus))
 			{
 				iExtraModifier = -GC.getHandicapInfo(GET_PLAYER(getOwnerINLINE()).getAIHandicapType()).getAIBarbarianCombatModifier();
 				iModifier += iExtraModifier;

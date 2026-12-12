@@ -91,6 +91,41 @@
 - 説明文 `TXT_KEY_TRAIT_BARBARIAN_VISION`。
 - Python は `CvTraitInfo.isBarbarianVision()`、`CyTeam.isBarbarianVision()`
 
+## `TraitInfo/Barbarian/bPermanentAlliance`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 蛮族と永久同盟（2026-12-12。ヴァンダルの案）。`Barbarian/bAlly` と一緒に使う（同盟していないと効かない）。
+- チームの誰かが持てば、そのチームと蛮族はどちらからも宣戦できない（`CvTeam::isPermanentBarbarianPeace`）。
+  - `canDeclareWar` が偽になるので、蛮族のユニットや都市に向かって移動しても宣戦の確認は出ない。
+  - `declareWar` も何もしないので、属国・防衛協定・チームの合流・イベント・Python からの戦争も起きない。
+- 志向を失うと解ける（`bAlly` を失えば、蛮族が宣戦する）。
+- 説明文 `TXT_KEY_TRAIT_BARBARIAN_PERMANENT_ALLIANCE`。Python は `CvTraitInfo.isBarbarianPermanentAlliance()`。
+
+## `TraitInfo/Barbarian/bNoAIBonus`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 蛮族と戦う AI の戦闘ボーナス（`HandicapInfo` の `iAIBarbarianBonus`。どの難易度も +25%）をなくす（2026-12-12）。
+- **世界全体に効く**: 生きているプレイヤーの誰かがこの志向を持てば、すべての AI に効く（`CvGame::hasPlayerTraitFlag`。セーブしない）。
+- 人間の難易度の補正と、蛮族に対する必勝の回数（`iFreeWinsVsBarbs`）は変えない。
+- 動物に対しては本体のまま（AI は動物にも蛮族のボーナスと動物のボーナスの両方を持つ）。
+- 説明文 `TXT_KEY_TRAIT_BARBARIAN_NO_AI_BONUS`。Python は `CvTraitInfo.isBarbarianNoAIBonus()`。
+
+## `TraitInfo/Barbarian/bNoCityFlip`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 蛮族の都市が文化で反乱・寝返りをしない（2026-12-12）。BtS では、蛮族の都市は他国の文化が優勢になると、警告の反乱も守備の判定もなしで寝返り、守備の蛮族は消える。
+- **世界全体に効く**: 生きているプレイヤーの誰かが持てば、すべての蛮族の都市が寝返らない（`CvCity::getRevoltTestProbability` が 0）。持ち主自身の文化でも取り込めない。
+- タイルの文化による国境の変化は本体のまま。
+- 説明文 `TXT_KEY_TRAIT_BARBARIAN_NO_CITY_FLIP`。Python は `CvTraitInfo.isBarbarianNoCityFlip()`、反乱の判定の確率は `CyCity.getRevoltTestProbability(ePlayer)`。
+
+## `TraitInfo/Barbarian/bHeal`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 蛮族の領土と都市で、自国と同じように回復する（2026-12-12）。
+- チームの誰かが持てば、チーム全体に効く。蛮族と戦争していない間だけ（`CvTeam::isBarbarianHeal`）。
+- 回復量は自国の領土の値（`FRIENDLY_HEAL_RATE` 15、昇進の自国での回復、資源の `iHealChange`）。同じ同盟だけでタグがないと、中立の値（10）。
+- 説明文 `TXT_KEY_TRAIT_BARBARIAN_HEAL`。Python は `CvTraitInfo.isBarbarianHeal()`。
+
 ## `TraitInfo/Borders/PassableTerrains`、`Borders/PassableFeatures`
 
 - ファイル: `CIV4TraitInfos.xml`

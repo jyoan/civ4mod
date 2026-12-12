@@ -250,19 +250,27 @@ A node with tags about your territory. `iEnemyMoveCost` and `EnemyAttrition` are
 
 ### TraitInfo/Barbarian
 
-A node with two tags. Both work for the whole team if any living player of the team has the trait.
+A node with six tags. `bNoAIBonus` and `bNoCityFlip` work for the whole world if any living player has the trait. The others work for the whole team if any player of the team has it.
 
 | Tag | Value | Meaning |
 |---|---|---|
 | `bAlly` | boolean | Peace with the barbarians (the same name as FFH2). At the start of the game, the barbarians do not declare war. If the player gains the trait during the game, peace is made with the barbarians; if the player loses it, the barbarians declare war. The team and the barbarians can enter each other's territory. Animals are barbarians too, so they do not attack (they do not enter owned land, as in the base game). Because there is peace, you cannot attack barbarian cities and units. New players that appear in the middle of a game, such as colonies, are as in the base game. |
 | `bVision` | boolean | You share the vision of the barbarians: you see the tiles that barbarian units (animals too) and cities see (not invisible units). It uses the "stolen vision" mechanism of the base game (the effect of the Espionage mission "Steal plans" in the expansion). It is turned on at once when the trait is gained, is kept up, and when the trait is lost it stops (also the vision that a spy stole from a barbarian city). If the player dies and the trait is gone, it stops within 2 turns. |
+| `bPermanentAlliance` | boolean | Used with `bAlly`. Neither side can declare war (no war comes from vassals, defensive pacts, events or Python either). |
+| `bNoAIBonus` | boolean | The AI loses its combat bonus against the barbarians (+25% at every difficulty). The bonus against animals stays as in the base game, and so does the number of free wins. |
+| `bNoCityFlip` | boolean | Barbarian cities never revolt or flip because of culture (not even to the culture of the owner of the trait). |
+| `bHeal` | boolean | While at peace with the barbarians, units heal in barbarian lands and cities as in their own. |
 
-- Python: `CyTeam.isBarbarianAlly()`, `CvTraitInfo.isBarbarianVision()`, `CyTeam.isBarbarianVision()`.
+- Python: `CyTeam.isBarbarianAlly()`, `CvTraitInfo.isBarbarianVision()`, `CyTeam.isBarbarianVision()`, `CvTraitInfo.isBarbarianPermanentAlliance()`, `isBarbarianNoAIBonus()`, `isBarbarianNoCityFlip()`, `isBarbarianHeal()`, `CyCity.getRevoltTestProbability(ePlayer)`.
 
 ```xml
 <Barbarian>
 	<bAlly>1</bAlly>
 	<bVision>1</bVision>
+	<bPermanentAlliance>1</bPermanentAlliance>
+	<bNoAIBonus>1</bNoAIBonus>
+	<bNoCityFlip>1</bNoCityFlip>
+	<bHeal>1</bHeal>
 </Barbarian>
 ```
 

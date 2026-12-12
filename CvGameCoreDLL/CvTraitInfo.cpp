@@ -78,6 +78,10 @@ m_iInflationModifier(0),
 m_bInlandCanals(false),
 m_bBarbarianAlly(false),
 m_bBarbarianVision(false),
+m_bBarbarianPermanentAlliance(false),
+m_bBarbarianNoAIBonus(false),
+m_bBarbarianNoCityFlip(false),
+m_bBarbarianHeal(false),
 m_iStartBiasCoastal(0),
 m_iStartBiasRiver(0),
 m_piStartBiasTerrains(NULL),
@@ -870,6 +874,30 @@ bool CvTraitInfo::isBarbarianAlly() const
 bool CvTraitInfo::isBarbarianVision() const
 {
 	return m_bBarbarianVision;
+}
+
+// Barbarian/bPermanentAlliance (added by this mod): with bAlly, no war with the barbarians can be declared
+bool CvTraitInfo::isBarbarianPermanentAlliance() const
+{
+	return m_bBarbarianPermanentAlliance;
+}
+
+// Barbarian/bNoAIBonus (added by this mod): the AI has no combat bonus against the barbarians (all AI players)
+bool CvTraitInfo::isBarbarianNoAIBonus() const
+{
+	return m_bBarbarianNoAIBonus;
+}
+
+// Barbarian/bNoCityFlip (added by this mod): no culture makes a barbarian city revolt or flip
+bool CvTraitInfo::isBarbarianNoCityFlip() const
+{
+	return m_bBarbarianNoCityFlip;
+}
+
+// Barbarian/bHeal (added by this mod): units heal in the barbarian lands and cities as in their own
+bool CvTraitInfo::isBarbarianHeal() const
+{
+	return m_bBarbarianHeal;
 }
 
 // PassableTerrainsInBorders / PassableFeaturesInBorders (added by this mod): the units of the player enter these impassable
@@ -4744,6 +4772,10 @@ void CvTraitInfo::readNodes2(CvXMLLoadUtility* pXML)
 	{
 		pXML->GetChildXmlValByName(&m_bBarbarianAlly, "bAlly");
 		pXML->GetChildXmlValByName(&m_bBarbarianVision, "bVision");
+		pXML->GetChildXmlValByName(&m_bBarbarianPermanentAlliance, "bPermanentAlliance");
+		pXML->GetChildXmlValByName(&m_bBarbarianNoAIBonus, "bNoAIBonus");
+		pXML->GetChildXmlValByName(&m_bBarbarianNoCityFlip, "bNoCityFlip");
+		pXML->GetChildXmlValByName(&m_bBarbarianHeal, "bHeal");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 

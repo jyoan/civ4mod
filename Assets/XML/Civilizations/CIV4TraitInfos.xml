@@ -1981,6 +1981,30 @@
 			<bUpgradeKeepMoves>1</bUpgradeKeepMoves>
 			<bUpgradeWithoutMoves>1</bUpgradeWithoutMoves>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_BARBARIAN_PACT</Type>
+			<Description>TXT_KEY_TRAIT_TEST_BARBARIAN_PACT</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_BARBARIAN_PACT_SHORT</ShortDescription>
+			<Barbarian>
+				<bAlly>1</bAlly>
+				<bVision>1</bVision>
+				<bPermanentAlliance>1</bPermanentAlliance>
+				<bNoAIBonus>1</bNoAIBonus>
+				<bNoCityFlip>1</bNoCityFlip>
+				<bHeal>1</bHeal>
+			</Barbarian>
+			<PyOnBeginTurn>testBarbarianPact(pPlayer)</PyOnBeginTurn>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_BARBARIAN_PEACE</Type>
+			<Description>TXT_KEY_TRAIT_TEST_BARBARIAN_PEACE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_BARBARIAN_PEACE_SHORT</ShortDescription>
+			<Barbarian>
+				<bAlly>1</bAlly>
+				<bVision>1</bVision>
+			</Barbarian>
+			<PyOnBeginTurn>testBarbarianPact(pPlayer)</PyOnBeginTurn>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

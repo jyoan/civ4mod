@@ -4338,6 +4338,22 @@ bool CvGame::isObserveMode() const
 	return m_bObserveMode;
 }
 
+// A living player has a trait with the flag (added by this mod): for the trait effects on the whole world
+bool CvGame::hasPlayerTraitFlag(bool (CvTraitInfo::*pGetter)() const) const
+{
+	int iI;
+
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).hasTraitFlag(pGetter))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
 
 void CvGame::startObserveMode()
 {

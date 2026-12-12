@@ -100,6 +100,11 @@
 - 2026-12-12。複製元: 検証用社会制度（宇宙船）（前提の志向も区分も同じ。アイコンは言論の自由）
 - 採用している間は `FreeTraits` で `TRAIT_TEST_UPGRADE` を得る（`docs/test-data.md`）。
 
+## `CIVIC_TEST_BARBARIAN_PACT`（検証用社会制度（蛮族同盟））・`CIVIC_TEST_BARBARIAN_PEACE`（検証用社会制度（蛮族の平和））
+
+- 2026-12-12。複製元: 検証用社会制度（アップグレード）（前提の志向も区分も同じ。アイコンは言論の自由）
+- 採用している間は `FreeTraits` で `TRAIT_TEST_BARBARIAN_PACT` を得る（`docs/test-data.md`）。蛮族の平和は比較用で、`TRAIT_TEST_BARBARIAN_PEACE` を得る。
+
 ## `BUILDING_TEST` / `BUILDINGCLASS_TEST`（検証用建物）
 
 - 複製元: 兵舎

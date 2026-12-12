@@ -10802,6 +10802,12 @@ int CvCity::getRevoltTestProbability(PlayerTypes eCulturalOwner) const
 		return 0;
 	}
 
+	// bNoCityFlip of the traits of any player (added by this mod)
+	if (isBarbarian() && GC.getGameINLINE().hasPlayerTraitFlag(&CvTraitInfo::isBarbarianNoCityFlip))
+	{
+		return 0;
+	}
+
 	CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
 	while (pUnitNode)
 	{

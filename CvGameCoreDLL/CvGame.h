@@ -9,6 +9,8 @@
 #include "CvDeal.h"
 #include "CvRandom.h"
 
+class CvTraitInfo;		// CvInfos.h (added by this mod)
+
 class CvPlot;
 class CvCity;
 class CvReplayMessage;
@@ -348,6 +350,9 @@ public:
 
 	DllExport int getTeamScore(TeamTypes eTeam) const;																// Exposed to Python
 	void setTeamScore(TeamTypes eTeam, int iScore);
+
+	// A living player has a trait with the flag (added by this mod): for the trait effects on the whole world
+	bool hasPlayerTraitFlag(bool (CvTraitInfo::*pGetter)() const) const;
 
 	DllExport bool isOption(GameOptionTypes eIndex) const;																// Exposed to Python
 	bool isAlwaysWarAI(TeamTypes eTeam1, TeamTypes eTeam2) const;	// added by this mod: GAMEOPTION_ALWAYS_WAR_AI

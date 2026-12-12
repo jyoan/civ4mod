@@ -655,6 +655,12 @@ int CyCity::cultureStrength(int /*PlayerTypes*/ ePlayer)
 	return m_pCity ? m_pCity->cultureStrength((PlayerTypes)ePlayer) : -1;
 }
 
+// The chance (percent) of the revolt test of the city against the culture of ePlayer, with the traits (added by this mod)
+int CyCity::getRevoltTestProbability(int /*PlayerTypes*/ ePlayer)
+{
+	return m_pCity ? m_pCity->getRevoltTestProbability((PlayerTypes)ePlayer) : -1;
+}
+
 int CyCity::cultureGarrison(int /*PlayerTypes*/ ePlayer)
 {
 	return m_pCity ? m_pCity->cultureGarrison((PlayerTypes)ePlayer) : -1;

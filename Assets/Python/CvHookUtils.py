@@ -519,6 +519,40 @@ def receiveModNetMessage(iData1, iData2, iData3, iData4, iData5):
 		return True
 	return False
 
+def testBarbarianPact(pPlayer):
+	"Test data of the barbarian tags (TRAIT_TEST_BARBARIAN_PACT): shows in the event log whether war on the barbarians can be declared, the strength of a barbarian unit when an AI unit attacks it and the chance of revolt of the barbarian cities"
+	pBarbarian = gc.getPlayer(gc.getBARBARIAN_PLAYER())
+	iWar = 0
+	if gc.getTeam(pPlayer.getTeam()).canDeclareWar(gc.getBARBARIAN_TEAM()):
+		iWar = 1
+	showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_BARBARIAN_WAR', (iWar,))
+
+	pBarbUnit = None
+	(pUnit, iter) = pBarbarian.firstUnit(False)
+	while pUnit and not pBarbUnit:
+		if not pUnit.isAnimal() and pUnit.baseCombatStr() > 0 and pUnit.getDomainType() == DomainTypes.DOMAIN_LAND:
+			pBarbUnit = pUnit
+		(pUnit, iter) = pBarbarian.nextUnit(iter, False)
+	pAIUnit = None
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		pLoopPlayer = gc.getPlayer(iPlayer)
+		if pLoopPlayer.isAlive() and not pLoopPlayer.isHuman():
+			(pUnit, iter) = pLoopPlayer.firstUnit(False)
+			while pUnit and not pAIUnit:
+				if pUnit.baseCombatStr() > 0 and pUnit.getDomainType() == DomainTypes.DOMAIN_LAND:
+					pAIUnit = pUnit
+				(pUnit, iter) = pLoopPlayer.nextUnit(iter, False)
+	if pBarbUnit and pAIUnit:
+		# Without a plot (CyPlot()): no terrain modifiers, so the number changes only with the modifiers of the units
+		showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_BARBARIAN_STR', (pBarbUnit.getName(), pBarbUnit.baseCombatStr() * 100, pAIUnit.getName(), pBarbUnit.maxCombatStr(CyPlot(), pAIUnit)))
+	else:
+		showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_BARBARIAN_NO_UNIT')
+
+	(pCity, iter) = pBarbarian.firstCity(False)
+	while pCity:
+		showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_BARBARIAN_REVOLT', (pCity.getName(), pCity.getRevoltTestProbability(pPlayer.getID())))
+		(pCity, iter) = pBarbarian.nextCity(iter, False)
+
 ## The parts split into their own files (they import this file, so these imports stay at the end)
 from CvHookGameOptions import *
 from CvHookCalendar import *

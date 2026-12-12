@@ -111,6 +111,9 @@ public:
 	void updateBarbarianAlly();			// added by this mod: peace or war with the barbarians as isBarbarianAlly says
 	bool isBarbarianVision() const;		// added by this mod: a player of the team has a trait with bBarbarianVision. Exposed to Python
 	void updateBarbarianVision(bool bTurn = false);	// added by this mod: sees what the barbarians see as isBarbarianVision says
+	bool isBarbarianPermanentAlliance() const;		// added by this mod: isBarbarianAlly and a trait with bPermanentAlliance
+	bool isPermanentBarbarianPeace(TeamTypes eTeam) const;	// added by this mod: this team and eTeam cannot go to war
+	bool isBarbarianHeal() const;					// added by this mod: heals in the barbarian lands as in its own
 	PlayerTypes getLeaderID() const;																										// Exposed to Python
 	PlayerTypes getSecretaryID() const;																									// Exposed to Python
 	HandicapTypes getHandicapType() const;																							// Exposed to Python
