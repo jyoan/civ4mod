@@ -1628,6 +1628,12 @@ void CvUnitAI::AI_barbAttackMove()
 			return;
 		}
 
+		// Barbarian/iGatherRange (added by this mod): a city near comes before a city to attack far away
+		if (AI_barbGather())
+		{
+			return;
+		}
+
 		if (area()->getAreaAIType(getTeam()) == AREAAI_OFFENSIVE)
 		{
 			if (AI_targetCity())
@@ -1649,6 +1655,11 @@ void CvUnitAI::AI_barbAttackMove()
 		}
 
 		if (AI_cityAttack(2, 10))
+		{
+			return;
+		}
+
+		if (AI_barbGather())	// added by this mod
 		{
 			return;
 		}
@@ -1689,6 +1700,11 @@ void CvUnitAI::AI_barbAttackMove()
 		return;
 	}
 
+	if (AI_barbGather())	// added by this mod
+	{
+		return;
+	}
+
 	if (AI_patrol())
 	{
 		return;
@@ -1706,6 +1722,95 @@ void CvUnitAI::AI_barbAttackMove()
 
 	getGroup()->pushMission(MISSION_SKIP);
 	return;
+}
+
+
+// Barbarian/iGatherRange of the traits (added by this mod): a barbarian unit with nothing to raid nearby walks to the
+// nearest city, within the range, of a team that gathers the barbarians (a sea unit to the water beside it). In the lands
+// of that player it joins it (Barbarian/bUnitsJoin)
+bool CvUnitAI::AI_barbGather()
+{
+	CvCity* pLoopCity;
+	CvPlot* pLoopPlot;
+	CvPlot* pTargetPlot;
+	CvPlot* pBestPlot;
+	CvPlot* pEndTurnPlot;
+	int iBestDistance;
+	int iDistance;
+	int iRange;
+	int iLoop;
+	int iI, iJ;
+
+	pBestPlot = NULL;
+	iBestDistance = MAX_INT;
+
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (!kPlayer.isAlive())
+		{
+			continue;
+		}
+
+		iRange = GET_TEAM(kPlayer.getTeam()).getBarbarianGatherRange();
+		if (iRange <= 0)
+		{
+			continue;
+		}
+
+		for (pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+		{
+			iDistance = stepDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE());
+			if (iDistance > iRange || iDistance >= iBestDistance)
+			{
+				continue;
+			}
+
+			pTargetPlot = NULL;
+			if (getDomainType() == DOMAIN_SEA)
+			{
+				for (iJ = 0; iJ < NUM_DIRECTION_TYPES; iJ++)
+				{
+					pLoopPlot = plotDirection(pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), ((DirectionTypes)iJ));
+					if (pLoopPlot != NULL && pLoopPlot->isWater() && pLoopPlot->area() == area() &&
+						pLoopPlot->getOwnerINLINE() == pLoopCity->getOwnerINLINE())
+					{
+						pTargetPlot = pLoopPlot;
+						break;
+					}
+				}
+			}
+			else if (pLoopCity->area() == area())
+			{
+				pTargetPlot = pLoopCity->plot();
+			}
+
+			if (pTargetPlot != NULL && (atPlot(pTargetPlot) || generatePath(pTargetPlot, 0, true)))
+			{
+				pBestPlot = pTargetPlot;
+				iBestDistance = iDistance;
+			}
+		}
+	}
+
+	if (pBestPlot == NULL)
+	{
+		return false;
+	}
+
+	// One turn at a time, so that the unit still attacks what comes near on the way
+	if (!atPlot(pBestPlot) && generatePath(pBestPlot, 0, true))
+	{
+		pEndTurnPlot = getPathEndTurnPlot();
+		if (!atPlot(pEndTurnPlot))
+		{
+			getGroup()->pushMission(MISSION_MOVE_TO, pEndTurnPlot->getX_INLINE(), pEndTurnPlot->getY_INLINE());
+			return true;
+		}
+	}
+
+	getGroup()->pushMission(MISSION_SKIP);
+	return true;
 }
 
 
@@ -4189,6 +4294,11 @@ void CvUnitAI::AI_barbAttackSeaMove()
 	}
 
 	if (AI_heal())
+	{
+		return;
+	}
+
+	if (AI_barbGather())	// added by this mod
 	{
 		return;
 	}

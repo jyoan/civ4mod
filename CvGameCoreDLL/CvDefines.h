@@ -22,6 +22,8 @@
 #define RANDPLOT_PASSIBLE											(0x00000010)
 #define RANDPLOT_NOT_VISIBLE_TO_CIV						(0x00000020)
 #define RANDPLOT_NOT_CITY											(0x00000040)
+// The spawn of barbarian units: RANDPLOT_NOT_VISIBLE_TO_CIV without the teams of Barbarian/bSpawnInSight (added by this mod)
+#define RANDPLOT_BARBARIAN_SPAWN							(0x00000080)
 
 #ifdef _USRDLL
 #define MAX_CIV_PLAYERS												(18)

@@ -1233,6 +1233,13 @@ bool CvCity::canBeSelected() const
 		{
 			return true;
 		}
+
+		// Barbarian/bCityView of the traits (added by this mod): a barbarian city the team has found
+		if (isBarbarian() && GET_TEAM(GC.getGameINLINE().getActiveTeam()).isBarbarianCityView() &&
+			isRevealed(GC.getGameINLINE().getActiveTeam(), false))
+		{
+			return true;
+		}
 	}
 
 	// EspionageEffect
@@ -1366,7 +1373,12 @@ void CvCity::doTask(TaskTypes eTask, int iData1, int iData2, bool bOption, bool 
 		break;
 
 	case TASK_GIFT:
-		if (getLiberationPlayer(false) == iData1)
+		// Barbarian/bHandOverCities of the traits (added by this mod): handed to the barbarians, with defenders
+		if (iData1 == BARBARIAN_PLAYER)
+		{
+			GET_PLAYER(getOwnerINLINE()).handOverToBarbarians(this);
+		}
+		else if (getLiberationPlayer(false) == iData1)
 		{
 			liberate(false);
 		}
@@ -10798,6 +10810,12 @@ int CvCity::getRevoltTestProbability(PlayerTypes eCulturalOwner) const
 	int iBaseProbability;
 
 	if (GET_PLAYER(getOwnerINLINE()).isNoRevoltAndNoCultureFlip())
+	{
+		return 0;
+	}
+
+	// bNoCityFlip of the traits of any player (added by this mod)
+	if (isBarbarian() && GC.getGameINLINE().hasPlayerTraitFlag(&CvTraitInfo::isBarbarianNoCityFlip))
 	{
 		return 0;
 	}

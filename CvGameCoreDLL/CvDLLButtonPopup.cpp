@@ -299,6 +299,11 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 
 			CvMessageControl::getInstance().sendDoTask(info.getData1(), TASK_GIFT, info.getData2(), -1, false, false, false, false);
 		}
+		else if (pPopupReturn->getButtonClicked() == 4)
+		{
+			// Barbarian/bHandOverCities of the traits (added by this mod): CvCity::doTask hands it over
+			CvMessageControl::getInstance().sendDoTask(info.getData1(), TASK_GIFT, BARBARIAN_PLAYER, -1, false, false, false, false);
+		}
 		else if (pPopupReturn->getButtonClicked() == 3)
 		{
 			CvCity* pCity = GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getCity(info.getData1());
@@ -1465,6 +1470,11 @@ bool CvDLLButtonPopup::launchRazeCityPopup(CvPopup* pPopup, CvPopupInfo &info)
 	if (bRaze)
 	{
 		gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_POPUP_RAZE_CAPTURED_CITY").c_str(), NULL, 1, WIDGET_GENERAL);
+	}
+	// Barbarian/bHandOverCities of the traits (added by this mod)
+	if (player.canHandOverToBarbarians(pNewCity))
+	{
+		gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_POPUP_HAND_OVER_CITY_TO_BARBARIANS").c_str(), NULL, 4, WIDGET_GENERAL);
 	}
 	if (bGift)
 	{

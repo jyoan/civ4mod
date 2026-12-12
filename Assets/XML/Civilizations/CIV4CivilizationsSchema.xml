@@ -918,6 +918,8 @@
 	<ElementType name="iFreeMilitaryUnitsPopulationPercent" content="textOnly" dt:type="int"/>
 	<ElementType name="iGoldPerUnit" content="textOnly" dt:type="int"/>
 	<ElementType name="iGoldPerMilitaryUnit" content="textOnly" dt:type="int"/>
+	<ElementType name="iUnitUpkeepModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="iUnitSupplyModifier" content="textOnly" dt:type="int"/>
 	<!-- Trait tags: Religions and corporations -->
 	<ElementType name="iStateReligionHappiness" content="textOnly" dt:type="int"/>
 	<ElementType name="iStateReligionHealth" content="textOnly" dt:type="int"/>
@@ -1382,9 +1384,32 @@
 	<!-- Trait tags: Barbarians and exploration -->
 	<ElementType name="bAlly" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bVision" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bPermanentAlliance" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bNoAIBonus" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bNoCityFlip" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bHandOverCities" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bCityView" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bUnitsJoin" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iGatherRange" content="textOnly" dt:type="int"/>
+	<ElementType name="bShareMilitaryTech" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bTrade" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bUseBonuses" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bSpawnInSight" content="textOnly" dt:type="boolean"/>
 	<ElementType name="Barbarian" content="eltOnly">
 		<element type="bAlly" minOccurs="0"/>
 		<element type="bVision" minOccurs="0"/>
+		<element type="bPermanentAlliance" minOccurs="0"/>
+		<element type="bNoAIBonus" minOccurs="0"/>
+		<element type="bNoCityFlip" minOccurs="0"/>
+		<element type="bHeal" minOccurs="0"/>
+		<element type="bHandOverCities" minOccurs="0"/>
+		<element type="bCityView" minOccurs="0"/>
+		<element type="bUnitsJoin" minOccurs="0"/>
+		<element type="iGatherRange" minOccurs="0"/>
+		<element type="bShareMilitaryTech" minOccurs="0"/>
+		<element type="bTrade" minOccurs="0"/>
+		<element type="bUseBonuses" minOccurs="0"/>
+		<element type="bSpawnInSight" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="ExplorePlotType" content="textOnly"/>
 	<ElementType name="CommerceType" content="textOnly"/>
@@ -1689,6 +1714,8 @@
 		<element type="iFreeMilitaryUnitsPopulationPercent" minOccurs="0"/>
 		<element type="iGoldPerUnit" minOccurs="0"/>
 		<element type="iGoldPerMilitaryUnit" minOccurs="0"/>
+		<element type="iUnitUpkeepModifier" minOccurs="0"/>
+		<element type="iUnitSupplyModifier" minOccurs="0"/>
 		<!-- Religions and corporations -->
 		<element type="iStateReligionHappiness" minOccurs="0"/>
 		<element type="iStateReligionHealth" minOccurs="0"/>

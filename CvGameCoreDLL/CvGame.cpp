@@ -4338,6 +4338,22 @@ bool CvGame::isObserveMode() const
 	return m_bObserveMode;
 }
 
+// A living player has a trait with the flag (added by this mod): for the trait effects on the whole world
+bool CvGame::hasPlayerTraitFlag(bool (CvTraitInfo::*pGetter)() const) const
+{
+	int iI;
+
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).hasTraitFlag(pGetter))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
 
 void CvGame::startObserveMode()
 {
@@ -6925,7 +6941,7 @@ void CvGame::createBarbarianUnits()
 
 					for (iI = 0; iI < iNeededBarbs; iI++)
 					{
-						pPlot = GC.getMapINLINE().syncRandPlot((RANDPLOT_NOT_VISIBLE_TO_CIV | RANDPLOT_ADJACENT_LAND | RANDPLOT_PASSIBLE), pLoopArea->getID(), GC.getDefineINT("MIN_BARBARIAN_STARTING_DISTANCE"));
+						pPlot = GC.getMapINLINE().syncRandPlot((RANDPLOT_BARBARIAN_SPAWN | RANDPLOT_ADJACENT_LAND | RANDPLOT_PASSIBLE), pLoopArea->getID(), GC.getDefineINT("MIN_BARBARIAN_STARTING_DISTANCE"));	// RANDPLOT_BARBARIAN_SPAWN added by this mod
 
 						if (pPlot != NULL)
 						{

@@ -1848,6 +1848,132 @@
 		<Japanese>[ICON_BULLET]&#34542;&#26063;&#12398;&#35222;&#30028;&#12434;&#20849;&#26377;&#12377;&#12427;&#65288;&#34542;&#26063;&#12398;&#12518;&#12491;&#12483;&#12488;&#12539;&#21205;&#29289;&#12539;&#37117;&#24066;&#12364;&#35211;&#12390;&#12356;&#12427;&#12479;&#12452;&#12523;&#12364;&#35211;&#12360;&#12427;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BARBARIAN_PERMANENT_ALLIANCE</Tag>
+		<English>[ICON_BULLET]Permanent alliance with the barbarians: neither side can declare war</English>
+		<French>[ICON_BULLET]Permanent alliance with the barbarians: neither side can declare war</French>
+		<German>[ICON_BULLET]Permanent alliance with the barbarians: neither side can declare war</German>
+		<Italian>[ICON_BULLET]Permanent alliance with the barbarians: neither side can declare war</Italian>
+		<Spanish>[ICON_BULLET]Permanent alliance with the barbarians: neither side can declare war</Spanish>
+		<Japanese>[ICON_BULLET]&#34542;&#26063;&#12392;&#27704;&#20037;&#21516;&#30431;&#65288;&#12393;&#12385;&#12425;&#12363;&#12425;&#12418;&#23459;&#25126;&#12391;&#12365;&#12394;&#12356;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BARBARIAN_NO_AI_BONUS</Tag>
+		<English>[ICON_BULLET]The AI has no combat bonus against the barbarians</English>
+		<French>[ICON_BULLET]The AI has no combat bonus against the barbarians</French>
+		<German>[ICON_BULLET]The AI has no combat bonus against the barbarians</German>
+		<Italian>[ICON_BULLET]The AI has no combat bonus against the barbarians</Italian>
+		<Spanish>[ICON_BULLET]The AI has no combat bonus against the barbarians</Spanish>
+		<Japanese>[ICON_BULLET]AI&#12398;&#34542;&#26063;&#12395;&#23550;&#12377;&#12427;&#25126;&#38360;&#12508;&#12540;&#12490;&#12473;&#12364;&#12394;&#12367;&#12394;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BARBARIAN_NO_CITY_FLIP</Tag>
+		<English>[ICON_BULLET]Barbarian cities never revolt or flip because of culture</English>
+		<French>[ICON_BULLET]Barbarian cities never revolt or flip because of culture</French>
+		<German>[ICON_BULLET]Barbarian cities never revolt or flip because of culture</German>
+		<Italian>[ICON_BULLET]Barbarian cities never revolt or flip because of culture</Italian>
+		<Spanish>[ICON_BULLET]Barbarian cities never revolt or flip because of culture</Spanish>
+		<Japanese>[ICON_BULLET]&#34542;&#26063;&#12398;&#37117;&#24066;&#12399;&#25991;&#21270;&#12391;&#21453;&#20081;&#12539;&#23517;&#36820;&#12426;&#12434;&#12375;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BARBARIAN_HEAL</Tag>
+		<English>[ICON_BULLET]Units heal in barbarian lands and cities as in your own</English>
+		<French>[ICON_BULLET]Units heal in barbarian lands and cities as in your own</French>
+		<German>[ICON_BULLET]Units heal in barbarian lands and cities as in your own</German>
+		<Italian>[ICON_BULLET]Units heal in barbarian lands and cities as in your own</Italian>
+		<Spanish>[ICON_BULLET]Units heal in barbarian lands and cities as in your own</Spanish>
+		<Japanese>[ICON_BULLET]&#34542;&#26063;&#12398;&#38936;&#22303;&#12392;&#37117;&#24066;&#12391;&#12289;&#33258;&#22269;&#12392;&#21516;&#12376;&#12424;&#12358;&#12395;&#22238;&#24489;&#12377;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BARBARIAN_HAND_OVER_CITIES</Tag>
+		<English>[ICON_BULLET]Can hand captured cities to the barbarians</English>
+		<French>[ICON_BULLET]Can hand captured cities to the barbarians</French>
+		<German>[ICON_BULLET]Can hand captured cities to the barbarians</German>
+		<Italian>[ICON_BULLET]Can hand captured cities to the barbarians</Italian>
+		<Spanish>[ICON_BULLET]Can hand captured cities to the barbarians</Spanish>
+		<Japanese>[ICON_BULLET]&#21344;&#38936;&#12375;&#12383;&#37117;&#24066;&#12434;&#34542;&#26063;&#12395;&#24341;&#12365;&#28193;&#12379;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BARBARIAN_CITY_VIEW</Tag>
+		<English>[ICON_BULLET]Can view barbarian cities</English>
+		<French>[ICON_BULLET]Can view barbarian cities</French>
+		<German>[ICON_BULLET]Can view barbarian cities</German>
+		<Italian>[ICON_BULLET]Can view barbarian cities</Italian>
+		<Spanish>[ICON_BULLET]Can view barbarian cities</Spanish>
+		<Japanese>[ICON_BULLET]&#34542;&#26063;&#12398;&#37117;&#24066;&#12398;&#27096;&#23376;&#12434;&#35211;&#12425;&#12428;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BARBARIAN_UNITS_JOIN</Tag>
+		<English>[ICON_BULLET]Barbarians in your territory join you at the start of your turn</English>
+		<French>[ICON_BULLET]Barbarians in your territory join you at the start of your turn</French>
+		<German>[ICON_BULLET]Barbarians in your territory join you at the start of your turn</German>
+		<Italian>[ICON_BULLET]Barbarians in your territory join you at the start of your turn</Italian>
+		<Spanish>[ICON_BULLET]Barbarians in your territory join you at the start of your turn</Spanish>
+		<Japanese>[ICON_BULLET]&#38936;&#22303;&#20869;&#12398;&#34542;&#26063;&#12399;&#12289;&#12479;&#12540;&#12531;&#12398;&#22987;&#12417;&#12395;&#37197;&#19979;&#12395;&#12394;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BARBARIAN_GATHER_RANGE</Tag>
+		<English>[ICON_BULLET]Barbarians with nothing to raid come to your cities within %d1 tiles</English>
+		<French>[ICON_BULLET]Barbarians with nothing to raid come to your cities within %d1 tiles</French>
+		<German>[ICON_BULLET]Barbarians with nothing to raid come to your cities within %d1 tiles</German>
+		<Italian>[ICON_BULLET]Barbarians with nothing to raid come to your cities within %d1 tiles</Italian>
+		<Spanish>[ICON_BULLET]Barbarians with nothing to raid come to your cities within %d1 tiles</Spanish>
+		<Japanese>[ICON_BULLET]&#35186;&#12358;&#30456;&#25163;&#12364;&#36817;&#12367;&#12395;&#12356;&#12394;&#12356;&#34542;&#26063;&#12399;&#12289;%d1&#12510;&#12473;&#20197;&#20869;&#12398;&#37117;&#24066;&#12395;&#23492;&#12387;&#12390;&#12367;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BARBARIAN_SHARE_MILITARY_TECH</Tag>
+		<English>[ICON_BULLET]The barbarians learn your military technologies</English>
+		<French>[ICON_BULLET]The barbarians learn your military technologies</French>
+		<German>[ICON_BULLET]The barbarians learn your military technologies</German>
+		<Italian>[ICON_BULLET]The barbarians learn your military technologies</Italian>
+		<Spanish>[ICON_BULLET]The barbarians learn your military technologies</Spanish>
+		<Japanese>[ICON_BULLET]&#34542;&#26063;&#12364;&#36557;&#20107;&#25216;&#34899;&#12434;&#35226;&#12360;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BARBARIAN_TRADE</Tag>
+		<English>[ICON_BULLET]Trade routes with the barbarian cities</English>
+		<French>[ICON_BULLET]Trade routes with the barbarian cities</French>
+		<German>[ICON_BULLET]Trade routes with the barbarian cities</German>
+		<Italian>[ICON_BULLET]Trade routes with the barbarian cities</Italian>
+		<Spanish>[ICON_BULLET]Trade routes with the barbarian cities</Spanish>
+		<Japanese>[ICON_BULLET]&#34542;&#26063;&#12398;&#37117;&#24066;&#12392;&#20132;&#26131;&#36335;&#12364;&#12391;&#12365;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BARBARIAN_USE_BONUSES</Tag>
+		<English>[ICON_BULLET]Uses the resources of the connected barbarian cities</English>
+		<French>[ICON_BULLET]Uses the resources of the connected barbarian cities</French>
+		<German>[ICON_BULLET]Uses the resources of the connected barbarian cities</German>
+		<Italian>[ICON_BULLET]Uses the resources of the connected barbarian cities</Italian>
+		<Spanish>[ICON_BULLET]Uses the resources of the connected barbarian cities</Spanish>
+		<Japanese>[ICON_BULLET]&#12388;&#12394;&#12364;&#12427;&#34542;&#26063;&#12398;&#37117;&#24066;&#12398;&#36039;&#28304;&#12434;&#20351;&#12360;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BARBARIAN_SPAWN_IN_SIGHT</Tag>
+		<English>[ICON_BULLET]Barbarians can appear in your sight</English>
+		<French>[ICON_BULLET]Barbarians can appear in your sight</French>
+		<German>[ICON_BULLET]Barbarians can appear in your sight</German>
+		<Italian>[ICON_BULLET]Barbarians can appear in your sight</Italian>
+		<Spanish>[ICON_BULLET]Barbarians can appear in your sight</Spanish>
+		<Japanese>[ICON_BULLET]&#33258;&#20998;&#12398;&#35222;&#30028;&#12398;&#20013;&#12395;&#12418;&#34542;&#26063;&#12364;&#29694;&#12428;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_UNIT_SUPPLY</Tag>
+		<English>[ICON_BULLET]%D1_Percent%% unit supply cost</English>
+		<French>[ICON_BULLET]%D1_Percent%% unit supply cost</French>
+		<German>[ICON_BULLET]%D1_Percent%% unit supply cost</German>
+		<Italian>[ICON_BULLET]%D1_Percent%% unit supply cost</Italian>
+		<Spanish>[ICON_BULLET]%D1_Percent%% unit supply cost</Spanish>
+		<Japanese>[ICON_BULLET]&#12518;&#12491;&#12483;&#12488;&#35036;&#32102;&#36027;%D1_Percent%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_UNIT_UPKEEP</Tag>
+		<English>[ICON_BULLET]%D1_Percent%% unit cost</English>
+		<French>[ICON_BULLET]%D1_Percent%% unit cost</French>
+		<German>[ICON_BULLET]%D1_Percent%% unit cost</German>
+		<Italian>[ICON_BULLET]%D1_Percent%% unit cost</Italian>
+		<Spanish>[ICON_BULLET]%D1_Percent%% unit cost</Spanish>
+		<Japanese>[ICON_BULLET]&#12518;&#12491;&#12483;&#12488;&#36027;%D1_Percent%%</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_YIELD_CHANGE_PER_ERA</Tag>
 		<English>[ICON_BULLET]%D1_Change%F2_Icon for each era after the first from[SPACE]</English>
 		<French>[ICON_BULLET]%D1_Change%F2_Icon for each era after the first from[SPACE]</French>

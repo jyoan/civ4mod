@@ -610,7 +610,8 @@ CvPlot* CvMap::syncRandPlot(int iFlags, int iArea, int iMinUnitDistance, int iTi
 
 							if (pLoopPlot != NULL)
 							{
-								if (pLoopPlot->isUnit())
+								// Barbarian/bSpawnInSight (added by this mod): the units of those teams do not keep barbarians away
+								if ((iFlags & RANDPLOT_BARBARIAN_SPAWN) ? pLoopPlot->isSpawnBlockingUnit() : pLoopPlot->isUnit())
 								{
 									bValid = false;
 								}
@@ -691,6 +692,19 @@ CvPlot* CvMap::syncRandPlot(int iFlags, int iArea, int iMinUnitDistance, int iTi
 				if (iFlags & RANDPLOT_NOT_CITY)
 				{
 					if (pTestPlot->isCity())
+					{
+						bValid = false;
+					}
+				}
+			}
+
+			if (bValid)
+			{
+				// Barbarian/bSpawnInSight (added by this mod): in the sight of those teams too, but not on a unit nor in a city of
+				// theirs or of the other civilizations
+				if (iFlags & RANDPLOT_BARBARIAN_SPAWN)
+				{
+					if (pTestPlot->isUnit() || (pTestPlot->isCity() && pTestPlot->getPlotCity()->getOwnerINLINE() != BARBARIAN_PLAYER) || pTestPlot->isVisibleToSpawnBlockingTeam())
 					{
 						bValid = false;
 					}

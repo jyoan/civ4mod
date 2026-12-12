@@ -758,6 +758,24 @@ void CvGameTextMgr::parseTraitTerritoryEffects(CvWStringBuffer& szHelpString, Tr
 	// bBarbarianVision (added by this mod)
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_VISION", kTrait.isBarbarianVision());
 
+	// Barbarian/bPermanentAlliance, bNoAIBonus, bNoCityFlip, bHeal (added by this mod)
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_PERMANENT_ALLIANCE", kTrait.isBarbarianPermanentAlliance());
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_NO_AI_BONUS", kTrait.isBarbarianNoAIBonus());
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_NO_CITY_FLIP", kTrait.isBarbarianNoCityFlip());
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_HEAL", kTrait.isBarbarianHeal());
+	// Barbarian/bHandOverCities, bCityView (added by this mod)
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_HAND_OVER_CITIES", kTrait.isBarbarianHandOverCities());
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_CITY_VIEW", kTrait.isBarbarianCityView());
+	// Barbarian/bUnitsJoin, iGatherRange (added by this mod)
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_UNITS_JOIN", kTrait.isBarbarianUnitsJoin());
+	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_GATHER_RANGE", kTrait.getBarbarianGatherRange());
+	// Barbarian/bShareMilitaryTech, bTrade, bUseBonuses (added by this mod)
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_SHARE_MILITARY_TECH", kTrait.isBarbarianShareMilitaryTech());
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_TRADE", kTrait.isBarbarianTrade());
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_USE_BONUSES", kTrait.isBarbarianUseBonuses());
+	// Barbarian/bSpawnInSight (added by this mod)
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_SPAWN_IN_SIGHT", kTrait.isBarbarianSpawnInSight());
+
 	// PassableTerrainsInBorders / PassableFeaturesInBorders and FeatureHealChanges (added by this mod)
 	{
 		CvWString szNames;
@@ -1762,6 +1780,10 @@ void CvGameTextMgr::parseTraitCounterpartEffects(CvWStringBuffer& szHelpString, 
 	{
 		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_CIVIC_MILITARY_SUPPORT_COSTS", kTrait.getGoldPerMilitaryUnit(), GC.getCommerceInfo(COMMERCE_GOLD).getChar()));
 	}
+
+	// iUnitUpkeepModifier and iUnitSupplyModifier (added by this mod)
+	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_UNIT_UPKEEP", kTrait.getUnitUpkeepModifier());
+	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_UNIT_SUPPLY", kTrait.getUnitSupplyModifier());
 
 	if (kTrait.getCorporationMaintenanceModifier() != 0)
 	{

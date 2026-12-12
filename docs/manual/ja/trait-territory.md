@@ -250,19 +250,43 @@
 
 ### TraitInfo/Barbarian
 
-2 つのタグを持つノード。どちらも、チームの生きているプレイヤーの誰かが志向を持てば、チーム全体に効く。
+14 個のタグを持つノード。`bNoAIBonus`・`bNoCityFlip` は、生きているプレイヤーの誰かが志向を持てば世界全体に効く。ほかは、チームの誰かが持てばチーム全体に効く。
 
 | タグ | 値 | 意味 |
 |---|---|---|
 | `bAlly` | 真偽 | 蛮族と平和（FFH2 と同じ名前）。ゲーム開始時は蛮族が宣戦しない。ゲームの途中で志向を得ると蛮族と和平し、失うと蛮族が宣戦する。チームと蛮族は、お互いの領土に入れる。動物も蛮族なので攻撃してこない（動物は本体どおり持ち主のある土地に入らない）。平和なので、蛮族の都市やユニットを攻撃できない。ゲームの途中で生まれた植民地などの新しいプレイヤーは、本体の扱いのまま。 |
 | `bVision` | 真偽 | 蛮族の視界を共有する。蛮族のユニット（動物も）と都市が見ているタイルが見える（見えないユニットは見えない）。本体の「視界を盗む」仕組み（拡張版のスパイの「計画を盗む」の効果）を使う。志向を得たときにすぐ反映され、維持され、失うと止まる（スパイが蛮族の都市から計画を盗んだ分の視界も消える）。プレイヤーが死んで志向がなくなった場合などは、2 ターン以内に切れる。 |
+| `bPermanentAlliance` | 真偽 | `bAlly` と一緒に使う。どちらからも宣戦できない（属国・防衛協定・イベント・Python からの戦争も起きない）。 |
+| `bNoAIBonus` | 真偽 | 蛮族と戦う AI の戦闘ボーナス（全難易度で +25%）をなくす。動物に対する補正は本体のまま。必勝の回数は変わらない。 |
+| `bNoCityFlip` | 真偽 | 蛮族の都市が文化で反乱・寝返りをしない（持ち主自身の文化でも取り込めない）。 |
+| `bHeal` | 真偽 | 蛮族と平和な間、蛮族の領土と都市で、自国と同じように回復する。 |
+| `bHandOverCities` | 真偽 | `bAlly` と一緒に使う。占領した時に、都市を蛮族に引き渡せる（守備の蛮族が置かれる）。AI は、破壊を選ぶはずの都市を引き渡す。 |
+| `bCityView` | 真偽 | 発見した蛮族の都市の画面を開ける（閲覧のみ）。 |
+| `bUnitsJoin` | 真偽 | `bAlly` と一緒に使う。自分の領土にいる蛮族のユニット（動物を除く）が、ターンの始めに配下になる。 |
+| `iGatherRange` | 整数 | `bAlly` と一緒に使う。襲う相手が近くにいない蛮族が、この距離以内の都市に寄ってくる。 |
+| `bShareMilitaryTech` | 真偽 | `bAlly` と一緒に使う。自分の軍事技術（戦闘ユニットの前提の技術と、その資源を使うための技術）を、ターンの始めに蛮族が覚える。 |
+| `bTrade` | 真偽 | `bAlly` と一緒に使う。道・川・海岸でつながる蛮族の都市と交易路を組める（外国交易路なしでは組めない）。 |
+| `bUseBonuses` | 真偽 | `bAlly` と一緒に使う。首都につながる蛮族の都市の、蛮族の領土にある働けるタイルの資源を使える（改善は要らない）。 |
+| `bSpawnInSight` | 真偽 | `bAlly` と一緒に使う。自分の視界（領土を含む）とユニットの近くにも、蛮族のユニットが現れる。 |
 
-- Python: `CyTeam.isBarbarianAlly()`、`CvTraitInfo.isBarbarianVision()`、`CyTeam.isBarbarianVision()`。
+- Python: `CyTeam.isBarbarianAlly()`、`CvTraitInfo.isBarbarianVision()`、`CyTeam.isBarbarianVision()`、`CvTraitInfo.isBarbarianPermanentAlliance()`・`isBarbarianNoAIBonus()`・`isBarbarianNoCityFlip()`・`isBarbarianHeal()`・`isBarbarianHandOverCities()`・`isBarbarianCityView()`・`isBarbarianUnitsJoin()`・`getBarbarianGatherRange()`・`isBarbarianShareMilitaryTech()`・`isBarbarianTrade()`・`isBarbarianUseBonuses()`・`isBarbarianSpawnInSight()`、`CyCity.getRevoltTestProbability(ePlayer)`。
 
 ```xml
 <Barbarian>
 	<bAlly>1</bAlly>
 	<bVision>1</bVision>
+	<bPermanentAlliance>1</bPermanentAlliance>
+	<bNoAIBonus>1</bNoAIBonus>
+	<bNoCityFlip>1</bNoCityFlip>
+	<bHeal>1</bHeal>
+	<bHandOverCities>1</bHandOverCities>
+	<bCityView>1</bCityView>
+	<bUnitsJoin>1</bUnitsJoin>
+	<iGatherRange>8</iGatherRange>
+	<bShareMilitaryTech>1</bShareMilitaryTech>
+	<bTrade>1</bTrade>
+	<bUseBonuses>1</bUseBonuses>
+	<bSpawnInSight>1</bSpawnInSight>
 </Barbarian>
 ```
 

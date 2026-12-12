@@ -5282,6 +5282,40 @@ CvUnit* CvUnit::lendLease(PlayerTypes eTarget)
 	return pNewUnit;
 }
 
+// A unit of the barbarians becomes a unit of eNewOwner (Barbarian/bUnitsJoin of the traits, added by this mod): the same
+// type on the same plot, with its experience, promotions and damage, and the default unit AI of the type. It has the free
+// promotions of the new owner too. Returns the new unit; this one is gone
+CvUnit* CvUnit::joinPlayer(PlayerTypes eNewOwner)
+{
+	std::vector<bool> abFreePromotion;
+	CvUnit* pNewUnit;
+	int iI;
+
+	s_bReplacingUnit = true;	// no PyOnCreated / PyOnDeath
+	pNewUnit = GET_PLAYER(eNewOwner).initUnit(getUnitType(), getX_INLINE(), getY_INLINE(), ((UnitAITypes)(m_pUnitInfo->getDefaultUnitAIType())));
+	if (pNewUnit != NULL)
+	{
+		// The free promotions of the new owner, which convert takes away
+		for (iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+		{
+			abFreePromotion.push_back(pNewUnit->isHasPromotion((PromotionTypes)iI));
+		}
+
+		pNewUnit->convert(this);
+
+		for (iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+		{
+			if (abFreePromotion[iI])
+			{
+				pNewUnit->setHasPromotion(((PromotionTypes)iI), true);
+			}
+		}
+	}
+	s_bReplacingUnit = false;
+
+	return pNewUnit;
+}
+
 
 bool CvUnit::canLoadUnit(const CvUnit* pUnit, const CvPlot* pPlot) const
 {
@@ -5754,9 +5788,12 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 
 	iTotalHeal = 0;
 
+	// bHeal of the traits (added by this mod): the barbarian lands and cities count as friendly
+	bool bFriendly = GET_TEAM(getTeam()).isFriendlyTerritory(pPlot->getTeam()) || (pPlot->getTeam() == BARBARIAN_TEAM && GET_TEAM(getTeam()).isBarbarianHeal());
+
 	if (pPlot->isCity(true, getTeam()))
 	{
-		iTotalHeal += GC.getDefineINT("CITY_HEAL_RATE") + (GET_TEAM(getTeam()).isFriendlyTerritory(pPlot->getTeam()) ? getExtraFriendlyHeal() : getExtraNeutralHeal());
+		iTotalHeal += GC.getDefineINT("CITY_HEAL_RATE") + (bFriendly ? getExtraFriendlyHeal() : getExtraNeutralHeal());
 		if (pCity && !pCity->isOccupation())
 		{
 			iTotalHeal += pCity->getHealRate();
@@ -5764,7 +5801,7 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 	}
 	else
 	{
-		if (!GET_TEAM(getTeam()).isFriendlyTerritory(pPlot->getTeam()))
+		if (!bFriendly)
 		{
 			if (isEnemy(pPlot->getTeam(), pPlot))
 			{
@@ -10258,7 +10295,8 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 					pCombatDetails->iBarbarianCombatModifierTB = iExtraModifier;
 				}
 			}
-			else
+			// bNoAIBonus of the traits (added by this mod): not against the animals
+			else if (isAnimal() || !GC.getGameINLINE().hasPlayerTraitFlag(&CvTraitInfo::isBarbarianNoAIBonus))
 			{
 				iExtraModifier = GC.getHandicapInfo(GET_PLAYER(pAttacker->getOwnerINLINE()).getAIHandicapType()).getAIBarbarianCombatModifier();
 				iModifier += iExtraModifier;
@@ -10280,7 +10318,8 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 					pCombatDetails->iBarbarianCombatModifierAB = iExtraModifier;
 				}
 			}
-			else
+			// bNoAIBonus of the traits (added by this mod): not against the animals
+			else if (pAttacker->isAnimal() || !GC.getGameINLINE().hasPlayerTraitFlag(&CvTraitInfo::isBarbarianNoAIBonus))
 			{
 				iExtraModifier = -GC.getHandicapInfo(GET_PLAYER(getOwnerINLINE()).getAIHandicapType()).getAIBarbarianCombatModifier();
 				iModifier += iExtraModifier;

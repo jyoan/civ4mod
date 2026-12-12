@@ -5262,6 +5262,18 @@ public:
 	bool isInlandCanals() const;					// Exposed to Python
 	bool isBarbarianAlly() const;				// Exposed to Python
 	bool isBarbarianVision() const;				// Exposed to Python (added by this mod)
+	bool isBarbarianPermanentAlliance() const;	// Exposed to Python (added by this mod)
+	bool isBarbarianNoAIBonus() const;			// Exposed to Python (added by this mod)
+	bool isBarbarianNoCityFlip() const;			// Exposed to Python (added by this mod)
+	bool isBarbarianHeal() const;				// Exposed to Python (added by this mod)
+	bool isBarbarianHandOverCities() const;		// Exposed to Python (added by this mod)
+	bool isBarbarianCityView() const;			// Exposed to Python (added by this mod)
+	bool isBarbarianUnitsJoin() const;			// Exposed to Python (added by this mod)
+	int getBarbarianGatherRange() const;		// Exposed to Python (added by this mod)
+	bool isBarbarianShareMilitaryTech() const;	// Exposed to Python (added by this mod)
+	bool isBarbarianTrade() const;				// Exposed to Python (added by this mod)
+	bool isBarbarianUseBonuses() const;			// Exposed to Python (added by this mod)
+	bool isBarbarianSpawnInSight() const;		// Exposed to Python (added by this mod)
 	bool isPassableTerrainInBorders(int iTerrain) const;	// Exposed to Python (added by this mod)
 	bool isPassableFeatureInBorders(int iFeature) const;	// Exposed to Python (added by this mod)
 	int getFeatureHealChange(int iFeature) const;			// Exposed to Python (added by this mod)
@@ -5503,6 +5515,8 @@ public:
 	int getFreeMilitaryUnitsPopulationPercent() const;	// Exposed to Python (added by this mod)
 	int getGoldPerUnit() const;	// Exposed to Python (added by this mod)
 	int getGoldPerMilitaryUnit() const;	// Exposed to Python (added by this mod)
+	int getUnitUpkeepModifier() const;	// Exposed to Python (added by this mod)
+	int getUnitSupplyModifier() const;	// Exposed to Python (added by this mod)
 	int getCorporationMaintenanceModifier() const;	// Exposed to Python (added by this mod)
 	int getMaintenanceModifier() const;	// Exposed to Python (added by this mod)
 	int getMaxConscript() const;	// Exposed to Python (added by this mod)
@@ -5720,6 +5734,18 @@ protected:
 	bool m_bInlandCanals;
 	bool m_bBarbarianAlly;
 	bool m_bBarbarianVision;
+	bool m_bBarbarianPermanentAlliance;	// added by this mod
+	bool m_bBarbarianNoAIBonus;		// added by this mod
+	bool m_bBarbarianNoCityFlip;		// added by this mod
+	bool m_bBarbarianHeal;			// added by this mod
+	bool m_bBarbarianHandOverCities;	// added by this mod
+	bool m_bBarbarianCityView;		// added by this mod
+	bool m_bBarbarianUnitsJoin;		// added by this mod
+	int m_iBarbarianGatherRange;	// added by this mod
+	bool m_bBarbarianShareMilitaryTech;	// added by this mod
+	bool m_bBarbarianTrade;			// added by this mod
+	bool m_bBarbarianUseBonuses;	// added by this mod
+	bool m_bBarbarianSpawnInSight;	// added by this mod
 	std::vector<int> m_aiPassableTerrainsInBorders;
 	std::vector<int> m_aiPassableFeaturesInBorders;
 	std::vector<int> m_aiFeatureHealChange;		// [feature], empty when not set
@@ -5940,6 +5966,8 @@ protected:
 	int m_iFreeMilitaryUnitsPopulationPercent;	// added by this mod
 	int m_iGoldPerUnit;	// added by this mod
 	int m_iGoldPerMilitaryUnit;	// added by this mod
+	int m_iUnitUpkeepModifier;	// added by this mod
+	int m_iUnitSupplyModifier;	// added by this mod
 	int m_iCorporationMaintenanceModifier;	// added by this mod
 	int m_iMaintenanceModifier;	// added by this mod
 	int m_iMaxConscript;	// added by this mod

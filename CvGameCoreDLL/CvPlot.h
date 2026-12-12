@@ -184,6 +184,9 @@ public:
 	DllExport bool isVisible(TeamTypes eTeam, bool bDebug) const;																			// Exposed to Python
 	DllExport bool isActiveVisible(bool bDebug) const;																								// Exposed to Python
 	bool isVisibleToCivTeam() const;																																	// Exposed to Python
+	// Barbarian/bSpawnInSight of the traits (added by this mod): what keeps barbarians from appearing
+	bool isVisibleToSpawnBlockingTeam() const;
+	bool isSpawnBlockingUnit() const;
 	bool isVisibleToWatchingHuman() const;																														// Exposed to Python
 	bool isAdjacentVisible(TeamTypes eTeam, bool bDebug) const;																				// Exposed to Python
 	bool isAdjacentNonvisible(TeamTypes eTeam) const;																				// Exposed to Python

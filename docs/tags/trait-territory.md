@@ -91,6 +91,106 @@
 - 説明文 `TXT_KEY_TRAIT_BARBARIAN_VISION`。
 - Python は `CvTraitInfo.isBarbarianVision()`、`CyTeam.isBarbarianVision()`
 
+## `TraitInfo/Barbarian/bPermanentAlliance`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 蛮族と永久同盟（2026-12-12。ヴァンダルの案）。`Barbarian/bAlly` と一緒に使う（同盟していないと効かない）。
+- チームの誰かが持てば、そのチームと蛮族はどちらからも宣戦できない（`CvTeam::isPermanentBarbarianPeace`）。
+  - `canDeclareWar` が偽になるので、蛮族のユニットや都市に向かって移動しても宣戦の確認は出ない。
+  - `declareWar` も何もしないので、属国・防衛協定・チームの合流・イベント・Python からの戦争も起きない。
+- 志向を失うと解ける（`bAlly` を失えば、蛮族が宣戦する）。
+- 説明文 `TXT_KEY_TRAIT_BARBARIAN_PERMANENT_ALLIANCE`。Python は `CvTraitInfo.isBarbarianPermanentAlliance()`。
+
+## `TraitInfo/Barbarian/bNoAIBonus`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 蛮族と戦う AI の戦闘ボーナス（`HandicapInfo` の `iAIBarbarianBonus`。どの難易度も +25%）をなくす（2026-12-12）。
+- **世界全体に効く**: 生きているプレイヤーの誰かがこの志向を持てば、すべての AI に効く（`CvGame::hasPlayerTraitFlag`。セーブしない）。
+- 人間の難易度の補正と、蛮族に対する必勝の回数（`iFreeWinsVsBarbs`）は変えない。
+- 動物に対しては本体のまま（AI は動物にも蛮族のボーナスと動物のボーナスの両方を持つ）。
+- 説明文 `TXT_KEY_TRAIT_BARBARIAN_NO_AI_BONUS`。Python は `CvTraitInfo.isBarbarianNoAIBonus()`。
+
+## `TraitInfo/Barbarian/bNoCityFlip`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 蛮族の都市が文化で反乱・寝返りをしない（2026-12-12）。BtS では、蛮族の都市は他国の文化が優勢になると、警告の反乱も守備の判定もなしで寝返り、守備の蛮族は消える。
+- **世界全体に効く**: 生きているプレイヤーの誰かが持てば、すべての蛮族の都市が寝返らない（`CvCity::getRevoltTestProbability` が 0）。持ち主自身の文化でも取り込めない。
+- タイルの文化による国境の変化は本体のまま。
+- 説明文 `TXT_KEY_TRAIT_BARBARIAN_NO_CITY_FLIP`。Python は `CvTraitInfo.isBarbarianNoCityFlip()`、反乱の判定の確率は `CyCity.getRevoltTestProbability(ePlayer)`。
+
+## `TraitInfo/Barbarian/bHeal`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 蛮族の領土と都市で、自国と同じように回復する（2026-12-12）。
+- チームの誰かが持てば、チーム全体に効く。蛮族と戦争していない間だけ（`CvTeam::isBarbarianHeal`）。
+- 回復量は自国の領土の値（`FRIENDLY_HEAL_RATE` 15、昇進の自国での回復、資源の `iHealChange`）。同じ同盟だけでタグがないと、中立の値（10）。
+- 説明文 `TXT_KEY_TRAIT_BARBARIAN_HEAL`。Python は `CvTraitInfo.isBarbarianHeal()`。
+
+## `TraitInfo/Barbarian/bHandOverCities`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 占領した都市を蛮族に引き渡せる（2026-12-12。ヴァンダルの案）。`Barbarian/bAlly` と一緒に使う（同盟していて、戦争していない間だけ。`CvTeam::isBarbarianHandOver`）。チームの誰かが持てば、チーム全体に効く。
+- 占領した時のポップアップに「蛮族に引き渡す」が出る（都市の破壊が選べないときもポップアップが開く）。占領した時だけで、あとからは引き渡せない。自動で破壊される都市（人口が 1 を超えたことのない都市など）は本体どおり破壊される（`Conquest/bNoAutoRaze` を持てば自動で破壊されないので、引き渡せる）。破壊の条件（都市の破壊なしのオプション、自分の文化の割合）とは別なので、破壊を選べない都市も引き渡せる。
+- AI は、破壊を選ぶはずの都市を引き渡す（`CvPlayerAI::AI_conquerCity`）。
+- 引き渡した都市は、贈与と同じ形で蛮族に移る（建物は残る。反乱の残りターンは引き継ぐ。周囲 1 マスの自分の文化は消える）。難易度の `iBarbarianDefenders` の数の守備兵が置かれる（蛮族が建てた都市と同じ）。
+- 処理は `CvCity::doTask` の `TASK_GIFT` に蛮族を指定 → `CvPlayer::handOverToBarbarians`。
+- 説明文 `TXT_KEY_TRAIT_BARBARIAN_HAND_OVER_CITIES`、ボタン `TXT_KEY_POPUP_HAND_OVER_CITY_TO_BARBARIANS`、メッセージ `TXT_KEY_MISC_CITY_HANDED_TO_BARBARIANS`。Python は `CvTraitInfo.isBarbarianHandOverCities()`。
+
+## `TraitInfo/Barbarian/bCityView`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 蛮族の都市の画面を開ける（閲覧のみ。2026-12-12）。
+- チームの誰かが持てば、発見した蛮族の都市をダブルクリックして開ける（`CvCity::canBeSelected`）。スパイの「都市の調査」と同じ画面で、操作はできない。
+- 地図の都市の表示にも、生産などの表示が出る。
+- 説明文 `TXT_KEY_TRAIT_BARBARIAN_CITY_VIEW`。Python は `CvTraitInfo.isBarbarianCityView()`。
+
+## `TraitInfo/Barbarian/bUnitsJoin`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 領土に入った蛮族が、自分のターンの始めに配下になる（2026-12-12。ヴァンダルの案）。`Barbarian/bAlly` と一緒に使う（同盟していて、戦争していない間だけ。`CvTeam::isBarbarianUnitsJoin`）。チームの誰かが持てば、チームの全員がそれぞれ自分の領土で配下にする。
+- 対象は、自分が持ち主のタイルにいる蛮族のユニット。動物と、輸送中・輸送しているユニットは除く。
+- 同じ種類のユニットが同じタイルに作り直される（`CvUnit::joinPlayer`）。経験値・昇進・損傷を引き継ぎ、自分の無料昇進（志向など）も付く。UnitAI はユニットの既定。そのターンから行動できる（回復はしない）。
+- 処理は `CvPlayer::doTurn` → `CvPlayer::doBarbarianUnitsJoin`。
+- 説明文 `TXT_KEY_TRAIT_BARBARIAN_UNITS_JOIN`、メッセージ `TXT_KEY_MISC_BARBARIAN_JOINED`。Python は `CvTraitInfo.isBarbarianUnitsJoin()`。
+
+## `TraitInfo/Barbarian/iGatherRange`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 襲う相手が近くにいない蛮族が、この距離（マス。斜めも 1）以内の都市に寄ってくる（2026-12-12）。`Barbarian/bAlly` と一緒に使う。チームの値は、プレイヤーごとの合計の最大（`CvTeam::getBarbarianGatherRange`）。
+- 蛮族の AI（`CvUnitAI::AI_barbGather`）: 近くの攻撃・略奪と、蛮族の都市の守りのほうが先。遠くの敵都市を狙う行動と徘徊よりは、寄ってくるほうが先。陸のユニットは同じ大陸の都市へ、船は都市の隣の水のタイルへ向かう。1 ターン分ずつ動く。
+- 寄ってきた蛮族は、領土に入れば `bUnitsJoin` で配下になる（`bUnitsJoin` がなければ、都市のまわりにとどまる）。
+- 万里の長城があるなど、道がない都市は対象にしない。
+- 説明文 `TXT_KEY_TRAIT_BARBARIAN_GATHER_RANGE`。Python は `CvTraitInfo.getBarbarianGatherRange()`。
+
+## `TraitInfo/Barbarian/bShareMilitaryTech`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 蛮族と平和な間、自分のチームが持つ軍事技術を、ターンの始めに蛮族が覚える（2026-12-12。`CvPlayer::doBarbarianTechShare`）。蛮族の技術は世界中の蛮族に共通。
+- 軍事技術: 蛮族の文明の、建造できる戦闘ユニット（陸・海・空。核と動物を除く）の前提の技術と、その前提の資源を見つける・使うための技術（`TechReveal`・`TechCityTrade`）。`bDisable` の技術は除く。
+- 覚えた技術はメッセージ `TXT_KEY_MISC_BARBARIAN_LEARNED_TECH` で知らせる。説明文 `TXT_KEY_TRAIT_BARBARIAN_SHARE_MILITARY_TECH`。Python は `CvTraitInfo.isBarbarianShareMilitaryTech()`。
+
+## `TraitInfo/Barbarian/bTrade`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 蛮族と平和な間、交易網（道・川・海岸）でつながる蛮族の都市と交易路を組める（2026-12-12。`CvPlayer::canHaveTradeRoutesWith`）。外国との交易なので、外国交易路なし（重商主義など）では組めない。蛮族の側は交易路を組まない。
+- 説明文 `TXT_KEY_TRAIT_BARBARIAN_TRADE`。Python は `CvTraitInfo.isBarbarianTrade()`。
+
+## `TraitInfo/Barbarian/bUseBonuses`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 首都の交易網につながる蛮族の都市の、働けるタイルのうち蛮族の領土にある資源を使える（2026-12-12）。改善も道も要らない。その資源を使う技術は要る。
+- ターンの始めに数えて（`CvPlayer::updateBarbarianBonuses`）、輸入した資源と同じように首都の交易網に足す（`CvPlot::updatePlotGroupBonus`）。志向の `FreeBonuses` と同じく、ほかの文明への輸出にも使える。セーブする（`CvPlayer` の `uiFlag` 28）。
+- 説明文 `TXT_KEY_TRAIT_BARBARIAN_USE_BONUSES`。Python は `CvTraitInfo.isBarbarianUseBonuses()`。
+
+## `TraitInfo/Barbarian/bSpawnInSight`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 蛮族と平和な間、蛮族のユニットの出現が、このチームの視界とユニットに妨げられない（2026-12-12）。本体では、どの文明のチームにも見えていないタイルで、どのユニットからも `MIN_BARBARIAN_STARTING_DISTANCE`（2）より離れた所にだけ現れる（`CvGame::createBarbarianUnits`・`CvMap::syncRandPlot` の `RANDPLOT_BARBARIAN_SPAWN`）。
+- 自分の領土にも現れる（`bUnitsJoin` があれば、次の自分のターンの始めに配下になる）。ほかの文明に見えているタイル、ほかの文明のユニットの近く、ユニットのいるタイル、文明の都市には現れない。
+- `bVision` で共有する蛮族の視界も、本体の扱いでは出現を妨げる。このタグはそれもなくす。
+- 現れる数は変わらない。蛮族の都市と動物の出現は本体のまま。
+- 説明文 `TXT_KEY_TRAIT_BARBARIAN_SPAWN_IN_SIGHT`。Python は `CvTraitInfo.isBarbarianSpawnInSight()`。
+
 ## `TraitInfo/Borders/PassableTerrains`、`Borders/PassableFeatures`
 
 - ファイル: `CIV4TraitInfos.xml`

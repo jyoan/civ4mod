@@ -1362,6 +1362,9 @@
 					<bFreeTech>1</bFreeTech>
 				</FreeTech>
 			</FreeTechs>
+			<BuildingEffects>
+				<iAnarchyModifier>-100</iAnarchyModifier>
+			</BuildingEffects>
 			<iDenounceAttitudeChange>-2</iDenounceAttitudeChange>
 			<TraitGain>
 				<RandomBasic>
@@ -1980,6 +1983,46 @@
 			<ShortDescription>TXT_KEY_TRAIT_TEST_UPGRADE_SHORT</ShortDescription>
 			<bUpgradeKeepMoves>1</bUpgradeKeepMoves>
 			<bUpgradeWithoutMoves>1</bUpgradeWithoutMoves>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_BARBARIAN_PACT</Type>
+			<Description>TXT_KEY_TRAIT_TEST_BARBARIAN_PACT</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_BARBARIAN_PACT_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_TEST_BARBARIAN_PACT_HELP</Help>
+			<Barbarian>
+				<bAlly>1</bAlly>
+				<bVision>1</bVision>
+				<bPermanentAlliance>1</bPermanentAlliance>
+				<bNoAIBonus>1</bNoAIBonus>
+				<bNoCityFlip>1</bNoCityFlip>
+				<bHeal>1</bHeal>
+				<bHandOverCities>1</bHandOverCities>
+				<bCityView>1</bCityView>
+				<bUnitsJoin>1</bUnitsJoin>
+				<iGatherRange>8</iGatherRange>
+				<bShareMilitaryTech>1</bShareMilitaryTech>
+				<bTrade>1</bTrade>
+				<bUseBonuses>1</bUseBonuses>
+				<bSpawnInSight>1</bSpawnInSight>
+			</Barbarian>
+			<PyOnBeginTurn>barbarianTribute(pPlayer, 7)</PyOnBeginTurn>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_BARBARIAN_PEACE</Type>
+			<Description>TXT_KEY_TRAIT_TEST_BARBARIAN_PEACE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_BARBARIAN_PEACE_SHORT</ShortDescription>
+			<Barbarian>
+				<bAlly>1</bAlly>
+				<bVision>1</bVision>
+			</Barbarian>
+			<PyOnBeginTurn>testBarbarianPact(pPlayer)</PyOnBeginTurn>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_UNIT_UPKEEP</Type>
+			<Description>TXT_KEY_TRAIT_TEST_UNIT_UPKEEP</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_UNIT_UPKEEP_SHORT</ShortDescription>
+			<iUnitUpkeepModifier>-50</iUnitUpkeepModifier>
+			<iUnitSupplyModifier>-100</iUnitSupplyModifier>
 		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>

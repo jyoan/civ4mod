@@ -1188,6 +1188,12 @@ bool CvTeam::canDeclareWar(TeamTypes eTeam) const
 		return false;
 	}
 
+	// bPermanentAlliance of the traits with the barbarians (added by this mod)
+	if (isPermanentBarbarianPeace(eTeam))
+	{
+		return false;
+	}
+
 	for (int i = 0; i < MAX_TEAMS; ++i)
 	{
 		if (i != eTeam && i != getID() && GET_TEAM(eTeam).isVassal((TeamTypes)i))
@@ -1241,6 +1247,13 @@ void CvTeam::declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan)
 
 	FAssertMsg(eTeam != NO_TEAM, "eTeam is not assigned a valid value");
 	FAssertMsg(eTeam != getID(), "eTeam is not expected to be equal with getID()");
+
+	// bPermanentAlliance of the traits with the barbarians (added by this mod): also the wars that come from elsewhere
+	// (vassals, defensive pacts, events, Python)
+	if (isPermanentBarbarianPeace(eTeam))
+	{
+		return;
+	}
 
 	if (!isAtWar(eTeam))
 	{
@@ -2967,6 +2980,82 @@ void CvTeam::updateBarbarianAlly()
 	{
 		GET_TEAM(BARBARIAN_TEAM).declareWar(getID(), false, NO_WARPLAN);
 	}
+}
+
+// bPermanentAlliance of the traits (added by this mod): an ally of the barbarians with such a trait
+bool CvTeam::isBarbarianPermanentAlliance() const
+{
+	return isBarbarianAlly() && hasPlayerTraitFlag(&CvTraitInfo::isBarbarianPermanentAlliance);
+}
+
+// One of the two is the barbarian team and the other has isBarbarianPermanentAlliance (added by this mod)
+bool CvTeam::isPermanentBarbarianPeace(TeamTypes eTeam) const
+{
+	if (isBarbarian())
+	{
+		return GET_TEAM(eTeam).isBarbarianPermanentAlliance();
+	}
+
+	return GET_TEAM(eTeam).isBarbarian() && isBarbarianPermanentAlliance();
+}
+
+// bHeal of the traits (added by this mod): only while at peace with the barbarians
+bool CvTeam::isBarbarianHeal() const
+{
+	if (isBarbarian() || isAtWar(BARBARIAN_TEAM))
+	{
+		return false;
+	}
+
+	return hasPlayerTraitFlag(&CvTraitInfo::isBarbarianHeal);
+}
+
+// bHandOverCities of the traits (added by this mod): an ally of the barbarians with such a trait
+bool CvTeam::isBarbarianHandOver() const
+{
+	return isBarbarianAlly() && !isAtWar(BARBARIAN_TEAM) && hasPlayerTraitFlag(&CvTraitInfo::isBarbarianHandOverCities);
+}
+
+// bCityView of the traits (added by this mod)
+bool CvTeam::isBarbarianCityView() const
+{
+	return !isBarbarian() && hasPlayerTraitFlag(&CvTraitInfo::isBarbarianCityView);
+}
+
+// bUnitsJoin of the traits (added by this mod): an ally of the barbarians with such a trait
+bool CvTeam::isBarbarianUnitsJoin() const
+{
+	return isBarbarianAlly() && !isAtWar(BARBARIAN_TEAM) && hasPlayerTraitFlag(&CvTraitInfo::isBarbarianUnitsJoin);
+}
+
+// bSpawnInSight of the traits (added by this mod): an ally of the barbarians with such a trait
+bool CvTeam::isBarbarianSpawnInSight() const
+{
+	return isBarbarianAlly() && !isAtWar(BARBARIAN_TEAM) && hasPlayerTraitFlag(&CvTraitInfo::isBarbarianSpawnInSight);
+}
+
+// Barbarian/iGatherRange of the traits (added by this mod): the largest of the players of the team, 0 if the team is not
+// an ally of the barbarians
+int CvTeam::getBarbarianGatherRange() const
+{
+	int iRange;
+	int iI;
+
+	if (!isBarbarianAlly() || isAtWar(BARBARIAN_TEAM))
+	{
+		return 0;
+	}
+
+	iRange = 0;
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
+		{
+			iRange = std::max(iRange, GET_PLAYER((PlayerTypes)iI).getBarbarianGatherRange());
+		}
+	}
+
+	return iRange;
 }
 
 // bBarbarianVision of the traits (added by this mod): a living player of the team has such a trait

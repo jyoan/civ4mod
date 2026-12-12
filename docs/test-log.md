@@ -336,3 +336,10 @@
 - 2026-12-12: 韓非子（大商人のモデル）のラクダが表示されないことを確認（`Assets/Art/Units/HanFeizi/` に複製したモデルで、ラクダのメッシュに非表示フラグ。`tools/copy_unit_art.py`）
 - 2026-12-12: 諸子百家の思想家 7 人の 3D モデルのテクスチャ（Codex 作成。`docs/graphics-list.md` の M）の見た目を確認（ユーザーの確認）。鄒衍・張儀が後の時代も古代の姿のままになることは、確かめたかは記録なし
 - 2026-12-12: フンの重騎兵（`UNIT_HUN_KNIGHT`）の 3D を Warlords のモンゴル騎馬剣士（`MountedSwordsman_Mongol`）に差し替えて確認（ユーザーの確認）
+- 2026-12-12: 志向の `Barbarian/bPermanentAlliance`・`bNoAIBonus`・`bNoCityFlip`・`bHeal` を、検証用社会制度（蛮族の平和）と（蛮族同盟）の切り替えで確認（手順は `docs/test-data.md` の `TRAIT_TEST_BARBARIAN_PACT`）。同盟のほうは蛮族へ宣戦できず確認も出ない、AI に攻撃される蛮族の戦士の戦闘力が 160 → 200、蛮族の都市の反乱の確率が 10 → 0、蛮族の領土で自国と同じ速さで回復する
+- 2026-12-12: 志向の `Barbarian/bHandOverCities`・`bCityView` を、検証用社会制度（蛮族同盟）で確認（手順は `docs/test-data.md` の `TRAIT_TEST_BARBARIAN_PACT`）。占領のポップアップから蛮族に引き渡せて守備の蛮族が置かれる、蛮族の都市の画面が開いて操作できない、蛮族の平和ではどちらもできない。AI の引き渡しは未確認
+- 2026-12-12: 志向の `Barbarian/bUnitsJoin`・`iGatherRange` を、検証用社会制度（蛮族同盟）で確認（手順は `docs/test-data.md` の `TRAIT_TEST_BARBARIAN_PACT`）。領土に置いた蛮族の戦士がターンの始めに配下になる、領土の外の蛮族が都市に寄ってきて配下になる、蛮族の平和ではどちらも起きない
+- 2026-12-12: 志向の `iUnitUpkeepModifier`（-50）を、検証用社会制度（維持費）で確認（手順は `docs/test-data.md` の `TRAIT_TEST_UNIT_UPKEEP`）。採用すると財務の画面のユニットの維持費と国外の補給費が減る。
+- 2026-12-12: 志向の `iUnitSupplyModifier`（-100。ユニット費の `iUnitUpkeepModifier` -50 と分けた）と、`TRAIT_TEST_AI` の無政府期間 -100%（`BuildingEffects/iAnarchyModifier`）を確認。「維持費」を採用すると無政府にならず、ユニット費が半分、ユニット補給費が 0 になり、次のターンにまた社会制度を変えられる。確認済みの検証用社会制度 14 個を削除した社会制度の画面も確認。
+- 2026-12-12: 志向の `Barbarian/bShareMilitaryTech`・`bTrade`・`bUseBonuses` と、共通関数 `barbarianTribute` を、検証用社会制度（蛮族同盟）で確認（手順は `docs/test-data.md` の `TRAIT_TEST_BARBARIAN_PACT`「連携の確認」）。蛮族が軍事技術を覚え、道でつながる蛮族の都市と交易路ができ、その資源が首都に入り、貢納が入る。
+- 2026-12-12: 志向の `Barbarian/bSpawnInSight` を、検証用社会制度（蛮族同盟）で確認（手順は `docs/test-data.md` の `TRAIT_TEST_BARBARIAN_PACT`「出現」）。自分の視界の中（領土の中やユニットの近く）にも蛮族が現れる。

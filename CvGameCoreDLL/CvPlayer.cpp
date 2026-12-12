@@ -60,6 +60,7 @@ CvPlayer::CvPlayer()
 
 	m_paiBonusExport = NULL;
 	m_paiBonusImport = NULL;
+	m_paiBarbarianBonus = NULL;
 	m_paiImprovementCount = NULL;
 	m_paiFreeTraitCount = NULL;
 	m_paiConditionalTraitCount = NULL;
@@ -288,6 +289,7 @@ void CvPlayer::uninit()
 {
 	SAFE_DELETE_ARRAY(m_paiBonusExport);
 	SAFE_DELETE_ARRAY(m_paiBonusImport);
+	SAFE_DELETE_ARRAY(m_paiBarbarianBonus);
 	SAFE_DELETE_ARRAY(m_paiImprovementCount);
 	SAFE_DELETE_ARRAY(m_paiFreeTraitCount);
 	SAFE_DELETE_ARRAY(m_paiConditionalTraitCount);
@@ -626,10 +628,13 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 		m_paiBonusExport = new int [GC.getNumBonusInfos()];
 		FAssertMsg(m_paiBonusImport==NULL, "about to leak memory, CvPlayer::m_paiBonusImport");
 		m_paiBonusImport = new int [GC.getNumBonusInfos()];
+		FAssertMsg(m_paiBarbarianBonus==NULL, "about to leak memory, CvPlayer::m_paiBarbarianBonus");
+		m_paiBarbarianBonus = new int [GC.getNumBonusInfos()];
 		for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
 		{
 			m_paiBonusExport[iI] = 0;
 			m_paiBonusImport[iI] = 0;
+			m_paiBarbarianBonus[iI] = 0;
 		}
 
 		FAssertMsg(0 < GC.getNumImprovementInfos(), "GC.getNumImprovementInfos() is not greater than zero but it is used to allocate memory in CvPlayer::reset");
@@ -2615,7 +2620,8 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 							|| GET_TEAM(getTeam()).isOpenBorders(GET_PLAYER(eHighestCulturePlayer).getTeam()) 
 							|| GET_TEAM(GET_PLAYER(eHighestCulturePlayer).getTeam()).isVassal(getTeam())));
 
-				if (bRaze || bGift)
+				// Barbarian/bHandOverCities of the traits (added by this mod): the popup offers it too
+				if (bRaze || bGift || canHandOverToBarbarians(pNewCity))
 				{
 					CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_RAZECITY);
 					pInfo->setData1(pNewCity->getID());
@@ -3361,6 +3367,9 @@ void CvPlayer::doTurn()
 	doEnemyAttrition();	// EnemyAttrition/iPercent of the traits (added by this mod)
 	checkIndependenceWar();	// FoundingOverlord of the traits (added by this mod): any way out of the vassal state
 	doHiddenTerritory();	// bHiddenTerritory of the civics (added by this mod)
+	doBarbarianUnitsJoin();	// Barbarian/bUnitsJoin of the traits (added by this mod)
+	doBarbarianTechShare();	// Barbarian/bShareMilitaryTech of the traits (added by this mod)
+	updateBarbarianBonuses();	// Barbarian/bUseBonuses of the traits (added by this mod), before updateTradeRoutes
 
 
 	doUpdateCacheOnTurn();
@@ -6283,7 +6292,6 @@ void CvPlayer::found(int iX, int iY)
 {
 	CvCity* pCity;
 	BuildingTypes eLoopBuilding;
-	UnitTypes eDefenderUnit;
 	int iI;
 
 	if (!canFound(iX, iY))
@@ -6296,20 +6304,7 @@ void CvPlayer::found(int iX, int iY)
 
 	if (isBarbarian())
 	{
-		eDefenderUnit = pCity->AI_bestUnitAI(UNITAI_CITY_DEFENSE);
-
-		if (eDefenderUnit == NO_UNIT)
-		{
-			eDefenderUnit = pCity->AI_bestUnitAI(UNITAI_ATTACK);
-		}
-
-		if (eDefenderUnit != NO_UNIT)
-		{
-			for (iI = 0; iI < GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).getBarbarianInitialDefenders(); iI++)
-			{
-				initUnit(eDefenderUnit, iX, iY, UNITAI_CITY_DEFENSE);
-			}
-		}
+		initBarbarianDefenders(pCity);	// changed by this mod
 	}
 
 	for (iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
@@ -8177,6 +8172,12 @@ int CvPlayer::calculateUnitCost(int& iFreeUnits, int& iFreeMilitaryUnits, int& i
 	iMilitaryCost = iPaidMilitaryUnits * getGoldPerMilitaryUnit();
 	iExtraCost = getExtraUnitCost();
 
+	// iUnitUpkeepModifier of the traits (added by this mod): on each part, so that the finance advisor adds up
+	int iUpkeepPercent = std::max(0, 100 + getUnitUpkeepModifier());
+	iBaseUnitCost = (iBaseUnitCost * iUpkeepPercent) / 100;
+	iMilitaryCost = (iMilitaryCost * iUpkeepPercent) / 100;
+	iExtraCost = (iExtraCost * iUpkeepPercent) / 100;
+
 	iSupport = iMilitaryCost + iBaseUnitCost + iExtraCost;
 
 	iSupport *= GC.getHandicapInfo(getHandicapType()).getUnitCostPercent();
@@ -8236,6 +8237,8 @@ int CvPlayer::calculateUnitSupply(int& iPaidUnits, int& iBaseSupplyCost) const
 
 	iBaseSupplyCost = iPaidUnits * GC.getDefineINT("INITIAL_OUTSIDE_UNIT_GOLD_PERCENT");
 	iBaseSupplyCost /= 100;
+	// iUnitSupplyModifier of the traits (added by this mod)
+	iBaseSupplyCost = (iBaseSupplyCost * std::max(0, 100 + getUnitSupplyModifier())) / 100;
 
 	iSupply = iBaseSupplyCost;
 
@@ -19159,6 +19162,12 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	{
 		pStream->Read(&m_iStockedEspionage);
 	}
+
+	// Barbarian/bUseBonuses of the traits (uiFlag 28). Older saves: none (reset)
+	if (uiFlag > 27)
+	{
+		pStream->Read(GC.getNumBonusInfos(), m_paiBarbarianBonus);
+	}
 }
 
 //
@@ -19169,7 +19178,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 27;	// 27: m_iStockedEspionage. 26: m_iCrusadeCooldown. 25: the crusade (m_eCrusadeVote, m_iCrusadeTurns, m_abCrusader). 24: the excommunication (m_eExcommunicationReligion...). 23: m_paiUnitClassTrained. 22: m_aiLiberationAttitude. 21: m_bFoundingOverlordDone, m_eFoundingOverlord, m_iIndependenceState, m_iIndependenceWarTurn and m_iLastTributeDemandTurn. 20: m_aiAttitudeCombatCount. 19: m_paiTraitCounter. 18: m_bFoundingVassalDone, m_bFoundingVassal and m_eAIHandicap. 17: m_aiExploredPlotCount and m_aiExplorationRemainder. 16: the civic slots after slot 0 (m_paeCivics). 2: FEAT_GLOBAL_SPELL, 3: m_paiFreeTraitCount, 4: m_paiConditionalTraitCount, 5: m_paiBuildingClassExtraCommerce, 6: m_iPeaceAngerTimes100, 7: m_iNumUnitsKilled and m_iNumCitiesConquered, 8: m_paiSpecialistTypeExtraCommerce, 9: m_iRevolutionAnarchyTurns and m_iAnarchyTurnsSpent, 10: m_paiLearnedUnit and m_paiLearnedBuilding, 11: m_abCityConqueredBy, 12: m_paiTraitTurns, 13: m_eLastConqueror, 14: m_iRandomBasicTraitTurn and m_paiRandomBasicTrait, 15: m_abFriendlyTraitGainedFrom (added by this mod)
+	uint uiFlag = 28;	// 28: m_paiBarbarianBonus. 27: m_iStockedEspionage. 26: m_iCrusadeCooldown. 25: the crusade (m_eCrusadeVote, m_iCrusadeTurns, m_abCrusader). 24: the excommunication (m_eExcommunicationReligion...). 23: m_paiUnitClassTrained. 22: m_aiLiberationAttitude. 21: m_bFoundingOverlordDone, m_eFoundingOverlord, m_iIndependenceState, m_iIndependenceWarTurn and m_iLastTributeDemandTurn. 20: m_aiAttitudeCombatCount. 19: m_paiTraitCounter. 18: m_bFoundingVassalDone, m_bFoundingVassal and m_eAIHandicap. 17: m_aiExploredPlotCount and m_aiExplorationRemainder. 16: the civic slots after slot 0 (m_paeCivics). 2: FEAT_GLOBAL_SPELL, 3: m_paiFreeTraitCount, 4: m_paiConditionalTraitCount, 5: m_paiBuildingClassExtraCommerce, 6: m_iPeaceAngerTimes100, 7: m_iNumUnitsKilled and m_iNumCitiesConquered, 8: m_paiSpecialistTypeExtraCommerce, 9: m_iRevolutionAnarchyTurns and m_iAnarchyTurnsSpent, 10: m_paiLearnedUnit and m_paiLearnedBuilding, 11: m_abCityConqueredBy, 12: m_paiTraitTurns, 13: m_eLastConqueror, 14: m_iRandomBasicTraitTurn and m_paiRandomBasicTrait, 15: m_abFriendlyTraitGainedFrom (added by this mod)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iStartingX);
@@ -19635,6 +19644,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	pStream->Write(MAX_PLAYERS, m_abCrusader);
 	pStream->Write(m_iCrusadeCooldown);	// uiFlag 26 (added by this mod)
 	pStream->Write(m_iStockedEspionage);	// uiFlag 27 (added by this mod)
+	pStream->Write(GC.getNumBonusInfos(), m_paiBarbarianBonus);	// uiFlag 28 (added by this mod)
 }
 
 void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThreshold, bool bIncrementExperience, int iX, int iY)
@@ -23455,6 +23465,12 @@ bool CvPlayer::canHaveTradeRoutesWith(PlayerTypes ePlayer) const
 	if (getTeam() == kOtherPlayer.getTeam())
 	{
 		return true;
+	}
+
+	// Barbarian/bTrade of the traits (added by this mod): while at peace with them, not with bNoForeignTrade
+	if (kOtherPlayer.isBarbarian())
+	{
+		return (hasTraitFlag(&CvTraitInfo::isBarbarianTrade) && !GET_TEAM(getTeam()).isAtWar(BARBARIAN_TEAM) && !isNoForeignTrade());
 	}
 
 	if (GET_TEAM(getTeam()).isFreeTrade(kOtherPlayer.getTeam()))

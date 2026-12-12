@@ -123,6 +123,17 @@ def gainGold(pPlayer, iGold):
 	"The player gains gold (loses it when iGold is negative)"
 	pPlayer.changeGold(iGold)
 
+def barbarianTribute(pPlayer, iGoldPerCity, szTextKey = 'TXT_KEY_MISC_BARBARIAN_TRIBUTE'):
+	"""For PyOnBeginTurn: the player gains iGoldPerCity gold for each barbarian city while at peace with the barbarians, with
+	a message (szTextKey, %d1: the gold). Returns the number of those cities"""
+	if gc.getTeam(pPlayer.getTeam()).isAtWar(gc.getBARBARIAN_TEAM()):
+		return 0
+	iCount = gc.getPlayer(gc.getBARBARIAN_PLAYER()).getNumCities()
+	if iCount > 0:
+		pPlayer.changeGold(iGoldPerCity * iCount)
+		showMessage(pPlayer, szTextKey, (iGoldPerCity * iCount,))
+	return iCount
+
 def gainProduction(pCity, iProduction):
 	"The city adds the production (hammers) to what it builds now: a unit, a building or a project (nothing for a process or nothing to build, or when pCity.isNone(), e.g. pPlot.getWorkingCity() of a plot no city can work)"
 	if not pCity.isNone() and iProduction != 0:
@@ -518,6 +529,40 @@ def receiveModNetMessage(iData1, iData2, iData3, iData4, iData5):
 			applyTreatyTerms(gc.getPlayer(iData3), pCity, iData5 % NUM_TREATY_TERMS, iGoldAndBuilding % TREATY_TERMS_GOLD_LIMIT, iGoldAndBuilding / TREATY_TERMS_GOLD_LIMIT - 1)
 		return True
 	return False
+
+def testBarbarianPact(pPlayer):
+	"Test data of the barbarian tags (TRAIT_TEST_BARBARIAN_PACT): shows in the event log whether war on the barbarians can be declared, the strength of a barbarian unit when an AI unit attacks it and the chance of revolt of the barbarian cities"
+	pBarbarian = gc.getPlayer(gc.getBARBARIAN_PLAYER())
+	iWar = 0
+	if gc.getTeam(pPlayer.getTeam()).canDeclareWar(gc.getBARBARIAN_TEAM()):
+		iWar = 1
+	showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_BARBARIAN_WAR', (iWar,))
+
+	pBarbUnit = None
+	(pUnit, iter) = pBarbarian.firstUnit(False)
+	while pUnit and not pBarbUnit:
+		if not pUnit.isAnimal() and pUnit.baseCombatStr() > 0 and pUnit.getDomainType() == DomainTypes.DOMAIN_LAND:
+			pBarbUnit = pUnit
+		(pUnit, iter) = pBarbarian.nextUnit(iter, False)
+	pAIUnit = None
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		pLoopPlayer = gc.getPlayer(iPlayer)
+		if pLoopPlayer.isAlive() and not pLoopPlayer.isHuman():
+			(pUnit, iter) = pLoopPlayer.firstUnit(False)
+			while pUnit and not pAIUnit:
+				if pUnit.baseCombatStr() > 0 and pUnit.getDomainType() == DomainTypes.DOMAIN_LAND:
+					pAIUnit = pUnit
+				(pUnit, iter) = pLoopPlayer.nextUnit(iter, False)
+	if pBarbUnit and pAIUnit:
+		# Without a plot (CyPlot()): no terrain modifiers, so the number changes only with the modifiers of the units
+		showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_BARBARIAN_STR', (pBarbUnit.getName(), pBarbUnit.baseCombatStr() * 100, pAIUnit.getName(), pBarbUnit.maxCombatStr(CyPlot(), pAIUnit)))
+	else:
+		showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_BARBARIAN_NO_UNIT')
+
+	(pCity, iter) = pBarbarian.firstCity(False)
+	while pCity:
+		showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_BARBARIAN_REVOLT', (pCity.getName(), pCity.getRevoltTestProbability(pPlayer.getID())))
+		(pCity, iter) = pBarbarian.nextCity(iter, False)
 
 ## The parts split into their own files (they import this file, so these imports stay at the end)
 from CvHookGameOptions import *

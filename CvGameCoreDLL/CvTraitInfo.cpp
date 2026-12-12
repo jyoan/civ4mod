@@ -78,6 +78,18 @@ m_iInflationModifier(0),
 m_bInlandCanals(false),
 m_bBarbarianAlly(false),
 m_bBarbarianVision(false),
+m_bBarbarianPermanentAlliance(false),
+m_bBarbarianNoAIBonus(false),
+m_bBarbarianNoCityFlip(false),
+m_bBarbarianHeal(false),
+m_bBarbarianHandOverCities(false),
+m_bBarbarianCityView(false),
+m_bBarbarianUnitsJoin(false),
+m_iBarbarianGatherRange(0),
+m_bBarbarianShareMilitaryTech(false),
+m_bBarbarianTrade(false),
+m_bBarbarianUseBonuses(false),
+m_bBarbarianSpawnInSight(false),
 m_iStartBiasCoastal(0),
 m_iStartBiasRiver(0),
 m_piStartBiasTerrains(NULL),
@@ -222,6 +234,8 @@ m_iFreeUnitsPopulationPercent(0),
 m_iFreeMilitaryUnitsPopulationPercent(0),
 m_iGoldPerUnit(0),
 m_iGoldPerMilitaryUnit(0),
+m_iUnitUpkeepModifier(0),
+m_iUnitSupplyModifier(0),
 m_iCorporationMaintenanceModifier(0),
 m_iMaintenanceModifier(0),
 m_iMaxConscript(0),
@@ -870,6 +884,78 @@ bool CvTraitInfo::isBarbarianAlly() const
 bool CvTraitInfo::isBarbarianVision() const
 {
 	return m_bBarbarianVision;
+}
+
+// Barbarian/bPermanentAlliance (added by this mod): with bAlly, no war with the barbarians can be declared
+bool CvTraitInfo::isBarbarianPermanentAlliance() const
+{
+	return m_bBarbarianPermanentAlliance;
+}
+
+// Barbarian/bNoAIBonus (added by this mod): the AI has no combat bonus against the barbarians (all AI players)
+bool CvTraitInfo::isBarbarianNoAIBonus() const
+{
+	return m_bBarbarianNoAIBonus;
+}
+
+// Barbarian/bNoCityFlip (added by this mod): no culture makes a barbarian city revolt or flip
+bool CvTraitInfo::isBarbarianNoCityFlip() const
+{
+	return m_bBarbarianNoCityFlip;
+}
+
+// Barbarian/bHeal (added by this mod): units heal in the barbarian lands and cities as in their own
+bool CvTraitInfo::isBarbarianHeal() const
+{
+	return m_bBarbarianHeal;
+}
+
+// Barbarian/bHandOverCities (added by this mod): a captured city can be handed to the barbarians
+bool CvTraitInfo::isBarbarianHandOverCities() const
+{
+	return m_bBarbarianHandOverCities;
+}
+
+// Barbarian/bCityView (added by this mod): the screens of the barbarian cities can be opened, read only
+bool CvTraitInfo::isBarbarianCityView() const
+{
+	return m_bBarbarianCityView;
+}
+
+// Barbarian/bUnitsJoin (added by this mod): the barbarian units in the lands of the player join it
+bool CvTraitInfo::isBarbarianUnitsJoin() const
+{
+	return m_bBarbarianUnitsJoin;
+}
+
+// Barbarian/iGatherRange (added by this mod): barbarians with nothing to raid walk to a city within this range
+int CvTraitInfo::getBarbarianGatherRange() const
+{
+	return m_iBarbarianGatherRange;
+}
+
+// Barbarian/bShareMilitaryTech (added by this mod): the barbarians get the military techs of the team
+bool CvTraitInfo::isBarbarianShareMilitaryTech() const
+{
+	return m_bBarbarianShareMilitaryTech;
+}
+
+// Barbarian/bTrade (added by this mod): trade routes with the barbarian cities
+bool CvTraitInfo::isBarbarianTrade() const
+{
+	return m_bBarbarianTrade;
+}
+
+// Barbarian/bUseBonuses (added by this mod): the resources of the connected barbarian cities
+bool CvTraitInfo::isBarbarianUseBonuses() const
+{
+	return m_bBarbarianUseBonuses;
+}
+
+// Barbarian/bSpawnInSight (added by this mod): barbarian units can appear in the sight of the team
+bool CvTraitInfo::isBarbarianSpawnInSight() const
+{
+	return m_bBarbarianSpawnInSight;
 }
 
 // PassableTerrainsInBorders / PassableFeaturesInBorders (added by this mod): the units of the player enter these impassable
@@ -2294,6 +2380,18 @@ int CvTraitInfo::getGoldPerUnit() const
 int CvTraitInfo::getGoldPerMilitaryUnit() const
 {
 	return m_iGoldPerMilitaryUnit;
+}
+
+// iUnitUpkeepModifier (added by this mod): % change of the unit cost
+int CvTraitInfo::getUnitUpkeepModifier() const
+{
+	return m_iUnitUpkeepModifier;
+}
+
+// iUnitSupplyModifier (added by this mod): % change of the supply cost of the units abroad
+int CvTraitInfo::getUnitSupplyModifier() const
+{
+	return m_iUnitSupplyModifier;
 }
 
 // iCorporationMaintenanceModifier (added by this mod): as the civics, maintenance % of the corporations
@@ -4349,6 +4447,8 @@ void CvTraitInfo::readCounterpartValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iFreeMilitaryUnitsPopulationPercent, "iFreeMilitaryUnitsPopulationPercent");
 	pXML->GetChildXmlValByName(&m_iGoldPerUnit, "iGoldPerUnit");
 	pXML->GetChildXmlValByName(&m_iGoldPerMilitaryUnit, "iGoldPerMilitaryUnit");
+	pXML->GetChildXmlValByName(&m_iUnitUpkeepModifier, "iUnitUpkeepModifier");
+	pXML->GetChildXmlValByName(&m_iUnitSupplyModifier, "iUnitSupplyModifier");
 	pXML->GetChildXmlValByName(&m_iCorporationMaintenanceModifier, "iCorporationMaintenanceModifier");
 	pXML->GetChildXmlValByName(&m_iMaintenanceModifier, "iMaintenanceModifier");
 	// Military, as the civics and buildings. The domains are loaded before the traits
@@ -4744,6 +4844,18 @@ void CvTraitInfo::readNodes2(CvXMLLoadUtility* pXML)
 	{
 		pXML->GetChildXmlValByName(&m_bBarbarianAlly, "bAlly");
 		pXML->GetChildXmlValByName(&m_bBarbarianVision, "bVision");
+		pXML->GetChildXmlValByName(&m_bBarbarianPermanentAlliance, "bPermanentAlliance");
+		pXML->GetChildXmlValByName(&m_bBarbarianNoAIBonus, "bNoAIBonus");
+		pXML->GetChildXmlValByName(&m_bBarbarianNoCityFlip, "bNoCityFlip");
+		pXML->GetChildXmlValByName(&m_bBarbarianHeal, "bHeal");
+		pXML->GetChildXmlValByName(&m_bBarbarianHandOverCities, "bHandOverCities");
+		pXML->GetChildXmlValByName(&m_bBarbarianCityView, "bCityView");
+		pXML->GetChildXmlValByName(&m_bBarbarianUnitsJoin, "bUnitsJoin");
+		pXML->GetChildXmlValByName(&m_iBarbarianGatherRange, "iGatherRange");
+		pXML->GetChildXmlValByName(&m_bBarbarianShareMilitaryTech, "bShareMilitaryTech");
+		pXML->GetChildXmlValByName(&m_bBarbarianTrade, "bTrade");
+		pXML->GetChildXmlValByName(&m_bBarbarianUseBonuses, "bUseBonuses");
+		pXML->GetChildXmlValByName(&m_bBarbarianSpawnInSight, "bSpawnInSight");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 
