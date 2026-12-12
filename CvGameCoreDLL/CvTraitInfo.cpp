@@ -231,6 +231,7 @@ m_iFreeMilitaryUnitsPopulationPercent(0),
 m_iGoldPerUnit(0),
 m_iGoldPerMilitaryUnit(0),
 m_iUnitUpkeepModifier(0),
+m_iUnitSupplyModifier(0),
 m_iCorporationMaintenanceModifier(0),
 m_iMaintenanceModifier(0),
 m_iMaxConscript(0),
@@ -2353,10 +2354,16 @@ int CvTraitInfo::getGoldPerMilitaryUnit() const
 	return m_iGoldPerMilitaryUnit;
 }
 
-// iUnitUpkeepModifier (added by this mod): % change of the unit upkeep and of the supply of the units abroad
+// iUnitUpkeepModifier (added by this mod): % change of the unit cost
 int CvTraitInfo::getUnitUpkeepModifier() const
 {
 	return m_iUnitUpkeepModifier;
+}
+
+// iUnitSupplyModifier (added by this mod): % change of the supply cost of the units abroad
+int CvTraitInfo::getUnitSupplyModifier() const
+{
+	return m_iUnitSupplyModifier;
 }
 
 // iCorporationMaintenanceModifier (added by this mod): as the civics, maintenance % of the corporations
@@ -4413,6 +4420,7 @@ void CvTraitInfo::readCounterpartValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iGoldPerUnit, "iGoldPerUnit");
 	pXML->GetChildXmlValByName(&m_iGoldPerMilitaryUnit, "iGoldPerMilitaryUnit");
 	pXML->GetChildXmlValByName(&m_iUnitUpkeepModifier, "iUnitUpkeepModifier");
+	pXML->GetChildXmlValByName(&m_iUnitSupplyModifier, "iUnitSupplyModifier");
 	pXML->GetChildXmlValByName(&m_iCorporationMaintenanceModifier, "iCorporationMaintenanceModifier");
 	pXML->GetChildXmlValByName(&m_iMaintenanceModifier, "iMaintenanceModifier");
 	// Military, as the civics and buildings. The domains are loaded before the traits

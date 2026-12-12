@@ -41,69 +41,15 @@
 - 検証用志向（遊牧）`TRAIT_TEST_NOMAD` を持つと採用できない（`DisableTraits`。2026-12-08）。検証用志向（都市の旧タグ）`TRAIT_TEST_OLD_CITY_TAGS` でも採用できない（志向の側の旧タグ `ForbiddenCivics`。2026-12-10）。どちらの場合も、社会制度の画面から消えて重商主義が出る（重商主義を置き換えるため）。
 - 確かめること: 採用で国内の他国のユニットが押し出される、相互通行の相手のユニットが入れない（戦争中・スパイ・私掠船は入れる）、AI 側から見て国土が未探索に戻る（`CyMap().plot(x, y).isRevealed(iTeam, False)` で確かめる）、人工衛星を持つ AI には戻らない
 
-## `CIVIC_TEST_RELIGION_RULES`（検証用社会制度（宗教の規則））
+## 削除した検証用社会制度
 
-- 複製元: 検証用社会制度（鎖国）（宗教の選択肢に移し、ほかの値は 0）
-- 前提の志向 `TRAIT_TEST`（検証用文明）、技術なし、`ReplacedCivic` が宗教の自由、選択肢は `CIVICOPTION_RELIGION`。
-- 社会制度自体は国教を許さない（`bStateReligion` 0）。採用している間は `FreeTraits` で `TRAIT_TEST_CIVIC_RULES`（志向の `CivicRules`）を得る。
+- 2026-12-12。社会制度の画面が長くなったので、確認が終わったものを削除した: `CIVIC_TEST_RELIGION_RULES`・`CIVIC_TEST_FEATURE_ROUTES`・`CIVIC_TEST_ONE_CITY`・`CIVIC_TEST_EXCOMMUNICATION`・`CIVIC_TEST_CITY_EFFECTS`・`CIVIC_TEST_OLD_CITY_TAGS`・`CIVIC_TEST_CITY_CONDITIONS`・`CIVIC_TEST_MORE_CITY_EFFECTS`・`CIVIC_TEST_FIELD_FORT`・`CIVIC_TEST_AQUEDUCT`・`CIVIC_TEST_TECH_GAP`・`CIVIC_TEST_SPACE`・`CIVIC_TEST_UPGRADE`・`CIVIC_TEST_BARBARIAN_PEACE`。
+- これらが配っていた志向（`TRAIT_TEST_*`）は残してある。もう一度確かめるときは、git の履歴（`cf255a6` の `CIV4CivicInfos.xml` と `CIV4GameText_ClaudeSample_Test.xml`）から戻す。
 
-## `CIVIC_TEST_FEATURE_ROUTES`（検証用社会制度（森の道））
-
-- 複製元: 検証用社会制度（宗教の規則）（法律の区分に移し、`ReplacedCivic` は官僚制）
-- 前提の志向 `TRAIT_TEST`（検証用文明）、技術なし。ほかの値は 0。
-- 採用している間は `FreeTraits` で `TRAIT_TEST_FEATURE_ROUTES`（志向の `FeatureEffects/Routes`）を得る。
-
-## `CIVIC_TEST_ONE_CITY`（検証用社会制度（1都市））
-
-- 2026-12-05。複製元: 検証用社会制度（森の道）（労働の区分に移し、`ReplacedCivic` なし）
-- 前提の志向 `TRAIT_TEST`（検証用文明）、技術なし。ほかの値は 0。
-- 採用している間は `FreeTraits` で `TRAIT_TEST_ONE_CITY`（志向の `bOneCityChallenge`）を得る。
-
-## `CIVIC_TEST_CITY_EFFECTS`・`CIVIC_TEST_OLD_CITY_TAGS`（検証用社会制度（都市の条件）・（都市の旧タグ））
-
-- 2026-12-10。複製元: 検証用社会制度（遊牧）（法律の区分に移し、`ReplacedCivic` なし、AI 評価 -10000）
-- 前提の志向 `TRAIT_TEST`（検証用文明）か `TRAIT_TEST_AI`（検証用 AI 文明）、技術なし。ほかの値は 0。
-- 採用している間は `FreeTraits` で `TRAIT_TEST_CITY_EFFECTS`・`TRAIT_TEST_OLD_CITY_TAGS` を得る（`docs/test-data.md`）。
-
-## `CIVIC_TEST_CITY_CONDITIONS`（検証用社会制度（都市の条件の追加））
-
-- 2026-12-10。複製元: 検証用社会制度（都市の条件）（前提の志向も区分も同じ。アイコンは官僚制）
-- 採用している間は `FreeTraits` で `TRAIT_TEST_CITY_CONDITIONS` を得る（`docs/test-data.md`）。
-
-## `CIVIC_TEST_MORE_CITY_EFFECTS`（検証用社会制度（都市の効果の追加））
-
-- 2026-12-10。複製元: 検証用社会制度（都市の条件の追加）（前提の志向も区分も同じ。アイコンは国民国家）
-- 採用している間は `FreeTraits` で `TRAIT_TEST_MORE_CITY_EFFECTS` を得る（`docs/test-data.md`）。
-
-## `CIVIC_TEST_FIELD_FORT`（検証用社会制度（築城））
-
-- 2026-12-10。複製元: 検証用社会制度（都市の効果の追加）（前提の志向も区分も同じ。アイコンは主従制）
-- 採用している間は `FreeTraits` で `TRAIT_TEST_FIELD_FORT` を得る（`docs/test-data.md`）。
-
-## `CIVIC_TEST_AQUEDUCT`（検証用社会制度（長い水道））
-
-- 2026-12-10。複製元: 検証用社会制度（築城）（前提の志向も区分も同じ。アイコンは水道橋）
-- 採用している間は `FreeTraits` で `TRAIT_TEST_AQUEDUCT` を得る（`docs/test-data.md`）。
-
-## `CIVIC_TEST_TECH_GAP`（検証用社会制度（技術の差））
-
-- 2026-12-11。複製元: 検証用社会制度（長い水道）（前提の志向も区分も同じ。アイコンは言論の自由）
-- 採用している間は `FreeTraits` で `TRAIT_TEST_TECH_GAP` を得る（`docs/test-data.md`）。
-
-## `CIVIC_TEST_SPACE`（検証用社会制度（宇宙船））
-
-- 2026-12-11。複製元: 検証用社会制度（技術の差）（前提の志向も区分も同じ。アイコンは言論の自由）
-- 採用している間は `FreeTraits` で `TRAIT_TEST_SPACE` を得る（`docs/test-data.md`）。
-
-## `CIVIC_TEST_UPGRADE`（検証用社会制度（アップグレード））
-
-- 2026-12-12。複製元: 検証用社会制度（宇宙船）（前提の志向も区分も同じ。アイコンは言論の自由）
-- 採用している間は `FreeTraits` で `TRAIT_TEST_UPGRADE` を得る（`docs/test-data.md`）。
-
-## `CIVIC_TEST_BARBARIAN_PACT`（検証用社会制度（蛮族同盟））・`CIVIC_TEST_BARBARIAN_PEACE`（検証用社会制度（蛮族の平和））
+## `CIVIC_TEST_BARBARIAN_PACT`（検証用社会制度（蛮族同盟））
 
 - 2026-12-12。複製元: 検証用社会制度（アップグレード）（前提の志向も区分も同じ。アイコンは言論の自由）
-- 採用している間は `FreeTraits` で `TRAIT_TEST_BARBARIAN_PACT` を得る（`docs/test-data.md`）。蛮族の平和は比較用で、`TRAIT_TEST_BARBARIAN_PEACE` を得る。
+- 採用している間は `FreeTraits` で `TRAIT_TEST_BARBARIAN_PACT` を得る（`docs/test-data.md`）。
 
 ## `CIVIC_TEST_UNIT_UPKEEP`（検証用社会制度（維持費））
 

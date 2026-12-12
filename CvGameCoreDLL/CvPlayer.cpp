@@ -8230,8 +8230,8 @@ int CvPlayer::calculateUnitSupply(int& iPaidUnits, int& iBaseSupplyCost) const
 
 	iBaseSupplyCost = iPaidUnits * GC.getDefineINT("INITIAL_OUTSIDE_UNIT_GOLD_PERCENT");
 	iBaseSupplyCost /= 100;
-	// iUnitUpkeepModifier of the traits (added by this mod)
-	iBaseSupplyCost = (iBaseSupplyCost * std::max(0, 100 + getUnitUpkeepModifier())) / 100;
+	// iUnitSupplyModifier of the traits (added by this mod)
+	iBaseSupplyCost = (iBaseSupplyCost * std::max(0, 100 + getUnitSupplyModifier())) / 100;
 
 	iSupply = iBaseSupplyCost;
 

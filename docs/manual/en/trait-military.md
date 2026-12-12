@@ -197,7 +197,11 @@ The trait versions of the tags with the same names in civics and buildings.
 
 ### TraitInfo/iUnitUpkeepModifier
 
-- Value: int (%). Changes the upkeep of units (the unit cost and the supply of the units abroad). -50 halves it; -100 or less makes it free. Computed each time.
+- Value: int (%). Changes the unit cost (the upkeep of units, without the supply of the units abroad). -50 halves it; -100 or less makes it free. Computed each time.
+
+### TraitInfo/iUnitSupplyModifier
+
+- Value: int (%). Changes the supply cost of the units abroad. -50 halves it; -100 or less makes it free. Computed each time.
 
 ## Combat
 

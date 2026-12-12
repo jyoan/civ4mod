@@ -1920,13 +1920,22 @@
 		<Japanese>[ICON_BULLET]&#35186;&#12358;&#30456;&#25163;&#12364;&#36817;&#12367;&#12395;&#12356;&#12394;&#12356;&#34542;&#26063;&#12399;&#12289;%d1&#12510;&#12473;&#20197;&#20869;&#12398;&#37117;&#24066;&#12395;&#23492;&#12387;&#12390;&#12367;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_UNIT_SUPPLY</Tag>
+		<English>[ICON_BULLET]%D1_Percent%% unit supply cost</English>
+		<French>[ICON_BULLET]%D1_Percent%% unit supply cost</French>
+		<German>[ICON_BULLET]%D1_Percent%% unit supply cost</German>
+		<Italian>[ICON_BULLET]%D1_Percent%% unit supply cost</Italian>
+		<Spanish>[ICON_BULLET]%D1_Percent%% unit supply cost</Spanish>
+		<Japanese>[ICON_BULLET]&#12518;&#12491;&#12483;&#12488;&#35036;&#32102;&#36027;%D1_Percent%%</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_UNIT_UPKEEP</Tag>
-		<English>[ICON_BULLET]%D1_Percent%% unit and supply upkeep</English>
-		<French>[ICON_BULLET]%D1_Percent%% unit and supply upkeep</French>
-		<German>[ICON_BULLET]%D1_Percent%% unit and supply upkeep</German>
-		<Italian>[ICON_BULLET]%D1_Percent%% unit and supply upkeep</Italian>
-		<Spanish>[ICON_BULLET]%D1_Percent%% unit and supply upkeep</Spanish>
-		<Japanese>[ICON_BULLET]&#12518;&#12491;&#12483;&#12488;&#12398;&#32173;&#25345;&#36027;&#12392;&#22269;&#22806;&#12398;&#35036;&#32102;&#36027;%D1_Percent%%</Japanese>
+		<English>[ICON_BULLET]%D1_Percent%% unit cost</English>
+		<French>[ICON_BULLET]%D1_Percent%% unit cost</French>
+		<German>[ICON_BULLET]%D1_Percent%% unit cost</German>
+		<Italian>[ICON_BULLET]%D1_Percent%% unit cost</Italian>
+		<Spanish>[ICON_BULLET]%D1_Percent%% unit cost</Spanish>
+		<Japanese>[ICON_BULLET]&#12518;&#12491;&#12483;&#12488;&#36027;%D1_Percent%%</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_YIELD_CHANGE_PER_ERA</Tag>

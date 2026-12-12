@@ -266,3 +266,4 @@
 - 2026-12-12: 志向の `Barbarian/bHandOverCities`・`bCityView` を、検証用社会制度（蛮族同盟）で確認（手順は `docs/test-data.md` の `TRAIT_TEST_BARBARIAN_PACT`）。占領のポップアップから蛮族に引き渡せて守備の蛮族が置かれる、蛮族の都市の画面が開いて操作できない、蛮族の平和ではどちらもできない。AI の引き渡しは未確認
 - 2026-12-12: 志向の `Barbarian/bUnitsJoin`・`iGatherRange` を、検証用社会制度（蛮族同盟）で確認（手順は `docs/test-data.md` の `TRAIT_TEST_BARBARIAN_PACT`）。領土に置いた蛮族の戦士がターンの始めに配下になる、領土の外の蛮族が都市に寄ってきて配下になる、蛮族の平和ではどちらも起きない
 - 2026-12-12: 志向の `iUnitUpkeepModifier`（-50）を、検証用社会制度（維持費）で確認（手順は `docs/test-data.md` の `TRAIT_TEST_UNIT_UPKEEP`）。採用すると財務の画面のユニットの維持費と国外の補給費が減る。
+- 2026-12-12: 志向の `iUnitSupplyModifier`（-100。ユニット費の `iUnitUpkeepModifier` -50 と分けた）と、`TRAIT_TEST_AI` の無政府期間 -100%（`BuildingEffects/iAnarchyModifier`）を確認。「維持費」を採用すると無政府にならず、ユニット費が半分、ユニット補給費が 0 になり、次のターンにまた社会制度を変えられる。確認済みの検証用社会制度 14 個を削除した社会制度の画面も確認。

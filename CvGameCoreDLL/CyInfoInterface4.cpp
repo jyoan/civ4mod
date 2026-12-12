@@ -64,6 +64,7 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("isBarbarianUnitsJoin", &CvTraitInfo::isBarbarianUnitsJoin, "bool ()")
 		.def("getBarbarianGatherRange", &CvTraitInfo::getBarbarianGatherRange, "int ()")
 		.def("getUnitUpkeepModifier", &CvTraitInfo::getUnitUpkeepModifier, "int ()")
+		.def("getUnitSupplyModifier", &CvTraitInfo::getUnitSupplyModifier, "int ()")
 		.def("isStackCityDefense", &CvTraitInfo::isStackCityDefense, "bool ()")
 		.def("isRevealWonderProduction", &CvTraitInfo::isRevealWonderProduction, "bool ()")
 		.def("isRevealWarPlans", &CvTraitInfo::isRevealWarPlans, "bool ()")

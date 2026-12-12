@@ -5915,3 +5915,9 @@ int CvPlayer::getUnitUpkeepModifier() const
 {
 	return sumTraitValues(&CvTraitInfo::getUnitUpkeepModifier);
 }
+
+// iUnitSupplyModifier of the traits (added by this mod)
+int CvPlayer::getUnitSupplyModifier() const
+{
+	return sumTraitValues(&CvTraitInfo::getUnitSupplyModifier);
+}

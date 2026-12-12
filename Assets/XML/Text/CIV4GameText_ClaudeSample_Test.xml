@@ -1480,15 +1480,6 @@
 		<Japanese>&#21063;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CIVIC_TEST_RELIGION_RULES</Tag>
-		<English>Test Civic (Religion Rules)</English>
-		<French>Test Civic (Religion Rules)</French>
-		<German>Test Civic (Religion Rules)</German>
-		<Italian>Test Civic (Religion Rules)</Italian>
-		<Spanish>Test Civic (Religion Rules)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#23447;&#25945;&#12398;&#35215;&#21063;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_BUILDING_EFFECTS</Tag>
 		<English>Test Trait (Building Effects)</English>
 		<French>Test Trait (Building Effects)</French>
@@ -1525,15 +1516,6 @@
 		<Japanese>&#36947;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CIVIC_TEST_FEATURE_ROUTES</Tag>
-		<English>Test Civic (Feature Routes)</English>
-		<French>Test Civic (Feature Routes)</French>
-		<German>Test Civic (Feature Routes)</German>
-		<Italian>Test Civic (Feature Routes)</Italian>
-		<Spanish>Test Civic (Feature Routes)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#26862;&#12398;&#36947;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_ONE_CITY</Tag>
 		<English>Test Trait (One City)</English>
 		<French>Test Trait (One City)</French>
@@ -1552,15 +1534,6 @@
 		<Japanese>&#19968;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CIVIC_TEST_ONE_CITY</Tag>
-		<English>Test Civic (One City)</English>
-		<French>Test Civic (One City)</French>
-		<German>Test Civic (One City)</German>
-		<Italian>Test Civic (One City)</Italian>
-		<Spanish>Test Civic (One City)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;1&#37117;&#24066;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_EXCOMMUNICATION</Tag>
 		<English>Test Trait (Excommunication)</English>
 		<French>Test Trait (Excommunication)</French>
@@ -1577,15 +1550,6 @@
 		<Italian>Excommunication</Italian>
 		<Spanish>Excommunication</Spanish>
 		<Japanese>&#30772;&#38272;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIVIC_TEST_EXCOMMUNICATION</Tag>
-		<English>Test Civic (Excommunication)</English>
-		<French>Test Civic (Excommunication)</French>
-		<German>Test Civic (Excommunication)</German>
-		<Italian>Test Civic (Excommunication)</Italian>
-		<Spanish>Test Civic (Excommunication)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#30772;&#38272;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_NOMAD</Tag>
@@ -1759,15 +1723,6 @@
 		<Japanese>&#37117;&#24066;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CIVIC_TEST_CITY_EFFECTS</Tag>
-		<English>Test Civic (City Conditions)</English>
-		<French>Test Civic (City Conditions)</French>
-		<German>Test Civic (City Conditions)</German>
-		<Italian>Test Civic (City Conditions)</Italian>
-		<Spanish>Test Civic (City Conditions)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#37117;&#24066;&#12398;&#26465;&#20214;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_OLD_CITY_TAGS</Tag>
 		<English>Test Trait (Old City Tags)</English>
 		<French>Test Trait (Old City Tags)</French>
@@ -1784,15 +1739,6 @@
 		<Italian>Old</Italian>
 		<Spanish>Old</Spanish>
 		<Japanese>&#26087;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIVIC_TEST_OLD_CITY_TAGS</Tag>
-		<English>Test Civic (Old City Tags)</English>
-		<French>Test Civic (Old City Tags)</French>
-		<German>Test Civic (Old City Tags)</German>
-		<Italian>Test Civic (Old City Tags)</Italian>
-		<Spanish>Test Civic (Old City Tags)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#37117;&#24066;&#12398;&#26087;&#12479;&#12464;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_CITY_CONDITIONS</Tag>
@@ -1813,15 +1759,6 @@
 		<Japanese>&#26465;&#20214;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CIVIC_TEST_CITY_CONDITIONS</Tag>
-		<English>Test Civic (More City Conditions)</English>
-		<French>Test Civic (More City Conditions)</French>
-		<German>Test Civic (More City Conditions)</German>
-		<Italian>Test Civic (More City Conditions)</Italian>
-		<Spanish>Test Civic (More City Conditions)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#37117;&#24066;&#12398;&#26465;&#20214;&#12398;&#36861;&#21152;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_MORE_CITY_EFFECTS</Tag>
 		<English>Test Trait (More City Effects)</English>
 		<French>Test Trait (More City Effects)</French>
@@ -1838,15 +1775,6 @@
 		<Italian>Eff</Italian>
 		<Spanish>Eff</Spanish>
 		<Japanese>&#21177;&#26524;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIVIC_TEST_MORE_CITY_EFFECTS</Tag>
-		<English>Test Civic (More City Effects)</English>
-		<French>Test Civic (More City Effects)</French>
-		<German>Test Civic (More City Effects)</German>
-		<Italian>Test Civic (More City Effects)</Italian>
-		<Spanish>Test Civic (More City Effects)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#37117;&#24066;&#12398;&#21177;&#26524;&#12398;&#36861;&#21152;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_TEST_CONSTRUCTION</Tag>
@@ -1921,15 +1849,6 @@
 		<Japanese>&#34892;&#36557;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CIVIC_TEST_FIELD_FORT</Tag>
-		<English>Test Civic (Field Fort)</English>
-		<French>Test Civic (Field Fort)</French>
-		<German>Test Civic (Field Fort)</German>
-		<Italian>Test Civic (Field Fort)</Italian>
-		<Spanish>Test Civic (Field Fort)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#31689;&#22478;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_AQUEDUCT</Tag>
 		<English>Test Trait (Long Aqueducts)</English>
 		<French>Test Trait (Long Aqueducts)</French>
@@ -1946,15 +1865,6 @@
 		<Italian>Aqu</Italian>
 		<Spanish>Aqu</Spanish>
 		<Japanese>&#27700;&#36947;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIVIC_TEST_AQUEDUCT</Tag>
-		<English>Test Civic (Long Aqueducts)</English>
-		<French>Test Civic (Long Aqueducts)</French>
-		<German>Test Civic (Long Aqueducts)</German>
-		<Italian>Test Civic (Long Aqueducts)</Italian>
-		<Spanish>Test Civic (Long Aqueducts)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#38263;&#12356;&#27700;&#36947;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_TEST_TECH_GAP</Tag>
@@ -1993,15 +1903,6 @@
 		<Japanese>&#25216;&#24046;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CIVIC_TEST_TECH_GAP</Tag>
-		<English>Test Civic (Tech Gap)</English>
-		<French>Test Civic (Tech Gap)</French>
-		<German>Test Civic (Tech Gap)</German>
-		<Italian>Test Civic (Tech Gap)</Italian>
-		<Spanish>Test Civic (Tech Gap)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#25216;&#34899;&#12398;&#24046;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_SPACE</Tag>
 		<English>Test Trait (Spaceship)</English>
 		<French>Test Trait (Spaceship)</French>
@@ -2020,15 +1921,6 @@
 		<Japanese>&#23431;&#23449;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CIVIC_TEST_SPACE</Tag>
-		<English>Test Civic (Spaceship)</English>
-		<French>Test Civic (Spaceship)</French>
-		<German>Test Civic (Spaceship)</German>
-		<Italian>Test Civic (Spaceship)</Italian>
-		<Spanish>Test Civic (Spaceship)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#23431;&#23449;&#33337;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_UPGRADE</Tag>
 		<English>Test Trait (Upgrade)</English>
 		<French>Test Trait (Upgrade)</French>
@@ -2045,15 +1937,6 @@
 		<Italian>Upgrade</Italian>
 		<Spanish>Upgrade</Spanish>
 		<Japanese>&#26356;&#26032;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIVIC_TEST_UPGRADE</Tag>
-		<English>Test Civic (Upgrade)</English>
-		<French>Test Civic (Upgrade)</French>
-		<German>Test Civic (Upgrade)</German>
-		<Italian>Test Civic (Upgrade)</Italian>
-		<Spanish>Test Civic (Upgrade)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#12450;&#12483;&#12503;&#12464;&#12524;&#12540;&#12489;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_BARBARIAN_PACT</Tag>
@@ -2135,15 +2018,6 @@
 		<Italian>Peace</Italian>
 		<Spanish>Peace</Spanish>
 		<Japanese>&#21644;&#24179;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIVIC_TEST_BARBARIAN_PEACE</Tag>
-		<English>Test Civic (Barbarian Peace)</English>
-		<French>Test Civic (Barbarian Peace)</French>
-		<German>Test Civic (Barbarian Peace)</German>
-		<Italian>Test Civic (Barbarian Peace)</Italian>
-		<Spanish>Test Civic (Barbarian Peace)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#34542;&#26063;&#12398;&#24179;&#21644;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_UNIT_UPKEEP</Tag>

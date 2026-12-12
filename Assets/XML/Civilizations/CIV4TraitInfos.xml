@@ -1362,6 +1362,9 @@
 					<bFreeTech>1</bFreeTech>
 				</FreeTech>
 			</FreeTechs>
+			<BuildingEffects>
+				<iAnarchyModifier>-100</iAnarchyModifier>
+			</BuildingEffects>
 			<iDenounceAttitudeChange>-2</iDenounceAttitudeChange>
 			<TraitGain>
 				<RandomBasic>
@@ -2014,6 +2017,7 @@
 			<Description>TXT_KEY_TRAIT_TEST_UNIT_UPKEEP</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TEST_UNIT_UPKEEP_SHORT</ShortDescription>
 			<iUnitUpkeepModifier>-50</iUnitUpkeepModifier>
+			<iUnitSupplyModifier>-100</iUnitSupplyModifier>
 		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>

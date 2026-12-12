@@ -1775,8 +1775,9 @@ void CvGameTextMgr::parseTraitCounterpartEffects(CvWStringBuffer& szHelpString, 
 		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_CIVIC_MILITARY_SUPPORT_COSTS", kTrait.getGoldPerMilitaryUnit(), GC.getCommerceInfo(COMMERCE_GOLD).getChar()));
 	}
 
-	// iUnitUpkeepModifier (added by this mod)
+	// iUnitUpkeepModifier and iUnitSupplyModifier (added by this mod)
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_UNIT_UPKEEP", kTrait.getUnitUpkeepModifier());
+	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_UNIT_SUPPLY", kTrait.getUnitSupplyModifier());
 
 	if (kTrait.getCorporationMaintenanceModifier() != 0)
 	{
