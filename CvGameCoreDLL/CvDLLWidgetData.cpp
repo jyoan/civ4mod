@@ -2984,7 +2984,14 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 					pSelectedUnitNode = gDLL->getInterfaceIFace()->nextSelectionListNode(pSelectedUnitNode);
 				}
 
-				iTurns = pMissionPlot->getBuildTurnsLeft(eBuild, iNowWorkRate, iThenWorkRate);
+				// A build with bFromAdjacentPlot in progress: the turns of the plot it works on (added by this mod)
+				CvPlot* pTurnsPlot = pMissionPlot;
+				if (pHeadSelectedUnit != NULL && pHeadSelectedUnit->getBuildType() == eBuild && pMissionPlot == pHeadSelectedUnit->plot())
+				{
+					pTurnsPlot = pHeadSelectedUnit->getBuildPlot();
+				}
+
+				iTurns = pTurnsPlot->getBuildTurnsLeft(eBuild, iNowWorkRate, iThenWorkRate);
 
 
 				szBuffer.append(NEWLINE);

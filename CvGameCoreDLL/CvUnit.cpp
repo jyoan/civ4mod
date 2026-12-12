@@ -8861,10 +8861,10 @@ bool CvUnit::build(BuildTypes eBuild, CvPlot* pPlot)
 
 	GET_PLAYER(getOwnerINLINE()).changeGold(-(GET_PLAYER(getOwnerINLINE()).getBuildCost(pPlot, eBuild)));
 
-	// bForcedLabor of the promotions (added by this mod): on the plot of the unit only
-	if (isForcedLabor() && pPlot == plot())
+	// bForcedLabor of the promotions (added by this mod)
+	if (isForcedLabor())
 	{
-		bFinished = forcedLaborBuild(eBuild);
+		bFinished = forcedLaborBuild(eBuild, pPlot);
 	}
 	else
 	{
@@ -8888,53 +8888,75 @@ bool CvUnit::build(BuildTypes eBuild, CvPlot* pPlot)
 }
 
 
-// bForcedLabor of the promotions (added by this mod): the build finishes at once. This unit and the other units of the owner
-// on the plot with bForcedLabor that work on the same build stay immobile for the turns the build would still have taken
-// at their combined work rate (this turn counts as one), so a stack shares the turns evenly and moves again on the same turn
-// as without forced labor
-bool CvUnit::forcedLaborBuild(BuildTypes eBuild)
+// bForcedLabor of the promotions (added by this mod): the build on pPlot finishes at once. This unit and the other units of
+// the owner with bForcedLabor that work on the same build of pPlot (on pPlot, or next to it for a build with
+// bFromAdjacentPlot) stay immobile for the turns the build would still have taken at their combined work rate (this turn
+// counts as one), so they share the turns evenly and move again on the same turn as without forced labor
+bool CvUnit::forcedLaborBuild(BuildTypes eBuild, CvPlot* pPlot)
 {
 	std::vector<CvUnit*> apWorkers;
 	CLLNode<IDInfo>* pUnitNode;
+	CvPlot* pLoopPlot;
 	CvUnit* pLoopUnit;
 	bool bFinished;
+	int iNumPlots;
 	int iRate;
 	int iBuildLeft;
 	int iTurns;
+	int iI;
 	uint uiI;
 
-	iRate = 0;
+	apWorkers.push_back(this);
+	iRate = workRate(true);
 
-	pUnitNode = plot()->headUnitNode();
+	iNumPlots = (GC.getBuildInfo(eBuild).isFromAdjacentPlot() ? (NUM_DIRECTION_TYPES + 1) : 1);
 
-	while (pUnitNode != NULL)
+	for (iI = 0; iI < iNumPlots; iI++)
 	{
-		pLoopUnit = ::getUnit(pUnitNode->m_data);
-		pUnitNode = plot()->nextUnitNode(pUnitNode);
+		pLoopPlot = ((iI == 0) ? pPlot : plotDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), (DirectionTypes)(iI - 1)));
 
-		if (pLoopUnit == this || (pLoopUnit->getOwnerINLINE() == getOwnerINLINE() && pLoopUnit->isForcedLabor() && pLoopUnit->getImmobileTimer() == 0 && pLoopUnit->getBuildType() == eBuild))
+		if (pLoopPlot == NULL)
 		{
-			apWorkers.push_back(pLoopUnit);
-			iRate += pLoopUnit->workRate(true);
+			continue;
+		}
+
+		pUnitNode = pLoopPlot->headUnitNode();
+
+		while (pUnitNode != NULL)
+		{
+			pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
+
+			if (pLoopUnit != this && pLoopUnit->getOwnerINLINE() == getOwnerINLINE() && pLoopUnit->isForcedLabor() && pLoopUnit->getImmobileTimer() == 0 && pLoopUnit->getBuildType() == eBuild && pLoopUnit->getBuildPlot() == pPlot)
+			{
+				apWorkers.push_back(pLoopUnit);
+				iRate += pLoopUnit->workRate(true);
+			}
 		}
 	}
 
-	iBuildLeft = plot()->getBuildTime(eBuild) - plot()->getBuildProgress(eBuild);
+	iBuildLeft = pPlot->getBuildTime(eBuild) - pPlot->getBuildProgress(eBuild);
 
 	if (iRate <= 0 || iBuildLeft <= 0 || workRate(false) <= 0)
 	{
-		return plot()->changeBuildProgress(eBuild, workRate(false), getTeam());
+		return pPlot->changeBuildProgress(eBuild, workRate(false), getTeam());
 	}
 
 	iTurns = (iBuildLeft + iRate - 1) / iRate;
 
-	bFinished = plot()->changeBuildProgress(eBuild, iBuildLeft, getTeam());
+	bFinished = pPlot->changeBuildProgress(eBuild, iBuildLeft, getTeam());
 
 	for (uiI = 0; uiI < apWorkers.size(); uiI++)
 	{
 		if (apWorkers[uiI] != this)
 		{
 			apWorkers[uiI]->finishMoves();
+
+			// Their build is done: the mission of another group would stay in its queue while it cannot move
+			if (apWorkers[uiI]->getGroup() != getGroup() && apWorkers[uiI]->getGroup()->getLengthMissionQueue() == 1)
+			{
+				apWorkers[uiI]->getGroup()->clearMissionQueue();
+			}
 		}
 
 		// The timer drops by one at the end of this turn, so the units move again on the turn after the build would have finished
@@ -9853,6 +9875,26 @@ BuildTypes CvUnit::getBuildType() const
 	}
 
 	return NO_BUILD;
+}
+
+
+// Added by this mod: the plot of the build in the mission. iData2 of MISSION_BUILD is the plot picked for a build with
+// bFromAdjacentPlot, -1 otherwise
+CvPlot* CvUnit::getBuildPlot() const
+{
+	CLLNode<MissionData>* pMissionNode = getGroup()->headMissionQueueNode();
+
+	if (pMissionNode != NULL && pMissionNode->m_data.eMissionType == MISSION_BUILD && pMissionNode->m_data.iData2 >= 0)
+	{
+		CvPlot* pBuildPlot = GC.getMapINLINE().plotByIndexINLINE(pMissionNode->m_data.iData2);
+
+		if (pBuildPlot != NULL)
+		{
+			return pBuildPlot;
+		}
+	}
+
+	return plot();
 }
 
 

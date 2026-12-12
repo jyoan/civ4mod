@@ -2792,7 +2792,11 @@ class CvMainInterface:
 						if (gc.getMissionInfo(pSelectedGroup.getMissionType(i)).isBuild()):
 							if (i == 0):
 								szLeftBuffer = gc.getBuildInfo(pSelectedGroup.getMissionData1(i)).getDescription()
-								szRightBuffer = localText.getText("INTERFACE_CITY_TURNS", (pSelectedGroup.plot().getBuildTurnsLeft(pSelectedGroup.getMissionData1(i), 0, 0), ))								
+								# bFromAdjacentPlot of the builds (added by this mod): mission data 2 is the index of the plot of the build
+								pBuildPlot = pSelectedGroup.plot()
+								if (pSelectedGroup.getMissionData2(i) >= 0):
+									pBuildPlot = CyMap().plotByIndex(pSelectedGroup.getMissionData2(i))
+								szRightBuffer = localText.getText("INTERFACE_CITY_TURNS", (pBuildPlot.getBuildTurnsLeft(pSelectedGroup.getMissionData1(i), 0, 0), ))								
 							else:
 								szLeftBuffer = u"%s..." %(gc.getBuildInfo(pSelectedGroup.getMissionData1(i)).getDescription())
 						else:
