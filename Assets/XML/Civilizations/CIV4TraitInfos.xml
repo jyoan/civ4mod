@@ -1988,6 +1988,7 @@
 			<Type>TRAIT_TEST_BARBARIAN_PACT</Type>
 			<Description>TXT_KEY_TRAIT_TEST_BARBARIAN_PACT</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TEST_BARBARIAN_PACT_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_TEST_BARBARIAN_PACT_HELP</Help>
 			<Barbarian>
 				<bAlly>1</bAlly>
 				<bVision>1</bVision>
@@ -1999,8 +2000,11 @@
 				<bCityView>1</bCityView>
 				<bUnitsJoin>1</bUnitsJoin>
 				<iGatherRange>8</iGatherRange>
+				<bShareMilitaryTech>1</bShareMilitaryTech>
+				<bTrade>1</bTrade>
+				<bUseBonuses>1</bUseBonuses>
 			</Barbarian>
-			<PyOnBeginTurn>testBarbarianPact(pPlayer)</PyOnBeginTurn>
+			<PyOnBeginTurn>barbarianTribute(pPlayer, 7)</PyOnBeginTurn>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_TEST_BARBARIAN_PEACE</Type>

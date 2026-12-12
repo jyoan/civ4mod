@@ -162,6 +162,26 @@
 - 万里の長城があるなど、道がない都市は対象にしない。
 - 説明文 `TXT_KEY_TRAIT_BARBARIAN_GATHER_RANGE`。Python は `CvTraitInfo.getBarbarianGatherRange()`。
 
+## `TraitInfo/Barbarian/bShareMilitaryTech`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 蛮族と平和な間、自分のチームが持つ軍事技術を、ターンの始めに蛮族が覚える（2026-12-12。`CvPlayer::doBarbarianTechShare`）。蛮族の技術は世界中の蛮族に共通。
+- 軍事技術: 蛮族の文明の、建造できる戦闘ユニット（陸・海・空。核と動物を除く）の前提の技術と、その前提の資源を見つける・使うための技術（`TechReveal`・`TechCityTrade`）。`bDisable` の技術は除く。
+- 覚えた技術はメッセージ `TXT_KEY_MISC_BARBARIAN_LEARNED_TECH` で知らせる。説明文 `TXT_KEY_TRAIT_BARBARIAN_SHARE_MILITARY_TECH`。Python は `CvTraitInfo.isBarbarianShareMilitaryTech()`。
+
+## `TraitInfo/Barbarian/bTrade`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 蛮族と平和な間、交易網（道・川・海岸）でつながる蛮族の都市と交易路を組める（2026-12-12。`CvPlayer::canHaveTradeRoutesWith`）。外国との交易なので、外国交易路なし（重商主義など）では組めない。蛮族の側は交易路を組まない。
+- 説明文 `TXT_KEY_TRAIT_BARBARIAN_TRADE`。Python は `CvTraitInfo.isBarbarianTrade()`。
+
+## `TraitInfo/Barbarian/bUseBonuses`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 首都の交易網につながる蛮族の都市の、働けるタイルのうち蛮族の領土にある資源を使える（2026-12-12）。改善も道も要らない。その資源を使う技術は要る。
+- ターンの始めに数えて（`CvPlayer::updateBarbarianBonuses`）、輸入した資源と同じように首都の交易網に足す（`CvPlot::updatePlotGroupBonus`）。志向の `FreeBonuses` と同じく、ほかの文明への輸出にも使える。セーブする（`CvPlayer` の `uiFlag` 28）。
+- 説明文 `TXT_KEY_TRAIT_BARBARIAN_USE_BONUSES`。Python は `CvTraitInfo.isBarbarianUseBonuses()`。
+
 ## `TraitInfo/Borders/PassableTerrains`、`Borders/PassableFeatures`
 
 - ファイル: `CIV4TraitInfos.xml`

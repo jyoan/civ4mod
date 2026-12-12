@@ -250,7 +250,7 @@ A node with tags about your territory. `iEnemyMoveCost` and `EnemyAttrition` are
 
 ### TraitInfo/Barbarian
 
-A node with ten tags. `bNoAIBonus` and `bNoCityFlip` work for the whole world if any living player has the trait. The others work for the whole team if any player of the team has it.
+A node with thirteen tags. `bNoAIBonus` and `bNoCityFlip` work for the whole world if any living player has the trait. The others work for the whole team if any player of the team has it.
 
 | Tag | Value | Meaning |
 |---|---|---|
@@ -264,8 +264,11 @@ A node with ten tags. `bNoAIBonus` and `bNoCityFlip` work for the whole world if
 | `bCityView` | boolean | You can open the screen of a barbarian city you have found (view only). |
 | `bUnitsJoin` | boolean | Used with `bAlly`. Barbarian units in your own territory (not animals) join you at the start of your turn. |
 | `iGatherRange` | integer | Used with `bAlly`. Barbarians with nothing to raid nearby come to your cities within this distance. |
+| `bShareMilitaryTech` | boolean | Used with `bAlly`. At the start of your turn, the barbarians learn your military techs (the prerequisites of combat units and the techs to use their resources). |
+| `bTrade` | boolean | Used with `bAlly`. Trade routes with barbarian cities connected by roads, rivers or coasts (not with no foreign trade). |
+| `bUseBonuses` | boolean | Used with `bAlly`. You use the resources in barbarian lands that the barbarian cities connected to your capital can work (no improvement needed). |
 
-- Python: `CyTeam.isBarbarianAlly()`, `CvTraitInfo.isBarbarianVision()`, `CyTeam.isBarbarianVision()`, `CvTraitInfo.isBarbarianPermanentAlliance()`, `isBarbarianNoAIBonus()`, `isBarbarianNoCityFlip()`, `isBarbarianHeal()`, `isBarbarianHandOverCities()`, `isBarbarianCityView()`, `isBarbarianUnitsJoin()`, `getBarbarianGatherRange()`, `CyCity.getRevoltTestProbability(ePlayer)`.
+- Python: `CyTeam.isBarbarianAlly()`, `CvTraitInfo.isBarbarianVision()`, `CyTeam.isBarbarianVision()`, `CvTraitInfo.isBarbarianPermanentAlliance()`, `isBarbarianNoAIBonus()`, `isBarbarianNoCityFlip()`, `isBarbarianHeal()`, `isBarbarianHandOverCities()`, `isBarbarianCityView()`, `isBarbarianUnitsJoin()`, `getBarbarianGatherRange()`, `isBarbarianShareMilitaryTech()`, `isBarbarianTrade()`, `isBarbarianUseBonuses()`, `CyCity.getRevoltTestProbability(ePlayer)`.
 
 ```xml
 <Barbarian>
@@ -279,6 +282,9 @@ A node with ten tags. `bNoAIBonus` and `bNoCityFlip` work for the whole world if
 	<bCityView>1</bCityView>
 	<bUnitsJoin>1</bUnitsJoin>
 	<iGatherRange>8</iGatherRange>
+	<bShareMilitaryTech>1</bShareMilitaryTech>
+	<bTrade>1</bTrade>
+	<bUseBonuses>1</bUseBonuses>
 </Barbarian>
 ```
 

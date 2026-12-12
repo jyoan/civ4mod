@@ -769,6 +769,10 @@ void CvGameTextMgr::parseTraitTerritoryEffects(CvWStringBuffer& szHelpString, Tr
 	// Barbarian/bUnitsJoin, iGatherRange (added by this mod)
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_UNITS_JOIN", kTrait.isBarbarianUnitsJoin());
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_GATHER_RANGE", kTrait.getBarbarianGatherRange());
+	// Barbarian/bShareMilitaryTech, bTrade, bUseBonuses (added by this mod)
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_SHARE_MILITARY_TECH", kTrait.isBarbarianShareMilitaryTech());
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_TRADE", kTrait.isBarbarianTrade());
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_USE_BONUSES", kTrait.isBarbarianUseBonuses());
 
 	// PassableTerrainsInBorders / PassableFeaturesInBorders and FeatureHealChanges (added by this mod)
 	{

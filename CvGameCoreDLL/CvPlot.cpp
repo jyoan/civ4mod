@@ -1295,6 +1295,8 @@ void CvPlot::updatePlotGroupBonus(bool bAdd)
 					pPlotGroup->changeNumBonuses(((BonusTypes)iI), (GET_PLAYER(getOwnerINLINE()).getBonusImport((BonusTypes)iI) * ((bAdd) ? 1 : -1)));
 					// FreeBonuses of the traits (added by this mod): as the imported bonuses
 					pPlotGroup->changeNumBonuses(((BonusTypes)iI), (GET_PLAYER(getOwnerINLINE()).getTraitFreeBonus((BonusTypes)iI) * ((bAdd) ? 1 : -1)));
+					// Barbarian/bUseBonuses of the traits (added by this mod)
+					pPlotGroup->changeNumBonuses(((BonusTypes)iI), (GET_PLAYER(getOwnerINLINE()).getBarbarianBonus((BonusTypes)iI) * ((bAdd) ? 1 : -1)));
 				}
 			}
 		}

@@ -123,6 +123,17 @@ def gainGold(pPlayer, iGold):
 	"The player gains gold (loses it when iGold is negative)"
 	pPlayer.changeGold(iGold)
 
+def barbarianTribute(pPlayer, iGoldPerCity, szTextKey = 'TXT_KEY_MISC_BARBARIAN_TRIBUTE'):
+	"""For PyOnBeginTurn: the player gains iGoldPerCity gold for each barbarian city while at peace with the barbarians, with
+	a message (szTextKey, %d1: the gold). Returns the number of those cities"""
+	if gc.getTeam(pPlayer.getTeam()).isAtWar(gc.getBARBARIAN_TEAM()):
+		return 0
+	iCount = gc.getPlayer(gc.getBARBARIAN_PLAYER()).getNumCities()
+	if iCount > 0:
+		pPlayer.changeGold(iGoldPerCity * iCount)
+		showMessage(pPlayer, szTextKey, (iGoldPerCity * iCount,))
+	return iCount
+
 def gainProduction(pCity, iProduction):
 	"The city adds the production (hammers) to what it builds now: a unit, a building or a project (nothing for a process or nothing to build, or when pCity.isNone(), e.g. pPlot.getWorkingCity() of a plot no city can work)"
 	if not pCity.isNone() and iProduction != 0:

@@ -50,6 +50,7 @@
 - 共通関数 `countCityReligions(pCity, eExceptReligion)`（2026-11-28）: 都市にある宗教の数。`eExceptReligion` は数えない（省略か -1 ならすべて数える。`pPlayer.getStateReligion()` を渡すと、国教がないときはすべて数える）。
 - 例: `bConquest and createConscripts(pPlayer, pCity, 1 + countCityReligions(pCity, pPlayer.getStateReligion()))`。
 - 共通関数 `isSpecialBuildingIn(eBuilding, ['SPECIALBUILDING_MONASTERY'])`（2026-11-28。ユスティニアヌス1世）: その建物の特別な分類が一覧のどれか（すべての宗教の僧院など）。宗教は `gc.getBuildingInfo(eBuilding).getReligionType()`。
+- 共通関数 `barbarianTribute(pPlayer, iGoldPerCity)`（2026-12-12。ヴァンダルの案）: `PyOnBeginTurn` で、蛮族と平和な間、蛮族の都市 1 つ（発見していない都市も）につき金 iGoldPerCity を得て、メッセージ（`TXT_KEY_MISC_BARBARIAN_TRIBUTE`）を出す。蛮族の都市の数を返す。
 - 共通関数 `extendGoldenAge(pPlayer, eTrait, iTurns)`（2026-11-28。ペリクレス）: 黄金時代のあいだなら iTurns ターン延ばす。1 回の黄金時代で延ばす合計は通常の黄金時代の長さ（`CyPlayer.getGoldenAgeLength`）まで。延ばした合計は志向のカウンターに入れるので、`<PyOnGoldenAgeStart>pPlayer.setTraitCounter(eTrait, 0)</PyOnGoldenAgeStart>` で 0 に戻す。延ばしたら本人にメッセージ（`TXT_KEY_MISC_GOLDEN_AGE_EXTENDED`。延びたターン数。都市の偉人はプレイヤーのターンの終わりの、黄金時代の残りを 1 減らす前に生まれるので、画面の残りターンは減らずに同じ数のままになる）。延ばしたターン数を返す。
 - 共通関数 `forceGameOption(pPlayer, eTrait, 'GAMEOPTION_RAGING_BARBARIANS')`（2026-11-29。チンギス・ハーンの破壊的な蛮族）: ゲームオプションを有効にする（`CyGame().setOption`）。オプションはゲーム全体に 1 つなので、志向を持つプレイヤーだけでなく全員に効く（AI の志向でも有効にする）。セーブに入り、志向を失っても戻さない。`PyOnGameStart` から呼ぶ。
 - 有効にできるのは `CvHookUtils.py` の `FORCEABLE_GAME_OPTIONS` だけ（使うたびに毎回確かめるオプション。DLL と Python でオプションを確かめているところをすべて見て分けた）。1 都市チャレンジは従来どおり人間のプレイヤーにだけ効く。永久戦争・AI どうしの永久戦争は出会ったときに宣戦する（開始時の `CvGame::initDiplomacy` はもう終わっている）。

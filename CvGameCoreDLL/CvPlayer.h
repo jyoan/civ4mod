@@ -504,6 +504,9 @@ public:
 	void initBarbarianDefenders(CvCity* pCity);	// the units the barbarians have in a new city
 	void doBarbarianUnitsJoin();				// Barbarian/bUnitsJoin of the traits (added by this mod)
 	int getBarbarianGatherRange() const;		// Barbarian/iGatherRange of the traits (added by this mod)
+	void doBarbarianTechShare();				// Barbarian/bShareMilitaryTech of the traits (added by this mod)
+	void updateBarbarianBonuses();				// Barbarian/bUseBonuses of the traits (added by this mod)
+	int getBarbarianBonus(BonusTypes eBonus) const;	// added by this mod: counted by updateBarbarianBonuses
 	int getUnitUpkeepModifier() const;			// iUnitUpkeepModifier of the traits (added by this mod)
 	int getUnitSupplyModifier() const;			// iUnitSupplyModifier of the traits (added by this mod)
 	void gainBasicTraitsOf(PlayerTypes eFrom, bool bAll, const char* szMessageKey);	// bGainTraitOnCapitalCapture / bGainTraitsOnElimination / GainTraitsOnFriendly (added by this mod)
@@ -1636,6 +1639,7 @@ protected:
 
 	int* m_paiBonusExport;
 	int* m_paiBonusImport;
+	int* m_paiBarbarianBonus;	// the resources of the barbarian cities (Barbarian/bUseBonuses; added by this mod)
 	int* m_paiImprovementCount;
 	int* m_paiFreeTraitCount;				// traits given during the game (added by this mod)
 	int* m_paiBuildingClassExtraCommerce;	// GlobalBuildingExtraCommerces of the buildings the player has, per building class and commerce (added by this mod)

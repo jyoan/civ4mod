@@ -1920,6 +1920,33 @@
 		<Japanese>[ICON_BULLET]&#35186;&#12358;&#30456;&#25163;&#12364;&#36817;&#12367;&#12395;&#12356;&#12394;&#12356;&#34542;&#26063;&#12399;&#12289;%d1&#12510;&#12473;&#20197;&#20869;&#12398;&#37117;&#24066;&#12395;&#23492;&#12387;&#12390;&#12367;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BARBARIAN_SHARE_MILITARY_TECH</Tag>
+		<English>[ICON_BULLET]The barbarians learn your military technologies</English>
+		<French>[ICON_BULLET]The barbarians learn your military technologies</French>
+		<German>[ICON_BULLET]The barbarians learn your military technologies</German>
+		<Italian>[ICON_BULLET]The barbarians learn your military technologies</Italian>
+		<Spanish>[ICON_BULLET]The barbarians learn your military technologies</Spanish>
+		<Japanese>[ICON_BULLET]&#34542;&#26063;&#12364;&#36557;&#20107;&#25216;&#34899;&#12434;&#35226;&#12360;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BARBARIAN_TRADE</Tag>
+		<English>[ICON_BULLET]Trade routes with the barbarian cities</English>
+		<French>[ICON_BULLET]Trade routes with the barbarian cities</French>
+		<German>[ICON_BULLET]Trade routes with the barbarian cities</German>
+		<Italian>[ICON_BULLET]Trade routes with the barbarian cities</Italian>
+		<Spanish>[ICON_BULLET]Trade routes with the barbarian cities</Spanish>
+		<Japanese>[ICON_BULLET]&#34542;&#26063;&#12398;&#37117;&#24066;&#12392;&#20132;&#26131;&#36335;&#12364;&#12391;&#12365;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BARBARIAN_USE_BONUSES</Tag>
+		<English>[ICON_BULLET]Uses the resources of the connected barbarian cities</English>
+		<French>[ICON_BULLET]Uses the resources of the connected barbarian cities</French>
+		<German>[ICON_BULLET]Uses the resources of the connected barbarian cities</German>
+		<Italian>[ICON_BULLET]Uses the resources of the connected barbarian cities</Italian>
+		<Spanish>[ICON_BULLET]Uses the resources of the connected barbarian cities</Spanish>
+		<Japanese>[ICON_BULLET]&#12388;&#12394;&#12364;&#12427;&#34542;&#26063;&#12398;&#37117;&#24066;&#12398;&#36039;&#28304;&#12434;&#20351;&#12360;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_UNIT_SUPPLY</Tag>
 		<English>[ICON_BULLET]%D1_Percent%% unit supply cost</English>
 		<French>[ICON_BULLET]%D1_Percent%% unit supply cost</French>

@@ -86,6 +86,9 @@ m_bBarbarianHandOverCities(false),
 m_bBarbarianCityView(false),
 m_bBarbarianUnitsJoin(false),
 m_iBarbarianGatherRange(0),
+m_bBarbarianShareMilitaryTech(false),
+m_bBarbarianTrade(false),
+m_bBarbarianUseBonuses(false),
 m_iStartBiasCoastal(0),
 m_iStartBiasRiver(0),
 m_piStartBiasTerrains(NULL),
@@ -928,6 +931,24 @@ bool CvTraitInfo::isBarbarianUnitsJoin() const
 int CvTraitInfo::getBarbarianGatherRange() const
 {
 	return m_iBarbarianGatherRange;
+}
+
+// Barbarian/bShareMilitaryTech (added by this mod): the barbarians get the military techs of the team
+bool CvTraitInfo::isBarbarianShareMilitaryTech() const
+{
+	return m_bBarbarianShareMilitaryTech;
+}
+
+// Barbarian/bTrade (added by this mod): trade routes with the barbarian cities
+bool CvTraitInfo::isBarbarianTrade() const
+{
+	return m_bBarbarianTrade;
+}
+
+// Barbarian/bUseBonuses (added by this mod): the resources of the connected barbarian cities
+bool CvTraitInfo::isBarbarianUseBonuses() const
+{
+	return m_bBarbarianUseBonuses;
 }
 
 // PassableTerrainsInBorders / PassableFeaturesInBorders (added by this mod): the units of the player enter these impassable
@@ -4824,6 +4845,9 @@ void CvTraitInfo::readNodes2(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_bBarbarianCityView, "bCityView");
 		pXML->GetChildXmlValByName(&m_bBarbarianUnitsJoin, "bUnitsJoin");
 		pXML->GetChildXmlValByName(&m_iBarbarianGatherRange, "iGatherRange");
+		pXML->GetChildXmlValByName(&m_bBarbarianShareMilitaryTech, "bShareMilitaryTech");
+		pXML->GetChildXmlValByName(&m_bBarbarianTrade, "bTrade");
+		pXML->GetChildXmlValByName(&m_bBarbarianUseBonuses, "bUseBonuses");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 

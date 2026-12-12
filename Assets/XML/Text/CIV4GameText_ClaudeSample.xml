@@ -3267,4 +3267,22 @@
 		<Spanish>A barbarian %s1 has joined you.</Spanish>
 		<Japanese>&#34542;&#26063;&#12398;%s1&#12364;&#37197;&#19979;&#12395;&#21152;&#12431;&#12426;&#12414;&#12375;&#12383;&#12290;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_BARBARIAN_LEARNED_TECH</Tag>
+		<English>The barbarians have learned %s1 from you.</English>
+		<French>The barbarians have learned %s1 from you.</French>
+		<German>The barbarians have learned %s1 from you.</German>
+		<Italian>The barbarians have learned %s1 from you.</Italian>
+		<Spanish>The barbarians have learned %s1 from you.</Spanish>
+		<Japanese>&#34542;&#26063;&#12364;%s1&#12434;&#35226;&#12360;&#12414;&#12375;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_BARBARIAN_TRIBUTE</Tag>
+		<English>Tribute of the barbarian cities: [ICON_GOLD]%d1</English>
+		<French>Tribute of the barbarian cities: [ICON_GOLD]%d1</French>
+		<German>Tribute of the barbarian cities: [ICON_GOLD]%d1</German>
+		<Italian>Tribute of the barbarian cities: [ICON_GOLD]%d1</Italian>
+		<Spanish>Tribute of the barbarian cities: [ICON_GOLD]%d1</Spanish>
+		<Japanese>&#34542;&#26063;&#12398;&#37117;&#24066;&#12363;&#12425;&#12398;&#36002;&#32013;: [ICON_GOLD]%d1</Japanese>
+	</TEXT>
 </Civ4GameText>
