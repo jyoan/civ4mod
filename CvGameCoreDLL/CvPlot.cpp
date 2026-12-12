@@ -3400,29 +3400,46 @@ int CvPlot::getBuildTime(BuildTypes eBuild) const
 int CvPlot::getBuildTurnsLeft(BuildTypes eBuild, int iNowExtra, int iThenExtra) const
 {
 	CLLNode<IDInfo>* pUnitNode;
+	const CvPlot* pLoopPlot;
 	CvUnit* pLoopUnit;
 	int iNowBuildRate;
 	int iThenBuildRate;
 	int iBuildLeft;
 	int iTurnsLeft;
+	int iNumPlots;
+	int iI;
 
 	iNowBuildRate = iNowExtra;
 	iThenBuildRate = iThenExtra;
 
-	pUnitNode = headUnitNode();
+	// The workers on this plot, and for a build with bFromAdjacentPlot also on the adjacent ones, that work on this plot
+	// (changed by this mod)
+	iNumPlots = (GC.getBuildInfo(eBuild).isFromAdjacentPlot() ? (NUM_DIRECTION_TYPES + 1) : 1);
 
-	while (pUnitNode != NULL)
+	for (iI = 0; iI < iNumPlots; iI++)
 	{
-		pLoopUnit = ::getUnit(pUnitNode->m_data);
-		pUnitNode = nextUnitNode(pUnitNode);
+		pLoopPlot = ((iI == 0) ? this : plotDirection(getX_INLINE(), getY_INLINE(), (DirectionTypes)(iI - 1)));
 
-		if (pLoopUnit->getBuildType() == eBuild)
+		if (pLoopPlot == NULL)
 		{
-			if (pLoopUnit->canMove())
+			continue;
+		}
+
+		pUnitNode = pLoopPlot->headUnitNode();
+
+		while (pUnitNode != NULL)
+		{
+			pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
+
+			if (pLoopUnit->getBuildType() == eBuild && pLoopUnit->getBuildPlot() == this)
 			{
-				iNowBuildRate += pLoopUnit->workRate(false);
+				if (pLoopUnit->canMove())
+				{
+					iNowBuildRate += pLoopUnit->workRate(false);
+				}
+				iThenBuildRate += pLoopUnit->workRate(true);
 			}
-			iThenBuildRate += pLoopUnit->workRate(true);
 		}
 	}
 

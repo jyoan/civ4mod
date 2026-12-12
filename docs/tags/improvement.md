@@ -129,8 +129,8 @@
 - 人間の労働者は、この作業のために通れないタイル（山岳など）に入らなくなる（`bMakesPassable`・`bTunnel` の施設の作業。`CvUnit::canEnterImpassablePlot`）。
 - AI（自動化した労働者も）は、これまでどおり自分のいるタイルで作業する。
 - 作業のボタンの説明に 1 行（`TXT_KEY_ACTION_PICK_ADJACENT_PLOT`）。ボタンの説明の産出の予測は、ユニットのいるタイルのまま。
-- `bForcedLabor` の昇進の即時完成は、ユニットのいるタイルの作業だけ。
-- 作業の残りターンの表示は、作るタイルにいるユニットだけを数える（BtS のまま）。
+- `bForcedLabor` の昇進の即時完成は、選んだタイルの作業にも効く（2026-12-12）。
+- 作業の残りターンの表示（ユニットの説明・作業の列・ボタンの説明）と `CvPlot::getBuildTurnsLeft` は、作るタイルと、そのタイルを選んでいる隣のユニットを数える（`CvUnit::getBuildPlot`。2026-12-12）。
 
 ### `ImprovementInfo/bMakesPassable`、`iPassageMoveCost`
 
