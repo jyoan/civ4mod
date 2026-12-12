@@ -6416,12 +6416,12 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Knight/Knight.nif</NIF>
-			<KFM>Art/Units/Knight/Knight.kfm</KFM>
-			<SHADERNIF>Art/Units/Knight/Knight_FX.nif</SHADERNIF>
+			<NIF>Art/Units/MountedSwordsman_Mongol/Mounted_Swordsman_Mongol.nif</NIF>
+			<KFM>Art/Units/MountedSwordsman_Mongol/Mounted_Swordsman_Mongol.kfm</KFM>
+			<SHADERNIF>Art/Units/MountedSwordsman_Mongol/Mounted_Swordsman_Mongol_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
 				<fShadowScale>1.0</fShadowScale>
 			</ShadowDef>
 			<fBattleDistance>0.35</fBattleDistance>

@@ -718,7 +718,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `PROMOTION_SCOURGE_MOUNTED`・`_MELEE`・`_ARMOR`（神の鞭（騎乗）など） | `ConditionalCombat/BonusCombatPercents` で資源 1 つにつき +5%、`iBonusCombatMaxPercent` 50。騎乗は馬・象牙・鉄、白兵戦は銅・鉄、装甲は石油・アルミニウム。ボタンは Codex の画像 |
 | `PROMOTION_HUN_RAIDER`（草原の略奪者）・`PROMOTION_HUN_DISGUISE`（国籍秘匿） | 固有ユニットの `FreePromotions` の目印と、`bHiddenNationality`。ボタンは Codex の画像 |
 | `SPELL_HUN_DISGUISE`（国籍を隠す）・`SPELL_HUN_REVEAL`（国籍を明かす） | 国籍秘匿の付け外し（`PyResult` で `finishMoves`、AI は使わない） |
-| `UNIT_HUN_HORSE_ARCHER`（フンの弓騎兵）・`UNIT_HUN_KNIGHT`（フンの重騎兵） | 弓騎兵・騎士の複製に `PROMOTION_HUN_RAIDER`。3D は本体のまま、ボタンは専用の `ART_DEF_UNIT_HUN_*` で Codex の画像 |
+| `UNIT_HUN_HORSE_ARCHER`（フンの弓騎兵）・`UNIT_HUN_KNIGHT`（フンの重騎兵） | 弓騎兵・騎士の複製に `PROMOTION_HUN_RAIDER`。3D は、重騎兵が Warlords のモンゴル騎馬剣士（`MountedSwordsman_Mongol`。2026-12-12。騎士の西洋風のモデルから差し替え）、弓騎兵は本体のまま。ボタンは専用の `ART_DEF_UNIT_HUN_*` で Codex の画像 |
 | `IMPROVEMENT_HUN_*`・`BUILD_HUN_*`（焼畑・乱獲漁船・乱獲捕鯨船・遊牧地・露天掘り・乱掘油井・乱掘海上油田・乱掘採石場・皆伐・収奪農園・巻狩り場・徴発ワイナリー） | 本体の 12 の施設と作業の複製。施設は `ReplacedImprovement`・主な産出 +1・`Transform`（`iTurns` 10、`bAbsorbBonus`）、作業は `PrereqOrTraits` と `ReplacedBuild`。作業のボタンは Codex の画像（本体のボタンに印）、施設のボタンは本体のまま |
 | `PROJECT_HUN_MIGRATE_*`（移動（北）など 8 個） | `RelocateDirection`、`PrereqOrTraits` に民族大移動、前提技術なし、`iCost` 60。ボタンは Codex の画像 |
 | `BUILD_COTTAGE`・`WORKSHOP`・`WINDMILL`・`WATERMILL`・`FOREST_PRESERVE`（civ-design の値） | `DisableTraits` に民族大移動 |
