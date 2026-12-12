@@ -2074,15 +2074,6 @@
 		<Japanese>&#25991;&#35328;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CIVIC_TEST_EVENT_TEXTS</Tag>
-		<English>Test Civic (Event Texts)</English>
-		<French>Test Civic (Event Texts)</French>
-		<German>Test Civic (Event Texts)</German>
-		<Italian>Test Civic (Event Texts)</Italian>
-		<Spanish>Test Civic (Event Texts)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#12452;&#12505;&#12531;&#12488;&#12398;&#25991;&#35328;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_TEST_IGNORE_EVENT_BUTTON</Tag>
 		<English>[COLOR_YELLOW][Test] The text of the ignore button (nothing happens)[COLOR_REVERT]</English>
 		<French>[COLOR_YELLOW][Test] The text of the ignore button (nothing happens)[COLOR_REVERT]</French>

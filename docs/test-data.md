@@ -524,7 +524,7 @@
 
 ## `TRAIT_TEST_EVENT_TEXTS`（検証用志向（イベントの文言））
 
-- 2026-12-12（ハールーン・アッ＝ラシードの案）。`Events/iChancePercent`（400）・`IgnoreButton`・`IgnoreMessages`（2 つ）の確認用（複製元なし）。確かめやすいように `bIgnore`（1）・`iChanceChange`（9）・`bNoFirstDelay`（1）も書いた。検証用社会制度（イベントの文言）`CIVIC_TEST_EVENT_TEXTS` を採用している間だけ持つ（法律の区分）。
+- 2026-12-12（ハールーン・アッ＝ラシードの案）。`Events/iChancePercent`（400）・`IgnoreButton`・`IgnoreMessages`（2 つ）の確認用（複製元なし）。確かめやすいように `bIgnore`（1）・`iChanceChange`（9）・`bNoFirstDelay`（1）も書いた。検証用社会制度（イベントの文言）`CIVIC_TEST_EVENT_TEXTS` で配っていたが、確認後の 2026-12-12 にその社会制度を削除した（`bedd1c6` から戻せる）。
 - 発生率: 古代は (1 + 9) × 5 = 50%。だいたい 2 ターンに 1 回イベントが来る。
 - 確認: 検証用 AI 文明・検証用指導者（普通）でプレイし、1 ターン目にこの社会制度を採用する。
   - 志向の説明に「毎ターンのランダムイベントの発生率に 9% を足す」と「毎ターンのランダムイベントの発生率 +400%」が出る。
