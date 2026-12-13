@@ -66,6 +66,11 @@
 - 2026-12-13。複製元: 検証用社会制度（連続イベント）
 - 採用している間は `FreeTraits` で `TRAIT_TEST_UNKNOWN_TECH` を得る（`docs/test-data.md`）。
 
+## `CIVIC_TEST_SHIPWRECK`（検証用社会制度（漂着））
+
+- 2026-12-13。複製元: 検証用社会制度（未知の技術）
+- 採用している間は `FreeTraits` で `TRAIT_TEST_SHIPWRECK` を得る（`docs/test-data.md`）。
+
 ## `BUILDING_TEST` / `BUILDINGCLASS_TEST`（検証用建物）
 
 - 複製元: 兵舎
@@ -612,6 +617,12 @@
 - `PROMOTION_TEST_TECH_GAP`: `iPerTech` 4、`iMax` 40（技術 10 個の差で頭打ち）。ボタンは戦闘術Ⅰ
 - `PROMOTION_TEST_TECH_GAP_COST`: `iPerTechCost` 6、上限なし。ボタンは戦闘術Ⅲ
 - `TRAIT_TEST_TECH_GAP` が、前者を白兵、後者を弓兵に配る。
+
+## `PROMOTION_TEST_SHIPWRECK`（検証用昇進（漂着））
+
+- 2026-12-13。複製元なし。`Shipwreck` の確認用。
+- `iRange` 2、`iHealthPercent` 50、`DeadlyTerrains` は `TERRAIN_OCEAN`。ボタンは航海術Ⅰ
+- `TRAIT_TEST_SHIPWRECK` が全部の船に配る。
 
 ## 検証用呪文（`SPELL_TEST_*`）は無効
 

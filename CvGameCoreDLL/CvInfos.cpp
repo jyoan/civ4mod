@@ -2014,6 +2014,8 @@ m_iGoldenAgeCombatPercent(0),
 m_bRiverAttack(false),
 m_bForcedLabor(false),
 m_iConstructionWorkRate(0),
+m_iShipwreckRange(0),
+m_iShipwreckHealthPercent(0),
 m_iRiverCrossingDamagePercent(0),
 m_bRemovedByCombat(false),
 m_bRemovedWhenHealed(false),
@@ -2772,6 +2774,42 @@ void CvPromotionInfo::readConstructionBuilds()
 
 		m_aiConstructionBuilds.push_back(iBuild);
 	}
+}
+
+// Shipwreck (added by this mod): see CvUnit::shipwreckCargo
+int CvPromotionInfo::getShipwreckRange() const
+{
+	return m_iShipwreckRange;
+}
+
+int CvPromotionInfo::getShipwreckHealthPercent() const
+{
+	return m_iShipwreckHealthPercent;
+}
+
+int CvPromotionInfo::getNumShipwreckDeadlyTerrains() const
+{
+	return (int)m_aiShipwreckDeadlyTerrains.size();
+}
+
+int CvPromotionInfo::getShipwreckDeadlyTerrain(int i) const
+{
+	return ((i > -1) && (i < getNumShipwreckDeadlyTerrains())) ? m_aiShipwreckDeadlyTerrains[i] : NO_TERRAIN;
+}
+
+bool CvPromotionInfo::isShipwreckDeadlyTerrain(int iTerrain) const
+{
+	int i;
+
+	for (i = 0; i < getNumShipwreckDeadlyTerrains(); i++)
+	{
+		if (m_aiShipwreckDeadlyTerrains[i] == iTerrain)
+		{
+			return true;
+		}
+	}
+
+	return false;
 }
 
 // BonusAffinities and BuildingCombatPercents: the bonuses, special buildings and building classes are loaded after the
@@ -3552,13 +3590,24 @@ void CvPromotionInfo::read(FDataStreamBase* stream)
 		stream->Read(&m_iTechGapPerTechCost);
 		stream->Read(&m_iTechGapMaxPercent);
 	}
+
+	// uiFlag < 32: cache written before Shipwreck existed
+	m_iShipwreckRange = 0;
+	m_iShipwreckHealthPercent = 0;
+	m_aiShipwreckDeadlyTerrains.clear();
+	if (uiFlag > 31)
+	{
+		stream->Read(&m_iShipwreckRange);
+		stream->Read(&m_iShipwreckHealthPercent);
+		readPrereqOrTraits(stream, m_aiShipwreckDeadlyTerrains);
+	}
 }
 
 void CvPromotionInfo::write(FDataStreamBase* stream)
 {
 	CvHotkeyInfo::write(stream);
 
-	uint uiFlag = 31;	// 31: ConditionalCombat/TechGap, 30: Construction, 29: iConqueredCityAttack, 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by this mod)
+	uint uiFlag = 32;	// 32: Shipwreck, 31: ConditionalCombat/TechGap, 30: Construction, 29: iConqueredCityAttack, 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by this mod)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iLayerAnimationPath);			
@@ -3730,6 +3779,10 @@ void CvPromotionInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iTechGapPerTech);
 	stream->Write(m_iTechGapPerTechCost);
 	stream->Write(m_iTechGapMaxPercent);
+
+	stream->Write(m_iShipwreckRange);
+	stream->Write(m_iShipwreckHealthPercent);
+	writePrereqOrTraits(stream, m_aiShipwreckDeadlyTerrains);
 }
 
 // Reads a list like <BonusAffinities> (szListTag): any number of szItemTag with szTypeTag and the number szValueTag. The
@@ -4114,6 +4167,15 @@ bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_bPillageNoMoveCost, "bNoMoveCost");
 		pXML->GetChildXmlValByName(&m_iPillageHealPercent, "iHealPercent");
 		pXML->GetChildXmlValByName(&m_iPillageExperience, "iExperience");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	// Shipwreck (added by this mod). Terrains are loaded before promotions
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Shipwreck"))
+	{
+		pXML->GetChildXmlValByName(&m_iShipwreckRange, "iRange");
+		pXML->GetChildXmlValByName(&m_iShipwreckHealthPercent, "iHealthPercent");
+		readTypeList(pXML, "DeadlyTerrains", m_aiShipwreckDeadlyTerrains);
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 

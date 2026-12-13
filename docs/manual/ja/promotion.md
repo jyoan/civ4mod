@@ -225,6 +225,37 @@
 </Pillage>
 ```
 
+## 沈んだ船の積み荷
+
+### PromotionInfo/Shipwreck
+
+この昇進を持つ船が消えると、乗っているユニットは死なずに、近くの陸か都市へ移る（漂着）。
+
+| タグ | 値 | 意味 |
+|---|---|---|
+| `iRange` | 整数 | 船のタイルから何タイル以内（縦・横・斜めの歩数）へ移れるか。1 以上で有効。 |
+| `iHealthPercent` | 整数（%） | 移ったユニットの体力を、今の体力のこの % にする（1 より下げない）。省略・0・100 なら今のまま。 |
+| `DeadlyTerrains` | `<TerrainType>` のリスト | 船がこの地形のタイルで消えたときは、本体どおり全員死ぬ。書いていない地形（川や都市の陸のタイルも）では助かる。 |
+
+- 船の消え方は問わない（戦闘・航空攻撃・核・解散・資金不足の解散・イベント）。持ち主が滅びるときとワールドビルダーでの削除は除く。
+- 陸のユニット（非戦闘ユニットも）は、ふだんの移動で入れる陸のタイルへ移る。戦争中の相手の領土には移るが、通行条約のない平時の相手の領土には移らない。
+- 航空機とミサイルは、基地にできる自分か味方の都市（空きがあるもの）へ移る。
+- 敵の都市と、見えている敵のユニットがいるタイルには移らない。移れるタイルがなければ、そのユニットは死ぬ。
+- 一番近いタイルを選ぶ。同じ距離なら戦争中の相手の領土でないタイル。船が川や都市の陸のタイルにいれば、そこで降りるだけ。
+- 移ったユニットはそのターンは動けない。持ち主にメッセージが出る。
+- 効くかどうかは船の昇進で決まる。全部の船に配るときは、志向の `FreePromotionSets` で `bFreePromotionAllUnitCombats` と `bFreePromotionNoUnitCombat` に `FreePromotionDomains` の `DOMAIN_SEA` を付ける。
+- Python: `CvPromotionInfo.getShipwreckRange()`、`getShipwreckHealthPercent()`、`getNumShipwreckDeadlyTerrains()`、`getShipwreckDeadlyTerrain(i)`。
+
+```xml
+<Shipwreck>
+	<iRange>3</iRange>
+	<iHealthPercent>50</iHealthPercent>
+	<DeadlyTerrains>
+		<TerrainType>TERRAIN_OCEAN</TerrainType>
+	</DeadlyTerrains>
+</Shipwreck>
+```
+
 ## そのほかの能力
 
 ### PromotionInfo/bNoDamagePenalty

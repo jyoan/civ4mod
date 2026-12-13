@@ -306,3 +306,25 @@
 - セーブしない値（`CvUnit::m_iConstructionCount`・`m_iConstructionWorkRate`。`updatePromotionCounts` で数え直す）。
 - Python は `CvPromotionInfo.isConstruction()`・`getConstructionWorkRate()`・`getNumConstructionBuilds()`・`getConstructionBuild(i)`・`isConstructionBuild(iBuild)`。
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=30`
+
+### `PromotionInfo/Shipwreck`（`iRange`・`iHealthPercent`・`DeadlyTerrains`）
+
+- ファイル: `CIV4PromotionInfos.xml`
+- 2026-12-13（ヴァイキングの漂着）。この昇進を持つ船が消えると、乗っているユニットは死なずに、船のタイルから `iRange` タイル以内（縦横斜めの歩数。3 なら 7×7 の範囲）の一番近いタイルへ移る（`CvUnit::shipwreckCargo`。`CvUnit::kill` が積み荷を殺す前に呼ぶ）。`iRange` が 1 以上で有効。
+- 船の消え方は問わない（戦闘・航空攻撃・核・解散・資金不足の解散・イベント・押し出される先がないとき）。持ち主が滅びるとき（もう生きていない）とワールドビルダーでの削除は除く。アップグレードと譲渡では、積み荷はそれより前に新しい船に移る。
+- `DeadlyTerrains`（`TerrainType` を何個でも）: 船がこの地形のタイルで消えたときは、BtS どおり全員死ぬ。書いていない地形（川や都市の陸のタイルを含む）では助かる。
+- 移る先（`CvUnit::canShipwreckInto`）:
+  - 陸のユニット（非戦闘ユニットも）: 陸のタイルで、ふだんの移動で入れるところ（`canMoveInto`。通行条約のない平時の相手の領土・通れない地形は不可。戦争中の相手の領土は可）。トンネルでしか通れないタイルは不可。
+  - 航空機（ミサイルも）: 基地にできる自分か味方の都市・砦（ふだんの基地の移動と同じ。空きがない都市は不可）。
+  - どちらも、敵の都市と、見えている敵のユニットがいるタイルには移らない。
+  - 船のタイルそのもの（川の陸のタイルや都市）が一番近い。そこでは船から降りるだけ。
+  - 選ぶ順: 歩数の少ないもの、同じなら戦争中の相手の領土でないもの、それでも同じならループの順（乱数は使わない）。ユニットごとに選ぶので、ふつうは全員が同じタイルに移る。
+  - 移る先がなければ、そのユニットは BtS どおり死ぬ。
+- 移ったユニットは、今の体力に `iHealthPercent` を掛けた体力になる（1 より下げない）。0（未指定）と 100 以上なら今のまま。そのターンは動けない（`finishMoves`。相手のターンに沈んだときは、自分のターンに普通に動ける）。
+- 持ち主に「〜が沈み、乗っていたユニット N 体が漂着しました」（`TXT_KEY_MISC_SHIPWRECK_SURVIVORS`。最初に移ったユニットのタイルを示す）。
+- 昇進が複数あれば、`iRange` が一番長い昇進の値をすべて使う（`CvUnit::getShipwreckPromotion`）。
+- 効くかどうかは船の昇進で決まり、乗っているユニットの持ち主は見ない。志向から配るときは `FreePromotionSets` で `bFreePromotionAllUnitCombats` と `bFreePromotionNoUnitCombat` に `FreePromotionDomains` の `DOMAIN_SEA` を付ける（全部の船）。
+- あわせて直した BtS の動き: 敵がタイルに入るとき（`CvUnit::setXY`）、そのタイルのユニットを順に押し出すか捕獲するが、先に船が押し出されるか沈んでタイルを離れた積み荷まで、移った先で捕獲していた。タイルにもういないユニットは飛ばす。
+- 説明文 `TXT_KEY_PROMOTION_SHIPWRECK`・`TXT_KEY_PROMOTION_SHIPWRECK_DEADLY`（地形の名前を並べる）・`TXT_KEY_PROMOTION_SHIPWRECK_HEALTH`（1〜99 のとき）。
+- Python は `CvPromotionInfo.getShipwreckRange()`・`getShipwreckHealthPercent()`・`getNumShipwreckDeadlyTerrains()`・`getShipwreckDeadlyTerrain(i)`。
+- キャッシュの形式: `CvPromotionInfo` `uiFlag=32`

@@ -255,6 +255,10 @@ void CyInfoPythonInterface1()
 		.def("getNumConstructionBuilds", &CvPromotionInfo::getNumConstructionBuilds, "int () - (added by this mod)")
 		.def("getConstructionBuild", &CvPromotionInfo::getConstructionBuild, "int (int i) - (added by this mod)")
 		.def("isConstructionBuild", &CvPromotionInfo::isConstructionBuild, "bool (int iBuild) - (added by this mod)")
+		.def("getShipwreckRange", &CvPromotionInfo::getShipwreckRange, "int () - Shipwreck/iRange (added by this mod)")
+		.def("getShipwreckHealthPercent", &CvPromotionInfo::getShipwreckHealthPercent, "int () - Shipwreck/iHealthPercent (added by this mod)")
+		.def("getNumShipwreckDeadlyTerrains", &CvPromotionInfo::getNumShipwreckDeadlyTerrains, "int () - Shipwreck/DeadlyTerrains (added by this mod)")
+		.def("getShipwreckDeadlyTerrain", &CvPromotionInfo::getShipwreckDeadlyTerrain, "int (int i) - (added by this mod)")
 
 		.def("getSound", &CvPromotionInfo::getSound, "string ()")
 

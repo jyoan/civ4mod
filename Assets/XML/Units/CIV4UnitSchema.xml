@@ -1114,6 +1114,16 @@
 		<element type="iHealPercent" minOccurs="0"/>
 		<element type="iExperience" minOccurs="0"/>
 	</ElementType>
+	<ElementType name="iRange" content="textOnly" dt:type="int"/>
+	<ElementType name="iHealthPercent" content="textOnly" dt:type="int"/>
+	<ElementType name="DeadlyTerrains" content="eltOnly">
+		<element type="TerrainType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="Shipwreck" content="eltOnly">
+		<element type="iRange" minOccurs="0"/>
+		<element type="iHealthPercent" minOccurs="0"/>
+		<element type="DeadlyTerrains" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="PromotionInfo" content="eltOnly">
 		<!-- Basic -->
 		<element type="Type"/>
@@ -1155,6 +1165,7 @@
 		<element type="iInterceptChange" minOccurs="0"/>
 		<element type="iEvasionChange" minOccurs="0"/>
 		<element type="iCargoChange" minOccurs="0"/>
+		<element type="Shipwreck" minOccurs="0"/>
 		<element type="iCollateralDamageChange" minOccurs="0"/>
 		<element type="iBombardRateChange" minOccurs="0"/>
 		<!-- Combat -->

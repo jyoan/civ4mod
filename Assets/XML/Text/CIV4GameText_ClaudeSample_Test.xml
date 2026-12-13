@@ -2244,4 +2244,40 @@
 		<Spanish>Test Civic (Unknown Techs)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#26410;&#30693;&#12398;&#25216;&#34899;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TEST_SHIPWRECK</Tag>
+		<English>Test Promotion (Shipwreck)</English>
+		<French>Test Promotion (Shipwreck)</French>
+		<German>Test Promotion (Shipwreck)</German>
+		<Italian>Test Promotion (Shipwreck)</Italian>
+		<Spanish>Test Promotion (Shipwreck)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#26119;&#36914;&#65288;&#28418;&#30528;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_SHIPWRECK</Tag>
+		<English>Test Trait (Shipwreck)</English>
+		<French>Test Trait (Shipwreck)</French>
+		<German>Test Trait (Shipwreck)</German>
+		<Italian>Test Trait (Shipwreck)</Italian>
+		<Spanish>Test Trait (Shipwreck)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#28418;&#30528;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_SHIPWRECK_SHORT</Tag>
+		<English>Shipwreck</English>
+		<French>Shipwreck</French>
+		<German>Shipwreck</German>
+		<Italian>Shipwreck</Italian>
+		<Spanish>Shipwreck</Spanish>
+		<Japanese>&#28418;&#30528;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_SHIPWRECK</Tag>
+		<English>Test Civic (Shipwreck)</English>
+		<French>Test Civic (Shipwreck)</French>
+		<German>Test Civic (Shipwreck)</German>
+		<Italian>Test Civic (Shipwreck)</Italian>
+		<Spanish>Test Civic (Shipwreck)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#28418;&#30528;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>
