@@ -311,15 +311,16 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
   - `iAnarchyTurns`: 無政府期間のターン数（ゲーム速度の `iAnarchyPercent` を掛けて切り上げ。2 なら迅速 2・通常 2・エピック 3・マラソン 4）。
   - `iUnhappiness`: 決議の宗教（`getVoteSourceReligion`）がある都市の不満（`CvCity::getExcommunicationUnhappiness`、都市の不満の説明に `TXT_KEY_ANGER_EXCOMMUNICATION`）。
   - `iAttitudeChange`: その宗教を国教にしている別のチームのプレイヤーの態度（負の値。`CvPlayer::getExcommunicatedAttitude`、態度の説明に `TXT_KEY_MISC_ATTITUDE_EXCOMMUNICATED`）。
-  - `iDecayTurns`: ○ ターンごと（ゲーム速度の `iAnarchyPercent` を掛ける）に不満と態度が 1 ずつ 0 に戻る。0 なら戻らない。両方 0 になると破門は終わる（`CvPlayer::doExcommunicationDecay`）。
-  - `bStopTrading`: 投票できる加盟国とその国のあいだの取引（相互通行条約・資源・資金など）をすべて破棄する。`bForceNoTrade` の `stopTradingWithTeam` と違い、結んでから `PEACE_TREATY_LENGTH` ターンたっていない取引も破棄する。和平の取引と、属国が破棄できない取引は残す。一度きりで、そのあと結び直すのは止めない。
+  - `iDecayTurns`: ○ ターンごと（ゲーム速度の `iAnarchyPercent` を掛ける）に不満と態度が 1 ずつ 0 に戻る。0 なら戻らない。両方 0 になると破門は終わる（`CvPlayer::doExcommunicationDecay`）。破門が終わる方法はこれだけ。破門の間は、都市の不満の説明と態度の説明に残りのターン数が出る（`CvPlayer::getExcommunicationTurnsLeft`、`TXT_KEY_ANGER_EXCOMMUNICATION_TURNS`・`TXT_KEY_MISC_ATTITUDE_EXCOMMUNICATED_TURNS`。戻らないときは出さない）。
+  - `bStopTrading`: 投票できる加盟国とその国のあいだの取引（相互通行条約・資源・資金など）をすべて破棄する。`bForceNoTrade` の `stopTradingWithTeam` と違い、結んでから `PEACE_TREATY_LENGTH` ターンたっていない取引も破棄する。和平の取引と、属国が破棄できない取引は残す。破門の間（2026-12-13）は、両者のあいだで新しい取引も結べない。戦争中の和平交渉は結べる（和平と一緒に渡す資金・都市なども）。人間も AI も同じ（`CvPlayer::canTradeItem` → `isExcommunicationTradeBanned`）。すでにある和平・属国の取引は残る（`CvDeal::verify` は `canTradeItem` を使わない）。
+  - 票（2026-12-13）: 破門の間、その決議の機関（使徒宮殿）の決議で票が 0 になる（`CvPlayer::getVotes`。事務総長の選挙も）。加盟国からは外れない。別の機関（国連）の票は変わらない（`CvPlayer::isExcommunicated(eVoteSource)`）。
   - 事務総長のチームで志向を持つプレイヤーは、その国の「図々しい要求をした」（`MEMORY_MADE_DEMAND`）を忘れる。
-  - 再び破門されると不満と態度を足す（宗教が違えば置き換える）。セーブデータ（`CvPlayer` の `uiFlag` 24）。
+  - 破門の間は再び破門の対象にならない（`CvPlayer::canExcommunicate`。2026-12-13 までは再び破門されると不満と態度を足していた）。セーブデータ（`CvPlayer` の `uiFlag` 24。可決した決議と機関は 29。28 以下のセーブで破門中の国は、取引の禁止と票の 0 がない）。
 - 否決: 何もしない。
 - 拒否（defy）できない（`CvPlayer::canDefyResolution`）。
 - AI の投票（`CvPlayerAI::AI_diploVote`）: 対象は必ず反対（事務総長と友好的でも）。ほかは破門できるか、対象への態度が用心以下なら賛成。AI の事務総長は、自分のチームが賛成する破門の選択肢を優先して選ぶ（`VoteSources` の項）。
 - `VOTE_EXCOMMUNICATE` の値: 無政府 2・不満 3・態度 −4・10 ターンごとに戻る・交易停止。`iMinVoters` 3（正式加盟国が 3 未満では出ない）。
-- Python は `CyPlayer.getExcommunicationReligion()`・`getExcommunicationUnhappiness()`・`getExcommunicatedAttitude(eFromPlayer)`（`CvVoteInfo` のタグは Python に出していない）
+- Python は `CyPlayer.getExcommunicationReligion()`・`getExcommunicationUnhappiness()`・`getExcommunicatedAttitude(eFromPlayer)`・`isExcommunicated(eVoteSource)`・`isExcommunicationTradeBanned(ePlayer)`・`getExcommunicationTurnsLeft()`（`CvVoteInfo` のタグは Python に出していない）
 
 ## `VoteInfo/Crusade`（`bNoStateReligion`・`iTurns`・`bNoPeace`・`PromotionType`・`iAttitudeChange`・`AttitudeThreshold`・`iDefyMemoryCount`・`bSecretaryGeneralNoWar`・`iCooldownTurns`）
 

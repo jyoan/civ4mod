@@ -362,7 +362,8 @@
 - 2026-12-06。`Excommunication` の確認用（複製元なし）。検証用社会制度（破門）`CIVIC_TEST_EXCOMMUNICATION` を採用している間だけ持つ（`FreeTraits`。労働の区分）。
 - `AttitudeThreshold` `ATTITUDE_ANNOYED`。`VoteSources`: 使徒宮殿で常に事務総長、追加の票 20%、決議の間隔 −50%。
 - 確認: 検証用 AI 文明（要求の指導者 `LEADER_TEST_DEMANDER`）を相手にし、双方を同じ国教にする。AI へのマウスオーバーに「（破門の判定）」の行が出る。AI の要求に返答すると態度が下がり（`LEADER_TEST` は要求 1 回で −2）、苛立ち以下で赤い「破門の対象」になる。
-- 社会制度 `CIVIC_TEST_EXCOMMUNICATION` は確認後の 2026-12-12 に削除した（`docs/test-data-other.md` の「削除した検証用社会制度」）。
+- 社会制度 `CIVIC_TEST_EXCOMMUNICATION` は確認後の 2026-12-12 に削除し、破門の第 4 段階の確認のため 2026-12-13 に `cf255a6` から戻した（労働の区分のまま）。
+- 確認（第 4 段階、2026-12-13）: 破門された AI と、使徒宮殿の投票できる加盟国のあいだで、外交の画面の取引（相互通行・資源・資金・技術）が出せない。戦争中なら和平の取引は結べる。破門された AI の票が使徒宮殿の決議で 0（国連は変わらない）。破門の選択肢にその AI が出ない。都市の不満と態度の説明に「あと ○ ターン」。
 
 ## `TRAIT_TEST_NOMAD`（検証用志向（遊牧））・`CIVIC_TEST_NOMAD`（検証用社会制度（遊牧））・`PROJECT_TEST_RELOCATE_*`（検証用移動（北）など 8 個）
 

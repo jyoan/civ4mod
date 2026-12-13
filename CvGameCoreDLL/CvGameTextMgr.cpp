@@ -11548,7 +11548,14 @@ void CvGameTextMgr::setAngerHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		iAnger = ((iNewAnger - iOldAnger) + std::min(0, iOldAnger));
 		if (iAnger > 0)
 		{
-			szBuffer.append(gDLL->getText("TXT_KEY_ANGER_EXCOMMUNICATION", iAnger));
+			if (GET_PLAYER(city.getOwnerINLINE()).getExcommunicationTurnsLeft() > 0)
+			{
+				szBuffer.append(gDLL->getText("TXT_KEY_ANGER_EXCOMMUNICATION_TURNS", iAnger, GET_PLAYER(city.getOwnerINLINE()).getExcommunicationTurnsLeft()));
+			}
+			else
+			{
+				szBuffer.append(gDLL->getText("TXT_KEY_ANGER_EXCOMMUNICATION", iAnger));
+			}
 			szBuffer.append(NEWLINE);
 		}
 		iOldAnger = iNewAnger;
@@ -14371,7 +14378,14 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 		iAttitudeChange = GET_PLAYER(eTargetPlayer).getExcommunicatedAttitude(ePlayer);
 		if ((iPass == 0) ? (iAttitudeChange > 0) : (iAttitudeChange < 0))
 		{
-			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_EXCOMMUNICATED", iAttitudeChange).GetCString());
+			if (GET_PLAYER(eTargetPlayer).getExcommunicationTurnsLeft() > 0)
+			{
+				szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_EXCOMMUNICATED_TURNS", iAttitudeChange, GET_PLAYER(eTargetPlayer).getExcommunicationTurnsLeft()).GetCString());
+			}
+			else
+			{
+				szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_EXCOMMUNICATED", iAttitudeChange).GetCString());
+			}
 			szBuffer.append(NEWLINE);
 			szBuffer.append(szTempBuffer);
 		}

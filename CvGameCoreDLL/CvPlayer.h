@@ -326,6 +326,9 @@ public:
 	ReligionTypes getExcommunicationReligion() const;	// Exposed to Python (added by this mod)
 	int getExcommunicationUnhappiness() const;	// Exposed to Python (added by this mod)
 	int getExcommunicatedAttitude(PlayerTypes eFromPlayer) const;	// Exposed to Python (added by this mod)
+	bool isExcommunicated(VoteSourceTypes eVoteSource) const;	// Exposed to Python (added by this mod)
+	bool isExcommunicationTradeBanned(PlayerTypes eOther) const;	// Exposed to Python (added by this mod)
+	int getExcommunicationTurnsLeft() const;	// Exposed to Python (added by this mod)
 	void startCrusade(const VoteTriggeredData& kData);	// added by this mod
 	void endCrusade();	// added by this mod
 	void doCrusade();	// added by this mod
@@ -1685,6 +1688,8 @@ protected:
 	int m_iExcommunicationAttitude;
 	int m_iExcommunicationDecayTurns;
 	int m_iExcommunicationDecayTimer;
+	VoteTypes m_eExcommunicationVote;	// the vote and the vote source that passed it (uiFlag 29)
+	VoteSourceTypes m_eExcommunicationVoteSource;
 	// Crusade (added by this mod): the crusade vote against this player (NO_VOTE: none), the turns left, the crusaders
 	VoteTypes m_eCrusadeVote;
 	int m_iCrusadeTurns;

@@ -2334,4 +2334,13 @@
 		<Spanish>Test Civic (Ignore Tech Prerequisites)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#21069;&#25552;&#25216;&#34899;&#12394;&#12375;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_EXCOMMUNICATION</Tag>
+		<English>Test Civic (Excommunication)</English>
+		<French>Test Civic (Excommunication)</French>
+		<German>Test Civic (Excommunication)</German>
+		<Italian>Test Civic (Excommunication)</Italian>
+		<Spanish>Test Civic (Excommunication)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#30772;&#38272;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

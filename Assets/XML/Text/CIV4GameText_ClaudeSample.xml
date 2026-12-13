@@ -2935,6 +2935,24 @@
 		<Japanese>%D1: &#12362;&#21069;&#12399;&#30772;&#38272;&#12373;&#12428;&#12383;&#32773;&#12384;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_ANGER_EXCOMMUNICATION_TURNS</Tag>
+		<English>+%d1[ICON_UNHAPPY]: "We have been excommunicated!" (%d2 [NUM2:turn:turns] left)</English>
+		<French>+%d1[ICON_UNHAPPY]: "We have been excommunicated!" (%d2 [NUM2:turn:turns] left)</French>
+		<German>+%d1[ICON_UNHAPPY]: "We have been excommunicated!" (%d2 [NUM2:turn:turns] left)</German>
+		<Italian>+%d1[ICON_UNHAPPY]: "We have been excommunicated!" (%d2 [NUM2:turn:turns] left)</Italian>
+		<Spanish>+%d1[ICON_UNHAPPY]: "We have been excommunicated!" (%d2 [NUM2:turn:turns] left)</Spanish>
+		<Japanese> +%d1[ICON_UNHAPPY]&#65306;&#12300;&#25105;&#12293;&#12399;&#30772;&#38272;&#12373;&#12428;&#12390;&#12375;&#12414;&#12387;&#12383;&#65281;&#12301;&#65288;&#12354;&#12392; %d2 &#12479;&#12540;&#12531;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_EXCOMMUNICATED_TURNS</Tag>
+		<English>%D1: You are excommunicated (%d2 [NUM2:turn:turns] left)</English>
+		<French>%D1: You are excommunicated (%d2 [NUM2:turn:turns] left)</French>
+		<German>%D1: You are excommunicated (%d2 [NUM2:turn:turns] left)</German>
+		<Italian>%D1: You are excommunicated (%d2 [NUM2:turn:turns] left)</Italian>
+		<Spanish>%D1: You are excommunicated (%d2 [NUM2:turn:turns] left)</Spanish>
+		<Japanese>%D1: &#12362;&#21069;&#12399;&#30772;&#38272;&#12373;&#12428;&#12383;&#32773;&#12384;&#65288;&#12354;&#12392; %d2 &#12479;&#12540;&#12531;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_VOTE_CRUSADE</Tag>
 		<English>Call a crusade</English>
 		<French>Call a crusade</French>
