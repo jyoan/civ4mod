@@ -481,3 +481,19 @@ VOC の組み文字は AI が崩すので、生成した絵に後から合成す
 | Harun_Angry | 同じ絵で、眉を寄せ、口を引き結び、正面をにらむ目にする | 構図は変えない |
 | BUILDING_THOUSAND_AND_ONE_NIGHTS | an open illuminated Arabic manuscript of tales lying on a cushion, an oil lamp beside it, night sky with a crescent moon through a pointed window | 文字は読めなくてよい。民族叙事詩（巻物）と見分けられるようにする |
 | UNIT_GENIE | a towering blue-skinned genie of the Arabian Nights rising as smoke from a brass jar, bare chest, golden armbands, small turban, arms crossed, stern face | ランプの魔神の型どおりの姿でよい。壺が小さく見えるようにする |
+
+## P. ケネディ（未依頼。ハワイ・秀吉・パチャクティ・ヴァンダル・ハールーンの分とまとめて頼む予定）
+
+`civ-design` のアメリカの 4 人目の指導者の分（2026-12-13）。仕様と作り方は K と同じ。指導者の一枚絵は `art-src/kennedy/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/kennedy/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Kennedy_Happy.dds / Kennedy_Angry.dds（指導者の一枚絵、2 枚） | `art-src/kennedy/handoff/Art/LeaderHeads/Kennedy/` | ルーズベルト | G の国王と同じ形式と手順 |
+| LEADER_KENNEDY（ボタン） | `Buttons/LeaderHeads/` | ルーズベルト | 縦に縮める前の一枚絵から作る |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| 指導者の一枚絵 | oil painting portrait of John F. Kennedy, President of the United States in the early 1960s, man in his forties, thick brown hair parted at the side, confident smile, dark two-button suit, white shirt and narrow dark tie, half body, background of the Oval Office with a window and an American flag, a model of a rocket on the desk | ルーズベルト（BtS の絵）と見分けられるようにする。写真のような写実ではなく、ほかの指導者と同じ油絵の調子にする |
+| Kennedy_Angry | 同じ絵で、笑みを消し、口を引き結び、正面を鋭く見る目にする | 構図は変えない |

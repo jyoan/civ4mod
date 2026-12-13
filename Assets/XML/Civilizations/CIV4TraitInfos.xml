@@ -4520,5 +4520,20 @@
 				</IgnoreMessages>
 			</Events>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_NEW_FRONTIER</Type>
+			<Description>TXT_KEY_TRAIT_NEW_FRONTIER</Description>
+			<ShortDescription>TXT_KEY_TRAIT_NEW_FRONTIER_SHORT</ShortDescription>
+			<KnownTechCost>
+				<iUnknownModifier>-15</iUnknownModifier>
+			</KnownTechCost>
+			<BuildingEffects>
+				<iGlobalSpaceProductionModifier>50</iGlobalSpaceProductionModifier>
+			</BuildingEffects>
+			<Spaceship>
+				<iLaunchDelayPercent>-25</iLaunchDelayPercent>
+				<iLaunchSuccessChange>10</iLaunchSuccessChange>
+			</Spaceship>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>
