@@ -2606,6 +2606,16 @@ bool CyPlayer::isTechPrereqsKnown(int /*TechTypes*/ eTech, bool bTrade)
 	return m_pPlayer ? m_pPlayer->isTechPrereqsKnown((TechTypes)eTech, bTrade) : false;
 }
 
+bool CyPlayer::makeLabyrinth(int iOpenPercent, int iGateEdges)
+{
+	return m_pPlayer ? m_pPlayer->makeLabyrinth(iOpenPercent, iGateEdges) : false;
+}
+
+bool CyPlayer::hasLabyrinth()
+{
+	return m_pPlayer ? m_pPlayer->hasLabyrinth() : false;
+}
+
 bool CyPlayer::isConquestHeal()
 {
 	return m_pPlayer ? m_pPlayer->isConquestHeal() : false;

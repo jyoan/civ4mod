@@ -81,6 +81,11 @@
 - 2026-12-13。複製元: 検証用社会制度（レンドリースの条件）。ボタンは言論の自由
 - 採用している間は `FreeTraits` で `TRAIT_TEST_IGNORE_TECH_PREREQS` を得る（`docs/test-data.md`）。
 
+## `CIVIC_TEST_LABYRINTH`（検証用社会制度（迷宮））
+
+- 2026-12-13。複製元: 検証用社会制度（前提技術なし）。ボタンは警察国家
+- 採用している間は `FreeTraits` で `TRAIT_TEST_LABYRINTH` を得る（`docs/test-data.md`）。
+
 ## `BUILDING_TEST` / `BUILDINGCLASS_TEST`（検証用建物）
 
 - 複製元: 兵舎

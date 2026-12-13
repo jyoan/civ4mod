@@ -252,5 +252,7 @@ void CyPlayerPythonInterface2(python::class_<CyPlayer>& x)
 		.def("getIgnoreTechPrereqEras", &CyPlayer::getIgnoreTechPrereqEras, "int () - eras after the current one whose techs can be researched without their prereqs (IgnoreTechPrereqs/iEras of the traits, added by this mod)")
 		.def("canIgnoreTechPrereqs", &CyPlayer::canIgnoreTechPrereqs, "bool (int eTech) - eTech can be researched without its prereqs (IgnoreTechPrereqs of the traits, added by this mod)")
 		.def("isTechPrereqsKnown", &CyPlayer::isTechPrereqsKnown, "bool (int eTech, bool bTrade) - the team has the prereqs of eTech (added by this mod)")
+		.def("makeLabyrinth", &CyPlayer::makeLabyrinth, "bool (int iOpenPercent, int iGateEdges) - walls on the edges of the land of the player that units at war with it cannot cross; nothing if it has walls already (CvLabyrinth.cpp, added by this mod)")
+		.def("hasLabyrinth", &CyPlayer::hasLabyrinth, "bool () - the land of the player has walls of a labyrinth (added by this mod)")
 		;
 }

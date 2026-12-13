@@ -1614,6 +1614,12 @@ int pathValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointe
 		}
 	}
 
+	// No step across a wall of a labyrinth of a player at war with the group (added by this mod, CvLabyrinth.cpp)
+	if (pSelectionGroup->getDomainType() != DOMAIN_AIR && pFromPlot->isLabyrinthStepBlocked(pToPlot, pSelectionGroup->getHeadTeam()))
+	{
+		return FALSE;
+	}
+
 	if (pSelectionGroup->atPlot(pFromPlot))
 	{
 		return TRUE;

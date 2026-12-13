@@ -3322,6 +3322,15 @@
 		<Japanese>&#34542;&#26063;&#12398;&#37117;&#24066;&#12363;&#12425;&#12398;&#36002;&#32013;: [ICON_GOLD]%d1</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MISC_LABYRINTH_RAISED</Tag>
+		<English>The land of %s1 has become a labyrinth: its enemies cannot cross the walls</English>
+		<French>The land of %s1 has become a labyrinth: its enemies cannot cross the walls</French>
+		<German>The land of %s1 has become a labyrinth: its enemies cannot cross the walls</German>
+		<Italian>The land of %s1 has become a labyrinth: its enemies cannot cross the walls</Italian>
+		<Spanish>The land of %s1 has become a labyrinth: its enemies cannot cross the walls</Spanish>
+		<Japanese>%s1&#12398;&#22269;&#22303;&#12364;&#36855;&#23470;&#12395;&#12394;&#12426;&#12414;&#12375;&#12383;&#12290;&#20132;&#25126;&#20013;&#12398;&#25973;&#12399;&#22721;&#12434;&#36234;&#12360;&#12425;&#12428;&#12414;&#12379;&#12435;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MISC_SHIPWRECK_SURVIVORS</Tag>
 		<English>%s1 has been lost; %d2 units aboard washed ashore</English>
 		<French>%s1 has been lost; %d2 units aboard washed ashore</French>

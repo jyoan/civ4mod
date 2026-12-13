@@ -238,6 +238,13 @@ public:
 	bool isTunnelActive() const;
 	bool isTunnelStep(const CvPlot* pToPlot) const;
 	void updateTunnels();
+	// Labyrinth (added by this mod): walls on the edges of the plots of a player, see CvLabyrinth.cpp
+	int getLabyrinthWalls() const;
+	bool isLabyrinthWall(CardinalDirectionTypes eEdge) const;
+	void setLabyrinthWall(CardinalDirectionTypes eEdge, bool bNewValue);
+	void clearLabyrinthWalls();
+	bool isLabyrinthEdgeBlocked(CardinalDirectionTypes eEdge, TeamTypes eTeam) const;
+	bool isLabyrinthStepBlocked(const CvPlot* pToPlot, TeamTypes eTeam) const;
 	bool isEnemyTerritoryImprovement(TeamTypes eTeam) const;	// bEnemyTerritory of the improvement (added by this mod)
 	bool isImpassable() const;																															// Exposed to Python
 
@@ -553,6 +560,7 @@ protected:
 	short m_iTransformProgress;	// added by this mod
 	short m_iAqueductCount;	// added by this mod: the long aqueducts that cross the plot or end there
 	short m_iFreshWaterAqueductCount;	// added by this mod: those of them with bFreshWater
+	short m_iLabyrinthWalls;	// added by this mod: a bit (1 << CardinalDirectionTypes) for each edge with a wall of the labyrinth
 	short m_iForceUnownedTimer;
 	short m_iCityRadiusCount;
 	int m_iRiverID;

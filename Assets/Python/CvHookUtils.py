@@ -529,6 +529,27 @@ def createBarbarianUnits(pCity, szUnitClass, iNum, iRange):
 		iCreated += 1
 	return iCreated
 
+def raiseLabyrinth(pPlayer, bAggressor, iOpenPercent, iGateEdges, szMessageKey = 'TXT_KEY_MISC_LABYRINTH_RAISED'):
+	"""For PyOnWarDeclared: when a war is declared on the player (bAggressor false) and its land has no walls yet, the land
+	becomes a labyrinth (CyPlayer.makeLabyrinth, CvLabyrinth.cpp). Walls stand on the edges between its plots, so that one way
+	joins any two plots (no city is shut in; peaks and water split the land into parts), but iOpenPercent % of the other edges
+	stay open. The outer edges, to other land and to water, get walls too, with a gate on one in iGateEdges of them (at least one
+	on land and one on the water of each part; 0: no outer walls). Units of the teams at war with the player cannot cross a wall.
+	The walls stay while the war goes on and go when the player is at peace with every civilization; a plot that changes owner
+	loses its walls. A message (szMessageKey, %s1: the name of the civilization) goes to the player and to the players at war
+	with it. Returns True if walls were built"""
+	if bAggressor:
+		return False
+	if not pPlayer.makeLabyrinth(iOpenPercent, iGateEdges):
+		return False
+	pTeam = gc.getTeam(pPlayer.getTeam())
+	szName = pPlayer.getCivilizationShortDescription(0)
+	for iLoopPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		pLoopPlayer = gc.getPlayer(iLoopPlayer)
+		if pLoopPlayer.isAlive() and (iLoopPlayer == pPlayer.getID() or pTeam.isAtWar(pLoopPlayer.getTeam())):
+			showMessage(pLoopPlayer, szMessageKey, (szName,))
+	return True
+
 def receiveModNetMessage(iData1, iData2, iData3, iData4, iData5):
 	"The messages of this file from CvEventManager.onModNetMessage (on every computer). Returns True if the message was one of them"
 	if iData1 == MOD_NET_MESSAGE_CHOOSE_GREAT_PERSON:
