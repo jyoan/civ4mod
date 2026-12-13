@@ -228,6 +228,15 @@
 		<Japanese>&#19978;&#38520;&#12398;&#24515;&#24471;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SHIPWRECK_LORE</Tag>
+		<English>Shipwreck Lore</English>
+		<French>Shipwreck Lore</French>
+		<German>Shipwreck Lore</German>
+		<Italian>Shipwreck Lore</Italian>
+		<Spanish>Shipwreck Lore</Spanish>
+		<Japanese>&#38627;&#30772;&#12398;&#24515;&#24471;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_RAIDING</Tag>
 		<English>Raiding</English>
 		<French>Raiding</French>

@@ -39,6 +39,7 @@
 | `Enslavement/iChance` の昇進 | モンテスマ |
 | `GoldenAge/iAnarchyPercent`、昇進の `ConditionalCombat/iAnarchy` | フランス |
 | `Movement/bRiverNavigation`・`Movement/bFreeEmbark` の昇進 | ヴァイキング |
+| `Shipwreck` の昇進 | ヴァイキング |
 | `Pillage/bNoMoveCost`・`Pillage/iHealPercent`・`Pillage/iExperience` の昇進 | ラグナル |
 | `Hurrys`（`bWondersOnly`・`bIgnoreCostModifier`） | 始皇帝 |
 | `FeatureEffects/Routes`・`FeatureEffects/Maintain` の森 | アメリカ先住民 |
@@ -141,7 +142,7 @@
 | アステカ（文明） | テノチティトラン: 湖のタイルの産出が増える。時代が 1 つ進むごとに湖の商業 +1（2026-11-19 に追加） | `Water/LakeYieldChanges`、`Water/LakeYieldChangesPerEra` | 実装済み `TRAIT_CHINAMPA` |
 | モンテスマ | 花の戦争: 倒した敵を捕虜（労働者）にする | 昇進の `Enslavement/iChance` | 実装済み `TRAIT_FLOWER_WAR` |
 | フランス（文明） | 革命: 無政府期間が明けると黄金期。無政府期間中は全ユニットの戦闘力が上がる | `GoldenAge/iAnarchyPercent`、`FreePromotionSets`（`bFreePromotionAllUnitCombats`）で昇進 `PROMOTION_REVOLUTIONARY_FERVOR`（`ConditionalCombat/iAnarchy` 25。2026-11-29 に条件付きの志向から移した） | 実装済み `TRAIT_REVOLUTION` |
-| ヴァイキング（文明） | 作業船・ガレー船・三段櫂船・キャラベル船・ガレオン船・私掠船が川を進める（2026-11-28 から、川の陸のタイルにいる陸のユニットを攻撃・捕獲できる）。乗船・下船で移動力を余分に使わない | `FreePromotionSets` で、`Movement/bRiverNavigation`・`Movement/bRiverAttack` の昇進を作業船・ガレー船・三段櫂船・キャラベル船・ガレオン船・私掠船に、`Movement/bFreeEmbark` の昇進を陸上ユニットに配る | 実装済み `TRAIT_LONGSHIP` |
+| ヴァイキング（文明） | 作業船・ガレー船・三段櫂船・キャラベル船・ガレオン船・私掠船が川を進める（2026-11-28 から、川の陸のタイルにいる陸のユニットを攻撃・捕獲できる）。乗船・下船で移動力を余分に使わない。2026-12-13 から、艦船が沈むと積み荷が 3 タイル以内の陸（航空機は自分か味方の都市）に漂着する。外洋で沈んだときは漂着しない | `FreePromotionSets` で、`Movement/bRiverNavigation`・`Movement/bRiverAttack` の昇進を作業船・ガレー船・三段櫂船・キャラベル船・ガレオン船・私掠船に、`Movement/bFreeEmbark` の昇進を陸上ユニットに、`Shipwreck`（`iRange` 3、`DeadlyTerrains` は外洋、体力は変えない）の昇進「難破の心得」（`PROMOTION_SHIPWRECK_LORE`）を全部の艦船に配る | 実装済み `TRAIT_LONGSHIP` |
 | ラグナル | 略奪で移動力を使わない。略奪するとユニットが回復する。自分のチームの領土の外で施設を略奪すると経験値 +3（2026-11-28） | `FreePromotionSets` で、`Pillage/bNoMoveCost`・`Pillage/iHealPercent`・`Pillage/iExperience` の昇進を陸上の戦闘ユニットに配る | 実装済み `TRAIT_RAIDING` |
 | 始皇帝 | 奴隷制なしで、遺産（世界遺産・国家遺産）を人口で緊急生産できる。遺産の人口による緊急生産に追加の費用がかからない（生産 0 のときの +50% と人口を使ったときの不満は残る。2026-11-19 に `Hurrys` へ書き換えたので、追加の費用の無視は人口による緊急生産だけになった。以前は資金による緊急生産にも効いていた） | `Hurrys`（`HURRY_POPULATION`、`bWondersOnly`、`bIgnoreCostModifier`） | 実装済み `TRAIT_CORVEE` |
 | アメリカ先住民（文明） | 森に特化: 自国の領土の森を道路として扱う（移動と交易網）。施設を作っても森が残る | `FeatureEffects/Routes`（森 → `ROUTE_ROAD`）、`FeatureEffects/Maintain`（森） | 実装済み `TRAIT_FOREST_PEOPLE` |
@@ -508,6 +509,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 
 - 文明のロングシップ: 川を進める艦船に、キャラベル船・ガレオン船・私掠船を足す（固有ユニットもクラスで含む）。フリゲート・戦列艦は入れない
   - 私掠船で川沿いの労働者を襲うのがユーザーの狙い。川の陸のタイルにいる船が陸のユニットを攻撃・捕獲できるか、国籍を隠した船との関係は実装のときに確かめる
+- 文明のロングシップに足した（2026-12-13）: 艦船が沈むと積み荷が漂着する昇進「難破の心得」。輸送艦・空母を含む全部の艦船に配る。仕様は `docs/v2-ideas.md` の「沈んだ船の乗員が漂着する」
 - ラグナル: 新しい昇進のタグ: 他国の領土で略奪すると経験値 +3（戦争の行為としての略奪。BtS は自分の施設も略奪できるので、自国の領土では何も得ない）
 
 #### 神聖ローマ

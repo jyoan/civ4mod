@@ -5316,5 +5316,17 @@
 			</Construction>
 			<Button>,Art/Interface/Buttons/Builds/BuildFort.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,7,9</Button>
 		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_SHIPWRECK_LORE</Type>
+			<Description>TXT_KEY_PROMOTION_SHIPWRECK_LORE</Description>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<Shipwreck>
+				<iRange>3</iRange>
+				<DeadlyTerrains>
+					<TerrainType>TERRAIN_OCEAN</TerrainType>
+				</DeadlyTerrains>
+			</Shipwreck>
+			<Button>,Art/Interface/Buttons/Promotions/Navigation1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,7,4</Button>
+		</PromotionInfo>
 	</PromotionInfos>
 </Civ4PromotionInfos>

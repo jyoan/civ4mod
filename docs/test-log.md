@@ -354,3 +354,4 @@
 - 2026-12-13: ハールーンの連続イベント「漁師と魔神」（`EVENTTRIGGER_FISHERMAN_1`〜`_3`）と新しいユニット「魔神」（`UNIT_GENIE`）を `civ-design` で確認（ユーザーの確認）。漁船のタイルで 1 段目が出て、2・3 段目は同じ都市で続く（つなぎを都市の効果にしてトリガーの `bPrereqEventPlot`）。しもべの魔神と、命乞いの蛮族の魔神（`applyFishermanBeg`）
 - 2026-12-13: 志向の `KnownTechCost/iUnknownModifier`（出会った文明がまだ誰も持っていない技術の研究費）を、検証用社会制度（未知の技術）で確認（ユーザーの確認。手順は `docs/test-data.md` の `TRAIT_TEST_UNKNOWN_TECH`）。
 - 2026-12-13: 昇進の `Shipwreck`（船が消えたときの積み荷の漂着。範囲・体力・漂着しない地形、航空機は都市へ、メッセージ）を、検証用社会制度（漂着）で確認（ユーザーの確認。手順は `docs/test-data.md` の `TRAIT_TEST_SHIPWRECK`）。
+- 2026-12-13: `civ-design` のヴァイキングの昇進「難破の心得」（`PROMOTION_SHIPWRECK_LORE`。文明志向ロングシップが全部の艦船に配る。3 タイル・外洋では漂着しない・体力は変えない）をゲームで確認（ユーザーの確認）。

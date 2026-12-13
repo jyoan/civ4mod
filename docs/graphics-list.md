@@ -497,3 +497,17 @@ VOC の組み文字は AI が崩すので、生成した絵に後から合成す
 |---|---|---|
 | 指導者の一枚絵 | oil painting portrait of John F. Kennedy, President of the United States in the early 1960s, man in his forties, thick brown hair parted at the side, confident smile, dark two-button suit, white shirt and narrow dark tie, half body, background of the Oval Office with a window and an American flag, a model of a rocket on the desk | ルーズベルト（BtS の絵）と見分けられるようにする。写真のような写実ではなく、ほかの指導者と同じ油絵の調子にする |
 | Kennedy_Angry | 同じ絵で、笑みを消し、口を引き結び、正面を鋭く見る目にする | 構図は変えない |
+
+## Q. ヴァイキングの難破の心得（未依頼。ハワイ・秀吉・パチャクティ・ヴァンダル・ハールーン・ケネディの分とまとめて頼む予定）
+
+`civ-design` のヴァイキングの文明志向（ロングシップ）に足した昇進の分（2026-12-13）。仕様と作り方は K と同じ。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| PROMOTION_SHIPWRECK_LORE（難破の心得） | `Buttons/Promotions/` | Navigation1 | 共通（昇進のボタン） |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| PROMOTION_SHIPWRECK_LORE | a wrecked Viking longship with a broken mast lying on a rocky shore, waves breaking behind it, a round shield and an axe washed up on the beach | 昇進「ロングシップ」（竜頭）と見分けられるように、壊れた船体と浜をはっきりさせる |
