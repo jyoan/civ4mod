@@ -352,3 +352,4 @@
 - 2026-12-13: ハールーンの連続イベント「シンドバッドの七つの航海」（`EVENTTRIGGER_SINDBAD_1`〜`_7`）を `civ-design` で確認（ユーザーの確認）。船を持つと航海が起き、航海に出た船の経験値と名前（シンドバッドの船）が変わる
 - 2026-12-13: ハールーンの連続イベント「アリ・ババと四十人の盗賊」（`EVENTTRIGGER_ALI_BABA_1`〜`_3`）を `civ-design` で確認（ユーザーの確認）。通貨で首都に 1 段目が出て、3 段目の油壺で偉大なスパイと蛮族の剣士 3 体（`applyAliBabaOil`）、選択肢の説明文に盗賊の数（`PythonHelp`）
 - 2026-12-13: ハールーンの連続イベント「漁師と魔神」（`EVENTTRIGGER_FISHERMAN_1`〜`_3`）と新しいユニット「魔神」（`UNIT_GENIE`）を `civ-design` で確認（ユーザーの確認）。漁船のタイルで 1 段目が出て、2・3 段目は同じ都市で続く（つなぎを都市の効果にしてトリガーの `bPrereqEventPlot`）。しもべの魔神と、命乞いの蛮族の魔神（`applyFishermanBeg`）
+- 2026-12-13: 志向の `KnownTechCost/iUnknownModifier`（出会った文明がまだ誰も持っていない技術の研究費）を、検証用社会制度（未知の技術）で確認（ユーザーの確認。手順は `docs/test-data.md` の `TRAIT_TEST_UNKNOWN_TECH`）。

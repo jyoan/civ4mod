@@ -2217,4 +2217,31 @@
 		<Spanish>[Test] applyTestChainThieves: %d1 barbarian units</Spanish>
 		<Japanese>[&#26908;&#35388;] applyTestChainThieves: &#34542;&#26063;&#12398;&#12518;&#12491;&#12483;&#12488; %d1 &#20307;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_UNKNOWN_TECH</Tag>
+		<English>Test Trait (Unknown Techs)</English>
+		<French>Test Trait (Unknown Techs)</French>
+		<German>Test Trait (Unknown Techs)</German>
+		<Italian>Test Trait (Unknown Techs)</Italian>
+		<Spanish>Test Trait (Unknown Techs)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#26410;&#30693;&#12398;&#25216;&#34899;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_UNKNOWN_TECH_SHORT</Tag>
+		<English>Unknown Techs</English>
+		<French>Unknown Techs</French>
+		<German>Unknown Techs</German>
+		<Italian>Unknown Techs</Italian>
+		<Spanish>Unknown Techs</Spanish>
+		<Japanese>&#26410;&#30693;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_UNKNOWN_TECH</Tag>
+		<English>Test Civic (Unknown Techs)</English>
+		<French>Test Civic (Unknown Techs)</French>
+		<German>Test Civic (Unknown Techs)</German>
+		<Italian>Test Civic (Unknown Techs)</Italian>
+		<Spanish>Test Civic (Unknown Techs)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#26410;&#30693;&#12398;&#25216;&#34899;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

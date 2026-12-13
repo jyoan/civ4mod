@@ -2690,7 +2690,7 @@ int CvTeam::getResearchCost(TechTypes eTech) const
 	}
 
 	// KnownTechCost/iModifier of the traits (added by this mod): % for each known full civilization (team) that has the tech,
-	// down to KnownTechCost/iLimit. The member with the strongest one counts
+	// down to KnownTechCost/iLimit, or KnownTechCost/iUnknownModifier when none has it. The member with the lowest % counts
 	int iKnownModifier = getKnownTechCostModifier(eTech);
 	if (iKnownModifier != 0)
 	{
@@ -2701,11 +2701,13 @@ int CvTeam::getResearchCost(TechTypes eTech) const
 	return std::max(1, iCost);
 }
 
-// KnownTechCost/iModifier and KnownTechCost/iLimit of the traits of the members (added by this mod): the % of the research cost
-// of eTech, 0 if none. The other alive teams of full civilizations that this team has met and that have the tech are counted
+// KnownTechCost/iModifier, KnownTechCost/iLimit and KnownTechCost/iUnknownModifier of the traits of the members (added by this mod):
+// the % of the research cost of eTech, 0 if none. The other alive teams of full civilizations that this team has met and that have
+// the tech are counted; iUnknownModifier is used when there is none. The member with the lowest % counts
 int CvTeam::getKnownTechCostModifier(TechTypes eTech) const
 {
 	int iBest = 0;
+	bool bAny = false;
 	int iKnown = -1;
 	int iI;
 
@@ -2718,7 +2720,8 @@ int CvTeam::getKnownTechCostModifier(TechTypes eTech) const
 		}
 
 		int iPerCiv = kMember.getKnownTechCostModifier();
-		if (iPerCiv == 0)
+		int iUnknown = kMember.getKnownTechCostUnknownModifier();
+		if (iPerCiv == 0 && iUnknown == 0)
 		{
 			continue;
 		}
@@ -2736,10 +2739,19 @@ int CvTeam::getKnownTechCostModifier(TechTypes eTech) const
 			}
 		}
 
-		int iModifier = std::max(iPerCiv * iKnown, kMember.getKnownTechCostLimit());
-		if (iModifier < iBest)
+		int iModifier;
+		if (iKnown == 0)
+		{
+			iModifier = iUnknown;
+		}
+		else
+		{
+			iModifier = std::max(iPerCiv * iKnown, kMember.getKnownTechCostLimit());
+		}
+		if (!bAny || iModifier < iBest)
 		{
 			iBest = iModifier;
+			bAny = true;
 		}
 	}
 

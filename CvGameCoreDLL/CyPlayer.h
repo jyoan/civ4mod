@@ -570,6 +570,7 @@ public:
 	int getSpecialBuildingProductionModifier(int eSpecialBuilding);	// added by this mod
 	int getKnownTechCostModifier();	// added by this mod
 	int getKnownTechCostLimit();	// added by this mod
+	int getKnownTechCostUnknownModifier();	// added by this mod
 	bool isConquestHeal();	// added by this mod
 	bool isStackCityDefense();	// added by this mod
 	bool isRevealWonderProduction();	// added by this mod

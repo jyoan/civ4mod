@@ -2571,6 +2571,11 @@ int CyPlayer::getKnownTechCostLimit()
 	return m_pPlayer ? m_pPlayer->getKnownTechCostLimit() : 0;
 }
 
+int CyPlayer::getKnownTechCostUnknownModifier()
+{
+	return m_pPlayer ? m_pPlayer->getKnownTechCostUnknownModifier() : 0;
+}
+
 bool CyPlayer::isConquestHeal()
 {
 	return m_pPlayer ? m_pPlayer->isConquestHeal() : false;

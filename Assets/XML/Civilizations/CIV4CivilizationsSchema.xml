@@ -983,9 +983,11 @@
 	</ElementType>
 	<ElementType name="iTechCostModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="iUnknownModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="KnownTechCost" content="eltOnly">
-		<element type="iModifier"/>
+		<element type="iModifier" minOccurs="0"/>
 		<element type="iLimit" minOccurs="0"/>
+		<element type="iUnknownModifier" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="ProcessType" content="textOnly"/>
 	<ElementType name="NoTechProcesses" content="eltOnly">

@@ -5342,6 +5342,7 @@ public:
 	int getSpecialBuildingProductionModifier(int iSpecialBuilding) const;	// Exposed to Python
 	int getKnownTechCostModifier() const;			// Exposed to Python
 	int getKnownTechCostLimit() const;				// Exposed to Python
+	int getKnownTechCostUnknownModifier() const;	// Exposed to Python (added by this mod)
 	bool isConquestHeal() const;					// Exposed to Python
 	bool isStackCityDefense() const;				// Exposed to Python
 	bool isRevealWonderProduction() const;			// Exposed to Python
@@ -5822,6 +5823,7 @@ protected:
 	int m_iEnemyMoveCostInBorders;	// added by this mod
 	int m_iKnownTechCostModifier;	// added by this mod
 	int m_iKnownTechCostLimit;	// added by this mod
+	int m_iKnownTechCostUnknownModifier;	// added by this mod
 	bool m_bConquestHeal;	// added by this mod
 	bool m_bStackCityDefense;	// added by this mod
 	bool m_bRevealWonderProduction;	// added by this mod

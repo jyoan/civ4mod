@@ -61,6 +61,11 @@
 - 2026-12-12。複製元: 検証用社会制度（維持費）
 - 採用している間は `FreeTraits` で `TRAIT_TEST_STORY_EVENTS` を得る（`docs/test-data.md`）。
 
+## `CIVIC_TEST_UNKNOWN_TECH`（検証用社会制度（未知の技術））
+
+- 2026-12-13。複製元: 検証用社会制度（連続イベント）
+- 採用している間は `FreeTraits` で `TRAIT_TEST_UNKNOWN_TECH` を得る（`docs/test-data.md`）。
+
 ## `BUILDING_TEST` / `BUILDINGCLASS_TEST`（検証用建物）
 
 - 複製元: 兵舎

@@ -2506,6 +2506,13 @@ int CvPlayer::getKnownTechCostLimit() const
 	return bNoLimit ? -100 : range(iLimit, -100, 0);
 }
 
+// KnownTechCost/iUnknownModifier of the traits (added by this mod): research cost % of a tech that no known civilization has.
+// See CvTeam::getResearchCost
+int CvPlayer::getKnownTechCostUnknownModifier() const
+{
+	return sumTraitValues(&CvTraitInfo::getKnownTechCostUnknownModifier);
+}
+
 // bConquestHeal of the traits (added by this mod): see CvUnit::setXY
 bool CvPlayer::isConquestHeal() const
 {

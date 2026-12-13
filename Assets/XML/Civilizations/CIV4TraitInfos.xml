@@ -2051,6 +2051,14 @@
 				<bNoFirstDelay>1</bNoFirstDelay>
 			</Events>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_UNKNOWN_TECH</Type>
+			<Description>TXT_KEY_TRAIT_TEST_UNKNOWN_TECH</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_UNKNOWN_TECH_SHORT</ShortDescription>
+			<KnownTechCost>
+				<iUnknownModifier>-30</iUnknownModifier>
+			</KnownTechCost>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
 			<Type>TRAIT_BUSHIDO</Type>

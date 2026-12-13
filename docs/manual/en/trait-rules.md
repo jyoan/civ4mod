@@ -149,16 +149,18 @@ Tags this mod adds to `TraitInfo` in `CIV4TraitInfos.xml` (the schema is `CIV4Ci
 
 ### TraitInfo/KnownTechCost
 
-- Value: a node with `iModifier` (needed) and `iLimit` (optional).
+- Value: a node with `iModifier`, `iLimit` and `iUnknownModifier` (v2). All of them are optional.
 - The research cost (%). For each other team that has the technology, that you have met (alive; minor civilizations and barbarians excluded), the cost changes by `iModifier` (-10 is -10%). The total stops at `iLimit` (-75 stops at -75%). `iLimit` 0 is no limit (the research cost is at least 1).
+- `iUnknownModifier`: the research cost (%) of a technology that none of the other teams you have met has yet (-15 is -15%). Before you meet anyone, it works for every technology.
 - It is multiplied with the research cost of the team. The best discount among the members of the team is used.
 - It works in addition to the base game's research speed by the number of teams that know the technology (that is added to the research rate).
-- The text shows a line for it.
+- The text shows a line for each value.
 
 ```xml
 <KnownTechCost>
 	<iModifier>-10</iModifier>
 	<iLimit>-75</iLimit>
+	<iUnknownModifier>-15</iUnknownModifier>
 </KnownTechCost>
 ```
 
