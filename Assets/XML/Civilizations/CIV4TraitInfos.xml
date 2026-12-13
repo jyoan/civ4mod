@@ -4480,5 +4480,37 @@
 				<iGoldModifier>100</iGoldModifier>
 			</Conquest>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_THOUSAND_AND_ONE_NIGHTS</Type>
+			<Description>TXT_KEY_TRAIT_THOUSAND_AND_ONE_NIGHTS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_THOUSAND_AND_ONE_NIGHTS_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_THOUSAND_AND_ONE_NIGHTS_HELP</Help>
+			<UniqueBuildings>
+				<UniqueBuilding>
+					<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType>
+					<BuildingType>BUILDING_THOUSAND_AND_ONE_NIGHTS</BuildingType>
+				</UniqueBuilding>
+			</UniqueBuildings>
+			<Events>
+				<bAvoidBad>1</bAvoidBad>
+				<iChancePercent>150</iChancePercent>
+			</Events>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_SCHEHERAZADE</Type>
+			<Description>TXT_KEY_TRAIT_SCHEHERAZADE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_SCHEHERAZADE_SHORT</ShortDescription>
+			<Events>
+				<bIgnore>1</bIgnore>
+				<iChancePercent>150</iChancePercent>
+				<IgnoreButton>TXT_KEY_SCHEHERAZADE_IGNORE_EVENT</IgnoreButton>
+				<IgnoreMessages>
+					<IgnoreMessage>TXT_KEY_SCHEHERAZADE_IGNORED_1</IgnoreMessage>
+					<IgnoreMessage>TXT_KEY_SCHEHERAZADE_IGNORED_2</IgnoreMessage>
+					<IgnoreMessage>TXT_KEY_SCHEHERAZADE_IGNORED_3</IgnoreMessage>
+					<IgnoreMessage>TXT_KEY_SCHEHERAZADE_IGNORED_4</IgnoreMessage>
+				</IgnoreMessages>
+			</Events>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

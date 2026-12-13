@@ -348,3 +348,7 @@
 - 2026-12-12: 隣のタイルを選んで作る作業（`BuildInfo/bFromAdjacentPlot`）の残りターンの表示と、強制労働（`PromotionInfo/bForcedLabor`）の即時完成を、`civ-design` のパチャクティ（強制労働は「指導者制限なし」でアステカ文明）のトンネルで確認（ユーザーの確認）。
 - 2026-12-12: 志向の `Events/iChancePercent`・`IgnoreButton`・`IgnoreMessages` を、検証用社会制度（イベントの文言）で確認（ユーザーの確認。手順は `docs/test-data.md` の `TRAIT_TEST_EVENT_TEXTS`）。AI が悪いイベントを無視するのは未確認。
 - 2026-12-12: 連続イベント（トリガーの `bNoIgnore`、選んだ記録を残すこと、つなぎの `EventTimes`、`canDoUnchosen`、共通関数 `createBarbarianUnits`）と志向の `Events/bAvoidBad` を、検証用社会制度（連続イベント）で確認（ユーザーの確認。手順は `docs/test-data.md` の `TRAIT_TEST_STORY_EVENTS`）。1 回目は 2 段目が来ず、BtS がクエストでない選択の記録を 2 ターンで消すのが原因だった（直して 2 回目で確認）。
+- 2026-12-13: ハールーンの連続イベント「アラジンの三つの願い」（`EVENTTRIGGER_ALADDIN_1`〜`_3`）を `civ-design` で確認（ユーザーの確認）。君主制で首都に 1 段目が出て、2・3 段目で前に選んだ願いが灰色になり、値が段ごとに増える。古典時代の開始では君主制は得られない（BtS の君主制は古典時代の技術）
+- 2026-12-13: ハールーンの連続イベント「シンドバッドの七つの航海」（`EVENTTRIGGER_SINDBAD_1`〜`_7`）を `civ-design` で確認（ユーザーの確認）。船を持つと航海が起き、航海に出た船の経験値と名前（シンドバッドの船）が変わる
+- 2026-12-13: ハールーンの連続イベント「アリ・ババと四十人の盗賊」（`EVENTTRIGGER_ALI_BABA_1`〜`_3`）を `civ-design` で確認（ユーザーの確認）。通貨で首都に 1 段目が出て、3 段目の油壺で偉大なスパイと蛮族の剣士 3 体（`applyAliBabaOil`）、選択肢の説明文に盗賊の数（`PythonHelp`）
+- 2026-12-13: ハールーンの連続イベント「漁師と魔神」（`EVENTTRIGGER_FISHERMAN_1`〜`_3`）と新しいユニット「魔神」（`UNIT_GENIE`）を `civ-design` で確認（ユーザーの確認）。漁船のタイルで 1 段目が出て、2・3 段目は同じ都市で続く（つなぎを都市の効果にしてトリガーの `bPrereqEventPlot`）。しもべの魔神と、命乞いの蛮族の魔神（`applyFishermanBeg`）

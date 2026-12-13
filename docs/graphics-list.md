@@ -461,3 +461,23 @@ VOC の組み文字は AI が崩すので、生成した絵に後から合成す
 | LEADER_GAISERIC（ボタン） | `Buttons/LeaderHeads/` | ラグナル | 縦に縮める前の一枚絵から作る |
 | UNIT_VANDAL_FLEET（ボタン） | `Buttons/Units/` | ガレー船 | 共通（ボタン） |
 | BUILDING_VANDAL_ALLOTMENT（ボタン） | `Buttons/Buildings/` | 穀物庫 | 共通（ボタン） |
+
+## O. ハールーン・アッ＝ラシード（未依頼。ハワイ・秀吉・パチャクティ・ヴァンダルの分とまとめて頼む予定）
+
+`civ-design` のアラブの 2 人目の指導者の分。仕様と作り方は K と同じ。指導者の一枚絵は `art-src/harun/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/harun/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Harun_Happy.dds / Harun_Angry.dds（指導者の一枚絵、2 枚） | `art-src/harun/handoff/Art/LeaderHeads/Harun/` | サラディン | G の国王と同じ形式と手順 |
+| LEADER_HARUN（ボタン） | `Buttons/LeaderHeads/` | サラディン | 縦に縮める前の一枚絵から作る |
+| BUILDING_THOUSAND_AND_ONE_NIGHTS（ボタン） | `Buttons/Buildings/` | 民族叙事詩 | 共通（ボタン） |
+| UNIT_GENIE（ボタン） | `Buttons/Units/` | バーサーカー（鎚矛兵のボタン） | 共通（ボタン）。3D は今はバーサーカーを 1.4 倍にしたもの（`ART_DEF_UNIT_GENIE`）。テクスチャの塗り替えは未定 |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| 指導者の一枚絵 | oil painting portrait of Harun al-Rashid, Abbasid caliph of Baghdad around 800 AD, man in his thirties, black beard, calm and curious eyes, large black turban, rich black and gold silk robes (black was the Abbasid color), holding a closed book, half body, background of a lamp-lit palace hall with pointed arches and a glimpse of the round city of Baghdad at night | サラディン（BtS の絵）と見分けられるようにする。鎧や兜にしない |
+| Harun_Angry | 同じ絵で、眉を寄せ、口を引き結び、正面をにらむ目にする | 構図は変えない |
+| BUILDING_THOUSAND_AND_ONE_NIGHTS | an open illuminated Arabic manuscript of tales lying on a cushion, an oil lamp beside it, night sky with a crescent moon through a pointed window | 文字は読めなくてよい。民族叙事詩（巻物）と見分けられるようにする |
+| UNIT_GENIE | a towering blue-skinned genie of the Arabian Nights rising as smoke from a brass jar, bare chest, golden armbands, small turban, arms crossed, stern face | ランプの魔神の型どおりの姿でよい。壺が小さく見えるようにする |

@@ -118,6 +118,7 @@
 | `Borders/bNoPillage`、`Regions/iOverseasMaintenanceModifier`、`CityEffects` の `bOverseas` + `iHappiness` | カメハメハ1世 |
 | 昇進の `Construction`（白兵・火器の道路と砦）、施設の `bEnemyTerritory`・`iHealRateChange`、`PyOnWarDeclared` で期間つきの志向（`iLandMovesChange`） | 豊臣秀吉 |
 | `iOccupationTimeModifier`、`iWorkerSpeedModifier`、`CityFoundedUnits`（労働者）、施設の `AdjacentPeakYieldChanges`・`AdjacentPlotYieldChanges`（アンデネス）・`bTunnel`（トンネル） | パチャクティ |
+| 志向の `UniqueBuildings`（民族叙事詩）、建物の `FreeTraits`、`Events/bIgnore`・`iChancePercent`・`IgnoreButton`・`IgnoreMessages` | ハールーン・アッ＝ラシード |
 | `HealthyCommercePercents`（研究）、`PyOnBuildingBuilt`（`isBuildingClassIn`） | バビロニア |
 | `CivicOptionExtraSlots`（法律） | ハンムラビ |
 | `chooseGreatPeopleByCalendar`（`PyOnBeginTurn`。暦の周期ごとに選んだ偉人。`szTechTrait` で子の志向）、`bLongCountCalendar` | マヤ |
@@ -150,6 +151,7 @@
 | インド（文明） | 多宗教の受容: 都市の宗教 1 つにつき幸福 +1・文化 +1・研究 +5%。僧院なしで宣教師を作れる（どの宗教でも。2026-11-28） | `Religion/iHappiness`、`Religion/Commerces`、`Religion/CommercePercents`、`SpecialBuildingNotRequireds`（僧院） | 実装済み `TRAIT_MULTI_RELIGION` |
 | インカ（文明） | アンデスの民: 丘陵 食料 +1、山岳 食料 +2・生産 +1、時代が 1 つ進むごとに山岳の商業 +1（山岳も働かせられる）。丘陵・山岳のバイアス（2026-11-19 に山岳を食料 +1・生産 +1 から変更） | `TerrainYieldChanges`、`TerrainYieldChangesPerEra`、`StartBias/Terrains` | 実装済み `TRAIT_ANDES` |
 | パチャクティ | タワンティンスーユ: 占領した都市の反乱の期間 -50%、都市を建てるたびに労働者 1 人、労働者の作業速度 +50%（2026-12-11） | `iOccupationTimeModifier`、`CityFoundedUnits`、`iWorkerSpeedModifier` | 実装済み `TRAIT_TAWANTINSUYU` |
+| ハールーン・アッ＝ラシード | 千夜一夜物語: 固有建造物の千夜一夜物語（民族叙事詩の代わり）。建てるとシェラザード志向を得る: ランダムイベントが 3 倍、どのイベントも夢だったことにできる（物語の一節が出る）（2026-12-12） | `UniqueBuildings`、建物の `FreeTraits`、`Events` | 実装済み `TRAIT_THOUSAND_AND_ONE_NIGHTS`・`TRAIT_SCHEHERAZADE` |
 | ワイナ・カパック | カパック・ニャン: 丘陵と山岳が交易網をつなぐ（山岳は通行不能でも交易網を止めない）。自国の領土の山岳にユニットが入れる（ダメージなし。ハンニバルは領土の外でも入れるがダメージを受ける）（2026-11-19）。陸の非戦闘ユニットにゲリラⅡ。丘陵のタイルが領土になると道路を敷く（技術不要、1 回だけ）（2026-11-28） | `TerrainTrades`（`TERRAIN_HILL`・`TERRAIN_PEAK`）、`Borders/PassableTerrains`（`TERRAIN_PEAK`）、`FreePromotionSets`（`PROMOTION_GUERILLA2`）、`TerritoryRoutes`（`TERRAIN_HILL` → `ROUTE_ROAD`） | 実装済み `TRAIT_QHAPAQ_NAN` |
 | ケルト（文明） | ドルイドの森: 全陸上ユニットが森で移動 2 倍・防御 +25%、森にいるユニットの回復 +20%、都市圏の森 1 つにつき幸福 +1、森のバイアス（2026-11-19。数値は仮。丘陵は固有ユニット・固有建造物に任せる） | `FreePromotionSets`（`PROMOTION_DRUID_FOREST`: `FeatureDoubleMoves`・`FeatureDefenses`）、`FeatureHappinessChanges`、`StartBias/Features`、`FeatureEffects/HealChanges` | 実装済み `TRAIT_DRUID_FOREST` |
 | オランダ（文明） | 東インド会社: 幹部の成功率 +50%、幹部が国境を閉じた国にも入れる、企業を設立すると本社に幹部 3 体 | `iCorporationSpreadChange`、昇進の `bRivalTerritory`、`PyOnCorporationFounded` | 実装済み `TRAIT_VOC` |
@@ -666,6 +668,28 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 承知しておくこと: 本体の蛮族は、マスケット兵・長槍兵・弩兵・騎士・カタパルトなどを作れない。軍事技術を渡しても、蛮族の軍はその分だけ弱いまま
 - 画像は仮のもの（旗は `FlagDECAL_NewEarth.dds`、ボタンは小文明、指導者の絵はラグナル）。`docs/graphics-list.md` の N
 
+#### アラブのハールーン・アッ＝ラシード（2026-12-12 に決定。新しい指導者。数値は仮）
+
+- ユーザーの案。海洋・創造（まだ誰も使っていない組み合わせ。シンドバッドの航海と、バグダードの文化）。志向「千夜一夜物語」（短縮名「千夜一夜」）: ランダムイベントの発生率 +150%、悪いイベントが起きない（`Events/bAvoidBad`）、固有建造物「千夜一夜物語」（2026-12-13 にユーザーが決定。悪いイベントは案 B）
+  - `bAvoidBad` は AI の評価で悪いイベントを外すので、効果を Python で書いた蛮族の来襲（フン族・ヴァンダル・ゴート・ペリシテ・ヴェーダのアーリア人。選択肢 1 つ、`iAIValue` 1000）は外れない。本の後はシェラザードの「夢にする」で消せる。`bAvoidBad` の共通の説明文を「悪いランダムイベントが起きにくい（蛮族の来襲は防げない）」にした（2026-12-13、ユーザー。master の文言）
+  - 物語の説明は千夜一夜物語のペディア（`TXT_KEY_BUILDING_THOUSAND_AND_ONE_NIGHTS_PEDIA` の歴史の後ろの段落）に書いた。志向の説明文からそこを案内する
+- 固有建造物「千夜一夜物語」: 民族叙事詩の代わり。コストと効果は同じで、建てるとシェラザード志向を得る（建物の `FreeTraits`。建物がある間だけ持つ。都市を失うと失い、建て直せば戻る）。建てると固有の物語が始まる（下）
+- 志向「シェラザード」:
+  - ランダムイベントの発生率 +150%（2026-12-13 に +200% から変更。指導者の志向の +150% と足して、本を建てた後は +300% = 4 倍。どの時代でも同じ倍率）
+  - イベントの画面に「眠り薬を一服――すべて夢だったことにする（何も起きない）」が増える。良いイベントにも出る。クエストは断ることになり、前の選択で予約された後続のイベントは消せない
+  - 選ぶと、物語の一節を 4 つのうちからランダムに小さな画面で出す（眠れる者の目覚め、夜明けで話を止めるシェラザード、扉の銘「自分にかかわりのないことを口にする者は…」、お忍びのカリフとジャアファル）。文言は既訳を写さず、自分の言葉で書いた
+  - AI は、いちばん良い選択肢でも評価がマイナスのイベントを無視する
+- 承知しておくこと: 千夜一夜物語のある都市を取引や文化の寝返りで渡すと（占領では国家遺産は壊れる）、受け取った側がシェラザード志向を得る（固有建造物の効果がそのまま移るのと同じ）
+- 画像は仮のもの（指導者の絵はサラディン、建物は民族叙事詩）。`docs/graphics-list.md` の O
+- 固有の連続イベント（アラジン、シンドバッド、アリ・ババ、漁師と魔神、千一夜目）（2026-12-12 に採用）。案と決定は `docs/v2-ideas.md` の「ハールーンの固有イベント」
+  - 2026-12-13 の決定: 物語は千夜一夜物語を建てた後に始まる。シェラザードは 1 つずつ語る: ほかの物語の途中では始まらず、前の物語の終わりから 5 ターン（ゲームの速度で伸びる）空ける。順番は条件がそろった順（同じターンならアラジン、シンドバッド、アリ・ババ、漁師と魔神の順）。仕組みは各物語の 1 段目のトリガーの `PythonCanDo` の `canStartStory`（`CvRandomEventInterface.py` の civ-design の欄。本の有無もここで見る）。アラジンとアリ・ババの技術の条件はなくし、本のある都市で始まり、2 段目からは同じ都市で続く（つなぎを都市の効果にしてトリガーの `bPrereqEventPlot`）。本の都市を失っても、始まった物語は続く
+  - アラジンの三つの願い（2026-12-12 に作り、2026-12-13 にユーザーが確認）: 本のある都市で起きる（確認のときは君主制で首都）。願いは「ご馳走」（人口）・「宝石の行列」（金 60）・「一夜の宮殿」（文化 50 と幸福 +1）。5 ターンごとに次の段が来て、前の段で選んだ願いは灰色。値は 2 段目 ×2、3 段目 ×3。「夢にする」は出ない
+  - シンドバッドの七つの航海（2026-12-13 に作り、ユーザーが確認）: 船（作業船以外）を持つと起き、経験値のいちばん多い船が航海に出る。「財宝を積んで帰る」（金 20×n、船の経験値 +2。5 ターン後に次の航海）か「二度と海には出ない」と誓う（金 40×n。ここで終わり）。第 7 航海は誓うだけ。航海に出た船の名前は「シンドバッドの船」になる。船がないと次の航海は船ができるまで待つ
+  - アリ・ババと四十人の盗賊（2026-12-13 に作り、ユーザーが確認）: 本のある都市で起きる（確認のときは通貨で首都）。1 段目「少しだけ持ち出す」（金 50。終わり）/「三頭のロバに積めるだけ」（金 150）。5 ターン後の 2 段目「洞窟の秘密を兄に教える」/「秘密を守る」（その都市の幸福 -1。終わり）。5 ターン後の 3 段目「油壺に煮えた油」（偉大なスパイ 1 人、盗賊 = 蛮族の剣士 3 体が都市から 2 タイル以内に現れる）/「戸口すべてに同じ印」（盗賊 1 体）
+  - 漁師と魔神（2026-12-13 に作り、ユーザーが確認）: 自国の漁船のあるタイルで起き（`bShowPlot`）、いちばん近い自分の都市で続く。1 段目「壺を開ける」/「海に戻す」（終わり）。次のターンの 2 段目「小さな壺に入っていたとは信じられないと言う」/「命乞い」（蛮族の魔神がその都市から 2 タイル以内に現れる。終わり）。次のターンの 3 段目「誓わせて出す――四色の魚」（金 120、その都市の文化 60）/「誓わせて出す――しもべにする」（魔神のユニット）/「海に沈める」（何もなし）
+  - 新しいユニット「魔神」（`UNIT_GENIE`）: 生産できない。剣士を元に、戦闘力 8、移動 2、山を越えられる、近接、維持費なし、アップグレードなし。見た目は仮にバーサーカーを 1.4 倍の大きさで流用（`ART_DEF_UNIT_GENIE`）
+  - 千一夜目（2026-12-13 に作り、画面が出ることをユーザーが確認）: 4 つの物語がすべて終わる（途中で終わる道も含む）と、次のターンに首都で起きる。「王はシェラザードを妃として迎え、国じゅうで祝宴を開く」（黄金時代）/「千一の物語を書き記させ、後の世に残す」（首都に偉大な芸術家）
+
 #### 未決定の小さな点
 
 実装のときに決めればよい。
@@ -759,6 +783,10 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_SACK_OF_ROME`（ローマ略奪、短縮名「略奪」） | ガイセリックの志向。`Conquest/iGoldModifier` 100、`iPillageGoldModifier` 100、`iUnitUpkeepModifier` -50、`iUnitSupplyModifier` -50 |
 | `UNIT_VANDAL_FLEET`（ヴァンダル船団） | ヴァンダルの固有のガレー船（複製で `iCargo` 4）。3D とボタンはガレー船（`ART_DEF_UNIT_VANDAL_FLEET`） |
 | `BUILDING_VANDAL_ALLOTMENT`（戦士分与地） | ヴァンダルの固有の穀物庫（複製に `iBaseFreeUnits` 1）。3D とボタンは穀物庫（`ART_DEF_BUILDING_VANDAL_ALLOTMENT`） |
+| `LEADER_HARUN`（ハールーン・アッ＝ラシード） | アラブの 2 人目の指導者（2026-12-12。サラディンの複製）。遺産の重み 30（知恵の館）、平和の重み 6、好きな社会制度は世襲制（宮廷）。フレーバーは文化 5・金 3。外交の音楽と、仮の絵はサラディン。志向は海洋・創造・千夜一夜物語 |
+| `TRAIT_THOUSAND_AND_ONE_NIGHTS`（千夜一夜物語、短縮名「千夜一夜」） | ハールーンの志向。`UniqueBuildings`（`BUILDINGCLASS_NATIONAL_EPIC` → `BUILDING_THOUSAND_AND_ONE_NIGHTS`）。シェラザード志向を得る行は `Help` に手で書いてある（シェラザードの中身を変えたら直す） |
+| `TRAIT_SCHEHERAZADE`（シェラザード、短縮名「シェラザード」） | 千夜一夜物語の建物が与える志向。`Events/bIgnore` 1、`iChancePercent` 200、`IgnoreButton`（`TXT_KEY_SCHEHERAZADE_IGNORE_EVENT`）、`IgnoreMessages` 4 つ（`TXT_KEY_SCHEHERAZADE_IGNORED_1`〜`4`） |
+| `BUILDING_THOUSAND_AND_ONE_NIGHTS`（千夜一夜物語） | ハールーンの固有の民族叙事詩（複製に `FreeTraits` の `TRAIT_SCHEHERAZADE`）。戦略の文は民族叙事詩のまま。3D とボタンは民族叙事詩（`ART_DEF_BUILDING_THOUSAND_AND_ONE_NIGHTS`） |
 
 ## 確認の記録
 

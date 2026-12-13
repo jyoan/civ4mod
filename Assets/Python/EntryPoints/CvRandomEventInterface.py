@@ -4175,3 +4175,78 @@ def applyTestChainThieves(argsList):
 
 # Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git)
 
+######## The stories of Harun al-Rashid (TRAIT_THOUSAND_AND_ONE_NIGHTS) ########
+
+STORY_GAP_TURNS = 5	# turns between the end of a story and the start of the next one (scaled by the game speed, as EventTimes)
+# the stories: the start of the types of their events, and the event that records their end
+STORIES = [('EVENT_ALADDIN_', 'EVENT_ALADDIN_END'), ('EVENT_SINDBAD_', 'EVENT_SINDBAD_END'),
+	('EVENT_ALI_BABA_', 'EVENT_ALI_BABA_END'), ('EVENT_FISHERMAN_', 'EVENT_FISHERMAN_END')]
+g_dStoryStartTurn = {}	# player: the turn a story started in. Two stories never start in one turn (not saved: only for that turn)
+
+def canStartStory(argsList):
+	"""PythonCanDo of the first parts of the stories (EVENTTRIGGER_*_1): Scheherazade tells one story at a time, after the
+	book One Thousand and One Nights is built. Not while another story goes on (one of its events occurred, not its end), not
+	in the STORY_GAP_TURNS turns after the end of a story, and not a second story in the same turn"""
+	kTriggeredData = argsList[0]
+	ePlayer = kTriggeredData.ePlayer
+	player = gc.getPlayer(ePlayer)
+	iTurn = CyGame().getGameTurn()
+	if player.getBuildingClassCount(gc.getInfoTypeForString('BUILDINGCLASS_NATIONAL_EPIC')) == 0:
+		return False
+	if g_dStoryStartTurn.get(ePlayer, -1) == iTurn:
+		return False
+	iGap = STORY_GAP_TURNS * gc.getGameSpeedInfo(CyGame().getGameSpeedType()).getGrowthPercent() / 100
+	for szPrefix, szEnd in STORIES:
+		pEnd = player.getEventOccured(gc.getInfoTypeForString(szEnd))
+		if pEnd != None:
+			if iTurn - pEnd.iTurn < iGap:
+				return False
+		elif isStoryStarted(player, szPrefix):
+			return False
+	g_dStoryStartTurn[ePlayer] = iTurn
+	return True
+
+def isStoryStarted(player, szPrefix):
+	"True when an event whose type starts with szPrefix occurred to the player"
+	for iEvent in range(gc.getNumEventInfos()):
+		if gc.getEventInfo(iEvent).getType().startswith(szPrefix) and player.getEventOccured(iEvent) != None:
+			return True
+	return False
+
+ALI_BABA_THIEVES_OIL = 3	# the thieves near the city when Morgiana pours the boiling oil (EVENT_ALI_BABA_OIL)
+ALI_BABA_THIEVES_MARKS = 1	# when she marks every door (EVENT_ALI_BABA_MARKS)
+
+def createAliBabaThieves(argsList, iNum):
+	"The forty thieves: iNum barbarian swordsmen within 2 plots of the city of the event, with a message of the number"
+	kTriggeredData = argsList[1]
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	iCreated = CvHookUtils.createBarbarianUnits(player.getCity(kTriggeredData.iCityId), 'UNITCLASS_SWORDSMAN', iNum, 2)
+	if iCreated > 0:
+		CvHookUtils.showMessage(player, 'TXT_KEY_EVENT_ALI_BABA_THIEVES_CAME', (iCreated,))
+
+def applyAliBabaOil(argsList):
+	"PythonCallback of EVENT_ALI_BABA_OIL"
+	createAliBabaThieves(argsList, ALI_BABA_THIEVES_OIL)
+
+def getHelpAliBabaOil(argsList):
+	"PythonHelp of EVENT_ALI_BABA_OIL"
+	return localText.getText('TXT_KEY_EVENT_ALI_BABA_THIEVES_HELP', (ALI_BABA_THIEVES_OIL,))
+
+def applyAliBabaMarks(argsList):
+	"PythonCallback of EVENT_ALI_BABA_MARKS"
+	createAliBabaThieves(argsList, ALI_BABA_THIEVES_MARKS)
+
+def getHelpAliBabaMarks(argsList):
+	"PythonHelp of EVENT_ALI_BABA_MARKS"
+	return localText.getText('TXT_KEY_EVENT_ALI_BABA_THIEVES_HELP', (ALI_BABA_THIEVES_MARKS,))
+
+def applyFishermanBeg(argsList):
+	"PythonCallback of EVENT_FISHERMAN_BEG: the genie comes out as a barbarian unit within 2 plots of the city"
+	kTriggeredData = argsList[1]
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	if CvHookUtils.createBarbarianUnits(player.getCity(kTriggeredData.iCityId), 'UNITCLASS_GENIE', 1, 2) > 0:
+		CvHookUtils.showMessage(player, 'TXT_KEY_EVENT_FISHERMAN_GENIE_CAME')
+
+def getHelpFishermanBeg(argsList):
+	"PythonHelp of EVENT_FISHERMAN_BEG"
+	return localText.getText('TXT_KEY_EVENT_FISHERMAN_BEG_HELP', ())
