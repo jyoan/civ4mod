@@ -520,6 +520,7 @@ public:
 	int getSpecialBuildingProductionModifier(SpecialBuildingTypes eSpecialBuilding) const;	// Exposed to Python
 	int getKnownTechCostModifier() const;			// Exposed to Python
 	int getKnownTechCostLimit() const;				// Exposed to Python
+	int getKnownTechCostUnknownModifier() const;	// Exposed to Python (added by this mod)
 	bool isConquestHeal() const;					// Exposed to Python
 	bool isStackCityDefense() const;				// Exposed to Python
 	bool isRevealWonderProduction() const;			// Exposed to Python

@@ -135,6 +135,7 @@ m_iStateReligionFreeExperience(0),
 m_iEnemyMoveCostInBorders(0),
 m_iKnownTechCostModifier(0),
 m_iKnownTechCostLimit(0),
+m_iKnownTechCostUnknownModifier(0),
 m_bConquestHeal(false),
 m_bStackCityDefense(false),
 m_bRevealWonderProduction(false),
@@ -1154,6 +1155,12 @@ int CvTraitInfo::getKnownTechCostModifier() const
 int CvTraitInfo::getKnownTechCostLimit() const
 {
 	return m_iKnownTechCostLimit;
+}
+
+// KnownTechCost/iUnknownModifier (added by this mod): research cost % of a tech that no known civilization has. See CvTeam::getResearchCost
+int CvTraitInfo::getKnownTechCostUnknownModifier() const
+{
+	return m_iKnownTechCostUnknownModifier;
 }
 
 // Conquest/bHeal (added by this mod): the units that conquer a city are healed (CvUnit::setXY)
@@ -3846,11 +3853,12 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iStateReligionUnitProductionModifier, "iStateReligionUnitProductionModifier");
 	pXML->GetChildXmlValByName(&m_iStateReligionBuildingProductionModifier, "iStateReligionBuildingProductionModifier");
 	pXML->GetChildXmlValByName(&m_iStateReligionFreeExperience, "iStateReligionFreeExperience");
-	// KnownTechCost: iModifier, iLimit (0 = no limit)
+	// KnownTechCost: iModifier, iLimit (0 = no limit), iUnknownModifier
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "KnownTechCost"))
 	{
 		pXML->GetChildXmlValByName(&m_iKnownTechCostModifier, "iModifier");
 		pXML->GetChildXmlValByName(&m_iKnownTechCostLimit, "iLimit");
+		pXML->GetChildXmlValByName(&m_iKnownTechCostUnknownModifier, "iUnknownModifier");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 	pXML->GetChildXmlValByName(&m_bStackCityDefense, "bStackCityDefense");

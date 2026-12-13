@@ -238,6 +238,7 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("getLongAqueductHealthPerPlot", &CvTraitInfo::getLongAqueductHealthPerPlot, "int ()")
 		.def("isLongAqueductFreshWater", &CvTraitInfo::isLongAqueductFreshWater, "bool ()")
 		.def("getLongAqueductPlotYieldChange", &CvTraitInfo::getLongAqueductPlotYieldChange, "int (int i)")
+		.def("getKnownTechCostUnknownModifier", &CvTraitInfo::getKnownTechCostUnknownModifier, "int () - KnownTechCost/iUnknownModifier (added by this mod)")
 		;
 
 }

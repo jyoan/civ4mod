@@ -86,16 +86,23 @@
 ## `TraitInfo/KnownTechCost`
 
 - ファイル: `CIV4TraitInfos.xml`
-- `<KnownTechCost>` に `iModifier`（必須）と `iLimit`（省略可）を書く。
+- `<KnownTechCost>` に `iModifier`・`iLimit`・`iUnknownModifier` を書く（どれも省略可。2026-12-13 に `iModifier` を必須から省略可にした）。
 - 2026-11-21 に親タグにまとめた。
 - 研究費 %。
 - その技術を持つ、出会ったことのある他のチーム（生きている、マイナー文明と蛮族を除く）1 つにつき `iModifier`（-10 なら -10%）。
 - 合計は `iLimit`（-75 なら -75% まで）で止める。
 - `iLimit` 0 は上限なし（研究費は最低 1）。
 - チームの研究費（`CvTeam::getResearchCost`）に掛ける。
-- チームのメンバーのうちいちばん大きい割引を使う（`CvTeam::getKnownTechCostModifier`）。
+- `iUnknownModifier`（2026-12-13。ケネディの「ニューフロンティア」用）: 出会ったことのある他のチーム（数え方は `iModifier` と同じ）が 1 つもその技術を持っていないときの研究費 %（-15 なら -15%）。`iModifier` とは別の値で、持っているチームが 1 つでもあれば `iModifier` の計算になる。
+  - まだ誰とも出会っていなければ、すべての技術に効く。
+  - 出会っていない文明が持っていても効く（知らない文明の技術は分からないため）。宗主国・属国は別のチームなので数える。チームメイトは自分のチームなので数えない。
+  - プラスの値（研究費が上がる）も書ける。
+- チームのメンバーのうち、いちばん小さい値（大きい割引）を使う（`CvTeam::getKnownTechCostModifier`）。どのメンバーもプラスなら、その中でいちばん小さいプラスを使う（2026-12-13 から。それまではプラスの値が効かなかった）。
+- 合計は `CvPlayer::sumTraitValues`（志向ごとの値を足す）。
 - BtS の「技術を知っている国の数による研究速度」（研究力に足す）とは別に効く。
-- 説明文は `TXT_KEY_TRAIT_KNOWN_TECH_COST_LIMIT` / `TXT_KEY_TRAIT_KNOWN_TECH_COST`
+- 説明文は `TXT_KEY_TRAIT_KNOWN_TECH_COST_LIMIT` / `TXT_KEY_TRAIT_KNOWN_TECH_COST`、`iUnknownModifier` は `TXT_KEY_TRAIT_UNKNOWN_TECH_COST`
+- AI: 研究費として効くので、そのまま使う。
+- Python: `CvTraitInfo.getKnownTechCostUnknownModifier()`、`CyPlayer.getKnownTechCostUnknownModifier()`
 
 ## `TraitInfo/GoldenAge/iAnarchyPercent`
 
