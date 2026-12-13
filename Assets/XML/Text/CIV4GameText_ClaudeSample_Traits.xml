@@ -2927,4 +2927,13 @@
 		<Spanish>[ICON_BULLET]%D1_Mod%% Chance of Spaceship Success</Spanish>
 		<Japanese>[ICON_BULLET]&#23431;&#23449;&#33337;&#12398;&#25104;&#21151;&#29575; %D1_Mod%%</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_IGNORE_TECH_PREREQS</Tag>
+		<English>[ICON_BULLET]Can research techs without their prerequisites, up to %d1 [NUM1:era:eras] after the current era</English>
+		<French>[ICON_BULLET]Can research techs without their prerequisites, up to %d1 [NUM1:era:eras] after the current era</French>
+		<German>[ICON_BULLET]Can research techs without their prerequisites, up to %d1 [NUM1:era:eras] after the current era</German>
+		<Italian>[ICON_BULLET]Can research techs without their prerequisites, up to %d1 [NUM1:era:eras] after the current era</Italian>
+		<Spanish>[ICON_BULLET]Can research techs without their prerequisites, up to %d1 [NUM1:era:eras] after the current era</Spanish>
+		<Japanese>[ICON_BULLET]&#21069;&#25552;&#25216;&#34899;&#12364;&#12394;&#12367;&#12390;&#12418;&#12289;&#20170;&#12398;&#26178;&#20195;&#12398;&#32;%d1&#32;&#12388;&#20808;&#12398;&#26178;&#20195;&#12414;&#12391;&#12398;&#25216;&#34899;&#12434;&#30740;&#31350;&#12391;&#12365;&#12427;</Japanese>
+	</TEXT>
 </Civ4GameText>

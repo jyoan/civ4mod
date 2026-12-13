@@ -521,6 +521,9 @@ public:
 	int getKnownTechCostModifier() const;			// Exposed to Python
 	int getKnownTechCostLimit() const;				// Exposed to Python
 	int getKnownTechCostUnknownModifier() const;	// Exposed to Python (added by this mod)
+	int getIgnoreTechPrereqEras() const;			// Exposed to Python (added by this mod)
+	bool canIgnoreTechPrereqs(TechTypes eTech) const;	// Exposed to Python (added by this mod)
+	bool isTechPrereqsKnown(TechTypes eTech, bool bTrade) const;	// Exposed to Python (added by this mod)
 	bool isConquestHeal() const;					// Exposed to Python
 	bool isStackCityDefense() const;				// Exposed to Python
 	bool isRevealWonderProduction() const;			// Exposed to Python

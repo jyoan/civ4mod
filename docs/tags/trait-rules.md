@@ -104,6 +104,23 @@
 - AI: 研究費として効くので、そのまま使う。
 - Python: `CvTraitInfo.getKnownTechCostUnknownModifier()`、`CyPlayer.getKnownTechCostUnknownModifier()`
 
+## `TraitInfo/IgnoreTechPrereqs`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-13（フリードリヒ2世の「世界の驚異」のため）。
+- `<IgnoreTechPrereqs>` に `iEras` を書く（省略可。0 か省略で効かない）。
+- 技術の時代が、プレイヤーの今の時代（`CvPlayer::getCurrentEra`。持っている技術のいちばん新しい時代）から `iEras` 先の時代まででなら、前提技術（AND・OR とも）を持っていなくても研究できる（`CvPlayer::canIgnoreTechPrereqs`）。1 なら今の時代と次の時代の技術。
+  - 時代のはしご: 次の時代の技術を 1 つ得ると今の時代が上がり、さらに先の時代まで届く。
+  - 研究費は変わらない。
+- 効く場面: 研究（`CvPlayer::canResearch`）、無料の技術（オラクル・自由主義などの選択の一覧）、偉人の技術発見（`getDiscoveryTech`）、スパイの技術を盗む、イベントの技術。
+- 効かない場面: 技術の取引（`canResearch` の `bTrade`。受け取る側の前提が要る）、部族集落の技術（`isTechPrereqsKnown` も見る）。
+- 研究の予約（`CvPlayer::pushResearch`）と道筋の長さ（`findPathLength`。AI の技術の評価）は、前提を飛ばせる技術の前提を入れない。
+- `canResearch` は exe から呼ばれる（DllExport）ので引数を変えず、前提の判定を `CvPlayer::isTechPrereqsKnown(eTech, bTrade)` に分けた。
+- 合計は `CvPlayer::sumTraitValues`。
+- 説明文 `TXT_KEY_TRAIT_IGNORE_TECH_PREREQS`。
+- AI: `canResearch` と `findPathLength` を使うので、そのまま使う。
+- Python: `CvTraitInfo.getIgnoreTechPrereqEras()`、`CyPlayer.getIgnoreTechPrereqEras()`・`canIgnoreTechPrereqs(eTech)`・`isTechPrereqsKnown(eTech, bTrade)`
+
 ## `TraitInfo/GoldenAge/iAnarchyPercent`
 
 - ファイル: `CIV4TraitInfos.xml`

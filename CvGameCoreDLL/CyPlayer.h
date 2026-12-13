@@ -571,6 +571,9 @@ public:
 	int getKnownTechCostModifier();	// added by this mod
 	int getKnownTechCostLimit();	// added by this mod
 	int getKnownTechCostUnknownModifier();	// added by this mod
+	int getIgnoreTechPrereqEras();	// added by this mod
+	bool canIgnoreTechPrereqs(int /*TechTypes*/ eTech);	// added by this mod
+	bool isTechPrereqsKnown(int /*TechTypes*/ eTech, bool bTrade);	// added by this mod
 	bool isConquestHeal();	// added by this mod
 	bool isStackCityDefense();	// added by this mod
 	bool isRevealWonderProduction();	// added by this mod

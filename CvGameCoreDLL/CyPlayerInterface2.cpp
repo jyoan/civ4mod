@@ -246,5 +246,8 @@ void CyPlayerPythonInterface2(python::class_<CyPlayer>& x)
 		.def("isOneCityChallenge", &CyPlayer::isOneCityChallenge, "bool () - plays the One-City Challenge: a human player with the game option, or bOneCityChallenge of the traits (added by this mod)")
 		.def("getBonusStackLimit", &CyPlayer::getBonusStackLimit, "int () - iBonusStackLimit of the traits: copies of a bonus whose happiness and health count, -1 every copy, 0 not set (added by this mod)")
 		.def("getKnownTechCostUnknownModifier", &CyPlayer::getKnownTechCostUnknownModifier, "int () - research cost % of a tech that no known civilization has (KnownTechCost/iUnknownModifier of the traits, added by this mod)")
+		.def("getIgnoreTechPrereqEras", &CyPlayer::getIgnoreTechPrereqEras, "int () - eras after the current one whose techs can be researched without their prereqs (IgnoreTechPrereqs/iEras of the traits, added by this mod)")
+		.def("canIgnoreTechPrereqs", &CyPlayer::canIgnoreTechPrereqs, "bool (int eTech) - eTech can be researched without its prereqs (IgnoreTechPrereqs of the traits, added by this mod)")
+		.def("isTechPrereqsKnown", &CyPlayer::isTechPrereqsKnown, "bool (int eTech, bool bTrade) - the team has the prereqs of eTech (added by this mod)")
 		;
 }

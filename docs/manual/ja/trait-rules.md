@@ -164,6 +164,21 @@
 </KnownTechCost>
 ```
 
+### TraitInfo/IgnoreTechPrereqs
+
+- 値: `iEras`（v2）を持つノード。省略か 0 なら効きません。
+- 技術の時代が、今の時代（持っている技術のいちばん新しい時代）から `iEras` 先の時代まででなら、前提技術を持っていなくても研究できます。1 なら、今の時代と次の時代の技術です。次の時代の技術を得ると今の時代が上がるので、さらに先まで届きます。研究コストは変わりません。
+- 無料の技術（オラクルなど）の選択と、偉人の技術発見にも効きます。技術の取引と部族集落の技術には効きません。
+- 研究の予約は、前提を飛ばせる技術の前提を入れません。AI もそのまま使います。
+- 説明文に 1 行出ます。
+- Python: `CyPlayer.getIgnoreTechPrereqEras()`・`canIgnoreTechPrereqs(eTech)`・`isTechPrereqsKnown(eTech, bTrade)`。
+
+```xml
+<IgnoreTechPrereqs>
+	<iEras>1</iEras>
+</IgnoreTechPrereqs>
+```
+
 ### TraitInfo/iTechCostModifier
 
 - 値: int（%）。

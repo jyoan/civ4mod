@@ -2088,6 +2088,14 @@
 				<bMilitaryOnly>1</bMilitaryOnly>
 			</LendLease>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_IGNORE_TECH_PREREQS</Type>
+			<Description>TXT_KEY_TRAIT_TEST_IGNORE_TECH_PREREQS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_IGNORE_TECH_PREREQS_SHORT</ShortDescription>
+			<IgnoreTechPrereqs>
+				<iEras>2</iEras>
+			</IgnoreTechPrereqs>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

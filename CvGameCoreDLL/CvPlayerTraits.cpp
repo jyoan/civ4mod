@@ -2513,6 +2513,28 @@ int CvPlayer::getKnownTechCostUnknownModifier() const
 	return sumTraitValues(&CvTraitInfo::getKnownTechCostUnknownModifier);
 }
 
+// IgnoreTechPrereqs/iEras of the traits (added by this mod): how many eras after its current era the player can research techs
+// without their prereqs
+int CvPlayer::getIgnoreTechPrereqEras() const
+{
+	return sumTraitValues(&CvTraitInfo::getIgnoreTechPrereqEras);
+}
+
+// Whether the player can research eTech without its prereqs (IgnoreTechPrereqs of the traits, added by this mod): the era of
+// the tech is at most getIgnoreTechPrereqEras() after the current era. Used by canResearch (not for trades), findPathLength
+// and pushResearch; the goody huts still need the prereqs
+bool CvPlayer::canIgnoreTechPrereqs(TechTypes eTech) const
+{
+	int iEras = getIgnoreTechPrereqEras();
+
+	if (iEras <= 0 || eTech == NO_TECH)
+	{
+		return false;
+	}
+
+	return (GC.getTechInfo(eTech).getEra() <= (int)getCurrentEra() + iEras);
+}
+
 // bConquestHeal of the traits (added by this mod): see CvUnit::setXY
 bool CvPlayer::isConquestHeal() const
 {

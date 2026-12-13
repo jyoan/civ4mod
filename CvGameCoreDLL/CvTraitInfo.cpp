@@ -136,6 +136,7 @@ m_iEnemyMoveCostInBorders(0),
 m_iKnownTechCostModifier(0),
 m_iKnownTechCostLimit(0),
 m_iKnownTechCostUnknownModifier(0),
+m_iIgnoreTechPrereqEras(0),
 m_bConquestHeal(false),
 m_bStackCityDefense(false),
 m_bRevealWonderProduction(false),
@@ -1163,6 +1164,13 @@ int CvTraitInfo::getKnownTechCostLimit() const
 int CvTraitInfo::getKnownTechCostUnknownModifier() const
 {
 	return m_iKnownTechCostUnknownModifier;
+}
+
+// IgnoreTechPrereqs/iEras (added by this mod): the player can research a tech without its prereqs if the era of the tech is
+// at most this many eras after the current era of the player (0: never). See CvPlayer::canIgnoreTechPrereqs
+int CvTraitInfo::getIgnoreTechPrereqEras() const
+{
+	return m_iIgnoreTechPrereqEras;
 }
 
 // Conquest/bHeal (added by this mod): the units that conquer a city are healed (CvUnit::setXY)
@@ -3875,6 +3883,12 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iKnownTechCostModifier, "iModifier");
 		pXML->GetChildXmlValByName(&m_iKnownTechCostLimit, "iLimit");
 		pXML->GetChildXmlValByName(&m_iKnownTechCostUnknownModifier, "iUnknownModifier");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+	// IgnoreTechPrereqs: iEras
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "IgnoreTechPrereqs"))
+	{
+		pXML->GetChildXmlValByName(&m_iIgnoreTechPrereqEras, "iEras");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 	pXML->GetChildXmlValByName(&m_bStackCityDefense, "bStackCityDefense");

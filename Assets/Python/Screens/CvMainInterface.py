@@ -1558,7 +1558,8 @@ class CvMainInterface:
 			
 			for i in range( gc.getNumTechInfos() ):
 				if (gc.getActivePlayer().canResearch(i, False)):
-					if (iCount < 20):
+					# Changed by this mod: 30 buttons (two full rows of 15) instead of 20, for IgnoreTechPrereqs of the traits
+					if (iCount < 30):
 						szName = "ResearchButton" + str(i)
 
 						bDone = False
