@@ -3946,6 +3946,8 @@
 				<iResearchPercent>50</iResearchPercent>
 				<iGoldPercent>25</iGoldPercent>
 				<iAttitudeChange>1</iAttitudeChange>
+				<bOpenBordersOnly>1</bOpenBordersOnly>
+				<bMilitaryOnly>1</bMilitaryOnly>
 			</LendLease>
 		</TraitInfo>
 		<TraitInfo>
