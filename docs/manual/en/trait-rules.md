@@ -164,6 +164,21 @@ Tags this mod adds to `TraitInfo` in `CIV4TraitInfos.xml` (the schema is `CIV4Ci
 </KnownTechCost>
 ```
 
+### TraitInfo/IgnoreTechPrereqs
+
+- Value: a node with `iEras` (v2). Omitted or 0, it does nothing.
+- A technology can be researched without its prerequisites if its era is at most `iEras` eras after your current era (the latest era of the technologies you know). 1 means the technologies of the current era and the next one. When you get a technology of the next era, your current era goes up and you reach further. The research cost does not change.
+- It works for the choice of a free technology (the Oracle and so on) and for the technology that a great person discovers. It does not work for technology trades and the technologies of goody huts.
+- The research queue does not add the prerequisites of a technology whose prerequisites can be skipped. The AI uses it as it is.
+- The text shows one line.
+- Python: `CyPlayer.getIgnoreTechPrereqEras()`, `canIgnoreTechPrereqs(eTech)`, `isTechPrereqsKnown(eTech, bTrade)`.
+
+```xml
+<IgnoreTechPrereqs>
+	<iEras>1</iEras>
+</IgnoreTechPrereqs>
+```
+
 ### TraitInfo/iTechCostModifier
 
 - Value: int (%).

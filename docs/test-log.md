@@ -358,3 +358,4 @@
 - 2026-12-13: 志向の `LendLease/bOpenBordersOnly`・`bMilitaryOnly`（レンドリースは相互通行条約の相手にだけ・軍事ユニットだけ）を、検証用社会制度（レンドリースの条件）で確認（ユーザーの確認。手順は `docs/test-data.md` の `TRAIT_TEST_LEND_LEASE_RULES`）。
 - 2026-12-13: `civ-design` のルーズベルト（民主主義の兵器廠）のレンドリースの条件（`bOpenBordersOnly`・`bMilitaryOnly`）をゲームで確認（ユーザーの確認）。
 - 2026-12-13: 社会制度の画面で、枠が 2 つ以上ある区分の採用中の社会制度を全部並べる表示と、カーソルを乗せたときの「加わる」「入れ替わる」「外す」の行を、検証用志向の法律の枠で確認（ユーザーの確認。手順は `docs/test-data.md` の `TRAIT_TEST` の社会制度の枠）。
+- 2026-12-13: 志向の `IgnoreTechPrereqs/iEras`（今の時代から N 時代先までの技術を前提なしで研究できる）と、研究の選択ボタンの上限 30 個を、検証用社会制度（前提技術なし）で確認（ユーザーの確認。手順は `docs/test-data.md` の `TRAIT_TEST_IGNORE_TECH_PREREQS`）。

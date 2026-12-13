@@ -2307,4 +2307,31 @@
 		<Spanish>Test Civic (Lend-Lease Rules)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#12524;&#12531;&#12489;&#12522;&#12540;&#12473;&#12398;&#26465;&#20214;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_IGNORE_TECH_PREREQS</Tag>
+		<English>Test Trait (Ignore Tech Prerequisites)</English>
+		<French>Test Trait (Ignore Tech Prerequisites)</French>
+		<German>Test Trait (Ignore Tech Prerequisites)</German>
+		<Italian>Test Trait (Ignore Tech Prerequisites)</Italian>
+		<Spanish>Test Trait (Ignore Tech Prerequisites)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#21069;&#25552;&#25216;&#34899;&#12394;&#12375;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_IGNORE_TECH_PREREQS_SHORT</Tag>
+		<English>Ignore Prerequisites</English>
+		<French>Ignore Prerequisites</French>
+		<German>Ignore Prerequisites</German>
+		<Italian>Ignore Prerequisites</Italian>
+		<Spanish>Ignore Prerequisites</Spanish>
+		<Japanese>&#21069;&#25552;&#12394;&#12375;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_IGNORE_TECH_PREREQS</Tag>
+		<English>Test Civic (Ignore Tech Prerequisites)</English>
+		<French>Test Civic (Ignore Tech Prerequisites)</French>
+		<German>Test Civic (Ignore Tech Prerequisites)</German>
+		<Italian>Test Civic (Ignore Tech Prerequisites)</Italian>
+		<Spanish>Test Civic (Ignore Tech Prerequisites)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#21069;&#25552;&#25216;&#34899;&#12394;&#12375;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

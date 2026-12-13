@@ -2576,6 +2576,21 @@ int CyPlayer::getKnownTechCostUnknownModifier()
 	return m_pPlayer ? m_pPlayer->getKnownTechCostUnknownModifier() : 0;
 }
 
+int CyPlayer::getIgnoreTechPrereqEras()
+{
+	return m_pPlayer ? m_pPlayer->getIgnoreTechPrereqEras() : 0;
+}
+
+bool CyPlayer::canIgnoreTechPrereqs(int /*TechTypes*/ eTech)
+{
+	return m_pPlayer ? m_pPlayer->canIgnoreTechPrereqs((TechTypes)eTech) : false;
+}
+
+bool CyPlayer::isTechPrereqsKnown(int /*TechTypes*/ eTech, bool bTrade)
+{
+	return m_pPlayer ? m_pPlayer->isTechPrereqsKnown((TechTypes)eTech, bTrade) : false;
+}
+
 bool CyPlayer::isConquestHeal()
 {
 	return m_pPlayer ? m_pPlayer->isConquestHeal() : false;

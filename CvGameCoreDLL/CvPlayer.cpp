@@ -5642,7 +5642,8 @@ bool CvPlayer::canReceiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit) 
 		{
 			if (GC.getTechInfo((TechTypes) iI).isGoodyTech())
 			{
-				if (canResearch((TechTypes)iI))
+				// IgnoreTechPrereqs of the traits does not count for goody huts (added by this mod)
+				if (canResearch((TechTypes)iI) && isTechPrereqsKnown((TechTypes)iI, false))
 				{
 					bTechFound = true;
 					break;
@@ -5843,7 +5844,8 @@ void CvPlayer::receiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit)
 		{
 			if (GC.getTechInfo((TechTypes) iI).isGoodyTech())
 			{
-				if (canResearch((TechTypes)iI))
+				// IgnoreTechPrereqs of the traits does not count for goody huts (added by this mod)
+				if (canResearch((TechTypes)iI) && isTechPrereqsKnown((TechTypes)iI, false))
 				{
 					iValue = (1 + GC.getGameINLINE().getSorenRandNum(10000, "Goody Tech"));
 
@@ -8528,10 +8530,6 @@ bool CvPlayer::canEverResearch(TechTypes eTech) const
 
 bool CvPlayer::canResearch(TechTypes eTech, bool bTrade) const
 {
-	bool bFoundPossible;
-	bool bFoundValid;
-	int iI;
-
 	if(GC.getUSE_CAN_RESEARCH_CALLBACK())
 	{
 		CyArgsList argsList;
@@ -8555,6 +8553,28 @@ bool CvPlayer::canResearch(TechTypes eTech, bool bTrade) const
 	{
 		return false;
 	}
+
+	// The prereqs, unless IgnoreTechPrereqs of the traits skips them; trades always need them (added by this mod)
+	if ((bTrade || !canIgnoreTechPrereqs(eTech)) && !isTechPrereqsKnown(eTech, bTrade))
+	{
+		return false;
+	}
+
+	if (!canEverResearch(eTech))
+	{
+		return false;
+	}
+
+	return true;
+}
+
+// The prereq part of canResearch, moved here by this mod (IgnoreTechPrereqs of the traits): whether the team has the prereqs
+// of eTech. With bTrade, a prereq the team got in a trade that it cannot trade on (no tech brokering) does not count
+bool CvPlayer::isTechPrereqsKnown(TechTypes eTech, bool bTrade) const
+{
+	bool bFoundPossible;
+	bool bFoundValid;
+	int iI;
 
 	bFoundPossible = false;
 	bFoundValid = false;
@@ -8598,11 +8618,6 @@ bool CvPlayer::canResearch(TechTypes eTech, bool bTrade) const
 				return false;
 			}
 		}
-	}
-
-	if (!canEverResearch(eTech))
-	{
-		return false;
 	}
 
 	return true;
@@ -14505,6 +14520,12 @@ int CvPlayer::findPathLength(TechTypes eTech, bool bCost) const
 		return 0;
 	}
 
+	// IgnoreTechPrereqs of the traits: the tech alone (added by this mod)
+	if (canIgnoreTechPrereqs(eTech))
+	{
+		return ((bCost) ? GET_TEAM(getTeam()).getResearchCost(eTech) : 1);
+	}
+
 	//	Cycle through the and paths and add up their tech lengths (not a prereq DisableTraits takes away; added by this mod)
 	for (i = 0; i < GC.getNUM_AND_TECH_PREREQS(); i++)
 	{
@@ -14597,6 +14618,7 @@ bool CvPlayer::pushResearch(TechTypes eTech, bool bClear)
 	int iNumSteps;
 	int iShortestPath;
 	bool bOrPrereqFound;
+	bool bIgnorePrereqs;
 	TechTypes ePreReq;
   TechTypes eShortestOr;
 
@@ -14619,12 +14641,15 @@ bool CvPlayer::pushResearch(TechTypes eTech, bool bClear)
 		clearResearchQueue();
 	}
 
+	// IgnoreTechPrereqs of the traits: no prereqs are added (added by this mod)
+	bIgnorePrereqs = canIgnoreTechPrereqs(eTech);
+
 	//	Add in all the pre-reqs for the and techs... (not one DisableTraits takes away; added by this mod)
 	for (i = 0; i < GC.getNUM_AND_TECH_PREREQS(); i++)
 	{
 		ePreReq = (TechTypes)GC.getTechInfo(eTech).getPrereqAndTechs(i);
 
-		if (ePreReq != NO_TECH && !GET_TEAM(getTeam()).isTechDisabled(ePreReq))
+		if (!bIgnorePrereqs && ePreReq != NO_TECH && !GET_TEAM(getTeam()).isTechDisabled(ePreReq))
 		{
 			if (!pushResearch(ePreReq))
 			{
@@ -14642,7 +14667,7 @@ bool CvPlayer::pushResearch(TechTypes eTech, bool bClear)
 	{
 		ePreReq = (TechTypes)GC.getTechInfo(eTech).getPrereqOrTechs(i);
 
-		if (ePreReq != NO_TECH && !GET_TEAM(getTeam()).isTechDisabled(ePreReq))
+		if (!bIgnorePrereqs && ePreReq != NO_TECH && !GET_TEAM(getTeam()).isTechDisabled(ePreReq))
 		{
 			bOrPrereqFound = true;
 
