@@ -2059,6 +2059,26 @@
 				<iUnknownModifier>-30</iUnknownModifier>
 			</KnownTechCost>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_SHIPWRECK</Type>
+			<Description>TXT_KEY_TRAIT_TEST_SHIPWRECK</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_SHIPWRECK_SHORT</ShortDescription>
+			<FreePromotionSets>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_TEST_SHIPWRECK</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+					<bFreePromotionNoUnitCombat>1</bFreePromotionNoUnitCombat>
+					<FreePromotionDomains>
+						<DomainType>DOMAIN_SEA</DomainType>
+					</FreePromotionDomains>
+				</FreePromotionSet>
+			</FreePromotionSets>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

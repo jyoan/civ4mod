@@ -3285,4 +3285,13 @@
 		<Spanish>Tribute of the barbarian cities: [ICON_GOLD]%d1</Spanish>
 		<Japanese>&#34542;&#26063;&#12398;&#37117;&#24066;&#12363;&#12425;&#12398;&#36002;&#32013;: [ICON_GOLD]%d1</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_SHIPWRECK_SURVIVORS</Tag>
+		<English>%s1 has been lost; %d2 units aboard washed ashore</English>
+		<French>%s1 has been lost; %d2 units aboard washed ashore</French>
+		<German>%s1 has been lost; %d2 units aboard washed ashore</German>
+		<Italian>%s1 has been lost; %d2 units aboard washed ashore</Italian>
+		<Spanish>%s1 has been lost; %d2 units aboard washed ashore</Spanish>
+		<Japanese>%s1&#12364;&#27784;&#12415;&#12289;&#20055;&#12387;&#12390;&#12356;&#12383;&#12518;&#12491;&#12483;&#12488; %d2 &#20307;&#12364;&#28418;&#30528;&#12375;&#12414;&#12375;&#12383;</Japanese>
+	</TEXT>
 </Civ4GameText>

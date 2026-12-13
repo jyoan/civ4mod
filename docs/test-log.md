@@ -274,3 +274,4 @@
 - 2026-12-12: 志向の `Events/iChancePercent`・`IgnoreButton`・`IgnoreMessages` を、検証用社会制度（イベントの文言）で確認（ユーザーの確認。手順は `docs/test-data.md` の `TRAIT_TEST_EVENT_TEXTS`）。AI が悪いイベントを無視するのは未確認。
 - 2026-12-12: 連続イベント（トリガーの `bNoIgnore`、選んだ記録を残すこと、つなぎの `EventTimes`、`canDoUnchosen`、共通関数 `createBarbarianUnits`）と志向の `Events/bAvoidBad` を、検証用社会制度（連続イベント）で確認（ユーザーの確認。手順は `docs/test-data.md` の `TRAIT_TEST_STORY_EVENTS`）。1 回目は 2 段目が来ず、BtS がクエストでない選択の記録を 2 ターンで消すのが原因だった（直して 2 回目で確認）。
 - 2026-12-13: 志向の `KnownTechCost/iUnknownModifier`（出会った文明がまだ誰も持っていない技術の研究費）を、検証用社会制度（未知の技術）で確認（ユーザーの確認。手順は `docs/test-data.md` の `TRAIT_TEST_UNKNOWN_TECH`）。
+- 2026-12-13: 昇進の `Shipwreck`（船が消えたときの積み荷の漂着。範囲・体力・漂着しない地形、航空機は都市へ、メッセージ）を、検証用社会制度（漂着）で確認（ユーザーの確認。手順は `docs/test-data.md` の `TRAIT_TEST_SHIPWRECK`）。

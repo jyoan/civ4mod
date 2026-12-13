@@ -674,6 +674,14 @@ public:
 	int getConstructionBuild(int i) const;					// Exposed to Python
 	bool isConstructionBuild(int iBuild) const;				// Exposed to Python
 	void readConstructionBuilds();		// after the builds are loaded
+	// Shipwreck (added by this mod): when the ship is lost, its cargo goes to the nearest plot within iRange plots instead of
+	// dying (CvUnit::shipwreckCargo), unless the ship is lost on one of DeadlyTerrains. iHealthPercent: the hit points it
+	// keeps (0 and 100: all)
+	int getShipwreckRange() const;							// Exposed to Python
+	int getShipwreckHealthPercent() const;					// Exposed to Python
+	int getNumShipwreckDeadlyTerrains() const;				// Exposed to Python
+	int getShipwreckDeadlyTerrain(int i) const;				// Exposed to Python
+	bool isShipwreckDeadlyTerrain(int iTerrain) const;
 	bool readPass3();					// added by this mod: the bonuses and building classes are loaded after the promotions
 
 	const TCHAR* getSound() const;				// Exposed to Python
@@ -826,6 +834,9 @@ protected:
 	std::vector<CvString> m_aszConstructionBuildTypes;	// added by this mod: kept as strings, also in the cache
 	std::vector<int> m_aiConstructionBuilds;	// added by this mod: from readConstructionBuilds()
 	int m_iConstructionWorkRate;			// added by this mod
+	int m_iShipwreckRange;					// added by this mod: Shipwreck
+	int m_iShipwreckHealthPercent;			// added by this mod
+	std::vector<int> m_aiShipwreckDeadlyTerrains;	// added by this mod
 
 	bool m_bLeader;
 	bool m_bBlitz;									

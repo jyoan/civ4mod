@@ -5264,6 +5264,34 @@ void CvGameTextMgr::parsePromotionSpecialEffects(CvWStringBuffer& szBuffer, Prom
 		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_FREE_EMBARK"));
 	}
 
+	// Shipwreck (added by this mod)
+	if (GC.getPromotionInfo(ePromotion).getShipwreckRange() > 0)
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_SHIPWRECK", GC.getPromotionInfo(ePromotion).getShipwreckRange()));
+
+		if (GC.getPromotionInfo(ePromotion).getNumShipwreckDeadlyTerrains() > 0)
+		{
+			CvWString szTerrains;
+			for (int iTerrain = 0; iTerrain < GC.getPromotionInfo(ePromotion).getNumShipwreckDeadlyTerrains(); iTerrain++)
+			{
+				if (!szTerrains.empty())
+				{
+					szTerrains += L", ";
+				}
+				szTerrains += GC.getTerrainInfo((TerrainTypes)GC.getPromotionInfo(ePromotion).getShipwreckDeadlyTerrain(iTerrain)).getDescription();
+			}
+			szBuffer.append(pcNewline);
+			szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_SHIPWRECK_DEADLY", szTerrains.GetCString()));
+		}
+
+		if (GC.getPromotionInfo(ePromotion).getShipwreckHealthPercent() > 0 && GC.getPromotionInfo(ePromotion).getShipwreckHealthPercent() < 100)
+		{
+			szBuffer.append(pcNewline);
+			szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_SHIPWRECK_HEALTH", GC.getPromotionInfo(ePromotion).getShipwreckHealthPercent()));
+		}
+	}
+
 	if (GC.getPromotionInfo(ePromotion).isPillageNoMoveCost())
 	{
 		szBuffer.append(pcNewline);

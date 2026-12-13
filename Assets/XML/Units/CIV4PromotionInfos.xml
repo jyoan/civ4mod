@@ -4823,6 +4823,18 @@
 			</ConditionalCombat>
 			<Button>,Art/Interface/Buttons/Promotions/Combat3.dds,Art/Interface/Buttons/Promotions_Atlas.dds,2,6</Button>
 		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_TEST_SHIPWRECK</Type>
+			<Description>TXT_KEY_PROMOTION_TEST_SHIPWRECK</Description>
+			<Shipwreck>
+				<iRange>2</iRange>
+				<iHealthPercent>50</iHealthPercent>
+				<DeadlyTerrains>
+					<TerrainType>TERRAIN_OCEAN</TerrainType>
+				</DeadlyTerrains>
+			</Shipwreck>
+			<Button>,Art/Interface/Buttons/Promotions/Navigation1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,7,4</Button>
+		</PromotionInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</PromotionInfos>
 </Civ4PromotionInfos>

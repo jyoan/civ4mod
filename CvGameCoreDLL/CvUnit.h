@@ -453,6 +453,9 @@ public:
 	bool canEnterImpassablePlot(const CvPlot* pPlot, bool bTunnel = true) const;	// added by this mod
 	bool canUseTunnel(const CvPlot* pPlot) const;	// added by this mod: bTunnel of the improvements
 	bool isTunnelOnlyPlot(const CvPlot* pPlot) const;	// added by this mod: passable only through the tunnel
+	PromotionTypes getShipwreckPromotion() const;	// added by this mod: the promotion with the longest Shipwreck/iRange
+	bool canShipwreckInto(const CvPlot* pPlot) const;	// added by this mod: the cargo of a lost ship may wash ashore on the plot
+	bool shipwreckCargo(CvUnit* pCargo, PromotionTypes eShipwreck);	// added by this mod: moves the cargo of this lost ship ashore
 	bool canMoveImpassable() const;																										// Exposed to Python
 	bool canMoveAllTerrain() const;																										// Exposed to Python
 	bool flatMovementCost() const;																										// Exposed to Python

@@ -572,10 +572,27 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 		pUnitNode = pPlot->nextUnitNode(pUnitNode);
 	}
 
+	// Shipwreck of the promotions (added by this mod): the cargo washes ashore instead of dying (shipwreckCargo), however the ship
+	// ends, unless it is lost on a deadly terrain. Not while the owner dies (it is no longer alive then) or in the world builder.
+	// An upgrade or a gift has moved the cargo off the ship before this
+	PromotionTypes eShipwreck = NO_PROMOTION;
+	CvPlot* pShipwreckPlot = NULL;
+	int iShipwreckSurvivors = 0;
+
+	if (hasCargo() && !gDLL->GetWorldBuilderMode() && GET_PLAYER(getOwnerINLINE()).isAlive())
+	{
+		eShipwreck = getShipwreckPromotion();
+
+		if (eShipwreck != NO_PROMOTION && GC.getPromotionInfo(eShipwreck).isShipwreckDeadlyTerrain(pPlot->getTerrainType()))
+		{
+			eShipwreck = NO_PROMOTION;
+		}
+	}
+
 	for (uint i = 0; i < oldUnits.size(); i++)
 	{
 		pLoopUnit = ::getUnit(oldUnits[i]);
-		
+
 		if (pLoopUnit != NULL)
 		{
 			if (pLoopUnit->getTransportUnit() == this)
@@ -583,16 +600,34 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 				//save old units because kill will clear the static list
 				std::vector<IDInfo> tempUnits = oldUnits;
 
-				if (pPlot->isValidDomainForLocation(*pLoopUnit))
+				if (eShipwreck != NO_PROMOTION && shipwreckCargo(pLoopUnit, eShipwreck))
 				{
-					pLoopUnit->setCapturingPlayer(NO_PLAYER);
+					iShipwreckSurvivors++;
+
+					if (pShipwreckPlot == NULL)
+					{
+						pShipwreckPlot = pLoopUnit->plot();
+					}
 				}
-				
-				pLoopUnit->kill(false, ePlayer);
+				else
+				{
+					if (pPlot->isValidDomainForLocation(*pLoopUnit))
+					{
+						pLoopUnit->setCapturingPlayer(NO_PLAYER);
+					}
+
+					pLoopUnit->kill(false, ePlayer);
+				}
 
 				oldUnits = tempUnits;
 			}
 		}
+	}
+
+	if (iShipwreckSurvivors > 0)
+	{
+		szBuffer = gDLL->getText("TXT_KEY_MISC_SHIPWRECK_SURVIVORS", getNameKey(), iShipwreckSurvivors);
+		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pShipwreckPlot->getX_INLINE(), pShipwreckPlot->getY_INLINE(), true, true);
 	}
 
 	// iMinUnitsKilled of ConditionalFreeTraits (added by this mod). Once for a unit that is already about to die
@@ -12244,6 +12279,139 @@ bool CvUnit::isTunnelOnlyPlot(const CvPlot* pPlot) const
 	return (pPlot->isImpassable() && canUseTunnel(pPlot) && !canMoveImpassable() && !canEnterImpassablePlot(pPlot, false));
 }
 
+// Shipwreck (added by this mod): the promotion of the unit with the longest Shipwreck/iRange (the first one on a tie), whose
+// values all count; NO_PROMOTION if none has one
+PromotionTypes CvUnit::getShipwreckPromotion() const
+{
+	PromotionTypes eBest = NO_PROMOTION;
+	int iBestRange = 0;
+	int iI;
+
+	for (iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+	{
+		if (isHasPromotion((PromotionTypes)iI) && GC.getPromotionInfo((PromotionTypes)iI).getShipwreckRange() > iBestRange)
+		{
+			iBestRange = GC.getPromotionInfo((PromotionTypes)iI).getShipwreckRange();
+			eBest = (PromotionTypes)iI;
+		}
+	}
+
+	return eBest;
+}
+
+// Shipwreck (added by this mod): whether this unit, the cargo of a lost ship, may wash ashore on pPlot. Land units: a land plot
+// they could move into (not one passable only through a tunnel). Air units: a city or fort where they could be based, as when
+// they rebase. Never an enemy city or a plot with a visible enemy unit. The plot of the ship counts: on a river or in a city
+// it is land, and canMoveInto says no for the plot of the unit
+bool CvUnit::canShipwreckInto(const CvPlot* pPlot) const
+{
+	if (pPlot->isEnemyCity(*this) || pPlot->isVisibleEnemyUnit(this))
+	{
+		return false;
+	}
+
+	if (getDomainType() == DOMAIN_LAND)
+	{
+		if (pPlot->isWater() || isTunnelOnlyPlot(pPlot))
+		{
+			return false;
+		}
+
+		return (atPlot(pPlot) || canMoveInto(pPlot, false, false, true));
+	}
+
+	if (getDomainType() == DOMAIN_AIR)
+	{
+		if (!pPlot->isFriendlyCity(*this, true))
+		{
+			return false;
+		}
+
+		if (atPlot(pPlot))
+		{
+			// countNumAirUnits leaves out the cargo
+			return (m_pUnitInfo->getAirUnitCap() == 0 || pPlot->airUnitSpaceAvailable(getTeam()) > 0);
+		}
+
+		return canMoveInto(pPlot, false, false, true);
+	}
+
+	return false;
+}
+
+// Shipwreck (added by this mod): moves pCargo, carried by this ship that is being lost, to the nearest plot within the range of
+// eShipwreck where it may wash ashore (canShipwreckInto): the fewest steps first, then a plot outside the territories at war
+// with it, then the order of the loop (no random numbers). The ship's own plot is nearest. It keeps iHealthPercent of its
+// hit points (at least 1) and cannot move this turn. False if there is no such plot: then it dies with the ship.
+// The ship is still on its plot; CvUnit::kill calls this for each cargo unit before it kills the rest
+bool CvUnit::shipwreckCargo(CvUnit* pCargo, PromotionTypes eShipwreck)
+{
+	const CvPromotionInfo& kShipwreck = GC.getPromotionInfo(eShipwreck);
+	CvPlot* pLoopPlot;
+	CvPlot* pBestPlot = NULL;
+	int iRange = kShipwreck.getShipwreckRange();
+	int iBestValue = MAX_INT;
+	int iValue;
+	int iPercent;
+	int iHitPoints;
+	int iDX;
+	int iDY;
+
+	if (pCargo->getDomainType() != DOMAIN_LAND && pCargo->getDomainType() != DOMAIN_AIR)
+	{
+		return false;
+	}
+
+	for (iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+
+			if (pLoopPlot != NULL && pCargo->canShipwreckInto(pLoopPlot))
+			{
+				iValue = std::max(abs(iDX), abs(iDY)) * 2;
+
+				if (pLoopPlot->isOwned() && atWar(pCargo->getTeam(), pLoopPlot->getTeam()))
+				{
+					iValue++;
+				}
+
+				if (iValue < iBestValue)
+				{
+					iBestValue = iValue;
+					pBestPlot = pLoopPlot;
+				}
+			}
+		}
+	}
+
+	if (pBestPlot == NULL)
+	{
+		return false;
+	}
+
+	if (pCargo->atPlot(pBestPlot))
+	{
+		pCargo->setTransportUnit(NULL);
+	}
+	else
+	{
+		pCargo->setXY(pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+	}
+
+	iPercent = kShipwreck.getShipwreckHealthPercent();
+	if (iPercent > 0 && iPercent < 100)
+	{
+		iHitPoints = std::max(1, (pCargo->currHitPoints() * iPercent) / 100);
+		pCargo->setDamage(pCargo->maxHitPoints() - iHitPoints);
+	}
+
+	pCargo->finishMoves();
+
+	return true;
+}
+
 bool CvUnit::canMoveImpassable() const
 {
 	return m_pUnitInfo->isCanMoveImpassable();
@@ -12935,7 +13103,9 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 				pLoopUnit = ::getUnit(pUnitNode->m_data);
 				pUnitNode = oldUnits.next(pUnitNode);
 
-				if (pLoopUnit != NULL)
+				// Not a unit that has left the plot in the meantime (added by this mod): the cargo of a ship that jumped away
+				// or was lost (Shipwreck) above. BtS captured it where it had gone
+				if (pLoopUnit != NULL && pLoopUnit->atPlot(pNewPlot))
 				{
 					if (isEnemy(pLoopUnit->getTeam(), pNewPlot) || pLoopUnit->isEnemy(getTeam()))
 					{
