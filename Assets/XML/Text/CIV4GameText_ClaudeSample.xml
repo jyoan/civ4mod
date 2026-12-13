@@ -3312,4 +3312,31 @@
 		<Spanish>%s1 has been lost; %d2 units aboard washed ashore</Spanish>
 		<Japanese>%s1&#12364;&#27784;&#12415;&#12289;&#20055;&#12387;&#12390;&#12356;&#12383;&#12518;&#12491;&#12483;&#12488; %d2 &#20307;&#12364;&#28418;&#30528;&#12375;&#12414;&#12375;&#12383;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVICS_SCREEN_CLICK_ADD</Tag>
+		<English>Click to adopt it as civic %d1 of this category</English>
+		<French>Click to adopt it as civic %d1 of this category</French>
+		<German>Click to adopt it as civic %d1 of this category</German>
+		<Italian>Click to adopt it as civic %d1 of this category</Italian>
+		<Spanish>Click to adopt it as civic %d1 of this category</Spanish>
+		<Japanese>&#12463;&#12522;&#12483;&#12463;&#12377;&#12427;&#12392;&#32;%d1&#32;&#12388;&#30446;&#12395;&#21152;&#12431;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVICS_SCREEN_CLICK_REPLACE</Tag>
+		<English>Click to adopt it in place of %s1</English>
+		<French>Click to adopt it in place of %s1</French>
+		<German>Click to adopt it in place of %s1</German>
+		<Italian>Click to adopt it in place of %s1</Italian>
+		<Spanish>Click to adopt it in place of %s1</Spanish>
+		<Japanese>&#12463;&#12522;&#12483;&#12463;&#12377;&#12427;&#12392;&#12300;%s1&#12301;&#12392;&#20837;&#12428;&#26367;&#12431;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVICS_SCREEN_CLICK_REMOVE</Tag>
+		<English>Click to drop %s1</English>
+		<French>Click to drop %s1</French>
+		<German>Click to drop %s1</German>
+		<Italian>Click to drop %s1</Italian>
+		<Spanish>Click to drop %s1</Spanish>
+		<Japanese>&#12463;&#12522;&#12483;&#12463;&#12377;&#12427;&#12392;&#12300;%s1&#12301;&#12434;&#22806;&#12377;</Japanese>
+	</TEXT>
 </Civ4GameText>
