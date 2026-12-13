@@ -115,7 +115,7 @@
 
 ### TraitInfo/LendLease
 
-- 値: 5 つの省略可のタグを持つノード。レンドリース: 自国の都市にいるユニットを、平和な文明の首都に送って、その文明のものにします。複数の志向の値は足されます（`bLendLease` はどれかが持っていれば有効）。AI は使いません。大量に送って相手を財政難にすることは防いでいません。
+- 値: 7 つの省略可のタグを持つノード。レンドリース: 自国の都市にいるユニットを、平和な文明の首都に送って、その文明のものにします。複数の志向の値は足されます（`bLendLease`・`bOpenBordersOnly`・`bMilitaryOnly` はどれかが持っていれば有効）。AI は使いません。大量に送って相手を財政難にすることは防いでいません。
 
 | タグ | 値 | 意味 |
 |---|---|---|
@@ -124,13 +124,15 @@
 | `iGoldPercent` | int（%） | 同じく、金として得る。 |
 | `iAttitudeChange` | int | 1 回送るごと（何体でも 1 回）に、相手の、こちらへの態度のうち「取引」の分が、ちょうどこの値だけ上がる。 |
 | `iAttitudeLimit` | int | `iAttitudeChange` で上げる上限。省略（0）か 5 以上なら 4（元のゲームの上限）。 |
+| `bOpenBordersOnly` | boolean | 相互通行条約を結んだ文明にだけ送れる。チームメイトと自分の属国には条約なしで送れる（自分の宗主国には条約が要る）。省略したら条約は要らない。 |
+| `bMilitaryOnly` | boolean | 軍事ユニットだけを送れる。軍事かどうかはユニットの `bMilitaryProduction`（軍事ユニットの生産の補正と同じ判定）で、開拓者・労働者・スパイ・幹部・宣教師・偉人などは非軍事、作業船は軍事。省略したら非軍事ユニットも送れる。 |
 
 - **ボタン:** 送れる文明が 1 つもなければ無効になります。押すと送り先を選ぶポップアップが出ます。一覧に出る文明は、生きていて、出会っていて、戦争中でなく、首都がある文明です（チームメイト・属国も含み、蛮族は含みません）。各ボタンには、指導者名（と文明名）、その文明が戦争中の相手（こちらが出会っている文明）、態度（AI だけ）、研究と金の見込みが出ます。一部のユニットだけ送れるときは、ボタンに「N 体中 M 体」と出ます。1 体も送れない文明は、本文に灰色の文字で理由と一緒に並びます（最初に送れなかったユニットの理由）。
-- **ユニットごとの条件:** 自国の都市にいる。企業の幹部でない。艦船は、相手の首都が沿岸（`MIN_WATER_SIZE_FOR_OCEAN` 以上の水域に接する）。相手のユニットクラスの数の上限（チーム・プレイヤー）に達していない。相手の AI が受け取る（財政難の AI は、必要な労働者・作業船・宣教師しか受け取らない）。
+- **ユニットごとの条件:** 自国の都市にいる。企業の幹部でない。艦船は、相手の首都が沿岸（`MIN_WATER_SIZE_FOR_OCEAN` 以上の水域に接する）。相手のユニットクラスの数の上限（チーム・プレイヤー）に達していない。相手の AI が受け取る（財政難の AI は、必要な労働者・作業船・宣教師しか受け取らない）。`bOpenBordersOnly` のときは相互通行条約、`bMilitaryOnly` のときは軍事ユニットであること。条約のない文明も一覧に出て、灰色の文字で理由と一緒に並びます。
 - **送ったあと:** 選択中のユニットを（移動の命令と同じく）1 つのグループにまとめて送ります。送るのは、そのグループのユニットとその積み荷のうち、条件を満たすものです。ユニットは相手の首都に現れます。積み荷は降ろした状態で現れ、送れない積み荷は元の都市に降ろされます。経験値・昇進・ダメージ・残りの移動力は引き継ぎます。UnitAI はそのユニットの既定の UnitAI になります（元の「贈る」は贈った側の UnitAI を引き継ぎます）。Python のイベント `unitGifted` はユニットごとに出ます。ユニットの `PyOnCreated` / `PyOnDeath` は呼ばれません。元の「贈る」が足す「援助してくれた」の値（生産コストの 1/5）は足しません（`iAttitudeChange` で決めます）。
 - **`iResearchPercent`・`iGoldPercent`:** 生産コストは贈る側のもの（ゲーム速度・時代などの補正込み）で、送る前にまとめて計算し、合計に 1 回だけ割合を掛けます。研究は研究中の技術に入り、研究中の技術がなければ繰り越しに入ります。
 - **`iAttitudeChange`:** 元のゲームの「取引」の態度は、(援助の値 + 貿易の値の差) / ((出会ってからのターン数 + 1) × 5) で 0〜4 です。普通の取引で上がった分と上限を共有します。値は減りませんが、割る数が毎ターン増えるので、時間とともに薄れます（元のゲームどおり）。元のゲームどおり、受け取った文明と戦争中の文明からの態度が下がることがあります。
-- Python: `CyPlayer.isLendLease()`・`getLendLeaseResearchPercent()`・`getLendLeaseGoldPercent()`・`getLendLeaseAttitudeChange()`・`getLendLeaseAttitudeLimit()`・`canLendLeaseTo(ePlayer)`、`CommandTypes.COMMAND_LEND_LEASE`。
+- Python: `CyPlayer.isLendLease()`・`getLendLeaseResearchPercent()`・`getLendLeaseGoldPercent()`・`getLendLeaseAttitudeChange()`・`getLendLeaseAttitudeLimit()`・`isLendLeaseOpenBordersOnly()`・`isLendLeaseMilitaryOnly()`・`canLendLeaseTo(ePlayer)`、`CommandTypes.COMMAND_LEND_LEASE`。
 
 ```xml
 <LendLease>

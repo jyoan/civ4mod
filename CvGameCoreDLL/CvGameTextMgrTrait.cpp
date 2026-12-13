@@ -1961,6 +1961,8 @@ void CvGameTextMgr::parseTraitRevealAndStartEffects(CvWStringBuffer& szHelpStrin
 	{
 		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_LEND_LEASE_ATTITUDE", kTrait.getLendLeaseAttitudeChange(), ((kTrait.getLendLeaseAttitudeLimit() <= 0 || kTrait.getLendLeaseAttitudeLimit() > 4) ? 4 : kTrait.getLendLeaseAttitudeLimit())));
 	}
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_LEND_LEASE_OPEN_BORDERS_ONLY", kTrait.isLendLeaseOpenBordersOnly());
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_LEND_LEASE_MILITARY_ONLY", kTrait.isLendLeaseMilitaryOnly());
 
 	// "Can build without the technology: Research"
 	bFirst = true;

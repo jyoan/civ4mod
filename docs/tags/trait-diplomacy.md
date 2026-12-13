@@ -99,7 +99,7 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 - 平時は金 N だけで取引が成立する。
 - 戦争中は戦争を終える価値が取引に加わるので目安にならない
 
-## `TraitInfo/LendLease`（`bLendLease`・`iResearchPercent`・`iGoldPercent`・`iAttitudeChange`・`iAttitudeLimit`）
+## `TraitInfo/LendLease`（`bLendLease`・`iResearchPercent`・`iGoldPercent`・`iAttitudeChange`・`iAttitudeLimit`・`bOpenBordersOnly`・`bMilitaryOnly`）
 
 - ファイル: `CIV4TraitInfos.xml`
 - 2026-11-26。
@@ -118,6 +118,8 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
   - 艦船は、相手の首都が沿岸（`MIN_WATER_SIZE_FOR_OCEAN` 以上の水域に接する）
   - 相手のユニットクラスの数の上限（チーム・プレイヤー）に達していない
   - 相手の AI が受け取る（`AI_acceptUnit`。財政難の AI は、必要な労働者・作業船・宣教師しか受け取らない）
+  - `bOpenBordersOnly` のとき、相手と相互通行条約がある（下）
+  - `bMilitaryOnly` のとき、軍事ユニットである（下）
 - 文明を選ぶと、選択中のユニットを（移動の命令と同じく）1 つのグループにまとめてから、ModNetMessage `-20261128`（`MOD_NET_MESSAGE_LEND_LEASE`）で全マシンに送る。
 - 送るのはそのグループのユニットとその積み荷のうち、条件を満たすもの（`CvPlayer::lendLease`）。
 - ユニットは相手の首都に現れる。積み荷は降ろした状態で現れる。送れない積み荷は元の都市に降ろされる。
@@ -133,11 +135,18 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 - 値は減らないが割る数が毎ターン増えるので、時間で薄れる（BtS どおり）。
 - BtS どおり、受け取った文明と戦争中の文明からの態度が下がることがある（`AI_getRivalTradeAttitude`）。
 - `iAttitudeLimit`: `iAttitudeChange` で上げる上限。省略（0）か 5 以上なら 4（BtS の上限）。
+- `bOpenBordersOnly`（2026-12-13）: 相互通行条約（`CvTeam::isOpenBorders`）を結んだ文明にだけ送れる。チームメイトと自分の属国には条約なしで送れる。自分の宗主国には条約が要る。
+  - 条約のない文明もポップアップの一覧には出て、灰色の文字で理由「相互通行条約を結んでいない」と並ぶ（判定は `CvUnit::getLendLeaseDenial` の初め。ほかのユニットごとの条件より先に出る）。
+- `bMilitaryOnly`（2026-12-13）: 軍事ユニットだけを送れる。軍事かどうかはユニットの `bMilitaryProduction`（軍事ユニットの生産の補正と同じ判定）。
+  - 非軍事（0）: 開拓者・労働者・スパイ・幹部・宣教師・偉人など。軍事（1）: 戦闘ユニット・ミサイル・核。作業船も BtS では 1 なので送れる。
+  - 戦闘力や兵科のあるなしでは分けない（核が非軍事になる、作業船・ミサイル・核が非軍事になる）。
+  - 送れないユニットは、ボタンの「N 体中 M 体」に数えられ、元の都市に残る。理由は「非軍事ユニットは送れない」。
+- `bOpenBordersOnly`・`bMilitaryOnly` は、どれかの志向が持っていれば効く。省略したら制限なし（v1.0 の動きのまま）。
 - どれも志向の合計（`bLendLease` はどれかが持っていれば有効）。
 - AI は使わない。
 - 大量に送って相手を財政難にすることは防いでいない（ユーザーの判断）。
-- Python: `CyPlayer.isLendLease()`・`getLendLeaseResearchPercent()`・`getLendLeaseGoldPercent()`・`getLendLeaseAttitudeChange()`・`getLendLeaseAttitudeLimit()`・`canLendLeaseTo(ePlayer)`、`CommandTypes.COMMAND_LEND_LEASE`。
-- 説明文 `TXT_KEY_TRAIT_LEND_LEASE`・`_RESEARCH_PERCENT`・`_GOLD_PERCENT`・`_ATTITUDE`。
+- Python: `CyPlayer.isLendLease()`・`getLendLeaseResearchPercent()`・`getLendLeaseGoldPercent()`・`getLendLeaseAttitudeChange()`・`getLendLeaseAttitudeLimit()`・`isLendLeaseOpenBordersOnly()`・`isLendLeaseMilitaryOnly()`・`canLendLeaseTo(ePlayer)`、`CommandTypes.COMMAND_LEND_LEASE`。`CvTraitInfo` にも同じ名前の getter。
+- 説明文 `TXT_KEY_TRAIT_LEND_LEASE`・`_RESEARCH_PERCENT`・`_GOLD_PERCENT`・`_ATTITUDE`・`_OPEN_BORDERS_ONLY`・`_MILITARY_ONLY`。断る理由 `TXT_KEY_LEND_LEASE_DENIAL_OPEN_BORDERS`・`_NOT_MILITARY`。
 
 ## `TraitInfo/FoundingVassal`
 

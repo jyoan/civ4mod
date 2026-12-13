@@ -111,6 +111,8 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("getVoteSourceIntervalPercent", &CvTraitInfo::getVoteSourceIntervalPercent, "int (int iVoteSource) - VoteSources/IntervalPercents (added by this mod)")
 		.def("getNationalWonderMaxChange", &CvTraitInfo::getNationalWonderMaxChange, "int (int iBuildingClass) - NationalWonderMaxChanges (added by this mod)")
 		.def("getLendLeaseAttitudeLimit", &CvTraitInfo::getLendLeaseAttitudeLimit, "int ()")
+		.def("isLendLeaseOpenBordersOnly", &CvTraitInfo::isLendLeaseOpenBordersOnly, "bool () - LendLease/bOpenBordersOnly (added by this mod)")
+		.def("isLendLeaseMilitaryOnly", &CvTraitInfo::isLendLeaseMilitaryOnly, "bool () - LendLease/bMilitaryOnly (added by this mod)")
 		.def("getGreatPeopleHurryGold", &CvTraitInfo::getGreatPeopleHurryGold, "int ()")
 		.def("getGreatPeopleHurryUnitClass", &CvTraitInfo::getGreatPeopleHurryUnitClass, "int ()")
 		.def("isNoCultureFlip", &CvTraitInfo::isNoCultureFlip, "bool ()")

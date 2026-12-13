@@ -2701,6 +2701,16 @@ int CyPlayer::getLendLeaseAttitudeLimit()
 	return m_pPlayer ? m_pPlayer->getLendLeaseAttitudeLimit() : 0;
 }
 
+bool CyPlayer::isLendLeaseOpenBordersOnly()
+{
+	return m_pPlayer ? m_pPlayer->isLendLeaseOpenBordersOnly() : false;
+}
+
+bool CyPlayer::isLendLeaseMilitaryOnly()
+{
+	return m_pPlayer ? m_pPlayer->isLendLeaseMilitaryOnly() : false;
+}
+
 bool CyPlayer::canLendLeaseTo(int /*PlayerTypes*/ eTarget)
 {
 	return m_pPlayer ? m_pPlayer->canLendLeaseTo((PlayerTypes)eTarget) : false;

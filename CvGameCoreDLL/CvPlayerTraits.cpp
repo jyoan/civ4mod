@@ -2995,6 +2995,18 @@ int CvPlayer::getLendLeaseAttitudeLimit() const
 	return iLimit;
 }
 
+// Lend-lease only to the civilizations with Open Borders, team mates and own vassals without it (CvUnit::getLendLeaseDenial)
+bool CvPlayer::isLendLeaseOpenBordersOnly() const
+{
+	return hasTraitFlag(&CvTraitInfo::isLendLeaseOpenBordersOnly);
+}
+
+// Lend-lease only for the military units, the units with bMilitaryProduction (CvUnit::getLendLeaseDenial)
+bool CvPlayer::isLendLeaseMilitaryOnly() const
+{
+	return hasTraitFlag(&CvTraitInfo::isLendLeaseMilitaryOnly);
+}
+
 // The civilizations that can receive lend-lease from this player: alive, met, not at war, with a capital. Team mates and
 // vassals too, the barbarians not
 bool CvPlayer::canLendLeaseTo(PlayerTypes eTarget) const

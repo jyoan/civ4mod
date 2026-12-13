@@ -2280,4 +2280,31 @@
 		<Spanish>Test Civic (Shipwreck)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#28418;&#30528;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_LEND_LEASE_RULES</Tag>
+		<English>Test Trait (Lend-Lease Rules)</English>
+		<French>Test Trait (Lend-Lease Rules)</French>
+		<German>Test Trait (Lend-Lease Rules)</German>
+		<Italian>Test Trait (Lend-Lease Rules)</Italian>
+		<Spanish>Test Trait (Lend-Lease Rules)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#12524;&#12531;&#12489;&#12522;&#12540;&#12473;&#12398;&#26465;&#20214;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_LEND_LEASE_RULES_SHORT</Tag>
+		<English>Lend-Lease Rules</English>
+		<French>Lend-Lease Rules</French>
+		<German>Lend-Lease Rules</German>
+		<Italian>Lend-Lease Rules</Italian>
+		<Spanish>Lend-Lease Rules</Spanish>
+		<Japanese>&#26465;&#20214;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_LEND_LEASE_RULES</Tag>
+		<English>Test Civic (Lend-Lease Rules)</English>
+		<French>Test Civic (Lend-Lease Rules)</French>
+		<German>Test Civic (Lend-Lease Rules)</German>
+		<Italian>Test Civic (Lend-Lease Rules)</Italian>
+		<Spanish>Test Civic (Lend-Lease Rules)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#12524;&#12531;&#12489;&#12522;&#12540;&#12473;&#12398;&#26465;&#20214;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

@@ -5232,7 +5232,8 @@ bool CvUnit::canLendLease(bool bTestVisible)
 
 // The text key of the reason why eTarget cannot receive this unit by lend-lease now, NULL if it can (added by this mod).
 // The conditions of canGift that do not depend on the plot, the unit in a city of its owner, and a coastal capital for
-// ships. The civilization itself is checked by CvPlayer::canLendLeaseTo
+// ships. The civilization itself is checked by CvPlayer::canLendLeaseTo; the conditions of bOpenBordersOnly and
+// bMilitaryOnly are here, so that the popup lists the civilization with the reason
 const char* CvUnit::getLendLeaseDenial(PlayerTypes eTarget)
 {
 	CvPlayerAI& kTarget = GET_PLAYER(eTarget);
@@ -5243,6 +5244,13 @@ const char* CvUnit::getLendLeaseDenial(PlayerTypes eTarget)
 	if (pCapital == NULL)
 	{
 		return "TXT_KEY_LEND_LEASE_DENIAL_NO_CAPITAL";
+	}
+
+	// LendLease/bOpenBordersOnly: team mates and the vassals of the owner need no Open Borders
+	if (GET_PLAYER(getOwnerINLINE()).isLendLeaseOpenBordersOnly() && kTarget.getTeam() != getTeam() &&
+		!GET_TEAM(kTarget.getTeam()).isVassal(getTeam()) && !GET_TEAM(getTeam()).isOpenBorders(kTarget.getTeam()))
+	{
+		return "TXT_KEY_LEND_LEASE_DENIAL_OPEN_BORDERS";
 	}
 
 	if (isDelayedDeath() || !pPlot->isCity() || pPlot->getOwnerINLINE() != getOwnerINLINE())
@@ -5256,6 +5264,12 @@ const char* CvUnit::getLendLeaseDenial(PlayerTypes eTarget)
 		{
 			return "TXT_KEY_LEND_LEASE_DENIAL_EXECUTIVE";
 		}
+	}
+
+	// LendLease/bMilitaryOnly: military as for the production modifiers (bMilitaryProduction)
+	if (GET_PLAYER(getOwnerINLINE()).isLendLeaseMilitaryOnly() && !m_pUnitInfo->isMilitaryProduction())
+	{
+		return "TXT_KEY_LEND_LEASE_DENIAL_NOT_MILITARY";
 	}
 
 	if (getDomainType() == DOMAIN_SEA && !pCapital->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
