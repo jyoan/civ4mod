@@ -219,8 +219,9 @@
 - `bIgnore` は、トリガーの `bNoIgnore`（連続イベント。`docs/tags/civic.md`）には効かない（2026-12-12）。
 - `Events/bAvoidBad`（2026-12-12。ユーザーの案）: 新しいイベントの抽選の前に、悪いイベント（いちばん良い選択肢でも評価がマイナス。`bIgnore` の AI と同じ評価）を候補から外す。代わりにほかのイベントが選ばれ、画面は出ず、発生率も減らない（`CvPlayer::doEvents`・`isBadEventTriggered`）。
   - 外さないもの: すぐ起きるトリガー（`iWeight` -1: クエストの完了、連続イベントの続き）と、トリガーの `bNoIgnore`。
+  - 外れないもの: 効果を Python で書いたイベント。評価は XML の効果しか見ないので、マイナスにならない。BtS の蛮族の来襲（フン族・ヴァンダル・ゴート・ペリシテ・ヴェーダのアーリア人。選択肢 1 つ、`iAIValue` 1000）がそう。評価には乱数（`iAIValue` まで）も入るので、悪さの小さいイベントは外れたり外れなかったりする。説明文は「起きにくい（蛮族の来襲は防げない）」（2026-12-13、ユーザー）
   - 評価は AI と同じく同期の乱数を使う（全員のコンピューターで同じ）。候補ごとに選択肢の `PythonCanDo` が呼ばれる。
-- 説明文 `TXT_KEY_TRAIT_AVOID_BAD_EVENTS`（「悪いランダムイベントが起きない（代わりにほかのイベントが選ばれる）」）・`TXT_KEY_TRAIT_IGNORE_EVENTS`・`TXT_KEY_TRAIT_EVENT_CHANCE_CHANGE`・`TXT_KEY_TRAIT_NO_FIRST_EVENT_DELAY`（`FIRST_EVENT_DELAY_TURNS` の値を渡す）・`TXT_KEY_TRAIT_EVENT_CHANCE_PERCENT`（「毎ターンのランダムイベントの発生率 +200%」）。文言は説明文に出さない。
+- 説明文 `TXT_KEY_TRAIT_AVOID_BAD_EVENTS`（「悪いランダムイベントが起きにくい（蛮族の来襲は防げない）」）・`TXT_KEY_TRAIT_IGNORE_EVENTS`・`TXT_KEY_TRAIT_EVENT_CHANCE_CHANGE`・`TXT_KEY_TRAIT_NO_FIRST_EVENT_DELAY`（`FIRST_EVENT_DELAY_TURNS` の値を渡す）・`TXT_KEY_TRAIT_EVENT_CHANCE_PERCENT`（「毎ターンのランダムイベントの発生率 +200%」）。文言は説明文に出さない。
 - Python: `CvTraitInfo.isIgnoreEvents()`・`isAvoidBadEvents()`・`getEventChanceChange()`、`CyPlayer.isAvoidBadEvents()`、`CvTraitInfo.isNoFirstEventDelay()`・`getEventChancePercent()`・`getIgnoreEventButton()`・`getNumIgnoreEventMessages()`・`getIgnoreEventMessage(i)`、`CyPlayer.isIgnoreEvents()`・`getEventChanceChange()`・`isNoFirstEventDelay()`・`getEventChancePercent()`・`ignoreEvent(iEventTriggeredId)`（全員のコンピューターで呼ぶこと）
 
 ## `TraitInfo/iInflationModifier`
