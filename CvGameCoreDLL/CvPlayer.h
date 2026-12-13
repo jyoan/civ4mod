@@ -557,6 +557,8 @@ public:
 	int getLendLeaseGoldPercent() const;			// Exposed to Python
 	int getLendLeaseAttitudeChange() const;			// Exposed to Python
 	int getLendLeaseAttitudeLimit() const;			// Exposed to Python
+	bool isLendLeaseOpenBordersOnly() const;		// Exposed to Python
+	bool isLendLeaseMilitaryOnly() const;			// Exposed to Python
 	bool canLendLeaseTo(PlayerTypes eTarget) const;	// Exposed to Python: LendLease of the traits (added by this mod)
 	void getLendLeaseUnits(const std::vector<CvUnit*>& apUnits, PlayerTypes eTarget, std::vector<CvUnit*>& apSent, int& iNumUnits, CvWString& szDenial) const;	// added by this mod
 	void launchLendLeasePopup();					// added by this mod: LendLease of the traits

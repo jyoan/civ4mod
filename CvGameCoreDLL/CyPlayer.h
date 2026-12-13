@@ -596,6 +596,8 @@ public:
 	int getLendLeaseGoldPercent();	// added by this mod
 	int getLendLeaseAttitudeChange();	// added by this mod
 	int getLendLeaseAttitudeLimit();	// added by this mod
+	bool isLendLeaseOpenBordersOnly();	// added by this mod
+	bool isLendLeaseMilitaryOnly();	// added by this mod
 	bool canLendLeaseTo(int /*PlayerTypes*/ eTarget);	// added by this mod
 	void ignoreEvent(int iEventTriggeredId);	// added by this mod
 	bool isNoCultureFlip();	// added by this mod

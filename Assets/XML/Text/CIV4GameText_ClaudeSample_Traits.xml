@@ -2658,6 +2658,24 @@
 		<Japanese>[ICON_BULLET]&#12524;&#12531;&#12489;&#12522;&#12540;&#12473;: &#36865;&#12427;&#12383;&#12403;&#12395;&#30456;&#25163;&#12398;&#24907;&#24230;&#65288;&#21462;&#24341;&#65289;%D1&#65288;+%d2 &#12414;&#12391;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_LEND_LEASE_OPEN_BORDERS_ONLY</Tag>
+		<English>[ICON_BULLET]Lend-Lease: only to civilizations with Open Borders (team mates and your vassals without it)</English>
+		<French>[ICON_BULLET]Lend-Lease: only to civilizations with Open Borders (team mates and your vassals without it)</French>
+		<German>[ICON_BULLET]Lend-Lease: only to civilizations with Open Borders (team mates and your vassals without it)</German>
+		<Italian>[ICON_BULLET]Lend-Lease: only to civilizations with Open Borders (team mates and your vassals without it)</Italian>
+		<Spanish>[ICON_BULLET]Lend-Lease: only to civilizations with Open Borders (team mates and your vassals without it)</Spanish>
+		<Japanese>[ICON_BULLET]&#12524;&#12531;&#12489;&#12522;&#12540;&#12473;: &#30456;&#20114;&#36890;&#34892;&#26465;&#32004;&#12434;&#32080;&#12435;&#12384;&#25991;&#26126;&#12395;&#12384;&#12369;&#36865;&#12428;&#12427;&#65288;&#12481;&#12540;&#12512;&#12513;&#12452;&#12488;&#12392;&#33258;&#20998;&#12398;&#23646;&#22269;&#12395;&#12399;&#26465;&#32004;&#12394;&#12375;&#12391;&#36865;&#12428;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_LEND_LEASE_MILITARY_ONLY</Tag>
+		<English>[ICON_BULLET]Lend-Lease: military units only</English>
+		<French>[ICON_BULLET]Lend-Lease: military units only</French>
+		<German>[ICON_BULLET]Lend-Lease: military units only</German>
+		<Italian>[ICON_BULLET]Lend-Lease: military units only</Italian>
+		<Spanish>[ICON_BULLET]Lend-Lease: military units only</Spanish>
+		<Japanese>[ICON_BULLET]&#12524;&#12531;&#12489;&#12522;&#12540;&#12473;: &#36557;&#20107;&#12518;&#12491;&#12483;&#12488;&#12384;&#12369;&#12434;&#36865;&#12428;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_GREAT_PEOPLE_HURRY</Tag>
 		<English>[ICON_BULLET]Click the great people bar of a city to buy the missing points for %d1[ICON_GOLD] each: %s2 is born at once (once per city and turn)</English>
 		<French>[ICON_BULLET]Click the great people bar of a city to buy the missing points for %d1[ICON_GOLD] each: %s2 is born at once (once per city and turn)</French>

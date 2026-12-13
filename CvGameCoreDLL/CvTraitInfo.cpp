@@ -159,6 +159,8 @@ m_iLendLeaseResearchPercent(0),
 m_iLendLeaseGoldPercent(0),
 m_iLendLeaseAttitudeChange(0),
 m_iLendLeaseAttitudeLimit(0),
+m_bLendLeaseOpenBordersOnly(false),
+m_bLendLeaseMilitaryOnly(false),
 m_iGreatPeopleHurryGold(0),
 m_iGreatPeopleHurryUnitClass(NO_UNITCLASS),
 m_bNoCultureFlip(false),
@@ -1431,6 +1433,20 @@ int CvTraitInfo::getLendLeaseAttitudeChange() const
 int CvTraitInfo::getLendLeaseAttitudeLimit() const
 {
 	return m_iLendLeaseAttitudeLimit;
+}
+
+// LendLease/bOpenBordersOnly (added by this mod): units can be sent only to the civilizations with Open Borders; team mates
+// and the vassals of the player need none (CvUnit::getLendLeaseDenial)
+bool CvTraitInfo::isLendLeaseOpenBordersOnly() const
+{
+	return m_bLendLeaseOpenBordersOnly;
+}
+
+// LendLease/bMilitaryOnly (added by this mod): only the military units can be sent, the units with bMilitaryProduction
+// (CvUnit::getLendLeaseDenial)
+bool CvTraitInfo::isLendLeaseMilitaryOnly() const
+{
+	return m_bLendLeaseMilitaryOnly;
 }
 
 // GreatPeopleHurry/iGoldPerPoint (added by this mod): clicking the great people bar of a city of the player buys the
@@ -3894,7 +3910,7 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iDealGoldValueModifier, "iGoldValueModifier");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
-	// LendLease: bLendLease, iResearchPercent, iGoldPercent, iAttitudeChange, iAttitudeLimit
+	// LendLease: bLendLease, iResearchPercent, iGoldPercent, iAttitudeChange, iAttitudeLimit, bOpenBordersOnly, bMilitaryOnly
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "LendLease"))
 	{
 		pXML->GetChildXmlValByName(&m_bLendLease, "bLendLease");
@@ -3902,6 +3918,8 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iLendLeaseGoldPercent, "iGoldPercent");
 		pXML->GetChildXmlValByName(&m_iLendLeaseAttitudeChange, "iAttitudeChange");
 		pXML->GetChildXmlValByName(&m_iLendLeaseAttitudeLimit, "iAttitudeLimit");
+		pXML->GetChildXmlValByName(&m_bLendLeaseOpenBordersOnly, "bOpenBordersOnly");
+		pXML->GetChildXmlValByName(&m_bLendLeaseMilitaryOnly, "bMilitaryOnly");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 	// Liberation: iGreatGenerals, iAttitudeChange

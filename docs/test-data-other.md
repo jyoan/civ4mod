@@ -71,6 +71,11 @@
 - 2026-12-13。複製元: 検証用社会制度（未知の技術）
 - 採用している間は `FreeTraits` で `TRAIT_TEST_SHIPWRECK` を得る（`docs/test-data.md`）。
 
+## `CIVIC_TEST_LEND_LEASE_RULES`（検証用社会制度（レンドリースの条件））
+
+- 2026-12-13。複製元: 検証用社会制度（漂着）。ボタンは重商主義
+- 採用している間は `FreeTraits` で `TRAIT_TEST_LEND_LEASE_RULES` を得る（`docs/test-data.md`）。
+
 ## `BUILDING_TEST` / `BUILDINGCLASS_TEST`（検証用建物）
 
 - 複製元: 兵舎

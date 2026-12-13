@@ -2079,6 +2079,15 @@
 				</FreePromotionSet>
 			</FreePromotionSets>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_LEND_LEASE_RULES</Type>
+			<Description>TXT_KEY_TRAIT_TEST_LEND_LEASE_RULES</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_LEND_LEASE_RULES_SHORT</ShortDescription>
+			<LendLease>
+				<bOpenBordersOnly>1</bOpenBordersOnly>
+				<bMilitaryOnly>1</bMilitaryOnly>
+			</LendLease>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

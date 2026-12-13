@@ -2584,6 +2584,24 @@
 		<Japanese>&#36001;&#25919;&#38627;&#12398;&#12383;&#12417;&#21463;&#12369;&#21462;&#12425;&#12394;&#12356;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_LEND_LEASE_DENIAL_OPEN_BORDERS</Tag>
+		<English>you have no Open Borders with it</English>
+		<French>you have no Open Borders with it</French>
+		<German>you have no Open Borders with it</German>
+		<Italian>you have no Open Borders with it</Italian>
+		<Spanish>you have no Open Borders with it</Spanish>
+		<Japanese>&#30456;&#20114;&#36890;&#34892;&#26465;&#32004;&#12434;&#32080;&#12435;&#12391;&#12356;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEND_LEASE_DENIAL_NOT_MILITARY</Tag>
+		<English>non-military units cannot be sent</English>
+		<French>non-military units cannot be sent</French>
+		<German>non-military units cannot be sent</German>
+		<Italian>non-military units cannot be sent</Italian>
+		<Spanish>non-military units cannot be sent</Spanish>
+		<Japanese>&#38750;&#36557;&#20107;&#12518;&#12491;&#12483;&#12488;&#12399;&#36865;&#12428;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_LEND_LEASE_SENT</Tag>
 		<English>Lend-Lease: %d1 [NUM1:unit:units] sent to %s2_Name (+%d3[ICON_RESEARCH], +%d4[ICON_GOLD])</English>
 		<French>Lend-Lease: %d1 [NUM1:unit:units] sent to %s2_Name (+%d3[ICON_RESEARCH], +%d4[ICON_GOLD])</French>

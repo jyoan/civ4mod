@@ -1315,12 +1315,16 @@
 	<ElementType name="iResearchPercent" content="textOnly" dt:type="int"/>
 	<ElementType name="iGoldPercent" content="textOnly" dt:type="int"/>
 	<ElementType name="iAttitudeLimit" content="textOnly" dt:type="int"/>
+	<ElementType name="bOpenBordersOnly" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bMilitaryOnly" content="textOnly" dt:type="boolean"/>
 	<ElementType name="LendLease" content="eltOnly">
 		<element type="bLendLease" minOccurs="0"/>
 		<element type="iResearchPercent" minOccurs="0"/>
 		<element type="iGoldPercent" minOccurs="0"/>
 		<element type="iAttitudeChange" minOccurs="0"/>
 		<element type="iAttitudeLimit" minOccurs="0"/>
+		<element type="bOpenBordersOnly" minOccurs="0"/>
+		<element type="bMilitaryOnly" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="iGreatGenerals" content="textOnly" dt:type="int"/>
 	<ElementType name="Liberation" content="eltOnly">
