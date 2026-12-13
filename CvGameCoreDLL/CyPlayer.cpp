@@ -2358,6 +2358,21 @@ int CyPlayer::getExcommunicatedAttitude(int /*PlayerTypes*/ eFromPlayer)
 	return (m_pPlayer && eFromPlayer >= 0 && eFromPlayer < MAX_PLAYERS) ? m_pPlayer->getExcommunicatedAttitude((PlayerTypes)eFromPlayer) : 0;
 }
 
+bool CyPlayer::isExcommunicated(int /*VoteSourceTypes*/ eVoteSource)
+{
+	return m_pPlayer ? m_pPlayer->isExcommunicated((VoteSourceTypes)eVoteSource) : false;
+}
+
+bool CyPlayer::isExcommunicationTradeBanned(int /*PlayerTypes*/ eOther)
+{
+	return (m_pPlayer && eOther >= 0 && eOther < MAX_PLAYERS) ? m_pPlayer->isExcommunicationTradeBanned((PlayerTypes)eOther) : false;
+}
+
+int CyPlayer::getExcommunicationTurnsLeft()
+{
+	return m_pPlayer ? m_pPlayer->getExcommunicationTurnsLeft() : -1;
+}
+
 int CyPlayer::getCrusadeVote()
 {
 	return m_pPlayer ? (int)m_pPlayer->getCrusadeVote() : -1;

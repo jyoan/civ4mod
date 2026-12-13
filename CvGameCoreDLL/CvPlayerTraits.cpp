@@ -3947,6 +3947,12 @@ bool CvPlayer::canExcommunicate(PlayerTypes eTarget) const
 		return false;
 	}
 
+	// Not again while it is excommunicated
+	if (kTarget.getExcommunicationReligion() != NO_RELIGION)
+	{
+		return false;
+	}
+
 	if (getStateReligion() == NO_RELIGION || kTarget.getStateReligion() != getStateReligion())
 	{
 		return false;
@@ -4062,6 +4068,8 @@ void CvPlayer::excommunicate(VoteTypes eVote, VoteSourceTypes eVoteSource)
 			m_iExcommunicationAttitude = 0;
 		}
 		m_eExcommunicationReligion = eReligion;
+		m_eExcommunicationVote = eVote;
+		m_eExcommunicationVoteSource = eVoteSource;
 		m_iExcommunicationUnhappiness += kVote.getExcommunicationUnhappiness();
 		m_iExcommunicationAttitude += kVote.getExcommunicationAttitudeChange();
 		m_iExcommunicationDecayTurns = (kVote.getExcommunicationDecayTurns() > 0) ? std::max(1, (kVote.getExcommunicationDecayTurns() * iAnarchyPercent) / 100) : 0;
@@ -4146,6 +4154,64 @@ int CvPlayer::getExcommunicatedAttitude(PlayerTypes eFromPlayer) const
 	}
 
 	return m_iExcommunicationAttitude;
+}
+
+// Excommunication (added by this mod): this player is excommunicated by eVoteSource now, so it has no votes there (getVotes)
+bool CvPlayer::isExcommunicated(VoteSourceTypes eVoteSource) const
+{
+	return (m_eExcommunicationReligion != NO_RELIGION && eVoteSource != NO_VOTESOURCE && m_eExcommunicationVoteSource == eVoteSource);
+}
+
+// Excommunication (added by this mod): no new deals between this player and eOther (canTradeItem), because one of them is
+// excommunicated by a vote with bStopTrading and the other is a voting member of its vote source, of another team
+bool CvPlayer::isExcommunicationTradeBanned(PlayerTypes eOther) const
+{
+	int iPass;
+
+	if (eOther == NO_PLAYER || GET_PLAYER(eOther).getTeam() == getTeam())
+	{
+		return false;
+	}
+
+	for (iPass = 0; iPass < 2; iPass++)
+	{
+		const CvPlayer& kExcommunicated = GET_PLAYER((iPass == 0) ? getID() : eOther);
+		const CvPlayer& kMember = GET_PLAYER((iPass == 0) ? eOther : getID());
+
+		if (kExcommunicated.m_eExcommunicationReligion == NO_RELIGION || kExcommunicated.m_eExcommunicationVote == NO_VOTE ||
+			kExcommunicated.m_eExcommunicationVoteSource == NO_VOTESOURCE)
+		{
+			continue;
+		}
+
+		if (GC.getVoteInfo(kExcommunicated.m_eExcommunicationVote).isExcommunicationStopTrading() &&
+			kMember.isVotingMember(kExcommunicated.m_eExcommunicationVoteSource))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+// Excommunication (added by this mod): the turns until the unhappiness and the attitude are back to 0 (doExcommunicationDecay).
+// -1: not excommunicated, or it never decays
+int CvPlayer::getExcommunicationTurnsLeft() const
+{
+	int iSteps;
+
+	if (m_eExcommunicationReligion == NO_RELIGION || m_iExcommunicationDecayTurns <= 0)
+	{
+		return -1;
+	}
+
+	iSteps = std::max(abs(m_iExcommunicationUnhappiness), abs(m_iExcommunicationAttitude));
+	if (iSteps <= 0)
+	{
+		return -1;
+	}
+
+	return (iSteps - 1) * m_iExcommunicationDecayTurns + std::max(1, m_iExcommunicationDecayTimer);
 }
 
 // Crusade (added by this mod): the vote kData (CvVoteInfo::isCrusade) passed against this player. The voting members that

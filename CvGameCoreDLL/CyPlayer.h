@@ -531,6 +531,9 @@ public:
 	int getVoteSourceIntervalPercent(int /*VoteSourceTypes*/ eVoteSource);	// added by this mod
 	int getExcommunicationUnhappiness();	// added by this mod
 	int getExcommunicatedAttitude(int /*PlayerTypes*/ eFromPlayer);	// added by this mod
+	bool isExcommunicated(int /*VoteSourceTypes*/ eVoteSource);	// added by this mod
+	bool isExcommunicationTradeBanned(int /*PlayerTypes*/ eOther);	// added by this mod
+	int getExcommunicationTurnsLeft();	// added by this mod
 	int getCrusadeVote();	// added by this mod
 	int getCrusadeTurns();	// added by this mod
 	int getCrusadeCooldown();	// added by this mod

@@ -450,6 +450,8 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	m_iExcommunicationAttitude = 0;
 	m_iExcommunicationDecayTurns = 0;
 	m_iExcommunicationDecayTimer = 0;
+	m_eExcommunicationVote = NO_VOTE;
+	m_eExcommunicationVoteSource = NO_VOTESOURCE;
 	m_eCrusadeVote = NO_VOTE;	// added by this mod
 	m_iCrusadeTurns = 0;
 	m_iCrusadeCooldown = 0;
@@ -4821,6 +4823,13 @@ bool CvPlayer::canTradeItem(PlayerTypes eWhoTo, TradeData item, bool bTestDenial
 		{
 			return false;
 		}
+	}
+
+	// Excommunication (added by this mod): no new deals between an excommunicated player and the voting members of the vote
+	// source, except to make peace (anything at war)
+	if (!atWar(getTeam(), GET_PLAYER(eWhoTo).getTeam()) && isExcommunicationTradeBanned(eWhoTo))
+	{
+		return false;
 	}
 
 	switch (item.m_eItemType)
@@ -19193,6 +19202,17 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	{
 		pStream->Read(GC.getNumBonusInfos(), m_paiBarbarianBonus);
 	}
+
+	// The vote and the vote source of the excommunication (uiFlag 29). Older saves: none, so an excommunication in progress
+	// neither stops new deals nor takes the votes away
+	if (uiFlag > 28)
+	{
+		int iValue;
+		pStream->Read(&iValue);
+		m_eExcommunicationVote = (VoteTypes)iValue;
+		pStream->Read(&iValue);
+		m_eExcommunicationVoteSource = (VoteSourceTypes)iValue;
+	}
 }
 
 //
@@ -19203,7 +19223,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 28;	// 28: m_paiBarbarianBonus. 27: m_iStockedEspionage. 26: m_iCrusadeCooldown. 25: the crusade (m_eCrusadeVote, m_iCrusadeTurns, m_abCrusader). 24: the excommunication (m_eExcommunicationReligion...). 23: m_paiUnitClassTrained. 22: m_aiLiberationAttitude. 21: m_bFoundingOverlordDone, m_eFoundingOverlord, m_iIndependenceState, m_iIndependenceWarTurn and m_iLastTributeDemandTurn. 20: m_aiAttitudeCombatCount. 19: m_paiTraitCounter. 18: m_bFoundingVassalDone, m_bFoundingVassal and m_eAIHandicap. 17: m_aiExploredPlotCount and m_aiExplorationRemainder. 16: the civic slots after slot 0 (m_paeCivics). 2: FEAT_GLOBAL_SPELL, 3: m_paiFreeTraitCount, 4: m_paiConditionalTraitCount, 5: m_paiBuildingClassExtraCommerce, 6: m_iPeaceAngerTimes100, 7: m_iNumUnitsKilled and m_iNumCitiesConquered, 8: m_paiSpecialistTypeExtraCommerce, 9: m_iRevolutionAnarchyTurns and m_iAnarchyTurnsSpent, 10: m_paiLearnedUnit and m_paiLearnedBuilding, 11: m_abCityConqueredBy, 12: m_paiTraitTurns, 13: m_eLastConqueror, 14: m_iRandomBasicTraitTurn and m_paiRandomBasicTrait, 15: m_abFriendlyTraitGainedFrom (added by this mod)
+	uint uiFlag = 29;	// 29: m_eExcommunicationVote and m_eExcommunicationVoteSource. 28: m_paiBarbarianBonus. 27: m_iStockedEspionage. 26: m_iCrusadeCooldown. 25: the crusade (m_eCrusadeVote, m_iCrusadeTurns, m_abCrusader). 24: the excommunication (m_eExcommunicationReligion...). 23: m_paiUnitClassTrained. 22: m_aiLiberationAttitude. 21: m_bFoundingOverlordDone, m_eFoundingOverlord, m_iIndependenceState, m_iIndependenceWarTurn and m_iLastTributeDemandTurn. 20: m_aiAttitudeCombatCount. 19: m_paiTraitCounter. 18: m_bFoundingVassalDone, m_bFoundingVassal and m_eAIHandicap. 17: m_aiExploredPlotCount and m_aiExplorationRemainder. 16: the civic slots after slot 0 (m_paeCivics). 2: FEAT_GLOBAL_SPELL, 3: m_paiFreeTraitCount, 4: m_paiConditionalTraitCount, 5: m_paiBuildingClassExtraCommerce, 6: m_iPeaceAngerTimes100, 7: m_iNumUnitsKilled and m_iNumCitiesConquered, 8: m_paiSpecialistTypeExtraCommerce, 9: m_iRevolutionAnarchyTurns and m_iAnarchyTurnsSpent, 10: m_paiLearnedUnit and m_paiLearnedBuilding, 11: m_abCityConqueredBy, 12: m_paiTraitTurns, 13: m_eLastConqueror, 14: m_iRandomBasicTraitTurn and m_paiRandomBasicTrait, 15: m_abFriendlyTraitGainedFrom (added by this mod)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iStartingX);
@@ -19670,6 +19690,8 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	pStream->Write(m_iCrusadeCooldown);	// uiFlag 26 (added by this mod)
 	pStream->Write(m_iStockedEspionage);	// uiFlag 27 (added by this mod)
 	pStream->Write(GC.getNumBonusInfos(), m_paiBarbarianBonus);	// uiFlag 28 (added by this mod)
+	pStream->Write((int)m_eExcommunicationVote);	// uiFlag 29 (added by this mod)
+	pStream->Write((int)m_eExcommunicationVoteSource);
 }
 
 void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThreshold, bool bIncrementExperience, int iX, int iY)
@@ -23114,6 +23136,13 @@ int CvPlayer::getVotes(VoteTypes eVote, VoteSourceTypes eVoteSource) const
 	int iPercent;
 	int iTotal;
 	int iI;
+
+	// Excommunication (added by this mod): no votes in the resolutions of the vote source that excommunicated this player. It
+	// stays a member (NO_VOTE: the population)
+	if (eVote != NO_VOTE && isExcommunicated(eVoteSource))
+	{
+		return 0;
+	}
 
 	if (NO_VOTE == eVote || iVotes <= 0 || GC.getVoteInfo(eVote).isVictory())
 	{
