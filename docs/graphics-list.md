@@ -511,3 +511,19 @@ VOC の組み文字は AI が崩すので、生成した絵に後から合成す
 | Type | {subject} | 注意 |
 |---|---|---|
 | PROMOTION_SHIPWRECK_LORE | a wrecked Viking longship with a broken mast lying on a rocky shore, waves breaking behind it, a round shield and an axe washed up on the beach | 昇進「ロングシップ」（竜頭）と見分けられるように、壊れた船体と浜をはっきりさせる |
+
+## R. フリードリヒ2世（未依頼。ハワイ・秀吉・パチャクティ・ヴァンダル・ハールーン・ケネディ・難破の心得の分とまとめて頼む予定）
+
+`civ-design` の神聖ローマの 2 人目の指導者の分（2026-12-13）。仕様と作り方は K と同じ。指導者の一枚絵は `art-src/frederick2/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/frederick2/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Frederick2_Happy.dds / Frederick2_Angry.dds（指導者の一枚絵、2 枚） | `art-src/frederick2/handoff/Art/LeaderHeads/Frederick2/` | シャルルマーニュ | G の国王と同じ形式と手順 |
+| LEADER_FREDERICK_II（ボタン） | `Buttons/LeaderHeads/` | シャルルマーニュ | 縦に縮める前の一枚絵から作る |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| 指導者の一枚絵 | oil painting portrait of Holy Roman Emperor Frederick II of Hohenstaufen around 1230, man in his thirties, reddish-blond hair to the jaw, clean-shaven, sharp intelligent eyes, simple gold imperial crown, red and gold silk robes with an eagle motif, a falcon perched on his gloved hand, half body, background of a Sicilian palace with Norman-Arab pointed arches and a sea view | シャルルマーニュ（BtS の絵、白いひげ）と見分けられるようにする。鎧にしない。プロイセンのフリードリヒ大王（18 世紀のかつら・軍服）と混同しない |
+| Frederick2_Angry | 同じ絵で、眉を寄せ、口を引き結び、正面をにらむ目にする | 構図は変えない |

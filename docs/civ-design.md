@@ -133,6 +133,7 @@
 | 固有の社会制度（国有化の置換、`bNoForcedCivics`、`FreeTraits`）、`LockedImprovements`（工房）、`PyOnImprovementChanged`（小屋系・農地 → 工房） | 毛沢東 |
 | 固有の大将軍（`UniqueUnits`、`UniqueNames` 12 人、`UnitClassUpgrades` で陸上の全軍事ユニットへ、`FreePromotions` で大将軍の昇進）、`PyOnCreated` の `gainExperience`・`keepExperienceOnUpgrade`、昇進の `FreeXP/iPerTurn`・`FreeXP/iCap` | シャルルマーニュ |
 | `KnownTechCost/iUnknownModifier`、`BuildingEffects/iGlobalSpaceProductionModifier`、`Spaceship/iLaunchDelayPercent`・`Spaceship/iLaunchSuccessChange` | ケネディ |
+| `IgnoreTechPrereqs/iEras` | フリードリヒ2世 |
 
 ### 新しい志向で決まったこと（2026-11-15）
 
@@ -155,6 +156,7 @@
 | パチャクティ | タワンティンスーユ: 占領した都市の反乱の期間 -50%、都市を建てるたびに労働者 1 人、労働者の作業速度 +50%（2026-12-11） | `iOccupationTimeModifier`、`CityFoundedUnits`、`iWorkerSpeedModifier` | 実装済み `TRAIT_TAWANTINSUYU` |
 | ハールーン・アッ＝ラシード | 千夜一夜物語: 固有建造物の千夜一夜物語（民族叙事詩の代わり）。建てるとシェラザード志向を得る: ランダムイベントが 3 倍、どのイベントも夢だったことにできる（物語の一節が出る）（2026-12-12） | `UniqueBuildings`、建物の `FreeTraits`、`Events` | 実装済み `TRAIT_THOUSAND_AND_ONE_NIGHTS`・`TRAIT_SCHEHERAZADE` |
 | ケネディ | ニューフロンティア: 出会った文明がまだ誰も持っていない技術の研究費 -15%。宇宙船の部品の生産 +50%、到着までのターン -25%、成功率 +10（2026-12-13） | `KnownTechCost/iUnknownModifier`、`BuildingEffects/iGlobalSpaceProductionModifier`、`Spaceship` | 実装済み `TRAIT_NEW_FRONTIER` |
+| フリードリヒ2世 | 世界の驚異: 前提技術がなくても、今の時代の 1 つ先の時代までの技術を研究できる（研究費は同じ。無料の技術と偉人の技術発見にも効き、取引と部族集落には効かない）（2026-12-13） | `IgnoreTechPrereqs/iEras` 1 | 実装済み `TRAIT_STUPOR_MUNDI` |
 | ワイナ・カパック | カパック・ニャン: 丘陵と山岳が交易網をつなぐ（山岳は通行不能でも交易網を止めない）。自国の領土の山岳にユニットが入れる（ダメージなし。ハンニバルは領土の外でも入れるがダメージを受ける）（2026-11-19）。陸の非戦闘ユニットにゲリラⅡ。丘陵のタイルが領土になると道路を敷く（技術不要、1 回だけ）（2026-11-28） | `TerrainTrades`（`TERRAIN_HILL`・`TERRAIN_PEAK`）、`Borders/PassableTerrains`（`TERRAIN_PEAK`）、`FreePromotionSets`（`PROMOTION_GUERILLA2`）、`TerritoryRoutes`（`TERRAIN_HILL` → `ROUTE_ROAD`） | 実装済み `TRAIT_QHAPAQ_NAN` |
 | ケルト（文明） | ドルイドの森: 全陸上ユニットが森で移動 2 倍・防御 +25%、森にいるユニットの回復 +20%、都市圏の森 1 つにつき幸福 +1、森のバイアス（2026-11-19。数値は仮。丘陵は固有ユニット・固有建造物に任せる） | `FreePromotionSets`（`PROMOTION_DRUID_FOREST`: `FeatureDoubleMoves`・`FeatureDefenses`）、`FeatureHappinessChanges`、`StartBias/Features`、`FeatureEffects/HealChanges` | 実装済み `TRAIT_DRUID_FOREST` |
 | オランダ（文明） | 東インド会社: 幹部の成功率 +50%、幹部が国境を閉じた国にも入れる、企業を設立すると本社に幹部 3 体 | `iCorporationSpreadChange`、昇進の `bRivalTerritory`、`PyOnCorporationFounded` | 実装済み `TRAIT_VOC` |
@@ -704,6 +706,14 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 入れなかった案: 国境の都市の幸福と文化（わたしはベルリン市民だ）、平和部隊（AI の労働者が他国で働かない）、PT-109 の乗員が助かる（ヴァイキングの漂着と同じ効果）
 - 画像は仮のもの（指導者の絵はルーズベルト）。`docs/graphics-list.md` の P
 
+#### 神聖ローマのフリードリヒ2世（2026-12-13 に決定。新しい指導者。数値は仮）
+
+- 哲学・海洋（だれも使っていない組み合わせ。哲学はナポリ大学と偉人、海洋は海の王国シチリアと海を渡った第 6 回十字軍）。案と決定は `docs/v2-ideas.md` の「新指導者: フリードリヒ2世」
+- 志向「世界の驚異」（短縮名「驚異」。同時代の人々の呼び名 Stupor Mundi）: 研究の能力だけ。前提技術がなくても、今の時代の 1 つ先の時代までの技術を研究できる（「最初の近代人」）。次の時代の技術を得るとさらに先に届く
+- 表示名は日本語「フリードリヒ2世」、英語「Frederick II」（ドイツのフリードリッヒ／Frederick と区別）。シュタウフェン家であることはペディアに書いた
+- 入れなかった案: 禁じられた実験、フランクフルトの見本市
+- 画像は仮のもの（指導者の絵はシャルルマーニュ）。`docs/graphics-list.md` の R
+
 #### 未決定の小さな点
 
 実装のときに決めればよい。
@@ -803,6 +813,8 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `BUILDING_THOUSAND_AND_ONE_NIGHTS`（千夜一夜物語） | ハールーンの固有の民族叙事詩（複製に `FreeTraits` の `TRAIT_SCHEHERAZADE`）。戦略の文は民族叙事詩のまま。3D とボタンは民族叙事詩（`ART_DEF_BUILDING_THOUSAND_AND_ONE_NIGHTS`） |
 | `LEADER_KENNEDY`（ジョン・F・ケネディ） | アメリカの 4 人目の指導者（2026-12-13。ルーズベルトの複製）。遺産の重み 30（アポロ計画）、好きな社会制度は普通選挙（公民権）、好きな宗教はキリスト教（初のカトリックの大統領）。フレーバーは科学 5・生産 2、`UNITAI_ATTACK_SEA` +100（海上の隔離）。ほかの性格の値はルーズベルトのまま。外交の音楽と、仮の絵はルーズベルト。志向はカリスマ・海洋・ニューフロンティア |
 | `TRAIT_NEW_FRONTIER`（ニューフロンティア、短縮名「フロンティア」） | ケネディの志向。`KnownTechCost/iUnknownModifier` -15、`BuildingEffects/iGlobalSpaceProductionModifier` 50、`Spaceship/iLaunchDelayPercent` -25・`iLaunchSuccessChange` 10。Python のフックはないので `Help` はない |
+| `LEADER_FREDERICK_II`（フリードリヒ2世） | 神聖ローマの 2 人目の指導者（2026-12-13。シャルルマーニュの複製）。遺産の重み 25（カステル・デル・モンテ）、平和の重み 8（戦わずにエルサレムを得た十字軍）、ほかの宗教への態度 -2 を 0（宗教を問わない宮廷）、好きな社会制度は官僚制（メルフィ憲章）、好きな宗教なし（何度も破門された）。フレーバーは科学 5・文化 2。ほかの性格の値はシャルルマーニュのまま。外交の音楽と、仮の絵はシャルルマーニュ。志向は哲学・海洋・世界の驚異 |
+| `TRAIT_STUPOR_MUNDI`（世界の驚異、短縮名「驚異」） | フリードリヒ2世の志向。`IgnoreTechPrereqs/iEras` 1。`Help` はない |
 
 ## 確認の記録
 
@@ -815,3 +827,4 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 2026-12-10: 豊臣秀吉（天下人、白兵と火器の築城、一夜城、宣戦したとき・されたときの大返し）をゲーム内で確認した（ユーザーの確認。人間の秀吉。AI の築城と道路は未確認）
 - 2026-12-12: ヴァンダル（ガイセリック）をゲーム内で確認した（ユーザーの確認。戦士分与地の無料ユニット維持枠、ヴァンダル船団の輸送容量 4、視界の中に蛮族が出ないこと。AI のヴァンダルは未確認）
 - 2026-12-13: ケネディ（ニューフロンティア: 指導者を選ぶ画面の説明、ペディア、誰も持っていない技術の研究費）をゲーム内で確認した（ユーザーの確認。人間のケネディ。宇宙船の効果と AI のケネディは未確認）
+- 2026-12-13: フリードリヒ2世（世界の驚異: 指導者を選ぶ画面の説明、ペディア、前提技術なしの研究）をゲーム内で確認した（ユーザーの確認。人間のフリードリヒ2世。AI のフリードリヒ2世は未確認）

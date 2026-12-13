@@ -4584,5 +4584,13 @@
 				<iLaunchSuccessChange>10</iLaunchSuccessChange>
 			</Spaceship>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_STUPOR_MUNDI</Type>
+			<Description>TXT_KEY_TRAIT_STUPOR_MUNDI</Description>
+			<ShortDescription>TXT_KEY_TRAIT_STUPOR_MUNDI_SHORT</ShortDescription>
+			<IgnoreTechPrereqs>
+				<iEras>1</iEras>
+			</IgnoreTechPrereqs>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>
