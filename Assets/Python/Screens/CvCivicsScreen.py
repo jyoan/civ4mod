@@ -78,6 +78,7 @@ class CvCivicsScreen:
 		self.m_paeDisplayCivics = []
 		self.m_paeOriginalCivics = []
 		self.m_paeHelpCivics = []		# added by this mod: the civic of the help text of each civic option
+		self.iHoverCivic = -1			# added by this mod: the civic under the cursor, -1 if none
 
 	def getScreen(self):
 		return CyGInterfaceScreen(self.SCREEN_NAME, CvScreenEnums.CIVICS_SCREEN)
@@ -91,6 +92,7 @@ class CvCivicsScreen:
 		self.m_paeDisplayCivics = []
 		self.m_paeOriginalCivics = []
 		self.m_paeHelpCivics = []
+		self.iHoverCivic = -1
 		for iSlot in range(activePlayer.getMaxCivicSlots()):
 			for i in range (gc.getNumCivicOptionInfos()):
 				self.m_paeCurrentCivics.append(activePlayer.getCivicSlot(i, iSlot))
@@ -347,42 +349,98 @@ class CvCivicsScreen:
 				self.updateAnarchy()
 		elif (inputClass.getNotifyCode() == NotifyCode.NOTIFY_CURSOR_MOVE_ON) :
 			# Highlight this button
+			# Changed by this mod (civic slots): with more slots the help text depends on the civic under the cursor
+			self.iHoverCivic = inputClass.getID()
+			iCivicOption = gc.getCivicInfo(inputClass.getID()).getCivicOptionType()
 			if self.highlight(inputClass.getID()):
-				self.drawHelpText(gc.getCivicInfo(inputClass.getID()).getCivicOptionType())
+				self.drawHelpText(iCivicOption)
 				self.updateAnarchy()
+			elif self.getNumSlots(iCivicOption) > 1:
+				self.drawHelpText(iCivicOption)
 		elif (inputClass.getNotifyCode() == NotifyCode.NOTIFY_CURSOR_MOVE_OFF) :
+			iCivicOption = gc.getCivicInfo(inputClass.getID()).getCivicOptionType()
+			if self.iHoverCivic == inputClass.getID():
+				self.iHoverCivic = -1
 			if self.unHighlight(inputClass.getID()):
-				self.drawHelpText(gc.getCivicInfo(inputClass.getID()).getCivicOptionType())
+				self.drawHelpText(iCivicOption)
 				self.updateAnarchy()
+			elif self.getNumSlots(iCivicOption) > 1:
+				self.drawHelpText(iCivicOption)
 
 		return 0
 
 		
+	# Added by this mod (civic slots): the civics of the help text of the civic option and the line before them.
+	# With one slot: the civic of m_paeHelpCivics, as in BtS. With more slots: every selected civic, or only the
+	# civic under the cursor if it is not selected, with a line that says what a click does
+	def getHelpCivics(self, iCivicOption):
+		iNumSlots = self.getNumSlots(iCivicOption)
+		if iNumSlots <= 1:
+			return [self.m_paeHelpCivics[iCivicOption]], u""
+		aeSelected = self.getOptionCivics(self.m_paeCurrentCivics, iCivicOption)
+		iHover = self.iHoverCivic
+		if iHover == -1 or gc.getCivicInfo(iHover).getCivicOptionType() != iCivicOption:
+			return aeSelected, u""
+		if iHover in aeSelected:
+			if len(aeSelected) > 1:
+				return aeSelected, localText.getText("TXT_KEY_CIVICS_SCREEN_CLICK_REMOVE", (gc.getCivicInfo(iHover).getDescription(), ))
+			return aeSelected, u""
+		szLine = u""
+		if gc.getPlayer(self.iActivePlayer).canDoCivics(iHover):
+			if len(aeSelected) < iNumSlots:
+				szLine = localText.getText("TXT_KEY_CIVICS_SCREEN_CLICK_ADD", (len(aeSelected) + 1, ))
+			else:
+				szLine = localText.getText("TXT_KEY_CIVICS_SCREEN_CLICK_REPLACE", (gc.getCivicInfo(aeSelected[iNumSlots - 1]).getDescription(), ))
+		return [iHover], szLine
+
+	# Added by this mod (civic slots): the upkeep line of the help text (the first line in BtS)
+	def getUpkeepText(self, iCivic, iCivicOption):
+		if ((gc.getCivicInfo(iCivic).getUpkeep() != -1) and not gc.getPlayer(self.iActivePlayer).isNoCivicUpkeep(iCivicOption)):
+			return gc.getUpkeepInfo(gc.getCivicInfo(iCivic).getUpkeep()).getDescription()
+		return localText.getText("TXT_KEY_CIVICS_SCREEN_NO_UPKEEP", ())
+
+	# Changed by this mod (civic slots): several civics side by side, each with its name, upkeep and effects
 	def drawHelpText(self, iCivicOption):
 		
-		activePlayer = gc.getPlayer(self.iActivePlayer)
-		iCivic = self.m_paeHelpCivics[iCivicOption]	# civic slots (changed by this mod)
-
 		szPaneID = "CivicsHelpTextBackground" + str(iCivicOption)
 		screen = self.getScreen()
 
-		szHelpText = u""
-
-		# Upkeep string
-		if ((gc.getCivicInfo(iCivic).getUpkeep() != -1) and not activePlayer.isNoCivicUpkeep(iCivicOption)):
-			szHelpText = gc.getUpkeepInfo(gc.getCivicInfo(iCivic).getUpkeep()).getDescription()
-		else:
-			szHelpText = localText.getText("TXT_KEY_CIVICS_SCREEN_NO_UPKEEP", ())
-
-		szHelpText += CyGameTextMgr().parseCivicInfo(iCivic, False, True, True)
+		aeCivics, szHelpText = self.getHelpCivics(iCivicOption)
+		if szHelpText:
+			szHelpText = localText.changeTextColor(szHelpText, gc.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"))
+		for iCivic in aeCivics:
+			if szHelpText:
+				szHelpText += u"\n"
+			if len(aeCivics) > 1:
+				if iCivic != aeCivics[0]:
+					szHelpText += u"\n"
+				szHelpText += localText.changeTextColor(gc.getCivicInfo(iCivic).getDescription(), gc.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT")) + u"\n"
+			szHelpText += self.getUpkeepText(iCivic, iCivicOption)
+			szHelpText += CyGameTextMgr().parseCivicInfo(iCivic, False, True, True)
 
 		fX = self.HEADINGS_SPACING  + (self.HEADINGS_WIDTH + self.HEADINGS_SPACING) * iCivicOption
 
-		screen.setLabel(self.HELP_HEADER_NAME + str(iCivicOption), "Background",  u"<font=3>" + gc.getCivicInfo(iCivic).getDescription().upper() + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, fX + self.HEADINGS_WIDTH/2, self.HELP_TOP + self.TEXT_MARGIN, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		if len(aeCivics) > 1:
+			szHeader = gc.getCivicOptionInfo(iCivicOption).getDescription().upper()
+		else:
+			szHeader = gc.getCivicInfo(aeCivics[0]).getDescription().upper()
+		screen.setLabel(self.HELP_HEADER_NAME + str(iCivicOption), "Background",  u"<font=3>" + szHeader + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, fX + self.HEADINGS_WIDTH/2, self.HELP_TOP + self.TEXT_MARGIN, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 
-		fY = self.HELP_TOP - self.BIG_BUTTON_SIZE
-		szHelpImageID = self.HELP_IMAGE_NAME + str(iCivicOption)		
-		screen.setImageButton(szHelpImageID, gc.getCivicInfo(iCivic).getButton(), fX + self.HEADINGS_WIDTH/2 - self.BIG_BUTTON_SIZE/2, fY, self.BIG_BUTTON_SIZE, self.BIG_BUTTON_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, iCivic, 1)
+		# The big buttons in a row, smaller when they do not fit; each jumps to the pedia
+		szHelpImageID = self.HELP_IMAGE_NAME + str(iCivicOption)
+		screen.deleteWidget(szHelpImageID)
+		for iSlot in range(gc.getPlayer(self.iActivePlayer).getMaxCivicSlots()):
+			screen.deleteWidget(szHelpImageID + "_" + str(iSlot))
+		iNum = len(aeCivics)
+		iSize = min(self.BIG_BUTTON_SIZE, (self.HEADINGS_WIDTH - 2 * (iNum + 1)) / iNum)
+		iWidth = iNum * iSize + (iNum - 1) * 2
+		fY = self.HELP_TOP - iSize
+		for k in range(iNum):
+			if k == 0:
+				szID = szHelpImageID
+			else:
+				szID = szHelpImageID + "_" + str(k)
+			screen.setImageButton(szID, gc.getCivicInfo(aeCivics[k]).getButton(), fX + (self.HEADINGS_WIDTH - iWidth) / 2 + k * (iSize + 2), fY, iSize, iSize, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, aeCivics[k], 1)
 
 		fY = self.HELP_TOP + 3 * self.TEXT_MARGIN
 		szHelpAreaID = self.HELP_AREA_NAME + str(iCivicOption)		
