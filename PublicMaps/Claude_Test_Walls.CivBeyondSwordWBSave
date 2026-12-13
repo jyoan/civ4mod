@@ -114,7 +114,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=11, StartingY=1
+	StartingX=17, StartingY=1
 	StateReligion=
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
@@ -131,7 +131,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=15, StartingY=0
+	StartingX=19, StartingY=0
 	StateReligion=
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
@@ -266,8 +266,8 @@ BeginPlayer
 	Handicap=HANDICAP_NOBLE
 EndPlayer
 BeginMap
-	grid width=16
-	grid height=16
+	grid width=20
+	grid height=18
 	top latitude=60
 	bottom latitude=-60
 	wrap X=0
@@ -275,7 +275,7 @@ BeginMap
 	world size=WORLDSIZE_DUEL
 	climate=CLIMATE_TEMPERATE
 	sealevel=SEALEVEL_MEDIUM
-	num plots written=256
+	num plots written=360
 	num signs written=0
 	Randomize Resources=false
 EndMap
@@ -360,6 +360,16 @@ BeginPlot
 	PlotType=2
 EndPlot
 BeginPlot
+	x=0,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=0,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
 	x=1,y=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
@@ -376,14 +386,15 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=1,y=3
+	BonusType=BONUS_CORN
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NESW
 EndPlot
 BeginPlot
 	x=1,y=4
-	TerrainType=TERRAIN_PLAINS
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=1,y=5
@@ -393,18 +404,19 @@ EndPlot
 BeginPlot
 	x=1,y=6
 	TerrainType=TERRAIN_GRASS
-	PlotType=2
+	PlotType=1
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=1,y=7
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=1,y=8
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=1,y=9
@@ -414,13 +426,14 @@ EndPlot
 BeginPlot
 	x=1,y=10
 	TerrainType=TERRAIN_GRASS
-	PlotType=1
-	ImprovementType=IMPROVEMENT_TEST_WALL_N
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_SW
 EndPlot
 BeginPlot
 	x=1,y=11
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NW
 EndPlot
 BeginPlot
 	x=1,y=12
@@ -431,15 +444,26 @@ BeginPlot
 	x=1,y=13
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=1,y=14
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_EW
 EndPlot
 BeginPlot
 	x=1,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=1,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
+EndPlot
+BeginPlot
+	x=1,y=17
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -465,9 +489,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=2,y=4
-	TerrainType=TERRAIN_DESERT
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=2,y=5
@@ -478,18 +501,18 @@ BeginPlot
 	x=2,y=6
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=2,y=7
-	BonusType=BONUS_CORN
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=2,y=8
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=2,y=9
@@ -500,12 +523,13 @@ BeginPlot
 	x=2,y=10
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_TEST_WALL_N
+	ImprovementType=IMPROVEMENT_TEST_WALL_ES
 EndPlot
 BeginPlot
 	x=2,y=11
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NE
 EndPlot
 BeginPlot
 	x=2,y=12
@@ -516,7 +540,6 @@ BeginPlot
 	x=2,y=13
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=2,y=14
@@ -525,6 +548,16 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=2,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=2,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=2,y=17
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -545,14 +578,15 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=3,y=3
+	BonusType=BONUS_SILK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NESW
 EndPlot
 BeginPlot
 	x=3,y=4
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=3,y=5
@@ -562,19 +596,19 @@ EndPlot
 BeginPlot
 	x=3,y=6
 	TerrainType=TERRAIN_GRASS
-	PlotType=2
+	PlotType=1
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=3,y=7
-	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=3,y=8
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=3,y=9
@@ -584,8 +618,7 @@ EndPlot
 BeginPlot
 	x=3,y=10
 	TerrainType=TERRAIN_GRASS
-	PlotType=1
-	ImprovementType=IMPROVEMENT_TEST_WALL_N
+	PlotType=2
 EndPlot
 BeginPlot
 	x=3,y=11
@@ -601,15 +634,26 @@ BeginPlot
 	x=3,y=13
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=3,y=14
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_SW
 EndPlot
 BeginPlot
 	x=3,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=3,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_E
+EndPlot
+BeginPlot
+	x=3,y=17
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -635,9 +679,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=4,y=4
-	TerrainType=TERRAIN_SNOW
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=4,y=5
@@ -647,19 +690,19 @@ EndPlot
 BeginPlot
 	x=4,y=6
 	TerrainType=TERRAIN_GRASS
-	PlotType=2
+	PlotType=1
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=4,y=7
-	BonusType=BONUS_SILK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=4,y=8
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=4,y=9
@@ -669,8 +712,7 @@ EndPlot
 BeginPlot
 	x=4,y=10
 	TerrainType=TERRAIN_GRASS
-	PlotType=1
-	ImprovementType=IMPROVEMENT_TEST_WALL_N
+	PlotType=2
 EndPlot
 BeginPlot
 	x=4,y=11
@@ -686,7 +728,6 @@ BeginPlot
 	x=4,y=13
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=4,y=14
@@ -695,6 +736,16 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=4,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=4,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=4,y=17
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -715,8 +766,10 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=5,y=3
+	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NESW
 EndPlot
 BeginPlot
 	x=5,y=4
@@ -732,18 +785,18 @@ BeginPlot
 	x=5,y=6
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=5,y=7
-	BonusType=BONUS_PIG
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=5,y=8
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=5,y=9
@@ -770,15 +823,26 @@ BeginPlot
 	x=5,y=13
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=5,y=14
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NES
 EndPlot
 BeginPlot
 	x=5,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=5,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_S
+EndPlot
+BeginPlot
+	x=5,y=17
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -815,14 +879,13 @@ EndPlot
 BeginPlot
 	x=6,y=6
 	TerrainType=TERRAIN_GRASS
-	PlotType=2
+	PlotType=1
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=6,y=7
-	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=6,y=8
@@ -837,13 +900,13 @@ EndPlot
 BeginPlot
 	x=6,y=10
 	TerrainType=TERRAIN_GRASS
-	PlotType=1
-	ImprovementType=IMPROVEMENT_TEST_WALL_N
+	PlotType=2
 EndPlot
 BeginPlot
 	x=6,y=11
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_W
 EndPlot
 BeginPlot
 	x=6,y=12
@@ -866,6 +929,16 @@ BeginPlot
 	PlotType=2
 EndPlot
 BeginPlot
+	x=6,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=6,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
 	x=7,y=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
@@ -882,8 +955,10 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=7,y=3
+	BonusType=BONUS_PIG
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NESW
 EndPlot
 BeginPlot
 	x=7,y=4
@@ -902,10 +977,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=7,y=7
-	BonusType=BONUS_COW
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=7,y=8
@@ -941,9 +1014,21 @@ BeginPlot
 	x=7,y=14
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NEW
 EndPlot
 BeginPlot
 	x=7,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=7,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_W
+EndPlot
+BeginPlot
+	x=7,y=17
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -976,22 +1061,25 @@ BeginPlot
 	x=8,y=5
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_E
 EndPlot
 BeginPlot
 	x=8,y=6
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_E
 EndPlot
 BeginPlot
 	x=8,y=7
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_TEST_WALL_N
+	ImprovementType=IMPROVEMENT_TEST_WALL_E
 EndPlot
 BeginPlot
 	x=8,y=8
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_E
 EndPlot
 BeginPlot
 	x=8,y=9
@@ -1002,6 +1090,7 @@ BeginPlot
 	x=8,y=10
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=8,y=11
@@ -1017,7 +1106,6 @@ BeginPlot
 	x=8,y=13
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=8,y=14
@@ -1026,6 +1114,16 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=8,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=8,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=8,y=17
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -1083,11 +1181,13 @@ BeginPlot
 	x=9,y=10
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=9,y=11
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_W
 EndPlot
 BeginPlot
 	x=9,y=12
@@ -1103,9 +1203,21 @@ BeginPlot
 	x=9,y=14
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NSW
 EndPlot
 BeginPlot
 	x=9,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=9,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NE
+EndPlot
+BeginPlot
+	x=9,y=17
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -1126,8 +1238,10 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=10,y=3
+	BonusType=BONUS_CORN
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_E
 EndPlot
 BeginPlot
 	x=10,y=4
@@ -1190,6 +1304,16 @@ BeginPlot
 	PlotType=2
 EndPlot
 BeginPlot
+	x=10,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=10,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
 	x=11,y=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
@@ -1198,18 +1322,6 @@ BeginPlot
 	x=11,y=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=0
-		Damage=0
-		Level=1, Experience=0
-		UnitAIType=UNITAI_SETTLE
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=0
-		Damage=0
-		Level=1, Experience=0
-		UnitAIType=UNITAI_ATTACK
-	EndUnit
 EndPlot
 BeginPlot
 	x=11,y=2
@@ -1218,8 +1330,10 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=11,y=3
+	BonusType=BONUS_SILK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_E
 EndPlot
 BeginPlot
 	x=11,y=4
@@ -1229,22 +1343,26 @@ EndPlot
 BeginPlot
 	x=11,y=5
 	TerrainType=TERRAIN_GRASS
-	PlotType=2
+	PlotType=1
+	ImprovementType=IMPROVEMENT_TEST_WALL_E
 EndPlot
 BeginPlot
 	x=11,y=6
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_E
 EndPlot
 BeginPlot
 	x=11,y=7
 	TerrainType=TERRAIN_GRASS
-	PlotType=2
+	PlotType=1
+	ImprovementType=IMPROVEMENT_TEST_WALL_E
 EndPlot
 BeginPlot
 	x=11,y=8
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_E
 EndPlot
 BeginPlot
 	x=11,y=9
@@ -1275,9 +1393,21 @@ BeginPlot
 	x=11,y=14
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_ESW
 EndPlot
 BeginPlot
 	x=11,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=11,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NS
+EndPlot
+BeginPlot
+	x=11,y=17
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -1335,11 +1465,13 @@ BeginPlot
 	x=12,y=10
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NE
 EndPlot
 BeginPlot
 	x=12,y=11
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_E
 EndPlot
 BeginPlot
 	x=12,y=12
@@ -1358,6 +1490,16 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=12,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=12,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=12,y=17
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -1415,6 +1557,7 @@ BeginPlot
 	x=13,y=10
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
 EndPlot
 BeginPlot
 	x=13,y=11
@@ -1435,9 +1578,21 @@ BeginPlot
 	x=13,y=14
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NESW
 EndPlot
 BeginPlot
 	x=13,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=13,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NW
+EndPlot
+BeginPlot
+	x=13,y=17
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -1474,12 +1629,14 @@ EndPlot
 BeginPlot
 	x=14,y=6
 	TerrainType=TERRAIN_GRASS
-	PlotType=2
+	PlotType=1
+	ImprovementType=IMPROVEMENT_TEST_WALL_SW
 EndPlot
 BeginPlot
 	x=14,y=7
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NW
 EndPlot
 BeginPlot
 	x=14,y=8
@@ -1522,15 +1679,19 @@ BeginPlot
 	PlotType=2
 EndPlot
 BeginPlot
+	x=14,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=14,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
 	x=15,y=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=1
-		Damage=0
-		Level=1, Experience=0
-		UnitAIType=UNITAI_SETTLE
-	EndUnit
 EndPlot
 BeginPlot
 	x=15,y=1
@@ -1561,11 +1722,13 @@ BeginPlot
 	x=15,y=6
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_ES
 EndPlot
 BeginPlot
 	x=15,y=7
 	TerrainType=TERRAIN_GRASS
-	PlotType=2
+	PlotType=1
+	ImprovementType=IMPROVEMENT_TEST_WALL_NE
 EndPlot
 BeginPlot
 	x=15,y=8
@@ -1581,6 +1744,7 @@ BeginPlot
 	x=15,y=10
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NW
 EndPlot
 BeginPlot
 	x=15,y=11
@@ -1604,6 +1768,397 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=15,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=15,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_ES
+EndPlot
+BeginPlot
+	x=15,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=2
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=3
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=4
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=5
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=6
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=7
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=10
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=11
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NW
+EndPlot
+BeginPlot
+	x=16,y=12
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=13
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=14
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_SETTLER, UnitOwner=0
+		Damage=0
+		Level=1, Experience=0
+		UnitAIType=UNITAI_SETTLE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WARRIOR, UnitOwner=0
+		Damage=0
+		Level=1, Experience=0
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+EndPlot
+BeginPlot
+	x=17,y=2
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=3
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=4
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=5
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=6
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=7
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=10
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=11
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=12
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NW
+EndPlot
+BeginPlot
+	x=17,y=13
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=14
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=2
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=3
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=4
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=5
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=6
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=7
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=10
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=11
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=12
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=13
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=14
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_SETTLER, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		UnitAIType=UNITAI_SETTLE
+	EndUnit
+EndPlot
+BeginPlot
+	x=19,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=2
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=3
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=4
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=5
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=6
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=7
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=10
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=11
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=12
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=13
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=14
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=17
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot

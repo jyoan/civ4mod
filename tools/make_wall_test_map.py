@@ -1,20 +1,52 @@
 # Writes PublicMaps\Claude_Test_Walls.CivBeyondSwordWBSave: a test scenario for the walls on the edges of the plots
-# (tools\plot_lsystem_mod.xml). Grassland without forests, the whole map revealed, rows of walls of the test improvements
-# on flat land, on hills next to flat land, on bonuses (corn and silk turn the layout of the plot) and on other terrains;
-# each improvement of WALLS has the same rows from its x. build.bat copies PublicMaps into the mod folder; start it with
-# Single Player > Play a Scenario.
+# (tools\make_wall_lsystem.py, the test improvements IMPROVEMENT_TEST_WALL_<edges>). Grassland without forests, the whole
+# map revealed: each of the 15 combinations alone, walls of several plots that meet at a corner (an enclosure, a turn, a
+# T junction, a crossing, stairs), rows on flat land, on hills next to flat land, and on bonuses (corn and silk turn the
+# layout of the plot). No two plots put a wall on the same edge. build.bat copies PublicMaps into the mod folder; start it
+# with Single Player > Play a Scenario.
 #   python -I tools\make_wall_test_map.py
 # ASCII and CRLF, like the WorldBuilder saves of the game.
 
 import os
 
-WIDTH = 16
-HEIGHT = 16
-WALLS = [('IMPROVEMENT_TEST_WALL_N', 1)]
-BONUSES = ['BONUS_CORN', 'BONUS_WHEAT', 'BONUS_SILK', 'BONUS_PIG', 'BONUS_SHEEP', 'BONUS_COW']
-TERRAINS = ['TERRAIN_PLAINS', 'TERRAIN_DESERT', 'TERRAIN_TUNDRA', 'TERRAIN_SNOW']
+WIDTH = 20
+HEIGHT = 18
+PREFIX = 'IMPROVEMENT_TEST_WALL_'
+COMBINATIONS = ['N', 'E', 'S', 'W', 'NE', 'NS', 'NW', 'ES', 'EW', 'SW', 'NES', 'NEW', 'NSW', 'ESW', 'NESW']
 PLOT_LAND = 2
 PLOT_HILLS = 1
+H = PLOT_HILLS
+L = PLOT_LAND
+
+# (x, y, edges, plot type, bonus); y grows to the north
+WALLS = []
+# y 16 and 14: each combination alone
+for i, edges in enumerate(COMBINATIONS):
+	WALLS.append((1 + 2 * (i % 8), 16 - 2 * (i // 8), edges, L, None))
+WALLS += [
+	# y 10-11: an enclosure of 2 by 2 plots
+	(1, 10, 'SW', L, None), (2, 10, 'ES', L, None), (1, 11, 'NW', L, None), (2, 11, 'NE', L, None),
+	# a turn from the north edge of one plot to the west edge of the plot north-east of it
+	(5, 10, 'N', L, None), (6, 11, 'W', L, None),
+	# a T junction: two north edges and a west edge going north from where they meet
+	(8, 10, 'N', L, None), (9, 10, 'N', L, None), (9, 11, 'W', L, None),
+	# a crossing: two north edges and an east edge to the north and to the south of where they meet
+	(12, 10, 'NE', L, None), (13, 10, 'N', L, None), (12, 11, 'E', L, None),
+	# stairs going north-east
+	(15, 10, 'NW', L, None), (16, 11, 'NW', L, None), (17, 12, 'NW', L, None),
+]
+# y 8: a row of north edges on flat land; x 8: a column of east edges
+WALLS += [(x, 8, 'N', L, None) for x in range(1, 6)]
+WALLS += [(8, y, 'E', L, None) for y in range(5, 9)]
+# y 6: north edges on hills and flat land; x 11: east edges on hills and flat land
+WALLS += [(1 + i, 6, 'N', plot, None) for i, plot in enumerate([H, L, H, H, L, H])]
+WALLS += [(11, 5 + i, 'E', plot, None) for i, plot in enumerate([H, L, H, L])]
+# an enclosure of 2 by 2 plots, two of them hills
+WALLS += [(14, 6, 'SW', H, None), (15, 6, 'ES', L, None), (14, 7, 'NW', L, None), (15, 7, 'NE', H, None)]
+# y 3: all four edges on bonuses; corn and silk with fTwist, wheat and pig without
+WALLS += [(1 + 2 * i, 3, 'NESW', L, bonus) for i, bonus in enumerate(['BONUS_CORN', 'BONUS_SILK', 'BONUS_WHEAT', 'BONUS_PIG'])]
+# east edges on corn and silk next to each other
+WALLS += [(10, 3, 'E', L, 'BONUS_CORN'), (11, 3, 'E', L, 'BONUS_SILK')]
 
 
 def build_plots():
@@ -22,26 +54,20 @@ def build_plots():
 	for x in range(WIDTH):
 		for y in range(HEIGHT):
 			plots[(x, y)] = {'terrain': 'TERRAIN_GRASS', 'plot': PLOT_LAND, 'improvement': None, 'bonus': None, 'units': []}
-	for improvement, x0 in WALLS:
-		# y 13: five walls on flat land, and one alone
-		for x in range(x0, x0 + 5):
-			plots[(x, 13)]['improvement'] = improvement
-		plots[(x0 + 7, 13)]['improvement'] = improvement
-		# y 10: hills and flat land
-		for i, plot in enumerate([PLOT_HILLS, PLOT_LAND, PLOT_HILLS, PLOT_HILLS, PLOT_LAND, PLOT_HILLS]):
-			plots[(x0 + i, 10)]['plot'] = plot
-			plots[(x0 + i, 10)]['improvement'] = improvement
-		# y 7: bonuses, a plot without a bonus at each end
-		for i in range(len(BONUSES) + 2):
-			plots[(x0 + i, 7)]['improvement'] = improvement
-			if 0 < i <= len(BONUSES):
-				plots[(x0 + i, 7)]['bonus'] = BONUSES[i - 1]
-		# y 4: other terrains
-		for i, terrain in enumerate(TERRAINS):
-			plots[(x0 + i, 4)]['terrain'] = terrain
-			plots[(x0 + i, 4)]['improvement'] = improvement
-	plots[(11, 1)]['units'] = [('UNIT_SETTLER', 0, 'UNITAI_SETTLE'), ('UNIT_WARRIOR', 0, 'UNITAI_ATTACK')]
-	plots[(15, 0)]['units'] = [('UNIT_SETTLER', 1, 'UNITAI_SETTLE')]
+	for x, y, edges, plot, bonus in WALLS:
+		assert plots[(x, y)]['improvement'] is None, (x, y)
+		plots[(x, y)]['improvement'] = PREFIX + edges
+		plots[(x, y)]['plot'] = plot
+		plots[(x, y)]['bonus'] = bonus
+	# No edge twice: the east edge of a plot is the west edge of the next one, its north edge the south edge of the next
+	edges = {}
+	for x, y, walls, plot, bonus in WALLS:
+		for e in walls:
+			key = {'N': (x, y, 'h'), 'S': (x, y - 1, 'h'), 'E': (x, y, 'v'), 'W': (x - 1, y, 'v')}[e]
+			assert key not in edges, (x, y, e, edges.get(key))
+			edges[key] = (x, y, e)
+	plots[(17, 1)]['units'] = [('UNIT_SETTLER', 0, 'UNITAI_SETTLE'), ('UNIT_WARRIOR', 0, 'UNITAI_ATTACK')]
+	plots[(19, 0)]['units'] = [('UNIT_SETTLER', 1, 'UNITAI_SETTLE')]
 	return plots
 
 
@@ -57,8 +83,8 @@ def write(path):
 			lines.append('\tContactWithTeam=0')
 		lines += ['\tRevealMap=%d' % (1 if team == 0 else 0), 'EndTeam']
 	players = [
-		('LEADER_QIN_SHI_HUANG', 'CIVILIZATION_CHINA', 'PLAYERCOLOR_DARK_PINK', 'ARTSTYLE_ASIAN', 'Art/Interface/TeamColor/FlagDECAL_Dragon.dds', (11, 1)),
-		('LEADER_TOKUGAWA', 'CIVILIZATION_JAPAN', 'PLAYERCOLOR_RED', 'ARTSTYLE_ASIAN', 'Art/Interface/TeamColor/FlagDECAL_Dot.dds', (15, 0)),
+		('LEADER_QIN_SHI_HUANG', 'CIVILIZATION_CHINA', 'PLAYERCOLOR_DARK_PINK', 'ARTSTYLE_ASIAN', 'Art/Interface/TeamColor/FlagDECAL_Dragon.dds', (17, 1)),
+		('LEADER_TOKUGAWA', 'CIVILIZATION_JAPAN', 'PLAYERCOLOR_RED', 'ARTSTYLE_ASIAN', 'Art/Interface/TeamColor/FlagDECAL_Dot.dds', (19, 0)),
 	]
 	for i in range(18):
 		lines += ['BeginPlayer', '\tTeam=%d' % i]
