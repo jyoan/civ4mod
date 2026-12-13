@@ -92,6 +92,11 @@ rem /R:2 /W:1 fails fast instead of retrying for a long time if a file is locked
 robocopy "%ASSETS%" "%MODDIR%\Assets" /MIR /R:2 /W:1 /NJH /NJS /NP /NDL
 if errorlevel 8 goto deployfail
 copy /y "%~dp0%MODNAME%.ini" "%MODDIR%\%MODNAME%.ini" >nul || goto deployfail
+rem Test scenarios (Single Player > Play a Scenario), such as the one of tools\make_wall_test_map.py
+if not exist "%~dp0PublicMaps" goto deployed
+robocopy "%~dp0PublicMaps" "%MODDIR%\PublicMaps" /MIR /R:2 /W:1 /NJH /NJS /NP /NDL
+if errorlevel 8 goto deployfail
+:deployed
 echo Deployed to:     %MODDIR%
 goto done
 

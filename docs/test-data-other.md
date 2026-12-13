@@ -288,6 +288,12 @@
 - 露天掘り: `NONE`（なくなる）、`bAbsorbBonus`、丘陵 → 平地。
 - 皆伐: 露天掘りになる、森 → `NONE`、平地 → 丘陵
 
+## `IMPROVEMENT_TEST_WALL_N`（検証用の長城（北））
+
+- 複製元: 検証用の陣城（効果はすべて外した）
+- 2026-12-13。タイルの辺に置く長城の表示の試作。北の辺に万里の長城の部品（`Great_Wall_1Unit.nif`）を 7 個並べる（`tools\plot_lsystem_mod.xml`。`docs/build-env.md` の「施設の地面の飾り」）。アートは `ART_DEF_IMPROVEMENT_TEST_WALL_N`（塔。L システムが何も置けなかったときにタイルの中央に出る）
+- 作業はない。ワールドビルダーで置くか、シナリオ `Claude_Test_Walls`（`tools\make_wall_test_map.py`）で見る
+
 ## `BONUS_TEST`（検証用資源）
 
 - 複製元: 銀

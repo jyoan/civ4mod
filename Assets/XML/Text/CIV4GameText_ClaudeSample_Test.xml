@@ -1795,6 +1795,15 @@
 		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38499;&#22478;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_N</Tag>
+		<English>Test Wall (North)</English>
+		<French>Test Wall (North)</French>
+		<German>Test Wall (North)</German>
+		<Italian>Test Wall (North)</Italian>
+		<Spanish>Test Wall (North)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#21271;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILD_TEST_FIELD_FORT</Tag>
 		<English>Build Test Field Fort</English>
 		<French>Build Test Field Fort</French>
