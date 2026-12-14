@@ -12,11 +12,12 @@ Contact: https://forums.civfanatics.com/members/jyoan.292259/ (account on civfan
 Trait Workshop: Civilizations gives every civilization and every leader of
 Beyond the Sword a trait of its own:
 
-- Each of the 34 civilizations gets a civilization trait (Bushido for Japan,
-  Gift of the Nile for Egypt, Hundred Schools for China...).
-- Each of the 52 leaders keeps the two traits of the game and gets a third,
+- Each of the 38 civilizations gets a civilization trait (Bushido for Japan,
+  Gift of the Nile for Egypt, Hundred Schools for China...). Four of them are
+  new civilizations of this mod: the Vatican, the Huns, Hawaii and the Vandals.
+- Each of the 61 leaders has two basic traits of the game and gets a third,
   unique trait (Crossing the Alps for Hannibal, Grande Armee for Napoleon,
-  Sakoku for Tokugawa...).
+  Sakoku for Tokugawa...). Nine of them are new leaders.
 
 The aim is that every civilization plays differently: the effects do not repeat,
 and many of them are rules that the game did not have before (Egypt digs rivers,
