@@ -4152,6 +4152,11 @@ void CvTeam::setAtWar(TeamTypes eIndex, bool bNewValue)
 			if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
 			{
 				GET_PLAYER((PlayerTypes)iI).updateConditionalTraits();
+				// Labyrinth (added by this mod): the walls stand while the team is at war with another civilization
+				if (!bNewValue && getAtWarCount(true) == 0)
+				{
+					GET_PLAYER((PlayerTypes)iI).clearLabyrinth();
+				}
 			}
 		}
 	}

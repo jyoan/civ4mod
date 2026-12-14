@@ -1795,6 +1795,141 @@
 		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38499;&#22478;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_N</Tag>
+		<English>Test Wall (North)</English>
+		<French>Test Wall (North)</French>
+		<German>Test Wall (North)</German>
+		<Italian>Test Wall (North)</Italian>
+		<Spanish>Test Wall (North)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#21271;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_E</Tag>
+		<English>Test Wall (East)</English>
+		<French>Test Wall (East)</French>
+		<German>Test Wall (East)</German>
+		<Italian>Test Wall (East)</Italian>
+		<Spanish>Test Wall (East)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#26481;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_S</Tag>
+		<English>Test Wall (South)</English>
+		<French>Test Wall (South)</French>
+		<German>Test Wall (South)</German>
+		<Italian>Test Wall (South)</Italian>
+		<Spanish>Test Wall (South)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#21335;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_W</Tag>
+		<English>Test Wall (West)</English>
+		<French>Test Wall (West)</French>
+		<German>Test Wall (West)</German>
+		<Italian>Test Wall (West)</Italian>
+		<Spanish>Test Wall (West)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_NE</Tag>
+		<English>Test Wall (North, East)</English>
+		<French>Test Wall (North, East)</French>
+		<German>Test Wall (North, East)</German>
+		<Italian>Test Wall (North, East)</Italian>
+		<Spanish>Test Wall (North, East)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#21271;&#12539;&#26481;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_NS</Tag>
+		<English>Test Wall (North, South)</English>
+		<French>Test Wall (North, South)</French>
+		<German>Test Wall (North, South)</German>
+		<Italian>Test Wall (North, South)</Italian>
+		<Spanish>Test Wall (North, South)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#21271;&#12539;&#21335;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_NW</Tag>
+		<English>Test Wall (North, West)</English>
+		<French>Test Wall (North, West)</French>
+		<German>Test Wall (North, West)</German>
+		<Italian>Test Wall (North, West)</Italian>
+		<Spanish>Test Wall (North, West)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#21271;&#12539;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_ES</Tag>
+		<English>Test Wall (East, South)</English>
+		<French>Test Wall (East, South)</French>
+		<German>Test Wall (East, South)</German>
+		<Italian>Test Wall (East, South)</Italian>
+		<Spanish>Test Wall (East, South)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#26481;&#12539;&#21335;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_EW</Tag>
+		<English>Test Wall (East, West)</English>
+		<French>Test Wall (East, West)</French>
+		<German>Test Wall (East, West)</German>
+		<Italian>Test Wall (East, West)</Italian>
+		<Spanish>Test Wall (East, West)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#26481;&#12539;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_SW</Tag>
+		<English>Test Wall (South, West)</English>
+		<French>Test Wall (South, West)</French>
+		<German>Test Wall (South, West)</German>
+		<Italian>Test Wall (South, West)</Italian>
+		<Spanish>Test Wall (South, West)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#21335;&#12539;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_NES</Tag>
+		<English>Test Wall (North, East, South)</English>
+		<French>Test Wall (North, East, South)</French>
+		<German>Test Wall (North, East, South)</German>
+		<Italian>Test Wall (North, East, South)</Italian>
+		<Spanish>Test Wall (North, East, South)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#21271;&#12539;&#26481;&#12539;&#21335;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_NEW</Tag>
+		<English>Test Wall (North, East, West)</English>
+		<French>Test Wall (North, East, West)</French>
+		<German>Test Wall (North, East, West)</German>
+		<Italian>Test Wall (North, East, West)</Italian>
+		<Spanish>Test Wall (North, East, West)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#21271;&#12539;&#26481;&#12539;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_NSW</Tag>
+		<English>Test Wall (North, South, West)</English>
+		<French>Test Wall (North, South, West)</French>
+		<German>Test Wall (North, South, West)</German>
+		<Italian>Test Wall (North, South, West)</Italian>
+		<Spanish>Test Wall (North, South, West)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#21271;&#12539;&#21335;&#12539;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_ESW</Tag>
+		<English>Test Wall (East, South, West)</English>
+		<French>Test Wall (East, South, West)</French>
+		<German>Test Wall (East, South, West)</German>
+		<Italian>Test Wall (East, South, West)</Italian>
+		<Spanish>Test Wall (East, South, West)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#26481;&#12539;&#21335;&#12539;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_NESW</Tag>
+		<English>Test Wall (North, East, South, West)</English>
+		<French>Test Wall (North, East, South, West)</French>
+		<German>Test Wall (North, East, South, West)</German>
+		<Italian>Test Wall (North, East, South, West)</Italian>
+		<Spanish>Test Wall (North, East, South, West)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#21271;&#12539;&#26481;&#12539;&#21335;&#12539;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILD_TEST_FIELD_FORT</Tag>
 		<English>Build Test Field Fort</English>
 		<French>Build Test Field Fort</French>
@@ -2342,5 +2477,41 @@
 		<Italian>Test Civic (Excommunication)</Italian>
 		<Spanish>Test Civic (Excommunication)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#30772;&#38272;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_LABYRINTH</Tag>
+		<English>Test Trait (Labyrinth)</English>
+		<French>Test Trait (Labyrinth)</French>
+		<German>Test Trait (Labyrinth)</German>
+		<Italian>Test Trait (Labyrinth)</Italian>
+		<Spanish>Test Trait (Labyrinth)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#36855;&#23470;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_LABYRINTH_SHORT</Tag>
+		<English>Labyrinth</English>
+		<French>Labyrinth</French>
+		<German>Labyrinth</German>
+		<Italian>Labyrinth</Italian>
+		<Spanish>Labyrinth</Spanish>
+		<Japanese>&#36855;&#23470;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_LABYRINTH_HELP</Tag>
+		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]When a war is declared on the civilization, its land becomes a labyrinth: units at war with it cannot cross the walls on the edges of its plots (one way joins any two plots, 25% of the other edges stay open, a gate on one in 6 outer edges). The walls go when it is at peace with every civilization</English>
+		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]When a war is declared on the civilization, its land becomes a labyrinth: units at war with it cannot cross the walls on the edges of its plots (one way joins any two plots, 25% of the other edges stay open, a gate on one in 6 outer edges). The walls go when it is at peace with every civilization</French>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]When a war is declared on the civilization, its land becomes a labyrinth: units at war with it cannot cross the walls on the edges of its plots (one way joins any two plots, 25% of the other edges stay open, a gate on one in 6 outer edges). The walls go when it is at peace with every civilization</German>
+		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]When a war is declared on the civilization, its land becomes a labyrinth: units at war with it cannot cross the walls on the edges of its plots (one way joins any two plots, 25% of the other edges stay open, a gate on one in 6 outer edges). The walls go when it is at peace with every civilization</Italian>
+		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]When a war is declared on the civilization, its land becomes a labyrinth: units at war with it cannot cross the walls on the edges of its plots (one way joins any two plots, 25% of the other edges stay open, a gate on one in 6 outer edges). The walls go when it is at peace with every civilization</Spanish>
+		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#23459;&#25126;&#12373;&#12428;&#12427;&#12392;&#22269;&#22303;&#12364;&#36855;&#23470;&#12395;&#12394;&#12427;&#12290;&#20132;&#25126;&#20013;&#12398;&#25973;&#12399;&#12479;&#12452;&#12523;&#12398;&#36794;&#12398;&#22721;&#12434;&#36234;&#12360;&#12425;&#12428;&#12394;&#12356;&#65288;&#12393;&#12398; 2 &#12388;&#12398;&#12479;&#12452;&#12523;&#12398;&#38291;&#12395;&#12418;&#36947;&#12364; 1 &#26412;&#12354;&#12426;&#12289;&#12411;&#12363;&#12398;&#36794;&#12398; 25% &#12399;&#38283;&#12356;&#12390;&#12356;&#12427;&#12290;&#22806;&#21608;&#12398;&#36794;&#12398; 6 &#12388;&#12395; 1 &#12388;&#12364;&#38272;&#65289;&#12290;&#12393;&#12398;&#25991;&#26126;&#12392;&#12418;&#21644;&#24179;&#12377;&#12427;&#12392;&#22721;&#12399;&#28040;&#12360;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_LABYRINTH</Tag>
+		<English>Test Civic (Labyrinth)</English>
+		<French>Test Civic (Labyrinth)</French>
+		<German>Test Civic (Labyrinth)</German>
+		<Italian>Test Civic (Labyrinth)</Italian>
+		<Spanish>Test Civic (Labyrinth)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#36855;&#23470;&#65289;</Japanese>
 	</TEXT>
 </Civ4GameText>

@@ -2096,6 +2096,13 @@
 				<iEras>2</iEras>
 			</IgnoreTechPrereqs>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_LABYRINTH</Type>
+			<Description>TXT_KEY_TRAIT_TEST_LABYRINTH</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_LABYRINTH_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_TEST_LABYRINTH_HELP</Help>
+			<PyOnWarDeclared>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnWarDeclared', gc.getTeam(iOtherTeam).getName() + ', bAggressor ' + str(bAggressor) + ', labyrinth ' + str(raiseLabyrinth(pPlayer, bAggressor, 25, 6))))</PyOnWarDeclared>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
 			<Type>TRAIT_BUSHIDO</Type>

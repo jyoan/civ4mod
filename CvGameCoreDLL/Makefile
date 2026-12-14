@@ -97,6 +97,7 @@ OBJS = \
 	$(INTDIR)\CvInfos.obj \
 	$(INTDIR)\CvInfoWater.obj \
 	$(INTDIR)\CvInitCore.obj \
+	$(INTDIR)\CvLabyrinth.obj \
 	$(INTDIR)\CvMap.obj \
 	$(INTDIR)\CvMapGenerator.obj \
 	$(INTDIR)\CvMessageControl.obj \

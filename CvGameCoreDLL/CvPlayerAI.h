@@ -78,6 +78,8 @@ public:
 	void AI_makeProductionDirty();
 
 	void AI_conquerCity(CvCity* pCity);
+	bool AI_isHandOverCity(CvCity* pCity) const;	// added by this mod
+	void AI_doLendLease();	// added by this mod
 
 	bool AI_acceptUnit(CvUnit* pUnit) const;
 	bool AI_captureUnit(UnitTypes eUnit, CvPlot* pPlot) const;
@@ -160,6 +162,11 @@ public:
 	int AI_bonusTradeVal(BonusTypes eBonus, PlayerTypes ePlayer, int iChange) const;
 	DenialTypes AI_bonusTrade(BonusTypes eBonus, PlayerTypes ePlayer) const;
 	int AI_corporationBonusVal(BonusTypes eBonus) const;
+	// iBonusStackLimit of the traits (added by this mod)
+	int AI_bonusStackPoints(BonusTypes eBonus, int iChange) const;
+	bool AI_isBonusStackNeeded(BonusTypes eBonus, int iChange) const;
+	bool AI_isBonusStackWanted(BonusTypes eBonus) const;
+	bool AI_isBonusStackExportMissed(const CLinkList<TradeData>* pOurList, const CLinkList<TradeData>* pTheirList) const;
 
 	int AI_cityTradeVal(CvCity* pCity) const;
 	DenialTypes AI_cityTrade(CvCity* pCity, PlayerTypes ePlayer) const;

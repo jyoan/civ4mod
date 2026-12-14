@@ -163,6 +163,7 @@ void CvPlot::reset(int iX, int iY, bool bConstructorCall)
 	m_iTransformProgress = 0;	// added by this mod
 	m_iAqueductCount = 0;	// added by this mod
 	m_iFreshWaterAqueductCount = 0;	// added by this mod
+	m_iLabyrinthWalls = 0;	// added by this mod
 	m_iForceUnownedTimer = 0;
 	m_iCityRadiusCount = 0;
 	m_iRiverID = -1;
@@ -5862,6 +5863,9 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 
 	if (getOwnerINLINE() != eNewValue)
 	{
+		// Labyrinth (added by this mod): the walls of a plot go with its owner
+		clearLabyrinthWalls();
+
 		GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_PLOT_OWNER_CHANGE, eNewValue, (char*)NULL, getX_INLINE(), getY_INLINE());
 
 		pOldCity = getPlotCity();
@@ -10700,6 +10704,12 @@ void CvPlot::read(FDataStreamBase* pStream)
 		pStream->Read(&m_iAqueductCount);
 		pStream->Read(&m_iFreshWaterAqueductCount);
 	}
+
+	// uiFlag < 3: saved before the labyrinth existed (added by this mod)
+	if (uiFlag > 2)
+	{
+		pStream->Read(&m_iLabyrinthWalls);
+	}
 }
 
 //
@@ -10710,7 +10720,7 @@ void CvPlot::write(FDataStreamBase* pStream)
 {
 	uint iI;
 
-	uint uiFlag=2;	// 1: m_iTransformProgress, 2: m_iAqueductCount, m_iFreshWaterAqueductCount (added by this mod)
+	uint uiFlag=3;	// 1: m_iTransformProgress, 2: m_iAqueductCount, m_iFreshWaterAqueductCount, 3: m_iLabyrinthWalls (added by this mod)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iX);
@@ -10936,6 +10946,7 @@ void CvPlot::write(FDataStreamBase* pStream)
 	pStream->Write(m_iTransformProgress);	// added by this mod
 	pStream->Write(m_iAqueductCount);	// added by this mod
 	pStream->Write(m_iFreshWaterAqueductCount);	// added by this mod
+	pStream->Write(m_iLabyrinthWalls);	// added by this mod
 }
 
 void CvPlot::setLayoutDirty(bool bDirty)

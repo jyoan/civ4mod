@@ -1,0 +1,2165 @@
+Version=11
+BeginGame
+	Era=ERA_ANCIENT
+	Speed=GAMESPEED_NORMAL
+	Calendar=CALENDAR_DEFAULT
+	GameTurn=0
+	MaxTurns=0
+	MaxCityElimination=0
+	TargetScore=0
+	StartYear=-4000
+	Description=Claude test: walls on the edges of the plots
+	ModPath=Mods\Trait_Workshop
+EndGame
+BeginTeam
+	TeamID=0
+	ContactWithTeam=0
+	ContactWithTeam=1
+	RevealMap=1
+EndTeam
+BeginTeam
+	TeamID=1
+	ContactWithTeam=1
+	ContactWithTeam=0
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=2
+	ContactWithTeam=2
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=3
+	ContactWithTeam=3
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=4
+	ContactWithTeam=4
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=5
+	ContactWithTeam=5
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=6
+	ContactWithTeam=6
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=7
+	ContactWithTeam=7
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=8
+	ContactWithTeam=8
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=9
+	ContactWithTeam=9
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=10
+	ContactWithTeam=10
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=11
+	ContactWithTeam=11
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=12
+	ContactWithTeam=12
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=13
+	ContactWithTeam=13
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=14
+	ContactWithTeam=14
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=15
+	ContactWithTeam=15
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=16
+	ContactWithTeam=16
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=17
+	ContactWithTeam=17
+	RevealMap=0
+EndTeam
+BeginPlayer
+	Team=0
+	LeaderType=LEADER_QIN_SHI_HUANG
+	CivType=CIVILIZATION_CHINA
+	FlagDecal=Art/Interface/TeamColor/FlagDECAL_Dragon.dds
+	WhiteFlag=0
+	Color=PLAYERCOLOR_DARK_PINK
+	ArtStyle=ARTSTYLE_ASIAN
+	PlayableCiv=1
+	MinorNationStatus=0
+	StartingGold=0
+	StartingX=17, StartingY=1
+	StateReligion=
+	StartingEra=ERA_ANCIENT
+	RandomStartLocation=false
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=1
+	LeaderType=LEADER_TOKUGAWA
+	CivType=CIVILIZATION_JAPAN
+	FlagDecal=Art/Interface/TeamColor/FlagDECAL_Dot.dds
+	WhiteFlag=0
+	Color=PLAYERCOLOR_RED
+	ArtStyle=ARTSTYLE_ASIAN
+	PlayableCiv=1
+	MinorNationStatus=0
+	StartingGold=0
+	StartingX=19, StartingY=0
+	StateReligion=
+	StartingEra=ERA_ANCIENT
+	RandomStartLocation=false
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=2
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=3
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=4
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=5
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=6
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=7
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=8
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=9
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=10
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=11
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=12
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=13
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=14
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=15
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=16
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=17
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginMap
+	grid width=20
+	grid height=18
+	top latitude=60
+	bottom latitude=-60
+	wrap X=0
+	wrap Y=0
+	world size=WORLDSIZE_DUEL
+	climate=CLIMATE_TEMPERATE
+	sealevel=SEALEVEL_MEDIUM
+	num plots written=360
+	num signs written=0
+	Randomize Resources=false
+EndMap
+BeginPlot
+	x=0,y=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=0,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=0,y=2
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=0,y=3
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=0,y=4
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=0,y=5
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=0,y=6
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=0,y=7
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=0,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=0,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=0,y=10
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=0,y=11
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=0,y=12
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=0,y=13
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=0,y=14
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=0,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=0,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=0,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=1,y=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=1,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=1,y=2
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=1,y=3
+	BonusType=BONUS_CORN
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NESW
+EndPlot
+BeginPlot
+	x=1,y=4
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=1,y=5
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=1,y=6
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
+EndPlot
+BeginPlot
+	x=1,y=7
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=1,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
+EndPlot
+BeginPlot
+	x=1,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=1,y=10
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_SW
+EndPlot
+BeginPlot
+	x=1,y=11
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NW
+EndPlot
+BeginPlot
+	x=1,y=12
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=1,y=13
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=1,y=14
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_EW
+EndPlot
+BeginPlot
+	x=1,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=1,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
+EndPlot
+BeginPlot
+	x=1,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=2,y=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=2,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=2,y=2
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=2,y=3
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=2,y=4
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=2,y=5
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=2,y=6
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
+EndPlot
+BeginPlot
+	x=2,y=7
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=2,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
+EndPlot
+BeginPlot
+	x=2,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=2,y=10
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_ES
+EndPlot
+BeginPlot
+	x=2,y=11
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NE
+EndPlot
+BeginPlot
+	x=2,y=12
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=2,y=13
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=2,y=14
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=2,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=2,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=2,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=3,y=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=3,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=3,y=2
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=3,y=3
+	BonusType=BONUS_SILK
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NESW
+EndPlot
+BeginPlot
+	x=3,y=4
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=3,y=5
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=3,y=6
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
+EndPlot
+BeginPlot
+	x=3,y=7
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=3,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
+EndPlot
+BeginPlot
+	x=3,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=3,y=10
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=3,y=11
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=3,y=12
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=3,y=13
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=3,y=14
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_SW
+EndPlot
+BeginPlot
+	x=3,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=3,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_E
+EndPlot
+BeginPlot
+	x=3,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=4,y=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=4,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=4,y=2
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=4,y=3
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=4,y=4
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=4,y=5
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=4,y=6
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
+EndPlot
+BeginPlot
+	x=4,y=7
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=4,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
+EndPlot
+BeginPlot
+	x=4,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=4,y=10
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=4,y=11
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=4,y=12
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=4,y=13
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=4,y=14
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=4,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=4,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=4,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=5,y=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=5,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=5,y=2
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=5,y=3
+	BonusType=BONUS_WHEAT
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NESW
+EndPlot
+BeginPlot
+	x=5,y=4
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=5,y=5
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=5,y=6
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
+EndPlot
+BeginPlot
+	x=5,y=7
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=5,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
+EndPlot
+BeginPlot
+	x=5,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=5,y=10
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
+EndPlot
+BeginPlot
+	x=5,y=11
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=5,y=12
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=5,y=13
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=5,y=14
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NES
+EndPlot
+BeginPlot
+	x=5,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=5,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_S
+EndPlot
+BeginPlot
+	x=5,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=6,y=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=6,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=6,y=2
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=6,y=3
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=6,y=4
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=6,y=5
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=6,y=6
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
+EndPlot
+BeginPlot
+	x=6,y=7
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=6,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=6,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=6,y=10
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=6,y=11
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_W
+EndPlot
+BeginPlot
+	x=6,y=12
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=6,y=13
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=6,y=14
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=6,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=6,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=6,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=7,y=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=7,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=7,y=2
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=7,y=3
+	BonusType=BONUS_PIG
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NESW
+EndPlot
+BeginPlot
+	x=7,y=4
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=7,y=5
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=7,y=6
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=7,y=7
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=7,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=7,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=7,y=10
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=7,y=11
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=7,y=12
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=7,y=13
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=7,y=14
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NEW
+EndPlot
+BeginPlot
+	x=7,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=7,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_W
+EndPlot
+BeginPlot
+	x=7,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=8,y=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=8,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=8,y=2
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=8,y=3
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=8,y=4
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=8,y=5
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_E
+EndPlot
+BeginPlot
+	x=8,y=6
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_E
+EndPlot
+BeginPlot
+	x=8,y=7
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_E
+EndPlot
+BeginPlot
+	x=8,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_E
+EndPlot
+BeginPlot
+	x=8,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=8,y=10
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
+EndPlot
+BeginPlot
+	x=8,y=11
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=8,y=12
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=8,y=13
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=8,y=14
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=8,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=8,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=8,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=9,y=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=9,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=9,y=2
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=9,y=3
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=9,y=4
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=9,y=5
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=9,y=6
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=9,y=7
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=9,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=9,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=9,y=10
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
+EndPlot
+BeginPlot
+	x=9,y=11
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_W
+EndPlot
+BeginPlot
+	x=9,y=12
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=9,y=13
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=9,y=14
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NSW
+EndPlot
+BeginPlot
+	x=9,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=9,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NE
+EndPlot
+BeginPlot
+	x=9,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=10,y=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=10,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=10,y=2
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=10,y=3
+	BonusType=BONUS_CORN
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_E
+EndPlot
+BeginPlot
+	x=10,y=4
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=10,y=5
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=10,y=6
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=10,y=7
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=10,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=10,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=10,y=10
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=10,y=11
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=10,y=12
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=10,y=13
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=10,y=14
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=10,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=10,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=10,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=11,y=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=11,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=11,y=2
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=11,y=3
+	BonusType=BONUS_SILK
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_E
+EndPlot
+BeginPlot
+	x=11,y=4
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=11,y=5
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	ImprovementType=IMPROVEMENT_TEST_WALL_E
+EndPlot
+BeginPlot
+	x=11,y=6
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_E
+EndPlot
+BeginPlot
+	x=11,y=7
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	ImprovementType=IMPROVEMENT_TEST_WALL_E
+EndPlot
+BeginPlot
+	x=11,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_E
+EndPlot
+BeginPlot
+	x=11,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=11,y=10
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=11,y=11
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=11,y=12
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=11,y=13
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=11,y=14
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_ESW
+EndPlot
+BeginPlot
+	x=11,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=11,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NS
+EndPlot
+BeginPlot
+	x=11,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=12,y=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=12,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=12,y=2
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=12,y=3
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=12,y=4
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=12,y=5
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=12,y=6
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=12,y=7
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=12,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=12,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=12,y=10
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NE
+EndPlot
+BeginPlot
+	x=12,y=11
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_E
+EndPlot
+BeginPlot
+	x=12,y=12
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=12,y=13
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=12,y=14
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=12,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=12,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=12,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=13,y=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=13,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=13,y=2
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=13,y=3
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=13,y=4
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=13,y=5
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=13,y=6
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=13,y=7
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=13,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=13,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=13,y=10
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_N
+EndPlot
+BeginPlot
+	x=13,y=11
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=13,y=12
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=13,y=13
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=13,y=14
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NESW
+EndPlot
+BeginPlot
+	x=13,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=13,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NW
+EndPlot
+BeginPlot
+	x=13,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=14,y=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=14,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=14,y=2
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=14,y=3
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=14,y=4
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=14,y=5
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=14,y=6
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	ImprovementType=IMPROVEMENT_TEST_WALL_SW
+EndPlot
+BeginPlot
+	x=14,y=7
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NW
+EndPlot
+BeginPlot
+	x=14,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=14,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=14,y=10
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=14,y=11
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=14,y=12
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=14,y=13
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=14,y=14
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=14,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=14,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=14,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=15,y=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=15,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=15,y=2
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=15,y=3
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=15,y=4
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=15,y=5
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=15,y=6
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_ES
+EndPlot
+BeginPlot
+	x=15,y=7
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	ImprovementType=IMPROVEMENT_TEST_WALL_NE
+EndPlot
+BeginPlot
+	x=15,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=15,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=15,y=10
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NW
+EndPlot
+BeginPlot
+	x=15,y=11
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=15,y=12
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=15,y=13
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=15,y=14
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=15,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=15,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_ES
+EndPlot
+BeginPlot
+	x=15,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=2
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=3
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=4
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=5
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=6
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=7
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=10
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=11
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NW
+EndPlot
+BeginPlot
+	x=16,y=12
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=13
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=14
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=16,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_SETTLER, UnitOwner=0
+		Damage=0
+		Level=1, Experience=0
+		UnitAIType=UNITAI_SETTLE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WARRIOR, UnitOwner=0
+		Damage=0
+		Level=1, Experience=0
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+EndPlot
+BeginPlot
+	x=17,y=2
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=3
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=4
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=5
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=6
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=7
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=10
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=11
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=12
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	ImprovementType=IMPROVEMENT_TEST_WALL_NW
+EndPlot
+BeginPlot
+	x=17,y=13
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=14
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=17,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=2
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=3
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=4
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=5
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=6
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=7
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=10
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=11
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=12
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=13
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=14
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=18,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_SETTLER, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		UnitAIType=UNITAI_SETTLE
+	EndUnit
+EndPlot
+BeginPlot
+	x=19,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=2
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=3
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=4
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=5
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=6
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=7
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=10
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=11
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=12
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=13
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=14
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=16
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+BeginPlot
+	x=19,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+EndPlot
+### Sign Info ###

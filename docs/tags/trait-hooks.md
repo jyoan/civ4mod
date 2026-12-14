@@ -22,6 +22,7 @@
 - 共通関数 `createBarbarianUnits(pCity, 'UNITCLASS_WARRIOR', iNum, iRange)`（2026-12-12。物語のイベントの盗賊など）: 都市から iRange タイル以内の陸（都市のタイル、通行不能、都市、ユニットのいるタイルを除く）に、蛮族の文明のそのユニットを 1 体ずつランダムに置く。置いた数を返す。
   - 「蛮族なし」のゲームや、置けるタイルがなければ置かない。
   - イベントの `PythonCallback` からは、`CvRandomEventInterface.py` の短い関数で呼ぶ（`docs/tags/civic.md` の `EventTriggerInfo/bNoIgnore`）。
+- 共通関数 `raiseLabyrinth(pPlayer, bAggressor, iOpenPercent, iGateEdges)`（2026-12-13）: 宣戦されたら国土を迷宮にする。仕組みは見出し「`raiseLabyrinth`」。
 - `PyOnBuildingBuilt`（2026-11-22 に追加。バビロニアの案）はそのプレイヤーの都市が生産で建物を完成した後（`CvCity::popOrder` で、建物の `PyOnBuilt` の直後、`onBuildingBuilt` の前。建物の `PyOnBuilt` と同じく、無料の建物・イベント・Python で置いた建物では呼ばない）で、名前は `pPlayer`・`eTrait`・`pCity`・`eBuilding`。
 - 共通関数 `isBuildingClassIn(eBuilding, ['BUILDINGCLASS_GRANARY', ...])`（その建物の種類が一覧のどれか。固有建物も種類で判定する）。
 - 例: `isBuildingClassIn(eBuilding, ['BUILDINGCLASS_GRANARY']) and pCity.changePopulation(1)`。
@@ -292,6 +293,25 @@
 - `PyOnAnarchyStart`・`PyOnAnarchyEnd`（引数なし）: 無政府状態が始まる・終わるとき（社会制度・国教の変更、スパイによるものも）。終わるときは無政府のあとの黄金時代の処理のあとに呼ぶ。
 - `PyOnEndTurn`（引数なし）: そのプレイヤーのターンの終わり（`CvPlayer::doTurn` の最後）。AI も呼ぶ。
 - `PyOnGoodyReceived`（`pPlot`・`eGoody`）: 小屋（村）の報酬を受け取ったとき。
+
+## `raiseLabyrinth(pPlayer, bAggressor, iOpenPercent, iGateEdges)`（迷宮。`PyOnWarDeclared` に書く共通関数）
+
+- 2026-12-13（ミノア文明の案）。宣戦された側（`bAggressor` が 0）で、国土にまだ壁がなければ、国土を迷宮にする（`CyPlayer.makeLabyrinth`。仕組みは `CvLabyrinth.cpp`）。壁を作ったら True を返す。
+- 例: `raiseLabyrinth(pPlayer, bAggressor, 25, 6)`。
+- 迷宮の作り方:
+  - 対象は自国の陸のタイルのうち、ユニットが入れるもの（山岳と水を除く。都市を含む）。辺でつながるタイルのまとまり（山脈・水で分かれた部分）ごとに作る。
+  - まとまりごとに、ランダムな全域木の道を作る（深さ優先で、行ける間は進み、行き止まりで戻る。長く曲がりくねった通路になる）。どの 2 つのタイルの間にも道があるので、都市が閉じ込められることはない。
+  - 道に使わなかった内側の辺には壁を置く。ただし `iOpenPercent`% は開けたままにする（回り道ができる。100 で内側の壁なし、0 で道が 1 本だけ）。
+  - 外周の辺（他国・無主の陸、水との辺。山岳との辺は除く）にも壁を置き、`iGateEdges` 本に 1 本を門として開ける（まとまりごとに、陸の辺と水の辺のそれぞれ最低 1 本）。`iGateEdges` が 0 なら外周に壁を置かない。湖との辺も水の辺に数える。
+  - 乱数は `getSorenRandNum`（マルチプレイで同期する）。
+- 壁の効果: 持ち主と交戦中のチームのユニットは、壁のある辺をまたげない（移動も攻撃も。経路探索の `pathValid` と、AI の直接攻撃の `CvSelectionGroup::groupAttack`）。航空ユニットは越える。自国・交戦していない文明のユニットは通れる。
+  - 斜めの移動は、角に接する 4 辺のどれかにそのユニットを止める壁があり、角を回る 2 歩の経路（縦→横・横→縦）がどちらも通れない（壁があるか、間のタイルが山岳か、陸どうしの移動で間が水）ときに止める。壁の線を角ですり抜けられない。角に壁がなければ BtS のとおり。
+- 壁の寿命: 戦争が続く間は保つ（別の国から宣戦されても作り直さない）。チームが文明（蛮族・小文明を除く）のどこともと交戦していなくなったら、その持ち主の壁をすべて消す（`CvTeam::setAtWar`）。タイルの持ち主が変わったら、そのタイルの壁を消す（`CvPlot::setOwner`。隣の自国のタイルが持つ、そのタイルへの辺の壁は残る）。
+- データ: `CvPlot::m_iLabyrinthWalls`（4 辺のビット、セーブに保存、`CvPlot` の `uiFlag=3`）。内側の壁は両側のタイル、外周の壁は自国側のタイルだけが持つ。
+- 表示: 見えている（探索済みの）タイルの壁を、辺の線として描く（`CvGame::updateColoredPlots`。ワールドビルダーで川を引くときの辺の印 `PLOT_STYLE_RIVER_SOUTH`・`PLOT_STYLE_RIVER_EAST`。タイルの南と東の辺にしか描けないので、北と西の辺は隣のタイルに描く）。
+- メッセージ: 本人と、交戦中の文明のプレイヤーに `TXT_KEY_MISC_LABYRINTH_RAISED`（`%s1` 文明の名前。引数 `szMessageKey` で替えられる）。
+- 説明文は自動で出ないので、志向の `Help` に手で書く。
+- 検証: 志向 `TRAIT_TEST_LABYRINTH`、シナリオ `Claude_Test_Labyrinth`（`tools\make_labyrinth_test_map.py`）。
 
 ## `TraitInfo` の Python フックの一覧（2026-12-03 時点）
 

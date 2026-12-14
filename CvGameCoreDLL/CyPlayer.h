@@ -577,6 +577,8 @@ public:
 	int getIgnoreTechPrereqEras();	// added by this mod
 	bool canIgnoreTechPrereqs(int /*TechTypes*/ eTech);	// added by this mod
 	bool isTechPrereqsKnown(int /*TechTypes*/ eTech, bool bTrade);	// added by this mod
+	bool makeLabyrinth(int iOpenPercent, int iGateEdges);	// added by this mod
+	bool hasLabyrinth();	// added by this mod
 	bool isConquestHeal();	// added by this mod
 	bool isStackCityDefense();	// added by this mod
 	bool isRevealWonderProduction();	// added by this mod

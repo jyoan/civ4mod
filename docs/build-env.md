@@ -62,11 +62,27 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
 - 足す施設が 1 つもなければファイルを消し、ゲームは本体のものを使う
 - `tools\package.py` は検証用データを外したあと、配布物の `Assets` でもう一度実行する（検証用の施設の名前を残さない）
 - 見た目を変えたい施設（農場の美術で畑を出したくないなど）が出たら、このスクリプトに除外の仕組みを足す
+- Mod 独自のノードと production は `tools\plot_lsystem*.xml`（断片。ファイルごと）に書き、スクリプトがファイルの末尾に足す（2026-12-13、長城の試作）。辺の長城の断片 `plot_lsystem_<名前>.xml` は `tools\make_wall_lsystem.py` が書く（15 通りの辺の組み合わせ。手で直さない）。断片が参照する施設が 1 つでも Mod に無ければ（検証用データを外した配布物）、そのファイルは足さない（コメントの中の名前は数えない）。断片の `PLOT_ROOT` の production の施設は、本体の汎用の production（`IMPROVEMENT_ALL`）と、`fTwist` を持つ資源の goal から外す（下の「わかったこと」）
+- 環境変数 `LSYSTEM_LOG=1` を付けて配置すると、`bEnableLogging:1` にする。ゲームが `Logs\LSystem.log` にタイルごとの配置の探索を書く（PowerShell: `$env:LSYSTEM_LOG = '1'; & 'C:\claudeCode\civ4mod-master\build.bat'`）。1 回の起動で数百万行になることがあるので、普段は付けない
+
+### L システムでわかったこと（2026-12-13、長城の試作）
+
+- `PLOT_ROOT` は 12×12。タイル 1 辺は 180（`PLOT_SIZE`）なので、`Translate` の 1 は 15。`0,6` が北の辺の中央、x が東
+- 施設の配置は 2 段だけ。(1) `goal:IMPROVEMENT_〜` を持つノードを 1 つ深さ優先で探して置く、(2) その goal の `szExtra:art:〜` に書いた名前の `ArtRef` を 1 つずつ探して置く（`bExtraGoalOnly:1`。絹のプランテーションの糸車・干し棚と同じ）。同じ production の残りのノードは「Visit failed: IsTerminal」で置かれない。部品を複数置くなら、goal 以外は名前の違う extra にする
+- extra の探索は、ノードを含む production を 1 つに決めてから辿るようで、同じノードを 2 つの production（資源あり・なしなど）に入れると見つからない（「Could not place the artref ... requested as an extra」）
+- `goal:BONUS_CORN` など `fTwist:-0.785` を持つ資源の goal（トウモロコシ・綿・染料・オリーブ・絹・香辛料・砂糖・タバコ）があるタイルでは、配置全体が -45 度ねじれる。小麦・豚などはねじれない。`Rotate 45` を付けた中間ノード（12×12 でも 1×1 でも）は「ShouldExploreNode returned false」で拒否されたので、打ち消すのではなく、資源の goal に `Improvement` の条件を足してその施設のタイルで使わないようにした
+- 何も付けないと 1 タイルの部品はすべて同じ高さに置かれ、丘陵のタイルでは持ち上がる。`bForceGround:1` は効かない。`szForceContourNode:BUILDING`（村の建物と同じ）で部品ごとに地面の高さに置かれる。`szForceContourGeometry:BUILDING`（要塞の影と同じ）で長い部品を地面に沿わせるのは、継ぎ目の段差が大きかった。`BUILDING` は万里の長城のモデルの形状の名前
+- 万里の長城の部品は Warlords の `Art/Structures/Buildings/Great_Wall/` にファイルのまま置かれている。`Great_Wall_1Unit.nif` は 37×37 のブロック、`2Unit` は長さ 74、`4Unit` は 148（x 方向）、高さは -12〜33。塔 `Great_Wall_Tower.nif` と `Great_Wall_CornerTower.nif` は同じ形の正方形（約 67×67、高さ -12〜52）で、同じフォルダにある
+- 1×1 のノードを辺の上（`Translate` の 6）に置くと、タイルからはみ出す半分だけ内側（5.5）に寄せられる。2 つのタイルが同じ角に置いた塔が 15 ずれて重なって見えた。ノードを 5.5 に置き、`ArtRef` の `<Translate>`（単位は `To` と同じ。ベースでは砂糖の池が 0,0 で使うだけ）でアートだけを 0.5 外に出すと、角と辺にぴったり乗る（2026-12-13、`tools\make_wall_lsystem.py`）
+- `To` の `<Rotate>90</Rotate>` で回した 1×1 のノードは、その場で向きだけ変わる（東西の辺のブロックが塔の中心に入る）。回したノードの `ArtRef` の `<Translate>` がノードと一緒に回るかは確かめていない（東の辺は (0.5,-0.5) にして、どちらでも外に出るようにした）
+- 汎用の production（`Node_12x12` 以下）を通ると、goal を探す総当たりで 1 タイルのログが数万〜数十万行になり、置くのが重い。外すと 1 タイル 45 行ほど
+- L システムが何も置けなかった施設は、その施設のアートの NIF をタイルの中央に置く
 
 ## 配置
 
 - `Assets\` → `Mods\Trait_Workshop\Assets\` を robocopy `/MIR` で**ミラー同期**する。リポジトリから消したファイルは Mod 側からも消える（`*EXTRA File` と表示される）
 - `Trait_Workshop.ini`（`ModularLoading = 0` など）→ `Mods\Trait_Workshop\Trait_Workshop.ini` を上書きコピーする。Mod フォルダ直下のその他のファイル（`Trait_Workshop.ini.bak` など）には触れない
+- `PublicMaps\`（検証用のシナリオ。`tools\make_wall_test_map.py`・`tools\make_labyrinth_test_map.py` が書く）→ `Mods\Trait_Workshop\PublicMaps\` をミラー同期する。「シナリオをプレイ」で選ぶ。配布物（`tools\package.py`）には入らない
 - `Mods\Trait_Workshop\` は普通のフォルダ（ジャンクションではない）
 - Civ4 の起動中に、それでもファイルがロックされていた場合は `DEPLOY FAILED`（終了コード `1`）。ゲームを終了してから `build.bat deploy` を実行する
 - Civ4 は DLL を起動時に読み込むので、起動中のゲームに新しい DLL は反映されない（反映には再起動が必要）

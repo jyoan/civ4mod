@@ -313,6 +313,11 @@
 - `bModifierPerBonus` の資源は対象外（もともと 1 個ごとに数える）。
 - 重ねた分は志向の `BonusHappinessChanges` の合計（`CvCity::getTraitBonusHappiness` / `getTraitBonusHealth`）に入れ、幸福・衛生の内訳の「資源（志向）により」の行に出る。そのつど計算するのでセーブは変わらない。
 - 複数の志向が持つときは最も緩いもの（-1 が優先。`CvPlayer::getBonusStackLimit()`）。
+- AI と資源の取引（2026-12-14。`CvPlayerAI`）: 重ねた分が実際に要るか（幸福・衛生の余裕。1 人増えた場合で見る）で判断する。余っていれば、BtS どおり余りとして売る。
+  - 重ねた分の価値（`AI_bonusStackPoints`）: 上限（-1 はなし）までの 2 個目以降について、都市が足りていない幸福・衛生の点だけを数える。`AI_bonusVal` に、全都市で 1 点足りないとき 10 として足す。
+  - 売らない: 1 個失うと、4 分の 1 以上の都市（4 都市以下なら 1 都市でも）で幸福か衛生が足りなくなるとき（`AI_bonusTrade`。「冗談でしょう」）。属国の宗主国・チームメイト・戦争相手には、BtS どおり渡す。
+  - 買う: すでに持つ資源でも、重ねて数える相手には売る（`AI_isBonusStackWanted`）。人間は上限に空きがあれば、AI は幸福か衛生が足りないときだけ。幸福も衛生もない資源は BtS どおり。
+  - 打ち切り: 人間への輸出で資源の見返りがなく、返してもらえば足りない分が埋まるとき、取引を打ち切る（BtS と同じく、結んで 20 ターン（`PEACE_TREATY_LENGTH` の 2 倍）後から）。AI どうしの取引は BtS どおり見直される。
 - 説明文は `TXT_KEY_TRAIT_BONUS_STACK_LIMIT`（「同じ資源の[幸福]と[衛生]を 2 個まで重ねて数える」）、-1 は `TXT_KEY_TRAIT_BONUS_STACK_NO_LIMIT`
 - Python は `CyPlayer.getBonusStackLimit()`
 

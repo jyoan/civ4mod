@@ -363,6 +363,10 @@ public:
 	void updateNearbyCityCommerce();	// added by this mod: NearbyCityCommerce of the traits
 	void updateCityEffects();	// added by this mod: CityEffects of the traits
 	int getLongAqueductRange() const;	// added by this mod: LongAqueduct of the traits (CvAqueduct.cpp)
+	// Labyrinth (added by this mod): walls on the edges of the plots of the player, see CvLabyrinth.cpp
+	bool makeLabyrinth(int iOpenPercent, int iGateEdges);	// Exposed to Python
+	bool hasLabyrinth() const;	// Exposed to Python
+	void clearLabyrinth();
 	int getStartBiasFeature(FeatureTypes eFeature) const;	// added by this mod: StartBiasFeatures of the civilization and the traits
 	int getStartBiasTerrain(TerrainTypes eTerrain) const;	// added by this mod: StartBiasTerrains of the civilization and the traits
 	bool hasStartBias() const;	// Exposed to Python (added by this mod)

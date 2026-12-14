@@ -81,6 +81,11 @@
 - 2026-12-13。複製元: 検証用社会制度（レンドリースの条件）。ボタンは言論の自由
 - 採用している間は `FreeTraits` で `TRAIT_TEST_IGNORE_TECH_PREREQS` を得る（`docs/test-data.md`）。
 
+## `CIVIC_TEST_LABYRINTH`（検証用社会制度（迷宮））
+
+- 2026-12-13。複製元: 検証用社会制度（前提技術なし）。ボタンは警察国家
+- 採用している間は `FreeTraits` で `TRAIT_TEST_LABYRINTH` を得る（`docs/test-data.md`）。
+
 ## `BUILDING_TEST` / `BUILDINGCLASS_TEST`（検証用建物）
 
 - 複製元: 兵舎
@@ -287,6 +292,14 @@
 - 焼畑: 同じ施設に戻る（ループ）、`bAbsorbBonus`。
 - 露天掘り: `NONE`（なくなる）、`bAbsorbBonus`、丘陵 → 平地。
 - 皆伐: 露天掘りになる、森 → `NONE`、平地 → 丘陵
+
+## `IMPROVEMENT_TEST_WALL_<辺>`（検証用の長城（北）など 15 個）
+
+- 複製元: 検証用の陣城（効果はすべて外した）
+- 2026-12-13。タイルの辺に置く長城の表示の試作。辺の組み合わせごとに 1 つ: `_N`・`_E`・`_S`・`_W`・`_NE`・`_NS`・`_NW`・`_ES`・`_EW`・`_SW`・`_NES`・`_NEW`・`_NSW`・`_ESW`・`_NESW`（北・東・南・西の順）。名前は「検証用の長城（北・東）」のように辺を並べる
+- 辺ごとに万里の長城のブロック（`Great_Wall_1Unit.nif`）を 5 個、辺の両端（タイルの角）に塔（`Great_Wall_Tower.nif`）を置く。角の塔はどの辺・どのタイルから置いても同じ位置・同じ向きなので、隣のタイルの塔と重なり、曲がり角・T 字・十字も同じ形になる（`tools\plot_lsystem_test_walls.xml`。`tools\make_wall_lsystem.py` が書く。`docs/build-env.md` の「施設の地面の飾り」）
+- アートは 15 個とも `ART_DEF_IMPROVEMENT_TEST_WALL`（塔。L システムが何も置けなかったときにタイルの中央に出る）
+- 作業はない。ワールドビルダーで置くか、シナリオ `Claude_Test_Walls`（`tools\make_wall_test_map.py`）で見る。シナリオには、15 通りを 1 つずつ（北の 2 行）、角でつながる形（2×2 の囲い・曲がり角・T 字・十字・階段）、平地の列、丘陵と平地の列、丘陵を含む囲い、資源（トウモロコシ・絹・小麦・豚）の上の 4 辺がある
 
 ## `BONUS_TEST`（検証用資源）
 

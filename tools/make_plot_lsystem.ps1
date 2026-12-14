@@ -4,6 +4,11 @@
 # of the pastures and other ground details only for the improvements named in those lists, and finds the main art of the
 # improvement (the farm house and the size of its fields, the mine on the hill) by the goal with the name of the improvement,
 # so a unique farm would show neither the fields nor the house in its place.
+# It also adds the entries of each tools\plot_lsystem*.xml (nodes and productions of the mod, such as the walls on the edges
+# of a plot, written by tools\make_wall_lsystem.py) before </LSystemInfos>, unless the file names an improvement that the
+# mod does not have (a package without test data), and takes the improvements of their PLOT_ROOT productions out of the generic PLOT_ROOT productions (IMPROVEMENT_ALL) and
+# out of the goals of the bonuses with fTwist (they turn the whole layout of the plot by -45 degrees).
+# With the environment variable LSYSTEM_LOG=1 it turns on the log of the game (Logs\LSystem.log), which is large.
 # Example: IMPROVEMENT_TEST_FARM has ART_DEF_IMPROVEMENT_FARM, so "IMPROVEMENT_FARM" becomes
 # "IMPROVEMENT_FARM,IMPROVEMENT_TEST_FARM" and "...,!IMPROVEMENT_FARM" becomes "...,!IMPROVEMENT_FARM,!IMPROVEMENT_TEST_FARM".
 # build.bat runs it before each deploy; tools\package.py runs it again on the package after removing the test data.
@@ -130,7 +135,86 @@ $goalEvaluator = [Text.RegularExpressions.MatchEvaluator] {
 	return $result
 }
 $text = [regex]::Replace($text, '(?m)^([ \t]*)<ArtRef Name="goal:(IMPROVEMENT_\w+)">(?s:.*?)</ArtRef>\r\n', $goalEvaluator)
-if ($used.Count -eq 0) {
+
+# The entries of the mod (tools\plot_lsystem*.xml), each file when every improvement it names is in the mod
+$extraCount = 0
+$extraFiles = @()
+$extras = ''
+$own = New-Object 'System.Collections.Generic.List[string]'
+foreach ($file in (Get-ChildItem -Path $PSScriptRoot -Filter 'plot_lsystem*.xml' | Sort-Object Name)) {
+	$extra = $latin1.GetString([IO.File]::ReadAllBytes($file.FullName))
+	$missing = @()
+	if (Test-Path $modImprovements) {
+		foreach ($m in [regex]::Matches([regex]::Replace($extra, '(?s)<!--.*?-->', ''), 'IMPROVEMENT_\w+')) {
+			if ($m.Value -ne 'IMPROVEMENT_ALL' -and -not $modArt.Contains($m.Value) -and -not $baseArt.Contains($m.Value) -and $missing -notcontains $m.Value) {
+				$missing += $m.Value
+			}
+		}
+	}
+	if ($missing.Count -gt 0) {
+		$shown = $missing
+		if ($missing.Count -gt 3) {
+			$shown = @($missing[0..2]) + ('and ' + ($missing.Count - 3) + ' more')
+		}
+		Write-Output ('make_plot_lsystem: ' + $file.Name + ' left out, the mod has no ' + ($shown -join ', '))
+		continue
+	}
+	$extraCount += [regex]::Matches($extra, '<LProduction ').Count
+	$extraFiles += $file.Name
+	$extras += $extra
+	# The improvements of its PLOT_ROOT productions
+	foreach ($p in [regex]::Matches($extra, '(?s)<LProduction From="PLOT_ROOT"[^>]*>.*?</LProduction>')) {
+		foreach ($m in [regex]::Matches($p.Value, '<Attribute Class="Improvement">([^<]*)</Attribute>')) {
+			foreach ($token in $m.Groups[1].Value.Split(',')) {
+				$name = $token.Trim()
+				if ($name.StartsWith('IMPROVEMENT_') -and -not $own.Contains($name)) {
+					$own.Add($name)
+				}
+			}
+		}
+	}
+}
+if ($own.Count -gt 0) {
+	# Those improvements leave the generic PLOT_ROOT productions of the game (IMPROVEMENT_ALL), as mines and forts do: the
+	# search for their goal art would go through all those nodes.
+	$exclude = ($own | ForEach-Object { ',!' + $_ }) -join ''
+	$rootEvaluator = [Text.RegularExpressions.MatchEvaluator] {
+		param($p)
+		$listEvaluator = [Text.RegularExpressions.MatchEvaluator] {
+			param($m)
+			if (($m.Groups[2].Value.Split(',') | ForEach-Object { $_.Trim() }) -notcontains 'IMPROVEMENT_ALL') {
+				return $m.Value
+			}
+			return $m.Groups[1].Value + $m.Groups[2].Value + $exclude + $m.Groups[3].Value
+		}
+		return [regex]::Replace($p.Value, '(<Attribute Class="Improvement">)([^<]*)(</Attribute>)', $listEvaluator)
+	}
+	$text = [regex]::Replace($text, '(?s)<LProduction From="PLOT_ROOT"[^>]*>.*?</LProduction>', $rootEvaluator)
+	# The goals of the bonuses with fTwist (corn, silk and others) turn the whole layout of the plot by -45 degrees; they
+	# leave out those improvements, which place their art along the edges of the plot.
+	$twistEvaluator = [Text.RegularExpressions.MatchEvaluator] {
+		param($m)
+		if ($m.Value -notmatch 'fTwist:') {
+			return $m.Value
+		}
+		if ($m.Value -match 'Class="Improvement"') {
+			# A list with IMPROVEMENT_ALL leaves them out too; a list that names the improvements does not have them
+			return [regex]::Replace($m.Value, '(<Attribute Class="Improvement">[^<]*IMPROVEMENT_ALL[^<]*)(</Attribute>)', '$1' + $exclude + '$2')
+		}
+		$list = 'NO_IMPROVEMENT,IMPROVEMENT_ALL' + $exclude
+		return $m.Groups[1].Value + "`r`n" + $m.Groups[2].Value + '<Attribute Class="Improvement">' + $list + "</Attribute>`r`n" + $m.Groups[2].Value + $m.Groups[3].Value
+	}
+	$text = [regex]::Replace($text, '(?s)(<ArtRef Name="goal:BONUS_\w+">)\r\n([ \t]*)(<.*?</ArtRef>)', $twistEvaluator)
+}
+if ($extras -ne '') {
+	$text = $text.Replace('</LSystemInfos>', $extras + '</LSystemInfos>')
+}
+# With the environment variable LSYSTEM_LOG=1, the game writes what it builds on each plot to Logs\LSystem.log
+if ($env:LSYSTEM_LOG -eq '1') {
+	$text = $text.Replace('<Attribute Class="Scalar">bEnableLogging:0</Attribute>', '<Attribute Class="Scalar">bEnableLogging:1</Attribute>')
+	Write-Output 'make_plot_lsystem: bEnableLogging:1 (LSYSTEM_LOG=1)'
+}
+if ($used.Count -eq 0 -and $extraCount -eq 0) {
 	if (Test-Path $output) {
 		Remove-Item $output -Confirm:$false
 	}
@@ -158,5 +242,5 @@ foreach ($name in $used.Keys) {
 	$count += $added[$name].Count
 }
 $list = ($used.Keys | Sort-Object | ForEach-Object { $_.Replace('IMPROVEMENT_', '') + ': ' + (($added[$_] | ForEach-Object { $_.Replace('IMPROVEMENT_', '') }) -join ' ') }) -join '; '
-Write-Output "make_plot_lsystem: CIV4PlotLSystem.xml with $count improvements of the mod ($list)"
+Write-Output "make_plot_lsystem: CIV4PlotLSystem.xml with $count improvements of the mod ($list), $extraCount productions of $($extraFiles -join ', ')"
 exit 0

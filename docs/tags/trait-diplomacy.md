@@ -143,7 +143,9 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
   - 送れないユニットは、ボタンの「N 体中 M 体」に数えられ、元の都市に残る。理由は「非軍事ユニットは送れない」。
 - `bOpenBordersOnly`・`bMilitaryOnly` は、どれかの志向が持っていれば効く。省略したら制限なし（v1.0 の動きのまま）。
 - どれも志向の合計（`bLendLease` はどれかが持っていれば有効）。
-- AI は使わない。
+- AI（2026-12-14。`CvPlayerAI::AI_doLendLease`、ターンの始め）: 自分のチームに戦争も戦争の準備もないとき、守備に余る軍事の陸上ユニットを、1 ターンに 1 体送る。
+  - 送り先は、相互通行条約を結んでいて、戦争中で、態度が満足以上の文明（複数あれば態度の値が一番高い文明）。志向に `bOpenBordersOnly` がなくても、条約のある相手にだけ送る。
+  - 守備に余るユニット: 都市ごとに、生産コストの高いほうから `AI_neededDefenders` の数を残した残り。その中で一番高いものを送る。大将軍のユニット・開拓者の護衛・数に上限のあるユニットは送らない。艦船と航空機は送らない。
 - 大量に送って相手を財政難にすることは防いでいない（ユーザーの判断）。
 - Python: `CyPlayer.isLendLease()`・`getLendLeaseResearchPercent()`・`getLendLeaseGoldPercent()`・`getLendLeaseAttitudeChange()`・`getLendLeaseAttitudeLimit()`・`isLendLeaseOpenBordersOnly()`・`isLendLeaseMilitaryOnly()`・`canLendLeaseTo(ePlayer)`、`CommandTypes.COMMAND_LEND_LEASE`。`CvTraitInfo` にも同じ名前の getter。
 - 説明文 `TXT_KEY_TRAIT_LEND_LEASE`・`_RESEARCH_PERCENT`・`_GOLD_PERCENT`・`_ATTITUDE`・`_OPEN_BORDERS_ONLY`・`_MILITARY_ONLY`。断る理由 `TXT_KEY_LEND_LEASE_DENIAL_OPEN_BORDERS`・`_NOT_MILITARY`。
