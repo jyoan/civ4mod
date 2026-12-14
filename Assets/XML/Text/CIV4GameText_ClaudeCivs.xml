@@ -1498,12 +1498,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PAX_TOKUGAWA_WAR</Tag>
-		<English>Pax Tokugawa (at war)</English>
-		<French>Pax Tokugawa (at war)</French>
-		<German>Pax Tokugawa (at war)</German>
-		<Italian>Pax Tokugawa (at war)</Italian>
-		<Spanish>Pax Tokugawa (at war)</Spanish>
-		<Japanese>&#22825;&#19979;&#27888;&#24179;&#65288;&#25126;&#26178;&#65289;</Japanese>
+		<English>Edicts of Dhamma (at war)</English>
+		<French>Edicts of Dhamma (at war)</French>
+		<German>Edicts of Dhamma (at war)</German>
+		<Italian>Edicts of Dhamma (at war)</Italian>
+		<Spanish>Edicts of Dhamma (at war)</Spanish>
+		<Japanese>&#12480;&#12523;&#12510;&#12398;&#21189;&#20196;&#65288;&#25126;&#26178;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PAX_TOKUGAWA_WAR_SHORT</Tag>
@@ -1525,12 +1525,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PAX_TOKUGAWA_PEACE</Tag>
-		<English>Pax Tokugawa (at peace)</English>
-		<French>Pax Tokugawa (at peace)</French>
-		<German>Pax Tokugawa (at peace)</German>
-		<Italian>Pax Tokugawa (at peace)</Italian>
-		<Spanish>Pax Tokugawa (at peace)</Spanish>
-		<Japanese>&#22825;&#19979;&#27888;&#24179;&#65288;&#24179;&#26178;&#65289;</Japanese>
+		<English>Rule of Dhamma</English>
+		<French>Rule of Dhamma</French>
+		<German>Rule of Dhamma</German>
+		<Italian>Rule of Dhamma</Italian>
+		<Spanish>Rule of Dhamma</Spanish>
+		<Japanese>&#12480;&#12523;&#12510;&#12398;&#27835;&#19990;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PAX_TOKUGAWA_PEACE_SHORT</Tag>
