@@ -342,6 +342,7 @@
 	<ElementType name="bWorldWondersOnly" content="textOnly" dt:type="boolean"/>
 	<!-- Trait tags: Basic -->
 	<ElementType name="Help" content="textOnly"/>
+	<ElementType name="bGraphicalOnly" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bBasicTrait" content="textOnly" dt:type="boolean"/>
 	<!-- Trait tags: Happiness and health -->
 	<ElementType name="iLargestCityHappiness" content="textOnly" dt:type="int"/>
@@ -1605,6 +1606,7 @@
 		<element type="Description"/>
 		<element type="ShortDescription"/>
 		<element type="Help" minOccurs="0"/>
+		<element type="bGraphicalOnly" minOccurs="0"/>
 		<element type="bBasicTrait" minOccurs="0"/>
 		<!-- Happiness and health -->
 		<element type="iHealth" minOccurs="0"/>
