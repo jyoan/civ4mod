@@ -1,6 +1,6 @@
 # Civilizations and leaders
 
-Trait Workshop: Civilizations gives each of the 34 civilizations of BtS one **civilization trait**, and each of the 52 leaders one **unique trait**. A leader has the two traits of BtS (the basic traits, with the effects of BtS) and the unique trait. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
+Trait Workshop: Civilizations adds **4 new civilizations** (Vatican, Huns, Hawaii and the Vandals) and 9 leaders to the 34 civilizations of BtS, and gives each of the 38 civilizations one **civilization trait** and each of the 61 leaders a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait (Hannibal has two unique traits). This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
 
 - The help texts in the game (the screen where you choose the civilization and the leader, the Civilopedia, the text of the flag) have the exact numbers. Here are only the main points. The numbers may change with balance updates.
 - The game options No Civilization Traits and No Leader Traits turn off the civilization traits or the unique traits of the leaders (`misc.md`).
@@ -17,12 +17,16 @@ Trait Workshop: Civilizations gives each of the 34 civilizations of BtS one **ci
 - In short: a defender whose militia appears the moment war is declared. Together with the Declaration of Independence, it is also strong against the old Mother Country.
 
 **Roosevelt** (Industrious, Organized): **Arsenal of Democracy** (`TRAIT_ARSENAL_OF_DEMOCRACY`)
-- Effect: the action "Lend-Lease" sends a unit in one of your cities to the capital of a civilization you are at peace with. You get 50% of its production cost as research and 25% as gold, and the attitude of the receiver goes up.
+- Effect: the action "Lend-Lease" sends a military unit in one of your cities to the capital of a civilization with Open Borders (teammates and your vassals need none). You get 50% of its production cost as research and 25% as gold, and the attitude of the receiver goes up.
 - In short: export your weapons without fighting, a diplomatic tool found nowhere else. Industrial power becomes research and friendship.
 
 **Lincoln** (Philosophical, Charismatic): **Emancipation** (`TRAIT_EMANCIPATION`)
 - Effect: with Liberalism, +1 free specialist in all cities. Changing to the civic Emancipation causes no anarchy.
 - In short: Liberalism in the middle of the game is the turning point. The switch to a specialist economy needs no anarchy.
+
+**Kennedy** (Charismatic, Maritime): **New Frontier** (`TRAIT_NEW_FRONTIER`)
+- Effect: technologies that no civilization you have met has yet cost 15% less research. +50% production of spaceship parts, 25% fewer turns until arrival, and +10 success rate.
+- In short: the leader who studies the unknown cheaply. From the race for first technologies to the space race, aim where nobody has gone.
 
 ## Arabia
 
@@ -33,6 +37,10 @@ Trait Workshop: Civilizations gives each of the 34 civilizations of BtS one **ci
 **Saladin** (Protective, Spiritual): **Coexistence** (`TRAIT_COEXISTENCE`)
 - Effect: a city you conquer loses no population, keeps its buildings more often (+50%), gets your state religion, and gets a temple.
 - In short: a tolerant conqueror who can use a captured city at once. Much less cleanup after a conquest than for anyone else.
+
+**Harun al-Rashid** (Maritime, Creative): **One Thousand and One Nights** (`TRAIT_THOUSAND_AND_ONE_NIGHTS`)
+- Effect: random events happen 150% more often, and bad events are less likely (barbarian uprisings are not stopped). Building the unique building One Thousand and One Nights (replaces the National Epic) gives the trait Scheherazade: events happen another +150% more often, and any event can be made a dream so that nothing happens. Once it is built, the unique event chains of Aladdin, Sindbad, Ali Baba and the Fisherman and the Genie begin one by one, and when all four are over comes the thousand and first night.
+- In short: a caliph whom stories find one after another. After the book is built, the choices read like a series of tales.
 
 ## Aztec
 
@@ -73,6 +81,10 @@ Trait Workshop: Civilizations gives each of the 34 civilizations of BtS one **ci
 **Hannibal** (Financial, Charismatic): **Crossing the Alps** (`TRAIT_ALPS`)
 - Effect: land units can enter peaks (20% damage for ending a turn there). +50% strength when attacking from a peak. +10 healing in enemy territory.
 - In short: the "walls" of the map become roads. A surprise attack across the mountains is something nobody else can do.
+
+**Hannibal**'s second unique trait: **Italian Campaign** (`TRAIT_ITALIAN_CAMPAIGN`)
+- Effect: +1 experience from combat outside your territory. Archery, mounted and melee units can upgrade anywhere, at 25% lower cost. Upgrading keeps their moves, works without moves, and does not cut their experience.
+- In short: a general who renews his army in enemy land. The expedition becomes an army of the next era without going home.
 
 ## Celtia
 
@@ -200,6 +212,10 @@ Trait Workshop: Civilizations gives each of the 34 civilizations of BtS one **ci
 - Effect: paladins (12 names) are born in place of great generals. They start with 30 experience, the Great General promotion and Valor (experience every turn), and can upgrade for free to any land military unit, keeping their name and experience.
 - In short: great people who fight on the front line as heroes. Named knights keep fighting through the eras.
 
+**Frederick II** (Philosophical, Maritime): **Stupor Mundi** (`TRAIT_STUPOR_MUNDI`)
+- Effect: you can research technologies up to one era ahead of your present era without their prerequisites.
+- In short: an emperor who reaches ahead out of order. Each technology of the next era carries him further still.
+
 ## Inca
 
 **Civilization trait: People of the Andes** (`TRAIT_ANDES`)
@@ -209,6 +225,10 @@ Trait Workshop: Civilizations gives each of the 34 civilizations of BtS one **ci
 **Huayna Capac** (Industrious, Financial): **Qhapaq Nan** (`TRAIT_QHAPAQ_NAN`)
 - Effect: hills and peaks join the trade network. Hills that become your territory get a road. Land units can pass the peaks of your territory. Land non-combat units get Guerrilla II.
 - In short: an emperor who joins the country by mountain roads. With People of the Andes, the mountains become the backbone of the state.
+
+**Pachacuti** (Organized, Protective): **Tawantinsuyu** (`TRAIT_TAWANTINSUYU`)
+- Effect: workers build 50% faster, captured cities stay in revolt 50% shorter, and each founded city gets a worker. Unique improvements: Andenes (terraces on irrigable hill tiles, with food that grows with adjacent peaks) and Tunnel (with two or more entrances on a mountain range, land units can pass through it, and the trade network connects).
+- In short: a founder who turns mountains into fields and roads. With the peak yields of People of the Andes, the mountain ranges themselves become the country.
 
 ## India
 
@@ -233,6 +253,10 @@ Trait Workshop: Civilizations gives each of the 34 civilizations of BtS one **ci
 **Tokugawa** (Protective, Aggressive): **Sakoku** (`TRAIT_SAKOKU`)
 - Effect: the unique civic Sakoku replaces Mercantilism. Besides the effects of Mercantilism, units of other civilizations cannot enter your territory even with open borders, and your territory turns back to unexplored on the maps of others when they cannot see it.
 - In short: a shogun who closes the country and makes it strong inside. Others cannot see your country and seldom choose it as a target.
+
+**Hideyoshi** (Charismatic, Creative): **Tenkabito** (`TRAIT_TENKABITO`)
+- Effect: melee and gunpowder units build roads and the unique improvement Overnight Castle as fast as workers. The castle replaces the fort, can also be built in enemy territory, and gives your units on it defense and healing. When a war begins (whoever declares it), Great Return March gives land units +1 moves for 5 turns.
+- In short: build castles and roads on the battlefield, and race back the moment war begins. A leader who remakes the ground, attacking or defending.
 
 ## Khmer
 
@@ -401,7 +425,7 @@ Trait Workshop: Civilizations gives each of the 34 civilizations of BtS one **ci
 ## Vikings
 
 **Civilization trait: Longship** (`TRAIT_LONGSHIP`)
-- Effect: work boats, galleys, triremes, caravels, galleons and privateers can sail up rivers and attack land units on river tiles. Land units use no extra moves to embark and disembark. Starts near rivers.
+- Effect: work boats, galleys, triremes, caravels, galleons and privateers can sail up rivers and attack land units on river tiles. Land units use no extra moves to embark and disembark. Units aboard a ship that is lost wash ashore nearby or in a city (except when it sinks in the ocean). Starts near rivers.
 - In short: raiding inland up the rivers. Mobility with no border between sea and land.
 
 **Ragnar** (Financial, Aggressive): **Raiding** (`TRAIT_RAIDING`)
@@ -417,3 +441,53 @@ Trait Workshop: Civilizations gives each of the 34 civilizations of BtS one **ci
 **Shaka** (Aggressive, Expansive): **Horns of the Buffalo** (`TRAIT_BULL_HORNS`)
 - Effect: land combat units get +1% strength for each friendly unit beside the enemy they attack, and +2% for each one behind it (up to 10 units on a tile).
 - In short: a king who surrounds and strikes. Where the troops stand becomes strength, a way of fighting found nowhere else.
+
+## Vatican (new civilization)
+
+- Unique building: **Vatican** (replaces the Apostolic Palace; needs no technology)
+
+**Civilization trait: Holy See** (`TRAIT_HOLY_SEE`)
+- Effect: the same as the game option One City Challenge (for the AI too). Founds Christianity in the first city. City radius +2 and culture range +2. The happiness and health of the same resource count up to twice. No limit of national wonders.
+- In short: a country of a single city. With a wide city area and stacked resources, make that one city as great as you can.
+
+**Innocent III** (Industrious, Philosophical): **Plenitude of Power** (`TRAIT_PLENITUDO_POTESTATIS`)
+- Effect: always the Pope in the resolutions of the Apostolic Palace, with extra votes (20% of all votes) and half the time between resolutions. Can excommunicate civilizations of the same state religion toward which the attitude is Annoyed or worse (anarchy, unhappiness, the hostility of others, the end of deals). Can call a crusade that makes the other members declare war on a heathen (the Pope does not join).
+- In short: a pope who holds the resolutions of the faith. With only one city, he fights by moving other nations.
+
+## Huns (new civilization)
+
+- Unique units: **Hunnic Horse Archer** (replaces the horse archer) and **Hunnic Heavy Cavalry** (replaces the knight). The same strength, and they can hide their nationality
+
+**Civilization trait: Great Migration** (`TRAIT_GREAT_MIGRATION`)
+- Effect: at most 3 cities. Projects move a city to the adjacent tile (8 directions). Twelve improvements such as farms, mines and pastures are unique, with +1 of their main yield. When citizens have worked one for 10 turns, the city absorbs its resource and the land wears out (grassland to plains to desert and so on). No cottages, workshops, windmills, watermills or forest preserves.
+- In short: a people who eat the land and move on. Moving and plundering form one cycle, so the game plays nothing like a settled civilization.
+
+**Attila** (Aggressive, Charismatic): **Scourge of God** (`TRAIT_SCOURGE_OF_GOD`)
+- Effect: +5% strength for each resource you can use (at most +50%). Mounted units count horses, ivory and iron; melee units copper and iron; armored units and helicopters oil and aluminum.
+- In short: looted resources become the strength of the army. The more you gather by raiding and moving, the stronger you are.
+
+## Hawaii (new civilization)
+
+- Unique unit: **Double-Hulled Canoe** (replaces the galley; can enter the ocean)
+- Unique building: **Fishpond** (replaces the lighthouse; +2 food for each kind of developed fish, crab or clam in the city area)
+
+**Civilization trait: Wayfinding** (`TRAIT_WAYFINDING`)
+- Effect: you start the game on the ocean aboard double-hulled canoes. Discovering water tiles gives +1 research for every 2 tiles and +1 gold and +1 espionage for every 4 (they build up even while you have no city). Espionage from before the first contact is kept too. +1 food on ocean tiles, and trade routes connect across the ocean.
+- In short: the only civilization that starts at sea. Choose your first landfall, and exploration itself becomes research and gold.
+
+**Kamehameha I** (Maritime, Expansive): **Law of the Splintered Paddle** (`TRAIT_SPLINTERED_PADDLE`)
+- Effect: enemies cannot pillage in your territory (nor can ships destroy your fishing boats). Cities overseas cost 50% less maintenance and get +1 happiness.
+- In short: a king who protects his islands by law. Cities on far islands are light to keep and cannot be plundered.
+
+## Vandals (new civilization)
+
+- Unique unit: **Vandal Fleet** (replaces the galley; carries 4 units)
+- Unique building: **Warrior Allotment** (replaces the granary; +1 free unit of upkeep)
+
+**Civilization trait: Lord of the Barbarians** (`TRAIT_BARBARIAN_OVERLORD`)
+- Effect: turns on the game option Raging Barbarians. A permanent alliance with the barbarians, and their vision is shared. Captured cities can be handed to them, and their city screens can be viewed. Barbarian units that enter your territory become yours, and barbarians with nothing to attack gather at your nearby cities. You heal in barbarian lands and cities as at home, they get your military technologies, you trade with their cities and use the resources of their lands. +3 gold each turn for every barbarian city.
+- In short: a kingdom that commands the barbarians. What threatens others is here reinforcement and income.
+
+**Gaiseric** (Aggressive, Maritime): **Sack of Rome** (`TRAIT_SACK_OF_ROME`)
+- Effect: +100% gold from conquering cities and from pillage. Unit upkeep and unit supply costs -50%.
+- In short: a king who lives by plunder. Keep the army cheap and pay for war from the cities and lands of the enemy.
