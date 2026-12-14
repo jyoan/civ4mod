@@ -4,6 +4,8 @@
 # of the pastures and other ground details only for the improvements named in those lists, and finds the main art of the
 # improvement (the farm house and the size of its fields, the mine on the hill) by the goal with the name of the improvement,
 # so a unique farm would show neither the fields nor the house in its place.
+# An improvement with an art define of its own (for another button) still counts when its model has the file name of a base
+# game improvement's; a model in another folder (a changed copy) also takes the place of the base model in its goals.
 # It also adds the entries of each tools\plot_lsystem*.xml (nodes and productions of the mod, such as the walls on the edges
 # of a plot, written by tools\make_wall_lsystem.py) before </LSystemInfos>, unless the file names an improvement that the
 # mod does not have (a package without test data), and takes the improvements of their PLOT_ROOT productions out of the generic PLOT_ROOT productions (IMPROVEMENT_ALL) and
@@ -59,8 +61,24 @@ function Read-ImprovementArt([string]$path) {
 	return $art
 }
 
+# ArtDefineTag -> the <NIF> and <KFM> of a CIV4ArtDefines_Improvement.xml
+function Read-ImprovementModel([string]$path) {
+	$model = @{}
+	$text = $latin1.GetString([IO.File]::ReadAllBytes($path))
+	foreach ($m in [regex]::Matches($text, '(?s)<ImprovementArtInfo>.*?</ImprovementArtInfo>')) {
+		$type = [regex]::Match($m.Value, '<Type>\s*(\w+)\s*</Type>')
+		$nif = [regex]::Match($m.Value, '<NIF>\s*([^<\s][^<]*?)\s*</NIF>')
+		$kfm = [regex]::Match($m.Value, '<KFM>\s*([^<\s][^<]*?)\s*</KFM>')
+		if ($type.Success -and $nif.Success) {
+			$model[$type.Groups[1].Value] = @{ Nif = $nif.Groups[1].Value; Kfm = $kfm.Groups[1].Value }
+		}
+	}
+	return $model
+}
+
 $relLSystem = 'XML\Buildings\CIV4PlotLSystem.xml'
 $relImprovements = 'XML\Terrain\CIV4ImprovementInfos.xml'
+$relArt = 'XML\Art\CIV4ArtDefines_Improvement.xml'
 $baseLSystem = Find-BaseFile $relLSystem
 $baseImprovements = Find-BaseFile $relImprovements
 if ($baseLSystem -eq $null -or $baseImprovements -eq $null) {
@@ -72,20 +90,37 @@ $output = Join-Path $Assets $relLSystem
 # Base game improvement -> the improvements of the mod with its art
 $baseArt = Read-ImprovementArt $baseImprovements
 $added = @{}
+# Improvement of the mod -> its own model, which replaces the one of the base game in its goals
+$ownModel = @{}
 $modImprovements = Join-Path $Assets $relImprovements
 if (Test-Path $modImprovements) {
 	$modArt = Read-ImprovementArt $modImprovements
+	# The mod's art defines replace the file of the base game, so they have the base game's entries too
+	$artPath = Join-Path $Assets $relArt
+	if (-not (Test-Path $artPath)) {
+		$artPath = Find-BaseFile $relArt
+	}
+	$model = Read-ImprovementModel $artPath
 	foreach ($type in $modArt.Keys) {
 		if ($baseArt.Contains($type)) {
 			continue
 		}
-		foreach ($baseType in $baseArt.Keys) {
-			if ($baseArt[$baseType] -eq $modArt[$type]) {
-				if (-not $added.ContainsKey($baseType)) {
-					$added[$baseType] = New-Object 'System.Collections.Generic.List[string]'
-				}
-				$added[$baseType].Add($type)
+		$tag = $modArt[$type]
+		$same = @($baseArt.Keys | Where-Object { $baseArt[$_] -eq $tag })
+		if ($same.Count -eq 0 -and $model.ContainsKey($tag)) {
+			# An art define of its own (another button or a changed copy of the model): the base game improvements whose
+			# model has the same file name
+			$leaf = Split-Path -Leaf $model[$tag].Nif
+			$same = @($baseArt.Keys | Where-Object { $model.ContainsKey($baseArt[$_]) -and (Split-Path -Leaf $model[$baseArt[$_]].Nif) -eq $leaf })
+			if ($same.Count -gt 0 -and $model[$tag].Nif -ne $model[$baseArt[$same[0]]].Nif) {
+				$ownModel[$type] = $model[$tag]
 			}
+		}
+		foreach ($baseType in $same) {
+			if (-not $added.ContainsKey($baseType)) {
+				$added[$baseType] = New-Object 'System.Collections.Generic.List[string]'
+			}
+			$added[$baseType].Add($type)
 		}
 	}
 }
@@ -129,7 +164,13 @@ $goalEvaluator = [Text.RegularExpressions.MatchEvaluator] {
 	if ($added.ContainsKey($name)) {
 		$used[$name] = 1
 		foreach ($type in $added[$name]) {
-			$result += $m.Value.Replace('<ArtRef Name="goal:' + $name + '">', '<ArtRef Name="goal:' + $type + '">')
+			$copy = $m.Value.Replace('<ArtRef Name="goal:' + $name + '">', '<ArtRef Name="goal:' + $type + '">')
+			if ($ownModel.ContainsKey($type)) {
+				# The same model in every era
+				$copy = [regex]::Replace($copy, '>NIF:[^<]*<', '>NIF:' + $ownModel[$type].Nif + '<')
+				$copy = [regex]::Replace($copy, '>KFM:[^<]*<', '>KFM:' + $ownModel[$type].Kfm + '<')
+			}
+			$result += $copy
 		}
 	}
 	return $result
