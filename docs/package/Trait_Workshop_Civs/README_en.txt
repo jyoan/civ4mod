@@ -1,7 +1,7 @@
 Trait Workshop: Civilizations
 A mod for Civilization IV: Beyond the Sword 3.19
 
-Version: 1.0
+Version: 2.0
 Author: jyoan
 Contact: https://forums.civfanatics.com/members/jyoan.292259/ (account on civfanatics)
 
@@ -101,6 +101,9 @@ This does not apply to the parts made by others:
   other contributors).
 - The files of the game that are copied into the mod belong to Firaxis Games
   and 2K Games.
+- The 3D models from other mods (the genie from Fall from Heaven 2, and the
+  models of CivGoldEmpires that the double canoe and the Vandal fleet are made
+  from) belong to their authors.
 
 
 7. Credits
@@ -110,7 +113,11 @@ This does not apply to the parts made by others:
 - jdog5000, denev and the contributors: the Unofficial 3.19 Patch.
 - denev: the rules of Multiple Production come from the Multiple Production
   Mod.
-- Kael and the team of Fall from Heaven 2: the spell system, and the names of
-  several tags (the effects of resources, improvements and promotions).
+- Kael and the team of Fall from Heaven 2: the spell system, the names of
+  several tags (the effects of resources, improvements and promotions), and the
+  3D model of the genie (their Djinn).
+- ex, the author of CivGoldEmpires, and the authors of the models that mod
+  collects: the models that the 3D of the double canoe and of the Vandal fleet
+  are made from.
 - The team of Caveman2Cosmos: the names of several tags.
 - Most of the new buttons and other images were made with OpenAI Codex.

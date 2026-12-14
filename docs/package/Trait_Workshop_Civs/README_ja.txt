@@ -1,7 +1,7 @@
 ﻿Trait Workshop: Civilizations（トレイトワークショップ：シヴィライゼーションズ）
 Civilization IV: Beyond the Sword 日本語版（3.19）用 Mod
 
-バージョン: 1.0
+バージョン: 2.0
 作者: jyoan
 連絡先: https://forums.civfanatics.com/members/jyoan.292259/（civfanatics のアカウント）
 
@@ -98,6 +98,8 @@ Trait Workshop: Civilizations のクレジットを書いてください。
   のものです。
 - Mod にコピーしたゲーム本体のファイルは、Firaxis Games・2K Games・
   サイバーフロントのものです。
+- ほかの Mod の 3D モデル（魔神は Fall from Heaven 2、双胴カヌーと
+  ヴァンダル船団の元は CivGoldEmpires）は、それぞれの作者のものです。
 
 
 7. クレジット
@@ -108,6 +110,8 @@ Trait Workshop: Civilizations のクレジットを書いてください。
 - denev 氏: マルチプルプロダクションのルールは Multiple Production Mod の
   ものです。
 - Kael 氏と Fall from Heaven 2 のチーム: 呪文の仕組みと、いくつかのタグの
-  名前（資源・施設・昇進の効果）。
+  名前（資源・施設・昇進の効果）、魔神の 3D モデル（Djinn）。
+- ex 氏の CivGoldEmpires と、そこに収められたモデルの作者の方々: 双胴カヌー
+  とヴァンダル船団の 3D モデルの元になったモデル。
 - Caveman2Cosmos のチーム: いくつかのタグの名前。
 - 新しいボタンなどの画像の多くは、OpenAI Codex で作成しました。
