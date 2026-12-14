@@ -502,5 +502,61 @@
 			<NoShaderNIF>art/LeaderHeads/Innocent/HisHoliness.nif</NoShaderNIF>
 			<BackgroundKFM>art/LeaderHeads/Innocent/HisHoliness.kfm</BackgroundKFM>
 		</LeaderheadArtInfo>
+		<LeaderheadArtInfo>
+			<Type>ART_DEF_LEADER_KAMEHAMEHA</Type>
+			<Button>Art/Interface/Buttons/LeaderHeads/LEADER_KAMEHAMEHA.dds</Button>
+			<NIF>art/LeaderHeads/Kamehameha/HisHoliness.nif</NIF>
+			<KFM>art/LeaderHeads/Kamehameha/HisHoliness.kfm</KFM>
+			<NoShaderNIF>art/LeaderHeads/Kamehameha/HisHoliness.nif</NoShaderNIF>
+			<BackgroundKFM>art/LeaderHeads/Kamehameha/HisHoliness.kfm</BackgroundKFM>
+		</LeaderheadArtInfo>
+		<LeaderheadArtInfo>
+			<Type>ART_DEF_LEADER_HIDEYOSHI</Type>
+			<Button>Art/Interface/Buttons/LeaderHeads/LEADER_HIDEYOSHI.dds</Button>
+			<NIF>art/LeaderHeads/Hideyoshi/HisHoliness.nif</NIF>
+			<KFM>art/LeaderHeads/Hideyoshi/HisHoliness.kfm</KFM>
+			<NoShaderNIF>art/LeaderHeads/Hideyoshi/HisHoliness.nif</NoShaderNIF>
+			<BackgroundKFM>art/LeaderHeads/Hideyoshi/HisHoliness.kfm</BackgroundKFM>
+		</LeaderheadArtInfo>
+		<LeaderheadArtInfo>
+			<Type>ART_DEF_LEADER_PACHACUTI</Type>
+			<Button>Art/Interface/Buttons/LeaderHeads/LEADER_PACHACUTI.dds</Button>
+			<NIF>art/LeaderHeads/Pachacuti/HisHoliness.nif</NIF>
+			<KFM>art/LeaderHeads/Pachacuti/HisHoliness.kfm</KFM>
+			<NoShaderNIF>art/LeaderHeads/Pachacuti/HisHoliness.nif</NoShaderNIF>
+			<BackgroundKFM>art/LeaderHeads/Pachacuti/HisHoliness.kfm</BackgroundKFM>
+		</LeaderheadArtInfo>
+		<LeaderheadArtInfo>
+			<Type>ART_DEF_LEADER_GAISERIC</Type>
+			<Button>Art/Interface/Buttons/LeaderHeads/LEADER_GAISERIC.dds</Button>
+			<NIF>art/LeaderHeads/Gaiseric/HisHoliness.nif</NIF>
+			<KFM>art/LeaderHeads/Gaiseric/HisHoliness.kfm</KFM>
+			<NoShaderNIF>art/LeaderHeads/Gaiseric/HisHoliness.nif</NoShaderNIF>
+			<BackgroundKFM>art/LeaderHeads/Gaiseric/HisHoliness.kfm</BackgroundKFM>
+		</LeaderheadArtInfo>
+		<LeaderheadArtInfo>
+			<Type>ART_DEF_LEADER_HARUN</Type>
+			<Button>Art/Interface/Buttons/LeaderHeads/LEADER_HARUN.dds</Button>
+			<NIF>art/LeaderHeads/Harun/HisHoliness.nif</NIF>
+			<KFM>art/LeaderHeads/Harun/HisHoliness.kfm</KFM>
+			<NoShaderNIF>art/LeaderHeads/Harun/HisHoliness.nif</NoShaderNIF>
+			<BackgroundKFM>art/LeaderHeads/Harun/HisHoliness.kfm</BackgroundKFM>
+		</LeaderheadArtInfo>
+		<LeaderheadArtInfo>
+			<Type>ART_DEF_LEADER_KENNEDY</Type>
+			<Button>Art/Interface/Buttons/LeaderHeads/LEADER_KENNEDY.dds</Button>
+			<NIF>art/LeaderHeads/Kennedy/HisHoliness.nif</NIF>
+			<KFM>art/LeaderHeads/Kennedy/HisHoliness.kfm</KFM>
+			<NoShaderNIF>art/LeaderHeads/Kennedy/HisHoliness.nif</NoShaderNIF>
+			<BackgroundKFM>art/LeaderHeads/Kennedy/HisHoliness.kfm</BackgroundKFM>
+		</LeaderheadArtInfo>
+		<LeaderheadArtInfo>
+			<Type>ART_DEF_LEADER_FREDERICK_II</Type>
+			<Button>Art/Interface/Buttons/LeaderHeads/LEADER_FREDERICK_II.dds</Button>
+			<NIF>art/LeaderHeads/Frederick2/HisHoliness.nif</NIF>
+			<KFM>art/LeaderHeads/Frederick2/HisHoliness.kfm</KFM>
+			<NoShaderNIF>art/LeaderHeads/Frederick2/HisHoliness.nif</NoShaderNIF>
+			<BackgroundKFM>art/LeaderHeads/Frederick2/HisHoliness.kfm</BackgroundKFM>
+		</LeaderheadArtInfo>
 	</LeaderheadArtInfos>
 </Civ4ArtDefines>

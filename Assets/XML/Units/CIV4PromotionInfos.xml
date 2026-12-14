@@ -5314,7 +5314,7 @@
 				</BuildTypes>
 				<iWorkRate>100</iWorkRate>
 			</Construction>
-			<Button>,Art/Interface/Buttons/Builds/BuildFort.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,7,9</Button>
+			<Button>Art/Interface/Buttons/Promotions/PROMOTION_CASTLE_BUILDER.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SHIPWRECK_LORE</Type>
@@ -5326,7 +5326,7 @@
 					<TerrainType>TERRAIN_OCEAN</TerrainType>
 				</DeadlyTerrains>
 			</Shipwreck>
-			<Button>,Art/Interface/Buttons/Promotions/Navigation1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,7,4</Button>
+			<Button>Art/Interface/Buttons/Promotions/PROMOTION_SHIPWRECK_LORE.dds</Button>
 		</PromotionInfo>
 	</PromotionInfos>
 </Civ4PromotionInfos>

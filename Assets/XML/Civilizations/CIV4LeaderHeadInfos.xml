@@ -37683,7 +37683,7 @@
 			<Type>LEADER_KAMEHAMEHA</Type>
 			<Description>TXT_KEY_LEADER_KAMEHAMEHA</Description>
 			<Civilopedia>TXT_KEY_LEADER_KAMEHAMEHA_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_HUAYNA_CAPAC</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_KAMEHAMEHA</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
@@ -38238,7 +38238,7 @@
 			<Type>LEADER_HIDEYOSHI</Type>
 			<Description>TXT_KEY_LEADER_HIDEYOSHI</Description>
 			<Civilopedia>TXT_KEY_LEADER_HIDEYOSHI_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_TOKUGAWA</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_HIDEYOSHI</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
@@ -38790,7 +38790,7 @@
 			<Type>LEADER_PACHACUTI</Type>
 			<Description>TXT_KEY_LEADER_PACHACUTI</Description>
 			<Civilopedia>TXT_KEY_LEADER_PACHACUTI_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_HUAYNA_CAPAC</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_PACHACUTI</ArtDefineTag>
 			<iWonderConstructRand>50</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
@@ -39347,7 +39347,7 @@
 			<Type>LEADER_GAISERIC</Type>
 			<Description>TXT_KEY_LEADER_GAISERIC</Description>
 			<Civilopedia>TXT_KEY_LEADER_GAISERIC_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_RAGNAR</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_GAISERIC</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
@@ -39904,7 +39904,7 @@
 			<Type>LEADER_HARUN</Type>
 			<Description>TXT_KEY_LEADER_HARUN</Description>
 			<Civilopedia>TXT_KEY_LEADER_HARUN_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_SALADIN</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_HARUN</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
@@ -40461,7 +40461,7 @@
 			<Type>LEADER_KENNEDY</Type>
 			<Description>TXT_KEY_LEADER_KENNEDY</Description>
 			<Civilopedia>TXT_KEY_LEADER_KENNEDY_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_FRANKLIN_ROOSEVELT</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_KENNEDY</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
@@ -41011,7 +41011,7 @@
 			<Type>LEADER_FREDERICK_II</Type>
 			<Description>TXT_KEY_LEADER_FREDERICK_II</Description>
 			<Civilopedia>TXT_KEY_LEADER_FREDERICK_II_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_CHARLEMAGNE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_FREDERICK_II</ArtDefineTag>
 			<iWonderConstructRand>25</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>

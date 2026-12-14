@@ -634,7 +634,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 固有建物「養魚池」: 灯台の代わり。都市圏で開発した魚・蟹・貝の種類ごとに食料 +2
 - 共通の仕様（諜報の蓄積・都市がない間の基礎研究）は変えない
 - 承知しておくこと: 大陸が 1 つの地図では海外の都市がほとんどできず、「砕けた櫂の法」は略奪の禁止だけになりやすい。最初から外洋に出られるので、世界一周を取りやすい（スペインの黄金期と競合する）。家康の鎖国の領土は毎ターン未探索に戻るので、その海では繰り返し報酬を得る（ポルトガルと同じ）。探検の報酬はゲーム速度で変わらないので、迅速では相対的に強く、マラソンでは弱い（これもポルトガルと同じ）
-- 画像は仮のもの。Codex に頼む（`docs/graphics-list.md` の J）
+- 画像は接続済み（2026-12-14。`docs/graphics-list.md` の J）
 
 #### 日本の豊臣秀吉（2026-12-10 に決定。新しい指導者。数値は仮）
 
@@ -647,7 +647,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 昇進は生成のときに付き、アップグレードしても残る
 - AI: 敵の都市の隣で、すぐに攻め落とせないときに築城する。平時は手の空いた 1 体のユニットが道路を敷く
 - 志向の名前を「中国大返し」にしなかったのは、文明の中国と紛らわしいため
-- 画像は仮のもの。Codex に頼む（`docs/graphics-list.md` の K）
+- 画像は接続済み（2026-12-14。`docs/graphics-list.md` の K）
 
 #### インカのパチャクティ（2026-12-10 に決定。新しい指導者。数値は仮）
 
@@ -656,7 +656,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - **アンデネス**（固有の施設。2026-12-11）: 丘陵で、灌漑できるタイルにだけ作れる（隣の農場からの灌漑の連鎖でも可。ユーザーが受け入れた妥協）。食料は農場と同じ（灌漑で +1、生物学で +1）で、灌漑を運ぶ。隣接する山岳 1 つにつき食料 +1。隣接する山岳のタイルにも食料 +1（インカの「アンデスの民」で山岳を働かせられる）。農場はそのまま作れる（農場は丘陵に作れないので、丘陵の食料の施設になる）。社会制度・志向の農場への効果も受ける
 - **トンネル**（固有の施設。2026-12-11）: 山岳に作る入口。1 つの山脈（つながった山岳）に入口が 2 つ以上あると、陸上ユニットは山脈の中を移動力を使わずに通り抜けられる（中では止まれず、出入りは入口だけ）。山脈は交易網をつなぐ。ほかの文明も使え、戦争中の相手の領土の山岳は、敵の道路を使えるユニット（特別奇襲）だけ。前提技術は石工術、作業量 1000（鉱山と同じ）
 - 人間のプレイヤーは、労働者のいるタイルの隣の山岳を選んで入口を作る（`bFromAdjacentPlot`。人間の労働者は山岳に入らない）。AI の労働者は山岳に入って作る。AI の労働者は、入口が 2 つ未満の自国の山脈に、なるべく離れた 2 か所の入口を作る（`AI_tunnelTerritory`）
-- 画像は仮のもの（絵はワイナ・カパック）
+- 画像は接続済み（2026-12-14。`docs/graphics-list.md` の L）
 
 #### ヴァンダル（2026-12-12 に決定。新しい文明。数値は仮）
 
@@ -672,7 +672,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 固有建造物「戦士分与地」: 穀物庫の代わり。ユニット費の無料枠 +1（建てた都市の数だけ増える）
 - 視界の中の蛮族の出現（`Barbarian/bSpawnInSight`）は付けない（一度付けて試したが強すぎた。2026-12-12、ユーザー）
 - 承知しておくこと: 本体の蛮族は、マスケット兵・長槍兵・弩兵・騎士・カタパルトなどを作れない。軍事技術を渡しても、蛮族の軍はその分だけ弱いまま
-- 画像は仮のもの（旗は `FlagDECAL_NewEarth.dds`、ボタンは小文明、指導者の絵はラグナル）。`docs/graphics-list.md` の N
+- 画像は接続済み（2026-12-14。`docs/graphics-list.md` の N）
 
 #### アラブのハールーン・アッ＝ラシード（2026-12-12 に決定。新しい指導者。数値は仮）
 
@@ -686,14 +686,14 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
   - 選ぶと、物語の一節を 4 つのうちからランダムに小さな画面で出す（眠れる者の目覚め、夜明けで話を止めるシェラザード、扉の銘「自分にかかわりのないことを口にする者は…」、お忍びのカリフとジャアファル）。文言は既訳を写さず、自分の言葉で書いた
   - AI は、いちばん良い選択肢でも評価がマイナスのイベントを無視する
 - 承知しておくこと: 千夜一夜物語のある都市を取引や文化の寝返りで渡すと（占領では国家遺産は壊れる）、受け取った側がシェラザード志向を得る（固有建造物の効果がそのまま移るのと同じ）
-- 画像は仮のもの（指導者の絵はサラディン、建物は民族叙事詩）。`docs/graphics-list.md` の O
+- 画像は接続済み（2026-12-14。`docs/graphics-list.md` の O）
 - 固有の連続イベント（アラジン、シンドバッド、アリ・ババ、漁師と魔神、千一夜目）（2026-12-12 に採用）。案と決定は `docs/v2-ideas.md` の「ハールーンの固有イベント」
   - 2026-12-13 の決定: 物語は千夜一夜物語を建てた後に始まる。シェラザードは 1 つずつ語る: ほかの物語の途中では始まらず、前の物語の終わりから 5 ターン（ゲームの速度で伸びる）空ける。順番は条件がそろった順（同じターンならアラジン、シンドバッド、アリ・ババ、漁師と魔神の順）。仕組みは各物語の 1 段目のトリガーの `PythonCanDo` の `canStartStory`（`CvRandomEventInterface.py` の civ-design の欄。本の有無もここで見る）。アラジンとアリ・ババの技術の条件はなくし、本のある都市で始まり、2 段目からは同じ都市で続く（つなぎを都市の効果にしてトリガーの `bPrereqEventPlot`）。本の都市を失っても、始まった物語は続く
   - アラジンの三つの願い（2026-12-12 に作り、2026-12-13 にユーザーが確認）: 本のある都市で起きる（確認のときは君主制で首都）。願いは「ご馳走」（人口）・「宝石の行列」（金 60）・「一夜の宮殿」（文化 50 と幸福 +1）。5 ターンごとに次の段が来て、前の段で選んだ願いは灰色。値は 2 段目 ×2、3 段目 ×3。「夢にする」は出ない
   - シンドバッドの七つの航海（2026-12-13 に作り、ユーザーが確認）: 船（作業船以外）を持つと起き、経験値のいちばん多い船が航海に出る。「財宝を積んで帰る」（金 20×n、船の経験値 +2。5 ターン後に次の航海）か「二度と海には出ない」と誓う（金 40×n。ここで終わり）。第 7 航海は誓うだけ。航海に出た船の名前は「シンドバッドの船」になる。船がないと次の航海は船ができるまで待つ
   - アリ・ババと四十人の盗賊（2026-12-13 に作り、ユーザーが確認）: 本のある都市で起きる（確認のときは通貨で首都）。1 段目「少しだけ持ち出す」（金 50。終わり）/「三頭のロバに積めるだけ」（金 150）。5 ターン後の 2 段目「洞窟の秘密を兄に教える」/「秘密を守る」（その都市の幸福 -1。終わり）。5 ターン後の 3 段目「油壺に煮えた油」（偉大なスパイ 1 人、盗賊 = 蛮族の剣士 3 体が都市から 2 タイル以内に現れる）/「戸口すべてに同じ印」（盗賊 1 体）
   - 漁師と魔神（2026-12-13 に作り、ユーザーが確認）: 自国の漁船のあるタイルで起き（`bShowPlot`）、いちばん近い自分の都市で続く。1 段目「壺を開ける」/「海に戻す」（終わり）。次のターンの 2 段目「小さな壺に入っていたとは信じられないと言う」/「命乞い」（蛮族の魔神がその都市から 2 タイル以内に現れる。終わり）。次のターンの 3 段目「誓わせて出す――四色の魚」（金 120、その都市の文化 60）/「誓わせて出す――しもべにする」（魔神のユニット）/「海に沈める」（何もなし）
-  - 新しいユニット「魔神」（`UNIT_GENIE`）: 生産できない。剣士を元に、戦闘力 8、移動 2、山を越えられる、近接、維持費なし、アップグレードなし。見た目は仮にバーサーカーを 1.4 倍の大きさで流用（`ART_DEF_UNIT_GENIE`）
+  - 新しいユニット「魔神」（`UNIT_GENIE`）: 生産できない。剣士を元に、戦闘力 8、移動 2、山を越えられる、近接、維持費なし、アップグレードなし。3D は FfH2 の Djinn（煙の渦の効果つき。`Assets/Art/Units/Genie/`、`fScale` 0.6。公開するときは FfH2 のクレジットを入れる）、ボタンは専用の画像（`ART_DEF_UNIT_GENIE`）
   - 千一夜目（2026-12-13 に作り、画面が出ることをユーザーが確認）: 4 つの物語がすべて終わる（途中で終わる道も含む）と、次のターンに首都で起きる。「王はシェラザードを妃として迎え、国じゅうで祝宴を開く」（黄金時代）/「千一の物語を書き記させ、後の世に残す」（首都に偉大な芸術家）
 
 #### アメリカのケネディ（2026-12-13 に決定。新しい指導者。数値は仮）
@@ -704,7 +704,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
   - 宇宙船の部品の生産 +50%、到着までのターン -25%、成功率 +10（アポロ計画）
 - アメリカは最初の都市で本国の属国になる（文明の志向「独立宣言」）。本国が持っている技術には研究費の割引が効かないので、序盤は本国より先の技術を狙う
 - 入れなかった案: 国境の都市の幸福と文化（わたしはベルリン市民だ）、平和部隊（AI の労働者が他国で働かない）、PT-109 の乗員が助かる（ヴァイキングの漂着と同じ効果）
-- 画像は仮のもの（指導者の絵はルーズベルト）。`docs/graphics-list.md` の P
+- 画像は接続済み（2026-12-14。`docs/graphics-list.md` の P）
 
 #### 神聖ローマのフリードリヒ2世（2026-12-13 に決定。新しい指導者。数値は仮）
 
@@ -712,7 +712,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 志向「世界の驚異」（短縮名「驚異」。同時代の人々の呼び名 Stupor Mundi）: 研究の能力だけ。前提技術がなくても、今の時代の 1 つ先の時代までの技術を研究できる（「最初の近代人」）。次の時代の技術を得るとさらに先に届く
 - 表示名は日本語「フリードリヒ2世」、英語「Frederick II」（ドイツのフリードリッヒ／Frederick と区別）。シュタウフェン家であることはペディアに書いた
 - 入れなかった案: 禁じられた実験、フランクフルトの見本市
-- 画像は仮のもの（指導者の絵はシャルルマーニュ）。`docs/graphics-list.md` の R
+- 画像は接続済み（2026-12-14。`docs/graphics-list.md` の R）
 
 #### 未決定の小さな点
 
@@ -786,34 +786,34 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `IMPROVEMENT_HUN_*`・`BUILD_HUN_*`（焼畑・乱獲漁船・乱獲捕鯨船・遊牧地・露天掘り・乱掘油井・乱掘海上油田・乱掘採石場・皆伐・収奪農園・巻狩り場・徴発ワイナリー） | 本体の 12 の施設と作業の複製。施設は `ReplacedImprovement`・主な産出 +1・`Transform`（`iTurns` 10、`bAbsorbBonus`）、作業は `PrereqOrTraits` と `ReplacedBuild`。作業のボタンは Codex の画像（本体のボタンに印）、施設のボタンは本体のまま |
 | `PROJECT_HUN_MIGRATE_*`（移動（北）など 8 個） | `RelocateDirection`、`PrereqOrTraits` に民族大移動、前提技術なし、`iCost` 60。ボタンは Codex の画像 |
 | `BUILD_COTTAGE`・`WORKSHOP`・`WINDMILL`・`WATERMILL`・`FOREST_PRESERVE`（civ-design の値） | `DisableTraits` に民族大移動 |
-| `CIVILIZATION_HAWAII`（ハワイ王国） | 新しい文明（2026-12-10。フンの複製）。初期技術は漁業・帆走、色は `PLAYERCOLOR_DARK_CYAN_AND_LEMON`、都市とユニットの見た目は南アメリカ、声はアメリカ先住民、都市名 24（首都はカイルア・コナ。ホノルルは本体のキー）。旗とボタンは仮（`ART_DEF_CIVILIZATION_HAWAII`。旗は `FlagDECAL_NewEarth.dds`、ボタンは小文明） |
-| `LEADER_KAMEHAMEHA`（カメハメハ1世） | ハワイの指導者。ジョアン2世の複製（`UNITAI_EXPLORE_SEA` +100 で海をよく探検する）で、遺産の優先度・戦争と平和の傾向・フレーバー（成長 5・軍事 2）などを変えた。好きな社会制度は世襲制、好きな宗教はなし。外交の音楽はシッティング・ブル、絵は仮にワイナ・カパック。志向は海洋・拡張・砕けた櫂の法 |
+| `CIVILIZATION_HAWAII`（ハワイ王国） | 新しい文明（2026-12-10。フンの複製）。初期技術は漁業・帆走、色は `PLAYERCOLOR_DARK_CYAN_AND_LEMON`、都市とユニットの見た目は南アメリカ、声はアメリカ先住民、都市名 24（首都はカイルア・コナ。ホノルルは本体のキー）。旗とボタンは専用の画像（`ART_DEF_CIVILIZATION_HAWAII`・`FlagDECAL_Hawaii.dds`） |
+| `LEADER_KAMEHAMEHA`（カメハメハ1世） | ハワイの指導者。ジョアン2世の複製（`UNITAI_EXPLORE_SEA` +100 で海をよく探検する）で、遺産の優先度・戦争と平和の傾向・フレーバー（成長 5・軍事 2）などを変えた。好きな社会制度は世襲制、好きな宗教はなし。外交の音楽はシッティング・ブル、絵は 2D の一枚絵（`ART_DEF_LEADER_KAMEHAMEHA`。国王と同じ `HisHoliness.nif` の複製）。志向は海洋・拡張・砕けた櫂の法 |
 | `TRAIT_WAYFINDING`（星の航海術、短縮名「星読み」） | ハワイの文明の志向。`StartBias/SeaStart`（`UNITCLASS_GALLEY`）、`ExplorationRewards`（`EXPLORE_PLOT_WATER`: 研究 50・金 25・諜報 25）、`bStockEspionageBeforeContact`、`TerrainYieldChanges`（外洋の食料 +1）、`TerrainTrades`（外洋） |
 | `TRAIT_SPLINTERED_PADDLE`（砕けた櫂の法、短縮名「櫂の法」） | カメハメハ1世の志向。`Borders/bNoPillage`、`Regions/iOverseasMaintenanceModifier` -50、`CityEffects`（`bOverseas`）の `iHappiness` 1 |
-| `UNIT_HAWAII_DOUBLE_CANOE`（双胴カヌー） | ハワイの固有のガレー船（複製で `TerrainImpassables` なし）。`UnitAIs` に `UNITAI_EXPLORE_SEA` を足した（積載 2 の船は、書かないと AI が探検用に作らない）。3D はガレー船（`ART_DEF_UNIT_HAWAII_DOUBLE_CANOE`、`fScale` 0.14）、ボタンは仮にガレー船 |
-| `BUILDING_HAWAII_FISHPOND`（養魚池） | ハワイの固有の灯台（複製に `VicinityBonusYieldChanges`: `BONUS_FISH`・`BONUS_CRAB`・`BONUS_CLAM` で食料 +2 ずつ。漁船で開発した資源だけ、種類ごとに 1 回）。3D はクメールのバライ（`ART_DEF_BUILDING_HAWAII_FISHPOND`）、ボタンは仮に灯台 |
-| `LEADER_HIDEYOSHI`（豊臣秀吉） | 日本の 2 人目の指導者（2026-12-10。クビライの複製）。態度 +1（人たらし）、平和の重み 2、遠くの相手への戦争の戦力比 100（朝鮮出兵）、都市を焼かない、好きな社会制度はカースト制（兵農分離）、好きな宗教は仏教（方広寺の大仏）。フレーバーは軍事 5・文化 2、`UNITAI_ATTACK_CITY` +100。外交の音楽と、仮の絵は徳川家康。志向はカリスマ・創造・天下人 |
+| `UNIT_HAWAII_DOUBLE_CANOE`（双胴カヌー） | ハワイの固有のガレー船（複製で `TerrainImpassables` なし）。`UnitAIs` に `UNITAI_EXPLORE_SEA` を足した（積載 2 の船は、書かないと AI が探検用に作らない）。3D は専用の双胴のモデル（`Assets/Art/Units/DoubleCanoe/`、`fScale` 0.16。CivGoldEmpires のアステカのカヌーが元で、`tools\make_double_canoe.py` が作る。公開するときはクレジットを入れる）、ボタンは専用の画像（`ART_DEF_UNIT_HAWAII_DOUBLE_CANOE`） |
+| `BUILDING_HAWAII_FISHPOND`（養魚池） | ハワイの固有の灯台（複製に `VicinityBonusYieldChanges`: `BONUS_FISH`・`BONUS_CRAB`・`BONUS_CLAM` で食料 +2 ずつ。漁船で開発した資源だけ、種類ごとに 1 回）。3D はクメールのバライ（`ART_DEF_BUILDING_HAWAII_FISHPOND`）、ボタンは専用の画像 |
+| `LEADER_HIDEYOSHI`（豊臣秀吉） | 日本の 2 人目の指導者（2026-12-10。クビライの複製）。態度 +1（人たらし）、平和の重み 2、遠くの相手への戦争の戦力比 100（朝鮮出兵）、都市を焼かない、好きな社会制度はカースト制（兵農分離）、好きな宗教は仏教（方広寺の大仏）。フレーバーは軍事 5・文化 2、`UNITAI_ATTACK_CITY` +100。外交の音楽は徳川家康、絵は 2D の一枚絵（`ART_DEF_LEADER_HIDEYOSHI`）。志向はカリスマ・創造・天下人 |
 | `TRAIT_TENKABITO`（天下人、短縮名「天下人」） | 秀吉の志向。`FreePromotionSets` で白兵・火器に `PROMOTION_CASTLE_BUILDER`、`PyOnWarDeclared` で `TRAIT_GREAT_RETURN` を `scaleBySpeed(5, 'GoldenAge')` ターン。大返しの行は `Help` に手で書いてある（ターン数を変えたら直す） |
 | `TRAIT_GREAT_RETURN`（大返し） | 期間つきの志向。`iLandMovesChange` 1 |
-| `PROMOTION_CASTLE_BUILDER`（築城） | `Construction`: `BUILD_ROAD`・`BUILD_OVERNIGHT_CASTLE`、`iWorkRate` 100。`UnitCombats` は空。ボタンは仮に要塞の建設 |
-| `IMPROVEMENT_OVERNIGHT_CASTLE`・`BUILD_OVERNIGHT_CASTLE`（一夜城） | 要塞とその建設の複製。施設は `ReplacedImprovement`・`bEnemyTerritory`・`iHealRateChange` 10、作業は `iTime` 500・`PrereqOrTraits`（天下人）・`ReplacedBuild`。3D とボタンは要塞のまま |
-| `LEADER_PACHACUTI`（パチャクティ） | インカの 2 人目の指導者（2026-12-11。ワイナ・カパックの複製）。遺産の重み 50（コリカンチャ・マチュ・ピチュ）、近くの相手への戦争の戦力比 120（征服）、都市を焼かない（帝国に組み込む）、好きな社会制度は官僚制（4 つの地方の行政）。フレーバーは生産 5・軍事 3。外交の音楽と、仮の絵はワイナ・カパック。志向は組織・防衛・タワンティンスーユ |
+| `PROMOTION_CASTLE_BUILDER`（築城） | `Construction`: `BUILD_ROAD`・`BUILD_OVERNIGHT_CASTLE`、`iWorkRate` 100。`UnitCombats` は空。ボタンは専用の画像 |
+| `IMPROVEMENT_OVERNIGHT_CASTLE`・`BUILD_OVERNIGHT_CASTLE`（一夜城） | 要塞とその建設の複製。施設は `ReplacedImprovement`・`bEnemyTerritory`・`iHealRateChange` 10、作業は `iTime` 500・`PrereqOrTraits`（天下人）・`ReplacedBuild`。3D は要塞のまま、ボタンは専用の画像（施設は `ART_DEF_IMPROVEMENT_OVERNIGHT_CASTLE`） |
+| `LEADER_PACHACUTI`（パチャクティ） | インカの 2 人目の指導者（2026-12-11。ワイナ・カパックの複製）。遺産の重み 50（コリカンチャ・マチュ・ピチュ）、近くの相手への戦争の戦力比 120（征服）、都市を焼かない（帝国に組み込む）、好きな社会制度は官僚制（4 つの地方の行政）。フレーバーは生産 5・軍事 3。外交の音楽はワイナ・カパック、絵は 2D の一枚絵（`ART_DEF_LEADER_PACHACUTI`）。志向は組織・防衛・タワンティンスーユ |
 | `TRAIT_TAWANTINSUYU`（タワンティンスーユ、短縮名「四州」） | パチャクティの志向。`iOccupationTimeModifier` -50、`iWorkerSpeedModifier` 50、`CityFoundedUnits`（`UNITCLASS_WORKER`） |
-| `IMPROVEMENT_ANDENES`・`BUILD_ANDENES`（アンデネス） | 農場とその作業の複製（2026-12-11）。施設は `bHillsMakesValid` 1・`bFreshWaterMakesValid` 0・`bRequiresFlatlands` 0・`TerrainMakesValids` なし（丘陵だけ）、`AdjacentPeakYieldChanges` 食料 1、`ReplacedImprovement` 農場、`AdjacentPlotYieldChanges`（`TERRAIN_PEAK` 食料 1）。作業は `PrereqOrTraits`（タワンティンスーユ）・`UnitsFromBuild`（農場。`ReplacedBuild` なしなので農場も残る）、ホットキーなし。3D とボタンは農場のまま |
-| `IMPROVEMENT_INCA_TUNNEL`・`BUILD_INCA_TUNNEL`（トンネル） | 検証用施設（山脈のトンネル）とその作業の複製（2026-12-11）。施設は `bTunnel`、山岳だけ（`TerrainMakesValids` の `TERRAIN_PEAK`）、産出なし。作業は前提技術が石工術、`iTime` 1000、`PrereqOrTraits`（タワンティンスーユ）・`UnitsFromBuild`（農場）・`bFromAdjacentPlot`。3D とボタンは鉱山のまま |
-| `CIVILIZATION_VANDAL`（ヴァンダル王国） | 新しい文明（2026-12-12）。初期技術は漁業・狩猟、色は `PLAYERCOLOR_ORANGE_AND_GREEN`、都市の見た目はギリシャ・ローマ、ユニットの見た目はヨーロッパ、声はドイツ、都市名 24（首都はカルタゴ）。固有ユニットはヴァンダル船団、固有建造物は戦士分与地。旗とボタンは仮（`ART_DEF_CIVILIZATION_VANDAL`） |
-| `LEADER_GAISERIC`（ガイセリック） | ヴァンダルの指導者。ラグナルの複製（`UNITAI_ASSAULT_SEA` +100 で上陸部隊をよく作る）で、略奪（`UNITAI_PILLAGE` +100）を足し、都市を焼く確率 20、好きな社会制度は主従制、好きな宗教はキリスト教（アリウス派）、フレーバーは軍事 5・金 5。外交の音楽はハンニバル、絵は仮にラグナル。志向は攻撃・海洋・ローマ略奪 |
+| `IMPROVEMENT_ANDENES`・`BUILD_ANDENES`（アンデネス） | 農場とその作業の複製（2026-12-11）。施設は `bHillsMakesValid` 1・`bFreshWaterMakesValid` 0・`bRequiresFlatlands` 0・`TerrainMakesValids` なし（丘陵だけ）、`AdjacentPeakYieldChanges` 食料 1、`ReplacedImprovement` 農場、`AdjacentPlotYieldChanges`（`TERRAIN_PEAK` 食料 1）。作業は `PrereqOrTraits`（タワンティンスーユ）・`UnitsFromBuild`（農場。`ReplacedBuild` なしなので農場も残る）、ホットキーなし。3D は農場のまま、ボタンは専用の画像（施設は `ART_DEF_IMPROVEMENT_ANDENES`） |
+| `IMPROVEMENT_INCA_TUNNEL`・`BUILD_INCA_TUNNEL`（トンネル） | 検証用施設（山脈のトンネル）とその作業の複製（2026-12-11）。施設は `bTunnel`、山岳だけ（`TerrainMakesValids` の `TERRAIN_PEAK`）、産出なし。作業は前提技術が石工術、`iTime` 1000、`PrereqOrTraits`（タワンティンスーユ）・`UnitsFromBuild`（農場）・`bFromAdjacentPlot`。3D は鉱山から炉・トロッコ・線路・煙を消した専用のモデル（`Assets/Art/Structures/Improvements/IncaTunnel/`。`tools\make_inca_tunnel_art.py` が作る。全時代で同じ）、ボタンは専用の画像（施設は `ART_DEF_IMPROVEMENT_INCA_TUNNEL`） |
+| `CIVILIZATION_VANDAL`（ヴァンダル王国） | 新しい文明（2026-12-12）。初期技術は漁業・狩猟、色は `PLAYERCOLOR_ORANGE_AND_GREEN`、都市の見た目はギリシャ・ローマ、ユニットの見た目はヨーロッパ、声はドイツ、都市名 24（首都はカルタゴ）。固有ユニットはヴァンダル船団、固有建造物は戦士分与地。旗とボタンは専用の画像（`ART_DEF_CIVILIZATION_VANDAL`・`FlagDECAL_Vandal.dds`） |
+| `LEADER_GAISERIC`（ガイセリック） | ヴァンダルの指導者。ラグナルの複製（`UNITAI_ASSAULT_SEA` +100 で上陸部隊をよく作る）で、略奪（`UNITAI_PILLAGE` +100）を足し、都市を焼く確率 20、好きな社会制度は主従制、好きな宗教はキリスト教（アリウス派）、フレーバーは軍事 5・金 5。外交の音楽はハンニバル、絵は 2D の一枚絵（`ART_DEF_LEADER_GAISERIC`）。志向は攻撃・海洋・ローマ略奪 |
 | `TRAIT_BARBARIAN_OVERLORD`（蛮族の盟主、短縮名「盟主」） | ヴァンダルの文明の志向。`Barbarian` の子タグ（`bSpawnInSight` 以外の全部。`iGatherRange` 8）、`PyOnGameStart` の `forceGameOption`（凶暴な蛮族）、`PyOnBeginTurn` の `barbarianTribute(pPlayer, 3)`。凶暴な蛮族と貢納の行は `Help` に手で書いてある（金額を変えたら直す） |
 | `TRAIT_SACK_OF_ROME`（ローマ略奪、短縮名「略奪」） | ガイセリックの志向。`Conquest/iGoldModifier` 100、`iPillageGoldModifier` 100、`iUnitUpkeepModifier` -50、`iUnitSupplyModifier` -50 |
-| `UNIT_VANDAL_FLEET`（ヴァンダル船団） | ヴァンダルの固有のガレー船（複製で `iCargo` 4）。3D とボタンはガレー船（`ART_DEF_UNIT_VANDAL_FLEET`） |
-| `BUILDING_VANDAL_ALLOTMENT`（戦士分与地） | ヴァンダルの固有の穀物庫（複製に `iBaseFreeUnits` 1）。3D とボタンは穀物庫（`ART_DEF_BUILDING_VANDAL_ALLOTMENT`） |
-| `LEADER_HARUN`（ハールーン・アッ＝ラシード） | アラブの 2 人目の指導者（2026-12-12。サラディンの複製）。遺産の重み 30（知恵の館）、平和の重み 6、好きな社会制度は世襲制（宮廷）。フレーバーは文化 5・金 3。外交の音楽と、仮の絵はサラディン。志向は海洋・創造・千夜一夜物語 |
+| `UNIT_VANDAL_FLEET`（ヴァンダル船団） | ヴァンダルの固有のガレー船（複製で `iCargo` 4）。3D は帆 1 枚の三段櫂船（`Assets/Art/Units/VandalFleet/`、`fScale` 0.14。CivGoldEmpires の `trireme_onesail`。公開するときはクレジットを入れる）、ボタンは専用の画像（`ART_DEF_UNIT_VANDAL_FLEET`） |
+| `BUILDING_VANDAL_ALLOTMENT`（戦士分与地） | ヴァンダルの固有の穀物庫（複製に `iBaseFreeUnits` 1）。3D は穀物庫、ボタンは専用の画像（`ART_DEF_BUILDING_VANDAL_ALLOTMENT`） |
+| `LEADER_HARUN`（ハールーン・アッ＝ラシード） | アラブの 2 人目の指導者（2026-12-12。サラディンの複製）。遺産の重み 30（知恵の館）、平和の重み 6、好きな社会制度は世襲制（宮廷）。フレーバーは文化 5・金 3。外交の音楽はサラディン、絵は 2D の一枚絵（`ART_DEF_LEADER_HARUN`）。志向は海洋・創造・千夜一夜物語 |
 | `TRAIT_THOUSAND_AND_ONE_NIGHTS`（千夜一夜物語、短縮名「千夜一夜」） | ハールーンの志向。`UniqueBuildings`（`BUILDINGCLASS_NATIONAL_EPIC` → `BUILDING_THOUSAND_AND_ONE_NIGHTS`）。シェラザード志向を得る行は `Help` に手で書いてある（シェラザードの中身を変えたら直す） |
 | `TRAIT_SCHEHERAZADE`（シェラザード、短縮名「シェラザード」） | 千夜一夜物語の建物が与える志向。`Events/bIgnore` 1、`iChancePercent` 200、`IgnoreButton`（`TXT_KEY_SCHEHERAZADE_IGNORE_EVENT`）、`IgnoreMessages` 4 つ（`TXT_KEY_SCHEHERAZADE_IGNORED_1`〜`4`） |
-| `BUILDING_THOUSAND_AND_ONE_NIGHTS`（千夜一夜物語） | ハールーンの固有の民族叙事詩（複製に `FreeTraits` の `TRAIT_SCHEHERAZADE`）。戦略の文は民族叙事詩のまま。3D とボタンは民族叙事詩（`ART_DEF_BUILDING_THOUSAND_AND_ONE_NIGHTS`） |
-| `LEADER_KENNEDY`（ジョン・F・ケネディ） | アメリカの 4 人目の指導者（2026-12-13。ルーズベルトの複製）。遺産の重み 30（アポロ計画）、好きな社会制度は普通選挙（公民権）、好きな宗教はキリスト教（初のカトリックの大統領）。フレーバーは科学 5・生産 2、`UNITAI_ATTACK_SEA` +100（海上の隔離）。ほかの性格の値はルーズベルトのまま。外交の音楽と、仮の絵はルーズベルト。志向はカリスマ・海洋・ニューフロンティア |
+| `BUILDING_THOUSAND_AND_ONE_NIGHTS`（千夜一夜物語） | ハールーンの固有の民族叙事詩（複製に `FreeTraits` の `TRAIT_SCHEHERAZADE`）。戦略の文は民族叙事詩のまま。3D は民族叙事詩、ボタンは専用の画像（`ART_DEF_BUILDING_THOUSAND_AND_ONE_NIGHTS`） |
+| `LEADER_KENNEDY`（ジョン・F・ケネディ） | アメリカの 4 人目の指導者（2026-12-13。ルーズベルトの複製）。遺産の重み 30（アポロ計画）、好きな社会制度は普通選挙（公民権）、好きな宗教はキリスト教（初のカトリックの大統領）。フレーバーは科学 5・生産 2、`UNITAI_ATTACK_SEA` +100（海上の隔離）。ほかの性格の値はルーズベルトのまま。外交の音楽はルーズベルト、絵は 2D の一枚絵（`ART_DEF_LEADER_KENNEDY`）。志向はカリスマ・海洋・ニューフロンティア |
 | `TRAIT_NEW_FRONTIER`（ニューフロンティア、短縮名「フロンティア」） | ケネディの志向。`KnownTechCost/iUnknownModifier` -15、`BuildingEffects/iGlobalSpaceProductionModifier` 50、`Spaceship/iLaunchDelayPercent` -25・`iLaunchSuccessChange` 10。Python のフックはないので `Help` はない |
-| `LEADER_FREDERICK_II`（フリードリヒ2世） | 神聖ローマの 2 人目の指導者（2026-12-13。シャルルマーニュの複製）。遺産の重み 25（カステル・デル・モンテ）、平和の重み 8（戦わずにエルサレムを得た十字軍）、ほかの宗教への態度 -2 を 0（宗教を問わない宮廷）、好きな社会制度は官僚制（メルフィ憲章）、好きな宗教なし（何度も破門された）。フレーバーは科学 5・文化 2。ほかの性格の値はシャルルマーニュのまま。外交の音楽と、仮の絵はシャルルマーニュ。志向は哲学・海洋・世界の驚異 |
+| `LEADER_FREDERICK_II`（フリードリヒ2世） | 神聖ローマの 2 人目の指導者（2026-12-13。シャルルマーニュの複製）。遺産の重み 25（カステル・デル・モンテ）、平和の重み 8（戦わずにエルサレムを得た十字軍）、ほかの宗教への態度 -2 を 0（宗教を問わない宮廷）、好きな社会制度は官僚制（メルフィ憲章）、好きな宗教なし（何度も破門された）。フレーバーは科学 5・文化 2。ほかの性格の値はシャルルマーニュのまま。外交の音楽はシャルルマーニュ、絵は 2D の一枚絵（`ART_DEF_LEADER_FREDERICK_II`）。志向は哲学・海洋・世界の驚異 |
 | `TRAIT_STUPOR_MUNDI`（世界の驚異、短縮名「驚異」） | フリードリヒ2世の志向。`IgnoreTechPrereqs/iEras` 1。`Help` はない |
 
 ## 確認の記録

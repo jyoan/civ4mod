@@ -272,14 +272,14 @@
 		</CivilizationArtInfo>
 		<CivilizationArtInfo>
 			<Type>ART_DEF_CIVILIZATION_HAWAII</Type>
-			<Button>,Art/Interface/Buttons/Civilizations/Minor.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,8,6</Button>
-			<Path>Art/Interface/TeamColor/FlagDECAL_NewEarth.dds</Path>
+			<Button>Art/Interface/Buttons/Civilizations/CIVILIZATION_HAWAII.dds</Button>
+			<Path>Art/Interface/TeamColor/FlagDECAL_Hawaii.dds</Path>
 			<bWhiteFlag>0</bWhiteFlag>
 		</CivilizationArtInfo>
 		<CivilizationArtInfo>
 			<Type>ART_DEF_CIVILIZATION_VANDAL</Type>
-			<Button>,Art/Interface/Buttons/Civilizations/Minor.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,8,6</Button>
-			<Path>Art/Interface/TeamColor/FlagDECAL_NewEarth.dds</Path>
+			<Button>Art/Interface/Buttons/Civilizations/CIVILIZATION_VANDAL.dds</Button>
+			<Path>Art/Interface/TeamColor/FlagDECAL_Vandal.dds</Path>
 			<bWhiteFlag>0</bWhiteFlag>
 		</CivilizationArtInfo>
 	</CivilizationArtInfos>

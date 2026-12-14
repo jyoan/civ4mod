@@ -240,5 +240,32 @@
 			<KFM/>
 			<Button>,Art/Interface/Buttons/Builds/BuildFort.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,7,9</Button>
 		</ImprovementArtInfo>
+		<ImprovementArtInfo>
+			<Type>ART_DEF_IMPROVEMENT_OVERNIGHT_CASTLE</Type>
+			<bExtraAnimations>0</bExtraAnimations>
+			<fScale>0.5</fScale>
+			<fInterfaceScale>1.5</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Fort/eu_med_fort.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Builds/BUILD_OVERNIGHT_CASTLE.dds</Button>
+		</ImprovementArtInfo>
+		<ImprovementArtInfo>
+			<Type>ART_DEF_IMPROVEMENT_ANDENES</Type>
+			<bExtraAnimations>1</bExtraAnimations>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Farm/an_eu_farm01.nif</NIF>
+			<KFM>Art/Structures/Improvements/Farm/an_eu_farm01.kfm</KFM>
+			<Button>Art/Interface/Buttons/Builds/BUILD_ANDENES.dds</Button>
+		</ImprovementArtInfo>
+		<ImprovementArtInfo>
+			<Type>ART_DEF_IMPROVEMENT_INCA_TUNNEL</Type>
+			<bExtraAnimations>0</bExtraAnimations>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/IncaTunnel/Mine.nif</NIF>
+			<KFM>Art/Structures/Improvements/IncaTunnel/Mine.kfm</KFM>
+			<Button>Art/Interface/Buttons/Builds/BUILD_INCA_TUNNEL.dds</Button>
+		</ImprovementArtInfo>
 	</ImprovementArtInfos>
 </Civ4ArtDefines>

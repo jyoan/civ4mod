@@ -5031,7 +5031,7 @@
 			<Type>IMPROVEMENT_OVERNIGHT_CASTLE</Type>
 			<Description>TXT_KEY_IMPROVEMENT_OVERNIGHT_CASTLE</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_OVERNIGHT_CASTLE_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_FORT</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_OVERNIGHT_CASTLE</ArtDefineTag>
 			<YieldChanges/>
 			<bActsAsCity>1</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
@@ -5094,7 +5094,7 @@
 			<Type>IMPROVEMENT_ANDENES</Type>
 			<Description>TXT_KEY_IMPROVEMENT_ANDENES</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_ANDENES_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_FARM</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_ANDENES</ArtDefineTag>
 			<PrereqNatureYields>
 				<iYield>1</iYield>
 				<iYield>0</iYield>
@@ -5202,7 +5202,7 @@
 			<Type>IMPROVEMENT_INCA_TUNNEL</Type>
 			<Description>TXT_KEY_IMPROVEMENT_INCA_TUNNEL</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_INCA_TUNNEL_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_MINE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_INCA_TUNNEL</ArtDefineTag>
 			<PrereqNatureYields>
 				<iYield>0</iYield>
 				<iYield>0</iYield>

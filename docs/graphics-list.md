@@ -332,7 +332,11 @@ VOC の組み文字は AI が崩すので、生成した絵に後から合成す
 | PROMOTION_CRUSADER | a single large red cross on a white heater shield, flat bold silhouette | レコンキスタ（赤い十字の旗と城の塔）と見分けられるように、旗や塔を描かない |
 | BUILDING_VATICAN | the great dome of Saint Peter's Basilica glowing in golden light | 小さくても丸屋根と分かる大きさにする |
 
-## J. ハワイ（未依頼。秀吉・パチャクティの分とまとめて頼む予定）
+## v2 の残りの依頼（J・K・L・N・O・P・Q・R）
+
+2026-12-14 に下の 8 節をまとめて依頼し、同日に接続した（36 ファイル。指導者の一枚絵 7 人分 14 枚、指導者のボタン 7、旗 2、文明 2、ユニット 3、建物 3、建設 3、昇進 2）。指導者の会話の絵は、国王の `HisHoliness.nif` 一式を複製してテクスチャ名を替えたもの。ゲーム内の表示は未確認。
+
+## J. ハワイ（2026-12-14 に依頼。同日に接続済み）
 
 `civ-design` の文明ハワイ王国（指導者カメハメハ1世）の分。作業は 6 項目・7 ファイル。仕様と作り方はフン（H）・バチカン（I）と同じで、ボタンは `AGENTS.md` の形式（非圧縮 A8R8G8B8、64×64、ミップマップなし）。XML の `<Button>` の差し替え、会話の絵のモデル（nif）の用意は Claude が行うので、Codex は画像ファイルだけを置く。文明・ユニット・建物の ArtDefine は専用のもの（`ART_DEF_CIVILIZATION_HAWAII`・`ART_DEF_UNIT_HAWAII_DOUBLE_CANOE`・`ART_DEF_BUILDING_HAWAII_FISHPOND`）が既にあり、画像だけが仮のもの。
 
@@ -359,7 +363,7 @@ VOC の組み文字は AI が崩すので、生成した絵に後から合成す
 | UNIT_HAWAII_DOUBLE_CANOE | a double-hulled Polynesian voyaging canoe with a reddish-brown crab-claw sail riding a deep blue ocean swell under a starry twilight sky | ガレー船（四角い帆と並んだ櫂）と見分けられるように、帆の形をはっきりさせる |
 | BUILDING_HAWAII_FISHPOND | an ancient Hawaiian fishpond, a curved dark lava rock wall enclosing calm turquoise water at the sea shore, small wooden sluice gate, seen from above at an angle | 弧を描く石の壁と、内側の静かな水面が小さくても分かるようにする。家や人は描かない |
 
-## K. 豊臣秀吉（未依頼。ハワイ・パチャクティの分とまとめて頼む予定）
+## K. 豊臣秀吉（2026-12-14 に依頼。同日に接続済み）
 
 `civ-design` の日本の 2 人目の指導者の分。作業は 4 項目・5 ファイル。仕様と作り方は J と同じ（ボタンは非圧縮 A8R8G8B8、64×64、ミップマップなし）。XML の差し替えと、会話の絵のモデル（nif）の用意は Claude が行うので、Codex は画像ファイルだけを置く。
 
@@ -383,7 +387,7 @@ VOC の組み文字は AI が崩すので、生成した絵に後から合成す
 | BUILD_OVERNIGHT_CASTLE | a small 16th century Japanese field castle on a river bank at dawn, wooden palisade, one white-walled watchtower with a dark tiled roof, morning mist | 西洋の城や大きな天守閣にしない。柵と櫓 1 つが小さくても分かるようにする |
 | PROMOTION_CASTLE_BUILDER | a wooden mallet crossed with a samurai spear in front of a log palisade | 既存の昇進のボタンと同じ縁と色の調子にする |
 
-## L. パチャクティ（未依頼。ハワイ・秀吉の分とまとめて頼む予定）
+## L. パチャクティ（2026-12-14 に依頼。同日に接続済み）
 
 `civ-design` のインカの 2 人目の指導者の分。仕様と作り方は K と同じ。
 
@@ -449,20 +453,34 @@ VOC の組み文字は AI が崩すので、生成した絵に後から合成す
 
 張儀と鄒衍は、後の時代も古代の姿のままにする（2026-12-12 に XML で変更）。塗るのは古代のモデルのテクスチャだけ。
 
-## N. ヴァンダル（未依頼。ハワイ・秀吉・パチャクティの分とまとめて頼む予定）
+## N. ヴァンダル（2026-12-14 に依頼。同日に接続済み）
 
-`civ-design` の新しい文明の分。指導者の一枚絵の形式と手順は G の国王と同じ。
+`civ-design` の文明ヴァンダル王国（指導者ガイセリック）の分。2026-12-14 に v2 に入れると決定。作業は 6 項目・7 ファイル。仕様と作り方は J と同じ（ボタンは非圧縮 A8R8G8B8、64×64、ミップマップなし）。XML の差し替えと、会話の絵のモデル（nif）の用意は Claude が行うので、Codex は画像ファイルだけを置く。
+
+### 一覧
+
+ボタンは `Assets/Art/Interface/Buttons/` に直接置く。指導者の一枚絵と旗は Codex の書き込み範囲の外なので、`art-src/gaiseric/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/gaiseric/` に置く。
 
 | Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
 |---|---|---|---|
-| ヴァンダルの旗 | `Interface/TeamColor/` | `FlagDECAL_NewEarth.dds` | ほかの文明の旗と同じ |
-| CIVILIZATION_VANDAL（ボタン） | `Buttons/Civilizations/` | 小文明 | 旗の図柄から作る |
-| Gaiseric_Happy.dds / Gaiseric_Angry.dds（指導者の一枚絵、2 枚） | `art-src/gaiseric/handoff/Art/LeaderHeads/Gaiseric/` | ラグナル（3D） | G の国王と同じ形式と手順 |
+| Gaiseric_Happy.dds / Gaiseric_Angry.dds（指導者の一枚絵、2 枚） | `art-src/gaiseric/handoff/Art/LeaderHeads/Gaiseric/` | ラグナル（3D） | G の国王と同じ形式と手順（J の一枚絵と同じ） |
 | LEADER_GAISERIC（ボタン） | `Buttons/LeaderHeads/` | ラグナル | 縦に縮める前の一枚絵から作る |
-| UNIT_VANDAL_FLEET（ボタン） | `Buttons/Units/` | ガレー船 | 共通（ボタン） |
-| BUILDING_VANDAL_ALLOTMENT（ボタン） | `Buttons/Buildings/` | 穀物庫 | 共通（ボタン） |
+| FlagDECAL_Vandal.dds（旗） | `art-src/gaiseric/handoff/Art/Interface/TeamColor/` | 地球（`FlagDECAL_NewEarth.dds`） | J の旗と同じ形式（H の「旗の変換のやり直し」） |
+| CIVILIZATION_VANDAL（文明のボタン） | `Buttons/Civilizations/` | 小文明 | 旗の図柄を、本体の文明のボタンと同じ見た目にする |
+| UNIT_VANDAL_FLEET（ヴァンダル船団） | `Buttons/Units/` | ガレー船 | 共通（ボタン） |
+| BUILDING_VANDAL_ALLOTMENT（戦士分与地） | `Buttons/Buildings/` | 穀物庫 | 共通（ボタン） |
 
-## O. ハールーン・アッ＝ラシード（未依頼。ハワイ・秀吉・パチャクティ・ヴァンダルの分とまとめて頼む予定）
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| 指導者の一枚絵 | oil painting portrait of Gaiseric, king of the Vandals, 5th century Germanic ruler of Roman North Africa in his fifties, lean weathered face, graying shoulder-length hair and short beard, quiet calculating eyes, plain Roman military cloak in dark red fastened with a large gold brooch over a long-sleeved tunic with embroidered bands, hand resting on a sword hilt, half body, background of the harbor of Carthage with war galleys at dusk | ラグナル（BtS の絵）やアッティラと見分けられるようにする。角のある兜・毛皮・冠にしない |
+| Gaiseric_Angry | 同じ絵で、眉を寄せ、口を引き結び、正面をにらむ目にする | 構図は変えない |
+| FlagDECAL_Vandal | a late Roman war galley seen from the side with one broad square sail and a pointed bronze ram, above two waves, flat white silhouette, heraldic, no background | ハワイの旗（双胴のカヌーと三角の帆、星）と見分けられるように、四角い帆と衝角を太くする。櫂や索具は描かない |
+| UNIT_VANDAL_FLEET | a late Roman war galley with a dark red square sail crowded with armed warriors and a horse, running toward a Mediterranean coast at dawn | ガレー船のボタンと見分けられるように、帆の色と乗り込んだ戦士を目立たせる |
+| BUILDING_VANDAL_ALLOTMENT | a sheaf of ripe golden wheat beside a stone boundary marker with a warrior's round shield and spear leaning against it, North African farmland behind | 盾と槍と麦束が小さくても分かるようにする。穀物庫（建物）の絵にしない |
+
+## O. ハールーン・アッ＝ラシード（2026-12-14 に依頼。同日に接続済み）
 
 `civ-design` のアラブの 2 人目の指導者の分。仕様と作り方は K と同じ。指導者の一枚絵は `art-src/harun/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/harun/` に置く。
 
@@ -471,7 +489,7 @@ VOC の組み文字は AI が崩すので、生成した絵に後から合成す
 | Harun_Happy.dds / Harun_Angry.dds（指導者の一枚絵、2 枚） | `art-src/harun/handoff/Art/LeaderHeads/Harun/` | サラディン | G の国王と同じ形式と手順 |
 | LEADER_HARUN（ボタン） | `Buttons/LeaderHeads/` | サラディン | 縦に縮める前の一枚絵から作る |
 | BUILDING_THOUSAND_AND_ONE_NIGHTS（ボタン） | `Buttons/Buildings/` | 民族叙事詩 | 共通（ボタン） |
-| UNIT_GENIE（ボタン） | `Buttons/Units/` | バーサーカー（鎚矛兵のボタン） | 共通（ボタン）。3D は今はバーサーカーを 1.4 倍にしたもの（`ART_DEF_UNIT_GENIE`）。テクスチャの塗り替えは未定 |
+| UNIT_GENIE（ボタン） | `Buttons/Units/` | バーサーカー（鎚矛兵のボタン） | 共通（ボタン）。3D は FfH2 の Djinn（`Assets/Art/Units/Genie/`。2026-12-14 に `tools\copy_unit_art.py --mod` で複製） |
 
 ### プロンプト（{subject}）
 
@@ -482,7 +500,7 @@ VOC の組み文字は AI が崩すので、生成した絵に後から合成す
 | BUILDING_THOUSAND_AND_ONE_NIGHTS | an open illuminated Arabic manuscript of tales lying on a cushion, an oil lamp beside it, night sky with a crescent moon through a pointed window | 文字は読めなくてよい。民族叙事詩（巻物）と見分けられるようにする |
 | UNIT_GENIE | a towering blue-skinned genie of the Arabian Nights rising as smoke from a brass jar, bare chest, golden armbands, small turban, arms crossed, stern face | ランプの魔神の型どおりの姿でよい。壺が小さく見えるようにする |
 
-## P. ケネディ（未依頼。ハワイ・秀吉・パチャクティ・ヴァンダル・ハールーンの分とまとめて頼む予定）
+## P. ケネディ（2026-12-14 に依頼。同日に接続済み）
 
 `civ-design` のアメリカの 4 人目の指導者の分（2026-12-13）。仕様と作り方は K と同じ。指導者の一枚絵は `art-src/kennedy/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/kennedy/` に置く。
 
@@ -498,7 +516,7 @@ VOC の組み文字は AI が崩すので、生成した絵に後から合成す
 | 指導者の一枚絵 | oil painting portrait of John F. Kennedy, President of the United States in the early 1960s, man in his forties, thick brown hair parted at the side, confident smile, dark two-button suit, white shirt and narrow dark tie, half body, background of the Oval Office with a window and an American flag, a model of a rocket on the desk | ルーズベルト（BtS の絵）と見分けられるようにする。写真のような写実ではなく、ほかの指導者と同じ油絵の調子にする |
 | Kennedy_Angry | 同じ絵で、笑みを消し、口を引き結び、正面を鋭く見る目にする | 構図は変えない |
 
-## Q. ヴァイキングの難破の心得（未依頼。ハワイ・秀吉・パチャクティ・ヴァンダル・ハールーン・ケネディの分とまとめて頼む予定）
+## Q. ヴァイキングの難破の心得（2026-12-14 に依頼。同日に接続済み）
 
 `civ-design` のヴァイキングの文明志向（ロングシップ）に足した昇進の分（2026-12-13）。仕様と作り方は K と同じ。
 
@@ -512,7 +530,7 @@ VOC の組み文字は AI が崩すので、生成した絵に後から合成す
 |---|---|---|
 | PROMOTION_SHIPWRECK_LORE | a wrecked Viking longship with a broken mast lying on a rocky shore, waves breaking behind it, a round shield and an axe washed up on the beach | 昇進「ロングシップ」（竜頭）と見分けられるように、壊れた船体と浜をはっきりさせる |
 
-## R. フリードリヒ2世（未依頼。ハワイ・秀吉・パチャクティ・ヴァンダル・ハールーン・ケネディ・難破の心得の分とまとめて頼む予定）
+## R. フリードリヒ2世（2026-12-14 に依頼。同日に接続済み）
 
 `civ-design` の神聖ローマの 2 人目の指導者の分（2026-12-13）。仕様と作り方は K と同じ。指導者の一枚絵は `art-src/frederick2/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/frederick2/` に置く。
 
@@ -527,3 +545,31 @@ VOC の組み文字は AI が崩すので、生成した絵に後から合成す
 |---|---|---|
 | 指導者の一枚絵 | oil painting portrait of Holy Roman Emperor Frederick II of Hohenstaufen around 1230, man in his thirties, reddish-blond hair to the jaw, clean-shaven, sharp intelligent eyes, simple gold imperial crown, red and gold silk robes with an eagle motif, a falcon perched on his gloved hand, half body, background of a Sicilian palace with Norman-Arab pointed arches and a sea view | シャルルマーニュ（BtS の絵、白いひげ）と見分けられるようにする。鎧にしない。プロイセンのフリードリヒ大王（18 世紀のかつら・軍服）と混同しない |
 | Frederick2_Angry | 同じ絵で、眉を寄せ、口を引き結び、正面をにらむ目にする | 構図は変えない |
+
+## リテイク（2026-12-14 に依頼。一夜城と難破の心得）
+
+ゲームに接続して見た結果の描き直し。指導者の絵とほかのボタンはそのまま。ファイル名・置き場所・形式（非圧縮 A8R8G8B8、64×64、ミップマップなし、枠の作り）は今と同じで、この 2 枚は上書きする（XML の変更は要らない）。
+
+- `Assets/Art/Interface/Buttons/Builds/BUILD_OVERNIGHT_CASTLE.dds`: 立派な城に見える。一夜城は要塞の一種なので、素朴な砦にする
+- `Assets/Art/Interface/Buttons/Promotions/PROMOTION_SHIPWRECK_LORE.dds`: 細部が多い。H の「昇進のアイコンを簡略にする規則」に従う
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| BUILD_OVERNIGHT_CASTLE | a small crude wooden stockade fort, a low square palisade of rough sharpened logs with one simple plain gate, on bare brown earth, under a thin crescent moon in a dim night sky, plain muted colors | 櫓・瓦屋根・天守・夕焼け・川や山の風景は描かない。本体の要塞の建設のボタンと同じくらい素朴にする |
+| PROMOTION_SHIPWRECK_LORE | a broken ship mast with a torn square sail above one large curling wave, flat bright gold silhouette | 船体・櫂・盾・浜は描かない。竜頭は描かない（昇進「ロングシップ」と区別する） |
+
+## S. 船の 3D（2026-12-14。双胴カヌーとヴァンダル船団）
+
+ボタンではなく 3D モデルの分。どちらも Mod「CivGoldEmpires」のモデルが元なので、公開するときはクレジットを入れる（CivGoldEmpires は寄せ集めの Mod で、元の作者は分からない可能性がある）。
+
+- 双胴カヌー: `Assets/Art/Units/DoubleCanoe/`。`tools/make_double_canoe.py` が、アステカの 1 人乗りカヌー（`galley_canoe_aztec`）の船体と漕ぎ手を左右に 2 つ並べ、甲板・横木・帆柱・帆桁・カニの爪の帆を足して作る。帆の画像（`DoubleCanoeSail.dds`）は道具が描いたもので、塗り直したものは道具を実行し直しても残る。動きはガレー船と同じ
+- ヴァンダル船団: `Assets/Art/Units/VandalFleet/`。帆 1 枚の三段櫂船（`Byzantium/trireme_onesail`）を `tools/copy_unit_art.py --mod` で複製し、テクスチャ名を替えた。動きは三段櫂船と同じ
+
+### 塗り直し（2026-12-14 に依頼。同日に接続済み）
+
+Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Assets/` と同じ構成で置き、Claude が `Assets/` にコピーした（2 枚とも）。アルファは全段で元と同じ。マップ上の表示は確認した（2026-12-14、ユーザー）。移動・戦闘・沈没の動きは未確認。大きい帆の中央の縞の右の縁には、生成り色が数ピクセル残っている。
+
+| 元の画像 | 置き場所 | 形式 | 内容 |
+|---|---|---|---|
+| `Assets/Art/Units/VandalFleet/VandalFleet_256.dds` | `art-src/vandal/handoff/Art/Units/VandalFleet/` | 256×256、DXT3、ミップマップは 1×1 まで | 帆（画像の上半分の左側と中央、巻いた帆を含む）の生成り色の部分を、暗い赤にする。透明な縞はゲームが文明の色を塗る場所なので、アルファを 1 ピクセルも変えない。船体・甲板・櫂は変えない |
+| `Assets/Art/Units/DoubleCanoe/DoubleCanoePaddler_128.dds` | `art-src/hawaii/handoff/Art/Units/DoubleCanoe/` | 128×128、DXT3、ミップマップは 4×4 まで | 漕ぎ手の服がアステカ風なので、ハワイの漕ぎ手にする（首飾り・腕輪・羽の飾りをやめ、素肌と赤と黄の腰布。羽の飾りは形が残るので、髪になじむ暗い色にした）。部品の配置（UV）は動かさない。アルファは変えない |

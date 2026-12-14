@@ -1645,7 +1645,7 @@
 			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Khmer_Baray/Khmer_Baray.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Lighthouse.dds,Art/Interface/Buttons/Buildings_Atlas.dds,6,4</Button>
+			<Button>Art/Interface/Buttons/Buildings/BUILDING_HAWAII_FISHPOND.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_VANDAL_ALLOTMENT</Type>
@@ -1655,7 +1655,7 @@
 			<fInterfaceScale>0.5</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Granary/Granary.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Granary.dds,Art/Interface/Buttons/Buildings_Atlas.dds,1,3</Button>
+			<Button>Art/Interface/Buttons/Buildings/BUILDING_VANDAL_ALLOTMENT.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_THOUSAND_AND_ONE_NIGHTS</Type>
@@ -1665,7 +1665,7 @@
 			<fInterfaceScale>0.48</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/NationalEpic/NationalEpic.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/NationalEpic.dds,Art/Interface/Buttons/Buildings_Atlas.dds,6,8</Button>
+			<Button>Art/Interface/Buttons/Buildings/BUILDING_THOUSAND_AND_ONE_NIGHTS.dds</Button>
 		</BuildingArtInfo>
 	</BuildingArtInfos>
 </Civ4ArtDefines>
