@@ -260,7 +260,7 @@ A node with fourteen tags. `bNoAIBonus` and `bNoCityFlip` work for the whole wor
 | `bNoAIBonus` | boolean | The AI loses its combat bonus against the barbarians (+25% at every difficulty). The bonus against animals stays as in the base game, and so does the number of free wins. |
 | `bNoCityFlip` | boolean | Barbarian cities never revolt or flip because of culture (not even to the culture of the owner of the trait). |
 | `bHeal` | boolean | While at peace with the barbarians, units heal in barbarian lands and cities as in their own. |
-| `bHandOverCities` | boolean | Used with `bAlly`. When you capture a city, you can hand it to the barbarians (barbarian defenders are placed in it). The AI hands over the cities that it would raze. |
+| `bHandOverCities` | boolean | Used with `bAlly`. When you capture a city, you can hand it to the barbarians (barbarian defenders are placed in it). The AI hands over the cities that it would raze, and the captured cities of population 4 or less or more than 8 plots from its capital (it keeps holy cities, cities with a world wonder, cities it founded and its only city). |
 | `bCityView` | boolean | You can open the screen of a barbarian city you have found (view only). |
 | `bUnitsJoin` | boolean | Used with `bAlly`. Barbarian units in your own territory (not animals) join you at the start of your turn. |
 | `iGatherRange` | integer | Used with `bAlly`. Barbarians with nothing to raid nearby come to your cities within this distance. |

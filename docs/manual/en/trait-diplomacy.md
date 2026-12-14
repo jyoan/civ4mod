@@ -115,7 +115,7 @@ A node with three tags that show the inside of other civilizations in the toolti
 
 ### TraitInfo/LendLease
 
-- Value: a node with seven optional tags. Lend-lease: send a unit in your city to the capital of a civilization that is at peace, and the unit becomes theirs. The values of several traits are added (`bLendLease`, `bOpenBordersOnly` and `bMilitaryOnly` are on if any trait has them). The AI does not use it. It does not stop a player from sending so much that the other falls into financial trouble.
+- Value: a node with seven optional tags. Lend-lease: send a unit in your city to the capital of a civilization that is at peace, and the unit becomes theirs. The values of several traits are added (`bLendLease`, `bOpenBordersOnly` and `bMilitaryOnly` are on if any trait has them). While it has no war and no war plan, the AI sends the military land units its cities can spare, one a turn, to a friendly civilization with Open Borders that is at war. It does not stop a player from sending so much that the other falls into financial trouble.
 
 | Tag | Value | Meaning |
 |---|---|---|
