@@ -8,6 +8,12 @@ The first argument is a folder under the game's Art\Units, the second one is the
 new folder under Assets\Art\Units. Files are looked up as the game does: BtS,
 Warlords, the base game, then the base game's .fpk archives. Textures already in
 the destination are kept, so painted ones survive a second run.
+
+With --mod NAME the folder is taken from that mod of BtS\Mods (loose files, then
+its .fpk archives). Textures that only the mod has in Art\Shared (the particle
+textures of an effect) are copied next to the model.
+
+  python -I tools\copy_unit_art.py Summons/Djinn Genie --mod "Fall from Heaven 2"
 """
 import argparse
 import math
@@ -39,17 +45,27 @@ def fpk_index(path):
             yield name.lower().replace('\\', '/'), size, offset
 
 
-def source_files(folder):
+def mod_assets(mod):
+    return GAME / r'Beyond the Sword(J)\Mods' / mod / 'Assets'
+
+
+def source_files(folder, mod=None):
     """{lower case file name: (name, function returning the content)}; the first hit wins."""
+    return art_files('Art/Units/' + folder, [mod_assets(mod)] if mod else LOOSE,
+        mod_assets(mod) if mod else GAME / 'Assets')
+
+
+def art_files(folder, loose, archives):
+    """The files of an Art folder in the loose roots, then in the .fpk archives of a folder."""
     files = {}
-    for root in LOOSE:
-        directory = root / 'Art' / 'Units' / folder
+    for root in loose:
+        directory = root / folder
         if directory.is_dir():
             for path in directory.iterdir():
                 if path.is_file():
                     files.setdefault(path.name.lower(), (path.name, path.read_bytes))
-    prefix = ('art/units/%s/' % folder).lower().replace('\\', '/')
-    for archive in sorted((GAME / 'Assets').glob('*.fpk')):
+    prefix = (folder + '/').lower().replace('\\', '/')
+    for archive in sorted(archives.glob('*.fpk')):
         for name, size, offset in fpk_index(archive):
             if name.startswith(prefix) and '/' not in name[len(prefix):]:
                 def read(archive=archive, size=size, offset=offset):
@@ -168,10 +184,11 @@ def main():
     parser.add_argument('--rename', action='append', default=[], metavar='OLD.dds=NEW.dds')
     parser.add_argument('--hide', action='append', default=[], metavar='OBJECT')
     parser.add_argument('--hide-texture', action='append', default=[], metavar='PREFIX')
+    parser.add_argument('--mod', help='take the files from this mod of BtS\\Mods')
     args = parser.parse_args()
 
     renames = dict(item.split('=') for item in args.rename)
-    files = source_files(args.source)
+    files = source_files(args.source, args.mod)
     if not files:
         raise SystemExit('no files in Art/Units/' + args.source)
     output = MOD_UNITS / args.dest
@@ -197,7 +214,14 @@ def main():
     for texture in sorted(textures):
         new = renames.get(texture, texture)
         if texture.lower() not in files:
-            print('%s: not in the source folder (shared texture)' % texture)
+            shared = {}
+            if args.mod and texture.lower() not in art_files('Art/Shared', LOOSE, GAME / 'Assets'):
+                shared = art_files('Art/Shared', [mod_assets(args.mod)], mod_assets(args.mod))
+            if texture.lower() in shared:
+                (output / texture).write_bytes(shared[texture.lower()][1]())
+                print('%s: copied from the shared art of the mod' % texture)
+            else:
+                print('%s: not in the source folder (shared texture)' % texture)
         elif (output / new).exists():
             print('%s: kept' % new)
         else:
