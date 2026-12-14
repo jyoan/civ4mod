@@ -611,6 +611,8 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 文明の志向「民族大移動」:
   - 建設できる都市は 3 つまで（`iMaxCities` 3）
   - 都市を隣のタイルへ移すプロジェクト（8 方向、前提技術なし、コスト 60）
+  - 水を越える移動（2026-12-15、ユーザー。群島で都市の移動が死に能力になるため）: 帆走で水 1 タイル、光学で 2、天文学で 3 を越えた先の陸へ移れる（`RelocateWaterRanges`）
+  - 資源の個数による産出（2026-12-15、ユーザー。海の資源は奪うと食料が大きく減るが、奪取は残す）: 使える資源 1 個につき全都市で、食料 +0.25（穀物・家畜・鹿・魚介）、生産力 +0.5（鉱山の資源・石・大理石・石油・馬）、商業 +1（暦の資源・ワイン・毛皮・象牙・鯨）。`BonusCountYields`。端数は企業と同じ切り上げ。開始直後から全都市に企業があるのと同じになるので、値は渋くした（最初の案は食料 +0.5・生産力 +1・商業 +2）
   - 12 の施設が固有になり、主な産出 +1（食料: 農場・漁船・捕鯨船・牧草地、ハンマー: 鉱山・油井・海上油田・採石場・製材所、商業: プランテーション・キャンプ・ワイナリー）
   - 市民が 10 ターン働くと施設が変化する（`Transform`）。資源は都市が吸収し（都市を奪われると相手に移る）、草原 → 平原 → 砂漠、ツンドラ → 氷原。農場は同じ施設に戻り（淡水のない砂漠ではなくなる）、鉱山は丘陵を平地にしてなくなり、製材所は森を消してなくなる。資源にしか置けない施設は吸収と同時になくなる
   - 小屋・作業所・風車・水車・森林保護区を作れない（`BuildInfo/DisableTraits`）
@@ -777,7 +779,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `BUILDING_VATICAN`（バチカン） | バチカンの固有の使徒宮殿（使徒宮殿の複製で `PrereqTech` NONE）。3D は使徒宮殿のまま、ボタンは専用の `ART_DEF_BUILDING_VATICAN` で Codex の画像 |
 | `CIVILIZATION_HUNS`（フン帝国） | 新しい文明（2026-12-08。モンゴルの複製）。初期技術は狩猟・畜産、色は `PLAYERCOLOR_GREEN_AND_WHITE`（緑と黒は旗が黒地に濃い緑で見づらかったので替えた）、固有ユニットはフンの弓騎兵・フンの重騎兵、固有建物なし、都市名はアッティラの宮廷・アクィンクム・シルミウム・ナイスス・ヴィミナキウム・マルグス（シルミウム・ナイススは本体のキー）。旗とボタンは Codex の画像（`ART_DEF_CIVILIZATION_HUNS`） |
 | `LEADER_ATTILA`（アッティラ） | フンの指導者。チンギス・ハーンの複製（性格・外交の音楽）。絵は 2D の一枚絵（`ART_DEF_LEADER_ATTILA`。国王と同じ `HisHoliness.nif` の複製）。志向は攻撃・カリスマ・神の鞭 |
-| `TRAIT_GREAT_MIGRATION`（民族大移動、短縮名「大移動」） | フンの文明の志向。`iMaxCities` 3。固有の施設と移動のプロジェクトの前提、作れない施設の `DisableTraits` |
+| `TRAIT_GREAT_MIGRATION`（民族大移動、短縮名「大移動」） | フンの文明の志向。`iMaxCities` 3、`RelocateWaterRanges`、`BonusCountYields`（32 の資源）。固有の施設と移動のプロジェクトの前提、作れない施設の `DisableTraits` |
 | `TRAIT_SCOURGE_OF_GOD`（神の鞭、短縮名「神の鞭」） | アッティラの志向。`FreePromotionSets` で `PROMOTION_SCOURGE_MOUNTED`（騎乗）・`_MELEE`（白兵戦）・`_ARMOR`（装甲・ヘリコプター） |
 | `PROMOTION_SCOURGE_MOUNTED`・`_MELEE`・`_ARMOR`（神の鞭（騎乗）など） | `ConditionalCombat/BonusCombatPercents` で資源 1 つにつき +5%、`iBonusCombatMaxPercent` 50。騎乗は馬・象牙・鉄、白兵戦は銅・鉄、装甲は石油・アルミニウム。ボタンは Codex の画像 |
 | `PROMOTION_HUN_RAIDER`（草原の略奪者）・`PROMOTION_HUN_DISGUISE`（国籍秘匿） | 固有ユニットの `FreePromotions` の目印と、`bHiddenNationality`。ボタンは Codex の画像 |

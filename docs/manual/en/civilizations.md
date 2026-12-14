@@ -459,7 +459,7 @@ Trait Workshop: Civilizations adds **4 new civilizations** (Vatican, Huns, Hawai
 - Unique units: **Hunnic Horse Archer** (replaces the horse archer) and **Hunnic Heavy Cavalry** (replaces the knight). The same strength, and they can hide their nationality
 
 **Civilization trait: Great Migration** (`TRAIT_GREAT_MIGRATION`)
-- Effect: at most 3 cities. Projects move a city to the adjacent tile (8 directions). Twelve improvements such as farms, mines and pastures are unique, with +1 of their main yield. When citizens have worked one for 10 turns, the city absorbs its resource and the land wears out (grassland to plains to desert and so on). No cottages, workshops, windmills, watermills or forest preserves.
+- Effect: at most 3 cities. Projects move a city to the adjacent tile (8 directions), and with Sailing, Optics and Astronomy across 1, 2 and 3 water tiles to the land beyond. For each resource it can use, every city gets +0.25 food (grain, livestock, deer, seafood), +0.5 production (mined resources, stone, marble, oil, horses) and +1 commerce (calendar resources, wine, furs, ivory, whales); the totals are rounded up. Twelve improvements such as farms, mines and pastures are unique, with +1 of their main yield. When citizens have worked one for 10 turns, the city absorbs its resource and the land wears out (grassland to plains to desert and so on). No cottages, workshops, windmills, watermills or forest preserves.
 - In short: a people who eat the land and move on. Moving and plundering form one cycle, so the game plays nothing like a settled civilization.
 
 **Attila** (Aggressive, Charismatic): **Scourge of God** (`TRAIT_SCOURGE_OF_GOD`)

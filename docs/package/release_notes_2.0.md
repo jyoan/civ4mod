@@ -19,7 +19,7 @@ Delete the folder of 1.0 before you extract 2.0, and start a new game: saved gam
 | Civilization | Civilization trait | Leader and unique trait | In short |
 |---|---|---|---|
 | Vatican | Holy See | Innocent III: Plenitude of Power | One city with a wide city area. The Pope of the Apostolic Palace, with excommunication and crusades. |
-| Huns | Great Migration | Attila: Scourge of God | At most three cities, which can move. Strength from the resources. |
+| Huns | Great Migration | Attila: Scourge of God | At most three cities, which can move, even across water. Yields and combat strength grow with the resources. |
 | Hawaii | Wayfinding | Kamehameha I: Law of the Splintered Paddle | Starts at sea in double canoes. Rewards for exploring the ocean. |
 | Vandals | Lord of the Barbarians | Gaiseric: Sack of Rome | Allies of the barbarians. Gold from plunder. |
 
@@ -102,7 +102,7 @@ Beyond the Sword 3.19 用です。
 | 文明 | 文明の志向 | 指導者と固有の志向 | ひとことで |
 |---|---|---|---|
 | バチカン | 聖座 | インノケンティウス3世「教皇権」 | 広い都市圏を持つ 1 都市の国。バチカン宮殿の教皇として、破門と十字軍を使う |
-| フン | 民族大移動 | アッティラ「神の鞭」 | 移動できる都市が 3 つまで。資源の数だけ強くなる |
+| フン | 民族大移動 | アッティラ「神の鞭」 | 移動できる都市が 3 つまで（水も越える）。資源の数だけ産出と戦闘力が伸びる |
 | ハワイ | 星の航海術 | カメハメハ1世「砕けた櫂の法」 | 双胴カヌーで海から始まる。海の探検に報酬 |
 | ヴァンダル | 蛮族の盟主 | ガイセリック「ローマ略奪」 | 蛮族と手を組み、略奪で稼ぐ |
 
