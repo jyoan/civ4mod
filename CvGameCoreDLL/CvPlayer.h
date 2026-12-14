@@ -406,6 +406,8 @@ public:
 	int getMaxNationalWondersPerCity() const;	// Exposed to Python (added by this mod)
 	bool isOneCityChallenge() const;	// Exposed to Python (added by this mod)
 	int getBonusStackLimit() const;	// Exposed to Python (added by this mod)
+	int getBonusCountYield(BonusTypes eBonus, YieldTypes eYield) const;	// added by this mod: BonusCountYields of the traits
+	int getRelocateWaterPlots() const;	// added by this mod: RelocateWaterRanges of the traits
 	bool isHumanCanBeVassal() const;	// Exposed to Python (added by this mod)
 	// Batch of 2026-11-18 (added by this mod)
 	int getMaxExperienceAfterUpgrade() const;	// Exposed to Python: -1 = keeps all

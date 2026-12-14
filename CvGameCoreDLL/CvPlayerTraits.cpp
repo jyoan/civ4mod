@@ -749,6 +749,7 @@ void CvPlayer::updateTraitDependents(std::vector<bool>& abObsoleteBuilding)
 		pLoopCity->updateExtraBuildingHealth();	// BuildingHealthChanges
 		pLoopCity->updateReligionHappiness();	// iNonStateReligionHappiness
 		pLoopCity->updateDynamicBuildingYields();	// YieldChanges, YieldPerReligion, (Global)WorldWonderYieldChanges, CityEffects
+		pLoopCity->updateBonusCountYields();	// BonusCountYields
 	}
 
 	// Maintenance of the overseas cities (iOverseasMaintenanceModifier), trade routes with distant cities
@@ -3602,6 +3603,43 @@ RouteTypes CvPlayer::getFeatureRouteType(FeatureTypes eFeature) const
 int CvPlayer::getGoldenAgeGreatPeopleRateModifier() const
 {
 	return sumTraitValues(&CvTraitInfo::getGoldenAgeGreatPeopleRateModifier);
+}
+
+// BonusCountYields of the traits (added by this mod), 1/100 per copy: see CvCity::updateBonusCountYields
+int CvPlayer::getBonusCountYield(BonusTypes eBonus, YieldTypes eYield) const
+{
+	return sumTraitValues(&CvTraitInfo::getBonusCountYield, eBonus, eYield);
+}
+
+// RelocateWaterRanges of the traits (added by this mod): the water plots a moving city can cross, with the best tech the
+// team has
+int CvPlayer::getRelocateWaterPlots() const
+{
+	int iMax = 0;
+	int iI, iJ;
+
+	if (getLeaderType() == NO_LEADER)
+	{
+		return 0;
+	}
+
+	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	{
+		if (!hasTrait((TraitTypes)iI))
+		{
+			continue;
+		}
+
+		for (iJ = 0; iJ < GC.getNumTechInfos(); iJ++)
+		{
+			if (GET_TEAM(getTeam()).isHasTech((TechTypes)iJ))
+			{
+				iMax = std::max(iMax, GC.getTraitInfo((TraitTypes)iI).getRelocateWaterPlots(iJ));
+			}
+		}
+	}
+
+	return iMax;
 }
 
 int CvPlayer::getTraitBonusYieldChange(BonusTypes eBonus, YieldTypes eYield) const

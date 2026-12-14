@@ -435,6 +435,16 @@
 	<ElementType name="ImprovedBonusYieldChanges" content="eltOnly">
 		<element type="ImprovedBonusYieldChange" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="YieldsProduced" content="eltOnly">
+		<element type="iYield" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="BonusCountYield" content="eltOnly">
+		<element type="BonusType"/>
+		<element type="YieldsProduced"/>
+	</ElementType>
+	<ElementType name="BonusCountYields" content="eltOnly">
+		<element type="BonusCountYield" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="iNumBonuses" content="textOnly" dt:type="int"/>
 	<ElementType name="FreeBonus" content="eltOnly">
 		<element type="BonusType"/>
@@ -800,6 +810,14 @@
 	<ElementType name="iNewCityPopulation" content="textOnly" dt:type="int"/>
 	<ElementType name="bNewCityStateReligion" content="textOnly" dt:type="boolean"/>
 	<ElementType name="NewCityCultureLevel" content="textOnly"/>
+	<ElementType name="iWaterPlots" content="textOnly" dt:type="int"/>
+	<ElementType name="RelocateWaterRange" content="eltOnly">
+		<element type="TechType"/>
+		<element type="iWaterPlots"/>
+	</ElementType>
+	<ElementType name="RelocateWaterRanges" content="eltOnly">
+		<element type="RelocateWaterRange" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<!-- CityCondition: the cities an item of CityEffects or CityFoundedUnits is for, those that meet all that is set (v2). No
 	     condition: every city -->
 	<ElementType name="bCapital" content="textOnly" dt:type="boolean"/>
@@ -1639,6 +1657,7 @@
 		<element type="ExtraYieldThresholds" minOccurs="0"/>
 		<element type="BonusYieldChanges" minOccurs="0"/>
 		<element type="ImprovedBonusYieldChanges" minOccurs="0"/>
+		<element type="BonusCountYields" minOccurs="0"/>
 		<element type="FreeBonuses" minOccurs="0"/>
 		<element type="BonusProductionModifiers" minOccurs="0"/>
 		<element type="GoldInterest" minOccurs="0"/>
@@ -1725,6 +1744,7 @@
 		<element type="NearbyCityCommerce" minOccurs="0"/>
 		<element type="CityEffects" minOccurs="0"/>
 		<element type="Regions" minOccurs="0"/>
+		<element type="RelocateWaterRanges" minOccurs="0"/>
 		<!-- Maintenance and unit upkeep -->
 		<element type="iUpkeepModifier" minOccurs="0"/>
 		<element type="iMaintenanceModifier" minOccurs="0"/>

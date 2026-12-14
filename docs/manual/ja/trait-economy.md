@@ -176,6 +176,24 @@
 </Water>
 ```
 
+### TraitInfo/BonusCountYields
+
+企業のように、都市が使える資源の個数に応じて、都市の産出が増えます（v2）。
+
+- 値: `<BonusCountYield>`（`<BonusType>` と `<YieldsProduced>`）のリスト。`<iYield>` は食料・生産力・商業の順で、企業と同じ 1/100 単位です（50 = 0.5）。
+- 個数には、開発した資源、交易網でつながった資源と輸入、施設の変化（`Transform`）で吸収した資源が入ります。
+- 産出ごとに合計してから切り上げます。維持費はかかりません。建物などの % の補正が掛かります。
+- 説明文は産出と値ごとに 1 行です。Python は `CvTraitInfo.getBonusCountYield(iBonus, iYield)`。
+
+```xml
+<BonusCountYields>
+	<BonusCountYield>
+		<BonusType>BONUS_WHEAT</BonusType>
+		<YieldsProduced><iYield>50</iYield><iYield>0</iYield><iYield>0</iYield></YieldsProduced>
+	</BonusCountYield>
+</BonusCountYields>
+```
+
 ### TraitInfo/BonusYieldChanges
 
 - 値: `<BonusYieldChange>`（`<BonusType>` と `<Yields>`）のリスト。

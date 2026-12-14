@@ -189,6 +189,12 @@ void CvGame::updateColoredPlots()
 					}
 				}
 			}
+
+			// The destination of a move in production (added by this mod)
+			if (pHeadSelectedCity->getOwnerINLINE() == getActivePlayer())
+			{
+				pHeadSelectedCity->showRelocateColoredPlots();
+			}
 		}
 		else
 		{
@@ -205,6 +211,7 @@ void CvGame::updateColoredPlots()
 					if (pSelectedCity->getOwnerINLINE() == getActivePlayer())
 					{
 						addAqueductColoredPlots(pSelectedCity->plot(), getActivePlayer());
+						pSelectedCity->showRelocateColoredPlots();	// the destination of a move in production (added by this mod)
 					}
 
 					pRallyPlot = pSelectedCity->getRallyPlot();

@@ -266,7 +266,7 @@
   - 人口・蓄積した食料・偉人ポイント・文化・建造物・定住偉人・生産・都市番号など。
 - 廃墟、都市を失ったイベント、新しい都市名、宮殿の移動、反乱は起きない。
 - 移転先の条件（`CvCity::canRelocate`）。満たさない方向は生産の一覧に出さない:
-  - 陸のタイルで、同じ大陸（area）。水上に都市を置ける設定でも海へは移れない。
+  - 陸のタイル。水上に都市を置ける設定でも海の上へは移れない。志向の `RelocateWaterRanges` があれば、水を越えた先の陸にも移れる（`trait-cities.md`。2026-12-15）。
   - 見えている敵のユニットがいない。
   - 都市の建設と同じ判定（`CvPlayer::canFoundPlot`）: 地形、地形の特徴の `bNoCity`、名所、他国の領土、`cannotFoundCity`。
   - 都市間の距離は持ち主の `getMinCityRange()`（志向の `iMinCityRangeChange` を含む）で判定する。
@@ -294,6 +294,7 @@
 - 元のタイルか移転先が見えているほかのプレイヤーには `TXT_KEY_MISC_CITY_RELOCATED_OTHER`（「日本の都市京都が北へ移動しました。」）。
 - 作れる文明は `PrereqOrTraits` で決める。何度でも作れるように `iMaxTeamInstances` と `iMaxGlobalInstances` を -1 にする。
 - 説明文に「都市を北へ 1 タイル移す」（`TXT_KEY_PROJECT_RELOCATE_CITY`）。
+- 移動を生産している自分の都市を選ぶと（都市画面でも）、移転先のタイルを緑で塗り、移転先の都市圏を緑の枠で囲む（`CvCity::showRelocateColoredPlots`。2026-12-15）。
 - 都市の中では、移転先の地形と、失われる地形の特徴・施設も出す（`TXT_KEY_PROJECT_RELOCATE_PLOT`・`_LOSES`）。
 - AI（`CvCityAI::AI_chooseRelocateProject`）は生産を選ぶとき、最初の防衛ユニットと労働者のあと、危険がなければ移動を考える:
   - 作れる方向ごとに移転先の価値（`AI_relocateSiteValue`）を求め、今の位置より 20 点以上高い最善の方向を作る（固定の差。2 つの位置はタイルの大半が同じなので、全体の % で比べると厳しすぎる。差があるので行ったり来たりしない）。食料 1 の差が 12 点。

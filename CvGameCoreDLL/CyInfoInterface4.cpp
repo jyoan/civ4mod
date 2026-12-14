@@ -186,6 +186,8 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("isBuildingOnlyHealthy", &CvTraitInfo::isBuildingOnlyHealthy, "bool ()")
 		.def("isOneCityChallenge", &CvTraitInfo::isOneCityChallenge, "bool ()")
 		.def("getBonusStackLimit", &CvTraitInfo::getBonusStackLimit, "int ()")
+		.def("getBonusCountYield", &CvTraitInfo::getBonusCountYield, "int (int iBonus, int iYield) - BonusCountYields, 1/100 per copy (added by this mod)")
+		.def("getRelocateWaterPlots", &CvTraitInfo::getRelocateWaterPlots, "int (int iTech) - RelocateWaterRanges (added by this mod)")
 		.def("getBaseFreeUnits", &CvTraitInfo::getBaseFreeUnits, "int ()")
 		.def("getBaseFreeMilitaryUnits", &CvTraitInfo::getBaseFreeMilitaryUnits, "int ()")
 		.def("getFreeUnitsPopulationPercent", &CvTraitInfo::getFreeUnitsPopulationPercent, "int ()")

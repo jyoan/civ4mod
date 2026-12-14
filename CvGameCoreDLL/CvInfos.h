@@ -5513,6 +5513,10 @@ public:
 	int getBonusHealthChange(int iBonus) const;		// Exposed to Python
 	bool isAnyBonusHappinessOrHealthChange() const;
 	int getBonusStackLimit() const;	// Exposed to Python (added by this mod)
+	// BonusCountYields and RelocateWaterRanges (added by this mod)
+	int getBonusCountYield(int iBonus, int iYield) const;	// Exposed to Python: 1/100 per copy of the bonus
+	bool isAnyBonusCountYield() const;
+	int getRelocateWaterPlots(int iTech) const;				// Exposed to Python
 	bool isTerrainTrade(int iTerrain) const;	// Exposed to Python (added by this mod)
 	int getNumCityEffects() const;	// Exposed to Python (added by this mod): CityEffects
 	const CityEffect& getCityEffect(int i) const;	// added by this mod
@@ -5820,6 +5824,10 @@ protected:
 	std::vector< std::vector<int> > m_aaiBonusYieldChange;		// [bonus][yield], empty when not set
 	std::vector<CvString> m_aszBonusYieldChangeTypes;			// read() keeps the types as strings until readPass3(),
 	std::vector< std::vector<int> > m_aaiBonusYieldChangeValues;	// because bonuses are loaded after traits
+	std::vector< std::vector<int> > m_aaiBonusCountYield;	// added by this mod: [bonus][yield], empty when not set
+	std::vector<CvString> m_aszBonusCountYieldTypes;			// as strings until readPass3()
+	std::vector< std::vector<int> > m_aaiBonusCountYieldValues;
+	std::vector<int> m_aiRelocateWaterPlots;					// added by this mod: [tech], empty when not set
 	int m_iNewCityPopulation;
 	int m_iOccupationTimeModifier;
 	int m_iConquestCulturePercent;	// added by this mod

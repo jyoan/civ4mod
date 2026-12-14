@@ -108,6 +108,25 @@
 </CityFoundedUnits>
 ```
 
+### TraitInfo/RelocateWaterRanges
+
+都市の移動（`ProjectInfo/RelocateDirection`）が、技術に応じて水タイルを越えられます（v2）。
+
+- 値: `<RelocateWaterRange>`（`<TechType>` と `<iWaterPlots>`）のリスト。持っている技術の中で最も大きい値を使います。
+- 移動する方向の隣が水なら、その直線上で `iWaterPlots` 以下の水を越えた、最初の陸へ移ります。隣が陸なら 1 タイルです。
+- 水を越える移転先は、一度見たことのあるタイルに限ります。都市を建てられる条件は、1 タイルの移動と同じです。
+- 首都と別の大陸の都市には、元のゲームの植民地の維持費がかかります。
+- Python は `CvTraitInfo.getRelocateWaterPlots(iTech)`。
+
+```xml
+<RelocateWaterRanges>
+	<RelocateWaterRange>
+		<TechType>TECH_SAILING</TechType>
+		<iWaterPlots>1</iWaterPlots>
+	</RelocateWaterRange>
+</RelocateWaterRanges>
+```
+
 ## 占領した都市と文化による寝返り
 
 ### TraitInfo/iOccupationTimeModifier
