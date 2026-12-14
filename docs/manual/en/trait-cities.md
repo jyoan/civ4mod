@@ -9,12 +9,12 @@ Some tags have a building version with the same name; it is noted where it appli
 ### TraitInfo/iCityRadiusChange, CityRadiusCultureLevel
 
 - Value: `iCityRadiusChange` is an int, `CityRadiusCultureLevel` is a `CULTURELEVEL_...` (optional).
-- The radius of the city area grows by this value. In the base game every city has radius 2 (21 tiles). In this mod each city has its own radius: the default is 2 and the largest is 3 (37 tiles; the third ring is added). The radius of a city is the radius of its owner (2 plus the sum of `iCityRadiusChange` of the traits, between 1 and 3), or the `iPlotRadius` of a building that the city has if that is larger.
+- The radius of the city area grows by this value. In the base game every city has radius 2 (21 tiles). In this mod each city has its own radius: the default is 2 and the largest is 4 (57 tiles; the third and fourth rings are added). The radius of a city is the radius of its owner (2 plus the sum of `iCityRadiusChange` of the traits, between 1 and 4), or the `iPlotRadius` of a building that the city has if that is larger.
 - With `CityRadiusCultureLevel`, the change works only for cities whose culture level is at least that level. (The culture level is used, not the culture points, because the thresholds differ with the game speed.) A city in revolt has culture level 0, so such a change does not work until the revolt ends. The base radius (2) does not depend on the culture level.
 - New cities and conquered cities get the radius of the new owner. Existing cities change in their next turn (also in existing saved games). When the radius becomes smaller, the citizens on the tiles that fall out are removed from them.
-- A tile of the third ring can be worked only inside your own borders, as in the base game. The borders grow to 3 tiles at culture level 3 (culture 100 on normal speed).
-- The culture bar of the city screen shows "City radius: 2 (3 at culture level Fledgling)" in its help text. When the city screen opens, the camera zooms out a little more for a city that can work a tile of the third ring.
-- The text shows, for example, "City radius +1 (at most 3)".
+- A tile of the third or fourth ring can be worked only inside your own borders, as in the base game. The borders grow to 3 tiles at culture level 3 (culture 100 on normal speed) and to 4 tiles at culture level 4 (culture 500).
+- The culture bar of the city screen shows "City radius: 2 (3 at culture level Fledgling)" in its help text. When the city screen opens, the camera zooms out further for a city that can work a tile of the third or fourth ring.
+- The text shows, for example, "+1 city radius (up to 4)".
 - Python: `CyCity.getPlotRadius()`, `getNumCityPlots()`.
 
 ```xml
@@ -48,6 +48,14 @@ Some tags have a building version with the same name; it is noted where it appli
 <iMaxCities>2</iMaxCities>
 <iMaxCitiesPercent>50</iMaxCitiesPercent>
 ```
+
+### TraitInfo/bOneCityChallenge
+
+- Value: boolean.
+- A player with this trait is in the same position as with the game option "One City Challenge". **It applies to the AI as well**, and not to other players.
+- They cannot found a second city, cannot receive one in a trade, and a city they capture is razed automatically. The other rules of the option (such as the limit of national wonders) apply too (the limit of national wonders can be changed with the trait tag `iMaxNationalWondersPerCityForOCC`).
+- It takes effect at once when the trait is gained or lost during the game (cities they already have stay).
+- Python: `CyPlayer.isOneCityChallenge()`.
 
 ### TraitInfo/iMinCityRangeChange, bFoundInForeignTerritory
 

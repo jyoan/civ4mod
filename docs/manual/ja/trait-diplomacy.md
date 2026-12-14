@@ -1,6 +1,6 @@
 # 志向のタグ: 外交
 
-この Mod が `CIV4TraitInfos.xml` の `TraitInfo` に追加したタグのうち、AI の態度・ほかの文明の情報・接触前の諜報・属国・取引・ユニットの貸与に関するものです（スキーマは `CIV4CivilizationsSchema.xml`）。タグはすべて省略でき、書かなければ 0・false・空のリストになります。タグはスキーマの順に書きます。志向の章に共通のルール（すべての志向の値が合計される）は `trait-economy.md` と同じです。
+この Mod が `CIV4TraitInfos.xml` の `TraitInfo` に追加したタグのうち、AI の態度・ほかの文明の情報・接触前の諜報・属国・取引・ユニットの貸与・バチカン宮殿や国連の決議に関するものです（スキーマは `CIV4CivilizationsSchema.xml`）。タグはすべて省略でき、書かなければ 0・false・空のリストになります。タグはスキーマの順に書きます。志向の章に共通のルール（すべての志向の値が合計される）は `trait-economy.md` と同じです。
 
 外交に関するほかのタグは別の章にあります。`iAttitudeChange` と `PeaceAnger` は `trait-rules.md`、`Reveal/Bonuses` は `trait-territory.md`、取引の能力（`bTechTrading` など）は `trait-rules.md` のノード `Abilities`、スパイは `espionage.md` です。
 
@@ -238,3 +238,124 @@
 - 最後に要求されたターンは保存されます。要求の内容と、拒否したときの宣戦は元のゲームどおりです。
 - 説明文に 1 行出ます。
 - Python: `CvTraitInfo.getTributeDemandTurns()`、`CyPlayer.getTributeDemandTurns()`（調整後）・`isTributeDemandWaiting()`。
+
+## 決議（バチカン宮殿・国連）
+
+決議の機関（バチカン宮殿 `DIPLOVOTE_POPE`、国連 `DIPLOVOTE_UN`）に関するタグです。志向の 2 つのタグと、`CIV4VoteInfo.xml`（元のゲームのコピー。スキーマは `CIV4GameInfoSchema.xml`）の決議の 3 つのタグがあります。決議の足し方は元のゲームと同じで、`VoteInfo` を末尾に足します。
+
+### TraitInfo/Excommunication
+
+- 値: `AttitudeThreshold`（`ATTITUDE_FURIOUS`〜`ATTITUDE_FRIENDLY`）を持つノード。書かなければ破門できません。複数の志向にあるときは、いちばん甘い値です。
+- 破門の決議（下の `VoteInfo/Excommunication`）で、志向を持つプレイヤーの相手への態度がこの値以下なら、その相手を破門の対象にできます。ほかの条件: 別のチームの生きている文明（蛮族・小文明を除く）で、出会っていて、双方の国教が同じ。
+- **態度の数え方:** AI はふだんの態度です。人間は記憶の部分だけなので、どの文明にも用心から始まり、相手のしたことだけで動きます。
+- この志向を持つ人間のプレイヤーは、AI から要求（貢ぎ物・援助・改宗・社会制度・参戦・通商停止）をされると、受けても断っても、その AI に「図々しい要求をした」の記憶を 1 つ持ちます（元のゲームは、AI 側にしか記録しません）。
+- 外交の態度の説明に、相手への自分の態度と、破門の対象かどうかが出ます。
+- Python: `CyPlayer.getExcommunicationAttitude()`・`canExcommunicate(eTarget)`・`getExcommunicationJudgeAttitude(eTarget)`、`CvTraitInfo.getExcommunicationAttitude()`。
+
+```xml
+<Excommunication>
+	<AttitudeThreshold>ATTITUDE_ANNOYED</AttitudeThreshold>
+</Excommunication>
+```
+
+### TraitInfo/VoteSources
+
+- 値: 決議の機関ごとの効果をまとめたノード。3 つの子はどれも省略できます。
+
+| タグ | 値 | 意味 |
+|---|---|---|
+| `AlwaysSecretaryGeneral` | `<DiploVoteType>` のリスト | その機関が活動していて、志向を持つプレイヤーが正式加盟国なら、そのチームが常に事務総長（バチカン宮殿では教皇）になる。その間は事務総長の選挙を行わない。正式加盟国でなくなれば、元のゲームどおりに戻る。 |
+| `ExtraVotes` | `<ExtraVote>`（`<DiploVoteType>`・`<iPercent>`）のリスト | その機関で票があるとき、全プレイヤーの元の票の合計のこの割合を、追加の票として持つ。勝利の決議には効かない。 |
+| `IntervalPercents` | `<IntervalPercent>`（`<DiploVoteType>`・`<iPercent>`）のリスト | 志向を持つプレイヤーのチームが事務総長のとき、その機関の決議の間隔をこの割合だけ変える（-50 で半分）。 |
+
+- 複数の志向の値は足されます（`AlwaysSecretaryGeneral` は、どれかが持てば有効）。
+- Python: `CyPlayer.isAlwaysSecretaryGeneral(eVoteSource)`・`getVoteSourceExtraVotesPercent(eVoteSource)`・`getVoteSourceIntervalPercent(eVoteSource)`、`CvTraitInfo` の同名の関数。
+
+```xml
+<VoteSources>
+	<AlwaysSecretaryGeneral>
+		<DiploVoteType>DIPLOVOTE_POPE</DiploVoteType>
+	</AlwaysSecretaryGeneral>
+	<ExtraVotes>
+		<ExtraVote>
+			<DiploVoteType>DIPLOVOTE_POPE</DiploVoteType>
+			<iPercent>20</iPercent>
+		</ExtraVote>
+	</ExtraVotes>
+	<IntervalPercents>
+		<IntervalPercent>
+			<DiploVoteType>DIPLOVOTE_POPE</DiploVoteType>
+			<iPercent>-50</iPercent>
+		</IntervalPercent>
+	</IntervalPercents>
+</VoteSources>
+```
+
+### VoteInfo/PrereqOrTraits
+
+- 値: `<TraitType>` のリスト。省略できます。
+- 事務総長のチームのプレイヤーがどれかの志向を持つときだけ、その決議を選択肢に出します。
+
+### VoteInfo/Excommunication
+
+- 値: ノード。あれば、その決議は破門の決議になります。
+
+| タグ | 値 | 意味 |
+|---|---|---|
+| `iAnarchyTurns` | int | 可決されたとき、破門された国の無政府期間（ゲーム速度の割合を掛けて切り上げ）。 |
+| `iUnhappiness` | int | 決議の宗教がある都市の不満。 |
+| `iAttitudeChange` | int（負の値） | その宗教を国教にしている別のチームからの態度。 |
+| `iDecayTurns` | int | このターン数ごとに（ゲーム速度の割合を掛ける）、不満と態度が 1 ずつ 0 に戻る。0 なら戻らない。両方が 0 になると破門は終わる。 |
+| `bStopTrading` | boolean | 投票できる加盟国との取引をすべて破棄し、破門の間は新しい取引も結べない。和平は結べる。和平と属国の取引は残る。 |
+
+- **選択肢:** 事務総長のチームが `TraitInfo/Excommunication` で破門できる正式加盟国ごとに 1 つ。
+- **可決後:** 破門の間、その国は、その機関の決議の票が 0 になります（加盟国からは外れません）。破門の間は、再び対象になりません。事務総長は、その国の「図々しい要求をした」の記憶を忘れます。否決なら何も起きません。拒否（背く）はできません。
+- **AI の投票:** 対象は反対します。ほかは、自分も破門できるか、対象への態度が用心以下なら賛成します。AI の事務総長は、賛成する破門の選択肢を優先して選びます。
+- 都市の不満の説明と態度の説明に、破門の行と残りターン数が出ます。
+- Python: `CyPlayer.getExcommunicationReligion()`・`getExcommunicationUnhappiness()`・`getExcommunicatedAttitude(eFromPlayer)`・`isExcommunicated(eVoteSource)`・`isExcommunicationTradeBanned(ePlayer)`・`getExcommunicationTurnsLeft()`。
+
+```xml
+<Excommunication>
+	<iAnarchyTurns>2</iAnarchyTurns>
+	<iUnhappiness>3</iUnhappiness>
+	<iAttitudeChange>-4</iAttitudeChange>
+	<iDecayTurns>10</iDecayTurns>
+	<bStopTrading>1</bStopTrading>
+</Excommunication>
+```
+
+### VoteInfo/Crusade
+
+- 値: ノード。あれば、十字軍の決議になります。元のゲームの宣戦の決議（`bForceWar`）と違い、戦争中でない異教徒にも出せます。
+
+| タグ | 値 | 意味 |
+|---|---|---|
+| `bNoStateReligion` | boolean | 国教のない文明も異教徒に数える。 |
+| `iTurns` | int | 十字軍のターン数（ゲーム速度の割合を掛ける）。0 なら宣戦だけで、下の効果はない。 |
+| `bNoPeace` | boolean | 期間中、参加国と異教徒は和平できない。 |
+| `PromotionType` | 昇進 | 期間中、参加国のユニット（兵科のあるもの）が持つ。期間中に作ったユニットも持つ。 |
+| `iAttitudeChange` | int | 期間中の、参加国の異教徒への態度。 |
+| `AttitudeThreshold` | 態度 | AI が賛成する、異教徒への態度の上限（省略は用心）。 |
+| `iDefyMemoryCount` | int | 背いた国を、ほかの投票できる加盟国が「戦争への協力を拒否した」として、この回数覚える。 |
+| `bSecretaryGeneralNoWar` | boolean | 事務総長のチームは宣戦しない。 |
+| `iCooldownTurns` | int | 十字軍が終わったあと、同じ文明への十字軍を選択肢に出さないターン数（ゲーム速度の割合を掛ける）。 |
+
+- **選択肢:** 異教徒ごとに 1 つ。異教徒は、次のすべてを満たす文明です: 正式加盟国でない、属国でない、国教が決議の宗教以外、その国への十字軍がまだない、別のチームの正式加盟国が出会っていて戦争中か宣戦できる。宗教のない機関（国連）では出ません。
+- **可決:** 背かなかった投票できる加盟国が宣戦します（宣戦できない国は加わりません）。その国と戦争中の国が参加国です。期間が終わるか異教徒が滅びるとメッセージが出ます（戦争は続きます）。
+- **背く:** 異教徒と戦争中でない加盟国は背けます（事務総長と異教徒は背けません）。背いた国は加わらず、都市に不満が付きますが、加盟国からは外れません。
+- **AI の投票:** 異教徒は反対します。異教徒と未接触なら棄権し、戦争中なら賛成します。決議の宗教が国教で、異教徒への態度が `AttitudeThreshold` 以下なら賛成します。異教徒への態度が満足以上で、戦争中でなく、事務総長と友好的でない AI は背きます。
+- Python: `CyPlayer.getCrusadeVote()`・`getCrusadeTurns()`・`getCrusadeCooldown()`・`isCrusader(ePlayer)`・`getCrusadeAttitude(eFromPlayer)`（異教徒の側で呼ぶ）。
+
+```xml
+<Crusade>
+	<bNoStateReligion>1</bNoStateReligion>
+	<iTurns>10</iTurns>
+	<bNoPeace>1</bNoPeace>
+	<PromotionType>PROMOTION_EXAMPLE_CRUSADER</PromotionType>
+	<iAttitudeChange>-2</iAttitudeChange>
+	<AttitudeThreshold>ATTITUDE_CAUTIOUS</AttitudeThreshold>
+	<iDefyMemoryCount>2</iDefyMemoryCount>
+	<bSecretaryGeneralNoWar>1</bSecretaryGeneralNoWar>
+	<iCooldownTurns>20</iCooldownTurns>
+</Crusade>
+```

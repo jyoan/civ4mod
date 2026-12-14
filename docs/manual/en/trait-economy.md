@@ -117,13 +117,14 @@ All the lists of `<Yields>` or `<ImprovementYields>` use the order food, product
 
 ### TraitInfo/Water
 
-A node with three tags for water.
+A node with four tags for water.
 
 | Tag | Value | Meaning |
 |---|---|---|
 | `RiverEdgeYieldPercents` | `<iYield>` list | Yield by the number of the edges of a tile along which a river flows (0 to 4; only the edges between land tiles). The value is the percent of the yield for each river edge; it is multiplied by the number of edges, divided by 100 and rounded down. 100 gives +1 for each edge, 34 gives +1 for 3 edges, 50 gives +1 for 2 edges. It is added to passable tiles along a river in the territory of the player. |
 | `LakeYieldChanges` | `<iYield>` list | Yield of lake tiles in the territory of the player. A lake is a small body of water (not larger than `LAKE_MAX_AREA_SIZE`). |
 | `LakeYieldChangesPerEra` | `<iYield>` list | The same as `LakeYieldChanges`, multiplied by the present era. |
+| `LongAqueduct` | node | Aqueducts reach distant water sources (next section). |
 
 - The text of `RiverEdgeYieldPercents` shows the values for 1, 2, 3 and 4 edges, for example "Tiles with 1, 2, 3, 4 river edges: 0, 0, +1, +1 food".
 - Python: `CyPlot.getRiverEdgeCount()`, `CvTraitInfo.getRiverEdgeYieldPercent(i)`, `CyPlayer.getTraitRiverEdgeYieldPercent(eYield)`, `CvTraitInfo.getLakePlotYieldChangePerEra(eYield)`.
@@ -137,6 +138,41 @@ A node with three tags for water.
 		<iYield>0</iYield>
 		<iYield>1</iYield>
 	</LakeYieldChanges>
+</Water>
+```
+
+#### TraitInfo/Water/LongAqueduct
+
+The aqueduct of a city reaches a water source far away (v2).
+
+| Tag | Value | Meaning |
+|---|---|---|
+| `BuildingClassType` | building class | It works only while the city has this building (not when obsolete). Only the aqueduct of the base game has the aqueduct graphics. |
+| `iRange` | int (at most 4) | The distance searched for a water source. |
+| `bFreshWater` | boolean | The tiles of the watercourse and the tiles next to them have fresh water, which counts for irrigation and the health of cities. |
+| `iHealthPerPlot` | int | Health of the city per tile of distance to the source (the length is 1 to 4). |
+| `PlotYieldChanges` | `<iYield>` list | Yields of your tiles on the watercourse and of the source tile at its end, once however many watercourses pass. Impassable tiles such as peaks get none. |
+
+- The **source** is the farthest peak, lake or oasis (a feature that gives fresh water) within the range. Sources behind the sea are not chosen. If there is none, an adjacent hill is a source of length 1.
+- The **watercourse** is the tiles on the straight line between the city and the source (without the two ends).
+- With several traits, `iRange` is the largest, health and yields are added, and `bFreshWater` is on if any has it.
+- Selecting a settler or your city shows the watercourse and the source on a lens. The AI counts it when it rates city sites and aqueducts.
+- `CIV4DetailManager.xml` is changed so that the graphics can stretch. Keep `AQUEDUCT_PLOT_SEARCH_DIST` at 4, the same as the largest distance of the DLL.
+- Python: `CvTraitInfo.getLongAqueductRange()`, `getLongAqueductBuildingClass()`, `isLongAqueductFreshWater()`, `getLongAqueductHealthPerPlot()`, `getLongAqueductPlotYieldChange(eYield)`, `CyCity.getAqueductLength()`, `CyPlot.isAqueduct()`.
+
+```xml
+<Water>
+	<LongAqueduct>
+		<BuildingClassType>BUILDINGCLASS_AQUEDUCT</BuildingClassType>
+		<iRange>4</iRange>
+		<bFreshWater>1</bFreshWater>
+		<iHealthPerPlot>1</iHealthPerPlot>
+		<PlotYieldChanges>
+			<iYield>0</iYield>
+			<iYield>0</iYield>
+			<iYield>1</iYield>
+		</PlotYieldChanges>
+	</LongAqueduct>
 </Water>
 ```
 
@@ -399,6 +435,15 @@ The trait versions of the building tags with the same names. The first two use `
 - Value: lists of `<BonusHappinessChange>` (`<BonusType>`, `<iHappinessChange>`) and `<BonusHealthChange>` (`<BonusType>`, `<iHealthChange>`).
 - Happiness or health in all the cities that have the resource. For each resource, a positive value is happiness and a negative value is unhappiness.
 - The breakdown shows "by the resources (trait)", and the value is also in the resource list of the city screen.
+
+### TraitInfo/iBonusStackLimit
+
+- Value: int. A city with several of the same resource counts its happiness and health as many times as it has it. The value is the largest number counted (2 counts up to two). -1 means no limit, 0 (omitted) means one, as in the base game. With several traits the most generous value counts.
+- Each resource after the first counts the whole value of one (of the resource itself, of `BonusHappinessChanges` and `BonusHealthChanges` of buildings, and of the trait tags of the same names).
+- The number is what the city can use (in its trade network, including imports and corporations). Resources with `bModifierPerBonus` are not affected (they already count one by one).
+- The extra is shown in the line "from resources (trait)". It is computed each time, so it works for old saves too.
+- The AI takes into account whether it needs the extra (the room of happiness and health) when it sells and buys resources.
+- Python: `CyPlayer.getBonusStackLimit()`.
 
 ### TraitInfo/CommerceHappinesses, CommerceHealths
 

@@ -349,6 +349,25 @@
 </BonusAffinities>
 ```
 
+### PromotionInfo/Construction
+
+- 値: `<BuildTypes>`（`<BuildType>` のリスト）と `<iWorkRate>` を持つノード。
+- この昇進を持つユニットは、ユニットの種類の `Builds` に加えて、`BuildTypes` の作業もできます（兵科のあるユニットに、道路や砦を造らせるときに使います）。
+- `iWorkRate` は、ユニットの作業速度に足します（労働者は 100。兵科のあるユニットは 0 なので、書かないと作業が進みません）。前提技術・領土・労働者速度の補正は、労働者と同じです。
+- 書いた作業を置き換える固有の作業（`ReplacedBuild`・`UnitsFromBuild`）もできます。
+- AI は、労働者の役割にはせず、平時は自国に道路を敷き、戦争で敵の都市を攻め落とせないときに `bEnemyTerritory` の施設を造ります。
+- 労働者の自動化のボタンは出ません。
+- Python: `CvPromotionInfo.isConstruction()`・`getConstructionWorkRate()`・`getNumConstructionBuilds()`・`getConstructionBuild(i)`・`isConstructionBuild(iBuild)`。
+
+```xml
+<Construction>
+	<BuildTypes>
+		<BuildType>BUILD_ROAD</BuildType>
+	</BuildTypes>
+	<iWorkRate>100</iWorkRate>
+</Construction>
+```
+
 ## Python のフック
 
 昇進は、次のときに Python の式を実行できる。式は `EntryPoints\CvHookInterface.py` が評価する。そのファイルの先頭に、フックごとの呼ばれる時点・使える名前・サンプル・決まりをまとめてある。共通の関数は `CvHookUtils.py`（`gainGold`・`createUnits`・`addPromotion`・`healUnit`・`addCulture`・`isOnFeature` など。志向・呪文のフックからも使える）。

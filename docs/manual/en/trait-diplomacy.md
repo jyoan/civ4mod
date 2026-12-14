@@ -1,6 +1,6 @@
 # Trait tags: diplomacy
 
-Tags this mod adds to `TraitInfo` in `CIV4TraitInfos.xml` (the schema is `CIV4CivilizationsSchema.xml`) about the attitude of the AI, information about other civilizations, espionage before the first contact, vassals, trade and lending units. Every tag is optional and a tag you leave out is 0, false, or an empty list. Write the tags in the order of the schema. The common rules of the trait chapters (the values of all the traits are added up) are the same as in `trait-economy.md`.
+Tags this mod adds to `TraitInfo` in `CIV4TraitInfos.xml` (the schema is `CIV4CivilizationsSchema.xml`) about the attitude of the AI, information about other civilizations, espionage before the first contact, vassals, trade, lending units and the resolutions of the Apostolic Palace and the United Nations. Every tag is optional and a tag you leave out is 0, false, or an empty list. Write the tags in the order of the schema. The common rules of the trait chapters (the values of all the traits are added up) are the same as in `trait-economy.md`.
 
 Other diplomacy tags are in other chapters: `iAttitudeChange` and `PeaceAnger` in `trait-rules.md`, `Reveal/Bonuses` in `trait-territory.md`, the trade abilities (`bTechTrading` and so on) in the node `Abilities` of `trait-rules.md`, and espionage in `espionage.md`.
 
@@ -238,3 +238,124 @@ A node with three tags that show the inside of other civilizations in the toolti
 - The last turn of a demand is saved. The contents of the demand, and the declaration of war when it is refused, are as in the base game.
 - The text shows a line for it.
 - Python: `CvTraitInfo.getTributeDemandTurns()`, `CyPlayer.getTributeDemandTurns()` (after the adjustment), `isTributeDemandWaiting()`.
+
+## Resolutions (Apostolic Palace and United Nations)
+
+Tags for the vote sources (the Apostolic Palace `DIPLOVOTE_POPE` and the United Nations `DIPLOVOTE_UN`): two trait tags, and three tags of the resolutions in `CIV4VoteInfo.xml` (a copy of the base game file; its schema is `CIV4GameInfoSchema.xml`). You add a resolution as in the base game, by appending a `VoteInfo` to the end.
+
+### TraitInfo/Excommunication
+
+- Value: a node with `AttitudeThreshold` (`ATTITUDE_FURIOUS` to `ATTITUDE_FRIENDLY`). Without it the player cannot excommunicate. With several traits the most lenient value counts.
+- In the excommunication resolution (`VoteInfo/Excommunication` below), a player can be chosen as the target if the attitude of the player with the trait toward them is at or below this value. Other conditions: a living civilization of another team (not barbarians or minor civs), met, with the same state religion as yours.
+- **How the attitude is counted:** for an AI it is its normal attitude. For a human it is the memory part only, so it starts at Cautious toward everyone and moves only by what the others have done.
+- When the AI makes a demand of a human player with this trait (tribute, help, conversion, civic, joining a war, stopping trade), the human gets one "you made an arrogant demand" memory of that AI, whether they accept or refuse (the base game records it only on the AI side).
+- The attitude text of diplomacy shows your attitude toward the other and whether they can be excommunicated.
+- Python: `CyPlayer.getExcommunicationAttitude()`, `canExcommunicate(eTarget)`, `getExcommunicationJudgeAttitude(eTarget)`, `CvTraitInfo.getExcommunicationAttitude()`.
+
+```xml
+<Excommunication>
+	<AttitudeThreshold>ATTITUDE_ANNOYED</AttitudeThreshold>
+</Excommunication>
+```
+
+### TraitInfo/VoteSources
+
+- Value: a node with effects per vote source. All three children can be left out.
+
+| Tag | Value | Meaning |
+|---|---|---|
+| `AlwaysSecretaryGeneral` | list of `<DiploVoteType>` | While that body is active and the player with the trait is a full member, their team is always the Secretary General (the Pope for the Apostolic Palace), and no election is held. If they are no longer a full member, the base game rules apply again. |
+| `ExtraVotes` | list of `<ExtraVote>` (`<DiploVoteType>`, `<iPercent>`) | While they have votes in that body, they also have this percent of the total base votes of all players. It does not apply to victory resolutions. |
+| `IntervalPercents` | list of `<IntervalPercent>` (`<DiploVoteType>`, `<iPercent>`) | While the team of the player with the trait is the Secretary General, the interval between resolutions of that body changes by this percent (-50 halves it). |
+
+- The values of several traits are added (`AlwaysSecretaryGeneral` is on if any trait has it).
+- Python: `CyPlayer.isAlwaysSecretaryGeneral(eVoteSource)`, `getVoteSourceExtraVotesPercent(eVoteSource)`, `getVoteSourceIntervalPercent(eVoteSource)`, and the functions of the same names of `CvTraitInfo`.
+
+```xml
+<VoteSources>
+	<AlwaysSecretaryGeneral>
+		<DiploVoteType>DIPLOVOTE_POPE</DiploVoteType>
+	</AlwaysSecretaryGeneral>
+	<ExtraVotes>
+		<ExtraVote>
+			<DiploVoteType>DIPLOVOTE_POPE</DiploVoteType>
+			<iPercent>20</iPercent>
+		</ExtraVote>
+	</ExtraVotes>
+	<IntervalPercents>
+		<IntervalPercent>
+			<DiploVoteType>DIPLOVOTE_POPE</DiploVoteType>
+			<iPercent>-50</iPercent>
+		</IntervalPercent>
+	</IntervalPercents>
+</VoteSources>
+```
+
+### VoteInfo/PrereqOrTraits
+
+- Value: list of `<TraitType>`. Can be left out.
+- The resolution is offered only while a player of the Secretary General's team has one of the traits.
+
+### VoteInfo/Excommunication
+
+- Value: a node. A resolution with it is an excommunication resolution.
+
+| Tag | Value | Meaning |
+|---|---|---|
+| `iAnarchyTurns` | int | Turns of anarchy of the excommunicated civilization when it passes (multiplied by the percent of the game speed, rounded up). |
+| `iUnhappiness` | int | Unhappiness in cities with the religion of the resolution. |
+| `iAttitudeChange` | int (negative) | Attitude of the players of other teams whose state religion is that religion. |
+| `iDecayTurns` | int | Every this many turns (multiplied by the percent of the game speed) the unhappiness and the attitude go 1 step back to 0. 0 means they never go back. When both are 0 the excommunication ends. |
+| `bStopTrading` | boolean | All deals with the voting members are cancelled, and no new ones can be made during the excommunication. Peace can still be made. Peace deals and vassal deals stay. |
+
+- **Choices:** one for each full member that the Secretary General's team can excommunicate by `TraitInfo/Excommunication`.
+- **When it passes:** during the excommunication the civilization has 0 votes in resolutions of that body (it stays a member) and cannot be excommunicated again. The Secretary General forgets the "arrogant demand" memory of them. If it fails, nothing happens. It cannot be defied.
+- **The AI vote:** the target votes no. Others vote yes if they can excommunicate the target themselves, or if their attitude toward the target is Cautious or worse. An AI Secretary General prefers an excommunication choice that it votes for.
+- The unhappiness text of cities and the attitude text show a line for the excommunication and the turns left.
+- Python: `CyPlayer.getExcommunicationReligion()`, `getExcommunicationUnhappiness()`, `getExcommunicatedAttitude(eFromPlayer)`, `isExcommunicated(eVoteSource)`, `isExcommunicationTradeBanned(ePlayer)`, `getExcommunicationTurnsLeft()`.
+
+```xml
+<Excommunication>
+	<iAnarchyTurns>2</iAnarchyTurns>
+	<iUnhappiness>3</iUnhappiness>
+	<iAttitudeChange>-4</iAttitudeChange>
+	<iDecayTurns>10</iDecayTurns>
+	<bStopTrading>1</bStopTrading>
+</Excommunication>
+```
+
+### VoteInfo/Crusade
+
+- Value: a node. A resolution with it is a crusade resolution. Unlike the war resolution of the base game (`bForceWar`), it can be used against a heathen you are not at war with.
+
+| Tag | Value | Meaning |
+|---|---|---|
+| `bNoStateReligion` | boolean | A civilization without a state religion counts as a heathen. |
+| `iTurns` | int | Turns of the crusade (multiplied by the percent of the game speed). 0 means only the declaration of war, without the effects below. |
+| `bNoPeace` | boolean | During the crusade, its members and the heathen cannot make peace. |
+| `PromotionType` | promotion | During the crusade the units of its members (those with a combat class) have it, also units made meanwhile. |
+| `iAttitudeChange` | int | Attitude of the members toward the heathen during the crusade. |
+| `AttitudeThreshold` | attitude | The AI votes yes if its attitude toward the heathen is at or below this (omitted: Cautious). |
+| `iDefyMemoryCount` | int | The other voting members remember a civilization that defied it as "refused to help in a war" this many times. |
+| `bSecretaryGeneralNoWar` | boolean | The Secretary General's team does not declare war. |
+| `iCooldownTurns` | int | Turns after the crusade ends during which no crusade against the same civilization is offered (multiplied by the percent of the game speed). |
+
+- **Choices:** one for each heathen, a civilization that is all of: not a full member, not a vassal, with a state religion other than that of the resolution, without a crusade against it, and met by a full member of another team that is at war with it or can declare war on it. A body without a religion (the United Nations) offers none.
+- **When it passes:** the voting members that did not defy it declare war (those that cannot do so stay out). They and the civilizations already at war with the heathen are its members. When the time runs out or the heathen is destroyed, a message appears (the war goes on).
+- **Defying:** a member not at war with the heathen can defy it (the Secretary General and the heathen cannot). The civilization that defies does not join, gets unhappiness in its cities, but stays a member.
+- **The AI vote:** the heathen votes no. A member that has not met the heathen abstains. One at war with it votes yes. One whose state religion is that of the resolution votes yes if its attitude toward the heathen is at or below `AttitudeThreshold`. An AI that is Pleased or better with the heathen, not at war with it, and not Friendly with the Secretary General defies.
+- Python: `CyPlayer.getCrusadeVote()`, `getCrusadeTurns()`, `getCrusadeCooldown()`, `isCrusader(ePlayer)`, `getCrusadeAttitude(eFromPlayer)` (called on the heathen).
+
+```xml
+<Crusade>
+	<bNoStateReligion>1</bNoStateReligion>
+	<iTurns>10</iTurns>
+	<bNoPeace>1</bNoPeace>
+	<PromotionType>PROMOTION_EXAMPLE_CRUSADER</PromotionType>
+	<iAttitudeChange>-2</iAttitudeChange>
+	<AttitudeThreshold>ATTITUDE_CAUTIOUS</AttitudeThreshold>
+	<iDefyMemoryCount>2</iDefyMemoryCount>
+	<bSecretaryGeneralNoWar>1</bSecretaryGeneralNoWar>
+	<iCooldownTurns>20</iCooldownTurns>
+</Crusade>
+```

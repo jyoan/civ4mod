@@ -10,7 +10,7 @@
 
 ### BuildingInfo/iPlotRadius, PlotRadiusCultureLevel
 
-- 値: `iPlotRadius` は int（最大 3）、`PlotRadiusCultureLevel` は `CULTURELEVEL_...`（省略可）。
+- 値: `iPlotRadius` は int（最大 4）、`PlotRadiusCultureLevel` は `CULTURELEVEL_...`（省略可）。
 - この建物がある都市は、都市圏の半径を `iPlotRadius` にします。持ち主の半径（`trait-cities.md` の `iCityRadiusChange`）のほうが広ければ、そちらを使います。建設は止めません。
 - `PlotRadiusCultureLevel` を書くと、都市の文化レベルがそのレベル以上のときだけ効きます。
 - 説明文は「都市圏の半径3」、文化レベルがあれば「文化レベルが未熟以上で都市圏の半径3」のように出ます。FFH2 と同じ名前です。

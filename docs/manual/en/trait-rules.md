@@ -197,8 +197,7 @@ Tags this mod adds to `TraitInfo` in `CIV4TraitInfos.xml` (the schema is `CIV4Ci
 - Value: a list of `<ProcessType>` (wealth, research, culture).
 - Cities can choose that process without its `TechPrereq` (research without Alphabet, wealth without Currency).
 - If the player loses the trait, the process is removed the next time the city checks whether it can continue (as in the base game).
-- Because processes are loaded when a game begins, the text does not show before the game (on the civilization selection screen, for example).
-- The text shows "Processes that can be chosen without technology: Wealth, Research".
+- The text shows "Processes that can be chosen without technology: Wealth, Research" (also before the game, for example on the civilization selection screen).
 - Python: `CyPlayer.isNoTechProcess(eProcess)`, `CvTraitInfo.isNoTechProcess(eProcess)`.
 
 ### TraitInfo/Abilities

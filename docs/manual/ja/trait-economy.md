@@ -117,13 +117,14 @@
 
 ### TraitInfo/Water
 
-水に関する 3 つのタグを持つノード。
+水に関する 4 つのタグを持つノード。
 
 | タグ | 値 | 意味 |
 |---|---|---|
 | `RiverEdgeYieldPercents` | `<iYield>` のリスト | タイルの辺のうち川が流れている本数（0〜4。陸のタイルどうしの辺だけ）に応じた産出。値は川の辺 1 本につき産出の何 % か。本数をかけて 100 で割り、切り捨てる（100 なら 1 本につき +1、34 なら 3 本で +1、50 なら 2 本で +1）。プレイヤーの領土の、川沿いの通行できるタイルに足す。 |
 | `LakeYieldChanges` | `<iYield>` のリスト | プレイヤーの領土の湖のタイルの産出。湖は小さな水域（`LAKE_MAX_AREA_SIZE` 以下）。 |
 | `LakeYieldChangesPerEra` | `<iYield>` のリスト | `LakeYieldChanges` と同じだが、今の時代をかける。 |
+| `LongAqueduct` | ノード | 水道橋が離れた水源まで届く（下の節）。 |
 
 - `RiverEdgeYieldPercents` の説明文は、本数ごとの値で出る（たとえば「川の流れる辺が 1・2・3・4 本のタイル: 0・0・+1・+1 食料」）。
 - Python: `CyPlot.getRiverEdgeCount()`、`CvTraitInfo.getRiverEdgeYieldPercent(i)`、`CyPlayer.getTraitRiverEdgeYieldPercent(eYield)`、`CvTraitInfo.getLakePlotYieldChangePerEra(eYield)`。
@@ -137,6 +138,41 @@
 		<iYield>0</iYield>
 		<iYield>1</iYield>
 	</LakeYieldChanges>
+</Water>
+```
+
+#### TraitInfo/Water/LongAqueduct
+
+都市の水道橋が、離れた水源まで届くようになります（v2）。
+
+| タグ | 値 | 意味 |
+|---|---|---|
+| `BuildingClassType` | 建物クラス | この建物が都市にある間だけ効く（陳腐化していれば効かない）。水道橋の絵が出るのは、元のゲームの水道橋だけ。 |
+| `iRange` | int（最大 4） | 水源を探す距離。 |
+| `bFreshWater` | boolean | 水道のタイルと、その隣のタイルが淡水になる。灌漑や都市の淡水の衛生にも効く。 |
+| `iHealthPerPlot` | int | 水源までの距離 1 タイルにつき、都市の衛生（長さは 1〜4）。 |
+| `PlotYieldChanges` | `<iYield>` のリスト | 水道が通る自国のタイルと、終点の水源のタイルの産出。水道が何本通っても 1 回。山岳のような通行できないタイルには付かない。 |
+
+- **水源**は、範囲の中でいちばん遠い山岳・湖・オアシス（淡水を与える地形の特徴）です。間に海があるものは選びません。範囲になければ、隣の丘陵を長さ 1 の水源にします。
+- **水道**は、都市と水源を結ぶ直線のタイル（両端を除く）です。
+- 複数の志向にあるときは、`iRange` は最大、衛生と産出は合計、`bFreshWater` はどれか 1 つが持てば有効です。
+- 開拓者や自分の都市を選ぶと、レンズに水道と水源が出ます。AI は、都市の場所の評価と水道橋の評価に入れます。
+- 水道橋の絵を伸ばすために `CIV4DetailManager.xml` を変えています。`AQUEDUCT_PLOT_SEARCH_DIST` は、DLL の最大の距離と同じ 4 のままにしてください。
+- Python: `CvTraitInfo.getLongAqueductRange()`・`getLongAqueductBuildingClass()`・`isLongAqueductFreshWater()`・`getLongAqueductHealthPerPlot()`・`getLongAqueductPlotYieldChange(eYield)`、`CyCity.getAqueductLength()`、`CyPlot.isAqueduct()`。
+
+```xml
+<Water>
+	<LongAqueduct>
+		<BuildingClassType>BUILDINGCLASS_AQUEDUCT</BuildingClassType>
+		<iRange>4</iRange>
+		<bFreshWater>1</bFreshWater>
+		<iHealthPerPlot>1</iHealthPerPlot>
+		<PlotYieldChanges>
+			<iYield>0</iYield>
+			<iYield>0</iYield>
+			<iYield>1</iYield>
+		</PlotYieldChanges>
+	</LongAqueduct>
 </Water>
 ```
 
@@ -399,6 +435,15 @@
 - 値: `<BonusHappinessChange>`（`<BonusType>`、`<iHappinessChange>`）と `<BonusHealthChange>`（`<BonusType>`、`<iHealthChange>`）のリスト。
 - その資源を持つ全都市の幸福・健康。資源ごとに、正の値は幸福、負の値は不満として数える。
 - 内訳に「資源（志向）により」の行が出る。都市画面の資源の欄の値にも含まれる。
+
+### TraitInfo/iBonusStackLimit
+
+- 値: int。同じ資源を複数持つ都市で、その資源の幸福・衛生を、持っている数だけ重ねて数えます。値は重ねて数える個数の上限です（2 なら 2 個分まで）。-1 で上限なし、0（省略）は元のゲームと同じ 1 個分です。複数の志向にあるときは、いちばん緩い値です。
+- 2 個目以降も、1 個分の値を丸ごと数えます（資源そのもの、建物の `BonusHappinessChanges`・`BonusHealthChanges`、志向の同名のタグ）。
+- 数は、都市が使える数です（交易網の中の数。輸入・企業の分も含みます）。`bModifierPerBonus` の資源は対象外です（もともと 1 個ごとに数えます）。
+- 重ねた分は「資源（志向）により」の行に出ます。そのつど計算するので、既存のセーブにも効きます。
+- AI は、重ねた分が要るか（幸福・衛生の余裕）を考えて、資源を売り買いします。
+- Python: `CyPlayer.getBonusStackLimit()`。
 
 ### TraitInfo/CommerceHappinesses、CommerceHealths
 
