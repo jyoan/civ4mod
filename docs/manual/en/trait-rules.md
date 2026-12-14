@@ -427,3 +427,9 @@ A node with seven tags.
 ### TraitInfo/iAttitudeChange
 
 - Value: int. The attitude of the other players (the AI) toward this player, +N. The diplomacy screen shows a line "impression by the trait" in the attitude list.
+
+### TraitInfo/bGraphicalOnly (v2)
+
+- Value: boolean. Write it right after `Help`.
+- The trait is left out of the list of traits in the Civilopedia. Its effects do not change.
+- Use it to hide a trait that no leader or civilization has while it stays in the XML. It is a tag common to the Infos of the base game; v2 lets traits have it too.

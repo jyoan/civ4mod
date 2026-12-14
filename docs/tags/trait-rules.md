@@ -375,3 +375,10 @@
 - AI は元の関数を通じて値を使うので、AI 側の追加はない。
 - Python: `CvTraitInfo.getLaunchDelayPercent()`・`getLaunchSuccessChange()`
 
+
+## `TraitInfo/bGraphicalOnly`
+
+- ファイル: `CIV4TraitInfos.xml`
+- BtS の Info に共通のタグ（`CvInfoBase` が読む）を、2026-12-14 に志向の Schema にも足した。`Help` のすぐ後に書く。
+- シヴィロペディアの志向の一覧に出さない（`CvPediaScreen.getSortedList` が除く）。効果や取得は変わらない。
+- どの指導者・文明も持たず、ほかの志向やイベントからも得られない志向を、XML に残したまま隠すのに使う。
