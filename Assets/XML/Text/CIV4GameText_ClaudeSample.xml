@@ -3366,4 +3366,22 @@
 		<Spanish>Click to drop %s1</Spanish>
 		<Japanese>&#12463;&#12522;&#12483;&#12463;&#12377;&#12427;&#12392;&#12300;%s1&#12301;&#12434;&#22806;&#12377;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_RELOCATE_ACROSS</Tag>
+		<English>[ICON_BULLET]Moves the city %s1_Direction across %d2 water tiles to the first land (population, buildings, stored food, great people points and the rest stay)</English>
+		<French>[ICON_BULLET]Moves the city %s1_Direction across %d2 water tiles to the first land (population, buildings, stored food, great people points and the rest stay)</French>
+		<German>[ICON_BULLET]Moves the city %s1_Direction across %d2 water tiles to the first land (population, buildings, stored food, great people points and the rest stay)</German>
+		<Italian>[ICON_BULLET]Moves the city %s1_Direction across %d2 water tiles to the first land (population, buildings, stored food, great people points and the rest stay)</Italian>
+		<Spanish>[ICON_BULLET]Moves the city %s1_Direction across %d2 water tiles to the first land (population, buildings, stored food, great people points and the rest stay)</Spanish>
+		<Japanese>[ICON_BULLET]&#27700;&#12479;&#12452;&#12523;%d2&#12388;&#12434;&#36234;&#12360;&#12390;&#12289;&#37117;&#24066;&#12434;%s1_Direction&#12398;&#26368;&#21021;&#12398;&#38520;&#12408;&#31227;&#12377;&#65288;&#20154;&#21475;&#12539;&#24314;&#36896;&#29289;&#12539;&#33988;&#31309;&#12375;&#12383;&#39135;&#26009;&#12539;&#20553;&#20154;&#12509;&#12452;&#12531;&#12488;&#12394;&#12393;&#12399;&#12381;&#12398;&#12414;&#12414;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_HELP_YIELD_BONUS_COUNT</Tag>
+		<English>[SPACE][SPACE][ICON_BULLET]Number of resources: %d1%F2</English>
+		<French>[SPACE][SPACE][ICON_BULLET]Number of resources: %d1%F2</French>
+		<German>[SPACE][SPACE][ICON_BULLET]Number of resources: %d1%F2</German>
+		<Italian>[SPACE][SPACE][ICON_BULLET]Number of resources: %d1%F2</Italian>
+		<Spanish>[SPACE][SPACE][ICON_BULLET]Number of resources: %d1%F2</Spanish>
+		<Japanese>[SPACE][SPACE][ICON_BULLET]&#36039;&#28304;&#12398;&#20491;&#25968;: %F2%d1</Japanese>
+	</TEXT>
 </Civ4GameText>

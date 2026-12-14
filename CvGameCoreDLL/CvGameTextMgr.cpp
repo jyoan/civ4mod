@@ -10808,14 +10808,24 @@ void CvGameTextMgr::setProjectHelp(CvWStringBuffer &szBuffer, ProjectTypes eProj
 		szBuffer.append(gDLL->getText("TXT_KEY_PROJECT_ENABLES_SPECIAL", GC.getSpecialBuildingInfo((SpecialBuildingTypes)(kProject.getEveryoneSpecialBuilding())).getTextKeyWide()));
 	}
 
-	// RelocateDirection (added by this mod): "Moves this city one tile north". In a city, the terrain of the new plot and
-	// what the city removes there (the feature, as citiesDestroyFeatures returns True in this mod, and the improvement)
+	// RelocateDirection (added by this mod): "Moves this city one tile north" (or across the water, RelocateWaterRanges of
+	// the traits). In a city, the terrain of the new plot and what the city removes there (the feature, as
+	// citiesDestroyFeatures returns True in this mod, and the improvement)
 	if (kProject.getRelocateDirection() != NO_DIRECTION)
 	{
-		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_PROJECT_RELOCATE_CITY", CvCity::getRelocateDirectionTextKey((DirectionTypes)kProject.getRelocateDirection())));
-
 		CvPlot* pRelocatePlot = ((pCity != NULL) ? pCity->getRelocatePlot((DirectionTypes)kProject.getRelocateDirection()) : NULL);
+		int iWaterPlots = ((pRelocatePlot != NULL) ? (stepDistance(pCity->getX_INLINE(), pCity->getY_INLINE(), pRelocatePlot->getX_INLINE(), pRelocatePlot->getY_INLINE()) - 1) : 0);
+
+		szBuffer.append(NEWLINE);
+		if (iWaterPlots > 0)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_PROJECT_RELOCATE_ACROSS", CvCity::getRelocateDirectionTextKey((DirectionTypes)kProject.getRelocateDirection()), iWaterPlots));
+		}
+		else
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_PROJECT_RELOCATE_CITY", CvCity::getRelocateDirectionTextKey((DirectionTypes)kProject.getRelocateDirection())));
+		}
+
 		if (pRelocatePlot != NULL)
 		{
 			szBuffer.append(NEWLINE);
@@ -15888,6 +15898,7 @@ void CvGameTextMgr::setBaseYieldBreakdownHelp(CvWStringBuffer &szBuffer, CvCity&
 	int iTraitOther;
 	int iTradeRoutes = 0;
 	int iCorporations = 0;
+	int iBonusCount;	// added by this mod
 	int iAngry;
 	int iUnhealthy;
 	int iOther;
@@ -15931,9 +15942,10 @@ void CvGameTextMgr::setBaseYieldBreakdownHelp(CvWStringBuffer &szBuffer, CvCity&
 
 	iTradeRoutes = city.getTradeYield(eYieldType);
 	iCorporations = city.getCorporationYield(eYieldType);
+	iBonusCount = city.getBonusCountYield(eYieldType);	// BonusCountYields of the traits
 	iAngry = city.getAngryYield(eYieldType);
 	iUnhealthy = city.getUnhealthyYield(eYieldType);
-	iOther = city.getBaseYieldRate(eYieldType) - iPlots - iSpecialists - iBuildings - iTraits - iTradeRoutes - iCorporations - iAngry - iUnhealthy;
+	iOther = city.getBaseYieldRate(eYieldType) - iPlots - iSpecialists - iBuildings - iTraits - iTradeRoutes - iCorporations - iBonusCount - iAngry - iUnhealthy;
 
 	szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_YIELD_PLOTS", iPlots, info.getChar()));
 	szBuffer.append(NEWLINE);
@@ -16003,6 +16015,12 @@ void CvGameTextMgr::setBaseYieldBreakdownHelp(CvWStringBuffer &szBuffer, CvCity&
 	if (iCorporations != 0)
 	{
 		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_YIELD_CORPORATIONS", iCorporations, info.getChar()));
+		szBuffer.append(NEWLINE);
+	}
+
+	if (iBonusCount != 0)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_YIELD_BONUS_COUNT", iBonusCount, info.getChar()));
 		szBuffer.append(NEWLINE);
 	}
 

@@ -564,6 +564,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 		m_aiTradeYield[iI] = 0;
 		m_aiCorporationYield[iI] = 0;
 		m_aiExtraSpecialistYield[iI] = 0;
+		m_aiBonusCountYield[iI] = 0;	// added by this mod
 	}
 
 	for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
@@ -1191,6 +1192,7 @@ void CvCity::doTurn()
 
 			iCount += getTradeYield((YieldTypes)iI);
 			iCount += getCorporationYield((YieldTypes)iI);
+			iCount += getBonusCountYield((YieldTypes)iI);	// added by this mod
 
 			FAssert(iCount == getBaseYieldRate((YieldTypes)iI));
 		}
@@ -10331,6 +10333,52 @@ int CvCity::getCorporationYield(YieldTypes eIndex) const
 	return m_aiCorporationYield[eIndex];
 }
 
+// BonusCountYields of the traits (added by this mod)
+int CvCity::getBonusCountYield(YieldTypes eIndex) const
+{
+	FAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
+	FAssertMsg(eIndex < NUM_YIELD_TYPES, "eIndex expected to be < NUM_YIELD_TYPES");
+	return m_aiBonusCountYield[eIndex];
+}
+
+// As the corporations, the base yields grow with the number of copies of each bonus the city has (getNumBonuses: connected,
+// imported, absorbed by the transform of an improvement). The traits give 1/100 per copy; the total of a yield is rounded up
+void CvCity::updateBonusCountYields()
+{
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	bool bAny;
+	int iTotal;
+	int iNewYield;
+	int iOldYield;
+	int iI, iJ;
+
+	bAny = kOwner.hasTraitFlag(&CvTraitInfo::isAnyBonusCountYield);
+
+	for (iI = 0; iI < NUM_YIELD_TYPES; iI++)
+	{
+		iTotal = 0;
+		if (bAny)
+		{
+			for (iJ = 0; iJ < GC.getNumBonusInfos(); iJ++)
+			{
+				if (getNumBonuses((BonusTypes)iJ) > 0)
+				{
+					iTotal += kOwner.getBonusCountYield((BonusTypes)iJ, (YieldTypes)iI) * getNumBonuses((BonusTypes)iJ);
+				}
+			}
+		}
+
+		iNewYield = ((iTotal >= 0) ? ((iTotal + 99) / 100) : -((99 - iTotal) / 100));
+		iOldYield = m_aiBonusCountYield[iI];
+
+		if (iNewYield != iOldYield)
+		{
+			m_aiBonusCountYield[iI] = iNewYield;
+			changeBaseYieldRate((YieldTypes)iI, (iNewYield - iOldYield));
+		}
+	}
+}
+
 void CvCity::setCorporationYield(YieldTypes eIndex, int iNewValue)
 {
 	int iOldValue;
@@ -10544,6 +10592,8 @@ void CvCity::updateCorporationBonus()
 			updateBuildingChangesForBonus((BonusTypes)iI);	// added by this mod
 		}
 	}			
+
+	updateBonusCountYields();	// added by this mod
 }
 
 
@@ -11235,6 +11285,7 @@ void CvCity::changeNumBonuses(BonusTypes eIndex, int iChange)
 		int iOldEffectCount = getBonusEffectCount(eIndex);	// added by this mod
 
 		m_paiNumBonuses[eIndex] += iChange;
+		updateBonusCountYields();	// added by this mod
 
 		// The effects count once, or once per copy with bModifierPerBonus (changed by this mod)
 		if (getBonusEffectCount(eIndex) != iOldEffectCount)
@@ -13409,6 +13460,7 @@ void CvCity::pushOrder(OrderTypes eOrder, int iData1, int iData2, bool bSave, bo
 			gDLL->getInterfaceIFace()->setDirty(SelectionButtons_DIRTY_BIT, true);
 			gDLL->getInterfaceIFace()->setDirty(CityScreen_DIRTY_BIT, true);
 			gDLL->getInterfaceIFace()->setDirty(PlotListButtons_DIRTY_BIT, true);
+			gDLL->getInterfaceIFace()->setDirty(ColoredPlots_DIRTY_BIT, true);	// added by this mod: the destination of a move
 		}
 	}
 }
@@ -13877,6 +13929,7 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 			gDLL->getInterfaceIFace()->setDirty(SelectionButtons_DIRTY_BIT, true);
 			gDLL->getInterfaceIFace()->setDirty(CityScreen_DIRTY_BIT, true);
 			gDLL->getInterfaceIFace()->setDirty(PlotListButtons_DIRTY_BIT, true);
+			gDLL->getInterfaceIFace()->setDirty(ColoredPlots_DIRTY_BIT, true);	// added by this mod: the destination of a move
 		}
 	}
 }
@@ -14936,6 +14989,12 @@ void CvCity::read(FDataStreamBase* pStream)
 		pStream->Read(&m_bAqueductFreshWater);
 	}
 
+	// uiFlag < 12: saved before BonusCountYields of the traits existed (added by this mod)
+	if (uiFlag > 11)
+	{
+		pStream->Read(NUM_YIELD_TYPES, m_aiBonusCountYield);
+	}
+
 	// not saved (added by this mod): the wonder in production when the game was saved counts as announced
 	m_eRevealedWonderProduction = getProductionBuilding();
 	if (m_eRevealedWonderProduction != NO_BUILDING && !isWorldWonderClass((BuildingClassTypes)GC.getBuildingInfo(m_eRevealedWonderProduction).getBuildingClassType()))
@@ -14995,7 +15054,7 @@ void CvCity::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag=11;	// 11: m_iAqueductSourceX, m_iAqueductSourceY, m_bAqueductFreshWater, 10: m_paiAbsorbedBonus, 9: fourth ring of city plots, 8: m_eFormerCapitalOwner, m_bAcquiredByConquest, 1: plot radius, 2: m_aiDynamicBuildingYield, 3: m_paiBuildingChangeSpecialist, 4: m_aiAngryYield, m_aiUnhealthyYield, m_aiAngryCommerce, m_aiUnhealthyCommerce, 5: m_iCultureRange, 6: m_eHurriedUnit, m_eHurriedUnitHurry, 7: m_iImprovementProduction (added by this mod)
+	uint uiFlag=12;	// 12: m_aiBonusCountYield, 11: m_iAqueductSourceX, m_iAqueductSourceY, m_bAqueductFreshWater, 10: m_paiAbsorbedBonus, 9: fourth ring of city plots, 8: m_eFormerCapitalOwner, m_bAcquiredByConquest, 1: plot radius, 2: m_aiDynamicBuildingYield, 3: m_paiBuildingChangeSpecialist, 4: m_aiAngryYield, m_aiUnhealthyYield, m_aiAngryCommerce, m_aiUnhealthyCommerce, 5: m_iCultureRange, 6: m_eHurriedUnit, m_eHurriedUnitHurry, 7: m_iImprovementProduction (added by this mod)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iID);
@@ -15228,6 +15287,7 @@ void CvCity::write(FDataStreamBase* pStream)
 	pStream->Write(m_iAqueductSourceX);	// added by this mod
 	pStream->Write(m_iAqueductSourceY);	// added by this mod
 	pStream->Write(m_bAqueductFreshWater);	// added by this mod
+	pStream->Write(NUM_YIELD_TYPES, m_aiBonusCountYield);	// added by this mod
 }
 
 

@@ -1,6 +1,7 @@
 // CvCityRelocate.cpp (added by this mod)
 //
-// RelocateDirection of the projects: the city that completes the project moves one plot that way. The same CvCity
+// RelocateDirection of the projects: the city that completes the project moves one plot that way, or, with
+// RelocateWaterRanges of the traits, across water to the first land that way. The same CvCity
 // object changes its plot, so it keeps everything (population, stored food, great people points, culture, buildings,
 // settled great people, production, the city ID): CvCity::kill and CvCity::init are not used, so there are no ruins,
 // no city lost event, no new name and no palace moved to another city. What depends on the plot is moved: the city
@@ -30,19 +31,43 @@
 #include "CvDLLPythonIFaceBase.h"
 #include "CvDLLEntityIFaceBase.h"
 #include "CvDLLInterfaceIFaceBase.h"
+#include "CvDLLEngineIFaceBase.h"
 
-// The plot one step in the direction, or NULL (the edge of a map that does not wrap)
+// The plot the city would move to in the direction: the adjacent plot or, when that is water, the first land plot in that
+// straight line past at most CvPlayer::getRelocateWaterPlots() water plots (RelocateWaterRanges of the traits). NULL at
+// the edge of a map that does not wrap, or when the water is too wide
 CvPlot* CvCity::getRelocatePlot(DirectionTypes eDirection) const
 {
+	CvPlot* pPlot;
+	int iMaxWater;
+	int iWater;
+
 	if (eDirection < 0 || eDirection >= NUM_DIRECTION_TYPES)
 	{
 		return NULL;
 	}
 
-	return plotDirection(getX_INLINE(), getY_INLINE(), eDirection);
+	pPlot = plotDirection(getX_INLINE(), getY_INLINE(), eDirection);
+
+	if (pPlot != NULL && pPlot->isWater())
+	{
+		iMaxWater = GET_PLAYER(getOwnerINLINE()).getRelocateWaterPlots();
+
+		for (iWater = 1; pPlot != NULL && pPlot->isWater(); iWater++)
+		{
+			if (iWater > iMaxWater)
+			{
+				return NULL;
+			}
+
+			pPlot = plotDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), eDirection);
+		}
+	}
+
+	return pPlot;
 }
 
-// The city can move one plot in the direction: a land plot of the same area where the owner could found a city
+// The city can move in the direction: a land plot (getRelocatePlot) the team knows, where the owner could found a city
 // (terrain, feature, landmark, foreign territory, the distance to the other cities with iMinCityRangeChange of the
 // traits), with this city not counted for the distance and without the limits on the number of cities (the number does
 // not change), and without visible enemy units
@@ -61,8 +86,8 @@ bool CvCity::canRelocate(DirectionTypes eDirection) const
 		return false;
 	}
 
-	// The same land, so the counts of the area stay as they are
-	if (pNewPlot->area() != area())
+	// Across water the land may be unexplored: the button would tell what is there
+	if (!pNewPlot->isRevealed(getTeam(), false))
 	{
 		return false;
 	}
@@ -121,7 +146,101 @@ void CvCity::changeCultureRangeCitiesAround(const CvPlot* pCenter, int iChange)
 	}
 }
 
-// Moves the city one plot in the direction. False (nothing done) if it cannot move there (canRelocate)
+// The destination of the move the city is building (RelocateDirection of the project), on the map and on the city screen:
+// the plot filled and its city radius outlined. Called by CvGame::updateColoredPlots for the selected cities of the active
+// player
+void CvCity::showRelocateColoredPlots() const
+{
+	DirectionTypes eDirection;
+	ProjectTypes eProject;
+	CvPlot* pNewPlot;
+	CvPlot* pLoopPlot;
+	int iI;
+
+	eProject = getProductionProject();
+	if (eProject == NO_PROJECT)
+	{
+		return;
+	}
+
+	eDirection = (DirectionTypes)GC.getProjectInfo(eProject).getRelocateDirection();
+	if (eDirection == NO_DIRECTION || !canRelocate(eDirection))
+	{
+		return;
+	}
+
+	pNewPlot = getRelocatePlot(eDirection);
+
+	NiColorA color(0.1f, 1.0f, 0.2f, 0.6f);
+	gDLL->getEngineIFace()->addColoredPlot(pNewPlot->getX_INLINE(), pNewPlot->getY_INLINE(), color, PLOT_STYLE_BOX_FILL, PLOT_LANDSCAPE_LAYER_BASE);
+
+	color.a = 1.0f;
+	for (iI = 0; iI < getNumCityPlots(); iI++)
+	{
+		pLoopPlot = plotCity(pNewPlot->getX_INLINE(), pNewPlot->getY_INLINE(), iI);
+
+		if (pLoopPlot != NULL)
+		{
+			gDLL->getEngineIFace()->fillAreaBorderPlot(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), color, AREA_BORDER_LAYER_CITY_RADIUS);
+		}
+	}
+}
+
+// The values of the city in the counts of pArea: added (iChange 1) or taken away (-1). For CvPlot::processArea and for a
+// city that moves to another area (relocate)
+void CvCity::changeAreaCounts(CvArea* pArea, int iChange)
+{
+	int iI, iJ;
+
+	// XXX make sure all of this (esp. the changePower()) syncs up...
+	pArea->changePower(getOwnerINLINE(), (getPopulationPower(getPopulation()) * iChange));
+
+	pArea->changeCitiesPerPlayer(getOwnerINLINE(), iChange);
+	pArea->changePopulationPerPlayer(getOwnerINLINE(), (getPopulation() * iChange));
+
+	for (iI = 0; iI < GC.getNumBuildingInfos(); ++iI)
+	{
+		if (getNumActiveBuilding((BuildingTypes)iI) > 0)
+		{
+			pArea->changePower(getOwnerINLINE(), (GC.getBuildingInfo((BuildingTypes)iI).getPowerValue() * iChange * getNumActiveBuilding((BuildingTypes)iI)));
+
+			if (GC.getBuildingInfo((BuildingTypes) iI).getAreaHealth() > 0)
+			{
+				pArea->changeBuildingGoodHealth(getOwnerINLINE(), (GC.getBuildingInfo((BuildingTypes)iI).getAreaHealth() * iChange * getNumActiveBuilding((BuildingTypes)iI)));
+			}
+			else
+			{
+				pArea->changeBuildingBadHealth(getOwnerINLINE(), (GC.getBuildingInfo((BuildingTypes)iI).getAreaHealth() * iChange * getNumActiveBuilding((BuildingTypes)iI)));
+			}
+			pArea->changeBuildingHappiness(getOwnerINLINE(), (GC.getBuildingInfo((BuildingTypes)iI).getAreaHappiness() * iChange * getNumActiveBuilding((BuildingTypes)iI)));
+			pArea->changeFreeSpecialist(getOwnerINLINE(), (GC.getBuildingInfo((BuildingTypes)iI).getAreaFreeSpecialist() * iChange * getNumActiveBuilding((BuildingTypes)iI)));
+
+			pArea->changeCleanPowerCount(getTeam(), ((GC.getBuildingInfo((BuildingTypes)iI).isAreaCleanPower()) ? iChange * getNumActiveBuilding((BuildingTypes)iI) : 0));
+
+			pArea->changeBorderObstacleCount(getTeam(), ((GC.getBuildingInfo((BuildingTypes)iI).isAreaBorderObstacle()) ? iChange * getNumActiveBuilding((BuildingTypes)iI) : 0));
+
+			for (iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
+			{
+				pArea->changeYieldRateModifier(getOwnerINLINE(), ((YieldTypes)iJ), (GC.getBuildingInfo((BuildingTypes)iI).getAreaYieldModifier(iJ) * iChange * getNumActiveBuilding((BuildingTypes)iI)));
+			}
+		}
+	}
+
+	for (iI = 0; iI < NUM_UNITAI_TYPES; ++iI)
+	{
+		pArea->changeNumTrainAIUnits(getOwnerINLINE(), ((UnitAITypes)iI), (getNumTrainUnitAI((UnitAITypes)iI) * iChange));
+	}
+
+	for (iI = 0; iI < MAX_PLAYERS; ++iI)
+	{
+		if (pArea->getTargetCity((PlayerTypes)iI) == this)
+		{
+			pArea->setTargetCity(((PlayerTypes)iI), NULL);
+		}
+	}
+}
+
+// Moves the city in the direction. False (nothing done) if it cannot move there (canRelocate)
 bool CvCity::relocate(DirectionTypes eDirection)
 {
 	CLLNode<IDInfo>* pUnitNode;
@@ -131,6 +250,8 @@ bool CvCity::relocate(DirectionTypes eDirection)
 	CvPlot* pNewPlot;
 	CvPlot* pLoopPlot;
 	CvUnit* pLoopUnit;
+	CvArea* pOldArea;
+	bool bNewArea;
 	TeamTypes eLoopTeam;
 	int iI;
 
@@ -141,6 +262,8 @@ bool CvCity::relocate(DirectionTypes eDirection)
 
 	pOldPlot = plot();
 	pNewPlot = getRelocatePlot(eDirection);
+	pOldArea = area();
+	bNewArea = (pNewPlot->area() != pOldArea);	// across water
 
 	if (isCitySelected())
 	{
@@ -203,8 +326,19 @@ bool CvCity::relocate(DirectionTypes eDirection)
 		}
 	}
 
+	// The counts of the areas follow the city (before the plot of the city changes)
+	if (bNewArea)
+	{
+		changeAreaCounts(pOldArea, -1);
+	}
+
 	m_iX = pNewPlot->getX_INLINE();
 	m_iY = pNewPlot->getY_INLINE();
+
+	if (bNewArea)
+	{
+		changeAreaCounts(area(), 1);
+	}
 
 	// The new plot, as in CvCity::init
 	if (pNewPlot->getCulture(getOwnerINLINE()) < GC.getDefineINT("FREE_CITY_CULTURE"))
@@ -314,6 +448,10 @@ bool CvCity::relocate(DirectionTypes eDirection)
 	updateDynamicBuildingYields();	// YieldChanges of the traits (added by this mod)
 	updateCityEffects();	// CityCondition of the traits: the conditions about the plot
 	updateEspionageVisibility(true);
+	if (bNewArea)
+	{
+		updateCommerce();	// the modifiers of the buildings of the area
+	}
 
 	GET_PLAYER(getOwnerINLINE()).updateMaintenance();
 	GET_PLAYER(getOwnerINLINE()).updateNearbyCityCommerce();	// NearbyCityCommerce of the traits (added by this mod)

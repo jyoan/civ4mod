@@ -166,6 +166,18 @@
 - 建物クラスは志向より後に読み込まれるので、`readPass3()` で番号に変える。
 - Python は `CyPlayer.getMaxPlayerBuildingClassInstances(eBuildingClass)`、`CvTraitInfo.getNationalWonderMaxChange(iBuildingClass)`
 
+## `TraitInfo/RelocateWaterRanges`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-15（フン族の群島対策の案）。都市の移動（`ProjectInfo/RelocateDirection`。`civic.md`）が、技術に応じて水タイルを越えられる。
+- `<RelocateWaterRange>`（`TechType` + `iWaterPlots`）を何個でも。持っている技術の中で最も大きい値（複数の志向があるときも最大）。
+- 移動する方向の隣が水なら、その直線上で `iWaterPlots` 以下の水を越えた最初の陸が移転先（`CvCity::getRelocatePlot`）。隣が陸なら今までどおり 1 タイル。
+- 水を越える移転先は、自分のチームに見えたことがある（`isRevealed`）タイルに限る。ほかの条件は 1 タイルの移動と同じ。
+- 別の大陸に移るときは、大陸ごとの集計（都市数・人口・建物の大陸への効果・生産中のユニットの AI の数など）を移し替える（`CvCity::changeAreaCounts`。`CvPlot::processArea` も同じ関数を使う）。
+- 首都と別の大陸の都市には、BtS の植民地の維持費がかかる。
+- 説明文は技術ごとに 1 行（`TXT_KEY_TRAIT_RELOCATE_WATER`）。プロジェクトの説明は「水タイル N つを越えて」（`TXT_KEY_PROJECT_RELOCATE_ACROSS`）。
+- Python は `CvTraitInfo.getRelocateWaterPlots(iTech)`
+
 ## `TraitInfo/CityEffects`
 
 - ファイル: `CIV4TraitInfos.xml`

@@ -30,12 +30,14 @@ public:
 
 	void kill(bool bUpdatePlotGroups);																								// Exposed to Python
 
-	// RelocateDirection of the projects (added by this mod, CvCityRelocate.cpp): the same city moves one plot, keeping all
-	// its data
-	CvPlot* getRelocatePlot(DirectionTypes eDirection) const;	// Exposed to Python: the plot one step that way, or NULL
+	// RelocateDirection of the projects (added by this mod, CvCityRelocate.cpp): the same city moves one plot, or across
+	// water, keeping all its data
+	CvPlot* getRelocatePlot(DirectionTypes eDirection) const;	// Exposed to Python: the plot it would move to, or NULL
 	bool canRelocate(DirectionTypes eDirection) const;			// Exposed to Python
 	bool relocate(DirectionTypes eDirection);
 	static const wchar* getRelocateDirectionTextKey(DirectionTypes eDirection);	// the name of the direction
+	void showRelocateColoredPlots() const;	// the destination of the move in production, on the map
+	void changeAreaCounts(CvArea* pArea, int iChange);	// the values of the city in the counts of the area
 
 	void doTurn();
 
@@ -752,6 +754,10 @@ public:
 	void updateCorporationYield(YieldTypes eIndex);
 	void updateCorporationBonus();
 
+	// BonusCountYields of the traits (added by this mod): base yields for each copy of the bonuses of the city
+	int getBonusCountYield(YieldTypes eIndex) const;
+	void updateBonusCountYields();
+
 	int getCommerceRateModifier(CommerceTypes eIndex) const;										// Exposed to Python
 	void changeCommerceRateModifier(CommerceTypes eIndex, int iChange);
 
@@ -1207,6 +1213,7 @@ protected:
 	int* m_aiBonusYieldRateModifier;
 	int* m_aiTradeYield;
 	int* m_aiCorporationYield;
+	int m_aiBonusCountYield[NUM_YIELD_TYPES];	// added by this mod
 	int* m_aiExtraSpecialistYield;
 	int* m_aiCommerceRate;
 	int* m_aiProductionToCommerceModifier;

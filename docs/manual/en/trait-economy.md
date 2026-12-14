@@ -176,6 +176,24 @@ The aqueduct of a city reaches a water source far away (v2).
 </Water>
 ```
 
+### TraitInfo/BonusCountYields
+
+As with the corporations, the yields of a city grow with the number of copies of each resource it can use (v2).
+
+- Value: a list of `<BonusCountYield>` (`<BonusType>` and `<YieldsProduced>`). The `<iYield>` values are food, production and commerce, in 1/100 as for the corporations (50 = 0.5).
+- The count includes developed resources, resources connected through the trade network and imported, and resources absorbed by a changing improvement (`Transform`).
+- Each yield is added up and then rounded up. There is no maintenance cost. The percentage modifiers of buildings apply.
+- The help shows one line per yield and value. Python: `CvTraitInfo.getBonusCountYield(iBonus, iYield)`.
+
+```xml
+<BonusCountYields>
+	<BonusCountYield>
+		<BonusType>BONUS_WHEAT</BonusType>
+		<YieldsProduced><iYield>50</iYield><iYield>0</iYield><iYield>0</iYield></YieldsProduced>
+	</BonusCountYield>
+</BonusCountYields>
+```
+
 ### TraitInfo/BonusYieldChanges
 
 - Value: a list of `<BonusYieldChange>` with `<BonusType>` and `<Yields>`.

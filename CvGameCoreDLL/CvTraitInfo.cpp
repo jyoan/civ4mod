@@ -568,6 +568,38 @@ int CvTraitInfo::getGoldenAgeGreatPeopleRateModifier() const
 	return m_iGoldenAgeGreatPeopleRateModifier;
 }
 
+// BonusCountYields (added by this mod): yields in every city for each copy of the bonus it has, in 1/100
+int CvTraitInfo::getBonusCountYield(int iBonus, int iYield) const
+{
+	FAssertMsg(iBonus < GC.getNumBonusInfos(), "Index out of bounds");
+	FAssertMsg(iYield < NUM_YIELD_TYPES, "Index out of bounds");
+
+	if ((iBonus < 0) || (iBonus >= (int)m_aaiBonusCountYield.size()) || (iYield < 0) || (iYield >= NUM_YIELD_TYPES))
+	{
+		return 0;
+	}
+
+	return m_aaiBonusCountYield[iBonus][iYield];
+}
+
+bool CvTraitInfo::isAnyBonusCountYield() const
+{
+	return !m_aaiBonusCountYield.empty();
+}
+
+// RelocateWaterRanges (added by this mod): the water plots a moving city can cross with the tech
+int CvTraitInfo::getRelocateWaterPlots(int iTech) const
+{
+	FAssertMsg(iTech < GC.getNumTechInfos(), "Index out of bounds");
+
+	if ((iTech < 0) || (iTech >= (int)m_aiRelocateWaterPlots.size()))
+	{
+		return 0;
+	}
+
+	return m_aiRelocateWaterPlots[iTech];
+}
+
 // Yields of the plots with the bonus in the territory of the player (BonusYieldChanges)
 int CvTraitInfo::getBonusYieldChange(int iBonus, int iYield) const
 {
@@ -4393,6 +4425,10 @@ void CvTraitInfo::readUnitAndCityValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iWeLoveTheKingChance, "iWeLoveTheKingChance");
 	// The specialists are loaded before the traits
 	readTypeValueList(pXML, "SpecialistSlotChanges", "SpecialistSlotChange", "SpecialistType", "iSlots", GC.getNumSpecialistInfos(), m_aiSpecialistSlotChange);
+	// The techs are loaded before the traits
+	readTypeValueList(pXML, "RelocateWaterRanges", "RelocateWaterRange", "TechType", "iWaterPlots", GC.getNumTechInfos(), m_aiRelocateWaterPlots);
+	// The values of the corporations (1/100 per copy). The bonuses are loaded after the traits: readPass3()
+	readYieldChanges(pXML, "BonusCountYields", "BonusCountYield", "BonusType", "YieldsProduced", m_aszBonusCountYieldTypes, m_aaiBonusCountYieldValues);
 	// The hurries are loaded after the traits: readPass3() finds the types
 	// Same format as BonusYieldChanges. Resolved in readPass3()
 	readYieldChanges(pXML, "ImprovedBonusYieldChanges", "ImprovedBonusYieldChange", "BonusType", "Yields", m_aszImprovedBonusYieldChangeTypes, m_aaiImprovedBonusYieldChangeValues);
@@ -5310,6 +5346,10 @@ bool CvTraitInfo::readPass3()
 	resolveYieldChanges("BonusYieldChanges", m_aszBonusYieldChangeTypes, m_aaiBonusYieldChangeValues, GC.getNumBonusInfos(), m_aaiBonusYieldChange);
 	m_aszBonusYieldChangeTypes.clear();
 	m_aaiBonusYieldChangeValues.clear();
+
+	resolveYieldChanges("BonusCountYields", m_aszBonusCountYieldTypes, m_aaiBonusCountYieldValues, GC.getNumBonusInfos(), m_aaiBonusCountYield);
+	m_aszBonusCountYieldTypes.clear();
+	m_aaiBonusCountYieldValues.clear();
 
 	m_iNewCityCultureLevel = NO_CULTURELEVEL;
 	if (!m_szNewCityCultureLevel.empty() && m_szNewCityCultureLevel != "NONE")

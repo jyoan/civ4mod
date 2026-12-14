@@ -1527,6 +1527,34 @@ void CvGameTextMgr::parseTraitUnitAndCityEffects(CvWStringBuffer& szHelpString, 
 		}
 	}
 
+	// BonusCountYields: one line per yield and value, "+0.50 food in every city for each of these resources: wheat, rice"
+	for (iI = 0; iI < NUM_YIELD_TYPES; iI++)
+	{
+		iLast = 0;
+
+		for (iJ = 0; iJ < GC.getNumBonusInfos(); iJ++)
+		{
+			iValue = kTrait.getBonusCountYield(iJ, iI);
+			if (iValue != 0)
+			{
+				CvWString szStart;
+				szStart.Format(L"%s  %s", NEWLINE, gDLL->getText("TXT_KEY_TRAIT_BONUS_COUNT_YIELD", formatHundredths(iValue).GetCString(), GC.getYieldInfo((YieldTypes)iI).getChar()).c_str());
+				setListHelp(szHelpString, szStart.GetCString(), getLinkText(GC.getBonusInfo((BonusTypes)iJ).getDescription()).GetCString(), L", ", (iValue != iLast));
+				iLast = iValue;
+			}
+		}
+	}
+
+	// RelocateWaterRanges: one line per tech
+	for (iJ = 0; iJ < GC.getNumTechInfos(); iJ++)
+	{
+		iValue = kTrait.getRelocateWaterPlots(iJ);
+		if (iValue > 0)
+		{
+			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_RELOCATE_WATER", GC.getTechInfo((TechTypes)iJ).getTextKeyWide(), iValue));
+		}
+	}
+
 	// HappyYieldPercents and the like: "+0.50 food per extra happiness"
 	for (iI = 0; iI < NUM_YIELD_TYPES; iI++)
 	{

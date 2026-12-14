@@ -191,6 +191,19 @@
 - 資源は志向より後に読み込まれるので、`readPass3()` で番号に変える。
 - 説明文は地形・地形の特徴・施設と同じ行にまとめる
 
+## `TraitInfo/BonusCountYields`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-15（フン族の群島対策の案）。企業のように、都市が使える資源の個数に応じて都市の基礎産出が増える。
+- `<BonusCountYield>`（`BonusType` + `YieldsProduced`）を何個でも。`YieldsProduced` の `<iYield>` は食料・生産・商業で、値は企業と同じ 1/100（50 = 0.5）。
+- 個数は `CvCity::getNumBonuses`: 開発した資源、交易網でつながった資源と輸入、施設の変化（`Transform` の `bAbsorbBonus`）で吸収した資源、企業が作る資源。
+- 産出ごとに全部の資源を合計してから切り上げる（`CvCity::updateBonusCountYields`）。維持費はかからない。
+- 基礎産出に入る（建物などの % が掛かる）。都市画面の産出の内訳は「資源の個数」（`TXT_KEY_MISC_HELP_YIELD_BONUS_COUNT`）。
+- 数え直すのは、資源の個数が変わるとき（`changeNumBonuses`・`updateCorporationBonus`）と、ゲーム中に志向を得る・失うとき（`updateTraitDependents`）。
+- 値はセーブする（`CvCity` の `uiFlag` 12）。
+- 資源は志向より後に読み込まれるので、`readPass3()` で番号に変える。
+- 説明文は産出と値ごとに 1 行（`TXT_KEY_TRAIT_BONUS_COUNT_YIELD`）。Python は `CvTraitInfo.getBonusCountYield(iBonus, iYield)`
+
 ## `TraitInfo/WorldWonderCommerceChanges`、`GlobalWorldWonderCommerceChanges`
 
 - ファイル: `CIV4TraitInfos.xml`

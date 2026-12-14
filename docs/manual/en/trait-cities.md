@@ -108,6 +108,25 @@ Some tags have a building version with the same name; it is noted where it appli
 </CityFoundedUnits>
 ```
 
+### TraitInfo/RelocateWaterRanges
+
+A moving city (`ProjectInfo/RelocateDirection`) can cross water, depending on the techs (v2).
+
+- Value: a list of `<RelocateWaterRange>` (`<TechType>` and `<iWaterPlots>`). The largest value among the known techs is used.
+- When the adjacent tile in the direction is water, the city moves to the first land in that straight line past at most `iWaterPlots` water tiles. When it is land, the city moves one tile.
+- Across water the destination must be a tile you have seen. The founding rules are the same as for a one-tile move.
+- A city on another landmass than the capital pays the colony maintenance of the base game.
+- Python: `CvTraitInfo.getRelocateWaterPlots(iTech)`.
+
+```xml
+<RelocateWaterRanges>
+	<RelocateWaterRange>
+		<TechType>TECH_SAILING</TechType>
+		<iWaterPlots>1</iWaterPlots>
+	</RelocateWaterRange>
+</RelocateWaterRanges>
+```
+
 ## Conquered cities and culture flip
 
 ### TraitInfo/iOccupationTimeModifier

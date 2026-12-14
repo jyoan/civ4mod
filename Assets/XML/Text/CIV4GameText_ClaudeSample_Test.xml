@@ -2514,4 +2514,31 @@
 		<Spanish>Test Civic (Labyrinth)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#36855;&#23470;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_SEA_NOMAD</Tag>
+		<English>Test Trait (Sea Nomad)</English>
+		<French>Test Trait (Sea Nomad)</French>
+		<German>Test Trait (Sea Nomad)</German>
+		<Italian>Test Trait (Sea Nomad)</Italian>
+		<Spanish>Test Trait (Sea Nomad)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#28023;&#12398;&#36938;&#29287;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_SEA_NOMAD_SHORT</Tag>
+		<English>Sea Nomad</English>
+		<French>Sea Nomad</French>
+		<German>Sea Nomad</German>
+		<Italian>Sea Nomad</Italian>
+		<Spanish>Sea Nomad</Spanish>
+		<Japanese>&#28023;&#29287;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_SEA_NOMAD</Tag>
+		<English>Test Civic (Sea Nomad)</English>
+		<French>Test Civic (Sea Nomad)</French>
+		<German>Test Civic (Sea Nomad)</German>
+		<Italian>Test Civic (Sea Nomad)</Italian>
+		<Spanish>Test Civic (Sea Nomad)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#28023;&#12398;&#36938;&#29287;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>
