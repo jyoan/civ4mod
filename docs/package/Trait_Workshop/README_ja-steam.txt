@@ -1,7 +1,7 @@
 ﻿Trait Workshop（トレイトワークショップ）
 Civilization IV: Beyond the Sword（Steam 英語版 3.19 + 非公式日本語化パッチ）用 Mod
 
-バージョン: 1.0
+バージョン: 2.0
 作者: jyoan
 連絡先: https://forums.civfanatics.com/members/jyoan.292259/（civfanatics のアカウント）
 
