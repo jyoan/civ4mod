@@ -93,7 +93,7 @@
 ### ImprovementInfo/bMakesPassable, iPassageMoveCost
 
 - 値: `bMakesPassable` は boolean、`iPassageMoveCost` は int。
-- 山岳など通れないタイルに作れて、陸上ユニットがその上を通れるようになる施設です（Civ6 のインカのトンネルのようなもの）。作れる地形は `TerrainMakesValids` で書きます（山岳は `TERRAIN_PEAK`）。
+- 山岳など通れないタイルに作れて、陸上ユニットがその上を通れるようになる施設です（山を歩いて越える道。山脈を抜けるトンネルは [bTunnel](#improvementinfobtunnel)）。作れる地形は `TerrainMakesValids` で書きます（山岳は `TERRAIN_PEAK`）。
 - 通れる相手は国境のふつうのルールのとおりです。`iPassageMoveCost` は追加の移動コストです（ユニットの移動力まで）。
 - 道路を引けて、交易路や資源もつながります。ほかの判定ではタイルは通れないままなので、都市は建てられず、タイルの産出も 0 のままです。
 - 作る前の山岳には、その施設を作れる労働者だけが入れます。そのため、作れる範囲の山岳は労働者の経路にも使われます。
@@ -129,6 +129,83 @@
 	<TraitType>TRAIT_EXAMPLE</TraitType>
 </PrereqOrTraits>
 <bImpassable>1</bImpassable>
+```
+
+### ImprovementInfo/AdjacentPlotYieldChanges
+
+- 値: `<AdjacentPlotYieldChange>`（`<TerrainType>` と `<Yields>`）のリスト。
+- 施設のあるタイルではなく、**隣の 8 タイル**のうち、書いた地形のタイルが産出を得ます。`TERRAIN_HILL`・`TERRAIN_PEAK` は丘陵・山岳のタイルです。
+- 隣のタイルの施設や地形の特徴は問いません。複数の施設が隣にあれば、それぞれ足します。施設のタイルと受け取るタイルの持ち主が同じときだけです。
+- 受け取るタイルを市民が働けないと意味がありません（山岳は、志向で産出を与えたときだけです）。
+- 説明文は「+1[食料] (隣接する山岳のタイルに)」のように出ます。労働者の作業の予測には含まれません。
+- Python: `CvImprovementInfo.getAdjacentPlotYieldChange(eTerrain, eYield)`。
+
+```xml
+<AdjacentPlotYieldChanges>
+	<AdjacentPlotYieldChange>
+		<TerrainType>TERRAIN_PEAK</TerrainType>
+		<Yields>
+			<iYield>1</iYield>
+		</Yields>
+	</AdjacentPlotYieldChange>
+</AdjacentPlotYieldChanges>
+```
+
+### ImprovementInfo/bEnemyTerritory
+
+- 値: boolean。元のゲームの `bOutsideBorders` 1 と一緒に書きます。
+- 交戦中の敵の領土にも造れる施設です（一夜城のような拠点）。敵の領土にある間も、施設のタイルにいる、持ち主と交戦中のチームのユニットに、`iDefenseModifier`・`iHealRateChange`・`iRangeDefenseModifier` が効きます（範囲は広がらず、施設のタイルだけ）。中立の土地でも、上のユニットに効きます。
+- 元の施設は壊れます（`bPermanent` の施設と、志向の `LockedImprovements` の施設は置き換えられません）。
+- 敵の領土では都市として機能せず、都市用の回復・昇進・駐留の効果は付きません。AI は、自分が使える施設を略奪しません。
+- 兵科のあるユニットに造らせるには、昇進の `Construction`（`promotion.md`）を使います。
+- Python: `CvImprovementInfo.isEnemyTerritory()`。
+
+### ImprovementInfo/bTunnel
+
+- 値: boolean。
+- 山脈を抜けるトンネルの入口です。`TerrainMakesValids` に `TERRAIN_PEAK` を書いて、山岳に作ります。作る前の山岳には、その施設を作れる労働者だけが入れます。
+- 8 方向につながった山岳が 1 つの山脈です。1 つの山脈に入口が 2 つ以上あると、次のようになります。
+  - 陸上ユニットが山岳を通れます（戦争中の相手の領土の山岳は、敵の道路を使えるユニットだけ）。ほかの文明も使えます。
+  - 山脈の中の移動は最小のコスト（1/60）です。入口に入るときと、山脈から出るときは、通常のコストです。
+  - 中では止まれません。出入りは入口だけです。
+  - 交易網では道路として扱い、外のタイルとは入口でつながります。
+- トンネルがなくても山岳に入れるユニット（`bCanMoveImpassable`、志向の `PassableTerrains` など）は、これまでどおりです。
+- AI の労働者は、入口が 2 つ未満の山脈に入口を作ります。
+- 説明文が出ます。山岳のタイルの説明には、その山脈の入口の数が出ます。
+- Python: `CvImprovementInfo.isTunnel()`。
+
+### ImprovementInfo/Transform
+
+- 値: ノード。`iTurns` と `NewImprovementType` は必ず書きます。
+- 市民がそのタイルで働いたターン数の合計が `iTurns` に達すると、施設が変化します（焼畑の荒廃にも、土地を良くする施設にも使えます）。数えるのは働いたターンだけで、施設が変わると 0 に戻ります。`iTurns` は、小屋の成長と同じくゲーム速度で伸び縮みします。
+
+| タグ | 値 | 意味 |
+|---|---|---|
+| `iTurns` | int | 変化するまでの、働いたターン数。 |
+| `NewImprovementType` | 施設か `NONE` | 変化後の施設。`NONE` ならなくなる。同じ施設なら、残って 0 から数え直す。 |
+| `bAbsorbBonus` | boolean | 施設が交易網に出している資源が地図から消え、働いていた都市が吸収して、都市の無償の資源になる。 |
+| `PlotChanges` | `<PlotChange>`（`PlotType` → `NewPlotType`）のリスト | 平地と丘陵が変わる。`PLOT_LAND`・`PLOT_HILLS`・`PLOT_PEAK`（山岳は変化前にだけ書ける）。 |
+| `TerrainChanges` | `<TerrainChange>`（`TerrainType` → `NewTerrainType`）のリスト | 陸の地形が変わる。 |
+| `FeatureChanges` | `<FeatureChange>`（`FeatureType` → `NewFeatureType`）のリスト | 地形の特徴が変わる。`NewFeatureType` が `NONE` ならなくなり、`FeatureType` が `NONE` なら特徴のない土地に置く。 |
+
+- 起きる順は、資源の吸収、平地と丘陵、地形、置けなくなった特徴の除去、地形の特徴、施設です。3 つのリストは、それぞれ最初に合った 1 組だけを使います（1 回の変化で 1 段階）。
+- 変化した土地に作れない施設はなくなります。作業の前提の志向や技術は見ません。
+- 施設の性質なので、どの文明がそのタイルで働いても起きます。持ち主にメッセージが出ます。タイルの説明には残りターン数、施設の説明には起きることが出ます。
+- AI は、変化を考えずに働き、施設を建て直します。
+- Python: `CvImprovementInfo.getTransformTurns()`・`getTransformImprovement()`・`isTransformAbsorbBonus()`・`getNumTransformPlotChanges()`・`getTransformPlotChangeFrom(i)`・`getTransformPlotChangeTo(i)`（`Terrain`・`Feature` も同じ形）、`CyGame.getImprovementTransformTurns(eImprovement)`、`CyPlot.getTransformProgress()`・`getTransformTurnsLeft()`、`CyCity.getAbsorbedBonus(eBonus)`。
+
+```xml
+<Transform>
+	<iTurns>10</iTurns>
+	<NewImprovementType>NONE</NewImprovementType>
+	<bAbsorbBonus>1</bAbsorbBonus>
+	<TerrainChanges>
+		<TerrainChange>
+			<TerrainType>TERRAIN_GRASS</TerrainType>
+			<NewTerrainType>TERRAIN_PLAINS</NewTerrainType>
+		</TerrainChange>
+	</TerrainChanges>
+</Transform>
 ```
 
 ## 作業
@@ -191,6 +268,21 @@
 	<UnitsFromBuild>BUILD_ROAD</UnitsFromBuild>
 </BuildInfo>
 ```
+
+### BuildInfo/bFromAdjacentPlot
+
+- 値: boolean。
+- 人間のプレイヤーは、作るタイル（ユニットのいるタイルか、隣の 8 タイル）を選んでから作業します。作業のボタンを押すと作れるタイルが緑になり、クリックすると始まります。右クリックなどで取りやめます。
+- 選んだタイルは命令として同期し、セーブされます。AI（自動化した労働者も）は、これまでどおり自分のいるタイルで作業します。
+- 通れないタイルに作る施設（`bMakesPassable`・`bTunnel`）向けです。人間の労働者は、この作業のためには通れないタイルに入らなくなります。
+- ボタンの説明に 1 行出ます。
+
+### BuildInfo/DisableTraits
+
+- 値: `<TraitType>` のリスト。
+- どれかの志向を持つプレイヤーは、その作業ができません（`PrereqOrTraits` のあとに判定します）。すでにあるタイルの施設は残り、使えます。AI も作りません。
+- 志向の説明文に「作れない施設: …」、施設の説明文に「次の志向を持つと作れない: …」と出ます。
+- Python: `CvBuildInfo.getNumDisableTraits()`・`getDisableTraits(i)`。
 
 ## 専門家
 
@@ -391,6 +483,16 @@
 </Wander>
 ```
 
+## 技術
+
+### TechInfo/DisableTraits
+
+- 値: `<TraitType>` のリスト。
+- どれかの志向を持つプレイヤーのチームでは、その技術は存在しないものとして扱います。研究・交換・窃盗・小屋などで得られず、後の技術の前提にもなりません（`AndPreReqs` からは外し、`OrPreReqs` では無いものとします）。その技術を前提とするユニットや建物などは、作れないままです。
+- すでに持っていた技術は失いません。チーム単位なので、同じチームのほかのプレイヤーも研究できません。
+- 技術の説明文と志向の説明文の両方に出ます。
+- Python: `CvTechInfo.getNumDisableTraits()`・`getDisableTraits(i)`。
+
 ## 社会制度・建物・技術が与える志向
 
 ### CivicInfo/FreeTraits（`BuildingInfo`・`TechInfo` にも同名タグ）
@@ -472,6 +574,29 @@
 <PrereqOrTraits>
 	<TraitType>TRAIT_EXAMPLE</TraitType>
 </PrereqOrTraits>
+```
+
+### ProjectInfo/RelocateDirection
+
+- 値: `DIRECTION_NORTH`〜`DIRECTION_NORTHWEST`。省略すると普通のプロジェクトです。
+- 完成すると、作った都市がその方向へ 1 タイル移ります。同じ都市のまま座標が変わるので、人口・食料・文化・建造物・定住した偉人などは、すべて残ります。
+- **移れる条件:** 同じ大陸の陸のタイルで、見えている敵がいなくて、都市を建てられること（都市間の距離は、志向の `iMinCityRangeChange` も含みます）。満たさない方向は、生産の一覧に出ません。
+- 都市にいた自分のチームのユニットは、一緒に移ります。元の場所は廃墟になりません。
+- 何度も作れるようにするには `iMaxTeamInstances` と `iMaxGlobalInstances` を -1 にし、使える文明は `PrereqOrTraits` で絞ります。
+- プロジェクトのふつうの処理（完成の通知、チームのプロジェクト数）はありません。志向のフック `PyOnProjectBuilt` は呼びます。
+- AI も、今の位置より明らかに良い方向があれば使います。人間の都市の自動生産は選びません。
+- Python: `CvProjectInfo.getRelocateDirection()`、`CyCity.canRelocate(eDirection)`・`relocate(eDirection)`（全員のコンピューターで呼んでください）。
+
+```xml
+<ProjectInfo>
+	<Type>PROJECT_EXAMPLE_MOVE_NORTH</Type>
+	<PrereqOrTraits>
+		<TraitType>TRAIT_EXAMPLE</TraitType>
+	</PrereqOrTraits>
+	<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+	<iMaxTeamInstances>-1</iMaxTeamInstances>
+	<RelocateDirection>DIRECTION_NORTH</RelocateDirection>
+</ProjectInfo>
 ```
 
 ## 技術・社会制度・ユニットのフック

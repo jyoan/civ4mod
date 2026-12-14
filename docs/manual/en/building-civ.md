@@ -10,7 +10,7 @@ Related tags are in other chapters: the building tags for founding and conquerin
 
 ### BuildingInfo/iPlotRadius, PlotRadiusCultureLevel
 
-- Value: `iPlotRadius` is an int (the largest is 3); `PlotRadiusCultureLevel` is a `CULTURELEVEL_...` (optional).
+- Value: `iPlotRadius` is an int (the largest is 4); `PlotRadiusCultureLevel` is a `CULTURELEVEL_...` (optional).
 - A city that has the building uses `iPlotRadius` as the radius of its city area. If the radius of the owner (see `iCityRadiusChange` in `trait-cities.md`) is larger, that is used. It does not stop the building from being built.
 - With `PlotRadiusCultureLevel`, it works only when the culture level of the city is at least that level.
 - The text shows "City radius 3", and with the culture level "City radius 3 with Fledgling culture or more". It has the same name as the tag in Fall from Heaven 2.

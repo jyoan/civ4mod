@@ -349,6 +349,25 @@ The same node and the same tags exist in `UnitInfo` (`CIV4UnitInfos.xml`). The n
 </BonusAffinities>
 ```
 
+### PromotionInfo/Construction
+
+- Value: a node with `<BuildTypes>` (a list of `<BuildType>`) and `<iWorkRate>`.
+- A unit with this promotion can do the jobs of `BuildTypes` as well as the `Builds` of its unit type (used to let units with a combat class build roads and forts).
+- `iWorkRate` is added to the work rate of the unit (a worker has 100; a unit with a combat class has 0, so without it the work never progresses). Technology prerequisites, territory and worker speed modifiers work as for workers.
+- The unique jobs that replace the listed jobs (`ReplacedBuild`, `UnitsFromBuild`) can be done too.
+- The AI does not give such a unit the role of a worker: in peacetime it builds roads in its land, and in a war it builds a `bEnemyTerritory` improvement when it cannot take an enemy city.
+- There is no button to automate it.
+- Python: `CvPromotionInfo.isConstruction()`, `getConstructionWorkRate()`, `getNumConstructionBuilds()`, `getConstructionBuild(i)`, `isConstructionBuild(iBuild)`.
+
+```xml
+<Construction>
+	<BuildTypes>
+		<BuildType>BUILD_ROAD</BuildType>
+	</BuildTypes>
+	<iWorkRate>100</iWorkRate>
+</Construction>
+```
+
 ## Python hooks
 
 A promotion can run a Python expression at these times. The expression is evaluated by `EntryPoints\CvHookInterface.py`; the top of that file lists, for each hook, when it is called, the names that can be used, samples and rules. The common functions are in `CvHookUtils.py` (`gainGold`, `createUnits`, `addPromotion`, `healUnit`, `addCulture`, `isOnFeature` and others; the trait and spell hooks use them too).

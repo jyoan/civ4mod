@@ -147,6 +147,12 @@ All are in `CvHookUtils.py` (and the files it imports at its end). You can call 
 | `gainImprovementProduction(pCity, iProduction)` | Stores production in the city like the production from chopping a forest; it is added to the next production with the production modifiers, and kept while the city runs a process. The production help of the city shows a line "from replacing improvements". |
 | `createUnits(pPlayer, 'UNITCLASS_X', iNum, pPlot)` | Creates units of the civilization's unit of that class. |
 | `createExecutives(pPlayer, eCorporation, iNum, pCity)`, `createMissionaries(pPlayer, eReligion, iNum, pCity)` | Creates the units that spread the corporation or the religion. |
+| `createBarbarianUnits(pCity, 'UNITCLASS_WARRIOR', iNum, iRange)` | Places barbarian units one by one on random land tiles within `iRange` of the city (not city tiles, impassable tiles or tiles with units). Nothing with No Barbarians or without a free tile. Returns the number placed. |
+| `foundReligionInFirstCity(pPlayer, 'RELIGION_CHRISTIANITY')` | For `PyOnCityFounded`. Founds the religion when the first city is founded (with the slot of that religion, so its technology founds nothing afterwards). Nothing if it is already founded. |
+| `addColonyBuildings(pCity, lszOverseas, lszNewWorld, bCoastalOnly)` | For `PyOnCityFounded`. A city overseas or in the New World gets the buildings of the first list, and one in the New World also those of the second list (lists of building classes). With `bCoastalOnly` `True`, only a coastal city. |
+| `barbarianTribute(pPlayer, iGoldPerCity)` | For `PyOnBeginTurn`. While at peace with the barbarians, gains `iGoldPerCity` gold for each barbarian city (discovered or not) with a message. Returns the number of those cities. |
+| `rewardImprovementReplaced(pPlayer, pPlot, eOld, eNew, szNewImprovement, dGoldPercents, dProductions, szGoldMessage, szProductionMessage)` | For `PyOnImprovementChanged`. When an improvement is replaced by `szNewImprovement`, gives gold (`dGoldPercents`: percent of a quarter of the gold of a great merchant's trade mission) and the improvement production of the city that works the tile (`dProductions`, scaled by game speed), by the old improvement. With text keys, messages are shown. Returns (gold, production). |
+| `raiseLabyrinth(pPlayer, bAggressor, iOpenPercent, iGateEdges)` | For `PyOnWarDeclared`. When war is declared on you, turns your land into a labyrinth (next section). Returns `True` if walls were built. |
 | `createConscripts(pPlayer, pCity, iNum)` | Creates `iNum` of the unit that the city can draft now; returns the number (0 if none). |
 | `createCityConscripts(pPlayer, iMinPopulation)` | One drafted unit in the capital and in every city of population `iMinPopulation` or more; shows the number to the player. |
 | `createPartisans(pPlayer, pCity, iNum, iCultureLevel)` | Places `iNum` of the unit that the capital can draft now on plots next to the city (land, passable, not a city, with no unit of a civilization at war with the player; if there is none next to it, 2 tiles away). The units get combat promotions up to the culture level (poor: Combat I ... legendary: I to VI). Shows a message. Nothing if there is no capital, no unit or no plot. |
@@ -187,6 +193,22 @@ Examples:
 ```xml
 <PyOnGameStart>forceGameOption(pPlayer, eTrait, 'GAMEOPTION_RAGING_BARBARIANS')</PyOnGameStart>
 ```
+
+### raiseLabyrinth (labyrinth)
+
+On the side that war is declared on (`bAggressor` false), if the land has no walls yet, walls are raised on the edges of the tiles of the land.
+
+```xml
+<PyOnWarDeclared>raiseLabyrinth(pPlayer, bAggressor, 25, 6)</PyOnWarDeclared>
+```
+
+- **How it is built:** your land tiles that units can enter are taken as groups connected by edges (mountains and water split them), and each group gets a way between any two of its tiles. Walls are placed on the other inner edges, except that `iOpenPercent`% of them stay open (100: no inner walls, 0: only one way). No city is ever shut in.
+- **The outer edge:** walls also go on the outer edges (with other or unowned land and with water; not with peaks), with one in `iGateEdges` left open as a gate. 0: no walls on the outer edge.
+- **What walls do:** units of a team at war with the owner cannot cross an edge with a wall, neither to move nor to attack. Air units fly over. A diagonal move cannot slip past a corner of walls.
+- **How long they last:** while the war goes on. When the team is at war with no civilization (barbarians and minor civs not counted), all walls go away. Walls on a tile that changes owner go away too. They are saved.
+- Walls of visible tiles are drawn as lines on the edges. The civilizations at war with the owner get a message (`szMessageKey` replaces it).
+- The random numbers use `getSorenRandNum`, so multiplayer stays in step.
+- The help is not written automatically; write it in the trait's `Help`.
 
 ## Great people by the calendar
 

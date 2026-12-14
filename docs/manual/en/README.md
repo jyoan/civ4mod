@@ -14,10 +14,10 @@ A trait (`TraitInfo` in `CIV4TraitInfos.xml`) is the main place for new effects.
 |---|---|
 | [trait-economy.md](trait-economy.md) | Yields, commerce, happiness, health, specialists, great people, golden ages, trade routes. Start here: it also has the common rules of the trait chapters. |
 | [trait-military.md](trait-military.md) | Units, combat, conquest, promotions, experience, upkeep, and gaining the basic traits of others (`TraitGain`). |
-| [trait-cities.md](trait-cities.md) | Founding cities, the area of a city, borders and culture, conquered cities, buildings in cities. |
+| [trait-cities.md](trait-cities.md) | Founding cities (including One City Challenge), the area of a city, borders and culture, conquered cities, buildings in cities. |
 | [trait-territory.md](trait-territory.md) | Regions (New World, overseas, distant), terrain and features, movement, barbarians, discovering resources, starting positions. |
 | [trait-religion.md](trait-religion.md) | Religions of a city, missionaries, the spread of religions, unhappiness from foreign culture. |
-| [trait-diplomacy.md](trait-diplomacy.md) | Information about other civilizations, espionage before the first contact, attitude of the AI, trade (including deals), vassals, lending units. |
+| [trait-diplomacy.md](trait-diplomacy.md) | Information about other civilizations, espionage before the first contact, attitude of the AI, trade (including deals), vassals, lending units, resolutions of the Apostolic Palace and the United Nations (excommunication and crusades). |
 | [trait-rules.md](trait-rules.md) | Civics, technology, obsolescence, unique units, hurrying, random events, other rules of the game. |
 | [trait-hooks.md](trait-hooks.md) | Python hooks (`PyOn...`), the common functions of `CvHookUtils.py`, temporary traits and counters, great people by the calendar, treaty zones, `ConditionalFreeTraits`. |
 
@@ -29,7 +29,7 @@ A trait (`TraitInfo` in `CIV4TraitInfos.xml`) is the main place for new effects.
 | [promotion-combat.md](promotion-combat.md) | Promotion tags that change the combat strength by percent (`ConditionalCombat`). |
 | [unit.md](unit.md) | Unit tags: traits that allow a unit, upgrade discounts, cost growth, what a city needs to build a unit (`CityPrereqs`), and more. |
 | [building-civ.md](building-civ.md) | Building and civilization tags: the city radius, wonders, conditions to build, unique builds, the start bias. |
-| [improvement-civic.md](improvement-civic.md) | Improvements, worker jobs, specialists, civics, resources, event triggers, processes, projects, `FreeTraits`, and hooks of technologies, civics and units. |
+| [improvement-civic.md](improvement-civic.md) | Improvements (including tunnels and transforming improvements), worker jobs, specialists, civics, resources, technologies, event triggers, processes, projects (including moving cities), `FreeTraits`, and hooks of technologies, civics and units. |
 | [corporation.md](corporation.md) | Corporation tags. |
 | [espionage.md](espionage.md) | Espionage mission tags. |
 | [spell.md](spell.md) | Spells: unit actions with buttons (a system from FFH2). |

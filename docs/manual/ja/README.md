@@ -14,10 +14,10 @@
 |---|---|
 | [trait-economy.md](trait-economy.md) | 産出、商業、幸福、衛生、専門家、偉人、黄金期、交易路。志向の章に共通のルールもあるので、最初に読んでください。 |
 | [trait-military.md](trait-military.md) | ユニット、戦闘、征服、昇進、経験値、維持費、ほかの指導者の基本志向を得る `TraitGain`。 |
-| [trait-cities.md](trait-cities.md) | 都市の建設、都市圏、国境と文化、占領した都市、都市の建物。 |
+| [trait-cities.md](trait-cities.md) | 都市の建設（1 都市チャレンジを含む）、都市圏、国境と文化、占領した都市、都市の建物。 |
 | [trait-territory.md](trait-territory.md) | 地域区分（新世界・海外・遠方）、地形と地形の特徴、移動、蛮族、資源の発見、開始位置。 |
 | [trait-religion.md](trait-religion.md) | 都市の宗教、宣教師、宗教の伝播、他国の文化による不満。 |
-| [trait-diplomacy.md](trait-diplomacy.md) | 他国の情報、接触前の諜報、AI の態度、交易（取引を含む）、属国、ユニットの貸与。 |
+| [trait-diplomacy.md](trait-diplomacy.md) | 他国の情報、接触前の諜報、AI の態度、交易（取引を含む）、属国、ユニットの貸与、バチカン宮殿と国連の決議（破門・十字軍）。 |
 | [trait-rules.md](trait-rules.md) | 社会制度、技術、陳腐化、固有ユニット、急ぎ、ランダムイベント、そのほかのゲームルール。 |
 | [trait-hooks.md](trait-hooks.md) | Python のフック（`PyOn...`）、`CvHookUtils.py` の共通関数、一時的な志向とカウンター、暦による偉人、条約圏、`ConditionalFreeTraits`。 |
 
@@ -29,7 +29,7 @@
 | [promotion-combat.md](promotion-combat.md) | 戦闘力を % で変える昇進のタグ（`ConditionalCombat`）。 |
 | [unit.md](unit.md) | ユニットのタグ: ユニットを許す志向、アップグレードの割引、費用の増加、都市がユニットを作る条件（`CityPrereqs`）など。 |
 | [building-civ.md](building-civ.md) | 建物と文明のタグ: 都市圏の半径、世界遺産、建設の条件、固有の建造物、開始位置の好み。 |
-| [improvement-civic.md](improvement-civic.md) | 施設、作業、専門家、社会制度、資源、イベントのトリガー、生産の種類、プロジェクト、`FreeTraits`、技術・社会制度・ユニットのフック。 |
+| [improvement-civic.md](improvement-civic.md) | 施設（トンネル・変化する施設を含む）、作業、専門家、社会制度、資源、技術、イベントのトリガー、生産の種類、プロジェクト（都市の移動を含む）、`FreeTraits`、技術・社会制度・ユニットのフック。 |
 | [corporation.md](corporation.md) | 企業のタグ。 |
 | [espionage.md](espionage.md) | 諜報任務のタグ。 |
 | [spell.md](spell.md) | 呪文: ボタンで使うユニットの行動（FFH2 の仕組み）。 |

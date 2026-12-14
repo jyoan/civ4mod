@@ -9,7 +9,7 @@ Tags this mod adds to `EspionageMissionInfo` in `CIV4EspionageMissionInfo.xml` (
 - Only a player who has **at least one** of the listed traits can use the mission. The trait may come from the leader or from the civilization.
 - It works on the list of missions of the spy, on the cost shown by the espionage advisor, and on the AI.
 - The text of a trait shows a line "Enabled espionage missions: ..." with the names of the missions that list the trait.
-- The civilization selection screen does not show this line, because the missions are loaded when the game starts.
+- The line also shows on the civilization selection screen and in the Civilopedia of the main menu (since v2).
 
 ```xml
 <EspionageMissionInfo>

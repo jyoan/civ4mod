@@ -147,6 +147,12 @@
 | `gainImprovementProduction(pCity, iProduction)` | 伐採の生産と同じく都市に貯め、次の生産に生産の補正込みで足す（仕事をしている間も残る）。都市の生産の内訳に「施設の転換により」の行が出る。 |
 | `createUnits(pPlayer, 'UNITCLASS_X', iNum, pPlot)` | その文明のそのクラスのユニットを作る。 |
 | `createExecutives(pPlayer, eCorporation, iNum, pCity)`, `createMissionaries(pPlayer, eReligion, iNum, pCity)` | その企業・宗教を広めるユニットを作る。 |
+| `createBarbarianUnits(pCity, 'UNITCLASS_WARRIOR', iNum, iRange)` | 都市から `iRange` タイル以内の陸（都市・通行不能・ユニットのいるタイルを除く）に、蛮族のユニットを 1 体ずつランダムに置く。「蛮族なし」のゲームや、置けるタイルがなければ置かない。置いた数を返す。 |
+| `foundReligionInFirstCity(pPlayer, 'RELIGION_CHRISTIANITY')` | `PyOnCityFounded` 用。最初の都市を建てたときに、その宗教を創始する（枠もその宗教のもの。以後、その宗教の技術では創始されない）。すでに創始されていれば何もしない。 |
+| `addColonyBuildings(pCity, lszOverseas, lszNewWorld, bCoastalOnly)` | `PyOnCityFounded` 用。都市が海外か新大陸なら 1 つ目の一覧の建物を、新大陸ならさらに 2 つ目の一覧の建物を与える（一覧は建物クラス）。`bCoastalOnly` が `True` なら、海に面した都市だけ。 |
+| `barbarianTribute(pPlayer, iGoldPerCity)` | `PyOnBeginTurn` 用。蛮族と平和な間、蛮族の都市 1 つ（発見していない都市も）につき金 `iGoldPerCity` を得て、メッセージを出す。蛮族の都市の数を返す。 |
+| `rewardImprovementReplaced(pPlayer, pPlot, eOld, eNew, szNewImprovement, dGoldPercents, dProductions, szGoldMessage, szProductionMessage)` | `PyOnImprovementChanged` 用。施設が `szNewImprovement` に置き換わったら、古い施設ごとの値で、金（`dGoldPercents`: 大商人の交易任務の金の 1/4 に対する %）と、タイルを使う都市への施設の転換の生産（`dProductions`。ゲーム速度で変わる）を与える。テキストキーを渡せばメッセージも出す。(金, 生産) を返す。 |
+| `raiseLabyrinth(pPlayer, bAggressor, iOpenPercent, iGateEdges)` | `PyOnWarDeclared` 用。宣戦されたら国土を迷宮にする（下の節）。壁を作ったら `True`。 |
 | `createConscripts(pPlayer, pCity, iNum)` | その都市で今徴兵できるユニットを `iNum` 体出す。出した数を返す（なければ 0）。 |
 | `createCityConscripts(pPlayer, iMinPopulation)` | 首都と人口 `iMinPopulation` 以上の都市に、徴兵できるユニットを 1 体ずつ出し、本人に数のメッセージを出す。 |
 | `createPartisans(pPlayer, pCity, iNum, iCultureLevel)` | 首都で今徴兵できるユニットを `iNum` 体、都市の隣のタイルにランダムに置く（陸で、通行不能でも都市でもなく、そのプレイヤーと交戦中のユニットがいないタイル。隣に 1 つもなければ 2 タイル先）。文化レベルの段階まで戦闘術を与える（貧弱で戦闘術Ⅰ … 伝説でⅠ～Ⅵ）。本人にメッセージ。首都・徴兵できるユニット・置けるタイルのどれかがなければ何もしない。 |
@@ -187,6 +193,22 @@
 ```xml
 <PyOnGameStart>forceGameOption(pPlayer, eTrait, 'GAMEOPTION_RAGING_BARBARIANS')</PyOnGameStart>
 ```
+
+### raiseLabyrinth（迷宮）
+
+宣戦された側（`bAggressor` が偽）で、国土にまだ壁がなければ、国土のタイルの辺に壁を立てます。
+
+```xml
+<PyOnWarDeclared>raiseLabyrinth(pPlayer, bAggressor, 25, 6)</PyOnWarDeclared>
+```
+
+- **作り方:** ユニットが入れる自国の陸のタイルを、辺でつながるまとまりごとに（山脈と水で分かれます）、どの 2 つのタイルの間にも道がある形にします。そのほかの内側の辺には壁を置きますが、`iOpenPercent`% は開けたままにします（100 で内側の壁なし、0 で道が 1 本だけ）。都市が閉じ込められることはありません。
+- **外周:** 外周の辺（他国や無主の陸、水との辺。山岳との辺は除く）にも壁を置き、`iGateEdges` 本に 1 本を門として開けます。0 なら外周に壁を置きません。
+- **壁の効果:** 持ち主と交戦中のチームのユニットは、壁のある辺を、移動でも攻撃でもまたげません。航空ユニットは越えます。斜めの移動も、壁の角をすり抜けられません。
+- **寿命:** 戦争が続く間は残ります。チームがどの文明（蛮族・小文明を除く）とも交戦しなくなると、壁はすべて消えます。持ち主が変わったタイルの壁も消えます。セーブされます。
+- 見えているタイルの壁は、辺の線として地図に出ます。持ち主と交戦中の文明にメッセージが出ます（`szMessageKey` で替えられます）。
+- 乱数は `getSorenRandNum` を使うので、マルチプレイでずれません。
+- 説明文は自動では出ないので、志向の `Help` に書きます。
 
 ## 暦による偉人
 
