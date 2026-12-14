@@ -2150,6 +2150,7 @@
 			<Type>TRAIT_CHINAMPA</Type>
 			<Description>TXT_KEY_TRAIT_CHINAMPA</Description>
 			<ShortDescription>TXT_KEY_TRAIT_CHINAMPA_SHORT</ShortDescription>
+			<bGraphicalOnly>1</bGraphicalOnly>
 			<Water>
 				<LakeYieldChanges>
 					<iYield>1</iYield>
@@ -2358,6 +2359,7 @@
 			<Type>TRAIT_BEDOUIN</Type>
 			<Description>TXT_KEY_TRAIT_BEDOUIN</Description>
 			<ShortDescription>TXT_KEY_TRAIT_BEDOUIN_SHORT</ShortDescription>
+			<bGraphicalOnly>1</bGraphicalOnly>
 			<BonusYieldChanges>
 				<BonusYieldChange>
 					<BonusType>BONUS_OIL</BonusType>
@@ -2496,6 +2498,7 @@
 			<Type>TRAIT_INDUSTRIAL_POWER</Type>
 			<Description>TXT_KEY_TRAIT_INDUSTRIAL_POWER</Description>
 			<ShortDescription>TXT_KEY_TRAIT_INDUSTRIAL_POWER_SHORT</ShortDescription>
+			<bGraphicalOnly>1</bGraphicalOnly>
 			<YieldModifiers>
 				<iYield>0</iYield>
 				<iYield>10</iYield>
@@ -2800,6 +2803,7 @@
 			<Type>TRAIT_ARMY_STATE</Type>
 			<Description>TXT_KEY_TRAIT_ARMY_STATE</Description>
 			<ShortDescription>TXT_KEY_TRAIT_ARMY_STATE_SHORT</ShortDescription>
+			<bGraphicalOnly>1</bGraphicalOnly>
 			<UpgradeAnywhereUnitCombats>
 				<UpgradeAnywhereUnitCombat>
 					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
@@ -3003,6 +3007,7 @@
 			<Type>TRAIT_HOMESTEAD</Type>
 			<Description>TXT_KEY_TRAIT_HOMESTEAD</Description>
 			<ShortDescription>TXT_KEY_TRAIT_HOMESTEAD_SHORT</ShortDescription>
+			<bGraphicalOnly>1</bGraphicalOnly>
 			<iImprovementUpgradeRateModifier>50</iImprovementUpgradeRateModifier>
 			<bImprovementUpgradeUnworked>1</bImprovementUpgradeUnworked>
 		</TraitInfo>
@@ -3021,6 +3026,7 @@
 			<Type>TRAIT_ANGKOR</Type>
 			<Description>TXT_KEY_TRAIT_ANGKOR</Description>
 			<ShortDescription>TXT_KEY_TRAIT_ANGKOR_SHORT</ShortDescription>
+			<bGraphicalOnly>1</bGraphicalOnly>
 			<iCityRadiusChange>1</iCityRadiusChange>
 			<CityRadiusCultureLevel>CULTURELEVEL_REFINED</CityRadiusCultureLevel>
 		</TraitInfo>
@@ -3602,6 +3608,7 @@
 			<Description>TXT_KEY_TRAIT_PAX_TOKUGAWA</Description>
 			<ShortDescription>TXT_KEY_TRAIT_PAX_TOKUGAWA_SHORT</ShortDescription>
 			<Help>TXT_KEY_TRAIT_PAX_TOKUGAWA_HELP</Help>
+			<bGraphicalOnly>1</bGraphicalOnly>
 			<ConditionalFreeTraits>
 				<ConditionalFreeTrait>
 					<TraitType>TRAIT_PAX_TOKUGAWA_WAR</TraitType>
