@@ -171,6 +171,8 @@ protected:
 	bool AI_chooseProject();
 	bool AI_chooseRelocateProject();	// added by this mod: RelocateDirection of the projects (CvCityRelocate.cpp)
 	int AI_relocateSiteValue(const CvPlot* pCenter) const;	// added by this mod
+	int AI_relocateBonusWeight(const CvPlot* pPlot) const;	// added by this mod
+	int AI_relocateBonusValue(const CvPlot* pCenter) const;	// added by this mod
 	bool AI_chooseProcess(CommerceTypes eCommerceType = NO_COMMERCE);
 
 	bool AI_bestSpreadUnit(bool bMissionary, bool bExecutive, int iBaseChance, UnitTypes* eBestSpreadUnit, int* iBestSpreadUnitValue);

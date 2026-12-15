@@ -7,8 +7,8 @@
 // no city lost event, no new name and no palace moved to another city. What depends on the plot is moved: the city
 // plot radius counts, the culture range, the plot groups, the sight, the worked plots, the units in the city and the
 // 3D city. The new plot is prepared as for founding a city (free culture, features and improvement removed, route).
-// The AI (CvCityAI::AI_chooseRelocateProject, at the end of this file) moves a city when a neighbouring site is clearly
-// better.
+// The AI (CvCityAI::AI_chooseRelocateProject, at the end of this file) keeps a city where it has bonuses to take, and
+// else wanders, toward the bonuses it knows.
 
 #include "CvGameCoreDLL.h"
 #include <algorithm>
@@ -609,25 +609,146 @@ int CvCityAI::AI_relocateSiteValue(const CvPlot* pCenter) const
 	return iTotal;
 }
 
-// The AI of RelocateDirection: the project toward the best site among the directions the city can take now, if that
-// site is better than the current one by 20 points (a fixed margin: the sites share most of their plots, so a percent
-// of the whole value would ask too much; a margin keeps the city from going back and forth), no enemy is near it and
-// the project takes at most 10 turns (scaled by the game speed)
+// The AI of RelocateDirection: how much the bonus of the plot is worth moving for. 0: nothing to take (no bonus, the plot
+// of another player or in the radius of another city of the owner, or no improvement the owner can build for it now, so the
+// Transform of such an improvement could not absorb it either), 1: a bonus the owner already has, 3: one it lacks
+int CvCityAI::AI_relocateBonusWeight(const CvPlot* pPlot) const
+{
+	BonusTypes eBonus;
+	ImprovementTypes eImprovement;
+	TechTypes eTech;
+	int iCount;
+	int iI;
+
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+
+	eBonus = pPlot->getNonObsoleteBonusType(getTeam());
+	if (eBonus == NO_BONUS)
+	{
+		return 0;
+	}
+
+	if ((pPlot->isOwned() && (pPlot->getOwnerINLINE() != getOwnerINLINE())) || (pPlot->isCity() && (pPlot != plot())))
+	{
+		return 0;
+	}
+
+	iCount = pPlot->getPlayerCityRadiusCount(getOwnerINLINE());
+	if (getCityPlotIndex(pPlot) != -1)
+	{
+		iCount--;
+	}
+	if (iCount > 0)
+	{
+		return 0;
+	}
+
+	eTech = (TechTypes)GC.getBonusInfo(eBonus).getTechCityTrade();
+	if ((eTech != NO_TECH) && !GET_TEAM(getTeam()).isHasTech(eTech))
+	{
+		return 0;
+	}
+
+	for (iI = 0; iI < GC.getNumBuildInfos(); iI++)
+	{
+		eImprovement = (ImprovementTypes)GC.getBuildInfo((BuildTypes)iI).getImprovement();
+
+		// Forts (bActsAsCity) trade every bonus but are not the improvement of the bonus
+		if ((eImprovement == NO_IMPROVEMENT) || !GC.getImprovementInfo(eImprovement).isImprovementBonusTrade(eBonus) ||
+			GC.getImprovementInfo(eImprovement).isActsAsCity() || (GC.getImprovementInfo(eImprovement).isWater() != pPlot->isWater()))
+		{
+			continue;
+		}
+
+		eTech = (TechTypes)GC.getBuildInfo((BuildTypes)iI).getTechPrereq();
+		if ((eTech != NO_TECH) && !GET_TEAM(getTeam()).isHasTech(eTech))
+		{
+			continue;
+		}
+
+		if ((pPlot->getFeatureType() != NO_FEATURE) && !pPlot->isBuildKeepsFeature((BuildTypes)iI))
+		{
+			eTech = (TechTypes)GC.getBuildInfo((BuildTypes)iI).getFeatureTech(pPlot->getFeatureType());
+			if ((eTech != NO_TECH) && !GET_TEAM(getTeam()).isHasTech(eTech))
+			{
+				continue;
+			}
+		}
+
+		if (kPlayer.canBuildByTraits((BuildTypes)iI))
+		{
+			return ((kPlayer.getNumAvailableBonuses(eBonus) == 0) ? 3 : 1);
+		}
+	}
+
+	return 0;
+}
+
+// The AI of RelocateDirection: the bonus weights (AI_relocateBonusWeight) of the known plots in the city radius around
+// pCenter that the city could improve from there (land of its area, water next to it)
+int CvCityAI::AI_relocateBonusValue(const CvPlot* pCenter) const
+{
+	CvPlot* pLoopPlot;
+	int iValue;
+	int iI;
+
+	iValue = 0;
+
+	for (iI = 1; iI < getNumCityPlots(); iI++)
+	{
+		pLoopPlot = plotCity(pCenter->getX_INLINE(), pCenter->getY_INLINE(), iI);
+
+		if ((pLoopPlot == NULL) || !pLoopPlot->isRevealed(getTeam(), false))
+		{
+			continue;
+		}
+
+		if (pLoopPlot->isWater() ? !pCenter->isAdjacentToArea(pLoopPlot->area()) : (pLoopPlot->area() != pCenter->area()))
+		{
+			continue;
+		}
+
+		iValue += AI_relocateBonusWeight(pLoopPlot);
+	}
+
+	return iValue;
+}
+
+// The AI of RelocateDirection. The directions are those the city can take now, with no enemy near the new plot and at most
+// 15 turns (scaled by the game speed) to create the project.
+// While the city has bonuses to take around it (AI_relocateBonusValue), it stays, unless a neighbouring site keeps them
+// and is better by 20 points (a fixed margin: the sites share most of their plots, so a percent of the whole value would
+// ask too much).
+// With nothing left, it moves at once to a neighbouring site with bonuses; else toward the known bonuses within 12 plots,
+// the nearest and the ones it lacks first (2 times in 3); and with no bonus to head for, it takes a random step to a site
+// not much worse (1 time in 2)
 bool CvCityAI::AI_chooseRelocateProject()
 {
+	const int iSearchRange = 12;
+	const int iBonusPoints = 24;	// of the weight 1: as a grassland worked (AI_relocateSiteValue)
+	std::vector<ProjectTypes> aeProjects;
+	std::vector<CvPlot*> apPlots;
+	std::vector<int> aiSiteValues;
+	std::vector<int> aiRandom;
 	ProjectTypes eBestProject;
 	DirectionTypes eDirection;
 	CvPlot* pNewPlot;
+	CvPlot* pLoopPlot;
 	int iCurrentValue;
+	int iCurrentBonus;
+	int iBonus;
 	int iBestValue;
+	int iBestScore;
+	int iScore;
+	int iDistance;
+	int iWeight;
 	int iValue;
 	int iMaxTurns;
+	int iDX, iDY;
 	int iI;
 
 	eBestProject = NO_PROJECT;
-	iCurrentValue = -1;
-	iBestValue = 0;
-	iMaxTurns = GC.getGameINLINE().AI_turnsPercent(10, GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getCreatePercent());
+	iMaxTurns = GC.getGameINLINE().AI_turnsPercent(15, GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getCreatePercent());
 
 	for (iI = 0; iI < GC.getNumProjectInfos(); iI++)
 	{
@@ -655,18 +776,112 @@ bool CvCityAI::AI_chooseRelocateProject()
 			continue;
 		}
 
-		if (iCurrentValue < 0)
+		aeProjects.push_back((ProjectTypes)iI);
+		apPlots.push_back(pNewPlot);
+	}
+
+	if (aeProjects.empty())
+	{
+		return false;
+	}
+
+	for (iI = 0; iI < (int)apPlots.size(); iI++)
+	{
+		aiSiteValues.push_back(AI_relocateSiteValue(apPlots[iI]));
+	}
+
+	iCurrentValue = std::max(0, AI_relocateSiteValue(plot()));
+	iCurrentBonus = AI_relocateBonusValue(plot());
+
+	// A neighbouring site with at least the bonuses of this one (some, when there is nothing here)
+	iBestValue = ((iCurrentBonus > 0) ? (iCurrentValue + iCurrentBonus * iBonusPoints + 20) : MIN_INT);
+	for (iI = 0; iI < (int)apPlots.size(); iI++)
+	{
+		iBonus = AI_relocateBonusValue(apPlots[iI]);
+
+		if ((iBonus > 0) && (iBonus >= iCurrentBonus))
 		{
-			iCurrentValue = std::max(0, AI_relocateSiteValue(plot()));
-			iBestValue = iCurrentValue + 20;
+			iValue = aiSiteValues[iI] + iBonus * iBonusPoints;
+
+			if (iValue > iBestValue)
+			{
+				iBestValue = iValue;
+				eBestProject = aeProjects[iI];
+			}
+		}
+	}
+
+	if ((eBestProject == NO_PROJECT) && (iCurrentBonus == 0))
+	{
+		// Toward the bonuses further away: the best target that a direction brings closer
+		iBestScore = 0;
+		for (iDX = -iSearchRange; iDX <= iSearchRange; iDX++)
+		{
+			for (iDY = -iSearchRange; iDY <= iSearchRange; iDY++)
+			{
+				pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+
+				if ((pLoopPlot == NULL) || !pLoopPlot->isRevealed(getTeam(), false) || (getCityPlotIndex(pLoopPlot) != -1))
+				{
+					continue;
+				}
+
+				iWeight = AI_relocateBonusWeight(pLoopPlot);
+				if (iWeight == 0)
+				{
+					continue;
+				}
+
+				// Land across water only for the cities that can cross it
+				if (!pLoopPlot->isWater() && (pLoopPlot->area() != area()) && (GET_PLAYER(getOwnerINLINE()).getRelocateWaterPlots() == 0))
+				{
+					continue;
+				}
+
+				iDistance = plotDistance(getX_INLINE(), getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+				iScore = iWeight * 1000 / (iDistance + 2);
+
+				if (iScore <= iBestScore)
+				{
+					continue;
+				}
+
+				// The best of the sites that are closer to it, not one that is too poor
+				iBestValue = (iCurrentValue / 2) - 1;
+				for (iI = 0; iI < (int)apPlots.size(); iI++)
+				{
+					if (aiSiteValues[iI] > iBestValue &&
+						plotDistance(apPlots[iI]->getX_INLINE(), apPlots[iI]->getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()) < iDistance)
+					{
+						iBestValue = aiSiteValues[iI];
+						eBestProject = aeProjects[iI];
+						iBestScore = iScore;
+					}
+				}
+			}
 		}
 
-		iValue = AI_relocateSiteValue(pNewPlot);
-
-		if (iValue > iBestValue)
+		if (eBestProject != NO_PROJECT)
 		{
-			iBestValue = iValue;
-			eBestProject = (ProjectTypes)iI;
+			if (GC.getGameINLINE().getSorenRandNum(3, "AI Relocate to Bonus") == 0)
+			{
+				eBestProject = NO_PROJECT;
+			}
+		}
+		else if (GC.getGameINLINE().getSorenRandNum(2, "AI Relocate Wander") == 0)
+		{
+			for (iI = 0; iI < (int)apPlots.size(); iI++)
+			{
+				if (aiSiteValues[iI] >= (iCurrentValue * 3) / 4)
+				{
+					aiRandom.push_back(iI);
+				}
+			}
+
+			if (!aiRandom.empty())
+			{
+				eBestProject = aeProjects[aiRandom[GC.getGameINLINE().getSorenRandNum((int)aiRandom.size(), "AI Relocate Direction")]];
+			}
 		}
 	}
 

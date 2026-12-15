@@ -1021,7 +1021,7 @@ void CvCityAI::AI_chooseProduction()
     	}
     }
 	
-	// RelocateDirection of the projects (added by this mod): the city moves when a neighbouring site is clearly better.
+	// RelocateDirection of the projects (added by this mod): the city moves toward bonuses, or wanders when it has none.
 	// After the first defender and the first worker, and not in danger
 	if (!bDanger && AI_chooseRelocateProject())
 	{
