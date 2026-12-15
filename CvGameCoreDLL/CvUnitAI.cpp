@@ -2305,6 +2305,13 @@ void CvUnitAI::AI_attackCityMove()
 			return;
 		}
 
+		// Construction of the promotions (added by this mod): the fort before the attack
+		if (AI_soldierFort())
+		{
+			getGroup()->pushMission(MISSION_SKIP);
+			return;
+		}
+
 		//stack attack
 		if (getGroup()->getNumUnits() > 1)
 		{
@@ -2321,13 +2328,6 @@ void CvUnitAI::AI_attackCityMove()
 			{
 				return;
 			}
-		}
-
-		// Construction of the promotions (added by this mod)
-		if (AI_soldierFort())
-		{
-			getGroup()->pushMission(MISSION_SKIP);
-			return;
 		}
 	}
 
@@ -15427,7 +15427,7 @@ bool CvUnitAI::AI_soldierRoute(int iMaxPath)
 		return false;
 	}
 
-	if (GET_TEAM(getTeam()).getAnyWarPlanCount(true) > 0)
+	if (GET_TEAM(getTeam()).getAtWarCount(true) > 0)	// preparing a war does not stop the work
 	{
 		return false;
 	}
@@ -15496,8 +15496,8 @@ bool CvUnitAI::AI_soldierRoute(int iMaxPath)
 }
 
 
-// Construction of the promotions (added by this mod): a stack in enemy territory beside an enemy city, too weak to storm it now,
-// builds a fort that works there (bEnemyTerritory) if it takes two turns at most. The soldiers build directly, without a
+// Construction of the promotions (added by this mod): a stack in enemy territory beside an enemy city builds a fort that
+// works there (bEnemyTerritory) before it attacks, if it takes two turns at most. The soldiers build directly, without a
 // mission, so that the siege units of the group can bombard in the same turn. Returns true if some unit built (no mission is
 // pushed)
 bool CvUnitAI::AI_soldierFort()
@@ -15507,10 +15507,10 @@ bool CvUnitAI::AI_soldierFort()
 	CLLNode<IDInfo>* pUnitNode;
 	CvUnit* pLoopUnit;
 	CvPlot* pAdjacentPlot;
-	CvPlot* pCityPlot = NULL;
 	ImprovementTypes eImprovement;
 	BuildTypes eBestBuild = NO_BUILD;
 	std::vector<CvUnit*> apBuilders;
+	bool bCity = false;
 	bool bBuilt = false;
 	int iBestTime = MAX_INT;
 	int iTime;
@@ -15518,6 +15518,21 @@ bool CvUnitAI::AI_soldierFort()
 	int iI;
 
 	if (!isEnemy(plot()->getTeam()) || plot()->isCity() || plot()->isEnemyTerritoryImprovement(getTeam()))
+	{
+		return false;
+	}
+
+	for (iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		pAdjacentPlot = plotDirection(getX_INLINE(), getY_INLINE(), ((DirectionTypes)iI));
+		if (pAdjacentPlot != NULL && pAdjacentPlot->isCity() && isEnemy(pAdjacentPlot->getTeam()))
+		{
+			bCity = true;
+			break;
+		}
+	}
+
+	if (!bCity)
 	{
 		return false;
 	}
@@ -15537,21 +15552,6 @@ bool CvUnitAI::AI_soldierFort()
 	}
 
 	if (iRate <= 0)
-	{
-		return false;
-	}
-
-	for (iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
-	{
-		pAdjacentPlot = plotDirection(getX_INLINE(), getY_INLINE(), ((DirectionTypes)iI));
-		if (pAdjacentPlot != NULL && pAdjacentPlot->isCity() && isEnemy(pAdjacentPlot->getTeam()))
-		{
-			pCityPlot = pAdjacentPlot;
-			break;
-		}
-	}
-
-	if (pCityPlot == NULL || getGroup()->AI_compareStacks(pCityPlot, /*bPotentialEnemy*/ true, /*bCheckCanAttack*/ true, /*bCheckCanMove*/ true) >= 110)
 	{
 		return false;
 	}

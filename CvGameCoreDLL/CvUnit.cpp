@@ -8906,7 +8906,12 @@ bool CvUnit::build(BuildTypes eBuild, CvPlot* pPlot)
 
 	// Note: notify entity must come before changeBuildProgress - because once the unit is done building,
 	// that function will notify the entity to stop building.
-	NotifyEntity((MissionTypes)GC.getBuildInfo(eBuild).getMissionType());
+	// (added by this mod) The exe asks getBuildType() for the animation, which reads the mission of the group. Without a
+	// build mission (AI_soldierFort) it would look up NO_BUILD and crash, so the entity is not notified then
+	if (getBuildType() != NO_BUILD)
+	{
+		NotifyEntity((MissionTypes)GC.getBuildInfo(eBuild).getMissionType());
+	}
 
 	GET_PLAYER(getOwnerINLINE()).changeGold(-(GET_PLAYER(getOwnerINLINE()).getBuildCost(pPlot, eBuild)));
 

@@ -299,8 +299,8 @@
 - `CvUnit::hasBuild`（`canBuild`・`canBuildRoute`・`canEnterImpassablePlot` が使う）・`CvUnit::workRate`。「道路を敷きながら移動」も使える（`CvSelectionGroup::canDoInterfaceMode`）。労働者の自動化のボタンは出ない。
 - 昇進はアップグレードしても残るので、配った兵科でなくなったユニットも作業できる。
 - AI は、労働者の役割（`UNITAI_WORKER`）にはしない（攻撃や防衛に加わらなくなるため）。軍の AI に 2 つの行動を足した。
-  - `CvUnitAI::AI_soldierRoute`: 戦争も戦争の準備もしていないとき、1 体だけの攻撃・予備の役割のユニットが、3 ターン以内で行ける自国のタイルのうち、都市か道路の隣に道路を敷く。資源の施設、ほかの施設、何もないタイルの順
-  - `CvUnitAI::AI_soldierFort`: 都市を攻める部隊が敵の都市の隣にいて、すぐには攻め落とせないとき、`bEnemyTerritory` の施設を 2 ターン以内に造れるなら造る。砲撃するユニットがいれば、砲撃と同じターンに造る
+  - `CvUnitAI::AI_soldierRoute`: どことも交戦していないとき、1 体だけの攻撃・予備の役割のユニットが、3 ターン以内で行ける自国のタイルのうち、都市か道路の隣に道路を敷く。資源の施設、ほかの施設、何もないタイルの順（2026-12-15。宣戦前の戦争の準備中も敷く。それまでは準備中も敷かず、ほとんど敷かれなかった）
+  - `CvUnitAI::AI_soldierFort`: 都市を攻める部隊が敵の都市の隣にいて、`bEnemyTerritory` の施設を 2 ターン以内に造れるなら、攻める前に造る（完成まで部隊は待つ）。砲撃するユニットがいれば、砲撃と同じターンに造る（2026-12-15。それまでは、すぐには攻め落とせないときだけで、ほとんど建たなかった）
 - 作業は昇進よりずっと後に読み込まれるので、`BuildTypes` は文字列のまま持ち、作業の読み込みの直後に番号に変える（`CvPromotionInfo::readConstructionBuilds`。`CvXMLLoadUtilitySet.cpp`）。
 - 説明文 `TXT_KEY_PROMOTION_CONSTRUCTION_BUILDS`・`TXT_KEY_PROMOTION_CONSTRUCTION_WORK_RATE`。
 - セーブしない値（`CvUnit::m_iConstructionCount`・`m_iConstructionWorkRate`。`updatePromotionCounts` で数え直す）。
