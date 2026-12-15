@@ -32,7 +32,8 @@ set "LIB="
 set "EDITION="
 if /i "%~1"=="en" (
 	set "EDITION=EN"
-	shift
+	rem /1 keeps %0, so that %~dp0 stays the folder of this script whatever the current folder is
+	shift /1
 )
 
 set "SRCDIR=%~dp0CvGameCoreDLL"

@@ -4164,6 +4164,7 @@ def canDoUnchosen(argsList):
 					return False
 	return True
 
+# >>> TEST DATA (tools\package.py leaves this out of the release)
 ######## Test data (added by this mod) ########
 
 def applyTestChainThieves(argsList):
@@ -4172,6 +4173,7 @@ def applyTestChainThieves(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	iNum = CvHookUtils.createBarbarianUnits(player.getCity(kTriggeredData.iCityId), 'UNITCLASS_WARRIOR', 2, 2)
 	CvHookUtils.showMessage(player, 'TXT_KEY_CLAUDE_TEST_EVENT_BARBARIANS', (iNum,))
+# <<< TEST DATA
 
 # Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git)
 

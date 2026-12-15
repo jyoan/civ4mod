@@ -575,6 +575,7 @@ def receiveModNetMessage(iData1, iData2, iData3, iData4, iData5):
 		return True
 	return False
 
+# >>> TEST DATA (tools\package.py leaves this out of the release)
 def testBarbarianPact(pPlayer):
 	"Test data of the barbarian tags (TRAIT_TEST_BARBARIAN_PACT): shows in the event log whether war on the barbarians can be declared, the strength of a barbarian unit when an AI unit attacks it and the chance of revolt of the barbarian cities"
 	pBarbarian = gc.getPlayer(gc.getBARBARIAN_PLAYER())
@@ -608,6 +609,7 @@ def testBarbarianPact(pPlayer):
 	while pCity:
 		showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_BARBARIAN_REVOLT', (pCity.getName(), pCity.getRevoltTestProbability(pPlayer.getID())))
 		(pCity, iter) = pBarbarian.nextCity(iter, False)
+# <<< TEST DATA
 
 ## The parts split into their own files (they import this file, so these imports stay at the end)
 from CvHookGameOptions import *
