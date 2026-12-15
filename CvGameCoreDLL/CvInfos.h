@@ -4866,7 +4866,6 @@ public:
 	// PrereqOrTechs and PrereqOrTraits (added by this mod)
 	int getNumPrereqOrTechs() const;						// Exposed to Python
 	int getPrereqOrTechs(int i) const;						// Exposed to Python
-	const std::vector<int>& getPrereqOrTechsVector() const;
 	int getNumPrereqOrTraits() const;						// Exposed to Python
 	int getPrereqOrTraits(int i) const;						// Exposed to Python
 	const std::vector<int>& getPrereqOrTraitsVector() const;

@@ -172,7 +172,7 @@ inline int stepDistance(int iX1, int iY1, int iX2, int iY2)													// Expos
 	return std::max(xDistance(iX1, iX2), yDistance(iY1, iY2));
 }
 
-// Number of city plots within iRadius (1: 9, 2: 21, 3: 37). Added by this mod for the city plot radius
+// Number of city plots within iRadius (1: 9, 2: 21, 3: 37, 4: 57). Added by this mod for the city plot radius
 inline int calculateNumCityPlots(int iRadius)
 {
 	return (iRadius * (iRadius + 3) * 2 + 1);
@@ -220,6 +220,11 @@ inline DirectionTypes directionXY(const CvPlot* pFromPlot, const CvPlot* pToPlot
 CvPlot* plotCity(int iX, int iY, int iIndex);																			// Exposed to Python
 int plotCityXY(int iDX, int iDY);																									// Exposed to Python
 int plotCityXY(const CvCity* pCity, const CvPlot* pPlot);													// Exposed to Python
+
+// TERRAIN_PEAK and TERRAIN_HILL (added by this mod): terrains for the graphics that no plot has. The tags of this mod use them
+// for the peak and the hill plots (CvPlot::getShapeTerrain)
+TerrainTypes getPeakTerrain();
+TerrainTypes getHillTerrain();
 
 CardinalDirectionTypes getOppositeCardinalDirection(CardinalDirectionTypes eDir);	// Exposed to Python 
 DirectionTypes cardinalDirectionToDirection(CardinalDirectionTypes eCard);				// Exposed to Python

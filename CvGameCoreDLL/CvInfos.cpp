@@ -21395,11 +21395,6 @@ int CvProjectInfo::getPrereqOrTechs(int i) const
 	return m_aiPrereqOrTechs[i];
 }
 
-const std::vector<int>& CvProjectInfo::getPrereqOrTechsVector() const
-{
-	return m_aiPrereqOrTechs;
-}
-
 // PrereqOrTraits (added by this mod): only the players with one of the traits can create the project
 // (CvPlayer::canCreate). Empty: everyone
 int CvProjectInfo::getNumPrereqOrTraits() const

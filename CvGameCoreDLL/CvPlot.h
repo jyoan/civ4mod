@@ -243,7 +243,6 @@ public:
 	bool isLabyrinthWall(CardinalDirectionTypes eEdge) const;
 	void setLabyrinthWall(CardinalDirectionTypes eEdge, bool bNewValue);
 	void clearLabyrinthWalls();
-	bool isLabyrinthEdgeBlocked(CardinalDirectionTypes eEdge, TeamTypes eTeam) const;
 	bool isLabyrinthStepBlocked(const CvPlot* pToPlot, TeamTypes eTeam) const;
 	bool isEnemyTerritoryImprovement(TeamTypes eTeam) const;	// bEnemyTerritory of the improvement (added by this mod)
 	bool isImpassable() const;																															// Exposed to Python
@@ -341,6 +340,7 @@ public:
 	bool isFlatlands() const;																																											// Exposed to Python
 	DllExport bool isHills() const;																																								// Exposed to Python
 	DllExport bool isPeak() const;																																								// Exposed to Python
+	TerrainTypes getShapeTerrain() const;	// TERRAIN_PEAK, TERRAIN_HILL or NO_TERRAIN (added by this mod)
 	void setPlotType(PlotTypes eNewValue, bool bRecalculate = true, bool bRebuildGraphics = true);			// Exposed to Python
 
 	DllExport TerrainTypes getTerrainType() const;																																	// Exposed to Python

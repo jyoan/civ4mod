@@ -1181,7 +1181,7 @@ void CvGame::normalizeRemovePeaks()
 				iRange = 3;
 
 				// Not for a player whose start bias likes peaks (TERRAIN_PEAK, added by this mod)
-				TerrainTypes ePeakTerrain = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_PEAK", true);
+				TerrainTypes ePeakTerrain = getPeakTerrain();
 				bool bKeepPeaks = (ePeakTerrain != NO_TERRAIN && GET_PLAYER((PlayerTypes)iI).getStartBiasTerrain(ePeakTerrain) > 0);
 
 				for (iDX = -(iRange); iDX <= iRange; iDX++)
@@ -2829,9 +2829,10 @@ TeamTypes CvGame::getSecretaryGeneral(VoteSourceTypes eVoteSource) const
 	int iI;
 
 	// VoteSources/AlwaysSecretaryGeneral of the traits (added by this mod): before any election
-	if (getAlwaysSecretaryGeneral(eVoteSource) != NO_TEAM)
+	TeamTypes eAlwaysSecretaryGeneral = getAlwaysSecretaryGeneral(eVoteSource);
+	if (eAlwaysSecretaryGeneral != NO_TEAM)
 	{
-		return getAlwaysSecretaryGeneral(eVoteSource);
+		return eAlwaysSecretaryGeneral;
 	}
 
 	if (!canHaveSecretaryGeneral(eVoteSource))
@@ -9685,13 +9686,14 @@ void CvGame::doVoteSelection()
 				setVoteTimer(eVoteSource, (GC.getVoteSourceInfo(eVoteSource).getVoteInterval() * GC.getGameSpeedInfo(getGameSpeedType()).getVictoryDelayPercent()) / 100);
 
 				// VoteSources/IntervalPercents of the traits of the players of the secretary general's team (added by this mod)
-				if (getSecretaryGeneral(eVoteSource) != NO_TEAM)
+				TeamTypes eIntervalTeam = getSecretaryGeneral(eVoteSource);
+				if (eIntervalTeam != NO_TEAM)
 				{
 					int iIntervalPercent = 0;
 					for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; ++iPlayer)
 					{
 						const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayer);
-						if (kLoopPlayer.isAlive() && kLoopPlayer.getTeam() == getSecretaryGeneral(eVoteSource))
+						if (kLoopPlayer.isAlive() && kLoopPlayer.getTeam() == eIntervalTeam)
 						{
 							iIntervalPercent += kLoopPlayer.getVoteSourceIntervalPercent(eVoteSource);
 						}

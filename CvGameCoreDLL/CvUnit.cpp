@@ -11350,7 +11350,7 @@ int CvUnit::getImpassablePlotPassageDamage(const CvPlot* pPlot) const
 		return 0;
 	}
 
-	ePeakTerrain = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_PEAK", true);
+	ePeakTerrain = getPeakTerrain();
 
 	for (iI = 0; iI < GC.getNumPromotionInfos(); iI++)
 	{
@@ -11389,7 +11389,7 @@ int CvUnit::getImpassablePlotPassageMoveCost(const CvPlot* pPlot) const
 		return 0;
 	}
 
-	ePeakTerrain = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_PEAK", true);
+	ePeakTerrain = getPeakTerrain();
 
 	for (iI = 0; iI < GC.getNumPromotionInfos(); iI++)
 	{
@@ -11815,8 +11815,8 @@ int CvUnit::getAttackFromPlotPercent(const CvPlot* pPlot) const
 		return 0;
 	}
 
-	eHillTerrain = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_HILL", true);
-	ePeakTerrain = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_PEAK", true);
+	eHillTerrain = getHillTerrain();
+	ePeakTerrain = getPeakTerrain();
 
 	for (iPromotion = 0; iPromotion < GC.getNumPromotionInfos(); iPromotion++)
 	{

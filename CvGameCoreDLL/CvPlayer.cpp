@@ -1337,8 +1337,8 @@ static bool buildStartBias(const CvPlayer& kPlayer, StartBias& kBias)
 
 	kBias.iCoastal = 0;
 	kBias.iRiver = 0;
-	kBias.iHillTerrain = GC.getInfoTypeForString("TERRAIN_HILL", true);
-	kBias.iPeakTerrain = GC.getInfoTypeForString("TERRAIN_PEAK", true);
+	kBias.iHillTerrain = getHillTerrain();
+	kBias.iPeakTerrain = getPeakTerrain();
 	kBias.aiTerrain.assign(GC.getNumTerrainInfos(), 0);
 	kBias.aiFeature.assign(GC.getNumFeatureInfos(), 0);
 	kBias.aiBonus.assign(GC.getNumBonusInfos(), 0);

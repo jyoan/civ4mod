@@ -3116,7 +3116,7 @@ bool CvPlot::canHaveImprovement(ImprovementTypes eImprovement, TeamTypes eTeam, 
 
 	// TERRAIN_PEAK stands for peak plots, which have another terrain under the peak (added by this mod). Only bMakesPassable
 	// and bTunnel improvements get here on such plots
-	if (GC.getImprovementInfo(eImprovement).getTerrainMakesValid(isPeak() ? (TerrainTypes)GC.getInfoTypeForString("TERRAIN_PEAK", true) : getTerrainType()))
+	if (GC.getImprovementInfo(eImprovement).getTerrainMakesValid(isPeak() ? getPeakTerrain() : getTerrainType()))
 	{
 		bValid = true;
 	}
@@ -4733,20 +4733,7 @@ bool CvPlot::isNetworkRoute(TeamTypes eTeam) const
 // peak plots, as for the trait TerrainYieldChanges
 static bool isPlotShapeTerrainTrade(const CvPlot* pPlot, TeamTypes eTeam)
 {
-	TerrainTypes eShapeTerrain;
-
-	if (pPlot->isPeak())
-	{
-		eShapeTerrain = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_PEAK", true);
-	}
-	else if (pPlot->isHills())
-	{
-		eShapeTerrain = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_HILL", true);
-	}
-	else
-	{
-		return false;
-	}
+	TerrainTypes eShapeTerrain = pPlot->getShapeTerrain();
 
 	return ((eShapeTerrain != NO_TERRAIN) && GET_TEAM(eTeam).isTerrainTrade(eShapeTerrain));
 }
@@ -6126,6 +6113,24 @@ bool CvPlot::isPeak() const
 }
 
 
+// The terrain that stands for the shape of the plot in the tags of this mod (added by this mod): TERRAIN_PEAK for a peak,
+// TERRAIN_HILL for a hill, NO_TERRAIN for flat land and water
+TerrainTypes CvPlot::getShapeTerrain() const
+{
+	if (isPeak())
+	{
+		return getPeakTerrain();
+	}
+
+	if (isHills())
+	{
+		return getHillTerrain();
+	}
+
+	return NO_TERRAIN;
+}
+
+
 void CvPlot::setPlotType(PlotTypes eNewValue, bool bRecalculate, bool bRebuildGraphics)
 {
 	CvArea* pNewArea;
@@ -7423,7 +7428,7 @@ int CvPlot::getAdjacentPlotYieldChange(YieldTypes eYield, PlayerTypes ePlayer, b
 	CvPlot* pAdjacentPlot;
 	ImprovementTypes eAdjacentImprovement;
 	PlayerTypes eAdjacentOwner;
-	TerrainTypes eShapeTerrain = NO_TERRAIN;
+	TerrainTypes eShapeTerrain;
 	int iYield = 0;
 	int iI;
 
@@ -7432,14 +7437,7 @@ int CvPlot::getAdjacentPlotYieldChange(YieldTypes eYield, PlayerTypes ePlayer, b
 		return 0;
 	}
 
-	if (isPeak())
-	{
-		eShapeTerrain = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_PEAK", true);
-	}
-	else if (isHills())
-	{
-		eShapeTerrain = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_HILL", true);
-	}
+	eShapeTerrain = getShapeTerrain();
 
 	for (iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
 	{
@@ -7877,7 +7875,7 @@ int CvPlot::calculateTraitYieldChange(YieldTypes eYield, PlayerTypes ePlayer) co
 
 	if (isPeak())
 	{
-		ePeakTerrain = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_PEAK", true);
+		ePeakTerrain = getPeakTerrain();
 		if (ePeakTerrain != NO_TERRAIN)
 		{
 			iYield += kPlayer.getTraitTerrainYieldChange(ePeakTerrain, eYield);
@@ -7892,7 +7890,7 @@ int CvPlot::calculateTraitYieldChange(YieldTypes eYield, PlayerTypes ePlayer) co
 
 		if (isHills())
 		{
-			eHillTerrain = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_HILL", true);
+			eHillTerrain = getHillTerrain();
 			if (eHillTerrain != NO_TERRAIN)
 			{
 				iYield += kPlayer.getTraitTerrainYieldChange(eHillTerrain, eYield);

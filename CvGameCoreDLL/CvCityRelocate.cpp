@@ -764,7 +764,12 @@ bool CvCityAI::AI_chooseRelocateProject()
 			continue;
 		}
 
+		// canCreate checks canRelocate, but the canCreate of Python may say yes before that
 		pNewPlot = getRelocatePlot(eDirection);
+		if (pNewPlot == NULL)
+		{
+			continue;
+		}
 
 		if (GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(pNewPlot, 2) > 0)
 		{
