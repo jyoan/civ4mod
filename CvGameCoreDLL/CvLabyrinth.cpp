@@ -80,12 +80,6 @@ static bool isEdgeBlocked(const CvPlot* pPlot, const CvPlot* pOtherPlot, Cardina
 }
 
 
-bool CvPlot::isLabyrinthEdgeBlocked(CardinalDirectionTypes eEdge, TeamTypes eTeam) const
-{
-	return isEdgeBlocked(this, plotCardinalDirection(getX_INLINE(), getY_INLINE(), eEdge), eEdge, eTeam);
-}
-
-
 // A step of a unit of eTeam from this plot to the adjacent pToPlot crosses a wall
 bool CvPlot::isLabyrinthStepBlocked(const CvPlot* pToPlot, TeamTypes eTeam) const
 {

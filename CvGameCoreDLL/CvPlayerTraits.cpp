@@ -1476,7 +1476,7 @@ bool CvPlayer::isTraitPassableInBorders(const CvPlot* pPlot) const
 {
 	if (pPlot->isPeak())
 	{
-		TerrainTypes ePeakTerrain = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_PEAK", true);
+		TerrainTypes ePeakTerrain = getPeakTerrain();
 		return ((ePeakTerrain != NO_TERRAIN) && hasTraitFlag(&CvTraitInfo::isPassableTerrainInBorders, ePeakTerrain));
 	}
 
@@ -3547,14 +3547,14 @@ RouteTypes CvPlayer::getTerritoryRouteType(const CvPlot* pPlot) const
 	iNumTerrains = 0;
 	if (pPlot->isPeak())
 	{
-		aeTerrains[iNumTerrains++] = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_PEAK", true);
+		aeTerrains[iNumTerrains++] = getPeakTerrain();
 	}
 	else
 	{
 		aeTerrains[iNumTerrains++] = pPlot->getTerrainType();
 		if (pPlot->isHills())
 		{
-			aeTerrains[iNumTerrains++] = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_HILL", true);
+			aeTerrains[iNumTerrains++] = getHillTerrain();
 		}
 	}
 

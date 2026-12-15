@@ -3574,8 +3574,8 @@ int CvCity::getProductionModifier(BuildingTypes eBuilding) const
 // (not the terrain under them). For CityPlotBuildingProductionModifiers of the traits
 int CvCity::countCityPlots(TerrainTypes eTerrain, FeatureTypes eFeature) const
 {
-	TerrainTypes eHillTerrain = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_HILL", true);
-	TerrainTypes ePeakTerrain = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_PEAK", true);
+	TerrainTypes eHillTerrain = getHillTerrain();
+	TerrainTypes ePeakTerrain = getPeakTerrain();
 	int iCount = 0;
 	int iI;
 
@@ -11880,8 +11880,8 @@ bool CvCity::hasPrereqOrTerrains(const std::vector<int>& aiTerrains) const
 		return true;
 	}
 
-	eHillTerrain = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_HILL", true);
-	ePeakTerrain = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_PEAK", true);
+	eHillTerrain = getHillTerrain();
+	ePeakTerrain = getPeakTerrain();
 
 	for (iI = 0; iI < getNumCityPlots(); iI++)
 	{

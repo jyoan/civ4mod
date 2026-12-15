@@ -59,6 +59,32 @@ int plotCityXY(const CvCity* pCity, const CvPlot* pPlot)
 	return iIndex;
 }
 
+// TERRAIN_PEAK and TERRAIN_HILL (added by this mod): looked up at the first call after the terrains are loaded. The index of
+// an info does not change while the game runs (loading another mod restarts it). NO_TERRAIN if the XML has no such terrain
+TerrainTypes getPeakTerrain()
+{
+	static TerrainTypes s_ePeakTerrain = NO_TERRAIN;
+
+	if (s_ePeakTerrain == NO_TERRAIN)
+	{
+		s_ePeakTerrain = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_PEAK", true);
+	}
+
+	return s_ePeakTerrain;
+}
+
+TerrainTypes getHillTerrain()
+{
+	static TerrainTypes s_eHillTerrain = NO_TERRAIN;
+
+	if (s_eHillTerrain == NO_TERRAIN)
+	{
+		s_eHillTerrain = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_HILL", true);
+	}
+
+	return s_eHillTerrain;
+}
+
 CardinalDirectionTypes getOppositeCardinalDirection(CardinalDirectionTypes eDir)
 {
 	return (CardinalDirectionTypes)((eDir + 2) % NUM_CARDINALDIRECTION_TYPES);
