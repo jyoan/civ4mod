@@ -102,8 +102,7 @@ This does not apply to the parts made by others:
 - The files of the game that are copied into the mod belong to Firaxis Games
   and 2K Games.
 - The 3D models from other mods (the genie from Fall from Heaven 2, and the
-  models of CivGoldEmpires that the double canoe and the Vandal fleet are made
-  from) belong to their authors.
+  double canoe, taken from CivGoldEmpires) belong to their authors.
 
 
 7. Credits
@@ -116,8 +115,7 @@ This does not apply to the parts made by others:
 - Kael and the team of Fall from Heaven 2: the spell system, the names of
   several tags (the effects of resources, improvements and promotions), and the
   3D model of the genie (their Djinn).
-- ex, the author of CivGoldEmpires, and the authors of the models that mod
-  collects: the models that the 3D of the double canoe and of the Vandal fleet
-  are made from.
+- ex, the author of CivGoldEmpires: the 3D model of the double canoe (taken
+  from that mod).
 - The team of Caveman2Cosmos: the names of several tags.
 - Most of the new buttons and other images were made with OpenAI Codex.

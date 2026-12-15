@@ -560,10 +560,10 @@ VOC の組み文字は AI が崩すので、生成した絵に後から合成す
 
 ## S. 船の 3D（2026-12-14。双胴カヌーとヴァンダル船団）
 
-ボタンではなく 3D モデルの分。どちらも Mod「CivGoldEmpires」のモデルが元なので、公開するときはクレジットを入れる（CivGoldEmpires は寄せ集めの Mod で、元の作者は分からない可能性がある）。
+ボタンではなく 3D モデルの分。双胴カヌーは Mod「CivGoldEmpires」のモデルが元なので、CivGoldEmpires は寄せ集めの Mod だが、原本の作者は調べきれなかったので、README には CivGoldEmpires からの引用とだけ書く（2026-12-15 ユーザー）。
 
 - 双胴カヌー: `Assets/Art/Units/DoubleCanoe/`。`tools/make_double_canoe.py` が、アステカの 1 人乗りカヌー（`galley_canoe_aztec`）の船体と漕ぎ手を左右に 2 つ並べ、甲板・横木・帆柱・帆桁・カニの爪の帆を足して作る。帆の画像（`DoubleCanoeSail.dds`）は道具が描いたもので、塗り直したものは道具を実行し直しても残る。動きはガレー船と同じ
-- ヴァンダル船団: `Assets/Art/Units/VandalFleet/`。帆 1 枚の三段櫂船（`Byzantium/trireme_onesail`）を `tools/copy_unit_art.py --mod` で複製し、テクスチャ名を替えた。動きは三段櫂船と同じ
+- ヴァンダル船団: `Assets/Art/Units/VandalFleet/`。製品版の三段櫂船（Warlords の `Trireme.nif`・`Trireme_FX.nif`）を `tools/copy_unit_art.py` で複製し、テクスチャ名を替えた（`Trireme_256.dds` → `VandalFleet_256.dds`、アルファも）。動きは三段櫂船の `Trireme.kfm` をそのまま参照する。2026-12-14 は CivGoldEmpires の帆 1 枚の `trireme_onesail` だったが、2026-12-15 に差し替えた（テクスチャは同じ製品版のものなので、塗り直しはそのまま使う）
 
 ### 塗り直し（2026-12-14 に依頼。同日に接続済み）
 

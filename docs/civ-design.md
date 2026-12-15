@@ -807,7 +807,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `LEADER_GAISERIC`（ガイセリック） | ヴァンダルの指導者。ラグナルの複製（`UNITAI_ASSAULT_SEA` +100 で上陸部隊をよく作る）で、略奪（`UNITAI_PILLAGE` +100）を足し、都市を焼く確率 20、好きな社会制度は主従制、好きな宗教はキリスト教（アリウス派）、フレーバーは軍事 5・金 5。外交の音楽はハンニバル、絵は 2D の一枚絵（`ART_DEF_LEADER_GAISERIC`）。志向は攻撃・海洋・ローマ略奪 |
 | `TRAIT_BARBARIAN_OVERLORD`（蛮族の盟主、短縮名「盟主」） | ヴァンダルの文明の志向。`Barbarian` の子タグ（`bSpawnInSight` 以外の全部。`iGatherRange` 8）、`PyOnGameStart` の `forceGameOption`（凶暴な蛮族）、`PyOnBeginTurn` の `barbarianTribute(pPlayer, 3)`。凶暴な蛮族と貢納の行は `Help` に手で書いてある（金額を変えたら直す） |
 | `TRAIT_SACK_OF_ROME`（ローマ略奪、短縮名「略奪」） | ガイセリックの志向。`Conquest/iGoldModifier` 100、`iPillageGoldModifier` 100、`iUnitUpkeepModifier` -50、`iUnitSupplyModifier` -50 |
-| `UNIT_VANDAL_FLEET`（ヴァンダル船団） | ヴァンダルの固有のガレー船（複製で `iCargo` 4）。3D は帆 1 枚の三段櫂船（`Assets/Art/Units/VandalFleet/`、`fScale` 0.14。CivGoldEmpires の `trireme_onesail`。公開するときはクレジットを入れる）、ボタンは専用の画像（`ART_DEF_UNIT_VANDAL_FLEET`） |
+| `UNIT_VANDAL_FLEET`（ヴァンダル船団） | ヴァンダルの固有のガレー船（複製で `iCargo` 4）。3D は製品版の三段櫂船に暗い赤の帆（`Assets/Art/Units/VandalFleet/`、`fScale` 0.14）、ボタンは専用の画像（`ART_DEF_UNIT_VANDAL_FLEET`） |
 | `BUILDING_VANDAL_ALLOTMENT`（戦士分与地） | ヴァンダルの固有の穀物庫（複製に `iBaseFreeUnits` 1）。3D は穀物庫、ボタンは専用の画像（`ART_DEF_BUILDING_VANDAL_ALLOTMENT`） |
 | `LEADER_HARUN`（ハールーン・アッ＝ラシード） | アラブの 2 人目の指導者（2026-12-12。サラディンの複製）。遺産の重み 30（知恵の館）、平和の重み 6、好きな社会制度は世襲制（宮廷）。フレーバーは文化 5・金 3。外交の音楽はサラディン、絵は 2D の一枚絵（`ART_DEF_LEADER_HARUN`）。志向は海洋・創造・千夜一夜物語 |
 | `TRAIT_THOUSAND_AND_ONE_NIGHTS`（千夜一夜物語、短縮名「千夜一夜」） | ハールーンの志向。`UniqueBuildings`（`BUILDINGCLASS_NATIONAL_EPIC` → `BUILDING_THOUSAND_AND_ONE_NIGHTS`）。シェラザード志向を得る行は `Help` に手で書いてある（シェラザードの中身を変えたら直す） |

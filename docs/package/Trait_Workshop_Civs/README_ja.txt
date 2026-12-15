@@ -98,8 +98,8 @@ Trait Workshop: Civilizations のクレジットを書いてください。
   のものです。
 - Mod にコピーしたゲーム本体のファイルは、Firaxis Games・2K Games・
   サイバーフロントのものです。
-- ほかの Mod の 3D モデル（魔神は Fall from Heaven 2、双胴カヌーと
-  ヴァンダル船団の元は CivGoldEmpires）は、それぞれの作者のものです。
+- ほかの Mod の 3D モデル（魔神は Fall from Heaven 2、双胴カヌーは
+  CivGoldEmpires からの引用）は、それぞれの作者のものです。
 
 
 7. クレジット
@@ -111,7 +111,6 @@ Trait Workshop: Civilizations のクレジットを書いてください。
   ものです。
 - Kael 氏と Fall from Heaven 2 のチーム: 呪文の仕組みと、いくつかのタグの
   名前（資源・施設・昇進の効果）、魔神の 3D モデル（Djinn）。
-- ex 氏の CivGoldEmpires と、そこに収められたモデルの作者の方々: 双胴カヌー
-  とヴァンダル船団の 3D モデルの元になったモデル。
+- ex 氏の CivGoldEmpires: 双胴カヌーの 3D モデル（引用）。
 - Caveman2Cosmos のチーム: いくつかのタグの名前。
 - 新しいボタンなどの画像の多くは、OpenAI Codex で作成しました。
