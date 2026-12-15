@@ -53,7 +53,7 @@ Delete the folder of 1.0 before you extract 2.0, and start a new game: saved gam
 - Technology: cheaper technologies that nobody has, research without prerequisites, technologies, civics and worker builds that a trait cannot use.
 - Events: how often they happen, avoiding bad events, texts for ignoring one, chains of events.
 - Improvements: yields to adjacent tiles, tunnels, forts in enemy territory, builds from the adjacent tile, improvements that turn into others.
-- Others: projects that move a city, construction by military units, shipwrecks, free units from buildings, spaceship traits, walls that turn your land into a labyrinth when war is declared on you.
+- Others: projects that move a city (with techs also across water), yields that grow with the number of resources, construction by military units, shipwrecks, free units from buildings, spaceship traits, walls that turn your land into a labyrinth when war is declared on you.
 
 The manual describes each of them.
 
@@ -136,7 +136,7 @@ Beyond the Sword 3.19 用です。
 - 技術: 誰も持たない技術の割引、前提技術なしの研究、志向で使えなくする技術・社会制度・作業
 - イベント: 発生率、悪いイベントの回避、無視したときの文言、連続イベント
 - 施設: 隣のタイルへの産出、トンネル、敵地の要塞、隣のタイルからの建設、ほかの施設への変化
-- そのほか: 都市を移すプロジェクト、軍事ユニットによる建設、難破、建物が生むユニット、宇宙船の志向、宣戦されると国土が迷宮になる壁
+- そのほか: 都市を移すプロジェクト（技術があれば水も越える）、資源の数で増える産出、軍事ユニットによる建設、難破、建物が生むユニット、宇宙船の志向、宣戦されると国土が迷宮になる壁
 
 それぞれの書き方はマニュアルにあります。
 
