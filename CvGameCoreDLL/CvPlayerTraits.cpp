@@ -125,6 +125,12 @@ void CvPlayer::changeFreeTraitCount(TraitTypes eTrait, int iChange)
 			updateTraitDependents(abOldObsoleteBuilding);
 		}
 
+		// MapWrap (added by this mod): the edges of the map follow the traits of the living players
+		if (GC.getTraitInfo(eTrait).isWrapX() || GC.getTraitInfo(eTrait).isWrapY())
+		{
+			GC.getMapINLINE().updateTraitWrap();
+		}
+
 		// The traits this trait gives while their conditions hold
 		if (GC.getTraitInfo(eTrait).getNumConditionalFreeTraits() > 0)
 		{

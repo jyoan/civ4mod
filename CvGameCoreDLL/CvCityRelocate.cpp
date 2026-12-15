@@ -240,6 +240,76 @@ void CvCity::changeAreaCounts(CvArea* pArea, int iChange)
 	}
 }
 
+// The city plots counted (iChange 1) or no longer counted (-1) around the city, as CvPlot::setPlotCity does
+static void changeCityPlotRadiusCounts(const CvCity* pCity, int iChange)
+{
+	CvPlot* pLoopPlot;
+	int iI;
+
+	for (iI = 0; iI < pCity->getNumCityPlots(); iI++)
+	{
+		pLoopPlot = pCity->getCityIndexPlot(iI);
+
+		if (pLoopPlot != NULL)
+		{
+			pLoopPlot->changeCityRadiusCount(iChange);
+			pLoopPlot->changePlayerCityRadiusCount(pCity->getOwnerINLINE(), iChange);
+		}
+	}
+}
+
+// MapWrap of the traits (added by this mod): before an edge of the map that the city plots reach is connected or
+// disconnected (CvMap::setWrap), the citizens leave their plots and the city plots are no longer counted, as before a
+// move (relocate). The plots across the edge are other plots after the change
+void CvCity::beginMapWrapChange()
+{
+	CvPlot* pLoopPlot;
+	int iI;
+
+	for (iI = 0; iI < getNumCityPlots(); iI++)
+	{
+		pLoopPlot = getCityIndexPlot(iI);
+
+		if (pLoopPlot != NULL)
+		{
+			if (pLoopPlot->getWorkingCityOverride() == this)
+			{
+				pLoopPlot->setWorkingCityOverride(NULL);
+			}
+		}
+	}
+
+	for (iI = 0; iI < getNumCityPlots(); iI++)
+	{
+		if (isWorkingPlot(iI))
+		{
+			setWorkingPlot(iI, false);
+		}
+	}
+
+	updateAqueduct(true);	// LongAqueduct of the traits: found again in endMapWrapChange
+
+	changeCityPlotRadiusCounts(this, -1);
+}
+
+// After the change (CvMap::setWrap, after CvMap::updateWorkingCity): the city plots are counted again and the citizens go
+// back to work, as after a move (relocate). The sight comes back with CvMap::updateSight
+void CvCity::endMapWrapChange()
+{
+	changeCityPlotRadiusCounts(this, 1);
+
+	updateAqueduct();	// LongAqueduct of the traits
+	updateFreshWaterHealth();
+	updateFeatureHealth();
+	updateFeatureHappiness();
+	updatePowerHealth();
+	updateDynamicBuildingYields();	// YieldChanges of the traits
+	updateCityEffects();	// CityCondition of the traits: the conditions about the plot
+
+	AI_updateBestBuild();
+	AI_assignWorkingPlots();
+}
+
 // Moves the city in the direction. False (nothing done) if it cannot move there (canRelocate)
 bool CvCity::relocate(DirectionTypes eDirection)
 {

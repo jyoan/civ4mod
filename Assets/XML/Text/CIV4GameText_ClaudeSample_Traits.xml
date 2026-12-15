@@ -2954,4 +2954,58 @@
 		<Spanish>[ICON_BULLET]With %s1, a moving city can cross up to %d2 water tiles</Spanish>
 		<Japanese>[ICON_BULLET]%s1&#12364;&#12354;&#12428;&#12400;&#12289;&#37117;&#24066;&#12398;&#31227;&#21205;&#12364;&#27700;&#12479;&#12452;&#12523;%d2&#12388;&#12414;&#12391;&#36234;&#12360;&#12425;&#12428;&#12427;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MAP_WRAP_X</Tag>
+		<English>[ICON_BULLET]The east and west edges of the map are connected (for everyone in the game; when gained during the game, while a player has the trait)</English>
+		<French>[ICON_BULLET]The east and west edges of the map are connected (for everyone in the game; when gained during the game, while a player has the trait)</French>
+		<German>[ICON_BULLET]The east and west edges of the map are connected (for everyone in the game; when gained during the game, while a player has the trait)</German>
+		<Italian>[ICON_BULLET]The east and west edges of the map are connected (for everyone in the game; when gained during the game, while a player has the trait)</Italian>
+		<Spanish>[ICON_BULLET]The east and west edges of the map are connected (for everyone in the game; when gained during the game, while a player has the trait)</Spanish>
+		<Japanese>[ICON_BULLET]&#12510;&#12483;&#12503;&#12398;&#26481;&#35199;&#12398;&#31471;&#12364;&#12388;&#12394;&#12364;&#12427;&#65288;&#12466;&#12540;&#12512;&#12398;&#20840;&#21729;&#12395;&#12290;&#12466;&#12540;&#12512;&#12398;&#36884;&#20013;&#12391;&#24471;&#12383;&#12392;&#12365;&#12399;&#12289;&#25345;&#12388;&#12503;&#12524;&#12452;&#12516;&#12540;&#12364;&#12356;&#12427;&#38291;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MAP_WRAP_Y</Tag>
+		<English>[ICON_BULLET]The north and south edges of the map are connected (for everyone in the game; when gained during the game, while a player has the trait)</English>
+		<French>[ICON_BULLET]The north and south edges of the map are connected (for everyone in the game; when gained during the game, while a player has the trait)</French>
+		<German>[ICON_BULLET]The north and south edges of the map are connected (for everyone in the game; when gained during the game, while a player has the trait)</German>
+		<Italian>[ICON_BULLET]The north and south edges of the map are connected (for everyone in the game; when gained during the game, while a player has the trait)</Italian>
+		<Spanish>[ICON_BULLET]The north and south edges of the map are connected (for everyone in the game; when gained during the game, while a player has the trait)</Spanish>
+		<Japanese>[ICON_BULLET]&#12510;&#12483;&#12503;&#12398;&#21335;&#21271;&#12398;&#31471;&#12364;&#12388;&#12394;&#12364;&#12427;&#65288;&#12466;&#12540;&#12512;&#12398;&#20840;&#21729;&#12395;&#12290;&#12466;&#12540;&#12512;&#12398;&#36884;&#20013;&#12391;&#24471;&#12383;&#12392;&#12365;&#12399;&#12289;&#25345;&#12388;&#12503;&#12524;&#12452;&#12516;&#12540;&#12364;&#12356;&#12427;&#38291;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_WRAP_X_ON</Tag>
+		<English>The east and west edges of the map are now connected</English>
+		<French>The east and west edges of the map are now connected</French>
+		<German>The east and west edges of the map are now connected</German>
+		<Italian>The east and west edges of the map are now connected</Italian>
+		<Spanish>The east and west edges of the map are now connected</Spanish>
+		<Japanese>&#22320;&#22259;&#12398;&#26481;&#35199;&#12398;&#31471;&#12364;&#12388;&#12394;&#12364;&#12426;&#12414;&#12375;&#12383;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_WRAP_X_OFF</Tag>
+		<English>The east and west edges of the map are no longer connected</English>
+		<French>The east and west edges of the map are no longer connected</French>
+		<German>The east and west edges of the map are no longer connected</German>
+		<Italian>The east and west edges of the map are no longer connected</Italian>
+		<Spanish>The east and west edges of the map are no longer connected</Spanish>
+		<Japanese>&#22320;&#22259;&#12398;&#26481;&#35199;&#12398;&#31471;&#12398;&#12388;&#12394;&#12364;&#12426;&#12364;&#12394;&#12367;&#12394;&#12426;&#12414;&#12375;&#12383;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_WRAP_Y_ON</Tag>
+		<English>The north and south edges of the map are now connected</English>
+		<French>The north and south edges of the map are now connected</French>
+		<German>The north and south edges of the map are now connected</German>
+		<Italian>The north and south edges of the map are now connected</Italian>
+		<Spanish>The north and south edges of the map are now connected</Spanish>
+		<Japanese>&#22320;&#22259;&#12398;&#21335;&#21271;&#12398;&#31471;&#12364;&#12388;&#12394;&#12364;&#12426;&#12414;&#12375;&#12383;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_WRAP_Y_OFF</Tag>
+		<English>The north and south edges of the map are no longer connected</English>
+		<French>The north and south edges of the map are no longer connected</French>
+		<German>The north and south edges of the map are no longer connected</German>
+		<Italian>The north and south edges of the map are no longer connected</Italian>
+		<Spanish>The north and south edges of the map are no longer connected</Spanish>
+		<Japanese>&#22320;&#22259;&#12398;&#21335;&#21271;&#12398;&#31471;&#12398;&#12388;&#12394;&#12364;&#12426;&#12364;&#12394;&#12367;&#12394;&#12426;&#12414;&#12375;&#12383;</Japanese>
+	</TEXT>
 </Civ4GameText>

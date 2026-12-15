@@ -2541,4 +2541,40 @@
 		<Spanish>Test Civic (Sea Nomad)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#28023;&#12398;&#36938;&#29287;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_WRAP</Tag>
+		<English>Test Trait (Wrap)</English>
+		<French>Test Trait (Wrap)</French>
+		<German>Test Trait (Wrap)</German>
+		<Italian>Test Trait (Wrap)</Italian>
+		<Spanish>Test Trait (Wrap)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#31471;&#12398;&#12523;&#12540;&#12503;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_WRAP_SHORT</Tag>
+		<English>Wrap</English>
+		<French>Wrap</French>
+		<German>Wrap</German>
+		<Italian>Wrap</Italian>
+		<Spanish>Wrap</Spanish>
+		<Japanese>&#29872;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_TEST_WRAP</Tag>
+		<English>Test Leader (Wrap)</English>
+		<French>Test Leader (Wrap)</French>
+		<German>Test Leader (Wrap)</German>
+		<Italian>Test Leader (Wrap)</Italian>
+		<Spanish>Test Leader (Wrap)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#25351;&#23566;&#32773;&#65288;&#31471;&#12398;&#12523;&#12540;&#12503;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_WRAP</Tag>
+		<English>Test Civic (Wrap)</English>
+		<French>Test Civic (Wrap)</French>
+		<German>Test Civic (Wrap)</German>
+		<Italian>Test Civic (Wrap)</Italian>
+		<Spanish>Test Civic (Wrap)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#31471;&#12398;&#12523;&#12540;&#12503;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

@@ -203,6 +203,8 @@ public:
 		return m_bWrapX || m_bWrapY;
 	}
 #endif
+	void updateTraitWrap();	// MapWrap of the traits (added by this mod): the edges follow the traits of the living players
+	void setWrap(bool bNewWrapX, bool bNewWrapY);	// added by this mod: connects or disconnects the edges during the game
 	DllExport WorldSizeTypes getWorldSize();															// Exposed to Python
 	DllExport ClimateTypes getClimate();																	// Exposed to Python
 	DllExport SeaLevelTypes getSeaLevel();																// Exposed to Python
@@ -307,6 +309,11 @@ protected:
 	bool m_bPeakRangesCalculated;
 	std::vector<int> m_aiPlotPeakRange;	// range of each plot, -1 for plots that are no peaks
 	std::vector<int> m_aiPeakRangeTunnels;	// tunnel entrances of each range
+
+	// MapWrap of the traits (added by this mod): the wrapping the map was made with (the map script and the traits the
+	// players started with). The traits gained during the game connect more edges on top of it (updateTraitWrap)
+	bool m_bBaseWrapX;
+	bool m_bBaseWrapY;
 
 	void calculateAreas();
 	void ensureRegions() const;

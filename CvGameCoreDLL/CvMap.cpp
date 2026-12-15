@@ -29,6 +29,7 @@
 #include "CyArgsList.h"
 
 #include "CvDLLEngineIFaceBase.h"
+#include "CvDLLInterfaceIFaceBase.h"
 #include "CvDLLIniParserIFaceBase.h"
 #include "CvDLLFAStarIFaceBase.h"
 #include "CvDLLFAStarIFaceBase.h"
@@ -228,7 +229,25 @@ void CvMap::reset(CvMapInitData* pInitInfo)
 			m_bWrapX = (resultX != 0);
 			m_bWrapY = (resultY != 0);
 		}
+
+		// MapWrap of the traits (added by this mod): a player who starts with the trait connects the edges of the map, on top of
+		// the map script. Only for a new map (not a scenario or a saved game, which keep their own wrapping)
+		if (GC.getNumTraitInfos() > 0)
+		{
+			if (GC.getGameINLINE().isMapWrapInGame(false))
+			{
+				m_bWrapX = true;
+			}
+			if (GC.getGameINLINE().isMapWrapInGame(true))
+			{
+				m_bWrapY = true;
+			}
+		}
 	}
+
+	// MapWrap of the traits (added by this mod): the wrapping the map is made with stays under the traits gained later
+	m_bBaseWrapX = m_bWrapX;
+	m_bBaseWrapY = m_bWrapY;
 
 	if (GC.getNumBonusInfos())
 	{
@@ -1076,6 +1095,164 @@ bool CvMap::isWrap()
 	return isWrapINLINE();
 }
 
+// MapWrap of the traits during the game (added by this mod): an edge of the map is connected while a living player has a
+// trait with bWrapX (east and west) or bWrapY (north and south), on top of the wrapping the map was made with (the map
+// script and the traits the players started with, which stay: m_bBaseWrapX, m_bBaseWrapY). Called when a player gains or
+// loses such a trait (CvPlayer::changeFreeTraitCount)
+void CvMap::updateTraitWrap()
+{
+	bool bNewWrapX;
+	bool bNewWrapY;
+	int iI;
+
+	if (numPlotsINLINE() == 0)
+	{
+		return;
+	}
+
+	bNewWrapX = m_bBaseWrapX;
+	bNewWrapY = m_bBaseWrapY;
+
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+
+		if (kPlayer.isAlive())
+		{
+			if (kPlayer.hasTraitFlag(&CvTraitInfo::isWrapX))
+			{
+				bNewWrapX = true;
+			}
+			if (kPlayer.hasTraitFlag(&CvTraitInfo::isWrapY))
+			{
+				bNewWrapY = true;
+			}
+		}
+	}
+
+	setWrap(bNewWrapX, bNewWrapY);
+}
+
+// Whether the city plots of the city reach an edge of the map whose wrapping changes (CvMap::setWrap)
+static bool isCityAtChangingEdge(const CvCity* pCity, bool bChangeX, bool bChangeY)
+{
+	CvMap& kMap = GC.getMapINLINE();
+	int iRadius = pCity->getPlotRadius();
+
+	if (bChangeX && ((pCity->getX_INLINE() < iRadius) || (pCity->getX_INLINE() >= kMap.getGridWidthINLINE() - iRadius)))
+	{
+		return true;
+	}
+
+	if (bChangeY && ((pCity->getY_INLINE() < iRadius) || (pCity->getY_INLINE() >= kMap.getGridHeightINLINE() - iRadius)))
+	{
+		return true;
+	}
+
+	return false;
+}
+
+// Connects or disconnects the edges of the map during the game (added by this mod, for MapWrap of the traits). As in
+// CvTeam::changeExtraWaterSeeFromCount, the sight is taken away before the change and given again after it. The cities
+// whose city plots reach a changing edge leave their plots and count their city plots again (CvCity::beginMapWrapChange,
+// endMapWrapChange). The path finders, the areas and the mountain ranges are made again, the trade routes and the
+// maintenance follow, and the landscape is rebuilt. Not done yet: the culture ranges of the cities (the borders do not
+// spread across a new connection, and the plots across a removed one keep their counts)
+void CvMap::setWrap(bool bNewWrapX, bool bNewWrapY)
+{
+	std::vector<CvCity*> apEdgeCities;
+	CvWString szBuffer;
+	CvCity* pLoopCity;
+	bool bChangeX;
+	bool bChangeY;
+	int iI, iLoop;
+
+	bChangeX = (bNewWrapX != isWrapXINLINE());
+	bChangeY = (bNewWrapY != isWrapYINLINE());
+
+	if (!bChangeX && !bChangeY)
+	{
+		return;
+	}
+
+	updateSight(false);
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive())
+		{
+			for (pLoopCity = GET_PLAYER((PlayerTypes)iI).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER((PlayerTypes)iI).nextCity(&iLoop))
+			{
+				if (isCityAtChangingEdge(pLoopCity, bChangeX, bChangeY))
+				{
+					pLoopCity->beginMapWrapChange();
+					apEdgeCities.push_back(pLoopCity);
+				}
+			}
+		}
+	}
+
+	m_bWrapX = bNewWrapX;
+	m_bWrapY = bNewWrapY;
+
+	setup();	// the path finders are given the wrapping
+	recalculateAreas();
+	setPeakRangesDirty();
+
+	updateWorkingCity();
+
+	for (iI = 0; iI < (int)apEdgeCities.size(); iI++)
+	{
+		apEdgeCities[iI]->endMapWrapChange();
+	}
+
+	updateSight(true);	// and the plot groups
+	updateIrrigated();
+	updateYield();
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive())
+		{
+			GET_PLAYER((PlayerTypes)iI).updateMaintenance();	// the distance to the palace
+			GET_PLAYER((PlayerTypes)iI).updateNearbyCityCommerce();	// NearbyCityCommerce of the traits
+			GET_PLAYER((PlayerTypes)iI).updateCommerce();	// the modifiers of the buildings of the areas
+		}
+	}
+
+	GC.getGameINLINE().updateTradeRoutes();
+
+	if (GC.IsGraphicsInitialized())
+	{
+		// As CvMap::setAllPlotTypes (the World Builder)
+		gDLL->getEngineIFace()->RebuildAllPlots();
+		updateMinimapColor();
+		gDLL->getEngineIFace()->SetDirty(MinimapTexture_DIRTY_BIT, true);
+		gDLL->getEngineIFace()->SetDirty(GlobeTexture_DIRTY_BIT, true);
+		gDLL->getInterfaceIFace()->setDirty(ColoredPlots_DIRTY_BIT, true);
+	}
+
+	if (GC.getGameINLINE().isFinalInitialized())
+	{
+		for (iI = 0; iI < MAX_PLAYERS; iI++)
+		{
+			if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).isHuman())
+			{
+				if (bChangeX)
+				{
+					szBuffer = gDLL->getText(isWrapXINLINE() ? "TXT_KEY_MAP_WRAP_X_ON" : "TXT_KEY_MAP_WRAP_X_OFF");
+					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+				}
+				if (bChangeY)
+				{
+					szBuffer = gDLL->getText(isWrapYINLINE() ? "TXT_KEY_MAP_WRAP_Y_ON" : "TXT_KEY_MAP_WRAP_Y_OFF");
+					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+				}
+			}
+		}
+	}
+}
+
 WorldSizeTypes CvMap::getWorldSize()
 {
 	return GC.getInitCore().getWorldSize();
@@ -1700,6 +1877,18 @@ void CvMap::read(FDataStreamBase* pStream)
 		}
 	}
 
+	// MapWrap of the traits (added by this mod). Older saves: the wrapping they have
+	if (uiFlag > 1)
+	{
+		pStream->Read(&m_bBaseWrapX);
+		pStream->Read(&m_bBaseWrapY);
+	}
+	else
+	{
+		m_bBaseWrapX = m_bWrapX;
+		m_bBaseWrapY = m_bWrapY;
+	}
+
 	setup();
 }
 
@@ -1708,7 +1897,7 @@ void CvMap::read(FDataStreamBase* pStream)
 //
 void CvMap::write(FDataStreamBase* pStream)
 {
-	uint uiFlag=1;	// 1: regions (added by this mod)
+	uint uiFlag=2;	// 1: regions, 2: the wrapping the map was made with (added by this mod)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iGridWidth);
@@ -1750,6 +1939,10 @@ void CvMap::write(FDataStreamBase* pStream)
 			pStream->Write((bool)m_abRegionNewWorld[iI]);
 		}
 	}
+
+	// MapWrap of the traits (added by this mod)
+	pStream->Write(m_bBaseWrapX);
+	pStream->Write(m_bBaseWrapY);
 }
 
 

@@ -358,6 +358,20 @@
 - 説明文の船の名前（2026-12-10。それまでは常に既定のユニット）: 文明の分かる画面（文明選択・文明のページ・ゲーム中）では、その文明のユニット（固有ユニット）。志向のページでは、この志向を `CivilizationInfo/Traits` に持つ文明のユニットがすべて同じならそのユニット、違うときと持つ文明がないときは既定のユニット（`CvGameTextMgrTrait.cpp` の `getTraitHelpUnit`。`CityFoundedUnits` も使う）。
 - Python: `CvTraitInfo.isSeaStart()`・`getSeaStartUnitClass()`
 
+## `TraitInfo/MapWrap`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-15。`<MapWrap>` の子 `bWrapX`（東西の端をつなぐ）・`bWrapY`（南北の端をつなぐ）。書いた方向だけ有効（0 にしても、地図スクリプトのつながりを切ることはない）。
+- **ゲームの全員に効く**: 地図は志向を持つプレイヤーより先に作られるので、新しい地図を作るとき（`CvMap::reset` の `pInitInfo` なし）に、ゲーム設定の枠（`SS_TAKEN`・`SS_COMPUTER`）の指導者と文明の志向を調べる（`CvGame::isMapWrapInGame`。判定は `isStartingTrait` と同じなので、「文明の志向なし」「指導者の志向なし」のオプションが効く）。持つ枠が 1 つでもあれば、地図スクリプトの設定に加えて、その方向の端がつながる。
+- **ゲームの途中で得た志向**（2026-12-15。実験版）: `FreeTraits`・`TraitGain`・`ConditionalFreeTraits` などで志向を得るか失うと（`CvPlayer::changeFreeTraitCount`）、生きているプレイヤーの志向から端のつながりを計算し直す（`CvMap::updateTraitWrap`）。地図を作ったときのつながり（地図スクリプトと最初から持つ志向。`m_bBaseWrapX`・`m_bBaseWrapY` に保存）は残り、その上に、志向を持つ生きているプレイヤーがいる方向の端がつながる。持つプレイヤーがいなくなれば、地図を作ったときのつながりに戻る。
+  - 切り替え（`CvMap::setWrap`）: 視界をいったん全部外して戻す（`CvTeam::changeExtraWaterSeeFromCount` と同じ形）。都市圏が切り替わる端に届く都市は、市民がタイルを離れ、都市圏の数を数え直してから付け直す（`CvCity::beginMapWrapChange`・`endMapWrapChange`。都市の移動と同じ手順）。経路探索の初期化（`CvMap::setup`）、大陸と海の区分（`recalculateAreas`）、山脈（トンネル）、働くタイル、灌漑、産出、交易網、交易路、維持費、近くの都市の商業、建物の大陸の効果を計算し直し、地形を描き直す（`RebuildAllPlots`。ワールドビルダーの `setAllPlotTypes` と同じ）。人間のプレイヤーにメッセージ（`TXT_KEY_MAP_WRAP_X_ON` など）。
+  - 未対応: 都市の文化圏（新しくつながった端の向こうへは国境が広がらず、つながりがなくなった端の向こうのタイルは文化圏の数が残る）。志向を持つプレイヤーが滅んでも、次にだれかが志向を得るか失うまで、つながりは変わらない。南北をあとからつないでも、最初につながっていなかった地図は北端と南端の海に氷（通行不可）が残る。
+  - 描画（exe）: 途中の変更に追従する（2026-12-15 に確認。南北と東西のスクロールが入り切りし、継ぎ目の地形もきれいにつながり、ユニットが端をまたいで行き来できる。exe は `CvMap::isWrapX`・`isWrapY`・`isWrap` を DLL に問い合わせる）。ミニマップは未確認。
+- 地図を作るときに効かない場合: 保存したゲーム・シナリオ（WB マップ。地図の端のつながりは地図に保存されている。途中で得た志向の切り替えは効く）。文明か指導者が未決定（ランダム）の枠は、地図を作る時点では分からないので数えない。
+- つながった端は、エンジンが移動・経路・視界・都市圏・川・周回（`isCircumnavigationMap`）を BtS の東西のつながりと同じに扱う。南北がつながる地図には、地図スクリプトが氷河を置かない（`CvMapGeneratorUtil.py` の `addIceAtPlot`。BtS の仕様）ので、北の雪原と南の雪原が隣り合う。
+- 説明文: `TXT_KEY_TRAIT_MAP_WRAP_X`・`TXT_KEY_TRAIT_MAP_WRAP_Y`（`CvGameTextMgrTrait.cpp`）。
+- Python は公開していない（`CvTraitInfo::isWrapX()`・`isWrapY()` は DLL の中だけ）
+
 ## `TraitInfo/bImprovementUpgradeUnworked`
 
 - ファイル: `CIV4TraitInfos.xml`

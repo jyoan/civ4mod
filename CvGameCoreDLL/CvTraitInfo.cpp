@@ -97,6 +97,8 @@ m_piStartBiasFeatures(NULL),
 m_piStartBiasBonuses(NULL),
 m_bSeaStart(false),
 m_iSeaStartUnitClass(NO_UNITCLASS),
+m_bWrapX(false),
+m_bWrapY(false),
 m_bFoundingVassal(false),
 m_iFoundingVassalCivilization(NO_CIVILIZATION),
 m_iFoundingVassalLeader(NO_LEADER),
@@ -770,6 +772,19 @@ bool CvTraitInfo::isSeaStart() const
 int CvTraitInfo::getSeaStartUnitClass() const
 {
 	return m_iSeaStartUnitClass;
+}
+
+// MapWrap/bWrapX, bWrapY (added by this mod): the map connects its east and west edges / its north and south edges when a player
+// starts with the trait (CvGame::isMapWrapInGame, used by CvMap::reset), or while a living player has it after gaining it
+// during the game (CvMap::updateTraitWrap)
+bool CvTraitInfo::isWrapX() const
+{
+	return m_bWrapX;
+}
+
+bool CvTraitInfo::isWrapY() const
+{
+	return m_bWrapY;
 }
 
 // CityFoundedUnits (added by this mod): units the player gets in each city it founds
@@ -3779,6 +3794,15 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 	m_aiStartBiasBonusValues.clear();
 	m_bSeaStart = false;
 	m_iSeaStartUnitClass = NO_UNITCLASS;
+	// MapWrap (added by this mod): bWrapX, bWrapY
+	m_bWrapX = false;
+	m_bWrapY = false;
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "MapWrap"))
+	{
+		pXML->GetChildXmlValByName(&m_bWrapX, "bWrapX");
+		pXML->GetChildXmlValByName(&m_bWrapY, "bWrapY");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "StartBias"))
 	{
 		pXML->GetChildXmlValByName(&m_iStartBiasCoastal, "iCoastal");
