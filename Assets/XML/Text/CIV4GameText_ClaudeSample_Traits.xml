@@ -3008,4 +3008,40 @@
 		<Spanish>The north and south edges of the map are no longer connected</Spanish>
 		<Japanese>&#22320;&#22259;&#12398;&#21335;&#21271;&#12398;&#31471;&#12398;&#12388;&#12394;&#12364;&#12426;&#12364;&#12394;&#12367;&#12394;&#12426;&#12414;&#12375;&#12383;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MAP_MELT_ICE</Tag>
+		<English>[ICON_BULLET]While it connects an edge of the map during the game, the ice of the map melts (it comes back when the edge is disconnected)</English>
+		<French>[ICON_BULLET]While it connects an edge of the map during the game, the ice of the map melts (it comes back when the edge is disconnected)</French>
+		<German>[ICON_BULLET]While it connects an edge of the map during the game, the ice of the map melts (it comes back when the edge is disconnected)</German>
+		<Italian>[ICON_BULLET]While it connects an edge of the map during the game, the ice of the map melts (it comes back when the edge is disconnected)</Italian>
+		<Spanish>[ICON_BULLET]While it connects an edge of the map during the game, the ice of the map melts (it comes back when the edge is disconnected)</Spanish>
+		<Japanese>[ICON_BULLET]&#12466;&#12540;&#12512;&#12398;&#36884;&#20013;&#12391;&#22320;&#22259;&#12398;&#31471;&#12434;&#12388;&#12394;&#12356;&#12391;&#12356;&#12427;&#38291;&#12289;&#22320;&#22259;&#12398;&#27703;&#12364;&#35299;&#12369;&#12427;&#65288;&#12388;&#12394;&#12364;&#12426;&#12364;&#12394;&#12367;&#12394;&#12427;&#12392;&#25147;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_ICE_MELTED</Tag>
+		<English>The ice of the map has melted</English>
+		<French>The ice of the map has melted</French>
+		<German>The ice of the map has melted</German>
+		<Italian>The ice of the map has melted</Italian>
+		<Spanish>The ice of the map has melted</Spanish>
+		<Japanese>&#22320;&#22259;&#12398;&#27703;&#12364;&#35299;&#12369;&#12414;&#12375;&#12383;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_ICE_FROZEN</Tag>
+		<English>The ice of the map has come back</English>
+		<French>The ice of the map has come back</French>
+		<German>The ice of the map has come back</German>
+		<Italian>The ice of the map has come back</Italian>
+		<Spanish>The ice of the map has come back</Spanish>
+		<Japanese>&#22320;&#22259;&#12398;&#27703;&#12364;&#25147;&#12426;&#12414;&#12375;&#12383;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_ICE_UNIT_MOVED</Tag>
+		<English>%s1_UnitName has moved so as not to be shut in by the ice</English>
+		<French>%s1_UnitName has moved so as not to be shut in by the ice</French>
+		<German>%s1_UnitName has moved so as not to be shut in by the ice</German>
+		<Italian>%s1_UnitName has moved so as not to be shut in by the ice</Italian>
+		<Spanish>%s1_UnitName has moved so as not to be shut in by the ice</Spanish>
+		<Japanese>%s1_UnitName &#12399;&#27703;&#12395;&#38281;&#12376;&#36796;&#12417;&#12425;&#12428;&#12394;&#12356;&#12424;&#12358;&#31227;&#21205;&#12375;&#12414;&#12375;&#12383;</Japanese>
+	</TEXT>
 </Civ4GameText>

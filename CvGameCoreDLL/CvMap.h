@@ -205,6 +205,7 @@ public:
 #endif
 	void updateTraitWrap();	// MapWrap of the traits (added by this mod): the edges follow the traits of the living players
 	void setWrap(bool bNewWrapX, bool bNewWrapY);	// added by this mod: connects or disconnects the edges during the game
+	bool setIceMelted(bool bNewValue, std::vector<int>& aiFrozenPlots);	// MapWrap/bMeltIce of the traits (added by this mod): melts the ice or brings it back
 	DllExport WorldSizeTypes getWorldSize();															// Exposed to Python
 	DllExport ClimateTypes getClimate();																	// Exposed to Python
 	DllExport SeaLevelTypes getSeaLevel();																// Exposed to Python
@@ -314,6 +315,13 @@ protected:
 	// players started with). The traits gained during the game connect more edges on top of it (updateTraitWrap)
 	bool m_bBaseWrapX;
 	bool m_bBaseWrapY;
+
+	// MapWrap/bMeltIce of the traits (added by this mod): whether the ice is melted, and the plots it melted from with its
+	// feature and variety, to bring it back (one entry per plot in each vector)
+	bool m_bIceMelted;
+	std::vector<int> m_aiMeltedIcePlots;
+	std::vector<int> m_aiMeltedIceFeatures;
+	std::vector<int> m_aiMeltedIceVarieties;
 
 	void calculateAreas();
 	void ensureRegions() const;

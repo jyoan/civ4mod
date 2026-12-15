@@ -99,6 +99,7 @@ m_bSeaStart(false),
 m_iSeaStartUnitClass(NO_UNITCLASS),
 m_bWrapX(false),
 m_bWrapY(false),
+m_bMeltIce(false),
 m_bFoundingVassal(false),
 m_iFoundingVassalCivilization(NO_CIVILIZATION),
 m_iFoundingVassalLeader(NO_LEADER),
@@ -785,6 +786,24 @@ bool CvTraitInfo::isWrapX() const
 bool CvTraitInfo::isWrapY() const
 {
 	return m_bWrapY;
+}
+
+// MapWrap/bMeltIce (added by this mod): while the trait connects an edge the map was not made with (bWrapX, bWrapY), the
+// ice of the map melts; it comes back when no such trait of a living player connects one (CvMap::updateTraitWrap,
+// setIceMelted)
+bool CvTraitInfo::isMeltIce() const
+{
+	return m_bMeltIce;
+}
+
+bool CvTraitInfo::isMeltIceX() const
+{
+	return m_bMeltIce && m_bWrapX;
+}
+
+bool CvTraitInfo::isMeltIceY() const
+{
+	return m_bMeltIce && m_bWrapY;
 }
 
 // CityFoundedUnits (added by this mod): units the player gets in each city it founds
@@ -3794,13 +3813,15 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 	m_aiStartBiasBonusValues.clear();
 	m_bSeaStart = false;
 	m_iSeaStartUnitClass = NO_UNITCLASS;
-	// MapWrap (added by this mod): bWrapX, bWrapY
+	// MapWrap (added by this mod): bWrapX, bWrapY, bMeltIce
 	m_bWrapX = false;
 	m_bWrapY = false;
+	m_bMeltIce = false;
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "MapWrap"))
 	{
 		pXML->GetChildXmlValByName(&m_bWrapX, "bWrapX");
 		pXML->GetChildXmlValByName(&m_bWrapY, "bWrapY");
+		pXML->GetChildXmlValByName(&m_bMeltIce, "bMeltIce");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "StartBias"))

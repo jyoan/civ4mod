@@ -5300,6 +5300,9 @@ public:
 	int getSeaStartUnitClass() const;				// Exposed to Python
 	bool isWrapX() const;							// MapWrap/bWrapX (added by this mod)
 	bool isWrapY() const;							// MapWrap/bWrapY (added by this mod)
+	bool isMeltIce() const;							// MapWrap/bMeltIce (added by this mod)
+	bool isMeltIceX() const;						// bMeltIce with bWrapX
+	bool isMeltIceY() const;						// bMeltIce with bWrapY
 	int getNumCityFoundedUnits() const;			// Exposed to Python: CityFoundedUnits (added by this mod)
 	int getCityFoundedUnitClass(int i) const;		// Exposed to Python
 	int getCityFoundedUnitNum(int i) const;			// Exposed to Python
@@ -5788,6 +5791,7 @@ protected:
 	int m_iSeaStartUnitClass;				// SeaStart/ShipUnitClass, NO_UNITCLASS without SeaStart or for NONE
 	bool m_bWrapX;							// MapWrap/bWrapX (added by this mod)
 	bool m_bWrapY;							// MapWrap/bWrapY (added by this mod)
+	bool m_bMeltIce;						// MapWrap/bMeltIce (added by this mod)
 	std::vector<int> m_aiCityFoundedUnitClasses;	// CityFoundedUnits (added by this mod)
 	std::vector<int> m_aiCityFoundedUnitNums;
 	std::vector<CityCondition> m_aCityFoundedUnitConditions;
