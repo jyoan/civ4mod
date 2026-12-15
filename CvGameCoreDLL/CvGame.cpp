@@ -5086,6 +5086,10 @@ void CvGame::setFinalInitialized(bool bNewValue)
 		{
 			removeUnusedTraitBonuses();	// added by this mod
 
+			// MapWrap of the traits (added by this mod): the edges connected by the players of a scenario and the leaders
+			// that were random, whose traits the map was not made with (CvMap::reset)
+			GC.getMapINLINE().updateTraitWrap();
+
 			updatePlotGroups();
 
 			GC.getMapINLINE().updateIrrigated();

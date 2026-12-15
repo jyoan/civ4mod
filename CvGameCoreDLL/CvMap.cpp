@@ -1133,18 +1133,18 @@ void CvMap::updateTraitWrap()
 	setWrap(bNewWrapX, bNewWrapY);
 }
 
-// Whether the city plots of the city reach an edge of the map whose wrapping changes (CvMap::setWrap)
-static bool isCityAtChangingEdge(const CvCity* pCity, bool bChangeX, bool bChangeY)
+// Whether a city reaches an edge of the map whose wrapping changes (CvMap::setWrap): its plots up to iReach plots away (its
+// city plots: getPlotRadius, its culture range: getCultureRange)
+static bool isCityAtChangingEdge(const CvCity* pCity, int iReach, bool bChangeX, bool bChangeY)
 {
 	CvMap& kMap = GC.getMapINLINE();
-	int iRadius = pCity->getPlotRadius();
 
-	if (bChangeX && ((pCity->getX_INLINE() < iRadius) || (pCity->getX_INLINE() >= kMap.getGridWidthINLINE() - iRadius)))
+	if (bChangeX && ((pCity->getX_INLINE() < iReach) || (pCity->getX_INLINE() >= kMap.getGridWidthINLINE() - iReach)))
 	{
 		return true;
 	}
 
-	if (bChangeY && ((pCity->getY_INLINE() < iRadius) || (pCity->getY_INLINE() >= kMap.getGridHeightINLINE() - iRadius)))
+	if (bChangeY && ((pCity->getY_INLINE() < iReach) || (pCity->getY_INLINE() >= kMap.getGridHeightINLINE() - iReach)))
 	{
 		return true;
 	}
@@ -1152,15 +1152,55 @@ static bool isCityAtChangingEdge(const CvCity* pCity, bool bChangeX, bool bChang
 	return false;
 }
 
+// The plots of the culture range of the city with the current wrapping, with their range indexes and the owner, as
+// CvCity::changeCultureRangeCitiesAround counts them (CvMap::setWrap)
+static void addCultureRangePlots(const CvCity* pCity, std::vector<CvPlot*>& apPlots, std::vector<int>& aiRanges, std::vector<PlayerTypes>& aeOwners)
+{
+	CvPlot* pLoopPlot;
+	int iRange;
+	int iCultureRange;
+	int iDX, iDY;
+
+	iRange = pCity->getCultureRange();
+
+	for (iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			iCultureRange = pCity->cultureDistance(iDX, iDY);
+
+			if (iCultureRange <= iRange)
+			{
+				pLoopPlot = plotXY(pCity->getX_INLINE(), pCity->getY_INLINE(), iDX, iDY);
+
+				if (pLoopPlot != NULL)
+				{
+					apPlots.push_back(pLoopPlot);
+					aiRanges.push_back(std::min(iCultureRange, GC.getNumCultureLevelInfos() - 1));
+					aeOwners.push_back(pCity->getOwnerINLINE());
+				}
+			}
+		}
+	}
+}
+
 // Connects or disconnects the edges of the map during the game (added by this mod, for MapWrap of the traits). As in
 // CvTeam::changeExtraWaterSeeFromCount, the sight is taken away before the change and given again after it. The cities
 // whose city plots reach a changing edge leave their plots and count their city plots again (CvCity::beginMapWrapChange,
-// endMapWrapChange). The path finders, the areas and the mountain ranges are made again, the trade routes and the
-// maintenance follow, and the landscape is rebuilt. Not done yet: the culture ranges of the cities (the borders do not
-// spread across a new connection, and the plots across a removed one keep their counts)
+// endMapWrapChange). The cities whose culture range reaches a changing edge count it again: the plots of the new range
+// first, then the plots of the old range are taken away, as a city move does, so the plots in both keep their owner. That
+// is done after the sight is back, because a plot that changes its owner moves the sight of its owner. The plots across a
+// removed connection lose their owner at once; the plots across a new one have no culture yet and are owned when the city
+// spreads its culture there (CvCity::doPlotCulture, when its culture grows at the end of the turn). The path finders,
+// the areas and the mountain ranges are made again, the trade routes and the maintenance follow, and the landscape is
+// rebuilt
 void CvMap::setWrap(bool bNewWrapX, bool bNewWrapY)
 {
 	std::vector<CvCity*> apEdgeCities;
+	std::vector<CvCity*> apCultureCities;
+	std::vector<CvPlot*> apOldCulturePlots;	// the culture ranges of apCultureCities before the change
+	std::vector<int> aiOldCultureRanges;
+	std::vector<PlayerTypes> aeOldCultureOwners;
 	CvWString szBuffer;
 	CvCity* pLoopCity;
 	bool bChangeX;
@@ -1183,10 +1223,16 @@ void CvMap::setWrap(bool bNewWrapX, bool bNewWrapY)
 		{
 			for (pLoopCity = GET_PLAYER((PlayerTypes)iI).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER((PlayerTypes)iI).nextCity(&iLoop))
 			{
-				if (isCityAtChangingEdge(pLoopCity, bChangeX, bChangeY))
+				if (isCityAtChangingEdge(pLoopCity, pLoopCity->getPlotRadius(), bChangeX, bChangeY))
 				{
 					pLoopCity->beginMapWrapChange();
 					apEdgeCities.push_back(pLoopCity);
+				}
+
+				if (isCityAtChangingEdge(pLoopCity, pLoopCity->getCultureRange(), bChangeX, bChangeY))
+				{
+					addCultureRangePlots(pLoopCity, apOldCulturePlots, aiOldCultureRanges, aeOldCultureOwners);
+					apCultureCities.push_back(pLoopCity);
 				}
 			}
 		}
@@ -1199,6 +1245,18 @@ void CvMap::setWrap(bool bNewWrapX, bool bNewWrapY)
 	recalculateAreas();
 	setPeakRangesDirty();
 
+	updateSight(true);	// and the plot groups
+
+	for (iI = 0; iI < (int)apCultureCities.size(); iI++)
+	{
+		apCultureCities[iI]->changeCultureRangeCitiesAround(apCultureCities[iI]->plot(), 1);
+	}
+
+	for (iI = 0; iI < (int)apOldCulturePlots.size(); iI++)
+	{
+		apOldCulturePlots[iI]->changeCultureRangeCities(aeOldCultureOwners[iI], aiOldCultureRanges[iI], -1, false);
+	}
+
 	updateWorkingCity();
 
 	for (iI = 0; iI < (int)apEdgeCities.size(); iI++)
@@ -1206,7 +1264,10 @@ void CvMap::setWrap(bool bNewWrapX, bool bNewWrapY)
 		apEdgeCities[iI]->endMapWrapChange();
 	}
 
-	updateSight(true);	// and the plot groups
+	if (!apCultureCities.empty())
+	{
+		GC.getGameINLINE().updatePlotGroups();	// the owners the culture ranges changed
+	}
 	updateIrrigated();
 	updateYield();
 

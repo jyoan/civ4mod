@@ -18,7 +18,7 @@ Civilization IV: Beyond the Sword 日本語版（CyberFront 版）向けの Mod�
 | `build.bat` | ビルドと Mod フォルダへの配置の入口 |
 | `Trait_Workshop.ini` | Mod 設定（`ModularLoading = 0` など）。配置時に Mod フォルダへコピーされる |
 | `Assets/` | Mod 本体（XML・Python・ビルドした `CvGameCoreDLL.dll`） |
-| `tools/` | `check_refs.ps1`（名前の参照）・`check_xml.ps1`（XML の形式）・`launch.ps1`（Mod を指定して Civ4 を起動。起動中なら終了コード 2 で何もしない）・`make_plot_lsystem.ps1`（ユニークの施設の地面の飾りと、`plot_lsystem*.xml` の断片。build.bat が実行）・`make_wall_lsystem.py`（辺の長城の断片を書く）・`make_wall_test_map.py`・`make_labyrinth_test_map.py`（長城と迷宮の検証用シナリオ）・`crashdump.py`（強制終了のダンプを読む。`docs/build-env.md`）・`copy_unit_art.py`（ゲームのユニットの 3D を `Assets/Art/Units/` に複製し、テクスチャの別名化と部品の非表示） |
+| `tools/` | `check_refs.ps1`（名前の参照）・`check_xml.ps1`（XML の形式）・`launch.ps1`（Mod を指定して Civ4 を起動。起動中なら終了コード 2 で何もしない）・`make_plot_lsystem.ps1`（ユニークの施設の地面の飾りと、`plot_lsystem*.xml` の断片。build.bat が実行）・`make_wall_lsystem.py`（辺の長城の断片を書く）・`make_wall_test_map.py`・`make_labyrinth_test_map.py`・`make_wrap_test_map.py`（長城・迷宮・地図の端のつながりの検証用シナリオ）・`crashdump.py`（強制終了のダンプを読む。`docs/build-env.md`）・`copy_unit_art.py`（ゲームのユニットの 3D を `Assets/Art/Units/` に複製し、テクスチャの別名化と部品の非表示） |
 
 ## ビルド
 
