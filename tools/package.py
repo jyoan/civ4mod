@@ -18,7 +18,9 @@
 #      CIVILIZATION_TEST, ...; PROTEST is not a match), every text whose <Tag> has it, every XML comment that has it
 #      (disabled test entries), every one-line reference to such a name left in the other Infos (a TRAIT_TEST in a list),
 #      the text file CIV4GameText_ClaudeSample_Test.xml and the console helper Python\ct.py. Fails when a list of conditions
-#      (PrereqOrTraits, ...) had only such references: empty, it is no condition, so everybody could use the Info
+#      (PrereqOrTraits, ...) had only such references: empty, it is no condition, so everybody could use the Info.
+#      Also removes the lines from "# >>> TEST DATA" to "# <<< TEST DATA" of the other Python files (the helpers of the
+#      test entries)
 #   3. checks the result: no word TEST is left in the XML and in the code of the Python, and
 #      tools\check_refs.ps1 -Assets finds no error
 #   4. adds the modder manual of the edition (docs\manual\ja or docs\manual\en, as <MODNAME>\Manual\) when the branch has it,
@@ -49,6 +51,10 @@ REFERENCE = re.compile(r'(?m)^[ \t]*<(\w+)>([A-Z][A-Z0-9_]*)</\1>[ \t]*\r?$')
 # a list of conditions with nothing in it, e.g. <PrereqOrTraits></PrereqOrTraits>
 EMPTY_CONDITION = re.compile(r'<(\w*(?i:prereq)\w*)>\s*</\1>')
 INFO_TYPE = re.compile(r'<Type>(\w+)</Type>')
+# the helpers of the test entries in the Python of the mod, with their marker lines
+PYTHON_TEST_BEGIN = b'# >>> TEST DATA'
+PYTHON_TEST_END = b'# <<< TEST DATA'
+PYTHON_TEST_BLOCK = re.compile(rb'(?ms)^# >>> TEST DATA.*?^# <<< TEST DATA[^\n]*\n')
 
 # a name of the test data in the manual (TRAIT_TEST_FOO, TEST_FOO); the names of the base game that have the word are allowed
 MANUAL_TEST_NAME = re.compile(r'(?<![A-Za-z0-9])(?:[A-Z0-9]+_)*TEST(?:_[A-Z0-9]+)*(?![A-Za-z0-9])')
@@ -170,6 +176,20 @@ def strip_tests(assets, report):
 				if lost:
 					raise ValueError('%s: only test entries in the conditions of %s (give the Info a TEST name)' % (relative, ', '.join(lost)))
 			open(path, 'wb').write(text.encode('ascii'))
+	for folder, dirs, files in os.walk(os.path.join(assets, 'Python')):
+		for name in files:
+			if not name.endswith('.py'):
+				continue
+			path = os.path.join(folder, name)
+			data = open(path, 'rb').read()
+			begins = data.count(PYTHON_TEST_BEGIN)
+			if begins == 0 and PYTHON_TEST_END not in data:
+				continue
+			stripped, count = PYTHON_TEST_BLOCK.subn(b'', data)
+			if count != begins or data.count(PYTHON_TEST_END) != begins:
+				raise ValueError('%s: a TEST DATA block is not closed or not opened' % os.path.relpath(path, assets))
+			total += count
+			open(path, 'wb').write(stripped)
 	return total
 
 
