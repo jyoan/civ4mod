@@ -5027,6 +5027,10 @@
 					<bLeaderAvailability>1</bLeaderAvailability>
 				</Leader>
 				<Leader>
+					<LeaderName>LEADER_TEST_WRAP</LeaderName>
+					<bLeaderAvailability>1</bLeaderAvailability>
+				</Leader>
+				<Leader>
 					<LeaderName>LEADER_TEST_VASSAL</LeaderName>
 					<bLeaderAvailability>1</bLeaderAvailability>
 				</Leader>

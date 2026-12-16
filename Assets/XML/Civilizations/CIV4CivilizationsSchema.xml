@@ -1474,6 +1474,14 @@
 		<element type="BonusBiases" minOccurs="0"/>
 		<element type="SeaStart" minOccurs="0"/>
 	</ElementType>
+	<ElementType name="bWrapX" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bWrapY" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bMeltIce" content="textOnly" dt:type="boolean"/>
+	<ElementType name="MapWrap" content="eltOnly">
+		<element type="bWrapX" minOccurs="0"/>
+		<element type="bWrapY" minOccurs="0"/>
+		<element type="bMeltIce" minOccurs="0"/>
+	</ElementType>
 	<!-- Trait tags: Random events and gaining traits -->
 	<ElementType name="bIgnore" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bAvoidBad" content="textOnly" dt:type="boolean"/>
@@ -1850,6 +1858,7 @@
 		<element type="ExplorationRewards" minOccurs="0"/>
 		<!-- Start of the game -->
 		<element type="StartBias" minOccurs="0"/>
+		<element type="MapWrap" minOccurs="0"/>
 		<!-- Random events and gaining traits -->
 		<element type="Events" minOccurs="0"/>
 		<element type="TraitGain" minOccurs="0"/>

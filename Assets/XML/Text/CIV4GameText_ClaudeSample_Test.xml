@@ -1795,141 +1795,6 @@
 		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38499;&#22478;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_N</Tag>
-		<English>Test Wall (North)</English>
-		<French>Test Wall (North)</French>
-		<German>Test Wall (North)</German>
-		<Italian>Test Wall (North)</Italian>
-		<Spanish>Test Wall (North)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#21271;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_E</Tag>
-		<English>Test Wall (East)</English>
-		<French>Test Wall (East)</French>
-		<German>Test Wall (East)</German>
-		<Italian>Test Wall (East)</Italian>
-		<Spanish>Test Wall (East)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#26481;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_S</Tag>
-		<English>Test Wall (South)</English>
-		<French>Test Wall (South)</French>
-		<German>Test Wall (South)</German>
-		<Italian>Test Wall (South)</Italian>
-		<Spanish>Test Wall (South)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#21335;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_W</Tag>
-		<English>Test Wall (West)</English>
-		<French>Test Wall (West)</French>
-		<German>Test Wall (West)</German>
-		<Italian>Test Wall (West)</Italian>
-		<Spanish>Test Wall (West)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#35199;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_NE</Tag>
-		<English>Test Wall (North, East)</English>
-		<French>Test Wall (North, East)</French>
-		<German>Test Wall (North, East)</German>
-		<Italian>Test Wall (North, East)</Italian>
-		<Spanish>Test Wall (North, East)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#21271;&#12539;&#26481;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_NS</Tag>
-		<English>Test Wall (North, South)</English>
-		<French>Test Wall (North, South)</French>
-		<German>Test Wall (North, South)</German>
-		<Italian>Test Wall (North, South)</Italian>
-		<Spanish>Test Wall (North, South)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#21271;&#12539;&#21335;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_NW</Tag>
-		<English>Test Wall (North, West)</English>
-		<French>Test Wall (North, West)</French>
-		<German>Test Wall (North, West)</German>
-		<Italian>Test Wall (North, West)</Italian>
-		<Spanish>Test Wall (North, West)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#21271;&#12539;&#35199;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_ES</Tag>
-		<English>Test Wall (East, South)</English>
-		<French>Test Wall (East, South)</French>
-		<German>Test Wall (East, South)</German>
-		<Italian>Test Wall (East, South)</Italian>
-		<Spanish>Test Wall (East, South)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#26481;&#12539;&#21335;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_EW</Tag>
-		<English>Test Wall (East, West)</English>
-		<French>Test Wall (East, West)</French>
-		<German>Test Wall (East, West)</German>
-		<Italian>Test Wall (East, West)</Italian>
-		<Spanish>Test Wall (East, West)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#26481;&#12539;&#35199;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_SW</Tag>
-		<English>Test Wall (South, West)</English>
-		<French>Test Wall (South, West)</French>
-		<German>Test Wall (South, West)</German>
-		<Italian>Test Wall (South, West)</Italian>
-		<Spanish>Test Wall (South, West)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#21335;&#12539;&#35199;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_NES</Tag>
-		<English>Test Wall (North, East, South)</English>
-		<French>Test Wall (North, East, South)</French>
-		<German>Test Wall (North, East, South)</German>
-		<Italian>Test Wall (North, East, South)</Italian>
-		<Spanish>Test Wall (North, East, South)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#21271;&#12539;&#26481;&#12539;&#21335;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_NEW</Tag>
-		<English>Test Wall (North, East, West)</English>
-		<French>Test Wall (North, East, West)</French>
-		<German>Test Wall (North, East, West)</German>
-		<Italian>Test Wall (North, East, West)</Italian>
-		<Spanish>Test Wall (North, East, West)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#21271;&#12539;&#26481;&#12539;&#35199;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_NSW</Tag>
-		<English>Test Wall (North, South, West)</English>
-		<French>Test Wall (North, South, West)</French>
-		<German>Test Wall (North, South, West)</German>
-		<Italian>Test Wall (North, South, West)</Italian>
-		<Spanish>Test Wall (North, South, West)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#21271;&#12539;&#21335;&#12539;&#35199;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_ESW</Tag>
-		<English>Test Wall (East, South, West)</English>
-		<French>Test Wall (East, South, West)</French>
-		<German>Test Wall (East, South, West)</German>
-		<Italian>Test Wall (East, South, West)</Italian>
-		<Spanish>Test Wall (East, South, West)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#26481;&#12539;&#21335;&#12539;&#35199;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_TEST_WALL_NESW</Tag>
-		<English>Test Wall (North, East, South, West)</English>
-		<French>Test Wall (North, East, South, West)</French>
-		<German>Test Wall (North, East, South, West)</German>
-		<Italian>Test Wall (North, East, South, West)</Italian>
-		<Spanish>Test Wall (North, East, South, West)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38263;&#22478;&#65288;&#21271;&#12539;&#26481;&#12539;&#21335;&#12539;&#35199;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_BUILD_TEST_FIELD_FORT</Tag>
 		<English>Build Test Field Fort</English>
 		<French>Build Test Field Fort</French>
@@ -2540,5 +2405,41 @@
 		<Italian>Test Civic (Sea Nomad)</Italian>
 		<Spanish>Test Civic (Sea Nomad)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#28023;&#12398;&#36938;&#29287;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_WRAP</Tag>
+		<English>Test Trait (Wrap)</English>
+		<French>Test Trait (Wrap)</French>
+		<German>Test Trait (Wrap)</German>
+		<Italian>Test Trait (Wrap)</Italian>
+		<Spanish>Test Trait (Wrap)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#31471;&#12398;&#12523;&#12540;&#12503;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_WRAP_SHORT</Tag>
+		<English>Wrap</English>
+		<French>Wrap</French>
+		<German>Wrap</German>
+		<Italian>Wrap</Italian>
+		<Spanish>Wrap</Spanish>
+		<Japanese>&#29872;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_TEST_WRAP</Tag>
+		<English>Test Leader (Wrap)</English>
+		<French>Test Leader (Wrap)</French>
+		<German>Test Leader (Wrap)</German>
+		<Italian>Test Leader (Wrap)</Italian>
+		<Spanish>Test Leader (Wrap)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#25351;&#23566;&#32773;&#65288;&#31471;&#12398;&#12523;&#12540;&#12503;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_WRAP</Tag>
+		<English>Test Civic (Wrap)</English>
+		<French>Test Civic (Wrap)</French>
+		<German>Test Civic (Wrap)</German>
+		<Italian>Test Civic (Wrap)</Italian>
+		<Spanish>Test Civic (Wrap)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#31471;&#12398;&#12523;&#12540;&#12503;&#65289;</Japanese>
 	</TEXT>
 </Civ4GameText>

@@ -238,14 +238,15 @@ def french_from_japanese(text_folder):
 		count[0] += 1
 		return re.sub(rb'<French>.*?</French>', lambda m: b'<French>' + japanese.group(1) + b'</French>',
 			entry.group(0), count=1, flags=re.S)
-	for name in sorted(os.listdir(text_folder)):
-		if not name.lower().endswith('.xml'):
-			continue
-		path = os.path.join(text_folder, name)
-		data = open(path, 'rb').read()
-		changed = re.sub(rb'<TEXT>.*?</TEXT>', fix, data, flags=re.S)
-		if changed != data:
-			open(path, 'wb').write(changed)
+	for folder, dirs, files in os.walk(text_folder):
+		for name in sorted(files):
+			if not name.lower().endswith('.xml'):
+				continue
+			path = os.path.join(folder, name)
+			data = open(path, 'rb').read()
+			changed = re.sub(rb'<TEXT>.*?</TEXT>', fix, data, flags=re.S)
+			if changed != data:
+				open(path, 'wb').write(changed)
 	return count[0]
 
 
@@ -307,7 +308,8 @@ def main(argv):
 			shutil.copyfile(dll, os.path.join(stage, 'Assets', 'CvGameCoreDLL.dll'))
 			shutil.copyfile(os.path.join(repo, mod_name + '.ini'), os.path.join(stage, mod_name + '.ini'))
 			if edition == 'ja-steam':
-				print('put the Japanese text into <French> in %d entries' % french_from_japanese(os.path.join(stage, 'Assets', 'XML', 'Text')))
+				entries = sum(french_from_japanese(os.path.join(stage, 'Assets', *folder)) for folder in (('XML', 'Text'), ('Modules',)))
+				print('put the Japanese text into <French> in %d entries' % entries)
 		assets = os.path.join(stage, 'Assets')
 
 		references = []

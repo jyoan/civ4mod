@@ -1384,8 +1384,10 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=11,y=8
+	BonusType=BONUS_IRON
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ImprovementType=IMPROVEMENT_MINE
 EndPlot
 BeginPlot
 	x=11,y=9
@@ -1481,14 +1483,17 @@ BeginPlot
 	x=12,y=9
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_FARM
 EndPlot
 BeginPlot
 	x=12,y=10
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_COTTAGE
 EndPlot
 BeginPlot
 	x=12,y=11
+	BonusType=BONUS_PIG
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -1566,6 +1571,7 @@ BeginPlot
 	x=13,y=8
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_COTTAGE
 EndPlot
 BeginPlot
 	x=13,y=9
@@ -1593,6 +1599,7 @@ BeginPlot
 	x=13,y=11
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_FARM
 EndPlot
 BeginPlot
 	x=13,y=12
@@ -1663,6 +1670,7 @@ BeginPlot
 	x=14,y=7
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ImprovementType=IMPROVEMENT_MINE
 EndPlot
 BeginPlot
 	x=14,y=8
@@ -1673,11 +1681,14 @@ BeginPlot
 	x=14,y=9
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_FARM
 EndPlot
 BeginPlot
 	x=14,y=10
+	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_FARM
 EndPlot
 BeginPlot
 	x=14,y=11
@@ -1758,11 +1769,14 @@ BeginPlot
 	x=15,y=8
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_COTTAGE
 EndPlot
 BeginPlot
 	x=15,y=9
+	BonusType=BONUS_COW
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_PASTURE
 EndPlot
 BeginPlot
 	x=15,y=10
@@ -2213,6 +2227,7 @@ BeginPlot
 	x=20,y=9
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_FARM
 EndPlot
 BeginPlot
 	x=20,y=10
@@ -2296,8 +2311,10 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=21,y=8
+	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_PASTURE
 EndPlot
 BeginPlot
 	x=21,y=9
@@ -2320,6 +2337,7 @@ BeginPlot
 	x=21,y=10
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_FARM
 EndPlot
 BeginPlot
 	x=21,y=11
@@ -2405,9 +2423,11 @@ BeginPlot
 	x=22,y=9
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ImprovementType=IMPROVEMENT_COTTAGE
 EndPlot
 BeginPlot
 	x=22,y=10
+	BonusType=BONUS_CORN
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot

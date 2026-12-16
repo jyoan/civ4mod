@@ -3372,6 +3372,48 @@ bool CvGame::isTraitListInGame(const std::vector<int>& aiTraits) const
 }
 
 
+// Whether a civilization or leader in the game starts with a trait that connects the edges of the map (added by this mod):
+// MapWrap/bWrapX (east and west) or, with bNorthSouth, MapWrap/bWrapY (north and south). Used by CvMap::reset, so like
+// isTraitListInGame it asks the slots: the map is made before the players are. Only the traits the players start with count
+// (isStartingTrait); the traits given during the game connect the edges later (CvMap::updateTraitWrap). A slot whose
+// civilization or leader is not chosen yet does not count
+bool CvGame::isMapWrapInGame(bool bNorthSouth) const
+{
+	int iI, iJ;
+
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		SlotStatus eStatus = GC.getInitCore().getSlotStatus((PlayerTypes)iI);
+
+		if (eStatus == SS_TAKEN || eStatus == SS_COMPUTER)
+		{
+			CivilizationTypes eCiv = GC.getInitCore().getCiv((PlayerTypes)iI);
+			LeaderHeadTypes eLeader = GC.getInitCore().getLeader((PlayerTypes)iI);
+
+			if (eCiv == NO_CIVILIZATION || eLeader == NO_LEADER)
+			{
+				continue;
+			}
+
+			for (iJ = 0; iJ < GC.getNumTraitInfos(); iJ++)
+			{
+				const CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iJ);
+
+				if (bNorthSouth ? kTrait.isWrapY() : kTrait.isWrapX())
+				{
+					if (isStartingTrait(eCiv, eLeader, (TraitTypes)iJ))
+					{
+						return true;
+					}
+				}
+			}
+		}
+	}
+
+	return false;
+}
+
+
 // Places the bonuses with PrereqOrTraits that are not on the map yet when a player gets one of the traits later: a new
 // player of a split empire or a trait from FreeTraits (added by this mod). Not on the maps of scenarios
 void CvGame::updateTraitBonuses()
@@ -5043,6 +5085,10 @@ void CvGame::setFinalInitialized(bool bNewValue)
 		if (isFinalInitialized())
 		{
 			removeUnusedTraitBonuses();	// added by this mod
+
+			// MapWrap of the traits (added by this mod): the edges connected by the players of a scenario and the leaders
+			// that were random, whose traits the map was not made with (CvMap::reset)
+			GC.getMapINLINE().updateTraitWrap();
 
 			updatePlotGroups();
 

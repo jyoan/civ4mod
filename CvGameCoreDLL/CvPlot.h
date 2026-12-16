@@ -243,6 +243,10 @@ public:
 	bool isLabyrinthWall(CardinalDirectionTypes eEdge) const;
 	void setLabyrinthWall(CardinalDirectionTypes eEdge, bool bNewValue);
 	void clearLabyrinthWalls();
+	int getEdgeWallPicture() const;	// the parts of the walls that the plot draws: edges (1 << CardinalDirectionTypes)
+	void setEdgeWallLayoutDirty();	// the plot and its neighbours, whose pictures depend on its walls and bonus
+	BonusTypes getEdgeWallBonus() const;	// BONUS_EDGE_WALL_<parts> that draws the walls of the plot
+	BonusTypes getVisibleEdgeWallBonus() const;	// the walls in the picture of the active team, as the bonus of the plot
 	bool isLabyrinthStepBlocked(const CvPlot* pToPlot, TeamTypes eTeam) const;
 	bool isEnemyTerritoryImprovement(TeamTypes eTeam) const;	// bEnemyTerritory of the improvement (added by this mod)
 	bool isImpassable() const;																															// Exposed to Python
@@ -471,6 +475,7 @@ public:
 
 	DllExport void getVisibleImprovementState(ImprovementTypes& eType, bool& bWorked);				// determines how the improvement state is shown in the engine
 	DllExport void getVisibleBonusState(BonusTypes& eType, bool& bImproved, bool& bWorked);		// determines how the bonus state is shown in the engine
+	BonusTypes getActiveVisibleBonusType() const;	// the bonus the active team sees (added by this mod, from getVisibleBonusState)
 	DllExport bool shouldUsePlotBuilder();
 	DllExport CvPlotBuilder* getPlotBuilder() { return m_pPlotBuilder; }
 

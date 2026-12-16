@@ -38,6 +38,8 @@ public:
 	static const wchar* getRelocateDirectionTextKey(DirectionTypes eDirection);	// the name of the direction
 	void showRelocateColoredPlots() const;	// the destination of the move in production, on the map
 	void changeAreaCounts(CvArea* pArea, int iChange);	// the values of the city in the counts of the area
+	void beginMapWrapChange();	// MapWrap of the traits: before an edge next to the city is connected or disconnected
+	void endMapWrapChange();	// and after it (CvMap::setWrap)
 
 	void doTurn();
 

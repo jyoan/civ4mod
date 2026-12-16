@@ -6,7 +6,7 @@
 |---|---|
 | `docs/tags/trait-economy.md` | 志向: 産出・商業・幸福・健康・偉人・黄金時代・交易路、離れた水源まで届く水道橋 `Water/LongAqueduct`、資源の個数による産出 `BonusCountYields` |
 | `docs/tags/trait-military.md` | 志向: ユニット・戦闘・征服・昇進・経験値・維持費 |
-| `docs/tags/trait-territory.md` | 志向: 地形・地形の特徴・国境・移動・運河・道・蛮族・資源の発見 |
+| `docs/tags/trait-territory.md` | 志向: 地形・地形の特徴・国境・移動・運河・道・蛮族・資源の発見・地図の端のつながり `MapWrap` |
 | `docs/tags/trait-religion.md` | 志向: 宗教の数による効果、宣教師、宗教の伝播（`PyOnOtherReligionFounded` も）、文化による不満 |
 | `docs/tags/trait-cities.md` | 志向: 都市・都市圏・都市の数・文化圏・新しい都市・都市の移動が水を越える `RelocateWaterRanges`・文化による反乱・都市圏の地形による建物の生産・世界遺産の完成時・国家遺産の数・都市の条件ごとの効果 `CityEffects`（首都・海沿い・淡水・川沿い・他国の旧首都・丘陵・海外・占領した都市・国教のある都市・人口） |
 | `docs/tags/trait-rules.md` | 志向: 社会制度・技術・前提技術なしの研究 `IgnoreTechPrereqs`・陳腐化・固有ユニット・緊急生産・ランダムイベント・施設の固定、技術の能力 `Abilities`（取引の許可・橋・灌漑・水上の作業・追加の移動力など）、社会制度の規則 `CivicRules`（外国交易路なし・企業なし・国教など）、建物の効果 `BuildingEffects`（無政府期間・空輸・核・海タイルの産出・宇宙船の部品の生産など）、宇宙船の打ち上げ `Spaceship`（到着までのターン数・成功率）、ペディアから隠す `bGraphicalOnly` |

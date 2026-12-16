@@ -49,7 +49,7 @@ public:
 	DllExport void updateScore(bool bForce = false);
 
 	DllExport void updateColoredPlots();
-	void addLabyrinthColoredPlots();	// added by this mod: the walls of the labyrinths (CvLabyrinth.cpp)
+	void addLabyrinthColoredPlots();	// added by this mod: the walls of the labyrinths that have no picture (CvLabyrinth.cpp)
 	DllExport void updateBlockadedPlots();
 
 	DllExport void updatePlotGroups();
@@ -144,6 +144,7 @@ public:
 	bool isTraitBonusInGame(BonusTypes eBonus) const;				// added by this mod: PrereqOrTraits of the bonus
 	bool isTraitListInGame(const std::vector<int>& aiTraits) const;	// added by this mod
 	bool isStartingTrait(CivilizationTypes eCivilization, LeaderHeadTypes eLeader, TraitTypes eTrait) const;	// added by this mod
+	bool isMapWrapInGame(bool bNorthSouth) const;	// added by this mod
 	void updateTraitBonuses();										// added by this mod
 	void removeUnusedTraitBonuses();								// added by this mod
 	void doWanderingBonuses();										// added by this mod: iWanderTurns of the bonuses

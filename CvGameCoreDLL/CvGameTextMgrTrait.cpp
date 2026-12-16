@@ -725,6 +725,11 @@ void CvGameTextMgr::parseTraitTerritoryEffects(CvWStringBuffer& szHelpString, Tr
 		}
 	}
 
+	// MapWrap (added by this mod): the edges of the map are connected for everyone in the game
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_MAP_WRAP_X", kTrait.isWrapX());
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_MAP_WRAP_Y", kTrait.isWrapY());
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_MAP_MELT_ICE", kTrait.isMeltIce());
+
 	// FoundingVassal (added by this mod): "When founding the first city, Rome led by Caesar joins the game within 5 tiles of
 	// it ...", then the difficulty of its AI modifiers
 	if (kTrait.isFoundingVassal())

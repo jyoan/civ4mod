@@ -1416,18 +1416,24 @@ void CvXMLLoadUtility::SetGlobalClassInfo(std::vector<T*>& aInfos, const char* s
 				gDLL->getXMLIFace()->SetToParent(m_pFXml);
 				gDLL->getXMLIFace()->SetToChild(m_pFXml);
 
-				// loop through each tag
-				for (std::vector<T*>::iterator it = aInfos.begin(); it != aInfos.end(); ++it)
+				// loop through each tag of this file and find its info by the type (changed by this mod: the loop of BtS went
+				// through aInfos from the first one, so the second pass of a file of Assets\Modules landed on other infos, e.g.
+				// the improvements of a module took away the upgrades of the first improvements of the game)
+				do
 				{
-					SkipToNextVal();	// skip to the next non-comment node
-
-					(*it)->readPass2(this);
-
-					if (!gDLL->getXMLIFace()->NextSibling(m_pFXml))
+					if (!SkipToNextVal())	// skip to the next non-comment node
 					{
 						break;
 					}
-				}
+
+					CvString szType;
+					GetChildXmlValByName(szType, "Type");
+					int iInfo = GC.getInfoTypeForString(szType, true);
+					if (iInfo != -1)
+					{
+						aInfos[iInfo]->readPass2(this);
+					}
+				} while (gDLL->getXMLIFace()->NextSibling(m_pFXml));
 			}
 		}
 	}

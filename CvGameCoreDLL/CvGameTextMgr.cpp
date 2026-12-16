@@ -18701,11 +18701,19 @@ void CvGameTextMgr::assignFontIds(int iFirstSymbolCode, int iPadAmount)
 /*************************************************************************************************/
 /* UNOFFICIAL_PATCH                         END                                                  */
 /*************************************************************************************************/
+	// A bonus only for the picture (bGraphicalOnly: the walls of the labyrinths) has no icon of its own in the font. It takes no
+	// symbol and is not counted for the rows below, so the symbols after the bonuses stay where they are in the font (changed by
+	// this mod: with the 31 walls counted, the rows ended early and the bullet and the other symbols were lost)
+	int iNumIconBonuses = 0;
 	for (int i = 0; i < GC.getNumBonusInfos(); i++)
 	{
 		int bonusID = bonusBaseID + GC.getBonusInfo((BonusTypes) i).getArtInfo()->getFontButtonIndex();
 		GC.getBonusInfo((BonusTypes) i).setChar(bonusID);
-		++iCurSymbolID;
+		if (!GC.getBonusInfo((BonusTypes) i).isGraphicalOnly())
+		{
+			++iCurSymbolID;
+			++iNumIconBonuses;
+		}
 	}
 
 	do 
@@ -18713,7 +18721,7 @@ void CvGameTextMgr::assignFontIds(int iFirstSymbolCode, int iPadAmount)
 		++iCurSymbolID;
 	} while (iCurSymbolID % iPadAmount != 0);
 
-	if(GC.getNumBonusInfos() < iPadAmount)
+	if(iNumIconBonuses < iPadAmount)
 	{
 		do 
 		{
@@ -18721,7 +18729,7 @@ void CvGameTextMgr::assignFontIds(int iFirstSymbolCode, int iPadAmount)
 		} while (iCurSymbolID % iPadAmount != 0);
 	}
 
-	if(GC.getNumBonusInfos() < 2 * iPadAmount)
+	if(iNumIconBonuses < 2 * iPadAmount)
 	{
 		do 
 		{

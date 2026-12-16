@@ -6679,6 +6679,8 @@ void CvPlot::setBonusType(BonusTypes eNewValue)
 		updateYield();
 
 		setLayoutDirty(true);
+		// The plots beside draw the walls on the edges of a plot with a bonus (added by this mod: CvPlot::getEdgeWallPicture)
+		setEdgeWallLayoutDirty();
 		
 		gDLL->getInterfaceIFace()->setDirty(GlobeLayer_DIRTY_BIT, true);
 	}
@@ -11028,14 +11030,7 @@ void CvPlot::getVisibleBonusState(BonusTypes& eType, bool& bImproved, bool& bWor
 		return;
 	}
 
-	if (GC.getGameINLINE().isDebugMode())
-	{
-		eType = getBonusType();
-	}
-	else if (isRevealed(GC.getGameINLINE().getActiveTeam(), false))
-	{
-		eType = getBonusType(GC.getGameINLINE().getActiveTeam());
-	}
+	eType = getActiveVisibleBonusType();	// changed by this mod: moved there
 
 	// improved and worked states ...
 	if (eType != NO_BONUS)
@@ -11048,6 +11043,34 @@ void CvPlot::getVisibleBonusState(BonusTypes& eType, bool& bImproved, bool& bWor
 			bWorked = isBeingWorked();
 		}
 	}
+	// The walls on the edges of a plot without a bonus (added by this mod) are drawn as its bonus, beside the improvement
+	// (CvLabyrinth.cpp)
+	else
+	{
+		eType = getVisibleEdgeWallBonus();
+	}
+}
+
+// The bonus the active team sees on the plot, all of them in the debug mode (added by this mod: from getVisibleBonusState)
+BonusTypes CvPlot::getActiveVisibleBonusType() const
+{
+	TeamTypes eActiveTeam = GC.getGameINLINE().getActiveTeam();
+
+	if (eActiveTeam == NO_TEAM)
+	{
+		return NO_BONUS;
+	}
+
+	if (GC.getGameINLINE().isDebugMode())
+	{
+		return getBonusType();
+	}
+	else if (isRevealed(eActiveTeam, false))
+	{
+		return getBonusType(eActiveTeam);
+	}
+
+	return NO_BONUS;
 }
 
 bool CvPlot::shouldUsePlotBuilder()

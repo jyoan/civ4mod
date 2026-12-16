@@ -18,6 +18,13 @@ CLAUDE.md の「XML」の補足。Info の読み込み順に関わるタグを�
 - 志向（`TraitInfo`）で省略できないのは `Type`・`Description`・`ShortDescription` だけ。BtS では必須だった `iHealth`〜`iMaxPlayerBuildingProductionModifier` の 11 個と `ExtraYieldThresholds`・`TradeYieldModifiers`・`CommerceChanges`・`CommerceModifiers`・`FreePromotions`・`FreePromotionUnitCombats` も、2026-11-23 に Schema で `minOccurs="0"` にした。省略すると 0 か空になる。ただし `iMaxAnarchy` は省略すると -1（上限なし）で、0 は「無政府期間なし」（精神志向）。志向の XML には、0・空・`iMaxAnarchy` の -1 を書かない
 - 昇進（`PromotionInfo`）で省略できないのは `Type`・`Description` だけ（2026-11-29 に、BtS では必須だった 58 個を Schema で `minOccurs="0"` にした）。省略すると数値・フラグは 0、`NONE` の項目と一覧は空になる。`Sound` を省略すると昇進したときに音を鳴らさない（`CvUnit::promote`）。`iHotKeyPriority` は省略すると -1（ホットキーのない昇進では違いがない）。`Button` も省略できるが、ペディアや画面にアイコンが出なくなるので書く
 
+## 追加読み込みのモジュール（`Assets\Modules\`）
+
+- ini の `ModularLoading = 1` のときだけ、DLL が `modules\*_<ファイル名>.xml`（テキストは `*_CIV4GameText.xml`）を本体のファイルのあとに読む。新しい `Type` は末尾に足され、同じ `Type` は置き換わる。配置する ini は 0。モジュールは `EdgeWalls`（迷宮の壁の長城の絵。`docs/manual/ja/labyrinth-walls.md`）だけ
+- スキーマはモジュールのフォルダに写しを置いて参照する（`EdgeWalls_CIV4TerrainSchema.xml` など）。本体のスキーマを変えても写しは変わらないので、モジュールの定義に新しいタグを書くときは写しも直す
+- 2 回に分けて読む Info（技術・昇進・施設・プロジェクト・文明・イベント）の 2 回目は、`Type` で当てる（2026-12-16、`SetGlobalClassInfo`）。BtS はファイルの先頭の Info から順に当てるので、モジュールを読むと先頭の Info の昇格先などが壊れる
+- `tools\check_xml.ps1` はモジュールも検査する。`check_refs.ps1` はモジュールの名前を見ない
+
 ## テキスト
 
 - テキスト XML（`XML\Text\`）は `encoding="ISO-8859-1"` 宣言の ASCII ファイル。日本語は `<Japanese>` の中に **10 進の数値文字参照**で書く（例: 「戦士」→ `&#25126;&#22763;`）。他の言語タグ（`<English>` など）も元ファイルに倣って残す

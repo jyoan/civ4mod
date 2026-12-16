@@ -2252,6 +2252,16 @@
 				</RelocateWaterRange>
 			</RelocateWaterRanges>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_WRAP</Type>
+			<Description>TXT_KEY_TRAIT_TEST_WRAP</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_WRAP_SHORT</ShortDescription>
+			<MapWrap>
+				<bWrapX>1</bWrapX>
+				<bWrapY>1</bWrapY>
+				<bMeltIce>1</bMeltIce>
+			</MapWrap>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
 			<Type>TRAIT_BUSHIDO</Type>

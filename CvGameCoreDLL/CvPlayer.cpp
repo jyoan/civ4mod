@@ -11942,6 +11942,12 @@ void CvPlayer::setAlive(bool bNewValue)
 			m_eLastConqueror = NO_PLAYER;
 		}
 
+		// MapWrap of the traits (added by this mod): the edges this player connects during the game, while it lives
+		if (GC.getGameINLINE().isFinalInitialized() && (hasTraitFlag(&CvTraitInfo::isWrapX) || hasTraitFlag(&CvTraitInfo::isWrapY)))
+		{
+			GC.getMapINLINE().updateTraitWrap();
+		}
+
 		GC.getGameINLINE().setScoreDirty(true);
 	}
 }
