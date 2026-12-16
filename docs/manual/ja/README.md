@@ -39,6 +39,7 @@
 | 章 | 内容 |
 |---|---|
 | [misc.md](misc.md) | ゲームオプション、AI 観戦、ゲーム中の志向の付け外し、`GlobalDefinesAlt.xml` の値、BtS 本体の修正（Unofficial Patch を含む）、画面の表示の追加。 |
+| [labyrinth-walls.md](labyrinth-walls.md) | 迷宮の壁を万里の長城の絵にする（モジュール `EdgeWalls`）。 |
 
 ## 目的から探す
 

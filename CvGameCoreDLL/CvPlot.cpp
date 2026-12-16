@@ -6679,6 +6679,8 @@ void CvPlot::setBonusType(BonusTypes eNewValue)
 		updateYield();
 
 		setLayoutDirty(true);
+		// The plots beside draw the walls on the edges of a plot with a bonus (added by this mod: CvPlot::getEdgeWallPicture)
+		setEdgeWallLayoutDirty();
 		
 		gDLL->getInterfaceIFace()->setDirty(GlobeLayer_DIRTY_BIT, true);
 	}
@@ -10990,14 +10992,6 @@ void CvPlot::getVisibleImprovementState(ImprovementTypes& eType, bool& bWorked)
 		return;
 	}
 
-	// The walls on the edges of the plot (added by this mod) take the place of the improvement in the picture only, when the
-	// bonus of the picture cannot show them (CvLabyrinth.cpp)
-	eType = getVisibleEdgeWallImprovement();
-	if (eType != NO_IMPROVEMENT)
-	{
-		return;
-	}
-
 	eType = getRevealedImprovementType(GC.getGameINLINE().getActiveTeam(), true);
 
 	if (eType == NO_IMPROVEMENT)
@@ -11049,8 +11043,8 @@ void CvPlot::getVisibleBonusState(BonusTypes& eType, bool& bImproved, bool& bWor
 			bWorked = isBeingWorked();
 		}
 	}
-	// The walls on the edges of the plot (added by this mod) are drawn as the bonus when the plot shows none, beside the
-	// improvement (CvLabyrinth.cpp)
+	// The walls on the edges of a plot without a bonus (added by this mod) are drawn as its bonus, beside the improvement
+	// (CvLabyrinth.cpp)
 	else
 	{
 		eType = getVisibleEdgeWallBonus();

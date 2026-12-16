@@ -9,14 +9,15 @@
 // edges) is open, so that a line of walls cannot be crossed at a corner.
 // The walls of a plot go when the plot changes owner (CvPlot::setOwner), all the walls of a player when its team is at peace
 // with every civilization (CvTeam::setAtWar).
-// CvPlayer::makeLabyrinth builds the walls (CvHookUtils.raiseLabyrinth calls it when a war is declared on the player). The
-// game draws them with the walls of the Great Wall. Each edge and each corner tower is drawn by one plot
-// (CvPlot::getEdgeWallPicture): the plot shows the bonus BONUS_EDGE_WALL_<parts> beside its improvement, or the improvement
-// IMPROVEMENT_EDGEWALL_<parts> in its place when it shows a bonus (both only for the picture, bGraphicalOnly;
-// CvPlot::getVisibleEdgeWallBonus). Each is one model of the whole picture in the middle of the plot
-// (tools\make_edge_wall_nif.py): the game puts the model of a bonus without L-system art, or of an improvement the plot
-// L-system cannot place, there. The improvements are not in the L-system: 31 names in its lists of improvements crashed
-// the game (a buffer of about 1 KB in the exe).
+// CvPlayer::makeLabyrinth builds the walls (CvHookUtils.raiseLabyrinth calls it when a war is declared on the player).
+// As the XML of the mod has no picture for them, the game draws them as lines on the edges (CvGame::addLabyrinthColoredPlots).
+// The module Assets\Modules\EdgeWalls (read with ModularLoading = 1 in the .ini) draws them with the walls of the Great Wall
+// instead. Each edge and each corner tower is drawn by one plot without a bonus (CvPlot::getEdgeWallPicture): the plot shows
+// the bonus BONUS_EDGE_WALL_<parts> beside its improvement (only for the picture, bGraphicalOnly;
+// CvPlot::getVisibleEdgeWallBonus), and the walls on the edges of a plot with a bonus are drawn by the plots beside. Each
+// picture is one model in the middle of the plot (tools\make_edge_wall_nif.py): the game puts the model of a bonus without
+// L-system art there. (The improvement IMPROVEMENT_EDGEWALL_<parts> in place of the improvement of a plot with a bonus hid
+// the improvement, and 31 improvements in the lists of the plot L-system crashed the game: a buffer of about 1 KB in the exe.)
 
 #include "CvGameCoreDLL.h"
 #include "CvGlobals.h"
@@ -82,12 +83,16 @@ void CvPlot::setEdgeWallLayoutDirty()
 			pAdjacentPlot->setLayoutDirty(true);
 		}
 	}
+	// The lines of the walls without a picture
+	gDLL->getInterfaceIFace()->setDirty(ColoredPlots_DIRTY_BIT, true);
 }
 
 
-// The bit of the tower in CvPlot::getEdgeWallPicture, after the bits of the edges
-#define EDGE_WALL_TOWER			(1 << NUM_CARDINALDIRECTION_TYPES)
-#define NUM_EDGE_WALL_PICTURES	(EDGE_WALL_TOWER << 1)
+// The pictures of CvPlot::getEdgeWallPicture: a bit for each edge (1 << CardinalDirectionTypes), then the towers on the south
+// west and on the north east corner
+#define EDGE_WALL_TOWER_SW		(1 << NUM_CARDINALDIRECTION_TYPES)
+#define EDGE_WALL_TOWER_NE		(EDGE_WALL_TOWER_SW << 1)
+#define NUM_EDGE_WALL_PICTURES	(EDGE_WALL_TOWER_NE << 1)
 
 // A wall on the edge eEdge of pPlot, put on either side of the edge
 static bool hasWallOnEdge(const CvPlot* pPlot, CardinalDirectionTypes eEdge)
@@ -107,48 +112,153 @@ static bool hasWallOnEdge(const CvPlot* pPlot, CardinalDirectionTypes eEdge)
 }
 
 
-// Each edge and each corner is drawn by one plot only: the models of two plots stand at the ground height of their middles, so
-// the same tower or wall drawn by both would show twice, one above the other. A plot draws its north and west edges, its south
-// and east edges only when the plot on the other side has no wall there (the outer walls of the labyrinth are on one side only),
-// and the tower on its south west corner when one of the four edges that meet there has a wall, even with no wall of its own
+// How high a plot draws the walls: the model of a picture stands at the ground height of the middle of the plot that draws it,
+// so a wall or tower drawn by a hill or a peak stood above the edge or corner (2026-12-16). 0 flat land, 1 hills, and water
+// (its height is not checked), 2 peaks
+static int getEdgeWallHeight(const CvPlot* pPlot)
+{
+	if (pPlot->isPeak())
+	{
+		return 2;
+	}
+	if (pPlot->isHills() || pPlot->isWater())
+	{
+		return 1;
+	}
+	return 0;
+}
+
+
+// The plot that draws the wall on the edge eEdge of pPlot, NULL when the edge has no wall. Each edge is drawn by one plot only:
+// the models of two plots stand at the ground height of their middles, so the same wall drawn by both would show twice, one
+// above the other. A wall on both sides (inside the labyrinth) is drawn by the plot whose north or west edge it is, a wall on
+// one side (the outer walls) by the plot that has it. The picture of the walls is the bonus of the plot (CvPlot::getVisibleEdgeWallBonus),
+// so when that plot has a bonus of its own, the plot on the other side draws the wall if it has none; it does also when it is
+// lower (getEdgeWallHeight). The labyrinth puts no wall between two plots with bonuses (CvPlayer::makeLabyrinth); one that is
+// there anyway shows as a line
+static const CvPlot* getEdgeWallDrawer(const CvPlot* pPlot, CardinalDirectionTypes eEdge)
+{
+	const CvPlot* pOtherPlot = plotCardinalDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), eEdge);
+	const CvPlot* pFirst;
+	const CvPlot* pSecond;
+	bool bThis = pPlot->isLabyrinthWall(eEdge);
+	bool bOther = (pOtherPlot != NULL && pOtherPlot->isLabyrinthWall(getOppositeCardinalDirection(eEdge)));
+
+	if (!bThis && !bOther)
+	{
+		return NULL;
+	}
+
+	if (bThis && bOther)
+	{
+		pFirst = ((eEdge == CARDINALDIRECTION_NORTH || eEdge == CARDINALDIRECTION_WEST) ? pPlot : pOtherPlot);
+	}
+	else
+	{
+		pFirst = (bThis ? pPlot : pOtherPlot);
+	}
+	pSecond = ((pFirst == pPlot) ? pOtherPlot : pPlot);
+
+	if (pSecond != NULL && pSecond->getBonusType() == NO_BONUS)
+	{
+		if (pFirst->getBonusType() != NO_BONUS || getEdgeWallHeight(pSecond) < getEdgeWallHeight(pFirst))
+		{
+			return pSecond;
+		}
+	}
+	return pFirst;
+}
+
+
+// The plot that draws the tower on the corner that has pNorthEast to its north east and pSouthWest to its south west (NULL
+// off the map): of the two without a bonus, the lower one (getEdgeWallHeight), pNorthEast, as its south west corner, when both
+// are as high, else pSouthWest, as its north east corner. NULL when both have bonuses. Each corner is drawn by one plot only,
+// as each edge. The labyrinth puts no wall at a corner that no plot can draw (CvPlayer::makeLabyrinth)
+static const CvPlot* getCornerTowerDrawer(const CvPlot* pNorthEast, const CvPlot* pSouthWest)
+{
+	bool bNorthEast = (pNorthEast != NULL && pNorthEast->getBonusType() == NO_BONUS);
+	bool bSouthWest = (pSouthWest != NULL && pSouthWest->getBonusType() == NO_BONUS);
+
+	if (bSouthWest && (!bNorthEast || getEdgeWallHeight(pSouthWest) < getEdgeWallHeight(pNorthEast)))
+	{
+		return pSouthWest;
+	}
+	if (bNorthEast)
+	{
+		return pNorthEast;
+	}
+	return NULL;
+}
+
+
+// The labyrinth may put a wall on the edge eEdge of pPlot: the plots on the two sides do not both have bonuses (getEdgeWallDrawer)
+// and a plot can draw the tower on each end of the edge (getCornerTowerDrawer), so that no wall or tower of the picture is missing
+static bool canDrawEdgeWall(const CvPlot* pPlot, CardinalDirectionTypes eEdge)
+{
+	// The corners of a plot (south west, south east, north east, north west): the plot to their north east, from pPlot. The plot
+	// to their south west is one step south west of it
+	static const int aiCornerDX[4] = { 0, 1, 1, 0 };
+	static const int aiCornerDY[4] = { 0, 0, 1, 1 };
+	// The two corners at the ends of each edge (north, east, south, west)
+	static const int aaiEdgeCorner[NUM_CARDINALDIRECTION_TYPES][2] = { { 3, 2 }, { 2, 1 }, { 1, 0 }, { 0, 3 } };
+	CvPlot* pOtherPlot = plotCardinalDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), eEdge);
+	int iCorner;
+	int iI;
+
+	if (pOtherPlot != NULL && pPlot->getBonusType() != NO_BONUS && pOtherPlot->getBonusType() != NO_BONUS)
+	{
+		return false;
+	}
+
+	for (iI = 0; iI < 2; iI++)
+	{
+		iCorner = aaiEdgeCorner[eEdge][iI];
+		if (getCornerTowerDrawer(plotXY(pPlot->getX_INLINE(), pPlot->getY_INLINE(), aiCornerDX[iCorner], aiCornerDY[iCorner]),
+			plotXY(pPlot->getX_INLINE(), pPlot->getY_INLINE(), aiCornerDX[iCorner] - 1, aiCornerDY[iCorner] - 1)) == NULL)
+		{
+			return false;
+		}
+	}
+
+	return true;
+}
+
+
+// The edges that the plot draws (getEdgeWallDrawer), and the towers on its south west and north east corners that it draws
+// (getCornerTowerDrawer) when one of the four edges that meet there has a wall, even with no wall of its own. A plot with a
+// bonus draws nothing: the plots beside draw its edges, and the plot south west of it the tower on its south west corner
 int CvPlot::getEdgeWallPicture() const
 {
-	CvPlot* pWestPlot;
-	CvPlot* pSouthPlot;
-	CvPlot* pOtherPlot;
+	CvPlot* pNorthPlot = plotCardinalDirection(getX_INLINE(), getY_INLINE(), CARDINALDIRECTION_NORTH);
+	CvPlot* pEastPlot = plotCardinalDirection(getX_INLINE(), getY_INLINE(), CARDINALDIRECTION_EAST);
+	CvPlot* pSouthPlot = plotCardinalDirection(getX_INLINE(), getY_INLINE(), CARDINALDIRECTION_SOUTH);
+	CvPlot* pWestPlot = plotCardinalDirection(getX_INLINE(), getY_INLINE(), CARDINALDIRECTION_WEST);
 	int iPicture = 0;
+	int iEdge;
 
-	if (isLabyrinthWall(CARDINALDIRECTION_NORTH))
+	for (iEdge = 0; iEdge < NUM_CARDINALDIRECTION_TYPES; iEdge++)
 	{
-		iPicture |= (1 << CARDINALDIRECTION_NORTH);
-	}
-	if (isLabyrinthWall(CARDINALDIRECTION_WEST))
-	{
-		iPicture |= (1 << CARDINALDIRECTION_WEST);
-	}
-	if (isLabyrinthWall(CARDINALDIRECTION_SOUTH))
-	{
-		pOtherPlot = plotCardinalDirection(getX_INLINE(), getY_INLINE(), CARDINALDIRECTION_SOUTH);
-		if (pOtherPlot == NULL || !pOtherPlot->isLabyrinthWall(CARDINALDIRECTION_NORTH))
+		if (getEdgeWallDrawer(this, (CardinalDirectionTypes)iEdge) == this)
 		{
-			iPicture |= (1 << CARDINALDIRECTION_SOUTH);
-		}
-	}
-	if (isLabyrinthWall(CARDINALDIRECTION_EAST))
-	{
-		pOtherPlot = plotCardinalDirection(getX_INLINE(), getY_INLINE(), CARDINALDIRECTION_EAST);
-		if (pOtherPlot == NULL || !pOtherPlot->isLabyrinthWall(CARDINALDIRECTION_WEST))
-		{
-			iPicture |= (1 << CARDINALDIRECTION_EAST);
+			iPicture |= (1 << iEdge);
 		}
 	}
 
-	pWestPlot = plotCardinalDirection(getX_INLINE(), getY_INLINE(), CARDINALDIRECTION_WEST);
-	pSouthPlot = plotCardinalDirection(getX_INLINE(), getY_INLINE(), CARDINALDIRECTION_SOUTH);
-	if (hasWallOnEdge(this, CARDINALDIRECTION_WEST) || hasWallOnEdge(this, CARDINALDIRECTION_SOUTH)
-		|| hasWallOnEdge(pWestPlot, CARDINALDIRECTION_SOUTH) || hasWallOnEdge(pSouthPlot, CARDINALDIRECTION_WEST))
+	if (getCornerTowerDrawer(this, plotDirection(getX_INLINE(), getY_INLINE(), DIRECTION_SOUTHWEST)) == this)
 	{
-		iPicture |= EDGE_WALL_TOWER;
+		if (hasWallOnEdge(this, CARDINALDIRECTION_WEST) || hasWallOnEdge(this, CARDINALDIRECTION_SOUTH)
+			|| hasWallOnEdge(pWestPlot, CARDINALDIRECTION_SOUTH) || hasWallOnEdge(pSouthPlot, CARDINALDIRECTION_WEST))
+		{
+			iPicture |= EDGE_WALL_TOWER_SW;
+		}
+	}
+	if (getCornerTowerDrawer(plotDirection(getX_INLINE(), getY_INLINE(), DIRECTION_NORTHEAST), this) == this)
+	{
+		if (hasWallOnEdge(this, CARDINALDIRECTION_NORTH) || hasWallOnEdge(this, CARDINALDIRECTION_EAST)
+			|| hasWallOnEdge(pNorthPlot, CARDINALDIRECTION_EAST) || hasWallOnEdge(pEastPlot, CARDINALDIRECTION_NORTH))
+		{
+			iPicture |= EDGE_WALL_TOWER_NE;
+		}
 	}
 
 	return iPicture;
@@ -156,8 +266,8 @@ int CvPlot::getEdgeWallPicture() const
 
 
 // The infos <szPrefix><parts> for each picture of CvPlot::getEdgeWallPicture in aiInfos (NUM_EDGE_WALL_PICTURES of them): the
-// edges in the order north, east, south, west, then T for the tower (_N, _NESW, _NT, _T). -1 for none and for a picture the XML
-// does not have
+// edges in the order north, east, south, west, then T for the tower on the south west corner and U for the one on the north
+// east corner (_N, _NESW, _NT, _T, _SU, _TU). -1 for none and for a picture the XML does not have
 static void findEdgeWallInfos(const char* szPrefix, int* aiInfos)
 {
 	static const char* const aszEdge[NUM_CARDINALDIRECTION_TYPES] = { "N", "E", "S", "W" };
@@ -176,33 +286,22 @@ static void findEdgeWallInfos(const char* szPrefix, int* aiInfos)
 				szType += aszEdge[iEdge];
 			}
 		}
-		if ((iPicture & EDGE_WALL_TOWER) != 0)
+		if ((iPicture & EDGE_WALL_TOWER_SW) != 0)
 		{
 			szType += "T";
+		}
+		if ((iPicture & EDGE_WALL_TOWER_NE) != 0)
+		{
+			szType += "U";
 		}
 		aiInfos[iPicture] = GC.getInfoTypeForString(szType.c_str(), true);
 	}
 }
 
 
-// The improvement IMPROVEMENT_EDGEWALL_<parts> and the bonus BONUS_EDGE_WALL_<parts> that draw the walls of the plot (only for
-// the picture, bGraphicalOnly). NO_IMPROVEMENT and NO_BONUS when the plot draws no walls or the XML has no such infos. Looked up
-// at the first call after the infos are loaded; the index of an info does not change while the game runs
-ImprovementTypes CvPlot::getEdgeWallImprovement() const
-{
-	static int s_aiWall[NUM_EDGE_WALL_PICTURES];
-	static bool s_bLoaded = false;
-
-	if (!s_bLoaded)
-	{
-		findEdgeWallInfos("IMPROVEMENT_EDGEWALL_", s_aiWall);
-		s_bLoaded = true;
-	}
-
-	return (ImprovementTypes)s_aiWall[getEdgeWallPicture()];
-}
-
-
+// The bonus BONUS_EDGE_WALL_<parts> that draws the walls of the plot (only for the picture, bGraphicalOnly). NO_BONUS when the
+// plot draws no walls or the XML has no such infos. Looked up at the first call after the infos are loaded; the index of an
+// info does not change while the game runs
 BonusTypes CvPlot::getEdgeWallBonus() const
 {
 	static int s_aiWall[NUM_EDGE_WALL_PICTURES];
@@ -219,16 +318,15 @@ BonusTypes CvPlot::getEdgeWallBonus() const
 
 
 // The walls in the picture of the active team. The plot builder of the game lays out one improvement and one bonus on a plot.
-// On a plot where the active team sees no bonus, the walls are the bonus of the picture (CvPlot::getVisibleBonusState), so that
-// the improvement still shows beside them; the plot L-system takes them for no bonus in the layout of the improvement
-// (tools\make_plot_lsystem.ps1). Where it sees a bonus, they take the place of the improvement in the picture
-// (CvPlot::getVisibleImprovementState): a bonus with no improvement shows with them, the improvement of an improved bonus does
-// not. The plots the active team has not seen show no walls. A plot with no walls of its own may draw the tower of its corner
+// The walls are the bonus of the picture of a plot without a bonus (CvPlot::getVisibleBonusState), so that the improvement
+// still shows beside them; the plot L-system takes them for no bonus in the layout of the improvement
+// (tools\make_plot_lsystem.ps1). A plot with a bonus, even one the active team cannot see yet, leaves its walls to the plots
+// beside (getEdgeWallDrawer), which may have no walls of their own. The plots the active team has not seen show no walls
 BonusTypes CvPlot::getVisibleEdgeWallBonus() const
 {
 	TeamTypes eActiveTeam = GC.getGameINLINE().getActiveTeam();
 
-	if (eActiveTeam == NO_TEAM || !isRevealed(eActiveTeam, true) || getActiveVisibleBonusType() != NO_BONUS)
+	if (eActiveTeam == NO_TEAM || !isRevealed(eActiveTeam, true) || getBonusType() != NO_BONUS)
 	{
 		return NO_BONUS;
 	}
@@ -237,16 +335,64 @@ BonusTypes CvPlot::getVisibleEdgeWallBonus() const
 }
 
 
-ImprovementTypes CvPlot::getVisibleEdgeWallImprovement() const
+// The lines of the walls that have no picture, on the edges of the plots. The plot that would draw an edge with a picture
+// draws its line (CvPlot::getEdgeWallPicture), so without the module EdgeWalls every wall is a line, and with it the walls
+// between two plots with bonuses. The game has lines for the south and east edges of a plot only: the line of a north or
+// west edge is that of the plot on the other side
+void CvGame::addLabyrinthColoredPlots()
 {
-	TeamTypes eActiveTeam = GC.getGameINLINE().getActiveTeam();
+	CvMap& kMap = GC.getMapINLINE();
+	TeamTypes eActiveTeam = getActiveTeam();
+	NiColorA kColor(1.0f, 0.55f, 0.1f, 1.0f);
+	CvPlot* pPlot;
+	CvPlot* pOtherPlot;
+	int iPicture;
+	int iI;
 
-	if (eActiveTeam == NO_TEAM || !isRevealed(eActiveTeam, true) || getVisibleEdgeWallBonus() != NO_BONUS)
+	if (eActiveTeam == NO_TEAM)
 	{
-		return NO_IMPROVEMENT;
+		return;
 	}
 
-	return getEdgeWallImprovement();
+	for (iI = 0; iI < kMap.numPlotsINLINE(); iI++)
+	{
+		pPlot = kMap.plotByIndexINLINE(iI);
+		if (!pPlot->isRevealed(eActiveTeam, true))
+		{
+			continue;
+		}
+		// A plot with no bonus draws its walls as one
+		if (pPlot->getBonusType() == NO_BONUS && pPlot->getEdgeWallBonus() != NO_BONUS)
+		{
+			continue;
+		}
+
+		iPicture = pPlot->getEdgeWallPicture();
+		if ((iPicture & (1 << CARDINALDIRECTION_SOUTH)) != 0)
+		{
+			gDLL->getEngineIFace()->addColoredPlot(pPlot->getX_INLINE(), pPlot->getY_INLINE(), kColor, PLOT_STYLE_RIVER_SOUTH, PLOT_LANDSCAPE_LAYER_BASE);
+		}
+		if ((iPicture & (1 << CARDINALDIRECTION_EAST)) != 0)
+		{
+			gDLL->getEngineIFace()->addColoredPlot(pPlot->getX_INLINE(), pPlot->getY_INLINE(), kColor, PLOT_STYLE_RIVER_EAST, PLOT_LANDSCAPE_LAYER_BASE);
+		}
+		if ((iPicture & (1 << CARDINALDIRECTION_NORTH)) != 0)
+		{
+			pOtherPlot = plotCardinalDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), CARDINALDIRECTION_NORTH);
+			if (pOtherPlot != NULL)
+			{
+				gDLL->getEngineIFace()->addColoredPlot(pOtherPlot->getX_INLINE(), pOtherPlot->getY_INLINE(), kColor, PLOT_STYLE_RIVER_SOUTH, PLOT_LANDSCAPE_LAYER_BASE);
+			}
+		}
+		if ((iPicture & (1 << CARDINALDIRECTION_WEST)) != 0)
+		{
+			pOtherPlot = plotCardinalDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), CARDINALDIRECTION_WEST);
+			if (pOtherPlot != NULL)
+			{
+				gDLL->getEngineIFace()->addColoredPlot(pOtherPlot->getX_INLINE(), pOtherPlot->getY_INLINE(), kColor, PLOT_STYLE_RIVER_EAST, PLOT_LANDSCAPE_LAYER_BASE);
+			}
+		}
+	}
 }
 
 
@@ -405,7 +551,9 @@ static bool buildOuterWalls(std::vector<int>& aiEdges, int iGateEdges)
 // random spanning tree of ways, so that one way joins any two plots and no plot (a city) is shut in. The other edges between the
 // plots get walls, but iOpenPercent % of them stay open (loops). The outer edges get walls too (to land a unit can enter and to
 // water), with a gate on one in iGateEdges of them, at least one on land and one on the water of each part. iGateEdges 0: no outer
-// walls. Nothing when the player has walls already. Returns true if a wall was built
+// walls. No wall goes between two plots with bonuses, nor at a corner whose plots to the north east and south west both have
+// bonuses (those plots leave their walls and towers to the plots beside to draw, CvPlot::getEdgeWallPicture). Nothing when the
+// player has walls already. Returns true if a wall was built
 bool CvPlayer::makeLabyrinth(int iOpenPercent, int iGateEdges)
 {
 	CvMap& kMap = GC.getMapINLINE();
@@ -510,7 +658,7 @@ bool CvPlayer::makeLabyrinth(int iOpenPercent, int iGateEdges)
 			for (iEdge = 0; iEdge < NUM_CARDINALDIRECTION_TYPES; iEdge++)
 			{
 				pAdjacentPlot = plotCardinalDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), (CardinalDirectionTypes)iEdge);
-				if (pAdjacentPlot == NULL)
+				if (pAdjacentPlot == NULL || !canDrawEdgeWall(pPlot, (CardinalDirectionTypes)iEdge))
 				{
 					continue;
 				}

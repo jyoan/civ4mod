@@ -1,16 +1,20 @@
 r"""Make one model per picture of walls on the edges of a plot, for the bonuses BONUS_EDGE_WALL_<parts>.
 
-  python -I tools\make_edge_wall_nif.py [NESWT ...]
+  python -I tools\make_edge_wall_nif.py [NESWTU ...]
 
 A bonus that places no art of the plot L-system is drawn by the game with the model of its art define in the middle of
 the plot, beside any improvement (as iron beside a mine). So each picture of CvPlot::getEdgeWallPicture is one model: 5
 blocks (Great_Wall_1Unit.nif, 37 by 37, crenels along x) 30 apart on each of its edges, turned by 90 degrees on the east
-and west edges, and with T the square tower of the Great Wall (Great_Wall_Tower.nif, 67 by 67) on the south west corner.
+and west edges, with T the square tower of the Great Wall (Great_Wall_Tower.nif, 67 by 67) on the south west corner, and
+with U one on the north east corner (a plot draws it when the plot north east of it has a bonus and so draws no walls).
 The model stands at the ground height of the middle of the plot, so each edge and each corner is drawn by one plot only:
-the towers of two plots on the same corner showed twice, one above the other. A plot is 180 wide, x east, y north. The tower file is the base: the block has the same material and texture (Great_Wall_256.dds), so the shape data
+the towers of two plots on the same corner showed twice, one above the other. A plot is 180 wide, x east, y north. The
+game draws the model of a bonus at about 0.9 of its size (measured on a screenshot from above, 2026-12-16: the parts stood
+about a tenth nearer the middle of the plot that drew them, so a tower drawn by the plot south west of a corner and one drawn
+by the plot north east of it were 18 apart), so the parts are placed at their places divided by ENGINE_SCALE. The tower file is the base: the block has the same material and texture (Great_Wall_256.dds), so the shape data
 of the block is copied after it and each part is a NiTriShape under the scene root that shares the data and properties.
 The models go to Assets\Art\Structures\Buildings\Great_Wall\EdgeWall_<parts>.nif, next to the texture of the game.
-Without arguments it writes all 31 pictures. Run it again after changing the layout; the files are committed.
+Without arguments it writes all 63 pictures. Run it again after changing the layout; the files are committed.
 """
 import importlib.util
 import struct
@@ -29,8 +33,9 @@ cua = mdc.cua
 FOLDER = 'Art/Structures/Buildings/Great_Wall'
 OUTPUT = TOOLS.parent / 'Assets' / FOLDER
 EDGES = 'NESW'
-HALF = 90.0
-STEPS = [-60.0, -30.0, 0.0, 30.0, 60.0]
+ENGINE_SCALE = 0.9
+HALF = 90.0 / ENGINE_SCALE
+STEPS = [step / ENGINE_SCALE for step in [-60.0, -30.0, 0.0, 30.0, 60.0]]
 IDENTITY = (1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0)
 TURNED = (0.0, -1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0)
 
@@ -46,7 +51,7 @@ def game_file(name):
 def parts(combination):
     """(is tower, translation, rotation) of each part."""
     result = []
-    for edge in combination.replace('T', ''):
+    for edge in combination.replace('T', '').replace('U', ''):
         for step in STEPS:
             if edge == 'N':
                 result.append((False, (step, HALF, 0.0), IDENTITY))
@@ -58,6 +63,8 @@ def parts(combination):
                 result.append((False, (-HALF, step, 0.0), TURNED))
     if 'T' in combination:
         result.append((True, (-HALF, -HALF, 0.0), IDENTITY))
+    if 'U' in combination:
+        result.append((True, (HALF, HALF, 0.0), IDENTITY))
     return result
 
 
@@ -103,10 +110,12 @@ def build(combination, tower, block_data):
 
 
 def combinations():
-    """The pictures of CvPlot::getEdgeWallPicture: the edges in the order NESW, then T for the tower."""
+    """The pictures of CvPlot::getEdgeWallPicture: the edges in the order NESW, then T and U for the towers on the south west
+    and north east corners."""
     result = []
-    for mask in range(1, 32):
-        result.append(''.join(e for i, e in enumerate(EDGES) if mask & (1 << i)) + ('T' if mask & 16 else ''))
+    for mask in range(1, 64):
+        result.append(''.join(e for i, e in enumerate(EDGES) if mask & (1 << i)) + ('T' if mask & 16 else '')
+                      + ('U' if mask & 32 else ''))
     return result
 
 
@@ -114,7 +123,7 @@ def main():
     wanted = sys.argv[1:] or combinations()
     for combination in wanted:
         if combination not in combinations():
-            raise SystemExit('not a picture (the edges in the order NESW, then T): ' + combination)
+            raise SystemExit('not a picture (the edges in the order NESW, then T and U): ' + combination)
     tower = game_file('Great_Wall_Tower.nif')
     block_data = shape_data(game_file('Great_Wall_1Unit.nif'))
     OUTPUT.mkdir(parents=True, exist_ok=True)

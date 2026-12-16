@@ -96,6 +96,9 @@ void CvGame::updateColoredPlots()
 		return;
 	}
 
+	// The walls of the labyrinths that have no picture (added by this mod), always shown
+	addLabyrinthColoredPlots();
+
 	// bFromAdjacentPlot of the builds (added by this mod): the plots that can be picked. The build is forgotten when the player
 	// leaves the mode
 	if (s_ePickBuild != NO_BUILD)

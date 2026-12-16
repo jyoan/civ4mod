@@ -1,0 +1,582 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Module EdgeWalls: the walls of the labyrinths drawn with the Great Wall instead of lines.
+     Read only with ModularLoading = 1 in the .ini of the mod (see the manual, labyrinth-walls.md). -->
+<!-- Japanese text is written as decimal character references (ASCII file) -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_N</Tag>
+		<English>Wall (North)</English>
+		<French>Wall (North)</French>
+		<German>Wall (North)</German>
+		<Italian>Wall (North)</Italian>
+		<Spanish>Wall (North)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_E</Tag>
+		<English>Wall (East)</English>
+		<French>Wall (East)</French>
+		<German>Wall (East)</German>
+		<Italian>Wall (East)</Italian>
+		<Spanish>Wall (East)</Spanish>
+		<Japanese>&#22721;&#65288;&#26481;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_S</Tag>
+		<English>Wall (South)</English>
+		<French>Wall (South)</French>
+		<German>Wall (South)</German>
+		<Italian>Wall (South)</Italian>
+		<Spanish>Wall (South)</Spanish>
+		<Japanese>&#22721;&#65288;&#21335;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_W</Tag>
+		<English>Wall (West)</English>
+		<French>Wall (West)</French>
+		<German>Wall (West)</German>
+		<Italian>Wall (West)</Italian>
+		<Spanish>Wall (West)</Spanish>
+		<Japanese>&#22721;&#65288;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NE</Tag>
+		<English>Wall (North, East)</English>
+		<French>Wall (North, East)</French>
+		<German>Wall (North, East)</German>
+		<Italian>Wall (North, East)</Italian>
+		<Spanish>Wall (North, East)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NS</Tag>
+		<English>Wall (North, South)</English>
+		<French>Wall (North, South)</French>
+		<German>Wall (North, South)</German>
+		<Italian>Wall (North, South)</Italian>
+		<Spanish>Wall (North, South)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#21335;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NW</Tag>
+		<English>Wall (North, West)</English>
+		<French>Wall (North, West)</French>
+		<German>Wall (North, West)</German>
+		<Italian>Wall (North, West)</Italian>
+		<Spanish>Wall (North, West)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_ES</Tag>
+		<English>Wall (East, South)</English>
+		<French>Wall (East, South)</French>
+		<German>Wall (East, South)</German>
+		<Italian>Wall (East, South)</Italian>
+		<Spanish>Wall (East, South)</Spanish>
+		<Japanese>&#22721;&#65288;&#26481;&#12539;&#21335;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_EW</Tag>
+		<English>Wall (East, West)</English>
+		<French>Wall (East, West)</French>
+		<German>Wall (East, West)</German>
+		<Italian>Wall (East, West)</Italian>
+		<Spanish>Wall (East, West)</Spanish>
+		<Japanese>&#22721;&#65288;&#26481;&#12539;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_SW</Tag>
+		<English>Wall (South, West)</English>
+		<French>Wall (South, West)</French>
+		<German>Wall (South, West)</German>
+		<Italian>Wall (South, West)</Italian>
+		<Spanish>Wall (South, West)</Spanish>
+		<Japanese>&#22721;&#65288;&#21335;&#12539;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NES</Tag>
+		<English>Wall (North, East, South)</English>
+		<French>Wall (North, East, South)</French>
+		<German>Wall (North, East, South)</German>
+		<Italian>Wall (North, East, South)</Italian>
+		<Spanish>Wall (North, East, South)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#12539;&#21335;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NEW</Tag>
+		<English>Wall (North, East, West)</English>
+		<French>Wall (North, East, West)</French>
+		<German>Wall (North, East, West)</German>
+		<Italian>Wall (North, East, West)</Italian>
+		<Spanish>Wall (North, East, West)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#12539;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NSW</Tag>
+		<English>Wall (North, South, West)</English>
+		<French>Wall (North, South, West)</French>
+		<German>Wall (North, South, West)</German>
+		<Italian>Wall (North, South, West)</Italian>
+		<Spanish>Wall (North, South, West)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#21335;&#12539;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_ESW</Tag>
+		<English>Wall (East, South, West)</English>
+		<French>Wall (East, South, West)</French>
+		<German>Wall (East, South, West)</German>
+		<Italian>Wall (East, South, West)</Italian>
+		<Spanish>Wall (East, South, West)</Spanish>
+		<Japanese>&#22721;&#65288;&#26481;&#12539;&#21335;&#12539;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NESW</Tag>
+		<English>Wall (North, East, South, West)</English>
+		<French>Wall (North, East, South, West)</French>
+		<German>Wall (North, East, South, West)</German>
+		<Italian>Wall (North, East, South, West)</Italian>
+		<Spanish>Wall (North, East, South, West)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#12539;&#21335;&#12539;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_T</Tag>
+		<English>Wall (South West Tower)</English>
+		<French>Wall (South West Tower)</French>
+		<German>Wall (South West Tower)</German>
+		<Italian>Wall (South West Tower)</Italian>
+		<Spanish>Wall (South West Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21335;&#35199;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NT</Tag>
+		<English>Wall (North, South West Tower)</English>
+		<French>Wall (North, South West Tower)</French>
+		<German>Wall (North, South West Tower)</German>
+		<Italian>Wall (North, South West Tower)</Italian>
+		<Spanish>Wall (North, South West Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#21335;&#35199;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_ET</Tag>
+		<English>Wall (East, South West Tower)</English>
+		<French>Wall (East, South West Tower)</French>
+		<German>Wall (East, South West Tower)</German>
+		<Italian>Wall (East, South West Tower)</Italian>
+		<Spanish>Wall (East, South West Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#26481;&#12539;&#21335;&#35199;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_ST</Tag>
+		<English>Wall (South, South West Tower)</English>
+		<French>Wall (South, South West Tower)</French>
+		<German>Wall (South, South West Tower)</German>
+		<Italian>Wall (South, South West Tower)</Italian>
+		<Spanish>Wall (South, South West Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21335;&#12539;&#21335;&#35199;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_WT</Tag>
+		<English>Wall (West, South West Tower)</English>
+		<French>Wall (West, South West Tower)</French>
+		<German>Wall (West, South West Tower)</German>
+		<Italian>Wall (West, South West Tower)</Italian>
+		<Spanish>Wall (West, South West Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#35199;&#12539;&#21335;&#35199;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NET</Tag>
+		<English>Wall (North, East, South West Tower)</English>
+		<French>Wall (North, East, South West Tower)</French>
+		<German>Wall (North, East, South West Tower)</German>
+		<Italian>Wall (North, East, South West Tower)</Italian>
+		<Spanish>Wall (North, East, South West Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#12539;&#21335;&#35199;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NST</Tag>
+		<English>Wall (North, South, South West Tower)</English>
+		<French>Wall (North, South, South West Tower)</French>
+		<German>Wall (North, South, South West Tower)</German>
+		<Italian>Wall (North, South, South West Tower)</Italian>
+		<Spanish>Wall (North, South, South West Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#21335;&#12539;&#21335;&#35199;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NWT</Tag>
+		<English>Wall (North, West, South West Tower)</English>
+		<French>Wall (North, West, South West Tower)</French>
+		<German>Wall (North, West, South West Tower)</German>
+		<Italian>Wall (North, West, South West Tower)</Italian>
+		<Spanish>Wall (North, West, South West Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#35199;&#12539;&#21335;&#35199;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_EST</Tag>
+		<English>Wall (East, South, South West Tower)</English>
+		<French>Wall (East, South, South West Tower)</French>
+		<German>Wall (East, South, South West Tower)</German>
+		<Italian>Wall (East, South, South West Tower)</Italian>
+		<Spanish>Wall (East, South, South West Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#26481;&#12539;&#21335;&#12539;&#21335;&#35199;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_EWT</Tag>
+		<English>Wall (East, West, South West Tower)</English>
+		<French>Wall (East, West, South West Tower)</French>
+		<German>Wall (East, West, South West Tower)</German>
+		<Italian>Wall (East, West, South West Tower)</Italian>
+		<Spanish>Wall (East, West, South West Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#26481;&#12539;&#35199;&#12539;&#21335;&#35199;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_SWT</Tag>
+		<English>Wall (South, West, South West Tower)</English>
+		<French>Wall (South, West, South West Tower)</French>
+		<German>Wall (South, West, South West Tower)</German>
+		<Italian>Wall (South, West, South West Tower)</Italian>
+		<Spanish>Wall (South, West, South West Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21335;&#12539;&#35199;&#12539;&#21335;&#35199;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NEST</Tag>
+		<English>Wall (North, East, South, South West Tower)</English>
+		<French>Wall (North, East, South, South West Tower)</French>
+		<German>Wall (North, East, South, South West Tower)</German>
+		<Italian>Wall (North, East, South, South West Tower)</Italian>
+		<Spanish>Wall (North, East, South, South West Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#12539;&#21335;&#12539;&#21335;&#35199;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NEWT</Tag>
+		<English>Wall (North, East, West, South West Tower)</English>
+		<French>Wall (North, East, West, South West Tower)</French>
+		<German>Wall (North, East, West, South West Tower)</German>
+		<Italian>Wall (North, East, West, South West Tower)</Italian>
+		<Spanish>Wall (North, East, West, South West Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#12539;&#35199;&#12539;&#21335;&#35199;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NSWT</Tag>
+		<English>Wall (North, South, West, South West Tower)</English>
+		<French>Wall (North, South, West, South West Tower)</French>
+		<German>Wall (North, South, West, South West Tower)</German>
+		<Italian>Wall (North, South, West, South West Tower)</Italian>
+		<Spanish>Wall (North, South, West, South West Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#21335;&#12539;&#35199;&#12539;&#21335;&#35199;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_ESWT</Tag>
+		<English>Wall (East, South, West, South West Tower)</English>
+		<French>Wall (East, South, West, South West Tower)</French>
+		<German>Wall (East, South, West, South West Tower)</German>
+		<Italian>Wall (East, South, West, South West Tower)</Italian>
+		<Spanish>Wall (East, South, West, South West Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#26481;&#12539;&#21335;&#12539;&#35199;&#12539;&#21335;&#35199;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NESWT</Tag>
+		<English>Wall (North, East, South, West, South West Tower)</English>
+		<French>Wall (North, East, South, West, South West Tower)</French>
+		<German>Wall (North, East, South, West, South West Tower)</German>
+		<Italian>Wall (North, East, South, West, South West Tower)</Italian>
+		<Spanish>Wall (North, East, South, West, South West Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#12539;&#21335;&#12539;&#35199;&#12539;&#21335;&#35199;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_U</Tag>
+		<English>Wall (North East Tower)</English>
+		<French>Wall (North East Tower)</French>
+		<German>Wall (North East Tower)</German>
+		<Italian>Wall (North East Tower)</Italian>
+		<Spanish>Wall (North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NU</Tag>
+		<English>Wall (North, North East Tower)</English>
+		<French>Wall (North, North East Tower)</French>
+		<German>Wall (North, North East Tower)</German>
+		<Italian>Wall (North, North East Tower)</Italian>
+		<Spanish>Wall (North, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_EU</Tag>
+		<English>Wall (East, North East Tower)</English>
+		<French>Wall (East, North East Tower)</French>
+		<German>Wall (East, North East Tower)</German>
+		<Italian>Wall (East, North East Tower)</Italian>
+		<Spanish>Wall (East, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#26481;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_SU</Tag>
+		<English>Wall (South, North East Tower)</English>
+		<French>Wall (South, North East Tower)</French>
+		<German>Wall (South, North East Tower)</German>
+		<Italian>Wall (South, North East Tower)</Italian>
+		<Spanish>Wall (South, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21335;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_WU</Tag>
+		<English>Wall (West, North East Tower)</English>
+		<French>Wall (West, North East Tower)</French>
+		<German>Wall (West, North East Tower)</German>
+		<Italian>Wall (West, North East Tower)</Italian>
+		<Spanish>Wall (West, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#35199;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NEU</Tag>
+		<English>Wall (North, East, North East Tower)</English>
+		<French>Wall (North, East, North East Tower)</French>
+		<German>Wall (North, East, North East Tower)</German>
+		<Italian>Wall (North, East, North East Tower)</Italian>
+		<Spanish>Wall (North, East, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NSU</Tag>
+		<English>Wall (North, South, North East Tower)</English>
+		<French>Wall (North, South, North East Tower)</French>
+		<German>Wall (North, South, North East Tower)</German>
+		<Italian>Wall (North, South, North East Tower)</Italian>
+		<Spanish>Wall (North, South, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#21335;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NWU</Tag>
+		<English>Wall (North, West, North East Tower)</English>
+		<French>Wall (North, West, North East Tower)</French>
+		<German>Wall (North, West, North East Tower)</German>
+		<Italian>Wall (North, West, North East Tower)</Italian>
+		<Spanish>Wall (North, West, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#35199;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_ESU</Tag>
+		<English>Wall (East, South, North East Tower)</English>
+		<French>Wall (East, South, North East Tower)</French>
+		<German>Wall (East, South, North East Tower)</German>
+		<Italian>Wall (East, South, North East Tower)</Italian>
+		<Spanish>Wall (East, South, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#26481;&#12539;&#21335;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_EWU</Tag>
+		<English>Wall (East, West, North East Tower)</English>
+		<French>Wall (East, West, North East Tower)</French>
+		<German>Wall (East, West, North East Tower)</German>
+		<Italian>Wall (East, West, North East Tower)</Italian>
+		<Spanish>Wall (East, West, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#26481;&#12539;&#35199;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_SWU</Tag>
+		<English>Wall (South, West, North East Tower)</English>
+		<French>Wall (South, West, North East Tower)</French>
+		<German>Wall (South, West, North East Tower)</German>
+		<Italian>Wall (South, West, North East Tower)</Italian>
+		<Spanish>Wall (South, West, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21335;&#12539;&#35199;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NESU</Tag>
+		<English>Wall (North, East, South, North East Tower)</English>
+		<French>Wall (North, East, South, North East Tower)</French>
+		<German>Wall (North, East, South, North East Tower)</German>
+		<Italian>Wall (North, East, South, North East Tower)</Italian>
+		<Spanish>Wall (North, East, South, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#12539;&#21335;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NEWU</Tag>
+		<English>Wall (North, East, West, North East Tower)</English>
+		<French>Wall (North, East, West, North East Tower)</French>
+		<German>Wall (North, East, West, North East Tower)</German>
+		<Italian>Wall (North, East, West, North East Tower)</Italian>
+		<Spanish>Wall (North, East, West, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#12539;&#35199;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NSWU</Tag>
+		<English>Wall (North, South, West, North East Tower)</English>
+		<French>Wall (North, South, West, North East Tower)</French>
+		<German>Wall (North, South, West, North East Tower)</German>
+		<Italian>Wall (North, South, West, North East Tower)</Italian>
+		<Spanish>Wall (North, South, West, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#21335;&#12539;&#35199;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_ESWU</Tag>
+		<English>Wall (East, South, West, North East Tower)</English>
+		<French>Wall (East, South, West, North East Tower)</French>
+		<German>Wall (East, South, West, North East Tower)</German>
+		<Italian>Wall (East, South, West, North East Tower)</Italian>
+		<Spanish>Wall (East, South, West, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#26481;&#12539;&#21335;&#12539;&#35199;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NESWU</Tag>
+		<English>Wall (North, East, South, West, North East Tower)</English>
+		<French>Wall (North, East, South, West, North East Tower)</French>
+		<German>Wall (North, East, South, West, North East Tower)</German>
+		<Italian>Wall (North, East, South, West, North East Tower)</Italian>
+		<Spanish>Wall (North, East, South, West, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#12539;&#21335;&#12539;&#35199;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_TU</Tag>
+		<English>Wall (South West Tower, North East Tower)</English>
+		<French>Wall (South West Tower, North East Tower)</French>
+		<German>Wall (South West Tower, North East Tower)</German>
+		<Italian>Wall (South West Tower, North East Tower)</Italian>
+		<Spanish>Wall (South West Tower, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21335;&#35199;&#12398;&#22612;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NTU</Tag>
+		<English>Wall (North, South West Tower, North East Tower)</English>
+		<French>Wall (North, South West Tower, North East Tower)</French>
+		<German>Wall (North, South West Tower, North East Tower)</German>
+		<Italian>Wall (North, South West Tower, North East Tower)</Italian>
+		<Spanish>Wall (North, South West Tower, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#21335;&#35199;&#12398;&#22612;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_ETU</Tag>
+		<English>Wall (East, South West Tower, North East Tower)</English>
+		<French>Wall (East, South West Tower, North East Tower)</French>
+		<German>Wall (East, South West Tower, North East Tower)</German>
+		<Italian>Wall (East, South West Tower, North East Tower)</Italian>
+		<Spanish>Wall (East, South West Tower, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#26481;&#12539;&#21335;&#35199;&#12398;&#22612;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_STU</Tag>
+		<English>Wall (South, South West Tower, North East Tower)</English>
+		<French>Wall (South, South West Tower, North East Tower)</French>
+		<German>Wall (South, South West Tower, North East Tower)</German>
+		<Italian>Wall (South, South West Tower, North East Tower)</Italian>
+		<Spanish>Wall (South, South West Tower, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21335;&#12539;&#21335;&#35199;&#12398;&#22612;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_WTU</Tag>
+		<English>Wall (West, South West Tower, North East Tower)</English>
+		<French>Wall (West, South West Tower, North East Tower)</French>
+		<German>Wall (West, South West Tower, North East Tower)</German>
+		<Italian>Wall (West, South West Tower, North East Tower)</Italian>
+		<Spanish>Wall (West, South West Tower, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#35199;&#12539;&#21335;&#35199;&#12398;&#22612;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NETU</Tag>
+		<English>Wall (North, East, South West Tower, North East Tower)</English>
+		<French>Wall (North, East, South West Tower, North East Tower)</French>
+		<German>Wall (North, East, South West Tower, North East Tower)</German>
+		<Italian>Wall (North, East, South West Tower, North East Tower)</Italian>
+		<Spanish>Wall (North, East, South West Tower, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#12539;&#21335;&#35199;&#12398;&#22612;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NSTU</Tag>
+		<English>Wall (North, South, South West Tower, North East Tower)</English>
+		<French>Wall (North, South, South West Tower, North East Tower)</French>
+		<German>Wall (North, South, South West Tower, North East Tower)</German>
+		<Italian>Wall (North, South, South West Tower, North East Tower)</Italian>
+		<Spanish>Wall (North, South, South West Tower, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#21335;&#12539;&#21335;&#35199;&#12398;&#22612;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NWTU</Tag>
+		<English>Wall (North, West, South West Tower, North East Tower)</English>
+		<French>Wall (North, West, South West Tower, North East Tower)</French>
+		<German>Wall (North, West, South West Tower, North East Tower)</German>
+		<Italian>Wall (North, West, South West Tower, North East Tower)</Italian>
+		<Spanish>Wall (North, West, South West Tower, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#35199;&#12539;&#21335;&#35199;&#12398;&#22612;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_ESTU</Tag>
+		<English>Wall (East, South, South West Tower, North East Tower)</English>
+		<French>Wall (East, South, South West Tower, North East Tower)</French>
+		<German>Wall (East, South, South West Tower, North East Tower)</German>
+		<Italian>Wall (East, South, South West Tower, North East Tower)</Italian>
+		<Spanish>Wall (East, South, South West Tower, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#26481;&#12539;&#21335;&#12539;&#21335;&#35199;&#12398;&#22612;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_EWTU</Tag>
+		<English>Wall (East, West, South West Tower, North East Tower)</English>
+		<French>Wall (East, West, South West Tower, North East Tower)</French>
+		<German>Wall (East, West, South West Tower, North East Tower)</German>
+		<Italian>Wall (East, West, South West Tower, North East Tower)</Italian>
+		<Spanish>Wall (East, West, South West Tower, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#26481;&#12539;&#35199;&#12539;&#21335;&#35199;&#12398;&#22612;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_SWTU</Tag>
+		<English>Wall (South, West, South West Tower, North East Tower)</English>
+		<French>Wall (South, West, South West Tower, North East Tower)</French>
+		<German>Wall (South, West, South West Tower, North East Tower)</German>
+		<Italian>Wall (South, West, South West Tower, North East Tower)</Italian>
+		<Spanish>Wall (South, West, South West Tower, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21335;&#12539;&#35199;&#12539;&#21335;&#35199;&#12398;&#22612;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NESTU</Tag>
+		<English>Wall (North, East, South, South West Tower, North East Tower)</English>
+		<French>Wall (North, East, South, South West Tower, North East Tower)</French>
+		<German>Wall (North, East, South, South West Tower, North East Tower)</German>
+		<Italian>Wall (North, East, South, South West Tower, North East Tower)</Italian>
+		<Spanish>Wall (North, East, South, South West Tower, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#12539;&#21335;&#12539;&#21335;&#35199;&#12398;&#22612;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NEWTU</Tag>
+		<English>Wall (North, East, West, South West Tower, North East Tower)</English>
+		<French>Wall (North, East, West, South West Tower, North East Tower)</French>
+		<German>Wall (North, East, West, South West Tower, North East Tower)</German>
+		<Italian>Wall (North, East, West, South West Tower, North East Tower)</Italian>
+		<Spanish>Wall (North, East, West, South West Tower, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#12539;&#35199;&#12539;&#21335;&#35199;&#12398;&#22612;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NSWTU</Tag>
+		<English>Wall (North, South, West, South West Tower, North East Tower)</English>
+		<French>Wall (North, South, West, South West Tower, North East Tower)</French>
+		<German>Wall (North, South, West, South West Tower, North East Tower)</German>
+		<Italian>Wall (North, South, West, South West Tower, North East Tower)</Italian>
+		<Spanish>Wall (North, South, West, South West Tower, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#21335;&#12539;&#35199;&#12539;&#21335;&#35199;&#12398;&#22612;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_ESWTU</Tag>
+		<English>Wall (East, South, West, South West Tower, North East Tower)</English>
+		<French>Wall (East, South, West, South West Tower, North East Tower)</French>
+		<German>Wall (East, South, West, South West Tower, North East Tower)</German>
+		<Italian>Wall (East, South, West, South West Tower, North East Tower)</Italian>
+		<Spanish>Wall (East, South, West, South West Tower, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#26481;&#12539;&#21335;&#12539;&#35199;&#12539;&#21335;&#35199;&#12398;&#22612;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_EDGE_WALL_NESWTU</Tag>
+		<English>Wall (North, East, South, West, South West Tower, North East Tower)</English>
+		<French>Wall (North, East, South, West, South West Tower, North East Tower)</French>
+		<German>Wall (North, East, South, West, South West Tower, North East Tower)</German>
+		<Italian>Wall (North, East, South, West, South West Tower, North East Tower)</Italian>
+		<Spanish>Wall (North, East, South, West, South West Tower, North East Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#12539;&#21335;&#12539;&#35199;&#12539;&#21335;&#35199;&#12398;&#22612;&#12539;&#21271;&#26481;&#12398;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EDGE_WALL_PEDIA</Tag>
+		<English>The walls of a labyrinth on the edges of the plot. Only for the picture.</English>
+		<French>The walls of a labyrinth on the edges of the plot. Only for the picture.</French>
+		<German>The walls of a labyrinth on the edges of the plot. Only for the picture.</German>
+		<Italian>The walls of a labyrinth on the edges of the plot. Only for the picture.</Italian>
+		<Spanish>The walls of a labyrinth on the edges of the plot. Only for the picture.</Spanish>
+		<Japanese>&#12479;&#12452;&#12523;&#12398;&#36794;&#12395;&#31435;&#12388;&#36855;&#23470;&#12398;&#22721;&#12290;&#35211;&#12383;&#30446;&#12384;&#12369;&#12398;&#38917;&#30446;&#12290;</Japanese>
+	</TEXT>
+</Civ4GameText>

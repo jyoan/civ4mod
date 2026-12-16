@@ -4,12 +4,13 @@
 # A file whose schema is not in the mod (the game reads it from the base game) cannot be checked and is only listed.
 # Exit code: 0 = no errors, 1 = errors.
 
-$root = Join-Path (Split-Path -Parent $PSScriptRoot) 'Assets\XML'
+$root = Join-Path (Split-Path -Parent $PSScriptRoot) 'Assets'
 $errors = 0
 $skipped = 0
 $count = 0
 
-foreach ($file in Get-ChildItem $root -Recurse -Filter *.xml) {
+$folders = @('XML', 'Modules') | ForEach-Object { Join-Path $root $_ } | Where-Object { Test-Path $_ }
+foreach ($file in Get-ChildItem $folders -Recurse -Filter *.xml) {
 	$doc = New-Object -ComObject Msxml2.DOMDocument.3.0
 	$doc.async = $false
 	$doc.validateOnParse = $true

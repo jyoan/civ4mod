@@ -49,6 +49,7 @@ public:
 	DllExport void updateScore(bool bForce = false);
 
 	DllExport void updateColoredPlots();
+	void addLabyrinthColoredPlots();	// added by this mod: the walls of the labyrinths that have no picture (CvLabyrinth.cpp)
 	DllExport void updateBlockadedPlots();
 
 	DllExport void updatePlotGroups();

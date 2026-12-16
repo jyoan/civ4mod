@@ -291,11 +291,13 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=0,y=2
+	BonusType=BONUS_EDGE_WALL_U
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=0,y=3
+	BonusType=BONUS_EDGE_WALL_E
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -383,7 +385,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=1,y=2
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_NT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -392,11 +394,11 @@ BeginPlot
 	BonusType=BONUS_CORN
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_NESWT
+	ImprovementType=IMPROVEMENT_FARM
 EndPlot
 BeginPlot
 	x=1,y=4
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_ST
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -409,19 +411,18 @@ BeginPlot
 	x=1,y=6
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	ImprovementType=IMPROVEMENT_EDGEWALL_N
 EndPlot
 BeginPlot
 	x=1,y=7
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_ST
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=1,y=8
+	BonusType=BONUS_EDGE_WALL_N
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_N
 EndPlot
 BeginPlot
 	x=1,y=9
@@ -431,15 +432,15 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=1,y=10
+	BonusType=BONUS_EDGE_WALL_SWT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_SWT
 EndPlot
 BeginPlot
 	x=1,y=11
+	BonusType=BONUS_EDGE_WALL_NWT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_NWT
 EndPlot
 BeginPlot
 	x=1,y=12
@@ -454,9 +455,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=1,y=14
+	BonusType=BONUS_EDGE_WALL_EWT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_EWT
 EndPlot
 BeginPlot
 	x=1,y=15
@@ -466,9 +467,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=1,y=16
+	BonusType=BONUS_EDGE_WALL_N
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_N
 EndPlot
 BeginPlot
 	x=1,y=17
@@ -489,13 +490,13 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=2,y=2
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_TU
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=2,y=3
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_EWT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -512,9 +513,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=2,y=6
+	BonusType=BONUS_EDGE_WALL_N
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_N
 EndPlot
 BeginPlot
 	x=2,y=7
@@ -524,9 +525,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=2,y=8
+	BonusType=BONUS_EDGE_WALL_N
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_N
 EndPlot
 BeginPlot
 	x=2,y=9
@@ -536,15 +537,15 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=2,y=10
+	BonusType=BONUS_EDGE_WALL_EST
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_EST
 EndPlot
 BeginPlot
 	x=2,y=11
+	BonusType=BONUS_EDGE_WALL_NE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_NE
 EndPlot
 BeginPlot
 	x=2,y=12
@@ -594,7 +595,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=3,y=2
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_NT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -603,11 +604,11 @@ BeginPlot
 	BonusType=BONUS_SILK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_NESWT
+	ImprovementType=IMPROVEMENT_PLANTATION
 EndPlot
 BeginPlot
 	x=3,y=4
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_ST
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -620,19 +621,18 @@ BeginPlot
 	x=3,y=6
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	ImprovementType=IMPROVEMENT_EDGEWALL_N
 EndPlot
 BeginPlot
 	x=3,y=7
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_ST
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=3,y=8
+	BonusType=BONUS_EDGE_WALL_N
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_N
 EndPlot
 BeginPlot
 	x=3,y=9
@@ -665,9 +665,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=3,y=14
+	BonusType=BONUS_EDGE_WALL_SWT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_SWT
 EndPlot
 BeginPlot
 	x=3,y=15
@@ -677,9 +677,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=3,y=16
+	BonusType=BONUS_EDGE_WALL_E
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_E
 EndPlot
 BeginPlot
 	x=3,y=17
@@ -688,24 +688,25 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=4,y=0
+	BonusType=BONUS_EDGE_WALL_U
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=4,y=1
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_ET
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=4,y=2
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_TU
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=4,y=3
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_EWT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -724,19 +725,18 @@ BeginPlot
 	x=4,y=6
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	ImprovementType=IMPROVEMENT_EDGEWALL_N
 EndPlot
 BeginPlot
 	x=4,y=7
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_ST
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=4,y=8
+	BonusType=BONUS_EDGE_WALL_N
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_N
 EndPlot
 BeginPlot
 	x=4,y=9
@@ -789,32 +789,32 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=5,y=0
+	BonusType=BONUS_EDGE_WALL_N
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=5,y=1
-	BonusType=BONUS_EDGE_WALL_NESWT
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	ImprovementType=IMPROVEMENT_MINE
 EndPlot
 BeginPlot
 	x=5,y=2
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_NST
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=5,y=3
-	BonusType=BONUS_WHEAT
+	BonusType=BONUS_PIG
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_NESWT
+	ImprovementType=IMPROVEMENT_PASTURE
 EndPlot
 BeginPlot
 	x=5,y=4
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_ST
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -825,9 +825,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=5,y=6
+	BonusType=BONUS_EDGE_WALL_N
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_N
 EndPlot
 BeginPlot
 	x=5,y=7
@@ -837,9 +837,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=5,y=8
+	BonusType=BONUS_EDGE_WALL_N
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_N
 EndPlot
 BeginPlot
 	x=5,y=9
@@ -849,9 +849,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=5,y=10
+	BonusType=BONUS_EDGE_WALL_N
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_N
 EndPlot
 BeginPlot
 	x=5,y=11
@@ -871,9 +871,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=5,y=14
+	BonusType=BONUS_EDGE_WALL_NEST
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_NEST
 EndPlot
 BeginPlot
 	x=5,y=15
@@ -883,9 +883,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=5,y=16
+	BonusType=BONUS_EDGE_WALL_ST
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_ST
 EndPlot
 BeginPlot
 	x=5,y=17
@@ -894,24 +894,25 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=6,y=0
+	BonusType=BONUS_EDGE_WALL_U
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=6,y=1
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_EWT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=6,y=2
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_TU
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=6,y=3
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_EWT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -930,11 +931,10 @@ BeginPlot
 	x=6,y=6
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	ImprovementType=IMPROVEMENT_EDGEWALL_N
 EndPlot
 BeginPlot
 	x=6,y=7
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_ST
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -956,9 +956,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=6,y=11
+	BonusType=BONUS_EDGE_WALL_WT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_WT
 EndPlot
 BeginPlot
 	x=6,y=12
@@ -996,32 +996,32 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=7,y=0
+	BonusType=BONUS_EDGE_WALL_N
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=7,y=1
-	BonusType=BONUS_EDGE_WALL_NESWT
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	ImprovementType=IMPROVEMENT_WINDMILL
 EndPlot
 BeginPlot
 	x=7,y=2
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_NST
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=7,y=3
-	BonusType=BONUS_PIG
+	BonusType=BONUS_IRON
 	TerrainType=TERRAIN_GRASS
-	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_NESWT
+	PlotType=1
+	ImprovementType=IMPROVEMENT_MINE
 EndPlot
 BeginPlot
 	x=7,y=4
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_ST
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -1073,9 +1073,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=7,y=14
+	BonusType=BONUS_EDGE_WALL_NEWT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_NEWT
 EndPlot
 BeginPlot
 	x=7,y=15
@@ -1085,9 +1085,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=7,y=16
+	BonusType=BONUS_EDGE_WALL_WT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_WT
 EndPlot
 BeginPlot
 	x=7,y=17
@@ -1102,7 +1102,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=8,y=1
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_WT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -1114,7 +1114,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=8,y=3
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_WT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -1126,27 +1126,27 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=8,y=5
+	BonusType=BONUS_EDGE_WALL_E
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_E
 EndPlot
 BeginPlot
 	x=8,y=6
+	BonusType=BONUS_EDGE_WALL_E
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_E
 EndPlot
 BeginPlot
 	x=8,y=7
+	BonusType=BONUS_EDGE_WALL_E
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_E
 EndPlot
 BeginPlot
 	x=8,y=8
+	BonusType=BONUS_EDGE_WALL_E
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_E
 EndPlot
 BeginPlot
 	x=8,y=9
@@ -1155,9 +1155,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=8,y=10
+	BonusType=BONUS_EDGE_WALL_N
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_N
 EndPlot
 BeginPlot
 	x=8,y=11
@@ -1257,15 +1257,15 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=9,y=10
+	BonusType=BONUS_EDGE_WALL_N
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_N
 EndPlot
 BeginPlot
 	x=9,y=11
+	BonusType=BONUS_EDGE_WALL_WT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_WT
 EndPlot
 BeginPlot
 	x=9,y=12
@@ -1280,9 +1280,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=9,y=14
+	BonusType=BONUS_EDGE_WALL_NSWT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_NSWT
 EndPlot
 BeginPlot
 	x=9,y=15
@@ -1292,9 +1292,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=9,y=16
+	BonusType=BONUS_EDGE_WALL_NE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_NE
 EndPlot
 BeginPlot
 	x=9,y=17
@@ -1321,10 +1321,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=10,y=3
-	BonusType=BONUS_CORN
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_E
 EndPlot
 BeginPlot
 	x=10,y=4
@@ -1420,14 +1418,11 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=11,y=3
-	BonusType=BONUS_SILK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_ET
 EndPlot
 BeginPlot
 	x=11,y=4
-	BonusType=BONUS_EDGE_WALL_T
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -1435,25 +1430,23 @@ BeginPlot
 	x=11,y=5
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	ImprovementType=IMPROVEMENT_EDGEWALL_E
 EndPlot
 BeginPlot
 	x=11,y=6
+	BonusType=BONUS_EDGE_WALL_E
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_E
 EndPlot
 BeginPlot
 	x=11,y=7
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	ImprovementType=IMPROVEMENT_EDGEWALL_E
 EndPlot
 BeginPlot
 	x=11,y=8
+	BonusType=BONUS_EDGE_WALL_E
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_E
 EndPlot
 BeginPlot
 	x=11,y=9
@@ -1482,9 +1475,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=11,y=14
+	BonusType=BONUS_EDGE_WALL_ESWT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_ESWT
 EndPlot
 BeginPlot
 	x=11,y=15
@@ -1494,9 +1487,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=11,y=16
+	BonusType=BONUS_EDGE_WALL_NST
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_NST
 EndPlot
 BeginPlot
 	x=11,y=17
@@ -1523,19 +1516,17 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=12,y=3
-	BonusType=BONUS_EDGE_WALL_T
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=12,y=4
-	BonusType=BONUS_EDGE_WALL_T
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=12,y=5
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_WT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -1547,7 +1538,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=12,y=7
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_WT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -1565,15 +1556,15 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=12,y=10
+	BonusType=BONUS_EDGE_WALL_NE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_NE
 EndPlot
 BeginPlot
 	x=12,y=11
+	BonusType=BONUS_EDGE_WALL_ET
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_ET
 EndPlot
 BeginPlot
 	x=12,y=12
@@ -1639,11 +1630,13 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=13,y=5
+	BonusType=BONUS_EDGE_WALL_U
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=13,y=6
+	BonusType=BONUS_EDGE_WALL_E
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -1664,9 +1657,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=13,y=10
+	BonusType=BONUS_EDGE_WALL_NT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_NT
 EndPlot
 BeginPlot
 	x=13,y=11
@@ -1687,9 +1680,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=13,y=14
+	BonusType=BONUS_EDGE_WALL_NESWT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_NESWT
 EndPlot
 BeginPlot
 	x=13,y=15
@@ -1699,9 +1692,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=13,y=16
+	BonusType=BONUS_EDGE_WALL_NWT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_NWT
 EndPlot
 BeginPlot
 	x=13,y=17
@@ -1716,9 +1709,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=14,y=1
+	BonusType=BONUS_EDGE_WALL_N
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_N
 EndPlot
 BeginPlot
 	x=14,y=2
@@ -1738,6 +1731,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=14,y=5
+	BonusType=BONUS_EDGE_WALL_N
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -1745,13 +1739,12 @@ BeginPlot
 	x=14,y=6
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	ImprovementType=IMPROVEMENT_EDGEWALL_SWT
 EndPlot
 BeginPlot
 	x=14,y=7
+	BonusType=BONUS_EDGE_WALL_NWT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_NWT
 EndPlot
 BeginPlot
 	x=14,y=8
@@ -1841,19 +1834,18 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=15,y=6
+	BonusType=BONUS_EDGE_WALL_EST
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_EST
 EndPlot
 BeginPlot
 	x=15,y=7
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	ImprovementType=IMPROVEMENT_EDGEWALL_NE
 EndPlot
 BeginPlot
 	x=15,y=8
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_ST
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -1864,9 +1856,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=15,y=10
+	BonusType=BONUS_EDGE_WALL_NWT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_NWT
 EndPlot
 BeginPlot
 	x=15,y=11
@@ -1896,9 +1888,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=15,y=16
+	BonusType=BONUS_EDGE_WALL_EST
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_EST
 EndPlot
 BeginPlot
 	x=15,y=17
@@ -1943,7 +1935,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=16,y=7
-	BonusType=BONUS_EDGE_WALL_T
+	BonusType=BONUS_EDGE_WALL_WT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -1965,9 +1957,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=16,y=11
+	BonusType=BONUS_EDGE_WALL_NWT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_NWT
 EndPlot
 BeginPlot
 	x=16,y=12
@@ -2076,9 +2068,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=17,y=12
+	BonusType=BONUS_EDGE_WALL_NWT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	ImprovementType=IMPROVEMENT_EDGEWALL_NWT
 EndPlot
 BeginPlot
 	x=17,y=13

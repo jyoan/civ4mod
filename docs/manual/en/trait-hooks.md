@@ -206,7 +206,7 @@ On the side that war is declared on (`bAggressor` false), if the land has no wal
 - **The outer edge:** walls also go on the outer edges (with other or unowned land and with water; not with peaks), with one in `iGateEdges` left open as a gate. 0: no walls on the outer edge.
 - **What walls do:** units of a team at war with the owner cannot cross an edge with a wall, neither to move nor to attack. Air units fly over. A diagonal move cannot slip past a corner of walls.
 - **How long they last:** while the war goes on. When the team is at war with no civilization (barbarians and minor civs not counted), all walls go away. Walls on a tile that changes owner go away too. They are saved.
-- Walls of visible tiles are drawn as lines on the edges. The civilizations at war with the owner get a message (`szMessageKey` replaces it).
+- Walls of visible tiles are drawn as lines on the edges. They can also be drawn as the Great Wall ([labyrinth-walls.md](labyrinth-walls.md)). The civilizations at war with the owner get a message (`szMessageKey` replaces it).
 - The random numbers use `getSorenRandNum`, so multiplayer stays in step.
 - The help is not written automatically; write it in the trait's `Help`.
 
