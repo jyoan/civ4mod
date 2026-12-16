@@ -2960,10 +2960,10 @@
 			<bGraphicalOnly>0</bGraphicalOnly>
 		</ImprovementInfo>
 		<ImprovementInfo>
-			<Type>IMPROVEMENT_TEST_WALL_N</Type>
-			<Description>TXT_KEY_IMPROVEMENT_TEST_WALL_N</Description>
-			<Civilopedia>TXT_KEY_CLAUDE_TEST_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_TEST_WALL</ArtDefineTag>
+			<Type>IMPROVEMENT_EDGE_WALL_N</Type>
+			<Description>TXT_KEY_IMPROVEMENT_EDGE_WALL_N</Description>
+			<Civilopedia>TXT_KEY_EDGE_WALL_PEDIA</Civilopedia>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_EDGE_WALL</ArtDefineTag>
 			<YieldChanges/>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>1</bHillsMakesValid>
@@ -3017,13 +3017,13 @@
 			<ImprovementUpgrade/>
 			<TechYieldChanges/>
 			<RouteYieldChanges/>
-			<bGraphicalOnly>0</bGraphicalOnly>
+			<bGraphicalOnly>1</bGraphicalOnly>
 		</ImprovementInfo>
 		<ImprovementInfo>
-			<Type>IMPROVEMENT_TEST_WALL_E</Type>
-			<Description>TXT_KEY_IMPROVEMENT_TEST_WALL_E</Description>
-			<Civilopedia>TXT_KEY_CLAUDE_TEST_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_TEST_WALL</ArtDefineTag>
+			<Type>IMPROVEMENT_EDGE_WALL_E</Type>
+			<Description>TXT_KEY_IMPROVEMENT_EDGE_WALL_E</Description>
+			<Civilopedia>TXT_KEY_EDGE_WALL_PEDIA</Civilopedia>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_EDGE_WALL</ArtDefineTag>
 			<YieldChanges/>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>1</bHillsMakesValid>
@@ -3077,13 +3077,13 @@
 			<ImprovementUpgrade/>
 			<TechYieldChanges/>
 			<RouteYieldChanges/>
-			<bGraphicalOnly>0</bGraphicalOnly>
+			<bGraphicalOnly>1</bGraphicalOnly>
 		</ImprovementInfo>
 		<ImprovementInfo>
-			<Type>IMPROVEMENT_TEST_WALL_S</Type>
-			<Description>TXT_KEY_IMPROVEMENT_TEST_WALL_S</Description>
-			<Civilopedia>TXT_KEY_CLAUDE_TEST_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_TEST_WALL</ArtDefineTag>
+			<Type>IMPROVEMENT_EDGE_WALL_S</Type>
+			<Description>TXT_KEY_IMPROVEMENT_EDGE_WALL_S</Description>
+			<Civilopedia>TXT_KEY_EDGE_WALL_PEDIA</Civilopedia>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_EDGE_WALL</ArtDefineTag>
 			<YieldChanges/>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>1</bHillsMakesValid>
@@ -3137,13 +3137,13 @@
 			<ImprovementUpgrade/>
 			<TechYieldChanges/>
 			<RouteYieldChanges/>
-			<bGraphicalOnly>0</bGraphicalOnly>
+			<bGraphicalOnly>1</bGraphicalOnly>
 		</ImprovementInfo>
 		<ImprovementInfo>
-			<Type>IMPROVEMENT_TEST_WALL_W</Type>
-			<Description>TXT_KEY_IMPROVEMENT_TEST_WALL_W</Description>
-			<Civilopedia>TXT_KEY_CLAUDE_TEST_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_TEST_WALL</ArtDefineTag>
+			<Type>IMPROVEMENT_EDGE_WALL_W</Type>
+			<Description>TXT_KEY_IMPROVEMENT_EDGE_WALL_W</Description>
+			<Civilopedia>TXT_KEY_EDGE_WALL_PEDIA</Civilopedia>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_EDGE_WALL</ArtDefineTag>
 			<YieldChanges/>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>1</bHillsMakesValid>
@@ -3197,13 +3197,13 @@
 			<ImprovementUpgrade/>
 			<TechYieldChanges/>
 			<RouteYieldChanges/>
-			<bGraphicalOnly>0</bGraphicalOnly>
+			<bGraphicalOnly>1</bGraphicalOnly>
 		</ImprovementInfo>
 		<ImprovementInfo>
-			<Type>IMPROVEMENT_TEST_WALL_NE</Type>
-			<Description>TXT_KEY_IMPROVEMENT_TEST_WALL_NE</Description>
-			<Civilopedia>TXT_KEY_CLAUDE_TEST_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_TEST_WALL</ArtDefineTag>
+			<Type>IMPROVEMENT_EDGE_WALL_NE</Type>
+			<Description>TXT_KEY_IMPROVEMENT_EDGE_WALL_NE</Description>
+			<Civilopedia>TXT_KEY_EDGE_WALL_PEDIA</Civilopedia>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_EDGE_WALL</ArtDefineTag>
 			<YieldChanges/>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>1</bHillsMakesValid>
@@ -3257,13 +3257,13 @@
 			<ImprovementUpgrade/>
 			<TechYieldChanges/>
 			<RouteYieldChanges/>
-			<bGraphicalOnly>0</bGraphicalOnly>
+			<bGraphicalOnly>1</bGraphicalOnly>
 		</ImprovementInfo>
 		<ImprovementInfo>
-			<Type>IMPROVEMENT_TEST_WALL_NS</Type>
-			<Description>TXT_KEY_IMPROVEMENT_TEST_WALL_NS</Description>
-			<Civilopedia>TXT_KEY_CLAUDE_TEST_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_TEST_WALL</ArtDefineTag>
+			<Type>IMPROVEMENT_EDGE_WALL_NS</Type>
+			<Description>TXT_KEY_IMPROVEMENT_EDGE_WALL_NS</Description>
+			<Civilopedia>TXT_KEY_EDGE_WALL_PEDIA</Civilopedia>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_EDGE_WALL</ArtDefineTag>
 			<YieldChanges/>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>1</bHillsMakesValid>
@@ -3317,13 +3317,13 @@
 			<ImprovementUpgrade/>
 			<TechYieldChanges/>
 			<RouteYieldChanges/>
-			<bGraphicalOnly>0</bGraphicalOnly>
+			<bGraphicalOnly>1</bGraphicalOnly>
 		</ImprovementInfo>
 		<ImprovementInfo>
-			<Type>IMPROVEMENT_TEST_WALL_NW</Type>
-			<Description>TXT_KEY_IMPROVEMENT_TEST_WALL_NW</Description>
-			<Civilopedia>TXT_KEY_CLAUDE_TEST_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_TEST_WALL</ArtDefineTag>
+			<Type>IMPROVEMENT_EDGE_WALL_NW</Type>
+			<Description>TXT_KEY_IMPROVEMENT_EDGE_WALL_NW</Description>
+			<Civilopedia>TXT_KEY_EDGE_WALL_PEDIA</Civilopedia>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_EDGE_WALL</ArtDefineTag>
 			<YieldChanges/>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>1</bHillsMakesValid>
@@ -3377,13 +3377,13 @@
 			<ImprovementUpgrade/>
 			<TechYieldChanges/>
 			<RouteYieldChanges/>
-			<bGraphicalOnly>0</bGraphicalOnly>
+			<bGraphicalOnly>1</bGraphicalOnly>
 		</ImprovementInfo>
 		<ImprovementInfo>
-			<Type>IMPROVEMENT_TEST_WALL_ES</Type>
-			<Description>TXT_KEY_IMPROVEMENT_TEST_WALL_ES</Description>
-			<Civilopedia>TXT_KEY_CLAUDE_TEST_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_TEST_WALL</ArtDefineTag>
+			<Type>IMPROVEMENT_EDGE_WALL_ES</Type>
+			<Description>TXT_KEY_IMPROVEMENT_EDGE_WALL_ES</Description>
+			<Civilopedia>TXT_KEY_EDGE_WALL_PEDIA</Civilopedia>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_EDGE_WALL</ArtDefineTag>
 			<YieldChanges/>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>1</bHillsMakesValid>
@@ -3437,13 +3437,13 @@
 			<ImprovementUpgrade/>
 			<TechYieldChanges/>
 			<RouteYieldChanges/>
-			<bGraphicalOnly>0</bGraphicalOnly>
+			<bGraphicalOnly>1</bGraphicalOnly>
 		</ImprovementInfo>
 		<ImprovementInfo>
-			<Type>IMPROVEMENT_TEST_WALL_EW</Type>
-			<Description>TXT_KEY_IMPROVEMENT_TEST_WALL_EW</Description>
-			<Civilopedia>TXT_KEY_CLAUDE_TEST_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_TEST_WALL</ArtDefineTag>
+			<Type>IMPROVEMENT_EDGE_WALL_EW</Type>
+			<Description>TXT_KEY_IMPROVEMENT_EDGE_WALL_EW</Description>
+			<Civilopedia>TXT_KEY_EDGE_WALL_PEDIA</Civilopedia>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_EDGE_WALL</ArtDefineTag>
 			<YieldChanges/>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>1</bHillsMakesValid>
@@ -3497,13 +3497,13 @@
 			<ImprovementUpgrade/>
 			<TechYieldChanges/>
 			<RouteYieldChanges/>
-			<bGraphicalOnly>0</bGraphicalOnly>
+			<bGraphicalOnly>1</bGraphicalOnly>
 		</ImprovementInfo>
 		<ImprovementInfo>
-			<Type>IMPROVEMENT_TEST_WALL_SW</Type>
-			<Description>TXT_KEY_IMPROVEMENT_TEST_WALL_SW</Description>
-			<Civilopedia>TXT_KEY_CLAUDE_TEST_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_TEST_WALL</ArtDefineTag>
+			<Type>IMPROVEMENT_EDGE_WALL_SW</Type>
+			<Description>TXT_KEY_IMPROVEMENT_EDGE_WALL_SW</Description>
+			<Civilopedia>TXT_KEY_EDGE_WALL_PEDIA</Civilopedia>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_EDGE_WALL</ArtDefineTag>
 			<YieldChanges/>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>1</bHillsMakesValid>
@@ -3557,13 +3557,13 @@
 			<ImprovementUpgrade/>
 			<TechYieldChanges/>
 			<RouteYieldChanges/>
-			<bGraphicalOnly>0</bGraphicalOnly>
+			<bGraphicalOnly>1</bGraphicalOnly>
 		</ImprovementInfo>
 		<ImprovementInfo>
-			<Type>IMPROVEMENT_TEST_WALL_NES</Type>
-			<Description>TXT_KEY_IMPROVEMENT_TEST_WALL_NES</Description>
-			<Civilopedia>TXT_KEY_CLAUDE_TEST_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_TEST_WALL</ArtDefineTag>
+			<Type>IMPROVEMENT_EDGE_WALL_NES</Type>
+			<Description>TXT_KEY_IMPROVEMENT_EDGE_WALL_NES</Description>
+			<Civilopedia>TXT_KEY_EDGE_WALL_PEDIA</Civilopedia>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_EDGE_WALL</ArtDefineTag>
 			<YieldChanges/>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>1</bHillsMakesValid>
@@ -3617,13 +3617,13 @@
 			<ImprovementUpgrade/>
 			<TechYieldChanges/>
 			<RouteYieldChanges/>
-			<bGraphicalOnly>0</bGraphicalOnly>
+			<bGraphicalOnly>1</bGraphicalOnly>
 		</ImprovementInfo>
 		<ImprovementInfo>
-			<Type>IMPROVEMENT_TEST_WALL_NEW</Type>
-			<Description>TXT_KEY_IMPROVEMENT_TEST_WALL_NEW</Description>
-			<Civilopedia>TXT_KEY_CLAUDE_TEST_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_TEST_WALL</ArtDefineTag>
+			<Type>IMPROVEMENT_EDGE_WALL_NEW</Type>
+			<Description>TXT_KEY_IMPROVEMENT_EDGE_WALL_NEW</Description>
+			<Civilopedia>TXT_KEY_EDGE_WALL_PEDIA</Civilopedia>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_EDGE_WALL</ArtDefineTag>
 			<YieldChanges/>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>1</bHillsMakesValid>
@@ -3677,13 +3677,13 @@
 			<ImprovementUpgrade/>
 			<TechYieldChanges/>
 			<RouteYieldChanges/>
-			<bGraphicalOnly>0</bGraphicalOnly>
+			<bGraphicalOnly>1</bGraphicalOnly>
 		</ImprovementInfo>
 		<ImprovementInfo>
-			<Type>IMPROVEMENT_TEST_WALL_NSW</Type>
-			<Description>TXT_KEY_IMPROVEMENT_TEST_WALL_NSW</Description>
-			<Civilopedia>TXT_KEY_CLAUDE_TEST_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_TEST_WALL</ArtDefineTag>
+			<Type>IMPROVEMENT_EDGE_WALL_NSW</Type>
+			<Description>TXT_KEY_IMPROVEMENT_EDGE_WALL_NSW</Description>
+			<Civilopedia>TXT_KEY_EDGE_WALL_PEDIA</Civilopedia>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_EDGE_WALL</ArtDefineTag>
 			<YieldChanges/>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>1</bHillsMakesValid>
@@ -3737,13 +3737,13 @@
 			<ImprovementUpgrade/>
 			<TechYieldChanges/>
 			<RouteYieldChanges/>
-			<bGraphicalOnly>0</bGraphicalOnly>
+			<bGraphicalOnly>1</bGraphicalOnly>
 		</ImprovementInfo>
 		<ImprovementInfo>
-			<Type>IMPROVEMENT_TEST_WALL_ESW</Type>
-			<Description>TXT_KEY_IMPROVEMENT_TEST_WALL_ESW</Description>
-			<Civilopedia>TXT_KEY_CLAUDE_TEST_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_TEST_WALL</ArtDefineTag>
+			<Type>IMPROVEMENT_EDGE_WALL_ESW</Type>
+			<Description>TXT_KEY_IMPROVEMENT_EDGE_WALL_ESW</Description>
+			<Civilopedia>TXT_KEY_EDGE_WALL_PEDIA</Civilopedia>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_EDGE_WALL</ArtDefineTag>
 			<YieldChanges/>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>1</bHillsMakesValid>
@@ -3797,13 +3797,13 @@
 			<ImprovementUpgrade/>
 			<TechYieldChanges/>
 			<RouteYieldChanges/>
-			<bGraphicalOnly>0</bGraphicalOnly>
+			<bGraphicalOnly>1</bGraphicalOnly>
 		</ImprovementInfo>
 		<ImprovementInfo>
-			<Type>IMPROVEMENT_TEST_WALL_NESW</Type>
-			<Description>TXT_KEY_IMPROVEMENT_TEST_WALL_NESW</Description>
-			<Civilopedia>TXT_KEY_CLAUDE_TEST_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_TEST_WALL</ArtDefineTag>
+			<Type>IMPROVEMENT_EDGE_WALL_NESW</Type>
+			<Description>TXT_KEY_IMPROVEMENT_EDGE_WALL_NESW</Description>
+			<Civilopedia>TXT_KEY_EDGE_WALL_PEDIA</Civilopedia>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_EDGE_WALL</ArtDefineTag>
 			<YieldChanges/>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>1</bHillsMakesValid>
@@ -3857,7 +3857,7 @@
 			<ImprovementUpgrade/>
 			<TechYieldChanges/>
 			<RouteYieldChanges/>
-			<bGraphicalOnly>0</bGraphicalOnly>
+			<bGraphicalOnly>1</bGraphicalOnly>
 		</ImprovementInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</ImprovementInfos>

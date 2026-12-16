@@ -18705,7 +18705,12 @@ void CvGameTextMgr::assignFontIds(int iFirstSymbolCode, int iPadAmount)
 	{
 		int bonusID = bonusBaseID + GC.getBonusInfo((BonusTypes) i).getArtInfo()->getFontButtonIndex();
 		GC.getBonusInfo((BonusTypes) i).setChar(bonusID);
-		++iCurSymbolID;
+		// A bonus only for the picture (bGraphicalOnly: the walls of the labyrinths) has no icon of its own in the font, and
+		// leaves the symbols after the bonuses where they are (added by this mod)
+		if (!GC.getBonusInfo((BonusTypes) i).isGraphicalOnly())
+		{
+			++iCurSymbolID;
+		}
 	}
 
 	do 

@@ -10,7 +10,11 @@
 // The walls of a plot go when the plot changes owner (CvPlot::setOwner), all the walls of a player when its team is at peace
 // with every civilization (CvTeam::setAtWar).
 // CvPlayer::makeLabyrinth builds the walls (CvHookUtils.raiseLabyrinth calls it when a war is declared on the player). The
-// game draws them as lines on the edges of the plots (CvGame::updateColoredPlots).
+// game draws them with the walls of the Great Wall: a plot with walls shows the bonus BONUS_EDGE_WALL_<edges> beside its
+// improvement, or the improvement IMPROVEMENT_EDGE_WALL_<edges> in its place when it shows a bonus (both only for the picture,
+// bGraphicalOnly; CvPlot::getVisibleEdgeWallBonus). The bonus is one model of the whole combination in the middle of the plot
+// (tools\make_edge_wall_nif.py), the improvement is laid out by the plot L-system (tools\make_wall_lsystem.py): blocks on
+// the edges and towers on the corners.
 
 #include "CvGameCoreDLL.h"
 #include "CvGlobals.h"
@@ -47,7 +51,7 @@ void CvPlot::setLabyrinthWall(CardinalDirectionTypes eEdge, bool bNewValue)
 		{
 			m_iLabyrinthWalls = (short)(m_iLabyrinthWalls & ~(1 << eEdge));
 		}
-		gDLL->getInterfaceIFace()->setDirty(ColoredPlots_DIRTY_BIT, true);
+		setLayoutDirty(true);
 	}
 }
 
@@ -57,8 +61,99 @@ void CvPlot::clearLabyrinthWalls()
 	if (m_iLabyrinthWalls != 0)
 	{
 		m_iLabyrinthWalls = 0;
-		gDLL->getInterfaceIFace()->setDirty(ColoredPlots_DIRTY_BIT, true);
+		setLayoutDirty(true);
 	}
+}
+
+
+// The infos <szPrefix><edges> for each combination of edges in aiInfos (1 << NUM_CARDINALDIRECTION_TYPES of them, by the bits of
+// CvPlot::m_iLabyrinthWalls), the edges in the order north, east, south, west (_N, _NE, _NESW). -1 for none and for a combination
+// the XML does not have
+static void findEdgeWallInfos(const char* szPrefix, int* aiInfos)
+{
+	static const char* const aszEdge[NUM_CARDINALDIRECTION_TYPES] = { "N", "E", "S", "W" };
+	CvString szType;
+	int iMask;
+	int iEdge;
+
+	aiInfos[0] = -1;
+	for (iMask = 1; iMask < (1 << NUM_CARDINALDIRECTION_TYPES); iMask++)
+	{
+		szType = szPrefix;
+		for (iEdge = 0; iEdge < NUM_CARDINALDIRECTION_TYPES; iEdge++)
+		{
+			if ((iMask & (1 << iEdge)) != 0)
+			{
+				szType += aszEdge[iEdge];
+			}
+		}
+		aiInfos[iMask] = GC.getInfoTypeForString(szType.c_str(), true);
+	}
+}
+
+
+// The improvement IMPROVEMENT_EDGE_WALL_<edges> and the bonus BONUS_EDGE_WALL_<edges> that draw the walls of the plot (only for
+// the picture, bGraphicalOnly). NO_IMPROVEMENT and NO_BONUS when the plot has no walls or the XML has no such infos. Looked up at
+// the first call after the infos are loaded; the index of an info does not change while the game runs
+ImprovementTypes CvPlot::getEdgeWallImprovement() const
+{
+	static int s_aiWall[1 << NUM_CARDINALDIRECTION_TYPES];
+	static bool s_bLoaded = false;
+
+	if (!s_bLoaded)
+	{
+		findEdgeWallInfos("IMPROVEMENT_EDGE_WALL_", s_aiWall);
+		s_bLoaded = true;
+	}
+
+	return (ImprovementTypes)s_aiWall[m_iLabyrinthWalls & ((1 << NUM_CARDINALDIRECTION_TYPES) - 1)];
+}
+
+
+BonusTypes CvPlot::getEdgeWallBonus() const
+{
+	static int s_aiWall[1 << NUM_CARDINALDIRECTION_TYPES];
+	static bool s_bLoaded = false;
+
+	if (!s_bLoaded)
+	{
+		findEdgeWallInfos("BONUS_EDGE_WALL_", s_aiWall);
+		s_bLoaded = true;
+	}
+
+	return (BonusTypes)s_aiWall[m_iLabyrinthWalls & ((1 << NUM_CARDINALDIRECTION_TYPES) - 1)];
+}
+
+
+// The walls in the picture of the active team. The plot builder of the game lays out one improvement and one bonus on a plot.
+// On a plot where the active team sees no bonus, the walls are the bonus of the picture (CvPlot::getVisibleBonusState), so that
+// the improvement still shows beside them; the plot L-system takes them for no bonus in the layout of the improvement
+// (tools\make_plot_lsystem.ps1). Where it sees a bonus, they take the place of the improvement in the picture
+// (CvPlot::getVisibleImprovementState): a bonus with no improvement shows with them, the improvement of an improved bonus does
+// not. The plots the active team has not seen show no walls
+BonusTypes CvPlot::getVisibleEdgeWallBonus() const
+{
+	TeamTypes eActiveTeam = GC.getGameINLINE().getActiveTeam();
+
+	if (m_iLabyrinthWalls == 0 || eActiveTeam == NO_TEAM || !isRevealed(eActiveTeam, true) || getActiveVisibleBonusType() != NO_BONUS)
+	{
+		return NO_BONUS;
+	}
+
+	return getEdgeWallBonus();
+}
+
+
+ImprovementTypes CvPlot::getVisibleEdgeWallImprovement() const
+{
+	TeamTypes eActiveTeam = GC.getGameINLINE().getActiveTeam();
+
+	if (m_iLabyrinthWalls == 0 || eActiveTeam == NO_TEAM || !isRevealed(eActiveTeam, true) || getVisibleEdgeWallBonus() != NO_BONUS)
+	{
+		return NO_IMPROVEMENT;
+	}
+
+	return getEdgeWallImprovement();
 }
 
 
@@ -401,59 +496,6 @@ void CvPlayer::clearLabyrinth()
 		if (pPlot->getLabyrinthWalls() != 0 && pPlot->getOwnerINLINE() == getID())
 		{
 			pPlot->clearLabyrinthWalls();
-		}
-	}
-}
-
-
-// The walls on the plots the active team has seen, as lines on the edges. The game draws a line on the south edge
-// (PLOT_STYLE_RIVER_SOUTH) or on the east edge (PLOT_STYLE_RIVER_EAST) of a plot: a north or west edge is that of the plot
-// beside, drawn once for a wall kept on both plots
-void CvGame::addLabyrinthColoredPlots()
-{
-	CvMap& kMap = GC.getMapINLINE();
-	TeamTypes eActiveTeam = getActiveTeam();
-	NiColorA kColor(1.0f, 0.55f, 0.1f, 1.0f);
-	CvPlot* pPlot;
-	CvPlot* pOtherPlot;
-	int iI;
-
-	if (eActiveTeam == NO_TEAM)
-	{
-		return;
-	}
-
-	for (iI = 0; iI < kMap.numPlotsINLINE(); iI++)
-	{
-		pPlot = kMap.plotByIndexINLINE(iI);
-		if (pPlot->getLabyrinthWalls() == 0 || !pPlot->isRevealed(eActiveTeam, false))
-		{
-			continue;
-		}
-
-		if (pPlot->isLabyrinthWall(CARDINALDIRECTION_SOUTH))
-		{
-			gDLL->getEngineIFace()->addColoredPlot(pPlot->getX_INLINE(), pPlot->getY_INLINE(), kColor, PLOT_STYLE_RIVER_SOUTH, PLOT_LANDSCAPE_LAYER_BASE);
-		}
-		if (pPlot->isLabyrinthWall(CARDINALDIRECTION_EAST))
-		{
-			gDLL->getEngineIFace()->addColoredPlot(pPlot->getX_INLINE(), pPlot->getY_INLINE(), kColor, PLOT_STYLE_RIVER_EAST, PLOT_LANDSCAPE_LAYER_BASE);
-		}
-		if (pPlot->isLabyrinthWall(CARDINALDIRECTION_NORTH))
-		{
-			pOtherPlot = plotCardinalDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), CARDINALDIRECTION_NORTH);
-			if (pOtherPlot != NULL && !pOtherPlot->isLabyrinthWall(CARDINALDIRECTION_SOUTH))
-			{
-				gDLL->getEngineIFace()->addColoredPlot(pOtherPlot->getX_INLINE(), pOtherPlot->getY_INLINE(), kColor, PLOT_STYLE_RIVER_SOUTH, PLOT_LANDSCAPE_LAYER_BASE);
-			}
-		}
-		if (pPlot->isLabyrinthWall(CARDINALDIRECTION_WEST))
-		{
-			pOtherPlot = plotCardinalDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), CARDINALDIRECTION_WEST);
-			if (pOtherPlot != NULL && !pOtherPlot->isLabyrinthWall(CARDINALDIRECTION_EAST))
-			{
-				gDLL->getEngineIFace()->addColoredPlot(pOtherPlot->getX_INLINE(), pOtherPlot->getY_INLINE(), kColor, PLOT_STYLE_RIVER_EAST, PLOT_LANDSCAPE_LAYER_BASE);
-			}
 		}
 	}
 }

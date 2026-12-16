@@ -308,7 +308,14 @@
   - 斜めの移動は、角に接する 4 辺のどれかにそのユニットを止める壁があり、角を回る 2 歩の経路（縦→横・横→縦）がどちらも通れない（壁があるか、間のタイルが山岳か、陸どうしの移動で間が水）ときに止める。壁の線を角ですり抜けられない。角に壁がなければ BtS のとおり。
 - 壁の寿命: 戦争が続く間は保つ（別の国から宣戦されても作り直さない）。チームが文明（蛮族・小文明を除く）のどこともと交戦していなくなったら、その持ち主の壁をすべて消す（`CvTeam::setAtWar`）。タイルの持ち主が変わったら、そのタイルの壁を消す（`CvPlot::setOwner`。隣の自国のタイルが持つ、そのタイルへの辺の壁は残る）。
 - データ: `CvPlot::m_iLabyrinthWalls`（4 辺のビット、セーブに保存、`CvPlot` の `uiFlag=3`）。内側の壁は両側のタイル、外周の壁は自国側のタイルだけが持つ。
-- 表示: 見えている（探索済みの）タイルの壁を、辺の線として描く（`CvGame::updateColoredPlots`。ワールドビルダーで川を引くときの辺の印 `PLOT_STYLE_RIVER_SOUTH`・`PLOT_STYLE_RIVER_EAST`。タイルの南と東の辺にしか描けないので、北と西の辺は隣のタイルに描く）。
+- 表示: 万里の長城のブロックと塔で描く（2026-12-15）。タイルの地面の飾り（プロットビルダー）は施設 1 つと資源 1 つを置くので、壁はその空いているほうに入れる（見た目だけで、実際の施設・資源・産出は変わらない）:
+  - 見えている（探索済みの）タイルで、そのチームに見えている資源がなければ、壁は**資源**として描く（`BONUS_EDGE_WALL_<辺>`、`CvPlot::getVisibleBonusState`）。農場・小屋・鉱山などの施設の絵はそのまま出る。まだ見えていない資源（技術が足りない鉄など）は資源なしと同じ
+  - 資源が見えていれば、壁は**施設の代わり**に描く（`IMPROVEMENT_EDGE_WALL_<辺>`、`CvPlot::getVisibleImprovementState`）。改良していない資源は壁と一緒に出る。改良済みの資源（小麦の農場、羊の牧草地など）は、施設の絵だけが壁に替わる（資源は出る。壁が消えたら戻る）。ゲームが 1 タイルに描くのは施設 1 つと資源 1 つなので、資源の絵と吹き出しを残すほうを選んだ（2026-12-16、ユーザーの判断）
+  - どちらにするかは `CvPlot::getVisibleEdgeWallBonus`・`getVisibleEdgeWallImprovement`（`CvLabyrinth.cpp`）。辺の組み合わせ（`_N`・`_NE`・`_NESW` など 15 通り。北・東・南・西の順）は `getEdgeWallBonus`・`getEdgeWallImprovement`。壁が増減したら `setLayoutDirty(true)` で描き直す
+  - 資源 15 個・施設 15 個とも `bGraphicalOnly`（ペディアに出ない）。資源はマップに置かれない（`iPlacementOrder` -1、置ける地形なし）。フォントのアイコンを持たず、`CvGameTextMgr::assignFontIds` は数えない（数えると資源の後ろの記号のアイコンがずれる）。アートは資源が組み合わせごとの `ART_DEF_BONUS_EDGE_WALL_<辺>`（下）、施設が `ART_DEF_IMPROVEMENT_EDGE_WALL`（塔。L システムが何も置けなかったときにタイルの中央に出る）。テキストは施設の `TXT_KEY_IMPROVEMENT_EDGE_WALL_<辺>` を資源も使う。ペディアの本文 `TXT_KEY_EDGE_WALL_PEDIA`
+  - 絵は辺ごとにブロック（`Great_Wall_1Unit.nif`）5 個、辺の両端（タイルの角）に塔（`Great_Wall_Tower.nif`）。角の塔はどのタイルから置いても同じ位置なので、隣のタイルと重なって曲がり角・T 字・十字もつながる。内側の壁は両側のタイルが持つので同じ絵が重なる（見た目は変わらない）。資源は部品を並べた 1 つのモデル `Art/Structures/Buildings/Great_Wall/EdgeWall_<辺>.nif`（`tools\make_edge_wall_nif.py` が書く。ゲームが資源のモデルとしてタイルの中央に置く）、施設は L システムが部品を置く（`tools\plot_lsystem_edge_walls.xml`。`tools\make_wall_lsystem.py` が書く。`docs/build-env.md` の「施設の地面の飾り」）
+  - 壁の見た目だけを見るシナリオ `Claude_Test_Walls`（`tools\make_wall_test_map.py`。施設・資源を直接置く）。長城そのものを建てる作業と効果は未作成
+  - 以前の橙の線（`CvGame::addLabyrinthColoredPlots`）はやめた。
 - メッセージ: 本人と、交戦中の文明のプレイヤーに `TXT_KEY_MISC_LABYRINTH_RAISED`（`%s1` 文明の名前。引数 `szMessageKey` で替えられる）。
 - 説明文は自動で出ないので、志向の `Help` に手で書く。
 - 検証: 志向 `TRAIT_TEST_LABYRINTH`、シナリオ `Claude_Test_Labyrinth`（`tools\make_labyrinth_test_map.py`）。

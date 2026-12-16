@@ -1,8 +1,10 @@
 # Writes PublicMaps\Claude_Test_Walls.CivBeyondSwordWBSave: a test scenario for the walls on the edges of the plots
-# (tools\make_wall_lsystem.py, the test improvements IMPROVEMENT_TEST_WALL_<edges>). Grassland without forests, the whole
+# (tools\make_wall_lsystem.py, the improvements IMPROVEMENT_EDGE_WALL_<edges>). Grassland without forests, the whole
 # map revealed: each of the 15 combinations alone, walls of several plots that meet at a corner (an enclosure, a turn, a
 # T junction, a crossing, stairs), rows on flat land, on hills next to flat land, and on bonuses (corn and silk turn the
-# layout of the plot). No two plots put a wall on the same edge. build.bat copies PublicMaps into the mod folder; start it
+# layout of the plot). In the bottom row the walls are the bonuses BONUS_EDGE_WALL_<edges> beside an improvement (farm,
+# cottage, mine, windmill, fort, none), as the labyrinth shows them on a plot without a bonus, and a north edge of the bonus
+# next to one of the improvement. No two plots put a wall on the same edge. build.bat copies PublicMaps into the mod folder; start it
 # with Single Player > Play a Scenario.
 #   python -I tools\make_wall_test_map.py
 # ASCII and CRLF, like the WorldBuilder saves of the game.
@@ -11,7 +13,8 @@ import os
 
 WIDTH = 20
 HEIGHT = 18
-PREFIX = 'IMPROVEMENT_TEST_WALL_'
+PREFIX = 'IMPROVEMENT_EDGE_WALL_'
+BONUS_PREFIX = 'BONUS_EDGE_WALL_'
 COMBINATIONS = ['N', 'E', 'S', 'W', 'NE', 'NS', 'NW', 'ES', 'EW', 'SW', 'NES', 'NEW', 'NSW', 'ESW', 'NESW']
 PLOT_LAND = 2
 PLOT_HILLS = 1
@@ -47,6 +50,14 @@ WALLS += [(14, 6, 'SW', H, None), (15, 6, 'ES', L, None), (14, 7, 'NW', L, None)
 WALLS += [(1 + 2 * i, 3, 'NESW', L, bonus) for i, bonus in enumerate(['BONUS_CORN', 'BONUS_SILK', 'BONUS_WHEAT', 'BONUS_PIG'])]
 # east edges on corn and silk next to each other
 WALLS += [(10, 3, 'E', L, 'BONUS_CORN'), (11, 3, 'E', L, 'BONUS_SILK')]
+# y 1: the north edge of plain grassland, next to the north edge of a farm drawn by the bonus below
+WALLS += [(14, 1, 'N', L, None)]
+
+# (x, y, edges, plot type, improvement): the walls as the bonus of the plot, beside its improvement
+WALL_BONUSES = [(1 + 2 * i, 1, 'NESW', plot, improvement) for i, (plot, improvement) in enumerate([
+	(L, 'IMPROVEMENT_FARM'), (L, 'IMPROVEMENT_COTTAGE'), (H, 'IMPROVEMENT_MINE'), (H, 'IMPROVEMENT_WINDMILL'),
+	(L, 'IMPROVEMENT_FORT'), (L, None)])]
+WALL_BONUSES += [(13, 1, 'N', L, 'IMPROVEMENT_FARM')]
 
 
 def build_plots():
@@ -59,9 +70,14 @@ def build_plots():
 		plots[(x, y)]['improvement'] = PREFIX + edges
 		plots[(x, y)]['plot'] = plot
 		plots[(x, y)]['bonus'] = bonus
+	for x, y, edges, plot, improvement in WALL_BONUSES:
+		assert plots[(x, y)]['improvement'] is None and plots[(x, y)]['bonus'] is None, (x, y)
+		plots[(x, y)]['improvement'] = improvement
+		plots[(x, y)]['plot'] = plot
+		plots[(x, y)]['bonus'] = BONUS_PREFIX + edges
 	# No edge twice: the east edge of a plot is the west edge of the next one, its north edge the south edge of the next
 	edges = {}
-	for x, y, walls, plot, bonus in WALLS:
+	for x, y, walls, plot, other in WALLS + WALL_BONUSES:
 		for e in walls:
 			key = {'N': (x, y, 'h'), 'S': (x, y - 1, 'h'), 'E': (x, y, 'v'), 'W': (x - 1, y, 'v')}[e]
 			assert key not in edges, (x, y, e, edges.get(key))

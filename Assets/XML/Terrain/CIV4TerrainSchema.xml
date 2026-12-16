@@ -315,6 +315,7 @@
 		<element type="iHealChangeEnemy" minOccurs="0"/>
 		<element type="iDiscoverRandModifier" minOccurs="0"/>
 		<element type="Wander" minOccurs="0"/>
+		<element type="bGraphicalOnly" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="BonusInfos" content="eltOnly">
 		<element type="BonusInfo" maxOccurs="*"/>

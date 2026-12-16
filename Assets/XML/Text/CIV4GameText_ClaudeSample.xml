@@ -3384,4 +3384,148 @@
 		<Spanish>[SPACE][SPACE][ICON_BULLET]Number of resources: %d1%F2</Spanish>
 		<Japanese>[SPACE][SPACE][ICON_BULLET]&#36039;&#28304;&#12398;&#20491;&#25968;: %F2%d1</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_N</Tag>
+		<English>Wall (North)</English>
+		<French>Wall (North)</French>
+		<German>Wall (North)</German>
+		<Italian>Wall (North)</Italian>
+		<Spanish>Wall (North)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_E</Tag>
+		<English>Wall (East)</English>
+		<French>Wall (East)</French>
+		<German>Wall (East)</German>
+		<Italian>Wall (East)</Italian>
+		<Spanish>Wall (East)</Spanish>
+		<Japanese>&#22721;&#65288;&#26481;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_S</Tag>
+		<English>Wall (South)</English>
+		<French>Wall (South)</French>
+		<German>Wall (South)</German>
+		<Italian>Wall (South)</Italian>
+		<Spanish>Wall (South)</Spanish>
+		<Japanese>&#22721;&#65288;&#21335;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_W</Tag>
+		<English>Wall (West)</English>
+		<French>Wall (West)</French>
+		<German>Wall (West)</German>
+		<Italian>Wall (West)</Italian>
+		<Spanish>Wall (West)</Spanish>
+		<Japanese>&#22721;&#65288;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_NE</Tag>
+		<English>Wall (North, East)</English>
+		<French>Wall (North, East)</French>
+		<German>Wall (North, East)</German>
+		<Italian>Wall (North, East)</Italian>
+		<Spanish>Wall (North, East)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_NS</Tag>
+		<English>Wall (North, South)</English>
+		<French>Wall (North, South)</French>
+		<German>Wall (North, South)</German>
+		<Italian>Wall (North, South)</Italian>
+		<Spanish>Wall (North, South)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#21335;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_NW</Tag>
+		<English>Wall (North, West)</English>
+		<French>Wall (North, West)</French>
+		<German>Wall (North, West)</German>
+		<Italian>Wall (North, West)</Italian>
+		<Spanish>Wall (North, West)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_ES</Tag>
+		<English>Wall (East, South)</English>
+		<French>Wall (East, South)</French>
+		<German>Wall (East, South)</German>
+		<Italian>Wall (East, South)</Italian>
+		<Spanish>Wall (East, South)</Spanish>
+		<Japanese>&#22721;&#65288;&#26481;&#12539;&#21335;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_EW</Tag>
+		<English>Wall (East, West)</English>
+		<French>Wall (East, West)</French>
+		<German>Wall (East, West)</German>
+		<Italian>Wall (East, West)</Italian>
+		<Spanish>Wall (East, West)</Spanish>
+		<Japanese>&#22721;&#65288;&#26481;&#12539;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_SW</Tag>
+		<English>Wall (South, West)</English>
+		<French>Wall (South, West)</French>
+		<German>Wall (South, West)</German>
+		<Italian>Wall (South, West)</Italian>
+		<Spanish>Wall (South, West)</Spanish>
+		<Japanese>&#22721;&#65288;&#21335;&#12539;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_NES</Tag>
+		<English>Wall (North, East, South)</English>
+		<French>Wall (North, East, South)</French>
+		<German>Wall (North, East, South)</German>
+		<Italian>Wall (North, East, South)</Italian>
+		<Spanish>Wall (North, East, South)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#12539;&#21335;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_NEW</Tag>
+		<English>Wall (North, East, West)</English>
+		<French>Wall (North, East, West)</French>
+		<German>Wall (North, East, West)</German>
+		<Italian>Wall (North, East, West)</Italian>
+		<Spanish>Wall (North, East, West)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#12539;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_NSW</Tag>
+		<English>Wall (North, South, West)</English>
+		<French>Wall (North, South, West)</French>
+		<German>Wall (North, South, West)</German>
+		<Italian>Wall (North, South, West)</Italian>
+		<Spanish>Wall (North, South, West)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#21335;&#12539;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_ESW</Tag>
+		<English>Wall (East, South, West)</English>
+		<French>Wall (East, South, West)</French>
+		<German>Wall (East, South, West)</German>
+		<Italian>Wall (East, South, West)</Italian>
+		<Spanish>Wall (East, South, West)</Spanish>
+		<Japanese>&#22721;&#65288;&#26481;&#12539;&#21335;&#12539;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_NESW</Tag>
+		<English>Wall (North, East, South, West)</English>
+		<French>Wall (North, East, South, West)</French>
+		<German>Wall (North, East, South, West)</German>
+		<Italian>Wall (North, East, South, West)</Italian>
+		<Spanish>Wall (North, East, South, West)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#12539;&#21335;&#12539;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EDGE_WALL_PEDIA</Tag>
+		<English>The walls of a labyrinth on the edges of the plot. Only for the picture.</English>
+		<French>The walls of a labyrinth on the edges of the plot. Only for the picture.</French>
+		<German>The walls of a labyrinth on the edges of the plot. Only for the picture.</German>
+		<Italian>The walls of a labyrinth on the edges of the plot. Only for the picture.</Italian>
+		<Spanish>The walls of a labyrinth on the edges of the plot. Only for the picture.</Spanish>
+		<Japanese>&#12479;&#12452;&#12523;&#12398;&#36794;&#12395;&#31435;&#12388;&#36855;&#23470;&#12398;&#22721;&#12290;&#35211;&#12383;&#30446;&#12384;&#12369;&#12398;&#38917;&#30446;&#12290;</Japanese>
+	</TEXT>
 </Civ4GameText>

@@ -20,9 +20,10 @@
 
 import os
 
-# (improvement prefix, file name part). The improvements are in Assets\XML\Terrain\CIV4ImprovementInfos.xml.
+# (improvement prefix, file name part). The improvements are in Assets\XML\Terrain\CIV4ImprovementInfos.xml. The walls of a
+# plot that keeps its improvement are the bonuses BONUS_EDGE_WALL_<edges>, one model each (tools\make_edge_wall_nif.py).
 WALL_SETS = [
-	('IMPROVEMENT_TEST_WALL', 'test_walls'),
+	('IMPROVEMENT_EDGE_WALL', 'edge_walls'),
 ]
 
 EDGES = ['N', 'E', 'S', 'W']
