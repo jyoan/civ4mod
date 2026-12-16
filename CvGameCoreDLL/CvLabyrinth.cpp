@@ -10,11 +10,13 @@
 // The walls of a plot go when the plot changes owner (CvPlot::setOwner), all the walls of a player when its team is at peace
 // with every civilization (CvTeam::setAtWar).
 // CvPlayer::makeLabyrinth builds the walls (CvHookUtils.raiseLabyrinth calls it when a war is declared on the player). The
-// game draws them with the walls of the Great Wall: a plot with walls shows the bonus BONUS_EDGE_WALL_<edges> beside its
-// improvement, or the improvement IMPROVEMENT_EDGE_WALL_<edges> in its place when it shows a bonus (both only for the picture,
-// bGraphicalOnly; CvPlot::getVisibleEdgeWallBonus). The bonus is one model of the whole combination in the middle of the plot
-// (tools\make_edge_wall_nif.py), the improvement is laid out by the plot L-system (tools\make_wall_lsystem.py): blocks on
-// the edges and towers on the corners.
+// game draws them with the walls of the Great Wall. Each edge and each corner tower is drawn by one plot
+// (CvPlot::getEdgeWallPicture): the plot shows the bonus BONUS_EDGE_WALL_<parts> beside its improvement, or the improvement
+// IMPROVEMENT_EDGEWALL_<parts> in its place when it shows a bonus (both only for the picture, bGraphicalOnly;
+// CvPlot::getVisibleEdgeWallBonus). Each is one model of the whole picture in the middle of the plot
+// (tools\make_edge_wall_nif.py): the game puts the model of a bonus without L-system art, or of an improvement the plot
+// L-system cannot place, there. The improvements are not in the L-system: 31 names in its lists of improvements crashed
+// the game (a buffer of about 1 KB in the exe).
 
 #include "CvGameCoreDLL.h"
 #include "CvGlobals.h"
@@ -51,7 +53,7 @@ void CvPlot::setLabyrinthWall(CardinalDirectionTypes eEdge, bool bNewValue)
 		{
 			m_iLabyrinthWalls = (short)(m_iLabyrinthWalls & ~(1 << eEdge));
 		}
-		setLayoutDirty(true);
+		setEdgeWallLayoutDirty();
 	}
 }
 
@@ -61,58 +63,149 @@ void CvPlot::clearLabyrinthWalls()
 	if (m_iLabyrinthWalls != 0)
 	{
 		m_iLabyrinthWalls = 0;
-		setLayoutDirty(true);
+		setEdgeWallLayoutDirty();
 	}
 }
 
 
-// The infos <szPrefix><edges> for each combination of edges in aiInfos (1 << NUM_CARDINALDIRECTION_TYPES of them, by the bits of
-// CvPlot::m_iLabyrinthWalls), the edges in the order north, east, south, west (_N, _NE, _NESW). -1 for none and for a combination
-// the XML does not have
+void CvPlot::setEdgeWallLayoutDirty()
+{
+	CvPlot* pAdjacentPlot;
+	int iI;
+
+	setLayoutDirty(true);
+	for (iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		pAdjacentPlot = plotDirection(getX_INLINE(), getY_INLINE(), (DirectionTypes)iI);
+		if (pAdjacentPlot != NULL)
+		{
+			pAdjacentPlot->setLayoutDirty(true);
+		}
+	}
+}
+
+
+// The bit of the tower in CvPlot::getEdgeWallPicture, after the bits of the edges
+#define EDGE_WALL_TOWER			(1 << NUM_CARDINALDIRECTION_TYPES)
+#define NUM_EDGE_WALL_PICTURES	(EDGE_WALL_TOWER << 1)
+
+// A wall on the edge eEdge of pPlot, put on either side of the edge
+static bool hasWallOnEdge(const CvPlot* pPlot, CardinalDirectionTypes eEdge)
+{
+	CvPlot* pOtherPlot;
+
+	if (pPlot == NULL)
+	{
+		return false;
+	}
+	if (pPlot->isLabyrinthWall(eEdge))
+	{
+		return true;
+	}
+	pOtherPlot = plotCardinalDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), eEdge);
+	return (pOtherPlot != NULL && pOtherPlot->isLabyrinthWall(getOppositeCardinalDirection(eEdge)));
+}
+
+
+// Each edge and each corner is drawn by one plot only: the models of two plots stand at the ground height of their middles, so
+// the same tower or wall drawn by both would show twice, one above the other. A plot draws its north and west edges, its south
+// and east edges only when the plot on the other side has no wall there (the outer walls of the labyrinth are on one side only),
+// and the tower on its south west corner when one of the four edges that meet there has a wall, even with no wall of its own
+int CvPlot::getEdgeWallPicture() const
+{
+	CvPlot* pWestPlot;
+	CvPlot* pSouthPlot;
+	CvPlot* pOtherPlot;
+	int iPicture = 0;
+
+	if (isLabyrinthWall(CARDINALDIRECTION_NORTH))
+	{
+		iPicture |= (1 << CARDINALDIRECTION_NORTH);
+	}
+	if (isLabyrinthWall(CARDINALDIRECTION_WEST))
+	{
+		iPicture |= (1 << CARDINALDIRECTION_WEST);
+	}
+	if (isLabyrinthWall(CARDINALDIRECTION_SOUTH))
+	{
+		pOtherPlot = plotCardinalDirection(getX_INLINE(), getY_INLINE(), CARDINALDIRECTION_SOUTH);
+		if (pOtherPlot == NULL || !pOtherPlot->isLabyrinthWall(CARDINALDIRECTION_NORTH))
+		{
+			iPicture |= (1 << CARDINALDIRECTION_SOUTH);
+		}
+	}
+	if (isLabyrinthWall(CARDINALDIRECTION_EAST))
+	{
+		pOtherPlot = plotCardinalDirection(getX_INLINE(), getY_INLINE(), CARDINALDIRECTION_EAST);
+		if (pOtherPlot == NULL || !pOtherPlot->isLabyrinthWall(CARDINALDIRECTION_WEST))
+		{
+			iPicture |= (1 << CARDINALDIRECTION_EAST);
+		}
+	}
+
+	pWestPlot = plotCardinalDirection(getX_INLINE(), getY_INLINE(), CARDINALDIRECTION_WEST);
+	pSouthPlot = plotCardinalDirection(getX_INLINE(), getY_INLINE(), CARDINALDIRECTION_SOUTH);
+	if (hasWallOnEdge(this, CARDINALDIRECTION_WEST) || hasWallOnEdge(this, CARDINALDIRECTION_SOUTH)
+		|| hasWallOnEdge(pWestPlot, CARDINALDIRECTION_SOUTH) || hasWallOnEdge(pSouthPlot, CARDINALDIRECTION_WEST))
+	{
+		iPicture |= EDGE_WALL_TOWER;
+	}
+
+	return iPicture;
+}
+
+
+// The infos <szPrefix><parts> for each picture of CvPlot::getEdgeWallPicture in aiInfos (NUM_EDGE_WALL_PICTURES of them): the
+// edges in the order north, east, south, west, then T for the tower (_N, _NESW, _NT, _T). -1 for none and for a picture the XML
+// does not have
 static void findEdgeWallInfos(const char* szPrefix, int* aiInfos)
 {
 	static const char* const aszEdge[NUM_CARDINALDIRECTION_TYPES] = { "N", "E", "S", "W" };
 	CvString szType;
-	int iMask;
+	int iPicture;
 	int iEdge;
 
 	aiInfos[0] = -1;
-	for (iMask = 1; iMask < (1 << NUM_CARDINALDIRECTION_TYPES); iMask++)
+	for (iPicture = 1; iPicture < NUM_EDGE_WALL_PICTURES; iPicture++)
 	{
 		szType = szPrefix;
 		for (iEdge = 0; iEdge < NUM_CARDINALDIRECTION_TYPES; iEdge++)
 		{
-			if ((iMask & (1 << iEdge)) != 0)
+			if ((iPicture & (1 << iEdge)) != 0)
 			{
 				szType += aszEdge[iEdge];
 			}
 		}
-		aiInfos[iMask] = GC.getInfoTypeForString(szType.c_str(), true);
+		if ((iPicture & EDGE_WALL_TOWER) != 0)
+		{
+			szType += "T";
+		}
+		aiInfos[iPicture] = GC.getInfoTypeForString(szType.c_str(), true);
 	}
 }
 
 
-// The improvement IMPROVEMENT_EDGE_WALL_<edges> and the bonus BONUS_EDGE_WALL_<edges> that draw the walls of the plot (only for
-// the picture, bGraphicalOnly). NO_IMPROVEMENT and NO_BONUS when the plot has no walls or the XML has no such infos. Looked up at
-// the first call after the infos are loaded; the index of an info does not change while the game runs
+// The improvement IMPROVEMENT_EDGEWALL_<parts> and the bonus BONUS_EDGE_WALL_<parts> that draw the walls of the plot (only for
+// the picture, bGraphicalOnly). NO_IMPROVEMENT and NO_BONUS when the plot draws no walls or the XML has no such infos. Looked up
+// at the first call after the infos are loaded; the index of an info does not change while the game runs
 ImprovementTypes CvPlot::getEdgeWallImprovement() const
 {
-	static int s_aiWall[1 << NUM_CARDINALDIRECTION_TYPES];
+	static int s_aiWall[NUM_EDGE_WALL_PICTURES];
 	static bool s_bLoaded = false;
 
 	if (!s_bLoaded)
 	{
-		findEdgeWallInfos("IMPROVEMENT_EDGE_WALL_", s_aiWall);
+		findEdgeWallInfos("IMPROVEMENT_EDGEWALL_", s_aiWall);
 		s_bLoaded = true;
 	}
 
-	return (ImprovementTypes)s_aiWall[m_iLabyrinthWalls & ((1 << NUM_CARDINALDIRECTION_TYPES) - 1)];
+	return (ImprovementTypes)s_aiWall[getEdgeWallPicture()];
 }
 
 
 BonusTypes CvPlot::getEdgeWallBonus() const
 {
-	static int s_aiWall[1 << NUM_CARDINALDIRECTION_TYPES];
+	static int s_aiWall[NUM_EDGE_WALL_PICTURES];
 	static bool s_bLoaded = false;
 
 	if (!s_bLoaded)
@@ -121,7 +214,7 @@ BonusTypes CvPlot::getEdgeWallBonus() const
 		s_bLoaded = true;
 	}
 
-	return (BonusTypes)s_aiWall[m_iLabyrinthWalls & ((1 << NUM_CARDINALDIRECTION_TYPES) - 1)];
+	return (BonusTypes)s_aiWall[getEdgeWallPicture()];
 }
 
 
@@ -130,12 +223,12 @@ BonusTypes CvPlot::getEdgeWallBonus() const
 // the improvement still shows beside them; the plot L-system takes them for no bonus in the layout of the improvement
 // (tools\make_plot_lsystem.ps1). Where it sees a bonus, they take the place of the improvement in the picture
 // (CvPlot::getVisibleImprovementState): a bonus with no improvement shows with them, the improvement of an improved bonus does
-// not. The plots the active team has not seen show no walls
+// not. The plots the active team has not seen show no walls. A plot with no walls of its own may draw the tower of its corner
 BonusTypes CvPlot::getVisibleEdgeWallBonus() const
 {
 	TeamTypes eActiveTeam = GC.getGameINLINE().getActiveTeam();
 
-	if (m_iLabyrinthWalls == 0 || eActiveTeam == NO_TEAM || !isRevealed(eActiveTeam, true) || getActiveVisibleBonusType() != NO_BONUS)
+	if (eActiveTeam == NO_TEAM || !isRevealed(eActiveTeam, true) || getActiveVisibleBonusType() != NO_BONUS)
 	{
 		return NO_BONUS;
 	}
@@ -148,7 +241,7 @@ ImprovementTypes CvPlot::getVisibleEdgeWallImprovement() const
 {
 	TeamTypes eActiveTeam = GC.getGameINLINE().getActiveTeam();
 
-	if (m_iLabyrinthWalls == 0 || eActiveTeam == NO_TEAM || !isRevealed(eActiveTeam, true) || getVisibleEdgeWallBonus() != NO_BONUS)
+	if (eActiveTeam == NO_TEAM || !isRevealed(eActiveTeam, true) || getVisibleEdgeWallBonus() != NO_BONUS)
 	{
 		return NO_IMPROVEMENT;
 	}

@@ -243,8 +243,10 @@ public:
 	bool isLabyrinthWall(CardinalDirectionTypes eEdge) const;
 	void setLabyrinthWall(CardinalDirectionTypes eEdge, bool bNewValue);
 	void clearLabyrinthWalls();
-	ImprovementTypes getEdgeWallImprovement() const;	// IMPROVEMENT_EDGE_WALL_<edges> that draws the walls of the plot
-	BonusTypes getEdgeWallBonus() const;	// BONUS_EDGE_WALL_<edges> that draws the walls of the plot
+	int getEdgeWallPicture() const;	// the parts of the walls that the plot draws: edges (1 << CardinalDirectionTypes), tower (1 << 4)
+	void setEdgeWallLayoutDirty();	// the plot and its neighbours, whose pictures depend on its walls
+	ImprovementTypes getEdgeWallImprovement() const;	// IMPROVEMENT_EDGEWALL_<parts> that draws the walls of the plot
+	BonusTypes getEdgeWallBonus() const;	// BONUS_EDGE_WALL_<parts> that draws the walls of the plot
 	BonusTypes getVisibleEdgeWallBonus() const;	// the walls in the picture of the active team: as the bonus when it sees none there,
 	ImprovementTypes getVisibleEdgeWallImprovement() const;	// else in place of the improvement
 	bool isLabyrinthStepBlocked(const CvPlot* pToPlot, TeamTypes eTeam) const;

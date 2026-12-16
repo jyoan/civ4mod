@@ -7,7 +7,7 @@
 # An improvement with an art define of its own (for another button) still counts when its model has the file name of a base
 # game improvement's; a model in another folder (a changed copy) also takes the place of the base model in its goals.
 # It also adds the entries of each tools\plot_lsystem*.xml (nodes and productions of the mod, such as the walls on the edges
-# of a plot, written by tools\make_wall_lsystem.py) before </LSystemInfos>, unless the file names an improvement that the
+# of a plot in the first trials) before </LSystemInfos>, unless the file names an improvement that the
 # mod does not have (a package without test data), and takes the improvements of their PLOT_ROOT productions out of the generic PLOT_ROOT productions (IMPROVEMENT_ALL) and
 # out of the goals of the bonuses with fTwist (they turn the whole layout of the plot by -45 degrees).
 # With the environment variable LSYSTEM_LOG=1 it turns on the log of the game (Logs\LSystem.log), which is large.

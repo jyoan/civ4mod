@@ -1,10 +1,12 @@
 # Writes PublicMaps\Claude_Test_Walls.CivBeyondSwordWBSave: a test scenario for the walls on the edges of the plots
-# (tools\make_wall_lsystem.py, the improvements IMPROVEMENT_EDGE_WALL_<edges>). Grassland without forests, the whole
-# map revealed: each of the 15 combinations alone, walls of several plots that meet at a corner (an enclosure, a turn, a
-# T junction, a crossing, stairs), rows on flat land, on hills next to flat land, and on bonuses (corn and silk turn the
-# layout of the plot). In the bottom row the walls are the bonuses BONUS_EDGE_WALL_<edges> beside an improvement (farm,
+# (tools\make_edge_wall_nif.py, the improvements IMPROVEMENT_EDGEWALL_<parts>). Grassland without forests, the whole
+# map revealed: each of the 15 combinations of edges alone, walls of several plots that meet at a corner (an enclosure, a
+# turn, a T junction, a crossing, stairs), rows on flat land, on hills next to flat land, and on bonuses (corn and silk turn
+# the layout of the plot). In the bottom row the walls are the bonuses BONUS_EDGE_WALL_<parts> beside an improvement (farm,
 # cottage, mine, windmill, fort, none), as the labyrinth shows them on a plot without a bonus, and a north edge of the bonus
-# next to one of the improvement. No two plots put a wall on the same edge. build.bat copies PublicMaps into the mod folder; start it
+# next to one of the improvement. No two plots put a wall on the same edge. The walls are given by edges; each plot gets the
+# picture that CvPlot::getEdgeWallPicture would give it (its edges and the tower of its south west corner, also on a plot
+# with no walls of its own, which then shows it as the bonus). build.bat copies PublicMaps into the mod folder; start it
 # with Single Player > Play a Scenario.
 #   python -I tools\make_wall_test_map.py
 # ASCII and CRLF, like the WorldBuilder saves of the game.
@@ -13,7 +15,7 @@ import os
 
 WIDTH = 20
 HEIGHT = 18
-PREFIX = 'IMPROVEMENT_EDGE_WALL_'
+PREFIX = 'IMPROVEMENT_EDGEWALL_'
 BONUS_PREFIX = 'BONUS_EDGE_WALL_'
 COMBINATIONS = ['N', 'E', 'S', 'W', 'NE', 'NS', 'NW', 'ES', 'EW', 'SW', 'NES', 'NEW', 'NSW', 'ESW', 'NESW']
 PLOT_LAND = 2
@@ -60,21 +62,61 @@ WALL_BONUSES = [(1 + 2 * i, 1, 'NESW', plot, improvement) for i, (plot, improvem
 WALL_BONUSES += [(13, 1, 'N', L, 'IMPROVEMENT_FARM')]
 
 
+STEP = {'N': (0, 1), 'E': (1, 0), 'S': (0, -1), 'W': (-1, 0)}
+OPPOSITE = {'N': 'S', 'E': 'W', 'S': 'N', 'W': 'E'}
+
+
+def picture(walls, x, y):
+	"""The parts that the plot draws, as CvPlot::getEdgeWallPicture: its north and west edges, its south and east edges
+	when the plot on the other side has no wall there, and T for the tower of its south west corner when one of the four
+	edges that meet there has a wall."""
+	def own(px, py):
+		return walls.get((px, py), '')
+
+	def has(px, py, edge):
+		dx, dy = STEP[edge]
+		return edge in own(px, py) or OPPOSITE[edge] in own(px + dx, py + dy)
+	result = ''
+	for edge in 'NESW':
+		if edge not in own(x, y):
+			continue
+		dx, dy = STEP[edge]
+		if edge in 'SE' and OPPOSITE[edge] in own(x + dx, y + dy):
+			continue
+		result += edge
+	if has(x, y, 'W') or has(x, y, 'S') or has(x - 1, y, 'S') or has(x, y - 1, 'W'):
+		result += 'T'
+	return result
+
+
 def build_plots():
 	plots = {}
 	for x in range(WIDTH):
 		for y in range(HEIGHT):
 			plots[(x, y)] = {'terrain': 'TERRAIN_GRASS', 'plot': PLOT_LAND, 'improvement': None, 'bonus': None, 'units': []}
+	walls = {}
+	in_improvement = set()
 	for x, y, edges, plot, bonus in WALLS:
-		assert plots[(x, y)]['improvement'] is None, (x, y)
-		plots[(x, y)]['improvement'] = PREFIX + edges
+		assert (x, y) not in walls, (x, y)
+		walls[(x, y)] = edges
+		in_improvement.add((x, y))
 		plots[(x, y)]['plot'] = plot
 		plots[(x, y)]['bonus'] = bonus
 	for x, y, edges, plot, improvement in WALL_BONUSES:
-		assert plots[(x, y)]['improvement'] is None and plots[(x, y)]['bonus'] is None, (x, y)
+		assert (x, y) not in walls, (x, y)
+		walls[(x, y)] = edges
 		plots[(x, y)]['improvement'] = improvement
 		plots[(x, y)]['plot'] = plot
-		plots[(x, y)]['bonus'] = BONUS_PREFIX + edges
+	for (x, y), p in plots.items():
+		parts = picture(walls, x, y)
+		if not parts:
+			continue
+		if (x, y) in in_improvement:
+			p['improvement'] = PREFIX + parts
+		else:
+			# Also a plot with no walls of its own that draws the tower of its corner
+			assert p['bonus'] is None, (x, y)
+			p['bonus'] = BONUS_PREFIX + parts
 	# No edge twice: the east edge of a plot is the west edge of the next one, its north edge the south edge of the next
 	edges = {}
 	for x, y, walls, plot, other in WALLS + WALL_BONUSES:

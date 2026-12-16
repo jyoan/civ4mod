@@ -3385,7 +3385,7 @@
 		<Japanese>[SPACE][SPACE][ICON_BULLET]&#36039;&#28304;&#12398;&#20491;&#25968;: %F2%d1</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_N</Tag>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_N</Tag>
 		<English>Wall (North)</English>
 		<French>Wall (North)</French>
 		<German>Wall (North)</German>
@@ -3394,7 +3394,7 @@
 		<Japanese>&#22721;&#65288;&#21271;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_E</Tag>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_E</Tag>
 		<English>Wall (East)</English>
 		<French>Wall (East)</French>
 		<German>Wall (East)</German>
@@ -3403,7 +3403,7 @@
 		<Japanese>&#22721;&#65288;&#26481;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_S</Tag>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_S</Tag>
 		<English>Wall (South)</English>
 		<French>Wall (South)</French>
 		<German>Wall (South)</German>
@@ -3412,7 +3412,7 @@
 		<Japanese>&#22721;&#65288;&#21335;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_W</Tag>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_W</Tag>
 		<English>Wall (West)</English>
 		<French>Wall (West)</French>
 		<German>Wall (West)</German>
@@ -3421,7 +3421,7 @@
 		<Japanese>&#22721;&#65288;&#35199;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_NE</Tag>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_NE</Tag>
 		<English>Wall (North, East)</English>
 		<French>Wall (North, East)</French>
 		<German>Wall (North, East)</German>
@@ -3430,7 +3430,7 @@
 		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_NS</Tag>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_NS</Tag>
 		<English>Wall (North, South)</English>
 		<French>Wall (North, South)</French>
 		<German>Wall (North, South)</German>
@@ -3439,7 +3439,7 @@
 		<Japanese>&#22721;&#65288;&#21271;&#12539;&#21335;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_NW</Tag>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_NW</Tag>
 		<English>Wall (North, West)</English>
 		<French>Wall (North, West)</French>
 		<German>Wall (North, West)</German>
@@ -3448,7 +3448,7 @@
 		<Japanese>&#22721;&#65288;&#21271;&#12539;&#35199;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_ES</Tag>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_ES</Tag>
 		<English>Wall (East, South)</English>
 		<French>Wall (East, South)</French>
 		<German>Wall (East, South)</German>
@@ -3457,7 +3457,7 @@
 		<Japanese>&#22721;&#65288;&#26481;&#12539;&#21335;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_EW</Tag>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_EW</Tag>
 		<English>Wall (East, West)</English>
 		<French>Wall (East, West)</French>
 		<German>Wall (East, West)</German>
@@ -3466,7 +3466,7 @@
 		<Japanese>&#22721;&#65288;&#26481;&#12539;&#35199;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_SW</Tag>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_SW</Tag>
 		<English>Wall (South, West)</English>
 		<French>Wall (South, West)</French>
 		<German>Wall (South, West)</German>
@@ -3475,7 +3475,7 @@
 		<Japanese>&#22721;&#65288;&#21335;&#12539;&#35199;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_NES</Tag>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_NES</Tag>
 		<English>Wall (North, East, South)</English>
 		<French>Wall (North, East, South)</French>
 		<German>Wall (North, East, South)</German>
@@ -3484,7 +3484,7 @@
 		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#12539;&#21335;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_NEW</Tag>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_NEW</Tag>
 		<English>Wall (North, East, West)</English>
 		<French>Wall (North, East, West)</French>
 		<German>Wall (North, East, West)</German>
@@ -3493,7 +3493,7 @@
 		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#12539;&#35199;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_NSW</Tag>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_NSW</Tag>
 		<English>Wall (North, South, West)</English>
 		<French>Wall (North, South, West)</French>
 		<German>Wall (North, South, West)</German>
@@ -3502,7 +3502,7 @@
 		<Japanese>&#22721;&#65288;&#21271;&#12539;&#21335;&#12539;&#35199;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_ESW</Tag>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_ESW</Tag>
 		<English>Wall (East, South, West)</English>
 		<French>Wall (East, South, West)</French>
 		<German>Wall (East, South, West)</German>
@@ -3511,13 +3511,157 @@
 		<Japanese>&#22721;&#65288;&#26481;&#12539;&#21335;&#12539;&#35199;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_EDGE_WALL_NESW</Tag>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_NESW</Tag>
 		<English>Wall (North, East, South, West)</English>
 		<French>Wall (North, East, South, West)</French>
 		<German>Wall (North, East, South, West)</German>
 		<Italian>Wall (North, East, South, West)</Italian>
 		<Spanish>Wall (North, East, South, West)</Spanish>
 		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#12539;&#21335;&#12539;&#35199;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_T</Tag>
+		<English>Wall (Tower)</English>
+		<French>Wall (Tower)</French>
+		<German>Wall (Tower)</German>
+		<Italian>Wall (Tower)</Italian>
+		<Spanish>Wall (Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_NT</Tag>
+		<English>Wall (North, Tower)</English>
+		<French>Wall (North, Tower)</French>
+		<German>Wall (North, Tower)</German>
+		<Italian>Wall (North, Tower)</Italian>
+		<Spanish>Wall (North, Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_ET</Tag>
+		<English>Wall (East, Tower)</English>
+		<French>Wall (East, Tower)</French>
+		<German>Wall (East, Tower)</German>
+		<Italian>Wall (East, Tower)</Italian>
+		<Spanish>Wall (East, Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#26481;&#12539;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_ST</Tag>
+		<English>Wall (South, Tower)</English>
+		<French>Wall (South, Tower)</French>
+		<German>Wall (South, Tower)</German>
+		<Italian>Wall (South, Tower)</Italian>
+		<Spanish>Wall (South, Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21335;&#12539;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_WT</Tag>
+		<English>Wall (West, Tower)</English>
+		<French>Wall (West, Tower)</French>
+		<German>Wall (West, Tower)</German>
+		<Italian>Wall (West, Tower)</Italian>
+		<Spanish>Wall (West, Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#35199;&#12539;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_NET</Tag>
+		<English>Wall (North, East, Tower)</English>
+		<French>Wall (North, East, Tower)</French>
+		<German>Wall (North, East, Tower)</German>
+		<Italian>Wall (North, East, Tower)</Italian>
+		<Spanish>Wall (North, East, Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#12539;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_NST</Tag>
+		<English>Wall (North, South, Tower)</English>
+		<French>Wall (North, South, Tower)</French>
+		<German>Wall (North, South, Tower)</German>
+		<Italian>Wall (North, South, Tower)</Italian>
+		<Spanish>Wall (North, South, Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#21335;&#12539;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_NWT</Tag>
+		<English>Wall (North, West, Tower)</English>
+		<French>Wall (North, West, Tower)</French>
+		<German>Wall (North, West, Tower)</German>
+		<Italian>Wall (North, West, Tower)</Italian>
+		<Spanish>Wall (North, West, Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#35199;&#12539;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_EST</Tag>
+		<English>Wall (East, South, Tower)</English>
+		<French>Wall (East, South, Tower)</French>
+		<German>Wall (East, South, Tower)</German>
+		<Italian>Wall (East, South, Tower)</Italian>
+		<Spanish>Wall (East, South, Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#26481;&#12539;&#21335;&#12539;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_EWT</Tag>
+		<English>Wall (East, West, Tower)</English>
+		<French>Wall (East, West, Tower)</French>
+		<German>Wall (East, West, Tower)</German>
+		<Italian>Wall (East, West, Tower)</Italian>
+		<Spanish>Wall (East, West, Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#26481;&#12539;&#35199;&#12539;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_SWT</Tag>
+		<English>Wall (South, West, Tower)</English>
+		<French>Wall (South, West, Tower)</French>
+		<German>Wall (South, West, Tower)</German>
+		<Italian>Wall (South, West, Tower)</Italian>
+		<Spanish>Wall (South, West, Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21335;&#12539;&#35199;&#12539;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_NEST</Tag>
+		<English>Wall (North, East, South, Tower)</English>
+		<French>Wall (North, East, South, Tower)</French>
+		<German>Wall (North, East, South, Tower)</German>
+		<Italian>Wall (North, East, South, Tower)</Italian>
+		<Spanish>Wall (North, East, South, Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#12539;&#21335;&#12539;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_NEWT</Tag>
+		<English>Wall (North, East, West, Tower)</English>
+		<French>Wall (North, East, West, Tower)</French>
+		<German>Wall (North, East, West, Tower)</German>
+		<Italian>Wall (North, East, West, Tower)</Italian>
+		<Spanish>Wall (North, East, West, Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#12539;&#35199;&#12539;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_NSWT</Tag>
+		<English>Wall (North, South, West, Tower)</English>
+		<French>Wall (North, South, West, Tower)</French>
+		<German>Wall (North, South, West, Tower)</German>
+		<Italian>Wall (North, South, West, Tower)</Italian>
+		<Spanish>Wall (North, South, West, Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#21335;&#12539;&#35199;&#12539;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_ESWT</Tag>
+		<English>Wall (East, South, West, Tower)</English>
+		<French>Wall (East, South, West, Tower)</French>
+		<German>Wall (East, South, West, Tower)</German>
+		<Italian>Wall (East, South, West, Tower)</Italian>
+		<Spanish>Wall (East, South, West, Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#26481;&#12539;&#21335;&#12539;&#35199;&#12539;&#22612;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EDGEWALL_NESWT</Tag>
+		<English>Wall (North, East, South, West, Tower)</English>
+		<French>Wall (North, East, South, West, Tower)</French>
+		<German>Wall (North, East, South, West, Tower)</German>
+		<Italian>Wall (North, East, South, West, Tower)</Italian>
+		<Spanish>Wall (North, East, South, West, Tower)</Spanish>
+		<Japanese>&#22721;&#65288;&#21271;&#12539;&#26481;&#12539;&#21335;&#12539;&#35199;&#12539;&#22612;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EDGE_WALL_PEDIA</Tag>
