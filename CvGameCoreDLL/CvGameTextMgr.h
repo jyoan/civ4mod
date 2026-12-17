@@ -196,6 +196,30 @@ public:
 	void parseTraitFeatureAndObsolescenceEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait, CivilizationTypes eCivilization);	// added by Trait Workshop
 	void buildMiseryChangesString(CvWStringBuffer& szBuffer, const int* piAngryYield, const int* piAngryCommerce, const int* piUnhealthyYield, const int* piUnhealthyCommerce, bool bIndent);	// added by Trait Workshop
 
+	// added by Trait Workshop: the larger blocks of the mod in the help texts of BtS (CvGameTextMgrTags.cpp)
+	void setUnitHelpSpellStatus(CvWStringBuffer& szString, const CvUnit* pUnit);
+	void setCombatPlotHelpAttackerMods(CvWStringBuffer& szString, CvUnit* pAttacker, CvUnit* pDefender);
+	void setCombatPlotHelpDefenderMods(CvWStringBuffer& szString, CvUnit* pAttacker, CvUnit* pDefender);
+	void setPlotHelpAqueduct(CvWStringBuffer& szString, CvPlot* pPlot);
+	void setPlotHelpRegions(CvWStringBuffer& szString, CvPlot* pPlot);
+	void parseCivInfosImprovementsAndStartBias(CvWStringBuffer& szInfoText, CivilizationTypes eCivilization, bool bDawnOfMan, bool bLinks);
+	void parseCivicInfoTraitRules(CvWStringBuffer& szHelpText, CivicTypes eCivic, bool bCivilopediaText, bool bPlayerContext);
+	void parseCivicInfoUnitCombats(CvWStringBuffer& szHelpText, CivicTypes eCivic);
+	void setBuildingHelpModEffects(CvWStringBuffer& szBuffer, BuildingTypes eBuilding, CvBuildingInfo& kBuilding);
+	void buildBuildingPrereqsString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding, CvBuildingInfo& kBuilding, const CvCity* pCity, PlayerTypes ePlayer, bool bCivilopediaText);
+	void setProjectHelpRelocate(CvWStringBuffer& szBuffer, CvProjectInfo& kProject, CvCity* pCity);
+	void setProjectHelpPrereqOrs(CvWStringBuffer& szBuffer, CvProjectInfo& kProject, CvCity* pCity, PlayerTypes ePlayer);
+	void setBadHealthHelpModSources(CvWStringBuffer& szBuffer, CvCity& city);
+	void setGoodHealthHelpModSources(CvWStringBuffer& szBuffer, CvCity& city);
+	void setAngerHelpModSources(CvWStringBuffer& szBuffer, CvCity& city, int& iOldAnger, int& iNewAnger);
+	void setHappyHelpModSources(CvWStringBuffer& szBuffer, CvCity& city, int& iTotalHappy);
+	void setReligionHelpCityPerReligion(CvWStringBuffer& szBuffer, CvCity* pCity, bool& bHandled);
+	void setImprovementHelpModEffects(CvWStringBuffer& szBuffer, ImprovementTypes eImprovement, CvImprovementInfo& info);
+	void getAttitudeStringModParts(CvWStringBuffer& szBuffer, PlayerTypes ePlayer, PlayerTypes eTargetPlayer, CvPlayerAI& kPlayer, int iPass);
+	void setProductionHelpBuildingMods(CvWStringBuffer& szBuffer, CvCity& city, BuildingTypes eBuilding, int& iBaseModifier);
+	void setCommerceHelpModSources(CvWStringBuffer& szBuffer, CvCity& city, CommerceTypes eCommerceType, CvCommerceInfo& info, int& iBaseCommerceRate);
+	void setEspionageCostHelpGreatPerson(CvWStringBuffer& szBuffer, CvEspionageMissionInfo& kMission, CvPlayer& kPlayer, const CvPlot* pPlot, int iExtraData);
+
 	DllExport void buildCityBillboardIconString( CvWStringBuffer& szBuffer, CvCity* pCity);
 	DllExport void buildCityBillboardCityNameString( CvWStringBuffer& szBuffer, CvCity* pCity);
 	DllExport void buildCityBillboardProductionString( CvWStringBuffer& szBuffer, CvCity* pCity);
