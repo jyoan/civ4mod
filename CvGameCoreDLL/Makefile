@@ -71,10 +71,13 @@ LDFLAGS = /nologo /DLL /INCREMENTAL:NO /DEBUG /PDB:"$(INTDIR)\CvGameCoreDLL.pdb"
 OBJS = \
 	$(INTDIR)\CvArea.obj \
 	$(INTDIR)\CvArtFileMgr.obj \
+	$(INTDIR)\CvBarbarianAllies.obj \
 	$(INTDIR)\CvCity.obj \
 	$(INTDIR)\CvCityAI.obj \
 	$(INTDIR)\CvAqueduct.obj \
 	$(INTDIR)\CvCityRelocate.obj \
+	$(INTDIR)\CvCityTags.obj \
+	$(INTDIR)\CvCivicSlots.obj \
 	$(INTDIR)\CvDeal.obj \
 	$(INTDIR)\CvDiploParameters.obj \
 	$(INTDIR)\CvDLLButtonPopup.obj \
@@ -84,44 +87,66 @@ OBJS = \
 	$(INTDIR)\CvDllTranslator.obj \
 	$(INTDIR)\CvDLLWidgetData.obj \
 	$(INTDIR)\CvEventReporter.obj \
+	$(INTDIR)\CvExcommunication.obj \
+	$(INTDIR)\CvFoundingVassal.obj \
 	$(INTDIR)\CvFractal.obj \
 	$(INTDIR)\CvGame.obj \
 	$(INTDIR)\CvGameAI.obj \
 	$(INTDIR)\CvGameCoreDLL.obj \
 	$(INTDIR)\CvGameCoreUtils.obj \
 	$(INTDIR)\CvGameInterface.obj \
+	$(INTDIR)\CvGameTags.obj \
 	$(INTDIR)\CvGameTextMgr.obj \
+	$(INTDIR)\CvGameTextMgrTags.obj \
 	$(INTDIR)\CvGameTextMgrTrait.obj \
 	$(INTDIR)\CvGlobals.obj \
+	$(INTDIR)\CvGreatPeople.obj \
 	$(INTDIR)\CvHallOfFameInfo.obj \
 	$(INTDIR)\CvInfos.obj \
+	$(INTDIR)\CvInfoTags.obj \
 	$(INTDIR)\CvInfoWater.obj \
 	$(INTDIR)\CvInitCore.obj \
 	$(INTDIR)\CvLabyrinth.obj \
+	$(INTDIR)\CvLendLease.obj \
 	$(INTDIR)\CvMap.obj \
 	$(INTDIR)\CvMapGenerator.obj \
+	$(INTDIR)\CvMapWrap.obj \
 	$(INTDIR)\CvMessageControl.obj \
 	$(INTDIR)\CvMessageData.obj \
 	$(INTDIR)\CvPlayer.obj \
 	$(INTDIR)\CvPlayerAI.obj \
+	$(INTDIR)\CvPlayerAITags.obj \
+	$(INTDIR)\CvPlayerTags.obj \
 	$(INTDIR)\CvPlayerTraits.obj \
 	$(INTDIR)\CvPlot.obj \
 	$(INTDIR)\CvPlotGroup.obj \
+	$(INTDIR)\CvPlotTags.obj \
 	$(INTDIR)\CvPopupInfo.obj \
 	$(INTDIR)\CvPopupReturn.obj \
 	$(INTDIR)\CvRandom.obj \
+	$(INTDIR)\CvRegions.obj \
 	$(INTDIR)\CvReplayInfo.obj \
 	$(INTDIR)\CvReplayMessage.obj \
+	$(INTDIR)\CvRevealedPlans.obj \
+	$(INTDIR)\CvRivers.obj \
+	$(INTDIR)\CvSeaStart.obj \
 	$(INTDIR)\CvSelectionGroup.obj \
 	$(INTDIR)\CvSelectionGroupAI.obj \
+	$(INTDIR)\CvSpellInfo.obj \
+	$(INTDIR)\CvSpells.obj \
 	$(INTDIR)\CvStatistics.obj \
 	$(INTDIR)\CvStructs.obj \
 	$(INTDIR)\CvTalkingHeadMessage.obj \
 	$(INTDIR)\CvTeam.obj \
 	$(INTDIR)\CvTeamAI.obj \
+	$(INTDIR)\CvTeamTags.obj \
+	$(INTDIR)\CvTraitBonuses.obj \
 	$(INTDIR)\CvTraitInfo.obj \
+	$(INTDIR)\CvTunnels.obj \
 	$(INTDIR)\CvUnit.obj \
 	$(INTDIR)\CvUnitAI.obj \
+	$(INTDIR)\CvUnitAITags.obj \
+	$(INTDIR)\CvUnitTags.obj \
 	$(INTDIR)\CvXMLLoadUtility.obj \
 	$(INTDIR)\CvXMLLoadUtilityGet.obj \
 	$(INTDIR)\CvXMLLoadUtilityInit.obj \

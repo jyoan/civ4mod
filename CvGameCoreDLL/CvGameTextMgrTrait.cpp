@@ -2592,3 +2592,507 @@ void CvGameTextMgr::parseTraitCityEffects(CvWStringBuffer& szHelpString, TraitTy
 		}
 	}
 }
+
+// parseTraits, with the turns left of a temporary trait after its name (added by Trait Workshop; parseTraits is exported, so its
+// arguments stay)
+void CvGameTextMgr::parseTraitsWithTurns(CvWStringBuffer &szHelpString, TraitTypes eTrait, CivilizationTypes eCivilization, bool bDawnOfMan, int iTurnsLeft)
+{
+	PROFILE_FUNC();
+
+	CvWString szTempBuffer;
+	BuildingTypes eLoopBuilding;
+	UnitTypes eLoopUnit;
+	int iLast;
+	int iI, iJ;
+	CvWString szText;
+
+	// Trait Name
+	szText = GC.getTraitInfo(eTrait).getDescription();
+	if (bDawnOfMan)
+	{
+		szTempBuffer.Format(L"%s", szText.GetCString());
+	}
+	else
+	{
+		// The name links to the trait's Civilopedia page
+		szTempBuffer.Format(NEWLINE SETCOLR L"<link=literal>%s</link>" ENDCOLR, TEXT_COLOR("COLOR_ALT_HIGHLIGHT_TEXT"), szText.GetCString());
+	}
+	szHelpString.append(szTempBuffer);
+
+	// Temporary trait (added by Trait Workshop)
+	if (iTurnsLeft > 0)
+	{
+		szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_TURNS_LEFT", iTurnsLeft));
+	}
+
+	if (!bDawnOfMan)
+	{
+		if (!CvWString(GC.getTraitInfo(eTrait).getHelp()).empty())
+		{
+			szHelpString.append(GC.getTraitInfo(eTrait).getHelp());
+		}
+
+		// iHealth
+		if (GC.getTraitInfo(eTrait).getHealth() != 0)
+		{
+			szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_HEALTH", GC.getTraitInfo(eTrait).getHealth()));
+		}
+
+		// iHappiness
+		if (GC.getTraitInfo(eTrait).getHappiness() != 0)
+		{
+			szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_HAPPINESS", GC.getTraitInfo(eTrait).getHappiness()));
+		}
+
+		// iMaxAnarchy
+		if (GC.getTraitInfo(eTrait).getMaxAnarchy() != -1)
+		{
+			if (GC.getTraitInfo(eTrait).getMaxAnarchy() == 0)
+			{
+				szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_NO_ANARCHY"));
+			}
+			else
+			{
+				szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_MAX_ANARCHY", GC.getTraitInfo(eTrait).getMaxAnarchy()));
+			}
+		}
+
+		// iUpkeepModifier
+		if (GC.getTraitInfo(eTrait).getUpkeepModifier() != 0)
+		{
+			szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_CIVIC_UPKEEP_MODIFIER", GC.getTraitInfo(eTrait).getUpkeepModifier()));
+		}
+
+		// iLevelExperienceModifier
+		if (GC.getTraitInfo(eTrait).getLevelExperienceModifier() != 0)
+		{
+			szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_CIVIC_LEVEL_MODIFIER", GC.getTraitInfo(eTrait).getLevelExperienceModifier()));
+		}
+
+		// iGreatPeopleRateModifier
+		if (GC.getTraitInfo(eTrait).getGreatPeopleRateModifier() != 0)
+		{
+			szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_GREAT_PEOPLE_MODIFIER", GC.getTraitInfo(eTrait).getGreatPeopleRateModifier()));
+		}
+
+		// iGreatGeneralRateModifier
+		if (GC.getTraitInfo(eTrait).getGreatGeneralRateModifier() != 0)
+		{
+			szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_GREAT_GENERAL_MODIFIER", GC.getTraitInfo(eTrait).getGreatGeneralRateModifier()));
+		}
+
+		if (GC.getTraitInfo(eTrait).getDomesticGreatGeneralRateModifier() != 0)
+		{
+			szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_DOMESTIC_GREAT_GENERAL_MODIFIER", GC.getTraitInfo(eTrait).getDomesticGreatGeneralRateModifier()));
+		}
+
+		// iWorkerSpeedModifier
+		if (GC.getTraitInfo(eTrait).getWorkerSpeedModifier() != 0)
+		{
+			szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_WORKER_SPEED_MODIFIER", GC.getTraitInfo(eTrait).getWorkerSpeedModifier()));
+		}
+
+		// The parts of the mod (added by Trait Workshop)
+		parseTraitCivicEffects(szHelpString, eTrait);
+		parseTraitConditionalFreeTraits(szHelpString, eTrait);
+		parseTraitCityFoundingEffects(szHelpString, eTrait);
+		parseTraitSpreadAndUnitEffects(szHelpString, eTrait, eCivilization);
+		parseTraitTerritoryEffects(szHelpString, eTrait, eCivilization);
+		parseTraitEconomyEffects(szHelpString, eTrait);
+		parseTraitUnitCombatEffects(szHelpString, eTrait);
+		parseTraitYieldEffects(szHelpString, eTrait);
+		parseTraitCityEffects(szHelpString, eTrait);
+		parseTraitUniqueElements(szHelpString, eTrait);
+		parseTraitMiseryAndLakeEffects(szHelpString, eTrait);
+		parseTraitUnitAndCityEffects(szHelpString, eTrait);
+		parseTraitRevealAndStartEffects(szHelpString, eTrait);
+		parseTraitAbilityEffects(szHelpString, eTrait);
+		parseTraitCivicRuleEffects(szHelpString, eTrait);
+		parseTraitBuildingEffects(szHelpString, eTrait);
+		parseTraitSpaceship(szHelpString, eTrait);
+		parseTraitEspionageMissions(szHelpString, eTrait);
+		parseTraitCounterpartEffects(szHelpString, eTrait);
+		parseTraitUniqueImprovements(szHelpString, eTrait);
+		parseTraitFeatureAndObsolescenceEffects(szHelpString, eTrait, eCivilization);
+
+		// Wonder Production Effects
+		if ((GC.getTraitInfo(eTrait).getMaxGlobalBuildingProductionModifier() != 0)
+			|| (GC.getTraitInfo(eTrait).getMaxTeamBuildingProductionModifier() != 0)
+			|| (GC.getTraitInfo(eTrait).getMaxPlayerBuildingProductionModifier() != 0))
+		{
+			if ((GC.getTraitInfo(eTrait).getMaxGlobalBuildingProductionModifier() == GC.getTraitInfo(eTrait).getMaxTeamBuildingProductionModifier())
+				&& 	(GC.getTraitInfo(eTrait).getMaxGlobalBuildingProductionModifier() == GC.getTraitInfo(eTrait).getMaxPlayerBuildingProductionModifier()))
+			{
+				szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_WONDER_PRODUCTION_MODIFIER", GC.getTraitInfo(eTrait).getMaxGlobalBuildingProductionModifier()));
+			}
+			else
+			{
+				if (GC.getTraitInfo(eTrait).getMaxGlobalBuildingProductionModifier() != 0)
+				{
+					szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_WORLD_WONDER_PRODUCTION_MODIFIER", GC.getTraitInfo(eTrait).getMaxGlobalBuildingProductionModifier()));
+				}
+
+				if (GC.getTraitInfo(eTrait).getMaxTeamBuildingProductionModifier() != 0)
+				{
+					szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_TEAM_WONDER_PRODUCTION_MODIFIER", GC.getTraitInfo(eTrait).getMaxTeamBuildingProductionModifier()));
+				}
+
+				if (GC.getTraitInfo(eTrait).getMaxPlayerBuildingProductionModifier() != 0)
+				{
+					szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_NATIONAL_WONDER_PRODUCTION_MODIFIER", GC.getTraitInfo(eTrait).getMaxPlayerBuildingProductionModifier()));
+				}
+			}
+		}
+
+		// ExtraYieldThresholds
+		for (iI = 0; iI < NUM_YIELD_TYPES; ++iI)
+		{
+			if (GC.getTraitInfo(eTrait).getExtraYieldThreshold(iI) > 0)
+			{
+				szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_EXTRA_YIELD_THRESHOLDS", GC.getYieldInfo((YieldTypes) iI).getChar(), GC.getTraitInfo(eTrait).getExtraYieldThreshold(iI), GC.getYieldInfo((YieldTypes) iI).getChar()));
+			}
+			// Trade Yield Modifiers
+			if (GC.getTraitInfo(eTrait).getTradeYieldModifier(iI) != 0)
+			{
+				szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_TRADE_YIELD_MODIFIERS", GC.getTraitInfo(eTrait).getTradeYieldModifier(iI), GC.getYieldInfo((YieldTypes) iI).getChar(), "YIELD"));
+			}
+		}
+
+		// CommerceChanges
+		for (iI = 0; iI < NUM_COMMERCE_TYPES; ++iI)
+		{
+			if (GC.getTraitInfo(eTrait).getCommerceChange(iI) != 0)
+			{
+				szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_COMMERCE_CHANGES", 	GC.getTraitInfo(eTrait).getCommerceChange(iI), GC.getCommerceInfo((CommerceTypes) iI).getChar(), "COMMERCE"));
+			}
+
+			if (GC.getTraitInfo(eTrait).getCommerceModifier(iI) != 0)
+			{
+				szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_COMMERCE_MODIFIERS", GC.getTraitInfo(eTrait).getCommerceModifier(iI), GC.getCommerceInfo((CommerceTypes) iI).getChar(), "COMMERCE"));
+			}
+		}
+
+		// Free Promotions
+		bool bFoundPromotion = false;
+		szTempBuffer.clear();
+		for (iI = 0; iI < GC.getNumPromotionInfos(); ++iI)
+		{
+			if (GC.getTraitInfo(eTrait).isFreePromotion(iI))
+			{
+				if (bFoundPromotion)
+				{
+					szTempBuffer += L", ";
+				}
+
+				szTempBuffer += CvWString::format(L"<link=literal>%s</link>", GC.getPromotionInfo((PromotionTypes) iI).getDescription());
+				bFoundPromotion = true;
+			}
+		}
+
+		if (bFoundPromotion)
+		{
+			szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_FREE_PROMOTIONS", szTempBuffer.GetCString()));
+
+			for (iJ = 0; iJ < GC.getNumUnitCombatInfos(); iJ++)
+			{
+				if (GC.getTraitInfo(eTrait).isFreePromotionUnitCombat(iJ))
+				{
+					szTempBuffer.Format(L"\n        %c<link=literal>%s</link>", gDLL->getSymbolID(BULLET_CHAR), GC.getUnitCombatInfo((UnitCombatTypes)iJ).getDescription());
+					szHelpString.append(szTempBuffer);
+				}
+			}
+		}
+
+		// Free Promotion Sets (same layout as above, once per set)
+		for (int iSet = 0; iSet < GC.getTraitInfo(eTrait).getNumFreePromotionSets(); ++iSet)
+		{
+			bFoundPromotion = false;
+			szTempBuffer.clear();
+			for (iI = 0; iI < GC.getNumPromotionInfos(); ++iI)
+			{
+				if (GC.getTraitInfo(eTrait).isFreePromotionSetPromotion(iSet, iI))
+				{
+					if (bFoundPromotion)
+					{
+						szTempBuffer += L", ";
+					}
+
+					szTempBuffer += CvWString::format(L"<link=literal>%s</link>", GC.getPromotionInfo((PromotionTypes) iI).getDescription());
+					bFoundPromotion = true;
+				}
+			}
+
+			if (bFoundPromotion)
+			{
+				szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_FREE_PROMOTIONS", szTempBuffer.GetCString()));
+
+				for (iJ = 0; iJ < GC.getNumUnitCombatInfos(); iJ++)
+				{
+					if (GC.getTraitInfo(eTrait).isFreePromotionSetUnitCombat(iSet, iJ))
+					{
+						szTempBuffer.Format(L"\n        %c<link=literal>%s</link>", gDLL->getSymbolID(BULLET_CHAR), GC.getUnitCombatInfo((UnitCombatTypes)iJ).getDescription());
+						szHelpString.append(szTempBuffer);
+					}
+				}
+
+				// FreePromotionUnitClasses, bFreePromotionNoUnitCombat, FreePromotionDomains (added by Trait Workshop)
+				for (iJ = 0; iJ < GC.getNumUnitClassInfos(); iJ++)
+				{
+					if (GC.getTraitInfo(eTrait).isFreePromotionSetUnitClass(iSet, iJ))
+					{
+						szTempBuffer.Format(L"\n        %c<link=literal>%s</link>", gDLL->getSymbolID(BULLET_CHAR), GC.getUnitClassInfo((UnitClassTypes)iJ).getDescription());
+						szHelpString.append(szTempBuffer);
+					}
+				}
+				if (GC.getTraitInfo(eTrait).isFreePromotionSetAllUnitCombats(iSet))
+				{
+					szTempBuffer.Format(L"\n        %c%s", gDLL->getSymbolID(BULLET_CHAR), gDLL->getText("TXT_KEY_TRAIT_FREE_PROMOTION_ALL_UNIT_COMBATS").GetCString());
+					szHelpString.append(szTempBuffer);
+				}
+				if (GC.getTraitInfo(eTrait).isFreePromotionSetNoUnitCombat(iSet))
+				{
+					szTempBuffer.Format(L"\n        %c%s", gDLL->getSymbolID(BULLET_CHAR), gDLL->getText("TXT_KEY_TRAIT_FREE_PROMOTION_NO_UNIT_COMBAT").GetCString());
+					szHelpString.append(szTempBuffer);
+				}
+				CvWString szDomains;
+				bool bAllDomains = true;
+				for (iJ = 0; iJ < NUM_DOMAIN_TYPES; iJ++)
+				{
+					if (GC.getTraitInfo(eTrait).isFreePromotionSetDomain(iSet, iJ))
+					{
+						szDomains += (szDomains.empty() ? L"" : L", ");
+						szDomains += GC.getDomainInfo((DomainTypes)iJ).getDescription();
+					}
+					else
+					{
+						bAllDomains = false;
+					}
+				}
+				if (!bAllDomains)
+				{
+					szTempBuffer.Format(L"\n        %s", gDLL->getText("TXT_KEY_TRAIT_FREE_PROMOTION_DOMAINS", szDomains.GetCString()).GetCString());
+					szHelpString.append(szTempBuffer);
+				}
+			}
+		}
+
+		// No Civic Maintenance
+		for (iI = 0; iI < GC.getNumCivicOptionInfos(); ++iI)
+		{
+			if (GC.getCivicOptionInfo((CivicOptionTypes) iI).getTraitNoUpkeep(eTrait))
+			{
+				szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_NO_UPKEEP", GC.getCivicOptionInfo((CivicOptionTypes)iI).getTextKeyWide()));
+			}
+		}
+
+		// Increase Building/Unit Production Speeds
+		iLast = 0;
+		for (iI = 0; iI < GC.getNumSpecialUnitInfos(); ++iI)
+		{
+			if (GC.getSpecialUnitInfo((SpecialUnitTypes) iI).getProductionTraits(eTrait) != 0)
+			{
+				if (GC.getSpecialUnitInfo((SpecialUnitTypes) iI).getProductionTraits(eTrait) == 100)
+				{
+					szText = gDLL->getText("TXT_KEY_TRAIT_DOUBLE_SPEED");
+				}
+				else
+				{
+					szText = gDLL->getText("TXT_KEY_TRAIT_PRODUCTION_MODIFIER", GC.getSpecialUnitInfo((SpecialUnitTypes) iI).getProductionTraits(eTrait));
+				}
+				setListHelp(szHelpString, szText.GetCString(), GC.getSpecialUnitInfo((SpecialUnitTypes) iI).getDescription(), L", ", (GC.getSpecialUnitInfo((SpecialUnitTypes) iI).getProductionTraits(eTrait) != iLast));
+				iLast = GC.getSpecialUnitInfo((SpecialUnitTypes) iI).getProductionTraits(eTrait);
+			}
+		}
+
+		// Unit Classes
+		iLast = 0;
+		for (iI = 0; iI < GC.getNumUnitClassInfos();++iI)
+		{
+			if (eCivilization == NO_CIVILIZATION)
+			{
+				eLoopUnit = ((UnitTypes)(GC.getUnitClassInfo((UnitClassTypes)iI).getDefaultUnitIndex()));
+			}
+			else
+			{
+				eLoopUnit = ((UnitTypes)(GC.getCivilizationInfo(eCivilization).getCivilizationUnits(iI)));
+			}
+
+			if (eLoopUnit != NO_UNIT && !isWorldUnitClass((UnitClassTypes)iI))
+			{
+				if (GC.getUnitInfo(eLoopUnit).getProductionTraits(eTrait) != 0)
+				{
+					if (GC.getUnitInfo(eLoopUnit).getProductionTraits(eTrait) == 100)
+					{
+						szText = gDLL->getText("TXT_KEY_TRAIT_DOUBLE_SPEED");
+					}
+					else
+					{
+						szText = gDLL->getText("TXT_KEY_TRAIT_PRODUCTION_MODIFIER", GC.getUnitInfo(eLoopUnit).getProductionTraits(eTrait));
+					}
+					CvWString szUnit;
+					szUnit.Format(L"<link=literal>%s</link>", GC.getUnitInfo(eLoopUnit).getDescription());
+					setListHelp(szHelpString, szText.GetCString(), szUnit, L", ", (GC.getUnitInfo(eLoopUnit).getProductionTraits(eTrait) != iLast));
+					iLast = GC.getUnitInfo(eLoopUnit).getProductionTraits(eTrait);
+				}
+			}
+		}
+
+		// SpecialBuildings
+		iLast = 0;
+		for (iI = 0; iI < GC.getNumSpecialBuildingInfos(); ++iI)
+		{
+			// with SpecialBuildingProductionModifiers of the trait (changed by Trait Workshop)
+			int iSpecialBuildingProduction = GC.getSpecialBuildingInfo((SpecialBuildingTypes) iI).getProductionTraits(eTrait) + GC.getTraitInfo(eTrait).getSpecialBuildingProductionModifier(iI);
+			if (iSpecialBuildingProduction != 0)
+			{
+				if (iSpecialBuildingProduction == 100)
+				{
+					szText = gDLL->getText("TXT_KEY_TRAIT_DOUBLE_SPEED");
+				}
+				else
+				{
+					szText = gDLL->getText("TXT_KEY_TRAIT_PRODUCTION_MODIFIER", iSpecialBuildingProduction);
+				}
+				setListHelp(szHelpString, szText.GetCString(), GC.getSpecialBuildingInfo((SpecialBuildingTypes) iI).getDescription(), L", ", (iSpecialBuildingProduction != iLast));
+				iLast = iSpecialBuildingProduction;
+			}
+		}
+
+		// Buildings
+		iLast = 0;
+		for (iI = 0; iI < GC.getNumBuildingClassInfos(); ++iI)
+		{
+			if (eCivilization == NO_CIVILIZATION)
+			{
+				eLoopBuilding = ((BuildingTypes)(GC.getBuildingClassInfo((BuildingClassTypes)iI).getDefaultBuildingIndex()));
+			}
+			else
+			{
+				eLoopBuilding = ((BuildingTypes)(GC.getCivilizationInfo(eCivilization).getCivilizationBuildings(iI)));
+			}
+
+			if (eLoopBuilding != NO_BUILDING && !isWorldWonderClass((BuildingClassTypes)iI))
+			{
+				if (GC.getBuildingInfo(eLoopBuilding).getProductionTraits(eTrait) != 0)
+				{
+					if (GC.getBuildingInfo(eLoopBuilding).getProductionTraits(eTrait) == 100)
+					{
+						szText = gDLL->getText("TXT_KEY_TRAIT_DOUBLE_SPEED");
+					}
+					else
+					{
+						szText = gDLL->getText("TXT_KEY_TRAIT_PRODUCTION_MODIFIER", GC.getBuildingInfo(eLoopBuilding).getProductionTraits(eTrait));
+					}
+
+					CvWString szBuilding;
+					szBuilding.Format(L"<link=literal>%s</link>", GC.getBuildingInfo(eLoopBuilding).getDescription());
+					setListHelp(szHelpString, szText.GetCString(), szBuilding, L", ", (GC.getBuildingInfo(eLoopBuilding).getProductionTraits(eTrait) != iLast));
+					iLast = GC.getBuildingInfo(eLoopBuilding).getProductionTraits(eTrait);
+				}
+			}
+		}
+
+		// Buildings
+		iLast = 0;
+		for (iI = 0; iI < GC.getNumBuildingClassInfos(); ++iI)
+		{
+			if (eCivilization == NO_CIVILIZATION)
+			{
+				eLoopBuilding = ((BuildingTypes)(GC.getBuildingClassInfo((BuildingClassTypes)iI).getDefaultBuildingIndex()));
+			}
+			else
+			{
+				eLoopBuilding = ((BuildingTypes)(GC.getCivilizationInfo(eCivilization).getCivilizationBuildings(iI)));
+			}
+
+			if (eLoopBuilding != NO_BUILDING && !isWorldWonderClass((BuildingClassTypes)iI))
+			{
+				int iHappiness = GC.getBuildingInfo(eLoopBuilding).getHappinessTraits(eTrait);
+				if (iHappiness != 0)
+				{
+					if (iHappiness > 0)
+					{
+						szText = gDLL->getText("TXT_KEY_TRAIT_BUILDING_HAPPINESS", iHappiness, gDLL->getSymbolID(HAPPY_CHAR));
+					}
+					else
+					{
+						szText = gDLL->getText("TXT_KEY_TRAIT_BUILDING_HAPPINESS", -iHappiness, gDLL->getSymbolID(UNHAPPY_CHAR));
+					}
+
+					CvWString szBuilding;
+					szBuilding.Format(L"<link=literal>%s</link>", GC.getBuildingInfo(eLoopBuilding).getDescription());
+					setListHelp(szHelpString, szText.GetCString(), szBuilding, L", ", (iHappiness != iLast));
+					iLast = iHappiness;
+				}
+			}
+		}
+
+	}
+
+//	return szHelpString;
+}
+
+// The traits the player has now (added by Trait Workshop): also the traits given during the game (FreeTraits)
+void CvGameTextMgr::parsePlayerLeaderTraits(CvWStringBuffer &szHelpString, PlayerTypes ePlayer, bool bDawnOfMan)
+{
+	if (ePlayer == NO_PLAYER)
+	{
+		return;
+	}
+
+	buildLeaderTraitsString(szHelpString, GET_PLAYER(ePlayer).getLeaderType(), GET_PLAYER(ePlayer).getCivilizationType(), ePlayer, bDawnOfMan, false);
+}
+
+// parseLeaderTraits: the traits of the leader and the civilization. With ePlayer (added by Trait Workshop): the traits the player
+// has now (CvPlayer::hasTrait)
+void CvGameTextMgr::buildLeaderTraitsString(CvWStringBuffer &szHelpString, LeaderHeadTypes eLeader, CivilizationTypes eCivilization, PlayerTypes ePlayer, bool bDawnOfMan, bool bCivilopediaText)
+{
+	PROFILE_FUNC();
+
+	CvWString szTempBuffer;	// Formatting
+	int iI;
+
+	//	Build help string
+	if (eLeader != NO_LEADER)
+	{
+		if (!bDawnOfMan && !bCivilopediaText)
+		{
+			szTempBuffer.Format( SETCOLR L"%s" ENDCOLR , TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"), GC.getLeaderHeadInfo(eLeader).getDescription());
+			szHelpString.append(szTempBuffer);
+		}
+
+		FAssert((GC.getNumTraitInfos() > 0) &&
+			"GC.getNumTraitInfos() is less than or equal to zero but is expected to be larger than zero in CvSimpleCivPicker::setLeaderText");
+
+		// Also list the civilization's traits, except on the leader's own Civilopedia page
+		bool bCivTraits = ((eCivilization != NO_CIVILIZATION) && !bCivilopediaText);
+
+		bool bFirst = true;
+		for (iI = 0; iI < GC.getNumTraitInfos(); ++iI)
+		{
+			if ((ePlayer != NO_PLAYER) ? GET_PLAYER(ePlayer).hasTrait((TraitTypes)iI) : (GC.getLeaderHeadInfo(eLeader).hasTrait(iI) || (bCivTraits && GC.getCivilizationInfo(eCivilization).hasTrait(iI))))
+			{
+				if (!bFirst)
+				{
+					if (bDawnOfMan)
+					{
+						szHelpString.append(L", ");
+					}
+				}
+				else
+				{
+					bFirst = false;
+				}
+				parseTraitsWithTurns(szHelpString, ((TraitTypes)iI), eCivilization, bDawnOfMan, ((ePlayer != NO_PLAYER) ? GET_PLAYER(ePlayer).getTraitTurns((TraitTypes)iI) : 0));
+			}
+		}
+	}
+	else
+	{
+		//	Random leader
+		szTempBuffer.Format( SETCOLR L"%s" ENDCOLR , TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"), gDLL->getText("TXT_KEY_TRAIT_PLAYER_UNKNOWN").c_str());
+		szHelpString.append(szTempBuffer);
+	}
+
+//	return szHelpString;
+}

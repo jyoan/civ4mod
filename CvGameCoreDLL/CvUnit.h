@@ -1011,6 +1011,12 @@ protected:
 	void resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition& kBattle);
 	void resolveAirCombat(CvUnit* pInterceptor, CvPlot* pPlot, CvAirMissionDefinition& kBattle);
 	void checkRemoveSelectionAfterAttack();
+
+	// added by Trait Workshop: whether a new unit of the type can be made on the plot (the summons of the spells and the
+	// enslavement of the promotions; CvUnitTags.cpp)
+	static bool canInitUnitOnPlot(UnitTypes eUnit, const CvPlot* pPlot, PlayerTypes ePlayer);
+	// added by Trait Workshop: true while a unit replaces another, so that neither PyOnCreated nor PyOnDeath runs (CvUnit.cpp)
+	static bool s_bReplacingUnit;
 };
 
 #endif

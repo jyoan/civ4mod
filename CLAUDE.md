@@ -117,6 +117,7 @@ Civ4 本体が MSVC 7.1 ランタイムなので、**新しい MSVC や Windows 
 
 - 新しい効果は、**志向などの Info に専用のタグを足す方式**で実装する
 - 志向のコードの置き場所: `CvTraitInfo` は `CvTraitInfo.cpp`、`CvPlayer` の志向の関数（`sumTraitValues`・`hasTraitFlag`・志向のタグの getter と効果）は `CvPlayerTraits.cpp`、志向の説明文の部品（`parseTrait〜`）は `CvGameTextMgrTrait.cpp`。ほかの Info と共有する XML 読み込みの関数は `CvInfosReadUtils.h`、説明文の関数は `CvGameTextMgrUtils.h` で宣言する（ファイル内だけで使う補助関数は `static`）
+- BtS のクラス（`CvCity`・`CvUnit`・`CvPlot`・`CvPlayer`・`CvTeam`・`CvGame`・`CvMap`・それぞれの AI・`CvGameTextMgr`・`CvInfos.h` の Info）に足す関数は、BtS のファイルに書かない（v3 から。ほかの Mod に組み込みやすくするため）。仕組みのあるものは機能ごとのファイル（`CvSpells.cpp`・`CvLendLease.cpp`・`CvExcommunication.cpp` など。複数のクラスの関数を入れてよい）、そのほかはクラスごとの `Cv<クラス>Tags.cpp`（`CvCityTags.cpp`・`CvUnitTags.cpp`・`CvInfoTags.cpp` など）に書く。各ファイルの中身は先頭のコメントにある。BtS のファイルに足すのは、呼び出しの行・メンバーの初期化・セーブの読み書きと、引数を変えた BtS の関数だけ。BtS のファイルの `static` の補助関数・変数をほかのファイルからも使うときは、クラスの `static` メンバーにするか、宣言を共有のヘッダー（`CvInfosReadUtils.h` など）に書く
 - **ダミー建物（全都市に無料で置く建物）で効果を代用しない**（建設候補に出る、未来の時代の開始で前提技術が与えられる、遷都に対応できない、イベントやスパイの対象になる）
 - 志向の効果のうち `CvPlayer::init()` で 1 回だけ適用されるもの（健康・幸福・商業・偉人率・労働者速度など）は、既存のセーブには反映されない。動作確認は新しいゲームで行う（ゲーム中に得た志向は `CvPlayer::processTrait` が足し引きする）
 - 志向の数値の合計は `CvPlayer::sumTraitValues(&CvTraitInfo::getFoo)`（引数 2 つまで）。ループを書かない

@@ -221,7 +221,7 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 - 2026-11-28（アメリカの植民地からの独立）。
 - 最初の都市を建てると、AI の文明が遠くでゲームに参加し、このプレイヤーはその属国になる（取引の属国。`TRADE_VASSAL`）。
 - `<FoundingOverlord>` に `CivilizationType`・`LeaderType`・`HandicapType`・`CivilizationTypes`（意味は `FoundingVassal` と同じ）と、黄金期の `iPeaceGoldenAgePercent`・`iCityGoldenAgePercent`・`iEliminateGoldenAgePercent` を書く（すべて省略可。タグを書けば有効）。
-- **発動**: `CvPlayer::found` の最後、`doFoundingVassal` の次の `doFoundingOverlord`（`CvPlayerTraits.cpp`）。1 プレイヤーにつき 1 回（`m_bFoundingOverlordDone`）。複数の志向が持つときは番号の小さい志向。
+- **発動**: `CvPlayer::found` の最後、`doFoundingVassal` の次の `doFoundingOverlord`（`CvFoundingVassal.cpp`）。1 プレイヤーにつき 1 回（`m_bFoundingOverlordDone`）。複数の志向が持つときは番号の小さい志向。
 - 何も起きないとき: 属国なしのオプション、すでに誰かの属国、空きの枠がない、文明か指導者が残っていない、置ける場所がない。
 - **枠・文明・指導者・AI の補正**: `FoundingVassal` と同じ処理（`findJoiningPlayerSlot`・`chooseJoiningCivAndLeader`・`initJoiningPlayer` に分けて共有）。
 - **技術**: ゲーム開始時と同じ無料の技術（難易度の `FreeTechs`・`AIFreeTechs`、開始時代より前の時代の技術、文明の `FreeTechs`）。プレイヤーの技術は受け継がない。

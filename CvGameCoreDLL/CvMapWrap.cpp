@@ -1,0 +1,604 @@
+// CvMapWrap.cpp (added by Trait Workshop)
+//
+// MapWrap of the traits: an edge of the map is connected while a living player has a trait with it
+// (CvMap::updateTraitWrap, CvMap::setWrap), with what changes at that edge (the cities and their culture), and the ice
+// that melts with bMeltIce and comes back (CvMap::setIceMelted, rescueIceTrappedUnits).
+
+#include "CvGameCoreDLL.h"
+#include <algorithm>
+#include "CvMap.h"
+#include "CvCity.h"
+#include "CvPlotGroup.h"
+#include "CvGlobals.h"
+#include "CvGameAI.h"
+#include "CvPlayerAI.h"
+#include "CvRandom.h"
+#include "CvGameCoreUtils.h"
+#include "CvFractal.h"
+#include "CvPlot.h"
+#include "CvMapGenerator.h"
+#include "FAStarNode.h"
+#include "CvInitCore.h"
+#include "CvInfos.h"
+#include "FProfiler.h"
+#include "CyArgsList.h"
+#include "CvDLLEngineIFaceBase.h"
+#include "CvDLLInterfaceIFaceBase.h"
+#include "CvDLLIniParserIFaceBase.h"
+#include "CvDLLFAStarIFaceBase.h"
+#include "CvDLLPythonIFaceBase.h"
+#include "CvGame.h"
+#include "CvTeamAI.h"
+#include "CvArtFileMgr.h"
+#include "CvDiploParameters.h"
+#include "CvReplayMessage.h"
+#include "CvPopupInfo.h"
+#include "CvReplayInfo.h"
+#include "CvGameTextMgr.h"
+#include <set>
+#include "CvEventReporter.h"
+#include "CvMessageControl.h"
+
+static void rescueIceTrappedUnits(const std::vector<int>& aiFrozenPlots);
+
+// MapWrap of the traits during the game (added by Trait Workshop): an edge of the map is connected while a living player has a
+// trait with bWrapX (east and west) or bWrapY (north and south), on top of the wrapping the map was made with (the map
+// script and the traits the players started with, which stay: m_bBaseWrapX, m_bBaseWrapY). Called when a player gains or
+// loses such a trait (CvPlayer::changeFreeTraitCount), when a player with such a trait dies or revives (CvPlayer::setAlive)
+// and at the start of the game (CvGame::setFinalInitialized). The ice of the map melts while such a trait with bMeltIce
+// connects an edge the map was not made with (setIceMelted)
+void CvMap::updateTraitWrap()
+{
+	std::vector<int> aiFrozenPlots;
+	CvWString szBuffer;
+	bool bNewWrapX;
+	bool bNewWrapY;
+	bool bMeltIce;
+	bool bIceChanged;
+	int iI;
+
+	if (numPlotsINLINE() == 0)
+	{
+		return;
+	}
+
+	bNewWrapX = m_bBaseWrapX;
+	bNewWrapY = m_bBaseWrapY;
+	bMeltIce = false;
+
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+
+		if (kPlayer.isAlive())
+		{
+			if (kPlayer.hasTraitFlag(&CvTraitInfo::isWrapX))
+			{
+				bNewWrapX = true;
+			}
+			if (kPlayer.hasTraitFlag(&CvTraitInfo::isWrapY))
+			{
+				bNewWrapY = true;
+			}
+			if ((!m_bBaseWrapX && kPlayer.hasTraitFlag(&CvTraitInfo::isMeltIceX)) || (!m_bBaseWrapY && kPlayer.hasTraitFlag(&CvTraitInfo::isMeltIceY)))
+			{
+				bMeltIce = true;
+			}
+		}
+	}
+
+	// The ice melts before the edges are connected, with the edges its art was drawn with: once the landscape was rebuilt for
+	// the new edges (setWrap), the engine left the art of the ice of the row next to the south edge on the screen when the
+	// north and south edges were connected. The ice comes back after the edges are disconnected, so that it shuts in the
+	// units as the edges now are
+	if (bMeltIce)
+	{
+		bIceChanged = setIceMelted(true, aiFrozenPlots);
+		setWrap(bNewWrapX, bNewWrapY);
+	}
+	else
+	{
+		setWrap(bNewWrapX, bNewWrapY);
+		bIceChanged = setIceMelted(false, aiFrozenPlots);
+	}
+
+	if (bIceChanged)
+	{
+		if (GC.getGameINLINE().isFinalInitialized())
+		{
+			szBuffer = gDLL->getText(bMeltIce ? "TXT_KEY_MAP_ICE_MELTED" : "TXT_KEY_MAP_ICE_FROZEN");
+
+			for (iI = 0; iI < MAX_PLAYERS; iI++)
+			{
+				if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).isHuman())
+				{
+					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+				}
+			}
+		}
+
+		if (!bMeltIce)
+		{
+			rescueIceTrappedUnits(aiFrozenPlots);	// after the message about the ice
+		}
+	}
+}
+
+// Whether a city reaches an edge of the map whose wrapping changes (CvMap::setWrap): its plots up to iReach plots away (its
+// city plots: getPlotRadius, its culture range: getCultureRange)
+static bool isCityAtChangingEdge(const CvCity* pCity, int iReach, bool bChangeX, bool bChangeY)
+{
+	CvMap& kMap = GC.getMapINLINE();
+
+	if (bChangeX && ((pCity->getX_INLINE() < iReach) || (pCity->getX_INLINE() >= kMap.getGridWidthINLINE() - iReach)))
+	{
+		return true;
+	}
+
+	if (bChangeY && ((pCity->getY_INLINE() < iReach) || (pCity->getY_INLINE() >= kMap.getGridHeightINLINE() - iReach)))
+	{
+		return true;
+	}
+
+	return false;
+}
+
+// The plots of the culture range of the city with the current wrapping, with their range indexes and the owner, as
+// CvCity::changeCultureRangeCitiesAround counts them (CvMap::setWrap)
+static void addCultureRangePlots(const CvCity* pCity, std::vector<CvPlot*>& apPlots, std::vector<int>& aiRanges, std::vector<PlayerTypes>& aeOwners)
+{
+	CvPlot* pLoopPlot;
+	int iRange;
+	int iCultureRange;
+	int iDX, iDY;
+
+	iRange = pCity->getCultureRange();
+
+	for (iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			iCultureRange = pCity->cultureDistance(iDX, iDY);
+
+			if (iCultureRange <= iRange)
+			{
+				pLoopPlot = plotXY(pCity->getX_INLINE(), pCity->getY_INLINE(), iDX, iDY);
+
+				if (pLoopPlot != NULL)
+				{
+					apPlots.push_back(pLoopPlot);
+					aiRanges.push_back(std::min(iCultureRange, GC.getNumCultureLevelInfos() - 1));
+					aeOwners.push_back(pCity->getOwnerINLINE());
+				}
+			}
+		}
+	}
+}
+
+// Connects or disconnects the edges of the map during the game (added by Trait Workshop, for MapWrap of the traits). As in
+// CvTeam::changeExtraWaterSeeFromCount, the sight is taken away before the change and given again after it. The cities
+// whose city plots reach a changing edge leave their plots and count their city plots again (CvCity::beginMapWrapChange,
+// endMapWrapChange). The cities whose culture range reaches a changing edge count it again: the plots of the new range
+// first, then the plots of the old range are taken away, as a city move does, so the plots in both keep their owner. That
+// is done after the sight is back, because a plot that changes its owner moves the sight of its owner. The plots across a
+// removed connection lose their owner at once; the plots across a new one have no culture yet and are owned when the city
+// spreads its culture there (CvCity::doPlotCulture, when its culture grows at the end of the turn). The path finders,
+// the areas and the mountain ranges are made again, the trade routes and the maintenance follow, and the landscape is
+// rebuilt
+void CvMap::setWrap(bool bNewWrapX, bool bNewWrapY)
+{
+	std::vector<CvCity*> apEdgeCities;
+	std::vector<CvCity*> apCultureCities;
+	std::vector<CvPlot*> apOldCulturePlots;	// the culture ranges of apCultureCities before the change
+	std::vector<int> aiOldCultureRanges;
+	std::vector<PlayerTypes> aeOldCultureOwners;
+	CvWString szBuffer;
+	CvCity* pLoopCity;
+	bool bChangeX;
+	bool bChangeY;
+	int iI, iLoop;
+
+	bChangeX = (bNewWrapX != isWrapXINLINE());
+	bChangeY = (bNewWrapY != isWrapYINLINE());
+
+	if (!bChangeX && !bChangeY)
+	{
+		return;
+	}
+
+	updateSight(false);
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive())
+		{
+			for (pLoopCity = GET_PLAYER((PlayerTypes)iI).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER((PlayerTypes)iI).nextCity(&iLoop))
+			{
+				if (isCityAtChangingEdge(pLoopCity, pLoopCity->getPlotRadius(), bChangeX, bChangeY))
+				{
+					pLoopCity->beginMapWrapChange();
+					apEdgeCities.push_back(pLoopCity);
+				}
+
+				if (isCityAtChangingEdge(pLoopCity, pLoopCity->getCultureRange(), bChangeX, bChangeY))
+				{
+					addCultureRangePlots(pLoopCity, apOldCulturePlots, aiOldCultureRanges, aeOldCultureOwners);
+					apCultureCities.push_back(pLoopCity);
+				}
+			}
+		}
+	}
+
+	m_bWrapX = bNewWrapX;
+	m_bWrapY = bNewWrapY;
+
+	setup();	// the path finders are given the wrapping
+	recalculateAreas();
+	setPeakRangesDirty();
+
+	updateSight(true);	// and the plot groups
+
+	for (iI = 0; iI < (int)apCultureCities.size(); iI++)
+	{
+		apCultureCities[iI]->changeCultureRangeCitiesAround(apCultureCities[iI]->plot(), 1);
+	}
+
+	for (iI = 0; iI < (int)apOldCulturePlots.size(); iI++)
+	{
+		apOldCulturePlots[iI]->changeCultureRangeCities(aeOldCultureOwners[iI], aiOldCultureRanges[iI], -1, false);
+	}
+
+	updateWorkingCity();
+
+	for (iI = 0; iI < (int)apEdgeCities.size(); iI++)
+	{
+		apEdgeCities[iI]->endMapWrapChange();
+	}
+
+	if (!apCultureCities.empty())
+	{
+		GC.getGameINLINE().updatePlotGroups();	// the owners the culture ranges changed
+	}
+	updateIrrigated();
+	updateYield();
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive())
+		{
+			GET_PLAYER((PlayerTypes)iI).updateMaintenance();	// the distance to the palace
+			GET_PLAYER((PlayerTypes)iI).updateNearbyCityCommerce();	// NearbyCityCommerce of the traits
+			GET_PLAYER((PlayerTypes)iI).updateCommerce();	// the modifiers of the buildings of the areas
+		}
+	}
+
+	GC.getGameINLINE().updateTradeRoutes();
+
+	if (GC.IsGraphicsInitialized())
+	{
+		// As CvMap::setAllPlotTypes (the World Builder)
+		gDLL->getEngineIFace()->RebuildAllPlots();
+		updateMinimapColor();
+		gDLL->getEngineIFace()->SetDirty(MinimapTexture_DIRTY_BIT, true);
+		gDLL->getEngineIFace()->SetDirty(GlobeTexture_DIRTY_BIT, true);
+		gDLL->getInterfaceIFace()->setDirty(ColoredPlots_DIRTY_BIT, true);
+	}
+
+	if (GC.getGameINLINE().isFinalInitialized())
+	{
+		for (iI = 0; iI < MAX_PLAYERS; iI++)
+		{
+			if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).isHuman())
+			{
+				if (bChangeX)
+				{
+					szBuffer = gDLL->getText(isWrapXINLINE() ? "TXT_KEY_MAP_WRAP_X_ON" : "TXT_KEY_MAP_WRAP_X_OFF");
+					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+				}
+				if (bChangeY)
+				{
+					szBuffer = gDLL->getText(isWrapYINLINE() ? "TXT_KEY_MAP_WRAP_Y_ON" : "TXT_KEY_MAP_WRAP_Y_OFF");
+					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+				}
+			}
+		}
+	}
+}
+
+// The ice of MapWrap/bMeltIce (CvMap::setIceMelted): the impassable features on water (FEATURE_ICE in BtS)
+static bool isMeltableIce(const CvPlot* pPlot)
+{
+	return (pPlot->isWater() && pPlot->getFeatureType() != NO_FEATURE && GC.getFeatureInfo(pPlot->getFeatureType()).isImpassable());
+}
+
+// Water a ship can enter (rescueIceTrappedUnits): not the ice
+static bool isOpenWater(const CvPlot* pPlot)
+{
+	return (pPlot->isWater() && !pPlot->isImpassable());
+}
+
+// The sea units the ice that came back shuts in (CvMap::updateTraitWrap, after setIceMelted): a unit on a plot that froze,
+// or in a part of the sea the ice cut off from the largest part of its area (the open sea), moves to the nearest plot of
+// that largest part it can be in, with the conditions of CvUnit::jumpToNearestValidPlot (its cargo goes with it). The parts
+// are the plots of open water joined through the eight directions; only the areas with a plot that froze are looked at. A
+// unit that can cross impassable plots stays, and so does a unit with nowhere to go
+static void rescueIceTrappedUnits(const std::vector<int>& aiFrozenPlots)
+{
+	CvMap& kMap = GC.getMapINLINE();
+	std::vector<int> aiPart(kMap.numPlotsINLINE(), -1);	// the part of each plot of open water in the areas looked at
+	std::vector<int> aiPartSize;
+	std::vector<int> aiPartArea;	// the ID of the area of each part
+	std::vector<int> aiAreas;	// the IDs of the areas with a plot that froze
+	std::vector<int> aiMainParts;	// the largest part of each of them, -1 if it has no open water
+	std::vector<int> aiStack;
+	std::vector<CvUnit*> apTrappedUnits;
+	std::vector<int> aiTrappedMainParts;	// the part each of them moves to
+	CvWString szBuffer;
+	CvPlot* pLoopPlot;
+	CvPlot* pPartPlot;
+	CvPlot* pAdjacentPlot;
+	CvPlot* pBestPlot;
+	CvUnit* pLoopUnit;
+	std::vector<int>::iterator it;
+	int iPart;
+	int iMainPart;
+	int iIndex;
+	int iValue;
+	int iBestValue;
+	int iI, iJ, iLoop;
+
+	for (iI = 0; iI < (int)aiFrozenPlots.size(); iI++)
+	{
+		pLoopPlot = kMap.plotByIndexINLINE(aiFrozenPlots[iI]);
+
+		if (std::find(aiAreas.begin(), aiAreas.end(), pLoopPlot->getArea()) == aiAreas.end())
+		{
+			aiAreas.push_back(pLoopPlot->getArea());
+		}
+	}
+
+	if (aiAreas.empty())
+	{
+		return;
+	}
+
+	for (iI = 0; iI < kMap.numPlotsINLINE(); iI++)
+	{
+		pLoopPlot = kMap.plotByIndexINLINE(iI);
+
+		if (aiPart[iI] == -1 && isOpenWater(pLoopPlot) && std::find(aiAreas.begin(), aiAreas.end(), pLoopPlot->getArea()) != aiAreas.end())
+		{
+			iPart = (int)aiPartSize.size();
+			aiPartSize.push_back(0);
+			aiPartArea.push_back(pLoopPlot->getArea());
+			aiPart[iI] = iPart;
+			aiStack.push_back(iI);
+
+			while (!aiStack.empty())
+			{
+				pPartPlot = kMap.plotByIndexINLINE(aiStack.back());
+				aiStack.pop_back();
+				aiPartSize[iPart]++;
+
+				for (iJ = 0; iJ < NUM_DIRECTION_TYPES; iJ++)
+				{
+					pAdjacentPlot = plotDirection(pPartPlot->getX_INLINE(), pPartPlot->getY_INLINE(), (DirectionTypes)iJ);
+
+					if (pAdjacentPlot != NULL && isOpenWater(pAdjacentPlot))
+					{
+						iIndex = kMap.plotNumINLINE(pAdjacentPlot->getX_INLINE(), pAdjacentPlot->getY_INLINE());
+
+						if (aiPart[iIndex] == -1)
+						{
+							aiPart[iIndex] = iPart;
+							aiStack.push_back(iIndex);
+						}
+					}
+				}
+			}
+		}
+	}
+
+	for (iI = 0; iI < (int)aiAreas.size(); iI++)
+	{
+		iMainPart = -1;
+
+		for (iJ = 0; iJ < (int)aiPartSize.size(); iJ++)
+		{
+			if (aiPartArea[iJ] == aiAreas[iI] && (iMainPart == -1 || aiPartSize[iJ] > aiPartSize[iMainPart]))
+			{
+				iMainPart = iJ;
+			}
+		}
+
+		aiMainParts.push_back(iMainPart);
+	}
+
+	// The units are moved after they are all found
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive())
+		{
+			for (pLoopUnit = GET_PLAYER((PlayerTypes)iI).firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = GET_PLAYER((PlayerTypes)iI).nextUnit(&iLoop))
+			{
+				pLoopPlot = pLoopUnit->plot();
+
+				if (pLoopPlot != NULL && pLoopPlot->isWater() && pLoopUnit->getDomainType() == DOMAIN_SEA && !pLoopUnit->isCargo() && !pLoopUnit->canMoveImpassable())
+				{
+					it = std::find(aiAreas.begin(), aiAreas.end(), pLoopPlot->getArea());
+
+					if (it != aiAreas.end())
+					{
+						iMainPart = aiMainParts[it - aiAreas.begin()];
+
+						if (iMainPart != -1 && aiPart[kMap.plotNumINLINE(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE())] != iMainPart)
+						{
+							apTrappedUnits.push_back(pLoopUnit);
+							aiTrappedMainParts.push_back(iMainPart);
+						}
+					}
+				}
+			}
+		}
+	}
+
+	for (iI = 0; iI < (int)apTrappedUnits.size(); iI++)
+	{
+		pLoopUnit = apTrappedUnits[iI];
+		pBestPlot = NULL;
+		iBestValue = MAX_INT;
+
+		for (iJ = 0; iJ < kMap.numPlotsINLINE(); iJ++)
+		{
+			if (aiPart[iJ] == aiTrappedMainParts[iI])
+			{
+				pLoopPlot = kMap.plotByIndexINLINE(iJ);
+
+				if (pLoopPlot->isValidDomainForLocation(*pLoopUnit) && pLoopUnit->canMoveInto(pLoopPlot))
+				{
+					if (pLoopUnit->canEnterArea(pLoopPlot->getTeam(), pLoopPlot->area()) && !pLoopUnit->isEnemy(pLoopPlot->getTeam(), pLoopPlot))
+					{
+						if (pLoopPlot->isRevealed(pLoopUnit->getTeam(), false))
+						{
+							iValue = plotDistance(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+
+							if (iValue < iBestValue)
+							{
+								iBestValue = iValue;
+								pBestPlot = pLoopPlot;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		if (pBestPlot != NULL)
+		{
+			pLoopUnit->setXY(pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+
+			if (GET_PLAYER(pLoopUnit->getOwnerINLINE()).isHuman())
+			{
+				szBuffer = gDLL->getText("TXT_KEY_MAP_ICE_UNIT_MOVED", pLoopUnit->getNameKey());
+				gDLL->getInterfaceIFace()->addMessage(pLoopUnit->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_INFO, pLoopUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), true, true);
+			}
+		}
+	}
+}
+
+// MapWrap/bMeltIce of the traits (added by Trait Workshop): melts all the ice of the map (isMeltableIce), remembering where it was,
+// or brings it back there (not where a bonus, an improvement or another feature is now; aiFrozenPlots gets the plots it
+// came back to). The ice cuts the trade network (isTradeNetworkImpassable), so the plot groups are made again; it does not
+// change the areas. Returns whether a plot changed. Called by updateTraitWrap, which tells the players and moves the sea
+// units the ice that came back shuts in (rescueIceTrappedUnits)
+bool CvMap::setIceMelted(bool bNewValue, std::vector<int>& aiFrozenPlots)
+{
+	CvPlot* pLoopPlot;
+	FeatureTypes eFeature;
+	int iChanged;
+	int iI;
+
+	if (bNewValue == m_bIceMelted)
+	{
+		return false;
+	}
+
+	m_bIceMelted = bNewValue;
+	iChanged = 0;
+
+	if (bNewValue)
+	{
+		for (iI = 0; iI < numPlotsINLINE(); iI++)
+		{
+			pLoopPlot = plotByIndexINLINE(iI);
+
+			if (isMeltableIce(pLoopPlot))
+			{
+				m_aiMeltedIcePlots.push_back(iI);
+				m_aiMeltedIceFeatures.push_back(pLoopPlot->getFeatureType());
+				m_aiMeltedIceVarieties.push_back(pLoopPlot->getFeatureVariety());
+				pLoopPlot->setFeatureType(NO_FEATURE);
+				iChanged++;
+			}
+		}
+	}
+	else
+	{
+		for (iI = 0; iI < (int)m_aiMeltedIcePlots.size(); iI++)
+		{
+			pLoopPlot = plotByIndexINLINE(m_aiMeltedIcePlots[iI]);
+			eFeature = (FeatureTypes)m_aiMeltedIceFeatures[iI];
+
+			if (pLoopPlot != NULL && eFeature > NO_FEATURE && eFeature < GC.getNumFeatureInfos())
+			{
+				if (pLoopPlot->getBonusType() == NO_BONUS && pLoopPlot->getImprovementType() == NO_IMPROVEMENT && pLoopPlot->canHaveFeature(eFeature))
+				{
+					pLoopPlot->setFeatureType(eFeature, m_aiMeltedIceVarieties[iI]);
+					aiFrozenPlots.push_back(m_aiMeltedIcePlots[iI]);
+				}
+			}
+		}
+
+		m_aiMeltedIcePlots.clear();
+		m_aiMeltedIceFeatures.clear();
+		m_aiMeltedIceVarieties.clear();
+		iChanged = (int)aiFrozenPlots.size();
+	}
+
+	if (iChanged == 0)
+	{
+		return false;
+	}
+
+	GC.getGameINLINE().updatePlotGroups();
+
+	if (GC.IsGraphicsInitialized())
+	{
+		updateMinimapColor();
+		gDLL->getEngineIFace()->SetDirty(MinimapTexture_DIRTY_BIT, true);
+		gDLL->getEngineIFace()->SetDirty(GlobeTexture_DIRTY_BIT, true);
+	}
+
+	return true;
+}
+
+// Whether a civilization or leader in the game starts with a trait that connects the edges of the map (added by Trait Workshop):
+// MapWrap/bWrapX (east and west) or, with bNorthSouth, MapWrap/bWrapY (north and south). Used by CvMap::reset, so like
+// isTraitListInGame it asks the slots: the map is made before the players are. Only the traits the players start with count
+// (isStartingTrait); the traits given during the game connect the edges later (CvMap::updateTraitWrap). A slot whose
+// civilization or leader is not chosen yet does not count
+bool CvGame::isMapWrapInGame(bool bNorthSouth) const
+{
+	int iI, iJ;
+
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		SlotStatus eStatus = GC.getInitCore().getSlotStatus((PlayerTypes)iI);
+
+		if (eStatus == SS_TAKEN || eStatus == SS_COMPUTER)
+		{
+			CivilizationTypes eCiv = GC.getInitCore().getCiv((PlayerTypes)iI);
+			LeaderHeadTypes eLeader = GC.getInitCore().getLeader((PlayerTypes)iI);
+
+			if (eCiv == NO_CIVILIZATION || eLeader == NO_LEADER)
+			{
+				continue;
+			}
+
+			for (iJ = 0; iJ < GC.getNumTraitInfos(); iJ++)
+			{
+				const CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iJ);
+
+				if (bNorthSouth ? kTrait.isWrapY() : kTrait.isWrapX())
+				{
+					if (isStartingTrait(eCiv, eLeader, (TraitTypes)iJ))
+					{
+						return true;
+					}
+				}
+			}
+		}
+	}
+
+	return false;
+}

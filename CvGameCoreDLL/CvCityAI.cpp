@@ -6192,62 +6192,6 @@ bool CvCityAI::AI_chooseUnit(UnitTypes eUnit, UnitAITypes eUnitAI)
 }
 
 
-// A unit built with hammers that joins a city as a great person and needs a trait (PrereqOrTraits and GreatPeoples of the
-// unit; e.g. the thinkers of the Hundred Schools, added by Trait Workshop). The BtS AI never trains the great person unit AIs
-// (AI_unitValue gives them nothing). The cheapest one, with iOdds % chance. The unit then joins a city with its unit AI
-// (AI_join of CvUnitAI)
-bool CvCityAI::AI_chooseTraitGreatPerson(int iOdds)
-{
-	UnitTypes eBestUnit = NO_UNIT;
-	int iBestCost = MAX_INT;
-	int iI;
-	int iJ;
-
-	if (GC.getGameINLINE().getSorenRandNum(100, "AI choose trait great person") >= iOdds)
-	{
-		return false;
-	}
-
-	for (iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
-	{
-		UnitTypes eUnit = (UnitTypes)GET_PLAYER(getOwnerINLINE()).getCivilizationUnit(iI);
-		if (eUnit == NO_UNIT)
-		{
-			continue;
-		}
-
-		CvUnitInfo& kUnit = GC.getUnitInfo(eUnit);
-		if (kUnit.getNumPrereqOrTraits() <= 0 || kUnit.getProductionCost() <= 0)
-		{
-			continue;
-		}
-
-		bool bJoins = false;
-		for (iJ = 0; iJ < GC.getNumSpecialistInfos(); iJ++)
-		{
-			if (kUnit.getGreatPeoples(iJ))
-			{
-				bJoins = true;
-				break;
-			}
-		}
-
-		if (bJoins && canTrain(eUnit) && getProductionNeeded(eUnit) < iBestCost)
-		{
-			iBestCost = getProductionNeeded(eUnit);
-			eBestUnit = eUnit;
-		}
-	}
-
-	if (eBestUnit == NO_UNIT)
-	{
-		return false;
-	}
-
-	return AI_chooseUnit(eBestUnit, (UnitAITypes)GC.getUnitInfo(eBestUnit).getDefaultUnitAIType());
-}
-
-
 bool CvCityAI::AI_chooseDefender()
 {
 	if (plot()->plotCheck(PUF_isUnitAIType, UNITAI_CITY_SPECIAL, -1, getOwnerINLINE()) == NULL)
