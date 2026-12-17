@@ -2223,6 +2223,17 @@
 				<bMeltIce>1</bMeltIce>
 			</MapWrap>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_PYTHON_API</Type>
+			<Description>TXT_KEY_TRAIT_TEST_PYTHON_API</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_PYTHON_API_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_TEST_PYTHON_API_HELP</Help>
+			<LendLease>
+				<bLendLease>1</bLendLease>
+			</LendLease>
+			<PyOnBeginTurn>testPythonApiTurn(pPlayer)</PyOnBeginTurn>
+			<PyOnGained>testPythonApiGained(pPlayer)</PyOnGained>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

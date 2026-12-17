@@ -623,6 +623,112 @@ def testBarbarianPact(pPlayer):
 	while pCity:
 		showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_BARBARIAN_REVOLT', (pCity.getName(), pCity.getRevoltTestProbability(pPlayer.getID())))
 		(pCity, iter) = pBarbarian.nextCity(iter, False)
+def testPythonApiOther(pPlayer):
+	"Test data of the Python functions of the mechanisms (TRAIT_TEST_PYTHON_API): the first AI civilization the team of the player has met and is at peace with, None without one"
+	pTeam = gc.getTeam(pPlayer.getTeam())
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		pLoopPlayer = gc.getPlayer(iPlayer)
+		if pLoopPlayer.isAlive() and not pLoopPlayer.isHuman() and pLoopPlayer.getTeam() != pPlayer.getTeam():
+			if pTeam.isHasMet(pLoopPlayer.getTeam()) and not pTeam.isAtWar(pLoopPlayer.getTeam()):
+				return pLoopPlayer
+	return None
+
+def testPythonApiTraits(pPlayer):
+	"Test data (TRAIT_TEST_PYTHON_API): the number of traits of the player"
+	iCount = 0
+	for iTrait in range(gc.getNumTraitInfos()):
+		if pPlayer.hasTrait(iTrait):
+			iCount += 1
+	return iCount
+
+def testPythonApiGained(pPlayer):
+	"Test data (TRAIT_TEST_PYTHON_API, PyOnGained): calls once the functions that change another civilization, with the AI civilization of testPythonApiOther, and shows the results in the event log"
+	pOther = testPythonApiOther(pPlayer)
+	if not pOther:
+		showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnGained', 'no AI civilization met at peace'))
+		return
+	iOther = pOther.getID()
+	szOther = pOther.getName()
+
+	# Lend-lease first: the excommunication stops the trade
+	pCapital = pPlayer.getCapitalCity()
+	pSend = None
+	if not pCapital.isNone():
+		pPlot = pCapital.plot()
+		for i in range(pPlot.getNumUnits()):
+			pUnit = pPlot.getUnit(i)
+			if not pSend and pUnit.getOwner() == pPlayer.getID():
+				pSend = pUnit
+	if pSend:
+		iUnitID = pSend.getID()
+		szUnit = pSend.getName()
+		pPlayer.lendLease(iOther, iUnitID)
+		showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('lendLease', szUnit + ' -> ' + szOther + ', sent ' + str(pPlayer.getUnit(iUnitID).isNone())))
+	else:
+		showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('lendLease', 'no unit in the capital'))
+
+	iBefore = pOther.getLiberationAttitude(pPlayer.getID())
+	pOther.changeLiberationAttitude(pPlayer.getID(), 3)
+	showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('changeLiberationAttitude', szOther + ' ' + str(iBefore) + ' -> ' + str(pOther.getLiberationAttitude(pPlayer.getID()))))
+
+	iBefore = testPythonApiTraits(pPlayer)
+	pPlayer.gainBasicTraitsOf(iOther, False, 'TXT_KEY_MISC_TRAIT_GAINED_BY_FRIENDLY')
+	showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('gainBasicTraitsOf', szOther + ', traits ' + str(iBefore) + ' -> ' + str(testPythonApiTraits(pPlayer))))
+
+	pJoin = None
+	(pUnit, iter) = pOther.firstUnit(False)
+	while pUnit and not pJoin:
+		if pUnit.getDomainType() == DomainTypes.DOMAIN_LAND and not pUnit.plot().isCity() and not pUnit.isCargo() and not pUnit.hasCargo():
+			pJoin = pUnit
+		(pUnit, iter) = pOther.nextUnit(iter, False)
+	if pJoin:
+		szUnit = pJoin.getName()
+		pNewUnit = pJoin.joinPlayer(pPlayer.getID())
+		if pNewUnit.isNone():
+			showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('joinPlayer', szUnit + ' of ' + szOther + ': None'))
+		else:
+			showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('joinPlayer', szUnit + ' of ' + szOther + ' -> ' + pNewUnit.getName() + ' (%d, %d), owner %s' % (pNewUnit.getX(), pNewUnit.getY(), gc.getPlayer(pNewUnit.getOwner()).getName())))
+	else:
+		showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('joinPlayer', szOther + ' has no land unit outside its cities'))
+
+	pOther.excommunicate(gc.getInfoTypeForString('VOTE_EXCOMMUNICATE'), gc.getInfoTypeForString('DIPLOVOTE_POPE'))
+	showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('excommunicate', szOther + ': anarchy %d, religion %s, unhappiness %d, turns left %d' % (pOther.getAnarchyTurns(), infoDescription('Religion', pOther.getExcommunicationReligion()), pOther.getExcommunicationUnhappiness(), pOther.getExcommunicationTurnsLeft())))
+
+def testPythonApiTurn(pPlayer):
+	"Test data (TRAIT_TEST_PYTHON_API, PyOnBeginTurn): changes the walls of the plot of the capital (4 steps by the game turn), transforms the improvements of the plots of the player that transform and ends the crusades, and shows the results in the event log"
+	pCapital = pPlayer.getCapitalCity()
+	if not pCapital.isNone():
+		pPlot = pCapital.plot()
+		iStep = gc.getGame().getGameTurn() % 4
+		if iStep == 0:
+			pPlot.setLabyrinthWall(CardinalDirectionTypes.CARDINALDIRECTION_NORTH, True)
+			pPlot.setLabyrinthWall(CardinalDirectionTypes.CARDINALDIRECTION_EAST, True)
+			szCall = 'setLabyrinthWall N, E'
+		elif iStep == 1:
+			pPlot.clearLabyrinthWalls()
+			szCall = 'clearLabyrinthWalls'
+		elif iStep == 2:
+			pPlot.setLabyrinthWall(CardinalDirectionTypes.CARDINALDIRECTION_SOUTH, True)
+			pPlot.setLabyrinthWall(CardinalDirectionTypes.CARDINALDIRECTION_WEST, True)
+			szCall = 'setLabyrinthWall S, W'
+		else:
+			pPlayer.clearLabyrinth()
+			szCall = 'clearLabyrinth'
+		showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', (szCall, 'walls %d, north %s, south %s' % (pPlot.getLabyrinthWalls(), str(pPlot.isLabyrinthWall(CardinalDirectionTypes.CARDINALDIRECTION_NORTH)), str(pPlot.isLabyrinthWall(CardinalDirectionTypes.CARDINALDIRECTION_SOUTH)))))
+
+	for iI in range(CyMap().numPlots()):
+		pLoopPlot = CyMap().plotByIndex(iI)
+		if pLoopPlot.getOwner() == pPlayer.getID():
+			eImprovement = pLoopPlot.getImprovementType()
+			if eImprovement != -1 and gc.getGame().getImprovementTransformTurns(eImprovement) > 0:
+				bDone = pLoopPlot.transformImprovement()
+				showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('transformImprovement', '(%d, %d) %s -> %s, %s' % (pLoopPlot.getX(), pLoopPlot.getY(), infoDescription('Improvement', eImprovement), infoDescription('Improvement', pLoopPlot.getImprovementType()), str(bDone))))
+
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		pLoopPlayer = gc.getPlayer(iPlayer)
+		if pLoopPlayer.isAlive() and pLoopPlayer.getCrusadeVote() != -1:
+			pLoopPlayer.endCrusade()
+			showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('endCrusade', pLoopPlayer.getName() + ': vote %d, turns %d, cooldown %d' % (pLoopPlayer.getCrusadeVote(), pLoopPlayer.getCrusadeTurns(), pLoopPlayer.getCrusadeCooldown())))
 # <<< TEST DATA
 
 ## The parts split into their own files (they import this file, so these imports stay at the end)

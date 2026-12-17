@@ -37,6 +37,7 @@ void CyUnitPythonInterface1(python::class_<CyUnit>& x)
 		.def("setDuration", &CyUnit::setDuration, "void (int iNewValue) (added by Trait Workshop)")
 		.def("changeDuration", &CyUnit::changeDuration, "void (int iChange) (added by Trait Workshop)")
 		.def("getDelayedSpell", &CyUnit::getDelayedSpell, "int () - the spell with iDelay the unit is casting, or -1 (added by Trait Workshop)")
+		.def("joinPlayer", &CyUnit::joinPlayer, python::return_value_policy<python::manage_new_object>(), "CyUnit* (int ePlayer) - the unit becomes a unit of ePlayer on the same plot, with its experience and promotions; not on a transport or with cargo. Returns the new unit, isNone if nothing happened (added by Trait Workshop)")
 
 		.def("getPathEndTurnPlot", &CyUnit::getPathEndTurnPlot, python::return_value_policy<python::manage_new_object>(), "CyPlot* ()")
 		.def("generatePath", &CyUnit::generatePath, "bool (CyPlot* pToPlot, int iFlags = 0, bool bReuse = false, int* piPathTurns = NULL)")

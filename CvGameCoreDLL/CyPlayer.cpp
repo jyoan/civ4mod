@@ -2616,6 +2616,56 @@ bool CyPlayer::hasLabyrinth()
 	return m_pPlayer ? m_pPlayer->hasLabyrinth() : false;
 }
 
+// Functions that set the mechanisms of the mod going (added by Trait Workshop). They change the game: call them where the
+// code runs on every computer of a multiplayer game (the hooks and the events), not from a screen
+void CyPlayer::clearLabyrinth()
+{
+	if (m_pPlayer)
+	{
+		m_pPlayer->clearLabyrinth();
+	}
+}
+
+void CyPlayer::excommunicate(int /*VoteTypes*/ eVote, int /*VoteSourceTypes*/ eVoteSource)
+{
+	if (m_pPlayer && m_pPlayer->isAlive() && eVote >= 0 && eVote < GC.getNumVoteInfos() && eVoteSource >= 0 && eVoteSource < GC.getNumVoteSourceInfos())
+	{
+		m_pPlayer->excommunicate((VoteTypes)eVote, (VoteSourceTypes)eVoteSource);
+	}
+}
+
+void CyPlayer::endCrusade()
+{
+	if (m_pPlayer)
+	{
+		m_pPlayer->endCrusade();
+	}
+}
+
+void CyPlayer::lendLease(int /*PlayerTypes*/ eTarget, int iUnitID)
+{
+	if (m_pPlayer && eTarget >= 0 && eTarget < MAX_PLAYERS)
+	{
+		m_pPlayer->lendLease((PlayerTypes)eTarget, iUnitID);
+	}
+}
+
+void CyPlayer::changeLiberationAttitude(int /*PlayerTypes*/ ePlayer, int iChange)
+{
+	if (m_pPlayer && ePlayer >= 0 && ePlayer < MAX_PLAYERS)
+	{
+		m_pPlayer->changeLiberationAttitude((PlayerTypes)ePlayer, iChange);
+	}
+}
+
+void CyPlayer::gainBasicTraitsOf(int /*PlayerTypes*/ eFrom, bool bAll, std::string szMessageKey)
+{
+	if (m_pPlayer && eFrom >= 0 && eFrom < MAX_PLAYERS && !szMessageKey.empty())
+	{
+		m_pPlayer->gainBasicTraitsOf((PlayerTypes)eFrom, bAll, szMessageKey.c_str());
+	}
+}
+
 bool CyPlayer::isConquestHeal()
 {
 	return m_pPlayer ? m_pPlayer->isConquestHeal() : false;

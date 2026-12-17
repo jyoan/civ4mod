@@ -190,6 +190,7 @@ OBJS = \
 	$(INTDIR)\CyPlayer.obj \
 	$(INTDIR)\CyPlayerInterface1.obj \
 	$(INTDIR)\CyPlayerInterface2.obj \
+	$(INTDIR)\CyPlayerInterface3.obj \
 	$(INTDIR)\CyPlot.obj \
 	$(INTDIR)\CyPlotInterface1.obj \
 	$(INTDIR)\CyRandomInterface.obj \

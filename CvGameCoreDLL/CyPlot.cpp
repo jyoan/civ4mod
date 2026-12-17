@@ -533,6 +533,45 @@ int CyPlot::getTransformTurnsLeft()
 	return m_pPlot ? m_pPlot->getTransformTurnsLeft() : -1;
 }
 
+// The improvement transforms now, as after its Transform/iTurns turns of work (added by Trait Workshop): the city that works the
+// plot gets the bonus of bAbsorbBonus. Nothing for an improvement without Transform
+bool CyPlot::transformImprovement()
+{
+	if (m_pPlot == NULL || m_pPlot->getImprovementType() == NO_IMPROVEMENT || GC.getGameINLINE().getImprovementTransformTurns(m_pPlot->getImprovementType()) <= 0)
+	{
+		return false;
+	}
+	m_pPlot->transformImprovement(m_pPlot->getWorkingCity());
+	return true;
+}
+
+// The walls of the labyrinth on the edges of the plot (added by Trait Workshop, CvLabyrinth.cpp)
+int CyPlot::getLabyrinthWalls()
+{
+	return m_pPlot ? m_pPlot->getLabyrinthWalls() : 0;
+}
+
+bool CyPlot::isLabyrinthWall(int /*CardinalDirectionTypes*/ eEdge)
+{
+	return (m_pPlot && eEdge >= 0 && eEdge < NUM_CARDINALDIRECTION_TYPES) ? m_pPlot->isLabyrinthWall((CardinalDirectionTypes)eEdge) : false;
+}
+
+void CyPlot::setLabyrinthWall(int /*CardinalDirectionTypes*/ eEdge, bool bNewValue)
+{
+	if (m_pPlot && eEdge >= 0 && eEdge < NUM_CARDINALDIRECTION_TYPES)
+	{
+		m_pPlot->setLabyrinthWall((CardinalDirectionTypes)eEdge, bNewValue);
+	}
+}
+
+void CyPlot::clearLabyrinthWalls()
+{
+	if (m_pPlot)
+	{
+		m_pPlot->clearLabyrinthWalls();
+	}
+}
+
 void CyPlot::setUpgradeProgress(int iNewValue)
 {
 	if (m_pPlot)

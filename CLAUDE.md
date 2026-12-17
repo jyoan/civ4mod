@@ -37,7 +37,7 @@ build.bat en         英語版 DLL を CvGameCoreDLL\Release_en\ にビルド（
 - 出力の `check_refs:` の行を見て、エラーが出ていたら直す（配置は続くので見落としやすい）
 - 元ソースは `/W3` で**警告 0 件**。警告が出たら自分の変更が原因
 - コンパイラの上限に達しているファイル（`.def` を足す先を変える）:
-  - `CyPlayerInterface1.cpp`・`CyCityInterface1.cpp`（C1067）→ `CyPlayer` は `CyPlayerInterface2.cpp` の末尾、`CyCity` は `CyCityInterface2.cpp` に書く
+  - `CyPlayerInterface1.cpp`・`CyPlayerInterface2.cpp`・`CyCityInterface1.cpp`（C1067）→ `CyPlayer` は `CyPlayerInterface3.cpp`、`CyCity` は `CyCityInterface2.cpp` に書く
   - `CyInfoInterface3.cpp`（C1204。同じファイルの別の関数に分けても出る）→ `CvTraitInfo` は `CyInfoInterface4.cpp` の `CyInfoPythonInterfaceTrait2` に書く
 - 新しい `.cpp` を追加したら Makefile の `OBJS` に 1 行足す（ワイルドカードは使っていない）
 - `Makefile` と `build.bat` は ASCII のみ・CRLF

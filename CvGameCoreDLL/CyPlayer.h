@@ -579,6 +579,13 @@ public:
 	bool isTechPrereqsKnown(int /*TechTypes*/ eTech, bool bTrade);	// added by Trait Workshop
 	bool makeLabyrinth(int iOpenPercent, int iGateEdges);	// added by Trait Workshop
 	bool hasLabyrinth();	// added by Trait Workshop
+	// added by Trait Workshop: functions that set the mechanisms of the mod going
+	void clearLabyrinth();
+	void excommunicate(int /*VoteTypes*/ eVote, int /*VoteSourceTypes*/ eVoteSource);
+	void endCrusade();
+	void lendLease(int /*PlayerTypes*/ eTarget, int iUnitID);
+	void changeLiberationAttitude(int /*PlayerTypes*/ ePlayer, int iChange);
+	void gainBasicTraitsOf(int /*PlayerTypes*/ eFrom, bool bAll, std::string szMessageKey);
 	bool isConquestHeal();	// added by Trait Workshop
 	bool isStackCityDefense();	// added by Trait Workshop
 	bool isRevealWonderProduction();	// added by Trait Workshop

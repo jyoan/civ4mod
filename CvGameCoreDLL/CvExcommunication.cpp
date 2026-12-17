@@ -205,7 +205,9 @@ void CvPlayer::excommunicate(VoteTypes eVote, VoteSourceTypes eVoteSource)
 		changeAnarchyTurns(iTurns);
 	}
 
-	if (kVote.getExcommunicationUnhappiness() != 0 || kVote.getExcommunicationAttitudeChange() != 0)
+	// Without a religion (only from Python: CyPlayer.excommunicate without the Apostolic Palace and a state religion) the
+	// unhappiness and the attitude are not changed, so that an excommunication from another religion is kept
+	if (eReligion != NO_RELIGION && (kVote.getExcommunicationUnhappiness() != 0 || kVote.getExcommunicationAttitudeChange() != 0))
 	{
 		if (m_eExcommunicationReligion != eReligion)
 		{

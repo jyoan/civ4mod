@@ -43,6 +43,8 @@ public:
 	void changeDuration(int iChange);
 	int getDelayedSpell();
 
+	CyUnit* joinPlayer(int /*PlayerTypes*/ eNewOwner);	// added by Trait Workshop
+
 	CyPlot* getPathEndTurnPlot();
 	bool generatePath(CyPlot* pToPlot, int iFlags = 0, bool bReuse = false, int* piPathTurns = NULL);
 

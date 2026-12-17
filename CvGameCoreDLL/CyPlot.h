@@ -150,6 +150,11 @@ public:
 	int getTransformProgress();	// added by Trait Workshop
 	bool isAqueduct();	// added by Trait Workshop
 	int getTransformTurnsLeft();	// added by Trait Workshop
+	bool transformImprovement();	// added by Trait Workshop
+	int getLabyrinthWalls();	// added by Trait Workshop
+	bool isLabyrinthWall(int /*CardinalDirectionTypes*/ eEdge);	// added by Trait Workshop
+	void setLabyrinthWall(int /*CardinalDirectionTypes*/ eEdge, bool bNewValue);	// added by Trait Workshop
+	void clearLabyrinthWalls();	// added by Trait Workshop
 
 	void setUpgradeProgress(int iNewValue);
 	void changeUpgradeProgress(int iChange);

@@ -321,6 +321,23 @@
 - 説明文は自動で出ないので、志向の `Help` に手で書く。
 - 検証: 志向 `TRAIT_TEST_LABYRINTH`、シナリオ `Claude_Test_Labyrinth`（`tools\make_labyrinth_test_map.py`）。
 
+## Python から仕組みを動かす関数（`CyPlayer.excommunicate` ほか 12 個）
+
+- 2026-12-17（V3 の見直しの介入点の段階 A）。既存の C++ の仕組みを、フックから呼べるように公開した（新しい仕組みはない）。マニュアルの章 `docs/manual/en|ja/python-api.md` に、既存の関数（`changeFreeTraitCount`・`makeLabyrinth`・`relocate` など）と合わせて一覧がある。
+- ゲーム状態を変えるので、すべてのマシンで動くコード（フック・呪文・イベントのコールバック・`CvEventManager` のイベント）からだけ呼ぶ。画面からは `sendModNetMessage` で送る。
+- 引数の範囲は `Cy*.cpp` の側で確かめ、範囲外なら何もしない（`CvPlayer` などの関数の `FAssert` に届かない）。
+- `CyPlayer`（`CyPlayerInterface3.cpp`。`CyPlayerInterface2.cpp` も C1067 の上限に達したので分けた）:
+  - `clearLabyrinth()`: そのプレイヤーのタイルの壁をすべて消す（`CvPlayer::clearLabyrinth`。和平のときと同じ）。
+  - `excommunicate(eVote, eVoteSource)`: その決議の `Excommunication` で破門する（`CvPlayer::excommunicate`。決議の可決と同じ）。生きているプレイヤーだけ。宗教は投票元の宗教、なければ国教。**どちらもないときは不満と態度を変えない**（2026-12-17 に `CvPlayer::excommunicate` を修正。以前は、別の宗教の破門が解けて、見えない不満の値が残った。決議からの呼び出しは使徒宮殿の宗教が必ずあるので変わらない）。無政府期間と取引の停止は起きる。
+  - `endCrusade()`: そのプレイヤーへの十字軍を終える（`CvPlayer::endCrusade`。十字軍の対象のプレイヤーが `m_eCrusadeVote` を持つ）。十字軍がなければ何もしない。
+  - `lendLease(eTarget, iUnitID)`: そのユニットのグループを送る（`CvPlayer::lendLease`。条件はすべて関数の中で確かめる）。
+  - `changeLiberationAttitude(ePlayer, iChange)`: そのプレイヤーの `ePlayer` への態度（`m_aiLiberationAttitude`）。
+  - `gainBasicTraitsOf(eFrom, bAll, szMessageKey)`: `eFrom` の基本の志向を得る（`CvPlayer::gainBasicTraitsOf`。`TraitGain` と同じ）。`szMessageKey` が空なら何もしない。
+- `CyPlot`: `getLabyrinthWalls()`・`isLabyrinthWall(eEdge)`・`setLabyrinthWall(eEdge, bValue)`・`clearLabyrinthWalls()`（そのタイルのビットだけを変える。辺は両側のどちらかにビットがあれば閉じる）、`transformImprovement()`（`CvPlot::transformImprovement` に耕している都市 `getWorkingCity()` を渡す。`Transform` のない施設では `NewImprovement` の `NONE` で施設が消えてしまうので、`getImprovementTransformTurns` が 0 なら何もせず False）。
+- `CyUnit.joinPlayer(ePlayer)`: `CvUnit::joinPlayer`（蛮族の帰順と同じ）。蛮族の帰順の呼び出しと同じく、死ぬところ・輸送中・ユニットを載せているユニットは除く。自分の持ち主と生きていないプレイヤーも除く。新しいユニットを返す（`manage_new_object`。何もしなければ `isNone()`）。
+- 段階 B（未作成。新しい設計が要る）: 投票なしで十字軍を始める、破門を解く、地図の端のつながりを Python から変える（`updateTraitWrap` が元に戻すので、元の値を変える関数が要る）、独立戦争を始める・終える。
+- 検証: 志向 `TRAIT_TEST_PYTHON_API`。
+
 ## `TraitInfo` の Python フックの一覧（2026-12-03 時点）
 
 - `PyOnGameStart`・`PyOnBeginTurn`・`PyOnEndTurn`・`PyOnGained`・`PyOnLost`
