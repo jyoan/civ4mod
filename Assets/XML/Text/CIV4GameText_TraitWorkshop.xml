@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
-<!-- Trait Workshop: text for features added by this mod (the rest: messages, buildings, civics, game options...). The traits,
-     promotions, spells and test entries have their own files (CIV4GameText_ClaudeSample_*.xml) -->
+<!-- Trait Workshop: text for the features of the mod (the rest: messages, buildings, civics, game options...). The traits,
+     promotions, spells and test entries have their own files (CIV4GameText_TraitWorkshop_*.xml) -->
 <!-- Japanese text is written as decimal character references (ASCII file) -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
@@ -1002,7 +1002,7 @@
 		<Spanish>[ICON_BULLET]Units cannot enter this tile</Spanish>
 		<Japanese>[ICON_BULLET]&#12518;&#12491;&#12483;&#12488;&#12399;&#12371;&#12398;&#12479;&#12452;&#12523;&#12395;&#20837;&#12428;&#12394;&#12356;</Japanese>
 	</TEXT>
-	<!-- Bonus effects from FFH2 (added by this mod) -->
+	<!-- Bonus effects from FFH2 (added by Trait Workshop) -->
 	<TEXT>
 		<Tag>TXT_KEY_BONUS_CITY_MODIFIERS</Tag>
 		<English>City:</English>
@@ -1102,7 +1102,7 @@
 		<Spanish>The effects count once for each copy</Spanish>
 		<Japanese>&#21177;&#26524;&#12399;&#25345;&#12387;&#12390;&#12356;&#12427;&#25968;&#12384;&#12369;&#37325;&#12394;&#12427;</Japanese>
 	</TEXT>
-	<!-- Wandering bonuses (added by this mod) -->
+	<!-- Wandering bonuses (added by Trait Workshop) -->
 	<TEXT>
 		<Tag>TXT_KEY_BONUS_WANDER</Tag>
 		<English>Moves to another tile within %d2 [NUM2:tile:tiles] every %d1 [NUM1:turn:turns]</English>
@@ -1166,7 +1166,7 @@
 		<Spanish>%s1_Bonus has stopped wandering and turned into %s2_Bonus!</Spanish>
 		<Japanese>%s1_Bonus&#12364;&#31227;&#21205;&#12434;&#12420;&#12417;&#12289;%s2_Bonus&#12395;&#12394;&#12387;&#12383;&#65281;</Japanese>
 	</TEXT>
-	<!-- Regions (added by this mod): the globe layer and the plot help -->
+	<!-- Regions (added by Trait Workshop): the globe layer and the plot help -->
 	<TEXT>
 		<Tag>TXT_KEY_GLOBELAYER_REGIONS</Tag>
 		<English>Toggles display of regions (lands joined by shallow water, bounded by the ocean)</English>
@@ -1284,7 +1284,7 @@
 		<Spanish>[ICON_BULLET]%D1%% maintenance of overseas cities (traits)</Spanish>
 		<Japanese>[ICON_BULLET]&#28023;&#22806;&#12398;&#37117;&#24066;&#12398;&#32173;&#25345;&#36027;%D1%%&#65288;&#24535;&#21521;&#65289;</Japanese>
 	</TEXT>
-	<!-- Improvements (added by this mod): adjacent yields and limits on the number -->
+	<!-- Improvements (added by Trait Workshop): adjacent yields and limits on the number -->
 	<TEXT>
 		<Tag>TXT_KEY_MISC_PER_ADJACENT_TYPE</Tag>
 		<English>[SPACE]per adjacent %s1</English>
@@ -1465,7 +1465,7 @@
 		<Spanish>[ICON_BULLET]+%d1[ICON_CULTURE] per turn for its owner on this tile (in your territory only)</Spanish>
 		<Japanese>[ICON_BULLET]&#12371;&#12398;&#12479;&#12452;&#12523;&#12395;&#25345;&#12385;&#20027;&#12398;&#25991;&#21270; +%d1[ICON_CULTURE]&#65288;&#12479;&#12540;&#12531;&#12372;&#12392;&#12290;&#33258;&#22269;&#12398;&#38936;&#22303;&#12398;&#26045;&#35373;&#12384;&#12369;&#65289;</Japanese>
 	</TEXT>
-	<!-- Happiness and health of the specialists (added by this mod) -->
+	<!-- Happiness and health of the specialists (added by Trait Workshop) -->
 	<TEXT>
 		<Tag>TXT_KEY_HAPPY_SPECIALISTS</Tag>
 		<English>+%d1_Change[ICON_HAPPY] from Specialists</English>

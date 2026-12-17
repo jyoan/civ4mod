@@ -108,7 +108,7 @@ bool CyPlot::isFreshWater()
 	return m_pPlot ? m_pPlot->isFreshWater() : false;
 }
 
-// Regions (added by this mod)
+// Regions (added by Trait Workshop)
 int CyPlot::getRegion()
 {
 	return m_pPlot ? m_pPlot->getRegion() : -1;

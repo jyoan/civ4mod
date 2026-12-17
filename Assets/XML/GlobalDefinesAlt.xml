@@ -9,36 +9,36 @@
 		<DefineName>MODS_SHOULD_OVERRIDE_GLOBAL_DEFINES_HERE</DefineName>
 		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
-	<!-- Added by this mod: city screen camera distance for a city that can work plots of its third ring
+	<!-- Added by Trait Workshop: city screen camera distance for a city that can work plots of its third ring
 		(radius 3 or more from iCityRadiusChange or iPlotRadius, inside its borders). Other cities use CAMERA_CITY_ZOOM_IN_DISTANCE. -->
 	<Define>
 		<DefineName>CAMERA_CITY_ZOOM_IN_DISTANCE_RADIUS_3</DefineName>
 		<fDefineFloatVal>4500</fDefineFloatVal>
 	</Define>
-	<!-- Added by this mod: the same for a city that can work plots of its fourth ring (radius 4) -->
+	<!-- Added by Trait Workshop: the same for a city that can work plots of its fourth ring (radius 4) -->
 	<Define>
 		<DefineName>CAMERA_CITY_ZOOM_IN_DISTANCE_RADIUS_4</DefineName>
 		<fDefineFloatVal>6050</fDefineFloatVal>
 	</Define>
-	<!-- Added by this mod: extra moves for a land unit to cross a river (0: as BtS). A unit never pays more than all its moves,
+	<!-- Added by Trait Workshop: extra moves for a land unit to cross a river (0: as BtS). A unit never pays more than all its moves,
 		so a large value ends the move. Units with Amphibious (bRiver) and roads with Bridge Building do not pay. -->
 	<Define>
 		<DefineName>RIVER_CROSSING_MOVE_COST</DefineName>
 		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
-	<!-- Added by this mod: regions (land joined by shallow water, bounded by deep water). A region with fewer land plots than
+	<!-- Added by Trait Workshop: regions (land joined by shallow water, bounded by deep water). A region with fewer land plots than
 		this joins the nearest large region. -->
 	<Define>
 		<DefineName>REGION_MIN_LAND_PLOTS</DefineName>
 		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
-	<!-- Added by this mod: a plot is distant from the capital when its distance is at least this percent of the largest
+	<!-- Added by Trait Workshop: a plot is distant from the capital when its distance is at least this percent of the largest
 		distance of the map. Also the length of a long trade route (iDistantTradeRouteModifier of the traits). -->
 	<Define>
 		<DefineName>REGION_DISTANT_PERCENT</DefineName>
 		<iDefineIntVal>30</iDefineIntVal>
 	</Define>
-	<!-- Changed by this mod: BtS 5. The Netherlands East India Company (civ-design) needs 6 resources. -->
+	<!-- Changed by Trait Workshop: BtS 5. The Netherlands East India Company (civ-design) needs 6 resources. -->
 	<Define>
 		<DefineName>NUM_CORPORATION_PREREQ_BONUSES</DefineName>
 		<iDefineIntVal>6</iDefineIntVal>

@@ -1,4 +1,4 @@
-## Civilopedia screen for spells (added by this mod)
+## Civilopedia screen for spells (added by Trait Workshop)
 ## Based on CvPediaPromotion.py: the spell button, the prerequisites and the effects as buttons,
 ## the spell help (the same text as the action button) and the Civilopedia text.
 

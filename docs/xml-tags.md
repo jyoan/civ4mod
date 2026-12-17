@@ -90,7 +90,7 @@
 - 都市系の効果は、志向の `CityEffects/CityEffect` に「条件 `CityCondition` + 効果のタグ」で書く（`docs/tags/trait-cities.md`）。条件は `bCapital`・`bCoastal`・`bFreshWater`・`bRiver`・`bFormerCapital`・`bHills`・`bOverseas`・`bConquered`・`bStateReligion`・`iMinPopulation`（書いたものをすべて満たす都市。なしは全都市）。効果は `iHappiness`・`iHealth`・`iFreeSpecialist`・`iTradeRoutes`・`YieldChanges`・`CommerceChanges`・`PopulationYieldPercents`・`PopulationCommercePercents`・`YieldModifiers`・`CommerceModifiers`・`TerrainYieldPercents`・`BuildingProductionModifiers`・`NearbyCityCommerce`。
 - 都市の条件を持つ新しいタグは、`bCoastalOnly` のような専用の真偽を作らず `CityCondition` を使う（読み込みは `CityCondition::read`、判定は `CvCity::isCityConditionMet`、説明文は `getCityConditionText`）。`CityFoundedUnits` がその例。
 - `CityEffect` の中の効果のタグは BtS の名前（`YieldModifiers`・`CommerceModifiers` など）を使う。「社会制度・建物と同じ名前のタグはノードに入れない」規則の例外で、`CityEffect` の中だけ。
-- 首都や沿岸に固定だった v1.0 のタグは v2 では読めるが非推奨（xml.log に 1 行）で、次の版で削除する:
+- 首都や沿岸に固定だった v1.0 のタグは、v2 では非推奨として読み替え、v3 で削除した（2026-12-17。書き換え先）:
   - `CapitalYieldModifiers` → `CityEffect` の `CityCondition/bCapital` + `YieldModifiers`
   - `CapitalCommerceModifiers` → `CityCondition/bCapital` + `CommerceModifiers`
   - `CapitalTerrainYieldPercents` → `CityCondition/bCapital` + `TerrainYieldPercents`
@@ -98,7 +98,7 @@
   - `NearbyCityCommerce/bDoubleInCapital` → `CityCondition/bCapital` + 同じ `NearbyCityCommerce` の項目をもう 1 つ
   - `CityFoundedUnits/CityFoundedUnit/bCoastalOnly` → 同じ `CityFoundedUnit` の `CityCondition/bCoastal`
 - `iCapitalBuildingProductionModifier`（首都にある建物の生産）は都市の条件ではないので、そのまま残す。
-- 都市の条件ではないが、同じ扱いの v1.0 のタグ（v2 では読めるが非推奨、次の版で削除）:
+- 都市の条件ではないが、同じ扱いの v1.0 のタグ（v3 で削除）:
   - 志向の `ForbiddenCivics` → 社会制度の `DisableTraits`（禁止される社会制度の側に志向を書く。`docs/tags/civic.md`）
 
 ## 昇進・建物・ユニットのノードと旧名（2026-11-29）

@@ -6,7 +6,7 @@
 // These are simple enough to be exposed directly - no wrappers
 //
 
-// The getters of CvTraitInfo added on 2026-11-18 and later, in CyInfoInterface4.cpp (added by this mod): more definitions
+// The getters of CvTraitInfo added on 2026-11-18 and later, in CyInfoInterface4.cpp (added by Trait Workshop): more definitions
 // in this file overflow MSVC 7.1 (fatal error C1204)
 void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInfoBase> >& kTraitInfo);
 void CyInfoPythonInterfaceProject2(python::class_<CvProjectInfo, python::bases<CvInfoBase> >& kProjectInfo);
@@ -235,7 +235,7 @@ void CyInfoPythonInterface3()
 		.def("getSuccessRate", &CvProjectInfo::getSuccessRate, "int ()")
 		.def("getProjectsNeeded", &CvProjectInfo::getProjectsNeeded, "int (int i)")
 		;
-	CyInfoPythonInterfaceProject2(kProjectInfo);	// added by this mod
+	CyInfoPythonInterfaceProject2(kProjectInfo);	// added by Trait Workshop
 
 	python::class_<CvReligionInfo, python::bases<CvInfoBase> >("CvReligionInfo")
 		.def("getChar", &CvReligionInfo::getChar, "int ()")
@@ -441,7 +441,7 @@ void CyInfoPythonInterface3()
 		.def("isUnitFreePromotion", &CvTraitInfo::isUnitFreePromotion, "bool (int iUnit, int iPromotion)")
 		;
 
-	// The rest of CvTraitInfo in another function (added by this mod): more in this function overflows MSVC 7.1 (C1204)
+	// The rest of CvTraitInfo in another function (added by Trait Workshop): more in this function overflows MSVC 7.1 (C1204)
 	CyInfoPythonInterfaceTrait2(kTraitInfo);
 
 	// CvWorldInfo

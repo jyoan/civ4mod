@@ -467,21 +467,7 @@
 	</ElementType>
 	<ElementType name="iInflationModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iPillageGoldModifier" content="textOnly" dt:type="int"/>
-	<!-- Trait tags: Capital. CapitalYieldModifiers, CapitalCommerceModifiers and CapitalTerrainYieldPercents are deprecated
-	     in v2 (CityEffects with CityCondition/bCapital) and will be removed in the next release -->
-	<ElementType name="CapitalYieldModifiers" content="eltOnly">
-		<element type="iYield" minOccurs="0" maxOccurs="*"/>
-	</ElementType>
-	<ElementType name="CapitalCommerceModifiers" content="eltOnly">
-		<element type="iCommerce" minOccurs="0" maxOccurs="*"/>
-	</ElementType>
-	<ElementType name="CapitalTerrainYieldPercent" content="eltOnly">
-		<element type="TerrainType"/>
-		<element type="Yields"/>
-	</ElementType>
-	<ElementType name="CapitalTerrainYieldPercents" content="eltOnly">
-		<element type="CapitalTerrainYieldPercent" minOccurs="0" maxOccurs="*"/>
-	</ElementType>
+	<!-- Trait tags: Capital (the effects in the capital only: CityEffects with CityCondition/bCapital) -->
 	<ElementType name="iCapitalBuildingProductionModifier" content="textOnly" dt:type="int"/>
 	<!-- Trait tags: Terrain, features, rivers and improvements -->
 	<ElementType name="TerrainYieldChange" content="eltOnly">
@@ -756,14 +742,6 @@
 	<ElementType name="NationalWonderMaxChanges" content="eltOnly">
 		<element type="NationalWonderMaxChange" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
-	<!-- FormerCapitalBuildingProductionModifiers: deprecated in v2 (CityEffects with CityCondition/bFormerCapital) -->
-	<ElementType name="FormerCapitalBuildingProductionModifier" content="eltOnly">
-		<element type="BuildingClassType"/>
-		<element type="iProductionModifier"/>
-	</ElementType>
-	<ElementType name="FormerCapitalBuildingProductionModifiers" content="eltOnly">
-		<element type="FormerCapitalBuildingProductionModifier" minOccurs="0" maxOccurs="*"/>
-	</ElementType>
 	<ElementType name="iMaxNationalWondersPerCity" content="textOnly" dt:type="int"/>
 	<ElementType name="iMaxNationalWondersPerCityForOCC" content="textOnly" dt:type="int"/>
 	<ElementType name="iWonderGreatPeopleTurns" content="textOnly" dt:type="int"/>
@@ -842,13 +820,10 @@
 		<element type="iMinPopulation" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="iNumUnits" content="textOnly" dt:type="int"/>
-	<!-- bCoastalOnly: deprecated in v2 (CityCondition/bCoastal) -->
-	<ElementType name="bCoastalOnly" content="textOnly" dt:type="boolean"/>
 	<ElementType name="CityFoundedUnit" content="eltOnly">
 		<element type="UnitClassType"/>
 		<element type="iNumUnits" minOccurs="0"/>
 		<element type="CityCondition" minOccurs="0"/>
-		<element type="bCoastalOnly" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="CityFoundedUnits" content="eltOnly">
 		<element type="CityFoundedUnit" minOccurs="0" maxOccurs="*"/>
@@ -868,12 +843,9 @@
 		<element type="iRevoltChance" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="bNoForeignCultureAnger" content="textOnly" dt:type="boolean"/>
-	<!-- bDoubleInCapital: deprecated in v2 (CityEffects with CityCondition/bCapital) -->
-	<ElementType name="bDoubleInCapital" content="textOnly" dt:type="boolean"/>
 	<ElementType name="NearbyCityCommerce" content="eltOnly">
 		<element type="iRange" minOccurs="0"/>
 		<element type="CommerceChanges" minOccurs="0"/>
-		<element type="bDoubleInCapital" minOccurs="0"/>
 	</ElementType>
 	<!-- CityEffects: effects in the cities that meet the CityCondition of each item (v2) -->
 	<ElementType name="TerrainYieldPercent" content="eltOnly">
@@ -969,11 +941,6 @@
 	<ElementType name="iCorporationSpreadChange" content="textOnly" dt:type="int"/>
 	<!-- Trait tags: Civics, techs and production types -->
 	<ElementType name="iMaxAnarchy" content="textOnly" dt:type="int"/>
-	<!-- ForbiddenCivics is deprecated in v2 (DisableTraits of the civics, CIV4GameInfoSchema.xml) and will be removed in the
-	     next release -->
-	<ElementType name="ForbiddenCivics" content="eltOnly">
-		<element type="CivicType" minOccurs="0" maxOccurs="*"/>
-	</ElementType>
 	<ElementType name="NoTechCivics" content="eltOnly">
 		<element type="CivicType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
@@ -1671,10 +1638,7 @@
 		<element type="GoldInterest" minOccurs="0"/>
 		<element type="iInflationModifier" minOccurs="0"/>
 		<element type="iPillageGoldModifier" minOccurs="0"/>
-		<!-- Capital (the first three: deprecated in v2) -->
-		<element type="CapitalYieldModifiers" minOccurs="0"/>
-		<element type="CapitalCommerceModifiers" minOccurs="0"/>
-		<element type="CapitalTerrainYieldPercents" minOccurs="0"/>
+		<!-- Capital -->
 		<element type="iCapitalBuildingProductionModifier" minOccurs="0"/>
 		<!-- Terrain, features, rivers and improvements -->
 		<element type="TerrainYieldChanges" minOccurs="0"/>
@@ -1722,7 +1686,6 @@
 		<element type="SpecialBuildingNotRequireds" minOccurs="0"/>
 		<element type="CityPlotBuildingProductionModifiers" minOccurs="0"/>
 		<element type="NationalWonderMaxChanges" minOccurs="0"/>
-		<element type="FormerCapitalBuildingProductionModifiers" minOccurs="0"/>
 		<element type="iMaxNationalWondersPerCity" minOccurs="0"/>
 		<element type="iMaxNationalWondersPerCityForOCC" minOccurs="0"/>
 		<element type="iWonderGreatPeopleTurns" minOccurs="0"/>
@@ -1782,7 +1745,6 @@
 		<element type="iCorporationSpreadChange" minOccurs="0"/>
 		<!-- Civics, techs and production types -->
 		<element type="iMaxAnarchy" minOccurs="0"/>
-		<element type="ForbiddenCivics" minOccurs="0"/>
 		<element type="NoTechCivics" minOccurs="0"/>
 		<element type="NoAnarchyCivics" minOccurs="0"/>
 		<element type="CivicOptionExtraSlots" minOccurs="0"/>

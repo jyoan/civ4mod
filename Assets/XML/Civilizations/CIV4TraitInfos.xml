@@ -301,7 +301,7 @@
 			</GoldInterest>
 			<iInflationModifier>-50</iInflationModifier>
 			<iPillageGoldModifier>200</iPillageGoldModifier>
-			<!-- Capital (CityEffects and the old tags it replaces: TRAIT_TEST_CITY_EFFECTS, TRAIT_TEST_OLD_CITY_TAGS) -->
+			<!-- Capital (CityEffects with CityCondition/bCapital: TRAIT_TEST_CITY_EFFECTS) -->
 			<iCapitalBuildingProductionModifier>25</iCapitalBuildingProductionModifier>
 			<!-- Terrain, features, rivers and improvements -->
 			<TerrainYieldChanges>
@@ -1711,46 +1711,7 @@
 			<Type>TRAIT_TEST_OLD_CITY_TAGS</Type>
 			<Description>TXT_KEY_TRAIT_TEST_OLD_CITY_TAGS</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TEST_OLD_CITY_TAGS_SHORT</ShortDescription>
-			<CapitalYieldModifiers>
-				<iYield>0</iYield>
-				<iYield>33</iYield>
-			</CapitalYieldModifiers>
-			<CapitalCommerceModifiers>
-				<iCommerce>44</iCommerce>
-			</CapitalCommerceModifiers>
-			<CapitalTerrainYieldPercents>
-				<CapitalTerrainYieldPercent>
-					<TerrainType>TERRAIN_GRASS</TerrainType>
-					<Yields>
-						<iYield>50</iYield>
-						<iYield>0</iYield>
-						<iYield>100</iYield>
-					</Yields>
-				</CapitalTerrainYieldPercent>
-			</CapitalTerrainYieldPercents>
-			<FormerCapitalBuildingProductionModifiers>
-				<FormerCapitalBuildingProductionModifier>
-					<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
-					<iProductionModifier>88</iProductionModifier>
-				</FormerCapitalBuildingProductionModifier>
-			</FormerCapitalBuildingProductionModifiers>
-			<CityFoundedUnits>
-				<CityFoundedUnit>
-					<UnitClassType>UNITCLASS_WARRIOR</UnitClassType>
-					<bCoastalOnly>1</bCoastalOnly>
-				</CityFoundedUnit>
-			</CityFoundedUnits>
-			<NearbyCityCommerce>
-				<iRange>3</iRange>
-				<CommerceChanges>
-					<iCommerce>0</iCommerce>
-					<iCommerce>2</iCommerce>
-				</CommerceChanges>
-				<bDoubleInCapital>1</bDoubleInCapital>
-			</NearbyCityCommerce>
-			<ForbiddenCivics>
-				<CivicType>CIVIC_TEST_SAKOKU</CivicType>
-			</ForbiddenCivics>
+			<!-- Empty since v3, which removed the v1.0 tags this trait tested; kept so that the traits after it keep their numbers -->
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_TEST_CITY_CONDITIONS</Type>

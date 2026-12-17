@@ -1,5 +1,5 @@
 ## Sid Meier's Civilization 4
-## CvHookInterface.py (added by this mod)
+## CvHookInterface.py (added by Trait Workshop)
 ##
 ## The DLL calls the functions below for the Python hooks of buildings, promotions, techs, civics and units, and for
 ## PyCondition of ConditionalFreeTraits (traits). A hook is a Python expression written in the XML and evaluated here.
@@ -35,7 +35,7 @@
 ## PyCondition is evaluated when the conditions of ConditionalFreeTraits are (war and peace, civics, cities, ...) and at the
 ## start of each turn of the player, so a condition on gold or population follows the next turn.
 ##
-## Samples in the test data of this mod:
+## Samples in the test data of Trait Workshop:
 ##   <PyOnBuilt>gainGold(pPlayer, 30)</PyOnBuilt>                                    (BUILDING_TEST_GROWTH)
 ##   <PyOnBeginTurn>isEveryTurns(5) and addCulture(pCity, 10)</PyOnBeginTurn>         (BUILDING_TEST)
 ##   <PyOnCombatWin>gainGold(pPlayer, 10)</PyOnCombatWin>                             (PROMOTION_TEST_HIDDEN)
@@ -79,62 +79,62 @@ gc = CyGlobalContext()
 def onBuildingBuilt(argsList):
 	pCity, eBuilding = argsList
 	pPlayer = gc.getPlayer(pCity.getOwner())
-	eval(gc.getBuildingInfo(eBuilding).getPyOnBuilt())
+	eval(compileHookExpression(gc.getBuildingInfo(eBuilding).getPyOnBuilt()))
 
 def onBuildingBeginTurn(argsList):
 	pCity, eBuilding = argsList
 	pPlayer = gc.getPlayer(pCity.getOwner())
-	eval(gc.getBuildingInfo(eBuilding).getPyOnBeginTurn())
+	eval(compileHookExpression(gc.getBuildingInfo(eBuilding).getPyOnBeginTurn()))
 
 ## Promotions
 
 def onPromotionCombatWin(argsList):
 	pUnit, pOpponent, ePromotion = argsList
 	pPlayer = gc.getPlayer(pUnit.getOwner())
-	eval(gc.getPromotionInfo(ePromotion).getPyOnCombatWin())
+	eval(compileHookExpression(gc.getPromotionInfo(ePromotion).getPyOnCombatWin()))
 
 def onPromotionCombatLoss(argsList):
 	pUnit, pOpponent, ePromotion = argsList
 	pPlayer = gc.getPlayer(pUnit.getOwner())
-	eval(gc.getPromotionInfo(ePromotion).getPyOnCombatLoss())
+	eval(compileHookExpression(gc.getPromotionInfo(ePromotion).getPyOnCombatLoss()))
 
 def onPromotionBeginTurn(argsList):
 	pUnit, ePromotion = argsList
 	pPlayer = gc.getPlayer(pUnit.getOwner())
-	eval(gc.getPromotionInfo(ePromotion).getPyOnBeginTurn())
+	eval(compileHookExpression(gc.getPromotionInfo(ePromotion).getPyOnBeginTurn()))
 
 ## Techs
 
 def onTechDiscovered(argsList):
 	pPlayer, eTech, bFirst = argsList
-	eval(gc.getTechInfo(eTech).getPyOnDiscovered())
+	eval(compileHookExpression(gc.getTechInfo(eTech).getPyOnDiscovered()))
 
 ## Civics
 
 def onCivicAdopt(argsList):
 	pPlayer, eCivic = argsList
-	eval(gc.getCivicInfo(eCivic).getPyOnAdopt())
+	eval(compileHookExpression(gc.getCivicInfo(eCivic).getPyOnAdopt()))
 
 def onCivicRevoke(argsList):
 	pPlayer, eCivic = argsList
-	eval(gc.getCivicInfo(eCivic).getPyOnRevoke())
+	eval(compileHookExpression(gc.getCivicInfo(eCivic).getPyOnRevoke()))
 
 ## Units
 
 def onUnitCreated(argsList):
 	pUnit = argsList[0]
 	pPlayer = gc.getPlayer(pUnit.getOwner())
-	eval(gc.getUnitInfo(pUnit.getUnitType()).getPyOnCreated())
+	eval(compileHookExpression(gc.getUnitInfo(pUnit.getUnitType()).getPyOnCreated()))
 
 def onUnitDeath(argsList):
 	pUnit, iKiller = argsList
 	pPlayer = gc.getPlayer(pUnit.getOwner())
-	eval(gc.getUnitInfo(pUnit.getUnitType()).getPyOnDeath())
+	eval(compileHookExpression(gc.getUnitInfo(pUnit.getUnitType()).getPyOnDeath()))
 
 ## ConditionalFreeTraits
 
 def isConditionTrue(argsList):
 	pPlayer, eTrait, szCondition = argsList
-	if eval(szCondition):
+	if eval(compileHookExpression(szCondition)):
 		return 1
 	return 0

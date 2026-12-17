@@ -353,7 +353,7 @@ void CvCityAI::AI_updateAssignWork()
 {
 	if (AI_isAssignWorkDirty())
 	{
-		updateMiseryChanges();	// anger and health changes make the work dirty, too (added by this mod)
+		updateMiseryChanges();	// anger and health changes make the work dirty, too (added by Trait Workshop)
 		AI_assignWorkingPlots();
 	}
 }
@@ -557,7 +557,7 @@ int CvCityAI::AI_specialistValue(SpecialistTypes eSpecialist, bool bAvoidGrowth,
             }
 		}
 		// the average is 0 when no city of the player makes great people (iGreatPeopleRateModifier -100 of a specialist):
-		// then the points are worth nothing (this mod; BtS divided by zero)
+		// then the points are worth nothing (Trait Workshop; BtS divided by zero)
 		if (GET_PLAYER(getOwnerINLINE()).AI_averageGreatPeopleMultiplier() > 0)
 		{
 			iTempValue *= 100;
@@ -1021,7 +1021,7 @@ void CvCityAI::AI_chooseProduction()
     	}
     }
 	
-	// RelocateDirection of the projects (added by this mod): the city moves toward bonuses, or wanders when it has none.
+	// RelocateDirection of the projects (added by Trait Workshop): the city moves toward bonuses, or wanders when it has none.
 	// After the first defender and the first worker, and not in danger
 	if (!bDanger && AI_chooseRelocateProject())
 	{
@@ -1325,7 +1325,7 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
 
-	// Great people of a trait built with hammers (added by this mod): the better production cities, half of the time
+	// Great people of a trait built with hammers (added by Trait Workshop): the better production cities, half of the time
 	if (!bDanger && (iProductionRank <= ((kPlayer.getNumCities() / 3) + 1)))
 	{
 		if (AI_chooseTraitGreatPerson(50))
@@ -2915,7 +2915,7 @@ int CvCityAI::AI_buildingValueThreshold(BuildingTypes eBuilding, int iFocusFlags
 				{
 					if ((GC.getGameINLINE().getBestLandUnit() == NO_UNIT) || !(GC.getUnitInfo(GC.getGameINLINE().getBestLandUnit()).isIgnoreBuildingDefense()))
 					{
-						// bStackCityDefense of the traits (added by this mod): the culture defense does not hide the building defense
+						// bStackCityDefense of the traits (added by Trait Workshop): the culture defense does not hide the building defense
 						if (GET_PLAYER(getOwnerINLINE()).isStackCityDefense())
 						{
 							iValue += kBuilding.getDefenseModifier() / 4;
@@ -3046,7 +3046,7 @@ int CvCityAI::AI_buildingValueThreshold(BuildingTypes eBuilding, int iFocusFlags
 						+ ((std::max(0, iBuildingBadHealth - iBadHealth) + 1) * iHealthModifier);
 				}
 
-				int iBuildingHealth = kBuilding.getHealth() + getAqueductHealth(eBuilding);	// LongAqueduct of the traits (changed by this mod)
+				int iBuildingHealth = kBuilding.getHealth() + getAqueductHealth(eBuilding);	// LongAqueduct of the traits (changed by Trait Workshop)
 				if (iBuildingHealth != 0)
 				{
 					iValue += (std::min(iBuildingHealth, iBadHealth) * 12)
@@ -5051,7 +5051,7 @@ void CvCityAI::AI_updateBestBuild()
 							bool bIgnoreFeature = false;
 							if (pLoopPlot->getFeatureType() != NO_FEATURE)
 							{
-								// Not when MaintainFeatures of the traits keeps the feature (added by this mod, as FFH2)
+								// Not when MaintainFeatures of the traits keeps the feature (added by Trait Workshop, as FFH2)
 								if (GC.getBuildInfo(eBuild).isFeatureRemove(pLoopPlot->getFeatureType()) && !pLoopPlot->isBuildKeepsFeature(eBuild))
 								{
 									bIgnoreFeature = true;
@@ -5277,7 +5277,7 @@ void CvCityAI::AI_updateBestBuild()
 	iCommerceMultiplier *= 100;
 	iCommerceMultiplier /= iProductionAdvantage;
 	
-	// the average is 0 when no city of the player makes great people: no advantage (this mod; BtS divided by zero)
+	// the average is 0 when no city of the player makes great people: no advantage (Trait Workshop; BtS divided by zero)
 	int iGreatPeopleAdvantage = 100;
 	if (kPlayer.AI_averageGreatPeopleMultiplier() > 0)
 	{
@@ -5508,7 +5508,7 @@ void CvCityAI::AI_doDraft(bool bForce)
             bool bLandWar = ((area()->getAreaAIType(getTeam()) == AREAAI_OFFENSIVE) || (area()->getAreaAIType(getTeam()) == AREAAI_DEFENSIVE) || (area()->getAreaAIType(getTeam()) == AREAAI_MASSING));
             bool bDanger = (!AI_isDefended() && AI_isDanger());
             int iConscriptPop = getConscriptPopulation();
-            int iHappyDiff = conscriptPopAnger() - iConscriptPop;	// the traits (added by this mod)
+            int iHappyDiff = conscriptPopAnger() - iConscriptPop;	// the traits (added by Trait Workshop)
 
             if (bLandWar && 0 == angryPopulation(iHappyDiff))
             {
@@ -6193,7 +6193,7 @@ bool CvCityAI::AI_chooseUnit(UnitTypes eUnit, UnitAITypes eUnitAI)
 
 
 // A unit built with hammers that joins a city as a great person and needs a trait (PrereqOrTraits and GreatPeoples of the
-// unit; e.g. the thinkers of the Hundred Schools, added by this mod). The BtS AI never trains the great person unit AIs
+// unit; e.g. the thinkers of the Hundred Schools, added by Trait Workshop). The BtS AI never trains the great person unit AIs
 // (AI_unitValue gives them nothing). The cheapest one, with iOdds % chance. The unit then joins a city with its unit AI
 // (AI_join of CvUnitAI)
 bool CvCityAI::AI_chooseTraitGreatPerson(int iOdds)
@@ -6331,7 +6331,7 @@ bool CvCityAI::AI_bestSpreadUnit(bool bMissionary, bool bExecutive, int iBaseCha
 				{
 					iRoll += 25;
 				}
-				// Not lowered with traits that give something for each religion in a city (changed by this mod)
+				// Not lowered with traits that give something for each religion in a city (changed by Trait Workshop)
 				else if (!kTeam.hasHolyCity(eReligion) && !(kPlayer.getStateReligion() == eReligion) && kPlayer.AI_religionCountValue() <= 0)
 				{
 					iRoll /= 2;
@@ -7896,7 +7896,7 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 
 					if (pPlot->getFeatureType() != NO_FEATURE)
 					{
-						// Not when MaintainFeatures of the traits keeps the feature (added by this mod, as FFH2)
+						// Not when MaintainFeatures of the traits keeps the feature (added by Trait Workshop, as FFH2)
 						if (GC.getBuildInfo(eBestTempBuild).isFeatureRemove(pPlot->getFeatureType()) && !pPlot->isBuildKeepsFeature(eBestTempBuild))
 						{
 							bIgnoreFeature = true;
@@ -8133,7 +8133,7 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 						{
 							if (pPlot->getFeatureType() != NO_FEATURE)
 							{
-								// Not when MaintainFeatures of the traits keeps the feature (added by this mod, as FFH2)
+								// Not when MaintainFeatures of the traits keeps the feature (added by Trait Workshop, as FFH2)
 								if (GC.getBuildInfo(eBestTempBuild).isFeatureRemove(pPlot->getFeatureType()) && !pPlot->isBuildKeepsFeature(eBestTempBuild))
 								{
 									iValue += pPlot->getFeatureProduction(eBestTempBuild, getTeam(), &pCity) * 2;
@@ -8207,7 +8207,7 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 
 					if (GC.getBuildInfo(eBuild).getImprovement() == NO_IMPROVEMENT)
 					{
-						// Never clear a feature kept by MaintainFeatures of the traits (added by this mod, as FFH2)
+						// Never clear a feature kept by MaintainFeatures of the traits (added by Trait Workshop, as FFH2)
 						if (GC.getBuildInfo(eBuild).isFeatureRemove(pPlot->getFeatureType()) && !GET_PLAYER(getOwnerINLINE()).isMaintainFeatures(pPlot->getFeatureType()))
 						{
 							if (GET_PLAYER(getOwnerINLINE()).canBuild(pPlot, eBuild))
@@ -8241,7 +8241,7 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
             eBuild = ((BuildTypes)iI);
             if (GC.getBuildInfo(eBuild).getImprovement() == NO_IMPROVEMENT)
             {
-                // Never chop a feature kept by MaintainFeatures of the traits (added by this mod, as FFH2)
+                // Never chop a feature kept by MaintainFeatures of the traits (added by Trait Workshop, as FFH2)
                 if (GC.getBuildInfo(eBuild).isFeatureRemove(pPlot->getFeatureType()) && !GET_PLAYER(getOwnerINLINE()).isMaintainFeatures(pPlot->getFeatureType()))
                 {
                     if (GET_PLAYER(getOwnerINLINE()).canBuild(pPlot, eBuild))
@@ -9686,8 +9686,8 @@ void CvCityAI::read(FDataStreamBase* pStream)
 	pStream->Read(NUM_YIELD_TYPES, m_aiEmphasizeYieldCount);
 	pStream->Read(NUM_COMMERCE_TYPES, m_aiEmphasizeCommerceCount);
 	pStream->Read(&m_bForceEmphasizeCulture);
-	// uiFlag 0: saved before the city plot radius existed, with the 21 plots of radius 2 (changed by this mod)
-	// uiFlag < 2: saved before the fourth ring existed, with the 37 plots of radius 3 (changed by this mod)
+	// uiFlag 0: saved before the city plot radius existed, with the 21 plots of radius 2 (changed by Trait Workshop)
+	// uiFlag < 2: saved before the fourth ring existed, with the 37 plots of radius 3 (changed by Trait Workshop)
 	if (uiFlag > 1)
 	{
 		pStream->Read(NUM_MAX_CITY_PLOTS, m_aiBestBuildValue);
@@ -9721,7 +9721,7 @@ void CvCityAI::write(FDataStreamBase* pStream)
 {
 	CvCity::write(pStream);
 
-	uint uiFlag=2;	// 2: fourth ring of city plots (changed by this mod)
+	uint uiFlag=2;	// 2: fourth ring of city plots (changed by Trait Workshop)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iEmphasizeAvoidGrowthCount);

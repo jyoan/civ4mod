@@ -17,7 +17,7 @@
 #   2. removes the test data (see docs\test-data.md): every Info whose <Type> has the word TEST (TRAIT_TEST_GREAT_LEAP,
 #      CIVILIZATION_TEST, ...; PROTEST is not a match), every text whose <Tag> has it, every XML comment that has it
 #      (disabled test entries), every one-line reference to such a name left in the other Infos (a TRAIT_TEST in a list),
-#      the text file CIV4GameText_ClaudeSample_Test.xml and the console helper Python\ct.py. Fails when a list of conditions
+#      the text file CIV4GameText_TraitWorkshop_Test.xml and the console helper Python\ct.py. Fails when a list of conditions
 #      (PrereqOrTraits, ...) had only such references: empty, it is no condition, so everybody could use the Info.
 #      Also removes the lines from "# >>> TEST DATA" to "# <<< TEST DATA" of the other Python files (the helpers of the
 #      test entries)
@@ -63,7 +63,7 @@ MANUAL_LINK = re.compile(r'\]\(([^)#\s]+\.md)(?:#[^)\s]*)?\)')
 
 README_PLACEHOLDERS = ['<VERSION>', '<AUTHOR>', '<CONTACT>']
 
-REMOVED_FILES = ['XML/Text/CIV4GameText_ClaudeSample_Test.xml', 'Python/ct.py']
+REMOVED_FILES = ['XML/Text/CIV4GameText_TraitWorkshop_Test.xml', 'Python/ct.py']
 
 
 def long_path(path):

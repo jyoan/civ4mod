@@ -6,7 +6,7 @@
 import CvUtil
 from CvPythonExtensions import *
 import CvEventInterface
-import CvHookUtils	# added by this mod
+import CvHookUtils	# added by Trait Workshop
 
 # globals
 gc = CyGlobalContext()
@@ -82,7 +82,7 @@ class CvGameUtils:
 		return BuildingTypes.NO_BUILDING
 
 	def updateColoredPlots(self):
-		# The treaty zones while a unit that can found cities is selected (added by this mod)
+		# The treaty zones while a unit that can found cities is selected (added by Trait Workshop)
 		return CvHookUtils.updateTreatyZonePlots()
 
 	def isActionRecommended(self,argsList):

@@ -195,12 +195,12 @@ void CvMap::reset(CvMapInitData* pInitInfo)
 
 	m_iNextRiverID = 0;
 
-	// Regions (added by this mod)
+	// Regions (added by Trait Workshop)
 	m_bRegionsCalculated = false;
 	m_aiPlotRegion.clear();
 	m_abRegionNewWorld.clear();
 
-	// Mountain ranges (added by this mod)
+	// Mountain ranges (added by Trait Workshop)
 	m_bPeakRangesCalculated = false;
 	m_aiPlotPeakRange.clear();
 	m_aiPeakRangeTunnels.clear();
@@ -231,7 +231,7 @@ void CvMap::reset(CvMapInitData* pInitInfo)
 			m_bWrapY = (resultY != 0);
 		}
 
-		// MapWrap of the traits (added by this mod): a player who starts with the trait connects the edges of the map, on top of
+		// MapWrap of the traits (added by Trait Workshop): a player who starts with the trait connects the edges of the map, on top of
 		// the map script. Only for a new map (not a scenario or a saved game, which keep their own wrapping)
 		if (GC.getNumTraitInfos() > 0)
 		{
@@ -246,11 +246,11 @@ void CvMap::reset(CvMapInitData* pInitInfo)
 		}
 	}
 
-	// MapWrap of the traits (added by this mod): the wrapping the map is made with stays under the traits gained later
+	// MapWrap of the traits (added by Trait Workshop): the wrapping the map is made with stays under the traits gained later
 	m_bBaseWrapX = m_bWrapX;
 	m_bBaseWrapY = m_bWrapY;
 
-	// MapWrap/bMeltIce of the traits (added by this mod)
+	// MapWrap/bMeltIce of the traits (added by Trait Workshop)
 	m_bIceMelted = false;
 	m_aiMeltedIcePlots.clear();
 	m_aiMeltedIceFeatures.clear();
@@ -636,7 +636,7 @@ CvPlot* CvMap::syncRandPlot(int iFlags, int iArea, int iMinUnitDistance, int iTi
 
 							if (pLoopPlot != NULL)
 							{
-								// Barbarian/bSpawnInSight (added by this mod): the units of those teams do not keep barbarians away
+								// Barbarian/bSpawnInSight (added by Trait Workshop): the units of those teams do not keep barbarians away
 								if ((iFlags & RANDPLOT_BARBARIAN_SPAWN) ? pLoopPlot->isSpawnBlockingUnit() : pLoopPlot->isUnit())
 								{
 									bValid = false;
@@ -726,7 +726,7 @@ CvPlot* CvMap::syncRandPlot(int iFlags, int iArea, int iMinUnitDistance, int iTi
 
 			if (bValid)
 			{
-				// Barbarian/bSpawnInSight (added by this mod): in the sight of those teams too, but not on a unit nor in a city of
+				// Barbarian/bSpawnInSight (added by Trait Workshop): in the sight of those teams too, but not on a unit nor in a city of
 				// theirs or of the other civilizations
 				if (iFlags & RANDPLOT_BARBARIAN_SPAWN)
 				{
@@ -1104,7 +1104,7 @@ bool CvMap::isWrap()
 
 static void rescueIceTrappedUnits(const std::vector<int>& aiFrozenPlots);
 
-// MapWrap of the traits during the game (added by this mod): an edge of the map is connected while a living player has a
+// MapWrap of the traits during the game (added by Trait Workshop): an edge of the map is connected while a living player has a
 // trait with bWrapX (east and west) or bWrapY (north and south), on top of the wrapping the map was made with (the map
 // script and the traits the players started with, which stay: m_bBaseWrapX, m_bBaseWrapY). Called when a player gains or
 // loses such a trait (CvPlayer::changeFreeTraitCount), when a player with such a trait dies or revives (CvPlayer::setAlive)
@@ -1238,7 +1238,7 @@ static void addCultureRangePlots(const CvCity* pCity, std::vector<CvPlot*>& apPl
 	}
 }
 
-// Connects or disconnects the edges of the map during the game (added by this mod, for MapWrap of the traits). As in
+// Connects or disconnects the edges of the map during the game (added by Trait Workshop, for MapWrap of the traits). As in
 // CvTeam::changeExtraWaterSeeFromCount, the sight is taken away before the change and given again after it. The cities
 // whose city plots reach a changing edge leave their plots and count their city plots again (CvCity::beginMapWrapChange,
 // endMapWrapChange). The cities whose culture range reaches a changing edge count it again: the plots of the new range
@@ -1549,7 +1549,7 @@ static void rescueIceTrappedUnits(const std::vector<int>& aiFrozenPlots)
 	}
 }
 
-// MapWrap/bMeltIce of the traits (added by this mod): melts all the ice of the map (isMeltableIce), remembering where it was,
+// MapWrap/bMeltIce of the traits (added by Trait Workshop): melts all the ice of the map (isMeltableIce), remembering where it was,
 // or brings it back there (not where a bonus, an improvement or another feature is now; aiFrozenPlots gets the plots it
 // came back to). The ice cuts the trade network (isTradeNetworkImpassable), so the plot groups are made again; it does not
 // change the areas. Returns whether a plot changed. Called by updateTraitWrap, which tells the players and moves the sea
@@ -1787,14 +1787,14 @@ void CvMap::recalculateAreas()
 }
 
 
-// Regions (added by this mod). A region is land joined with the shallow water around it (coast and lakes), bounded by deep
+// Regions (added by Trait Workshop). A region is land joined with the shallow water around it (coast and lakes), bounded by deep
 // water (ocean, DEEP_WATER_TERRAIN) and impassable water (ice). The early ships cannot enter the ocean, so a region the
 // player does not start in is a place the player cannot reach before the ocean-going ships. Islands joined by shallow
 // water are one region. A region with fewer land plots than REGION_MIN_LAND_PLOTS joins the nearest large region (the
 // fewest steps from its plots; on a tie the larger region, then the region found first). A region is New World when no
 // player (other than the barbarians) has a starting plot in it.
 // Computed once at the start of the game (CvGame::setInitialItems, after the starting plots are normalized) and saved,
-// so later changes of the terrain do not move the regions. Saves made before this mod computed them are done on first use.
+// so later changes of the terrain do not move the regions. Saves made before Trait Workshop computed them are done on first use.
 static bool isRegionPlot(const CvPlot* pPlot)
 {
 	if (!pPlot->isWater())
@@ -2018,7 +2018,7 @@ void CvMap::calculateRegions()
 	m_bRegionsCalculated = true;
 }
 
-// Saves made before this mod computed the regions compute them on first use (the map and the starting plots are saved, so
+// Saves made before Trait Workshop computed the regions compute them on first use (the map and the starting plots are saved, so
 // every computer gets the same regions)
 void CvMap::ensureRegions() const
 {
@@ -2054,7 +2054,7 @@ bool CvMap::isRegionNewWorld(int iRegion) const
 	return m_abRegionNewWorld[iRegion];
 }
 
-// Mountain ranges for the tunnels (added by this mod): the peaks joined to each other in the 8 directions, and the number of
+// Mountain ranges for the tunnels (added by Trait Workshop): the peaks joined to each other in the 8 directions, and the number of
 // tunnel entrances (improvements with bTunnel) on each range. Not saved: the map and the improvements are, so every computer
 // gets the same ranges. Computed again after a peak or a tunnel entrance changes (setPeakRangesDirty)
 void CvMap::calculatePeakRanges()
@@ -2219,7 +2219,7 @@ void CvMap::read(FDataStreamBase* pStream)
 	// call the read of the free list CvArea class allocations
 	ReadStreamableFFreeListTrashArray(m_areas, pStream);
 
-	// Regions (added by this mod). Saves without them compute them on first use
+	// Regions (added by Trait Workshop). Saves without them compute them on first use
 	if (uiFlag > 0)
 	{
 		int iNum;
@@ -2249,7 +2249,7 @@ void CvMap::read(FDataStreamBase* pStream)
 		}
 	}
 
-	// MapWrap of the traits (added by this mod). Older saves: the wrapping they have
+	// MapWrap of the traits (added by Trait Workshop). Older saves: the wrapping they have
 	if (uiFlag > 1)
 	{
 		pStream->Read(&m_bBaseWrapX);
@@ -2261,7 +2261,7 @@ void CvMap::read(FDataStreamBase* pStream)
 		m_bBaseWrapY = m_bWrapY;
 	}
 
-	// MapWrap/bMeltIce of the traits (added by this mod)
+	// MapWrap/bMeltIce of the traits (added by Trait Workshop)
 	if (uiFlag > 2)
 	{
 		int iNum;
@@ -2287,7 +2287,7 @@ void CvMap::read(FDataStreamBase* pStream)
 //
 void CvMap::write(FDataStreamBase* pStream)
 {
-	uint uiFlag=3;	// 1: regions, 2: the wrapping the map was made with, 3: the melted ice (added by this mod)
+	uint uiFlag=3;	// 1: regions, 2: the wrapping the map was made with, 3: the melted ice (added by Trait Workshop)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iGridWidth);
@@ -2314,7 +2314,7 @@ void CvMap::write(FDataStreamBase* pStream)
 	// call the read of the free list CvArea class allocations
 	WriteStreamableFFreeListTrashArray(m_areas, pStream);
 
-	// Regions (added by this mod)
+	// Regions (added by Trait Workshop)
 	pStream->Write(m_bRegionsCalculated);
 	if (m_bRegionsCalculated)
 	{
@@ -2330,11 +2330,11 @@ void CvMap::write(FDataStreamBase* pStream)
 		}
 	}
 
-	// MapWrap of the traits (added by this mod)
+	// MapWrap of the traits (added by Trait Workshop)
 	pStream->Write(m_bBaseWrapX);
 	pStream->Write(m_bBaseWrapY);
 
-	// MapWrap/bMeltIce of the traits (added by this mod)
+	// MapWrap/bMeltIce of the traits (added by Trait Workshop)
 	pStream->Write(m_bIceMelted);
 	pStream->Write((int)m_aiMeltedIcePlots.size());
 	if (!m_aiMeltedIcePlots.empty())

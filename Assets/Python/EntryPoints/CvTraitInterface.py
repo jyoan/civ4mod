@@ -1,5 +1,5 @@
 ## Sid Meier's Civilization 4
-## CvTraitInterface.py (added by this mod)
+## CvTraitInterface.py (added by Trait Workshop)
 ##
 ## The DLL calls onTraitHook below for the Python hooks of the traits (Assets/XML/Civilizations/CIV4TraitInfos.xml).
 ## A hook is a Python expression evaluated here, for each player that has the trait (traits given by civics, buildings
@@ -148,4 +148,4 @@ def onTraitHook(argsList):
 	dNames = globals().copy()
 	for i in range(len(lszNames)):
 		dNames[lszNames[i]] = argsList[2 + i]
-	eval(szExpression, dNames)
+	eval(compileHookExpression(szExpression), dNames)

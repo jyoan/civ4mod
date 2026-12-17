@@ -22,7 +22,7 @@
 #define RANDPLOT_PASSIBLE											(0x00000010)
 #define RANDPLOT_NOT_VISIBLE_TO_CIV						(0x00000020)
 #define RANDPLOT_NOT_CITY											(0x00000040)
-// The spawn of barbarian units: RANDPLOT_NOT_VISIBLE_TO_CIV without the teams of Barbarian/bSpawnInSight (added by this mod)
+// The spawn of barbarian units: RANDPLOT_NOT_VISIBLE_TO_CIV without the teams of Barbarian/bSpawnInSight (added by Trait Workshop)
 #define RANDPLOT_BARBARIAN_SPAWN							(0x00000080)
 
 #ifdef _USRDLL
@@ -34,29 +34,29 @@
 #define MAX_CIV_TEAMS													(MAX_CIV_PLAYERS)
 #define MAX_PLAYERS														(MAX_CIV_PLAYERS + 1)
 
-// The ModNetMessage of bChooseGoody: the DLL handles it, Python does not see it (added by this mod)
+// The ModNetMessage of bChooseGoody: the DLL handles it, Python does not see it (added by Trait Workshop)
 #define MOD_NET_MESSAGE_CHOOSE_GOODY								(-20261110)
-// The ModNetMessage of bUnsettleGreatPeople of the traits: the DLL handles it, Python does not see it (added by this mod)
+// The ModNetMessage of bUnsettleGreatPeople of the traits: the DLL handles it, Python does not see it (added by Trait Workshop)
 #define MOD_NET_MESSAGE_UNSETTLE_GREAT_PERSON						(-20261125)
-// The ModNetMessage of bIgnoreEvents of the traits: the DLL handles it, Python does not see it (added by this mod)
+// The ModNetMessage of bIgnoreEvents of the traits: the DLL handles it, Python does not see it (added by Trait Workshop)
 #define MOD_NET_MESSAGE_IGNORE_EVENT								(-20261126)
-// The ModNetMessage of LendLease of the traits: the DLL handles it, Python does not see it (added by this mod)
+// The ModNetMessage of LendLease of the traits: the DLL handles it, Python does not see it (added by Trait Workshop)
 #define MOD_NET_MESSAGE_LEND_LEASE									(-20261128)
-// The ModNetMessage of GreatPeopleHurry of the traits: the DLL handles it, Python does not see it (added by this mod)
+// The ModNetMessage of GreatPeopleHurry of the traits: the DLL handles it, Python does not see it (added by Trait Workshop)
 #define MOD_NET_MESSAGE_HURRY_GREAT_PEOPLE							(-20261129)
 // iData1 of WIDGET_GENERAL for the date at the top right of the main interface (CvMainInterface.py writes the same
-// number): the help of CvDLLWidgetData::parseHelp (added by this mod)
+// number): the help of CvDLLWidgetData::parseHelp (added by Trait Workshop)
 #define WIDGET_DATA_INTERFACE_TIME								(-20261124)
 #define MAX_TEAMS															(MAX_PLAYERS)
 
 // The most civics of one civic option a player can adopt at the same time: 1 + CivicOptionExtraSlots of the traits, up to
-// this (added by this mod). See CvPlayer::getNumCivicSlots
+// this (added by Trait Workshop). See CvPlayer::getNumCivicSlots
 #define MAX_CIVIC_SLOTS												(3)
 #define BARBARIAN_PLAYER											((PlayerTypes)MAX_CIV_PLAYERS)
 #define BARBARIAN_TEAM												((TeamTypes)MAX_CIV_TEAMS)
 
 // The longest aqueduct of Water/LongAqueduct of the traits, in plots. AQUEDUCT_PLOT_SEARCH_DIST of CIV4DetailManager.xml must be
-// the same number, see CvPlot::getAqueductSourceWeight (added by this mod)
+// the same number, see CvPlot::getAqueductSourceWeight (added by Trait Workshop)
 #define MAX_LONG_AQUEDUCT_RANGE								(4)
 
 // Char Count limit for edit boxes
@@ -75,7 +75,7 @@
 #define DIRECTION_RADIUS											(1)
 #define DIRECTION_DIAMETER										((DIRECTION_RADIUS * 2) + 1)
 #define CITY_HOME_PLOT												(0)
-// City plot radius (changed by this mod): each city has its own radius (CvCity::getPlotRadius), up to
+// City plot radius (changed by Trait Workshop): each city has its own radius (CvCity::getPlotRadius), up to
 // CITY_PLOTS_MAX_RADIUS. City plot indexes go ring by ring (0, 1-8, 9-20, 21-36, 37-56), so a city with radius r
 // uses the indexes below calculateNumCityPlots(r). The first 21 are the same as in BtS.
 // NUM_CITY_PLOTS, CITY_PLOTS_RADIUS and CITY_PLOTS_DIAMETER were removed so that every use had to be revised.
@@ -148,8 +148,8 @@
 #define PYGameModule					"CvGameInterface"
 #define PYEventModule					"CvEventInterface"
 #define PYRandomEventModule					"CvRandomEventInterface"
-#define PYSpellModule					"CvSpellInterface"		// added by this mod (spells, same as FFH2)
-#define PYTraitModule					"CvTraitInterface"		// added by this mod (Python hooks of traits)
-#define PYHookModule					"CvHookInterface"		// added by this mod (Python hooks of buildings, promotions, techs, civics, units)
+#define PYSpellModule					"CvSpellInterface"		// added by Trait Workshop (spells, same as FFH2)
+#define PYTraitModule					"CvTraitInterface"		// added by Trait Workshop (Python hooks of traits)
+#define PYHookModule					"CvHookInterface"		// added by Trait Workshop (Python hooks of buildings, promotions, techs, civics, units)
 
 #endif	// CVDEFINES_H

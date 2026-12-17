@@ -55,14 +55,19 @@ CvPlayer::CvPlayer()
 
 	m_abFeatAccomplished = new bool[NUM_FEAT_TYPES];
 	m_abOptions = new bool[NUM_PLAYEROPTION_TYPES];
-	m_abCityConqueredBy = new bool[MAX_PLAYERS];	// added by this mod
-	m_abFriendlyTraitGainedFrom = new bool[MAX_PLAYERS];	// added by this mod
+	m_abCityConqueredBy = new bool[MAX_PLAYERS];	// added by Trait Workshop
+	m_abFriendlyTraitGainedFrom = new bool[MAX_PLAYERS];	// added by Trait Workshop
 
 	m_paiBonusExport = NULL;
 	m_paiBonusImport = NULL;
 	m_paiBarbarianBonus = NULL;
 	m_paiImprovementCount = NULL;
 	m_paiFreeTraitCount = NULL;
+	m_bHeldTraitsDirty = true;
+	m_eHeldTraitsLeader = NO_LEADER;
+	m_eHeldTraitsCivilization = NO_CIVILIZATION;
+	m_bHeldTraitsNoCivTraits = false;
+	m_bHeldTraitsNoLeaderTraits = false;
 	m_paiConditionalTraitCount = NULL;
 	m_paiTraitTurns = NULL;
 	m_paiTraitCounter = NULL;
@@ -174,7 +179,7 @@ void CvPlayer::init(PlayerTypes eID)
 
 	if ((GC.getInitCore().getSlotStatus(getID()) == SS_TAKEN) || (GC.getInitCore().getSlotStatus(getID()) == SS_COMPUTER))
 	{
-		replaceReservedLeader();	// added by this mod: before the leader is used (personality, traits)
+		replaceReservedLeader();	// added by Trait Workshop: before the leader is used (personality, traits)
 
 		setAlive(true);
 
@@ -254,7 +259,7 @@ void CvPlayer::init(PlayerTypes eID)
 
 		for (iI = 0; iI < GC.getNumCivicOptionInfos(); iI++)
 		{
-			setCivics(((CivicOptionTypes)iI), getInitialCivic((CivicOptionTypes)iI));	// with ReplacedCivic (changed by this mod)
+			setCivics(((CivicOptionTypes)iI), getInitialCivic((CivicOptionTypes)iI));	// with ReplacedCivic (changed by Trait Workshop)
 		}
 
 		for (iI = 0; iI < GC.getNumEventInfos(); iI++)
@@ -292,6 +297,8 @@ void CvPlayer::uninit()
 	SAFE_DELETE_ARRAY(m_paiBarbarianBonus);
 	SAFE_DELETE_ARRAY(m_paiImprovementCount);
 	SAFE_DELETE_ARRAY(m_paiFreeTraitCount);
+	m_aeHeldTraits.clear();
+	m_bHeldTraitsDirty = true;
 	SAFE_DELETE_ARRAY(m_paiConditionalTraitCount);
 	SAFE_DELETE_ARRAY(m_paiTraitTurns);
 	SAFE_DELETE_ARRAY(m_paiTraitCounter);
@@ -445,17 +452,17 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	m_iLargestCityHappiness = 0;
 	m_iWarWearinessPercentAnger = 0;
 	m_iPeaceAngerTimes100 = 0;
-	m_eExcommunicationReligion = NO_RELIGION;	// added by this mod
+	m_eExcommunicationReligion = NO_RELIGION;	// added by Trait Workshop
 	m_iExcommunicationUnhappiness = 0;
 	m_iExcommunicationAttitude = 0;
 	m_iExcommunicationDecayTurns = 0;
 	m_iExcommunicationDecayTimer = 0;
 	m_eExcommunicationVote = NO_VOTE;
 	m_eExcommunicationVoteSource = NO_VOTESOURCE;
-	m_eCrusadeVote = NO_VOTE;	// added by this mod
+	m_eCrusadeVote = NO_VOTE;	// added by Trait Workshop
 	m_iCrusadeTurns = 0;
 	m_iCrusadeCooldown = 0;
-	m_iStockedEspionage = 0;	// added by this mod
+	m_iStockedEspionage = 0;	// added by Trait Workshop
 	m_iRevolutionAnarchyTurns = 0;
 	m_iAnarchyTurnsSpent = 0;
 	m_iNumUnitsKilled = 0;
@@ -500,15 +507,15 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	m_bPbemNewTurn = false;
 	m_bExtendedGame = false;
 	m_bFoundedFirstCity = false;
-	m_bFoundingVassalDone = false;	// FoundingVassal of the traits (added by this mod)
-	m_bStackPromotionsDeferred = false;	// StackPromotions of the traits (added by this mod)
+	m_bFoundingVassalDone = false;	// FoundingVassal of the traits (added by Trait Workshop)
+	m_bStackPromotionsDeferred = false;	// StackPromotions of the traits (added by Trait Workshop)
 	m_bFoundingVassal = false;
 	m_eAIHandicap = NO_HANDICAP;
-	m_bFoundingOverlordDone = false;	// FoundingOverlord of the traits (added by this mod)
+	m_bFoundingOverlordDone = false;	// FoundingOverlord of the traits (added by Trait Workshop)
 	m_eFoundingOverlord = NO_PLAYER;
 	m_iIndependenceState = 0;
 	m_iIndependenceWarTurn = -1;
-	m_iLastTributeDemandTurn = -1;	// iTributeDemandTurns of the traits (added by this mod)
+	m_iLastTributeDemandTurn = -1;	// iTributeDemandTurns of the traits (added by Trait Workshop)
 	m_bStrike = false;
 	m_bUpdatingTraitDependents = false;
 	m_bUpdatingConditionalTraits = false;
@@ -614,7 +621,7 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
 	{
 		m_aiLiberationAttitude[iI] = 0;
-		m_abCrusader[iI] = false;	// added by this mod
+		m_abCrusader[iI] = false;	// added by Trait Workshop
 	}
 	for (iI = 0; iI < NUM_EXPLORE_PLOT_TYPES * NUM_COMMERCE_TYPES; iI++)
 	{
@@ -772,7 +779,7 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 		FAssertMsg(m_paiNoCivicUpkeepCount==NULL, "about to leak memory, CvPlayer::m_paiNoCivicUpkeepCount");
 		m_paiNoCivicUpkeepCount = new int[GC.getNumCivicOptionInfos()];
 		FAssertMsg(m_paeCivics==NULL, "about to leak memory, CvPlayer::m_paeCivics");
-		m_paeCivics = new CivicTypes [getNumCivicEntries()];	// civic slots (changed by this mod)
+		m_paeCivics = new CivicTypes [getNumCivicEntries()];	// civic slots (changed by Trait Workshop)
 		for (iI = 0; iI < GC.getNumCivicOptionInfos(); iI++)
 		{
 			m_paiHasCivicOptionCount[iI] = 0;
@@ -953,7 +960,7 @@ void CvPlayer::initFreeUnits()
 
 // The starting units without Advanced Start, on the starting plot: the free units of the civilization, the defenders, the
 // workers and the explorers, with the multipliers of the start era and of the difficulty (the AI values for an AI). A part of
-// initFreeUnits, also used for an AI that joins the game by FoundingVassal of the traits (added by this mod)
+// initFreeUnits, also used for an AI that joins the game by FoundingVassal of the traits (added by Trait Workshop)
 void CvPlayer::addStartingUnits()
 {
 	UnitTypes eLoopUnit;
@@ -1016,7 +1023,7 @@ void CvPlayer::addStartingUnits()
 		addFreeUnitAI(UNITAI_EXPLORE, iFreeCount);
 	}
 
-	loadSeaStartUnits();	// SeaStart of the traits (added by this mod)
+	loadSeaStartUnits();	// SeaStart of the traits (added by Trait Workshop)
 }
 
 
@@ -1098,7 +1105,7 @@ void CvPlayer::addFreeUnit(UnitTypes eUnit, UnitAITypes eUnitAI)
 		}
 	}
 
-	// No more starting settlers than the city limit of the traits allows (added by this mod)
+	// No more starting settlers than the city limit of the traits allows (added by Trait Workshop)
 	if ((eUnitAI == UNITAI_SETTLE) || (GC.getUnitInfo(eUnit).getDefaultUnitAIType() == UNITAI_SETTLE))
 	{
 		if (getMaxCities() >= 0 && (getNumCities() + AI_getNumAIUnits(UNITAI_SETTLE)) >= getMaxCities())
@@ -1113,7 +1120,7 @@ void CvPlayer::addFreeUnit(UnitTypes eUnit, UnitAITypes eUnitAI)
 	{
 		pBestPlot = NULL;
 
-		// A sea start (SeaStart of the traits, added by this mod) keeps all the units on the starting plot, for the ships
+		// A sea start (SeaStart of the traits, added by Trait Workshop) keeps all the units on the starting plot, for the ships
 		if (isHuman() && !pStartingPlot->isWater())
 		{
 			long lResult=0;
@@ -1300,7 +1307,7 @@ int CvPlayer::findStartingArea() const
 }
 
 
-// SeaStart of the traits (added by this mod): whether the map has an ocean (a water area that is not a lake) to start in
+// SeaStart of the traits (added by Trait Workshop): whether the map has an ocean (a water area that is not a lake) to start in
 static bool hasSeaStartOcean()
 {
 	CvArea* pLoopArea;
@@ -1317,7 +1324,7 @@ static bool hasSeaStartOcean()
 	return false;
 }
 
-// Start bias of the civilization and the traits of a player (added by this mod), summed once before the plots are compared
+// Start bias of the civilization and the traits of a player (added by Trait Workshop), summed once before the plots are compared
 struct StartBias
 {
 	int iCoastal;
@@ -1490,7 +1497,7 @@ int CvPlayer::getStartBiasValue(const CvPlot* pPlot, int iFoundValue) const
 	return (iFoundValue * std::max(0, 100 + getStartBiasPercent(pPlot, kStartBias))) / 100;
 }
 
-// SeaStart of the traits (added by this mod): the player starts at sea. Not with Advanced Start, nor in a scenario that
+// SeaStart of the traits (added by Trait Workshop): the player starts at sea. Not with Advanced Start, nor in a scenario that
 // places the players (its starting plots are kept).
 bool CvPlayer::isSeaStart() const
 {
@@ -1874,7 +1881,7 @@ CvPlot* CvPlayer::findStartingPlot(bool bRandomize)
 		iBestArea = findStartingArea();
 	}
 
-	// Start bias of the civilization and the traits (added by this mod)
+	// Start bias of the civilization and the traits (added by Trait Workshop)
 	StartBias kStartBias;
 	bool bStartBias = buildStartBias(*this, kStartBias);
 
@@ -1893,7 +1900,7 @@ CvPlot* CvPlayer::findStartingPlot(bool bRandomize)
 				//the distance factor is now done inside foundValue
 				iValue = pLoopPlot->getFoundValue(getID());
 
-				// Start bias (added by this mod): a % of the found value
+				// Start bias (added by Trait Workshop): a % of the found value
 				if (bStartBias && iValue > 0)
 				{
 					iValue = (iValue * std::max(0, 100 + getStartBiasPercent(pLoopPlot, kStartBias))) / 100;
@@ -2006,18 +2013,18 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 
 	pCityPlot = pOldCity->plot();
 
-	// bGainTraitOnCapitalCapture of the traits (added by this mod): before the old owner moves its palace
+	// bGainTraitOnCapitalCapture of the traits (added by Trait Workshop): before the old owner moves its palace
 	bCapitalConquest = (bConquest && pOldCity->isCapital());
-	// The player whose capital the city was (CityCondition/bFormerCapital of the traits, added by this mod)
+	// The player whose capital the city was (CityCondition/bFormerCapital of the traits, added by Trait Workshop)
 	PlayerTypes eFormerCapitalOwner = pOldCity->getFormerCapitalOwner();
 
-	// bConquestLearnUniqueUnits and bConquestLearnUniqueBuildings of the traits (added by this mod): learn the uniques of the old
+	// bConquestLearnUniqueUnits and bConquestLearnUniqueBuildings of the traits (added by Trait Workshop): learn the uniques of the old
 	// owner first, so that the buildings of this city are given below as the learned ones
 	if (bConquest)
 	{
 		learnConquestUniques(pOldCity->getOwnerINLINE());
 
-		// ConditionalCombat/iRevenge of the promotions of the old owner's units (added by this mod)
+		// ConditionalCombat/iRevenge of the promotions of the old owner's units (added by Trait Workshop)
 		GET_PLAYER(pOldCity->getOwnerINLINE()).setCityConqueredBy(getID(), true);
 	}
 
@@ -2047,7 +2054,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 
 	if (bConquest)
 	{
-		iRange = pOldCity->getCultureRange();	// with iCultureRangeChange (changed by this mod)
+		iRange = pOldCity->getCultureRange();	// with iCultureRangeChange (changed by Trait Workshop)
 
 		for (iDX = -(iRange); iDX <= iRange; iDX++)
 		{
@@ -2146,7 +2153,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 
 		iCaptureGold = (int)lCaptureGold;
 
-		// iCityCaptureGoldModifier of the traits of the conqueror (added by this mod)
+		// iCityCaptureGoldModifier of the traits of the conqueror (added by Trait Workshop)
 		iCaptureGold = (iCaptureGold * std::max(0, 100 + getCityCaptureGoldModifier())) / 100;
 	}
 
@@ -2170,7 +2177,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	eHighestCulturePlayer = pOldCity->findHighestCulture();
 	iGameTurnFounded = pOldCity->getGameTurnFounded();
 	iPopulation = pOldCity->getPopulation();
-	eOldCultureLevel = pOldCity->getCultureLevel();	// for PyOnCityLost (added by this mod)
+	eOldCultureLevel = pOldCity->getCultureLevel();	// for PyOnCityLost (added by Trait Workshop)
 	iHighestPopulation = pOldCity->getHighestPopulation();
 	iHurryAngerTimer = pOldCity->getHurryAngerTimer();
 	iConscriptAngerTimer = pOldCity->getConscriptAngerTimer();
@@ -2180,7 +2187,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	iDamage = pOldCity->getDefenseDamage();
 	int iOldCityId = pOldCity->getID();
 
-	// Absorbed bonuses (Transform of the improvements; added by this mod): the new owner keeps them
+	// Absorbed bonuses (Transform of the improvements; added by Trait Workshop): the new owner keeps them
 	std::vector<int> aiAbsorbedBonus(GC.getNumBonusInfos(), 0);
 	for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
 	{
@@ -2289,12 +2296,12 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	pNewCity->setPreviousOwner(eOldOwner);
 	pNewCity->setOriginalOwner(eOriginalOwner);
 	pNewCity->setGameTurnFounded(iGameTurnFounded);
-	pNewCity->setFormerCapitalOwner(eFormerCapitalOwner);	// added by this mod
-	pNewCity->setAcquiredByConquest(bConquest);	// Liberation of the traits (added by this mod)
-	// bNoConquestPopulationLoss of the traits (added by this mod): the city keeps its population
+	pNewCity->setFormerCapitalOwner(eFormerCapitalOwner);	// added by Trait Workshop
+	pNewCity->setAcquiredByConquest(bConquest);	// Liberation of the traits (added by Trait Workshop)
+	// bNoConquestPopulationLoss of the traits (added by Trait Workshop): the city keeps its population
 	pNewCity->setPopulation((bConquest && !bRecapture && !isNoConquestPopulationLoss()) ? std::max(1, (iPopulation - 1)) : iPopulation);
 	pNewCity->setHighestPopulation(iHighestPopulation);
-	pNewCity->updateCityEffects();	// CityCondition/bFormerCapital and bConquered of the traits (added by this mod)
+	pNewCity->updateCityEffects();	// CityCondition/bFormerCapital and bConquered of the traits (added by Trait Workshop)
 	pNewCity->setName(szName);
 	pNewCity->setNeverLost(false);
 	pNewCity->changeDefenseDamage(iDamage);
@@ -2303,7 +2310,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	{
 		if (aiAbsorbedBonus[iI] > 0)
 		{
-			pNewCity->changeAbsorbedBonus((BonusTypes)iI, aiAbsorbedBonus[iI]);	// added by this mod
+			pNewCity->changeAbsorbedBonus((BonusTypes)iI, aiAbsorbedBonus[iI]);	// added by Trait Workshop
 		}
 	}
 
@@ -2313,7 +2320,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 		pNewCity->setCultureTimes100(((PlayerTypes)iI), aiCulture[iI], false, false);
 	}
 
-	// iConquestCulturePercent of the traits (added by this mod): the conqueror takes over that share of the culture of the other
+	// iConquestCulturePercent of the traits (added by Trait Workshop): the conqueror takes over that share of the culture of the other
 	// players in the city, and of the culture of the old owner in the plots of the culture range of the city. Before the
 	// revolt, which goes by the culture of the city.
 	if (bConquest && (getConquestCulturePercent() > 0))
@@ -2393,7 +2400,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 					{
 						if (pNewCity->isValidBuildingLocation(eBuilding))
 						{
-							// With iConquestBuildingSurviveModifier of the traits (added by this mod). A building that never survives (0)
+							// With iConquestBuildingSurviveModifier of the traits (added by Trait Workshop). A building that never survives (0)
 							// stays so
 							int iSurviveChance = GC.getBuildingInfo((BuildingTypes)iI).getConquestProbability();
 							if (bConquest && !bRecapture && (iSurviveChance > 0))
@@ -2474,7 +2481,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 		}
 
 		// The revolt the city was already in, with the iOccupationTimeModifier of the conqueror as the new revolt (added by
-		// this mod)
+		// Trait Workshop)
 		if (!bRecapture)
 		{
 			pNewCity->changeOccupationTimer(bConquest ? ((iOccupationTimer * std::max(0, 100 + getOccupationTimeModifier())) / 100) : iOccupationTimer);
@@ -2487,7 +2494,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 
 		if (iTeamCulturePercent < GC.getDefineINT("OCCUPATION_CULTURE_PERCENT_THRESHOLD"))
 		{
-			// With the iOccupationTimeModifier of the traits and buildings of the conqueror (added by this mod)
+			// With the iOccupationTimeModifier of the traits and buildings of the conqueror (added by Trait Workshop)
 			int iConquestOccupationTime = ((GC.getDefineINT("BASE_OCCUPATION_TURNS") + ((pNewCity->getPopulation() * GC.getDefineINT("OCCUPATION_TURNS_POPULATION_PERCENT")) / 100)) * (100 - iTeamCulturePercent)) / 100;
 			iConquestOccupationTime = (iConquestOccupationTime * std::max(0, 100 + getOccupationTimeModifier())) / 100;
 			pNewCity->changeOccupationTimer(iConquestOccupationTime);
@@ -2505,7 +2512,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 		GC.getGameINLINE().updatePlotGroups();
 	}
 
-	// bConquestStateReligion and ConquestReligionBuildings of the traits (added by this mod, as the Arabian power of Rhye's
+	// bConquestStateReligion and ConquestReligionBuildings of the traits (added by Trait Workshop, as the Arabian power of Rhye's
 	// and Fall of Civilization): the state religion spreads to the conquered city, and the city gets the buildings of that
 	// religion with the listed special buildings (temple, monastery, cathedral; the versions of the civilization of the
 	// player) it could build now: tech, the religion in the city, the temples a cathedral needs (CvCity::canConstruct, the
@@ -2540,27 +2547,27 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 		}
 	}
 
-	// iMinCitiesConquered of ConditionalFreeTraits (added by this mod). Not for culture or trade. Before the hooks, so a trait
+	// iMinCitiesConquered of ConditionalFreeTraits (added by Trait Workshop). Not for culture or trade. Before the hooks, so a trait
 	// gained here also runs its PyOnCityAcquired for this city
 	if (bConquest)
 	{
 		changeNumCitiesConquered(1);
 
-		// bGainTraitsOnElimination of the traits (added by this mod): setAlive gives the traits to the player who conquered
+		// bGainTraitsOnElimination of the traits (added by Trait Workshop): setAlive gives the traits to the player who conquered
 		// the last city
 		if (eOldOwner != NO_PLAYER)
 		{
 			GET_PLAYER(eOldOwner).m_eLastConqueror = getID();
 		}
 
-		// bGainTraitOnCapitalCapture of the traits (added by this mod)
+		// bGainTraitOnCapitalCapture of the traits (added by Trait Workshop)
 		if (bCapitalConquest && hasTraitFlag(&CvTraitInfo::isGainTraitOnCapitalCapture))
 		{
 			gainBasicTraitsOf(eOldOwner, false, "TXT_KEY_MISC_TRAIT_GAINED_BY_CAPITAL");
 		}
 	}
 
-	// iMinCities, iMaxCities, PrereqBuildingClass of ConditionalFreeTraits (added by this mod): a city and its buildings
+	// iMinCities, iMaxCities, PrereqBuildingClass of ConditionalFreeTraits (added by Trait Workshop): a city and its buildings
 	// changed hands. Before the hooks, as above
 	updateConditionalTraits();
 	if (eOldOwner != NO_PLAYER && GET_PLAYER(eOldOwner).isAlive())
@@ -2569,8 +2576,8 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	}
 
 	CvEventReporter::getInstance().cityAcquired(eOldOwner, getID(), pNewCity, bConquest, bTrade);
-	doTraitPythonHook(TRAIT_PYHOOK_CITY_ACQUIRED, CvTraitHookArgs().addCity(pNewCity).addInt(eOldOwner).addInt(bConquest).addInt(bTrade));	// PyOnCityAcquired (added by this mod)
-	// PyOnCityLost of the old owner (added by this mod): before the city can be razed, so a razed city calls it too
+	doTraitPythonHook(TRAIT_PYHOOK_CITY_ACQUIRED, CvTraitHookArgs().addCity(pNewCity).addInt(eOldOwner).addInt(bConquest).addInt(bTrade));	// PyOnCityAcquired (added by Trait Workshop)
+	// PyOnCityLost of the old owner (added by Trait Workshop): before the city can be razed, so a razed city calls it too
 	if (eOldOwner != NO_PLAYER && GET_PLAYER(eOldOwner).isAlive())
 	{
 		GET_PLAYER(eOldOwner).doTraitPythonHook(TRAIT_PYHOOK_CITY_LOST, CvTraitHookArgs().addCity(pNewCity).addInt(getID()).addInt(bConquest).addInt(bTrade).addInt(iPopulation).addInt(eOldCultureLevel));
@@ -2622,7 +2629,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 							|| GET_TEAM(getTeam()).isOpenBorders(GET_PLAYER(eHighestCulturePlayer).getTeam()) 
 							|| GET_TEAM(GET_PLAYER(eHighestCulturePlayer).getTeam()).isVassal(getTeam())));
 
-				// Barbarian/bHandOverCities of the traits (added by this mod): the popup offers it too
+				// Barbarian/bHandOverCities of the traits (added by Trait Workshop): the popup offers it too
 				if (bRaze || bGift || canHandOverToBarbarians(pNewCity))
 				{
 					CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_RAZECITY);
@@ -3100,7 +3107,7 @@ CvSelectionGroup* CvPlayer::cycleSelectionGroups(CvUnit* pUnit, bool bForward, b
 }
 
 
-// The traits of the leader and the civilization, and the traits given during the game (added by this mod)
+// The traits of the leader and the civilization, and the traits given during the game (added by Trait Workshop)
 bool CvPlayer::hasTrait(TraitTypes eTrait) const
 {
 	return (hasBaseTrait(eTrait) || (getFreeTraitCount(eTrait) > 0));
@@ -3360,18 +3367,18 @@ void CvPlayer::doTurn()
 	FAssertMsg(!hasBusyUnit() || GC.getGameINLINE().isMPOption(MPOPTION_SIMULTANEOUS_TURNS)  || GC.getGameINLINE().isSimultaneousTeamTurns(), "End of turn with busy units in a sequential-turn game");
 
 	CvEventReporter::getInstance().beginPlayerTurn( GC.getGameINLINE().getGameTurn(),  getID());
-	updateConditionalTraits();	// ConditionalFreeTraits, also for changes the other calls miss (added by this mod)
-	doTraitTurns();	// temporary traits (added by this mod)
-	doRandomBasicTraits();	// RandomBasicTraits of the traits (added by this mod)
-	doGainTraitsOnFriendly();	// GainTraitsOnFriendly of the traits (added by this mod)
-	updateAttitudeCombatCounts();	// AttitudeCombatPercents of the promotions (added by this mod)
-	doTraitPythonHook(TRAIT_PYHOOK_BEGIN_TURN);	// PyOnBeginTurn (added by this mod)
-	doEnemyAttrition();	// EnemyAttrition/iPercent of the traits (added by this mod)
-	checkIndependenceWar();	// FoundingOverlord of the traits (added by this mod): any way out of the vassal state
-	doHiddenTerritory();	// bHiddenTerritory of the civics (added by this mod)
-	doBarbarianUnitsJoin();	// Barbarian/bUnitsJoin of the traits (added by this mod)
-	doBarbarianTechShare();	// Barbarian/bShareMilitaryTech of the traits (added by this mod)
-	updateBarbarianBonuses();	// Barbarian/bUseBonuses of the traits (added by this mod), before updateTradeRoutes
+	updateConditionalTraits();	// ConditionalFreeTraits, also for changes the other calls miss (added by Trait Workshop)
+	doTraitTurns();	// temporary traits (added by Trait Workshop)
+	doRandomBasicTraits();	// RandomBasicTraits of the traits (added by Trait Workshop)
+	doGainTraitsOnFriendly();	// GainTraitsOnFriendly of the traits (added by Trait Workshop)
+	updateAttitudeCombatCounts();	// AttitudeCombatPercents of the promotions (added by Trait Workshop)
+	doTraitPythonHook(TRAIT_PYHOOK_BEGIN_TURN);	// PyOnBeginTurn (added by Trait Workshop)
+	doEnemyAttrition();	// EnemyAttrition/iPercent of the traits (added by Trait Workshop)
+	checkIndependenceWar();	// FoundingOverlord of the traits (added by Trait Workshop): any way out of the vassal state
+	doHiddenTerritory();	// bHiddenTerritory of the civics (added by Trait Workshop)
+	doBarbarianUnitsJoin();	// Barbarian/bUnitsJoin of the traits (added by Trait Workshop)
+	doBarbarianTechShare();	// Barbarian/bShareMilitaryTech of the traits (added by Trait Workshop)
+	updateBarbarianBonuses();	// Barbarian/bUseBonuses of the traits (added by Trait Workshop), before updateTradeRoutes
 
 
 	doUpdateCacheOnTurn();
@@ -3401,7 +3408,7 @@ void CvPlayer::doTurn()
 
 	verifyGoldCommercePercent();
 
-	doExplorationRewards();	// ExplorationRewards of the traits (added by this mod)
+	doExplorationRewards();	// ExplorationRewards of the traits (added by Trait Workshop)
 
 	doGold();
 
@@ -3421,7 +3428,7 @@ void CvPlayer::doTurn()
 
 	if (getAnarchyTurns() > 0)
 	{
-		m_iAnarchyTurnsSpent++;	// iAnarchyGoldenAgePercent (added by this mod)
+		m_iAnarchyTurnsSpent++;	// iAnarchyGoldenAgePercent (added by Trait Workshop)
 		changeAnarchyTurns(-1);
 	}
 
@@ -3430,8 +3437,8 @@ void CvPlayer::doTurn()
 	updateTradeRoutes();
 
 	updateWarWearinessPercentAnger();
-	doPeaceAnger();	// added by this mod
-	doExcommunicationDecay();	// added by this mod
+	doPeaceAnger();	// added by Trait Workshop
+	doExcommunicationDecay();	// added by Trait Workshop
 
 	doEvents();
 
@@ -3449,7 +3456,7 @@ void CvPlayer::doTurn()
 
 	CvEventReporter::getInstance().endPlayerTurn( GC.getGameINLINE().getGameTurn(),  getID());
 
-	doTraitPythonHook(TRAIT_PYHOOK_END_TURN);	// PyOnEndTurn (added by this mod)
+	doTraitPythonHook(TRAIT_PYHOOK_END_TURN);	// PyOnEndTurn (added by Trait Workshop)
 }
 
 
@@ -3510,7 +3517,7 @@ void CvPlayer::doTurnUnits()
 	}
 
 	// Spells with iDelay take effect when the delay ends, after all the units have started the turn: a unit summoned
-	// here does not start the turn again (added by this mod)
+	// here does not start the turn again (added by Trait Workshop)
 	std::vector<IDInfo> aDelayedCasters;
 	CvUnit* pLoopUnit;
 	uint iI;
@@ -3552,7 +3559,7 @@ void CvPlayer::verifyCivics()
 	int iI, iJ;
 	int iSlot;
 
-	verifyCivicSlots();	// civic slots (added by this mod)
+	verifyCivicSlots();	// civic slots (added by Trait Workshop)
 
 	if (!isAnarchy())
 	{
@@ -3560,7 +3567,7 @@ void CvPlayer::verifyCivics()
 		{
 			if (!canDoCivics(getCivics((CivicOptionTypes)iI)))
 			{
-				// The civic that replaces it comes first (added by this mod). Not a civic of another slot (civic slots)
+				// The civic that replaces it comes first (added by Trait Workshop). Not a civic of another slot (civic slots)
 				for (iJ = 0; iJ < GC.getNumCivicInfos(); iJ++)
 				{
 					if (GC.getCivicInfo((CivicTypes)iJ).getReplacedCivic() == getCivics((CivicOptionTypes)iI) && canDoCivics((CivicTypes)iJ) && !isCivic((CivicTypes)iJ))
@@ -3587,7 +3594,7 @@ void CvPlayer::verifyCivics()
 					}
 				}
 
-				// Civic slots (added by this mod): every civic the player can adopt is in another slot, so one moves to slot 0
+				// Civic slots (added by Trait Workshop): every civic the player can adopt is in another slot, so one moves to slot 0
 				if (!canDoCivics(getCivics((CivicOptionTypes)iI)))
 				{
 					for (iSlot = 1; iSlot < MAX_CIVIC_SLOTS; iSlot++)
@@ -3604,7 +3611,7 @@ void CvPlayer::verifyCivics()
 			}
 		}
 
-		// The other civic slots (added by this mod): a civic the player can no longer adopt gives way to the civic that
+		// The other civic slots (added by Trait Workshop): a civic the player can no longer adopt gives way to the civic that
 		// replaces it, or leaves its slot empty
 		for (iSlot = 1; iSlot < MAX_CIVIC_SLOTS; iSlot++)
 		{
@@ -4472,7 +4479,7 @@ bool CvPlayer::canContact(PlayerTypes ePlayer) const
 		return false;
 	}
 
-	// added by this mod
+	// added by Trait Workshop
 	if (isObserver() || GET_PLAYER(ePlayer).isObserver())
 	{
 		return false;
@@ -4576,7 +4583,7 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 
 	FAssertMsg(ePlayer != getID(), "shouldn't call this function on ourselves");
 
-	// Excommunication of the traits of ePlayer (added by this mod): the human player ePlayer remembers the demand of this AI
+	// Excommunication of the traits of ePlayer (added by Trait Workshop): the human player ePlayer remembers the demand of this AI
 	// player for tribute, help (maps, technologies, resources), its religion, its civic, joining its war or stopping trade
 	// (accepted or refused) as MEMORY_MADE_DEMAND, which BtS records only for AI players. It lowers the attitude of ePlayer
 	// toward this player (CvPlayer::canExcommunicate). The other memories (war, razed cities, nukes, spies...) are recorded
@@ -4662,7 +4669,7 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 	case DIPLOEVENT_REVOLUTION:
 		AI_changeMemoryCount(ePlayer, MEMORY_ACCEPTED_CIVIC, 1);
 
-		paeNewCivics = new CivicTypes[getNumCivicEntries()];	// civic slots (changed by this mod)
+		paeNewCivics = new CivicTypes[getNumCivicEntries()];	// civic slots (changed by Trait Workshop)
 
 		GET_PLAYER(ePlayer).getCivicsArray(paeNewCivics);
 
@@ -4825,7 +4832,7 @@ bool CvPlayer::canTradeItem(PlayerTypes eWhoTo, TradeData item, bool bTestDenial
 		}
 	}
 
-	// Excommunication (added by this mod): no new deals between an excommunicated player and the voting members of the vote
+	// Excommunication (added by Trait Workshop): no new deals between an excommunicated player and the voting members of the vote
 	// source, except to make peace (anything at war)
 	if (!atWar(getTeam(), GET_PLAYER(eWhoTo).getTeam()) && isExcommunicationTradeBanned(eWhoTo))
 	{
@@ -4938,7 +4945,7 @@ bool CvPlayer::canTradeItem(PlayerTypes eWhoTo, TradeData item, bool bTestDenial
 
 	case TRADE_VASSAL:
 	case TRADE_SURRENDER:
-		// human can't be vassal of AI, unless a trait has bHumanCanBeVassal (changed by this mod). The AI master checks the
+		// human can't be vassal of AI, unless a trait has bHumanCanBeVassal (changed by Trait Workshop). The AI master checks the
 		// wars it would take on in CvPlayerAI::AI_considerOffer
 		if (!isHuman() || GET_PLAYER(eWhoTo).isHuman() || isHumanCanBeVassal())
 		{
@@ -5598,12 +5605,12 @@ void CvPlayer::raze(CvCity* pCity)
 	// Report this event
 	CvEventReporter::getInstance().cityRazed(pCity, getID());
 
-	// PyOnCityRazed of the traits of the player that razes it (added by this mod): before the city is gone
+	// PyOnCityRazed of the traits of the player that razes it (added by Trait Workshop): before the city is gone
 	doTraitPythonHook(TRAIT_PYHOOK_CITY_RAZED, CvTraitHookArgs().addCity(pCity).addInt(pCity->getPreviousOwner()));
 
 	disband(pCity);
 
-	updateConditionalTraits();	// iMinCities, iMaxCities, PrereqBuildingClass of ConditionalFreeTraits (added by this mod)
+	updateConditionalTraits();	// iMinCities, iMaxCities, PrereqBuildingClass of ConditionalFreeTraits (added by Trait Workshop)
 }
 
 
@@ -5651,7 +5658,7 @@ bool CvPlayer::canReceiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit) 
 		{
 			if (GC.getTechInfo((TechTypes) iI).isGoodyTech())
 			{
-				// IgnoreTechPrereqs of the traits does not count for goody huts (added by this mod)
+				// IgnoreTechPrereqs of the traits does not count for goody huts (added by Trait Workshop)
 				if (canResearch((TechTypes)iI) && isTechPrereqsKnown((TechTypes)iI, false))
 				{
 					bTechFound = true;
@@ -5699,7 +5706,7 @@ bool CvPlayer::canReceiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit) 
 			}
 		}
 
-		// City limit of the traits (added by this mod)
+		// City limit of the traits (added by Trait Workshop)
 		if (GC.getUnitInfo(eUnit).isFound() && isMaxCitiesReached())
 		{
 			return false;
@@ -5853,7 +5860,7 @@ void CvPlayer::receiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit)
 		{
 			if (GC.getTechInfo((TechTypes) iI).isGoodyTech())
 			{
-				// IgnoreTechPrereqs of the traits does not count for goody huts (added by this mod)
+				// IgnoreTechPrereqs of the traits does not count for goody huts (added by Trait Workshop)
 				if (canResearch((TechTypes)iI) && isTechPrereqsKnown((TechTypes)iI, false))
 				{
 					iValue = (1 + GC.getGameINLINE().getSorenRandNum(10000, "Goody Tech"));
@@ -5950,7 +5957,7 @@ void CvPlayer::doGoody(CvPlot* pPlot, CvUnit* pUnit)
 	pPlot->removeGoody();
 	if (!isBarbarian())
 	{
-		// bChooseGoody of the promotions of the unit (added by this mod): the human player picks the reward
+		// bChooseGoody of the promotions of the unit (added by Trait Workshop): the human player picks the reward
 		if (pUnit != NULL && isHuman() && pUnit->isChooseGoody() && launchChooseGoodyPopup(pPlot, pUnit))
 		{
 			return;
@@ -5960,7 +5967,7 @@ void CvPlayer::doGoody(CvPlot* pPlot, CvUnit* pUnit)
 	}
 }
 
-// The reward of a goody hut, chosen at random from the list of the handicap (the loop of doGoody, moved here by this mod)
+// The reward of a goody hut, chosen at random from the list of the handicap (the loop of doGoody, moved here by Trait Workshop)
 void CvPlayer::doRandomGoody(CvPlot* pPlot, CvUnit* pUnit)
 {
 	for (int iI = 0; iI < GC.getDefineINT("NUM_DO_GOODY_ATTEMPTS"); iI++)
@@ -5978,14 +5985,14 @@ void CvPlayer::doRandomGoody(CvPlot* pPlot, CvUnit* pUnit)
 
 				// Python Event
 				CvEventReporter::getInstance().goodyReceived(getID(), pPlot, pUnit, eGoody);
-				doTraitPythonHook(TRAIT_PYHOOK_GOODY_RECEIVED, CvTraitHookArgs().addPlot(pPlot).addInt(eGoody));	// PyOnGoodyReceived (added by this mod)
+				doTraitPythonHook(TRAIT_PYHOOK_GOODY_RECEIVED, CvTraitHookArgs().addPlot(pPlot).addInt(eGoody));	// PyOnGoodyReceived (added by Trait Workshop)
 				break;
 			}
 		}
 	}
 }
 
-// The text of a button of the popup of bChooseGoody (added by this mod): "12-52 gold", "Settler", "New technology"
+// The text of a button of the popup of bChooseGoody (added by Trait Workshop): "12-52 gold", "Settler", "New technology"
 static CvWString getChooseGoodyText(const CvPlayer& kPlayer, GoodyTypes eGoody)
 {
 	CvGoodyInfo& kGoody = GC.getGoodyInfo(eGoody);
@@ -6035,7 +6042,7 @@ static CvWString getChooseGoodyText(const CvPlayer& kPlayer, GoodyTypes eGoody)
 	return szText;
 }
 
-// bChooseGoody (added by this mod): a popup with the rewards the player can receive here, without the bad ones. The flags
+// bChooseGoody (added by Trait Workshop): a popup with the rewards the player can receive here, without the bad ones. The flags
 // keep which goodies the buttons are, in their order. Only one: given at once. None: false, doGoody gives one at random
 bool CvPlayer::launchChooseGoodyPopup(CvPlot* pPlot, CvUnit* pUnit)
 {
@@ -6071,7 +6078,7 @@ bool CvPlayer::launchChooseGoodyPopup(CvPlot* pPlot, CvUnit* pUnit)
 	{
 		receiveGoody(pPlot, eOnlyGoody, pUnit);
 		CvEventReporter::getInstance().goodyReceived(getID(), pPlot, pUnit, eOnlyGoody);
-		doTraitPythonHook(TRAIT_PYHOOK_GOODY_RECEIVED, CvTraitHookArgs().addPlot(pPlot).addInt(eOnlyGoody));	// PyOnGoodyReceived (added by this mod)
+		doTraitPythonHook(TRAIT_PYHOOK_GOODY_RECEIVED, CvTraitHookArgs().addPlot(pPlot).addInt(eOnlyGoody));	// PyOnGoodyReceived (added by Trait Workshop)
 		return true;
 	}
 
@@ -6091,7 +6098,7 @@ bool CvPlayer::launchChooseGoodyPopup(CvPlot* pPlot, CvUnit* pUnit)
 	return true;
 }
 
-// The reward chosen in the popup of bChooseGoody, sent to every computer as a ModNetMessage (added by this mod). If it
+// The reward chosen in the popup of bChooseGoody, sent to every computer as a ModNetMessage (added by Trait Workshop). If it
 // cannot be received any more (the unit died), one at random as usual
 void CvPlayer::receiveChosenGoody(int iPlotIndex, int iUnitID, GoodyTypes eGoody)
 {
@@ -6122,7 +6129,7 @@ void CvPlayer::receiveChosenGoody(int iPlotIndex, int iUnitID, GoodyTypes eGoody
 	{
 		receiveGoody(pPlot, eGoody, pUnit);
 		CvEventReporter::getInstance().goodyReceived(getID(), pPlot, pUnit, eGoody);
-		doTraitPythonHook(TRAIT_PYHOOK_GOODY_RECEIVED, CvTraitHookArgs().addPlot(pPlot).addInt(eGoody));	// PyOnGoodyReceived (added by this mod)
+		doTraitPythonHook(TRAIT_PYHOOK_GOODY_RECEIVED, CvTraitHookArgs().addPlot(pPlot).addInt(eGoody));	// PyOnGoodyReceived (added by Trait Workshop)
 	}
 	else
 	{
@@ -6143,7 +6150,7 @@ bool CvPlayer::canFound(int iX, int iY, bool bTestVisible) const
 			}
 		}
 
-		// City limit of the traits (added by this mod)
+		// City limit of the traits (added by Trait Workshop)
 		if (isMaxCitiesReached())
 		{
 			return false;
@@ -6153,7 +6160,7 @@ bool CvPlayer::canFound(int iX, int iY, bool bTestVisible) const
 	return canFoundPlot(iX, iY, bTestVisible, NULL);
 }
 
-// The plot part of canFound (added by this mod): the terrain, the owner and the distance to the other cities, without the
+// The plot part of canFound (added by Trait Workshop): the terrain, the owner and the distance to the other cities, without the
 // limits on the number of cities. pIgnoreCity (a city moved by RelocateDirection of a project) does not count for the
 // distance
 bool CvPlayer::canFoundPlot(int iX, int iY, bool bTestVisible, const CvCity* pIgnoreCity) const
@@ -6186,7 +6193,7 @@ bool CvPlayer::canFoundPlot(int iX, int iY, bool bTestVisible, const CvCity* pIg
 		return false;
 	}
 
-	// A city would remove a landmark (iUniqueChance, added by this mod)
+	// A city would remove a landmark (iUniqueChance, added by Trait Workshop)
 	if (pPlot->getImprovementType() != NO_IMPROVEMENT && GC.getImprovementInfo(pPlot->getImprovementType()).getUniqueChance() > 0)
 	{
 		return false;
@@ -6200,7 +6207,7 @@ bool CvPlayer::canFoundPlot(int iX, int iY, bool bTestVisible, const CvCity* pIg
 		}
 	}
 
-	// bFoundInForeignTerritory of the traits (added by this mod). The city plot becomes ours, the others go by culture
+	// bFoundInForeignTerritory of the traits (added by Trait Workshop). The city plot becomes ours, the others go by culture
 	if (pPlot->isOwned() && (pPlot->getOwnerINLINE() != getID()) && !isFoundInForeignTerritory())
 	{
 		return false;
@@ -6273,7 +6280,7 @@ bool CvPlayer::canFoundPlot(int iX, int iY, bool bTestVisible, const CvCity* pIg
 
 	if (!bTestVisible)
 	{
-		iRange = getMinCityRange();	// iMinCityRangeChange of the traits (added by this mod)
+		iRange = getMinCityRange();	// iMinCityRangeChange of the traits (added by Trait Workshop)
 
 		for (iDX = -(iRange); iDX <= iRange; iDX++)
 		{
@@ -6315,7 +6322,7 @@ void CvPlayer::found(int iX, int iY)
 
 	if (isBarbarian())
 	{
-		initBarbarianDefenders(pCity);	// changed by this mod
+		initBarbarianDefenders(pCity);	// changed by Trait Workshop
 	}
 
 	for (iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
@@ -6337,7 +6344,7 @@ void CvPlayer::found(int iX, int iY)
 		}
 	}
 
-	// Traits and buildings for new cities (added by this mod): extra population, and the state religion. With the regions:
+	// Traits and buildings for new cities (added by Trait Workshop): extra population, and the state religion. With the regions:
 	// iNewWorldCityPopulation in the New World, iOverseasCityPopulation in another region than the capital (the first city
 	// is the capital, so it is never overseas)
 	int iExtraPopulation = getNewCityPopulation();
@@ -6410,14 +6417,14 @@ void CvPlayer::found(int iX, int iY)
 		pCity->doFoundMessage();
 	}
 
-	// iMinCities, iMaxCities of ConditionalFreeTraits (added by this mod). Before the hooks, so a trait gained here also runs
+	// iMinCities, iMaxCities of ConditionalFreeTraits (added by Trait Workshop). Before the hooks, so a trait gained here also runs
 	// its PyOnCityFounded and CityFoundedUnits for this city
 	updateConditionalTraits();
 
 	CvEventReporter::getInstance().cityBuilt(pCity);
-	doTraitPythonHook(TRAIT_PYHOOK_CITY_FOUNDED, CvTraitHookArgs().addCity(pCity));	// PyOnCityFounded (added by this mod)
+	doTraitPythonHook(TRAIT_PYHOOK_CITY_FOUNDED, CvTraitHookArgs().addCity(pCity));	// PyOnCityFounded (added by Trait Workshop)
 
-	// PyOnOtherCityFounded of the traits of the other players alive (added by this mod): pCity is the city of this player
+	// PyOnOtherCityFounded of the traits of the other players alive (added by Trait Workshop): pCity is the city of this player
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
 	{
 		if (iI != getID() && GET_PLAYER((PlayerTypes)iI).isAlive())
@@ -6426,7 +6433,7 @@ void CvPlayer::found(int iX, int iY)
 		}
 	}
 
-	// CityFoundedUnits of the traits (added by this mod): the unit of the civilization of each class, in the city, if it meets
+	// CityFoundedUnits of the traits (added by Trait Workshop): the unit of the civilization of each class, in the city, if it meets
 	// the CityCondition of the item. Ships only in a city on the coast of an ocean
 	bool bCoastalCity = pCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN());
 	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
@@ -6462,13 +6469,13 @@ void CvPlayer::found(int iX, int iY)
 		}
 	}
 
-	doFoundingVassal(pCity);	// FoundingVassal of the traits (added by this mod): only for the first city
-	doFoundingOverlord(pCity);	// FoundingOverlord of the traits (added by this mod): only for the first city
+	doFoundingVassal(pCity);	// FoundingVassal of the traits (added by Trait Workshop): only for the first city
+	doFoundingOverlord(pCity);	// FoundingOverlord of the traits (added by Trait Workshop): only for the first city
 
 }
 
 
-// FoundingVassal of the traits (added by this mod): the difficulty of the AI modifiers (AITrainPercent and the other AI
+// FoundingVassal of the traits (added by Trait Workshop): the difficulty of the AI modifiers (AITrainPercent and the other AI
 // values of CIV4HandicapInfo.xml) for this player. The difficulty of the game, or HandicapType of FoundingVassal for a
 // player that joined a team by it
 HandicapTypes CvPlayer::getAIHandicapType() const
@@ -6481,7 +6488,7 @@ HandicapTypes CvPlayer::getAIHandicapType() const
 	return GC.getGameINLINE().getHandicapType();
 }
 
-// FoundingVassal of the traits (added by this mod): this player joined the team of another player by it. Its team does not
+// FoundingVassal of the traits (added by Trait Workshop): this player joined the team of another player by it. Its team does not
 // count it for the research cost (TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER) and the difficulty (CvTeam::getHandicapType)
 bool CvPlayer::isFoundingVassal() const
 {
@@ -6520,7 +6527,7 @@ static bool isCivilizationInGame(CivilizationTypes eCiv)
 	return false;
 }
 
-// FoundingVassal of the traits (added by this mod): the starting plot of the new AI. A plot within iRange of pCity (at
+// FoundingVassal of the traits (added by Trait Workshop): the starting plot of the new AI. A plot within iRange of pCity (at
 // least 3 away when iRange allows it, out of the borders that grow soon), on land of the same area, passable, not owned,
 // without units and goody huts. With eNewPlayer, the plot with the best AI_foundValue of that player as a starting
 // location, or NULL when no plot has a value. With NO_PLAYER, the nearest such plot (any plot will do for the units)
@@ -6580,7 +6587,7 @@ CvPlot* CvPlayer::findFoundingVassalPlot(const CvCity* pCity, int iRange, Player
 	return pBestPlot;
 }
 
-// FoundingVassal and FoundingOverlord of the traits (added by this mod): a free player slot for a new AI.
+// FoundingVassal and FoundingOverlord of the traits (added by Trait Workshop): a free player slot for a new AI.
 PlayerTypes CvPlayer::findJoiningPlayerSlot() const
 {
 	PlayerTypes eNewPlayer;
@@ -6612,7 +6619,7 @@ PlayerTypes CvPlayer::findJoiningPlayerSlot() const
 	return eNewPlayer;
 }
 
-// FoundingVassal and FoundingOverlord of the traits (added by this mod): the civilization and the leader of a new AI. False
+// FoundingVassal and FoundingOverlord of the traits (added by Trait Workshop): the civilization and the leader of a new AI. False
 // when none is left
 bool CvPlayer::chooseJoiningCivAndLeader(CivilizationTypes eTagCiv, const std::vector<int>& aiCandidates, LeaderHeadTypes eTagLeader, CivilizationTypes& eCiv, LeaderHeadTypes& eLeader) const
 {
@@ -6731,7 +6738,7 @@ bool CvPlayer::chooseJoiningCivAndLeader(CivilizationTypes eTagCiv, const std::v
 	return true;
 }
 
-// Added by this mod: a leader of no civilization a human or a random AI can choose (bPlayable and bAIPlayable both 0), such
+// Added by Trait Workshop: a leader of no civilization a human or a random AI can choose (bPlayable and bAIPlayable both 0), such
 // as the leaders of the civilizations that join by FoundingVassal or FoundingOverlord, and the barbarian leader. Lead Any
 // Civ must not give them to other civilizations
 bool CvPlayer::isReservedLeader(LeaderHeadTypes eLeader)
@@ -6755,7 +6762,7 @@ bool CvPlayer::isReservedLeader(LeaderHeadTypes eLeader)
 	return true;
 }
 
-// Added by this mod: with Lead Any Civ, the game (the exe) may give a random AI a reserved leader (isReservedLeader) that
+// Added by Trait Workshop: with Lead Any Civ, the game (the exe) may give a random AI a reserved leader (isReservedLeader) that
 // its civilization does not have. Called by CvPlayer::init before the leader is used: the leader becomes a random unused
 // one, a leader of the civilization first. Humans keep the leader they chose
 void CvPlayer::replaceReservedLeader()
@@ -6822,7 +6829,7 @@ void CvPlayer::replaceReservedLeader()
 	GC.getInitCore().setLeaderName(getID(), GC.getLeaderHeadInfo(eLeader).getTextKeyWide());
 }
 
-// FoundingVassal and FoundingOverlord of the traits (added by this mod): adds the new AI to the game, with its starting gold.
+// FoundingVassal and FoundingOverlord of the traits (added by Trait Workshop): adds the new AI to the game, with its starting gold.
 // Its own FoundingVassal and FoundingOverlord (if its leader has them) do not work. The caller places it and gives the units
 void CvPlayer::initJoiningPlayer(PlayerTypes eNewPlayer, CivilizationTypes eCiv, LeaderHeadTypes eLeader, HandicapTypes eAIHandicap)
 {
@@ -6846,7 +6853,7 @@ void CvPlayer::initJoiningPlayer(PlayerTypes eNewPlayer, CivilizationTypes eCiv,
 	kNewPlayer.initFreeState();	// the starting gold
 }
 
-// FoundingVassal of the traits (added by this mod): when the player founds its first city, an AI civilization joins the game
+// FoundingVassal of the traits (added by Trait Workshop): when the player founds its first city, an AI civilization joins the game
 // near it and joins its team (a permanent alliance, CvTeam::addTeam), with the settlers and the defenders of the start of
 // the game. Once per player (m_bFoundingVassalDone), with the first trait that has FoundingVassal. Nothing happens when no
 // player slot is free (MAX_CIV_PLAYERS), when no civilization or leader is left, or when no plot is near the city
@@ -6971,7 +6978,7 @@ bool CvPlayer::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool
 		}
 	}
 
-	// City limit of the traits (added by this mod)
+	// City limit of the traits (added by Trait Workshop)
 	if (GC.getUnitInfo(eUnit).isFound() && isMaxCitiesReached())
 	{
 		return false;
@@ -7204,7 +7211,7 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 			return false;
 		}
 
-		// PrereqAndCivics and PrereqOrCivics (added by this mod)
+		// PrereqAndCivics and PrereqOrCivics (added by Trait Workshop)
 		if (!hasPrereqAndCivics(eBuilding) || !hasPrereqOrCivics(eBuilding))
 		{
 			return false;
@@ -7274,7 +7281,7 @@ bool CvPlayer::canCreate(ProjectTypes eProject, bool bContinue, bool bTestVisibl
 		return false;
 	}
 
-	// PrereqOrTechs and PrereqOrTraits of the project (added by this mod)
+	// PrereqOrTechs and PrereqOrTraits of the project (added by Trait Workshop)
 	if (GC.getProjectInfo(eProject).getNumPrereqOrTechs() > 0)
 	{
 		bool bOrTech = false;
@@ -7375,13 +7382,13 @@ bool CvPlayer::canCreate(ProjectTypes eProject, bool bContinue, bool bTestVisibl
 
 bool CvPlayer::canMaintain(ProcessTypes eProcess, bool bContinue) const
 {
-	// NoTechProcesses of the traits (added by this mod): no tech needed. TechPrereq NONE: no tech needed
+	// NoTechProcesses of the traits (added by Trait Workshop): no tech needed. TechPrereq NONE: no tech needed
 	if (GC.getProcessInfo(eProcess).getTechPrereq() != NO_TECH && !(GET_TEAM(getTeam()).isHasTech((TechTypes)(GC.getProcessInfo(eProcess).getTechPrereq()))) && !isNoTechProcess(eProcess))
 	{
 		return false;
 	}
 
-	// PrereqOrTraits of the process (added by this mod)
+	// PrereqOrTraits of the process (added by Trait Workshop)
 	if (getLeaderType() == NO_LEADER ? !GC.getProcessInfo(eProcess).getPrereqOrTraitsVector().empty() : !hasPrereqOrTrait(GC.getProcessInfo(eProcess).getPrereqOrTraitsVector()))
 	{
 		return false;
@@ -7477,7 +7484,7 @@ int CvPlayer::getProductionNeeded(UnitTypes eUnit) const
 	iProductionNeeded *= 100 + getUnitClassCount(eUnitClass) * GC.getUnitClassInfo(eUnitClass).getInstanceCostModifier();
 	iProductionNeeded /= 100;
 
-	// iCostGrowthPercent of the unit (added by this mod): x(100 + percent)% for every unit of CostGrowthUnitClasses completed
+	// iCostGrowthPercent of the unit (added by Trait Workshop): x(100 + percent)% for every unit of CostGrowthUnitClasses completed
 	if (GC.getUnitInfo(eUnit).getCostGrowthPercent() != 0)
 	{
 		const std::vector<int>& aiClasses = GC.getUnitInfo(eUnit).getCostGrowthUnitClassesVector();
@@ -7522,7 +7529,7 @@ int CvPlayer::getProductionNeeded(UnitTypes eUnit) const
 
 	iProductionNeeded += getUnitExtraCost(eUnitClass);
 
-	// iUnitCostModifier of the traits (added by this mod)
+	// iUnitCostModifier of the traits (added by Trait Workshop)
 	iProductionNeeded *= std::max(0, 100 + getUnitCostModifier());
 	iProductionNeeded /= 100;
 
@@ -7578,7 +7585,7 @@ int CvPlayer::getProductionNeeded(BuildingTypes eBuilding) const
 		iProductionNeeded /= 100;
 	}
 
-	// iBuildingCostModifier of the traits (added by this mod)
+	// iBuildingCostModifier of the traits (added by Trait Workshop)
 	iProductionNeeded *= std::max(0, 100 + getBuildingCostModifier());
 	iProductionNeeded /= 100;
 
@@ -7630,16 +7637,15 @@ int CvPlayer::getProductionModifier(UnitTypes eUnit) const
 		iMultiplier += getMilitaryProductionModifier();
 	}
 
-	for (int iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	// Only the traits the player has (getHeldTraits, added by Trait Workshop)
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (int iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		if (hasTrait((TraitTypes)iI))
-		{
-			iMultiplier += GC.getUnitInfo(eUnit).getProductionTraits(iI);
+		iMultiplier += GC.getUnitInfo(eUnit).getProductionTraits(aeTraits[iI]);
 
-			if (GC.getUnitInfo(eUnit).getSpecialUnitType() != NO_SPECIALUNIT)
-			{
-				iMultiplier += GC.getSpecialUnitInfo((SpecialUnitTypes) GC.getUnitInfo(eUnit).getSpecialUnitType()).getProductionTraits(iI);
-			}
+		if (GC.getUnitInfo(eUnit).getSpecialUnitType() != NO_SPECIALUNIT)
+		{
+			iMultiplier += GC.getSpecialUnitInfo((SpecialUnitTypes) GC.getUnitInfo(eUnit).getSpecialUnitType()).getProductionTraits(aeTraits[iI]);
 		}
 	}
 
@@ -7654,18 +7660,17 @@ int CvPlayer::getProductionModifier(UnitTypes eUnit) const
 int CvPlayer::getProductionModifier(BuildingTypes eBuilding) const
 {
 	int iMultiplier = 0;
-	for (int iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	// Only the traits the player has (getHeldTraits, added by Trait Workshop)
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (int iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		if (hasTrait((TraitTypes)iI))
-		{
-			iMultiplier += GC.getBuildingInfo(eBuilding).getProductionTraits(iI);
+		iMultiplier += GC.getBuildingInfo(eBuilding).getProductionTraits(aeTraits[iI]);
 
-			if (GC.getBuildingInfo(eBuilding).getSpecialBuildingType() != NO_SPECIALBUILDING)
-			{
-				iMultiplier += GC.getSpecialBuildingInfo((SpecialBuildingTypes) GC.getBuildingInfo(eBuilding).getSpecialBuildingType()).getProductionTraits(iI);
-				// SpecialBuildingProductionModifiers of the trait (added by this mod): the same thing written in the trait
-				iMultiplier += GC.getTraitInfo((TraitTypes)iI).getSpecialBuildingProductionModifier(GC.getBuildingInfo(eBuilding).getSpecialBuildingType());
-			}
+		if (GC.getBuildingInfo(eBuilding).getSpecialBuildingType() != NO_SPECIALBUILDING)
+		{
+			iMultiplier += GC.getSpecialBuildingInfo((SpecialBuildingTypes) GC.getBuildingInfo(eBuilding).getSpecialBuildingType()).getProductionTraits(aeTraits[iI]);
+			// SpecialBuildingProductionModifiers of the trait (added by Trait Workshop): the same thing written in the trait
+			iMultiplier += GC.getTraitInfo(aeTraits[iI]).getSpecialBuildingProductionModifier(GC.getBuildingInfo(eBuilding).getSpecialBuildingType());
 		}
 	}
 
@@ -7849,7 +7854,7 @@ void CvPlayer::processBuilding(BuildingTypes eBuilding, int iChange, CvArea* pAr
 }
 
 
-// PrereqOrTraits of the build or UniqueBuilds of the civilization (added by this mod): a build with neither is for everyone
+// PrereqOrTraits of the build or UniqueBuilds of the civilization (added by Trait Workshop): a build with neither is for everyone
 bool CvPlayer::hasBuildPrereq(BuildTypes eBuild) const
 {
 	CvBuildInfo& kBuild = GC.getBuildInfo(eBuild);
@@ -7867,7 +7872,7 @@ bool CvPlayer::hasBuildPrereq(BuildTypes eBuild) const
 	return hasPrereqOrTrait(kBuild.getPrereqOrTraitsVector());
 }
 
-// PrereqOrTraits, UniqueBuilds, ReplacedBuild and DisableTraits of the builds (added by this mod): the player has the build,
+// PrereqOrTraits, UniqueBuilds, ReplacedBuild and DisableTraits of the builds (added by Trait Workshop): the player has the build,
 // no trait of the player disables it, and no build of the player takes its place. A replacing build without traits or
 // civilizations takes its place for all the players.
 bool CvPlayer::canBuildByTraits(BuildTypes eBuild) const
@@ -7922,7 +7927,7 @@ bool CvPlayer::canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestEra, b
 
 	if (!bTestVisible)
 	{
-		// No tech for removing a feature that the build keeps (added by this mod, as FFH2)
+		// No tech for removing a feature that the build keeps (added by Trait Workshop, as FFH2)
 		if (pPlot->getFeatureType() != NO_FEATURE && !pPlot->isBuildKeepsFeature(eBuild))
 		{
 			if (!(GET_TEAM(getTeam()).isHasTech((TechTypes)GC.getBuildInfo(eBuild).getFeatureTech(pPlot->getFeatureType()))))
@@ -8149,7 +8154,7 @@ int CvPlayer::calculateUnitCost(int& iFreeUnits, int& iFreeMilitaryUnits, int& i
 	iFreeMilitaryUnits = getBaseFreeMilitaryUnits();
 	iFreeMilitaryUnits += ((getTotalPopulation() * getFreeMilitaryUnitsPopulationPercent()) / 100);
 
-	// Summoned units that disappear (CvUnit::getDuration) are free (added by this mod, same as FFH2)
+	// Summoned units that disappear (CvUnit::getDuration) are free (added by Trait Workshop, same as FFH2)
 	CvUnit* pLoopUnit;
 	int iLoop;
 	for (pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
@@ -8183,7 +8188,7 @@ int CvPlayer::calculateUnitCost(int& iFreeUnits, int& iFreeMilitaryUnits, int& i
 	iMilitaryCost = iPaidMilitaryUnits * getGoldPerMilitaryUnit();
 	iExtraCost = getExtraUnitCost();
 
-	// iUnitUpkeepModifier of the traits (added by this mod): on each part, so that the finance advisor adds up
+	// iUnitUpkeepModifier of the traits (added by Trait Workshop): on each part, so that the finance advisor adds up
 	int iUpkeepPercent = std::max(0, 100 + getUnitUpkeepModifier());
 	iBaseUnitCost = (iBaseUnitCost * iUpkeepPercent) / 100;
 	iMilitaryCost = (iMilitaryCost * iUpkeepPercent) / 100;
@@ -8248,7 +8253,7 @@ int CvPlayer::calculateUnitSupply(int& iPaidUnits, int& iBaseSupplyCost) const
 
 	iBaseSupplyCost = iPaidUnits * GC.getDefineINT("INITIAL_OUTSIDE_UNIT_GOLD_PERCENT");
 	iBaseSupplyCost /= 100;
-	// iUnitSupplyModifier of the traits (added by this mod)
+	// iUnitSupplyModifier of the traits (added by Trait Workshop)
 	iBaseSupplyCost = (iBaseSupplyCost * std::max(0, 100 + getUnitSupplyModifier())) / 100;
 
 	iSupply = iBaseSupplyCost;
@@ -8301,7 +8306,7 @@ int CvPlayer::calculateInflationRate() const
 
 	int iModifier = m_iInflationModifier;
 
-	// iInflationModifier of the traits (added by this mod)
+	// iInflationModifier of the traits (added by Trait Workshop)
 	if (getLeaderType() != NO_LEADER)
 	{
 		iModifier += sumTraitValues(&CvTraitInfo::getInflationModifier);
@@ -8439,7 +8444,7 @@ int CvPlayer::calculateGoldRate() const
 		iRate = std::min(0, (calculateBaseNetResearch() + calculateBaseNetGold()));
 	}
 
-	// Interest of the traits (added by this mod)
+	// Interest of the traits (added by Trait Workshop)
 	iRate += getGoldInterest();
 
 	return iRate;
@@ -8513,7 +8518,7 @@ bool CvPlayer::canEverResearch(TechTypes eTech) const
 		return false;
 	}
 
-	// DisableTraits of the tech (added by this mod)
+	// DisableTraits of the tech (added by Trait Workshop)
 	if (GET_TEAM(getTeam()).isTechDisabled(eTech))
 	{
 		return false;
@@ -8563,7 +8568,7 @@ bool CvPlayer::canResearch(TechTypes eTech, bool bTrade) const
 		return false;
 	}
 
-	// The prereqs, unless IgnoreTechPrereqs of the traits skips them; trades always need them (added by this mod)
+	// The prereqs, unless IgnoreTechPrereqs of the traits skips them; trades always need them (added by Trait Workshop)
 	if ((bTrade || !canIgnoreTechPrereqs(eTech)) && !isTechPrereqsKnown(eTech, bTrade))
 	{
 		return false;
@@ -8577,7 +8582,7 @@ bool CvPlayer::canResearch(TechTypes eTech, bool bTrade) const
 	return true;
 }
 
-// The prereq part of canResearch, moved here by this mod (IgnoreTechPrereqs of the traits): whether the team has the prereqs
+// The prereq part of canResearch, moved here by Trait Workshop (IgnoreTechPrereqs of the traits): whether the team has the prereqs
 // of eTech. With bTrade, a prereq the team got in a trade that it cannot trade on (no tech brokering) does not count
 bool CvPlayer::isTechPrereqsKnown(TechTypes eTech, bool bTrade) const
 {
@@ -8588,7 +8593,7 @@ bool CvPlayer::isTechPrereqsKnown(TechTypes eTech, bool bTrade) const
 	bFoundPossible = false;
 	bFoundValid = false;
 
-	// A prereq that DisableTraits takes away from the team does not exist for it (added by this mod)
+	// A prereq that DisableTraits takes away from the team does not exist for it (added by Trait Workshop)
 	for (iI = 0; iI < GC.getNUM_OR_TECH_PREREQS(); iI++)
 	{
 		TechTypes ePrereq = (TechTypes)GC.getTechInfo(eTech).getPrereqOrTechs(iI);
@@ -8752,7 +8757,7 @@ bool CvPlayer::isCivic(CivicTypes eCivic) const
 {
 	int iI;
 
-	for (iI = 0; iI < getNumCivicEntries(); iI++)	// every civic slot (changed by this mod)
+	for (iI = 0; iI < getNumCivicEntries(); iI++)	// every civic slot (changed by Trait Workshop)
 	{
 		if (getCivicByEntry(iI) == eCivic)
 		{
@@ -8764,7 +8769,7 @@ bool CvPlayer::isCivic(CivicTypes eCivic) const
 }
 
 
-// bNoForcedCivics (added by this mod): the player runs a civic with it
+// bNoForcedCivics (added by Trait Workshop): the player runs a civic with it
 bool CvPlayer::isNoForcedCivics() const
 {
 	int iI;
@@ -8780,7 +8785,7 @@ bool CvPlayer::isNoForcedCivics() const
 	return false;
 }
 
-// A civic the player runs has the flag (added by this mod)
+// A civic the player runs has the flag (added by Trait Workshop)
 bool CvPlayer::hasCivicFlag(bool (CvCivicInfo::*pGetter)() const) const
 {
 	int iI;
@@ -8796,7 +8801,7 @@ bool CvPlayer::hasCivicFlag(bool (CvCivicInfo::*pGetter)() const) const
 	return false;
 }
 
-// bHiddenTerritory of the civics (added by this mod): the plots of this player that another team does not see now become
+// bHiddenTerritory of the civics (added by Trait Workshop): the plots of this player that another team does not see now become
 // unrevealed for that team (the cities on them too). Not for this team, its vassals and master (isFriendlyTerritory), the
 // barbarians, and the teams that know a tech with bMapVisible
 void CvPlayer::doHiddenTerritory()
@@ -8856,7 +8861,7 @@ void CvPlayer::doHiddenTerritory()
 	}
 }
 
-// The resolutions force a civic of the civic option on this player (added by this mod): CvGame::isForceCivicOption, unless
+// The resolutions force a civic of the civic option on this player (added by Trait Workshop): CvGame::isForceCivicOption, unless
 // the player runs a civic with bNoForcedCivics
 bool CvPlayer::isForcedCivicOption(CivicOptionTypes eCivicOption) const
 {
@@ -8882,7 +8887,7 @@ bool CvPlayer::canDoCivics(CivicTypes eCivic) const
 /* UNOFFICIAL_PATCH                        END                                                  */
 /************************************************************************************************/	
 
-	// bNoForcedCivics (added by this mod): not for a player running such a civic, and such a civic can always be adopted
+	// bNoForcedCivics (added by Trait Workshop): not for a player running such a civic, and such a civic can always be adopted
 	if (!GC.getCivicInfo(eCivic).isNoForcedCivics() && isForcedCivicOption((CivicOptionTypes)(GC.getCivicInfo(eCivic).getCivicOptionType())))
 	{
 		return GC.getGameINLINE().isForceCivic(eCivic);
@@ -8901,7 +8906,7 @@ bool CvPlayer::canDoCivics(CivicTypes eCivic) const
 		}
 	}
 
-	// NoTechCivics of the traits (added by this mod): no tech needed
+	// NoTechCivics of the traits (added by Trait Workshop): no tech needed
 	if (!isHasCivicOption((CivicOptionTypes)(GC.getCivicInfo(eCivic).getCivicOptionType())) && !(GET_TEAM(getTeam()).isHasTech((TechTypes)(GC.getCivicInfo(eCivic).getTechPrereq()))) && !isNoTechCivic(eCivic))
 	{
 		return false;
@@ -8912,13 +8917,13 @@ bool CvPlayer::canDoCivics(CivicTypes eCivic) const
 		return false;
 	}
 
-	// DisableTraits of the civic (added by this mod)
+	// DisableTraits of the civic (added by Trait Workshop)
 	if (hasDisableTrait(GC.getCivicInfo(eCivic).getDisableTraitsVector()))
 	{
 		return false;
 	}
 
-	// ReplacedCivic of the civics (added by this mod)
+	// ReplacedCivic of the civics (added by Trait Workshop)
 	if (isCivicReplaced(eCivic))
 	{
 		return false;
@@ -8964,7 +8969,7 @@ bool CvPlayer::canRevolution(CivicTypes* paeNewCivics) const
 		{
 			if (canDoCivics((CivicTypes)iI))
 			{
-				if (!isCivic((CivicTypes)iI))	// any civic slot (changed by this mod)
+				if (!isCivic((CivicTypes)iI))	// any civic slot (changed by Trait Workshop)
 				{
 					return true;
 				}
@@ -8973,11 +8978,11 @@ bool CvPlayer::canRevolution(CivicTypes* paeNewCivics) const
 	}
 	else
 	{
-		// A new civic the player cannot adopt (PrereqOrTraits, DisableTraits of the civics; added by this mod). BtS
+		// A new civic the player cannot adopt (PrereqOrTraits, DisableTraits of the civics; added by Trait Workshop). BtS
 		// relies on the civics screen and the popups to offer only valid civics, but the popup for a new tech offers the
 		// civics of the tech without checking canDoCivics: the revolution set the civic, gave anarchy, and verifyCivics
 		// took the civic back at the start of the turn. This also keeps that popup from appearing.
-		// Civic slots (added by this mod): every slot, and a civic the player already runs in another slot is not new.
+		// Civic slots (added by Trait Workshop): every slot, and a civic the player already runs in another slot is not new.
 		for (iI = 0; iI < getNumCivicEntries(); ++iI)
 		{
 			if (paeNewCivics[iI] != NO_CIVIC && !isCivic(paeNewCivics[iI]) && !canDoCivics(paeNewCivics[iI]))
@@ -8986,7 +8991,7 @@ bool CvPlayer::canRevolution(CivicTypes* paeNewCivics) const
 			}
 		}
 
-		// Civic slots (added by this mod): a civic only in the slots of its own civic option that the traits give, and
+		// Civic slots (added by Trait Workshop): a civic only in the slots of its own civic option that the traits give, and
 		// not twice
 		for (iI = 0; iI < GC.getNumCivicOptionInfos(); ++iI)
 		{
@@ -9011,7 +9016,7 @@ bool CvPlayer::canRevolution(CivicTypes* paeNewCivics) const
 			}
 		}
 
-		// bNoForcedCivics (added by this mod): the new civics decide, so a player who stops such a civic takes the forced
+		// bNoForcedCivics (added by Trait Workshop): the new civics decide, so a player who stops such a civic takes the forced
 		// civics in the same revolution
 		bool bNoForcedCivics = false;
 		for (iI = 0; iI < getNumCivicEntries(); ++iI)
@@ -9032,7 +9037,7 @@ bool CvPlayer::canRevolution(CivicTypes* paeNewCivics) const
 					return false;
 				}
 
-				// Civic slots (added by this mod): the other slots of a forced civic option stay empty
+				// Civic slots (added by Trait Workshop): the other slots of a forced civic option stay empty
 				for (iSlot = 1; iSlot < MAX_CIVIC_SLOTS; ++iSlot)
 				{
 					if (paeNewCivics[getCivicEntry((CivicOptionTypes)iI, iSlot)] != NO_CIVIC)
@@ -9042,7 +9047,7 @@ bool CvPlayer::canRevolution(CivicTypes* paeNewCivics) const
 				}
 			}
 
-			if (isCivicOptionChanged(paeNewCivics, (CivicOptionTypes)iI))	// as a set of civics (civic slots, changed by this mod)
+			if (isCivicOptionChanged(paeNewCivics, (CivicOptionTypes)iI))	// as a set of civics (civic slots, changed by Trait Workshop)
 			{
 				return true;
 			}
@@ -9067,11 +9072,11 @@ void CvPlayer::revolution(CivicTypes* paeNewCivics, bool bForce)
 
 	if (iAnarchyLength > 0)
 	{
-		m_iRevolutionAnarchyTurns += iAnarchyLength;	// iAnarchyGoldenAgePercent (added by this mod)
+		m_iRevolutionAnarchyTurns += iAnarchyLength;	// iAnarchyGoldenAgePercent (added by Trait Workshop)
 		changeAnarchyTurns(iAnarchyLength);
 	}
 
-	// Civic slots (changed by this mod): every slot. The civics the player keeps stay in their slots, so that moving a civic
+	// Civic slots (changed by Trait Workshop): every slot. The civics the player keeps stay in their slots, so that moving a civic
 	// to another slot is no adoption. verifyCivicSlots waits until every slot is set: a civic of one option can take away
 	// the slots of another option (a trait with PrereqCivic), and they are emptied after the civics in them are set
 	std::vector<CivicTypes> aeNewCivics(paeNewCivics, paeNewCivics + getNumCivicEntries());
@@ -9105,7 +9110,7 @@ int CvPlayer::getCivicPercentAnger(CivicTypes eCivic, bool bIgnore) const
 		return 0;
 	}
 
-	if (!bIgnore && isCivic(eCivic))	// any civic slot (changed by this mod)
+	if (!bIgnore && isCivic(eCivic))	// any civic slot (changed by Trait Workshop)
 	{
 		return 0;
 	}
@@ -9119,7 +9124,7 @@ int CvPlayer::getCivicPercentAnger(CivicTypes eCivic, bool bIgnore) const
 		{
 			if (GET_PLAYER((PlayerTypes)iI).getTeam() != getTeam())
 			{
-				if (GET_PLAYER((PlayerTypes)iI).isCivic(eCivic))	// any civic slot (changed by this mod)
+				if (GET_PLAYER((PlayerTypes)iI).isCivic(eCivic))	// any civic slot (changed by Trait Workshop)
 				{
 					iCount += GET_PLAYER((PlayerTypes)iI).getNumCities();
 				}
@@ -9215,7 +9220,7 @@ void CvPlayer::convert(ReligionTypes eReligion)
 
 	iAnarchyLength = getReligionAnarchyLength();
 
-	m_iRevolutionAnarchyTurns += std::max(0, iAnarchyLength);	// iAnarchyGoldenAgePercent (added by this mod)
+	m_iRevolutionAnarchyTurns += std::max(0, iAnarchyLength);	// iAnarchyGoldenAgePercent (added by Trait Workshop)
 	changeAnarchyTurns(iAnarchyLength);
 
 	setLastStateReligion(eReligion);
@@ -9345,7 +9350,7 @@ void CvPlayer::foundReligion(ReligionTypes eReligion, ReligionTypes eSlotReligio
 			}
 		}
 
-		// PyOnReligionFounded of the traits of the founder (added by this mod), with the holy city, after the free units. Also
+		// PyOnReligionFounded of the traits of the founder (added by Trait Workshop), with the holy city, after the free units. Also
 		// for a religion given without the free units (CvGame::doHolyCity). Not in the world builder nor before the game
 		// starts, as the other hooks
 		if (GC.getGameINLINE().isFinalInitialized() && !gDLL->GetWorldBuilderMode())
@@ -9502,7 +9507,7 @@ int CvPlayer::getCivicAnarchyLength(CivicTypes* paeNewCivics) const
 
 	bChange = false;
 
-	// Civic slots (changed by this mod): a civic option changes when its set of civics changes, and each civic the player does
+	// Civic slots (changed by Trait Workshop): a civic option changes when its set of civics changes, and each civic the player does
 	// not run yet adds its anarchy
 	for (iI = 0; iI < GC.getNumCivicOptionInfos(); iI++)
 	{
@@ -9514,7 +9519,7 @@ int CvPlayer::getCivicAnarchyLength(CivicTypes* paeNewCivics) const
 
 	for (iI = 0; iI < getNumCivicEntries(); iI++)
 	{
-		// NoAnarchyCivics of the traits (added by this mod): the civic adds no anarchy
+		// NoAnarchyCivics of the traits (added by Trait Workshop): the civic adds no anarchy
 		if (paeNewCivics[iI] != NO_CIVIC && !isCivic(paeNewCivics[iI]) && !isNoAnarchyCivic(paeNewCivics[iI]))
 		{
 			iAnarchyLength += GC.getCivicInfo(paeNewCivics[iI]).getAnarchyLength();
@@ -9585,7 +9590,7 @@ int CvPlayer::unitsRequiredForGoldenAge() const
 {
 	int iUnits = (GC.getDefineINT("BASE_GOLDEN_AGE_UNITS") + (getNumUnitGoldenAges() * GC.getDefineINT("GOLDEN_AGE_UNITS_MULTIPLIER")));
 
-	// iGoldenAgeUnitsChange of the traits (added by this mod): at least 1
+	// iGoldenAgeUnitsChange of the traits (added by Trait Workshop): at least 1
 	if (getLeaderType() != NO_LEADER)
 	{
 		iUnits = std::max(1, iUnits + sumTraitValues(&CvTraitInfo::getGoldenAgeUnitsChange));
@@ -9761,7 +9766,7 @@ int CvPlayer::specialistYield(SpecialistTypes eSpecialist, YieldTypes eYield) co
 
 int CvPlayer::specialistCommerce(SpecialistTypes eSpecialist, CommerceTypes eCommerce) const
 {
-	return (GC.getSpecialistInfo(eSpecialist).getCommerceChange(eCommerce) + getSpecialistExtraCommerce(eCommerce) + getSpecialistTypeExtraCommerce(eSpecialist, eCommerce));	// SpecialistCommerceChanges: added by this mod
+	return (GC.getSpecialistInfo(eSpecialist).getCommerceChange(eCommerce) + getSpecialistExtraCommerce(eCommerce) + getSpecialistTypeExtraCommerce(eSpecialist, eCommerce));	// SpecialistCommerceChanges: added by Trait Workshop
 }
 
 
@@ -9771,7 +9776,7 @@ CvPlot* CvPlayer::getStartingPlot() const
 }
 
 
-// The plot whose region is the home of the player (added by this mod): the capital, or the starting plot before the first
+// The plot whose region is the home of the player (added by Trait Workshop): the capital, or the starting plot before the first
 // city. Moving the capital moves the home
 CvPlot* CvPlayer::getHomePlot() const
 {
@@ -10003,7 +10008,7 @@ void CvPlayer::changeGoldenAgeTurns(int iChange)
 			}
 
 			updateYield();
-			updateConditionalTraits();	// bGoldenAge, bNoGoldenAge of ConditionalFreeTraits (added by this mod)
+			updateConditionalTraits();	// bGoldenAge, bNoGoldenAge of ConditionalFreeTraits (added by Trait Workshop)
 
 			if (isGoldenAge())
 			{
@@ -10017,7 +10022,7 @@ void CvPlayer::changeGoldenAgeTurns(int iChange)
 				CvEventReporter::getInstance().endGoldenAge(getID());
 			}
 
-			// PyOnGoldenAgeStart / PyOnGoldenAgeEnd of the traits (added by this mod): not when a golden age only gets longer
+			// PyOnGoldenAgeStart / PyOnGoldenAgeEnd of the traits (added by Trait Workshop): not when a golden age only gets longer
 			if (GC.getGameINLINE().isFinalInitialized() && !(gDLL->GetWorldBuilderMode()))
 			{
 				doTraitPythonHook(isGoldenAge() ? TRAIT_PYHOOK_GOLDEN_AGE_START : TRAIT_PYHOOK_GOLDEN_AGE_END);
@@ -10111,7 +10116,7 @@ void CvPlayer::changeAnarchyTurns(int iChange)
 			updateMaintenance();
 			updateTradeRoutes();
 			updateCorporation();
-			updateConditionalTraits();	// bAnarchy, bNoAnarchy of ConditionalFreeTraits (added by this mod)
+			updateConditionalTraits();	// bAnarchy, bNoAnarchy of ConditionalFreeTraits (added by Trait Workshop)
 
 			AI_makeAssignWorkDirty();
 
@@ -10119,13 +10124,13 @@ void CvPlayer::changeAnarchyTurns(int iChange)
 			{
 				gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MISC_REVOLUTION_HAS_BEGUN").GetCString(), "AS2D_REVOLTSTART", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
 
-				doTraitPythonHook(TRAIT_PYHOOK_ANARCHY_START);	// PyOnAnarchyStart (added by this mod)
+				doTraitPythonHook(TRAIT_PYHOOK_ANARCHY_START);	// PyOnAnarchyStart (added by Trait Workshop)
 			}
 			else
 			{
 				gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MISC_REVOLUTION_OVER").GetCString(), "AS2D_REVOLTEND", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
 
-				// iAnarchyGoldenAgePercent of the traits (added by this mod): a golden age after the anarchy of a change of
+				// iAnarchyGoldenAgePercent of the traits (added by Trait Workshop): a golden age after the anarchy of a change of
 				// civics or religion, from the turns spent in it (not more than those changes gave: the anarchy from
 				// espionage does not count). No anarchy, no golden age (Spiritual, Christo Redentor). The game speed scales
 				// golden ages as BtS does: the anarchy turns lose iAnarchyPercent of the speed and get its iGoldenAgePercent
@@ -10142,7 +10147,7 @@ void CvPlayer::changeAnarchyTurns(int iChange)
 					changeGoldenAgeTurns(std::max(1, (iGoldenAgeTimes100 + 50) / 100));
 				}
 
-				doTraitPythonHook(TRAIT_PYHOOK_ANARCHY_END);	// PyOnAnarchyEnd (added by this mod)
+				doTraitPythonHook(TRAIT_PYHOOK_ANARCHY_END);	// PyOnAnarchyEnd (added by Trait Workshop)
 			}
 
 			if (getID() == GC.getGameINLINE().getActivePlayer())
@@ -11053,7 +11058,7 @@ int CvPlayer::getModifiedWarWearinessPercentAnger(int iWarWearinessPercentAnger)
 {
 	iWarWearinessPercentAnger *= GC.getDefineINT("BASE_WAR_WEARINESS_MULTIPLIER");
 
-	// GAMEOPTION_ALWAYS_WAR_AI for the AI players, as GAMEOPTION_ALWAYS_WAR (added by this mod)
+	// GAMEOPTION_ALWAYS_WAR_AI for the AI players, as GAMEOPTION_ALWAYS_WAR (added by Trait Workshop)
 	if (GC.getGameINLINE().isOption(GAMEOPTION_ALWAYS_WAR) || GC.getGameINLINE().isOption(GAMEOPTION_NO_CHANGING_WAR_PEACE) || (GC.getGameINLINE().isOption(GAMEOPTION_ALWAYS_WAR_AI) && !isHuman()))
 	{
 		iWarWearinessPercentAnger *= std::max(0, (GC.getDefineINT("FORCED_WAR_WAR_WEARINESS_MODIFIER") + 100));
@@ -11082,7 +11087,7 @@ int CvPlayer::getModifiedWarWearinessPercentAnger(int iWarWearinessPercentAnger)
 }
 
 
-// The percent of unhappiness the war weariness of our team against the team of ePlayer would cause (added by this mod, for
+// The percent of unhappiness the war weariness of our team against the team of ePlayer would cause (added by Trait Workshop, for
 // iWarWearinessCombatPercent of the promotions). CvTeam::getWarWeariness keeps counting when the unhappiness is 0, falls
 // slowly during the war and by 99% at peace. As updateWarWearinessPercentAnger, but for one team, without
 // iEnemyWarWearinessModifier of the other team and before the iWarWearinessModifier of the traits, civics and buildings (so
@@ -11326,7 +11331,7 @@ void CvPlayer::changeStateReligionCount(int iChange)
 		updateMaintenance();
 		updateReligionHappiness();
 		updateReligionCommerce();
-		updateCityEffects();	// CityCondition/bStateReligion of the traits (added by this mod)
+		updateCityEffects();	// CityCondition/bStateReligion of the traits (added by Trait Workshop)
 
 		GC.getGameINLINE().AI_makeAssignWorkDirty();
 
@@ -11373,7 +11378,7 @@ void CvPlayer::changeStateReligionHappiness(int iChange)
 
 int CvPlayer::getNonStateReligionHappiness() const 
 {
-	// With iNonStateReligionHappiness of the traits (added by this mod)
+	// With iNonStateReligionHappiness of the traits (added by Trait Workshop)
 	return m_iNonStateReligionHappiness + sumTraitValues(&CvTraitInfo::getNonStateReligionHappiness);
 }
 
@@ -11457,7 +11462,7 @@ void CvPlayer::setCapitalCity(CvCity* pNewCapitalCity)
 	if (pOldCapitalCity != pNewCapitalCity)
 	{
 		// The city remembers whose capital it was, also after it changes hands (CityCondition/bFormerCapital of the traits,
-		// added by this mod)
+		// added by Trait Workshop)
 		if (pNewCapitalCity != NULL)
 		{
 			pNewCapitalCity->setFormerCapitalOwner(getID());
@@ -11514,7 +11519,7 @@ void CvPlayer::setCapitalCity(CvCity* pNewCapitalCity)
 			pNewCapitalCity->setInfoDirty(true);
 		}
 
-		// CityCondition/bCapital and bOverseas of the CityEffects of the traits (added by this mod): every city, as a new capital
+		// CityCondition/bCapital and bOverseas of the CityEffects of the traits (added by Trait Workshop): every city, as a new capital
 		// in another region changes which cities are overseas
 		updateCityEffects();
 	}
@@ -11733,7 +11738,7 @@ void CvPlayer::setCombatExperience(int iExperience)
 						UnitTypes eLoopUnit = (UnitTypes)((iI + iRandOffset) % GC.getNumUnitInfos());
 						if (GC.getUnitInfo(eLoopUnit).getLeaderExperience() > 0 || GC.getUnitInfo(eLoopUnit).getLeaderPromotion() != NO_PROMOTION)
 						{
-							// The unit of the class for this player (added by this mod): BtS took any leader unit, also the unique ones of
+							// The unit of the class for this player (added by Trait Workshop): BtS took any leader unit, also the unique ones of
 							// others
 							eLoopUnit = (UnitTypes)getCivilizationUnit(GC.getUnitInfo(eLoopUnit).getUnitClassType());
 							if (eLoopUnit == NO_UNIT)
@@ -11881,7 +11886,7 @@ void CvPlayer::setAlive(bool bNewValue)
 		}
 		else
 		{
-			// FoundingOverlord of the traits (added by this mod): a master destroyed during the war of independence, before its
+			// FoundingOverlord of the traits (added by Trait Workshop): a master destroyed during the war of independence, before its
 			// cities and deals are gone
 			for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
 			{
@@ -11924,7 +11929,7 @@ void CvPlayer::setAlive(bool bNewValue)
 				}
 			}
 
-			// bGainTraitsOnElimination of the traits (added by this mod): the player who conquered our last city gets all our
+			// bGainTraitsOnElimination of the traits (added by Trait Workshop): the player who conquered our last city gets all our
 			// basic traits. The leader of this player is still set
 			if (m_eLastConqueror != NO_PLAYER && m_eLastConqueror != getID())
 			{
@@ -11934,7 +11939,7 @@ void CvPlayer::setAlive(bool bNewValue)
 				}
 			}
 
-			// PyOnPlayerEliminated of the traits of the player who conquered our last city (added by this mod)
+			// PyOnPlayerEliminated of the traits of the player who conquered our last city (added by Trait Workshop)
 			if (m_eLastConqueror != NO_PLAYER && m_eLastConqueror != getID() && GET_PLAYER(m_eLastConqueror).isAlive())
 			{
 				GET_PLAYER(m_eLastConqueror).doTraitPythonHook(TRAIT_PYHOOK_PLAYER_ELIMINATED, CvTraitHookArgs().addInt(getID()));
@@ -11942,7 +11947,7 @@ void CvPlayer::setAlive(bool bNewValue)
 			m_eLastConqueror = NO_PLAYER;
 		}
 
-		// MapWrap of the traits (added by this mod): the edges this player connects during the game, while it lives
+		// MapWrap of the traits (added by Trait Workshop): the edges this player connects during the game, while it lives
 		if (GC.getGameINLINE().isFinalInitialized() && (hasTraitFlag(&CvTraitInfo::isWrapX) || hasTraitFlag(&CvTraitInfo::isWrapY)))
 		{
 			GC.getMapINLINE().updateTraitWrap();
@@ -11957,7 +11962,7 @@ void CvPlayer::verifyAlive()
 {
 	bool bKill;
 
-	// added by this mod
+	// added by Trait Workshop
 	if (isObserver())
 	{
 		return;
@@ -12389,10 +12394,10 @@ void CvPlayer::setCurrentEra(EraTypes eNewValue)
 		EraTypes eOldEra = m_eCurrentEra;
 		m_eCurrentEra = eNewValue;
 
-		// ConditionalFreeTraits (EraMin, EraMax; added by this mod)
+		// ConditionalFreeTraits (EraMin, EraMax; added by Trait Workshop)
 		updateConditionalTraits();
 
-		// TerrainYieldChangesPerEra of the traits (added by this mod): the plot yields in our territory
+		// TerrainYieldChangesPerEra of the traits (added by Trait Workshop): the plot yields in our territory
 		for (iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
 		{
 			pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iI);
@@ -12457,7 +12462,7 @@ void CvPlayer::setCurrentEra(EraTypes eNewValue)
 			}
 		}
 
-		// PyOnEraChanged of the traits (added by this mod): not for the era of the start of the game
+		// PyOnEraChanged of the traits (added by Trait Workshop): not for the era of the start of the game
 		if (isAlive() && GC.getGameINLINE().isFinalInitialized() && !(gDLL->GetWorldBuilderMode()))
 		{
 			doTraitPythonHook(TRAIT_PYHOOK_ERA_CHANGED, CvTraitHookArgs().addInt(eNewValue).addInt(eOldEra));
@@ -12492,7 +12497,7 @@ void CvPlayer::setLastStateReligion(ReligionTypes eNewValue)
 		eOldReligion = getLastStateReligion();
 		m_eLastStateReligion = eNewValue;
 
-		// ConditionalFreeTraits (StateReligion; added by this mod)
+		// ConditionalFreeTraits (StateReligion; added by Trait Workshop)
 		updateConditionalTraits();
 
 		// religion visibility now part of espionage
@@ -12501,7 +12506,7 @@ void CvPlayer::setLastStateReligion(ReligionTypes eNewValue)
 		updateMaintenance();
 		updateReligionHappiness();
 		updateReligionCommerce();
-		updateCityEffects();	// CityCondition/bStateReligion of the traits (added by this mod)
+		updateCityEffects();	// CityCondition/bStateReligion of the traits (added by Trait Workshop)
 
 		GC.getGameINLINE().updateSecretaryGeneral();
 
@@ -12540,7 +12545,7 @@ void CvPlayer::setLastStateReligion(ReligionTypes eNewValue)
 			// Python Event
 			CvEventReporter::getInstance().playerChangeStateReligion(getID(), eNewValue, eOldReligion);
 
-			// PyOnStateReligionChanged (added by this mod): eReligion and iOldReligion are -1 for no state religion
+			// PyOnStateReligionChanged (added by Trait Workshop): eReligion and iOldReligion are -1 for no state religion
 			doTraitPythonHook(TRAIT_PYHOOK_STATE_RELIGION_CHANGED, CvTraitHookArgs().addInt(eNewValue).addInt(eOldReligion));
 		}
 	}
@@ -12591,11 +12596,11 @@ void CvPlayer::setTeam(TeamTypes eTeam)
 	GET_TEAM(getTeam()).changeTotalPopulation(-(getTotalPopulation()));
 	GET_TEAM(getTeam()).changeTotalLand(-(getTotalLand()));
 
-	// iEnemyWarWearinessModifier of the traits goes with the player (added by this mod; added to the team in processTrait)
+	// iEnemyWarWearinessModifier of the traits goes with the player (added by Trait Workshop; added to the team in processTrait)
 	int iTraitEnemyWarWeariness = (isEverAlive() ? sumTraitValues(&CvTraitInfo::getEnemyWarWearinessModifier) : 0);
 	GET_TEAM(getTeam()).changeEnemyWarWearinessModifier(-iTraitEnemyWarWeariness);
 
-	// TerrainTrades and Abilities of the traits are counts of the team: they go with the player (added by this mod)
+	// TerrainTrades and Abilities of the traits are counts of the team: they go with the player (added by Trait Workshop)
 	if (isEverAlive())
 	{
 		moveTraitTeamEffects(-1);
@@ -13320,7 +13325,7 @@ int CvPlayer::getExtraBuildingHappiness(BuildingTypes eIndex) const
 {
 	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
 	FAssertMsg(eIndex < GC.getNumBuildingInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
-	// With BuildingHappinessChanges of the traits, for the buildings of the class (added by this mod)
+	// With BuildingHappinessChanges of the traits, for the buildings of the class (added by Trait Workshop)
 	return m_paiExtraBuildingHappiness[eIndex] + sumTraitValues(&CvTraitInfo::getBuildingHappinessChange, GC.getBuildingInfo(eIndex).getBuildingClassType());
 }
 
@@ -13342,7 +13347,7 @@ int CvPlayer::getExtraBuildingHealth(BuildingTypes eIndex) const
 {
 	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
 	FAssertMsg(eIndex < GC.getNumBuildingInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
-	// With BuildingHealthChanges of the traits, for the buildings of the class (added by this mod)
+	// With BuildingHealthChanges of the traits, for the buildings of the class (added by Trait Workshop)
 	return m_paiExtraBuildingHealth[eIndex] + sumTraitValues(&CvTraitInfo::getBuildingHealthChange, GC.getBuildingInfo(eIndex).getBuildingClassType());
 }
 
@@ -13365,7 +13370,7 @@ int CvPlayer::getFeatureHappiness(FeatureTypes eIndex) const
 {
 	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
 	FAssertMsg(eIndex < GC.getNumFeatureInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
-	// With FeatureHappinessChanges of the traits (added by this mod)
+	// With FeatureHappinessChanges of the traits (added by Trait Workshop)
 	return m_paiFeatureHappiness[eIndex] + sumTraitValues(&CvTraitInfo::getFeatureHappinessChange, eIndex);
 }
 
@@ -13409,7 +13414,7 @@ bool CvPlayer::isUnitClassMaxedOut(UnitClassTypes eIndex, int iExtra) const
 
 
 // The number of units of the class this player has completed in its cities, also those that are dead or settled. Used by
-// iCostGrowthPercent of the units (added by this mod)
+// iCostGrowthPercent of the units (added by Trait Workshop)
 int CvPlayer::getUnitClassTrained(UnitClassTypes eIndex) const
 {
 	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
@@ -13483,7 +13488,7 @@ bool CvPlayer::isBuildingClassMaxedOut(BuildingClassTypes eIndex, int iExtra) co
 		return false;
 	}
 
-	// NationalWonderMaxChanges of the traits (added by this mod): getMaxPlayerBuildingClassInstances. A lost trait can leave
+	// NationalWonderMaxChanges of the traits (added by Trait Workshop): getMaxPlayerBuildingClassInstances. A lost trait can leave
 	// more than the maximum, so no assert on the count
 	return ((getBuildingClassCount(eIndex) + iExtra) >= (getMaxPlayerBuildingClassInstances(eIndex) + GC.getBuildingClassInfo(eIndex).getExtraPlayerInstances()));
 }
@@ -13580,7 +13585,7 @@ int CvPlayer::getSpecialBuildingNotRequiredCount(SpecialBuildingTypes eIndex) co
 
 bool CvPlayer::isSpecialBuildingNotRequired(SpecialBuildingTypes eIndex) const
 {
-	// Also SpecialBuildingNotRequireds of the traits (added by this mod)
+	// Also SpecialBuildingNotRequireds of the traits (added by Trait Workshop)
 	return (getSpecialBuildingNotRequiredCount(eIndex) > 0 || hasTraitFlag(&CvTraitInfo::isSpecialBuildingNotRequired, (int)eIndex));
 }
 
@@ -13806,7 +13811,7 @@ int CvPlayer::getSpecialistValidCount(SpecialistTypes eIndex) const
 
 bool CvPlayer::isSpecialistValid(SpecialistTypes eIndex) const
 {
-	// SpecialistSlotChanges of the traits (added by this mod): -1 makes the specialist unlimited, as the civics
+	// SpecialistSlotChanges of the traits (added by Trait Workshop): -1 makes the specialist unlimited, as the civics
 	return (getSpecialistValidCount(eIndex) > 0) || (getTraitSpecialistSlotChange(eIndex) < 0);
 }
 
@@ -13944,7 +13949,7 @@ int CvPlayer::getCivicUpkeep(CivicTypes* paeCivics, bool bIgnoreAnarchy) const
 
 	iTotalUpkeep = 0;
 
-	for (iI = 0; iI < getNumCivicEntries(); iI++)	// every civic slot (changed by this mod)
+	for (iI = 0; iI < getNumCivicEntries(); iI++)	// every civic slot (changed by Trait Workshop)
 	{
 		iTotalUpkeep += getSingleCivicUpkeep(paeCivics[iI], bIgnoreAnarchy);
 	}
@@ -13957,7 +13962,7 @@ void CvPlayer::setCivics(CivicOptionTypes eIndex, CivicTypes eNewValue)
 {
 	int iSlot;
 
-	// Civic slots (changed by this mod): slot 0. A civic of another slot (events and Python call this) moves to slot 0
+	// Civic slots (changed by Trait Workshop): slot 0. A civic of another slot (events and Python call this) moves to slot 0
 	// without being revoked, and the civic of slot 0 is revoked
 	if (eNewValue != NO_CIVIC)
 	{
@@ -13977,7 +13982,7 @@ void CvPlayer::setCivics(CivicOptionTypes eIndex, CivicTypes eNewValue)
 }
 
 
-// Civic slots (added by this mod): see CvPlayer.h
+// Civic slots (added by Trait Workshop): see CvPlayer.h
 int CvPlayer::getNumCivicEntries()
 {
 	return GC.getNumCivicOptionInfos() * MAX_CIVIC_SLOTS;
@@ -14218,7 +14223,7 @@ void CvPlayer::setCivicSlot(CivicOptionTypes eIndex, int iSlot, CivicTypes eNewV
 
 	if (eOldCivic != eNewValue)
 	{
-		m_iCivicChangeDepth++;	// civic slots (added by this mod): verifyCivicSlots waits until the end
+		m_iCivicChangeDepth++;	// civic slots (added by Trait Workshop): verifyCivicSlots waits until the end
 
 		m_paeCivics[getCivicEntry(eIndex, iSlot)] = eNewValue;
 
@@ -14231,10 +14236,10 @@ void CvPlayer::setCivicSlot(CivicOptionTypes eIndex, int iSlot, CivicTypes eNewV
 			processCivics(getCivicSlot(eIndex, iSlot), 1);
 		}
 
-		// ConditionalFreeTraits (PrereqCivic, bFavoriteCivic, StateReligion; added by this mod)
+		// ConditionalFreeTraits (PrereqCivic, bFavoriteCivic, StateReligion; added by Trait Workshop)
 		updateConditionalTraits();
 
-		// PyOnRevoke and PyOnAdopt of the civics (added by this mod). Not for the civics set at the start of the game
+		// PyOnRevoke and PyOnAdopt of the civics (added by Trait Workshop). Not for the civics set at the start of the game
 		if (GC.getGameINLINE().isFinalInitialized())
 		{
 			if (eOldCivic != NO_CIVIC && GC.getCivicInfo(eOldCivic).getPyOnRevoke()[0] != '\0')
@@ -14246,7 +14251,7 @@ void CvPlayer::setCivicSlot(CivicOptionTypes eIndex, int iSlot, CivicTypes eNewV
 				doCivicPythonHook(getCivicSlot(eIndex, iSlot), true);
 			}
 
-			// PyOnCivicChanged of the traits (added by this mod): once per slot that changes
+			// PyOnCivicChanged of the traits (added by Trait Workshop): once per slot that changes
 			if (!(gDLL->GetWorldBuilderMode()))
 			{
 				doTraitPythonHook(TRAIT_PYHOOK_CIVIC_CHANGED, CvTraitHookArgs().addInt(getCivicSlot(eIndex, iSlot)).addInt(eOldCivic));
@@ -14255,7 +14260,7 @@ void CvPlayer::setCivicSlot(CivicOptionTypes eIndex, int iSlot, CivicTypes eNewV
 
 		GC.getGameINLINE().updateSecretaryGeneral();
 
-		// bClosedBorders (added by this mod): the units of other teams leave the territory
+		// bClosedBorders (added by Trait Workshop): the units of other teams leave the territory
 		if (getCivicSlot(eIndex, iSlot) != NO_CIVIC && GC.getCivicInfo(getCivicSlot(eIndex, iSlot)).isClosedBorders() && GC.getGameINLINE().isFinalInitialized())
 		{
 			GC.getMapINLINE().verifyUnitValidPlot();
@@ -14274,7 +14279,7 @@ void CvPlayer::setCivicSlot(CivicOptionTypes eIndex, int iSlot, CivicTypes eNewV
 			{
 				if (getCivicSlot(eIndex, iSlot) != NO_CIVIC)
 				{
-					if (getCivicSlot(eIndex, iSlot) != getInitialCivic(eIndex))	// with ReplacedCivic (changed by this mod)
+					if (getCivicSlot(eIndex, iSlot) != getInitialCivic(eIndex))	// with ReplacedCivic (changed by Trait Workshop)
 					{
 						for (iI = 0; iI < MAX_PLAYERS; iI++)
 						{
@@ -14295,7 +14300,7 @@ void CvPlayer::setCivicSlot(CivicOptionTypes eIndex, int iSlot, CivicTypes eNewV
 			}
 		}
 
-		// Civic slots (added by this mod): a trait this civic gave or took away may change the slots
+		// Civic slots (added by Trait Workshop): a trait this civic gave or took away may change the slots
 		m_iCivicChangeDepth--;
 		verifyCivicSlots();
 	}
@@ -14535,13 +14540,13 @@ int CvPlayer::findPathLength(TechTypes eTech, bool bCost) const
 		return 0;
 	}
 
-	// IgnoreTechPrereqs of the traits: the tech alone (added by this mod)
+	// IgnoreTechPrereqs of the traits: the tech alone (added by Trait Workshop)
 	if (canIgnoreTechPrereqs(eTech))
 	{
 		return ((bCost) ? GET_TEAM(getTeam()).getResearchCost(eTech) : 1);
 	}
 
-	//	Cycle through the and paths and add up their tech lengths (not a prereq DisableTraits takes away; added by this mod)
+	//	Cycle through the and paths and add up their tech lengths (not a prereq DisableTraits takes away; added by Trait Workshop)
 	for (i = 0; i < GC.getNUM_AND_TECH_PREREQS(); i++)
 	{
 		ePreReq = (TechTypes)GC.getTechInfo(eTech).getPrereqAndTechs(i);
@@ -14560,7 +14565,7 @@ int CvPlayer::findPathLength(TechTypes eTech, bool bCost) const
 		//	Grab the tech
 		ePreReq = (TechTypes)GC.getTechInfo(eTech).getPrereqOrTechs(i);
 
-		//	If this is a valid tech (not one DisableTraits takes away; added by this mod)
+		//	If this is a valid tech (not one DisableTraits takes away; added by Trait Workshop)
 		if (ePreReq != NO_TECH && !GET_TEAM(getTeam()).isTechDisabled(ePreReq))
 		{
 			//	Recursively find the path length (takes into account all ANDs)
@@ -14656,10 +14661,10 @@ bool CvPlayer::pushResearch(TechTypes eTech, bool bClear)
 		clearResearchQueue();
 	}
 
-	// IgnoreTechPrereqs of the traits: no prereqs are added (added by this mod)
+	// IgnoreTechPrereqs of the traits: no prereqs are added (added by Trait Workshop)
 	bIgnorePrereqs = canIgnoreTechPrereqs(eTech);
 
-	//	Add in all the pre-reqs for the and techs... (not one DisableTraits takes away; added by this mod)
+	//	Add in all the pre-reqs for the and techs... (not one DisableTraits takes away; added by Trait Workshop)
 	for (i = 0; i < GC.getNUM_AND_TECH_PREREQS(); i++)
 	{
 		ePreReq = (TechTypes)GC.getTechInfo(eTech).getPrereqAndTechs(i);
@@ -15431,7 +15436,7 @@ void CvPlayer::doResearch()
 
 void CvPlayer::doEspionagePoints()
 {
-	// The points kept before the first contact (added by this mod)
+	// The points kept before the first contact (added by Trait Workshop)
 	if (m_iStockedEspionage > 0 && divideEspionage(m_iStockedEspionage))
 	{
 		if (isHuman())
@@ -15443,11 +15448,11 @@ void CvPlayer::doEspionagePoints()
 
 	if (getCommerceRate(COMMERCE_ESPIONAGE) > 0)
 	{
-		receiveEspionage(getCommerceRate(COMMERCE_ESPIONAGE));	// changed by this mod: the loop of BtS is in divideEspionage
+		receiveEspionage(getCommerceRate(COMMERCE_ESPIONAGE));	// changed by Trait Workshop: the loop of BtS is in divideEspionage
 	}	
 }
 
-// Added by this mod: the espionage points of the turn (the commerce, ExplorationRewards of the traits). Without contact they
+// Added by Trait Workshop: the espionage points of the turn (the commerce, ExplorationRewards of the traits). Without contact they
 // are lost as in BtS (returns false), or kept until the player has met a team with bStockEspionageBeforeContact of the traits
 bool CvPlayer::receiveEspionage(int iPoints)
 {
@@ -15472,7 +15477,7 @@ int CvPlayer::getStockedEspionage() const
 	return m_iStockedEspionage;
 }
 
-// Divide up Espionage between Teams: the loop of BtS for any number of points (added by this mod). False if the player has met
+// Divide up Espionage between Teams: the loop of BtS for any number of points (added by Trait Workshop). False if the player has met
 // no living team: nothing is given
 bool CvPlayer::divideEspionage(int iPoints)
 {
@@ -15506,7 +15511,7 @@ int CvPlayer::getEspionageSpending(TeamTypes eAgainstTeam, int iTotalPoints) con
 {
 	int iSpendingValue = 0;
 
-	// iTotalPoints (added by this mod): other points to divide (ExplorationRewards), -1 for the espionage commerce rate
+	// iTotalPoints (added by Trait Workshop): other points to divide (ExplorationRewards), -1 for the espionage commerce rate
 	if (iTotalPoints < 0)
 	{
 		iTotalPoints = getCommerceRate(COMMERCE_ESPIONAGE);
@@ -15686,7 +15691,7 @@ int CvPlayer::getEspionageMissionBaseCost(EspionageMissionTypes eMission, Player
 		return -1;
 	}
 
-	// PrereqTrait and DisableTrait of the mission (added by this mod)
+	// PrereqTrait and DisableTrait of the mission (added by Trait Workshop)
 	if (!isEspionageMissionAllowed(eMission))
 	{
 		return -1;
@@ -15797,7 +15802,7 @@ int CvPlayer::getEspionageMissionBaseCost(EspionageMissionTypes eMission, Player
 	{
 		// Switch Religions
 		ReligionTypes eReligion = (ReligionTypes)iExtraData;
-		// bSwitchNoReligion (added by this mod): the extra data GC.getNumReligionInfos() abolishes the state religion
+		// bSwitchNoReligion (added by Trait Workshop): the extra data GC.getNumReligionInfos() abolishes the state religion
 		bool bNoReligion = (iExtraData == GC.getNumReligionInfos());
 
 		if (NO_RELIGION == eReligion)
@@ -15824,7 +15829,7 @@ int CvPlayer::getEspionageMissionBaseCost(EspionageMissionTypes eMission, Player
 				iMissionCost = iBaseMissionCost + (kMission.getSwitchReligionCostFactor() * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getAnarchyPercent()) / 10000;
 			}
 		}
-		else if (eReligion >= 0 && eReligion < GC.getNumReligionInfos())	// was NO_RELIGION != eReligion (changed by this mod)
+		else if (eReligion >= 0 && eReligion < GC.getNumReligionInfos())	// was NO_RELIGION != eReligion (changed by Trait Workshop)
 		{
 			if (canForceReligion(eTargetPlayer, eReligion, kMission.isSwitchAnyReligion()))
 			{
@@ -16032,7 +16037,7 @@ int CvPlayer::getEspionageMissionBaseCost(EspionageMissionTypes eMission, Player
 	}
 	else if (kMission.isKillGreatPerson() || kMission.isKidnapGreatPerson())
 	{
-		// bKillGreatPerson and bKidnapGreatPerson (added by this mod): a settled great person of the city (iExtraData: the
+		// bKillGreatPerson and bKidnapGreatPerson (added by Trait Workshop): a settled great person of the city (iExtraData: the
 		// specialist, -1 for the first one). Kidnapping needs a capital, where the unit appears. The cost: iCost, as the
 		// missions without a cost factor
 		SpecialistTypes eSpecialist = getSpyGreatPersonTarget(pCity, iExtraData);
@@ -16292,7 +16297,7 @@ bool CvPlayer::doEspionageMission(EspionageMissionTypes eMission, PlayerTypes eT
 	}
 
 	//////////////////////////////
-	// Kill or kidnap a settled great person (added by this mod)
+	// Kill or kidnap a settled great person (added by Trait Workshop)
 
 	if (kMission.isKillGreatPerson() || kMission.isKidnapGreatPerson())
 	{
@@ -16607,7 +16612,7 @@ bool CvPlayer::doEspionageMission(EspionageMissionTypes eMission, PlayerTypes eT
 
 			if (iReligion == GC.getNumReligionInfos())
 			{
-				// bSwitchNoReligion (added by this mod): abolishes the state religion
+				// bSwitchNoReligion (added by Trait Workshop): abolishes the state religion
 				szBuffer = gDLL->getText("TXT_KEY_ESPIONAGE_TARGET_SWITCH_NO_RELIGION").GetCString();
 				GET_PLAYER(eTargetPlayer).setLastStateReligion(NO_RELIGION);
 			}
@@ -17594,7 +17599,7 @@ int CvPlayer::getAdvancedStartPopCost(bool bAdd, CvCity* pCity) const
 		{
 			--iPopulation;
 
-			// The extra population of new cities cannot be sold back either (added by this mod)
+			// The extra population of new cities cannot be sold back either (added by Trait Workshop)
 			if (iPopulation < GC.getDefineINT("INITIAL_CITY_POPULATION") + GC.getEraInfo(GC.getGameINLINE().getStartEra()).getFreePopulation() + std::max(0, getNewCityPopulation()))
 			{
 				return -1;
@@ -18406,7 +18411,7 @@ void CvPlayer::processCivics(CivicTypes eCivic, int iChange)
 		}
 	}
 
-	// FreeTraits (added by this mod): the player has the traits while the civic is adopted
+	// FreeTraits (added by Trait Workshop): the player has the traits while the civic is adopted
 	for (iI = 0; iI < GC.getCivicInfo(eCivic).getNumFreeTraits(); iI++)
 	{
 		changeFreeTraitCount((TraitTypes)GC.getCivicInfo(eCivic).getFreeTraits(iI), iChange);
@@ -18451,15 +18456,15 @@ void CvPlayer::processTrait(TraitTypes eTrait, int iChange)
 	changeTradeRoutes(kTrait.getTradeRoutes() * iChange);
 	changeExpInBorderModifier(kTrait.getExpInBorderModifier() * iChange);
 	changeGoldenAgeModifier(kTrait.getGoldenAgeModifier() * iChange);
-	changeStateReligionHappiness(kTrait.getStateReligionHappiness() * iChange);	// added by this mod (as the civics)
-	// added by this mod (as the civics)
+	changeStateReligionHappiness(kTrait.getStateReligionHappiness() * iChange);	// added by Trait Workshop (as the civics)
+	// added by Trait Workshop (as the civics)
 	changeStateReligionGreatPeopleRateModifier(kTrait.getStateReligionGreatPeopleRateModifier() * iChange);
 	changeStateReligionUnitProductionModifier(kTrait.getStateReligionUnitProductionModifier() * iChange);
 	changeStateReligionBuildingProductionModifier(kTrait.getStateReligionBuildingProductionModifier() * iChange);
 	changeStateReligionFreeExperience(kTrait.getStateReligionFreeExperience() * iChange);
-	changeCoastalTradeRoutes(kTrait.getCoastalTradeRoutes() * iChange);	// added by this mod (as the buildings)
-	changeCityDefenseModifier(kTrait.getAllCityDefense() * iChange);	// added by this mod (as the buildings)
-	// added by this mod (as the civics)
+	changeCoastalTradeRoutes(kTrait.getCoastalTradeRoutes() * iChange);	// added by Trait Workshop (as the buildings)
+	changeCityDefenseModifier(kTrait.getAllCityDefense() * iChange);	// added by Trait Workshop (as the buildings)
+	// added by Trait Workshop (as the civics)
 	changeLargestCityHappiness(kTrait.getLargestCityHappiness() * iChange);
 	changeHappyPerMilitaryUnit(kTrait.getHappyPerMilitaryUnit() * iChange);
 	changeNoUnhealthyPopulationCount((kTrait.isNoUnhealthyPopulation()) ? iChange : 0);
@@ -18473,12 +18478,12 @@ void CvPlayer::processTrait(TraitTypes eTrait, int iChange)
 	changeGoldPerMilitaryUnit(kTrait.getGoldPerMilitaryUnit() * iChange);
 	changeCorporationMaintenanceModifier(kTrait.getCorporationMaintenanceModifier() * iChange);
 
-	processTraitTeamEffects(kTrait, iChange);	// TerrainTrades and Abilities (added by this mod)
-	processTraitCivicRules(kTrait, iChange);	// CivicRules (added by this mod)
-	processTraitBuildingEffects(kTrait, iChange);	// BuildingEffects (added by this mod)
+	processTraitTeamEffects(kTrait, iChange);	// TerrainTrades and Abilities (added by Trait Workshop)
+	processTraitCivicRules(kTrait, iChange);	// CivicRules (added by Trait Workshop)
+	processTraitBuildingEffects(kTrait, iChange);	// BuildingEffects (added by Trait Workshop)
 	// iMaxConscript with the modifier of the world size, as getWorldSizeMaxConscript for the civics
 	changeMaxConscript(((kTrait.getMaxConscript() * std::max(0, (GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getMaxConscriptModifier() + 100))) / 100) * iChange);
-	GET_TEAM(getTeam()).changeEnemyWarWearinessModifier(kTrait.getEnemyWarWearinessModifier() * iChange);	// added by this mod (the team value of the buildings)
+	GET_TEAM(getTeam()).changeEnemyWarWearinessModifier(kTrait.getEnemyWarWearinessModifier() * iChange);	// added by Trait Workshop (the team value of the buildings)
 
 	for (iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
 	{
@@ -18494,7 +18499,7 @@ void CvPlayer::processTrait(TraitTypes eTrait, int iChange)
 	}
 
 	// SpecialistYieldChanges (as the buildings), SpecialistExtraYields (every specialist) and SpecialistCommerceChanges
-	// (added by this mod)
+	// (added by Trait Workshop)
 	for (iI = 0; iI < GC.getNumSpecialistInfos(); iI++)
 	{
 		for (iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
@@ -18516,13 +18521,13 @@ void CvPlayer::processTrait(TraitTypes eTrait, int iChange)
 		}
 	}
 
-	// CivicOptionExtraSlots (added by this mod): the civics in the slots the player loses are revoked without anarchy
+	// CivicOptionExtraSlots (added by Trait Workshop): the civics in the slots the player loses are revoked without anarchy
 	if (iChange < 0)
 	{
 		verifyCivicSlots();
 	}
 
-	// StackPromotions (added by this mod): hasTrait already has the new state here
+	// StackPromotions (added by Trait Workshop): hasTrait already has the new state here
 	if (kTrait.getNumStackPromotionSets() > 0)
 	{
 		updateAllStackPromotions(eTrait, iChange);
@@ -18697,7 +18702,7 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	pStream->Read(MAX_PLAYERS, m_aiGoldPerTurnByPlayer);
 	pStream->Read(MAX_TEAMS, m_aiEspionageSpendingWeightAgainstTeam);
 
-	// FEAT_GLOBAL_SPELL was added by this mod (uiFlag 2)
+	// FEAT_GLOBAL_SPELL was added by Trait Workshop (uiFlag 2)
 	if (uiFlag > 1)
 	{
 		pStream->Read(NUM_FEAT_TYPES, m_abFeatAccomplished);
@@ -19029,11 +19034,12 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iPopRushHurryCount);
 	pStream->Read(&m_iInflationModifier);
 
-	// Traits given during the game were added by this mod (uiFlag 3)
+	// Traits given during the game were added by Trait Workshop (uiFlag 3)
 	if (uiFlag > 2)
 	{
 		pStream->Read(GC.getNumTraitInfos(), m_paiFreeTraitCount);
 	}
+	m_bHeldTraitsDirty = true;
 
 	// ConditionalFreeTraits (uiFlag 4)
 	if (uiFlag > 3)
@@ -19229,7 +19235,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 29;	// 29: m_eExcommunicationVote and m_eExcommunicationVoteSource. 28: m_paiBarbarianBonus. 27: m_iStockedEspionage. 26: m_iCrusadeCooldown. 25: the crusade (m_eCrusadeVote, m_iCrusadeTurns, m_abCrusader). 24: the excommunication (m_eExcommunicationReligion...). 23: m_paiUnitClassTrained. 22: m_aiLiberationAttitude. 21: m_bFoundingOverlordDone, m_eFoundingOverlord, m_iIndependenceState, m_iIndependenceWarTurn and m_iLastTributeDemandTurn. 20: m_aiAttitudeCombatCount. 19: m_paiTraitCounter. 18: m_bFoundingVassalDone, m_bFoundingVassal and m_eAIHandicap. 17: m_aiExploredPlotCount and m_aiExplorationRemainder. 16: the civic slots after slot 0 (m_paeCivics). 2: FEAT_GLOBAL_SPELL, 3: m_paiFreeTraitCount, 4: m_paiConditionalTraitCount, 5: m_paiBuildingClassExtraCommerce, 6: m_iPeaceAngerTimes100, 7: m_iNumUnitsKilled and m_iNumCitiesConquered, 8: m_paiSpecialistTypeExtraCommerce, 9: m_iRevolutionAnarchyTurns and m_iAnarchyTurnsSpent, 10: m_paiLearnedUnit and m_paiLearnedBuilding, 11: m_abCityConqueredBy, 12: m_paiTraitTurns, 13: m_eLastConqueror, 14: m_iRandomBasicTraitTurn and m_paiRandomBasicTrait, 15: m_abFriendlyTraitGainedFrom (added by this mod)
+	uint uiFlag = 29;	// 29: m_eExcommunicationVote and m_eExcommunicationVoteSource. 28: m_paiBarbarianBonus. 27: m_iStockedEspionage. 26: m_iCrusadeCooldown. 25: the crusade (m_eCrusadeVote, m_iCrusadeTurns, m_abCrusader). 24: the excommunication (m_eExcommunicationReligion...). 23: m_paiUnitClassTrained. 22: m_aiLiberationAttitude. 21: m_bFoundingOverlordDone, m_eFoundingOverlord, m_iIndependenceState, m_iIndependenceWarTurn and m_iLastTributeDemandTurn. 20: m_aiAttitudeCombatCount. 19: m_paiTraitCounter. 18: m_bFoundingVassalDone, m_bFoundingVassal and m_eAIHandicap. 17: m_aiExploredPlotCount and m_aiExplorationRemainder. 16: the civic slots after slot 0 (m_paeCivics). 2: FEAT_GLOBAL_SPELL, 3: m_paiFreeTraitCount, 4: m_paiConditionalTraitCount, 5: m_paiBuildingClassExtraCommerce, 6: m_iPeaceAngerTimes100, 7: m_iNumUnitsKilled and m_iNumCitiesConquered, 8: m_paiSpecialistTypeExtraCommerce, 9: m_iRevolutionAnarchyTurns and m_iAnarchyTurnsSpent, 10: m_paiLearnedUnit and m_paiLearnedBuilding, 11: m_abCityConqueredBy, 12: m_paiTraitTurns, 13: m_eLastConqueror, 14: m_iRandomBasicTraitTurn and m_paiRandomBasicTrait, 15: m_abFriendlyTraitGainedFrom (added by Trait Workshop)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iStartingX);
@@ -19656,47 +19662,47 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	pStream->Write(GC.getNumTraitInfos(), m_paiRandomBasicTrait);
 	pStream->Write(MAX_PLAYERS, m_abFriendlyTraitGainedFrom);
 
-	// Civic slots (uiFlag 16, added by this mod): the slots after slot 0
+	// Civic slots (uiFlag 16, added by Trait Workshop): the slots after slot 0
 	for (iI = GC.getNumCivicOptionInfos(); iI < getNumCivicEntries(); iI++)
 	{
 		pStream->Write(m_paeCivics[iI]);
 	}
 
-	// ExplorationRewards of the traits (uiFlag 17, added by this mod)
+	// ExplorationRewards of the traits (uiFlag 17, added by Trait Workshop)
 	pStream->Write(NUM_EXPLORE_PLOT_TYPES, m_aiExploredPlotCount);
 	pStream->Write(NUM_EXPLORE_PLOT_TYPES * NUM_COMMERCE_TYPES, m_aiExplorationRemainder);
 
-	// FoundingVassal of the traits (uiFlag 18, added by this mod)
+	// FoundingVassal of the traits (uiFlag 18, added by Trait Workshop)
 	pStream->Write(m_bFoundingVassalDone);
 	pStream->Write(m_bFoundingVassal);
 	pStream->Write(m_eAIHandicap);
 	pStream->Write(GC.getNumTraitInfos(), m_paiTraitCounter);
 
-	// AttitudeCombatPercents of the traits (uiFlag 20, added by this mod)
+	// AttitudeCombatPercents of the traits (uiFlag 20, added by Trait Workshop)
 	pStream->Write(NUM_ATTITUDE_TYPES, m_aiAttitudeCombatCount);
 
-	// FoundingOverlord and iTributeDemandTurns of the traits (uiFlag 21, added by this mod)
+	// FoundingOverlord and iTributeDemandTurns of the traits (uiFlag 21, added by Trait Workshop)
 	pStream->Write(m_bFoundingOverlordDone);
 	pStream->Write(m_eFoundingOverlord);
 	pStream->Write(m_iIndependenceState);
 	pStream->Write(m_iIndependenceWarTurn);
 	pStream->Write(m_iLastTributeDemandTurn);
 
-	// Liberation of the traits (uiFlag 22, added by this mod)
+	// Liberation of the traits (uiFlag 22, added by Trait Workshop)
 	pStream->Write(MAX_PLAYERS, m_aiLiberationAttitude);
 	pStream->Write(GC.getNumUnitClassInfos(), m_paiUnitClassTrained);
-	pStream->Write((int)m_eExcommunicationReligion);	// Excommunication (uiFlag 24, added by this mod)
+	pStream->Write((int)m_eExcommunicationReligion);	// Excommunication (uiFlag 24, added by Trait Workshop)
 	pStream->Write(m_iExcommunicationUnhappiness);
 	pStream->Write(m_iExcommunicationAttitude);
 	pStream->Write(m_iExcommunicationDecayTurns);
 	pStream->Write(m_iExcommunicationDecayTimer);
-	pStream->Write((int)m_eCrusadeVote);	// Crusade (uiFlag 25, added by this mod)
+	pStream->Write((int)m_eCrusadeVote);	// Crusade (uiFlag 25, added by Trait Workshop)
 	pStream->Write(m_iCrusadeTurns);
 	pStream->Write(MAX_PLAYERS, m_abCrusader);
-	pStream->Write(m_iCrusadeCooldown);	// uiFlag 26 (added by this mod)
-	pStream->Write(m_iStockedEspionage);	// uiFlag 27 (added by this mod)
-	pStream->Write(GC.getNumBonusInfos(), m_paiBarbarianBonus);	// uiFlag 28 (added by this mod)
-	pStream->Write((int)m_eExcommunicationVote);	// uiFlag 29 (added by this mod)
+	pStream->Write(m_iCrusadeCooldown);	// uiFlag 26 (added by Trait Workshop)
+	pStream->Write(m_iStockedEspionage);	// uiFlag 27 (added by Trait Workshop)
+	pStream->Write(GC.getNumBonusInfos(), m_paiBarbarianBonus);	// uiFlag 28 (added by Trait Workshop)
+	pStream->Write((int)m_eExcommunicationVote);	// uiFlag 29 (added by Trait Workshop)
 	pStream->Write((int)m_eExcommunicationVoteSource);
 }
 
@@ -19781,7 +19787,7 @@ void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThre
 		CvEventReporter::getInstance().greatPersonBorn(pGreatPeopleUnit, getID(), pCity);
 	}
 
-	// PyOnGreatPersonBorn of the traits (added by this mod): also for a great person born outside a city (a great general
+	// PyOnGreatPersonBorn of the traits (added by Trait Workshop): also for a great person born outside a city (a great general
 	// from combat), with no city
 	if (GC.getGameINLINE().isFinalInitialized() && !(gDLL->GetWorldBuilderMode()))
 	{
@@ -21716,7 +21722,7 @@ void CvPlayer::doEvents()
 		return;
 	}
 
-	// added by this mod
+	// added by Trait Workshop
 	if (isObserver())
 	{
 		return;
@@ -21742,7 +21748,7 @@ void CvPlayer::doEvents()
 	}
 
 	bool bNewEventEligible = true;
-	// bNoFirstEventDelay of the traits: no delay (changed by this mod)
+	// bNoFirstEventDelay of the traits: no delay (changed by Trait Workshop)
 	if (GC.getGameINLINE().getElapsedGameTurns() < GC.getDefineINT("FIRST_EVENT_DELAY_TURNS") && !isNoFirstEventDelay())
 	{
 		bNewEventEligible = false;
@@ -21751,7 +21757,7 @@ void CvPlayer::doEvents()
 	if (bNewEventEligible)
 	{
 		// iEventChanceChange of the traits is added to the chance of the era, then Events/iChancePercent of the traits
-		// multiplies it (changed by this mod)
+		// multiplies it (changed by Trait Workshop)
 		int iEventChance = GC.getEraInfo(getCurrentEra()).getEventChancePerTurn() + getEventChanceChange();
 		iEventChance = (iEventChance * std::max(0, 100 + getEventChancePercent())) / 100;
 		if (GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("EVENT_PROBABILITY_ROLL_SIDES"), "Global event check") >= iEventChance)
@@ -21760,7 +21766,7 @@ void CvPlayer::doEvents()
 		}
 	}
 
-	// Events/bAvoidBad of the traits (added by this mod): the bad events are left out before the pick, so another event can
+	// Events/bAvoidBad of the traits (added by Trait Workshop): the bad events are left out before the pick, so another event can
 	// come in their place. Not the triggers that fire at once (iWeight -1)
 	bool bAvoidBad = (bNewEventEligible && isAvoidBadEvents());
 
@@ -21856,7 +21862,7 @@ void CvPlayer::doEvents()
 void CvPlayer::expireEvent(EventTypes eEvent, const EventTriggeredData& kTriggeredData, bool bFail)
 {
 	FAssert(getEventOccured(eEvent) == &kTriggeredData);
-	FAssert(GC.getEventInfo(eEvent).isQuest() || isChainEventTriggered(kTriggeredData) || GC.getGameINLINE().getGameTurn() - kTriggeredData.m_iTurn <= 4);	// changed by this mod: bNoIgnore
+	FAssert(GC.getEventInfo(eEvent).isQuest() || isChainEventTriggered(kTriggeredData) || GC.getGameINLINE().getGameTurn() - kTriggeredData.m_iTurn <= 4);	// changed by Trait Workshop: bNoIgnore
 
 	if (GC.getEventInfo(eEvent).isQuest())
 	{
@@ -21903,7 +21909,7 @@ bool CvPlayer::checkExpireEvent(EventTypes eEvent, const EventTriggeredData& kTr
 
 	if (!kEvent.isQuest())
 	{
-		// bNoIgnore of the trigger (added by this mod): the choices of the parts of a chain of events, and the links given by
+		// bNoIgnore of the trigger (added by Trait Workshop): the choices of the parts of a chain of events, and the links given by
 		// them (EventTimes), stay recorded, for the later parts (PrereqEvents) and canDoUnchosen. BtS forgets the other
 		// choices after 2 turns
 		if (isChainEventTriggered(kTriggeredData))
@@ -21935,7 +21941,7 @@ bool CvPlayer::checkExpireEvent(EventTypes eEvent, const EventTriggeredData& kTr
 
 	if (NO_CIVIC != kTrigger.getCivic())
 	{
-		if (!kPlayer.isCivicOrReplacing((CivicTypes)kTrigger.getCivic()))	// changed by this mod
+		if (!kPlayer.isCivicOrReplacing((CivicTypes)kTrigger.getCivic()))	// changed by Trait Workshop
 		{
 			return true;
 		}
@@ -22002,7 +22008,7 @@ void CvPlayer::trigger(const EventTriggeredData& kData)
 	}
 	else
 	{
-		// bIgnoreEvents of the traits (added by this mod): the AI ignores the event when even its best choice has a negative
+		// bIgnoreEvents of the traits (added by Trait Workshop): the AI ignores the event when even its best choice has a negative
 		// value for it. Not a trigger with bNoIgnore
 		int iBestValue = 0;
 		EventTypes eEvent = GET_PLAYER(getID()).AI_chooseEventAndValue(kData.getID(), iBestValue);
@@ -22201,7 +22207,7 @@ int CvPlayer::getEventTriggerWeight(EventTriggerTypes eTrigger) const
 		return 0;
 	}
 
-	// PrereqOrTraits (added by this mod)
+	// PrereqOrTraits (added by Trait Workshop)
 	if (!hasPrereqOrTrait(kTrigger.getPrereqOrTraitsVector()))
 	{
 		return 0;
@@ -22285,7 +22291,7 @@ int CvPlayer::getEventTriggerWeight(EventTriggerTypes eTrigger) const
 
 	if (NO_CIVIC != kTrigger.getCivic())
 	{
-		// A civic that replaces it counts as it, as for the expiry of the quests (changed by this mod)
+		// A civic that replaces it counts as it, as for the expiry of the quests (changed by Trait Workshop)
 		if (!isCivicOrReplacing((CivicTypes)kTrigger.getCivic()))
 		{
 			return 0;
@@ -22538,7 +22544,7 @@ bool CvPlayer::getSplitEmpireLeaders(CivLeaderArray& aLeaders) const
 					bLeaderValid = false;
 				}
 
-				// Lead Any Civ: not a leader reserved for a civilization nobody can choose (added by this mod)
+				// Lead Any Civ: not a leader reserved for a civilization nobody can choose (added by Trait Workshop)
 				if (bLeaderValid && !GC.getCivilizationInfo((CivilizationTypes)i).isLeaders(j) && isReservedLeader((LeaderHeadTypes)j))
 				{
 					bLeaderValid = false;
@@ -23134,7 +23140,7 @@ void CvPlayer::processVoteSourceBonus(VoteSourceTypes eVoteSource, bool bActive)
 	}
 }
 
-// VoteSources/ExtraVotes of the traits (added by this mod): the votes of BtS (getBaseVotes) and, in a vote without bVictory
+// VoteSources/ExtraVotes of the traits (added by Trait Workshop): the votes of BtS (getBaseVotes) and, in a vote without bVictory
 // while the player has votes, the % of the votes of all players without extra votes
 int CvPlayer::getVotes(VoteTypes eVote, VoteSourceTypes eVoteSource) const
 {
@@ -23143,7 +23149,7 @@ int CvPlayer::getVotes(VoteTypes eVote, VoteSourceTypes eVoteSource) const
 	int iTotal;
 	int iI;
 
-	// Excommunication (added by this mod): no votes in the resolutions of the vote source that excommunicated this player. It
+	// Excommunication (added by Trait Workshop): no votes in the resolutions of the vote source that excommunicated this player. It
 	// stays a member (NO_VOTE: the population)
 	if (eVote != NO_VOTE && isExcommunicated(eVoteSource))
 	{
@@ -23241,7 +23247,7 @@ bool CvPlayer::canDoResolution(VoteSourceTypes eVoteSource, const VoteSelectionS
 {
 	CvTeam& kOurTeam = GET_TEAM(getTeam());
 
-	// Crusade (added by this mod): a member that has not met the heathen does not stop the vote, it just cannot declare war
+	// Crusade (added by Trait Workshop): a member that has not met the heathen does not stop the vote, it just cannot declare war
 	// on it (CvPlayer::startCrusade)
 	if (NO_PLAYER != kData.ePlayer && !GC.getVoteInfo(kData.eVote).isCrusade())
 	{
@@ -23376,13 +23382,13 @@ bool CvPlayer::canDefyResolution(VoteSourceTypes eVoteSource, const VoteSelectio
 		return false;
 	}
 
-	// Excommunication (added by this mod): cannot be defied
+	// Excommunication (added by Trait Workshop): cannot be defied
 	if (GC.getVoteInfo(kData.eVote).isExcommunicate())
 	{
 		return false;
 	}
 
-	// Crusade (added by this mod): a member not at war with the heathen can stay out of it
+	// Crusade (added by Trait Workshop): a member not at war with the heathen can stay out of it
 	if (GC.getVoteInfo(kData.eVote).isCrusade())
 	{
 		return (NO_PLAYER != kData.ePlayer && GET_PLAYER(kData.ePlayer).getTeam() != getTeam() && !::atWar(getTeam(), GET_PLAYER(kData.ePlayer).getTeam()));
@@ -23483,7 +23489,7 @@ void CvPlayer::setDefiedResolution(VoteSourceTypes eVoteSource, const VoteSelect
 		}
 	}
 
-	// Crusade (added by this mod): a defier stays a full member, so that it can be excommunicated (CvPlayer::startCrusade)
+	// Crusade (added by Trait Workshop): a defier stays a full member, so that it can be excommunicated (CvPlayer::startCrusade)
 	if (!GC.getVoteInfo(kData.eVote).isCrusade())
 	{
 		setLoyalMember(eVoteSource, false);
@@ -23508,7 +23514,7 @@ bool CvPlayer::isFullMember(VoteSourceTypes eVoteSource) const
 
 	if (NO_CIVIC != GC.getVoteSourceInfo(eVoteSource).getCivic())
 	{
-		if (!isCivicOrReplacing((CivicTypes)GC.getVoteSourceInfo(eVoteSource).getCivic()))	// changed by this mod
+		if (!isCivicOrReplacing((CivicTypes)GC.getVoteSourceInfo(eVoteSource).getCivic()))	// changed by Trait Workshop
 		{
 			return false;
 		}
@@ -23556,7 +23562,7 @@ bool CvPlayer::canHaveTradeRoutesWith(PlayerTypes ePlayer) const
 		return true;
 	}
 
-	// Barbarian/bTrade of the traits (added by this mod): while at peace with them, not with bNoForeignTrade
+	// Barbarian/bTrade of the traits (added by Trait Workshop): while at peace with them, not with bNoForeignTrade
 	if (kOtherPlayer.isBarbarian())
 	{
 		return (hasTraitFlag(&CvTraitInfo::isBarbarianTrade) && !GET_TEAM(getTeam()).isAtWar(BARBARIAN_TEAM) && !isNoForeignTrade());
@@ -23596,14 +23602,14 @@ bool CvPlayer::canStealTech(PlayerTypes eTarget, TechTypes eTech) const
 	return false;
 }
 
-// bAnyCivic (added by this mod: bSwitchAnyCivic of the espionage missions): this player need not run eCivic
-// bNoForcedCivics (added by this mod): not on a target running such a civic
+// bAnyCivic (added by Trait Workshop: bSwitchAnyCivic of the espionage missions): this player need not run eCivic
+// bNoForcedCivics (added by Trait Workshop): not on a target running such a civic
 bool CvPlayer::canForceCivics(PlayerTypes eTarget, CivicTypes eCivic, bool bAnyCivic) const
 {
 	return (!GET_PLAYER(eTarget).isNoForcedCivics() && GET_PLAYER(eTarget).canDoCivics(eCivic) && !GET_PLAYER(eTarget).isCivic(eCivic) && (bAnyCivic || isCivic(eCivic)));
 }
 
-// bAnyReligion (added by this mod: bSwitchAnyReligion of the espionage missions): eReligion need not be the state religion
+// bAnyReligion (added by Trait Workshop: bSwitchAnyReligion of the espionage missions): eReligion need not be the state religion
 // of this player
 bool CvPlayer::canForceReligion(PlayerTypes eTarget, ReligionTypes eReligion, bool bAnyReligion) const
 {
@@ -23685,7 +23691,7 @@ bool CvPlayer::canSpyDestroyBuilding(PlayerTypes eTarget, BuildingTypes eBuildin
 	return true;
 }
 
-// PrereqOrTraits and DisableTraits of the espionage missions (added by this mod): a mission with PrereqOrTraits needs one
+// PrereqOrTraits and DisableTraits of the espionage missions (added by Trait Workshop): a mission with PrereqOrTraits needs one
 // of the traits, a mission with DisableTraits is off for a player with one of the traits
 bool CvPlayer::isEspionageMissionAllowed(EspionageMissionTypes eMission) const
 {
@@ -23709,7 +23715,7 @@ bool CvPlayer::isEspionageMissionAllowed(EspionageMissionTypes eMission) const
 	return true;
 }
 
-// The settled great person that bKillGreatPerson or bKidnapGreatPerson targets in pCity (added by this mod): iExtraData
+// The settled great person that bKillGreatPerson or bKidnapGreatPerson targets in pCity (added by Trait Workshop): iExtraData
 // is the specialist the player chose, -1 for the first one. Settled great persons are the free specialists a great
 // person unit settles as, without those of the buildings (CvCity::getAddedFreeSpecialistCount). NO_SPECIALIST when
 // there is none
@@ -23743,7 +23749,7 @@ SpecialistTypes CvPlayer::getSpyGreatPersonTarget(const CvCity* pCity, int iExtr
 	return NO_SPECIALIST;
 }
 
-// The great person unit of this player that settles as eSpecialist (added by this mod: bKidnapGreatPerson). The unique
+// The great person unit of this player that settles as eSpecialist (added by Trait Workshop: bKidnapGreatPerson). The unique
 // units of the civilization and the traits count. NO_UNIT when there is none
 UnitTypes CvPlayer::getGreatPersonUnit(SpecialistTypes eSpecialist) const
 {
@@ -23797,7 +23803,7 @@ bool CvPlayer::canSpyDestroyProject(PlayerTypes eTarget, ProjectTypes eProject) 
 
 void CvPlayer::forcePeace(PlayerTypes ePlayer)
 {
-	// The vote of peace does not end a war of GAMEOPTION_ALWAYS_WAR_AI (added by this mod)
+	// The vote of peace does not end a war of GAMEOPTION_ALWAYS_WAR_AI (added by Trait Workshop)
 	if (GC.getGameINLINE().isAlwaysWarAI(getTeam(), GET_PLAYER(ePlayer).getTeam()))
 	{
 		return;
@@ -24424,7 +24430,7 @@ void CvPlayer::updateTradeList(PlayerTypes eOtherPlayer, CLinkList<TradeData>& o
 		{
 			if (!CvDeal::isEndWar(pFirstOffer->m_data.m_eItemType) || !::atWar(getTeam(), GET_PLAYER(eOtherPlayer).getTeam()))
 			{
-				// Deals/bBuyCities of the traits of either player (added by this mod): cities go on the table with the other
+				// Deals/bBuyCities of the traits of either player (added by Trait Workshop): cities go on the table with the other
 				// items that are not annual (gold, techs, ...), not only with other cities
 				bool bBuyCities = (isBuyCities() || GET_PLAYER(eOtherPlayer).isBuyCities());
 
@@ -24494,7 +24500,7 @@ void CvPlayer::getGlobeLayerColors(GlobeLayerTypes eGlobeLayerType, int iOption,
 	case GLOBE_LAYER_CULTURE:
 		getCultureLayerColors(aColors, aIndicators);
 		break;
-	case GLOBE_LAYER_REGION:	// added by this mod
+	case GLOBE_LAYER_REGION:	// added by Trait Workshop
 		getRegionLayerColors((GlobeLayerRegionOptionTypes) iOption, aColors, aIndicators);
 		break;
 	default:
@@ -24846,7 +24852,7 @@ void CvPlayer::getReligionLayerColors(ReligionTypes eSelectedReligion, std::vect
 	}
 }
 
-// A color for each region (added by this mod): the hue goes round by the golden ratio, so close numbers get far hues
+// A color for each region (added by Trait Workshop): the hue goes round by the golden ratio, so close numbers get far hues
 static NiColorA getRegionLayerColor(int iRegion)
 {
 	float fHue = iRegion * 0.618034f;
@@ -24870,7 +24876,7 @@ static NiColorA getRegionLayerColor(int iRegion)
 	}
 }
 
-// The globe layer of the regions (added by this mod). Only the plots the player has seen, so it does not show the shape
+// The globe layer of the regions (added by Trait Workshop). Only the plots the player has seen, so it does not show the shape
 // of unexplored lands. Display only: no game state and no game random numbers
 void CvPlayer::getRegionLayerColors(GlobeLayerRegionOptionTypes eOption, std::vector<NiColorA>& aColors, std::vector<CvPlotIndicatorData>& aIndicators) const
 {

@@ -18,7 +18,7 @@
 #include "CyPlot.h"
 
 // True while a unit replaces another (an upgrade, a gift, the ConvertUnit of a spell: initUnit, then convert): the new unit
-// is the old one going on, so neither PyOnCreated nor PyOnDeath of the units runs (added by this mod)
+// is the old one going on, so neither PyOnCreated nor PyOnDeath of the units runs (added by Trait Workshop)
 static bool s_bReplacingUnit = false;
 #include "CvDLLEntityIFaceBase.h"
 #include "CvDLLInterfaceIFaceBase.h"
@@ -186,7 +186,7 @@ void CvUnit::init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOw
 					}
 				}
 
-				// FreePromotionSets (added by this mod): unit combats, unit classes, units without a unit combat, domains
+				// FreePromotionSets (added by Trait Workshop): unit combats, unit classes, units without a unit combat, domains
 				if (GC.getTraitInfo((TraitTypes) iI).isUnitFreePromotion(getUnitType(), iJ))
 				{
 					setHasPromotion(((PromotionTypes)iJ), true);
@@ -217,7 +217,7 @@ void CvUnit::init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOw
 		}
 	}
 
-	// Crusade/PromotionType of the crusades the owner is on (added by this mod)
+	// Crusade/PromotionType of the crusades the owner is on (added by Trait Workshop)
 	GET_PLAYER(getOwnerINLINE()).applyCrusadePromotions(this);
 
 	if (getDomainType() == DOMAIN_LAND)
@@ -263,7 +263,7 @@ void CvUnit::init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOw
 
 	CvEventReporter::getInstance().unitCreated(this);
 
-	// PyOnCreated of the unit (added by this mod). Not in the world builder
+	// PyOnCreated of the unit (added by Trait Workshop). Not in the world builder
 	if (!s_bReplacingUnit && !gDLL->GetWorldBuilderMode() && getUnitInfo().getPyOnCreated()[0] != '\0')
 	{
 		doUnitPythonHook(true, NO_PLAYER);
@@ -399,7 +399,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_pUnitInfo = (NO_UNIT != m_eUnitType) ? &GC.getUnitInfo(m_eUnitType) : NULL;
 	m_iBaseCombat = (NO_UNIT != m_eUnitType) ? m_pUnitInfo->getCombat() : 0;
 
-	// BonusAffinities of the unit type (added by this mod); setHasPromotion adds those of the promotions
+	// BonusAffinities of the unit type (added by Trait Workshop); setHasPromotion adds those of the promotions
 	m_aiBonusAffinity.clear();
 	if (NO_UNIT != m_eUnitType)
 	{
@@ -572,7 +572,7 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 		pUnitNode = pPlot->nextUnitNode(pUnitNode);
 	}
 
-	// Shipwreck of the promotions (added by this mod): the cargo washes ashore instead of dying (shipwreckCargo), however the ship
+	// Shipwreck of the promotions (added by Trait Workshop): the cargo washes ashore instead of dying (shipwreckCargo), however the ship
 	// ends, unless it is lost on a deadly terrain. Not while the owner dies (it is no longer alive then) or in the world builder.
 	// An upgrade or a gift has moved the cargo off the ship before this
 	PromotionTypes eShipwreck = NO_PROMOTION;
@@ -630,7 +630,7 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pShipwreckPlot->getX_INLINE(), pShipwreckPlot->getY_INLINE(), true, true);
 	}
 
-	// iMinUnitsKilled of ConditionalFreeTraits (added by this mod). Once for a unit that is already about to die
+	// iMinUnitsKilled of ConditionalFreeTraits (added by Trait Workshop). Once for a unit that is already about to die
 	if (ePlayer != NO_PLAYER && ePlayer != getOwnerINLINE() && !isDelayedDeath())
 	{
 		GET_PLAYER(ePlayer).changeNumUnitsKilled(1);
@@ -640,7 +640,7 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 	{
 		CvEventReporter::getInstance().unitKilled(this, ePlayer);
 
-		// PyOnUnitKilled of the traits of the killer (added by this mod): once, not for a unit that is already about to die
+		// PyOnUnitKilled of the traits of the killer (added by Trait Workshop): once, not for a unit that is already about to die
 		if (ePlayer != getOwnerINLINE() && !isDelayedDeath() && !s_bReplacingUnit && !gDLL->GetWorldBuilderMode() && GET_PLAYER(ePlayer).isAlive())
 		{
 			GET_PLAYER(ePlayer).doTraitPythonHook(TRAIT_PYHOOK_UNIT_KILLED, CvTraitHookArgs().addUnit(this).addInt(getOwnerINLINE()));
@@ -659,14 +659,14 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 		}
 	}
 
-	// PyOnDeath of the unit (added by this mod): once (a unit already about to die has run it), not for the units of a dead
+	// PyOnDeath of the unit (added by Trait Workshop): once (a unit already about to die has run it), not for the units of a dead
 	// player and not in the world builder. The unit is still on its plot
 	if (!isDelayedDeath() && !s_bReplacingUnit && !gDLL->GetWorldBuilderMode() && GET_PLAYER(getOwnerINLINE()).isAlive() && getUnitInfo().getPyOnDeath()[0] != '\0')
 	{
 		doUnitPythonHook(false, ePlayer);
 	}
 
-	// PyOnUnitLost of the traits of the owner (added by this mod): once, like PyOnDeath of the unit (not for a unit already about
+	// PyOnUnitLost of the traits of the owner (added by Trait Workshop): once, like PyOnDeath of the unit (not for a unit already about
 	// to die, so not for the old unit of an upgrade: convert() kills it with a delay). Every way a unit ends (killed, disbanded,
 	// used up, captured). The unit is still on its plot
 	if (!isDelayedDeath() && !s_bReplacingUnit && !gDLL->GetWorldBuilderMode() && GET_PLAYER(getOwnerINLINE()).isAlive())
@@ -756,7 +756,7 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 	eOwner = getOwnerINLINE();
 	eCapturingPlayer = getCapturingPlayer();
 	eCaptureUnitType = ((eCapturingPlayer != NO_PLAYER) ? getCaptureUnitType(GET_PLAYER(eCapturingPlayer).getCivilizationType()) : NO_UNIT);
-	// A summoned unit that would disappear is not captured (added by this mod)
+	// A summoned unit that would disappear is not captured (added by Trait Workshop)
 	if (getDuration() > 0)
 	{
 		eCaptureUnitType = NO_UNIT;
@@ -822,7 +822,7 @@ void CvUnit::doTurn()
 	FAssertMsg(!isDead(), "isDead did not return false as expected");
 	FAssertMsg(getGroup() != NULL, "getGroup() is not expected to be equal with NULL");
 
-	// A summoned unit disappears at the start of its owner's turn when its duration runs out (added by this mod, FFH2)
+	// A summoned unit disappears at the start of its owner's turn when its duration runs out (added by Trait Workshop, FFH2)
 	if (getDuration() > 0)
 	{
 		changeDuration(-1);
@@ -869,7 +869,7 @@ void CvUnit::doTurn()
 		}
 	}
 
-	// ImpassablePlotPassages (added by this mod): a percent of the maximum hit points, it can kill the unit
+	// ImpassablePlotPassages (added by Trait Workshop): a percent of the maximum hit points, it can kill the unit
 	if (!isCargo() && getImpassablePlotPassageDamage(plot()) > 0)
 	{
 		changeDamage(maxHitPoints() * getImpassablePlotPassageDamage(plot()) / 100, NO_PLAYER);
@@ -900,7 +900,7 @@ void CvUnit::doTurn()
 		doTurnPromotions();
 	}
 
-	// FeatureSpreads of the promotions (added by this mod)
+	// FeatureSpreads of the promotions (added by Trait Workshop)
 	if (!isDead() && !isDelayedDeath())
 	{
 		doFeatureSpreads();
@@ -917,7 +917,7 @@ void CvUnit::doTurn()
 	setMoves(0);
 }
 
-// Status promotions at the start of the owner's turn, after healing (added by this mod):
+// Status promotions at the start of the owner's turn, after healing (added by Trait Workshop):
 // iFreeXPPerTurn (up to iFreeXPCap), bRemovedWhenHealed and iExpireChance
 void CvUnit::doTurnPromotions()
 {
@@ -930,7 +930,7 @@ void CvUnit::doTurnPromotions()
 		{
 			CvPromotionInfo& kPromotion = GC.getPromotionInfo((PromotionTypes)iI);
 
-			// PyOnBeginTurn of the promotion (added by this mod)
+			// PyOnBeginTurn of the promotion (added by Trait Workshop)
 			if (kPromotion.getPyOnBeginTurn()[0] != '\0')
 			{
 				doPromotionPythonHook("onPromotionBeginTurn", (PromotionTypes)iI, NULL);
@@ -967,10 +967,10 @@ void CvUnit::doTurnPromotions()
 	}
 }
 
-// Defined with the summons below (added by this mod)
+// Defined with the summons below (added by Trait Workshop)
 static bool canInitUnitOnPlot(UnitTypes eUnit, const CvPlot* pPlot, PlayerTypes ePlayer);
 
-// The promotions of the unit with PyOnCombatWin or PyOnCombatLoss (added by this mod)
+// The promotions of the unit with PyOnCombatWin or PyOnCombatLoss (added by Trait Workshop)
 void CvUnit::getCombatHookPromotions(std::vector<PromotionTypes>& aePromotions) const
 {
 	int iI;
@@ -989,7 +989,7 @@ void CvUnit::getCombatHookPromotions(std::vector<PromotionTypes>& aePromotions) 
 	}
 }
 
-// PyOnCombatWin and PyOnCombatLoss of the promotions after a normal combat (added by this mod). this is the attacker. Both
+// PyOnCombatWin and PyOnCombatLoss of the promotions after a normal combat (added by Trait Workshop). this is the attacker. Both
 // units still exist and the loser is killed afterwards: a hook must not kill or heal the units. Nothing when both survive
 // (a withdrawal). The promotions are those the units had in the combat (collected before doCombatPromotions)
 void CvUnit::doCombatPythonHooks(CvUnit* pDefender, const std::vector<PromotionTypes>& aeAttackerPromotions, const std::vector<PromotionTypes>& aeDefenderPromotions)
@@ -1036,7 +1036,7 @@ void CvUnit::doCombatPythonHooks(CvUnit* pDefender, const std::vector<PromotionT
 	}
 }
 
-// A Python hook of a promotion (added by this mod): CvHookInterface.py evaluates the expression with pUnit, pPlayer (the
+// A Python hook of a promotion (added by Trait Workshop): CvHookInterface.py evaluates the expression with pUnit, pPlayer (the
 // owner), ePromotion, and pOpponent for the combat hooks
 void CvUnit::doPromotionPythonHook(const char* szFunction, PromotionTypes ePromotion, CvUnit* pOpponent)
 {
@@ -1058,7 +1058,7 @@ void CvUnit::doPromotionPythonHook(const char* szFunction, PromotionTypes ePromo
 	SAFE_DELETE(pyOpponent);
 }
 
-// PyOnCreated (bCreated) or PyOnDeath of the unit type (added by this mod): CvHookInterface.py evaluates the expression with
+// PyOnCreated (bCreated) or PyOnDeath of the unit type (added by Trait Workshop): CvHookInterface.py evaluates the expression with
 // pUnit, pPlayer (the owner), and iKiller for PyOnDeath (the player who killed it, -1 if none)
 void CvUnit::doUnitPythonHook(bool bCreated, PlayerTypes eKiller)
 {
@@ -1074,7 +1074,7 @@ void CvUnit::doUnitPythonHook(bool bCreated, PlayerTypes eKiller)
 	delete pyUnit;	// the python function must not hold on to it
 }
 
-// Promotion effects at the end of a normal combat (added by this mod). this is the attacker; both units still exist.
+// Promotion effects at the end of a normal combat (added by Trait Workshop). this is the attacker; both units still exist.
 // The effects are judged from the promotions the units had in the combat: first the survivors lose their
 // bRemovedByCombat promotions, then a surviving opponent gets the PromotionCombatApply promotions, and then
 // the winner (the survivor whose opponent died) gets its PromotionVictory promotions, iGoldFromCombat,
@@ -1192,7 +1192,7 @@ void CvUnit::doCombatPromotions(CvUnit* pDefender)
 		pWinner = apUnits[iWinner];
 		pLoser = apUnits[1 - iWinner];
 
-		// iCombatGoldPerStrength of the promotions of the winner (added by this mod): a % of the base strength of the loser's
+		// iCombatGoldPerStrength of the promotions of the winner (added by Trait Workshop): a % of the base strength of the loser's
 		// unit type (barbarians and animals too), scaled by iTrainPercent of the game speed
 		if (iGoldPerStrength > 0)
 		{
@@ -2016,7 +2016,7 @@ void CvUnit::updateCombat(bool bQuick)
 		NotifyEntity(MISSION_DAMAGE);
 		pDefender->NotifyEntity(MISSION_DAMAGE);
 
-		// PyOnCombatWin / PyOnCombatLoss (added by this mod): the promotions the units had in the combat
+		// PyOnCombatWin / PyOnCombatLoss (added by Trait Workshop): the promotions the units had in the combat
 		std::vector<PromotionTypes> aeAttackerHookPromotions;
 		std::vector<PromotionTypes> aeDefenderHookPromotions;
 		getCombatHookPromotions(aeAttackerHookPromotions);
@@ -2032,7 +2032,7 @@ void CvUnit::updateCombat(bool bQuick)
 				GET_PLAYER(pDefender->getOwnerINLINE()).changeWinsVsBarbs(1);
 			}
 
-			// Not for a summoned unit that would disappear (added by this mod, same as FFH2)
+			// Not for a summoned unit that would disappear (added by Trait Workshop, same as FFH2)
 			if (!isHiddenNationality() && !pDefender->isHiddenNationality() && (getDuration() == 0))
 			{
 				GET_TEAM(getTeam()).changeWarWeariness(pDefender->getTeam(), *pPlot, GC.getDefineINT("WW_UNIT_KILLED_ATTACKING"));
@@ -2048,7 +2048,7 @@ void CvUnit::updateCombat(bool bQuick)
 			// report event to Python, along with some other key state
 			CvEventReporter::getInstance().combatResult(pDefender, this);
 
-			// PyOnCombatWon / PyOnCombatLost of the traits (added by this mod): the defender won, this attacker lost
+			// PyOnCombatWon / PyOnCombatLost of the traits (added by Trait Workshop): the defender won, this attacker lost
 			GET_PLAYER(pDefender->getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_COMBAT_WON, CvTraitHookArgs().addUnit(pDefender).addUnit(this).addInt(0));
 			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_COMBAT_LOST, CvTraitHookArgs().addUnit(this).addUnit(pDefender).addInt(1));
 		}
@@ -2059,7 +2059,7 @@ void CvUnit::updateCombat(bool bQuick)
 				GET_PLAYER(getOwnerINLINE()).changeWinsVsBarbs(1);
 			}
 
-			// Not for a summoned unit that would disappear (added by this mod, same as FFH2)
+			// Not for a summoned unit that would disappear (added by Trait Workshop, same as FFH2)
 			if (!isHiddenNationality() && !pDefender->isHiddenNationality() && (pDefender->getDuration() == 0))
 			{
 				GET_TEAM(pDefender->getTeam()).changeWarWeariness(getTeam(), *pPlot, GC.getDefineINT("WW_UNIT_KILLED_DEFENDING"));
@@ -2082,7 +2082,7 @@ void CvUnit::updateCombat(bool bQuick)
 			// report event to Python, along with some other key state
 			CvEventReporter::getInstance().combatResult(this, pDefender);
 
-			// PyOnCombatWon / PyOnCombatLost of the traits (added by this mod): this attacker won, the defender lost
+			// PyOnCombatWon / PyOnCombatLost of the traits (added by Trait Workshop): this attacker won, the defender lost
 			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_COMBAT_WON, CvTraitHookArgs().addUnit(this).addUnit(pDefender).addInt(1));
 			GET_PLAYER(pDefender->getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_COMBAT_LOST, CvTraitHookArgs().addUnit(pDefender).addUnit(this).addInt(0));
 
@@ -2768,7 +2768,7 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 }
 
 
-// Spells (added by this mod, same as FFH2). The checks before bDisplayWhenDisabled decide whether the unit has the
+// Spells (added by Trait Workshop, same as FFH2). The checks before bDisplayWhenDisabled decide whether the unit has the
 // spell at all; a spell with bDisplayWhenDisabled is then shown as a disabled button when the later checks fail.
 bool CvUnit::canCast(int spell, bool bTestVisible)
 {
@@ -3057,7 +3057,7 @@ bool CvUnit::canCast(int spell, bool bTestVisible)
 		}
 	}
 
-	// Only in a city of the caster's owner (this mod; FFH2 allows any city), and the city keeps at least 1 population
+	// Only in a city of the caster's owner (Trait Workshop; FFH2 allows any city), and the city keeps at least 1 population
 	if (kSpell.getChangePopulation() != 0)
 	{
 		if (pCity == NULL || pCity->getOwnerINLINE() != getOwnerINLINE())
@@ -3158,7 +3158,7 @@ bool CvUnit::canCast(int spell, bool bTestVisible)
 		return true;
 	}
 
-	// Gaining gold (a negative iCost) is an effect in this mod
+	// Gaining gold (a negative iCost) is an effect in Trait Workshop
 	if (kSpell.getCost() < 0)
 	{
 		return true;
@@ -3174,7 +3174,7 @@ bool CvUnit::canCast(int spell, bool bTestVisible)
 
 
 // Starts a spell (FFH2): the has-casted flag, the world spell and the miscast come first. A miscast spell has no
-// effects and costs nothing. A positive iCost is paid here (this mod; FFH2 pays it with the effects), and a spell with
+// effects and costs nothing. A positive iCost is paid here (Trait Workshop; FFH2 pays it with the effects), and a spell with
 // iDelay takes effect when the delay ends (doDelayedSpell)
 void CvUnit::cast(int spell)
 {
@@ -3406,7 +3406,7 @@ void CvUnit::changeDuration(int iChange)
 
 // AddPromotionType1-3 and RemovePromotionType1-3 work on the caster with bBuffCasterOnly, and otherwise on the units in
 // iRange including the caster's tile (FFH2). Promotions are added only to units with a unit combat (FFH2), but whether
-// the unit combat could take the promotion is not checked (as with the other promotion tags of this mod)
+// the unit combat could take the promotion is not checked (as with the other promotion tags of Trait Workshop)
 bool CvUnit::canAddPromotion(int spell) const
 {
 	CvSpellInfo& kSpell = GC.getSpellInfo((SpellTypes)spell);
@@ -3514,7 +3514,7 @@ bool CvUnit::canRemovePromotion(int spell) const
 }
 
 
-// Only in a city of the caster's owner (this mod; FFH2 allows any city)
+// Only in a city of the caster's owner (Trait Workshop; FFH2 allows any city)
 bool CvUnit::canCreateBuilding(int spell) const
 {
 	BuildingTypes eBuilding = (BuildingTypes)GC.getSpellInfo((SpellTypes)spell).getCreateBuildingType();
@@ -3583,7 +3583,7 @@ bool CvUnit::canCreateFeature(int spell) const
 }
 
 
-// Not in the territory of another team (this mod; FFH2 allows it)
+// Not in the territory of another team (Trait Workshop; FFH2 allows it)
 bool CvUnit::canCreateImprovement(int spell) const
 {
 	ImprovementTypes eImprovement = (ImprovementTypes)GC.getSpellInfo((SpellTypes)spell).getCreateImprovementType();
@@ -3739,7 +3739,7 @@ void CvUnit::castRemovePromotion(int spell)
 // The new unit keeps the experience and promotions (CvUnit::convert) and cannot move this turn
 void CvUnit::castConvertUnit(int spell)
 {
-	s_bReplacingUnit = true;	// no PyOnCreated / PyOnDeath (added by this mod)
+	s_bReplacingUnit = true;	// no PyOnCreated / PyOnDeath (added by Trait Workshop)
 	CvUnit* pUnit = GET_PLAYER(getOwnerINLINE()).initUnit((UnitTypes)GC.getSpellInfo((SpellTypes)spell).getConvertUnitType(), getX_INLINE(), getY_INLINE(), AI_getUnitAIType());
 
 	pUnit->convert(this);
@@ -3749,7 +3749,7 @@ void CvUnit::castConvertUnit(int spell)
 
 
 // Spell effects on the units in range (spell stage 2b). Units of other teams that are not at war with the caster's team
-// are always immune (this mod; FFH2 has bImmuneNeutral and declares war on them), and so are the units of other teams
+// are always immune (Trait Workshop; FFH2 has bImmuneNeutral and declares war on them), and so are the units of other teams
 // that the caster's team cannot see
 bool CvUnit::isImmuneToSpell(const CvUnit* pCaster, int spell) const
 {
@@ -3928,7 +3928,7 @@ void CvUnit::castDamage(int spell)
 
 
 // iImmobileTurns: each unit in iRange except on the caster's tile that is not immobile yet cannot move for iImmobileTurns
-// turns of its owner, counting the current turn if it is the owner's turn (this mod; FFH2 sets the timer as it is,
+// turns of its owner, counting the current turn if it is the owner's turn (Trait Workshop; FFH2 sets the timer as it is,
 // which decreases at the start of the owner's turn, so 1 does nothing to a unit whose owner plays later)
 bool CvUnit::canImmobile(int spell) const
 {
@@ -3993,7 +3993,7 @@ void CvUnit::castImmobile(int spell)
 }
 
 
-// Whether a new unit of the type can be made on the plot (added by this mod, for summons and enslavement): a city or fort
+// Whether a new unit of the type can be made on the plot (added by Trait Workshop, for summons and enslavement): a city or fort
 // of the player's team takes any unit, otherwise land units need land and sea units water, and air units are not made.
 // Also not beyond the national, team or world limit of the unit class
 static bool canInitUnitOnPlot(UnitTypes eUnit, const CvPlot* pPlot, PlayerTypes ePlayer)
@@ -4036,9 +4036,9 @@ static bool canInitUnitOnPlot(UnitTypes eUnit, const CvPlot* pPlot, PlayerTypes 
 
 
 // Summons (spell stage 2c, FFH2). Not by a summoned unit of the same type, not on a tile with a visible enemy, only on a
-// tile the unit could stay on, and not beyond the national, team or world limit of the unit class (this mod). With
+// tile the unit could stay on, and not beyond the national, team or world limit of the unit class (Trait Workshop). With
 // bPermanentUnitCreate, each unit of the owner that meets the unit conditions of the spell (FFH2: the promotions and the
-// religion; this mod: the promotions, unit, unit class and unit combat) keeps one unit of the class
+// religion; Trait Workshop: the promotions, unit, unit class and unit combat) keeps one unit of the class
 bool CvUnit::canCreateUnit(int spell) const
 {
 	CvSpellInfo& kSpell = GC.getSpellInfo((SpellTypes)spell);
@@ -4118,7 +4118,7 @@ bool CvUnit::canCreateUnit(int spell) const
 // The summoned unit appears on the caster's tile. Without bPermanentUnitCreate it disappears at the start of its
 // owner's turn after 1 + CvPlayer::getSummonDuration turns, and it can act in the turn it is summoned (FFH2).
 // A permanent unit cannot move in the turn it is summoned (FFH2). bCopyCastersPromotions copies all the promotions of
-// the caster but the leader promotions of great generals (this mod; FFH2 leaves out its equipment and race promotions)
+// the caster but the leader promotions of great generals (Trait Workshop; FFH2 leaves out its equipment and race promotions)
 void CvUnit::castCreateUnit(int spell)
 {
 	CvSpellInfo& kSpell = GC.getSpellInfo((SpellTypes)spell);
@@ -4207,7 +4207,7 @@ bool CvUnit::canEnterTerritory(TeamTypes eTeam, bool bIgnoreRightOfPassage) cons
 		return true;
 	}
 
-	// bClosedBorders of the civics (added by this mod): only the units nobody can tell the nationality of. Not the units with
+	// bClosedBorders of the civics (added by Trait Workshop): only the units nobody can tell the nationality of. Not the units with
 	// bRivalTerritory but visible (promotions), nor with open borders
 	if (GET_TEAM(eTeam).hasPlayerCivicFlag(&CvCivicInfo::isClosedBorders))
 	{
@@ -4224,12 +4224,12 @@ bool CvUnit::canEnterTerritory(TeamTypes eTeam, bool bIgnoreRightOfPassage) cons
 		return true;
 	}
 
-	if (isHiddenNationality())	// also of the promotions (changed by this mod)
+	if (isHiddenNationality())	// also of the promotions (changed by Trait Workshop)
 	{
 		return true;
 	}
 
-	// The barbarians and the teams at peace with them (bBarbarianAlly) enter each other's territory (added by this mod, as
+	// The barbarians and the teams at peace with them (bBarbarianAlly) enter each other's territory (added by Trait Workshop, as
 	// FFH2). Against everyone else the barbarians are at war, so this changes nothing there
 	if (GET_TEAM(eTeam).isBarbarian() || GET_TEAM(getTeam()).isBarbarian())
 	{
@@ -4394,7 +4394,7 @@ bool CvUnit::canMoveInto(const CvPlot* pPlot, bool bAttack, bool bDeclareWar, bo
 /* original bts code
 		else
 */
-		// always check terrain also (this also covers ImpassablePlotPassages of this mod: a passable feature is
+		// always check terrain also (this also covers ImpassablePlotPassages of Trait Workshop: a passable feature is
 		// no way around the terrain below it, an icebreaking galley stays off the ocean)
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                        END                                                  */
@@ -4422,7 +4422,7 @@ bool CvUnit::canMoveInto(const CvPlot* pPlot, bool bAttack, bool bDeclareWar, bo
 	case DOMAIN_SEA:
 		if (!pPlot->isWater() && !canMoveAllTerrain())
 		{
-			// bRiverNavigation of the promotions (added by this mod): a land plot by a river, but not to attack (ships do not
+			// bRiverNavigation of the promotions (added by Trait Workshop): a land plot by a river, but not to attack (ships do not
 			// attack land units, as in BtS) unless the ship has bRiverAttack (then it attacks and captures as land units do)
 			if (canSailOnRiver(pPlot))
 			{
@@ -4433,13 +4433,13 @@ bool CvUnit::canMoveInto(const CvPlot* pPlot, bool bAttack, bool bDeclareWar, bo
 			}
 			else if (pPlot->isFriendlyCity(*this, true))
 			{
-				// bInlandCanals of the traits of the owner (added by this mod): also forts and cities that do not touch water
+				// bInlandCanals of the traits of the owner (added by Trait Workshop): also forts and cities that do not touch water
 				if (!pPlot->isCoastalLand() && !GET_PLAYER(getOwnerINLINE()).isInlandCanals())
 				{
 					return false;
 				}
 			}
-			// bInlandCanals (added by this mod): also the forts in no territory and in the territory of other teams the ship may
+			// bInlandCanals (added by Trait Workshop): also the forts in no territory and in the territory of other teams the ship may
 			// enter (open borders or war, checked below), with no enemy unit there; not to attack
 			else if (bAttack || !canEnterForeignCanalFort(pPlot))
 			{
@@ -4478,7 +4478,7 @@ bool CvUnit::canMoveInto(const CvPlot* pPlot, bool bAttack, bool bDeclareWar, bo
 		break;
 
 	case DOMAIN_LAND:
-		// ImpassablePlotPassages (added by this mod) let land units walk on ice. Sea units stay off land: their rule is above.
+		// ImpassablePlotPassages (added by Trait Workshop) let land units walk on ice. Sea units stay off land: their rule is above.
 		if (pPlot->isWater() && !canMoveAllTerrain() && !canEnterImpassablePlot(pPlot))
 		{
 			if (!pPlot->isCity() || 0 == GC.getDefineINT("LAND_UNITS_CAN_ATTACK_WATER_CITIES"))
@@ -4862,7 +4862,7 @@ void CvUnit::move(CvPlot* pPlot, bool bShow)
 
 	setXY(pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true, bShow && pPlot->isVisibleToWatchingHuman(), bShow);
 
-	// iRiverCrossingDamagePercent of the promotions (added by this mod). The unit does not die: it is in the middle of a
+	// iRiverCrossingDamagePercent of the promotions (added by Trait Workshop). The unit does not die: it is in the middle of a
 	// group move here.
 	if (pOldPlot->isRiverCrossing(directionXY(pOldPlot, pPlot)))
 	{
@@ -4875,7 +4875,7 @@ void CvUnit::move(CvPlot* pPlot, bool bShow)
 		}
 	}
 
-	// bRemoveFeature of ImpassablePlotPassages (added by this mod): as an icebreaker. Other units on the feature may have
+	// bRemoveFeature of ImpassablePlotPassages (added by Trait Workshop): as an icebreaker. Other units on the feature may have
 	// to leave (land units on the ice).
 	if (isImpassablePlotPassageRemoveFeature(pPlot))
 	{
@@ -4937,7 +4937,7 @@ bool CvUnit::jumpToNearestValidPlot()
 	{
 		pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iI);
 
-		// Not inside a tunnel (added by this mod)
+		// Not inside a tunnel (added by Trait Workshop)
 		if (pLoopPlot->isValidDomainForLocation(*this) && !isTunnelOnlyPlot(pLoopPlot))
 		{
 			if (canMoveInto(pLoopPlot))
@@ -5177,7 +5177,7 @@ void CvUnit::gift(bool bTestTransport)
 	}
 
 	FAssertMsg(plot()->getOwnerINLINE() != NO_PLAYER, "plot()->getOwnerINLINE() is not expected to be equal with NO_PLAYER");
-	s_bReplacingUnit = true;	// no PyOnCreated / PyOnDeath (added by this mod)
+	s_bReplacingUnit = true;	// no PyOnCreated / PyOnDeath (added by Trait Workshop)
 	pGiftUnit = GET_PLAYER(plot()->getOwnerINLINE()).initUnit(getUnitType(), getX_INLINE(), getY_INLINE(), AI_getUnitAIType());
 
 	FAssertMsg(pGiftUnit != NULL, "GiftUnit is not assigned a valid value");
@@ -5196,7 +5196,7 @@ void CvUnit::gift(bool bTestTransport)
 	CvEventReporter::getInstance().unitGifted(pGiftUnit, getOwnerINLINE(), plot());
 }
 
-// The action button Lend-Lease (COMMAND_LEND_LEASE, LendLease of the traits, added by this mod): shown on the units of a
+// The action button Lend-Lease (COMMAND_LEND_LEASE, LendLease of the traits, added by Trait Workshop): shown on the units of a
 // player with bLendLease in its own cities. Usable when a civilization at peace can receive the unit now. Pressing it opens
 // the popup of CvPlayer::launchLendLeasePopup (CvGame::handleAction), the units go in CvPlayer::lendLease
 bool CvUnit::canLendLease(bool bTestVisible)
@@ -5230,7 +5230,7 @@ bool CvUnit::canLendLease(bool bTestVisible)
 	return false;
 }
 
-// The text key of the reason why eTarget cannot receive this unit by lend-lease now, NULL if it can (added by this mod).
+// The text key of the reason why eTarget cannot receive this unit by lend-lease now, NULL if it can (added by Trait Workshop).
 // The conditions of canGift that do not depend on the plot, the unit in a city of its owner, and a coastal capital for
 // ships. The civilization itself is checked by CvPlayer::canLendLeaseTo; the conditions of bOpenBordersOnly and
 // bMilitaryOnly are here, so that the popup lists the civilization with the reason
@@ -5291,7 +5291,7 @@ const char* CvUnit::getLendLeaseDenial(PlayerTypes eTarget)
 	return NULL;
 }
 
-// Sends this unit to the capital of eTarget by lend-lease (added by this mod). Unlike gift: the new unit gets the default
+// Sends this unit to the capital of eTarget by lend-lease (added by Trait Workshop). Unlike gift: the new unit gets the default
 // unit AI of its type, it is not loaded (this unit and its cargo are unloaded first; CvPlayer::lendLease sends the cargo on
 // its own), and no peacetime grant value is added here (CvPlayer::changeLendLeaseAttitude). Returns the new unit
 CvUnit* CvUnit::lendLease(PlayerTypes eTarget)
@@ -5331,7 +5331,7 @@ CvUnit* CvUnit::lendLease(PlayerTypes eTarget)
 	return pNewUnit;
 }
 
-// A unit of the barbarians becomes a unit of eNewOwner (Barbarian/bUnitsJoin of the traits, added by this mod): the same
+// A unit of the barbarians becomes a unit of eNewOwner (Barbarian/bUnitsJoin of the traits, added by Trait Workshop): the same
 // type on the same plot, with its experience, promotions and damage, and the default unit AI of the type. It has the free
 // promotions of the new owner too. Returns the new unit; this one is gone
 CvUnit* CvUnit::joinPlayer(PlayerTypes eNewOwner)
@@ -5415,7 +5415,7 @@ bool CvUnit::canLoadUnit(const CvUnit* pUnit, const CvPlot* pPlot) const
 		return false;
 	}
 
-	// Also of the promotions, and both ways (changed by this mod, as FFH2)
+	// Also of the promotions, and both ways (changed by Trait Workshop, as FFH2)
 	if (isHiddenNationality() != pUnit->isHiddenNationality())
 	{
 		return false;
@@ -5465,7 +5465,7 @@ bool CvUnit::shouldLoadOnMove(const CvPlot* pPlot) const
 		if (pPlot->isWater())
 */
 		// From Mongoose SDK
-		if (pPlot->isWater() && !canMoveAllTerrain() && !canEnterImpassablePlot(pPlot))	// canEnterImpassablePlot: added by this mod
+		if (pPlot->isWater() && !canMoveAllTerrain() && !canEnterImpassablePlot(pPlot))	// canEnterImpassablePlot: added by Trait Workshop
 		{
 			return true;
 		}
@@ -5837,7 +5837,7 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 
 	iTotalHeal = 0;
 
-	// bHeal of the traits (added by this mod): the barbarian lands and cities count as friendly
+	// bHeal of the traits (added by Trait Workshop): the barbarian lands and cities count as friendly
 	bool bFriendly = GET_TEAM(getTeam()).isFriendlyTerritory(pPlot->getTeam()) || (pPlot->getTeam() == BARBARIAN_TEAM && GET_TEAM(getTeam()).isBarbarianHeal());
 
 	if (pPlot->isCity(true, getTeam()))
@@ -5856,7 +5856,7 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 			{
 				iTotalHeal += (GC.getDefineINT("ENEMY_HEAL_RATE") + getExtraEnemyHeal());
 
-				// iHealChangeEnemy of the bonuses of the owner of the plot (added by this mod, FFH2)
+				// iHealChangeEnemy of the bonuses of the owner of the plot (added by Trait Workshop, FFH2)
 				if (pPlot->isOwned())
 				{
 					iTotalHeal += GET_PLAYER(pPlot->getOwnerINLINE()).getBonusHealChangeEnemy();
@@ -5870,7 +5870,7 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 		else
 		{
 			iTotalHeal += (GC.getDefineINT("FRIENDLY_HEAL_RATE") + getExtraFriendlyHeal());
-			iTotalHeal += GET_PLAYER(getOwnerINLINE()).getBonusHealChange();	// iHealChange of the bonuses (added by this mod, FFH2)
+			iTotalHeal += GET_PLAYER(getOwnerINLINE()).getBonusHealChange();	// iHealChange of the bonuses (added by Trait Workshop, FFH2)
 		}
 	}
 
@@ -5927,10 +5927,10 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 	iTotalHeal += iBestHeal;
 	// XXX
 
-	// iHealRateChange of the improvements of our team around (added by this mod)
+	// iHealRateChange of the improvements of our team around (added by Trait Workshop)
 	iTotalHeal += pPlot->getImprovementRangeValue(getTeam(), &CvImprovementInfo::getHealRateChange);
 
-	// FeatureHealChanges of the owner's traits (added by this mod)
+	// FeatureHealChanges of the owner's traits (added by Trait Workshop)
 	if (pPlot->getFeatureType() != NO_FEATURE)
 	{
 		iTotalHeal += GET_PLAYER(getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getFeatureHealChange, pPlot->getFeatureType());
@@ -6886,14 +6886,14 @@ bool CvUnit::canPillage(const CvPlot* pPlot) const
 			}
 		}
 
-		// LockedImprovements of the traits of the plot owner (added by this mod): not by the units of the owner. The others
+		// LockedImprovements of the traits of the plot owner (added by Trait Workshop): not by the units of the owner. The others
 		// pillage it as in BtS
 		if (pPlot->getOwnerINLINE() == getOwnerINLINE() && pPlot->getImprovementType() != NO_IMPROVEMENT && GET_PLAYER(getOwnerINLINE()).isLockedImprovement(pPlot->getImprovementType()))
 		{
 			return false;
 		}
 
-		// bNoPillageInBorders of the traits of the plot owner (added by this mod): not by the units of other teams
+		// bNoPillageInBorders of the traits of the plot owner (added by Trait Workshop): not by the units of other teams
 		if (pPlot->getTeam() != getTeam() && GET_PLAYER(pPlot->getOwnerINLINE()).isNoPillageInBorders())
 		{
 			return false;
@@ -6905,7 +6905,7 @@ bool CvUnit::canPillage(const CvPlot* pPlot) const
 		return false;
 	}
 
-	// A ship on a river (bRiverNavigation, added by this mod) does not pillage the land
+	// A ship on a river (bRiverNavigation, added by Trait Workshop) does not pillage the land
 	if (getDomainType() == DOMAIN_SEA && !pPlot->isWater())
 	{
 		return false;
@@ -6981,7 +6981,7 @@ bool CvUnit::pillage()
 
 			iPillageGold = (int)lPillageGold;
 
-			// iPillageGoldModifier of the traits of the owner (added by this mod)
+			// iPillageGoldModifier of the traits of the owner (added by Trait Workshop)
 			iPillageGold = (iPillageGold * std::max(0, 100 + GET_PLAYER(getOwnerINLINE()).getPillageGoldModifier())) / 100;
 
 			if (iPillageGold > 0)
@@ -7007,21 +7007,21 @@ bool CvUnit::pillage()
 		pPlot->setRouteType(NO_ROUTE, true); // XXX downgrade rail???
 	}
 
-	// bPillageNoMoveCost of the promotions (added by this mod): pillaging spends no moves (the unit still needs moves left to
+	// bPillageNoMoveCost of the promotions (added by Trait Workshop): pillaging spends no moves (the unit still needs moves left to
 	// start it, as in BtS)
 	if (!hasPromotionFlag(&CvPromotionInfo::isPillageNoMoveCost))
 	{
 		changeMoves(GC.getMOVE_DENOMINATOR());
 	}
 
-	// iPillageHealPercent of the promotions (added by this mod): each pillage heals this % of the maximum hit points
+	// iPillageHealPercent of the promotions (added by Trait Workshop): each pillage heals this % of the maximum hit points
 	int iPillageHeal = (sumPromotionValues(&CvPromotionInfo::getPillageHealPercent) * maxHitPoints()) / 100;
 	if (iPillageHeal > 0 && getDamage() > 0)
 	{
 		changeDamage(-std::min(iPillageHeal, getDamage()));
 	}
 
-	// iPillageExperience of the promotions (added by this mod): each pillage of an improvement (not of a route) outside the
+	// iPillageExperience of the promotions (added by Trait Workshop): each pillage of an improvement (not of a route) outside the
 	// territory of our team gives this experience. Not combat experience: no great general points, no Leadership
 	if (eTempImprovement != NO_IMPROVEMENT && pPlot->getTeam() != getTeam())
 	{
@@ -7049,7 +7049,7 @@ bool CvUnit::pillage()
 	{
 		CvEventReporter::getInstance().unitPillage(this, eTempImprovement, eTempRoute, getOwnerINLINE());
 
-		// PyOnPillage of the traits of the pillager and PyOnPillaged of the traits of the owner of the plot (added by this mod)
+		// PyOnPillage of the traits of the pillager and PyOnPillaged of the traits of the owner of the plot (added by Trait Workshop)
 		GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_PILLAGE, CvTraitHookArgs().addUnit(this).addInt(eTempImprovement).addInt(eTempRoute).addInt(pPlot->getOwnerINLINE()));
 		if (pPlot->getOwnerINLINE() != NO_PLAYER && pPlot->getOwnerINLINE() != getOwnerINLINE())
 		{
@@ -7829,7 +7829,7 @@ bool CvUnit::spread(ReligionTypes eReligion)
 		bool bSuccess;
 
 		iSpreadProb += (((GC.getNumReligionInfos() - pCity->getReligionCount()) * (100 - iSpreadProb)) / GC.getNumReligionInfos());
-		// iReligionSpreadChange of the traits of the owner (added by this mod): 100 never fails
+		// iReligionSpreadChange of the traits of the owner (added by Trait Workshop): 100 never fails
 		iSpreadProb += GET_PLAYER(getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getReligionSpreadChange);
 
 		if (GC.getGameINLINE().getSorenRandNum(100, "Unit Spread Religion") < iSpreadProb)
@@ -7994,7 +7994,7 @@ bool CvUnit::spreadCorporation(CorporationTypes eCorporation)
 		}
 
 		iSpreadProb += (((GC.getNumCorporationInfos() - pCity->getCorporationCount()) * (100 - iSpreadProb)) / GC.getNumCorporationInfos());
-		// iCorporationSpreadChange of the traits of the owner (added by this mod): 100 never fails
+		// iCorporationSpreadChange of the traits of the owner (added by Trait Workshop): 100 never fails
 		iSpreadProb += GET_PLAYER(getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getCorporationSpreadChange);
 
 		if (GC.getGameINLINE().getSorenRandNum(100, "Unit Spread Corporation") < iSpreadProb)
@@ -8055,7 +8055,7 @@ bool CvUnit::canJoin(const CvPlot* pPlot, SpecialistTypes eSpecialist) const
 		return false;
 	}
 
-	// bExclusiveSettle of the specialists (added by this mod): one of them in a city
+	// bExclusiveSettle of the specialists (added by Trait Workshop): one of them in a city
 	if (GC.getSpecialistInfo(eSpecialist).isExclusiveSettle() && pCity->hasSpecialistFlag(&CvSpecialistInfo::isExclusiveSettle))
 	{
 		return false;
@@ -8474,7 +8474,7 @@ bool CvUnit::greatWork()
 	{
 		pCity->setCultureUpdateTimer(0);
 
-		// iGreatWorkOccupationTurns of the unit type (added by this mod): 0 ends the revolt as in BtS, N > 0 shortens it by N turns
+		// iGreatWorkOccupationTurns of the unit type (added by Trait Workshop): 0 ends the revolt as in BtS, N > 0 shortens it by N turns
 		if (m_pUnitInfo->getGreatWorkOccupationTurns() > 0)
 		{
 			pCity->setOccupationTimer(std::max(0, pCity->getOccupationTimer() - m_pUnitInfo->getGreatWorkOccupationTurns()));
@@ -8868,7 +8868,7 @@ bool CvUnit::goldenAge()
 bool CvUnit::canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestVisible) const
 {
     FAssertMsg(eBuild < GC.getNumBuildInfos(), "Index out of bounds");
-	if (!hasBuild(eBuild))	// changed by this mod: Construction of the promotions
+	if (!hasBuild(eBuild))	// changed by Trait Workshop: Construction of the promotions
 	{
 		return false;
 	}
@@ -8887,7 +8887,7 @@ bool CvUnit::canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestVisible)
 }
 
 // Returns true if build finished...
-// pPlot (added by this mod): an adjacent plot for a build with bFromAdjacentPlot, NULL for the plot of the unit
+// pPlot (added by Trait Workshop): an adjacent plot for a build with bFromAdjacentPlot, NULL for the plot of the unit
 bool CvUnit::build(BuildTypes eBuild, CvPlot* pPlot)
 {
 	bool bFinished;
@@ -8906,7 +8906,7 @@ bool CvUnit::build(BuildTypes eBuild, CvPlot* pPlot)
 
 	// Note: notify entity must come before changeBuildProgress - because once the unit is done building,
 	// that function will notify the entity to stop building.
-	// (added by this mod) The exe asks getBuildType() for the animation, which reads the mission of the group. Without a
+	// (added by Trait Workshop) The exe asks getBuildType() for the animation, which reads the mission of the group. Without a
 	// build mission (AI_soldierFort) it would look up NO_BUILD and crash, so the entity is not notified then
 	if (getBuildType() != NO_BUILD)
 	{
@@ -8915,7 +8915,7 @@ bool CvUnit::build(BuildTypes eBuild, CvPlot* pPlot)
 
 	GET_PLAYER(getOwnerINLINE()).changeGold(-(GET_PLAYER(getOwnerINLINE()).getBuildCost(pPlot, eBuild)));
 
-	// bForcedLabor of the promotions (added by this mod)
+	// bForcedLabor of the promotions (added by Trait Workshop)
 	if (isForcedLabor())
 	{
 		bFinished = forcedLaborBuild(eBuild, pPlot);
@@ -8942,7 +8942,7 @@ bool CvUnit::build(BuildTypes eBuild, CvPlot* pPlot)
 }
 
 
-// bForcedLabor of the promotions (added by this mod): the build on pPlot finishes at once. This unit and the other units of
+// bForcedLabor of the promotions (added by Trait Workshop): the build on pPlot finishes at once. This unit and the other units of
 // the owner with bForcedLabor that work on the same build of pPlot (on pPlot, or next to it for a build with
 // bFromAdjacentPlot) stay immobile for the turns the build would still have taken at their combined work rate (this turn
 // counts as one), so they share the turns evenly and move again on the same turn as without forced labor
@@ -9111,7 +9111,7 @@ void CvUnit::promote(PromotionTypes ePromotion, int iLeaderUnitId)
 
 	if (IsSelected())
 	{
-		// The Sound tag may be left out (added by this mod)
+		// The Sound tag may be left out (added by Trait Workshop)
 		if (!CvString(GC.getPromotionInfo(ePromotion).getSound()).empty())
 		{
 			gDLL->getInterfaceIFace()->playGeneralSound(GC.getPromotionInfo(ePromotion).getSound());
@@ -9126,7 +9126,7 @@ void CvUnit::promote(PromotionTypes ePromotion, int iLeaderUnitId)
 
 	CvEventReporter::getInstance().unitPromoted(this, ePromotion);
 
-	// PyOnUnitPromoted of the traits of the owner (added by this mod): a promotion chosen by the player, not a free one
+	// PyOnUnitPromoted of the traits of the owner (added by Trait Workshop): a promotion chosen by the player, not a free one
 	GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_UNIT_PROMOTED, CvTraitHookArgs().addUnit(this).addInt(ePromotion));
 }
 
@@ -9395,7 +9395,7 @@ bool CvUnit::canUpgrade(UnitTypes eUnit, bool bTestVisible) const
 
 bool CvUnit::isReadyForUpgrade() const
 {
-	// bUpgradeWithoutMoves of the traits (added by this mod) lifts the need for moves left
+	// bUpgradeWithoutMoves of the traits (added by Trait Workshop) lifts the need for moves left
 	if (!canMove() && !GET_PLAYER(getOwnerINLINE()).isUpgradeWithoutMoves())
 	{
 		return false;
@@ -9652,7 +9652,7 @@ void CvUnit::upgrade(UnitTypes eUnit)
 
 	GET_PLAYER(getOwnerINLINE()).changeGold(-(upgradePrice(eUnit)));
 
-	s_bReplacingUnit = true;	// no PyOnCreated / PyOnDeath (added by this mod)
+	s_bReplacingUnit = true;	// no PyOnCreated / PyOnDeath (added by Trait Workshop)
 	pUpgradeUnit = GET_PLAYER(getOwnerINLINE()).initUnit(eUnit, getX_INLINE(), getY_INLINE(), AI_getUnitAIType());
 
 	FAssertMsg(pUpgradeUnit != NULL, "UpgradeUnit is not assigned a valid value");
@@ -9662,7 +9662,7 @@ void CvUnit::upgrade(UnitTypes eUnit)
 	pUpgradeUnit->convert(this);
 	s_bReplacingUnit = false;
 
-	// bUpgradeKeepMoves of the traits (added by this mod): convert() has copied the moves of the old unit
+	// bUpgradeKeepMoves of the traits (added by Trait Workshop): convert() has copied the moves of the old unit
 	if (!GET_PLAYER(getOwnerINLINE()).isUpgradeKeepMoves())
 	{
 		pUpgradeUnit->finishMoves();
@@ -9670,7 +9670,7 @@ void CvUnit::upgrade(UnitTypes eUnit)
 
 	if (pUpgradeUnit->getLeaderUnitType() == NO_UNIT)
 	{
-		// iMaxExperienceAfterUpgrade of the traits (added by this mod) replaces MAX_EXPERIENCE_AFTER_UPGRADE, -1 keeps all
+		// iMaxExperienceAfterUpgrade of the traits (added by Trait Workshop) replaces MAX_EXPERIENCE_AFTER_UPGRADE, -1 keeps all
 		int iMaxExperience = GET_PLAYER(getOwnerINLINE()).getMaxExperienceAfterUpgrade();
 		if (iMaxExperience >= 0 && pUpgradeUnit->getExperience() > iMaxExperience)
 		{
@@ -9770,14 +9770,14 @@ int CvUnit::baseMoves() const
 {
 	int iMoves = (m_pUnitInfo->getMoves() + getExtraMoves() + GET_TEAM(getTeam()).getExtraMoves(getDomainType()));
 
-	// iGoldenAgeLandMovesChange / iGoldenAgeSeaMovesChange of the traits of the owner (added by this mod). The moves used are
+	// iGoldenAgeLandMovesChange / iGoldenAgeSeaMovesChange of the traits of the owner (added by Trait Workshop). The moves used are
 	// counted, so this counts from the start of the golden age to its end, also in the middle of a turn
 	if (m_pUnitInfo->getMoves() > 0 && GET_PLAYER(getOwnerINLINE()).isGoldenAge())
 	{
 		iMoves += GET_PLAYER(getOwnerINLINE()).getGoldenAgeMovesChange(getDomainType());
 	}
 
-	// iLandMovesChange / iSeaMovesChange of the traits of the owner (added by this mod), never below one move
+	// iLandMovesChange / iSeaMovesChange of the traits of the owner (added by Trait Workshop), never below one move
 	if (m_pUnitInfo->getMoves() > 0)
 	{
 		int iTraitMoves = GET_PLAYER(getOwnerINLINE()).getTraitMovesChange(getDomainType());
@@ -9851,7 +9851,7 @@ bool CvUnit::canBuildRoute() const
 	{
 		if (GC.getBuildInfo((BuildTypes)iI).getRoute() != NO_ROUTE)
 		{
-			if (hasBuild((BuildTypes)iI))	// changed by this mod
+			if (hasBuild((BuildTypes)iI))	// changed by Trait Workshop
 			{
 				if (GET_TEAM(getTeam()).isHasTech((TechTypes)(GC.getBuildInfo((BuildTypes)iI).getTechPrereq())))
 				{
@@ -9932,7 +9932,7 @@ BuildTypes CvUnit::getBuildType() const
 }
 
 
-// Added by this mod: the plot of the build in the mission. iData2 of MISSION_BUILD is the plot picked for a build with
+// Added by Trait Workshop: the plot of the build in the mission. iData2 of MISSION_BUILD is the plot picked for a build with
 // bFromAdjacentPlot, -1 otherwise
 CvPlot* CvUnit::getBuildPlot() const
 {
@@ -9964,7 +9964,7 @@ int CvUnit::workRate(bool bMax) const
 		}
 	}
 
-	iRate = m_pUnitInfo->getWorkRate() + m_iConstructionWorkRate;	// Construction of the promotions (added by this mod)
+	iRate = m_pUnitInfo->getWorkRate() + m_iConstructionWorkRate;	// Construction of the promotions (added by Trait Workshop)
 
 	iRate *= std::max(0, (GET_PLAYER(getOwnerINLINE()).getWorkerSpeedModifier() + 100));
 	iRate /= 100;
@@ -9999,7 +9999,7 @@ bool CvUnit::isOnlyDefensive() const
 
 bool CvUnit::isNoCapture() const
 {
-	// bHiddenNationality of the promotions (added by this mod, as FFH2): no units or cities captured that would show who did it
+	// bHiddenNationality of the promotions (added by Trait Workshop, as FFH2): no units or cities captured that would show who did it
 	if (m_iHiddenNationalityCount > 0)
 	{
 		return true;
@@ -10009,38 +10009,38 @@ bool CvUnit::isNoCapture() const
 }
 
 
-// With bRivalTerritory of the promotions (added by this mod)
+// With bRivalTerritory of the promotions (added by Trait Workshop)
 bool CvUnit::isRivalTerritory() const
 {
 	return (m_pUnitInfo->isRivalTerritory() || m_iRivalTerritoryCount > 0);
 }
 
 
-// With bRiverNavigation of the promotions (added by this mod)
+// With bRiverNavigation of the promotions (added by Trait Workshop)
 bool CvUnit::isRiverNavigation() const
 {
 	return (m_iRiverNavigationCount > 0);
 }
 
-// With bRiverAttack of the promotions (added by this mod)
+// With bRiverAttack of the promotions (added by Trait Workshop)
 bool CvUnit::isRiverAttack() const
 {
 	return (m_iRiverAttackCount > 0);
 }
 
-// With bForcedLabor of the promotions (added by this mod)
+// With bForcedLabor of the promotions (added by Trait Workshop)
 bool CvUnit::isForcedLabor() const
 {
 	return (m_iForcedLaborCount > 0);
 }
 
-// With Construction of the promotions (added by this mod): a soldier that can build
+// With Construction of the promotions (added by Trait Workshop): a soldier that can build
 bool CvUnit::isConstruction() const
 {
 	return (m_iConstructionCount > 0);
 }
 
-// A build of the unit type, or of Construction of the promotions (added by this mod)
+// A build of the unit type, or of Construction of the promotions (added by Trait Workshop)
 bool CvUnit::hasBuild(BuildTypes eBuild) const
 {
 	int iI;
@@ -10064,7 +10064,7 @@ bool CvUnit::hasBuild(BuildTypes eBuild) const
 	return false;
 }
 
-// bInlandCanals of the traits of the owner (added by this mod): this ship may enter a fort (bActsAsCity) outside the territory
+// bInlandCanals of the traits of the owner (added by Trait Workshop): this ship may enter a fort (bActsAsCity) outside the territory
 // of our team, in no territory (CvPlot::isFriendlyCity is false there) or in that of another team, not a city, with no visible
 // enemy unit. CvUnit::canMoveInto checks the territory itself (open borders or war). CvSelectionGroup::isAmphibPlot uses it
 // too, so that a coastal fort is not taken for a landing plot
@@ -10089,7 +10089,7 @@ bool CvUnit::canEnterForeignCanalFort(const CvPlot* pPlot) const
 }
 
 
-// The ship can stay on this land plot by sailing up the river (bRiverNavigation, added by this mod): a plot by a river
+// The ship can stay on this land plot by sailing up the river (bRiverNavigation, added by Trait Workshop): a plot by a river
 // that is no city. Cities keep the rules of BtS (friendly cities only, canals). Which plot it may come from is checked by
 // CvPlot::isRiverPassage in the path finder
 bool CvUnit::canSailOnRiver(const CvPlot* pPlot) const
@@ -10103,7 +10103,7 @@ bool CvUnit::canSailOnRiver(const CvPlot* pPlot) const
 }
 
 
-// With bFreeEmbark of the promotions (added by this mod)
+// With bFreeEmbark of the promotions (added by Trait Workshop)
 bool CvUnit::isFreeEmbark() const
 {
 	return (m_iFreeEmbarkCount > 0);
@@ -10152,7 +10152,7 @@ bool CvUnit::isGoldenAge() const
 		return true;
 	}
 
-	// GoldenAgeUnitClasses of the traits of the owner (added by this mod)
+	// GoldenAgeUnitClasses of the traits of the owner (added by Trait Workshop)
 	return GET_PLAYER(getOwnerINLINE()).hasTraitFlag(&CvTraitInfo::isGoldenAgeUnitClass, (int)getUnitClassType());
 }
 
@@ -10231,7 +10231,7 @@ void CvUnit::setBaseCombatStr(int iCombat)
 
 int CvUnit::baseCombatStr() const
 {
-	// BonusAffinities (added by this mod, FFH2): only for units with a strength, which keep at least 1
+	// BonusAffinities (added by Trait Workshop, FFH2): only for units with a strength, which keep at least 1
 	if (m_iBaseCombat > 0 && !m_aiBonusAffinity.empty())
 	{
 		return std::max(1, m_iBaseCombat + getBonusAffinityStrength());
@@ -10391,7 +10391,7 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 					pCombatDetails->iBarbarianCombatModifierTB = iExtraModifier;
 				}
 			}
-			// bNoAIBonus of the traits (added by this mod): not against the animals
+			// bNoAIBonus of the traits (added by Trait Workshop): not against the animals
 			else if (isAnimal() || !GC.getGameINLINE().hasPlayerTraitFlag(&CvTraitInfo::isBarbarianNoAIBonus))
 			{
 				iExtraModifier = GC.getHandicapInfo(GET_PLAYER(pAttacker->getOwnerINLINE()).getAIHandicapType()).getAIBarbarianCombatModifier();
@@ -10414,7 +10414,7 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 					pCombatDetails->iBarbarianCombatModifierAB = iExtraModifier;
 				}
 			}
-			// bNoAIBonus of the traits (added by this mod): not against the animals
+			// bNoAIBonus of the traits (added by Trait Workshop): not against the animals
 			else if (pAttacker->isAnimal() || !GC.getGameINLINE().hasPlayerTraitFlag(&CvTraitInfo::isBarbarianNoAIBonus))
 			{
 				iExtraModifier = -GC.getHandicapInfo(GET_PLAYER(getOwnerINLINE()).getAIHandicapType()).getAIBarbarianCombatModifier();
@@ -10518,10 +10518,10 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 				pCombatDetails->iCityAttackModifier = iExtraModifier;
 			}
 
-			// iStateReligionCityAttack of the promotions of the attacker (added by this mod)
+			// iStateReligionCityAttack of the promotions of the attacker (added by Trait Workshop)
 			iTempModifier -= pAttacker->getStateReligionCityAttackModifier(pAttackedPlot->getPlotCity());
 
-			// iConqueredCityAttack of the promotions of the attacker (added by this mod)
+			// iConqueredCityAttack of the promotions of the attacker (added by Trait Workshop)
 			iTempModifier -= pAttacker->getConqueredCityAttackModifier(pAttackedPlot->getPlotCity());
 
 			if (pAttacker->isBarbarian())
@@ -10535,10 +10535,10 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 			}
 		}
 
-		// Encirclement of the promotions of the attacker: its units around the attacked plot (added by this mod)
+		// Encirclement of the promotions of the attacker: its units around the attacked plot (added by Trait Workshop)
 		iTempModifier -= pAttacker->getEncirclementPercent(pAttackedPlot, pAttacker->plot());
 
-		// AttackFromTerrains / AttackFromFeatures of the promotions of the attacker: the plot it attacks from (added by this mod)
+		// AttackFromTerrains / AttackFromFeatures of the promotions of the attacker: the plot it attacks from (added by Trait Workshop)
 		iTempModifier -= pAttacker->getAttackFromPlotPercent(pAttacker->plot());
 
 		if (pAttackedPlot->isHills())
@@ -10622,35 +10622,35 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 				pCombatDetails->iDomainModifierT = iExtraModifier;
 			}
 
-			// iOtherReligionCombatPercent of the promotions of both units (added by this mod)
+			// iOtherReligionCombatPercent of the promotions of both units (added by Trait Workshop)
 			iTempModifier += getOtherReligionCombatModifier(pAttacker->getOwnerINLINE());
 			iTempModifier -= pAttacker->getOtherReligionCombatModifier(getOwnerINLINE());
 
-			// iGoldenAgeAdvantageCombatPercent of the promotions of both units (added by this mod)
+			// iGoldenAgeAdvantageCombatPercent of the promotions of both units (added by Trait Workshop)
 			iTempModifier += getGoldenAgeAdvantageCombatModifier(pAttacker->getOwnerINLINE());
 			iTempModifier -= pAttacker->getGoldenAgeAdvantageCombatModifier(getOwnerINLINE());
 
-			// ConditionalCombat/iDefense of the promotions of this unit, the defender (added by this mod)
+			// ConditionalCombat/iDefense of the promotions of this unit, the defender (added by Trait Workshop)
 			iTempModifier += getDefenseCombatPercent();
 
-			// Encirclement of the promotions of this unit, the defender: its units around itself (added by this mod)
+			// Encirclement of the promotions of this unit, the defender: its units around itself (added by Trait Workshop)
 			iTempModifier += getEncirclementPercent(pAttackedPlot, pAttacker->plot());
 
-			// ConditionalCombat/iRevenge of the promotions of both units (added by this mod)
+			// ConditionalCombat/iRevenge of the promotions of both units (added by Trait Workshop)
 			iTempModifier += getRevengeCombatModifier(pAttacker->getOwnerINLINE());
 			iTempModifier -= pAttacker->getRevengeCombatModifier(getOwnerINLINE());
 
-			// iWarWearinessCombatPercent and iStrongerEnemyCombatPercent of the promotions of both units (added by this mod)
+			// iWarWearinessCombatPercent and iStrongerEnemyCombatPercent of the promotions of both units (added by Trait Workshop)
 			iTempModifier += getWarWearinessCombatModifier(pAttacker->getOwnerINLINE());
 			iTempModifier -= pAttacker->getWarWearinessCombatModifier(getOwnerINLINE());
 			iTempModifier += getStrongerEnemyCombatModifier(pAttacker->getOwnerINLINE());
 			iTempModifier -= pAttacker->getStrongerEnemyCombatModifier(getOwnerINLINE());
 
-			// iFormerMasterCombatPercent of the promotions of both units (added by this mod)
+			// iFormerMasterCombatPercent of the promotions of both units (added by Trait Workshop)
 			iTempModifier += getFormerMasterCombatModifier(pAttacker->getOwnerINLINE());
 			iTempModifier -= pAttacker->getFormerMasterCombatModifier(getOwnerINLINE());
 
-			// ConditionalCombat/TechGap of the promotions of both units (added by this mod)
+			// ConditionalCombat/TechGap of the promotions of both units (added by Trait Workshop)
 			iTempModifier += getTechGapCombatModifier(pAttacker->getOwnerINLINE());
 			iTempModifier -= pAttacker->getTechGapCombatModifier(getOwnerINLINE());
 
@@ -10752,7 +10752,7 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 
 int CvUnit::currCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDetails* pCombatDetails) const
 {
-	// bNoDamagePenalty of the promotions (added by this mod). currFirepower() follows from this, and the hit points still
+	// bNoDamagePenalty of the promotions (added by Trait Workshop). currFirepower() follows from this, and the hit points still
 	// decide how many hits the unit can take
 	if (isNoDamagePenalty())
 	{
@@ -11329,7 +11329,7 @@ static bool isImpassablePlotPassageMatch(const CvPromotionInfo& kPromotion, int 
 	return (kPromotion.getImpassablePlotPassageTerrain(iPassage) == pPlot->getTerrainType());
 }
 
-// ImpassablePlotPassages of the unit's promotions (added by this mod): the lowest damage percent of the promotions that let
+// ImpassablePlotPassages of the unit's promotions (added by Trait Workshop): the lowest damage percent of the promotions that let
 // it enter the impassable pPlot, -1 if none does. TERRAIN_PEAK stands for peak plots. Checked in the order of
 // CvPlot::isImpassable: the peak, the feature, the terrain.
 int CvUnit::getImpassablePlotPassageDamage(const CvPlot* pPlot) const
@@ -11338,13 +11338,13 @@ int CvUnit::getImpassablePlotPassageDamage(const CvPlot* pPlot) const
 	int iBestDamage = -1;
 	int iI, iJ;
 
-	// A passable improvement makes the plot safe: it needs no passage (added by this mod)
+	// A passable improvement makes the plot safe: it needs no passage (added by Trait Workshop)
 	if (!pPlot->isImpassable() || pPlot->isImprovementPassable())
 	{
 		return -1;
 	}
 
-	// PassableTerrainsInBorders / PassableFeaturesInBorders of the owner's traits (added by this mod): no damage in our territory
+	// PassableTerrainsInBorders / PassableFeaturesInBorders of the owner's traits (added by Trait Workshop): no damage in our territory
 	if (getDomainType() == DOMAIN_LAND && pPlot->getTeam() == getTeam() && GET_PLAYER(getOwnerINLINE()).isTraitPassableInBorders(pPlot))
 	{
 		return 0;
@@ -11371,7 +11371,7 @@ int CvUnit::getImpassablePlotPassageDamage(const CvPlot* pPlot) const
 	return iBestDamage;
 }
 
-// iExtraMoveCost of ImpassablePlotPassages (added by this mod): the lowest of the passages of the plot, 0 if there is none
+// iExtraMoveCost of ImpassablePlotPassages (added by Trait Workshop): the lowest of the passages of the plot, 0 if there is none
 int CvUnit::getImpassablePlotPassageMoveCost(const CvPlot* pPlot) const
 {
 	TerrainTypes ePeakTerrain;
@@ -11383,7 +11383,7 @@ int CvUnit::getImpassablePlotPassageMoveCost(const CvPlot* pPlot) const
 		return 0;
 	}
 
-	// PassableTerrainsInBorders / PassableFeaturesInBorders of the owner's traits (added by this mod)
+	// PassableTerrainsInBorders / PassableFeaturesInBorders of the owner's traits (added by Trait Workshop)
 	if (getDomainType() == DOMAIN_LAND && pPlot->getTeam() == getTeam() && GET_PLAYER(getOwnerINLINE()).isTraitPassableInBorders(pPlot))
 	{
 		return 0;
@@ -11410,7 +11410,7 @@ int CvUnit::getImpassablePlotPassageMoveCost(const CvPlot* pPlot) const
 	return std::max(0, iBestCost);
 }
 
-// bRemoveFeature of ImpassablePlotPassages (added by this mod): a passage of one of the promotions removes the feature. A
+// bRemoveFeature of ImpassablePlotPassages (added by Trait Workshop): a passage of one of the promotions removes the feature. A
 // feature on water is only removed by a ship: a land unit would stand on the water.
 bool CvUnit::isImpassablePlotPassageRemoveFeature(const CvPlot* pPlot) const
 {
@@ -11445,13 +11445,13 @@ bool CvUnit::isImpassablePlotPassageRemoveFeature(const CvPlot* pPlot) const
 	return false;
 }
 
-// iRiverCrossingDamagePercent of the promotions, the sum (added by this mod)
+// iRiverCrossingDamagePercent of the promotions, the sum (added by Trait Workshop)
 int CvUnit::getRiverCrossingDamagePercent() const
 {
 	return sumPromotionValues(&CvPromotionInfo::getRiverCrossingDamagePercent);
 }
 
-// FeatureSpreads (added by this mod): the plot can get the feature. Without bForce, as the features that grow by themselves
+// FeatureSpreads (added by Trait Workshop): the plot can get the feature. Without bForce, as the features that grow by themselves
 // (CvPlot::doFeature): no feature, no improvement, a bonus that allows it. With bForce, as the fallout of a nuke: land that
 // is not impassable and not a city, over any feature that is not nuke immune; a permanent improvement or a landmark keeps it
 static bool canSpreadFeatureToPlot(const CvPlot* pPlot, FeatureTypes eFeature, bool bForce)
@@ -11493,7 +11493,7 @@ static bool canSpreadFeatureToPlot(const CvPlot* pPlot, FeatureTypes eFeature, b
 	return (pPlot->getBonusType() == NO_BONUS || GC.getBonusInfo(pPlot->getBonusType()).isFeature(eFeature));
 }
 
-// FeatureSpreads of the promotions (added by this mod): at the end of the turn, each plot in range (iSpreadRange around the
+// FeatureSpreads of the promotions (added by Trait Workshop): at the end of the turn, each plot in range (iSpreadRange around the
 // unit, without its own plot with bNotOwnPlot) gets the feature with iSpreadChance %. bForce removes the improvement
 void CvUnit::doFeatureSpreads()
 {
@@ -11544,7 +11544,7 @@ void CvUnit::doFeatureSpreads()
 	}
 }
 
-// bHiddenNationality of the unit (BtS) or of its promotions (added by this mod, as FFH2). Cargo shows the nationality of its
+// bHiddenNationality of the unit (BtS) or of its promotions (added by Trait Workshop, as FFH2). Cargo shows the nationality of its
 // transport
 bool CvUnit::isHiddenNationality() const
 {
@@ -11556,7 +11556,7 @@ bool CvUnit::isHiddenNationality() const
 	return (m_pUnitInfo->isHiddenNationality() || m_iHiddenNationalityCount > 0);
 }
 
-// A promotion of the unit says yes (added by this mod)
+// A promotion of the unit says yes (added by Trait Workshop)
 bool CvUnit::hasPromotionFlag(bool (CvPromotionInfo::*pGetter)() const) const
 {
 	int iI;
@@ -11572,7 +11572,7 @@ bool CvUnit::hasPromotionFlag(bool (CvPromotionInfo::*pGetter)() const) const
 	return false;
 }
 
-// The promotions of the unit that say yes (added by this mod)
+// The promotions of the unit that say yes (added by Trait Workshop)
 int CvUnit::countPromotions(bool (CvPromotionInfo::*pGetter)() const) const
 {
 	int iCount = 0;
@@ -11589,7 +11589,7 @@ int CvUnit::countPromotions(bool (CvPromotionInfo::*pGetter)() const) const
 	return iCount;
 }
 
-// The sum of a value of the promotions of the unit (added by this mod)
+// The sum of a value of the promotions of the unit (added by Trait Workshop)
 int CvUnit::sumPromotionValues(int (CvPromotionInfo::*pGetter)() const) const
 {
 	int iSum = 0;
@@ -11606,7 +11606,7 @@ int CvUnit::sumPromotionValues(int (CvPromotionInfo::*pGetter)() const) const
 	return iSum;
 }
 
-// The values of the promotions that setHasPromotion keeps up to date but the saves do not hold (added by this mod): after
+// The values of the promotions that setHasPromotion keeps up to date but the saves do not hold (added by Trait Workshop): after
 // loading
 void CvUnit::updatePromotionCounts()
 {
@@ -11662,7 +11662,7 @@ void CvUnit::updatePromotionCounts()
 	}
 }
 
-// BonusAffinities of the unit type and its promotions (added by this mod, FFH2)
+// BonusAffinities of the unit type and its promotions (added by Trait Workshop, FFH2)
 int CvUnit::getBonusAffinity(BonusTypes eBonus) const
 {
 	return ((eBonus > -1) && (eBonus < (int)m_aiBonusAffinity.size())) ? m_aiBonusAffinity[eBonus] : 0;
@@ -11681,7 +11681,7 @@ void CvUnit::changeBonusAffinity(BonusTypes eBonus, int iChange)
 }
 
 // The strength from BonusAffinities: for each bonus, the affinity times the copies the owner has (in the trade network of the
-// capital, CvPlayer::getNumAvailableBonuses). Worked out each time, so it follows the bonuses at once (added by this mod)
+// capital, CvPlayer::getNumAvailableBonuses). Worked out each time, so it follows the bonuses at once (added by Trait Workshop)
 int CvUnit::getBonusAffinityStrength() const
 {
 	int iStrength = 0;
@@ -11703,7 +11703,7 @@ int CvUnit::getBonusAffinityStrength() const
 	return iStrength;
 }
 
-// BuildingCombatPercents of the promotions (added by this mod): for each promotion, the % of each item times the buildings
+// BuildingCombatPercents of the promotions (added by Trait Workshop): for each promotion, the % of each item times the buildings
 // of the owner (CvPlayer::getNumActiveBuildingsForCombat), capped by iBuildingCombatMaxPercent of the promotion; added up
 // over the promotions. Worked out each time, so it follows the buildings at once
 int CvUnit::getBuildingCombatPercent() const
@@ -11751,7 +11751,7 @@ int CvUnit::getBuildingCombatPercent() const
 	return iPercent;
 }
 
-// BonusCombatPercents of the promotions (added by this mod): for each promotion, the % of each bonus times the copies the
+// BonusCombatPercents of the promotions (added by Trait Workshop): for each promotion, the % of each bonus times the copies the
 // owner has (in the trade network of the capital, CvPlayer::getNumAvailableBonuses: imports count), capped by
 // iBonusCombatMaxPercent of the promotion (0: no cap); added up over the promotions. Worked out each time, so it follows the
 // bonuses at once
@@ -11800,7 +11800,7 @@ int CvUnit::getBonusCombatPercent() const
 	return iPercent;
 }
 
-// AttackFromTerrains / AttackFromFeatures of the promotions (added by this mod): the attack % of this unit attacking from
+// AttackFromTerrains / AttackFromFeatures of the promotions (added by Trait Workshop): the attack % of this unit attacking from
 // pPlot. A peak counts as TERRAIN_PEAK (not its terrain), hills count as their terrain and TERRAIN_HILL, and the feature
 // adds its own %
 int CvUnit::getAttackFromPlotPercent(const CvPlot* pPlot) const
@@ -11853,7 +11853,7 @@ int CvUnit::getAttackFromPlotPercent(const CvPlot* pPlot) const
 	return iPercent;
 }
 
-// iWarWearinessCombatPercent of the promotions (added by this mod): combat % against the units of ePlayer, the percent of
+// iWarWearinessCombatPercent of the promotions (added by Trait Workshop): combat % against the units of ePlayer, the percent of
 // unhappiness the war weariness against it would cause (CvPlayer::getWarWearinessAngerPercentAgainst) times the % of the
 // promotions, capped by their iWarWearinessCombatMaxPercent (0: no cap). The values are added up over the promotions
 int CvUnit::getWarWearinessCombatModifier(PlayerTypes ePlayer) const
@@ -11874,7 +11874,7 @@ int CvUnit::getWarWearinessCombatModifier(PlayerTypes ePlayer) const
 	return iModifier;
 }
 
-// iStrongerEnemyCombatPercent of the promotions (added by this mod): combat % against the units of ePlayer when ePlayer has
+// iStrongerEnemyCombatPercent of the promotions (added by Trait Workshop): combat % against the units of ePlayer when ePlayer has
 // more power than the owner (CvPlayer::getPower, the military power of the info screens). Not the barbarians
 int CvUnit::getStrongerEnemyCombatModifier(PlayerTypes ePlayer) const
 {
@@ -11891,7 +11891,7 @@ int CvUnit::getStrongerEnemyCombatModifier(PlayerTypes ePlayer) const
 	return (GET_PLAYER(ePlayer).getPower() > GET_PLAYER(getOwnerINLINE()).getPower()) ? m_iStrongerEnemyCombatPercent : 0;
 }
 
-// iFormerMasterCombatPercent of the promotions (added by this mod): combat % against the units of ePlayer when its team is or
+// iFormerMasterCombatPercent of the promotions (added by Trait Workshop): combat % against the units of ePlayer when its team is or
 // was the master of the team of the owner (CvTeam::isMasterOrFormerMaster)
 int CvUnit::getFormerMasterCombatModifier(PlayerTypes ePlayer) const
 {
@@ -11903,7 +11903,7 @@ int CvUnit::getFormerMasterCombatModifier(PlayerTypes ePlayer) const
 	return GET_TEAM(getTeam()).isMasterOrFormerMaster(GET_PLAYER(ePlayer).getTeam()) ? m_iFormerMasterCombatPercent : 0;
 }
 
-// ConditionalCombat/iRevenge of the promotions (added by this mod): combat % against the units of ePlayer when ePlayer has
+// ConditionalCombat/iRevenge of the promotions (added by Trait Workshop): combat % against the units of ePlayer when ePlayer has
 // ever conquered a city of the owner (CvPlayer::isCityConqueredBy, recorded by acquireCity)
 int CvUnit::getRevengeCombatModifier(PlayerTypes ePlayer) const
 {
@@ -11915,7 +11915,7 @@ int CvUnit::getRevengeCombatModifier(PlayerTypes ePlayer) const
 	return GET_PLAYER(getOwnerINLINE()).isCityConqueredBy(ePlayer) ? m_iRevengeCombatPercent : 0;
 }
 
-// ConditionalCombat/TechGap of the promotions (added by this mod): combat % against the units of ePlayer when its team knows
+// ConditionalCombat/TechGap of the promotions (added by Trait Workshop): combat % against the units of ePlayer when its team knows
 // more technologies than the team of the owner. The technologies are counted twice: iPerTech is the % for each technology of
 // the difference of their numbers; iPerTechCost is the % for each average technology of the difference of their research costs
 // (the base costs of the XML, not CvTeam::getResearchCost, which changes with the handicap, the cities and the game speed). The
@@ -12004,13 +12004,13 @@ int CvUnit::getTechGapCombatModifier(PlayerTypes ePlayer) const
 	return iPercent;
 }
 
-// ConditionalCombat/iDefense of the promotions (added by this mod): combat % when this unit defends (CvUnit::maxCombatStr)
+// ConditionalCombat/iDefense of the promotions (added by Trait Workshop): combat % when this unit defends (CvUnit::maxCombatStr)
 int CvUnit::getDefenseCombatPercent() const
 {
 	return m_iDefenseCombatPercent;
 }
 
-// AttitudeCombatPercents of the promotions (added by this mod): for each promotion, the % of each attitude times the AI
+// AttitudeCombatPercents of the promotions (added by Trait Workshop): for each promotion, the % of each attitude times the AI
 // players with that attitude toward the owner (CvPlayer::getAttitudeCombatCount, counted at the start of the turn of the
 // owner and when a war is declared or peace is made), capped by iMaxPercent of the promotion; added up over the promotions
 int CvUnit::getAttitudeCombatPercent() const
@@ -12056,7 +12056,7 @@ int CvUnit::getAttitudeCombatPercent() const
 	return iPercent;
 }
 
-// ConditionalCombat/iAnarchy of the promotions (added by this mod): while the owner is in anarchy, so the existing units
+// ConditionalCombat/iAnarchy of the promotions (added by Trait Workshop): while the owner is in anarchy, so the existing units
 // change at once
 int CvUnit::getAnarchyCombatModifier() const
 {
@@ -12068,7 +12068,7 @@ int CvUnit::getAnarchyCombatModifier() const
 	return m_iAnarchyCombatPercent;
 }
 
-// ConditionalCombat/iGoldenAge of the promotions (added by this mod): while the owner is in a golden age
+// ConditionalCombat/iGoldenAge of the promotions (added by Trait Workshop): while the owner is in a golden age
 int CvUnit::getGoldenAgeCombatModifier() const
 {
 	if (m_iGoldenAgeCombatPercent == 0 || getOwnerINLINE() == NO_PLAYER || !GET_PLAYER(getOwnerINLINE()).isGoldenAge())
@@ -12079,7 +12079,7 @@ int CvUnit::getGoldenAgeCombatModifier() const
 	return m_iGoldenAgeCombatPercent;
 }
 
-// AttitudeCombatPercents of the promotions (added by this mod): the % of eAttitude of all the promotions times the AI players
+// AttitudeCombatPercents of the promotions (added by Trait Workshop): the % of eAttitude of all the promotions times the AI players
 // with the attitude, before the caps (for the combat odds)
 int CvUnit::getAttitudeCombatPercentOf(AttitudeTypes eAttitude) const
 {
@@ -12102,7 +12102,7 @@ int CvUnit::getAttitudeCombatPercentOf(AttitudeTypes eAttitude) const
 	return iPercent * GET_PLAYER(getOwnerINLINE()).getAttitudeCombatCount(eAttitude);
 }
 
-// Encirclement of the promotions (added by this mod): around pCenter, the units of the team of this unit that can fight,
+// Encirclement of the promotions (added by Trait Workshop): around pCenter, the units of the team of this unit that can fight,
 // are of the same domain and are not cargo, on each of the 8 plots but pFront (the plot of the enemy unit). The 3 plots on
 // the far side from pFront are the rear, the other 4 the sides. Each unit gives iSidePercent or iRearPercent (added up
 // over the promotions), counting up to iMaxUnitsPerPlot units on each plot (the largest over the promotions; -1: no
@@ -12225,13 +12225,13 @@ int CvUnit::getEncirclementPercent(const CvPlot* pCenter, const CvPlot* pFront, 
 	return (iSide + iRear);
 }
 
-// bChooseGoody of the promotions (added by this mod)
+// bChooseGoody of the promotions (added by Trait Workshop)
 bool CvUnit::isChooseGoody() const
 {
 	return hasPromotionFlag(&CvPromotionInfo::isChooseGoody);
 }
 
-// bNoDamagePenalty of the promotions (added by this mod). Not for aircraft: their strength is airCurrCombatStr()
+// bNoDamagePenalty of the promotions (added by Trait Workshop). Not for aircraft: their strength is airCurrCombatStr()
 bool CvUnit::isNoDamagePenalty() const
 {
 	return (m_iNoDamagePenaltyCount > 0 && getDomainType() != DOMAIN_AIR);
@@ -12242,14 +12242,14 @@ bool CvUnit::canEnterImpassablePlot(const CvPlot* pPlot, bool bTunnel) const
 {
 	int iI;
 
-	// Through a tunnel (added by this mod)
+	// Through a tunnel (added by Trait Workshop)
 	if (bTunnel && canUseTunnel(pPlot))
 	{
 		return true;
 	}
 
 	// bMakesPassable of the improvement, on impassable and water plots, and the workers that can build it there and could not
-	// get there otherwise (added by this mod). On water only from land or the plot they are on, or a worker of a civilization
+	// get there otherwise (added by Trait Workshop). On water only from land or the plot they are on, or a worker of a civilization
 	// with polders would walk across the sea of its borders. Not canBuild(): it asks this function for the domain
 	if (getDomainType() == DOMAIN_LAND && (pPlot->isImpassable() || pPlot->isWater()))
 	{
@@ -12262,7 +12262,7 @@ bool CvUnit::canEnterImpassablePlot(const CvPlot* pPlot, bool bTunnel) const
 		{
 			for (iI = 0; iI < GC.getNumBuildInfos(); iI++)
 			{
-				// bTunnel too (added by this mod): the entrance is built on the peak. Human units build the ones with
+				// bTunnel too (added by Trait Workshop): the entrance is built on the peak. Human units build the ones with
 				// bFromAdjacentPlot from the plot next to it
 				if (hasBuild((BuildTypes)iI) && GC.getBuildInfo((BuildTypes)iI).getImprovement() != NO_IMPROVEMENT && (GC.getImprovementInfo((ImprovementTypes)GC.getBuildInfo((BuildTypes)iI).getImprovement()).isMakesPassable() || GC.getImprovementInfo((ImprovementTypes)GC.getBuildInfo((BuildTypes)iI).getImprovement()).isTunnel()) &&
 					!(isHuman() && GC.getBuildInfo((BuildTypes)iI).isFromAdjacentPlot()))
@@ -12279,7 +12279,7 @@ bool CvUnit::canEnterImpassablePlot(const CvPlot* pPlot, bool bTunnel) const
 	return (getImpassablePlotPassageDamage(pPlot) >= 0);
 }
 
-// A tunnel (bTunnel of the improvements, added by this mod): a land unit goes through the peaks of a range with two entrances
+// A tunnel (bTunnel of the improvements, added by Trait Workshop): a land unit goes through the peaks of a range with two entrances
 // or more, as on a road: not in the territory of an enemy at war, unless it can use enemy roads (CvPlot::getUnitRouteType)
 bool CvUnit::canUseTunnel(const CvPlot* pPlot) const
 {
@@ -12291,14 +12291,14 @@ bool CvUnit::canUseTunnel(const CvPlot* pPlot) const
 	return (!isEnemy(pPlot->getTeam(), pPlot) || isEnemyRoute());
 }
 
-// A plot that the unit can enter only through the tunnel (added by this mod): it cannot stop there (pathDestValid) and goes in
+// A plot that the unit can enter only through the tunnel (added by Trait Workshop): it cannot stop there (pathDestValid) and goes in
 // and out of the range only at an entrance (pathValid)
 bool CvUnit::isTunnelOnlyPlot(const CvPlot* pPlot) const
 {
 	return (pPlot->isImpassable() && canUseTunnel(pPlot) && !canMoveImpassable() && !canEnterImpassablePlot(pPlot, false));
 }
 
-// Shipwreck (added by this mod): the promotion of the unit with the longest Shipwreck/iRange (the first one on a tie), whose
+// Shipwreck (added by Trait Workshop): the promotion of the unit with the longest Shipwreck/iRange (the first one on a tie), whose
 // values all count; NO_PROMOTION if none has one
 PromotionTypes CvUnit::getShipwreckPromotion() const
 {
@@ -12318,7 +12318,7 @@ PromotionTypes CvUnit::getShipwreckPromotion() const
 	return eBest;
 }
 
-// Shipwreck (added by this mod): whether this unit, the cargo of a lost ship, may wash ashore on pPlot. Land units: a land plot
+// Shipwreck (added by Trait Workshop): whether this unit, the cargo of a lost ship, may wash ashore on pPlot. Land units: a land plot
 // they could move into (not one passable only through a tunnel). Air units: a city or fort where they could be based, as when
 // they rebase. Never an enemy city or a plot with a visible enemy unit. The plot of the ship counts: on a river or in a city
 // it is land, and canMoveInto says no for the plot of the unit
@@ -12358,7 +12358,7 @@ bool CvUnit::canShipwreckInto(const CvPlot* pPlot) const
 	return false;
 }
 
-// Shipwreck (added by this mod): moves pCargo, carried by this ship that is being lost, to the nearest plot within the range of
+// Shipwreck (added by Trait Workshop): moves pCargo, carried by this ship that is being lost, to the nearest plot within the range of
 // eShipwreck where it may wash ashore (canShipwreckInto): the fewest steps first, then a plot outside the territories at war
 // with it, then the order of the loop (no random numbers). The ship's own plot is nearest. It keeps iHealthPercent of its
 // hit points (at least 1) and cannot move this turn. False if there is no such plot: then it dies with the ship.
@@ -13122,7 +13122,7 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 				pLoopUnit = ::getUnit(pUnitNode->m_data);
 				pUnitNode = oldUnits.next(pUnitNode);
 
-				// Not a unit that has left the plot in the meantime (added by this mod): the cargo of a ship that jumped away
+				// Not a unit that has left the plot in the meantime (added by Trait Workshop): the cargo of a ship that jumped away
 				// or was lost (Shipwreck) above. BtS captured it where it had gone
 				if (pLoopUnit != NULL && pLoopUnit->atPlot(pNewPlot))
 				{
@@ -13278,7 +13278,7 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 					GET_PLAYER(eNewOwner).acquireCity(pNewCity, true, false, true); // will delete the pointer
 					pNewCity = NULL;
 
-					// bConquestHeal of the traits of the owner of this unit (added by this mod): all the units of the owner are
+					// bConquestHeal of the traits of the owner of this unit (added by Trait Workshop): all the units of the owner are
 					// healed
 					if (GET_PLAYER(getOwnerINLINE()).isConquestHeal())
 					{
@@ -13462,7 +13462,7 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 	FAssert(pOldPlot != pNewPlot);
 	GET_PLAYER(getOwnerINLINE()).updateGroupCycle(this);
 
-	// StackPromotions of the owner's traits (added by this mod)
+	// StackPromotions of the owner's traits (added by Trait Workshop)
 	GET_PLAYER(getOwnerINLINE()).updateStackPromotions(pOldPlot);
 	GET_PLAYER(getOwnerINLINE()).updateStackPromotions(pNewPlot);
 
@@ -13719,7 +13719,7 @@ void CvUnit::changeExperience(int iChange, int iMax, bool bFromCombat, bool bInB
 		CvPlayer& kPlayer = GET_PLAYER(getOwnerINLINE());
 
 		int iCombatExperienceMod = 100 + kPlayer.getGreatGeneralRateModifier();
-		iCombatExperienceMod += kPlayer.getCityRadiusGreatGeneralRateModifier(plot());	// specialists (added by this mod)
+		iCombatExperienceMod += kPlayer.getCityRadiusGreatGeneralRateModifier(plot());	// specialists (added by Trait Workshop)
 
 		if (bInBorders)
 		{
@@ -13728,7 +13728,7 @@ void CvUnit::changeExperience(int iChange, int iMax, bool bFromCombat, bool bInB
 		}
 		else
 		{
-			// iExpOutsideBordersChange of the traits (added by this mod): the combat plot is not ours. Only the unit, not the
+			// iExpOutsideBordersChange of the traits (added by Trait Workshop): the combat plot is not ours. Only the unit, not the
 			// great general points
 			iUnitExperience += kPlayer.getExpOutsideBordersChange();
 		}
@@ -14187,7 +14187,7 @@ void CvUnit::changeAdjacentTileHeal(int iChange)
 	FAssert(getAdjacentTileHeal() >= 0);
 }
 
-// iGoldenAgeAdvantageCombatPercent of the promotions (added by this mod): against the units of ePlayer, when the owner of this
+// iGoldenAgeAdvantageCombatPercent of the promotions (added by Trait Workshop): against the units of ePlayer, when the owner of this
 // unit is in a golden age and ePlayer is not (barbarians are never in one)
 int CvUnit::getGoldenAgeAdvantageCombatModifier(PlayerTypes ePlayer) const
 {
@@ -14199,7 +14199,7 @@ int CvUnit::getGoldenAgeAdvantageCombatModifier(PlayerTypes ePlayer) const
 	return sumPromotionValues(&CvPromotionInfo::getGoldenAgeAdvantageCombatPercent);
 }
 
-// iOtherReligionCombatPercent of the promotions (added by this mod): against the units of ePlayer, when the owner of this
+// iOtherReligionCombatPercent of the promotions (added by Trait Workshop): against the units of ePlayer, when the owner of this
 // unit has a state religion and ePlayer does not have the same one (no state religion is another one: barbarians too)
 int CvUnit::getOtherReligionCombatModifier(PlayerTypes ePlayer) const
 {
@@ -14219,7 +14219,7 @@ int CvUnit::getOtherReligionCombatModifier(PlayerTypes ePlayer) const
 	return m_iOtherReligionCombatPercent;
 }
 
-// iStateReligionCityAttack of the promotions (added by this mod): attacking a city that has the state religion of the owner
+// iStateReligionCityAttack of the promotions (added by Trait Workshop): attacking a city that has the state religion of the owner
 int CvUnit::getStateReligionCityAttackModifier(const CvCity* pCity) const
 {
 	ReligionTypes eReligion;
@@ -14238,7 +14238,7 @@ int CvUnit::getStateReligionCityAttackModifier(const CvCity* pCity) const
 	return m_iStateReligionCityAttack;
 }
 
-// ConditionalCombat/iConqueredCityAttack of the promotions (added by this mod): attacking a city whose owner is not its
+// ConditionalCombat/iConqueredCityAttack of the promotions (added by Trait Workshop): attacking a city whose owner is not its
 // original owner (a city someone took from its founder), also when the attacker is the original owner
 int CvUnit::getConqueredCityAttackModifier(const CvCity* pCity) const
 {
@@ -14250,8 +14250,8 @@ int CvUnit::getConqueredCityAttackModifier(const CvCity* pCity) const
 	return m_iConqueredCityAttack;
 }
 
-// With iCombatPercentInBorders of the promotions on the plots of the owner (added by this mod, as FFH2), and
-// iCombatPercentOverseas in another region than the capital of the owner (added by this mod). The plot of the unit, as an
+// With iCombatPercentInBorders of the promotions on the plots of the owner (added by Trait Workshop, as FFH2), and
+// iCombatPercentOverseas in another region than the capital of the owner (added by Trait Workshop). The plot of the unit, as an
 // attacker too
 int CvUnit::getExtraCombatPercent() const
 {
@@ -14267,17 +14267,17 @@ int CvUnit::getExtraCombatPercent() const
 		iPercent += m_iCombatPercentOverseas;
 	}
 
-	// BuildingCombatPercents of the promotions (added by this mod)
+	// BuildingCombatPercents of the promotions (added by Trait Workshop)
 	iPercent += getBuildingCombatPercent();
 
-	// BonusCombatPercents of the promotions (added by this mod)
+	// BonusCombatPercents of the promotions (added by Trait Workshop)
 	iPercent += getBonusCombatPercent();
 
-	// ConditionalCombat/iAnarchy and iGoldenAge of the promotions (added by this mod)
+	// ConditionalCombat/iAnarchy and iGoldenAge of the promotions (added by Trait Workshop)
 	iPercent += getAnarchyCombatModifier();
 	iPercent += getGoldenAgeCombatModifier();
 
-	// AttitudeCombatPercents of the promotions (added by this mod)
+	// AttitudeCombatPercents of the promotions (added by Trait Workshop)
 	iPercent += getAttitudeCombatPercent();
 
 	return iPercent;
@@ -14700,7 +14700,7 @@ PlayerTypes CvUnit::getVisualOwner(TeamTypes eForTeam) const
 
 	if (getTeam() != eForTeam && eForTeam != BARBARIAN_TEAM)
 	{
-		if (isHiddenNationality())	// also of the promotions (changed by this mod)
+		if (isHiddenNationality())	// also of the promotions (changed by Trait Workshop)
 		{
 			if (!plot()->isCity(true, getTeam()))
 			{
@@ -14892,7 +14892,7 @@ void CvUnit::setTransportUnit(CvUnit* pTransportUnit)
 				getGroup()->setActivityType(ACTIVITY_SLEEP);
 			}
 
-			// bFreeEmbark of the promotions (added by this mod): boarding keeps the moves (BtS ends them here, whatever
+			// bFreeEmbark of the promotions (added by Trait Workshop): boarding keeps the moves (BtS ends them here, whatever
 			// CvPlot::movementCost says)
 			if (GC.getGameINLINE().isFinalInitialized() && !isFreeEmbark())
 			{
@@ -15212,7 +15212,7 @@ bool CvUnit::isPromotionValid(PromotionTypes ePromotion) const
 
 	CvPromotionInfo& promotionInfo = GC.getPromotionInfo(ePromotion);
 
-	// The caps only stop promotions that raise the value (changed by this mod). Units can go over a cap with
+	// The caps only stop promotions that raise the value (changed by Trait Workshop). Units can go over a cap with
 	// promotions they did not choose (trait promotion sets, PromotionVictory, PromotionCombatApply), and then
 	// these checks blocked every promotion, including the great general's.
 	if (promotionInfo.getWithdrawalChange() > 0 && promotionInfo.getWithdrawalChange() + m_pUnitInfo->getWithdrawalProbability() + getExtraWithdrawal() > GC.getDefineINT("MAX_WITHDRAWAL_PROBABILITY"))
@@ -15324,13 +15324,13 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 		m_iGoldenAgeCombatPercent += GC.getPromotionInfo(eIndex).getGoldenAgeCombatPercent() * iChange;
 		m_iNoDamagePenaltyCount += (GC.getPromotionInfo(eIndex).isNoDamagePenalty() ? iChange : 0);
 
-		// BonusAffinities (added by this mod)
+		// BonusAffinities (added by Trait Workshop)
 		for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
 		{
 			changeBonusAffinity((BonusTypes)iI, GC.getPromotionInfo(eIndex).getBonusAffinity(iI) * iChange);
 		}
 
-		// bHiddenNationality (added by this mod, as FFH2). A unit that shows or hides its nationality stops blockading first (the
+		// bHiddenNationality (added by Trait Workshop, as FFH2). A unit that shows or hides its nationality stops blockading first (the
 		// blockade counts its enemies) and leaves its group (the units of a group all hide it or all show it)
 		if (GC.getPromotionInfo(eIndex).isHiddenNationality())
 		{
@@ -15558,7 +15558,7 @@ void CvUnit::read(FDataStreamBase* pStream)
 
 	pStream->Read(GC.getNumPromotionInfos(), m_pabHasPromotion);
 
-	// Not saved: the values of the promotions that setHasPromotion keeps (added by this mod)
+	// Not saved: the values of the promotions that setHasPromotion keeps (added by Trait Workshop)
 	updatePromotionCounts();
 
 	pStream->Read(GC.getNumTerrainInfos(), m_paiTerrainDoubleMoveCount);
@@ -15573,7 +15573,7 @@ void CvUnit::read(FDataStreamBase* pStream)
 
 void CvUnit::write(FDataStreamBase* pStream)
 {
-	uint uiFlag=4;	// 3: m_bHasCasted, 4: m_iDuration and m_iDelayedSpell (added by this mod)
+	uint uiFlag=4;	// 3: m_bHasCasted, 4: m_iDuration and m_iDelayedSpell (added by Trait Workshop)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iID);
@@ -16785,7 +16785,7 @@ int CvUnit::getRenderPriority(UnitSubEntityTypes eUnitSubEntity, int iMeshGroupT
 
 bool CvUnit::isAlwaysHostile(const CvPlot* pPlot) const
 {
-	// A unit that hides its nationality is always hostile (added by this mod, as FFH2)
+	// A unit that hides its nationality is always hostile (added by Trait Workshop, as FFH2)
 	if (!m_pUnitInfo->isAlwaysHostile() && !isHiddenNationality())
 	{
 		return false;

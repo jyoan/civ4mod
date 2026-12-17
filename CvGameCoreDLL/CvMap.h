@@ -203,9 +203,9 @@ public:
 		return m_bWrapX || m_bWrapY;
 	}
 #endif
-	void updateTraitWrap();	// MapWrap of the traits (added by this mod): the edges follow the traits of the living players
-	void setWrap(bool bNewWrapX, bool bNewWrapY);	// added by this mod: connects or disconnects the edges during the game
-	bool setIceMelted(bool bNewValue, std::vector<int>& aiFrozenPlots);	// MapWrap/bMeltIce of the traits (added by this mod): melts the ice or brings it back
+	void updateTraitWrap();	// MapWrap of the traits (added by Trait Workshop): the edges follow the traits of the living players
+	void setWrap(bool bNewWrapX, bool bNewWrapY);	// added by Trait Workshop: connects or disconnects the edges during the game
+	bool setIceMelted(bool bNewValue, std::vector<int>& aiFrozenPlots);	// MapWrap/bMeltIce of the traits (added by Trait Workshop): melts the ice or brings it back
 	DllExport WorldSizeTypes getWorldSize();															// Exposed to Python
 	DllExport ClimateTypes getClimate();																	// Exposed to Python
 	DllExport SeaLevelTypes getSeaLevel();																// Exposed to Python
@@ -261,13 +261,13 @@ public:
 
 	void recalculateAreas();																		// Exposed to Python
 
-	// Regions (added by this mod): land joined by shallow water, bounded by deep water. See calculateRegions
+	// Regions (added by Trait Workshop): land joined by shallow water, bounded by deep water. See calculateRegions
 	void calculateRegions();
 	int getNumRegions() const;																		// Exposed to Python
 	int getPlotRegion(int iPlotIndex) const;
 	bool isRegionNewWorld(int iRegion) const;														// Exposed to Python
 
-	// Mountain ranges for the tunnels (bTunnel of the improvements, added by this mod). See calculatePeakRanges
+	// Mountain ranges for the tunnels (bTunnel of the improvements, added by Trait Workshop). See calculatePeakRanges
 	int getPlotPeakRange(int iPlotIndex) const;
 	int getPeakRangeTunnels(int iRange) const;
 	void setPeakRangesDirty();
@@ -301,22 +301,22 @@ protected:
 
 	FFreeListTrashArray<CvArea> m_areas;
 
-	// Regions (added by this mod). At the end of the class, so the members the exe may read keep their offsets
+	// Regions (added by Trait Workshop). At the end of the class, so the members the exe may read keep their offsets
 	bool m_bRegionsCalculated;
 	std::vector<int> m_aiPlotRegion;	// region of each plot, -1 for deep water and impassable water
 	std::vector<bool> m_abRegionNewWorld;	// one entry per region
 
-	// Mountain ranges (added by this mod), not saved: computed again from the map when needed
+	// Mountain ranges (added by Trait Workshop), not saved: computed again from the map when needed
 	bool m_bPeakRangesCalculated;
 	std::vector<int> m_aiPlotPeakRange;	// range of each plot, -1 for plots that are no peaks
 	std::vector<int> m_aiPeakRangeTunnels;	// tunnel entrances of each range
 
-	// MapWrap of the traits (added by this mod): the wrapping the map was made with (the map script and the traits the
+	// MapWrap of the traits (added by Trait Workshop): the wrapping the map was made with (the map script and the traits the
 	// players started with). The traits gained during the game connect more edges on top of it (updateTraitWrap)
 	bool m_bBaseWrapX;
 	bool m_bBaseWrapY;
 
-	// MapWrap/bMeltIce of the traits (added by this mod): whether the ice is melted, and the plots it melted from with its
+	// MapWrap/bMeltIce of the traits (added by Trait Workshop): whether the ice is melted, and the plots it melted from with its
 	// feature and variety, to bring it back (one entry per plot in each vector)
 	bool m_bIceMelted;
 	std::vector<int> m_aiMeltedIcePlots;

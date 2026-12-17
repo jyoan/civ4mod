@@ -319,7 +319,7 @@
 - `TERRAIN_PEAK` があると、山岳は通行不能でも交易網を止めない（`isTradeNetworkImpassable`）。
 - `CvPlayer::processTrait` で技術と同じ `CvTeam::changeTerrainTradeCount` に足すので、交易網はその場で計算し直される（ゲーム開始時の `init` で適用するので、既存のセーブの指導者・文明に足しても反映されない。永久同盟でチームが合わさると、合わさった側の志向の分は数え直さない）。
 - 説明文 `TXT_KEY_TRAIT_TERRAIN_TRADE`（「交易網をつなぐ地形: 砂漠」）。
-- 同じ日に足した `CapitalTerrainYieldPercents`（首都の都市圏の地形 1 タイルにつき首都の産出。マリの案）は、v2 で `CityEffects/CityEffect/TerrainYieldPercents` に替えた（`trait-cities.md`）。
+- 同じ日に足した `CapitalTerrainYieldPercents`（首都の都市圏の地形 1 タイルにつき首都の産出。マリの案）は、v2 で `CityEffects/CityEffect/TerrainYieldPercents` に替え、v3 で削除した（`trait-cities.md`）。
 - Python は `CvTraitInfo.isTerrainTrade(iTerrain)`
 
 ## `TraitInfo/StartBias/SeaStart`

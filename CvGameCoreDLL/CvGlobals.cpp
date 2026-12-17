@@ -272,8 +272,8 @@ void CvGlobals::init()
 		0,	// CARDINALDIRECTION_WEST
 	};
 
-	// The third ring (indexes 21-36) was added by this mod for the city plot radius, in the same order as FFH2.
-	// The fourth ring (indexes 37-56, added by this mod) goes the same way: the plots with dX^2 + dY^2 of 13 to 17
+	// The third ring (indexes 21-36) was added by Trait Workshop for the city plot radius, in the same order as FFH2.
+	// The fourth ring (indexes 37-56, added by Trait Workshop) goes the same way: the plots with dX^2 + dY^2 of 13 to 17
 	int aiCityPlotX[NUM_MAX_CITY_PLOTS] =
 	{
 		0,

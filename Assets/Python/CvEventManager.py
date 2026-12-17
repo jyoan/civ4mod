@@ -25,7 +25,7 @@ import CvHookUtils
 gc = CyGlobalContext()
 localText = CyTranslator()
 
-# Popup of the AI observe mode (added by this mod). CvUtil numbers its events from 5000 up
+# Popup of the AI observe mode (added by Trait Workshop). CvUtil numbers its events from 5000 up
 EVENT_OBSERVE = 5900
 CvUtil.SilentEvents.append(EVENT_OBSERVE)
 PyPlayer = PyHelpers.PyPlayer
@@ -222,7 +222,7 @@ class CvEventManager:
 		
 #################### ON EVENTS ######################
 	def observeKey(self, theKey):
-		'AI observe mode keys - returns True if the key was used (added by this mod)'
+		'AI observe mode keys - returns True if the key was used (added by Trait Workshop)'
 		game = gc.getGame()
 		if (game.isGameMultiPlayer()):
 			return False
@@ -236,7 +236,7 @@ class CvEventManager:
 		return False
 
 	def __eventObserveBegin(self, argsList):
-		'Asks before starting the AI observe mode: the active player loses everything (added by this mod)'
+		'Asks before starting the AI observe mode: the active player loses everything (added by Trait Workshop)'
 		popup = PyPopup.PyPopup(EVENT_OBSERVE, EventContextTypes.EVENTCONTEXT_SELF)
 		popup.setHeaderString(localText.getText("TXT_KEY_OBSERVE_TITLE", ()))
 		popup.setBodyString(localText.getText("TXT_KEY_OBSERVE_CONFIRM", ()))
@@ -265,7 +265,7 @@ class CvEventManager:
 			
 			CvCameraControls.g_CameraControls.handleInput( theKey )
 			
-			# AI observe mode (added by this mod)
+			# AI observe mode (added by Trait Workshop)
 			if (self.observeKey(theKey)):
 				return 1
 						
@@ -325,7 +325,7 @@ class CvEventManager:
 		
 		iData1, iData2, iData3, iData4, iData5 = argsList
 		
-		# The choices of the common functions of the XML hooks (added by this mod)
+		# The choices of the common functions of the XML hooks (added by Trait Workshop)
 		if CvHookUtils.receiveModNetMessage(iData1, iData2, iData3, iData4, iData5):
 			return
 		
@@ -396,7 +396,7 @@ class CvEventManager:
 	def onBeginGameTurn(self, argsList):
 		'Called at the beginning of the end of each turn'
 		iGameTurn = argsList[0]
-		# Not in the AI observe mode, it would interrupt the watching (added by this mod)
+		# Not in the AI observe mode, it would interrupt the watching (added by Trait Workshop)
 		if (not gc.getGame().isObserveMode()):
 			CvTopCivs.CvTopCivs().turnChecker(iGameTurn)
 
@@ -492,7 +492,7 @@ class CvEventManager:
 	def onImprovementBuilt(self, argsList):
 		'Improvement Built'
 		iImprovement, iX, iY = argsList
-		# The name of a landmark on the map (iUniqueChance, added by this mod, as FfH). addSign and not addLandmark, which breaks
+		# The name of a landmark on the map (iUniqueChance, added by Trait Workshop, as FfH). addSign and not addLandmark, which breaks
 		# Japanese text
 		if (gc.getImprovementInfo(iImprovement).getUniqueChance() > 0):
 			CyEngine().addSign(CyMap().plot(iX, iY), PlayerTypes.NO_PLAYER, gc.getImprovementInfo(iImprovement).getDescription())
@@ -875,7 +875,7 @@ class CvEventManager:
 		iOwner = city.findHighestCulture()
 		
 		# Partisans!
-		# BtS compared the method getPopulation (no call) with 1, which is always true, so a city of size 1 also gave partisans (fixed by this mod)
+		# BtS compared the method getPopulation (no call) with 1, which is always true, so a city of size 1 also gave partisans (fixed by Trait Workshop)
 		if city.getPopulation() > 1 and iOwner != -1 and iPlayer != -1:
 			owner = gc.getPlayer(iOwner)
 			if not owner.isBarbarian() and owner.getNumCities() > 0:

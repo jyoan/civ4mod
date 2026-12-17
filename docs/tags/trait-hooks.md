@@ -8,6 +8,7 @@
 - ファイル: `CIV4TraitInfos.xml`
 - 志向の Python フック。
 - Python の式を書き、`EntryPoints\CvTraitInterface.py` が評価する（呪文の `PyResult` と同じ方式）。
+- 式は初めて使うときに 1 回だけコンパイルし、その結果を使い回す（2026-12-17。`CvHookUtils.compileHookExpression`。志向・建物・昇進・技術・社会制度・ユニットのフック、`PyCondition`、呪文の 3 つの式のすべて）。`eval` に文字列を渡すと毎回コンパイルし直すため。先頭の空白とタブを飛ばすのは `eval` と同じ。
 - その志向を持つプレイヤーごとに、志向の番号順に呼ぶ（`CvPlayer::doTraitPythonHook`）。
 - `FreeTraits` で社会制度・建物・技術から与えた志向でも呼ばれる。
 - 式で使える名前: `pPlayer`（CyPlayer）・`eTrait`、`PyOnCityFounded` / `PyOnCityAcquired` は `pCity`（CyCity）、`PyOnCityAcquired` はさらに `iOldOwner`・`bConquest`・`bTrade`（1 か 0）。

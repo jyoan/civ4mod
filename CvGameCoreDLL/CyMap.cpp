@@ -243,7 +243,7 @@ int CyMap::getNumAreas()
 	return m_pMap ? m_pMap->getNumAreas() : -1;
 }
 
-// Regions (added by this mod)
+// Regions (added by Trait Workshop)
 int CyMap::getNumRegions()
 {
 	return m_pMap ? m_pMap->getNumRegions() : -1;

@@ -64,6 +64,7 @@ Civ4 本体が MSVC 7.1 ランタイムなので、**新しい MSVC や Windows 
 - `for` のループ変数のスコープは非標準（`/Zc:forScope` なし）。ループ変数は関数の先頭で宣言する（例: `int iI;`）
 - **ソースは ASCII のみ**。コメントも文字列も英語で書く（コードページ 932 なので、UTF-8 の日本語を cl 7.1 が誤解釈する）
 - 既存のスタイルに合わせる: ハンガリアン記法（`m_iFoo`, `eUnit`, `pCity`, `szText`）、タブインデント、関数の波括弧は改行
+- Mod で足した・変えたコードには、コメントで `(added by Trait Workshop)` と書く（BtS のコードと見分け、ほかの Mod に移すときの目印にする）。Python・XML のコメントも同じ
 
 ## マルチプレイ同期（OOS 防止）
 
@@ -112,7 +113,7 @@ Civ4 本体が MSVC 7.1 ランタイムなので、**新しい MSVC や Windows 
 
 ## Mod の設計方針
 
-この Mod の狙いは、FFH2 のような大規模なソース改変ではなく、**XML から設定できる要素を増やすこと**。AI がその要素を使いこなせるかは考慮しない。
+この Mod の狙いは、FFH2 のような大規模なソース改変ではなく、**XML から設定できる要素を増やすこと**（SDK を編集せずに、XML のタグと Python だけで遊び方を変えられるようにし、効果を志向にまとめて扱いやすくする）。志向の効果は AI も使えるようにする（2026-11-27 から。判断の要る効果には AI のコードも足す）。
 
 - 新しい効果は、**志向などの Info に専用のタグを足す方式**で実装する
 - 志向のコードの置き場所: `CvTraitInfo` は `CvTraitInfo.cpp`、`CvPlayer` の志向の関数（`sumTraitValues`・`hasTraitFlag`・志向のタグの getter と効果）は `CvPlayerTraits.cpp`、志向の説明文の部品（`parseTrait〜`）は `CvGameTextMgrTrait.cpp`。ほかの Info と共有する XML 読み込みの関数は `CvInfosReadUtils.h`、説明文の関数は `CvGameTextMgrUtils.h` で宣言する（ファイル内だけで使う補助関数は `static`）
@@ -120,6 +121,7 @@ Civ4 本体が MSVC 7.1 ランタイムなので、**新しい MSVC や Windows 
 - 志向の効果のうち `CvPlayer::init()` で 1 回だけ適用されるもの（健康・幸福・商業・偉人率・労働者速度など）は、既存のセーブには反映されない。動作確認は新しいゲームで行う（ゲーム中に得た志向は `CvPlayer::processTrait` が足し引きする）
 - 志向の数値の合計は `CvPlayer::sumTraitValues(&CvTraitInfo::getFoo)`（引数 2 つまで）。ループを書かない
 - 志向の「どれかが持っていれば有効」は `CvPlayer::hasTraitFlag(&CvTraitInfo::isFoo)`（引数 1 つまで）、チーム単位は `CvTeam::hasPlayerTraitFlag`。昇進は `CvUnit::hasPromotionFlag` / `countPromotions` / `sumPromotionValues`。セーブしない昇進の値は `CvUnit::updatePromotionCounts` で読み込み時に数え直す
+- 上の関数で書けない、志向を 1 つずつ見るループは `CvPlayer::getHeldTraits()`（持っている志向の一覧。保存しない控え）で回す。ただし、ループの中で志向が増減する（`changeFreeTraitCount` を呼ぶなど）ときは全志向を `hasTrait` で回す。`hasTrait` が見るもの（`CvGame::isStartingTrait`）を増やしたら、`getHeldTraits` が作り直す条件にも足す
 - 丘と山を表す `TERRAIN_HILL`・`TERRAIN_PEAK` は `getHillTerrain()`・`getPeakTerrain()`（`CvGameCoreUtils`）で得る。タイルの形（山・丘・それ以外）は `CvPlot::getShapeTerrain()`。文字列で引かない
 - 志向の説明文は、Mod の部分を `CvGameTextMgr::parseTrait〜`（`CvGameTextMgrTrait.cpp`）に分けてある。1 行の追加は `appendTraitLine`（値が 0 でなければ出す行は `appendTraitValueLine`、フラグの行は `appendTraitFlagLine`）、リンクは `getLinkText`
 - 志向の説明文は文明選択の画面（ゲーム開始前）からも呼ばれ、そこでは指導者が `NO_LEADER` なので `hasTrait` などを呼ぶと強制終了する。プレイヤーを見るときは `GC.getGameINLINE().isFinalInitialized()` と指導者を先に確かめる
@@ -137,7 +139,7 @@ Civ4 本体が MSVC 7.1 ランタイムなので、**新しい MSVC や Windows 
 
 ### 検証用データ
 
-**動作確認は検証用データで行い、既存の Info（日本・兵舎・専制政治など）には検証用の値を入れない。** 新しいタグを足したら、検証用の項目（文明・指導者・志向は `docs/test-data.md`、それ以外は `docs/test-data-other.md`）に値を入れて確かめる。検証用の項目は各ファイルの末尾にあり、テキストは `CIV4GameText_ClaudeSample_Test.xml`（説明文は共通の `TXT_KEY_CLAUDE_TEST_PEDIA`）。アイコン・グラフィックは複製元のものを使う。
+**動作確認は検証用データで行い、既存の Info（日本・兵舎・専制政治など）には検証用の値を入れない。** 新しいタグを足したら、検証用の項目（文明・指導者・志向は `docs/test-data.md`、それ以外は `docs/test-data-other.md`）に値を入れて確かめる。検証用の項目は各ファイルの末尾にあり、テキストは `CIV4GameText_TraitWorkshop_Test.xml`（説明文は共通の `TXT_KEY_CLAUDE_TEST_PEDIA`）。アイコン・グラフィックは複製元のものを使う。
 
 - 新しい Info は既存の番号を変えないため常に各ファイルの末尾に足す。末尾に目印のコメント（`Entries of the civ-design branch go below this line`）があるファイルでは、`master` の項目は目印の**上**、`civ-design` の項目は**下**に足す
 

@@ -223,13 +223,13 @@ bool CyTeam::isBarbarian()
 	return m_pTeam ? m_pTeam->isBarbarian() : false;
 }
 
-// bBarbarianAlly of the traits (added by this mod)
+// bBarbarianAlly of the traits (added by Trait Workshop)
 bool CyTeam::isBarbarianAlly()
 {
 	return m_pTeam ? m_pTeam->isBarbarianAlly() : false;
 }
 
-// bBarbarianVision of the traits (added by this mod)
+// bBarbarianVision of the traits (added by Trait Workshop)
 bool CyTeam::isBarbarianVision()
 {
 	return m_pTeam ? m_pTeam->isBarbarianVision() : false;

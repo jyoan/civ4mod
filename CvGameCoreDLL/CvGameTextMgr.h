@@ -48,7 +48,7 @@ public:
 	DllExport void setYearStr(CvWString& szString, int iGameTurn, bool bSave, CalendarTypes eCalendar, int iStartYear, GameSpeedTypes eSpeed);
 	DllExport void setDateStr(CvWString& szString, int iGameTurn, bool bSave, CalendarTypes eCalendar, int iStartYear, GameSpeedTypes eSpeed);
 	DllExport void setInterfaceTime(CvWString& szString, PlayerTypes ePlayer);
-	void setLongCountStr(CvWString& szString, int iGameTurn);	// added by this mod
+	void setLongCountStr(CvWString& szString, int iGameTurn);	// added by Trait Workshop
 	DllExport void setGoldStr(CvWString& szString, PlayerTypes ePlayer);
 	DllExport void setResearchStr(CvWString& szString, PlayerTypes ePlayer);
 	DllExport void setOOSSeeds(CvWString& szString, PlayerTypes ePlayer);
@@ -63,21 +63,21 @@ public:
 	DllExport void setScoreHelp(CvWStringBuffer &szString, PlayerTypes ePlayer);
 
 	DllExport void parseTraits(CvWStringBuffer &szHelpString, TraitTypes eTrait, CivilizationTypes eCivilization = NO_CIVILIZATION, bool bDawnOfMan = false);
-	void parseTraitsWithTurns(CvWStringBuffer &szHelpString, TraitTypes eTrait, CivilizationTypes eCivilization, bool bDawnOfMan, int iTurnsLeft);	// added by this mod
+	void parseTraitsWithTurns(CvWStringBuffer &szHelpString, TraitTypes eTrait, CivilizationTypes eCivilization, bool bDawnOfMan, int iTurnsLeft);	// added by Trait Workshop
 	DllExport void parseLeaderTraits(CvWStringBuffer &szInfoText, LeaderHeadTypes eLeader = NO_LEADER, CivilizationTypes eCivilization = NO_CIVILIZATION, bool bDawnOfMan = false, bool bCivilopediaText = false);
 	void parsePlayerLeaderTraits(CvWStringBuffer &szInfoText, PlayerTypes ePlayer, bool bDawnOfMan = false);
 	void buildLeaderTraitsString(CvWStringBuffer &szInfoText, LeaderHeadTypes eLeader, CivilizationTypes eCivilization, PlayerTypes ePlayer, bool bDawnOfMan, bool bCivilopediaText);
 	DllExport void parseLeaderShortTraits(CvWStringBuffer &szInfoText, LeaderHeadTypes eLeader);
 	DllExport void parseCivInfos(CvWStringBuffer &szHelpString, CivilizationTypes eCivilization, bool bDawnOfMan = false, bool bLinks = true);
 	DllExport void parseSpecialistHelp(CvWStringBuffer &szHelpString, SpecialistTypes eSpecialist, CvCity* pCity, bool bCivilopediaText = false);
-	void parseSpecialistCityEffectsHelp(CvWStringBuffer &szHelpString, SpecialistTypes eSpecialist);	// added by this mod
+	void parseSpecialistCityEffectsHelp(CvWStringBuffer &szHelpString, SpecialistTypes eSpecialist);	// added by Trait Workshop
 	DllExport void parseFreeSpecialistHelp(CvWStringBuffer &szHelpString, const CvCity& kCity);
 	DllExport void parsePromotionHelp(CvWStringBuffer &szBuffer, PromotionTypes ePromotion, const wchar* pcNewline = NEWLINE);
-	void parsePromotionStatusEffects(CvWStringBuffer& szBuffer, PromotionTypes ePromotion, const wchar* pcNewline);	// added by this mod
-	void parsePromotionMapEffects(CvWStringBuffer& szBuffer, PromotionTypes ePromotion, const wchar* pcNewline);	// added by this mod
-	void parsePromotionSpecialEffects(CvWStringBuffer& szBuffer, PromotionTypes ePromotion, const wchar* pcNewline);	// added by this mod
-	void parseSpellHelp(CvWStringBuffer &szBuffer, SpellTypes eSpell, const wchar* pcNewline = NEWLINE);	// added by this mod (spells)
-	void setSpellHelp(CvWStringBuffer &szBuffer, SpellTypes eSpell, bool bCivilopediaText = false);	// added by this mod (spells)
+	void parsePromotionStatusEffects(CvWStringBuffer& szBuffer, PromotionTypes ePromotion, const wchar* pcNewline);	// added by Trait Workshop
+	void parsePromotionMapEffects(CvWStringBuffer& szBuffer, PromotionTypes ePromotion, const wchar* pcNewline);	// added by Trait Workshop
+	void parsePromotionSpecialEffects(CvWStringBuffer& szBuffer, PromotionTypes ePromotion, const wchar* pcNewline);	// added by Trait Workshop
+	void parseSpellHelp(CvWStringBuffer &szBuffer, SpellTypes eSpell, const wchar* pcNewline = NEWLINE);	// added by Trait Workshop (spells)
+	void setSpellHelp(CvWStringBuffer &szBuffer, SpellTypes eSpell, bool bCivilopediaText = false);	// added by Trait Workshop (spells)
 	DllExport void parseCivicInfo(CvWStringBuffer &szBuffer, CivicTypes eCivic, bool bCivilopediaText = false, bool bPlayerContext = false, bool bSkipName = false);
 	DllExport void parsePlayerTraits(CvWStringBuffer &szBuffer, PlayerTypes ePlayer);
 	DllExport void parseLeaderHeadHelp(CvWStringBuffer &szBuffer, PlayerTypes eThisPlayer, PlayerTypes eOtherPlayer);
@@ -98,7 +98,7 @@ public:
 	DllExport void setYieldChangeHelp(CvWStringBuffer &szBuffer, const CvWString& szStart, const CvWString& szSpace, const CvWString& szEnd, const int* piYieldChange, bool bPercent = false, bool bNewLine = true);
 	DllExport void setCommerceChangeHelp(CvWStringBuffer &szBuffer, const CvWString& szStart, const CvWString& szSpace, const CvWString& szEnd, const int* piCommerceChange, bool bPercent = false, bool bNewLine = true);
 	DllExport void setBonusHelp(CvWStringBuffer &szBuffer, BonusTypes eBonus, bool bCivilopediaText = false);
-	void buildBonusEffectsString(CvWStringBuffer& szBuffer, BonusTypes eBonus);	// added by this mod
+	void buildBonusEffectsString(CvWStringBuffer& szBuffer, BonusTypes eBonus);	// added by Trait Workshop
 	DllExport void setReligionHelp(CvWStringBuffer &szBuffer, ReligionTypes eReligion, bool bCivilopedia = false);
 	DllExport void setReligionHelpCity(CvWStringBuffer &szBuffer, ReligionTypes eReligion, CvCity *pCity, bool bCityScreen = false, bool bForceReligion = false, bool bForceState = false, bool bNoStateReligion = false);
 	DllExport void setCorporationHelp(CvWStringBuffer &szBuffer, CorporationTypes eCorporation, bool bCivilopedia = false);
@@ -163,38 +163,38 @@ public:
 	void buildFreeTraitsString(CvWStringBuffer& szBuffer, const std::vector<int>& aiFreeTraits);
 	void setBaseYieldBreakdownHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldTypes eYieldType);
 	void setFoodHelp(CvWStringBuffer &szBuffer, CvCity& city);
-	void buildPrereqSettledSpecialistsString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding, bool bAnd);	// added by this mod
-	void buildPrereqBuildingClassesString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding, PlayerTypes ePlayer, bool bOr);	// added by this mod
-	void buildPrereqVicinityString(CvWStringBuffer& szBuffer, const std::vector<int>& aiOrTerrains, const std::vector<int>& aiOrFeatures, const std::vector<int>& aiRawVicinityBonuses, const std::vector<int>& aiVicinityBonuses, const std::vector<int>& aiOrImprovements, bool bCivilopediaText, const CvCity* pCity);	// added by this mod
-	void buildPrereqCityLevelString(CvWStringBuffer& szBuffer, int iPrereqPopulation, int iPrereqCultureLevel, bool bCivilopediaText, const CvCity* pCity);	// added by this mod
-	void buildPrereqCivicsString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding, bool bAnd);	// added by this mod
-	void appendPrereqVicinityItem(CvWStringBuffer& szBuffer, const char* szKey, const CvInfoBase& kInfo, bool& bFirst);	// added by this mod
-	void buildBuildingChangesString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding);	// added by this mod
-	void buildPerPopulationString(CvWStringBuffer& szBuffer, int iPercent, int iGoodSymbol, int iBadSymbol);	// added by this mod
-	void buildGlobalBuildingExtraCommercesString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding);	// added by this mod
-	void parseTraitCivicEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
-	void parseTraitConditionalFreeTraits(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
-	void parseTraitCityFoundingEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
-	void parseTraitSpreadAndUnitEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait, CivilizationTypes eCivilization);	// added by this mod
-	void parseTraitTerritoryEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait, CivilizationTypes eCivilization);	// added by this mod
-	void parseTraitEconomyEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
-	void parseTraitUnitCombatEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
-	void parseTraitYieldEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
-	void parseTraitCityEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod: CityEffects
-	void parseTraitUniqueElements(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
-	void parseTraitMiseryAndLakeEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
-	void parseTraitUnitAndCityEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
-	void parseTraitRevealAndStartEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
-	void parseTraitBuildingEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod: BuildingEffects
-	void parseTraitSpaceship(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod: Spaceship
-	void parseTraitCivicRuleEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod: CivicRules
-	void parseTraitAbilityEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod: Abilities
-	void parseTraitExplorationRewards(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
-	void parseTraitEspionageMissions(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
-	void parseTraitCounterpartEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
-	void parseTraitUniqueImprovements(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by this mod
-	void parseTraitFeatureAndObsolescenceEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait, CivilizationTypes eCivilization);	// added by this mod
-	void buildMiseryChangesString(CvWStringBuffer& szBuffer, const int* piAngryYield, const int* piAngryCommerce, const int* piUnhealthyYield, const int* piUnhealthyCommerce, bool bIndent);	// added by this mod
+	void buildPrereqSettledSpecialistsString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding, bool bAnd);	// added by Trait Workshop
+	void buildPrereqBuildingClassesString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding, PlayerTypes ePlayer, bool bOr);	// added by Trait Workshop
+	void buildPrereqVicinityString(CvWStringBuffer& szBuffer, const std::vector<int>& aiOrTerrains, const std::vector<int>& aiOrFeatures, const std::vector<int>& aiRawVicinityBonuses, const std::vector<int>& aiVicinityBonuses, const std::vector<int>& aiOrImprovements, bool bCivilopediaText, const CvCity* pCity);	// added by Trait Workshop
+	void buildPrereqCityLevelString(CvWStringBuffer& szBuffer, int iPrereqPopulation, int iPrereqCultureLevel, bool bCivilopediaText, const CvCity* pCity);	// added by Trait Workshop
+	void buildPrereqCivicsString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding, bool bAnd);	// added by Trait Workshop
+	void appendPrereqVicinityItem(CvWStringBuffer& szBuffer, const char* szKey, const CvInfoBase& kInfo, bool& bFirst);	// added by Trait Workshop
+	void buildBuildingChangesString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding);	// added by Trait Workshop
+	void buildPerPopulationString(CvWStringBuffer& szBuffer, int iPercent, int iGoodSymbol, int iBadSymbol);	// added by Trait Workshop
+	void buildGlobalBuildingExtraCommercesString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding);	// added by Trait Workshop
+	void parseTraitCivicEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
+	void parseTraitConditionalFreeTraits(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
+	void parseTraitCityFoundingEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
+	void parseTraitSpreadAndUnitEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait, CivilizationTypes eCivilization);	// added by Trait Workshop
+	void parseTraitTerritoryEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait, CivilizationTypes eCivilization);	// added by Trait Workshop
+	void parseTraitEconomyEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
+	void parseTraitUnitCombatEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
+	void parseTraitYieldEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
+	void parseTraitCityEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop: CityEffects
+	void parseTraitUniqueElements(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
+	void parseTraitMiseryAndLakeEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
+	void parseTraitUnitAndCityEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
+	void parseTraitRevealAndStartEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
+	void parseTraitBuildingEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop: BuildingEffects
+	void parseTraitSpaceship(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop: Spaceship
+	void parseTraitCivicRuleEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop: CivicRules
+	void parseTraitAbilityEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop: Abilities
+	void parseTraitExplorationRewards(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
+	void parseTraitEspionageMissions(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
+	void parseTraitCounterpartEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
+	void parseTraitUniqueImprovements(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
+	void parseTraitFeatureAndObsolescenceEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait, CivilizationTypes eCivilization);	// added by Trait Workshop
+	void buildMiseryChangesString(CvWStringBuffer& szBuffer, const int* piAngryYield, const int* piAngryCommerce, const int* piUnhealthyYield, const int* piUnhealthyCommerce, bool bIndent);	// added by Trait Workshop
 
 	DllExport void buildCityBillboardIconString( CvWStringBuffer& szBuffer, CvCity* pCity);
 	DllExport void buildCityBillboardCityNameString( CvWStringBuffer& szBuffer, CvCity* pCity);
@@ -208,12 +208,12 @@ public:
 
 	void getWarplanString(CvWStringBuffer& szString, WarPlanTypes eWarPlan);
 	DllExport void getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePlayer, PlayerTypes eTargetPlayer);
-	void getRevealedPlansString(CvWStringBuffer& szBuffer, PlayerTypes ePlayer, PlayerTypes eViewer);	// added by this mod
-	CvWString getRevealedCityName(CvCity* pCity, TeamTypes eViewerTeam);	// added by this mod
-	CvWString getRevealedWonderText(CvCity* pCity, BuildingTypes eBuilding, TeamTypes eViewerTeam);	// added by this mod
-	TeamTypes getRevealedWarPlanTeam(PlayerTypes ePlayer);	// added by this mod
-	CvCity* getRevealedWarPlanCity(PlayerTypes ePlayer, TeamTypes eTargetTeam);	// added by this mod
-	CvWString getRevealedWarPlanText(TeamTypes eTargetTeam, CvCity* pTargetCity, TeamTypes eViewerTeam);	// added by this mod
+	void getRevealedPlansString(CvWStringBuffer& szBuffer, PlayerTypes ePlayer, PlayerTypes eViewer);	// added by Trait Workshop
+	CvWString getRevealedCityName(CvCity* pCity, TeamTypes eViewerTeam);	// added by Trait Workshop
+	CvWString getRevealedWonderText(CvCity* pCity, BuildingTypes eBuilding, TeamTypes eViewerTeam);	// added by Trait Workshop
+	TeamTypes getRevealedWarPlanTeam(PlayerTypes ePlayer);	// added by Trait Workshop
+	CvCity* getRevealedWarPlanCity(PlayerTypes ePlayer, TeamTypes eTargetTeam);	// added by Trait Workshop
+	CvWString getRevealedWarPlanText(TeamTypes eTargetTeam, CvCity* pTargetCity, TeamTypes eViewerTeam);	// added by Trait Workshop
 	DllExport void getEspionageString(CvWStringBuffer& szBuffer, PlayerTypes ePlayer, PlayerTypes eTargetPlayer);
 	DllExport void getTradeString(CvWStringBuffer& szBuffer, const TradeData& tradeData, PlayerTypes ePlayer1, PlayerTypes ePlayer2);
 	DllExport void getDealString(CvWStringBuffer& szString, CvDeal& deal, PlayerTypes ePlayerPerspective = NO_PLAYER);

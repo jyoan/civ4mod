@@ -1,6 +1,6 @@
 #pragma once
 
-// CvInfosReadUtils.h (added by this mod)
+// CvInfosReadUtils.h (added by Trait Workshop)
 //
 // XML reading helpers shared by CvInfos.cpp and CvTraitInfo.cpp. They are defined in CvInfos.cpp.
 

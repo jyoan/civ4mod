@@ -34,7 +34,7 @@ public:
 	void addUniqueBonusType(BonusTypes eBonusType);				// Exposed to Python
 	void addNonUniqueBonusType(BonusTypes eBonusType);		// Exposed to Python
 	DllExport void addGoodies();													// Exposed to Python
-	void addUniqueImprovements();												// added by this mod
+	void addUniqueImprovements();												// added by Trait Workshop
 
 	DllExport void eraseRivers();													// Exposed to Python
 	DllExport void eraseFeatures();												// Exposed to Python

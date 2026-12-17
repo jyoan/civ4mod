@@ -160,7 +160,7 @@ public:
 
 	int cultureDistance(int iDX, int iDY);
 	int cultureStrength(int /*PlayerTypes*/ ePlayer);
-	int getRevoltTestProbability(int /*PlayerTypes*/ ePlayer);	// added by this mod
+	int getRevoltTestProbability(int /*PlayerTypes*/ ePlayer);	// added by Trait Workshop
 	int cultureGarrison(int /*PlayerTypes*/ ePlayer);	
 	int getNumBuilding(int /*BuildingTypes*/ iIndex);
 	bool isHasBuilding(int /*BuildingTypes*/ iIndex);		// This is a function to help modders out, since it was replaced with getNumBuildings() in the C++
@@ -273,14 +273,14 @@ public:
 	void setOverflowProduction(int iNewValue);
 	int getFeatureProduction();
 	void setFeatureProduction(int iNewValue);
-	int getImprovementProduction();	// added by this mod
-	void changeImprovementProduction(int iChange);	// added by this mod
-	int countCityPlots(int /*TerrainTypes*/ eTerrain, int /*FeatureTypes*/ eFeature);	// added by this mod
-	int getCityPlotBuildingProductionModifier(int /*BuildingTypes*/ eBuilding);	// added by this mod
-	int getCityEffectBuildingProductionModifier(int /*BuildingTypes*/ eBuilding);	// added by this mod
-	int getFormerCapitalOwner();	// added by this mod
-	bool isFormerForeignCapital();	// added by this mod
-	bool isAcquiredByConquest();	// added by this mod
+	int getImprovementProduction();	// added by Trait Workshop
+	void changeImprovementProduction(int iChange);	// added by Trait Workshop
+	int countCityPlots(int /*TerrainTypes*/ eTerrain, int /*FeatureTypes*/ eFeature);	// added by Trait Workshop
+	int getCityPlotBuildingProductionModifier(int /*BuildingTypes*/ eBuilding);	// added by Trait Workshop
+	int getCityEffectBuildingProductionModifier(int /*BuildingTypes*/ eBuilding);	// added by Trait Workshop
+	int getFormerCapitalOwner();	// added by Trait Workshop
+	bool isFormerForeignCapital();	// added by Trait Workshop
+	bool isAcquiredByConquest();	// added by Trait Workshop
 	int getMilitaryProductionModifier();
 	int getSpaceProductionModifier();
 	int getExtraTradeRoutes();
@@ -364,10 +364,10 @@ public:
 	int getTotalCommerceRateModifier(int /*CommerceTypes*/ eIndex);
 	int getProductionToCommerceModifier(int /*CommerceTypes*/ eIndex);
 	int getBuildingCommerce(int /*CommerceTypes*/ eIndex);
-	int getDynamicBuildingYieldByBuilding(int /*YieldTypes*/ eIndex, int /*BuildingTypes*/ iBuilding);	// added by this mod
-	int getMiseryYieldByBuilding(int /*YieldTypes*/ eIndex, int /*BuildingTypes*/ iBuilding);	// added by this mod
-	int getMiseryCommerceByBuilding(int /*CommerceTypes*/ eIndex, int /*BuildingTypes*/ iBuilding);	// added by this mod
-	int getCultureRange();	// added by this mod
+	int getDynamicBuildingYieldByBuilding(int /*YieldTypes*/ eIndex, int /*BuildingTypes*/ iBuilding);	// added by Trait Workshop
+	int getMiseryYieldByBuilding(int /*YieldTypes*/ eIndex, int /*BuildingTypes*/ iBuilding);	// added by Trait Workshop
+	int getMiseryCommerceByBuilding(int /*CommerceTypes*/ eIndex, int /*BuildingTypes*/ iBuilding);	// added by Trait Workshop
+	int getCultureRange();	// added by Trait Workshop
 	int getBuildingCommerceByBuilding(int /*CommerceTypes*/ eIndex, int /*BuildingTypes*/ iBuilding);	
 	int getSpecialistCommerce(int /*CommerceTypes*/ eIndex);
 	void changeSpecialistCommerce(int /*CommerceTypes*/ eIndex, int iChange);
@@ -437,18 +437,18 @@ public:
 	void setFreeSpecialistCount(int /*SpecialistTypes*/ eIndex, int iNewValue);
 	void changeFreeSpecialistCount(int /*SpecialistTypes*/ eIndex, int iChange);
 	int getAddedFreeSpecialistCount(int /*SpecialistTypes*/ eIndex);
-	bool canUnsettleGreatPerson(int /*SpecialistTypes*/ eSpecialist);	// added by this mod
-	bool isNoAnarchyDisorder();	// added by this mod
-	bool unsettleGreatPerson(int /*SpecialistTypes*/ eSpecialist);	// added by this mod
-	int getTotalGreatPeopleUnitProgress();	// added by this mod
-	int getGreatPeopleHurryPoints();	// added by this mod
-	int getGreatPeopleHurryCost();	// added by this mod
-	bool canHurryGreatPeople();	// added by this mod
-	bool hurryGreatPeople();	// added by this mod
-	bool canRelocate(int /*DirectionTypes*/ eDirection);	// added by this mod
-	bool relocate(int /*DirectionTypes*/ eDirection);	// added by this mod
-	int getAbsorbedBonus(int /*BonusTypes*/ eIndex);	// added by this mod
-	int getAqueductLength();	// added by this mod
+	bool canUnsettleGreatPerson(int /*SpecialistTypes*/ eSpecialist);	// added by Trait Workshop
+	bool isNoAnarchyDisorder();	// added by Trait Workshop
+	bool unsettleGreatPerson(int /*SpecialistTypes*/ eSpecialist);	// added by Trait Workshop
+	int getTotalGreatPeopleUnitProgress();	// added by Trait Workshop
+	int getGreatPeopleHurryPoints();	// added by Trait Workshop
+	int getGreatPeopleHurryCost();	// added by Trait Workshop
+	bool canHurryGreatPeople();	// added by Trait Workshop
+	bool hurryGreatPeople();	// added by Trait Workshop
+	bool canRelocate(int /*DirectionTypes*/ eDirection);	// added by Trait Workshop
+	bool relocate(int /*DirectionTypes*/ eDirection);	// added by Trait Workshop
+	int getAbsorbedBonus(int /*BonusTypes*/ eIndex);	// added by Trait Workshop
+	int getAqueductLength();	// added by Trait Workshop
 	int getImprovementFreeSpecialists(int /*ImprovementTypes*/ iIndex);
 	void changeImprovementFreeSpecialists(int /*ImprovementTypes*/ iIndex, int iChange);
 	int getReligionInfluence(int /*ReligionTypes*/ iIndex);

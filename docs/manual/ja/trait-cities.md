@@ -90,7 +90,7 @@
 - 艦船は、条件がなくても、海に面した都市のときだけ（内陸の都市では動けないため）。
 - 最初の都市も含む。占領や取引で得た都市には付かない。
 - 説明文はユニットごとに 1 行（ユニット名は既定のユニット）。条件があれば行末に付く（「（海に面した都市で）」など。艦船にはいつも付く）。
-- **v1.0 の `bCoastalOnly`（v2 で非推奨）**: v2 でも読めて、`CityCondition` の `bCoastal` として扱う。志向ごとに xml.log に `Deprecated tag: ...` の行が出る。次の版で削除するので、`CityCondition` に書き直す。
+- **v1.0 の `bCoastalOnly` は v3 で削除した**: 代わりに `CityCondition` の `bCoastal` を書く。残っている XML は、ゲームが読み込むときに Schema の検査で失敗する。
 - Python: `CvTraitInfo.getNumCityFoundedUnits()`、`getCityFoundedUnitClass(i)`、`getCityFoundedUnitNum(i)`。v2 で `isCityFoundedUnitCoastalOnly(i)` を削除した。
 
 ```xml
@@ -184,11 +184,6 @@
 </CityPlotBuildingProductionModifiers>
 ```
 
-### TraitInfo/FormerCapitalBuildingProductionModifiers（v2 で非推奨）
-
-- ほかの文明の首都だった都市での、建物クラスの生産（%）。v2 では [CityEffects](#traitinfocityeffects) の `bFormerCapital` の項目の `BuildingProductionModifiers` に書く（`<FormerCapitalBuildingProductionModifier>` が `<BuildingProductionModifier>` になる）。
-- 古い書き方も読めるが、xml.log に 1 行出て、次の版で削除する。
-
 ### TraitInfo/iWonderGreatPeopleTurns、iWonderProductionCulturePercent
 
 プレイヤーの都市が、世界遺産を生産で完成させたとき:
@@ -250,11 +245,11 @@
   - `NearbyCityCommerce`: 志向の直下の同名のタグ（[経済](trait-economy.md#traitinfonearbycitycommerce)）と同じ。条件を満たす都市だけが受け取る。
 - そのつど計算するので、既存のセーブにも効き、遷都・都市の獲得・人口や宗教の変化にすぐに従う。
 - 説明文は効果ごとに 1 行で、行末に条件が付く（「（首都で）」「（全都市で）」「（次のすべてに当てはまる都市で: 海に面した都市、川沿いの都市）」）。都市の内訳にも行が出る。
-- **v1.0 の旧タグ（v2 で非推奨）**: 次のタグは v2 でも読めて、読み込むときに `CityEffects` の項目に読み替える。志向ごとに xml.log に `Deprecated tag: ...` の行が出る。次の版で削除するので、`CityEffects` に書き直す。新旧を両方書くと、効果は足される。（[CityFoundedUnits](#traitinfocityfoundedunits) の `bCoastalOnly` も非推奨。）
+- **v1.0 の旧タグ（v3 で削除）**: v2 では次のタグを `CityEffects` の項目に読み替えていたが、v3 では読まず、残っている XML はゲームが読み込むときに Schema の検査で失敗する。`CityEffects` に書く（`<CapitalTerrainYieldPercent>` は `<TerrainYieldPercent>`、`<FormerCapitalBuildingProductionModifier>` は `<BuildingProductionModifier>` になる）。[CityFoundedUnits](#traitinfocityfoundedunits) の `bCoastalOnly` も削除した。
   - `CapitalYieldModifiers`・`CapitalCommerceModifiers`・`CapitalTerrainYieldPercents` → `bCapital` の項目の `YieldModifiers`・`CommerceModifiers`・`TerrainYieldPercents`
   - `FormerCapitalBuildingProductionModifiers` → `bFormerCapital` の項目の `BuildingProductionModifiers`
   - `NearbyCityCommerce` の `bDoubleInCapital` → 同じ `NearbyCityCommerce` を持つ `bCapital` の項目をもう 1 つ
-- v1.0 の `CapitalYieldModifiers`・`CapitalCommerceModifiers` を持つ志向で始めた v1.0 のセーブを v2 で続けると、首都の分が二重になる。新しいゲームで始める。
+- v1.0 の `CapitalYieldModifiers`・`CapitalCommerceModifiers` を持つ志向で始めた v1.0 のセーブは、その志向を `CityEffects` に書き直して続けると、首都の分が二重になる。新しいゲームで始める。
 - Python: `CvTraitInfo.getNumCityEffects()`、`CyCity.getCityEffectBuildingProductionModifier(eBuilding)`、`getFormerCapitalOwner()`、`isFormerForeignCapital()`。v2 で次を削除した: `CvTraitInfo.getCapitalYieldModifier(i)`、`getCapitalCommerceModifier(i)`、`getCapitalTerrainYieldPercent(iTerrain, iYield)`、`getFormerCapitalBuildingProductionModifier(iBuildingClass)`、`getNearbyCityRange()`、`getNearbyCityCommerce(i)`、`isNearbyCityDoubleInCapital()`、`CyCity.getFormerCapitalBuildingProductionModifier(eBuilding)`。
 
 ```xml

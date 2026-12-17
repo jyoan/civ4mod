@@ -66,7 +66,7 @@ CvCity::CvCity()
 
 	m_paiNoBonus = NULL;
 	m_paiFreeBonus = NULL;
-	m_paiAbsorbedBonus = NULL;	// added by this mod
+	m_paiAbsorbedBonus = NULL;	// added by Trait Workshop
 	m_paiNumBonuses = NULL;
 	m_paiNumCorpProducedBonuses = NULL;
 	m_paiProjectProduction = NULL;
@@ -182,7 +182,7 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 	reset(iID, eOwner, pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 	// The city plot radius from the traits of the owner with the culture level of a new city, before setPlotCity counts
-	// the plots in the radius (added by this mod)
+	// the plots in the radius (added by Trait Workshop)
 	m_iPlotRadius = GET_PLAYER(eOwner).getCityRadius(calculateCultureLevel());
 
 	//--------------------------------
@@ -218,7 +218,7 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 		}
 	}
 
-	// iCultureRangeChange of the traits (added by this mod): the plots in the wider borders get the free culture of the
+	// iCultureRangeChange of the traits (added by Trait Workshop): the plots in the wider borders get the free culture of the
 	// adjacent plots, so they belong to the city from its founding rather than from the next turn
 	if (GET_PLAYER(getOwnerINLINE()).getCultureRangeChange() > 0)
 	{
@@ -330,10 +330,10 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 	updateFeatureHealth();
 	updateFeatureHappiness();
 	updatePowerHealth();
-	updateDynamicBuildingYields();	// YieldChanges of the traits (added by this mod)
+	updateDynamicBuildingYields();	// YieldChanges of the traits (added by Trait Workshop)
 
 	GET_PLAYER(getOwnerINLINE()).updateMaintenance();
-	GET_PLAYER(getOwnerINLINE()).updateNearbyCityCommerce();	// NearbyCityCommerce of the traits (added by this mod)
+	GET_PLAYER(getOwnerINLINE()).updateNearbyCityCommerce();	// NearbyCityCommerce of the traits (added by Trait Workshop)
 
 	GC.getMapINLINE().updateWorkingCity();
 
@@ -380,7 +380,7 @@ void CvCity::uninit()
 {
 	SAFE_DELETE_ARRAY(m_paiNoBonus);
 	SAFE_DELETE_ARRAY(m_paiFreeBonus);
-	SAFE_DELETE_ARRAY(m_paiAbsorbedBonus);	// added by this mod
+	SAFE_DELETE_ARRAY(m_paiAbsorbedBonus);	// added by Trait Workshop
 	SAFE_DELETE_ARRAY(m_paiNumBonuses);
 	SAFE_DELETE_ARRAY(m_paiNumCorpProducedBonuses);
 	SAFE_DELETE_ARRAY(m_paiProjectProduction);
@@ -541,9 +541,9 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_eOriginalOwner = eOwner;
 	m_eFormerCapitalOwner = NO_PLAYER;
 	m_bAcquiredByConquest = false;
-	m_iAqueductSourceX = INVALID_PLOT_COORD;	// added by this mod
-	m_iAqueductSourceY = INVALID_PLOT_COORD;	// added by this mod
-	m_bAqueductFreshWater = false;	// added by this mod
+	m_iAqueductSourceX = INVALID_PLOT_COORD;	// added by Trait Workshop
+	m_iAqueductSourceY = INVALID_PLOT_COORD;	// added by Trait Workshop
+	m_bAqueductFreshWater = false;	// added by Trait Workshop
 	m_eCultureLevel = NO_CULTURELEVEL;
 	m_iCultureRange = NO_CULTURELEVEL;
 	m_eHurriedUnit = NO_UNIT;
@@ -564,7 +564,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 		m_aiTradeYield[iI] = 0;
 		m_aiCorporationYield[iI] = 0;
 		m_aiExtraSpecialistYield[iI] = 0;
-		m_aiBonusCountYield[iI] = 0;	// added by this mod
+		m_aiBonusCountYield[iI] = 0;	// added by Trait Workshop
 	}
 
 	for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
@@ -634,7 +634,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 		FAssertMsg((0 < GC.getNumBonusInfos()),  "GC.getNumBonusInfos() is not greater than zero but an array is being allocated in CvCity::reset");
 		m_paiNoBonus = new int[GC.getNumBonusInfos()];
 		m_paiFreeBonus = new int[GC.getNumBonusInfos()];
-		m_paiAbsorbedBonus = new int[GC.getNumBonusInfos()];	// added by this mod
+		m_paiAbsorbedBonus = new int[GC.getNumBonusInfos()];	// added by Trait Workshop
 		m_paiNumBonuses = new int[GC.getNumBonusInfos()];
 		m_paiNumCorpProducedBonuses = new int[GC.getNumBonusInfos()];
 		for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
@@ -817,7 +817,7 @@ void CvCity::kill(bool bUpdatePlotGroups)
 		setNumFreeBuilding(((BuildingTypes)iI), 0);
 	}
 
-	updateAqueduct(true);	// LongAqueduct of the traits (added by this mod): gone with the building, here to be safe
+	updateAqueduct(true);	// LongAqueduct of the traits (added by Trait Workshop): gone with the building, here to be safe
 
 	for (iI = 0; iI < GC.getNumSpecialistInfos(); iI++)
 	{
@@ -927,7 +927,7 @@ void CvCity::kill(bool bUpdatePlotGroups)
 	CvEventReporter::getInstance().cityLost(this);
 
 	// A city without citizens and buildings still has what its owner gives every city (CommerceChanges, YieldChanges and
-	// CityEffects of the traits and the like). The owner must not keep it in its total commerce (added by this mod)
+	// CityEffects of the traits and the like). The owner must not keep it in its total commerce (added by Trait Workshop)
 	for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
 	{
 		GET_PLAYER(getOwnerINLINE()).changeCommerceRate(((CommerceTypes)iI), -(m_aiCommerceRate[iI]));
@@ -964,7 +964,7 @@ void CvCity::kill(bool bUpdatePlotGroups)
 		}
 	}
 
-	GET_PLAYER(eOwner).updateNearbyCityCommerce();	// NearbyCityCommerce of the traits (added by this mod)
+	GET_PLAYER(eOwner).updateNearbyCityCommerce();	// NearbyCityCommerce of the traits (added by Trait Workshop)
 
 	GET_PLAYER(eOwner).updateMaintenance();
 
@@ -991,7 +991,7 @@ void CvCity::kill(bool bUpdatePlotGroups)
 }
 
 
-// PyOnBuilt (bBuilt) or PyOnBeginTurn of a building (added by this mod): CvHookInterface.py evaluates the expression with
+// PyOnBuilt (bBuilt) or PyOnBeginTurn of a building (added by Trait Workshop): CvHookInterface.py evaluates the expression with
 // pCity, pPlayer (the owner) and eBuilding
 void CvCity::doBuildingPythonHook(BuildingTypes eBuilding, bool bBuilt)
 {
@@ -1022,23 +1022,23 @@ void CvCity::doTurn()
 	setAirliftTargeted(false);
 	setCurrAirlift(0);
 
-	// Existing cities follow the radius of the owner, e.g. in a game saved before the radius changed (added by this mod)
+	// Existing cities follow the radius of the owner, e.g. in a game saved before the radius changed (added by Trait Workshop)
 	updatePlotRadius();
 	updateCultureRange(true);
 
-	updateAqueduct();	// LongAqueduct of the traits (added by this mod): the land may have changed
+	updateAqueduct();	// LongAqueduct of the traits (added by Trait Workshop): the land may have changed
 
-	// VicinityBonusYieldChanges of buildings (added by this mod): the plots of the city radius may have changed
+	// VicinityBonusYieldChanges of buildings (added by Trait Workshop): the plots of the city radius may have changed
 	updateDynamicBuildingYields();
 
-	// CityEffects of the traits (added by this mod): a CityCondition may have changed without a refresh of its own. Not the
+	// CityEffects of the traits (added by Trait Workshop): a CityCondition may have changed without a refresh of its own. Not the
 	// trade routes: CvPlayer::doTurn updates them after the cities
 	updateCityEffects(false);
 
-	// AngryYieldChanges and the like (added by this mod): before the growth and the production of this turn
+	// AngryYieldChanges and the like (added by Trait Workshop): before the growth and the production of this turn
 	updateMiseryChanges();
 
-	// PyOnBeginTurn of the buildings (added by this mod): once for each building the city has (not obsolete), before the
+	// PyOnBeginTurn of the buildings (added by Trait Workshop): once for each building the city has (not obsolete), before the
 	// growth and the production of this turn
 	for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
 	{
@@ -1060,11 +1060,11 @@ void CvCity::doTurn()
 
 	doProduction(bAllowNoProduction);
 
-	// HurryUnitExperiences (added by this mod): a hurry counts only for the production of this turn
+	// HurryUnitExperiences (added by Trait Workshop): a hurry counts only for the production of this turn
 	m_eHurriedUnit = NO_UNIT;
 	m_eHurriedUnitHurry = NO_HURRY;
 
-	// bRevealWonderProduction (added by this mod): checked once a turn, after the AI has chosen its production
+	// bRevealWonderProduction (added by Trait Workshop): checked once a turn, after the AI has chosen its production
 	doRevealedWonderAnnouncement();
 
 	doDecay();
@@ -1090,7 +1090,7 @@ void CvCity::doTurn()
 					if (pLoopPlot->isBeingWorked())
 					{
 						pLoopPlot->doImprovement();
-						pLoopPlot->doImprovementTransform(this);	// Transform of the improvements (added by this mod)
+						pLoopPlot->doImprovementTransform(this);	// Transform of the improvements (added by Trait Workshop)
 					}
 				}
 			}
@@ -1192,7 +1192,7 @@ void CvCity::doTurn()
 
 			iCount += getTradeYield((YieldTypes)iI);
 			iCount += getCorporationYield((YieldTypes)iI);
-			iCount += getBonusCountYield((YieldTypes)iI);	// added by this mod
+			iCount += getBonusCountYield((YieldTypes)iI);	// added by Trait Workshop
 
 			FAssert(iCount == getBaseYieldRate((YieldTypes)iI));
 		}
@@ -1236,7 +1236,7 @@ bool CvCity::canBeSelected() const
 			return true;
 		}
 
-		// Barbarian/bCityView of the traits (added by this mod): a barbarian city the team has found
+		// Barbarian/bCityView of the traits (added by Trait Workshop): a barbarian city the team has found
 		if (isBarbarian() && GET_TEAM(GC.getGameINLINE().getActiveTeam()).isBarbarianCityView() &&
 			isRevealed(GC.getGameINLINE().getActiveTeam(), false))
 		{
@@ -1375,7 +1375,7 @@ void CvCity::doTask(TaskTypes eTask, int iData1, int iData2, bool bOption, bool 
 		break;
 
 	case TASK_GIFT:
-		// Barbarian/bHandOverCities of the traits (added by this mod): handed to the barbarians, with defenders
+		// Barbarian/bHandOverCities of the traits (added by Trait Workshop): handed to the barbarians, with defenders
 		if (iData1 == BARBARIAN_PLAYER)
 		{
 			GET_PLAYER(getOwnerINLINE()).handOverToBarbarians(this);
@@ -1486,7 +1486,7 @@ int CvCity::getCityPlotIndex(const CvPlot* pPlot) const
 }
 
 
-// NULL also for an index outside the radius of this city (changed by this mod)
+// NULL also for an index outside the radius of this city (changed by Trait Workshop)
 CvPlot* CvCity::getCityIndexPlot(int iIndex) const
 {
 	if ((iIndex < 0) || (iIndex >= getNumCityPlots()))
@@ -1619,7 +1619,7 @@ bool CvCity::canWork(CvPlot* pPlot) const
 		return false;
 	}
 
-	// A polder (bMakesPassable) is worked like land (changed by this mod)
+	// A polder (bMakesPassable) is worked like land (changed by Trait Workshop)
 	if (pPlot->isWater() && !pPlot->isImprovementPassable())
 	{
 		if (!(GET_TEAM(getTeam()).isWaterWork()))
@@ -2023,7 +2023,7 @@ bool CvCity::isTeamWondersMaxed() const
 
 bool CvCity::isNationalWondersMaxed() const
 {
-	// The traits can replace the GlobalDefines (changed by this mod)
+	// The traits can replace the GlobalDefines (changed by Trait Workshop)
 	int iMaxNumWonders = GET_PLAYER(getOwnerINLINE()).getMaxNationalWondersPerCity();
 
 	if (iMaxNumWonders == -1)
@@ -2132,7 +2132,7 @@ bool CvCity::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool b
 	return true;
 }
 
-// The city prerequisites of a unit (added by this mod), the same as for the buildings. The terrains, features and resources
+// The city prerequisites of a unit (added by Trait Workshop), the same as for the buildings. The terrains, features and resources
 // of the city radius, which a city can do little about, are checked before bTestVisible, so the unit is not listed. The
 // population is only checked when the unit is started, as for the buildings.
 bool CvCity::hasCityPrereqs(UnitTypes eUnit, bool bContinue, bool bTestVisible) const
@@ -2271,7 +2271,7 @@ bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVis
 			return false;
 		}
 
-		// PrereqOrTraits of the corporation (added by this mod): only the players with one of the traits found it
+		// PrereqOrTraits of the corporation (added by Trait Workshop): only the players with one of the traits found it
 		if (!GET_PLAYER(getOwnerINLINE()).hasPrereqOrTrait(GC.getCorporationInfo(eCorporation).getPrereqOrTraitsVector()))
 		{
 			return false;
@@ -2294,7 +2294,7 @@ bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVis
 		return false;
 	}
 
-	// City radius prerequisites a city can do little about (added by this mod): checked before bTestVisible, as bRiver, so
+	// City radius prerequisites a city can do little about (added by Trait Workshop): checked before bTestVisible, as bRiver, so
 	// the building is not listed. Not part of isValidBuildingLocation, which also decides what survives a conquest.
 	CvBuildingInfo& kPrereqBuilding = GC.getBuildingInfo(eBuilding);
 	if (!hasPrereqOrTerrains(kPrereqBuilding.getPrereqOrTerrainsVector()) || !hasPrereqOrFeatures(kPrereqBuilding.getPrereqOrFeaturesVector()) ||
@@ -2377,7 +2377,7 @@ bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVis
 				return false;
 			}
 
-			// PrereqOrTraits of the corporation (added by this mod)
+			// PrereqOrTraits of the corporation (added by Trait Workshop)
 			if (!GET_PLAYER(getOwnerINLINE()).hasPrereqOrTrait(GC.getCorporationInfo(eCorporation).getPrereqOrTraitsVector()))
 			{
 				return false;
@@ -2455,14 +2455,14 @@ bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVis
 			}
 		}
 
-		// PrereqAndSettledSpecialists and PrereqOrSettledSpecialists (added by this mod): also needed while the building is
+		// PrereqAndSettledSpecialists and PrereqOrSettledSpecialists (added by Trait Workshop): also needed while the building is
 		// under construction, as the other prerequisites (bContinue)
 		if (!hasPrereqAndSettledSpecialists(eBuilding) || !hasPrereqOrSettledSpecialists(eBuilding))
 		{
 			return false;
 		}
 
-		// City prerequisites (added by this mod)
+		// City prerequisites (added by Trait Workshop)
 		if (!hasPrereqOrBuildingClasses(eBuilding) || !hasPrereqNotInCityBuildingClasses(eBuilding))
 		{
 			return false;
@@ -2532,7 +2532,7 @@ bool CvCity::canCreate(ProjectTypes eProject, bool bContinue, bool bTestVisible)
 		return false;
 	}
 
-	// RelocateDirection of the project (added by this mod): only toward a plot the city can move to. Hidden otherwise,
+	// RelocateDirection of the project (added by Trait Workshop): only toward a plot the city can move to. Hidden otherwise,
 	// so the list shows only the directions that are possible now
 	if (GC.getProjectInfo(eProject).getRelocateDirection() != NO_DIRECTION)
 	{
@@ -2773,7 +2773,7 @@ int CvCity::getProductionExperience(UnitTypes eUnit)
 		}
 	}
 
-	// iExperiencePerReligion of the traits of the owner (added by this mod): for each religion in the city
+	// iExperiencePerReligion of the traits of the owner (added by Trait Workshop): for each religion in the city
 	iExperience += GET_PLAYER(getOwnerINLINE()).getExperiencePerReligion() * getReligionCount();
 
 	return std::max(0, iExperience);
@@ -2786,7 +2786,7 @@ void CvCity::addProductionExperience(CvUnit* pUnit, bool bConscript)
 
 	if (pUnit->canAcquirePromotionAny())
 	{
-		// bNoConscriptExperiencePenalty of the traits (added by this mod): drafted units get all of it
+		// bNoConscriptExperiencePenalty of the traits (added by Trait Workshop): drafted units get all of it
 		pUnit->changeExperience(getProductionExperience(pUnit->getUnitType()) / ((bConscript && !GET_PLAYER(getOwnerINLINE()).isNoConscriptExperiencePenalty()) ? 2 : 1));
 	}
 
@@ -3502,7 +3502,7 @@ int CvCity::getProductionModifier(UnitTypes eUnit) const
 		if (hasBonus((BonusTypes)iI))
 		{
 			iMultiplier += GC.getUnitInfo(eUnit).getBonusProductionModifier(iI);
-			iMultiplier += GET_PLAYER(getOwnerINLINE()).getTraitBonusProductionModifier((BonusTypes)iI, false);	// BonusProductionModifiers of the traits (added by this mod)
+			iMultiplier += GET_PLAYER(getOwnerINLINE()).getTraitBonusProductionModifier((BonusTypes)iI, false);	// BonusProductionModifiers of the traits (added by Trait Workshop)
 		}
 	}
 
@@ -3536,7 +3536,7 @@ int CvCity::getProductionModifier(BuildingTypes eBuilding) const
 		if (hasBonus((BonusTypes)iI))
 		{
 			iMultiplier += GC.getBuildingInfo(eBuilding).getBonusProductionModifier(iI);
-			iMultiplier += GET_PLAYER(getOwnerINLINE()).getTraitBonusProductionModifier((BonusTypes)iI, isWorldWonderClass((BuildingClassTypes)GC.getBuildingInfo(eBuilding).getBuildingClassType()));	// BonusProductionModifiers of the traits (added by this mod)
+			iMultiplier += GET_PLAYER(getOwnerINLINE()).getTraitBonusProductionModifier((BonusTypes)iI, isWorldWonderClass((BuildingClassTypes)GC.getBuildingInfo(eBuilding).getBuildingClassType()));	// BonusProductionModifiers of the traits (added by Trait Workshop)
 		}
 	}
 
@@ -3550,10 +3550,10 @@ int CvCity::getProductionModifier(BuildingTypes eBuilding) const
 
 	iMultiplier += getCapitalBuildingProductionModifier(eBuilding);
 
-	// CityPlotBuildingProductionModifiers of the traits of the owner (added by this mod)
+	// CityPlotBuildingProductionModifiers of the traits of the owner (added by Trait Workshop)
 	iMultiplier += getCityPlotBuildingProductionModifier(eBuilding);
 
-	// BuildingProductionModifiers of the CityEffects of the traits of the owner (added by this mod)
+	// BuildingProductionModifiers of the CityEffects of the traits of the owner (added by Trait Workshop)
 	iMultiplier += getCityEffectBuildingProductionModifier(eBuilding);
 
 /************************************************************************************************/
@@ -3570,7 +3570,7 @@ int CvCity::getProductionModifier(BuildingTypes eBuilding) const
 
 
 // The plots of the city radius in the territory of the owner, not the city plot, of the terrain and/or the feature (added by
-// this mod; NO_TERRAIN or NO_FEATURE: any). TERRAIN_HILL counts hills (with their terrain too), TERRAIN_PEAK counts peaks
+// Trait Workshop; NO_TERRAIN or NO_FEATURE: any). TERRAIN_HILL counts hills (with their terrain too), TERRAIN_PEAK counts peaks
 // (not the terrain under them). For CityPlotBuildingProductionModifiers of the traits
 int CvCity::countCityPlots(TerrainTypes eTerrain, FeatureTypes eFeature) const
 {
@@ -3625,7 +3625,7 @@ int CvCity::countCityPlots(TerrainTypes eTerrain, FeatureTypes eFeature) const
 	return iCount;
 }
 
-// CityPlotBuildingProductionModifiers of the traits of the owner (added by this mod): for each item whose target is the
+// CityPlotBuildingProductionModifiers of the traits of the owner (added by Trait Workshop): for each item whose target is the
 // building (its building class, its special building, any religious building with bReligiousBuildings, any world wonder
 // with bWorldWonders), the % times the plots counted by countCityPlots
 int CvCity::getCityPlotBuildingProductionModifier(BuildingTypes eBuilding) const
@@ -3667,7 +3667,7 @@ int CvCity::getCityPlotBuildingProductionModifier(BuildingTypes eBuilding) const
 	return iModifier;
 }
 
-// iWonderGreatPeopleTurns and iWonderProductionCulturePercent of the traits of the owner (added by this mod): a world wonder
+// iWonderGreatPeopleTurns and iWonderProductionCulturePercent of the traits of the owner (added by Trait Workshop): a world wonder
 // completed by production (popOrder; not a conquered one, not a holy shrine or headquarters, which are not produced)
 void CvCity::doWonderCompletedTraits(BuildingTypes eBuilding, int iProductionNeeded)
 {
@@ -3715,7 +3715,7 @@ void CvCity::doWonderCompletedTraits(BuildingTypes eBuilding, int iProductionNee
 }
 
 // iCapitalBuildingProductionModifier of the traits of the owner, for a building the capital has, in the other cities
-// (added by this mod)
+// (added by Trait Workshop)
 int CvCity::getCapitalBuildingProductionModifier(BuildingTypes eBuilding) const
 {
 	CvCity* pCapital = GET_PLAYER(getOwnerINLINE()).getCapitalCity();
@@ -3728,7 +3728,7 @@ int CvCity::getCapitalBuildingProductionModifier(BuildingTypes eBuilding) const
 	return GET_PLAYER(getOwnerINLINE()).getCapitalBuildingProductionModifier();
 }
 
-// BuildingProductionModifiers of the CityEffects of the traits of the owner (added by this mod): % for the class of the
+// BuildingProductionModifiers of the CityEffects of the traits of the owner (added by Trait Workshop): % for the class of the
 // building, in a city that meets the CityCondition of the item (a former capital of another player with bFormerCapital)
 int CvCity::getCityEffectBuildingProductionModifier(BuildingTypes eBuilding) const
 {
@@ -3755,7 +3755,7 @@ int CvCity::getProductionModifier(ProjectTypes eProject) const
 		if (hasBonus((BonusTypes)iI))
 		{
 			iMultiplier += GC.getProjectInfo(eProject).getBonusProductionModifier(iI);
-			iMultiplier += GET_PLAYER(getOwnerINLINE()).getTraitBonusProductionModifier((BonusTypes)iI, false);	// BonusProductionModifiers of the traits (added by this mod)
+			iMultiplier += GET_PLAYER(getOwnerINLINE()).getTraitBonusProductionModifier((BonusTypes)iI, false);	// BonusProductionModifiers of the traits (added by Trait Workshop)
 		}
 	}
 
@@ -3781,7 +3781,7 @@ int CvCity::getProductionDifference(int iProductionNeeded, int iProduction, int 
 
 	int iFoodProduction = ((bFoodProduction) ? std::max(0, (getYieldRate(YIELD_FOOD) - foodConsumption(true))) : 0);
 
-	int iOverflow = ((bOverflow) ? (getOverflowProduction() + getFeatureProduction() + getImprovementProduction()) : 0);	// getImprovementProduction added by this mod
+	int iOverflow = ((bOverflow) ? (getOverflowProduction() + getFeatureProduction() + getImprovementProduction()) : 0);	// getImprovementProduction added by Trait Workshop
 
 	return (((getBaseYieldRate(YIELD_PRODUCTION) + iOverflow) * getBaseYieldRateModifier(YIELD_PRODUCTION, iProductionModifier)) / 100 + iFoodProduction);
 
@@ -3822,7 +3822,7 @@ int CvCity::getExtraProductionDifference(int iExtra, int iModifier) const
 
 bool CvCity::canHurry(HurryTypes eHurry, bool bTestVisible) const
 {
-	// Hurrys of the traits of the owner (added by this mod): the item in production without the civic
+	// Hurrys of the traits of the owner (added by Trait Workshop): the item in production without the civic
 	if (!(GET_PLAYER(getOwnerINLINE()).canHurry(eHurry)) && !GET_PLAYER(getOwnerINLINE()).isTraitHurry(eHurry, getProductionUnit(), getProductionBuilding()))
 	{
 		return false;
@@ -3861,7 +3861,7 @@ bool CvCity::canHurry(HurryTypes eHurry, bool bTestVisible) const
 
 bool CvCity::canHurryUnit(HurryTypes eHurry, UnitTypes eUnit, bool bIgnoreNew) const
 {
-	if (!(GET_PLAYER(getOwnerINLINE()).canHurry(eHurry)) && !GET_PLAYER(getOwnerINLINE()).isTraitHurry(eHurry, eUnit, NO_BUILDING))	// Hurrys of the traits (added by this mod)
+	if (!(GET_PLAYER(getOwnerINLINE()).canHurry(eHurry)) && !GET_PLAYER(getOwnerINLINE()).isTraitHurry(eHurry, eUnit, NO_BUILDING))	// Hurrys of the traits (added by Trait Workshop)
 	{
 		return false;
 	}
@@ -3891,7 +3891,7 @@ bool CvCity::canHurryUnit(HurryTypes eHurry, UnitTypes eUnit, bool bIgnoreNew) c
 
 bool CvCity::canHurryBuilding(HurryTypes eHurry, BuildingTypes eBuilding, bool bIgnoreNew) const
 {
-	if (!(GET_PLAYER(getOwnerINLINE()).canHurry(eHurry)) && !GET_PLAYER(getOwnerINLINE()).isTraitHurry(eHurry, NO_UNIT, eBuilding))	// Hurrys of the traits (added by this mod)
+	if (!(GET_PLAYER(getOwnerINLINE()).canHurry(eHurry)) && !GET_PLAYER(getOwnerINLINE()).isTraitHurry(eHurry, NO_UNIT, eBuilding))	// Hurrys of the traits (added by Trait Workshop)
 	{
 		return false;
 	}
@@ -3935,7 +3935,7 @@ void CvCity::hurry(HurryTypes eHurry)
 	iHurryPopulation = hurryPopulation(eHurry);
 	iHurryAngerLength = hurryAngerLength(eHurry);
 
-	// iExperience of Hurrys of the traits (added by this mod): the unit completed this turn gets the experience (popOrder)
+	// iExperience of Hurrys of the traits (added by Trait Workshop): the unit completed this turn gets the experience (popOrder)
 	if (isProductionUnit())
 	{
 		m_eHurriedUnit = getProductionUnit();
@@ -3957,7 +3957,7 @@ void CvCity::hurry(HurryTypes eHurry)
 	// Python Event
 	CvEventReporter::getInstance().cityHurry(this, eHurry);
 
-	// PyOnCityHurry of the traits of the owner (added by this mod)
+	// PyOnCityHurry of the traits of the owner (added by Trait Workshop)
 	GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_CITY_HURRY, CvTraitHookArgs().addCity(this).addInt(eHurry));
 }
 
@@ -4025,7 +4025,7 @@ int CvCity::getConscriptPopulation() const
 		return 0;
 	}
 
-	// Conscription/iPopulationModifier of the traits (added by this mod): % to the unit cost, still at least 1 population
+	// Conscription/iPopulationModifier of the traits (added by Trait Workshop): % to the unit cost, still at least 1 population
 	int iCost = GC.getUnitInfo(eConscriptUnit).getProductionCost();
 	iCost *= std::max(0, 100 + GET_PLAYER(getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getConscriptPopulationModifier));
 	iCost /= 100;
@@ -4040,7 +4040,7 @@ int CvCity::conscriptMinCityPopulation() const
 
 	iPopulation = GC.getDefineINT("CONSCRIPT_MIN_CITY_POPULATION");
 
-	// Conscription/iMinCityPopulationChange of the traits (added by this mod)
+	// Conscription/iMinCityPopulationChange of the traits (added by Trait Workshop)
 	iPopulation = std::max(0, iPopulation + GET_PLAYER(getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getConscriptMinCityPopulationChange));
 
 	iPopulation += getConscriptPopulation();
@@ -4058,7 +4058,7 @@ int CvCity::flatConscriptAngerLength() const
 	iAnger *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getHurryConscriptAngerPercent();
 	iAnger /= 100;
 
-	// Conscription/iAngerLengthPercent of the traits (added by this mod)
+	// Conscription/iAngerLengthPercent of the traits (added by Trait Workshop)
 	iAnger *= std::max(0, 100 + GET_PLAYER(getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getConscriptAngerLengthPercent));
 	iAnger /= 100;
 
@@ -4066,14 +4066,14 @@ int CvCity::flatConscriptAngerLength() const
 }
 
 
-// CONSCRIPT_MIN_CULTURE_PERCENT with Conscription/iMinCulturePercentChange of the traits, from 0 to 100 (added by this mod)
+// CONSCRIPT_MIN_CULTURE_PERCENT with Conscription/iMinCulturePercentChange of the traits, from 0 to 100 (added by Trait Workshop)
 int CvCity::conscriptMinCulturePercent() const
 {
 	return range(GC.getDefineINT("CONSCRIPT_MIN_CULTURE_PERCENT") + GET_PLAYER(getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getConscriptMinCulturePercentChange), 0, 100);
 }
 
 
-// CONSCRIPT_POP_ANGER with Conscription/iPopAngerChange of the traits, at least 0 (added by this mod)
+// CONSCRIPT_POP_ANGER with Conscription/iPopAngerChange of the traits, at least 0 (added by Trait Workshop)
 int CvCity::conscriptPopAnger() const
 {
 	return std::max(0, GC.getDefineINT("CONSCRIPT_POP_ANGER") + GET_PLAYER(getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getConscriptPopAngerChange));
@@ -4107,7 +4107,7 @@ bool CvCity::canConscript() const
 		return false;
 	}
 
-	if (plot()->calculateTeamCulturePercent(getTeam()) < conscriptMinCulturePercent())	// the traits (added by this mod)
+	if (plot()->calculateTeamCulturePercent(getTeam()) < conscriptMinCulturePercent())	// the traits (added by Trait Workshop)
 	{
 		return false;
 	}
@@ -4204,7 +4204,7 @@ int CvCity::getBonusHealth(BonusTypes eBonus) const
 		iHealth += getNumActiveBuilding((BuildingTypes)iI) * GC.getBuildingInfo((BuildingTypes) iI).getBonusHealthChanges(eBonus);
 	}
 
-	// BonusHealthChanges of the traits of the owner (added by this mod): shown with the bonus on the city screen
+	// BonusHealthChanges of the traits of the owner (added by Trait Workshop): shown with the bonus on the city screen
 	iHealth += GET_PLAYER(getOwnerINLINE()).getTraitBonusHealth(eBonus);
 
 	return iHealth;
@@ -4223,7 +4223,7 @@ int CvCity::getBonusHappiness(BonusTypes eBonus) const
 		iHappiness += getNumActiveBuilding((BuildingTypes)iI) * GC.getBuildingInfo((BuildingTypes) iI).getBonusHappinessChanges(eBonus);
 	}
 
-	// BonusHappinessChanges of the traits of the owner (added by this mod): shown with the bonus on the city screen
+	// BonusHappinessChanges of the traits of the owner (added by Trait Workshop): shown with the bonus on the city screen
 	iHappiness += GET_PLAYER(getOwnerINLINE()).getTraitBonusHappiness(eBonus);
 
 	return iHappiness;
@@ -4329,7 +4329,7 @@ void CvCity::processBonus(BonusTypes eBonus, int iChange)
 		changeBonusYieldRateModifier(((YieldTypes)iI), (getBonusYieldRateModifier(((YieldTypes)iI), eBonus) * iChange));
 	}
 
-	// The city effects of FFH2 (added by this mod)
+	// The city effects of FFH2 (added by Trait Workshop)
 	CvBonusInfo& kBonus = GC.getBonusInfo(eBonus);
 
 	if (kBonus.getGreatPeopleRateModifier() != 0)
@@ -4392,7 +4392,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bObsolet
 			changeFreePromotionCount(((PromotionTypes)(GC.getBuildingInfo(eBuilding).getFreePromotion())), iChange);
 		}
 
-		// GlobalBuildingExtraCommerces (added by this mod): in the block of the effects that end with the building's obsolescence
+		// GlobalBuildingExtraCommerces (added by Trait Workshop): in the block of the effects that end with the building's obsolescence
 		for (iI = 0; iI < GC.getBuildingInfo(eBuilding).getNumGlobalBuildingExtraCommerces(); iI++)
 		{
 			const BuildingChange& kExtra = GC.getBuildingInfo(eBuilding).getGlobalBuildingExtraCommerce(iI);
@@ -4402,7 +4402,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bObsolet
 		changeEspionageDefenseModifier(GC.getBuildingInfo(eBuilding).getEspionageDefenseModifier() * iChange);
 		changeGreatPeopleRateModifier(GC.getBuildingInfo(eBuilding).getGreatPeopleRateModifier() * iChange);
 		changeFreeExperience(GC.getBuildingInfo(eBuilding).getFreeExperience() * iChange);
-		// iBaseFreeUnits (added by this mod)
+		// iBaseFreeUnits (added by Trait Workshop)
 		GET_PLAYER(getOwnerINLINE()).changeBaseFreeUnits(GC.getBuildingInfo(eBuilding).getBaseFreeUnits() * iChange);
 		changeMaxFoodKeptPercent(GC.getBuildingInfo(eBuilding).getFoodKept() * iChange);
 		changeMaxAirlift(GC.getBuildingInfo(eBuilding).getAirlift() * iChange);
@@ -4479,7 +4479,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bObsolet
 		FAssertMsg((0 < GC.getNumBonusInfos()) && "GC.getNumBonusInfos() is not greater than zero but an array is being allocated in CvPlotGroup::reset", "GC.getNumBonusInfos() is not greater than zero but an array is being allocated in CvPlotGroup::reset");
 		for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
 		{
-			// As many times as processBonus counts the bonus: once per copy with bModifierPerBonus (changed by this mod)
+			// As many times as processBonus counts the bonus: once per copy with bModifierPerBonus (changed by Trait Workshop)
 			int iBonusCount = getBonusEffectCount((BonusTypes)iI);
 
 			if (iBonusCount > 0)
@@ -4547,7 +4547,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bObsolet
 
 		GC.getGameINLINE().processBuilding(eBuilding, iChange);
 
-		// FreeTraits (added by this mod): the owner has the traits while one of its cities has the building (not obsolete)
+		// FreeTraits (added by Trait Workshop): the owner has the traits while one of its cities has the building (not obsolete)
 		for (iI = 0; iI < GC.getBuildingInfo(eBuilding).getNumFreeTraits(); iI++)
 		{
 			GET_PLAYER(getOwnerINLINE()).changeFreeTraitCount((TraitTypes)GC.getBuildingInfo(eBuilding).getFreeTraits(iI), iChange);
@@ -4579,27 +4579,27 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bObsolet
 
 	updateBuildingCommerce();
 
-	// Tech changes of the building (added by this mod): the building count and obsolescence are already updated here
+	// Tech changes of the building (added by Trait Workshop): the building count and obsolescence are already updated here
 	if (GC.getBuildingInfo(eBuilding).getNumBuildingChanges() > 0)
 	{
 		updateDynamicBuildingYields();
 		updateBuildingChangeSpecialists();
 	}
 
-	// World wonder changes of the building (added by this mod): the building count and obsolescence are already updated
+	// World wonder changes of the building (added by Trait Workshop): the building count and obsolescence are already updated
 	// here. The world wonder count is updated after this (changeNumWorldWonders updates again).
 	if (GC.getBuildingInfo(eBuilding).isAnyWorldWonderChange())
 	{
 		GET_PLAYER(getOwnerINLINE()).updateWorldWonderEffects();
 	}
 
-	// LongAqueduct of the traits (added by this mod): the building count and obsolescence are already updated here
+	// LongAqueduct of the traits (added by Trait Workshop): the building count and obsolescence are already updated here
 	if (getAqueductSource() != NULL || GET_PLAYER(getOwnerINLINE()).hasTraitFlag(&CvTraitInfo::isLongAqueductBuildingClass, GC.getBuildingInfo(eBuilding).getBuildingClassType()))
 	{
 		updateAqueduct();
 	}
 
-	// Building iPlotRadius (added by this mod): the building count and obsolescence are already updated here
+	// Building iPlotRadius (added by Trait Workshop): the building count and obsolescence are already updated here
 	if (GC.getBuildingInfo(eBuilding).getPlotRadius() > 0)
 	{
 		updatePlotRadius();
@@ -4651,10 +4651,10 @@ void CvCity::processSpecialist(SpecialistTypes eSpecialist, int iChange)
 
 	changeSpecialistFreeExperience(GC.getSpecialistInfo(eSpecialist).getExperience() * iChange);
 
-	processSpecialistCityEffects(eSpecialist, iChange);	// added by this mod
+	processSpecialistCityEffects(eSpecialist, iChange);	// added by Trait Workshop
 }
 
-// City effects of the specialists (added by this mod): the values with the same names as the building tags are added
+// City effects of the specialists (added by Trait Workshop): the values with the same names as the building tags are added
 // like a building's (CvCity::processBuilding). FeatureHappinessChanges, ExtraSpecialistCommerces and bNoAnarchyDisorder
 // are counted from the specialists of the city when needed (getSpecialistCount + getFreeSpecialistCount), so they only
 // need an update here
@@ -4722,7 +4722,7 @@ void CvCity::processSpecialistCityEffects(SpecialistTypes eSpecialist, int iChan
 	}
 }
 
-// A specialist of the city (assigned or free) has the flag (added by this mod)
+// A specialist of the city (assigned or free) has the flag (added by Trait Workshop)
 bool CvCity::hasSpecialistFlag(bool (CvSpecialistInfo::*pfFlag)() const) const
 {
 	int iI;
@@ -4741,13 +4741,13 @@ bool CvCity::hasSpecialistFlag(bool (CvSpecialistInfo::*pfFlag)() const) const
 	return false;
 }
 
-// bNoAnarchyDisorder of a specialist of the city (added by this mod)
+// bNoAnarchyDisorder of a specialist of the city (added by Trait Workshop)
 bool CvCity::isNoAnarchyDisorder() const
 {
 	return hasSpecialistFlag(&CvSpecialistInfo::isNoAnarchyDisorder);
 }
 
-// ExtraSpecialistCommerces of a specialist of the city (added by this mod)
+// ExtraSpecialistCommerces of a specialist of the city (added by Trait Workshop)
 bool CvCity::isAnyExtraSpecialistCommerce() const
 {
 	return hasSpecialistFlag(&CvSpecialistInfo::isAnyExtraSpecialistCommerce);
@@ -4828,7 +4828,7 @@ bool CvCity::isCoastal(int iMinWaterSize) const
 	return plot()->isCoastalLand(iMinWaterSize);
 }
 
-// The conditions of a CityCondition about the place (added by this mod), for a city of ePlayer on pPlot. The conditions are
+// The conditions of a CityCondition about the place (added by Trait Workshop), for a city of ePlayer on pPlot. The conditions are
 // checked here and in isCityConditionMet only
 static bool isCityPlotConditionMet(const CityCondition& kCondition, const CvPlot* pPlot, PlayerTypes ePlayer)
 {
@@ -4861,7 +4861,7 @@ static bool isCityPlotConditionMet(const CityCondition& kCondition, const CvPlot
 	return true;
 }
 
-// CityCondition of the CityEffects and the CityFoundedUnits of the traits (added by this mod): true if the city meets every
+// CityCondition of the CityEffects and the CityFoundedUnits of the traits (added by Trait Workshop): true if the city meets every
 // condition that is set
 bool CvCity::isCityConditionMet(const CityCondition& kCondition) const
 {
@@ -4894,7 +4894,7 @@ bool CvCity::isCityConditionMet(const CityCondition& kCondition) const
 	return isCityPlotConditionMet(kCondition, plot(), getOwnerINLINE());
 }
 
-// The same for a city ePlayer would found on pPlot (added by this mod; CvPlayerAI::AI_nearbyCityFoundValue): it is not the
+// The same for a city ePlayer would found on pPlot (added by Trait Workshop; CvPlayerAI::AI_nearbyCityFoundValue): it is not the
 // capital, comes from no other player and has no religion yet. iMinPopulation is left out, as the city grows
 bool CvCity::isNewCityConditionMet(const CityCondition& kCondition, const CvPlot* pPlot, PlayerTypes ePlayer)
 {
@@ -4906,7 +4906,7 @@ bool CvCity::isNewCityConditionMet(const CityCondition& kCondition, const CvPlot
 	return isCityPlotConditionMet(kCondition, pPlot, ePlayer);
 }
 
-// CityEffects of the traits of the owner (added by this mod): counts the values the game keeps again (the flat yields and
+// CityEffects of the traits of the owner (added by Trait Workshop): counts the values the game keeps again (the flat yields and
 // TerrainYieldPercents in the base yield rates, the commerce rates, the yield ranks, the trade routes); the rest is counted when
 // used. Called where a CityCondition may change: the population, the religions, the state religion, the capital, the owner and
 // the plot of the city, a river dug next to it. The start of the turn does the rest (e.g. an oasis that appears next to the
@@ -4934,7 +4934,7 @@ void CvCity::updateCityEffects(bool bTradeRoutes)
 
 bool CvCity::isDisorder() const
 {
-	// bNoAnarchyDisorder of the specialists (added by this mod): the city keeps working during the anarchy
+	// bNoAnarchyDisorder of the specialists (added by Trait Workshop): the city keeps working during the anarchy
 	return (isOccupation() || (GET_PLAYER(getOwnerINLINE()).isAnarchy() && !isNoAnarchyDisorder()));
 }
 
@@ -5037,7 +5037,7 @@ int CvCity::getCulturePercentAnger() const
 	int iCulture;
 	int iI;
 
-	// bNoForeignCultureAnger of the traits of the owner (added by this mod)
+	// bNoForeignCultureAnger of the traits of the owner (added by Trait Workshop)
 	if (GET_PLAYER(getOwnerINLINE()).isNoForeignCultureAnger())
 	{
 		return 0;
@@ -5139,7 +5139,7 @@ int CvCity::getHurryPercentAnger(int iExtra) const
 
 int CvCity::getConscriptPercentAnger(int iExtra) const
 {
-	// Conscription/iPopAngerChange of the traits (added by this mod): no anger at all, without the rounding up, when it is 0
+	// Conscription/iPopAngerChange of the traits (added by Trait Workshop): no anger at all, without the rounding up, when it is 0
 	int iPopAnger = conscriptPopAnger();
 
 	if (getConscriptAngerTimer() == 0 || iPopAnger == 0)
@@ -5221,7 +5221,7 @@ int CvCity::getVassalUnhappiness() const
 }
 
 
-// iHappiness and iHealth of the specialists (added by this mod): for each specialist, assigned or free (settled great
+// iHappiness and iHealth of the specialists (added by Trait Workshop): for each specialist, assigned or free (settled great
 // people and the free specialists of buildings). The good ones are positive, the bad ones negative, as the bonuses.
 // Computed when asked, so nothing is saved
 static int getSpecialistTotal(const CvCity* pCity, int (CvSpecialistInfo::*pfValue)() const, bool bGood)
@@ -5244,7 +5244,7 @@ static int getSpecialistTotal(const CvCity* pCity, int (CvSpecialistInfo::*pfVal
 	return iTotal;
 }
 
-// Excommunication (added by this mod): the owner is excommunicated from a religion that the city has
+// Excommunication (added by Trait Workshop): the owner is excommunicated from a religion that the city has
 int CvCity::getExcommunicationUnhappiness() const
 {
 	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
@@ -5253,7 +5253,7 @@ int CvCity::getExcommunicationUnhappiness() const
 	return ((eReligion != NO_RELIGION && isHasReligion(eReligion)) ? kOwner.getExcommunicationUnhappiness() : 0);
 }
 
-// iHappinessPerReligion and CommercePerReligion of the traits of the owner (added by this mod): for each religion in the city
+// iHappinessPerReligion and CommercePerReligion of the traits of the owner (added by Trait Workshop): for each religion in the city
 int CvCity::getTraitReligionHappiness() const
 {
 	int iPerReligion = GET_PLAYER(getOwnerINLINE()).getHappinessPerReligion();
@@ -5286,7 +5286,7 @@ int CvCity::getSpecialistBadHealth() const
 	return getSpecialistTotal(this, &CvSpecialistInfo::getHealth, false);
 }
 
-// iStateReligionHealth of the traits of the owner, when the city has the state religion (added by this mod)
+// iStateReligionHealth of the traits of the owner, when the city has the state religion (added by Trait Workshop)
 int CvCity::getStateReligionTraitHealth() const
 {
 	ReligionTypes eStateReligion = GET_PLAYER(getOwnerINLINE()).getStateReligion();
@@ -5299,7 +5299,7 @@ int CvCity::getStateReligionTraitHealth() const
 	return GET_PLAYER(getOwnerINLINE()).getTraitStateReligionHealth();
 }
 
-// CommerceHealths of the traits of the owner (added by this mod): health per 100% of each commerce rate, as
+// CommerceHealths of the traits of the owner (added by Trait Workshop): health per 100% of each commerce rate, as
 // CommerceHappinesses for the happiness
 int CvCity::getTraitCommerceHealth() const
 {
@@ -5315,7 +5315,7 @@ int CvCity::getTraitCommerceHealth() const
 	return iHealth;
 }
 
-// iHealthPerReligion of the traits of the owner (added by this mod): for each religion in the city
+// iHealthPerReligion of the traits of the owner (added by Trait Workshop): for each religion in the city
 int CvCity::getTraitReligionHealth() const
 {
 	int iPerReligion = GET_PLAYER(getOwnerINLINE()).getHealthPerReligion();
@@ -5323,7 +5323,7 @@ int CvCity::getTraitReligionHealth() const
 }
 
 // The sum of BonusHappinessChanges (BonusHealthChanges) of the traits of the owner over the bonuses the city has (added by
-// this mod). bGood: the bonuses whose value is positive, else the negative ones, as the buildings in processBonus.
+// Trait Workshop). bGood: the bonuses whose value is positive, else the negative ones, as the buildings in processBonus.
 // With iBonusStackLimit of the traits, the copies after the first also count with their whole value (pfCityValue: the
 // bonus, the buildings and the traits), up to the limit. Not the bonuses with bModifierPerBonus: processBonus already
 // counts every copy of them
@@ -5383,7 +5383,7 @@ int CvCity::getTraitBonusHealth(bool bGood) const
 }
 
 // YieldChanges, YieldPerReligion, WorldWonderYieldChanges and GlobalWorldWonderYieldChanges of the traits of the owner, and
-// TerrainYieldPercents, YieldChanges and PopulationYieldPercents of their CityEffects (added by this mod). A part of
+// TerrainYieldPercents, YieldChanges and PopulationYieldPercents of their CityEffects (added by Trait Workshop). A part of
 // calculateDynamicBuildingYield, so updateDynamicBuildingYields adds it to the base yield rate
 int CvCity::getTraitYield(YieldTypes eIndex) const
 {
@@ -5401,7 +5401,7 @@ int CvCity::getTraitYield(YieldTypes eIndex) const
 	return iYield;
 }
 
-// TerrainYieldPercents of the CityEffects of the traits of the owner (added by this mod): in a city that meets the
+// TerrainYieldPercents of the CityEffects of the traits of the owner (added by Trait Workshop): in a city that meets the
 // CityCondition of the item, the sum of the values (1/100) of the terrains of the plots of its city radius the owner owns,
 // rounded down. The city plot counts too. A part of the dynamic yield: updated at the start of the turn, when the traits
 // change and when the capital moves (CvPlayer::setCapitalCity)
@@ -5429,7 +5429,7 @@ int CvCity::getTraitCityTerrainYield(YieldTypes eIndex) const
 	return iTimes100 / 100;
 }
 
-// iHappiness, iHealth, iFreeSpecialist and iTradeRoutes of the CityEffects of the traits of the owner (added by this mod): the
+// iHappiness, iHealth, iFreeSpecialist and iTradeRoutes of the CityEffects of the traits of the owner (added by Trait Workshop): the
 // sum over the items whose CityCondition the city meets. Counted when used
 int CvCity::getCityEffectHappiness() const
 {
@@ -5451,7 +5451,7 @@ int CvCity::getCityEffectTradeRoutes() const
 	return GET_PLAYER(getOwnerINLINE()).sumCityEffectValues(this, &CityEffect::getTradeRoutes);
 }
 
-// YieldChanges / CommerceChanges of the CityEffects (added by this mod): flat yield and commerce of the city. The yield is a
+// YieldChanges / CommerceChanges of the CityEffects (added by Trait Workshop): flat yield and commerce of the city. The yield is a
 // part of getTraitYield, the commerce of getBaseCommerceRateTimes100
 int CvCity::getCityEffectYield(YieldTypes eIndex) const
 {
@@ -5463,7 +5463,7 @@ int CvCity::getCityEffectCommerce(CommerceTypes eIndex) const
 	return GET_PLAYER(getOwnerINLINE()).sumCityEffectValues(this, &CityEffect::getCommerceChange, eIndex);
 }
 
-// PopulationYieldPercents / PopulationCommercePercents of the CityEffects (added by this mod): the values (1/100) for each
+// PopulationYieldPercents / PopulationCommercePercents of the CityEffects (added by Trait Workshop): the values (1/100) for each
 // population of the city, angry citizens too. The yield is added up and rounded down; the commerce keeps its fraction, as the
 // game counts it in 1/100
 int CvCity::getPopulationYield(YieldTypes eIndex) const
@@ -5476,7 +5476,7 @@ int CvCity::getPopulationCommerceTimes100(CommerceTypes eIndex) const
 	return GET_PLAYER(getOwnerINLINE()).sumCityEffectValues(this, &CityEffect::getPopulationCommercePercent, eIndex) * getPopulation();
 }
 
-// YieldModifiers / CommerceModifiers of the CityEffects of the traits of the owner (added by this mod): % in a city that
+// YieldModifiers / CommerceModifiers of the CityEffects of the traits of the owner (added by Trait Workshop): % in a city that
 // meets the CityCondition of the item (only eTrait unless NO_TRAIT). Counted when used: the yield ranks cache the yield
 // (CvPlayer::setCapitalCity and updateTraitDependents invalidate them), and updateCommerce stores the commerce
 int CvCity::getCityEffectYieldModifier(YieldTypes eIndex) const
@@ -5509,7 +5509,7 @@ int CvCity::unhappyLevel(int iExtra) const
 		iAngerPercent += getConscriptPercentAnger(iExtra);
 		iAngerPercent += getDefyResolutionPercentAnger(iExtra);
 		iAngerPercent += getWarWearinessPercentAnger();
-		iAngerPercent += GET_PLAYER(getOwnerINLINE()).getPeaceAngerPercentAnger();	// added by this mod
+		iAngerPercent += GET_PLAYER(getOwnerINLINE()).getPeaceAngerPercentAnger();	// added by Trait Workshop
 
 		for (iI = 0; iI < GC.getNumCivicInfos(); iI++)
 		{
@@ -5525,10 +5525,10 @@ int CvCity::unhappyLevel(int iExtra) const
 		iUnhappiness -= std::min(0, getExtraBuildingBadHappiness());
 		iUnhappiness -= std::min(0, getFeatureBadHappiness());
 		iUnhappiness -= std::min(0, getBonusBadHappiness());
-		iUnhappiness -= std::min(0, getSpecialistBadHappiness());	// added by this mod
-		iUnhappiness -= std::min(0, getTraitReligionHappiness());	// added by this mod
-		iUnhappiness -= getTraitBonusHappiness(false);	// added by this mod
-		iUnhappiness -= std::min(0, getCityEffectHappiness());	// added by this mod
+		iUnhappiness -= std::min(0, getSpecialistBadHappiness());	// added by Trait Workshop
+		iUnhappiness -= std::min(0, getTraitReligionHappiness());	// added by Trait Workshop
+		iUnhappiness -= getTraitBonusHappiness(false);	// added by Trait Workshop
+		iUnhappiness -= std::min(0, getCityEffectHappiness());	// added by Trait Workshop
 		iUnhappiness -= std::min(0, getReligionBadHappiness());
 		iUnhappiness -= std::min(0, getCommerceHappiness());
 		iUnhappiness -= std::min(0, area()->getBuildingHappiness(getOwnerINLINE()));
@@ -5537,7 +5537,7 @@ int CvCity::unhappyLevel(int iExtra) const
 		iUnhappiness -= std::min(0, GC.getHandicapInfo(getHandicapType()).getHappyBonus());
 		iUnhappiness += std::max(0, getVassalUnhappiness());
 		iUnhappiness += std::max(0, getEspionageHappinessCounter());
-		iUnhappiness += std::max(0, getExcommunicationUnhappiness());	// added by this mod
+		iUnhappiness += std::max(0, getExcommunicationUnhappiness());	// added by Trait Workshop
 	}
 
 	return std::max(0, iUnhappiness);
@@ -5557,10 +5557,10 @@ int CvCity::happyLevel() const
 	iHappiness += std::max(0, getExtraBuildingGoodHappiness());
 	iHappiness += std::max(0, getFeatureGoodHappiness());
 	iHappiness += std::max(0, getBonusGoodHappiness());
-	iHappiness += std::max(0, getSpecialistGoodHappiness());	// added by this mod
-	iHappiness += std::max(0, getTraitReligionHappiness());	// added by this mod
-	iHappiness += getTraitBonusHappiness(true);	// added by this mod
-	iHappiness += std::max(0, getCityEffectHappiness());	// added by this mod
+	iHappiness += std::max(0, getSpecialistGoodHappiness());	// added by Trait Workshop
+	iHappiness += std::max(0, getTraitReligionHappiness());	// added by Trait Workshop
+	iHappiness += getTraitBonusHappiness(true);	// added by Trait Workshop
+	iHappiness += std::max(0, getCityEffectHappiness());	// added by Trait Workshop
 	iHappiness += std::max(0, getReligionGoodHappiness());
 	iHappiness += std::max(0, getCommerceHappiness());
 	iHappiness += std::max(0, area()->getBuildingHappiness(getOwnerINLINE()));
@@ -5611,7 +5611,7 @@ int CvCity::totalFreeSpecialists() const
 			}
 		}
 
-		// iFreeSpecialist of the CityEffects of the traits (added by this mod): a negative one takes free specialists away, but no
+		// iFreeSpecialist of the CityEffects of the traits (added by Trait Workshop): a negative one takes free specialists away, but no
 		// citizens
 		iCount = std::max(0, iCount + getCityEffectFreeSpecialist());
 	}
@@ -5697,30 +5697,30 @@ int CvCity::goodHealth() const
 		iTotalHealth += iHealth;
 	}
 
-	// iHealth of the specialists (added by this mod)
+	// iHealth of the specialists (added by Trait Workshop)
 	iHealth = getSpecialistGoodHealth();
 	if (iHealth > 0)
 	{
 		iTotalHealth += iHealth;
 	}
 
-	// iStateReligionHealth of the traits (added by this mod)
+	// iStateReligionHealth of the traits (added by Trait Workshop)
 	iHealth = getStateReligionTraitHealth();
 	if (iHealth > 0)
 	{
 		iTotalHealth += iHealth;
 	}
 
-	// iHealthPerReligion and BonusHealthChanges of the traits (added by this mod)
+	// iHealthPerReligion and BonusHealthChanges of the traits (added by Trait Workshop)
 	iHealth = getTraitReligionHealth();
 	if (iHealth > 0)
 	{
 		iTotalHealth += iHealth;
 	}
 	iTotalHealth += getTraitBonusHealth(true);
-	iTotalHealth += std::max(0, getTraitCommerceHealth());	// CommerceHealths of the traits (added by this mod)
-	iTotalHealth += std::max(0, getCityEffectHealth());	// iHealth of the CityEffects of the traits (added by this mod)
-	iTotalHealth += std::max(0, getAqueductHealth());	// LongAqueduct/iHealthPerPlot of the traits (added by this mod)
+	iTotalHealth += std::max(0, getTraitCommerceHealth());	// CommerceHealths of the traits (added by Trait Workshop)
+	iTotalHealth += std::max(0, getCityEffectHealth());	// iHealth of the CityEffects of the traits (added by Trait Workshop)
+	iTotalHealth += std::max(0, getAqueductHealth());	// LongAqueduct/iHealthPerPlot of the traits (added by Trait Workshop)
 
 	iHealth = totalGoodBuildingHealth();
 	if (iHealth > 0)
@@ -5781,33 +5781,33 @@ int CvCity::badHealth(bool bNoAngry, int iExtra) const
 		iTotalHealth += iHealth;
 	}
 
-	// iHealth of the specialists (added by this mod)
+	// iHealth of the specialists (added by Trait Workshop)
 	iHealth = getSpecialistBadHealth();
 	if (iHealth < 0)
 	{
 		iTotalHealth += iHealth;
 	}
 
-	// iStateReligionHealth of the traits (added by this mod)
+	// iStateReligionHealth of the traits (added by Trait Workshop)
 	iHealth = getStateReligionTraitHealth();
 	if (iHealth < 0)
 	{
 		iTotalHealth += iHealth;
 	}
 
-	// iHealthPerReligion and BonusHealthChanges of the traits (added by this mod)
+	// iHealthPerReligion and BonusHealthChanges of the traits (added by Trait Workshop)
 	iHealth = getTraitReligionHealth();
 	if (iHealth < 0)
 	{
 		iTotalHealth += iHealth;
 	}
 	iTotalHealth += getTraitBonusHealth(false);
-	iTotalHealth += std::min(0, getTraitCommerceHealth());	// CommerceHealths of the traits (added by this mod)
-	iTotalHealth += std::min(0, getCityEffectHealth());	// iHealth of the CityEffects of the traits (added by this mod)
-	iTotalHealth += std::min(0, getAqueductHealth());	// LongAqueduct/iHealthPerPlot of the traits (added by this mod)
+	iTotalHealth += std::min(0, getTraitCommerceHealth());	// CommerceHealths of the traits (added by Trait Workshop)
+	iTotalHealth += std::min(0, getCityEffectHealth());	// iHealth of the CityEffects of the traits (added by Trait Workshop)
+	iTotalHealth += std::min(0, getAqueductHealth());	// LongAqueduct/iHealthPerPlot of the traits (added by Trait Workshop)
 
 	// With getExtraBuildingBadHealth(). BtS added that once more at the end of this function, even with isBuildingOnlyHealthy()
-	// (fixed by this mod)
+	// (fixed by Trait Workshop)
 	iHealth = totalBadBuildingHealth();
 	if (iHealth < 0)
 	{
@@ -5917,7 +5917,7 @@ int CvCity::getHurryCostModifier(UnitTypes eUnit, bool bIgnoreNew, HurryTypes eH
 {
 	int iBaseModifier = GC.getUnitInfo(eUnit).getHurryCostModifier();
 
-	// Hurrys of the traits of the owner (added by this mod): bIgnoreCostModifier (an extra cost only, a discount stays) and
+	// Hurrys of the traits of the owner (added by Trait Workshop): bIgnoreCostModifier (an extra cost only, a discount stays) and
 	// iCostModifier of the items for eHurry and the unit
 	if (iBaseModifier > 0 && GET_PLAYER(getOwnerINLINE()).isTraitHurryIgnoreCostModifier(eHurry, eUnit, NO_BUILDING))
 	{
@@ -5931,7 +5931,7 @@ int CvCity::getHurryCostModifier(BuildingTypes eBuilding, bool bIgnoreNew, Hurry
 {
 	int iBaseModifier = GC.getBuildingInfo(eBuilding).getHurryCostModifier();
 
-	// Hurrys of the traits of the owner (added by this mod): bIgnoreCostModifier (an extra cost only, as the wonders; a
+	// Hurrys of the traits of the owner (added by Trait Workshop): bIgnoreCostModifier (an extra cost only, as the wonders; a
 	// discount stays) and iCostModifier of the items for eHurry and the building
 	if (iBaseModifier > 0 && GET_PLAYER(getOwnerINLINE()).isTraitHurryIgnoreCostModifier(eHurry, NO_UNIT, eBuilding))
 	{
@@ -6000,7 +6000,7 @@ int CvCity::getHurryCost(bool bExtra, int iProductionLeft, int iHurryModifier, i
 
 int CvCity::hurryGold(HurryTypes eHurry) const
 {
-	return getHurryGold(eHurry, hurryCost(false, eHurry));	// eHurry: Hurrys of the traits (added by this mod)
+	return getHurryGold(eHurry, hurryCost(false, eHurry));	// eHurry: Hurrys of the traits (added by Trait Workshop)
 }
 
 int CvCity::getHurryGold(HurryTypes eHurry, int iHurryCost) const
@@ -6020,7 +6020,7 @@ int CvCity::getHurryGold(HurryTypes eHurry, int iHurryCost) const
 
 int CvCity::hurryPopulation(HurryTypes eHurry) const
 {
-	return (getHurryPopulation(eHurry, hurryCost(true, eHurry)));	// eHurry: Hurrys of the traits (added by this mod)
+	return (getHurryPopulation(eHurry, hurryCost(true, eHurry)));	// eHurry: Hurrys of the traits (added by Trait Workshop)
 }
 
 int CvCity::getHurryPopulation(HurryTypes eHurry, int iHurryCost) const
@@ -6440,7 +6440,7 @@ void CvCity::setPopulation(int iNewValue)
 
 		FAssert(getPopulation() >= 0);
 
-		// Happiness and health per population of buildings (added by this mod)
+		// Happiness and health per population of buildings (added by Trait Workshop)
 		updateExtraBuildingHappiness();
 		updateExtraBuildingHealth();
 
@@ -6468,7 +6468,7 @@ void CvCity::setPopulation(int iNewValue)
 		plot()->updateYield();
 
 		updateMaintenance();
-		updateCityEffects();	// CityCondition/iMinPopulation of the traits (added by this mod)
+		updateCityEffects();	// CityCondition/iMinPopulation of the traits (added by Trait Workshop)
 
 		if (((iOldPopulation == 1) && (getPopulation() > 1)) ||
 			  ((getPopulation() == 1) && (iOldPopulation > 1))
@@ -6586,12 +6586,12 @@ int CvCity::getGreatPeopleRate() const
 		return 0;
 	}
 
-	// GreatPeopleClassRateModifiers of the traits (added by this mod)
+	// GreatPeopleClassRateModifiers of the traits (added by Trait Workshop)
 	return (((getBaseGreatPeopleRate() + getTraitGreatPeopleRateExtra()) * getTotalGreatPeopleRateModifier()) / 100);
 }
 
 
-// GreatPeopleClassRateModifiers of the traits of the owner (added by this mod): the points of a great person unit with the %
+// GreatPeopleClassRateModifiers of the traits of the owner (added by Trait Workshop): the points of a great person unit with the %
 // of its unit class. They are added to the progress of the unit (the chance of that great person) and to the total rate
 int CvCity::getGreatPeopleUnitRateWithTraits(UnitTypes eIndex) const
 {
@@ -6606,7 +6606,7 @@ int CvCity::getGreatPeopleUnitRateWithTraits(UnitTypes eIndex) const
 	return iRate;
 }
 
-// The points GreatPeopleClassRateModifiers add to the base great people rate (added by this mod)
+// The points GreatPeopleClassRateModifiers add to the base great people rate (added by Trait Workshop)
 int CvCity::getTraitGreatPeopleRateExtra() const
 {
 	int iExtra = 0;
@@ -6637,7 +6637,7 @@ int CvCity::getTotalGreatPeopleRateModifier() const
 
 	iModifier += GET_PLAYER(getOwnerINLINE()).getGreatPeopleRateModifier();
 
-	// iGreatPeopleRatePerReligion of the traits of the owner (added by this mod): for each religion in the city
+	// iGreatPeopleRatePerReligion of the traits of the owner (added by Trait Workshop): for each religion in the city
 	iModifier += GET_PLAYER(getOwnerINLINE()).getGreatPeopleRatePerReligion() * getReligionCount();
 
 	if (GET_PLAYER(getOwnerINLINE()).getStateReligion() != NO_RELIGION)
@@ -6651,7 +6651,7 @@ int CvCity::getTotalGreatPeopleRateModifier() const
 	if (GET_PLAYER(getOwnerINLINE()).isGoldenAge())
 	{
 		iModifier += GC.getDefineINT("GOLDEN_AGE_GREAT_PEOPLE_MODIFIER");
-		// iGoldenAgeGreatPeopleRateModifier of the traits (added by this mod)
+		// iGoldenAgeGreatPeopleRateModifier of the traits (added by Trait Workshop)
 		iModifier += GET_PLAYER(getOwnerINLINE()).getGoldenAgeGreatPeopleRateModifier();
 	}
 
@@ -6702,7 +6702,7 @@ void CvCity::changeNumWorldWonders(int iChange)
 	m_iNumWorldWonders = (m_iNumWorldWonders + iChange);
 	FAssert(getNumWorldWonders() >= 0);
 
-	// The world wonder changes of the buildings of the owner (added by this mod)
+	// The world wonder changes of the buildings of the owner (added by Trait Workshop)
 	if (iChange != 0)
 	{
 		GET_PLAYER(getOwnerINLINE()).updateWorldWonderEffects();
@@ -6710,7 +6710,7 @@ void CvCity::changeNumWorldWonders(int iChange)
 }
 
 // Yields from the world wonder changes of the buildings (WorldWonderYieldChanges: per world wonder in this city,
-// GlobalWorldWonderYieldChanges: per world wonder of the owner; added by this mod). All the world wonders count (also
+// GlobalWorldWonderYieldChanges: per world wonder of the owner; added by Trait Workshop). All the world wonders count (also
 // obsolete ones); the buildings with the changes count while they are not obsolete.
 int CvCity::calculateDynamicBuildingYield(YieldTypes eIndex) const
 {
@@ -6722,13 +6722,13 @@ int CvCity::calculateDynamicBuildingYield(YieldTypes eIndex) const
 		iYield += getDynamicBuildingYieldByBuilding(eIndex, (BuildingTypes)iI);
 	}
 
-	// The flat yields of the traits (added by this mod): they change with the religions and the world wonders as well
+	// The flat yields of the traits (added by Trait Workshop): they change with the religions and the world wonders as well
 	iYield += getTraitYield(eIndex);
 
 	return iYield;
 }
 
-// The part of calculateDynamicBuildingYield from one type of building (added by this mod)
+// The part of calculateDynamicBuildingYield from one type of building (added by Trait Workshop)
 int CvCity::getDynamicBuildingYieldByBuilding(YieldTypes eIndex, BuildingTypes eBuilding) const
 {
 	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
@@ -6750,7 +6750,7 @@ int CvCity::getDynamicBuildingYieldByBuilding(YieldTypes eIndex, BuildingTypes e
 	return iYield;
 }
 
-// The part of the base yield rate from the world wonder and tech changes of buildings (added by this mod)
+// The part of the base yield rate from the world wonder and tech changes of buildings (added by Trait Workshop)
 int CvCity::getDynamicBuildingYield(YieldTypes eIndex) const
 {
 	return m_aiDynamicBuildingYield[eIndex];
@@ -6776,7 +6776,7 @@ int CvCity::getUnhealthyCommerce(CommerceTypes eIndex) const
 	return m_aiUnhealthyCommerce[eIndex];
 }
 
-// The part of the anger and unhealthiness changes from one type of building (added by this mod)
+// The part of the anger and unhealthiness changes from one type of building (added by Trait Workshop)
 int CvCity::getMiseryYieldByBuilding(YieldTypes eIndex, BuildingTypes eBuilding) const
 {
 	const CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
@@ -6791,7 +6791,7 @@ int CvCity::getMiseryCommerceByBuilding(CommerceTypes eIndex, BuildingTypes eBui
 	return getNumActiveBuilding(eBuilding) * ((angryPopulation() * kBuilding.getAngryCommerceChange(eIndex)) + (std::max(0, -healthRate()) * kBuilding.getUnhealthyCommerceChange(eIndex)));
 }
 
-// Adds one set of the changes per angry citizen or per unhealthiness (added by this mod)
+// Adds one set of the changes per angry citizen or per unhealthiness (added by Trait Workshop)
 static void addMiseryChanges(int* aiYield, int* aiCommerce, int iCount, const int* piYield, const int* piCommerce)
 {
 	int iI;
@@ -6808,7 +6808,7 @@ static void addMiseryChanges(int* aiYield, int* aiCommerce, int iCount, const in
 }
 
 // AngryYieldChanges, AngryCommerceChanges, UnhealthyYieldChanges and UnhealthyCommerceChanges of the buildings of this city
-// and of the traits and civics of the owner (added by this mod). At the start of each turn of the city and, for human players,
+// and of the traits and civics of the owner (added by Trait Workshop). At the start of each turn of the city and, for human players,
 // in AI_updateAssignWork(): anger and unhealthiness change in too many places to follow them one by one, but nearly all of
 // those places make the work of the city dirty
 void CvCity::updateMiseryChanges()
@@ -6820,7 +6820,7 @@ void CvCity::updateMiseryChanges()
 	int aiUnhealthyCommerce[NUM_COMMERCE_TYPES];
 	int iAngry = angryPopulation();
 	int iUnhealthy = std::max(0, -healthRate());
-	// HappyYieldPercents and the like of the traits (added by this mod): per extra happiness and health, in 1/100. A city has
+	// HappyYieldPercents and the like of the traits (added by Trait Workshop): per extra happiness and health, in 1/100. A city has
 	// either angry citizens or extra happiness (either unhealthiness or extra health), so the same members keep both parts
 	int iHappy = std::max(0, happyLevel() - unhappyLevel());
 	int iHealthy = std::max(0, goodHealth() - badHealth());
@@ -6937,7 +6937,7 @@ void CvCity::updateMiseryChanges()
 	}
 }
 
-// Changes the base yield rate by the difference of calculateDynamicBuildingYield (added by this mod)
+// Changes the base yield rate by the difference of calculateDynamicBuildingYield (added by Trait Workshop)
 void CvCity::updateDynamicBuildingYields()
 {
 	int iNewYield;
@@ -6954,7 +6954,7 @@ void CvCity::updateDynamicBuildingYields()
 	}
 }
 
-// Whether the owner has what a building change depends on (added by this mod)
+// Whether the owner has what a building change depends on (added by Trait Workshop)
 bool CvCity::isBuildingChangeActive(int iSourceType, int iSource) const
 {
 	switch (iSourceType)
@@ -6970,7 +6970,7 @@ bool CvCity::isBuildingChangeActive(int iSourceType, int iSource) const
 	return false;
 }
 
-// The sum of the changes of one eBuilding that apply now (added by this mod). iIndex: the commerce, yield or specialist.
+// The sum of the changes of one eBuilding that apply now (added by Trait Workshop). iIndex: the commerce, yield or specialist.
 int CvCity::getBuildingChangeTotal(BuildingTypes eBuilding, int iEffect, int iIndex) const
 {
 	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
@@ -6993,7 +6993,7 @@ int CvCity::getBuildingChangeTotal(BuildingTypes eBuilding, int iEffect, int iIn
 	return iTotal;
 }
 
-// Recalculates after the city gained or lost eBonus, if one of its buildings depends on it (added by this mod). Not part of
+// Recalculates after the city gained or lost eBonus, if one of its buildings depends on it (added by Trait Workshop). Not part of
 // processBonus: changeNoBonusCount calls that before the resource is really lost. VicinityBonusYieldChanges do not depend on
 // the access to the resource, they are updated at the start of the turn.
 void CvCity::updateBuildingChangesForBonus(BonusTypes eBonus)
@@ -7021,7 +7021,7 @@ void CvCity::updateBuildingChangesForBonus(BonusTypes eBonus)
 	}
 }
 
-// iHappinessPercentPerPopulation / iHealthPercentPerPopulation of one building (added by this mod)
+// iHappinessPercentPerPopulation / iHealthPercentPerPopulation of one building (added by Trait Workshop)
 int CvCity::getBuildingPopulationHappiness(BuildingTypes eBuilding) const
 {
 	return GC.getBuildingInfo(eBuilding).getHappinessPercentPerPopulation() * getPopulation() / 100;
@@ -7032,7 +7032,7 @@ int CvCity::getBuildingPopulationHealth(BuildingTypes eBuilding) const
 	return GC.getBuildingInfo(eBuilding).getHealthPercentPerPopulation() * getPopulation() / 100;
 }
 
-// Changes the specialist slots by the difference of the building changes (added by this mod)
+// Changes the specialist slots by the difference of the building changes (added by Trait Workshop)
 void CvCity::updateBuildingChangeSpecialists()
 {
 	int iNewCount;
@@ -7364,11 +7364,11 @@ int CvCity::calculateBaseMaintenanceTimes100() const
 }
 
 
-// With iOverseasMaintenanceModifier of the traits in an overseas city (added by this mod), so the maintenance, the city help and
+// With iOverseasMaintenanceModifier of the traits in an overseas city (added by Trait Workshop), so the maintenance, the city help and
 // the finance advisor all include it. The saves keep only m_iMaintenanceModifier
 int CvCity::getMaintenanceModifier() const
 {
-	// With iMaintenanceModifier of the traits of the owner (added by this mod)
+	// With iMaintenanceModifier of the traits of the owner (added by Trait Workshop)
 	int iModifier = m_iMaintenanceModifier + GET_PLAYER(getOwnerINLINE()).getTraitMaintenanceModifier();
 
 	if (plot()->isOverseas(getOwnerINLINE()))
@@ -7410,7 +7410,7 @@ void CvCity::changeWarWearinessModifier(int iChange)
 
 int CvCity::getHurryAngerModifier() const
 {
-	// BuildingEffects/iHurryAngerModifier of the traits of the owner (added by this mod)
+	// BuildingEffects/iHurryAngerModifier of the traits of the owner (added by Trait Workshop)
 	return m_iHurryAngerModifier + GET_PLAYER(getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getHurryAngerModifier);
 }
 
@@ -7438,7 +7438,7 @@ void CvCity::changeHurryAngerModifier(int iChange)
 
 int CvCity::getHealRate() const
 {
-	// With iHealRateChange of the traits of the owner (added by this mod)
+	// With iHealRateChange of the traits of the owner (added by Trait Workshop)
 	return m_iHealRate + GET_PLAYER(getOwnerINLINE()).getTraitHealRateChange();
 }
 
@@ -7560,7 +7560,7 @@ void CvCity::updateFeatureHealth()
 
 			if (eFeature != NO_FEATURE)
 			{
-				// With FeatureHealthChanges of the traits of the owner (added by this mod, from The History of Three Kingdoms)
+				// With FeatureHealthChanges of the traits of the owner (added by Trait Workshop, from The History of Three Kingdoms)
 				int iHealthPercent = GC.getFeatureInfo(eFeature).getHealthPercent() + GET_PLAYER(getOwnerINLINE()).getFeatureHealthChange(eFeature);
 
 				if (iHealthPercent > 0)
@@ -7626,7 +7626,7 @@ int CvCity::getBuildingGoodHealth(BuildingTypes eBuilding) const
 	iHealth += std::max(0, GET_PLAYER(getOwnerINLINE()).getExtraBuildingHealth(eBuilding));
 	iHealth += std::max(0, getBuildingChangeTotal(eBuilding, BUILDINGCHANGE_EFFECT_HEALTH, 0));
 	iHealth += std::max(0, getBuildingPopulationHealth(eBuilding));
-	iHealth += std::max(0, getAqueductHealth(eBuilding));	// LongAqueduct/iHealthPerPlot of the traits (added by this mod)
+	iHealth += std::max(0, getAqueductHealth(eBuilding));	// LongAqueduct/iHealthPerPlot of the traits (added by Trait Workshop)
 
 	return iHealth;
 }
@@ -7643,7 +7643,7 @@ int CvCity::getBuildingBadHealth(BuildingTypes eBuilding) const
 	iHealth += std::min(0, GET_PLAYER(getOwnerINLINE()).getExtraBuildingHealth(eBuilding));
 	iHealth += std::min(0, getBuildingChangeTotal(eBuilding, BUILDINGCHANGE_EFFECT_HEALTH, 0));
 	iHealth += std::min(0, getBuildingPopulationHealth(eBuilding));
-	iHealth += std::min(0, getAqueductHealth(eBuilding));	// LongAqueduct/iHealthPerPlot of the traits (added by this mod)
+	iHealth += std::min(0, getAqueductHealth(eBuilding));	// LongAqueduct/iHealthPerPlot of the traits (added by Trait Workshop)
 
 	return iHealth;
 }
@@ -8019,7 +8019,7 @@ void CvCity::updateFeatureHappiness()
 			if (eFeature != NO_FEATURE)
 			{
 				int iHappy = GET_PLAYER(getOwnerINLINE()).getFeatureHappiness(eFeature);
-				iHappy += getSpecialistFeatureHappiness(eFeature);	// FeatureHappinessChanges of the specialists (added by this mod)
+				iHappy += getSpecialistFeatureHappiness(eFeature);	// FeatureHappinessChanges of the specialists (added by Trait Workshop)
 				if (iHappy > 0)
 				{
 					iNewFeatureGoodHappiness += iHappy;
@@ -8065,7 +8065,7 @@ void CvCity::updateFeatureHappiness()
 }
 
 
-// FeatureHappinessChanges of the specialists of the city, assigned or free (added by this mod)
+// FeatureHappinessChanges of the specialists of the city, assigned or free (added by Trait Workshop)
 int CvCity::getSpecialistFeatureHappiness(FeatureTypes eFeature) const
 {
 	int iHappy = 0;
@@ -8442,7 +8442,7 @@ void CvCity::changeFoodKept(int iChange)
 
 int CvCity::getMaxFoodKeptPercent() const
 {
-	// With iFoodKept of the traits of the owner (added by this mod). At most 100: more would let the city grow again at once
+	// With iFoodKept of the traits of the owner (added by Trait Workshop). At most 100: more would let the city grow again at once
 	return std::min(100, m_iMaxFoodKeptPercent + GET_PLAYER(getOwnerINLINE()).getTraitFoodKept());
 }
 
@@ -8493,7 +8493,7 @@ void CvCity::changeFeatureProduction(int iChange)
 	setFeatureProduction(getFeatureProduction() + iChange);
 }
 
-// Production from replacing improvements (added by this mod; CvHookUtils.py gainImprovementProduction, e.g. a farm
+// Production from replacing improvements (added by Trait Workshop; CvHookUtils.py gainImprovementProduction, e.g. a farm
 // replaced by a workshop): like the production from chopping, added to the next production with the production
 // modifiers (getProductionDifference), kept while the city runs a process, and shown in its own line of the production
 // help (CvGameTextMgr::setProductionHelp)
@@ -8567,7 +8567,7 @@ void CvCity::changeTradeRouteModifier(int iChange)
 
 int CvCity::getForeignTradeRouteModifier() const
 {
-	// With iForeignTradeRouteModifier of the traits of the owner (added by this mod)
+	// With iForeignTradeRouteModifier of the traits of the owner (added by Trait Workshop)
 	return m_iForeignTradeRouteModifier + GET_PLAYER(getOwnerINLINE()).getTraitForeignTradeRouteModifier();
 }
 
@@ -8604,7 +8604,7 @@ void CvCity::changeBuildingDefense(int iChange)
 
 int CvCity::getBuildingBombardDefense() const
 {
-	// With iBombardDefense of the traits of the owner (added by this mod)
+	// With iBombardDefense of the traits of the owner (added by Trait Workshop)
 	return m_iBuildingBombardDefense + GET_PLAYER(getOwnerINLINE()).getTraitBombardDefense();
 }
 
@@ -8653,7 +8653,7 @@ void CvCity::changeCurrAirlift(int iChange)
 
 int CvCity::getMaxAirlift() const
 {
-	// BuildingEffects/iAirlift of the traits of the owner (added by this mod)
+	// BuildingEffects/iAirlift of the traits of the owner (added by Trait Workshop)
 	return std::max(0, m_iMaxAirlift + GET_PLAYER(getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getAirlift));
 }
 
@@ -8676,7 +8676,7 @@ void CvCity::changeAirModifier(int iChange)
 
 int CvCity::getAirUnitCapacity(TeamTypes eTeam) const
 {
-	// BuildingEffects/iAirUnitCapacity of the traits of the owner (added by this mod)
+	// BuildingEffects/iAirUnitCapacity of the traits of the owner (added by Trait Workshop)
 	return (getTeam() == eTeam ? std::max(0, m_iAirUnitCapacity + GET_PLAYER(getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getAirUnitCapacity)) : GC.getDefineINT("CITY_AIR_UNIT_CAPACITY"));
 }
 
@@ -8862,7 +8862,7 @@ int CvCity::getNaturalDefense() const
 
 int CvCity::getTotalDefense(bool bIgnoreBuilding) const
 {
-	// bStackCityDefense of the traits of the owner (added by this mod): the building defense is added to the culture defense
+	// bStackCityDefense of the traits of the owner (added by Trait Workshop): the building defense is added to the culture defense
 	if (GET_PLAYER(getOwnerINLINE()).isStackCityDefense())
 	{
 		return (((bIgnoreBuilding) ? 0 : getBuildingDefense()) + getNaturalDefense() + GET_PLAYER(getOwnerINLINE()).getCityDefenseModifier());
@@ -9034,7 +9034,7 @@ bool CvCity::isWeLoveTheKingDay() const
 	return m_bWeLoveTheKingDay;
 }
 
-// iWeLoveTheKingChance of the traits of the owner (added by this mod): the roll of a city able to celebrate (doTurn), before
+// iWeLoveTheKingChance of the traits of the owner (added by Trait Workshop): the roll of a city able to celebrate (doTurn), before
 // the roll of BtS (population / WE_LOVE_THE_KING_RAND). 100 always celebrates and uses no random number
 bool CvCity::isTraitWeLoveTheKing() const
 {
@@ -9219,7 +9219,7 @@ void CvCity::setOriginalOwner(PlayerTypes eNewValue)
 	m_eOriginalOwner = eNewValue;
 }
 
-// The last player whose capital this city was (added by this mod): set by CvPlayer::setCapitalCity and carried over by
+// The last player whose capital this city was (added by Trait Workshop): set by CvPlayer::setCapitalCity and carried over by
 // CvPlayer::acquireCity. Saves made before it existed know only the capitals moved after loading
 PlayerTypes CvCity::getFormerCapitalOwner() const
 {
@@ -9232,13 +9232,13 @@ void CvCity::setFormerCapitalOwner(PlayerTypes eNewValue)
 }
 
 // A city that was the capital of a player other than the owner (CityCondition/bFormerCapital of the CityEffects of the
-// traits, added by this mod). The capital the owner itself left does not count
+// traits, added by Trait Workshop). The capital the owner itself left does not count
 bool CvCity::isFormerForeignCapital() const
 {
 	return (m_eFormerCapitalOwner != NO_PLAYER && m_eFormerCapitalOwner != getOwnerINLINE());
 }
 
-// Whether the owner took the city by conquest, not by trade, gift or culture (Liberation of the traits, added by this mod).
+// Whether the owner took the city by conquest, not by trade, gift or culture (Liberation of the traits, added by Trait Workshop).
 // Set by CvPlayer::acquireCity; a liberated city goes to the new owner by trade, so liberating it again gives nothing
 bool CvCity::isAcquiredByConquest() const
 {
@@ -9250,7 +9250,7 @@ void CvCity::setAcquiredByConquest(bool bNewValue)
 	m_bAcquiredByConquest = bNewValue;
 }
 
-// A city the owner conquered and another player founded (CityCondition/bConquered of the traits, added by this mod). A city
+// A city the owner conquered and another player founded (CityCondition/bConquered of the traits, added by Trait Workshop). A city
 // the owner founded, lost and took back does not count
 bool CvCity::isConqueredForeignCity() const
 {
@@ -9292,7 +9292,7 @@ int CvCity::getCultureRange() const
 }
 
 
-// Moved out of setCultureLevel by this mod, for iCultureRangeChange of the traits: the borders reach as far as the culture
+// Moved out of setCultureLevel by Trait Workshop, for iCultureRangeChange of the traits: the borders reach as far as the culture
 // level plus that change, but a city with culture always keeps the plots next to it. The plots count the cities by the
 // range only to know if there are any, so ranges beyond the last culture level can share its index
 void CvCity::updateCultureRange(bool bUpdatePlotGroups)
@@ -9372,7 +9372,7 @@ void CvCity::setCultureLevel(CultureLevelTypes eNewValue, bool bUpdatePlotGroups
 
 		updateCultureRange(bUpdatePlotGroups);
 
-		// The city plot radius can depend on the culture level (added by this mod). Not in init before setPlotCity counts
+		// The city plot radius can depend on the culture level (added by Trait Workshop). Not in init before setPlotCity counts
 		// the plots in the radius set there, and not when the city is killed
 		if (eNewValue != NO_CULTURELEVEL && plot()->getPlotCity() == this)
 		{
@@ -9409,7 +9409,7 @@ void CvCity::setCultureLevel(CultureLevelTypes eNewValue, bool bUpdatePlotGroups
 				// ONEVENT - Culture growth
 				CvEventReporter::getInstance().cultureExpansion(this, getOwnerINLINE());
 
-				// PyOnCultureExpansion of the traits of the owner (added by this mod)
+				// PyOnCultureExpansion of the traits of the owner (added by Trait Workshop)
 				GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_CULTURE_EXPANSION, CvTraitHookArgs().addCity(this).addInt(getCultureLevel()));
 				
 				//Stop Build Culture
@@ -9460,7 +9460,7 @@ void CvCity::updateCultureLevel(bool bUpdatePlotGroups)
 }
 
 
-// The culture level of the culture of the owner, 0 in occupation (moved out of updateCultureLevel by this mod, for the
+// The culture level of the culture of the owner, 0 in occupation (moved out of updateCultureLevel by Trait Workshop, for the
 // radius of a new city)
 CultureLevelTypes CvCity::calculateCultureLevel() const
 {
@@ -9561,7 +9561,7 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra) const
 		iModifier += GET_PLAYER(getOwnerINLINE()).getCapitalYieldRateModifier(eIndex);
 	}
 
-	// YieldModifiers of the CityEffects of the traits of the owner (added by this mod)
+	// YieldModifiers of the CityEffects of the traits of the owner (added by Trait Workshop)
 	iModifier += getCityEffectYieldModifier(eIndex);
 
 	iModifier += iExtra;
@@ -9733,7 +9733,7 @@ int CvCity::totalTradeModifier(CvCity* pOtherCity) const
 
 	iModifier += getTradeRouteModifier();
 
-	iModifier += GET_PLAYER(getOwnerINLINE()).getTraitTradeRouteModifier();	// iTradeRouteModifier of the traits (added by this mod)
+	iModifier += GET_PLAYER(getOwnerINLINE()).getTraitTradeRouteModifier();	// iTradeRouteModifier of the traits (added by Trait Workshop)
 
 	iModifier += getPopulationTradeModifier();
 
@@ -9749,7 +9749,7 @@ int CvCity::totalTradeModifier(CvCity* pOtherCity) const
 			iModifier += GC.getDefineINT("OVERSEAS_TRADE_MODIFIER");
 		}
 
-		// iDistantTradeRouteModifier of the traits (added by this mod): with a city far from this one
+		// iDistantTradeRouteModifier of the traits (added by Trait Workshop): with a city far from this one
 		if (isDistantTradeRoute(pOtherCity))
 		{
 			iModifier += GET_PLAYER(getOwnerINLINE()).getDistantTradeRouteModifier();
@@ -9766,7 +9766,7 @@ int CvCity::totalTradeModifier(CvCity* pOtherCity) const
 	return iModifier;
 }
 
-// A long trade route (added by this mod, for iDistantTradeRouteModifier of the traits): the two cities are at least
+// A long trade route (added by Trait Workshop, for iDistantTradeRouteModifier of the traits): the two cities are at least
 // REGION_DISTANT_PERCENT of the largest distance of the map apart, the measure of CvPlot::isDistant
 bool CvCity::isDistantTradeRoute(const CvCity* pOtherCity) const
 {
@@ -9969,17 +9969,17 @@ int CvCity::getBaseCommerceRateTimes100(CommerceTypes eIndex) const
 	iBaseCommerceRate = getCommerceFromPercent(eIndex, getYieldRate(YIELD_COMMERCE) * 100);
 
 	iBaseCommerceRate += 100 * ((getSpecialistPopulation() + getNumGreatPeople()) * GET_PLAYER(getOwnerINLINE()).getSpecialistExtraCommerce(eIndex));
-	iBaseCommerceRate += 100 * getSpecialistTypeExtraCommerce(eIndex);	// SpecialistCommerceChanges of the traits (added by this mod)
+	iBaseCommerceRate += 100 * getSpecialistTypeExtraCommerce(eIndex);	// SpecialistCommerceChanges of the traits (added by Trait Workshop)
 	iBaseCommerceRate += 100 * (getBuildingCommerce(eIndex) + getSpecialistCommerce(eIndex) + getReligionCommerce(eIndex) + getCorporationCommerce(eIndex) + GET_PLAYER(getOwnerINLINE()).getFreeCityCommerce(eIndex));
-	iBaseCommerceRate += 100 * (getAngryCommerce(eIndex) + getUnhealthyCommerce(eIndex));	// added by this mod
-	iBaseCommerceRate += 100 * getTraitWorldWonderCommerce(eIndex);	// added by this mod
-	iBaseCommerceRate += 100 * getNearbyCityCommerce(eIndex);	// NearbyCityCommerce of the traits (added by this mod)
-	iBaseCommerceRate += 100 * getCityEffectCommerce(eIndex) + getPopulationCommerceTimes100(eIndex);	// CityEffects of the traits (added by this mod)
+	iBaseCommerceRate += 100 * (getAngryCommerce(eIndex) + getUnhealthyCommerce(eIndex));	// added by Trait Workshop
+	iBaseCommerceRate += 100 * getTraitWorldWonderCommerce(eIndex);	// added by Trait Workshop
+	iBaseCommerceRate += 100 * getNearbyCityCommerce(eIndex);	// NearbyCityCommerce of the traits (added by Trait Workshop)
+	iBaseCommerceRate += 100 * getCityEffectCommerce(eIndex) + getPopulationCommerceTimes100(eIndex);	// CityEffects of the traits (added by Trait Workshop)
 
 	return iBaseCommerceRate;
 }
 
-// WorldWonderCommerceChanges and GlobalWorldWonderCommerceChanges of the traits of the owner (added by this mod): for each
+// WorldWonderCommerceChanges and GlobalWorldWonderCommerceChanges of the traits of the owner (added by Trait Workshop): for each
 // world wonder of the city, and for each world wonder of the owner. Recalculated by CvPlayer::updateWorldWonderEffects when
 // the numbers change, and by CvPlayer::updateTraitDependents when the traits change
 int CvCity::getTraitWorldWonderCommerce(CommerceTypes eIndex) const
@@ -10002,14 +10002,14 @@ int CvCity::getTraitWorldWonderCommerce(CommerceTypes eIndex) const
 	return iCommerce;
 }
 
-// NearbyCityCommerce of the traits of the owner (added by this mod): for each other city of the owner nearby
+// NearbyCityCommerce of the traits of the owner (added by Trait Workshop): for each other city of the owner nearby
 // (CvPlayer::getNearbyCityCommerce)
 int CvCity::getNearbyCityCommerce(CommerceTypes eIndex) const
 {
 	return GET_PLAYER(getOwnerINLINE()).getNearbyCityCommerce(this, eIndex);
 }
 
-// SpecialistCommerceChanges of the traits of the owner (added by this mod): for each specialist type, the specialists and
+// SpecialistCommerceChanges of the traits of the owner (added by Trait Workshop): for each specialist type, the specialists and
 // settled great people of the type times what the owner adds to one of them
 int CvCity::getSpecialistTypeExtraCommerce(CommerceTypes eIndex) const
 {
@@ -10035,7 +10035,7 @@ int CvCity::getSpecialistTypeExtraCommerce(CommerceTypes eIndex) const
 			iCommerce += iCount * iExtra;
 		}
 
-		// ExtraSpecialistCommerces of the specialists (added by this mod): for each specialist of the city
+		// ExtraSpecialistCommerces of the specialists (added by Trait Workshop): for each specialist of the city
 		iCityExtra += iCount * GC.getSpecialistInfo((SpecialistTypes)iI).getExtraSpecialistCommerce(eIndex);
 		iTotalCount += iCount;
 	}
@@ -10048,10 +10048,10 @@ int CvCity::getSpecialistTypeExtraCommerce(CommerceTypes eIndex) const
 
 int CvCity::getTotalCommerceRateModifier(CommerceTypes eIndex) const
 {
-	// CommercePercentPerReligion of the traits of the owner (added by this mod): for each religion in the city
+	// CommercePercentPerReligion of the traits of the owner (added by Trait Workshop): for each religion in the city
 	int iReligionModifier = GET_PLAYER(getOwnerINLINE()).getCommercePercentPerReligion(eIndex) * getReligionCount();
 
-	// CommerceModifiers of the CityEffects of the traits of the owner (added by this mod)
+	// CommerceModifiers of the CityEffects of the traits of the owner (added by Trait Workshop)
 	int iCityEffectModifier = getCityEffectCommerceModifier(eIndex);
 
 	return std::max(0, (getCommerceRateModifier(eIndex) + GET_PLAYER(getOwnerINLINE()).getCommerceRateModifier(eIndex) + ((isCapital()) ? GET_PLAYER(getOwnerINLINE()).getCapitalCommerceRateModifier(eIndex) : 0) + iReligionModifier + iCityEffectModifier + 100));
@@ -10159,16 +10159,16 @@ int CvCity::getBuildingCommerceByBuilding(CommerceTypes eIndex, BuildingTypes eB
 			{
 				iCommerce += (GC.getBuildingInfo(eBuilding).getCommerceChange(eIndex) + getBuildingCommerceChange((BuildingClassTypes)GC.getBuildingInfo(eBuilding).getBuildingClassType(), eIndex)) * getNumActiveBuilding(eBuilding);
 
-				// Per world wonder in the city / of the owner (added by this mod)
+				// Per world wonder in the city / of the owner (added by Trait Workshop)
 				if (kBuilding.getWorldWonderCommerceChange(eIndex) != 0 || kBuilding.getGlobalWorldWonderCommerceChange(eIndex) != 0)
 				{
 					iCommerce += (kBuilding.getWorldWonderCommerceChange(eIndex) * getNumWorldWonders() + kBuilding.getGlobalWorldWonderCommerceChange(eIndex) * GET_PLAYER(getOwnerINLINE()).getNumWorldWonders()) * getNumActiveBuilding(eBuilding);
 				}
 
-				// Tech changes (added by this mod)
+				// Tech changes (added by Trait Workshop)
 				iCommerce += getBuildingChangeTotal(eBuilding, BUILDINGCHANGE_EFFECT_COMMERCE, eIndex) * getNumActiveBuilding(eBuilding);
 
-				// GlobalBuildingExtraCommerces of the owner's buildings (added by this mod)
+				// GlobalBuildingExtraCommerces of the owner's buildings (added by Trait Workshop)
 				iCommerce += GET_PLAYER(getOwnerINLINE()).getBuildingClassExtraCommerce((BuildingClassTypes)kBuilding.getBuildingClassType(), eIndex) * getNumActiveBuilding(eBuilding);
 
 				if (GC.getBuildingInfo(eBuilding).getReligionType() != NO_RELIGION)
@@ -10302,7 +10302,7 @@ void CvCity::updateReligionCommerce(CommerceTypes eIndex)
 		iNewReligionCommerce += getReligionCommerceByReligion(eIndex, ((ReligionTypes)iI));
 	}
 
-	// CommercePerReligion of the traits of the owner (added by this mod): for each religion in the city
+	// CommercePerReligion of the traits of the owner (added by Trait Workshop): for each religion in the city
 	iNewReligionCommerce += getTraitReligionCommerce(eIndex);
 
 	if (getReligionCommerce(eIndex) != iNewReligionCommerce)
@@ -10333,7 +10333,7 @@ int CvCity::getCorporationYield(YieldTypes eIndex) const
 	return m_aiCorporationYield[eIndex];
 }
 
-// BonusCountYields of the traits (added by this mod)
+// BonusCountYields of the traits (added by Trait Workshop)
 int CvCity::getBonusCountYield(YieldTypes eIndex) const
 {
 	FAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
@@ -10516,12 +10516,12 @@ void CvCity::updateCorporationBonus()
 	std::vector<int> aiExtraCorpProducedBonuses;
 	std::vector<int> aiLastCorpProducedBonuses;
 	std::vector<bool> abHadBonuses;
-	std::vector<int> aiOldEffectCounts;	// added by this mod
+	std::vector<int> aiOldEffectCounts;	// added by Trait Workshop
 
 	for (int iI = 0; iI < GC.getNumBonusInfos(); ++iI)
 	{
 		abHadBonuses.push_back(hasBonus((BonusTypes)iI));
-		aiOldEffectCounts.push_back(getBonusEffectCount((BonusTypes)iI));	// added by this mod
+		aiOldEffectCounts.push_back(getBonusEffectCount((BonusTypes)iI));	// added by Trait Workshop
 		m_paiNumCorpProducedBonuses[iI] = 0; 
 		aiLastCorpProducedBonuses.push_back(getNumBonuses((BonusTypes)iI));
 		aiExtraCorpProducedBonuses.push_back(0);
@@ -10580,7 +10580,7 @@ void CvCity::updateCorporationBonus()
 
 	for (int iI = 0; iI < GC.getNumBonusInfos(); ++iI)
 	{
-		// The effects count once, or once per copy with bModifierPerBonus (changed by this mod)
+		// The effects count once, or once per copy with bModifierPerBonus (changed by Trait Workshop)
 		if (getBonusEffectCount((BonusTypes)iI) != aiOldEffectCounts[iI])
 		{
 			processBonus((BonusTypes)iI, getBonusEffectCount((BonusTypes)iI) - aiOldEffectCounts[iI]);
@@ -10588,12 +10588,12 @@ void CvCity::updateCorporationBonus()
 
 		if (abHadBonuses[iI] != hasBonus((BonusTypes)iI))
 		{
-			processBonusPresence((BonusTypes)iI, (hasBonus((BonusTypes)iI) ? 1 : -1));	// added by this mod
-			updateBuildingChangesForBonus((BonusTypes)iI);	// added by this mod
+			processBonusPresence((BonusTypes)iI, (hasBonus((BonusTypes)iI) ? 1 : -1));	// added by Trait Workshop
+			updateBuildingChangesForBonus((BonusTypes)iI);	// added by Trait Workshop
 		}
 	}			
 
-	updateBonusCountYields();	// added by this mod
+	updateBonusCountYields();	// added by Trait Workshop
 }
 
 
@@ -10625,7 +10625,7 @@ int CvCity::getCommerceHappinessPer(CommerceTypes eIndex) const
 {
 	FAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
 	FAssertMsg(eIndex < NUM_COMMERCE_TYPES, "eIndex expected to be < NUM_COMMERCE_TYPES");
-	// With CommerceHappinesses of the traits of the owner (added by this mod)
+	// With CommerceHappinesses of the traits of the owner (added by Trait Workshop)
 	return m_aiCommerceHappinessPer[eIndex] + GET_PLAYER(getOwnerINLINE()).getTraitCommerceHappiness(eIndex);
 }
 
@@ -10671,7 +10671,7 @@ int CvCity::getDomainFreeExperience(DomainTypes eIndex) const
 {
 	FAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
 	FAssertMsg(eIndex < NUM_DOMAIN_TYPES, "eIndex expected to be < NUM_DOMAIN_TYPES");
-	// With DomainFreeExperiences of the traits of the owner (added by this mod)
+	// With DomainFreeExperiences of the traits of the owner (added by Trait Workshop)
 	return m_aiDomainFreeExperience[eIndex] + GET_PLAYER(getOwnerINLINE()).getTraitDomainFreeExperience(eIndex);
 }
 
@@ -10689,7 +10689,7 @@ int CvCity::getDomainProductionModifier(DomainTypes eIndex) const
 {
 	FAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
 	FAssertMsg(eIndex < NUM_DOMAIN_TYPES, "eIndex expected to be < NUM_DOMAIN_TYPES");
-	// With DomainProductionModifiers of the traits of the owner (added by this mod)
+	// With DomainProductionModifiers of the traits of the owner (added by Trait Workshop)
 	return m_aiDomainProductionModifier[eIndex] + GET_PLAYER(getOwnerINLINE()).getTraitDomainProductionModifier(eIndex);
 }
 
@@ -10853,7 +10853,7 @@ void CvCity::changeNumRevolts(PlayerTypes eIndex, int iChange)
 	FAssert(getNumRevolts(eIndex) >= 0);
 }
 
-// eCulturalOwner (added by this mod): the player whose culture makes the city revolt, for the traits (NO_PLAYER: without
+// eCulturalOwner (added by Trait Workshop): the player whose culture makes the city revolt, for the traits (NO_PLAYER: without
 // them). bNoRevoltAndNoCultureFlip of the owner: 0. iCultureRevoltChance of eCulturalOwner: percent change of the base
 // chance (REVOLT_TEST_PROB), before the revolt protection of the units
 int CvCity::getRevoltTestProbability(PlayerTypes eCulturalOwner) const
@@ -10866,7 +10866,7 @@ int CvCity::getRevoltTestProbability(PlayerTypes eCulturalOwner) const
 		return 0;
 	}
 
-	// bNoCityFlip of the traits of any player (added by this mod)
+	// bNoCityFlip of the traits of any player (added by Trait Workshop)
 	if (isBarbarian() && GC.getGameINLINE().hasPlayerTraitFlag(&CvTraitInfo::isBarbarianNoCityFlip))
 	{
 		return 0;
@@ -11126,7 +11126,7 @@ void CvCity::changeNoBonusCount(BonusTypes eIndex, int iChange)
 
 	if (iChange != 0)
 	{
-		// The effects count once, or once per copy with bModifierPerBonus (changed by this mod)
+		// The effects count once, or once per copy with bModifierPerBonus (changed by Trait Workshop)
 		bool bOldHasBonus = hasBonus(eIndex);
 		int iOldEffectCount = getBonusEffectCount(eIndex);
 
@@ -11143,7 +11143,7 @@ void CvCity::changeNoBonusCount(BonusTypes eIndex, int iChange)
 			processBonusPresence(eIndex, (hasBonus(eIndex) ? 1 : -1));
 		}
 
-		updateBuildingChangesForBonus(eIndex);	// added by this mod
+		updateBuildingChangesForBonus(eIndex);	// added by Trait Workshop
 
 		updateCorporation();
 
@@ -11176,7 +11176,7 @@ void CvCity::changeFreeBonus(BonusTypes eIndex, int iChange)
 	}
 }
 
-// Transform of the improvements (added by this mod): bonuses the city absorbed from transformed improvements. They count as free
+// Transform of the improvements (added by Trait Workshop): bonuses the city absorbed from transformed improvements. They count as free
 // bonuses of the city (so they move with RelocateDirection) and CvPlayer::acquireCity gives them to the new owner.
 int CvCity::getAbsorbedBonus(BonusTypes eIndex) const
 {
@@ -11217,7 +11217,7 @@ bool CvCity::hasBonus(BonusTypes eIndex) const
 	return (getNumBonuses(eIndex) > 0);
 }
 
-// How many times the effects of the bonus count in the city (added by this mod): 0 without it, the number of copies the
+// How many times the effects of the bonus count in the city (added by Trait Workshop): 0 without it, the number of copies the
 // city has with bModifierPerBonus (FFH2), else 1
 int CvCity::getBonusEffectCount(BonusTypes eIndex) const
 {
@@ -11229,7 +11229,7 @@ int CvCity::getBonusEffectCount(BonusTypes eIndex) const
 	return (GC.getBonusInfo(eIndex).isModifierPerBonus() ? getNumBonuses(eIndex) : 1);
 }
 
-// The commerce and great people modifiers the bonuses give the city (added by this mod), for the city help: the city keeps
+// The commerce and great people modifiers the bonuses give the city (added by Trait Workshop), for the city help: the city keeps
 // them in its total modifiers
 int CvCity::getBonusCommerceRateModifier(CommerceTypes eIndex) const
 {
@@ -11263,7 +11263,7 @@ int CvCity::getBonusGreatPeopleRateModifier() const
 	return iModifier;
 }
 
-// The effects that count once whatever the number of copies (added by this mod): FreePromotion of FFH2. iChange is 1 when the
+// The effects that count once whatever the number of copies (added by Trait Workshop): FreePromotion of FFH2. iChange is 1 when the
 // city gets the bonus, -1 when it loses it
 void CvCity::processBonusPresence(BonusTypes eBonus, int iChange)
 {
@@ -11282,12 +11282,12 @@ void CvCity::changeNumBonuses(BonusTypes eIndex, int iChange)
 	if (iChange != 0)
 	{
 		bool bOldHasBonus = hasBonus(eIndex);
-		int iOldEffectCount = getBonusEffectCount(eIndex);	// added by this mod
+		int iOldEffectCount = getBonusEffectCount(eIndex);	// added by Trait Workshop
 
 		m_paiNumBonuses[eIndex] += iChange;
-		updateBonusCountYields();	// added by this mod
+		updateBonusCountYields();	// added by Trait Workshop
 
-		// The effects count once, or once per copy with bModifierPerBonus (changed by this mod)
+		// The effects count once, or once per copy with bModifierPerBonus (changed by Trait Workshop)
 		if (getBonusEffectCount(eIndex) != iOldEffectCount)
 		{
 			processBonus(eIndex, getBonusEffectCount(eIndex) - iOldEffectCount);
@@ -11295,8 +11295,8 @@ void CvCity::changeNumBonuses(BonusTypes eIndex, int iChange)
 
 		if (bOldHasBonus != hasBonus(eIndex))
 		{
-			processBonusPresence(eIndex, (hasBonus(eIndex) ? 1 : -1));	// added by this mod
-			updateBuildingChangesForBonus(eIndex);	// added by this mod
+			processBonusPresence(eIndex, (hasBonus(eIndex) ? 1 : -1));	// added by Trait Workshop
+			updateBuildingChangesForBonus(eIndex);	// added by Trait Workshop
 		}
 
 		// iBonusStackLimit of the traits: the happiness and health may change without a change of the effect count
@@ -11733,7 +11733,7 @@ int CvCity::getMaxSpecialistCount(SpecialistTypes eIndex) const
 {
 	FAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
 	FAssertMsg(eIndex < GC.getNumSpecialistInfos(), "eIndex expected to be < GC.getNumSpecialistInfos()");
-	// SpecialistSlotChanges of the traits of the owner (added by this mod): slots in every city. No limit (-1) is
+	// SpecialistSlotChanges of the traits of the owner (added by Trait Workshop): slots in every city. No limit (-1) is
 	// CvPlayer::isSpecialistValid
 	return m_paiMaxSpecialistCount[eIndex] + std::max(0, GET_PLAYER(getOwnerINLINE()).getTraitSpecialistSlotChange(eIndex));
 }
@@ -12026,7 +12026,7 @@ bool CvCity::hasPrereqVicinityBonuses(const std::vector<int>& aiBonuses) const
 	return false;
 }
 
-// A plot of this team in the city radius has the resource developed (added by this mod). Those are the tech and improvement
+// A plot of this team in the city radius has the resource developed (added by Trait Workshop). Those are the tech and improvement
 // conditions of CvPlot::updatePlotGroupBonus, without the connection to a trade network.
 bool CvCity::hasVicinityBonus(BonusTypes eBonus) const
 {
@@ -12059,7 +12059,7 @@ bool CvCity::hasVicinityBonus(BonusTypes eBonus) const
 }
 
 // PrereqAndSettledSpecialists of the building: enough great people of every listed type settled in this city
-// (getAddedFreeSpecialistCount). Added by this mod
+// (getAddedFreeSpecialistCount). Added by Trait Workshop
 bool CvCity::hasPrereqAndSettledSpecialists(BuildingTypes eBuilding) const
 {
 	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
@@ -12077,7 +12077,7 @@ bool CvCity::hasPrereqAndSettledSpecialists(BuildingTypes eBuilding) const
 }
 
 // PrereqOrSettledSpecialists of the building: an empty list needs nothing, otherwise enough great people of one of the
-// types settled in this city (getAddedFreeSpecialistCount: not the free specialists of buildings). Added by this mod
+// types settled in this city (getAddedFreeSpecialistCount: not the free specialists of buildings). Added by Trait Workshop
 bool CvCity::hasPrereqOrSettledSpecialists(BuildingTypes eBuilding) const
 {
 	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
@@ -12099,7 +12099,7 @@ bool CvCity::hasPrereqOrSettledSpecialists(BuildingTypes eBuilding) const
 	return false;
 }
 
-// bUnsettleGreatPeople of the traits (added by this mod): a great person settled in this city as eSpecialist
+// bUnsettleGreatPeople of the traits (added by Trait Workshop): a great person settled in this city as eSpecialist
 // (getAddedFreeSpecialistCount: not the free specialists of buildings) can become the great person unit of the owner
 bool CvCity::canUnsettleGreatPerson(SpecialistTypes eSpecialist) const
 {
@@ -12121,7 +12121,7 @@ bool CvCity::canUnsettleGreatPerson(SpecialistTypes eSpecialist) const
 	return (GET_PLAYER(getOwnerINLINE()).getGreatPersonUnit(eSpecialist) != NO_UNIT);
 }
 
-// The settled great person becomes a unit in this city (added by this mod). Called on every computer
+// The settled great person becomes a unit in this city (added by Trait Workshop). Called on every computer
 // (MOD_NET_MESSAGE_UNSETTLE_GREAT_PERSON)
 bool CvCity::unsettleGreatPerson(SpecialistTypes eSpecialist)
 {
@@ -12138,7 +12138,7 @@ bool CvCity::unsettleGreatPerson(SpecialistTypes eSpecialist)
 	return true;
 }
 
-// The great people points stored for each great person unit, added up (added by this mod). The shares of these points
+// The great people points stored for each great person unit, added up (added by Trait Workshop). The shares of these points
 // choose the great person (chooseGreatPeopleUnit)
 int CvCity::getTotalGreatPeopleUnitProgress() const
 {
@@ -12153,19 +12153,19 @@ int CvCity::getTotalGreatPeopleUnitProgress() const
 	return iTotal;
 }
 
-// GreatPeopleHurry of the traits (added by this mod): the great people points missing until the next great person
+// GreatPeopleHurry of the traits (added by Trait Workshop): the great people points missing until the next great person
 int CvCity::getGreatPeopleHurryPoints() const
 {
 	return std::max(0, GET_PLAYER(getOwnerINLINE()).greatPeopleThreshold(false) - getGreatPeopleProgress());
 }
 
-// GreatPeopleHurry of the traits (added by this mod): the gold of the purchase, the missing points x iGoldPerPoint
+// GreatPeopleHurry of the traits (added by Trait Workshop): the gold of the purchase, the missing points x iGoldPerPoint
 int CvCity::getGreatPeopleHurryCost() const
 {
 	return getGreatPeopleHurryPoints() * std::max(0, GET_PLAYER(getOwnerINLINE()).getGreatPeopleHurryGold());
 }
 
-// GreatPeopleHurry of the traits (added by this mod): the text key of the reason the owner cannot buy the great person of
+// GreatPeopleHurry of the traits (added by Trait Workshop): the text key of the reason the owner cannot buy the great person of
 // this city now, or NULL. Without the trait, the empty string (nothing to show)
 const char* CvCity::getGreatPeopleHurryDenial() const
 {
@@ -12196,7 +12196,7 @@ bool CvCity::canHurryGreatPeople() const
 	return (getGreatPeopleHurryDenial() == NULL);
 }
 
-// GreatPeopleHurry of the traits (added by this mod): the owner pays the gold, the missing points fill the bar (all for the
+// GreatPeopleHurry of the traits (added by Trait Workshop): the owner pays the gold, the missing points fill the bar (all for the
 // unit of UnitClassType, or by the shares of the stored points), and the great person is born at once. Called on every
 // computer (MOD_NET_MESSAGE_HURRY_GREAT_PEOPLE)
 bool CvCity::hurryGreatPeople()
@@ -12306,7 +12306,7 @@ UnitTypes CvCity::chooseGreatPeopleUnit()
 }
 
 // The great person is born from the full bar: the threshold leaves the progress, the points of each unit go back to 0
-// (moved here from doGreatPeople by this mod)
+// (moved here from doGreatPeople by Trait Workshop)
 void CvCity::createGreatPeopleFromProgress(UnitTypes eGreatPersonUnit)
 {
 	int iI;
@@ -12334,7 +12334,7 @@ int CvCity::getAddedFreeSpecialistCount(SpecialistTypes eIndex) const
 		}
 	}
 
-	// FreeSpecialistCounts of the specialists of the city (added by this mod): not settled great people either
+	// FreeSpecialistCounts of the specialists of the city (added by Trait Workshop): not settled great people either
 	for (int iS = 0; iS < GC.getNumSpecialistInfos(); ++iS)
 	{
 		int iFree = GC.getSpecialistInfo((SpecialistTypes)iS).getFreeSpecialistCount(eIndex);
@@ -12382,7 +12382,7 @@ int CvCity::getImprovementFreeSpecialists(ImprovementTypes eIndex) const
 	FAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
 	FAssertMsg(eIndex < GC.getNumImprovementInfos(), "eIndex expected to be < GC.getNumImprovementInfos()");
 
-	// ReplacedImprovement (added by this mod): also those of the replaced improvement
+	// ReplacedImprovement (added by Trait Workshop): also those of the replaced improvement
 	ImprovementTypes eReplaced = (ImprovementTypes)GC.getImprovementInfo(eIndex).getReplacedImprovement();
 	if (eReplaced != NO_IMPROVEMENT)
 	{
@@ -12508,7 +12508,7 @@ void CvCity::changeSpecialistFreeExperience(int iChange)
 
 int CvCity::getEspionageDefenseModifier() const
 {
-	// With iEspionageDefense of the traits of the owner (added by this mod)
+	// With iEspionageDefense of the traits of the owner (added by Trait Workshop)
 	return m_iEspionageDefenseModifier + GET_PLAYER(getOwnerINLINE()).getTraitEspionageDefense();
 }
 
@@ -12609,7 +12609,7 @@ void CvCity::setWorkingPlot(int iIndex, bool bNewValue)
 
 void CvCity::setWorkingPlot(CvPlot* pPlot, bool bNewValue)
 {
-	// The plot can be outside the radius after the radius shrank (setPlotRadius); it is not worked then (added by this mod)
+	// The plot can be outside the radius after the radius shrank (setPlotRadius); it is not worked then (added by Trait Workshop)
 	if (getCityPlotIndex(pPlot) == -1)
 	{
 		FAssertMsg(!bNewValue, "Working a plot outside the city radius");
@@ -12945,8 +12945,8 @@ void CvCity::setHasReligion(ReligionTypes eIndex, bool bNewValue, bool bAnnounce
 		updateMaintenance();
 		updateReligionHappiness();
 		updateReligionCommerce();
-		updateDynamicBuildingYields();	// YieldPerReligion of the traits (added by this mod)
-		updateCityEffects();	// CityCondition/bStateReligion of the traits (added by this mod)
+		updateDynamicBuildingYields();	// YieldPerReligion of the traits (added by Trait Workshop)
+		updateCityEffects();	// CityCondition/bStateReligion of the traits (added by Trait Workshop)
 
 		AI_setAssignWorkDirty(true);
 
@@ -12999,7 +12999,7 @@ void CvCity::setHasReligion(ReligionTypes eIndex, bool bNewValue, bool bAnnounce
 			// Python Event
 			CvEventReporter::getInstance().religionSpread(eIndex, getOwnerINLINE(), this);
 
-			// PyOnReligionSpread of the traits of the owner (added by this mod): only when announced, so not for the religions
+			// PyOnReligionSpread of the traits of the owner (added by Trait Workshop): only when announced, so not for the religions
 			// a city keeps when it changes hands. Not before the game starts, nor in the world builder
 			if (bAnnounce && GC.getGameINLINE().isFinalInitialized() && !(gDLL->GetWorldBuilderMode()))
 			{
@@ -13190,7 +13190,7 @@ void CvCity::setHasCorporation(CorporationTypes eIndex, bool bNewValue, bool bAn
 			// Python Event
 			CvEventReporter::getInstance().corporationSpread(eIndex, getOwnerINLINE(), this);
 
-			// PyOnCorporationSpread of the traits of the owner (added by this mod)
+			// PyOnCorporationSpread of the traits of the owner (added by Trait Workshop)
 			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_CORPORATION_SPREAD, CvTraitHookArgs().addCity(this).addInt(eIndex));
 		}
 		else
@@ -13221,9 +13221,9 @@ int CvCity::getTradeRoutes() const
 		iTradeRoutes += GET_PLAYER(getOwnerINLINE()).getCoastalTradeRoutes();
 	}
 	iTradeRoutes += getExtraTradeRoutes();
-	iTradeRoutes += getCityEffectTradeRoutes();	// iTradeRoutes of the CityEffects of the traits (added by this mod)
+	iTradeRoutes += getCityEffectTradeRoutes();	// iTradeRoutes of the CityEffects of the traits (added by Trait Workshop)
 
-	return range(iTradeRoutes, 0, GC.getDefineINT("MAX_TRADE_ROUTES"));	// at least 0: changed by this mod
+	return range(iTradeRoutes, 0, GC.getDefineINT("MAX_TRADE_ROUTES"));	// at least 0: changed by Trait Workshop
 }
 
 
@@ -13460,7 +13460,7 @@ void CvCity::pushOrder(OrderTypes eOrder, int iData1, int iData2, bool bSave, bo
 			gDLL->getInterfaceIFace()->setDirty(SelectionButtons_DIRTY_BIT, true);
 			gDLL->getInterfaceIFace()->setDirty(CityScreen_DIRTY_BIT, true);
 			gDLL->getInterfaceIFace()->setDirty(PlotListButtons_DIRTY_BIT, true);
-			gDLL->getInterfaceIFace()->setDirty(ColoredPlots_DIRTY_BIT, true);	// added by this mod: the destination of a move
+			gDLL->getInterfaceIFace()->setDirty(ColoredPlots_DIRTY_BIT, true);	// added by Trait Workshop: the destination of a move
 		}
 	}
 }
@@ -13484,7 +13484,7 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 	int iCount;
 	int iProductionNeeded;
 	int iOverflow;
-	DirectionTypes eRelocateDirection = NO_DIRECTION;	// RelocateDirection of the project (added by this mod)
+	DirectionTypes eRelocateDirection = NO_DIRECTION;	// RelocateDirection of the project (added by Trait Workshop)
 	bool bRelocated = false;
 
 	bWasFoodProduction = isFoodProduction();
@@ -13563,7 +13563,7 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 /*************************************************************************************************/
 
 			// * Limited which production modifiers affect gold from production overflow. 1/3
-			// (this mod: doOverflowGold does the calculation of the patch and the message of GAMEOPTION_MULTIPLE_PRODUCTION)
+			// (Trait Workshop: doOverflowGold does the calculation of the patch and the message of GAMEOPTION_MULTIPLE_PRODUCTION)
 			int iProductionGold = doOverflowGold(iLostProduction, getProductionModifier(eTrainUnit), GC.getDefineINT("MAXED_UNIT_GOLD_PERCENT"));
 			// UNOFFICIAL_PATCH End
 			if (iProductionGold > 0)
@@ -13577,12 +13577,12 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 
 			pUnit->finishMoves();
 
-			// for iCostGrowthPercent of the units (added by this mod)
+			// for iCostGrowthPercent of the units (added by Trait Workshop)
 			GET_PLAYER(getOwnerINLINE()).changeUnitClassTrained((UnitClassTypes)GC.getUnitInfo(eTrainUnit).getUnitClassType(), 1);
 
 			addProductionExperience(pUnit);
 
-			// iExperience of Hurrys of the traits (added by this mod): the first such unit completed after the hurry
+			// iExperience of Hurrys of the traits (added by Trait Workshop): the first such unit completed after the hurry
 			if (eTrainUnit == m_eHurriedUnit && m_eHurriedUnitHurry != NO_HURRY)
 			{
 				int iHurryExperience = GET_PLAYER(getOwnerINLINE()).getTraitHurryExperience(m_eHurriedUnitHurry, eTrainUnit);
@@ -13617,7 +13617,7 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 
 			CvEventReporter::getInstance().unitBuilt(this, pUnit);
 
-			// PyOnUnitBuilt of the traits of the owner (added by this mod): a unit trained here, not one that is created otherwise
+			// PyOnUnitBuilt of the traits of the owner (added by Trait Workshop): a unit trained here, not one that is created otherwise
 			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_UNIT_BUILT, CvTraitHookArgs().addCity(this).addUnit(pUnit));
 
 			if (GC.getUnitInfo(eTrainUnit).getDomainType() == DOMAIN_AIR)
@@ -13678,7 +13678,7 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 /*************************************************************************************************/
 
 			// * Limited which production modifiers affect gold from production overflow. 2/3
-			// (this mod: doOverflowGold does the calculation of the patch and the message of GAMEOPTION_MULTIPLE_PRODUCTION)
+			// (Trait Workshop: doOverflowGold does the calculation of the patch and the message of GAMEOPTION_MULTIPLE_PRODUCTION)
 			int iProductionGold = doOverflowGold(iLostProduction, getProductionModifier(eConstructBuilding), GC.getDefineINT("MAXED_BUILDING_GOLD_PERCENT"));
 			// UNOFFICIAL_PATCH End
 			if (iProductionGold > 0)
@@ -13686,20 +13686,20 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 				GET_PLAYER(getOwnerINLINE()).changeGold(iProductionGold);
 			}
 
-			GET_PLAYER(getOwnerINLINE()).updateConditionalTraits();	// PrereqBuildingClass of ConditionalFreeTraits (added by this mod)
+			GET_PLAYER(getOwnerINLINE()).updateConditionalTraits();	// PrereqBuildingClass of ConditionalFreeTraits (added by Trait Workshop)
 
-			// iWonderGreatPeopleTurns and iWonderProductionCulturePercent of the traits (added by this mod)
+			// iWonderGreatPeopleTurns and iWonderProductionCulturePercent of the traits (added by Trait Workshop)
 			doWonderCompletedTraits(eConstructBuilding, iProductionNeeded);
 
-			// PyOnBuilt of the building (added by this mod): completed by production, not the free buildings
+			// PyOnBuilt of the building (added by Trait Workshop): completed by production, not the free buildings
 			if (GC.getBuildingInfo(eConstructBuilding).getPyOnBuilt()[0] != '\0')
 			{
 				doBuildingPythonHook(eConstructBuilding, true);
 			}
-			// PyOnBuildingBuilt of the traits of the owner (added by this mod): the same buildings as PyOnBuilt
+			// PyOnBuildingBuilt of the traits of the owner (added by Trait Workshop): the same buildings as PyOnBuilt
 			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_BUILDING_BUILT, CvTraitHookArgs().addCity(this).addInt(eConstructBuilding));
 
-			// PyOnOtherWonderBuilt of the traits of the other players (added by this mod): the same buildings as PyOnBuildingBuilt,
+			// PyOnOtherWonderBuilt of the traits of the other players (added by Trait Workshop): the same buildings as PyOnBuildingBuilt,
 			// the wonders (world, team and national)
 			if (isLimitedWonderClass((BuildingClassTypes)GC.getBuildingInfo(eConstructBuilding).getBuildingClassType()))
 			{
@@ -13724,7 +13724,7 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 
 		if (bFinish)
 		{
-			// RelocateDirection of the project (added by this mod): the city moves one plot. No projectBuilt event (the movie
+			// RelocateDirection of the project (added by Trait Workshop): the city moves one plot. No projectBuilt event (the movie
 			// popup), no count for the team and no announcement to all the players
 			eRelocateDirection = (DirectionTypes)GC.getProjectInfo(eCreateProject).getRelocateDirection();
 			if (eRelocateDirection != NO_DIRECTION)
@@ -13739,7 +13739,7 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 				GET_TEAM(getTeam()).changeProjectCount(eCreateProject, 1);
 			}
 
-			// PyOnProjectBuilt of the traits of the owner (added by this mod): after the effects of the project
+			// PyOnProjectBuilt of the traits of the owner (added by Trait Workshop): after the effects of the project
 			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_PROJECT_BUILT, CvTraitHookArgs().addCity(this).addInt(eCreateProject));
 
 			if (GC.getProjectInfo(eCreateProject).isSpaceship())
@@ -13809,7 +13809,7 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 
 
 			// * Limited which production modifiers affect gold from production overflow. 3/3
-			// (this mod: doOverflowGold does the calculation of the patch and the message of GAMEOPTION_MULTIPLE_PRODUCTION)
+			// (Trait Workshop: doOverflowGold does the calculation of the patch and the message of GAMEOPTION_MULTIPLE_PRODUCTION)
 			int iProductionGold = doOverflowGold(iLostProduction, getProductionModifier(eCreateProject), GC.getDefineINT("MAXED_PROJECT_GOLD_PERCENT"));
 			// UNOFFICIAL_PATCH End
 			if (iProductionGold > 0)
@@ -13901,7 +13901,7 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 		{
 			if (eRelocateDirection != NO_DIRECTION)
 			{
-				// RelocateDirection of the project (added by this mod)
+				// RelocateDirection of the project (added by Trait Workshop)
 				swprintf(szBuffer, gDLL->getText((bRelocated ? "TXT_KEY_MISC_CITY_RELOCATED" : "TXT_KEY_MISC_CITY_RELOCATE_FAILED"), getNameKey(), getRelocateDirectionTextKey(eRelocateDirection)).GetCString());
 			}
 			else
@@ -13929,7 +13929,7 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 			gDLL->getInterfaceIFace()->setDirty(SelectionButtons_DIRTY_BIT, true);
 			gDLL->getInterfaceIFace()->setDirty(CityScreen_DIRTY_BIT, true);
 			gDLL->getInterfaceIFace()->setDirty(PlotListButtons_DIRTY_BIT, true);
-			gDLL->getInterfaceIFace()->setDirty(ColoredPlots_DIRTY_BIT, true);	// added by this mod: the destination of a move
+			gDLL->getInterfaceIFace()->setDirty(ColoredPlots_DIRTY_BIT, true);	// added by Trait Workshop: the destination of a move
 		}
 	}
 }
@@ -14071,7 +14071,7 @@ void CvCity::doGrowth()
 			// ONEVENT - City growth
 			CvEventReporter::getInstance().cityGrowth(this, getOwnerINLINE());
 
-			// PyOnCityGrowth of the traits of the owner (added by this mod)
+			// PyOnCityGrowth of the traits of the owner (added by Trait Workshop)
 			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_CITY_GROWTH, CvTraitHookArgs().addCity(this));
 		}
 	}
@@ -14143,7 +14143,7 @@ void CvCity::doPlotCulture(bool bUpdate, PlayerTypes ePlayer, int iCultureRate)
 		}
 	}
 
-	// With iCultureRangeChange of the owner, not for the culture of other players (added by this mod)
+	// With iCultureRangeChange of the owner, not for the culture of other players (added by Trait Workshop)
 	int iRange = (getOwnerINLINE() == ePlayer) ? getCultureRange() : (int)eCultureLevel;
 
 	int iFreeCultureRate = GC.getDefineINT("CITY_FREE_CULTURE_GROWTH_FACTOR");
@@ -14163,7 +14163,7 @@ void CvCity::doPlotCulture(bool bUpdate, PlayerTypes ePlayer, int iCultureRate)
 
 						if (pLoopPlot != NULL)
 						{
-							if (pLoopPlot->isPotentialCityWorkForArea(area(), getPlotRadius())) // with the radius of this city (changed by this mod)
+							if (pLoopPlot->isPotentialCityWorkForArea(area(), getPlotRadius())) // with the radius of this city (changed by Trait Workshop)
 							{
 								pLoopPlot->changeCulture(ePlayer, (((iRange - iCultureRange) * iFreeCultureRate) + iCultureRate + 1), (bUpdate || !(pLoopPlot->isOwned())));
 							}
@@ -14314,7 +14314,7 @@ bool CvCity::doCheckProduction()
 }
 
 
-// GAMEOPTION_MULTIPLE_PRODUCTION (added by this mod, with the rules of the Multiple Production mod of denev): the overflow of
+// GAMEOPTION_MULTIPLE_PRODUCTION (added by Trait Workshop, with the rules of the Multiple Production mod of denev): the overflow of
 // the item finished this turn also finishes the next items of the queue. Not wonders and projects, to keep them from being
 // prebuilt, and not units that use food, which would stop the growth of the city, unless the first item was one of them
 void CvCity::doMultipleProduction(bool bWasFoodProduction)
@@ -14362,7 +14362,7 @@ void CvCity::doMultipleProduction(bool bWasFoodProduction)
 
 // The gold from the production that cannot be carried over, with the calculation of the Unofficial Patch: the production
 // modifiers of the item itself do not make gold (BtS took it after the limit, so that it came to little). With
-// GAMEOPTION_MULTIPLE_PRODUCTION it also says so (added by this mod)
+// GAMEOPTION_MULTIPLE_PRODUCTION it also says so (added by Trait Workshop)
 int CvCity::doOverflowGold(int iLostProduction, int iItemProductionModifier, int iGoldPercent)
 {
 	int iGoldProduction;
@@ -14436,7 +14436,7 @@ void CvCity::doProduction(bool bAllowNoProduction)
 		changeProduction(getCurrentProductionDifference(false, true));
 		setOverflowProduction(0);
 		setFeatureProduction(0);
-		m_iImprovementProduction = 0;	// added by this mod
+		m_iImprovementProduction = 0;	// added by Trait Workshop
 
 		if (getProduction() >= getProductionNeeded())
 		{
@@ -14603,12 +14603,12 @@ void CvCity::doGreatPeople()
 
 	for (int iI = 0; iI < GC.getNumUnitInfos(); iI++)
 	{
-		changeGreatPeopleUnitProgress(((UnitTypes)iI), getGreatPeopleUnitRateWithTraits((UnitTypes)iI));	// with GreatPeopleClassRateModifiers (changed by this mod)
+		changeGreatPeopleUnitProgress(((UnitTypes)iI), getGreatPeopleUnitRateWithTraits((UnitTypes)iI));	// with GreatPeopleClassRateModifiers (changed by Trait Workshop)
 	}
 
 	if (getGreatPeopleProgress() >= GET_PLAYER(getOwnerINLINE()).greatPeopleThreshold(false))
 	{
-		// The choice and the birth are shared with GreatPeopleHurry of the traits (changed by this mod)
+		// The choice and the birth are shared with GreatPeopleHurry of the traits (changed by Trait Workshop)
 		UnitTypes eGreatPeopleUnit = chooseGreatPeopleUnit();
 
 		if (eGreatPeopleUnit != NO_UNIT)
@@ -14833,8 +14833,8 @@ void CvCity::read(FDataStreamBase* pStream)
 	pStream->Read(GC.getNumBuildingInfos(), m_paiNumRealBuilding);
 	pStream->Read(GC.getNumBuildingInfos(), m_paiNumFreeBuilding);
 
-	// uiFlag 0: saved before the city plot radius existed, with the 21 plots of radius 2 (changed by this mod)
-	// uiFlag < 9: saved before the fourth ring existed, with the 37 plots of radius 3 (changed by this mod)
+	// uiFlag 0: saved before the city plot radius existed, with the 21 plots of radius 2 (changed by Trait Workshop)
+	// uiFlag < 9: saved before the fourth ring existed, with the 37 plots of radius 3 (changed by Trait Workshop)
 	if (uiFlag > 8)
 	{
 		pStream->Read(&m_iPlotRadius);
@@ -14919,19 +14919,19 @@ void CvCity::read(FDataStreamBase* pStream)
 		m_aBuildingHealthChange.push_back(std::make_pair((BuildingClassTypes)iBuildingClass, iChange));
 	}
 
-	// uiFlag < 2: saved before the world wonder changes of buildings existed (added by this mod)
+	// uiFlag < 2: saved before the world wonder changes of buildings existed (added by Trait Workshop)
 	if (uiFlag > 1)
 	{
 		pStream->Read(NUM_YIELD_TYPES, m_aiDynamicBuildingYield);
 	}
 
-	// uiFlag < 3: saved before the tech changes of buildings existed (added by this mod)
+	// uiFlag < 3: saved before the tech changes of buildings existed (added by Trait Workshop)
 	if (uiFlag > 2)
 	{
 		pStream->Read(GC.getNumSpecialistInfos(), m_paiBuildingChangeSpecialist);
 	}
 
-	// uiFlag < 4: saved before the changes per angry citizen and per unhealthiness existed (added by this mod)
+	// uiFlag < 4: saved before the changes per angry citizen and per unhealthiness existed (added by Trait Workshop)
 	if (uiFlag > 3)
 	{
 		pStream->Read(NUM_YIELD_TYPES, m_aiAngryYield);
@@ -14940,7 +14940,7 @@ void CvCity::read(FDataStreamBase* pStream)
 		pStream->Read(NUM_COMMERCE_TYPES, m_aiUnhealthyCommerce);
 	}
 
-	// uiFlag < 5: saved before iCultureRangeChange existed, the plots count the culture level (added by this mod)
+	// uiFlag < 5: saved before iCultureRangeChange existed, the plots count the culture level (added by Trait Workshop)
 	if (uiFlag > 4)
 	{
 		pStream->Read(&m_iCultureRange);
@@ -14950,7 +14950,7 @@ void CvCity::read(FDataStreamBase* pStream)
 		m_iCultureRange = getCultureLevel();
 	}
 
-	// uiFlag < 6: saved before HurryUnitExperiences existed (added by this mod)
+	// uiFlag < 6: saved before HurryUnitExperiences existed (added by Trait Workshop)
 	m_eHurriedUnit = NO_UNIT;
 	m_eHurriedUnitHurry = NO_HURRY;
 	if (uiFlag > 5)
@@ -14959,14 +14959,14 @@ void CvCity::read(FDataStreamBase* pStream)
 		pStream->Read((int*)&m_eHurriedUnitHurry);
 	}
 
-	// uiFlag < 7: saved before m_iImprovementProduction existed (added by this mod)
+	// uiFlag < 7: saved before m_iImprovementProduction existed (added by Trait Workshop)
 	m_iImprovementProduction = 0;
 	if (uiFlag > 6)
 	{
 		pStream->Read(&m_iImprovementProduction);
 	}
 
-	// uiFlag < 8: saved before m_eFormerCapitalOwner and m_bAcquiredByConquest existed (added by this mod)
+	// uiFlag < 8: saved before m_eFormerCapitalOwner and m_bAcquiredByConquest existed (added by Trait Workshop)
 	m_eFormerCapitalOwner = NO_PLAYER;
 	m_bAcquiredByConquest = false;
 	if (uiFlag > 7)
@@ -14975,13 +14975,13 @@ void CvCity::read(FDataStreamBase* pStream)
 		pStream->Read(&m_bAcquiredByConquest);
 	}
 
-	// uiFlag < 10: saved before the absorbed bonuses existed (added by this mod). m_paiFreeBonus holds them too
+	// uiFlag < 10: saved before the absorbed bonuses existed (added by Trait Workshop). m_paiFreeBonus holds them too
 	if (uiFlag > 9)
 	{
 		pStream->Read(GC.getNumBonusInfos(), m_paiAbsorbedBonus);
 	}
 
-	// uiFlag < 11: saved before LongAqueduct of the traits existed (added by this mod)
+	// uiFlag < 11: saved before LongAqueduct of the traits existed (added by Trait Workshop)
 	if (uiFlag > 10)
 	{
 		pStream->Read(&m_iAqueductSourceX);
@@ -14989,13 +14989,13 @@ void CvCity::read(FDataStreamBase* pStream)
 		pStream->Read(&m_bAqueductFreshWater);
 	}
 
-	// uiFlag < 12: saved before BonusCountYields of the traits existed (added by this mod)
+	// uiFlag < 12: saved before BonusCountYields of the traits existed (added by Trait Workshop)
 	if (uiFlag > 11)
 	{
 		pStream->Read(NUM_YIELD_TYPES, m_aiBonusCountYield);
 	}
 
-	// not saved (added by this mod): the wonder in production when the game was saved counts as announced
+	// not saved (added by Trait Workshop): the wonder in production when the game was saved counts as announced
 	m_eRevealedWonderProduction = getProductionBuilding();
 	if (m_eRevealedWonderProduction != NO_BUILDING && !isWorldWonderClass((BuildingClassTypes)GC.getBuildingInfo(m_eRevealedWonderProduction).getBuildingClassType()))
 	{
@@ -15003,7 +15003,7 @@ void CvCity::read(FDataStreamBase* pStream)
 	}
 }
 
-// bRevealWonderProduction of the traits (added by this mod): when the world wonder at the head of the production has
+// bRevealWonderProduction of the traits (added by Trait Workshop): when the world wonder at the head of the production has
 // changed since the last turn, tells the human players whose traits reveal it: "Mongolia: Building Pyramids: Kyoto".
 // Checked at the end of the turn of the city, not when the order queue changes: the AI clears its queue and pushes
 // the orders again, and every order becomes the head for a moment
@@ -15054,7 +15054,7 @@ void CvCity::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag=12;	// 12: m_aiBonusCountYield, 11: m_iAqueductSourceX, m_iAqueductSourceY, m_bAqueductFreshWater, 10: m_paiAbsorbedBonus, 9: fourth ring of city plots, 8: m_eFormerCapitalOwner, m_bAcquiredByConquest, 1: plot radius, 2: m_aiDynamicBuildingYield, 3: m_paiBuildingChangeSpecialist, 4: m_aiAngryYield, m_aiUnhealthyYield, m_aiAngryCommerce, m_aiUnhealthyCommerce, 5: m_iCultureRange, 6: m_eHurriedUnit, m_eHurriedUnitHurry, 7: m_iImprovementProduction (added by this mod)
+	uint uiFlag=12;	// 12: m_aiBonusCountYield, 11: m_iAqueductSourceX, m_iAqueductSourceY, m_bAqueductFreshWater, 10: m_paiAbsorbedBonus, 9: fourth ring of city plots, 8: m_eFormerCapitalOwner, m_bAcquiredByConquest, 1: plot radius, 2: m_aiDynamicBuildingYield, 3: m_paiBuildingChangeSpecialist, 4: m_aiAngryYield, m_aiUnhealthyYield, m_aiAngryCommerce, m_aiUnhealthyCommerce, 5: m_iCultureRange, 6: m_eHurriedUnit, m_eHurriedUnitHurry, 7: m_iImprovementProduction (added by Trait Workshop)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iID);
@@ -15283,11 +15283,11 @@ void CvCity::write(FDataStreamBase* pStream)
 	pStream->Write(m_iImprovementProduction);
 	pStream->Write(m_eFormerCapitalOwner);
 	pStream->Write(m_bAcquiredByConquest);
-	pStream->Write(GC.getNumBonusInfos(), m_paiAbsorbedBonus);	// added by this mod
-	pStream->Write(m_iAqueductSourceX);	// added by this mod
-	pStream->Write(m_iAqueductSourceY);	// added by this mod
-	pStream->Write(m_bAqueductFreshWater);	// added by this mod
-	pStream->Write(NUM_YIELD_TYPES, m_aiBonusCountYield);	// added by this mod
+	pStream->Write(GC.getNumBonusInfos(), m_paiAbsorbedBonus);	// added by Trait Workshop
+	pStream->Write(m_iAqueductSourceX);	// added by Trait Workshop
+	pStream->Write(m_iAqueductSourceY);	// added by Trait Workshop
+	pStream->Write(m_bAqueductFreshWater);	// added by Trait Workshop
+	pStream->Write(NUM_YIELD_TYPES, m_aiBonusCountYield);	// added by Trait Workshop
 }
 
 
@@ -16595,7 +16595,7 @@ void CvCity::liberate(bool bConquest)
 
 	if (NO_PLAYER != ePlayer)
 	{
-		// Liberation of the traits of the owner (added by this mod): only for a city the owner took by conquest. Read before
+		// Liberation of the traits of the owner (added by Trait Workshop): only for a city the owner took by conquest. Read before
 		// acquireCity deletes this city
 		bool bLiberationTraits = isAcquiredByConquest();
 		int iOldOwnerCulture = getCultureTimes100(eOwner);
@@ -16625,7 +16625,7 @@ void CvCity::liberate(bool bConquest)
 
 		if (bLiberationTraits)
 		{
-			GET_PLAYER(eOwner).doLiberationTraits(ePlayer);	// added by this mod
+			GET_PLAYER(eOwner).doLiberationTraits(ePlayer);	// added by Trait Workshop
 		}
 
 		if (GET_TEAM(GET_PLAYER(ePlayer).getTeam()).isVassal(GET_PLAYER(eOwner).getTeam()))
@@ -16812,7 +16812,7 @@ bool CvCity::isAutoRaze() const
 {
 	if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_CITY_RAZING))
 	{
-		// Not with bNoAutoRaze of the traits of the owner (the conqueror) (added by this mod)
+		// Not with bNoAutoRaze of the traits of the owner (the conqueror) (added by Trait Workshop)
 		if ((getHighestPopulation() == 1) && !GET_PLAYER(getOwnerINLINE()).isNoAutoRaze())
 		{
 			return true;

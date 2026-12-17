@@ -65,7 +65,7 @@ public:
 	int AI_chooseElection(const VoteSelectionData& kVoteSelectionData) const;
 
 	int AI_startWarVal(TeamTypes eTeam, bool bIgnoreCloseness = false) const;
-	void AI_announceWarPlan(TeamTypes eTarget);	// added by this mod
+	void AI_announceWarPlan(TeamTypes eTarget);	// added by Trait Workshop
 	int AI_endWarVal(TeamTypes eTeam) const;
 
 	int AI_techTradeVal(TechTypes eTech, TeamTypes eTeam) const;
@@ -191,7 +191,7 @@ protected:
 
 	void AI_doCounter();
 	void AI_doWar();
-	void AI_doIndependenceWar();	// added by this mod
+	void AI_doIndependenceWar();	// added by Trait Workshop
 
 
 	// added so under cheat mode we can call protected functions for testing

@@ -1,4 +1,4 @@
-## Civilopedia screen for traits (added by this mod)
+## Civilopedia screen for traits (added by Trait Workshop)
 ## Based on CvPediaPromotion.py. Traits have no buttons, so the page shows
 ## the leaders and civilizations that have the trait instead of an icon.
 
@@ -172,7 +172,7 @@ class CvPediaTrait:
 		else:
 			szSpecialText = u""
 
-		# Wrapped here so that the wrapped part of a line starts under the text after the bullet (added by this mod)
+		# Wrapped here so that the wrapped part of a line starts under the text after the bullet (added by Trait Workshop)
 		szSpecialText = CvPediaTextWrap.wrapText(szSpecialText, self.W_SPECIAL_PANE-10)
 		listName = self.top.getNextWidgetName()
 		screen.addMultilineText(listName, szSpecialText, self.X_SPECIAL_PANE+5, self.Y_SPECIAL_PANE+30, self.W_SPECIAL_PANE-10, self.H_SPECIAL_PANE-35, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)

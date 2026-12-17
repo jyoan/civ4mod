@@ -908,12 +908,12 @@ int CvTeamAI::AI_chooseElection(const VoteSelectionData& kVoteSelectionData) con
 		{
 			int iValue = (1 + GC.getGameINLINE().getSorenRandNum(10000, "AI Choose Vote"));
 
-			// Excommunication (added by this mod): a team that can excommunicate someone does it first
+			// Excommunication (added by Trait Workshop): a team that can excommunicate someone does it first
 			if (kVoteInfo.isExcommunicate())
 			{
 				iValue += 10000;
 			}
-			// Crusade (added by this mod): next, a crusade its team votes for
+			// Crusade (added by Trait Workshop): next, a crusade its team votes for
 			else if (kVoteInfo.isCrusade())
 			{
 				iValue += 5000;
@@ -931,7 +931,7 @@ int CvTeamAI::AI_chooseElection(const VoteSelectionData& kVoteSelectionData) con
 }
 
 
-// bRevealWarPlans of the traits (added by this mod): tells the human players whose traits reveal it that this AI team
+// bRevealWarPlans of the traits (added by Trait Workshop): tells the human players whose traits reveal it that this AI team
 // has a new war plan against eTarget: "Mongolia: War plan Aztec: Tenochtitlan" (same text as the tooltip,
 // CvGameTextMgr::getRevealedWarPlanText). The city is chosen for the team leader
 void CvTeamAI::AI_announceWarPlan(TeamTypes eTarget)
@@ -978,7 +978,7 @@ void CvTeamAI::AI_announceWarPlan(TeamTypes eTarget)
 	}
 }
 
-// bIgnoreCloseness (added by this mod): skips AI_teamCloseness, which refreshes the closeness caches of the cities
+// bIgnoreCloseness (added by Trait Workshop): skips AI_teamCloseness, which refreshes the closeness caches of the cities
 // (CvCityAI::AI_playerCloseness). Used by the display code (CvGameTextMgr::getRevealedPlansString) so that it does not
 // change any state
 int CvTeamAI::AI_startWarVal(TeamTypes eTeam, bool bIgnoreCloseness) const
@@ -2739,7 +2739,7 @@ void CvTeamAI::AI_setWarPlan(TeamTypes eIndex, WarPlanTypes eNewValue, bool bWar
 	{
 		if (bWar || !isAtWar(eIndex))
 		{
-			// bRevealWarPlans (added by this mod): a new war plan, not a change of its type
+			// bRevealWarPlans (added by Trait Workshop): a new war plan, not a change of its type
 			bool bNewPlan = (AI_getWarPlan(eIndex) == NO_WARPLAN);
 
 			m_aeWarPlan[eIndex] = eNewValue;
@@ -3241,7 +3241,7 @@ void CvTeamAI::AI_doCounter()
 }
 
 
-// FoundingOverlord of the traits (added by this mod): an AI vassal that may declare the war of independence on its master
+// FoundingOverlord of the traits (added by Trait Workshop): an AI vassal that may declare the war of independence on its master
 // (CvTeam::canDeclareIndependenceWar) prepares a total war once its power reaches the power of the master (both without
 // vassals) and declares it after the preparation time of a total war in AI_doWar. It drops the plan when its power falls
 // below 3/4 of the master's. AI_doWar does nothing else for a vassal
@@ -3309,7 +3309,7 @@ void CvTeamAI::AI_doWar()
 
 	if (isAVassal())
 	{
-		AI_doIndependenceWar();	// added by this mod
+		AI_doIndependenceWar();	// added by Trait Workshop
 		return;
 	}
 

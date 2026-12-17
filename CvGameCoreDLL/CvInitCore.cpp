@@ -1939,7 +1939,7 @@ void CvInitCore::read(FDataStreamBase* pStream)
 
 	// uiSaveFlag 0: saved before GAMEOPTION_NO_ESPIONAGE, 1: before GAMEOPTION_MULTIPLE_PRODUCTION, 2: before
 	// GAMEOPTION_ALWAYS_WAR_AI, 3: before GAMEOPTION_NO_CIV_TRAITS and NO_LEADER_TRAITS, 4: with the removed option Classic
-	// Traits in front of GAMEOPTION_NO_CIV_TRAITS (added by this mod)
+	// Traits in front of GAMEOPTION_NO_CIV_TRAITS (added by Trait Workshop)
 	if (uiSaveFlag == 4)
 	{
 		bool abSavedOptions[NUM_GAMEOPTION_TYPES + 1];
@@ -2018,7 +2018,7 @@ void CvInitCore::read(FDataStreamBase* pStream)
 
 void CvInitCore::write(FDataStreamBase* pStream)
 {
-	uint uiSaveFlag=5;	// 2: GAMEOPTION_MULTIPLE_PRODUCTION, 3: GAMEOPTION_ALWAYS_WAR_AI, 4: the 3 trait options, 5: without Classic Traits (added by this mod)
+	uint uiSaveFlag=5;	// 2: GAMEOPTION_MULTIPLE_PRODUCTION, 3: GAMEOPTION_ALWAYS_WAR_AI, 4: the 3 trait options, 5: without Classic Traits (added by Trait Workshop)
 	pStream->Write(uiSaveFlag);		// flag for expansion, see SaveBits)
 
 	// GAME DATA

@@ -533,7 +533,7 @@ public:
 	std::vector<CvPromotionInfo*>& getPromotionInfo();
 	CvPromotionInfo& getPromotionInfo(PromotionTypes ePromotionNum);
 
-	// Spells (added by this mod, same as FFH2)
+	// Spells (added by Trait Workshop, same as FFH2)
 	int getNumSpellInfos();
 	std::vector<CvSpellInfo*>& getSpellInfo();
 	CvSpellInfo& getSpellInfo(SpellTypes eSpellNum);
@@ -695,7 +695,7 @@ public:
 	DllExport void setDefineSTRING( const char * szName, const char * szValue );
 
 	int getMOVE_DENOMINATOR();
-	int getRIVER_CROSSING_MOVE_COST();		// added by this mod
+	int getRIVER_CROSSING_MOVE_COST();		// added by Trait Workshop
 	int getNUM_UNIT_PREREQ_OR_BONUSES();
 	int getNUM_BUILDING_PREREQ_OR_BONUSES();
 	int getFOOD_CONSUMPTION_PER_POPULATION();
@@ -780,7 +780,7 @@ public:
 	DllExport int getBARBARIAN_TEAM();
 	DllExport int getINVALID_PLOT_COORD();
 	DllExport int getNUM_CITY_PLOTS();
-	// The largest city plot radius that the XML allows (added by this mod): CITY_PLOTS_DEFAULT_RADIUS unless traits or
+	// The largest city plot radius that the XML allows (added by Trait Workshop): CITY_PLOTS_DEFAULT_RADIUS unless traits or
 	// buildings raise it. Used where BtS checks whether any city could work a plot.
 	int getMaxCityPlotRadius() const;
 	void setMaxCityPlotRadius(int iNewValue);

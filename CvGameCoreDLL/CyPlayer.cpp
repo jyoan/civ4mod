@@ -660,7 +660,7 @@ void CyPlayer::foundCorporation(int /*CorporationTypes*/ iIndex)
 		m_pPlayer->foundCorporation((CorporationTypes)iIndex);
 }
 
-// Civic slots (added by this mod): a Python list of civics as an array of CvPlayer::getNumCivicEntries(). A list of slot 0
+// Civic slots (added by Trait Workshop): a Python list of civics as an array of CvPlayer::getNumCivicEntries(). A list of slot 0
 // only (the BtS screens) keeps the other slots of the player
 static void getCivicsFromList(const CvPlayer& kPlayer, boost::python::list& kList, std::vector<CivicTypes>& aeCivics)
 {
@@ -687,7 +687,7 @@ int CyPlayer::getCivicAnarchyLength(boost::python::list& /*CivicTypes**/ paeNewC
 	}
 
 	std::vector<CivicTypes> aeCivics;
-	getCivicsFromList(*m_pPlayer, paeNewCivics, aeCivics);	// civic slots (changed by this mod)
+	getCivicsFromList(*m_pPlayer, paeNewCivics, aeCivics);	// civic slots (changed by Trait Workshop)
 	return m_pPlayer->getCivicAnarchyLength(&aeCivics[0]);
 }
 
@@ -1814,7 +1814,7 @@ int CyPlayer::getCivicUpkeep(boost::python::list& /*CivicTypes*/ paiCivics, bool
 	}
 
 	std::vector<CivicTypes> aeCivics;
-	getCivicsFromList(*m_pPlayer, paiCivics, aeCivics);	// civic slots (changed by this mod)
+	getCivicsFromList(*m_pPlayer, paiCivics, aeCivics);	// civic slots (changed by Trait Workshop)
 	return m_pPlayer->getCivicUpkeep(&aeCivics[0], bIgnoreAnarchy);
 }
 
@@ -2071,7 +2071,7 @@ bool CyPlayer::canBuildByTraits(int /*BuildTypes*/ eBuild)
 	return m_pPlayer ? m_pPlayer->canBuildByTraits((BuildTypes)eBuild) : false;
 }
 
-// iMinCityRangeChange and bFoundInForeignTerritory of the traits (added by this mod)
+// iMinCityRangeChange and bFoundInForeignTerritory of the traits (added by Trait Workshop)
 int CyPlayer::getMinCityRange()
 {
 	return m_pPlayer ? m_pPlayer->getMinCityRange() : -1;
@@ -2082,19 +2082,19 @@ bool CyPlayer::isFoundInForeignTerritory()
 	return m_pPlayer ? m_pPlayer->isFoundInForeignTerritory() : false;
 }
 
-// iGoldenAgeLandMovesChange / iGoldenAgeSeaMovesChange of the traits (added by this mod)
+// iGoldenAgeLandMovesChange / iGoldenAgeSeaMovesChange of the traits (added by Trait Workshop)
 int CyPlayer::getGoldenAgeMovesChange(int /*DomainTypes*/ eDomain)
 {
 	return m_pPlayer ? m_pPlayer->getGoldenAgeMovesChange((DomainTypes)eDomain) : 0;
 }
 
-// bInlandCanals of the traits (added by this mod)
+// bInlandCanals of the traits (added by Trait Workshop)
 bool CyPlayer::isInlandCanals()
 {
 	return m_pPlayer ? m_pPlayer->isInlandCanals() : false;
 }
 
-// bNoGlobalWarmingInBorders of the traits (added by this mod)
+// bNoGlobalWarmingInBorders of the traits (added by Trait Workshop)
 bool CyPlayer::isNoGlobalWarmingInBorders()
 {
 	return m_pPlayer ? m_pPlayer->isNoGlobalWarmingInBorders() : false;
@@ -2184,7 +2184,7 @@ void CyPlayer::changeTraitCounter(int /*TraitTypes*/ eTrait, int iChange)
 	}
 }
 
-// The record of the player for ConditionalFreeTraits (added by this mod)
+// The record of the player for ConditionalFreeTraits (added by Trait Workshop)
 int CyPlayer::getNumUnitsKilled()
 {
 	return m_pPlayer ? m_pPlayer->getNumUnitsKilled() : -1;
@@ -2311,13 +2311,13 @@ int CyPlayer::getDenounceAttitudeChange()
 	return m_pPlayer ? m_pPlayer->getDenounceAttitudeChange() : 0;
 }
 
-// Liberation/iAttitudeChange of the traits of ePlayer (added by this mod)
+// Liberation/iAttitudeChange of the traits of ePlayer (added by Trait Workshop)
 int CyPlayer::getLiberationAttitude(int /*PlayerTypes*/ ePlayer)
 {
 	return (m_pPlayer && ePlayer >= 0 && ePlayer < MAX_PLAYERS) ? m_pPlayer->getLiberationAttitude((PlayerTypes)ePlayer) : 0;
 }
 
-// Excommunication of the traits (added by this mod)
+// Excommunication of the traits (added by Trait Workshop)
 int CyPlayer::getExcommunicationAttitude()
 {
 	return m_pPlayer ? (int)m_pPlayer->getExcommunicationAttitude() : -1;
@@ -2403,7 +2403,7 @@ int CyPlayer::getExcommunicationJudgeAttitude(int /*PlayerTypes*/ eTarget)
 	return (m_pPlayer && eTarget >= 0 && eTarget < MAX_PLAYERS && eTarget != m_pPlayer->getID()) ? (int)m_pPlayer->getExcommunicationJudgeAttitude((PlayerTypes)eTarget) : -1;
 }
 
-// NationalWonderMaxChanges of the traits (added by this mod)
+// NationalWonderMaxChanges of the traits (added by Trait Workshop)
 int CyPlayer::getMaxPlayerBuildingClassInstances(int /*BuildingClassTypes*/ eBuildingClass)
 {
 	return (m_pPlayer && eBuildingClass >= 0 && eBuildingClass < GC.getNumBuildingClassInfos()) ? m_pPlayer->getMaxPlayerBuildingClassInstances((BuildingClassTypes)eBuildingClass) : -1;
@@ -3190,13 +3190,13 @@ void  CyPlayer::forcePeace(int iPlayer)
 		m_pPlayer->forcePeace((PlayerTypes)iPlayer);
 }
 
-// Civic slots (added by this mod)
+// Civic slots (added by Trait Workshop)
 int CyPlayer::getNumCivicSlots(int /*CivicOptionTypes*/ eCivicOption)
 {
 	return m_pPlayer ? m_pPlayer->getNumCivicSlots((CivicOptionTypes)eCivicOption) : 1;
 }
 
-// FoundingVassal of the traits (added by this mod)
+// FoundingVassal of the traits (added by Trait Workshop)
 int CyPlayer::getAIHandicapType()
 {
 	return m_pPlayer ? (int)m_pPlayer->getAIHandicapType() : (int)NO_HANDICAP;
@@ -3207,7 +3207,7 @@ bool CyPlayer::isFoundingVassal()
 	return m_pPlayer ? m_pPlayer->isFoundingVassal() : false;
 }
 
-// FoundingOverlord and iTributeDemandTurns of the traits (added by this mod)
+// FoundingOverlord and iTributeDemandTurns of the traits (added by Trait Workshop)
 int CyPlayer::getFoundingOverlord()
 {
 	return m_pPlayer ? (int)m_pPlayer->getFoundingOverlord() : (int)NO_PLAYER;
@@ -3235,7 +3235,7 @@ bool CyPlayer::isTributeDemandWaiting()
 }
 
 
-// ExplorationRewards of the traits (added by this mod)
+// ExplorationRewards of the traits (added by Trait Workshop)
 int CyPlayer::getExploredPlotCount(int /*ExplorePlotTypes*/ eExplorePlot)
 {
 	return m_pPlayer ? m_pPlayer->getExploredPlotCount((ExplorePlotTypes)eExplorePlot) : 0;

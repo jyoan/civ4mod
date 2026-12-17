@@ -228,7 +228,7 @@
 - 2026-11-28 の分（エチオピア・クメール・ヴィクトリア・ルイ14世の案）: 都市圏の丘陵 1 つにつき宗教建築の生産 +10%、森 1 つにつき世界遺産の生産 +5%（`CityPlotBuildingProductionModifiers`。自国の領土で、都市のタイルは数えない）。世界遺産を生産で建てると、その都市に遺産の偉人ポイント 10 ターン分（`iWonderGreatPeopleTurns`）と、生産コストの 50% の文化（`iWonderProductionCulturePercent`）。企業の `PrereqOrTraits` は穀物製粉所（`CORPORATION_1`）で確かめたが、既存の Info なので 2026-11-29 に外した（今は civ-design の東インド会社だけが使う）。
 - 2026-11-28 の分（クメールの案）: 自国の領土の森が毎ターン 5% でジャングルになる（`FeatureEffects/Conversions`。ジャングルを置ける草原だけ）。
 - 確かめ方: 中世の時代で始めると、古代と古典時代の技術の宗教 5 つは 5 ターン経過後にまとめて創始され（`CvGame::doHolyCity`）、キリスト教（神学 500）とイスラム教（神授王権 1200）が残る。自分では両方を研究しない。
-- 都市の条件ごとの効果（`CityEffects`）と、首都に固定の旧タグ・`NearbyCityCommerce` はここにはない（2026-12-10 に `TRAIT_TEST_CITY_EFFECTS`・`TRAIT_TEST_OLD_CITY_TAGS` に移した）。
+- 都市の条件ごとの効果（`CityEffects`）と `NearbyCityCommerce` はここにはない（2026-12-10 に `TRAIT_TEST_CITY_EFFECTS` に移した。首都に固定の旧タグは `TRAIT_TEST_OLD_CITY_TAGS` に移し、v3 で削除した）。
 
 ## `TRAIT_TEST_TEMPORARY`（検証用志向（期間））
 
@@ -403,7 +403,7 @@
   - 川沿いの都市: 文化 +66%
   - 首都で、淡水がある（条件 2 つ）: 諜報 +77%
   - 他国の首都だった都市: 兵舎の生産 +88%
-- `TRAIT_TEST_OLD_CITY_TAGS`: 旧タグ 7 つ。首都の生産 +33%、首都の金 +44%、首都の草原、他国の首都だった都市の兵舎 +88%、`NearbyCityCommerce` の研究 +2（首都で 2 倍）、海に面した都市を建てると戦士 1 体（`CityFoundedUnits` の `bCoastalOnly`。2026-12-10）、検証用社会制度（鎖国）を採用できない（`ForbiddenCivics`。2026-12-10）。起動時の xml.log に `Deprecated tag: ... of TRAIT_TEST_OLD_CITY_TAGS ...` が 7 行出る。旧タグを削除するときに、この志向と社会制度も消す。
+- `TRAIT_TEST_OLD_CITY_TAGS`: 中身なし。v1.0 の旧タグ 7 つ（首都の産出・商業・地形、他国の首都だった都市の建物、`NearbyCityCommerce` の `bDoubleInCapital`、`CityFoundedUnits` の `bCoastalOnly`、`ForbiddenCivics`）を確かめる志向だったが、v3 で旧タグを削除したので空にした（2026-12-17）。後ろの志向の番号を変えないために残す（セーブを読めるように）。
 - 確認: 検証用 AI 文明・検証用指導者（普通）でプレイする（検証用志向がないので、内訳にほかの検証用の値が混ざらない）。検証用文明でも採用できる。採用の前と後で都市の内訳を比べる。
 - 確認（川を掘る）: 運河を掘れるのは検証用文明だけ（`TRAIT_TEST`）。検証用社会制度（都市の条件）を採用し、淡水のない都市の隣に川を掘ると、ターンを終えなくても研究 +55% と文化 +66% が付く。
 - 社会制度 `CIVIC_TEST_CITY_EFFECTS`・`CIVIC_TEST_OLD_CITY_TAGS` は確認後の 2026-12-12 に削除した（`docs/test-data-other.md` の「削除した検証用社会制度」）。

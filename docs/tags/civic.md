@@ -325,7 +325,7 @@
 - 説明文: 社会制度に `TXT_KEY_CIVIC_DISABLE_TRAITS`（「次の志向を持つと採用できない: 検証用志向（遊牧）」。ペディアではすべての志向、ゲーム中は自分の志向だけ）、志向に `TXT_KEY_TRAIT_DISABLED_CIVICS`（「採用できない社会制度: 検証用社会制度（鎖国）」。社会制度の一覧から作る）。
 - 志向は社会制度より先に読み込まれるので `read` で番号に変える。キャッシュの `uiFlag` 11。
 - 判定は `CvPlayer::hasDisableTrait`（作業・諜報任務と共通）。
-- **v1.0 の志向の `ForbiddenCivics`** は、v2 では読めるが非推奨（2026-12-10）。志向の `readPass3` で、書かれた社会制度の `DisableTraits` にその志向を足す（`CvCivicInfo::addDisableTrait`。キャッシュには入らない）。志向ごとに xml.log に `Deprecated tag: ForbiddenCivics of ...` の行が出る。次の版で削除する。
+- **v1.0 の志向の `ForbiddenCivics`** は、v2 では非推奨として読み替え（2026-12-10）、v3 で削除した（2026-12-17。`CvCivicInfo::addDisableTrait` も削除）。
 - Python は `CvCivicInfo.getNumDisableTraits()` / `getDisableTraits(i)`
 
 ### `TechInfo/DisableTraits`

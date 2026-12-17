@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!-- Sid Meier's Civilization 4 -->
-<!-- Spell Schema (added by this mod; the element names and their order are the same as FFH2) -->
+<!-- Spell Schema (added by Trait Workshop; the element names and their order are the same as FFH2) -->
 <Schema xmlns="urn:schemas-microsoft-com:xml-data" xmlns:dt="urn:schemas-microsoft-com:datatypes">
 	<ElementType name="Type" content="textOnly"/>
 	<ElementType name="Description" content="textOnly"/>

@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!-- Sid Meier's Civilization 4 -->
-<!-- Spell Infos (added by this mod; the element names are the same as FFH2) -->
+<!-- Spell Infos (added by Trait Workshop; the element names are the same as FFH2) -->
 <!-- PyRequirement, PyResult and PyMiscast are Python expressions evaluated in Assets/Python/EntryPoints/CvSpellInterface.py (pCaster is the casting unit) -->
 <Civ4SpellInfos xmlns="x-schema:CIV4SpellSchema.xml">
 	<SpellInfos>

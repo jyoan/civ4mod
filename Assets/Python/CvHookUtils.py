@@ -1,5 +1,5 @@
 ## Sid Meier's Civilization 4
-## CvHookUtils.py (added by this mod)
+## CvHookUtils.py (added by Trait Workshop)
 ##
 ## Common functions for the Python expressions of the XML: the hooks of the traits (EntryPoints/CvTraitInterface.py),
 ## of buildings, promotions, techs, civics and units and PyCondition (EntryPoints/CvHookInterface.py), and the spells
@@ -15,6 +15,20 @@ from CvPythonExtensions import *
 import heapq
 
 gc = CyGlobalContext()
+
+## The expressions of the XML
+
+# The code of each expression, compiled the first time it is used. eval of a string compiles it again each time; the hooks
+# and the PyRequirement of the spells (each time the action buttons are drawn) are called very often
+g_dHookCode = {}
+
+def compileHookExpression(szExpression):
+	"The compiled code of a Python expression of the XML, for eval: the same as eval of the string, which skips the spaces and tabs at the start"
+	pCode = g_dHookCode.get(szExpression)
+	if pCode is None:
+		pCode = compile(szExpression.lstrip(' \t'), '<string>', 'eval')
+		g_dHookCode[szExpression] = pCode
+	return pCode
 
 ## Values
 
@@ -43,7 +57,7 @@ def isCoastalCity(pCity):
 	return pCity.isCoastal(gc.getMIN_WATER_SIZE_FOR_OCEAN())
 
 def isOverseasCity(pCity):
-	"The city is in another region than the capital of its owner (the regions of this mod: CyPlot.isOverseas)"
+	"The city is in another region than the capital of its owner (the regions of Trait Workshop: CyPlot.isOverseas)"
 	return pCity.plot().isOverseas(pCity.getOwner())
 
 def isNewWorldCity(pCity):

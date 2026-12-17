@@ -4,19 +4,7 @@
 
 ## 社会制度
 
-### TraitInfo/ForbiddenCivics（v2 で非推奨）
-
-- 値: `<CivicType>` のリスト。省略可。
-- **v2 では、禁止される社会制度の側に志向を書きます**（社会制度の [DisableTraits](improvement-civic.md#civicinfodisabletraits)）。この旧タグも v2 では読めて、書かれた社会制度の `DisableTraits` にこの志向を書いたのと同じになります。志向ごとに xml.log に `Deprecated tag: ForbiddenCivics of ...` の行が出ます。次の版で削除します。
-- この志向を持つプレイヤーは、書かれた社会制度を採用できません。社会制度の分野を 1 つに固定したいときは、その分野の残りの社会制度をすべて書きます。
-- 効果と説明文は `DisableTraits` と同じです。
-
-```xml
-<!-- v1.0 -->
-<ForbiddenCivics>
-	<CivicType>CIVIC_SLAVERY</CivicType>
-</ForbiddenCivics>
-```
+社会制度を禁止する志向は、禁止される社会制度の側に書きます（社会制度の [DisableTraits](improvement-civic.md#civicinfodisabletraits)）。v1.0 の、志向の側に書く `ForbiddenCivics` は v3 で削除しました。
 
 ### TraitInfo/NoAnarchyCivics
 

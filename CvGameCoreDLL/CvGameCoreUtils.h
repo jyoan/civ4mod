@@ -172,7 +172,7 @@ inline int stepDistance(int iX1, int iY1, int iX2, int iY2)													// Expos
 	return std::max(xDistance(iX1, iX2), yDistance(iY1, iY2));
 }
 
-// Number of city plots within iRadius (1: 9, 2: 21, 3: 37, 4: 57). Added by this mod for the city plot radius
+// Number of city plots within iRadius (1: 9, 2: 21, 3: 37, 4: 57). Added by Trait Workshop for the city plot radius
 inline int calculateNumCityPlots(int iRadius)
 {
 	return (iRadius * (iRadius + 3) * 2 + 1);
@@ -221,7 +221,7 @@ CvPlot* plotCity(int iX, int iY, int iIndex);																			// Exposed to Py
 int plotCityXY(int iDX, int iDY);																									// Exposed to Python
 int plotCityXY(const CvCity* pCity, const CvPlot* pPlot);													// Exposed to Python
 
-// TERRAIN_PEAK and TERRAIN_HILL (added by this mod): terrains for the graphics that no plot has. The tags of this mod use them
+// TERRAIN_PEAK and TERRAIN_HILL (added by Trait Workshop): terrains for the graphics that no plot has. The tags of Trait Workshop use them
 // for the peak and the hill plots (CvPlot::getShapeTerrain)
 TerrainTypes getPeakTerrain();
 TerrainTypes getHillTerrain();
@@ -264,7 +264,7 @@ bool isWorldUnitClass(UnitClassTypes eUnitClass);											// Exposed to Python
 bool isTeamUnitClass(UnitClassTypes eUnitClass);											// Exposed to Python
 bool isNationalUnitClass(UnitClassTypes eUnitClass);									// Exposed to Python
 bool isLimitedUnitClass(UnitClassTypes eUnitClass);										// Exposed to Python
-UnitClassTypes getGreatPersonUnitClass(SpecialistTypes eSpecialist);	// added by this mod
+UnitClassTypes getGreatPersonUnitClass(SpecialistTypes eSpecialist);	// added by Trait Workshop
 
 bool isWorldWonderClass(BuildingClassTypes eBuildingClass);						// Exposed to Python
 bool isTeamWonderClass(BuildingClassTypes eBuildingClass);						// Exposed to Python

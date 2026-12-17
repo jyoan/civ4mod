@@ -4,19 +4,7 @@ Tags this mod adds to `TraitInfo` in `CIV4TraitInfos.xml` (the schema is `CIV4Ci
 
 ## Civics
 
-### TraitInfo/ForbiddenCivics (deprecated in v2)
-
-- Value: a list of `<CivicType>`. Optional.
-- **In v2, write the trait in the civic that it forbids** ([DisableTraits](improvement-civic.md#civicinfodisabletraits) of the civics). v2 still reads the old tag: it is the same as this trait in `DisableTraits` of each civic that is written. There is a `Deprecated tag: ForbiddenCivics of ...` line in xml.log for each trait. It will be removed in the next release.
-- A player who has the trait cannot adopt the civics that are written. To fix a civic option to one civic, write all the other civics of that option.
-- The effect and the texts are the same as for `DisableTraits`.
-
-```xml
-<!-- v1.0 -->
-<ForbiddenCivics>
-	<CivicType>CIVIC_SLAVERY</CivicType>
-</ForbiddenCivics>
-```
+A trait that forbids civics is written in the civics: [DisableTraits](improvement-civic.md#civicinfodisabletraits). (`ForbiddenCivics` of v1.0, written in the trait, was removed in v3.)
 
 ### TraitInfo/NoAnarchyCivics
 

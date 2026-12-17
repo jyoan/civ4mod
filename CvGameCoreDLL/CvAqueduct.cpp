@@ -1,4 +1,4 @@
-// CvAqueduct.cpp (added by this mod)
+// CvAqueduct.cpp (added by Trait Workshop)
 //
 // Water/LongAqueduct of the traits: the aqueduct of a city brings the water from the farthest peak, lake or oasis in range, or
 // else from an adjacent hill. The plots on the straight line from the city to the source get yields, with the source. Those

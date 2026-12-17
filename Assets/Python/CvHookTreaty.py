@@ -1,5 +1,5 @@
 ## Sid Meier's Civilization 4
-## CvHookTreaty.py (added by this mod)
+## CvHookTreaty.py (added by Trait Workshop)
 ##
 ## Treaty zones and treaty terms (the Treaty of Tordesillas: chooseTreatyZone, offerTreatyTerms)
 ##

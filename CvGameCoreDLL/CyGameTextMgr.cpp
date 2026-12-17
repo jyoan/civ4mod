@@ -117,7 +117,7 @@ std::wstring CyGameTextMgr::getPromotionHelp(int iPromotion, bool bCivilopediaTe
 	return szBuffer.getCString();
 }
 
-// Added by this mod (spells)
+// Added by Trait Workshop (spells)
 std::wstring CyGameTextMgr::getSpellHelp(int iSpell, bool bCivilopediaText)
 {
 	CvWStringBuffer szBuffer;

@@ -1251,7 +1251,7 @@ void CvUnitAI::AI_workerMove()
 	bCanRoute = canBuildRoute();
 	bNextCity = false;
 
-	// Workers with the missions of great people (added by this mod): before the retreat below, which would stop a trade
+	// Workers with the missions of great people (added by Trait Workshop): before the retreat below, which would stop a trade
 	// mission on its way through foreign land every turn
 	if (AI_workerSacrifice())
 	{
@@ -1469,7 +1469,7 @@ void CvUnitAI::AI_workerMove()
 		}
 	}
 
-	// RiverEdge of the builds (added by this mod): after the improvements of the cities, before roads and irrigation
+	// RiverEdge of the builds (added by Trait Workshop): after the improvements of the cities, before roads and irrigation
 	if (AI_digRiverTerritory())
 	{
 		return;
@@ -1628,7 +1628,7 @@ void CvUnitAI::AI_barbAttackMove()
 			return;
 		}
 
-		// Barbarian/iGatherRange (added by this mod): a city near comes before a city to attack far away
+		// Barbarian/iGatherRange (added by Trait Workshop): a city near comes before a city to attack far away
 		if (AI_barbGather())
 		{
 			return;
@@ -1659,7 +1659,7 @@ void CvUnitAI::AI_barbAttackMove()
 			return;
 		}
 
-		if (AI_barbGather())	// added by this mod
+		if (AI_barbGather())	// added by Trait Workshop
 		{
 			return;
 		}
@@ -1700,7 +1700,7 @@ void CvUnitAI::AI_barbAttackMove()
 		return;
 	}
 
-	if (AI_barbGather())	// added by this mod
+	if (AI_barbGather())	// added by Trait Workshop
 	{
 		return;
 	}
@@ -1725,7 +1725,7 @@ void CvUnitAI::AI_barbAttackMove()
 }
 
 
-// Barbarian/iGatherRange of the traits (added by this mod): a barbarian unit with nothing to raid nearby walks to the
+// Barbarian/iGatherRange of the traits (added by Trait Workshop): a barbarian unit with nothing to raid nearby walks to the
 // nearest city, within the range, of a team that gathers the barbarians (a sea unit to the water beside it). In the lands
 // of that player it joins it (Barbarian/bUnitsJoin)
 bool CvUnitAI::AI_barbGather()
@@ -1899,7 +1899,7 @@ void CvUnitAI::AI_attackMove()
 			}
 		}
 
-		// Construction of the promotions (added by this mod)
+		// Construction of the promotions (added by Trait Workshop)
 		if (!bDanger && AI_soldierRoute(3))
 		{
 			return;
@@ -2301,11 +2301,11 @@ void CvUnitAI::AI_attackCityMove()
 	{
 		if (AI_bombardCity())
 		{
-			AI_soldierFort();	// the units that do not bombard (added by this mod)
+			AI_soldierFort();	// the units that do not bombard (added by Trait Workshop)
 			return;
 		}
 
-		// Construction of the promotions (added by this mod): the fort before the attack
+		// Construction of the promotions (added by Trait Workshop): the fort before the attack
 		if (AI_soldierFort())
 		{
 			getGroup()->pushMission(MISSION_SKIP);
@@ -2863,7 +2863,7 @@ void CvUnitAI::AI_reserveMove()
 		}
 	}
 
-	// Construction of the promotions (added by this mod)
+	// Construction of the promotions (added by Trait Workshop)
 	if (!bDanger && AI_soldierRoute(3))
 	{
 		return;
@@ -4298,7 +4298,7 @@ void CvUnitAI::AI_barbAttackSeaMove()
 		return;
 	}
 
-	if (AI_barbGather())	// added by this mod
+	if (AI_barbGather())	// added by Trait Workshop
 	{
 		return;
 	}
@@ -5170,7 +5170,7 @@ void CvUnitAI::AI_settlerSeaMove()
 	int iSettlerCount = getUnitAICargo(UNITAI_SETTLE);
 	int iWorkerCount = getUnitAICargo(UNITAI_WORKER);
 
-	// SeaStart of the traits (added by this mod): before the first city, a ship with a settler takes it to a city site at
+	// SeaStart of the traits (added by Trait Workshop): before the first city, a ship with a settler takes it to a city site at
 	// once (below, BtS waits for a full ship or a defender and a worker), or looks for land when it knows no site
 	if ((iSettlerCount > 0) && (GET_PLAYER(getOwnerINLINE()).getNumCities() == 0))
 	{
@@ -6768,7 +6768,7 @@ int CvUnitAI::AI_promotionValue(PromotionTypes ePromotion)
 }
 
 
-// The spells of AI units (spell stage 3, added by this mod): the spell with the best value above 0 among the spells
+// The spells of AI units (spell stage 3, added by Trait Workshop): the spell with the best value above 0 among the spells
 // this unit can cast (FFH2: CvUnit::chooseSpell)
 int CvUnitAI::AI_chooseSpell()
 {
@@ -9603,9 +9603,9 @@ bool CvUnitAI::AI_join(int iMaxCount)
 							if (GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(pLoopCity->plot(), 2) == 0)
 							{
 								iValue = pLoopCity->AI_specialistValue(((SpecialistTypes)iI), pLoopCity->AI_avoidGrowth(), false);
-								// bExclusiveSettle of the specialists (added by this mod): one in a city, so any free city
+								// bExclusiveSettle of the specialists (added by Trait Workshop): one in a city, so any free city
 								// has a value, the bigger first. AI_specialistValue does not count the city effects of the
-								// specialists added by this mod and is often 0 outside the city with the best great people
+								// specialists added by Trait Workshop and is often 0 outside the city with the best great people
 								// rate, where the others could not join after the first one
 								if (GC.getSpecialistInfo((SpecialistTypes)iI).isExclusiveSettle())
 								{
@@ -9893,7 +9893,7 @@ bool CvUnitAI::AI_hurry()
 
 
 // Returns true if a mission was pushed...
-// Workers with the missions of great people (the Aztec Macehualli, added by this mod): the AI sacrifices a worker that the
+// Workers with the missions of great people (the Aztec Macehualli, added by Trait Workshop): the AI sacrifices a worker that the
 // area does not need, as a great person would: hurry a wonder (AI_hurry), a trade mission worth at least half the cost of
 // the unit (AI_trade) or a great work in a city under culture pressure (AI_greatWork). Only a unit alone in its group,
 // because the mission is done by every unit of the group that can do it
@@ -12976,7 +12976,7 @@ bool CvUnitAI::AI_settlerSeaTransport()
 }
 
 
-// SeaStart of the traits (added by this mod): a ship with a settler before the first city that knows no city site moves for
+// SeaStart of the traits (added by Trait Workshop): a ship with a settler before the first city that knows no city site moves for
 // one turn toward the water plot next to the most unrevealed plots (and to revealed land), nearer plots first. One turn
 // only, so that it looks again for a city site each turn (AI_explore pushes a mission of many turns). Falls back to
 // AI_explore.
@@ -14205,7 +14205,7 @@ bool CvUnitAI::AI_irrigateTerritory()
 	return false;
 }
 
-// RiverEdge of the builds (added by this mod): the value of digging the edge of eBuild from pPlot, for the two plots of the
+// RiverEdge of the builds (added by Trait Workshop): the value of digging the edge of eBuild from pPlot, for the two plots of the
 // edge that belong to a city of the owner (twice for a plot being worked), in yield points weighted food 3, production 2,
 // commerce 1: RiverFeature where it would come (as CvPlot::digRiver), fresh water for a farm (a flat plot without
 // irrigation yet), the river yields of a plot without a river and the fresh water health of a city plot. 0 unless a feature
@@ -14286,7 +14286,7 @@ static int getDigRiverValue(const CvPlot* pPlot, BuildTypes eBuild, PlayerTypes 
 }
 
 
-// RiverEdge of the builds (added by this mod): the best value (getDigRiverValue) of an edge that digging eBuild from pPlot
+// RiverEdge of the builds (added by Trait Workshop): the best value (getDigRiverValue) of an edge that digging eBuild from pPlot
 // would open: an edge at a corner of it that no river edge or lake touches yet. So the AI also digs an edge without a value
 // of its own (around a lake the plots already have fresh water) toward plots that gain from the next edge
 static int getDigRiverOpenedValue(const CvPlot* pPlot, BuildTypes eBuild, PlayerTypes ePlayer, const std::vector<BuildTypes>& aeBuilds)
@@ -14358,7 +14358,7 @@ static int getDigRiverOpenedValue(const CvPlot* pPlot, BuildTypes eBuild, Player
 
 
 // Returns true if a mission was pushed...
-// RiverEdge of the builds (added by this mod): the worker digs the river edge of the highest value (getDigRiverValue, and
+// RiverEdge of the builds (added by Trait Workshop): the worker digs the river edge of the highest value (getDigRiverValue, and
 // half the value of the best edge it would open, getDigRiverOpenedValue) in the
 // cities of its owner, divided by the path turns, unless another unit goes to build on either plot of the edge
 bool CvUnitAI::AI_digRiverTerritory()
@@ -14452,7 +14452,7 @@ bool CvUnitAI::AI_digRiverTerritory()
 	return false;
 }
 
-// A plot where the AI may build a tunnel entrance (bTunnel, added by this mod): a peak of its owner next to a passable land
+// A plot where the AI may build a tunnel entrance (bTunnel, added by Trait Workshop): a peak of its owner next to a passable land
 // plot of the owner, from which the units come in and go out
 static bool isTunnelEntranceSite(const CvPlot* pPlot, PlayerTypes ePlayer)
 {
@@ -14477,7 +14477,7 @@ static bool isTunnelEntranceSite(const CvPlot* pPlot, PlayerTypes ePlayer)
 }
 
 // Returns true if a mission was pushed...
-// bTunnel of the improvements (added by this mod): the worker builds the entrance that opens a mountain range, two entrances at
+// bTunnel of the improvements (added by Trait Workshop): the worker builds the entrance that opens a mountain range, two entrances at
 // least 3 plots apart. On a range with one entrance (of any player) the site farthest from it; on a range without any the
 // site that has another site farthest from it (the second worker builds that one). Ranges with two entrances get no more.
 // The value is the distance between the entrances, divided by the path turns
@@ -15404,7 +15404,7 @@ bool CvUnitAI::AI_routeTerritory(bool bImprovementOnly)
 }
 
 
-// Construction of the promotions (added by this mod): a single soldier with nothing better to do in peace builds a road on a
+// Construction of the promotions (added by Trait Workshop): a single soldier with nothing better to do in peace builds a road on a
 // plot of the owner within iMaxPath turns that touches a city or a road, so the network grows from what is there. Improved
 // bonuses first, then improvements. Returns true if a mission was pushed...
 bool CvUnitAI::AI_soldierRoute(int iMaxPath)
@@ -15496,7 +15496,7 @@ bool CvUnitAI::AI_soldierRoute(int iMaxPath)
 }
 
 
-// Construction of the promotions (added by this mod): a stack in enemy territory beside an enemy city builds a fort that
+// Construction of the promotions (added by Trait Workshop): a stack in enemy territory beside an enemy city builds a fort that
 // works there (bEnemyTerritory) before it attacks, if it takes two turns at most. The soldiers build directly, without a
 // mission, so that the siege units of the group can bombard in the same turn. Returns true if some unit built (no mission is
 // pushed)
@@ -17488,7 +17488,7 @@ int CvUnitAI::AI_pillageValue(CvPlot* pPlot, int iBonusValueThreshold)
 		return 0;
 	}
 
-	// A fort the invader can use (bEnemyTerritory, added by this mod)
+	// A fort the invader can use (bEnemyTerritory, added by Trait Workshop)
 	if (pPlot->isEnemyTerritoryImprovement(getTeam()))
 	{
 		return 0;
@@ -17702,7 +17702,7 @@ bool CvUnitAI::AI_plotValid(CvPlot* pPlot)
 		{
 			return true;
 		}
-		// Added by this mod: land plots the ship may sail into, as CvUnit::canMoveInto (the river with bRiverNavigation, the
+		// Added by Trait Workshop: land plots the ship may sail into, as CvUnit::canMoveInto (the river with bRiverNavigation, the
 		// forts outside the territory with bInlandCanals), so the AI also looks for targets and destinations there
 		else if (canSailOnRiver(pPlot) || canEnterForeignCanalFort(pPlot))
 		{

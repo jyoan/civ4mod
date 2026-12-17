@@ -253,7 +253,7 @@ void CvMapGenerator::addGameElements()
 	addGoodies();
 	gDLL->logMemState("CvMapGen after add goodies");
 
-	addUniqueImprovements();	// added by this mod
+	addUniqueImprovements();	// added by Trait Workshop
 
 	// Call for Python to make map modifications after it's been generated
 	afterGeneration();
@@ -690,7 +690,7 @@ void CvMapGenerator::addBonuses()
 		for (int iI = 0; iI < GC.getNumBonusInfos(); iI++)
 		{
 			gDLL->callUpdater();
-			// isTraitBonusInGame: bonuses of traits that no one in this game has stay off the map (added by this mod)
+			// isTraitBonusInGame: bonuses of traits that no one in this game has stay off the map (added by Trait Workshop)
 			if (GC.getBonusInfo((BonusTypes)iI).getPlacementOrder() == iOrder && GC.getGameINLINE().isTraitBonusInGame((BonusTypes)iI))
 			{
 				CyArgsList argsList;
@@ -938,7 +938,7 @@ void CvMapGenerator::addGoodies()
 }
 
 
-// iUniqueChance of the improvements (added by this mod, after addUniqueImprovements of FfH): at most one of each in the world, on
+// iUniqueChance of the improvements (added by Trait Workshop, after addUniqueImprovements of FfH): at most one of each in the world, on
 // a random plot without a bonus, an improvement or an improvement next to it
 void CvMapGenerator::addUniqueImprovements()
 {
@@ -954,7 +954,7 @@ void CvMapGenerator::addUniqueImprovements()
 
 	for (iI = 0; iI < GC.getNumImprovementInfos(); iI++)
 	{
-		// PrereqOrTraits (added by this mod): only if a civilization or leader in the game has one of the traits. Checked
+		// PrereqOrTraits (added by Trait Workshop): only if a civilization or leader in the game has one of the traits. Checked
 		// after the roll, so the map random numbers stay the same for the other improvements
 		if (GC.getImprovementInfo((ImprovementTypes)iI).getUniqueChance() > GC.getGameINLINE().getMapRand().get(100, "Unique Improvement Chance") && GC.getGameINLINE().isTraitListInGame(GC.getImprovementInfo((ImprovementTypes)iI).getPrereqOrTraitsVector()))
 		{

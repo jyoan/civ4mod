@@ -704,7 +704,7 @@ int CyUnit::getGoldenAgeCombatModifier()
 	return m_pUnit ? m_pUnit->getGoldenAgeCombatModifier() : 0;
 }
 
-// Encirclement of the promotions (added by this mod): pCenter is the plot of the defender, pFront the plot of the attacker
+// Encirclement of the promotions (added by Trait Workshop): pCenter is the plot of the defender, pFront the plot of the attacker
 int CyUnit::getEncirclementPercent(CyPlot* pCenter, CyPlot* pFront)
 {
 	return (m_pUnit && pCenter && pFront) ? m_pUnit->getEncirclementPercent(pCenter->getPlot(), pFront->getPlot()) : 0;
@@ -775,7 +775,7 @@ int CyUnit::currHitPoints()
 	return m_pUnit ? m_pUnit->currHitPoints() : -1;
 }
 
-// bNoDamagePenalty of the promotions (added by this mod)
+// bNoDamagePenalty of the promotions (added by Trait Workshop)
 bool CyUnit::isNoDamagePenalty()
 {
 	return m_pUnit ? m_pUnit->isNoDamagePenalty() : false;

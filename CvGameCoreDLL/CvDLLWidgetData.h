@@ -39,8 +39,8 @@ public:
 	void doConscript();
 	void doAction(CvWidgetDataStruct &widgetDataStruct);
 	void doChangeSpecialist(CvWidgetDataStruct &widgetDataStruct);
-	void doUnsettleGreatPerson(CvWidgetDataStruct &widgetDataStruct);	// added by this mod
-	void doHurryGreatPeople();	// added by this mod
+	void doUnsettleGreatPerson(CvWidgetDataStruct &widgetDataStruct);	// added by Trait Workshop
+	void doHurryGreatPeople();	// added by Trait Workshop
 	void doResearch(CvWidgetDataStruct &widgetDataStruct);
 	void doChangePercent(CvWidgetDataStruct &widgetDataStruct);
 	void doCityTab(CvWidgetDataStruct &widgetDataStruct);

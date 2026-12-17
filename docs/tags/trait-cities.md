@@ -102,7 +102,7 @@
 - 最初の都市も含む。
 - 占領や取引で得た都市には付かない。
 - `PyOnCityFounded` の後に、建設した都市に作る（`CvPlayer::found`）。
-- 旧タグ `bCoastalOnly`（v1.0。沿岸の都市のときだけ）: v2 では `CityCondition/bCoastal` と読み替え、志向ごとに xml.log に `Deprecated tag: ...` の 1 行。次の版で削除する（`CityEffects` の旧タグと同じ方針）。
+- 旧タグ `bCoastalOnly`（v1.0。沿岸の都市のときだけ）: v2 では `CityCondition/bCoastal` と読み替え、v3 で削除した（2026-12-17。`CityEffects` の旧タグと同じ）。
 - 説明文 `TXT_KEY_TRAIT_CITY_FOUNDED_UNIT`（行末に条件。`CityEffects` と同じ `getCityConditionText`。条件がなければ何も付けず、艦船には「（海に面した都市で）」を必ず付ける。ユニット名は `SeaStart` の船と同じ決め方（`trait-territory.md`））
 - Python: `CvTraitInfo.getNumCityFoundedUnits()`・`getCityFoundedUnitClass(i)`・`getCityFoundedUnitNum(i)`。v2 で `isCityFoundedUnitCoastalOnly(i)` を削除
 
@@ -224,9 +224,9 @@
   - 産出の固定値: 「志向」の行（`TXT_KEY_MISC_HELP_YIELD_TRAITS`。志向の直下の `YieldChanges` と合わせた数）
   - 産出 % は「志向」の行（`TXT_KEY_MISC_HELP_YIELD_TRAIT_MODIFIER`）、商業 % は志向ごとの行、地形の産出は「都市圏の地形（志向）」（`TXT_KEY_MISC_HELP_YIELD_TRAIT_CITY_TERRAIN`）
   - 交易路と無償の専門家の数には、BtS にも内訳がない
-- 旧タグ（v1.0。`CityFoundedUnits` の `bCoastalOnly` と合わせて 6 つ）: v2 では読めるが非推奨で、次の版で削除する（2026-12-08 の方針 B）。読み込むときに `CityEffects` の項目に読み替え、志向ごとに xml.log に 1 行（`Deprecated tag: ... It will be removed in the next release.`）。新旧を両方書くと効果は足される:
+- 旧タグ（v1.0。`CityFoundedUnits` の `bCoastalOnly` と合わせて 6 つ）: v2 では非推奨として `CityEffects` の項目に読み替え（2026-12-08 の方針 B）、v3 で削除した（2026-12-17。Schema からも消したので、残っている XML は読み込みで失敗する）。書き換え先:
   - `CapitalYieldModifiers`・`CapitalCommerceModifiers`・`CapitalTerrainYieldPercents` → `CityCondition/bCapital` の項目の `YieldModifiers`・`CommerceModifiers`・`TerrainYieldPercents`（3 つで 1 項目）
   - `FormerCapitalBuildingProductionModifiers` → `CityCondition/bFormerCapital` の項目の `BuildingProductionModifiers`
-  - `NearbyCityCommerce/bDoubleInCapital` → 同じ `NearbyCityCommerce` を持つ `CityCondition/bCapital` の項目をもう 1 つ（志向の直下の `NearbyCityCommerce` 自体は非推奨ではない。条件なしの項目になる）
-- 既存のセーブ: v1.0 の `CapitalYieldModifiers`・`CapitalCommerceModifiers` は、プレイヤーの首都の補正（`changeCapitalYieldRateModifier` など。保存される）に足していた。v2 では足さないので、それを持つ志向で始めた v1.0 のセーブでは首都の分が二重になる（使っていたのは検証用の志向だけ）。
-- Python: `CvTraitInfo.getNumCityEffects()`（旧タグを読み替えた分も数える）、`CyCity.getCityEffectBuildingProductionModifier(eBuilding)`・`getFormerCapitalOwner()`・`isFormerForeignCapital()`。v2 で削除: `CvTraitInfo.getCapitalYieldModifier(i)`・`getCapitalCommerceModifier(i)`・`getCapitalTerrainYieldPercent(iTerrain, iYield)`・`getFormerCapitalBuildingProductionModifier(iBuildingClass)`・`getNearbyCityRange()`・`getNearbyCityCommerce(i)`・`isNearbyCityDoubleInCapital()`、`CyCity.getFormerCapitalBuildingProductionModifier(eBuilding)`
+  - `NearbyCityCommerce/bDoubleInCapital` → 同じ `NearbyCityCommerce` を持つ `CityCondition/bCapital` の項目をもう 1 つ（志向の直下の `NearbyCityCommerce` 自体は残す。条件なしの項目になる）
+- 既存のセーブ: v1.0 の `CapitalYieldModifiers`・`CapitalCommerceModifiers` は、プレイヤーの首都の補正（`changeCapitalYieldRateModifier` など。保存される）に足していた。v2 からは足さないので、それを持つ志向で始めた v1.0 のセーブでは、`CityEffects` に書き直すと首都の分が二重になる（使っていたのは検証用の志向だけ）。
+- Python: `CvTraitInfo.getNumCityEffects()`、`CyCity.getCityEffectBuildingProductionModifier(eBuilding)`・`getFormerCapitalOwner()`・`isFormerForeignCapital()`。v2 で削除: `CvTraitInfo.getCapitalYieldModifier(i)`・`getCapitalCommerceModifier(i)`・`getCapitalTerrainYieldPercent(iTerrain, iYield)`・`getFormerCapitalBuildingProductionModifier(iBuildingClass)`・`getNearbyCityRange()`・`getNearbyCityCommerce(i)`・`isNearbyCityDoubleInCapital()`、`CyCity.getFormerCapitalBuildingProductionModifier(eBuilding)`

@@ -1,4 +1,4 @@
-# ct.py (added by this mod): short commands for the Python console (Shift + ~ with CheatCode = chipotle) to test the mod.
+# ct.py (added by Trait Workshop): short commands for the Python console (Shift + ~ with CheatCode = chipotle) to test the mod.
 # Test only, left out of the release. In the console: import ct, then ct.ls(), ct.war(2) and so on. "me" is the active team.
 # The console does not print the values of expressions, so the results go to the message area of the screen
 #
