@@ -146,6 +146,7 @@ public:
 	int AI_getColonyAttitude(PlayerTypes ePlayer) const;
 
 	PlayerVoteTypes AI_diploVote(const VoteSelectionSubData& kVoteData, VoteSourceTypes eVoteSource, bool bPropose);
+	PlayerVoteTypes AI_excommunicationVote(const VoteSelectionSubData& kVoteData, VoteSourceTypes eVoteSource, bool bPropose);	// added by Trait Workshop: excommunication and crusade (CvExcommunication.cpp)
 
 	int AI_dealVal(PlayerTypes ePlayer, const CLinkList<TradeData>* pList, bool bIgnoreAnnual = false, int iExtra = 1) const;
 	bool AI_goldDeal(const CLinkList<TradeData>* pList) const;
@@ -218,6 +219,12 @@ public:
 
 	EspionageMissionTypes AI_bestPlotEspionage(CvPlot* pSpyPlot, PlayerTypes& eTargetPlayer, CvPlot*& pPlot, int& iData) const;
 	int AI_espionageVal(PlayerTypes eTargetPlayer, EspionageMissionTypes eMission, CvPlot* pPlot, int iData, bool bIgnoreCost = false) const;	// bIgnoreCost added by Trait Workshop
+	// added by Trait Workshop: the parts of AI_bestPlotEspionage and AI_espionageVal for the espionage missions of the mod
+	// (CvPlayerAITags.cpp)
+	void AI_bestPlotEspionageMissionData(CvPlot* pSpyPlot, CvCity* pCity, int& iBestValue, int& iBestSaveValue, EspionageMissionTypes& eBestMission, PlayerTypes& eTargetPlayer, CvPlot*& pPlot, int& iData) const;
+	int AI_greatPersonMissionValue(EspionageMissionTypes eMission, CvPlot* pPlot, int iData) const;
+	int AI_switchAnyCivicValue(PlayerTypes eTargetPlayer, int iData) const;
+	int AI_switchAnyReligionValue(PlayerTypes eTargetPlayer, int iData) const;
 
 	int AI_getPeaceWeight() const;
 	void AI_setPeaceWeight(int iNewValue);

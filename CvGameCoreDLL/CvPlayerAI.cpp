@@ -5421,39 +5421,11 @@ PlayerVoteTypes CvPlayerAI::AI_diploVote(const VoteSelectionSubData& kVoteData, 
 	{
 		TeamTypes eSecretaryGeneral = GC.getGameINLINE().getSecretaryGeneral(eVoteSource);
 
-		// Excommunication (added by Trait Workshop): the target never votes for it, even when friendly to the secretary general
-		if (GC.getVoteInfo(eVote).isExcommunicate() && kVoteData.ePlayer != NO_PLAYER && GET_PLAYER(kVoteData.ePlayer).getTeam() == getTeam())
+		// Excommunication and crusade (added by Trait Workshop; CvExcommunication.cpp)
+		PlayerVoteTypes eExcommunicationVote = AI_excommunicationVote(kVoteData, eVoteSource, bPropose);
+		if (eExcommunicationVote != NO_PLAYER_VOTE)
 		{
-			return PLAYER_VOTE_NO;
-		}
-
-		// Crusade (added by Trait Workshop): the heathen votes no. A member that has not met the heathen abstains. A member that likes the heathen (pleased or better), is not at war
-		// with it and is not friendly to the secretary general defies it
-		if (GC.getVoteInfo(eVote).isCrusade() && kVoteData.ePlayer != NO_PLAYER)
-		{
-			TeamTypes eHeathenTeam = GET_PLAYER(kVoteData.ePlayer).getTeam();
-
-			if (eHeathenTeam == getTeam())
-			{
-				return PLAYER_VOTE_NO;
-			}
-
-			// A member that has not met the heathen abstains: it cannot declare war on it, so it has no say
-			if (!GET_TEAM(getTeam()).isHasMet(eHeathenTeam))
-			{
-				return PLAYER_VOTE_ABSTAIN;
-			}
-
-			if (!bPropose && eSecretaryGeneral != getTeam() && !GET_TEAM(getTeam()).isAtWar(eHeathenTeam) && AI_getAttitude(kVoteData.ePlayer) >= ATTITUDE_PLEASED)
-			{
-				if (eSecretaryGeneral == NO_TEAM || GET_TEAM(getTeam()).AI_getAttitude(eSecretaryGeneral) < ATTITUDE_FRIENDLY)
-				{
-					if (canDefyResolution(eVoteSource, kVoteData))
-					{
-						return PLAYER_VOTE_NEVER;
-					}
-				}
-			}
+			return eExcommunicationVote;
 		}
 
 		if (!bPropose)
@@ -10167,51 +10139,8 @@ EspionageMissionTypes CvPlayerAI::AI_bestPlotEspionage(CvPlot* pSpyPlot, PlayerT
 						}
 					}
 
-					// The missions of Trait Workshop with extra data: kill or kidnap a settled great person (the specialist),
-					// force any civic (bSwitchAnyCivic) or religion (bSwitchAnyReligion; GC.getNumReligionInfos() for
-					// bSwitchNoReligion). AI_espionageVal returns 0 for the data the mission cannot take
-					for (int iMission = 0; iMission < GC.getNumEspionageMissionInfos(); ++iMission)
-					{
-						CvEspionageMissionInfo& kMissionInfo = GC.getEspionageMissionInfo((EspionageMissionTypes)iMission);
-						int iNumData = 0;
-
-						if (kMissionInfo.isKillGreatPerson() || kMissionInfo.isKidnapGreatPerson())
-						{
-							iNumData = GC.getNumSpecialistInfos();
-						}
-						else if (kMissionInfo.isSwitchAnyCivic())
-						{
-							iNumData = GC.getNumCivicInfos();
-						}
-						else if (kMissionInfo.isSwitchAnyReligion() || kMissionInfo.isSwitchNoReligion())
-						{
-							iNumData = GC.getNumReligionInfos() + 1;
-						}
-
-						for (int iMissionData = 0; iMissionData < iNumData; iMissionData++)
-						{
-							if ((kMissionInfo.isKillGreatPerson() || kMissionInfo.isKidnapGreatPerson()) && pCity->getAddedFreeSpecialistCount((SpecialistTypes)iMissionData) <= 0)
-							{
-								continue;
-							}
-
-							int iValue = AI_espionageVal(pSpyPlot->getOwnerINLINE(), (EspionageMissionTypes)iMission, pSpyPlot, iMissionData);
-
-							if (iValue == 0 && (kMissionInfo.isKillGreatPerson() || kMissionInfo.isKidnapGreatPerson()))
-							{
-								iBestSaveValue = std::max(iBestSaveValue, AI_espionageVal(pSpyPlot->getOwnerINLINE(), (EspionageMissionTypes)iMission, pSpyPlot, iMissionData, true));
-							}
-
-							if (iValue > iBestValue)
-							{
-								iBestValue = iValue;
-								eBestMission = (EspionageMissionTypes)iMission;
-								eTargetPlayer = pSpyPlot->getOwnerINLINE();
-								pPlot = pSpyPlot;
-								iData = iMissionData;
-							}
-						}
-					}
+					// The missions of Trait Workshop with extra data (added by Trait Workshop; CvPlayerAITags.cpp)
+					AI_bestPlotEspionageMissionData(pSpyPlot, pCity, iBestValue, iBestSaveValue, eBestMission, eTargetPlayer, pPlot, iData);
 				}
 				
 				//Steal Technology
@@ -10523,53 +10452,15 @@ int CvPlayerAI::AI_espionageVal(PlayerTypes eTargetPlayer, EspionageMissionTypes
 		}
 	}
 
-	// bKillGreatPerson and bKidnapGreatPerson (added by Trait Workshop): the target loses what the settled great person gives
-	// each turn for good (250 for each point; food and production count double, great people points half). Kidnapping
-	// also gives us the great person: the same again, and as much as our next great person costs
-	if (GC.getEspionageMissionInfo(eMission).isKillGreatPerson() || GC.getEspionageMissionInfo(eMission).isKidnapGreatPerson())
-	{
-		if (NULL != pPlot)
-		{
-			SpecialistTypes eSpecialist = getSpyGreatPersonTarget(pPlot->getPlotCity(), iData);
-			if (NO_SPECIALIST != eSpecialist)
-			{
-				CvSpecialistInfo& kSpecialist = GC.getSpecialistInfo(eSpecialist);
-				int iPoints = kSpecialist.getGreatPeopleRateChange() / 2;
-				int iI;
-				for (iI = 0; iI < NUM_YIELD_TYPES; iI++)
-				{
-					iPoints += kSpecialist.getYieldChange(iI) * ((iI == YIELD_COMMERCE) ? 1 : 2);
-				}
-				for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
-				{
-					iPoints += kSpecialist.getCommerceChange(iI);
-				}
-				iValue += 250 * std::max(1, iPoints);
-
-				if (GC.getEspionageMissionInfo(eMission).isKidnapGreatPerson())
-				{
-					iValue += 250 * std::max(1, iPoints) + greatPeopleThreshold(false);
-				}
-			}
-		}
-	}
+	// bKillGreatPerson and bKidnapGreatPerson (added by Trait Workshop; CvPlayerAITags.cpp)
+	iValue += AI_greatPersonMissionValue(eMission, pPlot, iData);
 
 	if (GC.getEspionageMissionInfo(eMission).getSwitchCivicCostFactor() > 0)
 	{
 		if (GC.getEspionageMissionInfo(eMission).isSwitchAnyCivic())
 		{
-			// bSwitchAnyCivic (added by Trait Workshop): only a civic worse for the target than the one it runs in the option,
-			// valued as the price the target asks in trade (AI_civicTradeVal)
-			CivicTypes eCivic = (CivicTypes)iData;
-			CivicTypes eCurrentCivic = GET_PLAYER(eTargetPlayer).getCivics((CivicOptionTypes)GC.getCivicInfo(eCivic).getCivicOptionType());
-			if (eCurrentCivic != NO_CIVIC)
-			{
-				int iLoss = GET_PLAYER(eTargetPlayer).AI_civicValue(eCurrentCivic) - GET_PLAYER(eTargetPlayer).AI_civicValue(eCivic);
-				if (iLoss > 0)
-				{
-					iValue += 2 * GET_PLAYER(eTargetPlayer).getTotalPopulation() + 2 * iLoss;
-				}
-			}
+			// bSwitchAnyCivic (added by Trait Workshop; CvPlayerAITags.cpp)
+			iValue += AI_switchAnyCivicValue(eTargetPlayer, iData);
 		}
 		else
 		{
@@ -10581,26 +10472,8 @@ int CvPlayerAI::AI_espionageVal(PlayerTypes eTargetPlayer, EspionageMissionTypes
 	{
 		if (GC.getEspionageMissionInfo(eMission).isSwitchAnyReligion() || GC.getEspionageMissionInfo(eMission).isSwitchNoReligion())
 		{
-			// bSwitchAnyReligion and bSwitchNoReligion (added by Trait Workshop; GC.getNumReligionInfos() abolishes the state
-			// religion): the religion value the target loses (AI_religionValue). Our own state religion is worth more for
-			// the attitude; taking away our own state religion is not done
-			ReligionTypes eCurrentReligion = GET_PLAYER(eTargetPlayer).getStateReligion();
-			if (eCurrentReligion != NO_RELIGION && eCurrentReligion != getStateReligion())
-			{
-				int iLoss = GET_PLAYER(eTargetPlayer).AI_religionValue(eCurrentReligion);
-				if (iData >= 0 && iData < GC.getNumReligionInfos())
-				{
-					iLoss -= GET_PLAYER(eTargetPlayer).AI_religionValue((ReligionTypes)iData);
-					if (iData == getStateReligion())
-					{
-						iLoss += 2 * GET_PLAYER(eTargetPlayer).getTotalPopulation();
-					}
-				}
-				if (iLoss > 0)
-				{
-					iValue += 3 * GET_PLAYER(eTargetPlayer).getTotalPopulation() + iLoss;
-				}
-			}
+			// bSwitchAnyReligion and bSwitchNoReligion (added by Trait Workshop; CvPlayerAITags.cpp)
+			iValue += AI_switchAnyReligionValue(eTargetPlayer, iData);
 		}
 		// The extra data of bSwitchNoReligion is GC.getNumReligionInfos() (checked by Trait Workshop)
 		else if (iData >= 0 && iData < GC.getNumReligionInfos())

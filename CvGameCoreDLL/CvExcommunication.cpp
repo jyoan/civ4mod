@@ -633,3 +633,49 @@ int CvCity::getExcommunicationUnhappiness() const
 
 	return ((eReligion != NO_RELIGION && isHasReligion(eReligion)) ? kOwner.getExcommunicationUnhappiness() : 0);
 }
+
+// The vote of the AI on an excommunication or a crusade against a player (AI_diploVote): the target votes no and never
+// votes for it; for a crusade, a member that has not met the heathen abstains, and one that likes it defies the
+// resolution. NO_PLAYER_VOTE: no special vote, AI_diploVote goes on
+PlayerVoteTypes CvPlayerAI::AI_excommunicationVote(const VoteSelectionSubData& kVoteData, VoteSourceTypes eVoteSource, bool bPropose)
+{
+	VoteTypes eVote = kVoteData.eVote;
+	TeamTypes eSecretaryGeneral = GC.getGameINLINE().getSecretaryGeneral(eVoteSource);
+
+	// Excommunication (added by Trait Workshop): the target never votes for it, even when friendly to the secretary general
+	if (GC.getVoteInfo(eVote).isExcommunicate() && kVoteData.ePlayer != NO_PLAYER && GET_PLAYER(kVoteData.ePlayer).getTeam() == getTeam())
+	{
+		return PLAYER_VOTE_NO;
+	}
+
+	// Crusade (added by Trait Workshop): the heathen votes no. A member that has not met the heathen abstains. A member that likes the heathen (pleased or better), is not at war
+	// with it and is not friendly to the secretary general defies it
+	if (GC.getVoteInfo(eVote).isCrusade() && kVoteData.ePlayer != NO_PLAYER)
+	{
+		TeamTypes eHeathenTeam = GET_PLAYER(kVoteData.ePlayer).getTeam();
+
+		if (eHeathenTeam == getTeam())
+		{
+			return PLAYER_VOTE_NO;
+		}
+
+		// A member that has not met the heathen abstains: it cannot declare war on it, so it has no say
+		if (!GET_TEAM(getTeam()).isHasMet(eHeathenTeam))
+		{
+			return PLAYER_VOTE_ABSTAIN;
+		}
+
+		if (!bPropose && eSecretaryGeneral != getTeam() && !GET_TEAM(getTeam()).isAtWar(eHeathenTeam) && AI_getAttitude(kVoteData.ePlayer) >= ATTITUDE_PLEASED)
+		{
+			if (eSecretaryGeneral == NO_TEAM || GET_TEAM(getTeam()).AI_getAttitude(eSecretaryGeneral) < ATTITUDE_FRIENDLY)
+			{
+				if (canDefyResolution(eVoteSource, kVoteData))
+				{
+					return PLAYER_VOTE_NEVER;
+				}
+			}
+		}
+	}
+
+	return NO_PLAYER_VOTE;
+}
