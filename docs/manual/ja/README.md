@@ -40,6 +40,7 @@
 |---|---|
 | [misc.md](misc.md) | ゲームオプション、AI 観戦、ゲーム中の志向の付け外し、`GlobalDefinesAlt.xml` の値、BtS 本体の修正（Unofficial Patch を含む）、画面の表示の追加。 |
 | [labyrinth-walls.md](labyrinth-walls.md) | 迷宮の壁を万里の長城の絵にする（モジュール `EdgeWalls`）。 |
+| [porting.md](porting.md) | この Mod の C++ をほかの DLL Mod に組み込む: Mod のファイル、BtS のファイルの変更、都市圏の半径と列挙型、セーブ、XML、Python、ビルド。 |
 
 ## 目的から探す
 

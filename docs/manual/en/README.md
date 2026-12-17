@@ -40,6 +40,7 @@ A trait (`TraitInfo` in `CIV4TraitInfos.xml`) is the main place for new effects.
 |---|---|
 | [misc.md](misc.md) | Game options, the AI observe mode, giving and taking traits during the game, the values of `GlobalDefinesAlt.xml`, fixes to the base game (including the Unofficial Patch), and additions to the screens. |
 | [labyrinth-walls.md](labyrinth-walls.md) | Drawing the walls of the labyrinth as the Great Wall (the module `EdgeWalls`). |
+| [porting.md](porting.md) | Taking the C++ of the mod into another DLL mod: the files of the mod, the changes to the files of BtS, the city radius and the enums, the saves, the XML, the Python and the build. |
 
 ## Where to find a topic
 
