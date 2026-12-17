@@ -1,7 +1,7 @@
 // CvInfoTags.cpp (added by Trait Workshop)
 //
 // The getters and the XML helpers of the tags Trait Workshop added to the info classes of CvInfos.h, moved out of
-// CvInfos.cpp. The constructors and the read and write functions of those classes stay in CvInfos.cpp; CvTraitInfo is in
+// CvInfos.cpp. Their default values, the reading from XML and the cache are in CvInfoBlocks.cpp; CvTraitInfo is in
 // CvTraitInfo.cpp and CvSpellInfo in CvSpellInfo.cpp.
 
 #include "CvGameCoreDLL.h"

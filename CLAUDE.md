@@ -84,9 +84,9 @@ Civ4 本体が MSVC 7.1 ランタイムなので、**新しい MSVC や Windows 
 タグを追加するときは、次をすべて更新する:
 
 1. `CvInfos.h`: メンバ変数と getter
-2. `CvInfos.cpp`（志向は `CvTraitInfo.cpp`）: コンストラクタでの初期化（配列ならデストラクタで解放）と、`read(CvXMLLoadUtility* pXML)` 内の `pXML->GetChildXmlValByName(&m_iFoo, "iFoo");`
+2. `CvInfoBlocks.cpp`（志向は `CvTraitInfo.cpp`）: そのクラスの `initTraitWorkshop` での初期化（配列なら `uninitTraitWorkshop` で解放）と、`readTraitWorkshop(CvXMLLoadUtility* pXML)` 内の `pXML->GetChildXmlValByName(&m_iFoo, "iFoo");`。getter の本体は `CvInfoTags.cpp`。`CvInfos.cpp` の BtS の関数（コンストラクタ・`read` など）には書かない（v3 から）。ブロックの関数がまだないクラスなら、`CvInfoBlocks.cpp` に作り、BtS の関数から 1 行で呼ぶ
 3. Schema（`Assets/XML/<分類>/CIV4*Schema.xml`）: `ElementType` の宣言と、親要素への `element` の追加
-4. その Info クラスに `read(FDataStreamBase*)` / `write(FDataStreamBase*)` もある場合（Unit, Building, Tech, Promotion, Civic, Bonus など）は、そちらにも追加し、`uiFlag` を上げる（現在の値は `docs/xml-rules.md`）
+4. その Info クラスに `read(FDataStreamBase*)` / `write(FDataStreamBase*)` もある場合（Unit, Building, Tech, Promotion, Civic, Bonus など）は、`CvInfoBlocks.cpp` の `writeTraitWorkshop` と `readTraitWorkshop(FDataStreamBase*)` の末尾にも同じ順序で追加し、ブロックの `uiFlag` を上げる（現在の値は `docs/xml-rules.md`）。クラスの `uiFlag`（`SAVE_FLAG_TRAIT_WORKSHOP_BLOCK`）は変えない
 5. Python から使うなら `CyInfoInterface*.cpp` で公開する
 
 - XML や Schema を変えたら、起動の前に `powershell -ExecutionPolicy Bypass -File tools\check_xml.ps1` を実行する（ゲームと同じ MSXML で形式を検証する。名前の参照は build.bat の check_refs が調べる）

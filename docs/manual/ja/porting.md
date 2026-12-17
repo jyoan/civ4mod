@@ -24,6 +24,7 @@ Mod のコードの大部分は、Mod 自身のファイルにあります。自
 | `CvAqueduct.cpp`、`CvBarbarianAllies.cpp`、`CvCityRelocate.cpp`、`CvCivicSlots.cpp`、`CvExcommunication.cpp`、`CvFoundingVassal.cpp`、`CvGreatPeople.cpp`、`CvLabyrinth.cpp`、`CvLendLease.cpp`、`CvMapWrap.cpp`、`CvRegions.cpp`、`CvRevealedPlans.cpp`、`CvRivers.cpp`、`CvSeaStart.cpp`、`CvTraitBonuses.cpp`、`CvTunnels.cpp` | 仕組みごとに 1 ファイル（長い水道橋、蛮族との同盟、移動する都市、1 つの制度分野に複数の社会制度、破門と十字軍、最初の都市で生まれる属国と宗主国、偉人、迷宮、ユニットの貸与、つながる地図の端、地域、相手の計画の公開、川を掘る、海からの開始、志向の資源、トンネル）。各ファイルの先頭のコメントに、中身と、それを動かす関数が書いてあります。 |
 | `CvCityTags.cpp`、`CvGameTags.cpp`、`CvGameTextMgrTags.cpp`、`CvInfoTags.cpp`、`CvPlayerTags.cpp`、`CvPlayerAITags.cpp`、`CvPlotTags.cpp`、`CvTeamTags.cpp`、`CvUnitTags.cpp`、`CvUnitAITags.cpp` | Mod が BtS のクラスに足したそのほかの関数。クラスごとに 1 ファイル（タグの getter、効果、説明文、AI の評価値）。 |
 | `CvInfosReadUtils.h`、`CvGameTextMgrUtils.h` | 複数のファイルで共有する補助関数: XML とキャッシュからタグの一覧を読む関数、説明文の部品。 |
+| `CvInfoBlocks.cpp` | Info のクラスの Mod のタグ: 初期値、デストラクタで解放する配列、XML とキャッシュからの読み込み（下の「Info」を参照）。 |
 | `CvSaveBlocks.cpp` | セーブの中の Mod のデータ（下の「セーブ」を参照）。 |
 | `CvSaveLegacy.cpp` | 3.0 より前の Trait Workshop のセーブの読み込み。**組み込みません**（「セーブ」を参照）。 |
 | `CyCityInterface2.cpp`、`CyInfoInterface4.cpp` | `CyCity` と Info クラスの追加の Python 関数（下の「Python」を参照）。 |
@@ -37,13 +38,13 @@ Mod のコードの大部分は、Mod 自身のファイルにあります。自
 この Mod は BtS のファイルを 78 個変えています。3.0 からは、BtS のファイルにはほかに置けないものだけを残しています。
 
 - **ヘッダー:** 新しいメンバーと新しい関数の宣言。多くはクラスの末尾か、関係するメンバーの隣にまとめてあります。
-- **コンストラクタ、`reset()`、デストラクタ:** 新しいメンバーとその配列の初期化。
+- **コンストラクタ、`reset()`、デストラクタ:** 新しいメンバーとその配列の初期化。Info のクラスでは呼び出しの 1 行です（「Info」を参照）。
 - **呼び出し:** BtS のコードが Mod のコードを呼ぶ箇所（都市の建設、ターンの開始、戦闘、タイルの産出など）。
-- **BtS の関数の中の行:** BtS の関数に足した条件や項。多くは AI（`CvPlayerAI.cpp`、`CvCityAI.cpp`、`CvUnitAI.cpp`）、説明文（`CvGameTextMgr.cpp`）、Info（`CvInfos.cpp`）にあります。これは手で合わせてください。
+- **BtS の関数の中の行:** BtS の関数に足した条件や項。多くは AI（`CvPlayerAI.cpp`、`CvCityAI.cpp`、`CvUnitAI.cpp`）と説明文（`CvGameTextMgr.cpp`）にあります。これは手で合わせてください。
 - **セーブ:** `read` と `write` の末尾の呼び出し 1 行（「セーブ」を参照）。
 - **引数が増えた BtS の関数。** 増えた引数にはすべて既定値があるので、自分の Mod の呼び出しはそのままコンパイルできます: `CvCity::hurryCost`、`getHurryCost`、`getHurryCostModifier`（`eHurry`）、`CvCity::getRevoltTestProbability`（`eCulturalOwner`）、`CvPlayer::getEspionageSpending`（`iTotalPoints`）、`CvPlayer::canForceCivics`、`canForceReligion`（`bAnyCivic`、`bAnyReligion`）、`CvPlayerAI::AI_goldPerTurnTradeVal`、`AI_goldTradeValuePercent`（`eGiver`）、`CvPlayerAI::AI_espionageVal`（`bIgnoreCost`）、`CvPlot::canHaveFeature`（`bAsRiver`）、`CvSelectionGroup::groupBuild`（`iPlotIndex`）、`CvTeamAI::AI_startWarVal`（`bIgnoreCloseness`）、`CvUnit::build`（`pPlot`）。
 
-変更がいちばん大きいのは、`CvInfos.h` と `CvInfos.cpp`（Info のタグ: メンバー、getter、XML からの `read`、キャッシュの `read` と `write`）、`CvGameTextMgr.cpp`、`CvPlayer.cpp`、`CvCity.cpp`、`CvPlayerAI.cpp`、`CvUnit.cpp` です。
+変更がいちばん大きいのは、`CvInfos.h`（Info のタグのメンバーと getter）、`CvGameTextMgr.cpp`、`CvPlayer.cpp`、`CvCity.cpp`、`CvPlayerAI.cpp`、`CvUnit.cpp` です。
 
 exe が使うクラスには、仮想関数を足しておらず、仮想関数の順序も変えていません。足したのはメンバーと仮想でない関数だけなので、DLL は BtS の exe でそのまま動きます。
 
@@ -83,11 +84,26 @@ exe が使うクラスには、仮想関数を足しておらず、仮想関数�
 自分の Mod では次のようにします。
 
 1. `write` の末尾、自分の Mod のデータのあとで `writeTraitWorkshop(pStream)`（`CvCityAI` では `AI_writeTraitWorkshop`）を呼びます。`read` の末尾でも同じ順で `readTraitWorkshop(pStream)`（`AI_readTraitWorkshop`）を呼びます。`CvMap::read` では `setup()` の前に呼びます。
-2. `CvSaveLegacy.cpp`、関数 `readLegacy` と `AI_readLegacy`、各 `read` の先頭の分岐 `if (uiFlag < SAVE_FLAG_TRAIT_WORKSHOP_BLOCK)`、定数 `SAVE_FLAG_TRAIT_WORKSHOP_BLOCK` は組み込みません。これらは 3.0 より前の Trait Workshop のセーブを読むためのもので、自分の Mod のセーブがその形だったことはありません。クラスの版番号（`uiFlag`）は自分の Mod のものをそのまま使ってください。
+2. `CvSaveLegacy.cpp`、関数 `readLegacy` と `AI_readLegacy`、各 `read` の先頭の分岐 `if (uiFlag < SAVE_FLAG_TRAIT_WORKSHOP_BLOCK)` は組み込みません。これらは 3.0 より前の Trait Workshop のセーブを読むためのもので、自分の Mod のセーブがその形だったことはありません。クラスの版番号（`uiFlag`）は自分の Mod のものをそのまま使ってください。定数 `SAVE_FLAG_TRAIT_WORKSHOP_BLOCK`（`CvDefines.h`）は Info が使うので残します（「Info」を参照）。
 3. Trait Workshop を組み込む前に自分の Mod で作ったセーブも読めるようにするには、各クラスの自分の `uiFlag` を上げ、番号がそれより大きいときだけ `readTraitWorkshop` を呼びます（`if (uiFlag > N)`）。古いセーブにはブロックがないので、Mod のデータは `reset()` の値のままになります。
 4. 都市のタイルの配列（`CvCity` の `m_pabWorkingPlot`、`CvCityAI` の `m_aiBestBuildValue` と `m_aeBestBuild`）は `NUM_MAX_CITY_PLOTS` 個あります。BtS の 21 個（`NUM_DEFAULT_CITY_PLOTS`）は BtS と同じ位置に書き、残りと都市の半径はブロックに入れます。
 
-Info のキャッシュ（Info クラスの `read` と `write`。`cache` フォルダの `*.dat`）には、別の版番号があります。ファイルが変わると作り直されるので、古いキャッシュを読めるようにする必要はありません。
+## Info
+
+Mod のタグがある Info のクラス（`CvInfos.h` の 14 個: 技術、専門家、昇進、ユニット、社会制度、建物、文明、作業、施設、資源、投票、プロジェクト、イベントのトリガー、諜報任務）は、`CvInfos.cpp` では BtS の文のままです。それぞれの関数が `CvInfoBlocks.cpp` の関数を 1 つ呼びます。
+
+| BtS の関数 | 呼び出し |
+|---|---|
+| コンストラクタ | 最後に `initTraitWorkshop();` |
+| デストラクタ | 最後に `uninitTraitWorkshop();` |
+| `read(CvXMLLoadUtility*)` | `return true;` の前に `readTraitWorkshop(pXML);` |
+| `readPass2`（昇進、施設） | `return true;` の前に `readPass2TraitWorkshop(pXML);` |
+| `read(FDataStreamBase*)` | 最後に `readTraitWorkshop(stream);` |
+| `write(FDataStreamBase*)` | 最後に `writeTraitWorkshop(stream);` |
+
+自分の Mod の関数にも同じ呼び出しを足してください。キャッシュの関数（`FDataStreamBase*` の `read` と `write`。`cache` フォルダの `*.dat` のためのもの）では、自分の Mod のデータの後に、同じ順序で呼びます。`readTraitWorkshop(stream)` には 2 つ目の値を渡しません。この Mod がそこにクラスの版番号を渡すのは、BtS と 3.0 より前の Trait Workshop のキャッシュを読むためだけです。Civ4 は Mod では Info のキャッシュを使わないようです（`cache` フォルダにはファイルの一覧しかありません）。また、ファイルが変わるとキャッシュを作り直すので、古いキャッシュを読めるようにする必要はありません。
+
+`CvInfos.cpp` のほかの関数には、Mod の行がまだ少し残っています: `CvActionInfo` の関数の呪文と、`CvProcessInfo` と `CvCorporationInfo` の `read` の `PrereqOrTraits` です。
 
 ## XML
 

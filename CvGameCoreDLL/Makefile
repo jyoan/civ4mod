@@ -103,6 +103,7 @@ OBJS = \
 	$(INTDIR)\CvGreatPeople.obj \
 	$(INTDIR)\CvHallOfFameInfo.obj \
 	$(INTDIR)\CvInfos.obj \
+	$(INTDIR)\CvInfoBlocks.obj \
 	$(INTDIR)\CvInfoTags.obj \
 	$(INTDIR)\CvInfoWater.obj \
 	$(INTDIR)\CvInitCore.obj \

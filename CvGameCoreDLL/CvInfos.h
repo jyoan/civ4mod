@@ -282,6 +282,11 @@ public:
 	void setTexture(const TCHAR* szVal);
 
 	bool read(CvXMLLoadUtility* pXML);
+
+	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
+	void initTraitWorkshop();
+	void uninitTraitWorkshop();
+	void readTraitWorkshop(CvXMLLoadUtility* pXML);
 	bool readPass3();		// added by Trait Workshop: the features are loaded after the specialists
 
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
@@ -416,6 +421,11 @@ public:
 
 	bool read(CvXMLLoadUtility* pXML);
 	bool readPass2(CvXMLLoadUtility* pXML);
+
+	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
+	void readTraitWorkshop(CvXMLLoadUtility* pXML);
+	void readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag = SAVE_FLAG_TRAIT_WORKSHOP_BLOCK);
+	void writeTraitWorkshop(FDataStreamBase* stream);
 	bool readPass3();
 
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
@@ -705,6 +715,13 @@ public:
 
 	bool read(CvXMLLoadUtility* pXML);
 	bool readPass2(CvXMLLoadUtility* pXML);
+
+	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
+	void initTraitWorkshop();
+	void readTraitWorkshop(CvXMLLoadUtility* pXML);
+	void readPass2TraitWorkshop(CvXMLLoadUtility* pXML);
+	void readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag = SAVE_FLAG_TRAIT_WORKSHOP_BLOCK);
+	void writeTraitWorkshop(FDataStreamBase* stream);
 
 //---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 
@@ -1465,6 +1482,12 @@ public:
 
 	bool read(CvXMLLoadUtility* pXML);
 
+	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
+	void initTraitWorkshop();
+	void readTraitWorkshop(CvXMLLoadUtility* pXML);
+	void readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag = SAVE_FLAG_TRAIT_WORKSHOP_BLOCK);
+	void writeTraitWorkshop(FDataStreamBase* stream);
+
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 
 protected:
@@ -1905,6 +1928,13 @@ public:
 	void write(FDataStreamBase* stream);
 
 	bool read(CvXMLLoadUtility* pXML);
+
+	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
+	void initTraitWorkshop();
+	void uninitTraitWorkshop();
+	void readTraitWorkshop(CvXMLLoadUtility* pXML);
+	void readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag = SAVE_FLAG_TRAIT_WORKSHOP_BLOCK);
+	void writeTraitWorkshop(FDataStreamBase* stream);
 
 //---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
@@ -2413,6 +2443,13 @@ public:
 	void read(FDataStreamBase*);
 	void write(FDataStreamBase*);
 	bool read(CvXMLLoadUtility* pXML);
+
+	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
+	void initTraitWorkshop();
+	void uninitTraitWorkshop();
+	void readTraitWorkshop(CvXMLLoadUtility* pXML);
+	void readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag = SAVE_FLAG_TRAIT_WORKSHOP_BLOCK);
+	void writeTraitWorkshop(FDataStreamBase* stream);
 	bool readPass3();
 
 	//---------------------------------------PUBLIC MEMBER VARIABLES---------------------------------
@@ -2914,6 +2951,13 @@ public:
 	DllExport void read(FDataStreamBase* stream);
 	DllExport void write(FDataStreamBase* stream);
 
+	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
+	void initTraitWorkshop();
+	void uninitTraitWorkshop();
+	void readTraitWorkshop(CvXMLLoadUtility* pXML);
+	void readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag = SAVE_FLAG_TRAIT_WORKSHOP_BLOCK);
+	void writeTraitWorkshop(FDataStreamBase* stream);
+
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 
 protected:
@@ -3370,6 +3414,10 @@ public:
 
 	bool read(CvXMLLoadUtility* pXML);
 
+	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
+	void initTraitWorkshop();
+	void readTraitWorkshop(CvXMLLoadUtility* pXML);
+
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 
 protected:
@@ -3701,6 +3749,14 @@ public:
 	bool read(CvXMLLoadUtility* pXML);
 	bool readPass2(CvXMLLoadUtility* pXML);
 
+	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
+	void initTraitWorkshop();
+	void uninitTraitWorkshop();
+	void readTraitWorkshop(CvXMLLoadUtility* pXML);
+	void readPass2TraitWorkshop(CvXMLLoadUtility* pXML);
+	void readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag = SAVE_FLAG_TRAIT_WORKSHOP_BLOCK);
+	void writeTraitWorkshop(FDataStreamBase* stream);
+
 
 
 
@@ -3911,6 +3967,13 @@ public:
 	void write(FDataStreamBase* stream);
 
 	bool read(CvXMLLoadUtility* pXML);
+
+	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
+	void initTraitWorkshop();
+	void uninitTraitWorkshop();
+	void readTraitWorkshop(CvXMLLoadUtility* pXML);
+	void readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag = SAVE_FLAG_TRAIT_WORKSHOP_BLOCK);
+	void writeTraitWorkshop(FDataStreamBase* stream);
 
 	//---------------------------------------PUBLIC MEMBER VARIABLES---------------------------------
 
@@ -4774,6 +4837,10 @@ public:
 
 	bool read(CvXMLLoadUtility* pXML);
 
+	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
+	void initTraitWorkshop();
+	void readTraitWorkshop(CvXMLLoadUtility* pXML);
+
 protected:
 
 	int m_iPopulationThreshold;
@@ -4873,6 +4940,10 @@ public:
 
 	bool read(CvXMLLoadUtility* pXML);
 	bool readPass2(CvXMLLoadUtility* pXML);
+
+	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
+	void initTraitWorkshop();
+	void readTraitWorkshop(CvXMLLoadUtility* pXML);
 
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
@@ -7863,6 +7934,12 @@ public:
 
 	bool read(CvXMLLoadUtility* pXML);
 
+	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
+	void initTraitWorkshop();
+	void readTraitWorkshop(CvXMLLoadUtility* pXML);
+	void readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag = SAVE_FLAG_TRAIT_WORKSHOP_BLOCK);
+	void writeTraitWorkshop(FDataStreamBase* stream);
+
 private:
 	int m_iPercentGamesActive;
 	int m_iProbability;
@@ -8185,6 +8262,10 @@ public:
 	bool isSwitchNoReligion() const;	// added by Trait Workshop
 
 	bool read(CvXMLLoadUtility* pXML);
+
+	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
+	void initTraitWorkshop();
+	void readTraitWorkshop(CvXMLLoadUtility* pXML);
 
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:

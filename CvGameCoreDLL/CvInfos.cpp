@@ -825,22 +825,9 @@ m_bVisible(false),
 m_piYieldChange(NULL), 
 m_piCommerceChange(NULL), 
 m_piFlavorValue(NULL),
-m_iExperience(0),
-m_iHappiness(0),
-m_iHealth(0),
-m_iMaintenanceModifier(0),
-m_iEspionageDefense(0),
-m_iGreatPeopleRateModifier(0),
-m_iDefense(0),
-m_iBombardDefense(0),
-m_iDomesticGreatGeneralRateModifier(0),
-m_bNoUnhappiness(false),
-m_bNoAnarchyDisorder(false),
-m_bExclusiveSettle(false),
-m_piYieldModifier(NULL),
-m_piExtraSpecialistCommerce(NULL),
-m_piCommerceModifier(NULL)
+m_iExperience(0)
 {
+	initTraitWorkshop();	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 //------------------------------------------------------------------------------------------------------
@@ -855,9 +842,7 @@ CvSpecialistInfo::~CvSpecialistInfo()
 	SAFE_DELETE_ARRAY(m_piYieldChange);
 	SAFE_DELETE_ARRAY(m_piCommerceChange);
 	SAFE_DELETE_ARRAY(m_piFlavorValue);
-	SAFE_DELETE_ARRAY(m_piYieldModifier);
-	SAFE_DELETE_ARRAY(m_piExtraSpecialistCommerce);
-	SAFE_DELETE_ARRAY(m_piCommerceModifier);
+	uninitTraitWorkshop();	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 int CvSpecialistInfo::getGreatPeopleUnitClass() const
@@ -970,26 +955,10 @@ bool CvSpecialistInfo::read(CvXMLLoadUtility* pXML)
 	}
 
 	pXML->GetChildXmlValByName(&m_iExperience, "iExperience");
-	pXML->GetChildXmlValByName(&m_iHappiness, "iHappiness");
-	pXML->GetChildXmlValByName(&m_iHealth, "iHealth");
-
-	// City effects (added by Trait Workshop)
-	readYieldChanges(pXML, "YieldModifiers", &m_piYieldModifier);
-	pXML->GetChildXmlValByName(&m_iMaintenanceModifier, "iMaintenanceModifier");
-	pXML->GetChildXmlValByName(&m_iEspionageDefense, "iEspionageDefense");
-	pXML->GetChildXmlValByName(&m_bNoUnhappiness, "bNoUnhappiness");
-	pXML->GetChildXmlValByName(&m_iGreatPeopleRateModifier, "iGreatPeopleRateModifier");
-	pXML->GetChildXmlValByName(&m_iDefense, "iDefense");
-	pXML->GetChildXmlValByName(&m_iBombardDefense, "iBombardDefense");
-	pXML->GetChildXmlValByName(&m_iDomesticGreatGeneralRateModifier, "iDomesticGreatGeneralRateModifier");
-	readTypeStringValueList(pXML, "FeatureHappinessChanges", "FeatureHappinessChange", "FeatureType", "iHappinessChange", m_aszFeatureHappinessTypes, m_aiFeatureHappinessValues);	// features are loaded later: readPass3()
-	readCommerceChanges(pXML, "ExtraSpecialistCommerces", &m_piExtraSpecialistCommerce);
-	readCommerceChanges(pXML, "CommerceModifiers", &m_piCommerceModifier);
-	readTypeStringValueList(pXML, "FreeSpecialistCounts", "FreeSpecialistCount", "SpecialistType", "iFreeSpecialistCount", m_aszFreeSpecialistTypes, m_aiFreeSpecialistValues);	// the later specialists are not loaded yet: readPass3()
-	pXML->GetChildXmlValByName(&m_bNoAnarchyDisorder, "bNoAnarchyDisorder");
-	pXML->GetChildXmlValByName(&m_bExclusiveSettle, "bExclusiveSettle");
 
 	pXML->SetVariableListTagPair(&m_piFlavorValue, "Flavors", GC.getFlavorTypes(), GC.getNumFlavorTypes());
+
+	readTraitWorkshop(pXML);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 
 	return true;
 }
@@ -1393,55 +1362,14 @@ void CvTechInfo::read(FDataStreamBase* stream)
 	stream->ReadString(m_szSound);
 	stream->ReadString(m_szSoundMP);
 
-	// uiFlag 0: cache written before FreeTraits existed. The types are strings: readPass3() finds them after the traits load
-	m_aszFreeTraitTypes.clear();
-	m_aiFreeTraits.clear();
-	if (uiFlag > 0)
-	{
-		int iNumTypes;
-		int iType;
-		CvString szType;
-
-		stream->Read(&iNumTypes);
-		for (iType = 0; iType < iNumTypes; iType++)
-		{
-			stream->ReadString(szType);
-			m_aszFreeTraitTypes.push_back(szType);
-		}
-	}
-
-	// uiFlag < 2: cache written before the Python hooks existed (added by Trait Workshop)
-	m_szPyOnDiscovered = "";
-	if (uiFlag > 1)
-	{
-		stream->ReadString(m_szPyOnDiscovered);
-	}
-
-	// uiFlag < 3: cache written before DisableTraits existed (added by Trait Workshop). Strings, as the FreeTraits
-	m_aszDisableTraitTypes.clear();
-	m_aiDisableTraits.clear();
-	if (uiFlag > 2)
-	{
-		int iNumTypes;
-		int iType;
-		CvString szType;
-
-		stream->Read(&iNumTypes);
-		for (iType = 0; iType < iNumTypes; iType++)
-		{
-			stream->ReadString(szType);
-			m_aszDisableTraitTypes.push_back(szType);
-		}
-	}
+	readTraitWorkshop(stream, uiFlag);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 void CvTechInfo::write(FDataStreamBase* stream)
 {
-	int iType;
-
 	CvInfoBase::write(stream);
 
-	uint uiFlag=3;	// 1: FreeTraits, 2: PyOnDiscovered, 3: DisableTraits (added by Trait Workshop)
+	uint uiFlag=SAVE_FLAG_TRAIT_WORKSHOP_BLOCK;	// changed by Trait Workshop (BtS: 0)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iAdvisorType);
@@ -1493,24 +1421,11 @@ void CvTechInfo::write(FDataStreamBase* stream)
 	stream->WriteString(m_szSound);
 	stream->WriteString(m_szSoundMP);
 
-	stream->Write((int)m_aszFreeTraitTypes.size());
-	for (iType = 0; iType < (int)m_aszFreeTraitTypes.size(); iType++)
-	{
-		stream->WriteString(m_aszFreeTraitTypes[iType]);
-	}
-	stream->WriteString(m_szPyOnDiscovered);
-	stream->Write((int)m_aszDisableTraitTypes.size());
-	for (iType = 0; iType < (int)m_aszDisableTraitTypes.size(); iType++)
-	{
-		stream->WriteString(m_aszDisableTraitTypes[iType]);
-	}
+	writeTraitWorkshop(stream);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 bool CvTechInfo::read(CvXMLLoadUtility* pXML)
 {
-	// Python hooks (added by Trait Workshop)
-	pXML->GetChildXmlValByName(m_szPyOnDiscovered, "PyOnDiscovered");
-
 	CvString szTextVal;
 	if (!CvInfoBase::read(pXML))
 	{
@@ -1585,9 +1500,7 @@ bool CvTechInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(szTextVal, "SoundMP");
 	setSoundMP(szTextVal);
 
-	// Traits are loaded after techs: readPass3() finds the types
-	readTypeList(pXML, "FreeTraits", m_aszFreeTraitTypes);
-	readTypeList(pXML, "DisableTraits", m_aszDisableTraitTypes);
+	readTraitWorkshop(pXML);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 
 	return true;
 }
@@ -1706,62 +1619,6 @@ m_iPillageChange(0),
 m_iUpgradeDiscount(0),
 m_iExperiencePercent(0),
 m_iKamikazePercent(0),
-m_iExpireChance(0),
-m_iPromotionVictory(NO_PROMOTION),
-m_iPromotionVictoryChance(100),
-m_iPromotionCombatApply(NO_PROMOTION),
-m_iPromotionCombatApplyChance(100),
-m_iFreeXPPerTurn(0),
-m_iFreeXPCap(100),
-m_iGoldFromCombat(0),
-m_iCombatCapturePercent(0),
-m_iCombatHealPercent(0),
-m_iEnslavementChance(0),
-m_iEnslavedUnitClass(NO_UNITCLASS),
-m_iCombatGoldStealPercent(0),
-m_iCombatGoldStealMax(0),
-m_iCombatPromotionStealChance(0),
-m_iCombatPercentInBorders(0),
-m_iCombatPercentOverseas(0),
-m_iOtherReligionCombatPercent(0),
-m_iGoldenAgeAdvantageCombatPercent(0),
-m_iStateReligionCityAttack(0),
-m_iConqueredCityAttack(0),
-m_bRivalTerritory(false),
-m_bRiverNavigation(false),
-m_bFreeEmbark(false),
-m_bPillageNoMoveCost(false),
-m_iPillageHealPercent(0),
-m_iPillageExperience(0),
-m_iBuildingCombatMaxPercent(-1),
-m_iEncirclementSidePercent(0),
-m_iEncirclementRearPercent(0),
-m_iEncirclementMaxUnitsPerPlot(-1),
-m_iBonusCombatMaxPercent(0),
-m_iWarWearinessCombatPercent(0),
-m_iWarWearinessCombatMaxPercent(0),
-m_iStrongerEnemyCombatPercent(0),
-m_iCombatGoldPerStrength(0),
-m_iFormerMasterCombatPercent(0),
-m_iRevengeCombatPercent(0),
-m_iDefenseCombatPercent(0),
-m_iTechGapPerTech(0),
-m_iTechGapPerTechCost(0),
-m_iTechGapMaxPercent(0),
-m_iAttitudeCombatMaxPercent(-1),
-m_iAnarchyCombatPercent(0),
-m_iGoldenAgeCombatPercent(0),
-m_bRiverAttack(false),
-m_bForcedLabor(false),
-m_iConstructionWorkRate(0),
-m_iShipwreckRange(0),
-m_iShipwreckHealthPercent(0),
-m_iRiverCrossingDamagePercent(0),
-m_bRemovedByCombat(false),
-m_bRemovedWhenHealed(false),
-m_bNoDamagePenalty(false),
-m_bChooseGoody(false),
-m_bHiddenNationality(false),
 m_bLeader(false),
 m_bBlitz(false),
 m_bAmphib(false),
@@ -1780,6 +1637,7 @@ m_pbTerrainDoubleMove(NULL),
 m_pbFeatureDoubleMove(NULL),
 m_pbUnitCombat(NULL)
 {
+	initTraitWorkshop();	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 //------------------------------------------------------------------------------------------------------
@@ -2205,416 +2063,14 @@ void CvPromotionInfo::read(FDataStreamBase* stream)
 	m_pbUnitCombat = new bool[GC.getNumUnitCombatInfos()];
 	stream->Read(GC.getNumUnitCombatInfos(), m_pbUnitCombat);
 
-	// uiFlag 0: cache written before the status and combat result tags existed
-	if (uiFlag > 0)
-	{
-		stream->Read(&m_iExpireChance);
-		stream->Read(&m_bRemovedByCombat);
-		stream->Read(&m_iPromotionVictory);
-		stream->Read(&m_iPromotionVictoryChance);
-	}
-	else
-	{
-		m_iExpireChance = 0;
-		m_bRemovedByCombat = false;
-		m_iPromotionVictory = NO_PROMOTION;
-		m_iPromotionVictoryChance = 100;
-	}
-
-	// uiFlag < 2: cache written before bRemovedWhenHealed, PromotionCombatApply and iFreeXPPerTurn existed
-	if (uiFlag > 1)
-	{
-		stream->Read(&m_bRemovedWhenHealed);
-		stream->Read(&m_iPromotionCombatApply);
-		stream->Read(&m_iPromotionCombatApplyChance);
-		stream->Read(&m_iFreeXPPerTurn);
-		stream->Read(&m_iFreeXPCap);
-	}
-	else
-	{
-		m_bRemovedWhenHealed = false;
-		m_iPromotionCombatApply = NO_PROMOTION;
-		m_iPromotionCombatApplyChance = 100;
-		m_iFreeXPPerTurn = 0;
-		m_iFreeXPCap = 100;
-	}
-
-	// uiFlag < 3: cache written before iGoldFromCombat and iCombatCapturePercent existed
-	if (uiFlag > 2)
-	{
-		stream->Read(&m_iGoldFromCombat);
-		stream->Read(&m_iCombatCapturePercent);
-	}
-	else
-	{
-		m_iGoldFromCombat = 0;
-		m_iCombatCapturePercent = 0;
-	}
-
-	// uiFlag < 4: cache written before the combat heal, enslavement and steal tags existed
-	m_aiEnslavementUnitClassType.clear();
-	m_aiEnslavementUnitClassEnslaved.clear();
-	if (uiFlag > 3)
-	{
-		int iCount;
-		int iElement;
-		int i;
-
-		stream->Read(&m_iCombatHealPercent);
-		stream->Read(&m_iEnslavementChance);
-		stream->Read(&m_iEnslavedUnitClass);
-		stream->Read(&iCount);
-		for (i = 0; i < iCount; i++)
-		{
-			stream->Read(&iElement);
-			m_aiEnslavementUnitClassType.push_back(iElement);
-			stream->Read(&iElement);
-			m_aiEnslavementUnitClassEnslaved.push_back(iElement);
-		}
-		stream->Read(&m_iCombatGoldStealPercent);
-		stream->Read(&m_iCombatGoldStealMax);
-		stream->Read(&m_iCombatPromotionStealChance);
-	}
-	else
-	{
-		m_iCombatHealPercent = 0;
-		m_iEnslavementChance = 0;
-		m_iEnslavedUnitClass = NO_UNITCLASS;
-		m_iCombatGoldStealPercent = 0;
-		m_iCombatGoldStealMax = 0;
-		m_iCombatPromotionStealChance = 0;
-	}
-
-	// uiFlag < 5: cache written before iCombatPercentInBorders existed
-	m_iCombatPercentInBorders = 0;
-	if (uiFlag > 4)
-	{
-		stream->Read(&m_iCombatPercentInBorders);
-	}
-
-	// uiFlag < 6: cache written before ImpassablePlotPassages existed
-	m_aiImpassablePlotPassageTerrain.clear();
-	m_aiImpassablePlotPassageFeature.clear();
-	m_aiImpassablePlotPassageDamage.clear();
-	m_aiImpassablePlotPassageMoveCost.clear();
-	m_aiImpassablePlotPassageRemoveFeature.clear();
-	if (uiFlag > 5)
-	{
-		int iNumPassages;
-		int iValue;
-		int iPassage;
-
-		stream->Read(&iNumPassages);
-		for (iPassage = 0; iPassage < iNumPassages; iPassage++)
-		{
-			stream->Read(&iValue);
-			m_aiImpassablePlotPassageTerrain.push_back(iValue);
-			stream->Read(&iValue);
-			m_aiImpassablePlotPassageFeature.push_back(iValue);
-			stream->Read(&iValue);
-			m_aiImpassablePlotPassageDamage.push_back(iValue);
-
-			// uiFlag < 7: cache written before iExtraMoveCost and bRemoveFeature existed
-			iValue = 0;
-			if (uiFlag > 6)
-			{
-				stream->Read(&iValue);
-			}
-			m_aiImpassablePlotPassageMoveCost.push_back(iValue);
-			iValue = 0;
-			if (uiFlag > 6)
-			{
-				stream->Read(&iValue);
-			}
-			m_aiImpassablePlotPassageRemoveFeature.push_back(iValue);
-		}
-	}
-
-	// uiFlag < 7: cache written before iRiverCrossingDamagePercent existed
-	m_iRiverCrossingDamagePercent = 0;
-	if (uiFlag > 6)
-	{
-		stream->Read(&m_iRiverCrossingDamagePercent);
-	}
-
-	// uiFlag < 8: cache written before bNoDamagePenalty existed
-	m_bNoDamagePenalty = false;
-	if (uiFlag > 7)
-	{
-		stream->Read(&m_bNoDamagePenalty);
-	}
-
-	// uiFlag < 9: cache written before bChooseGoody existed
-	m_bChooseGoody = false;
-	if (uiFlag > 8)
-	{
-		stream->Read(&m_bChooseGoody);
-	}
-
-	// uiFlag < 10: cache written before FeatureSpreads existed
-	m_aiFeatureSpreadFeature.clear();
-	m_aiFeatureSpreadChance.clear();
-	m_aiFeatureSpreadRange.clear();
-	m_aiFeatureSpreadNotOwnPlot.clear();
-	m_aiFeatureSpreadForce.clear();
-	if (uiFlag > 9)
-	{
-		int iNumSpreads;
-		int iSpreadValue;
-		int iSpread;
-
-		stream->Read(&iNumSpreads);
-		for (iSpread = 0; iSpread < iNumSpreads; iSpread++)
-		{
-			stream->Read(&iSpreadValue);
-			m_aiFeatureSpreadFeature.push_back(iSpreadValue);
-			stream->Read(&iSpreadValue);
-			m_aiFeatureSpreadChance.push_back(iSpreadValue);
-			stream->Read(&iSpreadValue);
-			m_aiFeatureSpreadRange.push_back(iSpreadValue);
-			stream->Read(&iSpreadValue);
-			m_aiFeatureSpreadNotOwnPlot.push_back(iSpreadValue);
-			stream->Read(&iSpreadValue);
-			m_aiFeatureSpreadForce.push_back(iSpreadValue);
-		}
-	}
-
-	// uiFlag < 11: cache written before bHiddenNationality existed
-	m_bHiddenNationality = false;
-	if (uiFlag > 10)
-	{
-		stream->Read(&m_bHiddenNationality);
-	}
-
-	// uiFlag < 12: cache written before BonusAffinities existed
-	m_aiBonusAffinity.clear();
-	if (uiFlag > 11)
-	{
-		readPrereqOrTraits(stream, m_aiBonusAffinity);
-	}
-
-	// uiFlag < 13: cache written before iCombatPercentOverseas existed
-	m_iCombatPercentOverseas = 0;
-	if (uiFlag > 12)
-	{
-		stream->Read(&m_iCombatPercentOverseas);
-	}
-
-	// uiFlag < 14: cache written before iOtherReligionCombatPercent and iStateReligionCityAttack existed
-	m_iOtherReligionCombatPercent = 0;
-	m_iStateReligionCityAttack = 0;
-	if (uiFlag > 13)
-	{
-		stream->Read(&m_iOtherReligionCombatPercent);
-		stream->Read(&m_iStateReligionCityAttack);
-	}
-
-	// uiFlag < 15: cache written before bRivalTerritory existed
-	m_bRivalTerritory = false;
-	if (uiFlag > 14)
-	{
-		stream->Read(&m_bRivalTerritory);
-	}
-
-	// uiFlag < 16: cache written before the Python hooks existed (added by Trait Workshop)
-	m_szPyOnCombatWin = "";
-	m_szPyOnCombatLoss = "";
-	m_szPyOnBeginTurn = "";
-	if (uiFlag > 15)
-	{
-		stream->ReadString(m_szPyOnCombatWin);
-		stream->ReadString(m_szPyOnCombatLoss);
-		stream->ReadString(m_szPyOnBeginTurn);
-	}
-
-	// uiFlag < 17: cache written before bRiverNavigation, bFreeEmbark, bPillageNoMoveCost and iPillageHealPercent existed
-	m_bRiverNavigation = false;
-	m_bFreeEmbark = false;
-	m_bPillageNoMoveCost = false;
-	m_iPillageHealPercent = 0;
-	if (uiFlag > 16)
-	{
-		stream->Read(&m_bRiverNavigation);
-		stream->Read(&m_bFreeEmbark);
-		stream->Read(&m_bPillageNoMoveCost);
-		stream->Read(&m_iPillageHealPercent);
-	}
-
-	// uiFlag < 18: cache written before iPillageExperience existed
-	m_iPillageExperience = 0;
-	if (uiFlag > 17)
-	{
-		stream->Read(&m_iPillageExperience);
-	}
-
-	// uiFlag < 19: cache written before BuildingCombatPercents existed
-	m_aiBuildingCombatBuildingClass.clear();
-	m_aiBuildingCombatSpecialBuilding.clear();
-	m_aiBuildingCombatPercent.clear();
-	m_aiBuildingCombatStateReligion.clear();
-	m_iBuildingCombatMaxPercent = -1;
-	if (uiFlag > 18)
-	{
-		int iNumBuildingCombat;
-		int iBuildingCombat;
-		int iBuildingCombatValue;
-
-		stream->Read(&iNumBuildingCombat);
-		for (iBuildingCombat = 0; iBuildingCombat < iNumBuildingCombat; iBuildingCombat++)
-		{
-			stream->Read(&iBuildingCombatValue);
-			m_aiBuildingCombatBuildingClass.push_back(iBuildingCombatValue);
-			stream->Read(&iBuildingCombatValue);
-			m_aiBuildingCombatSpecialBuilding.push_back(iBuildingCombatValue);
-			stream->Read(&iBuildingCombatValue);
-			m_aiBuildingCombatPercent.push_back(iBuildingCombatValue);
-			stream->Read(&iBuildingCombatValue);
-			m_aiBuildingCombatStateReligion.push_back(iBuildingCombatValue);
-		}
-		stream->Read(&m_iBuildingCombatMaxPercent);
-	}
-
-	// uiFlag < 20: cache written before Encirclement existed
-	m_iEncirclementSidePercent = 0;
-	m_iEncirclementRearPercent = 0;
-	m_iEncirclementMaxUnitsPerPlot = -1;
-	if (uiFlag > 19)
-	{
-		stream->Read(&m_iEncirclementSidePercent);
-		stream->Read(&m_iEncirclementRearPercent);
-		stream->Read(&m_iEncirclementMaxUnitsPerPlot);
-	}
-
-	// uiFlag < 21: cache written before iGoldenAgeAdvantageCombatPercent existed
-	m_iGoldenAgeAdvantageCombatPercent = 0;
-	if (uiFlag > 20)
-	{
-		stream->Read(&m_iGoldenAgeAdvantageCombatPercent);
-	}
-
-	// uiFlag < 22: cache written before AttackFromTerrains, AttackFromFeatures, BonusCombatPercents and the war weariness and
-	// stronger enemy combat tags existed
-	m_aiAttackFromTerrainPercent.clear();
-	m_aiAttackFromFeaturePercent.clear();
-	m_aiBonusCombatPercent.clear();
-	m_iBonusCombatMaxPercent = 0;
-	m_iWarWearinessCombatPercent = 0;
-	m_iWarWearinessCombatMaxPercent = 0;
-	m_iStrongerEnemyCombatPercent = 0;
-	if (uiFlag > 21)
-	{
-		readPrereqOrTraits(stream, m_aiAttackFromTerrainPercent);
-		readPrereqOrTraits(stream, m_aiAttackFromFeaturePercent);
-		readPrereqOrTraits(stream, m_aiBonusCombatPercent);
-		stream->Read(&m_iBonusCombatMaxPercent);
-		stream->Read(&m_iWarWearinessCombatPercent);
-		stream->Read(&m_iWarWearinessCombatMaxPercent);
-		stream->Read(&m_iStrongerEnemyCombatPercent);
-	}
-
-	// uiFlag < 23: cache written before iCombatGoldPerStrength and bRiverAttack existed
-	m_iCombatGoldPerStrength = 0;
-	m_bRiverAttack = false;
-	if (uiFlag > 22)
-	{
-		stream->Read(&m_iCombatGoldPerStrength);
-		stream->Read(&m_bRiverAttack);
-	}
-
-	// uiFlag < 24: cache written before iFormerMasterCombatPercent existed
-	m_iFormerMasterCombatPercent = 0;
-	if (uiFlag > 23)
-	{
-		stream->Read(&m_iFormerMasterCombatPercent);
-	}
-
-	// uiFlag < 25: cache written before bForcedLabor existed
-	m_bForcedLabor = false;
-	if (uiFlag > 24)
-	{
-		stream->Read(&m_bForcedLabor);
-	}
-
-	// uiFlag < 26: cache written before ConditionalCombat/iRevenge and iDefense existed
-	m_iRevengeCombatPercent = 0;
-	m_iDefenseCombatPercent = 0;
-	if (uiFlag > 25)
-	{
-		stream->Read(&m_iRevengeCombatPercent);
-		stream->Read(&m_iDefenseCombatPercent);
-	}
-
-	// uiFlag < 27: cache written before ConditionalCombat/AttitudeCombatPercents existed
-	m_aiAttitudeCombatPercent.clear();
-	m_iAttitudeCombatMaxPercent = -1;
-	if (uiFlag > 26)
-	{
-		readPrereqOrTraits(stream, m_aiAttitudeCombatPercent);
-		stream->Read(&m_iAttitudeCombatMaxPercent);
-	}
-
-	// uiFlag < 28: cache written before ConditionalCombat/iAnarchy and iGoldenAge existed
-	m_iAnarchyCombatPercent = 0;
-	m_iGoldenAgeCombatPercent = 0;
-	if (uiFlag > 27)
-	{
-		stream->Read(&m_iAnarchyCombatPercent);
-		stream->Read(&m_iGoldenAgeCombatPercent);
-	}
-
-	// uiFlag < 29: cache written before ConditionalCombat/iConqueredCityAttack existed
-	m_iConqueredCityAttack = 0;
-	if (uiFlag > 28)
-	{
-		stream->Read(&m_iConqueredCityAttack);
-	}
-
-	// uiFlag < 30: cache written before Construction existed. The types are strings: readConstructionBuilds() finds them
-	m_aszConstructionBuildTypes.clear();
-	m_iConstructionWorkRate = 0;
-	if (uiFlag > 29)
-	{
-		CvString szBuild;
-		int iNumBuilds = 0;
-		int iBuild;
-
-		stream->Read(&m_iConstructionWorkRate);
-		stream->Read(&iNumBuilds);
-		for (iBuild = 0; iBuild < iNumBuilds; iBuild++)
-		{
-			stream->ReadString(szBuild);
-			m_aszConstructionBuildTypes.push_back(szBuild);
-		}
-	}
-
-	// uiFlag < 31: cache written before ConditionalCombat/TechGap existed
-	m_iTechGapPerTech = 0;
-	m_iTechGapPerTechCost = 0;
-	m_iTechGapMaxPercent = 0;
-	if (uiFlag > 30)
-	{
-		stream->Read(&m_iTechGapPerTech);
-		stream->Read(&m_iTechGapPerTechCost);
-		stream->Read(&m_iTechGapMaxPercent);
-	}
-
-	// uiFlag < 32: cache written before Shipwreck existed
-	m_iShipwreckRange = 0;
-	m_iShipwreckHealthPercent = 0;
-	m_aiShipwreckDeadlyTerrains.clear();
-	if (uiFlag > 31)
-	{
-		stream->Read(&m_iShipwreckRange);
-		stream->Read(&m_iShipwreckHealthPercent);
-		readPrereqOrTraits(stream, m_aiShipwreckDeadlyTerrains);
-	}
+	readTraitWorkshop(stream, uiFlag);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 void CvPromotionInfo::write(FDataStreamBase* stream)
 {
 	CvHotkeyInfo::write(stream);
 
-	uint uiFlag = 32;	// 32: Shipwreck, 31: ConditionalCombat/TechGap, 30: Construction, 29: iConqueredCityAttack, 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by Trait Workshop)
+	uint uiFlag = SAVE_FLAG_TRAIT_WORKSHOP_BLOCK;	// changed by Trait Workshop (BtS: 0)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iLayerAnimationPath);			
@@ -2677,128 +2133,11 @@ void CvPromotionInfo::write(FDataStreamBase* stream)
 	stream->Write(GC.getNumFeatureInfos(), m_pbFeatureDoubleMove);
 	stream->Write(GC.getNumUnitCombatInfos(), m_pbUnitCombat);
 
-	stream->Write(m_iExpireChance);
-	stream->Write(m_bRemovedByCombat);
-	stream->Write(m_iPromotionVictory);
-	stream->Write(m_iPromotionVictoryChance);
-
-	stream->Write(m_bRemovedWhenHealed);
-	stream->Write(m_iPromotionCombatApply);
-	stream->Write(m_iPromotionCombatApplyChance);
-	stream->Write(m_iFreeXPPerTurn);
-	stream->Write(m_iFreeXPCap);
-
-	stream->Write(m_iGoldFromCombat);
-	stream->Write(m_iCombatCapturePercent);
-
-	stream->Write(m_iCombatHealPercent);
-	stream->Write(m_iEnslavementChance);
-	stream->Write(m_iEnslavedUnitClass);
-	stream->Write((int)m_aiEnslavementUnitClassType.size());
-	for (int i = 0; i < (int)m_aiEnslavementUnitClassType.size(); i++)
-	{
-		stream->Write(m_aiEnslavementUnitClassType[i]);
-		stream->Write(m_aiEnslavementUnitClassEnslaved[i]);
-	}
-	stream->Write(m_iCombatGoldStealPercent);
-	stream->Write(m_iCombatGoldStealMax);
-	stream->Write(m_iCombatPromotionStealChance);
-	stream->Write(m_iCombatPercentInBorders);
-
-	int iPassage;
-	stream->Write(getNumImpassablePlotPassages());
-	for (iPassage = 0; iPassage < getNumImpassablePlotPassages(); iPassage++)
-	{
-		stream->Write(m_aiImpassablePlotPassageTerrain[iPassage]);
-		stream->Write(m_aiImpassablePlotPassageFeature[iPassage]);
-		stream->Write(m_aiImpassablePlotPassageDamage[iPassage]);
-		stream->Write(m_aiImpassablePlotPassageMoveCost[iPassage]);
-		stream->Write(m_aiImpassablePlotPassageRemoveFeature[iPassage]);
-	}
-
-	stream->Write(m_iRiverCrossingDamagePercent);
-	stream->Write(m_bNoDamagePenalty);
-	stream->Write(m_bChooseGoody);
-
-	int iSpread;
-	stream->Write(getNumFeatureSpreads());
-	for (iSpread = 0; iSpread < getNumFeatureSpreads(); iSpread++)
-	{
-		stream->Write(m_aiFeatureSpreadFeature[iSpread]);
-		stream->Write(m_aiFeatureSpreadChance[iSpread]);
-		stream->Write(m_aiFeatureSpreadRange[iSpread]);
-		stream->Write(m_aiFeatureSpreadNotOwnPlot[iSpread]);
-		stream->Write(m_aiFeatureSpreadForce[iSpread]);
-	}
-
-	stream->Write(m_bHiddenNationality);
-	writePrereqOrTraits(stream, m_aiBonusAffinity);
-	stream->Write(m_iCombatPercentOverseas);
-	stream->Write(m_iOtherReligionCombatPercent);
-	stream->Write(m_iStateReligionCityAttack);
-	stream->Write(m_bRivalTerritory);
-	stream->WriteString(m_szPyOnCombatWin);
-	stream->WriteString(m_szPyOnCombatLoss);
-	stream->WriteString(m_szPyOnBeginTurn);
-	stream->Write(m_bRiverNavigation);
-	stream->Write(m_bFreeEmbark);
-	stream->Write(m_bPillageNoMoveCost);
-	stream->Write(m_iPillageHealPercent);
-	stream->Write(m_iPillageExperience);
-
-	stream->Write(getNumBuildingCombatPercents());
-	for (int iBuildingCombat = 0; iBuildingCombat < getNumBuildingCombatPercents(); iBuildingCombat++)
-	{
-		stream->Write(m_aiBuildingCombatBuildingClass[iBuildingCombat]);
-		stream->Write(m_aiBuildingCombatSpecialBuilding[iBuildingCombat]);
-		stream->Write(m_aiBuildingCombatPercent[iBuildingCombat]);
-		stream->Write(m_aiBuildingCombatStateReligion[iBuildingCombat]);
-	}
-	stream->Write(m_iBuildingCombatMaxPercent);
-	stream->Write(m_iEncirclementSidePercent);
-	stream->Write(m_iEncirclementRearPercent);
-	stream->Write(m_iEncirclementMaxUnitsPerPlot);
-	stream->Write(m_iGoldenAgeAdvantageCombatPercent);
-	writePrereqOrTraits(stream, m_aiAttackFromTerrainPercent);
-	writePrereqOrTraits(stream, m_aiAttackFromFeaturePercent);
-	writePrereqOrTraits(stream, m_aiBonusCombatPercent);
-	stream->Write(m_iBonusCombatMaxPercent);
-	stream->Write(m_iWarWearinessCombatPercent);
-	stream->Write(m_iWarWearinessCombatMaxPercent);
-	stream->Write(m_iStrongerEnemyCombatPercent);
-	stream->Write(m_iCombatGoldPerStrength);
-	stream->Write(m_bRiverAttack);
-	stream->Write(m_iFormerMasterCombatPercent);
-	stream->Write(m_bForcedLabor);
-	stream->Write(m_iRevengeCombatPercent);
-	stream->Write(m_iDefenseCombatPercent);
-	writePrereqOrTraits(stream, m_aiAttitudeCombatPercent);
-	stream->Write(m_iAttitudeCombatMaxPercent);
-	stream->Write(m_iAnarchyCombatPercent);
-	stream->Write(m_iGoldenAgeCombatPercent);
-	stream->Write(m_iConqueredCityAttack);
-	stream->Write(m_iConstructionWorkRate);
-	stream->Write((int)m_aszConstructionBuildTypes.size());
-	for (int iConstruction = 0; iConstruction < (int)m_aszConstructionBuildTypes.size(); iConstruction++)
-	{
-		stream->WriteString(m_aszConstructionBuildTypes[iConstruction]);
-	}
-	stream->Write(m_iTechGapPerTech);
-	stream->Write(m_iTechGapPerTechCost);
-	stream->Write(m_iTechGapMaxPercent);
-
-	stream->Write(m_iShipwreckRange);
-	stream->Write(m_iShipwreckHealthPercent);
-	writePrereqOrTraits(stream, m_aiShipwreckDeadlyTerrains);
+	writeTraitWorkshop(stream);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 {
-	// Python hooks (added by Trait Workshop)
-	pXML->GetChildXmlValByName(m_szPyOnCombatWin, "PyOnCombatWin");
-	pXML->GetChildXmlValByName(m_szPyOnCombatLoss, "PyOnCombatLoss");
-	pXML->GetChildXmlValByName(m_szPyOnBeginTurn, "PyOnBeginTurn");
-
 	CvString szTextVal;
 	if (!CvHotkeyInfo::read(pXML))
 	{
@@ -2857,300 +2196,6 @@ bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iUpgradeDiscount, "iUpgradeDiscount");
 	pXML->GetChildXmlValByName(&m_iExperiencePercent, "iExperiencePercent");
 	pXML->GetChildXmlValByName(&m_iKamikazePercent, "iKamikazePercent");
-	// Tags of the mod outside the nodes
-	pXML->GetChildXmlValByName(&m_bRivalTerritory, "bRivalTerritory");
-	pXML->GetChildXmlValByName(&m_bNoDamagePenalty, "bNoDamagePenalty");
-	pXML->GetChildXmlValByName(&m_bChooseGoody, "bChooseGoody");
-	pXML->GetChildXmlValByName(&m_bHiddenNationality, "bHiddenNationality");
-	pXML->GetChildXmlValByName(&m_bForcedLabor, "bForcedLabor");
-	// Construction (added by Trait Workshop): the builds are found in readConstructionBuilds(), after they are loaded
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Construction"))
-	{
-		readTypeList(pXML, "BuildTypes", m_aszConstructionBuildTypes);
-		pXML->GetChildXmlValByName(&m_iConstructionWorkRate, "iWorkRate");
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-	// BonusAffinities (added by Trait Workshop): resolved in readPass3(), after the bonuses are loaded
-	readTypeStringValueList(pXML, "BonusAffinities", "BonusAffinity", "BonusType", "iAffinity", m_aszBonusAffinityTypes, m_aiBonusAffinityValues);
-
-	// FeatureSpreads (added by Trait Workshop): the features are loaded before the promotions
-	m_aiFeatureSpreadFeature.clear();
-	m_aiFeatureSpreadChance.clear();
-	m_aiFeatureSpreadRange.clear();
-	m_aiFeatureSpreadNotOwnPlot.clear();
-	m_aiFeatureSpreadForce.clear();
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "FeatureSpreads"))
-	{
-		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "FeatureSpread"))
-		{
-			do
-			{
-				int iSpreadFeature;
-				int iSpreadChance = 0;
-				int iSpreadRange = 0;
-				bool bNotOwnPlot = false;
-				bool bForce = false;
-
-				pXML->GetChildXmlValByName(szTextVal, "FeatureType");
-				iSpreadFeature = pXML->FindInInfoClass(szTextVal);
-				pXML->GetChildXmlValByName(&iSpreadChance, "iSpreadChance");
-				pXML->GetChildXmlValByName(&iSpreadRange, "iSpreadRange");
-				pXML->GetChildXmlValByName(&bNotOwnPlot, "bNotOwnPlot");
-				pXML->GetChildXmlValByName(&bForce, "bForce");
-
-				if (iSpreadFeature > -1 && iSpreadChance > 0)
-				{
-					m_aiFeatureSpreadFeature.push_back(iSpreadFeature);
-					m_aiFeatureSpreadChance.push_back(iSpreadChance);
-					m_aiFeatureSpreadRange.push_back(std::max(0, iSpreadRange));
-					m_aiFeatureSpreadNotOwnPlot.push_back(bNotOwnPlot ? 1 : 0);
-					m_aiFeatureSpreadForce.push_back(bForce ? 1 : 0);
-				}
-			}
-			while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "FeatureSpread"));
-
-			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-		}
-
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-
-	// The nodes of the promotion tags (added by Trait Workshop). The defaults are set first, because a left out node reads nothing
-	m_iPromotionVictoryChance = 100;
-	m_iPromotionCombatApplyChance = 100;
-	m_iFreeXPCap = 100;
-	m_iEnslavedUnitClass = NO_UNITCLASS;
-	m_iBuildingCombatMaxPercent = -1;
-	m_aiAttitudeCombatPercent.clear();
-	m_iAttitudeCombatMaxPercent = -1;
-	m_aiEnslavementUnitClassType.clear();
-	m_aiEnslavementUnitClassEnslaved.clear();
-	m_aiBuildingCombatBuildingClass.clear();
-	m_aiBuildingCombatSpecialBuilding.clear();
-	m_aiBuildingCombatPercent.clear();
-	m_aiBuildingCombatStateReligion.clear();
-	m_aszBuildingCombatBuildingClassTypes.clear();
-	m_aszBuildingCombatSpecialBuildingTypes.clear();
-	m_aiImpassablePlotPassageTerrain.clear();
-	m_aiImpassablePlotPassageFeature.clear();
-	m_aiImpassablePlotPassageDamage.clear();
-	m_aiImpassablePlotPassageMoveCost.clear();
-	m_aiImpassablePlotPassageRemoveFeature.clear();
-
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Expire"))
-	{
-		pXML->GetChildXmlValByName(&m_iExpireChance, "iChance");
-		pXML->GetChildXmlValByName(&m_bRemovedByCombat, "bByCombat");
-		pXML->GetChildXmlValByName(&m_bRemovedWhenHealed, "bWhenHealed");
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-
-	// CombatPromotions: Victory and Apply name a promotion, so they are read in readPass2
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CombatPromotions"))
-	{
-		pXML->GetChildXmlValByName(&m_iPromotionVictoryChance, "iVictoryChance", 100);
-		pXML->GetChildXmlValByName(&m_iPromotionCombatApplyChance, "iApplyChance", 100);
-		pXML->GetChildXmlValByName(&m_iCombatPromotionStealChance, "iStealChance");
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "FreeXP"))
-	{
-		pXML->GetChildXmlValByName(&m_iFreeXPPerTurn, "iPerTurn");
-		pXML->GetChildXmlValByName(&m_iFreeXPCap, "iCap", 100);
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CombatSpoils"))
-	{
-		pXML->GetChildXmlValByName(&m_iGoldFromCombat, "iGold");
-		pXML->GetChildXmlValByName(&m_iCombatGoldStealPercent, "iGoldStealPercent");
-		pXML->GetChildXmlValByName(&m_iCombatGoldStealMax, "iGoldStealMax");
-		pXML->GetChildXmlValByName(&m_iCombatGoldPerStrength, "iGoldPerStrength");
-		pXML->GetChildXmlValByName(&m_iCombatCapturePercent, "iCapturePercent");
-		pXML->GetChildXmlValByName(&m_iCombatHealPercent, "iHealPercent");
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Enslavement"))
-	{
-		pXML->GetChildXmlValByName(&m_iEnslavementChance, "iChance");
-		pXML->GetChildXmlValByName(szTextVal, "EnslavedUnitClass");
-		m_iEnslavedUnitClass = pXML->FindInInfoClass(szTextVal);
-		// UnitClasses: <EnslavementUnitClass> with the loser's UnitClassType and the EnslavedUnitClass it becomes
-		// (NONE: not enslaved)
-		m_aiEnslavementUnitClassType.clear();
-		m_aiEnslavementUnitClassEnslaved.clear();
-		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "UnitClasses"))
-		{
-			if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "EnslavementUnitClass"))
-			{
-				do
-				{
-					pXML->GetChildXmlValByName(szTextVal, "UnitClassType");
-					int iLoserUnitClass = pXML->FindInInfoClass(szTextVal);
-					pXML->GetChildXmlValByName(szTextVal, "EnslavedUnitClass");
-					int iEnslavedUnitClass = pXML->FindInInfoClass(szTextVal);
-					if (iLoserUnitClass > -1)
-					{
-						m_aiEnslavementUnitClassType.push_back(iLoserUnitClass);
-						m_aiEnslavementUnitClassEnslaved.push_back(iEnslavedUnitClass);
-					}
-				}
-				while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "EnslavementUnitClass"));
-
-				gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-			}
-
-			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-		}
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-
-	// ConditionalCombat: combat percents under conditions. The terrains and features are loaded before the promotions; the
-	// bonuses, building classes and special buildings are resolved in readPass3()
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "ConditionalCombat"))
-	{
-		pXML->GetChildXmlValByName(&m_iCombatPercentInBorders, "iInBorders");
-		pXML->GetChildXmlValByName(&m_iCombatPercentOverseas, "iOverseas");
-		pXML->GetChildXmlValByName(&m_iOtherReligionCombatPercent, "iOtherReligion");
-		pXML->GetChildXmlValByName(&m_iGoldenAgeAdvantageCombatPercent, "iGoldenAgeAdvantage");
-		pXML->GetChildXmlValByName(&m_iStateReligionCityAttack, "iStateReligionCityAttack");
-		pXML->GetChildXmlValByName(&m_iConqueredCityAttack, "iConqueredCityAttack");
-		pXML->GetChildXmlValByName(&m_iStrongerEnemyCombatPercent, "iStrongerEnemy");
-		pXML->GetChildXmlValByName(&m_iFormerMasterCombatPercent, "iFormerMaster");
-		pXML->GetChildXmlValByName(&m_iRevengeCombatPercent, "iRevenge");
-		pXML->GetChildXmlValByName(&m_iDefenseCombatPercent, "iDefense");
-		pXML->GetChildXmlValByName(&m_iAnarchyCombatPercent, "iAnarchy");
-		pXML->GetChildXmlValByName(&m_iGoldenAgeCombatPercent, "iGoldenAge");
-		// AttitudeCombatPercents: any number of AttitudeCombatPercent (AttitudeType, iCombatPercent), then iMaxPercent (-1 when
-		// left out). The attitudes are loaded before the promotions
-		readTypeValueList(pXML, "AttitudeCombatPercents", "AttitudeCombatPercent", "AttitudeType", "iCombatPercent", NUM_ATTITUDE_TYPES, m_aiAttitudeCombatPercent);
-		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "AttitudeCombatPercents"))
-		{
-			pXML->GetChildXmlValByName(&m_iAttitudeCombatMaxPercent, "iMaxPercent", -1);
-			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-		}
-		// Encirclement: iSidePercent, iRearPercent, iMaxUnitsPerPlot
-		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Encirclement"))
-		{
-			pXML->GetChildXmlValByName(&m_iEncirclementSidePercent, "iSidePercent");
-			pXML->GetChildXmlValByName(&m_iEncirclementRearPercent, "iRearPercent");
-			pXML->GetChildXmlValByName(&m_iEncirclementMaxUnitsPerPlot, "iMaxUnitsPerPlot", -1);
-			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-		}
-			// TechGap: iPerTech, iPerTechCost, iMax
-			if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "TechGap"))
-			{
-				pXML->GetChildXmlValByName(&m_iTechGapPerTech, "iPerTech");
-				pXML->GetChildXmlValByName(&m_iTechGapPerTechCost, "iPerTechCost");
-				pXML->GetChildXmlValByName(&m_iTechGapMaxPercent, "iMax");
-				gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-			}
-		readTypeValueList(pXML, "AttackFromTerrains", "AttackFromTerrain", "TerrainType", "iAttackFromTerrain", GC.getNumTerrainInfos(), m_aiAttackFromTerrainPercent);
-		readTypeValueList(pXML, "AttackFromFeatures", "AttackFromFeature", "FeatureType", "iAttackFromFeature", GC.getNumFeatureInfos(), m_aiAttackFromFeaturePercent);
-		// BuildingCombatPercents
-		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "BuildingCombatPercents"))
-		{
-			if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "BuildingCombatPercent"))
-			{
-				do
-				{
-					CvString szBuildingClass = "";
-					CvString szSpecialBuilding = "";
-					int iBuildingCombatPercent = 0;
-					bool bStateReligion = false;
-
-					pXML->GetChildXmlValByName(szBuildingClass, "BuildingClassType");
-					pXML->GetChildXmlValByName(szSpecialBuilding, "SpecialBuildingType");
-					pXML->GetChildXmlValByName(&iBuildingCombatPercent, "iCombatPercent");
-					pXML->GetChildXmlValByName(&bStateReligion, "bStateReligion");
-
-					if (iBuildingCombatPercent != 0 && (!szBuildingClass.empty() || !szSpecialBuilding.empty()))
-					{
-						m_aszBuildingCombatBuildingClassTypes.push_back(szBuildingClass);
-						m_aszBuildingCombatSpecialBuildingTypes.push_back(szSpecialBuilding);
-						m_aiBuildingCombatPercent.push_back(iBuildingCombatPercent);
-						m_aiBuildingCombatStateReligion.push_back(bStateReligion ? 1 : 0);
-					}
-				}
-				while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "BuildingCombatPercent"));
-
-				gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-			}
-
-			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-		}
-		pXML->GetChildXmlValByName(&m_iBuildingCombatMaxPercent, "iBuildingCombatMaxPercent", -1);
-		readTypeStringValueList(pXML, "BonusCombatPercents", "BonusCombatPercent", "BonusType", "iCombatPercent", m_aszBonusCombatTypes, m_aiBonusCombatValues);
-		pXML->GetChildXmlValByName(&m_iBonusCombatMaxPercent, "iBonusCombatMaxPercent");
-		pXML->GetChildXmlValByName(&m_iWarWearinessCombatPercent, "iWarWeariness");
-		pXML->GetChildXmlValByName(&m_iWarWearinessCombatMaxPercent, "iWarWearinessMax");
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-
-	// Movement. ImpassablePlotPassages: terrains and features are loaded before promotions
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Movement"))
-	{
-		pXML->GetChildXmlValByName(&m_bRiverNavigation, "bRiverNavigation");
-		pXML->GetChildXmlValByName(&m_bFreeEmbark, "bFreeEmbark");
-		pXML->GetChildXmlValByName(&m_iRiverCrossingDamagePercent, "iRiverCrossingDamagePercent");
-		pXML->GetChildXmlValByName(&m_bRiverAttack, "bRiverAttack");
-		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "ImpassablePlotPassages"))
-		{
-			if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "ImpassablePlotPassage"))
-			{
-				do
-				{
-					int iTerrain;
-					int iFeature;
-					int iDamage;
-					int iMoveCost = 0;
-					bool bRemoveFeature = false;
-
-					pXML->GetChildXmlValByName(szTextVal, "TerrainType");
-					iTerrain = pXML->FindInInfoClass(szTextVal);
-					pXML->GetChildXmlValByName(szTextVal, "FeatureType");
-					iFeature = pXML->FindInInfoClass(szTextVal);
-					pXML->GetChildXmlValByName(&iDamage, "iDamagePercent");
-					pXML->GetChildXmlValByName(&iMoveCost, "iExtraMoveCost");
-					pXML->GetChildXmlValByName(&bRemoveFeature, "bRemoveFeature");
-
-					if (iTerrain > -1 || iFeature > -1)
-					{
-						m_aiImpassablePlotPassageTerrain.push_back(iTerrain);
-						m_aiImpassablePlotPassageFeature.push_back(iFeature);
-						m_aiImpassablePlotPassageDamage.push_back(std::max(0, iDamage));
-						m_aiImpassablePlotPassageMoveCost.push_back(std::max(0, iMoveCost));
-						m_aiImpassablePlotPassageRemoveFeature.push_back(bRemoveFeature ? 1 : 0);
-					}
-				}
-				while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "ImpassablePlotPassage"));
-
-				gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-			}
-
-			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-		}
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Pillage"))
-	{
-		pXML->GetChildXmlValByName(&m_bPillageNoMoveCost, "bNoMoveCost");
-		pXML->GetChildXmlValByName(&m_iPillageHealPercent, "iHealPercent");
-		pXML->GetChildXmlValByName(&m_iPillageExperience, "iExperience");
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-
-	// Shipwreck (added by Trait Workshop). Terrains are loaded before promotions
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Shipwreck"))
-	{
-		pXML->GetChildXmlValByName(&m_iShipwreckRange, "iRange");
-		pXML->GetChildXmlValByName(&m_iShipwreckHealthPercent, "iHealthPercent");
-		readTypeList(pXML, "DeadlyTerrains", m_aiShipwreckDeadlyTerrains);
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
 
 	pXML->SetVariableListTagPair(&m_piTerrainAttackPercent, "TerrainAttacks", sizeof(GC.getTerrainInfo((TerrainTypes)0)), GC.getNumTerrainInfos());
 	pXML->SetVariableListTagPair(&m_piTerrainDefensePercent, "TerrainDefenses", sizeof(GC.getTerrainInfo((TerrainTypes)0)), GC.getNumTerrainInfos());
@@ -3162,6 +2207,8 @@ bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 	pXML->SetVariableListTagPair(&m_pbTerrainDoubleMove, "TerrainDoubleMoves", sizeof(GC.getTerrainInfo((TerrainTypes)0)), GC.getNumTerrainInfos());
 	pXML->SetVariableListTagPair(&m_pbFeatureDoubleMove, "FeatureDoubleMoves", sizeof(GC.getFeatureInfo((FeatureTypes)0)), GC.getNumFeatureInfos());
 	pXML->SetVariableListTagPair(&m_pbUnitCombat, "UnitCombats", sizeof(GC.getUnitCombatInfo((UnitCombatTypes)0)), GC.getNumUnitCombatInfos());
+
+	readTraitWorkshop(pXML);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 
 	return true;
 }
@@ -3177,20 +2224,7 @@ bool CvPromotionInfo::readPass2(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(szTextVal, "PromotionPrereqOr2");
 	m_iPrereqOrPromotion2 = GC.getInfoTypeForString(szTextVal);
 
-	// CombatPromotions (added by Trait Workshop)
-	m_iPromotionVictory = NO_PROMOTION;
-	m_iPromotionCombatApply = NO_PROMOTION;
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CombatPromotions"))
-	{
-		szTextVal = "";
-		pXML->GetChildXmlValByName(szTextVal, "Victory");
-		m_iPromotionVictory = pXML->FindInInfoClass(szTextVal);
-
-		szTextVal = "";
-		pXML->GetChildXmlValByName(szTextVal, "Apply");
-		m_iPromotionCombatApply = pXML->FindInInfoClass(szTextVal);
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
+	readPass2TraitWorkshop(pXML);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 
 	return true;
 }
@@ -4039,12 +3073,6 @@ m_iPrereqCorporation(NO_CORPORATION),
 m_iPrereqBuilding(NO_BUILDING),
 m_iPrereqAndTech(NO_TECH),
 m_iPrereqAndBonus(NO_BONUS),
-m_iPrereqPopulation(0),
-m_iStationedAttitudeChange(0),
-m_iUpgradeDiscount(0),
-m_iGreatWorkOccupationTurns(0),
-m_iCostGrowthPercent(0),
-m_iPrereqCultureLevel(NO_CULTURELEVEL),
 m_iGroupSize(0),
 m_iGroupDefinitions(0),
 m_iUnitMeleeWaveSize(0),
@@ -4132,6 +3160,7 @@ m_paszLateArtDefineTags(NULL),
 m_paszMiddleArtDefineTags(NULL),
 m_paszUnitNames(NULL)
 {
+	initTraitWorkshop();	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 //------------------------------------------------------------------------------------------------------
@@ -5452,89 +4481,16 @@ void CvUnitInfo::read(FDataStreamBase* stream)
 
 	stream->ReadString(m_szFormationType);
 
-	// uiFlag 0: cache written before PrereqOrTraits existed
-	if (uiFlag > 0)
-	{
-		readPrereqOrTraits(stream, m_aiPrereqOrTraits);
-	}
-	else
-	{
-		m_aiPrereqOrTraits.clear();
-	}
-
-	// uiFlag < 2: cache written before the city prerequisites existed
-	m_iPrereqPopulation = 0;
-	m_iPrereqCultureLevel = NO_CULTURELEVEL;
-	m_aiPrereqOrTerrains.clear();
-	m_aiPrereqOrFeatures.clear();
-	m_aiPrereqRawVicinityBonuses.clear();
-	m_aiPrereqVicinityBonuses.clear();
-	m_aiPrereqOrImprovements.clear();
-	if (uiFlag > 1)
-	{
-		stream->Read(&m_iPrereqPopulation);
-		stream->Read(&m_iPrereqCultureLevel);
-		readPrereqOrTraits(stream, m_aiPrereqOrTerrains);
-		readPrereqOrTraits(stream, m_aiPrereqOrFeatures);
-		readPrereqOrTraits(stream, m_aiPrereqRawVicinityBonuses);
-		readPrereqOrTraits(stream, m_aiPrereqVicinityBonuses);
-		readPrereqOrTraits(stream, m_aiPrereqOrImprovements);
-	}
-
-	// uiFlag < 3: cache written before BonusAffinities existed
-	m_aiBonusAffinity.clear();
-	if (uiFlag > 2)
-	{
-		readPrereqOrTraits(stream, m_aiBonusAffinity);
-	}
-
 	updateArtDefineButton();
 
-	// uiFlag < 4: cache written before the Python hooks existed (added by Trait Workshop)
-	m_szPyOnCreated = "";
-	m_szPyOnDeath = "";
-	if (uiFlag > 3)
-	{
-		stream->ReadString(m_szPyOnCreated);
-		stream->ReadString(m_szPyOnDeath);
-	}
-
-	// uiFlag < 5: cache written before iStationedAttitudeChange existed (added by Trait Workshop)
-	m_iStationedAttitudeChange = 0;
-	if (uiFlag > 4)
-	{
-		stream->Read(&m_iStationedAttitudeChange);
-	}
-
-	// uiFlag < 6: cache written before iUpgradeDiscount existed (added by Trait Workshop)
-	m_iUpgradeDiscount = 0;
-	if (uiFlag > 5)
-	{
-		stream->Read(&m_iUpgradeDiscount);
-	}
-
-	// uiFlag < 7: cache written before iGreatWorkOccupationTurns existed (added by Trait Workshop)
-	m_iGreatWorkOccupationTurns = 0;
-	if (uiFlag > 6)
-	{
-		stream->Read(&m_iGreatWorkOccupationTurns);
-	}
-
-	// uiFlag < 8: cache written before iCostGrowthPercent existed (added by Trait Workshop)
-	m_iCostGrowthPercent = 0;
-	m_aiCostGrowthUnitClasses.clear();
-	if (uiFlag > 7)
-	{
-		stream->Read(&m_iCostGrowthPercent);
-		readPrereqOrTraits(stream, m_aiCostGrowthUnitClasses);
-	}
+	readTraitWorkshop(stream, uiFlag);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 void CvUnitInfo::write(FDataStreamBase* stream)
 {
 	CvHotkeyInfo::write(stream);
 
-	uint uiFlag=8;	// 8: iCostGrowthPercent and CostGrowthUnitClasses, 1: PrereqOrTraits, 2: city prerequisites, 3: BonusAffinities, 4: Python hooks, 5: iStationedAttitudeChange, 6: iUpgradeDiscount, 7: iGreatWorkOccupationTurns (added by Trait Workshop)
+	uint uiFlag=SAVE_FLAG_TRAIT_WORKSHOP_BLOCK;	// changed by Trait Workshop (BtS: 0)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iAIWeight);
@@ -5705,22 +4661,7 @@ void CvUnitInfo::write(FDataStreamBase* stream)
 
 	stream->WriteString(m_szFormationType);
 
-	writePrereqOrTraits(stream, m_aiPrereqOrTraits);
-	stream->Write(m_iPrereqPopulation);
-	stream->Write(m_iPrereqCultureLevel);
-	writePrereqOrTraits(stream, m_aiPrereqOrTerrains);
-	writePrereqOrTraits(stream, m_aiPrereqOrFeatures);
-	writePrereqOrTraits(stream, m_aiPrereqRawVicinityBonuses);
-	writePrereqOrTraits(stream, m_aiPrereqVicinityBonuses);
-	writePrereqOrTraits(stream, m_aiPrereqOrImprovements);
-	writePrereqOrTraits(stream, m_aiBonusAffinity);
-	stream->WriteString(m_szPyOnCreated);
-	stream->WriteString(m_szPyOnDeath);
-	stream->Write(m_iStationedAttitudeChange);
-	stream->Write(m_iUpgradeDiscount);
-	stream->Write(m_iGreatWorkOccupationTurns);
-	stream->Write(m_iCostGrowthPercent);
-	writePrereqOrTraits(stream, m_aiCostGrowthUnitClasses);
+	writeTraitWorkshop(stream);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 //
@@ -5728,15 +4669,6 @@ void CvUnitInfo::write(FDataStreamBase* stream)
 //
 bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 {
-	// Python hooks (added by Trait Workshop)
-	pXML->GetChildXmlValByName(m_szPyOnCreated, "PyOnCreated");
-	pXML->GetChildXmlValByName(m_szPyOnDeath, "PyOnDeath");
-	pXML->GetChildXmlValByName(&m_iStationedAttitudeChange, "iStationedAttitudeChange");
-	pXML->GetChildXmlValByName(&m_iUpgradeDiscount, "iUpgradeDiscount");
-	pXML->GetChildXmlValByName(&m_iGreatWorkOccupationTurns, "iGreatWorkOccupationTurns");
-	pXML->GetChildXmlValByName(&m_iCostGrowthPercent, "iCostGrowthPercent");
-	readTypeList(pXML, "CostGrowthUnitClasses", m_aiCostGrowthUnitClasses);
-
 	CvString szTextVal;
 	if (!CvHotkeyInfo::read(pXML))
 	{
@@ -5833,22 +4765,6 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 	pXML->SetVariableListTagPair(&m_pbNotUnitAIType, "NotUnitAIs", sizeof(GC.getUnitAIInfo((UnitAITypes)0)), NUM_UNITAI_TYPES);
 
 	pXML->SetVariableListTagPair(&m_pbBuilds, "Builds", sizeof(GC.getBuildInfo((BuildTypes)0)), GC.getNumBuildInfos());
-
-	// ReplacedBuild and UnitsFromBuild of the builds (added by Trait Workshop): a unit that can do that build can also do this one.
-	// A build can only name an earlier one, so going up also follows chains.
-	{
-		int iBuild;
-
-		for (iBuild = 0; iBuild < GC.getNumBuildInfos(); iBuild++)
-		{
-			CvBuildInfo& kBuild = GC.getBuildInfo((BuildTypes)iBuild);
-
-			if ((kBuild.getReplacedBuild() != NO_BUILD && m_pbBuilds[kBuild.getReplacedBuild()]) || (kBuild.getUnitsFromBuild() != NO_BUILD && m_pbBuilds[kBuild.getUnitsFromBuild()]))
-			{
-				m_pbBuilds[iBuild] = true;
-			}
-		}
-	}
 
 	pXML->SetVariableListTagPair(&m_piReligionSpreads, "ReligionSpreads", sizeof(GC.getReligionInfo((ReligionTypes)0)), GC.getNumReligionInfos());
 	pXML->SetVariableListTagPair(&m_piCorporationSpreads, "CorporationSpreads", sizeof(GC.getCorporationInfo((CorporationTypes)0)), GC.getNumCorporationInfos());
@@ -5958,26 +4874,6 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
-
-	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
-
-	// CityPrereqs (added by Trait Workshop; the same node as the buildings). The terrains, features, bonuses, improvements and
-	// culture levels are loaded before the units
-	m_iPrereqCultureLevel = NO_CULTURELEVEL;
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CityPrereqs"))
-	{
-		pXML->GetChildXmlValByName(&m_iPrereqPopulation, "iPopulation");
-		pXML->GetChildXmlValByName(szTextVal, "CultureLevel");
-		m_iPrereqCultureLevel = pXML->FindInInfoClass(szTextVal);
-		readTypeList(pXML, "OrTerrains", m_aiPrereqOrTerrains);
-		readTypeList(pXML, "OrFeatures", m_aiPrereqOrFeatures);
-		readTypeList(pXML, "RawVicinityBonuses", m_aiPrereqRawVicinityBonuses);
-		readTypeList(pXML, "VicinityBonuses", m_aiPrereqVicinityBonuses);
-		readTypeList(pXML, "OrImprovements", m_aiPrereqOrImprovements);
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-	// BonusAffinities (added by Trait Workshop): the bonuses are loaded before the units
-	readTypeValueList(pXML, "BonusAffinities", "BonusAffinity", "BonusType", "iAffinity", GC.getNumBonusInfos(), m_aiBonusAffinity);
 
 	pXML->SetVariableListTagPair(&m_piProductionTraits, "ProductionTraits", sizeof(GC.getTraitInfo((TraitTypes)0)), GC.getNumTraitInfos());
 
@@ -6108,6 +5004,8 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iLeaderExperience, "iLeaderExperience");
 
 	updateArtDefineButton();
+
+	readTraitWorkshop(pXML);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 
 	return true;
 }
@@ -6443,20 +5341,7 @@ m_piCapitalYieldModifier(NULL),
 m_piTradeYieldModifier(NULL),
 m_piCommerceModifier(NULL),
 m_piCapitalCommerceModifier(NULL),
-m_iReplacedCivic(NO_CIVIC),
-m_bNoForcedCivics(false),
-m_bClosedBorders(false),
-m_bHiddenTerritory(false),
-m_piAngryYieldChange(NULL),
-m_piAngryCommerceChange(NULL),
-m_piUnhealthyYieldChange(NULL),
-m_piUnhealthyCommerceChange(NULL),
 m_piSpecialistExtraCommerce(NULL),
-m_piUnitCombatFreeExperience(NULL),
-m_piUnitCombatProductionModifier(NULL),
-m_piUnitCombatUpgradeDiscount(NULL),
-m_pabUpgradeAnywhereUnitCombat(NULL),
-m_pabUpgradeAnywhereExcludeEnemy(NULL),
 m_paiBuildingHappinessChanges(NULL),
 m_paiBuildingHealthChanges(NULL),
 m_paiFeatureHappinessChanges(NULL),
@@ -6465,6 +5350,7 @@ m_pabSpecialBuildingNotRequired(NULL),
 m_pabSpecialistValid(NULL),
 m_ppiImprovementYieldChanges(NULL)
 {
+	initTraitWorkshop();	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 //------------------------------------------------------------------------------------------------------
@@ -6483,16 +5369,7 @@ CvCivicInfo::~CvCivicInfo()
 	SAFE_DELETE_ARRAY(m_piTradeYieldModifier);
 	SAFE_DELETE_ARRAY(m_piCommerceModifier);
 	SAFE_DELETE_ARRAY(m_piCapitalCommerceModifier);
-	SAFE_DELETE_ARRAY(m_piAngryYieldChange);
-	SAFE_DELETE_ARRAY(m_piAngryCommerceChange);
-	SAFE_DELETE_ARRAY(m_piUnhealthyYieldChange);
-	SAFE_DELETE_ARRAY(m_piUnhealthyCommerceChange);
 	SAFE_DELETE_ARRAY(m_piSpecialistExtraCommerce);
-	SAFE_DELETE_ARRAY(m_piUnitCombatFreeExperience);
-	SAFE_DELETE_ARRAY(m_piUnitCombatProductionModifier);
-	SAFE_DELETE_ARRAY(m_piUnitCombatUpgradeDiscount);
-	SAFE_DELETE_ARRAY(m_pabUpgradeAnywhereUnitCombat);
-	SAFE_DELETE_ARRAY(m_pabUpgradeAnywhereExcludeEnemy);
 	SAFE_DELETE_ARRAY(m_paiBuildingHappinessChanges);
 	SAFE_DELETE_ARRAY(m_paiBuildingHealthChanges);
 	SAFE_DELETE_ARRAY(m_paiFeatureHappinessChanges);
@@ -6507,6 +5384,7 @@ CvCivicInfo::~CvCivicInfo()
 		}
 		SAFE_DELETE_ARRAY(m_ppiImprovementYieldChanges);
 	}
+	uninitTraitWorkshop();	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 int CvCivicInfo::getCivicOptionType() const										
@@ -6985,133 +5863,14 @@ void CvCivicInfo::read(FDataStreamBase* stream)
 
 	stream->ReadString(m_szWeLoveTheKingKey);
 
-	// uiFlag 0: cache written before UnitCombatFreeExperiences / UnitCombatProductionModifiers existed
-	SAFE_DELETE_ARRAY(m_piUnitCombatFreeExperience);
-	m_piUnitCombatFreeExperience = new int[GC.getNumUnitCombatInfos()];
-	SAFE_DELETE_ARRAY(m_piUnitCombatProductionModifier);
-	m_piUnitCombatProductionModifier = new int[GC.getNumUnitCombatInfos()];
-	if (uiFlag > 0)
-	{
-		stream->Read(GC.getNumUnitCombatInfos(), m_piUnitCombatFreeExperience);
-		stream->Read(GC.getNumUnitCombatInfos(), m_piUnitCombatProductionModifier);
-	}
-	else
-	{
-		for (i = 0; i < GC.getNumUnitCombatInfos(); i++)
-		{
-			m_piUnitCombatFreeExperience[i] = 0;
-			m_piUnitCombatProductionModifier[i] = 0;
-		}
-	}
-
-	// uiFlag < 2: cache written before UnitCombatUpgradeDiscounts existed
-	SAFE_DELETE_ARRAY(m_piUnitCombatUpgradeDiscount);
-	m_piUnitCombatUpgradeDiscount = new int[GC.getNumUnitCombatInfos()];
-	if (uiFlag > 1)
-	{
-		stream->Read(GC.getNumUnitCombatInfos(), m_piUnitCombatUpgradeDiscount);
-	}
-	else
-	{
-		for (i = 0; i < GC.getNumUnitCombatInfos(); i++)
-		{
-			m_piUnitCombatUpgradeDiscount[i] = 0;
-		}
-	}
-
-	// uiFlag < 3: cache written before UpgradeAnywhereUnitCombats existed
-	SAFE_DELETE_ARRAY(m_pabUpgradeAnywhereUnitCombat);
-	m_pabUpgradeAnywhereUnitCombat = new bool[GC.getNumUnitCombatInfos()];
-	SAFE_DELETE_ARRAY(m_pabUpgradeAnywhereExcludeEnemy);
-	m_pabUpgradeAnywhereExcludeEnemy = new bool[GC.getNumUnitCombatInfos()];
-	if (uiFlag > 2)
-	{
-		stream->Read(GC.getNumUnitCombatInfos(), m_pabUpgradeAnywhereUnitCombat);
-		stream->Read(GC.getNumUnitCombatInfos(), m_pabUpgradeAnywhereExcludeEnemy);
-	}
-	else
-	{
-		for (i = 0; i < GC.getNumUnitCombatInfos(); i++)
-		{
-			m_pabUpgradeAnywhereUnitCombat[i] = false;
-			m_pabUpgradeAnywhereExcludeEnemy[i] = false;
-		}
-	}
-
-	// uiFlag < 4: cache written before PrereqOrTraits existed
-	if (uiFlag > 3)
-	{
-		readPrereqOrTraits(stream, m_aiPrereqOrTraits);
-	}
-	else
-	{
-		m_aiPrereqOrTraits.clear();
-	}
-
-	// uiFlag < 5: cache written before FreeTraits existed
-	if (uiFlag > 4)
-	{
-		readPrereqOrTraits(stream, m_aiFreeTraits);
-	}
-	else
-	{
-		m_aiFreeTraits.clear();
-	}
-
-	// uiFlag < 6: cache written before the changes per angry citizen and per unhealthiness existed
-	readOptionalArray(stream, &m_piAngryYieldChange, NUM_YIELD_TYPES, uiFlag > 5);
-	readOptionalArray(stream, &m_piAngryCommerceChange, NUM_COMMERCE_TYPES, uiFlag > 5);
-	readOptionalArray(stream, &m_piUnhealthyYieldChange, NUM_YIELD_TYPES, uiFlag > 5);
-	readOptionalArray(stream, &m_piUnhealthyCommerceChange, NUM_COMMERCE_TYPES, uiFlag > 5);
-
-	// uiFlag < 7: cache written before ReplacedCivic existed
-	m_iReplacedCivic = NO_CIVIC;
-	if (uiFlag > 6)
-	{
-		stream->Read(&m_iReplacedCivic);
-	}
-
-	// uiFlag < 8: cache written before the Python hooks existed (added by Trait Workshop)
-	m_szPyOnAdopt = "";
-	m_szPyOnRevoke = "";
-	if (uiFlag > 7)
-	{
-		stream->ReadString(m_szPyOnAdopt);
-		stream->ReadString(m_szPyOnRevoke);
-	}
-
-	// uiFlag < 9: cache written before bNoForcedCivics existed (added by Trait Workshop)
-	m_bNoForcedCivics = false;
-	if (uiFlag > 8)
-	{
-		stream->Read(&m_bNoForcedCivics);
-	}
-
-	// uiFlag < 10: cache written before bClosedBorders and bHiddenTerritory existed (added by Trait Workshop)
-	m_bClosedBorders = false;
-	m_bHiddenTerritory = false;
-	if (uiFlag > 9)
-	{
-		stream->Read(&m_bClosedBorders);
-		stream->Read(&m_bHiddenTerritory);
-	}
-
-	// uiFlag < 11: cache written before DisableTraits existed (added by Trait Workshop)
-	if (uiFlag > 10)
-	{
-		readPrereqOrTraits(stream, m_aiDisableTraits);
-	}
-	else
-	{
-		m_aiDisableTraits.clear();
-	}
+	readTraitWorkshop(stream, uiFlag);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 void CvCivicInfo::write(FDataStreamBase* stream)
 {
 	CvInfoBase::write(stream);
 
-	uint uiFlag=11;	// 5: FreeTraits, 6: changes per angry citizen and per unhealthiness, 7: ReplacedCivic, 8: Python hooks, 9: bNoForcedCivics, 10: bClosedBorders and bHiddenTerritory, 11: DisableTraits (added by Trait Workshop)
+	uint uiFlag=SAVE_FLAG_TRAIT_WORKSHOP_BLOCK;	// changed by Trait Workshop (BtS: 0)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iCivicOptionType);
@@ -7182,35 +5941,12 @@ void CvCivicInfo::write(FDataStreamBase* stream)
 	}
 
 	stream->WriteString(m_szWeLoveTheKingKey);
-	stream->Write(GC.getNumUnitCombatInfos(), m_piUnitCombatFreeExperience);
-	stream->Write(GC.getNumUnitCombatInfos(), m_piUnitCombatProductionModifier);
-	stream->Write(GC.getNumUnitCombatInfos(), m_piUnitCombatUpgradeDiscount);
-	stream->Write(GC.getNumUnitCombatInfos(), m_pabUpgradeAnywhereUnitCombat);
-	stream->Write(GC.getNumUnitCombatInfos(), m_pabUpgradeAnywhereExcludeEnemy);
-	writePrereqOrTraits(stream, m_aiPrereqOrTraits);
-	writePrereqOrTraits(stream, m_aiFreeTraits);
-	stream->Write(NUM_YIELD_TYPES, m_piAngryYieldChange);
-	stream->Write(NUM_COMMERCE_TYPES, m_piAngryCommerceChange);
-	stream->Write(NUM_YIELD_TYPES, m_piUnhealthyYieldChange);
-	stream->Write(NUM_COMMERCE_TYPES, m_piUnhealthyCommerceChange);
-	stream->Write(m_iReplacedCivic);
-	stream->WriteString(m_szPyOnAdopt);
-	stream->WriteString(m_szPyOnRevoke);
-	stream->Write(m_bNoForcedCivics);
-	stream->Write(m_bClosedBorders);
-	stream->Write(m_bHiddenTerritory);
-	writePrereqOrTraits(stream, m_aiDisableTraits);
+
+	writeTraitWorkshop(stream);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 {
-	// Python hooks (added by Trait Workshop)
-	pXML->GetChildXmlValByName(m_szPyOnAdopt, "PyOnAdopt");
-	pXML->GetChildXmlValByName(m_szPyOnRevoke, "PyOnRevoke");
-	pXML->GetChildXmlValByName(&m_bNoForcedCivics, "bNoForcedCivics");
-	pXML->GetChildXmlValByName(&m_bClosedBorders, "bClosedBorders");
-	pXML->GetChildXmlValByName(&m_bHiddenTerritory, "bHiddenTerritory");
-
 	CvString szTextVal;
 	if (!CvInfoBase::read(pXML))
 	{
@@ -7333,14 +6069,6 @@ bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 		pXML->InitList(&m_piSpecialistExtraCommerce, NUM_COMMERCE_TYPES);
 	}
 
-	pXML->SetVariableListTagPair(&m_piUnitCombatFreeExperience, "UnitCombatFreeExperiences", sizeof(GC.getUnitCombatInfo((UnitCombatTypes)0)), GC.getNumUnitCombatInfos());
-	pXML->SetVariableListTagPair(&m_piUnitCombatProductionModifier, "UnitCombatProductionModifiers", sizeof(GC.getUnitCombatInfo((UnitCombatTypes)0)), GC.getNumUnitCombatInfos());
-	pXML->SetVariableListTagPair(&m_piUnitCombatUpgradeDiscount, "UnitCombatUpgradeDiscounts", sizeof(GC.getUnitCombatInfo((UnitCombatTypes)0)), GC.getNumUnitCombatInfos());
-	readUpgradeAnywhereUnitCombats(pXML, &m_pabUpgradeAnywhereUnitCombat, &m_pabUpgradeAnywhereExcludeEnemy);
-	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
-	readTypeList(pXML, "DisableTraits", m_aiDisableTraits);
-	readTypeList(pXML,"FreeTraits", m_aiFreeTraits);
-
 	pXML->SetVariableListTagPair(&m_pabHurry, "Hurrys", sizeof(GC.getHurryInfo((HurryTypes)0)), GC.getNumHurryInfos());
 	pXML->SetVariableListTagPair(&m_pabSpecialBuildingNotRequired, "SpecialBuildingNotRequireds", sizeof(GC.getSpecialBuildingInfo((SpecialBuildingTypes)0)), GC.getNumSpecialBuildingInfos());
 	pXML->SetVariableListTagPair(&m_pabSpecialistValid, "SpecialistValids", sizeof(GC.getSpecialistInfo((SpecialistTypes)0)), GC.getNumSpecialistInfos());
@@ -7397,23 +6125,10 @@ bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 
-	readYieldChanges(pXML, "AngryYieldChanges", &m_piAngryYieldChange);
-	readCommerceChanges(pXML, "AngryCommerceChanges", &m_piAngryCommerceChange);
-	readYieldChanges(pXML, "UnhealthyYieldChanges", &m_piUnhealthyYieldChange);
-	readCommerceChanges(pXML, "UnhealthyCommerceChanges", &m_piUnhealthyCommerceChange);
-	// ReplacedCivic (added by Trait Workshop): an earlier civic of the same civic option
-	pXML->GetChildXmlValByName(szTextVal, "ReplacedCivic");
-	m_iReplacedCivic = pXML->FindInInfoClass(szTextVal);
-	if (m_iReplacedCivic != NO_CIVIC && GC.getCivicInfo((CivicTypes)m_iReplacedCivic).getCivicOptionType() != getCivicOptionType())
-	{
-		char szMessage[1024];
-		sprintf(szMessage, "ReplacedCivic of %s in CIV4CivicInfos.xml is of another civic option", getType());
-		gDLL->MessageBox(szMessage, "XML Error");
-		m_iReplacedCivic = NO_CIVIC;
-	}
-
 	pXML->GetChildXmlValByName(szTextVal, "WeLoveTheKing");
 	setWeLoveTheKingKey(szTextVal);
+
+	readTraitWorkshop(pXML);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 
 	return true;
 }
@@ -7698,16 +6413,6 @@ bool CvUnitClassInfo::readPass3()
 //------------------------------------------------------------------------------------------------------
 CvBuildingInfo::CvBuildingInfo() :
 m_iBuildingClassType(NO_BUILDINGCLASS),
-m_iPrereqPopulation(0),
-m_iPrereqCultureLevel(NO_CULTURELEVEL),
-m_iHappinessPercentPerPopulation(0),
-m_iHealthPercentPerPopulation(0),
-m_iPlotRadius(0),
-m_iPlotRadiusCultureLevel(NO_CULTURELEVEL),
-m_iNewCityCultureLevel(NO_CULTURELEVEL),
-m_iNewCityPopulation(0),
-m_iOccupationTimeModifier(0),
-m_bNewCityStateReligion(false),
 m_iVictoryPrereq(NO_VICTORY),
 m_iFreeStartEra(NO_ERA),
 m_iMaxStartEra(NO_ERA),
@@ -7740,7 +6445,6 @@ m_iAnarchyModifier(0),
 m_iGoldenAgeModifier(0),							
 m_iGlobalHurryModifier(0),						
 m_iFreeExperience(0),
-m_iBaseFreeUnits(0),	// added by Trait Workshop
 m_iGlobalFreeExperience(0),						
 m_iFoodKept(0),
 m_iAirlift(0),
@@ -7824,10 +6528,6 @@ m_piProductionTraits(NULL),
 m_piHappinessTraits(NULL),
 m_piSeaPlotYieldChange(NULL),
 m_piRiverPlotYieldChange(NULL),
-m_piWorldWonderYieldChange(NULL),
-m_piWorldWonderCommerceChange(NULL),
-m_piGlobalWorldWonderYieldChange(NULL),
-m_piGlobalWorldWonderCommerceChange(NULL),
 m_piGlobalSeaPlotYieldChange(NULL),
 m_piYieldChange(NULL),
 m_piYieldModifier(NULL),
@@ -7836,10 +6536,6 @@ m_piAreaYieldModifier(NULL),
 m_piGlobalYieldModifier(NULL),
 m_piCommerceChange(NULL),
 m_piObsoleteSafeCommerceChange(NULL),
-m_piAngryYieldChange(NULL),
-m_piAngryCommerceChange(NULL),
-m_piUnhealthyYieldChange(NULL),
-m_piUnhealthyCommerceChange(NULL),
 m_piCommerceChangeDoubleTime(NULL),
 m_piCommerceModifier(NULL),
 m_piGlobalCommerceModifier(NULL),
@@ -7853,8 +6549,6 @@ m_piBonusHealthChanges(NULL),
 m_piBonusHappinessChanges(NULL),
 m_piBonusProductionModifier(NULL),
 m_piUnitCombatFreeExperience(NULL),
-m_pabUpgradeAnywhereUnitCombat(NULL),
-m_pabUpgradeAnywhereExcludeEnemy(NULL),
 m_piDomainFreeExperience(NULL),
 m_piDomainProductionModifier(NULL),
 m_piBuildingHappinessChanges(NULL),
@@ -7880,6 +6574,7 @@ m_bAnyBonusYieldModifier(false)
 /* UNOFFICIAL_PATCH                        END                                                  */
 /************************************************************************************************/
 {
+	initTraitWorkshop();	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 //------------------------------------------------------------------------------------------------------
@@ -7897,10 +6592,6 @@ CvBuildingInfo::~CvBuildingInfo()
 	SAFE_DELETE_ARRAY(m_piHappinessTraits);
 	SAFE_DELETE_ARRAY(m_piSeaPlotYieldChange);
 	SAFE_DELETE_ARRAY(m_piRiverPlotYieldChange);
-	SAFE_DELETE_ARRAY(m_piWorldWonderYieldChange);
-	SAFE_DELETE_ARRAY(m_piWorldWonderCommerceChange);
-	SAFE_DELETE_ARRAY(m_piGlobalWorldWonderYieldChange);
-	SAFE_DELETE_ARRAY(m_piGlobalWorldWonderCommerceChange);
 	SAFE_DELETE_ARRAY(m_piGlobalSeaPlotYieldChange);
 	SAFE_DELETE_ARRAY(m_piYieldChange);
 	SAFE_DELETE_ARRAY(m_piYieldModifier);
@@ -7909,10 +6600,6 @@ CvBuildingInfo::~CvBuildingInfo()
 	SAFE_DELETE_ARRAY(m_piGlobalYieldModifier);
 	SAFE_DELETE_ARRAY(m_piCommerceChange);
 	SAFE_DELETE_ARRAY(m_piObsoleteSafeCommerceChange);
-	SAFE_DELETE_ARRAY(m_piAngryYieldChange);
-	SAFE_DELETE_ARRAY(m_piAngryCommerceChange);
-	SAFE_DELETE_ARRAY(m_piUnhealthyYieldChange);
-	SAFE_DELETE_ARRAY(m_piUnhealthyCommerceChange);
 	SAFE_DELETE_ARRAY(m_piCommerceChangeDoubleTime);
 	SAFE_DELETE_ARRAY(m_piCommerceModifier);
 	SAFE_DELETE_ARRAY(m_piGlobalCommerceModifier);
@@ -7926,8 +6613,6 @@ CvBuildingInfo::~CvBuildingInfo()
 	SAFE_DELETE_ARRAY(m_piBonusHappinessChanges);
 	SAFE_DELETE_ARRAY(m_piBonusProductionModifier);
 	SAFE_DELETE_ARRAY(m_piUnitCombatFreeExperience);
-	SAFE_DELETE_ARRAY(m_pabUpgradeAnywhereUnitCombat);
-	SAFE_DELETE_ARRAY(m_pabUpgradeAnywhereExcludeEnemy);
 	SAFE_DELETE_ARRAY(m_piDomainFreeExperience);
 	SAFE_DELETE_ARRAY(m_piDomainProductionModifier);
 	SAFE_DELETE_ARRAY(m_piBuildingHappinessChanges);
@@ -7955,6 +6640,7 @@ CvBuildingInfo::~CvBuildingInfo()
 		}
 		SAFE_DELETE_ARRAY(m_ppaiBonusYieldModifier);
 	}
+	uninitTraitWorkshop();	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 int CvBuildingInfo::getBuildingClassType() const	
@@ -9276,7 +7962,6 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                        END                                                  */
 /************************************************************************************************/
-
 	if (m_ppaiBonusYieldModifier != NULL)
 	{
 		for(i=0;i<GC.getNumBonusInfos();i++)
@@ -9292,251 +7977,6 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 		m_ppaiBonusYieldModifier[i]  = new int[NUM_YIELD_TYPES];
 		stream->Read(NUM_YIELD_TYPES, m_ppaiBonusYieldModifier[i]);
 	}
-
-	// uiFlag 0: cache written before UpgradeAnywhereUnitCombats existed
-	SAFE_DELETE_ARRAY(m_pabUpgradeAnywhereUnitCombat);
-	m_pabUpgradeAnywhereUnitCombat = new bool[GC.getNumUnitCombatInfos()];
-	SAFE_DELETE_ARRAY(m_pabUpgradeAnywhereExcludeEnemy);
-	m_pabUpgradeAnywhereExcludeEnemy = new bool[GC.getNumUnitCombatInfos()];
-	if (uiFlag > 0)
-	{
-		stream->Read(GC.getNumUnitCombatInfos(), m_pabUpgradeAnywhereUnitCombat);
-		stream->Read(GC.getNumUnitCombatInfos(), m_pabUpgradeAnywhereExcludeEnemy);
-	}
-	else
-	{
-		for (i = 0; i < GC.getNumUnitCombatInfos(); i++)
-		{
-			m_pabUpgradeAnywhereUnitCombat[i] = false;
-			m_pabUpgradeAnywhereExcludeEnemy[i] = false;
-		}
-	}
-
-	// uiFlag < 2: cache written before PrereqOrTraits existed
-	if (uiFlag > 1)
-	{
-		readPrereqOrTraits(stream, m_aiPrereqOrTraits);
-	}
-	else
-	{
-		m_aiPrereqOrTraits.clear();
-	}
-
-	// uiFlag < 3: cache written before iPlotRadius existed
-	m_iPlotRadius = 0;
-	if (uiFlag > 2)
-	{
-		stream->Read(&m_iPlotRadius);
-	}
-
-	// uiFlag < 4: cache written before PlotRadiusCultureLevel existed
-	m_iPlotRadiusCultureLevel = NO_CULTURELEVEL;
-	if (uiFlag > 3)
-	{
-		stream->Read(&m_iPlotRadiusCultureLevel);
-	}
-
-	// uiFlag < 5: cache written before iNewCityPopulation, bNewCityStateReligion and iOccupationTimeModifier existed
-	m_iNewCityPopulation = 0;
-	m_bNewCityStateReligion = false;
-	m_iOccupationTimeModifier = 0;
-	if (uiFlag > 4)
-	{
-		stream->Read(&m_iNewCityPopulation);
-		stream->Read(&m_bNewCityStateReligion);
-		stream->Read(&m_iOccupationTimeModifier);
-	}
-
-	// uiFlag < 6: cache written before PrereqOrSettledSpecialists existed
-	if (uiFlag > 5)
-	{
-		readSettledSpecialists(stream, m_aiPrereqOrSettledSpecialistType, m_aiPrereqOrSettledSpecialistNum);
-	}
-	else
-	{
-		m_aiPrereqOrSettledSpecialistType.clear();
-		m_aiPrereqOrSettledSpecialistNum.clear();
-	}
-
-	// uiFlag < 7: cache written before PrereqAndSettledSpecialists existed
-	if (uiFlag > 6)
-	{
-		readSettledSpecialists(stream, m_aiPrereqAndSettledSpecialistType, m_aiPrereqAndSettledSpecialistNum);
-	}
-	else
-	{
-		m_aiPrereqAndSettledSpecialistType.clear();
-		m_aiPrereqAndSettledSpecialistNum.clear();
-	}
-
-	// uiFlag < 8: cache written before NewCityCultureLevel existed
-	m_iNewCityCultureLevel = NO_CULTURELEVEL;
-	if (uiFlag > 7)
-	{
-		stream->Read(&m_iNewCityCultureLevel);
-	}
-
-	// uiFlag < 9: cache written before FreeTraits existed
-	if (uiFlag > 8)
-	{
-		readPrereqOrTraits(stream, m_aiFreeTraits);
-	}
-	else
-	{
-		m_aiFreeTraits.clear();
-	}
-
-	// uiFlag < 10: cache written before the world wonder changes existed
-	SAFE_DELETE_ARRAY(m_piWorldWonderYieldChange);
-	m_piWorldWonderYieldChange = new int[NUM_YIELD_TYPES];
-	if (uiFlag > 9)
-	{
-		stream->Read(NUM_YIELD_TYPES, m_piWorldWonderYieldChange);
-	}
-	else
-	{
-		for (i = 0; i < NUM_YIELD_TYPES; i++)
-		{
-			m_piWorldWonderYieldChange[i] = 0;
-		}
-	}
-	SAFE_DELETE_ARRAY(m_piWorldWonderCommerceChange);
-	m_piWorldWonderCommerceChange = new int[NUM_COMMERCE_TYPES];
-	if (uiFlag > 9)
-	{
-		stream->Read(NUM_COMMERCE_TYPES, m_piWorldWonderCommerceChange);
-	}
-	else
-	{
-		for (i = 0; i < NUM_COMMERCE_TYPES; i++)
-		{
-			m_piWorldWonderCommerceChange[i] = 0;
-		}
-	}
-	SAFE_DELETE_ARRAY(m_piGlobalWorldWonderYieldChange);
-	m_piGlobalWorldWonderYieldChange = new int[NUM_YIELD_TYPES];
-	if (uiFlag > 9)
-	{
-		stream->Read(NUM_YIELD_TYPES, m_piGlobalWorldWonderYieldChange);
-	}
-	else
-	{
-		for (i = 0; i < NUM_YIELD_TYPES; i++)
-		{
-			m_piGlobalWorldWonderYieldChange[i] = 0;
-		}
-	}
-	SAFE_DELETE_ARRAY(m_piGlobalWorldWonderCommerceChange);
-	m_piGlobalWorldWonderCommerceChange = new int[NUM_COMMERCE_TYPES];
-	if (uiFlag > 9)
-	{
-		stream->Read(NUM_COMMERCE_TYPES, m_piGlobalWorldWonderCommerceChange);
-	}
-	else
-	{
-		for (i = 0; i < NUM_COMMERCE_TYPES; i++)
-		{
-			m_piGlobalWorldWonderCommerceChange[i] = 0;
-		}
-	}
-
-	// uiFlag < 11: cache written before PrereqOrBuildingClasses, PrereqNotInCityBuildingClasses, iPrereqPopulation and
-	// PrereqCultureLevel existed
-	m_iPrereqPopulation = 0;
-	m_iPrereqCultureLevel = NO_CULTURELEVEL;
-	if (uiFlag > 10)
-	{
-		readPrereqOrTraits(stream, m_aiPrereqOrBuildingClasses);
-		readPrereqOrTraits(stream, m_aiPrereqNotInCityBuildingClasses);
-		stream->Read(&m_iPrereqPopulation);
-		stream->Read(&m_iPrereqCultureLevel);
-	}
-	else
-	{
-		m_aiPrereqOrBuildingClasses.clear();
-		m_aiPrereqNotInCityBuildingClasses.clear();
-	}
-
-	// uiFlag < 12: cache written before the prerequisites in the city radius existed
-	if (uiFlag > 11)
-	{
-		readPrereqOrTraits(stream, m_aiPrereqOrTerrains);
-		readPrereqOrTraits(stream, m_aiPrereqOrFeatures);
-		readPrereqOrTraits(stream, m_aiPrereqOrImprovements);
-		readPrereqOrTraits(stream, m_aiPrereqRawVicinityBonuses);
-		readPrereqOrTraits(stream, m_aiPrereqVicinityBonuses);
-	}
-	else
-	{
-		m_aiPrereqOrTerrains.clear();
-		m_aiPrereqOrFeatures.clear();
-		m_aiPrereqOrImprovements.clear();
-		m_aiPrereqRawVicinityBonuses.clear();
-		m_aiPrereqVicinityBonuses.clear();
-	}
-
-	// uiFlag < 13: cache written before PrereqAndCivics and PrereqOrCivics existed. The types are strings: readPass3() finds
-	// them after the civics load
-	m_aszPrereqAndCivicTypes.clear();
-	m_aszPrereqOrCivicTypes.clear();
-	m_aiPrereqAndCivics.clear();
-	m_aiPrereqOrCivics.clear();
-	if (uiFlag > 12)
-	{
-		int iNumTypes;
-		int iType;
-		CvString szType;
-
-		stream->Read(&iNumTypes);
-		for (iType = 0; iType < iNumTypes; iType++)
-		{
-			stream->ReadString(szType);
-			m_aszPrereqAndCivicTypes.push_back(szType);
-		}
-
-		stream->Read(&iNumTypes);
-		for (iType = 0; iType < iNumTypes; iType++)
-		{
-			stream->ReadString(szType);
-			m_aszPrereqOrCivicTypes.push_back(szType);
-		}
-	}
-
-	// uiFlag < 14: cache written before the building changes existed
-	if (uiFlag > 13)
-	{
-		readBuildingChanges(stream, m_aBuildingChanges);
-	}
-	else
-	{
-		m_aBuildingChanges.clear();
-	}
-
-	// uiFlag < 15: cache written before the changes per population existed
-	m_iHappinessPercentPerPopulation = 0;
-	m_iHealthPercentPerPopulation = 0;
-	if (uiFlag > 14)
-	{
-		stream->Read(&m_iHappinessPercentPerPopulation);
-		stream->Read(&m_iHealthPercentPerPopulation);
-	}
-
-	// uiFlag < 16: cache written before GlobalBuildingExtraCommerces existed
-	if (uiFlag > 15)
-	{
-		readBuildingChanges(stream, m_aGlobalBuildingExtraCommerces);
-	}
-	else
-	{
-		m_aGlobalBuildingExtraCommerces.clear();
-	}
-
-	// uiFlag < 17: cache written before the changes per angry citizen and per unhealthiness existed
-	readOptionalArray(stream, &m_piAngryYieldChange, NUM_YIELD_TYPES, uiFlag > 16);
-	readOptionalArray(stream, &m_piAngryCommerceChange, NUM_COMMERCE_TYPES, uiFlag > 16);
-	readOptionalArray(stream, &m_piUnhealthyYieldChange, NUM_YIELD_TYPES, uiFlag > 16);
-	readOptionalArray(stream, &m_piUnhealthyCommerceChange, NUM_COMMERCE_TYPES, uiFlag > 16);
-
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                       06/27/10                    Afforess & jdog5000       */
 /*                                                                                              */
@@ -9558,21 +7998,7 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 /* UNOFFICIAL_PATCH                        END                                                  */
 /************************************************************************************************/
 
-	// uiFlag < 18: cache written before the Python hooks existed (added by Trait Workshop)
-	m_szPyOnBuilt = "";
-	m_szPyOnBeginTurn = "";
-	if (uiFlag > 17)
-	{
-		stream->ReadString(m_szPyOnBuilt);
-		stream->ReadString(m_szPyOnBeginTurn);
-	}
-
-	// uiFlag < 19: cache written before iBaseFreeUnits existed (added by Trait Workshop)
-	m_iBaseFreeUnits = 0;
-	if (uiFlag > 18)
-	{
-		stream->Read(&m_iBaseFreeUnits);
-	}
+	readTraitWorkshop(stream, uiFlag);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 //
@@ -9582,7 +8008,7 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 {
 	CvHotkeyInfo::write(stream);
 
-	uint uiFlag=19;	// 9: FreeTraits, 10: world wonder changes, 11: city prerequisites, 12: city radius prerequisites, 13: civic prerequisites, 14: building changes, 15: changes per population, 16: GlobalBuildingExtraCommerces, 17: changes per angry citizen and per unhealthiness, 18: Python hooks, 19: iBaseFreeUnits (added by Trait Workshop)
+	uint uiFlag=SAVE_FLAG_TRAIT_WORKSHOP_BLOCK;	// changed by Trait Workshop (BtS: 0)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iBuildingClassType);
@@ -9751,54 +8177,7 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 		stream->Write(NUM_YIELD_TYPES, m_ppaiBonusYieldModifier[i]);
 	}
 
-	stream->Write(GC.getNumUnitCombatInfos(), m_pabUpgradeAnywhereUnitCombat);
-	stream->Write(GC.getNumUnitCombatInfos(), m_pabUpgradeAnywhereExcludeEnemy);
-	writePrereqOrTraits(stream, m_aiPrereqOrTraits);
-	stream->Write(m_iPlotRadius);
-	stream->Write(m_iPlotRadiusCultureLevel);
-	stream->Write(m_iNewCityPopulation);
-	stream->Write(m_bNewCityStateReligion);
-	stream->Write(m_iOccupationTimeModifier);
-	writeSettledSpecialists(stream, m_aiPrereqOrSettledSpecialistType, m_aiPrereqOrSettledSpecialistNum);
-	writeSettledSpecialists(stream, m_aiPrereqAndSettledSpecialistType, m_aiPrereqAndSettledSpecialistNum);
-	stream->Write(m_iNewCityCultureLevel);
-	writePrereqOrTraits(stream, m_aiFreeTraits);
-	stream->Write(NUM_YIELD_TYPES, m_piWorldWonderYieldChange);
-	stream->Write(NUM_COMMERCE_TYPES, m_piWorldWonderCommerceChange);
-	stream->Write(NUM_YIELD_TYPES, m_piGlobalWorldWonderYieldChange);
-	stream->Write(NUM_COMMERCE_TYPES, m_piGlobalWorldWonderCommerceChange);
-	writePrereqOrTraits(stream, m_aiPrereqOrBuildingClasses);
-	writePrereqOrTraits(stream, m_aiPrereqNotInCityBuildingClasses);
-	stream->Write(m_iPrereqPopulation);
-	stream->Write(m_iPrereqCultureLevel);
-	writePrereqOrTraits(stream, m_aiPrereqOrTerrains);
-	writePrereqOrTraits(stream, m_aiPrereqOrFeatures);
-	writePrereqOrTraits(stream, m_aiPrereqOrImprovements);
-	writePrereqOrTraits(stream, m_aiPrereqRawVicinityBonuses);
-	writePrereqOrTraits(stream, m_aiPrereqVicinityBonuses);
-
-	int iType;
-	stream->Write((int)m_aszPrereqAndCivicTypes.size());
-	for (iType = 0; iType < (int)m_aszPrereqAndCivicTypes.size(); iType++)
-	{
-		stream->WriteString(m_aszPrereqAndCivicTypes[iType]);
-	}
-	stream->Write((int)m_aszPrereqOrCivicTypes.size());
-	for (iType = 0; iType < (int)m_aszPrereqOrCivicTypes.size(); iType++)
-	{
-		stream->WriteString(m_aszPrereqOrCivicTypes[iType]);
-	}
-	writeBuildingChanges(stream, m_aBuildingChanges);
-	stream->Write(m_iHappinessPercentPerPopulation);
-	stream->Write(m_iHealthPercentPerPopulation);
-	writeBuildingChanges(stream, m_aGlobalBuildingExtraCommerces);
-	stream->Write(NUM_YIELD_TYPES, m_piAngryYieldChange);
-	stream->Write(NUM_COMMERCE_TYPES, m_piAngryCommerceChange);
-	stream->Write(NUM_YIELD_TYPES, m_piUnhealthyYieldChange);
-	stream->Write(NUM_COMMERCE_TYPES, m_piUnhealthyCommerceChange);
-	stream->WriteString(m_szPyOnBuilt);
-	stream->WriteString(m_szPyOnBeginTurn);
-	stream->Write(m_iBaseFreeUnits);
+	writeTraitWorkshop(stream);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 //
@@ -9806,10 +8185,6 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 //
 bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 {
-	// Python hooks (added by Trait Workshop)
-	pXML->GetChildXmlValByName(m_szPyOnBuilt, "PyOnBuilt");
-	pXML->GetChildXmlValByName(m_szPyOnBeginTurn, "PyOnBeginTurn");
-
 	CvString szTextVal;
 	if (!CvHotkeyInfo::read(pXML))
 	{
@@ -9951,60 +8326,6 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 
-	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
-	readTypeList(pXML,"FreeTraits", m_aiFreeTraits);
-	readSettledSpecialists(pXML, "PrereqAndSettledSpecialists", "PrereqAndSettledSpecialist", m_aiPrereqAndSettledSpecialistType, m_aiPrereqAndSettledSpecialistNum);
-	readSettledSpecialists(pXML, "PrereqOrSettledSpecialists", "PrereqOrSettledSpecialist", m_aiPrereqOrSettledSpecialistType, m_aiPrereqOrSettledSpecialistNum);
-	readTypeList(pXML, "PrereqOrBuildingClasses", m_aiPrereqOrBuildingClasses);
-	readTypeList(pXML, "PrereqNotInCityBuildingClasses", m_aiPrereqNotInCityBuildingClasses);
-	// CityPrereqs (the same node as the units)
-	m_iPrereqCultureLevel = NO_CULTURELEVEL;
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CityPrereqs"))
-	{
-		pXML->GetChildXmlValByName(&m_iPrereqPopulation, "iPopulation");
-		pXML->GetChildXmlValByName(szTextVal, "CultureLevel");
-		m_iPrereqCultureLevel = pXML->FindInInfoClass(szTextVal);
-		readTypeList(pXML, "OrTerrains", m_aiPrereqOrTerrains);
-		readTypeList(pXML, "OrFeatures", m_aiPrereqOrFeatures);
-		readTypeList(pXML, "OrImprovements", m_aiPrereqOrImprovements);
-		readTypeList(pXML, "RawVicinityBonuses", m_aiPrereqRawVicinityBonuses);
-		readTypeList(pXML, "VicinityBonuses", m_aiPrereqVicinityBonuses);
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-	// Civics are loaded after buildings: readPass3() finds the types
-	readTypeList(pXML, "PrereqAndCivics", m_aszPrereqAndCivicTypes);
-	readTypeList(pXML, "PrereqOrCivics", m_aszPrereqOrCivicTypes);
-	m_aBuildingChanges.clear();
-	// TechChanges (added by Trait Workshop)
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "TechChanges"))
-	{
-		readBuildingChanges(pXML, "Commerces", "TechCommerceChange", "TechType", "CommerceChanges", BUILDINGCHANGE_SOURCE_TECH, BUILDINGCHANGE_EFFECT_COMMERCE, m_aBuildingChanges);
-		readBuildingChanges(pXML, "Yields", "TechYieldChange", "TechType", "YieldChanges", BUILDINGCHANGE_SOURCE_TECH, BUILDINGCHANGE_EFFECT_YIELD, m_aBuildingChanges);
-		readBuildingChanges(pXML, "Happiness", "TechHappinessChange", "TechType", "iHappiness", BUILDINGCHANGE_SOURCE_TECH, BUILDINGCHANGE_EFFECT_HAPPINESS, m_aBuildingChanges);
-		readBuildingChanges(pXML, "Health", "TechHealthChange", "TechType", "iHealth", BUILDINGCHANGE_SOURCE_TECH, BUILDINGCHANGE_EFFECT_HEALTH, m_aBuildingChanges);
-		readBuildingChanges(pXML, "Specialists", "TechSpecialistChange", "TechType", "iSpecialistCount", BUILDINGCHANGE_SOURCE_TECH, BUILDINGCHANGE_EFFECT_SPECIALIST, m_aBuildingChanges);
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-	readBuildingChanges(pXML, "BonusCommerceChanges", "BonusCommerceChange", "BonusType", "CommerceChanges", BUILDINGCHANGE_SOURCE_BONUS, BUILDINGCHANGE_EFFECT_COMMERCE, m_aBuildingChanges);
-	readBuildingChanges(pXML, "BonusYieldChanges", "BonusYieldChange", "BonusType", "YieldChanges", BUILDINGCHANGE_SOURCE_BONUS, BUILDINGCHANGE_EFFECT_YIELD, m_aBuildingChanges);
-	readBuildingChanges(pXML, "VicinityBonusYieldChanges", "VicinityBonusYieldChange", "BonusType", "YieldChanges", BUILDINGCHANGE_SOURCE_VICINITY_BONUS, BUILDINGCHANGE_EFFECT_YIELD, m_aBuildingChanges);
-	pXML->GetChildXmlValByName(&m_iHappinessPercentPerPopulation, "iHappinessPercentPerPopulation");
-	pXML->GetChildXmlValByName(&m_iHealthPercentPerPopulation, "iHealthPercentPerPopulation");
-	m_aGlobalBuildingExtraCommerces.clear();
-	readBuildingChanges(pXML, "GlobalBuildingExtraCommerces", "GlobalBuildingExtraCommerce", "BuildingClassType", "CommerceChanges", BUILDINGCHANGE_SOURCE_TECH, BUILDINGCHANGE_EFFECT_COMMERCE, m_aGlobalBuildingExtraCommerces);
-	readYieldChanges(pXML, "AngryYieldChanges", &m_piAngryYieldChange);
-	readCommerceChanges(pXML, "AngryCommerceChanges", &m_piAngryCommerceChange);
-	readYieldChanges(pXML, "UnhealthyYieldChanges", &m_piUnhealthyYieldChange);
-	readCommerceChanges(pXML, "UnhealthyCommerceChanges", &m_piUnhealthyCommerceChange);
-	pXML->GetChildXmlValByName(&m_iPlotRadius, "iPlotRadius");
-	pXML->GetChildXmlValByName(szTextVal, "PlotRadiusCultureLevel");
-	m_iPlotRadiusCultureLevel = pXML->FindInInfoClass(szTextVal);
-	pXML->GetChildXmlValByName(szTextVal, "NewCityCultureLevel");
-	m_iNewCityCultureLevel = pXML->FindInInfoClass(szTextVal);
-	pXML->GetChildXmlValByName(&m_iNewCityPopulation, "iNewCityPopulation");
-	pXML->GetChildXmlValByName(&m_bNewCityStateReligion, "bNewCityStateReligion");
-	pXML->GetChildXmlValByName(&m_iOccupationTimeModifier, "iOccupationTimeModifier");
-
 	pXML->SetVariableListTagPair(&m_piProductionTraits, "ProductionTraits", sizeof(GC.getTraitInfo((TraitTypes)0)), GC.getNumTraitInfos());
 
 	pXML->SetVariableListTagPair(&m_piHappinessTraits, "HappinessTraits", sizeof(GC.getTraitInfo((TraitTypes)0)), GC.getNumTraitInfos());
@@ -10077,7 +8398,6 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iGoldenAgeModifier, "iGoldenAgeModifier");
 	pXML->GetChildXmlValByName(&m_iGlobalHurryModifier, "iGlobalHurryModifier");
 	pXML->GetChildXmlValByName(&m_iFreeExperience, "iExperience");
-	pXML->GetChildXmlValByName(&m_iBaseFreeUnits, "iBaseFreeUnits");	// added by Trait Workshop
 	pXML->GetChildXmlValByName(&m_iGlobalFreeExperience, "iGlobalExperience");
 	pXML->GetChildXmlValByName(&m_iFoodKept, "iFoodKept");
 	pXML->GetChildXmlValByName(&m_iAirlift, "iAirlift");
@@ -10141,47 +8461,6 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	else
 	{
 		pXML->InitList(&m_piRiverPlotYieldChange, NUM_YIELD_TYPES);
-	}
-
-	// Per world wonder in the city / owned by the player (added by Trait Workshop)
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(),"WorldWonderYieldChanges"))
-	{
-		pXML->SetYields(&m_piWorldWonderYieldChange);
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-	else
-	{
-		pXML->InitList(&m_piWorldWonderYieldChange, NUM_YIELD_TYPES);
-	}
-
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(),"WorldWonderCommerceChanges"))
-	{
-		pXML->SetCommerce(&m_piWorldWonderCommerceChange);
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-	else
-	{
-		pXML->InitList(&m_piWorldWonderCommerceChange, NUM_COMMERCE_TYPES);
-	}
-
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(),"GlobalWorldWonderYieldChanges"))
-	{
-		pXML->SetYields(&m_piGlobalWorldWonderYieldChange);
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-	else
-	{
-		pXML->InitList(&m_piGlobalWorldWonderYieldChange, NUM_YIELD_TYPES);
-	}
-
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(),"GlobalWorldWonderCommerceChanges"))
-	{
-		pXML->SetCommerce(&m_piGlobalWorldWonderCommerceChange);
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-	else
-	{
-		pXML->InitList(&m_piGlobalWorldWonderCommerceChange, NUM_COMMERCE_TYPES);
 	}
 
 	// if we can set the current xml node to it's next sibling
@@ -10369,7 +8648,6 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->SetVariableListTagPair(&m_piBonusProductionModifier, "BonusProductionModifiers", sizeof(GC.getBonusInfo((BonusTypes)0)), GC.getNumBonusInfos());
 
 	pXML->SetVariableListTagPair(&m_piUnitCombatFreeExperience, "UnitCombatFreeExperiences", sizeof(GC.getUnitCombatInfo((UnitCombatTypes)0)), GC.getNumUnitCombatInfos());
-	readUpgradeAnywhereUnitCombats(pXML, &m_pabUpgradeAnywhereUnitCombat, &m_pabUpgradeAnywhereExcludeEnemy);
 
 	pXML->SetVariableListTagPair(&m_piDomainFreeExperience, "DomainFreeExperiences", sizeof(GC.getDomainInfo((DomainTypes)0)), NUM_DOMAIN_TYPES);
 	pXML->SetVariableListTagPair(&m_piDomainProductionModifier, "DomainProductionModifiers", sizeof(GC.getDomainInfo((DomainTypes)0)), NUM_DOMAIN_TYPES);
@@ -10506,6 +8784,8 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->SetVariableListTagPair(&m_piImprovementFreeSpecialist, "ImprovementFreeSpecialists", sizeof(GC.getImprovementInfo((ImprovementTypes)0)), GC.getNumImprovementInfos());
 
 	pXML->SetVariableListTagPair(&m_piBuildingHappinessChanges, "BuildingHappinessChanges", sizeof(GC.getBuildingClassInfo((BuildingClassTypes)0)), GC.getNumBuildingClassInfos());
+
+	readTraitWorkshop(pXML);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 
 	return true;
 }
@@ -10979,15 +9259,9 @@ m_pbLeaders(NULL),
 m_pbCivilizationFreeBuildingClass(NULL),
 m_pbCivilizationFreeTechs(NULL),
 m_pbCivilizationDisableTechs(NULL),
-m_pbTraits(NULL),
-m_pbUniqueBuilds(NULL),
-m_iStartBiasCoastal(0),
-m_iStartBiasRiver(0),
-m_piStartBiasTerrains(NULL),
-m_piStartBiasFeatures(NULL),
-m_piStartBiasBonuses(NULL),
 m_paszCityNames(NULL)
 {
+	initTraitWorkshop();	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 //------------------------------------------------------------------------------------------------------
@@ -11007,12 +9281,8 @@ CvCivilizationInfo::~CvCivilizationInfo()
 	SAFE_DELETE_ARRAY(m_pbCivilizationFreeBuildingClass);
 	SAFE_DELETE_ARRAY(m_pbCivilizationFreeTechs);
 	SAFE_DELETE_ARRAY(m_pbCivilizationDisableTechs);
-	SAFE_DELETE_ARRAY(m_pbTraits);
-	SAFE_DELETE_ARRAY(m_pbUniqueBuilds);
-	SAFE_DELETE_ARRAY(m_piStartBiasTerrains);
-	SAFE_DELETE_ARRAY(m_piStartBiasFeatures);
-	SAFE_DELETE_ARRAY(m_piStartBiasBonuses);
 	SAFE_DELETE_ARRAY(m_paszCityNames);
+	uninitTraitWorkshop();	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 void CvCivilizationInfo::reset()
@@ -11259,76 +9529,14 @@ void CvCivilizationInfo::read(FDataStreamBase* stream)
 	m_paszCityNames = new CvString[m_iNumCityNames];
 	stream->ReadString(m_iNumCityNames, m_paszCityNames);
 
-	// uiFlag 0: cache written before civilization traits existed
-	SAFE_DELETE_ARRAY(m_pbTraits);
-	m_pbTraits = new bool[GC.getNumTraitInfos()];
-	if (uiFlag > 0)
-	{
-		stream->Read(GC.getNumTraitInfos(), m_pbTraits);
-	}
-	else
-	{
-		for (int iI = 0; iI < GC.getNumTraitInfos(); iI++)
-		{
-			m_pbTraits[iI] = false;
-		}
-	}
-
-	// uiFlag < 2: cache written before UniqueBuilds existed
-	SAFE_DELETE_ARRAY(m_pbUniqueBuilds);
-	m_pbUniqueBuilds = new bool[GC.getNumBuildInfos()];
-	if (uiFlag > 1)
-	{
-		stream->Read(GC.getNumBuildInfos(), m_pbUniqueBuilds);
-	}
-	else
-	{
-		for (int iI = 0; iI < GC.getNumBuildInfos(); iI++)
-		{
-			m_pbUniqueBuilds[iI] = false;
-		}
-	}
-	updateCivilizationUniqueBuilds();
-
-	// uiFlag < 3: cache written before the start bias existed
-	m_iStartBiasCoastal = 0;
-	m_iStartBiasRiver = 0;
-	SAFE_DELETE_ARRAY(m_piStartBiasTerrains);
-	SAFE_DELETE_ARRAY(m_piStartBiasFeatures);
-	SAFE_DELETE_ARRAY(m_piStartBiasBonuses);
-	m_piStartBiasTerrains = new int[GC.getNumTerrainInfos()];
-	m_piStartBiasFeatures = new int[GC.getNumFeatureInfos()];
-	m_piStartBiasBonuses = new int[GC.getNumBonusInfos()];
-	if (uiFlag > 2)
-	{
-		stream->Read(&m_iStartBiasCoastal);
-		stream->Read(&m_iStartBiasRiver);
-		stream->Read(GC.getNumTerrainInfos(), m_piStartBiasTerrains);
-		stream->Read(GC.getNumFeatureInfos(), m_piStartBiasFeatures);
-		stream->Read(GC.getNumBonusInfos(), m_piStartBiasBonuses);
-	}
-	else
-	{
-		for (int iBias = 0; iBias < GC.getNumTerrainInfos(); iBias++)
-		{
-			m_piStartBiasTerrains[iBias] = 0;
-		}
-		for (int iBias = 0; iBias < GC.getNumFeatureInfos(); iBias++)
-		{
-			m_piStartBiasFeatures[iBias] = 0;
-		}
-		for (int iBias = 0; iBias < GC.getNumBonusInfos(); iBias++)
-		{
-			m_piStartBiasBonuses[iBias] = 0;
-		}
-	}
+	readTraitWorkshop(stream, uiFlag);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 void CvCivilizationInfo::write(FDataStreamBase* stream)
 {
 	CvInfoBase::write(stream);
 
-	uint uiFlag=3;
+	uint uiFlag=SAVE_FLAG_TRAIT_WORKSHOP_BLOCK;	// changed by Trait Workshop (BtS: 0)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iDefaultPlayerColor);
@@ -11358,13 +9566,8 @@ void CvCivilizationInfo::write(FDataStreamBase* stream)
 	stream->Write(GC.getNumTechInfos(), m_pbCivilizationFreeTechs);
 	stream->Write(GC.getNumTechInfos(), m_pbCivilizationDisableTechs);
 	stream->WriteString(m_iNumCityNames, m_paszCityNames);
-	stream->Write(GC.getNumTraitInfos(), m_pbTraits);
-	stream->Write(GC.getNumBuildInfos(), m_pbUniqueBuilds);
-	stream->Write(m_iStartBiasCoastal);
-	stream->Write(m_iStartBiasRiver);
-	stream->Write(GC.getNumTerrainInfos(), m_piStartBiasTerrains);
-	stream->Write(GC.getNumFeatureInfos(), m_piStartBiasFeatures);
-	stream->Write(GC.getNumBonusInfos(), m_piStartBiasBonuses);
+
+	writeTraitWorkshop(stream);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 bool CvCivilizationInfo::read(CvXMLLoadUtility* pXML)
@@ -11569,18 +9772,10 @@ bool CvCivilizationInfo::read(CvXMLLoadUtility* pXML)
 	}
 
 	pXML->SetVariableListTagPair(&m_pbLeaders, "Leaders", sizeof(GC.getLeaderHeadInfo((LeaderHeadTypes)0)), GC.getNumLeaderHeadInfos());
-	pXML->SetVariableListTagPair(&m_pbTraits, "Traits", sizeof(GC.getTraitInfo((TraitTypes)0)), GC.getNumTraitInfos());
-	pXML->SetVariableListTagPair(&m_pbUniqueBuilds, "UniqueBuilds", sizeof(GC.getBuildInfo((BuildTypes)0)), GC.getNumBuildInfos());
-	updateCivilizationUniqueBuilds();
-
-	// Start bias (added by Trait Workshop): the terrains, features and bonuses are loaded before the civilizations
-	pXML->GetChildXmlValByName(&m_iStartBiasCoastal, "iStartBiasCoastal");
-	pXML->GetChildXmlValByName(&m_iStartBiasRiver, "iStartBiasRiver");
-	pXML->SetVariableListTagPair(&m_piStartBiasTerrains, "StartBiasTerrains", sizeof(GC.getTerrainInfo((TerrainTypes)0)), GC.getNumTerrainInfos());
-	pXML->SetVariableListTagPair(&m_piStartBiasFeatures, "StartBiasFeatures", sizeof(GC.getFeatureInfo((FeatureTypes)0)), GC.getNumFeatureInfos());
-	pXML->SetVariableListTagPair(&m_piStartBiasBonuses, "StartBiasBonuses", sizeof(GC.getBonusInfo((BonusTypes)0)), GC.getNumBonusInfos());
 
 	pXML->GetChildXmlValByName(szTextVal, "CivilizationSelectionSound");
+
+	readTraitWorkshop(pXML);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 
 	return true;
 }
@@ -12774,18 +10969,12 @@ m_iRoute(NO_ROUTE),
 m_iEntityEvent(ENTITY_EVENT_NONE),
 m_iMissionType(NO_MISSION),
 m_bKill(false),
-m_bFromAdjacentPlot(false),
-m_iReplacedBuild(NO_BUILD),
-m_bCivilizationUnique(false),
-m_iUnitsFromBuild(NO_BUILD),
-m_iRiverEdge(NO_DIRECTION),
-m_iRiverFeature(NO_FEATURE),
-m_iMaxPlotRiverEdges(0),
 m_paiFeatureTech(NULL),
 m_paiFeatureTime(NULL),
 m_paiFeatureProduction(NULL),
 m_pabFeatureRemove(NULL)
 {
+	initTraitWorkshop();	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 //------------------------------------------------------------------------------------------------------
@@ -12900,32 +11089,9 @@ bool CvBuildInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(szTextVal, "EntityEvent");
 	m_iEntityEvent = pXML->FindInInfoClass(szTextVal);
 
-	// PrereqOrTraits, ReplacedBuild and UnitsFromBuild (added by Trait Workshop). A build can only name an earlier one.
-	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
-	readTypeList(pXML, "DisableTraits", m_aiDisableTraits);
-	pXML->GetChildXmlValByName(szTextVal, "ReplacedBuild");
-	m_iReplacedBuild = pXML->FindInInfoClass(szTextVal);
-	pXML->GetChildXmlValByName(szTextVal, "UnitsFromBuild");
-	m_iUnitsFromBuild = pXML->FindInInfoClass(szTextVal);
-
-	// RiverEdge, RiverFeature and iMaxPlotRiverEdges (added by Trait Workshop). Only the four cardinal directions are valid.
-	pXML->GetChildXmlValByName(szTextVal, "RiverEdge");
-	m_iRiverEdge = NO_DIRECTION;
-	if (szTextVal.GetLength() > 0 && szTextVal != "NONE")
-	{
-		m_iRiverEdge = GC.getTypesEnum(szTextVal);
-		if (m_iRiverEdge != DIRECTION_NORTH && m_iRiverEdge != DIRECTION_EAST && m_iRiverEdge != DIRECTION_SOUTH && m_iRiverEdge != DIRECTION_WEST)
-		{
-			FAssertMsg(false, "RiverEdge must be DIRECTION_NORTH, DIRECTION_EAST, DIRECTION_SOUTH or DIRECTION_WEST");
-			m_iRiverEdge = NO_DIRECTION;
-		}
-	}
-	pXML->GetChildXmlValByName(szTextVal, "RiverFeature");
-	m_iRiverFeature = pXML->FindInInfoClass(szTextVal);
-	pXML->GetChildXmlValByName(&m_iMaxPlotRiverEdges, "iMaxPlotRiverEdges");
-	pXML->GetChildXmlValByName(&m_bFromAdjacentPlot, "bFromAdjacentPlot");
-
 	pXML->SetFeatureStruct(&m_paiFeatureTech, &m_paiFeatureTime, &m_paiFeatureProduction, &m_pabFeatureRemove);
+
+	readTraitWorkshop(pXML);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 
 	return true;
 }
@@ -13359,25 +11525,6 @@ m_iHappiness(0),
 m_iPillageGold(0),
 m_iImprovementPillage(NO_IMPROVEMENT),
 m_iImprovementUpgrade(NO_IMPROVEMENT),
-m_iReplacedImprovement(NO_IMPROVEMENT),
-m_bMakesPassable(false),
-m_bEnemyTerritory(false),
-m_bTunnel(false),
-m_iPassageMoveCost(0),
-m_iUniqueChance(0),
-m_bImpassable(false),
-m_iUniqueRange(0),
-m_iMaxPerCity(0),
-m_iMaxPerPlayer(0),
-m_iRange(0),
-m_iHealRateChange(0),
-m_iRangeDefenseModifier(0),
-m_iPlotVisibilityChange(0),
-m_iCulture(0),
-m_iCultureRange(0),
-m_iTransformTurns(0),
-m_bTransformAbsorbBonus(false),
-m_iTransformImprovement(NO_IMPROVEMENT),
 m_bActsAsCity(true),				
 m_bHillsMakesValid(false),				
 m_bFreshWaterMakesValid(false),	
@@ -13396,7 +11543,6 @@ m_iWorldSoundscapeScriptId(0),
 m_piPrereqNatureYield(NULL),
 m_piYieldChange(NULL),
 m_piRiverSideYieldChange(NULL),
-m_piAdjacentPeakYieldChange(NULL),
 m_piHillsYieldChange(NULL),
 m_piIrrigatedChange(NULL),
 m_pbTerrainMakesValid(NULL),
@@ -13405,6 +11551,7 @@ m_ppiTechYieldChanges(NULL),
 m_ppiRouteYieldChanges(NULL),
 m_paImprovementBonus(NULL)
 {
+	initTraitWorkshop();	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 //------------------------------------------------------------------------------------------------------
@@ -13421,7 +11568,6 @@ CvImprovementInfo::~CvImprovementInfo()
 	SAFE_DELETE_ARRAY(m_piPrereqNatureYield);
 	SAFE_DELETE_ARRAY(m_piYieldChange);
 	SAFE_DELETE_ARRAY(m_piRiverSideYieldChange);
-	SAFE_DELETE_ARRAY(m_piAdjacentPeakYieldChange);
 	SAFE_DELETE_ARRAY(m_piHillsYieldChange);
 	SAFE_DELETE_ARRAY(m_piIrrigatedChange);
 	SAFE_DELETE_ARRAY(m_pbTerrainMakesValid);
@@ -13449,6 +11595,7 @@ CvImprovementInfo::~CvImprovementInfo()
 		}
 		SAFE_DELETE_ARRAY(m_ppiRouteYieldChanges);
 	}
+	uninitTraitWorkshop();	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 int CvImprovementInfo::getAdvancedStartCost() const			
@@ -13875,134 +12022,14 @@ void CvImprovementInfo::read(FDataStreamBase* stream)
 		stream->Read(NUM_YIELD_TYPES, m_ppiRouteYieldChanges[i]);
 	}
 
-	// uiFlag 0: cache written before AdjacentPeakYieldChanges existed
-	SAFE_DELETE_ARRAY(m_piAdjacentPeakYieldChange);
-	m_piAdjacentPeakYieldChange = new int[NUM_YIELD_TYPES];
-	if (uiFlag > 0)
-	{
-		stream->Read(NUM_YIELD_TYPES, m_piAdjacentPeakYieldChange);
-	}
-	else
-	{
-		for (i = 0; i < NUM_YIELD_TYPES; i++)
-		{
-			m_piAdjacentPeakYieldChange[i] = 0;
-		}
-	}
-
-	// uiFlag < 2: cache written before ReplacedImprovement existed
-	m_iReplacedImprovement = NO_IMPROVEMENT;
-	if (uiFlag > 1)
-	{
-		stream->Read(&m_iReplacedImprovement);
-	}
-
-	// uiFlag < 3: cache written before bMakesPassable and iPassageMoveCost existed
-	m_bMakesPassable = false;
-	m_iPassageMoveCost = 0;
-	if (uiFlag > 2)
-	{
-		stream->Read(&m_bMakesPassable);
-		stream->Read(&m_iPassageMoveCost);
-	}
-
-	// uiFlag < 4: cache written before iUniqueChance and bImpassable existed
-	m_iUniqueChance = 0;
-	m_bImpassable = false;
-	if (uiFlag > 3)
-	{
-		stream->Read(&m_iUniqueChance);
-		stream->Read(&m_bImpassable);
-	}
-
-	// uiFlag < 5: cache written before the adjacent yields and the limits existed
-	m_aaiAdjacentImprovementYieldChange.clear();
-	m_aaiAdjacentFeatureYieldChange.clear();
-	m_iUniqueRange = 0;
-	m_iMaxPerCity = 0;
-	m_iMaxPerPlayer = 0;
-	if (uiFlag > 4)
-	{
-		readIntTable(stream, m_aaiAdjacentImprovementYieldChange, NUM_YIELD_TYPES);
-		readIntTable(stream, m_aaiAdjacentFeatureYieldChange, NUM_YIELD_TYPES);
-		stream->Read(&m_iUniqueRange);
-		stream->Read(&m_iMaxPerCity);
-		stream->Read(&m_iMaxPerPlayer);
-	}
-
-	// uiFlag < 6: cache written before iRange, iHealRateChange, iRangeDefenseModifier and iPlotVisibilityChange existed
-	m_iRange = 0;
-	m_iHealRateChange = 0;
-	m_iRangeDefenseModifier = 0;
-	m_iPlotVisibilityChange = 0;
-	if (uiFlag > 5)
-	{
-		stream->Read(&m_iRange);
-		stream->Read(&m_iHealRateChange);
-		stream->Read(&m_iRangeDefenseModifier);
-		stream->Read(&m_iPlotVisibilityChange);
-	}
-
-	// uiFlag < 7: cache written before iCulture and iCultureRange existed
-	m_iCulture = 0;
-	m_iCultureRange = 0;
-	if (uiFlag > 6)
-	{
-		stream->Read(&m_iCulture);
-		stream->Read(&m_iCultureRange);
-	}
-
-	// uiFlag < 8: cache written before PrereqOrTraits existed
-	m_aiPrereqOrTraits.clear();
-	if (uiFlag > 7)
-	{
-		readPrereqOrTraits(stream, m_aiPrereqOrTraits);
-	}
-
-	// uiFlag < 9: cache written before Transform existed
-	m_iTransformTurns = 0;
-	m_bTransformAbsorbBonus = false;
-	m_iTransformImprovement = NO_IMPROVEMENT;
-	m_aTransformPlotChanges.clear();
-	m_aTransformTerrainChanges.clear();
-	m_aTransformFeatureChanges.clear();
-	if (uiFlag > 8)
-	{
-		stream->Read(&m_iTransformTurns);
-		stream->Read(&m_bTransformAbsorbBonus);
-		stream->Read(&m_iTransformImprovement);
-		readTransformChanges(stream, m_aTransformPlotChanges);
-		readTransformChanges(stream, m_aTransformTerrainChanges);
-		readTransformChanges(stream, m_aTransformFeatureChanges);
-	}
-
-	// uiFlag < 10: cache written before bEnemyTerritory existed
-	m_bEnemyTerritory = false;
-	if (uiFlag > 9)
-	{
-		stream->Read(&m_bEnemyTerritory);
-	}
-
-	// uiFlag < 11: cache written before AdjacentPlotYieldChanges existed
-	m_aaiAdjacentPlotYieldChange.clear();
-	if (uiFlag > 10)
-	{
-		readIntTable(stream, m_aaiAdjacentPlotYieldChange, NUM_YIELD_TYPES);
-	}
-
-	// uiFlag < 12: cache written before bTunnel existed
-	m_bTunnel = false;
-	if (uiFlag > 11)
-	{
-		stream->Read(&m_bTunnel);
-	}
+	readTraitWorkshop(stream, uiFlag);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 void CvImprovementInfo::write(FDataStreamBase* stream)
 {
 	CvInfoBase::write(stream);
 
-	uint uiFlag=12;	// 12: bTunnel, 11: AdjacentPlotYieldChanges, 10: bEnemyTerritory, 9: Transform, 8: PrereqOrTraits, 1: AdjacentPeakYieldChanges, 2: ReplacedImprovement, 3: bMakesPassable, iPassageMoveCost, 4: iUniqueChance, bImpassable, 5: adjacent yields, iUniqueRange, iMaxPerCity, iMaxPerPlayer, 6: iRange, iHealRateChange, iRangeDefenseModifier, iPlotVisibilityChange, 7: iCulture, iCultureRange (added by Trait Workshop)
+	uint uiFlag=SAVE_FLAG_TRAIT_WORKSHOP_BLOCK;	// changed by Trait Workshop (BtS: 0)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iAdvancedStartCost);
@@ -14064,33 +12091,7 @@ void CvImprovementInfo::write(FDataStreamBase* stream)
 		stream->Write(NUM_YIELD_TYPES, m_ppiRouteYieldChanges[i]);
 	}
 
-	stream->Write(NUM_YIELD_TYPES, m_piAdjacentPeakYieldChange);
-	stream->Write(m_iReplacedImprovement);
-	stream->Write(m_bMakesPassable);
-	stream->Write(m_iPassageMoveCost);
-	stream->Write(m_iUniqueChance);
-	stream->Write(m_bImpassable);
-	writeIntTable(stream, m_aaiAdjacentImprovementYieldChange, NUM_YIELD_TYPES);
-	writeIntTable(stream, m_aaiAdjacentFeatureYieldChange, NUM_YIELD_TYPES);
-	stream->Write(m_iUniqueRange);
-	stream->Write(m_iMaxPerCity);
-	stream->Write(m_iMaxPerPlayer);
-	stream->Write(m_iRange);
-	stream->Write(m_iHealRateChange);
-	stream->Write(m_iRangeDefenseModifier);
-	stream->Write(m_iPlotVisibilityChange);
-	stream->Write(m_iCulture);
-	stream->Write(m_iCultureRange);
-	writePrereqOrTraits(stream, m_aiPrereqOrTraits);
-	stream->Write(m_iTransformTurns);
-	stream->Write(m_bTransformAbsorbBonus);
-	stream->Write(m_iTransformImprovement);
-	writeTransformChanges(stream, m_aTransformPlotChanges);
-	writeTransformChanges(stream, m_aTransformTerrainChanges);
-	writeTransformChanges(stream, m_aTransformFeatureChanges);
-	stream->Write(m_bEnemyTerritory);
-	writeIntTable(stream, m_aaiAdjacentPlotYieldChange, NUM_YIELD_TYPES);
-	stream->Write(m_bTunnel);
+	writeTraitWorkshop(stream);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 bool CvImprovementInfo::read(CvXMLLoadUtility* pXML)
 {
@@ -14136,16 +12137,6 @@ bool CvImprovementInfo::read(CvXMLLoadUtility* pXML)
 	else
 	{
 		pXML->InitList(&m_piRiverSideYieldChange, NUM_YIELD_TYPES);
-	}
-
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(),"AdjacentPeakYieldChanges"))
-	{
-		pXML->SetYields(&m_piAdjacentPeakYieldChange);
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-	else
-	{
-		pXML->InitList(&m_piAdjacentPeakYieldChange, NUM_YIELD_TYPES);
 	}
 
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(),"HillsYieldChange"))
@@ -14313,6 +12304,8 @@ bool CvImprovementInfo::read(CvXMLLoadUtility* pXML)
 	else
 		m_iWorldSoundscapeScriptId = -1;
 
+	readTraitWorkshop(pXML);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
+
 	return true;
 }
 
@@ -14326,51 +12319,7 @@ bool CvImprovementInfo::readPass2(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(szTextVal, "ImprovementUpgrade");
 	m_iImprovementUpgrade = GC.getInfoTypeForString(szTextVal);
 
-	// ReplacedImprovement (added by Trait Workshop)
-	pXML->GetChildXmlValByName(szTextVal, "ReplacedImprovement");
-	m_iReplacedImprovement = pXML->FindInInfoClass(szTextVal);
-	pXML->GetChildXmlValByName(&m_bMakesPassable, "bMakesPassable");
-	pXML->GetChildXmlValByName(&m_bEnemyTerritory, "bEnemyTerritory");
-	pXML->GetChildXmlValByName(&m_bTunnel, "bTunnel");
-	pXML->GetChildXmlValByName(&m_iPassageMoveCost, "iPassageMoveCost");
-	pXML->GetChildXmlValByName(&m_iUniqueChance, "iUniqueChance");
-	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
-	pXML->GetChildXmlValByName(&m_bImpassable, "bImpassable");
-
-	// AdjacentImprovementYieldChanges (here, because it can name improvements later in the file), AdjacentFeatureYieldChanges,
-	// iUniqueRange, iMaxPerCity, iMaxPerPlayer (added by Trait Workshop)
-	std::vector<CvString> aszAdjacentTypes;
-	std::vector< std::vector<int> > aaiAdjacentYields;
-	readYieldChanges(pXML, "AdjacentImprovementYieldChanges", "AdjacentImprovementYieldChange", "ImprovementType", "Yields", aszAdjacentTypes, aaiAdjacentYields);
-	resolveYieldChanges("AdjacentImprovementYieldChanges", aszAdjacentTypes, aaiAdjacentYields, GC.getNumImprovementInfos(), m_aaiAdjacentImprovementYieldChange, NUM_YIELD_TYPES, "CIV4ImprovementInfos.xml");
-	readYieldChanges(pXML, "AdjacentFeatureYieldChanges", "AdjacentFeatureYieldChange", "FeatureType", "Yields", aszAdjacentTypes, aaiAdjacentYields);
-	resolveYieldChanges("AdjacentFeatureYieldChanges", aszAdjacentTypes, aaiAdjacentYields, GC.getNumFeatureInfos(), m_aaiAdjacentFeatureYieldChange, NUM_YIELD_TYPES, "CIV4ImprovementInfos.xml");
-	readYieldChanges(pXML, "AdjacentPlotYieldChanges", "AdjacentPlotYieldChange", "TerrainType", "Yields", aszAdjacentTypes, aaiAdjacentYields);
-	resolveYieldChanges("AdjacentPlotYieldChanges", aszAdjacentTypes, aaiAdjacentYields, GC.getNumTerrainInfos(), m_aaiAdjacentPlotYieldChange, NUM_YIELD_TYPES, "CIV4ImprovementInfos.xml");
-	pXML->GetChildXmlValByName(&m_iUniqueRange, "iUniqueRange");
-	pXML->GetChildXmlValByName(&m_iMaxPerCity, "iMaxPerCity");
-	pXML->GetChildXmlValByName(&m_iMaxPerPlayer, "iMaxPerPlayer");
-	pXML->GetChildXmlValByName(&m_iRange, "iRange");
-	pXML->GetChildXmlValByName(&m_iHealRateChange, "iHealRateChange");
-	pXML->GetChildXmlValByName(&m_iRangeDefenseModifier, "iRangeDefenseModifier");
-	pXML->GetChildXmlValByName(&m_iPlotVisibilityChange, "iPlotVisibilityChange");
-	pXML->GetChildXmlValByName(&m_iCulture, "iCulture");
-	pXML->GetChildXmlValByName(&m_iCultureRange, "iCultureRange");
-
-	// Transform (added by Trait Workshop)
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Transform"))
-	{
-		pXML->GetChildXmlValByName(&m_iTransformTurns, "iTurns");
-		pXML->GetChildXmlValByName(&m_bTransformAbsorbBonus, "bAbsorbBonus");
-		// NewImprovementType: NONE removes the improvement (readPass2: it can name an improvement later in the file)
-		szTextVal.clear();
-		pXML->GetChildXmlValByName(szTextVal, "NewImprovementType");
-		m_iTransformImprovement = pXML->FindInInfoClass(szTextVal);
-		readTransformChanges(pXML, "PlotChanges", "PlotChange", "PlotType", "NewPlotType", 0, m_aTransformPlotChanges);
-		readTransformChanges(pXML, "TerrainChanges", "TerrainChange", "TerrainType", "NewTerrainType", 1, m_aTransformTerrainChanges);
-		readTransformChanges(pXML, "FeatureChanges", "FeatureChange", "FeatureType", "NewFeatureType", 2, m_aTransformFeatureChanges);
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
+	readPass2TraitWorkshop(pXML);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 
 	return true;
 }
@@ -14460,27 +12409,13 @@ m_bHills(false),
 m_bFlatlands(false),
 m_bNoRiverSide(false),
 m_bNormalize(false),
-m_bModifierPerBonus(false),
-m_iGreatPeopleRateModifier(0),
-m_iMaintenanceModifier(0),
-m_iHealChange(0),
-m_iHealChangeEnemy(0),
-m_iDiscoverRandModifier(0),
-m_iFreePromotion(NO_PROMOTION),
-m_iWanderTurns(0),
-m_iWanderRange(0),
-m_iWanderSettleBonus(NO_BONUS),
-m_bWanderStopTerritory(false),
-m_bWanderStopUnit(false),
-m_bWanderStopImprovement(false),
-m_piYieldModifier(NULL),
-m_piCommerceModifier(NULL),
 m_piYieldChange(NULL),
 m_piImprovementChange(NULL),
 m_pbTerrain(NULL),
 m_pbFeature(NULL),
 m_pbFeatureTerrain(NULL)
 {
+	initTraitWorkshop();	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 //------------------------------------------------------------------------------------------------------
@@ -14497,8 +12432,7 @@ CvBonusInfo::~CvBonusInfo()
 	SAFE_DELETE_ARRAY(m_pbTerrain);
 	SAFE_DELETE_ARRAY(m_pbFeature);
 	SAFE_DELETE_ARRAY(m_pbFeatureTerrain);	// free memory - MT
-	SAFE_DELETE_ARRAY(m_piYieldModifier);
-	SAFE_DELETE_ARRAY(m_piCommerceModifier);
+	uninitTraitWorkshop();	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 int CvBonusInfo::getBonusClassType() const
@@ -14779,68 +12713,14 @@ void CvBonusInfo::read(FDataStreamBase* stream)
 	m_pbFeatureTerrain = new bool[GC.getNumTerrainInfos()];
 	stream->Read(GC.getNumTerrainInfos(), m_pbFeatureTerrain);
 
-	// uiFlag 0: cache written before PrereqOrTraits existed
-	if (uiFlag > 0)
-	{
-		readPrereqOrTraits(stream, m_aiPrereqOrTraits);
-	}
-	else
-	{
-		m_aiPrereqOrTraits.clear();
-	}
-
-	// uiFlag < 2: cache written before the effects of FFH2 existed
-	m_bModifierPerBonus = false;
-	m_iGreatPeopleRateModifier = 0;
-	m_iMaintenanceModifier = 0;
-	m_iHealChange = 0;
-	m_iHealChangeEnemy = 0;
-	m_iDiscoverRandModifier = 0;
-	m_iFreePromotion = NO_PROMOTION;
-	SAFE_DELETE_ARRAY(m_piYieldModifier);
-	m_piYieldModifier = new int[NUM_YIELD_TYPES];
-	SAFE_DELETE_ARRAY(m_piCommerceModifier);
-	m_piCommerceModifier = new int[NUM_COMMERCE_TYPES];
-	if (uiFlag > 1)
-	{
-		stream->Read(&m_bModifierPerBonus);
-		stream->Read(&m_iGreatPeopleRateModifier);
-		stream->Read(&m_iMaintenanceModifier);
-		stream->Read(&m_iHealChange);
-		stream->Read(&m_iHealChangeEnemy);
-		stream->Read(&m_iDiscoverRandModifier);
-		stream->Read(&m_iFreePromotion);
-		stream->Read(NUM_YIELD_TYPES, m_piYieldModifier);
-		stream->Read(NUM_COMMERCE_TYPES, m_piCommerceModifier);
-	}
-	else
-	{
-		int iI;
-		for (iI = 0; iI < NUM_YIELD_TYPES; iI++)
-		{
-			m_piYieldModifier[iI] = 0;
-		}
-		for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
-		{
-			m_piCommerceModifier[iI] = 0;
-		}
-	}
-	if (uiFlag > 2)
-	{
-		stream->Read(&m_iWanderTurns);
-		stream->Read(&m_iWanderRange);
-		stream->Read(&m_iWanderSettleBonus);
-		stream->Read(&m_bWanderStopTerritory);
-		stream->Read(&m_bWanderStopUnit);
-		stream->Read(&m_bWanderStopImprovement);
-	}
+	readTraitWorkshop(stream, uiFlag);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 void CvBonusInfo::write(FDataStreamBase* stream)
 {
 	CvInfoBase::write(stream);
 
-	uint uiFlag=3;	// 1: PrereqOrTraits, 2: the effects of FFH2, 3: wandering (added by Trait Workshop)
+	uint uiFlag=SAVE_FLAG_TRAIT_WORKSHOP_BLOCK;	// changed by Trait Workshop (BtS: 0)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iBonusClassType);
@@ -14883,22 +12763,8 @@ void CvBonusInfo::write(FDataStreamBase* stream)
 	stream->Write(GC.getNumTerrainInfos(), m_pbTerrain);
 	stream->Write(GC.getNumFeatureInfos(), m_pbFeature);
 	stream->Write(GC.getNumTerrainInfos(), m_pbFeatureTerrain);
-	writePrereqOrTraits(stream, m_aiPrereqOrTraits);
-	stream->Write(m_bModifierPerBonus);
-	stream->Write(m_iGreatPeopleRateModifier);
-	stream->Write(m_iMaintenanceModifier);
-	stream->Write(m_iHealChange);
-	stream->Write(m_iHealChangeEnemy);
-	stream->Write(m_iDiscoverRandModifier);
-	stream->Write(m_iFreePromotion);
-	stream->Write(NUM_YIELD_TYPES, m_piYieldModifier);
-	stream->Write(NUM_COMMERCE_TYPES, m_piCommerceModifier);
-	stream->Write(m_iWanderTurns);
-	stream->Write(m_iWanderRange);
-	stream->Write(m_iWanderSettleBonus);
-	stream->Write(m_bWanderStopTerritory);
-	stream->Write(m_bWanderStopUnit);
-	stream->Write(m_bWanderStopImprovement);
+
+	writeTraitWorkshop(stream);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 bool CvBonusInfo::read(CvXMLLoadUtility* pXML)
@@ -14914,50 +12780,6 @@ bool CvBonusInfo::read(CvXMLLoadUtility* pXML)
 
 	pXML->GetChildXmlValByName( szTextVal, "ArtDefineTag");
 	setArtDefineTag(szTextVal);
-
-	// PrereqOrTraits (added by Trait Workshop): the traits are loaded before the bonuses
-	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
-
-	// The effects of FFH2 (added by Trait Workshop). The promotions are loaded before the bonuses
-	pXML->GetChildXmlValByName(&m_bModifierPerBonus, "bModifierPerBonus");
-	pXML->GetChildXmlValByName(&m_iGreatPeopleRateModifier, "iGreatPeopleRateModifier");
-	pXML->GetChildXmlValByName(&m_iMaintenanceModifier, "iMaintenanceModifier");
-	pXML->GetChildXmlValByName(&m_iHealChange, "iHealChange");
-	pXML->GetChildXmlValByName(&m_iHealChangeEnemy, "iHealChangeEnemy");
-	pXML->GetChildXmlValByName(&m_iDiscoverRandModifier, "iDiscoverRandModifier");
-	pXML->GetChildXmlValByName(szTextVal, "FreePromotion");
-	m_iFreePromotion = pXML->FindInInfoClass(szTextVal);
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "YieldModifiers"))
-	{
-		pXML->SetYields(&m_piYieldModifier);
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-	else
-	{
-		pXML->InitList(&m_piYieldModifier, NUM_YIELD_TYPES);
-	}
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CommerceModifiers"))
-	{
-		pXML->SetCommerce(&m_piCommerceModifier);
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-	else
-	{
-		pXML->InitList(&m_piCommerceModifier, NUM_COMMERCE_TYPES);
-	}
-
-	// Wandering bonuses (added by Trait Workshop). SettleBonus must come earlier in the file than this bonus
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Wander"))
-	{
-		pXML->GetChildXmlValByName(&m_iWanderTurns, "iTurns");
-		pXML->GetChildXmlValByName(&m_iWanderRange, "iRange");
-		pXML->GetChildXmlValByName(szTextVal, "SettleBonus");
-		m_iWanderSettleBonus = pXML->FindInInfoClass(szTextVal);
-		pXML->GetChildXmlValByName(&m_bWanderStopTerritory, "bStopTerritory");
-		pXML->GetChildXmlValByName(&m_bWanderStopUnit, "bStopUnit");
-		pXML->GetChildXmlValByName(&m_bWanderStopImprovement, "bStopImprovement");
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
 
 	pXML->GetChildXmlValByName( szTextVal, "TechReveal");
 	m_iTechReveal = pXML->FindInInfoClass(szTextVal);
@@ -15015,6 +12837,8 @@ bool CvBonusInfo::read(CvXMLLoadUtility* pXML)
 	pXML->SetVariableListTagPair(&m_pbTerrain, "TerrainBooleans", sizeof(GC.getTerrainInfo((TerrainTypes)0)), GC.getNumTerrainInfos());
 	pXML->SetVariableListTagPair(&m_pbFeature, "FeatureBooleans", sizeof(GC.getFeatureInfo((FeatureTypes)0)), GC.getNumFeatureInfos());
 	pXML->SetVariableListTagPair(&m_pbFeatureTerrain, "FeatureTerrainBooleans", sizeof(GC.getTerrainInfo((TerrainTypes)0)), GC.getNumTerrainInfos());
+
+	readTraitWorkshop(pXML);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 
 	return true;
 }
@@ -17401,25 +15225,10 @@ m_bForcePeace(false),
 m_bForceNoTrade(false),
 m_bForceWar(false),
 m_bAssignCity(false),
-m_bExcommunicate(false),
-m_iExcommunicationAnarchyTurns(0),
-m_iExcommunicationUnhappiness(0),
-m_iExcommunicationAttitudeChange(0),
-m_iExcommunicationDecayTurns(0),
-m_bExcommunicationStopTrading(false),
-m_bCrusade(false),
-m_bCrusadeNoStateReligion(false),
-m_iCrusadeTurns(0),
-m_bCrusadeNoPeace(false),
-m_iCrusadePromotion(NO_PROMOTION),
-m_iCrusadeAttitudeChange(0),
-m_iCrusadeAttitudeThreshold(ATTITUDE_CAUTIOUS),
-m_iCrusadeDefyMemoryCount(0),
-m_bCrusadeSecretaryGeneralNoWar(false),
-m_iCrusadeCooldownTurns(0),
 m_pbForceCivic(NULL),
 m_abVoteSourceTypes(NULL)
 {
+	initTraitWorkshop();	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 //------------------------------------------------------------------------------------------------------
@@ -17553,42 +15362,11 @@ bool CvVoteInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bForceNoTrade, "bForceNoTrade");
 	pXML->GetChildXmlValByName(&m_bForceWar, "bForceWar");
 	pXML->GetChildXmlValByName(&m_bAssignCity, "bAssignCity");
-	// Excommunication (added by Trait Workshop): iAnarchyTurns, iUnhappiness, iAttitudeChange, iDecayTurns, bStopTrading
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Excommunication"))
-	{
-		m_bExcommunicate = true;
-		pXML->GetChildXmlValByName(&m_iExcommunicationAnarchyTurns, "iAnarchyTurns");
-		pXML->GetChildXmlValByName(&m_iExcommunicationUnhappiness, "iUnhappiness");
-		pXML->GetChildXmlValByName(&m_iExcommunicationAttitudeChange, "iAttitudeChange");
-		pXML->GetChildXmlValByName(&m_iExcommunicationDecayTurns, "iDecayTurns");
-		pXML->GetChildXmlValByName(&m_bExcommunicationStopTrading, "bStopTrading");
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-	// Crusade (added by Trait Workshop; the promotions and the attitudes are loaded before the votes)
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Crusade"))
-	{
-		CvString szTextVal;
-
-		m_bCrusade = true;
-		pXML->GetChildXmlValByName(&m_bCrusadeNoStateReligion, "bNoStateReligion");
-		pXML->GetChildXmlValByName(&m_iCrusadeTurns, "iTurns");
-		pXML->GetChildXmlValByName(&m_bCrusadeNoPeace, "bNoPeace");
-		pXML->GetChildXmlValByName(szTextVal, "PromotionType");
-		m_iCrusadePromotion = szTextVal.empty() ? NO_PROMOTION : pXML->FindInInfoClass(szTextVal);
-		pXML->GetChildXmlValByName(&m_iCrusadeAttitudeChange, "iAttitudeChange");
-		szTextVal.clear();
-		pXML->GetChildXmlValByName(szTextVal, "AttitudeThreshold");
-		m_iCrusadeAttitudeThreshold = szTextVal.empty() ? ATTITUDE_CAUTIOUS : pXML->FindInInfoClass(szTextVal);
-		pXML->GetChildXmlValByName(&m_iCrusadeDefyMemoryCount, "iDefyMemoryCount");
-		pXML->GetChildXmlValByName(&m_bCrusadeSecretaryGeneralNoWar, "bSecretaryGeneralNoWar");
-		pXML->GetChildXmlValByName(&m_iCrusadeCooldownTurns, "iCooldownTurns");
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-	// PrereqOrTraits (added by Trait Workshop; the traits are loaded before the votes)
-	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
 
 	pXML->SetVariableListTagPair(&m_pbForceCivic, "ForceCivics", sizeof(GC.getCivicInfo((CivicTypes)0)), GC.getNumCivicInfos());
 	pXML->SetVariableListTagPair(&m_abVoteSourceTypes, "DiploVotes", sizeof(GC.getVoteSourceInfo((VoteSourceTypes)0)), GC.getNumVoteSourceInfos());
+
+	readTraitWorkshop(pXML);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 
 	return true;
 }
@@ -17622,9 +15400,9 @@ m_bAllowsNukes(false),
 m_piBonusProductionModifier(NULL),
 m_piVictoryThreshold(NULL),
 m_piVictoryMinThreshold(NULL),
-m_piProjectsNeeded(NULL),
-m_iRelocateDirection(NO_DIRECTION)
+m_piProjectsNeeded(NULL)
 {
+	initTraitWorkshop();	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 //------------------------------------------------------------------------------------------------------
@@ -17782,10 +15560,6 @@ bool CvProjectInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(szTextVal, "TechPrereq");
 	m_iTechPrereq = pXML->FindInInfoClass(szTextVal);
 
-	// PrereqOrTechs and PrereqOrTraits (added by Trait Workshop): the techs and the traits are loaded before the projects
-	readTypeList(pXML, "PrereqOrTechs", m_aiPrereqOrTechs);
-	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
-
 	pXML->GetChildXmlValByName(&m_iMaxGlobalInstances, "iMaxGlobalInstances");
 	pXML->GetChildXmlValByName(&m_iMaxTeamInstances, "iMaxTeamInstances");
 	pXML->GetChildXmlValByName(&m_iProductionCost, "iCost");
@@ -17800,20 +15574,6 @@ bool CvProjectInfo::read(CvXMLLoadUtility* pXML)
 
 	pXML->GetChildXmlValByName(&m_bSpaceship, "bSpaceship");
 	pXML->GetChildXmlValByName(&m_bAllowsNukes, "bAllowsNukes");
-
-	// RelocateDirection (added by Trait Workshop): one of the eight DIRECTION_* of GlobalTypes.xml
-	pXML->GetChildXmlValByName(szTextVal, "RelocateDirection");
-	m_iRelocateDirection = NO_DIRECTION;
-	if (szTextVal.GetLength() > 0 && szTextVal != "NONE")
-	{
-		m_iRelocateDirection = GC.getTypesEnum(szTextVal);
-		if (m_iRelocateDirection < 0 || m_iRelocateDirection >= NUM_DIRECTION_TYPES)
-		{
-			FAssertMsg(false, "RelocateDirection must be one of the DIRECTION_* types");
-			m_iRelocateDirection = NO_DIRECTION;
-		}
-	}
-
 	pXML->GetChildXmlValByName(m_szMovieArtDef, "MovieDefineTag");
 
 	pXML->SetVariableListTagPair(&m_piBonusProductionModifier, "BonusProductionModifiers", sizeof(GC.getBonusInfo((BonusTypes)0)), GC.getNumBonusInfos());
@@ -17824,6 +15584,8 @@ bool CvProjectInfo::read(CvXMLLoadUtility* pXML)
 
 	pXML->GetChildXmlValByName(szTextVal, "CreateSound");
 	setCreateSound(szTextVal);
+
+	readTraitWorkshop(pXML);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 
 	return true;
 }
@@ -22032,9 +19794,9 @@ CvEventTriggerInfo::CvEventTriggerInfo() :
 	m_bHeadquarters(false),
 	m_bProbabilityUnitMultiply(false),
 	m_bProbabilityBuildingMultiply(false),
-	m_bPrereqEventCity(false),
-	m_bNoIgnore(false)
+	m_bPrereqEventCity(false)
 {
+	initTraitWorkshop();	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 CvEventTriggerInfo::~CvEventTriggerInfo()
@@ -22671,29 +20433,14 @@ void CvEventTriggerInfo::read(FDataStreamBase* stream)
 	stream->ReadString(m_szPythonCanDoCity);
 	stream->ReadString(m_szPythonCanDoUnit);
 
-	// uiFlag 0: cache written before PrereqOrTraits existed
-	if (uiFlag > 0)
-	{
-		readPrereqOrTraits(stream, m_aiPrereqOrTraits);
-	}
-	else
-	{
-		m_aiPrereqOrTraits.clear();
-	}
-
-	// uiFlag < 2: cache written before bNoIgnore existed (added by Trait Workshop)
-	m_bNoIgnore = false;
-	if (uiFlag > 1)
-	{
-		stream->Read(&m_bNoIgnore);
-	}
+	readTraitWorkshop(stream, uiFlag);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 void CvEventTriggerInfo::write(FDataStreamBase* stream)
 {
 	CvInfoBase::write(stream);
 
-	uint uiFlag=2;	// 1: PrereqOrTraits, 2: bNoIgnore (added by Trait Workshop)
+	uint uiFlag=SAVE_FLAG_TRAIT_WORKSHOP_BLOCK;	// changed by Trait Workshop (BtS: 0)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iPercentGamesActive);
@@ -22837,8 +20584,8 @@ void CvEventTriggerInfo::write(FDataStreamBase* stream)
 	stream->WriteString(m_szPythonCanDo);
 	stream->WriteString(m_szPythonCanDoCity);
 	stream->WriteString(m_szPythonCanDoUnit);
-	writePrereqOrTraits(stream, m_aiPrereqOrTraits);
-	stream->Write(m_bNoIgnore);
+
+	writeTraitWorkshop(stream);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 bool CvEventTriggerInfo::read(CvXMLLoadUtility* pXML)
@@ -22964,10 +20711,6 @@ bool CvEventTriggerInfo::read(CvXMLLoadUtility* pXML)
 
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
-
-	// PrereqOrTraits, bNoIgnore (added by Trait Workshop)
-	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
-	pXML->GetChildXmlValByName(&m_bNoIgnore, "bNoIgnore");
 
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(),"AndPreReqs"))
 	{
@@ -23378,6 +21121,8 @@ bool CvEventTriggerInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(m_szPythonCanDo, "PythonCanDo");
 	pXML->GetChildXmlValByName(m_szPythonCanDoCity, "PythonCanDoCity");
 	pXML->GetChildXmlValByName(m_szPythonCanDoUnit, "PythonCanDoUnit");
+
+	readTraitWorkshop(pXML);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 
 	return true;
 }
@@ -24514,13 +22259,9 @@ bool CvEventInfo::readPass2(CvXMLLoadUtility* pXML)
 //  PURPOSE :   Default constructor
 //
 //------------------------------------------------------------------------------------------------------
-CvEspionageMissionInfo::CvEspionageMissionInfo() :
-m_bKillGreatPerson(false),
-m_bKidnapGreatPerson(false),
-m_bSwitchAnyCivic(false),
-m_bSwitchAnyReligion(false),
-m_bSwitchNoReligion(false)
+CvEspionageMissionInfo::CvEspionageMissionInfo()
 {
+	initTraitWorkshop();	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 //------------------------------------------------------------------------------------------------------
@@ -24732,14 +22473,8 @@ bool CvEspionageMissionInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iCounterespionageNumTurns, "iCounterespionageNumTurns");
 	pXML->GetChildXmlValByName(&m_iCounterespionageMod, "iCounterespionageMod");
 	pXML->GetChildXmlValByName(&m_iDifficultyMod, "iDifficultyMod");
-	// Added by Trait Workshop. The traits are loaded before the espionage missions
-	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
-	readTypeList(pXML, "DisableTraits", m_aiDisableTraits);
-	pXML->GetChildXmlValByName(&m_bKillGreatPerson, "bKillGreatPerson");
-	pXML->GetChildXmlValByName(&m_bKidnapGreatPerson, "bKidnapGreatPerson");
-	pXML->GetChildXmlValByName(&m_bSwitchAnyCivic, "bSwitchAnyCivic");
-	pXML->GetChildXmlValByName(&m_bSwitchAnyReligion, "bSwitchAnyReligion");
-	pXML->GetChildXmlValByName(&m_bSwitchNoReligion, "bSwitchNoReligion");
+
+	readTraitWorkshop(pXML);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 
 	return true;
 }

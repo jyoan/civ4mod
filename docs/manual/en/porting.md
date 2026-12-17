@@ -24,6 +24,7 @@ The code of the mod is mostly in its own files. Copy them into your source folde
 | `CvAqueduct.cpp`, `CvBarbarianAllies.cpp`, `CvCityRelocate.cpp`, `CvCivicSlots.cpp`, `CvExcommunication.cpp`, `CvFoundingVassal.cpp`, `CvGreatPeople.cpp`, `CvLabyrinth.cpp`, `CvLendLease.cpp`, `CvMapWrap.cpp`, `CvRegions.cpp`, `CvRevealedPlans.cpp`, `CvRivers.cpp`, `CvSeaStart.cpp`, `CvTraitBonuses.cpp`, `CvTunnels.cpp` | One mechanism each (long aqueducts, the allies of the barbarians, cities that move, several civics in one civic option, excommunication and crusades, vassals and masters made at the first city, great people, the labyrinth, lending units, the connected edges of the map, regions, revealed plans, digging rivers, the start at sea, the resources of the traits, tunnels). The comment at the top of each file says what is in it and which functions start it. |
 | `CvCityTags.cpp`, `CvGameTags.cpp`, `CvGameTextMgrTags.cpp`, `CvInfoTags.cpp`, `CvPlayerTags.cpp`, `CvPlayerAITags.cpp`, `CvPlotTags.cpp`, `CvTeamTags.cpp`, `CvUnitTags.cpp`, `CvUnitAITags.cpp` | The other functions that the mod added to a class of BtS, one file for each class (the getters of the tags, the effects, the help texts, the AI values). |
 | `CvInfosReadUtils.h`, `CvGameTextMgrUtils.h` | Helpers shared by several files: reading lists of tags from the XML and the cache, and parts of the help texts. |
+| `CvInfoBlocks.cpp` | The tags of the mod in the info classes: their default values, the arrays that the destructors free, the reading from the XML and the cache (see "Infos" below). |
 | `CvSaveBlocks.cpp` | The data of the mod in the saves (see "Saves" below). |
 | `CvSaveLegacy.cpp` | Loading the saves of Trait Workshop before 3.0. **Leave it out** (see "Saves"). |
 | `CyCityInterface2.cpp`, `CyInfoInterface4.cpp` | More Python functions for `CyCity` and for the info classes (see "Python" below). |
@@ -37,13 +38,13 @@ Taking the whole mod is the way that has been tested. To leave out one mechanism
 The mod changes 78 files of BtS. Since version 3.0 the files of BtS hold only what cannot be somewhere else:
 
 - **Headers:** the new members and the declarations of the new functions, mostly in blocks at the end of a class or next to the members that they belong to.
-- **Constructors, `reset()` and destructors:** the initialization of the new members and of their arrays.
+- **Constructors, `reset()` and destructors:** the initialization of the new members and of their arrays. In the info classes it is one call (see "Infos").
 - **Calls:** the places where the code of BtS calls the code of the mod (for example, when a city is founded, at the start of a turn, in a combat, in the yield of a plot).
-- **Lines inside the functions of BtS:** a new condition or a new term in a function of BtS. Most of them are in the AI (`CvPlayerAI.cpp`, `CvCityAI.cpp`, `CvUnitAI.cpp`), the help texts (`CvGameTextMgr.cpp`) and the infos (`CvInfos.cpp`). Merge these by hand.
+- **Lines inside the functions of BtS:** a new condition or a new term in a function of BtS. Most of them are in the AI (`CvPlayerAI.cpp`, `CvCityAI.cpp`, `CvUnitAI.cpp`) and the help texts (`CvGameTextMgr.cpp`). Merge these by hand.
 - **Saves:** one call at the end of `read` and `write` (see "Saves").
 - **Functions of BtS with new parameters.** All the new parameters have default values, so the calls of your mod still compile: `CvCity::hurryCost`, `getHurryCost`, `getHurryCostModifier` (`eHurry`), `CvCity::getRevoltTestProbability` (`eCulturalOwner`), `CvPlayer::getEspionageSpending` (`iTotalPoints`), `CvPlayer::canForceCivics`, `canForceReligion` (`bAnyCivic`, `bAnyReligion`), `CvPlayerAI::AI_goldPerTurnTradeVal`, `AI_goldTradeValuePercent` (`eGiver`), `CvPlayerAI::AI_espionageVal` (`bIgnoreCost`), `CvPlot::canHaveFeature` (`bAsRiver`), `CvSelectionGroup::groupBuild` (`iPlotIndex`), `CvTeamAI::AI_startWarVal` (`bIgnoreCloseness`), `CvUnit::build` (`pPlot`).
 
-The largest changes are in `CvInfos.h` and `CvInfos.cpp` (the tags of the infos: members, getters, `read` from the XML, `read` and `write` of the cache), `CvGameTextMgr.cpp`, `CvPlayer.cpp`, `CvCity.cpp`, `CvPlayerAI.cpp` and `CvUnit.cpp`.
+The largest changes are in `CvInfos.h` (the members and the getters of the tags of the infos), `CvGameTextMgr.cpp`, `CvPlayer.cpp`, `CvCity.cpp`, `CvPlayerAI.cpp` and `CvUnit.cpp`.
 
 The mod adds no virtual function to the classes that the exe uses, and it does not change the order of their virtual functions. It adds only members and non-virtual functions, so the DLL keeps working with the exe of BtS.
 
@@ -83,11 +84,26 @@ Each class that is saved (`CvPlayer`, `CvCity`, `CvCityAI`, `CvUnit`, `CvPlot`, 
 In your mod:
 
 1. At the end of `write`, after the data of your own mod, call `writeTraitWorkshop(pStream)` (in `CvCityAI`: `AI_writeTraitWorkshop`). At the end of `read`, in the same order, call `readTraitWorkshop(pStream)` (`AI_readTraitWorkshop`). In `CvMap::read` the call comes before `setup()`.
-2. Leave out `CvSaveLegacy.cpp`, the functions `readLegacy` and `AI_readLegacy`, the branch `if (uiFlag < SAVE_FLAG_TRAIT_WORKSHOP_BLOCK)` at the start of each `read`, and the constant `SAVE_FLAG_TRAIT_WORKSHOP_BLOCK`. They read the saves of Trait Workshop before 3.0, and your saves never had that format. Keep your own version numbers (`uiFlag`) of the classes.
+2. Leave out `CvSaveLegacy.cpp`, the functions `readLegacy` and `AI_readLegacy`, and the branch `if (uiFlag < SAVE_FLAG_TRAIT_WORKSHOP_BLOCK)` at the start of each `read`. They read the saves of Trait Workshop before 3.0, and your saves never had that format. Keep your own version numbers (`uiFlag`) of the classes. Keep the constant `SAVE_FLAG_TRAIT_WORKSHOP_BLOCK` (`CvDefines.h`): the infos use it (see "Infos").
 3. To keep loading the saves that your mod made before you took in Trait Workshop, raise your own `uiFlag` of each class and call `readTraitWorkshop` only when the number is higher (`if (uiFlag > N)`). The older saves have no block, so the data of the mod keeps the values of `reset()`.
 4. The arrays of the city plots (`m_pabWorkingPlot` of `CvCity`, `m_aiBestBuildValue` and `m_aeBestBuild` of `CvCityAI`) have `NUM_MAX_CITY_PLOTS` entries. The save of BtS keeps its 21 entries (`NUM_DEFAULT_CITY_PLOTS`) at the place of BtS. The other entries and the radius of the city are in the block.
 
-The cache of the infos (the `read` and `write` of the info classes, for the `*.dat` files of the `cache` folder) has its own version numbers. It is made again when the files change, so old caches do not need to be read.
+## Infos
+
+The info classes with tags of the mod (14 classes of `CvInfos.h`: techs, specialists, promotions, units, civics, buildings, civilizations, builds, improvements, bonuses, votes, projects, event triggers and espionage missions) keep the text of BtS in `CvInfos.cpp`. Each of their functions calls one function of `CvInfoBlocks.cpp`:
+
+| Function of BtS | Call |
+|---|---|
+| Constructor | `initTraitWorkshop();` at the end |
+| Destructor | `uninitTraitWorkshop();` at the end |
+| `read(CvXMLLoadUtility*)` | `readTraitWorkshop(pXML);` before `return true;` |
+| `readPass2` (promotions, improvements) | `readPass2TraitWorkshop(pXML);` before `return true;` |
+| `read(FDataStreamBase*)` | `readTraitWorkshop(stream);` at the end |
+| `write(FDataStreamBase*)` | `writeTraitWorkshop(stream);` at the end |
+
+Add the same calls to the functions of your mod. In the cache functions (`read` and `write` with `FDataStreamBase*`, for the `*.dat` files of the `cache` folder) they come after the data of your own mod, in the same order. Call `readTraitWorkshop(stream)` without a second value. The mod passes the version number of the class there only to read the caches of BtS and of Trait Workshop before 3.0. Civ4 does not seem to use the cache of the infos for mods (the `cache` folder holds only the lists of the files), and it makes the cache again when the files change, so old caches do not need to be read.
+
+A few lines of the mod are still inside other functions of `CvInfos.cpp`: the spells in the functions of `CvActionInfo`, and `PrereqOrTraits` in the `read` of `CvProcessInfo` and `CvCorporationInfo`.
 
 ## XML
 
