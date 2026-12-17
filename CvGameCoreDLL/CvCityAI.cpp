@@ -9619,6 +9619,13 @@ void CvCityAI::read(FDataStreamBase* pStream)
 	uint uiFlag=0;
 	pStream->Read(&uiFlag);	// flags for expansion
 
+	// added by Trait Workshop: the saves of BtS and of Trait Workshop before 3.0 (CvSaveLegacy.cpp)
+	if (uiFlag < SAVE_FLAG_TRAIT_WORKSHOP_BLOCK)
+	{
+		AI_readLegacy(pStream, uiFlag);
+		return;
+	}
+
 	pStream->Read(&m_iEmphasizeAvoidGrowthCount);
 	pStream->Read(&m_iEmphasizeGreatPeopleCount);
 	pStream->Read(&m_bAssignWorkDirty);
@@ -9630,23 +9637,8 @@ void CvCityAI::read(FDataStreamBase* pStream)
 	pStream->Read(NUM_YIELD_TYPES, m_aiEmphasizeYieldCount);
 	pStream->Read(NUM_COMMERCE_TYPES, m_aiEmphasizeCommerceCount);
 	pStream->Read(&m_bForceEmphasizeCulture);
-	// uiFlag 0: saved before the city plot radius existed, with the 21 plots of radius 2 (changed by Trait Workshop)
-	// uiFlag < 2: saved before the fourth ring existed, with the 37 plots of radius 3 (changed by Trait Workshop)
-	if (uiFlag > 1)
-	{
-		pStream->Read(NUM_MAX_CITY_PLOTS, m_aiBestBuildValue);
-		pStream->Read(NUM_MAX_CITY_PLOTS, (int*)m_aeBestBuild);
-	}
-	else if (uiFlag > 0)
-	{
-		pStream->Read(NUM_RADIUS_3_CITY_PLOTS, m_aiBestBuildValue);
-		pStream->Read(NUM_RADIUS_3_CITY_PLOTS, (int*)m_aeBestBuild);
-	}
-	else
-	{
-		pStream->Read(NUM_DEFAULT_CITY_PLOTS, m_aiBestBuildValue);
-		pStream->Read(NUM_DEFAULT_CITY_PLOTS, (int*)m_aeBestBuild);
-	}
+	pStream->Read(NUM_DEFAULT_CITY_PLOTS, m_aiBestBuildValue);	// changed by Trait Workshop: the plots of the larger radii are in the block of the mod
+	pStream->Read(NUM_DEFAULT_CITY_PLOTS, (int*)m_aeBestBuild);	// changed by Trait Workshop: the plots of the larger radii are in the block of the mod
 	pStream->Read(GC.getNumEmphasizeInfos(), m_pbEmphasize);
 	pStream->Read(NUM_YIELD_TYPES, m_aiSpecialYieldMultiplier);
 	pStream->Read(&m_iCachePlayerClosenessTurn);
@@ -9656,6 +9648,8 @@ void CvCityAI::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iNeededFloatingDefendersCacheTurn);
 	pStream->Read(&m_iWorkersNeeded);
 	pStream->Read(&m_iWorkersHave);
+
+	AI_readTraitWorkshop(pStream);	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
 }
 
 //
@@ -9665,7 +9659,7 @@ void CvCityAI::write(FDataStreamBase* pStream)
 {
 	CvCity::write(pStream);
 
-	uint uiFlag=2;	// 2: fourth ring of city plots (changed by Trait Workshop)
+	uint uiFlag=SAVE_FLAG_TRAIT_WORKSHOP_BLOCK;	// changed by Trait Workshop (BtS: 0)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iEmphasizeAvoidGrowthCount);
@@ -9679,8 +9673,8 @@ void CvCityAI::write(FDataStreamBase* pStream)
 	pStream->Write(NUM_YIELD_TYPES, m_aiEmphasizeYieldCount);
 	pStream->Write(NUM_COMMERCE_TYPES, m_aiEmphasizeCommerceCount);
 	pStream->Write(m_bForceEmphasizeCulture);
-	pStream->Write(NUM_MAX_CITY_PLOTS, m_aiBestBuildValue);
-	pStream->Write(NUM_MAX_CITY_PLOTS, (int*)m_aeBestBuild);
+	pStream->Write(NUM_DEFAULT_CITY_PLOTS, m_aiBestBuildValue);	// changed by Trait Workshop: the plots of the larger radii are in the block of the mod
+	pStream->Write(NUM_DEFAULT_CITY_PLOTS, (int*)m_aeBestBuild);	// changed by Trait Workshop: the plots of the larger radii are in the block of the mod
 	pStream->Write(GC.getNumEmphasizeInfos(), m_pbEmphasize);
 	pStream->Write(NUM_YIELD_TYPES, m_aiSpecialYieldMultiplier);
 	pStream->Write(m_iCachePlayerClosenessTurn);
@@ -9690,4 +9684,6 @@ void CvCityAI::write(FDataStreamBase* pStream)
 	pStream->Write(m_iNeededFloatingDefendersCacheTurn);
 	pStream->Write(m_iWorkersNeeded);
 	pStream->Write(m_iWorkersHave);
+
+	AI_writeTraitWorkshop(pStream);	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
 }

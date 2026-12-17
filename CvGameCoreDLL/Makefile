@@ -129,6 +129,8 @@ OBJS = \
 	$(INTDIR)\CvReplayMessage.obj \
 	$(INTDIR)\CvRevealedPlans.obj \
 	$(INTDIR)\CvRivers.obj \
+	$(INTDIR)\CvSaveBlocks.obj \
+	$(INTDIR)\CvSaveLegacy.obj \
 	$(INTDIR)\CvSeaStart.obj \
 	$(INTDIR)\CvSelectionGroup.obj \
 	$(INTDIR)\CvSelectionGroupAI.obj \

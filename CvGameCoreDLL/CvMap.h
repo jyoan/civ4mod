@@ -279,6 +279,12 @@ public:
 	DllExport virtual void read(FDataStreamBase* pStream);
 	DllExport virtual void write(FDataStreamBase* pStream);
 
+	// added by Trait Workshop: the data of the mod at the end of the save (CvSaveBlocks.cpp), and the saves of BtS and of
+	// Trait Workshop before 3.0 (CvSaveLegacy.cpp)
+	void readTraitWorkshop(FDataStreamBase* pStream);
+	void writeTraitWorkshop(FDataStreamBase* pStream);
+	void readLegacy(FDataStreamBase* pStream, uint uiFlag);
+
 	void rebuild(int iGridW, int iGridH, int iTopLatitude, int iBottomLatitude, bool bWrapX, bool bWrapY, WorldSizeTypes eWorldSize, ClimateTypes eClimate, SeaLevelTypes eSeaLevel, int iNumCustomMapOptions, CustomMapOptionTypes * eCustomMapOptions);		// Exposed to Python
 
 protected:

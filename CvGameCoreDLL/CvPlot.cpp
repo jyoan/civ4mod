@@ -8944,6 +8944,13 @@ void CvPlot::read(FDataStreamBase* pStream)
 	uint uiFlag=0;
 	pStream->Read(&uiFlag);	// flags for expansion
 
+	// added by Trait Workshop: the saves of BtS and of Trait Workshop before 3.0 (CvSaveLegacy.cpp)
+	if (uiFlag < SAVE_FLAG_TRAIT_WORKSHOP_BLOCK)
+	{
+		readLegacy(pStream, uiFlag);
+		return;
+	}
+
 	pStream->Read(&m_iX);
 	pStream->Read(&m_iY);
 	pStream->Read(&m_iArea);
@@ -9157,24 +9164,7 @@ void CvPlot::read(FDataStreamBase* pStream)
 
 	m_units.Read(pStream);
 
-	// uiFlag < 1: saved before Transform of the improvements existed (added by Trait Workshop)
-	if (uiFlag > 0)
-	{
-		pStream->Read(&m_iTransformProgress);
-	}
-
-	// uiFlag < 2: saved before LongAqueduct of the traits existed (added by Trait Workshop)
-	if (uiFlag > 1)
-	{
-		pStream->Read(&m_iAqueductCount);
-		pStream->Read(&m_iFreshWaterAqueductCount);
-	}
-
-	// uiFlag < 3: saved before the labyrinth existed (added by Trait Workshop)
-	if (uiFlag > 2)
-	{
-		pStream->Read(&m_iLabyrinthWalls);
-	}
+	readTraitWorkshop(pStream);	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
 }
 
 //
@@ -9185,7 +9175,7 @@ void CvPlot::write(FDataStreamBase* pStream)
 {
 	uint iI;
 
-	uint uiFlag=3;	// 1: m_iTransformProgress, 2: m_iAqueductCount, m_iFreshWaterAqueductCount, 3: m_iLabyrinthWalls (added by Trait Workshop)
+	uint uiFlag=SAVE_FLAG_TRAIT_WORKSHOP_BLOCK;	// changed by Trait Workshop (BtS: 0)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iX);
@@ -9408,10 +9398,8 @@ void CvPlot::write(FDataStreamBase* pStream)
 	}
 
 	m_units.Write(pStream);
-	pStream->Write(m_iTransformProgress);	// added by Trait Workshop
-	pStream->Write(m_iAqueductCount);	// added by Trait Workshop
-	pStream->Write(m_iFreshWaterAqueductCount);	// added by Trait Workshop
-	pStream->Write(m_iLabyrinthWalls);	// added by Trait Workshop
+
+	writeTraitWorkshop(pStream);	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
 }
 
 void CvPlot::setLayoutDirty(bool bDirty)

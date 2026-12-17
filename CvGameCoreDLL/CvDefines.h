@@ -59,6 +59,11 @@
 // the same number, see CvPlot::getAqueductSourceWeight (added by Trait Workshop)
 #define MAX_LONG_AQUEDUCT_RANGE								(4)
 
+// The flag of the saved classes from Trait Workshop 3.0 on: the data of BtS is saved as in BtS and that of the mod in a block
+// at the end (CvSaveBlocks.cpp). Smaller flags: the saves of BtS and of Trait Workshop before 3.0 (CvSaveLegacy.cpp). A mod
+// that takes in Trait Workshop keeps its own flags instead (added by Trait Workshop)
+#define SAVE_FLAG_TRAIT_WORKSHOP_BLOCK						(100)
+
 // Char Count limit for edit boxes
 #define PREFERRED_EDIT_CHAR_COUNT							(15)
 #define MAX_GAMENAME_CHAR_COUNT								(32)

@@ -6363,6 +6363,13 @@ void CvTeam::read(FDataStreamBase* pStream)
 	uint uiFlag=0;
 	pStream->Read(&uiFlag);	// flags for expansion
 
+	// added by Trait Workshop: the saves of BtS and of Trait Workshop before 3.0 (CvSaveLegacy.cpp)
+	if (uiFlag < SAVE_FLAG_TRAIT_WORKSHOP_BLOCK)
+	{
+		readLegacy(pStream, uiFlag);
+		return;
+	}
+
 	pStream->Read(&m_iNumMembers);
 	pStream->Read(&m_iAliveCount);
 	pStream->Read(&m_iEverAliveCount);
@@ -6454,19 +6461,7 @@ void CvTeam::read(FDataStreamBase* pStream)
 		m_aeRevealedBonuses.push_back(eBonus);
 	}
 
-	// added by Trait Workshop
-	if (uiFlag > 0)
-	{
-		pStream->Read(&m_iCircumnavigatedOrder);
-	}
-	if (uiFlag > 1)
-	{
-		pStream->Read(MAX_TEAMS, m_abWarDeclaredOn);
-	}
-	if (uiFlag > 2)
-	{
-		pStream->Read(MAX_TEAMS, m_abFormerMaster);
-	}
+	readTraitWorkshop(pStream);	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
 }
 
 
@@ -6474,7 +6469,7 @@ void CvTeam::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 3;	// 1: m_iCircumnavigatedOrder, 2: m_abWarDeclaredOn, 3: m_abFormerMaster (added by Trait Workshop)
+	uint uiFlag = SAVE_FLAG_TRAIT_WORKSHOP_BLOCK;	// changed by Trait Workshop (BtS: 0)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iNumMembers);
@@ -6560,9 +6555,7 @@ void CvTeam::write(FDataStreamBase* pStream)
 		pStream->Write(*it);
 	}
 
-	pStream->Write(m_iCircumnavigatedOrder);	// added by Trait Workshop
-	pStream->Write(MAX_TEAMS, m_abWarDeclaredOn);	// added by Trait Workshop
-	pStream->Write(MAX_TEAMS, m_abFormerMaster);	// added by Trait Workshop
+	writeTraitWorkshop(pStream);	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
 }
 
 // CACHE: cache frequently used values

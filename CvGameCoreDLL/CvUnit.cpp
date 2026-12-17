@@ -12057,6 +12057,13 @@ void CvUnit::read(FDataStreamBase* pStream)
 	uint uiFlag=0;
 	pStream->Read(&uiFlag);	// flags for expansion
 
+	// added by Trait Workshop: the saves of BtS and of Trait Workshop before 3.0 (CvSaveLegacy.cpp)
+	if (uiFlag < SAVE_FLAG_TRAIT_WORKSHOP_BLOCK)
+	{
+		readLegacy(pStream, uiFlag);
+		return;
+	}
+
 	pStream->Read(&m_iID);
 	pStream->Read(&m_iGroupID);
 	pStream->Read(&m_iHotKeyNumber);
@@ -12131,20 +12138,6 @@ void CvUnit::read(FDataStreamBase* pStream)
 	{
 		pStream->Read(&m_bAirCombat);
 	}
-	if (uiFlag > 2)
-	{
-		pStream->Read(&m_bHasCasted);
-	}
-	if (uiFlag > 3)
-	{
-		pStream->Read(&m_iDuration);
-		pStream->Read(&m_iDelayedSpell);
-
-		if (m_iDelayedSpell >= GC.getNumSpellInfos())
-		{
-			m_iDelayedSpell = NO_SPELL;
-		}
-	}
 
 	pStream->Read((int*)&m_eOwner);
 	pStream->Read((int*)&m_eCapturingPlayer);
@@ -12165,9 +12158,6 @@ void CvUnit::read(FDataStreamBase* pStream)
 
 	pStream->Read(GC.getNumPromotionInfos(), m_pabHasPromotion);
 
-	// Not saved: the values of the promotions that setHasPromotion keeps (added by Trait Workshop)
-	updatePromotionCounts();
-
 	pStream->Read(GC.getNumTerrainInfos(), m_paiTerrainDoubleMoveCount);
 	pStream->Read(GC.getNumFeatureInfos(), m_paiFeatureDoubleMoveCount);
 	pStream->Read(GC.getNumTerrainInfos(), m_paiExtraTerrainAttackPercent);
@@ -12175,12 +12165,14 @@ void CvUnit::read(FDataStreamBase* pStream)
 	pStream->Read(GC.getNumFeatureInfos(), m_paiExtraFeatureAttackPercent);
 	pStream->Read(GC.getNumFeatureInfos(), m_paiExtraFeatureDefensePercent);
 	pStream->Read(GC.getNumUnitCombatInfos(), m_paiExtraUnitCombatModifier);
+
+	readTraitWorkshop(pStream);	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
 }
 
 
 void CvUnit::write(FDataStreamBase* pStream)
 {
-	uint uiFlag=4;	// 3: m_bHasCasted, 4: m_iDuration and m_iDelayedSpell (added by Trait Workshop)
+	uint uiFlag=SAVE_FLAG_TRAIT_WORKSHOP_BLOCK;	// changed by Trait Workshop (BtS: 2)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iID);
@@ -12249,9 +12241,6 @@ void CvUnit::write(FDataStreamBase* pStream)
 	// m_bInfoBarDirty not saved...
 	pStream->Write(m_bBlockading);
 	pStream->Write(m_bAirCombat);
-	pStream->Write(m_bHasCasted);
-	pStream->Write(m_iDuration);
-	pStream->Write(m_iDelayedSpell);
 
 	pStream->Write(m_eOwner);
 	pStream->Write(m_eCapturingPlayer);
@@ -12277,6 +12266,8 @@ void CvUnit::write(FDataStreamBase* pStream)
 	pStream->Write(GC.getNumFeatureInfos(), m_paiExtraFeatureAttackPercent);
 	pStream->Write(GC.getNumFeatureInfos(), m_paiExtraFeatureDefensePercent);
 	pStream->Write(GC.getNumUnitCombatInfos(), m_paiExtraUnitCombatModifier);
+
+	writeTraitWorkshop(pStream);	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
 }
 
 // Protected Functions...

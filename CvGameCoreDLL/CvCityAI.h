@@ -117,6 +117,12 @@ public:
 	void read(FDataStreamBase* pStream);
 	void write(FDataStreamBase* pStream);
 
+	// added by Trait Workshop: the data of the mod at the end of the save (CvSaveBlocks.cpp), and the saves of BtS and of
+	// Trait Workshop before 3.0 (CvSaveLegacy.cpp)
+	void AI_readTraitWorkshop(FDataStreamBase* pStream);
+	void AI_writeTraitWorkshop(FDataStreamBase* pStream);
+	void AI_readLegacy(FDataStreamBase* pStream, uint uiFlag);
+
 protected:
 
 	int m_iEmphasizeAvoidGrowthCount;

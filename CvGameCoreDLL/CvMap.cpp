@@ -1306,6 +1306,13 @@ void CvMap::read(FDataStreamBase* pStream)
 	uint uiFlag=0;
 	pStream->Read(&uiFlag);	// flags for expansion
 
+	// added by Trait Workshop: the saves of BtS and of Trait Workshop before 3.0 (CvSaveLegacy.cpp)
+	if (uiFlag < SAVE_FLAG_TRAIT_WORKSHOP_BLOCK)
+	{
+		readLegacy(pStream, uiFlag);
+		return;
+	}
+
 	pStream->Read(&m_iGridWidth);
 	pStream->Read(&m_iGridHeight);
 	pStream->Read(&m_iLandPlots);
@@ -1334,65 +1341,7 @@ void CvMap::read(FDataStreamBase* pStream)
 	// call the read of the free list CvArea class allocations
 	ReadStreamableFFreeListTrashArray(m_areas, pStream);
 
-	// Regions (added by Trait Workshop). Saves without them compute them on first use
-	if (uiFlag > 0)
-	{
-		int iNum;
-		int iI;
-		bool bNewWorld;
-
-		pStream->Read(&m_bRegionsCalculated);
-		if (m_bRegionsCalculated)
-		{
-			pStream->Read(&iNum);
-			m_aiPlotRegion.resize(iNum);
-			if (iNum > 0)
-			{
-				pStream->Read(iNum, &m_aiPlotRegion[0]);
-			}
-			pStream->Read(&iNum);
-			m_abRegionNewWorld.resize(iNum);
-			for (iI = 0; iI < iNum; iI++)
-			{
-				pStream->Read(&bNewWorld);
-				m_abRegionNewWorld[iI] = bNewWorld;
-			}
-			if ((int)m_aiPlotRegion.size() != numPlotsINLINE())
-			{
-				m_bRegionsCalculated = false;
-			}
-		}
-	}
-
-	// MapWrap of the traits (added by Trait Workshop). Older saves: the wrapping they have
-	if (uiFlag > 1)
-	{
-		pStream->Read(&m_bBaseWrapX);
-		pStream->Read(&m_bBaseWrapY);
-	}
-	else
-	{
-		m_bBaseWrapX = m_bWrapX;
-		m_bBaseWrapY = m_bWrapY;
-	}
-
-	// MapWrap/bMeltIce of the traits (added by Trait Workshop)
-	if (uiFlag > 2)
-	{
-		int iNum;
-
-		pStream->Read(&m_bIceMelted);
-		pStream->Read(&iNum);
-		m_aiMeltedIcePlots.resize(iNum);
-		m_aiMeltedIceFeatures.resize(iNum);
-		m_aiMeltedIceVarieties.resize(iNum);
-		if (iNum > 0)
-		{
-			pStream->Read(iNum, &m_aiMeltedIcePlots[0]);
-			pStream->Read(iNum, &m_aiMeltedIceFeatures[0]);
-			pStream->Read(iNum, &m_aiMeltedIceVarieties[0]);
-		}
-	}
+	readTraitWorkshop(pStream);	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
 
 	setup();
 }
@@ -1402,7 +1351,7 @@ void CvMap::read(FDataStreamBase* pStream)
 //
 void CvMap::write(FDataStreamBase* pStream)
 {
-	uint uiFlag=3;	// 1: regions, 2: the wrapping the map was made with, 3: the melted ice (added by Trait Workshop)
+	uint uiFlag=SAVE_FLAG_TRAIT_WORKSHOP_BLOCK;	// changed by Trait Workshop (BtS: 0)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iGridWidth);
@@ -1429,35 +1378,7 @@ void CvMap::write(FDataStreamBase* pStream)
 	// call the read of the free list CvArea class allocations
 	WriteStreamableFFreeListTrashArray(m_areas, pStream);
 
-	// Regions (added by Trait Workshop)
-	pStream->Write(m_bRegionsCalculated);
-	if (m_bRegionsCalculated)
-	{
-		pStream->Write((int)m_aiPlotRegion.size());
-		if (!m_aiPlotRegion.empty())
-		{
-			pStream->Write((int)m_aiPlotRegion.size(), &m_aiPlotRegion[0]);
-		}
-		pStream->Write((int)m_abRegionNewWorld.size());
-		for (iI = 0; iI < (int)m_abRegionNewWorld.size(); iI++)
-		{
-			pStream->Write((bool)m_abRegionNewWorld[iI]);
-		}
-	}
-
-	// MapWrap of the traits (added by Trait Workshop)
-	pStream->Write(m_bBaseWrapX);
-	pStream->Write(m_bBaseWrapY);
-
-	// MapWrap/bMeltIce of the traits (added by Trait Workshop)
-	pStream->Write(m_bIceMelted);
-	pStream->Write((int)m_aiMeltedIcePlots.size());
-	if (!m_aiMeltedIcePlots.empty())
-	{
-		pStream->Write((int)m_aiMeltedIcePlots.size(), &m_aiMeltedIcePlots[0]);
-		pStream->Write((int)m_aiMeltedIceFeatures.size(), &m_aiMeltedIceFeatures[0]);
-		pStream->Write((int)m_aiMeltedIceVarieties.size(), &m_aiMeltedIceVarieties[0]);
-	}
+	writeTraitWorkshop(pStream);	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
 }
 
 

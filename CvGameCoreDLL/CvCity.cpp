@@ -12483,6 +12483,13 @@ void CvCity::read(FDataStreamBase* pStream)
 	uint uiFlag=0;
 	pStream->Read(&uiFlag);	// flags for expansion
 
+	// added by Trait Workshop: the saves of BtS and of Trait Workshop before 3.0 (CvSaveLegacy.cpp)
+	if (uiFlag < SAVE_FLAG_TRAIT_WORKSHOP_BLOCK)
+	{
+		readLegacy(pStream, uiFlag);
+		return;
+	}
+
 	pStream->Read(&m_iID);
 	pStream->Read(&m_iX);
 	pStream->Read(&m_iY);
@@ -12643,23 +12650,7 @@ void CvCity::read(FDataStreamBase* pStream)
 	pStream->Read(GC.getNumBuildingInfos(), m_paiNumRealBuilding);
 	pStream->Read(GC.getNumBuildingInfos(), m_paiNumFreeBuilding);
 
-	// uiFlag 0: saved before the city plot radius existed, with the 21 plots of radius 2 (changed by Trait Workshop)
-	// uiFlag < 9: saved before the fourth ring existed, with the 37 plots of radius 3 (changed by Trait Workshop)
-	if (uiFlag > 8)
-	{
-		pStream->Read(&m_iPlotRadius);
-		pStream->Read(NUM_MAX_CITY_PLOTS, m_pabWorkingPlot);
-	}
-	else if (uiFlag > 0)
-	{
-		pStream->Read(&m_iPlotRadius);
-		pStream->Read(NUM_RADIUS_3_CITY_PLOTS, m_pabWorkingPlot);
-	}
-	else
-	{
-		m_iPlotRadius = CITY_PLOTS_DEFAULT_RADIUS;
-		pStream->Read(NUM_DEFAULT_CITY_PLOTS, m_pabWorkingPlot);
-	}
+	pStream->Read(NUM_DEFAULT_CITY_PLOTS, m_pabWorkingPlot);	// changed by Trait Workshop: the plots of the larger radii are in the block of the mod
 	pStream->Read(GC.getNumReligionInfos(), m_pabHasReligion);
 	pStream->Read(GC.getNumCorporationInfos(), m_pabHasCorporation);
 
@@ -12729,95 +12720,14 @@ void CvCity::read(FDataStreamBase* pStream)
 		m_aBuildingHealthChange.push_back(std::make_pair((BuildingClassTypes)iBuildingClass, iChange));
 	}
 
-	// uiFlag < 2: saved before the world wonder changes of buildings existed (added by Trait Workshop)
-	if (uiFlag > 1)
-	{
-		pStream->Read(NUM_YIELD_TYPES, m_aiDynamicBuildingYield);
-	}
-
-	// uiFlag < 3: saved before the tech changes of buildings existed (added by Trait Workshop)
-	if (uiFlag > 2)
-	{
-		pStream->Read(GC.getNumSpecialistInfos(), m_paiBuildingChangeSpecialist);
-	}
-
-	// uiFlag < 4: saved before the changes per angry citizen and per unhealthiness existed (added by Trait Workshop)
-	if (uiFlag > 3)
-	{
-		pStream->Read(NUM_YIELD_TYPES, m_aiAngryYield);
-		pStream->Read(NUM_YIELD_TYPES, m_aiUnhealthyYield);
-		pStream->Read(NUM_COMMERCE_TYPES, m_aiAngryCommerce);
-		pStream->Read(NUM_COMMERCE_TYPES, m_aiUnhealthyCommerce);
-	}
-
-	// uiFlag < 5: saved before iCultureRangeChange existed, the plots count the culture level (added by Trait Workshop)
-	if (uiFlag > 4)
-	{
-		pStream->Read(&m_iCultureRange);
-	}
-	else
-	{
-		m_iCultureRange = getCultureLevel();
-	}
-
-	// uiFlag < 6: saved before HurryUnitExperiences existed (added by Trait Workshop)
-	m_eHurriedUnit = NO_UNIT;
-	m_eHurriedUnitHurry = NO_HURRY;
-	if (uiFlag > 5)
-	{
-		pStream->Read((int*)&m_eHurriedUnit);
-		pStream->Read((int*)&m_eHurriedUnitHurry);
-	}
-
-	// uiFlag < 7: saved before m_iImprovementProduction existed (added by Trait Workshop)
-	m_iImprovementProduction = 0;
-	if (uiFlag > 6)
-	{
-		pStream->Read(&m_iImprovementProduction);
-	}
-
-	// uiFlag < 8: saved before m_eFormerCapitalOwner and m_bAcquiredByConquest existed (added by Trait Workshop)
-	m_eFormerCapitalOwner = NO_PLAYER;
-	m_bAcquiredByConquest = false;
-	if (uiFlag > 7)
-	{
-		pStream->Read((int*)&m_eFormerCapitalOwner);
-		pStream->Read(&m_bAcquiredByConquest);
-	}
-
-	// uiFlag < 10: saved before the absorbed bonuses existed (added by Trait Workshop). m_paiFreeBonus holds them too
-	if (uiFlag > 9)
-	{
-		pStream->Read(GC.getNumBonusInfos(), m_paiAbsorbedBonus);
-	}
-
-	// uiFlag < 11: saved before LongAqueduct of the traits existed (added by Trait Workshop)
-	if (uiFlag > 10)
-	{
-		pStream->Read(&m_iAqueductSourceX);
-		pStream->Read(&m_iAqueductSourceY);
-		pStream->Read(&m_bAqueductFreshWater);
-	}
-
-	// uiFlag < 12: saved before BonusCountYields of the traits existed (added by Trait Workshop)
-	if (uiFlag > 11)
-	{
-		pStream->Read(NUM_YIELD_TYPES, m_aiBonusCountYield);
-	}
-
-	// not saved (added by Trait Workshop): the wonder in production when the game was saved counts as announced
-	m_eRevealedWonderProduction = getProductionBuilding();
-	if (m_eRevealedWonderProduction != NO_BUILDING && !isWorldWonderClass((BuildingClassTypes)GC.getBuildingInfo(m_eRevealedWonderProduction).getBuildingClassType()))
-	{
-		m_eRevealedWonderProduction = NO_BUILDING;
-	}
+	readTraitWorkshop(pStream);	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
 }
 
 void CvCity::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag=12;	// 12: m_aiBonusCountYield, 11: m_iAqueductSourceX, m_iAqueductSourceY, m_bAqueductFreshWater, 10: m_paiAbsorbedBonus, 9: fourth ring of city plots, 8: m_eFormerCapitalOwner, m_bAcquiredByConquest, 1: plot radius, 2: m_aiDynamicBuildingYield, 3: m_paiBuildingChangeSpecialist, 4: m_aiAngryYield, m_aiUnhealthyYield, m_aiAngryCommerce, m_aiUnhealthyCommerce, 5: m_iCultureRange, 6: m_eHurriedUnit, m_eHurriedUnitHurry, 7: m_iImprovementProduction (added by Trait Workshop)
+	uint uiFlag=SAVE_FLAG_TRAIT_WORKSHOP_BLOCK;	// changed by Trait Workshop (BtS: 0)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iID);
@@ -12980,8 +12890,7 @@ void CvCity::write(FDataStreamBase* pStream)
 	pStream->Write(GC.getNumBuildingInfos(), m_paiNumRealBuilding);
 	pStream->Write(GC.getNumBuildingInfos(), m_paiNumFreeBuilding);
 
-	pStream->Write(m_iPlotRadius);
-	pStream->Write(NUM_MAX_CITY_PLOTS, m_pabWorkingPlot);
+	pStream->Write(NUM_DEFAULT_CITY_PLOTS, m_pabWorkingPlot);	// changed by Trait Workshop: the plots of the larger radii are in the block of the mod
 	pStream->Write(GC.getNumReligionInfos(), m_pabHasReligion);
 	pStream->Write(GC.getNumCorporationInfos(), m_pabHasCorporation);
 
@@ -13034,23 +12943,7 @@ void CvCity::write(FDataStreamBase* pStream)
 		pStream->Write((*it).second);
 	}
 
-	pStream->Write(NUM_YIELD_TYPES, m_aiDynamicBuildingYield);
-	pStream->Write(GC.getNumSpecialistInfos(), m_paiBuildingChangeSpecialist);
-	pStream->Write(NUM_YIELD_TYPES, m_aiAngryYield);
-	pStream->Write(NUM_YIELD_TYPES, m_aiUnhealthyYield);
-	pStream->Write(NUM_COMMERCE_TYPES, m_aiAngryCommerce);
-	pStream->Write(NUM_COMMERCE_TYPES, m_aiUnhealthyCommerce);
-	pStream->Write(m_iCultureRange);
-	pStream->Write(m_eHurriedUnit);
-	pStream->Write(m_eHurriedUnitHurry);
-	pStream->Write(m_iImprovementProduction);
-	pStream->Write(m_eFormerCapitalOwner);
-	pStream->Write(m_bAcquiredByConquest);
-	pStream->Write(GC.getNumBonusInfos(), m_paiAbsorbedBonus);	// added by Trait Workshop
-	pStream->Write(m_iAqueductSourceX);	// added by Trait Workshop
-	pStream->Write(m_iAqueductSourceY);	// added by Trait Workshop
-	pStream->Write(m_bAqueductFreshWater);	// added by Trait Workshop
-	pStream->Write(NUM_YIELD_TYPES, m_aiBonusCountYield);	// added by Trait Workshop
+	writeTraitWorkshop(pStream);	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
 }
 
 

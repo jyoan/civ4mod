@@ -16640,6 +16640,13 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	uint uiFlag=0;
 	pStream->Read(&uiFlag);	// flags for expansion
 
+	// added by Trait Workshop: the saves of BtS and of Trait Workshop before 3.0 (CvSaveLegacy.cpp)
+	if (uiFlag < SAVE_FLAG_TRAIT_WORKSHOP_BLOCK)
+	{
+		readLegacy(pStream, uiFlag);
+		return;
+	}
+
 	pStream->Read(&m_iStartingX);
 	pStream->Read(&m_iStartingY);
 	pStream->Read(&m_iTotalPopulation);
@@ -16767,15 +16774,7 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	pStream->Read(MAX_PLAYERS, m_aiGoldPerTurnByPlayer);
 	pStream->Read(MAX_TEAMS, m_aiEspionageSpendingWeightAgainstTeam);
 
-	// FEAT_GLOBAL_SPELL was added by Trait Workshop (uiFlag 2)
-	if (uiFlag > 1)
-	{
-		pStream->Read(NUM_FEAT_TYPES, m_abFeatAccomplished);
-	}
-	else
-	{
-		pStream->Read(FEAT_GLOBAL_SPELL, m_abFeatAccomplished);
-	}
+	pStream->Read(NUM_FEAT_TYPES, m_abFeatAccomplished);
 	pStream->Read(NUM_PLAYEROPTION_TYPES, m_abOptions);
 
 	pStream->ReadString(m_szScriptData);
@@ -17099,197 +17098,7 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iPopRushHurryCount);
 	pStream->Read(&m_iInflationModifier);
 
-	// Traits given during the game were added by Trait Workshop (uiFlag 3)
-	if (uiFlag > 2)
-	{
-		pStream->Read(GC.getNumTraitInfos(), m_paiFreeTraitCount);
-	}
-	m_bHeldTraitsDirty = true;
-
-	// ConditionalFreeTraits (uiFlag 4)
-	if (uiFlag > 3)
-	{
-		pStream->Read(GC.getNumTraitInfos(), m_paiConditionalTraitCount);
-	}
-
-	// GlobalBuildingExtraCommerces (uiFlag 5)
-	if (uiFlag > 4)
-	{
-		pStream->Read(GC.getNumBuildingClassInfos() * NUM_COMMERCE_TYPES, m_paiBuildingClassExtraCommerce);
-	}
-
-	// SpecialistCommerceChanges of the traits (uiFlag 8). Older saves have none (the traits of the start are not processed again)
-	if (uiFlag > 7)
-	{
-		pStream->Read(GC.getNumSpecialistInfos() * NUM_COMMERCE_TYPES, m_paiSpecialistTypeExtraCommerce);
-	}
-
-	// PeaceAnger/iPerTurn of the traits (uiFlag 6)
-	if (uiFlag > 5)
-	{
-		pStream->Read(&m_iPeaceAngerTimes100);
-	}
-
-	// iMinUnitsKilled and iMinCitiesConquered of ConditionalFreeTraits (uiFlag 7)
-	if (uiFlag > 6)
-	{
-		pStream->Read(&m_iNumUnitsKilled);
-		pStream->Read(&m_iNumCitiesConquered);
-	}
-
-	// iAnarchyGoldenAgePercent of the traits (uiFlag 9)
-	if (uiFlag > 8)
-	{
-		pStream->Read(&m_iRevolutionAnarchyTurns);
-		pStream->Read(&m_iAnarchyTurnsSpent);
-	}
-
-	// bConquestLearnUniqueUnits and bConquestLearnUniqueBuildings of the traits (uiFlag 10)
-	if (uiFlag > 9)
-	{
-		pStream->Read(GC.getNumUnitClassInfos(), m_paiLearnedUnit);
-		pStream->Read(GC.getNumBuildingClassInfos(), m_paiLearnedBuilding);
-	}
-
-	// the players that have conquered a city of this player, for ConditionalCombat/iRevenge of the promotions (uiFlag 11)
-	if (uiFlag > 10)
-	{
-		pStream->Read(MAX_PLAYERS, m_abCityConqueredBy);
-	}
-
-	// Temporary traits (uiFlag 12)
-	if (uiFlag > 11)
-	{
-		pStream->Read(GC.getNumTraitInfos(), m_paiTraitTurns);
-	}
-
-	// bGainTraitsOnElimination of the traits (uiFlag 13)
-	if (uiFlag > 12)
-	{
-		pStream->Read((int*)&m_eLastConqueror);
-	}
-
-	// RandomBasicTraits of the traits (uiFlag 14)
-	if (uiFlag > 13)
-	{
-		pStream->Read(&m_iRandomBasicTraitTurn);
-		pStream->Read(GC.getNumTraitInfos(), m_paiRandomBasicTrait);
-	}
-
-	// GainTraitsOnFriendly of the traits (uiFlag 15)
-	if (uiFlag > 14)
-	{
-		pStream->Read(MAX_PLAYERS, m_abFriendlyTraitGainedFrom);
-	}
-
-	// Civic slots (uiFlag 16): the slots after slot 0, read above. Older saves have them empty (reset)
-	if (uiFlag > 15)
-	{
-		for (iI = GC.getNumCivicOptionInfos(); iI < getNumCivicEntries(); iI++)
-		{
-			pStream->Read((int*)&m_paeCivics[iI]);
-		}
-	}
-
-	// ExplorationRewards of the traits (uiFlag 17)
-	if (uiFlag > 16)
-	{
-		pStream->Read(NUM_EXPLORE_PLOT_TYPES, m_aiExploredPlotCount);
-		pStream->Read(NUM_EXPLORE_PLOT_TYPES * NUM_COMMERCE_TYPES, m_aiExplorationRemainder);
-	}
-
-	// FoundingVassal of the traits (uiFlag 18). Older saves: not done, not joined, the difficulty of the game (reset)
-	if (uiFlag > 17)
-	{
-		pStream->Read(&m_bFoundingVassalDone);
-		pStream->Read(&m_bFoundingVassal);
-		pStream->Read((int*)&m_eAIHandicap);
-	}
-
-	// The counters of the traits (uiFlag 19)
-	if (uiFlag > 18)
-	{
-		pStream->Read(GC.getNumTraitInfos(), m_paiTraitCounter);
-	}
-
-	// AttitudeCombatPercents of the traits (uiFlag 20)
-	if (uiFlag > 19)
-	{
-		pStream->Read(NUM_ATTITUDE_TYPES, m_aiAttitudeCombatCount);
-	}
-
-	// FoundingOverlord and iTributeDemandTurns of the traits (uiFlag 21). Older saves: not done, no master (reset)
-	if (uiFlag > 20)
-	{
-		pStream->Read(&m_bFoundingOverlordDone);
-		pStream->Read((int*)&m_eFoundingOverlord);
-		pStream->Read(&m_iIndependenceState);
-		pStream->Read(&m_iIndependenceWarTurn);
-		pStream->Read(&m_iLastTributeDemandTurn);
-	}
-
-	// Liberation of the traits (uiFlag 22). Older saves: none (reset)
-	if (uiFlag > 21)
-	{
-		pStream->Read(MAX_PLAYERS, m_aiLiberationAttitude);
-	}
-
-	// m_paiUnitClassTrained for iCostGrowthPercent of the units (uiFlag 23). Older saves: none (reset)
-	if (uiFlag > 22)
-	{
-		pStream->Read(GC.getNumUnitClassInfos(), m_paiUnitClassTrained);
-	}
-
-	// Excommunication (uiFlag 24). Older saves: none (reset)
-	if (uiFlag > 23)
-	{
-		int iReligion;
-		pStream->Read(&iReligion);
-		m_eExcommunicationReligion = (ReligionTypes)iReligion;
-		pStream->Read(&m_iExcommunicationUnhappiness);
-		pStream->Read(&m_iExcommunicationAttitude);
-		pStream->Read(&m_iExcommunicationDecayTurns);
-		pStream->Read(&m_iExcommunicationDecayTimer);
-	}
-
-	// Crusade (uiFlag 25). Older saves: none (reset)
-	if (uiFlag > 24)
-	{
-		int iVote;
-		pStream->Read(&iVote);
-		m_eCrusadeVote = (VoteTypes)iVote;
-		pStream->Read(&m_iCrusadeTurns);
-		pStream->Read(MAX_PLAYERS, m_abCrusader);
-	}
-
-	// Crusade/iCooldownTurns (uiFlag 26). Older saves: none (reset)
-	if (uiFlag > 25)
-	{
-		pStream->Read(&m_iCrusadeCooldown);
-	}
-
-	// bStockEspionageBeforeContact of the traits (uiFlag 27). Older saves: none (reset)
-	if (uiFlag > 26)
-	{
-		pStream->Read(&m_iStockedEspionage);
-	}
-
-	// Barbarian/bUseBonuses of the traits (uiFlag 28). Older saves: none (reset)
-	if (uiFlag > 27)
-	{
-		pStream->Read(GC.getNumBonusInfos(), m_paiBarbarianBonus);
-	}
-
-	// The vote and the vote source of the excommunication (uiFlag 29). Older saves: none, so an excommunication in progress
-	// neither stops new deals nor takes the votes away
-	if (uiFlag > 28)
-	{
-		int iValue;
-		pStream->Read(&iValue);
-		m_eExcommunicationVote = (VoteTypes)iValue;
-		pStream->Read(&iValue);
-		m_eExcommunicationVoteSource = (VoteSourceTypes)iValue;
-	}
+	readTraitWorkshop(pStream);	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
 }
 
 //
@@ -17300,7 +17109,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 29;	// 29: m_eExcommunicationVote and m_eExcommunicationVoteSource. 28: m_paiBarbarianBonus. 27: m_iStockedEspionage. 26: m_iCrusadeCooldown. 25: the crusade (m_eCrusadeVote, m_iCrusadeTurns, m_abCrusader). 24: the excommunication (m_eExcommunicationReligion...). 23: m_paiUnitClassTrained. 22: m_aiLiberationAttitude. 21: m_bFoundingOverlordDone, m_eFoundingOverlord, m_iIndependenceState, m_iIndependenceWarTurn and m_iLastTributeDemandTurn. 20: m_aiAttitudeCombatCount. 19: m_paiTraitCounter. 18: m_bFoundingVassalDone, m_bFoundingVassal and m_eAIHandicap. 17: m_aiExploredPlotCount and m_aiExplorationRemainder. 16: the civic slots after slot 0 (m_paeCivics). 2: FEAT_GLOBAL_SPELL, 3: m_paiFreeTraitCount, 4: m_paiConditionalTraitCount, 5: m_paiBuildingClassExtraCommerce, 6: m_iPeaceAngerTimes100, 7: m_iNumUnitsKilled and m_iNumCitiesConquered, 8: m_paiSpecialistTypeExtraCommerce, 9: m_iRevolutionAnarchyTurns and m_iAnarchyTurnsSpent, 10: m_paiLearnedUnit and m_paiLearnedBuilding, 11: m_abCityConqueredBy, 12: m_paiTraitTurns, 13: m_eLastConqueror, 14: m_iRandomBasicTraitTurn and m_paiRandomBasicTrait, 15: m_abFriendlyTraitGainedFrom (added by Trait Workshop)
+	uint uiFlag = SAVE_FLAG_TRAIT_WORKSHOP_BLOCK;	// changed by Trait Workshop (BtS: 1)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iStartingX);
@@ -17709,66 +17518,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	pStream->Write(m_iPopRushHurryCount);
 	pStream->Write(m_iInflationModifier);
 
-	pStream->Write(GC.getNumTraitInfos(), m_paiFreeTraitCount);
-	pStream->Write(GC.getNumTraitInfos(), m_paiConditionalTraitCount);
-	pStream->Write(GC.getNumBuildingClassInfos() * NUM_COMMERCE_TYPES, m_paiBuildingClassExtraCommerce);
-	pStream->Write(GC.getNumSpecialistInfos() * NUM_COMMERCE_TYPES, m_paiSpecialistTypeExtraCommerce);
-	pStream->Write(m_iPeaceAngerTimes100);
-	pStream->Write(m_iNumUnitsKilled);
-	pStream->Write(m_iNumCitiesConquered);
-	pStream->Write(m_iRevolutionAnarchyTurns);
-	pStream->Write(m_iAnarchyTurnsSpent);
-	pStream->Write(GC.getNumUnitClassInfos(), m_paiLearnedUnit);
-	pStream->Write(GC.getNumBuildingClassInfos(), m_paiLearnedBuilding);
-	pStream->Write(MAX_PLAYERS, m_abCityConqueredBy);
-	pStream->Write(GC.getNumTraitInfos(), m_paiTraitTurns);
-	pStream->Write(m_eLastConqueror);
-	pStream->Write(m_iRandomBasicTraitTurn);
-	pStream->Write(GC.getNumTraitInfos(), m_paiRandomBasicTrait);
-	pStream->Write(MAX_PLAYERS, m_abFriendlyTraitGainedFrom);
-
-	// Civic slots (uiFlag 16, added by Trait Workshop): the slots after slot 0
-	for (iI = GC.getNumCivicOptionInfos(); iI < getNumCivicEntries(); iI++)
-	{
-		pStream->Write(m_paeCivics[iI]);
-	}
-
-	// ExplorationRewards of the traits (uiFlag 17, added by Trait Workshop)
-	pStream->Write(NUM_EXPLORE_PLOT_TYPES, m_aiExploredPlotCount);
-	pStream->Write(NUM_EXPLORE_PLOT_TYPES * NUM_COMMERCE_TYPES, m_aiExplorationRemainder);
-
-	// FoundingVassal of the traits (uiFlag 18, added by Trait Workshop)
-	pStream->Write(m_bFoundingVassalDone);
-	pStream->Write(m_bFoundingVassal);
-	pStream->Write(m_eAIHandicap);
-	pStream->Write(GC.getNumTraitInfos(), m_paiTraitCounter);
-
-	// AttitudeCombatPercents of the traits (uiFlag 20, added by Trait Workshop)
-	pStream->Write(NUM_ATTITUDE_TYPES, m_aiAttitudeCombatCount);
-
-	// FoundingOverlord and iTributeDemandTurns of the traits (uiFlag 21, added by Trait Workshop)
-	pStream->Write(m_bFoundingOverlordDone);
-	pStream->Write(m_eFoundingOverlord);
-	pStream->Write(m_iIndependenceState);
-	pStream->Write(m_iIndependenceWarTurn);
-	pStream->Write(m_iLastTributeDemandTurn);
-
-	// Liberation of the traits (uiFlag 22, added by Trait Workshop)
-	pStream->Write(MAX_PLAYERS, m_aiLiberationAttitude);
-	pStream->Write(GC.getNumUnitClassInfos(), m_paiUnitClassTrained);
-	pStream->Write((int)m_eExcommunicationReligion);	// Excommunication (uiFlag 24, added by Trait Workshop)
-	pStream->Write(m_iExcommunicationUnhappiness);
-	pStream->Write(m_iExcommunicationAttitude);
-	pStream->Write(m_iExcommunicationDecayTurns);
-	pStream->Write(m_iExcommunicationDecayTimer);
-	pStream->Write((int)m_eCrusadeVote);	// Crusade (uiFlag 25, added by Trait Workshop)
-	pStream->Write(m_iCrusadeTurns);
-	pStream->Write(MAX_PLAYERS, m_abCrusader);
-	pStream->Write(m_iCrusadeCooldown);	// uiFlag 26 (added by Trait Workshop)
-	pStream->Write(m_iStockedEspionage);	// uiFlag 27 (added by Trait Workshop)
-	pStream->Write(GC.getNumBonusInfos(), m_paiBarbarianBonus);	// uiFlag 28 (added by Trait Workshop)
-	pStream->Write((int)m_eExcommunicationVote);	// uiFlag 29 (added by Trait Workshop)
-	pStream->Write((int)m_eExcommunicationVoteSource);
+	writeTraitWorkshop(pStream);	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
 }
 
 void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThreshold, bool bIncrementExperience, int iX, int iY)
