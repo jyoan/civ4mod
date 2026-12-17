@@ -602,3 +602,21 @@ bool CvGame::isMapWrapInGame(bool bNorthSouth) const
 
 	return false;
 }
+
+// MapWrap of the traits (added by Trait Workshop): a player who starts with the trait connects the edges of the map, on top of
+// the map script. Only for a new map (not a scenario or a saved game, which keep their own wrapping)
+// (called by reset, for a new map)
+void CvMap::applyTraitMapWrap()
+{
+	if (GC.getNumTraitInfos() > 0)
+	{
+		if (GC.getGameINLINE().isMapWrapInGame(false))
+		{
+			m_bWrapX = true;
+		}
+		if (GC.getGameINLINE().isMapWrapInGame(true))
+		{
+			m_bWrapY = true;
+		}
+	}
+}

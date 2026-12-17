@@ -160,10 +160,7 @@ void CvPlot::reset(int iX, int iY, bool bConstructorCall)
 	m_iOwnershipDuration = 0;
 	m_iImprovementDuration = 0;
 	m_iUpgradeProgress = 0;
-	m_iTransformProgress = 0;	// added by Trait Workshop
-	m_iAqueductCount = 0;	// added by Trait Workshop
-	m_iFreshWaterAqueductCount = 0;	// added by Trait Workshop
-	m_iLabyrinthWalls = 0;	// added by Trait Workshop
+	resetTraitWorkshop();	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
 	m_iForceUnownedTimer = 0;
 	m_iCityRadiusCount = 0;
 	m_iRiverID = -1;

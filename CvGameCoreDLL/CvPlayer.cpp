@@ -55,34 +55,16 @@ CvPlayer::CvPlayer()
 
 	m_abFeatAccomplished = new bool[NUM_FEAT_TYPES];
 	m_abOptions = new bool[NUM_PLAYEROPTION_TYPES];
-	m_abCityConqueredBy = new bool[MAX_PLAYERS];	// added by Trait Workshop
-	m_abFriendlyTraitGainedFrom = new bool[MAX_PLAYERS];	// added by Trait Workshop
 
 	m_paiBonusExport = NULL;
 	m_paiBonusImport = NULL;
-	m_paiBarbarianBonus = NULL;
 	m_paiImprovementCount = NULL;
-	m_paiFreeTraitCount = NULL;
-	m_bHeldTraitsDirty = true;
-	m_eHeldTraitsLeader = NO_LEADER;
-	m_eHeldTraitsCivilization = NO_CIVILIZATION;
-	m_bHeldTraitsNoCivTraits = false;
-	m_bHeldTraitsNoLeaderTraits = false;
-	m_paiConditionalTraitCount = NULL;
-	m_paiTraitTurns = NULL;
-	m_paiTraitCounter = NULL;
-	m_paiRandomBasicTrait = NULL;
-	m_paiLearnedUnit = NULL;
-	m_paiLearnedBuilding = NULL;
-	m_paiBuildingClassExtraCommerce = NULL;
-	m_paiSpecialistTypeExtraCommerce = NULL;
 	m_paiFreeBuildingCount = NULL;
 	m_paiExtraBuildingHappiness = NULL;
 	m_paiExtraBuildingHealth = NULL;
 	m_paiFeatureHappiness = NULL;
 	m_paiUnitClassCount = NULL;
 	m_paiUnitClassMaking = NULL;
-	m_paiUnitClassTrained = NULL;
 	m_paiBuildingClassCount = NULL;
 	m_paiBuildingClassMaking = NULL;
 	m_paiHurryCount = NULL;
@@ -98,7 +80,6 @@ CvPlayer::CvPlayer()
 	m_pabLoyalMember = NULL;
 
 	m_paeCivics = NULL;
-	m_iCivicChangeDepth = 0;
 
 	m_ppaaiSpecialistExtraYield = NULL;
 	m_ppaaiImprovementYieldChange = NULL;
@@ -114,6 +95,8 @@ CvPlayer::CvPlayer()
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                        END                                                  */
 /************************************************************************************************/
+
+	constructTraitWorkshop();	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
 
 	reset(NO_PLAYER, true);
 }
@@ -140,8 +123,7 @@ CvPlayer::~CvPlayer()
 	SAFE_DELETE_ARRAY(m_aiEspionageSpendingWeightAgainstTeam);
 	SAFE_DELETE_ARRAY(m_abFeatAccomplished);
 	SAFE_DELETE_ARRAY(m_abOptions);
-	SAFE_DELETE_ARRAY(m_abCityConqueredBy);
-	SAFE_DELETE_ARRAY(m_abFriendlyTraitGainedFrom);
+	destructTraitWorkshop();	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
 }
 
 
@@ -292,28 +274,17 @@ void CvPlayer::init(PlayerTypes eID)
 
 void CvPlayer::uninit()
 {
+	uninitTraitWorkshop();	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
+
 	SAFE_DELETE_ARRAY(m_paiBonusExport);
 	SAFE_DELETE_ARRAY(m_paiBonusImport);
-	SAFE_DELETE_ARRAY(m_paiBarbarianBonus);
 	SAFE_DELETE_ARRAY(m_paiImprovementCount);
-	SAFE_DELETE_ARRAY(m_paiFreeTraitCount);
-	m_aeHeldTraits.clear();
-	m_bHeldTraitsDirty = true;
-	SAFE_DELETE_ARRAY(m_paiConditionalTraitCount);
-	SAFE_DELETE_ARRAY(m_paiTraitTurns);
-	SAFE_DELETE_ARRAY(m_paiTraitCounter);
-	SAFE_DELETE_ARRAY(m_paiRandomBasicTrait);
-	SAFE_DELETE_ARRAY(m_paiLearnedUnit);
-	SAFE_DELETE_ARRAY(m_paiLearnedBuilding);
-	SAFE_DELETE_ARRAY(m_paiBuildingClassExtraCommerce);
-	SAFE_DELETE_ARRAY(m_paiSpecialistTypeExtraCommerce);
 	SAFE_DELETE_ARRAY(m_paiFreeBuildingCount);
 	SAFE_DELETE_ARRAY(m_paiExtraBuildingHappiness);
 	SAFE_DELETE_ARRAY(m_paiExtraBuildingHealth);
 	SAFE_DELETE_ARRAY(m_paiFeatureHappiness);
 	SAFE_DELETE_ARRAY(m_paiUnitClassCount);
 	SAFE_DELETE_ARRAY(m_paiUnitClassMaking);
-	SAFE_DELETE_ARRAY(m_paiUnitClassTrained);
 	SAFE_DELETE_ARRAY(m_paiBuildingClassCount);
 	SAFE_DELETE_ARRAY(m_paiBuildingClassMaking);
 	SAFE_DELETE_ARRAY(m_paiHurryCount);
@@ -451,24 +422,6 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	m_iBuildingHappiness = 0;
 	m_iLargestCityHappiness = 0;
 	m_iWarWearinessPercentAnger = 0;
-	m_iPeaceAngerTimes100 = 0;
-	m_eExcommunicationReligion = NO_RELIGION;	// added by Trait Workshop
-	m_iExcommunicationUnhappiness = 0;
-	m_iExcommunicationAttitude = 0;
-	m_iExcommunicationDecayTurns = 0;
-	m_iExcommunicationDecayTimer = 0;
-	m_eExcommunicationVote = NO_VOTE;
-	m_eExcommunicationVoteSource = NO_VOTESOURCE;
-	m_eCrusadeVote = NO_VOTE;	// added by Trait Workshop
-	m_iCrusadeTurns = 0;
-	m_iCrusadeCooldown = 0;
-	m_iStockedEspionage = 0;	// added by Trait Workshop
-	m_iRevolutionAnarchyTurns = 0;
-	m_iAnarchyTurnsSpent = 0;
-	m_iNumUnitsKilled = 0;
-	m_iNumCitiesConquered = 0;
-	m_eLastConqueror = NO_PLAYER;
-	m_iRandomBasicTraitTurn = -1;
 	m_iWarWearinessModifier = 0;
 	m_iFreeSpecialist = 0;
 	m_iNoForeignTradeCount = 0;
@@ -507,18 +460,7 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	m_bPbemNewTurn = false;
 	m_bExtendedGame = false;
 	m_bFoundedFirstCity = false;
-	m_bFoundingVassalDone = false;	// FoundingVassal of the traits (added by Trait Workshop)
-	m_bStackPromotionsDeferred = false;	// StackPromotions of the traits (added by Trait Workshop)
-	m_bFoundingVassal = false;
-	m_eAIHandicap = NO_HANDICAP;
-	m_bFoundingOverlordDone = false;	// FoundingOverlord of the traits (added by Trait Workshop)
-	m_eFoundingOverlord = NO_PLAYER;
-	m_iIndependenceState = 0;
-	m_iIndependenceWarTurn = -1;
-	m_iLastTributeDemandTurn = -1;	// iTributeDemandTurns of the traits (added by Trait Workshop)
 	m_bStrike = false;
-	m_bUpdatingTraitDependents = false;
-	m_bUpdatingConditionalTraits = false;
 
 
 /************************************************************************************************/
@@ -604,30 +546,6 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 		m_abOptions[iI] = false;
 	}
 
-	for (iI = 0; iI < MAX_PLAYERS; iI++)
-	{
-		m_abCityConqueredBy[iI] = false;
-		m_abFriendlyTraitGainedFrom[iI] = false;
-	}
-
-	for (iI = 0; iI < NUM_EXPLORE_PLOT_TYPES; iI++)
-	{
-		m_aiExploredPlotCount[iI] = 0;
-	}
-	for (iI = 0; iI < NUM_ATTITUDE_TYPES; iI++)
-	{
-		m_aiAttitudeCombatCount[iI] = 0;
-	}
-	for (iI = 0; iI < MAX_PLAYERS; iI++)
-	{
-		m_aiLiberationAttitude[iI] = 0;
-		m_abCrusader[iI] = false;	// added by Trait Workshop
-	}
-	for (iI = 0; iI < NUM_EXPLORE_PLOT_TYPES * NUM_COMMERCE_TYPES; iI++)
-	{
-		m_aiExplorationRemainder[iI] = 0;
-	}
-
 	m_szScriptData = "";
 
 	if (!bConstructorCall)
@@ -637,13 +555,10 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 		m_paiBonusExport = new int [GC.getNumBonusInfos()];
 		FAssertMsg(m_paiBonusImport==NULL, "about to leak memory, CvPlayer::m_paiBonusImport");
 		m_paiBonusImport = new int [GC.getNumBonusInfos()];
-		FAssertMsg(m_paiBarbarianBonus==NULL, "about to leak memory, CvPlayer::m_paiBarbarianBonus");
-		m_paiBarbarianBonus = new int [GC.getNumBonusInfos()];
 		for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
 		{
 			m_paiBonusExport[iI] = 0;
 			m_paiBonusImport[iI] = 0;
-			m_paiBarbarianBonus[iI] = 0;
 		}
 
 		FAssertMsg(0 < GC.getNumImprovementInfos(), "GC.getNumImprovementInfos() is not greater than zero but it is used to allocate memory in CvPlayer::reset");
@@ -652,69 +567,6 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 		for (iI = 0; iI < GC.getNumImprovementInfos(); iI++)
 		{
 			m_paiImprovementCount[iI] = 0;
-		}
-
-		FAssertMsg(m_paiFreeTraitCount==NULL, "about to leak memory, CvPlayer::m_paiFreeTraitCount");
-		m_paiFreeTraitCount = new int [GC.getNumTraitInfos()];
-		for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
-		{
-			m_paiFreeTraitCount[iI] = 0;
-		}
-
-		FAssertMsg(m_paiConditionalTraitCount==NULL, "about to leak memory, CvPlayer::m_paiConditionalTraitCount");
-		m_paiConditionalTraitCount = new int [GC.getNumTraitInfos()];
-		for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
-		{
-			m_paiConditionalTraitCount[iI] = 0;
-		}
-
-		FAssertMsg(m_paiTraitTurns==NULL, "about to leak memory, CvPlayer::m_paiTraitTurns");
-		m_paiTraitTurns = new int [GC.getNumTraitInfos()];
-		for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
-		{
-			m_paiTraitTurns[iI] = 0;
-		}
-
-		FAssertMsg(m_paiTraitCounter==NULL, "about to leak memory, CvPlayer::m_paiTraitCounter");
-		m_paiTraitCounter = new int [GC.getNumTraitInfos()];
-		for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
-		{
-			m_paiTraitCounter[iI] = 0;
-		}
-
-		FAssertMsg(m_paiRandomBasicTrait==NULL, "about to leak memory, CvPlayer::m_paiRandomBasicTrait");
-		m_paiRandomBasicTrait = new int [GC.getNumTraitInfos()];
-		for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
-		{
-			m_paiRandomBasicTrait[iI] = 0;
-		}
-
-		FAssertMsg(m_paiLearnedUnit==NULL, "about to leak memory, CvPlayer::m_paiLearnedUnit");
-		m_paiLearnedUnit = new int [GC.getNumUnitClassInfos()];
-		for (iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
-		{
-			m_paiLearnedUnit[iI] = NO_UNIT;
-		}
-
-		FAssertMsg(m_paiLearnedBuilding==NULL, "about to leak memory, CvPlayer::m_paiLearnedBuilding");
-		m_paiLearnedBuilding = new int [GC.getNumBuildingClassInfos()];
-		for (iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-		{
-			m_paiLearnedBuilding[iI] = NO_BUILDING;
-		}
-
-		FAssertMsg(m_paiBuildingClassExtraCommerce==NULL, "about to leak memory, CvPlayer::m_paiBuildingClassExtraCommerce");
-		m_paiBuildingClassExtraCommerce = new int [GC.getNumBuildingClassInfos() * NUM_COMMERCE_TYPES];
-		for (iI = 0; iI < GC.getNumBuildingClassInfos() * NUM_COMMERCE_TYPES; iI++)
-		{
-			m_paiBuildingClassExtraCommerce[iI] = 0;
-		}
-
-		FAssertMsg(m_paiSpecialistTypeExtraCommerce==NULL, "about to leak memory, CvPlayer::m_paiSpecialistTypeExtraCommerce");
-		m_paiSpecialistTypeExtraCommerce = new int [GC.getNumSpecialistInfos() * NUM_COMMERCE_TYPES];
-		for (iI = 0; iI < GC.getNumSpecialistInfos() * NUM_COMMERCE_TYPES; iI++)
-		{
-			m_paiSpecialistTypeExtraCommerce[iI] = 0;
 		}
 
 		FAssertMsg(m_paiFreeBuildingCount==NULL, "about to leak memory, CvPlayer::m_paiFreeBuildingCount");
@@ -741,13 +593,10 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 		m_paiUnitClassCount = new int [GC.getNumUnitClassInfos()];
 		FAssertMsg(m_paiUnitClassMaking==NULL, "about to leak memory, CvPlayer::m_paiUnitClassMaking");
 		m_paiUnitClassMaking = new int [GC.getNumUnitClassInfos()];
-		FAssertMsg(m_paiUnitClassTrained==NULL, "about to leak memory, CvPlayer::m_paiUnitClassTrained");
-		m_paiUnitClassTrained = new int [GC.getNumUnitClassInfos()];
 		for (iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
 		{
 			m_paiUnitClassCount[iI] = 0;
 			m_paiUnitClassMaking[iI] = 0;
-			m_paiUnitClassTrained[iI] = 0;
 		}
 
 		FAssertMsg(m_paiBuildingClassCount==NULL, "about to leak memory, CvPlayer::m_paiBuildingClassCount");
@@ -789,7 +638,6 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 		{
 			m_paeCivics[iI] = NO_CIVIC;
 		}
-		m_iCivicChangeDepth = 0;
 
 		FAssertMsg(m_paiHasReligionCount==NULL, "about to leak memory, CvPlayer::m_paiHasReligionCount");
 		m_paiHasReligionCount = new int[GC.getNumReligionInfos()];
@@ -866,6 +714,8 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 		m_aUnitExtraCosts.clear();
 		m_triggersFired.clear();
 	}
+
+	resetTraitWorkshop(bConstructorCall);	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
 
 	m_plotGroups.removeAll();
 

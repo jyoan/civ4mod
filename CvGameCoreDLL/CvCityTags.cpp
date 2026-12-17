@@ -1401,6 +1401,39 @@ void CvCity::updateCultureRange(bool bUpdatePlotGroups)
 	}
 }
 
+// iCultureRangeChange of the traits (added by Trait Workshop): the plots in the wider borders get the free culture of the
+// adjacent plots, so they belong to the city from its founding rather than from the next turn
+// (called by init, after the plots next to the city get their culture)
+void CvCity::initWiderBorderCulture(bool bBumpUnits)
+{
+	if (GET_PLAYER(getOwnerINLINE()).getCultureRangeChange() > 0)
+	{
+		int iDX, iDY;
+		int iDistance;
+		CvPlot* pLoopPlot;
+
+		for (iDX = -getCultureRange(); iDX <= getCultureRange(); iDX++)
+		{
+			for (iDY = -getCultureRange(); iDY <= getCultureRange(); iDY++)
+			{
+				iDistance = cultureDistance(iDX, iDY);
+				if (iDistance > 1 && iDistance <= getCultureRange())
+				{
+					pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+					if (pLoopPlot != NULL && pLoopPlot->isPotentialCityWorkForArea(area(), getPlotRadius()))
+					{
+						if (pLoopPlot->getCulture(getOwnerINLINE()) < GC.getDefineINT("FREE_CITY_ADJACENT_CULTURE"))
+						{
+							pLoopPlot->setCulture(getOwnerINLINE(), GC.getDefineINT("FREE_CITY_ADJACENT_CULTURE"), bBumpUnits, false);
+						}
+						pLoopPlot->updateCulture(bBumpUnits, false);
+					}
+				}
+			}
+		}
+	}
+}
+
 // The culture level of the culture of the owner, 0 in occupation (moved out of updateCultureLevel by Trait Workshop, for the
 // radius of a new city)
 CultureLevelTypes CvCity::calculateCultureLevel() const

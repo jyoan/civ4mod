@@ -1799,6 +1799,11 @@ protected:
 	virtual void read(FDataStreamBase* pStream);
 	virtual void write(FDataStreamBase* pStream);
 
+	// added by Trait Workshop: the initialization of the data of the mod (CvSaveBlocks.cpp)
+	void constructTraitWorkshop();
+	void destructTraitWorkshop();
+	void resetTraitWorkshop(bool bConstructorCall);
+	void uninitTraitWorkshop();
 	// added by Trait Workshop: the data of the mod at the end of the save (CvSaveBlocks.cpp), and the saves of BtS and of
 	// Trait Workshop before 3.0 (CvSaveLegacy.cpp)
 	void readTraitWorkshop(FDataStreamBase* pStream);

@@ -338,36 +338,6 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iSameTileHeal = 0;
 	m_iAdjacentTileHeal = 0;
 	m_iExtraCombatPercent = 0;
-	m_iCombatPercentInBorders = 0;
-	m_iCombatPercentOverseas = 0;
-	m_iOtherReligionCombatPercent = 0;
-	m_iStateReligionCityAttack = 0;
-	m_iConqueredCityAttack = 0;
-	m_iRivalTerritoryCount = 0;
-	m_iRiverNavigationCount = 0;
-	m_iRiverAttackCount = 0;
-	m_iForcedLaborCount = 0;
-	m_iConstructionCount = 0;
-	m_iConstructionWorkRate = 0;
-	m_iFreeEmbarkCount = 0;
-	m_iBuildingCombatCount = 0;
-	m_iEncirclementCount = 0;
-	m_iBonusCombatCount = 0;
-	m_iAttackFromPlotCount = 0;
-	m_iWarWearinessCombatPercent = 0;
-	m_iWarWearinessCombatMaxPercent = 0;
-	m_iStrongerEnemyCombatPercent = 0;
-	m_iFormerMasterCombatPercent = 0;
-	m_iRevengeCombatPercent = 0;
-	m_iDefenseCombatPercent = 0;
-	m_iTechGapPerTech = 0;
-	m_iTechGapPerTechCost = 0;
-	m_iTechGapMaxPercent = 0;
-	m_iAttitudeCombatCount = 0;
-	m_iAnarchyCombatPercent = 0;
-	m_iGoldenAgeCombatPercent = 0;
-	m_iNoDamagePenaltyCount = 0;
-	m_iHiddenNationalityCount = 0;
 	m_iExtraCityAttackPercent = 0;
 	m_iExtraCityDefensePercent = 0;
 	m_iExtraHillsAttackPercent = 0;
@@ -380,8 +350,6 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iKamikazePercent = 0;
 	m_eFacingDirection = DIRECTION_SOUTH;
 	m_iImmobileTimer = 0;
-	m_iDuration = 0;
-	m_iDelayedSpell = NO_SPELL;
 
 	m_bMadeAttack = false;
 	m_bMadeInterception = false;
@@ -391,23 +359,13 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_bInfoBarDirty = false;
 	m_bBlockading = false;
 	m_bAirCombat = false;
-	m_bHasCasted = false;
 
 	m_eOwner = eOwner;
 	m_eCapturingPlayer = NO_PLAYER;
 	m_eUnitType = eUnit;
 	m_pUnitInfo = (NO_UNIT != m_eUnitType) ? &GC.getUnitInfo(m_eUnitType) : NULL;
 	m_iBaseCombat = (NO_UNIT != m_eUnitType) ? m_pUnitInfo->getCombat() : 0;
-
-	// BonusAffinities of the unit type (added by Trait Workshop); setHasPromotion adds those of the promotions
-	m_aiBonusAffinity.clear();
-	if (NO_UNIT != m_eUnitType)
-	{
-		for (int iAffinityBonus = 0; iAffinityBonus < GC.getNumBonusInfos(); iAffinityBonus++)
-		{
-			changeBonusAffinity((BonusTypes)iAffinityBonus, m_pUnitInfo->getBonusAffinity(iAffinityBonus));
-		}
-	}
+	resetTraitWorkshop();	// added by Trait Workshop: the data of the mod, after the unit type (CvSaveBlocks.cpp)
 	m_eLeaderUnitType = NO_UNIT;
 	m_iCargoCapacity = (NO_UNIT != m_eUnitType) ? m_pUnitInfo->getCargoSpace() : 0;
 

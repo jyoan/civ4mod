@@ -25,7 +25,7 @@ Mod のコードの大部分は、Mod 自身のファイルにあります。自
 | `CvCityTags.cpp`、`CvGameTags.cpp`、`CvGameTextMgrTags.cpp`、`CvInfoTags.cpp`、`CvPlayerTags.cpp`、`CvPlayerAITags.cpp`、`CvPlotTags.cpp`、`CvTeamTags.cpp`、`CvUnitTags.cpp`、`CvUnitAITags.cpp` | Mod が BtS のクラスに足したそのほかの関数。クラスごとに 1 ファイル（タグの getter、効果、説明文、AI の評価値）。 |
 | `CvInfosReadUtils.h`、`CvGameTextMgrUtils.h` | 複数のファイルで共有する補助関数: XML とキャッシュからタグの一覧を読む関数、説明文の部品。 |
 | `CvInfoBlocks.cpp` | Info のクラスの Mod のタグ: 初期値、デストラクタで解放する配列、XML とキャッシュからの読み込み（下の「Info」を参照）。 |
-| `CvSaveBlocks.cpp` | セーブの中の Mod のデータ（下の「セーブ」を参照）。 |
+| `CvSaveBlocks.cpp` | ゲームのクラスにある Mod のデータ: その初期化と、セーブの中のブロック（下の「ゲームのクラスのメンバー」と「セーブ」を参照）。 |
 | `CvSaveLegacy.cpp` | 3.0 より前の Trait Workshop のセーブの読み込み。**組み込みません**（「セーブ」を参照）。 |
 | `CyCityInterface2.cpp`、`CyInfoInterface4.cpp` | `CyCity` と Info クラスの追加の Python 関数（下の「Python」を参照）。 |
 
@@ -38,7 +38,7 @@ Mod のコードの大部分は、Mod 自身のファイルにあります。自
 この Mod は BtS のファイルを 78 個変えています。3.0 からは、BtS のファイルにはほかに置けないものだけを残しています。
 
 - **ヘッダー:** 新しいメンバーと新しい関数の宣言。多くはクラスの末尾か、関係するメンバーの隣にまとめてあります。
-- **コンストラクタ、`reset()`、デストラクタ:** 新しいメンバーとその配列の初期化。Info のクラスでは呼び出しの 1 行です（「Info」を参照）。
+- **コンストラクタ、`reset()`、デストラクタ:** 新しいメンバーとその配列の初期化。ほとんどのクラスでは呼び出しの 1 行です（「ゲームのクラスのメンバー」と「Info」を参照）。
 - **呼び出し:** BtS のコードが Mod のコードを呼ぶ箇所（都市の建設、ターンの開始、戦闘、タイルの産出など）。
 - **BtS の関数の中の行:** BtS の関数に足した条件や項。多くは AI（`CvPlayerAI.cpp`、`CvCityAI.cpp`、`CvUnitAI.cpp`）と説明文（`CvGameTextMgr.cpp`）にあります。これは手で合わせてください。
 - **セーブ:** `read` と `write` の末尾の呼び出し 1 行（「セーブ」を参照）。
@@ -76,6 +76,21 @@ exe が使うクラスには、仮想関数を足しておらず、仮想関数�
 新しい列挙型: `SpellTypes`、`ExplorePlotTypes`、`ImprovementLimitTypes`、`GlobeLayerRegionOptionTypes`、志向のフック・能力・社会制度のルールの一覧（`TRAIT_PYHOOK_LIST`、`TRAIT_ABILITY_LIST`、`TRAIT_CIVIC_RULE_LIST`）。
 
 自分の Mod も同じ列挙型に値を足しているなら、両方を 1 つの順序に並べ、XML と Python をそれに合わせてください。ゲームオプションの数は `CvInitCore` が、偉業の数は `CvPlayer` がセーブに書きます。この数が変わると、変わる前のセーブは読めなくなります。この Mod の `CvInitCore::read` のように、`read` の関数で古い数を扱えば読めます。
+
+## ゲームのクラスのメンバー
+
+Mod のメンバーを持つゲームのクラスは、コンストラクタ、デストラクタ、`reset()`、`uninit()` に BtS の文をそのまま残しています。これらの関数は `CvSaveBlocks.cpp` の関数を 1 つずつ呼びます。その関数が、Mod のメンバーに値を入れ、配列を作り、解放します。
+
+| クラス | コンストラクタ | デストラクタ | `reset()` | `uninit()` |
+|---|---|---|---|---|
+| `CvPlayer`、`CvCity` | `reset` の呼び出しの前に `constructTraitWorkshop();` | 最後に `destructTraitWorkshop();` | BtS の配列（`if (!bConstructorCall)` のブロック）の後に `resetTraitWorkshop(bConstructorCall);` | 最初に `uninitTraitWorkshop();` |
+| `CvUnit` | | | `m_pUnitInfo` と `m_iBaseCombat` の後に `resetTraitWorkshop();`（ユニットの種類を使います） | |
+| `CvPlot` | | | `resetTraitWorkshop();` | |
+| `CvMap` | | | 地図の端のつながり（`m_bWrapX`、`m_bWrapY`）が決まった後に `resetTraitWorkshop();` | |
+
+自分の Mod の関数にも同じ呼び出しを足してください。`CvMap::reset` は、端のつながりを決める `else` の側の最後（地図スクリプトの後）で `applyTraitMapWrap();`（`CvMapWrap.cpp`）も呼びます。新しい地図のときに、プレイヤーが最初から持つ志向に合わせて地図の端をつなぎます。
+
+BtS の関数に残っている行もいくつかあります。`CvTeam`（`m_abWarDeclaredOn`、`m_abFormerMaster`、`m_iCircumnavigatedOrder`）、`CvGame::reset`（`m_bObserveMode`、`m_bObserveContinuous`）、`CvPlayer::reset` の `m_paeCivics` の長さ（`getNumCivicEntries()`。1 つの制度分野に複数の社会制度）、`CvCity::reset` と `CvCityAI::AI_reset` の都市圏のタイルの配列の長さ（`NUM_MAX_CITY_PLOTS`。「都市圏の半径」を参照）です。
 
 ## セーブ
 

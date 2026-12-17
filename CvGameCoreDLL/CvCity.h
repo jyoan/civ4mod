@@ -679,6 +679,7 @@ public:
 	CultureLevelTypes getCultureLevel() const;														// Exposed to Python
 	int getCultureRange() const;																// Exposed to Python: how far the borders reach (added by Trait Workshop)
 	void updateCultureRange(bool bUpdatePlotGroups);										// added by Trait Workshop
+	void initWiderBorderCulture(bool bBumpUnits);										// iCultureRangeChange of the traits at the founding (added by Trait Workshop)
 	void changeCultureRangeCitiesAround(const CvPlot* pCenter, int iChange);				// added by Trait Workshop: the culture range counted around pCenter
 	int getCultureThreshold() const;																	// Exposed to Python
 	static int getCultureThreshold(CultureLevelTypes eLevel);
@@ -1018,6 +1019,11 @@ public:
 	void read(FDataStreamBase* pStream);
 	void write(FDataStreamBase* pStream);
 
+	// added by Trait Workshop: the initialization of the data of the mod (CvSaveBlocks.cpp)
+	void constructTraitWorkshop();
+	void destructTraitWorkshop();
+	void resetTraitWorkshop(bool bConstructorCall);
+	void uninitTraitWorkshop();
 	// added by Trait Workshop: the data of the mod at the end of the save (CvSaveBlocks.cpp), and the saves of BtS and of
 	// Trait Workshop before 3.0 (CvSaveLegacy.cpp)
 	void readTraitWorkshop(FDataStreamBase* pStream);

@@ -34,11 +34,6 @@ CvCity::CvCity()
 {
 	m_aiSeaPlotYield = new int[NUM_YIELD_TYPES];
 	m_aiRiverPlotYield = new int[NUM_YIELD_TYPES];
-	m_aiDynamicBuildingYield = new int[NUM_YIELD_TYPES];
-	m_aiAngryYield = new int[NUM_YIELD_TYPES];
-	m_aiUnhealthyYield = new int[NUM_YIELD_TYPES];
-	m_aiAngryCommerce = new int[NUM_COMMERCE_TYPES];
-	m_aiUnhealthyCommerce = new int[NUM_COMMERCE_TYPES];
 	m_aiBaseYieldRate = new int[NUM_YIELD_TYPES];
 	m_aiYieldRateModifier = new int[NUM_YIELD_TYPES];
 	m_aiPowerYieldRateModifier = new int[NUM_YIELD_TYPES];
@@ -66,7 +61,6 @@ CvCity::CvCity()
 
 	m_paiNoBonus = NULL;
 	m_paiFreeBonus = NULL;
-	m_paiAbsorbedBonus = NULL;	// added by Trait Workshop
 	m_paiNumBonuses = NULL;
 	m_paiNumCorpProducedBonuses = NULL;
 	m_paiProjectProduction = NULL;
@@ -80,7 +74,6 @@ CvCity::CvCity()
 	m_paiGreatPeopleUnitProgress = NULL;
 	m_paiSpecialistCount = NULL;
 	m_paiMaxSpecialistCount = NULL;
-	m_paiBuildingChangeSpecialist = NULL;
 	m_paiForceSpecialistCount = NULL;
 	m_paiFreeSpecialistCount = NULL;
 	m_paiImprovementFreeSpecialists = NULL;
@@ -106,6 +99,8 @@ CvCity::CvCity()
 	m_aiCommerceRank = new int[NUM_COMMERCE_TYPES];
 	m_abCommerceRankValid = new bool[NUM_COMMERCE_TYPES];
 
+	constructTraitWorkshop();	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
+
 	reset(0, NO_PLAYER, 0, 0, true);
 }
 
@@ -125,11 +120,6 @@ CvCity::~CvCity()
 
 	SAFE_DELETE_ARRAY(m_aiSeaPlotYield);
 	SAFE_DELETE_ARRAY(m_aiRiverPlotYield);
-	SAFE_DELETE_ARRAY(m_aiDynamicBuildingYield);
-	SAFE_DELETE_ARRAY(m_aiAngryYield);
-	SAFE_DELETE_ARRAY(m_aiUnhealthyYield);
-	SAFE_DELETE_ARRAY(m_aiAngryCommerce);
-	SAFE_DELETE_ARRAY(m_aiUnhealthyCommerce);
 	SAFE_DELETE_ARRAY(m_aiBaseYieldRate);
 	SAFE_DELETE_ARRAY(m_aiYieldRateModifier);
 	SAFE_DELETE_ARRAY(m_aiPowerYieldRateModifier);
@@ -153,6 +143,7 @@ CvCity::~CvCity()
 	SAFE_DELETE_ARRAY(m_abTradeRoute);
 	SAFE_DELETE_ARRAY(m_abRevealed);
 	SAFE_DELETE_ARRAY(m_abEspionageVisibility);
+	destructTraitWorkshop();	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
 }
 
 
@@ -218,34 +209,7 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 		}
 	}
 
-	// iCultureRangeChange of the traits (added by Trait Workshop): the plots in the wider borders get the free culture of the
-	// adjacent plots, so they belong to the city from its founding rather than from the next turn
-	if (GET_PLAYER(getOwnerINLINE()).getCultureRangeChange() > 0)
-	{
-		int iDX, iDY;
-		int iDistance;
-		CvPlot* pLoopPlot;
-
-		for (iDX = -getCultureRange(); iDX <= getCultureRange(); iDX++)
-		{
-			for (iDY = -getCultureRange(); iDY <= getCultureRange(); iDY++)
-			{
-				iDistance = cultureDistance(iDX, iDY);
-				if (iDistance > 1 && iDistance <= getCultureRange())
-				{
-					pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
-					if (pLoopPlot != NULL && pLoopPlot->isPotentialCityWorkForArea(area(), getPlotRadius()))
-					{
-						if (pLoopPlot->getCulture(getOwnerINLINE()) < GC.getDefineINT("FREE_CITY_ADJACENT_CULTURE"))
-						{
-							pLoopPlot->setCulture(getOwnerINLINE(), GC.getDefineINT("FREE_CITY_ADJACENT_CULTURE"), bBumpUnits, false);
-						}
-						pLoopPlot->updateCulture(bBumpUnits, false);
-					}
-				}
-			}
-		}
-	}
+	initWiderBorderCulture(bBumpUnits);	// added by Trait Workshop: iCultureRangeChange of the traits (CvCityTags.cpp)
 
 	for (iI = 0; iI < MAX_TEAMS; iI++)
 	{
@@ -378,9 +342,10 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 
 void CvCity::uninit()
 {
+	uninitTraitWorkshop();	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
+
 	SAFE_DELETE_ARRAY(m_paiNoBonus);
 	SAFE_DELETE_ARRAY(m_paiFreeBonus);
-	SAFE_DELETE_ARRAY(m_paiAbsorbedBonus);	// added by Trait Workshop
 	SAFE_DELETE_ARRAY(m_paiNumBonuses);
 	SAFE_DELETE_ARRAY(m_paiNumCorpProducedBonuses);
 	SAFE_DELETE_ARRAY(m_paiProjectProduction);
@@ -394,7 +359,6 @@ void CvCity::uninit()
 	SAFE_DELETE_ARRAY(m_paiGreatPeopleUnitProgress);
 	SAFE_DELETE_ARRAY(m_paiSpecialistCount);
 	SAFE_DELETE_ARRAY(m_paiMaxSpecialistCount);
-	SAFE_DELETE_ARRAY(m_paiBuildingChangeSpecialist);
 	SAFE_DELETE_ARRAY(m_paiForceSpecialistCount);
 	SAFE_DELETE_ARRAY(m_paiFreeSpecialistCount);
 	SAFE_DELETE_ARRAY(m_paiImprovementFreeSpecialists);
@@ -432,7 +396,6 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_iGameTurnFounded = 0;
 	m_iGameTurnAcquired = 0;
 	m_iPopulation = 0;
-	m_iPlotRadius = CITY_PLOTS_DEFAULT_RADIUS;
 	m_iHighestPopulation = 0;
 	m_iWorkingPopulation = 0;
 	m_iSpecialistPopulation = 0;
@@ -489,7 +452,6 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_iMaxFoodKeptPercent = 0;
 	m_iOverflowProduction = 0;
 	m_iFeatureProduction = 0;
-	m_iImprovementProduction = 0;
 	m_iMilitaryProductionModifier = 0;
 	m_iSpaceProductionModifier = 0;
 	m_iExtraTradeRoutes = 0;
@@ -539,24 +501,12 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_eOwner = eOwner;
 	m_ePreviousOwner = NO_PLAYER;
 	m_eOriginalOwner = eOwner;
-	m_eFormerCapitalOwner = NO_PLAYER;
-	m_bAcquiredByConquest = false;
-	m_iAqueductSourceX = INVALID_PLOT_COORD;	// added by Trait Workshop
-	m_iAqueductSourceY = INVALID_PLOT_COORD;	// added by Trait Workshop
-	m_bAqueductFreshWater = false;	// added by Trait Workshop
 	m_eCultureLevel = NO_CULTURELEVEL;
-	m_iCultureRange = NO_CULTURELEVEL;
-	m_eHurriedUnit = NO_UNIT;
-	m_eHurriedUnitHurry = NO_HURRY;
-	m_eRevealedWonderProduction = NO_BUILDING;
 
 	for (iI = 0; iI < NUM_YIELD_TYPES; iI++)
 	{
 		m_aiSeaPlotYield[iI] = 0;
 		m_aiRiverPlotYield[iI] = 0;
-		m_aiDynamicBuildingYield[iI] = 0;
-		m_aiAngryYield[iI] = 0;
-		m_aiUnhealthyYield[iI] = 0;
 		m_aiBaseYieldRate[iI] = 0;
 		m_aiYieldRateModifier[iI] = 0;
 		m_aiPowerYieldRateModifier[iI] = 0;
@@ -564,7 +514,6 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 		m_aiTradeYield[iI] = 0;
 		m_aiCorporationYield[iI] = 0;
 		m_aiExtraSpecialistYield[iI] = 0;
-		m_aiBonusCountYield[iI] = 0;	// added by Trait Workshop
 	}
 
 	for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
@@ -572,8 +521,6 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 		m_aiCommerceRate[iI] = 0;
 		m_aiProductionToCommerceModifier[iI] = 0;
 		m_aiBuildingCommerce[iI] = 0;
-		m_aiAngryCommerce[iI] = 0;
-		m_aiUnhealthyCommerce[iI] = 0;
 		m_aiSpecialistCommerce[iI] = 0;
 		m_aiReligionCommerce[iI] = 0;
 		m_aiCorporationCommerce[iI] = 0;
@@ -634,14 +581,12 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 		FAssertMsg((0 < GC.getNumBonusInfos()),  "GC.getNumBonusInfos() is not greater than zero but an array is being allocated in CvCity::reset");
 		m_paiNoBonus = new int[GC.getNumBonusInfos()];
 		m_paiFreeBonus = new int[GC.getNumBonusInfos()];
-		m_paiAbsorbedBonus = new int[GC.getNumBonusInfos()];	// added by Trait Workshop
 		m_paiNumBonuses = new int[GC.getNumBonusInfos()];
 		m_paiNumCorpProducedBonuses = new int[GC.getNumBonusInfos()];
 		for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
 		{
 			m_paiNoBonus[iI] = 0;
 			m_paiFreeBonus[iI] = 0;
-			m_paiAbsorbedBonus[iI] = 0;
 			m_paiNumBonuses[iI] = 0;
 			m_paiNumCorpProducedBonuses[iI] = 0;
 		}
@@ -687,14 +632,12 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 		FAssertMsg((0 < GC.getNumSpecialistInfos()),  "GC.getNumSpecialistInfos() is not greater than zero but an array is being allocated in CvCity::reset");
 		m_paiSpecialistCount = new int[GC.getNumSpecialistInfos()];
 		m_paiMaxSpecialistCount = new int[GC.getNumSpecialistInfos()];
-		m_paiBuildingChangeSpecialist = new int[GC.getNumSpecialistInfos()];
 		m_paiForceSpecialistCount = new int[GC.getNumSpecialistInfos()];
 		m_paiFreeSpecialistCount = new int[GC.getNumSpecialistInfos()];
 		for (iI = 0; iI < GC.getNumSpecialistInfos(); iI++)
 		{
 			m_paiSpecialistCount[iI] = 0;
 			m_paiMaxSpecialistCount[iI] = 0;
-			m_paiBuildingChangeSpecialist[iI] = 0;
 			m_paiForceSpecialistCount[iI] = 0;
 			m_paiFreeSpecialistCount[iI] = 0;
 		}
@@ -756,6 +699,8 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 		m_aBuildingHappyChange.clear();
 		m_aBuildingHealthChange.clear();
 	}
+
+	resetTraitWorkshop(bConstructorCall);	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
 
 	if (!bConstructorCall)
 	{

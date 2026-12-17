@@ -204,6 +204,7 @@ public:
 	}
 #endif
 	void updateTraitWrap();	// MapWrap of the traits (added by Trait Workshop): the edges follow the traits of the living players
+	void applyTraitMapWrap();	// MapWrap of the traits (added by Trait Workshop): the edges of a new map from the traits the players start with
 	void setWrap(bool bNewWrapX, bool bNewWrapY);	// added by Trait Workshop: connects or disconnects the edges during the game
 	bool setIceMelted(bool bNewValue, std::vector<int>& aiFrozenPlots);	// MapWrap/bMeltIce of the traits (added by Trait Workshop): melts the ice or brings it back
 	DllExport WorldSizeTypes getWorldSize();															// Exposed to Python
@@ -279,6 +280,8 @@ public:
 	DllExport virtual void read(FDataStreamBase* pStream);
 	DllExport virtual void write(FDataStreamBase* pStream);
 
+	// added by Trait Workshop: the initialization of the data of the mod (CvSaveBlocks.cpp)
+	void resetTraitWorkshop();
 	// added by Trait Workshop: the data of the mod at the end of the save (CvSaveBlocks.cpp), and the saves of BtS and of
 	// Trait Workshop before 3.0 (CvSaveLegacy.cpp)
 	void readTraitWorkshop(FDataStreamBase* pStream);

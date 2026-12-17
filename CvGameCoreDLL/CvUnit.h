@@ -846,6 +846,8 @@ public:
 	void read(FDataStreamBase* pStream);
 	void write(FDataStreamBase* pStream);
 
+	// added by Trait Workshop: the initialization of the data of the mod (CvSaveBlocks.cpp)
+	void resetTraitWorkshop();
 	// added by Trait Workshop: the data of the mod at the end of the save (CvSaveBlocks.cpp), and the saves of BtS and of
 	// Trait Workshop before 3.0 (CvSaveLegacy.cpp)
 	void readTraitWorkshop(FDataStreamBase* pStream);

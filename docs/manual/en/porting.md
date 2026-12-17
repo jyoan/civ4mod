@@ -25,7 +25,7 @@ The code of the mod is mostly in its own files. Copy them into your source folde
 | `CvCityTags.cpp`, `CvGameTags.cpp`, `CvGameTextMgrTags.cpp`, `CvInfoTags.cpp`, `CvPlayerTags.cpp`, `CvPlayerAITags.cpp`, `CvPlotTags.cpp`, `CvTeamTags.cpp`, `CvUnitTags.cpp`, `CvUnitAITags.cpp` | The other functions that the mod added to a class of BtS, one file for each class (the getters of the tags, the effects, the help texts, the AI values). |
 | `CvInfosReadUtils.h`, `CvGameTextMgrUtils.h` | Helpers shared by several files: reading lists of tags from the XML and the cache, and parts of the help texts. |
 | `CvInfoBlocks.cpp` | The tags of the mod in the info classes: their default values, the arrays that the destructors free, the reading from the XML and the cache (see "Infos" below). |
-| `CvSaveBlocks.cpp` | The data of the mod in the saves (see "Saves" below). |
+| `CvSaveBlocks.cpp` | The data of the mod in the classes of the game: its initialization and its block in the saves (see "The members of the classes of the game" and "Saves" below). |
 | `CvSaveLegacy.cpp` | Loading the saves of Trait Workshop before 3.0. **Leave it out** (see "Saves"). |
 | `CyCityInterface2.cpp`, `CyInfoInterface4.cpp` | More Python functions for `CyCity` and for the info classes (see "Python" below). |
 
@@ -38,7 +38,7 @@ Taking the whole mod is the way that has been tested. To leave out one mechanism
 The mod changes 78 files of BtS. Since version 3.0 the files of BtS hold only what cannot be somewhere else:
 
 - **Headers:** the new members and the declarations of the new functions, mostly in blocks at the end of a class or next to the members that they belong to.
-- **Constructors, `reset()` and destructors:** the initialization of the new members and of their arrays. In the info classes it is one call (see "Infos").
+- **Constructors, `reset()` and destructors:** the initialization of the new members and of their arrays. In most classes it is one call (see "The members of the classes of the game" and "Infos").
 - **Calls:** the places where the code of BtS calls the code of the mod (for example, when a city is founded, at the start of a turn, in a combat, in the yield of a plot).
 - **Lines inside the functions of BtS:** a new condition or a new term in a function of BtS. Most of them are in the AI (`CvPlayerAI.cpp`, `CvCityAI.cpp`, `CvUnitAI.cpp`) and the help texts (`CvGameTextMgr.cpp`). Merge these by hand.
 - **Saves:** one call at the end of `read` and `write` (see "Saves").
@@ -76,6 +76,21 @@ The mod adds values at the end of some enums of `CvEnums.h`, and exposes them to
 New enums: `SpellTypes`, `ExplorePlotTypes`, `ImprovementLimitTypes`, `GlobeLayerRegionOptionTypes`, and the lists of the trait hooks, abilities and civic rules (`TRAIT_PYHOOK_LIST`, `TRAIT_ABILITY_LIST`, `TRAIT_CIVIC_RULE_LIST`).
 
 If your mod also added values to the same enums, put both in one order, and make the XML and the Python follow it. The number of game options is saved by `CvInitCore`, and the number of feats by `CvPlayer`. When that number changes, the saves made before the change can no longer be read, unless the `read` function handles the old number, as `CvInitCore::read` of the mod does.
+
+## The members of the classes of the game
+
+The classes of the game with members of the mod keep the text of BtS in their constructors, destructors, `reset()` and `uninit()`. Each of these functions calls one function of `CvSaveBlocks.cpp`, which gives the members of the mod their values, and makes and frees their arrays:
+
+| Class | Constructor | Destructor | `reset()` | `uninit()` |
+|---|---|---|---|---|
+| `CvPlayer`, `CvCity` | `constructTraitWorkshop();` before the call of `reset` | `destructTraitWorkshop();` at the end | `resetTraitWorkshop(bConstructorCall);` after the arrays of BtS (the block `if (!bConstructorCall)`) | `uninitTraitWorkshop();` at the start |
+| `CvUnit` | | | `resetTraitWorkshop();` after `m_pUnitInfo` and `m_iBaseCombat` (it needs the unit type) | |
+| `CvPlot` | | | `resetTraitWorkshop();` | |
+| `CvMap` | | | `resetTraitWorkshop();` after the wrapping (`m_bWrapX`, `m_bWrapY`) is set | |
+
+Add the same calls to the functions of your mod. `CvMap::reset` also calls `applyTraitMapWrap();` (`CvMapWrap.cpp`) at the end of the `else` branch of the wrapping, after the map script: for a new map, it connects the edges of the map for the traits that the players start with.
+
+A few lines are still in the functions of BtS: in `CvTeam` (`m_abWarDeclaredOn`, `m_abFormerMaster`, `m_iCircumnavigatedOrder`), in `CvGame::reset` (`m_bObserveMode`, `m_bObserveContinuous`), the length of `m_paeCivics` in `CvPlayer::reset` (`getNumCivicEntries()`, several civics in one civic option), and the length of the arrays of the city plots in `CvCity::reset` and `CvCityAI::AI_reset` (`NUM_MAX_CITY_PLOTS`, see "The city radius").
 
 ## Saves
 

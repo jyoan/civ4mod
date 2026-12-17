@@ -195,16 +195,6 @@ void CvMap::reset(CvMapInitData* pInitInfo)
 
 	m_iNextRiverID = 0;
 
-	// Regions (added by Trait Workshop)
-	m_bRegionsCalculated = false;
-	m_aiPlotRegion.clear();
-	m_abRegionNewWorld.clear();
-
-	// Mountain ranges (added by Trait Workshop)
-	m_bPeakRangesCalculated = false;
-	m_aiPlotPeakRange.clear();
-	m_aiPeakRangeTunnels.clear();
-
 	//
 	// set wrapping
 	//
@@ -231,30 +221,10 @@ void CvMap::reset(CvMapInitData* pInitInfo)
 			m_bWrapY = (resultY != 0);
 		}
 
-		// MapWrap of the traits (added by Trait Workshop): a player who starts with the trait connects the edges of the map, on top of
-		// the map script. Only for a new map (not a scenario or a saved game, which keep their own wrapping)
-		if (GC.getNumTraitInfos() > 0)
-		{
-			if (GC.getGameINLINE().isMapWrapInGame(false))
-			{
-				m_bWrapX = true;
-			}
-			if (GC.getGameINLINE().isMapWrapInGame(true))
-			{
-				m_bWrapY = true;
-			}
-		}
+		applyTraitMapWrap();	// added by Trait Workshop: MapWrap of the traits (CvMapWrap.cpp)
 	}
 
-	// MapWrap of the traits (added by Trait Workshop): the wrapping the map is made with stays under the traits gained later
-	m_bBaseWrapX = m_bWrapX;
-	m_bBaseWrapY = m_bWrapY;
-
-	// MapWrap/bMeltIce of the traits (added by Trait Workshop)
-	m_bIceMelted = false;
-	m_aiMeltedIcePlots.clear();
-	m_aiMeltedIceFeatures.clear();
-	m_aiMeltedIceVarieties.clear();
+	resetTraitWorkshop();	// added by Trait Workshop: the data of the mod, after the wrapping (CvSaveBlocks.cpp)
 
 	if (GC.getNumBonusInfos())
 	{

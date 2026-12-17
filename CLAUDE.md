@@ -74,7 +74,7 @@ Civ4 本体が MSVC 7.1 ランタイムなので、**新しい MSVC や Windows 
 
 ## セーブデータ
 
-- `read(FDataStreamBase*)` / `write(FDataStreamBase*)` を持つクラス（`CvUnit`, `CvCity`, `CvPlayer` など）にメンバを追加したら、`reset()` で初期化し、`CvSaveBlocks.cpp` のそのクラスの `writeTraitWorkshop` と `readTraitWorkshop` の**末尾**に同じ順序で追加する。BtS の `read` / `write` には書かない（v3 から。BtS のデータは BtS と同じ形で保存し、Mod のデータは最後のブロックにまとめる）
+- `read(FDataStreamBase*)` / `write(FDataStreamBase*)` を持つクラス（`CvUnit`, `CvCity`, `CvPlayer` など）にメンバを追加したら、`CvSaveBlocks.cpp` のそのクラスの `resetTraitWorkshop` で初期化し（Info の数で長さが決まる配列は `if (!bConstructorCall)` の中で作り、`uninitTraitWorkshop` で解放する。ポインタを `NULL` にするのは `constructTraitWorkshop`）、`writeTraitWorkshop` と `readTraitWorkshop` の**末尾**に同じ順序で追加する。BtS のコンストラクタ・`reset()`・`uninit()` には書かない。これらの関数がまだないクラス（`CvTeam`・`CvGame` など）で 3 行を超えるときは、`CvSaveBlocks.cpp` に作って BtS の関数から 1 行で呼ぶ。BtS の `read` / `write` には書かない（v3 から。BtS のデータは BtS と同じ形で保存し、Mod のデータは最後のブロックにまとめる）
 - 追加したら、ブロックの `uiFlag` を上げ、`readTraitWorkshop` で `if (uiFlag > N)` のように分岐する。クラスの `uiFlag`（`SAVE_FLAG_TRAIT_WORKSHOP_BLOCK`）は変えない
 - 3.0 より前のセーブ（クラスの `uiFlag` が `SAVE_FLAG_TRAIT_WORKSHOP_BLOCK` 未満）は `CvSaveLegacy.cpp` の `readLegacy`（2.0 の `read` をそのまま残したもの）で読む。ここには新しいメンバを足さない（`reset()` の値のままになる）
 - BtS の配列を長くしたとき（都市圏のタイルなど）は、BtS の位置には BtS の長さだけを書き、残りをブロックに入れる
