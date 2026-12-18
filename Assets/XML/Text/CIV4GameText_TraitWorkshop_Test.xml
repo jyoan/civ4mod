@@ -2462,12 +2462,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_PYTHON_API_HELP</Tag>
-		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]When the trait is gained, with the first AI civilization met at peace: lend-leases a unit of the capital to it, raises its liberation attitude by 3, gains one of its basic traits, takes one of its units outside the cities and excommunicates it (test log)[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of each turn: changes the walls of the plot of the capital (4 steps), transforms the improvements of its plots that transform and ends the crusades (test log)</English>
-		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]When the trait is gained, with the first AI civilization met at peace: lend-leases a unit of the capital to it, raises its liberation attitude by 3, gains one of its basic traits, takes one of its units outside the cities and excommunicates it (test log)[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of each turn: changes the walls of the plot of the capital (4 steps), transforms the improvements of its plots that transform and ends the crusades (test log)</French>
-		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]When the trait is gained, with the first AI civilization met at peace: lend-leases a unit of the capital to it, raises its liberation attitude by 3, gains one of its basic traits, takes one of its units outside the cities and excommunicates it (test log)[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of each turn: changes the walls of the plot of the capital (4 steps), transforms the improvements of its plots that transform and ends the crusades (test log)</German>
-		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]When the trait is gained, with the first AI civilization met at peace: lend-leases a unit of the capital to it, raises its liberation attitude by 3, gains one of its basic traits, takes one of its units outside the cities and excommunicates it (test log)[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of each turn: changes the walls of the plot of the capital (4 steps), transforms the improvements of its plots that transform and ends the crusades (test log)</Italian>
-		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]When the trait is gained, with the first AI civilization met at peace: lend-leases a unit of the capital to it, raises its liberation attitude by 3, gains one of its basic traits, takes one of its units outside the cities and excommunicates it (test log)[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of each turn: changes the walls of the plot of the capital (4 steps), transforms the improvements of its plots that transform and ends the crusades (test log)</Spanish>
-		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#24535;&#21521;&#12434;&#24471;&#12383;&#12392;&#12365;&#12289;&#26368;&#21021;&#12395;&#20986;&#20250;&#12387;&#12383;&#24179;&#21644;&#12394; AI &#12398;&#25991;&#26126;&#12395;&#12388;&#12356;&#12390;: &#39318;&#37117;&#12398;&#12518;&#12491;&#12483;&#12488;&#12434;&#12524;&#12531;&#12489;&#12522;&#12540;&#12473;&#12289;&#35299;&#25918;&#12398;&#24907;&#24230; +3&#12289;&#22522;&#26412;&#12398;&#24535;&#21521;&#12434; 1 &#12388;&#24471;&#12427;&#12289;&#37117;&#24066;&#12398;&#22806;&#12398;&#12518;&#12491;&#12483;&#12488; 1 &#20307;&#12364;&#21152;&#12431;&#12427;&#12289;&#30772;&#38272;&#65288;&#26908;&#35388;&#12398;&#12525;&#12464;&#65289;[NEWLINE][SPACE][SPACE][ICON_BULLET]&#27598;&#12479;&#12540;&#12531;&#12398;&#22987;&#12417;: &#39318;&#37117;&#12398;&#12479;&#12452;&#12523;&#12398;&#22721;&#12434;&#22793;&#12360;&#12427;&#65288;4 &#27573;&#38542;&#65289;&#12289;&#33258;&#20998;&#12398;&#12479;&#12452;&#12523;&#12398;&#22793;&#21270;&#12377;&#12427;&#26045;&#35373;&#12434;&#22793;&#21270;&#12373;&#12379;&#12427;&#12289;&#21313;&#23383;&#36557;&#12434;&#32066;&#12360;&#12427;&#65288;&#26908;&#35388;&#12398;&#12525;&#12464;&#65289;</Japanese>
+		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]When the trait is gained, with the first AI civilization met at peace: lend-leases a unit of the capital to it, raises its liberation attitude by 3, gains one of its basic traits, takes one of its units outside the cities and excommunicates it. The player is excommunicated too (Test Holy War: unhappiness 1, attitude -1). The player starts a crusade (Test Holy War) against it with the state religion of the player and declares war, and it starts one against the player with a religion of the capital other than the state religion, which ends when the player takes that religion as state religion (test log)[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of each turn: changes the walls of the plot of the capital (4 steps), transforms the improvements of its plots that transform and shows the crusades; one in 4 turns ends the crusades against the other civilizations, another one lifts the excommunication of the player (test log)</English>
+		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]When the trait is gained, with the first AI civilization met at peace: lend-leases a unit of the capital to it, raises its liberation attitude by 3, gains one of its basic traits, takes one of its units outside the cities and excommunicates it. The player is excommunicated too (Test Holy War: unhappiness 1, attitude -1). The player starts a crusade (Test Holy War) against it with the state religion of the player and declares war, and it starts one against the player with a religion of the capital other than the state religion, which ends when the player takes that religion as state religion (test log)[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of each turn: changes the walls of the plot of the capital (4 steps), transforms the improvements of its plots that transform and shows the crusades; one in 4 turns ends the crusades against the other civilizations, another one lifts the excommunication of the player (test log)</French>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]When the trait is gained, with the first AI civilization met at peace: lend-leases a unit of the capital to it, raises its liberation attitude by 3, gains one of its basic traits, takes one of its units outside the cities and excommunicates it. The player is excommunicated too (Test Holy War: unhappiness 1, attitude -1). The player starts a crusade (Test Holy War) against it with the state religion of the player and declares war, and it starts one against the player with a religion of the capital other than the state religion, which ends when the player takes that religion as state religion (test log)[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of each turn: changes the walls of the plot of the capital (4 steps), transforms the improvements of its plots that transform and shows the crusades; one in 4 turns ends the crusades against the other civilizations, another one lifts the excommunication of the player (test log)</German>
+		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]When the trait is gained, with the first AI civilization met at peace: lend-leases a unit of the capital to it, raises its liberation attitude by 3, gains one of its basic traits, takes one of its units outside the cities and excommunicates it. The player is excommunicated too (Test Holy War: unhappiness 1, attitude -1). The player starts a crusade (Test Holy War) against it with the state religion of the player and declares war, and it starts one against the player with a religion of the capital other than the state religion, which ends when the player takes that religion as state religion (test log)[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of each turn: changes the walls of the plot of the capital (4 steps), transforms the improvements of its plots that transform and shows the crusades; one in 4 turns ends the crusades against the other civilizations, another one lifts the excommunication of the player (test log)</Italian>
+		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]When the trait is gained, with the first AI civilization met at peace: lend-leases a unit of the capital to it, raises its liberation attitude by 3, gains one of its basic traits, takes one of its units outside the cities and excommunicates it. The player is excommunicated too (Test Holy War: unhappiness 1, attitude -1). The player starts a crusade (Test Holy War) against it with the state religion of the player and declares war, and it starts one against the player with a religion of the capital other than the state religion, which ends when the player takes that religion as state religion (test log)[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of each turn: changes the walls of the plot of the capital (4 steps), transforms the improvements of its plots that transform and shows the crusades; one in 4 turns ends the crusades against the other civilizations, another one lifts the excommunication of the player (test log)</Spanish>
+		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#24535;&#21521;&#12434;&#24471;&#12383;&#12392;&#12365;&#12289;&#26368;&#21021;&#12395;&#20986;&#20250;&#12387;&#12383;&#24179;&#21644;&#12394; AI &#12398;&#25991;&#26126;&#12395;&#12388;&#12356;&#12390;: &#39318;&#37117;&#12398;&#12518;&#12491;&#12483;&#12488;&#12434;&#12524;&#12531;&#12489;&#12522;&#12540;&#12473;&#12289;&#35299;&#25918;&#12398;&#24907;&#24230; +3&#12289;&#22522;&#26412;&#12398;&#24535;&#21521;&#12434; 1 &#12388;&#24471;&#12427;&#12289;&#37117;&#24066;&#12398;&#22806;&#12398;&#12518;&#12491;&#12483;&#12488; 1 &#20307;&#12364;&#21152;&#12431;&#12427;&#12289;&#30772;&#38272;&#12290;&#33258;&#20998;&#12418;&#30772;&#38272;&#12373;&#12428;&#12427;&#65288;&#26908;&#35388;&#29992;&#12398;&#32854;&#25126;: &#19981;&#28288; 1&#12289;&#24907;&#24230; -1&#65289;&#12290;&#33258;&#20998;&#12398;&#22269;&#25945;&#12391;&#12381;&#12398;&#25991;&#26126;&#12408;&#12398;&#21313;&#23383;&#36557;&#65288;&#26908;&#35388;&#29992;&#12398;&#32854;&#25126;&#65289;&#12434;&#22987;&#12417;&#12390;&#23459;&#25126;&#12375;&#12289;&#12381;&#12398;&#25991;&#26126;&#12399;&#39318;&#37117;&#12395;&#12354;&#12427;&#22269;&#25945;&#20197;&#22806;&#12398;&#23447;&#25945;&#12391;&#33258;&#20998;&#12408;&#12398;&#21313;&#23383;&#36557;&#12434;&#22987;&#12417;&#12427;&#65288;&#12381;&#12398;&#23447;&#25945;&#12434;&#22269;&#25945;&#12395;&#12377;&#12427;&#12392;&#32066;&#12431;&#12427;&#65289;&#65288;&#26908;&#35388;&#12398;&#12525;&#12464;&#65289;[NEWLINE][SPACE][SPACE][ICON_BULLET]&#27598;&#12479;&#12540;&#12531;&#12398;&#22987;&#12417;: &#39318;&#37117;&#12398;&#12479;&#12452;&#12523;&#12398;&#22721;&#12434;&#22793;&#12360;&#12427;&#65288;4 &#27573;&#38542;&#65289;&#12289;&#33258;&#20998;&#12398;&#12479;&#12452;&#12523;&#12398;&#22793;&#21270;&#12377;&#12427;&#26045;&#35373;&#12434;&#22793;&#21270;&#12373;&#12379;&#12427;&#12289;&#21313;&#23383;&#36557;&#12398;&#29366;&#24907;&#12434;&#20986;&#12377;&#12290;4 &#12479;&#12540;&#12531;&#12395; 1 &#22238;&#12411;&#12363;&#12398;&#25991;&#26126;&#12408;&#12398;&#21313;&#23383;&#36557;&#12434;&#32066;&#12360;&#12289;&#21029;&#12398; 1 &#22238;&#12391;&#33258;&#20998;&#12398;&#30772;&#38272;&#12434;&#35299;&#12367;&#65288;&#26908;&#35388;&#12398;&#12525;&#12464;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_TEST_PYTHON_API</Tag>
@@ -2477,5 +2477,140 @@
 		<Italian>Test Civic (Python Functions)</Italian>
 		<Spanish>Test Civic (Python Functions)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;Python &#12398;&#38306;&#25968;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_TEST_HOLY_WAR</Tag>
+		<English>Test Holy War</English>
+		<French>Test Holy War</French>
+		<German>Test Holy War</German>
+		<Italian>Test Holy War</Italian>
+		<Spanish>Test Holy War</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12398;&#32854;&#25126;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_HOLY_WAR_CRUSADER</Tag>
+		<English>Test Trait (Holy War Crusader)</English>
+		<French>Test Trait (Holy War Crusader)</French>
+		<German>Test Trait (Holy War Crusader)</German>
+		<Italian>Test Trait (Holy War Crusader)</Italian>
+		<Spanish>Test Trait (Holy War Crusader)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#32854;&#25126;&#12398;&#21313;&#23383;&#36557;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_HOLY_WAR_CRUSADER_SHORT</Tag>
+		<English>HW</English>
+		<French>HW</French>
+		<German>HW</German>
+		<Italian>HW</Italian>
+		<Spanish>HW</Spanish>
+		<Japanese>&#32854;&#25126;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_HOLY_WAR_CRUSADER_HELP</Tag>
+		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]A trait of the crusaders of the Test Holy War (CrusaderTraits): when a civilization gains and loses it, it shows in the event log of the human players (test log)</English>
+		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]A trait of the crusaders of the Test Holy War (CrusaderTraits): when a civilization gains and loses it, it shows in the event log of the human players (test log)</French>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]A trait of the crusaders of the Test Holy War (CrusaderTraits): when a civilization gains and loses it, it shows in the event log of the human players (test log)</German>
+		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]A trait of the crusaders of the Test Holy War (CrusaderTraits): when a civilization gains and loses it, it shows in the event log of the human players (test log)</Italian>
+		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]A trait of the crusaders of the Test Holy War (CrusaderTraits): when a civilization gains and loses it, it shows in the event log of the human players (test log)</Spanish>
+		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#26908;&#35388;&#29992;&#12398;&#32854;&#25126;&#12398;&#21313;&#23383;&#36557;&#12395;&#21152;&#12431;&#12387;&#12383;&#25991;&#26126;&#12398;&#24535;&#21521;&#65288;CrusaderTraits&#65289;&#12290;&#24471;&#12383;&#12392;&#12365;&#12392;&#22833;&#12387;&#12383;&#12392;&#12365;&#12395;&#20154;&#38291;&#12398;&#12503;&#12524;&#12452;&#12516;&#12540;&#12398;&#12452;&#12505;&#12531;&#12488;&#12525;&#12464;&#12395;&#20986;&#12377;&#65288;&#26908;&#35388;&#12398;&#12525;&#12464;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_HOLY_WAR_TARGET</Tag>
+		<English>Test Trait (Holy War Target)</English>
+		<French>Test Trait (Holy War Target)</French>
+		<German>Test Trait (Holy War Target)</German>
+		<Italian>Test Trait (Holy War Target)</Italian>
+		<Spanish>Test Trait (Holy War Target)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#32854;&#25126;&#12398;&#27161;&#30340;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_HOLY_WAR_TARGET_SHORT</Tag>
+		<English>HWT</English>
+		<French>HWT</French>
+		<German>HWT</German>
+		<Italian>HWT</Italian>
+		<Spanish>HWT</Spanish>
+		<Japanese>&#27161;&#30340;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_HOLY_WAR_TARGET_HELP</Tag>
+		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]A trait of the target of the Test Holy War (TargetTraits): when a civilization gains and loses it, it shows in the event log of the human players (test log)</English>
+		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]A trait of the target of the Test Holy War (TargetTraits): when a civilization gains and loses it, it shows in the event log of the human players (test log)</French>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]A trait of the target of the Test Holy War (TargetTraits): when a civilization gains and loses it, it shows in the event log of the human players (test log)</German>
+		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]A trait of the target of the Test Holy War (TargetTraits): when a civilization gains and loses it, it shows in the event log of the human players (test log)</Italian>
+		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]A trait of the target of the Test Holy War (TargetTraits): when a civilization gains and loses it, it shows in the event log of the human players (test log)</Spanish>
+		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#26908;&#35388;&#29992;&#12398;&#32854;&#25126;&#12398;&#27161;&#30340;&#12398;&#25991;&#26126;&#12398;&#24535;&#21521;&#65288;TargetTraits&#65289;&#12290;&#24471;&#12383;&#12392;&#12365;&#12392;&#22833;&#12387;&#12383;&#12392;&#12365;&#12395;&#20154;&#38291;&#12398;&#12503;&#12524;&#12452;&#12516;&#12540;&#12398;&#12452;&#12505;&#12531;&#12488;&#12525;&#12464;&#12395;&#20986;&#12377;&#65288;&#26908;&#35388;&#12398;&#12525;&#12464;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_PYTHON_WRAP</Tag>
+		<English>Test Trait (Python Wrap)</English>
+		<French>Test Trait (Python Wrap)</French>
+		<German>Test Trait (Python Wrap)</German>
+		<Italian>Test Trait (Python Wrap)</Italian>
+		<Spanish>Test Trait (Python Wrap)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;Python &#12398;&#31471;&#12398;&#12523;&#12540;&#12503;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_PYTHON_WRAP_SHORT</Tag>
+		<English>PyW</English>
+		<French>PyW</French>
+		<German>PyW</German>
+		<Italian>PyW</Italian>
+		<Spanish>PyW</Spanish>
+		<Japanese>PyW</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_PYTHON_WRAP_HELP</Tag>
+		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of each turn, in 4 steps by the game turn: the east and west edges of the map connect; the north and south edges connect; only the ice melts; none of them (setMapWrap, test log)[NEWLINE][SPACE][SPACE][ICON_BULLET]When the trait is lost: none of them</English>
+		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of each turn, in 4 steps by the game turn: the east and west edges of the map connect; the north and south edges connect; only the ice melts; none of them (setMapWrap, test log)[NEWLINE][SPACE][SPACE][ICON_BULLET]When the trait is lost: none of them</French>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of each turn, in 4 steps by the game turn: the east and west edges of the map connect; the north and south edges connect; only the ice melts; none of them (setMapWrap, test log)[NEWLINE][SPACE][SPACE][ICON_BULLET]When the trait is lost: none of them</German>
+		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of each turn, in 4 steps by the game turn: the east and west edges of the map connect; the north and south edges connect; only the ice melts; none of them (setMapWrap, test log)[NEWLINE][SPACE][SPACE][ICON_BULLET]When the trait is lost: none of them</Italian>
+		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of each turn, in 4 steps by the game turn: the east and west edges of the map connect; the north and south edges connect; only the ice melts; none of them (setMapWrap, test log)[NEWLINE][SPACE][SPACE][ICON_BULLET]When the trait is lost: none of them</Spanish>
+		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#27598;&#12479;&#12540;&#12531;&#12398;&#22987;&#12417;&#12289;&#12466;&#12540;&#12512;&#12398;&#12479;&#12540;&#12531;&#12391; 4 &#27573;&#38542;: &#22320;&#22259;&#12398;&#26481;&#35199;&#12398;&#31471;&#12364;&#12388;&#12394;&#12364;&#12427;&#12289;&#21335;&#21271;&#12398;&#31471;&#12364;&#12388;&#12394;&#12364;&#12427;&#12289;&#27703;&#12384;&#12369;&#12364;&#28342;&#12369;&#12427;&#12289;&#12393;&#12428;&#12418;&#12394;&#12375;&#65288;setMapWrap&#12289;&#26908;&#35388;&#12398;&#12525;&#12464;&#65289;[NEWLINE][SPACE][SPACE][ICON_BULLET]&#24535;&#21521;&#12434;&#22833;&#12387;&#12383;&#12392;&#12365;: &#12393;&#12428;&#12418;&#12394;&#12375;&#12395;&#25147;&#12377;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_PYTHON_WRAP</Tag>
+		<English>Test Civic (Python Wrap)</English>
+		<French>Test Civic (Python Wrap)</French>
+		<German>Test Civic (Python Wrap)</German>
+		<Italian>Test Civic (Python Wrap)</Italian>
+		<Spanish>Test Civic (Python Wrap)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;Python &#12398;&#31471;&#12398;&#12523;&#12540;&#12503;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_PYTHON_INDEPENDENCE</Tag>
+		<English>Test Trait (Python Independence)</English>
+		<French>Test Trait (Python Independence)</French>
+		<German>Test Trait (Python Independence)</German>
+		<Italian>Test Trait (Python Independence)</Italian>
+		<Spanish>Test Trait (Python Independence)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;Python &#12398;&#29420;&#31435;&#25126;&#20105;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_PYTHON_INDEPENDENCE_SHORT</Tag>
+		<English>PyI</English>
+		<French>PyI</French>
+		<German>PyI</German>
+		<Italian>PyI</Italian>
+		<Spanish>PyI</Spanish>
+		<Japanese>PyI</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_PYTHON_INDEPENDENCE_HELP</Tag>
+		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]While the player is a vassal: its master becomes the master of the war of independence (after the war a golden age of 1, 1.5 or 2 times the normal length); at the start of the next turn the player declares the war of independence (setIndependenceMaster, declareIndependence, test log)</English>
+		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]While the player is a vassal: its master becomes the master of the war of independence (after the war a golden age of 1, 1.5 or 2 times the normal length); at the start of the next turn the player declares the war of independence (setIndependenceMaster, declareIndependence, test log)</French>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]While the player is a vassal: its master becomes the master of the war of independence (after the war a golden age of 1, 1.5 or 2 times the normal length); at the start of the next turn the player declares the war of independence (setIndependenceMaster, declareIndependence, test log)</German>
+		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]While the player is a vassal: its master becomes the master of the war of independence (after the war a golden age of 1, 1.5 or 2 times the normal length); at the start of the next turn the player declares the war of independence (setIndependenceMaster, declareIndependence, test log)</Italian>
+		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]While the player is a vassal: its master becomes the master of the war of independence (after the war a golden age of 1, 1.5 or 2 times the normal length); at the start of the next turn the player declares the war of independence (setIndependenceMaster, declareIndependence, test log)</Spanish>
+		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#33258;&#20998;&#12364;&#23646;&#22269;&#12398;&#12354;&#12356;&#12384;: &#23447;&#20027;&#22269;&#12364;&#29420;&#31435;&#25126;&#20105;&#12398;&#30456;&#25163;&#12395;&#12394;&#12427;&#65288;&#25126;&#20105;&#12398;&#24460;&#12398;&#40644;&#37329;&#26178;&#20195;&#12399;&#36890;&#24120;&#12398;&#38263;&#12373;&#12398; 1 &#20493;&#12539;1.5 &#20493;&#12539;2 &#20493;&#65289;&#12290;&#27425;&#12398;&#12479;&#12540;&#12531;&#12398;&#22987;&#12417;&#12395;&#29420;&#31435;&#25126;&#20105;&#12434;&#23459;&#35328;&#12377;&#12427;&#65288;setIndependenceMaster&#12289;declareIndependence&#12289;&#26908;&#35388;&#12398;&#12525;&#12464;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_PYTHON_INDEPENDENCE</Tag>
+		<English>Test Civic (Python Independence)</English>
+		<French>Test Civic (Python Independence)</French>
+		<German>Test Civic (Python Independence)</German>
+		<Italian>Test Civic (Python Independence)</Italian>
+		<Spanish>Test Civic (Python Independence)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;Python &#12398;&#29420;&#31435;&#25126;&#20105;&#65289;</Japanese>
 	</TEXT>
 </Civ4GameText>

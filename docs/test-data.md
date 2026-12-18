@@ -662,8 +662,34 @@
   - `gainBasicTraitsOf`: その AI の基本の志向を 1 つ得る（`traits 4 -> 5` などと、志向を得たメッセージ）。
   - `joinPlayer`: その AI の都市の外の陸のユニット 1 体が自分のユニットになる（位置と新しい持ち主）。
   - `excommunicate`: その AI を `VOTE_EXCOMMUNICATE` と使徒宮殿で破門する（無政府期間 2、宗教があれば不満 3 と残りターン）。
+  - 段階 B（2026-12-17）: 自分を `VOTE_TEST_HOLY_WAR` で破門する（共通関数 `excommunicate`。不満 1・態度 −1、無政府期間なし。メッセージ「〜から破門された」）。
+  - 段階 B: 自分の国教で、その AI への十字軍を始める（共通関数 `startCrusade`。自分が宣戦する。`startCrusade: True, turns 10` と、参加国の自分に `TRAIT_TEST_HOLY_WAR_CRUSADER`、その AI に `TRAIT_TEST_HOLY_WAR_TARGET` のログ）。
+  - 段階 B: その AI が、首都にある国教以外の宗教で自分への十字軍を始める（`bDeclareWar` なし。すでに戦争中なので参加国になる）。その宗教を国教にすると終わる（`bEndOnConversion`）。首都に国教以外の宗教がなければ、ログだけ。
 - `PyOnBeginTurn`（毎ターン）: `testPythonApiTurn`。
   - 首都のタイルの壁をゲームのターン数で 4 段階に変える: 北と東を置く（`walls 3`）→ タイルの壁を消す（`clearLabyrinthWalls`、0）→ 南と西を置く（12）→ プレイヤーの壁を消す（`clearLabyrinth`、0）。
   - 自分のタイルの変化する施設（検証用施設（焼畑など））をすべて変化させる（`transformImprovement`、施設の前後と True）。
-  - 十字軍のあるプレイヤーの十字軍を終える（`endCrusade`）。
-- 確認: 検証用文明・検証用指導者で、志向を持つ普通の AI（日本など）と出会ってから、社会制度を採用する。
+  - 十字軍の状態を出す（`crusade: 名前: turns, religion, crusaders`）。ゲームのターン数を 4 で割った余りが 3 のターンに、自分以外への十字軍を終える（`endCrusade`。段階 A では毎ターン終えていた）。
+  - 余りが 1 のターンに、自分の破門を解く（`liftExcommunication`。メッセージ「〜の破門が解かれた」）。
+- 確認: 検証用文明・検証用指導者で、志向を持つ普通の AI（日本など）と出会ってから、社会制度を採用する。段階 B の十字軍と破門を見るには、国教を持ち、首都に別の宗教も入れておく。
+
+## `TRAIT_TEST_HOLY_WAR_CRUSADER`（検証用志向（聖戦の十字軍））・`TRAIT_TEST_HOLY_WAR_TARGET`（検証用志向（聖戦の標的））・`VOTE_TEST_HOLY_WAR`（検証用の聖戦）
+
+- 2026-12-17。V3 の段階 B の `VoteInfo/Crusade` の `CrusaderTraits`・`TargetTraits`・`bEndOnConversion` と、Python から始める十字軍・破門の確認用（複製元なし）。
+- 決議 `VOTE_TEST_HOLY_WAR`: `VOTE_TEST_CRUSADE` の複製。`DiploVotes` が空なので提案されない（`TRAIT_TEST_PYTHON_API` が Python から使う）。値は `docs/tags/trait-diplomacy.md` の `VoteInfo/Crusade`。
+- `TRAIT_TEST_HOLY_WAR_CRUSADER`: 参加国が持つ。大将軍の出現率 +100%。`PyOnGained`・`PyOnLost` で、人間のプレイヤー全員にログ（`[検証] PyOnGained: 志向: 名前`）。
+- `TRAIT_TEST_HOLY_WAR_TARGET`: 異教徒が持つ。国内の大将軍の出現率 +100%。ログは同じ。
+- `Help` に手書きの説明。
+
+## `TRAIT_TEST_PYTHON_WRAP`（検証用志向（Python の端のループ））・`CIVIC_TEST_PYTHON_WRAP`（検証用社会制度（Python の端のループ））
+
+- 2026-12-17。V3 の段階 B の `CyMap.setExtraWrap`（共通関数 `setMapWrap`）の確認用（複製元なし / 検証用社会制度（Python の関数））。社会制度（法の区分。`CIVIC_TEST_WRAP` と同じ区分なので、志向の `MapWrap` とは同時に持てない）を採用している間だけ持つ。
+- `PyOnBeginTurn`（毎ターン）: `testPythonWrapTurn`。ゲームのターン数を 4 で割った余りで、0 東西をつなぐ → 1 南北をつなぐ → 2 氷だけ解かす → 3 どれもなし（ログに引数と `CyMap.isWrapX`・`isWrapY`）。
+- `PyOnLost`: `testPythonWrapLost`。どれもなしに戻す。
+- `Help` に手書きの説明。
+
+## `TRAIT_TEST_PYTHON_INDEPENDENCE`（検証用志向（Python の独立戦争））・`CIVIC_TEST_PYTHON_INDEPENDENCE`（検証用社会制度（Python の独立戦争））
+
+- 2026-12-17。V3 の段階 B の `CyPlayer.setIndependenceMaster`（共通関数 `setIndependenceMaster`）と `declareIndependence` の確認用（複製元なし / 検証用社会制度（Python の関数））。社会制度（労働の区分）を採用している間だけ持つ。
+- `PyOnGained`・`PyOnBeginTurn`: `testPythonIndependence`。属国で、独立戦争の相手がいない（状態 0 か 3）なら、宗主国を独立戦争の相手にする（黄金期は 100・150・200%。ログ `setIndependenceMaster: True, master, state 1`）。状態 1 なら、すぐ独立戦争を宣言する（ログ `declareIndependence: True, state 2`）。属国になるのと社会制度の採用はどちらが先でもよい。
+- 確認: 検証用文明（`TRAIT_TEST` の `bHumanCanBeVassal`）で、AI に外交で属国にしてもらう。
+- `Help` に手書きの説明。

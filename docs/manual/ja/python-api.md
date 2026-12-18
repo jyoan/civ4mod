@@ -1,6 +1,6 @@
 # Python から仕組みを動かす関数
 
-この Mod の仕組みは、タグを書けば自動で動きます。この章の関数は、同じ仕組みを Python から動かします。タグにはない時点で仕組みを動かせます（あるタイルだけの迷宮の壁、投票なしの破門、寝返るユニット、ほかの指導者から得る志向など）。
+この Mod の仕組みは、タグを書けば自動で動きます。この章の関数は、同じ仕組みを Python から動かします。タグにはない時点で仕組みを動かせます（あるタイルだけの迷宮の壁、投票なしの破門と十字軍、寝返るユニット、ほかの指導者から得る志向、独立戦争、地図の端のつながりなど）。
 
 呼ぶ場所は、志向の Python フック（[trait-hooks.md](trait-hooks.md)）、建物・昇進・技術・社会制度・ユニットのフック、呪文の `PyResult`（[spell.md](spell.md)）、ランダムイベントの `PythonCallback`、`CvEventManager.py` です。仕組みの状態を読む関数（`get...`・`is...`・`can...`）は、ほかの章のタグの項目に書いてあります。
 
@@ -46,8 +46,20 @@
 
 | 関数 | 働き |
 |---|---|
-| `CyPlayer.excommunicate(eVote, eVoteSource)` | 投票元 `eVoteSource` の決議 `eVote` が可決されたのと同じく、そのプレイヤーを破門する。決議の `Excommunication` の値（無政府期間、投票できる加盟国との取引の停止、不満、態度とその減衰。[trait-diplomacy.md](trait-diplomacy.md)）を使う。宗教は投票元の宗教で、投票元に宗教がなければ（使徒宮殿が建っていない）そのプレイヤーの国教。どちらもなければ、無政府期間と取引の停止だけが起きる。`Excommunication` のない決議では何もしない。 |
-| `CyPlayer.endCrusade()` | そのプレイヤーへの十字軍を今すぐ終える。期間が切れたときと同じく、昇進が外れ、次の十字軍までの待ち期間が始まる。そのプレイヤーへの十字軍がなければ（`getCrusadeVote()` が -1）何もしない。 |
+| `CyPlayer.excommunicate(eVote, eVoteSource)` | 投票元 `eVoteSource` の決議 `eVote` が可決されたのと同じく、そのプレイヤーを破門する。決議の `Excommunication` の値（無政府期間、投票できる加盟国との取引の停止、不満、態度とその減衰。[trait-diplomacy.md](trait-diplomacy.md)）を使う。宗教は投票元の宗教で、投票元に宗教がなければ（使徒宮殿が建っていない）そのプレイヤーの国教。どちらもなければ、無政府期間と取引の停止だけが起きる。`Excommunication` のない決議では何もしない。本人にメッセージが出る。 |
+| `CyPlayer.liftExcommunication()` | そのプレイヤーの破門を一度に解く。不満、態度、新しい取引の禁止、票の 0 がなくなる。始まった無政府期間は続き、破棄された取引は戻らない。本人にメッセージが出る。破門されていなければ `False` を返す。 |
+| `CyPlayer.startCrusade(eVote, eLeader, eVoteSource, eReligion, bAtWar, bDeclareWar, iTurns, bCheckCooldown, szMessageKey)` | 投票なしで、そのプレイヤーへの十字軍を始める。効果は決議 `eVote` の `Crusade` の値（ターン数、和平不可、昇進、`CrusaderTraits`、`TargetTraits`、態度、待ち期間、`bEndOnConversion`。[trait-diplomacy.md](trait-diplomacy.md)）。決議は、機関が選べるものでなくてかまわない（`DiploVotes` が空の決議は提案されないが、ここでは使える）。下を参照。 |
+| `CyPlayer.endCrusade()` | そのプレイヤーへの十字軍を今すぐ終える。期間が切れたときと同じく、十字軍の昇進と志向が外れ、次の十字軍までの待ち期間が始まる。そのプレイヤーへの十字軍がなければ（`getCrusadeVote()` が -1）何もしない。 |
+
+**`startCrusade` の引数:**
+
+- **候補**は、`eLeader`（プレイヤー）、`eVoteSource` の投票できる加盟国、国教が `eReligion` の文明、`bAtWar` が真ならそのプレイヤーと戦争中の文明です。外すものには -1（または偽）を渡します。そのプレイヤーのチームは加わりません。
+- `bDeclareWar` が真なら、候補は宣戦できればそのプレイヤーに宣戦します。決議に `bSecretaryGeneralNoWar` があれば、`eVoteSource` の事務総長のチームは宣戦しません。そのプレイヤーと戦争中の候補が十字軍の参加国です。参加国がいなくても十字軍は始まります（そのときは `TargetTraits` の志向をそのプレイヤーが持つだけです）。
+- **十字軍の宗教**（`bEndOnConversion` に使う）は `eReligion`、-1 なら `eVoteSource` の宗教です。`getCrusadeReligion()` で読めます。
+- `iTurns` の -1 は決議の `iTurns` です。どちらもゲーム速度の割合を掛けます。0 なら候補が宣戦するだけで、`False` を返します。
+- `bCheckCooldown` が真なら、前の十字軍の待ち期間の間は何もしません。そのプレイヤーへの十字軍がすでにあれば、先に終わります。
+- メッセージ `szMessageKey`（`%s1` そのプレイヤーの文明）が、そのプレイヤーと参加国に出ます。空なら `TXT_KEY_MISC_CRUSADE_BEGINS` です。
+- 十字軍が始まれば `True` を返します。`CvHookUtils.py` の共通関数 `startCrusade` は、名前で受け取ります（[trait-hooks.md](trait-hooks.md)）。
 
 ## ユニットの貸与
 
@@ -66,6 +78,19 @@
 | 関数 | 働き |
 |---|---|
 | `CyUnit.joinPlayer(ePlayer)` | そのユニットが、同じタイルで `ePlayer` のユニットになる（`Barbarian/bUnitsJoin` で蛮族が配下になるのと同じ）。経験値・レベル・昇進・損傷・使った移動力・名前は残り（アップグレードと同じ）、新しい持ち主の無料の昇進が付く。ユニットの `PyOnCreated` と `PyOnDeath` は呼ばない。死ぬところのユニット、輸送中のユニット、ユニットを載せているユニットはできない。自分の持ち主や、生きていないプレイヤーにもできない。新しいユニットを返し、何もしなかったときは `None` のオブジェクトを返す。元のユニットはなくなるので、返ったユニットを使う。 |
+
+## 独立戦争
+
+| 関数 | 働き |
+|---|---|
+| `CyPlayer.setIndependenceMaster(eMaster, iPeacePercent, iCityPercent, iEliminatePercent)` | この属国（どの属国でもよい）の宗主国 `eMaster` を、独立戦争の相手にする。`FoundingOverlord` で作られた宗主国と同じく（[trait-diplomacy.md](trait-diplomacy.md)）、どの形で属国を抜けても独立戦争になり、その終わりに、通常の長さの `iPeacePercent`（戦果が上回っての講和）、`iCityPercent`（宗主国から奪った都市を持ったままの講和）、`iEliminatePercent`（宗主国を滅ぼした）% の黄金期を得る。-1 なら `FoundingOverlord` を持つ志向の値。値は保存される。独立戦争の最中か、`eMaster` がそのプレイヤーの宗主国（そのプレイヤーのチームが属国になっているチームのリーダー）でなければ `False` を返す。 |
+| `CyPlayer.declareIndependence()` | `setIndependenceMaster` か `FoundingOverlord` の後（`getIndependenceState()` が 1）、属国が今すぐ独立戦争を宣言する。属国の取引を解消できるまでのターン数を待たない。戦争が始まれば `True` を返す。 |
+
+## 地図の端
+
+| 関数 | 働き |
+|---|---|
+| `CyMap.setExtraWrap(bWrapX, bWrapY, bMeltIce)` | 地図の東西の端（`bWrapX`）と南北の端（`bWrapY`）をつなぎ、地図の氷をすべて解かす（`bMeltIce`）。次に呼ぶまで続く（保存される）。地図スクリプトと志向のつながりに足すもので、`False` にしても、それらがつないだ端は切らず、志向が解かした氷も戻さない。氷は端をつないでいるかどうかに関係なく解ける。端が変わると、都市・文化圏・視界・経路・交易路を計算し直し、人間のプレイヤーにメッセージが出る。値は `isExtraWrapX()`・`isExtraWrapY()`・`isExtraMeltIce()`、今の端のつながりは `isWrapX()`・`isWrapY()` で読む。 |
 
 ## 施設
 

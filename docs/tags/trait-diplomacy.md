@@ -249,6 +249,7 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 - セーブは `CvPlayer` の `uiFlag=21`（`m_bFoundingOverlordDone`・`m_eFoundingOverlord`・`m_iIndependenceState`・`m_iIndependenceWarTurn`・`m_iLastTributeDemandTurn`）。
 - 説明文: `TXT_KEY_TRAIT_FOUNDING_OVERLORD`（文明は `FoundingVassal` と同じ部品）、難易度 `TXT_KEY_TRAIT_FOUNDING_VASSAL_HANDICAP`、`TXT_KEY_TRAIT_INDEPENDENCE_WAR` と 3 つの結果の行。
 - Python: `CvTraitInfo.isFoundingOverlord`・`getFoundingOverlordCivilization`・`getFoundingOverlordLeader`・`getFoundingOverlordHandicap`・`getNumFoundingOverlordCivilizations`・`getFoundingOverlordCivilizations`・`getIndependence〜GoldenAgePercent`、`CyPlayer.getFoundingOverlord`・`getIndependenceState`（0 なし、1 属国、2 独立戦争、3 終わり）。
+- Python から（2026-12-17。V3 の段階 B）: `CyPlayer.setIndependenceMaster(eMaster, iPeacePercent, iCityPercent, iEliminatePercent)` で、どの属国も今の宗主国を独立戦争の相手にできる（状態 1。上の仕組みがそのまま働く）。黄金期の 3 つの % はプレイヤーに保存し（v3 の保存ブロックの `CvPlayer` の 2）、-1 なら `FoundingOverlord` を持つ志向の値（`endIndependenceWar`）。`declareIndependence()` はすぐ独立戦争を宣言する（`canDeclareWar` の時期の制限を通らない）。共通関数 `setIndependenceMaster(pPlayer, ...)`（`docs/tags/trait-hooks.md`）。
 - AI のアメリカは要求にいつも応じ、自分から属国を抜けない（AI の段階で判断コードが要る）。
 
 ## `TraitInfo/iTributeDemandTurns`
@@ -322,9 +323,9 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 - 拒否（defy）できない（`CvPlayer::canDefyResolution`）。
 - AI の投票（`CvPlayerAI::AI_diploVote`）: 対象は必ず反対（事務総長と友好的でも）。ほかは破門できるか、対象への態度が用心以下なら賛成。AI の事務総長は、自分のチームが賛成する破門の選択肢を優先して選ぶ（`VoteSources` の項）。
 - `VOTE_EXCOMMUNICATE` の値: 無政府 2・不満 3・態度 −4・10 ターンごとに戻る・交易停止。`iMinVoters` 3（正式加盟国が 3 未満では出ない）。
-- Python は `CyPlayer.getExcommunicationReligion()`・`getExcommunicationUnhappiness()`・`getExcommunicatedAttitude(eFromPlayer)`・`isExcommunicated(eVoteSource)`・`isExcommunicationTradeBanned(ePlayer)`・`getExcommunicationTurnsLeft()`（`CvVoteInfo` のタグは Python に出していない）
+- Python は `CyPlayer.getExcommunicationReligion()`・`getExcommunicationUnhappiness()`・`getExcommunicatedAttitude(eFromPlayer)`・`isExcommunicated(eVoteSource)`・`isExcommunicationTradeBanned(ePlayer)`・`getExcommunicationTurnsLeft()`（`CvVoteInfo` のタグは Python に出していない）。投票なしで破門する `excommunicate(eVote, eVoteSource)` と、破門を解く `liftExcommunication()`（2026-12-17）は `docs/tags/trait-hooks.md` の「Python から仕組みを動かす関数」。
 
-## `VoteInfo/Crusade`（`bNoStateReligion`・`iTurns`・`bNoPeace`・`PromotionType`・`iAttitudeChange`・`AttitudeThreshold`・`iDefyMemoryCount`・`bSecretaryGeneralNoWar`・`iCooldownTurns`）
+## `VoteInfo/Crusade`（`bNoStateReligion`・`iTurns`・`bNoPeace`・`PromotionType`・`iAttitudeChange`・`AttitudeThreshold`・`iDefyMemoryCount`・`bSecretaryGeneralNoWar`・`iCooldownTurns`・`CrusaderTraits`・`TargetTraits`・`bEndOnConversion`）
 
 - ファイル: `CIV4VoteInfo.xml`（この Mod で足した決議「十字軍を呼びかける」、使徒宮殿。master の `VOTE_TEST_CRUSADE` は検証用で、配布物には入らない。インノケンティウス 3 世の決議は civ-design の `VOTE_CRUSADE`）
 - 十字軍の決議（2026-12-06。インノケンティウス 3 世）。ノードがあれば十字軍の決議になる（`CvVoteInfo::isCrusade`）。BtS の宣戦の決議（`bForceWar`）と違い、戦争中でない異教徒にも出せる。
@@ -334,14 +335,19 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
   - `bNoPeace`: 期間中、参加国と異教徒は和平できない（`CvTeam::canChangeWarPeace`。外交の画面も開けない: `CvPlayer::canContact`）。
   - `PromotionType`: 期間中、参加国のユニット（`UnitCombat` があるもの）が持つ。期間中に作ったユニットも（`CvUnit::init` → `CvPlayer::applyCrusadePromotions`）。期間が終わるか、異教徒と戦争中でなくなった参加国からは外す（同じ昇進を与える別の十字軍に参加していれば残す）。
   - `iAttitudeChange`: 期間中、参加国の異教徒への態度（`CvPlayer::getCrusadeAttitude`、態度の説明に `TXT_KEY_MISC_ATTITUDE_CRUSADE`）。
-  - セーブデータ（`CvPlayer` の `uiFlag` 25。異教徒の側に決議・残りターン・参加国を持つ）。
+  - `CrusaderTraits`（2026-12-17。V3 の段階 B）: 期間中、参加国が持つ志向の一覧（`CvPlayer::changeFreeTraitCount`。数えるので、同じ志向を社会制度などでも持っていれば、十字軍が終わっても残る）。期間が終わるか、異教徒と戦争中でなくなった参加国からは外す（`changeCrusadeTraits`）。志向の `PyOnGained`・`PyOnLost` が、参加と離脱・終了のフックになる。志向は決議より先に読み込まれるので、`readPass3` は要らない。
+  - `TargetTraits`（同）: 期間中、異教徒が持つ志向の一覧。
+  - `bEndOnConversion`（同）: 異教徒が十字軍の宗教を国教にしたら、期間の途中でも終わる（`CvPlayer::doCrusade` → `endCrusade`。参加国の離脱を処理した後）。十字軍の宗教は異教徒の側の `CvPlayer::getCrusadeReligion`（決議では使徒宮殿の宗教、Python では引数）。宗教のない十字軍は終わらない。
+  - セーブデータ（`CvPlayer` の `uiFlag` 25。異教徒の側に決議・残りターン・参加国を持つ。十字軍の宗教は v3 の保存ブロック（`CvSaveBlocks.cpp`）の `CvPlayer` の 2）。志向は `m_paiFreeTraitCount` として保存される。
 - 背く（defy）: 異教徒と戦争中でない加盟国は背ける（`CvPlayer::canDefyResolution`。教皇のチームと異教徒は背けない）。BtS の決議と違い、背いても十字軍は可決のまま進み、背いた国だけが加わらない（`CvGame::doVoteResults`）。BtS どおり都市に不満が付くが、正式加盟国からは外れない（破門の対象になれるように。`CvPlayer::setDefiedResolution`）。
   - `bSecretaryGeneralNoWar`: 事務総長のチームは宣戦しない（可決のときすでに異教徒と戦争中なら参加国になる）。選択肢の条件の「出会っていて戦争中か宣戦できる正式加盟国」にも事務総長のチームを数えない（`CvGame::isValidVoteSelection`）。
   - `iCooldownTurns`: 十字軍が終わってから、同じ文明への十字軍を選択肢に出さないターン数（ゲーム速度の `iAnarchyPercent` を掛ける。異教徒の側に持つ `CvPlayer::getCrusadeCooldown`、セーブは `CvPlayer` の `uiFlag` 26。`CvPlayer::endCrusade` で設定、`doCrusade` で減らす）。戦争が続いていても、すぐに次の十字軍を重ねないため。
   - `iDefyMemoryCount`: ほかの投票できる加盟国（人間も）が、背いた国を「戦争への協力を拒否した」（`MEMORY_DENIED_JOIN_WAR`）としてこの回数覚える。BtS の指導者はこの記憶 1 回で態度 −1（「図々しい要求をした」と同じ）なので、2 なら恐喝 2 回分。人間の教皇の破門の判定（`CvPlayer::getExcommunicationJudgeAttitude`）にも入る。
 - AI の投票（`CvPlayerAI::AI_diploVote`）: 異教徒は反対。異教徒と未接触なら棄権（宣戦できないので）。異教徒と戦争中なら賛成。決議の宗教を国教にしていて、異教徒への態度が `AttitudeThreshold`（省略時は用心）以下なら賛成。異教徒への態度が満足以上で、戦争中でなく、教皇と友好的でない AI は背く。AI の教皇は、破門の次に十字軍を優先して選ぶ（`CvTeamAI::AI_chooseElection`）。
 - `VOTE_TEST_CRUSADE` の値（検証用）: 国教なしも異教徒・20 ターン・和平不可・`PROMOTION_TEST_CRUSADE`・態度 −2・閾値 用心・背いた記憶 2・事務総長は宣戦しない・終了後 5 ターンは出ない。`iPopulationThreshold` 62、`iMinVoters` 3。`PrereqOrTraits` は `TRAIT_TEST_EXCOMMUNICATION`（BtS の使徒宮殿に十字軍を足さない）。2026-12-10 までは `VOTE_CRUSADE` という名前で、配布物では検証用の志向だけが外れて前提が空になり、どの使徒宮殿でも十字軍を提案できた。
-- Python は `CyPlayer.getCrusadeVote()`・`getCrusadeTurns()`・`getCrusadeCooldown()`・`isCrusader(ePlayer)`・`getCrusadeAttitude(eFromPlayer)`（異教徒の側で呼ぶ）
+- `VOTE_TEST_HOLY_WAR` の値（検証用、2026-12-17）: Python から始める十字軍と破門の確認用。`DiploVotes` が空なので、どの機関も提案しない。10 ターン・和平不可・`PROMOTION_TEST_CRUSADE`・終了後 3 ターン・参加国に `TRAIT_TEST_HOLY_WAR_CRUSADER`・異教徒に `TRAIT_TEST_HOLY_WAR_TARGET`・改宗で終わる。`Excommunication` も持つ（不満 1・態度 −1。無政府期間・戻り・取引の停止なし）。
+- Python は `CyPlayer.getCrusadeVote()`・`getCrusadeTurns()`・`getCrusadeCooldown()`・`getCrusadeReligion()`・`isCrusader(ePlayer)`・`getCrusadeAttitude(eFromPlayer)`（異教徒の側で呼ぶ）
+- 投票なしで始める（2026-12-17。V3 の段階 B）: `CyPlayer.startCrusade(eVote, eLeader, eVoteSource, eReligion, bAtWar, bDeclareWar, iTurns, bCheckCooldown, szMessageKey)`、共通関数 `startCrusade(pTarget, 'VOTE_X', ...)`（`docs/tags/trait-hooks.md` の「Python から仕組みを動かす関数」）。決議の可決（`CvPlayer::startCrusade(kData)`）も、同じ `CvPlayer::beginCrusade` に候補の一覧を渡す。
 
 ## `VoteInfo/PrereqOrTraits`
 

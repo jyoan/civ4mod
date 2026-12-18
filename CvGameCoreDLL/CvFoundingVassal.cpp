@@ -830,7 +830,8 @@ void CvPlayer::startIndependenceWar(TeamTypes eOtherTeam)
 
 // FoundingOverlord of the traits (added by Trait Workshop): the war with eOtherTeam ends, by peace (CvTeam::makePeace, before the
 // war success is reset) or because the master is destroyed (bEliminated, CvPlayer::setAlive). Once per player: the golden
-// age of the result, in percent of the normal length (the values of the first trait with FoundingOverlord)
+// age of the result, in percent of the normal length (the values given to setIndependenceMaster, else the values of the first
+// trait with FoundingOverlord)
 // - the master destroyed while at war: iEliminateGoldenAgePercent
 // - peace while the player holds a city it took from the master in this war (not one it founded): iCityGoldenAgePercent
 // - peace while the war success of the team (CvTeamAI::AI_getWarSuccess) is higher than the one of the master: iPeaceGoldenAgePercent
@@ -869,7 +870,7 @@ void CvPlayer::endIndependenceWar(TeamTypes eOtherTeam, bool bEliminated)
 	{
 		if (GET_TEAM(getTeam()).isAtWar(eOtherTeam))
 		{
-			iPercent = (eTrait != NO_TRAIT) ? GC.getTraitInfo(eTrait).getIndependenceEliminateGoldenAgePercent() : 0;
+			iPercent = (m_iIndependenceEliminatePercent >= 0) ? m_iIndependenceEliminatePercent : ((eTrait != NO_TRAIT) ? GC.getTraitInfo(eTrait).getIndependenceEliminateGoldenAgePercent() : 0);
 			szKey = "TXT_KEY_MISC_INDEPENDENCE_ELIMINATE";
 		}
 	}
@@ -887,12 +888,12 @@ void CvPlayer::endIndependenceWar(TeamTypes eOtherTeam, bool bEliminated)
 
 		if (bHoldsCity)
 		{
-			iPercent = (eTrait != NO_TRAIT) ? GC.getTraitInfo(eTrait).getIndependenceCityGoldenAgePercent() : 0;
+			iPercent = (m_iIndependenceCityPercent >= 0) ? m_iIndependenceCityPercent : ((eTrait != NO_TRAIT) ? GC.getTraitInfo(eTrait).getIndependenceCityGoldenAgePercent() : 0);
 			szKey = "TXT_KEY_MISC_INDEPENDENCE_CITY";
 		}
 		else if (GET_TEAM(getTeam()).AI_getWarSuccess(eOtherTeam) > GET_TEAM(eOtherTeam).AI_getWarSuccess(getTeam()))
 		{
-			iPercent = (eTrait != NO_TRAIT) ? GC.getTraitInfo(eTrait).getIndependencePeaceGoldenAgePercent() : 0;
+			iPercent = (m_iIndependencePeacePercent >= 0) ? m_iIndependencePeacePercent : ((eTrait != NO_TRAIT) ? GC.getTraitInfo(eTrait).getIndependencePeaceGoldenAgePercent() : 0);
 			szKey = "TXT_KEY_MISC_INDEPENDENCE_PEACE";
 		}
 	}
@@ -909,6 +910,55 @@ void CvPlayer::endIndependenceWar(TeamTypes eOtherTeam, bool bEliminated)
 	{
 		changeGoldenAgeTurns(std::max(1, (getGoldenAgeLength() * iPercent) / 100));
 	}
+}
+
+// The war of independence of Python (added by Trait Workshop, CyPlayer.setIndependenceMaster): eMaster, whose team this player's
+// team is a vassal of, becomes the master of the war of independence, as the master made by FoundingOverlord: any end of the
+// vassal state means the war of independence (checkIndependenceWar), an AI vassal prepares it (CvTeamAI::AI_doIndependenceWar)
+// and the result gives a golden age (endIndependenceWar) of iPeacePercent, iCityPercent or iEliminatePercent of the normal
+// length (-1: the value of the trait with FoundingOverlord, as before). It replaces the master of FoundingOverlord. Not during
+// a war of independence. Returns whether it was set
+bool CvPlayer::setIndependenceMaster(PlayerTypes eMaster, int iPeacePercent, int iCityPercent, int iEliminatePercent)
+{
+	if (!isAlive() || m_iIndependenceState == 2 || eMaster == NO_PLAYER || !GET_PLAYER(eMaster).isAlive())
+	{
+		return false;
+	}
+
+	TeamTypes eMasterTeam = GET_PLAYER(eMaster).getTeam();
+	if (eMasterTeam == getTeam() || !GET_TEAM(getTeam()).isVassal(eMasterTeam))
+	{
+		return false;
+	}
+
+	m_eFoundingOverlord = eMaster;
+	m_iIndependenceState = 1;
+	m_iIndependenceWarTurn = -1;
+	m_iIndependencePeacePercent = iPeacePercent;
+	m_iIndependenceCityPercent = iCityPercent;
+	m_iIndependenceEliminatePercent = iEliminatePercent;
+	return true;
+}
+
+// The war of independence of Python (added by Trait Workshop, CyPlayer.declareIndependence): the vassal declares war on its master
+// of the war of independence now, without waiting until it may cancel the vassal agreement (canDeclareIndependenceWar). The war
+// cancels the agreement and begins the war of independence (CvTeam::declareWar, startIndependenceWar). Returns whether the
+// war of independence began
+bool CvPlayer::declareIndependence()
+{
+	if (!isAlive() || m_iIndependenceState != 1 || m_eFoundingOverlord == NO_PLAYER || !GET_PLAYER(m_eFoundingOverlord).isAlive())
+	{
+		return false;
+	}
+
+	TeamTypes eMasterTeam = GET_PLAYER(m_eFoundingOverlord).getTeam();
+	if (!GET_TEAM(getTeam()).isVassal(eMasterTeam) || GET_TEAM(getTeam()).isAtWar(eMasterTeam))
+	{
+		return false;
+	}
+
+	GET_TEAM(getTeam()).declareWar(eMasterTeam, false, WARPLAN_TOTAL);
+	return (m_iIndependenceState == 2);
 }
 
 // iTributeDemandTurns of the traits (added by Trait Workshop): the turns between two demands of resources by an AI master, scaled

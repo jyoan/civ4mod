@@ -319,7 +319,8 @@ public:
 	AttitudeTypes getExcommunicationAttitude() const;	// Exposed to Python (added by Trait Workshop)
 	bool canExcommunicate(PlayerTypes eTarget) const;	// Exposed to Python (added by Trait Workshop)
 	AttitudeTypes getExcommunicationJudgeAttitude(PlayerTypes eTarget) const;	// Exposed to Python (added by Trait Workshop)
-	void excommunicate(VoteTypes eVote, VoteSourceTypes eVoteSource);	// added by Trait Workshop
+	void excommunicate(VoteTypes eVote, VoteSourceTypes eVoteSource, bool bMessage = false);	// Exposed to Python (added by Trait Workshop)
+	bool liftExcommunication();	// Exposed to Python (added by Trait Workshop)
 	bool isAlwaysSecretaryGeneral(VoteSourceTypes eVoteSource) const;	// Exposed to Python (added by Trait Workshop)
 	int getVoteSourceExtraVotesPercent(VoteSourceTypes eVoteSource) const;	// Exposed to Python (added by Trait Workshop)
 	int getVoteSourceIntervalPercent(VoteSourceTypes eVoteSource) const;	// Exposed to Python (added by Trait Workshop)
@@ -331,6 +332,9 @@ public:
 	bool isExcommunicationTradeBanned(PlayerTypes eOther) const;	// Exposed to Python (added by Trait Workshop)
 	int getExcommunicationTurnsLeft() const;	// Exposed to Python (added by Trait Workshop)
 	void startCrusade(const VoteTriggeredData& kData);	// added by Trait Workshop
+	bool startCrusade(VoteTypes eVote, PlayerTypes eLeader, VoteSourceTypes eVoteSource, ReligionTypes eReligion, bool bAtWar, bool bDeclareWar, int iTurns, bool bCheckCooldown, const char* szMessageKey);	// Exposed to Python (added by Trait Workshop)
+	bool beginCrusade(VoteTypes eVote, VoteSourceTypes eVoteSource, ReligionTypes eReligion, const bool* abCandidates, bool bDeclareWar, int iTurns);	// added by Trait Workshop
+	ReligionTypes getCrusadeReligion() const;	// Exposed to Python (added by Trait Workshop)
 	void endCrusade();	// added by Trait Workshop
 	void doCrusade();	// added by Trait Workshop
 	VoteTypes getCrusadeVote() const;	// Exposed to Python (added by Trait Workshop)
@@ -395,6 +399,8 @@ public:
 	bool canDeclareIndependenceWar() const;		// Exposed to Python: the vassal may declare war on its master now
 	void startIndependenceWar(TeamTypes eOtherTeam);	// from CvTeam::declareWar
 	void endIndependenceWar(TeamTypes eOtherTeam, bool bEliminated);	// from CvTeam::makePeace and CvPlayer::setAlive
+	bool setIndependenceMaster(PlayerTypes eMaster, int iPeacePercent, int iCityPercent, int iEliminatePercent);	// Exposed to Python
+	bool declareIndependence();	// Exposed to Python: the war of independence now
 	// iTributeDemandTurns of the traits (added by Trait Workshop)
 	int getTributeDemandTurns() const;			// Exposed to Python: scaled by the game speed
 	bool isTributeDemandWaiting() const;		// Exposed to Python
@@ -1611,6 +1617,9 @@ protected:
 	PlayerTypes m_eFoundingOverlord;	// the master made by FoundingOverlord (added by Trait Workshop)
 	int m_iIndependenceState;		// 0 none, 1 vassal of m_eFoundingOverlord, 2 war of independence, 3 over (added by Trait Workshop)
 	int m_iIndependenceWarTurn;		// the turn the war of independence began, -1 before (added by Trait Workshop)
+	int m_iIndependencePeacePercent;	// the golden ages of setIndependenceMaster, -1 for the trait with FoundingOverlord (added by Trait Workshop)
+	int m_iIndependenceCityPercent;
+	int m_iIndependenceEliminatePercent;
 	int m_iLastTributeDemandTurn;	// the last turn an AI master demanded a resource, -1 never (iTributeDemandTurns, added by Trait Workshop)
 
 	bool m_bStrike;
@@ -1709,6 +1718,7 @@ protected:
 	VoteTypes m_eCrusadeVote;
 	int m_iCrusadeTurns;
 	int m_iCrusadeCooldown;
+	ReligionTypes m_eCrusadeReligion;	// the religion of the crusade, NO_RELIGION if none (Crusade/bEndOnConversion)
 	int m_iStockedEspionage;				// espionage points kept until the first contact (bStockEspionageBeforeContact of the traits, added by Trait Workshop)
 	bool m_abCrusader[MAX_PLAYERS];
 	int* m_paiBuildingClassCount;

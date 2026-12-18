@@ -2,7 +2,8 @@
 //
 // MapWrap of the traits: an edge of the map is connected while a living player has a trait with it
 // (CvMap::updateTraitWrap, CvMap::setWrap), with what changes at that edge (the cities and their culture), and the ice
-// that melts with bMeltIce and comes back (CvMap::setIceMelted, rescueIceTrappedUnits).
+// that melts with bMeltIce and comes back (CvMap::setIceMelted, rescueIceTrappedUnits). Python can connect the edges and
+// melt the ice too (CvMap::setExtraWrap).
 
 #include "CvGameCoreDLL.h"
 #include <algorithm>
@@ -46,7 +47,8 @@ static void rescueIceTrappedUnits(const std::vector<int>& aiFrozenPlots);
 // script and the traits the players started with, which stay: m_bBaseWrapX, m_bBaseWrapY). Called when a player gains or
 // loses such a trait (CvPlayer::changeFreeTraitCount), when a player with such a trait dies or revives (CvPlayer::setAlive)
 // and at the start of the game (CvGame::setFinalInitialized). The ice of the map melts while such a trait with bMeltIce
-// connects an edge the map was not made with (setIceMelted)
+// connects an edge the map was not made with (setIceMelted). The edges and the ice of Python (setExtraWrap) count too:
+// its ice melts whatever the edges are
 void CvMap::updateTraitWrap()
 {
 	std::vector<int> aiFrozenPlots;
@@ -62,9 +64,9 @@ void CvMap::updateTraitWrap()
 		return;
 	}
 
-	bNewWrapX = m_bBaseWrapX;
-	bNewWrapY = m_bBaseWrapY;
-	bMeltIce = false;
+	bNewWrapX = m_bBaseWrapX || m_bExtraWrapX;
+	bNewWrapY = m_bBaseWrapY || m_bExtraWrapY;
+	bMeltIce = m_bExtraMeltIce;
 
 	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
 	{
@@ -123,6 +125,38 @@ void CvMap::updateTraitWrap()
 		}
 	}
 }
+
+// The edges and the ice of Python (added by Trait Workshop, CyMap.setExtraWrap): bWrapX connects the east and the west edge,
+// bWrapY the north and the south edge, on top of the map and the traits (false does not disconnect an edge that they connect),
+// and bMeltIce melts all the ice of the map (false brings it back unless a trait melts it). Saved
+void CvMap::setExtraWrap(bool bWrapX, bool bWrapY, bool bMeltIce)
+{
+	if (m_bExtraWrapX == bWrapX && m_bExtraWrapY == bWrapY && m_bExtraMeltIce == bMeltIce)
+	{
+		return;
+	}
+
+	m_bExtraWrapX = bWrapX;
+	m_bExtraWrapY = bWrapY;
+	m_bExtraMeltIce = bMeltIce;
+	updateTraitWrap();
+}
+
+bool CvMap::isExtraWrapX() const
+{
+	return m_bExtraWrapX;
+}
+
+bool CvMap::isExtraWrapY() const
+{
+	return m_bExtraWrapY;
+}
+
+bool CvMap::isExtraMeltIce() const
+{
+	return m_bExtraMeltIce;
+}
+
 
 // Whether a city reaches an edge of the map whose wrapping changes (CvMap::setWrap): its plots up to iReach plots away (its
 // city plots: getPlotRadius, its culture range: getCultureRange)

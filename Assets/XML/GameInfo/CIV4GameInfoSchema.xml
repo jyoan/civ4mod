@@ -162,6 +162,13 @@
 	<ElementType name="iDefyMemoryCount" content="textOnly" dt:type="int"/>
 	<ElementType name="bSecretaryGeneralNoWar" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iCooldownTurns" content="textOnly" dt:type="int"/>
+	<ElementType name="CrusaderTraits" content="eltOnly">
+		<element type="TraitType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="TargetTraits" content="eltOnly">
+		<element type="TraitType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="bEndOnConversion" content="textOnly" dt:type="boolean"/>
 	<ElementType name="Crusade" content="eltOnly">
 		<element type="bNoStateReligion" minOccurs="0"/>
 		<element type="iTurns" minOccurs="0"/>
@@ -172,6 +179,9 @@
 		<element type="iDefyMemoryCount" minOccurs="0"/>
 		<element type="bSecretaryGeneralNoWar" minOccurs="0"/>
 		<element type="iCooldownTurns" minOccurs="0"/>
+		<element type="CrusaderTraits" minOccurs="0"/>
+		<element type="TargetTraits" minOccurs="0"/>
+		<element type="bEndOnConversion" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="VoteInfo" content="eltOnly">
 		<element type="Type"/>

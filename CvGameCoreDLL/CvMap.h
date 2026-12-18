@@ -207,6 +207,10 @@ public:
 	void applyTraitMapWrap();	// MapWrap of the traits (added by Trait Workshop): the edges of a new map from the traits the players start with
 	void setWrap(bool bNewWrapX, bool bNewWrapY);	// added by Trait Workshop: connects or disconnects the edges during the game
 	bool setIceMelted(bool bNewValue, std::vector<int>& aiFrozenPlots);	// MapWrap/bMeltIce of the traits (added by Trait Workshop): melts the ice or brings it back
+	void setExtraWrap(bool bWrapX, bool bWrapY, bool bMeltIce);	// Exposed to Python (added by Trait Workshop): the edges and the ice of Python
+	bool isExtraWrapX() const;	// Exposed to Python (added by Trait Workshop)
+	bool isExtraWrapY() const;	// Exposed to Python (added by Trait Workshop)
+	bool isExtraMeltIce() const;	// Exposed to Python (added by Trait Workshop)
 	DllExport WorldSizeTypes getWorldSize();															// Exposed to Python
 	DllExport ClimateTypes getClimate();																	// Exposed to Python
 	DllExport SeaLevelTypes getSeaLevel();																// Exposed to Python
@@ -324,6 +328,12 @@ protected:
 	// players started with). The traits gained during the game connect more edges on top of it (updateTraitWrap)
 	bool m_bBaseWrapX;
 	bool m_bBaseWrapY;
+
+	// The edges and the ice of Python (added by Trait Workshop, CyMap.setExtraWrap): connected and melted on top of the map and
+	// the traits (updateTraitWrap)
+	bool m_bExtraWrapX;
+	bool m_bExtraWrapY;
+	bool m_bExtraMeltIce;
 
 	// MapWrap/bMeltIce of the traits (added by Trait Workshop): whether the ice is melted, and the plots it melted from with its
 	// feature and variety, to bring it back (one entry per plot in each vector)

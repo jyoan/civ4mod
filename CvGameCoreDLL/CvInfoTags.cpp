@@ -3058,6 +3058,35 @@ int CvVoteInfo::getCrusadeCooldownTurns() const
 	return m_iCrusadeCooldownTurns;
 }
 
+// Crusade/CrusaderTraits: each crusader has these traits while it is on the crusade (CvPlayer::changeCrusadeTraits)
+int CvVoteInfo::getNumCrusaderTraits() const
+{
+	return (int)m_aiCrusaderTraits.size();
+}
+
+int CvVoteInfo::getCrusaderTraits(int i) const
+{
+	return (i > -1 && i < getNumCrusaderTraits()) ? m_aiCrusaderTraits[i] : -1;
+}
+
+// Crusade/TargetTraits: the player the crusade is against has these traits while the crusade lasts
+int CvVoteInfo::getNumCrusadeTargetTraits() const
+{
+	return (int)m_aiCrusadeTargetTraits.size();
+}
+
+int CvVoteInfo::getCrusadeTargetTraits(int i) const
+{
+	return (i > -1 && i < getNumCrusadeTargetTraits()) ? m_aiCrusadeTargetTraits[i] : -1;
+}
+
+// Crusade/bEndOnConversion: the crusade ends when the player it is against has the religion of the crusade as its state
+// religion (CvPlayer::doCrusade)
+bool CvVoteInfo::isCrusadeEndOnConversion() const
+{
+	return m_bCrusadeEndOnConversion;
+}
+
 int CvVoteInfo::getNumPrereqOrTraits() const
 {
 	return (int)m_aiPrereqOrTraits.size();

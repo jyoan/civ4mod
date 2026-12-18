@@ -78,6 +78,7 @@ void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 	m_eCrusadeVote = NO_VOTE;	// added by Trait Workshop
 	m_iCrusadeTurns = 0;
 	m_iCrusadeCooldown = 0;
+	m_eCrusadeReligion = NO_RELIGION;
 	m_iStockedEspionage = 0;	// added by Trait Workshop
 	m_iRevolutionAnarchyTurns = 0;
 	m_iAnarchyTurnsSpent = 0;
@@ -93,6 +94,9 @@ void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 	m_eFoundingOverlord = NO_PLAYER;
 	m_iIndependenceState = 0;
 	m_iIndependenceWarTurn = -1;
+	m_iIndependencePeacePercent = -1;	// setIndependenceMaster: -1 is the value of the trait with FoundingOverlord
+	m_iIndependenceCityPercent = -1;
+	m_iIndependenceEliminatePercent = -1;
 	m_iLastTributeDemandTurn = -1;	// iTributeDemandTurns of the traits (added by Trait Workshop)
 	m_bUpdatingTraitDependents = false;
 	m_bUpdatingConditionalTraits = false;
@@ -226,7 +230,7 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 1;
+	uint uiFlag = 2;
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Traits given during the game (FreeTraits, ConditionalFreeTraits, temporary and random traits, the counters)
@@ -296,6 +300,12 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 	// The vote and the vote source of the excommunication
 	pStream->Write((int)m_eExcommunicationVote);
 	pStream->Write((int)m_eExcommunicationVoteSource);
+
+	// The religion of the crusade and the golden ages of setIndependenceMaster (uiFlag 2)
+	pStream->Write((int)m_eCrusadeReligion);
+	pStream->Write(m_iIndependencePeacePercent);
+	pStream->Write(m_iIndependenceCityPercent);
+	pStream->Write(m_iIndependenceEliminatePercent);
 }
 
 void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
@@ -377,6 +387,16 @@ void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
 	m_eExcommunicationVote = (VoteTypes)iValue;
 	pStream->Read(&iValue);
 	m_eExcommunicationVoteSource = (VoteSourceTypes)iValue;
+
+	// The religion of the crusade and the golden ages of setIndependenceMaster
+	if (uiFlag > 1)
+	{
+		pStream->Read(&iValue);
+		m_eCrusadeReligion = (ReligionTypes)iValue;
+		pStream->Read(&m_iIndependencePeacePercent);
+		pStream->Read(&m_iIndependenceCityPercent);
+		pStream->Read(&m_iIndependenceEliminatePercent);
+	}
 
 	// Not saved: the traits held are counted again
 	m_bHeldTraitsDirty = true;
@@ -740,6 +760,9 @@ void CvMap::resetTraitWorkshop()
 	// MapWrap of the traits (added by Trait Workshop): the wrapping the map is made with stays under the traits gained later
 	m_bBaseWrapX = m_bWrapX;
 	m_bBaseWrapY = m_bWrapY;
+	m_bExtraWrapX = false;	// the edges and the ice of Python
+	m_bExtraWrapY = false;
+	m_bExtraMeltIce = false;
 
 	// MapWrap/bMeltIce of the traits (added by Trait Workshop)
 	m_bIceMelted = false;
@@ -752,7 +775,7 @@ void CvMap::writeTraitWorkshop(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 1;
+	uint uiFlag = 2;
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Regions
@@ -784,6 +807,11 @@ void CvMap::writeTraitWorkshop(FDataStreamBase* pStream)
 		pStream->Write((int)m_aiMeltedIceFeatures.size(), &m_aiMeltedIceFeatures[0]);
 		pStream->Write((int)m_aiMeltedIceVarieties.size(), &m_aiMeltedIceVarieties[0]);
 	}
+
+	// The edges and the ice of Python (uiFlag 2)
+	pStream->Write(m_bExtraWrapX);
+	pStream->Write(m_bExtraWrapY);
+	pStream->Write(m_bExtraMeltIce);
 }
 
 void CvMap::readTraitWorkshop(FDataStreamBase* pStream)
@@ -833,5 +861,13 @@ void CvMap::readTraitWorkshop(FDataStreamBase* pStream)
 		pStream->Read(iNum, &m_aiMeltedIcePlots[0]);
 		pStream->Read(iNum, &m_aiMeltedIceFeatures[0]);
 		pStream->Read(iNum, &m_aiMeltedIceVarieties[0]);
+	}
+
+	// The edges and the ice of Python
+	if (uiFlag > 1)
+	{
+		pStream->Read(&m_bExtraWrapX);
+		pStream->Read(&m_bExtraWrapY);
+		pStream->Read(&m_bExtraMeltIce);
 	}
 }

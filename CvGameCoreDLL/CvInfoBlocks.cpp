@@ -2564,6 +2564,7 @@ void CvVoteInfo::initTraitWorkshop()
 	m_iCrusadeDefyMemoryCount = 0;
 	m_bCrusadeSecretaryGeneralNoWar = false;
 	m_iCrusadeCooldownTurns = 0;
+	m_bCrusadeEndOnConversion = false;
 }
 
 void CvVoteInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
@@ -2579,7 +2580,7 @@ void CvVoteInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_bExcommunicationStopTrading, "bStopTrading");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
-	// Crusade (added by Trait Workshop; the promotions and the attitudes are loaded before the votes)
+	// Crusade (added by Trait Workshop; the promotions, the attitudes and the traits are loaded before the votes)
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Crusade"))
 	{
 		CvString szTextVal;
@@ -2597,6 +2598,9 @@ void CvVoteInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iCrusadeDefyMemoryCount, "iDefyMemoryCount");
 		pXML->GetChildXmlValByName(&m_bCrusadeSecretaryGeneralNoWar, "bSecretaryGeneralNoWar");
 		pXML->GetChildXmlValByName(&m_iCrusadeCooldownTurns, "iCooldownTurns");
+		readTypeList(pXML, "CrusaderTraits", m_aiCrusaderTraits);
+		readTypeList(pXML, "TargetTraits", m_aiCrusadeTargetTraits);
+		pXML->GetChildXmlValByName(&m_bCrusadeEndOnConversion, "bEndOnConversion");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 	// PrereqOrTraits (added by Trait Workshop; the traits are loaded before the votes)

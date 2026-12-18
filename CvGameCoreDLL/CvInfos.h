@@ -4825,6 +4825,11 @@ public:
 	int getCrusadeDefyMemoryCount() const;
 	bool isCrusadeSecretaryGeneralNoWar() const;
 	int getCrusadeCooldownTurns() const;
+	int getNumCrusaderTraits() const;
+	int getCrusaderTraits(int i) const;
+	int getNumCrusadeTargetTraits() const;
+	int getCrusadeTargetTraits(int i) const;
+	bool isCrusadeEndOnConversion() const;
 	// PrereqOrTraits (added by Trait Workshop): the secretary general can choose the vote only if a player of its team has one
 	int getNumPrereqOrTraits() const;
 	int getPrereqOrTraits(int i) const;
@@ -4876,6 +4881,9 @@ protected:
 	int m_iCrusadeDefyMemoryCount;	// added by Trait Workshop
 	bool m_bCrusadeSecretaryGeneralNoWar;	// added by Trait Workshop
 	int m_iCrusadeCooldownTurns;	// added by Trait Workshop
+	std::vector<int> m_aiCrusaderTraits;	// added by Trait Workshop
+	std::vector<int> m_aiCrusadeTargetTraits;	// added by Trait Workshop
+	bool m_bCrusadeEndOnConversion;	// added by Trait Workshop
 	std::vector<int> m_aiPrereqOrTraits;	// added by Trait Workshop
 
 	// Arrays

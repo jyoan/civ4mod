@@ -2630,7 +2630,7 @@ void CyPlayer::excommunicate(int /*VoteTypes*/ eVote, int /*VoteSourceTypes*/ eV
 {
 	if (m_pPlayer && m_pPlayer->isAlive() && eVote >= 0 && eVote < GC.getNumVoteInfos() && eVoteSource >= 0 && eVoteSource < GC.getNumVoteSourceInfos())
 	{
-		m_pPlayer->excommunicate((VoteTypes)eVote, (VoteSourceTypes)eVoteSource);
+		m_pPlayer->excommunicate((VoteTypes)eVote, (VoteSourceTypes)eVoteSource, true);
 	}
 }
 
@@ -2664,6 +2664,44 @@ void CyPlayer::gainBasicTraitsOf(int /*PlayerTypes*/ eFrom, bool bAll, std::stri
 	{
 		m_pPlayer->gainBasicTraitsOf((PlayerTypes)eFrom, bAll, szMessageKey.c_str());
 	}
+}
+
+bool CyPlayer::liftExcommunication()
+{
+	return m_pPlayer ? m_pPlayer->liftExcommunication() : false;
+}
+
+// -1 for eLeader, eVoteSource, eReligion: none
+bool CyPlayer::startCrusade(int /*VoteTypes*/ eVote, int /*PlayerTypes*/ eLeader, int /*VoteSourceTypes*/ eVoteSource, int /*ReligionTypes*/ eReligion, bool bAtWar, bool bDeclareWar, int iTurns, bool bCheckCooldown, std::string szMessageKey)
+{
+	if (m_pPlayer == NULL || m_pPlayer->getID() >= MAX_CIV_PLAYERS || eVote < 0 || eVote >= GC.getNumVoteInfos())
+	{
+		return false;
+	}
+	if (eLeader < -1 || eLeader >= MAX_CIV_PLAYERS || eVoteSource < -1 || eVoteSource >= GC.getNumVoteSourceInfos() || eReligion < -1 || eReligion >= GC.getNumReligionInfos())
+	{
+		return false;
+	}
+	return m_pPlayer->startCrusade((VoteTypes)eVote, (PlayerTypes)eLeader, (VoteSourceTypes)eVoteSource, (ReligionTypes)eReligion, bAtWar, bDeclareWar, iTurns, bCheckCooldown, szMessageKey.c_str());
+}
+
+int CyPlayer::getCrusadeReligion()
+{
+	return m_pPlayer ? (int)m_pPlayer->getCrusadeReligion() : -1;
+}
+
+bool CyPlayer::setIndependenceMaster(int /*PlayerTypes*/ eMaster, int iPeacePercent, int iCityPercent, int iEliminatePercent)
+{
+	if (m_pPlayer == NULL || eMaster < 0 || eMaster >= MAX_CIV_PLAYERS)
+	{
+		return false;
+	}
+	return m_pPlayer->setIndependenceMaster((PlayerTypes)eMaster, iPeacePercent, iCityPercent, iEliminatePercent);
+}
+
+bool CyPlayer::declareIndependence()
+{
+	return m_pPlayer ? m_pPlayer->declareIndependence() : false;
 }
 
 bool CyPlayer::isConquestHeal()

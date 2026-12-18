@@ -219,7 +219,7 @@
   - それ以外の講和: 黄金期なし。
   - 黄金期は通常の長さの % です。結果はメッセージで知らされます。独立戦争の前に宗主国が滅んだら、それで終わりです（黄金期なし）。
 - 説明文に、文明・難易度・独立戦争・3 つの結果の行が出ます。
-- Python: `CvTraitInfo.isFoundingOverlord()`・`getFoundingOverlordCivilization()`・`getFoundingOverlordLeader()`・`getFoundingOverlordHandicap()`・`getNumFoundingOverlordCivilizations()`・`getFoundingOverlordCivilizations(i)`・`getIndependencePeaceGoldenAgePercent()`・`getIndependenceCityGoldenAgePercent()`・`getIndependenceEliminateGoldenAgePercent()`、`CyPlayer.getFoundingOverlord()`・`getIndependenceState()`（0 なし、1 属国、2 独立戦争、3 終わり）。
+- Python: `CvTraitInfo.isFoundingOverlord()`・`getFoundingOverlordCivilization()`・`getFoundingOverlordLeader()`・`getFoundingOverlordHandicap()`・`getNumFoundingOverlordCivilizations()`・`getFoundingOverlordCivilizations(i)`・`getIndependencePeaceGoldenAgePercent()`・`getIndependenceCityGoldenAgePercent()`・`getIndependenceEliminateGoldenAgePercent()`、`CyPlayer.getFoundingOverlord()`・`getIndependenceState()`（0 なし、1 属国、2 独立戦争、3 終わり）。どの属国も、Python から同じ独立戦争を持てます: `setIndependenceMaster`・`declareIndependence`（[python-api.md](python-api.md)）。
 - AI はこのタグを使いこなしません。AI の植民地は要求にいつも応じ、自分から属国を抜けません（それには AI の判断コードが要ります）。
 
 ```xml
@@ -312,7 +312,7 @@
 - **可決後:** 破門の間、その国は、その機関の決議の票が 0 になります（加盟国からは外れません）。破門の間は、再び対象になりません。事務総長は、その国の「図々しい要求をした」の記憶を忘れます。否決なら何も起きません。拒否（背く）はできません。
 - **AI の投票:** 対象は反対します。ほかは、自分も破門できるか、対象への態度が用心以下なら賛成します。AI の事務総長は、賛成する破門の選択肢を優先して選びます。
 - 都市の不満の説明と態度の説明に、破門の行と残りターン数が出ます。
-- Python: `CyPlayer.getExcommunicationReligion()`・`getExcommunicationUnhappiness()`・`getExcommunicatedAttitude(eFromPlayer)`・`isExcommunicated(eVoteSource)`・`isExcommunicationTradeBanned(ePlayer)`・`getExcommunicationTurnsLeft()`。
+- Python: `CyPlayer.getExcommunicationReligion()`・`getExcommunicationUnhappiness()`・`getExcommunicatedAttitude(eFromPlayer)`・`isExcommunicated(eVoteSource)`・`isExcommunicationTradeBanned(ePlayer)`・`getExcommunicationTurnsLeft()`。投票なしの破門と破門を解くのは `excommunicate(eVote, eVoteSource)`・`liftExcommunication()`（[python-api.md](python-api.md)）。
 
 ```xml
 <Excommunication>
@@ -339,12 +339,16 @@
 | `iDefyMemoryCount` | int | 背いた国を、ほかの投票できる加盟国が「戦争への協力を拒否した」として、この回数覚える。 |
 | `bSecretaryGeneralNoWar` | boolean | 事務総長のチームは宣戦しない。 |
 | `iCooldownTurns` | int | 十字軍が終わったあと、同じ文明への十字軍を選択肢に出さないターン数（ゲーム速度の割合を掛ける）。 |
+| `CrusaderTraits` | `TraitType` の一覧 | 期間中、参加国が持つ志向。異教徒と戦争中でなくなった参加国からは外れる。志向の `PyOnGained`・`PyOnLost` が、参加と離脱のフックになる。 |
+| `TargetTraits` | `TraitType` の一覧 | 期間中、異教徒が持つ志向。 |
+| `bEndOnConversion` | boolean | 異教徒が十字軍の宗教を国教にすると、期間の途中でも終わる。 |
 
 - **選択肢:** 異教徒ごとに 1 つ。異教徒は、次のすべてを満たす文明です: 正式加盟国でない、属国でない、国教が決議の宗教以外、その国への十字軍がまだない、別のチームの正式加盟国が出会っていて戦争中か宣戦できる。宗教のない機関（国連）では出ません。
 - **可決:** 背かなかった投票できる加盟国が宣戦します（宣戦できない国は加わりません）。その国と戦争中の国が参加国です。期間が終わるか異教徒が滅びるとメッセージが出ます（戦争は続きます）。
 - **背く:** 異教徒と戦争中でない加盟国は背けます（事務総長と異教徒は背けません）。背いた国は加わらず、都市に不満が付きますが、加盟国からは外れません。
 - **AI の投票:** 異教徒は反対します。異教徒と未接触なら棄権し、戦争中なら賛成します。決議の宗教が国教で、異教徒への態度が `AttitudeThreshold` 以下なら賛成します。異教徒への態度が満足以上で、戦争中でなく、事務総長と友好的でない AI は背きます。
-- Python: `CyPlayer.getCrusadeVote()`・`getCrusadeTurns()`・`getCrusadeCooldown()`・`isCrusader(ePlayer)`・`getCrusadeAttitude(eFromPlayer)`（異教徒の側で呼ぶ）。
+- **投票なしで:** フックから、決議の効果で十字軍を始め、参加する国を選べます。`CyPlayer.startCrusade` と共通関数 `startCrusade` です（[python-api.md](python-api.md)）。`DiploVotes` が空の決議は提案されないので、Python だけが始める十字軍の効果を持たせられます。
+- Python: `CyPlayer.getCrusadeVote()`・`getCrusadeTurns()`・`getCrusadeCooldown()`・`getCrusadeReligion()`・`isCrusader(ePlayer)`・`getCrusadeAttitude(eFromPlayer)`（異教徒の側で呼ぶ）。
 
 ```xml
 <Crusade>
@@ -357,5 +361,12 @@
 	<iDefyMemoryCount>2</iDefyMemoryCount>
 	<bSecretaryGeneralNoWar>1</bSecretaryGeneralNoWar>
 	<iCooldownTurns>20</iCooldownTurns>
+	<CrusaderTraits>
+		<TraitType>TRAIT_EXAMPLE_CRUSADER</TraitType>
+	</CrusaderTraits>
+	<TargetTraits>
+		<TraitType>TRAIT_EXAMPLE_HEATHEN</TraitType>
+	</TargetTraits>
+	<bEndOnConversion>1</bEndOnConversion>
 </Crusade>
 ```

@@ -321,7 +321,7 @@
 - 説明文は自動で出ないので、志向の `Help` に手で書く。
 - 検証: 志向 `TRAIT_TEST_LABYRINTH`、シナリオ `Claude_Test_Labyrinth`（`tools\make_labyrinth_test_map.py`）。
 
-## Python から仕組みを動かす関数（`CyPlayer.excommunicate` ほか 12 個）
+## Python から仕組みを動かす関数（`CyPlayer.excommunicate` ほか 21 個）
 
 - 2026-12-17（V3 の見直しの介入点の段階 A）。既存の C++ の仕組みを、フックから呼べるように公開した（新しい仕組みはない）。マニュアルの章 `docs/manual/en|ja/python-api.md` に、既存の関数（`changeFreeTraitCount`・`makeLabyrinth`・`relocate` など）と合わせて一覧がある。
 - ゲーム状態を変えるので、すべてのマシンで動くコード（フック・呪文・イベントのコールバック・`CvEventManager` のイベント）からだけ呼ぶ。画面からは `sendModNetMessage` で送る。
@@ -335,8 +335,22 @@
   - `gainBasicTraitsOf(eFrom, bAll, szMessageKey)`: `eFrom` の基本の志向を得る（`CvPlayer::gainBasicTraitsOf`。`TraitGain` と同じ）。`szMessageKey` が空なら何もしない。
 - `CyPlot`: `getLabyrinthWalls()`・`isLabyrinthWall(eEdge)`・`setLabyrinthWall(eEdge, bValue)`・`clearLabyrinthWalls()`（そのタイルのビットだけを変える。辺は両側のどちらかにビットがあれば閉じる）、`transformImprovement()`（`CvPlot::transformImprovement` に耕している都市 `getWorkingCity()` を渡す。`Transform` のない施設では `NewImprovement` の `NONE` で施設が消えてしまうので、`getImprovementTransformTurns` が 0 なら何もせず False）。
 - `CyUnit.joinPlayer(ePlayer)`: `CvUnit::joinPlayer`（蛮族の帰順と同じ）。蛮族の帰順の呼び出しと同じく、死ぬところ・輸送中・ユニットを載せているユニットは除く。自分の持ち主と生きていないプレイヤーも除く。新しいユニットを返す（`manage_new_object`。何もしなければ `isNone()`）。
-- 段階 B（未作成。新しい設計が要る）: 投票なしで十字軍を始める、破門を解く、地図の端のつながりを Python から変える（`updateTraitWrap` が元に戻すので、元の値を変える関数が要る）、独立戦争を始める・終える。
-- 検証: 志向 `TRAIT_TEST_PYTHON_API`。
+- 段階 B（2026-12-17）: 新しい設計の 9 個（ユーザーの判断: XML から引数を渡しやすく、十字軍の効果は決議の XML に持たせ、使徒宮殿の決議と同じ処理を通す）。
+  - `CyPlayer.startCrusade(eVote, eLeader, eVoteSource, eReligion, bAtWar, bDeclareWar, iTurns, bCheckCooldown, szMessageKey)`: 異教徒の側で呼ぶ。効果はその決議の `Crusade`（ターン・和平不可・昇進・`CrusaderTraits`・`TargetTraits`・態度・終了後のターン・`bEndOnConversion`。`docs/tags/trait-diplomacy.md`）。決議は機関が提案できるものでなくてよい（`DiploVotes` が空でよい）。候補は `eLeader`・`eVoteSource` の投票できる加盟国・国教が `eReligion` の文明・`bAtWar` なら戦争中の文明（-1 は外す。自分のチームは入らない）。`bDeclareWar` なら候補が宣戦し（宣戦できる候補だけ。`eVoteSource` があり決議に `bSecretaryGeneralNoWar` があれば事務総長のチームは除く）、異教徒と戦争中の候補が参加国。十字軍の宗教は `eReligion`、-1 なら `eVoteSource` の宗教。`iTurns` -1 は決議の `iTurns`（どちらもゲーム速度の割合を掛ける。0 なら宣戦だけで False）。`bCheckCooldown` なら前の十字軍の終了後のターンの間は何もしない。すでにある十字軍は先に終わる。異教徒と参加国にメッセージ `szMessageKey`（`%s1` 異教徒の文明。空なら `TXT_KEY_MISC_CRUSADE_BEGINS`）。参加国がいなくても始まる（異教徒の志向だけ）。始まったら True。
+    - 決議の可決（`CvPlayer::startCrusade(kData)`）も、候補（投票できる加盟国で背かなかった国）を作って同じ `beginCrusade` を呼ぶ。
+  - `CyPlayer.getCrusadeReligion()`: 十字軍の宗教（異教徒の側。-1 なし）。
+  - `CyPlayer.excommunicate` は、本人にメッセージ（`TXT_KEY_MISC_EXCOMMUNICATED`、宗教がなければ `TXT_KEY_MISC_EXCOMMUNICATED_NO_RELIGION`）を出すようにした（決議の可決では出さない。BtS の決議の結果の表示がある）。
+  - `CyPlayer.liftExcommunication()`: 破門を一度に解く（ユーザーの判断。不満・態度・戻りのターン・取引の禁止・票の 0 がすべてなくなる。始まった無政府期間と、破棄された取引はそのまま）。本人にメッセージ `TXT_KEY_MISC_EXCOMMUNICATION_LIFTED`。破門されていなければ False。
+  - `CyMap.setExtraWrap(bWrapX, bWrapY, bMeltIce)`・`isExtraWrapX()`・`isExtraWrapY()`・`isExtraMeltIce()`: 地図の端のつながりと氷（`docs/tags/trait-territory.md` の `MapWrap`）。
+  - `CyPlayer.setIndependenceMaster(eMaster, iPeacePercent, iCityPercent, iEliminatePercent)`: 属国の今の宗主国 `eMaster` を独立戦争の相手にする（`FoundingOverlord` と同じ状態 1。`docs/tags/trait-diplomacy.md`）。生きていない、独立戦争の最中、`eMaster` が宗主国でないときは False。黄金期の % の -1 は `FoundingOverlord` を持つ志向の値。
+  - `CyPlayer.declareIndependence()`: 状態 1 の属国が、すぐ独立戦争を宣言する（`CvTeam::declareWar`。属国の取引が消えて独立戦争が始まる）。始まったら True。
+  - 共通関数（`CvHookUtils.py`。名前を文字列で渡す）:
+    - `startCrusade(pTarget, 'VOTE_X', pLeader = None, szVoteSource = None, szReligion = None, bAtWar = False, bDeclareWar = True, iTurns = -1, bCheckCooldown = False, szMessageKey = '')`。例: `startCrusade(gc.getPlayer(iVictim), 'VOTE_HOLY_WAR', pPlayer, szReligion = 'RELIGION_ISLAM')`。
+    - `excommunicate(pTarget, 'VOTE_EXCOMMUNICATE', 'DIPLOVOTE_POPE')`。
+    - `setMapWrap(bWrapX, bWrapY, bMeltIce)`。
+    - `setIndependenceMaster(pPlayer, iPeacePercent = -1, iCityPercent = -1, iEliminatePercent = -1)`: 今の宗主国のチームのリーダーを渡す。属国でなければ False。
+    - `infoTypeOrNone(szType)`: 名前の番号、`None` か空なら -1（上の関数の省略できる引数用）。
+- 検証: 志向 `TRAIT_TEST_PYTHON_API`（段階 B の十字軍と破門も）・`TRAIT_TEST_PYTHON_WRAP`・`TRAIT_TEST_PYTHON_INDEPENDENCE`、決議 `VOTE_TEST_HOLY_WAR`、志向 `TRAIT_TEST_HOLY_WAR_CRUSADER`・`TRAIT_TEST_HOLY_WAR_TARGET`（`docs/test-data.md`）。
 
 ## `TraitInfo` の Python フックの一覧（2026-12-03 時点）
 

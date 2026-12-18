@@ -2,8 +2,8 @@
 //
 // Excommunication and crusades (Excommunication and Crusade of the votes, Excommunication of the traits): the vote passes
 // against a player (CvPlayer::excommunicate, CvPlayer::startCrusade), the excommunication and its effects (unhappiness,
-// the ban on trade, the attitude) wear off over the turns, and the units of the crusaders have a promotion while the crusade
-// lasts.
+// the ban on trade, the attitude) wear off over the turns, and the crusaders have a promotion and traits while the crusade
+// lasts. Python can excommunicate, lift an excommunication and start a crusade without a vote (CyPlayer).
 
 #include "CvGameCoreDLL.h"
 #include "CvGlobals.h"
@@ -132,7 +132,7 @@ AttitudeTypes CvPlayer::getExcommunicationJudgeAttitude(PlayerTypes eTarget) con
 // Anarchy, unhappiness in the cities with the religion of the vote source, attitude of the players with that state
 // religion, the voting members stop trading with this team. The players of the team of the secretary general with the
 // trait forget the demands of this player (MEMORY_MADE_DEMAND): it has paid for them
-void CvPlayer::excommunicate(VoteTypes eVote, VoteSourceTypes eVoteSource)
+void CvPlayer::excommunicate(VoteTypes eVote, VoteSourceTypes eVoteSource, bool bMessage)
 {
 	const CvVoteInfo& kVote = GC.getVoteInfo(eVote);
 	TeamTypes eSecretaryGeneral = GC.getGameINLINE().getSecretaryGeneral(eVoteSource);
@@ -223,6 +223,43 @@ void CvPlayer::excommunicate(VoteTypes eVote, VoteSourceTypes eVoteSource)
 		m_iExcommunicationDecayTimer = m_iExcommunicationDecayTurns;
 		AI_makeAssignWorkDirty();
 	}
+
+	// bMessage: from Python (CyPlayer.excommunicate), where no vote result tells the player
+	if (bMessage && isAlive())
+	{
+		CvWString szBuffer = (eReligion != NO_RELIGION) ? gDLL->getText("TXT_KEY_MISC_EXCOMMUNICATED", GC.getReligionInfo(eReligion).getTextKeyWide()) : gDLL->getText("TXT_KEY_MISC_EXCOMMUNICATED_NO_RELIGION");
+		gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DECLAREWAR", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
+	}
+}
+
+// Excommunication (added by Trait Workshop): the excommunication of this player ends at once (CyPlayer.liftExcommunication):
+// no unhappiness, attitude, ban on trade or vote of 0 any more. The anarchy and the deals that were cancelled stay. The
+// player gets a message. Returns false if it was not excommunicated
+bool CvPlayer::liftExcommunication()
+{
+	ReligionTypes eReligion = m_eExcommunicationReligion;
+
+	if (eReligion == NO_RELIGION)
+	{
+		return false;
+	}
+
+	m_eExcommunicationReligion = NO_RELIGION;
+	m_iExcommunicationUnhappiness = 0;
+	m_iExcommunicationAttitude = 0;
+	m_iExcommunicationDecayTurns = 0;
+	m_iExcommunicationDecayTimer = 0;
+	m_eExcommunicationVote = NO_VOTE;
+	m_eExcommunicationVoteSource = NO_VOTESOURCE;
+	AI_makeAssignWorkDirty();
+
+	if (isAlive())
+	{
+		CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_EXCOMMUNICATION_LIFTED", GC.getReligionInfo(eReligion).getTextKeyWide());
+		gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_WELOVEKING", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+	}
+
+	return true;
 }
 
 // Excommunication (added by Trait Workshop): every m_iExcommunicationDecayTurns turns, the unhappiness and the attitude move 1
@@ -345,26 +382,40 @@ int CvPlayer::getExcommunicationTurnsLeft() const
 	return (iSteps - 1) * m_iExcommunicationDecayTurns + std::max(1, m_iExcommunicationDecayTimer);
 }
 
+// Crusade/CrusaderTraits and TargetTraits (added by Trait Workshop): ePlayer gains (iChange 1) or loses (-1) the traits of the
+// crusade eVote, as a crusader or as the player the crusade is against (bTarget). The traits are counted (changeFreeTraitCount),
+// so a trait the player has from elsewhere stays
+static void changeCrusadeTraits(VoteTypes eVote, PlayerTypes ePlayer, bool bTarget, int iChange)
+{
+	const CvVoteInfo& kVote = GC.getVoteInfo(eVote);
+	int iNum = bTarget ? kVote.getNumCrusadeTargetTraits() : kVote.getNumCrusaderTraits();
+	int iI;
+
+	for (iI = 0; iI < iNum; iI++)
+	{
+		TraitTypes eTrait = (TraitTypes)(bTarget ? kVote.getCrusadeTargetTraits(iI) : kVote.getCrusaderTraits(iI));
+		if (eTrait != NO_TRAIT)
+		{
+			GET_PLAYER(ePlayer).changeFreeTraitCount(eTrait, iChange);
+		}
+	}
+}
+
 // Crusade (added by Trait Workshop): the vote kData (CvVoteInfo::isCrusade) passed against this player. The voting members that
-// did not defy it (PLAYER_VOTE_NEVER) declare war on it when they can; those at war with it are the crusaders. The other
-// voting members remember each defier as MEMORY_DENIED_JOIN_WAR, Crusade/iDefyMemoryCount times (humans too: the
-// excommunication judges them by their memories). With Crusade/iTurns, the crusade lasts that many turns (times
-// iAnarchyPercent of the game speed): promotion, attitude and no peace (doCrusade, endCrusade). With
-// Crusade/bSecretaryGeneralNoWar, the team of the secretary general does not declare war (a crusader only if already at war)
+// did not defy it (PLAYER_VOTE_NEVER) join it (beginCrusade, which declares their wars); the other voting members remember
+// each defier as MEMORY_DENIED_JOIN_WAR, Crusade/iDefyMemoryCount times (humans too: the excommunication judges them by their
+// memories). The religion of the crusade is the religion of the vote source
 void CvPlayer::startCrusade(const VoteTriggeredData& kData)
 {
 	const CvVoteInfo& kVote = GC.getVoteInfo(kData.kVoteOption.eVote);
-	int iAnarchyPercent = GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getAnarchyPercent();
+	bool abCandidate[MAX_CIV_PLAYERS];
 	int iI;
 	int iJ;
 
-	if (m_eCrusadeVote != NO_VOTE)
-	{
-		endCrusade();
-	}
-
 	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
 	{
+		abCandidate[iI] = false;
+
 		CvPlayerAI& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
 		if (!kLoopPlayer.isAlive() || kLoopPlayer.getTeam() == getTeam() || !kLoopPlayer.isVotingMember(kData.eVoteSource))
 		{
@@ -387,9 +438,112 @@ void CvPlayer::startCrusade(const VoteTriggeredData& kData)
 			continue;
 		}
 
+		abCandidate[iI] = true;
+	}
+
+	beginCrusade(kData.kVoteOption.eVote, kData.eVoteSource, GC.getGameINLINE().getVoteSourceReligion(kData.eVoteSource), abCandidate, true, kVote.getCrusadeTurns());
+}
+
+// Crusade (added by Trait Workshop): a crusade of eVote against this player without a vote (CyPlayer.startCrusade, for the
+// hooks). The candidates are eLeader, the voting members of eVoteSource, the players with eReligion as their state religion
+// and, with bAtWar, the players at war with this player (NO_PLAYER, NO_VOTESOURCE, NO_RELIGION: none of them). The religion of
+// the crusade is eReligion, or the religion of eVoteSource without it. iTurns -1 is Crusade/iTurns of the vote. With
+// bCheckCooldown nothing happens while the Crusade/iCooldownTurns of an earlier crusade against this player run. The message
+// szMessageKey (%s1 the civilization of this player; TXT_KEY_MISC_CRUSADE_BEGINS when empty) goes to this player and the
+// crusaders. Returns whether the crusade began
+bool CvPlayer::startCrusade(VoteTypes eVote, PlayerTypes eLeader, VoteSourceTypes eVoteSource, ReligionTypes eReligion, bool bAtWar, bool bDeclareWar, int iTurns, bool bCheckCooldown, const char* szMessageKey)
+{
+	bool abCandidate[MAX_CIV_PLAYERS];
+	CvWString szBuffer;
+	int iI;
+
+	if (!isAlive() || eVote == NO_VOTE || !GC.getVoteInfo(eVote).isCrusade())
+	{
+		return false;
+	}
+
+	if (bCheckCooldown && m_iCrusadeCooldown > 0)
+	{
+		return false;
+	}
+
+	if (eReligion == NO_RELIGION && eVoteSource != NO_VOTESOURCE)
+	{
+		eReligion = GC.getGameINLINE().getVoteSourceReligion(eVoteSource);
+	}
+
+	if (iTurns < 0)
+	{
+		iTurns = GC.getVoteInfo(eVote).getCrusadeTurns();
+	}
+
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+
+		abCandidate[iI] = (iI == eLeader);
+		abCandidate[iI] = abCandidate[iI] || (eVoteSource != NO_VOTESOURCE && kLoopPlayer.isVotingMember(eVoteSource));
+		abCandidate[iI] = abCandidate[iI] || (eReligion != NO_RELIGION && kLoopPlayer.getStateReligion() == eReligion);
+		abCandidate[iI] = abCandidate[iI] || (bAtWar && kLoopPlayer.isAlive() && atWar(kLoopPlayer.getTeam(), getTeam()));
+	}
+
+	if (!beginCrusade(eVote, eVoteSource, eReligion, abCandidate, bDeclareWar, iTurns))
+	{
+		return false;
+	}
+
+	szBuffer = gDLL->getText((szMessageKey != NULL && szMessageKey[0] != '\0') ? szMessageKey : "TXT_KEY_MISC_CRUSADE_BEGINS", getCivilizationShortDescriptionKey());
+	gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DECLAREWAR", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (m_abCrusader[iI] && GET_PLAYER((PlayerTypes)iI).isAlive())
+		{
+			gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iI, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DECLAREWAR", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+		}
+	}
+
+	return true;
+}
+
+// Crusade (added by Trait Workshop): a crusade of eVote against this player, from a vote (startCrusade with the vote data) or
+// from Python. Each candidate of abCandidates (one for each civ player) declares war on this player when bDeclareWar and
+// when it can (not the team of the secretary general of eVoteSource with Crusade/bSecretaryGeneralNoWar); the candidates at
+// war with this player then are the crusaders. The crusade lasts iTurns turns (times iAnarchyPercent of the game speed):
+// the promotion and the traits of the crusaders, the traits of this player, the attitude and no peace (doCrusade,
+// endCrusade). With iTurns 0 the crusaders only declare war. eReligion is the religion of the crusade (Crusade/bEndOnConversion).
+// An earlier crusade against this player ends first. Returns whether the crusade began
+bool CvPlayer::beginCrusade(VoteTypes eVote, VoteSourceTypes eVoteSource, ReligionTypes eReligion, const bool* abCandidates, bool bDeclareWar, int iTurns)
+{
+	const CvVoteInfo& kVote = GC.getVoteInfo(eVote);
+	int iAnarchyPercent = GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getAnarchyPercent();
+	TeamTypes eNoWarTeam = NO_TEAM;
+	int iI;
+
+	if (m_eCrusadeVote != NO_VOTE)
+	{
+		endCrusade();
+	}
+
+	if (kVote.isCrusadeSecretaryGeneralNoWar() && eVoteSource != NO_VOTESOURCE)
+	{
+		eNoWarTeam = GC.getGameINLINE().getSecretaryGeneral(eVoteSource);
+	}
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		m_abCrusader[iI] = false;
+	}
+
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		CvPlayerAI& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (!abCandidates[iI] || !kLoopPlayer.isAlive() || kLoopPlayer.getTeam() == getTeam())
+		{
+			continue;
+		}
+
 		CvTeam& kLoopTeam = GET_TEAM(kLoopPlayer.getTeam());
-		bool bNoWar = (kVote.isCrusadeSecretaryGeneralNoWar() && kLoopPlayer.getTeam() == GC.getGameINLINE().getSecretaryGeneral(kData.eVoteSource));
-		if (!bNoWar && !kLoopTeam.isAtWar(getTeam()) && kLoopTeam.canDeclareWar(getTeam()))
+		if (bDeclareWar && kLoopPlayer.getTeam() != eNoWarTeam && !kLoopTeam.isAtWar(getTeam()) && kLoopTeam.canDeclareWar(getTeam()))
 		{
 			kLoopTeam.declareWar(getTeam(), false, WARPLAN_DOGPILE);
 		}
@@ -397,37 +551,44 @@ void CvPlayer::startCrusade(const VoteTriggeredData& kData)
 		m_abCrusader[iI] = kLoopTeam.isAtWar(getTeam());
 	}
 
-	if (kVote.getCrusadeTurns() <= 0 || !isAlive())
+	if (iTurns <= 0 || !isAlive())
 	{
 		for (iI = 0; iI < MAX_PLAYERS; iI++)
 		{
 			m_abCrusader[iI] = false;
 		}
-		return;
+		return false;
 	}
 
-	m_eCrusadeVote = kData.kVoteOption.eVote;
-	m_iCrusadeTurns = std::max(1, (kVote.getCrusadeTurns() * iAnarchyPercent) / 100);
+	m_eCrusadeVote = eVote;
+	m_iCrusadeTurns = std::max(1, (iTurns * iAnarchyPercent) / 100);
+	m_eCrusadeReligion = eReligion;
 
-	if (kVote.getCrusadePromotion() != NO_PROMOTION)
+	changeCrusadeTraits(eVote, getID(), true, 1);
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
 	{
-		for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+		if (m_abCrusader[iI])
 		{
-			if (m_abCrusader[iI])
+			if (kVote.getCrusadePromotion() != NO_PROMOTION)
 			{
 				GET_PLAYER((PlayerTypes)iI).setCrusadePromotion((PromotionTypes)kVote.getCrusadePromotion(), true);
 			}
+			changeCrusadeTraits(eVote, (PlayerTypes)iI, false, 1);
 		}
 	}
+
+	return true;
 }
 
 // Crusade (added by Trait Workshop): the crusade against this player is over. The crusaders lose the promotion unless another
-// crusade gives it to them
+// crusade gives it to them, and the traits of the crusade (Crusade/CrusaderTraits, TargetTraits). The state is cleared before
+// the traits change, because a hook of a trait may start another crusade
 void CvPlayer::endCrusade()
 {
 	VoteTypes eVote = m_eCrusadeVote;
 	PromotionTypes ePromotion;
 	CvWString szBuffer;
+	bool abCrusader[MAX_PLAYERS];
 	int iI;
 
 	if (eVote == NO_VOTE)
@@ -438,24 +599,30 @@ void CvPlayer::endCrusade()
 	ePromotion = (PromotionTypes)GC.getVoteInfo(eVote).getCrusadePromotion();
 	m_eCrusadeVote = NO_VOTE;
 	m_iCrusadeTurns = 0;
+	m_eCrusadeReligion = NO_RELIGION;
 	m_iCrusadeCooldown = (GC.getVoteInfo(eVote).getCrusadeCooldownTurns() * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getAnarchyPercent()) / 100;
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		abCrusader[iI] = m_abCrusader[iI];
+		m_abCrusader[iI] = false;
+	}
 
 	szBuffer = gDLL->getText("TXT_KEY_MISC_CRUSADE_OVER", getCivilizationShortDescriptionKey());
 
+	changeCrusadeTraits(eVote, getID(), true, -1);
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
 	{
-		if (!m_abCrusader[iI])
+		if (!abCrusader[iI])
 		{
 			continue;
 		}
-
-		m_abCrusader[iI] = false;
 
 		CvPlayer& kCrusader = GET_PLAYER((PlayerTypes)iI);
 		if (ePromotion != NO_PROMOTION && !kCrusader.hasCrusadePromotion(ePromotion))
 		{
 			kCrusader.setCrusadePromotion(ePromotion, false);
 		}
+		changeCrusadeTraits(eVote, (PlayerTypes)iI, false, -1);
 
 		if (kCrusader.isAlive())
 		{
@@ -470,9 +637,11 @@ void CvPlayer::endCrusade()
 }
 
 // Crusade (added by Trait Workshop), every turn for every player (CvGame::doTurn, also for the dead ones): a crusader no longer at
-// war with this player leaves the crusade; the crusade ends after its turns or when this player is dead
+// war with this player leaves the crusade (and loses its traits); the crusade ends after its turns, when this player is dead,
+// or with Crusade/bEndOnConversion when this player has the religion of the crusade as its state religion
 void CvPlayer::doCrusade()
 {
+	VoteTypes eVote = m_eCrusadeVote;
 	PromotionTypes ePromotion;
 	int iI;
 
@@ -503,7 +672,18 @@ void CvPlayer::doCrusade()
 			{
 				GET_PLAYER((PlayerTypes)iI).setCrusadePromotion(ePromotion, false);
 			}
+			changeCrusadeTraits(eVote, (PlayerTypes)iI, false, -1);
+			if (m_eCrusadeVote != eVote)
+			{
+				return;	// a hook of a lost trait changed the crusade
+			}
 		}
+	}
+
+	if (GC.getVoteInfo(eVote).isCrusadeEndOnConversion() && m_eCrusadeReligion != NO_RELIGION && getStateReligion() == m_eCrusadeReligion)
+	{
+		endCrusade();
+		return;
 	}
 
 	m_iCrusadeTurns--;
@@ -517,6 +697,13 @@ void CvPlayer::doCrusade()
 VoteTypes CvPlayer::getCrusadeVote() const
 {
 	return m_eCrusadeVote;
+}
+
+// Crusade (added by Trait Workshop): the religion of the crusade against this player (Crusade/bEndOnConversion), NO_RELIGION if
+// none
+ReligionTypes CvPlayer::getCrusadeReligion() const
+{
+	return m_eCrusadeReligion;
 }
 
 // Crusade/iCooldownTurns (added by Trait Workshop): the turns left until a new crusade against this player can be voted

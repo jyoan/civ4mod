@@ -153,6 +153,10 @@
 | `barbarianTribute(pPlayer, iGoldPerCity)` | `PyOnBeginTurn` 用。蛮族と平和な間、蛮族の都市 1 つ（発見していない都市も）につき金 `iGoldPerCity` を得て、メッセージを出す。蛮族の都市の数を返す。 |
 | `rewardImprovementReplaced(pPlayer, pPlot, eOld, eNew, szNewImprovement, dGoldPercents, dProductions, szGoldMessage, szProductionMessage)` | `PyOnImprovementChanged` 用。施設が `szNewImprovement` に置き換わったら、古い施設ごとの値で、金（`dGoldPercents`: 大商人の交易任務の金の 1/4 に対する %）と、タイルを使う都市への施設の転換の生産（`dProductions`。ゲーム速度で変わる）を与える。テキストキーを渡せばメッセージも出す。(金, 生産) を返す。 |
 | `raiseLabyrinth(pPlayer, bAggressor, iOpenPercent, iGateEdges)` | `PyOnWarDeclared` 用。宣戦されたら国土を迷宮にする（下の節）。壁を作ったら `True`。 |
+| `startCrusade(pTarget, 'VOTE_X', pLeader, szVoteSource, szReligion, bAtWar, bDeclareWar, iTurns, bCheckCooldown, szMessageKey)` | 投票なしで、決議の `Crusade` の効果で `pTarget` への十字軍を始める（`CyPlayer.startCrusade`。[python-api.md](python-api.md)）。必要なのは最初の 2 つだけで、省略すると `pLeader`（プレイヤー）`None`、`szVoteSource`（`'DIPLOVOTE_POPE'`）`None`、`szReligion`（`'RELIGION_ISLAM'`）`None`、`bAtWar` `False`、`bDeclareWar` `True`、`iTurns` -1（決議の値）、`bCheckCooldown` `False`、`szMessageKey` `''`。例: `startCrusade(gc.getPlayer(iVictim), 'VOTE_HOLY_WAR', pPlayer, szReligion = 'RELIGION_ISLAM')`。始まったら `True`。 |
+| `excommunicate(pTarget, 'VOTE_EXCOMMUNICATE', 'DIPLOVOTE_POPE')` | 投票なしで、決議の `Excommunication` の値で `pTarget` を破門する（`CyPlayer.excommunicate`）。 |
+| `setMapWrap(bWrapX, bWrapY, bMeltIce)` | 地図と志向のつながりに足して、地図の端をつなぎ、氷を解かす（`CyMap.setExtraWrap`）。 |
+| `setIndependenceMaster(pPlayer, iPeacePercent, iCityPercent, iEliminatePercent)` | `pPlayer` の今の宗主国を独立戦争の相手にする（`CyPlayer.setIndependenceMaster`。% は省略でき、-1 は志向の値）。属国でなければ `False`。そのあと `pPlayer.declareIndependence()` で戦争が始まる。 |
 | `createConscripts(pPlayer, pCity, iNum)` | その都市で今徴兵できるユニットを `iNum` 体出す。出した数を返す（なければ 0）。 |
 | `createCityConscripts(pPlayer, iMinPopulation)` | 首都と人口 `iMinPopulation` 以上の都市に、徴兵できるユニットを 1 体ずつ出し、本人に数のメッセージを出す。 |
 | `createPartisans(pPlayer, pCity, iNum, iCultureLevel)` | 首都で今徴兵できるユニットを `iNum` 体、都市の隣のタイルにランダムに置く（陸で、通行不能でも都市でもなく、そのプレイヤーと交戦中のユニットがいないタイル。隣に 1 つもなければ 2 タイル先）。文化レベルの段階まで戦闘術を与える（貧弱で戦闘術Ⅰ … 伝説でⅠ～Ⅵ）。本人にメッセージ。首都・徴兵できるユニット・置けるタイルのどれかがなければ何もしない。 |

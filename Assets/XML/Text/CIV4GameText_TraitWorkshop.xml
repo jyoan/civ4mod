@@ -2989,6 +2989,42 @@
 		<Japanese>%s1&#12408;&#12398;&#21313;&#23383;&#36557;&#12364;&#32066;&#12431;&#12387;&#12383;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MISC_CRUSADE_BEGINS</Tag>
+		<English>A crusade against %s1 has begun</English>
+		<French>A crusade against %s1 has begun</French>
+		<German>A crusade against %s1 has begun</German>
+		<Italian>A crusade against %s1 has begun</Italian>
+		<Spanish>A crusade against %s1 has begun</Spanish>
+		<Japanese>%s1&#12408;&#12398;&#21313;&#23383;&#36557;&#12364;&#22987;&#12414;&#12387;&#12383;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_EXCOMMUNICATED</Tag>
+		<English>You have been excommunicated from %s1</English>
+		<French>You have been excommunicated from %s1</French>
+		<German>You have been excommunicated from %s1</German>
+		<Italian>You have been excommunicated from %s1</Italian>
+		<Spanish>You have been excommunicated from %s1</Spanish>
+		<Japanese>%s1&#12363;&#12425;&#30772;&#38272;&#12373;&#12428;&#12383;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_EXCOMMUNICATED_NO_RELIGION</Tag>
+		<English>You have been excommunicated</English>
+		<French>You have been excommunicated</French>
+		<German>You have been excommunicated</German>
+		<Italian>You have been excommunicated</Italian>
+		<Spanish>You have been excommunicated</Spanish>
+		<Japanese>&#30772;&#38272;&#12373;&#12428;&#12383;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_EXCOMMUNICATION_LIFTED</Tag>
+		<English>Your excommunication from %s1 has been lifted</English>
+		<French>Your excommunication from %s1 has been lifted</French>
+		<German>Your excommunication from %s1 has been lifted</German>
+		<Italian>Your excommunication from %s1 has been lifted</Italian>
+		<Spanish>Your excommunication from %s1 has been lifted</Spanish>
+		<Japanese>%s1&#12398;&#30772;&#38272;&#12364;&#35299;&#12363;&#12428;&#12383;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_RELOCATE_DIRECTION_NORTH</Tag>
 		<English>north</English>
 		<French>north</French>

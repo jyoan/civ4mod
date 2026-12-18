@@ -2234,6 +2234,40 @@
 			<PyOnBeginTurn>testPythonApiTurn(pPlayer)</PyOnBeginTurn>
 			<PyOnGained>testPythonApiGained(pPlayer)</PyOnGained>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_HOLY_WAR_CRUSADER</Type>
+			<Description>TXT_KEY_TRAIT_TEST_HOLY_WAR_CRUSADER</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_HOLY_WAR_CRUSADER_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_TEST_HOLY_WAR_CRUSADER_HELP</Help>
+			<iGreatGeneralRateModifier>100</iGreatGeneralRateModifier>
+			<PyOnGained>testHolyWarTrait(pPlayer, eTrait, 'PyOnGained')</PyOnGained>
+			<PyOnLost>testHolyWarTrait(pPlayer, eTrait, 'PyOnLost')</PyOnLost>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_HOLY_WAR_TARGET</Type>
+			<Description>TXT_KEY_TRAIT_TEST_HOLY_WAR_TARGET</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_HOLY_WAR_TARGET_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_TEST_HOLY_WAR_TARGET_HELP</Help>
+			<iDomesticGreatGeneralRateModifier>100</iDomesticGreatGeneralRateModifier>
+			<PyOnGained>testHolyWarTrait(pPlayer, eTrait, 'PyOnGained')</PyOnGained>
+			<PyOnLost>testHolyWarTrait(pPlayer, eTrait, 'PyOnLost')</PyOnLost>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_PYTHON_WRAP</Type>
+			<Description>TXT_KEY_TRAIT_TEST_PYTHON_WRAP</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_PYTHON_WRAP_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_TEST_PYTHON_WRAP_HELP</Help>
+			<PyOnBeginTurn>testPythonWrapTurn(pPlayer)</PyOnBeginTurn>
+			<PyOnLost>testPythonWrapLost(pPlayer)</PyOnLost>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_PYTHON_INDEPENDENCE</Type>
+			<Description>TXT_KEY_TRAIT_TEST_PYTHON_INDEPENDENCE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_PYTHON_INDEPENDENCE_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_TEST_PYTHON_INDEPENDENCE_HELP</Help>
+			<PyOnBeginTurn>testPythonIndependence(pPlayer)</PyOnBeginTurn>
+			<PyOnGained>testPythonIndependence(pPlayer)</PyOnGained>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

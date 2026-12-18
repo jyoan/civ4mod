@@ -628,7 +628,7 @@
 ## `PROMOTION_TEST_CRUSADE`（検証用昇進（十字軍））
 
 - 状態の昇進（`UnitCombats` は空）。戦闘力 +10%。
-- 十字軍の決議 `VOTE_TEST_CRUSADE`（`VoteInfo/Crusade/PromotionType`。前提は `TRAIT_TEST_EXCOMMUNICATION`）で、期間中に参加国のユニットが持つ。
+- 十字軍の決議 `VOTE_TEST_CRUSADE`（`VoteInfo/Crusade/PromotionType`。前提は `TRAIT_TEST_EXCOMMUNICATION`）で、期間中に参加国のユニットが持つ。Python から始める `VOTE_TEST_HOLY_WAR`（2026-12-17）も。
 - ボタンは戦闘術Ⅰ
 
 ## `PROMOTION_TEST_TECH_GAP`（検証用昇進（技術の差））・`PROMOTION_TEST_TECH_GAP_COST`（検証用昇進（技術の差・費用））

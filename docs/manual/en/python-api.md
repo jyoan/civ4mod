@@ -1,6 +1,6 @@
 # Python functions that set the mechanisms going
 
-The tags of this mod set its mechanisms going by themselves. The functions in this chapter do the same from Python, so a hook can start a mechanism at a moment that no tag offers: the labyrinth on a tile, an excommunication without a vote, a unit that changes sides, a trait taken from another leader.
+The tags of this mod set its mechanisms going by themselves. The functions in this chapter do the same from Python, so a hook can start a mechanism at a moment that no tag offers: the labyrinth on a tile, an excommunication or a crusade without a vote, a unit that changes sides, a trait taken from another leader, a war of independence, the edges of the map.
 
 You call them from a Python hook of a trait ([trait-hooks.md](trait-hooks.md)), of a building, promotion, technology, civic or unit, from the `PyResult` of a spell ([spell.md](spell.md)), from the `PythonCallback` of a random event, or from `CvEventManager.py`. The functions that read the state of a mechanism (`get...`, `is...`, `can...`) are listed with the tags in the other chapters.
 
@@ -46,8 +46,20 @@ A wall stands on an edge of a tile. It stops the units of the teams at war with 
 
 | Function | What it does |
 |---|---|
-| `CyPlayer.excommunicate(eVote, eVoteSource)` | The player is excommunicated as if the resolution `eVote` of the vote source `eVoteSource` had passed: the values of `Excommunication` of the vote (anarchy, stopping the trade with the voting members, unhappiness, attitude and its decay, [trait-diplomacy.md](trait-diplomacy.md)). The religion is the religion of the vote source; when it has none (the Apostolic Palace is not built), it is the state religion of the player. With neither, only the anarchy and the stop of the trade happen. A vote without `Excommunication` does nothing. |
-| `CyPlayer.endCrusade()` | Ends the crusade against the player now, as when its turns run out (the promotion is taken away and the cooldown starts). Nothing if there is no crusade against it (`getCrusadeVote()` is -1). |
+| `CyPlayer.excommunicate(eVote, eVoteSource)` | The player is excommunicated as if the resolution `eVote` of the vote source `eVoteSource` had passed: the values of `Excommunication` of the vote (anarchy, stopping the trade with the voting members, unhappiness, attitude and its decay, [trait-diplomacy.md](trait-diplomacy.md)). The religion is the religion of the vote source; when it has none (the Apostolic Palace is not built), it is the state religion of the player. With neither, only the anarchy and the stop of the trade happen. A vote without `Excommunication` does nothing. The player gets a message. |
+| `CyPlayer.liftExcommunication()` | Ends the excommunication of the player at once: the unhappiness, the attitude, the ban on new deals and the lost votes go. An anarchy that has begun goes on, and the deals that were cancelled do not come back. The player gets a message. Returns `False` if the player is not excommunicated. |
+| `CyPlayer.startCrusade(eVote, eLeader, eVoteSource, eReligion, bAtWar, bDeclareWar, iTurns, bCheckCooldown, szMessageKey)` | Starts a crusade against the player without a vote. Its effects are those of `Crusade` of the resolution `eVote` (turns, no peace, promotion, `CrusaderTraits`, `TargetTraits`, attitude, cooldown, `bEndOnConversion`, [trait-diplomacy.md](trait-diplomacy.md)). The resolution does not have to be one that a vote source can choose: a resolution with empty `DiploVotes` is never proposed and can still be used here. See below. |
+| `CyPlayer.endCrusade()` | Ends the crusade against the player now, as when its turns run out (the promotion and the traits of the crusade are taken away and the cooldown starts). Nothing if there is no crusade against it (`getCrusadeVote()` is -1). |
+
+**`startCrusade`, the arguments:**
+
+- **The candidates** are `eLeader` (a player), the voting members of `eVoteSource`, the civilizations whose state religion is `eReligion`, and, with `bAtWar` true, the civilizations at war with the player. Give -1 (or false) to leave one out. The team of the player never joins.
+- With `bDeclareWar` true, each candidate declares war on the player if it can. With `bSecretaryGeneralNoWar` in the resolution, the team of the Secretary General of `eVoteSource` does not. The candidates at war with the player are the members of the crusade. The crusade begins even with no member (then only the player gets the traits of `TargetTraits`).
+- **The religion of the crusade** (for `bEndOnConversion`) is `eReligion`, or the religion of `eVoteSource` when it is -1. `getCrusadeReligion()` reads it.
+- `iTurns` -1 means `iTurns` of the resolution. Both are multiplied by the percent of the game speed. With 0 the candidates only declare war and the function returns `False`.
+- With `bCheckCooldown` true, nothing happens while the cooldown of an earlier crusade against the player runs. A crusade already against the player ends first.
+- The message `szMessageKey` (`%s1` the civilization of the player) goes to the player and the members; an empty text means `TXT_KEY_MISC_CRUSADE_BEGINS`.
+- Returns `True` if the crusade began. The common function `startCrusade` of `CvHookUtils.py` takes names instead ([trait-hooks.md](trait-hooks.md)).
 
 ## Lending units
 
@@ -66,6 +78,19 @@ A wall stands on an edge of a tile. It stops the units of the teams at war with 
 | Function | What it does |
 |---|---|
 | `CyUnit.joinPlayer(ePlayer)` | The unit becomes a unit of `ePlayer` on the same tile, as the barbarians that join with `Barbarian/bUnitsJoin`. It keeps its experience, level, promotions, damage, moves used and name (as when a unit is upgraded), and gets the free promotions of its new owner. `PyOnCreated` and `PyOnDeath` of the unit are not called. Not for a unit that is being killed, is on a transport or carries units, nor to its own owner or a dead player. Returns the new unit, or a `None` object when nothing happened. The old unit is gone afterwards: use the returned one. |
+
+## Wars of independence
+
+| Function | What it does |
+|---|---|
+| `CyPlayer.setIndependenceMaster(eMaster, iPeacePercent, iCityPercent, iEliminatePercent)` | `eMaster`, the master of this vassal (any vassal), becomes its master of the war of independence, as the master made by `FoundingOverlord` ([trait-diplomacy.md](trait-diplomacy.md)): any end of the vassal state starts the war of independence, and its end gives a golden age of `iPeacePercent` (peace with more war success), `iCityPercent` (peace while holding a city taken from the master) or `iEliminatePercent` (the master destroyed) percent of the normal length. -1 takes the value of the trait with `FoundingOverlord`. The values are saved. Returns `False` during a war of independence, or if `eMaster` is not the master of the player (the leader of a team that the team of the player is a vassal of). |
+| `CyPlayer.declareIndependence()` | The vassal declares the war of independence now, after `setIndependenceMaster` or `FoundingOverlord` (`getIndependenceState()` 1). It does not wait for the turns that the game asks before a vassal can cancel the vassal deal. Returns `True` if the war began. |
+
+## Edges of the map
+
+| Function | What it does |
+|---|---|
+| `CyMap.setExtraWrap(bWrapX, bWrapY, bMeltIce)` | Connects the east and west edges of the map (`bWrapX`), the north and south edges (`bWrapY`), and melts all the ice of the map (`bMeltIce`), until it is called again (saved). This comes on top of the edges of the map script and of the traits: `False` does not disconnect an edge that they connect, nor bring back ice that a trait melts. The ice melts whether the edges are connected or not. When the edges change, the cities, their culture, the sight, the paths and the trade routes are brought up to date, and the human players get a message. `isExtraWrapX()`, `isExtraWrapY()` and `isExtraMeltIce()` read the values; `isWrapX()` and `isWrapY()` read the edges as they are. |
 
 ## Improvements
 

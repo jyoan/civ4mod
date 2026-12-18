@@ -586,6 +586,11 @@ public:
 	void lendLease(int /*PlayerTypes*/ eTarget, int iUnitID);
 	void changeLiberationAttitude(int /*PlayerTypes*/ ePlayer, int iChange);
 	void gainBasicTraitsOf(int /*PlayerTypes*/ eFrom, bool bAll, std::string szMessageKey);
+	bool liftExcommunication();
+	bool startCrusade(int /*VoteTypes*/ eVote, int /*PlayerTypes*/ eLeader, int /*VoteSourceTypes*/ eVoteSource, int /*ReligionTypes*/ eReligion, bool bAtWar, bool bDeclareWar, int iTurns, bool bCheckCooldown, std::string szMessageKey);
+	int getCrusadeReligion();
+	bool setIndependenceMaster(int /*PlayerTypes*/ eMaster, int iPeacePercent, int iCityPercent, int iEliminatePercent);
+	bool declareIndependence();
 	bool isConquestHeal();	// added by Trait Workshop
 	bool isStackCityDefense();	// added by Trait Workshop
 	bool isRevealWonderProduction();	// added by Trait Workshop
