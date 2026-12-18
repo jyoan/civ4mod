@@ -40,7 +40,10 @@ Delete the folder of 1.0 before you extract 2.0, and start a new game: saved gam
 - Mali (Trans-Saharan Trade): the yields from desert tiles now work in every city, not only in the capital.
 - Stalin (Cheka): espionage points from before the first contact are kept.
 - Vikings (Longship): the units on a sunk ship wash ashore (except on the ocean).
+- Asoka: the traits he gets after a war showed the names of Tokugawa's (Pax Tokugawa). They are called Rule of Dhamma and Edicts of Dhamma again.
+- China (Hundred Schools): each thinker has a look of its own.
 - Maritime is now a basic trait, so it can be drawn where a random basic trait is given.
+- The Civilopedia no longer lists the traits that no leader or civilization has.
 
 ## The framework (in both mods)
 
@@ -123,7 +126,10 @@ Beyond the Sword 3.19 用です。
 - マリ（サハラ交易）: 砂漠の産出が、首都だけでなく全都市で効くようになりました。
 - スターリン（チェカ）: ほかの文明と接触する前の諜報ポイントも貯まります。
 - ヴァイキング（ロングシップ）: 沈んだ船に乗っていたユニットは、近くの陸に流れ着きます（外洋を除く）。
+- アショーカ: 戦後に得る志向が、徳川の名前（天下泰平）で表示されていたのを、「ダルマの治世」「ダルマの勅令（戦時）」に直しました。
+- 中国（諸子百家）: 思想家のユニットが、それぞれ専用の見た目になりました。
 - 海洋志向が基本志向になりました。基本志向をランダムに得る仕組みの候補にも入ります。
+- どの文明・指導者も持たない志向は、市民百科に出なくなりました。
 
 ## 枠組み（両方の Mod）
 
