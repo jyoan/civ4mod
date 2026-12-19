@@ -57,6 +57,8 @@ Delete the folder of 1.0 before you extract 2.0, and start a new game: saved gam
 - Events: how often they happen, avoiding bad events, texts for ignoring one, chains of events.
 - Improvements: yields to adjacent tiles, tunnels, forts in enemy territory, builds from the adjacent tile, improvements that turn into others.
 - Others: projects that move a city (with techs also across water), yields that grow with the number of resources, construction by military units, shipwrecks, free units from buildings, spaceship traits, walls that turn your land into a labyrinth when war is declared on you.
+- Map edges (experimental): `MapWrap` lets a trait connect the east-west or north-south edges of the map, also during the game. No civilization uses it yet, and the manual does not describe it yet.
+- The walls of the labyrinth are drawn as lines. The pictures of the Great Wall are in the optional module `EdgeWalls` (it is read only with `ModularLoading = 1`).
 
 The manual describes each of them.
 
@@ -143,6 +145,8 @@ Beyond the Sword 3.19 用です。
 - イベント: 発生率、悪いイベントの回避、無視したときの文言、連続イベント
 - 施設: 隣のタイルへの産出、トンネル、敵地の要塞、隣のタイルからの建設、ほかの施設への変化
 - そのほか: 都市を移すプロジェクト（技術があれば水も越える）、資源の数で増える産出、軍事ユニットによる建設、難破、建物が生むユニット、宇宙船の志向、宣戦されると国土が迷宮になる壁
+- 地図の端（実験版）: `MapWrap` で、志向が地図の東西・南北の端をつなげます（ゲームの途中でも）。使う文明はまだなく、マニュアルにもまだ書いていません。
+- 迷宮の壁は線で描きます。万里の長城の絵は、任意のモジュール `EdgeWalls` に入れました（`ModularLoading = 1` のときだけ読まれます）。
 
 それぞれの書き方はマニュアルにあります。
 
