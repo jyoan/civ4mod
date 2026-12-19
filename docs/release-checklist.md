@@ -7,7 +7,7 @@
 - **最初の挨拶**（2026-12-19、2.0 の新指導者 9 人で抜けていた。日本語版・英語版とも）
   - 指導者ごとに `GameInfo\CIV4DiplomacyInfos.xml` の `AI_DIPLOCOMMENT_FIRST_CONTACT` に `Response`（`LeaderType`）と、テキスト `AI_DIPLO_FIRST_CONTACT_LEADER_<名前>_1`（英語・日本語。本文は `[CT_NAME]` などの置換語を使える。本体の文を参考にする）が要る。本体の指導者 52 人は全員持っている
   - この種類には、指導者を問わない代わりの文がない。足し忘れると、接触したときの挨拶が空になる
-  - 確認: プレイできる指導者（`CIV4CivilizationInfos.xml` の `bPlayable` の文明の `Leaders`）の全員が、`AI_DIPLOCOMMENT_FIRST_CONTACT` の `LeaderType` に入っていること。ゲームでは、新しい指導者を AI にして接触し、挨拶が出ること
+  - 確認: プレイできる指導者（`CIV4CivilizationInfos.xml` の `bPlayable` の文明の `Leaders`）の全員が、`AI_DIPLOCOMMENT_FIRST_CONTACT` の `LeaderType` に入っていること。**build.bat の `check_refs:` が警告で教える**（2026-12-20。`tools\check_refs.ps1`。`TEST` を含む指導者は除く）。ゲームでは、新しい指導者を AI にして接触し、挨拶が出ること
 - **指導者ごとのそのほかの文**: 同じファイルの `AI_DIPLOCOMMENT_REFUSE_TO_TALK`・`NO_PEACE`・`GREETINGS`・`DEMAND_TRIBUTE` にも、本体は指導者ごとの文を持つ。新しい指導者に足さなくても、共通の文が出る（足すかどうかは決める）
 - 指導者の文明の説明・指導者の説明（ペディア）・志向の名前と説明が、英語・日本語とも出ること
 - 都市名・指導者の絵・ユニットの名前が出ること（選択画面とゲーム開始で確認する）
