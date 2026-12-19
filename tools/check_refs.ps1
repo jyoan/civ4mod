@@ -18,6 +18,8 @@
 #   error    the same for the names in quotes in the Python of the mod and in the Python expressions of the XML (Py...)
 #   warning  ConditionalFreeTraits of the traits in a loop (TRAIT_A gives TRAIT_B, TRAIT_B gives TRAIT_A, or a trait
 #            gives itself): once gained, the traits of the loop keep each other when the conditions no longer hold
+#   warning  a playable leader (bPlayable civilization, bLeaderAvailability 1, not a test one) with no response in
+#            AI_DIPLOCOMMENT_FIRST_CONTACT: that type has no general response, so the AI says nothing at the first contact
 #   error    a character that is not ASCII, or a line that does not end with CRLF, in the XML, Python, C++ sources,
 #            Makefile, build.bat, Trait_Workshop.ini and tools
 # A file the mod copied from the base game keeps the mistakes of the original: a reference the base game file also
@@ -355,6 +357,52 @@ if ($traitFile -ne $null -and $traitFile.Root -eq 0) {
 			$next = $path[1]
 		}
 		Write-Problem 'warning' $display (Get-Line $text $givesAt[$start + '>' + $next]) ((($path + $start) -join ' -> ') + ': ConditionalFreeTraits in a loop. Once gained, these traits keep giving each other even when the conditions no longer hold')
+	}
+}
+
+# A playable leader with no AI_DIPLOCOMMENT_FIRST_CONTACT response. That type has no response for the other leaders (the
+# others of the leader-specific types have a general one), so the AI says nothing when it meets the leader. The responses
+# are read from the diplomacy file the game reads (the base game one when the mod has none). Test leaders are left out
+$civFile = $xmlFiles['civilizations\civ4civilizationinfos.xml']
+$diploFile = $xmlFiles['gameinfo\civ4diplomacyinfos.xml']
+if ($civFile -ne $null -and $civFile.Root -eq 0 -and $diploFile -ne $null) {
+	$diplo = [regex]::Match((Read-Text $diploFile.Path), '<Type>\s*AI_DIPLOCOMMENT_FIRST_CONTACT\s*</Type>(.*?)</DiplomacyInfo>', 'Singleline')
+	if ($diplo.Success) {
+		$greeted = @{}
+		$general = $false
+		foreach ($r in [regex]::Matches($diplo.Groups[1].Value, '<Response>(.*?)</Response>', 'Singleline')) {
+			$named = [regex]::Matches($r.Groups[1].Value, '<(?:Leader|Civilization)Type>\s*(\w+)\s*</(?:Leader|Civilization)Type>')
+			foreach ($n in $named) {
+				$greeted[$n.Groups[1].Value] = 1
+			}
+			if ($named.Count -eq 0) {
+				$general = $true
+			}
+		}
+		if (-not $general) {
+			$display = 'Assets\XML\' + $civFile.Path.Substring($modXml.Length + 1)
+			$text = Read-Text $civFile.Path
+			foreach ($m in [regex]::Matches($text, '<CivilizationInfo>(.*?)</CivilizationInfo>', 'Singleline')) {
+				$body = $m.Groups[1].Value
+				$t = [regex]::Match($body, '<Type>\s*(\w+)\s*</Type>')
+				if (-not $t.Success -or $greeted.ContainsKey($t.Groups[1].Value) -or $body -notmatch '<bPlayable>\s*1\s*</bPlayable>') {
+					continue
+				}
+				$list = [regex]::Match($body, '<Leaders>(.*?)</Leaders>', 'Singleline')
+				foreach ($l in [regex]::Matches($list.Groups[1].Value, '<Leader>(.*?)</Leader>', 'Singleline')) {
+					$name = [regex]::Match($l.Groups[1].Value, '<LeaderName>\s*(\w+)\s*</LeaderName>')
+					if (-not $name.Success -or $l.Groups[1].Value -notmatch '<bLeaderAvailability>\s*1\s*</bLeaderAvailability>') {
+						continue
+					}
+					$leader = $name.Groups[1].Value
+					if ($greeted.ContainsKey($leader) -or $leader -match '(?<![A-Za-z0-9])TEST(?![A-Za-z0-9])') {
+						continue
+					}
+					$at = $m.Groups[1].Index + $list.Groups[1].Index + $l.Groups[1].Index + $name.Index
+					Write-Problem 'warning' $display (Get-Line $text $at) "$leader is playable but has no response in AI_DIPLOCOMMENT_FIRST_CONTACT (CIV4DiplomacyInfos.xml): the AI says nothing when it first meets the leader"
+				}
+			}
+		}
 	}
 }
 

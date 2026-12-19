@@ -1337,7 +1337,7 @@
 		<German>[SPACE]on each adjacent %s1 plot</German>
 		<Italian>[SPACE]on each adjacent %s1 plot</Italian>
 		<Spanish>[SPACE]on each adjacent %s1 plot</Spanish>
-		<Japanese>[SPACE](&#38563;&#25509;&#12377;&#12427;%s1&#12398;&#12479;&#12452;&#12523;&#12395;)</Japanese>
+		<Japanese>[SPACE]&#65288;&#38563;&#25509;&#12377;&#12427;%s1&#12398;&#12479;&#12452;&#12523;&#12395;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_PER_ADJACENT_TYPE_LINE</Tag>
@@ -2977,7 +2977,7 @@
 		<German>%D1: We are on a crusade against you</German>
 		<Italian>%D1: We are on a crusade against you</Italian>
 		<Spanish>%D1: We are on a crusade against you</Spanish>
-		<Japanese>%D1: &#25105;&#12293;&#12399;&#12362;&#21069;&#12383;&#12385;&#12408;&#12398;&#21313;&#23383;&#36557;&#12395;&#12356;&#12427;</Japanese>
+		<Japanese>%D1: &#25105;&#12293;&#12399;&#12362;&#21069;&#12383;&#12385;&#12395;&#23550;&#12377;&#12427;&#21313;&#23383;&#36557;&#12398;&#26368;&#20013;&#12384;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_CRUSADE_OVER</Tag>
@@ -3098,12 +3098,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROJECT_RELOCATE_CITY</Tag>
-		<English>[ICON_BULLET]Moves the city one tile %s1_Direction (population, buildings, stored food, great people points and the rest stay)</English>
-		<French>[ICON_BULLET]Moves the city one tile %s1_Direction (population, buildings, stored food, great people points and the rest stay)</French>
-		<German>[ICON_BULLET]Moves the city one tile %s1_Direction (population, buildings, stored food, great people points and the rest stay)</German>
-		<Italian>[ICON_BULLET]Moves the city one tile %s1_Direction (population, buildings, stored food, great people points and the rest stay)</Italian>
-		<Spanish>[ICON_BULLET]Moves the city one tile %s1_Direction (population, buildings, stored food, great people points and the rest stay)</Spanish>
-		<Japanese>[ICON_BULLET]&#37117;&#24066;&#12434;%s1_Direction&#12408;1&#12479;&#12452;&#12523;&#31227;&#12377;&#65288;&#20154;&#21475;&#12539;&#24314;&#36896;&#29289;&#12539;&#33988;&#31309;&#12375;&#12383;&#39135;&#26009;&#12539;&#20553;&#20154;&#12509;&#12452;&#12531;&#12488;&#12394;&#12393;&#12399;&#12381;&#12398;&#12414;&#12414;&#65289;</Japanese>
+		<English>[ICON_BULLET]Moves the city one tile %s1_Direction (population, buildings, stored food, great people points and the rest are kept)</English>
+		<French>[ICON_BULLET]Moves the city one tile %s1_Direction (population, buildings, stored food, great people points and the rest are kept)</French>
+		<German>[ICON_BULLET]Moves the city one tile %s1_Direction (population, buildings, stored food, great people points and the rest are kept)</German>
+		<Italian>[ICON_BULLET]Moves the city one tile %s1_Direction (population, buildings, stored food, great people points and the rest are kept)</Italian>
+		<Spanish>[ICON_BULLET]Moves the city one tile %s1_Direction (population, buildings, stored food, great people points and the rest are kept)</Spanish>
+		<Japanese>[ICON_BULLET]&#37117;&#24066;&#12434;%s1_Direction&#12408;1&#12479;&#12452;&#12523;&#31227;&#12377;&#65288;&#20154;&#21475;&#12539;&#24314;&#36896;&#29289;&#12539;&#33988;&#31309;&#12375;&#12383;&#39135;&#26009;&#12539;&#20553;&#20154;&#12509;&#12452;&#12531;&#12488;&#12394;&#12393;&#12399;&#24341;&#12365;&#32153;&#12364;&#12428;&#12427;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROJECT_RELOCATE_PLOT</Tag>
@@ -3166,7 +3166,7 @@
 		<German>[SPACE](%d1_Num [NUM1:turn:turns] of work until it transforms)</German>
 		<Italian>[SPACE](%d1_Num [NUM1:turn:turns] of work until it transforms)</Italian>
 		<Spanish>[SPACE](%d1_Num [NUM1:turn:turns] of work until it transforms)</Spanish>
-		<Japanese>[SPACE](&#22793;&#21270;&#12414;&#12391; %d1_Num &#12479;&#12540;&#12531;)</Japanese>
+		<Japanese>[SPACE]&#65288;&#22793;&#21270;&#12414;&#12391; %d1_Num &#12479;&#12540;&#12531;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_TRANSFORM</Tag>
@@ -3287,11 +3287,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_IMPROVEMENT_TRANSFORM_CHANGED</Tag>
-		<English>The %s1_Improvement became a %s2_Improvement.</English>
-		<French>The %s1_Improvement became a %s2_Improvement.</French>
-		<German>The %s1_Improvement became a %s2_Improvement.</German>
-		<Italian>The %s1_Improvement became a %s2_Improvement.</Italian>
-		<Spanish>The %s1_Improvement became a %s2_Improvement.</Spanish>
+		<English>The %s1_Improvement turned into %s2_Improvement.</English>
+		<French>The %s1_Improvement turned into %s2_Improvement.</French>
+		<German>The %s1_Improvement turned into %s2_Improvement.</German>
+		<Italian>The %s1_Improvement turned into %s2_Improvement.</Italian>
+		<Spanish>The %s1_Improvement turned into %s2_Improvement.</Spanish>
 		<Japanese>%s1_Improvement&#12364;%s2_Improvement&#12395;&#22793;&#12431;&#12426;&#12414;&#12375;&#12383;&#12290;</Japanese>
 	</TEXT>
 	<TEXT>
@@ -3368,11 +3368,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_SHIPWRECK_SURVIVORS</Tag>
-		<English>%s1 has been lost; %d2 units aboard washed ashore</English>
-		<French>%s1 has been lost; %d2 units aboard washed ashore</French>
-		<German>%s1 has been lost; %d2 units aboard washed ashore</German>
-		<Italian>%s1 has been lost; %d2 units aboard washed ashore</Italian>
-		<Spanish>%s1 has been lost; %d2 units aboard washed ashore</Spanish>
+		<English>%s1 has been lost; %d2 [NUM2:unit:units] aboard washed ashore</English>
+		<French>%s1 has been lost; %d2 [NUM2:unit:units] aboard washed ashore</French>
+		<German>%s1 has been lost; %d2 [NUM2:unit:units] aboard washed ashore</German>
+		<Italian>%s1 has been lost; %d2 [NUM2:unit:units] aboard washed ashore</Italian>
+		<Spanish>%s1 has been lost; %d2 [NUM2:unit:units] aboard washed ashore</Spanish>
 		<Japanese>%s1&#12364;&#27784;&#12415;&#12289;&#20055;&#12387;&#12390;&#12356;&#12383;&#12518;&#12491;&#12483;&#12488; %d2 &#20307;&#12364;&#28418;&#30528;&#12375;&#12414;&#12375;&#12383;</Japanese>
 	</TEXT>
 	<TEXT>
@@ -3404,12 +3404,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROJECT_RELOCATE_ACROSS</Tag>
-		<English>[ICON_BULLET]Moves the city %s1_Direction across %d2 water tiles to the first land (population, buildings, stored food, great people points and the rest stay)</English>
-		<French>[ICON_BULLET]Moves the city %s1_Direction across %d2 water tiles to the first land (population, buildings, stored food, great people points and the rest stay)</French>
-		<German>[ICON_BULLET]Moves the city %s1_Direction across %d2 water tiles to the first land (population, buildings, stored food, great people points and the rest stay)</German>
-		<Italian>[ICON_BULLET]Moves the city %s1_Direction across %d2 water tiles to the first land (population, buildings, stored food, great people points and the rest stay)</Italian>
-		<Spanish>[ICON_BULLET]Moves the city %s1_Direction across %d2 water tiles to the first land (population, buildings, stored food, great people points and the rest stay)</Spanish>
-		<Japanese>[ICON_BULLET]&#27700;&#12479;&#12452;&#12523;%d2&#12388;&#12434;&#36234;&#12360;&#12390;&#12289;&#37117;&#24066;&#12434;%s1_Direction&#12398;&#26368;&#21021;&#12398;&#38520;&#12408;&#31227;&#12377;&#65288;&#20154;&#21475;&#12539;&#24314;&#36896;&#29289;&#12539;&#33988;&#31309;&#12375;&#12383;&#39135;&#26009;&#12539;&#20553;&#20154;&#12509;&#12452;&#12531;&#12488;&#12394;&#12393;&#12399;&#12381;&#12398;&#12414;&#12414;&#65289;</Japanese>
+		<English>[ICON_BULLET]Moves the city %s1_Direction across %d2 water [NUM2:tile:tiles] to the first land (population, buildings, stored food, great people points and the rest are kept)</English>
+		<French>[ICON_BULLET]Moves the city %s1_Direction across %d2 water [NUM2:tile:tiles] to the first land (population, buildings, stored food, great people points and the rest are kept)</French>
+		<German>[ICON_BULLET]Moves the city %s1_Direction across %d2 water [NUM2:tile:tiles] to the first land (population, buildings, stored food, great people points and the rest are kept)</German>
+		<Italian>[ICON_BULLET]Moves the city %s1_Direction across %d2 water [NUM2:tile:tiles] to the first land (population, buildings, stored food, great people points and the rest are kept)</Italian>
+		<Spanish>[ICON_BULLET]Moves the city %s1_Direction across %d2 water [NUM2:tile:tiles] to the first land (population, buildings, stored food, great people points and the rest are kept)</Spanish>
+		<Japanese>[ICON_BULLET]&#27700;&#12479;&#12452;&#12523;%d2&#12388;&#12434;&#36234;&#12360;&#12390;&#12289;&#37117;&#24066;&#12434;%s1_Direction&#12398;&#26368;&#21021;&#12398;&#38520;&#12408;&#31227;&#12377;&#65288;&#20154;&#21475;&#12539;&#24314;&#36896;&#29289;&#12539;&#33988;&#31309;&#12375;&#12383;&#39135;&#26009;&#12539;&#20553;&#20154;&#12509;&#12452;&#12531;&#12488;&#12394;&#12393;&#12399;&#24341;&#12365;&#32153;&#12364;&#12428;&#12427;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_HELP_YIELD_BONUS_COUNT</Tag>

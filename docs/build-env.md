@@ -20,6 +20,7 @@ CLAUDE.md の「ビルド」「配置」の補足。ビルドや配置で困っ�
 - フォント: `tools\make_english_font.py`。英語版の `GameFont.tga`・`GameFont_75.tga` は日本語版と少し違う（狭い範囲）。Mod が足したシンボルは別の範囲なので、英語版のシートに、Mod が変えたピクセル（Mod と日本語版の元ファイルの差）だけを貼り込んで作る。範囲が重なったら失敗にする
 - 英語版の Mod フォルダへの配置: `python -I tools\deploy_english.py "<英語版の Beyond the Sword フォルダ>"`。`Assets\` を一時フォルダに複製し、Python・フォント・DLL を英語版に差し替えて、`<英語版>\Mods\<MODNAME>\` へミラー同期する（先に `build.bat en`）。起動は `tools\launch.ps1 -EnglishBts "<同じフォルダ>"`
 - 英語版の環境（Steam）: `C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization IV Beyond the Sword\Beyond the Sword`。日本語版の元ファイルとの比較（2026-12-03）: Python は変換後に英語版と一致（この Mod が使うファイルはすべて）、置き換えている XML 37 ファイルは日本語版と英語版で同一、流用している画像も同一、違うのはフォントだけ
+- **英語版の配布物を作るときの `--english-bts` は、日本語化パッチを入れる前のコピーを渡す**（2026-12-19 に判明）。Steam 版に日本語化パッチを入れると、そのフォルダの `GameFont.tga`・`GameFont_75.tga` が日本語版のシートで上書きされる。それで作った英語版のフォントは日本語版のシートになり、英語版 exe で産出（食料・生産力・商業）のアイコンがカタカナ（・ア コ）に化ける（ペディアの志向の説明、本体の「Financial」の説明など。パッチ入りの Steam 版では本体そのものも同じ症状）。パッチ前のコピーは `C:\claudeCode\jp-patch-test\backup\steam-full\Beyond the Sword`（親フォルダに `Warlords` と `Assets` もある）。`make_english_font.py` は英語版のシートが日本語版と同一なら失敗する
 - 配布物（zip）: `python -I tools\package.py ja OUT.zip` / `python -I tools\package.py en OUT.zip --english-bts "<英語版の Beyond the Sword フォルダ>"`（先に `build.bat` / `build.bat en`）。今のブランチの Mod を、検証用データを外して `<MODNAME>\` の下に `Assets\` と `.ini` を入れた zip にする。`docs\manual\<ja または en>\`（Mod 作者向けマニュアル）があれば `<MODNAME>\Manual\` として入れ、章どうしのリンク切れと検証用データの名前（`TRAIT_TEST_〜` など。本体の `REVOLT_TEST_PROB` は除く）を調べる（ブランチにマニュアルがなければ飛ばす）。`docs\package\<MODNAME>\README_<ja または en>.txt` を `<MODNAME>\README.txt` として入れ、文中の `<MODNAME>` を Mod 名に置き換える（ファイルがなければ失敗。`<VERSION>`・`<AUTHOR>`・`<CONTACT>` が残っていれば警告）。コミットしていない変更（`docs\manual` を含む）があると失敗する
   - 外すもの: `<Type>` に単語の `TEST` を含む Info（`TRAIT_TEST_...`・`CIVILIZATION_TEST` など。`PROTEST` は対象外）、`<Tag>` に含む文言、含むコメント（無効にした検証用の呪文など）、ほかの Info に残った `TRAIT_TEST` のような 1 行の参照、`CIV4GameText_TraitWorkshop_Test.xml`、`Python\ct.py`、ほかの Python の `# >>> TEST DATA` から `# <<< TEST DATA` までの行（検証用の項目が呼ぶ関数は、この 2 行で囲む。2026-12-15）
   - 検査: 検証用の志向だけを書いた `PrereqOrTraits` などの前提の一覧が空になっていないこと（空の前提は「だれでも使える」になる。その Info の名前に `TEST` を入れて、丸ごと外れるようにする。2026-12-10）、XML と Python のコードに `TEST` が残っていないこと（Python の説明コメントは除く）、`tools\check_refs.ps1 -Assets <Assets>` のエラーが 0 件であること。どれかが失敗すると zip は作らない
@@ -47,6 +48,7 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
 - 要素の種類と違う名前（警告。`<TraitType>` に `UNIT_` など）
 - Mod のテキストキーの重複（警告）
 - 志向の `ConditionalFreeTraits` の輪（警告。条件が外れても志向が残る）
+- 最初の挨拶のない指導者（警告。2026-12-20）: `bPlayable` の文明の `Leaders`（`bLeaderAvailability` が 1）のうち、`AI_DIPLOCOMMENT_FIRST_CONTACT` の `Response` に `LeaderType`（または文明）がないもの。この型だけは全員に当てはまる `Response` がなく、抜けると AI は初対面で何も言わない。ゲームが読む `CIV4DiplomacyInfos.xml`（Mod になければ本体）を調べ、`TEST` を含む名前の指導者は除く。ほかの指導者別の型（会話拒否・和平拒否など）は共通の文があるので調べない
 - 同じ引数を 2 回使うテキスト
 - Python と XML の `Py...` の式の中の引用符で囲んだ名前（コメント行を除く）
 - ソースの形式（ASCII のみ・CRLF）

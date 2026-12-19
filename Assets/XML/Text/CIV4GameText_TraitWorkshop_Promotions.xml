@@ -724,11 +724,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_SHIPWRECK</Tag>
-		<English>[ICON_BULLET]When the ship is lost, its cargo washes ashore within %d1 tiles (aircraft go to a city)</English>
-		<French>[ICON_BULLET]When the ship is lost, its cargo washes ashore within %d1 tiles (aircraft go to a city)</French>
-		<German>[ICON_BULLET]When the ship is lost, its cargo washes ashore within %d1 tiles (aircraft go to a city)</German>
-		<Italian>[ICON_BULLET]When the ship is lost, its cargo washes ashore within %d1 tiles (aircraft go to a city)</Italian>
-		<Spanish>[ICON_BULLET]When the ship is lost, its cargo washes ashore within %d1 tiles (aircraft go to a city)</Spanish>
+		<English>[ICON_BULLET]When the ship is lost, its cargo washes ashore within %d1 [NUM1:tile:tiles] (aircraft go to a city)</English>
+		<French>[ICON_BULLET]When the ship is lost, its cargo washes ashore within %d1 [NUM1:tile:tiles] (aircraft go to a city)</French>
+		<German>[ICON_BULLET]When the ship is lost, its cargo washes ashore within %d1 [NUM1:tile:tiles] (aircraft go to a city)</German>
+		<Italian>[ICON_BULLET]When the ship is lost, its cargo washes ashore within %d1 [NUM1:tile:tiles] (aircraft go to a city)</Italian>
+		<Spanish>[ICON_BULLET]When the ship is lost, its cargo washes ashore within %d1 [NUM1:tile:tiles] (aircraft go to a city)</Spanish>
 		<Japanese>[ICON_BULLET]&#33337;&#12364;&#27784;&#12416;&#12392;&#12289;&#20055;&#12387;&#12390;&#12356;&#12427;&#12518;&#12491;&#12483;&#12488;&#12364; %d1 &#12479;&#12452;&#12523;&#20197;&#20869;&#12398;&#38520;&#12395;&#28418;&#30528;&#12377;&#12427;&#65288;&#33322;&#31354;&#27231;&#12399;&#37117;&#24066;&#12395;&#31227;&#12427;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
