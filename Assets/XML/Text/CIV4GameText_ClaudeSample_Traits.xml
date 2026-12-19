@@ -76,11 +76,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_BONUS_STACK_LIMIT</Tag>
-		<English>[ICON_BULLET]The [ICON_HAPPY] and [ICON_HEALTHY] of a resource count for up to %d1 copies</English>
-		<French>[ICON_BULLET]The [ICON_HAPPY] and [ICON_HEALTHY] of a resource count for up to %d1 copies</French>
-		<German>[ICON_BULLET]The [ICON_HAPPY] and [ICON_HEALTHY] of a resource count for up to %d1 copies</German>
-		<Italian>[ICON_BULLET]The [ICON_HAPPY] and [ICON_HEALTHY] of a resource count for up to %d1 copies</Italian>
-		<Spanish>[ICON_BULLET]The [ICON_HAPPY] and [ICON_HEALTHY] of a resource count for up to %d1 copies</Spanish>
+		<English>[ICON_BULLET]The [ICON_HAPPY] and [ICON_HEALTHY] of a resource count for up to %d1 [NUM1:copy:copies]</English>
+		<French>[ICON_BULLET]The [ICON_HAPPY] and [ICON_HEALTHY] of a resource count for up to %d1 [NUM1:copy:copies]</French>
+		<German>[ICON_BULLET]The [ICON_HAPPY] and [ICON_HEALTHY] of a resource count for up to %d1 [NUM1:copy:copies]</German>
+		<Italian>[ICON_BULLET]The [ICON_HAPPY] and [ICON_HEALTHY] of a resource count for up to %d1 [NUM1:copy:copies]</Italian>
+		<Spanish>[ICON_BULLET]The [ICON_HAPPY] and [ICON_HEALTHY] of a resource count for up to %d1 [NUM1:copy:copies]</Spanish>
 		<Japanese>[ICON_BULLET]&#21516;&#12376;&#36039;&#28304;&#12398;[ICON_HAPPY]&#12392;[ICON_HEALTHY]&#12434; %d1 &#20491;&#12414;&#12391;&#37325;&#12397;&#12390;&#25968;&#12360;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
@@ -1921,12 +1921,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_BARBARIAN_GATHER_RANGE</Tag>
-		<English>[ICON_BULLET]Barbarians with nothing to raid come to your cities within %d1 tiles</English>
-		<French>[ICON_BULLET]Barbarians with nothing to raid come to your cities within %d1 tiles</French>
-		<German>[ICON_BULLET]Barbarians with nothing to raid come to your cities within %d1 tiles</German>
-		<Italian>[ICON_BULLET]Barbarians with nothing to raid come to your cities within %d1 tiles</Italian>
-		<Spanish>[ICON_BULLET]Barbarians with nothing to raid come to your cities within %d1 tiles</Spanish>
-		<Japanese>[ICON_BULLET]&#35186;&#12358;&#30456;&#25163;&#12364;&#36817;&#12367;&#12395;&#12356;&#12394;&#12356;&#34542;&#26063;&#12399;&#12289;%d1&#12510;&#12473;&#20197;&#20869;&#12398;&#37117;&#24066;&#12395;&#23492;&#12387;&#12390;&#12367;&#12427;</Japanese>
+		<English>[ICON_BULLET]Barbarians with nothing to raid come to your cities within %d1 [NUM1:tile:tiles]</English>
+		<French>[ICON_BULLET]Barbarians with nothing to raid come to your cities within %d1 [NUM1:tile:tiles]</French>
+		<German>[ICON_BULLET]Barbarians with nothing to raid come to your cities within %d1 [NUM1:tile:tiles]</German>
+		<Italian>[ICON_BULLET]Barbarians with nothing to raid come to your cities within %d1 [NUM1:tile:tiles]</Italian>
+		<Spanish>[ICON_BULLET]Barbarians with nothing to raid come to your cities within %d1 [NUM1:tile:tiles]</Spanish>
+		<Japanese>[ICON_BULLET]&#35186;&#12358;&#30456;&#25163;&#12364;&#36817;&#12367;&#12395;&#12356;&#12394;&#12356;&#34542;&#26063;&#12399;&#12289;%d1&#12479;&#12452;&#12523;&#20197;&#20869;&#12398;&#37117;&#24066;&#12395;&#23492;&#12387;&#12390;&#12367;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_BARBARIAN_SHARE_MILITARY_TECH</Tag>
@@ -2659,11 +2659,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_LEND_LEASE_OPEN_BORDERS_ONLY</Tag>
-		<English>[ICON_BULLET]Lend-Lease: only to civilizations with Open Borders (team mates and your vassals without it)</English>
-		<French>[ICON_BULLET]Lend-Lease: only to civilizations with Open Borders (team mates and your vassals without it)</French>
-		<German>[ICON_BULLET]Lend-Lease: only to civilizations with Open Borders (team mates and your vassals without it)</German>
-		<Italian>[ICON_BULLET]Lend-Lease: only to civilizations with Open Borders (team mates and your vassals without it)</Italian>
-		<Spanish>[ICON_BULLET]Lend-Lease: only to civilizations with Open Borders (team mates and your vassals without it)</Spanish>
+		<English>[ICON_BULLET]Lend-Lease: only to civilizations with Open Borders (teammates and your vassals need none)</English>
+		<French>[ICON_BULLET]Lend-Lease: only to civilizations with Open Borders (teammates and your vassals need none)</French>
+		<German>[ICON_BULLET]Lend-Lease: only to civilizations with Open Borders (teammates and your vassals need none)</German>
+		<Italian>[ICON_BULLET]Lend-Lease: only to civilizations with Open Borders (teammates and your vassals need none)</Italian>
+		<Spanish>[ICON_BULLET]Lend-Lease: only to civilizations with Open Borders (teammates and your vassals need none)</Spanish>
 		<Japanese>[ICON_BULLET]&#12524;&#12531;&#12489;&#12522;&#12540;&#12473;: &#30456;&#20114;&#36890;&#34892;&#26465;&#32004;&#12434;&#32080;&#12435;&#12384;&#25991;&#26126;&#12395;&#12384;&#12369;&#36865;&#12428;&#12427;&#65288;&#12481;&#12540;&#12512;&#12513;&#12452;&#12488;&#12392;&#33258;&#20998;&#12398;&#23646;&#22269;&#12395;&#12399;&#26465;&#32004;&#12394;&#12375;&#12391;&#36865;&#12428;&#12427;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
@@ -2875,11 +2875,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_VOTE_SOURCE_INTERVAL</Tag>
-		<English>[ICON_BULLET]%s1: %d2%% turns between votes while secretary general</English>
-		<French>[ICON_BULLET]%s1: %d2%% turns between votes while secretary general</French>
-		<German>[ICON_BULLET]%s1: %d2%% turns between votes while secretary general</German>
-		<Italian>[ICON_BULLET]%s1: %d2%% turns between votes while secretary general</Italian>
-		<Spanish>[ICON_BULLET]%s1: %d2%% turns between votes while secretary general</Spanish>
+		<English>[ICON_BULLET]%s1: %d2%% interval between votes while secretary general</English>
+		<French>[ICON_BULLET]%s1: %d2%% interval between votes while secretary general</French>
+		<German>[ICON_BULLET]%s1: %d2%% interval between votes while secretary general</German>
+		<Italian>[ICON_BULLET]%s1: %d2%% interval between votes while secretary general</Italian>
+		<Spanish>[ICON_BULLET]%s1: %d2%% interval between votes while secretary general</Spanish>
 		<Japanese>[ICON_BULLET]&#20107;&#21209;&#32207;&#38263;&#12398;&#12354;&#12356;&#12384;&#12289;%s1&#12398;&#27770;&#35696;&#12398;&#38291;&#38548; %d2%%</Japanese>
 	</TEXT>
 	<TEXT>
@@ -2947,11 +2947,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_RELOCATE_WATER</Tag>
-		<English>[ICON_BULLET]With %s1, a moving city can cross up to %d2 water tiles</English>
-		<French>[ICON_BULLET]With %s1, a moving city can cross up to %d2 water tiles</French>
-		<German>[ICON_BULLET]With %s1, a moving city can cross up to %d2 water tiles</German>
-		<Italian>[ICON_BULLET]With %s1, a moving city can cross up to %d2 water tiles</Italian>
-		<Spanish>[ICON_BULLET]With %s1, a moving city can cross up to %d2 water tiles</Spanish>
+		<English>[ICON_BULLET]With %s1, a moving city can cross up to %d2 water [NUM2:tile:tiles]</English>
+		<French>[ICON_BULLET]With %s1, a moving city can cross up to %d2 water [NUM2:tile:tiles]</French>
+		<German>[ICON_BULLET]With %s1, a moving city can cross up to %d2 water [NUM2:tile:tiles]</German>
+		<Italian>[ICON_BULLET]With %s1, a moving city can cross up to %d2 water [NUM2:tile:tiles]</Italian>
+		<Spanish>[ICON_BULLET]With %s1, a moving city can cross up to %d2 water [NUM2:tile:tiles]</Spanish>
 		<Japanese>[ICON_BULLET]%s1&#12364;&#12354;&#12428;&#12400;&#12289;&#37117;&#24066;&#12398;&#31227;&#21205;&#12364;&#27700;&#12479;&#12452;&#12523;%d2&#12388;&#12414;&#12391;&#36234;&#12360;&#12425;&#12428;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
