@@ -167,7 +167,8 @@ class CvPediaLeader:
 		i = 0
 		iSelected = 0
 		for iI in range(gc.getNumLeaderHeadInfos()):
-			if (rowListName[iI][1] != gc.getDefineINT("BARBARIAN_LEADER") and not gc.getLeaderHeadInfo(rowListName[iI][1]).isGraphicalOnly()):
+			# Leaders of no playable civilization (the HRE princes, the American mother country) are not listed, like in the main list (added by this mod)
+			if (rowListName[iI][1] != gc.getDefineINT("BARBARIAN_LEADER") and not gc.getLeaderHeadInfo(rowListName[iI][1]).isGraphicalOnly() and self.top.isLeaderOfPlayableCiv(rowListName[iI][1])):
 				if (not gc.getDefineINT("CIVILOPEDIA_SHOW_ACTIVE_CIVS_ONLY") or not gc.getGame().isFinalInitialized() or gc.getGame().isLeaderEverActive(rowListName[iI][1])):
 					if bRedraw:
 						screen.appendListBoxStringNoUpdate(self.top.LIST_ID, rowListName[iI][0], WidgetTypes.WIDGET_PEDIA_JUMP_TO_LEADER, rowListName[iI][1], -1, CvUtil.FONT_LEFT_JUSTIFY)
