@@ -48,6 +48,7 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
 - 要素の種類と違う名前（警告。`<TraitType>` に `UNIT_` など）
 - Mod のテキストキーの重複（警告）
 - 志向の `ConditionalFreeTraits` の輪（警告。条件が外れても志向が残る）
+- 最初の挨拶のない指導者（警告。2026-12-20）: `bPlayable` の文明の `Leaders`（`bLeaderAvailability` が 1）のうち、`AI_DIPLOCOMMENT_FIRST_CONTACT` の `Response` に `LeaderType`（または文明）がないもの。この型だけは全員に当てはまる `Response` がなく、抜けると AI は初対面で何も言わない。ゲームが読む `CIV4DiplomacyInfos.xml`（Mod になければ本体）を調べ、`TEST` を含む名前の指導者は除く。ほかの指導者別の型（会話拒否・和平拒否など）は共通の文があるので調べない
 - 同じ引数を 2 回使うテキスト
 - Python と XML の `Py...` の式の中の引用符で囲んだ名前（コメント行を除く）
 - ソースの形式（ASCII のみ・CRLF）
