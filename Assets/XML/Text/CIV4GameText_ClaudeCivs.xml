@@ -4026,6 +4026,87 @@
 		<Japanese>&#12424;&#12358;&#12371;&#12381;&#12289;[CT_NAME]&#27583;&#12290;&#25105;&#12399;[OUR_NAME]&#12289;[OUR_CIV_SHORT]&#12398;&#38936;&#20027;&#12391;&#12354;&#12427;&#12290;&#12371;&#12398;&#22320;&#12399;&#34880;&#12392;&#21091;&#12395;&#12424;&#12387;&#12390;&#21463;&#12369;&#32153;&#12356;&#12384;&#12418;&#12398;&#12290;&#21517;&#35465;&#12354;&#12427;&#35441;&#12391;&#12354;&#12428;&#12400;&#12289;&#21916;&#12435;&#12391;&#21451;&#35504;&#12434;&#35486;&#12429;&#12358;&#12290;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_INNOCENT_1</Tag>
+		<English>Peace be with you, [CT_NAME]. I am [OUR_NAME], servant of the servants of God. Come in humility, and Holy Mother Church will receive you as a son. Come in pride, and she has ways of correcting it.</English>
+		<French>Peace be with you, [CT_NAME]. I am [OUR_NAME], servant of the servants of God. Come in humility, and Holy Mother Church will receive you as a son. Come in pride, and she has ways of correcting it.</French>
+		<German>Peace be with you, [CT_NAME]. I am [OUR_NAME], servant of the servants of God. Come in humility, and Holy Mother Church will receive you as a son. Come in pride, and she has ways of correcting it.</German>
+		<Italian>Peace be with you, [CT_NAME]. I am [OUR_NAME], servant of the servants of God. Come in humility, and Holy Mother Church will receive you as a son. Come in pride, and she has ways of correcting it.</Italian>
+		<Spanish>Peace be with you, [CT_NAME]. I am [OUR_NAME], servant of the servants of God. Come in humility, and Holy Mother Church will receive you as a son. Come in pride, and she has ways of correcting it.</Spanish>
+		<Japanese>[CT_NAME]&#12424;&#12289;&#24179;&#23433;&#12354;&#12428;&#12290;&#20313;&#12399;&#31070;&#12398;&#12375;&#12418;&#12409;&#12425;&#12398;&#12375;&#12418;&#12409;&#12289;[OUR_NAME]&#12391;&#12354;&#12427;&#12290;&#35609;&#34394;&#12395;&#26469;&#12427;&#12394;&#12425;&#12400;&#12289;&#32854;&#12394;&#12427;&#27597;&#12394;&#12427;&#25945;&#20250;&#12399;&#12381;&#12394;&#12383;&#12434;&#23376;&#12392;&#12375;&#12390;&#36814;&#12360;&#12424;&#12358;&#12290;&#20658;&#24930;&#12395;&#26469;&#12427;&#12394;&#12425;&#12400;&#12289;&#25945;&#20250;&#12395;&#12399;&#12381;&#12428;&#12434;&#27491;&#12377;&#25163;&#31435;&#12390;&#12364;&#12354;&#12427;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_ATTILA_1</Tag>
+		<English>So you are [CT_NAME]. I am [OUR_NAME], king of the Huns. No grass grows where my horse has trod. Be my friend, and your fields will be spared.</English>
+		<French>So you are [CT_NAME]. I am [OUR_NAME], king of the Huns. No grass grows where my horse has trod. Be my friend, and your fields will be spared.</French>
+		<German>So you are [CT_NAME]. I am [OUR_NAME], king of the Huns. No grass grows where my horse has trod. Be my friend, and your fields will be spared.</German>
+		<Italian>So you are [CT_NAME]. I am [OUR_NAME], king of the Huns. No grass grows where my horse has trod. Be my friend, and your fields will be spared.</Italian>
+		<Spanish>So you are [CT_NAME]. I am [OUR_NAME], king of the Huns. No grass grows where my horse has trod. Be my friend, and your fields will be spared.</Spanish>
+		<Japanese>&#36020;&#27096;&#12364;[CT_NAME]&#12363;&#12290;&#20313;&#12399;&#12501;&#12531;&#12398;&#29579;&#12289;[OUR_NAME]&#12290;&#20313;&#12398;&#39340;&#12364;&#36367;&#12435;&#12384;&#22320;&#12395;&#12399;&#12289;&#33609;&#12418;&#29983;&#12360;&#12396;&#12290;&#20313;&#12398;&#21451;&#12392;&#12394;&#12427;&#12394;&#12425;&#12400;&#12289;&#36020;&#22269;&#12398;&#30033;&#12399;&#28961;&#20107;&#12391;&#28168;&#12416;&#12384;&#12429;&#12358;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_KAMEHAMEHA_1</Tag>
+		<English>Aloha, [CT_NAME]! I am [OUR_NAME], king of these islands. In my land the old, the women and the children may sleep safely by the roadside. May your people know the same peace.</English>
+		<French>Aloha, [CT_NAME]! I am [OUR_NAME], king of these islands. In my land the old, the women and the children may sleep safely by the roadside. May your people know the same peace.</French>
+		<German>Aloha, [CT_NAME]! I am [OUR_NAME], king of these islands. In my land the old, the women and the children may sleep safely by the roadside. May your people know the same peace.</German>
+		<Italian>Aloha, [CT_NAME]! I am [OUR_NAME], king of these islands. In my land the old, the women and the children may sleep safely by the roadside. May your people know the same peace.</Italian>
+		<Spanish>Aloha, [CT_NAME]! I am [OUR_NAME], king of these islands. In my land the old, the women and the children may sleep safely by the roadside. May your people know the same peace.</Spanish>
+		<Japanese>&#12450;&#12525;&#12495;&#12289;[CT_NAME]&#65281;&#12288;&#20313;&#12399;&#12371;&#12398;&#23798;&#12293;&#12398;&#29579;&#12289;[OUR_NAME]&#12391;&#12354;&#12427;&#12290;&#20313;&#12398;&#22269;&#12391;&#12399;&#12289;&#32769;&#20154;&#12418;&#22899;&#12418;&#23376;&#20379;&#12418;&#12289;&#36947;&#31471;&#12391;&#23433;&#24515;&#12375;&#12390;&#30496;&#12427;&#12371;&#12392;&#12364;&#12391;&#12365;&#12427;&#12290;&#36020;&#22269;&#12398;&#27665;&#12395;&#12418;&#12289;&#21516;&#12376;&#24179;&#23433;&#12364;&#12354;&#12425;&#12435;&#12371;&#12392;&#12434;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_GAISERIC_1</Tag>
+		<English>Welcome, [CT_NAME]. I am [OUR_NAME], king of the Vandals. Rome has learned what my ships can do. I would prefer that you did not have to.</English>
+		<French>Welcome, [CT_NAME]. I am [OUR_NAME], king of the Vandals. Rome has learned what my ships can do. I would prefer that you did not have to.</French>
+		<German>Welcome, [CT_NAME]. I am [OUR_NAME], king of the Vandals. Rome has learned what my ships can do. I would prefer that you did not have to.</German>
+		<Italian>Welcome, [CT_NAME]. I am [OUR_NAME], king of the Vandals. Rome has learned what my ships can do. I would prefer that you did not have to.</Italian>
+		<Spanish>Welcome, [CT_NAME]. I am [OUR_NAME], king of the Vandals. Rome has learned what my ships can do. I would prefer that you did not have to.</Spanish>
+		<Japanese>&#12424;&#12358;&#12371;&#12381;&#12289;[CT_NAME]&#12290;&#20313;&#12399;&#12532;&#12449;&#12531;&#12480;&#12523;&#29579;[OUR_NAME]&#12290;&#12525;&#12540;&#12510;&#12399;&#20313;&#12398;&#33337;&#22243;&#12398;&#21147;&#12434;&#24605;&#12356;&#30693;&#12387;&#12383;&#12290;&#36020;&#20844;&#12395;&#12399;&#12289;&#12381;&#12428;&#12434;&#30693;&#12425;&#12378;&#12395;&#28168;&#12435;&#12391;&#12411;&#12375;&#12356;&#12418;&#12398;&#12384;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_HIDEYOSHI_1</Tag>
+		<English>Welcome, [CT_NAME]! I was born a foot soldier's son, and now all Japan answers to me. Be my friend, and who knows how high you may rise. Come, have some tea!</English>
+		<French>Welcome, [CT_NAME]! I was born a foot soldier's son, and now all Japan answers to me. Be my friend, and who knows how high you may rise. Come, have some tea!</French>
+		<German>Welcome, [CT_NAME]! I was born a foot soldier's son, and now all Japan answers to me. Be my friend, and who knows how high you may rise. Come, have some tea!</German>
+		<Italian>Welcome, [CT_NAME]! I was born a foot soldier's son, and now all Japan answers to me. Be my friend, and who knows how high you may rise. Come, have some tea!</Italian>
+		<Spanish>Welcome, [CT_NAME]! I was born a foot soldier's son, and now all Japan answers to me. Be my friend, and who knows how high you may rise. Come, have some tea!</Spanish>
+		<Japanese>&#12424;&#12367;&#26469;&#12383;&#12289;[CT_NAME]&#65281;&#12288;&#20313;&#12399;&#36275;&#36605;&#12398;&#23376;&#12395;&#29983;&#12414;&#12428;&#12289;&#20170;&#12391;&#12399;&#22825;&#19979;&#12434;&#24467;&#12360;&#12427;&#36523;&#12384;&#12290;&#20313;&#12398;&#21451;&#12392;&#12394;&#12428;&#12400;&#12289;&#36020;&#20844;&#12418;&#12393;&#12371;&#12414;&#12391;&#20986;&#19990;&#12377;&#12427;&#12363;&#20998;&#12363;&#12425;&#12396;&#12382;&#12290;&#12373;&#12354;&#12289;&#33590;&#12391;&#12418;&#39154;&#12435;&#12391;&#12356;&#12367;&#12364;&#12424;&#12356;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_PACHACUTI_1</Tag>
+		<English>Greetings, [CT_NAME]. I am [OUR_NAME], he who turns the world around, lord of the four parts. I send gifts before I send armies. Let us see how you answer them.</English>
+		<French>Greetings, [CT_NAME]. I am [OUR_NAME], he who turns the world around, lord of the four parts. I send gifts before I send armies. Let us see how you answer them.</French>
+		<German>Greetings, [CT_NAME]. I am [OUR_NAME], he who turns the world around, lord of the four parts. I send gifts before I send armies. Let us see how you answer them.</German>
+		<Italian>Greetings, [CT_NAME]. I am [OUR_NAME], he who turns the world around, lord of the four parts. I send gifts before I send armies. Let us see how you answer them.</Italian>
+		<Spanish>Greetings, [CT_NAME]. I am [OUR_NAME], he who turns the world around, lord of the four parts. I send gifts before I send armies. Let us see how you answer them.</Spanish>
+		<Japanese>[CT_NAME]&#12424;&#12289;&#12424;&#12367;&#26469;&#12383;&#12290;&#20313;&#12399;&#19990;&#30028;&#12434;&#12402;&#12387;&#12367;&#12426;&#36820;&#12377;&#32773;&#12289;&#22235;&#12388;&#12398;&#22320;&#26041;&#12398;&#20027;[OUR_NAME]&#12391;&#12354;&#12427;&#12290;&#20313;&#12399;&#36557;&#21218;&#12434;&#36865;&#12427;&#21069;&#12395;&#12289;&#36104;&#12426;&#29289;&#12434;&#36865;&#12427;&#12290;&#36020;&#20844;&#12364;&#12393;&#12358;&#24540;&#12360;&#12427;&#12363;&#12289;&#35211;&#12379;&#12390;&#12418;&#12425;&#12362;&#12358;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_KENNEDY_1</Tag>
+		<English>Welcome, [CT_NAME]! A new frontier lies before us, and I would rather cross it with a friend. Ask not only what [OUR_CIV_SHORT] can do for you, but what we can do together.</English>
+		<French>Welcome, [CT_NAME]! A new frontier lies before us, and I would rather cross it with a friend. Ask not only what [OUR_CIV_SHORT] can do for you, but what we can do together.</French>
+		<German>Welcome, [CT_NAME]! A new frontier lies before us, and I would rather cross it with a friend. Ask not only what [OUR_CIV_SHORT] can do for you, but what we can do together.</German>
+		<Italian>Welcome, [CT_NAME]! A new frontier lies before us, and I would rather cross it with a friend. Ask not only what [OUR_CIV_SHORT] can do for you, but what we can do together.</Italian>
+		<Spanish>Welcome, [CT_NAME]! A new frontier lies before us, and I would rather cross it with a friend. Ask not only what [OUR_CIV_SHORT] can do for you, but what we can do together.</Spanish>
+		<Japanese>&#12424;&#12358;&#12371;&#12381;&#12289;[CT_NAME]&#65281;&#12288;&#31169;&#12383;&#12385;&#12398;&#21069;&#12395;&#12399;&#26032;&#12375;&#12356;&#12501;&#12525;&#12531;&#12486;&#12451;&#12450;&#12364;&#24195;&#12364;&#12387;&#12390;&#12356;&#12427;&#12290;&#21451;&#12392;&#12392;&#12418;&#12395;&#36234;&#12360;&#12390;&#12356;&#12365;&#12383;&#12356;&#12418;&#12398;&#12384;&#12290;[OUR_CIV_SHORT]&#12364;&#12354;&#12394;&#12383;&#12398;&#12383;&#12417;&#12395;&#20309;&#12434;&#12375;&#12390;&#12367;&#12428;&#12427;&#12363;&#12384;&#12369;&#12391;&#12394;&#12367;&#12289;&#12392;&#12418;&#12395;&#20309;&#12364;&#12391;&#12365;&#12427;&#12363;&#12434;&#32771;&#12360;&#12424;&#12358;&#12391;&#12399;&#12394;&#12356;&#12363;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_FREDERICK_II_1</Tag>
+		<English>Greetings, [CT_NAME]. I am [OUR_NAME], whom they call the wonder of the world. I have studied everything from the falcon to the stars, and I would gladly hear what you know. Are you a scholar, or merely a king?</English>
+		<French>Greetings, [CT_NAME]. I am [OUR_NAME], whom they call the wonder of the world. I have studied everything from the falcon to the stars, and I would gladly hear what you know. Are you a scholar, or merely a king?</French>
+		<German>Greetings, [CT_NAME]. I am [OUR_NAME], whom they call the wonder of the world. I have studied everything from the falcon to the stars, and I would gladly hear what you know. Are you a scholar, or merely a king?</German>
+		<Italian>Greetings, [CT_NAME]. I am [OUR_NAME], whom they call the wonder of the world. I have studied everything from the falcon to the stars, and I would gladly hear what you know. Are you a scholar, or merely a king?</Italian>
+		<Spanish>Greetings, [CT_NAME]. I am [OUR_NAME], whom they call the wonder of the world. I have studied everything from the falcon to the stars, and I would gladly hear what you know. Are you a scholar, or merely a king?</Spanish>
+		<Japanese>[CT_NAME]&#12424;&#12289;&#12424;&#12367;&#26469;&#12383;&#12290;&#20313;&#12399;&#12300;&#19990;&#30028;&#12398;&#39514;&#30064;&#12301;&#12392;&#21628;&#12400;&#12428;&#12427;[OUR_NAME]&#12391;&#12354;&#12427;&#12290;&#40441;&#12363;&#12425;&#26143;&#12414;&#12391;&#12289;&#12354;&#12425;&#12422;&#12427;&#12371;&#12392;&#12434;&#23398;&#12435;&#12391;&#12365;&#12383;&#12290;&#36020;&#20844;&#12398;&#30693;&#35672;&#12418;&#32862;&#12363;&#12379;&#12390;&#12418;&#12425;&#12356;&#12383;&#12356;&#12290;&#23398;&#32773;&#12394;&#12398;&#12363;&#12289;&#12381;&#12428;&#12392;&#12418;&#21336;&#12394;&#12427;&#29579;&#12394;&#12398;&#12363;&#65311;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_HARUN_1</Tag>
+		<English>Peace be upon you, [CT_NAME], and welcome to my court! I am [OUR_NAME], commander of the faithful. Sit and eat, and let me tell you a story, for the night is long.</English>
+		<French>Peace be upon you, [CT_NAME], and welcome to my court! I am [OUR_NAME], commander of the faithful. Sit and eat, and let me tell you a story, for the night is long.</French>
+		<German>Peace be upon you, [CT_NAME], and welcome to my court! I am [OUR_NAME], commander of the faithful. Sit and eat, and let me tell you a story, for the night is long.</German>
+		<Italian>Peace be upon you, [CT_NAME], and welcome to my court! I am [OUR_NAME], commander of the faithful. Sit and eat, and let me tell you a story, for the night is long.</Italian>
+		<Spanish>Peace be upon you, [CT_NAME], and welcome to my court! I am [OUR_NAME], commander of the faithful. Sit and eat, and let me tell you a story, for the night is long.</Spanish>
+		<Japanese>[CT_NAME]&#12424;&#12289;&#12381;&#12394;&#12383;&#12395;&#24179;&#23433;&#12354;&#12428;&#12290;&#20313;&#12399;&#20449;&#24466;&#12398;&#38263;[OUR_NAME]&#12391;&#12354;&#12427;&#12290;&#12373;&#12354;&#12289;&#24231;&#12387;&#12390;&#39135;&#12409;&#12427;&#12364;&#12424;&#12356;&#12290;&#22812;&#12399;&#38263;&#12356;&#12289;&#12402;&#12392;&#12388;&#29289;&#35486;&#12434;&#12375;&#12390;&#12420;&#12429;&#12358;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CIV_VATICAN_DESC</Tag>
 		<English>Vatican City</English>
 		<French>Vatican City</French>
