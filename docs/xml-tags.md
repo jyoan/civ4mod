@@ -10,8 +10,8 @@
 | `docs/tags/trait-religion.md` | 志向: 宗教の数による効果、宣教師、宗教の伝播（`PyOnOtherReligionFounded` も）、文化による不満 |
 | `docs/tags/trait-cities.md` | 志向: 都市・都市圏・都市の数・文化圏・新しい都市・都市の移動が水を越える `RelocateWaterRanges`・文化による反乱・都市圏の地形による建物の生産・世界遺産の完成時・国家遺産の数・都市の条件ごとの効果 `CityEffects`（首都・海沿い・淡水・川沿い・他国の旧首都・丘陵・海外・占領した都市・国教のある都市・人口） |
 | `docs/tags/trait-rules.md` | 志向: 社会制度・技術・前提技術なしの研究 `IgnoreTechPrereqs`・陳腐化・固有ユニット・緊急生産・ランダムイベント・施設の固定、技術の能力 `Abilities`（取引の許可・橋・灌漑・水上の作業・追加の移動力など）、社会制度の規則 `CivicRules`（外国交易路なし・企業なし・国教など）、建物の効果 `BuildingEffects`（無政府期間・空輸・核・海タイルの産出・宇宙船の部品の生産など）、宇宙船の打ち上げ `Spaceship`（到着までのターン数・成功率）、ペディアから隠す `bGraphicalOnly` |
-| `docs/tags/trait-diplomacy.md` | 志向: 外交（属国 `bHumanCanBeVassal`・`FoundingVassal`、情報の公開 `bReveal...`、接触前の諜報の蓄積 `bStockEspionageBeforeContact`、取引 `Deals`、レンドリース `LendLease`（相互通行条約・軍事ユニットだけの条件も）、宣戦した側の記録と非難 `iDenounceAttitudeChange`、解放の見返り `Liberation`、破門の条件 `Excommunication`、決議の機関 `VoteSources`（常に事務総長・追加の票・決議の間隔）、破門の決議 `VoteInfo/Excommunication`、十字軍の決議 `VoteInfo/Crusade`・`VoteInfo/PrereqOrTraits`、宗主国と独立戦争 `FoundingOverlord`・`iTributeDemandTurns`） |
-| `docs/tags/trait-hooks.md` | 志向: Python フック（`Py...`）と `CvHookUtils.py` の共通関数（暦の偉人・優先地域）、`ConditionalFreeTraits`、`bLongCountCalendar`、ユニット・戦闘・都市・外交のフック（`PyOnUnitBuilt`・`PyOnCombatWon`・`PyOnCityGrowth`・`PyOnAnarchyStart` など 22 個） |
+| `docs/tags/trait-diplomacy.md` | 志向: 外交（属国 `bHumanCanBeVassal`・`FoundingVassal`、情報の公開 `bReveal...`、接触前の諜報の蓄積 `bStockEspionageBeforeContact`、取引 `Deals`、レンドリース `LendLease`（相互通行条約・軍事ユニットだけの条件も）、宣戦した側の記録と非難 `iDenounceAttitudeChange`、解放の見返り `Liberation`、破門の条件 `Excommunication`、決議の機関 `VoteSources`（常に事務総長・追加の票・決議の間隔）、破門の決議 `VoteInfo/Excommunication`、十字軍の決議 `VoteInfo/Crusade`（参加国と異教徒の志向 `CrusaderTraits`・`TargetTraits`、改宗で終わる `bEndOnConversion`）・`VoteInfo/PrereqOrTraits`、宗主国と独立戦争 `FoundingOverlord`・`iTributeDemandTurns`） |
+| `docs/tags/trait-hooks.md` | 志向: Python フック（`Py...`）と `CvHookUtils.py` の共通関数（暦の偉人・優先地域）、`ConditionalFreeTraits`、`bLongCountCalendar`、ユニット・戦闘・都市・外交のフック（`PyOnUnitBuilt`・`PyOnCombatWon`・`PyOnCityGrowth`・`PyOnAnarchyStart` など 22 個）、Python から仕組みを動かす関数（`excommunicate`・`joinPlayer`・`setLabyrinthWall`・`startCrusade`・`setExtraWrap` など 21 個） |
 | `docs/tags/espionage.md` | 諜報任務: 志向による使用の制限（`PrereqOrTraits`・`DisableTraits`）、この Mod で足した任務（要人の殺害・誘拐、任意の社会制度を押し付ける体制転覆 `bSwitchAnyCivic`、任意の宗教か国教なしを押し付ける国教転覆 `bSwitchAnyReligion`・`bSwitchNoReligion`） |
 | `docs/tags/promotion.md` | 昇進（戦闘の結果・移動・そのほか、沈んだ船の積み荷の漂着 `Shipwreck`） |
 | `docs/tags/promotion-combat.md` | 昇進: 戦闘力（相手・場所・状態による %。かつての宗主国の記録も） |
@@ -90,7 +90,7 @@
 - 都市系の効果は、志向の `CityEffects/CityEffect` に「条件 `CityCondition` + 効果のタグ」で書く（`docs/tags/trait-cities.md`）。条件は `bCapital`・`bCoastal`・`bFreshWater`・`bRiver`・`bFormerCapital`・`bHills`・`bOverseas`・`bConquered`・`bStateReligion`・`iMinPopulation`（書いたものをすべて満たす都市。なしは全都市）。効果は `iHappiness`・`iHealth`・`iFreeSpecialist`・`iTradeRoutes`・`YieldChanges`・`CommerceChanges`・`PopulationYieldPercents`・`PopulationCommercePercents`・`YieldModifiers`・`CommerceModifiers`・`TerrainYieldPercents`・`BuildingProductionModifiers`・`NearbyCityCommerce`。
 - 都市の条件を持つ新しいタグは、`bCoastalOnly` のような専用の真偽を作らず `CityCondition` を使う（読み込みは `CityCondition::read`、判定は `CvCity::isCityConditionMet`、説明文は `getCityConditionText`）。`CityFoundedUnits` がその例。
 - `CityEffect` の中の効果のタグは BtS の名前（`YieldModifiers`・`CommerceModifiers` など）を使う。「社会制度・建物と同じ名前のタグはノードに入れない」規則の例外で、`CityEffect` の中だけ。
-- 首都や沿岸に固定だった v1.0 のタグは v2 では読めるが非推奨（xml.log に 1 行）で、次の版で削除する:
+- 首都や沿岸に固定だった v1.0 のタグは、v2 では非推奨として読み替え、v3 で削除した（2026-12-17。書き換え先）:
   - `CapitalYieldModifiers` → `CityEffect` の `CityCondition/bCapital` + `YieldModifiers`
   - `CapitalCommerceModifiers` → `CityCondition/bCapital` + `CommerceModifiers`
   - `CapitalTerrainYieldPercents` → `CityCondition/bCapital` + `TerrainYieldPercents`
@@ -98,7 +98,7 @@
   - `NearbyCityCommerce/bDoubleInCapital` → `CityCondition/bCapital` + 同じ `NearbyCityCommerce` の項目をもう 1 つ
   - `CityFoundedUnits/CityFoundedUnit/bCoastalOnly` → 同じ `CityFoundedUnit` の `CityCondition/bCoastal`
 - `iCapitalBuildingProductionModifier`（首都にある建物の生産）は都市の条件ではないので、そのまま残す。
-- 都市の条件ではないが、同じ扱いの v1.0 のタグ（v2 では読めるが非推奨、次の版で削除）:
+- 都市の条件ではないが、同じ扱いの v1.0 のタグ（v3 で削除）:
   - 志向の `ForbiddenCivics` → 社会制度の `DisableTraits`（禁止される社会制度の側に志向を書く。`docs/tags/civic.md`）
 
 ## 昇進・建物・ユニットのノードと旧名（2026-11-29）

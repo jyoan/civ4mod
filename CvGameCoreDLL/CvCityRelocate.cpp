@@ -1,4 +1,4 @@
-// CvCityRelocate.cpp (added by this mod)
+// CvCityRelocate.cpp (added by Trait Workshop)
 //
 // RelocateDirection of the projects: the city that completes the project moves one plot that way, or, with
 // RelocateWaterRanges of the traits, across water to the first land that way. The same CvCity
@@ -258,7 +258,7 @@ static void changeCityPlotRadiusCounts(const CvCity* pCity, int iChange)
 	}
 }
 
-// MapWrap of the traits (added by this mod): before an edge of the map that the city plots reach is connected or
+// MapWrap of the traits (added by Trait Workshop): before an edge of the map that the city plots reach is connected or
 // disconnected (CvMap::setWrap), the citizens leave their plots and the city plots are no longer counted, as before a
 // move (relocate). The plots across the edge are other plots after the change
 void CvCity::beginMapWrapChange()
@@ -515,7 +515,7 @@ bool CvCity::relocate(DirectionTypes eDirection)
 	updateFeatureHealth();
 	updateFeatureHappiness();
 	updatePowerHealth();
-	updateDynamicBuildingYields();	// YieldChanges of the traits (added by this mod)
+	updateDynamicBuildingYields();	// YieldChanges of the traits (added by Trait Workshop)
 	updateCityEffects();	// CityCondition of the traits: the conditions about the plot
 	updateEspionageVisibility(true);
 	if (bNewArea)
@@ -524,7 +524,7 @@ bool CvCity::relocate(DirectionTypes eDirection)
 	}
 
 	GET_PLAYER(getOwnerINLINE()).updateMaintenance();
-	GET_PLAYER(getOwnerINLINE()).updateNearbyCityCommerce();	// NearbyCityCommerce of the traits (added by this mod)
+	GET_PLAYER(getOwnerINLINE()).updateNearbyCityCommerce();	// NearbyCityCommerce of the traits (added by Trait Workshop)
 	GC.getGameINLINE().updateTradeRoutes();
 
 	AI_updateBestBuild();

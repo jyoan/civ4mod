@@ -473,26 +473,26 @@ public:
 	int getConditionalTraitCount(int /*TraitTypes*/ eTrait);
 	int getTraitTurns(int /*TraitTypes*/ eTrait);
 	void setTraitTurns(int /*TraitTypes*/ eTrait, int iTurns);
-	int getTraitCounter(int /*TraitTypes*/ eTrait);	// added by this mod
-	void setTraitCounter(int /*TraitTypes*/ eTrait, int iValue);	// added by this mod
-	void changeTraitCounter(int /*TraitTypes*/ eTrait, int iChange);	// added by this mod
-	bool isRandomBasicTrait(int /*TraitTypes*/ eTrait);	// added by this mod
-	int getRandomBasicTraitTurn();	// added by this mod
-	bool isFriendlyTraitGainedFrom(int /*PlayerTypes*/ ePlayer);	// added by this mod
-	bool isEspionageMissionAllowed(int /*EspionageMissionTypes*/ eMission);	// added by this mod
-	int getGreatPersonUnit(int /*SpecialistTypes*/ eSpecialist);	// added by this mod
-	int getNumCivicSlots(int /*CivicOptionTypes*/ eCivicOption);	// added by this mod (civic slots)
-	int getExploredPlotCount(int /*ExplorePlotTypes*/ eExplorePlot);	// added by this mod (ExplorationRewards)
-	int getStockedEspionage();	// added by this mod (bStockEspionageBeforeContact of the traits)
-	int getCivicSlot(int /*CivicOptionTypes*/ eCivicOption, int iSlot);	// added by this mod (civic slots)
-	int getMaxCivicSlots();	// added by this mod (civic slots)
-	int getAIHandicapType();	// added by this mod (FoundingVassal)
-	bool isFoundingVassal();	// added by this mod (FoundingVassal)
-	int getFoundingOverlord();	// added by this mod (FoundingOverlord)
-	int getIndependenceState();	// added by this mod (FoundingOverlord)
-	bool canDeclareIndependenceWar();	// added by this mod (FoundingOverlord)
-	int getTributeDemandTurns();	// added by this mod (iTributeDemandTurns)
-	bool isTributeDemandWaiting();	// added by this mod (iTributeDemandTurns)
+	int getTraitCounter(int /*TraitTypes*/ eTrait);	// added by Trait Workshop
+	void setTraitCounter(int /*TraitTypes*/ eTrait, int iValue);	// added by Trait Workshop
+	void changeTraitCounter(int /*TraitTypes*/ eTrait, int iChange);	// added by Trait Workshop
+	bool isRandomBasicTrait(int /*TraitTypes*/ eTrait);	// added by Trait Workshop
+	int getRandomBasicTraitTurn();	// added by Trait Workshop
+	bool isFriendlyTraitGainedFrom(int /*PlayerTypes*/ ePlayer);	// added by Trait Workshop
+	bool isEspionageMissionAllowed(int /*EspionageMissionTypes*/ eMission);	// added by Trait Workshop
+	int getGreatPersonUnit(int /*SpecialistTypes*/ eSpecialist);	// added by Trait Workshop
+	int getNumCivicSlots(int /*CivicOptionTypes*/ eCivicOption);	// added by Trait Workshop (civic slots)
+	int getExploredPlotCount(int /*ExplorePlotTypes*/ eExplorePlot);	// added by Trait Workshop (ExplorationRewards)
+	int getStockedEspionage();	// added by Trait Workshop (bStockEspionageBeforeContact of the traits)
+	int getCivicSlot(int /*CivicOptionTypes*/ eCivicOption, int iSlot);	// added by Trait Workshop (civic slots)
+	int getMaxCivicSlots();	// added by Trait Workshop (civic slots)
+	int getAIHandicapType();	// added by Trait Workshop (FoundingVassal)
+	bool isFoundingVassal();	// added by Trait Workshop (FoundingVassal)
+	int getFoundingOverlord();	// added by Trait Workshop (FoundingOverlord)
+	int getIndependenceState();	// added by Trait Workshop (FoundingOverlord)
+	bool canDeclareIndependenceWar();	// added by Trait Workshop (FoundingOverlord)
+	int getTributeDemandTurns();	// added by Trait Workshop (iTributeDemandTurns)
+	bool isTributeDemandWaiting();	// added by Trait Workshop (iTributeDemandTurns)
 	int getBuildingClassExtraCommerce(int /*BuildingClassTypes*/ eBuildingClass, int /*CommerceTypes*/ eCommerce);
 	void updateConditionalTraits();
 	int getNumUnitsKilled();
@@ -511,124 +511,136 @@ public:
 	int getConquestBuildingSurviveModifier();
 	bool isNoConquestPopulationLoss();
 	bool isNoAutoRaze();
-	int getNewWorldCityPopulation();	// added by this mod
-	int getOverseasCityPopulation();	// added by this mod
-	int getOverseasMaintenanceModifier();	// added by this mod
-	int getDistantTradeRouteModifier();	// added by this mod
-	int getEnemyAttritionInBorders();	// added by this mod
-	int getEnemyAttritionLimit();	// added by this mod
-	int getAnarchyGoldenAgePercent();	// added by this mod
-	int getTechCostModifier();	// added by this mod
-	int getAttitudeChange();	// added by this mod
-	int getDenounceAttitudeChange();	// added by this mod
-	int getLiberationAttitude(int /*PlayerTypes*/ ePlayer);	// added by this mod
-	int getExcommunicationAttitude();	// added by this mod
-	bool canExcommunicate(int /*PlayerTypes*/ eTarget);	// added by this mod
-	int getExcommunicationJudgeAttitude(int /*PlayerTypes*/ eTarget);	// added by this mod
-	int getExcommunicationReligion();	// added by this mod
-	bool isAlwaysSecretaryGeneral(int /*VoteSourceTypes*/ eVoteSource);	// added by this mod
-	int getVoteSourceExtraVotesPercent(int /*VoteSourceTypes*/ eVoteSource);	// added by this mod
-	int getVoteSourceIntervalPercent(int /*VoteSourceTypes*/ eVoteSource);	// added by this mod
-	int getExcommunicationUnhappiness();	// added by this mod
-	int getExcommunicatedAttitude(int /*PlayerTypes*/ eFromPlayer);	// added by this mod
-	bool isExcommunicated(int /*VoteSourceTypes*/ eVoteSource);	// added by this mod
-	bool isExcommunicationTradeBanned(int /*PlayerTypes*/ eOther);	// added by this mod
-	int getExcommunicationTurnsLeft();	// added by this mod
-	int getCrusadeVote();	// added by this mod
-	int getCrusadeTurns();	// added by this mod
-	int getCrusadeCooldown();	// added by this mod
-	bool isCrusader(int /*PlayerTypes*/ ePlayer);	// added by this mod
-	int getCrusadeAttitude(int /*PlayerTypes*/ eFromPlayer);	// added by this mod
-	int getMaxPlayerBuildingClassInstances(int /*BuildingClassTypes*/ eBuildingClass);	// added by this mod
-	int getRouteMovementModifierInBorders();	// added by this mod
-	int getHappinessPerReligion();	// added by this mod
-	int getCommercePerReligion(int /*CommerceTypes*/ eCommerce);	// added by this mod
-	int getAttitudeCombatCount(int /*AttitudeTypes*/ eAttitude);	// added by this mod
-	bool isNoForcedCivics();	// added by this mod
-	bool isForcedCivicOption(int /*CivicOptionTypes*/ eCivicOption);	// added by this mod
-	bool isLockedImprovement(int /*ImprovementTypes*/ eImprovement);	// added by this mod
-	bool isCorporationTraitAllowed(int /*CorporationTypes*/ eCorporation);	// added by this mod
-	int getTraitRiverEdgeYieldPercent(int /*YieldTypes*/ eYield);	// added by this mod
-	int getTraitWorldWonderCommerce(int /*CommerceTypes*/ eCommerce);	// added by this mod
-	int getTraitGlobalWorldWonderCommerce(int /*CommerceTypes*/ eCommerce);	// added by this mod
-	bool hasStartBias();	// added by this mod
-	int getStartBiasValue(CyPlot* pPlot, int iFoundValue);	// added by this mod
-	bool isConquestStateReligion();	// added by this mod
-	bool isConquestReligionBuilding(int /*SpecialBuildingTypes*/ eSpecialBuilding);	// added by this mod
-	bool isNoTechCivic(int /*CivicTypes*/ eCivic);	// added by this mod
-	bool isNoAnarchyCivic(int /*CivicTypes*/ eCivic);	// added by this mod
-	int getMaxNationalWondersPerCity();	// added by this mod
-	bool isOneCityChallenge();	// added by this mod
-	int getBonusStackLimit();	// added by this mod
-	bool isHumanCanBeVassal();	// added by this mod
-	bool isConquestLearnUniqueUnits();	// added by this mod
-	bool isConquestLearnUniqueBuildings();	// added by this mod
-	int getLearnedUnit(int iUnitClass);	// added by this mod
-	int getLearnedBuilding(int iBuildingClass);	// added by this mod
-	int getTraitStateReligionHealth();	// added by this mod
-	int getGreatPeopleClassRateModifier(int iUnitClass);	// added by this mod
-	int getEnemyMoveCostInBorders();	// added by this mod
-	int getWarWearinessAngerPercentAgainst(int ePlayer);	// added by this mod
-	bool isCityConqueredBy(int ePlayer);	// added by this mod
-	int getSpecialBuildingProductionModifier(int eSpecialBuilding);	// added by this mod
-	int getKnownTechCostModifier();	// added by this mod
-	int getKnownTechCostLimit();	// added by this mod
-	int getKnownTechCostUnknownModifier();	// added by this mod
-	int getIgnoreTechPrereqEras();	// added by this mod
-	bool canIgnoreTechPrereqs(int /*TechTypes*/ eTech);	// added by this mod
-	bool isTechPrereqsKnown(int /*TechTypes*/ eTech, bool bTrade);	// added by this mod
-	bool makeLabyrinth(int iOpenPercent, int iGateEdges);	// added by this mod
-	bool hasLabyrinth();	// added by this mod
-	bool isConquestHeal();	// added by this mod
-	bool isStackCityDefense();	// added by this mod
-	bool isRevealWonderProduction();	// added by this mod
-	bool isRevealWarPlans();	// added by this mod
-	bool isRevealHiddenAttitude();	// added by this mod
-	bool isLongCountCalendar();	// added by this mod
-	bool isImprovementUpgradeUnworked();	// added by this mod
-	bool isUnsettleGreatPeople();	// added by this mod
-	int getGreatPeopleHurryGold();	// added by this mod
-	int getGreatPeopleHurryUnit();	// added by this mod
-	bool canUnsettleSpecialist(int /*SpecialistTypes*/ eSpecialist);	// added by this mod
-	bool isIgnoreEvents();	// added by this mod
-	bool isAvoidBadEvents();	// added by this mod
-	int getEventChanceChange();	// added by this mod
-	bool isNoFirstEventDelay();	// added by this mod
-	int getEventChancePercent();	// added by this mod
-	bool isBuyCities();	// added by this mod
-	int getDealCityValueModifier();	// added by this mod
-	int getDealGoldLimitModifier();	// added by this mod
-	int getDealGoldValueModifier();	// added by this mod
-	bool isLendLease();	// added by this mod
-	int getLendLeaseResearchPercent();	// added by this mod
-	int getLendLeaseGoldPercent();	// added by this mod
-	int getLendLeaseAttitudeChange();	// added by this mod
-	int getLendLeaseAttitudeLimit();	// added by this mod
-	bool isLendLeaseOpenBordersOnly();	// added by this mod
-	bool isLendLeaseMilitaryOnly();	// added by this mod
-	bool canLendLeaseTo(int /*PlayerTypes*/ eTarget);	// added by this mod
-	void ignoreEvent(int iEventTriggeredId);	// added by this mod
-	bool isNoCultureFlip();	// added by this mod
-	bool isNoRevoltAndNoCultureFlip();	// added by this mod
-	bool isInstantCultureFlip();	// added by this mod
-	int getCultureRevoltChance();	// added by this mod
-	int getMaxExperienceAfterUpgrade();	// added by this mod
-	int getExpOutsideBordersChange();	// added by this mod
-	int getWeLoveTheKingChance();	// added by this mod
-	int getTraitSpecialistSlotChange(int /*SpecialistTypes*/ eSpecialist);	// added by this mod
-	bool isTraitRevealBonus(int /*BonusTypes*/ eBonus);	// added by this mod
-	bool isNoTechProcess(int /*ProcessTypes*/ eProcess);	// added by this mod
-	bool isNoConscriptExperiencePenalty();	// added by this mod
-	int getTraitYieldChange(int /*YieldTypes*/ eYield);	// added by this mod
-	int getTraitCommerceHappiness(int /*CommerceTypes*/ eCommerce);	// added by this mod
-	int getTraitCommerceHealth(int /*CommerceTypes*/ eCommerce);	// added by this mod
-	bool isTraitHurry(int /*HurryTypes*/ eHurry, int /*UnitTypes*/ eUnit, int /*BuildingTypes*/ eBuilding);	// added by this mod
-	int getTraitHurryCostModifier(int /*HurryTypes*/ eHurry, int /*UnitTypes*/ eUnit, int /*BuildingTypes*/ eBuilding);	// added by this mod
-	int getTraitHurryExperience(int /*HurryTypes*/ eHurry, int /*UnitTypes*/ eUnit);	// added by this mod
-	int getHealthPerReligion();	// added by this mod
-	int getYieldPerReligion(int /*YieldTypes*/ eYield);	// added by this mod
-	int getTraitWorldWonderYield(int /*YieldTypes*/ eYield);	// added by this mod
-	int getTraitGlobalWorldWonderYield(int /*YieldTypes*/ eYield);	// added by this mod
+	int getNewWorldCityPopulation();	// added by Trait Workshop
+	int getOverseasCityPopulation();	// added by Trait Workshop
+	int getOverseasMaintenanceModifier();	// added by Trait Workshop
+	int getDistantTradeRouteModifier();	// added by Trait Workshop
+	int getEnemyAttritionInBorders();	// added by Trait Workshop
+	int getEnemyAttritionLimit();	// added by Trait Workshop
+	int getAnarchyGoldenAgePercent();	// added by Trait Workshop
+	int getTechCostModifier();	// added by Trait Workshop
+	int getAttitudeChange();	// added by Trait Workshop
+	int getDenounceAttitudeChange();	// added by Trait Workshop
+	int getLiberationAttitude(int /*PlayerTypes*/ ePlayer);	// added by Trait Workshop
+	int getExcommunicationAttitude();	// added by Trait Workshop
+	bool canExcommunicate(int /*PlayerTypes*/ eTarget);	// added by Trait Workshop
+	int getExcommunicationJudgeAttitude(int /*PlayerTypes*/ eTarget);	// added by Trait Workshop
+	int getExcommunicationReligion();	// added by Trait Workshop
+	bool isAlwaysSecretaryGeneral(int /*VoteSourceTypes*/ eVoteSource);	// added by Trait Workshop
+	int getVoteSourceExtraVotesPercent(int /*VoteSourceTypes*/ eVoteSource);	// added by Trait Workshop
+	int getVoteSourceIntervalPercent(int /*VoteSourceTypes*/ eVoteSource);	// added by Trait Workshop
+	int getExcommunicationUnhappiness();	// added by Trait Workshop
+	int getExcommunicatedAttitude(int /*PlayerTypes*/ eFromPlayer);	// added by Trait Workshop
+	bool isExcommunicated(int /*VoteSourceTypes*/ eVoteSource);	// added by Trait Workshop
+	bool isExcommunicationTradeBanned(int /*PlayerTypes*/ eOther);	// added by Trait Workshop
+	int getExcommunicationTurnsLeft();	// added by Trait Workshop
+	int getCrusadeVote();	// added by Trait Workshop
+	int getCrusadeTurns();	// added by Trait Workshop
+	int getCrusadeCooldown();	// added by Trait Workshop
+	bool isCrusader(int /*PlayerTypes*/ ePlayer);	// added by Trait Workshop
+	int getCrusadeAttitude(int /*PlayerTypes*/ eFromPlayer);	// added by Trait Workshop
+	int getMaxPlayerBuildingClassInstances(int /*BuildingClassTypes*/ eBuildingClass);	// added by Trait Workshop
+	int getRouteMovementModifierInBorders();	// added by Trait Workshop
+	int getHappinessPerReligion();	// added by Trait Workshop
+	int getCommercePerReligion(int /*CommerceTypes*/ eCommerce);	// added by Trait Workshop
+	int getAttitudeCombatCount(int /*AttitudeTypes*/ eAttitude);	// added by Trait Workshop
+	bool isNoForcedCivics();	// added by Trait Workshop
+	bool isForcedCivicOption(int /*CivicOptionTypes*/ eCivicOption);	// added by Trait Workshop
+	bool isLockedImprovement(int /*ImprovementTypes*/ eImprovement);	// added by Trait Workshop
+	bool isCorporationTraitAllowed(int /*CorporationTypes*/ eCorporation);	// added by Trait Workshop
+	int getTraitRiverEdgeYieldPercent(int /*YieldTypes*/ eYield);	// added by Trait Workshop
+	int getTraitWorldWonderCommerce(int /*CommerceTypes*/ eCommerce);	// added by Trait Workshop
+	int getTraitGlobalWorldWonderCommerce(int /*CommerceTypes*/ eCommerce);	// added by Trait Workshop
+	bool hasStartBias();	// added by Trait Workshop
+	int getStartBiasValue(CyPlot* pPlot, int iFoundValue);	// added by Trait Workshop
+	bool isConquestStateReligion();	// added by Trait Workshop
+	bool isConquestReligionBuilding(int /*SpecialBuildingTypes*/ eSpecialBuilding);	// added by Trait Workshop
+	bool isNoTechCivic(int /*CivicTypes*/ eCivic);	// added by Trait Workshop
+	bool isNoAnarchyCivic(int /*CivicTypes*/ eCivic);	// added by Trait Workshop
+	int getMaxNationalWondersPerCity();	// added by Trait Workshop
+	bool isOneCityChallenge();	// added by Trait Workshop
+	int getBonusStackLimit();	// added by Trait Workshop
+	bool isHumanCanBeVassal();	// added by Trait Workshop
+	bool isConquestLearnUniqueUnits();	// added by Trait Workshop
+	bool isConquestLearnUniqueBuildings();	// added by Trait Workshop
+	int getLearnedUnit(int iUnitClass);	// added by Trait Workshop
+	int getLearnedBuilding(int iBuildingClass);	// added by Trait Workshop
+	int getTraitStateReligionHealth();	// added by Trait Workshop
+	int getGreatPeopleClassRateModifier(int iUnitClass);	// added by Trait Workshop
+	int getEnemyMoveCostInBorders();	// added by Trait Workshop
+	int getWarWearinessAngerPercentAgainst(int ePlayer);	// added by Trait Workshop
+	bool isCityConqueredBy(int ePlayer);	// added by Trait Workshop
+	int getSpecialBuildingProductionModifier(int eSpecialBuilding);	// added by Trait Workshop
+	int getKnownTechCostModifier();	// added by Trait Workshop
+	int getKnownTechCostLimit();	// added by Trait Workshop
+	int getKnownTechCostUnknownModifier();	// added by Trait Workshop
+	int getIgnoreTechPrereqEras();	// added by Trait Workshop
+	bool canIgnoreTechPrereqs(int /*TechTypes*/ eTech);	// added by Trait Workshop
+	bool isTechPrereqsKnown(int /*TechTypes*/ eTech, bool bTrade);	// added by Trait Workshop
+	bool makeLabyrinth(int iOpenPercent, int iGateEdges);	// added by Trait Workshop
+	bool hasLabyrinth();	// added by Trait Workshop
+	// added by Trait Workshop: functions that set the mechanisms of the mod going
+	void clearLabyrinth();
+	void excommunicate(int /*VoteTypes*/ eVote, int /*VoteSourceTypes*/ eVoteSource);
+	void endCrusade();
+	void lendLease(int /*PlayerTypes*/ eTarget, int iUnitID);
+	void changeLiberationAttitude(int /*PlayerTypes*/ ePlayer, int iChange);
+	void gainBasicTraitsOf(int /*PlayerTypes*/ eFrom, bool bAll, std::string szMessageKey);
+	bool liftExcommunication();
+	bool startCrusade(int /*VoteTypes*/ eVote, int /*PlayerTypes*/ eLeader, int /*VoteSourceTypes*/ eVoteSource, int /*ReligionTypes*/ eReligion, bool bAtWar, bool bDeclareWar, int iTurns, bool bCheckCooldown, std::string szMessageKey);
+	int getCrusadeReligion();
+	bool setIndependenceMaster(int /*PlayerTypes*/ eMaster, int iPeacePercent, int iCityPercent, int iEliminatePercent);
+	bool declareIndependence();
+	bool isConquestHeal();	// added by Trait Workshop
+	bool isStackCityDefense();	// added by Trait Workshop
+	bool isRevealWonderProduction();	// added by Trait Workshop
+	bool isRevealWarPlans();	// added by Trait Workshop
+	bool isRevealHiddenAttitude();	// added by Trait Workshop
+	bool isLongCountCalendar();	// added by Trait Workshop
+	bool isImprovementUpgradeUnworked();	// added by Trait Workshop
+	bool isUnsettleGreatPeople();	// added by Trait Workshop
+	int getGreatPeopleHurryGold();	// added by Trait Workshop
+	int getGreatPeopleHurryUnit();	// added by Trait Workshop
+	bool canUnsettleSpecialist(int /*SpecialistTypes*/ eSpecialist);	// added by Trait Workshop
+	bool isIgnoreEvents();	// added by Trait Workshop
+	bool isAvoidBadEvents();	// added by Trait Workshop
+	int getEventChanceChange();	// added by Trait Workshop
+	bool isNoFirstEventDelay();	// added by Trait Workshop
+	int getEventChancePercent();	// added by Trait Workshop
+	bool isBuyCities();	// added by Trait Workshop
+	int getDealCityValueModifier();	// added by Trait Workshop
+	int getDealGoldLimitModifier();	// added by Trait Workshop
+	int getDealGoldValueModifier();	// added by Trait Workshop
+	bool isLendLease();	// added by Trait Workshop
+	int getLendLeaseResearchPercent();	// added by Trait Workshop
+	int getLendLeaseGoldPercent();	// added by Trait Workshop
+	int getLendLeaseAttitudeChange();	// added by Trait Workshop
+	int getLendLeaseAttitudeLimit();	// added by Trait Workshop
+	bool isLendLeaseOpenBordersOnly();	// added by Trait Workshop
+	bool isLendLeaseMilitaryOnly();	// added by Trait Workshop
+	bool canLendLeaseTo(int /*PlayerTypes*/ eTarget);	// added by Trait Workshop
+	void ignoreEvent(int iEventTriggeredId);	// added by Trait Workshop
+	bool isNoCultureFlip();	// added by Trait Workshop
+	bool isNoRevoltAndNoCultureFlip();	// added by Trait Workshop
+	bool isInstantCultureFlip();	// added by Trait Workshop
+	int getCultureRevoltChance();	// added by Trait Workshop
+	int getMaxExperienceAfterUpgrade();	// added by Trait Workshop
+	int getExpOutsideBordersChange();	// added by Trait Workshop
+	int getWeLoveTheKingChance();	// added by Trait Workshop
+	int getTraitSpecialistSlotChange(int /*SpecialistTypes*/ eSpecialist);	// added by Trait Workshop
+	bool isTraitRevealBonus(int /*BonusTypes*/ eBonus);	// added by Trait Workshop
+	bool isNoTechProcess(int /*ProcessTypes*/ eProcess);	// added by Trait Workshop
+	bool isNoConscriptExperiencePenalty();	// added by Trait Workshop
+	int getTraitYieldChange(int /*YieldTypes*/ eYield);	// added by Trait Workshop
+	int getTraitCommerceHappiness(int /*CommerceTypes*/ eCommerce);	// added by Trait Workshop
+	int getTraitCommerceHealth(int /*CommerceTypes*/ eCommerce);	// added by Trait Workshop
+	bool isTraitHurry(int /*HurryTypes*/ eHurry, int /*UnitTypes*/ eUnit, int /*BuildingTypes*/ eBuilding);	// added by Trait Workshop
+	int getTraitHurryCostModifier(int /*HurryTypes*/ eHurry, int /*UnitTypes*/ eUnit, int /*BuildingTypes*/ eBuilding);	// added by Trait Workshop
+	int getTraitHurryExperience(int /*HurryTypes*/ eHurry, int /*UnitTypes*/ eUnit);	// added by Trait Workshop
+	int getHealthPerReligion();	// added by Trait Workshop
+	int getYieldPerReligion(int /*YieldTypes*/ eYield);	// added by Trait Workshop
+	int getTraitWorldWonderYield(int /*YieldTypes*/ eYield);	// added by Trait Workshop
+	int getTraitGlobalWorldWonderYield(int /*YieldTypes*/ eYield);	// added by Trait Workshop
 	int getSpecialistTypeExtraCommerce(int /*SpecialistTypes*/ eSpecialist, int /*CommerceTypes*/ eCommerce);
 	int getBonusHealChange();
 	int getBonusHealChangeEnemy();

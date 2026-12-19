@@ -655,7 +655,7 @@ int CyCity::cultureStrength(int /*PlayerTypes*/ ePlayer)
 	return m_pCity ? m_pCity->cultureStrength((PlayerTypes)ePlayer) : -1;
 }
 
-// The chance (percent) of the revolt test of the city against the culture of ePlayer, with the traits (added by this mod)
+// The chance (percent) of the revolt test of the city against the culture of ePlayer, with the traits (added by Trait Workshop)
 int CyCity::getRevoltTestProbability(int /*PlayerTypes*/ ePlayer)
 {
 	return m_pCity ? m_pCity->getRevoltTestProbability((PlayerTypes)ePlayer) : -1;
@@ -2346,7 +2346,7 @@ void CyCity::liberate(bool bConquest)
 	}
 }
 
-// CityPlotBuildingProductionModifiers of the traits (added by this mod)
+// CityPlotBuildingProductionModifiers of the traits (added by Trait Workshop)
 int CyCity::countCityPlots(int /*TerrainTypes*/ eTerrain, int /*FeatureTypes*/ eFeature)
 {
 	return m_pCity ? m_pCity->countCityPlots((TerrainTypes)eTerrain, (FeatureTypes)eFeature) : 0;
@@ -2357,7 +2357,7 @@ int CyCity::getCityPlotBuildingProductionModifier(int /*BuildingTypes*/ eBuildin
 	return m_pCity ? m_pCity->getCityPlotBuildingProductionModifier((BuildingTypes)eBuilding) : 0;
 }
 
-// BuildingProductionModifiers of the CityEffects of the traits (added by this mod)
+// BuildingProductionModifiers of the CityEffects of the traits (added by Trait Workshop)
 int CyCity::getCityEffectBuildingProductionModifier(int /*BuildingTypes*/ eBuilding)
 {
 	return m_pCity ? m_pCity->getCityEffectBuildingProductionModifier((BuildingTypes)eBuilding) : 0;
@@ -2373,13 +2373,13 @@ bool CyCity::isFormerForeignCapital()
 	return m_pCity ? m_pCity->isFormerForeignCapital() : false;
 }
 
-// Liberation of the traits (added by this mod)
+// Liberation of the traits (added by Trait Workshop)
 bool CyCity::isAcquiredByConquest()
 {
 	return m_pCity ? m_pCity->isAcquiredByConquest() : false;
 }
 
-// RelocateDirection of the projects (added by this mod)
+// RelocateDirection of the projects (added by Trait Workshop)
 bool CyCity::canRelocate(int /*DirectionTypes*/ eDirection)
 {
 	return m_pCity ? m_pCity->canRelocate((DirectionTypes)eDirection) : false;

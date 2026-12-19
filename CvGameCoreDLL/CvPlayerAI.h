@@ -10,7 +10,7 @@
 
 class CvEventTriggerInfo;
 
-// The parts of the attitude that the BtS diplomacy tooltip does not show (added by this mod): CvPlayerAI::AI_getHiddenAttitude
+// The parts of the attitude that the BtS diplomacy tooltip does not show (added by Trait Workshop): CvPlayerAI::AI_getHiddenAttitude
 enum HiddenAttitudeTypes
 {
 	HIDDEN_ATTITUDE_PERSONALITY,		// iBaseAttitude of the leader
@@ -59,9 +59,9 @@ public:
 	void AI_doTurnUnitsPre();
 	void AI_doTurnUnitsPost();
 	void AI_doSpells();
-	void AI_doGreatPeopleHurry();	// added by this mod
-	int AI_nearbyCityFoundValue(int iX, int iY) const;	// added by this mod
-	int AI_religionCountValue() const;	// added by this mod
+	void AI_doGreatPeopleHurry();	// added by Trait Workshop
+	int AI_nearbyCityFoundValue(int iX, int iY) const;	// added by Trait Workshop
+	int AI_religionCountValue() const;	// added by Trait Workshop
 
 	void AI_doPeace();
 
@@ -78,8 +78,8 @@ public:
 	void AI_makeProductionDirty();
 
 	void AI_conquerCity(CvCity* pCity);
-	bool AI_isHandOverCity(CvCity* pCity) const;	// added by this mod
-	void AI_doLendLease();	// added by this mod
+	bool AI_isHandOverCity(CvCity* pCity) const;	// added by Trait Workshop
+	void AI_doLendLease();	// added by Trait Workshop
 
 	bool AI_acceptUnit(CvUnit* pUnit) const;
 	bool AI_captureUnit(UnitTypes eUnit, CvPlot* pPlot) const;
@@ -121,7 +121,7 @@ public:
 
 	AttitudeTypes AI_getAttitude(PlayerTypes ePlayer, bool bForced = true) const;
 	int AI_getAttitudeVal(PlayerTypes ePlayer, bool bForced = true) const;
-	int AI_getHiddenAttitude(PlayerTypes ePlayer, HiddenAttitudeTypes eType) const;	// added by this mod
+	int AI_getHiddenAttitude(PlayerTypes ePlayer, HiddenAttitudeTypes eType) const;	// added by Trait Workshop
 	static AttitudeTypes AI_getAttitudeFromValue(int iAttitudeVal);
 
 	int AI_calculateStolenCityRadiusPlots(PlayerTypes ePlayer) const;
@@ -138,14 +138,15 @@ public:
 	int AI_getRivalVassalAttitude(PlayerTypes ePlayer) const;
 	int AI_getShareWarAttitude(PlayerTypes ePlayer) const;
 	int AI_getFavoriteCivicAttitude(PlayerTypes ePlayer) const;
-	int AI_getStationedUnitAttitude(PlayerTypes ePlayer) const;	// added by this mod
-	int AI_getDenounceAttitude(PlayerTypes ePlayer) const;		// added by this mod
+	int AI_getStationedUnitAttitude(PlayerTypes ePlayer) const;	// added by Trait Workshop
+	int AI_getDenounceAttitude(PlayerTypes ePlayer) const;		// added by Trait Workshop
 	int AI_getTradeAttitude(PlayerTypes ePlayer) const;
 	int AI_getRivalTradeAttitude(PlayerTypes ePlayer) const;
 	int AI_getMemoryAttitude(PlayerTypes ePlayer, MemoryTypes eMemory) const;
 	int AI_getColonyAttitude(PlayerTypes ePlayer) const;
 
 	PlayerVoteTypes AI_diploVote(const VoteSelectionSubData& kVoteData, VoteSourceTypes eVoteSource, bool bPropose);
+	PlayerVoteTypes AI_excommunicationVote(const VoteSelectionSubData& kVoteData, VoteSourceTypes eVoteSource, bool bPropose);	// added by Trait Workshop: excommunication and crusade (CvExcommunication.cpp)
 
 	int AI_dealVal(PlayerTypes ePlayer, const CLinkList<TradeData>* pList, bool bIgnoreAnnual = false, int iExtra = 1) const;
 	bool AI_goldDeal(const CLinkList<TradeData>* pList) const;
@@ -155,14 +156,14 @@ public:
 	DllExport int AI_maxGoldTrade(PlayerTypes ePlayer) const;
 
 	DllExport int AI_maxGoldPerTurnTrade(PlayerTypes ePlayer) const;
-	int AI_goldPerTurnTradeVal(int iGoldPerTurn, PlayerTypes eGiver = NO_PLAYER) const;	// eGiver added by this mod
+	int AI_goldPerTurnTradeVal(int iGoldPerTurn, PlayerTypes eGiver = NO_PLAYER) const;	// eGiver added by Trait Workshop
 
 	int AI_bonusVal(BonusTypes eBonus, int iChange = 1) const;
 	int AI_baseBonusVal(BonusTypes eBonus) const;
 	int AI_bonusTradeVal(BonusTypes eBonus, PlayerTypes ePlayer, int iChange) const;
 	DenialTypes AI_bonusTrade(BonusTypes eBonus, PlayerTypes ePlayer) const;
 	int AI_corporationBonusVal(BonusTypes eBonus) const;
-	// iBonusStackLimit of the traits (added by this mod)
+	// iBonusStackLimit of the traits (added by Trait Workshop)
 	int AI_bonusStackPoints(BonusTypes eBonus, int iChange) const;
 	bool AI_isBonusStackNeeded(BonusTypes eBonus, int iChange) const;
 	bool AI_isBonusStackWanted(BonusTypes eBonus) const;
@@ -217,7 +218,13 @@ public:
 	int AI_religionValue(ReligionTypes eReligion) const;
 
 	EspionageMissionTypes AI_bestPlotEspionage(CvPlot* pSpyPlot, PlayerTypes& eTargetPlayer, CvPlot*& pPlot, int& iData) const;
-	int AI_espionageVal(PlayerTypes eTargetPlayer, EspionageMissionTypes eMission, CvPlot* pPlot, int iData, bool bIgnoreCost = false) const;	// bIgnoreCost added by this mod
+	int AI_espionageVal(PlayerTypes eTargetPlayer, EspionageMissionTypes eMission, CvPlot* pPlot, int iData, bool bIgnoreCost = false) const;	// bIgnoreCost added by Trait Workshop
+	// added by Trait Workshop: the parts of AI_bestPlotEspionage and AI_espionageVal for the espionage missions of the mod
+	// (CvPlayerAITags.cpp)
+	void AI_bestPlotEspionageMissionData(CvPlot* pSpyPlot, CvCity* pCity, int& iBestValue, int& iBestSaveValue, EspionageMissionTypes& eBestMission, PlayerTypes& eTargetPlayer, CvPlot*& pPlot, int& iData) const;
+	int AI_greatPersonMissionValue(EspionageMissionTypes eMission, CvPlot* pPlot, int iData) const;
+	int AI_switchAnyCivicValue(PlayerTypes eTargetPlayer, int iData) const;
+	int AI_switchAnyReligionValue(PlayerTypes eTargetPlayer, int iData) const;
 
 	int AI_getPeaceWeight() const;
 	void AI_setPeaceWeight(int iNewValue);
@@ -284,7 +291,7 @@ public:
 	void AI_doCommerce();
 
 	EventTypes AI_chooseEvent(int iTriggeredId) const;
-	EventTypes AI_chooseEventAndValue(int iTriggeredId, int& iBestValue) const;	// added by this mod: bIgnoreEvents of the traits
+	EventTypes AI_chooseEventAndValue(int iTriggeredId, int& iBestValue) const;	// added by Trait Workshop: bIgnoreEvents of the traits
 	virtual void AI_launch(VictoryTypes eVictory);
 
 	int AI_getCultureVictoryStage() const;
@@ -303,7 +310,7 @@ public:
 
 	int AI_goldToUpgradeAllUnits(int iExpThreshold = 0) const;
 
-	int AI_goldTradeValuePercent(PlayerTypes eGiver = NO_PLAYER) const;	// eGiver added by this mod
+	int AI_goldTradeValuePercent(PlayerTypes eGiver = NO_PLAYER) const;	// eGiver added by Trait Workshop
 	
 	int AI_averageYieldMultiplier(YieldTypes eYield) const;
 	int AI_averageCommerceMultiplier(CommerceTypes eCommerce) const;

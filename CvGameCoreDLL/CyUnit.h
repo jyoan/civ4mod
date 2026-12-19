@@ -33,7 +33,7 @@ public:
 
 	bool canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bTestVisible);
 	void doCommand(CommandTypes eCommand, int iData1, int iData2);
-	// Spells (added by this mod, same as FFH2)
+	// Spells (added by Trait Workshop, same as FFH2)
 	bool canCast(int iSpell, bool bTestVisible);
 	void cast(int iSpell);
 	bool isHasCasted();
@@ -42,6 +42,8 @@ public:
 	void setDuration(int iNewValue);
 	void changeDuration(int iChange);
 	int getDelayedSpell();
+
+	CyUnit* joinPlayer(int /*PlayerTypes*/ eNewOwner);	// added by Trait Workshop
 
 	CyPlot* getPathEndTurnPlot();
 	bool generatePath(CyPlot* pToPlot, int iFlags = 0, bool bReuse = false, int* piPathTurns = NULL);
@@ -172,22 +174,22 @@ public:
 
 	bool isNoCapture();
 	bool isRivalTerritory();
-	bool isRiverNavigation();	// added by this mod
-	int getBuildingCombatPercent();	// added by this mod
-	int getBonusCombatPercent();	// added by this mod
-	bool isRiverAttack();	// added by this mod
-	int getAttackFromPlotPercent(CyPlot* pPlot);	// added by this mod
-	int getWarWearinessCombatModifier(int ePlayer);	// added by this mod
-	int getStrongerEnemyCombatModifier(int ePlayer);	// added by this mod
-	int getFormerMasterCombatModifier(int ePlayer);	// added by this mod
-	int getRevengeCombatModifier(int ePlayer);	// added by this mod
-	int getTechGapCombatModifier(int ePlayer);	// added by this mod
-	int getDefenseCombatPercent();	// added by this mod
-	int getAttitudeCombatPercent();	// added by this mod
-	int getAnarchyCombatModifier();	// added by this mod
-	int getGoldenAgeCombatModifier();	// added by this mod
-	int getEncirclementPercent(CyPlot* pCenter, CyPlot* pFront);	// added by this mod
-	bool isFreeEmbark();	// added by this mod
+	bool isRiverNavigation();	// added by Trait Workshop
+	int getBuildingCombatPercent();	// added by Trait Workshop
+	int getBonusCombatPercent();	// added by Trait Workshop
+	bool isRiverAttack();	// added by Trait Workshop
+	int getAttackFromPlotPercent(CyPlot* pPlot);	// added by Trait Workshop
+	int getWarWearinessCombatModifier(int ePlayer);	// added by Trait Workshop
+	int getStrongerEnemyCombatModifier(int ePlayer);	// added by Trait Workshop
+	int getFormerMasterCombatModifier(int ePlayer);	// added by Trait Workshop
+	int getRevengeCombatModifier(int ePlayer);	// added by Trait Workshop
+	int getTechGapCombatModifier(int ePlayer);	// added by Trait Workshop
+	int getDefenseCombatPercent();	// added by Trait Workshop
+	int getAttitudeCombatPercent();	// added by Trait Workshop
+	int getAnarchyCombatModifier();	// added by Trait Workshop
+	int getGoldenAgeCombatModifier();	// added by Trait Workshop
+	int getEncirclementPercent(CyPlot* pCenter, CyPlot* pFront);	// added by Trait Workshop
+	bool isFreeEmbark();	// added by Trait Workshop
 	bool isMilitaryHappiness();
 	bool isInvestigate();
 	bool isCounterSpy();

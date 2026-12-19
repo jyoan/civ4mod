@@ -24,7 +24,7 @@ void CyMessageControl::sendUpdateCivics(boost::python::list& iCivics)
 	int *PYiCivics = NULL;		//	do not delete this memory
 	gDLL->getPythonIFace()->putSeqInArray(iCivics.ptr(), &PYiCivics);
 	std::vector<CivicTypes> aiCivics;
-	// Civic slots (changed by this mod): a list of slot 0 only keeps the other slots (CvNetUpdateCivics)
+	// Civic slots (changed by Trait Workshop): a list of slot 0 only keeps the other slots (CvNetUpdateCivics)
 	int iNumCivics = std::min((int)PyObject_Length(iCivics.ptr()), CvPlayer::getNumCivicEntries());
 	for (int i = 0; i < iNumCivics; ++i)
 	{

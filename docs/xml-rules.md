@@ -29,10 +29,10 @@ CLAUDE.md の「XML」の補足。Info の読み込み順に関わるタグを�
 
 - テキスト XML（`XML\Text\`）は `encoding="ISO-8859-1"` 宣言の ASCII ファイル。日本語は `<Japanese>` の中に **10 進の数値文字参照**で書く（例: 「戦士」→ `&#25126;&#22763;`）。他の言語タグ（`<English>` など）も元ファイルに倣って残す
 - 新しいテキストキーの置き場所（`Assets\XML\Text\`。`XML\Text\` の xml はすべて読み込まれる）:
-  - 志向（`TXT_KEY_TRAIT_*`・`TXT_KEY_CONDITION_*`・`TXT_KEY_START_BIAS*`）: `CIV4GameText_ClaudeSample_Traits.xml`
+  - 志向（`TXT_KEY_TRAIT_*`・`TXT_KEY_CONDITION_*`・`TXT_KEY_START_BIAS*`）: `CIV4GameText_TraitWorkshop_Traits.xml`
   - 昇進: `_Promotions.xml`、呪文: `_Spells.xml`、検証用の項目の名前: `_Test.xml`
-  - それ以外（メッセージ、建物、社会制度、ゲームオプションなど）: `CIV4GameText_ClaudeSample.xml`
-  - `civ-design` ブランチ: `CIV4GameText_ClaudeCivs.xml`
+  - それ以外（メッセージ、建物、社会制度、ゲームオプションなど）: `CIV4GameText_TraitWorkshop.xml`
+  - `civ-design` ブランチ: `CIV4GameText_TraitWorkshop_Civs.xml`
 - 商業・産出のアイコン（`GC.getCommerceInfo(e).getChar()` など）を引数で渡すときは `%F2` と書く（`%c2` ではアイコンが「?」になる。BtS の「建造物により%F2%D1」と同じ）
 - 志向の `Help` は志向の名前のすぐ後ろに付く（DLL の自動の行より前）。自動の行（`appendTraitLine` が `改行 + 空白 2 つ` を付ける）と同じ形にするため、各行を `[NEWLINE][SPACE][SPACE][ICON_BULLET]` で始める。その下の補足は `[NEWLINE][SPACE][SPACE][SPACE][SPACE][ICON_BULLET]`。ペディアは `Screens\CvPediaTextWrap.py` が折り返した部分を `•` の後ろにそろえるが、そろうのは `•` で始まる行だけ（2026-12-03）
 - テキストの中で同じ引数を 2 回使わない（`%s1_Feature … %s1_Feature`）。ゲームは片方しか置き換えず、もう片方が `%s1_Feature` のまま出る。2 回目はコードから同じ値を別の番号（`%s3`）で渡す
@@ -41,7 +41,8 @@ CLAUDE.md の「XML」の補足。Info の読み込み順に関わるタグを�
 ## XML キャッシュ
 
 - `CvCivilizationInfo` などストリーム版 `read` / `write` を持つ Info クラスは、exe が XML キャッシュ（`%LOCALAPPDATA%\My Games\Beyond the Sword(J)\cache`）経由でも読み込む。exe は `CvGlobals::read/write*InfoArray` を呼び、そこから各 Info の `read` / `write` が使われる
-- これらのクラスに項目を足したら、`write` の `uiFlag` を上げ、`read` では `uiFlag` を見て古いキャッシュも読めるようにする。現在の値: `CvCivilizationInfo`=3、`CvCivicInfo`=11、`CvBuildingInfo`=19、`CvUnitInfo`=8、`CvPromotionInfo`=32、`CvTechInfo`=3、`CvImprovementInfo`=12、`CvEventTriggerInfo`=2、`CvBonusInfo`=3（上げたらここも直す）
+- v3 から、これらのクラスの `write` は BtS のデータを BtS と同じ形で書き、クラスの `uiFlag` を `SAVE_FLAG_TRAIT_WORKSHOP_BLOCK` にして、最後に Mod のデータを 1 つのブロックとして書く（`CvInfoBlocks.cpp` の `writeTraitWorkshop`。ブロックは自分の `uiFlag` を持つ）。BtS のキャッシュ（クラスの `uiFlag` が 0）や 3.0 より前のキャッシュでは、Mod のデータがフラグなしで BtS のデータの直後にあるので、`readTraitWorkshop(stream, uiFlag)` はクラスの `uiFlag` をブロックの `uiFlag` の代わりに使って読む
+- これらのクラスに項目を足したら、ブロックの `uiFlag` を上げ、`readTraitWorkshop` では `uiFlag` を見て古いキャッシュも読めるようにする。ブロックの `uiFlag` は 3.0 より前のクラスの `uiFlag` の続きの番号。現在の値: `CvCivilizationInfo`=3、`CvCivicInfo`=11、`CvBuildingInfo`=19、`CvUnitInfo`=8、`CvPromotionInfo`=32、`CvTechInfo`=3、`CvImprovementInfo`=12、`CvEventTriggerInfo`=2、`CvBonusInfo`=3（上げたらここも直す）
 - Info の数が変わるとキャッシュを消す理由: ユニット・建物・指導者・文明などのキャッシュは「志向の数」などの数だけ配列を読むため、XML を変えていないファイルの古いキャッシュがずれて読まれ、データ破損や強制終了の原因になる
 - キャッシュを消すときは、Civ4 が起動していないことを確認してから、cache フォルダ内の `*.dat` だけを消す（フォルダは残す。次回起動時に作り直される。BtS 本体や他の Mod も次回の起動が少し遅くなるだけ）
 - 観察（2026-10-31）: cache フォルダにあるのは `catalogCiv4BeyondSword*.dat`（ファイル一覧のキャッシュ）だけで、XML の Info ごとのキャッシュは見当たらなかった。Mod 実行時は XML キャッシュが使われていない可能性が高い。ただし確証はないので、`uiFlag` による形式の区別とキャッシュ削除のルールは守る

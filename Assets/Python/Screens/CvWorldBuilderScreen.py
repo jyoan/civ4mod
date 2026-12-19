@@ -500,7 +500,7 @@ class CvWorldBuilderScreen:
 	def handleWorldBuilderTechByEraPullDownCB ( self, argsList ) :
 		iIndex = int(argsList)
 		for i in range (gc.getNumTechInfos()):
-			# Not the techs nobody can research (bDisable, e.g. the test techs; added by this mod): give them one by one
+			# Not the techs nobody can research (bDisable, e.g. the test techs; added by Trait Workshop): give them one by one
 			if (gc.getTechInfo(i).getEra() == iIndex and not gc.getTechInfo(i).isDisable()):
 				gc.getTeam(gc.getPlayer(self.m_iCurrentPlayer).getTeam()).setHasTech(i, True, self.m_iCurrentPlayer, False, False)
 

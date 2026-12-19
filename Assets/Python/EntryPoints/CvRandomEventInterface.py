@@ -11,7 +11,7 @@
 #
 import CvUtil
 from CvPythonExtensions import *
-import CvHookUtils	# added by this mod: the common functions (the events of the chains below)
+import CvHookUtils	# added by Trait Workshop: the common functions (the events of the chains below)
 
 gc = CyGlobalContext()
 localText = CyTranslator()
@@ -3109,7 +3109,7 @@ def canTriggerExperiencedCaptain(argsList):
 
 ######## PARTISANS ###########
 
-# Fixes of this mod in the partisans (BtS had these bugs):
+# Fixes of Trait Workshop in the partisans (BtS had these bugs):
 # - Option 2 asked max(1, ...) > 0, which is always true, so it gave a unit even without culture on the plot. It now needs culture like option 1
 # - Option 1 counted the plot of the razed city when deciding whether it can be chosen, but did not place units there, so it could be chosen and give nothing.
 #   It also placed units in a city next to the razed one (possible with iMinCityRangeChange of the traits). Both now use getPartisanPlots
@@ -3123,14 +3123,14 @@ def getNumPartisanUnits(plot, iPlayer):
 	return 0
 
 def getPartisanUnit(iPlayer):
-	'The unit of the partisans (what the capital conscripts), or -1 (added by this mod)'
+	'The unit of the partisans (what the capital conscripts), or -1 (added by Trait Workshop)'
 	capital = gc.getPlayer(iPlayer).getCapitalCity()
 	if None == capital or capital.isNone():
 		return -1
 	return capital.getConscriptUnit()
 
 def getPartisanPlots(kTriggeredData):
-	'The plots around the razed city where option 1 places units (added by this mod)'
+	'The plots around the razed city where option 1 places units (added by Trait Workshop)'
 	listPlots = []
 	for i in range(3):
 		for j in range(3):
@@ -4141,7 +4141,7 @@ def canTriggerImpeachmentCity(argsList):
 		return true
 	return false
 
-######## Chains of events (added by this mod) ########
+######## Chains of events (added by Trait Workshop) ########
 # A part of a chain is a trigger with PrereqEvents (all of them chosen before) and iWeight -1 (it comes at once). A link
 # event without effects, given by every choice of the part before (EventTimes: N turns later), lets any choice lead on.
 # bNoIgnore of the trigger keeps the choice of Events/bIgnore of the traits away, so the chain does not stop.
@@ -4165,7 +4165,7 @@ def canDoUnchosen(argsList):
 	return True
 
 # >>> TEST DATA (tools\package.py leaves this out of the release)
-######## Test data (added by this mod) ########
+######## Test data (added by Trait Workshop) ########
 
 def applyTestChainThieves(argsList):
 	"PythonCallback of the test chain (EVENT_TEST_CHAIN_WISH_*_3): 2 barbarian warriors near the city, with a message of the number"

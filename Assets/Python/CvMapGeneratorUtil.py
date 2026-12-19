@@ -1233,7 +1233,7 @@ def findStartingPlot(playerID, validFn = None):
 
 	player.AI_updateFoundValues(True)
 
-	# Start bias of the civilization and the traits (added by this mod), as in CvPlayer::findStartingPlot of the DLL
+	# Start bias of the civilization and the traits (added by Trait Workshop), as in CvPlayer::findStartingPlot of the DLL
 	bStartBias = player.hasStartBias()
 
 	iRange = player.startingPlotRange()

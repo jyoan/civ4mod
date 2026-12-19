@@ -37,7 +37,7 @@ build.bat en         英語版 DLL を CvGameCoreDLL\Release_en\ にビルド（
 - 出力の `check_refs:` の行を見て、エラーが出ていたら直す（配置は続くので見落としやすい）
 - 元ソースは `/W3` で**警告 0 件**。警告が出たら自分の変更が原因
 - コンパイラの上限に達しているファイル（`.def` を足す先を変える）:
-  - `CyPlayerInterface1.cpp`・`CyCityInterface1.cpp`（C1067）→ `CyPlayer` は `CyPlayerInterface2.cpp` の末尾、`CyCity` は `CyCityInterface2.cpp` に書く
+  - `CyPlayerInterface1.cpp`・`CyPlayerInterface2.cpp`・`CyCityInterface1.cpp`（C1067）→ `CyPlayer` は `CyPlayerInterface3.cpp`、`CyCity` は `CyCityInterface2.cpp` に書く
   - `CyInfoInterface3.cpp`（C1204。同じファイルの別の関数に分けても出る）→ `CvTraitInfo` は `CyInfoInterface4.cpp` の `CyInfoPythonInterfaceTrait2` に書く
 - 新しい `.cpp` を追加したら Makefile の `OBJS` に 1 行足す（ワイルドカードは使っていない）
 - `Makefile` と `build.bat` は ASCII のみ・CRLF
@@ -64,6 +64,7 @@ Civ4 本体が MSVC 7.1 ランタイムなので、**新しい MSVC や Windows 
 - `for` のループ変数のスコープは非標準（`/Zc:forScope` なし）。ループ変数は関数の先頭で宣言する（例: `int iI;`）
 - **ソースは ASCII のみ**。コメントも文字列も英語で書く（コードページ 932 なので、UTF-8 の日本語を cl 7.1 が誤解釈する）
 - 既存のスタイルに合わせる: ハンガリアン記法（`m_iFoo`, `eUnit`, `pCity`, `szText`）、タブインデント、関数の波括弧は改行
+- Mod で足した・変えたコードには、コメントで `(added by Trait Workshop)` と書く（BtS のコードと見分け、ほかの Mod に移すときの目印にする）。Python・XML のコメントも同じ
 
 ## マルチプレイ同期（OOS 防止）
 
@@ -73,17 +74,19 @@ Civ4 本体が MSVC 7.1 ランタイムなので、**新しい MSVC や Windows 
 
 ## セーブデータ
 
-- `read(FDataStreamBase*)` / `write(FDataStreamBase*)` を持つクラス（`CvUnit`, `CvCity`, `CvPlayer` など）にメンバを追加したら、`reset()` で初期化し、`read` と `write` の両方に同じ順序で追加する
-- 既存のセーブとの互換を保つ場合は、`write` の `uiFlag` を上げ、`read` で `if (uiFlag > N)` のように分岐する
+- `read(FDataStreamBase*)` / `write(FDataStreamBase*)` を持つクラス（`CvUnit`, `CvCity`, `CvPlayer` など）にメンバを追加したら、`CvSaveBlocks.cpp` のそのクラスの `resetTraitWorkshop` で初期化し（Info の数で長さが決まる配列は `if (!bConstructorCall)` の中で作り、`uninitTraitWorkshop` で解放する。ポインタを `NULL` にするのは `constructTraitWorkshop`）、`writeTraitWorkshop` と `readTraitWorkshop` の**末尾**に同じ順序で追加する。BtS のコンストラクタ・`reset()`・`uninit()` には書かない。これらの関数がまだないクラス（`CvTeam`・`CvGame` など）で 3 行を超えるときは、`CvSaveBlocks.cpp` に作って BtS の関数から 1 行で呼ぶ。BtS の `read` / `write` には書かない（v3 から。BtS のデータは BtS と同じ形で保存し、Mod のデータは最後のブロックにまとめる）
+- 追加したら、ブロックの `uiFlag` を上げ、`readTraitWorkshop` で `if (uiFlag > N)` のように分岐する。クラスの `uiFlag`（`SAVE_FLAG_TRAIT_WORKSHOP_BLOCK`）は変えない
+- 3.0 より前のセーブ（クラスの `uiFlag` が `SAVE_FLAG_TRAIT_WORKSHOP_BLOCK` 未満）は `CvSaveLegacy.cpp` の `readLegacy`（2.0 の `read` をそのまま残したもの）で読む。ここには新しいメンバを足さない（`reset()` の値のままになる）
+- BtS の配列を長くしたとき（都市圏のタイルなど）は、BtS の位置には BtS の長さだけを書き、残りをブロックに入れる
 
 ## XML
 
 タグを追加するときは、次をすべて更新する:
 
 1. `CvInfos.h`: メンバ変数と getter
-2. `CvInfos.cpp`（志向は `CvTraitInfo.cpp`）: コンストラクタでの初期化（配列ならデストラクタで解放）と、`read(CvXMLLoadUtility* pXML)` 内の `pXML->GetChildXmlValByName(&m_iFoo, "iFoo");`
+2. `CvInfoBlocks.cpp`（志向は `CvTraitInfo.cpp`）: そのクラスの `initTraitWorkshop` での初期化（配列なら `uninitTraitWorkshop` で解放）と、`readTraitWorkshop(CvXMLLoadUtility* pXML)` 内の `pXML->GetChildXmlValByName(&m_iFoo, "iFoo");`。getter の本体は `CvInfoTags.cpp`。`CvInfos.cpp` の BtS の関数（コンストラクタ・`read` など）には書かない（v3 から）。ブロックの関数がまだないクラスなら、`CvInfoBlocks.cpp` に作り、BtS の関数から 1 行で呼ぶ
 3. Schema（`Assets/XML/<分類>/CIV4*Schema.xml`）: `ElementType` の宣言と、親要素への `element` の追加
-4. その Info クラスに `read(FDataStreamBase*)` / `write(FDataStreamBase*)` もある場合（Unit, Building, Tech, Promotion, Civic, Bonus など）は、そちらにも追加し、`uiFlag` を上げる（現在の値は `docs/xml-rules.md`）
+4. その Info クラスに `read(FDataStreamBase*)` / `write(FDataStreamBase*)` もある場合（Unit, Building, Tech, Promotion, Civic, Bonus など）は、`CvInfoBlocks.cpp` の `writeTraitWorkshop` と `readTraitWorkshop(FDataStreamBase*)` の末尾にも同じ順序で追加し、ブロックの `uiFlag` を上げる（現在の値は `docs/xml-rules.md`）。クラスの `uiFlag`（`SAVE_FLAG_TRAIT_WORKSHOP_BLOCK`）は変えない
 5. Python から使うなら `CyInfoInterface*.cpp` で公開する
 
 - XML や Schema を変えたら、起動の前に `powershell -ExecutionPolicy Bypass -File tools\check_xml.ps1` を実行する（ゲームと同じ MSXML で形式を検証する。名前の参照は build.bat の check_refs が調べる）
@@ -112,14 +115,17 @@ Civ4 本体が MSVC 7.1 ランタイムなので、**新しい MSVC や Windows 
 
 ## Mod の設計方針
 
-この Mod の狙いは、FFH2 のような大規模なソース改変ではなく、**XML から設定できる要素を増やすこと**。AI がその要素を使いこなせるかは考慮しない。
+この Mod の狙いは、FFH2 のような大規模なソース改変ではなく、**XML から設定できる要素を増やすこと**（SDK を編集せずに、XML のタグと Python だけで遊び方を変えられるようにし、効果を志向にまとめて扱いやすくする）。志向の効果は AI も使えるようにする（2026-11-27 から。判断の要る効果には AI のコードも足す）。
 
 - 新しい効果は、**志向などの Info に専用のタグを足す方式**で実装する
 - 志向のコードの置き場所: `CvTraitInfo` は `CvTraitInfo.cpp`、`CvPlayer` の志向の関数（`sumTraitValues`・`hasTraitFlag`・志向のタグの getter と効果）は `CvPlayerTraits.cpp`、志向の説明文の部品（`parseTrait〜`）は `CvGameTextMgrTrait.cpp`。ほかの Info と共有する XML 読み込みの関数は `CvInfosReadUtils.h`、説明文の関数は `CvGameTextMgrUtils.h` で宣言する（ファイル内だけで使う補助関数は `static`）
+- BtS のクラス（`CvCity`・`CvUnit`・`CvPlot`・`CvPlayer`・`CvTeam`・`CvGame`・`CvMap`・それぞれの AI・`CvGameTextMgr`・`CvInfos.h` の Info）に足す関数は、BtS のファイルに書かない（v3 から。ほかの Mod に組み込みやすくするため）。仕組みのあるものは機能ごとのファイル（`CvSpells.cpp`・`CvLendLease.cpp`・`CvExcommunication.cpp` など。複数のクラスの関数を入れてよい）、そのほかはクラスごとの `Cv<クラス>Tags.cpp`（`CvCityTags.cpp`・`CvUnitTags.cpp`・`CvInfoTags.cpp` など）に書く。各ファイルの中身は先頭のコメントにある。BtS のファイルに足すのは、呼び出しの行・メンバーの初期化・セーブの読み書きと、引数を変えた BtS の関数だけ。BtS のファイルの `static` の補助関数・変数をほかのファイルからも使うときは、クラスの `static` メンバーにするか、宣言を共有のヘッダー（`CvInfosReadUtils.h` など）に書く
+- BtS の関数の中（AI の評価・説明文・ルールの判定）に足すコードは、3 行ほどまでならそのまま書く。それより長いときは、関数にして上のファイル（AI なら機能ごとのファイルか `Cv<クラス>AITags.cpp`）に置き、BtS の関数には呼び出しの 1 行（`iValue += AI_〜();` など）だけを書く（v3 から）。BtS の途中の変数は引数で渡し、変えるものは参照で受け取る
 - **ダミー建物（全都市に無料で置く建物）で効果を代用しない**（建設候補に出る、未来の時代の開始で前提技術が与えられる、遷都に対応できない、イベントやスパイの対象になる）
 - 志向の効果のうち `CvPlayer::init()` で 1 回だけ適用されるもの（健康・幸福・商業・偉人率・労働者速度など）は、既存のセーブには反映されない。動作確認は新しいゲームで行う（ゲーム中に得た志向は `CvPlayer::processTrait` が足し引きする）
 - 志向の数値の合計は `CvPlayer::sumTraitValues(&CvTraitInfo::getFoo)`（引数 2 つまで）。ループを書かない
 - 志向の「どれかが持っていれば有効」は `CvPlayer::hasTraitFlag(&CvTraitInfo::isFoo)`（引数 1 つまで）、チーム単位は `CvTeam::hasPlayerTraitFlag`。昇進は `CvUnit::hasPromotionFlag` / `countPromotions` / `sumPromotionValues`。セーブしない昇進の値は `CvUnit::updatePromotionCounts` で読み込み時に数え直す
+- 上の関数で書けない、志向を 1 つずつ見るループは `CvPlayer::getHeldTraits()`（持っている志向の一覧。保存しない控え）で回す。ただし、ループの中で志向が増減する（`changeFreeTraitCount` を呼ぶなど）ときは全志向を `hasTrait` で回す。`hasTrait` が見るもの（`CvGame::isStartingTrait`）を増やしたら、`getHeldTraits` が作り直す条件にも足す
 - 丘と山を表す `TERRAIN_HILL`・`TERRAIN_PEAK` は `getHillTerrain()`・`getPeakTerrain()`（`CvGameCoreUtils`）で得る。タイルの形（山・丘・それ以外）は `CvPlot::getShapeTerrain()`。文字列で引かない
 - 志向の説明文は、Mod の部分を `CvGameTextMgr::parseTrait〜`（`CvGameTextMgrTrait.cpp`）に分けてある。1 行の追加は `appendTraitLine`（値が 0 でなければ出す行は `appendTraitValueLine`、フラグの行は `appendTraitFlagLine`）、リンクは `getLinkText`
 - 志向の説明文は文明選択の画面（ゲーム開始前）からも呼ばれ、そこでは指導者が `NO_LEADER` なので `hasTrait` などを呼ぶと強制終了する。プレイヤーを見るときは `GC.getGameINLINE().isFinalInitialized()` と指導者を先に確かめる
@@ -137,7 +143,7 @@ Civ4 本体が MSVC 7.1 ランタイムなので、**新しい MSVC や Windows 
 
 ### 検証用データ
 
-**動作確認は検証用データで行い、既存の Info（日本・兵舎・専制政治など）には検証用の値を入れない。** 新しいタグを足したら、検証用の項目（文明・指導者・志向は `docs/test-data.md`、それ以外は `docs/test-data-other.md`）に値を入れて確かめる。検証用の項目は各ファイルの末尾にあり、テキストは `CIV4GameText_ClaudeSample_Test.xml`（説明文は共通の `TXT_KEY_CLAUDE_TEST_PEDIA`）。アイコン・グラフィックは複製元のものを使う。
+**動作確認は検証用データで行い、既存の Info（日本・兵舎・専制政治など）には検証用の値を入れない。** 新しいタグを足したら、検証用の項目（文明・指導者・志向は `docs/test-data.md`、それ以外は `docs/test-data-other.md`）に値を入れて確かめる。検証用の項目は各ファイルの末尾にあり、テキストは `CIV4GameText_TraitWorkshop_Test.xml`（説明文は共通の `TXT_KEY_CLAUDE_TEST_PEDIA`）。アイコン・グラフィックは複製元のものを使う。
 
 - 新しい Info は既存の番号を変えないため常に各ファイルの末尾に足す。末尾に目印のコメント（`Entries of the civ-design branch go below this line`）があるファイルでは、`master` の項目は目印の**上**、`civ-design` の項目は**下**に足す
 

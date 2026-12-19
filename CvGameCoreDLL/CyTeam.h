@@ -134,11 +134,11 @@ public:
 	int getEnemyWarWearinessModifier() const;																																			// Exposed to Python
 	void changeEnemyWarWearinessModifier(int iChange);
 
-	int getCircumnavigatedOrder();		// added by this mod
-	bool isWarDeclaredOn(int /*TeamTypes*/ eTeam);	// added by this mod
-	bool isAtDefensiveWar();	// added by this mod
-	bool isFormerMaster(int /*TeamTypes*/ eTeam);	// added by this mod
-	bool isMasterOrFormerMaster(int /*TeamTypes*/ eTeam);	// added by this mod
+	int getCircumnavigatedOrder();		// added by Trait Workshop
+	bool isWarDeclaredOn(int /*TeamTypes*/ eTeam);	// added by Trait Workshop
+	bool isAtDefensiveWar();	// added by Trait Workshop
+	bool isFormerMaster(int /*TeamTypes*/ eTeam);	// added by Trait Workshop
+	bool isMasterOrFormerMaster(int /*TeamTypes*/ eTeam);	// added by Trait Workshop
 	bool isMapCentering();
 	void setMapCentering(bool bNewValue);
 

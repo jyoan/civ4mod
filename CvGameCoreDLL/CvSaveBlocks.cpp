@@ -1,0 +1,873 @@
+// CvSaveBlocks.cpp (added by Trait Workshop)
+//
+// The data members of the mod in the classes of the game.
+//
+// Their initialization: the constructor, the destructor, reset and uninit of CvPlayer and CvCity call constructTraitWorkshop,
+// destructTraitWorkshop, resetTraitWorkshop and uninitTraitWorkshop, and reset of CvUnit, CvPlot and CvMap calls
+// resetTraitWorkshop, each from one line. A new member gets its value there (and its array is made and freed there).
+//
+// Their saves: each saved class writes the data of BtS as BtS does and then calls its
+// writeTraitWorkshop, which writes one block with its own flag. A mod that takes in Trait Workshop adds one call at the end
+// of the write and of the read functions of each class (after the data of its own, in the same order in both), and keeps
+// its own flags for the rest. Saves of BtS and of Trait Workshop before 3.0 have no block: CvSaveLegacy.cpp.
+//
+// New data goes at the end of a block, with the flag of the block raised and the reading under if (uiFlag > N), as in BtS.
+// The arrays of the city plots hold the 21 plots of BtS at the place of BtS and the plots of the larger radii here.
+
+#include "CvGameCoreDLL.h"
+#include "CvGlobals.h"
+#include "CvGameCoreUtils.h"
+#include "CvGameAI.h"
+#include "CvMap.h"
+#include "CvPlot.h"
+#include "CvCityAI.h"
+#include "CvUnit.h"
+#include "CvPlayerAI.h"
+#include "CvTeamAI.h"
+#include "CvInfos.h"
+
+
+// --- CvPlayer
+
+// From the constructor, before reset: the arrays of a fixed size, the pointers and the cache of the held traits
+void CvPlayer::constructTraitWorkshop()
+{
+	m_abCityConqueredBy = new bool[MAX_PLAYERS];	// added by Trait Workshop
+	m_abFriendlyTraitGainedFrom = new bool[MAX_PLAYERS];	// added by Trait Workshop
+
+	m_paiBarbarianBonus = NULL;
+	m_paiFreeTraitCount = NULL;
+	m_bHeldTraitsDirty = true;
+	m_eHeldTraitsLeader = NO_LEADER;
+	m_eHeldTraitsCivilization = NO_CIVILIZATION;
+	m_bHeldTraitsNoCivTraits = false;
+	m_bHeldTraitsNoLeaderTraits = false;
+	m_paiConditionalTraitCount = NULL;
+	m_paiTraitTurns = NULL;
+	m_paiTraitCounter = NULL;
+	m_paiRandomBasicTrait = NULL;
+	m_paiLearnedUnit = NULL;
+	m_paiLearnedBuilding = NULL;
+	m_paiBuildingClassExtraCommerce = NULL;
+	m_paiSpecialistTypeExtraCommerce = NULL;
+	m_paiUnitClassTrained = NULL;
+	m_iCivicChangeDepth = 0;
+}
+
+// From the destructor, at the end
+void CvPlayer::destructTraitWorkshop()
+{
+	SAFE_DELETE_ARRAY(m_abCityConqueredBy);
+	SAFE_DELETE_ARRAY(m_abFriendlyTraitGainedFrom);
+}
+
+// From reset, after the arrays of BtS. The arrays that depend on the numbers of the infos are made only after the
+// constructor, as in BtS
+void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
+{
+	int iI;
+
+	m_iPeaceAngerTimes100 = 0;
+	m_eExcommunicationReligion = NO_RELIGION;	// added by Trait Workshop
+	m_iExcommunicationUnhappiness = 0;
+	m_iExcommunicationAttitude = 0;
+	m_iExcommunicationDecayTurns = 0;
+	m_iExcommunicationDecayTimer = 0;
+	m_eExcommunicationVote = NO_VOTE;
+	m_eExcommunicationVoteSource = NO_VOTESOURCE;
+	m_eCrusadeVote = NO_VOTE;	// added by Trait Workshop
+	m_iCrusadeTurns = 0;
+	m_iCrusadeCooldown = 0;
+	m_eCrusadeReligion = NO_RELIGION;
+	m_iStockedEspionage = 0;	// added by Trait Workshop
+	m_iRevolutionAnarchyTurns = 0;
+	m_iAnarchyTurnsSpent = 0;
+	m_iNumUnitsKilled = 0;
+	m_iNumCitiesConquered = 0;
+	m_eLastConqueror = NO_PLAYER;
+	m_iRandomBasicTraitTurn = -1;
+	m_bFoundingVassalDone = false;	// FoundingVassal of the traits (added by Trait Workshop)
+	m_bStackPromotionsDeferred = false;	// StackPromotions of the traits (added by Trait Workshop)
+	m_bFoundingVassal = false;
+	m_eAIHandicap = NO_HANDICAP;
+	m_bFoundingOverlordDone = false;	// FoundingOverlord of the traits (added by Trait Workshop)
+	m_eFoundingOverlord = NO_PLAYER;
+	m_iIndependenceState = 0;
+	m_iIndependenceWarTurn = -1;
+	m_iIndependencePeacePercent = -1;	// setIndependenceMaster: -1 is the value of the trait with FoundingOverlord
+	m_iIndependenceCityPercent = -1;
+	m_iIndependenceEliminatePercent = -1;
+	m_iLastTributeDemandTurn = -1;	// iTributeDemandTurns of the traits (added by Trait Workshop)
+	m_bUpdatingTraitDependents = false;
+	m_bUpdatingConditionalTraits = false;
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		m_abCityConqueredBy[iI] = false;
+		m_abFriendlyTraitGainedFrom[iI] = false;
+	}
+
+	for (iI = 0; iI < NUM_EXPLORE_PLOT_TYPES; iI++)
+	{
+		m_aiExploredPlotCount[iI] = 0;
+	}
+	for (iI = 0; iI < NUM_ATTITUDE_TYPES; iI++)
+	{
+		m_aiAttitudeCombatCount[iI] = 0;
+	}
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		m_aiLiberationAttitude[iI] = 0;
+		m_abCrusader[iI] = false;	// added by Trait Workshop
+	}
+	for (iI = 0; iI < NUM_EXPLORE_PLOT_TYPES * NUM_COMMERCE_TYPES; iI++)
+	{
+		m_aiExplorationRemainder[iI] = 0;
+	}
+
+	if (!bConstructorCall)
+	{
+		FAssertMsg(m_paiBarbarianBonus==NULL, "about to leak memory, CvPlayer::m_paiBarbarianBonus");
+		m_paiBarbarianBonus = new int [GC.getNumBonusInfos()];
+		for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
+		{
+			m_paiBarbarianBonus[iI] = 0;
+		}
+
+		FAssertMsg(m_paiFreeTraitCount==NULL, "about to leak memory, CvPlayer::m_paiFreeTraitCount");
+		m_paiFreeTraitCount = new int [GC.getNumTraitInfos()];
+		for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+		{
+			m_paiFreeTraitCount[iI] = 0;
+		}
+
+		FAssertMsg(m_paiConditionalTraitCount==NULL, "about to leak memory, CvPlayer::m_paiConditionalTraitCount");
+		m_paiConditionalTraitCount = new int [GC.getNumTraitInfos()];
+		for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+		{
+			m_paiConditionalTraitCount[iI] = 0;
+		}
+
+		FAssertMsg(m_paiTraitTurns==NULL, "about to leak memory, CvPlayer::m_paiTraitTurns");
+		m_paiTraitTurns = new int [GC.getNumTraitInfos()];
+		for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+		{
+			m_paiTraitTurns[iI] = 0;
+		}
+
+		FAssertMsg(m_paiTraitCounter==NULL, "about to leak memory, CvPlayer::m_paiTraitCounter");
+		m_paiTraitCounter = new int [GC.getNumTraitInfos()];
+		for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+		{
+			m_paiTraitCounter[iI] = 0;
+		}
+
+		FAssertMsg(m_paiRandomBasicTrait==NULL, "about to leak memory, CvPlayer::m_paiRandomBasicTrait");
+		m_paiRandomBasicTrait = new int [GC.getNumTraitInfos()];
+		for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+		{
+			m_paiRandomBasicTrait[iI] = 0;
+		}
+
+		FAssertMsg(m_paiLearnedUnit==NULL, "about to leak memory, CvPlayer::m_paiLearnedUnit");
+		m_paiLearnedUnit = new int [GC.getNumUnitClassInfos()];
+		for (iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
+		{
+			m_paiLearnedUnit[iI] = NO_UNIT;
+		}
+
+		FAssertMsg(m_paiLearnedBuilding==NULL, "about to leak memory, CvPlayer::m_paiLearnedBuilding");
+		m_paiLearnedBuilding = new int [GC.getNumBuildingClassInfos()];
+		for (iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+		{
+			m_paiLearnedBuilding[iI] = NO_BUILDING;
+		}
+
+		FAssertMsg(m_paiBuildingClassExtraCommerce==NULL, "about to leak memory, CvPlayer::m_paiBuildingClassExtraCommerce");
+		m_paiBuildingClassExtraCommerce = new int [GC.getNumBuildingClassInfos() * NUM_COMMERCE_TYPES];
+		for (iI = 0; iI < GC.getNumBuildingClassInfos() * NUM_COMMERCE_TYPES; iI++)
+		{
+			m_paiBuildingClassExtraCommerce[iI] = 0;
+		}
+
+		FAssertMsg(m_paiSpecialistTypeExtraCommerce==NULL, "about to leak memory, CvPlayer::m_paiSpecialistTypeExtraCommerce");
+		m_paiSpecialistTypeExtraCommerce = new int [GC.getNumSpecialistInfos() * NUM_COMMERCE_TYPES];
+		for (iI = 0; iI < GC.getNumSpecialistInfos() * NUM_COMMERCE_TYPES; iI++)
+		{
+			m_paiSpecialistTypeExtraCommerce[iI] = 0;
+		}
+
+		FAssertMsg(m_paiUnitClassTrained==NULL, "about to leak memory, CvPlayer::m_paiUnitClassTrained");
+		m_paiUnitClassTrained = new int [GC.getNumUnitClassInfos()];
+		for (iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
+		{
+			m_paiUnitClassTrained[iI] = 0;
+		}
+
+		m_iCivicChangeDepth = 0;
+	}
+}
+
+// From uninit, at the start
+void CvPlayer::uninitTraitWorkshop()
+{
+	SAFE_DELETE_ARRAY(m_paiBarbarianBonus);
+	SAFE_DELETE_ARRAY(m_paiFreeTraitCount);
+	m_aeHeldTraits.clear();
+	m_bHeldTraitsDirty = true;
+	SAFE_DELETE_ARRAY(m_paiConditionalTraitCount);
+	SAFE_DELETE_ARRAY(m_paiTraitTurns);
+	SAFE_DELETE_ARRAY(m_paiTraitCounter);
+	SAFE_DELETE_ARRAY(m_paiRandomBasicTrait);
+	SAFE_DELETE_ARRAY(m_paiLearnedUnit);
+	SAFE_DELETE_ARRAY(m_paiLearnedBuilding);
+	SAFE_DELETE_ARRAY(m_paiBuildingClassExtraCommerce);
+	SAFE_DELETE_ARRAY(m_paiSpecialistTypeExtraCommerce);
+	SAFE_DELETE_ARRAY(m_paiUnitClassTrained);
+}
+
+void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
+{
+	int iI;
+
+	uint uiFlag = 2;
+	pStream->Write(uiFlag);		// flag of the block
+
+	// Traits given during the game (FreeTraits, ConditionalFreeTraits, temporary and random traits, the counters)
+	pStream->Write(GC.getNumTraitInfos(), m_paiFreeTraitCount);
+	pStream->Write(GC.getNumTraitInfos(), m_paiConditionalTraitCount);
+	pStream->Write(GC.getNumBuildingClassInfos() * NUM_COMMERCE_TYPES, m_paiBuildingClassExtraCommerce);
+	pStream->Write(GC.getNumSpecialistInfos() * NUM_COMMERCE_TYPES, m_paiSpecialistTypeExtraCommerce);
+	pStream->Write(m_iPeaceAngerTimes100);
+	pStream->Write(m_iNumUnitsKilled);
+	pStream->Write(m_iNumCitiesConquered);
+	pStream->Write(m_iRevolutionAnarchyTurns);
+	pStream->Write(m_iAnarchyTurnsSpent);
+	pStream->Write(GC.getNumUnitClassInfos(), m_paiLearnedUnit);
+	pStream->Write(GC.getNumBuildingClassInfos(), m_paiLearnedBuilding);
+	pStream->Write(MAX_PLAYERS, m_abCityConqueredBy);
+	pStream->Write(GC.getNumTraitInfos(), m_paiTraitTurns);
+	pStream->Write(m_eLastConqueror);
+	pStream->Write(m_iRandomBasicTraitTurn);
+	pStream->Write(GC.getNumTraitInfos(), m_paiRandomBasicTrait);
+	pStream->Write(MAX_PLAYERS, m_abFriendlyTraitGainedFrom);
+
+	// Civic slots: the slots after slot 0 (BtS saves slot 0)
+	for (iI = GC.getNumCivicOptionInfos(); iI < getNumCivicEntries(); iI++)
+	{
+		pStream->Write(m_paeCivics[iI]);
+	}
+
+	// ExplorationRewards of the traits
+	pStream->Write(NUM_EXPLORE_PLOT_TYPES, m_aiExploredPlotCount);
+	pStream->Write(NUM_EXPLORE_PLOT_TYPES * NUM_COMMERCE_TYPES, m_aiExplorationRemainder);
+
+	// FoundingVassal of the traits
+	pStream->Write(m_bFoundingVassalDone);
+	pStream->Write(m_bFoundingVassal);
+	pStream->Write(m_eAIHandicap);
+	pStream->Write(GC.getNumTraitInfos(), m_paiTraitCounter);
+
+	// AttitudeCombatPercents of the traits
+	pStream->Write(NUM_ATTITUDE_TYPES, m_aiAttitudeCombatCount);
+
+	// FoundingOverlord and iTributeDemandTurns of the traits
+	pStream->Write(m_bFoundingOverlordDone);
+	pStream->Write(m_eFoundingOverlord);
+	pStream->Write(m_iIndependenceState);
+	pStream->Write(m_iIndependenceWarTurn);
+	pStream->Write(m_iLastTributeDemandTurn);
+
+	// Liberation of the traits; iCostGrowthPercent of the units
+	pStream->Write(MAX_PLAYERS, m_aiLiberationAttitude);
+	pStream->Write(GC.getNumUnitClassInfos(), m_paiUnitClassTrained);
+
+	// Excommunication and crusade
+	pStream->Write((int)m_eExcommunicationReligion);
+	pStream->Write(m_iExcommunicationUnhappiness);
+	pStream->Write(m_iExcommunicationAttitude);
+	pStream->Write(m_iExcommunicationDecayTurns);
+	pStream->Write(m_iExcommunicationDecayTimer);
+	pStream->Write((int)m_eCrusadeVote);
+	pStream->Write(m_iCrusadeTurns);
+	pStream->Write(MAX_PLAYERS, m_abCrusader);
+	pStream->Write(m_iCrusadeCooldown);
+
+	// bStockEspionageBeforeContact and Barbarian/bUseBonuses of the traits
+	pStream->Write(m_iStockedEspionage);
+	pStream->Write(GC.getNumBonusInfos(), m_paiBarbarianBonus);
+
+	// The vote and the vote source of the excommunication
+	pStream->Write((int)m_eExcommunicationVote);
+	pStream->Write((int)m_eExcommunicationVoteSource);
+
+	// The religion of the crusade and the golden ages of setIndependenceMaster (uiFlag 2)
+	pStream->Write((int)m_eCrusadeReligion);
+	pStream->Write(m_iIndependencePeacePercent);
+	pStream->Write(m_iIndependenceCityPercent);
+	pStream->Write(m_iIndependenceEliminatePercent);
+}
+
+void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
+{
+	int iI;
+	int iValue;
+
+	uint uiFlag = 0;
+	pStream->Read(&uiFlag);		// flag of the block
+
+	// Traits given during the game (FreeTraits, ConditionalFreeTraits, temporary and random traits, the counters)
+	pStream->Read(GC.getNumTraitInfos(), m_paiFreeTraitCount);
+	pStream->Read(GC.getNumTraitInfos(), m_paiConditionalTraitCount);
+	pStream->Read(GC.getNumBuildingClassInfos() * NUM_COMMERCE_TYPES, m_paiBuildingClassExtraCommerce);
+	pStream->Read(GC.getNumSpecialistInfos() * NUM_COMMERCE_TYPES, m_paiSpecialistTypeExtraCommerce);
+	pStream->Read(&m_iPeaceAngerTimes100);
+	pStream->Read(&m_iNumUnitsKilled);
+	pStream->Read(&m_iNumCitiesConquered);
+	pStream->Read(&m_iRevolutionAnarchyTurns);
+	pStream->Read(&m_iAnarchyTurnsSpent);
+	pStream->Read(GC.getNumUnitClassInfos(), m_paiLearnedUnit);
+	pStream->Read(GC.getNumBuildingClassInfos(), m_paiLearnedBuilding);
+	pStream->Read(MAX_PLAYERS, m_abCityConqueredBy);
+	pStream->Read(GC.getNumTraitInfos(), m_paiTraitTurns);
+	pStream->Read((int*)&m_eLastConqueror);
+	pStream->Read(&m_iRandomBasicTraitTurn);
+	pStream->Read(GC.getNumTraitInfos(), m_paiRandomBasicTrait);
+	pStream->Read(MAX_PLAYERS, m_abFriendlyTraitGainedFrom);
+
+	// Civic slots: the slots after slot 0 (BtS reads slot 0)
+	for (iI = GC.getNumCivicOptionInfos(); iI < getNumCivicEntries(); iI++)
+	{
+		pStream->Read((int*)&m_paeCivics[iI]);
+	}
+
+	// ExplorationRewards of the traits
+	pStream->Read(NUM_EXPLORE_PLOT_TYPES, m_aiExploredPlotCount);
+	pStream->Read(NUM_EXPLORE_PLOT_TYPES * NUM_COMMERCE_TYPES, m_aiExplorationRemainder);
+
+	// FoundingVassal of the traits
+	pStream->Read(&m_bFoundingVassalDone);
+	pStream->Read(&m_bFoundingVassal);
+	pStream->Read((int*)&m_eAIHandicap);
+	pStream->Read(GC.getNumTraitInfos(), m_paiTraitCounter);
+
+	// AttitudeCombatPercents of the traits
+	pStream->Read(NUM_ATTITUDE_TYPES, m_aiAttitudeCombatCount);
+
+	// FoundingOverlord and iTributeDemandTurns of the traits
+	pStream->Read(&m_bFoundingOverlordDone);
+	pStream->Read((int*)&m_eFoundingOverlord);
+	pStream->Read(&m_iIndependenceState);
+	pStream->Read(&m_iIndependenceWarTurn);
+	pStream->Read(&m_iLastTributeDemandTurn);
+
+	// Liberation of the traits; iCostGrowthPercent of the units
+	pStream->Read(MAX_PLAYERS, m_aiLiberationAttitude);
+	pStream->Read(GC.getNumUnitClassInfos(), m_paiUnitClassTrained);
+
+	// Excommunication and crusade
+	pStream->Read(&iValue);
+	m_eExcommunicationReligion = (ReligionTypes)iValue;
+	pStream->Read(&m_iExcommunicationUnhappiness);
+	pStream->Read(&m_iExcommunicationAttitude);
+	pStream->Read(&m_iExcommunicationDecayTurns);
+	pStream->Read(&m_iExcommunicationDecayTimer);
+	pStream->Read(&iValue);
+	m_eCrusadeVote = (VoteTypes)iValue;
+	pStream->Read(&m_iCrusadeTurns);
+	pStream->Read(MAX_PLAYERS, m_abCrusader);
+	pStream->Read(&m_iCrusadeCooldown);
+
+	// bStockEspionageBeforeContact and Barbarian/bUseBonuses of the traits
+	pStream->Read(&m_iStockedEspionage);
+	pStream->Read(GC.getNumBonusInfos(), m_paiBarbarianBonus);
+
+	// The vote and the vote source of the excommunication
+	pStream->Read(&iValue);
+	m_eExcommunicationVote = (VoteTypes)iValue;
+	pStream->Read(&iValue);
+	m_eExcommunicationVoteSource = (VoteSourceTypes)iValue;
+
+	// The religion of the crusade and the golden ages of setIndependenceMaster
+	if (uiFlag > 1)
+	{
+		pStream->Read(&iValue);
+		m_eCrusadeReligion = (ReligionTypes)iValue;
+		pStream->Read(&m_iIndependencePeacePercent);
+		pStream->Read(&m_iIndependenceCityPercent);
+		pStream->Read(&m_iIndependenceEliminatePercent);
+	}
+
+	// Not saved: the traits held are counted again
+	m_bHeldTraitsDirty = true;
+}
+
+
+// --- CvCity
+
+// From the constructor, before reset: the arrays of a fixed size and the pointers
+void CvCity::constructTraitWorkshop()
+{
+	m_aiDynamicBuildingYield = new int[NUM_YIELD_TYPES];
+	m_aiAngryYield = new int[NUM_YIELD_TYPES];
+	m_aiUnhealthyYield = new int[NUM_YIELD_TYPES];
+	m_aiAngryCommerce = new int[NUM_COMMERCE_TYPES];
+	m_aiUnhealthyCommerce = new int[NUM_COMMERCE_TYPES];
+
+	m_paiAbsorbedBonus = NULL;	// added by Trait Workshop
+	m_paiBuildingChangeSpecialist = NULL;
+}
+
+// From the destructor, at the end
+void CvCity::destructTraitWorkshop()
+{
+	SAFE_DELETE_ARRAY(m_aiDynamicBuildingYield);
+	SAFE_DELETE_ARRAY(m_aiAngryYield);
+	SAFE_DELETE_ARRAY(m_aiUnhealthyYield);
+	SAFE_DELETE_ARRAY(m_aiAngryCommerce);
+	SAFE_DELETE_ARRAY(m_aiUnhealthyCommerce);
+}
+
+// From reset, after the arrays of BtS. The arrays that depend on the numbers of the infos are made only after the
+// constructor, as in BtS
+void CvCity::resetTraitWorkshop(bool bConstructorCall)
+{
+	int iI;
+
+	m_iPlotRadius = CITY_PLOTS_DEFAULT_RADIUS;
+	m_iImprovementProduction = 0;
+	m_eFormerCapitalOwner = NO_PLAYER;
+	m_bAcquiredByConquest = false;
+	m_iAqueductSourceX = INVALID_PLOT_COORD;	// added by Trait Workshop
+	m_iAqueductSourceY = INVALID_PLOT_COORD;	// added by Trait Workshop
+	m_bAqueductFreshWater = false;	// added by Trait Workshop
+	m_iCultureRange = NO_CULTURELEVEL;
+	m_eHurriedUnit = NO_UNIT;
+	m_eHurriedUnitHurry = NO_HURRY;
+	m_eRevealedWonderProduction = NO_BUILDING;
+
+	for (iI = 0; iI < NUM_YIELD_TYPES; iI++)
+	{
+		m_aiDynamicBuildingYield[iI] = 0;
+		m_aiAngryYield[iI] = 0;
+		m_aiUnhealthyYield[iI] = 0;
+		m_aiBonusCountYield[iI] = 0;	// added by Trait Workshop
+	}
+
+	for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
+	{
+		m_aiAngryCommerce[iI] = 0;
+		m_aiUnhealthyCommerce[iI] = 0;
+	}
+
+	if (!bConstructorCall)
+	{
+		m_paiAbsorbedBonus = new int[GC.getNumBonusInfos()];	// added by Trait Workshop
+		for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
+		{
+			m_paiAbsorbedBonus[iI] = 0;
+		}
+
+		m_paiBuildingChangeSpecialist = new int[GC.getNumSpecialistInfos()];
+		for (iI = 0; iI < GC.getNumSpecialistInfos(); iI++)
+		{
+			m_paiBuildingChangeSpecialist[iI] = 0;
+		}
+	}
+}
+
+// From uninit, at the start
+void CvCity::uninitTraitWorkshop()
+{
+	SAFE_DELETE_ARRAY(m_paiAbsorbedBonus);	// added by Trait Workshop
+	SAFE_DELETE_ARRAY(m_paiBuildingChangeSpecialist);
+}
+
+void CvCity::writeTraitWorkshop(FDataStreamBase* pStream)
+{
+	uint uiFlag = 1;
+	pStream->Write(uiFlag);		// flag of the block
+
+	// City plot radius: the radius and the plots after the 21 of BtS
+	pStream->Write(m_iPlotRadius);
+	pStream->Write(NUM_MAX_CITY_PLOTS - NUM_DEFAULT_CITY_PLOTS, &m_pabWorkingPlot[NUM_DEFAULT_CITY_PLOTS]);
+
+	// The changes of the buildings by world wonders and techs, per angry citizen and per unhealthiness; iCultureRangeChange
+	pStream->Write(NUM_YIELD_TYPES, m_aiDynamicBuildingYield);
+	pStream->Write(GC.getNumSpecialistInfos(), m_paiBuildingChangeSpecialist);
+	pStream->Write(NUM_YIELD_TYPES, m_aiAngryYield);
+	pStream->Write(NUM_YIELD_TYPES, m_aiUnhealthyYield);
+	pStream->Write(NUM_COMMERCE_TYPES, m_aiAngryCommerce);
+	pStream->Write(NUM_COMMERCE_TYPES, m_aiUnhealthyCommerce);
+	pStream->Write(m_iCultureRange);
+
+	// HurryUnitExperiences; the production of the improvements; the former owner of a capital and the conquest
+	pStream->Write(m_eHurriedUnit);
+	pStream->Write(m_eHurriedUnitHurry);
+	pStream->Write(m_iImprovementProduction);
+	pStream->Write(m_eFormerCapitalOwner);
+	pStream->Write(m_bAcquiredByConquest);
+
+	// The absorbed bonuses; Water/LongAqueduct and BonusCountYields of the traits
+	pStream->Write(GC.getNumBonusInfos(), m_paiAbsorbedBonus);
+	pStream->Write(m_iAqueductSourceX);
+	pStream->Write(m_iAqueductSourceY);
+	pStream->Write(m_bAqueductFreshWater);
+	pStream->Write(NUM_YIELD_TYPES, m_aiBonusCountYield);
+}
+
+void CvCity::readTraitWorkshop(FDataStreamBase* pStream)
+{
+	uint uiFlag = 0;
+	pStream->Read(&uiFlag);		// flag of the block
+
+	// City plot radius: the radius and the plots after the 21 of BtS
+	pStream->Read(&m_iPlotRadius);
+	pStream->Read(NUM_MAX_CITY_PLOTS - NUM_DEFAULT_CITY_PLOTS, &m_pabWorkingPlot[NUM_DEFAULT_CITY_PLOTS]);
+
+	// The changes of the buildings by world wonders and techs, per angry citizen and per unhealthiness; iCultureRangeChange
+	pStream->Read(NUM_YIELD_TYPES, m_aiDynamicBuildingYield);
+	pStream->Read(GC.getNumSpecialistInfos(), m_paiBuildingChangeSpecialist);
+	pStream->Read(NUM_YIELD_TYPES, m_aiAngryYield);
+	pStream->Read(NUM_YIELD_TYPES, m_aiUnhealthyYield);
+	pStream->Read(NUM_COMMERCE_TYPES, m_aiAngryCommerce);
+	pStream->Read(NUM_COMMERCE_TYPES, m_aiUnhealthyCommerce);
+	pStream->Read(&m_iCultureRange);
+
+	// HurryUnitExperiences; the production of the improvements; the former owner of a capital and the conquest
+	pStream->Read((int*)&m_eHurriedUnit);
+	pStream->Read((int*)&m_eHurriedUnitHurry);
+	pStream->Read(&m_iImprovementProduction);
+	pStream->Read((int*)&m_eFormerCapitalOwner);
+	pStream->Read(&m_bAcquiredByConquest);
+
+	// The absorbed bonuses; Water/LongAqueduct and BonusCountYields of the traits
+	pStream->Read(GC.getNumBonusInfos(), m_paiAbsorbedBonus);
+	pStream->Read(&m_iAqueductSourceX);
+	pStream->Read(&m_iAqueductSourceY);
+	pStream->Read(&m_bAqueductFreshWater);
+	pStream->Read(NUM_YIELD_TYPES, m_aiBonusCountYield);
+
+	// Not saved: the wonder in production when the game was saved counts as announced
+	m_eRevealedWonderProduction = getProductionBuilding();
+	if (m_eRevealedWonderProduction != NO_BUILDING && !isWorldWonderClass((BuildingClassTypes)GC.getBuildingInfo(m_eRevealedWonderProduction).getBuildingClassType()))
+	{
+		m_eRevealedWonderProduction = NO_BUILDING;
+	}
+}
+
+
+// --- CvCityAI
+
+void CvCityAI::AI_writeTraitWorkshop(FDataStreamBase* pStream)
+{
+	uint uiFlag = 1;
+	pStream->Write(uiFlag);		// flag of the block
+
+	// City plot radius: the plots after the 21 of BtS
+	pStream->Write(NUM_MAX_CITY_PLOTS - NUM_DEFAULT_CITY_PLOTS, &m_aiBestBuildValue[NUM_DEFAULT_CITY_PLOTS]);
+	pStream->Write(NUM_MAX_CITY_PLOTS - NUM_DEFAULT_CITY_PLOTS, (int*)&m_aeBestBuild[NUM_DEFAULT_CITY_PLOTS]);
+}
+
+void CvCityAI::AI_readTraitWorkshop(FDataStreamBase* pStream)
+{
+	uint uiFlag = 0;
+	pStream->Read(&uiFlag);		// flag of the block
+
+	// City plot radius: the plots after the 21 of BtS
+	pStream->Read(NUM_MAX_CITY_PLOTS - NUM_DEFAULT_CITY_PLOTS, &m_aiBestBuildValue[NUM_DEFAULT_CITY_PLOTS]);
+	pStream->Read(NUM_MAX_CITY_PLOTS - NUM_DEFAULT_CITY_PLOTS, (int*)&m_aeBestBuild[NUM_DEFAULT_CITY_PLOTS]);
+}
+
+
+// --- CvUnit
+
+// From reset, after the unit type: the bonus affinities come from the unit type
+void CvUnit::resetTraitWorkshop()
+{
+	m_iCombatPercentInBorders = 0;
+	m_iCombatPercentOverseas = 0;
+	m_iOtherReligionCombatPercent = 0;
+	m_iStateReligionCityAttack = 0;
+	m_iConqueredCityAttack = 0;
+	m_iRivalTerritoryCount = 0;
+	m_iRiverNavigationCount = 0;
+	m_iRiverAttackCount = 0;
+	m_iForcedLaborCount = 0;
+	m_iConstructionCount = 0;
+	m_iConstructionWorkRate = 0;
+	m_iFreeEmbarkCount = 0;
+	m_iBuildingCombatCount = 0;
+	m_iEncirclementCount = 0;
+	m_iBonusCombatCount = 0;
+	m_iAttackFromPlotCount = 0;
+	m_iWarWearinessCombatPercent = 0;
+	m_iWarWearinessCombatMaxPercent = 0;
+	m_iStrongerEnemyCombatPercent = 0;
+	m_iFormerMasterCombatPercent = 0;
+	m_iRevengeCombatPercent = 0;
+	m_iDefenseCombatPercent = 0;
+	m_iTechGapPerTech = 0;
+	m_iTechGapPerTechCost = 0;
+	m_iTechGapMaxPercent = 0;
+	m_iAttitudeCombatCount = 0;
+	m_iAnarchyCombatPercent = 0;
+	m_iGoldenAgeCombatPercent = 0;
+	m_iNoDamagePenaltyCount = 0;
+	m_iHiddenNationalityCount = 0;
+	m_iDuration = 0;
+	m_iDelayedSpell = NO_SPELL;
+	m_bHasCasted = false;
+
+	// BonusAffinities of the unit type (added by Trait Workshop); setHasPromotion adds those of the promotions
+	m_aiBonusAffinity.clear();
+	if (NO_UNIT != m_eUnitType)
+	{
+		for (int iAffinityBonus = 0; iAffinityBonus < GC.getNumBonusInfos(); iAffinityBonus++)
+		{
+			changeBonusAffinity((BonusTypes)iAffinityBonus, m_pUnitInfo->getBonusAffinity(iAffinityBonus));
+		}
+	}
+}
+
+void CvUnit::writeTraitWorkshop(FDataStreamBase* pStream)
+{
+	uint uiFlag = 1;
+	pStream->Write(uiFlag);		// flag of the block
+
+	// Spells
+	pStream->Write(m_bHasCasted);
+	pStream->Write(m_iDuration);
+	pStream->Write(m_iDelayedSpell);
+}
+
+void CvUnit::readTraitWorkshop(FDataStreamBase* pStream)
+{
+	uint uiFlag = 0;
+	pStream->Read(&uiFlag);		// flag of the block
+
+	// Spells
+	pStream->Read(&m_bHasCasted);
+	pStream->Read(&m_iDuration);
+	pStream->Read(&m_iDelayedSpell);
+	if (m_iDelayedSpell >= GC.getNumSpellInfos())
+	{
+		m_iDelayedSpell = NO_SPELL;
+	}
+
+	// Not saved: the values of the promotions that setHasPromotion keeps
+	updatePromotionCounts();
+}
+
+
+// --- CvPlot
+
+// From reset
+void CvPlot::resetTraitWorkshop()
+{
+	m_iTransformProgress = 0;	// added by Trait Workshop
+	m_iAqueductCount = 0;	// added by Trait Workshop
+	m_iFreshWaterAqueductCount = 0;	// added by Trait Workshop
+	m_iLabyrinthWalls = 0;	// added by Trait Workshop
+}
+
+void CvPlot::writeTraitWorkshop(FDataStreamBase* pStream)
+{
+	uint uiFlag = 1;
+	pStream->Write(uiFlag);		// flag of the block
+
+	// Transform of the improvements; Water/LongAqueduct of the traits; the walls of the labyrinth
+	pStream->Write(m_iTransformProgress);
+	pStream->Write(m_iAqueductCount);
+	pStream->Write(m_iFreshWaterAqueductCount);
+	pStream->Write(m_iLabyrinthWalls);
+}
+
+void CvPlot::readTraitWorkshop(FDataStreamBase* pStream)
+{
+	uint uiFlag = 0;
+	pStream->Read(&uiFlag);		// flag of the block
+
+	// Transform of the improvements; Water/LongAqueduct of the traits; the walls of the labyrinth
+	pStream->Read(&m_iTransformProgress);
+	pStream->Read(&m_iAqueductCount);
+	pStream->Read(&m_iFreshWaterAqueductCount);
+	pStream->Read(&m_iLabyrinthWalls);
+}
+
+
+// --- CvTeam
+
+void CvTeam::writeTraitWorkshop(FDataStreamBase* pStream)
+{
+	uint uiFlag = 1;
+	pStream->Write(uiFlag);		// flag of the block
+
+	// The order of the circumnavigation; the wars declared on the team; the former masters
+	pStream->Write(m_iCircumnavigatedOrder);
+	pStream->Write(MAX_TEAMS, m_abWarDeclaredOn);
+	pStream->Write(MAX_TEAMS, m_abFormerMaster);
+}
+
+void CvTeam::readTraitWorkshop(FDataStreamBase* pStream)
+{
+	uint uiFlag = 0;
+	pStream->Read(&uiFlag);		// flag of the block
+
+	// The order of the circumnavigation; the wars declared on the team; the former masters
+	pStream->Read(&m_iCircumnavigatedOrder);
+	pStream->Read(MAX_TEAMS, m_abWarDeclaredOn);
+	pStream->Read(MAX_TEAMS, m_abFormerMaster);
+}
+
+
+// --- CvGame
+
+void CvGame::writeTraitWorkshop(FDataStreamBase* pStream)
+{
+	uint uiFlag = 1;
+	pStream->Write(uiFlag);		// flag of the block
+
+	// The AI observe mode. m_bObserveContinuous is not saved
+	pStream->Write(m_bObserveMode);
+}
+
+void CvGame::readTraitWorkshop(FDataStreamBase* pStream)
+{
+	uint uiFlag = 0;
+	pStream->Read(&uiFlag);		// flag of the block
+
+	// The AI observe mode. m_bObserveContinuous is not saved
+	pStream->Read(&m_bObserveMode);
+}
+
+
+// --- CvMap
+
+// From reset, after the wrapping of the map
+void CvMap::resetTraitWorkshop()
+{
+	// Regions (added by Trait Workshop)
+	m_bRegionsCalculated = false;
+	m_aiPlotRegion.clear();
+	m_abRegionNewWorld.clear();
+
+	// Mountain ranges (added by Trait Workshop)
+	m_bPeakRangesCalculated = false;
+	m_aiPlotPeakRange.clear();
+	m_aiPeakRangeTunnels.clear();
+
+	// MapWrap of the traits (added by Trait Workshop): the wrapping the map is made with stays under the traits gained later
+	m_bBaseWrapX = m_bWrapX;
+	m_bBaseWrapY = m_bWrapY;
+	m_bExtraWrapX = false;	// the edges and the ice of Python
+	m_bExtraWrapY = false;
+	m_bExtraMeltIce = false;
+
+	// MapWrap/bMeltIce of the traits (added by Trait Workshop)
+	m_bIceMelted = false;
+	m_aiMeltedIcePlots.clear();
+	m_aiMeltedIceFeatures.clear();
+	m_aiMeltedIceVarieties.clear();
+}
+
+void CvMap::writeTraitWorkshop(FDataStreamBase* pStream)
+{
+	int iI;
+
+	uint uiFlag = 2;
+	pStream->Write(uiFlag);		// flag of the block
+
+	// Regions
+	pStream->Write(m_bRegionsCalculated);
+	if (m_bRegionsCalculated)
+	{
+		pStream->Write((int)m_aiPlotRegion.size());
+		if (!m_aiPlotRegion.empty())
+		{
+			pStream->Write((int)m_aiPlotRegion.size(), &m_aiPlotRegion[0]);
+		}
+		pStream->Write((int)m_abRegionNewWorld.size());
+		for (iI = 0; iI < (int)m_abRegionNewWorld.size(); iI++)
+		{
+			pStream->Write((bool)m_abRegionNewWorld[iI]);
+		}
+	}
+
+	// MapWrap of the traits: the wrapping the map was made with
+	pStream->Write(m_bBaseWrapX);
+	pStream->Write(m_bBaseWrapY);
+
+	// MapWrap/bMeltIce of the traits
+	pStream->Write(m_bIceMelted);
+	pStream->Write((int)m_aiMeltedIcePlots.size());
+	if (!m_aiMeltedIcePlots.empty())
+	{
+		pStream->Write((int)m_aiMeltedIcePlots.size(), &m_aiMeltedIcePlots[0]);
+		pStream->Write((int)m_aiMeltedIceFeatures.size(), &m_aiMeltedIceFeatures[0]);
+		pStream->Write((int)m_aiMeltedIceVarieties.size(), &m_aiMeltedIceVarieties[0]);
+	}
+
+	// The edges and the ice of Python (uiFlag 2)
+	pStream->Write(m_bExtraWrapX);
+	pStream->Write(m_bExtraWrapY);
+	pStream->Write(m_bExtraMeltIce);
+}
+
+void CvMap::readTraitWorkshop(FDataStreamBase* pStream)
+{
+	int iNum;
+	int iI;
+	bool bNewWorld;
+
+	uint uiFlag = 0;
+	pStream->Read(&uiFlag);		// flag of the block
+
+	// Regions
+	pStream->Read(&m_bRegionsCalculated);
+	if (m_bRegionsCalculated)
+	{
+		pStream->Read(&iNum);
+		m_aiPlotRegion.resize(iNum);
+		if (iNum > 0)
+		{
+			pStream->Read(iNum, &m_aiPlotRegion[0]);
+		}
+		pStream->Read(&iNum);
+		m_abRegionNewWorld.resize(iNum);
+		for (iI = 0; iI < iNum; iI++)
+		{
+			pStream->Read(&bNewWorld);
+			m_abRegionNewWorld[iI] = bNewWorld;
+		}
+		if ((int)m_aiPlotRegion.size() != numPlotsINLINE())
+		{
+			m_bRegionsCalculated = false;
+		}
+	}
+
+	// MapWrap of the traits: the wrapping the map was made with
+	pStream->Read(&m_bBaseWrapX);
+	pStream->Read(&m_bBaseWrapY);
+
+	// MapWrap/bMeltIce of the traits
+	pStream->Read(&m_bIceMelted);
+	pStream->Read(&iNum);
+	m_aiMeltedIcePlots.resize(iNum);
+	m_aiMeltedIceFeatures.resize(iNum);
+	m_aiMeltedIceVarieties.resize(iNum);
+	if (iNum > 0)
+	{
+		pStream->Read(iNum, &m_aiMeltedIcePlots[0]);
+		pStream->Read(iNum, &m_aiMeltedIceFeatures[0]);
+		pStream->Read(iNum, &m_aiMeltedIceVarieties[0]);
+	}
+
+	// The edges and the ice of Python
+	if (uiFlag > 1)
+	{
+		pStream->Read(&m_bExtraWrapX);
+		pStream->Read(&m_bExtraWrapY);
+		pStream->Read(&m_bExtraMeltIce);
+	}
+}

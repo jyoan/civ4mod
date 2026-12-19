@@ -13,8 +13,8 @@ class CvPlotGroup;
 class CvArea;
 class CvGenericBuilding;
 class CvArtInfoBuilding;
-class CvSpecialistInfo;	// added by this mod
-struct CityCondition;	// CvInfos.h (added by this mod)
+class CvSpecialistInfo;	// added by Trait Workshop
+struct CityCondition;	// CvInfos.h (added by Trait Workshop)
 
 class CvCity : public CvDLLEntity
 {
@@ -30,7 +30,7 @@ public:
 
 	void kill(bool bUpdatePlotGroups);																								// Exposed to Python
 
-	// RelocateDirection of the projects (added by this mod, CvCityRelocate.cpp): the same city moves one plot, or across
+	// RelocateDirection of the projects (added by Trait Workshop, CvCityRelocate.cpp): the same city moves one plot, or across
 	// water, keeping all its data
 	CvPlot* getRelocatePlot(DirectionTypes eDirection) const;	// Exposed to Python: the plot it would move to, or NULL
 	bool canRelocate(DirectionTypes eDirection) const;			// Exposed to Python
@@ -46,7 +46,7 @@ public:
 	bool isCitySelected();
 	DllExport bool canBeSelected() const;
 	DllExport void updateSelectedCity(bool bTestProduction);
-	void updateCityScreenCamera() const;				// added by this mod
+	void updateCityScreenCamera() const;				// added by Trait Workshop
 
 	void updateYield();
 
@@ -60,7 +60,7 @@ public:
 
 	int getCityPlotIndex(const CvPlot* pPlot) const;				// Exposed to Python 
 	CvPlot* getCityIndexPlot(int iIndex) const;															// Exposed to Python
-	// City plot radius (added by this mod): the city uses the city plot indexes below getNumCityPlots()
+	// City plot radius (added by Trait Workshop): the city uses the city plot indexes below getNumCityPlots()
 	int getPlotRadius() const;				// Exposed to Python
 	int getNumCityPlots() const;				// Exposed to Python
 	void setPlotRadius(int iNewValue);
@@ -137,11 +137,11 @@ public:
 	int getProductionModifier() const;																						// Exposed to Python
 	int getProductionModifier(UnitTypes eUnit) const;															// Exposed to Python
 	int getProductionModifier(BuildingTypes eBuilding) const;											// Exposed to Python
-	int getCapitalBuildingProductionModifier(BuildingTypes eBuilding) const;	// added by this mod
-	int countCityPlots(TerrainTypes eTerrain, FeatureTypes eFeature) const;	// added by this mod. Exposed to Python
-	int getCityPlotBuildingProductionModifier(BuildingTypes eBuilding) const;	// added by this mod. Exposed to Python
-	int getCityEffectBuildingProductionModifier(BuildingTypes eBuilding) const;	// added by this mod: CityEffects of the traits. Exposed to Python
-	void doWonderCompletedTraits(BuildingTypes eBuilding, int iProductionNeeded);	// added by this mod
+	int getCapitalBuildingProductionModifier(BuildingTypes eBuilding) const;	// added by Trait Workshop
+	int countCityPlots(TerrainTypes eTerrain, FeatureTypes eFeature) const;	// added by Trait Workshop. Exposed to Python
+	int getCityPlotBuildingProductionModifier(BuildingTypes eBuilding) const;	// added by Trait Workshop. Exposed to Python
+	int getCityEffectBuildingProductionModifier(BuildingTypes eBuilding) const;	// added by Trait Workshop: CityEffects of the traits. Exposed to Python
+	void doWonderCompletedTraits(BuildingTypes eBuilding, int iProductionNeeded);	// added by Trait Workshop
 	int getProductionModifier(ProjectTypes eProject) const;												// Exposed to Python
 
 	int getOverflowProductionDifference(int iProductionNeeded, int iProduction, int iProductionModifier, int iDiff, int iModifiedProduction) const;
@@ -157,8 +157,8 @@ public:
 	int getConscriptPopulation() const;																// Exposed to Python
 	int conscriptMinCityPopulation() const;																			// Exposed to Python
 	int flatConscriptAngerLength() const;																				// Exposed to Python
-	int conscriptMinCulturePercent() const;	// added by this mod
-	int conscriptPopAnger() const;	// added by this mod
+	int conscriptMinCulturePercent() const;	// added by Trait Workshop
+	int conscriptPopAnger() const;	// added by Trait Workshop
 	bool canConscript() const;																				// Exposed to Python
 	void conscript();																											// Exposed to Python
 
@@ -171,10 +171,10 @@ public:
 	void processBuilding(BuildingTypes eBuilding, int iChange, bool bObsolete = false);
 	void processProcess(ProcessTypes eProcess, int iChange);
 	void processSpecialist(SpecialistTypes eSpecialist, int iChange);
-	void processSpecialistCityEffects(SpecialistTypes eSpecialist, int iChange);	// added by this mod
-	bool hasSpecialistFlag(bool (CvSpecialistInfo::*pfFlag)() const) const;	// added by this mod
-	bool isNoAnarchyDisorder() const;	// Exposed to Python, added by this mod
-	bool isAnyExtraSpecialistCommerce() const;	// added by this mod
+	void processSpecialistCityEffects(SpecialistTypes eSpecialist, int iChange);	// added by Trait Workshop
+	bool hasSpecialistFlag(bool (CvSpecialistInfo::*pfFlag)() const) const;	// added by Trait Workshop
+	bool isNoAnarchyDisorder() const;	// Exposed to Python, added by Trait Workshop
+	bool isAnyExtraSpecialistCommerce() const;	// added by Trait Workshop
 
 	HandicapTypes getHandicapType() const;												// Exposed to Python
 	CivilizationTypes getCivilizationType() const;								// Exposed to Python
@@ -191,10 +191,10 @@ public:
 
 	bool isCapital() const;																				// Exposed to Python
 	bool isCoastal(int iMinWaterSize) const;																									// Exposed to Python
-	bool isCityConditionMet(const CityCondition& kCondition) const;	// added by this mod: CityCondition of the CityEffects
-	static bool isNewCityConditionMet(const CityCondition& kCondition, const CvPlot* pPlot, PlayerTypes ePlayer);	// added by this mod
-	void updateCityEffects(bool bTradeRoutes = true);	// added by this mod: CityEffects of the traits
-	// LongAqueduct of the traits (added by this mod): see CvAqueduct.cpp
+	bool isCityConditionMet(const CityCondition& kCondition) const;	// added by Trait Workshop: CityCondition of the CityEffects
+	static bool isNewCityConditionMet(const CityCondition& kCondition, const CvPlot* pPlot, PlayerTypes ePlayer);	// added by Trait Workshop
+	void updateCityEffects(bool bTradeRoutes = true);	// added by Trait Workshop: CityEffects of the traits
+	// LongAqueduct of the traits (added by Trait Workshop): see CvAqueduct.cpp
 	CvPlot* getAqueductSource() const;
 	int getAqueductLength() const;	// Exposed to Python
 	int getAqueductHealth() const;
@@ -239,8 +239,8 @@ public:
 	int growthThreshold() const;																	// Exposed to Python
 
 	int productionLeft() const;																							// Exposed to Python
-	int hurryCost(bool bExtra, HurryTypes eHurry = NO_HURRY) const;	// eHurry: Hurrys of the traits (added by this mod);																				// Exposed to Python
-	int getHurryCostModifier(bool bIgnoreNew = false, HurryTypes eHurry = NO_HURRY) const;	// eHurry: Hurrys of the traits (added by this mod)
+	int hurryCost(bool bExtra, HurryTypes eHurry = NO_HURRY) const;	// eHurry: Hurrys of the traits (added by Trait Workshop);																				// Exposed to Python
+	int getHurryCostModifier(bool bIgnoreNew = false, HurryTypes eHurry = NO_HURRY) const;	// eHurry: Hurrys of the traits (added by Trait Workshop)
 	int hurryGold(HurryTypes eHurry) const;												// Exposed to Python
 	int hurryPopulation(HurryTypes eHurry) const;									// Exposed to Python
 	int hurryProduction(HurryTypes eHurry) const;														// Exposed to Python
@@ -336,25 +336,25 @@ public:
 	void changeGreatPeopleProgress(int iChange);										// Exposed to Python
 
 	int getNumWorldWonders() const;																				// Exposed to Python
-	int calculateDynamicBuildingYield(YieldTypes eIndex) const;		// added by this mod
-	int getDynamicBuildingYieldByBuilding(YieldTypes eIndex, BuildingTypes eBuilding) const;	// added by this mod
-	int getDynamicBuildingYield(YieldTypes eIndex) const;			// added by this mod: the part of the base yield rate
-	void updateDynamicBuildingYields();								// added by this mod
-	int getAngryYield(YieldTypes eIndex) const;						// added by this mod: the part of the base yield rate
-	int getUnhealthyYield(YieldTypes eIndex) const;					// added by this mod: the part of the base yield rate
-	int getAngryCommerce(CommerceTypes eIndex) const;				// added by this mod: the part of the base commerce rate
-	int getUnhealthyCommerce(CommerceTypes eIndex) const;			// added by this mod: the part of the base commerce rate
+	int calculateDynamicBuildingYield(YieldTypes eIndex) const;		// added by Trait Workshop
+	int getDynamicBuildingYieldByBuilding(YieldTypes eIndex, BuildingTypes eBuilding) const;	// added by Trait Workshop
+	int getDynamicBuildingYield(YieldTypes eIndex) const;			// added by Trait Workshop: the part of the base yield rate
+	void updateDynamicBuildingYields();								// added by Trait Workshop
+	int getAngryYield(YieldTypes eIndex) const;						// added by Trait Workshop: the part of the base yield rate
+	int getUnhealthyYield(YieldTypes eIndex) const;					// added by Trait Workshop: the part of the base yield rate
+	int getAngryCommerce(CommerceTypes eIndex) const;				// added by Trait Workshop: the part of the base commerce rate
+	int getUnhealthyCommerce(CommerceTypes eIndex) const;			// added by Trait Workshop: the part of the base commerce rate
 	int getMiseryYieldByBuilding(YieldTypes eIndex, BuildingTypes eBuilding) const;			// Exposed to Python
 	int getMiseryCommerceByBuilding(CommerceTypes eIndex, BuildingTypes eBuilding) const;	// Exposed to Python
-	void updateMiseryChanges();										// added by this mod
-	void doRevealedWonderAnnouncement();								// added by this mod
-	void doBuildingPythonHook(BuildingTypes eBuilding, bool bBuilt);	// added by this mod: PyOnBuilt / PyOnBeginTurn
-	bool isBuildingChangeActive(int iSourceType, int iSource) const;	// added by this mod
-	int getBuildingChangeTotal(BuildingTypes eBuilding, int iEffect, int iIndex) const;	// added by this mod: for one building
-	void updateBuildingChangeSpecialists();							// added by this mod
-	void updateBuildingChangesForBonus(BonusTypes eBonus);			// added by this mod
-	int getBuildingPopulationHappiness(BuildingTypes eBuilding) const;	// added by this mod: for one building
-	int getBuildingPopulationHealth(BuildingTypes eBuilding) const;		// added by this mod: for one building
+	void updateMiseryChanges();										// added by Trait Workshop
+	void doRevealedWonderAnnouncement();								// added by Trait Workshop
+	void doBuildingPythonHook(BuildingTypes eBuilding, bool bBuilt);	// added by Trait Workshop: PyOnBuilt / PyOnBeginTurn
+	bool isBuildingChangeActive(int iSourceType, int iSource) const;	// added by Trait Workshop
+	int getBuildingChangeTotal(BuildingTypes eBuilding, int iEffect, int iIndex) const;	// added by Trait Workshop: for one building
+	void updateBuildingChangeSpecialists();							// added by Trait Workshop
+	void updateBuildingChangesForBonus(BonusTypes eBonus);			// added by Trait Workshop
+	int getBuildingPopulationHappiness(BuildingTypes eBuilding) const;	// added by Trait Workshop: for one building
+	int getBuildingPopulationHealth(BuildingTypes eBuilding) const;		// added by Trait Workshop: for one building
 	void changeNumWorldWonders(int iChange);
 
 	int getNumTeamWonders() const;																				// Exposed to Python
@@ -383,7 +383,7 @@ public:
 	int calculateCorporationMaintenanceTimes100(CorporationTypes eCorporation) const;									// Exposed to Python
 	int calculateCorporationMaintenanceTimes100() const;									// Exposed to Python
 	int calculateBaseMaintenanceTimes100() const;
-	bool isDistantTradeRoute(const CvCity* pOtherCity) const;	// added by this mod
+	bool isDistantTradeRoute(const CvCity* pOtherCity) const;	// added by Trait Workshop
 	int getMaintenanceModifier() const;													// Exposed to Python
 	void changeMaintenanceModifier(int iChange);													
 
@@ -447,25 +447,25 @@ public:
 
 	int getFeatureGoodHappiness() const;																	// Exposed to Python
 	int getFeatureBadHappiness() const;																		// Exposed to Python
-	int getSpecialistFeatureHappiness(FeatureTypes eFeature) const;	// added by this mod
+	int getSpecialistFeatureHappiness(FeatureTypes eFeature) const;	// added by Trait Workshop
 	void updateFeatureHappiness();
 
 	int getBonusGoodHappiness() const;																		// Exposed to Python  
-	int getTraitReligionHappiness() const;	// added by this mod: iHappinessPerReligion of the traits
-	int getExcommunicationUnhappiness() const;	// added by this mod: Excommunication of the votes
-	int getTraitReligionCommerce(CommerceTypes eIndex) const;	// added by this mod: CommercePerReligion of the traits
-	int getTraitWorldWonderCommerce(CommerceTypes eIndex) const;	// added by this mod: (Global)WorldWonderCommerceChanges of the traits
-	int getNearbyCityCommerce(CommerceTypes eIndex) const;	// added by this mod: NearbyCityCommerce of the traits
-	int getSpecialistGoodHappiness() const;	// added by this mod
-	int getSpecialistBadHappiness() const;	// added by this mod
-	int getSpecialistGoodHealth() const;	// added by this mod
-	int getSpecialistBadHealth() const;	// added by this mod
-	int getStateReligionTraitHealth() const;	// added by this mod: iStateReligionHealth of the traits
-	int getTraitReligionHealth() const;	// added by this mod: iHealthPerReligion of the traits
-	int getTraitBonusHappiness(bool bGood) const;	// added by this mod: BonusHappinessChanges of the traits
-	int getTraitBonusHealth(bool bGood) const;	// added by this mod: BonusHealthChanges of the traits
-	int getTraitCityTerrainYield(YieldTypes eIndex) const;	// added by this mod: TerrainYieldPercents of the CityEffects of the traits
-	// The CityEffects of the traits of the owner whose condition the city meets (added by this mod)
+	int getTraitReligionHappiness() const;	// added by Trait Workshop: iHappinessPerReligion of the traits
+	int getExcommunicationUnhappiness() const;	// added by Trait Workshop: Excommunication of the votes
+	int getTraitReligionCommerce(CommerceTypes eIndex) const;	// added by Trait Workshop: CommercePerReligion of the traits
+	int getTraitWorldWonderCommerce(CommerceTypes eIndex) const;	// added by Trait Workshop: (Global)WorldWonderCommerceChanges of the traits
+	int getNearbyCityCommerce(CommerceTypes eIndex) const;	// added by Trait Workshop: NearbyCityCommerce of the traits
+	int getSpecialistGoodHappiness() const;	// added by Trait Workshop
+	int getSpecialistBadHappiness() const;	// added by Trait Workshop
+	int getSpecialistGoodHealth() const;	// added by Trait Workshop
+	int getSpecialistBadHealth() const;	// added by Trait Workshop
+	int getStateReligionTraitHealth() const;	// added by Trait Workshop: iStateReligionHealth of the traits
+	int getTraitReligionHealth() const;	// added by Trait Workshop: iHealthPerReligion of the traits
+	int getTraitBonusHappiness(bool bGood) const;	// added by Trait Workshop: BonusHappinessChanges of the traits
+	int getTraitBonusHealth(bool bGood) const;	// added by Trait Workshop: BonusHealthChanges of the traits
+	int getTraitCityTerrainYield(YieldTypes eIndex) const;	// added by Trait Workshop: TerrainYieldPercents of the CityEffects of the traits
+	// The CityEffects of the traits of the owner whose condition the city meets (added by Trait Workshop)
 	int getCityEffectHappiness() const;	// iHappiness
 	int getCityEffectHealth() const;	// iHealth
 	int getCityEffectFreeSpecialist() const;	// iFreeSpecialist
@@ -474,12 +474,12 @@ public:
 	int getCityEffectCommerce(CommerceTypes eIndex) const;	// CommerceChanges
 	int getPopulationYield(YieldTypes eIndex) const;	// PopulationYieldPercents
 	int getPopulationCommerceTimes100(CommerceTypes eIndex) const;	// PopulationCommercePercents
-	int getCityEffectYieldModifier(YieldTypes eIndex) const;	// added by this mod: YieldModifiers of the CityEffects of the traits
-	int getCityEffectCommerceModifier(CommerceTypes eIndex, TraitTypes eTrait = NO_TRAIT) const;	// added by this mod: CommerceModifiers of the CityEffects
-	int getTraitCommerceHealth() const;	// added by this mod: CommerceHealths of the traits
-	int getTraitYield(YieldTypes eIndex) const;	// added by this mod: YieldChanges, YieldPerReligion, (Global)WorldWonderYieldChanges of the traits
-	int getGreatPeopleUnitRateWithTraits(UnitTypes eIndex) const;	// added by this mod: GreatPeopleClassRateModifiers of the traits
-	int getTraitGreatPeopleRateExtra() const;	// added by this mod
+	int getCityEffectYieldModifier(YieldTypes eIndex) const;	// added by Trait Workshop: YieldModifiers of the CityEffects of the traits
+	int getCityEffectCommerceModifier(CommerceTypes eIndex, TraitTypes eTrait = NO_TRAIT) const;	// added by Trait Workshop: CommerceModifiers of the CityEffects
+	int getTraitCommerceHealth() const;	// added by Trait Workshop: CommerceHealths of the traits
+	int getTraitYield(YieldTypes eIndex) const;	// added by Trait Workshop: YieldChanges, YieldPerReligion, (Global)WorldWonderYieldChanges of the traits
+	int getGreatPeopleUnitRateWithTraits(UnitTypes eIndex) const;	// added by Trait Workshop: GreatPeopleClassRateModifiers of the traits
+	int getTraitGreatPeopleRateExtra() const;	// added by Trait Workshop
 	int getBonusBadHappiness() const;																			// Exposed to Python  
 	void changeBonusGoodHappiness(int iChange);
 	void changeBonusBadHappiness(int iChange);
@@ -532,16 +532,16 @@ public:
 	void changeMaxFoodKeptPercent(int iChange);
 
 	int getOverflowProduction() const;																		// Exposed to Python
-	void doMultipleProduction(bool bWasFoodProduction);					// added by this mod
-	int doOverflowGold(int iLostProduction, int iItemProductionModifier, int iGoldPercent);	// added by this mod
+	void doMultipleProduction(bool bWasFoodProduction);					// added by Trait Workshop
+	int doOverflowGold(int iLostProduction, int iItemProductionModifier, int iGoldPercent);	// added by Trait Workshop
 	void setOverflowProduction(int iNewValue);											// Exposed to Python
 	void changeOverflowProduction(int iChange, int iProductionModifier);
 
 	int getFeatureProduction()const;																		// Exposed to Python
 	void setFeatureProduction(int iNewValue);											// Exposed to Python
 	void changeFeatureProduction(int iChange);
-	int getImprovementProduction() const;	// Exposed to Python: production from replacing improvements, spent like chopping (added by this mod)
-	void changeImprovementProduction(int iChange);	// Exposed to Python (added by this mod)
+	int getImprovementProduction() const;	// Exposed to Python: production from replacing improvements, spent like chopping (added by Trait Workshop)
+	void changeImprovementProduction(int iChange);	// Exposed to Python (added by Trait Workshop)
 
 	int getMilitaryProductionModifier() const;														// Exposed to Python
 	void changeMilitaryProductionModifier(int iChange);												
@@ -632,7 +632,7 @@ public:
 	void setAirliftTargeted(bool bNewValue);												// Exposed to Python
 
 	bool isWeLoveTheKingDay() const;														// Exposed to Python 
-	bool isTraitWeLoveTheKing() const;	// added by this mod: the roll of iWeLoveTheKingChance of the traits
+	bool isTraitWeLoveTheKing() const;	// added by Trait Workshop: the roll of iWeLoveTheKingChance of the traits
 	void setWeLoveTheKingDay(bool bNewValue);
 
 	bool isCitizensAutomated() const;														// Exposed to Python 
@@ -669,22 +669,23 @@ public:
 	PlayerTypes getOriginalOwner() const;																	// Exposed to Python
 	void setOriginalOwner(PlayerTypes eNewValue);
 
-	PlayerTypes getFormerCapitalOwner() const;	// Exposed to Python: the last player whose capital this city was (added by this mod)
-	void setFormerCapitalOwner(PlayerTypes eNewValue);	// added by this mod
-	bool isFormerForeignCapital() const;	// Exposed to Python: the capital of a player other than the owner (added by this mod)
-	bool isAcquiredByConquest() const;	// Exposed to Python: the owner took the city by conquest (added by this mod)
-	bool isConqueredForeignCity() const;	// added by this mod: the same, and the owner did not found it
-	void setAcquiredByConquest(bool bNewValue);	// added by this mod
+	PlayerTypes getFormerCapitalOwner() const;	// Exposed to Python: the last player whose capital this city was (added by Trait Workshop)
+	void setFormerCapitalOwner(PlayerTypes eNewValue);	// added by Trait Workshop
+	bool isFormerForeignCapital() const;	// Exposed to Python: the capital of a player other than the owner (added by Trait Workshop)
+	bool isAcquiredByConquest() const;	// Exposed to Python: the owner took the city by conquest (added by Trait Workshop)
+	bool isConqueredForeignCity() const;	// added by Trait Workshop: the same, and the owner did not found it
+	void setAcquiredByConquest(bool bNewValue);	// added by Trait Workshop
 
 	CultureLevelTypes getCultureLevel() const;														// Exposed to Python
-	int getCultureRange() const;																// Exposed to Python: how far the borders reach (added by this mod)
-	void updateCultureRange(bool bUpdatePlotGroups);										// added by this mod
-	void changeCultureRangeCitiesAround(const CvPlot* pCenter, int iChange);				// added by this mod: the culture range counted around pCenter
+	int getCultureRange() const;																// Exposed to Python: how far the borders reach (added by Trait Workshop)
+	void updateCultureRange(bool bUpdatePlotGroups);										// added by Trait Workshop
+	void initWiderBorderCulture(bool bBumpUnits);										// iCultureRangeChange of the traits at the founding (added by Trait Workshop)
+	void changeCultureRangeCitiesAround(const CvPlot* pCenter, int iChange);				// added by Trait Workshop: the culture range counted around pCenter
 	int getCultureThreshold() const;																	// Exposed to Python
 	static int getCultureThreshold(CultureLevelTypes eLevel);
 	void setCultureLevel(CultureLevelTypes eNewValue, bool bUpdatePlotGroups);
 	void updateCultureLevel(bool bUpdatePlotGroups);
-	CultureLevelTypes calculateCultureLevel() const;	// added by this mod (out of updateCultureLevel)
+	CultureLevelTypes calculateCultureLevel() const;	// added by Trait Workshop (out of updateCultureLevel)
 
 	int getSeaPlotYield(YieldTypes eIndex) const;																// Exposed to Python
 	void changeSeaPlotYield(YieldTypes eIndex, int iChange);
@@ -726,7 +727,7 @@ public:
 	int getCommerceFromPercent(CommerceTypes eIndex, int iYieldRate) const;			// Exposed to Python
 	int getBaseCommerceRate(CommerceTypes eIndex) const;												// Exposed to Python
 	int getBaseCommerceRateTimes100(CommerceTypes eIndex) const;												// Exposed to Python
-	int getSpecialistTypeExtraCommerce(CommerceTypes eIndex) const;	// added by this mod
+	int getSpecialistTypeExtraCommerce(CommerceTypes eIndex) const;	// added by Trait Workshop
 	int getTotalCommerceRateModifier(CommerceTypes eIndex) const;								// Exposed to Python
 	void updateCommerce(CommerceTypes eIndex);
 	void updateCommerce();
@@ -756,7 +757,7 @@ public:
 	void updateCorporationYield(YieldTypes eIndex);
 	void updateCorporationBonus();
 
-	// BonusCountYields of the traits (added by this mod): base yields for each copy of the bonuses of the city
+	// BonusCountYields of the traits (added by Trait Workshop): base yields for each copy of the bonuses of the city
 	int getBonusCountYield(YieldTypes eIndex) const;
 	void updateBonusCountYields();
 
@@ -787,7 +788,7 @@ public:
 
 	int getNumRevolts(PlayerTypes eIndex) const;
 	void changeNumRevolts(PlayerTypes eIndex, int iChange);
-	int getRevoltTestProbability(PlayerTypes eCulturalOwner = NO_PLAYER) const;	// eCulturalOwner added by this mod
+	int getRevoltTestProbability(PlayerTypes eCulturalOwner = NO_PLAYER) const;	// eCulturalOwner added by Trait Workshop
 
 	bool isTradeRoute(PlayerTypes eIndex) const;																	// Exposed to Python
 	void setTradeRoute(PlayerTypes eIndex, bool bNewValue);
@@ -813,16 +814,16 @@ public:
 
 	int getFreeBonus(BonusTypes eIndex) const;																		// Exposed to Python
 	void changeFreeBonus(BonusTypes eIndex, int iChange);																		// Exposed to Python
-	// Transform of the improvements (added by this mod): bonuses the city absorbed from transformed improvements, part of getFreeBonus
+	// Transform of the improvements (added by Trait Workshop): bonuses the city absorbed from transformed improvements, part of getFreeBonus
 	int getAbsorbedBonus(BonusTypes eIndex) const;	// Exposed to Python
 	void changeAbsorbedBonus(BonusTypes eIndex, int iChange);
 
 	int getNumBonuses(BonusTypes eIndex) const;																		// Exposed to Python
 	bool hasBonus(BonusTypes eIndex) const;															// Exposed to Python
-	int getBonusEffectCount(BonusTypes eIndex) const;	// added by this mod
-	int getBonusCommerceRateModifier(CommerceTypes eIndex) const;	// added by this mod
-	int getBonusGreatPeopleRateModifier() const;	// added by this mod
-	void processBonusPresence(BonusTypes eBonus, int iChange);	// added by this mod
+	int getBonusEffectCount(BonusTypes eIndex) const;	// added by Trait Workshop
+	int getBonusCommerceRateModifier(CommerceTypes eIndex) const;	// added by Trait Workshop
+	int getBonusGreatPeopleRateModifier() const;	// added by Trait Workshop
+	void processBonusPresence(BonusTypes eBonus, int iChange);	// added by Trait Workshop
 	void changeNumBonuses(BonusTypes eIndex, int iChange);
 
 	int getNumCorpProducedBonuses(BonusTypes eIndex) const;
@@ -877,27 +878,27 @@ public:
 	int getFreeSpecialistCount(SpecialistTypes eIndex) const;					// Exposed to Python
 	void setFreeSpecialistCount(SpecialistTypes eIndex, int iNewValue);			// Exposed to Python
 	void changeFreeSpecialistCount(SpecialistTypes eIndex, int iChange);		// Exposed to Python
-	bool hasPrereqAndSettledSpecialists(BuildingTypes eBuilding) const;	// added by this mod
-	bool hasPrereqOrSettledSpecialists(BuildingTypes eBuilding) const;	// added by this mod
-	bool canUnsettleGreatPerson(SpecialistTypes eSpecialist) const;	// Exposed to Python, added by this mod
-	bool unsettleGreatPerson(SpecialistTypes eSpecialist);	// Exposed to Python, added by this mod
-	int getTotalGreatPeopleUnitProgress() const;	// Exposed to Python, added by this mod
-	int getGreatPeopleHurryPoints() const;	// Exposed to Python, added by this mod
-	int getGreatPeopleHurryCost() const;	// Exposed to Python, added by this mod
-	const char* getGreatPeopleHurryDenial() const;	// added by this mod
-	bool canHurryGreatPeople() const;	// Exposed to Python, added by this mod
-	bool hurryGreatPeople();	// Exposed to Python, added by this mod
-	UnitTypes chooseGreatPeopleUnit();	// added by this mod
-	void createGreatPeopleFromProgress(UnitTypes eGreatPersonUnit);	// added by this mod
-	bool hasPrereqOrBuildingClasses(BuildingTypes eBuilding) const;	// added by this mod
-	bool hasPrereqNotInCityBuildingClasses(BuildingTypes eBuilding) const;	// added by this mod
-	bool hasPrereqOrTerrains(const std::vector<int>& aiTerrains) const;	// added by this mod
-	bool hasPrereqOrFeatures(const std::vector<int>& aiFeatures) const;	// added by this mod
-	bool hasPrereqOrImprovements(const std::vector<int>& aiImprovements) const;	// added by this mod
-	bool hasPrereqRawVicinityBonuses(const std::vector<int>& aiBonuses) const;	// added by this mod
-	bool hasPrereqVicinityBonuses(const std::vector<int>& aiBonuses) const;	// added by this mod
-	bool hasVicinityBonus(BonusTypes eBonus) const;	// added by this mod
-	bool hasCityPrereqs(UnitTypes eUnit, bool bContinue, bool bTestVisible) const;	// added by this mod
+	bool hasPrereqAndSettledSpecialists(BuildingTypes eBuilding) const;	// added by Trait Workshop
+	bool hasPrereqOrSettledSpecialists(BuildingTypes eBuilding) const;	// added by Trait Workshop
+	bool canUnsettleGreatPerson(SpecialistTypes eSpecialist) const;	// Exposed to Python, added by Trait Workshop
+	bool unsettleGreatPerson(SpecialistTypes eSpecialist);	// Exposed to Python, added by Trait Workshop
+	int getTotalGreatPeopleUnitProgress() const;	// Exposed to Python, added by Trait Workshop
+	int getGreatPeopleHurryPoints() const;	// Exposed to Python, added by Trait Workshop
+	int getGreatPeopleHurryCost() const;	// Exposed to Python, added by Trait Workshop
+	const char* getGreatPeopleHurryDenial() const;	// added by Trait Workshop
+	bool canHurryGreatPeople() const;	// Exposed to Python, added by Trait Workshop
+	bool hurryGreatPeople();	// Exposed to Python, added by Trait Workshop
+	UnitTypes chooseGreatPeopleUnit();	// added by Trait Workshop
+	void createGreatPeopleFromProgress(UnitTypes eGreatPersonUnit);	// added by Trait Workshop
+	bool hasPrereqOrBuildingClasses(BuildingTypes eBuilding) const;	// added by Trait Workshop
+	bool hasPrereqNotInCityBuildingClasses(BuildingTypes eBuilding) const;	// added by Trait Workshop
+	bool hasPrereqOrTerrains(const std::vector<int>& aiTerrains) const;	// added by Trait Workshop
+	bool hasPrereqOrFeatures(const std::vector<int>& aiFeatures) const;	// added by Trait Workshop
+	bool hasPrereqOrImprovements(const std::vector<int>& aiImprovements) const;	// added by Trait Workshop
+	bool hasPrereqRawVicinityBonuses(const std::vector<int>& aiBonuses) const;	// added by Trait Workshop
+	bool hasPrereqVicinityBonuses(const std::vector<int>& aiBonuses) const;	// added by Trait Workshop
+	bool hasVicinityBonus(BonusTypes eBonus) const;	// added by Trait Workshop
+	bool hasCityPrereqs(UnitTypes eUnit, bool bContinue, bool bTestVisible) const;	// added by Trait Workshop
 	int getAddedFreeSpecialistCount(SpecialistTypes eIndex) const;		// Exposed to Python
 
 	int getImprovementFreeSpecialists(ImprovementTypes eIndex) const;			// Exposed to Python
@@ -1017,6 +1018,17 @@ public:
 
 	void read(FDataStreamBase* pStream);
 	void write(FDataStreamBase* pStream);
+
+	// added by Trait Workshop: the initialization of the data of the mod (CvSaveBlocks.cpp)
+	void constructTraitWorkshop();
+	void destructTraitWorkshop();
+	void resetTraitWorkshop(bool bConstructorCall);
+	void uninitTraitWorkshop();
+	// added by Trait Workshop: the data of the mod at the end of the save (CvSaveBlocks.cpp), and the saves of BtS and of
+	// Trait Workshop before 3.0 (CvSaveLegacy.cpp)
+	void readTraitWorkshop(FDataStreamBase* pStream);
+	void writeTraitWorkshop(FDataStreamBase* pStream);
+	void readLegacy(FDataStreamBase* pStream, uint uiFlag);
 
 	virtual void AI_init() = 0;
 	virtual void AI_reset() = 0;
@@ -1142,7 +1154,7 @@ protected:
 	int m_iMaxFoodKeptPercent;
 	int m_iOverflowProduction;
 	int m_iFeatureProduction;
-	int m_iImprovementProduction;	// added by this mod
+	int m_iImprovementProduction;	// added by Trait Workshop
 	int m_iMilitaryProductionModifier;
 	int m_iSpaceProductionModifier;
 	int m_iExtraTradeRoutes;
@@ -1191,31 +1203,31 @@ protected:
 	PlayerTypes m_eOwner;
 	PlayerTypes m_ePreviousOwner;
 	PlayerTypes m_eOriginalOwner;
-	PlayerTypes m_eFormerCapitalOwner;	// the last player that had this city as its capital, NO_PLAYER if none (added by this mod)
-	bool m_bAcquiredByConquest;	// the owner took the city by conquest (Liberation of the traits, added by this mod)
-	int m_iAqueductSourceX;	// the source of the long aqueduct, INVALID_PLOT_COORD if none (LongAqueduct of the traits, added by this mod)
-	int m_iAqueductSourceY;	// added by this mod
-	bool m_bAqueductFreshWater;	// the plots count the long aqueduct as fresh water (added by this mod)
+	PlayerTypes m_eFormerCapitalOwner;	// the last player that had this city as its capital, NO_PLAYER if none (added by Trait Workshop)
+	bool m_bAcquiredByConquest;	// the owner took the city by conquest (Liberation of the traits, added by Trait Workshop)
+	int m_iAqueductSourceX;	// the source of the long aqueduct, INVALID_PLOT_COORD if none (LongAqueduct of the traits, added by Trait Workshop)
+	int m_iAqueductSourceY;	// added by Trait Workshop
+	bool m_bAqueductFreshWater;	// the plots count the long aqueduct as fresh water (added by Trait Workshop)
 	CultureLevelTypes m_eCultureLevel;
-	int m_iCultureRange;	// the culture level with iCultureRangeChange of the owner, as counted in the plots (added by this mod)
-	BuildingTypes m_eRevealedWonderProduction;	// the world wonder of the production at the last check, not saved (bRevealWonderProduction, added by this mod)
-	UnitTypes m_eHurriedUnit;	// the unit hurried this turn and how, for HurryUnitExperiences of the traits (added by this mod)
+	int m_iCultureRange;	// the culture level with iCultureRangeChange of the owner, as counted in the plots (added by Trait Workshop)
+	BuildingTypes m_eRevealedWonderProduction;	// the world wonder of the production at the last check, not saved (bRevealWonderProduction, added by Trait Workshop)
+	UnitTypes m_eHurriedUnit;	// the unit hurried this turn and how, for HurryUnitExperiences of the traits (added by Trait Workshop)
 	HurryTypes m_eHurriedUnitHurry;
 
 	int* m_aiSeaPlotYield;
 	int* m_aiRiverPlotYield;
-	int* m_aiAngryYield;		// the part of m_aiBaseYieldRate from the changes per angry citizen (added by this mod)
-	int* m_aiUnhealthyYield;	// the part of m_aiBaseYieldRate from the changes per unhealthiness (added by this mod)
-	int* m_aiAngryCommerce;		// the same for the base commerce rates (added by this mod)
-	int* m_aiUnhealthyCommerce;	// the same for the base commerce rates (added by this mod)
-	int* m_aiDynamicBuildingYield;	// the part of m_aiBaseYieldRate from the world wonder and tech changes of buildings (added by this mod)
+	int* m_aiAngryYield;		// the part of m_aiBaseYieldRate from the changes per angry citizen (added by Trait Workshop)
+	int* m_aiUnhealthyYield;	// the part of m_aiBaseYieldRate from the changes per unhealthiness (added by Trait Workshop)
+	int* m_aiAngryCommerce;		// the same for the base commerce rates (added by Trait Workshop)
+	int* m_aiUnhealthyCommerce;	// the same for the base commerce rates (added by Trait Workshop)
+	int* m_aiDynamicBuildingYield;	// the part of m_aiBaseYieldRate from the world wonder and tech changes of buildings (added by Trait Workshop)
 	int* m_aiBaseYieldRate;
 	int* m_aiYieldRateModifier;
 	int* m_aiPowerYieldRateModifier;
 	int* m_aiBonusYieldRateModifier;
 	int* m_aiTradeYield;
 	int* m_aiCorporationYield;
-	int m_aiBonusCountYield[NUM_YIELD_TYPES];	// added by this mod
+	int m_aiBonusCountYield[NUM_YIELD_TYPES];	// added by Trait Workshop
 	int* m_aiExtraSpecialistYield;
 	int* m_aiCommerceRate;
 	int* m_aiProductionToCommerceModifier;
@@ -1240,7 +1252,7 @@ protected:
 
 	int* m_paiNoBonus;
 	int* m_paiFreeBonus;
-	int* m_paiAbsorbedBonus;	// added by this mod
+	int* m_paiAbsorbedBonus;	// added by Trait Workshop
 	int* m_paiNumBonuses;
 	int* m_paiNumCorpProducedBonuses;
 	int* m_paiProjectProduction;
@@ -1254,7 +1266,7 @@ protected:
 	int* m_paiGreatPeopleUnitProgress;
 	int* m_paiSpecialistCount;
 	int* m_paiMaxSpecialistCount;
-	int* m_paiBuildingChangeSpecialist;	// the part of m_paiMaxSpecialistCount from the tech changes of buildings (added by this mod)
+	int* m_paiBuildingChangeSpecialist;	// the part of m_paiMaxSpecialistCount from the tech changes of buildings (added by Trait Workshop)
 	int* m_paiForceSpecialistCount;
 	int* m_paiFreeSpecialistCount;
 	int* m_paiImprovementFreeSpecialists;

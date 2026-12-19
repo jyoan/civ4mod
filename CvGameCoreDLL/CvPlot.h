@@ -18,7 +18,7 @@ class CvRoute;
 class CvRiver;
 class CvCity;
 class CvPlotGroup;
-class CvImprovementInfo;	// added by this mod
+class CvImprovementInfo;	// added by Trait Workshop
 class CvFeature;
 class CvUnit;
 class CvSymbol;
@@ -84,7 +84,7 @@ public:
 	bool isAdjacentToArea(const CvArea* pArea) const;																						// Exposed to Python
 	bool shareAdjacentArea( const CvPlot* pPlot) const;																					// Exposed to Python
 	bool isAdjacentToLand() const;																															// Exposed to Python 
-	bool isAdjacentToWater() const;		// added by this mod (spells, same as FFH2)
+	bool isAdjacentToWater() const;		// added by Trait Workshop (spells, same as FFH2)
 	bool isCoastalLand(int iMinWaterSize = -1) const;																																	// Exposed to Python
 
 	bool isVisibleWorked() const;
@@ -92,7 +92,7 @@ public:
 
 	DllExport bool isLake() const;																															// Exposed to Python
 	bool isFreshWater() const;																												// Exposed to Python
-	// Regions (added by this mod): see CvMap::calculateRegions
+	// Regions (added by Trait Workshop): see CvMap::calculateRegions
 	int getRegion() const;																			// Exposed to Python
 	bool isNewWorld() const;																		// Exposed to Python
 	bool isOverseas(PlayerTypes ePlayer) const;														// Exposed to Python
@@ -103,17 +103,17 @@ public:
 
 	DllExport bool isRiverMask() const;
 	DllExport bool isRiverCrossingFlowClockwise(DirectionTypes eDirection) const;
-	int getNumAdjacentPeaks() const;		// added by this mod
-	int getImprovementAdjacentYieldChange(ImprovementTypes eImprovement, YieldTypes eYield) const;	// added by this mod
-	void updateAdjacentImprovementYields();	// added by this mod
-	int getAdjacentPlotYieldChange(YieldTypes eYield, PlayerTypes ePlayer, bool bDisplay) const;	// added by this mod
-	void updateAdjacentPlotYields(ImprovementTypes eOldImprovement);	// added by this mod
-	ImprovementLimitTypes getImprovementLimit(ImprovementTypes eImprovement, PlayerTypes ePlayer) const;	// added by this mod
-	int getImprovementRangeValue(TeamTypes eTeam, int (CvImprovementInfo::*pfValue)() const) const;	// added by this mod
-	int getOwnerVisibilityRange() const;	// added by this mod
-	bool isImprovementCultureRange(PlayerTypes ePlayer) const;	// added by this mod
-	void doImprovementCulture();	// added by this mod
-	// Transform of the improvements (added by this mod)
+	int getNumAdjacentPeaks() const;		// added by Trait Workshop
+	int getImprovementAdjacentYieldChange(ImprovementTypes eImprovement, YieldTypes eYield) const;	// added by Trait Workshop
+	void updateAdjacentImprovementYields();	// added by Trait Workshop
+	int getAdjacentPlotYieldChange(YieldTypes eYield, PlayerTypes ePlayer, bool bDisplay) const;	// added by Trait Workshop
+	void updateAdjacentPlotYields(ImprovementTypes eOldImprovement);	// added by Trait Workshop
+	ImprovementLimitTypes getImprovementLimit(ImprovementTypes eImprovement, PlayerTypes ePlayer) const;	// added by Trait Workshop
+	int getImprovementRangeValue(TeamTypes eTeam, int (CvImprovementInfo::*pfValue)() const) const;	// added by Trait Workshop
+	int getOwnerVisibilityRange() const;	// added by Trait Workshop
+	bool isImprovementCultureRange(PlayerTypes ePlayer) const;	// added by Trait Workshop
+	void doImprovementCulture();	// added by Trait Workshop
+	// Transform of the improvements (added by Trait Workshop)
 	int getTransformProgress() const;	// Exposed to Python: turns the citizens worked the plot since the improvement was built
 	int getTransformTurnsLeft() const;	// Exposed to Python: -1 when the improvement does not transform
 	void doImprovementTransform(CvCity* pCity);
@@ -121,16 +121,16 @@ public:
 	bool isRiverSide() const;																																		// Exposed to Python
 	bool isRiver() const;																																				// Exposed to Python
 	bool isRiverConnection(DirectionTypes eDirection) const;																		// Exposed to Python
-	bool isRiverPassage(const CvPlot* pFromPlot) const;	// added by this mod: a ship on a river may come here from pFromPlot
-	int getRiverEdgeCount() const;	// Exposed to Python (added by this mod): the edges with a river, 0 to 4
-	// Digging rivers (RiverEdge of a build, added by this mod)
+	bool isRiverPassage(const CvPlot* pFromPlot) const;	// added by Trait Workshop: a ship on a river may come here from pFromPlot
+	int getRiverEdgeCount() const;	// Exposed to Python (added by Trait Workshop): the edges with a river, 0 to 4
+	// Digging rivers (RiverEdge of a build, added by Trait Workshop)
 	bool isRiverEdge(DirectionTypes eEdge) const;	// Exposed to Python
 	bool canDigRiver(BuildTypes eBuild, TeamTypes eTeam, bool bIgnoreCorners = false) const;
 	void digRiver(BuildTypes eBuild, TeamTypes eTeam);
-	BuildTypes getRiverEdgeOtherBuild(BuildTypes eBuild, CvPlot** ppOtherPlot) const;	// added by this mod: the same edge seen from the other plot
+	BuildTypes getRiverEdgeOtherBuild(BuildTypes eBuild, CvPlot** ppOtherPlot) const;	// added by Trait Workshop: the same edge seen from the other plot
 	bool isRiverEdgeStoredOnOtherPlot(BuildTypes eBuild) const;
-	CvPlot* getRiverEdgeCorner(DirectionTypes eEdge, int iIndex) const;	// added by this mod: corner 0 or 1 of the edge, as the plot with it at its southeast
-	bool isRiverCorner() const;	// added by this mod: a river edge or a lake touches the southeast corner of this plot	// added by this mod: south and east edges keep their progress there
+	CvPlot* getRiverEdgeCorner(DirectionTypes eEdge, int iIndex) const;	// added by Trait Workshop: corner 0 or 1 of the edge, as the plot with it at its southeast
+	bool isRiverCorner() const;	// added by Trait Workshop: a river edge or a lake touches the southeast corner of this plot	// added by Trait Workshop: south and east edges keep their progress there
 
 	CvPlot* getNearestLandPlotInternal(int iDistance) const;
 	int getNearestLandArea() const;																															// Exposed to Python
@@ -150,7 +150,7 @@ public:
 
 	bool canBuild(BuildTypes eBuild, PlayerTypes ePlayer = NO_PLAYER, bool bTestVisible = false) const;														// Exposed to Python
 	int getBuildTime(BuildTypes eBuild) const;																																										// Exposed to Python
-	bool isBuildKeepsFeature(BuildTypes eBuild) const;		// added by this mod (MaintainFeatures of traits)
+	bool isBuildKeepsFeature(BuildTypes eBuild) const;		// added by Trait Workshop (MaintainFeatures of traits)
 	int getBuildTurnsLeft(BuildTypes eBuild, int iNowExtra, int iThenExtra) const;																			// Exposed to Python
 	int getFeatureProduction(BuildTypes eBuild, TeamTypes eTeam, CvCity** ppCity) const;																// Exposed to Python
 
@@ -184,7 +184,7 @@ public:
 	DllExport bool isVisible(TeamTypes eTeam, bool bDebug) const;																			// Exposed to Python
 	DllExport bool isActiveVisible(bool bDebug) const;																								// Exposed to Python
 	bool isVisibleToCivTeam() const;																																	// Exposed to Python
-	// Barbarian/bSpawnInSight of the traits (added by this mod): what keeps barbarians from appearing
+	// Barbarian/bSpawnInSight of the traits (added by Trait Workshop): what keeps barbarians from appearing
 	bool isVisibleToSpawnBlockingTeam() const;
 	bool isSpawnBlockingUnit() const;
 	bool isVisibleToWatchingHuman() const;																														// Exposed to Python
@@ -215,13 +215,13 @@ public:
 	bool isVisibleOtherUnit(PlayerTypes ePlayer) const;																								// Exposed to Python
 	DllExport bool isFighting() const;																																// Exposed to Python
 
-	bool canHaveFeature(FeatureTypes eFeature, bool bAsRiver = false) const;	// bAsRiver (added by this mod): as if the plot had a river																				// Exposed to Python
+	bool canHaveFeature(FeatureTypes eFeature, bool bAsRiver = false) const;	// bAsRiver (added by Trait Workshop): as if the plot had a river																				// Exposed to Python
 
 	DllExport bool isRoute() const;																																		// Exposed to Python
 	bool isValidRoute(const CvUnit* pUnit) const;																											// Exposed to Python
-	RouteTypes getFeatureRouteType() const;				// added by this mod (FeatureRoutes of traits)
-	RouteTypes getUnitRouteType(const CvUnit* pUnit) const;	// added by this mod
-	bool isNetworkRoute(TeamTypes eTeam) const;				// added by this mod
+	RouteTypes getFeatureRouteType() const;				// added by Trait Workshop (FeatureRoutes of traits)
+	RouteTypes getUnitRouteType(const CvUnit* pUnit) const;	// added by Trait Workshop
+	bool isNetworkRoute(TeamTypes eTeam) const;				// added by Trait Workshop
 	bool isTradeNetworkImpassable(TeamTypes eTeam) const;																														// Exposed to Python
 	bool isNetworkTerrain(TeamTypes eTeam) const;																											// Exposed to Python
 	bool isBonusNetwork(TeamTypes eTeam) const;																												// Exposed to Python
@@ -231,14 +231,14 @@ public:
 
 	bool isValidDomainForLocation(const CvUnit& unit) const;																					// Exposed to Python
 	bool isValidDomainForAction(const CvUnit& unit) const;																						// Exposed to Python
-	bool isImprovementPassable() const;	// bMakesPassable of the improvement (added by this mod)
-	// Tunnels through the mountain ranges (bTunnel of the improvements, added by this mod)
+	bool isImprovementPassable() const;	// bMakesPassable of the improvement (added by Trait Workshop)
+	// Tunnels through the mountain ranges (bTunnel of the improvements, added by Trait Workshop)
 	bool isTunnelEntrance() const;
 	int getPeakRangeTunnels() const;
 	bool isTunnelActive() const;
 	bool isTunnelStep(const CvPlot* pToPlot) const;
 	void updateTunnels();
-	// Labyrinth (added by this mod): walls on the edges of the plots of a player, see CvLabyrinth.cpp
+	// Labyrinth (added by Trait Workshop): walls on the edges of the plots of a player, see CvLabyrinth.cpp
 	int getLabyrinthWalls() const;
 	bool isLabyrinthWall(CardinalDirectionTypes eEdge) const;
 	void setLabyrinthWall(CardinalDirectionTypes eEdge, bool bNewValue);
@@ -248,7 +248,7 @@ public:
 	BonusTypes getEdgeWallBonus() const;	// BONUS_EDGE_WALL_<parts> that draws the walls of the plot
 	BonusTypes getVisibleEdgeWallBonus() const;	// the walls in the picture of the active team, as the bonus of the plot
 	bool isLabyrinthStepBlocked(const CvPlot* pToPlot, TeamTypes eTeam) const;
-	bool isEnemyTerritoryImprovement(TeamTypes eTeam) const;	// bEnemyTerritory of the improvement (added by this mod)
+	bool isEnemyTerritoryImprovement(TeamTypes eTeam) const;	// bEnemyTerritory of the improvement (added by Trait Workshop)
 	bool isImpassable() const;																															// Exposed to Python
 
 	DllExport int getX() const;																																				// Exposed to Python
@@ -321,7 +321,7 @@ public:
 
 	bool isPotentialCityWork() const;																																						// Exposed to Python
 	bool isPotentialCityWorkForArea(CvArea* pArea) const;																												// Exposed to Python
-	bool isPotentialCityWorkForArea(CvArea* pArea, int iRadius) const;	// added by this mod: for a city with iRadius
+	bool isPotentialCityWorkForArea(CvArea* pArea, int iRadius) const;	// added by Trait Workshop: for a city with iRadius
 	void updatePotentialCityWork();
 
 	bool isShowCitySymbols() const;
@@ -344,7 +344,7 @@ public:
 	bool isFlatlands() const;																																											// Exposed to Python
 	DllExport bool isHills() const;																																								// Exposed to Python
 	DllExport bool isPeak() const;																																								// Exposed to Python
-	TerrainTypes getShapeTerrain() const;	// TERRAIN_PEAK, TERRAIN_HILL or NO_TERRAIN (added by this mod)
+	TerrainTypes getShapeTerrain() const;	// TERRAIN_PEAK, TERRAIN_HILL or NO_TERRAIN (added by Trait Workshop)
 	void setPlotType(PlotTypes eNewValue, bool bRecalculate = true, bool bRebuildGraphics = true);			// Exposed to Python
 
 	DllExport TerrainTypes getTerrainType() const;																																	// Exposed to Python
@@ -362,7 +362,7 @@ public:
 	BonusTypes getNonObsoleteBonusType(TeamTypes eTeam = NO_TEAM) const;																	// Exposed to Python
 	void setBonusType(BonusTypes eNewValue);																															// Exposed to Python
 
-	bool isImprovementOrReplacing(ImprovementTypes eImprovement) const;		// ReplacedImprovement (added by this mod)
+	bool isImprovementOrReplacing(ImprovementTypes eImprovement) const;		// ReplacedImprovement (added by Trait Workshop)
 	DllExport ImprovementTypes getImprovementType() const;																													// Exposed to Python
 	DllExport void setImprovementType(ImprovementTypes eNewValue);																									// Exposed to Python
 
@@ -471,11 +471,11 @@ public:
 	DllExport bool isLayoutStateDifferent() const;
 	DllExport void setLayoutStateToCurrent();
 	bool updatePlotBuilder();
-	void recreatePlotBuilder();	// added by this mod
+	void recreatePlotBuilder();	// added by Trait Workshop
 
 	DllExport void getVisibleImprovementState(ImprovementTypes& eType, bool& bWorked);				// determines how the improvement state is shown in the engine
 	DllExport void getVisibleBonusState(BonusTypes& eType, bool& bImproved, bool& bWorked);		// determines how the bonus state is shown in the engine
-	BonusTypes getActiveVisibleBonusType() const;	// the bonus the active team sees (added by this mod, from getVisibleBonusState)
+	BonusTypes getActiveVisibleBonusType() const;	// the bonus the active team sees (added by Trait Workshop, from getVisibleBonusState)
 	DllExport bool shouldUsePlotBuilder();
 	DllExport CvPlotBuilder* getPlotBuilder() { return m_pPlotBuilder; }
 
@@ -536,7 +536,7 @@ public:
 	DllExport int getSoundScriptId() const;
 	DllExport int get3DAudioScriptFootstepIndex(int iFootstepTag) const;
 	DllExport float getAqueductSourceWeight() const;  // used to place aqueducts on the map
-	// LongAqueduct of the traits (added by this mod): see CvAqueduct.cpp
+	// LongAqueduct of the traits (added by Trait Workshop): see CvAqueduct.cpp
 	CvPlot* getLongAqueductSource(PlayerTypes ePlayer, TeamTypes eRevealedTeam) const;
 	void getAqueductPlots(const CvPlot* pSource, std::vector<CvPlot*>& apPlots) const;
 	CvPlot* getShortAqueductPlot() const;
@@ -552,6 +552,14 @@ public:
 	void read(FDataStreamBase* pStream);
 	void write(FDataStreamBase* pStream);
 
+	// added by Trait Workshop: the initialization of the data of the mod (CvSaveBlocks.cpp)
+	void resetTraitWorkshop();
+	// added by Trait Workshop: the data of the mod at the end of the save (CvSaveBlocks.cpp), and the saves of BtS and of
+	// Trait Workshop before 3.0 (CvSaveLegacy.cpp)
+	void readTraitWorkshop(FDataStreamBase* pStream);
+	void writeTraitWorkshop(FDataStreamBase* pStream);
+	void readLegacy(FDataStreamBase* pStream, uint uiFlag);
+
 protected:
 
 	short m_iX;
@@ -562,10 +570,10 @@ protected:
 	short m_iOwnershipDuration;
 	short m_iImprovementDuration;
 	short m_iUpgradeProgress;
-	short m_iTransformProgress;	// added by this mod
-	short m_iAqueductCount;	// added by this mod: the long aqueducts that cross the plot or end there
-	short m_iFreshWaterAqueductCount;	// added by this mod: those of them with bFreshWater
-	short m_iLabyrinthWalls;	// added by this mod: a bit (1 << CardinalDirectionTypes) for each edge with a wall of the labyrinth
+	short m_iTransformProgress;	// added by Trait Workshop
+	short m_iAqueductCount;	// added by Trait Workshop: the long aqueducts that cross the plot or end there
+	short m_iFreshWaterAqueductCount;	// added by Trait Workshop: those of them with bFreshWater
+	short m_iLabyrinthWalls;	// added by Trait Workshop: a bit (1 << CardinalDirectionTypes) for each edge with a wall of the labyrinth
 	short m_iForceUnownedTimer;
 	short m_iCityRadiusCount;
 	int m_iRiverID;

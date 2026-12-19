@@ -53,9 +53,9 @@ class CvPediaCivilization:
 		self.Y_TEXT = self.Y_MAIN_PANE + self.H_MAIN_PANE + 20
 		self.W_TEXT = 705
 		self.H_TEXT = 350
-		self.H_IMPROVEMENT = 110	# added by this mod
-		self.H_TRAIT = 130	# added by this mod
-		self.W_TRAIT_LIST = 200	# added by this mod
+		self.H_IMPROVEMENT = 110	# added by Trait Workshop
+		self.H_TRAIT = 130	# added by Trait Workshop
+		self.W_TRAIT_LIST = 200	# added by Trait Workshop
 		
 	# Screen construction function
 	def interfaceScreen(self, iCivilization):	
@@ -148,7 +148,7 @@ class CvPediaCivilization:
 					szButton = gc.getPlayer(self.top.iActivePlayer).getUnitButton(iUniqueUnit)
 				screen.attachImageButton( panelName, "", szButton, GenericButtonSizes.BUTTON_SIZE_CUSTOM, WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT, iUniqueUnit, 1, False )
 		
-	# Added by this mod: the improvements of UniqueBuilds and of the traits of the civilization
+	# Added by Trait Workshop: the improvements of UniqueBuilds and of the traits of the civilization
 	def getUniqueImprovements(self):
 		civilization = gc.getCivilizationInfo(self.iCivilization)
 		lImprovements = []
@@ -158,7 +158,7 @@ class CvPediaCivilization:
 				lImprovements.append(iImprovement)
 		return lImprovements
 
-	# Added by this mod: a row under the panels, only for a civilization with unique improvements
+	# Added by Trait Workshop: a row under the panels, only for a civilization with unique improvements
 	def placeImprovement(self):
 		lImprovements = self.getUniqueImprovements()
 		if len(lImprovements) == 0:
@@ -174,7 +174,7 @@ class CvPediaCivilization:
 		for iImprovement in lImprovements:
 			screen.attachImageButton( panelName, "", gc.getImprovementInfo(iImprovement).getButton(), GenericButtonSizes.BUTTON_SIZE_CUSTOM, WidgetTypes.WIDGET_PEDIA_JUMP_TO_IMPROVEMENT, iImprovement, 1, False )
 
-	# Added by this mod: the traits of the civilization (CivilizationInfo/Traits)
+	# Added by Trait Workshop: the traits of the civilization (CivilizationInfo/Traits)
 	def getCivTraits(self):
 		civilization = gc.getCivilizationInfo(self.iCivilization)
 		lTraits = []
@@ -183,7 +183,7 @@ class CvPediaCivilization:
 				lTraits.append(iTrait)
 		return lTraits
 
-	# Added by this mod: the height of the rows above the history text (unique improvements, traits)
+	# Added by Trait Workshop: the height of the rows above the history text (unique improvements, traits)
 	def getRowsHeight(self):
 		iHeight = 0
 		if len(self.getUniqueImprovements()) > 0:
@@ -192,7 +192,7 @@ class CvPediaCivilization:
 			iHeight += self.H_TRAIT
 		return iHeight
 
-	# Added by this mod: a row under the unique improvements (or under the panels), only for a civilization with traits. On
+	# Added by Trait Workshop: a row under the unique improvements (or under the panels), only for a civilization with traits. On
 	# the left the trait names (a click opens the page of the trait; the icon shows when the trait has a Button), on the
 	# right the trait help (parseTraits), which scrolls when it is long
 	def placeTrait(self):
@@ -251,7 +251,7 @@ class CvPediaCivilization:
 		screen = self.top.getScreen()
 		
 		panelName = self.top.getNextWidgetName()
-		# Changed by this mod: under the rows of the unique improvements and the traits, if there are some
+		# Changed by Trait Workshop: under the rows of the unique improvements and the traits, if there are some
 		iShift = self.getRowsHeight()
 		screen.addPanel( panelName, "", "", true, true,
 				 self.X_TEXT, self.Y_TEXT + iShift, self.W_TEXT, self.H_TEXT - iShift, PanelStyles.PANEL_STYLE_BLUE50 )

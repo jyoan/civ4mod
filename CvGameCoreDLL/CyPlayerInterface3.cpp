@@ -1,0 +1,29 @@
+#include "CvGameCoreDLL.h"
+#include "CyPlayer.h"
+
+//
+// Python interface for CyPlayer, continued (added by Trait Workshop): CyPlayerInterface1.cpp and CyPlayerInterface2.cpp are at
+// the limit of MSVC 7.1 (fatal error C1067: compiler limit : debug information module size exceeded), so the functions added
+// later go here
+//
+
+void CyPlayerPythonInterface3(python::class_<CyPlayer>& x)
+{
+	OutputDebugString("Python Extension Module - CyPlayerPythonInterface3\n");
+
+	x
+		// Functions that set the mechanisms of the mod going. They change the game: call them where the code runs on every
+		// computer of a multiplayer game (the hooks and the events), not from a screen
+		.def("clearLabyrinth", &CyPlayer::clearLabyrinth, "void () - removes the walls on the plots of the player")
+		.def("excommunicate", &CyPlayer::excommunicate, "void (int eVote, int eVoteSource) - the excommunication of the vote eVote of eVoteSource, without the vote: the tags of Excommunication of the vote give the effects; the player gets a message")
+		.def("liftExcommunication", &CyPlayer::liftExcommunication, "bool () - ends the excommunication of this player at once (False if it was not excommunicated); the player gets a message")
+		.def("startCrusade", &CyPlayer::startCrusade, "bool (int eVote, int eLeader, int eVoteSource, int eReligion, bool bAtWar, bool bDeclareWar, int iTurns, bool bCheckCooldown, string szMessageKey) - a crusade of the vote eVote (its tags of Crusade) against this player without a vote; the candidates are eLeader, the voting members of eVoteSource, the players with the state religion eReligion and with bAtWar the players at war with it (-1: none); with bDeclareWar they declare war; iTurns -1 for the turns of the vote; szMessageKey empty for the default message")
+		.def("getCrusadeReligion", &CyPlayer::getCrusadeReligion, "int () - the religion of the crusade against this player (Crusade/bEndOnConversion), -1 if none")
+		.def("endCrusade", &CyPlayer::endCrusade, "void () - ends the crusade against this player now; the cooldown of the vote starts")
+		.def("lendLease", &CyPlayer::lendLease, "void (int ePlayer, int iUnitID) - lends the group of the unit to ePlayer as the button of Lend-Lease does, with the same checks")
+		.def("changeLiberationAttitude", &CyPlayer::changeLiberationAttitude, "void (int ePlayer, int iChange) - changes the lasting attitude of this player toward ePlayer (getLiberationAttitude)")
+		.def("gainBasicTraitsOf", &CyPlayer::gainBasicTraitsOf, "void (int ePlayer, bool bAll, string szMessageKey) - one (bAll false, at random) or all of the basic traits of the leader and the civilization of ePlayer that this player does not have, for good; the message szMessageKey has %s1 the leader and %s2 the trait")
+		.def("setIndependenceMaster", &CyPlayer::setIndependenceMaster, "bool (int eMaster, int iPeacePercent, int iCityPercent, int iEliminatePercent) - eMaster, the master of this vassal, becomes the master of the war of independence (as FoundingOverlord); the golden ages in percent of the normal length, -1 for the values of the trait with FoundingOverlord")
+		.def("declareIndependence", &CyPlayer::declareIndependence, "bool () - the vassal declares the war of independence on its master now")
+		;
+}

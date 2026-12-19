@@ -319,7 +319,7 @@
 - `TERRAIN_PEAK` があると、山岳は通行不能でも交易網を止めない（`isTradeNetworkImpassable`）。
 - `CvPlayer::processTrait` で技術と同じ `CvTeam::changeTerrainTradeCount` に足すので、交易網はその場で計算し直される（ゲーム開始時の `init` で適用するので、既存のセーブの指導者・文明に足しても反映されない。永久同盟でチームが合わさると、合わさった側の志向の分は数え直さない）。
 - 説明文 `TXT_KEY_TRAIT_TERRAIN_TRADE`（「交易網をつなぐ地形: 砂漠」）。
-- 同じ日に足した `CapitalTerrainYieldPercents`（首都の都市圏の地形 1 タイルにつき首都の産出。マリの案）は、v2 で `CityEffects/CityEffect/TerrainYieldPercents` に替えた（`trait-cities.md`）。
+- 同じ日に足した `CapitalTerrainYieldPercents`（首都の都市圏の地形 1 タイルにつき首都の産出。マリの案）は、v2 で `CityEffects/CityEffect/TerrainYieldPercents` に替え、v3 で削除した（`trait-cities.md`）。
 - Python は `CvTraitInfo.isTerrainTrade(iTerrain)`
 
 ## `TraitInfo/StartBias/SeaStart`
@@ -374,6 +374,7 @@
 - 地図を作るときに効かない場合: シナリオ（WB マップ。地図の端のつながりは地図に保存されている）と、文明か指導者が未決定（ランダム）の枠（地図を作る時点では分からない）。これらのプレイヤーの志向は、ゲームの開始時に、ゲームの途中で得た志向と同じ扱いで端をつなぐ（持つプレイヤーが生きている間。地図スクリプトが北端と南端に置いた氷は残る）。保存したゲームは、保存したときのつながりのまま読み込む。
 - つながった端は、エンジンが移動・経路・視界・都市圏・川・周回（`isCircumnavigationMap`）を BtS の東西のつながりと同じに扱う。南北がつながる地図には、地図スクリプトが氷河を置かない（`CvMapGeneratorUtil.py` の `addIceAtPlot`。BtS の仕様）ので、北の雪原と南の雪原が隣り合う。
   - 地図スクリプトの氷（`addIceAtPlot`）: 東西だけつながる地図は、北端と南端の行がすべて氷で、その内側の数行にも極に近いほど高い確率で氷がある（気候の `fRandIceLatitude`）。南北だけつながる地図は東端と西端の列が氷。両方つながる地図には氷がない。どちらもつながらない地図は極の近くの確率の氷だけ。
+- **Python から**（2026-12-17。V3 の段階 B）: `CyMap.setExtraWrap(bWrapX, bWrapY, bMeltIce)`・共通関数 `setMapWrap(bWrapX, bWrapY, bMeltIce)`。地図を作ったときのつながりと志向の `MapWrap` に OR で足す（`CvMap::updateTraitWrap`。False にしても、地図や志向がつないだ端は切らない）。`bMeltIce` は端のつながりと関係なく、地図の氷をすべて解かす（志向の `bMeltIce` と違い、つないでいる方向を問わない）。値は `CvMap` に保存（v3 の保存ブロックの `CvMap` の 2）。読むのは `isExtraWrapX()`・`isExtraWrapY()`・`isExtraMeltIce()`。
 - **氷（`bMeltIce`）**（2026-12-15）: この志向の `bWrapX`・`bWrapY` が、地図を作ったときにつながっていなかった方向の端をつないでいる間（生きているプレイヤーが持つ間）、地図の氷がすべて解ける（`CvMap::setIceMelted`。`updateTraitWrap` が呼ぶ）。持つプレイヤーがいなくなると、元の場所に氷が戻る。0（書かない）なら氷は変わらない（氷が戻ると船が閉じ込められることがあるので、志向ごとに選べるようにしてある）。
   - 順序: 氷は端をつなぐ前に解け、端のつながりを切ったあとに戻る。メッセージは「つながりました」→「氷が解けました」、「つながりがなくなりました」→「氷が戻りました」→ 船の移動の順。
   - 描画: 端をつないだあと（`setWrap` が地形を作り直したあと）に解かすと、南端の行の氷の絵が画面に残った（データは近海。2026-12-15、ゲームの開始時に南北をつなぐシナリオで確認）。氷の絵（`TILE_ART_TYPE_HALF_TILING`。`CvPlot::updateFeatureSymbol` の `RebuildTileArt`）は、絵を作ったときと同じ端のつながりのうちに消す。端のつながりが変わらずに氷だけが変わるとき（同じ端を `bMeltIce` のない志向もつないでいるとき）は、つないだまま解ける・戻るので、絵が残ることがある（未確認）。

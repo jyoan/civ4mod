@@ -1,4 +1,4 @@
-// CvLabyrinth.cpp (added by this mod)
+// CvLabyrinth.cpp (added by Trait Workshop)
 //
 // The labyrinth: walls on the edges between plots. A plot keeps a bit for each of its four edges with a wall
 // (CvPlot::m_iLabyrinthWalls, saved). A wall between two plots of the player is kept on both plots, a wall on the outer edge

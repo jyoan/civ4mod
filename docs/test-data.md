@@ -228,7 +228,7 @@
 - 2026-11-28 の分（エチオピア・クメール・ヴィクトリア・ルイ14世の案）: 都市圏の丘陵 1 つにつき宗教建築の生産 +10%、森 1 つにつき世界遺産の生産 +5%（`CityPlotBuildingProductionModifiers`。自国の領土で、都市のタイルは数えない）。世界遺産を生産で建てると、その都市に遺産の偉人ポイント 10 ターン分（`iWonderGreatPeopleTurns`）と、生産コストの 50% の文化（`iWonderProductionCulturePercent`）。企業の `PrereqOrTraits` は穀物製粉所（`CORPORATION_1`）で確かめたが、既存の Info なので 2026-11-29 に外した（今は civ-design の東インド会社だけが使う）。
 - 2026-11-28 の分（クメールの案）: 自国の領土の森が毎ターン 5% でジャングルになる（`FeatureEffects/Conversions`。ジャングルを置ける草原だけ）。
 - 確かめ方: 中世の時代で始めると、古代と古典時代の技術の宗教 5 つは 5 ターン経過後にまとめて創始され（`CvGame::doHolyCity`）、キリスト教（神学 500）とイスラム教（神授王権 1200）が残る。自分では両方を研究しない。
-- 都市の条件ごとの効果（`CityEffects`）と、首都に固定の旧タグ・`NearbyCityCommerce` はここにはない（2026-12-10 に `TRAIT_TEST_CITY_EFFECTS`・`TRAIT_TEST_OLD_CITY_TAGS` に移した）。
+- 都市の条件ごとの効果（`CityEffects`）と `NearbyCityCommerce` はここにはない（2026-12-10 に `TRAIT_TEST_CITY_EFFECTS` に移した。首都に固定の旧タグは `TRAIT_TEST_OLD_CITY_TAGS` に移し、v3 で削除した）。
 
 ## `TRAIT_TEST_TEMPORARY`（検証用志向（期間））
 
@@ -403,7 +403,7 @@
   - 川沿いの都市: 文化 +66%
   - 首都で、淡水がある（条件 2 つ）: 諜報 +77%
   - 他国の首都だった都市: 兵舎の生産 +88%
-- `TRAIT_TEST_OLD_CITY_TAGS`: 旧タグ 7 つ。首都の生産 +33%、首都の金 +44%、首都の草原、他国の首都だった都市の兵舎 +88%、`NearbyCityCommerce` の研究 +2（首都で 2 倍）、海に面した都市を建てると戦士 1 体（`CityFoundedUnits` の `bCoastalOnly`。2026-12-10）、検証用社会制度（鎖国）を採用できない（`ForbiddenCivics`。2026-12-10）。起動時の xml.log に `Deprecated tag: ... of TRAIT_TEST_OLD_CITY_TAGS ...` が 7 行出る。旧タグを削除するときに、この志向と社会制度も消す。
+- `TRAIT_TEST_OLD_CITY_TAGS`: 中身なし。v1.0 の旧タグ 7 つ（首都の産出・商業・地形、他国の首都だった都市の建物、`NearbyCityCommerce` の `bDoubleInCapital`、`CityFoundedUnits` の `bCoastalOnly`、`ForbiddenCivics`）を確かめる志向だったが、v3 で旧タグを削除したので空にした（2026-12-17）。後ろの志向の番号を変えないために残す（セーブを読めるように）。
 - 確認: 検証用 AI 文明・検証用指導者（普通）でプレイする（検証用志向がないので、内訳にほかの検証用の値が混ざらない）。検証用文明でも採用できる。採用の前と後で都市の内訳を比べる。
 - 確認（川を掘る）: 運河を掘れるのは検証用文明だけ（`TRAIT_TEST`）。検証用社会制度（都市の条件）を採用し、淡水のない都市の隣に川を掘ると、ターンを終えなくても研究 +55% と文化 +66% が付く。
 - 社会制度 `CIVIC_TEST_CITY_EFFECTS`・`CIVIC_TEST_OLD_CITY_TAGS` は確認後の 2026-12-12 に削除した（`docs/test-data-other.md` の「削除した検証用社会制度」）。
@@ -651,3 +651,45 @@
   - インドに宣戦し、斧兵で戦士を倒す: インドが滅び、「つながりがなくなりました」が出る。継ぎ目の向こうの国境がすぐに消え、都市圏から継ぎ目の向こうのタイルが外れ、交易路がなくなる。「地図の氷が戻りました」も出て、氷が元の場所に戻る。すき間の船は北の海の東側へ、南端の行の船は南の海の内側へ移り、それぞれ「ガレー船は氷に閉じ込められないよう移動しました」が出る（ユニットは消えない）。
   - 検証用社会制度（端のループ）を採用する: 「つながりました」が出て、継ぎ目の向こうの国境がすぐに戻る（タイルの文化が残っている）。交易路も戻る。氷がまた解ける。
   - 次のターンに元の法律の社会制度に戻す: 「つながりがなくなりました」「地図の氷が戻りました」が出る。氷の上や氷に囲まれた水にいる船は外の海へ移る。
+
+## `TRAIT_TEST_PYTHON_API`（検証用志向（Python の関数））・`CIVIC_TEST_PYTHON_API`（検証用社会制度（Python の関数））
+
+- 2026-12-17。Python から仕組みを動かす関数 12 個の確認用（複製元なし / 検証用社会制度（端のループ））。社会制度（経済の区分）を採用している間だけ持つ（`FreeTraits`）。
+- `LendLease/bLendLease` を持つ（`lendLease` に要る）。`Help` に手書きの説明。
+- `PyOnGained`（得たとき 1 回）: `testPythonApiGained`。最初に出会った平和な AI について、ログ（`[検証] 関数名: 結果`）を出しながら次を呼ぶ。
+  - `lendLease`: 首都の最初の自分のユニットを送る（`sent True`）。
+  - `changeLiberationAttitude`: その AI の自分への態度 +3（`0 -> 3`）。
+  - `gainBasicTraitsOf`: その AI の基本の志向を 1 つ得る（`traits 4 -> 5` などと、志向を得たメッセージ）。
+  - `joinPlayer`: その AI の都市の外の陸のユニット 1 体が自分のユニットになる（位置と新しい持ち主）。
+  - `excommunicate`: その AI を `VOTE_EXCOMMUNICATE` と使徒宮殿で破門する（無政府期間 2、宗教があれば不満 3 と残りターン）。
+  - 段階 B（2026-12-17）: 自分を `VOTE_TEST_HOLY_WAR` で破門する（共通関数 `excommunicate`。不満 1・態度 −1、無政府期間なし。メッセージ「〜から破門された」）。
+  - 段階 B: 自分の国教で、その AI への十字軍を始める（共通関数 `startCrusade`。自分が宣戦する。`startCrusade: True, turns 10` と、参加国の自分に `TRAIT_TEST_HOLY_WAR_CRUSADER`、その AI に `TRAIT_TEST_HOLY_WAR_TARGET` のログ）。
+  - 段階 B: その AI が、首都にある国教以外の宗教で自分への十字軍を始める（`bDeclareWar` なし。すでに戦争中なので参加国になる）。その宗教を国教にすると終わる（`bEndOnConversion`）。首都に国教以外の宗教がなければ、ログだけ。
+- `PyOnBeginTurn`（毎ターン）: `testPythonApiTurn`。
+  - 首都のタイルの壁をゲームのターン数で 4 段階に変える: 北と東を置く（`walls 3`）→ タイルの壁を消す（`clearLabyrinthWalls`、0）→ 南と西を置く（12）→ プレイヤーの壁を消す（`clearLabyrinth`、0）。
+  - 自分のタイルの変化する施設（検証用施設（焼畑など））をすべて変化させる（`transformImprovement`、施設の前後と True）。
+  - 十字軍の状態を出す（`crusade: 名前: turns, religion, crusaders`）。ゲームのターン数を 4 で割った余りが 3 のターンに、自分以外への十字軍を終える（`endCrusade`。段階 A では毎ターン終えていた）。
+  - 余りが 1 のターンに、自分の破門を解く（`liftExcommunication`。メッセージ「〜の破門が解かれた」）。
+- 確認: 検証用文明・検証用指導者で、志向を持つ普通の AI（日本など）と出会ってから、社会制度を採用する。段階 B の十字軍と破門を見るには、国教を持ち、首都に別の宗教も入れておく。
+
+## `TRAIT_TEST_HOLY_WAR_CRUSADER`（検証用志向（聖戦の十字軍））・`TRAIT_TEST_HOLY_WAR_TARGET`（検証用志向（聖戦の標的））・`VOTE_TEST_HOLY_WAR`（検証用の聖戦）
+
+- 2026-12-17。V3 の段階 B の `VoteInfo/Crusade` の `CrusaderTraits`・`TargetTraits`・`bEndOnConversion` と、Python から始める十字軍・破門の確認用（複製元なし）。
+- 決議 `VOTE_TEST_HOLY_WAR`: `VOTE_TEST_CRUSADE` の複製。`DiploVotes` が空なので提案されない（`TRAIT_TEST_PYTHON_API` が Python から使う）。値は `docs/tags/trait-diplomacy.md` の `VoteInfo/Crusade`。
+- `TRAIT_TEST_HOLY_WAR_CRUSADER`: 参加国が持つ。大将軍の出現率 +100%。`PyOnGained`・`PyOnLost` で、人間のプレイヤー全員にログ（`[検証] PyOnGained: 志向: 名前`）。
+- `TRAIT_TEST_HOLY_WAR_TARGET`: 異教徒が持つ。国内の大将軍の出現率 +100%。ログは同じ。
+- `Help` に手書きの説明。
+
+## `TRAIT_TEST_PYTHON_WRAP`（検証用志向（Python の端のループ））・`CIVIC_TEST_PYTHON_WRAP`（検証用社会制度（Python の端のループ））
+
+- 2026-12-17。V3 の段階 B の `CyMap.setExtraWrap`（共通関数 `setMapWrap`）の確認用（複製元なし / 検証用社会制度（Python の関数））。社会制度（法の区分。`CIVIC_TEST_WRAP` と同じ区分なので、志向の `MapWrap` とは同時に持てない）を採用している間だけ持つ。
+- `PyOnBeginTurn`（毎ターン）: `testPythonWrapTurn`。ゲームのターン数を 4 で割った余りで、0 東西をつなぐ → 1 南北をつなぐ → 2 氷だけ解かす → 3 どれもなし（ログに引数と `CyMap.isWrapX`・`isWrapY`）。
+- `PyOnLost`: `testPythonWrapLost`。どれもなしに戻す。
+- `Help` に手書きの説明。
+
+## `TRAIT_TEST_PYTHON_INDEPENDENCE`（検証用志向（Python の独立戦争））・`CIVIC_TEST_PYTHON_INDEPENDENCE`（検証用社会制度（Python の独立戦争））
+
+- 2026-12-17。V3 の段階 B の `CyPlayer.setIndependenceMaster`（共通関数 `setIndependenceMaster`）と `declareIndependence` の確認用（複製元なし / 検証用社会制度（Python の関数））。社会制度（労働の区分）を採用している間だけ持つ。
+- `PyOnGained`・`PyOnBeginTurn`: `testPythonIndependence`。属国で、独立戦争の相手がいない（状態 0 か 3）なら、宗主国を独立戦争の相手にする（黄金期は 100・150・200%。ログ `setIndependenceMaster: True, master, state 1`）。状態 1 なら、すぐ独立戦争を宣言する（ログ `declareIndependence: True, state 2`）。属国になるのと社会制度の採用はどちらが先でもよい。
+- 確認: 検証用文明（`TRAIT_TEST` の `bHumanCanBeVassal`）で、AI に外交で属国にしてもらう。
+- `Help` に手書きの説明。

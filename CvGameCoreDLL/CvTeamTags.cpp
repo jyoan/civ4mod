@@ -1,0 +1,399 @@
+// CvTeamTags.cpp (added by Trait Workshop)
+//
+// The other functions of CvTeam added by Trait Workshop, moved out of CvTeam.cpp: the trait flags and sums of the players
+// of a team (hasPlayerTraitFlag, sumPlayerTraitValues), the hooks of war and peace, the cost and the ban of the techs,
+// the declared and the defensive wars, the order of the circumnavigations and the religions a team claims.
+
+#include "CvGameCoreDLL.h"
+#include "CvPlayerAI.h"
+#include "CvDefines.h"
+#include "CvGameCoreUtils.h"
+#include "CvGlobals.h"
+#include "CvTeamAI.h"
+#include "CvGameAI.h"
+#include "CvMap.h"
+#include "CvPlot.h"
+#include "CvTeam.h"
+#include "CvDLLInterfaceIFaceBase.h"
+#include "CvEventReporter.h"
+#include "CvDLLEngineIFaceBase.h"
+#include "CvArtFileMgr.h"
+#include "CvDiploParameters.h"
+#include "CvInfos.h"
+#include "CvPopupInfo.h"
+#include "CvDLLPythonIFaceBase.h"
+#include "CyArgsList.h"
+#include "FProfiler.h"
+
+// PyOnWarDeclared (bWar) / PyOnPeaceMade of the traits (added by Trait Workshop): for each player of this team and of eTeam, with
+// the other team, and for a war bAggressor (1 for this team, which declared it). A defensive pact or a vassal that joins the
+// war declares it too, so its players are aggressors of that war. Not before the game starts, nor in the world builder
+void CvTeam::doWarPeaceTraitPythonHooks(TeamTypes eTeam, bool bWar)
+{
+	TraitPythonHookTypes eHook = (bWar ? TRAIT_PYHOOK_WAR_DECLARED : TRAIT_PYHOOK_PEACE_MADE);
+	CvTraitHookArgs aThisSide;
+	CvTraitHookArgs aOtherSide;
+	int iI;
+
+	if (!(GC.getGameINLINE().isFinalInitialized()) || gDLL->GetWorldBuilderMode())
+	{
+		return;
+	}
+
+	// iOtherTeam, and for a war bAggressor
+	aThisSide.addInt(eTeam);
+	aOtherSide.addInt(getID());
+	if (bWar)
+	{
+		aThisSide.addInt(1);
+		aOtherSide.addInt(0);
+	}
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (kPlayer.isAlive())
+		{
+			if (kPlayer.getTeam() == getID())
+			{
+				kPlayer.doTraitPythonHook(eHook, aThisSide);
+			}
+			else if (kPlayer.getTeam() == eTeam)
+			{
+				kPlayer.doTraitPythonHook(eHook, aOtherSide);
+			}
+		}
+	}
+}
+
+// KnownTechCost/iModifier, KnownTechCost/iLimit and KnownTechCost/iUnknownModifier of the traits of the members (added by Trait Workshop):
+// the % of the research cost of eTech, 0 if none. The other alive teams of full civilizations that this team has met and that have
+// the tech are counted; iUnknownModifier is used when there is none. The member with the lowest % counts
+int CvTeam::getKnownTechCostModifier(TechTypes eTech) const
+{
+	int iBest = 0;
+	bool bAny = false;
+	int iKnown = -1;
+	int iI;
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		CvPlayer& kMember = GET_PLAYER((PlayerTypes)iI);
+		if (!kMember.isAlive() || kMember.getTeam() != getID())
+		{
+			continue;
+		}
+
+		int iPerCiv = kMember.getKnownTechCostModifier();
+		int iUnknown = kMember.getKnownTechCostUnknownModifier();
+		if (iPerCiv == 0 && iUnknown == 0)
+		{
+			continue;
+		}
+
+		if (iKnown < 0)
+		{
+			iKnown = 0;
+			for (int iJ = 0; iJ < MAX_CIV_TEAMS; iJ++)
+			{
+				CvTeam& kTeam = GET_TEAM((TeamTypes)iJ);
+				if (iJ != getID() && kTeam.isAlive() && !kTeam.isMinorCiv() && !kTeam.isBarbarian() && isHasMet((TeamTypes)iJ) && kTeam.isHasTech(eTech))
+				{
+					iKnown++;
+				}
+			}
+		}
+
+		int iModifier;
+		if (iKnown == 0)
+		{
+			iModifier = iUnknown;
+		}
+		else
+		{
+			iModifier = std::max(iPerCiv * iKnown, kMember.getKnownTechCostLimit());
+		}
+		if (!bAny || iModifier < iBest)
+		{
+			iBest = iModifier;
+			bAny = true;
+		}
+	}
+
+	return iBest;
+}
+
+// DisableTraits of the techs (added by Trait Workshop): a living player of the team has one of the traits. For the team the tech
+// does not exist: it cannot have it (setHasTech: no research, trade, theft, free tech or tech of a team member), and the techs
+// after it do not need it (CvPlayer::canResearch)
+bool CvTeam::isTechDisabled(TechTypes eTech) const
+{
+	const std::vector<int>& aiTraits = GC.getTechInfo(eTech).getDisableTraitsVector();
+	int iI;
+
+	if (aiTraits.empty())
+	{
+		return false;
+	}
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).getTeam() == getID() && GET_PLAYER((PlayerTypes)iI).hasDisableTrait(aiTraits))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+// A living player of the team has a trait that says yes (CvPlayer::hasTraitFlag; added by Trait Workshop)
+bool CvTeam::hasPlayerTraitFlag(bool (CvTraitInfo::*pGetter)() const) const
+{
+	int iI;
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).getTeam() == getID() && GET_PLAYER((PlayerTypes)iI).hasTraitFlag(pGetter))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+bool CvTeam::hasPlayerTraitFlag(bool (CvTraitInfo::*pGetter)(int) const, int iArg) const
+{
+	int iI;
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).getTeam() == getID() && GET_PLAYER((PlayerTypes)iI).hasTraitFlag(pGetter, iArg))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+// The sum of a value of the traits (CvPlayer::sumTraitValues) over the living players of the team (added by Trait Workshop)
+int CvTeam::sumPlayerTraitValues(int (CvTraitInfo::*pGetter)() const) const
+{
+	int iSum = 0;
+	int iI;
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
+		{
+			iSum += GET_PLAYER((PlayerTypes)iI).sumTraitValues(pGetter);
+		}
+	}
+
+	return iSum;
+}
+
+// A living player of the team runs a civic with the flag (added by Trait Workshop)
+bool CvTeam::hasPlayerCivicFlag(bool (CvCivicInfo::*pGetter)() const) const
+{
+	int iI;
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).getTeam() == getID() && GET_PLAYER((PlayerTypes)iI).hasCivicFlag(pGetter))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+// The team knows a tech with bMapVisible (added by Trait Workshop): bHiddenTerritory of the civics no longer hides plots from it
+bool CvTeam::hasMapVisibleTech() const
+{
+	int iI;
+
+	for (iI = 0; iI < GC.getNumTechInfos(); iI++)
+	{
+		if (GC.getTechInfo((TechTypes)iI).isMapVisible() && isHasTech((TechTypes)iI))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+// A living player of the team has a trait with bIgnoreBonusObsolescence, or the bonus in NoObsoleteBonuses (added by Trait Workshop)
+bool CvTeam::isBonusObsolescenceIgnored(BonusTypes eBonus) const
+{
+	return hasPlayerTraitFlag(&CvTraitInfo::isBonusObsolescenceIgnored, eBonus);
+}
+
+int CvTeam::getCircumnavigatedOrder() const
+{
+	return m_iCircumnavigatedOrder;
+}
+
+// The side that declared the war (added by Trait Workshop): this team declared the current war with eTeam. Set by declareWar
+// (false for a team that joins by a defensive pact), copied from the team whose war a team joins (a permanent alliance, a new
+// vassal or master), cleared by setAtWar (peace). Both sides are false for a war that no one declared (the start of the game)
+bool CvTeam::isWarDeclaredOn(TeamTypes eTeam) const
+{
+	FAssertMsg(eTeam >= 0, "eTeam is expected to be non-negative (invalid Index)");
+	FAssertMsg(eTeam < MAX_TEAMS, "eTeam is expected to be within maximum bounds (invalid Index)");
+	return m_abWarDeclaredOn[eTeam];
+}
+
+// bDefensiveWar of ConditionalFreeTraits (added by Trait Workshop): at war with a team (not a minor civilization nor the
+// barbarians) that declared that war on this team
+bool CvTeam::isAtDefensiveWar() const
+{
+	int iI;
+
+	for (iI = 0; iI < MAX_CIV_TEAMS; iI++)
+	{
+		if (iI != getID() && GET_TEAM((TeamTypes)iI).isAlive() && !GET_TEAM((TeamTypes)iI).isMinorCiv())
+		{
+			if (isAtWar((TeamTypes)iI) && GET_TEAM((TeamTypes)iI).isWarDeclaredOn(getID()))
+			{
+				return true;
+			}
+		}
+	}
+
+	return false;
+}
+
+// The side that declared the war with eEnemy (added by Trait Workshop), for both teams. Updates the ConditionalFreeTraits of their
+// players when it changes
+void CvTeam::setWarDeclaration(TeamTypes eEnemy, bool bThisDeclared, bool bEnemyDeclared)
+{
+	int iI;
+
+	if (eEnemy == NO_TEAM || eEnemy == getID())
+	{
+		return;
+	}
+
+	if (m_abWarDeclaredOn[eEnemy] == bThisDeclared && GET_TEAM(eEnemy).m_abWarDeclaredOn[getID()] == bEnemyDeclared)
+	{
+		return;
+	}
+
+	m_abWarDeclaredOn[eEnemy] = bThisDeclared;
+	GET_TEAM(eEnemy).m_abWarDeclaredOn[getID()] = bEnemyDeclared;
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (kLoopPlayer.isAlive() && (kLoopPlayer.getTeam() == getID() || kLoopPlayer.getTeam() == eEnemy))
+		{
+			kLoopPlayer.updateConditionalTraits();
+		}
+	}
+}
+
+// bClaimLastReligion of the traits (added by Trait Workshop): this team is the first to have eTech (CvTeam::setHasTech). Returns
+// the player of another team with the trait (the first by player number) who takes a religion, and sets eSlotReligion to
+// its slot, or returns NO_PLAYER. Only the religions with a tech count, whose slot is free and whose tech no team has yet:
+// - bBeforeFounding (before the religions of eTech are founded): when one religion of eTech and one other religion are
+//   left, a player of a third team (neither this one nor the claimant's) researches the other tech and should finish it
+//   within a turn, and eTech costs more beakers (base cost) than the other tech, the claimant takes the religion of eTech
+//   instead of this team. The research of the players runs one after another, so this stands for "at the same time"
+// - else (this team founded a religion of eTech): when one religion is left, the claimant takes it
+PlayerTypes CvTeam::getLastReligionClaim(TechTypes eTech, bool bBeforeFounding, ReligionTypes& eSlotReligion) const
+{
+	ReligionTypes eThisSlot = NO_RELIGION;
+	ReligionTypes eOtherSlot = NO_RELIGION;
+	TechTypes eLoopTech;
+	TechTypes eOtherTech;
+	int iNumThis = 0;
+	int iNumOther = 0;
+	int iI;
+	int iJ;
+
+	eSlotReligion = NO_RELIGION;
+
+	if (!GC.getGameINLINE().isFinalInitialized() || gDLL->GetWorldBuilderMode())
+	{
+		return NO_PLAYER;
+	}
+
+	for (iI = 0; iI < GC.getNumReligionInfos(); iI++)
+	{
+		eLoopTech = (TechTypes)GC.getReligionInfo((ReligionTypes)iI).getTechPrereq();
+
+		if (eLoopTech != NO_TECH && !GC.getGameINLINE().isReligionSlotTaken((ReligionTypes)iI))
+		{
+			if (eLoopTech == eTech)
+			{
+				iNumThis++;
+				eThisSlot = (ReligionTypes)iI;
+			}
+			else if (GC.getGameINLINE().countKnownTechNumTeams(eLoopTech) == 0)
+			{
+				iNumOther++;
+				eOtherSlot = (ReligionTypes)iI;
+			}
+		}
+	}
+
+	if (iNumOther != 1 || iNumThis != (bBeforeFounding ? 1 : 0))
+	{
+		return NO_PLAYER;
+	}
+
+	eOtherTech = (TechTypes)GC.getReligionInfo(eOtherSlot).getTechPrereq();
+
+	if (bBeforeFounding && GC.getTechInfo(eTech).getResearchCost() <= GC.getTechInfo(eOtherTech).getResearchCost())
+	{
+		return NO_PLAYER;
+	}
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		CvPlayer& kClaimant = GET_PLAYER((PlayerTypes)iI);
+
+		if (kClaimant.getTeam() == getID() || !kClaimant.canClaimLastReligion())
+		{
+			continue;
+		}
+
+		if (bBeforeFounding)
+		{
+			for (iJ = 0; iJ < MAX_PLAYERS; iJ++)
+			{
+				CvPlayer& kRival = GET_PLAYER((PlayerTypes)iJ);
+
+				if (kRival.isAlive() && !kRival.isBarbarian() && kRival.getTeam() != getID() && kRival.getTeam() != kClaimant.getTeam())
+				{
+					// getResearchTurnsLeft is 1 also without research (MAX_INT overflows), hence the rate
+					if (kRival.getCurrentResearch() == eOtherTech && kRival.calculateResearchRate(eOtherTech) > 0 && kRival.getResearchTurnsLeft(eOtherTech, true) <= 1)
+					{
+						break;
+					}
+				}
+			}
+
+			if (iJ == MAX_PLAYERS)
+			{
+				// No rival: the same for any other claimant
+				return NO_PLAYER;
+			}
+
+			eSlotReligion = eThisSlot;
+		}
+		else
+		{
+			eSlotReligion = eOtherSlot;
+		}
+
+		return ((PlayerTypes)iI);
+	}
+
+	return NO_PLAYER;
+}

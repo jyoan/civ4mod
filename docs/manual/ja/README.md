@@ -46,6 +46,8 @@
 |---|---|
 | [misc.md](misc.md) | ゲームオプション、AI 観戦、ゲーム中の志向の付け外し、`GlobalDefinesAlt.xml` の値、BtS 本体の修正（Unofficial Patch を含む）、画面の表示の追加。 |
 | [labyrinth-walls.md](labyrinth-walls.md) | 迷宮の壁を万里の長城の絵にする（モジュール `EdgeWalls`）。 |
+| [python-api.md](python-api.md) | フックから Mod の仕組みを動かす Python の関数: 志向、迷宮の壁、破門と十字軍、ユニットの貸与、態度、寝返るユニット、施設の変化。マルチプレイで呼んでよい場所。 |
+| [porting.md](porting.md) | この Mod の C++ をほかの DLL Mod に組み込む: Mod のファイル、BtS のファイルの変更、都市圏の半径と列挙型、セーブ、XML、Python、ビルド。 |
 
 ## 目的から探す
 
@@ -58,6 +60,7 @@
 | 呪文やユニットの行動を足す | `spell.md`。 |
 | 地図で効果を変える（新世界・海外・遠方） | `trait-territory.md`。 |
 | ゲーム全体のルールを変える | `misc.md`（ゲームオプション、`GlobalDefinesAlt.xml`）。 |
+| Mod の仕組みを Python から動かす（壁、破門、寝返るユニット） | `python-api.md`。 |
 
 ## 共通のルール
 

@@ -10,7 +10,7 @@ import time
 # globals
 gc = CyGlobalContext()
 
-# Added by this mod: x of the i-th religion or corporation icon of the city screen.
+# Added by Trait Workshop: x of the i-th religion or corporation icon of the city screen.
 # More than 7 icons are squeezed so that the last one still fits on the screen.
 def getCityIconX(xResolution, i, iNum):
 	iSpacing = 34
@@ -633,7 +633,7 @@ class CvMainInterface:
 				screen.setEndTurnState( "EndTurnText", acOutput )
 				bShow = True
 			elif (gc.getGame().isObserveMode() and (gc.getGame().isObserveContinuous() or gc.getActivePlayer().isTurnActive())):
-				# AI observe mode: the keys (added by this mod)
+				# AI observe mode: the keys (added by Trait Workshop)
 				if (gc.getGame().isObserveContinuous()):
 					acOutput = localText.getText("TXT_KEY_OBSERVE_RUNNING", ())
 				else:
@@ -694,7 +694,7 @@ class CvMainInterface:
 		
 		if (CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_HIDE_ALL and CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_ADVANCED_START):
 			self.updateTimeText()
-			# iData1 -20261124 = WIDGET_DATA_INTERFACE_TIME of the DLL: the help gives the year when the date is in the Maya Long Count (added by this mod)
+			# iData1 -20261124 = WIDGET_DATA_INTERFACE_TIME of the DLL: the help gives the year when the date is in the Maya Long Count (added by Trait Workshop)
 			screen.setLabel( "TimeText", "Background", g_szTimeText, CvUtil.FONT_RIGHT_JUSTIFY, xResolution - 56, 6, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -20261124, -1 )
 			screen.show( "TimeText" )
 		else:
@@ -1558,7 +1558,7 @@ class CvMainInterface:
 			
 			for i in range( gc.getNumTechInfos() ):
 				if (gc.getActivePlayer().canResearch(i, False)):
-					# Changed by this mod: 30 buttons (two full rows of 15) instead of 20, for IgnoreTechPrereqs of the traits
+					# Changed by Trait Workshop: 30 buttons (two full rows of 15) instead of 20, for IgnoreTechPrereqs of the traits
 					if (iCount < 30):
 						szName = "ResearchButton" + str(i)
 
@@ -1752,7 +1752,7 @@ class CvMainInterface:
 						iCount = iCount + 1;
                                                 
 			self.updateTimeText()
-			# iData1 -20261124 = WIDGET_DATA_INTERFACE_TIME of the DLL: the help gives the year when the date is in the Maya Long Count (added by this mod)
+			# iData1 -20261124 = WIDGET_DATA_INTERFACE_TIME of the DLL: the help gives the year when the date is in the Maya Long Count (added by Trait Workshop)
 			screen.setLabel( "TimeText", "Background", g_szTimeText, CvUtil.FONT_RIGHT_JUSTIFY, xResolution - 56, 6, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -20261124, -1 )
 			screen.show( "TimeText" )
 			
@@ -2097,7 +2097,7 @@ class CvMainInterface:
 								szTempBuffer = u", %d%c" %(-iHappiness, CyGame().getSymbolID(FontSymbols.UNHAPPY_CHAR))
 							szBuffer = szBuffer + szTempBuffer
 
-						# CommerceHealths of the traits (added by this mod): health per 100% of the rate, rounded toward 0 as CvCity::getTraitCommerceHealth
+						# CommerceHealths of the traits (added by Trait Workshop): health per 100% of the rate, rounded toward 0 as CvCity::getTraitCommerceHealth
 						iHealthTimes100 = gc.getPlayer(pHeadSelectedCity.getOwner()).getTraitCommerceHealth(eCommerce) * gc.getPlayer(pHeadSelectedCity.getOwner()).getCommercePercent(eCommerce)
 						if (iHealthTimes100 >= 0):
 							iHealth = iHealthTimes100 / 100
@@ -2151,7 +2151,7 @@ class CvMainInterface:
 							szLeftBuffer = gc.getBuildingInfo(i).getDescription()
 							szRightBuffer = u""
 							bFirst = True
-							# The changes of the traits for each world wonder in the city are shown with each world wonder (added by this mod)
+							# The changes of the traits for each world wonder in the city are shown with each world wonder (added by Trait Workshop)
 							bWorldWonder = isWorldWonderClass(gc.getBuildingInfo(i).getBuildingClassType())
 							pBuildingOwner = gc.getPlayer(pHeadSelectedCity.getOwner())
 							
@@ -2188,10 +2188,10 @@ class CvMainInterface:
 
 								for j in range( YieldTypes.NUM_YIELD_TYPES):
 									iYield = gc.getBuildingInfo(i).getYieldChange(j) + pHeadSelectedCity.getNumBuilding(i) * pHeadSelectedCity.getBuildingYieldChange(gc.getBuildingInfo(i).getBuildingClassType(), j)
-									iYield += pHeadSelectedCity.getDynamicBuildingYieldByBuilding(j, i) / pHeadSelectedCity.getNumBuilding(i)	# world wonder and tech changes of buildings (added by this mod)
-									iYield += pHeadSelectedCity.getMiseryYieldByBuilding(j, i) / pHeadSelectedCity.getNumBuilding(i)	# changes per angry citizen and per unhealthiness (added by this mod)
+									iYield += pHeadSelectedCity.getDynamicBuildingYieldByBuilding(j, i) / pHeadSelectedCity.getNumBuilding(i)	# world wonder and tech changes of buildings (added by Trait Workshop)
+									iYield += pHeadSelectedCity.getMiseryYieldByBuilding(j, i) / pHeadSelectedCity.getNumBuilding(i)	# changes per angry citizen and per unhealthiness (added by Trait Workshop)
 								if (bWorldWonder):
-									iYield += pBuildingOwner.getTraitWorldWonderYield(j)	# WorldWonderYieldChanges of the traits, for each world wonder in the city (added by this mod)
+									iYield += pBuildingOwner.getTraitWorldWonderYield(j)	# WorldWonderYieldChanges of the traits, for each world wonder in the city (added by Trait Workshop)
 
 									if (iYield != 0):
 										if ( bFirst == False ):
@@ -2208,9 +2208,9 @@ class CvMainInterface:
 
 							for j in range(CommerceTypes.NUM_COMMERCE_TYPES):
 								iCommerce = pHeadSelectedCity.getBuildingCommerceByBuilding(j, i) / pHeadSelectedCity.getNumBuilding(i)
-								iCommerce += pHeadSelectedCity.getMiseryCommerceByBuilding(j, i) / pHeadSelectedCity.getNumBuilding(i)	# changes per angry citizen and per unhealthiness (added by this mod)
+								iCommerce += pHeadSelectedCity.getMiseryCommerceByBuilding(j, i) / pHeadSelectedCity.getNumBuilding(i)	# changes per angry citizen and per unhealthiness (added by Trait Workshop)
 								if (bWorldWonder):
-									iCommerce += pBuildingOwner.getTraitWorldWonderCommerce(j)	# WorldWonderCommerceChanges of the traits (added by this mod)
+									iCommerce += pBuildingOwner.getTraitWorldWonderCommerce(j)	# WorldWonderCommerceChanges of the traits (added by Trait Workshop)
 	
 								if (iCommerce != 0):
 									if ( bFirst == False ):
@@ -2225,7 +2225,7 @@ class CvMainInterface:
 										szTempBuffer = u"%s%d%c" %( "", iCommerce, gc.getCommerceInfo(j).getChar() )
 										szRightBuffer = szRightBuffer + szTempBuffer
 	
-							# An obsolete world wonder still counts for WorldWonderYieldChanges of the traits (added by this mod)
+							# An obsolete world wonder still counts for WorldWonderYieldChanges of the traits (added by Trait Workshop)
 							if (bWorldWonder and pHeadSelectedCity.getNumActiveBuilding(i) == 0):
 								for j in range(YieldTypes.NUM_YIELD_TYPES):
 									iYield = pBuildingOwner.getTraitWorldWonderYield(j)
@@ -2415,7 +2415,7 @@ class CvMainInterface:
 					screen.enable( szName, bEnable )
 					screen.show( szName )
 
-				# Changed by this mod: a corporation that cannot appear in this game (PrereqOrTraits) is hidden, and the others close up
+				# Changed by Trait Workshop: a corporation that cannot appear in this game (PrereqOrTraits) is hidden, and the others close up
 				aiCorporations = []
 				for i in range(gc.getNumCorporationInfos()):
 					if (pHeadSelectedCity.isHasCorporation(i) or CyGame().isCorporationInGame(i)):
@@ -2433,7 +2433,7 @@ class CvMainInterface:
 						if (pHeadSelectedCity.isHeadquartersByType(i)):
 							szTempBuffer = u"%c" %(gc.getCorporationInfo(i).getHeadquarterChar())
 							szName = "CorporationHeadquarterDDS" + str(i)
-							# Changed by this mod: the overlay follows the icon, which can close up
+							# Changed by Trait Workshop: the overlay follows the icon, which can close up
 							screen.deleteWidget( szName )
 							screen.addDDSGFC( szName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_HOLYCITY_OVERLAY").getPath(), xCoord, yCoord, 24, 24, WidgetTypes.WIDGET_HELP_CORPORATION_CITY, i, -1 )
 							screen.show( szName )
@@ -2793,7 +2793,7 @@ class CvMainInterface:
 						if (gc.getMissionInfo(pSelectedGroup.getMissionType(i)).isBuild()):
 							if (i == 0):
 								szLeftBuffer = gc.getBuildInfo(pSelectedGroup.getMissionData1(i)).getDescription()
-								# bFromAdjacentPlot of the builds (added by this mod): mission data 2 is the index of the plot of the build
+								# bFromAdjacentPlot of the builds (added by Trait Workshop): mission data 2 is the index of the plot of the build
 								pBuildPlot = pSelectedGroup.plot()
 								if (pSelectedGroup.getMissionData2(i) >= 0):
 									pBuildPlot = CyMap().plotByIndex(pSelectedGroup.getMissionData2(i))

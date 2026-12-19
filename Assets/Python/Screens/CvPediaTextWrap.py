@@ -1,5 +1,5 @@
 ## Sid Meier's Civilization 4
-## Added by this mod: wraps a help text of the Civilopedia before it is shown.
+## Added by Trait Workshop: wraps a help text of the Civilopedia before it is shown.
 ## The game wraps a long line to the left edge of the box, so the wrapped part of a bulleted line does not start under
 ## the text after the bullet. wrapText breaks such lines itself and indents the wrapped part with spaces.
 from CvPythonExtensions import *

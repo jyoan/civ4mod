@@ -90,7 +90,7 @@ Some tags have a building version with the same name; it is noted where it appli
 - A ship is given only to a city on the sea, even without a condition, because it cannot move in an inland city.
 - The first city is counted too. A city that you conquered or got by a trade does not give it.
 - The text shows a line for each unit (the unit name is that of the default unit). A condition is at the end of the line (" in Coastal Cities"; a ship always has this one).
-- **`bCoastalOnly` of v1.0 (deprecated in v2)**: v2 still reads it, as `bCoastal` of `CityCondition`, with a `Deprecated tag: ...` line in xml.log for each trait. It will be removed in the next release, so rewrite it as `CityCondition`.
+- **`bCoastalOnly` of v1.0 was removed in v3**: write `bCoastal` of `CityCondition` instead. An XML file that still has it fails the schema check when the game loads it.
 - Python: `CvTraitInfo.getNumCityFoundedUnits()`, `getCityFoundedUnitClass(i)`, `getCityFoundedUnitNum(i)`. Removed in v2: `isCityFoundedUnitCoastalOnly(i)`.
 
 ```xml
@@ -184,11 +184,6 @@ A node about revolts and culture flips caused by culture. In the base game, a ci
 </CityPlotBuildingProductionModifiers>
 ```
 
-### TraitInfo/FormerCapitalBuildingProductionModifiers (deprecated in v2)
-
-- Production (%) of a building class in a city that was the capital of another civilization. In v2, write `BuildingProductionModifiers` in a `bFormerCapital` item of [CityEffects](#traitinfocityeffects) (with `<BuildingProductionModifier>` for `<FormerCapitalBuildingProductionModifier>`).
-- The old form is still read, with a line in xml.log, and it will be removed in the next release.
-
 ### TraitInfo/iWonderGreatPeopleTurns, iWonderProductionCulturePercent
 
 When a world wonder is completed by production in a city of the player:
@@ -250,11 +245,11 @@ When a world wonder is completed by production in a city of the player:
   - `NearbyCityCommerce`: the same as the tag directly under the trait ([economy](trait-economy.md#traitinfonearbycitycommerce)). Only the cities that meet the condition get it.
 - It is computed each time, so it works in existing saved games, and it follows at once when the capital moves, a city is captured, or the population or a religion of a city changes.
 - The text has one line for each effect, ending with the condition (" in Capital", " in All Cities", " in Cities That Are All of: Coastal Cities, Cities on a River"). The city breakdowns have lines for it too.
-- **Old tags of v1.0 (deprecated in v2)**: v2 still reads these tags and turns them into items of `CityEffects`, with a `Deprecated tag: ...` line in xml.log for each trait. They will be removed in the next release, so rewrite them as `CityEffects`. If you write both forms, the effects are added. (`bCoastalOnly` of [CityFoundedUnits](#traitinfocityfoundedunits) is deprecated too.)
+- **Old tags of v1.0 (removed in v3)**: v2 read these tags as items of `CityEffects`; v3 no longer reads them, and an XML file that still has them fails the schema check when the game loads it. Write them as `CityEffects` (with `<TerrainYieldPercent>` for `<CapitalTerrainYieldPercent>` and `<BuildingProductionModifier>` for `<FormerCapitalBuildingProductionModifier>`). `bCoastalOnly` of [CityFoundedUnits](#traitinfocityfoundedunits) was removed too.
   - `CapitalYieldModifiers`, `CapitalCommerceModifiers`, `CapitalTerrainYieldPercents` → `YieldModifiers`, `CommerceModifiers`, `TerrainYieldPercents` in a `bCapital` item
   - `FormerCapitalBuildingProductionModifiers` → `BuildingProductionModifiers` in a `bFormerCapital` item
   - `bDoubleInCapital` of `NearbyCityCommerce` → one more `bCapital` item with the same `NearbyCityCommerce`
-- A v1.0 saved game started with a trait that has `CapitalYieldModifiers` or `CapitalCommerceModifiers` counts the capital part twice in v2. Start a new game.
+- A v1.0 saved game started with a trait that had `CapitalYieldModifiers` or `CapitalCommerceModifiers` counts the capital part twice when the trait is written as `CityEffects`. Start a new game.
 - Python: `CvTraitInfo.getNumCityEffects()`, `CyCity.getCityEffectBuildingProductionModifier(eBuilding)`, `getFormerCapitalOwner()`, `isFormerForeignCapital()`. Removed in v2: `CvTraitInfo.getCapitalYieldModifier(i)`, `getCapitalCommerceModifier(i)`, `getCapitalTerrainYieldPercent(iTerrain, iYield)`, `getFormerCapitalBuildingProductionModifier(iBuildingClass)`, `getNearbyCityRange()`, `getNearbyCityCommerce(i)`, `isNearbyCityDoubleInCapital()`, `CyCity.getFormerCapitalBuildingProductionModifier(eBuilding)`.
 
 ```xml

@@ -136,7 +136,7 @@ protected:
 	bool AI_construct(int iMaxCount = MAX_INT, int iMaxSingleBuildingCount = MAX_INT, int iThreshold = 15);
 	bool AI_switchHurry();
 	bool AI_hurry();
-	bool AI_workerSacrifice();	// added by this mod
+	bool AI_workerSacrifice();	// added by Trait Workshop
 	bool AI_greatWork();
 	bool AI_offensiveAirlift();
 	bool AI_paradrop(int iRange);
@@ -150,7 +150,7 @@ protected:
 	bool AI_exploreRange(int iRange);
 	bool AI_targetCity(int iFlags = 0);
 	bool AI_targetBarbCity();
-	bool AI_barbGather();	// added by this mod: Barbarian/iGatherRange of the traits
+	bool AI_barbGather();	// added by Trait Workshop: Barbarian/iGatherRange of the traits
 	bool AI_bombardCity();
 	bool AI_cityAttack(int iRange, int iOddsThreshold, bool bFollow = false);
 	bool AI_anyAttack(int iRange, int iOddsThreshold, int iMinStack = 0, bool bFollow = false);
@@ -165,7 +165,7 @@ protected:
 	bool AI_foundRange(int iRange, bool bFollow = false);
 	bool AI_assaultSeaTransport(bool bBarbarian = false);
 	bool AI_settlerSeaTransport();
-	bool AI_seaStartExplore();	// SeaStart of the traits (added by this mod)
+	bool AI_seaStartExplore();	// SeaStart of the traits (added by Trait Workshop)
 	bool AI_settlerSeaFerry();
 	bool AI_specialSeaTransportMissionary();
 	bool AI_specialSeaTransportSpy();
@@ -177,8 +177,8 @@ protected:
 	bool AI_nextCityToImproveAirlift();
 	bool AI_irrigateTerritory();
 	bool AI_fortTerritory(bool bCanal, bool bAirbase);
-	bool AI_digRiverTerritory();	// added by this mod
-	bool AI_tunnelTerritory();	// added by this mod
+	bool AI_digRiverTerritory();	// added by Trait Workshop
+	bool AI_tunnelTerritory();	// added by Trait Workshop
 	bool AI_improveBonus(int iMinValue = 0, CvPlot** ppBestPlot = NULL, BuildTypes* peBestBuild = NULL, int* piBestValue = NULL);
 	bool AI_improvePlot(CvPlot* pPlot, BuildTypes eBuild);
 	BuildTypes AI_betterPlotBuild(CvPlot* pPlot, BuildTypes eBuild);
@@ -186,8 +186,8 @@ protected:
 	bool AI_connectCity();
 	bool AI_routeCity();
 	bool AI_routeTerritory(bool bImprovementOnly = false);
-	bool AI_soldierRoute(int iMaxPath);	// added by this mod: Construction of the promotions, roads in peace
-	bool AI_soldierFort();	// added by this mod: Construction of the promotions, a fort (bEnemyTerritory) beside an enemy city
+	bool AI_soldierRoute(int iMaxPath);	// added by Trait Workshop: Construction of the promotions, roads in peace
+	bool AI_soldierFort();	// added by Trait Workshop: Construction of the promotions, a fort (bEnemyTerritory) beside an enemy city
 	bool AI_travelToUpgradeCity();
 	bool AI_retreatToCity(bool bPrimary = false, bool bAirlift = false, int iMaxPath = MAX_INT);
 	bool AI_pickup(UnitAITypes eUnitAI);

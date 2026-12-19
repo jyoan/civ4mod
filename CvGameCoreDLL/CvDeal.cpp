@@ -106,7 +106,7 @@ void CvDeal::kill(bool bKillTeam)
 
 	GC.getGameINLINE().deleteDeal(getID());
 
-	// FoundingOverlord of the traits (added by this mod): a cancelled vassal agreement makes the master declare war, after the
+	// FoundingOverlord of the traits (added by Trait Workshop): a cancelled vassal agreement makes the master declare war, after the
 	// deal is gone. Not while declareWar cancels the deals (that war is already on its way)
 	if (!CvTeam::isCancellingWarDeals())
 	{
@@ -836,7 +836,7 @@ bool CvDeal::startTrade(TradeData trade, PlayerTypes eFromPlayer, PlayerTypes eT
 		break;
 
 	case TRADE_CIVIC:
-		// Civic slots (changed by this mod): every slot; the civic goes in slot 0 unless the player runs it
+		// Civic slots (changed by Trait Workshop): every slot; the civic goes in slot 0 unless the player runs it
 		paeNewCivics = new CivicTypes[CvPlayer::getNumCivicEntries()];
 		GET_PLAYER(eFromPlayer).getCivicsArray(paeNewCivics);
 		CvPlayer::addCivicToArray(paeNewCivics, (CivicTypes)trade.m_iData);

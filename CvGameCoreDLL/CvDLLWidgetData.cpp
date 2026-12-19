@@ -41,7 +41,7 @@ void CvDLLWidgetData::parseHelp(CvWStringBuffer &szBuffer, CvWidgetDataStruct &w
 {
 	switch (widgetDataStruct.m_eWidgetType)
 	{
-	// The date at the top right (added by this mod): when it is in the Maya Long Count (bLongCountCalendar of the traits,
+	// The date at the top right (added by Trait Workshop): when it is in the Maya Long Count (bLongCountCalendar of the traits,
 	// CvGameTextMgr::setInterfaceTime), the help gives the date of the game calendar. Other WIDGET_GENERAL have no help
 	case WIDGET_GENERAL:
 		if (widgetDataStruct.m_iData1 == WIDGET_DATA_INTERFACE_TIME)
@@ -685,7 +685,7 @@ bool CvDLLWidgetData::executeAction( CvWidgetDataStruct &widgetDataStruct )
 		doUnsettleGreatPerson(widgetDataStruct);
 		break;
 
-	// The great people bar of the city screen: GreatPeopleHurry of the traits (added by this mod)
+	// The great people bar of the city screen: GreatPeopleHurry of the traits (added by Trait Workshop)
 	case WIDGET_HELP_GREAT_PEOPLE:
 		doHurryGreatPeople();
 		break;
@@ -1869,7 +1869,7 @@ void CvDLLWidgetData::parseHurryHelp(CvWidgetDataStruct &widgetDataStruct, CvWSt
 			szBuffer.append(gDLL->getText("TXT_KEY_MISC_UNIT_BUILDING_HURRY"));
 		}
 
-		// Not when Hurrys of the traits (added by this mod) allow it for the item in production
+		// Not when Hurrys of the traits (added by Trait Workshop) allow it for the item in production
 		if (!(GET_PLAYER(pHeadSelectedCity->getOwnerINLINE()).canHurry((HurryTypes)(widgetDataStruct.m_iData1))) &&
 			!(GET_PLAYER(pHeadSelectedCity->getOwnerINLINE()).isTraitHurry((HurryTypes)(widgetDataStruct.m_iData1), pHeadSelectedCity->getProductionUnit(), pHeadSelectedCity->getProductionBuilding())))
 		{
@@ -1925,7 +1925,7 @@ void CvDLLWidgetData::parseConscriptHelp(CvWidgetDataStruct &widgetDataStruct, C
 
 			iConscriptAngerLength = pHeadSelectedCity->flatConscriptAngerLength();
 
-			if (iConscriptAngerLength > 0 && pHeadSelectedCity->conscriptPopAnger() > 0)	// the traits (added by this mod)
+			if (iConscriptAngerLength > 0 && pHeadSelectedCity->conscriptPopAnger() > 0)	// the traits (added by Trait Workshop)
 			{
 				szBuffer.append(NEWLINE);
 				szBuffer.append(gDLL->getText("TXT_KEY_MISC_ANGER_TURNS", pHeadSelectedCity->conscriptPopAnger(), (iConscriptAngerLength + pHeadSelectedCity->getConscriptAngerTimer())));
@@ -1939,7 +1939,7 @@ void CvDLLWidgetData::parseConscriptHelp(CvWidgetDataStruct &widgetDataStruct, C
 				szBuffer.append(gDLL->getText("TXT_KEY_MISC_MIN_CITY_POP", iMinCityPopulation));
 			}
 
-			iMinCulturePercent = pHeadSelectedCity->conscriptMinCulturePercent();	// the traits (added by this mod)
+			iMinCulturePercent = pHeadSelectedCity->conscriptMinCulturePercent();	// the traits (added by Trait Workshop)
 
 			if (pHeadSelectedCity->plot()->calculateTeamCulturePercent(pHeadSelectedCity->getTeam()) < iMinCulturePercent)
 			{
@@ -2194,7 +2194,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 				{
 					bValid = true;
 
-					iRange = GET_PLAYER(pHeadSelectedUnit->getOwnerINLINE()).getMinCityRange();	// iMinCityRangeChange (added by this mod)
+					iRange = GET_PLAYER(pHeadSelectedUnit->getOwnerINLINE()).getMinCityRange();	// iMinCityRangeChange (added by Trait Workshop)
 
 					for (iDX = -(iRange); iDX <= iRange; iDX++)
 					{
@@ -2554,7 +2554,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 			{
 				eBuild = ((BuildTypes)(GC.getActionInfo(widgetDataStruct.m_iData1).getMissionData()));
 				FAssert(eBuild != NO_BUILD);
-				// bFromAdjacentPlot (added by this mod)
+				// bFromAdjacentPlot (added by Trait Workshop)
 				if (GC.getBuildInfo(eBuild).isFromAdjacentPlot())
 				{
 					szBuffer.append(NEWLINE);
@@ -2603,7 +2603,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 					}
 				}
 
-				// RiverEdge and RiverFeature (added by this mod)
+				// RiverEdge and RiverFeature (added by Trait Workshop)
 				if (GC.getBuildInfo(eBuild).getRiverEdge() != NO_DIRECTION)
 				{
 					szBuffer.append(NEWLINE);
@@ -2640,7 +2640,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 						{
 							if (GC.getImprovementInfo(eImprovement).isOutsideBorders())
 							{
-								// bEnemyTerritory (added by this mod)
+								// bEnemyTerritory (added by Trait Workshop)
 								if (GC.getImprovementInfo(eImprovement).isEnemyTerritory())
 								{
 									if (pMissionPlot->getTeam() != NO_TEAM && !atWar(pMissionPlot->getTeam(), pHeadSelectedUnit->getTeam()))
@@ -2756,7 +2756,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 
 				if (pMissionPlot->getFeatureType() != NO_FEATURE)
 				{
-					// A feature kept by the owner of the plot (added by this mod)
+					// A feature kept by the owner of the plot (added by Trait Workshop)
 					if (pMissionPlot->isBuildKeepsFeature(eBuild))
 					{
 						szBuffer.append(NEWLINE);
@@ -2944,7 +2944,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 						szBuffer.append(gDLL->getText("TXT_KEY_BUILD_COST", GET_PLAYER(pHeadSelectedUnit->getOwnerINLINE()).getBuildCost(pMissionPlot, eBuild)));
 					}
 
-					// Limits on the number of the improvement (added by this mod): why the build cannot start here
+					// Limits on the number of the improvement (added by Trait Workshop): why the build cannot start here
 					if (eImprovement != NO_IMPROVEMENT)
 					{
 						CvWString szLimit;
@@ -2984,7 +2984,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 					pSelectedUnitNode = gDLL->getInterfaceIFace()->nextSelectionListNode(pSelectedUnitNode);
 				}
 
-				// A build with bFromAdjacentPlot in progress: the turns of the plot it works on (added by this mod)
+				// A build with bFromAdjacentPlot in progress: the turns of the plot it works on (added by Trait Workshop)
 				CvPlot* pTurnsPlot = pMissionPlot;
 				if (pHeadSelectedUnit != NULL && pHeadSelectedUnit->getBuildType() == eBuild && pMissionPlot == pHeadSelectedUnit->plot())
 				{
@@ -3017,7 +3017,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 			}
 			else if (GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType() == COMMAND_CAST)
 			{
-				// Spells (added by this mod, same as FFH2)
+				// Spells (added by Trait Workshop, same as FFH2)
 				GAMETEXT.parseSpellHelp(szBuffer, ((SpellTypes)(GC.getActionInfo(widgetDataStruct.m_iData1).getCommandData())));
 			}
 			else if (GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType() == COMMAND_UPGRADE)
@@ -3176,7 +3176,7 @@ void CvDLLWidgetData::parseFreeCitizenHelp(CvWidgetDataStruct &widgetDataStruct,
 			GAMETEXT.parseFreeSpecialistHelp(szBuffer, *pHeadSelectedCity);
 		}
 
-		// bUnsettleGreatPeople of the traits (added by this mod)
+		// bUnsettleGreatPeople of the traits (added by Trait Workshop)
 		if (NO_SPECIALIST != eSpecialist && pHeadSelectedCity->getOwnerINLINE() == GC.getGameINLINE().getActivePlayer()
 			&& pHeadSelectedCity->canUnsettleGreatPerson(eSpecialist))
 		{
@@ -3406,7 +3406,7 @@ void CvDLLWidgetData::parseContactCivHelp(CvWidgetDataStruct &widgetDataStruct, 
 		}
 		else
 		{
-			// added by this mod: getAttitudeString adds it for the AI players
+			// added by Trait Workshop: getAttitudeString adds it for the AI players
 			GAMETEXT.getRevealedPlansString(szBuffer, ((PlayerTypes)widgetDataStruct.m_iData1), GC.getGameINLINE().getActivePlayer());
 
 			szBuffer.append(NEWLINE);
@@ -3644,7 +3644,7 @@ void CvDLLWidgetData::parseTradeItem(CvWidgetDataStruct &widgetDataStruct, CvWSt
 		case TRADE_CITIES:
 			szBuffer.assign(gDLL->getText("TXT_KEY_TRADE_CITIES"));
 			eWhoDenies = (widgetDataStruct.m_bOption ? eWhoFrom : eWhoTo);
-			// The price in gold of a city of an AI (added by this mod): as in CvPlayerAI::AI_considerOffer, the receiver puts the
+			// The price in gold of a city of an AI (added by Trait Workshop): as in CvPlayerAI::AI_considerOffer, the receiver puts the
 			// value on the city (AI_cityTradeVal, with Deals/iCityValueModifier) and the AI on the gold of the receiver
 			// (AI_goldTradeValuePercent, with Deals/iGoldValueModifier). At war, the value of ending the war is added to the deal
 			if (!GET_PLAYER(eWhoFrom).isHuman() && GET_PLAYER(eWhoFrom).getTeam() != GET_PLAYER(eWhoTo).getTeam())
@@ -3753,7 +3753,7 @@ void CvDLLWidgetData::parseFlagHelp(CvWidgetDataStruct &widgetDataStruct, CvWStr
 	szBuffer.append(szTempBuffer);
 	szBuffer.append(NEWLINE);
 
-	// The traits the player has now, also the traits given during the game (added by this mod)
+	// The traits the player has now, also the traits given during the game (added by Trait Workshop)
 	GAMETEXT.parsePlayerLeaderTraits(szBuffer, GC.getGameINLINE().getActivePlayer());
 }
 
@@ -3828,7 +3828,7 @@ void CvDLLWidgetData::parseMaintenanceHelp(CvWidgetDataStruct &widgetDataStruct,
 				szBuffer.append(szTempBuffer);
 			}
 
-			// iOverseasMaintenanceModifier of the traits (added by this mod): a part of the modifier above
+			// iOverseasMaintenanceModifier of the traits (added by Trait Workshop): a part of the modifier above
 			if (pHeadSelectedCity->plot()->isOverseas(pHeadSelectedCity->getOwnerINLINE()))
 			{
 				iMaintenanceValue = GET_PLAYER(pHeadSelectedCity->getOwnerINLINE()).getOverseasMaintenanceModifier();
@@ -3931,7 +3931,7 @@ void CvDLLWidgetData::parsePopulationHelp(CvWidgetDataStruct &widgetDataStruct, 
 	{
 		szBuffer.assign(gDLL->getText("TXT_KEY_MISC_FOOD_THRESHOLD", pHeadSelectedCity->getFood(), pHeadSelectedCity->growthThreshold()));
 
-		// The breakdown of the food (added by this mod)
+		// The breakdown of the food (added by Trait Workshop)
 		szBuffer.append(NEWLINE);
 		GAMETEXT.setFoodHelp(szBuffer, *pHeadSelectedCity);
 	}
@@ -3990,7 +3990,7 @@ void CvDLLWidgetData::parseCultureHelp(CvWidgetDataStruct &widgetDataStruct, CvW
 		}
 
 
-		// The city plot radius, and the culture level that widens it (added by this mod)
+		// The city plot radius, and the culture level that widens it (added by Trait Workshop)
 		int iRadius = pHeadSelectedCity->getPlotRadius();
 		int iNextCultureLevel;
 
@@ -4025,7 +4025,7 @@ void CvDLLWidgetData::parseGreatPeopleHelp(CvWidgetDataStruct &widgetDataStruct,
 	{
 		GAMETEXT.parseGreatPeopleHelp(szBuffer, *pHeadSelectedCity);
 
-		// GreatPeopleHurry of the traits (added by this mod): the price, or the reason the purchase is not possible
+		// GreatPeopleHurry of the traits (added by Trait Workshop): the price, or the reason the purchase is not possible
 		if (pHeadSelectedCity->getOwnerINLINE() == GC.getGameINLINE().getActivePlayer())
 		{
 			const char* szDenial = pHeadSelectedCity->getGreatPeopleHurryDenial();
@@ -4045,7 +4045,7 @@ void CvDLLWidgetData::parseGreatPeopleHelp(CvWidgetDataStruct &widgetDataStruct,
 	}
 }
 
-// Clicking the great people bar of the city screen (GreatPeopleHurry of the traits, added by this mod): asks for
+// Clicking the great people bar of the city screen (GreatPeopleHurry of the traits, added by Trait Workshop): asks for
 // confirmation, then CvDLLButtonPopup sends MOD_NET_MESSAGE_HURRY_GREAT_PEOPLE. Nothing happens when the purchase is not
 // possible (the help says why)
 void CvDLLWidgetData::doHurryGreatPeople()

@@ -33,7 +33,7 @@ CvPlot* plotCity(int iX, int iY, int iIndex)
 	return GC.getMapINLINE().plotINLINE((iX + GC.getCityPlotX()[iIndex]), (iY + GC.getCityPlotY()[iIndex]));
 }
 
-// The city plot index of an offset, up to CITY_PLOTS_MAX_RADIUS (changed by this mod), or -1
+// The city plot index of an offset, up to CITY_PLOTS_MAX_RADIUS (changed by Trait Workshop), or -1
 int plotCityXY(int iDX, int iDY)
 {
 	if ((abs(iDX) > CITY_PLOTS_MAX_RADIUS) || (abs(iDY) > CITY_PLOTS_MAX_RADIUS))
@@ -46,7 +46,7 @@ int plotCityXY(int iDX, int iDY)
 	}
 }
 
-// -1 also for a plot outside the radius of this city (changed by this mod)
+// -1 also for a plot outside the radius of this city (changed by Trait Workshop)
 int plotCityXY(const CvCity* pCity, const CvPlot* pPlot)
 {
 	int iIndex = plotCityXY(dxWrap(pPlot->getX_INLINE() - pCity->getX_INLINE()), dyWrap(pPlot->getY_INLINE() - pCity->getY_INLINE()));
@@ -59,7 +59,7 @@ int plotCityXY(const CvCity* pCity, const CvPlot* pPlot)
 	return iIndex;
 }
 
-// TERRAIN_PEAK and TERRAIN_HILL (added by this mod): looked up at the first call after the terrains are loaded. The index of
+// TERRAIN_PEAK and TERRAIN_HILL (added by Trait Workshop): looked up at the first call after the terrains are loaded. The index of
 // an info does not change while the game runs (loading another mod restarts it). NO_TERRAIN if the XML has no such terrain
 TerrainTypes getPeakTerrain()
 {
@@ -526,7 +526,7 @@ bool isTechRequiredForProject(TechTypes eTech, ProjectTypes eProject)
 		return true;
 	}
 
-	// PrereqOrTechs of the project (added by this mod)
+	// PrereqOrTechs of the project (added by Trait Workshop)
 	for (int iI = 0; iI < GC.getProjectInfo(eProject).getNumPrereqOrTechs(); iI++)
 	{
 		if (GC.getProjectInfo(eProject).getPrereqOrTechs(iI) == eTech)
@@ -559,7 +559,7 @@ bool isLimitedUnitClass(UnitClassTypes eUnitClass)
 }
 
 // The unit class of the great person that settles as eSpecialist: the first class whose default unit has eSpecialist in
-// GreatPeoples. NO_UNITCLASS when no great person settles as it (added by this mod: bKillGreatPerson and
+// GreatPeoples. NO_UNITCLASS when no great person settles as it (added by Trait Workshop: bKillGreatPerson and
 // bKidnapGreatPerson of the espionage missions)
 UnitClassTypes getGreatPersonUnitClass(SpecialistTypes eSpecialist)
 {
@@ -1300,7 +1300,7 @@ int changeIrrigated(FAStarNode* parent, FAStarNode* node, int data, const void* 
 }
 
 
-// Tunnels (bTunnel of the improvements, added by this mod): a unit of the group that goes through the tunnel there
+// Tunnels (bTunnel of the improvements, added by Trait Workshop): a unit of the group that goes through the tunnel there
 static bool isGroupTunnelOnlyPlot(CvSelectionGroup* pSelectionGroup, const CvPlot* pPlot)
 {
 	CLLNode<IDInfo>* pUnitNode = pSelectionGroup->headUnitNode();
@@ -1353,7 +1353,7 @@ int pathDestValid(int iToX, int iToY, const void* pointer, FAStar* finder)
 		return FALSE;
 	}
 
-	// No stop inside a tunnel (added by this mod)
+	// No stop inside a tunnel (added by Trait Workshop)
 	if (isGroupTunnelOnlyPlot(pSelectionGroup, pToPlot))
 	{
 		return FALSE;
@@ -1619,7 +1619,7 @@ int pathValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointe
 			}
 		}
 
-		// Ships sailing up a river (bRiverNavigation, added by this mod): from one land plot to another along the river or
+		// Ships sailing up a river (bRiverNavigation, added by Trait Workshop): from one land plot to another along the river or
 		// across it. Friendly cities and forts keep the rules of BtS (canals)
 		if (!pFromPlot->isWater() && !pToPlot->isWater())
 		{
@@ -1631,7 +1631,7 @@ int pathValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointe
 		}
 	}
 
-	// In and out of a tunnel only at an entrance (added by this mod)
+	// In and out of a tunnel only at an entrance (added by Trait Workshop)
 	if (!pFromPlot->isTunnelStep(pToPlot))
 	{
 		if (isGroupTunnelOnlyPlot(pSelectionGroup, pFromPlot) || isGroupTunnelOnlyPlot(pSelectionGroup, pToPlot))
@@ -1640,7 +1640,7 @@ int pathValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointe
 		}
 	}
 
-	// No step across a wall of a labyrinth of a player at war with the group (added by this mod, CvLabyrinth.cpp)
+	// No step across a wall of a labyrinth of a player at war with the group (added by Trait Workshop, CvLabyrinth.cpp)
 	if (pSelectionGroup->getDomainType() != DOMAIN_AIR && pFromPlot->isLabyrinthStepBlocked(pToPlot, pSelectionGroup->getHeadTeam()))
 	{
 		return FALSE;
@@ -1829,7 +1829,7 @@ int stepValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointe
 
 	pNewPlot = GC.getMapINLINE().plotSorenINLINE(node->m_iX, node->m_iY);
 
-	if (pNewPlot->isImpassable() && !pNewPlot->isImprovementPassable())	// isImprovementPassable added by this mod
+	if (pNewPlot->isImpassable() && !pNewPlot->isImprovementPassable())	// isImprovementPassable added by Trait Workshop
 	{
 		return FALSE;
 	}

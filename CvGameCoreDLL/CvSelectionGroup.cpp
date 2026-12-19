@@ -902,7 +902,7 @@ bool CvSelectionGroup::canStartMission(int iMission, int iData1, int iData2, CvP
 		case MISSION_BUILD:
 
             FAssertMsg(((BuildTypes)iData1) < GC.getNumBuildInfos(), "Invalid Build");
-			// bFromAdjacentPlot (added by this mod): iData2 is the index of the plot, the one of the group or an adjacent one
+			// bFromAdjacentPlot (added by Trait Workshop): iData2 is the index of the plot, the one of the group or an adjacent one
 			if (iData2 >= 0)
 			{
 				CvPlot* pBuildPlot = GC.getMapINLINE().plotByIndexINLINE(iData2);
@@ -917,7 +917,7 @@ bool CvSelectionGroup::canStartMission(int iMission, int iData1, int iData2, CvP
             {
                 return true;
             }
-			// The button of a human group: the build on an adjacent plot (bFromAdjacentPlot, added by this mod)
+			// The button of a human group: the build on an adjacent plot (bFromAdjacentPlot, added by Trait Workshop)
 			if (isHuman() && GC.getBuildInfo((BuildTypes)iData1).isFromAdjacentPlot())
 			{
 				for (int iDirection = 0; iDirection < NUM_DIRECTION_TYPES; iDirection++)
@@ -1573,7 +1573,7 @@ void CvSelectionGroup::continueMission(int iSteps)
 					break;
 
 				case MISSION_BUILD:
-					if (!groupBuild((BuildTypes)(headMissionQueueNode()->m_data.iData1), headMissionQueueNode()->m_data.iData2))	// iData2: added by this mod
+					if (!groupBuild((BuildTypes)(headMissionQueueNode()->m_data.iData1), headMissionQueueNode()->m_data.iData2))	// iData2: added by Trait Workshop
 					{
 						bDone = true;
 					}
@@ -1943,7 +1943,7 @@ bool CvSelectionGroup::canDoInterfaceMode(InterfaceModeTypes eInterfaceMode)
 			break;
 
 		case INTERFACEMODE_ROUTE_TO:
-			if (pLoopUnit->AI_getUnitAIType() == UNITAI_WORKER || pLoopUnit->isConstruction())	// Construction added by this mod
+			if (pLoopUnit->AI_getUnitAIType() == UNITAI_WORKER || pLoopUnit->isConstruction())	// Construction added by Trait Workshop
 			{
 				if (pLoopUnit->canBuildRoute())
 				{
@@ -3021,7 +3021,7 @@ bool CvSelectionGroup::groupAttack(int iX, int iY, int iFlags, bool& bFailedAlre
 	{
 		if ((getDomainType() == DOMAIN_AIR) || (stepDistance(getX(), getY(), pDestPlot->getX_INLINE(), pDestPlot->getY_INLINE()) == 1))
 		{
-			// No attack across a wall of a labyrinth (added by this mod, CvLabyrinth.cpp): MOVE_DIRECT_ATTACK skips the path
+			// No attack across a wall of a labyrinth (added by Trait Workshop, CvLabyrinth.cpp): MOVE_DIRECT_ATTACK skips the path
 			if (getDomainType() != DOMAIN_AIR && plot()->isLabyrinthStepBlocked(pDestPlot, getTeam()))
 			{
 				return false;
@@ -3124,10 +3124,10 @@ void CvSelectionGroup::groupMove(CvPlot* pPlot, bool bCombat, CvUnit* pCombatUni
 
 	CLLNode<IDInfo>* pUnitNode;
 	CvUnit* pLoopUnit;
-	CvPlot* pOldPlot = plot();	// added by this mod: StackPromotions
-	PlayerTypes eOwner = getOwnerINLINE();	// added by this mod: StackPromotions
+	CvPlot* pOldPlot = plot();	// added by Trait Workshop: StackPromotions
+	PlayerTypes eOwner = getOwnerINLINE();	// added by Trait Workshop: StackPromotions
 
-	// StackPromotions of the traits (added by this mod): updated after all the units have moved (CvPlayer::setStackPromotionsDeferred)
+	// StackPromotions of the traits (added by Trait Workshop): updated after all the units have moved (CvPlayer::setStackPromotionsDeferred)
 	GET_PLAYER(eOwner).setStackPromotionsDeferred(true);
 
 	pUnitNode = headUnitNode();
@@ -3148,7 +3148,7 @@ void CvSelectionGroup::groupMove(CvPlot* pPlot, bool bCombat, CvUnit* pCombatUni
 		}
 	}
 
-	// StackPromotions of the traits (added by this mod)
+	// StackPromotions of the traits (added by Trait Workshop)
 	GET_PLAYER(eOwner).setStackPromotionsDeferred(false);
 	GET_PLAYER(eOwner).updateStackPromotions(pOldPlot);
 	GET_PLAYER(eOwner).updateStackPromotions(pPlot);
@@ -3259,7 +3259,7 @@ bool CvSelectionGroup::groupRoadTo(int iX, int iY, int iFlags)
 
 
 // Returns true if build should continue...
-// iPlotIndex (added by this mod): the plot of a build with bFromAdjacentPlot, -1 for the plot of the group
+// iPlotIndex (added by Trait Workshop): the plot of a build with bFromAdjacentPlot, -1 for the plot of the group
 bool CvSelectionGroup::groupBuild(BuildTypes eBuild, int iPlotIndex)
 {
 	CLLNode<IDInfo>* pUnitNode;
@@ -3419,7 +3419,7 @@ bool CvSelectionGroup::isAmphibPlot(const CvPlot* pPlot) const
 	CvUnit* pUnit = getHeadUnit();
 	if (NULL != pUnit)
 	{
-		// A fort outside our territory the ship may enter with bInlandCanals (added by this mod) is not a landing plot either
+		// A fort outside our territory the ship may enter with bInlandCanals (added by Trait Workshop) is not a landing plot either
 		bFriendly = (pPlot->isFriendlyCity(*pUnit, true) || pUnit->canEnterForeignCanalFort(pPlot));
 	}
 
@@ -3428,7 +3428,7 @@ bool CvSelectionGroup::isAmphibPlot(const CvPlot* pPlot) const
 		return false;
 	}
 
-	// Ships that can all sail up the river into the plot (bRiverNavigation, added by this mod) go there with their cargo
+	// Ships that can all sail up the river into the plot (bRiverNavigation, added by Trait Workshop) go there with their cargo
 	// instead of landing it, unless an enemy unit is there (ships do not attack land units)
 	if (!pPlot->isVisibleEnemyUnit(getHeadOwner()))
 	{

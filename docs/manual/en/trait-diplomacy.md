@@ -219,7 +219,7 @@ A node with three tags that show the inside of other civilizations in the toolti
   - Any other peace: no golden age.
   - The golden age is a percent of the normal length. A message tells the result. If the master dies before the war of independence, it ends there (no golden age).
 - The text shows a line for the civilization, the difficulty, the war of independence and the three results.
-- Python: `CvTraitInfo.isFoundingOverlord()`, `getFoundingOverlordCivilization()`, `getFoundingOverlordLeader()`, `getFoundingOverlordHandicap()`, `getNumFoundingOverlordCivilizations()`, `getFoundingOverlordCivilizations(i)`, `getIndependencePeaceGoldenAgePercent()`, `getIndependenceCityGoldenAgePercent()`, `getIndependenceEliminateGoldenAgePercent()`, `CyPlayer.getFoundingOverlord()`, `getIndependenceState()` (0 none, 1 vassal, 2 war of independence, 3 ended).
+- Python: `CvTraitInfo.isFoundingOverlord()`, `getFoundingOverlordCivilization()`, `getFoundingOverlordLeader()`, `getFoundingOverlordHandicap()`, `getNumFoundingOverlordCivilizations()`, `getFoundingOverlordCivilizations(i)`, `getIndependencePeaceGoldenAgePercent()`, `getIndependenceCityGoldenAgePercent()`, `getIndependenceEliminateGoldenAgePercent()`, `CyPlayer.getFoundingOverlord()`, `getIndependenceState()` (0 none, 1 vassal, 2 war of independence, 3 ended). Any vassal can get the same war of independence from Python: `setIndependenceMaster` and `declareIndependence` ([python-api.md](python-api.md)).
 - The AI does not make use of it: a colony that is an AI always accepts demands and never leaves by itself (that would need decision code in the AI).
 
 ```xml
@@ -312,7 +312,7 @@ Tags for the vote sources (the Apostolic Palace `DIPLOVOTE_POPE` and the United 
 - **When it passes:** during the excommunication the civilization has 0 votes in resolutions of that body (it stays a member) and cannot be excommunicated again. The Secretary General forgets the "arrogant demand" memory of them. If it fails, nothing happens. It cannot be defied.
 - **The AI vote:** the target votes no. Others vote yes if they can excommunicate the target themselves, or if their attitude toward the target is Cautious or worse. An AI Secretary General prefers an excommunication choice that it votes for.
 - The unhappiness text of cities and the attitude text show a line for the excommunication and the turns left.
-- Python: `CyPlayer.getExcommunicationReligion()`, `getExcommunicationUnhappiness()`, `getExcommunicatedAttitude(eFromPlayer)`, `isExcommunicated(eVoteSource)`, `isExcommunicationTradeBanned(ePlayer)`, `getExcommunicationTurnsLeft()`.
+- Python: `CyPlayer.getExcommunicationReligion()`, `getExcommunicationUnhappiness()`, `getExcommunicatedAttitude(eFromPlayer)`, `isExcommunicated(eVoteSource)`, `isExcommunicationTradeBanned(ePlayer)`, `getExcommunicationTurnsLeft()`. To excommunicate without a vote and to lift it: `excommunicate(eVote, eVoteSource)` and `liftExcommunication()` ([python-api.md](python-api.md)).
 
 ```xml
 <Excommunication>
@@ -339,12 +339,16 @@ Tags for the vote sources (the Apostolic Palace `DIPLOVOTE_POPE` and the United 
 | `iDefyMemoryCount` | int | The other voting members remember a civilization that defied it as "refused to help in a war" this many times. |
 | `bSecretaryGeneralNoWar` | boolean | The Secretary General's team does not declare war. |
 | `iCooldownTurns` | int | Turns after the crusade ends during which no crusade against the same civilization is offered (multiplied by the percent of the game speed). |
+| `CrusaderTraits` | list of `TraitType` | Traits that each member has during the crusade. A member that is no longer at war with the heathen loses them. Their `PyOnGained` and `PyOnLost` work as hooks for joining and leaving. |
+| `TargetTraits` | list of `TraitType` | Traits that the heathen has during the crusade. |
+| `bEndOnConversion` | boolean | The crusade ends early when the heathen makes the religion of the crusade its state religion. |
 
 - **Choices:** one for each heathen, a civilization that is all of: not a full member, not a vassal, with a state religion other than that of the resolution, without a crusade against it, and met by a full member of another team that is at war with it or can declare war on it. A body without a religion (the United Nations) offers none.
 - **When it passes:** the voting members that did not defy it declare war (those that cannot do so stay out). They and the civilizations already at war with the heathen are its members. When the time runs out or the heathen is destroyed, a message appears (the war goes on).
 - **Defying:** a member not at war with the heathen can defy it (the Secretary General and the heathen cannot). The civilization that defies does not join, gets unhappiness in its cities, but stays a member.
 - **The AI vote:** the heathen votes no. A member that has not met the heathen abstains. One at war with it votes yes. One whose state religion is that of the resolution votes yes if its attitude toward the heathen is at or below `AttitudeThreshold`. An AI that is Pleased or better with the heathen, not at war with it, and not Friendly with the Secretary General defies.
-- Python: `CyPlayer.getCrusadeVote()`, `getCrusadeTurns()`, `getCrusadeCooldown()`, `isCrusader(ePlayer)`, `getCrusadeAttitude(eFromPlayer)` (called on the heathen).
+- **Without a vote:** a hook can start a crusade with the effects of a resolution, and choose who joins: `CyPlayer.startCrusade` and the common function `startCrusade` ([python-api.md](python-api.md)). A resolution with empty `DiploVotes` is never proposed, so it can hold the effects of a crusade that only Python starts.
+- Python: `CyPlayer.getCrusadeVote()`, `getCrusadeTurns()`, `getCrusadeCooldown()`, `getCrusadeReligion()`, `isCrusader(ePlayer)`, `getCrusadeAttitude(eFromPlayer)` (called on the heathen).
 
 ```xml
 <Crusade>
@@ -357,5 +361,12 @@ Tags for the vote sources (the Apostolic Palace `DIPLOVOTE_POPE` and the United 
 	<iDefyMemoryCount>2</iDefyMemoryCount>
 	<bSecretaryGeneralNoWar>1</bSecretaryGeneralNoWar>
 	<iCooldownTurns>20</iCooldownTurns>
+	<CrusaderTraits>
+		<TraitType>TRAIT_EXAMPLE_CRUSADER</TraitType>
+	</CrusaderTraits>
+	<TargetTraits>
+		<TraitType>TRAIT_EXAMPLE_HEATHEN</TraitType>
+	</TargetTraits>
+	<bEndOnConversion>1</bEndOnConversion>
 </Crusade>
 ```

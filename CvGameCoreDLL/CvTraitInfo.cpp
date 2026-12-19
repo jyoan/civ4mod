@@ -2,7 +2,7 @@
 //
 //  FILE:    CvTraitInfo.cpp
 //
-//  PURPOSE: CvTraitInfo (the traits of CIV4TraitInfos.xml), moved out of CvInfos.cpp by this mod because of
+//  PURPOSE: CvTraitInfo (the traits of CIV4TraitInfos.xml), moved out of CvInfos.cpp by Trait Workshop because of
 //           its size. The XML helpers shared with the other infos are declared in CvInfosReadUtils.h
 //
 //------------------------------------------------------------------------------------------------
@@ -509,13 +509,13 @@ int CvTraitInfo::getCityRadiusChange() const
 	return m_iCityRadiusChange;
 }
 
-// The culture level a city needs for iCityRadiusChange (added by this mod; NO_CULTURELEVEL: any city)
+// The culture level a city needs for iCityRadiusChange (added by Trait Workshop; NO_CULTURELEVEL: any city)
 int CvTraitInfo::getCityRadiusCultureLevel() const
 {
 	return m_iCityRadiusCultureLevel;
 }
 
-// The most cities the player can found (added by this mod). Both 0: no limit
+// The most cities the player can found (added by Trait Workshop). Both 0: no limit
 int CvTraitInfo::getMaxCities() const
 {
 	return m_iMaxCities;
@@ -547,7 +547,7 @@ int CvTraitInfo::getMaxCitiesLimit(WorldSizeTypes eWorldSize) const
 	return std::max(1, iLimit);
 }
 
-// bOneCityChallenge (added by this mod): the player plays the One-City Challenge, AI or human, whatever the game option
+// bOneCityChallenge (added by Trait Workshop): the player plays the One-City Challenge, AI or human, whatever the game option
 // (CvPlayer::isOneCityChallenge)
 bool CvTraitInfo::isOneCityChallenge() const
 {
@@ -571,7 +571,7 @@ int CvTraitInfo::getGoldenAgeGreatPeopleRateModifier() const
 	return m_iGoldenAgeGreatPeopleRateModifier;
 }
 
-// BonusCountYields (added by this mod): yields in every city for each copy of the bonus it has, in 1/100
+// BonusCountYields (added by Trait Workshop): yields in every city for each copy of the bonus it has, in 1/100
 int CvTraitInfo::getBonusCountYield(int iBonus, int iYield) const
 {
 	FAssertMsg(iBonus < GC.getNumBonusInfos(), "Index out of bounds");
@@ -590,7 +590,7 @@ bool CvTraitInfo::isAnyBonusCountYield() const
 	return !m_aaiBonusCountYield.empty();
 }
 
-// RelocateWaterRanges (added by this mod): the water plots a moving city can cross with the tech
+// RelocateWaterRanges (added by Trait Workshop): the water plots a moving city can cross with the tech
 int CvTraitInfo::getRelocateWaterPlots(int iTech) const
 {
 	FAssertMsg(iTech < GC.getNumTechInfos(), "Index out of bounds");
@@ -635,38 +635,38 @@ int CvTraitInfo::getCityCaptureGoldModifier() const
 	return m_iCityCaptureGoldModifier;
 }
 
-// Production cost % of all units (added by this mod, as in ex's CivGoldEmpires)
+// Production cost % of all units (added by Trait Workshop, as in ex's CivGoldEmpires)
 int CvTraitInfo::getUnitCostModifier() const
 {
 	return m_iUnitCostModifier;
 }
 
-// Production cost % of all buildings (added by this mod, as in ex's CivGoldEmpires)
+// Production cost % of all buildings (added by Trait Workshop, as in ex's CivGoldEmpires)
 int CvTraitInfo::getBuildingCostModifier() const
 {
 	return m_iBuildingCostModifier;
 }
 
-// The units of other teams cannot pillage in the territory of the player (added by this mod, as in ex's CivGoldEmpires)
-// Added to MIN_CITY_RANGE for the cities of the player (added by this mod)
+// The units of other teams cannot pillage in the territory of the player (added by Trait Workshop, as in ex's CivGoldEmpires)
+// Added to MIN_CITY_RANGE for the cities of the player (added by Trait Workshop)
 int CvTraitInfo::getMinCityRangeChange() const
 {
 	return m_iMinCityRangeChange;
 }
 
-// The player can found cities in the territory of other players (added by this mod)
+// The player can found cities in the territory of other players (added by Trait Workshop)
 bool CvTraitInfo::isFoundInForeignTerritory() const
 {
 	return m_bFoundInForeignTerritory;
 }
 
-// Global warming does nothing on the plots of the player (added by this mod)
+// Global warming does nothing on the plots of the player (added by Trait Workshop)
 bool CvTraitInfo::isNoGlobalWarmingInBorders() const
 {
 	return m_bNoGlobalWarmingInBorders;
 }
 
-// Added to the chance (%) of the missionaries and the executives of the player (added by this mod)
+// Added to the chance (%) of the missionaries and the executives of the player (added by Trait Workshop)
 int CvTraitInfo::getReligionSpreadChange() const
 {
 	return m_iReligionSpreadChange;
@@ -677,7 +677,7 @@ int CvTraitInfo::getCorporationSpreadChange() const
 	return m_iCorporationSpreadChange;
 }
 
-// iLandMovesChange / iSeaMovesChange (added by this mod): added to the moves of the land and sea units of the player
+// iLandMovesChange / iSeaMovesChange (added by Trait Workshop): added to the moves of the land and sea units of the player
 int CvTraitInfo::getLandMovesChange() const
 {
 	return m_iLandMovesChange;
@@ -688,7 +688,7 @@ int CvTraitInfo::getSeaMovesChange() const
 	return m_iSeaMovesChange;
 }
 
-// Added to the moves of the land and sea units of the player during a golden age (added by this mod)
+// Added to the moves of the land and sea units of the player during a golden age (added by Trait Workshop)
 int CvTraitInfo::getGoldenAgeLandMovesChange() const
 {
 	return m_iGoldenAgeLandMovesChange;
@@ -699,14 +699,14 @@ int CvTraitInfo::getGoldenAgeSeaMovesChange() const
 	return m_iGoldenAgeSeaMovesChange;
 }
 
-// iGoldenAgeUnitsChange (added by this mod): added to the great people needed for a golden age (at least 1,
+// iGoldenAgeUnitsChange (added by Trait Workshop): added to the great people needed for a golden age (at least 1,
 // CvPlayer::unitsRequiredForGoldenAge)
 int CvTraitInfo::getGoldenAgeUnitsChange() const
 {
 	return m_iGoldenAgeUnitsChange;
 }
 
-// GoldenAgeUnitClasses (added by this mod): the units of these classes can start a golden age like great people
+// GoldenAgeUnitClasses (added by Trait Workshop): the units of these classes can start a golden age like great people
 // (CvUnit::isGoldenAge). Each unit type counts as another kind of great person
 int CvTraitInfo::getNumGoldenAgeUnitClasses() const
 {
@@ -723,20 +723,20 @@ bool CvTraitInfo::isGoldenAgeUnitClass(int iUnitClass) const
 	return (std::find(m_aiGoldenAgeUnitClasses.begin(), m_aiGoldenAgeUnitClasses.end(), iUnitClass) != m_aiGoldenAgeUnitClasses.end());
 }
 
-// iInflationModifier (added by this mod): % of the inflation rate of the player, like the event tag (-50: half,
+// iInflationModifier (added by Trait Workshop): % of the inflation rate of the player, like the event tag (-50: half,
 // CvPlayer::calculateInflationRate)
 int CvTraitInfo::getInflationModifier() const
 {
 	return m_iInflationModifier;
 }
 
-// The ships of the player enter forts and cities that do not touch water (added by this mod)
+// The ships of the player enter forts and cities that do not touch water (added by Trait Workshop)
 bool CvTraitInfo::isInlandCanals() const
 {
 	return m_bInlandCanals;
 }
 
-// StartBias of the trait (added by this mod), as the civilizations: iCoastal, iRiver, Terrains, Features, BonusBiases
+// StartBias of the trait (added by Trait Workshop), as the civilizations: iCoastal, iRiver, Terrains, Features, BonusBiases
 int CvTraitInfo::getStartBiasCoastal() const
 {
 	return m_iStartBiasCoastal;
@@ -762,7 +762,7 @@ int CvTraitInfo::getStartBiasBonus(int i) const
 	return (m_piStartBiasBonuses != NULL && i > -1 && i < GC.getNumBonusInfos()) ? m_piStartBiasBonuses[i] : 0;
 }
 
-// StartBias/SeaStart (added by this mod): the player starts at sea (CvPlayer::moveStartingPlotToSea) with its starting units on ships
+// StartBias/SeaStart (added by Trait Workshop): the player starts at sea (CvPlayer::moveStartingPlotToSea) with its starting units on ships
 // of the class ShipUnitClass (CvPlayer::loadSeaStartUnits)
 bool CvTraitInfo::isSeaStart() const
 {
@@ -775,7 +775,7 @@ int CvTraitInfo::getSeaStartUnitClass() const
 	return m_iSeaStartUnitClass;
 }
 
-// MapWrap/bWrapX, bWrapY (added by this mod): the map connects its east and west edges / its north and south edges when a player
+// MapWrap/bWrapX, bWrapY (added by Trait Workshop): the map connects its east and west edges / its north and south edges when a player
 // starts with the trait (CvGame::isMapWrapInGame, used by CvMap::reset), or while a living player has it after gaining it
 // during the game (CvMap::updateTraitWrap)
 bool CvTraitInfo::isWrapX() const
@@ -788,7 +788,7 @@ bool CvTraitInfo::isWrapY() const
 	return m_bWrapY;
 }
 
-// MapWrap/bMeltIce (added by this mod): while the trait connects an edge the map was not made with (bWrapX, bWrapY), the
+// MapWrap/bMeltIce (added by Trait Workshop): while the trait connects an edge the map was not made with (bWrapX, bWrapY), the
 // ice of the map melts; it comes back when no such trait of a living player connects one (CvMap::updateTraitWrap,
 // setIceMelted)
 bool CvTraitInfo::isMeltIce() const
@@ -806,7 +806,7 @@ bool CvTraitInfo::isMeltIceY() const
 	return m_bMeltIce && m_bWrapY;
 }
 
-// CityFoundedUnits (added by this mod): units the player gets in each city it founds
+// CityFoundedUnits (added by Trait Workshop): units the player gets in each city it founds
 int CvTraitInfo::getNumCityFoundedUnits() const
 {
 	return (int)m_aiCityFoundedUnitClasses.size();
@@ -830,7 +830,7 @@ const CityCondition& CvTraitInfo::getCityFoundedUnitCondition(int i) const
 	return m_aCityFoundedUnitConditions[i];
 }
 
-// FoundingVassal (added by this mod): when the player founds its first city, an AI civilization joins the game near it,
+// FoundingVassal (added by Trait Workshop): when the player founds its first city, an AI civilization joins the game near it,
 // with settlers and defenders, and joins the team of the player (CvPlayer::doFoundingVassal)
 bool CvTraitInfo::isFoundingVassal() const
 {
@@ -858,14 +858,14 @@ int CvTraitInfo::getFoundingVassalRange() const
 	return m_iFoundingVassalRange;
 }
 
-// FoundingVassal/bTechCostMember (added by this mod): the joined AI counts as a member of the team for the research cost
+// FoundingVassal/bTechCostMember (added by Trait Workshop): the joined AI counts as a member of the team for the research cost
 // (TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER, CvTeam::getResearchCost), as in any permanent alliance
 bool CvTraitInfo::isFoundingVassalTechCostMember() const
 {
 	return m_bFoundingVassalTechCostMember;
 }
 
-// FoundingVassal/CivilizationTypes (added by this mod): the civilization is chosen at random among these (the ones no player
+// FoundingVassal/CivilizationTypes (added by Trait Workshop): the civilization is chosen at random among these (the ones no player
 // uses) when CivilizationType is not set or is used
 int CvTraitInfo::getNumFoundingVassalCivilizations() const
 {
@@ -883,7 +883,7 @@ const std::vector<int>& CvTraitInfo::getFoundingVassalCivilizationsVector() cons
 	return m_aiFoundingVassalCivilizations;
 }
 
-// FoundingOverlord (added by this mod): when the player founds its first city, an AI civilization joins the game far away
+// FoundingOverlord (added by Trait Workshop): when the player founds its first city, an AI civilization joins the game far away
 // and the player becomes its vassal (a vassal agreement). Leaving it means war, and winning that war of independence gives a
 // golden age (CvPlayer::doFoundingOverlord, CvPlayer::endIndependenceWar)
 bool CvTraitInfo::isFoundingOverlord() const
@@ -940,14 +940,14 @@ int CvTraitInfo::getIndependenceEliminateGoldenAgePercent() const
 	return m_iIndependenceEliminateGoldenAgePercent;
 }
 
-// iTributeDemandTurns (added by this mod): an AI master demands a resource from the player at most once in this many turns
+// iTributeDemandTurns (added by Trait Workshop): an AI master demands a resource from the player at most once in this many turns
 // (scaled by the growth percent of the game speed, CvPlayer::isTributeDemandWaiting)
 int CvTraitInfo::getTributeDemandTurns() const
 {
 	return m_iTributeDemandTurns;
 }
 
-// The team of the player is at peace with the barbarians (added by this mod, as FFH2)
+// The team of the player is at peace with the barbarians (added by Trait Workshop, as FFH2)
 bool CvTraitInfo::isBarbarianAlly() const
 {
 	return m_bBarbarianAlly;
@@ -958,79 +958,79 @@ bool CvTraitInfo::isBarbarianVision() const
 	return m_bBarbarianVision;
 }
 
-// Barbarian/bPermanentAlliance (added by this mod): with bAlly, no war with the barbarians can be declared
+// Barbarian/bPermanentAlliance (added by Trait Workshop): with bAlly, no war with the barbarians can be declared
 bool CvTraitInfo::isBarbarianPermanentAlliance() const
 {
 	return m_bBarbarianPermanentAlliance;
 }
 
-// Barbarian/bNoAIBonus (added by this mod): the AI has no combat bonus against the barbarians (all AI players)
+// Barbarian/bNoAIBonus (added by Trait Workshop): the AI has no combat bonus against the barbarians (all AI players)
 bool CvTraitInfo::isBarbarianNoAIBonus() const
 {
 	return m_bBarbarianNoAIBonus;
 }
 
-// Barbarian/bNoCityFlip (added by this mod): no culture makes a barbarian city revolt or flip
+// Barbarian/bNoCityFlip (added by Trait Workshop): no culture makes a barbarian city revolt or flip
 bool CvTraitInfo::isBarbarianNoCityFlip() const
 {
 	return m_bBarbarianNoCityFlip;
 }
 
-// Barbarian/bHeal (added by this mod): units heal in the barbarian lands and cities as in their own
+// Barbarian/bHeal (added by Trait Workshop): units heal in the barbarian lands and cities as in their own
 bool CvTraitInfo::isBarbarianHeal() const
 {
 	return m_bBarbarianHeal;
 }
 
-// Barbarian/bHandOverCities (added by this mod): a captured city can be handed to the barbarians
+// Barbarian/bHandOverCities (added by Trait Workshop): a captured city can be handed to the barbarians
 bool CvTraitInfo::isBarbarianHandOverCities() const
 {
 	return m_bBarbarianHandOverCities;
 }
 
-// Barbarian/bCityView (added by this mod): the screens of the barbarian cities can be opened, read only
+// Barbarian/bCityView (added by Trait Workshop): the screens of the barbarian cities can be opened, read only
 bool CvTraitInfo::isBarbarianCityView() const
 {
 	return m_bBarbarianCityView;
 }
 
-// Barbarian/bUnitsJoin (added by this mod): the barbarian units in the lands of the player join it
+// Barbarian/bUnitsJoin (added by Trait Workshop): the barbarian units in the lands of the player join it
 bool CvTraitInfo::isBarbarianUnitsJoin() const
 {
 	return m_bBarbarianUnitsJoin;
 }
 
-// Barbarian/iGatherRange (added by this mod): barbarians with nothing to raid walk to a city within this range
+// Barbarian/iGatherRange (added by Trait Workshop): barbarians with nothing to raid walk to a city within this range
 int CvTraitInfo::getBarbarianGatherRange() const
 {
 	return m_iBarbarianGatherRange;
 }
 
-// Barbarian/bShareMilitaryTech (added by this mod): the barbarians get the military techs of the team
+// Barbarian/bShareMilitaryTech (added by Trait Workshop): the barbarians get the military techs of the team
 bool CvTraitInfo::isBarbarianShareMilitaryTech() const
 {
 	return m_bBarbarianShareMilitaryTech;
 }
 
-// Barbarian/bTrade (added by this mod): trade routes with the barbarian cities
+// Barbarian/bTrade (added by Trait Workshop): trade routes with the barbarian cities
 bool CvTraitInfo::isBarbarianTrade() const
 {
 	return m_bBarbarianTrade;
 }
 
-// Barbarian/bUseBonuses (added by this mod): the resources of the connected barbarian cities
+// Barbarian/bUseBonuses (added by Trait Workshop): the resources of the connected barbarian cities
 bool CvTraitInfo::isBarbarianUseBonuses() const
 {
 	return m_bBarbarianUseBonuses;
 }
 
-// Barbarian/bSpawnInSight (added by this mod): barbarian units can appear in the sight of the team
+// Barbarian/bSpawnInSight (added by Trait Workshop): barbarian units can appear in the sight of the team
 bool CvTraitInfo::isBarbarianSpawnInSight() const
 {
 	return m_bBarbarianSpawnInSight;
 }
 
-// PassableTerrainsInBorders / PassableFeaturesInBorders (added by this mod): the units of the player enter these impassable
+// PassableTerrainsInBorders / PassableFeaturesInBorders (added by Trait Workshop): the units of the player enter these impassable
 // plots in its territory without damage. TERRAIN_PEAK stands for peak plots
 bool CvTraitInfo::isPassableTerrainInBorders(int iTerrain) const
 {
@@ -1042,13 +1042,13 @@ bool CvTraitInfo::isPassableFeatureInBorders(int iFeature) const
 	return (std::find(m_aiPassableFeaturesInBorders.begin(), m_aiPassableFeaturesInBorders.end(), iFeature) != m_aiPassableFeaturesInBorders.end());
 }
 
-// FeatureHealChanges (added by this mod): heal % of the units of the player on the feature
+// FeatureHealChanges (added by Trait Workshop): heal % of the units of the player on the feature
 int CvTraitInfo::getFeatureHealChange(int iFeature) const
 {
 	return ((iFeature > -1) && (iFeature < (int)m_aiFeatureHealChange.size())) ? m_aiFeatureHealChange[iFeature] : 0;
 }
 
-// LakePlotYieldChangesPerEra (added by this mod): times the current era of the player
+// LakePlotYieldChangesPerEra (added by Trait Workshop): times the current era of the player
 int CvTraitInfo::getLakePlotYieldChangePerEra(int i) const
 {
 	FAssertMsg(i < NUM_YIELD_TYPES, "Index out of bounds");
@@ -1066,7 +1066,7 @@ bool CvTraitInfo::isNoPillageInBorders() const
 	return m_bNoPillageInBorders;
 }
 
-// Gold every turn: this % of the treasury, at most GoldInterest/iMax (0: no limit; added by this mod, as in ex's
+// Gold every turn: this % of the treasury, at most GoldInterest/iMax (0: no limit; added by Trait Workshop, as in ex's
 // CivGoldEmpires)
 int CvTraitInfo::getGoldInterestPercent() const
 {
@@ -1078,7 +1078,7 @@ int CvTraitInfo::getGoldInterestMax() const
 	return m_iGoldInterestMax;
 }
 
-// Anger from peace, in 1/10 % of the population like iCivicPercentAnger (added by this mod): see CvPlayer::doPeaceAnger()
+// Anger from peace, in 1/10 % of the population like iCivicPercentAnger (added by Trait Workshop): see CvPlayer::doPeaceAnger()
 int CvTraitInfo::getPeaceAngerPerTurn() const
 {
 	return m_iPeaceAngerPerTurn;
@@ -1094,7 +1094,7 @@ int CvTraitInfo::getPeaceAngerMax() const
 	return m_iPeaceAngerMax;
 }
 
-// The borders of all cities reach this much further than the culture level says (added by this mod)
+// The borders of all cities reach this much further than the culture level says (added by Trait Workshop)
 int CvTraitInfo::getCultureRangeChange() const
 {
 	return m_iCultureRangeChange;
@@ -1106,25 +1106,25 @@ int CvTraitInfo::getNewCityCultureLevel() const
 	return m_iNewCityCultureLevel;
 }
 
-// Extra population of the cities the player founds (added by this mod)
+// Extra population of the cities the player founds (added by Trait Workshop)
 int CvTraitInfo::getNewCityPopulation() const
 {
 	return m_iNewCityPopulation;
 }
 
-// The state religion spreads to the cities the player founds (added by this mod)
+// The state religion spreads to the cities the player founds (added by Trait Workshop)
 bool CvTraitInfo::isNewCityStateReligion() const
 {
 	return m_bNewCityStateReligion;
 }
 
-// Revolt time % of the cities the player conquers (added by this mod)
+// Revolt time % of the cities the player conquers (added by Trait Workshop)
 int CvTraitInfo::getOccupationTimeModifier() const
 {
 	return m_iOccupationTimeModifier;
 }
 
-// Conquest/iCulturePercent, iBuildingSurviveModifier, bNoPopulationLoss, bNoAutoRaze (added by this mod)
+// Conquest/iCulturePercent, iBuildingSurviveModifier, bNoPopulationLoss, bNoAutoRaze (added by Trait Workshop)
 int CvTraitInfo::getConquestCulturePercent() const
 {
 	return m_iConquestCulturePercent;
@@ -1145,7 +1145,7 @@ bool CvTraitInfo::isNoAutoRaze() const
 	return m_bNoAutoRaze;
 }
 
-// Conquest/bLearnUniqueUnits and bLearnUniqueBuildings (added by this mod): see CvPlayer::learnConquestUniques
+// Conquest/bLearnUniqueUnits and bLearnUniqueBuildings (added by Trait Workshop): see CvPlayer::learnConquestUniques
 bool CvTraitInfo::isConquestLearnUniqueUnits() const
 {
 	return m_bConquestLearnUniqueUnits;
@@ -1156,43 +1156,43 @@ bool CvTraitInfo::isConquestLearnUniqueBuildings() const
 	return m_bConquestLearnUniqueBuildings;
 }
 
-// iStateReligionHappiness (added by this mod): as the civics, happiness of the cities with the state religion
+// iStateReligionHappiness (added by Trait Workshop): as the civics, happiness of the cities with the state religion
 int CvTraitInfo::getStateReligionHappiness() const
 {
 	return m_iStateReligionHappiness;
 }
 
-// iStateReligionHealth (added by this mod): health of the cities with the state religion
+// iStateReligionHealth (added by Trait Workshop): health of the cities with the state religion
 int CvTraitInfo::getStateReligionHealth() const
 {
 	return m_iStateReligionHealth;
 }
 
-// iStateReligionGreatPeopleRateModifier (added by this mod): as the civics, the great people rate of the cities with the state religion % (CvPlayer::processTrait)
+// iStateReligionGreatPeopleRateModifier (added by Trait Workshop): as the civics, the great people rate of the cities with the state religion % (CvPlayer::processTrait)
 int CvTraitInfo::getStateReligionGreatPeopleRateModifier() const
 {
 	return m_iStateReligionGreatPeopleRateModifier;
 }
 
-// iStateReligionUnitProductionModifier (added by this mod): as the civics, the production % of the units in the cities with the state religion (CvPlayer::processTrait)
+// iStateReligionUnitProductionModifier (added by Trait Workshop): as the civics, the production % of the units in the cities with the state religion (CvPlayer::processTrait)
 int CvTraitInfo::getStateReligionUnitProductionModifier() const
 {
 	return m_iStateReligionUnitProductionModifier;
 }
 
-// iStateReligionBuildingProductionModifier (added by this mod): as the civics, the production % of the buildings in the cities with the state religion (CvPlayer::processTrait)
+// iStateReligionBuildingProductionModifier (added by Trait Workshop): as the civics, the production % of the buildings in the cities with the state religion (CvPlayer::processTrait)
 int CvTraitInfo::getStateReligionBuildingProductionModifier() const
 {
 	return m_iStateReligionBuildingProductionModifier;
 }
 
-// iStateReligionFreeExperience (added by this mod): as the civics, the experience of the units built in the cities with the state religion (CvPlayer::processTrait)
+// iStateReligionFreeExperience (added by Trait Workshop): as the civics, the experience of the units built in the cities with the state religion (CvPlayer::processTrait)
 int CvTraitInfo::getStateReligionFreeExperience() const
 {
 	return m_iStateReligionFreeExperience;
 }
 
-// GreatPeopleClassRateModifiers (added by this mod): % of the great people points of a unit class (CvCity::getGreatPeopleUnitRateWithTraits)
+// GreatPeopleClassRateModifiers (added by Trait Workshop): % of the great people points of a unit class (CvCity::getGreatPeopleUnitRateWithTraits)
 int CvTraitInfo::getGreatPeopleClassRateModifier(int iUnitClass) const
 {
 	return (iUnitClass >= 0 && iUnitClass < (int)m_aiGreatPeopleClassRateModifier.size()) ? m_aiGreatPeopleClassRateModifier[iUnitClass] : 0;
@@ -1203,19 +1203,19 @@ bool CvTraitInfo::isAnyGreatPeopleClassRateModifier() const
 	return !m_aiGreatPeopleClassRateModifier.empty();
 }
 
-// iEnemyMoveCostInBorders (added by this mod): extra moves of the land units at war in the territory (CvPlot::movementCost)
+// iEnemyMoveCostInBorders (added by Trait Workshop): extra moves of the land units at war in the territory (CvPlot::movementCost)
 int CvTraitInfo::getEnemyMoveCostInBorders() const
 {
 	return m_iEnemyMoveCostInBorders;
 }
 
-// SpecialBuildingProductionModifiers (added by this mod): production % of the buildings of a special building type
+// SpecialBuildingProductionModifiers (added by Trait Workshop): production % of the buildings of a special building type
 int CvTraitInfo::getSpecialBuildingProductionModifier(int iSpecialBuilding) const
 {
 	return (iSpecialBuilding >= 0 && iSpecialBuilding < (int)m_aiSpecialBuildingProductionModifier.size()) ? m_aiSpecialBuildingProductionModifier[iSpecialBuilding] : 0;
 }
 
-// KnownTechCost/iModifier and KnownTechCost/iLimit (added by this mod): see CvTeam::getResearchCost
+// KnownTechCost/iModifier and KnownTechCost/iLimit (added by Trait Workshop): see CvTeam::getResearchCost
 int CvTraitInfo::getKnownTechCostModifier() const
 {
 	return m_iKnownTechCostModifier;
@@ -1226,81 +1226,81 @@ int CvTraitInfo::getKnownTechCostLimit() const
 	return m_iKnownTechCostLimit;
 }
 
-// KnownTechCost/iUnknownModifier (added by this mod): research cost % of a tech that no known civilization has. See CvTeam::getResearchCost
+// KnownTechCost/iUnknownModifier (added by Trait Workshop): research cost % of a tech that no known civilization has. See CvTeam::getResearchCost
 int CvTraitInfo::getKnownTechCostUnknownModifier() const
 {
 	return m_iKnownTechCostUnknownModifier;
 }
 
-// IgnoreTechPrereqs/iEras (added by this mod): the player can research a tech without its prereqs if the era of the tech is
+// IgnoreTechPrereqs/iEras (added by Trait Workshop): the player can research a tech without its prereqs if the era of the tech is
 // at most this many eras after the current era of the player (0: never). See CvPlayer::canIgnoreTechPrereqs
 int CvTraitInfo::getIgnoreTechPrereqEras() const
 {
 	return m_iIgnoreTechPrereqEras;
 }
 
-// Conquest/bHeal (added by this mod): the units that conquer a city are healed (CvUnit::setXY)
+// Conquest/bHeal (added by Trait Workshop): the units that conquer a city are healed (CvUnit::setXY)
 bool CvTraitInfo::isConquestHeal() const
 {
 	return m_bConquestHeal;
 }
 
-// bStackCityDefense (added by this mod): the culture defense and the building defense of the cities are added
+// bStackCityDefense (added by Trait Workshop): the culture defense and the building defense of the cities are added
 // instead of using the larger one (CvCity::getTotalDefense)
 bool CvTraitInfo::isStackCityDefense() const
 {
 	return m_bStackCityDefense;
 }
 
-// bRevealWonderProduction (added by this mod): the player sees the world wonders the other players are building
+// bRevealWonderProduction (added by Trait Workshop): the player sees the world wonders the other players are building
 // (CvGameTextMgr::getRevealedPlansString)
 bool CvTraitInfo::isRevealWonderProduction() const
 {
 	return m_bRevealWonderProduction;
 }
 
-// bRevealWarPlans (added by this mod): the player sees the war plans of the other players (CvGameTextMgr::getRevealedPlansString)
+// bRevealWarPlans (added by Trait Workshop): the player sees the war plans of the other players (CvGameTextMgr::getRevealedPlansString)
 bool CvTraitInfo::isRevealWarPlans() const
 {
 	return m_bRevealWarPlans;
 }
 
-// bRevealHiddenAttitude (added by this mod): the player sees the parts of the attitude of the AI players that BtS does
+// bRevealHiddenAttitude (added by Trait Workshop): the player sees the parts of the attitude of the AI players that BtS does
 // not show (CvPlayerAI::AI_getHiddenAttitude), also between two AI players
 bool CvTraitInfo::isRevealHiddenAttitude() const
 {
 	return m_bRevealHiddenAttitude;
 }
 
-// bLongCountCalendar (added by this mod): the date at the top right of the screen of the player is in the Maya Long Count
+// bLongCountCalendar (added by Trait Workshop): the date at the top right of the screen of the player is in the Maya Long Count
 // (CvGameTextMgr::setInterfaceTime)
 bool CvTraitInfo::isLongCountCalendar() const
 {
 	return m_bLongCountCalendar;
 }
 
-// bImprovementUpgradeUnworked (added by this mod): the improvements in the borders of the player upgrade (cottage to hamlet
+// bImprovementUpgradeUnworked (added by Trait Workshop): the improvements in the borders of the player upgrade (cottage to hamlet
 // and so on) also when no citizen works the plot (CvPlot::doTurn)
 bool CvTraitInfo::isImprovementUpgradeUnworked() const
 {
 	return m_bImprovementUpgradeUnworked;
 }
 
-// bUnsettleGreatPeople (added by this mod): a great person settled in a city of the player can become a unit again by
+// bUnsettleGreatPeople (added by Trait Workshop): a great person settled in a city of the player can become a unit again by
 // clicking its icon on the city screen (CvCity::unsettleGreatPerson)
 bool CvTraitInfo::isUnsettleGreatPeople() const
 {
 	return m_bUnsettleGreatPeople;
 }
 
-// bClaimLastReligion (added by this mod): when another team founds the second to last religion, the player gets the tech of
+// bClaimLastReligion (added by Trait Workshop): when another team founds the second to last religion, the player gets the tech of
 // the last one and founds it (CvTeam::getLastReligionClaim, CvPlayer::claimLastReligion)
 bool CvTraitInfo::isClaimLastReligion() const
 {
 	return m_bClaimLastReligion;
 }
 
-// UnsettleSpecialists (added by this mod): like bUnsettleGreatPeople, only for the great people settled as these specialists
+// UnsettleSpecialists (added by Trait Workshop): like bUnsettleGreatPeople, only for the great people settled as these specialists
 // (CvPlayer::canUnsettleSpecialist)
 bool CvTraitInfo::isUnsettleSpecialist(int iSpecialist) const
 {
@@ -1312,7 +1312,7 @@ const std::vector<int>& CvTraitInfo::getUnsettleSpecialists() const
 	return m_aiUnsettleSpecialists;
 }
 
-// StackPromotions (added by this mod): sets of promotions. The units of the player on the same plot as a unit of one of the
+// StackPromotions (added by Trait Workshop): sets of promotions. The units of the player on the same plot as a unit of one of the
 // classes of a set have its promotions while they stay together (CvPlayer::updateStackPromotions)
 int CvTraitInfo::getNumStackPromotionSets() const
 {
@@ -1335,7 +1335,7 @@ int CvTraitInfo::getStackPromotionSetUnitClass(int i, int j) const
 	return getStackPromotionSet(i).aiUnitClasses[j];
 }
 
-// bStackUnitsToo of a set (added by this mod): the units of its classes get its promotions too while a target is with them
+// bStackUnitsToo of a set (added by Trait Workshop): the units of its classes get its promotions too while a target is with them
 bool CvTraitInfo::isStackPromotionSetStackUnitsToo(int i) const
 {
 	return getStackPromotionSet(i).bStackUnitsToo;
@@ -1391,7 +1391,7 @@ static void readStackPromotions(CvXMLLoadUtility* pXML, std::vector<StackPromoti
 	}
 }
 
-// bIgnoreEvents (added by this mod): the popup of a random event of the player has one more choice that ignores the event
+// bIgnoreEvents (added by Trait Workshop): the popup of a random event of the player has one more choice that ignores the event
 // (CvDLLButtonPopup::launchEventPopup, CvPlayer::ignoreEvent). The AI ignores the events whose best choice has a negative
 // value for it (CvPlayer::trigger)
 bool CvTraitInfo::isIgnoreEvents() const
@@ -1399,7 +1399,7 @@ bool CvTraitInfo::isIgnoreEvents() const
 	return m_bIgnoreEvents;
 }
 
-// Events/bAvoidBad (added by this mod): a new random event whose best choice has a negative value for the player (the value
+// Events/bAvoidBad (added by Trait Workshop): a new random event whose best choice has a negative value for the player (the value
 // of the AI, as for bIgnore) is left out before the pick, so another event can come in its place. Not for the triggers that
 // fire at once (iWeight -1: quests done, the next parts of the chains) or have bNoIgnore (CvPlayer::doEvents)
 bool CvTraitInfo::isAvoidBadEvents() const
@@ -1407,35 +1407,35 @@ bool CvTraitInfo::isAvoidBadEvents() const
 	return m_bAvoidBadEvents;
 }
 
-// iEventChanceChange (added by this mod): added to iEventChancePerTurn of the era (out of EVENT_PROBABILITY_ROLL_SIDES,
+// iEventChanceChange (added by Trait Workshop): added to iEventChancePerTurn of the era (out of EVENT_PROBABILITY_ROLL_SIDES,
 // 100) in the check for a new random event each turn (CvPlayer::doEvents)
 int CvTraitInfo::getEventChanceChange() const
 {
 	return m_iEventChanceChange;
 }
 
-// bNoFirstEventDelay (added by this mod): new random events can come from the first turn, without waiting for
+// bNoFirstEventDelay (added by Trait Workshop): new random events can come from the first turn, without waiting for
 // FIRST_EVENT_DELAY_TURNS (20) turns (CvPlayer::doEvents)
 bool CvTraitInfo::isNoFirstEventDelay() const
 {
 	return m_bNoFirstEventDelay;
 }
 
-// Events/iChancePercent (added by this mod): the chance of a new random event each turn (with iChanceChange) is multiplied
+// Events/iChancePercent (added by Trait Workshop): the chance of a new random event each turn (with iChanceChange) is multiplied
 // by 100 + the sum of the traits % (200: three times). See CvPlayer::doEvents
 int CvTraitInfo::getEventChancePercent() const
 {
 	return m_iEventChancePercent;
 }
 
-// Events/IgnoreButton (added by this mod): the text key of the choice of bIgnore in the popups of the random events, in place
+// Events/IgnoreButton (added by Trait Workshop): the text key of the choice of bIgnore in the popups of the random events, in place
 // of TXT_KEY_POPUP_IGNORE_EVENT. Empty if none. See CvPlayer::getIgnoreEventButtonText
 const TCHAR* CvTraitInfo::getIgnoreEventButton() const
 {
 	return m_szIgnoreEventButton;
 }
 
-// Events/IgnoreMessages (added by this mod): text keys; when the human player ignores an event, one of the messages of all
+// Events/IgnoreMessages (added by Trait Workshop): text keys; when the human player ignores an event, one of the messages of all
 // its traits, picked at random, is shown in a popup. See CvPlayer::ignoreEvent
 int CvTraitInfo::getNumIgnoreEventMessages() const
 {
@@ -1448,82 +1448,82 @@ const TCHAR* CvTraitInfo::getIgnoreEventMessage(int i) const
 	return m_aszIgnoreEventMessages[i];
 }
 
-// Deals/bBuyCities (added by this mod): the AI sells its cities other than the capital to the player in peace, too
+// Deals/bBuyCities (added by Trait Workshop): the AI sells its cities other than the capital to the player in peace, too
 // (CvPlayerAI::AI_cityTrade). Without it, the AI gives cities only in the deals of the end of a war
 bool CvTraitInfo::isBuyCities() const
 {
 	return m_bBuyCities;
 }
 
-// Deals/iCityValueModifier (added by this mod): % to the value of the cities that the player receives in deals, that is the
+// Deals/iCityValueModifier (added by Trait Workshop): % to the value of the cities that the player receives in deals, that is the
 // price that the AI asks for them (CvPlayerAI::AI_cityTradeVal). -50: half price
 int CvTraitInfo::getDealCityValueModifier() const
 {
 	return m_iDealCityValueModifier;
 }
 
-// Deals/iGoldLimitModifier (added by this mod): % to the most gold (lump sum and per turn) that an AI gives to the player in a
+// Deals/iGoldLimitModifier (added by Trait Workshop): % to the most gold (lump sum and per turn) that an AI gives to the player in a
 // deal (CvPlayerAI::AI_maxGoldTrade, AI_maxGoldPerTurnTrade). The gold that the AI has and earns still caps it
 int CvTraitInfo::getDealGoldLimitModifier() const
 {
 	return m_iDealGoldLimitModifier;
 }
 
-// Deals/iGoldValueModifier (added by this mod): % to the value that the AI puts on the gold (lump sum and per turn) that the
+// Deals/iGoldValueModifier (added by Trait Workshop): % to the value that the AI puts on the gold (lump sum and per turn) that the
 // player gives in deals (CvPlayerAI::AI_goldTradeValuePercent). 50: the AI asks for 2/3 of the gold
 int CvTraitInfo::getDealGoldValueModifier() const
 {
 	return m_iDealGoldValueModifier;
 }
 
-// LendLease/bLendLease (added by this mod): the units of the player in its own cities get the action button Lend-Lease
+// LendLease/bLendLease (added by Trait Workshop): the units of the player in its own cities get the action button Lend-Lease
 // (COMMAND_LEND_LEASE): the selected units go to the capital of a civilization at peace and become its units
 bool CvTraitInfo::isLendLease() const
 {
 	return m_bLendLease;
 }
 
-// LendLease/iResearchPercent (added by this mod): research for the player, % of the production cost of the units sent
+// LendLease/iResearchPercent (added by Trait Workshop): research for the player, % of the production cost of the units sent
 int CvTraitInfo::getLendLeaseResearchPercent() const
 {
 	return m_iLendLeaseResearchPercent;
 }
 
-// LendLease/iGoldPercent (added by this mod): gold for the player, % of the production cost of the units sent
+// LendLease/iGoldPercent (added by Trait Workshop): gold for the player, % of the production cost of the units sent
 int CvTraitInfo::getLendLeaseGoldPercent() const
 {
 	return m_iLendLeaseGoldPercent;
 }
 
-// LendLease/iAttitudeChange (added by this mod): the trade attitude of the receiver towards the player goes up by this much
+// LendLease/iAttitudeChange (added by Trait Workshop): the trade attitude of the receiver towards the player goes up by this much
 // each time units are sent (CvPlayerAI::AI_getTradeAttitude, shared with the deals)
 int CvTraitInfo::getLendLeaseAttitudeChange() const
 {
 	return m_iLendLeaseAttitudeChange;
 }
 
-// LendLease/iAttitudeLimit (added by this mod): iAttitudeChange does not raise the trade attitude above this. 0: 4, the
+// LendLease/iAttitudeLimit (added by Trait Workshop): iAttitudeChange does not raise the trade attitude above this. 0: 4, the
 // most of the trade attitude of BtS
 int CvTraitInfo::getLendLeaseAttitudeLimit() const
 {
 	return m_iLendLeaseAttitudeLimit;
 }
 
-// LendLease/bOpenBordersOnly (added by this mod): units can be sent only to the civilizations with Open Borders; team mates
+// LendLease/bOpenBordersOnly (added by Trait Workshop): units can be sent only to the civilizations with Open Borders; team mates
 // and the vassals of the player need none (CvUnit::getLendLeaseDenial)
 bool CvTraitInfo::isLendLeaseOpenBordersOnly() const
 {
 	return m_bLendLeaseOpenBordersOnly;
 }
 
-// LendLease/bMilitaryOnly (added by this mod): only the military units can be sent, the units with bMilitaryProduction
+// LendLease/bMilitaryOnly (added by Trait Workshop): only the military units can be sent, the units with bMilitaryProduction
 // (CvUnit::getLendLeaseDenial)
 bool CvTraitInfo::isLendLeaseMilitaryOnly() const
 {
 	return m_bLendLeaseMilitaryOnly;
 }
 
-// GreatPeopleHurry/iGoldPerPoint (added by this mod): clicking the great people bar of a city of the player buys the
+// GreatPeopleHurry/iGoldPerPoint (added by Trait Workshop): clicking the great people bar of a city of the player buys the
 // missing great people points for this much gold per point, and the great person is born at once (CvCity::hurryGreatPeople).
 // 0: no purchase
 int CvTraitInfo::getGreatPeopleHurryGold() const
@@ -1531,143 +1531,143 @@ int CvTraitInfo::getGreatPeopleHurryGold() const
 	return m_iGreatPeopleHurryGold;
 }
 
-// GreatPeopleHurry/UnitClassType (added by this mod): the great person the purchase gives (the unit of the class of the
+// GreatPeopleHurry/UnitClassType (added by Trait Workshop): the great person the purchase gives (the unit of the class of the
 // civilization). NO_UNITCLASS: the points go by the shares of the city, and the great person is chosen as in BtS
 int CvTraitInfo::getGreatPeopleHurryUnitClass() const
 {
 	return m_iGreatPeopleHurryUnitClass;
 }
 
-// CultureFlip/bNoFlip (added by this mod): the cities of the player do not flip to another player by culture. The revolts still
+// CultureFlip/bNoFlip (added by Trait Workshop): the cities of the player do not flip to another player by culture. The revolts still
 // occur (occupation, damage to the defenders) (CvPlot::doCulture)
 bool CvTraitInfo::isNoCultureFlip() const
 {
 	return m_bNoCultureFlip;
 }
 
-// CultureFlip/bNoRevoltAndNoFlip (added by this mod): no revolt by foreign culture occurs in the cities of the player, so they
+// CultureFlip/bNoRevoltAndNoFlip (added by Trait Workshop): no revolt by foreign culture occurs in the cities of the player, so they
 // do not flip either (CvCity::getRevoltTestProbability)
 bool CvTraitInfo::isNoRevoltAndNoCultureFlip() const
 {
 	return m_bNoRevoltAndNoCultureFlip;
 }
 
-// CultureFlip/bInstantFlip (added by this mod): foreign cities flip to the player at the first revolt by the culture of the
+// CultureFlip/bInstantFlip (added by Trait Workshop): foreign cities flip to the player at the first revolt by the culture of the
 // player, without the warning revolts (NUM_WARNING_REVOLTS) (CvPlot::doCulture)
 bool CvTraitInfo::isInstantCultureFlip() const
 {
 	return m_bInstantCultureFlip;
 }
 
-// CultureFlip/iRevoltChance (added by this mod): percent change of the chance of revolt in foreign cities by the culture of the
+// CultureFlip/iRevoltChance (added by Trait Workshop): percent change of the chance of revolt in foreign cities by the culture of the
 // player (CvCity::getRevoltTestProbability)
 int CvTraitInfo::getCultureRevoltChance() const
 {
 	return m_iCultureRevoltChance;
 }
 
-// iNewWorldCityPopulation (added by this mod): population of the cities the player founds in the New World
+// iNewWorldCityPopulation (added by Trait Workshop): population of the cities the player founds in the New World
 int CvTraitInfo::getNewWorldCityPopulation() const
 {
 	return m_iNewWorldCityPopulation;
 }
 
-// iOverseasCityPopulation (added by this mod): population of the cities the player founds overseas
+// iOverseasCityPopulation (added by Trait Workshop): population of the cities the player founds overseas
 int CvTraitInfo::getOverseasCityPopulation() const
 {
 	return m_iOverseasCityPopulation;
 }
 
-// iOverseasMaintenanceModifier (added by this mod): maintenance % of the overseas cities
+// iOverseasMaintenanceModifier (added by Trait Workshop): maintenance % of the overseas cities
 int CvTraitInfo::getOverseasMaintenanceModifier() const
 {
 	return m_iOverseasMaintenanceModifier;
 }
 
-// iDistantTradeRouteModifier (added by this mod): trade route yield % with cities far from the capital
+// iDistantTradeRouteModifier (added by Trait Workshop): trade route yield % with cities far from the capital
 int CvTraitInfo::getDistantTradeRouteModifier() const
 {
 	return m_iDistantTradeRouteModifier;
 }
 
-// EnemyAttrition/iPercent (added by this mod): damage (% of the max HP) at the start of each turn of the player to the units
+// EnemyAttrition/iPercent (added by Trait Workshop): damage (% of the max HP) at the start of each turn of the player to the units
 // of the players at war with it in its territory (CvPlayer::doEnemyAttrition)
 int CvTraitInfo::getEnemyAttritionInBorders() const
 {
 	return m_iEnemyAttritionInBorders;
 }
 
-// EnemyAttrition/iLimit (added by this mod): the attrition does not damage a unit beyond this % of its max HP (100, the
+// EnemyAttrition/iLimit (added by Trait Workshop): the attrition does not damage a unit beyond this % of its max HP (100, the
 // default: it can kill)
 int CvTraitInfo::getEnemyAttritionLimit() const
 {
 	return m_iEnemyAttritionLimit;
 }
 
-// iAnarchyGoldenAgePercent (added by this mod): when the anarchy of a change of civics or religion ends, a golden age of
+// iAnarchyGoldenAgePercent (added by Trait Workshop): when the anarchy of a change of civics or religion ends, a golden age of
 // this % of the turns spent in that anarchy (CvPlayer::changeAnarchyTurns)
 int CvTraitInfo::getAnarchyGoldenAgePercent() const
 {
 	return m_iAnarchyGoldenAgePercent;
 }
 
-// iTechCostModifier (added by this mod): research cost % of the techs (the average of the members of the team,
+// iTechCostModifier (added by Trait Workshop): research cost % of the techs (the average of the members of the team,
 // CvTeam::getResearchCost)
 int CvTraitInfo::getTechCostModifier() const
 {
 	return m_iTechCostModifier;
 }
 
-// iAttitudeChange (added by this mod): attitude of the other players (the AI) toward the player
+// iAttitudeChange (added by Trait Workshop): attitude of the other players (the AI) toward the player
 // (CvPlayerAI::AI_getAttitudeVal)
 int CvTraitInfo::getAttitudeChange() const
 {
 	return m_iAttitudeChange;
 }
 
-// iDenounceAttitudeChange (added by this mod): while a team that declared the war on the player is at war with it, the
+// iDenounceAttitudeChange (added by Trait Workshop): while a team that declared the war on the player is at war with it, the
 // attitude of the other players (the AI) toward the players of that team (CvPlayerAI::AI_getDenounceAttitude)
 int CvTraitInfo::getDenounceAttitudeChange() const
 {
 	return m_iDenounceAttitudeChange;
 }
 
-// Liberation/iGreatGenerals (added by this mod): great generals (the unit of the class for the civilization) born in the
+// Liberation/iGreatGenerals (added by Trait Workshop): great generals (the unit of the class for the civilization) born in the
 // capital of the player when it liberates a city it took by conquest (CvPlayer::doLiberationTraits)
 int CvTraitInfo::getLiberationGreatGenerals() const
 {
 	return m_iLiberationGreatGenerals;
 }
 
-// Liberation/iAttitudeChange (added by this mod): lasting attitude of the player that gets the liberated city toward the
+// Liberation/iAttitudeChange (added by Trait Workshop): lasting attitude of the player that gets the liberated city toward the
 // liberator, added for each such city (CvPlayer::getLiberationAttitude)
 int CvTraitInfo::getLiberationAttitudeChange() const
 {
 	return m_iLiberationAttitudeChange;
 }
 
-// Excommunication/AttitudeThreshold (added by this mod): the player may have a player of the same state religion
+// Excommunication/AttitudeThreshold (added by Trait Workshop): the player may have a player of the same state religion
 // excommunicated when its own attitude toward that player is this or worse (CvPlayer::canExcommunicate). NO_ATTITUDE: never
 int CvTraitInfo::getExcommunicationAttitude() const
 {
 	return m_iExcommunicationAttitude;
 }
 
-// VoteSources/AlwaysSecretaryGeneral (added by this mod): the team of the player is the secretary general of the vote source
+// VoteSources/AlwaysSecretaryGeneral (added by Trait Workshop): the team of the player is the secretary general of the vote source
 // while the player is a full member of it (CvGame::getSecretaryGeneral). No election of the secretary general then
 bool CvTraitInfo::isAlwaysSecretaryGeneral(int iVoteSource) const
 {
 	return (std::find(m_aiAlwaysSecretaryGeneral.begin(), m_aiAlwaysSecretaryGeneral.end(), iVoteSource) != m_aiAlwaysSecretaryGeneral.end());
 }
 
-// VoteSources/ExtraVotes (added by this mod): extra votes of the player in each vote of the vote source while it is a voting
+// VoteSources/ExtraVotes (added by Trait Workshop): extra votes of the player in each vote of the vote source while it is a voting
 // member, as % of the votes of all players without extra votes. Not in the votes with bVictory (CvPlayer::getVotes)
 int CvTraitInfo::getVoteSourceExtraVotesPercent(int iVoteSource) const
 {
 	return (iVoteSource >= 0 && iVoteSource < (int)m_aiVoteSourceExtraVotesPercent.size()) ? m_aiVoteSourceExtraVotesPercent[iVoteSource] : 0;
 }
 
-// VoteSources/IntervalPercents (added by this mod): % to the turns between two votes of the vote source while the team of the
+// VoteSources/IntervalPercents (added by Trait Workshop): % to the turns between two votes of the vote source while the team of the
 // player is its secretary general (CvGame::doVoteSelection). -50: twice as often
 int CvTraitInfo::getVoteSourceIntervalPercent(int iVoteSource) const
 {
@@ -1675,14 +1675,14 @@ int CvTraitInfo::getVoteSourceIntervalPercent(int iVoteSource) const
 }
 
 
-// iRouteMovementModifierInBorders (added by this mod): % to the movement cost of routes between plots of the team of the
+// iRouteMovementModifierInBorders (added by Trait Workshop): % to the movement cost of routes between plots of the team of the
 // player (CvPlot::movementCost). -50: the roads of the player are twice as fast there
 int CvTraitInfo::getRouteMovementModifierInBorders() const
 {
 	return m_iRouteMovementModifierInBorders;
 }
 
-// iHappinessPerReligion and CommercePerReligion (added by this mod): happiness and commerce of each city of the player for each
+// iHappinessPerReligion and CommercePerReligion (added by Trait Workshop): happiness and commerce of each city of the player for each
 // religion in the city (CvCity::getTraitReligionHappiness, getTraitReligionCommerce)
 int CvTraitInfo::getHappinessPerReligion() const
 {
@@ -1696,7 +1696,7 @@ int CvTraitInfo::getCommercePerReligion(int i) const
 	return m_paiCommercePerReligion ? m_paiCommercePerReligion[i] : 0;
 }
 
-// CommercePercentPerReligion (added by this mod): commerce % of each city of the player for each religion in the city
+// CommercePercentPerReligion (added by Trait Workshop): commerce % of each city of the player for each religion in the city
 // (CvCity::getTotalCommerceRateModifier)
 int CvTraitInfo::getCommercePercentPerReligion(int i) const
 {
@@ -1705,41 +1705,41 @@ int CvTraitInfo::getCommercePercentPerReligion(int i) const
 	return m_paiCommercePercentPerReligion ? m_paiCommercePercentPerReligion[i] : 0;
 }
 
-// iExperiencePerReligion (added by this mod): experience of the units built in a city for each religion in it
+// iExperiencePerReligion (added by Trait Workshop): experience of the units built in a city for each religion in it
 // (CvCity::getProductionExperience)
 int CvTraitInfo::getExperiencePerReligion() const
 {
 	return m_iExperiencePerReligion;
 }
 
-// iGreatPeopleRatePerReligion (added by this mod): great people rate % of a city for each religion in it
+// iGreatPeopleRatePerReligion (added by Trait Workshop): great people rate % of a city for each religion in it
 // (CvCity::getTotalGreatPeopleRateModifier)
 int CvTraitInfo::getGreatPeopleRatePerReligion() const
 {
 	return m_iGreatPeopleRatePerReligion;
 }
 
-// SpecialBuildingNotRequireds (added by this mod): as the civics, units that need a building of the special building (the
+// SpecialBuildingNotRequireds (added by Trait Workshop): as the civics, units that need a building of the special building (the
 // missionaries and their monastery) can be trained without it (CvPlayer::isSpecialBuildingNotRequired)
 bool CvTraitInfo::isSpecialBuildingNotRequired(int i) const
 {
 	return (m_pabSpecialBuildingNotRequired != NULL && i > -1 && i < GC.getNumSpecialBuildingInfos()) ? m_pabSpecialBuildingNotRequired[i] : false;
 }
 
-// bOtherReligionsToCapital (added by this mod): a religion founded by another player spreads to the capital of the player
+// bOtherReligionsToCapital (added by Trait Workshop): a religion founded by another player spreads to the capital of the player
 // (CvPlayer::foundReligion)
 bool CvTraitInfo::isOtherReligionsToCapital() const
 {
 	return m_bOtherReligionsToCapital;
 }
 
-// bNoForeignCultureAnger (added by this mod): no unhappiness from the culture of other players (CvCity::getCulturePercentAnger)
+// bNoForeignCultureAnger (added by Trait Workshop): no unhappiness from the culture of other players (CvCity::getCulturePercentAnger)
 bool CvTraitInfo::isNoForeignCultureAnger() const
 {
 	return m_bNoForeignCultureAnger;
 }
 
-// CityPlotBuildingProductionModifiers (added by this mod): see CvCity::getCityPlotBuildingProductionModifier
+// CityPlotBuildingProductionModifiers (added by Trait Workshop): see CvCity::getCityPlotBuildingProductionModifier
 int CvTraitInfo::getNumCityPlotBuildingProductionModifiers() const
 {
 	return (int)m_aiCityPlotProdModifier.size();
@@ -1780,21 +1780,21 @@ int CvTraitInfo::getCityPlotBuildingProductionModifier(int i) const
 	return (i > -1 && i < (int)m_aiCityPlotProdModifier.size()) ? m_aiCityPlotProdModifier[i] : 0;
 }
 
-// iWonderGreatPeopleTurns (added by this mod): a world wonder completed by production gives its city the great people points
+// iWonderGreatPeopleTurns (added by Trait Workshop): a world wonder completed by production gives its city the great people points
 // of the wonder times this many turns (CvCity::doWonderCompletedTraits)
 int CvTraitInfo::getWonderGreatPeopleTurns() const
 {
 	return m_iWonderGreatPeopleTurns;
 }
 
-// iWonderProductionCulturePercent (added by this mod): a world wonder completed by production gives its city this % of its
+// iWonderProductionCulturePercent (added by Trait Workshop): a world wonder completed by production gives its city this % of its
 // production cost as culture (CvCity::doWonderCompletedTraits)
 int CvTraitInfo::getWonderProductionCulturePercent() const
 {
 	return m_iWonderProductionCulturePercent;
 }
 
-// FeatureConversions (added by this mod): see CvPlot::doFeature
+// FeatureConversions (added by Trait Workshop): see CvPlot::doFeature
 int CvTraitInfo::getNumFeatureConversions() const
 {
 	return (int)m_aiFeatureConversionChance.size();
@@ -1815,7 +1815,7 @@ int CvTraitInfo::getFeatureConversionChance(int i) const
 	return (i > -1 && i < (int)m_aiFeatureConversionChance.size()) ? m_aiFeatureConversionChance[i] : 0;
 }
 
-// WorldWonderCommerceChanges and GlobalWorldWonderCommerceChanges (added by this mod, as the tags of the buildings): commerce
+// WorldWonderCommerceChanges and GlobalWorldWonderCommerceChanges (added by Trait Workshop, as the tags of the buildings): commerce
 // of each city of the player for each world wonder in the city, and for each world wonder of the player
 // (CvCity::getTraitWorldWonderCommerce)
 int CvTraitInfo::getWorldWonderCommerceChange(int i) const
@@ -1842,20 +1842,20 @@ int* CvTraitInfo::getGlobalWorldWonderCommerceChangeArray() const
 	return m_paiGlobalWorldWonderCommerceChange;
 }
 
-// iEnemyWarWearinessModifier (added by this mod, as the tag of the buildings): war weariness % of the teams at war with the team
+// iEnemyWarWearinessModifier (added by Trait Workshop, as the tag of the buildings): war weariness % of the teams at war with the team
 // of the player, against that team (CvTeam::changeEnemyWarWearinessModifier in CvPlayer::processTrait)
 int CvTraitInfo::getEnemyWarWearinessModifier() const
 {
 	return m_iEnemyWarWearinessModifier;
 }
 
-// Conquest/bStateReligion (added by this mod): the state religion spreads to the cities the player conquers
+// Conquest/bStateReligion (added by Trait Workshop): the state religion spreads to the cities the player conquers
 bool CvTraitInfo::isConquestStateReligion() const
 {
 	return m_bConquestStateReligion;
 }
 
-// Conquest/ReligionBuildings (added by this mod): the special buildings (temple, monastery, cathedral) of the state religion
+// Conquest/ReligionBuildings (added by Trait Workshop): the special buildings (temple, monastery, cathedral) of the state religion
 // a conquered city gets, when it could build them (CvPlayer::acquireCity)
 bool CvTraitInfo::isConquestReligionBuilding(int iSpecialBuilding) const
 {
@@ -1864,7 +1864,7 @@ bool CvTraitInfo::isConquestReligionBuilding(int iSpecialBuilding) const
 	return m_pabConquestReligionBuilding ? m_pabConquestReligionBuilding[iSpecialBuilding] : false;
 }
 
-// NoTechCivics (added by this mod): the player can adopt the civic without its tech (CvPlayer::canDoCivics)
+// NoTechCivics (added by Trait Workshop): the player can adopt the civic without its tech (CvPlayer::canDoCivics)
 bool CvTraitInfo::isNoTechCivic(int i) const
 {
 	FAssertMsg(i < GC.getNumCivicInfos(), "Index out of bounds");
@@ -1872,7 +1872,7 @@ bool CvTraitInfo::isNoTechCivic(int i) const
 	return m_pabNoTechCivic ? m_pabNoTechCivic[i] : false;
 }
 
-// NoAnarchyCivics (added by this mod): changing to the civic causes no anarchy (CvPlayer::getCivicAnarchyLength)
+// NoAnarchyCivics (added by Trait Workshop): changing to the civic causes no anarchy (CvPlayer::getCivicAnarchyLength)
 bool CvTraitInfo::isNoAnarchyCivic(int i) const
 {
 	FAssertMsg(i < GC.getNumCivicInfos(), "Index out of bounds");
@@ -1880,13 +1880,13 @@ bool CvTraitInfo::isNoAnarchyCivic(int i) const
 	return m_pabNoAnarchyCivic ? m_pabNoAnarchyCivic[i] : false;
 }
 
-// CivicOptionExtraSlots (added by this mod): more civics of the civic option the player can adopt at the same time
+// CivicOptionExtraSlots (added by Trait Workshop): more civics of the civic option the player can adopt at the same time
 int CvTraitInfo::getCivicOptionExtraSlots(int iCivicOption) const
 {
 	return (iCivicOption >= 0 && iCivicOption < (int)m_aiCivicOptionExtraSlots.size()) ? m_aiCivicOptionExtraSlots[iCivicOption] : 0;
 }
 
-// ExplorationRewards (added by this mod): each entry gives iPercent/100 of the commerce for each plot of the kind the player
+// ExplorationRewards (added by Trait Workshop): each entry gives iPercent/100 of the commerce for each plot of the kind the player
 // reveals during its turn (CvPlayer::doExplorationRewards)
 int CvTraitInfo::getNumExplorationRewards() const
 {
@@ -1925,49 +1925,49 @@ int CvTraitInfo::getExplorationRewardPercentFor(int iExplorePlot, int iCommerce)
 	return iPercent;
 }
 
-// iMaxNationalWondersPerCity (added by this mod): replaces MAX_NATIONAL_WONDERS_PER_CITY of GlobalDefines for the player
+// iMaxNationalWondersPerCity (added by Trait Workshop): replaces MAX_NATIONAL_WONDERS_PER_CITY of GlobalDefines for the player
 // (CvPlayer::getMaxNationalWondersPerCity). 0: not set, -1: no limit
 int CvTraitInfo::getMaxNationalWondersPerCity() const
 {
 	return m_iMaxNationalWondersPerCity;
 }
 
-// iMaxNationalWondersPerCityForOCC (added by this mod): the same for MAX_NATIONAL_WONDERS_PER_CITY_FOR_OCC (a human player
+// iMaxNationalWondersPerCityForOCC (added by Trait Workshop): the same for MAX_NATIONAL_WONDERS_PER_CITY_FOR_OCC (a human player
 // in a One-City Challenge game)
 int CvTraitInfo::getMaxNationalWondersPerCityForOCC() const
 {
 	return m_iMaxNationalWondersPerCityForOCC;
 }
 
-// bHumanCanBeVassal (added by this mod): a human player with the trait can become the vassal of an AI player (BtS allows
+// bHumanCanBeVassal (added by Trait Workshop): a human player with the trait can become the vassal of an AI player (BtS allows
 // human vassals only of humans: CvPlayer::canTradeItem)
 bool CvTraitInfo::isHumanCanBeVassal() const
 {
 	return m_bHumanCanBeVassal;
 }
 
-// bBasicTrait (added by this mod): one of the basic traits (the 11 leader traits of BtS). bGainTraitOnCapitalCapture and
+// bBasicTrait (added by Trait Workshop): one of the basic traits (the 11 leader traits of BtS). bGainTraitOnCapitalCapture and
 // bGainTraitsOnElimination take these from the leader of the conquered player (CvPlayer::gainBasicTraitsOf)
 bool CvTraitInfo::isBasicTrait() const
 {
 	return m_bBasicTrait;
 }
 
-// bGainTraitOnCapitalCapture (added by this mod): conquering the capital of a player gives one random basic trait of that
+// bGainTraitOnCapitalCapture (added by Trait Workshop): conquering the capital of a player gives one random basic trait of that
 // player that we do not have (CvPlayer::acquireCity)
 bool CvTraitInfo::isGainTraitOnCapitalCapture() const
 {
 	return m_bGainTraitOnCapitalCapture;
 }
 
-// bGainTraitsOnElimination (added by this mod): eliminating a player gives all basic traits of that player that we do not
+// bGainTraitsOnElimination (added by Trait Workshop): eliminating a player gives all basic traits of that player that we do not
 // have (CvPlayer::setAlive; the player who conquered its last city)
 bool CvTraitInfo::isGainTraitsOnElimination() const
 {
 	return m_bGainTraitsOnElimination;
 }
 
-// RandomBasicTraits (iTurns, iCount; added by this mod; the Insane trait of FFH2): every iTurns turns (scaled by the game
+// RandomBasicTraits (iTurns, iCount; added by Trait Workshop; the Insane trait of FFH2): every iTurns turns (scaled by the game
 // speed), the player gets iCount random basic traits in place of the ones it got last time (CvPlayer::doRandomBasicTraits).
 // isRandomBasicTraits: the element is there
 bool CvTraitInfo::isRandomBasicTraits() const
@@ -1985,7 +1985,7 @@ int CvTraitInfo::getRandomBasicTraitCount() const
 	return m_iRandomBasicTraitCount;
 }
 
-// GainTraitsOnFriendly (bAll; added by this mod): when an AI player first becomes friendly to the player, the player gets the
+// GainTraitsOnFriendly (bAll; added by Trait Workshop): when an AI player first becomes friendly to the player, the player gets the
 // basic traits of that player it does not have yet (CvPlayer::doGainTraitsOnFriendly). bAll 0: one of them at random, 1: all.
 // isGainTraitsOnFriendly: the element is there
 bool CvTraitInfo::isGainTraitsOnFriendly() const
@@ -1998,38 +1998,38 @@ bool CvTraitInfo::isGainTraitsOnFriendlyAll() const
 	return m_bGainTraitsOnFriendlyAll;
 }
 
-// iMaxExperienceAfterUpgrade (added by this mod): replaces MAX_EXPERIENCE_AFTER_UPGRADE, see
+// iMaxExperienceAfterUpgrade (added by Trait Workshop): replaces MAX_EXPERIENCE_AFTER_UPGRADE, see
 // CvPlayer::getMaxExperienceAfterUpgrade
 int CvTraitInfo::getMaxExperienceAfterUpgrade() const
 {
 	return m_iMaxExperienceAfterUpgrade;
 }
 
-// bUpgradeKeepMoves (added by this mod): an upgraded unit keeps the moves it had (CvUnit::upgrade)
+// bUpgradeKeepMoves (added by Trait Workshop): an upgraded unit keeps the moves it had (CvUnit::upgrade)
 bool CvTraitInfo::isUpgradeKeepMoves() const
 {
 	return m_bUpgradeKeepMoves;
 }
 
-// bUpgradeWithoutMoves (added by this mod): a unit with no moves left can upgrade (CvUnit::isReadyForUpgrade)
+// bUpgradeWithoutMoves (added by Trait Workshop): a unit with no moves left can upgrade (CvUnit::isReadyForUpgrade)
 bool CvTraitInfo::isUpgradeWithoutMoves() const
 {
 	return m_bUpgradeWithoutMoves;
 }
 
-// iExpOutsideBordersChange (added by this mod): experience added to the combat experience outside our borders
+// iExpOutsideBordersChange (added by Trait Workshop): experience added to the combat experience outside our borders
 int CvTraitInfo::getExpOutsideBordersChange() const
 {
 	return m_iExpOutsideBordersChange;
 }
 
-// iWeLoveTheKingChance (added by this mod): % chance each turn that a city able to celebrate celebrates
+// iWeLoveTheKingChance (added by Trait Workshop): % chance each turn that a city able to celebrate celebrates
 int CvTraitInfo::getWeLoveTheKingChance() const
 {
 	return m_iWeLoveTheKingChance;
 }
 
-// SpecialistSlotChanges (added by this mod): slots of the specialist in every city, -1 (any negative value) for no limit
+// SpecialistSlotChanges (added by Trait Workshop): slots of the specialist in every city, -1 (any negative value) for no limit
 int CvTraitInfo::getSpecialistSlotChange(int iSpecialist) const
 {
 	if (iSpecialist < 0 || iSpecialist >= (int)m_aiSpecialistSlotChange.size())
@@ -2039,7 +2039,7 @@ int CvTraitInfo::getSpecialistSlotChange(int iSpecialist) const
 	return m_aiSpecialistSlotChange[iSpecialist];
 }
 
-// RevealBonuses (added by this mod): the team sees the bonus without its TechReveal, as the random events that reveal a
+// RevealBonuses (added by Trait Workshop): the team sees the bonus without its TechReveal, as the random events that reveal a
 // bonus. Using it (TechCityTrade) still needs the tech (CvTeam::isTraitRevealedBonus)
 bool CvTraitInfo::isRevealBonus(int iBonus) const
 {
@@ -2048,7 +2048,7 @@ bool CvTraitInfo::isRevealBonus(int iBonus) const
 	return m_pabRevealBonus ? m_pabRevealBonus[iBonus] : false;
 }
 
-// LockedImprovements (added by this mod): on the plots of the player, nothing replaces the improvement (CvPlot::canBuild)
+// LockedImprovements (added by Trait Workshop): on the plots of the player, nothing replaces the improvement (CvPlot::canBuild)
 // and the units of the player do not pillage it (CvUnit::canPillage)
 bool CvTraitInfo::isLockedImprovement(int iImprovement) const
 {
@@ -2057,20 +2057,20 @@ bool CvTraitInfo::isLockedImprovement(int iImprovement) const
 	return m_pabLockedImprovement ? m_pabLockedImprovement[iImprovement] : false;
 }
 
-// NoTechProcesses (added by this mod): the cities can maintain the process without its tech (CvPlayer::canMaintain)
+// NoTechProcesses (added by Trait Workshop): the cities can maintain the process without its tech (CvPlayer::canMaintain)
 bool CvTraitInfo::isNoTechProcess(int iProcess) const
 {
 	FAssertMsg(iProcess > -1, "Index out of bounds");
 	return (m_pabNoTechProcess != NULL && iProcess < GC.getNumProcessInfos()) ? m_pabNoTechProcess[iProcess] : false;
 }
 
-// Conscription/bNoExperiencePenalty (added by this mod): drafted units get all the experience of the city, not half
+// Conscription/bNoExperiencePenalty (added by Trait Workshop): drafted units get all the experience of the city, not half
 bool CvTraitInfo::isNoConscriptExperiencePenalty() const
 {
 	return m_bNoConscriptExperiencePenalty;
 }
 
-// FreeTechs (added by this mod): the team gets the tech at the start of the game (CvPlayer::initTraitFreeTechs)
+// FreeTechs (added by Trait Workshop): the team gets the tech at the start of the game (CvPlayer::initTraitFreeTechs)
 bool CvTraitInfo::isFreeTech(int iTech) const
 {
 	FAssertMsg(iTech < GC.getNumTechInfos(), "Index out of bounds");
@@ -2078,13 +2078,13 @@ bool CvTraitInfo::isFreeTech(int iTech) const
 	return m_pabFreeTech ? m_pabFreeTech[iTech] : false;
 }
 
-// Element of a vector of values per info, 0 when the vector is empty (not set) or the index is out of it (added by this mod)
+// Element of a vector of values per info, 0 when the vector is empty (not set) or the index is out of it (added by Trait Workshop)
 static int getVectorValue(const std::vector<int>& aiValues, int i)
 {
 	return ((i >= 0 && i < (int)aiValues.size()) ? aiValues[i] : 0);
 }
 
-// YieldChanges (added by this mod): yield of every city, as CommerceChanges for the commerce (CvCity::getTraitYield)
+// YieldChanges (added by Trait Workshop): yield of every city, as CommerceChanges for the commerce (CvCity::getTraitYield)
 int CvTraitInfo::getYieldChange(int i) const
 {
 	FAssertMsg(i < NUM_YIELD_TYPES, "Index out of bounds");
@@ -2097,13 +2097,13 @@ int* CvTraitInfo::getYieldChangeArray() const
 	return m_paiYieldChange;
 }
 
-// iHealthPerReligion (added by this mod): health of a city for each religion in it, as iHappinessPerReligion
+// iHealthPerReligion (added by Trait Workshop): health of a city for each religion in it, as iHappinessPerReligion
 int CvTraitInfo::getHealthPerReligion() const
 {
 	return m_iHealthPerReligion;
 }
 
-// YieldPerReligion (added by this mod): yield of a city for each religion in it, as CommercePerReligion
+// YieldPerReligion (added by Trait Workshop): yield of a city for each religion in it, as CommercePerReligion
 int CvTraitInfo::getYieldPerReligion(int i) const
 {
 	FAssertMsg(i < NUM_YIELD_TYPES, "Index out of bounds");
@@ -2111,13 +2111,13 @@ int CvTraitInfo::getYieldPerReligion(int i) const
 	return m_paiYieldPerReligion ? m_paiYieldPerReligion[i] : 0;
 }
 
-// FeatureHappinessChanges (added by this mod): as the civics, happiness for each such feature in the city radius
+// FeatureHappinessChanges (added by Trait Workshop): as the civics, happiness for each such feature in the city radius
 int CvTraitInfo::getFeatureHappinessChange(int iFeature) const
 {
 	return getVectorValue(m_aiFeatureHappinessChange, iFeature);
 }
 
-// WorldWonderYieldChanges / GlobalWorldWonderYieldChanges (added by this mod): as the commerce versions
+// WorldWonderYieldChanges / GlobalWorldWonderYieldChanges (added by Trait Workshop): as the commerce versions
 int CvTraitInfo::getWorldWonderYieldChange(int i) const
 {
 	FAssertMsg(i < NUM_YIELD_TYPES, "Index out of bounds");
@@ -2132,7 +2132,7 @@ int CvTraitInfo::getGlobalWorldWonderYieldChange(int i) const
 	return m_paiGlobalWorldWonderYieldChange ? m_paiGlobalWorldWonderYieldChange[i] : 0;
 }
 
-// SpecialistExtraYields (added by this mod): yield of every specialist, as SpecialistExtraCommerces
+// SpecialistExtraYields (added by Trait Workshop): yield of every specialist, as SpecialistExtraCommerces
 int CvTraitInfo::getSpecialistExtraYield(int i) const
 {
 	FAssertMsg(i < NUM_YIELD_TYPES, "Index out of bounds");
@@ -2145,13 +2145,13 @@ int* CvTraitInfo::getSpecialistExtraYieldArray() const
 	return m_paiSpecialistExtraYield;
 }
 
-// iNonStateReligionHappiness (added by this mod): as the civics, happiness for each religion other than the state religion
+// iNonStateReligionHappiness (added by Trait Workshop): as the civics, happiness for each religion other than the state religion
 int CvTraitInfo::getNonStateReligionHappiness() const
 {
 	return m_iNonStateReligionHappiness;
 }
 
-// BuildingHappinessChanges / BuildingHealthChanges (added by this mod): as the civics, for the buildings of the class
+// BuildingHappinessChanges / BuildingHealthChanges (added by Trait Workshop): as the civics, for the buildings of the class
 int CvTraitInfo::getBuildingHappinessChange(int iBuildingClass) const
 {
 	return getVectorValue(m_aiBuildingHappinessChange, iBuildingClass);
@@ -2162,14 +2162,14 @@ int CvTraitInfo::getBuildingHealthChange(int iBuildingClass) const
 	return getVectorValue(m_aiBuildingHealthChange, iBuildingClass);
 }
 
-// NationalWonderMaxChanges (added by this mod): more (or fewer) copies of the national wonders of the building class the
+// NationalWonderMaxChanges (added by Trait Workshop): more (or fewer) copies of the national wonders of the building class the
 // player can have (CvPlayer::getMaxPlayerBuildingClassInstances)
 int CvTraitInfo::getNationalWonderMaxChange(int iBuildingClass) const
 {
 	return getVectorValue(m_aiNationalWonderMaxChange, iBuildingClass);
 }
 
-// BonusHappinessChanges / BonusHealthChanges (added by this mod): as the buildings, for each city with the bonus
+// BonusHappinessChanges / BonusHealthChanges (added by Trait Workshop): as the buildings, for each city with the bonus
 int CvTraitInfo::getBonusHappinessChange(int iBonus) const
 {
 	return getVectorValue(m_aiBonusHappinessChange, iBonus);
@@ -2185,14 +2185,14 @@ bool CvTraitInfo::isAnyBonusHappinessOrHealthChange() const
 	return (!m_aiBonusHappinessChange.empty() || !m_aiBonusHealthChange.empty());
 }
 
-// iBonusStackLimit (added by this mod): the happiness and health of a bonus count once per copy the city has, up to this
+// iBonusStackLimit (added by Trait Workshop): the happiness and health of a bonus count once per copy the city has, up to this
 // many copies. 0: not set (once, as usual), -1: every copy (CvCity::getTraitBonusHappiness)
 int CvTraitInfo::getBonusStackLimit() const
 {
 	return m_iBonusStackLimit;
 }
 
-// TerrainTrades (added by this mod): as the techs, the terrain connects the trade network of the team (CvPlayer::processTrait)
+// TerrainTrades (added by Trait Workshop): as the techs, the terrain connects the trade network of the team (CvPlayer::processTrait)
 bool CvTraitInfo::isTerrainTrade(int iTerrain) const
 {
 	FAssertMsg(iTerrain < GC.getNumTerrainInfos(), "Index out of bounds");
@@ -2200,7 +2200,7 @@ bool CvTraitInfo::isTerrainTrade(int iTerrain) const
 	return m_pabTerrainTrade ? m_pabTerrainTrade[iTerrain] : false;
 }
 
-// CityEffects (added by this mod): effects in the cities of the player that meet the CityCondition of each item
+// CityEffects (added by Trait Workshop): effects in the cities of the player that meet the CityCondition of each item
 // (CvPlayer::sumCityEffectValues). readCityEffects also reads the tags of v1.0 it replaces into it
 int CvTraitInfo::getNumCityEffects() const
 {
@@ -2264,7 +2264,7 @@ bool CvTraitInfo::isAnyCityTradeRoutes() const
 	return false;
 }
 
-// CityCondition (added by this mod): see CvInfos.h. CvCity::isCityConditionMet checks it
+// CityCondition (added by Trait Workshop): see CvInfos.h. CvCity::isCityConditionMet checks it
 bool CityCondition::isEmpty() const
 {
 	return (getNumSet() == 0);
@@ -2307,7 +2307,7 @@ void CityCondition::read(CvXMLLoadUtility* pXML)
 	}
 }
 
-// CityEffect (added by this mod): see CvInfos.h
+// CityEffect (added by Trait Workshop): see CvInfos.h
 int CityEffect::getHappiness() const
 {
 	return iHappiness;
@@ -2388,7 +2388,7 @@ bool CityEffect::isEmpty() const
 	return (iHappiness == 0 && iHealth == 0 && iFreeSpecialist == 0 && iTradeRoutes == 0 && aiYieldChanges.empty() && aiCommerceChanges.empty() && aiPopulationYieldPercents.empty() && aiPopulationCommercePercents.empty() && aiYieldModifiers.empty() && aiCommerceModifiers.empty() && aaiTerrainYieldPercents.empty() && aiBuildingProductionModifiers.empty() && aszBuildingProductionTypes.empty() && !isNearbyCityCommerce());
 }
 
-// The item applies to the unit or building (added by this mod). No flag: any unit or building
+// The item applies to the unit or building (added by Trait Workshop). No flag: any unit or building
 bool TraitHurry::isTarget(UnitTypes eUnit, BuildingTypes eBuilding) const
 {
 	if (!bUnitsOnly && !bBuildingsOnly && !bWondersOnly && !bWorldWondersOnly && !bNationalWondersOnly)
@@ -2414,7 +2414,7 @@ bool TraitHurry::isTarget(UnitTypes eUnit, BuildingTypes eBuilding) const
 	return false;
 }
 
-// Hurrys (added by this mod): see TraitHurry and CvPlayer::isTraitHurry
+// Hurrys (added by Trait Workshop): see TraitHurry and CvPlayer::isTraitHurry
 int CvTraitInfo::getNumHurrys() const
 {
 	return (int)m_aHurrys.size();
@@ -2441,7 +2441,7 @@ int CvTraitInfo::getHurryExperience(int i) const
 	return getHurry(i).iExperience;
 }
 
-// FreeBonuses (added by this mod): as FreeBonus of the buildings, the player has the bonuses in the trade network of the
+// FreeBonuses (added by Trait Workshop): as FreeBonus of the buildings, the player has the bonuses in the trade network of the
 // capital, as the imported ones (CvPlot::updatePlotGroupBonus), so they follow the capital
 int CvTraitInfo::getFreeBonus(int iBonus) const
 {
@@ -2453,7 +2453,7 @@ bool CvTraitInfo::isAnyFreeBonus() const
 	return !m_aiFreeBonus.empty();
 }
 
-// BonusProductionModifiers (added by this mod): production % in the cities with the bonus, of everything, or of the world
+// BonusProductionModifiers (added by Trait Workshop): production % in the cities with the bonus, of everything, or of the world
 // wonders only (bWorldWondersOnly: getBonusWonderProductionModifier)
 int CvTraitInfo::getBonusProductionModifier(int iBonus) const
 {
@@ -2465,7 +2465,7 @@ int CvTraitInfo::getBonusWonderProductionModifier(int iBonus) const
 	return getVectorValue(m_aiBonusWonderProductionModifier, iBonus);
 }
 
-// CommerceHappinesses (as the buildings) and CommerceHealths (added by this mod): happiness / health of every city per 100%
+// CommerceHappinesses (as the buildings) and CommerceHealths (added by Trait Workshop): happiness / health of every city per 100%
 // of the commerce rate (10 = +1 per 10%)
 int CvTraitInfo::getCommerceHappiness(int i) const
 {
@@ -2481,115 +2481,115 @@ int CvTraitInfo::getCommerceHealth(int i) const
 	return m_paiCommerceHealth ? m_paiCommerceHealth[i] : 0;
 }
 
-// iBaseFreeUnits (added by this mod): as the civics, units the player supports for free
+// iBaseFreeUnits (added by Trait Workshop): as the civics, units the player supports for free
 int CvTraitInfo::getBaseFreeUnits() const
 {
 	return m_iBaseFreeUnits;
 }
 
-// iBaseFreeMilitaryUnits (added by this mod): as the civics, military units the player supports for free
+// iBaseFreeMilitaryUnits (added by Trait Workshop): as the civics, military units the player supports for free
 int CvTraitInfo::getBaseFreeMilitaryUnits() const
 {
 	return m_iBaseFreeMilitaryUnits;
 }
 
-// iFreeUnitsPopulationPercent (added by this mod): as the civics, free units: % of the total population
+// iFreeUnitsPopulationPercent (added by Trait Workshop): as the civics, free units: % of the total population
 int CvTraitInfo::getFreeUnitsPopulationPercent() const
 {
 	return m_iFreeUnitsPopulationPercent;
 }
 
-// iFreeMilitaryUnitsPopulationPercent (added by this mod): as the civics, free military units: % of the total population
+// iFreeMilitaryUnitsPopulationPercent (added by Trait Workshop): as the civics, free military units: % of the total population
 int CvTraitInfo::getFreeMilitaryUnitsPopulationPercent() const
 {
 	return m_iFreeMilitaryUnitsPopulationPercent;
 }
 
-// iGoldPerUnit (added by this mod): as the civics, gold for each unit beyond the free ones
+// iGoldPerUnit (added by Trait Workshop): as the civics, gold for each unit beyond the free ones
 int CvTraitInfo::getGoldPerUnit() const
 {
 	return m_iGoldPerUnit;
 }
 
-// iGoldPerMilitaryUnit (added by this mod): as the civics, gold for each military unit beyond the free ones
+// iGoldPerMilitaryUnit (added by Trait Workshop): as the civics, gold for each military unit beyond the free ones
 int CvTraitInfo::getGoldPerMilitaryUnit() const
 {
 	return m_iGoldPerMilitaryUnit;
 }
 
-// iUnitUpkeepModifier (added by this mod): % change of the unit cost
+// iUnitUpkeepModifier (added by Trait Workshop): % change of the unit cost
 int CvTraitInfo::getUnitUpkeepModifier() const
 {
 	return m_iUnitUpkeepModifier;
 }
 
-// iUnitSupplyModifier (added by this mod): % change of the supply cost of the units abroad
+// iUnitSupplyModifier (added by Trait Workshop): % change of the supply cost of the units abroad
 int CvTraitInfo::getUnitSupplyModifier() const
 {
 	return m_iUnitSupplyModifier;
 }
 
-// iCorporationMaintenanceModifier (added by this mod): as the civics, maintenance % of the corporations
+// iCorporationMaintenanceModifier (added by Trait Workshop): as the civics, maintenance % of the corporations
 int CvTraitInfo::getCorporationMaintenanceModifier() const
 {
 	return m_iCorporationMaintenanceModifier;
 }
 
-// iMaintenanceModifier (added by this mod): as the buildings, maintenance % of every city (CvCity::getMaintenanceModifier)
+// iMaintenanceModifier (added by Trait Workshop): as the buildings, maintenance % of every city (CvCity::getMaintenanceModifier)
 int CvTraitInfo::getMaintenanceModifier() const
 {
 	return m_iMaintenanceModifier;
 }
 
-// iMaxConscript (added by this mod): as the civics, units the player can draft per turn, before the world size modifier
+// iMaxConscript (added by Trait Workshop): as the civics, units the player can draft per turn, before the world size modifier
 int CvTraitInfo::getMaxConscript() const
 {
 	return m_iMaxConscript;
 }
 
-// Conscription/iPopulationModifier (added by this mod): % to the unit cost when the population lost by a draft is counted. See CvCity::getConscriptPopulation
+// Conscription/iPopulationModifier (added by Trait Workshop): % to the unit cost when the population lost by a draft is counted. See CvCity::getConscriptPopulation
 int CvTraitInfo::getConscriptPopulationModifier() const
 {
 	return m_iConscriptPopulationModifier;
 }
 
-// Conscription/iMinCityPopulationChange (added by this mod): added to CONSCRIPT_MIN_CITY_POPULATION. See CvCity::conscriptMinCityPopulation
+// Conscription/iMinCityPopulationChange (added by Trait Workshop): added to CONSCRIPT_MIN_CITY_POPULATION. See CvCity::conscriptMinCityPopulation
 int CvTraitInfo::getConscriptMinCityPopulationChange() const
 {
 	return m_iConscriptMinCityPopulationChange;
 }
 
-// Conscription/iMinCulturePercentChange (added by this mod): added to CONSCRIPT_MIN_CULTURE_PERCENT. See CvCity::conscriptMinCulturePercent
+// Conscription/iMinCulturePercentChange (added by Trait Workshop): added to CONSCRIPT_MIN_CULTURE_PERCENT. See CvCity::conscriptMinCulturePercent
 int CvTraitInfo::getConscriptMinCulturePercentChange() const
 {
 	return m_iConscriptMinCulturePercentChange;
 }
 
-// Conscription/iPopAngerChange (added by this mod): added to CONSCRIPT_POP_ANGER. See CvCity::conscriptPopAnger
+// Conscription/iPopAngerChange (added by Trait Workshop): added to CONSCRIPT_POP_ANGER. See CvCity::conscriptPopAnger
 int CvTraitInfo::getConscriptPopAngerChange() const
 {
 	return m_iConscriptPopAngerChange;
 }
 
-// Conscription/iAngerLengthPercent (added by this mod): % to the turns of the anger of a draft. See CvCity::flatConscriptAngerLength
+// Conscription/iAngerLengthPercent (added by Trait Workshop): % to the turns of the anger of a draft. See CvCity::flatConscriptAngerLength
 int CvTraitInfo::getConscriptAngerLengthPercent() const
 {
 	return m_iConscriptAngerLengthPercent;
 }
 
-// bMilitaryFoodProduction (added by this mod): as the civics, the food surplus goes into military units
+// bMilitaryFoodProduction (added by Trait Workshop): as the civics, the food surplus goes into military units
 bool CvTraitInfo::isMilitaryFoodProduction() const
 {
 	return m_bMilitaryFoodProduction;
 }
 
-// iHealRateChange (added by this mod): as the buildings, extra heal % of the units in every city (CvCity::getHealRate)
+// iHealRateChange (added by Trait Workshop): as the buildings, extra heal % of the units in every city (CvCity::getHealRate)
 int CvTraitInfo::getHealRateChange() const
 {
 	return m_iHealRateChange;
 }
 
-// DomainFreeExperiences / DomainProductionModifiers (added by this mod): as the buildings, for every city
+// DomainFreeExperiences / DomainProductionModifiers (added by Trait Workshop): as the buildings, for every city
 int CvTraitInfo::getDomainFreeExperience(int iDomain) const
 {
 	return getVectorValue(m_aiDomainFreeExperience, iDomain);
@@ -2600,80 +2600,80 @@ int CvTraitInfo::getDomainProductionModifier(int iDomain) const
 	return getVectorValue(m_aiDomainProductionModifier, iDomain);
 }
 
-// iLargestCityHappiness (added by this mod): as the civics, happiness of the largest cities (CvPlayer::processTrait)
+// iLargestCityHappiness (added by Trait Workshop): as the civics, happiness of the largest cities (CvPlayer::processTrait)
 int CvTraitInfo::getLargestCityHappiness() const
 {
 	return m_iLargestCityHappiness;
 }
 
-// iHappyPerMilitaryUnit (added by this mod): as the civics, happiness for each military unit in a city (CvPlayer::processTrait)
+// iHappyPerMilitaryUnit (added by Trait Workshop): as the civics, happiness for each military unit in a city (CvPlayer::processTrait)
 int CvTraitInfo::getHappyPerMilitaryUnit() const
 {
 	return m_iHappyPerMilitaryUnit;
 }
 
-// iFoodKept (added by this mod): as the buildings, % of the food kept after growth in every city (CvCity::getMaxFoodKeptPercent)
+// iFoodKept (added by Trait Workshop): as the buildings, % of the food kept after growth in every city (CvCity::getMaxFoodKeptPercent)
 int CvTraitInfo::getFoodKept() const
 {
 	return m_iFoodKept;
 }
 
-// bNoUnhealthyPopulation (added by this mod): as the civics, no unhealthiness from the population (CvPlayer::processTrait)
+// bNoUnhealthyPopulation (added by Trait Workshop): as the civics, no unhealthiness from the population (CvPlayer::processTrait)
 bool CvTraitInfo::isNoUnhealthyPopulation() const
 {
 	return m_bNoUnhealthyPopulation;
 }
 
-// bBuildingOnlyHealthy (added by this mod): as the civics, no unhealthiness from the buildings (CvPlayer::processTrait)
+// bBuildingOnlyHealthy (added by Trait Workshop): as the civics, no unhealthiness from the buildings (CvPlayer::processTrait)
 bool CvTraitInfo::isBuildingOnlyHealthy() const
 {
 	return m_bBuildingOnlyHealthy;
 }
 
-// iCoastalTradeRoutes (added by this mod): as the buildings, trade routes of every coastal city (CvPlayer::processTrait)
+// iCoastalTradeRoutes (added by Trait Workshop): as the buildings, trade routes of every coastal city (CvPlayer::processTrait)
 int CvTraitInfo::getCoastalTradeRoutes() const
 {
 	return m_iCoastalTradeRoutes;
 }
 
-// iTradeRouteModifier (added by this mod): as the buildings, trade route yield % of every city (CvCity::totalTradeModifier)
+// iTradeRouteModifier (added by Trait Workshop): as the buildings, trade route yield % of every city (CvCity::totalTradeModifier)
 int CvTraitInfo::getTradeRouteModifier() const
 {
 	return m_iTradeRouteModifier;
 }
 
-// iForeignTradeRouteModifier (added by this mod): as the buildings, foreign trade route yield % of every city (CvCity::getForeignTradeRouteModifier)
+// iForeignTradeRouteModifier (added by Trait Workshop): as the buildings, foreign trade route yield % of every city (CvCity::getForeignTradeRouteModifier)
 int CvTraitInfo::getForeignTradeRouteModifier() const
 {
 	return m_iForeignTradeRouteModifier;
 }
 
-// iAllCityDefense (added by this mod): as the buildings, defense % of every city (CvPlayer::processTrait)
+// iAllCityDefense (added by Trait Workshop): as the buildings, defense % of every city (CvPlayer::processTrait)
 int CvTraitInfo::getAllCityDefense() const
 {
 	return m_iAllCityDefense;
 }
 
-// iBombardDefense (added by this mod): as the buildings, % less damage to the defense of every city from bombardment (CvCity::getBuildingBombardDefense)
+// iBombardDefense (added by Trait Workshop): as the buildings, % less damage to the defense of every city from bombardment (CvCity::getBuildingBombardDefense)
 int CvTraitInfo::getBombardDefense() const
 {
 	return m_iBombardDefense;
 }
 
-// iEspionageDefense (added by this mod): as the buildings, defense % of every city against espionage (CvCity::getEspionageDefenseModifier)
+// iEspionageDefense (added by Trait Workshop): as the buildings, defense % of every city against espionage (CvCity::getEspionageDefenseModifier)
 int CvTraitInfo::getEspionageDefense() const
 {
 	return m_iEspionageDefense;
 }
 
-// bStockEspionageBeforeContact (added by this mod): the espionage points the player makes before it has met another
+// bStockEspionageBeforeContact (added by Trait Workshop): the espionage points the player makes before it has met another
 // civilization are kept for the civilizations it meets, in BtS they are lost (CvPlayer::receiveEspionage)
 bool CvTraitInfo::isStockEspionageBeforeContact() const
 {
 	return m_bStockEspionageBeforeContact;
 }
 
-// ImprovedBonusYieldChanges (added by this mod): yields of a plot with the bonus and an improvement that trades it
+// ImprovedBonusYieldChanges (added by Trait Workshop): yields of a plot with the bonus and an improvement that trades it
 int CvTraitInfo::getImprovedBonusYieldChange(int iBonus, int iYield) const
 {
 	if ((iBonus < 0) || (iBonus >= (int)m_aaiImprovedBonusYieldChange.size()) || (iYield < 0) || (iYield >= NUM_YIELD_TYPES))
@@ -2683,7 +2683,7 @@ int CvTraitInfo::getImprovedBonusYieldChange(int iBonus, int iYield) const
 	return m_aaiImprovedBonusYieldChange[iBonus][iYield];
 }
 
-// HappyYieldPercents, HappyCommercePercents, HealthyYieldPercents and HealthyCommercePercents (added by this mod): the
+// HappyYieldPercents, HappyCommercePercents, HealthyYieldPercents and HealthyCommercePercents (added by Trait Workshop): the
 // yield or commerce per extra happiness (health) in 1/100, see CvCity::updateMiseryChanges
 int CvTraitInfo::getHappyYieldPercent(int i) const
 {
@@ -2824,7 +2824,7 @@ bool CvTraitInfo::isUpgradeAnywhereExcludeEnemy(int i) const
 	return m_pabUpgradeAnywhereExcludeEnemy ? m_pabUpgradeAnywhereExcludeEnemy[i] : false;
 }
 
-// Builds with an improvement keep the feature on the plots of the player (added by this mod, as FFH2's civilizations)
+// Builds with an improvement keep the feature on the plots of the player (added by Trait Workshop, as FFH2's civilizations)
 bool CvTraitInfo::isMaintainFeatures(int i) const
 {
 	FAssertMsg(i < GC.getNumFeatureInfos(), "Index out of bounds");
@@ -2832,8 +2832,8 @@ bool CvTraitInfo::isMaintainFeatures(int i) const
 	return m_pabMaintainFeatures ? m_pabMaintainFeatures[i] : false;
 }
 
-// The route type the feature counts as in the territory of the player (added by this mod; NO_ROUTE: none)
-// TerritoryRoutes (added by this mod): TERRAIN_HILL stands for hills, TERRAIN_PEAK for peaks (see CvPlayer::getTerritoryRouteType)
+// The route type the feature counts as in the territory of the player (added by Trait Workshop; NO_ROUTE: none)
+// TerritoryRoutes (added by Trait Workshop): TERRAIN_HILL stands for hills, TERRAIN_PEAK for peaks (see CvPlayer::getTerritoryRouteType)
 int CvTraitInfo::getTerritoryRouteType(int iTerrain) const
 {
 	return ((iTerrain > -1) && (iTerrain < (int)m_aiTerritoryRoute.size())) ? m_aiTerritoryRoute[iTerrain] : NO_ROUTE;
@@ -2846,13 +2846,13 @@ int CvTraitInfo::getFeatureRouteType(int i) const
 	return m_paiFeatureRoute ? m_paiFeatureRoute[i] : NO_ROUTE;
 }
 
-// NoObsolescence/bAllBuildings: no building of the player becomes obsolete (added by this mod)
+// NoObsolescence/bAllBuildings: no building of the player becomes obsolete (added by Trait Workshop)
 bool CvTraitInfo::isIgnoreBuildingObsolescence() const
 {
 	return m_bIgnoreBuildingObsolescence;
 }
 
-// NoObsolescence/BuildingClasses: the buildings of the building class do not become obsolete for the player (added by this mod)
+// NoObsolescence/BuildingClasses: the buildings of the building class do not become obsolete for the player (added by Trait Workshop)
 bool CvTraitInfo::isNoObsoleteBuildingClass(int i) const
 {
 	FAssertMsg(i < GC.getNumBuildingClassInfos(), "Index out of bounds");
@@ -2860,8 +2860,8 @@ bool CvTraitInfo::isNoObsoleteBuildingClass(int i) const
 	return m_pabNoObsoleteBuildingClass ? m_pabNoObsoleteBuildingClass[i] : false;
 }
 
-// The buildings of the special building type (monasteries) do not become obsolete for the player (added by this mod)
-// NoObsolescence/bAllBonuses and Bonuses (added by this mod): the bonuses of the team do not become obsolete
+// The buildings of the special building type (monasteries) do not become obsolete for the player (added by Trait Workshop)
+// NoObsolescence/bAllBonuses and Bonuses (added by Trait Workshop): the bonuses of the team do not become obsolete
 bool CvTraitInfo::isIgnoreBonusObsolescence() const
 {
 	return m_bIgnoreBonusObsolescence;
@@ -2886,7 +2886,7 @@ bool CvTraitInfo::isNoObsoleteSpecialBuilding(int i) const
 	return m_pabNoObsoleteSpecialBuilding ? m_pabNoObsoleteSpecialBuilding[i] : false;
 }
 
-// Python hooks (added by this mod): the expression evaluated in CvTraitInterface.py, or an empty string
+// Python hooks (added by Trait Workshop): the expression evaluated in CvTraitInterface.py, or an empty string
 const TCHAR* CvTraitInfo::getPythonHook(TraitPythonHookTypes eHook) const
 {
 	FAssertMsg(eHook >= 0 && eHook < NUM_TRAIT_PYHOOK_TYPES, "Index out of bounds");
@@ -2919,7 +2919,7 @@ const char* getTraitPythonHookTag(TraitPythonHookTypes eHook)
 	return aszTags[eHook];
 }
 
-// Abilities (added by this mod): what a tech does to the team, given by the trait (CvPlayer::processTraitAbilities)
+// Abilities (added by Trait Workshop): what a tech does to the team, given by the trait (CvPlayer::processTraitAbilities)
 bool CvTraitInfo::isAbility(TraitAbilityTypes eAbility) const
 {
 	FAssertMsg(eAbility >= 0 && eAbility < NUM_TRAIT_ABILITY_TYPES, "Index out of bounds");
@@ -2979,7 +2979,7 @@ const char* getTraitAbilityTextKey(TraitAbilityTypes eAbility)
 	return aszTextKeys[eAbility];
 }
 
-// CivicRules (added by this mod): what a civic does to the player, given by the trait (CvPlayer::processTraitCivicRules)
+// CivicRules (added by Trait Workshop): what a civic does to the player, given by the trait (CvPlayer::processTraitCivicRules)
 bool CvTraitInfo::isCivicRule(TraitCivicRuleTypes eRule) const
 {
 	FAssertMsg(eRule >= 0 && eRule < NUM_TRAIT_CIVIC_RULE_TYPES, "Index out of bounds");
@@ -3022,7 +3022,7 @@ const char* getTraitCivicRuleTextKey(TraitCivicRuleTypes eRule)
 	return aszTextKeys[eRule];
 }
 
-// BuildingEffects (added by this mod): what a building does to all the cities or to the player, given by the trait
+// BuildingEffects (added by Trait Workshop): what a building does to all the cities or to the player, given by the trait
 // (CvPlayer::processTraitBuildingEffects, CvCity::getHurryAngerModifier / getMaxAirlift / getAirUnitCapacity, CvPlot::nuke)
 int CvTraitInfo::getAnarchyModifier() const
 {
@@ -3071,7 +3071,7 @@ int CvTraitInfo::getGlobalSpaceProductionModifier() const
 	return m_iGlobalSpaceProductionModifier;
 }
 
-// Spaceship (added by this mod): what a trait does to the launch of a victory with projects (CvTeam::getVictoryDelay and
+// Spaceship (added by Trait Workshop): what a trait does to the launch of a victory with projects (CvTeam::getVictoryDelay and
 // CvTeam::getLaunchSuccessRate sum the values of the players of the team)
 int CvTraitInfo::getLaunchDelayPercent() const
 {
@@ -3083,7 +3083,7 @@ int CvTraitInfo::getLaunchSuccessChange() const
 	return m_iLaunchSuccessChange;
 }
 
-// ConditionalFreeTraits (added by this mod): the traits the player has while the conditions hold
+// ConditionalFreeTraits (added by Trait Workshop): the traits the player has while the conditions hold
 int CvTraitInfo::getNumConditionalFreeTraits() const
 {
 	return (int)m_aConditionalFreeTraits.size();
@@ -3142,7 +3142,7 @@ bool CvTraitInfo::isFreePromotionSetUnitCombat(int iSet, int iUnitCombat) const
 	return m_aabFreePromotionSetUnitCombat[iSet][iUnitCombat];
 }
 
-// FreePromotionUnitClasses, bFreePromotionNoUnitCombat and FreePromotionDomains of a FreePromotionSet (added by this mod)
+// FreePromotionUnitClasses, bFreePromotionNoUnitCombat and FreePromotionDomains of a FreePromotionSet (added by Trait Workshop)
 bool CvTraitInfo::isFreePromotionSetUnitClass(int iSet, int iUnitClass) const
 {
 	if (iSet < 0 || iSet >= getNumFreePromotionSets())
@@ -3157,7 +3157,7 @@ bool CvTraitInfo::isFreePromotionSetNoUnitCombat(int iSet) const
 	return (iSet > -1 && iSet < getNumFreePromotionSets()) ? m_abFreePromotionSetNoUnitCombat[iSet] : false;
 }
 
-// bFreePromotionAllUnitCombats (added by this mod): every unit with a unit combat (the combat units of all domains, or of
+// bFreePromotionAllUnitCombats (added by Trait Workshop): every unit with a unit combat (the combat units of all domains, or of
 // FreePromotionDomains)
 bool CvTraitInfo::isFreePromotionSetAllUnitCombats(int iSet) const
 {
@@ -3173,7 +3173,7 @@ bool CvTraitInfo::isFreePromotionSetDomain(int iSet, int iDomain) const
 	return (m_aaiFreePromotionSetDomains[iSet].empty() || std::find(m_aaiFreePromotionSetDomains[iSet].begin(), m_aaiFreePromotionSetDomains[iSet].end(), iDomain) != m_aaiFreePromotionSetDomains[iSet].end());
 }
 
-// The set gives its promotions to units of iUnit (added by this mod): its unit combat (any unit combat with
+// The set gives its promotions to units of iUnit (added by Trait Workshop): its unit combat (any unit combat with
 // bFreePromotionAllUnitCombats), its unit class, or any unit without a unit combat with bFreePromotionNoUnitCombat; and its
 // domain, when the set has FreePromotionDomains
 bool CvTraitInfo::isFreePromotionSetUnit(int iSet, int iUnit) const
@@ -3229,7 +3229,7 @@ int CvTraitInfo::getTerrainYieldChange(int iTerrain, int iYield) const
 	return m_aaiTerrainYieldChange[iTerrain][iYield];
 }
 
-// TerrainYieldChangesPerEra (added by this mod): times the current era of the player (0 in the ancient era)
+// TerrainYieldChangesPerEra (added by Trait Workshop): times the current era of the player (0 in the ancient era)
 int CvTraitInfo::getTerrainYieldChangePerEra(int iTerrain, int iYield) const
 {
 	if ((iTerrain < 0) || (iTerrain >= (int)m_aaiTerrainYieldChangePerEra.size()) || (iYield < 0) || (iYield >= NUM_YIELD_TYPES))
@@ -3335,7 +3335,7 @@ int* CvTraitInfo::getRiverPlotYieldChangeArray() const
 	return m_paiRiverPlotYieldChange;
 }
 
-// RiverEdgeYieldPercents (added by this mod): % of a yield for each edge of a plot with a river along it (0 to 4 edges). The
+// RiverEdgeYieldPercents (added by Trait Workshop): % of a yield for each edge of a plot with a river along it (0 to 4 edges). The
 // sum is rounded down: 100 gives +1 for each edge, 34 gives +1 for 3 edges (CvPlot::calculateTraitYieldChange)
 int CvTraitInfo::getRiverEdgeYieldPercent(int i) const
 {
@@ -3344,7 +3344,7 @@ int CvTraitInfo::getRiverEdgeYieldPercent(int i) const
 	return m_paiRiverEdgeYieldPercent ? m_paiRiverEdgeYieldPercent[i] : 0;
 }
 
-// Water/LongAqueduct (added by this mod): the aqueduct of a city brings the water from the farthest peak, lake or oasis within
+// Water/LongAqueduct (added by Trait Workshop): the aqueduct of a city brings the water from the farthest peak, lake or oasis within
 // iRange plots (at most MAX_LONG_AQUEDUCT_RANGE, 0 without the tag), or else from an adjacent hill. See CvAqueduct.cpp
 int CvTraitInfo::getLongAqueductRange() const
 {
@@ -3383,7 +3383,7 @@ int* CvTraitInfo::getLongAqueductPlotYieldChangeArray() const
 	return m_paiLongAqueductPlotYieldChange;
 }
 
-// Yields of the lake plots in the territory of the player (added by this mod, from the Touhou Epic mod)
+// Yields of the lake plots in the territory of the player (added by Trait Workshop, from the Touhou Epic mod)
 int CvTraitInfo::getLakePlotYieldChange(int i) const
 {
 	FAssertMsg(i < NUM_YIELD_TYPES, "Index out of bounds");
@@ -3396,7 +3396,7 @@ int* CvTraitInfo::getLakePlotYieldChangeArray() const
 	return m_paiLakePlotYieldChange;
 }
 
-// UniqueUnits and UniqueBuildings: for the players with this trait, instead of what the civilization has (added by this mod).
+// UniqueUnits and UniqueBuildings: for the players with this trait, instead of what the civilization has (added by Trait Workshop).
 // See CvPlayer::getCivilizationUnit()
 int CvTraitInfo::getNumUniqueUnits() const
 {
@@ -3543,7 +3543,7 @@ static void resolveTypeList(const TCHAR* szListTag, const std::vector<CvString>&
 	}
 }
 
-// UniqueUnits and UniqueBuildings of the traits: pairs of a class and what the trait has for it (added by this mod)
+// UniqueUnits and UniqueBuildings of the traits: pairs of a class and what the trait has for it (added by Trait Workshop)
 static void readUniqueTypes(CvXMLLoadUtility* pXML, const TCHAR* szListTag, const TCHAR* szItemTag, const TCHAR* szClassTag, const TCHAR* szTypeTag, std::vector<CvString>& aszClasses, std::vector<CvString>& aszTypes)
 {
 	CvString szClass;
@@ -3572,7 +3572,7 @@ static void readUniqueTypes(CvXMLLoadUtility* pXML, const TCHAR* szListTag, cons
 	}
 }
 
-// The part of read() for the simple values of the mod (iWorkerSpeedModifier ... bBarbarianAlly) (added by this mod)
+// The part of read() for the simple values of the mod (iWorkerSpeedModifier ... bBarbarianAlly) (added by Trait Workshop)
 void CvTraitInfo::readModValues(CvXMLLoadUtility* pXML)
 {
 	pXML->GetChildXmlValByName(&m_iWorkerSpeedModifier, "iWorkerSpeedModifier");
@@ -3605,18 +3605,12 @@ void CvTraitInfo::readModValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bInlandCanals, "bInlandCanals");
 }
 
-// Defined with readCityEffects below
-static bool hasChildTag(CvXMLLoadUtility* pXML, const TCHAR* szTag);
-static void logDeprecatedTag(const TCHAR* szTraitType, const TCHAR* szOldTag, const TCHAR* szNewTags);
-
-// The part of read() for CityFoundedUnits (added by this mod). bCoastalOnly of v1.0 is read as CityCondition/bCoastal, with a
-// line in xml.log; the next release removes it
+// The part of read() for CityFoundedUnits (added by Trait Workshop). v3 removed bCoastalOnly of v1.0 (CityCondition/bCoastal)
 void CvTraitInfo::readCityFoundedUnits(CvXMLLoadUtility* pXML)
 {
 	CvString szTextVal;
-	bool bCoastalOnlyFound = false;
 
-	// CityFoundedUnits (added by this mod): the unit classes are loaded before the traits
+	// CityFoundedUnits (added by Trait Workshop): the unit classes are loaded before the traits
 	m_aiCityFoundedUnitClasses.clear();
 	m_aiCityFoundedUnitNums.clear();
 	m_aCityFoundedUnitConditions.clear();
@@ -3634,13 +3628,6 @@ void CvTraitInfo::readCityFoundedUnits(CvXMLLoadUtility* pXML)
 				iFoundedUnitClass = pXML->FindInInfoClass(szTextVal);
 				pXML->GetChildXmlValByName(&iFoundedUnitNum, "iNumUnits", 1);
 				kFoundedUnitCondition.read(pXML);
-				if (hasChildTag(pXML, "bCoastalOnly"))
-				{
-					bool bCoastalOnly = false;
-					pXML->GetChildXmlValByName(&bCoastalOnly, "bCoastalOnly");
-					kFoundedUnitCondition.bCoastal = (kFoundedUnitCondition.bCoastal || bCoastalOnly);
-					bCoastalOnlyFound = true;
-				}
 
 				if (iFoundedUnitClass > -1 && iFoundedUnitNum > 0)
 				{
@@ -3656,14 +3643,9 @@ void CvTraitInfo::readCityFoundedUnits(CvXMLLoadUtility* pXML)
 
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
-
-	if (bCoastalOnlyFound)
-	{
-		logDeprecatedTag(getType(), "CityFoundedUnits/CityFoundedUnit/bCoastalOnly", "CityFoundedUnits/CityFoundedUnit/CityCondition/bCoastal");
-	}
 }
 
-// The part of read() for SpecialBuildingProductionModifiers (added by this mod): the special buildings are loaded after the
+// The part of read() for SpecialBuildingProductionModifiers (added by Trait Workshop): the special buildings are loaded after the
 // traits, so the types are kept as strings and resolved in readPass3
 void CvTraitInfo::readSpecialBuildingProductionModifiers(CvXMLLoadUtility* pXML)
 {
@@ -3696,7 +3678,7 @@ void CvTraitInfo::readSpecialBuildingProductionModifiers(CvXMLLoadUtility* pXML)
 	}
 }
 
-// The part of read() for CivicOptionExtraSlots (added by this mod): the civic options are loaded after the traits, so the
+// The part of read() for CivicOptionExtraSlots (added by Trait Workshop): the civic options are loaded after the traits, so the
 // types are kept as strings and resolved in readPass3
 void CvTraitInfo::readCivicOptionExtraSlots(CvXMLLoadUtility* pXML)
 {
@@ -3729,7 +3711,7 @@ void CvTraitInfo::readCivicOptionExtraSlots(CvXMLLoadUtility* pXML)
 	}
 }
 
-// The part of read() for ExplorationRewards (added by this mod). The commerce infos are loaded after the traits, so the
+// The part of read() for ExplorationRewards (added by Trait Workshop). The commerce infos are loaded after the traits, so the
 // names are matched here (CommerceTypes is a fixed enum, in the order of CIV4CommerceInfo.xml)
 void CvTraitInfo::readExplorationRewards(CvXMLLoadUtility* pXML)
 {
@@ -3804,16 +3786,16 @@ void CvTraitInfo::readExplorationRewards(CvXMLLoadUtility* pXML)
 	}
 }
 
-// The part of read() for the start bias (added by this mod)
+// The part of read() for the start bias (added by Trait Workshop)
 void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 {
-	// StartBias (added by this mod): iCoastal, iRiver, Terrains, Features, BonusBiases, SeaStart.
+	// StartBias (added by Trait Workshop): iCoastal, iRiver, Terrains, Features, BonusBiases, SeaStart.
 	// The terrains and features are loaded before the traits, the bonuses after them
 	m_aszStartBiasBonusTypes.clear();
 	m_aiStartBiasBonusValues.clear();
 	m_bSeaStart = false;
 	m_iSeaStartUnitClass = NO_UNITCLASS;
-	// MapWrap (added by this mod): bWrapX, bWrapY, bMeltIce
+	// MapWrap (added by Trait Workshop): bWrapX, bWrapY, bMeltIce
 	m_bWrapX = false;
 	m_bWrapY = false;
 	m_bMeltIce = false;
@@ -3907,7 +3889,7 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 	}
 }
 
-// The part of read() for gold interest, peace anger, culture range and the new cities (added by this mod)
+// The part of read() for gold interest, peace anger, culture range and the new cities (added by Trait Workshop)
 void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 {
 	// GoldInterest: iPercent, iMax (0 = no limit)
@@ -4103,11 +4085,6 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 	readCommerceChanges(pXML, "GlobalWorldWonderCommerceChanges", &m_paiGlobalWorldWonderCommerceChange);
 	pXML->GetChildXmlValByName(&m_iEnemyWarWearinessModifier, "iEnemyWarWearinessModifier");
 	// NearbyCityCommerce: readCityEffects
-	readTypeList(pXML, "ForbiddenCivics", m_aszForbiddenCivicTypes);	// the tag of v1.0: readPass3()
-	if (!m_aszForbiddenCivicTypes.empty())
-	{
-		logDeprecatedTag(getType(), "ForbiddenCivics", "DisableTraits of the civics in CIV4CivicInfos.xml");
-	}
 	readTypeList(pXML, "NoTechCivics", m_aszNoTechCivicTypes);	// civics are loaded later: readPass3()
 	readTypeList(pXML, "NoAnarchyCivics", m_aszNoAnarchyCivicTypes);	// civics are loaded later: readPass3()
 	readCivicOptionExtraSlots(pXML);
@@ -4118,7 +4095,7 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bBasicTrait, "bBasicTrait");
 }
 
-// The part of read() for the yield and commerce arrays, the unit combat arrays and the free promotions (added by this mod)
+// The part of read() for the yield and commerce arrays, the unit combat arrays and the free promotions (added by Trait Workshop)
 void CvTraitInfo::readYieldAndUnitArrays(CvXMLLoadUtility* pXML)
 {
 	readYieldChanges(pXML, "ExtraYieldThresholds", &m_paiExtraYieldThreshold);
@@ -4126,7 +4103,6 @@ void CvTraitInfo::readYieldAndUnitArrays(CvXMLLoadUtility* pXML)
 	readCommerceChanges(pXML, "CommerceChanges", &m_paiCommerceChange);
 	readCommerceChanges(pXML, "CommerceModifiers", &m_paiCommerceModifier);
 	readYieldChanges(pXML, "YieldModifiers", &m_paiYieldModifier);
-	// CapitalYieldModifiers and CapitalCommerceModifiers: readCityEffects
 	readCommerceChanges(pXML, "SpecialistExtraCommerces", &m_paiSpecialistExtraCommerce);
 
 	pXML->SetVariableListTagPair(&m_paiUnitCombatFreeExperience, "UnitCombatFreeExperiences", sizeof(GC.getUnitCombatInfo((UnitCombatTypes)0)), GC.getNumUnitCombatInfos());
@@ -4139,7 +4115,7 @@ void CvTraitInfo::readYieldAndUnitArrays(CvXMLLoadUtility* pXML)
 	pXML->SetVariableListTagPair(&m_pabFreePromotionUnitCombat, "FreePromotionUnitCombats", sizeof(GC.getUnitCombatInfo((UnitCombatTypes)0)), GC.getNumUnitCombatInfos());
 }
 
-// The part of read() for the unique units and buildings and TerritoryRoutes (added by this mod; FeatureRoutes moved to readNodes2)
+// The part of read() for the unique units and buildings and TerritoryRoutes (added by Trait Workshop; FeatureRoutes moved to readNodes2)
 void CvTraitInfo::readFeatureRoutes(CvXMLLoadUtility* pXML)
 {
 	CvString szTextVal;
@@ -4147,7 +4123,7 @@ void CvTraitInfo::readFeatureRoutes(CvXMLLoadUtility* pXML)
 	readUniqueTypes(pXML, "UniqueUnits", "UniqueUnit", "UnitClassType", "UnitType", m_aszUniqueUnitClassTypes, m_aszUniqueUnitTypes);
 	readUniqueTypes(pXML, "UniqueBuildings", "UniqueBuilding", "BuildingClassType", "BuildingType", m_aszUniqueBuildingClassTypes, m_aszUniqueBuildingTypes);
 
-	// TerritoryRoutes (added by this mod): <TerritoryRoute> with a TerrainType and a RouteType. The terrains are loaded before
+	// TerritoryRoutes (added by Trait Workshop): <TerritoryRoute> with a TerrainType and a RouteType. The terrains are loaded before
 	// the traits, the route types after them (readPass3())
 	m_aiTerritoryRoute.clear();
 	m_aiTerritoryRouteTerrains.clear();
@@ -4176,7 +4152,7 @@ void CvTraitInfo::readFeatureRoutes(CvXMLLoadUtility* pXML)
 	}
 }
 
-// The part of read() for the obsolescence lists and the Python hooks (added by this mod)
+// The part of read() for the obsolescence lists and the Python hooks (added by Trait Workshop)
 void CvTraitInfo::readObsolescenceAndHooks(CvXMLLoadUtility* pXML)
 {
 	int iHook;
@@ -4203,7 +4179,7 @@ void CvTraitInfo::readObsolescenceAndHooks(CvXMLLoadUtility* pXML)
 	}
 }
 
-// The part of read() for the node Abilities (added by this mod): the tags of the techs that the trait gives to the team,
+// The part of read() for the node Abilities (added by Trait Workshop): the tags of the techs that the trait gives to the team,
 // in the format of CIV4TechInfos.xml (DomainExtraMoves, CommerceFlexible)
 void CvTraitInfo::readAbilities(CvXMLLoadUtility* pXML)
 {
@@ -4242,7 +4218,7 @@ void CvTraitInfo::readAbilities(CvXMLLoadUtility* pXML)
 	}
 }
 
-// The part of read() for the node CivicRules (added by this mod): the tags of the civics that the trait gives to the player
+// The part of read() for the node CivicRules (added by Trait Workshop): the tags of the civics that the trait gives to the player
 void CvTraitInfo::readCivicRules(CvXMLLoadUtility* pXML)
 {
 	int iI;
@@ -4258,7 +4234,7 @@ void CvTraitInfo::readCivicRules(CvXMLLoadUtility* pXML)
 	}
 }
 
-// The part of read() for the node BuildingEffects (added by this mod): the tags of the buildings that the trait gives to all
+// The part of read() for the node BuildingEffects (added by Trait Workshop): the tags of the buildings that the trait gives to all
 // the cities or to the player, in the format of CIV4BuildingInfos.xml
 void CvTraitInfo::readBuildingEffects(CvXMLLoadUtility* pXML)
 {
@@ -4277,7 +4253,7 @@ void CvTraitInfo::readBuildingEffects(CvXMLLoadUtility* pXML)
 	}
 }
 
-// The part of read() for the node Spaceship (added by this mod): the launch of a victory with projects (the spaceship)
+// The part of read() for the node Spaceship (added by Trait Workshop): the launch of a victory with projects (the spaceship)
 void CvTraitInfo::readSpaceship(CvXMLLoadUtility* pXML)
 {
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Spaceship"))
@@ -4289,7 +4265,7 @@ void CvTraitInfo::readSpaceship(CvXMLLoadUtility* pXML)
 	}
 }
 
-// The part of read() for ConditionalFreeTraits (added by this mod)
+// The part of read() for ConditionalFreeTraits (added by Trait Workshop)
 void CvTraitInfo::readConditionalFreeTraits(CvXMLLoadUtility* pXML)
 {
 	CvString szTextVal;
@@ -4328,7 +4304,7 @@ void CvTraitInfo::readConditionalFreeTraits(CvXMLLoadUtility* pXML)
 				kCondition.bVassal = false;
 				kCondition.bHasVassal = false;
 				kCondition.iMinScoreRank = 0;
-				// PrereqTech (added by this mod): the techs are loaded before the traits
+				// PrereqTech (added by Trait Workshop): the techs are loaded before the traits
 				szTextVal = "";
 				pXML->GetChildXmlValByName(szTextVal, "PrereqTech");
 				kCondition.iPrereqTech = pXML->FindInInfoClass(szTextVal);
@@ -4383,7 +4359,7 @@ void CvTraitInfo::readConditionalFreeTraits(CvXMLLoadUtility* pXML)
 	}
 }
 
-// The part of read() for FreePromotionSets (added by this mod)
+// The part of read() for FreePromotionSets (added by Trait Workshop)
 void CvTraitInfo::readFreePromotionSets(CvXMLLoadUtility* pXML)
 {
 	// FreePromotionSets: any number of <FreePromotions> x <FreePromotionUnitCombats> pairs
@@ -4410,7 +4386,7 @@ void CvTraitInfo::readFreePromotionSets(CvXMLLoadUtility* pXML)
 				SAFE_DELETE_ARRAY(pabPromotions);
 				SAFE_DELETE_ARRAY(pabUnitCombats);
 
-				// The units without a unit combat, by unit class or all of them, and the domains (added by this mod). Unit classes and
+				// The units without a unit combat, by unit class or all of them, and the domains (added by Trait Workshop). Unit classes and
 				// domains are loaded before the traits
 				std::vector<int> aiSetUnitClasses;
 				std::vector<int> aiSetDomains;
@@ -4434,7 +4410,7 @@ void CvTraitInfo::readFreePromotionSets(CvXMLLoadUtility* pXML)
 	}
 }
 
-// The part of read() for the plot yield changes and the changes per angry citizen and unhealthiness (added by this mod)
+// The part of read() for the plot yield changes and the changes per angry citizen and unhealthiness (added by Trait Workshop)
 void CvTraitInfo::readPlotYieldChanges(CvXMLLoadUtility* pXML)
 {
 	std::vector<CvString> aszTypes;
@@ -4460,7 +4436,7 @@ void CvTraitInfo::readPlotYieldChanges(CvXMLLoadUtility* pXML)
 }
 
 // The part of read() for the tags of 2026-11-18: upgrades, combat experience, celebration, specialist slots, hurry, improved
-// bonuses and the changes per extra happiness and health (added by this mod)
+// bonuses and the changes per extra happiness and health (added by Trait Workshop)
 void CvTraitInfo::readUnitAndCityValues(CvXMLLoadUtility* pXML)
 {
 	pXML->GetChildXmlValByName(&m_iMaxExperienceAfterUpgrade, "iMaxExperienceAfterUpgrade");
@@ -4484,7 +4460,7 @@ void CvTraitInfo::readUnitAndCityValues(CvXMLLoadUtility* pXML)
 }
 
 // The part of read() for the tags of 2026-11-19: revealed bonuses, processes without tech, drafted units and the techs at
-// the start of the game (added by this mod)
+// the start of the game (added by Trait Workshop)
 void CvTraitInfo::readRevealAndStartValues(CvXMLLoadUtility* pXML)
 {
 	// Bonuses: readPass3(). Processes are loaded after that: readPass4()
@@ -4493,7 +4469,7 @@ void CvTraitInfo::readRevealAndStartValues(CvXMLLoadUtility* pXML)
 	pXML->SetVariableListTagPair(&m_pabFreeTech, "FreeTechs", sizeof(GC.getTechInfo((TechTypes)0)), GC.getNumTechInfos());
 }
 
-// BonusProductionModifiers of the traits (added by this mod): <BonusProductionModifier> with BonusType, iProductionModifier
+// BonusProductionModifiers of the traits (added by Trait Workshop): <BonusProductionModifier> with BonusType, iProductionModifier
 // and the optional bWorldWondersOnly
 static void readBonusProductionModifiers(CvXMLLoadUtility* pXML, std::vector<CvString>& aszTypes, std::vector<int>& aiValues, std::vector<int>& aiWonders)
 {
@@ -4531,7 +4507,7 @@ static void readBonusProductionModifiers(CvXMLLoadUtility* pXML, std::vector<CvS
 	}
 }
 
-// Hurrys of the traits (added by this mod): <Hurry> with HurryType and the optional flags and values of TraitHurry
+// Hurrys of the traits (added by Trait Workshop): <Hurry> with HurryType and the optional flags and values of TraitHurry
 static void readTraitHurrys(CvXMLLoadUtility* pXML, std::vector<TraitHurry>& aHurrys, std::vector<CvString>& aszTypes)
 {
 	CvString szTextVal;
@@ -4573,7 +4549,7 @@ static void readTraitHurrys(CvXMLLoadUtility* pXML, std::vector<TraitHurry>& aHu
 }
 
 // The part of read() for the counterparts of the tags that existed for only one of happiness/health or yield/commerce
-// (added by this mod)
+// (added by Trait Workshop)
 void CvTraitInfo::readCounterpartValues(CvXMLLoadUtility* pXML)
 {
 	readYieldChanges(pXML, "YieldChanges", &m_paiYieldChange);
@@ -4646,18 +4622,7 @@ void CvTraitInfo::readCounterpartValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bStockEspionageBeforeContact, "bStockEspionageBeforeContact");
 }
 
-// Whether the current node has a child szTag (added by this mod)
-static bool hasChildTag(CvXMLLoadUtility* pXML, const TCHAR* szTag)
-{
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), szTag))
-	{
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-		return true;
-	}
-	return false;
-}
-
-// A list of yields (<iYield>) or commerce (<iCommerce>) under szTag for a CityEffect (added by this mod): aiValues is left
+// A list of yields (<iYield>) or commerce (<iCommerce>) under szTag for a CityEffect (added by Trait Workshop): aiValues is left
 // empty when the tag is not there or all its values are 0. Returns whether the tag is there
 static bool readCityEffectArray(CvXMLLoadUtility* pXML, const TCHAR* szTag, bool bCommerce, std::vector<int>& aiValues)
 {
@@ -4698,45 +4663,26 @@ static bool readCityEffectArray(CvXMLLoadUtility* pXML, const TCHAR* szTag, bool
 	return bFound;
 }
 
-// NearbyCityCommerce under the current node (added by this mod): iRange and CommerceChanges. bDoubleInCapital of v1.0 is
-// returned in bDouble (bDoubleFound: the tag is there); the caller adds the copy for the capital
-static void readNearbyCityCommerce(CvXMLLoadUtility* pXML, CityEffect& kEffect, bool& bDouble, bool& bDoubleFound)
+// NearbyCityCommerce under the current node (added by Trait Workshop): iRange and CommerceChanges. v3 removed bDoubleInCapital
+// of v1.0 (one more CityEffect with CityCondition/bCapital)
+static void readNearbyCityCommerce(CvXMLLoadUtility* pXML, CityEffect& kEffect)
 {
-	bDouble = false;
-	bDoubleFound = false;
-
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "NearbyCityCommerce"))
 	{
 		pXML->GetChildXmlValByName(&kEffect.iNearbyCityRange, "iRange");
 		readCityEffectArray(pXML, "CommerceChanges", true, kEffect.aiNearbyCityCommerce);
-		bDoubleFound = hasChildTag(pXML, "bDoubleInCapital");
-		pXML->GetChildXmlValByName(&bDouble, "bDoubleInCapital");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 }
 
-// A tag of v1.0 that CityEffects, CityCondition or DisableTraits of the civics replaces (added by this mod): one line in
-// xml.log for each trait that has it. v2 reads it as the new tags; the next release removes it
-static void logDeprecatedTag(const TCHAR* szTraitType, const TCHAR* szOldTag, const TCHAR* szNewTags)
-{
-	CvString szMsg;
-	szMsg.Format("Deprecated tag: %s of %s in CIV4TraitInfos.xml, read as %s. It will be removed in the next release.", szOldTag, szTraitType, szNewTags);
-	gDLL->logMsg("xml.log", szMsg.c_str());
-}
-
-// CityEffects (added by this mod): any number of CityEffect, each a CityCondition and its effects (see CityEffect in
-// CvInfos.h). The tags of v1.0 that it replaces are read into it here, with a line in xml.log; the next release removes them:
-//   CapitalYieldModifiers, CapitalCommerceModifiers, CapitalTerrainYieldPercents: an item with CityCondition/bCapital
-//   FormerCapitalBuildingProductionModifiers: an item with CityCondition/bFormerCapital and BuildingProductionModifiers
-//   NearbyCityCommerce/bDoubleInCapital: one more item with CityCondition/bCapital and the same NearbyCityCommerce
-// NearbyCityCommerce directly under the trait is not deprecated: it is an item without a condition. Written both ways, the
-// effects add up
+// CityEffects (added by Trait Workshop): any number of CityEffect, each a CityCondition and its effects (see CityEffect in
+// CvInfos.h). NearbyCityCommerce directly under the trait is an item without a condition; written both ways, the effects add
+// up. v3 removed the tags of v1.0 that CityEffects replaced (CapitalYieldModifiers, CapitalCommerceModifiers,
+// CapitalTerrainYieldPercents, FormerCapitalBuildingProductionModifiers, NearbyCityCommerce/bDoubleInCapital)
 void CvTraitInfo::readCityEffects(CvXMLLoadUtility* pXML)
 {
 	std::vector<CvString> aszTypes;
 	std::vector< std::vector<int> > aaiYields;
-	bool bDouble;
-	bool bDoubleFound;
 
 	m_aCityEffects.clear();
 
@@ -4763,24 +4709,11 @@ void CvTraitInfo::readCityEffects(CvXMLLoadUtility* pXML)
 				resolveYieldChanges("CityEffects/TerrainYieldPercents", aszTypes, aaiYields, GC.getNumTerrainInfos(), kEffect.aaiTerrainYieldPercents);
 				// The building classes are loaded after the traits: readPass3()
 				readTypeStringValueList(pXML, "BuildingProductionModifiers", "BuildingProductionModifier", "BuildingClassType", "iProductionModifier", kEffect.aszBuildingProductionTypes, kEffect.aiBuildingProductionValues);
-				readNearbyCityCommerce(pXML, kEffect, bDouble, bDoubleFound);
+				readNearbyCityCommerce(pXML, kEffect);
 
 				if (!kEffect.isEmpty())
 				{
 					m_aCityEffects.push_back(kEffect);
-				}
-				if (bDoubleFound)
-				{
-					logDeprecatedTag(getType(), "CityEffects/CityEffect/NearbyCityCommerce/bDoubleInCapital", "one more CityEffect with CityCondition/bCapital");
-				}
-				if (bDouble && !kEffect.kCondition.bCapital && kEffect.isNearbyCityCommerce())
-				{
-					CityEffect kCapital;
-					kCapital.kCondition = kEffect.kCondition;
-					kCapital.kCondition.bCapital = true;
-					kCapital.iNearbyCityRange = kEffect.iNearbyCityRange;
-					kCapital.aiNearbyCityCommerce = kEffect.aiNearbyCityCommerce;
-					m_aCityEffects.push_back(kCapital);
 				}
 			}
 			while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "CityEffect"));
@@ -4791,65 +4724,19 @@ void CvTraitInfo::readCityEffects(CvXMLLoadUtility* pXML)
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 
-	// The tags of v1.0 for the capital
+	// NearbyCityCommerce directly under the trait: every city
 	{
 		CityEffect kEffect;
-		kEffect.kCondition.bCapital = true;
-		if (readCityEffectArray(pXML, "CapitalYieldModifiers", false, kEffect.aiYieldModifiers))
-		{
-			logDeprecatedTag(getType(), "CapitalYieldModifiers", "CityEffects/CityEffect with CityCondition/bCapital and YieldModifiers");
-		}
-		if (readCityEffectArray(pXML, "CapitalCommerceModifiers", true, kEffect.aiCommerceModifiers))
-		{
-			logDeprecatedTag(getType(), "CapitalCommerceModifiers", "CityEffects/CityEffect with CityCondition/bCapital and CommerceModifiers");
-		}
-		if (hasChildTag(pXML, "CapitalTerrainYieldPercents"))
-		{
-			logDeprecatedTag(getType(), "CapitalTerrainYieldPercents", "CityEffects/CityEffect with CityCondition/bCapital and TerrainYieldPercents");
-			readYieldChanges(pXML, "CapitalTerrainYieldPercents", "CapitalTerrainYieldPercent", "TerrainType", "Yields", aszTypes, aaiYields);
-			resolveYieldChanges("CapitalTerrainYieldPercents", aszTypes, aaiYields, GC.getNumTerrainInfos(), kEffect.aaiTerrainYieldPercents);
-		}
+		readNearbyCityCommerce(pXML, kEffect);
 		if (!kEffect.isEmpty())
 		{
-			m_aCityEffects.push_back(kEffect);
-		}
-	}
-
-	// The tag of v1.0 for the former capitals of other players
-	if (hasChildTag(pXML, "FormerCapitalBuildingProductionModifiers"))
-	{
-		CityEffect kEffect;
-		kEffect.kCondition.bFormerCapital = true;
-		logDeprecatedTag(getType(), "FormerCapitalBuildingProductionModifiers", "CityEffects/CityEffect with CityCondition/bFormerCapital and BuildingProductionModifiers");
-		readTypeStringValueList(pXML, "FormerCapitalBuildingProductionModifiers", "FormerCapitalBuildingProductionModifier", "BuildingClassType", "iProductionModifier", kEffect.aszBuildingProductionTypes, kEffect.aiBuildingProductionValues);
-		if (!kEffect.isEmpty())
-		{
-			m_aCityEffects.push_back(kEffect);
-		}
-	}
-
-	// NearbyCityCommerce directly under the trait: every city, and the capital once more with bDoubleInCapital of v1.0
-	{
-		CityEffect kEffect;
-		readNearbyCityCommerce(pXML, kEffect, bDouble, bDoubleFound);
-		if (!kEffect.isEmpty())
-		{
-			m_aCityEffects.push_back(kEffect);
-		}
-		if (bDoubleFound)
-		{
-			logDeprecatedTag(getType(), "NearbyCityCommerce/bDoubleInCapital", "one more CityEffect with CityCondition/bCapital and the same NearbyCityCommerce");
-		}
-		if (bDouble && !kEffect.isEmpty())
-		{
-			kEffect.kCondition.bCapital = true;
 			m_aCityEffects.push_back(kEffect);
 		}
 	}
 }
 
 // Turns the types and values of readTypeStringValueList() into a value per info (iNumInfos), the vector left empty when
-// nothing is set. An unknown type shows the same message as FindInInfoClass (added by this mod)
+// nothing is set. An unknown type shows the same message as FindInInfoClass (added by Trait Workshop)
 static void resolveTypeValueList(const TCHAR* szListTag, std::vector<CvString>& aszTypes, std::vector<int>& aiValues, int iNumInfos, std::vector<int>& aiResult)
 {
 	char szMessage[1024];
@@ -4876,13 +4763,13 @@ static void resolveTypeValueList(const TCHAR* szListTag, std::vector<CvString>& 
 	aiValues.clear();
 }
 
-// NoTechProcesses (added by this mod): CvXMLLoadUtility::LoadPreMenuGlobals calls this after it loads the processes
+// NoTechProcesses (added by Trait Workshop): CvXMLLoadUtility::LoadPreMenuGlobals calls this after it loads the processes
 void CvTraitInfo::readPass4()
 {
 	resolveTypeList("NoTechProcesses", m_aszNoTechProcessTypes, GC.getNumProcessInfos(), &m_pabNoTechProcess);
 }
 
-// The nodes of the trait tags (added by this mod): related tags of the mod are grouped under one element. The getters keep
+// The nodes of the trait tags (added by Trait Workshop): related tags of the mod are grouped under one element. The getters keep
 // the old names. A list that is an array is set to zero when its node is left out
 void CvTraitInfo::readNodes(CvXMLLoadUtility* pXML)
 {
@@ -5156,7 +5043,7 @@ bool CvTraitInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iMaxGlobalBuildingProductionModifier, "iMaxGlobalBuildingProductionModifier");
 	pXML->GetChildXmlValByName(&m_iMaxTeamBuildingProductionModifier, "iMaxTeamBuildingProductionModifier");
 	pXML->GetChildXmlValByName(&m_iMaxPlayerBuildingProductionModifier, "iMaxPlayerBuildingProductionModifier");
-	// The rest, in parts in the order it was read before: the tags of the mod and some arrays of BtS (changed by this mod)
+	// The rest, in parts in the order it was read before: the tags of the mod and some arrays of BtS (changed by Trait Workshop)
 	readModValues(pXML);
 	readCityFoundedUnits(pXML);
 	readStartBias(pXML);
@@ -5206,7 +5093,7 @@ static int resolveConditionalType(const CvString& szType, int iNumInfos)
 
 // Improvements, building classes and civics are loaded after traits (CvXMLLoadUtility::LoadPreMenuGlobals calls this
 // after them)
-// UniqueUnits: the unit must be of the class, as in the civilizations (added by this mod). Units are loaded after readPass3()
+// UniqueUnits: the unit must be of the class, as in the civilizations (added by Trait Workshop). Units are loaded after readPass3()
 void CvTraitInfo::readUniqueUnits()
 {
 	char szMessage[1024];
@@ -5231,7 +5118,7 @@ void CvTraitInfo::readUniqueUnits()
 	}
 }
 
-// A type of CIV4TraitInfos.xml kept as a string until readPass3() (added by this mod): -1 for an empty string or NONE, and
+// A type of CIV4TraitInfos.xml kept as a string until readPass3() (added by Trait Workshop): -1 for an empty string or NONE, and
 // for an unknown type (with a message box naming szTag)
 static int resolveTraitTypeString(const CvString& szType, const char* szTag)
 {
@@ -5252,7 +5139,7 @@ static int resolveTraitTypeString(const CvString& szType, const char* szTag)
 	return iType;
 }
 
-// FoundingVassal (added by this mod): the civilization, the leader and the difficulty. The leaders and the civilizations are
+// FoundingVassal (added by Trait Workshop): the civilization, the leader and the difficulty. The leaders and the civilizations are
 // loaded after readPass3(), so CvXMLLoadUtility::LoadPreMenuGlobals calls this after the civilizations. NONE or no tag: -1
 void CvTraitInfo::readFoundingVassalTypes()
 {
@@ -5271,7 +5158,7 @@ void CvTraitInfo::readFoundingVassalTypes()
 		}
 	}
 
-	// FoundingOverlord (added by this mod): the same types
+	// FoundingOverlord (added by Trait Workshop): the same types
 	m_iFoundingOverlordCivilization = resolveTraitTypeString(m_szFoundingOverlordCivilization, "FoundingOverlord/CivilizationType");
 	m_iFoundingOverlordLeader = resolveTraitTypeString(m_szFoundingOverlordLeader, "FoundingOverlord/LeaderType");
 	m_iFoundingOverlordHandicap = resolveTraitTypeString(m_szFoundingOverlordHandicap, "FoundingOverlord/HandicapType");
@@ -5293,7 +5180,7 @@ bool CvTraitInfo::readPass3()
 	int iRoute;
 	int i;
 
-	// StartBias/BonusBiases (added by this mod)
+	// StartBias/BonusBiases (added by Trait Workshop)
 	SAFE_DELETE_ARRAY(m_piStartBiasBonuses);
 	if (!m_aszStartBiasBonusTypes.empty())
 	{
@@ -5314,7 +5201,7 @@ bool CvTraitInfo::readPass3()
 	m_aszStartBiasBonusTypes.clear();
 	m_aiStartBiasBonusValues.clear();
 
-	// UniqueBuildings: the building must be of the class, as in the civilizations (added by this mod)
+	// UniqueBuildings: the building must be of the class, as in the civilizations (added by Trait Workshop)
 	m_aiUniqueBuildingClasses.clear();
 	m_aiUniqueBuildings.clear();
 	for (i = 0; i < (int)m_aszUniqueBuildingTypes.size(); i++)
@@ -5354,7 +5241,7 @@ bool CvTraitInfo::readPass3()
 		}
 	}
 
-	// TerritoryRoutes (added by this mod)
+	// TerritoryRoutes (added by Trait Workshop)
 	if (!m_aiTerritoryRouteTerrains.empty())
 	{
 		m_aiTerritoryRoute.assign(GC.getNumTerrainInfos(), NO_ROUTE);
@@ -5419,8 +5306,8 @@ bool CvTraitInfo::readPass3()
 		kCondition.iEraMin = resolveConditionalType(m_aszConditionalFreeTraitTypes[i * iNumTypes + 2], GC.getNumEraInfos());
 		kCondition.iEraMax = resolveConditionalType(m_aszConditionalFreeTraitTypes[i * iNumTypes + 3], GC.getNumEraInfos());
 		kCondition.iPrereqCivic = resolveConditionalType(m_aszConditionalFreeTraitTypes[i * iNumTypes + 4], GC.getNumCivicInfos());
-		kCondition.iPrereqBonus = resolveConditionalType(m_aszConditionalFreeTraitTypes[i * iNumTypes + 5], GC.getNumBonusInfos());	// added by this mod
-		kCondition.iPrereqBuildingClass = resolveConditionalType(m_aszConditionalFreeTraitTypes[i * iNumTypes + 6], GC.getNumBuildingClassInfos());	// added by this mod
+		kCondition.iPrereqBonus = resolveConditionalType(m_aszConditionalFreeTraitTypes[i * iNumTypes + 5], GC.getNumBonusInfos());	// added by Trait Workshop
+		kCondition.iPrereqBuildingClass = resolveConditionalType(m_aszConditionalFreeTraitTypes[i * iNumTypes + 6], GC.getNumBuildingClassInfos());	// added by Trait Workshop
 		if (kCondition.iTrait != NO_TRAIT)
 		{
 			aConditions.push_back(kCondition);
@@ -5429,21 +5316,6 @@ bool CvTraitInfo::readPass3()
 	m_aConditionalFreeTraits = aConditions;
 	m_aszConditionalFreeTraitTypes.clear();
 
-	// ForbiddenCivics, the tag of v1.0: the same as DisableTraits of these civics with this trait
-	bool* pabForbiddenCivic = NULL;
-	resolveTypeList("ForbiddenCivics", m_aszForbiddenCivicTypes, GC.getNumCivicInfos(), &pabForbiddenCivic);
-	if (pabForbiddenCivic != NULL)
-	{
-		for (i = 0; i < GC.getNumCivicInfos(); i++)
-		{
-			if (pabForbiddenCivic[i])
-			{
-				GC.getCivicInfo((CivicTypes)i).addDisableTrait(GC.getInfoTypeForString(getType()));
-			}
-		}
-	}
-	SAFE_DELETE_ARRAY(pabForbiddenCivic);
-	m_aszForbiddenCivicTypes.clear();
 	resolveTypeList("NoTechCivics", m_aszNoTechCivicTypes, GC.getNumCivicInfos(), &m_pabNoTechCivic);
 	m_aszNoTechCivicTypes.clear();
 	resolveTypeList("NoAnarchyCivics", m_aszNoAnarchyCivicTypes, GC.getNumCivicInfos(), &m_pabNoAnarchyCivic);
@@ -5457,7 +5329,7 @@ bool CvTraitInfo::readPass3()
 	resolveTypeValueList("BuildingHappinessChanges", m_aszBuildingHappinessChangeTypes, m_aiBuildingHappinessChangeValues, GC.getNumBuildingClassInfos(), m_aiBuildingHappinessChange);
 	resolveTypeValueList("BuildingHealthChanges", m_aszBuildingHealthChangeTypes, m_aiBuildingHealthChangeValues, GC.getNumBuildingClassInfos(), m_aiBuildingHealthChange);
 	resolveTypeValueList("NationalWonderMaxChanges", m_aszNationalWonderMaxChangeTypes, m_aiNationalWonderMaxChangeValues, GC.getNumBuildingClassInfos(), m_aiNationalWonderMaxChange);
-	// CityEffects/BuildingProductionModifiers (added by this mod)
+	// CityEffects/BuildingProductionModifiers (added by Trait Workshop)
 	for (i = 0; i < (int)m_aCityEffects.size(); i++)
 	{
 		CityEffect& kEffect = m_aCityEffects[i];
@@ -5490,7 +5362,7 @@ bool CvTraitInfo::readPass3()
 		m_aiBonusProductionModifierWonders.clear();
 	}
 
-	// Hurrys (added by this mod): items without a valid hurry are removed
+	// Hurrys (added by Trait Workshop): items without a valid hurry are removed
 	{
 		std::vector<TraitHurry> aHurrys;
 		for (i = 0; i < (int)m_aHurrys.size() && i < (int)m_aszHurryTypes.size(); i++)
@@ -5512,7 +5384,7 @@ bool CvTraitInfo::readPass3()
 	resolveYieldChanges("ImprovedBonusYieldChanges", m_aszImprovedBonusYieldChangeTypes, m_aaiImprovedBonusYieldChangeValues, GC.getNumBonusInfos(), m_aaiImprovedBonusYieldChange);
 	m_aszImprovedBonusYieldChangeTypes.clear();
 	m_aaiImprovedBonusYieldChangeValues.clear();
-	// Water/LongAqueduct (added by this mod)
+	// Water/LongAqueduct (added by Trait Workshop)
 	if (m_iLongAqueductRange > 0)
 	{
 		m_iLongAqueductBuildingClass = GC.getInfoTypeForString(m_szLongAqueductBuildingClass.GetCString(), true);
@@ -5532,7 +5404,7 @@ bool CvTraitInfo::readPass3()
 	resolveTypeList("NoObsolescence/Bonuses", m_aszNoObsoleteBonusTypes, GC.getNumBonusInfos(), &m_pabNoObsoleteBonus);
 	m_aszNoObsoleteBonusTypes.clear();
 
-	// CityPlotBuildingProductionModifiers (added by this mod): the building classes and special buildings
+	// CityPlotBuildingProductionModifiers (added by Trait Workshop): the building classes and special buildings
 	m_aiCityPlotProdBuildingClass.clear();
 	m_aiCityPlotProdSpecialBuilding.clear();
 	for (i = 0; i < (int)m_aszCityPlotProdBuildingClass.size(); i++)
@@ -5564,12 +5436,12 @@ bool CvTraitInfo::readPass3()
 	m_aszCityPlotProdBuildingClass.clear();
 	m_aszCityPlotProdSpecialBuilding.clear();
 
-	// SpecialBuildingNotRequireds (added by this mod): bNotRequired 0 items are dropped by readTypeStringValueList
+	// SpecialBuildingNotRequireds (added by Trait Workshop): bNotRequired 0 items are dropped by readTypeStringValueList
 	resolveTypeList("SpecialBuildingNotRequireds", m_aszSpecialBuildingNotRequiredTypes, GC.getNumSpecialBuildingInfos(), &m_pabSpecialBuildingNotRequired);
 	m_aszSpecialBuildingNotRequiredTypes.clear();
 	m_aiSpecialBuildingNotRequiredValues.clear();
 
-	// SpecialBuildingProductionModifiers (added by this mod)
+	// SpecialBuildingProductionModifiers (added by Trait Workshop)
 	m_aiSpecialBuildingProductionModifier.clear();
 	for (i = 0; i < (int)m_aszSpecialBuildingProductionTypes.size(); i++)
 	{
@@ -5589,7 +5461,7 @@ bool CvTraitInfo::readPass3()
 	m_aszSpecialBuildingProductionTypes.clear();
 	m_aiSpecialBuildingProductionValues.clear();
 
-	// CivicOptionExtraSlots (added by this mod)
+	// CivicOptionExtraSlots (added by Trait Workshop)
 	m_aiCivicOptionExtraSlots.clear();
 	for (i = 0; i < (int)m_aszCivicOptionExtraSlotTypes.size(); i++)
 	{

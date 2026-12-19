@@ -908,12 +908,12 @@ int CvTeamAI::AI_chooseElection(const VoteSelectionData& kVoteSelectionData) con
 		{
 			int iValue = (1 + GC.getGameINLINE().getSorenRandNum(10000, "AI Choose Vote"));
 
-			// Excommunication (added by this mod): a team that can excommunicate someone does it first
+			// Excommunication (added by Trait Workshop): a team that can excommunicate someone does it first
 			if (kVoteInfo.isExcommunicate())
 			{
 				iValue += 10000;
 			}
-			// Crusade (added by this mod): next, a crusade its team votes for
+			// Crusade (added by Trait Workshop): next, a crusade its team votes for
 			else if (kVoteInfo.isCrusade())
 			{
 				iValue += 5000;
@@ -931,54 +931,7 @@ int CvTeamAI::AI_chooseElection(const VoteSelectionData& kVoteSelectionData) con
 }
 
 
-// bRevealWarPlans of the traits (added by this mod): tells the human players whose traits reveal it that this AI team
-// has a new war plan against eTarget: "Mongolia: War plan Aztec: Tenochtitlan" (same text as the tooltip,
-// CvGameTextMgr::getRevealedWarPlanText). The city is chosen for the team leader
-void CvTeamAI::AI_announceWarPlan(TeamTypes eTarget)
-{
-	PlayerTypes eLeader;
-	CvCity* pCity;
-	CvWString szBuffer;
-	TeamTypes eLoopTeam;
-	int iI;
-
-	if (!GC.getGameINLINE().isFinalInitialized() || isHuman() || isBarbarian() || eTarget >= MAX_CIV_TEAMS)
-	{
-		return;
-	}
-
-	eLeader = getLeaderID();
-	if (eLeader == NO_PLAYER)
-	{
-		return;
-	}
-
-	pCity = NULL;
-	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
-	{
-		CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
-		eLoopTeam = kLoopPlayer.getTeam();
-		if (kLoopPlayer.isAlive() && kLoopPlayer.isHuman() && eLoopTeam != getID() && GET_TEAM(eLoopTeam).isHasMet(getID()) && kLoopPlayer.isRevealWarPlans())
-		{
-			if (pCity == NULL)
-			{
-				pCity = GAMETEXT.getRevealedWarPlanCity(eLeader, eTarget);
-			}
-
-			szBuffer = gDLL->getText("TXT_KEY_REVEALED_ANNOUNCE", GET_PLAYER(eLeader).getCivilizationShortDescription(), GAMETEXT.getRevealedWarPlanText(eTarget, pCity, eLoopTeam).GetCString());
-			if (pCity != NULL && pCity->isRevealed(eLoopTeam, false))
-			{
-				gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
-			}
-			else
-			{
-				gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
-			}
-		}
-	}
-}
-
-// bIgnoreCloseness (added by this mod): skips AI_teamCloseness, which refreshes the closeness caches of the cities
+// bIgnoreCloseness (added by Trait Workshop): skips AI_teamCloseness, which refreshes the closeness caches of the cities
 // (CvCityAI::AI_playerCloseness). Used by the display code (CvGameTextMgr::getRevealedPlansString) so that it does not
 // change any state
 int CvTeamAI::AI_startWarVal(TeamTypes eTeam, bool bIgnoreCloseness) const
@@ -2739,7 +2692,7 @@ void CvTeamAI::AI_setWarPlan(TeamTypes eIndex, WarPlanTypes eNewValue, bool bWar
 	{
 		if (bWar || !isAtWar(eIndex))
 		{
-			// bRevealWarPlans (added by this mod): a new war plan, not a change of its type
+			// bRevealWarPlans (added by Trait Workshop): a new war plan, not a change of its type
 			bool bNewPlan = (AI_getWarPlan(eIndex) == NO_WARPLAN);
 
 			m_aeWarPlan[eIndex] = eNewValue;
@@ -3241,50 +3194,6 @@ void CvTeamAI::AI_doCounter()
 }
 
 
-// FoundingOverlord of the traits (added by this mod): an AI vassal that may declare the war of independence on its master
-// (CvTeam::canDeclareIndependenceWar) prepares a total war once its power reaches the power of the master (both without
-// vassals) and declares it after the preparation time of a total war in AI_doWar. It drops the plan when its power falls
-// below 3/4 of the master's. AI_doWar does nothing else for a vassal
-void CvTeamAI::AI_doIndependenceWar()
-{
-	int iI;
-
-	for (iI = 0; iI < MAX_CIV_TEAMS; iI++)
-	{
-		TeamTypes eMaster = (TeamTypes)iI;
-
-		if (!GET_TEAM(eMaster).isAlive() || !canDeclareIndependenceWar(eMaster))
-		{
-			continue;
-		}
-
-		int iOurPower = getPower(false);
-		int iMasterPower = GET_TEAM(eMaster).getPower(false);
-
-		if (AI_getWarPlan(eMaster) == NO_WARPLAN)
-		{
-			if (iOurPower >= iMasterPower)
-			{
-				AI_setWarPlan(eMaster, WARPLAN_PREPARING_TOTAL);
-			}
-		}
-		else if (AI_getWarPlan(eMaster) == WARPLAN_PREPARING_TOTAL)
-		{
-			int iPrepareTurns = (10 * (50 + GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getTrainPercent())) / 150;
-
-			if (4 * iOurPower < 3 * iMasterPower)
-			{
-				AI_setWarPlan(eMaster, NO_WARPLAN);
-			}
-			else if (AI_getWarPlanStateCounter(eMaster) > iPrepareTurns)
-			{
-				declareWar(eMaster, true, WARPLAN_TOTAL);
-			}
-		}
-	}
-}
-
-
 void CvTeamAI::AI_doWar()
 {
 	PROFILE_FUNC();
@@ -3309,7 +3218,7 @@ void CvTeamAI::AI_doWar()
 
 	if (isAVassal())
 	{
-		AI_doIndependenceWar();	// added by this mod
+		AI_doIndependenceWar();	// added by Trait Workshop
 		return;
 	}
 

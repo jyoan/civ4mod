@@ -113,6 +113,21 @@ int CyUnit::getDelayedSpell()
 	return m_pUnit ? m_pUnit->getDelayedSpell() : -1;
 }
 
+// The unit becomes a unit of eNewOwner on the same plot, with its experience, promotions and damage, as the barbarians that join
+// with Barbarian/bUnitsJoin (added by Trait Workshop). Not a unit on a transport or with cargo, nor a unit that is dying. Returns
+// the new unit (isNone when nothing happened); this one is gone
+CyUnit* CyUnit::joinPlayer(int /*PlayerTypes*/ eNewOwner)
+{
+	CvUnit* pNewUnit = NULL;
+
+	if (m_pUnit && eNewOwner >= 0 && eNewOwner < MAX_PLAYERS && eNewOwner != m_pUnit->getOwnerINLINE() && GET_PLAYER((PlayerTypes)eNewOwner).isAlive() &&
+		!m_pUnit->isDelayedDeath() && !m_pUnit->isCargo() && !m_pUnit->hasCargo())
+	{
+		pNewUnit = m_pUnit->joinPlayer((PlayerTypes)eNewOwner);
+	}
+	return new CyUnit(pNewUnit);
+}
+
 CyPlot* CyUnit::getPathEndTurnPlot()
 {
 	return m_pUnit ? new CyPlot(m_pUnit->getPathEndTurnPlot()) : false;
@@ -704,7 +719,7 @@ int CyUnit::getGoldenAgeCombatModifier()
 	return m_pUnit ? m_pUnit->getGoldenAgeCombatModifier() : 0;
 }
 
-// Encirclement of the promotions (added by this mod): pCenter is the plot of the defender, pFront the plot of the attacker
+// Encirclement of the promotions (added by Trait Workshop): pCenter is the plot of the defender, pFront the plot of the attacker
 int CyUnit::getEncirclementPercent(CyPlot* pCenter, CyPlot* pFront)
 {
 	return (m_pUnit && pCenter && pFront) ? m_pUnit->getEncirclementPercent(pCenter->getPlot(), pFront->getPlot()) : 0;
@@ -775,7 +790,7 @@ int CyUnit::currHitPoints()
 	return m_pUnit ? m_pUnit->currHitPoints() : -1;
 }
 
-// bNoDamagePenalty of the promotions (added by this mod)
+// bNoDamagePenalty of the promotions (added by Trait Workshop)
 bool CyUnit::isNoDamagePenalty()
 {
 	return m_pUnit ? m_pUnit->isNoDamagePenalty() : false;

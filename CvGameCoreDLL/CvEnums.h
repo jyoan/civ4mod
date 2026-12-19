@@ -540,8 +540,8 @@ enum WidgetTypes					// Exposed to Python
 	WIDGET_GLOBELAYER,
 	WIDGET_GLOBELAYER_OPTION,
 	WIDGET_GLOBELAYER_TOGGLE,
-	WIDGET_PEDIA_JUMP_TO_TRAIT,		// added by this mod (appended so existing values do not change)
-	WIDGET_PEDIA_JUMP_TO_SPELL,		// added by this mod (appended so existing values do not change)
+	WIDGET_PEDIA_JUMP_TO_TRAIT,		// added by Trait Workshop (appended so existing values do not change)
+	WIDGET_PEDIA_JUMP_TO_SPELL,		// added by Trait Workshop (appended so existing values do not change)
 
 #ifdef _USRDLL
 	NUM_WIDGET_TYPES
@@ -730,10 +730,10 @@ enum GameOptionTypes				// Exposed to Python
 	GAMEOPTION_NO_GOODY_HUTS,
 	GAMEOPTION_NO_EVENTS,
 	GAMEOPTION_NO_ESPIONAGE,
-	GAMEOPTION_MULTIPLE_PRODUCTION,	// added by this mod
-	GAMEOPTION_ALWAYS_WAR_AI,		// added by this mod
-	GAMEOPTION_NO_CIV_TRAITS,		// added by this mod
-	GAMEOPTION_NO_LEADER_TRAITS,	// added by this mod
+	GAMEOPTION_MULTIPLE_PRODUCTION,	// added by Trait Workshop
+	GAMEOPTION_ALWAYS_WAR_AI,		// added by Trait Workshop
+	GAMEOPTION_NO_CIV_TRAITS,		// added by Trait Workshop
+	GAMEOPTION_NO_LEADER_TRAITS,	// added by Trait Workshop
 
 #ifdef _USRDLL
 	NUM_GAMEOPTION_TYPES
@@ -1478,8 +1478,8 @@ enum CommandTypes					// Exposed to Python
 	COMMAND_UNLOAD,
 	COMMAND_UNLOAD_ALL,
 	COMMAND_HOTKEY,
-	COMMAND_CAST,		// added by this mod (spells, same as FFH2)
-	COMMAND_LEND_LEASE,	// added by this mod (LendLease of the traits)
+	COMMAND_CAST,		// added by Trait Workshop (spells, same as FFH2)
+	COMMAND_LEND_LEASE,	// added by Trait Workshop (LendLease of the traits)
 
 #ifdef _USRDLL
 	NUM_COMMAND_TYPES
@@ -1564,7 +1564,7 @@ enum PromotionTypes				// Exposed to Python
 	NO_PROMOTION = -1,
 };
 
-// Added by this mod (spells, same as FFH2)
+// Added by Trait Workshop (spells, same as FFH2)
 enum SpellTypes					// Exposed to Python
 {
 	NO_SPELL = -1,
@@ -2033,7 +2033,7 @@ enum FeatTypes						// Exposed to Python
 	FEAT_POPULATION_2_BILLION,
 	FEAT_CORPORATION_ENABLED,
 	FEAT_PAD,
-	FEAT_GLOBAL_SPELL,			// added by this mod (cast a world spell, same as FFH2)
+	FEAT_GLOBAL_SPELL,			// added by Trait Workshop (cast a world spell, same as FFH2)
 
 	NUM_FEAT_TYPES
 };
@@ -2479,8 +2479,8 @@ enum CivilopediaPageTypes		// Exposed to Python
 	CIVILOPEDIA_PAGE_CONCEPT,
 	CIVILOPEDIA_PAGE_CONCEPT_NEW,
 	CIVILOPEDIA_PAGE_HINTS,
-	CIVILOPEDIA_PAGE_TRAIT,		// added by this mod (appended so existing values do not change)
-	CIVILOPEDIA_PAGE_SPELL,		// added by this mod (appended so existing values do not change)
+	CIVILOPEDIA_PAGE_TRAIT,		// added by Trait Workshop (appended so existing values do not change)
+	CIVILOPEDIA_PAGE_SPELL,		// added by Trait Workshop (appended so existing values do not change)
 
 	NUM_CIVILOPEDIA_PAGE_TYPES
 };
@@ -2501,7 +2501,7 @@ enum ActionSubTypes					// Exposed to Python
 	ACTIONSUBTYPE_CONTROL,
 	ACTIONSUBTYPE_AUTOMATE,
 	ACTIONSUBTYPE_MISSION,
-	ACTIONSUBTYPE_SPELL,		// added by this mod (spells, same as FFH2)
+	ACTIONSUBTYPE_SPELL,		// added by Trait Workshop (spells, same as FFH2)
 
 #ifdef _USRDLL
 	NUM_ACTIONSUBTYPES
@@ -2718,7 +2718,7 @@ enum GlobeLayerTypes
 	GLOBE_LAYER_RESOURCE,
 	GLOBE_LAYER_RELIGION,
 	GLOBE_LAYER_CULTURE,
-	GLOBE_LAYER_REGION,		// added by this mod
+	GLOBE_LAYER_REGION,		// added by Trait Workshop
 
 #ifdef _USRDLL
 	NUM_GLOBE_LAYER_TYPES
@@ -2750,7 +2750,7 @@ enum GlobeLayerResourceOptionTypes
 #endif
 };
 
-// Options of the globe layer of the regions (added by this mod)
+// Options of the globe layer of the regions (added by Trait Workshop)
 enum GlobeLayerRegionOptionTypes
 {
 	SHOW_REGIONS,
@@ -2787,7 +2787,7 @@ enum CivilopediaWidgetShowTypes
 	CIVILOPEDIA_WIDGET_SHOW_WATER,
 };
 
-// Why an improvement cannot be built because of its limits (added by this mod): iUniqueRange, iMaxPerCity, iMaxPerPlayer
+// Why an improvement cannot be built because of its limits (added by Trait Workshop): iUniqueRange, iMaxPerCity, iMaxPerPlayer
 enum ImprovementLimitTypes
 {
 	NO_IMPROVEMENT_LIMIT,
@@ -2796,7 +2796,7 @@ enum ImprovementLimitTypes
 	IMPROVEMENT_LIMIT_PLAYER,
 };
 
-// Python hooks of traits (added by this mod): Python expressions of CIV4TraitInfos.xml, evaluated in CvTraitInterface.py.
+// Python hooks of traits (added by Trait Workshop): Python expressions of CIV4TraitInfos.xml, evaluated in CvTraitInterface.py.
 // One entry per hook: the end of the TRAIT_PYHOOK_ name and the tag in the XML. To add a hook: add a line here (at the
 // end), the names of its arguments in CvTraitInterface.py, the element in CIV4CivilizationsSchema.xml, and call
 // CvPlayer::doTraitPythonHook where it happens.
@@ -2861,7 +2861,7 @@ enum TraitPythonHookTypes
 	NUM_TRAIT_PYHOOK_TYPES
 };
 
-// The abilities of the techs that a trait can give (TraitInfo/Abilities; added by this mod): the team gets them as it gets
+// The abilities of the techs that a trait can give (TraitInfo/Abilities; added by Trait Workshop): the team gets them as it gets
 // them from a tech (CvPlayer::processTraitAbilities). One entry per ability: the end of the TRAIT_ABILITY_ name, the XML tag
 // and the text key of the line of the help (NULL: written in code). To add one: add a line here (at the end), the element
 // in CIV4CivilizationsSchema.xml, the call in CvPlayer::processTraitAbilities, and the docs.
@@ -2889,7 +2889,7 @@ enum TraitAbilityTypes
 	NUM_TRAIT_ABILITY_TYPES
 };
 
-// The rules of the civics that a trait can give (TraitInfo/CivicRules; added by this mod): the player gets them as it gets
+// The rules of the civics that a trait can give (TraitInfo/CivicRules; added by Trait Workshop): the player gets them as it gets
 // them from a civic (CvPlayer::processTraitCivicRules). One entry per rule: the end of the TRAIT_CIVIC_RULE_ name, the XML
 // tag and the text key of the line of the help. To add one: add a line here (at the end), the element in
 // CIV4CivilizationsSchema.xml, the call in CvPlayer::processTraitCivicRules, and the docs.
@@ -2909,7 +2909,7 @@ enum TraitCivicRuleTypes
 	NUM_TRAIT_CIVIC_RULE_TYPES
 };
 
-// Kinds of plots of ExplorationRewards of the traits (added by this mod): see CvPlayer::getExplorePlotType. The names are
+// Kinds of plots of ExplorationRewards of the traits (added by Trait Workshop): see CvPlayer::getExplorePlotType. The names are
 // the values of <ExplorePlotType> in the XML
 enum ExplorePlotTypes
 {

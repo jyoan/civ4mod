@@ -308,7 +308,7 @@ void CvNetDoTask::SetFromBuffer(FDataStreamBase* pStream)
 	pStream->Read(&m_bCtrl);
 }
 
-// Civic slots (changed by this mod): CvPlayer::getNumCivicEntries() civics. A shorter array (slot 0 only) keeps the other
+// Civic slots (changed by Trait Workshop): CvPlayer::getNumCivicEntries() civics. A shorter array (slot 0 only) keeps the other
 // slots of the player
 CvNetUpdateCivics::CvNetUpdateCivics() : CvMessageData(GAMEMESSAGE_UPDATE_CIVICS), m_ePlayer(NO_PLAYER), m_aeCivics(CvPlayer::getNumCivicEntries(), NO_CIVIC)
 {
@@ -349,7 +349,7 @@ void CvNetUpdateCivics::Execute()
 void CvNetUpdateCivics::PutInBuffer(FDataStreamBase* pStream)
 {
 	pStream->Write(m_ePlayer);
-	for (int i = 0; i < CvPlayer::getNumCivicEntries(); i++)	// civic slots (changed by this mod)
+	for (int i = 0; i < CvPlayer::getNumCivicEntries(); i++)	// civic slots (changed by Trait Workshop)
 	{
 		pStream->Write(m_aeCivics[i]);
 	}
@@ -358,7 +358,7 @@ void CvNetUpdateCivics::PutInBuffer(FDataStreamBase* pStream)
 void CvNetUpdateCivics::SetFromBuffer(FDataStreamBase* pStream)
 {
 	pStream->Read((int*)&m_ePlayer);
-	for (int i = 0; i < CvPlayer::getNumCivicEntries(); i++)	// civic slots (changed by this mod)
+	for (int i = 0; i < CvPlayer::getNumCivicEntries(); i++)	// civic slots (changed by Trait Workshop)
 	{
 		pStream->Read((int*)&m_aeCivics[i]);
 	}
@@ -525,7 +525,7 @@ void CvNetModNetMessage::Debug(char* szAddendum)
 
 void CvNetModNetMessage::Execute()
 {
-	// bChooseGoody (added by this mod): player, plot index, unit ID, goody
+	// bChooseGoody (added by Trait Workshop): player, plot index, unit ID, goody
 	if (m_iData1 == MOD_NET_MESSAGE_CHOOSE_GOODY)
 	{
 		if (m_iData2 >= 0 && m_iData2 < MAX_PLAYERS)
@@ -535,7 +535,7 @@ void CvNetModNetMessage::Execute()
 		return;
 	}
 
-	// bUnsettleGreatPeople of the traits (added by this mod): player, city ID, specialist
+	// bUnsettleGreatPeople of the traits (added by Trait Workshop): player, city ID, specialist
 	if (m_iData1 == MOD_NET_MESSAGE_UNSETTLE_GREAT_PERSON)
 	{
 		if (m_iData2 >= 0 && m_iData2 < MAX_PLAYERS)
@@ -549,7 +549,7 @@ void CvNetModNetMessage::Execute()
 		return;
 	}
 
-	// GreatPeopleHurry of the traits (added by this mod): player, city ID
+	// GreatPeopleHurry of the traits (added by Trait Workshop): player, city ID
 	if (m_iData1 == MOD_NET_MESSAGE_HURRY_GREAT_PEOPLE)
 	{
 		if (m_iData2 >= 0 && m_iData2 < MAX_PLAYERS)
@@ -563,7 +563,7 @@ void CvNetModNetMessage::Execute()
 		return;
 	}
 
-	// bIgnoreEvents of the traits (added by this mod): player, ID of the triggered data
+	// bIgnoreEvents of the traits (added by Trait Workshop): player, ID of the triggered data
 	if (m_iData1 == MOD_NET_MESSAGE_IGNORE_EVENT)
 	{
 		if (m_iData2 >= 0 && m_iData2 < MAX_PLAYERS)
@@ -573,7 +573,7 @@ void CvNetModNetMessage::Execute()
 		return;
 	}
 
-	// LendLease of the traits (added by this mod): player, receiver, head unit ID
+	// LendLease of the traits (added by Trait Workshop): player, receiver, head unit ID
 	if (m_iData1 == MOD_NET_MESSAGE_LEND_LEASE)
 	{
 		if (m_iData2 >= 0 && m_iData2 < MAX_CIV_PLAYERS)

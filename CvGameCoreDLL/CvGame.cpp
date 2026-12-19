@@ -275,7 +275,7 @@ void CvGame::setInitialItems()
 	initFreeState();
 	assignStartingPlots();
 	normalizeStartingPlots();
-	// SeaStart of the traits (added by this mod): after the land starting plots are assigned and normalized (the swaps of
+	// SeaStart of the traits (added by Trait Workshop): after the land starting plots are assigned and normalized (the swaps of
 	// normalizeStartingPlotLocations would give a sea start to another player), before the regions (a sea start is in none)
 	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
 	{
@@ -284,19 +284,19 @@ void CvGame::setInitialItems()
 			GET_PLAYER((PlayerTypes)iI).moveStartingPlotToSea();
 		}
 	}
-	// Regions (added by this mod): after the starting plots and the lakes and hills the normalization may add
+	// Regions (added by Trait Workshop): after the starting plots and the lakes and hills the normalization may add
 	GC.getMapINLINE().calculateRegions();
 	initFreeUnits();
 
-	// PyOnGameStart of the traits (added by this mod): after the starting gold and units. ConditionalFreeTraits first.
+	// PyOnGameStart of the traits (added by Trait Workshop): after the starting gold and units. ConditionalFreeTraits first.
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
 	{
 		if (GET_PLAYER((PlayerTypes)iI).isAlive())
 		{
 			GET_PLAYER((PlayerTypes)iI).updateConditionalTraits();
-			GET_PLAYER((PlayerTypes)iI).doRandomBasicTraits();	// RandomBasicTraits of the traits (added by this mod)
-			GET_PLAYER((PlayerTypes)iI).initTraitFreeTechs();	// FreeTechs of the traits (added by this mod)
-			GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).updateBarbarianVision();	// bBarbarianVision of the traits (added by this mod)
+			GET_PLAYER((PlayerTypes)iI).doRandomBasicTraits();	// RandomBasicTraits of the traits (added by Trait Workshop)
+			GET_PLAYER((PlayerTypes)iI).initTraitFreeTechs();	// FreeTechs of the traits (added by Trait Workshop)
+			GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).updateBarbarianVision();	// bBarbarianVision of the traits (added by Trait Workshop)
 			GET_PLAYER((PlayerTypes)iI).doTraitPythonHook(TRAIT_PYHOOK_GAME_START);
 		}
 	}
@@ -643,7 +643,7 @@ void CvGame::initDiplomacy()
 		{
 			for (iJ = 0; iJ < MAX_CIV_TEAMS; iJ++)
 			{
-				// Not the barbarians against a team with bBarbarianAlly (added by this mod, as FFH2; FFH2 also skips the minor
+				// Not the barbarians against a team with bBarbarianAlly (added by Trait Workshop, as FFH2; FFH2 also skips the minor
 				// civilizations here)
 				if (iI != iJ && !(GET_TEAM((TeamTypes)iI).isBarbarian() && GET_TEAM((TeamTypes)iJ).isBarbarianAlly()))
 				{
@@ -1180,7 +1180,7 @@ void CvGame::normalizeRemovePeaks()
 			{
 				iRange = 3;
 
-				// Not for a player whose start bias likes peaks (TERRAIN_PEAK, added by this mod)
+				// Not for a player whose start bias likes peaks (TERRAIN_PEAK, added by Trait Workshop)
 				TerrainTypes ePeakTerrain = getPeakTerrain();
 				bool bKeepPeaks = (ePeakTerrain != NO_TERRAIN && GET_PLAYER((PlayerTypes)iI).getStartBiasTerrain(ePeakTerrain) > 0);
 
@@ -1296,7 +1296,7 @@ void CvGame::normalizeRemoveBadFeatures()
 
 					if (pLoopPlot != NULL)
 					{
-						// Not the features the start bias of the player likes (added by this mod)
+						// Not the features the start bias of the player likes (added by Trait Workshop)
 						if (pLoopPlot->getFeatureType() != NO_FEATURE && GET_PLAYER((PlayerTypes)iI).getStartBiasFeature(pLoopPlot->getFeatureType()) <= 0)
 						{
 							if ((GC.getFeatureInfo(pLoopPlot->getFeatureType()).getYieldChange(YIELD_FOOD) <= 0) &&
@@ -1323,7 +1323,7 @@ void CvGame::normalizeRemoveBadFeatures()
 							int iDistance = plotDistance(pStartingPlot->getX_INLINE(), pStartingPlot->getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());			
 							if (iDistance <= iMaxRange)
 							{
-								if (pLoopPlot->getFeatureType() != NO_FEATURE && GET_PLAYER((PlayerTypes)iI).getStartBiasFeature(pLoopPlot->getFeatureType()) <= 0)	// (added by this mod, as above)
+								if (pLoopPlot->getFeatureType() != NO_FEATURE && GET_PLAYER((PlayerTypes)iI).getStartBiasFeature(pLoopPlot->getFeatureType()) <= 0)	// (added by Trait Workshop, as above)
 								{
 									if ((GC.getFeatureInfo(pLoopPlot->getFeatureType()).getYieldChange(YIELD_FOOD) <= 0) &&
 										(GC.getFeatureInfo(pLoopPlot->getFeatureType()).getYieldChange(YIELD_PRODUCTION) <= 0))
@@ -1389,7 +1389,7 @@ void CvGame::normalizeRemoveBadTerrain()
                             int iDistance = plotDistance(pStartingPlot->getX_INLINE(), pStartingPlot->getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
                             if (iDistance <= iMaxRange)
                             {
-                                // Not the terrains the start bias of the player likes (added by this mod)
+                                // Not the terrains the start bias of the player likes (added by Trait Workshop)
                                 if (!(pLoopPlot->isWater()) && GET_PLAYER((PlayerTypes)iI).getStartBiasTerrain(pLoopPlot->getTerrainType()) <= 0 && ((iDistance <= iCityRange) || (pLoopPlot->isCoastalLand()) || (0 == getSorenRandNum(1 + iDistance - iCityRange, "Map Upgrade Terrain Food"))))
                                 {
                                     iPlotFood = GC.getTerrainInfo(pLoopPlot->getTerrainType()).getYield(YIELD_FOOD);
@@ -2084,7 +2084,7 @@ void CvGame::update()
 
 	if (!gDLL->GetWorldBuilderMode() || isInAdvancedStart())
 	{
-		// AI observe mode (added by this mod)
+		// AI observe mode (added by Trait Workshop)
 		if (isObserveMode())
 		{
 			// It shows the whole map. The debug mode is not saved, so this also restores it after loading a game
@@ -2801,34 +2801,11 @@ int CvGame::getVoteRequired(VoteTypes eVote, VoteSourceTypes eVoteSource) const
 }
 
 
-// VoteSources/AlwaysSecretaryGeneral of the traits (added by this mod): the team of the first full member with it while the
-// vote source is active, or NO_TEAM
-TeamTypes CvGame::getAlwaysSecretaryGeneral(VoteSourceTypes eVoteSource) const
-{
-	int iI;
-
-	if (!isDiploVote(eVoteSource))
-	{
-		return NO_TEAM;
-	}
-
-	for (iI = 0; iI < MAX_CIV_PLAYERS; ++iI)
-	{
-		const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
-		if (kLoopPlayer.isAlive() && kLoopPlayer.isAlwaysSecretaryGeneral(eVoteSource) && kLoopPlayer.isFullMember(eVoteSource))
-		{
-			return kLoopPlayer.getTeam();
-		}
-	}
-
-	return NO_TEAM;
-}
-
 TeamTypes CvGame::getSecretaryGeneral(VoteSourceTypes eVoteSource) const
 {
 	int iI;
 
-	// VoteSources/AlwaysSecretaryGeneral of the traits (added by this mod): before any election
+	// VoteSources/AlwaysSecretaryGeneral of the traits (added by Trait Workshop): before any election
 	TeamTypes eAlwaysSecretaryGeneral = getAlwaysSecretaryGeneral(eVoteSource);
 	if (eAlwaysSecretaryGeneral != NO_TEAM)
 	{
@@ -3221,23 +3198,6 @@ int CvGame::getImprovementUpgradeTime(ImprovementTypes eImprovement) const
 	return iTime;
 }
 
-// Transform/iTurns of the improvement (added by this mod) scaled by the game speed as the improvement upgrades (cottages),
-// at least 1. 0 when the improvement never transforms
-int CvGame::getImprovementTransformTurns(ImprovementTypes eImprovement) const
-{
-	int iTurns = GC.getImprovementInfo(eImprovement).getTransformTurns();
-
-	if (iTurns <= 0)
-	{
-		return 0;
-	}
-
-	iTurns *= GC.getGameSpeedInfo(getGameSpeedType()).getImprovementPercent();
-	iTurns /= 100;
-
-	return std::max(1, iTurns);
-}
-
 
 bool CvGame::canTrainNukes() const
 {
@@ -3305,386 +3265,6 @@ TeamTypes CvGame::getActiveTeam() const
 	{
 		return (TeamTypes)GET_PLAYER(getActivePlayer()).getTeam();
 	}
-}
-
-
-// A bonus with PrereqOrTraits goes on the map only if a civilization or leader in the game has one of the traits (added by this
-// mod). The map is made before the players are, so this asks the slots; a slot with a random civilization or leader counts
-bool CvGame::isTraitBonusInGame(BonusTypes eBonus) const
-{
-	return isTraitListInGame(GC.getBonusInfo(eBonus).getPrereqOrTraitsVector());
-}
-
-// Whether a player with the civilization and the leader starts with the trait (added by this mod): the traits of the leader
-// and the civilization in the XML, without the civilization traits under GAMEOPTION_NO_CIV_TRAITS and without the leader
-// traits that are not basic traits (bBasicTrait) under GAMEOPTION_NO_LEADER_TRAITS. Also before the game starts (the options
-// of the setup screen)
-bool CvGame::isStartingTrait(CivilizationTypes eCivilization, LeaderHeadTypes eLeader, TraitTypes eTrait) const
-{
-	if (eLeader != NO_LEADER && GC.getLeaderHeadInfo(eLeader).hasTrait(eTrait))
-	{
-		if (!isOption(GAMEOPTION_NO_LEADER_TRAITS) || GC.getTraitInfo(eTrait).isBasicTrait())
-		{
-			return true;
-		}
-	}
-
-	return (eCivilization != NO_CIVILIZATION && !isOption(GAMEOPTION_NO_CIV_TRAITS) && GC.getCivilizationInfo(eCivilization).hasTrait(eTrait));
-}
-
-// True if the list is empty or a civilization or leader in the game has one of the traits (added by this mod): see
-// isTraitBonusInGame. Also for PrereqOrTraits of the improvements with iUniqueChance (CvMapGenerator::addUniqueImprovements)
-bool CvGame::isTraitListInGame(const std::vector<int>& aiTraits) const
-{
-	int iI, iJ;
-
-	if (aiTraits.empty())
-	{
-		return true;
-	}
-
-	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
-	{
-		SlotStatus eStatus = GC.getInitCore().getSlotStatus((PlayerTypes)iI);
-
-		if (eStatus == SS_TAKEN || eStatus == SS_COMPUTER)
-		{
-			CivilizationTypes eCiv = GC.getInitCore().getCiv((PlayerTypes)iI);
-			LeaderHeadTypes eLeader = GC.getInitCore().getLeader((PlayerTypes)iI);
-
-			if (eCiv == NO_CIVILIZATION || eLeader == NO_LEADER)
-			{
-				return true;
-			}
-
-			for (iJ = 0; iJ < (int)aiTraits.size(); iJ++)
-			{
-				// The trait options (added by this mod): only the traits the player starts with
-				if (isStartingTrait(eCiv, eLeader, (TraitTypes)aiTraits[iJ]))
-				{
-					return true;
-				}
-			}
-		}
-	}
-
-	return false;
-}
-
-
-// Whether a civilization or leader in the game starts with a trait that connects the edges of the map (added by this mod):
-// MapWrap/bWrapX (east and west) or, with bNorthSouth, MapWrap/bWrapY (north and south). Used by CvMap::reset, so like
-// isTraitListInGame it asks the slots: the map is made before the players are. Only the traits the players start with count
-// (isStartingTrait); the traits given during the game connect the edges later (CvMap::updateTraitWrap). A slot whose
-// civilization or leader is not chosen yet does not count
-bool CvGame::isMapWrapInGame(bool bNorthSouth) const
-{
-	int iI, iJ;
-
-	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
-	{
-		SlotStatus eStatus = GC.getInitCore().getSlotStatus((PlayerTypes)iI);
-
-		if (eStatus == SS_TAKEN || eStatus == SS_COMPUTER)
-		{
-			CivilizationTypes eCiv = GC.getInitCore().getCiv((PlayerTypes)iI);
-			LeaderHeadTypes eLeader = GC.getInitCore().getLeader((PlayerTypes)iI);
-
-			if (eCiv == NO_CIVILIZATION || eLeader == NO_LEADER)
-			{
-				continue;
-			}
-
-			for (iJ = 0; iJ < GC.getNumTraitInfos(); iJ++)
-			{
-				const CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iJ);
-
-				if (bNorthSouth ? kTrait.isWrapY() : kTrait.isWrapX())
-				{
-					if (isStartingTrait(eCiv, eLeader, (TraitTypes)iJ))
-					{
-						return true;
-					}
-				}
-			}
-		}
-	}
-
-	return false;
-}
-
-
-// Places the bonuses with PrereqOrTraits that are not on the map yet when a player gets one of the traits later: a new
-// player of a split empire or a trait from FreeTraits (added by this mod). Not on the maps of scenarios
-void CvGame::updateTraitBonuses()
-{
-	int iI, iJ;
-
-	if (GC.getInitCore().getWBMapScript())
-	{
-		return;
-	}
-
-	for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
-	{
-		const CvBonusInfo& kBonus = GC.getBonusInfo((BonusTypes)iI);
-
-		// A wandering bonus that turns into another bonus is placed only once: the copies are used up (added by this mod)
-		if (kBonus.getWanderTurns() > 0 && kBonus.getWanderSettleBonus() != NO_BONUS)
-		{
-			continue;
-		}
-
-		if (kBonus.getNumPrereqOrTraits() > 0 && kBonus.getPlacementOrder() >= 0 && GC.getMapINLINE().getNumBonuses((BonusTypes)iI) == 0)
-		{
-			for (iJ = 0; iJ < MAX_CIV_PLAYERS; iJ++)
-			{
-				if (GET_PLAYER((PlayerTypes)iJ).isAlive() && GET_PLAYER((PlayerTypes)iJ).hasPrereqOrTrait(kBonus.getPrereqOrTraitsVector()))
-				{
-					if (kBonus.isOneArea())
-					{
-						CvMapGenerator::GetInstance().addUniqueBonusType((BonusTypes)iI);
-					}
-					else
-					{
-						CvMapGenerator::GetInstance().addNonUniqueBonusType((BonusTypes)iI);
-					}
-					break;
-				}
-			}
-		}
-	}
-}
-
-
-// At the start of a new game, removes the bonuses with PrereqOrTraits that no player has (added by this mod). The map is
-// made before the players, so isTraitBonusInGame places them for a slot with a random civilization or leader, which may
-// become another civilization. Not on the maps of scenarios. A player who gets the trait later gets them again from
-// updateTraitBonuses (but not the wandering bonuses that are used up)
-void CvGame::removeUnusedTraitBonuses()
-{
-	CvPlot* pPlot;
-	BonusTypes eBonus;
-	bool bUsed;
-	int iI, iJ;
-
-	if (GC.getInitCore().getWBMapScript())
-	{
-		return;
-	}
-
-	for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
-	{
-		eBonus = (BonusTypes)iI;
-
-		if (GC.getBonusInfo(eBonus).getNumPrereqOrTraits() == 0 || GC.getMapINLINE().getNumBonuses(eBonus) == 0)
-		{
-			continue;
-		}
-
-		bUsed = false;
-		for (iJ = 0; iJ < MAX_CIV_PLAYERS; iJ++)
-		{
-			if (GET_PLAYER((PlayerTypes)iJ).isAlive() && GET_PLAYER((PlayerTypes)iJ).hasPrereqOrTrait(GC.getBonusInfo(eBonus).getPrereqOrTraitsVector()))
-			{
-				bUsed = true;
-				break;
-			}
-		}
-
-		if (!bUsed)
-		{
-			for (iJ = 0; iJ < GC.getMapINLINE().numPlotsINLINE(); iJ++)
-			{
-				pPlot = GC.getMapINLINE().plotByIndexINLINE(iJ);
-				if (pPlot->getBonusType() == eBonus)
-				{
-					pPlot->setBonusType(NO_BONUS);
-				}
-			}
-		}
-	}
-}
-
-
-// Wandering bonuses (added by this mod). At the end of each turn a bonus with iWanderTurns first checks its stop flags; a
-// stopped bonus turns into WanderSettleBonus (with NONE it only stays while stopped). Otherwise, on turns divisible by
-// iWanderTurns, it moves to a random plot within iWanderRange in the same area where it can be placed (canHaveBonus)
-void CvGame::doWanderingBonuses()
-{
-	std::vector<int> aiPlots;
-	std::vector<CvPlot*> apTargets;
-	CvPlot* pPlot;
-	CvPlot* pLoopPlot;
-	BonusTypes eBonus;
-	int iRange;
-	int iI, iDX, iDY;
-
-	for (iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
-	{
-		eBonus = GC.getMapINLINE().plotByIndexINLINE(iI)->getBonusType();
-
-		if (eBonus != NO_BONUS && GC.getBonusInfo(eBonus).getWanderTurns() > 0)
-		{
-			aiPlots.push_back(iI);
-		}
-	}
-
-	for (iI = 0; iI < (int)aiPlots.size(); iI++)
-	{
-		pPlot = GC.getMapINLINE().plotByIndexINLINE(aiPlots[iI]);
-		eBonus = pPlot->getBonusType();
-
-		if (settleWanderingBonus(pPlot, eBonus))
-		{
-			continue;
-		}
-
-		if (getGameTurn() % GC.getBonusInfo(eBonus).getWanderTurns() != 0)
-		{
-			continue;
-		}
-
-		apTargets.clear();
-		iRange = GC.getBonusInfo(eBonus).getWanderRange();
-
-		for (iDX = -iRange; iDX <= iRange; iDX++)
-		{
-			for (iDY = -iRange; iDY <= iRange; iDY++)
-			{
-				if (iDX == 0 && iDY == 0)
-				{
-					continue;
-				}
-
-				pLoopPlot = plotXY(pPlot->getX_INLINE(), pPlot->getY_INLINE(), iDX, iDY);
-
-				if (pLoopPlot != NULL && pLoopPlot->getArea() == pPlot->getArea() && plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()) <= iRange)
-				{
-					if (pLoopPlot->canHaveBonus(eBonus))
-					{
-						apTargets.push_back(pLoopPlot);
-					}
-				}
-			}
-		}
-
-		if (apTargets.empty())
-		{
-			continue;
-		}
-
-		pLoopPlot = apTargets[getSorenRandNum((int)apTargets.size(), "Wandering bonus")];
-		pPlot->setBonusType(NO_BONUS);
-		pLoopPlot->setBonusType(eBonus);
-
-		settleWanderingBonus(pLoopPlot, eBonus);
-	}
-}
-
-
-// The stop flags of a wandering bonus: in the culture of a player who sees it (the traits and TechReveal), a unit of such a
-// player on the plot, or an improvement that connects the bonus (added by this mod)
-bool CvGame::isWanderingBonusStopped(const CvPlot* pPlot, BonusTypes eBonus) const
-{
-	const CvBonusInfo& kBonus = GC.getBonusInfo(eBonus);
-	CLLNode<IDInfo>* pUnitNode;
-	CvUnit* pLoopUnit;
-
-	if (kBonus.isWanderStopTerritory() && pPlot->isOwned())
-	{
-		if (pPlot->getBonusType(GET_PLAYER(pPlot->getOwnerINLINE()).getTeam()) == eBonus)
-		{
-			return true;
-		}
-	}
-
-	if (kBonus.isWanderStopUnit())
-	{
-		pUnitNode = pPlot->headUnitNode();
-
-		while (pUnitNode != NULL)
-		{
-			pLoopUnit = ::getUnit(pUnitNode->m_data);
-			pUnitNode = pPlot->nextUnitNode(pUnitNode);
-
-			if (pPlot->getBonusType(pLoopUnit->getTeam()) == eBonus)
-			{
-				return true;
-			}
-		}
-	}
-
-	if (kBonus.isWanderStopImprovement() && pPlot->getImprovementType() != NO_IMPROVEMENT)
-	{
-		if (GC.getImprovementInfo(pPlot->getImprovementType()).isImprovementBonusTrade(eBonus))
-		{
-			return true;
-		}
-	}
-
-	return false;
-}
-
-
-// A stopped wandering bonus turns into WanderSettleBonus and the players who saw it get a message. Returns whether it stopped
-bool CvGame::settleWanderingBonus(CvPlot* pPlot, BonusTypes eBonus)
-{
-	BonusTypes eSettleBonus = (BonusTypes)GC.getBonusInfo(eBonus).getWanderSettleBonus();
-	CvWString szBuffer;
-	bool abSaw[MAX_CIV_PLAYERS];
-	int iI;
-
-	if (!isWanderingBonusStopped(pPlot, eBonus))
-	{
-		return false;
-	}
-
-	if (eSettleBonus == NO_BONUS)
-	{
-		return true;
-	}
-
-	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
-	{
-		abSaw[iI] = (GET_PLAYER((PlayerTypes)iI).isAlive() && pPlot->getBonusType(GET_PLAYER((PlayerTypes)iI).getTeam()) == eBonus);
-	}
-
-	pPlot->setBonusType(eSettleBonus);
-
-	szBuffer = gDLL->getText("TXT_KEY_MISC_WANDERING_BONUS_SETTLED", GC.getBonusInfo(eBonus).getTextKeyWide(), GC.getBonusInfo(eSettleBonus).getTextKeyWide());
-	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
-	{
-		if (abSaw[iI])
-		{
-			gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iI, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MINOR_EVENT, GC.getBonusInfo(eBonus).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
-		}
-	}
-
-	return true;
-}
-
-
-// The unit of the class for the active player, as for the active civilization without an active player (added by this mod)
-int CvGame::getActiveCivilizationUnit(int iUnitClass) const
-{
-	if (getActivePlayer() == NO_PLAYER)
-	{
-		return GC.getCivilizationInfo(getActiveCivilizationType()).getCivilizationUnits(iUnitClass);
-	}
-
-	return GET_PLAYER(getActivePlayer()).getCivilizationUnit(iUnitClass);
-}
-
-
-int CvGame::getActiveCivilizationBuilding(int iBuildingClass) const
-{
-	if (getActivePlayer() == NO_PLAYER)
-	{
-		return GC.getCivilizationInfo(getActiveCivilizationType()).getCivilizationBuildings(iBuildingClass);
-	}
-
-	return GET_PLAYER(getActivePlayer()).getCivilizationBuilding(iBuildingClass);
 }
 
 
@@ -4373,87 +3953,6 @@ void CvGame::changeAIAutoPlay(int iChange)
 }
 
 
-// AI observe mode (added by this mod). The active player loses everything but stays alive (CvPlayer::isObserver): the exe
-// takes no mouse input on the map while the active player is dead, as in the AI autoplay of BtS. The turn of the player with
-// nothing left waits for the end turn key by itself. Single player only
-bool CvGame::isObserveMode() const
-{
-	return m_bObserveMode;
-}
-
-// A living player has a trait with the flag (added by this mod): for the trait effects on the whole world
-bool CvGame::hasPlayerTraitFlag(bool (CvTraitInfo::*pGetter)() const) const
-{
-	int iI;
-
-	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
-	{
-		if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).hasTraitFlag(pGetter))
-		{
-			return true;
-		}
-	}
-
-	return false;
-}
-
-
-void CvGame::startObserveMode()
-{
-	if (!isObserveMode() && !isGameMultiPlayer())
-	{
-		CvPlayer& kPlayer = GET_PLAYER(getActivePlayer());
-		CvTeam& kTeam = GET_TEAM(getActiveTeam());
-		int iI;
-
-		m_bObserveMode = true;
-		m_bObserveContinuous = false;
-
-		kPlayer.killAllDeals();
-		kPlayer.killUnits();
-		kPlayer.killCities();
-		kPlayer.clearResearchQueue();
-		kPlayer.setFoundedFirstCity(false);	// no research, so no popup to choose it
-
-		for (iI = 0; iI < MAX_CIV_TEAMS; iI++)
-		{
-			if (iI != getActiveTeam())
-			{
-				if (kTeam.isAtWar((TeamTypes)iI))
-				{
-					kTeam.makePeace((TeamTypes)iI, false);
-				}
-
-				if (kTeam.isVassal((TeamTypes)iI))
-				{
-					kTeam.setVassal((TeamTypes)iI, false, false);
-				}
-
-				if (GET_TEAM((TeamTypes)iI).isVassal(getActiveTeam()))
-				{
-					GET_TEAM((TeamTypes)iI).setVassal(getActiveTeam(), false, false);
-				}
-			}
-		}
-	}
-}
-
-
-bool CvGame::isObserveContinuous() const
-{
-	return m_bObserveContinuous;
-}
-
-
-void CvGame::setObserveContinuous(bool bNewValue)
-{
-	if (isObserveMode())
-	{
-		m_bObserveContinuous = bNewValue;
-	}
-}
-
-
 unsigned int CvGame::getInitialTime()
 {
 	return m_uiInitialTime;
@@ -4498,30 +3997,6 @@ bool CvGame::circumnavigationAvailable() const
 	}
 
 	return isCircumnavigationMap();
-}
-
-// Whether the globe can be circumnavigated at all (added by this mod, split from circumnavigationAvailable): the later
-// teams circumnavigate it too, for PyOnCircumnavigated (CvTeam::testCircumnavigated)
-bool CvGame::isCircumnavigationMap() const
-{
-	if (GC.getDefineINT("CIRCUMNAVIGATE_FREE_MOVES") == 0)
-	{
-		return false;
-	}
-
-	CvMap& kMap = GC.getMapINLINE();
-
-	if (!(kMap.isWrapXINLINE()) && !(kMap.isWrapYINLINE()))
-	{
-		return false;
-	}
-
-	if (kMap.getLandPlots() > ((kMap.numPlotsINLINE() * 2) / 3))
-	{
-		return false;
-	}
-
-	return true;
 }
 
 bool CvGame::isDiploVote(VoteSourceTypes eVoteSource) const
@@ -4601,60 +4076,6 @@ bool CvGame::canDoResolution(VoteSourceTypes eVoteSource, const VoteSelectionSub
 	return true;
 }
 
-// Excommunication (added by this mod): a player of the team of the secretary general of eVoteSource that can excommunicate
-// eTarget (CvPlayer::canExcommunicate), or NO_PLAYER
-PlayerTypes CvGame::getExcommunicationJudge(VoteSourceTypes eVoteSource, PlayerTypes eTarget) const
-{
-	TeamTypes eSecretaryGeneral = getSecretaryGeneral(eVoteSource);
-	int iI;
-
-	if (eSecretaryGeneral == NO_TEAM || eTarget == NO_PLAYER)
-	{
-		return NO_PLAYER;
-	}
-
-	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
-	{
-		const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
-		if (kLoopPlayer.isAlive() && kLoopPlayer.getTeam() == eSecretaryGeneral && kLoopPlayer.canExcommunicate(eTarget))
-		{
-			return (PlayerTypes)iI;
-		}
-	}
-
-	return NO_PLAYER;
-}
-
-// PrereqOrTraits of the votes (added by this mod): a player of the team of the secretary general has one of the traits
-bool CvGame::isVoteTraitValid(VoteTypes eVote, VoteSourceTypes eVoteSource) const
-{
-	const std::vector<int>& aiTraits = GC.getVoteInfo(eVote).getPrereqOrTraitsVector();
-	TeamTypes eSecretaryGeneral;
-	int iI;
-
-	if (aiTraits.empty())
-	{
-		return true;
-	}
-
-	eSecretaryGeneral = getSecretaryGeneral(eVoteSource);
-	if (eSecretaryGeneral == NO_TEAM)
-	{
-		return false;
-	}
-
-	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
-	{
-		const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
-		if (kLoopPlayer.isAlive() && kLoopPlayer.getTeam() == eSecretaryGeneral && kLoopPlayer.hasPrereqOrTrait(aiTraits))
-		{
-			return true;
-		}
-	}
-
-	return false;
-}
-
 bool CvGame::isValidVoteSelection(VoteSourceTypes eVoteSource, const VoteSelectionSubData& kData) const
 {
 	if (NO_PLAYER != kData.ePlayer)
@@ -4688,7 +4109,7 @@ bool CvGame::isValidVoteSelection(VoteSourceTypes eVoteSource, const VoteSelecti
 		return false;
 	}
 
-	// Excommunication (added by this mod): against a full member of another team than the secretary general's, that a player
+	// Excommunication (added by Trait Workshop): against a full member of another team than the secretary general's, that a player
 	// of that team can excommunicate
 	if (GC.getVoteInfo(kData.eVote).isExcommunicate())
 	{
@@ -4700,7 +4121,7 @@ bool CvGame::isValidVoteSelection(VoteSourceTypes eVoteSource, const VoteSelecti
 		return (getExcommunicationJudge(eVoteSource, kData.ePlayer) != NO_PLAYER);
 	}
 
-	// Crusade (added by this mod): against a heathen. Not a full member, not a vassal, its state religion is not the religion
+	// Crusade (added by Trait Workshop): against a heathen. Not a full member, not a vassal, its state religion is not the religion
 	// of the vote source (no state religion: only with Crusade/bNoStateReligion), no crusade against it yet nor recently (Crusade/iCooldownTurns), and a full
 	// member of another team has met it and is at war with it or can declare war on it (not the secretary general with
 	// Crusade/bSecretaryGeneralNoWar)
@@ -5013,7 +4434,7 @@ void CvGame::toggleDebugMode()
 
 void CvGame::updateDebugModeCache()
 {
-	if ((gDLL->getChtLvl() > 0) || (gDLL->GetWorldBuilderMode()) || isObserveMode())	// isObserveMode added by this mod
+	if ((gDLL->getChtLvl() > 0) || (gDLL->GetWorldBuilderMode()) || isObserveMode())	// isObserveMode added by Trait Workshop
 	{
 		m_bDebugModeCache = m_bDebugMode;
 	}
@@ -5084,9 +4505,9 @@ void CvGame::setFinalInitialized(bool bNewValue)
 
 		if (isFinalInitialized())
 		{
-			removeUnusedTraitBonuses();	// added by this mod
+			removeUnusedTraitBonuses();	// added by Trait Workshop
 
-			// MapWrap of the traits (added by this mod): the edges connected by the players of a scenario and the leaders
+			// MapWrap of the traits (added by Trait Workshop): the edges connected by the players of a scenario and the leaders
 			// that were random, whose traits the map was not made with (CvMap::reset)
 			GC.getMapINLINE().updateTraitWrap();
 
@@ -5327,7 +4748,7 @@ void CvGame::setWinner(TeamTypes eNewWinner, VictoryTypes eNewVictory)
 				addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, GET_TEAM(getWinner()).getLeaderID(), szBuffer, -1, -1, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 			}
 
-			m_bObserveContinuous = false;	// the AI observe mode stops at the victory (added by this mod)
+			m_bObserveContinuous = false;	// the AI observe mode stops at the victory (added by Trait Workshop)
 
 			if ((getAIAutoPlay() > 0) || gDLL->GetAutorun())
 			{
@@ -5395,15 +4816,6 @@ GameSpeedTypes CvGame::getGameSpeedType() const
 EraTypes CvGame::getStartEra() const
 {
 	return GC.getInitCore().getEra();
-}
-
-
-// A tech every team starts with because of the start era: the techs of the eras before it, but not those nobody can research
-// (bDisable, e.g. the test techs; BtS gave them too). A disabled tech is still given where it is named: FreeTechs of the
-// difficulty, the civilization or a trait (added by this mod)
-bool CvGame::isStartEraTech(TechTypes eTech) const
-{
-	return (GC.getTechInfo(eTech).getEra() < getStartEra() && !GC.getTechInfo(eTech).isDisable());
 }
 
 
@@ -5857,7 +5269,7 @@ void CvGame::makeCorporationFounded(CorporationTypes eIndex, PlayerTypes ePlayer
 
 		CvEventReporter::getInstance().corporationFounded(eIndex, ePlayer);
 
-		// PyOnCorporationFounded of the traits of the founder (added by this mod), with the headquarters. Not in the world
+		// PyOnCorporationFounded of the traits of the founder (added by Trait Workshop), with the headquarters. Not in the world
 		// builder nor before the game starts, as the other hooks
 		CvCity* pHeadquarters = getHeadquarters(eIndex);
 		if (ePlayer != NO_PLAYER && pHeadquarters != NULL && isFinalInitialized() && !gDLL->GetWorldBuilderMode())
@@ -6303,9 +5715,9 @@ void CvGame::doTurn()
 
 	doDiploVote();
 
-	updateTraitBonuses();	// added by this mod
+	updateTraitBonuses();	// added by Trait Workshop
 
-	doWanderingBonuses();	// added by this mod
+	doWanderingBonuses();	// added by Trait Workshop
 
 	gDLL->getInterfaceIFace()->setEndTurnMessage(false);
 	gDLL->getInterfaceIFace()->setHasMovedUnit(false);
@@ -6469,7 +5881,7 @@ void CvGame::doGlobalWarming()
 		{
 			CvPlot* pPlot = GC.getMapINLINE().syncRandPlot(RANDPLOT_LAND | RANDPLOT_NOT_CITY);
 
-			// bNoGlobalWarmingInBorders of the traits of the owner (added by this mod): nothing happens, and the warming does not
+			// bNoGlobalWarmingInBorders of the traits of the owner (added by Trait Workshop): nothing happens, and the warming does not
 			// go to another plot
 			if (pPlot != NULL && pPlot->isOwned() && GET_PLAYER(pPlot->getOwnerINLINE()).isNoGlobalWarmingInBorders())
 			{
@@ -6770,7 +6182,7 @@ void CvGame::doHeadquarters()
 
 void CvGame::doDiploVote()
 {
-	// Crusade (added by this mod): the turns of the crusades, also against the dead players
+	// Crusade (added by Trait Workshop): the turns of the crusades, also against the dead players
 	for (int iI = 0; iI < MAX_PLAYERS; ++iI)
 	{
 		GET_PLAYER((PlayerTypes)iI).doCrusade();
@@ -6988,7 +6400,7 @@ void CvGame::createBarbarianUnits()
 
 					for (iI = 0; iI < iNeededBarbs; iI++)
 					{
-						pPlot = GC.getMapINLINE().syncRandPlot((RANDPLOT_BARBARIAN_SPAWN | RANDPLOT_ADJACENT_LAND | RANDPLOT_PASSIBLE), pLoopArea->getID(), GC.getDefineINT("MIN_BARBARIAN_STARTING_DISTANCE"));	// RANDPLOT_BARBARIAN_SPAWN added by this mod
+						pPlot = GC.getMapINLINE().syncRandPlot((RANDPLOT_BARBARIAN_SPAWN | RANDPLOT_ADJACENT_LAND | RANDPLOT_PASSIBLE), pLoopArea->getID(), GC.getDefineINT("MIN_BARBARIAN_STARTING_DISTANCE"));	// RANDPLOT_BARBARIAN_SPAWN added by Trait Workshop
 
 						if (pPlot != NULL)
 						{
@@ -7190,37 +6602,11 @@ void CvGame::createAnimals()
 }
 
 
-// GAMEOPTION_ALWAYS_WAR_AI (added by this mod): a team that the option keeps at war with the others like it. Not a team
-// with a human player, the barbarians and the minor civilizations (at war with everyone anyway), or a vassal (it follows
-// its master)
-static bool isAlwaysWarAITeam(TeamTypes eTeam)
-{
-	if (eTeam < 0 || eTeam >= MAX_CIV_TEAMS)
-	{
-		return false;
-	}
-
-	const CvTeam& kTeam = GET_TEAM(eTeam);
-	return (kTeam.isAlive() && !kTeam.isHuman() && !kTeam.isBarbarian() && !kTeam.isMinorCiv() && !kTeam.isAVassal());
-}
-
-// The two teams must be at war and cannot make peace (GAMEOPTION_ALWAYS_WAR_AI, added by this mod). GAMEOPTION_ALWAYS_PEACE
-// wins, as it forbids all wars
-bool CvGame::isAlwaysWarAI(TeamTypes eTeam1, TeamTypes eTeam2) const
-{
-	if (!isOption(GAMEOPTION_ALWAYS_WAR_AI) || isOption(GAMEOPTION_ALWAYS_PEACE) || eTeam1 == eTeam2)
-	{
-		return false;
-	}
-
-	return (isAlwaysWarAITeam(eTeam1) && isAlwaysWarAITeam(eTeam2));
-}
-
 void CvGame::updateWar()
 {
 	int iI, iJ;
 
-	// GAMEOPTION_ALWAYS_WAR_AI (added by this mod). CvTeam::meet declares the war when two AI teams meet; this is for the
+	// GAMEOPTION_ALWAYS_WAR_AI (added by Trait Workshop). CvTeam::meet declares the war when two AI teams meet; this is for the
 	// teams that met while the option did not apply to them (a vassal that became free, a team that lost its human player)
 	for (iI = 0; iI < MAX_CIV_TEAMS; iI++)
 	{
@@ -7311,7 +6697,7 @@ void CvGame::updateMoves()
 
 					if (!(player.hasBusyUnit()))
 					{
-						// AI units cast spells again at the end of the turn, after they have moved (added by this mod, as in FFH2)
+						// AI units cast spells again at the end of the turn, after they have moved (added by Trait Workshop, as in FFH2)
 						GET_PLAYER((PlayerTypes)(aiShuffle[iI])).AI_doSpells();
 
 						player.setAutoMoves(false);
@@ -7510,7 +6896,7 @@ bool CvGame::testVictory(VictoryTypes eVictory, TeamTypes eTeam, bool* pbEndScor
 								break;
 							}
 
-							// SeaStart of the traits (added by this mod): a player still at sea before its first city
+							// SeaStart of the traits (added by Trait Workshop): a player still at sea before its first city
 							for (int iL = 0; iL < MAX_CIV_PLAYERS; iL++)
 							{
 								CvPlayer& kSeaPlayer = GET_PLAYER((PlayerTypes)iL);
@@ -7801,7 +7187,7 @@ void CvGame::testVictory()
 			{
 				if (!bEndScore)
 				{
-					m_bObserveContinuous = false;	// added by this mod
+					m_bObserveContinuous = false;	// added by Trait Workshop
 
 					if ((getAIAutoPlay() > 0) || gDLL->GetAutorun())
 					{
@@ -7834,7 +7220,7 @@ void CvGame::processVote(const VoteTriggeredData& kData, int iChange)
 
 	if (iChange > 0)
 	{
-		// Excommunication (added by this mod)
+		// Excommunication (added by Trait Workshop)
 		if (kVote.isExcommunicate())
 		{
 			FAssert(NO_PLAYER != kData.kVoteOption.ePlayer);
@@ -7842,7 +7228,7 @@ void CvGame::processVote(const VoteTriggeredData& kData, int iChange)
 
 			setVoteOutcome(kData, NO_PLAYER_VOTE);
 		}
-		// Crusade (added by this mod)
+		// Crusade (added by Trait Workshop)
 		else if (kVote.isCrusade())
 		{
 			FAssert(NO_PLAYER != kData.kVoteOption.ePlayer);
@@ -8309,6 +7695,13 @@ void CvGame::read(FDataStreamBase* pStream)
 	uint uiFlag=0;
 	pStream->Read(&uiFlag);	// flags for expansion
 
+	// added by Trait Workshop: the saves of BtS and of Trait Workshop before 3.0 (CvSaveLegacy.cpp)
+	if (uiFlag < SAVE_FLAG_TRAIT_WORKSHOP_BLOCK)
+	{
+		readLegacy(pStream, uiFlag);
+		return;
+	}
+
 	if (uiFlag < 1)
 	{
 		int iEndTurnMessagesSent;
@@ -8525,11 +7918,7 @@ void CvGame::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iNumCultureVictoryCities);
 	pStream->Read(&m_eCultureVictoryCultureLevel);
 
-	// uiFlag < 2: saved before the AI observe mode existed. m_bObserveContinuous is not saved (added by this mod)
-	if (uiFlag > 1)
-	{
-		pStream->Read(&m_bObserveMode);
-	}
+	readTraitWorkshop(pStream);	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
 }
 
 
@@ -8537,7 +7926,7 @@ void CvGame::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag=2;	// 2: m_bObserveMode (added by this mod)
+	uint uiFlag=SAVE_FLAG_TRAIT_WORKSHOP_BLOCK;	// changed by Trait Workshop (BtS: 1)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iElapsedGameTurns);
@@ -8686,7 +8075,8 @@ void CvGame::write(FDataStreamBase* pStream)
 	pStream->Write(GC.getNumBuildingInfos(), m_aiShrineReligion);
 	pStream->Write(m_iNumCultureVictoryCities);
 	pStream->Write(m_eCultureVictoryCultureLevel);
-	pStream->Write(m_bObserveMode);
+
+	writeTraitWorkshop(pStream);	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
 }
 
 void CvGame::writeReplay(FDataStreamBase& stream, PlayerTypes ePlayer)
@@ -8906,28 +8296,6 @@ bool CvGame::isCompetingCorporation(CorporationTypes eCorporation1, CorporationT
 					}
 				}
 			}
-		}
-	}
-
-	return false;
-}
-
-// Added by this mod: the corporation can appear in this game. False for a corporation with PrereqOrTraits that is not founded
-// while no living player has one of the traits (the interface hides it)
-bool CvGame::isCorporationInGame(CorporationTypes eCorporation)
-{
-	int iI;
-
-	if (isCorporationFounded(eCorporation))
-	{
-		return true;
-	}
-
-	for (iI = 0; iI < MAX_PLAYERS; iI++)
-	{
-		if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).isCorporationTraitAllowed(eCorporation))
-		{
-			return true;
 		}
 	}
 
@@ -9272,7 +8640,7 @@ VoteSelectionData* CvGame::addVoteSelection(VoteSourceTypes eVoteSource)
 		{
 			if (GC.getVoteInfo((VoteTypes)iI).isVoteSourceType(eVoteSource))
 			{
-				if (isChooseElection((VoteTypes)iI) && isVoteTraitValid((VoteTypes)iI, eVoteSource))	// PrereqOrTraits (added by this mod)
+				if (isChooseElection((VoteTypes)iI) && isVoteTraitValid((VoteTypes)iI, eVoteSource))	// PrereqOrTraits (added by Trait Workshop)
 				{
 					VoteSelectionSubData kData;
 					kData.eVote = (VoteTypes)iI;
@@ -9280,7 +8648,7 @@ VoteSelectionData* CvGame::addVoteSelection(VoteSourceTypes eVoteSource)
 					kData.ePlayer = NO_PLAYER;
 					kData.eOtherPlayer = NO_PLAYER;
 
-					// Excommunication (added by this mod): one option for each player that can be excommunicated
+					// Excommunication (added by Trait Workshop): one option for each player that can be excommunicated
 					if (GC.getVoteInfo(kData.eVote).isExcommunicate())
 					{
 						for (int iPlayer1 = 0; iPlayer1 < MAX_CIV_PLAYERS; ++iPlayer1)
@@ -9294,7 +8662,7 @@ VoteSelectionData* CvGame::addVoteSelection(VoteSourceTypes eVoteSource)
 							}
 						}
 					}
-					// Crusade (added by this mod): one option for each heathen
+					// Crusade (added by Trait Workshop): one option for each heathen
 					else if (GC.getVoteInfo(kData.eVote).isCrusade())
 					{
 						for (int iPlayer1 = 0; iPlayer1 < MAX_CIV_PLAYERS; ++iPlayer1)
@@ -9602,7 +8970,7 @@ void CvGame::doVoteResults()
 					{
 						if (getPlayerVote((PlayerTypes)iJ, pVoteTriggered->getID()) == PLAYER_VOTE_NEVER)
 						{
-							// Crusade (added by this mod): a defier does not stop it, it only stays out (CvPlayer::startCrusade)
+							// Crusade (added by Trait Workshop): a defier does not stop it, it only stays out (CvPlayer::startCrusade)
 							if (!GC.getVoteInfo(eVote).isCrusade())
 							{
 								bPassed = false;
@@ -9731,7 +9099,7 @@ void CvGame::doVoteSelection()
 			{
 				setVoteTimer(eVoteSource, (GC.getVoteSourceInfo(eVoteSource).getVoteInterval() * GC.getGameSpeedInfo(getGameSpeedType()).getVictoryDelayPercent()) / 100);
 
-				// VoteSources/IntervalPercents of the traits of the players of the secretary general's team (added by this mod)
+				// VoteSources/IntervalPercents of the traits of the players of the secretary general's team (added by Trait Workshop)
 				TeamTypes eIntervalTeam = getSecretaryGeneral(eVoteSource);
 				if (eIntervalTeam != NO_TEAM)
 				{
@@ -9781,7 +9149,7 @@ void CvGame::doVoteSelection()
 				}
 
 				bool bSecretaryGeneralVote = false;
-				// no election while a player is always the secretary general (VoteSources/AlwaysSecretaryGeneral, added by this mod)
+				// no election while a player is always the secretary general (VoteSources/AlwaysSecretaryGeneral, added by Trait Workshop)
 				if (canHaveSecretaryGeneral(eVoteSource) && getAlwaysSecretaryGeneral(eVoteSource) == NO_TEAM)
 				{
 					if (getSecretaryGeneralTimer(eVoteSource) > 0)

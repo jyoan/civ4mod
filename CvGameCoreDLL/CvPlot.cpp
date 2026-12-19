@@ -160,10 +160,7 @@ void CvPlot::reset(int iX, int iY, bool bConstructorCall)
 	m_iOwnershipDuration = 0;
 	m_iImprovementDuration = 0;
 	m_iUpgradeProgress = 0;
-	m_iTransformProgress = 0;	// added by this mod
-	m_iAqueductCount = 0;	// added by this mod
-	m_iFreshWaterAqueductCount = 0;	// added by this mod
-	m_iLabyrinthWalls = 0;	// added by this mod
+	resetTraitWorkshop();	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
 	m_iForceUnownedTimer = 0;
 	m_iCityRadiusCount = 0;
 	m_iRiverID = -1;
@@ -383,10 +380,10 @@ void CvPlot::doTurn()
 
 	doCulture();
 
-	// iCulture and iCultureRange of the improvement (added by this mod)
+	// iCulture and iCultureRange of the improvement (added by Trait Workshop)
 	doImprovementCulture();
 
-	// bImprovementUpgradeUnworked of the traits (added by this mod): the improvements in the borders of the player also upgrade
+	// bImprovementUpgradeUnworked of the traits (added by Trait Workshop): the improvements in the borders of the player also upgrade
 	// when no citizen works the plot. The worked plots upgrade in CvCity::doTurn (not in disorder) as in BtS
 	if (isOwned() && !isBeingWorked() && getImprovementType() != NO_IMPROVEMENT)
 	{
@@ -443,7 +440,7 @@ void CvPlot::doImprovement()
 			FAssertMsg((0 < GC.getNumBonusInfos()), "GC.getNumBonusInfos() is not greater than zero but an array is being allocated in CvPlot::doImprovement");
 			for (iI = 0; iI < GC.getNumBonusInfos(); ++iI)
 			{
-				// RevealBonuses of the traits (added by this mod): the improvement can discover the bonus without the tech
+				// RevealBonuses of the traits (added by Trait Workshop): the improvement can discover the bonus without the tech
 				if (GET_TEAM(getTeam()).isHasTech((TechTypes)(GC.getBonusInfo((BonusTypes) iI).getTechReveal())) || GET_TEAM(getTeam()).isTraitRevealedBonus((BonusTypes)iI))
 				{
 /************************************************************************************************/
@@ -464,7 +461,7 @@ void CvPlot::doImprovement()
 						iOdds *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getVictoryDelayPercent();
 						iOdds /= 100;
 
-						// iDiscoverRandModifier of the bonuses of the owner (added by this mod, FFH2): +100 halves the odds
+						// iDiscoverRandModifier of the bonuses of the owner (added by Trait Workshop, FFH2): +100 halves the odds
 						int iDiscoverModifier = GET_PLAYER(getOwnerINLINE()).getBonusDiscoverRandModifier();
 						if (iDiscoverModifier != 0)
 						{
@@ -504,7 +501,7 @@ void CvPlot::doImprovementUpgrade()
 		ImprovementTypes eImprovementUpdrade = (ImprovementTypes)GC.getImprovementInfo(getImprovementType()).getImprovementUpgrade();
 		if (eImprovementUpdrade != NO_IMPROVEMENT)
 		{
-			// bImprovementUpgradeUnworked of the traits (added by this mod): also the unworked plots in the borders (CvPlot::doTurn)
+			// bImprovementUpgradeUnworked of the traits (added by Trait Workshop): also the unworked plots in the borders (CvPlot::doTurn)
 			if (isBeingWorked() || GC.getImprovementInfo(eImprovementUpdrade).isOutsideBorders()
 				|| (isOwned() && GET_PLAYER(getOwnerINLINE()).isImprovementUpgradeUnworked()))
 			{
@@ -515,204 +512,6 @@ void CvPlot::doImprovementUpgrade()
 					setImprovementType(eImprovementUpdrade);
 				}
 			}
-		}
-	}
-}
-
-// Transform of the improvements (added by this mod): the turns the citizens worked the plot since the improvement was built
-int CvPlot::getTransformProgress() const
-{
-	return m_iTransformProgress;
-}
-
-// Transform of the improvements (added by this mod): turns of work left before the improvement transforms, -1 when it never does
-int CvPlot::getTransformTurnsLeft() const
-{
-	int iTurns;
-
-	if (getImprovementType() == NO_IMPROVEMENT)
-	{
-		return -1;
-	}
-
-	iTurns = GC.getGameINLINE().getImprovementTransformTurns(getImprovementType());
-	if (iTurns <= 0)
-	{
-		return -1;
-	}
-
-	return std::max(0, iTurns - getTransformProgress());
-}
-
-// Transform of the improvements (added by this mod): pCity worked the plot this turn (CvCity::doTurn, not in disorder, as the
-// improvement upgrades). The improvement transforms after Transform/iTurns such turns (game speed scaled)
-void CvPlot::doImprovementTransform(CvCity* pCity)
-{
-	int iTurns;
-
-	if (getImprovementType() == NO_IMPROVEMENT)
-	{
-		return;
-	}
-
-	iTurns = GC.getGameINLINE().getImprovementTransformTurns(getImprovementType());
-	if (iTurns <= 0)
-	{
-		return;
-	}
-
-	m_iTransformProgress++;
-	if (m_iTransformProgress >= iTurns)
-	{
-		transformImprovement(pCity);
-	}
-}
-
-// Transform of the improvements (added by this mod): the citizens worked the improvement for Transform/iTurns turns. With
-// bAbsorbBonus the bonus it provides goes from the map to pCity (CvCity::changeAbsorbedBonus). Then, one step each, the first
-// pair of PlotChanges for the plot type, of TerrainChanges for the terrain and of FeatureChanges for the feature apply, in that
-// order (a feature the new terrain cannot have goes before the feature pairs). Last, the improvement becomes NewImprovementType:
-// NONE removes it, the improvement itself stays and counts again from 0. An improvement the changed plot cannot have goes. The
-// owner gets a message when something changed.
-void CvPlot::transformImprovement(CvCity* pCity)
-{
-	ImprovementTypes eImprovement = getImprovementType();
-	ImprovementTypes eNewImprovement;
-	BonusTypes eAbsorbedBonus = NO_BONUS;
-	BonusTypes eBonus;
-	PlotTypes eOldPlotType;
-	TerrainTypes eOldTerrain;
-	FeatureTypes eOldFeature;
-	FeatureTypes eFeatureBefore;
-	FeatureTypes eNewFeature;
-	CvWString szBuffer;
-	bool bLandChanged;
-	int iI;
-
-	if (eImprovement == NO_IMPROVEMENT)
-	{
-		return;
-	}
-
-	CvImprovementInfo& kImprovement = GC.getImprovementInfo(eImprovement);
-
-	// The bonus the improvement provides, as updatePlotGroupBonus: revealed, not obsolete, the trade tech known
-	if (kImprovement.isTransformAbsorbBonus() && pCity != NULL && isOwned())
-	{
-		eBonus = getNonObsoleteBonusType(getTeam());
-		if (eBonus != NO_BONUS && kImprovement.isImprovementBonusTrade(eBonus))
-		{
-			TechTypes eTradeTech = (TechTypes)GC.getBonusInfo(eBonus).getTechCityTrade();
-			if (eTradeTech == NO_TECH || GET_TEAM(getTeam()).isHasTech(eTradeTech))
-			{
-				eAbsorbedBonus = eBonus;
-			}
-		}
-	}
-
-	if (eAbsorbedBonus != NO_BONUS)
-	{
-		setBonusType(NO_BONUS);
-		pCity->changeAbsorbedBonus(eAbsorbedBonus, 1);
-	}
-
-	eOldPlotType = getPlotType();
-	eOldTerrain = getTerrainType();
-	eOldFeature = getFeatureType();
-
-	// PlotChanges (never to water or to a peak: no area to recalculate, no unit to move)
-	for (iI = 0; iI < kImprovement.getNumTransformPlotChanges(); iI++)
-	{
-		if (kImprovement.getTransformPlotChangeFrom(iI) == eOldPlotType)
-		{
-			setPlotType((PlotTypes)kImprovement.getTransformPlotChangeTo(iI), true, true);
-			break;
-		}
-	}
-
-	// TerrainChanges (land terrains only)
-	for (iI = 0; iI < kImprovement.getNumTransformTerrainChanges(); iI++)
-	{
-		if (kImprovement.getTransformTerrainChangeFrom(iI) == eOldTerrain)
-		{
-			setTerrainType((TerrainTypes)kImprovement.getTransformTerrainChangeTo(iI), true, true);
-			break;
-		}
-	}
-
-	// A feature the changed plot cannot have goes (jungle on plains, a flatland feature on hills)
-	if (getFeatureType() != NO_FEATURE)
-	{
-		CvFeatureInfo& kFeature = GC.getFeatureInfo(getFeatureType());
-		if (isPeak() || !kFeature.isTerrain(getTerrainType()) || (kFeature.isRequiresFlatlands() && isHills()))
-		{
-			setFeatureType(NO_FEATURE);
-		}
-	}
-
-	// FeatureChanges: a new feature the plot cannot have does not appear, and the old one stays
-	eFeatureBefore = getFeatureType();
-	for (iI = 0; iI < kImprovement.getNumTransformFeatureChanges(); iI++)
-	{
-		if (kImprovement.getTransformFeatureChangeFrom(iI) == eFeatureBefore)
-		{
-			eNewFeature = (FeatureTypes)kImprovement.getTransformFeatureChangeTo(iI);
-			setFeatureType(NO_FEATURE);
-			if (eNewFeature != NO_FEATURE)
-			{
-				if (canHaveFeature(eNewFeature))
-				{
-					setFeatureType(eNewFeature);
-				}
-				else if (eFeatureBefore != NO_FEATURE)
-				{
-					setFeatureType(eFeatureBefore);
-				}
-			}
-			break;
-		}
-	}
-
-	bLandChanged = (getPlotType() != eOldPlotType || getTerrainType() != eOldTerrain || getFeatureType() != eOldFeature);
-
-	// NewImprovementType, if the changed plot can have it (a lumbermill goes with the forest)
-	eNewImprovement = (ImprovementTypes)kImprovement.getTransformImprovement();
-	if (eNewImprovement != NO_IMPROVEMENT && !canHaveImprovement(eNewImprovement, getTeam()))
-	{
-		eNewImprovement = NO_IMPROVEMENT;
-	}
-	if (eNewImprovement == eImprovement && getImprovementType() == eImprovement)
-	{
-		// setImprovementType counts again only when the improvement changes
-		m_iTransformProgress = 0;
-	}
-	else
-	{
-		setImprovementType(eNewImprovement);
-	}
-
-	if (isOwned())
-	{
-		if (eAbsorbedBonus != NO_BONUS)
-		{
-			szBuffer = gDLL->getText("TXT_KEY_MISC_IMPROVEMENT_TRANSFORM_ABSORB", pCity->getNameKey(), kImprovement.getTextKeyWide(), GC.getBonusInfo(eAbsorbedBonus).getTextKeyWide());
-			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MINOR_EVENT, GC.getBonusInfo(eAbsorbedBonus).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
-		}
-		else if (getImprovementType() != eImprovement || bLandChanged)
-		{
-			if (getImprovementType() == NO_IMPROVEMENT)
-			{
-				szBuffer = gDLL->getText("TXT_KEY_MISC_IMPROVEMENT_TRANSFORM_REMOVED", kImprovement.getTextKeyWide());
-			}
-			else if (getImprovementType() != eImprovement)
-			{
-				szBuffer = gDLL->getText("TXT_KEY_MISC_IMPROVEMENT_TRANSFORM_CHANGED", kImprovement.getTextKeyWide(), GC.getImprovementInfo(getImprovementType()).getTextKeyWide());
-			}
-			else
-			{
-				szBuffer = gDLL->getText("TXT_KEY_MISC_IMPROVEMENT_TRANSFORM_LAND", kImprovement.getTextKeyWide());
-			}
-			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MINOR_EVENT, kImprovement.getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
 		}
 	}
 }
@@ -1154,7 +953,7 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit)
 					{
 						if (pLoopCity->getNumRealBuilding((BuildingTypes)iI) > 0)
 						{
-							// BuildingEffects/bNukeImmuneBuildings of the owner (added by this mod)
+							// BuildingEffects/bNukeImmuneBuildings of the owner (added by Trait Workshop)
 							if (!(GC.getBuildingInfo((BuildingTypes) iI).isNukeImmune()) && !GET_PLAYER(pLoopCity->getOwnerINLINE()).hasTraitFlag(&CvTraitInfo::isNukeImmuneBuildings))
 							{
 								if (GC.getGameINLINE().getSorenRandNum(100, "Building Nuked") < GC.getDefineINT("NUKE_BUILDING_DESTRUCTION_PROB"))
@@ -1294,9 +1093,9 @@ void CvPlot::updatePlotGroupBonus(bool bAdd)
 				{
 					pPlotGroup->changeNumBonuses(((BonusTypes)iI), (GET_PLAYER(getOwnerINLINE()).getBonusExport((BonusTypes)iI) * ((bAdd) ? -1 : 1)));
 					pPlotGroup->changeNumBonuses(((BonusTypes)iI), (GET_PLAYER(getOwnerINLINE()).getBonusImport((BonusTypes)iI) * ((bAdd) ? 1 : -1)));
-					// FreeBonuses of the traits (added by this mod): as the imported bonuses
+					// FreeBonuses of the traits (added by Trait Workshop): as the imported bonuses
 					pPlotGroup->changeNumBonuses(((BonusTypes)iI), (GET_PLAYER(getOwnerINLINE()).getTraitFreeBonus((BonusTypes)iI) * ((bAdd) ? 1 : -1)));
-					// Barbarian/bUseBonuses of the traits (added by this mod)
+					// Barbarian/bUseBonuses of the traits (added by Trait Workshop)
 					pPlotGroup->changeNumBonuses(((BonusTypes)iI), (GET_PLAYER(getOwnerINLINE()).getBarbarianBonus((BonusTypes)iI) * ((bAdd) ? 1 : -1)));
 				}
 			}
@@ -1410,31 +1209,6 @@ bool CvPlot::isAdjacentToLand() const
 }
 
 
-// Added by this mod (spells, same as FFH2)
-bool CvPlot::isAdjacentToWater() const
-{
-	PROFILE_FUNC();
-
-	CvPlot* pAdjacentPlot;
-	int iI;
-
-	for (iI = 0; iI < NUM_DIRECTION_TYPES; ++iI)
-	{
-		pAdjacentPlot = plotDirection(getX_INLINE(), getY_INLINE(), ((DirectionTypes)iI));
-
-		if (pAdjacentPlot != NULL)
-		{
-			if (pAdjacentPlot->isWater())
-			{
-				return true;
-			}
-		}
-	}
-
-	return false;
-}
-
-
 bool CvPlot::isCoastalLand(int iMinWaterSize) const
 {
 	PROFILE_FUNC();
@@ -1522,62 +1296,6 @@ bool CvPlot::isLake() const
 
 // XXX if this changes need to call updateIrrigated() and pCity->updateFreshWaterHealth()
 // XXX precalculate this???
-// Regions (added by this mod): see CvMap::calculateRegions. Deep water and impassable water are in no region (-1)
-int CvPlot::getRegion() const
-{
-	return GC.getMapINLINE().getPlotRegion(GC.getMapINLINE().plotNumINLINE(getX_INLINE(), getY_INLINE()));
-}
-
-// In a region where no player started
-bool CvPlot::isNewWorld() const
-{
-	int iRegion = getRegion();
-
-	return (iRegion != -1 && GC.getMapINLINE().isRegionNewWorld(iRegion));
-}
-
-// In another region than the home of the player (the region of the capital, or of the starting plot before the first city)
-bool CvPlot::isOverseas(PlayerTypes ePlayer) const
-{
-	CvPlot* pHomePlot;
-	int iRegion;
-
-	if (ePlayer == NO_PLAYER)
-	{
-		return false;
-	}
-
-	pHomePlot = GET_PLAYER(ePlayer).getHomePlot();
-	if (pHomePlot == NULL)
-	{
-		return false;
-	}
-
-	iRegion = getRegion();
-
-	return (iRegion != -1 && pHomePlot->getRegion() != -1 && iRegion != pHomePlot->getRegion());
-}
-
-// At least REGION_DISTANT_PERCENT of the largest distance of the map from the capital (or the starting plot before the
-// first city). Any plot, also deep water; it does not use the regions
-bool CvPlot::isDistant(PlayerTypes ePlayer) const
-{
-	CvPlot* pHomePlot;
-
-	if (ePlayer == NO_PLAYER)
-	{
-		return false;
-	}
-
-	pHomePlot = GET_PLAYER(ePlayer).getHomePlot();
-	if (pHomePlot == NULL)
-	{
-		return false;
-	}
-
-	return (plotDistance(pHomePlot->getX_INLINE(), pHomePlot->getY_INLINE(), getX_INLINE(), getY_INLINE()) * 100 >= GC.getMapINLINE().maxPlotDistance() * GC.getDefineINT("REGION_DISTANT_PERCENT"));
-}
-
 bool CvPlot::isFreshWater() const
 {
 	CvPlot* pLoopPlot;
@@ -1611,7 +1329,7 @@ bool CvPlot::isFreshWater() const
 					return true;
 				}
 
-				// LongAqueduct/bFreshWater of the traits (added by this mod)
+				// LongAqueduct/bFreshWater of the traits (added by Trait Workshop)
 				if (pLoopPlot->isFreshWaterAqueduct())
 				{
 					return true;
@@ -1791,429 +1509,6 @@ bool CvPlot::isRiverSide() const
 bool CvPlot::isRiver() const
 {
 	return (getRiverCrossingCount() > 0);
-}
-
-
-// The edges of the plot with a river along them, 0 to 4 (added by this mod): the river crossings to the four cardinal
-// directions (a river on the edge between two land plots)
-int CvPlot::getRiverEdgeCount() const
-{
-	int iCount = 0;
-	int iI;
-
-	for (iI = 0; iI < NUM_CARDINALDIRECTION_TYPES; iI++)
-	{
-		if (isRiverCrossing(cardinalDirectionToDirection((CardinalDirectionTypes)iI)))
-		{
-			iCount++;
-		}
-	}
-
-	return iCount;
-}
-
-
-// Digging rivers (RiverEdge of a build, added by this mod). A plot keeps the river flags of its south edge (isNOfRiver)
-// and east edge (isWOfRiver); the north and west edges belong to the plots to the north and west.
-bool CvPlot::isRiverEdge(DirectionTypes eEdge) const
-{
-	CvPlot* pPlot;
-
-	switch (eEdge)
-	{
-	case DIRECTION_NORTH:
-		pPlot = plotDirection(getX_INLINE(), getY_INLINE(), DIRECTION_NORTH);
-		return (pPlot != NULL && pPlot->isNOfRiver());
-
-	case DIRECTION_EAST:
-		return isWOfRiver();
-
-	case DIRECTION_SOUTH:
-		return isNOfRiver();
-
-	case DIRECTION_WEST:
-		pPlot = plotDirection(getX_INLINE(), getY_INLINE(), DIRECTION_WEST);
-		return (pPlot != NULL && pPlot->isWOfRiver());
-
-	default:
-		break;
-	}
-
-	return false;
-}
-
-
-// How well a new river edge may flow into a corner (the southeast corner of pCornerPlot): 0 the corner touches no river
-// edge and no lake, 1 it touches a river edge, 2 a river flows away from it (or reaches the sea there), 3 it touches a lake
-static int getRiverCornerValue(const CvPlot* pCornerPlot)
-{
-	const CvPlot* pNorthEastPlot;
-	const CvPlot* pSouthWestPlot;
-	const CvPlot* pSouthEastPlot;
-	const CvPlot* apPlots[4];
-	bool bRiver;
-	bool bOutlet;
-	bool bSea;
-	int iI;
-
-	if (pCornerPlot == NULL)
-	{
-		return 0;
-	}
-
-	pNorthEastPlot = plotDirection(pCornerPlot->getX_INLINE(), pCornerPlot->getY_INLINE(), DIRECTION_EAST);
-	pSouthWestPlot = plotDirection(pCornerPlot->getX_INLINE(), pCornerPlot->getY_INLINE(), DIRECTION_SOUTH);
-	pSouthEastPlot = plotDirection(pCornerPlot->getX_INLINE(), pCornerPlot->getY_INLINE(), DIRECTION_SOUTHEAST);
-
-	apPlots[0] = pCornerPlot;
-	apPlots[1] = pNorthEastPlot;
-	apPlots[2] = pSouthWestPlot;
-	apPlots[3] = pSouthEastPlot;
-
-	bSea = false;
-	for (iI = 0; iI < 4; iI++)
-	{
-		if (apPlots[iI] != NULL && apPlots[iI]->isWater())
-		{
-			if (apPlots[iI]->isLake())
-			{
-				return 3;
-			}
-			bSea = true;
-		}
-	}
-
-	// The four edges meeting at the corner: west (the south edge of pCornerPlot), north (its east edge), east (the south
-	// edge of the plot to the east) and south (the east edge of the plot to the south)
-	bRiver = false;
-	bOutlet = false;
-	if (pCornerPlot->isNOfRiver())
-	{
-		bRiver = true;
-		bOutlet = bOutlet || (pCornerPlot->getRiverWEDirection() == CARDINALDIRECTION_WEST);
-	}
-	if (pCornerPlot->isWOfRiver())
-	{
-		bRiver = true;
-		bOutlet = bOutlet || (pCornerPlot->getRiverNSDirection() == CARDINALDIRECTION_NORTH);
-	}
-	if (pNorthEastPlot != NULL && pNorthEastPlot->isNOfRiver())
-	{
-		bRiver = true;
-		bOutlet = bOutlet || (pNorthEastPlot->getRiverWEDirection() == CARDINALDIRECTION_EAST);
-	}
-	if (pSouthWestPlot != NULL && pSouthWestPlot->isWOfRiver())
-	{
-		bRiver = true;
-		bOutlet = bOutlet || (pSouthWestPlot->getRiverNSDirection() == CARDINALDIRECTION_SOUTH);
-	}
-
-	if (!bRiver)
-	{
-		return 0;
-	}
-
-	return ((bOutlet || bSea) ? 2 : 1);
-}
-
-
-// The two corners of the edge eEdge of pPlot, as the plots with the corner at their southeast, and the flow of a river
-// on the edge toward each corner
-static void getRiverEdgeCorners(const CvPlot* pPlot, DirectionTypes eEdge, CvPlot** ppCorner1, CardinalDirectionTypes* peFlow1, CvPlot** ppCorner2, CardinalDirectionTypes* peFlow2)
-{
-	int iX = pPlot->getX_INLINE();
-	int iY = pPlot->getY_INLINE();
-
-	switch (eEdge)
-	{
-	case DIRECTION_NORTH:
-		*ppCorner1 = plotDirection(iX, iY, DIRECTION_NORTHWEST);
-		*peFlow1 = CARDINALDIRECTION_WEST;
-		*ppCorner2 = plotDirection(iX, iY, DIRECTION_NORTH);
-		*peFlow2 = CARDINALDIRECTION_EAST;
-		break;
-
-	case DIRECTION_EAST:
-		*ppCorner1 = plotDirection(iX, iY, DIRECTION_NORTH);
-		*peFlow1 = CARDINALDIRECTION_NORTH;
-		*ppCorner2 = GC.getMapINLINE().plotINLINE(iX, iY);
-		*peFlow2 = CARDINALDIRECTION_SOUTH;
-		break;
-
-	case DIRECTION_SOUTH:
-		*ppCorner1 = plotDirection(iX, iY, DIRECTION_WEST);
-		*peFlow1 = CARDINALDIRECTION_WEST;
-		*ppCorner2 = GC.getMapINLINE().plotINLINE(iX, iY);
-		*peFlow2 = CARDINALDIRECTION_EAST;
-		break;
-
-	case DIRECTION_WEST:
-		*ppCorner1 = plotDirection(iX, iY, DIRECTION_NORTHWEST);
-		*peFlow1 = CARDINALDIRECTION_NORTH;
-		*ppCorner2 = plotDirection(iX, iY, DIRECTION_WEST);
-		*peFlow2 = CARDINALDIRECTION_SOUTH;
-		break;
-
-	default:
-		*ppCorner1 = NULL;
-		*peFlow1 = NO_CARDINALDIRECTION;
-		*ppCorner2 = NULL;
-		*peFlow2 = NO_CARDINALDIRECTION;
-		break;
-	}
-}
-
-
-// The build may dig its river edge here: both plots of the edge are land of eTeam without a river on the edge, neither
-// would have more river edges than iMaxPlotRiverEdges, and a corner of the edge touches a river edge or a lake (not with
-// bIgnoreCorners: the AI looks at the edges a dig would open, CvUnitAI::AI_digRiverTerritory)
-bool CvPlot::canDigRiver(BuildTypes eBuild, TeamTypes eTeam, bool bIgnoreCorners) const
-{
-	CvPlot* pOtherPlot;
-	CvPlot* pCorner1;
-	CvPlot* pCorner2;
-	CardinalDirectionTypes eFlow1;
-	CardinalDirectionTypes eFlow2;
-	DirectionTypes eEdge;
-	int iMaxEdges;
-
-	eEdge = (DirectionTypes)GC.getBuildInfo(eBuild).getRiverEdge();
-	if (eEdge == NO_DIRECTION || eTeam == NO_TEAM)
-	{
-		return false;
-	}
-
-	pOtherPlot = plotDirection(getX_INLINE(), getY_INLINE(), eEdge);
-	if (pOtherPlot == NULL || isWater() || pOtherPlot->isWater())
-	{
-		return false;
-	}
-
-	if (getTeam() != eTeam || pOtherPlot->getTeam() != eTeam)
-	{
-		return false;
-	}
-
-	if (isRiverEdge(eEdge))
-	{
-		return false;
-	}
-
-	iMaxEdges = GC.getBuildInfo(eBuild).getMaxPlotRiverEdges();
-	if (iMaxEdges > 0)
-	{
-		if (getRiverEdgeCount() >= iMaxEdges || pOtherPlot->getRiverEdgeCount() >= iMaxEdges)
-		{
-			return false;
-		}
-	}
-
-	if (bIgnoreCorners)
-	{
-		return true;
-	}
-
-	getRiverEdgeCorners(this, eEdge, &pCorner1, &eFlow1, &pCorner2, &eFlow2);
-	return (getRiverCornerValue(pCorner1) > 0 || getRiverCornerValue(pCorner2) > 0);
-}
-
-
-// Digs the river edge of the build (when the build is finished): it flows toward the better corner (a lake, then a river
-// flowing away, then any river). The plots of the edge owned by eTeam get RiverFeature where it can be.
-void CvPlot::digRiver(BuildTypes eBuild, TeamTypes eTeam)
-{
-	CvPlot* pOtherPlot;
-	CvPlot* pCorner1;
-	CvPlot* pCorner2;
-	CvPlot* apPlots[2];
-	CvPlot* pLoopPlot;
-	CvCity* pLoopCity;
-	CardinalDirectionTypes eFlow1;
-	CardinalDirectionTypes eFlow2;
-	CardinalDirectionTypes eFlow;
-	DirectionTypes eEdge;
-	FeatureTypes eFeature;
-	ImprovementTypes eImprovement;
-	int iDX, iDY;
-	int iI;
-
-	eEdge = (DirectionTypes)GC.getBuildInfo(eBuild).getRiverEdge();
-	pOtherPlot = (eEdge != NO_DIRECTION) ? plotDirection(getX_INLINE(), getY_INLINE(), eEdge) : NULL;
-	if (pOtherPlot == NULL || isRiverEdge(eEdge))
-	{
-		return;
-	}
-
-	getRiverEdgeCorners(this, eEdge, &pCorner1, &eFlow1, &pCorner2, &eFlow2);
-	eFlow = (getRiverCornerValue(pCorner2) > getRiverCornerValue(pCorner1)) ? eFlow2 : eFlow1;
-
-	switch (eEdge)
-	{
-	case DIRECTION_NORTH:
-		pOtherPlot->setNOfRiver(true, eFlow);
-		break;
-	case DIRECTION_EAST:
-		setWOfRiver(true, eFlow);
-		break;
-	case DIRECTION_SOUTH:
-		setNOfRiver(true, eFlow);
-		break;
-	case DIRECTION_WEST:
-		pOtherPlot->setWOfRiver(true, eFlow);
-		break;
-	default:
-		break;
-	}
-
-	eFeature = (FeatureTypes)GC.getBuildInfo(eBuild).getRiverFeature();
-	if (eFeature != NO_FEATURE)
-	{
-		apPlots[0] = this;
-		apPlots[1] = pOtherPlot;
-		for (iI = 0; iI < 2; iI++)
-		{
-			if (apPlots[iI]->getFeatureType() == NO_FEATURE && apPlots[iI]->getTeam() == eTeam && apPlots[iI]->canHaveFeature(eFeature))
-			{
-				apPlots[iI]->setFeatureType(eFeature);
-
-				// An improvement that cannot stay with the feature keeps the plot as it was
-				eImprovement = apPlots[iI]->getImprovementType();
-				if (eImprovement != NO_IMPROVEMENT && !apPlots[iI]->canHaveImprovement(eImprovement, eTeam))
-				{
-					apPlots[iI]->setFeatureType(NO_FEATURE);
-				}
-			}
-		}
-	}
-
-	// Fresh water: irrigation, the health of nearby cities and the trade network along rivers
-	GC.getMapINLINE().updateIrrigated();
-
-	for (iDX = -2; iDX <= 2; iDX++)
-	{
-		for (iDY = -2; iDY <= 2; iDY++)
-		{
-			pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
-			if (pLoopPlot != NULL)
-			{
-				pLoopCity = pLoopPlot->getPlotCity();
-				if (pLoopCity != NULL)
-				{
-					pLoopCity->updateFreshWaterHealth();
-					pLoopCity->updateCityEffects();	// CityCondition/bRiver and bFreshWater of the traits
-				}
-			}
-		}
-	}
-
-	GC.getGameINLINE().updatePlotGroups();
-}
-
-
-// RiverEdge (added by this mod): the build that digs the same edge from the plot on the other side of the edge (the build with
-// the opposite RiverEdge and the same RiverFeature, iMaxPlotRiverEdges, iTime and PrereqTech), with that plot in ppOtherPlot.
-// NO_BUILD for a build without RiverEdge or without such a build. The progress of the edge is kept once: the builds of the
-// south and east edges keep it as the build of the north or west edge of the other plot (getBuildProgress)
-BuildTypes CvPlot::getRiverEdgeOtherBuild(BuildTypes eBuild, CvPlot** ppOtherPlot) const
-{
-	CvPlot* pOtherPlot;
-	DirectionTypes eEdge;
-	int iOppositeEdge;
-	int iI;
-
-	*ppOtherPlot = NULL;
-
-	if (eBuild == NO_BUILD)
-	{
-		return NO_BUILD;
-	}
-
-	const CvBuildInfo& kBuild = GC.getBuildInfo(eBuild);
-	eEdge = (DirectionTypes)kBuild.getRiverEdge();
-	if (eEdge == NO_DIRECTION)
-	{
-		return NO_BUILD;
-	}
-
-	pOtherPlot = plotDirection(getX_INLINE(), getY_INLINE(), eEdge);
-	if (pOtherPlot == NULL)
-	{
-		return NO_BUILD;
-	}
-
-	iOppositeEdge = (eEdge + NUM_DIRECTION_TYPES / 2) % NUM_DIRECTION_TYPES;
-
-	for (iI = 0; iI < GC.getNumBuildInfos(); iI++)
-	{
-		const CvBuildInfo& kLoopBuild = GC.getBuildInfo((BuildTypes)iI);
-		if (kLoopBuild.getRiverEdge() == iOppositeEdge && kLoopBuild.getRiverFeature() == kBuild.getRiverFeature() && kLoopBuild.getMaxPlotRiverEdges() == kBuild.getMaxPlotRiverEdges() && kLoopBuild.getTime() == kBuild.getTime() && kLoopBuild.getTechPrereq() == kBuild.getTechPrereq())
-		{
-			*ppOtherPlot = pOtherPlot;
-			return (BuildTypes)iI;
-		}
-	}
-
-	return NO_BUILD;
-}
-
-
-// RiverEdge (added by this mod): the progress of eBuild is kept on the other plot of its edge (south and east edges)
-bool CvPlot::isRiverEdgeStoredOnOtherPlot(BuildTypes eBuild) const
-{
-	CvPlot* pOtherPlot;
-
-	if (eBuild == NO_BUILD)
-	{
-		return false;
-	}
-
-	int iEdge = GC.getBuildInfo(eBuild).getRiverEdge();
-	if (iEdge != DIRECTION_SOUTH && iEdge != DIRECTION_EAST)
-	{
-		return false;
-	}
-
-	return (getRiverEdgeOtherBuild(eBuild, &pOtherPlot) != NO_BUILD);
-}
-
-
-// RiverEdge (added by this mod): corner 0 or 1 of the edge eEdge of this plot, as the plot with the corner at its southeast
-CvPlot* CvPlot::getRiverEdgeCorner(DirectionTypes eEdge, int iIndex) const
-{
-	CvPlot* pCorner1;
-	CvPlot* pCorner2;
-	CardinalDirectionTypes eFlow1;
-	CardinalDirectionTypes eFlow2;
-
-	getRiverEdgeCorners(this, eEdge, &pCorner1, &eFlow1, &pCorner2, &eFlow2);
-	return ((iIndex == 0) ? pCorner1 : pCorner2);
-}
-
-
-// RiverEdge (added by this mod): a river edge or a lake touches the southeast corner of this plot (a new river edge may start there)
-bool CvPlot::isRiverCorner() const
-{
-	return (getRiverCornerValue(this) > 0);
-}
-
-
-// A ship sailing up a river (bRiverNavigation, added by this mod) may come to this land plot by a river from the adjacent
-// pFromPlot: from the sea (the mouth of the river), or from a land plot along the river (as the trade network,
-// isRiverConnection) or across it
-bool CvPlot::isRiverPassage(const CvPlot* pFromPlot) const
-{
-	if (pFromPlot == NULL || !isRiver())
-	{
-		return false;
-	}
-
-	if (pFromPlot->isWater())
-	{
-		return true;
-	}
-
-	DirectionTypes eDirection = directionXY(pFromPlot, this);
-	return (pFromPlot->isRiverConnection(eDirection) || pFromPlot->isRiverCrossing(eDirection));
 }
 
 
@@ -2661,7 +1956,7 @@ void CvPlot::updateSight(bool bIncrement, bool bUpdatePlotGroups)
 		}
 	}
 
-	// Owned (with iPlotVisibilityChange of the improvement, added by this mod)
+	// Owned (with iPlotVisibilityChange of the improvement, added by Trait Workshop)
 	if (isOwned())
 	{
 		changeAdjacentSight(getTeam(), getOwnerVisibilityRange(), bIncrement, NULL, bUpdatePlotGroups);
@@ -2696,29 +1991,7 @@ void CvPlot::updateSight(bool bIncrement, bool bUpdatePlotGroups)
 }
 
 
-// The largest iRange of the improvements with iHealRateChange or iRangeDefenseModifier, -1 when there are none (added by
-// this mod). The infos do not change during a game, so it is computed once
-static int getMaxImprovementRange()
-{
-	static int iMaxRange = -2;
-	int iI;
-
-	if (iMaxRange == -2 && GC.getNumImprovementInfos() > 0)
-	{
-		iMaxRange = -1;
-		for (iI = 0; iI < GC.getNumImprovementInfos(); iI++)
-		{
-			if (GC.getImprovementInfo((ImprovementTypes)iI).getHealRateChange() != 0 || GC.getImprovementInfo((ImprovementTypes)iI).getRangeDefenseModifier() != 0)
-			{
-				iMaxRange = std::max(iMaxRange, std::max(0, GC.getImprovementInfo((ImprovementTypes)iI).getRange()));
-			}
-		}
-	}
-
-	return iMaxRange;
-}
-
-// The largest iPlotVisibilityChange of the improvements (added by this mod), for updateSeeFromSight
+// The largest iPlotVisibilityChange of the improvements (added by Trait Workshop), for updateSeeFromSight
 static int getMaxImprovementPlotVisibilityChange()
 {
 	static int iMaxChange = -1;
@@ -2736,192 +2009,6 @@ static int getMaxImprovementPlotVisibilityChange()
 	return std::max(0, iMaxChange);
 }
 
-// bEnemyTerritory of the improvement (added by this mod): a field fort in the territory of a team at war with eTeam. It can be
-// built there, and iDefenseModifier, iHealRateChange and iRangeDefenseModifier count for the units of eTeam on this plot. It is
-// no city for them (isCity), and the owner of the plot uses it as any improvement of its own
-bool CvPlot::isEnemyTerritoryImprovement(TeamTypes eTeam) const
-{
-	return (getImprovementType() != NO_IMPROVEMENT && GC.getImprovementInfo(getImprovementType()).isEnemyTerritory() && eTeam != NO_TEAM && getTeam() != NO_TEAM && atWar(eTeam, getTeam()));
-}
-
-// iHealRateChange and iRangeDefenseModifier of the improvements (added by this mod, as FFH2): the best value (pfValue)
-// among the improvements within their iRange of this plot (plotDistance) whose plot eTeam owns and has no enemy unit on it.
-// They do not add up, and only positive values count
-int CvPlot::getImprovementRangeValue(TeamTypes eTeam, int (CvImprovementInfo::*pfValue)() const) const
-{
-	CvPlot* pLoopPlot;
-	ImprovementTypes eImprovement;
-	int iMaxRange = getMaxImprovementRange();
-	int iBest = 0;
-	int iValue;
-	int iDX;
-	int iDY;
-
-	if (iMaxRange < 0 || eTeam == NO_TEAM)
-	{
-		return 0;
-	}
-
-	// bEnemyTerritory: on the plot itself, in enemy territory and in no territory
-	if (getImprovementType() != NO_IMPROVEMENT && GC.getImprovementInfo(getImprovementType()).isEnemyTerritory())
-	{
-		if (getTeam() == NO_TEAM || isEnemyTerritoryImprovement(eTeam))
-		{
-			iBest = std::max(0, (GC.getImprovementInfo(getImprovementType()).*pfValue)());
-		}
-	}
-
-	for (iDX = -iMaxRange; iDX <= iMaxRange; iDX++)
-	{
-		for (iDY = -iMaxRange; iDY <= iMaxRange; iDY++)
-		{
-			pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
-			if (pLoopPlot == NULL || pLoopPlot->getTeam() != eTeam)
-			{
-				continue;
-			}
-
-			eImprovement = pLoopPlot->getImprovementType();
-			if (eImprovement == NO_IMPROVEMENT)
-			{
-				continue;
-			}
-
-			CvImprovementInfo& kImprovement = GC.getImprovementInfo(eImprovement);
-			iValue = (kImprovement.*pfValue)();
-			if (iValue <= iBest || plotDistance(getX_INLINE(), getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()) > kImprovement.getRange())
-			{
-				continue;
-			}
-
-			if (pLoopPlot->plotCheck(PUF_isEnemy, pLoopPlot->getOwnerINLINE(), false, NO_PLAYER, NO_TEAM, NULL) != NULL)
-			{
-				continue;
-			}
-
-			iBest = iValue;
-		}
-	}
-
-	return iBest;
-}
-
-// The largest iCultureRange of the improvements with iCulture, -1 when there are none (added by this mod). The infos do not
-// change during a game, so it is computed once
-static int getMaxImprovementCultureRange()
-{
-	static int iMaxRange = -2;
-	int iI;
-
-	if (iMaxRange == -2 && GC.getNumImprovementInfos() > 0)
-	{
-		iMaxRange = -1;
-		for (iI = 0; iI < GC.getNumImprovementInfos(); iI++)
-		{
-			if (GC.getImprovementInfo((ImprovementTypes)iI).getCulture() > 0)
-			{
-				iMaxRange = std::max(iMaxRange, std::max(0, GC.getImprovementInfo((ImprovementTypes)iI).getCultureRange()));
-			}
-		}
-	}
-
-	return iMaxRange;
-}
-
-// iCultureRange of the improvements (added by this mod): this plot is within iCultureRange (plotDistance) of an improvement
-// with iCulture on a plot ePlayer owns. Such plots count as within the culture range of ePlayer (isWithinCultureRange), so
-// the culture the improvements give them (doImprovementCulture) can bring them into the borders. Nothing is saved: the
-// improvements and the owners of their plots decide it
-bool CvPlot::isImprovementCultureRange(PlayerTypes ePlayer) const
-{
-	CvPlot* pLoopPlot;
-	ImprovementTypes eImprovement;
-	int iMaxRange = getMaxImprovementCultureRange();
-	int iDX;
-	int iDY;
-
-	if (iMaxRange < 0 || ePlayer == NO_PLAYER)
-	{
-		return false;
-	}
-
-	for (iDX = -iMaxRange; iDX <= iMaxRange; iDX++)
-	{
-		for (iDY = -iMaxRange; iDY <= iMaxRange; iDY++)
-		{
-			pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
-			if (pLoopPlot == NULL || pLoopPlot->getOwnerINLINE() != ePlayer)
-			{
-				continue;
-			}
-
-			eImprovement = pLoopPlot->getImprovementType();
-			if (eImprovement != NO_IMPROVEMENT && GC.getImprovementInfo(eImprovement).getCulture() > 0)
-			{
-				if (plotDistance(getX_INLINE(), getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()) <= std::max(0, GC.getImprovementInfo(eImprovement).getCultureRange()))
-				{
-					return true;
-				}
-			}
-		}
-	}
-
-	return false;
-}
-
-// iCulture of the improvement (added by this mod): each turn the owner of this plot gets iCulture culture on every plot
-// within iCultureRange (plotDistance), also on plots of others (it pushes their borders back). Improvements outside the
-// borders (no owner) give nothing
-void CvPlot::doImprovementCulture()
-{
-	CvPlot* pLoopPlot;
-	PlayerTypes eOwner;
-	int iCulture;
-	int iRange;
-	int iDX;
-	int iDY;
-
-	if (!isOwned() || getImprovementType() == NO_IMPROVEMENT)
-	{
-		return;
-	}
-
-	iCulture = GC.getImprovementInfo(getImprovementType()).getCulture();
-	if (iCulture <= 0)
-	{
-		return;
-	}
-
-	eOwner = getOwnerINLINE();
-	iRange = std::max(0, GC.getImprovementInfo(getImprovementType()).getCultureRange());
-
-	for (iDX = -iRange; iDX <= iRange; iDX++)
-	{
-		for (iDY = -iRange; iDY <= iRange; iDY++)
-		{
-			pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
-			if (pLoopPlot != NULL && plotDistance(getX_INLINE(), getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()) <= iRange)
-			{
-				pLoopPlot->changeCulture(eOwner, iCulture, true);
-			}
-		}
-	}
-}
-
-// The sight range of the owner from this plot (added by this mod): PLOT_VISIBILITY_RANGE and iPlotVisibilityChange of the
-// improvement. Every change of the owner's sight of the plot uses it, so the counts stay balanced
-int CvPlot::getOwnerVisibilityRange() const
-{
-	int iRange = GC.getDefineINT("PLOT_VISIBILITY_RANGE");
-
-	if (getImprovementType() != NO_IMPROVEMENT)
-	{
-		iRange += GC.getImprovementInfo(getImprovementType()).getPlotVisibilityChange();
-	}
-
-	return std::max(0, iRange);
-}
-
 void CvPlot::updateSeeFromSight(bool bIncrement, bool bUpdatePlotGroups)
 {
 	CvPlot* pLoopPlot;
@@ -2934,7 +2021,7 @@ void CvPlot::updateSeeFromSight(bool bIncrement, bool bUpdatePlotGroups)
 	}
 
 	iRange = std::max(GC.getDefineINT("RECON_VISIBILITY_RANGE") + 1, iRange);
-	// The sight of the owners from improvements with iPlotVisibilityChange (added by this mod)
+	// The sight of the owners from improvements with iPlotVisibilityChange (added by Trait Workshop)
 	iRange = std::max(GC.getDefineINT("PLOT_VISIBILITY_RANGE") + getMaxImprovementPlotVisibilityChange() + 1, iRange);
 	
 	for (iDX = -iRange; iDX <= iRange; iDX++)
@@ -3060,7 +2147,7 @@ bool CvPlot::canHaveImprovement(ImprovementTypes eImprovement, TeamTypes eTeam, 
 		return false;
 	}
 
-	// bMakesPassable and bTunnel are for such plots, and iUniqueChance can place a landmark on them (changed by this mod)
+	// bMakesPassable and bTunnel are for such plots, and iUniqueChance can place a landmark on them (changed by Trait Workshop)
 	if (isImpassable() && !GC.getImprovementInfo(eImprovement).isMakesPassable() && !GC.getImprovementInfo(eImprovement).isTunnel() && GC.getImprovementInfo(eImprovement).getUniqueChance() == 0)
 	{
 		return false;
@@ -3114,7 +2201,7 @@ bool CvPlot::canHaveImprovement(ImprovementTypes eImprovement, TeamTypes eTeam, 
 		bValid = true;
 	}
 
-	// TERRAIN_PEAK stands for peak plots, which have another terrain under the peak (added by this mod). Only bMakesPassable
+	// TERRAIN_PEAK stands for peak plots, which have another terrain under the peak (added by Trait Workshop). Only bMakesPassable
 	// and bTunnel improvements get here on such plots
 	if (GC.getImprovementInfo(eImprovement).getTerrainMakesValid(isPeak() ? getPeakTerrain() : getTerrainType()))
 	{
@@ -3232,7 +2319,7 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible)
 				return false;
 			}
 
-			// LockedImprovements of the traits of the plot owner (added by this mod): nobody replaces the improvement
+			// LockedImprovements of the traits of the plot owner (added by Trait Workshop): nobody replaces the improvement
 			if (isOwned() && GET_PLAYER(getOwnerINLINE()).isLockedImprovement(getImprovementType()))
 			{
 				return false;
@@ -3256,7 +2343,7 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible)
 				//outside borders can't be built in other's culture
 				if (GC.getImprovementInfo(eImprovement).isOutsideBorders())
 				{
-					// bEnemyTerritory (added by this mod): also in the territory of a team we are at war with
+					// bEnemyTerritory (added by Trait Workshop): also in the territory of a team we are at war with
 					if (getTeam() != NO_TEAM && !(GC.getImprovementInfo(eImprovement).isEnemyTerritory() && atWar(GET_PLAYER(ePlayer).getTeam(), getTeam())))
 					{
 						return false;
@@ -3268,7 +2355,7 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible)
 				}
 			}
 
-			// iUniqueRange, iMaxPerCity, iMaxPerPlayer (added by this mod)
+			// iUniqueRange, iMaxPerCity, iMaxPerPlayer (added by Trait Workshop)
 			if (getImprovementLimit(eImprovement, ePlayer) != NO_IMPROVEMENT_LIMIT)
 			{
 				return false;
@@ -3324,7 +2411,7 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible)
 		bValid = true;
 	}
 
-	// RiverEdge (added by this mod): a build that cannot dig here is not shown at all
+	// RiverEdge (added by Trait Workshop): a build that cannot dig here is not shown at all
 	if (GC.getBuildInfo(eBuild).getRiverEdge() != NO_DIRECTION)
 	{
 		if (!canDigRiver(eBuild, GET_PLAYER(ePlayer).getTeam()))
@@ -3352,25 +2439,6 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible)
 }
 
 
-// True if the build would remove the feature of this plot but keeps it (added by this mod, as FFH2): a build with an
-// improvement on a plot whose owner has a trait with MaintainFeatures for the feature. A build without an improvement
-// (clearing the feature only) still removes it, and so does any build on a plot nobody owns
-bool CvPlot::isBuildKeepsFeature(BuildTypes eBuild) const
-{
-	if (getFeatureType() == NO_FEATURE || !GC.getBuildInfo(eBuild).isFeatureRemove(getFeatureType()))
-	{
-		return false;
-	}
-
-	if (GC.getBuildInfo(eBuild).getImprovement() == NO_IMPROVEMENT || !isOwned())
-	{
-		return false;
-	}
-
-	return GET_PLAYER(getOwnerINLINE()).isMaintainFeatures(getFeatureType());
-}
-
-
 int CvPlot::getBuildTime(BuildTypes eBuild) const
 {
 	int iTime;
@@ -3379,7 +2447,7 @@ int CvPlot::getBuildTime(BuildTypes eBuild) const
 
 	iTime = GC.getBuildInfo(eBuild).getTime();
 
-	// No time for removing a feature that the build keeps (added by this mod)
+	// No time for removing a feature that the build keeps (added by Trait Workshop)
 	if (getFeatureType() != NO_FEATURE && !isBuildKeepsFeature(eBuild))
 	{
 		iTime += GC.getBuildInfo(eBuild).getFeatureTime(getFeatureType());
@@ -3414,7 +2482,7 @@ int CvPlot::getBuildTurnsLeft(BuildTypes eBuild, int iNowExtra, int iThenExtra) 
 	iThenBuildRate = iThenExtra;
 
 	// The workers on this plot, and for a build with bFromAdjacentPlot also on the adjacent ones, that work on this plot
-	// (changed by this mod)
+	// (changed by Trait Workshop)
 	iNumPlots = (GC.getBuildInfo(eBuild).isFromAdjacentPlot() ? (NUM_DIRECTION_TYPES + 1) : 1);
 
 	for (iI = 0; iI < iNumPlots; iI++)
@@ -3444,7 +2512,7 @@ int CvPlot::getBuildTurnsLeft(BuildTypes eBuild, int iNowExtra, int iThenExtra) 
 		}
 	}
 
-	// RiverEdge (added by this mod): the workers digging the same edge from the other plot
+	// RiverEdge (added by Trait Workshop): the workers digging the same edge from the other plot
 	CvPlot* pOtherPlot;
 	BuildTypes eOtherBuild = getRiverEdgeOtherBuild(eBuild, &pOtherPlot);
 	if (eOtherBuild != NO_BUILD)
@@ -3516,7 +2584,7 @@ int CvPlot::getFeatureProduction(BuildTypes eBuild, TeamTypes eTeam, CvCity** pp
 
 	iProduction = (GC.getBuildInfo(eBuild).getFeatureProduction(getFeatureType()) - (std::max(0, (plotDistance(getX_INLINE(), getY_INLINE(), (*ppCity)->getX_INLINE(), (*ppCity)->getY_INLINE()) - 2)) * 5));
 
-	// FeatureProductionChanges of the traits of the owner of the city (added by this mod, from The History of Three Kingdoms).
+	// FeatureProductionChanges of the traits of the owner of the city (added by Trait Workshop, from The History of Three Kingdoms).
 	// Before the modifiers, so it also gives production for a feature the build gives none for (jungle)
 	iProduction += GET_PLAYER((*ppCity)->getOwnerINLINE()).getFeatureProductionChange(getFeatureType());
 
@@ -3697,7 +2765,7 @@ int CvPlot::defenseModifier(TeamTypes eDefender, bool bIgnoreBuilding, bool bHel
 
 	if (eImprovement != NO_IMPROVEMENT)
 	{
-		// bEnemyTerritory added by this mod
+		// bEnemyTerritory added by Trait Workshop
 		if (eDefender != NO_TEAM && (getTeam() == NO_TEAM || GET_TEAM(eDefender).isFriendlyTerritory(getTeam()) || (GC.getImprovementInfo(eImprovement).isEnemyTerritory() && atWar(eDefender, getTeam()))))
 		{
 			iModifier += GC.getImprovementInfo(eImprovement).getDefenseModifier();
@@ -3714,7 +2782,7 @@ int CvPlot::defenseModifier(TeamTypes eDefender, bool bIgnoreBuilding, bool bHel
 		}
 	}
 
-	// iRangeDefenseModifier of the improvements of eDefender around (added by this mod)
+	// iRangeDefenseModifier of the improvements of eDefender around (added by Trait Workshop)
 	iModifier += getImprovementRangeValue(eDefender, &CvImprovementInfo::getRangeDefenseModifier);
 
 	return iModifier;
@@ -3744,7 +2812,7 @@ int CvPlot::movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot) const
 
 	if (!pFromPlot->isValidDomainForLocation(*pUnit))
 	{
-		// bFreeEmbark of the promotions (added by this mod): leaving a ship at sea is an ordinary move, at the cost of the plot
+		// bFreeEmbark of the promotions (added by Trait Workshop): leaving a ship at sea is an ordinary move, at the cost of the plot
 		if (!pUnit->isFreeEmbark())
 		{
 			return pUnit->maxMoves();
@@ -3757,7 +2825,7 @@ int CvPlot::movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot) const
 		return (pUnit->isFreeEmbark() ? 1 : GC.getMOVE_DENOMINATOR());
 	}
 
-	// A ship sailing on a river (bRiverNavigation, added by this mod): one move for each plot, whatever the terrain and the
+	// A ship sailing on a river (bRiverNavigation, added by Trait Workshop): one move for each plot, whatever the terrain and the
 	// feature; ships use no roads
 	if (pUnit->getDomainType() == DOMAIN_SEA && !isWater())
 	{
@@ -3766,7 +2834,7 @@ int CvPlot::movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot) const
 
 	FAssert(pUnit->getDomainType() != DOMAIN_IMMOBILE);
 
-	// Through a tunnel (bTunnel of the improvements, added by this mod): from peak to peak of a range with two entrances, no
+	// Through a tunnel (bTunnel of the improvements, added by Trait Workshop): from peak to peak of a range with two entrances, no
 	// moves (the least cost). Entering an entrance and leaving the range cost as usual
 	if (pUnit->canUseTunnel(this) && pUnit->canUseTunnel(pFromPlot))
 	{
@@ -3807,10 +2875,10 @@ int CvPlot::movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot) const
 		}
 	}
 
-	// iExtraMoveCost of ImpassablePlotPassages (added by this mod): at most all the moves of the unit
+	// iExtraMoveCost of ImpassablePlotPassages (added by Trait Workshop): at most all the moves of the unit
 	if (isImpassable() || isImprovementPassable())
 	{
-		// iPassageMoveCost of a passable improvement (added by this mod)
+		// iPassageMoveCost of a passable improvement (added by Trait Workshop)
 		int iPassageMoveCost = (isImprovementPassable() ? GC.getImprovementInfo(getImprovementType()).getPassageMoveCost() : pUnit->getImpassablePlotPassageMoveCost(this));
 
 		if (iPassageMoveCost > 0)
@@ -3819,7 +2887,7 @@ int CvPlot::movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot) const
 		}
 	}
 
-	// RIVER_CROSSING_MOVE_COST (GlobalDefinesAlt.xml, added by this mod): extra moves for a land unit to cross a river, at
+	// RIVER_CROSSING_MOVE_COST (GlobalDefinesAlt.xml, added by Trait Workshop): extra moves for a land unit to cross a river, at
 	// most all its moves. Not for the units that ignore river penalties (isRiver: Amphibious) or terrain costs. Roads with
 	// Bridge Building are below, so they still avoid this.
 	if (GC.getRIVER_CROSSING_MOVE_COST() > 0 && pUnit->getDomainType() == DOMAIN_LAND && !(pUnit->isRiver()) && !(pUnit->ignoreTerrainCost()))
@@ -3830,7 +2898,7 @@ int CvPlot::movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot) const
 		}
 	}
 
-	// iEnemyMoveCostInBorders of the traits of the owner of this plot (added by this mod): extra moves for a land unit at war
+	// iEnemyMoveCostInBorders of the traits of the owner of this plot (added by Trait Workshop): extra moves for a land unit at war
 	// with the owner, at most all its moves. The roads below are not usable by enemies anyway (but by units that can use them)
 	if (pUnit->getDomainType() == DOMAIN_LAND && isOwned() && GET_TEAM(pUnit->getTeam()).isAtWar(getTeam()))
 	{
@@ -3841,7 +2909,7 @@ int CvPlot::movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot) const
 		}
 	}
 
-	// The routes of the plots, or the features that count as routes (getUnitRouteType, added by this mod)
+	// The routes of the plots, or the features that count as routes (getUnitRouteType, added by Trait Workshop)
 	RouteTypes eFromRoute = pFromPlot->getUnitRouteType(pUnit);
 	RouteTypes eToRoute = getUnitRouteType(pUnit);
 
@@ -3852,7 +2920,7 @@ int CvPlot::movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot) const
 		iRouteFlatCost = std::max((GC.getRouteInfo(eFromRoute).getFlatMovementCost() * pUnit->baseMoves()),
 			                   (GC.getRouteInfo(eToRoute).getFlatMovementCost() * pUnit->baseMoves()));
 
-		// iRouteMovementModifierInBorders of the traits of the owner of the unit (added by this mod): both plots in the
+		// iRouteMovementModifierInBorders of the traits of the owner of the unit (added by Trait Workshop): both plots in the
 		// territory of its team
 		if (pFromPlot->getTeam() == pUnit->getTeam() && getTeam() == pUnit->getTeam())
 		{
@@ -3967,7 +3035,7 @@ bool CvPlot::isWithinCultureRange(PlayerTypes ePlayer) const
 		}
 	}
 
-	// iCultureRange of the improvements of ePlayer around (added by this mod)
+	// iCultureRange of the improvements of ePlayer around (added by Trait Workshop)
 	if (isImprovementCultureRange(ePlayer))
 	{
 		return true;
@@ -4051,7 +3119,7 @@ PlayerTypes CvPlot::calculateCulturalOwner() const
 				{
 					pLoopCity = pLoopPlot->getPlotCity();
 
-					if ((pLoopCity != NULL) && (iI < pLoopCity->getNumCityPlots())) // within the radius of that city (added by this mod)
+					if ((pLoopCity != NULL) && (iI < pLoopCity->getNumCityPlots())) // within the radius of that city (added by Trait Workshop)
 					{
 						if (pLoopCity->getTeam() == GET_PLAYER(eBestPlayer).getTeam() || GET_TEAM(GET_PLAYER(eBestPlayer).getTeam()).isVassal(pLoopCity->getTeam()))
 						{
@@ -4267,45 +3335,6 @@ bool CvPlot::isVisibleToCivTeam() const
 			{
 				return true;
 			}
-		}
-	}
-
-	return false;
-}
-
-
-// Barbarian/bSpawnInSight of the traits (added by this mod): as isVisibleToCivTeam, without those teams
-bool CvPlot::isVisibleToSpawnBlockingTeam() const
-{
-	int iI;
-
-	for (iI = 0; iI < MAX_CIV_TEAMS; ++iI)
-	{
-		if (GET_TEAM((TeamTypes)iI).isAlive() && isVisible(((TeamTypes)iI), false) && !GET_TEAM((TeamTypes)iI).isBarbarianSpawnInSight())
-		{
-			return true;
-		}
-	}
-
-	return false;
-}
-
-
-// Barbarian/bSpawnInSight of the traits (added by this mod): whether a unit of a team without it is here
-bool CvPlot::isSpawnBlockingUnit() const
-{
-	CLLNode<IDInfo>* pUnitNode;
-	CvUnit* pLoopUnit;
-
-	pUnitNode = headUnitNode();
-	while (pUnitNode != NULL)
-	{
-		pLoopUnit = ::getUnit(pUnitNode->m_data);
-		pUnitNode = nextUnitNode(pUnitNode);
-
-		if (pLoopUnit != NULL && !GET_TEAM(pLoopUnit->getTeam()).isBarbarianSpawnInSight())
-		{
-			return true;
 		}
 	}
 
@@ -4662,74 +3691,14 @@ bool CvPlot::isRoute() const
 }
 
 
-// The route a feature of this plot counts as, from the traits of the owner (FeatureRoutes, added by this mod)
-RouteTypes CvPlot::getFeatureRouteType() const
-{
-	if (getFeatureType() == NO_FEATURE || !isOwned())
-	{
-		return NO_ROUTE;
-	}
-
-	return GET_PLAYER(getOwnerINLINE()).getFeatureRouteType(getFeatureType());
-}
-
-
-// The route the unit moves along here (added by this mod): the route of the plot unless it is an enemy's (BtS), or the
-// route of the feature for the units of the owner's team (FeatureRoutes), whichever is better
-RouteTypes CvPlot::getUnitRouteType(const CvUnit* pUnit) const
-{
-	RouteTypes eRoute = NO_ROUTE;
-	RouteTypes eFeatureRoute;
-
-	if (isRoute())
-	{
-		if (!pUnit->isEnemy(getTeam(), this) || pUnit->isEnemyRoute())
-		{
-			eRoute = getRouteType();
-		}
-	}
-
-	if (pUnit->getTeam() == getTeam())
-	{
-		eFeatureRoute = getFeatureRouteType();
-
-		if (eFeatureRoute != NO_ROUTE && (eRoute == NO_ROUTE || GC.getRouteInfo(eFeatureRoute).getValue() > GC.getRouteInfo(eRoute).getValue()))
-		{
-			eRoute = eFeatureRoute;
-		}
-	}
-
-	return eRoute;
-}
-
-
 bool CvPlot::isValidRoute(const CvUnit* pUnit) const
 {
 	return (getUnitRouteType(pUnit) != NO_ROUTE);
 }
 
 
-// A route for the trade network of the team: the route of the plot, or a feature that counts as a route in the territory
-// of the team (FeatureRoutes, added by this mod)
-bool CvPlot::isNetworkRoute(TeamTypes eTeam) const
-{
-	if (isRoute())
-	{
-		return true;
-	}
 
-	// The peaks of a range with tunnels count as routes (bTunnel, added by this mod). Joined to other plots only at the
-	// entrances (isTradeNetworkConnected)
-	if (isTunnelActive())
-	{
-		return true;
-	}
-
-	return (eTeam != NO_TEAM && getTeam() == eTeam && getFeatureRouteType() != NO_ROUTE);
-}
-
-
-// TerrainTrades of TERRAIN_HILL / TERRAIN_PEAK (traits, added by this mod): these graphical only terrains stand for hill and
+// TerrainTrades of TERRAIN_HILL / TERRAIN_PEAK (traits, added by Trait Workshop): these graphical only terrains stand for hill and
 // peak plots, as for the trait TerrainYieldChanges
 static bool isPlotShapeTerrainTrade(const CvPlot* pPlot, TeamTypes eTeam)
 {
@@ -4740,8 +3709,8 @@ static bool isPlotShapeTerrainTrade(const CvPlot* pPlot, TeamTypes eTeam)
 
 bool CvPlot::isTradeNetworkImpassable(TeamTypes eTeam) const
 {
-	// isImprovementPassable added by this mod; and a peak whose TERRAIN_PEAK connects the trade network (traits, added by this
-	// mod), or that has tunnels (bTunnel, added by this mod)
+	// isImprovementPassable added by Trait Workshop; and a peak whose TERRAIN_PEAK connects the trade network (traits, added by this
+	// mod), or that has tunnels (bTunnel, added by Trait Workshop)
 	return (isImpassable() && !isImprovementPassable() && !isRiverNetwork(eTeam) && !(isPeak() && isPlotShapeTerrainTrade(this, eTeam)) && !isTunnelActive());
 }
 
@@ -4775,7 +3744,7 @@ bool CvPlot::isNetworkTerrain(TeamTypes eTeam) const
 		return true;
 	}
 
-	// TERRAIN_HILL / TERRAIN_PEAK stand for hill and peak plots (added by this mod)
+	// TERRAIN_HILL / TERRAIN_PEAK stand for hill and peak plots (added by Trait Workshop)
 	if (isPlotShapeTerrainTrade(this, eTeam))
 	{
 		return true;
@@ -4795,7 +3764,7 @@ bool CvPlot::isNetworkTerrain(TeamTypes eTeam) const
 
 bool CvPlot::isBonusNetwork(TeamTypes eTeam) const
 {
-	// A feature that counts as a route too (FeatureRoutes, added by this mod)
+	// A feature that counts as a route too (FeatureRoutes, added by Trait Workshop)
 	if (isNetworkRoute(eTeam))
 	{
 		return true;
@@ -4868,8 +3837,8 @@ bool CvPlot::isTradeNetworkConnected(const CvPlot* pPlot, TeamTypes eTeam) const
 		}
 	}
 
-	// Features that count as routes too (FeatureRoutes, added by this mod). The peaks with tunnels join other plots only at
-	// the entrances (isTunnelStep, added by this mod)
+	// Features that count as routes too (FeatureRoutes, added by Trait Workshop). The peaks with tunnels join other plots only at
+	// the entrances (isTunnelStep, added by Trait Workshop)
 	if (isNetworkRoute(eTeam))
 	{
 		if (pPlot->isNetworkRoute(eTeam) && isTunnelStep(pPlot))
@@ -4946,7 +3915,7 @@ bool CvPlot::isValidDomainForAction(const CvUnit& unit) const
 	switch (unit.getDomainType())
 	{
 	case DOMAIN_SEA:
-		return (isWater() || unit.canMoveAllTerrain() || unit.canSailOnRiver(this));	// a ship on a river (bRiverNavigation, added by this mod) defends itself there as at sea
+		return (isWater() || unit.canMoveAllTerrain() || unit.canSailOnRiver(this));	// a ship on a river (bRiverNavigation, added by Trait Workshop) defends itself there as at sea
 		break;
 
 	case DOMAIN_AIR:
@@ -4955,7 +3924,7 @@ bool CvPlot::isValidDomainForAction(const CvUnit& unit) const
 
 	case DOMAIN_LAND:
 	case DOMAIN_IMMOBILE:
-		return (!isWater() || unit.canMoveAllTerrain() || unit.canEnterImpassablePlot(this));	// ImpassablePlotPassages: land units on ice (added by this mod)
+		return (!isWater() || unit.canMoveAllTerrain() || unit.canEnterImpassablePlot(this));	// ImpassablePlotPassages: land units on ice (added by Trait Workshop)
 		break;
 
 	default:
@@ -4967,79 +3936,6 @@ bool CvPlot::isValidDomainForAction(const CvUnit& unit) const
 }
 
 
-// A land unit can enter this plot even if it is impassable (added by this mod). isImpassable() stays true: it also keeps
-// cities, yields and other improvements off the plot
-bool CvPlot::isImprovementPassable() const
-{
-	return (getImprovementType() != NO_IMPROVEMENT && GC.getImprovementInfo(getImprovementType()).isMakesPassable());
-}
-
-// Tunnels through the mountain ranges (bTunnel of the improvements, added by this mod). A range is the peaks joined to each
-// other (CvMap::calculatePeakRanges). With two entrances or more, its peaks are passable for the land units that can use the
-// tunnel there (CvUnit::canUseTunnel: as roads, not in the territory of an enemy at war without isEnemyRoute), at the least
-// cost, but they cannot stop there; they count as routes for the trade network. Units and the trade network go between the
-// range and the other plots only at an entrance.
-bool CvPlot::isTunnelEntrance() const
-{
-	return (isPeak() && getImprovementType() != NO_IMPROVEMENT && GC.getImprovementInfo(getImprovementType()).isTunnel());
-}
-
-int CvPlot::getPeakRangeTunnels() const
-{
-	if (!isPeak())
-	{
-		return 0;
-	}
-
-	return GC.getMapINLINE().getPeakRangeTunnels(GC.getMapINLINE().getPlotPeakRange(GC.getMapINLINE().plotNumINLINE(getX_INLINE(), getY_INLINE())));
-}
-
-bool CvPlot::isTunnelActive() const
-{
-	return (isPeak() && getPeakRangeTunnels() >= 2);
-}
-
-// A step between this plot and the adjacent pToPlot, for the units that go through the tunnel and for the trade network:
-// within a range, or at an entrance
-bool CvPlot::isTunnelStep(const CvPlot* pToPlot) const
-{
-	bool bFrom = isTunnelActive();
-	bool bTo = pToPlot->isTunnelActive();
-
-	if (bFrom == bTo)
-	{
-		return true;	// both in the range (adjacent peaks are in the same one), or neither
-	}
-
-	return (bFrom ? isTunnelEntrance() : pToPlot->isTunnelEntrance());
-}
-
-// After a tunnel entrance or a peak changes: the ranges, the trade network of every player and the paths
-void CvPlot::updateTunnels()
-{
-	int iI;
-
-	GC.getMapINLINE().setPeakRangesDirty();
-
-	// Building the map: the plot groups and the paths come later
-	if (!GC.getGameINLINE().isFinalInitialized())
-	{
-		return;
-	}
-
-	for (iI = 0; iI < MAX_PLAYERS; iI++)
-	{
-		if (GET_PLAYER((PlayerTypes)iI).isAlive())
-		{
-			GET_PLAYER((PlayerTypes)iI).updatePlotGroups();
-		}
-	}
-
-	gDLL->getFAStarIFace()->ForceReset(&GC.getPathFinder());
-	gDLL->getFAStarIFace()->ForceReset(&GC.getInterfacePathFinder());
-}
-
-
 bool CvPlot::isImpassable() const
 {
 	if (isPeak())
@@ -5047,7 +3943,7 @@ bool CvPlot::isImpassable() const
 		return true;
 	}
 
-	// bImpassable of the improvement (added by this mod)
+	// bImpassable of the improvement (added by Trait Workshop)
 	if (getImprovementType() != NO_IMPROVEMENT && GC.getImprovementInfo(getImprovementType()).isImpassable())
 	{
 		return true;
@@ -5702,13 +4598,13 @@ bool CvPlot::isPotentialCityWork() const
 }
 
 
-// A city of pArea could work this plot (changed by this mod: with the largest radius the XML allows)
+// A city of pArea could work this plot (changed by Trait Workshop: with the largest radius the XML allows)
 bool CvPlot::isPotentialCityWorkForArea(CvArea* pArea) const
 {
 	return isPotentialCityWorkForArea(pArea, GC.getMaxCityPlotRadius());
 }
 
-// A city of pArea with iRadius could work this plot (added by this mod)
+// A city of pArea with iRadius could work this plot (added by Trait Workshop)
 bool CvPlot::isPotentialCityWorkForArea(CvArea* pArea, int iRadius) const
 {
 	PROFILE_FUNC();
@@ -5746,7 +4642,7 @@ void CvPlot::updatePotentialCityWork()
 
 	bValid = false;
 
-	// Any city could work this plot: the largest radius the XML allows (changed by this mod)
+	// Any city could work this plot: the largest radius the XML allows (changed by Trait Workshop)
 	for (iI = 0; iI < calculateNumCityPlots(GC.getMaxCityPlotRadius()); ++iI)
 	{
 		pLoopPlot = plotCity(getX_INLINE(), getY_INLINE(), iI);
@@ -5850,7 +4746,7 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 
 	if (getOwnerINLINE() != eNewValue)
 	{
-		// Labyrinth (added by this mod): the walls of a plot go with its owner
+		// Labyrinth (added by Trait Workshop): the walls of a plot go with its owner
 		clearLabyrinthWalls();
 
 		GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_PLOT_OWNER_CHANGE, eNewValue, (char*)NULL, getX_INLINE(), getY_INLINE());
@@ -5925,7 +4821,7 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 
 			if (isOwned())
 			{
-				changeAdjacentSight(getTeam(), getOwnerVisibilityRange(), false, NULL, bUpdatePlotGroup);	// with iPlotVisibilityChange (added by this mod)
+				changeAdjacentSight(getTeam(), getOwnerVisibilityRange(), false, NULL, bUpdatePlotGroup);	// with iPlotVisibilityChange (added by Trait Workshop)
 
 				if (area())
 				{
@@ -5979,7 +4875,7 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 
 			if (isOwned())
 			{
-				changeAdjacentSight(getTeam(), getOwnerVisibilityRange(), true, NULL, bUpdatePlotGroup);	// with iPlotVisibilityChange (added by this mod)
+				changeAdjacentSight(getTeam(), getOwnerVisibilityRange(), true, NULL, bUpdatePlotGroup);	// with iPlotVisibilityChange (added by Trait Workshop)
 
 				if (area())
 				{
@@ -6005,7 +4901,7 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 
 				updatePlotGroupBonus(true);
 
-				// TerritoryRoutes of the traits of the new owner (added by this mod): a route, once, when the plot becomes ours
+				// TerritoryRoutes of the traits of the new owner (added by Trait Workshop): a route, once, when the plot becomes ours
 				// (no tech needed; a pillaged route is not rebuilt). A better route stays
 				RouteTypes eTerritoryRoute = GET_PLAYER(getOwnerINLINE()).getTerritoryRouteType(this);
 				if (eTerritoryRoute != NO_ROUTE && (getRouteType() == NO_ROUTE || GC.getRouteInfo(getRouteType()).getValue() < GC.getRouteInfo(eTerritoryRoute).getValue()))
@@ -6037,7 +4933,7 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 
 			updateIrrigated();
 			updateYield();
-			updateAdjacentPlotYields(NO_IMPROVEMENT);	// AdjacentPlotYieldChanges (added by this mod)
+			updateAdjacentPlotYields(NO_IMPROVEMENT);	// AdjacentPlotYieldChanges (added by Trait Workshop)
 
 			if (bUpdatePlotGroup)
 			{
@@ -6113,24 +5009,6 @@ bool CvPlot::isPeak() const
 }
 
 
-// The terrain that stands for the shape of the plot in the tags of this mod (added by this mod): TERRAIN_PEAK for a peak,
-// TERRAIN_HILL for a hill, NO_TERRAIN for flat land and water
-TerrainTypes CvPlot::getShapeTerrain() const
-{
-	if (isPeak())
-	{
-		return getPeakTerrain();
-	}
-
-	if (isHills())
-	{
-		return getHillTerrain();
-	}
-
-	return NO_TERRAIN;
-}
-
-
 void CvPlot::setPlotType(PlotTypes eNewValue, bool bRecalculate, bool bRebuildGraphics)
 {
 	CvArea* pNewArea;
@@ -6153,7 +5031,7 @@ void CvPlot::setPlotType(PlotTypes eNewValue, bool bRecalculate, bool bRebuildGr
 
 		updateSeeFromSight(false, true);
 
-		// The mountain ranges of the tunnels (added by this mod)
+		// The mountain ranges of the tunnels (added by Trait Workshop)
 		bool bPeakChange = ((getPlotType() == PLOT_PEAK) != (eNewValue == PLOT_PEAK));
 
 		m_ePlotType = eNewValue;
@@ -6375,7 +5253,7 @@ void CvPlot::setPlotType(PlotTypes eNewValue, bool bRecalculate, bool bRebuildGr
 			//gDLL->getEngineIFace()->SetDirty(GlobeTexture_DIRTY_BIT, true);
 
 			updateFeatureSymbol();
-			recreatePlotBuilder();	// changed by this mod: was setLayoutDirty(true)
+			recreatePlotBuilder();	// changed by Trait Workshop: was setLayoutDirty(true)
 			updateRouteSymbol(false, true);
 			updateRiverSymbol(false, true);
 		}
@@ -6428,7 +5306,7 @@ void CvPlot::setTerrainType(TerrainTypes eNewValue, bool bRecalculate, bool bReb
 			gDLL->getEngineIFace()->RebuildPlot(getX_INLINE(), getY_INLINE(),false,true);
 			//gDLL->getEngineIFace()->SetDirty(MinimapTexture_DIRTY_BIT, true); //minimap does a partial update
 			//gDLL->getEngineIFace()->SetDirty(GlobeTexture_DIRTY_BIT, true);
-			recreatePlotBuilder();	// added by this mod
+			recreatePlotBuilder();	// added by Trait Workshop
 		}
 
 		if (GC.getTerrainInfo(getTerrainType()).isWater() != isWater())
@@ -6487,7 +5365,7 @@ void CvPlot::setFeatureType(FeatureTypes eNewValue, int iVariety)
 			updateSeeFromSight(false, true);
 		}
 
-		// FeatureRoutes (added by this mod): the trade network changes when the feature starts or stops counting as a route
+		// FeatureRoutes (added by Trait Workshop): the trade network changes when the feature starts or stops counting as a route
 		bool bOldFeatureRoute = (getFeatureRouteType() != NO_ROUTE);
 		bool bNewFeatureRoute = (eNewValue != NO_FEATURE && isOwned() && GET_PLAYER(getOwnerINLINE()).getFeatureRouteType(eNewValue) != NO_ROUTE);
 
@@ -6507,7 +5385,7 @@ void CvPlot::setFeatureType(FeatureTypes eNewValue, int iVariety)
 
 		updateYield();
 
-		// The improvements around that count this feature (AdjacentFeatureYieldChanges, added by this mod)
+		// The improvements around that count this feature (AdjacentFeatureYieldChanges, added by Trait Workshop)
 		updateAdjacentImprovementYields();
 
 		if (bUpdateSight)
@@ -6605,13 +5483,13 @@ BonusTypes CvPlot::getBonusType(TeamTypes eTeam) const
 	{
 		if (m_eBonusType != NO_BONUS)
 		{
-			// PrereqOrTraits of the bonus (added by this mod)
+			// PrereqOrTraits of the bonus (added by Trait Workshop)
 			if (!GET_TEAM(eTeam).hasBonusTraits((BonusTypes)m_eBonusType))
 			{
 				return NO_BONUS;
 			}
 
-			// RevealBonuses of the traits (added by this mod): last, it is the slowest
+			// RevealBonuses of the traits (added by Trait Workshop): last, it is the slowest
 			if (!GET_TEAM(eTeam).isHasTech((TechTypes)(GC.getBonusInfo((BonusTypes)m_eBonusType).getTechReveal())) && !GET_TEAM(eTeam).isForceRevealedBonus((BonusTypes)m_eBonusType) && !GET_TEAM(eTeam).isTraitRevealedBonus((BonusTypes)m_eBonusType))
 			{
 				return NO_BONUS;
@@ -6679,24 +5557,13 @@ void CvPlot::setBonusType(BonusTypes eNewValue)
 		updateYield();
 
 		setLayoutDirty(true);
-		// The plots beside draw the walls on the edges of a plot with a bonus (added by this mod: CvPlot::getEdgeWallPicture)
+		// The plots beside draw the walls on the edges of a plot with a bonus (added by Trait Workshop: CvPlot::getEdgeWallPicture)
 		setEdgeWallLayoutDirty();
 		
 		gDLL->getInterfaceIFace()->setDirty(GlobeLayer_DIRTY_BIT, true);
 	}
 }
 
-
-// The plot has the improvement, or one that replaces it (ReplacedImprovement; added by this mod)
-bool CvPlot::isImprovementOrReplacing(ImprovementTypes eImprovement) const
-{
-	if (getImprovementType() == NO_IMPROVEMENT)
-	{
-		return false;
-	}
-
-	return (getImprovementType() == eImprovement || GC.getImprovementInfo(getImprovementType()).getReplacedImprovement() == eImprovement);
-}
 
 ImprovementTypes CvPlot::getImprovementType() const
 {
@@ -6723,7 +5590,7 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue)
 			}
 		}
 
-		// iPlotVisibilityChange (added by this mod): the owner's sight from the plot changes with the improvement
+		// iPlotVisibilityChange (added by Trait Workshop): the owner's sight from the plot changes with the improvement
 		bool bVisibilityChange = (isOwned() && ((eOldImprovement != NO_IMPROVEMENT && GC.getImprovementInfo(eOldImprovement).getPlotVisibilityChange() != 0) ||
 			(eNewValue != NO_IMPROVEMENT && GC.getImprovementInfo(eNewValue).getPlotVisibilityChange() != 0)));
 		if (bVisibilityChange)
@@ -6746,7 +5613,7 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue)
 		}
 
 		setUpgradeProgress(0);
-		m_iTransformProgress = 0;	// Transform of the improvements (added by this mod)
+		m_iTransformProgress = 0;	// Transform of the improvements (added by Trait Workshop)
 
 		for (iI = 0; iI < MAX_TEAMS; ++iI)
 		{
@@ -6774,17 +5641,17 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue)
 		updateIrrigated();
 		updateYield();
 
-		// The improvements around that count this one (AdjacentImprovementYieldChanges, added by this mod)
+		// The improvements around that count this one (AdjacentImprovementYieldChanges, added by Trait Workshop)
 		updateAdjacentImprovementYields();
-		updateAdjacentPlotYields(eOldImprovement);	// AdjacentPlotYieldChanges (added by this mod)
+		updateAdjacentPlotYields(eOldImprovement);	// AdjacentPlotYieldChanges (added by Trait Workshop)
 
-		// Tunnel entrances (bTunnel, added by this mod)
+		// Tunnel entrances (bTunnel, added by Trait Workshop)
 		if ((eOldImprovement != NO_IMPROVEMENT && GC.getImprovementInfo(eOldImprovement).isTunnel()) || (eNewValue != NO_IMPROVEMENT && GC.getImprovementInfo(eNewValue).isTunnel()))
 		{
 			updateTunnels();
 		}
 
-		// isTradeNetworkImpassable depends on it (added by this mod)
+		// isTradeNetworkImpassable depends on it (added by Trait Workshop)
 		if ((eOldImprovement != NO_IMPROVEMENT && GC.getImprovementInfo(eOldImprovement).isMakesPassable()) || isImprovementPassable())
 		{
 			updatePlotGroup();
@@ -6849,14 +5716,14 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue)
 
 		gDLL->getInterfaceIFace()->setDirty(CitizenButtons_DIRTY_BIT, true);
 
-		// PyOnImprovementChanged of the traits of the plot owner (added by this mod): builds, upgrades, pillage, events.
+		// PyOnImprovementChanged of the traits of the plot owner (added by Trait Workshop): builds, upgrades, pillage, events.
 		// Before the culture of the old improvement can change the owner
 		if (isOwned() && GC.getGameINLINE().isFinalInitialized())
 		{
 			GET_PLAYER(getOwnerINLINE()).doImprovementChangedPythonHook(this, eOldImprovement, getImprovementType());
 		}
 
-		// iCulture and iCultureRange (added by this mod): the plots only the old improvement kept within the culture range of
+		// iCulture and iCultureRange (added by Trait Workshop): the plots only the old improvement kept within the culture range of
 		// the owner may leave the borders. Last, as it can change the owner of this plot too
 		if (eOldImprovement != NO_IMPROVEMENT && GC.getImprovementInfo(eOldImprovement).getCulture() > 0)
 		{
@@ -7075,7 +5942,7 @@ void CvPlot::updateWorkingCity()
 			{
 				pLoopCity = pLoopPlot->getPlotCity();
 
-				if ((pLoopCity != NULL) && (iI < pLoopCity->getNumCityPlots())) // within the radius of that city (added by this mod)
+				if ((pLoopCity != NULL) && (iI < pLoopCity->getNumCityPlots())) // within the radius of that city (added by Trait Workshop)
 				{
 					if (pLoopCity->getOwnerINLINE() == getOwnerINLINE())
 					{
@@ -7306,293 +6173,6 @@ int CvPlot::calculateTotalBestNatureYield(TeamTypes eTeam) const
 }
 
 
-// The adjacent plots that are peaks (added by this mod)
-int CvPlot::getNumAdjacentPeaks() const
-{
-	CvPlot* pAdjacentPlot;
-	int iCount = 0;
-	int iI;
-
-	for (iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
-	{
-		pAdjacentPlot = plotDirection(getX_INLINE(), getY_INLINE(), ((DirectionTypes)iI));
-
-		if (pAdjacentPlot != NULL && pAdjacentPlot->isPeak())
-		{
-			iCount++;
-		}
-	}
-
-	return iCount;
-}
-
-// The improvement, or an improvement it upgrades into, such as a hamlet for a cottage (added by this mod)
-static bool isImprovementOrUpgrade(ImprovementTypes eImprovement, ImprovementTypes eBase)
-{
-	int iCount = 0;
-
-	while (eBase != NO_IMPROVEMENT && iCount <= GC.getNumImprovementInfos())
-	{
-		if (eBase == eImprovement)
-		{
-			return true;
-		}
-		eBase = (ImprovementTypes)GC.getImprovementInfo(eBase).getImprovementUpgrade();
-		iCount++;
-	}
-
-	return false;
-}
-
-// The same line of improvements: the same final upgrade, as canBuild compares the improvement already on the plot
-// (added by this mod)
-static bool isSameImprovementLine(ImprovementTypes eImprovement, ImprovementTypes eOther)
-{
-	ImprovementTypes eFinal;
-
-	if (eImprovement == NO_IMPROVEMENT || eOther == NO_IMPROVEMENT)
-	{
-		return false;
-	}
-
-	if (eImprovement == eOther)
-	{
-		return true;
-	}
-
-	eFinal = finalImprovementUpgrade(eImprovement);
-
-	return (eFinal != NO_IMPROVEMENT && eFinal == finalImprovementUpgrade(eOther));
-}
-
-// AdjacentImprovementYieldChanges and AdjacentFeatureYieldChanges of the improvement (added by this mod): for each of the
-// 8 adjacent plots, the yields of the improvement on it (or of an improvement it upgrades into: a listed cottage counts a
-// hamlet too) and of its feature. Whoever owns the adjacent plots
-int CvPlot::getImprovementAdjacentYieldChange(ImprovementTypes eImprovement, YieldTypes eYield) const
-{
-	CvImprovementInfo& kImprovement = GC.getImprovementInfo(eImprovement);
-	CvPlot* pAdjacentPlot;
-	ImprovementTypes eAdjacentImprovement;
-	int iYield = 0;
-	int iI;
-	int iJ;
-
-	for (iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
-	{
-		pAdjacentPlot = plotDirection(getX_INLINE(), getY_INLINE(), ((DirectionTypes)iI));
-		if (pAdjacentPlot == NULL)
-		{
-			continue;
-		}
-
-		eAdjacentImprovement = pAdjacentPlot->getImprovementType();
-		if (eAdjacentImprovement != NO_IMPROVEMENT)
-		{
-			for (iJ = 0; iJ < GC.getNumImprovementInfos(); iJ++)
-			{
-				if (kImprovement.getAdjacentImprovementYieldChange(iJ, eYield) != 0 && isImprovementOrUpgrade(eAdjacentImprovement, (ImprovementTypes)iJ))
-				{
-					iYield += kImprovement.getAdjacentImprovementYieldChange(iJ, eYield);
-				}
-			}
-		}
-
-		if (pAdjacentPlot->getFeatureType() != NO_FEATURE)
-		{
-			iYield += kImprovement.getAdjacentFeatureYieldChange(pAdjacentPlot->getFeatureType(), eYield);
-		}
-	}
-
-	return iYield;
-}
-
-// The yields of the improvements around that count this plot (AdjacentImprovementYieldChanges, AdjacentFeatureYieldChanges.
-// Added by this mod): when the improvement or the feature of this plot changes
-void CvPlot::updateAdjacentImprovementYields()
-{
-	CvPlot* pAdjacentPlot;
-	int iI;
-
-	for (iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
-	{
-		pAdjacentPlot = plotDirection(getX_INLINE(), getY_INLINE(), ((DirectionTypes)iI));
-		if (pAdjacentPlot != NULL && pAdjacentPlot->getImprovementType() != NO_IMPROVEMENT && GC.getImprovementInfo(pAdjacentPlot->getImprovementType()).isAdjacentYieldChanges())
-		{
-			pAdjacentPlot->updateYield();
-		}
-	}
-}
-
-// AdjacentPlotYieldChanges of the improvements on the adjacent plots of ePlayer (added by this mod). The terrain of this plot
-// counts, and TERRAIN_HILL / TERRAIN_PEAK for hill and peak plots. bDisplay: what the active team has seen
-int CvPlot::getAdjacentPlotYieldChange(YieldTypes eYield, PlayerTypes ePlayer, bool bDisplay) const
-{
-	CvPlot* pAdjacentPlot;
-	ImprovementTypes eAdjacentImprovement;
-	PlayerTypes eAdjacentOwner;
-	TerrainTypes eShapeTerrain;
-	int iYield = 0;
-	int iI;
-
-	if (ePlayer == NO_PLAYER)
-	{
-		return 0;
-	}
-
-	eShapeTerrain = getShapeTerrain();
-
-	for (iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
-	{
-		pAdjacentPlot = plotDirection(getX_INLINE(), getY_INLINE(), ((DirectionTypes)iI));
-		if (pAdjacentPlot == NULL)
-		{
-			continue;
-		}
-
-		if (bDisplay)
-		{
-			eAdjacentImprovement = pAdjacentPlot->getRevealedImprovementType(GC.getGameINLINE().getActiveTeam(), false);
-			eAdjacentOwner = pAdjacentPlot->getRevealedOwner(GC.getGameINLINE().getActiveTeam(), false);
-		}
-		else
-		{
-			eAdjacentImprovement = pAdjacentPlot->getImprovementType();
-			eAdjacentOwner = pAdjacentPlot->getOwnerINLINE();
-		}
-
-		if (eAdjacentImprovement == NO_IMPROVEMENT || eAdjacentOwner != ePlayer || !GC.getImprovementInfo(eAdjacentImprovement).isAdjacentPlotYieldChanges())
-		{
-			continue;
-		}
-
-		CvImprovementInfo& kImprovement = GC.getImprovementInfo(eAdjacentImprovement);
-		if (!isPeak())
-		{
-			iYield += kImprovement.getAdjacentPlotYieldChange(getTerrainType(), eYield);
-		}
-		if (eShapeTerrain != NO_TERRAIN)
-		{
-			iYield += kImprovement.getAdjacentPlotYieldChange(eShapeTerrain, eYield);
-		}
-	}
-
-	return iYield;
-}
-
-// The yields of the adjacent plots, when the improvement or the owner of this plot changes (AdjacentPlotYieldChanges, added by
-// this mod). eOldImprovement: the improvement before the change, or NO_IMPROVEMENT
-void CvPlot::updateAdjacentPlotYields(ImprovementTypes eOldImprovement)
-{
-	CvPlot* pAdjacentPlot;
-	int iI;
-
-	if ((eOldImprovement == NO_IMPROVEMENT || !GC.getImprovementInfo(eOldImprovement).isAdjacentPlotYieldChanges()) &&
-		(getImprovementType() == NO_IMPROVEMENT || !GC.getImprovementInfo(getImprovementType()).isAdjacentPlotYieldChanges()))
-	{
-		return;
-	}
-
-	for (iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
-	{
-		pAdjacentPlot = plotDirection(getX_INLINE(), getY_INLINE(), ((DirectionTypes)iI));
-		if (pAdjacentPlot != NULL)
-		{
-			pAdjacentPlot->updateYield();
-		}
-	}
-}
-
-// The limits on the number of an improvement (added by this mod), checked when a build starts and each turn of it
-// (CvPlot::canBuild without bTestVisible; upgrades of improvements are not checked). The same line counts: a hamlet for a
-// cottage.
-// - iUniqueRange: no improvement of the same line within this distance (plotDistance; 1 is the 8 adjacent plots)
-// - iMaxPerCity: in the radius of each city of ePlayer that can work this plot, fewer than this many of the same line
-// - iMaxPerPlayer: fewer than this many of the same line in the territory of ePlayer (CvPlayer::getImprovementCount, which
-//   counts the plots the player owns)
-ImprovementLimitTypes CvPlot::getImprovementLimit(ImprovementTypes eImprovement, PlayerTypes ePlayer) const
-{
-	CvImprovementInfo& kImprovement = GC.getImprovementInfo(eImprovement);
-	CvPlot* pLoopPlot;
-	CvPlot* pCityPlot;
-	CvCity* pLoopCity;
-	int iRange = kImprovement.getUniqueRange();
-	int iCount;
-	int iDX;
-	int iDY;
-	int iI;
-	int iJ;
-
-	if (iRange > 0)
-	{
-		for (iDX = -iRange; iDX <= iRange; iDX++)
-		{
-			for (iDY = -iRange; iDY <= iRange; iDY++)
-			{
-				pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
-				if (pLoopPlot != NULL && pLoopPlot != this && plotDistance(getX_INLINE(), getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()) <= iRange)
-				{
-					if (isSameImprovementLine(pLoopPlot->getImprovementType(), eImprovement))
-					{
-						return IMPROVEMENT_LIMIT_RANGE;
-					}
-				}
-			}
-		}
-	}
-
-	if (kImprovement.getMaxPerCity() > 0 && ePlayer != NO_PLAYER)
-	{
-		for (iI = 0; iI < NUM_MAX_CITY_PLOTS; iI++)
-		{
-			pLoopPlot = plotCity(getX_INLINE(), getY_INLINE(), iI);
-			if (pLoopPlot == NULL)
-			{
-				continue;
-			}
-
-			pLoopCity = pLoopPlot->getPlotCity();
-			if (pLoopCity == NULL || pLoopCity->getOwnerINLINE() != ePlayer || iI >= pLoopCity->getNumCityPlots())
-			{
-				continue;
-			}
-
-			iCount = 0;
-			for (iJ = 0; iJ < pLoopCity->getNumCityPlots(); iJ++)
-			{
-				pCityPlot = pLoopCity->getCityIndexPlot(iJ);
-				if (pCityPlot != NULL && pCityPlot != this && isSameImprovementLine(pCityPlot->getImprovementType(), eImprovement))
-				{
-					iCount++;
-				}
-			}
-
-			if (iCount >= kImprovement.getMaxPerCity())
-			{
-				return IMPROVEMENT_LIMIT_CITY;
-			}
-		}
-	}
-
-	if (kImprovement.getMaxPerPlayer() > 0 && ePlayer != NO_PLAYER)
-	{
-		iCount = 0;
-		for (iI = 0; iI < GC.getNumImprovementInfos(); iI++)
-		{
-			if (isSameImprovementLine((ImprovementTypes)iI, eImprovement))
-			{
-				iCount += GET_PLAYER(ePlayer).getImprovementCount((ImprovementTypes)iI);
-			}
-		}
-
-		if (iCount >= kImprovement.getMaxPerPlayer())
-		{
-			return IMPROVEMENT_LIMIT_PLAYER;
-		}
-	}
-
-	return NO_IMPROVEMENT_LIMIT;
-}
-
 int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, YieldTypes eYield, PlayerTypes ePlayer, bool bOptimal) const
 {
 	PROFILE_FUNC();
@@ -7602,7 +6182,7 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 	int iYield;
 	int iI;
 
-	// ReplacedImprovement (added by this mod): what civics and traits give the replaced improvement. The numbers of the
+	// ReplacedImprovement (added by Trait Workshop): what civics and traits give the replaced improvement. The numbers of the
 	// improvement itself are not inherited, techs included (TechYieldChanges is on the improvement).
 	ImprovementTypes eReplaced = (ImprovementTypes)GC.getImprovementInfo(eImprovement).getReplacedImprovement();
 
@@ -7618,13 +6198,13 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 		iYield += GC.getImprovementInfo(eImprovement).getHillsYieldChange(eYield);
 	}
 
-	// AdjacentPeakYieldChanges (added by this mod)
+	// AdjacentPeakYieldChanges (added by Trait Workshop)
 	if (GC.getImprovementInfo(eImprovement).getAdjacentPeakYieldChange(eYield) != 0)
 	{
 		iYield += GC.getImprovementInfo(eImprovement).getAdjacentPeakYieldChange(eYield) * getNumAdjacentPeaks();
 	}
 
-	// AdjacentImprovementYieldChanges, AdjacentFeatureYieldChanges (added by this mod)
+	// AdjacentImprovementYieldChanges, AdjacentFeatureYieldChanges (added by Trait Workshop)
 	if (GC.getImprovementInfo(eImprovement).isAdjacentYieldChanges())
 	{
 		iYield += getImprovementAdjacentYieldChange(eImprovement, eYield);
@@ -7688,7 +6268,7 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 		{
 			iYield += GC.getImprovementInfo(eImprovement).getImprovementBonusYield(eBonus, eYield);
 
-			// Trait ImprovedBonusYieldChanges (added by this mod): the improvement trades the bonus (the mine of a gold
+			// Trait ImprovedBonusYieldChanges (added by Trait Workshop): the improvement trades the bonus (the mine of a gold
 			// bonus, not a farm on it)
 			if (GC.getImprovementInfo(eImprovement).isImprovementBonusTrade(eBonus))
 			{
@@ -7696,7 +6276,7 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 			}
 		}
 
-		// Trait ImprovementYieldChanges (added by this mod)
+		// Trait ImprovementYieldChanges (added by Trait Workshop)
 		iYield += GET_PLAYER(ePlayer).getTraitImprovementYieldChange(eImprovement, eYield);
 		if (eReplaced != NO_IMPROVEMENT)
 		{
@@ -7782,7 +6362,7 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay) const
 	if (ePlayer != NO_PLAYER)
 	{
 		iYield += calculateTraitYieldChange(eYield, ePlayer);
-		iYield += getAdjacentPlotYieldChange(eYield, ePlayer, bDisplay);	// AdjacentPlotYieldChanges (added by this mod)
+		iYield += getAdjacentPlotYieldChange(eYield, ePlayer, bDisplay);	// AdjacentPlotYieldChanges (added by Trait Workshop)
 
 		pCity = getPlotCity();
 
@@ -7861,79 +6441,6 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay) const
 	}
 
 	return std::max(0, iYield);
-}
-
-// TerrainYieldChanges / FeatureYieldChanges / RiverPlotYieldChanges of ePlayer's traits
-// (ImprovementYieldChanges are in calculateImprovementYieldChange).
-// TERRAIN_HILL and TERRAIN_PEAK are graphical only terrains that no plot has, so here they stand for hill and peak plots.
-// A hill plot gets both its terrain and TERRAIN_HILL. Impassable plots (peaks, ice) have no base yields in BtS,
-// so there only the peak or the impassable feature counts, not the terrain under it or the river.
-int CvPlot::calculateTraitYieldChange(YieldTypes eYield, PlayerTypes ePlayer) const
-{
-	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
-	TerrainTypes eHillTerrain;
-	TerrainTypes ePeakTerrain;
-	int iYield = 0;
-
-	if (isPeak())
-	{
-		ePeakTerrain = getPeakTerrain();
-		if (ePeakTerrain != NO_TERRAIN)
-		{
-			iYield += kPlayer.getTraitTerrainYieldChange(ePeakTerrain, eYield);
-			iYield += kPlayer.getTraitTerrainYieldChangePerEra(ePeakTerrain, eYield) * kPlayer.getCurrentEra();
-		}
-	}
-	else if (!isImpassable() || (getFeatureType() == NO_FEATURE))
-	{
-		// Passable, or impassable because of the terrain itself
-		iYield += kPlayer.getTraitTerrainYieldChange(getTerrainType(), eYield);
-		iYield += kPlayer.getTraitTerrainYieldChangePerEra(getTerrainType(), eYield) * kPlayer.getCurrentEra();	// TerrainYieldChangesPerEra (added by this mod)
-
-		if (isHills())
-		{
-			eHillTerrain = getHillTerrain();
-			if (eHillTerrain != NO_TERRAIN)
-			{
-				iYield += kPlayer.getTraitTerrainYieldChange(eHillTerrain, eYield);
-				iYield += kPlayer.getTraitTerrainYieldChangePerEra(eHillTerrain, eYield) * kPlayer.getCurrentEra();
-			}
-		}
-	}
-
-	if (getFeatureType() != NO_FEATURE)
-	{
-		iYield += kPlayer.getTraitFeatureYieldChange(getFeatureType(), eYield);
-	}
-
-	// Same condition as the building RiverPlotYieldChanges
-	if (isRiver() && !isImpassable())
-	{
-		iYield += kPlayer.getTraitRiverPlotYieldChange(eYield);
-
-		// RiverEdgeYieldPercents (added by this mod): % for each edge of the plot with a river, the sum rounded down
-		int iEdgePercent = kPlayer.getTraitRiverEdgeYieldPercent(eYield);
-		if (iEdgePercent != 0)
-		{
-			iYield += (getRiverEdgeCount() * iEdgePercent) / 100;
-		}
-	}
-
-	if (isLake())
-	{
-		iYield += kPlayer.getTraitLakePlotYieldChange(eYield);
-		iYield += kPlayer.getTraitLakePlotYieldChangePerEra(eYield) * kPlayer.getCurrentEra();	// LakePlotYieldChangesPerEra (added by this mod)
-	}
-
-	iYield += getAqueductYieldChange(eYield, ePlayer);	// LongAqueduct/PlotYieldChanges (added by this mod)
-
-	// BonusYieldChanges: a bonus the owner can see (its tech reveals it)
-	if (getBonusType(kPlayer.getTeam()) != NO_BONUS)
-	{
-		iYield += kPlayer.getTraitBonusYieldChange(getBonusType(kPlayer.getTeam()), eYield);
-	}
-
-	return iYield;
 }
 
 
@@ -9066,7 +7573,7 @@ void CvPlot::setRevealed(TeamTypes eTeam, bool bNewValue, bool bTerrainOnly, Tea
 			// ONEVENT - PlotRevealed
 			CvEventReporter::getInstance().plotRevealed(this, eTeam);
 
-			// ExplorationRewards of the traits (added by this mod): the players of the team count the plot. Not before the
+			// ExplorationRewards of the traits (added by Trait Workshop): the players of the team count the plot. Not before the
 			// game starts (the starting visibility), not from another team (map trades, a team joining, a colony) and not
 			// terrain only (the map revealed by a tech, the visibility of the advanced start)
 			if (bNewValue && !bTerrainOnly && eFromTeam == NO_TEAM && GC.getGameINLINE().isFinalInitialized())
@@ -9279,7 +7786,7 @@ void CvPlot::setRevealedRouteType(TeamTypes eTeam, RouteTypes eNewValue)
 
 int CvPlot::getBuildProgress(BuildTypes eBuild) const
 {
-	// RiverEdge (added by this mod): the south and east edges keep their progress on the other plot (getRiverEdgeOtherBuild)
+	// RiverEdge (added by Trait Workshop): the south and east edges keep their progress on the other plot (getRiverEdgeOtherBuild)
 	if (isRiverEdgeStoredOnOtherPlot(eBuild))
 	{
 		CvPlot* pOtherPlot;
@@ -9306,7 +7813,7 @@ bool CvPlot::changeBuildProgress(BuildTypes eBuild, int iChange, TeamTypes eTeam
 
 	bFinished = false;
 
-	// RiverEdge (added by this mod): the south and east edges keep their progress on the other plot, which digs the edge
+	// RiverEdge (added by Trait Workshop): the south and east edges keep their progress on the other plot, which digs the edge
 	if (isRiverEdgeStoredOnOtherPlot(eBuild))
 	{
 		CvPlot* pOtherPlot;
@@ -9342,13 +7849,13 @@ bool CvPlot::changeBuildProgress(BuildTypes eBuild, int iChange, TeamTypes eTeam
 				setRouteType((RouteTypes)GC.getBuildInfo(eBuild).getRoute(), true);
 			}
 
-			// RiverEdge (added by this mod)
+			// RiverEdge (added by Trait Workshop)
 			if (GC.getBuildInfo(eBuild).getRiverEdge() != NO_DIRECTION)
 			{
 				digRiver(eBuild, eTeam);
 			}
 
-			// The improvement is already set: a feature kept by the owner of the plot stays under it (added by this mod)
+			// The improvement is already set: a feature kept by the owner of the plot stays under it (added by Trait Workshop)
 			if (getFeatureType() != NO_FEATURE)
 			{
 				if (GC.getBuildInfo(eBuild).isFeatureRemove(getFeatureType()) && !isBuildKeepsFeature(eBuild))
@@ -10073,7 +8580,7 @@ void CvPlot::doFeature()
 	int iProbability;
 	int iI, iJ;
 
-	// FeatureConversions of the traits of the owner (added by this mod): in the territory of the player, the feature may become
+	// FeatureConversions of the traits of the owner (added by Trait Workshop): in the territory of the player, the feature may become
 	// another one. Not where the new feature cannot be (its terrains, coast and river rules, peaks, cities), nor under an
 	// improvement that needs the old feature (a lumbermill on a forest)
 	if (getFeatureType() != NO_FEATURE && isOwned() && !isPeak() && !isCity())
@@ -10160,7 +8667,7 @@ void CvPlot::doFeature()
 											iProbability += GC.getImprovementInfo(pLoopPlot->getImprovementType()).getFeatureGrowthProbability();
 										}
 
-										// FeatureGrowthChanges of the traits of the owner of this plot (added by this mod, from The History of
+										// FeatureGrowthChanges of the traits of the owner of this plot (added by Trait Workshop, from The History of
 										// Three Kingdoms): only in a territory
 										if (isOwned())
 										{
@@ -10242,7 +8749,7 @@ void CvPlot::doCulture()
 			{
 				if (!(pCity->isOccupation()))
 				{
-					if (GC.getGameINLINE().getSorenRandNum(100, "Revolt #1") < pCity->getRevoltTestProbability(eCulturalOwner))	// eCulturalOwner: traits (added by this mod)
+					if (GC.getGameINLINE().getSorenRandNum(100, "Revolt #1") < pCity->getRevoltTestProbability(eCulturalOwner))	// eCulturalOwner: traits (added by Trait Workshop)
 					{
 						iCityStrength = pCity->cultureStrength(eCulturalOwner);
 						iGarrison = pCity->cultureGarrison(eCulturalOwner);
@@ -10281,7 +8788,7 @@ void CvPlot::doCulture()
 							}
 
 							// bNoCultureFlip of the owner: never flips. bInstantCultureFlip of eCulturalOwner: flips without the
-							// warning revolts (added by this mod)
+							// warning revolts (added by Trait Workshop)
 							if (pCity->isBarbarian() || (!(GC.getGameINLINE().isOption(GAMEOPTION_NO_CITY_FLIPPING)) && !(GET_PLAYER(getOwnerINLINE()).isNoCultureFlip()) && (GC.getGameINLINE().isOption(GAMEOPTION_FLIPPING_AFTER_CONQUEST) || !(pCity->isEverOwned(eCulturalOwner))) && (GET_PLAYER(eCulturalOwner).isInstantCultureFlip() || (pCity->getNumRevolts(eCulturalOwner) >= GC.getDefineINT("NUM_WARNING_REVOLTS")))))
 							{
 								if (GET_PLAYER(eCulturalOwner).isOneCityChallenge())
@@ -10378,7 +8885,7 @@ void CvPlot::processArea(CvArea* pArea, int iChange)
 
 	if (pCity != NULL)
 	{
-		pCity->changeAreaCounts(pArea, iChange);	// added by this mod (also for a city that moves to another area)
+		pCity->changeAreaCounts(pArea, iChange);	// added by Trait Workshop (also for a city that moves to another area)
 	}
 }
 
@@ -10433,6 +8940,13 @@ void CvPlot::read(FDataStreamBase* pStream)
 
 	uint uiFlag=0;
 	pStream->Read(&uiFlag);	// flags for expansion
+
+	// added by Trait Workshop: the saves of BtS and of Trait Workshop before 3.0 (CvSaveLegacy.cpp)
+	if (uiFlag < SAVE_FLAG_TRAIT_WORKSHOP_BLOCK)
+	{
+		readLegacy(pStream, uiFlag);
+		return;
+	}
 
 	pStream->Read(&m_iX);
 	pStream->Read(&m_iY);
@@ -10647,24 +9161,7 @@ void CvPlot::read(FDataStreamBase* pStream)
 
 	m_units.Read(pStream);
 
-	// uiFlag < 1: saved before Transform of the improvements existed (added by this mod)
-	if (uiFlag > 0)
-	{
-		pStream->Read(&m_iTransformProgress);
-	}
-
-	// uiFlag < 2: saved before LongAqueduct of the traits existed (added by this mod)
-	if (uiFlag > 1)
-	{
-		pStream->Read(&m_iAqueductCount);
-		pStream->Read(&m_iFreshWaterAqueductCount);
-	}
-
-	// uiFlag < 3: saved before the labyrinth existed (added by this mod)
-	if (uiFlag > 2)
-	{
-		pStream->Read(&m_iLabyrinthWalls);
-	}
+	readTraitWorkshop(pStream);	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
 }
 
 //
@@ -10675,7 +9172,7 @@ void CvPlot::write(FDataStreamBase* pStream)
 {
 	uint iI;
 
-	uint uiFlag=3;	// 1: m_iTransformProgress, 2: m_iAqueductCount, m_iFreshWaterAqueductCount, 3: m_iLabyrinthWalls (added by this mod)
+	uint uiFlag=SAVE_FLAG_TRAIT_WORKSHOP_BLOCK;	// changed by Trait Workshop (BtS: 0)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iX);
@@ -10898,10 +9395,8 @@ void CvPlot::write(FDataStreamBase* pStream)
 	}
 
 	m_units.Write(pStream);
-	pStream->Write(m_iTransformProgress);	// added by this mod
-	pStream->Write(m_iAqueductCount);	// added by this mod
-	pStream->Write(m_iFreshWaterAqueductCount);	// added by this mod
-	pStream->Write(m_iLabyrinthWalls);	// added by this mod
+
+	writeTraitWorkshop(pStream);	// added by Trait Workshop: the data of the mod (CvSaveBlocks.cpp)
 }
 
 void CvPlot::setLayoutDirty(bool bDirty)
@@ -10939,25 +9434,6 @@ bool CvPlot::updatePlotBuilder()
 	}
 
 	return false;
-}
-
-// The plot builder lays out the improvement and the bonus of the plot (CIV4PlotLSystem.xml) on the ground it was made on.
-// When the plot type or the terrain changes and the ground is rebuilt, a new one: the old one left the improvement at the
-// old height (sunk into hills that rose) and lost the crops of a farm, also when a farm was built there later (added by this
-// mod)
-void CvPlot::recreatePlotBuilder()
-{
-	if (m_pPlotBuilder != NULL)
-	{
-		gDLL->getPlotBuilderIFace()->destroy(m_pPlotBuilder);
-		m_pPlotBuilder = NULL;
-		if (!updatePlotBuilder())
-		{
-			m_bPlotLayoutDirty = false;
-		}
-	}
-
-	setLayoutDirty(true);
 }
 
 bool CvPlot::isLayoutDirty() const
@@ -11030,7 +9506,7 @@ void CvPlot::getVisibleBonusState(BonusTypes& eType, bool& bImproved, bool& bWor
 		return;
 	}
 
-	eType = getActiveVisibleBonusType();	// changed by this mod: moved there
+	eType = getActiveVisibleBonusType();	// changed by Trait Workshop: moved there
 
 	// improved and worked states ...
 	if (eType != NO_BONUS)
@@ -11043,34 +9519,12 @@ void CvPlot::getVisibleBonusState(BonusTypes& eType, bool& bImproved, bool& bWor
 			bWorked = isBeingWorked();
 		}
 	}
-	// The walls on the edges of a plot without a bonus (added by this mod) are drawn as its bonus, beside the improvement
+	// The walls on the edges of a plot without a bonus (added by Trait Workshop) are drawn as its bonus, beside the improvement
 	// (CvLabyrinth.cpp)
 	else
 	{
 		eType = getVisibleEdgeWallBonus();
 	}
-}
-
-// The bonus the active team sees on the plot, all of them in the debug mode (added by this mod: from getVisibleBonusState)
-BonusTypes CvPlot::getActiveVisibleBonusType() const
-{
-	TeamTypes eActiveTeam = GC.getGameINLINE().getActiveTeam();
-
-	if (eActiveTeam == NO_TEAM)
-	{
-		return NO_BONUS;
-	}
-
-	if (GC.getGameINLINE().isDebugMode())
-	{
-		return getBonusType();
-	}
-	else if (isRevealed(eActiveTeam, false))
-	{
-		return getBonusType(eActiveTeam);
-	}
-
-	return NO_BONUS;
 }
 
 bool CvPlot::shouldUsePlotBuilder()
@@ -11830,7 +10284,7 @@ int CvPlot::get3DAudioScriptFootstepIndex(int iFootstepTag) const
 	return -1;
 }
 
-// CvPlot::getAqueductSourceWeight is in CvAqueduct.cpp (changed by this mod)
+// CvPlot::getAqueductSourceWeight is in CvAqueduct.cpp (changed by Trait Workshop)
 
 bool CvPlot::shouldDisplayBridge(CvPlot* pToPlot, PlayerTypes ePlayer) const
 {

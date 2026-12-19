@@ -51,7 +51,7 @@ class CvCorporationScreen:
 		self.LEFT_EDGE_TEXT = 10
 		self.X_CORPORATION_START = 155
 		self.DX_CORPORATION = 116
-		# Changed by this mod: with more corporations the columns get narrower and start further left (setCorporationColumns)
+		# Changed by Trait Workshop: with more corporations the columns get narrower and start further left (setCorporationColumns)
 		self.aiShownCorporations = []
 		self.X_CORPORATION_START_MIN = 130
 		self.X_CORPORATION_END_MARGIN = 55
@@ -131,7 +131,7 @@ class CvCorporationScreen:
 		self.drawCityInfo(self.iCorporationSelected)
 
 	# Draws the Corporation buttons and information		
-	# Added by this mod: the corporations shown, as on the city screen (CvMainInterface.py): a corporation that cannot appear
+	# Added by Trait Workshop: the corporations shown, as on the city screen (CvMainInterface.py): a corporation that cannot appear
 	# in this game (PrereqOrTraits that no player has, CyGame.isCorporationInGame) is left out unless it was founded. Then
 	# the column spacing, so that all of them fit in the panel (the original 116 pixels from 155 hold 7 corporations)
 	def setCorporationColumns(self):

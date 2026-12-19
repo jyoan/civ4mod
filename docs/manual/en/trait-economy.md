@@ -25,8 +25,6 @@ The effect is the same as the tag with the same name in `CivicInfo` or `Building
 | `iTradeRoutes` | int | Trade routes of all cities. | start |
 | `iExpInBorderModifier` | int (%) | Combat experience within your borders. | start |
 | `YieldModifiers` | `<iYield>` list | Yield modifier (%) of all cities. | start |
-| `CapitalYieldModifiers` | `<iYield>` list | Yield modifier (%) of the capital. **Deprecated in v2**: write `YieldModifiers` in a `bCapital` item of [CityEffects](trait-cities.md#traitinfocityeffects). | each time |
-| `CapitalCommerceModifiers` | `<iCommerce>` list | Commerce modifier (%) of the capital. **Deprecated in v2**: write `CommerceModifiers` in a `bCapital` item of `CityEffects`. | each time |
 | `SpecialistExtraCommerces` | `<iCommerce>` list | Commerce of each specialist (of any kind). | start |
 | `SpecialistExtraYields` | `<iYield>` list | Yield of each specialist (of any kind). | start |
 | `YieldChanges` | `<iYield>` list | Yield of all cities, flat. | live |
@@ -403,7 +401,7 @@ The trait versions of the building tags with the same names. The first two use `
 - Each city of the player gets the commerce for each other city of the player within `iRange` tiles. The distance is the tile distance (the same shape as the city area; a range of 3 means 37 tiles). Cities across the sea or on another continent are counted. The city itself is not.
 - Since v2 it can also be written in a `CityEffect` of [CityEffects](trait-cities.md#traitinfocityeffects). Then only the cities that meet the condition get it (the cities that are counted need not meet it).
 - With several traits or items, each counts in its own range, and they are added.
-- **`bDoubleInCapital` (deprecated in v2)**: with 1, the value in the capital is doubled. In v2, write the same `NearbyCityCommerce` once more in a `CityEffect` with `bCapital`. The old form is still read, with a line in xml.log, and it will be removed in the next release.
+- **`bDoubleInCapital` of v1.0 was removed in v3** (it doubled the value in the capital): write the same `NearbyCityCommerce` once more in a `CityEffect` with `bCapital`.
 - It is computed each time, and it is updated when cities are founded or lost, when the capital moves and when the trait changes.
 - The breakdown shows "nearby cities (trait)".
 

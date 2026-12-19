@@ -146,7 +146,7 @@ void CvEventReporter::plotFeatureRemoved(CvPlot *pPlot, FeatureTypes eFeature, C
 
 void CvEventReporter::plotPicked(CvPlot *pPlot)
 {
-	// A build with bFromAdjacentPlot waiting for its plot (added by this mod)
+	// A build with bFromAdjacentPlot waiting for its plot (added by Trait Workshop)
 	if (GC.getGameINLINE().handleBuildPlotPicked(pPlot))
 	{
 		return;

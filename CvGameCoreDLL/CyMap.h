@@ -72,8 +72,12 @@ public:
 	CyPlot* pointToPlot(float fX, float fY);
 	int getIndexAfterLastArea();
 	int getNumAreas();
-	int getNumRegions();	// added by this mod
-	bool isRegionNewWorld(int iRegion);	// added by this mod
+	int getNumRegions();	// added by Trait Workshop
+	bool isRegionNewWorld(int iRegion);	// added by Trait Workshop
+	void setExtraWrap(bool bWrapX, bool bWrapY, bool bMeltIce);	// added by Trait Workshop
+	bool isExtraWrapX();	// added by Trait Workshop
+	bool isExtraWrapY();	// added by Trait Workshop
+	bool isExtraMeltIce();	// added by Trait Workshop
 	int getNumLandAreas();
 	CyArea* getArea(int iID);
 	void recalculateAreas();

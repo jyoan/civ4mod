@@ -1,5 +1,5 @@
 ## Sid Meier's Civilization 4
-## CvHookCalendar.py (added by this mod)
+## CvHookCalendar.py (added by Trait Workshop)
 ##
 ## Great people chosen at the end of calendar cycles (chooseGreatPeopleByCalendar)
 ##

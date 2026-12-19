@@ -1,5 +1,5 @@
 ## Sid Meier's Civilization 4
-## CvHookGameOptions.py (added by this mod)
+## CvHookGameOptions.py (added by Trait Workshop)
 ##
 ## Game options turned on by a trait (forceGameOption)
 ##

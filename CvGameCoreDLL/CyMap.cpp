@@ -243,7 +243,7 @@ int CyMap::getNumAreas()
 	return m_pMap ? m_pMap->getNumAreas() : -1;
 }
 
-// Regions (added by this mod)
+// Regions (added by Trait Workshop)
 int CyMap::getNumRegions()
 {
 	return m_pMap ? m_pMap->getNumRegions() : -1;
@@ -252,6 +252,31 @@ int CyMap::getNumRegions()
 bool CyMap::isRegionNewWorld(int iRegion)
 {
 	return m_pMap ? m_pMap->isRegionNewWorld(iRegion) : false;
+}
+
+// The edges and the ice of Python (added by Trait Workshop). It changes the game: call it where the code runs on every computer
+// of a multiplayer game (the hooks and the events), not from a screen
+void CyMap::setExtraWrap(bool bWrapX, bool bWrapY, bool bMeltIce)
+{
+	if (m_pMap)
+	{
+		m_pMap->setExtraWrap(bWrapX, bWrapY, bMeltIce);
+	}
+}
+
+bool CyMap::isExtraWrapX()
+{
+	return m_pMap ? m_pMap->isExtraWrapX() : false;
+}
+
+bool CyMap::isExtraWrapY()
+{
+	return m_pMap ? m_pMap->isExtraWrapY() : false;
+}
+
+bool CyMap::isExtraMeltIce()
+{
+	return m_pMap ? m_pMap->isExtraMeltIce() : false;
 }
 
 int CyMap::getNumLandAreas()

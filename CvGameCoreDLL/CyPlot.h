@@ -42,12 +42,12 @@ public:
 
 	bool isLake();																												
 	bool isFreshWater();
-	int getRegion();	// added by this mod
-	bool isNewWorld();	// added by this mod
-	int getRiverEdgeCount();	// added by this mod
-	bool isRiverEdge(int /*DirectionTypes*/ eEdge);	// added by this mod
-	bool isOverseas(int /*PlayerTypes*/ ePlayer);	// added by this mod
-	bool isDistant(int /*PlayerTypes*/ ePlayer);	// added by this mod
+	int getRegion();	// added by Trait Workshop
+	bool isNewWorld();	// added by Trait Workshop
+	int getRiverEdgeCount();	// added by Trait Workshop
+	bool isRiverEdge(int /*DirectionTypes*/ eEdge);	// added by Trait Workshop
+	bool isOverseas(int /*PlayerTypes*/ ePlayer);	// added by Trait Workshop
+	bool isDistant(int /*PlayerTypes*/ ePlayer);	// added by Trait Workshop
 	bool isPotentialIrrigation();
 	bool canHavePotentialIrrigation();
 	bool isIrrigationAvailable(bool bIgnoreSelf);
@@ -147,9 +147,14 @@ public:
 
 	int getUpgradeProgress();
 	int getUpgradeTimeLeft(int /*ImprovementTypes*/ eImprovement, int /*PlayerTypes*/ ePlayer);
-	int getTransformProgress();	// added by this mod
-	bool isAqueduct();	// added by this mod
-	int getTransformTurnsLeft();	// added by this mod
+	int getTransformProgress();	// added by Trait Workshop
+	bool isAqueduct();	// added by Trait Workshop
+	int getTransformTurnsLeft();	// added by Trait Workshop
+	bool transformImprovement();	// added by Trait Workshop
+	int getLabyrinthWalls();	// added by Trait Workshop
+	bool isLabyrinthWall(int /*CardinalDirectionTypes*/ eEdge);	// added by Trait Workshop
+	void setLabyrinthWall(int /*CardinalDirectionTypes*/ eEdge, bool bNewValue);	// added by Trait Workshop
+	void clearLabyrinthWalls();	// added by Trait Workshop
 
 	void setUpgradeProgress(int iNewValue);
 	void changeUpgradeProgress(int iChange);

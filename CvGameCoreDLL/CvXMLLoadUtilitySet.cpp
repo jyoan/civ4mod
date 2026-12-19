@@ -599,7 +599,7 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	LoadGlobalClassInfo(GC.getFeatureInfo(), "Civ4FeatureInfos", "Terrain", "Civ4FeatureInfos/FeatureInfos/FeatureInfo", false);
 	for (int iSpecialistPass3 = 0; iSpecialistPass3 < GC.getNumSpecialistInfos(); ++iSpecialistPass3)
 	{
-		// FeatureHappinessChanges of the specialists (added by this mod): the features are loaded after the specialists
+		// FeatureHappinessChanges of the specialists (added by Trait Workshop): the features are loaded after the specialists
 		GC.getSpecialistInfo((SpecialistTypes)iSpecialistPass3).readPass3();
 	}
 	LoadGlobalClassInfo(GC.getReligionInfo(), "CIV4ReligionInfo", "GameInfo", "Civ4ReligionInfo/ReligionInfos/ReligionInfo", false);
@@ -609,7 +609,7 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	LoadGlobalClassInfo(GC.getTraitInfo(), "CIV4TraitInfos", "Civilizations", "Civ4TraitInfos/TraitInfos/TraitInfo", false);
 	for (int i=0; i < GC.getNumTechInfos(); ++i)
 	{
-		// Tech FreeTraits (added by this mod): traits are loaded after techs
+		// Tech FreeTraits (added by Trait Workshop): traits are loaded after techs
 		GC.getTechInfo((TechTypes)i).readPass3();
 	}
 	LoadGlobalClassInfo(GC.getGoodyInfo(), "CIV4GoodyInfo", "GameInfo", "Civ4GoodyInfo/GoodyInfos/GoodyInfo", false);
@@ -629,7 +629,7 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	LoadGlobalClassInfo(GC.getBuildingClassInfo(), "CIV4BuildingClassInfos", "Buildings", "Civ4BuildingClassInfos/BuildingClassInfos/BuildingClassInfo", false);
 	for (int iPromotionPass3 = 0; iPromotionPass3 < GC.getNumPromotionInfos(); ++iPromotionPass3)
 	{
-		// BonusAffinities and BuildingCombatPercents of the promotions (added by this mod): the bonuses, special buildings
+		// BonusAffinities and BuildingCombatPercents of the promotions (added by Trait Workshop): the bonuses, special buildings
 		// and building classes are loaded after the promotions
 		GC.getPromotionInfo((PromotionTypes)iPromotionPass3).readPass3();
 	}
@@ -643,13 +643,13 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	LoadGlobalClassInfo(GC.getCivicInfo(), "CIV4CivicInfos", "GameInfo", "Civ4CivicInfos/CivicInfos/CivicInfo", false, &CvDLLUtilityIFaceBase::createCivicInfoCacheObject);
 	for (int i=0; i < GC.getNumTraitInfos(); ++i)
 	{
-		// Trait ImprovementYieldChanges, NoObsolescence/BuildingClasses and ConditionalFreeTraits (added by this mod):
+		// Trait ImprovementYieldChanges, NoObsolescence/BuildingClasses and ConditionalFreeTraits (added by Trait Workshop):
 		// improvements, building classes and civics are loaded after traits
 		GC.getTraitInfo((TraitTypes)i).readPass3();
 	}
 	for (int i=0; i < GC.getNumBuildingInfos(); ++i)
 	{
-		// Building PrereqAndCivics and PrereqOrCivics (added by this mod): civics are loaded after buildings
+		// Building PrereqAndCivics and PrereqOrCivics (added by Trait Workshop): civics are loaded after buildings
 		GC.getBuildingInfo((BuildingTypes)i).readPass3();
 	}
 	for (int i=0; i < GC.getNumVoteSourceInfos(); ++i)
@@ -662,13 +662,13 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	LoadGlobalClassInfo(GC.getEffectInfo(), "CIV4EffectInfos", "Misc", "Civ4EffectInfos/EffectInfos/EffectInfo", false);
 	LoadGlobalClassInfo(GC.getEntityEventInfo(), "CIV4EntityEventInfos", "Units", "Civ4EntityEventInfos/EntityEventInfos/EntityEventInfo", false);
 	LoadGlobalClassInfo(GC.getBuildInfo(), "CIV4BuildInfos", "Units", "Civ4BuildInfos/BuildInfos/BuildInfo", false);
-	// Construction of the promotions (added by this mod)
+	// Construction of the promotions (added by Trait Workshop)
 	for (int iConstructionPromotion = 0; iConstructionPromotion < GC.getNumPromotionInfos(); ++iConstructionPromotion)
 	{
 		GC.getPromotionInfo((PromotionTypes)iConstructionPromotion).readConstructionBuilds();
 	}
 	LoadGlobalClassInfo(GC.getUnitInfo(), "CIV4UnitInfos", "Units", "Civ4UnitInfos/UnitInfos/UnitInfo", false, &CvDLLUtilityIFaceBase::createUnitInfoCacheObject);
-	// UniqueUnits of the traits (added by this mod)
+	// UniqueUnits of the traits (added by Trait Workshop)
 	for (int iUniqueTrait = 0; iUniqueTrait < GC.getNumTraitInfos(); ++iUniqueTrait)
 	{
 		GC.getTraitInfo((TraitTypes)iUniqueTrait).readUniqueUnits();
@@ -679,7 +679,7 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	}
 	LoadGlobalClassInfo(GC.getUnitArtStyleTypeInfo(), "CIV4UnitArtStyleTypeInfos", "Civilizations", "Civ4UnitArtStyleTypeInfos/UnitArtStyleTypeInfos/UnitArtStyleTypeInfo", false);
 	LoadGlobalClassInfo(GC.getCivilizationInfo(), "CIV4CivilizationInfos", "Civilizations", "Civ4CivilizationInfos/CivilizationInfos/CivilizationInfo", true, &CvDLLUtilityIFaceBase::createCivilizationInfoCacheObject);
-	// FoundingVassal of the traits (added by this mod): the leaders and the civilizations are loaded after readPass3
+	// FoundingVassal of the traits (added by Trait Workshop): the leaders and the civilizations are loaded after readPass3
 	for (int iVassalTrait = 0; iVassalTrait < GC.getNumTraitInfos(); ++iVassalTrait)
 	{
 		GC.getTraitInfo((TraitTypes)iVassalTrait).readFoundingVassalTypes();
@@ -698,15 +698,15 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	LoadGlobalClassInfo(GC.getMPOptionInfo(), "CIV4MPOptionInfos", "GameInfo", "Civ4MPOptionInfos/MPOptionInfos/MPOptionInfo", false);
 	LoadGlobalClassInfo(GC.getForceControlInfo(), "CIV4ForceControlInfos", "GameInfo", "Civ4ForceControlInfos/ForceControlInfos/ForceControlInfo", false);
 
-	// Spells (added by this mod, same file as FFH2). They refer to promotions, units, techs and civilizations, so they are loaded after them
+	// Spells (added by Trait Workshop, same file as FFH2). They refer to promotions, units, techs and civilizations, so they are loaded after them
 	LoadGlobalClassInfo(GC.getSpellInfo(), "CIV4SpellInfos", "Units", "Civ4SpellInfos/SpellInfos/SpellInfo", false);
 
-	// Moved here from LoadPostMenuGlobals by this mod: the trait help lists the processes and the espionage missions of the
+	// Moved here from LoadPostMenuGlobals by Trait Workshop: the trait help lists the processes and the espionage missions of the
 	// trait, also in the Civilopedia of the main menu and when the player chooses a leader
 	LoadGlobalClassInfo(GC.getProcessInfo(), "CIV4ProcessInfo", "GameInfo", "Civ4ProcessInfo/ProcessInfos/ProcessInfo", false);
 	for (int iProcessTrait = 0; iProcessTrait < GC.getNumTraitInfos(); ++iProcessTrait)
 	{
-		// Trait NoTechProcesses (added by this mod): processes are loaded after traits
+		// Trait NoTechProcesses (added by Trait Workshop): processes are loaded after traits
 		GC.getTraitInfo((TraitTypes)iProcessTrait).readPass4();
 	}
 	LoadGlobalClassInfo(GC.getEspionageMissionInfo(), "CIV4EspionageMissionInfo", "GameInfo", "Civ4EspionageMissionInfo/EspionageMissionInfos/EspionageMissionInfo", false);
@@ -741,7 +741,7 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 		}
 	}
 
-	// The largest city plot radius the XML allows (added by this mod): every positive trait iCityRadiusChange
+	// The largest city plot radius the XML allows (added by Trait Workshop): every positive trait iCityRadiusChange
 	// could add up on one player, and a building iPlotRadius can be larger. setMaxCityPlotRadius keeps it within CITY_PLOTS_MAX_RADIUS.
 	int iMaxCityPlotRadius = CITY_PLOTS_DEFAULT_RADIUS;
 	for (int i=0; i < GC.getNumTraitInfos(); ++i)
@@ -754,7 +754,7 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	}
 	GC.setMaxCityPlotRadius(iMaxCityPlotRadius);
 
-	// City screen camera (added by this mod): CvCity::updateCityScreenCamera changes CAMERA_CITY_ZOOM_IN_DISTANCE
+	// City screen camera (added by Trait Workshop): CvCity::updateCityScreenCamera changes CAMERA_CITY_ZOOM_IN_DISTANCE
 	// for each selected city, so the XML value is kept here
 	GC.getDefinesVarSystem()->SetValue("CAMERA_CITY_ZOOM_IN_DISTANCE_DEFAULT", GC.getDefineFLOAT("CAMERA_CITY_ZOOM_IN_DISTANCE"));
 
@@ -809,7 +809,7 @@ bool CvXMLLoadUtility::LoadPostMenuGlobals()
 	LoadGlobalClassInfo(GC.getCameraOverlayInfo(), "CIV4CameraOverlayInfos", "Misc", "Civ4CameraOverlayInfos/CameraOverlayInfos/CameraOverlayInfo", false);
 
 
-	UpdateProgressCB("Global Process");	// this mod loads the processes in LoadPreMenuGlobals
+	UpdateProgressCB("Global Process");	// Trait Workshop loads the processes in LoadPreMenuGlobals
 
 	UpdateProgressCB("Global Emphasize");
 
@@ -846,7 +846,7 @@ bool CvXMLLoadUtility::LoadPostMenuGlobals()
 	LoadGlobalClassInfo(GC.getQuestInfo(), "Civ4QuestInfos", "Misc", "Civ4QuestInfos/QuestInfo", false);
 	LoadGlobalClassInfo(GC.getTutorialInfo(), "Civ4TutorialInfos", "Misc", "Civ4TutorialInfos/TutorialInfo", false);
 
-	// This mod loads the espionage missions in LoadPreMenuGlobals
+	// Trait Workshop loads the espionage missions in LoadPreMenuGlobals
 
 	DestroyFXml();
 	return true;
@@ -1112,7 +1112,7 @@ void CvXMLLoadUtility::SetGlobalActionInfo()
 		iTotalActionInfoCount++;
 	}
 
-	// Spells (added by this mod, same as FFH2)
+	// Spells (added by Trait Workshop, same as FFH2)
 	for (i=0;i<GC.getNumSpellInfos();i++)
 	{
 		piIndexList[iTotalActionInfoCount] = i;
@@ -1416,7 +1416,7 @@ void CvXMLLoadUtility::SetGlobalClassInfo(std::vector<T*>& aInfos, const char* s
 				gDLL->getXMLIFace()->SetToParent(m_pFXml);
 				gDLL->getXMLIFace()->SetToChild(m_pFXml);
 
-				// loop through each tag of this file and find its info by the type (changed by this mod: the loop of BtS went
+				// loop through each tag of this file and find its info by the type (changed by Trait Workshop: the loop of BtS went
 				// through aInfos from the first one, so the second pass of a file of Assets\Modules landed on other infos, e.g.
 				// the improvements of a module took away the upgrades of the first improvements of the game)
 				do
