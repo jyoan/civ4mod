@@ -19,6 +19,9 @@ __pycache__/
 # Lock files of Excel
 ~$*
 
+# Old tables of the planning (the notes themselves are the .md files)
+/docs/*.xlsx
+
 # Claude Code personal settings
 .claude/settings.local.json
 
