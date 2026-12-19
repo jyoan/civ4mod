@@ -88,7 +88,8 @@ class CvPediaTrait:
 		iRow = 0
 		for item in listLeaders:
 			iLeader = item[1]
-			if iLeader != iBarbarianLeader and gc.getLeaderHeadInfo(iLeader).hasTrait(self.iTrait):
+			# Leaders of no playable civilization (the HRE princes, the American mother country) are not listed, like in the main list
+			if iLeader != iBarbarianLeader and self.top.isLeaderOfPlayableCiv(iLeader) and gc.getLeaderHeadInfo(iLeader).hasTrait(self.iTrait):
 				# Same as the leader list: pass the civilization only when the leader belongs to exactly one
 				iNumCivs = 0
 				iLeaderCiv = -1
@@ -119,7 +120,8 @@ class CvPediaTrait:
 		iRow = 0
 		for item in listCivs:
 			iCiv = item[1]
-			if gc.getCivilizationInfo(iCiv).hasTrait(self.iTrait):
+			# Civilizations that nobody can play (the HRE princes, the American mother country) are not listed, like in the main list
+			if gc.getCivilizationInfo(iCiv).isPlayable() and gc.getCivilizationInfo(iCiv).hasTrait(self.iTrait):
 				screen.appendTableRow(szTable)
 				screen.setTableText(szTable, 0, iRow, u"<font=2>" + item[0] + u"</font>", gc.getCivilizationInfo(iCiv).getButton(), WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIV, iCiv, -1, CvUtil.FONT_LEFT_JUSTIFY)
 				iRow += 1

@@ -49,6 +49,10 @@ def make(jp_path, en_path, mod_path, out_path):
 	mod, mod_offset, mod_count = read_tga(mod_path)
 	if not (count == en_count == mod_count) or jp[:18] != en[:18] or jp[:18] != mod[:18]:
 		raise ValueError('the three sheets do not have the same size')
+	if en[en_offset:en_offset + count * 4] == jp[jp_offset:jp_offset + count * 4]:
+		# The English sheet and the Japanese one always differ. The Japanese patch for the Steam edition overwrites the
+		# English sheets with the Japanese ones; a mod font made from them shows katakana in place of the yield icons
+		raise ValueError('%s is the same as the Japanese sheet (an install with the Japanese patch?). Use a copy from before the patch' % en_path)
 	result = bytearray(en)
 	taken = 0
 	overlap = 0
