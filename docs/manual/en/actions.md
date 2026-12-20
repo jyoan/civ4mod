@@ -2,6 +2,8 @@
 
 With `Actions` a trait, a unit, a promotion, a building, a tech, a civic, a religion, a corporation, a project or an improvement does something when an event happens in the game: units when you found a city, a trait for a few turns when war is declared, healing after a won combat, gold for a new improvement. You write only XML. The help text is made automatically. Actions are new in v3.
 
+If this is your first time, start with [first-trait.md](first-trait.md) (make your first trait) and [samples.md](samples.md) (ten samples to copy). This chapter is the list of everything you can write.
+
 | Where | File | Schema | Events |
 |---|---|---|---|
 | `TraitInfo/Actions` | `CIV4TraitInfos.xml` | `CIV4CivilizationsSchema.xml` | [The events of traits](#the-events-of-traits) (50) |
@@ -315,6 +317,7 @@ Only for the events with a tile (the same as for `PlotCondition`). First things 
 
 - Every number can be negative (the units and `iGoldenAgePercent` only positive). A loss takes at most what is there.
 - `<bHidden>1</bHidden>` in `<Action>` (next to `Do`): no line in the help.
+- The `Actions` of a unit and of the promotions it has are also in the text that appears when you point at the unit in the game. `OnCreated` and the `OnPromoted` of a promotion are left out there, because they are already over (the Civilopedia shows them).
 
 ## Examples
 

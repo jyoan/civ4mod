@@ -1297,6 +1297,8 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 			szString.append(gDLL->getText("TXT_KEY_UNIT_UPGRADE_COST_MODIFIER", -pUnit->getUnitInfo().getUpgradeDiscount()));
 		}
 
+		setUnitHelpActions(szString, pUnit);	// Actions of the unit type and the promotions (added by Trait Workshop)
+
 		if (!CvWString(pUnit->getUnitInfo().getHelp()).empty())
 		{
 			szString.append(NEWLINE);

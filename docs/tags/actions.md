@@ -42,6 +42,7 @@
 - 判定は `CvActionList::isMoveStop`（その場の条件を `isActionConditionMet` で評価）。ユニットの種類は `CvUnitEvents::hasMoveStop` の印（`resolveTypes` で作る）、昇進は `CvUnit::m_iMoveStopCount`（`updatePromotionCounts` と `setHasPromotion` で数える。保存しない）で、持たないユニットは経路の計算で何も調べない。
 - `iMoves` の増減は経路に入れていない（1 ターンに 1 回などの回数と、場所の条件が絡むため）。
 - `bKillUnit` は遅延死（`kill(true)`）。移動や戦闘の途中でユニットを消さないため。
+- 説明文: ユニットの種類は `setBasicUnitHelp`、昇進は `parsePromotionHelp`（ペディアも）から `parseActions`。マップ上のユニットを指したときの説明は `setUnitHelp` から `setUnitHelpActions`（`CvGameTextMgrTags.cpp`）で、ユニットの種類と持っている昇進の Action を出す。`OnCreated` と昇進の `OnPromoted` は、もう終わっているので出さない。1 行だけの表示（`bOneLine`）には出ない。
 - **ユニットの出来事を足すとき**: `UNIT_EVENT_LIST`、`g_aUnitActionEvents`（`CvActions.cpp`）、`UNIT_HOOK_ARGUMENTS`（`CvHookInterface.py`）に 1 行ずつ、Schema（`CIV4UnitSchema.xml`）に `PyOn〜` の宣言と要素、テキスト `TXT_KEY_ACTION_UNIT_〜`。check_hooks が 3 つの表と Schema を比べる。
 - `If`・`Do` の要素を足すときは、Schema を 2 つとも直す（`CIV4CivilizationsSchema.xml` と `CIV4UnitSchema.xml`。内容は同じ）。
 - 検証: `UNIT_TEST_EVENTS`・`PROMOTION_TEST_EVENTS`（`docs/test-data-other.md`）、`TRAIT_TEST_EVENTS`・`CIVIC_TEST_EVENTS`（`docs/test-data.md`）。

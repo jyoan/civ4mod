@@ -1579,6 +1579,40 @@ void CvGameTextMgr::setUnitHelpSpellStatus(CvWStringBuffer& szString, const CvUn
 	}
 }
 
+// setUnitHelp: the Actions of the type of the unit and of its promotions, but not those that are over (OnCreated, and OnPromoted of
+// a promotion, which is about getting that promotion)
+void CvGameTextMgr::setUnitHelpActions(CvWStringBuffer& szString, const CvUnit* pUnit)
+{
+	int iI;
+	int iJ;
+
+	for (iI = -1; iI < GC.getNumPromotionInfos(); iI++)
+	{
+		if (iI != -1 && !pUnit->isHasPromotion((PromotionTypes)iI))
+		{
+			continue;
+		}
+
+		const CvActionList& kActions = (iI == -1) ? pUnit->getUnitInfo().getEvents().getActions() : GC.getPromotionInfo((PromotionTypes)iI).getEvents().getActions();
+
+		for (iJ = 0; iJ < kActions.getNumActions(); iJ++)
+		{
+			CvString szWhen(kActions.getWhen(iJ));
+			CvWString szText;
+
+			if (szWhen != "OnCreated" && (iI == -1 || szWhen != "OnPromoted"))
+			{
+				szText = kActions.getHelpText(iJ, false);
+			}
+			if (!szText.empty())
+			{
+				szString.append(NEWLINE);
+				szString.append(szText);
+			}
+		}
+	}
+}
+
 // setCombatPlotHelp: the combat modifiers of the attacker
 void CvGameTextMgr::setCombatPlotHelpAttackerMods(CvWStringBuffer& szString, CvUnit* pAttacker, CvUnit* pDefender)
 {

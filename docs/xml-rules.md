@@ -28,6 +28,7 @@ CLAUDE.md の「XML」の補足。Info の読み込み順に関わるタグを�
 ## テキスト
 
 - テキスト XML（`XML\Text\`）は `encoding="ISO-8859-1"` 宣言の ASCII ファイル。日本語は `<Japanese>` の中に **10 進の数値文字参照**で書く（例: 「戦士」→ `&#25126;&#22763;`）。他の言語タグ（`<English>` など）も元ファイルに倣って残す
+- 日本語をそのまま書くなら Shift_JIS で保存する（マニュアルの入門の章はこの形。この Mod のファイルは ASCII のまま）。UTF-8 は使えない: `encoding="UTF-8"` と書いて UTF-8（BOM なし）で保存したファイルは、起動中に「XML Load Error」（FXml.cpp:133）になる。`encoding` の宣言は効かず、Windows の文字コード（932）として読まれるようで、日本語の直後の `<` が壊れる。MSXML で直接開く `check_xml.ps1` では見つからない（2026-12-20 にゲームで確認）
 - 新しいテキストキーの置き場所（`Assets\XML\Text\`。`XML\Text\` の xml はすべて読み込まれる）:
   - 志向（`TXT_KEY_TRAIT_*`・`TXT_KEY_CONDITION_*`・`TXT_KEY_START_BIAS*`）: `CIV4GameText_TraitWorkshop_Traits.xml`
   - `Actions`（`TXT_KEY_ACTION_*`）: `CIV4GameText_TraitWorkshop_Actions.xml`

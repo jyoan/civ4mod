@@ -104,6 +104,10 @@ new name), and add your XML and Python there. A file of the mod replaces the
 file of the same name of the game, so copy a file of the game to the same
 relative path under Assets before you change it.
 
+If this is your first time, start with Manual\first-trait.md (make your first
+trait). You only have to follow the steps to play with a leader who has your own
+trait. Manual\samples.md has samples to copy.
+
 Read Manual\README.md for the common rules and the list of the chapters.
 
 You may use Trait Workshop in your own mods (see 7).
