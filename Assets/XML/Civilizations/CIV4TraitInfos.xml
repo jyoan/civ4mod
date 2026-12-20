@@ -2433,6 +2433,43 @@
 				</Action>
 			</Actions>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_EVENTS</Type>
+			<Description>TXT_KEY_TRAIT_TEST_EVENTS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_EVENTS_SHORT</ShortDescription>
+			<!-- A different number in each Action, so the message says which one it was -->
+			<Actions>
+				<Action>
+					<When>OnGained</When>
+					<If>
+						<iMaxTimes>1</iMaxTimes>
+					</If>
+					<Do>
+						<UnitClasses>
+							<UnitClassType>UNITCLASS_TEST_EVENTS</UnitClassType>
+						</UnitClasses>
+						<iNumUnits>3</iNumUnits>
+					</Do>
+				</Action>
+				<Action>
+					<When>OnCombatWon</When>
+					<If>
+						<UnitCondition>
+							<UnitCombats>
+								<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+							</UnitCombats>
+							<iMinLevel>2</iMinLevel>
+						</UnitCondition>
+					</If>
+					<Do>
+						<iExperience>4</iExperience>
+						<GainPromotions>
+							<PromotionType>PROMOTION_MEDIC1</PromotionType>
+						</GainPromotions>
+					</Do>
+				</Action>
+			</Actions>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
 			<Type>TRAIT_BUSHIDO</Type>

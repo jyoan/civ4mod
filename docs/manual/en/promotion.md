@@ -368,22 +368,21 @@ The same node and the same tags exist in `UnitInfo` (`CIV4UnitInfos.xml`). The n
 </Construction>
 ```
 
-## Python hooks
+## Actions and Python hooks
 
-A promotion can run a Python expression at these times. The expression is evaluated by `EntryPoints\CvHookInterface.py`; the top of that file lists, for each hook, when it is called, the names that can be used, samples and rules. The common functions are in `CvHookUtils.py` (`gainGold`, `createUnits`, `addPromotion`, `healUnit`, `addCulture`, `isOnFeature` and others; the trait and spell hooks use them too).
+A promotion can do something when an event happens to its unit (a combat is won, the unit moves one tile, finishes an improvement, pillages, gains a promotion and so on: 11 events). Most effects need no Python: write them as `PromotionInfo/Actions` in the XML. The tables of the events, the conditions and the effects, and examples, are in [actions.md](actions.md).
 
-| Tag | Called |
-|---|---|
-| `PyOnCombatWin` | When the unit wins a normal combat (not an air strike, bombardment or interception). |
-| `PyOnCombatLoss` | When the unit loses a normal combat (just before it disappears). |
-| `PyOnBeginTurn` | At the start of each turn of the owner, after healing (before `FreeXP`). |
+When an Action is not enough, use the Python hook of the same event. The expression is evaluated by `EntryPoints\CvHookInterface.py`; the top of that file lists, for each hook, when it is called, the names that can be used, samples and rules. The common functions are in `CvHookUtils.py` (`gainGold`, `createUnits`, `addPromotion`, `healUnit`, `addCulture`, `isOnFeature` and others; the trait and spell hooks use them too).
 
-- A withdrawal is neither a win nor a loss.
+The tags are `PyOnCreated`, `PyOnDeath`, `PyOnCombatWin`, `PyOnCombatLoss`, `PyOnWithdraw`, `PyOnBeginTurn`, `PyOnMove`, `PyOnImprovementBuilt`, `PyOnPillage`, `PyOnCityCaptured` and `PyOnPromoted`. When each one is called and the names it can use are in [the table of actions.md](actions.md#the-events-of-units-and-promotions).
+
+- A withdrawal is neither a win nor a loss (`PyOnWithdraw`).
+- `PyOnMove` is called at every step, so keep it light.
 - The promotions that the unit had **during** the combat are used, so a promotion that is removed by the combat is called too.
-- Names: `pUnit`, `pPlayer` (the owner), `ePromotion`; in a combat also `pOpponent`.
+- Names in every hook: `pUnit`, `pPlayer` (the owner), `ePromotion`.
 - In a combat hook, do not remove or heal `pUnit` or `pOpponent`. To remove a unit, use the delayed `pUnit.kill(True, -1)`.
 - The hooks are not called in the World Builder.
-- The text of a hook is not shown automatically; write it in the `Help` of the promotion.
+- The text of a hook is not shown automatically; write it in the `Help` of the promotion (the text of `Actions` is automatic).
 
 ```xml
 <PyOnCombatWin>gainGold(pPlayer, 5)</PyOnCombatWin>

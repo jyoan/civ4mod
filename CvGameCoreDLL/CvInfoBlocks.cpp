@@ -220,10 +220,8 @@ void CvPromotionInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 {
 	CvString szTextVal;
 
-	// Python hooks (added by Trait Workshop)
-	pXML->GetChildXmlValByName(m_szPyOnCombatWin, "PyOnCombatWin");
-	pXML->GetChildXmlValByName(m_szPyOnCombatLoss, "PyOnCombatLoss");
-	pXML->GetChildXmlValByName(m_szPyOnBeginTurn, "PyOnBeginTurn");
+	// Python hooks and Actions (added by Trait Workshop)
+	m_kEvents.read(pXML);
 
 	// Tags of the mod outside the nodes
 	pXML->GetChildXmlValByName(&m_bRivalTerritory, "bRivalTerritory");
@@ -760,15 +758,18 @@ void CvPromotionInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFla
 		stream->Read(&m_bRivalTerritory);
 	}
 
-	// uiFlag < 16: cache written before the Python hooks existed (added by Trait Workshop)
-	m_szPyOnCombatWin = "";
-	m_szPyOnCombatLoss = "";
-	m_szPyOnBeginTurn = "";
-	if (uiFlag > 15)
+	// uiFlag < 16: cache written before the Python hooks existed (added by Trait Workshop). From 33 on they are in CvUnitEvents, at the
+	// end
+	if (uiFlag > 15 && uiFlag < 33)
 	{
-		stream->ReadString(m_szPyOnCombatWin);
-		stream->ReadString(m_szPyOnCombatLoss);
-		stream->ReadString(m_szPyOnBeginTurn);
+		CvString szExpression;
+
+		stream->ReadString(szExpression);
+		m_kEvents.setPython(UNIT_EVENT_COMBAT_WIN, szExpression);
+		stream->ReadString(szExpression);
+		m_kEvents.setPython(UNIT_EVENT_COMBAT_LOSS, szExpression);
+		stream->ReadString(szExpression);
+		m_kEvents.setPython(UNIT_EVENT_BEGIN_TURN, szExpression);
 	}
 
 	// uiFlag < 17: cache written before bRiverNavigation, bFreeEmbark, bPillageNoMoveCost and iPillageHealPercent existed
@@ -952,11 +953,17 @@ void CvPromotionInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFla
 		stream->Read(&m_iShipwreckHealthPercent);
 		readPrereqOrTraits(stream, m_aiShipwreckDeadlyTerrains);
 	}
+
+	// uiFlag < 33: cache written before CvUnitEvents existed
+	if (uiFlag > 32)
+	{
+		m_kEvents.read(stream);
+	}
 }
 
 void CvPromotionInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag = 32;	// 32: Shipwreck, 31: ConditionalCombat/TechGap, 30: Construction, 29: iConqueredCityAttack, 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by Trait Workshop)
+	uint uiFlag = 33;	// 33: CvUnitEvents (the Python hooks and the Actions), 32: Shipwreck, 31: ConditionalCombat/TechGap, 30: Construction, 29: iConqueredCityAttack, 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(m_iExpireChance);
@@ -1019,9 +1026,6 @@ void CvPromotionInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	stream->Write(m_iOtherReligionCombatPercent);
 	stream->Write(m_iStateReligionCityAttack);
 	stream->Write(m_bRivalTerritory);
-	stream->WriteString(m_szPyOnCombatWin);
-	stream->WriteString(m_szPyOnCombatLoss);
-	stream->WriteString(m_szPyOnBeginTurn);
 	stream->Write(m_bRiverNavigation);
 	stream->Write(m_bFreeEmbark);
 	stream->Write(m_bPillageNoMoveCost);
@@ -1072,6 +1076,8 @@ void CvPromotionInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	stream->Write(m_iShipwreckRange);
 	stream->Write(m_iShipwreckHealthPercent);
 	writePrereqOrTraits(stream, m_aiShipwreckDeadlyTerrains);
+
+	m_kEvents.write(stream);
 }
 
 // --- CvUnitInfo
@@ -1090,9 +1096,8 @@ void CvUnitInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 {
 	CvString szTextVal;
 
-	// Python hooks (added by Trait Workshop)
-	pXML->GetChildXmlValByName(m_szPyOnCreated, "PyOnCreated");
-	pXML->GetChildXmlValByName(m_szPyOnDeath, "PyOnDeath");
+	// Python hooks and Actions (added by Trait Workshop)
+	m_kEvents.read(pXML);
 	pXML->GetChildXmlValByName(&m_iStationedAttitudeChange, "iStationedAttitudeChange");
 	pXML->GetChildXmlValByName(&m_iUpgradeDiscount, "iUpgradeDiscount");
 	pXML->GetChildXmlValByName(&m_iGreatWorkOccupationTurns, "iGreatWorkOccupationTurns");
@@ -1180,13 +1185,15 @@ void CvUnitInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag)
 		readPrereqOrTraits(stream, m_aiBonusAffinity);
 	}
 
-	// uiFlag < 4: cache written before the Python hooks existed (added by Trait Workshop)
-	m_szPyOnCreated = "";
-	m_szPyOnDeath = "";
-	if (uiFlag > 3)
+	// uiFlag < 4: cache written before the Python hooks existed (added by Trait Workshop). From 9 on they are in CvUnitEvents, at the end
+	if (uiFlag > 3 && uiFlag < 9)
 	{
-		stream->ReadString(m_szPyOnCreated);
-		stream->ReadString(m_szPyOnDeath);
+		CvString szExpression;
+
+		stream->ReadString(szExpression);
+		m_kEvents.setPython(UNIT_EVENT_CREATED, szExpression);
+		stream->ReadString(szExpression);
+		m_kEvents.setPython(UNIT_EVENT_DEATH, szExpression);
 	}
 
 	// uiFlag < 5: cache written before iStationedAttitudeChange existed (added by Trait Workshop)
@@ -1218,11 +1225,17 @@ void CvUnitInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag)
 		stream->Read(&m_iCostGrowthPercent);
 		readPrereqOrTraits(stream, m_aiCostGrowthUnitClasses);
 	}
+
+	// uiFlag < 9: cache written before CvUnitEvents existed (added by Trait Workshop)
+	if (uiFlag > 8)
+	{
+		m_kEvents.read(stream);
+	}
 }
 
 void CvUnitInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag=8;	// 8: iCostGrowthPercent and CostGrowthUnitClasses, 1: PrereqOrTraits, 2: city prerequisites, 3: BonusAffinities, 4: Python hooks, 5: iStationedAttitudeChange, 6: iUpgradeDiscount, 7: iGreatWorkOccupationTurns (added by Trait Workshop)
+	uint uiFlag=9;	// 9: CvUnitEvents (the Python hooks and the Actions), 8: iCostGrowthPercent and CostGrowthUnitClasses, 1: PrereqOrTraits, 2: city prerequisites, 3: BonusAffinities, 4: Python hooks, 5: iStationedAttitudeChange, 6: iUpgradeDiscount, 7: iGreatWorkOccupationTurns (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	writePrereqOrTraits(stream, m_aiPrereqOrTraits);
@@ -1234,13 +1247,12 @@ void CvUnitInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	writePrereqOrTraits(stream, m_aiPrereqVicinityBonuses);
 	writePrereqOrTraits(stream, m_aiPrereqOrImprovements);
 	writePrereqOrTraits(stream, m_aiBonusAffinity);
-	stream->WriteString(m_szPyOnCreated);
-	stream->WriteString(m_szPyOnDeath);
 	stream->Write(m_iStationedAttitudeChange);
 	stream->Write(m_iUpgradeDiscount);
 	stream->Write(m_iGreatWorkOccupationTurns);
 	stream->Write(m_iCostGrowthPercent);
 	writePrereqOrTraits(stream, m_aiCostGrowthUnitClasses);
+	m_kEvents.write(stream);
 }
 
 // --- CvCivicInfo

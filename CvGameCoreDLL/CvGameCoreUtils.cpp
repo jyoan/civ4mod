@@ -1494,6 +1494,12 @@ int pathCost(FAStarNode* parent, FAStarNode* node, int data, const void* pointer
 
 		iCost = pToPlot->movementCost(pLoopUnit, pFromPlot);
 
+		// An Action of OnMove stops the unit here, so the move uses up all its moves (added by Trait Workshop)
+		if (pLoopUnit->isMoveStopAt(pToPlot))
+		{
+			iCost = iMax;
+		}
+
 		iMovesLeft = std::max(0, (iMax - iCost));
 
 		if (iMovesLeft <= iWorstMovesLeft)
@@ -1771,6 +1777,11 @@ int pathAdd(FAStarNode* parent, FAStarNode* node, int data, const void* pointer,
 			int iUnitMoves = (iStartMoves == 0 ? pLoopUnit->maxMoves() : iStartMoves);
 			iUnitMoves -= pToPlot->movementCost(pLoopUnit, pFromPlot);
 			iUnitMoves = std::max(iUnitMoves, 0);
+			// An Action of OnMove stops the unit here (added by Trait Workshop)
+			if (pLoopUnit->isMoveStopAt(pToPlot))
+			{
+				iUnitMoves = 0;
+			}
 			
 			iMoves = std::min(iMoves, iUnitMoves);
 		}

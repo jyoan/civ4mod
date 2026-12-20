@@ -132,11 +132,11 @@ Civ4 本体が MSVC 7.1 ランタイムなので、**新しい MSVC や Windows 
 - 社会制度・建物がすでに持つ「文明全体に効く数値」は、志向にも同じ名前のタグで持たせ、既存の `CvPlayer::change〜()` で適用する。説明文は社会制度のテキストキーを流用する（キーは `[ICON_BULLET]` 始まりで改行を含まないので、コード側で改行と字下げ 2 文字を付ける）
 - 「首都の産出 +X%」系（`CapitalYieldModifiers` など）は計算のたびに現在の首都を参照するので、遷都しても自動で移る
 - **価値がゲーム速度や開始時代で変わる値（開始時の資金など）は、固定値の XML タグにしない**。志向の Python フック（`PyOnGameStart` など。`EntryPoints\CvTraitInterface.py`）で計算式として書く。`Actions` に書くなら `SpeedScale` を付ける
-- **DLL のタグか `Actions` か Python のフックか**: 1 つの文明だけが使う、出来事で 1 回起きる効果（都市の建設・獲得、技術、宣戦、ゲーム開始など）は、まず志向の `Actions`（`CvActions.cpp`。使い方は `docs/manual/ja/actions.md`）で書き、`Actions` で書けないものだけを Python フックと `CvHookUtils.py` の共通関数で書く（2026-12-20 から。それより前の文明のフックは書き換えない）。複数の文明で使い回す数値や仕組みは DLL のタグにする
+- **DLL のタグか `Actions` か Python のフックか**: 1 つの文明だけが使う、出来事で 1 回起きる効果（都市の建設・獲得、技術、宣戦、ゲーム開始など）は、まず志向・ユニット・昇進の `Actions`（`CvActions.cpp`。使い方は `docs/manual/ja/actions.md`）で書き、`Actions` で書けないものだけを Python フックと `CvHookUtils.py` の共通関数で書く（2026-12-20 から。それより前の文明のフックは書き換えない）。複数の文明で使い回す数値や仕組みは DLL のタグにする
   - DLL のタグにするもの: ゲーム中ずっと効く数値（産出・戦闘力・維持費・移動力など）、タイルごと・戦闘ごと・産出の計算のたびに呼ばれるもの（Python では重い）、計算の途中に入るもの（建物の残存率など）、許可を決めるもの（生産・通行・緊急生産）、状態を保存するもの
   - Python のフックの説明文は自動で出ないので、志向の `Help` に手で書く。フックは式を書いた志向を持つプレイヤーにだけ呼ばれる
   - 動作確認済みの既存のタグ（`bConquestHeal` など）は Python に移さない
-- 志向以外の Info に Python のフックを足すときは、式を `evalHook` で評価し、`CvHookErrors.py` の `INFO_HOOKS` に 1 行足す（誤りの表示と検査に使う）
+- ユニットと昇進のフックは `CvUnitEvents.h` の `UNIT_EVENT_LIST` に足す（手順は `docs/tags/actions.md`）。そのほかの志向以外の Info に Python のフックを足すときは、式を `evalHook` で評価し、`CvHookErrors.py` の `INFO_HOOKS` に 1 行足す（誤りの表示と検査に使う）
 - **Python のフックの書き方**: XML には共通関数を呼ぶ 1 行だけを書き、処理は `CvHookUtils.py`（仕組みごとのファイルがあればそちら）の関数にする。凝った式（条件の連結・計算式・lambda）を XML に書かない
   - 種類は文字列で渡す（`'RELIGION_CHRISTIANITY'`・`'BUILDINGCLASS_HARBOR'`）。建物などは一覧で渡す（`['BUILDINGCLASS_LIGHTHOUSE']`）
   - 文明ごとに変わりそうな条件・数値・テキストキーはパラメータにして、ほかの文明でも使い回せるようにする（例: `addColonyBuildings` の海沿いだけかの `bCoastalOnly`、`rewardImprovementReplaced` の施設ごとの値とメッセージのキー）

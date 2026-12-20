@@ -1,10 +1,13 @@
 // CvActions.cpp (added by Trait Workshop)
 //
 // Actions: effects of the XML at an event of the game, without Python (see CvActions.h). To add
-//   an event     a line in g_aActionEvents (the name, the text, and what the arguments of its Python hook are)
+//   an event     a line in g_aActionEvents (the traits) or g_aUnitActionEvents (the units and the promotions): the name, the text,
+//                and what the arguments of its Python hook are
 //   a condition  about what the event is about: a line in g_aActionLists (a list of types) or g_aActionFlags (yes or no).
-//                About the player: ConditionalFreeTrait (CvInfos.h), about the city: CityCondition
-//   an effect    with a number: a line in ACTION_EFFECT_LIST and its case in doPlayerEffects or doCityEffects
+//                About the player: ConditionalFreeTrait (CvInfos.h), about the city: CityCondition, about the unit:
+//                ActionUnitCondition, about the tile: g_aActionPlotFlags and ActionPlotCondition
+//   an effect    with a number: a line in ACTION_EFFECT_LIST and its case in doPlayerEffects, doCityEffects or doUnitEffects.
+//                Yes or no: a line in ACTION_SWITCH_LIST
 // and then the element in the Schema, the texts in CIV4GameText_TraitWorkshop_Actions.xml and the docs. tools\check_hooks.py
 // reads the tables of this file to check the XML, so keep one entry on each line.
 
@@ -23,6 +26,7 @@
 #include "CvInfosReadUtils.h"
 #include "CvXMLLoadUtility.h"
 #include "CvGameTextMgrUtils.h"
+#include "FDataStreamBase.h"
 #include "CvDLLUtilityIFaceBase.h"
 #include "CvDLLXMLIFaceBase.h"
 #include "CvDLLInterfaceIFaceBase.h"
@@ -36,8 +40,11 @@ enum ActionArgTypes
 	ACTION_ARG_IGNORED,			// an argument that no condition uses
 	ACTION_ARG_CITY,			// a city of the player (or none)
 	ACTION_ARG_FOREIGN_CITY,	// a city of another player, who is the opponent
-	ACTION_ARG_UNIT,
+	ACTION_ARG_UNIT,			// a unit of the player
+	ACTION_ARG_DYING_UNIT,		// the same, but it is dead after the event: nothing can change it
 	ACTION_ARG_ENEMY,			// a unit of another player, who is the opponent
+	ACTION_ARG_DYING_ENEMY,
+	ACTION_ARG_VICTIM,			// a dying enemy that the event is about: UnitClasses is about this unit
 	ACTION_ARG_PLOT,
 	ACTION_ARG_PLAYER,			// another player, the opponent
 	ACTION_ARG_TEAM,			// another team; its leader is the opponent
@@ -48,6 +55,7 @@ enum ActionArgTypes
 	ACTION_ARG_PROJECT,
 	ACTION_ARG_CIVIC,
 	ACTION_ARG_IMPROVEMENT,
+	ACTION_ARG_ROUTE,
 	ACTION_ARG_PROMOTION,
 	ACTION_ARG_CONQUEST,
 	ACTION_ARG_TRADE,
@@ -71,7 +79,7 @@ struct ActionEventInfo
 	ActionArgTypes aeArgs[MAX_ACTION_ARGS + 1];
 };
 
-// One line for each event, with the arguments of its Python hook in the order of HOOK_ARGUMENTS
+// The traits: one line for each event, with the arguments of its Python hook in the order of HOOK_ARGUMENTS
 static const ActionEventInfo g_aActionEvents[] =
 {
 	{ "OnGameStart", "TXT_KEY_ACTION_ON_GAME_START", NO_ACTION_ARG, "", { NO_ACTION_ARG } },
@@ -108,12 +116,12 @@ static const ActionEventInfo g_aActionEvents[] =
 	{ "OnGreatPersonBorn", "TXT_KEY_ACTION_ON_GREAT_PERSON_BORN", ACTION_ARG_UNIT, "TXT_KEY_ACTION_ANY_GREAT_PERSON", { ACTION_ARG_UNIT, ACTION_ARG_CITY } },
 	{ "OnUnitBuilt", "TXT_KEY_ACTION_ON_UNIT_BUILT", ACTION_ARG_UNIT, "TXT_KEY_ACTION_ANY_UNIT", { ACTION_ARG_CITY, ACTION_ARG_UNIT } },
 	{ "OnUnitPromoted", "TXT_KEY_ACTION_ON_UNIT_PROMOTED", ACTION_ARG_PROMOTION, "TXT_KEY_ACTION_ANY_PROMOTION", { ACTION_ARG_UNIT, ACTION_ARG_PROMOTION } },
-	{ "OnUnitKilled", "TXT_KEY_ACTION_ON_UNIT_KILLED", ACTION_ARG_UNIT, "TXT_KEY_ACTION_ANY_ENEMY_UNIT", { ACTION_ARG_UNIT, ACTION_ARG_PLAYER } },
-	{ "OnUnitLost", "TXT_KEY_ACTION_ON_UNIT_LOST", ACTION_ARG_UNIT, "TXT_KEY_ACTION_ANY_UNIT", { ACTION_ARG_UNIT, ACTION_ARG_PLAYER } },
-	{ "OnCombatWon", "TXT_KEY_ACTION_ON_COMBAT_WON", NO_ACTION_ARG, "", { ACTION_ARG_UNIT, ACTION_ARG_ENEMY, ACTION_ARG_ATTACKER } },
-	{ "OnCombatLost", "TXT_KEY_ACTION_ON_COMBAT_LOST", NO_ACTION_ARG, "", { ACTION_ARG_UNIT, ACTION_ARG_ENEMY, ACTION_ARG_ATTACKER } },
-	{ "OnPillage", "TXT_KEY_ACTION_ON_PILLAGE", NO_ACTION_ARG, "", { ACTION_ARG_UNIT, ACTION_ARG_IMPROVEMENT, ACTION_ARG_IGNORED, ACTION_ARG_PLAYER } },
-	{ "OnPillaged", "TXT_KEY_ACTION_ON_PILLAGED", NO_ACTION_ARG, "", { ACTION_ARG_PLOT, ACTION_ARG_IMPROVEMENT, ACTION_ARG_IGNORED, ACTION_ARG_PLAYER } },
+	{ "OnUnitKilled", "TXT_KEY_ACTION_ON_UNIT_KILLED", ACTION_ARG_UNIT, "TXT_KEY_ACTION_ANY_ENEMY_UNIT", { ACTION_ARG_VICTIM, ACTION_ARG_PLAYER } },
+	{ "OnUnitLost", "TXT_KEY_ACTION_ON_UNIT_LOST", ACTION_ARG_UNIT, "TXT_KEY_ACTION_ANY_UNIT", { ACTION_ARG_DYING_UNIT, ACTION_ARG_PLAYER } },
+	{ "OnCombatWon", "TXT_KEY_ACTION_ON_COMBAT_WON", NO_ACTION_ARG, "", { ACTION_ARG_UNIT, ACTION_ARG_DYING_ENEMY, ACTION_ARG_ATTACKER } },
+	{ "OnCombatLost", "TXT_KEY_ACTION_ON_COMBAT_LOST", NO_ACTION_ARG, "", { ACTION_ARG_DYING_UNIT, ACTION_ARG_ENEMY, ACTION_ARG_ATTACKER } },
+	{ "OnPillage", "TXT_KEY_ACTION_ON_PILLAGE", NO_ACTION_ARG, "", { ACTION_ARG_UNIT, ACTION_ARG_IMPROVEMENT, ACTION_ARG_ROUTE, ACTION_ARG_PLAYER } },
+	{ "OnPillaged", "TXT_KEY_ACTION_ON_PILLAGED", NO_ACTION_ARG, "", { ACTION_ARG_PLOT, ACTION_ARG_IMPROVEMENT, ACTION_ARG_ROUTE, ACTION_ARG_PLAYER } },
 	{ "OnGoodyReceived", "TXT_KEY_ACTION_ON_GOODY_RECEIVED", NO_ACTION_ARG, "", { ACTION_ARG_PLOT, ACTION_ARG_IGNORED } },
 	{ "OnCircumnavigated", "TXT_KEY_ACTION_ON_CIRCUMNAVIGATED", NO_ACTION_ARG, "", { ACTION_ARG_ORDER } },
 	{ "OnFirstContact", "TXT_KEY_ACTION_ON_FIRST_CONTACT", NO_ACTION_ARG, "", { ACTION_ARG_TEAM } },
@@ -128,6 +136,25 @@ static const ActionEventInfo g_aActionEvents[] =
 
 const int NUM_ACTION_EVENTS = sizeof(g_aActionEvents) / sizeof(g_aActionEvents[0]);
 
+// The units and the promotions: the same events for both (UNIT_EVENT_LIST of CvUnitEvents.h). The first argument is the unit, then
+// those of UNIT_HOOK_ARGUMENTS of CvHookInterface.py
+static const ActionEventInfo g_aUnitActionEvents[] =
+{
+	{ "OnCreated", "TXT_KEY_ACTION_UNIT_CREATED", NO_ACTION_ARG, "", { ACTION_ARG_UNIT } },
+	{ "OnDeath", "TXT_KEY_ACTION_UNIT_DEATH", NO_ACTION_ARG, "", { ACTION_ARG_DYING_UNIT, ACTION_ARG_PLAYER } },
+	{ "OnCombatWin", "TXT_KEY_ACTION_UNIT_COMBAT_WIN", NO_ACTION_ARG, "", { ACTION_ARG_UNIT, ACTION_ARG_DYING_ENEMY, ACTION_ARG_ATTACKER } },
+	{ "OnCombatLoss", "TXT_KEY_ACTION_UNIT_COMBAT_LOSS", NO_ACTION_ARG, "", { ACTION_ARG_DYING_UNIT, ACTION_ARG_ENEMY, ACTION_ARG_ATTACKER } },
+	{ "OnWithdraw", "TXT_KEY_ACTION_UNIT_WITHDRAW", NO_ACTION_ARG, "", { ACTION_ARG_UNIT, ACTION_ARG_ENEMY } },
+	{ "OnBeginTurn", "TXT_KEY_ACTION_UNIT_BEGIN_TURN", NO_ACTION_ARG, "", { ACTION_ARG_UNIT } },
+	{ "OnMove", "TXT_KEY_ACTION_UNIT_MOVE", NO_ACTION_ARG, "", { ACTION_ARG_UNIT, ACTION_ARG_PLOT, ACTION_ARG_IGNORED } },
+	{ "OnImprovementBuilt", "TXT_KEY_ACTION_UNIT_IMPROVEMENT_BUILT", NO_ACTION_ARG, "", { ACTION_ARG_UNIT, ACTION_ARG_PLOT, ACTION_ARG_IMPROVEMENT, ACTION_ARG_ROUTE } },
+	{ "OnPillage", "TXT_KEY_ACTION_UNIT_PILLAGE", NO_ACTION_ARG, "", { ACTION_ARG_UNIT, ACTION_ARG_PLOT, ACTION_ARG_IMPROVEMENT, ACTION_ARG_ROUTE, ACTION_ARG_PLAYER } },
+	{ "OnCityCaptured", "TXT_KEY_ACTION_UNIT_CITY_CAPTURED", NO_ACTION_ARG, "", { ACTION_ARG_UNIT, ACTION_ARG_CITY, ACTION_ARG_PLAYER } },
+	{ "OnPromoted", "TXT_KEY_ACTION_UNIT_PROMOTED", ACTION_ARG_PROMOTION, "TXT_KEY_ACTION_ANY_PROMOTION", { ACTION_ARG_UNIT, ACTION_ARG_PROMOTION } },
+};
+
+const int NUM_UNIT_ACTION_EVENTS = sizeof(g_aUnitActionEvents) / sizeof(g_aUnitActionEvents[0]);
+
 // The kinds of the types named in the XML
 enum ActionInfoTypes
 {
@@ -139,8 +166,13 @@ enum ActionInfoTypes
 	ACTION_INFO_PROJECT,
 	ACTION_INFO_CIVIC,
 	ACTION_INFO_IMPROVEMENT,
+	ACTION_INFO_ROUTE,
 	ACTION_INFO_PROMOTION,
-	ACTION_INFO_TRAIT
+	ACTION_INFO_TRAIT,
+	ACTION_INFO_UNIT_COMBAT,
+	ACTION_INFO_DOMAIN,
+	ACTION_INFO_TERRAIN,
+	ACTION_INFO_FEATURE
 };
 
 // The lists of types of If: one of them must be the one of the event
@@ -161,6 +193,7 @@ static const ActionListInfo g_aActionLists[] =
 	{ "Projects", ACTION_ARG_PROJECT, ACTION_INFO_PROJECT },
 	{ "Civics", ACTION_ARG_CIVIC, ACTION_INFO_CIVIC },
 	{ "Improvements", ACTION_ARG_IMPROVEMENT, ACTION_INFO_IMPROVEMENT },
+	{ "Routes", ACTION_ARG_ROUTE, ACTION_INFO_ROUTE },
 	{ "Promotions", ACTION_ARG_PROMOTION, ACTION_INFO_PROMOTION },
 };
 
@@ -188,28 +221,40 @@ static const ActionFlagInfo g_aActionFlags[] =
 
 const int NUM_ACTION_FLAGS = sizeof(g_aActionFlags) / sizeof(g_aActionFlags[0]);
 
-// The numbers of Do: the end of the name ACTION_EFFECT_, the XML tag, the text key, whether SpeedScale changes it and whether the
-// city gets it (else the player)
+// Who gets an effect
+enum ActionScopeTypes
+{
+	ACTION_SCOPE_PLAYER,
+	ACTION_SCOPE_CITY,
+	ACTION_SCOPE_NEW_UNITS,		// units made in the city, or where the unit of the event is
+	ACTION_SCOPE_UNIT,			// the unit of the event
+	ACTION_SCOPE_PLOT			// the tile of the event, or where the unit is
+};
+
+// The numbers of Do: the end of the name ACTION_EFFECT_, the XML tag, the text key, whether SpeedScale changes it and who gets it
 #define ACTION_EFFECT_LIST(X) \
-	X(GOLD, "iGold", "TXT_KEY_ACTION_DO_GOLD", true, false) \
-	X(RESEARCH, "iResearch", "TXT_KEY_ACTION_DO_RESEARCH", true, false) \
-	X(GOLDEN_AGE_PERCENT, "iGoldenAgePercent", "TXT_KEY_ACTION_DO_GOLDEN_AGE_PERCENT", false, false) \
-	X(GREAT_GENERAL_POINTS, "iGreatGeneralPoints", "TXT_KEY_ACTION_DO_GREAT_GENERAL_POINTS", true, false) \
-	X(TRAIT_TURNS, "iTraitTurns", "TXT_KEY_ACTION_DO_TRAIT_TURNS", true, false) \
-	X(GREAT_PEOPLE_POINTS, "iGreatPeoplePoints", "TXT_KEY_ACTION_DO_GREAT_PEOPLE_POINTS", true, true) \
-	X(POPULATION, "iPopulation", "TXT_KEY_ACTION_DO_POPULATION", false, true) \
-	X(PRODUCTION, "iProduction", "TXT_KEY_ACTION_DO_PRODUCTION", true, true) \
-	X(FOOD, "iFood", "TXT_KEY_ACTION_DO_FOOD", true, true) \
-	X(CULTURE, "iCulture", "TXT_KEY_ACTION_DO_CULTURE", true, true) \
-	X(HAPPY_TURNS, "iHappyTurns", "TXT_KEY_ACTION_DO_HAPPY_TURNS", true, true) \
-	X(ANGER_TURNS, "iAngerTurns", "TXT_KEY_ACTION_DO_ANGER_TURNS", true, true) \
-	X(NUM_UNITS, "iNumUnits", "TXT_KEY_ACTION_DO_UNITS", false, true) \
-	X(MISSIONARIES, "iMissionaries", "TXT_KEY_ACTION_DO_MISSIONARIES", false, true) \
-	X(EXECUTIVES, "iExecutives", "TXT_KEY_ACTION_DO_EXECUTIVES", false, true)
+	X(GOLD, "iGold", "TXT_KEY_ACTION_DO_GOLD", true, ACTION_SCOPE_PLAYER) \
+	X(RESEARCH, "iResearch", "TXT_KEY_ACTION_DO_RESEARCH", true, ACTION_SCOPE_PLAYER) \
+	X(GOLDEN_AGE_PERCENT, "iGoldenAgePercent", "TXT_KEY_ACTION_DO_GOLDEN_AGE_PERCENT", false, ACTION_SCOPE_PLAYER) \
+	X(GREAT_GENERAL_POINTS, "iGreatGeneralPoints", "TXT_KEY_ACTION_DO_GREAT_GENERAL_POINTS", true, ACTION_SCOPE_PLAYER) \
+	X(TRAIT_TURNS, "iTraitTurns", "TXT_KEY_ACTION_DO_TRAIT_TURNS", true, ACTION_SCOPE_PLAYER) \
+	X(GREAT_PEOPLE_POINTS, "iGreatPeoplePoints", "TXT_KEY_ACTION_DO_GREAT_PEOPLE_POINTS", true, ACTION_SCOPE_CITY) \
+	X(POPULATION, "iPopulation", "TXT_KEY_ACTION_DO_POPULATION", false, ACTION_SCOPE_CITY) \
+	X(PRODUCTION, "iProduction", "TXT_KEY_ACTION_DO_PRODUCTION", true, ACTION_SCOPE_CITY) \
+	X(FOOD, "iFood", "TXT_KEY_ACTION_DO_FOOD", true, ACTION_SCOPE_CITY) \
+	X(CULTURE, "iCulture", "TXT_KEY_ACTION_DO_CULTURE", true, ACTION_SCOPE_CITY) \
+	X(HAPPY_TURNS, "iHappyTurns", "TXT_KEY_ACTION_DO_HAPPY_TURNS", true, ACTION_SCOPE_CITY) \
+	X(ANGER_TURNS, "iAngerTurns", "TXT_KEY_ACTION_DO_ANGER_TURNS", true, ACTION_SCOPE_CITY) \
+	X(NUM_UNITS, "iNumUnits", "TXT_KEY_ACTION_DO_UNITS", false, ACTION_SCOPE_NEW_UNITS) \
+	X(MISSIONARIES, "iMissionaries", "TXT_KEY_ACTION_DO_MISSIONARIES", false, ACTION_SCOPE_NEW_UNITS) \
+	X(EXECUTIVES, "iExecutives", "TXT_KEY_ACTION_DO_EXECUTIVES", false, ACTION_SCOPE_NEW_UNITS) \
+	X(EXPERIENCE, "iExperience", "TXT_KEY_ACTION_DO_EXPERIENCE", false, ACTION_SCOPE_UNIT) \
+	X(HEAL, "iHeal", "TXT_KEY_ACTION_DO_HEAL", false, ACTION_SCOPE_UNIT) \
+	X(MOVES, "iMoves", "TXT_KEY_ACTION_DO_MOVES", false, ACTION_SCOPE_UNIT)
 
 enum ActionEffectTypes
 {
-#define ACTION_EFFECT_ENUM(eName, szTag, szTextKey, bScaled, bCity) ACTION_EFFECT_##eName,
+#define ACTION_EFFECT_ENUM(eName, szTag, szTextKey, bScaled, eScope) ACTION_EFFECT_##eName,
 	ACTION_EFFECT_LIST(ACTION_EFFECT_ENUM)
 #undef ACTION_EFFECT_ENUM
 
@@ -221,15 +266,74 @@ struct ActionEffectInfo
 	const char* szTag;
 	const char* szTextKey;
 	bool bScaled;
-	bool bCity;
+	ActionScopeTypes eScope;
 };
 
 static const ActionEffectInfo g_aActionEffects[NUM_ACTION_EFFECT_TYPES] =
 {
-#define ACTION_EFFECT_INFO(eName, szTag, szTextKey, bScaled, bCity) { szTag, szTextKey, bScaled, bCity },
+#define ACTION_EFFECT_INFO(eName, szTag, szTextKey, bScaled, eScope) { szTag, szTextKey, bScaled, eScope },
 	ACTION_EFFECT_LIST(ACTION_EFFECT_INFO)
 #undef ACTION_EFFECT_INFO
 };
+
+// The effects of Do that happen or do not: the end of the name ACTION_SWITCH_, the XML tag, the text key and who gets it
+#define ACTION_SWITCH_LIST(X) \
+	X(FINISH_MOVES, "bFinishMoves", "TXT_KEY_ACTION_DO_FINISH_MOVES", ACTION_SCOPE_UNIT) \
+	X(KILL_UNIT, "bKillUnit", "TXT_KEY_ACTION_DO_KILL_UNIT", ACTION_SCOPE_UNIT) \
+	X(REMOVE_IMPROVEMENT, "bRemoveImprovement", "TXT_KEY_ACTION_DO_REMOVE_IMPROVEMENT", ACTION_SCOPE_PLOT) \
+	X(REMOVE_ROUTE, "bRemoveRoute", "TXT_KEY_ACTION_DO_REMOVE_ROUTE", ACTION_SCOPE_PLOT) \
+	X(REMOVE_FEATURE, "bRemoveFeature", "TXT_KEY_ACTION_DO_REMOVE_FEATURE", ACTION_SCOPE_PLOT)
+
+enum ActionSwitchTypes
+{
+#define ACTION_SWITCH_ENUM(eName, szTag, szTextKey, eScope) ACTION_SWITCH_##eName,
+	ACTION_SWITCH_LIST(ACTION_SWITCH_ENUM)
+#undef ACTION_SWITCH_ENUM
+
+	NUM_ACTION_SWITCH_TYPES
+};
+
+struct ActionSwitchInfo
+{
+	const char* szTag;
+	const char* szTextKey;
+	ActionScopeTypes eScope;
+};
+
+static const ActionSwitchInfo g_aActionSwitches[NUM_ACTION_SWITCH_TYPES] =
+{
+#define ACTION_SWITCH_INFO(eName, szTag, szTextKey, eScope) { szTag, szTextKey, eScope },
+	ACTION_SWITCH_LIST(ACTION_SWITCH_INFO)
+#undef ACTION_SWITCH_INFO
+};
+
+// The yes or no conditions of PlotCondition, with three states as g_aActionFlags
+static bool isActionPlotHills(const CvPlot* pPlot, TeamTypes eTeam) { return pPlot->isHills(); }
+static bool isActionPlotRiver(const CvPlot* pPlot, TeamTypes eTeam) { return pPlot->isRiver(); }
+static bool isActionPlotCoastal(const CvPlot* pPlot, TeamTypes eTeam) { return pPlot->isCoastalLand(GC.getMIN_WATER_SIZE_FOR_OCEAN()); }
+static bool isActionPlotInCity(const CvPlot* pPlot, TeamTypes eTeam) { return (pPlot->getPlotCity() != NULL); }
+static bool isActionPlotOwn(const CvPlot* pPlot, TeamTypes eTeam) { return (pPlot->getTeam() == eTeam); }
+static bool isActionPlotRival(const CvPlot* pPlot, TeamTypes eTeam) { return (pPlot->getTeam() != NO_TEAM && pPlot->getTeam() != eTeam); }
+
+struct ActionPlotFlagInfo
+{
+	const char* szTag;
+	bool (*pIsMet)(const CvPlot* pPlot, TeamTypes eTeam);
+	const char* szTextKey;		// for 1
+	const char* szNotTextKey;	// for 0
+};
+
+static const ActionPlotFlagInfo g_aActionPlotFlags[] =
+{
+	{ "bHills", &isActionPlotHills, "TXT_KEY_ACTION_PLOT_HILLS", "TXT_KEY_ACTION_PLOT_NOT_HILLS" },
+	{ "bRiver", &isActionPlotRiver, "TXT_KEY_ACTION_PLOT_RIVER", "TXT_KEY_ACTION_PLOT_NOT_RIVER" },
+	{ "bCoastal", &isActionPlotCoastal, "TXT_KEY_ACTION_PLOT_COASTAL", "TXT_KEY_ACTION_PLOT_NOT_COASTAL" },
+	{ "bInCity", &isActionPlotInCity, "TXT_KEY_ACTION_PLOT_IN_CITY", "TXT_KEY_ACTION_PLOT_NOT_IN_CITY" },
+	{ "bOwnTerritory", &isActionPlotOwn, "TXT_KEY_ACTION_PLOT_OWN", "TXT_KEY_ACTION_PLOT_NOT_OWN" },
+	{ "bRivalTerritory", &isActionPlotRival, "TXT_KEY_ACTION_PLOT_RIVAL", "TXT_KEY_ACTION_PLOT_NOT_RIVAL" },
+};
+
+const int NUM_ACTION_PLOT_FLAGS = sizeof(g_aActionPlotFlags) / sizeof(g_aActionPlotFlags[0]);
 
 // Do/Target: who and which cities get the effects
 enum ActionTargetTypes
@@ -282,11 +386,60 @@ struct ActionTypeList
 	bool has(int iType) const { return std::find(aiTypes.begin(), aiTypes.end(), iType) != aiTypes.end(); }
 };
 
+// UnitCondition and OpponentCondition of If: the unit must meet everything that is set (of a list: one of the types)
+struct ActionUnitCondition
+{
+	ActionTypeList kUnitClasses;
+	ActionTypeList kUnitCombats;
+	ActionTypeList kDomains;
+	ActionTypeList kPromotions;
+	int iMinLevel;
+	int iWounded;			// bWounded: 1 wounded, 0 unhurt, -1 not set
+
+	ActionUnitCondition() : iMinLevel(0), iWounded(-1) {}
+	bool isEmpty() const { return (!kUnitClasses.isSet() && !kUnitCombats.isSet() && !kDomains.isSet() && !kPromotions.isSet() && iMinLevel <= 0 && iWounded == -1); }
+};
+
+// PlotCondition of If: the tile must meet everything that is set (of a list: one of the types)
+struct ActionPlotCondition
+{
+	ActionTypeList kTerrains;
+	ActionTypeList kFeatures;
+	ActionTypeList kImprovements;
+	ActionTypeList kRoutes;
+	int aiFlags[NUM_ACTION_PLOT_FLAGS];		// -1 when not set
+
+	ActionPlotCondition()
+	{
+		int iI;
+
+		for (iI = 0; iI < NUM_ACTION_PLOT_FLAGS; iI++)
+		{
+			aiFlags[iI] = -1;
+		}
+	}
+
+	bool isEmpty() const
+	{
+		int iI;
+
+		for (iI = 0; iI < NUM_ACTION_PLOT_FLAGS; iI++)
+		{
+			if (aiFlags[iI] != -1)
+			{
+				return false;
+			}
+		}
+		return (!kTerrains.isSet() && !kFeatures.isSet() && !kImprovements.isSet() && !kRoutes.isSet());
+	}
+};
+
 struct CvAction
 {
 	// When
 	CvString szWhen;
-	int iEvent;				// in g_aActionEvents, -1 when the Action cannot run (a mistake in the XML)
+	ActionOwnerTypes eOwner;			// the kind of the info it belongs to
+	const ActionEventInfo* pEvent;		// NULL when the Action cannot run (a mistake in the XML)
 	bool bHidden;			// no line in the help
 
 	// If
@@ -294,7 +447,11 @@ struct CvAction
 	int aiFlags[NUM_ACTION_FLAGS];		// -1 when not set
 	ConditionalFreeTrait kPlayerCondition;
 	std::vector<CvString> aszPlayerConditionTypes;
+	CvString szPyCondition;				// not in kPlayerCondition, as it can use the names of the event
 	CityCondition kCityCondition;		// the city of the event, or the capital
+	ActionUnitCondition kUnitCondition;			// the unit of the event
+	ActionUnitCondition kOpponentCondition;		// the unit of the other player
+	ActionPlotCondition kPlotCondition;			// the tile of the event, or where the unit or the city is
 	int iChance;			// %
 	int iEveryTurns;
 	int iEveryTimes;
@@ -308,15 +465,22 @@ struct CvAction
 	CvString szSpeedScale;
 	int iSpeedScale;		// in g_aActionSpeeds, -1 for none
 	int aiEffects[NUM_ACTION_EFFECT_TYPES];
+	bool abSwitches[NUM_ACTION_SWITCH_TYPES];
 	ActionTypeList kTraits;
 	ActionTypeList kBuildingClasses;
 	ActionTypeList kUnitClasses;
-	ActionTypeList kGreatPersonClass;	// of iGreatPeoplePoints: one unit class or none
+	ActionTypeList kGainPromotions;
+	ActionTypeList kLosePromotions;
+	// One type or none
+	ActionTypeList kGreatPersonClass;	// of iGreatPeoplePoints: a unit class
+	ActionTypeList kImprovement;
+	ActionTypeList kRoute;
+	ActionTypeList kFeature;
 	CvString szPython;
 	CvString szPythonText;	// a text key for the help
 	CvString szMessage;		// a text key, empty for the standard message, NONE for no message
 
-	CvAction() : iEvent(-1), bHidden(false), iChance(0), iEveryTurns(0), iEveryTimes(0), iMaxTimes(0), bOncePerTurn(false), eTarget(ACTION_TARGET_EVENT), iSpeedScale(-1)
+	CvAction() : eOwner(ACTION_OWNER_TRAIT), pEvent(NULL), bHidden(false), iChance(0), iEveryTurns(0), iEveryTimes(0), iMaxTimes(0), bOncePerTurn(false), eTarget(ACTION_TARGET_EVENT), iSpeedScale(-1)
 	{
 		int iI;
 
@@ -328,48 +492,58 @@ struct CvAction
 		{
 			aiEffects[iI] = 0;
 		}
+		for (iI = 0; iI < NUM_ACTION_SWITCH_TYPES; iI++)
+		{
+			abSwitches[iI] = false;
+		}
 	}
 
-	const ActionEventInfo& getEvent() const { return g_aActionEvents[iEvent]; }
-	bool isRecorded() const { return (iEveryTimes > 1 || iMaxTimes > 0 || bOncePerTurn); }	// the player needs a CvActionRecord
+	const ActionEventInfo& getEvent() const { return *pEvent; }
+	bool isRecorded() const { return (iEveryTimes > 1 || iMaxTimes > 0 || bOncePerTurn); }	// the player or the unit needs a CvActionRecord
 };
 
 // What happened: the arguments of the hook by their meaning
 struct CvActionEvent
 {
 	CvCity* pCity;
+	CvUnit* pUnit;				// the unit of the player
+	CvUnit* pOpponentUnit;
+	CvPlot* pPlot;				// the tile of the event, or where the unit (else the city) is
 	PlayerTypes eOpponent;
 	int aiValues[NUM_ACTION_ARG_TYPES];		// -1 when the event does not have it. Buildings and units by their class
 };
 
 // --- Helpers
 
-static int findActionEvent(const char* szWhen)
+static const ActionEventInfo* findActionEvent(ActionOwnerTypes eOwner, const char* szWhen)
 {
+	const ActionEventInfo* aEvents = ((eOwner == ACTION_OWNER_TRAIT) ? g_aActionEvents : g_aUnitActionEvents);
+	int iNumEvents = ((eOwner == ACTION_OWNER_TRAIT) ? NUM_ACTION_EVENTS : NUM_UNIT_ACTION_EVENTS);
 	int iI;
 
-	// The names of the hooks of the promotions
-	if (strcmp(szWhen, "OnCombatWin") == 0)
+	// The traits and the units have different names for a battle: both work
+	if (strcmp(szWhen, "OnCombatWin") == 0 || strcmp(szWhen, "OnCombatWon") == 0)
 	{
-		szWhen = "OnCombatWon";
+		szWhen = ((eOwner == ACTION_OWNER_TRAIT) ? "OnCombatWon" : "OnCombatWin");
 	}
-	else if (strcmp(szWhen, "OnCombatLoss") == 0)
+	else if (strcmp(szWhen, "OnCombatLoss") == 0 || strcmp(szWhen, "OnCombatLost") == 0)
 	{
-		szWhen = "OnCombatLost";
+		szWhen = ((eOwner == ACTION_OWNER_TRAIT) ? "OnCombatLost" : "OnCombatLoss");
 	}
 
-	for (iI = 0; iI < NUM_ACTION_EVENTS; iI++)
+	for (iI = 0; iI < iNumEvents; iI++)
 	{
-		if (strcmp(szWhen, g_aActionEvents[iI].szWhen) == 0)
+		if (strcmp(szWhen, aEvents[iI].szWhen) == 0)
 		{
-			return iI;
+			return &(aEvents[iI]);
 		}
 	}
 
-	return -1;
+	return NULL;
 }
 
-// The event has the argument. ACTION_ARG_PLAYER: another player, however the event gives it
+// The event has the argument. ACTION_ARG_PLAYER: another player, however the event gives it. ACTION_ARG_UNIT: the unit that UnitClasses
+// is about
 static bool isActionEventArg(const ActionEventInfo& kEvent, ActionArgTypes eArg)
 {
 	int iI;
@@ -382,7 +556,11 @@ static bool isActionEventArg(const ActionEventInfo& kEvent, ActionArgTypes eArg)
 		{
 			return true;
 		}
-		if (eArg == ACTION_ARG_PLAYER && (eEventArg == ACTION_ARG_TEAM || eEventArg == ACTION_ARG_ENEMY || eEventArg == ACTION_ARG_FOREIGN_CITY))
+		if (eArg == ACTION_ARG_PLAYER && (eEventArg == ACTION_ARG_TEAM || eEventArg == ACTION_ARG_ENEMY || eEventArg == ACTION_ARG_DYING_ENEMY || eEventArg == ACTION_ARG_VICTIM || eEventArg == ACTION_ARG_FOREIGN_CITY))
+		{
+			return true;
+		}
+		if (eArg == ACTION_ARG_UNIT && (eEventArg == ACTION_ARG_DYING_UNIT || eEventArg == ACTION_ARG_VICTIM))
 		{
 			return true;
 		}
@@ -393,6 +571,34 @@ static bool isActionEventArg(const ActionEventInfo& kEvent, ActionArgTypes eArg)
 	}
 
 	return false;
+}
+
+// The unit of the player (bOpponent: of the other player) in the event. bAlive: not one that dies
+static bool isActionUnitArg(const ActionEventInfo& kEvent, bool bOpponent, bool bAlive)
+{
+	int iI;
+
+	for (iI = 0; iI < MAX_ACTION_ARGS && kEvent.aeArgs[iI] != NO_ACTION_ARG; iI++)
+	{
+		ActionArgTypes eEventArg = kEvent.aeArgs[iI];
+
+		if (eEventArg == (bOpponent ? ACTION_ARG_ENEMY : ACTION_ARG_UNIT))
+		{
+			return true;
+		}
+		if (!bAlive && (bOpponent ? (eEventArg == ACTION_ARG_DYING_ENEMY || eEventArg == ACTION_ARG_VICTIM) : (eEventArg == ACTION_ARG_DYING_UNIT)))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+// The event is at a tile outside a city
+static bool isActionPlotArg(const ActionEventInfo& kEvent)
+{
+	return (isActionEventArg(kEvent, ACTION_ARG_PLOT) || isActionUnitArg(kEvent, false, false) || isActionUnitArg(kEvent, true, false));
 }
 
 static int getNumActionInfos(ActionInfoTypes eInfo)
@@ -415,8 +621,18 @@ static int getNumActionInfos(ActionInfoTypes eInfo)
 		return GC.getNumCivicInfos();
 	case ACTION_INFO_IMPROVEMENT:
 		return GC.getNumImprovementInfos();
+	case ACTION_INFO_ROUTE:
+		return GC.getNumRouteInfos();
 	case ACTION_INFO_PROMOTION:
 		return GC.getNumPromotionInfos();
+	case ACTION_INFO_UNIT_COMBAT:
+		return GC.getNumUnitCombatInfos();
+	case ACTION_INFO_DOMAIN:
+		return NUM_DOMAIN_TYPES;
+	case ACTION_INFO_TERRAIN:
+		return GC.getNumTerrainInfos();
+	case ACTION_INFO_FEATURE:
+		return GC.getNumFeatureInfos();
 	default:
 		return GC.getNumTraitInfos();
 	}
@@ -442,8 +658,18 @@ static CvInfoBase& getActionInfo(ActionInfoTypes eInfo, int iType)
 		return GC.getCivicInfo((CivicTypes)iType);
 	case ACTION_INFO_IMPROVEMENT:
 		return GC.getImprovementInfo((ImprovementTypes)iType);
+	case ACTION_INFO_ROUTE:
+		return GC.getRouteInfo((RouteTypes)iType);
 	case ACTION_INFO_PROMOTION:
 		return GC.getPromotionInfo((PromotionTypes)iType);
+	case ACTION_INFO_UNIT_COMBAT:
+		return GC.getUnitCombatInfo((UnitCombatTypes)iType);
+	case ACTION_INFO_DOMAIN:
+		return GC.getDomainInfo((DomainTypes)iType);
+	case ACTION_INFO_TERRAIN:
+		return GC.getTerrainInfo((TerrainTypes)iType);
+	case ACTION_INFO_FEATURE:
+		return GC.getFeatureInfo((FeatureTypes)iType);
 	default:
 		return GC.getTraitInfo((TraitTypes)iType);
 	}
@@ -466,6 +692,53 @@ static int readActionFlag(CvXMLLoadUtility* pXML, const char* szTag)
 	return (bValue ? 1 : 0);
 }
 
+// A tag with one type, as a list of one. Nothing for NONE
+static void readActionType(CvXMLLoadUtility* pXML, const char* szTag, ActionTypeList& kList)
+{
+	CvString szTextVal;
+
+	kList.aszTypes.clear();
+	pXML->GetChildXmlValByName(szTextVal, szTag);
+	if (!szTextVal.empty() && szTextVal != "NONE")
+	{
+		kList.aszTypes.push_back(szTextVal);
+	}
+}
+
+static void readActionUnitCondition(CvXMLLoadUtility* pXML, const char* szTag, ActionUnitCondition& kCondition)
+{
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), szTag))
+	{
+		readTypeList(pXML, "UnitClasses", kCondition.kUnitClasses.aszTypes);
+		readTypeList(pXML, "UnitCombats", kCondition.kUnitCombats.aszTypes);
+		readTypeList(pXML, "Domains", kCondition.kDomains.aszTypes);
+		readTypeList(pXML, "Promotions", kCondition.kPromotions.aszTypes);
+		pXML->GetChildXmlValByName(&kCondition.iMinLevel, "iMinLevel");
+		kCondition.iWounded = readActionFlag(pXML, "bWounded");
+
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+}
+
+static void readActionPlotCondition(CvXMLLoadUtility* pXML, ActionPlotCondition& kCondition)
+{
+	int iI;
+
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "PlotCondition"))
+	{
+		readTypeList(pXML, "Terrains", kCondition.kTerrains.aszTypes);
+		readTypeList(pXML, "Features", kCondition.kFeatures.aszTypes);
+		readTypeList(pXML, "Improvements", kCondition.kImprovements.aszTypes);
+		readTypeList(pXML, "Routes", kCondition.kRoutes.aszTypes);
+		for (iI = 0; iI < NUM_ACTION_PLOT_FLAGS; iI++)
+		{
+			kCondition.aiFlags[iI] = readActionFlag(pXML, g_aActionPlotFlags[iI].szTag);
+		}
+
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+}
+
 static void readActionIf(CvXMLLoadUtility* pXML, CvAction& kAction)
 {
 	int iI;
@@ -484,7 +757,12 @@ static void readActionIf(CvXMLLoadUtility* pXML, CvAction& kAction)
 		kAction.aiFlags[iI] = readActionFlag(pXML, g_aActionFlags[iI].szTag);
 	}
 	kAction.kPlayerCondition.readConditions(pXML, kAction.aszPlayerConditionTypes);
+	kAction.szPyCondition = kAction.kPlayerCondition.szPyCondition;
+	kAction.kPlayerCondition.szPyCondition = "";
 	kAction.kCityCondition.read(pXML);
+	readActionUnitCondition(pXML, "UnitCondition", kAction.kUnitCondition);
+	readActionUnitCondition(pXML, "OpponentCondition", kAction.kOpponentCondition);
+	readActionPlotCondition(pXML, kAction.kPlotCondition);
 	pXML->GetChildXmlValByName(&kAction.iChance, "iChance");
 	pXML->GetChildXmlValByName(&kAction.iEveryTurns, "iEveryTurns");
 	pXML->GetChildXmlValByName(&kAction.iEveryTimes, "iEveryTimes");
@@ -496,7 +774,6 @@ static void readActionIf(CvXMLLoadUtility* pXML, CvAction& kAction)
 
 static void readActionDo(CvXMLLoadUtility* pXML, CvAction& kAction)
 {
-	CvString szTextVal;
 	int iI;
 
 	if (!gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Do"))
@@ -511,14 +788,19 @@ static void readActionDo(CvXMLLoadUtility* pXML, CvAction& kAction)
 	{
 		pXML->GetChildXmlValByName(&kAction.aiEffects[iI], g_aActionEffects[iI].szTag);
 	}
+	for (iI = 0; iI < NUM_ACTION_SWITCH_TYPES; iI++)
+	{
+		pXML->GetChildXmlValByName(&kAction.abSwitches[iI], g_aActionSwitches[iI].szTag);
+	}
 	readTypeList(pXML, "FreeTraits", kAction.kTraits.aszTypes);
 	readTypeList(pXML, "BuildingClasses", kAction.kBuildingClasses.aszTypes);
 	readTypeList(pXML, "UnitClasses", kAction.kUnitClasses.aszTypes);
-	pXML->GetChildXmlValByName(szTextVal, "GreatPersonClassType");
-	if (!szTextVal.empty() && szTextVal != "NONE")
-	{
-		kAction.kGreatPersonClass.aszTypes.push_back(szTextVal);
-	}
+	readTypeList(pXML, "GainPromotions", kAction.kGainPromotions.aszTypes);
+	readTypeList(pXML, "LosePromotions", kAction.kLosePromotions.aszTypes);
+	readActionType(pXML, "GreatPersonClassType", kAction.kGreatPersonClass);
+	readActionType(pXML, "ImprovementType", kAction.kImprovement);
+	readActionType(pXML, "RouteType", kAction.kRoute);
+	readActionType(pXML, "FeatureType", kAction.kFeature);
 	pXML->GetChildXmlValByName(kAction.szPython, "Python");
 	pXML->GetChildXmlValByName(kAction.szPythonText, "PythonText");
 	pXML->GetChildXmlValByName(kAction.szMessage, "Message");
@@ -550,6 +832,213 @@ void CvActionList::read(CvXMLLoadUtility* pXML)
 		}
 
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+}
+
+// The caches of the infos: reads or writes the parts of an Action, in the same order
+struct ActionStream
+{
+	FDataStreamBase* pStream;
+	bool bWrite;
+
+	void value(int& iValue)
+	{
+		if (bWrite)
+		{
+			pStream->Write(iValue);
+		}
+		else
+		{
+			pStream->Read(&iValue);
+		}
+	}
+
+	void value(bool& bValue)
+	{
+		if (bWrite)
+		{
+			pStream->Write(bValue);
+		}
+		else
+		{
+			pStream->Read(&bValue);
+		}
+	}
+
+	void value(CvString& szValue)
+	{
+		if (bWrite)
+		{
+			pStream->WriteString(szValue);
+		}
+		else
+		{
+			pStream->ReadString(szValue);
+		}
+	}
+
+	void value(std::vector<CvString>& aszValues)
+	{
+		int iNum = (int)aszValues.size();
+		int iI;
+
+		value(iNum);
+		aszValues.resize(iNum);
+		for (iI = 0; iI < iNum; iI++)
+		{
+			value(aszValues[iI]);
+		}
+	}
+
+	void value(ActionTypeList& kList)
+	{
+		value(kList.aszTypes);
+	}
+
+	void value(CityCondition& kCondition)
+	{
+		value(kCondition.bCapital);
+		value(kCondition.bCoastal);
+		value(kCondition.bFreshWater);
+		value(kCondition.bRiver);
+		value(kCondition.bFormerCapital);
+		value(kCondition.bHills);
+		value(kCondition.bOverseas);
+		value(kCondition.bConquered);
+		value(kCondition.bStateReligion);
+		value(kCondition.iMinPopulation);
+	}
+
+	void value(ActionUnitCondition& kCondition)
+	{
+		value(kCondition.kUnitClasses);
+		value(kCondition.kUnitCombats);
+		value(kCondition.kDomains);
+		value(kCondition.kPromotions);
+		value(kCondition.iMinLevel);
+		value(kCondition.iWounded);
+	}
+
+	void value(ActionPlotCondition& kCondition)
+	{
+		int iI;
+
+		value(kCondition.kTerrains);
+		value(kCondition.kFeatures);
+		value(kCondition.kImprovements);
+		value(kCondition.kRoutes);
+		for (iI = 0; iI < NUM_ACTION_PLOT_FLAGS; iI++)
+		{
+			value(kCondition.aiFlags[iI]);
+		}
+	}
+
+	// The types are in aszPlayerConditionTypes
+	void value(ConditionalFreeTrait& kCondition)
+	{
+		value(kCondition.bAtWar);
+		value(kCondition.bAtPeace);
+		value(kCondition.bDefensiveWar);
+		value(kCondition.bNoStateReligion);
+		value(kCondition.bFavoriteCivic);
+		value(kCondition.iMinUnitsKilled);
+		value(kCondition.iMinCitiesConquered);
+		value(kCondition.iPrereqTech);
+		value(kCondition.bGoldenAge);
+		value(kCondition.bNoGoldenAge);
+		value(kCondition.bAnarchy);
+		value(kCondition.bNoAnarchy);
+		value(kCondition.iMinCities);
+		value(kCondition.iMaxCities);
+		value(kCondition.bVassal);
+		value(kCondition.bHasVassal);
+		value(kCondition.iMinScoreRank);
+		value(kCondition.szPyConditionText);
+	}
+
+	void value(CvAction& kAction)
+	{
+		int iI;
+
+		value(kAction.szWhen);
+		value(kAction.bHidden);
+
+		for (iI = 0; iI < NUM_ACTION_LISTS; iI++)
+		{
+			value(kAction.aLists[iI]);
+		}
+		for (iI = 0; iI < NUM_ACTION_FLAGS; iI++)
+		{
+			value(kAction.aiFlags[iI]);
+		}
+		value(kAction.kPlayerCondition);
+		value(kAction.aszPlayerConditionTypes);
+		value(kAction.szPyCondition);
+		value(kAction.kCityCondition);
+		value(kAction.kUnitCondition);
+		value(kAction.kOpponentCondition);
+		value(kAction.kPlotCondition);
+		value(kAction.iChance);
+		value(kAction.iEveryTurns);
+		value(kAction.iEveryTimes);
+		value(kAction.iMaxTimes);
+		value(kAction.bOncePerTurn);
+
+		value(kAction.szTarget);
+		value(kAction.kTargetCondition);
+		value(kAction.szSpeedScale);
+		for (iI = 0; iI < NUM_ACTION_EFFECT_TYPES; iI++)
+		{
+			value(kAction.aiEffects[iI]);
+		}
+		for (iI = 0; iI < NUM_ACTION_SWITCH_TYPES; iI++)
+		{
+			value(kAction.abSwitches[iI]);
+		}
+		value(kAction.kTraits);
+		value(kAction.kBuildingClasses);
+		value(kAction.kUnitClasses);
+		value(kAction.kGainPromotions);
+		value(kAction.kLosePromotions);
+		value(kAction.kGreatPersonClass);
+		value(kAction.kImprovement);
+		value(kAction.kRoute);
+		value(kAction.kFeature);
+		value(kAction.szPython);
+		value(kAction.szPythonText);
+		value(kAction.szMessage);
+	}
+};
+
+void CvActionList::read(FDataStreamBase* pStream)
+{
+	ActionStream kStream;
+	int iNum = 0;
+	int iI;
+
+	clear();
+	kStream.pStream = pStream;
+	kStream.bWrite = false;
+	kStream.value(iNum);
+	for (iI = 0; iI < iNum; iI++)
+	{
+		m_apActions.push_back(new CvAction);
+		kStream.value(*m_apActions[iI]);
+	}
+}
+
+void CvActionList::write(FDataStreamBase* pStream) const
+{
+	ActionStream kStream;
+	int iNum = (int)m_apActions.size();
+	int iI;
+
+	kStream.pStream = pStream;
+	kStream.bWrite = true;
+	kStream.value(iNum);
+	for (iI = 0; iI < iNum; iI++)
+	{
+		kStream.value(*m_apActions[iI]);
 	}
 }
 
@@ -589,12 +1078,58 @@ static bool resolveActionTypes(ActionTypeList& kList, ActionInfoTypes eInfo, con
 	return bValid;
 }
 
+static bool resolveActionUnitCondition(ActionUnitCondition& kCondition, const char* szOwner, const CvAction& kAction)
+{
+	bool bValid = true;
+
+	bValid = resolveActionTypes(kCondition.kUnitClasses, ACTION_INFO_UNIT_CLASS, "UnitClasses", szOwner, kAction) && bValid;
+	bValid = resolveActionTypes(kCondition.kUnitCombats, ACTION_INFO_UNIT_COMBAT, "UnitCombats", szOwner, kAction) && bValid;
+	bValid = resolveActionTypes(kCondition.kDomains, ACTION_INFO_DOMAIN, "Domains", szOwner, kAction) && bValid;
+	bValid = resolveActionTypes(kCondition.kPromotions, ACTION_INFO_PROMOTION, "Promotions", szOwner, kAction) && bValid;
+
+	return bValid;
+}
+
+// Do has an effect on the scope
+static bool isActionScope(const CvAction& kAction, ActionScopeTypes eScope)
+{
+	int iI;
+
+	for (iI = 0; iI < NUM_ACTION_EFFECT_TYPES; iI++)
+	{
+		if (g_aActionEffects[iI].eScope == eScope && kAction.aiEffects[iI] != 0)
+		{
+			return true;
+		}
+	}
+	for (iI = 0; iI < NUM_ACTION_SWITCH_TYPES; iI++)
+	{
+		if (g_aActionSwitches[iI].eScope == eScope && kAction.abSwitches[iI])
+		{
+			return true;
+		}
+	}
+
+	switch (eScope)
+	{
+	case ACTION_SCOPE_PLAYER:
+		return kAction.kTraits.isSet();
+	case ACTION_SCOPE_CITY:
+		return kAction.kBuildingClasses.isSet();
+	case ACTION_SCOPE_NEW_UNITS:
+		return kAction.kUnitClasses.isSet();
+	case ACTION_SCOPE_UNIT:
+		return (kAction.kGainPromotions.isSet() || kAction.kLosePromotions.isSet());
+	default:
+		return (kAction.kImprovement.isSet() || kAction.kRoute.isSet() || kAction.kFeature.isSet());
+	}
+}
+
 // What the event does not have, and effects that miss something. The Action does not run then
 static bool checkAction(const char* szOwner, const CvAction& kAction)
 {
 	const ActionEventInfo& kEvent = kAction.getEvent();
 	bool bValid = true;
-	bool bEffect = false;
 	int iI;
 
 	for (iI = 0; iI < NUM_ACTION_LISTS; iI++)
@@ -612,6 +1147,22 @@ static bool checkAction(const char* szOwner, const CvAction& kAction)
 			showActionError(szOwner, kAction, CvString::format("If/%s does not fit this event", g_aActionFlags[iI].szTag));
 			bValid = false;
 		}
+	}
+
+	if (!kAction.kUnitCondition.isEmpty() && !isActionUnitArg(kEvent, false, false))
+	{
+		showActionError(szOwner, kAction, "UnitCondition: this event has no unit of the player");
+		bValid = false;
+	}
+	if (!kAction.kOpponentCondition.isEmpty() && !isActionUnitArg(kEvent, true, false))
+	{
+		showActionError(szOwner, kAction, "OpponentCondition: this event has no unit of another player");
+		bValid = false;
+	}
+	if (!kAction.kPlotCondition.isEmpty() && !isActionPlotArg(kEvent) && !isActionEventArg(kEvent, ACTION_ARG_CITY) && !isActionEventArg(kEvent, ACTION_ARG_FOREIGN_CITY))
+	{
+		showActionError(szOwner, kAction, "PlotCondition: this event has no tile");
+		bValid = false;
 	}
 
 	if (kAction.eTarget == ACTION_TARGET_OPPONENT && !isActionEventArg(kEvent, ACTION_ARG_PLAYER))
@@ -640,12 +1191,20 @@ static bool checkAction(const char* szOwner, const CvAction& kAction)
 		bValid = false;
 	}
 
-	for (iI = 0; iI < NUM_ACTION_EFFECT_TYPES; iI++)
+	if (isActionScope(kAction, ACTION_SCOPE_UNIT) && !isActionUnitArg(kEvent, (kAction.eTarget == ACTION_TARGET_OPPONENT), true))
 	{
-		bEffect = (bEffect || kAction.aiEffects[iI] != 0);
+		showActionError(szOwner, kAction, "the effects on a unit (iExperience, iHeal, GainPromotions etc.) do not fit: this event has no unit, or the unit dies");
+		bValid = false;
 	}
+	if (isActionScope(kAction, ACTION_SCOPE_PLOT) && !isActionPlotArg(kEvent))
+	{
+		showActionError(szOwner, kAction, "the effects on a tile (ImprovementType, RouteType, FeatureType etc.) do not fit: this event has no tile");
+		bValid = false;
+	}
+
 	// A message alone is fine
-	if (!bEffect && !kAction.kTraits.isSet() && !kAction.kBuildingClasses.isSet() && kAction.szPython.empty() && (kAction.szMessage.empty() || kAction.szMessage == "NONE"))
+	if (!isActionScope(kAction, ACTION_SCOPE_PLAYER) && !isActionScope(kAction, ACTION_SCOPE_CITY) && !isActionScope(kAction, ACTION_SCOPE_NEW_UNITS) && !isActionScope(kAction, ACTION_SCOPE_UNIT) && !isActionScope(kAction, ACTION_SCOPE_PLOT)
+		&& kAction.szPython.empty() && (kAction.szMessage.empty() || kAction.szMessage == "NONE"))
 	{
 		showActionError(szOwner, kAction, "Do has no effect");
 		bValid = false;
@@ -663,8 +1222,9 @@ void CvActionList::resolveTypes(ActionOwnerTypes eOwner, int iInfo, const char* 
 		CvAction& kAction = *m_apActions[iI];
 		bool bValid = true;
 
-		kAction.iEvent = findActionEvent(kAction.szWhen.GetCString());
-		if (kAction.iEvent == -1)
+		kAction.eOwner = eOwner;
+		kAction.pEvent = findActionEvent(eOwner, kAction.szWhen.GetCString());
+		if (kAction.pEvent == NULL)
 		{
 			showActionError(szOwner, kAction, "this event does not exist");
 			continue;
@@ -678,8 +1238,18 @@ void CvActionList::resolveTypes(ActionOwnerTypes eOwner, int iInfo, const char* 
 		bValid = resolveActionTypes(kAction.kBuildingClasses, ACTION_INFO_BUILDING_CLASS, "BuildingClasses", szOwner, kAction) && bValid;
 		bValid = resolveActionTypes(kAction.kUnitClasses, ACTION_INFO_UNIT_CLASS, "UnitClasses", szOwner, kAction) && bValid;
 		bValid = resolveActionTypes(kAction.kGreatPersonClass, ACTION_INFO_UNIT_CLASS, "GreatPersonClassType", szOwner, kAction) && bValid;
+		bValid = resolveActionTypes(kAction.kGainPromotions, ACTION_INFO_PROMOTION, "GainPromotions", szOwner, kAction) && bValid;
+		bValid = resolveActionTypes(kAction.kLosePromotions, ACTION_INFO_PROMOTION, "LosePromotions", szOwner, kAction) && bValid;
+		bValid = resolveActionTypes(kAction.kImprovement, ACTION_INFO_IMPROVEMENT, "ImprovementType", szOwner, kAction) && bValid;
+		bValid = resolveActionTypes(kAction.kRoute, ACTION_INFO_ROUTE, "RouteType", szOwner, kAction) && bValid;
+		bValid = resolveActionTypes(kAction.kFeature, ACTION_INFO_FEATURE, "FeatureType", szOwner, kAction) && bValid;
+		bValid = resolveActionUnitCondition(kAction.kUnitCondition, szOwner, kAction) && bValid;
+		bValid = resolveActionUnitCondition(kAction.kOpponentCondition, szOwner, kAction) && bValid;
+		bValid = resolveActionTypes(kAction.kPlotCondition.kTerrains, ACTION_INFO_TERRAIN, "Terrains", szOwner, kAction) && bValid;
+		bValid = resolveActionTypes(kAction.kPlotCondition.kFeatures, ACTION_INFO_FEATURE, "Features", szOwner, kAction) && bValid;
+		bValid = resolveActionTypes(kAction.kPlotCondition.kImprovements, ACTION_INFO_IMPROVEMENT, "Improvements", szOwner, kAction) && bValid;
+		bValid = resolveActionTypes(kAction.kPlotCondition.kRoutes, ACTION_INFO_ROUTE, "Routes", szOwner, kAction) && bValid;
 		kAction.kPlayerCondition.resolveConditions(kAction.aszPlayerConditionTypes, 0, CvString::format("Actions of %s", szOwner).GetCString());
-		// PyCondition gets the trait of the Action as eTrait
 		kAction.kPlayerCondition.iTrait = ((eOwner == ACTION_OWNER_TRAIT) ? iInfo : NO_TRAIT);
 
 		// Target and SpeedScale
@@ -724,7 +1294,7 @@ void CvActionList::resolveTypes(ActionOwnerTypes eOwner, int iInfo, const char* 
 
 		if (!checkAction(szOwner, kAction) || !bValid)
 		{
-			kAction.iEvent = -1;
+			kAction.pEvent = NULL;
 		}
 	}
 }
@@ -780,7 +1350,22 @@ int CvActionList::getNumActions() const
 const char* CvActionList::getWhen(int i) const
 {
 	FAssertMsg(i >= 0 && i < getNumActions(), "Index out of bounds");
-	return ((m_apActions[i]->iEvent != -1) ? m_apActions[i]->getEvent().szWhen : "");
+	return ((m_apActions[i]->pEvent != NULL) ? m_apActions[i]->getEvent().szWhen : "");
+}
+
+bool CvActionList::hasEvent(const char* szWhen) const
+{
+	int iI;
+
+	for (iI = 0; iI < getNumActions(); iI++)
+	{
+		if (strcmp(getWhen(iI), szWhen) == 0)
+		{
+			return true;
+		}
+	}
+
+	return false;
 }
 
 const char* CvActionList::getPython(int i) const
@@ -792,7 +1377,7 @@ const char* CvActionList::getPython(int i) const
 const char* CvActionList::getPyCondition(int i) const
 {
 	FAssertMsg(i >= 0 && i < getNumActions(), "Index out of bounds");
-	return m_apActions[i]->kPlayerCondition.szPyCondition.GetCString();
+	return m_apActions[i]->szPyCondition.GetCString();
 }
 
 // --- The help text
@@ -861,6 +1446,14 @@ static CvWString getActionTypeNames(const ActionTypeList& kList, ActionInfoTypes
 	return szNames;
 }
 
+static void appendActionTypes(CvWString& szList, const ActionTypeList& kTypes, ActionInfoTypes eInfo, const char* szTextKey, const char* szSeparatorKey, bool bLink)
+{
+	if (kTypes.isSet())
+	{
+		appendActionText(szList, gDLL->getText(szTextKey, getActionTypeNames(kTypes, eInfo, szSeparatorKey, bLink).GetCString()));
+	}
+}
+
 // The effects as a list: "+50[gold], free Walls". bLink: the names are links of the Civilopedia (not in the messages)
 static CvWString getActionEffectText(const CvAction& kAction, bool bLink)
 {
@@ -905,6 +1498,9 @@ static CvWString getActionEffectText(const CvAction& kAction, bool bLink)
 			szNames = getActionTypeNames(kAction.kUnitClasses, ACTION_INFO_UNIT_CLASS, "TXT_KEY_CONDITION_SEPARATOR", bLink);
 			appendActionText(szList, gDLL->getText(szTextKey, iValue, szNames.GetCString()));
 			break;
+		case ACTION_EFFECT_HEAL:
+			appendActionText(szList, gDLL->getText(((iValue < 0) ? "TXT_KEY_ACTION_DO_DAMAGE" : szTextKey), abs(iValue)));
+			break;
 		default:
 			appendActionText(szList, gDLL->getText(szTextKey, iValue));
 			break;
@@ -916,11 +1512,19 @@ static CvWString getActionEffectText(const CvAction& kAction, bool bLink)
 		szNames = getActionTypeNames(kAction.kTraits, ACTION_INFO_TRAIT, "TXT_KEY_CONDITION_SEPARATOR", bLink);
 		appendActionText(szList, gDLL->getText("TXT_KEY_ACTION_DO_TRAITS", szNames.GetCString()));
 	}
-	if (kAction.kBuildingClasses.isSet())
+	appendActionTypes(szList, kAction.kBuildingClasses, ACTION_INFO_BUILDING_CLASS, "TXT_KEY_ACTION_DO_BUILDINGS", "TXT_KEY_CONDITION_SEPARATOR", bLink);
+	appendActionTypes(szList, kAction.kGainPromotions, ACTION_INFO_PROMOTION, "TXT_KEY_ACTION_DO_GAIN_PROMOTIONS", "TXT_KEY_CONDITION_SEPARATOR", bLink);
+	appendActionTypes(szList, kAction.kLosePromotions, ACTION_INFO_PROMOTION, "TXT_KEY_ACTION_DO_LOSE_PROMOTIONS", "TXT_KEY_CONDITION_SEPARATOR", bLink);
+	for (iI = 0; iI < NUM_ACTION_SWITCH_TYPES; iI++)
 	{
-		szNames = getActionTypeNames(kAction.kBuildingClasses, ACTION_INFO_BUILDING_CLASS, "TXT_KEY_CONDITION_SEPARATOR", bLink);
-		appendActionText(szList, gDLL->getText("TXT_KEY_ACTION_DO_BUILDINGS", szNames.GetCString()));
+		if (kAction.abSwitches[iI])
+		{
+			appendActionText(szList, gDLL->getText(g_aActionSwitches[iI].szTextKey));
+		}
 	}
+	appendActionTypes(szList, kAction.kImprovement, ACTION_INFO_IMPROVEMENT, "TXT_KEY_ACTION_DO_PLACE", "TXT_KEY_CONDITION_SEPARATOR", bLink);
+	appendActionTypes(szList, kAction.kRoute, ACTION_INFO_ROUTE, "TXT_KEY_ACTION_DO_PLACE", "TXT_KEY_CONDITION_SEPARATOR", bLink);
+	appendActionTypes(szList, kAction.kFeature, ACTION_INFO_FEATURE, "TXT_KEY_ACTION_DO_PLACE", "TXT_KEY_CONDITION_SEPARATOR", bLink);
 	if (!kAction.szPython.empty() && !kAction.szPythonText.empty())
 	{
 		appendActionText(szList, gDLL->getText(kAction.szPythonText.GetCString()));
@@ -929,20 +1533,58 @@ static CvWString getActionEffectText(const CvAction& kAction, bool bLink)
 	return szList;
 }
 
+// Without Target, the new units are where the unit of the event is (not in the city of the event or in the capital)
+static bool isActionUnitsAtUnit(const CvAction& kAction)
+{
+	return (kAction.eTarget == ACTION_TARGET_EVENT && !isActionEventArg(kAction.getEvent(), ACTION_ARG_CITY) && isActionUnitArg(kAction.getEvent(), false, false));
+}
+
 // A city gets an effect
 static bool isActionCityEffect(const CvAction& kAction)
 {
+	return (isActionScope(kAction, ACTION_SCOPE_CITY) || (isActionScope(kAction, ACTION_SCOPE_NEW_UNITS) && !isActionUnitsAtUnit(kAction)));
+}
+
+// "Mounted Units, Combat I, wounded"
+static CvWString getActionUnitConditionText(const ActionUnitCondition& kCondition)
+{
+	CvWString szList;
+
+	appendActionTypes(szList, kCondition.kUnitClasses, ACTION_INFO_UNIT_CLASS, "TXT_KEY_ACTION_UNIT_IS", "TXT_KEY_ACTION_OR", true);
+	appendActionTypes(szList, kCondition.kUnitCombats, ACTION_INFO_UNIT_COMBAT, "TXT_KEY_ACTION_UNIT_IS", "TXT_KEY_ACTION_OR", false);
+	appendActionTypes(szList, kCondition.kDomains, ACTION_INFO_DOMAIN, "TXT_KEY_ACTION_UNIT_IS", "TXT_KEY_ACTION_OR", false);
+	appendActionTypes(szList, kCondition.kPromotions, ACTION_INFO_PROMOTION, "TXT_KEY_ACTION_UNIT_HAS", "TXT_KEY_ACTION_OR", true);
+	if (kCondition.iMinLevel > 0)
+	{
+		appendActionText(szList, gDLL->getText("TXT_KEY_ACTION_UNIT_MIN_LEVEL", kCondition.iMinLevel));
+	}
+	if (kCondition.iWounded != -1)
+	{
+		appendActionText(szList, gDLL->getText((kCondition.iWounded == 1) ? "TXT_KEY_ACTION_UNIT_WOUNDED" : "TXT_KEY_ACTION_UNIT_NOT_WOUNDED"));
+	}
+
+	return szList;
+}
+
+// "Forest or Jungle, in rival territory"
+static CvWString getActionPlotConditionText(const ActionPlotCondition& kCondition)
+{
+	CvWString szList;
 	int iI;
 
-	for (iI = 0; iI < NUM_ACTION_EFFECT_TYPES; iI++)
+	appendActionTypes(szList, kCondition.kTerrains, ACTION_INFO_TERRAIN, "TXT_KEY_ACTION_PLOT_IS", "TXT_KEY_ACTION_OR", true);
+	appendActionTypes(szList, kCondition.kFeatures, ACTION_INFO_FEATURE, "TXT_KEY_ACTION_PLOT_IS", "TXT_KEY_ACTION_OR", true);
+	appendActionTypes(szList, kCondition.kImprovements, ACTION_INFO_IMPROVEMENT, "TXT_KEY_ACTION_PLOT_IS", "TXT_KEY_ACTION_OR", true);
+	appendActionTypes(szList, kCondition.kRoutes, ACTION_INFO_ROUTE, "TXT_KEY_ACTION_PLOT_IS", "TXT_KEY_ACTION_OR", false);
+	for (iI = 0; iI < NUM_ACTION_PLOT_FLAGS; iI++)
 	{
-		if (g_aActionEffects[iI].bCity && kAction.aiEffects[iI] != 0)
+		if (kCondition.aiFlags[iI] != -1)
 		{
-			return true;
+			appendActionText(szList, gDLL->getText((kCondition.aiFlags[iI] == 1) ? g_aActionPlotFlags[iI].szTextKey : g_aActionPlotFlags[iI].szNotTextKey));
 		}
 	}
 
-	return kAction.kBuildingClasses.isSet();
+	return szList;
 }
 
 // The conditions as a list: "Capital, at war, 20% chance"
@@ -968,11 +1610,25 @@ static CvWString getActionConditionText(const CvAction& kAction, bool bShowRecor
 			appendActionText(szList, gDLL->getText((kAction.aiFlags[iI] == 1) ? g_aActionFlags[iI].szTextKey : g_aActionFlags[iI].szNotTextKey));
 		}
 	}
+	if (!kAction.kUnitCondition.isEmpty())
+	{
+		appendActionText(szList, getActionUnitConditionText(kAction.kUnitCondition));
+	}
+	if (!kAction.kOpponentCondition.isEmpty())
+	{
+		appendActionText(szList, gDLL->getText("TXT_KEY_ACTION_IF_OPPONENT", getActionUnitConditionText(kAction.kOpponentCondition).GetCString()));
+	}
+	if (!kAction.kPlotCondition.isEmpty())
+	{
+		appendActionText(szList, getActionPlotConditionText(kAction.kPlotCondition));
+	}
 	if (!kAction.kCityCondition.isEmpty())
 	{
 		appendActionText(szList, getCityConditionNames(kAction.kCityCondition));
 	}
-	szText = getConditionalFreeTraitConditions(kAction.kPlayerCondition, bShowRecord, GC.getGameINLINE().getActivePlayer(), NO_CIVIC);
+	ConditionalFreeTrait kPlayerCondition = kAction.kPlayerCondition;
+	kPlayerCondition.szPyCondition = kAction.szPyCondition;
+	szText = getConditionalFreeTraitConditions(kPlayerCondition, bShowRecord, GC.getGameINLINE().getActivePlayer(), NO_CIVIC);
 	if (!szText.empty())
 	{
 		appendActionText(szList, szText);
@@ -995,7 +1651,7 @@ static CvWString getActionConditionText(const CvAction& kAction, bool bShowRecor
 	}
 	if (kAction.iMaxTimes > 0)
 	{
-		appendActionText(szList, gDLL->getText("TXT_KEY_ACTION_IF_MAX_TIMES", kAction.iMaxTimes));
+		appendActionText(szList, gDLL->getText((kAction.eOwner == ACTION_OWNER_TRAIT) ? "TXT_KEY_ACTION_IF_MAX_TIMES" : "TXT_KEY_ACTION_IF_MAX_TIMES_UNIT", kAction.iMaxTimes));
 	}
 
 	return szList;
@@ -1013,7 +1669,8 @@ static CvWString getActionWhenText(const CvAction& kAction)
 		return gDLL->getText(kEvent.szTextKey);
 	}
 
-	szObject = gDLL->getText(kEvent.szAnyKey);
+	// OnPromoted of a promotion is only about that promotion
+	szObject = gDLL->getText((kAction.eOwner == ACTION_OWNER_PROMOTION && kEvent.eObject == ACTION_ARG_PROMOTION) ? "TXT_KEY_ACTION_THIS_PROMOTION" : kEvent.szAnyKey);
 	for (iI = 0; iI < NUM_ACTION_LISTS; iI++)
 	{
 		if (g_aActionLists[iI].eArg == kEvent.eObject && kAction.aLists[iI].isSet())
@@ -1034,7 +1691,7 @@ CvWString CvActionList::getHelpText(int i, bool bShowRecord) const
 	CvWString szConditions;
 	CvWString szEffects;
 
-	if (kAction.bHidden || kAction.iEvent == -1)
+	if (kAction.bHidden || kAction.pEvent == NULL)
 	{
 		return szEffects;
 	}
@@ -1075,10 +1732,13 @@ CvWString CvActionList::getHelpText(int i, bool bShowRecord) const
 // The arguments of the hook by their meaning. The classes of the buildings and the units, so the unique ones count too
 static void fillActionEvent(CvActionEvent& kEvent, const ActionEventInfo& kInfo, const CvPlayer& kPlayer, const CvTraitHookArgs& kArgs)
 {
-	const CvUnit* pUnit;
+	CvUnit* pUnit;
 	int iI;
 
 	kEvent.pCity = NULL;
+	kEvent.pUnit = NULL;
+	kEvent.pOpponentUnit = NULL;
+	kEvent.pPlot = NULL;
 	kEvent.eOpponent = NO_PLAYER;
 	for (iI = 0; iI < NUM_ACTION_ARG_TYPES; iI++)
 	{
@@ -1101,15 +1761,29 @@ static void fillActionEvent(CvActionEvent& kEvent, const ActionEventInfo& kInfo,
 			}
 			break;
 		case ACTION_ARG_UNIT:
+		case ACTION_ARG_DYING_UNIT:
 			pUnit = kArgs.getUnit(iI);
+			kEvent.pUnit = pUnit;
+			eArg = ACTION_ARG_UNIT;
 			iValue = ((pUnit != NULL) ? (int)pUnit->getUnitClassType() : -1);
 			break;
 		case ACTION_ARG_ENEMY:
+		case ACTION_ARG_DYING_ENEMY:
+		case ACTION_ARG_VICTIM:
 			pUnit = kArgs.getUnit(iI);
+			kEvent.pOpponentUnit = pUnit;
 			if (pUnit != NULL)
 			{
 				kEvent.eOpponent = pUnit->getOwnerINLINE();
+				if (eArg == ACTION_ARG_VICTIM)
+				{
+					eArg = ACTION_ARG_UNIT;
+					iValue = pUnit->getUnitClassType();
+				}
 			}
+			break;
+		case ACTION_ARG_PLOT:
+			kEvent.pPlot = kArgs.getPlot(iI);
 			break;
 		case ACTION_ARG_PLAYER:
 			if (iValue != NO_PLAYER && iValue != kPlayer.getID())
@@ -1136,12 +1810,102 @@ static void fillActionEvent(CvActionEvent& kEvent, const ActionEventInfo& kInfo,
 		kEvent.aiValues[eArg] = iValue;
 	}
 
+	if (kEvent.pPlot == NULL)
+	{
+		if (kEvent.pUnit != NULL || kEvent.pOpponentUnit != NULL)
+		{
+			kEvent.pPlot = ((kEvent.pUnit != NULL) ? kEvent.pUnit->plot() : kEvent.pOpponentUnit->plot());
+		}
+		else if (kEvent.pCity != NULL)
+		{
+			kEvent.pPlot = kEvent.pCity->plot();
+		}
+	}
+
 	// bBarbarian is about the other player
 	kEvent.aiValues[ACTION_ARG_PLAYER] = ((kEvent.eOpponent != NO_PLAYER && GET_PLAYER(kEvent.eOpponent).isBarbarian()) ? 1 : 0);
 }
 
+static bool isActionUnitConditionMet(const CvUnit* pUnit, const ActionUnitCondition& kCondition)
+{
+	int iI;
+
+	if (kCondition.isEmpty())
+	{
+		return true;
+	}
+	if (pUnit == NULL)
+	{
+		return false;
+	}
+
+	if (kCondition.kUnitClasses.isSet() && !kCondition.kUnitClasses.has(pUnit->getUnitClassType()))
+	{
+		return false;
+	}
+	if (kCondition.kUnitCombats.isSet() && !kCondition.kUnitCombats.has(pUnit->getUnitCombatType()))
+	{
+		return false;
+	}
+	if (kCondition.kDomains.isSet() && !kCondition.kDomains.has(pUnit->getDomainType()))
+	{
+		return false;
+	}
+	if (kCondition.kPromotions.isSet())
+	{
+		for (iI = 0; iI < (int)kCondition.kPromotions.aiTypes.size(); iI++)
+		{
+			if (pUnit->isHasPromotion((PromotionTypes)kCondition.kPromotions.aiTypes[iI]))
+			{
+				break;
+			}
+		}
+		if (iI == (int)kCondition.kPromotions.aiTypes.size())
+		{
+			return false;
+		}
+	}
+	if (pUnit->getLevel() < kCondition.iMinLevel)
+	{
+		return false;
+	}
+
+	return (kCondition.iWounded == -1 || (pUnit->getDamage() > 0 ? 1 : 0) == kCondition.iWounded);
+}
+
+static bool isActionPlotConditionMet(const CvPlot* pPlot, TeamTypes eTeam, const ActionPlotCondition& kCondition)
+{
+	int iI;
+
+	if (kCondition.isEmpty())
+	{
+		return true;
+	}
+	if (pPlot == NULL)
+	{
+		return false;
+	}
+
+	if ((kCondition.kTerrains.isSet() && !kCondition.kTerrains.has(pPlot->getTerrainType()))
+		|| (kCondition.kFeatures.isSet() && !kCondition.kFeatures.has(pPlot->getFeatureType()))
+		|| (kCondition.kImprovements.isSet() && !kCondition.kImprovements.has(pPlot->getImprovementType()))
+		|| (kCondition.kRoutes.isSet() && !kCondition.kRoutes.has(pPlot->getRouteType())))
+	{
+		return false;
+	}
+	for (iI = 0; iI < NUM_ACTION_PLOT_FLAGS; iI++)
+	{
+		if (kCondition.aiFlags[iI] != -1 && (g_aActionPlotFlags[iI].pIsMet(pPlot, eTeam) ? 1 : 0) != kCondition.aiFlags[iI])
+		{
+			return false;
+		}
+	}
+
+	return true;
+}
+
 // Everything of If but the counts and the chance
-static bool isActionConditionMet(const CvPlayer& kPlayer, const CvAction& kAction, const CvActionEvent& kEvent)
+static bool isActionConditionMet(CvPlayer& kPlayer, const CvAction& kAction, int iInfo, const CvActionEvent& kEvent, const CvTraitHookArgs& kArgs)
 {
 	const ActionEventInfo& kInfo = kAction.getEvent();
 	int iI;
@@ -1172,6 +1936,12 @@ static bool isActionConditionMet(const CvPlayer& kPlayer, const CvAction& kActio
 		return false;
 	}
 
+	if (!isActionUnitConditionMet(kEvent.pUnit, kAction.kUnitCondition) || !isActionUnitConditionMet(kEvent.pOpponentUnit, kAction.kOpponentCondition)
+		|| !isActionPlotConditionMet(kEvent.pPlot, kPlayer.getTeam(), kAction.kPlotCondition))
+	{
+		return false;
+	}
+
 	if (!kAction.kCityCondition.isEmpty())
 	{
 		const CvCity* pCity = ((kEvent.pCity != NULL) ? kEvent.pCity : kPlayer.getCapitalCity());
@@ -1182,21 +1952,32 @@ static bool isActionConditionMet(const CvPlayer& kPlayer, const CvAction& kActio
 		}
 	}
 
-	// Last, as PyCondition is the slowest
-	return kPlayer.isConditionalFreeTraitActive(kAction.kPlayerCondition);
+	if (!kPlayer.isConditionalFreeTraitActive(kAction.kPlayerCondition))
+	{
+		return false;
+	}
+
+	// Last, as it is the slowest
+	return (kAction.szPyCondition.empty() || kPlayer.evalHookPython(kAction.eOwner, iInfo, kAction.getEvent().szWhen, kAction.szPyCondition.GetCString(), kArgs, true) != 0);
 }
 
-// The record of an Action (see CvActions.h), made when there is none
-CvActionRecord& CvPlayer::getActionRecord(int iOwner, int iInfo, int iAction)
+// --- The records
+
+void CvActionRecordList::clear()
+{
+	m_aRecords.clear();
+}
+
+CvActionRecord& CvActionRecordList::get(int iOwner, int iInfo, int iAction)
 {
 	CvActionRecord kRecord;
 	int iI;
 
-	for (iI = 0; iI < (int)m_aActionRecords.size(); iI++)
+	for (iI = 0; iI < (int)m_aRecords.size(); iI++)
 	{
-		if (m_aActionRecords[iI].iOwner == iOwner && m_aActionRecords[iI].iInfo == iInfo && m_aActionRecords[iI].iAction == iAction)
+		if (m_aRecords[iI].iOwner == iOwner && m_aRecords[iI].iInfo == iInfo && m_aRecords[iI].iAction == iAction)
 		{
-			return m_aActionRecords[iI];
+			return m_aRecords[iI];
 		}
 	}
 
@@ -1206,14 +1987,56 @@ CvActionRecord& CvPlayer::getActionRecord(int iOwner, int iInfo, int iAction)
 	kRecord.iMet = 0;
 	kRecord.iDone = 0;
 	kRecord.iLastTurn = -1;
-	m_aActionRecords.push_back(kRecord);
-	return m_aActionRecords.back();
+	m_aRecords.push_back(kRecord);
+	return m_aRecords.back();
 }
 
-// The counts and the chance. Called when all the other conditions hold, so the random number is drawn the same way on every computer
-static bool isActionCountMet(CvPlayer& kPlayer, const CvAction& kAction, int iOwner, int iInfo, int iAction)
+void CvActionRecordList::read(FDataStreamBase* pStream)
 {
-	CvActionRecord* pRecord = (kAction.isRecorded() ? &kPlayer.getActionRecord(iOwner, iInfo, iAction) : NULL);
+	int iNum = 0;
+	int iI;
+
+	pStream->Read(&iNum);
+	m_aRecords.resize(iNum);
+	for (iI = 0; iI < iNum; iI++)
+	{
+		pStream->Read(&m_aRecords[iI].iOwner);
+		pStream->Read(&m_aRecords[iI].iInfo);
+		pStream->Read(&m_aRecords[iI].iAction);
+		pStream->Read(&m_aRecords[iI].iMet);
+		pStream->Read(&m_aRecords[iI].iDone);
+		pStream->Read(&m_aRecords[iI].iLastTurn);
+	}
+}
+
+void CvActionRecordList::write(FDataStreamBase* pStream) const
+{
+	int iI;
+
+	pStream->Write((int)m_aRecords.size());
+	for (iI = 0; iI < (int)m_aRecords.size(); iI++)
+	{
+		pStream->Write(m_aRecords[iI].iOwner);
+		pStream->Write(m_aRecords[iI].iInfo);
+		pStream->Write(m_aRecords[iI].iAction);
+		pStream->Write(m_aRecords[iI].iMet);
+		pStream->Write(m_aRecords[iI].iDone);
+		pStream->Write(m_aRecords[iI].iLastTurn);
+	}
+}
+
+// The counts and the chance. Called when all the other conditions hold, so the random number is drawn the same way on every computer.
+// The player counts for the Actions of the traits; each unit counts for itself for those of its type and its promotions
+static bool isActionCountMet(CvPlayer& kPlayer, const CvAction& kAction, const CvActionEvent& kEvent, int iInfo, int iAction)
+{
+	CvActionRecord* pRecord = NULL;
+
+	if (kAction.isRecorded())
+	{
+		CvActionRecordList& kRecords = ((kAction.eOwner == ACTION_OWNER_TRAIT) ? kPlayer.getActionRecords() : kEvent.pUnit->getActionRecords());
+
+		pRecord = &kRecords.get(kAction.eOwner, iInfo, iAction);
+	}
 
 	if (pRecord != NULL)
 	{
@@ -1320,10 +2143,9 @@ static void doPlayerEffects(CvPlayer& kPlayer, const CvAction& kAction)
 	}
 }
 
-// Units in the city, or at the starting plot of a player without a city. A ship needs a coastal city
-static void createActionUnits(CvPlayer& kPlayer, const CvCity* pCity, int iUnit, int iNum)
+// Units on the plot, if they can be there: a ship at sea or in a coastal city, an aircraft in a city, the others on land
+static void createActionUnits(CvPlayer& kPlayer, const CvPlot* pPlot, int iUnit, int iNum)
 {
-	const CvPlot* pPlot = ((pCity != NULL) ? pCity->plot() : kPlayer.getStartingPlot());
 	int iI;
 
 	if (iUnit == NO_UNIT || pPlot == NULL)
@@ -1332,7 +2154,15 @@ static void createActionUnits(CvPlayer& kPlayer, const CvCity* pCity, int iUnit,
 	}
 
 	const CvUnitInfo& kUnit = GC.getUnitInfo((UnitTypes)iUnit);
-	if (kUnit.getDomainType() == DOMAIN_SEA && pCity != NULL && !pCity->isCoastal(kUnit.getMinAreaSize()))
+	const CvCity* pCity = pPlot->getPlotCity();
+	if (kUnit.getDomainType() == DOMAIN_SEA)
+	{
+		if (!pPlot->isWater() && (pCity == NULL || !pCity->isCoastal(kUnit.getMinAreaSize())))
+		{
+			return;
+		}
+	}
+	else if (pPlot->isWater() || (kUnit.getDomainType() == DOMAIN_AIR && pCity == NULL))
 	{
 		return;
 	}
@@ -1370,25 +2200,25 @@ static int getActionSpreadUnit(const CvPlayer& kPlayer, int iReligion, int iCorp
 	return NO_UNIT;
 }
 
-// The units of Do in the city (NULL for a player without a city)
-static void doUnitEffects(CvPlayer& kPlayer, const CvCity* pCity, const CvAction& kAction, const CvActionEvent& kEvent)
+// The new units of Do on the plot
+static void doNewUnitEffects(CvPlayer& kPlayer, const CvPlot* pPlot, const CvAction& kAction, const CvActionEvent& kEvent)
 {
 	int iReligion = kEvent.aiValues[ACTION_ARG_RELIGION];
 	int iI;
 
 	for (iI = 0; iI < (int)kAction.kUnitClasses.aiTypes.size(); iI++)
 	{
-		createActionUnits(kPlayer, pCity, kPlayer.getCivilizationUnit(kAction.kUnitClasses.aiTypes[iI]), getActionEffect(kAction, ACTION_EFFECT_NUM_UNITS));
+		createActionUnits(kPlayer, pPlot, kPlayer.getCivilizationUnit(kAction.kUnitClasses.aiTypes[iI]), getActionEffect(kAction, ACTION_EFFECT_NUM_UNITS));
 	}
 	if (kAction.aiEffects[ACTION_EFFECT_MISSIONARIES] != 0)
 	{
 		// The religion of the event, else the state religion
 		iReligion = ((iReligion != NO_RELIGION) ? iReligion : (int)kPlayer.getStateReligion());
-		createActionUnits(kPlayer, pCity, getActionSpreadUnit(kPlayer, iReligion, NO_CORPORATION), kAction.aiEffects[ACTION_EFFECT_MISSIONARIES]);
+		createActionUnits(kPlayer, pPlot, getActionSpreadUnit(kPlayer, iReligion, NO_CORPORATION), kAction.aiEffects[ACTION_EFFECT_MISSIONARIES]);
 	}
 	if (kAction.aiEffects[ACTION_EFFECT_EXECUTIVES] != 0)
 	{
-		createActionUnits(kPlayer, pCity, getActionSpreadUnit(kPlayer, NO_RELIGION, kEvent.aiValues[ACTION_ARG_CORPORATION]), kAction.aiEffects[ACTION_EFFECT_EXECUTIVES]);
+		createActionUnits(kPlayer, pPlot, getActionSpreadUnit(kPlayer, NO_RELIGION, kEvent.aiValues[ACTION_ARG_CORPORATION]), kAction.aiEffects[ACTION_EFFECT_EXECUTIVES]);
 	}
 }
 
@@ -1456,6 +2286,114 @@ static void doCityEffects(CvPlayer& kPlayer, CvCity* pCity, const CvAction& kAct
 	}
 }
 
+// The effects on the unit of the event. It may be in the middle of a group move or a combat: it never dies here at once
+static void doUnitEffects(CvUnit* pUnit, const CvAction& kAction)
+{
+	int iMaxMoves = pUnit->maxMoves();
+	int iI;
+
+	for (iI = 0; iI < (int)kAction.kLosePromotions.aiTypes.size(); iI++)
+	{
+		pUnit->setHasPromotion((PromotionTypes)kAction.kLosePromotions.aiTypes[iI], false);
+	}
+	for (iI = 0; iI < (int)kAction.kGainPromotions.aiTypes.size(); iI++)
+	{
+		pUnit->setHasPromotion((PromotionTypes)kAction.kGainPromotions.aiTypes[iI], true);
+	}
+
+	for (iI = 0; iI < NUM_ACTION_EFFECT_TYPES; iI++)
+	{
+		int iValue = getActionEffect(kAction, iI);
+
+		if (iValue == 0)
+		{
+			continue;
+		}
+
+		switch (iI)
+		{
+		case ACTION_EFFECT_EXPERIENCE:
+			// As gainExperience of CvHookUtils.py: no modifiers and no great general points
+			pUnit->changeExperience(limitActionLoss(iValue, pUnit->getExperience()));
+			pUnit->testPromotionReady();
+			break;
+		case ACTION_EFFECT_HEAL:
+			// % of the hit points. A loss leaves at least 1
+			iValue = (pUnit->maxHitPoints() * iValue) / 100;
+			pUnit->changeDamage(std::max(-pUnit->getDamage(), std::min(-iValue, pUnit->maxHitPoints() - 1 - pUnit->getDamage())));
+			break;
+		case ACTION_EFFECT_MOVES:
+			// The moves of the unit are those it has used
+			pUnit->setMoves(std::max(0, std::min(std::max(iMaxMoves, pUnit->getMoves()), pUnit->getMoves() - iValue * GC.getMOVE_DENOMINATOR())));
+			break;
+		default:
+			break;
+		}
+	}
+
+	if (kAction.abSwitches[ACTION_SWITCH_FINISH_MOVES])
+	{
+		pUnit->finishMoves();
+	}
+	if (kAction.abSwitches[ACTION_SWITCH_KILL_UNIT] && !pUnit->isDelayedDeath())
+	{
+		pUnit->kill(true);
+	}
+}
+
+// The effects on the tile: first what goes, then what comes, where the rules of the game allow it. Not in a city
+static void doPlotEffects(CvPlot* pPlot, TeamTypes eTeam, const CvAction& kAction)
+{
+	if (pPlot->isCity())
+	{
+		return;
+	}
+
+	if (kAction.abSwitches[ACTION_SWITCH_REMOVE_IMPROVEMENT] && pPlot->getImprovementType() != NO_IMPROVEMENT)
+	{
+		pPlot->setImprovementType(NO_IMPROVEMENT);
+	}
+	if (kAction.abSwitches[ACTION_SWITCH_REMOVE_ROUTE] && pPlot->getRouteType() != NO_ROUTE)
+	{
+		pPlot->setRouteType(NO_ROUTE, true);
+	}
+	if (kAction.abSwitches[ACTION_SWITCH_REMOVE_FEATURE] && pPlot->getFeatureType() != NO_FEATURE)
+	{
+		pPlot->setFeatureType(NO_FEATURE);
+		pPlot->verifyUnitValidPlot();
+	}
+
+	if (!kAction.kFeature.aiTypes.empty())
+	{
+		FeatureTypes eFeature = (FeatureTypes)kAction.kFeature.aiTypes[0];
+
+		// As the forests that grow: not on an improvement
+		if (pPlot->getImprovementType() == NO_IMPROVEMENT && pPlot->canHaveFeature(eFeature))
+		{
+			pPlot->setFeatureType(eFeature);
+		}
+	}
+	if (!kAction.kRoute.aiTypes.empty())
+	{
+		RouteTypes eRoute = (RouteTypes)kAction.kRoute.aiTypes[0];
+
+		// Never a worse one in the place of a better one
+		if (!pPlot->isWater() && !pPlot->isImpassable() && (pPlot->getRouteType() == NO_ROUTE || GC.getRouteInfo(pPlot->getRouteType()).getValue() < GC.getRouteInfo(eRoute).getValue()))
+		{
+			pPlot->setRouteType(eRoute, true);
+		}
+	}
+	if (!kAction.kImprovement.aiTypes.empty())
+	{
+		ImprovementTypes eImprovement = (ImprovementTypes)kAction.kImprovement.aiTypes[0];
+
+		if (pPlot->getImprovementType() != eImprovement && pPlot->canHaveImprovement(eImprovement, eTeam))
+		{
+			pPlot->setImprovementType(eImprovement);
+		}
+	}
+}
+
 static void addActionMessage(const CvPlayer& kPlayer, const CvWString& szText)
 {
 	gDLL->getInterfaceIFace()->addMessage(kPlayer.getID(), true, GC.getEVENT_MESSAGE_TIME(), szText, "", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"));
@@ -1491,8 +2429,9 @@ static void showActionMessage(const CvPlayer& kPlayer, const CvPlayer& kTarget, 
 		return;
 	}
 
-	// Not every turn
-	if (szEffects.empty() || ((strcmp(szWhen, "OnBeginTurn") == 0 || strcmp(szWhen, "OnEndTurn") == 0) && kAction.iEveryTurns <= 1 && kAction.iChance <= 0 && !kAction.isRecorded()))
+	// Not every turn or at every step
+	if (szEffects.empty() || ((strcmp(szWhen, "OnBeginTurn") == 0 || strcmp(szWhen, "OnEndTurn") == 0 || strcmp(szWhen, "OnMove") == 0)
+		&& kAction.iEveryTurns <= 1 && kAction.iChance <= 0 && kAction.iEveryTimes <= 1 && kAction.iMaxTimes <= 0))
 	{
 		return;
 	}
@@ -1507,21 +2446,50 @@ static void showActionMessage(const CvPlayer& kPlayer, const CvPlayer& kTarget, 
 	}
 }
 
+// The effects on the tile and on the unit (checkAction has made sure that it is not one that dies)
+static void doActionMapEffects(const CvPlayer& kPlayer, const CvAction& kAction, const CvActionEvent& kEvent, CvUnit* pUnit)
+{
+	if (kEvent.pPlot != NULL && isActionScope(kAction, ACTION_SCOPE_PLOT))
+	{
+		doPlotEffects(kEvent.pPlot, kPlayer.getTeam(), kAction);
+	}
+	if (pUnit != NULL && isActionScope(kAction, ACTION_SCOPE_UNIT))
+	{
+		doUnitEffects(pUnit, kAction);
+	}
+}
+
 static void doActionEffects(CvPlayer& kPlayer, const CvAction& kAction, const CvActionEvent& kEvent, const wchar* szOwner)
 {
 	PlayerTypes eTarget = ((kAction.eTarget == ACTION_TARGET_OPPONENT) ? kEvent.eOpponent : kPlayer.getID());
+	CvUnit* pUnit = ((kAction.eTarget == ACTION_TARGET_OPPONENT) ? kEvent.pOpponentUnit : kEvent.pUnit);
 	std::vector<IDInfo> aCities;
 	CvCity* pCity = NULL;
 	int iLoop;
 	int iI;
 
-	// The opponent may be the barbarians, or just eliminated
-	if (eTarget == NO_PLAYER || (eTarget != kPlayer.getID() && (GET_PLAYER(eTarget).isBarbarian() || !GET_PLAYER(eTarget).isAlive())))
+	if (eTarget == NO_PLAYER)
 	{
 		return;
 	}
 
 	CvPlayer& kTarget = GET_PLAYER(eTarget);
+
+	// The barbarians (the opponent, or the owner of the unit) or a player just eliminated: only the new units at their unit and the
+	// effects on the unit and the tile
+	if (kTarget.isBarbarian() || !kTarget.isAlive())
+	{
+		if (isActionUnitsAtUnit(kAction))
+		{
+			doNewUnitEffects(kTarget, kEvent.pUnit->plot(), kAction, kEvent);
+		}
+		doActionMapEffects(kPlayer, kAction, kEvent, pUnit);
+		if (eTarget != kPlayer.getID() && !isActionScope(kAction, ACTION_SCOPE_PLAYER) && !isActionScope(kAction, ACTION_SCOPE_CITY) && !isActionScope(kAction, ACTION_SCOPE_NEW_UNITS))
+		{
+			showActionMessage(kPlayer, kTarget, kAction, NULL, szOwner);
+		}
+		return;
+	}
 
 	// The cities, before the effects of the player change anything
 	if (kAction.eTarget == ACTION_TARGET_ALL_CITIES)
@@ -1556,18 +2524,25 @@ static void doActionEffects(CvPlayer& kPlayer, const CvAction& kAction, const Cv
 			if (pTargetCity != NULL)
 			{
 				doCityEffects(kTarget, pTargetCity, kAction);
-				doUnitEffects(kTarget, pTargetCity, kAction, kEvent);
+				doNewUnitEffects(kTarget, pTargetCity->plot(), kAction, kEvent);
 			}
 		}
 	}
 	else
 	{
+		const CvPlot* pNewUnitPlot = ((pCity != NULL) ? pCity->plot() : kTarget.getStartingPlot());
+
+		if (isActionUnitsAtUnit(kAction))
+		{
+			pNewUnitPlot = kEvent.pUnit->plot();
+		}
 		if (pCity != NULL)
 		{
 			doCityEffects(kTarget, pCity, kAction);
 		}
-		doUnitEffects(kTarget, pCity, kAction, kEvent);
+		doNewUnitEffects(kTarget, pNewUnitPlot, kAction, kEvent);
 	}
+	doActionMapEffects(kPlayer, kAction, kEvent, pUnit);
 
 	showActionMessage(kPlayer, kTarget, kAction, pCity, szOwner);
 }
@@ -1594,11 +2569,27 @@ static bool isActionRunning(const CvAction* pAction, PlayerTypes ePlayer)
 	return (g_iNumRunningActions >= MAX_RUNNING_ACTIONS);
 }
 
+// The name in front of the messages: the trait, the unit or the promotion
+static CvWString getActionOwnerName(ActionOwnerTypes eOwner, int iInfo, const CvActionEvent& kEvent)
+{
+	switch (eOwner)
+	{
+	case ACTION_OWNER_TRAIT:
+		return GC.getTraitInfo((TraitTypes)iInfo).getDescription();
+	case ACTION_OWNER_PROMOTION:
+		return GC.getPromotionInfo((PromotionTypes)iInfo).getDescription();
+	default:
+		return kEvent.pUnit->getName();
+	}
+}
+
 void CvActionList::doActions(CvPlayer& kPlayer, ActionOwnerTypes eOwner, int iInfo, const char* szWhen, const CvTraitHookArgs& kArgs) const
 {
 	CvActionEvent kEvent;
+	const ActionEventInfo* pEvent;
 	IDInfo kCityID;
-	int iEvent;
+	IDInfo kUnitID;
+	IDInfo kOpponentUnitID;
 	int iI;
 
 	if (m_apActions.empty())
@@ -1606,30 +2597,39 @@ void CvActionList::doActions(CvPlayer& kPlayer, ActionOwnerTypes eOwner, int iIn
 		return;
 	}
 
-	iEvent = findActionEvent(szWhen);
-	if (iEvent == -1)
+	pEvent = findActionEvent(eOwner, szWhen);
+	if (pEvent == NULL)
 	{
-		FAssertMsg(false, "An event without its line in g_aActionEvents");
+		FAssertMsg(false, "An event without its line in g_aActionEvents or g_aUnitActionEvents");
 		return;
 	}
 
-	fillActionEvent(kEvent, g_aActionEvents[iEvent], kPlayer, kArgs);
+	fillActionEvent(kEvent, *pEvent, kPlayer, kArgs);
 	if (kEvent.pCity != NULL)
 	{
 		kCityID = kEvent.pCity->getIDInfo();
+	}
+	if (kEvent.pUnit != NULL)
+	{
+		kUnitID = kEvent.pUnit->getIDInfo();
+	}
+	if (kEvent.pOpponentUnit != NULL)
+	{
+		kOpponentUnitID = kEvent.pOpponentUnit->getIDInfo();
 	}
 
 	for (iI = 0; iI < (int)m_apActions.size(); iI++)
 	{
 		const CvAction& kAction = *m_apActions[iI];
 
-		if (kAction.iEvent != iEvent || isActionRunning(&kAction, kPlayer.getID()))
+		if (kAction.pEvent != pEvent || isActionRunning(&kAction, kPlayer.getID()))
 		{
 			continue;
 		}
 
-		// The Python of the Action before may have removed the city or given it away
-		if (kEvent.pCity != NULL && getCity(kCityID) != kEvent.pCity)
+		// The Python of the Action before may have removed the city or the units, or given them away
+		if ((kEvent.pCity != NULL && getCity(kCityID) != kEvent.pCity) || (kEvent.pUnit != NULL && getUnit(kUnitID) != kEvent.pUnit)
+			|| (kEvent.pOpponentUnit != NULL && getUnit(kOpponentUnitID) != kEvent.pOpponentUnit))
 		{
 			return;
 		}
@@ -1638,16 +2638,78 @@ void CvActionList::doActions(CvPlayer& kPlayer, ActionOwnerTypes eOwner, int iIn
 		g_aeRunningPlayers[g_iNumRunningActions] = kPlayer.getID();
 		g_iNumRunningActions++;
 
-		if (isActionConditionMet(kPlayer, kAction, kEvent) && isActionCountMet(kPlayer, kAction, eOwner, iInfo, iI))
+		if (isActionConditionMet(kPlayer, kAction, iInfo, kEvent, kArgs) && isActionCountMet(kPlayer, kAction, kEvent, iInfo, iI))
 		{
-			doActionEffects(kPlayer, kAction, kEvent, GC.getTraitInfo((TraitTypes)iInfo).getDescription());
+			doActionEffects(kPlayer, kAction, kEvent, getActionOwnerName(eOwner, iInfo, kEvent).GetCString());
 
 			if (!kAction.szPython.empty())
 			{
-				kPlayer.evalTraitPython((TraitTypes)iInfo, kAction.getEvent().szWhen, kAction.szPython.GetCString(), kArgs);
+				kPlayer.evalHookPython(eOwner, iInfo, pEvent->szWhen, kAction.szPython.GetCString(), kArgs, false);
 			}
 		}
 
 		g_iNumRunningActions--;
 	}
+}
+
+// --- Where a move ends
+
+// An Action of OnMove that stops the unit whenever its conditions hold: bFinishMoves, and nothing that a count, a chance, the turn or
+// Python decides, as those are not known before the unit moves
+static bool isActionMoveStop(const CvAction& kAction)
+{
+	return (kAction.pEvent != NULL && kAction.eOwner != ACTION_OWNER_TRAIT && strcmp(kAction.pEvent->szWhen, "OnMove") == 0
+		&& kAction.abSwitches[ACTION_SWITCH_FINISH_MOVES] && kAction.iChance <= 0 && kAction.iEveryTurns <= 1 && !kAction.isRecorded()
+		&& kAction.szPyCondition.empty());
+}
+
+bool CvActionList::hasMoveStop() const
+{
+	int iI;
+
+	for (iI = 0; iI < (int)m_apActions.size(); iI++)
+	{
+		if (isActionMoveStop(*m_apActions[iI]))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+// The conditions are those of the event OnMove, with the unit as it is now
+bool CvActionList::isMoveStop(CvUnit* pUnit, CvPlot* pPlot) const
+{
+	CvTraitHookArgs kArgs;
+	CvActionEvent kEvent;
+	int iI;
+
+	if (pUnit->plot() == NULL)
+	{
+		return false;
+	}
+
+	// The arguments of PyOnMove: the tile that the unit enters and the tile that it leaves
+	kArgs.addUnit(pUnit);
+	kArgs.addPlot(pPlot);
+	kArgs.addPlot(pUnit->plot());
+
+	for (iI = 0; iI < (int)m_apActions.size(); iI++)
+	{
+		const CvAction& kAction = *m_apActions[iI];
+
+		if (isActionMoveStop(kAction))
+		{
+			CvPlayer& kPlayer = GET_PLAYER(pUnit->getOwnerINLINE());
+
+			fillActionEvent(kEvent, kAction.getEvent(), kPlayer, kArgs);
+			if (isActionConditionMet(kPlayer, kAction, 0, kEvent, kArgs))
+			{
+				return true;
+			}
+		}
+	}
+
+	return false;
 }

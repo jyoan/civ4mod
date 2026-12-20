@@ -103,6 +103,21 @@
 </CostGrowthUnitClasses>
 ```
 
+## UnitInfo/Actions と Python のフック
+
+その種類のユニットに何かが起きたとき（生まれた、死んだ、戦闘に勝った・負けた、撤退した、ターンの初め、1 歩進んだ、施設や道を作った、略奪した、都市を占領した、昇進を得た）に効果を起こせる。`UnitInfo/Actions` に XML だけで書く方法と、`PyOnCreated` などの Python のフックがある。どちらも [actions.md](actions.md) を参照。
+
+```xml
+<Actions>
+	<Action>
+		<When>OnImprovementBuilt</When>
+		<Do>
+			<iGold>5</iGold>
+		</Do>
+	</Action>
+</Actions>
+```
+
 ## Python
 
 - `CvUnitInfo.getPrereqPopulation()`、`getNumPrereqOrTerrains()`、`getPrereqOrTerrain(i)`、ほかの `CityPrereqs` のリストにも同じ形の関数がある。

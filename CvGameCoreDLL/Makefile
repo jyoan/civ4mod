@@ -70,6 +70,7 @@ LDFLAGS = /nologo /DLL /INCREMENTAL:NO /DEBUG /PDB:"$(INTDIR)\CvGameCoreDLL.pdb"
 # New source files must be added here.
 OBJS = \
 	$(INTDIR)\CvActions.obj \
+	$(INTDIR)\CvUnitEvents.obj \
 	$(INTDIR)\CvArea.obj \
 	$(INTDIR)\CvArtFileMgr.obj \
 	$(INTDIR)\CvBarbarianAllies.obj \

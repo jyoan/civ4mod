@@ -18,7 +18,7 @@
 #include "CyPlot.h"
 
 // True while a unit replaces another (an upgrade, a gift, the ConvertUnit of a spell: initUnit, then convert): the new unit
-// is the old one going on, so neither PyOnCreated nor PyOnDeath of the units runs (added by Trait Workshop)
+// is the old one going on, so neither OnCreated nor OnDeath of the units happens (added by Trait Workshop)
 bool CvUnit::s_bReplacingUnit = false;
 #include "CvDLLEntityIFaceBase.h"
 #include "CvDLLInterfaceIFaceBase.h"
@@ -97,6 +97,7 @@ void CvUnit::init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOw
 	//--------------------------------
 	// Init saved data
 	reset(iID, eUnit, eOwner);
+	m_bInSetup = true;	// added by Trait Workshop: no OnPromoted before the end
 
 	if(eFacingDirection == NO_DIRECTION)
 		m_eFacingDirection = DIRECTION_SOUTH;
@@ -263,10 +264,11 @@ void CvUnit::init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOw
 
 	CvEventReporter::getInstance().unitCreated(this);
 
-	// PyOnCreated of the unit (added by Trait Workshop). Not in the world builder
-	if (!s_bReplacingUnit && !gDLL->GetWorldBuilderMode() && getUnitInfo().getPyOnCreated()[0] != '\0')
+	// OnCreated of the unit and its promotions (added by Trait Workshop). Not in the world builder
+	m_bInSetup = false;
+	if (!s_bReplacingUnit && !gDLL->GetWorldBuilderMode())
 	{
-		doUnitPythonHook(true, NO_PLAYER);
+		doUnitEvent(UNIT_EVENT_CREATED, CvTraitHookArgs().addUnit(this));
 	}
 }
 
@@ -446,10 +448,15 @@ void CvUnit::convert(CvUnit* pUnit)
 {
 	CvPlot* pPlot = plot();
 
+	// No OnPromoted, and the counts of the Actions go on (added by Trait Workshop)
+	m_bInSetup = true;
+	m_kActionRecords = pUnit->getActionRecords();
+
 	for (int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
 	{
 		setHasPromotion(((PromotionTypes)iI), (pUnit->isHasPromotion((PromotionTypes)iI) || m_pUnitInfo->getFreePromotions(iI)));
 	}
+	m_bInSetup = false;
 
 	setGameTurnCreated(pUnit->getGameTurnCreated());
 	setDamage(pUnit->getDamage());
@@ -617,14 +624,14 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 		}
 	}
 
-	// PyOnDeath of the unit (added by Trait Workshop): once (a unit already about to die has run it), not for the units of a dead
-	// player and not in the world builder. The unit is still on its plot
-	if (!isDelayedDeath() && !s_bReplacingUnit && !gDLL->GetWorldBuilderMode() && GET_PLAYER(getOwnerINLINE()).isAlive() && getUnitInfo().getPyOnDeath()[0] != '\0')
+	// OnDeath of the unit and its promotions (added by Trait Workshop): once (a unit already about to die has had it), not for the
+	// units of a dead player and not in the world builder. The unit is still on its plot
+	if (!isDelayedDeath() && !s_bReplacingUnit && !gDLL->GetWorldBuilderMode() && GET_PLAYER(getOwnerINLINE()).isAlive())
 	{
-		doUnitPythonHook(false, ePlayer);
+		doUnitEvent(UNIT_EVENT_DEATH, CvTraitHookArgs().addUnit(this).addInt(ePlayer));
 	}
 
-	// PyOnUnitLost of the traits of the owner (added by Trait Workshop): once, like PyOnDeath of the unit (not for a unit already about
+	// PyOnUnitLost of the traits of the owner (added by Trait Workshop): once, like OnDeath of the unit (not for a unit already about
 	// to die, so not for the old unit of an upgrade: convert() kills it with a delay). Every way a unit ends (killed, disbanded,
 	// used up, captured). The unit is still on its plot
 	if (!isDelayedDeath() && !s_bReplacingUnit && !gDLL->GetWorldBuilderMode() && GET_PLAYER(getOwnerINLINE()).isAlive())
@@ -873,6 +880,12 @@ void CvUnit::doTurn()
 	setReconPlot(NULL);
 
 	setMoves(0);
+
+	// OnBeginTurn of the unit and its promotions (added by Trait Workshop)
+	if (!isDead())
+	{
+		doUnitEvent(UNIT_EVENT_BEGIN_TURN, CvTraitHookArgs().addUnit(this));
+	}
 }
 
 
@@ -1541,14 +1554,14 @@ void CvUnit::updateCombat(bool bQuick)
 		NotifyEntity(MISSION_DAMAGE);
 		pDefender->NotifyEntity(MISSION_DAMAGE);
 
-		// PyOnCombatWin / PyOnCombatLoss (added by Trait Workshop): the promotions the units had in the combat
-		std::vector<PromotionTypes> aeAttackerHookPromotions;
-		std::vector<PromotionTypes> aeDefenderHookPromotions;
-		getCombatHookPromotions(aeAttackerHookPromotions);
-		pDefender->getCombatHookPromotions(aeDefenderHookPromotions);
+		// OnCombatWin / OnCombatLoss (added by Trait Workshop): of the promotions the units had in the combat
+		std::vector<PromotionTypes> aeAttackerEventPromotions;
+		std::vector<PromotionTypes> aeDefenderEventPromotions;
+		getEventPromotions((isDead() ? UNIT_EVENT_COMBAT_LOSS : UNIT_EVENT_COMBAT_WIN), aeAttackerEventPromotions);
+		pDefender->getEventPromotions((pDefender->isDead() ? UNIT_EVENT_COMBAT_LOSS : UNIT_EVENT_COMBAT_WIN), aeDefenderEventPromotions);
 
 		doCombatPromotions(pDefender);
-		doCombatPythonHooks(pDefender, aeAttackerHookPromotions, aeDefenderHookPromotions);
+		doCombatEvents(pDefender, aeAttackerEventPromotions, aeDefenderEventPromotions);
 
 		if (isDead())
 		{
@@ -1663,6 +1676,9 @@ void CvUnit::updateCombat(bool bQuick)
 			checkRemoveSelectionAfterAttack();
 
 			getGroup()->clearMissionQueue();
+
+			// OnWithdraw (added by Trait Workshop): the attacker, both units survive
+			doUnitEvent(UNIT_EVENT_WITHDRAW, CvTraitHookArgs().addUnit(this).addUnit(pDefender));
 		}
 	}
 }
@@ -3034,6 +3050,9 @@ void CvUnit::move(CvPlot* pPlot, bool bShow)
 	}
 
 	CvEventReporter::getInstance().unitMove(pPlot, this, pOldPlot);
+
+	// OnMove of the unit and its promotions (added by Trait Workshop): each step. The unit is in the middle of a group move
+	doUnitEvent(UNIT_EVENT_MOVE, CvTraitHookArgs().addUnit(this).addPlot(pPlot).addPlot(pOldPlot));
 }
 
 // false if unit is killed
@@ -3298,7 +3317,7 @@ void CvUnit::gift(bool bTestTransport)
 	}
 
 	FAssertMsg(plot()->getOwnerINLINE() != NO_PLAYER, "plot()->getOwnerINLINE() is not expected to be equal with NO_PLAYER");
-	s_bReplacingUnit = true;	// no PyOnCreated / PyOnDeath (added by Trait Workshop)
+	s_bReplacingUnit = true;	// no OnCreated / OnDeath (added by Trait Workshop)
 	pGiftUnit = GET_PLAYER(plot()->getOwnerINLINE()).initUnit(getUnitType(), getX_INLINE(), getY_INLINE(), AI_getUnitAIType());
 
 	FAssertMsg(pGiftUnit != NULL, "GiftUnit is not assigned a valid value");
@@ -5007,6 +5026,9 @@ bool CvUnit::pillage()
 		{
 			GET_PLAYER(pPlot->getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_PILLAGED, CvTraitHookArgs().addPlot(pPlot).addInt(eTempImprovement).addInt(eTempRoute).addInt(getOwnerINLINE()));
 		}
+
+		// OnPillage of the unit and its promotions (added by Trait Workshop)
+		doUnitEvent(UNIT_EVENT_PILLAGE, CvTraitHookArgs().addUnit(this).addPlot(pPlot).addInt(eTempImprovement).addInt(eTempRoute).addInt(pPlot->getOwnerINLINE()));
 	}
 
 	return true;
@@ -6881,6 +6903,8 @@ bool CvUnit::build(BuildTypes eBuild, CvPlot* pPlot)
 
 	if (bFinished)
 	{
+		doImprovementBuiltEvent(eBuild, pPlot);	// OnImprovementBuilt (added by Trait Workshop)
+
 		if (GC.getBuildInfo(eBuild).isKill())
 		{
 			kill(true);
@@ -7513,7 +7537,7 @@ void CvUnit::upgrade(UnitTypes eUnit)
 
 	GET_PLAYER(getOwnerINLINE()).changeGold(-(upgradePrice(eUnit)));
 
-	s_bReplacingUnit = true;	// no PyOnCreated / PyOnDeath (added by Trait Workshop)
+	s_bReplacingUnit = true;	// no OnCreated / OnDeath (added by Trait Workshop)
 	pUpgradeUnit = GET_PLAYER(getOwnerINLINE()).initUnit(eUnit, getX_INLINE(), getY_INLINE(), AI_getUnitAIType());
 
 	FAssertMsg(pUpgradeUnit != NULL, "UpgradeUnit is not assigned a valid value");
@@ -9682,6 +9706,7 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 	CvPlot* pLoopPlot;
 	CLinkList<IDInfo> oldUnits;
 	ActivityTypes eOldActivityType;
+	PlayerTypes eOldCityOwner = NO_PLAYER;	// added by Trait Workshop: of the city the unit takes
 	int iI;
 
 	// OOS!! Temporary for Out-of-Sync madness debugging...
@@ -9903,6 +9928,7 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 
 				if (NO_PLAYER != eNewOwner)
 				{
+					eOldCityOwner = pNewCity->getOwnerINLINE();	// added by Trait Workshop
 					GET_PLAYER(eNewOwner).acquireCity(pNewCity, true, false, true); // will delete the pointer
 					pNewCity = NULL;
 
@@ -10115,6 +10141,8 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 
 	// report event to Python, along with some other key state
 	CvEventReporter::getInstance().unitSetXY(pNewPlot, this);
+
+	doCityCapturedEvent(eOldCityOwner);	// OnCityCaptured (added by Trait Workshop)
 }
 
 
@@ -11823,7 +11851,7 @@ bool CvUnit::isHasPromotion(PromotionTypes eIndex) const
 }
 
 
-void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
+void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue, bool bEvent)
 {
 	int iChange;
 	int iI;
@@ -11888,6 +11916,7 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 		m_iAnarchyCombatPercent += GC.getPromotionInfo(eIndex).getAnarchyCombatPercent() * iChange;
 		m_iGoldenAgeCombatPercent += GC.getPromotionInfo(eIndex).getGoldenAgeCombatPercent() * iChange;
 		m_iNoDamagePenaltyCount += (GC.getPromotionInfo(eIndex).isNoDamagePenalty() ? iChange : 0);
+		m_iMoveStopCount += (GC.getPromotionInfo(eIndex).hasMoveStop() ? iChange : 0);
 
 		// BonusAffinities (added by Trait Workshop)
 		for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
@@ -11956,6 +11985,12 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 
 		//update graphics
 		gDLL->getEntityIFace()->updatePromotionLayers(getUnitEntity());
+
+		// OnPromoted (added by Trait Workshop)
+		if (bNewValue && bEvent)
+		{
+			doPromotedEvent(eIndex);
+		}
 	}
 }
 

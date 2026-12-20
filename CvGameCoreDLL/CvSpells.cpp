@@ -997,7 +997,7 @@ void CvUnit::castRemovePromotion(int spell)
 // The new unit keeps the experience and promotions (CvUnit::convert) and cannot move this turn
 void CvUnit::castConvertUnit(int spell)
 {
-	s_bReplacingUnit = true;	// no PyOnCreated / PyOnDeath (added by Trait Workshop)
+	s_bReplacingUnit = true;	// no OnCreated / OnDeath (added by Trait Workshop)
 	CvUnit* pUnit = GET_PLAYER(getOwnerINLINE()).initUnit((UnitTypes)GC.getSpellInfo((SpellTypes)spell).getConvertUnitType(), getX_INLINE(), getY_INLINE(), AI_getUnitAIType());
 
 	pUnit->convert(this);

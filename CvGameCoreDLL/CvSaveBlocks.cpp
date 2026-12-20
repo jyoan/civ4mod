@@ -82,7 +82,7 @@ void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 	m_iStockedEspionage = 0;	// added by Trait Workshop
 	m_iRevolutionAnarchyTurns = 0;
 	m_iAnarchyTurnsSpent = 0;
-	m_aActionRecords.clear();	// added by Trait Workshop
+	m_kActionRecords.clear();	// added by Trait Workshop
 	m_iNumUnitsKilled = 0;
 	m_iNumCitiesConquered = 0;
 	m_eLastConqueror = NO_PLAYER;
@@ -309,16 +309,7 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 	pStream->Write(m_iIndependenceEliminatePercent);
 
 	// The counts of the Actions (uiFlag 3)
-	pStream->Write((int)m_aActionRecords.size());
-	for (iI = 0; iI < (int)m_aActionRecords.size(); iI++)
-	{
-		pStream->Write(m_aActionRecords[iI].iOwner);
-		pStream->Write(m_aActionRecords[iI].iInfo);
-		pStream->Write(m_aActionRecords[iI].iAction);
-		pStream->Write(m_aActionRecords[iI].iMet);
-		pStream->Write(m_aActionRecords[iI].iDone);
-		pStream->Write(m_aActionRecords[iI].iLastTurn);
-	}
+	m_kActionRecords.write(pStream);
 }
 
 void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
@@ -414,17 +405,7 @@ void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
 	// The counts of the Actions
 	if (uiFlag > 2)
 	{
-		pStream->Read(&iValue);
-		m_aActionRecords.resize(iValue);
-		for (iI = 0; iI < (int)m_aActionRecords.size(); iI++)
-		{
-			pStream->Read(&m_aActionRecords[iI].iOwner);
-			pStream->Read(&m_aActionRecords[iI].iInfo);
-			pStream->Read(&m_aActionRecords[iI].iAction);
-			pStream->Read(&m_aActionRecords[iI].iMet);
-			pStream->Read(&m_aActionRecords[iI].iDone);
-			pStream->Read(&m_aActionRecords[iI].iLastTurn);
-		}
+		m_kActionRecords.read(pStream);
 	}
 
 	// Not saved: the traits held are counted again
@@ -644,9 +625,12 @@ void CvUnit::resetTraitWorkshop()
 	m_iGoldenAgeCombatPercent = 0;
 	m_iNoDamagePenaltyCount = 0;
 	m_iHiddenNationalityCount = 0;
+	m_iMoveStopCount = 0;
 	m_iDuration = 0;
 	m_iDelayedSpell = NO_SPELL;
 	m_bHasCasted = false;
+	m_bInSetup = false;
+	m_kActionRecords.clear();
 
 	// BonusAffinities of the unit type (added by Trait Workshop); setHasPromotion adds those of the promotions
 	m_aiBonusAffinity.clear();
@@ -661,13 +645,16 @@ void CvUnit::resetTraitWorkshop()
 
 void CvUnit::writeTraitWorkshop(FDataStreamBase* pStream)
 {
-	uint uiFlag = 1;
+	uint uiFlag = 2;	// 2: the counts of the Actions
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Spells
 	pStream->Write(m_bHasCasted);
 	pStream->Write(m_iDuration);
 	pStream->Write(m_iDelayedSpell);
+
+	// The counts of the Actions (uiFlag 2)
+	m_kActionRecords.write(pStream);
 }
 
 void CvUnit::readTraitWorkshop(FDataStreamBase* pStream)
@@ -682,6 +669,12 @@ void CvUnit::readTraitWorkshop(FDataStreamBase* pStream)
 	if (m_iDelayedSpell >= GC.getNumSpellInfos())
 	{
 		m_iDelayedSpell = NO_SPELL;
+	}
+
+	// The counts of the Actions
+	if (uiFlag > 1)
+	{
+		m_kActionRecords.read(pStream);
 	}
 
 	// Not saved: the values of the promotions that setHasPromotion keeps

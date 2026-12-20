@@ -187,7 +187,7 @@
 - `PyOnAdopt` / `PyOnRevoke`: 社会制度を採用した / やめたとき（`CvPlayer::setCivics`。やめる方が先）。
 - 名前は `pPlayer`・`eCivic`。
 - ゲーム開始時の社会制度では呼ばない。
-- `PyOnCreated` / `PyOnDeath`: その種類のユニットが生まれた（`CvUnit::init` の最後。生産・Python・偉人など）/ 死んだ（`CvUnit::kill`。倒された・解散など。遅延の死では最初の 1 回だけ、まだタイルにいる）とき。
+- `PyOnCreated` / `PyOnDeath`（2026-12-20 にユニットのフックは 11 個になり、昇進と共通になった。`docs/tags/actions.md`）: その種類のユニットが生まれた（`CvUnit::init` の最後。生産・Python・偉人など）/ 死んだ（`CvUnit::kill`。倒された・解散など。遅延の死では最初の 1 回だけ、まだタイルにいる）とき。
 - 名前は `pUnit`・`pPlayer`（持ち主）、`PyOnDeath` は `iKiller`（倒したプレイヤー、なければ -1）も。
 - アップグレード・贈与・呪文の `ConvertUnit`（`initUnit` して `convert` する。同じユニットが続くとみなす）では、新しいユニットの `PyOnCreated` も古いユニットの `PyOnDeath` も呼ばない（`CvUnit.cpp` の `s_bReplacingUnit`）。
 - 滅びたプレイヤーのユニットでは `PyOnDeath` を呼ばない。

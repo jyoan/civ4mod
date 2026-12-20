@@ -8,7 +8,7 @@
 ##   - in Logs\PythonErr.log (LoggingEnabled = 1 in CivilizationIV.ini), with the whole expression. The place is also the name of
 ##     the file in the traceback: File "TRAIT_X, PyOnCityFounded"
 ## For PyCondition the place is the trait that the item of ConditionalFreeTraits gives. The place of Do/Python of an Action is the
-## trait and the event: TRAIT_X, Actions/OnCityFounded.
+## item and the event: TRAIT_X, Actions/OnCityFounded (If/PyCondition: Actions/OnCityFounded/PyCondition).
 ## checkHookExpressions looks for the two most common mistakes in all the expressions when a game starts or is loaded, so they
 ## show without waiting for the hook to be called: an expression that is not Python, and a name that does not exist.
 ## tools\check_hooks.py (run by tools\check_refs.ps1) finds more before the game is started.
@@ -20,20 +20,16 @@ import sys
 
 gc = CyGlobalContext()
 
-# The hooks outside the traits (those are in HOOK_ARGUMENTS of CvTraitInterface.py): the module that evaluates the expression, the
+# The hooks outside the traits (those are in HOOK_ARGUMENTS of CvTraitInterface.py) and the units and promotions (UNIT_HOOK_ARGUMENTS
+# of CvHookInterface.py): the module that evaluates the expression, the
 # info (get...Info of CyGlobalContext), the tag, and the names the expression can use. To add a hook, add its line here.
 # tools\check_hooks.py reads this list too, so keep it a plain list of strings
 INFO_HOOKS = (
 	('CvHookInterface', 'Building', 'PyOnBuilt', ('pPlayer', 'pCity', 'eBuilding')),
 	('CvHookInterface', 'Building', 'PyOnBeginTurn', ('pPlayer', 'pCity', 'eBuilding')),
-	('CvHookInterface', 'Promotion', 'PyOnCombatWin', ('pPlayer', 'pUnit', 'pOpponent', 'ePromotion')),
-	('CvHookInterface', 'Promotion', 'PyOnCombatLoss', ('pPlayer', 'pUnit', 'pOpponent', 'ePromotion')),
-	('CvHookInterface', 'Promotion', 'PyOnBeginTurn', ('pPlayer', 'pUnit', 'ePromotion')),
 	('CvHookInterface', 'Tech', 'PyOnDiscovered', ('pPlayer', 'eTech', 'bFirst')),
 	('CvHookInterface', 'Civic', 'PyOnAdopt', ('pPlayer', 'eCivic')),
 	('CvHookInterface', 'Civic', 'PyOnRevoke', ('pPlayer', 'eCivic')),
-	('CvHookInterface', 'Unit', 'PyOnCreated', ('pPlayer', 'pUnit')),
-	('CvHookInterface', 'Unit', 'PyOnDeath', ('pPlayer', 'pUnit', 'iKiller')),
 	('CvHookInterface', 'Trait', 'PyCondition', ('pPlayer', 'eTrait')),
 	('CvSpellInterface', 'Spell', 'PyRequirement', ('pCaster', 'eSpell')),
 	('CvSpellInterface', 'Spell', 'PyResult', ('pCaster', 'eSpell')),
@@ -71,6 +67,20 @@ def evalHook(szInfo, szTag, szExpression, dModule, dNames):
 		kType, kError = sys.exc_info()[:2]
 		reportHookError(szInfo, szTag, szExpression, hookErrorText(kType, kError))
 		raise
+
+def hookTag(szTag):
+	"The tag of the Python hook whose names an expression can use: szTag itself ('PyOnMove'), or that of the event of an Action ('OnMove')"
+	if szTag.startswith('Py'):
+		return szTag
+	return 'Py' + szTag
+
+def hookPlace(szTag, bCondition):
+	"The place of an expression in the messages: 'PyOnMove' for a hook, 'Actions/OnMove' for an Action"
+	if not szTag.startswith('Py'):
+		szTag = 'Actions/' + szTag
+	if bCondition:
+		szTag = szTag + '/PyCondition'
+	return szTag
 
 def hookErrorText(kType, kError):
 	"An exception in one line, as at the end of a traceback"
@@ -132,19 +142,24 @@ def allHookExpressions():
 	import CvSpellInterface
 	dModules = {'CvHookInterface': CvHookInterface, 'CvSpellInterface': CvSpellInterface}
 	lExpressions = []
-	for i in range(gc.getNumTraitInfos()):
-		kInfo = gc.getTraitInfo(i)
-		for szTag, tNames in CvTraitInterface.HOOK_ARGUMENTS.items():
-			szExpression = kInfo.getPythonHookByTag(szTag)
-			if szExpression:
-				lExpressions.append((kInfo.getType(), szTag, szExpression, CvTraitInterface, ('pPlayer', 'eTrait') + tNames))
-		# Actions: Do/Python and If/PyCondition. An Action with a mistake in the XML has no event and does not run
-		for j in range(kInfo.getNumActions()):
-			szWhen = kInfo.getActionWhen(j)
-			if szWhen and kInfo.getActionPython(j):
-				lExpressions.append((kInfo.getType(), 'Actions/' + szWhen, kInfo.getActionPython(j), CvTraitInterface, ('pPlayer', 'eTrait') + CvTraitInterface.HOOK_ARGUMENTS['Py' + szWhen]))
-			if szWhen and kInfo.getActionPyCondition(j):
-				lExpressions.append((kInfo.getType(), 'PyCondition', kInfo.getActionPyCondition(j), CvHookInterface, ('pPlayer', 'eTrait')))
+	# The infos with the hooks of their events and Actions: the module, the names of every hook and those of each one
+	for szInfo, pModule, tAlways, dArguments in (
+		('Trait', CvTraitInterface, ('pPlayer', 'eTrait'), CvTraitInterface.HOOK_ARGUMENTS),
+		('Unit', CvHookInterface, ('pPlayer', 'pUnit'), CvHookInterface.UNIT_HOOK_ARGUMENTS),
+		('Promotion', CvHookInterface, ('pPlayer', 'pUnit', 'ePromotion'), CvHookInterface.UNIT_HOOK_ARGUMENTS)):
+		for i in range(getattr(gc, 'getNum' + szInfo + 'Infos')()):
+			kInfo = getattr(gc, 'get' + szInfo + 'Info')(i)
+			for szTag, tNames in dArguments.items():
+				szExpression = kInfo.getPythonHookByTag(szTag)
+				if szExpression:
+					lExpressions.append((kInfo.getType(), szTag, szExpression, pModule, tAlways + tNames))
+			# Actions: Do/Python and If/PyCondition. An Action with a mistake in the XML has no event and does not run
+			for j in range(kInfo.getNumActions()):
+				szWhen = kInfo.getActionWhen(j)
+				if szWhen:
+					for szExpression, bCondition in ((kInfo.getActionPython(j), False), (kInfo.getActionPyCondition(j), True)):
+						if szExpression:
+							lExpressions.append((kInfo.getType(), hookPlace(szWhen, bCondition), szExpression, pModule, tAlways + dArguments[hookTag(szWhen)]))
 	for szModule, szInfo, szTag, tNames in INFO_HOOKS:
 		for i in range(getattr(gc, 'getNum' + szInfo + 'Infos')()):
 			kInfo = getattr(gc, 'get' + szInfo + 'Info')(i)

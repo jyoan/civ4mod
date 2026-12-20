@@ -10,11 +10,13 @@
 #   - a method that CyPlayer, CyCity, CyUnit or CyPlot does not have (only when the C++ sources are in the repository)
 # Actions (only when the C++ sources are in the repository, as the tables of CvActions.cpp are read):
 #   - a When that is not an event, with the nearest name
-#   - a tag of If that the event does not have, a tag twice in If or Do, and a Do without an effect or with a part missing
-#   - Do/Python, as the hook of the event
+#   - a tag of If or Do that the event does not have, a tag twice, a list with the wrong kind of types, and a Do without an effect or
+#     with a part missing
+#   - Do/Python and If/PyCondition, as the hook of the event
+#   - the tables themselves: the events against the names of the Python hooks, and the elements of Actions in the two Schemas
 # The names in quotes ('TECH_X') are checked by check_refs.ps1. The game looks for the first two kinds itself when a game starts
-# (CvHookErrors.py). The names an expression can use are read from HOOK_ARGUMENTS of CvTraitInterface.py and INFO_HOOKS of
-# CvHookErrors.py, so a new hook needs no change here.
+# (CvHookErrors.py). The names an expression can use are read from HOOK_ARGUMENTS of CvTraitInterface.py, UNIT_HOOK_ARGUMENTS of
+# CvHookInterface.py and INFO_HOOKS of CvHookErrors.py, so a new hook needs no change here.
 # Output: one line for each error as check_refs.ps1 writes them, then a line "check_hooks: ..."
 # Exit code: 0 = no errors, 1 = errors.
 
@@ -177,80 +179,143 @@ class Actions:
 
 	# Other ways an event has something: (what a tag needs, what the event has)
 	OTHER_ARGS = {
-		'ACTION_ARG_PLAYER': ('ACTION_ARG_TEAM', 'ACTION_ARG_ENEMY', 'ACTION_ARG_FOREIGN_CITY'),
+		'ACTION_ARG_PLAYER': ('ACTION_ARG_TEAM', 'ACTION_ARG_ENEMY', 'ACTION_ARG_DYING_ENEMY', 'ACTION_ARG_VICTIM', 'ACTION_ARG_FOREIGN_CITY'),
 		'ACTION_ARG_FIRST': ('ACTION_ARG_ORDER',),
+		'ACTION_ARG_UNIT': ('ACTION_ARG_DYING_UNIT', 'ACTION_ARG_VICTIM'),
 	}
+	# The units of the event: of the player and of the other one
+	OWN_UNIT = ('ACTION_ARG_UNIT', 'ACTION_ARG_DYING_UNIT')
+	OTHER_UNIT = ('ACTION_ARG_ENEMY', 'ACTION_ARG_DYING_ENEMY', 'ACTION_ARG_VICTIM')
+	CITY = ('ACTION_ARG_CITY', 'ACTION_ARG_FOREIGN_CITY')
+	# The tags of the types in the lists
+	LISTS = {
+		'UnitClasses': 'UnitClassType', 'BuildingClasses': 'BuildingClassType', 'Techs': 'TechType', 'Religions': 'ReligionType',
+		'Corporations': 'CorporationType', 'Projects': 'ProjectType', 'Civics': 'CivicType', 'Improvements': 'ImprovementType',
+		'Routes': 'RouteType', 'Promotions': 'PromotionType', 'UnitCombats': 'UnitCombatType', 'Domains': 'DomainType',
+		'Terrains': 'TerrainType', 'Features': 'FeatureType', 'FreeTraits': 'TraitType', 'GainPromotions': 'PromotionType',
+		'LosePromotions': 'PromotionType',
+	}
+	UNIT_EFFECTS = ('GainPromotions', 'LosePromotions')
+	PLOT_EFFECTS = ('ImprovementType', 'RouteType', 'FeatureType')
 
 	def __init__(self):
-		self.events = {}
+		self.events = {}	# Trait or Unit -> {event: its arguments}. The promotions have the events of the units
 		path = os.path.join(REPO, 'CvGameCoreDLL', 'CvActions.cpp')
 		if not os.path.exists(path):
 			return
 		text = read(path)
-		for m in re.finditer(r'^\t\{ "(On\w+)", "\w+", \w+, "\w*", \{ ([^}]*) \} \},', text, re.M):
-			self.events[m.group(1)] = [a for a in m.group(2).split(', ') if a != 'NO_ACTION_ARG']
+		for info, table in (('Trait', 'g_aActionEvents'), ('Unit', 'g_aUnitActionEvents')):
+			rows = re.search(r'ActionEventInfo %s\[\] =\s*\{(.*?)^\};' % table, text, re.M | re.S).group(1)
+			self.events[info] = dict((m.group(1), m.group(2).split(', '))
+				for m in re.finditer(r'^\t\{ "(On\w+)", "\w+", \w+, "\w*", \{ ([^}]*) \} \},', rows, re.M))
 		self.needs = dict(re.findall(r'^\t\{ "(\w+)", (ACTION_ARG_\w+), (?:ACTION_INFO_\w+ |"\w+", "\w+" )\},', text, re.M))
-		self.numbers = re.findall(r'^\tX\(\w+, "(\w+)"', text, re.M)
+		effects = re.findall(r'^\tX\(\w+, "(\w+)", "\w+",(?: \w+,)? (ACTION_SCOPE_\w+)\)', text, re.M)
+		self.numbers = [tag for tag, _ in effects]	# and the yes or no effects
+		self.unit_effects = [tag for tag, scope in effects if scope == 'ACTION_SCOPE_UNIT']
+		self.plot_effects = [tag for tag, scope in effects if scope == 'ACTION_SCOPE_PLOT']
 		self.speeds = re.findall(r'^\t\{ "(\w+)", &CvGameSpeedInfo', text, re.M)
 
-	def event(self, when):
-		"""The name of the event; the hooks of the promotions have other names for two"""
-		return {'OnCombatWin': 'OnCombatWon', 'OnCombatLoss': 'OnCombatLost'}.get(when, when)
+	def table(self, info):
+		return self.events['Trait' if info == 'Trait' else 'Unit']
 
-	def has(self, event, need):
-		return any(a == need or a in self.OTHER_ARGS.get(need, ()) for a in self.events[event])
+	def event(self, info, when):
+		"""The name of the event; the traits and the units have other names for two, and both work"""
+		names = {'OnCombatWin': 'OnCombatWon', 'OnCombatLoss': 'OnCombatLost'}
+		if info != 'Trait':
+			names = dict((b, a) for a, b in names.items())
+		return names.get(when, when)
 
 	def table_problems(self, hooks):
-		"""An event that does not match its Python hook (a mistake in CvActions.cpp or CvTraitInterface.py)"""
+		"""An event that does not match its Python hook (a mistake in CvActions.cpp, CvTraitInterface.py or CvHookInterface.py), and
+		different elements of Actions in the two Schemas"""
 		found = []
-		for (info, tag), (_, arguments) in sorted(hooks.items()):
-			if info == 'Trait' and tag.startswith('PyOn'):
-				event = self.events.get(tag[2:])
-				if event is None:
-					found.append('%s has no line in g_aActionEvents of CvActions.cpp' % tag[2:])
-				elif len(event) != len(arguments) - 2:
-					found.append('%s has %d arguments in CvActions.cpp and %d in CvTraitInterface.py' % (tag[2:], len(event), len(arguments) - 2))
+		for info, own, file in (('Trait', 2, 'CvTraitInterface.py'), ('Unit', 1, 'CvHookInterface.py')):
+			tags = dict((tag[2:], arguments) for (i, tag), (_, arguments) in hooks.items() if i == info and tag.startswith('PyOn'))
+			for when in sorted(set(tags) | set(self.table(info))):
+				if when not in tags or when not in self.table(info):
+					found.append('%s (%s) is only in %s' % (when, info, file if when in tags else 'CvActions.cpp'))
+				elif len([a for a in self.table(info)[when] if a != 'NO_ACTION_ARG']) != len(tags[when]) - own:
+					found.append('%s (%s) has other arguments in CvActions.cpp than in %s' % (when, info, file))
+		path = os.path.join(REPO, 'CvGameCoreDLL', 'CvUnitEvents.h')
+		if os.path.exists(path):
+			tags = set(re.findall(r'^\tX\(\w+, "Py(\w+)"\)', read(path), re.M))
+			for when in sorted(tags ^ set(self.table('Unit'))):
+				found.append('%s is only in one of UNIT_EVENT_LIST and g_aUnitActionEvents' % when)
+		schemas = [read(os.path.join(REPO, 'Assets', 'XML', p)) for p in (r'Civilizations\CIV4CivilizationsSchema.xml', r'Units\CIV4UnitSchema.xml')]
+		for name in ('If', 'Do', 'UnitCondition', 'OpponentCondition', 'PlotCondition', 'CityCondition', 'Action'):
+			elements = [re.search(r'<ElementType name="%s".*?</ElementType>' % name, schema, re.S) for schema in schemas]
+			if None in elements or ' '.join(elements[0].group().split()) != ' '.join(elements[1].group().split()):
+				found.append('%s is not the same in CIV4CivilizationsSchema.xml and CIV4UnitSchema.xml' % name)
 		return found
 
-	def problems(self, action):
-		"""The mistakes of one <Action> (an XML element), as texts"""
+	def problems(self, info, action):
+		"""The mistakes of one <Action> (an XML element) of a trait, a unit or a promotion, as texts"""
 		found = []
-		when = self.event((action.findtext('When') or '').strip())
-		if when not in self.events:
-			return ['%s is not an event%s' % (when or 'an empty When', nearest(when, self.events))]
+		when = self.event(info, (action.findtext('When') or '').strip())
+		if when not in self.table(info):
+			return ['%s is not an event%s' % (when or 'an empty When', nearest(when, self.table(info)))]
+		event = self.table(info)[when]
+
+		def has(*arguments):
+			return any(a in event for a in arguments)
+
+		def needed(argument):
+			return has(argument, *self.OTHER_ARGS.get(argument, ()))
+
 		condition = action.find('If')
 		condition = condition if condition is not None else []
 		effect = action.find('Do')
 		effect = effect if effect is not None else []
-		for part, name in ((condition, 'If'), (effect, 'Do')):
+		parts = [(condition, 'If'), (effect, 'Do')]
+		parts += [(e, 'If/' + e.tag) for e in condition if e.tag in ('UnitCondition', 'OpponentCondition', 'PlotCondition')]
+		for part, name in parts:
 			tags = [e.tag for e in part]
 			for tag in sorted(set(t for t in tags if tags.count(t) > 1)):
 				found.append('%s twice in %s: only the first one counts' % (tag, name))
+			for e in part:
+				for child in e if e.tag in self.LISTS else ():
+					if child.tag != self.LISTS[e.tag]:
+						found.append('%s/%s takes %s, not %s' % (name, e.tag, self.LISTS[e.tag], child.tag))
 		for e in condition:
-			if e.tag in self.needs and not self.has(when, self.needs[e.tag]):
+			if e.tag in self.needs and not needed(self.needs[e.tag]):
 				found.append('If/%s does not fit %s' % (e.tag, when))
+		tags = [e.tag for e in condition]
+		units = has(*self.OWN_UNIT) or has(*self.OTHER_UNIT)
+		if 'UnitCondition' in tags and not has(*self.OWN_UNIT):
+			found.append('If/UnitCondition: %s has no unit of the player' % when)
+		if 'OpponentCondition' in tags and not has(*self.OTHER_UNIT):
+			found.append('If/OpponentCondition: %s has no unit of another player' % when)
+		if 'PlotCondition' in tags and not (units or has('ACTION_ARG_PLOT') or has(*self.CITY)):
+			found.append('If/PlotCondition: %s has no tile' % when)
 
 		do = dict((e.tag, (e.text or '').strip()) for e in effect)
 		target = do.get('Target', '')
 		if target not in ('', 'CAPITAL', 'ALL_CITIES', 'OPPONENT'):
 			found.append('Target %s is not CAPITAL, ALL_CITIES or OPPONENT' % target)
-		if target == 'OPPONENT' and not self.has(when, 'ACTION_ARG_PLAYER'):
+		if target == 'OPPONENT' and not needed('ACTION_ARG_PLAYER'):
 			found.append('Target OPPONENT: %s has no other player' % when)
 		if 'CityCondition' in do and target != 'ALL_CITIES':
 			found.append('Do/CityCondition is only for Target ALL_CITIES (If/CityCondition is the condition of the Action)')
 		if do.get('SpeedScale', 'NONE') not in self.speeds + ['NONE']:
 			found.append('SpeedScale %s is not one of %s' % (do['SpeedScale'], ', '.join(self.speeds)))
-		if 'iExecutives' in do and not self.has(when, 'ACTION_ARG_CORPORATION'):
+		if 'iExecutives' in do and not needed('ACTION_ARG_CORPORATION'):
 			found.append('iExecutives: %s has no corporation' % when)
 		for tag, need in (('iNumUnits', 'UnitClasses'), ('iTraitTurns', 'FreeTraits'), ('GreatPersonClassType', 'iGreatPeoplePoints')):
 			if tag in do and need not in do:
 				found.append('%s without %s' % (tag, need))
-		if not do.get('GreatPersonClassType', 'UNITCLASS_').startswith('UNITCLASS_'):
-			found.append('GreatPersonClassType takes UNITCLASS_ names')
+		for tag, prefix in (('GreatPersonClassType', 'UNITCLASS_'), ('ImprovementType', 'IMPROVEMENT_'), ('RouteType', 'ROUTE_'), ('FeatureType', 'FEATURE_')):
+			if do.get(tag, 'NONE') != 'NONE' and not do[tag].startswith(prefix):
+				found.append('%s takes %s names' % (tag, prefix))
 		numbers = [t for t in self.numbers if do.get(t, '0') not in ('', '0')]
-		others = [t for t in ('FreeTraits', 'BuildingClasses', 'UnitClasses', 'Python', 'Message') if t in do and do.get(t) != 'NONE']
+		others = [t for t in ('FreeTraits', 'BuildingClasses', 'UnitClasses', 'Python', 'Message') + self.UNIT_EFFECTS + self.PLOT_EFFECTS if t in do and do.get(t) != 'NONE']
 		if not numbers and not others:
 			found.append('Do has no effect')
+		for tag in numbers + others:
+			if tag in self.unit_effects or tag in self.UNIT_EFFECTS:
+				if not has('ACTION_ARG_ENEMY' if target == 'OPPONENT' else 'ACTION_ARG_UNIT'):
+					found.append('%s: %s has no unit%s, or the unit dies' % (tag, when, ' of another player' if target == 'OPPONENT' else ' of the player'))
+			if (tag in self.plot_effects or tag in self.PLOT_EFFECTS) and not (units or has('ACTION_ARG_PLOT')):
+				found.append('%s: %s has no tile' % (tag, when))
 		return found
 
 
@@ -260,6 +325,9 @@ def main():
 	hooks = {}	# (info, tag) -> (module, names)
 	for tag, arguments in literal(read(os.path.join(python_folder, 'EntryPoints', 'CvTraitInterface.py')), 'HOOK_ARGUMENTS').items():
 		hooks['Trait', tag] = ('CvTraitInterface', ('pPlayer', 'eTrait') + arguments)
+	for tag, arguments in literal(read(os.path.join(python_folder, 'EntryPoints', 'CvHookInterface.py')), 'UNIT_HOOK_ARGUMENTS').items():
+		hooks['Unit', tag] = ('CvHookInterface', ('pPlayer', 'pUnit') + arguments)
+		hooks['Promotion', tag] = ('CvHookInterface', ('pPlayer', 'pUnit', 'ePromotion') + arguments)
 	for module, info, tag, arguments in literal(read(os.path.join(python_folder, 'CvHookErrors.py')), 'INFO_HOOKS'):
 		hooks[info, tag] = (module, arguments)
 	names = {}
@@ -284,23 +352,27 @@ def main():
 		text = re.sub(r'<!--.*?-->', lambda m: re.sub(r'[^\n]', ' ', m.group()), read(path), flags=re.S)
 		for item in re.finditer(r'<%sInfo>(.*?)</%sInfo>' % (info, info), text, re.S):
 			item_type = re.search(r'<Type>\s*(\w+)', item.group(1))
+			content = item.group(1)
 			for m in re.finditer(r'<Action>.*?</Action>', item.group(1), re.S):
+				# Its Python is not a hook of the item
+				content = content.replace(m.group(), re.sub(r'[^\n]', ' ', m.group()), 1)
 				if not actions.events:
 					break
 				action_count += 1
 				action = ElementTree.fromstring(m.group())
 				when = (action.findtext('When') or '').strip()
-				found = actions.problems(action)
-				expression = action.findtext('Do/Python')
-				if expression and expression.strip() and (info, 'Py' + actions.event(when)) in hooks:
-					count += 1
-					module, arguments = hooks[info, 'Py' + actions.event(when)]
-					found += problems(expression, arguments, names[module], methods)
+				found = actions.problems(info, action)
+				for tag in ('Do/Python', 'If/PyCondition'):
+					expression = action.findtext(tag)
+					if expression and expression.strip() and (info, 'Py' + actions.event(info, when)) in hooks:
+						count += 1
+						module, arguments = hooks[info, 'Py' + actions.event(info, when)]
+						found += problems(expression, arguments, names[module], methods)
 				for problem in found:
 					errors += 1
 					line = text.count('\n', 0, item.start(1) + m.start()) + 1
 					print('Assets\\XML\\%s line %d: error: %s, Actions/%s: %s' % (file, line, item_type.group(1) if item_type else '?', when, problem))
-			for m in re.finditer(r'<(Py\w+)>([^<]*)</\1>', item.group(1)):
+			for m in re.finditer(r'<(Py\w+)>([^<]*)</\1>', content):
 				expression = html.unescape(m.group(2))
 				if (info, m.group(1)) not in hooks or not expression.strip():
 					continue	# PyConditionText is a text key; Python of the Actions is checked above

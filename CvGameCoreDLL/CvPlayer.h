@@ -46,6 +46,7 @@ public:
 	int getInt(int i) const;
 	CvCity* getCity(int i) const;
 	CvUnit* getUnit(int i) const;
+	CvPlot* getPlot(int i) const;
 
 protected:
 	enum ArgKinds { ARG_INT, ARG_CITY, ARG_UNIT, ARG_PLOT };
@@ -133,8 +134,8 @@ public:
 	void doGainTraitsOnFriendly();
 	void doTraitGainedPythonHook(TraitTypes eTrait, bool bGained);	// PyOnGained / PyOnLost of the trait
 	void callTraitPythonHook(TraitTypes eTrait, TraitPythonHookTypes eHook, const CvTraitHookArgs& kArgs);	// one trait, its Actions first; used by doTraitPythonHook
-	void evalTraitPython(TraitTypes eTrait, const char* szTag, const char* szExpression, const CvTraitHookArgs& kArgs);	// the expression of a hook (PyOnCityFounded) or of an Action (OnCityFounded)
-	CvActionRecord& getActionRecord(int iOwner, int iInfo, int iAction);	// CvActions.cpp: the counts of an Action
+	long evalHookPython(ActionOwnerTypes eOwner, int iInfo, const char* szTag, const char* szExpression, const CvTraitHookArgs& kArgs, bool bCondition);	// the expression of a hook (PyOnCityFounded) or of an Action (OnCityFounded)
+	CvActionRecordList& getActionRecords();		// the counts of the Actions of the traits
 	bool isConditionalFreeTraitActive(const ConditionalFreeTrait& kCondition) const;
 	void updateConditionalTraits(bool bNotify = false);								// Exposed to Python
 	int getNumUnitsKilled() const;								// Exposed to Python: iMinUnitsKilled of ConditionalFreeTraits
@@ -1575,7 +1576,7 @@ protected:
 	int m_iLargestCityHappiness;
 	int m_iWarWearinessPercentAnger;
 	int m_iPeaceAngerTimes100;
-	std::vector<CvActionRecord> m_aActionRecords;	// added by Trait Workshop: the counts of the Actions (CvActions.cpp)
+	CvActionRecordList m_kActionRecords;	// added by Trait Workshop: the counts of the Actions (CvActions.cpp)
 	int m_iNumUnitsKilled;		// added by Trait Workshop: iMinUnitsKilled of ConditionalFreeTraits
 	int m_iNumCitiesConquered;	// added by Trait Workshop: iMinCitiesConquered of ConditionalFreeTraits
 	int m_iRevolutionAnarchyTurns;	// added by Trait Workshop: anarchy turns from changes of civics or religion in this anarchy (iAnarchyGoldenAgePercent)

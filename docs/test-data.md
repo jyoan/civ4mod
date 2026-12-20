@@ -713,3 +713,12 @@
   - `OnCivicChanged`: `PyCondition` と `Do/Python`（ログ `[検証] Do/Python: 前の制度 → 新しい制度`）。`Message` は `NONE`
   - `OnUnitPromoted`: 資金 +19（`bHidden` なので説明文に出ない）
 - 説明文は自動（`Help` なし）。
+
+## `TRAIT_TEST_EVENTS`（検証用志向（ユニットの Actions））・`CIVIC_TEST_EVENTS`（検証用社会制度（ユニットの Actions））
+
+- 2026-12-20。V3 のトリガーの段階 B の、ユニットと昇進の `Actions` の確認用（複製元なし / 検証用社会制度（Actions））。社会制度（法の区分。検証用文明だけが使える）を採用している間だけ持つ。
+- Action は 2 個:
+  - `OnGained`: 首都に `UNIT_TEST_EVENTS` を 3 体（1 回だけ）
+  - `OnCombatWon`: レベル 2 以上の白兵戦ユニットが勝つと、そのユニットに経験値 +4 と衛生兵Ⅰ（志向からユニットへの効果。`UnitCondition`）
+- `UNIT_TEST_EVENTS` の前提の志向（採用している間だけ生産できる）。ユニットと昇進の側は `docs/test-data-other.md`。
+- 説明文は自動（`Help` なし）。

@@ -17,6 +17,7 @@
 #pragma warning( disable: 4127 )
 
 #include "CvActions.h"	// added by Trait Workshop
+#include "CvUnitEvents.h"	// added by Trait Workshop
 
 class CvXMLLoadUtility;
 
@@ -597,10 +598,15 @@ public:
 	bool isPillageNoMoveCost() const;			// Exposed to Python (added by Trait Workshop)
 	int getPillageHealPercent() const;			// Exposed to Python (added by Trait Workshop)
 	int getPillageExperience() const;			// Exposed to Python (added by Trait Workshop)
-	// Python hooks (added by Trait Workshop): Python expressions that EntryPoints/CvHookInterface.py evaluates
-	const TCHAR* getPyOnCombatWin() const;	// Exposed to Python
-	const TCHAR* getPyOnCombatLoss() const;	// Exposed to Python
-	const TCHAR* getPyOnBeginTurn() const;	// Exposed to Python
+	// The Python hooks and the Actions (added by Trait Workshop, CvUnitEvents.h)
+	const CvUnitEvents& getEvents() const;
+	bool hasMoveStop() const;				// an Action of OnMove with bFinishMoves that is known beforehand (CvUnit::isMoveStopAt)
+	void resolveActions(int iInfo);			// after all the infos are loaded
+	const TCHAR* getPythonHookByTag(const char* szTag) const;	// Exposed to Python: the expression of PyOnCreated etc.
+	int getNumActions() const;					// Exposed to Python
+	const TCHAR* getActionWhen(int i) const;			// Exposed to Python
+	const TCHAR* getActionPython(int i) const;		// Exposed to Python
+	const TCHAR* getActionPyCondition(int i) const;	// Exposed to Python
 	// ImpassablePlotPassages (added by Trait Workshop): the impassable terrain or feature the unit can enter (the other is -1) and
 	// the damage percent at the start of its turn there
 	int getNumImpassablePlotPassages() const;		// Exposed to Python
@@ -794,9 +800,7 @@ protected:
 	bool m_bPillageNoMoveCost;	// added by Trait Workshop
 	int m_iPillageHealPercent;	// added by Trait Workshop
 	int m_iPillageExperience;	// added by Trait Workshop
-	CvString m_szPyOnCombatWin;	// added by Trait Workshop
-	CvString m_szPyOnCombatLoss;	// added by Trait Workshop
-	CvString m_szPyOnBeginTurn;	// added by Trait Workshop
+	CvUnitEvents m_kEvents;	// added by Trait Workshop
 	std::vector<int> m_aiImpassablePlotPassageTerrain;
 	std::vector<int> m_aiImpassablePlotPassageFeature;
 	std::vector<int> m_aiImpassablePlotPassageDamage;
@@ -1424,9 +1428,14 @@ public:
 	const std::vector<int>& getPrereqOrImprovementsVector() const;
 	// BonusAffinities (added by Trait Workshop, FFH2): strength for each copy of the bonus the owner has
 	int getBonusAffinity(int iBonus) const;			// Exposed to Python
-	// Python hooks (added by Trait Workshop): Python expressions that EntryPoints/CvHookInterface.py evaluates
-	const TCHAR* getPyOnCreated() const;	// Exposed to Python
-	const TCHAR* getPyOnDeath() const;	// Exposed to Python
+	// The Python hooks and the Actions (added by Trait Workshop, CvUnitEvents.h)
+	const CvUnitEvents& getEvents() const;
+	void resolveActions(int iInfo);			// after all the infos are loaded
+	const TCHAR* getPythonHookByTag(const char* szTag) const;	// Exposed to Python: the expression of PyOnCreated etc.
+	int getNumActions() const;					// Exposed to Python
+	const TCHAR* getActionWhen(int i) const;			// Exposed to Python
+	const TCHAR* getActionPython(int i) const;		// Exposed to Python
+	const TCHAR* getActionPyCondition(int i) const;	// Exposed to Python
 	int getProductionTraits(int i) const;				// Exposed to Python
 	int getFlavorValue(int i) const;				// Exposed to Python
 	int getTerrainAttackModifier(int i) const;				// Exposed to Python
@@ -1629,8 +1638,7 @@ protected:
 	std::vector<int> m_aiCostGrowthUnitClasses;	// [unit class], added by Trait Workshop
 	int m_iPrereqCultureLevel;	// added by Trait Workshop
 	std::vector<int> m_aiBonusAffinity;	// [bonus], empty when not set (added by Trait Workshop)
-	CvString m_szPyOnCreated;	// added by Trait Workshop
-	CvString m_szPyOnDeath;	// added by Trait Workshop
+	CvUnitEvents m_kEvents;	// added by Trait Workshop
 	int* m_piProductionTraits;
 	int* m_piFlavorValue;
 	int* m_piTerrainAttackModifier;

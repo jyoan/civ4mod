@@ -397,3 +397,4 @@
 - 2026-12-20: v3 の変更（`master` の v3 の段階 1〜3 と A・B）を `civ-design` にマージした文明 Mod を確認（ユーザーの確認）。起動時のログにエラーなし、新しいゲームの文明・志向の名前と説明文、セーブとロード
 - 2026-12-20: XML の Python の式の誤りの表示（`CvHookErrors.py`）を確認（ユーザーの確認）。ゲームの開始時に、存在しない名前（一時的に入れた `gainGolds`）が赤い文字で出る。`TRAIT_TEST_PYTHON_API` の `PyOnLost`（0 で割る）は、社会制度をやめたときに赤い文字と、トレースバックの `File "TRAIT_TEST_PYTHON_API, PyOnLost"` で場所が出る
 - 2026-12-20: 志向の `Actions`（V3 のトリガーの段階 A。`TRAIT_TEST_ACTIONS`・`CIVIC_TEST_ACTIONS`）を確認（ユーザーの確認）。自動の説明文、出来事・条件・効果・メッセージ。
+- 2026-12-20: ユニットと昇進の `Actions`（V3 のトリガーの段階 B。`UNIT_TEST_EVENTS`・`PROMOTION_TEST_EVENTS`・`TRAIT_TEST_EVENTS`・`CIVIC_TEST_EVENTS`）を確認（ユーザーの確認）。11 の出来事、自動の説明文、ユニットと昇進の条件・効果、回数のセーブ。`OnMove` の `bFinishMoves`（丘で行動終了）が、右クリックの移動経路にも反映される。

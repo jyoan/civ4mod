@@ -368,22 +368,21 @@
 </Construction>
 ```
 
-## Python のフック
+## Actions と Python のフック
 
-昇進は、次のときに Python の式を実行できる。式は `EntryPoints\CvHookInterface.py` が評価する。そのファイルの先頭に、フックごとの呼ばれる時点・使える名前・サンプル・決まりをまとめてある。共通の関数は `CvHookUtils.py`（`gainGold`・`createUnits`・`addPromotion`・`healUnit`・`addCulture`・`isOnFeature` など。志向・呪文のフックからも使える）。
+昇進は、持っているユニットに何かが起きたとき（戦闘に勝った、1 歩進んだ、施設を作った、略奪した、昇進を得たなど、11 の出来事）に効果を起こせる。多くの効果は Python なしで、`PromotionInfo/Actions` に XML だけで書ける。出来事・条件・効果の表と例は [actions.md](actions.md)。
 
-| タグ | 呼ばれるとき |
-|---|---|
-| `PyOnCombatWin` | その昇進を持つユニットが通常の戦闘に勝ったとき（空爆・砲撃・迎撃は含まない）。 |
-| `PyOnCombatLoss` | 通常の戦闘に負けたとき（ユニットが消える直前）。 |
-| `PyOnBeginTurn` | 持ち主のターンの開始時、回復の後（`FreeXP` の前）。 |
+Action で足りないときは、同じ出来事の Python のフックを使う。式は `EntryPoints\CvHookInterface.py` が評価する。そのファイルの先頭に、フックごとの呼ばれる時点・使える名前・サンプル・決まりをまとめてある。共通の関数は `CvHookUtils.py`（`gainGold`・`createUnits`・`addPromotion`・`healUnit`・`addCulture`・`isOnFeature` など。志向・呪文のフックからも使える）。
 
-- 撤退は勝ちでも負けでもない。
+タグは `PyOnCreated`、`PyOnDeath`、`PyOnCombatWin`、`PyOnCombatLoss`、`PyOnWithdraw`、`PyOnBeginTurn`、`PyOnMove`、`PyOnImprovementBuilt`、`PyOnPillage`、`PyOnCityCaptured`、`PyOnPromoted`。いつ呼ばれるかと、それぞれで使える名前は [actions.md の表](actions.md#ユニットと昇進の出来事)にある。
+
+- 撤退は勝ちでも負けでもない（`PyOnWithdraw`）。
+- `PyOnMove` は 1 歩ごとに呼ばれる。重い処理を書かない。
 - 昇進は、戦闘中に持っていたもので判定するので、戦闘で外れる昇進のフックも呼ばれる。
-- 使える名前: `pUnit`、`pPlayer`（持ち主）、`ePromotion`。戦闘では `pOpponent` も。
+- どのフックでも使える名前: `pUnit`、`pPlayer`（持ち主）、`ePromotion`。
 - 戦闘のフックでは `pUnit`・`pOpponent` を消したり回復させたりしない。ユニットを消すときは、遅延の `pUnit.kill(True, -1)` を使う。
 - ワールドビルダーでは呼ばない。
-- フックの説明文は自動では出ないので、昇進の `Help` に手で書く。
+- フックの説明文は自動では出ないので、昇進の `Help` に手で書く（`Actions` の説明文は自動で出る）。
 
 ```xml
 <PyOnCombatWin>gainGold(pPlayer, 5)</PyOnCombatWin>

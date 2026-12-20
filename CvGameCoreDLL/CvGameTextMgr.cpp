@@ -4184,6 +4184,7 @@ void CvGameTextMgr::parsePromotionHelp(CvWStringBuffer &szBuffer, PromotionTypes
 	parsePromotionStatusEffects(szBuffer, ePromotion, pcNewline);
 	parsePromotionMapEffects(szBuffer, ePromotion, pcNewline);
 	parsePromotionSpecialEffects(szBuffer, ePromotion, pcNewline);
+	parseActions(szBuffer, GC.getPromotionInfo(ePromotion).getEvents().getActions(), pcNewline);
 
 	if (wcslen(GC.getPromotionInfo(ePromotion).getHelp()) > 0)
 	{
@@ -6074,6 +6075,8 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 			}
 		}
 	}
+
+	parseActions(szBuffer, GC.getUnitInfo(eUnit).getEvents().getActions(), NEWLINE);	// Actions (added by Trait Workshop)
 
 	if (!CvWString(GC.getUnitInfo(eUnit).getHelp()).empty())
 	{

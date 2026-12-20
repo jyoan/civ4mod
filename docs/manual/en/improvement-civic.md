@@ -608,10 +608,7 @@ Python expressions, like the hooks of traits (see `trait-hooks.md`). They are ev
 |---|---|---|
 | `TechInfo/PyOnDiscovered` | When the team gets the technology (research, trade, huts and so on), once for each player of the team, at the end, after the effects of the technology. Not for the technologies the game starts with. | `pPlayer`, `eTech`, `bFirst` (1 if the team is the first to have it: the base game's `bFirst` and only one team has it; 0 for a trade) |
 | `CivicInfo/PyOnAdopt`, `PyOnRevoke` | When the civic is adopted / dropped (dropping comes first). Not for the starting civics. | `pPlayer`, `eCivic` |
-| `UnitInfo/PyOnCreated` | When a unit of that kind is born (by production, by Python, great people and so on), at the end of creating it. | `pUnit`, `pPlayer` (the owner) |
-| `UnitInfo/PyOnDeath` | When a unit of that kind dies (killed, disbanded and so on). For a delayed death it is called only the first time, when the unit is still on its tile. Not for the units of a player who has been destroyed. | `pUnit`, `pPlayer`, `iKiller` (the player who killed it, -1 if none) |
-
-- An upgrade, a gift and the `ConvertUnit` of a spell (the game makes a new unit and converts it; the unit is regarded as continuing) call neither the `PyOnCreated` of the new unit nor the `PyOnDeath` of the old unit.
+| The 11 hooks of `UnitInfo`: `PyOnCreated`, `PyOnDeath`, `PyOnMove` and so on | When the event happens to a unit of that type. | See [the table of actions.md](actions.md#the-events-of-units-and-promotions) |
 
 ```xml
 <PyOnDiscovered>gainGold(pPlayer, 50)</PyOnDiscovered>
