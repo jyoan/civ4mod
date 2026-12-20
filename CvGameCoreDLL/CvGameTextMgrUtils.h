@@ -25,6 +25,13 @@ CvWString getCityConditionText(const CityCondition& kCondition);
 // A value in 1/100 with its sign: "+1" or "+0.50" (added by Trait Workshop)
 CvWString formatHundredths(int iValue);
 
+// FontSymbolOf of the religions and the corporations (added by Trait Workshop; see CvGameTextMgrTags.cpp): the religion or the
+// corporation whose symbols an item uses, or NO_RELIGION / NO_CORPORATION if it has symbols of its own in the font
+ReligionTypes getFontSymbolReligion(ReligionTypes eReligion);
+CorporationTypes getFontSymbolCorporation(CorporationTypes eCorporation);
+// Gives the items that use the symbols of another item the same characters (called by CvGameTextMgr::assignFontIds)
+void assignAliasedFontIds();
+
 // The start bias of a civilization or a trait as a list: "Coast +200%, Desert +40% per tile" (added by Trait Workshop)
 template <class T>
 CvWString getStartBiasText(const T& kInfo)

@@ -223,5 +223,55 @@
 			<MovieSound>AS2D_BUILD_TAOIST_MOVIE</MovieSound>
 			<Sound>AS2D_BUILD_TAOIST</Sound>
 		</ReligionInfo>
+		<ReligionInfo>
+			<Type>RELIGION_TEST_EVENTS</Type>
+			<Description>TXT_KEY_RELIGION_TEST_EVENTS</Description>
+			<Adjective>TXT_KEY_RELIGION_TEST_EVENTS_ADJECTIVE</Adjective>
+			<Civilopedia>TXT_KEY_CLAUDE_TEST_PEDIA</Civilopedia>
+			<TechPrereq>TECH_TEST_FOUNDING</TechPrereq>
+			<FreeUnitClass>UNITCLASS_TEST_MISSIONARY</FreeUnitClass>
+			<iFreeUnits>2</iFreeUnits>
+			<iSpreadFactor>100</iSpreadFactor>
+			<GlobalReligionCommerces>
+				<iGlobalReligionCommerce>1</iGlobalReligionCommerce>
+				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
+				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
+			</GlobalReligionCommerces>
+			<HolyCityCommerces>
+				<iHolyCityCommerce>0</iHolyCityCommerce>
+				<iHolyCityCommerce>0</iHolyCityCommerce>
+				<iHolyCityCommerce>4</iHolyCityCommerce>
+			</HolyCityCommerces>
+			<StateReligionCommerces>
+				<iStateReligionCommerce>0</iStateReligionCommerce>
+				<iStateReligionCommerce>0</iStateReligionCommerce>
+				<iStateReligionCommerce>1</iStateReligionCommerce>
+			</StateReligionCommerces>
+			<Button>Art/Interface/Buttons/Religions/Jewish.dds</Button>
+			<TechButton>Art/Interface/Buttons/TechTree/Judaism.dds</TechButton>
+			<GenericTechButton>,Art/Interface/Buttons/TechTree/Judaism.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,4,3</GenericTechButton>
+			<MovieFile>Art/Movies/Religion/Judaism/Jud_Found.nif</MovieFile>
+			<MovieSound>AS2D_BUILD_JEWISH_MOVIE</MovieSound>
+			<Sound>AS2D_BUILD_JEWISH</Sound>
+			<!-- No place of its own in the font (the corporations after the religions would move): the symbols of Judaism -->
+			<FontSymbolOf>RELIGION_JUDAISM</FontSymbolOf>
+			<PyOnFounded>showMessage(pPlayer, 'TXT_KEY_TEST_EVENTS_PYTHON', ('Religion PyOnFounded', pCity.getName()))</PyOnFounded>
+			<PyOnSpread>showMessage(pPlayer, 'TXT_KEY_TEST_EVENTS_PYTHON', ('Religion PyOnSpread', pCity.getName()))</PyOnSpread>
+			<Actions>
+				<Action>
+					<When>OnFounded</When>
+					<Do>
+						<iGold>71</iGold>
+					</Do>
+				</Action>
+				<Action>
+					<When>OnSpread</When>
+					<Do>
+						<iGold>72</iGold>
+					</Do>
+				</Action>
+			</Actions>
+		</ReligionInfo>
+	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</ReligionInfos>
 </Civ4ReligionInfo>

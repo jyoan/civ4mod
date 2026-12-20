@@ -272,3 +272,87 @@ C1 のあとでユーザーが確認してコミットし、C2 に進む。
 - Schema: `tools\actions_schema.xml` と `tools\make_actions_schema.py`（`--check` は check_hooks が呼ぶ）。ユニットのスキーマの section を、この仕組みに置き換えた（中身は同じ）。建造物のスキーマでは `PrereqBuildingClass` が別の意味なので、建造物の Action では使えない。
 - 検証用データ: `BUILDING_TEST_EVENTS`・`BUILDINGCLASS_TEST_EVENTS`・`TECH_TEST_EVENTS`、`CIVIC_TEST_EVENTS` に Action と Python のフック。
 - 残り: C2（宗教・企業・プロジェクト・施設）、D（初心者向けの章と 10 個ほどの見本）。
+
+## 段階 C2 の作業計画（2026-12-20。決定済み）
+
+宗教・企業・プロジェクト・施設の `Actions` と Python のフック。出来事の表（段階 C の設計案の表）は決まっているので、ここは作る順番、C1 で分かったこと、検証用データ、決める点。
+
+### 出来事（表のとおり）
+
+| Info | `When` | 呼ぶ場所（今ある志向のフックの隣） | Python の名前（`Info` 自身は除く） |
+|---|---|---|---|
+| 宗教 | `OnFounded` | `CvPlayer::foundReligion`（聖都が決まったあと。`PyOnReligionFounded` の所） | `pCity`（聖都） |
+| 宗教 | `OnSpread` | `CvCity::setHasReligion`（`bAnnounce` のときだけ。`PyOnReligionSpread` の所） | `pCity` |
+| 企業 | `OnFounded` | `CvGame::makeCorporationFounded`（本社の都市があるとき） | `pCity`（本社） |
+| 企業 | `OnSpread` | `CvCity::setHasCorporation`（`PyOnCorporationSpread` の所） | `pCity` |
+| プロジェクト | `OnBuilt` | `CvCity.cpp` の完成の所（`PyOnProjectBuilt` の所） | `pCity` |
+| 施設 | `OnBuilt` | `CvUnit::doImprovementBuiltEvent`（ユニットの `OnImprovementBuilt` の所。施設ができたときだけ。道だけのときは起きない） | `pPlot`, `pUnit` |
+| 施設 | `OnPillage` | `CvUnit::pillage`（略奪された施設があるとき。道だけのときは起きない） | `pPlot`, `pUnit`, `iPlotOwner` |
+| 施設 | `OnPillaged` | 同じ所（持ち主が別のプレイヤーのとき。主役は持ち主） | `pPlot`, `iPillager` |
+
+- どれも、ゲーム開始前とワールドビルダーでは起こさない（志向のフックと同じ）。`Info` の出来事のあと（Action が先、フックが後）は C1 と同じ。
+- 志向のフックの隣に足すので、同じ出来事を志向の `Actions` と `Info` の `Actions` の両方に書くと、志向のほうが先に動く。
+
+### C1 で分かったことの反映
+
+- **種類を足す手順は済んでいる**（`CvInfoEvents.h` の先頭）: `ActionOwnerTypes` の末尾に 4 つ（`ACTION_OWNER_RELIGION`・`CORPORATION`・`PROJECT`・`IMPROVEMENT`）、`g_aInfoEventKinds` に 4 行、列挙とタグの表、`CvActions.cpp` の表、`INFO_HOOK_ARGUMENTS`、`CvHookErrors.py` の `allHookExpressions`。`isInfoEventOwner` は「`ACTION_OWNER_BUILDING` 以降」なので、そのまま使える。
+- **Schema の共通の部分は 5 つの Schema にもう入っている**（GameInfo と Terrain も段階 C1 で書き込んだ）。足すのは、`ReligionInfo`・`CorporationInfo`・`ProjectInfo`（GameInfo）と `ImprovementInfo`（Terrain）への `PyOn〜` の宣言と `Actions` の要素だけ。
+- 宗教・企業の `Info` には、ブロックの関数（`readTraitWorkshop` など）がまだない。`CvInfoBlocks.cpp` に作り、BtS の `read` から 1 行で呼ぶ。プロジェクトは `readTraitWorkshop` がある。施設はキャッシュ（`read` / `write` の `uiFlag` を 1 つ上げる。古いキャッシュには出来事がないので読み飛ばすだけ）。宗教・企業・プロジェクトにはキャッシュがない。
+- Python の定義（`.def`）は、`CyInfoInterface3.cpp` が上限に近い（C1204）ので、宗教・企業・プロジェクトは `CyInfoInterface4.cpp` に書く。施設は `CyInfoInterface2.cpp` のまま足せるか、ビルドで確かめる。
+- 回数は、全部プレイヤーごと（`CvPlayer` の記録。保存の形は変わらない）。都市ごとにするものは無い。
+- **ワールドビルダーでは出来事が起きない**ので、検証は実際に遊んで起こす。検証用の技術を研究できるようにしたのと同じ。
+
+### 作る順番
+
+1. C++: `ActionOwnerTypes`・`CvInfoEvents`（列挙・タグ・種類の表）・`CvActions.cpp` の表と名前・`CvInfos.h` のメンバーと getter（4 クラス）・`CvInfoBlocks.cpp`・`CvInfoTags.cpp`・`CvXMLLoadUtilitySet.cpp` の解決・`CyInfoInterface*` の `.def`・呼ぶ場所 7 か所・ヘルプ（`setReligionHelp`・`setCorporationHelp`・`setProjectHelp`・`setImprovementHelp` から `parseActions`）・`TXT_KEY_ACTION_〜`。
+2. Python: `INFO_HOOK_ARGUMENTS` に 4 種類、`CvHookErrors.py`、`check_hooks.py`（表の照合）。
+3. Schema: `PyOn〜` の宣言と要素、`Actions`。`make_actions_schema.py --check`。
+4. XML と検証用データ（下）。`CIV4ReligionInfo.xml` は Mod にまだ無いので、`<BTS>` から複製する。**未改変の複製を先にコミットする**（編集前の複製をスクラッチパッドに残し、コミットのときに先にそれだけを 1 件にして、続けて編集を 1 件にする）。
+5. ドキュメント: マニュアル（ja / en）の `actions.md` に表と節、`docs/tags/actions.md`・`docs/tags/` の宗教・企業・プロジェクト・施設の項、`docs/test-data*.md`、`docs/trigger-design.md`（「段階 C2 で変えた点」）。
+6. ビルド・3 つの検査・キャッシュを消す・起動。ユーザーの確認のあと、test-log・コミット・push・civ-design へのマージ・配置。
+
+### 検証用データ
+
+建物・技術・社会制度は志向 `TRAIT_TEST_EVENTS`（社会制度 `CIVIC_TEST_EVENTS`）を持つプレイヤーだけが使えた。宗教・企業は創始と伝播が全プレイヤーに起きるので、この `Info` を使うのは検証用の技術を研究したときだけにする（`AI 評価 -10000`）。
+
+| 新しい `Info` | 中身 |
+|---|---|
+| `TECH_TEST_FOUNDING`（検証用技術（創始）） | 研究できる。研究すると検証用の宗教と企業を創始する（`TechPrereq`）。`iGridX` 1・`iGridY` 20 |
+| `RELIGION_TEST_EVENTS`（検証用宗教） | 複製元は既存の宗教。`OnFounded` 資金 +71、`OnSpread` 資金 +72（聖都以外）、Python のフック。創始者に検証用宣教師を 2 人（`FreeUnitClass`） |
+| `CORPORATION_TEST_EVENTS`（検証用企業） | `OnFounded` 資金 +73、`OnSpread` 資金 +74、Python のフック。創始者に検証用経営者を 2 人 |
+| `UNITCLASS_TEST_MISSIONARY`・`UNIT_TEST_MISSIONARY`、`UNITCLASS_TEST_EXECUTIVE`・`UNIT_TEST_EXECUTIVE` | 検証用宗教・企業を広める（`ReligionSpreads` / `CorporationSpreads`）。外観は既存の宣教師・経営者 |
+| `PROJECT_TEST_EVENTS`（検証用プロジェクト（Actions）） | 志向 `TRAIT_TEST_EVENTS` が前提。`OnBuilt` 資金 +75 と、その都市の `CityCondition` の例 |
+| `IMPROVEMENT_TEST_EVENTS`（検証用施設（Actions））と `BUILD_TEST_EVENTS` | 検証用労働者が作れる。`OnBuilt` 資金 +76 と作ったユニットに経験値、`OnPillage` 資金 +77、`OnPillaged` 資金 +78 |
+
+- 数字は C1 と同じく、すべて違う値にする（メッセージの数でどの Action が動いたか分かる）。Python のフックは `[検証] …` と出る。
+- 確かめ方: 検証用文明で `TECH_TEST_FOUNDING` を研究する（宗教と企業の `OnFounded`）→ 宣教師・経営者で都市に広める（`OnSpread`）→ 検証用プロジェクトを作る → 検証用労働者で施設を作る（`OnBuilt`）→ 検証用の戦士で略奪する（`OnPillage`）。`OnPillaged` は AI の国境内の施設を略奪されるか、自分の施設を AI に略奪される必要がある（難しければ省略。持ち主が違うことの確認は、`iPlotOwner` の値のメッセージで）。
+
+### 決める点
+
+1. **検証用の技術を新しく足すか**。提案: 足す（`TECH_TEST_FOUNDING`）。C1 で確認済みの `TECH_TEST_EVENTS` に、宗教と企業の創始を付けない。
+2. **広めるユニットを検証用に足すか**。提案: 足す（宣教師・経営者の 2 種類のユニットとクラス）。足さないと、宗教は自然の伝播を待つだけになり、企業は確かめられない。
+3. 検証用の宗教を足すと、宗教の数が 1 つ増える。ゲームの宗教の一覧（ペディア・都市の画面）に出る。**検証用 Info だけの影響なので許す**（既存の検証用データ（技術・建物）と同じ扱い）。ペディアと都市画面で宗教が 8 つのときの表示に問題があれば、確かめて直す。
+
+### 決定（2026-12-20 ユーザー）
+
+「決める点」の 3 つとも提案どおり（検証用の技術を足す・広めるユニットを足す・検証用の宗教が一覧に出るのを許す）。
+
+### リスク
+
+- 宗教・企業の `Info` は元の XML の項目が多い（宗教は `Button`・`Image` など）。複製して名前と数値だけを変える。アイコンの文字（`GameFont`）は、宗教・企業を足した順に升が決まるので、複製しただけでは別の企業の絵がずれる（実際にずれた。2026-12-20）。複製した検証用には `FontSymbolOf` で複製元の記号を借りる。
+- 宗教が 1 つ増えることによる、Python の画面（ペディア・宗教の画面）の固定長の配列がないか。`CvHookErrors`・`PythonErr.log` で確かめる。
+- 企業の伝播（`CvUnit::spreadCorporation`）が、前提の資源を要るか。複製元の資源の前提を外した検証用企業にする。
+
+## 段階 C2 で変えた点
+
+2026-12-20。宗教・企業・プロジェクト・施設の `Actions` と Python のフック。仕様は `docs/tags/actions.md`（段階 C2 の項）と `docs/manual/ja/actions.md`。
+
+- C1 の `CvInfoEvents` に 4 種類を足しただけ（種類を足す手順は `CvInfoEvents.h` の先頭のとおりで済んだ）。`ActionOwnerTypes` の末尾に 4 つ、列挙とタグの表、`CvActions.cpp` の表と名前、`CvInfos.h` のメンバーと getter、`CvXMLLoadUtilitySet.cpp` の解決、`CyInfoInterface4.cpp` の `.def`、`INFO_HOOK_ARGUMENTS`、`CvHookErrors.py`、`check_hooks.py`。
+- 施設だけは、出来事の引数にユニットとタイルを入れた（`OnBuilt`: `pUnit`, `pPlot`、`OnPillage`: ＋ `iPlotOwner`、`OnPillaged`: `pPlot`, `iPillager`）。`UnitCondition` とユニットへの効果が使える。計画の表では `pPlot`, `pUnit` の順だったが、ユニットの出来事に合わせてユニットを先にした。
+- Action が `bKillUnit` でユニットを消せるので、施設の出来事を呼ぶ関数は「ユニットがまだあるか」を返し、あとのユニットの出来事と `kill(true)`（`CvUnit::build` の `Kill` の作業）はそのときだけ行う。段階 B の `doImprovementBuiltEvent` もこの形にした。
+- 宗教の `OnSpread` は、志向の `PyOnReligionSpread` と同じ条件（広まったと知らされるとき）。創始のときの聖都にも起きる。企業の `OnSpread` は、志向のフックにはないゲーム開始前・ワールドビルダーの除外を足した。
+- `CIV4ReligionInfo.xml` を本体から複製した（未改変の複製を先に 1 件コミットし、検証用データを次のコミットにする）。
+- 検証で見つけた直し（2026-12-20）: 検証用の宗教を足したので、フォントのシートの升が 2 つずれて、あとに並ぶ企業の記号が別の絵になった（都市の旗のアイコン）。新しいタグ `FontSymbolOf`（宗教・企業。別の宗教・企業の記号を借りて、升を取らない）で直した。civ-design の東インド会社（28・29 番目の升に絵がある）も、検証用の企業が先に升を取るとずれるので、検証用には必ず付ける。企業の検証用は、前提の資源が空だと広められなかったので `BONUS_TEST` にして、`TRAIT_TEST_EVENTS` の `FreeBonuses` で与える。
+- 検証用データ: `TECH_TEST_FOUNDING`・`RELIGION_TEST_EVENTS`・`CORPORATION_TEST_EVENTS`・検証用宣教師と経営者（ユニットとクラス）・`PROJECT_TEST_EVENTS`・`IMPROVEMENT_TEST_EVENTS`・`BUILD_TEST_EVENTS`。
+- 広めた側の出来事（2026-12-20 ユーザーの指示）: 宗教・企業の `OnSpread` は広まった都市の持ち主に起きるので、広めたユニットの持ち主のために、ユニットの出来事 `OnSpreadReligion`・`OnSpreadCorporation` を足した（`UNIT_EVENT_LIST` の末尾）。
+- 残り: D（初心者向けの章と 10 個ほどの見本）。

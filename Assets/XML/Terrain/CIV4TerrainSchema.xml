@@ -816,6 +816,9 @@
 	<ElementType name="UnitClassType" content="textOnly"/>
 	<ElementType name="UnitCombatType" content="textOnly"/>
 	<!-- Actions: end -->
+	<ElementType name="PyOnBuilt" content="textOnly"/>
+	<ElementType name="PyOnPillage" content="textOnly"/>
+	<ElementType name="PyOnPillaged" content="textOnly"/>
 	<ElementType name="ImprovementInfo" content="eltOnly">
 		<element type="Type"/>
 		<element type="Description"/>
@@ -883,6 +886,10 @@
 		<element type="RouteYieldChanges"/>
 		<element type="WorldSoundscapeAudioScript" minOccurs="0"/>
 		<element type="bGraphicalOnly"/>
+		<element type="PyOnBuilt" minOccurs="0"/>
+		<element type="PyOnPillage" minOccurs="0"/>
+		<element type="PyOnPillaged" minOccurs="0"/>
+		<element type="Actions" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="ImprovementInfos" content="eltOnly">
 		<element type="ImprovementInfo" maxOccurs="*"/>

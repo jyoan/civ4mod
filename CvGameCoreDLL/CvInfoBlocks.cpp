@@ -2149,6 +2149,26 @@ void CvBuildInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bFromAdjacentPlot, "bFromAdjacentPlot");
 }
 
+// --- CvReligionInfo
+
+void CvReligionInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
+{
+	// The symbols of another religion in the font (added by Trait Workshop)
+	pXML->GetChildXmlValByName(m_szFontSymbolOf, "FontSymbolOf");
+	// Python hooks and Actions (added by Trait Workshop)
+	m_kEvents.read(pXML, ACTION_OWNER_RELIGION);
+}
+
+// --- CvCorporationInfo
+
+void CvCorporationInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
+{
+	// The symbols of another corporation in the font (added by Trait Workshop)
+	pXML->GetChildXmlValByName(m_szFontSymbolOf, "FontSymbolOf");
+	// Python hooks and Actions (added by Trait Workshop)
+	m_kEvents.read(pXML, ACTION_OWNER_CORPORATION);
+}
+
 // --- CvImprovementInfo
 
 void CvImprovementInfo::initTraitWorkshop()
@@ -2183,6 +2203,9 @@ void CvImprovementInfo::uninitTraitWorkshop()
 
 void CvImprovementInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 {
+	// Python hooks and Actions (added by Trait Workshop)
+	m_kEvents.read(pXML, ACTION_OWNER_IMPROVEMENT);
+
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(),"AdjacentPeakYieldChanges"))
 	{
 		pXML->SetYields(&m_piAdjacentPeakYieldChange);
@@ -2376,11 +2399,17 @@ void CvImprovementInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassF
 	{
 		stream->Read(&m_bTunnel);
 	}
+
+	// uiFlag < 13: cache written before CvInfoEvents existed (added by Trait Workshop)
+	if (uiFlag > 12)
+	{
+		m_kEvents.read(stream, ACTION_OWNER_IMPROVEMENT);
+	}
 }
 
 void CvImprovementInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag=12;	// 12: bTunnel, 11: AdjacentPlotYieldChanges, 10: bEnemyTerritory, 9: Transform, 8: PrereqOrTraits, 1: AdjacentPeakYieldChanges, 2: ReplacedImprovement, 3: bMakesPassable, iPassageMoveCost, 4: iUniqueChance, bImpassable, 5: adjacent yields, iUniqueRange, iMaxPerCity, iMaxPerPlayer, 6: iRange, iHealRateChange, iRangeDefenseModifier, iPlotVisibilityChange, 7: iCulture, iCultureRange (added by Trait Workshop)
+	uint uiFlag=13;	// 13: CvInfoEvents (the Python hooks and the Actions), 12: bTunnel, 11: AdjacentPlotYieldChanges, 10: bEnemyTerritory, 9: Transform, 8: PrereqOrTraits, 1: AdjacentPeakYieldChanges, 2: ReplacedImprovement, 3: bMakesPassable, iPassageMoveCost, 4: iUniqueChance, bImpassable, 5: adjacent yields, iUniqueRange, iMaxPerCity, iMaxPerPlayer, 6: iRange, iHealRateChange, iRangeDefenseModifier, iPlotVisibilityChange, 7: iCulture, iCultureRange (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(NUM_YIELD_TYPES, m_piAdjacentPeakYieldChange);
@@ -2410,6 +2439,7 @@ void CvImprovementInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	stream->Write(m_bEnemyTerritory);
 	writeIntTable(stream, m_aaiAdjacentPlotYieldChange, NUM_YIELD_TYPES);
 	stream->Write(m_bTunnel);
+	m_kEvents.write(stream);
 }
 
 // --- CvBonusInfo
@@ -2649,6 +2679,9 @@ void CvProjectInfo::initTraitWorkshop()
 void CvProjectInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 {
 	CvString szTextVal;
+
+	// Python hooks and Actions (added by Trait Workshop)
+	m_kEvents.read(pXML, ACTION_OWNER_PROJECT);
 
 	// PrereqOrTechs and PrereqOrTraits (added by Trait Workshop): the techs and the traits are loaded before the projects
 	readTypeList(pXML, "PrereqOrTechs", m_aiPrereqOrTechs);

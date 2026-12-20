@@ -95,8 +95,11 @@ public:
 	void getEventPromotions(UnitEventTypes eEvent, std::vector<PromotionTypes>& aePromotions) const;
 	void doCombatEvents(CvUnit* pDefender, const std::vector<PromotionTypes>& aeAttackerPromotions, const std::vector<PromotionTypes>& aeDefenderPromotions);
 	void doPromotedEvent(PromotionTypes ePromotion);
-	void doImprovementBuiltEvent(BuildTypes eBuild, CvPlot* pPlot);
+	bool doImprovementBuiltEvent(BuildTypes eBuild, CvPlot* pPlot);		// false if an Action removed the unit
+	bool doImprovementPillageEvents(ImprovementTypes eImprovement, CvPlot* pPlot);	// OnPillage / OnPillaged of the improvement. False if an Action removed the unit
 	void doCityCapturedEvent(PlayerTypes eOldOwner);
+	bool doSpreadReligionEvent(CvCity* pCity, ReligionTypes eReligion);			// false if an Action removed the unit
+	bool doSpreadCorporationEvent(CvCity* pCity, CorporationTypes eCorporation);	// false if an Action removed the unit
 	CvActionRecordList& getActionRecords();		// the counts of the Actions
 	void updateAirCombat(bool bQuick = false);
 	void updateAirStrike(CvPlot* pPlot, bool bQuick, bool bFinish);

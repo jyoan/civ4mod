@@ -1107,6 +1107,44 @@
 				<TraitType>TRAIT_TEST_FIELD_FORT</TraitType>
 			</PrereqOrTraits>
 		</BuildInfo>
+		<BuildInfo>
+			<Type>BUILD_TEST_EVENTS</Type>
+			<Description>TXT_KEY_BUILD_TEST_EVENTS</Description>
+			<Help/>
+			<PrereqTech>NONE</PrereqTech>
+			<iTime>100</iTime>
+			<iCost>0</iCost>
+			<bKill>0</bKill>
+			<ImprovementType>IMPROVEMENT_TEST_EVENTS</ImprovementType>
+			<RouteType>NONE</RouteType>
+			<EntityEvent>ENTITY_EVENT_MINE</EntityEvent>
+			<FeatureStructs>
+				<FeatureStruct>
+					<FeatureType>FEATURE_JUNGLE</FeatureType>
+					<PrereqTech>TECH_IRON_WORKING</PrereqTech>
+					<iTime>400</iTime>
+					<iProduction>0</iProduction>
+					<bRemove>1</bRemove>
+				</FeatureStruct>
+				<FeatureStruct>
+					<FeatureType>FEATURE_FOREST</FeatureType>
+					<PrereqTech>TECH_BRONZE_WORKING</PrereqTech>
+					<iTime>300</iTime>
+					<iProduction>30</iProduction>
+					<bRemove>1</bRemove>
+				</FeatureStruct>
+			</FeatureStructs>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<Button>,Art/Interface/Buttons/Builds/BuildFarm.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,3,7</Button>
+			<PrereqOrTraits>
+				<TraitType>TRAIT_TEST_EVENTS</TraitType>
+			</PrereqOrTraits>
+			<ReplacedBuild>BUILD_WORKSHOP</ReplacedBuild>
+		</BuildInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</BuildInfos>
 </Civ4BuildInfos>

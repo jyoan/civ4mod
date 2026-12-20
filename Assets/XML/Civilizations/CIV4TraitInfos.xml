@@ -2437,6 +2437,13 @@
 			<Type>TRAIT_TEST_EVENTS</Type>
 			<Description>TXT_KEY_TRAIT_TEST_EVENTS</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TEST_EVENTS_SHORT</ShortDescription>
+			<!-- The resource the test corporation needs in a city (CORPORATION_TEST_EVENTS) -->
+			<FreeBonuses>
+				<FreeBonus>
+					<BonusType>BONUS_TEST</BonusType>
+					<iNumBonuses>1</iNumBonuses>
+				</FreeBonus>
+			</FreeBonuses>
 			<!-- A different number in each Action, so the message says which one it was -->
 			<Actions>
 				<Action>

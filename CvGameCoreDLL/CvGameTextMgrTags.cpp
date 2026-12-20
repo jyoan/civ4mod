@@ -27,6 +27,86 @@
 #include "CvDLLPythonIFaceBase.h"
 #include "CvGameTextMgrUtils.h"
 
+// FontSymbolOf: an item that takes the symbols of another item takes no place in the font, so the symbols after it stay where the
+// font has them (the font is one sheet: a religion more moves the symbols of all the corporations). The other item has to be
+// a different one with symbols of its own, or the item keeps its own place. Both functions of CvGameTextMgr have to skip such an
+// item: assignFontIds gives out the characters, getFontSymbols lists them in the order of the cells of the sheet. A borrowed
+// character in that list gives the symbol of the other item the picture of a later cell.
+ReligionTypes getFontSymbolReligion(ReligionTypes eReligion)
+{
+	const TCHAR* szType = GC.getReligionInfo(eReligion).getFontSymbolOf();
+	ReligionTypes eOther;
+
+	if (szType == NULL || szType[0] == '\0')
+	{
+		return NO_RELIGION;
+	}
+
+	eOther = (ReligionTypes)GC.getInfoTypeForString(szType, true);
+	if (eOther == NO_RELIGION || eOther == eReligion)
+	{
+		return NO_RELIGION;
+	}
+
+	if (GC.getReligionInfo(eOther).getFontSymbolOf()[0] != '\0')
+	{
+		return NO_RELIGION;
+	}
+
+	return eOther;
+}
+
+CorporationTypes getFontSymbolCorporation(CorporationTypes eCorporation)
+{
+	const TCHAR* szType = GC.getCorporationInfo(eCorporation).getFontSymbolOf();
+	CorporationTypes eOther;
+
+	if (szType == NULL || szType[0] == '\0')
+	{
+		return NO_CORPORATION;
+	}
+
+	eOther = (CorporationTypes)GC.getInfoTypeForString(szType, true);
+	if (eOther == NO_CORPORATION || eOther == eCorporation)
+	{
+		return NO_CORPORATION;
+	}
+
+	if (GC.getCorporationInfo(eOther).getFontSymbolOf()[0] != '\0')
+	{
+		return NO_CORPORATION;
+	}
+
+	return eOther;
+}
+
+void assignAliasedFontIds()
+{
+	int iI;
+
+	for (iI = 0; iI < GC.getNumReligionInfos(); iI++)
+	{
+		ReligionTypes eOther = getFontSymbolReligion((ReligionTypes)iI);
+
+		if (eOther != NO_RELIGION)
+		{
+			GC.getReligionInfo((ReligionTypes)iI).setChar(GC.getReligionInfo(eOther).getChar());
+			GC.getReligionInfo((ReligionTypes)iI).setHolyCityChar(GC.getReligionInfo(eOther).getHolyCityChar());
+		}
+	}
+
+	for (iI = 0; iI < GC.getNumCorporationInfos(); iI++)
+	{
+		CorporationTypes eOther = getFontSymbolCorporation((CorporationTypes)iI);
+
+		if (eOther != NO_CORPORATION)
+		{
+			GC.getCorporationInfo((CorporationTypes)iI).setChar(GC.getCorporationInfo(eOther).getChar());
+			GC.getCorporationInfo((CorporationTypes)iI).setHeadquarterChar(GC.getCorporationInfo(eOther).getHeadquarterChar());
+		}
+	}
+}
+
 // What the build makes: the improvement, the route, or the build itself
 const wchar* getBuildResultDescription(const CvBuildInfo& kBuild)
 {

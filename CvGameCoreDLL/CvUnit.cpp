@@ -5027,8 +5027,11 @@ bool CvUnit::pillage()
 			GET_PLAYER(pPlot->getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_PILLAGED, CvTraitHookArgs().addPlot(pPlot).addInt(eTempImprovement).addInt(eTempRoute).addInt(getOwnerINLINE()));
 		}
 
-		// OnPillage of the unit and its promotions (added by Trait Workshop)
-		doUnitEvent(UNIT_EVENT_PILLAGE, CvTraitHookArgs().addUnit(this).addPlot(pPlot).addInt(eTempImprovement).addInt(eTempRoute).addInt(pPlot->getOwnerINLINE()));
+		// OnPillage and OnPillaged of the improvement, then OnPillage of the unit and its promotions (added by Trait Workshop)
+		if (doImprovementPillageEvents(eTempImprovement, pPlot))
+		{
+			doUnitEvent(UNIT_EVENT_PILLAGE, CvTraitHookArgs().addUnit(this).addPlot(pPlot).addInt(eTempImprovement).addInt(eTempRoute).addInt(pPlot->getOwnerINLINE()));
+		}
 	}
 
 	return true;
@@ -5827,7 +5830,10 @@ bool CvUnit::spread(ReligionTypes eReligion)
 		NotifyEntity(MISSION_SPREAD);
 	}
 
-	kill(true);
+	if (doSpreadReligionEvent(pCity, eReligion))	// OnSpreadReligion (added by Trait Workshop)
+	{
+		kill(true);
+	}
 
 	return true;
 }
@@ -5987,7 +5993,10 @@ bool CvUnit::spreadCorporation(CorporationTypes eCorporation)
 		NotifyEntity(MISSION_SPREAD_CORPORATION);
 	}
 
-	kill(true);
+	if (doSpreadCorporationEvent(pCity, eCorporation))	// OnSpreadCorporation (added by Trait Workshop)
+	{
+		kill(true);
+	}
 
 	return true;
 }
@@ -6903,9 +6912,8 @@ bool CvUnit::build(BuildTypes eBuild, CvPlot* pPlot)
 
 	if (bFinished)
 	{
-		doImprovementBuiltEvent(eBuild, pPlot);	// OnImprovementBuilt (added by Trait Workshop)
-
-		if (GC.getBuildInfo(eBuild).isKill())
+		// OnImprovementBuilt and OnBuilt of the improvement (added by Trait Workshop)
+		if (doImprovementBuiltEvent(eBuild, pPlot) && GC.getBuildInfo(eBuild).isKill())
 		{
 			kill(true);
 		}

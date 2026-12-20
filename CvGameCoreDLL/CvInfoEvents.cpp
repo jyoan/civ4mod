@@ -1,6 +1,7 @@
 // CvInfoEvents.cpp (added by Trait Workshop)
 //
-// The events of the buildings, techs and civics (see CvInfoEvents.h): the hooks and the Actions of an info.
+// The events of the buildings, techs, civics, religions, corporations, projects and improvements (see CvInfoEvents.h): the hooks and
+// the Actions of an info.
 
 #include "CvGameCoreDLL.h"
 #include "CvInfoEvents.h"
@@ -34,6 +35,30 @@ static const char* const g_aszCivicEventTags[NUM_CIVIC_EVENT_TYPES] =
 	"PyOnBeginTurn",
 };
 
+static const char* const g_aszReligionEventTags[NUM_RELIGION_EVENT_TYPES] =
+{
+	"PyOnFounded",
+	"PyOnSpread",
+};
+
+static const char* const g_aszCorporationEventTags[NUM_CORPORATION_EVENT_TYPES] =
+{
+	"PyOnFounded",
+	"PyOnSpread",
+};
+
+static const char* const g_aszProjectEventTags[NUM_PROJECT_EVENT_TYPES] =
+{
+	"PyOnBuilt",
+};
+
+static const char* const g_aszImprovementEventTags[NUM_IMPROVEMENT_EVENT_TYPES] =
+{
+	"PyOnBuilt",
+	"PyOnPillage",
+	"PyOnPillaged",
+};
+
 struct InfoEventKind
 {
 	const char* szKind;
@@ -47,6 +72,10 @@ static const InfoEventKind g_aInfoEventKinds[] =
 	{ "Building", g_aszBuildingEventTags, NUM_BUILDING_EVENT_TYPES },
 	{ "Tech", g_aszTechEventTags, NUM_TECH_EVENT_TYPES },
 	{ "Civic", g_aszCivicEventTags, NUM_CIVIC_EVENT_TYPES },
+	{ "Religion", g_aszReligionEventTags, NUM_RELIGION_EVENT_TYPES },
+	{ "Corporation", g_aszCorporationEventTags, NUM_CORPORATION_EVENT_TYPES },
+	{ "Project", g_aszProjectEventTags, NUM_PROJECT_EVENT_TYPES },
+	{ "Improvement", g_aszImprovementEventTags, NUM_IMPROVEMENT_EVENT_TYPES },
 };
 
 bool isInfoEventOwner(ActionOwnerTypes eOwner)
@@ -318,4 +347,81 @@ void CvPlayer::doCivicBeginTurnEvents()
 			}
 		}
 	}
+}
+
+// OnFounded or OnSpread of a religion, in the city of the player (the holy city, the city it spreads to). The hook gets the city
+void CvPlayer::doReligionEvent(ReligionTypes eReligion, ReligionEventTypes eEvent, CvCity* pCity)
+{
+	if (!isObserver() && GC.getReligionInfo(eReligion).getEvents().has(eEvent))
+	{
+		GC.getReligionInfo(eReligion).getEvents().doEvent(*this, eReligion, eEvent, CvTraitHookArgs().addCity(pCity));
+	}
+}
+
+// OnFounded or OnSpread of a corporation (the headquarters, the city it spreads to). The hook gets the city
+void CvPlayer::doCorporationEvent(CorporationTypes eCorporation, CorporationEventTypes eEvent, CvCity* pCity)
+{
+	if (!isObserver() && GC.getCorporationInfo(eCorporation).getEvents().has(eEvent))
+	{
+		GC.getCorporationInfo(eCorporation).getEvents().doEvent(*this, eCorporation, eEvent, CvTraitHookArgs().addCity(pCity));
+	}
+}
+
+// OnBuilt of a project, in the city that completes it. The hook gets the city
+void CvPlayer::doProjectEvent(ProjectTypes eProject, CvCity* pCity)
+{
+	if (!isObserver() && GC.getProjectInfo(eProject).getEvents().has(PROJECT_EVENT_BUILT))
+	{
+		GC.getProjectInfo(eProject).getEvents().doEvent(*this, eProject, PROJECT_EVENT_BUILT, CvTraitHookArgs().addCity(pCity));
+	}
+}
+
+// The events of an improvement. OnBuilt: pUnit built it on pPlot (the hook gets pUnit and pPlot). OnPillage: pUnit pillaged it on a plot
+// of eOther (NO_PLAYER for none): pUnit, pPlot and eOther. OnPillaged: the unit of eOther pillaged it on a plot of this player: pPlot
+// and eOther
+void CvPlayer::doImprovementEvent(ImprovementTypes eImprovement, ImprovementEventTypes eEvent, CvUnit* pUnit, CvPlot* pPlot, PlayerTypes eOther)
+{
+	CvTraitHookArgs kArgs;
+
+	if (isObserver() || !GC.getImprovementInfo(eImprovement).getEvents().has(eEvent))
+	{
+		return;
+	}
+
+	if (eEvent == IMPROVEMENT_EVENT_BUILT)
+	{
+		kArgs.addUnit(pUnit).addPlot(pPlot);
+	}
+	else if (eEvent == IMPROVEMENT_EVENT_PILLAGE)
+	{
+		kArgs.addUnit(pUnit).addPlot(pPlot).addInt(eOther);
+	}
+	else
+	{
+		kArgs.addPlot(pPlot).addInt(eOther);
+	}
+
+	GC.getImprovementInfo(eImprovement).getEvents().doEvent(*this, eImprovement, eEvent, kArgs);
+}
+
+// OnPillage and OnPillaged of the improvement that the unit pillaged on pPlot, before the events of the unit. False if an Action
+// removed the unit: nothing more may use it
+bool CvUnit::doImprovementPillageEvents(ImprovementTypes eImprovement, CvPlot* pPlot)
+{
+	IDInfo kUnit = getIDInfo();
+	PlayerTypes ePillager = getOwnerINLINE();
+	PlayerTypes ePlotOwner = pPlot->getOwnerINLINE();
+
+	if (eImprovement == NO_IMPROVEMENT)
+	{
+		return true;
+	}
+
+	GET_PLAYER(ePillager).doImprovementEvent(eImprovement, IMPROVEMENT_EVENT_PILLAGE, this, pPlot, ePlotOwner);
+	if (ePlotOwner != NO_PLAYER && ePlotOwner != ePillager)
+	{
+		GET_PLAYER(ePlotOwner).doImprovementEvent(eImprovement, IMPROVEMENT_EVENT_PILLAGED, NULL, pPlot, ePillager);
+	}
+
+	return (::getUnit(kUnit) == this);
 }

@@ -41,6 +41,10 @@ INFO_FILES = {
 	'Promotion': r'Units\CIV4PromotionInfos.xml',
 	'Tech': r'Technologies\CIV4TechInfos.xml',
 	'Civic': r'GameInfo\CIV4CivicInfos.xml',
+	'Religion': r'GameInfo\CIV4ReligionInfo.xml',
+	'Corporation': r'GameInfo\CIV4CorporationInfo.xml',
+	'Project': r'GameInfo\CIV4ProjectInfo.xml',
+	'Improvement': r'Terrain\CIV4ImprovementInfos.xml',
 	'Unit': r'Units\CIV4UnitInfos.xml',
 	'Spell': r'Units\CIV4SpellInfos.xml',
 }
@@ -207,7 +211,8 @@ class Actions:
 		if not os.path.exists(path):
 			return
 		text = read(path)
-		for info, table in (('Trait', 'g_aActionEvents'), ('Unit', 'g_aUnitActionEvents'), ('Building', 'g_aBuildingActionEvents'), ('Tech', 'g_aTechActionEvents'), ('Civic', 'g_aCivicActionEvents')):
+		for info, table in (('Trait', 'g_aActionEvents'), ('Unit', 'g_aUnitActionEvents'), ('Building', 'g_aBuildingActionEvents'), ('Tech', 'g_aTechActionEvents'), ('Civic', 'g_aCivicActionEvents'),
+				('Religion', 'g_aReligionActionEvents'), ('Corporation', 'g_aCorporationActionEvents'), ('Project', 'g_aProjectActionEvents'), ('Improvement', 'g_aImprovementActionEvents')):
 			rows = re.search(r'ActionEventInfo %s\[\] =\s*\{(.*?)^\};' % table, text, re.M | re.S).group(1)
 			self.events[info] = dict((m.group(1), m.group(2).split(', '))
 				for m in re.finditer(r'^\t\{ "(On\w+)", "\w+", \w+, "\w*", \{ ([^}]*) \} \},', rows, re.M))
@@ -232,7 +237,8 @@ class Actions:
 		"""An event that does not match its Python hook (a mistake in CvActions.cpp, CvTraitInterface.py or CvHookInterface.py), and
 		different elements of Actions in the two Schemas"""
 		found = []
-		for info, own, file in (('Trait', 2, 'CvTraitInterface.py'), ('Unit', 1, 'CvHookInterface.py'), ('Building', 2, 'CvHookInterface.py'), ('Tech', 2, 'CvHookInterface.py'), ('Civic', 2, 'CvHookInterface.py')):
+		for info, own, file in (('Trait', 2, 'CvTraitInterface.py'), ('Unit', 1, 'CvHookInterface.py'), ('Building', 2, 'CvHookInterface.py'), ('Tech', 2, 'CvHookInterface.py'), ('Civic', 2, 'CvHookInterface.py'),
+				('Religion', 2, 'CvHookInterface.py'), ('Corporation', 2, 'CvHookInterface.py'), ('Project', 2, 'CvHookInterface.py'), ('Improvement', 2, 'CvHookInterface.py')):
 			tags = dict((tag[2:], arguments) for (i, tag), (_, arguments) in hooks.items() if i == info and tag.startswith('PyOn'))
 			for when in sorted(set(tags) | set(self.table(info))):
 				if when not in tags or when not in self.table(info):
@@ -347,7 +353,8 @@ def main():
 	for tag, arguments in literal(read(os.path.join(python_folder, 'EntryPoints', 'CvHookInterface.py')), 'UNIT_HOOK_ARGUMENTS').items():
 		hooks['Unit', tag] = ('CvHookInterface', ('pPlayer', 'pUnit') + arguments)
 		hooks['Promotion', tag] = ('CvHookInterface', ('pPlayer', 'pUnit', 'ePromotion') + arguments)
-	own_names = {'Building': 'eBuilding', 'Tech': 'eTech', 'Civic': 'eCivic'}
+	own_names = {'Building': 'eBuilding', 'Tech': 'eTech', 'Civic': 'eCivic', 'Religion': 'eReligion', 'Corporation': 'eCorporation', 'Project': 'eProject',
+		'Improvement': 'eImprovement'}
 	for info, table in literal(read(os.path.join(python_folder, 'EntryPoints', 'CvHookInterface.py')), 'INFO_HOOK_ARGUMENTS').items():
 		for tag, arguments in table.items():
 			hooks[info, tag] = ('CvHookInterface', ('pPlayer', own_names[info]) + arguments)

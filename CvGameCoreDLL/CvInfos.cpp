@@ -15874,6 +15874,8 @@ bool CvReligionInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(szTextVal, "Adjective");
 	setAdjectiveKey(szTextVal);
 
+	readTraitWorkshop(pXML);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
+
 	return true;
 }
 
@@ -16154,6 +16156,8 @@ bool CvCorporationInfo::read(CvXMLLoadUtility* pXML)
 
 	// PrereqOrTraits (added by Trait Workshop): the traits are loaded before the corporations
 	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
+
+	readTraitWorkshop(pXML);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 
 	return true;
 }

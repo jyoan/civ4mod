@@ -256,16 +256,25 @@ void CvUnit::doPromotedEvent(PromotionTypes ePromotion)
 	}
 }
 
-// OnImprovementBuilt: the unit finished an improvement or a route (not when it only removed a feature)
-void CvUnit::doImprovementBuiltEvent(BuildTypes eBuild, CvPlot* pPlot)
+// OnImprovementBuilt: the unit finished an improvement or a route (not when it only removed a feature). Then OnBuilt of the improvement.
+// False if an Action removed the unit
+bool CvUnit::doImprovementBuiltEvent(BuildTypes eBuild, CvPlot* pPlot)
 {
 	ImprovementTypes eImprovement = (ImprovementTypes)GC.getBuildInfo(eBuild).getImprovement();
 	RouteTypes eRoute = (RouteTypes)GC.getBuildInfo(eBuild).getRoute();
+	IDInfo kUnit = getIDInfo();
+	PlayerTypes eOwner = getOwnerINLINE();
 
 	if (eImprovement != NO_IMPROVEMENT || eRoute != NO_ROUTE)
 	{
 		doUnitEvent(UNIT_EVENT_IMPROVEMENT_BUILT, CvTraitHookArgs().addUnit(this).addPlot(pPlot).addInt(eImprovement).addInt(eRoute));
+		if (eImprovement != NO_IMPROVEMENT && ::getUnit(kUnit) == this)
+		{
+			GET_PLAYER(eOwner).doImprovementEvent(eImprovement, IMPROVEMENT_EVENT_BUILT, this, pPlot, NO_PLAYER);
+		}
 	}
+
+	return (::getUnit(kUnit) == this);
 }
 
 // OnCityCaptured: the unit moved into the city of eOldOwner and took it (NO_PLAYER: it took none). Not when the city is gone (razed
@@ -278,6 +287,32 @@ void CvUnit::doCityCapturedEvent(PlayerTypes eOldOwner)
 	{
 		doUnitEvent(UNIT_EVENT_CITY_CAPTURED, CvTraitHookArgs().addUnit(this).addCity(pCity).addInt(eOldOwner));
 	}
+}
+
+// OnSpreadReligion / OnSpreadCorporation: the unit spread the religion (the corporation) to the city it is in, so the city has it now.
+// Nothing if the attempt failed. They run before the unit is used up. False if an Action removed the unit
+bool CvUnit::doSpreadReligionEvent(CvCity* pCity, ReligionTypes eReligion)
+{
+	IDInfo kUnit = getIDInfo();
+
+	if (pCity != NULL && pCity->isHasReligion(eReligion))
+	{
+		doUnitEvent(UNIT_EVENT_SPREAD_RELIGION, CvTraitHookArgs().addUnit(this).addCity(pCity).addInt(eReligion));
+	}
+
+	return (::getUnit(kUnit) == this);
+}
+
+bool CvUnit::doSpreadCorporationEvent(CvCity* pCity, CorporationTypes eCorporation)
+{
+	IDInfo kUnit = getIDInfo();
+
+	if (pCity != NULL && pCity->isHasCorporation(eCorporation))
+	{
+		doUnitEvent(UNIT_EVENT_SPREAD_CORPORATION, CvTraitHookArgs().addUnit(this).addCity(pCity).addInt(eCorporation));
+	}
+
+	return (::getUnit(kUnit) == this);
 }
 
 // The unit stops for sure when it enters pPlot: an Action of OnMove with bFinishMoves of its type or one of its promotions whose

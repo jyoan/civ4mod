@@ -724,6 +724,56 @@
 			<CreateSound/>
 			<MovieDefineTag>NONE</MovieDefineTag>
 		</ProjectInfo>
+		<ProjectInfo>
+			<Type>PROJECT_TEST_EVENTS</Type>
+			<Description>TXT_KEY_PROJECT_TEST_EVENTS</Description>
+			<Civilopedia>TXT_KEY_CLAUDE_TEST_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_CLAUDE_TEST_PEDIA</Strategy>
+			<VictoryPrereq>NONE</VictoryPrereq>
+			<TechPrereq>NONE</TechPrereq>
+			<PrereqOrTraits>
+				<TraitType>TRAIT_TEST_EVENTS</TraitType>
+			</PrereqOrTraits>
+			<AnyonePrereqProject>NONE</AnyonePrereqProject>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iCost>20</iCost>
+			<iNukeInterception>0</iNukeInterception>
+			<iTechShare>0</iTechShare>
+			<EveryoneSpecialUnit>NONE</EveryoneSpecialUnit>
+			<EveryoneSpecialBuilding>NONE</EveryoneSpecialBuilding>
+			<bSpaceship>0</bSpaceship>
+			<bAllowsNukes>0</bAllowsNukes>
+			<Button>,Art/Interface/Buttons/Buildings/Internet.dds,Art/Interface/Buttons/Buildings_Atlas.dds,1,4</Button>
+			<PrereqProjects/>
+			<VictoryThresholds/>
+			<VictoryMinThresholds/>
+			<iVictoryDelayPercent>0</iVictoryDelayPercent>
+			<iSuccessRate>0</iSuccessRate>
+			<BonusProductionModifiers/>
+			<CreateSound/>
+			<MovieDefineTag>NONE</MovieDefineTag>
+			<PyOnBuilt>showMessage(pPlayer, 'TXT_KEY_TEST_EVENTS_PYTHON', ('Project PyOnBuilt', pCity.getName()))</PyOnBuilt>
+			<Actions>
+				<Action>
+					<When>OnBuilt</When>
+					<Do>
+						<iGold>75</iGold>
+					</Do>
+				</Action>
+				<Action>
+					<When>OnBuilt</When>
+					<If>
+						<CityCondition>
+							<bCoastal>1</bCoastal>
+						</CityCondition>
+					</If>
+					<Do>
+						<iGold>79</iGold>
+					</Do>
+				</Action>
+			</Actions>
+		</ProjectInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</ProjectInfos>
 </Civ4ProjectInfo>

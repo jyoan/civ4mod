@@ -3478,3 +3478,157 @@ bool CvEspionageMissionInfo::isSwitchNoReligion() const
 {
 	return m_bSwitchNoReligion;
 }
+
+// The Python hooks and the Actions (added by Trait Workshop): CvInfoEvents.h has the events, CvCity::setHasReligion and CvPlayer::foundReligion run them
+const TCHAR* CvReligionInfo::getFontSymbolOf() const
+{
+	return m_szFontSymbolOf;
+}
+
+const CvInfoEvents& CvReligionInfo::getEvents() const
+{
+	return m_kEvents;
+}
+
+void CvReligionInfo::resolveActions(int iInfo)
+{
+	m_kEvents.resolveTypes(ACTION_OWNER_RELIGION, iInfo, getType());
+}
+
+const TCHAR* CvReligionInfo::getPythonHookByTag(const char* szTag) const
+{
+	return m_kEvents.getPythonByTag(szTag);
+}
+
+int CvReligionInfo::getNumActions() const
+{
+	return m_kEvents.getActions().getNumActions();
+}
+
+const TCHAR* CvReligionInfo::getActionWhen(int i) const
+{
+	return m_kEvents.getActions().getWhen(i);
+}
+
+const TCHAR* CvReligionInfo::getActionPython(int i) const
+{
+	return m_kEvents.getActions().getPython(i);
+}
+
+const TCHAR* CvReligionInfo::getActionPyCondition(int i) const
+{
+	return m_kEvents.getActions().getPyCondition(i);
+}
+
+// The Python hooks and the Actions (added by Trait Workshop): CvInfoEvents.h has the events, CvGame::makeCorporationFounded and CvCity::setHasCorporation run them
+const TCHAR* CvCorporationInfo::getFontSymbolOf() const
+{
+	return m_szFontSymbolOf;
+}
+
+const CvInfoEvents& CvCorporationInfo::getEvents() const
+{
+	return m_kEvents;
+}
+
+void CvCorporationInfo::resolveActions(int iInfo)
+{
+	m_kEvents.resolveTypes(ACTION_OWNER_CORPORATION, iInfo, getType());
+}
+
+const TCHAR* CvCorporationInfo::getPythonHookByTag(const char* szTag) const
+{
+	return m_kEvents.getPythonByTag(szTag);
+}
+
+int CvCorporationInfo::getNumActions() const
+{
+	return m_kEvents.getActions().getNumActions();
+}
+
+const TCHAR* CvCorporationInfo::getActionWhen(int i) const
+{
+	return m_kEvents.getActions().getWhen(i);
+}
+
+const TCHAR* CvCorporationInfo::getActionPython(int i) const
+{
+	return m_kEvents.getActions().getPython(i);
+}
+
+const TCHAR* CvCorporationInfo::getActionPyCondition(int i) const
+{
+	return m_kEvents.getActions().getPyCondition(i);
+}
+
+// The Python hooks and the Actions (added by Trait Workshop): CvInfoEvents.h has the events, CvCity::popOrder runs them
+const CvInfoEvents& CvProjectInfo::getEvents() const
+{
+	return m_kEvents;
+}
+
+void CvProjectInfo::resolveActions(int iInfo)
+{
+	m_kEvents.resolveTypes(ACTION_OWNER_PROJECT, iInfo, getType());
+}
+
+const TCHAR* CvProjectInfo::getPythonHookByTag(const char* szTag) const
+{
+	return m_kEvents.getPythonByTag(szTag);
+}
+
+int CvProjectInfo::getNumActions() const
+{
+	return m_kEvents.getActions().getNumActions();
+}
+
+const TCHAR* CvProjectInfo::getActionWhen(int i) const
+{
+	return m_kEvents.getActions().getWhen(i);
+}
+
+const TCHAR* CvProjectInfo::getActionPython(int i) const
+{
+	return m_kEvents.getActions().getPython(i);
+}
+
+const TCHAR* CvProjectInfo::getActionPyCondition(int i) const
+{
+	return m_kEvents.getActions().getPyCondition(i);
+}
+
+// The Python hooks and the Actions (added by Trait Workshop): CvInfoEvents.h has the events, CvUnit::doImprovementBuiltEvent and CvUnit::pillage run them
+const CvInfoEvents& CvImprovementInfo::getEvents() const
+{
+	return m_kEvents;
+}
+
+void CvImprovementInfo::resolveActions(int iInfo)
+{
+	m_kEvents.resolveTypes(ACTION_OWNER_IMPROVEMENT, iInfo, getType());
+}
+
+const TCHAR* CvImprovementInfo::getPythonHookByTag(const char* szTag) const
+{
+	return m_kEvents.getPythonByTag(szTag);
+}
+
+int CvImprovementInfo::getNumActions() const
+{
+	return m_kEvents.getActions().getNumActions();
+}
+
+const TCHAR* CvImprovementInfo::getActionWhen(int i) const
+{
+	return m_kEvents.getActions().getWhen(i);
+}
+
+const TCHAR* CvImprovementInfo::getActionPython(int i) const
+{
+	return m_kEvents.getActions().getPython(i);
+}
+
+const TCHAR* CvImprovementInfo::getActionPyCondition(int i) const
+{
+	return m_kEvents.getActions().getPyCondition(i);
+}

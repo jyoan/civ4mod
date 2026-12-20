@@ -262,5 +262,44 @@ void CyInfoPythonInterfaceProject2(python::class_<CvProjectInfo, python::bases<C
 		.def("getNumPrereqOrTraits", &CvProjectInfo::getNumPrereqOrTraits, "int ()")
 		.def("getPrereqOrTraits", &CvProjectInfo::getPrereqOrTraits, "int (int i)")
 		.def("getRelocateDirection", &CvProjectInfo::getRelocateDirection, "int () - DirectionTypes the project moves the city, -1 if none (added by Trait Workshop)")
+		.def("getPythonHookByTag", &CvProjectInfo::getPythonHookByTag, "string (string szTag) - the expression of PyOnBuilt etc. (added by Trait Workshop)")
+		.def("getNumActions", &CvProjectInfo::getNumActions, "int () - Actions (added by Trait Workshop)")
+		.def("getActionWhen", &CvProjectInfo::getActionWhen, "string (int i)")
+		.def("getActionPython", &CvProjectInfo::getActionPython, "string (int i)")
+		.def("getActionPyCondition", &CvProjectInfo::getActionPyCondition, "string (int i)")
+		;
+}
+
+// The getters of CvReligionInfo, CvCorporationInfo and CvImprovementInfo for the Python hooks and the Actions (added by Trait Workshop)
+void CyInfoPythonInterfaceReligion2(python::class_<CvReligionInfo, python::bases<CvInfoBase> >& kReligionInfo)
+{
+	kReligionInfo
+		.def("getPythonHookByTag", &CvReligionInfo::getPythonHookByTag, "string (string szTag) - the expression of PyOnFounded etc. (added by Trait Workshop)")
+		.def("getNumActions", &CvReligionInfo::getNumActions, "int () - Actions (added by Trait Workshop)")
+		.def("getActionWhen", &CvReligionInfo::getActionWhen, "string (int i)")
+		.def("getActionPython", &CvReligionInfo::getActionPython, "string (int i)")
+		.def("getActionPyCondition", &CvReligionInfo::getActionPyCondition, "string (int i)")
+		;
+}
+
+void CyInfoPythonInterfaceCorporation2(python::class_<CvCorporationInfo, python::bases<CvInfoBase> >& kCorporationInfo)
+{
+	kCorporationInfo
+		.def("getPythonHookByTag", &CvCorporationInfo::getPythonHookByTag, "string (string szTag) - the expression of PyOnFounded etc. (added by Trait Workshop)")
+		.def("getNumActions", &CvCorporationInfo::getNumActions, "int () - Actions (added by Trait Workshop)")
+		.def("getActionWhen", &CvCorporationInfo::getActionWhen, "string (int i)")
+		.def("getActionPython", &CvCorporationInfo::getActionPython, "string (int i)")
+		.def("getActionPyCondition", &CvCorporationInfo::getActionPyCondition, "string (int i)")
+		;
+}
+
+void CyInfoPythonInterfaceImprovement2(python::class_<CvImprovementInfo, python::bases<CvInfoBase> >& kImprovementInfo)
+{
+	kImprovementInfo
+		.def("getPythonHookByTag", &CvImprovementInfo::getPythonHookByTag, "string (string szTag) - the expression of PyOnBuilt etc. (added by Trait Workshop)")
+		.def("getNumActions", &CvImprovementInfo::getNumActions, "int () - Actions (added by Trait Workshop)")
+		.def("getActionWhen", &CvImprovementInfo::getActionWhen, "string (int i)")
+		.def("getActionPython", &CvImprovementInfo::getActionPython, "string (int i)")
+		.def("getActionPyCondition", &CvImprovementInfo::getActionPyCondition, "string (int i)")
 		;
 }

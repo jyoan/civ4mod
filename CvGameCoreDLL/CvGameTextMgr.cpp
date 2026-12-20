@@ -8400,6 +8400,8 @@ void CvGameTextMgr::setProjectHelp(CvWStringBuffer &szBuffer, ProjectTypes eProj
 			}
 		}
 	}
+
+	parseActions(szBuffer, kProject.getEvents().getActions(), NEWLINE);	// Actions (added by Trait Workshop)
 }
 
 
@@ -9363,6 +9365,8 @@ void CvGameTextMgr::setReligionHelp(CvWStringBuffer &szBuffer, ReligionTypes eRe
 			}
 		}
 	}
+
+	parseActions(szBuffer, religion.getEvents().getActions(), NEWLINE);	// Actions (added by Trait Workshop)
 }
 
 void CvGameTextMgr::setReligionHelpCity(CvWStringBuffer &szBuffer, ReligionTypes eReligion, CvCity *pCity, bool bCityScreen, bool bForceReligion, bool bForceState, bool bNoStateReligion)
@@ -9720,6 +9724,8 @@ void CvGameTextMgr::setCorporationHelp(CvWStringBuffer &szBuffer, CorporationTyp
 			}
 		}
 	}
+
+	parseActions(szBuffer, kCorporation.getEvents().getActions(), NEWLINE);	// Actions (added by Trait Workshop)
 }
 
 void CvGameTextMgr::setCorporationHelpCity(CvWStringBuffer &szBuffer, CorporationTypes eCorporation, CvCity *pCity, bool bCityScreen, bool bForceCorporation)
@@ -10702,6 +10708,7 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 	}
 
 	setImprovementHelpModEffects(szBuffer, eImprovement, info);	// added by Trait Workshop: the effects of the tags of the improvement (CvGameTextMgrTags.cpp)
+	parseActions(szBuffer, info.getEvents().getActions(), NEWLINE);	// Actions (added by Trait Workshop)
 
 	if (info.isRequiresRiverSide())
 	{
@@ -14860,11 +14867,13 @@ void CvGameTextMgr::getFontSymbols(std::vector< std::vector<wchar> >& aacSymbols
 	aiMaxNumRows.push_back(2);
 	for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
 	{
+		if (getFontSymbolReligion((ReligionTypes) iI) != NO_RELIGION) continue;	// no cell of its own in the font (added by Trait Workshop)
 		aacSymbols[aacSymbols.size() - 1].push_back((wchar) GC.getReligionInfo((ReligionTypes) iI).getChar());
 		aacSymbols[aacSymbols.size() - 1].push_back((wchar) GC.getReligionInfo((ReligionTypes) iI).getHolyCityChar());
 	}
 	for (int iI = 0; iI < GC.getNumCorporationInfos(); iI++)
 	{
+		if (getFontSymbolCorporation((CorporationTypes) iI) != NO_CORPORATION) continue;	// no cell of its own in the font (added by Trait Workshop)
 		aacSymbols[aacSymbols.size() - 1].push_back((wchar) GC.getCorporationInfo((CorporationTypes) iI).getChar());
 		aacSymbols[aacSymbols.size() - 1].push_back((wchar) GC.getCorporationInfo((CorporationTypes) iI).getHeadquarterChar());
 	}
@@ -14922,6 +14931,7 @@ void CvGameTextMgr::assignFontIds(int iFirstSymbolCode, int iPadAmount)
 
 	for (int i = 0; i < GC.getNumReligionInfos(); i++)
 	{
+		if (getFontSymbolReligion((ReligionTypes) i) != NO_RELIGION) continue;	// uses the symbols of another religion (added by Trait Workshop)
 		GC.getReligionInfo((ReligionTypes) i).setChar(iCurSymbolID);
 		++iCurSymbolID;
 		GC.getReligionInfo((ReligionTypes) i).setHolyCityChar(iCurSymbolID);
@@ -14929,11 +14939,13 @@ void CvGameTextMgr::assignFontIds(int iFirstSymbolCode, int iPadAmount)
 	}
 	for (i = 0; i < GC.getNumCorporationInfos(); i++)
 	{
+		if (getFontSymbolCorporation((CorporationTypes) i) != NO_CORPORATION) continue;	// uses the symbols of another corporation (added by Trait Workshop)
 		GC.getCorporationInfo((CorporationTypes) i).setChar(iCurSymbolID);
 		++iCurSymbolID;
 		GC.getCorporationInfo((CorporationTypes) i).setHeadquarterChar(iCurSymbolID);
 		++iCurSymbolID;
 	}
+	assignAliasedFontIds();	// (added by Trait Workshop)
 
 	do 
 	{
