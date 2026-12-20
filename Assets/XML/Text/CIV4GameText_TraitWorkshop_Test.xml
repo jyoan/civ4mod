@@ -2613,4 +2613,58 @@
 		<Spanish>Test Civic (Python Independence)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;Python &#12398;&#29420;&#31435;&#25126;&#20105;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_ACTIONS</Tag>
+		<English>Test Trait (Actions)</English>
+		<French>Test Trait (Actions)</French>
+		<German>Test Trait (Actions)</German>
+		<Italian>Test Trait (Actions)</Italian>
+		<Spanish>Test Trait (Actions)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;Actions&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_ACTIONS_SHORT</Tag>
+		<English>Act</English>
+		<French>Act</French>
+		<German>Act</German>
+		<Italian>Act</Italian>
+		<Spanish>Act</Spanish>
+		<Japanese>Act</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_ACTIONS</Tag>
+		<English>Test Civic (Actions)</English>
+		<French>Test Civic (Actions)</French>
+		<German>Test Civic (Actions)</German>
+		<Italian>Test Civic (Actions)</Italian>
+		<Spanish>Test Civic (Actions)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;Actions&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TEST_ACTIONS_MESSAGE</Tag>
+		<English>[Test] Message: %s1 gives %s2 to %s3</English>
+		<French>[Test] Message: %s1 gives %s2 to %s3</French>
+		<German>[Test] Message: %s1 gives %s2 to %s3</German>
+		<Italian>[Test] Message: %s1 gives %s2 to %s3</Italian>
+		<Spanish>[Test] Message: %s1 gives %s2 to %s3</Spanish>
+		<Japanese>[&#26908;&#35388;] Message: %s1&#12364;%s3&#12395;&#12300;%s2&#12301;&#12434;&#19982;&#12360;&#12383;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TEST_ACTIONS_PYTHON</Tag>
+		<English>[Test] Do/Python: %s1 to %s2</English>
+		<French>[Test] Do/Python: %s1 to %s2</French>
+		<German>[Test] Do/Python: %s1 to %s2</German>
+		<Italian>[Test] Do/Python: %s1 to %s2</Italian>
+		<Spanish>[Test] Do/Python: %s1 to %s2</Spanish>
+		<Japanese>[&#26908;&#35388;] Do/Python: %s1 &#8594; %s2</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TEST_ACTIONS_PYTHON_TEXT</Tag>
+		<English>a message from Python</English>
+		<French>a message from Python</French>
+		<German>a message from Python</German>
+		<Italian>a message from Python</Italian>
+		<Spanish>a message from Python</Spanish>
+		<Japanese>Python &#12363;&#12425;&#12398;&#30693;&#12425;&#12379;</Japanese>
+	</TEXT>
 </Civ4GameText>

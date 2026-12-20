@@ -82,6 +82,7 @@ void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 	m_iStockedEspionage = 0;	// added by Trait Workshop
 	m_iRevolutionAnarchyTurns = 0;
 	m_iAnarchyTurnsSpent = 0;
+	m_aActionRecords.clear();	// added by Trait Workshop
 	m_iNumUnitsKilled = 0;
 	m_iNumCitiesConquered = 0;
 	m_eLastConqueror = NO_PLAYER;
@@ -230,7 +231,7 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 2;
+	uint uiFlag = 3;
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Traits given during the game (FreeTraits, ConditionalFreeTraits, temporary and random traits, the counters)
@@ -306,6 +307,18 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 	pStream->Write(m_iIndependencePeacePercent);
 	pStream->Write(m_iIndependenceCityPercent);
 	pStream->Write(m_iIndependenceEliminatePercent);
+
+	// The counts of the Actions (uiFlag 3)
+	pStream->Write((int)m_aActionRecords.size());
+	for (iI = 0; iI < (int)m_aActionRecords.size(); iI++)
+	{
+		pStream->Write(m_aActionRecords[iI].iOwner);
+		pStream->Write(m_aActionRecords[iI].iInfo);
+		pStream->Write(m_aActionRecords[iI].iAction);
+		pStream->Write(m_aActionRecords[iI].iMet);
+		pStream->Write(m_aActionRecords[iI].iDone);
+		pStream->Write(m_aActionRecords[iI].iLastTurn);
+	}
 }
 
 void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
@@ -396,6 +409,22 @@ void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
 		pStream->Read(&m_iIndependencePeacePercent);
 		pStream->Read(&m_iIndependenceCityPercent);
 		pStream->Read(&m_iIndependenceEliminatePercent);
+	}
+
+	// The counts of the Actions
+	if (uiFlag > 2)
+	{
+		pStream->Read(&iValue);
+		m_aActionRecords.resize(iValue);
+		for (iI = 0; iI < (int)m_aActionRecords.size(); iI++)
+		{
+			pStream->Read(&m_aActionRecords[iI].iOwner);
+			pStream->Read(&m_aActionRecords[iI].iInfo);
+			pStream->Read(&m_aActionRecords[iI].iAction);
+			pStream->Read(&m_aActionRecords[iI].iMet);
+			pStream->Read(&m_aActionRecords[iI].iDone);
+			pStream->Read(&m_aActionRecords[iI].iLastTurn);
+		}
 	}
 
 	// Not saved: the traits held are counted again

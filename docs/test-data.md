@@ -665,6 +665,7 @@
   - 段階 B（2026-12-17）: 自分を `VOTE_TEST_HOLY_WAR` で破門する（共通関数 `excommunicate`。不満 1・態度 −1、無政府期間なし。メッセージ「〜から破門された」）。
   - 段階 B: 自分の国教で、その AI への十字軍を始める（共通関数 `startCrusade`。自分が宣戦する。`startCrusade: True, turns 10` と、参加国の自分に `TRAIT_TEST_HOLY_WAR_CRUSADER`、その AI に `TRAIT_TEST_HOLY_WAR_TARGET` のログ）。
   - 段階 B: その AI が、首都にある国教以外の宗教で自分への十字軍を始める（`bDeclareWar` なし。すでに戦争中なので参加国になる）。その宗教を国教にすると終わる（`bEndOnConversion`）。首都に国教以外の宗教がなければ、ログだけ。
+- `PyOnLost`（失ったとき）: わざと誤った式 `gainGold(pPlayer, 1 / 0)`（2026-12-20）。社会制度をやめると、赤い文字で「XML の式の誤り: TRAIT_TEST_PYTHON_API の PyOnLost: ZeroDivisionError: …」が 1 回だけ出る。
 - `PyOnBeginTurn`（毎ターン）: `testPythonApiTurn`。
   - 首都のタイルの壁をゲームのターン数で 4 段階に変える: 北と東を置く（`walls 3`）→ タイルの壁を消す（`clearLabyrinthWalls`、0）→ 南と西を置く（12）→ プレイヤーの壁を消す（`clearLabyrinth`、0）。
   - 自分のタイルの変化する施設（検証用施設（焼畑など））をすべて変化させる（`transformImprovement`、施設の前後と True）。
@@ -693,3 +694,22 @@
 - `PyOnGained`・`PyOnBeginTurn`: `testPythonIndependence`。属国で、独立戦争の相手がいない（状態 0 か 3）なら、宗主国を独立戦争の相手にする（黄金期は 100・150・200%。ログ `setIndependenceMaster: True, master, state 1`）。状態 1 なら、すぐ独立戦争を宣言する（ログ `declareIndependence: True, state 2`）。属国になるのと社会制度の採用はどちらが先でもよい。
 - 確認: 検証用文明（`TRAIT_TEST` の `bHumanCanBeVassal`）で、AI に外交で属国にしてもらう。
 - `Help` に手書きの説明。
+
+## `TRAIT_TEST_ACTIONS`（検証用志向（Actions））・`CIVIC_TEST_ACTIONS`（検証用社会制度（Actions））
+
+- 2026-12-20。V3 のトリガーの段階 A の `Actions` の確認用（複製元なし / 検証用社会制度（Python の端のループ））。社会制度（法の区分。検証用文明だけが使える）を採用している間だけ持つ。
+- Action は 15 個。数値がすべて違うので、メッセージの数でどれが動いたか分かる:
+  - `OnGained`: 資金 +11（`iMaxTimes` 1 なので、採用し直しても 1 回だけ）
+  - `OnLost`: 資金 +12
+  - `OnBeginTurn`: 資金 +13（`iEveryTurns` 3）／平和のとき 50% で資金 +14（`bAtPeace`・`iChance`）
+  - `OnCityFounded`: 防壁・灯台（海沿いだけ）・労働者 1 体。`Message` に手書きの文（`[検証] Message: …`）
+  - `OnCityGrowth`: 2 回に 1 回（`iEveryTimes`）、食料 +5 と 4 ターンの幸福
+  - `OnBuildingBuilt`: 兵舎・穀物庫で人口 +1 と文化 +15
+  - `OnUnitBuilt`: 首都で戦士を訓練すると斥候 2 体（1 ターンに 1 回）
+  - `OnImprovementChanged`: 海沿いのすべての都市に生産 +7（`Target` と `Do/CityCondition`）
+  - `OnTechAcquired`: 研究 +16 と偉人ポイント +17（大預言者）。`SpeedScale` が `Research`（偉人ポイントも同じ倍率）
+  - `OnUnitKilled`: 蛮族以外を倒すと半分の長さの黄金時代と、大将軍の経験ポイント +2（`bBarbarian` 0）
+  - `OnWarDeclared`: 自分からの宣戦で、相手の資金 -18 と首都の人口 -1（`OPPONENT`）／どちらからの宣戦でも、攻撃志向を 5 ターン
+  - `OnCivicChanged`: `PyCondition` と `Do/Python`（ログ `[検証] Do/Python: 前の制度 → 新しい制度`）。`Message` は `NONE`
+  - `OnUnitPromoted`: 資金 +19（`bHidden` なので説明文に出ない）
+- 説明文は自動（`Help` なし）。

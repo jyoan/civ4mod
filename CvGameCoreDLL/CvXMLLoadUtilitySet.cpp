@@ -683,6 +683,7 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	for (int iVassalTrait = 0; iVassalTrait < GC.getNumTraitInfos(); ++iVassalTrait)
 	{
 		GC.getTraitInfo((TraitTypes)iVassalTrait).readFoundingVassalTypes();
+		GC.getTraitInfo((TraitTypes)iVassalTrait).resolveActions(iVassalTrait);	// Actions (added by Trait Workshop): any type
 	}
 	LoadGlobalClassInfo(GC.getHints(), "CIV4Hints", "GameInfo", "Civ4Hints/HintInfos/HintInfo", false);
 	LoadGlobalClassInfo(GC.getMainMenus(), "CIV4MainMenus", "Art", "Civ4MainMenus/MainMenus/MainMenu", false);

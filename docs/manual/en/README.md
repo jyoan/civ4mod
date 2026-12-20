@@ -19,6 +19,7 @@ A trait (`TraitInfo` in `CIV4TraitInfos.xml`) is the main place for new effects.
 | [trait-religion.md](trait-religion.md) | Religions of a city, missionaries, the spread of religions, unhappiness from foreign culture. |
 | [trait-diplomacy.md](trait-diplomacy.md) | Information about other civilizations, espionage before the first contact, attitude of the AI, trade (including deals), vassals, lending units, resolutions of the Apostolic Palace and the United Nations (excommunication and crusades). |
 | [trait-rules.md](trait-rules.md) | Civics, technology, obsolescence, unique units, hurrying, random events, other rules of the game. |
+| [actions.md](actions.md) | `Actions`: effects at an event (a city is founded, a wonder is completed, war is declared...), written only in XML. Start here before you write Python. |
 | [trait-hooks.md](trait-hooks.md) | Python hooks (`PyOn...`), the common functions of `CvHookUtils.py`, temporary traits and counters, great people by the calendar, treaty zones, `ConditionalFreeTraits`. |
 
 ### Other Infos
@@ -54,7 +55,7 @@ A trait (`TraitInfo` in `CIV4TraitInfos.xml`) is the main place for new effects.
 | You want to... | Read |
 |---|---|
 | Give a civilization a new bonus or a new rule | The trait chapters. Look for the field in the table above. |
-| Do something once when an event happens (a city is founded, a technology is learned, war is declared) | `trait-hooks.md` (for traits), and the hooks at the end of `improvement-civic.md` (technologies, civics, units). |
+| Do something once when an event happens (a city is founded, a technology is learned, war is declared) | `actions.md` (for traits, without Python), `trait-hooks.md` (for traits, with Python), and the hooks at the end of `improvement-civic.md` (technologies, civics, units). |
 | Make a unique building, unit, improvement, civic or resource | `building-civ.md`, `unit.md`, `improvement-civic.md` (the unique version of each is a `PrereqOrTraits` or a replacement tag). |
 | Make a promotion that changes combat | `promotion-combat.md` and `promotion.md`. |
 | Add a spell or a unit action | `spell.md`. |

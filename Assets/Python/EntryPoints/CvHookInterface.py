@@ -74,67 +74,71 @@ from CvHookUtils import *
 
 gc = CyGlobalContext()
 
+def evalInfoHook(kInfo, szTag, dNames):
+	"Evaluates the expression of the tag of the info with the names of the function that calls this"
+	evalHook(kInfo.getType(), szTag, getattr(kInfo, 'get' + szTag)(), globals(), dNames)
+
 ## Buildings
 
 def onBuildingBuilt(argsList):
 	pCity, eBuilding = argsList
 	pPlayer = gc.getPlayer(pCity.getOwner())
-	eval(compileHookExpression(gc.getBuildingInfo(eBuilding).getPyOnBuilt()))
+	evalInfoHook(gc.getBuildingInfo(eBuilding), 'PyOnBuilt', locals())
 
 def onBuildingBeginTurn(argsList):
 	pCity, eBuilding = argsList
 	pPlayer = gc.getPlayer(pCity.getOwner())
-	eval(compileHookExpression(gc.getBuildingInfo(eBuilding).getPyOnBeginTurn()))
+	evalInfoHook(gc.getBuildingInfo(eBuilding), 'PyOnBeginTurn', locals())
 
 ## Promotions
 
 def onPromotionCombatWin(argsList):
 	pUnit, pOpponent, ePromotion = argsList
 	pPlayer = gc.getPlayer(pUnit.getOwner())
-	eval(compileHookExpression(gc.getPromotionInfo(ePromotion).getPyOnCombatWin()))
+	evalInfoHook(gc.getPromotionInfo(ePromotion), 'PyOnCombatWin', locals())
 
 def onPromotionCombatLoss(argsList):
 	pUnit, pOpponent, ePromotion = argsList
 	pPlayer = gc.getPlayer(pUnit.getOwner())
-	eval(compileHookExpression(gc.getPromotionInfo(ePromotion).getPyOnCombatLoss()))
+	evalInfoHook(gc.getPromotionInfo(ePromotion), 'PyOnCombatLoss', locals())
 
 def onPromotionBeginTurn(argsList):
 	pUnit, ePromotion = argsList
 	pPlayer = gc.getPlayer(pUnit.getOwner())
-	eval(compileHookExpression(gc.getPromotionInfo(ePromotion).getPyOnBeginTurn()))
+	evalInfoHook(gc.getPromotionInfo(ePromotion), 'PyOnBeginTurn', locals())
 
 ## Techs
 
 def onTechDiscovered(argsList):
 	pPlayer, eTech, bFirst = argsList
-	eval(compileHookExpression(gc.getTechInfo(eTech).getPyOnDiscovered()))
+	evalInfoHook(gc.getTechInfo(eTech), 'PyOnDiscovered', locals())
 
 ## Civics
 
 def onCivicAdopt(argsList):
 	pPlayer, eCivic = argsList
-	eval(compileHookExpression(gc.getCivicInfo(eCivic).getPyOnAdopt()))
+	evalInfoHook(gc.getCivicInfo(eCivic), 'PyOnAdopt', locals())
 
 def onCivicRevoke(argsList):
 	pPlayer, eCivic = argsList
-	eval(compileHookExpression(gc.getCivicInfo(eCivic).getPyOnRevoke()))
+	evalInfoHook(gc.getCivicInfo(eCivic), 'PyOnRevoke', locals())
 
 ## Units
 
 def onUnitCreated(argsList):
 	pUnit = argsList[0]
 	pPlayer = gc.getPlayer(pUnit.getOwner())
-	eval(compileHookExpression(gc.getUnitInfo(pUnit.getUnitType()).getPyOnCreated()))
+	evalInfoHook(gc.getUnitInfo(pUnit.getUnitType()), 'PyOnCreated', locals())
 
 def onUnitDeath(argsList):
 	pUnit, iKiller = argsList
 	pPlayer = gc.getPlayer(pUnit.getOwner())
-	eval(compileHookExpression(gc.getUnitInfo(pUnit.getUnitType()).getPyOnDeath()))
+	evalInfoHook(gc.getUnitInfo(pUnit.getUnitType()), 'PyOnDeath', locals())
 
 ## ConditionalFreeTraits
 
 def isConditionTrue(argsList):
 	pPlayer, eTrait, szCondition = argsList
-	if eval(compileHookExpression(szCondition)):
+	if evalHook(gc.getTraitInfo(eTrait).getType(), 'PyCondition', szCondition, globals(), locals()):
 		return 1
 	return 0

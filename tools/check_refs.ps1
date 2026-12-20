@@ -16,6 +16,8 @@
 #   warning  a text key defined twice in the text XML of the mod
 #   error    a text that uses an argument twice (%s1 ... %s1): the game replaces only one of them
 #   error    the same for the names in quotes in the Python of the mod and in the Python expressions of the XML (Py...)
+#   error    a Python expression of the XML that is not Python 2.4, or with a name, a method or a number of arguments that does
+#            not exist (tools\check_hooks.py; skipped when Python 3 is not installed)
 #   warning  ConditionalFreeTraits of the traits in a loop (TRAIT_A gives TRAIT_B, TRAIT_B gives TRAIT_A, or a trait
 #            gives itself): once gained, the traits of the loop keep each other when the conditions no longer hold
 #   warning  a playable leader (bPlayable civilization, bLeaderAvailability 1, not a test one) with no response in
@@ -447,6 +449,40 @@ if (Test-Path $modPython) {
 			}
 		}
 	}
+}
+
+# The Python expressions of the XML: tools\check_hooks.py. Python 3 is found by its registry entry, because build.bat sets a
+# PATH without it, or else in the PATH (python.exe of the Windows Store is an empty program that fails). Without it only a
+# line says so
+$hookCheck = Join-Path $PSScriptRoot 'check_hooks.py'
+$python = $null
+$candidates = @()
+foreach ($key in 'HKCU:\Software\Python\PythonCore\3*\InstallPath', 'HKLM:\Software\Python\PythonCore\3*\InstallPath') {
+	$candidates += @(Get-ItemProperty $key -ErrorAction SilentlyContinue | ForEach-Object { $_.ExecutablePath })
+}
+$candidates += @(Get-Command python -ErrorAction SilentlyContinue | ForEach-Object { $_.Source })
+foreach ($candidate in $candidates) {
+	if ($candidate -and (Test-Path $candidate)) {
+		& $candidate -I -c 'import sys; sys.exit(sys.version_info[0] != 3)' *> $null
+		if ($LASTEXITCODE -eq 0) {
+			$python = $candidate
+			break
+		}
+	}
+}
+if ($python -ne $null) {
+	$hookLines = @(& $python -I $hookCheck $modAssets)
+	$bHookError = ($LASTEXITCODE -ne 0)
+	$hookLines | ForEach-Object { Write-Output $_ }
+	$hookErrors = @($hookLines | Where-Object { $_ -match ' line \d+: error: ' }).Count
+	if ($bHookError -and $hookErrors -eq 0) {
+		# The check itself failed
+		$hookErrors = 1
+	}
+	$errors += $hookErrors
+}
+else {
+	Write-Output 'check_hooks: Python 3 is not installed; the Python expressions of the XML are not checked'
 }
 
 # The format: ASCII only, CRLF

@@ -421,6 +421,27 @@ CvWString getConditionalFreeTraitConditions(const ConditionalFreeTrait& kConditi
 	return szConditions;
 }
 
+// Actions (added by Trait Workshop): "When you found a city (Capital): 1 Scout", one line for each Action
+void CvGameTextMgr::parseTraitActions(CvWStringBuffer& szHelpString, TraitTypes eTrait)
+{
+	const CvActionList& kActions = GC.getTraitInfo(eTrait).getActions();
+	int iI;
+
+	// As in parseTraitConditionalFreeTraits: the numbers of the player so far only in a game
+	PlayerTypes eActivePlayer = GC.getGameINLINE().getActivePlayer();
+	bool bShowRecord = (GC.getGameINLINE().isFinalInitialized() && eActivePlayer != NO_PLAYER && GET_PLAYER(eActivePlayer).getLeaderType() != NO_LEADER && GET_PLAYER(eActivePlayer).hasTrait(eTrait));
+
+	for (iI = 0; iI < kActions.getNumActions(); iI++)
+	{
+		CvWString szText = kActions.getHelpText(iI, bShowRecord);
+
+		if (!szText.empty())
+		{
+			appendTraitLine(szHelpString, szText);
+		}
+	}
+}
+
 void CvGameTextMgr::parseTraitConditionalFreeTraits(CvWStringBuffer& szHelpString, TraitTypes eTrait)
 {
 	CvTraitInfo& kTrait = GC.getTraitInfo(eTrait);
@@ -2452,16 +2473,10 @@ static void appendCityConditionName(CvWString& szList, bool bSet, const char* sz
 	}
 }
 
-// A CityCondition as the end of the lines of a CityEffect or a CityFoundedUnit (added by Trait Workshop): " in All Cities" without a
-// condition, " in Capital" with one, " in Cities That Are All of: ..." with more. Shared by the infos that get CityEffects
-CvWString getCityConditionText(const CityCondition& kCondition)
+// The conditions of a CityCondition as a list (added by Trait Workshop): "Capital, Coastal Cities"
+CvWString getCityConditionNames(const CityCondition& kCondition)
 {
 	CvWString szList;
-
-	if (kCondition.isEmpty())
-	{
-		return gDLL->getText("TXT_KEY_CIVIC_IN_ALL_CITIES");
-	}
 
 	appendCityConditionName(szList, kCondition.bCapital, "TXT_KEY_CITY_CONDITION_CAPITAL");
 	appendCityConditionName(szList, kCondition.bFormerCapital, "TXT_KEY_CITY_CONDITION_FORMER_CAPITAL");
@@ -2474,7 +2489,19 @@ CvWString getCityConditionText(const CityCondition& kCondition)
 	appendCityConditionName(szList, kCondition.bStateReligion, "TXT_KEY_CITY_CONDITION_STATE_RELIGION");
 	appendCityConditionName(szList, (kCondition.iMinPopulation > 0), "TXT_KEY_CITY_CONDITION_MIN_POPULATION", kCondition.iMinPopulation);
 
-	return gDLL->getText(((kCondition.getNumSet() > 1) ? "TXT_KEY_CITY_CONDITION_IN_ALL" : "TXT_KEY_CITY_CONDITION_IN"), szList.GetCString());
+	return szList;
+}
+
+// A CityCondition as the end of the lines of a CityEffect or a CityFoundedUnit (added by Trait Workshop): " in All Cities" without a
+// condition, " in Capital" with one, " in Cities That Are All of: ..." with more. Shared by the infos that get CityEffects
+CvWString getCityConditionText(const CityCondition& kCondition)
+{
+	if (kCondition.isEmpty())
+	{
+		return gDLL->getText("TXT_KEY_CIVIC_IN_ALL_CITIES");
+	}
+
+	return gDLL->getText(((kCondition.getNumSet() > 1) ? "TXT_KEY_CITY_CONDITION_IN_ALL" : "TXT_KEY_CITY_CONDITION_IN"), getCityConditionNames(kCondition).GetCString());
 }
 
 // One line of a CityEffect with one number (added by Trait Workshop), when it is not 0: "+2[happy] in Capital"
@@ -2714,6 +2741,7 @@ void CvGameTextMgr::parseTraitsWithTurns(CvWStringBuffer &szHelpString, TraitTyp
 		parseTraitCounterpartEffects(szHelpString, eTrait);
 		parseTraitUniqueImprovements(szHelpString, eTrait);
 		parseTraitFeatureAndObsolescenceEffects(szHelpString, eTrait, eCivilization);
+		parseTraitActions(szHelpString, eTrait);
 
 		// Wonder Production Effects
 		if ((GC.getTraitInfo(eTrait).getMaxGlobalBuildingProductionModifier() != 0)

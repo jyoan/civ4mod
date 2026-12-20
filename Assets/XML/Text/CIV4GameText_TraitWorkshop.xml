@@ -3420,4 +3420,13 @@
 		<Spanish>[SPACE][SPACE][ICON_BULLET]Number of resources: %d1%F2</Spanish>
 		<Japanese>[SPACE][SPACE][ICON_BULLET]&#36039;&#28304;&#12398;&#20491;&#25968;: %F2%d1</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_XML_HOOK_ERROR</Tag>
+		<English>XML error in %s1, %s2: %s3 (PythonErr.log has the whole expression)</English>
+		<French>XML error in %s1, %s2: %s3 (PythonErr.log has the whole expression)</French>
+		<German>XML error in %s1, %s2: %s3 (PythonErr.log has the whole expression)</German>
+		<Italian>XML error in %s1, %s2: %s3 (PythonErr.log has the whole expression)</Italian>
+		<Spanish>XML error in %s1, %s2: %s3 (PythonErr.log has the whole expression)</Spanish>
+		<Japanese>XML &#12398;&#24335;&#12398;&#35492;&#12426;: %s1 &#12398; %s2: %s3&#65288;&#24335;&#12398;&#20840;&#25991;&#12399; PythonErr.log&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

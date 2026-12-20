@@ -3101,6 +3101,44 @@ const ConditionalFreeTrait& CvTraitInfo::getConditionalFreeTrait(int i) const
 	return m_aConditionalFreeTraits[i];
 }
 
+// PyCondition of an item of ConditionalFreeTraits, or an empty string: CvHookErrors.py looks for mistakes in it
+const TCHAR* CvTraitInfo::getConditionalFreeTraitPyCondition(int i) const
+{
+	return getConditionalFreeTrait(i).szPyCondition;
+}
+
+// Actions (added by Trait Workshop): what happens at an event, without Python (CvActions.cpp)
+const CvActionList& CvTraitInfo::getActions() const
+{
+	return m_kActions;
+}
+
+int CvTraitInfo::getNumActions() const
+{
+	return m_kActions.getNumActions();
+}
+
+const char* CvTraitInfo::getActionWhen(int i) const
+{
+	return m_kActions.getWhen(i);
+}
+
+const char* CvTraitInfo::getActionPython(int i) const
+{
+	return m_kActions.getPython(i);
+}
+
+const char* CvTraitInfo::getActionPyCondition(int i) const
+{
+	return m_kActions.getPyCondition(i);
+}
+
+// CvXMLLoadUtility::LoadPreMenuGlobals calls this after the other infos
+void CvTraitInfo::resolveActions(int iTrait)
+{
+	m_kActions.resolveTypes(ACTION_OWNER_TRAIT, iTrait, getType());
+}
+
 int CvTraitInfo::isFreePromotion(int i) const
 {
 	return m_pabFreePromotion ? m_pabFreePromotion[i] : -1; 
@@ -4265,6 +4303,112 @@ void CvTraitInfo::readSpaceship(CvXMLLoadUtility* pXML)
 	}
 }
 
+// The index of a type of ConditionalFreeTraits or Actions (iNumInfos: the size of its info class), -1 for an empty string or NONE.
+// An unknown type (or a type of another info class) shows the same message as FindInInfoClass.
+static int resolveConditionalType(const CvString& szType, int iNumInfos, const char* szWhere)
+{
+	char szMessage[1024];
+	int iIndex;
+
+	if (szType.empty() || szType == "NONE")
+	{
+		return -1;
+	}
+
+	iIndex = GC.getInfoTypeForString(szType.GetCString(), true);
+	if (iIndex < 0 || iIndex >= iNumInfos)
+	{
+		sprintf(szMessage, "Tag: %s in %s was incorrect", szType.GetCString(), szWhere);
+		gDLL->MessageBox(szMessage, "XML Error");
+		return -1;
+	}
+
+	return iIndex;
+}
+
+// The conditions of ConditionalFreeTraits and of If of the Actions (added by Trait Workshop): see CvInfos.h
+ConditionalFreeTrait::ConditionalFreeTrait()
+{
+	iTrait = NO_TRAIT;
+	bAtWar = false;
+	bAtPeace = false;
+	bDefensiveWar = false;
+	iStateReligion = NO_RELIGION;
+	bNoStateReligion = false;
+	iEraMin = NO_ERA;
+	iEraMax = NO_ERA;
+	iPrereqCivic = NO_CIVIC;
+	bFavoriteCivic = false;
+	iMinUnitsKilled = 0;
+	iMinCitiesConquered = 0;
+	bGoldenAge = false;
+	bNoGoldenAge = false;
+	bAnarchy = false;
+	bNoAnarchy = false;
+	iMinCities = 0;
+	iMaxCities = 0;
+	iPrereqBonus = NO_BONUS;
+	iPrereqBuildingClass = NO_BUILDINGCLASS;
+	bVassal = false;
+	bHasVassal = false;
+	iMinScoreRank = 0;
+	iPrereqTech = NO_TECH;
+}
+
+// Reads the conditions under the current node. The types loaded after the traits are appended to aszTypes as strings
+void ConditionalFreeTrait::readConditions(CvXMLLoadUtility* pXML, std::vector<CvString>& aszTypes)
+{
+	static const char* aszTags[NUM_CONDITION_TYPES] = { "StateReligion", "EraMin", "EraMax", "PrereqCivic", "PrereqBonus", "PrereqBuildingClass" };
+	CvString szTextVal;
+	int iI;
+
+	// PrereqTech (added by Trait Workshop): the techs are loaded before the traits
+	szTextVal = "";
+	pXML->GetChildXmlValByName(szTextVal, "PrereqTech");
+	iPrereqTech = pXML->FindInInfoClass(szTextVal);
+	pXML->GetChildXmlValByName(&bAtWar, "bAtWar");
+	pXML->GetChildXmlValByName(&bAtPeace, "bAtPeace");
+	pXML->GetChildXmlValByName(&bDefensiveWar, "bDefensiveWar");
+	pXML->GetChildXmlValByName(&bNoStateReligion, "bNoStateReligion");
+	pXML->GetChildXmlValByName(&bFavoriteCivic, "bFavoriteCivic");
+	pXML->GetChildXmlValByName(&iMinUnitsKilled, "iMinUnitsKilled");
+	pXML->GetChildXmlValByName(&iMinCitiesConquered, "iMinCitiesConquered");
+	pXML->GetChildXmlValByName(&bGoldenAge, "bGoldenAge");
+	pXML->GetChildXmlValByName(&bNoGoldenAge, "bNoGoldenAge");
+	pXML->GetChildXmlValByName(&bAnarchy, "bAnarchy");
+	pXML->GetChildXmlValByName(&bNoAnarchy, "bNoAnarchy");
+	pXML->GetChildXmlValByName(&iMinCities, "iMinCities");
+	pXML->GetChildXmlValByName(&iMaxCities, "iMaxCities");
+	pXML->GetChildXmlValByName(&bVassal, "bVassal");
+	pXML->GetChildXmlValByName(&bHasVassal, "bHasVassal");
+	pXML->GetChildXmlValByName(&iMinScoreRank, "iMinScoreRank");
+	pXML->GetChildXmlValByName(szPyCondition, "PyCondition");
+	pXML->GetChildXmlValByName(szPyConditionText, "PyConditionText");
+
+	for (iI = 0; iI < NUM_CONDITION_TYPES; iI++)
+	{
+		szTextVal = "";
+		pXML->GetChildXmlValByName(szTextVal, aszTags[iI]);
+		aszTypes.push_back(szTextVal);
+	}
+}
+
+// The types of readConditions, in the order of its tags
+void ConditionalFreeTrait::resolveConditions(const std::vector<CvString>& aszTypes, int iFirst, const char* szWhere)
+{
+	if (iFirst + NUM_CONDITION_TYPES > (int)aszTypes.size())
+	{
+		return;		// an Action without If
+	}
+
+	iStateReligion = resolveConditionalType(aszTypes[iFirst], GC.getNumReligionInfos(), szWhere);
+	iEraMin = resolveConditionalType(aszTypes[iFirst + 1], GC.getNumEraInfos(), szWhere);
+	iEraMax = resolveConditionalType(aszTypes[iFirst + 2], GC.getNumEraInfos(), szWhere);
+	iPrereqCivic = resolveConditionalType(aszTypes[iFirst + 3], GC.getNumCivicInfos(), szWhere);
+	iPrereqBonus = resolveConditionalType(aszTypes[iFirst + 4], GC.getNumBonusInfos(), szWhere);
+	iPrereqBuildingClass = resolveConditionalType(aszTypes[iFirst + 5], GC.getNumBuildingClassInfos(), szWhere);
+}
+
 // The part of read() for ConditionalFreeTraits (added by Trait Workshop)
 void CvTraitInfo::readConditionalFreeTraits(CvXMLLoadUtility* pXML)
 {
@@ -4281,74 +4425,13 @@ void CvTraitInfo::readConditionalFreeTraits(CvXMLLoadUtility* pXML)
 			do
 			{
 				ConditionalFreeTrait kCondition;
-				kCondition.iTrait = NO_TRAIT;
-				kCondition.bAtWar = false;
-				kCondition.bAtPeace = false;
-				kCondition.bDefensiveWar = false;
-				kCondition.iStateReligion = NO_RELIGION;
-				kCondition.bNoStateReligion = false;
-				kCondition.iEraMin = NO_ERA;
-				kCondition.iEraMax = NO_ERA;
-				kCondition.iPrereqCivic = NO_CIVIC;
-				kCondition.bFavoriteCivic = false;
-				kCondition.iMinUnitsKilled = 0;
-				kCondition.iMinCitiesConquered = 0;
-				kCondition.bGoldenAge = false;
-				kCondition.bNoGoldenAge = false;
-				kCondition.bAnarchy = false;
-				kCondition.bNoAnarchy = false;
-				kCondition.iMinCities = 0;
-				kCondition.iMaxCities = 0;
-				kCondition.iPrereqBonus = NO_BONUS;
-				kCondition.iPrereqBuildingClass = NO_BUILDINGCLASS;
-				kCondition.bVassal = false;
-				kCondition.bHasVassal = false;
-				kCondition.iMinScoreRank = 0;
-				// PrereqTech (added by Trait Workshop): the techs are loaded before the traits
-				szTextVal = "";
-				pXML->GetChildXmlValByName(szTextVal, "PrereqTech");
-				kCondition.iPrereqTech = pXML->FindInInfoClass(szTextVal);
-				pXML->GetChildXmlValByName(&kCondition.bAtWar, "bAtWar");
-				pXML->GetChildXmlValByName(&kCondition.bAtPeace, "bAtPeace");
-				pXML->GetChildXmlValByName(&kCondition.bDefensiveWar, "bDefensiveWar");
-				pXML->GetChildXmlValByName(&kCondition.bNoStateReligion, "bNoStateReligion");
-				pXML->GetChildXmlValByName(&kCondition.bFavoriteCivic, "bFavoriteCivic");
-				pXML->GetChildXmlValByName(&kCondition.iMinUnitsKilled, "iMinUnitsKilled");
-				pXML->GetChildXmlValByName(&kCondition.iMinCitiesConquered, "iMinCitiesConquered");
-				pXML->GetChildXmlValByName(&kCondition.bGoldenAge, "bGoldenAge");
-				pXML->GetChildXmlValByName(&kCondition.bNoGoldenAge, "bNoGoldenAge");
-				pXML->GetChildXmlValByName(&kCondition.bAnarchy, "bAnarchy");
-				pXML->GetChildXmlValByName(&kCondition.bNoAnarchy, "bNoAnarchy");
-				pXML->GetChildXmlValByName(&kCondition.iMinCities, "iMinCities");
-				pXML->GetChildXmlValByName(&kCondition.iMaxCities, "iMaxCities");
-				pXML->GetChildXmlValByName(&kCondition.bVassal, "bVassal");
-				pXML->GetChildXmlValByName(&kCondition.bHasVassal, "bHasVassal");
-				pXML->GetChildXmlValByName(&kCondition.iMinScoreRank, "iMinScoreRank");
-				pXML->GetChildXmlValByName(kCondition.szPyCondition, "PyCondition");
-				pXML->GetChildXmlValByName(kCondition.szPyConditionText, "PyConditionText");
-				m_aConditionalFreeTraits.push_back(kCondition);
 
+				// The trait, then the types of the conditions
 				szTextVal = "";
 				pXML->GetChildXmlValByName(szTextVal, "TraitType");
 				m_aszConditionalFreeTraitTypes.push_back(szTextVal);
-				szTextVal = "";
-				pXML->GetChildXmlValByName(szTextVal, "StateReligion");
-				m_aszConditionalFreeTraitTypes.push_back(szTextVal);
-				szTextVal = "";
-				pXML->GetChildXmlValByName(szTextVal, "EraMin");
-				m_aszConditionalFreeTraitTypes.push_back(szTextVal);
-				szTextVal = "";
-				pXML->GetChildXmlValByName(szTextVal, "EraMax");
-				m_aszConditionalFreeTraitTypes.push_back(szTextVal);
-				szTextVal = "";
-				pXML->GetChildXmlValByName(szTextVal, "PrereqCivic");
-				m_aszConditionalFreeTraitTypes.push_back(szTextVal);
-				szTextVal = "";
-				pXML->GetChildXmlValByName(szTextVal, "PrereqBonus");
-				m_aszConditionalFreeTraitTypes.push_back(szTextVal);
-				szTextVal = "";
-				pXML->GetChildXmlValByName(szTextVal, "PrereqBuildingClass");
-				m_aszConditionalFreeTraitTypes.push_back(szTextVal);
+				kCondition.readConditions(pXML, m_aszConditionalFreeTraitTypes);
+				m_aConditionalFreeTraits.push_back(kCondition);
 			}
 			while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "ConditionalFreeTrait"));
 
@@ -5056,6 +5139,7 @@ bool CvTraitInfo::read(CvXMLLoadUtility* pXML)
 	readBuildingEffects(pXML);
 	readSpaceship(pXML);
 	readConditionalFreeTraits(pXML);
+	m_kActions.read(pXML);		// resolveActions() finds the types
 	readFreePromotionSets(pXML);
 	readPlotYieldChanges(pXML);
 	readUnitAndCityValues(pXML);
@@ -5066,29 +5150,6 @@ bool CvTraitInfo::read(CvXMLLoadUtility* pXML)
 	readCityEffects(pXML);
 
 	return true;
-}
-
-// The index of a type of ConditionalFreeTraits (iNumInfos: the size of its info class), -1 for an empty string or NONE.
-// An unknown type (or a type of another info class) shows the same message as FindInInfoClass.
-static int resolveConditionalType(const CvString& szType, int iNumInfos)
-{
-	char szMessage[1024];
-	int iIndex;
-
-	if (szType.empty() || szType == "NONE")
-	{
-		return -1;
-	}
-
-	iIndex = GC.getInfoTypeForString(szType.GetCString(), true);
-	if (iIndex < 0 || iIndex >= iNumInfos)
-	{
-		sprintf(szMessage, "Tag: %s in ConditionalFreeTraits of CIV4TraitInfos.xml was incorrect", szType.GetCString());
-		gDLL->MessageBox(szMessage, "XML Error");
-		return -1;
-	}
-
-	return iIndex;
 }
 
 // Improvements, building classes and civics are loaded after traits (CvXMLLoadUtility::LoadPreMenuGlobals calls this
@@ -5295,19 +5356,16 @@ bool CvTraitInfo::readPass3()
 		}
 	}
 
-	// ConditionalFreeTraits: items without a valid trait are removed. readConditionalFreeTraits keeps 7 types per item
-	const int iNumTypes = 7;
+	// ConditionalFreeTraits: items without a valid trait are removed. readConditionalFreeTraits keeps the trait and the types of
+	// the conditions of each item
+	const char* szConditionsWhere = "ConditionalFreeTraits of CIV4TraitInfos.xml";
+	const int iNumTypes = 1 + NUM_CONDITION_TYPES;
 	std::vector<ConditionalFreeTrait> aConditions;
 	for (i = 0; i < (int)m_aConditionalFreeTraits.size() && (i * iNumTypes + iNumTypes - 1) < (int)m_aszConditionalFreeTraitTypes.size(); i++)
 	{
 		ConditionalFreeTrait kCondition = m_aConditionalFreeTraits[i];
-		kCondition.iTrait = resolveConditionalType(m_aszConditionalFreeTraitTypes[i * iNumTypes], GC.getNumTraitInfos());
-		kCondition.iStateReligion = resolveConditionalType(m_aszConditionalFreeTraitTypes[i * iNumTypes + 1], GC.getNumReligionInfos());
-		kCondition.iEraMin = resolveConditionalType(m_aszConditionalFreeTraitTypes[i * iNumTypes + 2], GC.getNumEraInfos());
-		kCondition.iEraMax = resolveConditionalType(m_aszConditionalFreeTraitTypes[i * iNumTypes + 3], GC.getNumEraInfos());
-		kCondition.iPrereqCivic = resolveConditionalType(m_aszConditionalFreeTraitTypes[i * iNumTypes + 4], GC.getNumCivicInfos());
-		kCondition.iPrereqBonus = resolveConditionalType(m_aszConditionalFreeTraitTypes[i * iNumTypes + 5], GC.getNumBonusInfos());	// added by Trait Workshop
-		kCondition.iPrereqBuildingClass = resolveConditionalType(m_aszConditionalFreeTraitTypes[i * iNumTypes + 6], GC.getNumBuildingClassInfos());	// added by Trait Workshop
+		kCondition.iTrait = resolveConditionalType(m_aszConditionalFreeTraitTypes[i * iNumTypes], GC.getNumTraitInfos(), szConditionsWhere);
+		kCondition.resolveConditions(m_aszConditionalFreeTraitTypes, i * iNumTypes + 1, szConditionsWhere);
 		if (kCondition.iTrait != NO_TRAIT)
 		{
 			aConditions.push_back(kCondition);

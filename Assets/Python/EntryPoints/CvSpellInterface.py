@@ -22,17 +22,17 @@ gc = CyGlobalContext()
 def canCast(argsList):
 	pCaster, eSpell = argsList
 	spell = gc.getSpellInfo(eSpell)
-	return eval(compileHookExpression(spell.getPyRequirement()))
+	return evalHook(spell.getType(), 'PyRequirement', spell.getPyRequirement(), globals(), locals())
 
 def cast(argsList):
 	pCaster, eSpell = argsList
 	spell = gc.getSpellInfo(eSpell)
-	eval(compileHookExpression(spell.getPyResult()))
+	evalHook(spell.getType(), 'PyResult', spell.getPyResult(), globals(), locals())
 
 def miscast(argsList):
 	pCaster, eSpell = argsList
 	spell = gc.getSpellInfo(eSpell)
-	eval(compileHookExpression(spell.getPyMiscast()))
+	evalHook(spell.getType(), 'PyMiscast', spell.getPyMiscast(), globals(), locals())
 
 ## Common functions for PyRequirement
 

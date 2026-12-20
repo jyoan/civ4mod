@@ -19,6 +19,7 @@
 | [trait-religion.md](trait-religion.md) | 都市の宗教、宣教師、宗教の伝播、他国の文化による不満。 |
 | [trait-diplomacy.md](trait-diplomacy.md) | 他国の情報、接触前の諜報、AI の態度、交易（取引を含む）、属国、ユニットの貸与、バチカン宮殿と国連の決議（破門・十字軍）。 |
 | [trait-rules.md](trait-rules.md) | 社会制度、技術、陳腐化、固有ユニット、急ぎ、ランダムイベント、そのほかのゲームルール。 |
+| [actions.md](actions.md) | `Actions`: 出来事の効果（都市を建設した、遺産を完成させた、宣戦されたなど）を XML だけで書く方法。Python を書く前に、まずここを読んでください。 |
 | [trait-hooks.md](trait-hooks.md) | Python のフック（`PyOn...`）、`CvHookUtils.py` の共通関数、一時的な志向とカウンター、暦による偉人、条約圏、`ConditionalFreeTraits`。 |
 
 ### そのほかの Info
@@ -54,7 +55,7 @@
 | やりたいこと | 読む章 |
 |---|---|
 | 文明に新しいボーナスや新しいルールを与える | 志向の章。上の表から分野を探す。 |
-| 出来事が起きたときに 1 回だけ何かをする（都市の建設、技術の獲得、宣戦など） | `trait-hooks.md`（志向）、`improvement-civic.md` の末尾のフック（技術・社会制度・ユニット）。 |
+| 出来事が起きたときに 1 回だけ何かをする（都市の建設、技術の獲得、宣戦など） | `actions.md`（志向。Python なし）、`trait-hooks.md`（志向。Python）、`improvement-civic.md` の末尾のフック（技術・社会制度・ユニット）。 |
 | 固有の建物・ユニット・施設・社会制度・資源を作る | `building-civ.md`、`unit.md`、`improvement-civic.md`（固有版は `PrereqOrTraits` か置換のタグ）。 |
 | 戦闘を変える昇進を作る | `promotion-combat.md`、`promotion.md`。 |
 | 呪文やユニットの行動を足す | `spell.md`。 |

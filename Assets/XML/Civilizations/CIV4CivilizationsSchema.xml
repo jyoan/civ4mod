@@ -1542,6 +1542,153 @@
 	<ElementType name="ConditionalFreeTraits" content="eltOnly">
 		<element type="ConditionalFreeTrait" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<!-- Trait tags: Actions (what happens at an event, without Python: CvActions.cpp). When is the tag of a Python hook without
+	     "Py". The tags in If and Do can be in any order -->
+	<ElementType name="When" content="textOnly"/>
+	<ElementType name="Techs" content="eltOnly">
+		<element type="TechType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="ReligionType" content="textOnly"/>
+	<ElementType name="Religions" content="eltOnly">
+		<element type="ReligionType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="CorporationType" content="textOnly"/>
+	<ElementType name="Corporations" content="eltOnly">
+		<element type="CorporationType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="ProjectType" content="textOnly"/>
+	<ElementType name="Projects" content="eltOnly">
+		<element type="ProjectType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="Civics" content="eltOnly">
+		<element type="CivicType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="Improvements" content="eltOnly">
+		<element type="ImprovementType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="Promotions" content="eltOnly">
+		<element type="PromotionType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="bConquest" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bFirst" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bAggressor" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bAttacker" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bCapitulated" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bBarbarian" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iChance" content="textOnly" dt:type="int"/>
+	<ElementType name="iEveryTurns" content="textOnly" dt:type="int"/>
+	<ElementType name="iEveryTimes" content="textOnly" dt:type="int"/>
+	<ElementType name="iMaxTimes" content="textOnly" dt:type="int"/>
+	<ElementType name="bOncePerTurn" content="textOnly" dt:type="boolean"/>
+	<ElementType name="If" content="eltOnly" order="many">
+		<element type="UnitClasses"/>
+		<element type="BuildingClasses"/>
+		<element type="Techs"/>
+		<element type="Religions"/>
+		<element type="Corporations"/>
+		<element type="Projects"/>
+		<element type="Civics"/>
+		<element type="Improvements"/>
+		<element type="Promotions"/>
+		<element type="bConquest"/>
+		<element type="bTrade"/>
+		<element type="bFirst"/>
+		<element type="bAggressor"/>
+		<element type="bAttacker"/>
+		<element type="bCapitulated"/>
+		<element type="bBarbarian"/>
+		<element type="CityCondition"/>
+		<element type="bAtWar"/>
+		<element type="bAtPeace"/>
+		<element type="bDefensiveWar"/>
+		<element type="StateReligion"/>
+		<element type="bNoStateReligion"/>
+		<element type="EraMin"/>
+		<element type="EraMax"/>
+		<element type="PrereqCivic"/>
+		<element type="bFavoriteCivic"/>
+		<element type="iMinUnitsKilled"/>
+		<element type="iMinCitiesConquered"/>
+		<element type="PrereqTech"/>
+		<element type="bGoldenAge"/>
+		<element type="bNoGoldenAge"/>
+		<element type="bAnarchy"/>
+		<element type="bNoAnarchy"/>
+		<element type="iMinCities"/>
+		<element type="iMaxCities"/>
+		<element type="PrereqBonus"/>
+		<element type="PrereqBuildingClass"/>
+		<element type="bVassal"/>
+		<element type="bHasVassal"/>
+		<element type="iMinScoreRank"/>
+		<element type="PyCondition"/>
+		<element type="PyConditionText"/>
+		<element type="iChance"/>
+		<element type="iEveryTurns"/>
+		<element type="iEveryTimes"/>
+		<element type="iMaxTimes"/>
+		<element type="bOncePerTurn"/>
+	</ElementType>
+	<ElementType name="Target" content="textOnly"/>
+	<ElementType name="SpeedScale" content="textOnly"/>
+	<ElementType name="iGold" content="textOnly" dt:type="int"/>
+	<ElementType name="iResearch" content="textOnly" dt:type="int"/>
+	<ElementType name="iGoldenAgePercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iGreatGeneralPoints" content="textOnly" dt:type="int"/>
+	<ElementType name="iTraitTurns" content="textOnly" dt:type="int"/>
+	<ElementType name="iGreatPeoplePoints" content="textOnly" dt:type="int"/>
+	<ElementType name="iPopulation" content="textOnly" dt:type="int"/>
+	<ElementType name="iProduction" content="textOnly" dt:type="int"/>
+	<ElementType name="iFood" content="textOnly" dt:type="int"/>
+	<ElementType name="iCulture" content="textOnly" dt:type="int"/>
+	<ElementType name="iHappyTurns" content="textOnly" dt:type="int"/>
+	<ElementType name="iAngerTurns" content="textOnly" dt:type="int"/>
+	<ElementType name="iMissionaries" content="textOnly" dt:type="int"/>
+	<ElementType name="iExecutives" content="textOnly" dt:type="int"/>
+	<ElementType name="FreeTraits" content="eltOnly">
+		<element type="TraitType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="GreatPersonClassType" content="textOnly"/>
+	<ElementType name="Python" content="textOnly"/>
+	<ElementType name="PythonText" content="textOnly"/>
+	<ElementType name="Message" content="textOnly"/>
+	<ElementType name="Do" content="eltOnly" order="many">
+		<element type="Target"/>
+		<element type="CityCondition"/>
+		<element type="SpeedScale"/>
+		<element type="iGold"/>
+		<element type="iResearch"/>
+		<element type="iGoldenAgePercent"/>
+		<element type="iGreatGeneralPoints"/>
+		<element type="iTraitTurns"/>
+		<element type="iGreatPeoplePoints"/>
+		<element type="iPopulation"/>
+		<element type="iProduction"/>
+		<element type="iFood"/>
+		<element type="iCulture"/>
+		<element type="iHappyTurns"/>
+		<element type="iAngerTurns"/>
+		<element type="iNumUnits"/>
+		<element type="iMissionaries"/>
+		<element type="iExecutives"/>
+		<element type="FreeTraits"/>
+		<element type="GreatPersonClassType"/>
+		<element type="BuildingClasses"/>
+		<element type="UnitClasses"/>
+		<element type="Python"/>
+		<element type="PythonText"/>
+		<element type="Message"/>
+	</ElementType>
+	<ElementType name="bHidden" content="textOnly" dt:type="boolean"/>
+	<ElementType name="Action" content="eltOnly">
+		<element type="When"/>
+		<element type="If" minOccurs="0"/>
+		<element type="Do"/>
+		<element type="bHidden" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="Actions" content="eltOnly">
+		<element type="Action" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<!-- Trait tags: Python hooks -->
 	<ElementType name="PyOnGameStart" content="textOnly"/>
 	<ElementType name="PyOnBeginTurn" content="textOnly"/>
@@ -1825,7 +1972,8 @@
 		<element type="Events" minOccurs="0"/>
 		<element type="TraitGain" minOccurs="0"/>
 		<element type="ConditionalFreeTraits" minOccurs="0"/>
-		<!-- Python hooks -->
+		<!-- Actions and Python hooks -->
+		<element type="Actions" minOccurs="0"/>
 		<element type="PyOnGameStart" minOccurs="0"/>
 		<element type="PyOnBeginTurn" minOccurs="0"/>
 		<element type="PyOnCityFounded" minOccurs="0"/>

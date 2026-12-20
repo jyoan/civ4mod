@@ -16,6 +16,8 @@
 #pragma warning( disable: 4251 )		// needs to have dll-interface to be used by clients of class
 #pragma warning( disable: 4127 )
 
+#include "CvActions.h"	// added by Trait Workshop
+
 class CvXMLLoadUtility;
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -5177,7 +5179,14 @@ struct ConditionalFreeTrait
 	int iMinScoreRank;		// 0: no limit. The score rank of the player is this or lower (1: the top) (added by Trait Workshop)
 	CvString szPyCondition;	// empty: any. A Python expression of EntryPoints/CvHookInterface.py, true or false (added by Trait Workshop)
 	CvString szPyConditionText;	// the text key that describes PyCondition in the help (empty: a generic text)
+
+	// The conditions are also those of If of the Actions (CvActions.cpp)
+	ConditionalFreeTrait();		// no condition
+	void readConditions(CvXMLLoadUtility* pXML, std::vector<CvString>& aszTypes);	// appends NUM_CONDITION_TYPES types as strings
+	void resolveConditions(const std::vector<CvString>& aszTypes, int iFirst, const char* szWhere);	// the types from iFirst on. szWhere: for the message of a mistake
 };
+
+const int NUM_CONDITION_TYPES = 6;		// ConditionalFreeTrait::readConditions
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //
@@ -5746,6 +5755,13 @@ public:
 	int getNumConditionalFreeTraits() const;		// Exposed to Python
 	int getConditionalFreeTraitType(int i) const;	// Exposed to Python
 	const ConditionalFreeTrait& getConditionalFreeTrait(int i) const;
+	const TCHAR* getConditionalFreeTraitPyCondition(int i) const;	// Exposed to Python
+	const CvActionList& getActions() const;		// added by Trait Workshop: Actions (CvActions.h)
+	int getNumActions() const;					// Exposed to Python
+	const char* getActionWhen(int i) const;			// Exposed to Python: "OnCityFounded"
+	const char* getActionPython(int i) const;		// Exposed to Python: Do/Python
+	const char* getActionPyCondition(int i) const;	// Exposed to Python: If/PyCondition
+	void resolveActions(int iTrait);			// after all the infos are loaded
 	int isFreePromotionUnitCombat(int i) const;			
 
 	// FreePromotionSets: each set gives its promotions to its unit combats
@@ -6213,6 +6229,7 @@ protected:
 	int m_iGlobalSpaceProductionModifier;	// added by Trait Workshop: BuildingEffects/iGlobalSpaceProductionModifier
 	int m_iLaunchDelayPercent;	// added by Trait Workshop: Spaceship/iLaunchDelayPercent
 	int m_iLaunchSuccessChange;	// added by Trait Workshop: Spaceship/iLaunchSuccessChange
+	CvActionList m_kActions;		// added by Trait Workshop
 	std::vector<ConditionalFreeTrait> m_aConditionalFreeTraits;
 	std::vector<CvString> m_aszConditionalFreeTraitTypes;	// read() keeps the types as strings until readPass3() (traits
 														// after this one, civics): 5 per item (trait, state religion, eras, civic)
