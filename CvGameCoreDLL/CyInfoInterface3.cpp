@@ -10,6 +10,8 @@
 // in this file overflow MSVC 7.1 (fatal error C1204)
 void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInfoBase> >& kTraitInfo);
 void CyInfoPythonInterfaceProject2(python::class_<CvProjectInfo, python::bases<CvInfoBase> >& kProjectInfo);
+void CyInfoPythonInterfaceReligion2(python::class_<CvReligionInfo, python::bases<CvInfoBase> >& kReligionInfo);
+void CyInfoPythonInterfaceCorporation2(python::class_<CvCorporationInfo, python::bases<CvInfoBase> >& kCorporationInfo);
 
 void CyInfoPythonInterface3()
 {
@@ -237,7 +239,8 @@ void CyInfoPythonInterface3()
 		;
 	CyInfoPythonInterfaceProject2(kProjectInfo);	// added by Trait Workshop
 
-	python::class_<CvReligionInfo, python::bases<CvInfoBase> >("CvReligionInfo")
+	python::class_<CvReligionInfo, python::bases<CvInfoBase> > kReligionInfo("CvReligionInfo");
+	kReligionInfo
 		.def("getChar", &CvReligionInfo::getChar, "int ()")
 		.def("getHolyCityChar", &CvReligionInfo::getHolyCityChar, "int ()")
 		.def("getTechPrereq", &CvReligionInfo::getTechPrereq, "int ()")
@@ -260,8 +263,10 @@ void CyInfoPythonInterface3()
 		.def("getHolyCityCommerce", &CvReligionInfo::getHolyCityCommerce, "int (int i)")
 		.def("getStateReligionCommerce", &CvReligionInfo::getStateReligionCommerce, "int (int i)")
 		;
+	CyInfoPythonInterfaceReligion2(kReligionInfo);	// added by Trait Workshop
 
-	python::class_<CvCorporationInfo, python::bases<CvInfoBase> >("CvCorporationInfo")
+	python::class_<CvCorporationInfo, python::bases<CvInfoBase> > kCorporationInfo("CvCorporationInfo");
+	kCorporationInfo
 		.def("getChar", &CvCorporationInfo::getChar, "int ()")
 		.def("getHeadquarterChar", &CvCorporationInfo::getHeadquarterChar, "int ()")
 		.def("getTechPrereq", &CvCorporationInfo::getTechPrereq, "int ()")
@@ -282,6 +287,7 @@ void CyInfoPythonInterface3()
 		.def("getCommerceProduced", &CvCorporationInfo::getCommerceProduced, "int (int i)")
 		.def("getYieldProduced", &CvCorporationInfo::getYieldProduced, "int (int i)")
 		;
+	CyInfoPythonInterfaceCorporation2(kCorporationInfo);	// added by Trait Workshop
 
 	python::class_<CvTraitInfo, python::bases<CvInfoBase> > kTraitInfo("CvTraitInfo");
 	kTraitInfo

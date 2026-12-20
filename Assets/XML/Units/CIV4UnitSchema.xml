@@ -930,6 +930,8 @@
 	<ElementType name="PyOnPillage" content="textOnly"/>
 	<ElementType name="PyOnCityCaptured" content="textOnly"/>
 	<ElementType name="PyOnPromoted" content="textOnly"/>
+	<ElementType name="PyOnSpreadReligion" content="textOnly"/>
+	<ElementType name="PyOnSpreadCorporation" content="textOnly"/>
 	<ElementType name="UnitInfo" content="eltOnly">
 		<element type="Class"/>
 		<element type="Type"/>
@@ -1102,6 +1104,8 @@
 		<element type="PyOnPillage" minOccurs="0"/>
 		<element type="PyOnCityCaptured" minOccurs="0"/>
 		<element type="PyOnPromoted" minOccurs="0"/>
+		<element type="PyOnSpreadReligion" minOccurs="0"/>
+		<element type="PyOnSpreadCorporation" minOccurs="0"/>
 		<element type="iStationedAttitudeChange" minOccurs="0"/>
 		<element type="iUpgradeDiscount" minOccurs="0"/>
 		<element type="iGreatWorkOccupationTurns" minOccurs="0"/>
@@ -1510,6 +1514,8 @@
 		<element type="PyOnPillage" minOccurs="0"/>
 		<element type="PyOnCityCaptured" minOccurs="0"/>
 		<element type="PyOnPromoted" minOccurs="0"/>
+		<element type="PyOnSpreadReligion" minOccurs="0"/>
+		<element type="PyOnSpreadCorporation" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="PromotionInfos" content="eltOnly">
 		<element type="PromotionInfo" maxOccurs="*"/>

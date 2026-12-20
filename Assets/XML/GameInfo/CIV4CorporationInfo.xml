@@ -244,6 +244,54 @@
 			<MovieSound>NONE</MovieSound>
 			<Sound>AS2D_BUILD_BANK</Sound>
 		</CorporationInfo>
+		<CorporationInfo>
+			<Type>CORPORATION_TEST_EVENTS</Type>
+			<Description>TXT_KEY_CORPORATION_TEST_EVENTS</Description>
+			<Civilopedia>TXT_KEY_CLAUDE_TEST_PEDIA</Civilopedia>
+			<TechPrereq>TECH_TEST_FOUNDING</TechPrereq>
+			<FreeUnitClass>UNITCLASS_TEST_EXECUTIVE</FreeUnitClass>
+			<iSpreadFactor>200</iSpreadFactor>
+			<iSpreadCost>50</iSpreadCost>
+			<iMaintenance>0</iMaintenance>
+			<!-- A city needs the resource to spread the corporation to it: TRAIT_TEST_EVENTS gives it to the capital's trade network -->
+			<PrereqBonuses>
+				<BonusType>BONUS_TEST</BonusType>
+			</PrereqBonuses>
+			<HeadquarterCommerces>
+				<iHeadquarterCommerce>4</iHeadquarterCommerce>
+				<iHeadquarterCommerce>0</iHeadquarterCommerce>
+				<iHeadquarterCommerce>0</iHeadquarterCommerce>
+			</HeadquarterCommerces>
+			<BonusProduced>NONE</BonusProduced>
+			<CommercesProduced>
+				<iCommerceProduced>0</iCommerceProduced>
+			</CommercesProduced>
+			<YieldsProduced>
+				<iYieldProduced>0</iYieldProduced>
+			</YieldsProduced>
+			<Button>,Art/Interface/Buttons/TechTree/Corporation.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,1,6</Button>
+			<MovieFile>NONE</MovieFile>
+			<MovieSound>NONE</MovieSound>
+			<Sound>AS2D_BUILD_BANK</Sound>
+			<!-- No place of its own in the font: the symbols of the first corporation -->
+			<FontSymbolOf>CORPORATION_1</FontSymbolOf>
+			<PyOnFounded>showMessage(pPlayer, 'TXT_KEY_TEST_EVENTS_PYTHON', ('Corporation PyOnFounded', pCity.getName()))</PyOnFounded>
+			<PyOnSpread>showMessage(pPlayer, 'TXT_KEY_TEST_EVENTS_PYTHON', ('Corporation PyOnSpread', pCity.getName()))</PyOnSpread>
+			<Actions>
+				<Action>
+					<When>OnFounded</When>
+					<Do>
+						<iGold>73</iGold>
+					</Do>
+				</Action>
+				<Action>
+					<When>OnSpread</When>
+					<Do>
+						<iGold>74</iGold>
+					</Do>
+				</Action>
+			</Actions>
+		</CorporationInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<CorporationInfo>
 			<Type>CORPORATION_VOC</Type>

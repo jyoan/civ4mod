@@ -6,6 +6,9 @@
 // These are simple enough to be exposed directly - no wrappers
 //
 
+// The getters of CvImprovementInfo added by Trait Workshop (the Python hooks and the Actions), in CyInfoInterface4.cpp
+void CyInfoPythonInterfaceImprovement2(python::class_<CvImprovementInfo, python::bases<CvInfoBase> >& kImprovementInfo);
+
 void CyInfoPythonInterface2()
 {
 	OutputDebugString("Python Extension Module - CyInfoPythonInterface2\n");
@@ -283,7 +286,8 @@ void CyInfoPythonInterface2()
 		.def("getYieldChange", &CvImprovementBonusInfo::getYieldChange, "int (int i)")
 		;
 
-	python::class_<CvImprovementInfo, python::bases<CvInfoBase> >("CvImprovementInfo")
+	python::class_<CvImprovementInfo, python::bases<CvInfoBase> > kImprovementInfo("CvImprovementInfo");
+	kImprovementInfo
 
 		.def("getTilesPerGoody", &CvImprovementInfo::getTilesPerGoody, "int ()")
 		.def("getGoodyUniqueRange", &CvImprovementInfo::getGoodyUniqueRange, "int ()")
@@ -377,6 +381,7 @@ void CyInfoPythonInterface2()
 		.def("getTechYieldChanges", &CvImprovementInfo::getTechYieldChanges, "int (int i, int j)")
 		.def("getRouteYieldChanges", &CvImprovementInfo::getRouteYieldChanges, "int (int i, int j)")
 		;
+	CyInfoPythonInterfaceImprovement2(kImprovementInfo);	// added by Trait Workshop
 
 	python::class_<CvBonusClassInfo, python::bases<CvInfoBase> >("CvBonusClassInfo")
 		.def("getUniqueRange", &CvBonusClassInfo::getUniqueRange)

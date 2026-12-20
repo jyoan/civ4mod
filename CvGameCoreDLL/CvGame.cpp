@@ -5275,6 +5275,7 @@ void CvGame::makeCorporationFounded(CorporationTypes eIndex, PlayerTypes ePlayer
 		if (ePlayer != NO_PLAYER && pHeadquarters != NULL && isFinalInitialized() && !gDLL->GetWorldBuilderMode())
 		{
 			GET_PLAYER(ePlayer).doTraitPythonHook(TRAIT_PYHOOK_CORPORATION_FOUNDED, CvTraitHookArgs().addCity(pHeadquarters).addInt(eIndex));
+			GET_PLAYER(ePlayer).doCorporationEvent(eIndex, CORPORATION_EVENT_FOUNDED, pHeadquarters);	// OnFounded of the corporation (added by Trait Workshop)
 		}
 	}
 }

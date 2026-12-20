@@ -10827,6 +10827,7 @@ void CvCity::setHasReligion(ReligionTypes eIndex, bool bNewValue, bool bAnnounce
 			if (bAnnounce && GC.getGameINLINE().isFinalInitialized() && !(gDLL->GetWorldBuilderMode()))
 			{
 				GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_RELIGION_SPREAD, CvTraitHookArgs().addCity(this).addInt(eIndex));
+				GET_PLAYER(getOwnerINLINE()).doReligionEvent(eIndex, RELIGION_EVENT_SPREAD, this);	// OnSpread of the religion (added by Trait Workshop)
 			}
 		}
 		else
@@ -11015,6 +11016,12 @@ void CvCity::setHasCorporation(CorporationTypes eIndex, bool bNewValue, bool bAn
 
 			// PyOnCorporationSpread of the traits of the owner (added by Trait Workshop)
 			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_CORPORATION_SPREAD, CvTraitHookArgs().addCity(this).addInt(eIndex));
+
+			// OnSpread of the corporation (added by Trait Workshop): not before the game starts, nor in the world builder
+			if (GC.getGameINLINE().isFinalInitialized() && !(gDLL->GetWorldBuilderMode()))
+			{
+				GET_PLAYER(getOwnerINLINE()).doCorporationEvent(eIndex, CORPORATION_EVENT_SPREAD, this);
+			}
 		}
 		else
 		{
@@ -11564,6 +11571,7 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 
 			// PyOnProjectBuilt of the traits of the owner (added by Trait Workshop): after the effects of the project
 			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_PROJECT_BUILT, CvTraitHookArgs().addCity(this).addInt(eCreateProject));
+			GET_PLAYER(getOwnerINLINE()).doProjectEvent(eCreateProject, this);	// OnBuilt of the project (added by Trait Workshop)
 
 			if (GC.getProjectInfo(eCreateProject).isSpaceship())
 			{

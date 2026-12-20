@@ -795,6 +795,10 @@
 - 2026-11-24。検証用スパイだけ。
 - 戦争中の文明の都市にいるときに使える（`reqInWarEnemyCity`）。その文明と和平し、術者は消える（`spellForcePeaceWithCityOwner`）
 
+## `TRAIT_TEST_EVENTS` の `FreeBonuses`（検証用企業の前提の資源）
+
+- 2026-12-20。`TRAIT_TEST_EVENTS` に `BONUS_TEST` を 1 つ与える `FreeBonuses` を足した（検証用企業 `CORPORATION_TEST_EVENTS` の前提の資源。ほかの検証には影響しない）。
+
 ## `BUILDING_TEST_EVENTS` / `BUILDINGCLASS_TEST_EVENTS`（検証用建造物（Actions））
 
 - 2026-12-20。V3 のトリガーの段階 C1 の、`BuildingInfo/Actions` と建造物のフックの確認用（複製元は検証用建造物 `BUILDING_TEST`。費用 10）。`TRAIT_TEST_EVENTS` を持つ（社会制度 `CIVIC_TEST_EVENTS` を採用している）間だけ建てられる。
@@ -816,3 +820,22 @@
 - Python のフック: `PyOnDiscovered`（`[検証] …` と `bFirst` が出る）。
 - 説明文は自動。
 - 確かめ方: 技術画面の 1 列目の下の方で研究する（最初に得たチームなら +61 と +62、遅れたら +61 だけ。AI は研究しにくいので、普通は最初になる）。ワールドビルダーで与えても起きない（仕様）。時代を進めて始めると、古代の技術は全文明が持った状態で始まるので研究できない（古代で始める）。
+
+## `TECH_TEST_FOUNDING`・`RELIGION_TEST_EVENTS`・`CORPORATION_TEST_EVENTS`（検証用技術（創始）・検証用宗教（Actions）・検証用企業（Actions））
+
+- 2026-12-20。V3 のトリガーの段階 C2 の、`ReligionInfo/Actions`・`CorporationInfo/Actions` の確認用。技術 `TECH_TEST_FOUNDING`（複製元は `TECH_TEST_EVENTS`。技術ツリーの `iGridX` 1・`iGridY` 21。研究できる。費用 10・AI 評価 -10000）を研究したチームが、検証用の宗教と企業を創始する（`TechPrereq`）。
+- 宗教（複製元はユダヤ教。`CIV4ReligionInfo.xml` は本体から複製した）: 記号はユダヤ教のもの（`FontSymbolOf`。新しい宗教がフォントの升を取ると、あとの企業の記号がずれる）。自由ユニット（`FreeUnitClass`）は検証用宣教師 2 人。`OnFounded` 資金 +71、`OnSpread` 資金 +72（創始のときの聖都にも起きるので、創始で +72 と +71 が出る）。Python のフック `PyOnFounded`・`PyOnSpread`（`[検証] …` と都市の名前）。
+- 企業（複製元は企業 1。維持費 0・産出 0）: 記号は企業 1 のもの（`FontSymbolOf`）。前提の資源は `BONUS_TEST`（都市にその資源がないと広められない）で、`TRAIT_TEST_EVENTS` が `FreeBonuses` で 1 つ与える（首都の交易網。道か海でつながった都市に届く）。広めるのに資金 50 が要る。自由ユニットは検証用経営者 2 人。`OnFounded` 資金 +73、`OnSpread` 資金 +74。Python のフックは同じ。
+- 検証用宣教師・検証用経営者（`UNITCLASS_TEST_MISSIONARY`・`UNIT_TEST_MISSIONARY`、`UNITCLASS_TEST_EXECUTIVE`・`UNIT_TEST_EXECUTIVE`。複製元はユダヤ教の宣教師と企業 1 の経営者）: 検証用宗教・企業を必ず広める（`iReligionSpread`・`iCorporationSpread` 100）。作れない（`iCost` -1）。広めると `OnSpreadReligion` 資金 +81（宣教師）、`OnSpreadCorporation` 資金 +82（経営者）と、Python のフック（`[検証] …` に都市の名前と宗教・企業の名前）。広める都市の持ち主には宗教・企業の `OnSpread`（+72・+74）が起きるので、自分の都市に広めると +81 と +72 の両方が入る。
+- 確かめ方: 検証用文明で `TECH_TEST_FOUNDING` を研究する（宗教と企業の `OnFounded`、聖都の `OnSpread`）→ 自由ユニットの宣教師・経営者をほかの都市に入れて広める（`OnSpread`）。古代より後の時代で始めると、古代の技術は全文明が持った状態で始まるので研究できない。
+
+## `PROJECT_TEST_EVENTS`（検証用プロジェクト（Actions））
+
+- 2026-12-20。`ProjectInfo/Actions` の確認用（複製元は `PROJECT_TEST_TREATY`。前提の志向 `TRAIT_TEST_EVENTS`、技術の前提なし、費用 20、チームの上限なし）。
+- `OnBuilt` 資金 +75、海沿いの都市なら続けて +79（`CityCondition` の `bCoastal`）。Python のフック `PyOnBuilt`。
+
+## `IMPROVEMENT_TEST_EVENTS`・`BUILD_TEST_EVENTS`（検証用施設（Actions））
+
+- 2026-12-20。`ImprovementInfo/Actions` の確認用（複製元は工房。草原・平原の平地。前提の志向 `TRAIT_TEST_EVENTS`。`ReplacedBuild` が `BUILD_WORKSHOP` なので、その志向を持つプレイヤーの労働者は工房の代わりにこの作業を作る。作業時間は 1 ターンほど）。
+- `OnBuilt` 資金 +76、ユニットが労働者（`UNITCLASS_WORKER`）なら続けて +80（`UnitCondition`）。`OnPillage` 資金 +77。`OnPillaged` 資金 +78。Python のフック: `PyOnBuilt`・`PyOnPillage`（`iPlotOwner`）・`PyOnPillaged`（`iPillager`）が `[検証] …` と出る。
+- 確かめ方: `CIVIC_TEST_EVENTS` を採用して労働者で作る（+76 と +80）→ 検証用の戦士などで略奪する（+77。国境内なら `iPlotOwner` に持ち主）。`OnPillaged` は、他のプレイヤーのユニットに自分の領土の施設を略奪されたときで、略奪される側のプレイヤーにしか出ない（AI に略奪されるのを待つか、人間のプレイヤーが 2 人いる場合で確かめる。難しければ省略）。

@@ -1,6 +1,6 @@
 # Actions（Python なしで書く、出来事の効果）
 
-`Actions` を使うと、ゲーム中に何かが起きたときに志向・ユニット・昇進・建造物・技術・社会制度の効果を起こせます。都市を建設したらユニットを得る、宣戦されたら数ターンだけ別の志向を得る、戦闘に勝ったら回復する、施設を作ったら資金を得る、といったものです。書くのは XML だけで、説明文は自動で出ます。v3 で加わった機能です。
+`Actions` を使うと、ゲーム中に何かが起きたときに志向・ユニット・昇進・建造物・技術・社会制度・宗教・企業・プロジェクト・施設の効果を起こせます。都市を建設したらユニットを得る、宣戦されたら数ターンだけ別の志向を得る、戦闘に勝ったら回復する、施設を作ったら資金を得る、といったものです。書くのは XML だけで、説明文は自動で出ます。v3 で加わった機能です。
 
 | 書く場所 | ファイル | スキーマ | 使える出来事 |
 |---|---|---|---|
@@ -10,6 +10,10 @@
 | `BuildingInfo/Actions` | `CIV4BuildingInfos.xml` | `CIV4BuildingsSchema.xml` | [建造物・技術・社会制度の出来事](#建造物技術社会制度の出来事)（4 個） |
 | `TechInfo/Actions` | `CIV4TechInfos.xml` | `CIV4TechnologiesSchema.xml` | 同じ項（1 個） |
 | `CivicInfo/Actions` | `CIV4CivicInfos.xml` | `CIV4GameInfoSchema.xml` | 同じ項（3 個） |
+| `ReligionInfo/Actions` | `CIV4ReligionInfo.xml` | `CIV4GameInfoSchema.xml` | [宗教・企業・プロジェクト・施設の出来事](#宗教企業プロジェクト施設の出来事)（2 個） |
+| `CorporationInfo/Actions` | `CIV4CorporationInfo.xml` | `CIV4GameInfoSchema.xml` | 同じ項（2 個） |
+| `ProjectInfo/Actions` | `CIV4ProjectInfo.xml` | `CIV4GameInfoSchema.xml` | 同じ項（1 個） |
+| `ImprovementInfo/Actions` | `CIV4ImprovementInfos.xml` | `CIV4TerrainSchema.xml` | 同じ項（3 個） |
 
 Action で足りないときは、Python のフック（志向は [trait-hooks.md](trait-hooks.md)、ユニットと昇進は下の表）を使うか、効果だけを Python で書きます（下の `Python`）。ゲーム中ずっと効く数値（産出・戦闘力・維持費など）は Action ではなく、ほかの章のタグです。
 
@@ -76,6 +80,8 @@ Action で足りないときは、Python のフック（志向は [trait-hooks.m
 | `OnPillage` | 施設か道を略奪した。 | `pPlot`、`eImprovement`、`eRoute`、`iPlotOwner`（なければ -1） |
 | `OnCityCaptured` | 敵の都市に入って占領した（その場で壊したときは起きません）。 | `pCity`、`iOldOwner` |
 | `OnPromoted` | 生まれたあとに昇進を得た。`PromotionInfo` では、その昇進を得たときだけです。 | `ePromotion` |
+| `OnSpreadReligion` | 宣教師などが、いる都市に宗教を広めた（失敗したときは起きません）。都市にはもうその宗教があります。そのあと、ユニットは使い切られます。広まった都市の持ち主に起きる、宗教の `OnSpread` とは別です（持ち主が別の文明でも、広めた側に起きます）。 | `pCity`、`eReligion` |
+| `OnSpreadCorporation` | 経営者などが、いる都市に企業を広めた（失敗したときは起きません）。ほかは `OnSpreadReligion` と同じです。 | `pCity`、`eCorporation` |
 
 - ユニットの種類の Action とフックが先、昇進のものが後です。途中でユニットが死ぬことになったら、残りは動きません。
 - 戦闘では、戦闘中に持っていた昇進で判定します。戦闘で外れる昇進の Action も動きます。
@@ -103,6 +109,28 @@ Action で足りないときは、Python のフック（志向は [trait-hooks.m
 - ゲーム開始時の技術と社会制度、ワールドビルダーでは起きません。
 - 回数（`iEveryTimes`・`iMaxTimes`・`bOncePerTurn`）は、建造物の `OnBuilt` と `OnBeginTurn` では**都市ごと**に数えます（都市が持ち主を変えると、新しい都市として数え直します）。`OnCityAcquired`・`OnCityLost`、技術、社会制度はプレイヤーごとです。
 - 都市の条件（`CityCondition`）は、出来事の都市に対して調べます（技術と社会制度は首都）。新しいユニットは、出来事の都市に出ます（技術と社会制度は首都）。
+- 効果は AI も受けます。
+
+### 宗教・企業・プロジェクト・施設の出来事
+
+`ReligionInfo`・`CorporationInfo`・`ProjectInfo`・`ImprovementInfo` に書きます。建造物などと同じく、その `Info` 自身についての出来事だけで、どの宗教・企業・プロジェクト・施設かを指す条件（`Religions`・`Corporations`・`Projects`・`Improvements`）は使えません。`CIV4ReligionInfo.xml` は Mod に入っていないので、書くときは本体のファイル（`Beyond the Sword(J)\Assets\XML\GameInfo\`）を同じ場所に複製してから足します。
+
+| Info | 出来事 | いつ起きるか | 名前 |
+|---|---|---|---|
+| 宗教 | `OnFounded` | その宗教を創始した。創始したプレイヤーが主役で、都市は聖都。自由ユニットのあと。 | `pCity` |
+| 宗教 | `OnSpread` | その宗教が都市に広まった（広まったと知らされるときだけ。都市が持ち主を変えても持ち続ける宗教は含みません）。創始のときの聖都にも起きます。主役は都市の持ち主。 | `pCity` |
+| 企業 | `OnFounded` | その企業を設立した。主役は設立したプレイヤーで、都市は本社。 | `pCity` |
+| 企業 | `OnSpread` | その企業が都市に広まった。主役は都市の持ち主。 | `pCity` |
+| プロジェクト | `OnBuilt` | 都市がプロジェクトを完成させた。 | `pCity` |
+| 施設 | `OnBuilt` | ユニット（労働者など）が施設を作り終えた（道だけの作業は含みません）。主役は作ったユニットの持ち主。 | `pUnit`、`pPlot` |
+| 施設 | `OnPillage` | ユニットがその施設を略奪した。主役は略奪したプレイヤー。 | `pUnit`、`pPlot`、`iPlotOwner` |
+| 施設 | `OnPillaged` | 他のプレイヤーのユニットが、自分の領土のその施設を略奪した。主役はタイルの持ち主。 | `pPlot`、`iPillager` |
+
+- 施設の `OnBuilt`・`OnPillage` では、ユニットの条件（`UnitCondition`）と、ユニットへの効果（`iExperience`・`iHeal` など）が使えます。`OnPillaged` にはユニットがありません（持ち主ではない別のプレイヤーのユニットです）。
+- 施設の `OnBuilt` は、ユニット自身の `OnImprovementBuilt` のあとに起きます。`OnPillage` は、ユニットの `OnPillage` のまえです。
+- ゲーム開始前とワールドビルダーでは起きません。回数は全部プレイヤーごとに数えます。
+- 都市の条件（`CityCondition`）と新しいユニットの出る場所は、出来事の都市（施設は首都）です。
+- 志向の `OnReligionFounded`・`OnReligionSpread`・`OnCorporationFounded`・`OnCorporationSpread`・`OnProjectBuilt` と同じ所で起き、志向のほうが先です。
 - 効果は AI も受けます。
 
 ## If: 条件

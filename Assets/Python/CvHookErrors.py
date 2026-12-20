@@ -21,7 +21,8 @@ import sys
 gc = CyGlobalContext()
 
 # The hooks that are not of an info with events: those of the traits are in HOOK_ARGUMENTS of CvTraitInterface.py, those of the units,
-# promotions, buildings, techs and civics in UNIT_HOOK_ARGUMENTS and INFO_HOOK_ARGUMENTS of CvHookInterface.py. The module that
+# promotions, buildings, techs, civics, religions, corporations, projects and improvements in UNIT_HOOK_ARGUMENTS and INFO_HOOK_ARGUMENTS
+# of CvHookInterface.py. The module that
 # evaluates the expression, the info (get...Info of CyGlobalContext), the tag, and the names the expression can use. To add a hook,
 # add its line here.
 # tools\check_hooks.py reads this list too, so keep it a plain list of strings
@@ -145,7 +146,11 @@ def allHookExpressions():
 		('Promotion', CvHookInterface, ('pPlayer', 'pUnit', 'ePromotion'), CvHookInterface.UNIT_HOOK_ARGUMENTS),
 		('Building', CvHookInterface, ('pPlayer', 'eBuilding'), CvHookInterface.INFO_HOOK_ARGUMENTS['Building']),
 		('Tech', CvHookInterface, ('pPlayer', 'eTech'), CvHookInterface.INFO_HOOK_ARGUMENTS['Tech']),
-		('Civic', CvHookInterface, ('pPlayer', 'eCivic'), CvHookInterface.INFO_HOOK_ARGUMENTS['Civic'])):
+		('Civic', CvHookInterface, ('pPlayer', 'eCivic'), CvHookInterface.INFO_HOOK_ARGUMENTS['Civic']),
+		('Religion', CvHookInterface, ('pPlayer', 'eReligion'), CvHookInterface.INFO_HOOK_ARGUMENTS['Religion']),
+		('Corporation', CvHookInterface, ('pPlayer', 'eCorporation'), CvHookInterface.INFO_HOOK_ARGUMENTS['Corporation']),
+		('Project', CvHookInterface, ('pPlayer', 'eProject'), CvHookInterface.INFO_HOOK_ARGUMENTS['Project']),
+		('Improvement', CvHookInterface, ('pPlayer', 'eImprovement'), CvHookInterface.INFO_HOOK_ARGUMENTS['Improvement'])):
 		for i in range(getattr(gc, 'getNum' + szInfo + 'Infos')()):
 			kInfo = getattr(gc, 'get' + szInfo + 'Info')(i)
 			for szTag, tNames in dArguments.items():

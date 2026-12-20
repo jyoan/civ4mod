@@ -7819,6 +7819,7 @@ void CvPlayer::foundReligion(ReligionTypes eReligion, ReligionTypes eSlotReligio
 		if (GC.getGameINLINE().isFinalInitialized() && !gDLL->GetWorldBuilderMode())
 		{
 			doTraitPythonHook(TRAIT_PYHOOK_RELIGION_FOUNDED, CvTraitHookArgs().addCity(pBestCity).addInt(eReligion));
+			doReligionEvent(eReligion, RELIGION_EVENT_FOUNDED, pBestCity);	// OnFounded of the religion (added by Trait Workshop)
 
 			// bOtherReligionsToCapital and PyOnOtherReligionFounded of the traits of the other players alive (added by this
 			// mod): the religion spreads to their capital (not for the religions founded before), then the hook with the

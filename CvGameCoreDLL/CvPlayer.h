@@ -149,6 +149,10 @@ public:
 	void doCivicEvent(CivicTypes eCivic, CivicEventTypes eEvent);	// added by Trait Workshop: OnAdopt / OnRevoke / OnBeginTurn of the civic
 	void doCivicBeginTurnEvents();	// added by Trait Workshop: OnBeginTurn of each civic of the player
 	void doBuildingCityEvents(CvCity* pNewCity, PlayerTypes eOldOwner, const int* paiOldBuildings, bool bConquest, bool bTrade);	// added by Trait Workshop: OnCityAcquired / OnCityLost of the buildings
+	void doReligionEvent(ReligionTypes eReligion, ReligionEventTypes eEvent, CvCity* pCity);	// added by Trait Workshop: OnFounded / OnSpread of the religion
+	void doCorporationEvent(CorporationTypes eCorporation, CorporationEventTypes eEvent, CvCity* pCity);	// added by Trait Workshop: OnFounded / OnSpread of the corporation
+	void doProjectEvent(ProjectTypes eProject, CvCity* pCity);	// added by Trait Workshop: OnBuilt of the project
+	void doImprovementEvent(ImprovementTypes eImprovement, ImprovementEventTypes eEvent, CvUnit* pUnit, CvPlot* pPlot, PlayerTypes eOther);	// added by Trait Workshop: OnBuilt / OnPillage / OnPillaged of the improvement
 	DllExport bool isHuman() const;																																							// Exposed to Python						
 	DllExport void updateHuman();
 	DllExport bool isBarbarian() const;																																					// Exposed to Python						

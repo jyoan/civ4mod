@@ -374,7 +374,7 @@
 
 Action で足りないときは、同じ出来事の Python のフックを使う。式は `EntryPoints\CvHookInterface.py` が評価する。そのファイルの先頭に、フックごとの呼ばれる時点・使える名前・サンプル・決まりをまとめてある。共通の関数は `CvHookUtils.py`（`gainGold`・`createUnits`・`addPromotion`・`healUnit`・`addCulture`・`isOnFeature` など。志向・呪文のフックからも使える）。
 
-タグは `PyOnCreated`、`PyOnDeath`、`PyOnCombatWin`、`PyOnCombatLoss`、`PyOnWithdraw`、`PyOnBeginTurn`、`PyOnMove`、`PyOnImprovementBuilt`、`PyOnPillage`、`PyOnCityCaptured`、`PyOnPromoted`。いつ呼ばれるかと、それぞれで使える名前は [actions.md の表](actions.md#ユニットと昇進の出来事)にある。
+タグは `PyOnCreated`、`PyOnDeath`、`PyOnCombatWin`、`PyOnCombatLoss`、`PyOnWithdraw`、`PyOnBeginTurn`、`PyOnMove`、`PyOnImprovementBuilt`、`PyOnPillage`、`PyOnCityCaptured`、`PyOnPromoted`、`PyOnSpreadReligion`、`PyOnSpreadCorporation`。いつ呼ばれるかと、それぞれで使える名前は [actions.md の表](actions.md#ユニットと昇進の出来事)にある。
 
 - 撤退は勝ちでも負けでもない（`PyOnWithdraw`）。
 - `PyOnMove` は 1 歩ごとに呼ばれる。重い処理を書かない。

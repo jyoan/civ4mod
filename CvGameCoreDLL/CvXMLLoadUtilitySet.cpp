@@ -707,6 +707,23 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	{
 		GC.getCivicInfo((CivicTypes)iActionCivic).resolveActions(iActionCivic);
 	}
+	// and of the religions, corporations, projects and improvements
+	for (int iActionReligion = 0; iActionReligion < GC.getNumReligionInfos(); ++iActionReligion)
+	{
+		GC.getReligionInfo((ReligionTypes)iActionReligion).resolveActions(iActionReligion);
+	}
+	for (int iActionCorporation = 0; iActionCorporation < GC.getNumCorporationInfos(); ++iActionCorporation)
+	{
+		GC.getCorporationInfo((CorporationTypes)iActionCorporation).resolveActions(iActionCorporation);
+	}
+	for (int iActionProject = 0; iActionProject < GC.getNumProjectInfos(); ++iActionProject)
+	{
+		GC.getProjectInfo((ProjectTypes)iActionProject).resolveActions(iActionProject);
+	}
+	for (int iActionImprovement = 0; iActionImprovement < GC.getNumImprovementInfos(); ++iActionImprovement)
+	{
+		GC.getImprovementInfo((ImprovementTypes)iActionImprovement).resolveActions(iActionImprovement);
+	}
 	LoadGlobalClassInfo(GC.getHints(), "CIV4Hints", "GameInfo", "Civ4Hints/HintInfos/HintInfo", false);
 	LoadGlobalClassInfo(GC.getMainMenus(), "CIV4MainMenus", "Art", "Civ4MainMenus/MainMenus/MainMenu", false);
 	LoadGlobalClassInfo(GC.getSlideShowInfo(), "CIV4SlideShowInfos", "Interface", "Civ4SlideShowInfos/SlideShowInfos/SlideShowInfo", false);

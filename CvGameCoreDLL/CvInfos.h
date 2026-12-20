@@ -3774,6 +3774,15 @@ public:
 	bool read(CvXMLLoadUtility* pXML);
 	bool readPass2(CvXMLLoadUtility* pXML);
 
+	// The Python hooks and the Actions (added by Trait Workshop, CvInfoEvents.h)
+	const CvInfoEvents& getEvents() const;
+	void resolveActions(int iInfo);			// after all the infos are loaded
+	const TCHAR* getPythonHookByTag(const char* szTag) const;	// Exposed to Python: the expression of PyOnBuilt etc.
+	int getNumActions() const;					// Exposed to Python
+	const TCHAR* getActionWhen(int i) const;			// Exposed to Python
+	const TCHAR* getActionPython(int i) const;		// Exposed to Python
+	const TCHAR* getActionPyCondition(int i) const;	// Exposed to Python
+
 	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 	void initTraitWorkshop();
 	void uninitTraitWorkshop();
@@ -3865,6 +3874,7 @@ protected:
 	int** m_ppiRouteYieldChanges;
 
 	CvImprovementBonusInfo* m_paImprovementBonus;
+	CvInfoEvents m_kEvents;	// added by Trait Workshop
 
 };
 
@@ -4970,6 +4980,14 @@ public:
 	const std::vector<int>& getPrereqOrTraitsVector() const;
 
 	int getRelocateDirection() const;						// Exposed to Python: RelocateDirection (added by Trait Workshop)
+	// The Python hooks and the Actions (added by Trait Workshop, CvInfoEvents.h)
+	const CvInfoEvents& getEvents() const;
+	void resolveActions(int iInfo);			// after all the infos are loaded
+	const TCHAR* getPythonHookByTag(const char* szTag) const;	// Exposed to Python: the expression of PyOnBuilt etc.
+	int getNumActions() const;					// Exposed to Python
+	const TCHAR* getActionWhen(int i) const;			// Exposed to Python
+	const TCHAR* getActionPython(int i) const;		// Exposed to Python
+	const TCHAR* getActionPyCondition(int i) const;	// Exposed to Python
 
 	bool read(CvXMLLoadUtility* pXML);
 	bool readPass2(CvXMLLoadUtility* pXML);
@@ -5010,6 +5028,7 @@ protected:
 	std::vector<int> m_aiPrereqOrTechs;	// added by Trait Workshop
 	std::vector<int> m_aiPrereqOrTraits;	// added by Trait Workshop
 	int m_iRelocateDirection;	// added by Trait Workshop
+	CvInfoEvents m_kEvents;	// added by Trait Workshop
 
 };
 
@@ -5039,6 +5058,8 @@ public:
 	int getMissionType() const;					// Exposed to Python
 	void setMissionType(int iNewType);
 
+	const TCHAR* getFontSymbolOf() const;			// added by Trait Workshop: the religion whose symbols this one uses (empty: its own)
+
 	const TCHAR* getTechButton() const;				// Exposed to Python
 	void setTechButton(const TCHAR* szVal);	
 	const TCHAR* getGenericTechButton() const;				// Exposed to Python
@@ -5065,7 +5086,17 @@ public:
 	int getStateReligionCommerce(int i) const;		// Exposed to Python
 	int* getStateReligionCommerceArray() const;
 
+	// The Python hooks and the Actions (added by Trait Workshop, CvInfoEvents.h)
+	const CvInfoEvents& getEvents() const;
+	void resolveActions(int iInfo);			// after all the infos are loaded
+	const TCHAR* getPythonHookByTag(const char* szTag) const;	// Exposed to Python: the expression of PyOnFounded etc.
+	int getNumActions() const;					// Exposed to Python
+	const TCHAR* getActionWhen(int i) const;			// Exposed to Python
+	const TCHAR* getActionPython(int i) const;		// Exposed to Python
+	const TCHAR* getActionPyCondition(int i) const;	// Exposed to Python
+
 	bool read(CvXMLLoadUtility* pXML);
+	void readTraitWorkshop(CvXMLLoadUtility* pXML);		// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
@@ -5091,6 +5122,8 @@ protected:
 	int* m_paiHolyCityCommerce;
 	int* m_paiStateReligionCommerce;
 
+	CvString m_szFontSymbolOf;	// added by Trait Workshop
+	CvInfoEvents m_kEvents;	// added by Trait Workshop
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -5122,6 +5155,8 @@ public:
 
 	int getBonusProduced() const;					// Exposed to Python
 
+	const TCHAR* getFontSymbolOf() const;			// added by Trait Workshop: the corporation whose symbols this one uses (empty: its own)
+
 	const TCHAR* getMovieFile() const;				// Exposed to Python
 	void setMovieFile(const TCHAR* szVal);	
 	const TCHAR* getMovieSound() const;				// Exposed to Python
@@ -5144,11 +5179,23 @@ public:
 	int getPrereqOrTraits(int i) const;
 	const std::vector<int>& getPrereqOrTraitsVector() const;
 
+	// The Python hooks and the Actions (added by Trait Workshop, CvInfoEvents.h)
+	const CvInfoEvents& getEvents() const;
+	void resolveActions(int iInfo);			// after all the infos are loaded
+	const TCHAR* getPythonHookByTag(const char* szTag) const;	// Exposed to Python: the expression of PyOnFounded etc.
+	int getNumActions() const;					// Exposed to Python
+	const TCHAR* getActionWhen(int i) const;			// Exposed to Python
+	const TCHAR* getActionPython(int i) const;		// Exposed to Python
+	const TCHAR* getActionPyCondition(int i) const;	// Exposed to Python
+
 	bool read(CvXMLLoadUtility* pXML);
+	void readTraitWorkshop(CvXMLLoadUtility* pXML);		// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
 	std::vector<int> m_aiPrereqOrTraits;	// added by Trait Workshop
+	CvString m_szFontSymbolOf;	// added by Trait Workshop
+	CvInfoEvents m_kEvents;	// added by Trait Workshop
 
 	int m_iChar;					
 	int m_iHeadquarterChar;	

@@ -525,6 +525,11 @@
 	<ElementType name="iProduction" content="textOnly" dt:type="int"/>
 	<ElementType name="UnitClassType" content="textOnly"/>
 	<!-- Actions: end -->
+	<ElementType name="PyOnFounded" content="textOnly"/>
+	<ElementType name="PyOnSpread" content="textOnly"/>
+	<ElementType name="PyOnBuilt" content="textOnly"/>
+	<!-- FontSymbolOf: uses the symbols of another religion or corporation in the font (added by Trait Workshop) -->
+	<ElementType name="FontSymbolOf" content="textOnly"/>
 	<ElementType name="ReligionInfo" content="eltOnly">
 		<element type="Type"/>
 		<element type="Description"/>
@@ -544,6 +549,10 @@
 		<element type="MovieSound"/>
 		<element type="Sound"/>
 		<element type="iOrderPriority" minOccurs="0"/>
+		<element type="FontSymbolOf" minOccurs="0"/>
+		<element type="PyOnFounded" minOccurs="0"/>
+		<element type="PyOnSpread" minOccurs="0"/>
+		<element type="Actions" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="ReligionInfos" content="eltOnly">
 		<element type="ReligionInfo" maxOccurs="*"/>
@@ -568,6 +577,10 @@
 		<element type="Sound"/>
 		<element type="iOrderPriority" minOccurs="0"/>
 		<element type="PrereqOrTraits" minOccurs="0"/>
+		<element type="FontSymbolOf" minOccurs="0"/>
+		<element type="PyOnFounded" minOccurs="0"/>
+		<element type="PyOnSpread" minOccurs="0"/>
+		<element type="Actions" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="CorporationInfos" content="eltOnly">
 		<element type="CorporationInfo" minOccurs="0" maxOccurs="*"/>
@@ -889,6 +902,8 @@
 		<element type="BonusProductionModifiers"/>
 		<element type="CreateSound"/>
 		<element type="MovieDefineTag"/>
+		<element type="PyOnBuilt" minOccurs="0"/>
+		<element type="Actions" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="ProjectInfos" content="eltOnly">
 		<element type="ProjectInfo" minOccurs="0" maxOccurs="*"/>

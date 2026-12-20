@@ -2748,4 +2748,85 @@
 		<Spanish>Test Technology (Actions of techs)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#25216;&#34899;&#65288;&#25216;&#34899;&#12398; Actions&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_TEST_FOUNDING</Tag>
+		<English>Test Technology (Founding)</English>
+		<French>Test Technology (Founding)</French>
+		<German>Test Technology (Founding)</German>
+		<Italian>Test Technology (Founding)</Italian>
+		<Spanish>Test Technology (Founding)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#25216;&#34899;&#65288;&#21109;&#22987;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_TEST_EVENTS</Tag>
+		<English>Test Religion (Actions)</English>
+		<French>Test Religion (Actions)</French>
+		<German>Test Religion (Actions)</German>
+		<Italian>Test Religion (Actions)</Italian>
+		<Spanish>Test Religion (Actions)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#23447;&#25945;&#65288;Actions&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_TEST_EVENTS_ADJECTIVE</Tag>
+		<English>Test</English>
+		<French>Test</French>
+		<German>Test</German>
+		<Italian>Test</Italian>
+		<Spanish>Test</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CORPORATION_TEST_EVENTS</Tag>
+		<English>Test Corporation (Actions)</English>
+		<French>Test Corporation (Actions)</French>
+		<German>Test Corporation (Actions)</German>
+		<Italian>Test Corporation (Actions)</Italian>
+		<Spanish>Test Corporation (Actions)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#20225;&#26989;&#65288;Actions&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TEST_MISSIONARY</Tag>
+		<English>Test Missionary</English>
+		<French>Test Missionary</French>
+		<German>Test Missionary</German>
+		<Italian>Test Missionary</Italian>
+		<Spanish>Test Missionary</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#23459;&#25945;&#24107;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TEST_EXECUTIVE</Tag>
+		<English>Test Executive</English>
+		<French>Test Executive</French>
+		<German>Test Executive</German>
+		<Italian>Test Executive</Italian>
+		<Spanish>Test Executive</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#32076;&#21942;&#32773;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_TEST_EVENTS</Tag>
+		<English>Test Project (Actions)</English>
+		<French>Test Project (Actions)</French>
+		<German>Test Project (Actions)</German>
+		<Italian>Test Project (Actions)</Italian>
+		<Spanish>Test Project (Actions)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12503;&#12525;&#12472;&#12455;&#12463;&#12488;&#65288;Actions&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_EVENTS</Tag>
+		<English>Test Improvement (Actions)</English>
+		<French>Test Improvement (Actions)</French>
+		<German>Test Improvement (Actions)</German>
+		<Italian>Test Improvement (Actions)</Italian>
+		<Spanish>Test Improvement (Actions)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#26045;&#35373;&#65288;Actions&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_TEST_EVENTS</Tag>
+		<English>Test Improvement (Actions)</English>
+		<French>Test Improvement (Actions)</French>
+		<German>Test Improvement (Actions)</German>
+		<Italian>Test Improvement (Actions)</Italian>
+		<Spanish>Test Improvement (Actions)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#26045;&#35373;&#65288;Actions&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

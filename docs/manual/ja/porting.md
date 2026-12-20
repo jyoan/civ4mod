@@ -21,7 +21,7 @@ Mod のコードの大部分は、Mod 自身のファイルにあります。自
 |---|---|
 | `CvTraitInfo.cpp`、`CvPlayerTraits.cpp`、`CvGameTextMgrTrait.cpp` | 志向: 志向の Info クラス（`CIV4TraitInfos.xml` のタグ）、志向のためのプレイヤーの関数（ゲーム中に得る・失う志向、志向のタグの合計とフラグ、フック）、志向の説明文。 |
 | `CvActions.h`、`CvActions.cpp` | `Actions`: XML に書く出来事・条件・効果と、その検査と説明文。 |
-| `CvInfoEvents.h`、`CvInfoEvents.cpp` | 建造物・技術・社会制度の出来事（建物が完成した、都市を手に入れた、技術を得た、社会制度を採用したなど）: `Actions` と Python のフック。BtS の関数からは `CvCity::doBuildingEvent`・`CvPlayer::doTechEvent` などを 1 行で呼びます。 |
+| `CvInfoEvents.h`、`CvInfoEvents.cpp` | 建造物・技術・社会制度・宗教・企業・プロジェクト・施設の出来事（建物が完成した、都市を手に入れた、技術を得た、社会制度を採用した、宗教が広まった、施設を作った・略奪したなど）: `Actions` と Python のフック。BtS の関数からは `CvCity::doBuildingEvent`・`CvPlayer::doTechEvent` などを 1 行で呼びます。 |
 | `CvUnitEvents.h`、`CvUnitEvents.cpp` | ユニットの出来事（生まれた、動いた、戦闘に勝ったなど）: ユニットの種類と昇進の `Actions` と Python のフック。BtS の関数からは `CvUnit::doUnitEvent` などを 1 行で呼びます。 |
 | `CvSpellInfo.cpp`、`CvSpells.cpp` | 呪文（FFH2 の仕組み）: Info クラスと呪文の働き。`spell.md` を参照。 |
 | `CvAqueduct.cpp`、`CvBarbarianAllies.cpp`、`CvCityRelocate.cpp`、`CvCivicSlots.cpp`、`CvExcommunication.cpp`、`CvFoundingVassal.cpp`、`CvGreatPeople.cpp`、`CvLabyrinth.cpp`、`CvLendLease.cpp`、`CvMapWrap.cpp`、`CvRegions.cpp`、`CvRevealedPlans.cpp`、`CvRivers.cpp`、`CvSeaStart.cpp`、`CvTraitBonuses.cpp`、`CvTunnels.cpp` | 仕組みごとに 1 ファイル（長い水道橋、蛮族との同盟、移動する都市、1 つの制度分野に複数の社会制度、破門と十字軍、最初の都市で生まれる属国と宗主国、偉人、迷宮、ユニットの貸与、つながる地図の端、地域、相手の計画の公開、川を掘る、海からの開始、志向の資源、トンネル）。各ファイルの先頭のコメントに、中身と、それを動かす関数が書いてあります。 |

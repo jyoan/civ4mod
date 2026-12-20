@@ -609,7 +609,7 @@ Python expressions, like the hooks of traits (see `trait-hooks.md`). They are ev
 | `TechInfo/PyOnDiscovered` | When the team gets the technology (research, trade, huts and so on), once for each player of the team, at the end, after the effects of the technology. Not for the technologies the game starts with. | `pPlayer`, `eTech`, `bFirst` (1 if the team is the first to have it: the base game's `bFirst` and only one team has it; 0 for a trade) |
 | `CivicInfo/PyOnAdopt`, `PyOnRevoke` | When the civic is adopted / dropped (dropping comes first). Not for the starting civics. | `pPlayer`, `eCivic` |
 | `CivicInfo/PyOnBeginTurn` | Every turn of the owner while the civic is adopted. | `pPlayer`, `eCivic` |
-| The 11 hooks of `UnitInfo`: `PyOnCreated`, `PyOnDeath`, `PyOnMove` and so on | When the event happens to a unit of that type. | See [the table of actions.md](actions.md#the-events-of-units-and-promotions) |
+| The 13 hooks of `UnitInfo`: `PyOnCreated`, `PyOnDeath`, `PyOnMove` and so on | When the event happens to a unit of that type. | See [the table of actions.md](actions.md#the-events-of-units-and-promotions) |
 
 ```xml
 <PyOnDiscovered>gainGold(pPlayer, 50)</PyOnDiscovered>

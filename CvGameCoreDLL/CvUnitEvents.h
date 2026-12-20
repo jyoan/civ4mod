@@ -28,7 +28,9 @@ class CvUnit;
 	X(IMPROVEMENT_BUILT, "PyOnImprovementBuilt") \
 	X(PILLAGE, "PyOnPillage") \
 	X(CITY_CAPTURED, "PyOnCityCaptured") \
-	X(PROMOTED, "PyOnPromoted")
+	X(PROMOTED, "PyOnPromoted") \
+	X(SPREAD_RELIGION, "PyOnSpreadReligion") \
+	X(SPREAD_CORPORATION, "PyOnSpreadCorporation")
 
 enum UnitEventTypes
 {

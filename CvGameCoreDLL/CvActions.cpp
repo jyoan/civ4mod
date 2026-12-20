@@ -151,11 +151,13 @@ static const ActionEventInfo g_aUnitActionEvents[] =
 	{ "OnPillage", "TXT_KEY_ACTION_UNIT_PILLAGE", NO_ACTION_ARG, "", { ACTION_ARG_UNIT, ACTION_ARG_PLOT, ACTION_ARG_IMPROVEMENT, ACTION_ARG_ROUTE, ACTION_ARG_PLAYER } },
 	{ "OnCityCaptured", "TXT_KEY_ACTION_UNIT_CITY_CAPTURED", NO_ACTION_ARG, "", { ACTION_ARG_UNIT, ACTION_ARG_CITY, ACTION_ARG_PLAYER } },
 	{ "OnPromoted", "TXT_KEY_ACTION_UNIT_PROMOTED", ACTION_ARG_PROMOTION, "TXT_KEY_ACTION_ANY_PROMOTION", { ACTION_ARG_UNIT, ACTION_ARG_PROMOTION } },
+	{ "OnSpreadReligion", "TXT_KEY_ACTION_UNIT_SPREAD_RELIGION", ACTION_ARG_RELIGION, "TXT_KEY_ACTION_ANY_RELIGION", { ACTION_ARG_UNIT, ACTION_ARG_CITY, ACTION_ARG_RELIGION } },
+	{ "OnSpreadCorporation", "TXT_KEY_ACTION_UNIT_SPREAD_CORPORATION", ACTION_ARG_CORPORATION, "TXT_KEY_ACTION_ANY_CORPORATION", { ACTION_ARG_UNIT, ACTION_ARG_CITY, ACTION_ARG_CORPORATION } },
 };
 
 const int NUM_UNIT_ACTION_EVENTS = sizeof(g_aUnitActionEvents) / sizeof(g_aUnitActionEvents[0]);
 
-// The buildings, the techs and the civics (CvInfoEvents.h): in the order of the events of their kind, with the arguments of their hook
+// The buildings, techs, civics, religions, corporations, projects and improvements (CvInfoEvents.h): in the order of the events of their kind, with the arguments of their hook
 // after the info itself (INFO_HOOK_ARGUMENTS of CvHookInterface.py). The info is not an argument, so BuildingClasses and the other
 // lists that name it do not fit these events
 static const ActionEventInfo g_aBuildingActionEvents[] =
@@ -176,6 +178,32 @@ static const ActionEventInfo g_aCivicActionEvents[] =
 	{ "OnAdopt", "TXT_KEY_ACTION_CIVIC_ADOPT", NO_ACTION_ARG, "", { NO_ACTION_ARG } },
 	{ "OnRevoke", "TXT_KEY_ACTION_CIVIC_REVOKE", NO_ACTION_ARG, "", { NO_ACTION_ARG } },
 	{ "OnBeginTurn", "TXT_KEY_ACTION_CIVIC_BEGIN_TURN", NO_ACTION_ARG, "", { NO_ACTION_ARG } },
+};
+
+static const ActionEventInfo g_aReligionActionEvents[] =
+{
+	{ "OnFounded", "TXT_KEY_ACTION_RELIGION_FOUNDED", NO_ACTION_ARG, "", { ACTION_ARG_CITY } },
+	{ "OnSpread", "TXT_KEY_ACTION_RELIGION_SPREAD", NO_ACTION_ARG, "", { ACTION_ARG_CITY } },
+};
+
+static const ActionEventInfo g_aCorporationActionEvents[] =
+{
+	{ "OnFounded", "TXT_KEY_ACTION_CORPORATION_FOUNDED", NO_ACTION_ARG, "", { ACTION_ARG_CITY } },
+	{ "OnSpread", "TXT_KEY_ACTION_CORPORATION_SPREAD", NO_ACTION_ARG, "", { ACTION_ARG_CITY } },
+};
+
+static const ActionEventInfo g_aProjectActionEvents[] =
+{
+	{ "OnBuilt", "TXT_KEY_ACTION_PROJECT_BUILT", NO_ACTION_ARG, "", { ACTION_ARG_CITY } },
+};
+
+// The unit that builds or pillages is among the arguments, so UnitCondition and the effects on the unit work. OnPillaged has none: the
+// unit is of another player
+static const ActionEventInfo g_aImprovementActionEvents[] =
+{
+	{ "OnBuilt", "TXT_KEY_ACTION_IMPROVEMENT_BUILT", NO_ACTION_ARG, "", { ACTION_ARG_UNIT, ACTION_ARG_PLOT } },
+	{ "OnPillage", "TXT_KEY_ACTION_IMPROVEMENT_PILLAGE", NO_ACTION_ARG, "", { ACTION_ARG_UNIT, ACTION_ARG_PLOT, ACTION_ARG_PLAYER } },
+	{ "OnPillaged", "TXT_KEY_ACTION_IMPROVEMENT_PILLAGED", NO_ACTION_ARG, "", { ACTION_ARG_PLOT, ACTION_ARG_PLAYER } },
 };
 
 // The kinds of the types named in the XML
@@ -555,6 +583,18 @@ static const ActionEventInfo* getActionEvents(ActionOwnerTypes eOwner, int& iNum
 	case ACTION_OWNER_CIVIC:
 		iNumEvents = sizeof(g_aCivicActionEvents) / sizeof(g_aCivicActionEvents[0]);
 		return g_aCivicActionEvents;
+	case ACTION_OWNER_RELIGION:
+		iNumEvents = sizeof(g_aReligionActionEvents) / sizeof(g_aReligionActionEvents[0]);
+		return g_aReligionActionEvents;
+	case ACTION_OWNER_CORPORATION:
+		iNumEvents = sizeof(g_aCorporationActionEvents) / sizeof(g_aCorporationActionEvents[0]);
+		return g_aCorporationActionEvents;
+	case ACTION_OWNER_PROJECT:
+		iNumEvents = sizeof(g_aProjectActionEvents) / sizeof(g_aProjectActionEvents[0]);
+		return g_aProjectActionEvents;
+	case ACTION_OWNER_IMPROVEMENT:
+		iNumEvents = sizeof(g_aImprovementActionEvents) / sizeof(g_aImprovementActionEvents[0]);
+		return g_aImprovementActionEvents;
 	default:
 		iNumEvents = NUM_UNIT_ACTION_EVENTS;
 		return g_aUnitActionEvents;
@@ -2640,7 +2680,7 @@ static bool isActionRunning(const CvAction* pAction, PlayerTypes ePlayer)
 	return (g_iNumRunningActions >= MAX_RUNNING_ACTIONS);
 }
 
-// The name in front of the messages: the trait, the unit, the promotion, the building, the tech or the civic
+// The name in front of the messages: the trait, the unit, the promotion, or the info that has the Actions
 static CvWString getActionOwnerName(ActionOwnerTypes eOwner, int iInfo, const CvActionEvent& kEvent)
 {
 	switch (eOwner)
@@ -2655,6 +2695,14 @@ static CvWString getActionOwnerName(ActionOwnerTypes eOwner, int iInfo, const Cv
 		return GC.getTechInfo((TechTypes)iInfo).getDescription();
 	case ACTION_OWNER_CIVIC:
 		return GC.getCivicInfo((CivicTypes)iInfo).getDescription();
+	case ACTION_OWNER_RELIGION:
+		return GC.getReligionInfo((ReligionTypes)iInfo).getDescription();
+	case ACTION_OWNER_CORPORATION:
+		return GC.getCorporationInfo((CorporationTypes)iInfo).getDescription();
+	case ACTION_OWNER_PROJECT:
+		return GC.getProjectInfo((ProjectTypes)iInfo).getDescription();
+	case ACTION_OWNER_IMPROVEMENT:
+		return GC.getImprovementInfo((ImprovementTypes)iInfo).getDescription();
 	default:
 		return kEvent.pUnit->getName();
 	}

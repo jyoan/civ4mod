@@ -25,7 +25,7 @@
 - AI は効果を得るが、狙って行動しない。
 - 検証: 志向 `TRAIT_TEST_ACTIONS`・社会制度 `CIVIC_TEST_ACTIONS`（`docs/test-data.md`）。
 
-## `UnitInfo/Actions`・`PromotionInfo/Actions`、`PyOnCreated` などユニットの 11 個のフック
+## `UnitInfo/Actions`・`PromotionInfo/Actions`、`PyOnCreated` などユニットのフック（11 個。あとで 2 個足して 13 個）
 
 - ファイル: `CIV4UnitInfos.xml`、`CIV4PromotionInfos.xml`
 - 2026-12-20。V3 のトリガーの段階 B。出来事は `CvUnitEvents.h` の `UNIT_EVENT_LIST`（ユニットの種類と昇進で共通）: `Created`・`Death`・`CombatWin`・`CombatLoss`・`Withdraw`・`BeginTurn`・`Move`・`ImprovementBuilt`・`Pillage`・`CityCaptured`・`Promoted`。いつ起きるかと名前の表は `docs/manual/ja/actions.md`。
@@ -65,3 +65,34 @@
 - Schema: `Actions` の要素は `tools\actions_schema.xml` に 1 か所だけあり、`tools\make_actions_schema.py` がユニット・建造物・技術・GameInfo・Terrain の各 Schema の `<!-- Actions: begin ... -->` から `<!-- Actions: end -->` の間に書き込む（そのスキーマが同じ名前を自分で定義しているときは、同じなら足さない）。建造物のスキーマは `PrereqBuildingClass` を別の意味で使うので、建造物の Action では `If/PrereqBuildingClass` は使えない（check_hooks がエラーにする）。ユニットのスキーマの `UnitClasses`・`UnitCombats` は、`EnslavementUnitClass` なども入れられる広い定義をそのまま使う。志向のスキーマは自分の要素を持ち、check_hooks が `tools\actions_schema.xml` と同じかを調べる。
 - **出来事を足すとき**: `CvInfoEvents.h` の列挙と `CvInfoEvents.cpp` のタグの表、`CvActions.cpp` の表、`INFO_HOOK_ARGUMENTS`、Schema の `PyOn〜` の宣言と要素、`TXT_KEY_ACTION_〜`、そのゲーム中の場所で `doEvent`。種類を足すとき（C2）は `ActionOwnerTypes` の末尾に値、`g_aInfoEventKinds` に 1 行、Info に `CvInfoEvents m_kEvents` と読み書きと `resolveActions`、`CvHookErrors.py` の `allHookExpressions` に 1 行。
 - 検証: `BUILDING_TEST_EVENTS`・`TECH_TEST_EVENTS`・`CIVIC_TEST_EVENTS`（`docs/test-data-other.md`・`docs/test-data.md`）。
+
+## `ReligionInfo`・`CorporationInfo`・`ProjectInfo`・`ImprovementInfo` の `Actions` と Python のフック（段階 C2）
+
+- ファイル: `CIV4ReligionInfo.xml`（本体から複製。Mod には C2 まで無かった）、`CIV4CorporationInfo.xml`、`CIV4ProjectInfo.xml`（以上 `GameInfo`）、`CIV4ImprovementInfos.xml`（`Terrain`）
+- 2026-12-20。V3 のトリガーの段階 C2。段階 C1 の `CvInfoEvents` に 4 種類を足しただけ（`ActionOwnerTypes` の `ACTION_OWNER_RELIGION`・`CORPORATION`・`PROJECT`・`IMPROVEMENT`、`CvInfoEvents.cpp` の `g_aszReligionEventTags` など 4 つの表と `g_aInfoEventKinds`、`CvActions.cpp` の `g_aReligionActionEvents` など 4 つの表）。
+- 出来事（Python のフックのタグ。`pPlayer` と `eReligion` などのあとの名前）:
+  - 宗教: `PyOnFounded`（`pCity` = 聖都）、`PyOnSpread`（`pCity`）
+  - 企業: `PyOnFounded`（`pCity` = 本社）、`PyOnSpread`（`pCity`）
+  - プロジェクト: `PyOnBuilt`（`pCity`）
+  - 施設: `PyOnBuilt`（`pUnit`, `pPlot`）、`PyOnPillage`（`pUnit`, `pPlot`, `iPlotOwner`）、`PyOnPillaged`（`pPlot`, `iPillager`）
+- 呼ぶ場所（`doEvent` = Action が先、フックが後。志向の同じ出来事のフックのすぐあと）:
+  - 宗教 `OnFounded`: `CvPlayer::foundReligion`（`PyOnReligionFounded` の所。`CvPlayer::doReligionEvent`）。`OnSpread`: `CvCity::setHasReligion`（`bAnnounce` のとき。創始のときの聖都にも起きる）
+  - 企業 `OnFounded`: `CvGame::makeCorporationFounded`（`CvPlayer::doCorporationEvent`）。`OnSpread`: `CvCity::setHasCorporation`（ゲーム開始前とワールドビルダーでは起こさない）
+  - プロジェクト `OnBuilt`: `CvCity::popOrder`（`CvPlayer::doProjectEvent`）
+  - 施設 `OnBuilt`: `CvUnit::doImprovementBuiltEvent`（ユニットの `OnImprovementBuilt` のあと）。`OnPillage`・`OnPillaged`: `CvUnit::doImprovementPillageEvents`（`CvUnit::pillage`。ユニットの `OnPillage` の前。持ち主が別のプレイヤーのときだけ `OnPillaged`）。どちらも `CvPlayer::doImprovementEvent`。道だけの作業・略奪は起こさない（`eImprovement` が `NO_IMPROVEMENT`）
+- ユニットが Action で消える（`bKillUnit`）ことがあるので、`CvUnit::doImprovementBuiltEvent` と `doImprovementPillageEvents` は「ユニットがまだあるか」を返し、あとのユニットの出来事・`kill(true)` はそのときだけ行う（`CvUnit::build`・`CvUnit::pillage`）。
+- 回数はすべてプレイヤーごと。キャッシュは施設だけ（ブロックの `uiFlag` 13。`m_kEvents` を最後に書く）。宗教・企業・プロジェクトにはキャッシュがない。`CvReligionInfo`・`CvCorporationInfo` には `readTraitWorkshop(CvXMLLoadUtility*)` を新しく作り（`CvInfoBlocks.cpp`）、BtS の `read` から 1 行で呼ぶ。
+- Python の `.def`（`getPythonHookByTag`・`getNumActions` など 5 つ）は `CyInfoInterface4.cpp`（`CyInfoPythonInterfaceReligion2` など）。`CyInfoInterface2.cpp`・`CyInfoInterface3.cpp` のクラスは名前を付けた変数にして、そこから呼ぶ。
+- 説明文: `setReligionHelp`・`setCorporationHelp`・`setProjectHelp`・`setImprovementHelp`（ペディアも）から `parseActions`。テキストは `TXT_KEY_ACTION_RELIGION_〜`・`CORPORATION_〜`・`PROJECT_BUILT`・`IMPROVEMENT_〜`。
+- Schema: `PyOnFounded`・`PyOnSpread`・`PyOnBuilt`（GameInfo）、`PyOnBuilt`・`PyOnPillage`・`PyOnPillaged`（Terrain）と、4 つの `Info` の要素の末尾の `Actions`。共通の要素は C1 のとおり `tools\make_actions_schema.py` が書き込み済み。
+- 検証: `RELIGION_TEST_EVENTS`・`CORPORATION_TEST_EVENTS`・`PROJECT_TEST_EVENTS`・`IMPROVEMENT_TEST_EVENTS`、創始する検証用技術 `TECH_TEST_FOUNDING`（`docs/test-data-other.md`）。
+
+## `UnitInfo`・`PromotionInfo` の `OnSpreadReligion`・`OnSpreadCorporation`（宗教・企業を広めたユニット）
+
+- ファイル: `CIV4UnitInfos.xml`、`CIV4PromotionInfos.xml`。Python のフックは `PyOnSpreadReligion`（`pCity`、`eReligion`）・`PyOnSpreadCorporation`（`pCity`、`eCorporation`）。
+- 2026-12-20。段階 C2 の検証で、宗教・企業の `OnSpread` は広まった都市の持ち主に起きる（広めた側ではない）と分かり、広めた側のために足した（ユーザーの指示）。ユニットの出来事に 2 つを足しただけ（`UNIT_EVENT_LIST` の末尾。キャッシュは出来事の数を書くので、古いキャッシュも読める）。
+- 呼ぶ所: `CvUnit::spread`・`CvUnit::spreadCorporation` の、`kill(true)` の前（`CvUnit::doSpreadReligionEvent`・`doSpreadCorporationEvent`、`CvUnitEvents.cpp`）。広める試みが失敗したときは起きない（都市にその宗教（企業）がない）。
+- Action が `bKillUnit` でユニットを消すことがあるので、関数は「ユニットがまだあるか」を返し、あるときだけ `kill(true)` する（`doImprovementBuiltEvent` と同じ）。
+- 引数の `Religions`・`Corporations`（「宗教」「企業」のリスト）で広めたものを絞れる。`pCity` は広めた先の都市で、持ち主が別の文明のこともある（`CityCondition` はその都市で判定する）。
+- 説明文: 自動（`TXT_KEY_ACTION_UNIT_SPREAD_RELIGION`・`_CORPORATION`）。
+- 検証: `UNIT_TEST_MISSIONARY`（資金 +81）、`UNIT_TEST_EXECUTIVE`（資金 +82）。

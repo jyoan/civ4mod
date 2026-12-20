@@ -374,7 +374,7 @@ A promotion can do something when an event happens to its unit (a combat is won,
 
 When an Action is not enough, use the Python hook of the same event. The expression is evaluated by `EntryPoints\CvHookInterface.py`; the top of that file lists, for each hook, when it is called, the names that can be used, samples and rules. The common functions are in `CvHookUtils.py` (`gainGold`, `createUnits`, `addPromotion`, `healUnit`, `addCulture`, `isOnFeature` and others; the trait and spell hooks use them too).
 
-The tags are `PyOnCreated`, `PyOnDeath`, `PyOnCombatWin`, `PyOnCombatLoss`, `PyOnWithdraw`, `PyOnBeginTurn`, `PyOnMove`, `PyOnImprovementBuilt`, `PyOnPillage`, `PyOnCityCaptured` and `PyOnPromoted`. When each one is called and the names it can use are in [the table of actions.md](actions.md#the-events-of-units-and-promotions).
+The tags are `PyOnCreated`, `PyOnDeath`, `PyOnCombatWin`, `PyOnCombatLoss`, `PyOnWithdraw`, `PyOnBeginTurn`, `PyOnMove`, `PyOnImprovementBuilt`, `PyOnPillage`, `PyOnCityCaptured`, `PyOnPromoted`, `PyOnSpreadReligion` and `PyOnSpreadCorporation`. When each one is called and the names it can use are in [the table of actions.md](actions.md#the-events-of-units-and-promotions).
 
 - A withdrawal is neither a win nor a loss (`PyOnWithdraw`).
 - `PyOnMove` is called at every step, so keep it light.

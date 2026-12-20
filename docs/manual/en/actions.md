@@ -1,6 +1,6 @@
 # Actions (effects at an event, without Python)
 
-With `Actions` a trait, a unit, a promotion, a building, a tech or a civic does something when an event happens in the game: units when you found a city, a trait for a few turns when war is declared, healing after a won combat, gold for a new improvement. You write only XML. The help text is made automatically. Actions are new in v3.
+With `Actions` a trait, a unit, a promotion, a building, a tech, a civic, a religion, a corporation, a project or an improvement does something when an event happens in the game: units when you found a city, a trait for a few turns when war is declared, healing after a won combat, gold for a new improvement. You write only XML. The help text is made automatically. Actions are new in v3.
 
 | Where | File | Schema | Events |
 |---|---|---|---|
@@ -10,6 +10,10 @@ With `Actions` a trait, a unit, a promotion, a building, a tech or a civic does 
 | `BuildingInfo/Actions` | `CIV4BuildingInfos.xml` | `CIV4BuildingsSchema.xml` | [The events of buildings, techs and civics](#the-events-of-buildings-techs-and-civics) (4) |
 | `TechInfo/Actions` | `CIV4TechInfos.xml` | `CIV4TechnologiesSchema.xml` | The same section (1) |
 | `CivicInfo/Actions` | `CIV4CivicInfos.xml` | `CIV4GameInfoSchema.xml` | The same section (3) |
+| `ReligionInfo/Actions` | `CIV4ReligionInfo.xml` | `CIV4GameInfoSchema.xml` | [The events of religions, corporations, projects and improvements](#the-events-of-religions-corporations-projects-and-improvements) (2) |
+| `CorporationInfo/Actions` | `CIV4CorporationInfo.xml` | `CIV4GameInfoSchema.xml` | The same section (2) |
+| `ProjectInfo/Actions` | `CIV4ProjectInfo.xml` | `CIV4GameInfoSchema.xml` | The same section (1) |
+| `ImprovementInfo/Actions` | `CIV4ImprovementInfos.xml` | `CIV4TerrainSchema.xml` | The same section (3) |
 
 When an Action is not enough, use a Python hook (traits: [trait-hooks.md](trait-hooks.md); units and promotions: the table below), or write only the effect in Python (`Python` below). A number that works all through the game (a yield, a combat strength, an upkeep) is a tag of the other chapters, not an Action.
 
@@ -76,6 +80,8 @@ In `UnitInfo` they are about the units of that type, in `PromotionInfo` about th
 | `OnPillage` | The unit pillages an improvement or a route. | `pPlot`, `eImprovement`, `eRoute`, `iPlotOwner` (-1 if none) |
 | `OnCityCaptured` | The unit moves into an enemy city and takes it (not when the city is razed at once). | `pCity`, `iOldOwner` |
 | `OnPromoted` | The unit gains a promotion after it was created. In `PromotionInfo`: only this promotion. | `ePromotion` |
+| `OnSpreadReligion` | A missionary or another unit spreads a religion to the city it is in (not when the attempt fails). The city has the religion by then. After this the unit is used up. It is not the `OnSpread` of the religion, which happens to the owner of the city that got it: this one happens to the side that spread it, also in a city of another civilization. | `pCity`, `eReligion` |
+| `OnSpreadCorporation` | An executive or another unit spreads a corporation to the city it is in (not when the attempt fails). The rest is as `OnSpreadReligion`. | `pCity`, `eCorporation` |
 
 - The Actions and the hook of the unit type come first, then those of the promotions. When the unit is about to die, the rest does not run.
 - In a combat the promotions that the unit had **during** the combat count, also one that the combat removes.
@@ -103,6 +109,28 @@ The right column is the Python hook of the same event (`PyOnBuilt` etc., tags of
 - Nothing runs for the techs and civics a game starts with, nor in the World Builder.
 - The counts (`iEveryTimes`, `iMaxTimes`, `bOncePerTurn`) of `OnBuilt` and `OnBeginTurn` of a building are for **each city** (a city that changes hands counts again as a new one). `OnCityAcquired`, `OnCityLost`, the techs and the civics count for each player.
 - `CityCondition` is checked on the city of the event (the capital for techs and civics). New units appear in the city of the event (the capital for techs and civics).
+- The AI gets the effects too.
+
+### The events of religions, corporations, projects and improvements
+
+Written in `ReligionInfo`, `CorporationInfo`, `ProjectInfo` and `ImprovementInfo`. As with the buildings, an event is about that info itself, so the conditions that name which one it is (`Religions`, `Corporations`, `Projects`, `Improvements`) cannot be used. `CIV4ReligionInfo.xml` is not in the mod: to write one, copy the file of the game (`Beyond the Sword(J)\Assets\XML\GameInfo\`) to the same place first.
+
+| Info | Event | When | Names |
+|---|---|---|---|
+| Religion | `OnFounded` | The player founds the religion. The player is the actor and the city is the holy city. After the free units. | `pCity` |
+| Religion | `OnSpread` | The religion spreads to a city (only when it is announced: not a religion that a city keeps when it changes hands). Also for the holy city when it is founded. The owner of the city is the actor. | `pCity` |
+| Corporation | `OnFounded` | The player founds the corporation. The city is the headquarters. | `pCity` |
+| Corporation | `OnSpread` | The corporation spreads to a city. The owner of the city is the actor. | `pCity` |
+| Project | `OnBuilt` | A city completes the project. | `pCity` |
+| Improvement | `OnBuilt` | A unit (a worker etc.) finishes the improvement (not a job that only makes a route). The owner of the unit is the actor. | `pUnit`, `pPlot` |
+| Improvement | `OnPillage` | A unit pillages the improvement. The pillager is the actor. | `pUnit`, `pPlot`, `iPlotOwner` |
+| Improvement | `OnPillaged` | A unit of another player pillages the improvement on your territory. The owner of the plot is the actor. | `pPlot`, `iPillager` |
+
+- In `OnBuilt` and `OnPillage` of an improvement, `UnitCondition` and the effects on the unit (`iExperience`, `iHeal`, ...) work. `OnPillaged` has no unit (it is the unit of another player).
+- `OnBuilt` of the improvement runs after `OnImprovementBuilt` of the unit itself; `OnPillage` runs before `OnPillage` of the unit.
+- Nothing runs before the game starts or in the World Builder. All the counts are for each player.
+- `CityCondition` and the place of new units are those of the city of the event (the capital for an improvement).
+- They run at the same place as `OnReligionFounded`, `OnReligionSpread`, `OnCorporationFounded`, `OnCorporationSpread` and `OnProjectBuilt` of the traits, after them.
 - The AI gets the effects too.
 
 ## If: the conditions

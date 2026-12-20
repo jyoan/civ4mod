@@ -1,7 +1,8 @@
 ## Sid Meier's Civilization 4
 ## CvHookInterface.py (added by Trait Workshop)
 ##
-## The DLL calls the functions below for the Python hooks of buildings, promotions, techs, civics and units, and for
+## The DLL calls the functions below for the Python hooks of buildings, promotions, techs, civics, religions, corporations, projects,
+## improvements and units, and for
 ## PyCondition of ConditionalFreeTraits (traits). A hook is a Python expression written in the XML and evaluated here.
 ## The common functions of CvHookUtils.py (gainGold, createUnits, addPromotion, ...) can be used in it; add new ones there.
 ## (The hooks of the traits are in CvTraitInterface.py, the spells in CvSpellInterface.py.)
@@ -21,6 +22,17 @@
 ## PyOnAdopt (CivicInfo)             the player adopts the civic                            pPlayer, eCivic
 ## PyOnRevoke (CivicInfo)            the player stops the civic                             pPlayer, eCivic
 ## PyOnBeginTurn (CivicInfo)         each turn, for each player that has the civic          pPlayer, eCivic
+## PyOnFounded (ReligionInfo)        the player founds the religion (its holy city)         pCity, pPlayer, eReligion
+## PyOnSpread (ReligionInfo)         the religion spreads to a city (announced: not when    pCity, pPlayer, eReligion
+##                                   a city keeps it when it changes hands)
+## PyOnFounded (CorporationInfo)     the player founds the corporation (its headquarters)   pCity, pPlayer, eCorporation
+## PyOnSpread (CorporationInfo)      the corporation spreads to a city                      pCity, pPlayer, eCorporation
+## PyOnBuilt (ProjectInfo)           a city completes the project                           pCity, pPlayer, eProject
+## PyOnBuilt (ImprovementInfo)       a unit finishes the improvement                        pUnit, pPlot, pPlayer, eImprovement
+## PyOnPillage (ImprovementInfo)     a unit pillages the improvement                        pUnit, pPlot, iPlotOwner (-1: nobody), pPlayer,
+##                                                                                            eImprovement
+## PyOnPillaged (ImprovementInfo)    a unit of another player pillages it on a plot of      pPlot, iPillager, pPlayer (the owner of the
+##                                   the player                                             plot), eImprovement
 ## Units (UnitInfo: the units of the type; PromotionInfo: the units with the promotion, with the name ePromotion too):
 ## PyOnCreated                       the unit is created (trained, from Python, great       pUnit, pPlayer
 ##                                   people, ...). Promotions: those it has then
@@ -40,6 +52,9 @@
 ##                                   when it is razed at once)
 ## PyOnPromoted                      the unit gains a promotion after it was created        pUnit, pPlayer, ePromotion
 ##                                   (PromotionInfo: this promotion)
+## PyOnSpreadReligion                the unit spread a religion to the city it is in (the   pUnit, pPlayer, pCity, eReligion
+##                                   attempt did not fail). The city has it now. Then the unit is used up
+## PyOnSpreadCorporation             the same for a corporation                             pUnit, pPlayer, pCity, eCorporation
 ## PyCondition (ConditionalFreeTrait) the other conditions of the item hold: True gives    pPlayer, eTrait (the trait given)
 ##                                   the trait. PyConditionText: the text key of the help
 ##
@@ -104,10 +119,12 @@ UNIT_HOOK_ARGUMENTS = {
 	'PyOnPillage': ('pPlot', 'eImprovement', 'eRoute', 'iPlotOwner'),
 	'PyOnCityCaptured': ('pCity', 'iOldOwner'),
 	'PyOnPromoted': ('ePromotion',),
+	'PyOnSpreadReligion': ('pCity', 'eReligion'),
+	'PyOnSpreadCorporation': ('pCity', 'eCorporation'),
 }
 
-# The same for the buildings, techs and civics (the tags of CvInfoEvents.cpp): the names an expression can use after pPlayer and the
-# info itself (eBuilding, eTech or eCivic), in the order the DLL gives them. To add a hook, add its line here
+# The same for the buildings, techs, civics, religions, corporations, projects and improvements (the tags of CvInfoEvents.cpp): the names an expression can use after pPlayer and the
+# info itself (eBuilding, eTech, eCivic ...), in the order the DLL gives them. To add a hook, add its line here
 INFO_HOOK_ARGUMENTS = {
 	'Building': {
 		'PyOnBuilt': ('pCity',),
@@ -123,14 +140,31 @@ INFO_HOOK_ARGUMENTS = {
 		'PyOnRevoke': (),
 		'PyOnBeginTurn': (),
 	},
+	'Religion': {
+		'PyOnFounded': ('pCity',),
+		'PyOnSpread': ('pCity',),
+	},
+	'Corporation': {
+		'PyOnFounded': ('pCity',),
+		'PyOnSpread': ('pCity',),
+	},
+	'Project': {
+		'PyOnBuilt': ('pCity',),
+	},
+	'Improvement': {
+		'PyOnBuilt': ('pUnit', 'pPlot'),
+		'PyOnPillage': ('pUnit', 'pPlot', 'iPlotOwner'),
+		'PyOnPillaged': ('pPlot', 'iPillager'),
+	},
 }
 
 # The name of the info itself in an expression, for each kind
-INFO_OWN_NAMES = {'Building': 'eBuilding', 'Tech': 'eTech', 'Civic': 'eCivic'}
+INFO_OWN_NAMES = {'Building': 'eBuilding', 'Tech': 'eTech', 'Civic': 'eCivic', 'Religion': 'eReligion', 'Corporation': 'eCorporation',
+	'Project': 'eProject', 'Improvement': 'eImprovement'}
 
-## Buildings, techs and civics
+## Buildings, techs, civics, religions, corporations, projects and improvements
 
-# Called by the DLL (CvPlayer::evalHookPython) for a hook of a building, a tech or a civic: the kind ('Building'), the tag of the hook,
+# Called by the DLL (CvPlayer::evalHookPython) for a hook of one of these infos: the kind ('Building'), the tag of the hook,
 # its expression, pPlayer, the number of the info and the arguments of the hook. Also for Do/Python of an Action: the tag is then
 # the event ('OnBuilt')
 def onInfoHook(argsList):
