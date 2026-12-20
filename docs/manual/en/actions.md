@@ -1,12 +1,15 @@
 # Actions (effects at an event, without Python)
 
-With `Actions` a trait, a unit or a promotion does something when an event happens in the game: units when you found a city, a trait for a few turns when war is declared, healing after a won combat, gold for a new improvement. You write only XML. The help text is made automatically. Actions are new in v3.
+With `Actions` a trait, a unit, a promotion, a building, a tech or a civic does something when an event happens in the game: units when you found a city, a trait for a few turns when war is declared, healing after a won combat, gold for a new improvement. You write only XML. The help text is made automatically. Actions are new in v3.
 
 | Where | File | Schema | Events |
 |---|---|---|---|
 | `TraitInfo/Actions` | `CIV4TraitInfos.xml` | `CIV4CivilizationsSchema.xml` | [The events of traits](#the-events-of-traits) (50) |
 | `UnitInfo/Actions` | `CIV4UnitInfos.xml` | `CIV4UnitSchema.xml` | [The events of units and promotions](#the-events-of-units-and-promotions) (11) |
 | `PromotionInfo/Actions` | `CIV4PromotionInfos.xml` | `CIV4UnitSchema.xml` | The same 11 |
+| `BuildingInfo/Actions` | `CIV4BuildingInfos.xml` | `CIV4BuildingsSchema.xml` | [The events of buildings, techs and civics](#the-events-of-buildings-techs-and-civics) (4) |
+| `TechInfo/Actions` | `CIV4TechInfos.xml` | `CIV4TechnologiesSchema.xml` | The same section (1) |
+| `CivicInfo/Actions` | `CIV4CivicInfos.xml` | `CIV4GameInfoSchema.xml` | The same section (3) |
 
 When an Action is not enough, use a Python hook (traits: [trait-hooks.md](trait-hooks.md); units and promotions: the table below), or write only the effect in Python (`Python` below). A number that works all through the game (a yield, a combat strength, an upkeep) is a tag of the other chapters, not an Action.
 
@@ -79,6 +82,28 @@ In `UnitInfo` they are about the units of that type, in `PromotionInfo` about th
 - An upgrade, a gift and the `ConvertUnit` of a spell cause no `OnCreated`, `OnDeath` or `OnPromoted` (the unit is regarded as continuing). Nothing runs in the World Builder. A promotion that comes and goes with `StackPromotions` causes no `OnPromoted`.
 - The owner of the unit can be the barbarians. They get no gold and no effect on a city, only the effects on the unit and the tile and the new units at the unit.
 - `OnCombatWin` and `OnCombatLoss` of the units, and `OnCombatWon` and `OnCombatLost` of the traits, can be written with either spelling.
+
+### The events of buildings, techs and civics
+
+Written in `BuildingInfo`, `TechInfo` and `CivicInfo`. An event is about that building, tech or civic itself, so the conditions that name which one it is (`BuildingClasses`, `Techs`, `Civics`) cannot be used ("does not fit this event"). In an Action of `BuildingInfo`, `PrereqBuildingClass` of `If` cannot be used either (the schema of the buildings uses that name for the prerequisites of the building).
+
+The right column is the Python hook of the same event (`PyOnBuilt` etc., tags of the info itself): the names it can use besides `pPlayer` and the info itself (`eBuilding`, `eTech`, `eCivic`).
+
+| Info | Event | When | Names |
+|---|---|---|---|
+| Building | `OnBuilt` | A city completes it by production. Not when it is built free, by an event or by Python. | `pCity` |
+| Building | `OnBeginTurn` | Each turn of the owner, once for each city with the building (not obsolete), before growth and production. | `pCity` |
+| Building | `OnCityAcquired` | The player gets a city with the building (conquest, trade, culture). Only the buildings that stay. | `pCity`, `iOldOwner`, `bConquest`, `bTrade` |
+| Building | `OnCityLost` | The player loses a city that had the building (also a city that is razed at once). Before it is razed. | `pCity` (the city of the new owner), `iNewOwner`, `bConquest`, `bTrade` |
+| Tech | `OnDiscovered` | The team gets the tech (research, trade, hut, Python, ...). Once for each player of the team, after the effects of the tech. | `bFirst` (1 when the team is the first to have it) |
+| Civic | `OnAdopt` | The player adopts it. | |
+| Civic | `OnRevoke` | The player drops it (before what the same change adopts). | |
+| Civic | `OnBeginTurn` | Each turn of the player while it is adopted. | |
+
+- Nothing runs for the techs and civics a game starts with, nor in the World Builder.
+- The counts (`iEveryTimes`, `iMaxTimes`, `bOncePerTurn`) of `OnBuilt` and `OnBeginTurn` of a building are for **each city** (a city that changes hands counts again as a new one). `OnCityAcquired`, `OnCityLost`, the techs and the civics count for each player.
+- `CityCondition` is checked on the city of the event (the capital for techs and civics). New units appear in the city of the event (the capital for techs and civics).
+- The AI gets the effects too.
 
 ## If: the conditions
 
@@ -165,7 +190,7 @@ The six yes or no tags have the three states above (`1`, `0`, no tag).
 | `iMaxTimes` | At most N times in a game. |
 | `bOncePerTurn` | At most once per turn. Without it, an Action of `OnMove` happens at every step. |
 
-The counts are saved. An Action of a trait counts for each player, and the count stays when the player loses the trait and gets it again. An Action of a unit or a promotion counts for **each single unit**, and the count stays when the unit is upgraded.
+The counts are saved. An Action of a trait counts for each player, and the count stays when the player loses the trait and gets it again. An Action of a unit or a promotion counts for **each single unit**, and the count stays when the unit is upgraded. For buildings, techs and civics see [that section](#the-events-of-buildings-techs-and-civics).
 
 ## Do: the effects
 
@@ -392,8 +417,8 @@ The conditions in XML, the effect in Python:
 
 ## From Python
 
-`getNumActions()`, `getActionWhen(i)` (empty for an Action with a mistake), `getActionPython(i)` and `getActionPyCondition(i)` of `CvTraitInfo`, `CvUnitInfo` and `CvPromotionInfo`. `getPythonHookByTag('PyOnMove')` reads the expression of a hook of a unit or a promotion.
+`getNumActions()`, `getActionWhen(i)` (empty for an Action with a mistake), `getActionPython(i)` and `getActionPyCondition(i)` of `CvTraitInfo`, `CvUnitInfo`, `CvPromotionInfo`, `CvBuildingInfo`, `CvTechInfo` and `CvCivicInfo`. `getPythonHookByTag('PyOnMove')` reads the expression of a hook of a unit, a promotion, a building, a tech or a civic (the old `getPyOnBuilt()` etc. are gone: this replaces them).
 
 ## Adding to the DLL
 
-All of it is in `CvActions.cpp`; the comment at its top says what to add. A condition about the event is a line in `g_aActionLists` or `g_aActionFlags`. An effect with a number is a line in `ACTION_EFFECT_LIST` and its `case` in `doPlayerEffects`, `doCityEffects` or `doUnitEffects`; a yes or no effect is a line in `ACTION_SWITCH_LIST`. An event of units and promotions is a line in `UNIT_EVENT_LIST` (`CvUnitEvents.h`), in `g_aUnitActionEvents` and in `UNIT_HOOK_ARGUMENTS` (`CvHookInterface.py`), and a call of `doUnitEvent` at that place of the game. Then add the element to the schemas (both `CIV4CivilizationsSchema.xml` and `CIV4UnitSchema.xml`) and the text to `CIV4GameText_TraitWorkshop_Actions.xml`. Keep one entry on each line, because `check_hooks.py` reads the tables.
+All of it is in `CvActions.cpp`; the comment at its top says what to add. A condition about the event is a line in `g_aActionLists` or `g_aActionFlags`. An effect with a number is a line in `ACTION_EFFECT_LIST` and its `case` in `doPlayerEffects`, `doCityEffects` or `doUnitEffects`; a yes or no effect is a line in `ACTION_SWITCH_LIST`. An event of units and promotions is a line in `UNIT_EVENT_LIST` (`CvUnitEvents.h`), in `g_aUnitActionEvents` and in `UNIT_HOOK_ARGUMENTS` (`CvHookInterface.py`), and a call of `doUnitEvent` at that place of the game. An event of buildings, techs and civics is a line in `g_asz...EventTags` of `CvInfoEvents.cpp`, in a table of `CvActions.cpp` (`g_aBuildingActionEvents` etc.) and in `INFO_HOOK_ARGUMENTS` (`CvHookInterface.py`), and a call of `CvInfoEvents::doEvent` at that place of the game. Then add the element to the schemas (units and promotions: `CIV4UnitSchema.xml`; traits: `CIV4CivilizationsSchema.xml`; the other infos: the declaration and the element of `PyOn...` in their schema) and the text to `CIV4GameText_TraitWorkshop_Actions.xml`. The elements of `If`, `Do` and so on are in one place, `tools\actions_schema.xml`, and `python -I tools\make_actions_schema.py` writes them into each schema (only the schema of the traits has its own copy: `check_hooks.py` checks that it is the same). Keep one entry on each line, because `check_hooks.py` reads the tables.

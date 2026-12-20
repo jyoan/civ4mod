@@ -971,13 +971,13 @@ void CvCity::doTurn()
 	// AngryYieldChanges and the like (added by Trait Workshop): before the growth and the production of this turn
 	updateMiseryChanges();
 
-	// PyOnBeginTurn of the buildings (added by Trait Workshop): once for each building the city has (not obsolete), before the
+	// OnBeginTurn of the buildings (added by Trait Workshop): once for each building the city has (not obsolete), before the
 	// growth and the production of this turn
 	for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
 	{
-		if (GC.getBuildingInfo((BuildingTypes)iI).getPyOnBeginTurn()[0] != '\0' && getNumActiveBuilding((BuildingTypes)iI) > 0)
+		if (GC.getBuildingInfo((BuildingTypes)iI).getEvents().has(BUILDING_EVENT_BEGIN_TURN) && getNumActiveBuilding((BuildingTypes)iI) > 0)
 		{
-			doBuildingPythonHook((BuildingTypes)iI, false);
+			doBuildingEvent((BuildingTypes)iI, BUILDING_EVENT_BEGIN_TURN);
 		}
 	}
 
@@ -11514,10 +11514,10 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 			// iWonderGreatPeopleTurns and iWonderProductionCulturePercent of the traits (added by Trait Workshop)
 			doWonderCompletedTraits(eConstructBuilding, iProductionNeeded);
 
-			// PyOnBuilt of the building (added by Trait Workshop): completed by production, not the free buildings
-			if (GC.getBuildingInfo(eConstructBuilding).getPyOnBuilt()[0] != '\0')
+			// OnBuilt of the building (added by Trait Workshop): completed by production, not the free buildings
+			if (GC.getBuildingInfo(eConstructBuilding).getEvents().has(BUILDING_EVENT_BUILT))
 			{
-				doBuildingPythonHook(eConstructBuilding, true);
+				doBuildingEvent(eConstructBuilding, BUILDING_EVENT_BUILT);
 			}
 			// PyOnBuildingBuilt of the traits of the owner (added by Trait Workshop): the same buildings as PyOnBuilt
 			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_BUILDING_BUILT, CvTraitHookArgs().addCity(this).addInt(eConstructBuilding));

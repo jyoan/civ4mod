@@ -339,4 +339,4 @@ XML の Python の式（志向・建物・昇進・技術・社会制度・ユ�
 
 DLL を改造して新しいフックを足すときは、次を行います。`CvEnums.h` の `TRAIT_PYHOOK_LIST` の末尾に 1 行。`CvTraitInterface.py` の `HOOK_ARGUMENTS` に 1 行（`pPlayer`・`eTrait` の後の引数の名前）。`CIV4CivilizationsSchema.xml` の `ElementType` と `TraitInfo` の `element`。出来事が起きる場所で `CvPlayer::doTraitPythonHook(eHook)`（引数があるときは `doTraitPythonHook(eHook, CvTraitHookArgs().addCity(pCity).addInt(eX))`。引数は順に足す。都市・ユニット・マップ上の位置・整数）を呼びます。読み込みと名前の表は自動で増えます。`CvActions.cpp` の `g_aActionEvents` にも 1 行（とその文章）を足すと、`Actions` でもその出来事を使えます。
 
-ユニットと昇進のフックは、`CvUnitEvents.h` の `UNIT_EVENT_LIST` に足します（[actions.md](actions.md#dll-に足すには)）。そのほかの Info のフックは、`CvHookErrors.py` の `INFO_HOOKS` に 1 行足し（モジュール・Info・タグ・引数の名前）、式を `evalHook` で評価します。
+ユニットと昇進のフックは `CvUnitEvents.h` の `UNIT_EVENT_LIST` に、建造物・技術・社会制度のフックは `CvInfoEvents.cpp` の `g_asz〜EventTags` に足します（[actions.md](actions.md#dll-に足すには)）。そのほかの Info のフックは、`CvHookErrors.py` の `INFO_HOOKS` に 1 行足し（モジュール・Info・タグ・引数の名前）、式を `evalHook` で評価します。

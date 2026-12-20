@@ -608,6 +608,7 @@
 |---|---|---|
 | `TechInfo/PyOnDiscovered` | チームが技術を得たとき（研究・交換・小屋など）、チームの各プレイヤーに 1 回、技術の効果の後。ゲーム開始時の技術では呼ばない。 | `pPlayer`, `eTech`, `bFirst`（そのチームが最初に持ったなら 1。元のゲームの `bFirst` かつ持つチームが 1 つだけ。交換では 0） |
 | `CivicInfo/PyOnAdopt`, `PyOnRevoke` | 社会制度を採用した / やめたとき（やめるほうが先）。ゲーム開始時の社会制度では呼ばない。 | `pPlayer`, `eCivic` |
+| `CivicInfo/PyOnBeginTurn` | 採用している間、持ち主のターンごと。 | `pPlayer`, `eCivic` |
 | `UnitInfo` の `PyOnCreated`・`PyOnDeath`・`PyOnMove` など 11 個 | その種類のユニットに出来事が起きたとき。 | [actions.md の表](actions.md#ユニットと昇進の出来事)を参照 |
 
 ```xml

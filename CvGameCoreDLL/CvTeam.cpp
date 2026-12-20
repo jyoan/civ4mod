@@ -5507,7 +5507,7 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 			}
 		}
 
-		// PyOnDiscovered of the tech and PyOnTechAcquired of the traits (added by Trait Workshop): each player of the team, after the
+		// OnDiscovered of the tech and PyOnTechAcquired of the traits (added by Trait Workshop): each player of the team, after the
 		// effects of the tech, however the team got it (research, trade, goody, espionage, Python). bFirst: the team is the
 		// first to have it. Not for the techs of the start of the game, nor in the world builder
 		if (bNewValue && GC.getGameINLINE().isFinalInitialized() && !(gDLL->GetWorldBuilderMode()))
@@ -5517,9 +5517,9 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 			{
 				if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
 				{
-					if (GC.getTechInfo(eIndex).getPyOnDiscovered()[0] != '\0')
+					if (GC.getTechInfo(eIndex).getEvents().has(TECH_EVENT_DISCOVERED))
 					{
-						GET_PLAYER((PlayerTypes)iI).doTechPythonHook(eIndex, bFirstToHave);
+						GET_PLAYER((PlayerTypes)iI).doTechEvent(eIndex, bFirstToHave);
 					}
 					GET_PLAYER((PlayerTypes)iI).doTraitPythonHook(TRAIT_PYHOOK_TECH_ACQUIRED, CvTraitHookArgs().addInt(eIndex).addInt(bFirstToHave));
 				}

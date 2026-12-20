@@ -3388,6 +3388,33 @@
 			<ImprovementYieldChanges/>
 			<WeLoveTheKing/>
 			<ReplacedCivic>NONE</ReplacedCivic>
+			<!-- A different number in each Action, so the message says which one it was -->
+			<PyOnAdopt>showMessage(pPlayer, 'TXT_KEY_TEST_EVENTS_PYTHON', ('Civic PyOnAdopt', infoDescription('Civic', eCivic)))</PyOnAdopt>
+			<PyOnRevoke>showMessage(pPlayer, 'TXT_KEY_TEST_EVENTS_PYTHON', ('Civic PyOnRevoke', infoDescription('Civic', eCivic)))</PyOnRevoke>
+			<PyOnBeginTurn>isEveryTurns(5) and showMessage(pPlayer, 'TXT_KEY_TEST_EVENTS_PYTHON', ('Civic PyOnBeginTurn', infoDescription('Civic', eCivic)))</PyOnBeginTurn>
+			<Actions>
+				<Action>
+					<When>OnAdopt</When>
+					<Do>
+						<iGold>41</iGold>
+					</Do>
+				</Action>
+				<Action>
+					<When>OnRevoke</When>
+					<Do>
+						<iGold>42</iGold>
+					</Do>
+				</Action>
+				<Action>
+					<When>OnBeginTurn</When>
+					<If>
+						<iEveryTurns>3</iEveryTurns>
+					</If>
+					<Do>
+						<iGold>43</iGold>
+					</Do>
+				</Action>
+			</Actions>
 		</CivicInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<CivicInfo>

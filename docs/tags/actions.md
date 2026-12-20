@@ -45,3 +45,23 @@
 - **ユニットの出来事を足すとき**: `UNIT_EVENT_LIST`、`g_aUnitActionEvents`（`CvActions.cpp`）、`UNIT_HOOK_ARGUMENTS`（`CvHookInterface.py`）に 1 行ずつ、Schema（`CIV4UnitSchema.xml`）に `PyOn〜` の宣言と要素、テキスト `TXT_KEY_ACTION_UNIT_〜`。check_hooks が 3 つの表と Schema を比べる。
 - `If`・`Do` の要素を足すときは、Schema を 2 つとも直す（`CIV4CivilizationsSchema.xml` と `CIV4UnitSchema.xml`。内容は同じ）。
 - 検証: `UNIT_TEST_EVENTS`・`PROMOTION_TEST_EVENTS`（`docs/test-data-other.md`）、`TRAIT_TEST_EVENTS`・`CIVIC_TEST_EVENTS`（`docs/test-data.md`）。
+
+## `BuildingInfo/Actions`・`TechInfo/Actions`・`CivicInfo/Actions`、建造物・技術・社会制度のフック（段階 C1）
+
+- ファイル: `CIV4BuildingInfos.xml`、`CIV4TechInfos.xml`、`CIV4CivicInfos.xml`
+- 2026-12-20。V3 のトリガーの段階 C1。出来事は `CvInfoEvents.cpp` の `g_aszBuildingEventTags`・`g_aszTechEventTags`・`g_aszCivicEventTags`（Info の種類ごとの表。Python のフックのタグと同じ）: 建造物 `Built`・`BeginTurn`・`CityAcquired`・`CityLost`、技術 `Discovered`、社会制度 `Adopt`・`Revoke`・`BeginTurn`。既存のタグ `PyOnBuilt`・`PyOnBeginTurn`・`PyOnDiscovered`・`PyOnAdopt`・`PyOnRevoke` は名前も呼ばれる時点も変えていない。新しいフックは `PyOnCityAcquired`・`PyOnCityLost`（建造物）と社会制度の `PyOnBeginTurn`。
+- Info は `CvInfoEvents`（式の文字列の配列と `CvActionList`。`CvUnitEvents` の汎用版）を 1 つ持つ（`getEvents()`）。種類（`ActionOwnerTypes` の `ACTION_OWNER_BUILDING`・`ACTION_OWNER_TECH`・`ACTION_OWNER_CIVIC`）は最初の `read` / `resolveTypes` で覚える。キャッシュはブロックの `uiFlag`: `CvBuildingInfo` 20、`CvTechInfo` 4、`CvCivicInfo` 12（それより前のキャッシュの式の文字列は `setPython` で移す）。
+- 出来事の表は `CvActions.cpp` の `g_aBuildingActionEvents`・`g_aTechActionEvents`・`g_aCivicActionEvents`。**Info 自身は引数にしない**（Python では `eBuilding`・`eTech`・`eCivic` が `iInfo` から付く）ので、`BuildingClasses`・`Techs`・`Civics` の条件は「この出来事には使えない」になる。Python の引数の名前は `INFO_HOOK_ARGUMENTS`（`CvHookInterface.py`）。check_hooks が両方と `CvInfoEvents.cpp` の表を照合する。
+- Python: `CvPlayer::evalHookPython` が、この 3 種類では先頭に種類の名前（`"Building"`）を付けて `onInfoHook` / `isInfoHookTrue`（`CvHookInterface.py`）を呼ぶ。以前の `onBuildingBuilt`・`onTechDiscovered`・`onCivicAdopt` などの関数と、`CvHookErrors.py` の `INFO_HOOKS` の 5 行は無くなった（`allHookExpressions` が `INFO_HOOK_ARGUMENTS` から読む）。
+- 呼ぶ所（`doEvent(kPlayer, iInfo, iEvent, kArgs)`。Action が先、フックが後。Action の Python が都市を消したときはフックを呼ばない）:
+  - 建造物 `OnBuilt`: `CvCity::popOrder`（生産で完成）。`OnBeginTurn`: `CvCity::doTurn`（陳腐化していない建造物ごと、成長と生産の前）。どちらも `CvCity::doBuildingEvent`。
+  - `OnCityAcquired` / `OnCityLost`: `CvPlayer::acquireCity` の、志向の `CITY_ACQUIRED` / `CITY_LOST` のすぐ後（`CvPlayer::doBuildingCityEvents`）。新しい都市に残った建造物（`getNumRealBuilding`。占領で壊された建造物には起こらない。残る確率は建造物の `iConquestProb`）と、古い都市が持っていた建造物（`paiNumRealBuilding`。壊される建造物にも起こる）。都市が壊される前なので、`OnCityLost` の `pCity` は新しい持ち主の都市（壊される都市も渡る）。
+  - 技術 `OnDiscovered`: `CvTeam::setHasTech`（`CvPlayer::doTechEvent`。志向の `TECH_ACQUIRED` の前）。
+  - 社会制度 `OnAdopt` / `OnRevoke`: `CvPlayer::setCivics`（`CvPlayer::doCivicEvent`）。`OnBeginTurn`: `CvPlayer::doTurn` の `doCivicBeginTurnEvents`（持っている社会制度ごと）。
+  - 観察者は動かさない。蛮族は社会制度の `OnBeginTurn` だけ飛ばす。
+- 回数: 建造物の `OnBuilt`・`OnBeginTurn` だけ都市ごと（`CvCity::m_kActionRecords`。`CvCity` のブロックの `uiFlag` 2。都市は持ち主が変わると新しい `CvCity` になるので、数え直しになる）。そのほか（`OnCityAcquired`・`OnCityLost`・技術・社会制度）はプレイヤーごと（`CvPlayer::m_kActionRecords`）。`isActionCountedPerCity`・`getActionRecordList`。
+- 新しいユニットの場所・`CityCondition`: 出来事に都市があればその都市（`OnCityLost` では新しい持ち主の都市。そのときは持ち主の首都に替わる）、なければ首都。
+- 説明文: `parseActions` を `setBuildingHelp`・`setTechHelp`・`parseCivicInfo`（ペディアも）から呼ぶ。テキストは `TXT_KEY_ACTION_BUILDING_〜`・`TXT_KEY_ACTION_TECH_DISCOVERED`・`TXT_KEY_ACTION_CIVIC_〜`・`TXT_KEY_ACTION_IF_MAX_TIMES_CITY`。
+- Schema: `Actions` の要素は `tools\actions_schema.xml` に 1 か所だけあり、`tools\make_actions_schema.py` がユニット・建造物・技術・GameInfo・Terrain の各 Schema の `<!-- Actions: begin ... -->` から `<!-- Actions: end -->` の間に書き込む（そのスキーマが同じ名前を自分で定義しているときは、同じなら足さない）。建造物のスキーマは `PrereqBuildingClass` を別の意味で使うので、建造物の Action では `If/PrereqBuildingClass` は使えない（check_hooks がエラーにする）。ユニットのスキーマの `UnitClasses`・`UnitCombats` は、`EnslavementUnitClass` なども入れられる広い定義をそのまま使う。志向のスキーマは自分の要素を持ち、check_hooks が `tools\actions_schema.xml` と同じかを調べる。
+- **出来事を足すとき**: `CvInfoEvents.h` の列挙と `CvInfoEvents.cpp` のタグの表、`CvActions.cpp` の表、`INFO_HOOK_ARGUMENTS`、Schema の `PyOn〜` の宣言と要素、`TXT_KEY_ACTION_〜`、そのゲーム中の場所で `doEvent`。種類を足すとき（C2）は `ActionOwnerTypes` の末尾に値、`g_aInfoEventKinds` に 1 行、Info に `CvInfoEvents m_kEvents` と読み書きと `resolveActions`、`CvHookErrors.py` の `allHookExpressions` に 1 行。
+- 検証: `BUILDING_TEST_EVENTS`・`TECH_TEST_EVENTS`・`CIVIC_TEST_EVENTS`（`docs/test-data-other.md`・`docs/test-data.md`）。

@@ -2730,4 +2730,22 @@
 		<Spanish>every other tile</Spanish>
 		<Japanese>1 &#12479;&#12452;&#12523;&#12362;&#12365;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_TEST_EVENTS</Tag>
+		<English>Test Building (Actions of buildings)</English>
+		<French>Test Building (Actions of buildings)</French>
+		<German>Test Building (Actions of buildings)</German>
+		<Italian>Test Building (Actions of buildings)</Italian>
+		<Spanish>Test Building (Actions of buildings)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24314;&#36896;&#29289;&#65288;&#24314;&#36896;&#29289;&#12398; Actions&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_TEST_EVENTS</Tag>
+		<English>Test Technology (Actions of techs)</English>
+		<French>Test Technology (Actions of techs)</French>
+		<German>Test Technology (Actions of techs)</German>
+		<Italian>Test Technology (Actions of techs)</Italian>
+		<Spanish>Test Technology (Actions of techs)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#25216;&#34899;&#65288;&#25216;&#34899;&#12398; Actions&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

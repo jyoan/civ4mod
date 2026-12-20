@@ -155,6 +155,29 @@ static const ActionEventInfo g_aUnitActionEvents[] =
 
 const int NUM_UNIT_ACTION_EVENTS = sizeof(g_aUnitActionEvents) / sizeof(g_aUnitActionEvents[0]);
 
+// The buildings, the techs and the civics (CvInfoEvents.h): in the order of the events of their kind, with the arguments of their hook
+// after the info itself (INFO_HOOK_ARGUMENTS of CvHookInterface.py). The info is not an argument, so BuildingClasses and the other
+// lists that name it do not fit these events
+static const ActionEventInfo g_aBuildingActionEvents[] =
+{
+	{ "OnBuilt", "TXT_KEY_ACTION_BUILDING_BUILT", NO_ACTION_ARG, "", { ACTION_ARG_CITY } },
+	{ "OnBeginTurn", "TXT_KEY_ACTION_BUILDING_BEGIN_TURN", NO_ACTION_ARG, "", { ACTION_ARG_CITY } },
+	{ "OnCityAcquired", "TXT_KEY_ACTION_BUILDING_CITY_ACQUIRED", NO_ACTION_ARG, "", { ACTION_ARG_CITY, ACTION_ARG_PLAYER, ACTION_ARG_CONQUEST, ACTION_ARG_TRADE } },
+	{ "OnCityLost", "TXT_KEY_ACTION_BUILDING_CITY_LOST", NO_ACTION_ARG, "", { ACTION_ARG_FOREIGN_CITY, ACTION_ARG_PLAYER, ACTION_ARG_CONQUEST, ACTION_ARG_TRADE } },
+};
+
+static const ActionEventInfo g_aTechActionEvents[] =
+{
+	{ "OnDiscovered", "TXT_KEY_ACTION_TECH_DISCOVERED", NO_ACTION_ARG, "", { ACTION_ARG_FIRST } },
+};
+
+static const ActionEventInfo g_aCivicActionEvents[] =
+{
+	{ "OnAdopt", "TXT_KEY_ACTION_CIVIC_ADOPT", NO_ACTION_ARG, "", { NO_ACTION_ARG } },
+	{ "OnRevoke", "TXT_KEY_ACTION_CIVIC_REVOKE", NO_ACTION_ARG, "", { NO_ACTION_ARG } },
+	{ "OnBeginTurn", "TXT_KEY_ACTION_CIVIC_BEGIN_TURN", NO_ACTION_ARG, "", { NO_ACTION_ARG } },
+};
+
 // The kinds of the types named in the XML
 enum ActionInfoTypes
 {
@@ -515,11 +538,36 @@ struct CvActionEvent
 
 // --- Helpers
 
+// The table of the events of a kind of info
+static const ActionEventInfo* getActionEvents(ActionOwnerTypes eOwner, int& iNumEvents)
+{
+	switch (eOwner)
+	{
+	case ACTION_OWNER_TRAIT:
+		iNumEvents = NUM_ACTION_EVENTS;
+		return g_aActionEvents;
+	case ACTION_OWNER_BUILDING:
+		iNumEvents = sizeof(g_aBuildingActionEvents) / sizeof(g_aBuildingActionEvents[0]);
+		return g_aBuildingActionEvents;
+	case ACTION_OWNER_TECH:
+		iNumEvents = sizeof(g_aTechActionEvents) / sizeof(g_aTechActionEvents[0]);
+		return g_aTechActionEvents;
+	case ACTION_OWNER_CIVIC:
+		iNumEvents = sizeof(g_aCivicActionEvents) / sizeof(g_aCivicActionEvents[0]);
+		return g_aCivicActionEvents;
+	default:
+		iNumEvents = NUM_UNIT_ACTION_EVENTS;
+		return g_aUnitActionEvents;
+	}
+}
+
 static const ActionEventInfo* findActionEvent(ActionOwnerTypes eOwner, const char* szWhen)
 {
-	const ActionEventInfo* aEvents = ((eOwner == ACTION_OWNER_TRAIT) ? g_aActionEvents : g_aUnitActionEvents);
-	int iNumEvents = ((eOwner == ACTION_OWNER_TRAIT) ? NUM_ACTION_EVENTS : NUM_UNIT_ACTION_EVENTS);
+	int iNumEvents;
+	const ActionEventInfo* aEvents = getActionEvents(eOwner, iNumEvents);
 	int iI;
+
+	FAssertMsg(!isInfoEventOwner(eOwner) || iNumEvents == getNumInfoEvents(eOwner), "A table of the events of CvActions.cpp and the tags of CvInfoEvents.cpp differ");
 
 	// The traits and the units have different names for a battle: both work
 	if (strcmp(szWhen, "OnCombatWin") == 0 || strcmp(szWhen, "OnCombatWon") == 0)
@@ -540,6 +588,14 @@ static const ActionEventInfo* findActionEvent(ActionOwnerTypes eOwner, const cha
 	}
 
 	return NULL;
+}
+
+// The counts of the Actions of a building are those of its city for the events of the city (when it is built, each turn), as the
+// building is there. The other events (the city changes hands) count for the player: the city is a new one each time
+static bool isActionCountedPerCity(const CvAction& kAction)
+{
+	return (kAction.eOwner == ACTION_OWNER_BUILDING && kAction.pEvent != NULL
+		&& (strcmp(kAction.pEvent->szWhen, "OnBuilt") == 0 || strcmp(kAction.pEvent->szWhen, "OnBeginTurn") == 0));
 }
 
 // The event has the argument. ACTION_ARG_PLAYER: another player, however the event gives it. ACTION_ARG_UNIT: the unit that UnitClasses
@@ -1651,7 +1707,7 @@ static CvWString getActionConditionText(const CvAction& kAction, bool bShowRecor
 	}
 	if (kAction.iMaxTimes > 0)
 	{
-		appendActionText(szList, gDLL->getText((kAction.eOwner == ACTION_OWNER_TRAIT) ? "TXT_KEY_ACTION_IF_MAX_TIMES" : "TXT_KEY_ACTION_IF_MAX_TIMES_UNIT", kAction.iMaxTimes));
+		appendActionText(szList, gDLL->getText(isActionCountedPerCity(kAction) ? "TXT_KEY_ACTION_IF_MAX_TIMES_CITY" : ((kAction.eOwner == ACTION_OWNER_UNIT || kAction.eOwner == ACTION_OWNER_PROMOTION) ? "TXT_KEY_ACTION_IF_MAX_TIMES_UNIT" : "TXT_KEY_ACTION_IF_MAX_TIMES"), kAction.iMaxTimes));
 	}
 
 	return szList;
@@ -2025,15 +2081,30 @@ void CvActionRecordList::write(FDataStreamBase* pStream) const
 	}
 }
 
-// The counts and the chance. Called when all the other conditions hold, so the random number is drawn the same way on every computer.
-// The player counts for the Actions of the traits; each unit counts for itself for those of its type and its promotions
+// Who counts for an Action: each unit for itself for those of its type and its promotions, each city for the buildings in it (when it
+// is built, each turn), else the player
+static CvActionRecordList& getActionRecordList(CvPlayer& kPlayer, const CvAction& kAction, const CvActionEvent& kEvent)
+{
+	if (kEvent.pUnit != NULL && (kAction.eOwner == ACTION_OWNER_UNIT || kAction.eOwner == ACTION_OWNER_PROMOTION))
+	{
+		return kEvent.pUnit->getActionRecords();
+	}
+	if (kEvent.pCity != NULL && isActionCountedPerCity(kAction))
+	{
+		return kEvent.pCity->getActionRecords();
+	}
+
+	return kPlayer.getActionRecords();
+}
+
+// The counts and the chance. Called when all the other conditions hold, so the random number is drawn the same way on every computer
 static bool isActionCountMet(CvPlayer& kPlayer, const CvAction& kAction, const CvActionEvent& kEvent, int iInfo, int iAction)
 {
 	CvActionRecord* pRecord = NULL;
 
 	if (kAction.isRecorded())
 	{
-		CvActionRecordList& kRecords = ((kAction.eOwner == ACTION_OWNER_TRAIT) ? kPlayer.getActionRecords() : kEvent.pUnit->getActionRecords());
+		CvActionRecordList& kRecords = getActionRecordList(kPlayer, kAction, kEvent);
 
 		pRecord = &kRecords.get(kAction.eOwner, iInfo, iAction);
 	}
@@ -2569,7 +2640,7 @@ static bool isActionRunning(const CvAction* pAction, PlayerTypes ePlayer)
 	return (g_iNumRunningActions >= MAX_RUNNING_ACTIONS);
 }
 
-// The name in front of the messages: the trait, the unit or the promotion
+// The name in front of the messages: the trait, the unit, the promotion, the building, the tech or the civic
 static CvWString getActionOwnerName(ActionOwnerTypes eOwner, int iInfo, const CvActionEvent& kEvent)
 {
 	switch (eOwner)
@@ -2578,6 +2649,12 @@ static CvWString getActionOwnerName(ActionOwnerTypes eOwner, int iInfo, const Cv
 		return GC.getTraitInfo((TraitTypes)iInfo).getDescription();
 	case ACTION_OWNER_PROMOTION:
 		return GC.getPromotionInfo((PromotionTypes)iInfo).getDescription();
+	case ACTION_OWNER_BUILDING:
+		return GC.getBuildingInfo((BuildingTypes)iInfo).getDescription();
+	case ACTION_OWNER_TECH:
+		return GC.getTechInfo((TechTypes)iInfo).getDescription();
+	case ACTION_OWNER_CIVIC:
+		return GC.getCivicInfo((CivicTypes)iInfo).getDescription();
 	default:
 		return kEvent.pUnit->getName();
 	}
@@ -2658,7 +2735,7 @@ void CvActionList::doActions(CvPlayer& kPlayer, ActionOwnerTypes eOwner, int iIn
 // Python decides, as those are not known before the unit moves
 static bool isActionMoveStop(const CvAction& kAction)
 {
-	return (kAction.pEvent != NULL && kAction.eOwner != ACTION_OWNER_TRAIT && strcmp(kAction.pEvent->szWhen, "OnMove") == 0
+	return (kAction.pEvent != NULL && (kAction.eOwner == ACTION_OWNER_UNIT || kAction.eOwner == ACTION_OWNER_PROMOTION) && strcmp(kAction.pEvent->szWhen, "OnMove") == 0
 		&& kAction.abSwitches[ACTION_SWITCH_FINISH_MOVES] && kAction.iChance <= 0 && kAction.iEveryTurns <= 1 && !kAction.isRecorded()
 		&& kAction.szPyCondition.empty());
 }

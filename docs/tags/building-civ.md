@@ -172,10 +172,11 @@
 - キャッシュの形式: `CvBuildingInfo` `uiFlag=10`。
 - Python は `CyPlayer.getNumWorldWonders()`
 
-### `BuildingInfo/PyOnBuilt`、`PyOnBeginTurn`
+### `BuildingInfo/PyOnBuilt`、`PyOnBeginTurn`、`PyOnCityAcquired`、`PyOnCityLost`
 
 - ファイル: `CIV4BuildingInfos.xml`
-- 建物の Python フック（Python の式）。
+- 建物の Python フック（Python の式）。2026-12-20 から `Actions` と同じ出来事になった（`CvInfoEvents.h`。`docs/tags/actions.md`）。旧 getter `getPyOnBuilt` などは無い（`getPythonHookByTag`）。
+- `PyOnCityAcquired` / `PyOnCityLost`（2026-12-20）: その建物がある都市を手に入れた / 失ったとき（`CvPlayer::acquireCity`。名前は `pCity`（新しい持ち主の都市）・`pPlayer`・`eBuilding` と `iOldOwner` か `iNewOwner`・`bConquest`・`bTrade`）。
 - `PyOnBuilt`: 都市が生産で建物を完成したとき（`CvCity::popOrder`。無料の建物・イベント・Python で置いた建物では呼ばない）。
 - `PyOnBeginTurn`: その建物を持つ都市（陳腐化していないもの。`getNumActiveBuilding`）の毎ターン、成長と生産の前（`CvCity::doTurn`。建物 1 種類につき 1 回）。
 - 使える名前は `pCity`・`pPlayer`（持ち主）・`eBuilding`。

@@ -231,9 +231,10 @@
 </PrereqOrCivics>
 ```
 
-### BuildingInfo/PyOnBuilt, PyOnBeginTurn
+### BuildingInfo/PyOnBuilt, PyOnBeginTurn, PyOnCityAcquired, PyOnCityLost
 
-- 値: Python の式（フック）。
+- 値: Python の式（フック）。同じ出来事を、Python なしの `Actions` でも書けます（[actions.md](actions.md#建造物技術社会制度の出来事)）。
+- `PyOnCityAcquired` / `PyOnCityLost`: その建物がある都市を手に入れた / 失ったとき（占領・交換・文化の寝返り）。名前は `pCity`（新しい持ち主の都市）・`pPlayer`・`eBuilding` のほかに、`iOldOwner`（失ったほうは `iNewOwner`）・`bConquest`・`bTrade`。
 - `PyOnBuilt`: 都市が生産で建物を完成したとき（無料の建物・イベント・Python で置いた建物では呼ばない）。
 - `PyOnBeginTurn`: その建物を持つ都市（陳腐化していないもの）の毎ターン、成長と生産の前。建物 1 種類につき 1 回。
 - 使える名前は `pCity`・`pPlayer`（持ち主）・`eBuilding` です。フックで都市を消さないでください。ワールドビルダーでは呼びません。

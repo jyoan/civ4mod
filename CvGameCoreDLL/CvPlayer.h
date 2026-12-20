@@ -12,6 +12,7 @@
 #include "LinkedList.h"
 #include "CvTalkingHeadMessage.h"
 #include "CvActions.h"	// added by Trait Workshop: CvActionRecord
+#include "CvInfoEvents.h"	// added by Trait Workshop: CivicEventTypes
 
 class CvDiploParameters;
 class CvPopupInfo;
@@ -144,8 +145,10 @@ public:
 	void changeNumCitiesConquered(int iChange);
 	void doTraitPythonHook(TraitPythonHookTypes eHook);	// PyOnGameStart etc. of the traits, with no arguments after pPlayer and eTrait
 	void doTraitPythonHook(TraitPythonHookTypes eHook, const CvTraitHookArgs& kArgs);	// the same with the arguments (cities, units, plots, ints)
-	void doTechPythonHook(TechTypes eTech, bool bFirst);	// added by Trait Workshop: PyOnDiscovered
-	void doCivicPythonHook(CivicTypes eCivic, bool bAdopt);	// added by Trait Workshop: PyOnAdopt / PyOnRevoke
+	void doTechEvent(TechTypes eTech, bool bFirst);	// added by Trait Workshop: OnDiscovered of the tech (CvInfoEvents.h)
+	void doCivicEvent(CivicTypes eCivic, CivicEventTypes eEvent);	// added by Trait Workshop: OnAdopt / OnRevoke / OnBeginTurn of the civic
+	void doCivicBeginTurnEvents();	// added by Trait Workshop: OnBeginTurn of each civic of the player
+	void doBuildingCityEvents(CvCity* pNewCity, PlayerTypes eOldOwner, const int* paiOldBuildings, bool bConquest, bool bTrade);	// added by Trait Workshop: OnCityAcquired / OnCityLost of the buildings
 	DllExport bool isHuman() const;																																							// Exposed to Python						
 	DllExport void updateHuman();
 	DllExport bool isBarbarian() const;																																					// Exposed to Python						

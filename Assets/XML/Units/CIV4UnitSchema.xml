@@ -657,6 +657,7 @@
 	</ElementType>
 	<!-- Units and promotions: Actions (what happens at an event, without Python: CvActions.cpp) and the Python hooks of the same events
 	     (CvUnitEvents.h). The elements of Actions are the same as in CIV4CivilizationsSchema.xml: tools\check_hooks.py compares them -->
+	<!-- Actions: begin (written by tools\make_actions_schema.py from tools\actions_schema.xml: change that file, not this part) -->
 	<ElementType name="When" content="textOnly"/>
 	<ElementType name="BuildingClasses" content="eltOnly">
 		<element type="BuildingClassType" minOccurs="0" maxOccurs="*"/>
@@ -917,6 +918,7 @@
 	<ElementType name="Actions" content="eltOnly">
 		<element type="Action" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<!-- Actions: end -->
 	<ElementType name="PyOnCreated" content="textOnly"/>
 	<ElementType name="PyOnDeath" content="textOnly"/>
 	<ElementType name="PyOnCombatWin" content="textOnly"/>
