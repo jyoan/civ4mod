@@ -200,6 +200,7 @@ public:
 
 	// added by Trait Workshop: the larger blocks of the mod in the help texts of BtS (CvGameTextMgrTags.cpp)
 	void setUnitHelpSpellStatus(CvWStringBuffer& szString, const CvUnit* pUnit);
+	void setUnitHelpActions(CvWStringBuffer& szString, const CvUnit* pUnit);
 	void setCombatPlotHelpAttackerMods(CvWStringBuffer& szString, CvUnit* pAttacker, CvUnit* pDefender);
 	void setCombatPlotHelpDefenderMods(CvWStringBuffer& szString, CvUnit* pAttacker, CvUnit* pDefender);
 	void setPlotHelpAqueduct(CvWStringBuffer& szString, CvPlot* pPlot);
