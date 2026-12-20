@@ -103,6 +103,21 @@ Inside the node, a list means "any one of them", and separate tags must **all** 
 </CostGrowthUnitClasses>
 ```
 
+## UnitInfo/Actions and Python hooks
+
+A unit type can do something when an event happens to a unit of that type: it is born, dies, wins or loses a combat, withdraws, begins a turn, moves one tile, finishes an improvement or a route, pillages, captures a city or gains a promotion. Write the effect in the XML as `UnitInfo/Actions`, or use a Python hook (`PyOnCreated` and so on). Both are in [actions.md](actions.md).
+
+```xml
+<Actions>
+	<Action>
+		<When>OnImprovementBuilt</When>
+		<Do>
+			<iGold>5</iGold>
+		</Do>
+	</Action>
+</Actions>
+```
+
 ## Python
 
 - `CvUnitInfo.getPrereqPopulation()`, `getNumPrereqOrTerrains()`, `getPrereqOrTerrain(i)` and the same kind of functions for the other `CityPrereqs` lists.

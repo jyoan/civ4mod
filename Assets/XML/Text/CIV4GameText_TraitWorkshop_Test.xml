@@ -2667,4 +2667,67 @@
 		<Spanish>a message from Python</Spanish>
 		<Japanese>Python &#12363;&#12425;&#12398;&#30693;&#12425;&#12379;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TEST_EVENTS</Tag>
+		<English>Test Unit (Actions)</English>
+		<French>Test Unit (Actions)</French>
+		<German>Test Unit (Actions)</German>
+		<Italian>Test Unit (Actions)</Italian>
+		<Spanish>Test Unit (Actions)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12518;&#12491;&#12483;&#12488;&#65288;Actions&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TEST_EVENTS</Tag>
+		<English>Test Promotion (Actions)</English>
+		<French>Test Promotion (Actions)</French>
+		<German>Test Promotion (Actions)</German>
+		<Italian>Test Promotion (Actions)</Italian>
+		<Spanish>Test Promotion (Actions)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#26119;&#36914;&#65288;Actions&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_EVENTS</Tag>
+		<English>Test Trait (Actions of units)</English>
+		<French>Test Trait (Actions of units)</French>
+		<German>Test Trait (Actions of units)</German>
+		<Italian>Test Trait (Actions of units)</Italian>
+		<Spanish>Test Trait (Actions of units)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#12518;&#12491;&#12483;&#12488;&#12398; Actions&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_EVENTS_SHORT</Tag>
+		<English>AcU</English>
+		<French>AcU</French>
+		<German>AcU</German>
+		<Italian>AcU</Italian>
+		<Spanish>AcU</Spanish>
+		<Japanese>AcU</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_EVENTS</Tag>
+		<English>Test Civic (Actions of units)</English>
+		<French>Test Civic (Actions of units)</French>
+		<German>Test Civic (Actions of units)</German>
+		<Italian>Test Civic (Actions of units)</Italian>
+		<Spanish>Test Civic (Actions of units)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#12518;&#12491;&#12483;&#12488;&#12398; Actions&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TEST_EVENTS_PYTHON</Tag>
+		<English>[Test] %s1: %s2</English>
+		<French>[Test] %s1: %s2</French>
+		<German>[Test] %s1: %s2</German>
+		<Italian>[Test] %s1: %s2</Italian>
+		<Spanish>[Test] %s1: %s2</Spanish>
+		<Japanese>[&#26908;&#35388;] %s1: %s2</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TEST_EVENTS_CONDITION</Tag>
+		<English>every other tile</English>
+		<French>every other tile</French>
+		<German>every other tile</German>
+		<Italian>every other tile</Italian>
+		<Spanish>every other tile</Spanish>
+		<Japanese>1 &#12479;&#12452;&#12523;&#12362;&#12365;</Japanese>
+	</TEXT>
 </Civ4GameText>

@@ -6,6 +6,7 @@
 #define CIV4_UNIT_H
 
 #include "CvDLLEntity.h"
+#include "CvUnitEvents.h"	// added by Trait Workshop
 //#include "CvEnums.h"
 //#include "CvStructs.h"
 
@@ -89,11 +90,14 @@ public:
 
 	void updateCombat(bool bQuick = false);
 	void doCombatPromotions(CvUnit* pDefender);
-	// Python hooks (added by Trait Workshop)
-	void getCombatHookPromotions(std::vector<PromotionTypes>& aePromotions) const;
-	void doCombatPythonHooks(CvUnit* pDefender, const std::vector<PromotionTypes>& aeAttackerPromotions, const std::vector<PromotionTypes>& aeDefenderPromotions);
-	void doPromotionPythonHook(const char* szFunction, PromotionTypes ePromotion, CvUnit* pOpponent);
-	void doUnitPythonHook(bool bCreated, PlayerTypes eKiller);
+	// The events of the unit type and of the promotions (added by Trait Workshop, CvUnitEvents.cpp)
+	void doUnitEvent(UnitEventTypes eEvent, const CvTraitHookArgs& kArgs, const std::vector<PromotionTypes>* paePromotions = NULL);
+	void getEventPromotions(UnitEventTypes eEvent, std::vector<PromotionTypes>& aePromotions) const;
+	void doCombatEvents(CvUnit* pDefender, const std::vector<PromotionTypes>& aeAttackerPromotions, const std::vector<PromotionTypes>& aeDefenderPromotions);
+	void doPromotedEvent(PromotionTypes ePromotion);
+	void doImprovementBuiltEvent(BuildTypes eBuild, CvPlot* pPlot);
+	void doCityCapturedEvent(PlayerTypes eOldOwner);
+	CvActionRecordList& getActionRecords();		// the counts of the Actions
 	void updateAirCombat(bool bQuick = false);
 	void updateAirStrike(CvPlot* pPlot, bool bQuick, bool bFinish);
 
@@ -431,6 +435,7 @@ public:
 	int countPromotions(bool (CvPromotionInfo::*pGetter)() const) const;		// added by Trait Workshop: the promotions of the unit that say yes
 	int sumPromotionValues(int (CvPromotionInfo::*pGetter)() const) const;	// added by Trait Workshop: the sum over the promotions of the unit
 	void updatePromotionCounts();												// added by Trait Workshop: the values of the promotions that are not saved
+	bool isMoveStopAt(CvPlot* pPlot);	// added by Trait Workshop: an Action of OnMove stops the unit for sure when it enters the plot (CvUnitEvents.cpp)
 	int getBonusAffinity(BonusTypes eBonus) const;	// added by Trait Workshop: BonusAffinities of the unit and its promotions
 	void changeBonusAffinity(BonusTypes eBonus, int iChange);	// added by Trait Workshop
 	int getBonusAffinityStrength() const;	// added by Trait Workshop
@@ -792,7 +797,7 @@ public:
 	bool canAcquirePromotionAny() const;																										// Exposed to Python
 	bool isPromotionValid(PromotionTypes ePromotion) const;															// Exposed to Python 
 	bool isHasPromotion(PromotionTypes eIndex) const;															// Exposed to Python
-	void setHasPromotion(PromotionTypes eIndex, bool bNewValue);									// Exposed to Python
+	void setHasPromotion(PromotionTypes eIndex, bool bNewValue, bool bEvent = true);	// bEvent (added by Trait Workshop): false for no OnPromoted									// Exposed to Python
 
 	DllExport int getSubUnitCount() const;
 	DllExport int getSubUnitsAlive() const;
@@ -948,6 +953,7 @@ protected:
 	std::vector<int> m_aiBonusAffinity;	// added by Trait Workshop: BonusAffinities of the unit and its promotions, [bonus], empty when none (not saved)
 	int m_iNoDamagePenaltyCount;		// added by Trait Workshop: promotions with bNoDamagePenalty (not saved)
 	int m_iHiddenNationalityCount;		// added by Trait Workshop: promotions with bHiddenNationality (not saved)
+	int m_iMoveStopCount;		// added by Trait Workshop: promotions with an Action of OnMove with bFinishMoves (not saved)
 	int m_iExtraCityAttackPercent;
 	int m_iExtraCityDefensePercent;
 	int m_iExtraHillsAttackPercent;
@@ -973,6 +979,7 @@ protected:
 	bool m_bBlockading;
 	bool m_bAirCombat;
 	bool m_bHasCasted;		// added by Trait Workshop: cast a spell with bHasCasted this turn
+	bool m_bInSetup;		// added by Trait Workshop: in init() or convert(), not saved
 
 	PlayerTypes m_eOwner;
 	PlayerTypes m_eCapturingPlayer;
@@ -987,6 +994,7 @@ protected:
 
 	CvWString m_szName;
 	CvString m_szScriptData;
+	CvActionRecordList m_kActionRecords;	// added by Trait Workshop
 
 	bool* m_pabHasPromotion;
 
@@ -1023,7 +1031,7 @@ protected:
 	// added by Trait Workshop: whether a new unit of the type can be made on the plot (the summons of the spells and the
 	// enslavement of the promotions; CvUnitTags.cpp)
 	static bool canInitUnitOnPlot(UnitTypes eUnit, const CvPlot* pPlot, PlayerTypes ePlayer);
-	// added by Trait Workshop: true while a unit replaces another, so that neither PyOnCreated nor PyOnDeath runs (CvUnit.cpp)
+	// added by Trait Workshop: true while a unit replaces another, so that neither OnCreated nor OnDeath happens (CvUnit.cpp)
 	static bool s_bReplacingUnit;
 };
 

@@ -1,10 +1,16 @@
-# Trait tags: Actions (effects at an event, without Python)
+# Actions (effects at an event, without Python)
 
-With `Actions` a trait does something when an event happens in the game: units when you found a city, gold when a wonder is completed, a trait for a few turns when war is declared. You write only XML. The help text of the trait is made automatically. The schema is `CIV4CivilizationsSchema.xml` and the traits are in `CIV4TraitInfos.xml`. Actions are new in v3 and for now only traits have them.
+With `Actions` a trait, a unit or a promotion does something when an event happens in the game: units when you found a city, a trait for a few turns when war is declared, healing after a won combat, gold for a new improvement. You write only XML. The help text is made automatically. Actions are new in v3.
 
-When an Action is not enough, use a Python hook ([trait-hooks.md](trait-hooks.md)), or write only the effect in Python (`Python` below). A number that works all through the game (a yield, a combat strength, an upkeep) is a tag of the other trait chapters, not an Action.
+| Where | File | Schema | Events |
+|---|---|---|---|
+| `TraitInfo/Actions` | `CIV4TraitInfos.xml` | `CIV4CivilizationsSchema.xml` | [The events of traits](#the-events-of-traits) (50) |
+| `UnitInfo/Actions` | `CIV4UnitInfos.xml` | `CIV4UnitSchema.xml` | [The events of units and promotions](#the-events-of-units-and-promotions) (11) |
+| `PromotionInfo/Actions` | `CIV4PromotionInfos.xml` | `CIV4UnitSchema.xml` | The same 11 |
 
-## TraitInfo/Actions
+When an Action is not enough, use a Python hook (traits: [trait-hooks.md](trait-hooks.md); units and promotions: the table below), or write only the effect in Python (`Python` below). A number that works all through the game (a yield, a combat strength, an upkeep) is a tag of the other chapters, not an Action.
+
+## TraitInfo/Actions, UnitInfo/Actions, PromotionInfo/Actions
 
 ```xml
 <Actions>
@@ -35,7 +41,11 @@ The help shows: "When you build Granary or Aqueduct: +1 population".
 
 ## When: the events
 
-`When` is the name of a Python hook of the traits without `Py`: `OnCityFounded` is the event of `PyOnCityFounded`. When each one is called is written in [The hooks](trait-hooks.md#the-hooks). All 50 can be used:
+`When` is the name of a Python hook without `Py`: `OnCityFounded` is the event of `PyOnCityFounded`.
+
+### The events of traits
+
+When each one is called is written in [The hooks](trait-hooks.md#the-hooks). All 50 can be used:
 
 | Field | Events |
 |---|---|
@@ -46,7 +56,29 @@ The help shows: "When you build Granary or Aqueduct: +1 population".
 | Technology, era and civics | `OnTechAcquired`, `OnEraChanged`, `OnCivicChanged`, `OnAnarchyStart`, `OnAnarchyEnd`, `OnGoldenAgeStart`, `OnGoldenAgeEnd` |
 | Diplomacy and war | `OnFirstContact`, `OnWarDeclared`, `OnPeaceMade`, `OnVassalGained`, `OnVassalLost`, `OnBecameVassal`, `OnFreedFromMaster`, `OnPlayerEliminated` |
 
-`OnCombatWin` and `OnCombatLoss` (the names of the hooks of the promotions) mean `OnCombatWon` and `OnCombatLost`.
+### The events of units and promotions
+
+In `UnitInfo` they are about the units of that type, in `PromotionInfo` about the units with that promotion. The last column is for the Python hook of the same event (`PyOnCreated` and so on, a tag directly in `UnitInfo` or `PromotionInfo`): the names it can use besides `pUnit`, `pPlayer` (the owner) and `ePromotion` (promotions only).
+
+| Event | When it happens | Names |
+|---|---|---|
+| `OnCreated` | The unit is born (trained, from Python, a great person and so on). For promotions: those it has then. | |
+| `OnDeath` | The unit dies (killed, disbanded, used up and so on). It is still on its tile. Not for the units of a player who has been destroyed. | `iKiller` (the player who killed it, -1 if none) |
+| `OnCombatWin` | The unit wins a normal combat (not an air strike, bombardment or interception). | `pOpponent`, `bAttacker` (1 if the unit attacked) |
+| `OnCombatLoss` | The unit loses a normal combat (just before it disappears). | `pOpponent`, `bAttacker` |
+| `OnWithdraw` | The unit attacked and both units survived. | `pOpponent` |
+| `OnBeginTurn` | Once in each turn of the owner, after the unit heals. | |
+| `OnMove` | The unit moves one tile by land or sea. It happens at **every step**. Not for air units, the cargo of a ship or a teleport. | `pPlot`, `pOldPlot` |
+| `OnImprovementBuilt` | The unit finishes an improvement or a route. Not when it only clears a forest. | `pPlot`, `eImprovement`, `eRoute` (the one it did not build is -1) |
+| `OnPillage` | The unit pillages an improvement or a route. | `pPlot`, `eImprovement`, `eRoute`, `iPlotOwner` (-1 if none) |
+| `OnCityCaptured` | The unit moves into an enemy city and takes it (not when the city is razed at once). | `pCity`, `iOldOwner` |
+| `OnPromoted` | The unit gains a promotion after it was created. In `PromotionInfo`: only this promotion. | `ePromotion` |
+
+- The Actions and the hook of the unit type come first, then those of the promotions. When the unit is about to die, the rest does not run.
+- In a combat the promotions that the unit had **during** the combat count, also one that the combat removes.
+- An upgrade, a gift and the `ConvertUnit` of a spell cause no `OnCreated`, `OnDeath` or `OnPromoted` (the unit is regarded as continuing). Nothing runs in the World Builder. A promotion that comes and goes with `StackPromotions` causes no `OnPromoted`.
+- The owner of the unit can be the barbarians. They get no gold and no effect on a city, only the effects on the unit and the tile and the new units at the unit.
+- `OnCombatWin` and `OnCombatLoss` of the units, and `OnCombatWon` and `OnCombatLost` of the traits, can be written with either spelling.
 
 ## If: the conditions
 
@@ -57,19 +89,20 @@ These can be used only with an event that has the thing. With another event you 
 | Tag | Meaning | Events |
 |---|---|---|
 | `BuildingClasses` | The building is one of these classes (a unique building counts as its class). | `OnBuildingBuilt`, `OnOtherWonderBuilt` |
-| `UnitClasses` | The unit is one of these classes. For the events of a combat it is the unit of the player; for `OnUnitKilled` the killed unit. | `OnUnitBuilt`, `OnUnitPromoted`, `OnUnitKilled`, `OnUnitLost`, `OnCombatWon`, `OnCombatLost`, `OnPillage`, `OnGreatPersonBorn` |
+| `UnitClasses` | The unit is one of these classes. For the events of a combat it is the unit of the player; for `OnUnitKilled` the killed unit. | `OnUnitBuilt`, `OnUnitPromoted`, `OnUnitKilled`, `OnUnitLost`, `OnCombatWon`, `OnCombatLost`, `OnPillage`, `OnGreatPersonBorn`, every event of units and promotions |
 | `Techs` | The technology. | `OnTechAcquired` |
 | `Religions` | The religion. | `OnReligionFounded`, `OnLastReligionClaimed`, `OnOtherReligionFounded`, `OnReligionSpread`, `OnStateReligionChanged` (the new one) |
 | `Corporations` | The corporation. | `OnCorporationFounded`, `OnCorporationSpread` |
 | `Projects` | The project. | `OnProjectBuilt` |
 | `Civics` | The civic that is adopted. | `OnCivicChanged` |
-| `Improvements` | The improvement. | `OnImprovementChanged` (the new one), `OnPillage`, `OnPillaged` |
-| `Promotions` | The promotion. | `OnUnitPromoted` |
+| `Improvements` | The improvement. | `OnImprovementChanged` (the new one), `OnPillage`, `OnPillaged`, `OnImprovementBuilt` |
+| `Routes` | The route (`ROUTE_ROAD` and so on). | `OnPillage`, `OnPillaged`, `OnImprovementBuilt` |
+| `Promotions` | The promotion that is gained. | `OnUnitPromoted`, `OnPromoted` |
 | `bConquest` | By conquest. | `OnCityAcquired`, `OnCityLost` |
 | `bTrade` | By trade. | `OnCityAcquired`, `OnCityLost` |
 | `bFirst` | First in the world. | `OnTechAcquired`, `OnCircumnavigated` |
 | `bAggressor` | Your side declared the war. | `OnWarDeclared` |
-| `bAttacker` | Your unit attacked. | `OnCombatWon`, `OnCombatLost` |
+| `bAttacker` | Your unit attacked. | `OnCombatWon`, `OnCombatLost`, `OnCombatWin`, `OnCombatLoss` |
 | `bCapitulated` | By capitulation (not a peaceful agreement). | `OnVassalGained`, `OnBecameVassal` |
 | `bBarbarian` | The other side is the barbarians. | Every event with another player |
 
@@ -77,23 +110,62 @@ The seven yes or no tags have three states: `1` = it must be so, `0` = it must *
 
 ### About the player
 
-All the conditions of [ConditionalFreeTraits](trait-hooks.md#traitinfoconditionalfreetraits) can be written directly in `If`: `bAtWar`, `bAtPeace`, `bDefensiveWar`, `StateReligion`, `bNoStateReligion`, `EraMin`, `EraMax`, `PrereqCivic`, `bFavoriteCivic`, `iMinUnitsKilled`, `iMinCitiesConquered`, `PrereqTech`, `bGoldenAge`, `bNoGoldenAge`, `bAnarchy`, `bNoAnarchy`, `iMinCities`, `iMaxCities`, `PrereqBonus`, `PrereqBuildingClass`, `bVassal`, `bHasVassal`, `iMinScoreRank`, `PyCondition` and `PyConditionText`. `PyCondition` has the names `pPlayer` and `eTrait` (the trait of the Action).
+All the conditions of [ConditionalFreeTraits](trait-hooks.md#traitinfoconditionalfreetraits) can be written directly in `If`: `bAtWar`, `bAtPeace`, `bDefensiveWar`, `StateReligion`, `bNoStateReligion`, `EraMin`, `EraMax`, `PrereqCivic`, `bFavoriteCivic`, `iMinUnitsKilled`, `iMinCitiesConquered`, `PrereqTech`, `bGoldenAge`, `bNoGoldenAge`, `bAnarchy`, `bNoAnarchy`, `iMinCities`, `iMaxCities`, `PrereqBonus`, `PrereqBuildingClass`, `bVassal`, `bHasVassal`, `iMinScoreRank`, `PyCondition` and `PyConditionText`. `PyCondition` has the same names as the hook of the event (`pPlayer`, `pCity`, `pUnit` and so on). It is checked last, when all the other conditions hold.
 
 ### About the city
 
 `CityCondition`: the city of the event, or the capital when the event has no city, must meet every condition that is set. The conditions are those of [CityEffects](trait-cities.md#traitinfocityeffects) (`bCapital`, `bCoastal`, `bConquered`, `iMinPopulation` and so on).
+
+### About the units
+
+`UnitCondition` is about your unit in the event, `OpponentCondition` about the unit of the other side. The unit must meet every tag that is written in it. A list is met by one of its types.
+
+| Tag | Meaning |
+|---|---|
+| `UnitClasses` | One of these classes (a list of `UnitClassType`). |
+| `UnitCombats` | One of these combat types (`UnitCombatType`: `UNITCOMBAT_MELEE` and so on). |
+| `Domains` | One of these domains (`DomainType`: `DOMAIN_LAND`, `DOMAIN_SEA`, `DOMAIN_AIR`). |
+| `Promotions` | The unit has one of these promotions (`PromotionType`). |
+| `iMinLevel` | Its level is at least this. |
+| `bWounded` | `1` = wounded, `0` = unhurt. |
+
+| Condition | Events of traits | Events of units and promotions |
+|---|---|---|
+| `UnitCondition` | `OnUnitBuilt`, `OnUnitPromoted`, `OnGreatPersonBorn`, `OnUnitLost`, `OnCombatWon`, `OnCombatLost`, `OnPillage` | All |
+| `OpponentCondition` | `OnCombatWon`, `OnCombatLost`, `OnUnitKilled` | `OnCombatWin`, `OnCombatLoss`, `OnWithdraw` |
+
+`Promotions` directly in `If` is the promotion that is gained; in `UnitCondition` it is a promotion that the unit has. `Improvements` is the same: directly in `If` it is the improvement that is built or pillaged, in `PlotCondition` the one on the tile.
+
+### About the tile
+
+`PlotCondition` is about the tile of the event. It can be used with the events that have a unit (the table above) and with `OnImprovementChanged`, `OnPillaged` and `OnGoodyReceived`. For `OnMove` it is the tile that the unit moves to.
+
+| Tag | Meaning |
+|---|---|
+| `Terrains` | The terrain (`TerrainType`: `TERRAIN_DESERT` and so on). For hills use `bHills`. |
+| `Features` | The feature (`FeatureType`: `FEATURE_FOREST` and so on). |
+| `Improvements` | The improvement that is there (`ImprovementType`). |
+| `Routes` | The route that is there (`RouteType`). |
+| `bHills` | Hills. |
+| `bRiver` | Next to a river. |
+| `bCoastal` | Land on the coast. |
+| `bInCity` | In a city. |
+| `bOwnTerritory` | Your territory (also that of your team). |
+| `bRivalTerritory` | The territory of another civilization (not a tile without an owner). |
+
+The six yes or no tags have the three states above (`1`, `0`, no tag).
 
 ### How often
 
 | Tag | Meaning |
 |---|---|
 | `iChance` | It happens with this percentage. |
-| `iEveryTurns` | Only on turns whose number can be divided by N (for `OnBeginTurn` and `OnEndTurn`). |
+| `iEveryTurns` | Only on turns whose number can be divided by N (mostly for `OnBeginTurn` and `OnEndTurn`). |
 | `iEveryTimes` | One time in N: only the Nth, 2Nth, 3Nth... time that the other conditions hold. |
 | `iMaxTimes` | At most N times in a game. |
-| `bOncePerTurn` | At most once per turn. |
+| `bOncePerTurn` | At most once per turn. Without it, an Action of `OnMove` happens at every step. |
 
-The counts are saved for each player. They stay when the player loses the trait and gets it again.
+The counts are saved. An Action of a trait counts for each player, and the count stays when the player loses the trait and gets it again. An Action of a unit or a promotion counts for **each single unit**, and the count stays when the unit is upgraded.
 
 ## Do: the effects
 
@@ -104,7 +176,7 @@ The counts are saved for each player. They stay when the player loses the trait 
 | (no tag) | The player, in the city of the event. In the capital when the event has no city, or its city belongs to someone else. |
 | `CAPITAL` | The player, in the capital. |
 | `ALL_CITIES` | The player, in every city. With `<CityCondition>` in `Do`, only in the cities that meet it. |
-| `OPPONENT` | The other player of the event (the one who lost the city, the enemy of the war and so on), in the city of the event if it is theirs, else in their capital. For a team it is the leader of the team. Nothing happens for barbarians and for an eliminated player. |
+| `OPPONENT` | The other player of the event (the one who lost the city, the enemy of the war and so on), in the city of the event if it is theirs, else in their capital. For a team it is the leader of the team. The effects on a unit are for the unit of the other side. Barbarians and an eliminated player get only the effects on the unit and the tile. |
 
 ### Effects on the player
 
@@ -130,28 +202,66 @@ The counts are saved for each player. They stay when the player loses the trait 
 | `iAngerTurns` | Unhappiness as after a hurry, for this many turns. |
 | `BuildingClasses` | These buildings, free. The unique building of the civilization is used. A building that cannot stand there (a lighthouse in a city without a coast) is left out. |
 
-### Units
+### New units
 
 | Tag | Effect |
 |---|---|
-| `UnitClasses` | One unit of each of these classes. The unique unit of the civilization is used. A ship appears only in a coastal city. |
+| `UnitClasses` | One unit of each of these classes. The unique unit of the civilization is used. A ship appears only in a coastal city or on water. |
 | `iNumUnits` | The number of each unit of `UnitClasses`. |
 | `iMissionaries` | Missionaries of the religion of the event, or else of the state religion. |
 | `iExecutives` | Executives of the corporation of the event (only for `OnCorporationFounded` and `OnCorporationSpread`). |
 
-A player without a city gets the units on the starting plot.
+Where they appear (with a `Target` it is the city of the `Target`):
+
+1. In the city of the event, if it has one (`OnUnitBuilt`, `OnCityCaptured` and so on).
+2. Without a city, where your unit of the event is (`OnCombatWin`, `OnDeath`, `OnCombatWon` of a trait and so on).
+3. Without both, in the capital. A player without a city gets them on the starting plot.
+
+### Effects on the unit of the event
+
+Only for the events with a unit, and not for a unit that dies (`OnDeath`, `OnUnitLost`, your unit that lost, the enemy that you killed). `Target` `OPPONENT` gives the effects to the unit of the other side: in `OnWithdraw`, `OnCombatLoss` and `OnCombatLost` of a trait.
+
+| Tag | Effect |
+|---|---|
+| `iExperience` | Experience, exactly this number. It gives no great general points. |
+| `iHeal` | Heals this percentage of the full health. A negative number is damage, which leaves at least 1. |
+| `iMoves` | Movement points for this turn, at most the normal ones. A negative number takes them away. |
+| `GainPromotions` | The unit gains these promotions (a list of `PromotionType`). The combat type and the required promotions are not checked. |
+| `LosePromotions` | The unit loses these promotions. This comes before `GainPromotions`. |
+| `bFinishMoves` | The unit can do nothing more this turn. In `OnMove` it is also used for the path that is shown for a move (see "The path of a move" below). |
+| `bKillUnit` | The unit is used up. It disappears after the event is finished. |
+
+### The path of a move
+
+The `bFinishMoves` of `OnMove` is also used for the path that appears when you right-click to move. With an Action "end the moves when the unit enters hills", the path stops on the hills and shows the tiles beyond them as the next turn. It works the same for the Actions of the unit type and of the promotions.
+
+- Only an Action that is known beforehand is used. An Action with `iChance`, `iEveryTimes`, `iMaxTimes`, `bOncePerTurn`, `iEveryTurns` or `PyCondition` is not in the path (in the game it stops the unit sometimes and sometimes not).
+- The conditions are checked for the unit as it is when the path is made (wounds, promotions, the state of the owner).
+- An Action with `iMoves` (more or fewer movement points, for example +1 in a forest) is not in the path. The unit may get farther than the path says, or stop earlier.
+- It does not apply to air units: `OnMove` does not happen for them.
+
+### Effects on the tile
+
+Only for the events with a tile (the same as for `PlotCondition`). First things are removed, then placed. Nothing happens to the tile of a city.
+
+| Tag | Effect |
+|---|---|
+| `bRemoveImprovement`, `bRemoveRoute`, `bRemoveFeature` | Removes the improvement, the route or the feature (a forest and so on). |
+| `FeatureType` | Places the feature, where the terrain allows it and there is no improvement. |
+| `RouteType` | Builds the route. A route that is as good or better stays. Not on water and impassable tiles. |
+| `ImprovementType` | Places the improvement, where it could be built. It replaces another improvement. |
 
 ### The rest
 
 | Tag | Effect |
 |---|---|
-| `SpeedScale` | The numbers change with the game speed. The value is the name of a percentage of `CIV4GameSpeedInfo.xml` without `i` and `Percent`: `Train`, `Construct`, `Create`, `Research`, `Growth`, `Build`, `Improvement`, `GreatPeople`, `Anarchy`, `GoldenAge`, `Hurry`, `UnitTrade`, `UnitGreatWork`. It does not change `iPopulation`, the numbers of units and `iGoldenAgePercent` (the length of a golden age already depends on the speed). Without it the numbers are used as they are. |
+| `SpeedScale` | The numbers change with the game speed. The value is the name of a percentage of `CIV4GameSpeedInfo.xml` without `i` and `Percent`: `Train`, `Construct`, `Create`, `Research`, `Growth`, `Build`, `Improvement`, `GreatPeople`, `Anarchy`, `GoldenAge`, `Hurry`, `UnitTrade`, `UnitGreatWork`. It does not change `iPopulation`, the numbers of units, `iExperience`, `iHeal`, `iMoves` and `iGoldenAgePercent` (the length of a golden age already depends on the speed). Without it the numbers are used as they are. |
 | `Python` | A Python expression, with the same names as the hook of the event. Use it when only the effect needs Python: the conditions stay in `If`. |
 | `PythonText` | The text key of what `Python` does, for the help and the message. |
-| `Message` | The text key of the message. `%s1` is the trait, `%s2` the effects and `%s3` the city. `NONE` = no message. Without the tag there is a standard message. It is left out for an Action of `OnBeginTurn` or `OnEndTurn` that runs every turn. |
+| `Message` | The text key of the message. `%s1` is the name of the trait (or of the unit, or of the promotion), `%s2` the effects and `%s3` the city. `NONE` = no message. Without the tag there is a standard message. It is left out for an Action of `OnBeginTurn`, `OnEndTurn` or `OnMove` that runs every time (no chance and no count in `If`). |
 
 - Every number can be negative (the units and `iGoldenAgePercent` only positive). A loss takes at most what is there.
-- `<bHidden>1</bHidden>` in `<Action>` (next to `Do`): no line in the help of the trait.
+- `<bHidden>1</bHidden>` in `<Action>` (next to `Do`): no line in the help.
 
 ## Examples
 
@@ -208,6 +318,57 @@ Another trait for 5 turns (at the normal speed) when someone declares war on you
 </Action>
 ```
 
+`UnitInfo`: after a won attack the unit heals 30% and can move one more tile:
+
+```xml
+<Action>
+	<When>OnCombatWin</When>
+	<If>
+		<bAttacker>1</bAttacker>
+	</If>
+	<Do>
+		<iHeal>30</iHeal>
+		<iMoves>1</iMoves>
+	</Do>
+</Action>
+```
+
+`PromotionInfo`: once per turn, the unit gets 1 movement point back when it enters a forest or a jungle:
+
+```xml
+<Action>
+	<When>OnMove</When>
+	<If>
+		<PlotCondition>
+			<Features>
+				<FeatureType>FEATURE_FOREST</FeatureType>
+				<FeatureType>FEATURE_JUNGLE</FeatureType>
+			</Features>
+		</PlotCondition>
+		<bOncePerTurn>1</bOncePerTurn>
+	</If>
+	<Do>
+		<iMoves>1</iMoves>
+	</Do>
+</Action>
+```
+
+`UnitInfo`: a worker that is used up when it builds a cottage:
+
+```xml
+<Action>
+	<When>OnImprovementBuilt</When>
+	<If>
+		<Improvements>
+			<ImprovementType>IMPROVEMENT_COTTAGE</ImprovementType>
+		</Improvements>
+	</If>
+	<Do>
+		<bKillUnit>1</bKillUnit>
+	</Do>
+</Action>
+```
+
 The conditions in XML, the effect in Python:
 
 ```xml
@@ -231,8 +392,8 @@ The conditions in XML, the effect in Python:
 
 ## From Python
 
-`CvTraitInfo.getNumActions()`, `getActionWhen(i)` (empty for an Action with a mistake), `getActionPython(i)`, `getActionPyCondition(i)`.
+`getNumActions()`, `getActionWhen(i)` (empty for an Action with a mistake), `getActionPython(i)` and `getActionPyCondition(i)` of `CvTraitInfo`, `CvUnitInfo` and `CvPromotionInfo`. `getPythonHookByTag('PyOnMove')` reads the expression of a hook of a unit or a promotion.
 
 ## Adding to the DLL
 
-All of it is in `CvActions.cpp`; the comment at its top says what to add. A condition about the event is a line in `g_aActionLists` or `g_aActionFlags`. An effect with a number is a line in `ACTION_EFFECT_LIST` and its `case` in `doPlayerEffects` or `doCityEffects`. Then add the element to the schema and the text to `CIV4GameText_TraitWorkshop_Actions.xml`. Keep one entry on each line, because `check_hooks.py` reads the tables.
+All of it is in `CvActions.cpp`; the comment at its top says what to add. A condition about the event is a line in `g_aActionLists` or `g_aActionFlags`. An effect with a number is a line in `ACTION_EFFECT_LIST` and its `case` in `doPlayerEffects`, `doCityEffects` or `doUnitEffects`; a yes or no effect is a line in `ACTION_SWITCH_LIST`. An event of units and promotions is a line in `UNIT_EVENT_LIST` (`CvUnitEvents.h`), in `g_aUnitActionEvents` and in `UNIT_HOOK_ARGUMENTS` (`CvHookInterface.py`), and a call of `doUnitEvent` at that place of the game. Then add the element to the schemas (both `CIV4CivilizationsSchema.xml` and `CIV4UnitSchema.xml`) and the text to `CIV4GameText_TraitWorkshop_Actions.xml`. Keep one entry on each line, because `check_hooks.py` reads the tables.

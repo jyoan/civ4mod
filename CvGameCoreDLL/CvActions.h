@@ -2,7 +2,7 @@
 
 // CvActions.h (added by Trait Workshop)
 //
-// Actions: what happens at an event of the game, written in the XML without Python. An info (the traits for now) has a list of
+// Actions: what happens at an event of the game, written in the XML without Python. An info (a trait, a unit, a promotion) has a list of
 //   <Action>
 //     <When>OnCityFounded</When>          the event: the tag of the Python hook without "Py"
 //     <If> ... </If>                      the conditions, all of them (none: always)
@@ -16,18 +16,24 @@
 
 class CvXMLLoadUtility;
 class CvPlayer;
+class CvUnit;
+class CvPlot;
 class CvTraitHookArgs;
+class FDataStreamBase;
 struct CvAction;
 
 // The kinds of infos that have Actions. Saved with the records of the player: add new kinds at the end
 enum ActionOwnerTypes
 {
 	ACTION_OWNER_TRAIT,
+	ACTION_OWNER_UNIT,			// CvUnitEvents.h
+	ACTION_OWNER_PROMOTION,
 
 	NUM_ACTION_OWNER_TYPES
 };
 
-// What a player remembers of an Action with iEveryTimes, iMaxTimes or bOncePerTurn (CvPlayer::getActionRecord, saved)
+// What a player (Actions of a trait) or a unit (of its type and its promotions) remembers of an Action with iEveryTimes, iMaxTimes or
+// bOncePerTurn. Saved
 struct CvActionRecord
 {
 	int iOwner;			// ActionOwnerTypes
@@ -36,6 +42,19 @@ struct CvActionRecord
 	int iMet;			// iEveryTimes: how often the other conditions were met
 	int iDone;			// iMaxTimes: how often it happened
 	int iLastTurn;		// bOncePerTurn: the last turn it happened, -1 for never
+};
+
+// The records of a player or a unit. Only the Actions that count have one
+class CvActionRecordList
+{
+public:
+	void clear();
+	CvActionRecord& get(int iOwner, int iInfo, int iAction);	// made when there is none. Valid until the next call
+	void read(FDataStreamBase* pStream);
+	void write(FDataStreamBase* pStream) const;
+
+protected:
+	std::vector<CvActionRecord> m_aRecords;
 };
 
 class CvActionList
@@ -48,15 +67,24 @@ public:
 
 	// Reads the node Actions under the current node, if it is there. The names of the types stay strings
 	void read(CvXMLLoadUtility* pXML);
+	// The caches of the infos, before resolveTypes()
+	void read(FDataStreamBase* pStream);
+	void write(FDataStreamBase* pStream) const;
 	// After all the infos are loaded: finds the types and shows the mistakes of the XML (a message box). szOwner: the type of the info
 	void resolveTypes(ActionOwnerTypes eOwner, int iInfo, const char* szOwner);
 
 	int getNumActions() const;
+	bool hasEvent(const char* szWhen) const;	// an Action that can run at the event
 	const char* getWhen(int i) const;			// "OnCityFounded"; empty for an Action that cannot run (a mistake in the XML)
 	const char* getPython(int i) const;			// Do/Python, or an empty string
 	const char* getPyCondition(int i) const;	// If/PyCondition, or an empty string
 	// "When you found a city (Capital): 1 Scout"; empty with bHidden. bShowRecord: with the numbers of the active player so far
 	CvWString getHelpText(int i, bool bShowRecord) const;
+
+	// OnMove stops the unit for sure (bFinishMoves): hasMoveStop() for any tile, isMoveStop() for the tile pPlot that the unit enters.
+	// Only an Action that depends on no chance, count, turn or Python is known beforehand. The path of the unit uses it
+	bool hasMoveStop() const;
+	bool isMoveStop(CvUnit* pUnit, CvPlot* pPlot) const;
 
 	// The event szWhen of kPlayer: each Action of the list for it whose conditions hold. kArgs: the arguments of the Python hook of
 	// the event. Called on every computer of a multiplayer game

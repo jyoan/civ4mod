@@ -236,16 +236,16 @@
 - キャッシュの形式: `CvUnitInfo` `uiFlag=3`、`CvPromotionInfo` `uiFlag=12`。
 - Python は `CvUnitInfo` / `CvPromotionInfo` の `getBonusAffinity(iBonus)`
 
-### `PromotionInfo/PyOnCombatWin`、`PyOnCombatLoss`、`PyOnBeginTurn`
+### `PromotionInfo/PyOnCombatWin`、`PyOnCombatLoss`、`PyOnBeginTurn` など 11 個
 
 - ファイル: `CIV4PromotionInfos.xml`
-- 昇進の Python フック。
+- 昇進の Python フック。2026-12-20 に 11 個に増え、ユニットの種類と共通になった。出来事の一覧・作りと、Python なしの `Actions` は `docs/tags/actions.md`。
 - `PyOnCombatWin` / `PyOnCombatLoss`: その昇進を持つユニットが通常の戦闘（`CvUnit::updateCombat`。空爆・砲撃・迎撃は含まない）に勝った / 負けた（直後に消える）とき。
 - 撤退はどちらでもない。
-- 昇進は戦闘に持っていたもので判定する（`doCombatPromotions` の前に集めるので、戦闘で外れる昇進も呼ぶ。`CvUnit::doCombatPythonHooks`）。
+- 昇進は戦闘に持っていたもので判定する（`doCombatPromotions` の前に集めるので、戦闘で外れる昇進も呼ぶ。`CvUnit::doCombatEvents`）。
 - 戦闘のフックでは `pUnit`・`pOpponent` を消したり回復させたりしない。
-- `PyOnBeginTurn`: その昇進を持つユニットの毎ターン、回復の後（`CvUnit::doTurnPromotions`。`FreeXP/iPerTurn` などの前）。
-- 使える名前は `pUnit`・`pPlayer`（持ち主）・`ePromotion`、戦闘では `pOpponent` も。
+- `PyOnBeginTurn`: その昇進を持つユニットの毎ターン、回復の後（`CvUnit::doTurn` の最後。2026-12-20 までは `FreeXP/iPerTurn` などの前だった）。
+- 使える名前は `pUnit`・`pPlayer`（持ち主）・`ePromotion`、戦闘では `pOpponent`・`bAttacker` も。
 - ユニットを消すときは遅延の `pUnit.kill(True, -1)`。
 - 式は `EntryPoints\CvHookInterface.py` が `eval` する（ファイルの先頭に、フックごとの呼ばれる時点・使える名前・サンプル・決まりをまとめてある）。
 - 共通の関数は `CvHookUtils.py`（`gainGold`・`createUnits`・`addPromotion`・`healUnit`・`addCulture`・`isOnFeature` など。志向・呪文の Python からも使える）。

@@ -2,7 +2,7 @@
 
 2026-12-20 の設計。同じ日にユーザーが下の「決定」を確認し、段階 A から作る。
 
-段階 A（志向）は同じ日に実装した。できたものの使い方は `docs/manual/ja/actions.md`、作りは `docs/tags/actions.md`。設計から変えた点は末尾の「段階 A で変えた点」。
+段階 A（志向）と段階 B（ユニットと昇進）は同じ日に実装した。できたものの使い方は `docs/manual/ja/actions.md`、作りは `docs/tags/actions.md`。設計から変えた点は末尾の「段階 A で変えた点」「段階 B で変えた点」。
 
 ## 狙い
 
@@ -154,3 +154,15 @@
 - `Target` が `ALL_CITIES` のとき、`Do` の中の `CityCondition` で都市を選べる
 - 不満は `iAngerTurns`、幸福は `iHappyTurns`（どちらもターン数）
 - 間違いのある Action はメッセージボックスと `xml.log` に出し、その Action だけを止める
+
+## 段階 B で変えた点
+
+- ユニットとタイルの条件は `If` の直下ではなく、`UnitCondition`・`OpponentCondition`・`PlotCondition` の中に書く。`If` の直下の `Promotions`・`Improvements` は「得た昇進」「作った施設」で、「持っている昇進」「タイルにある施設」と名前がぶつかるため。相手のユニットの条件も書けるようになった
+- タイルの条件に `Routes`・`bRiver`・`bCoastal`、ユニットの効果に `bKillUnit`（使い切る）を足した
+- 志向の `Actions` でも、ユニットやタイルのある出来事なら、ユニットとタイルの条件と効果を使える
+- 新しいユニットは、都市のない出来事では、首都ではなく自分のユニットのタイルに出る（志向の `OnCombatWon` なども変わった）
+- `OnBeginTurn` はターンの処理の最後に移した（移動力を足しても消えないように）。昇進の今までの `PyOnBeginTurn` も同じ
+- `PyCondition` でも、出来事のフックの名前（`pUnit`・`pPlot` など）を全部使える
+- `OnMove` の印（書いていないユニットを調べない工夫）は、昇進の数え直しには付けず、Info ごとに「その出来事があるか」を先に見る形にした
+- 回数はユニット 1 体ごとに数え、アップグレードで引き継ぐ
+- `StackPromotions` の付け外しでは `OnPromoted` を起こさない（1 歩ごとに付いたり外れたりするため）

@@ -531,7 +531,7 @@ CvUnit* CvUnit::lendLease(PlayerTypes eTarget)
 		aCargoUnits[i]->setTransportUnit(NULL);
 	}
 
-	s_bReplacingUnit = true;	// no PyOnCreated / PyOnDeath
+	s_bReplacingUnit = true;	// no OnCreated / OnDeath
 	pNewUnit = GET_PLAYER(eTarget).initUnit(getUnitType(), pCapital->getX_INLINE(), pCapital->getY_INLINE(), ((UnitAITypes)(m_pUnitInfo->getDefaultUnitAIType())));
 	if (pNewUnit != NULL)
 	{

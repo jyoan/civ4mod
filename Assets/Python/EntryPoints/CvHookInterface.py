@@ -11,25 +11,34 @@
 ##                                   (not a free building, an event or Python)
 ## PyOnBeginTurn (BuildingInfo)      each turn, for each city with the building (not        pCity, pPlayer, eBuilding
 ##                                   obsolete), before its growth and production
-## PyOnCombatWin (PromotionInfo)     the unit with the promotion won a normal combat        pUnit, pPlayer, pOpponent, ePromotion
-## PyOnCombatLoss (PromotionInfo)    the unit with the promotion lost a normal combat       pUnit, pPlayer, pOpponent, ePromotion
-##                                   (it dies right after)
-## PyOnBeginTurn (PromotionInfo)     each turn, for each unit with the promotion, after     pUnit, pPlayer, ePromotion
-##                                   it heals
 ## PyOnDiscovered (TechInfo)         the team gets the tech (research, trade, hut, ...):    pPlayer, eTech, bFirst
 ##                                   once for each player of the team. bFirst: 1 when the
 ##                                   team is the first to have it, else 0 (0 by trade)
 ## PyOnAdopt (CivicInfo)             the player adopts the civic                            pPlayer, eCivic
 ## PyOnRevoke (CivicInfo)            the player stops the civic                             pPlayer, eCivic
-## PyOnCreated (UnitInfo)            a unit of the type is created (trained, from Python,   pUnit, pPlayer
-##                                   great people, ...)
-## PyOnDeath (UnitInfo)              a unit of the type dies (killed, disbanded, ...)       pUnit, pPlayer, iKiller
+## Units (UnitInfo: the units of the type; PromotionInfo: the units with the promotion, with the name ePromotion too):
+## PyOnCreated                       the unit is created (trained, from Python, great       pUnit, pPlayer
+##                                   people, ...). Promotions: those it has then
+## PyOnDeath                         the unit dies (killed, disbanded, used up, ...)        pUnit, pPlayer, iKiller
 ##                                   iKiller: the player who killed it, -1 if none
+## PyOnCombatWin                     the unit won a normal combat                           pUnit, pPlayer, pOpponent, bAttacker
+## PyOnCombatLoss                    the unit lost a normal combat (it dies right after)    pUnit, pPlayer, pOpponent, bAttacker
+## PyOnWithdraw                      the unit attacked and both units survived              pUnit, pPlayer, pOpponent
+## PyOnBeginTurn                     each turn, after the unit heals                        pUnit, pPlayer
+## PyOnMove                          each step of a move by land or sea (not an air unit,   pUnit, pPlayer, pPlot, pOldPlot
+##                                   the cargo of a ship or a teleport)
+## PyOnImprovementBuilt              the unit finished an improvement or a route            pUnit, pPlayer, pPlot, eImprovement, eRoute
+##                                   (the other one is -1)
+## PyOnPillage                       the unit pillaged an improvement or a route            pUnit, pPlayer, pPlot, eImprovement, eRoute,
+##                                                                                            iPlotOwner (-1: nobody)
+## PyOnCityCaptured                  the unit moved into an enemy city and took it (not     pUnit, pPlayer, pCity, iOldOwner
+##                                   when it is razed at once)
+## PyOnPromoted                      the unit gains a promotion after it was created        pUnit, pPlayer, ePromotion
+##                                   (PromotionInfo: this promotion)
 ## PyCondition (ConditionalFreeTrait) the other conditions of the item hold: True gives    pPlayer, eTrait (the trait given)
 ##                                   the trait. PyConditionText: the text key of the help
 ##
-## pPlayer is the owner of the city or the unit. A combat is the normal attack of a unit (not air strikes or bombing),
-## and a withdrawal is neither a win nor a loss. None of the hooks runs in the world builder, for the techs and civics
+## pPlayer is the owner of the city or the unit. A combat is the normal attack of a unit (not air strikes or bombing). None of the hooks runs in the world builder, for the techs and civics
 ## a game starts with, or for an upgrade, a gift or the ConvertUnit of a spell (the unit goes on as another unit).
 ## Promotions: the promotions the unit had in the combat count, also one the combat removes.
 ## PyCondition is evaluated when the conditions of ConditionalFreeTraits are (war and peace, civics, cities, ...) and at the
@@ -64,15 +73,33 @@
 ## - The hooks (not PyCondition) change the game and run on every computer of a multiplayer game: use
 ##   CyGame().getSorenRandNum for random numbers, never the random module or CyGame().getASyncRand.
 ## - PyCondition must not change the game: it runs many times and only reads the state.
-## - A combat hook must not kill or heal pUnit or pOpponent. To kill a unit in a hook, use the delayed kill:
-##   pUnit.kill(True, -1). A hook of a building must not destroy its city.
+## - A hook must not remove a unit at once. To kill a unit in a hook, use the delayed kill: pUnit.kill(True, -1). A unit that
+##   dies (PyOnDeath, the loser of a combat) cannot be saved by healing it. A hook of a building must not destroy its city.
 ## - In the XML, write < > & as &lt; &gt; &amp;
 ## - Describe the effects in the Help of the item: the help text does not show the hooks.
+## Many effects of the units and the promotions need no Python: write them as Actions in the XML (CvActions.cpp of the DLL), with
+## the same events. Do/Python and If/PyCondition of an Action are also evaluated here.
 
 from CvPythonExtensions import *
 from CvHookUtils import *
 
 gc = CyGlobalContext()
+
+# The names an expression of a unit or a promotion can use after pPlayer and pUnit (and ePromotion), in the order the DLL gives them,
+# for each hook (the tags of UNIT_EVENT_LIST in CvUnitEvents.h). To add a hook, add its line here
+UNIT_HOOK_ARGUMENTS = {
+	'PyOnCreated': (),
+	'PyOnDeath': ('iKiller',),
+	'PyOnCombatWin': ('pOpponent', 'bAttacker'),
+	'PyOnCombatLoss': ('pOpponent', 'bAttacker'),
+	'PyOnWithdraw': ('pOpponent',),
+	'PyOnBeginTurn': (),
+	'PyOnMove': ('pPlot', 'pOldPlot'),
+	'PyOnImprovementBuilt': ('pPlot', 'eImprovement', 'eRoute'),
+	'PyOnPillage': ('pPlot', 'eImprovement', 'eRoute', 'iPlotOwner'),
+	'PyOnCityCaptured': ('pCity', 'iOldOwner'),
+	'PyOnPromoted': ('ePromotion',),
+}
 
 def evalInfoHook(kInfo, szTag, dNames):
 	"Evaluates the expression of the tag of the info with the names of the function that calls this"
@@ -90,23 +117,6 @@ def onBuildingBeginTurn(argsList):
 	pPlayer = gc.getPlayer(pCity.getOwner())
 	evalInfoHook(gc.getBuildingInfo(eBuilding), 'PyOnBeginTurn', locals())
 
-## Promotions
-
-def onPromotionCombatWin(argsList):
-	pUnit, pOpponent, ePromotion = argsList
-	pPlayer = gc.getPlayer(pUnit.getOwner())
-	evalInfoHook(gc.getPromotionInfo(ePromotion), 'PyOnCombatWin', locals())
-
-def onPromotionCombatLoss(argsList):
-	pUnit, pOpponent, ePromotion = argsList
-	pPlayer = gc.getPlayer(pUnit.getOwner())
-	evalInfoHook(gc.getPromotionInfo(ePromotion), 'PyOnCombatLoss', locals())
-
-def onPromotionBeginTurn(argsList):
-	pUnit, ePromotion = argsList
-	pPlayer = gc.getPlayer(pUnit.getOwner())
-	evalInfoHook(gc.getPromotionInfo(ePromotion), 'PyOnBeginTurn', locals())
-
 ## Techs
 
 def onTechDiscovered(argsList):
@@ -123,17 +133,32 @@ def onCivicRevoke(argsList):
 	pPlayer, eCivic = argsList
 	evalInfoHook(gc.getCivicInfo(eCivic), 'PyOnRevoke', locals())
 
-## Units
+## Units and promotions
 
-def onUnitCreated(argsList):
-	pUnit = argsList[0]
-	pPlayer = gc.getPlayer(pUnit.getOwner())
-	evalInfoHook(gc.getUnitInfo(pUnit.getUnitType()), 'PyOnCreated', locals())
+# Called by the DLL (CvPlayer::evalHookPython) for a hook of the type of a unit or of one of its promotions: the tag of the hook, its
+# expression, pPlayer, ePromotion (-1: the unit type), pUnit and the arguments of the hook. Also for Do/Python of an Action: the
+# tag is then the event ('OnMove')
+def onUnitHook(argsList):
+	evalUnitHook(argsList, False)
 
-def onUnitDeath(argsList):
-	pUnit, iKiller = argsList
-	pPlayer = gc.getPlayer(pUnit.getOwner())
-	evalInfoHook(gc.getUnitInfo(pUnit.getUnitType()), 'PyOnDeath', locals())
+# The same for If/PyCondition of an Action: 1 when it is true, else 0
+def isUnitHookTrue(argsList):
+	if evalUnitHook(argsList, True):
+		return 1
+	return 0
+
+def evalUnitHook(argsList, bCondition):
+	szTag, szExpression, pPlayer, ePromotion, pUnit = argsList[:5]
+	dNames = {'pPlayer': pPlayer, 'pUnit': pUnit}
+	if ePromotion != -1:
+		kInfo = gc.getPromotionInfo(ePromotion)
+		dNames['ePromotion'] = ePromotion
+	else:
+		kInfo = gc.getUnitInfo(pUnit.getUnitType())
+	lszNames = UNIT_HOOK_ARGUMENTS[hookTag(szTag)]
+	for i in range(len(lszNames)):
+		dNames[lszNames[i]] = argsList[5 + i]
+	return evalHook(kInfo.getType(), hookPlace(szTag, bCondition), szExpression, globals(), dNames)
 
 ## ConditionalFreeTraits
 

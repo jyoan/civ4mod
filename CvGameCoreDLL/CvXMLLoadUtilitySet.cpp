@@ -685,6 +685,15 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 		GC.getTraitInfo((TraitTypes)iVassalTrait).readFoundingVassalTypes();
 		GC.getTraitInfo((TraitTypes)iVassalTrait).resolveActions(iVassalTrait);	// Actions (added by Trait Workshop): any type
 	}
+	// Actions of the units and the promotions (added by Trait Workshop)
+	for (int iActionUnit = 0; iActionUnit < GC.getNumUnitInfos(); ++iActionUnit)
+	{
+		GC.getUnitInfo((UnitTypes)iActionUnit).resolveActions(iActionUnit);
+	}
+	for (int iActionPromotion = 0; iActionPromotion < GC.getNumPromotionInfos(); ++iActionPromotion)
+	{
+		GC.getPromotionInfo((PromotionTypes)iActionPromotion).resolveActions(iActionPromotion);
+	}
 	LoadGlobalClassInfo(GC.getHints(), "CIV4Hints", "GameInfo", "Civ4Hints/HintInfos/HintInfo", false);
 	LoadGlobalClassInfo(GC.getMainMenus(), "CIV4MainMenus", "Art", "Civ4MainMenus/MainMenus/MainMenu", false);
 	LoadGlobalClassInfo(GC.getSlideShowInfo(), "CIV4SlideShowInfos", "Interface", "Civ4SlideShowInfos/SlideShowInfos/SlideShowInfo", false);

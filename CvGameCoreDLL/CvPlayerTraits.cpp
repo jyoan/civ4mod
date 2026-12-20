@@ -970,6 +970,11 @@ CvUnit* CvTraitHookArgs::getUnit(int i) const
 	return ((i >= 0 && i < getNumArgs() && m_aArgs[i].eKind == ARG_UNIT) ? (CvUnit*)m_aArgs[i].pValue : NULL);
 }
 
+CvPlot* CvTraitHookArgs::getPlot(int i) const
+{
+	return ((i >= 0 && i < getNumArgs() && m_aArgs[i].eKind == ARG_PLOT) ? (CvPlot*)m_aArgs[i].pValue : NULL);
+}
+
 // Python hooks of the traits (added by Trait Workshop): for each trait of the player with the expression of the hook (PyOnGameStart
 // etc.), calls onTraitHook of CvTraitInterface.py, which evaluates it. Called where CvEventReporter reports the Python
 // events, which happens the same way on every computer
@@ -1008,14 +1013,23 @@ void CvPlayer::callTraitPythonHook(TraitTypes eTrait, TraitPythonHookTypes eHook
 
 	if (GC.getTraitInfo(eTrait).getPythonHook(eHook)[0] != '\0')
 	{
-		evalTraitPython(eTrait, szTag, GC.getTraitInfo(eTrait).getPythonHook(eHook), kArgs);
+		evalHookPython(ACTION_OWNER_TRAIT, eTrait, szTag, GC.getTraitInfo(eTrait).getPythonHook(eHook), kArgs, false);
 	}
 }
 
-// An expression of the trait: calls onTraitHook(szTag, szExpression, pPlayer, eTrait, the arguments of kArgs in order). The python
-// functions must not hold on to the objects made here
-void CvPlayer::evalTraitPython(TraitTypes eTrait, const char* szTag, const char* szExpression, const CvTraitHookArgs& kArgs)
+CvActionRecordList& CvPlayer::getActionRecords()
 {
+	return m_kActionRecords;
+}
+
+// An expression of a trait, a unit or a promotion: calls onTraitHook (CvTraitInterface.py) or onUnitHook (CvHookInterface.py) with
+// szTag, szExpression, pPlayer, the number of the trait or the promotion (-1 for a unit) and the arguments of kArgs in order.
+// bCondition: isTraitHookTrue or isUnitHookTrue instead, whose value is returned (0: the expression is false). The python functions
+// must not hold on to the objects made here
+long CvPlayer::evalHookPython(ActionOwnerTypes eOwner, int iInfo, const char* szTag, const char* szExpression, const CvTraitHookArgs& kArgs, bool bCondition)
+{
+	bool bTrait = (eOwner == ACTION_OWNER_TRAIT);
+	long lResult = 0;
 	CyArgsList argsList;
 	CyPlayer* pyPlayer = new CyPlayer(this);
 	std::vector<CyCity*> apyCities;
@@ -1026,7 +1040,7 @@ void CvPlayer::evalTraitPython(TraitTypes eTrait, const char* szTag, const char*
 	argsList.add(szTag);
 	argsList.add(szExpression);
 	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyPlayer));
-	argsList.add((int)eTrait);
+	argsList.add((eOwner == ACTION_OWNER_UNIT) ? -1 : iInfo);
 
 	for (iI = 0; iI < (int)kArgs.m_aArgs.size(); iI++)
 	{
@@ -1053,7 +1067,14 @@ void CvPlayer::evalTraitPython(TraitTypes eTrait, const char* szTag, const char*
 		}
 	}
 
-	gDLL->getPythonIFace()->callFunction(PYTraitModule, "onTraitHook", argsList.makeFunctionArgs());
+	if (bCondition)
+	{
+		gDLL->getPythonIFace()->callFunction((bTrait ? PYTraitModule : PYHookModule), (bTrait ? "isTraitHookTrue" : "isUnitHookTrue"), argsList.makeFunctionArgs(), &lResult);
+	}
+	else
+	{
+		gDLL->getPythonIFace()->callFunction((bTrait ? PYTraitModule : PYHookModule), (bTrait ? "onTraitHook" : "onUnitHook"), argsList.makeFunctionArgs());
+	}
 
 	delete pyPlayer;
 	for (iI = 0; iI < (int)apyCities.size(); iI++)
@@ -1068,6 +1089,8 @@ void CvPlayer::evalTraitPython(TraitTypes eTrait, const char* szTag, const char*
 	{
 		delete apyPlots[iI];
 	}
+
+	return lResult;
 }
 
 // BuildingEffects (added by Trait Workshop): the player values that a building changes in CvPlayer::processBuilding, changed by the
@@ -2920,7 +2943,7 @@ void CvPlayer::updateStackPromotions(CvPlot* pPlot)
 
 			if (pLoopUnit->isHasPromotion((PromotionTypes)aiPromotions[iP]) != bHas)
 			{
-				pLoopUnit->setHasPromotion((PromotionTypes)aiPromotions[iP], bHas);
+				pLoopUnit->setHasPromotion((PromotionTypes)aiPromotions[iP], bHas, false);	// no OnPromoted: they come and go
 			}
 		}
 	}

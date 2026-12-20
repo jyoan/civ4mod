@@ -986,22 +986,47 @@ int CvPromotionInfo::getPillageExperience() const
 	return m_iPillageExperience;
 }
 
-// PyOnCombatWin: the unit with the promotion won a normal combat (CvUnit::doCombatPythonHooks) (added by Trait Workshop)
-const TCHAR* CvPromotionInfo::getPyOnCombatWin() const
+// The Python hooks and the Actions (added by Trait Workshop): CvUnitEvents.h has the events, CvUnit::doUnitEvent runs them
+const CvUnitEvents& CvPromotionInfo::getEvents() const
 {
-	return m_szPyOnCombatWin;
+	return m_kEvents;
 }
 
-// PyOnCombatLoss: the unit with the promotion lost a normal combat; it is killed afterwards (added by Trait Workshop)
-const TCHAR* CvPromotionInfo::getPyOnCombatLoss() const
+// An Action of OnMove with bFinishMoves that is known beforehand: the unit stops where its conditions hold (CvUnit::isMoveStopAt)
+bool CvPromotionInfo::hasMoveStop() const
 {
-	return m_szPyOnCombatLoss;
+	return m_kEvents.hasMoveStop();
 }
 
-// PyOnBeginTurn: each unit with the promotion, at the start of its turn (CvUnit::doTurnPromotions) (added by Trait Workshop)
-const TCHAR* CvPromotionInfo::getPyOnBeginTurn() const
+// CvXMLLoadUtility::LoadPreMenuGlobals calls this after the other infos
+void CvPromotionInfo::resolveActions(int iInfo)
 {
-	return m_szPyOnBeginTurn;
+	m_kEvents.resolveTypes(ACTION_OWNER_PROMOTION, iInfo, getType());
+}
+
+const TCHAR* CvPromotionInfo::getPythonHookByTag(const char* szTag) const
+{
+	return m_kEvents.getPythonByTag(szTag);
+}
+
+int CvPromotionInfo::getNumActions() const
+{
+	return m_kEvents.getActions().getNumActions();
+}
+
+const TCHAR* CvPromotionInfo::getActionWhen(int i) const
+{
+	return m_kEvents.getActions().getWhen(i);
+}
+
+const TCHAR* CvPromotionInfo::getActionPython(int i) const
+{
+	return m_kEvents.getActions().getPython(i);
+}
+
+const TCHAR* CvPromotionInfo::getActionPyCondition(int i) const
+{
+	return m_kEvents.getActions().getPyCondition(i);
 }
 
 // Reads a list like <BonusAffinities> (szListTag): any number of szItemTag with szTypeTag and the number szValueTag. The
@@ -1489,16 +1514,41 @@ void readPrereqOrTraits(CvXMLLoadUtility* pXML, std::vector<int>& aiPrereqOrTrai
 	readTypeList(pXML,"PrereqOrTraits", aiPrereqOrTraits);
 }
 
-// PyOnCreated: a unit of the type is created (CvUnit::init); not for an upgrade or a gift (CvUnit::convert) (added by Trait Workshop)
-const TCHAR* CvUnitInfo::getPyOnCreated() const
+// The Python hooks and the Actions (added by Trait Workshop): CvUnitEvents.h has the events, CvUnit::doUnitEvent runs them
+const CvUnitEvents& CvUnitInfo::getEvents() const
 {
-	return m_szPyOnCreated;
+	return m_kEvents;
 }
 
-// PyOnDeath: a unit of the type dies (CvUnit::kill); not for an upgrade or a gift (added by Trait Workshop)
-const TCHAR* CvUnitInfo::getPyOnDeath() const
+// CvXMLLoadUtility::LoadPreMenuGlobals calls this after the other infos
+void CvUnitInfo::resolveActions(int iInfo)
 {
-	return m_szPyOnDeath;
+	m_kEvents.resolveTypes(ACTION_OWNER_UNIT, iInfo, getType());
+}
+
+const TCHAR* CvUnitInfo::getPythonHookByTag(const char* szTag) const
+{
+	return m_kEvents.getPythonByTag(szTag);
+}
+
+int CvUnitInfo::getNumActions() const
+{
+	return m_kEvents.getActions().getNumActions();
+}
+
+const TCHAR* CvUnitInfo::getActionWhen(int i) const
+{
+	return m_kEvents.getActions().getWhen(i);
+}
+
+const TCHAR* CvUnitInfo::getActionPython(int i) const
+{
+	return m_kEvents.getActions().getPython(i);
+}
+
+const TCHAR* CvUnitInfo::getActionPyCondition(int i) const
+{
+	return m_kEvents.getActions().getPyCondition(i);
 }
 
 // The lists of the changes per angry citizen and per unhealthiness of civics, buildings and traits (added by Trait Workshop)

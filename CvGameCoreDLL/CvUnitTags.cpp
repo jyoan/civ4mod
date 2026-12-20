@@ -1,7 +1,7 @@
 // CvUnitTags.cpp (added by Trait Workshop)
 //
 // The other functions of CvUnit added by Trait Workshop, moved out of CvUnit.cpp: the promotions given at the turn and in
-// combat and their Python hooks, the flags and sums of the promotion tags (hasPromotionFlag, sumPromotionValues), the
+// combat (their events are in CvUnitEvents.cpp), the flags and sums of the promotion tags (hasPromotionFlag, sumPromotionValues), the
 // combat modifiers, the moves on rivers, into impassable plots and foreign forts, the builds of soldiers and of forced
 // labor, the features the units spread and the shipwrecks.
 
@@ -44,16 +44,6 @@ void CvUnit::doTurnPromotions()
 		{
 			CvPromotionInfo& kPromotion = GC.getPromotionInfo((PromotionTypes)iI);
 
-			// PyOnBeginTurn of the promotion (added by Trait Workshop)
-			if (kPromotion.getPyOnBeginTurn()[0] != '\0')
-			{
-				doPromotionPythonHook("onPromotionBeginTurn", (PromotionTypes)iI, NULL);
-				if (!isHasPromotion((PromotionTypes)iI))
-				{
-					continue;
-				}
-			}
-
 			if (kPromotion.getFreeXPPerTurn() > 0)
 			{
 				// Not from combat: no experience modifiers and no great general points
@@ -79,110 +69,6 @@ void CvUnit::doTurnPromotions()
 	{
 		testPromotionReady();
 	}
-}
-
-// The promotions of the unit with PyOnCombatWin or PyOnCombatLoss (added by Trait Workshop)
-void CvUnit::getCombatHookPromotions(std::vector<PromotionTypes>& aePromotions) const
-{
-	int iI;
-
-	aePromotions.clear();
-	for (iI = 0; iI < GC.getNumPromotionInfos(); iI++)
-	{
-		if (isHasPromotion((PromotionTypes)iI))
-		{
-			CvPromotionInfo& kPromotion = GC.getPromotionInfo((PromotionTypes)iI);
-			if (kPromotion.getPyOnCombatWin()[0] != '\0' || kPromotion.getPyOnCombatLoss()[0] != '\0')
-			{
-				aePromotions.push_back((PromotionTypes)iI);
-			}
-		}
-	}
-}
-
-// PyOnCombatWin and PyOnCombatLoss of the promotions after a normal combat (added by Trait Workshop). this is the attacker. Both
-// units still exist and the loser is killed afterwards: a hook must not kill or heal the units. Nothing when both survive
-// (a withdrawal). The promotions are those the units had in the combat (collected before doCombatPromotions)
-void CvUnit::doCombatPythonHooks(CvUnit* pDefender, const std::vector<PromotionTypes>& aeAttackerPromotions, const std::vector<PromotionTypes>& aeDefenderPromotions)
-{
-	CvUnit* pWinner;
-	CvUnit* pLoser;
-	const std::vector<PromotionTypes>* paeWinnerPromotions;
-	const std::vector<PromotionTypes>* paeLoserPromotions;
-	int iI;
-
-	if (pDefender->isDead() && !isDead())
-	{
-		pWinner = this;
-		pLoser = pDefender;
-		paeWinnerPromotions = &aeAttackerPromotions;
-		paeLoserPromotions = &aeDefenderPromotions;
-	}
-	else if (isDead() && !pDefender->isDead())
-	{
-		pWinner = pDefender;
-		pLoser = this;
-		paeWinnerPromotions = &aeDefenderPromotions;
-		paeLoserPromotions = &aeAttackerPromotions;
-	}
-	else
-	{
-		return;
-	}
-
-	for (iI = 0; iI < (int)paeWinnerPromotions->size(); iI++)
-	{
-		if (GC.getPromotionInfo((*paeWinnerPromotions)[iI]).getPyOnCombatWin()[0] != '\0')
-		{
-			pWinner->doPromotionPythonHook("onPromotionCombatWin", (*paeWinnerPromotions)[iI], pLoser);
-		}
-	}
-
-	for (iI = 0; iI < (int)paeLoserPromotions->size(); iI++)
-	{
-		if (GC.getPromotionInfo((*paeLoserPromotions)[iI]).getPyOnCombatLoss()[0] != '\0')
-		{
-			pLoser->doPromotionPythonHook("onPromotionCombatLoss", (*paeLoserPromotions)[iI], pWinner);
-		}
-	}
-}
-
-// A Python hook of a promotion (added by Trait Workshop): CvHookInterface.py evaluates the expression with pUnit, pPlayer (the
-// owner), ePromotion, and pOpponent for the combat hooks
-void CvUnit::doPromotionPythonHook(const char* szFunction, PromotionTypes ePromotion, CvUnit* pOpponent)
-{
-	CyUnit* pyUnit = new CyUnit(this);
-	CyUnit* pyOpponent = NULL;
-	CyArgsList argsList;
-
-	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyUnit));
-	if (pOpponent != NULL)
-	{
-		pyOpponent = new CyUnit(pOpponent);
-		argsList.add(gDLL->getPythonIFace()->makePythonObject(pyOpponent));
-	}
-	argsList.add((int)ePromotion);
-	gDLL->getPythonIFace()->callFunction(PYHookModule, szFunction, argsList.makeFunctionArgs());
-
-	// The python functions must not hold on to these pointers
-	delete pyUnit;
-	SAFE_DELETE(pyOpponent);
-}
-
-// PyOnCreated (bCreated) or PyOnDeath of the unit type (added by Trait Workshop): CvHookInterface.py evaluates the expression with
-// pUnit, pPlayer (the owner), and iKiller for PyOnDeath (the player who killed it, -1 if none)
-void CvUnit::doUnitPythonHook(bool bCreated, PlayerTypes eKiller)
-{
-	CyUnit* pyUnit = new CyUnit(this);
-	CyArgsList argsList;
-
-	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyUnit));
-	if (!bCreated)
-	{
-		argsList.add((int)eKiller);
-	}
-	gDLL->getPythonIFace()->callFunction(PYHookModule, (bCreated ? "onUnitCreated" : "onUnitDeath"), argsList.makeFunctionArgs());
-	delete pyUnit;	// the python function must not hold on to it
 }
 
 // Promotion effects at the end of a normal combat (added by Trait Workshop). this is the attacker; both units still exist.
@@ -1030,6 +916,7 @@ void CvUnit::updatePromotionCounts()
 	m_iGoldenAgeCombatPercent = sumPromotionValues(&CvPromotionInfo::getGoldenAgeCombatPercent);
 	m_iNoDamagePenaltyCount = countPromotions(&CvPromotionInfo::isNoDamagePenalty);
 	m_iHiddenNationalityCount = countPromotions(&CvPromotionInfo::isHiddenNationality);
+	m_iMoveStopCount = countPromotions(&CvPromotionInfo::hasMoveStop);
 
 	// BonusAffinities of the unit type and the promotions it has
 	int iBonus;

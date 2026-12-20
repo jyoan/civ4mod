@@ -459,7 +459,7 @@ CvUnit* CvUnit::joinPlayer(PlayerTypes eNewOwner)
 	CvUnit* pNewUnit;
 	int iI;
 
-	s_bReplacingUnit = true;	// no PyOnCreated / PyOnDeath
+	s_bReplacingUnit = true;	// no OnCreated / OnDeath
 	pNewUnit = GET_PLAYER(eNewOwner).initUnit(getUnitType(), getX_INLINE(), getY_INLINE(), ((UnitAITypes)(m_pUnitInfo->getDefaultUnitAIType())));
 	if (pNewUnit != NULL)
 	{

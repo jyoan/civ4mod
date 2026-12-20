@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
-<!-- Trait Workshop: the texts of the Actions (CvActions.cpp): TXT_KEY_ACTION_ON_ the event (When), IF_ the conditions, DO_ the
+<!-- Trait Workshop: the texts of the Actions (CvActions.cpp): TXT_KEY_ACTION_ON_ the event (When; UNIT_ for the units and the promotions), IF_, UNIT_ and PLOT_ the conditions, DO_ the
      effects. A line of the help joins them: "When you found a city (Capital): 1 Scout" -->
 <!-- Japanese text is written as decimal character references (ASCII file) -->
 <Civ4GameText xmlns="http://www.firaxis.com">
@@ -37,7 +37,7 @@
 		<German>the other side %s1_Effects</German>
 		<Italian>the other side %s1_Effects</Italian>
 		<Spanish>the other side %s1_Effects</Spanish>
-		<Japanese>&#30456;&#25163;&#12395;%s1_Effects</Japanese>
+		<Japanese>&#30456;&#25163;&#12399;%s1_Effects</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACTION_MESSAGE</Tag>
@@ -956,5 +956,401 @@
 		<Italian>free %s1_Buildings</Italian>
 		<Spanish>free %s1_Buildings</Spanish>
 		<Japanese>%s1_Buildings&#12364;&#24314;&#12388;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_UNIT_CREATED</Tag>
+		<English>When the unit is created</English>
+		<French>When the unit is created</French>
+		<German>When the unit is created</German>
+		<Italian>When the unit is created</Italian>
+		<Spanish>When the unit is created</Spanish>
+		<Japanese>&#12518;&#12491;&#12483;&#12488;&#12364;&#29983;&#12414;&#12428;&#12383;&#12392;&#12365;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_UNIT_DEATH</Tag>
+		<English>When the unit is lost</English>
+		<French>When the unit is lost</French>
+		<German>When the unit is lost</German>
+		<Italian>When the unit is lost</Italian>
+		<Spanish>When the unit is lost</Spanish>
+		<Japanese>&#12518;&#12491;&#12483;&#12488;&#12364;&#22833;&#12431;&#12428;&#12383;&#12392;&#12365;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_UNIT_COMBAT_WIN</Tag>
+		<English>When the unit wins a battle</English>
+		<French>When the unit wins a battle</French>
+		<German>When the unit wins a battle</German>
+		<Italian>When the unit wins a battle</Italian>
+		<Spanish>When the unit wins a battle</Spanish>
+		<Japanese>&#25126;&#38360;&#12395;&#21213;&#12387;&#12383;&#12392;&#12365;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_UNIT_COMBAT_LOSS</Tag>
+		<English>When the unit loses a battle</English>
+		<French>When the unit loses a battle</French>
+		<German>When the unit loses a battle</German>
+		<Italian>When the unit loses a battle</Italian>
+		<Spanish>When the unit loses a battle</Spanish>
+		<Japanese>&#25126;&#38360;&#12395;&#36000;&#12369;&#12383;&#12392;&#12365;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_UNIT_WITHDRAW</Tag>
+		<English>When the unit withdraws from its attack</English>
+		<French>When the unit withdraws from its attack</French>
+		<German>When the unit withdraws from its attack</German>
+		<Italian>When the unit withdraws from its attack</Italian>
+		<Spanish>When the unit withdraws from its attack</Spanish>
+		<Japanese>&#25915;&#25731;&#12363;&#12425;&#36864;&#21364;&#12375;&#12383;&#12392;&#12365;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_UNIT_BEGIN_TURN</Tag>
+		<English>At the start of a turn</English>
+		<French>At the start of a turn</French>
+		<German>At the start of a turn</German>
+		<Italian>At the start of a turn</Italian>
+		<Spanish>At the start of a turn</Spanish>
+		<Japanese>&#12479;&#12540;&#12531;&#12398;&#38283;&#22987;&#26178;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_UNIT_MOVE</Tag>
+		<English>When the unit moves</English>
+		<French>When the unit moves</French>
+		<German>When the unit moves</German>
+		<Italian>When the unit moves</Italian>
+		<Spanish>When the unit moves</Spanish>
+		<Japanese>&#31227;&#21205;&#12375;&#12383;&#12392;&#12365;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_UNIT_IMPROVEMENT_BUILT</Tag>
+		<English>When the unit builds an improvement or a route</English>
+		<French>When the unit builds an improvement or a route</French>
+		<German>When the unit builds an improvement or a route</German>
+		<Italian>When the unit builds an improvement or a route</Italian>
+		<Spanish>When the unit builds an improvement or a route</Spanish>
+		<Japanese>&#26045;&#35373;&#12420;&#36947;&#36335;&#12434;&#23436;&#25104;&#12373;&#12379;&#12383;&#12392;&#12365;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_UNIT_PILLAGE</Tag>
+		<English>When the unit pillages</English>
+		<French>When the unit pillages</French>
+		<German>When the unit pillages</German>
+		<Italian>When the unit pillages</Italian>
+		<Spanish>When the unit pillages</Spanish>
+		<Japanese>&#30053;&#22890;&#12375;&#12383;&#12392;&#12365;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_UNIT_CITY_CAPTURED</Tag>
+		<English>When the unit captures a city</English>
+		<French>When the unit captures a city</French>
+		<German>When the unit captures a city</German>
+		<Italian>When the unit captures a city</Italian>
+		<Spanish>When the unit captures a city</Spanish>
+		<Japanese>&#37117;&#24066;&#12434;&#21344;&#38936;&#12375;&#12383;&#12392;&#12365;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_UNIT_PROMOTED</Tag>
+		<English>When the unit gains %s1_Promotion</English>
+		<French>When the unit gains %s1_Promotion</French>
+		<German>When the unit gains %s1_Promotion</German>
+		<Italian>When the unit gains %s1_Promotion</Italian>
+		<Spanish>When the unit gains %s1_Promotion</Spanish>
+		<Japanese>%s1_Promotion&#12434;&#24471;&#12383;&#12392;&#12365;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_THIS_PROMOTION</Tag>
+		<English>this promotion</English>
+		<French>this promotion</French>
+		<German>this promotion</German>
+		<Italian>this promotion</Italian>
+		<Spanish>this promotion</Spanish>
+		<Japanese>&#12371;&#12398;&#26119;&#36914;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_UNIT_IS</Tag>
+		<English>%s1_Types</English>
+		<French>%s1_Types</French>
+		<German>%s1_Types</German>
+		<Italian>%s1_Types</Italian>
+		<Spanish>%s1_Types</Spanish>
+		<Japanese>%s1_Types</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_UNIT_HAS</Tag>
+		<English>with %s1_Promotions</English>
+		<French>with %s1_Promotions</French>
+		<German>with %s1_Promotions</German>
+		<Italian>with %s1_Promotions</Italian>
+		<Spanish>with %s1_Promotions</Spanish>
+		<Japanese>%s1_Promotions&#12434;&#25345;&#12388;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_UNIT_MIN_LEVEL</Tag>
+		<English>level %d1_Num or higher</English>
+		<French>level %d1_Num or higher</French>
+		<German>level %d1_Num or higher</German>
+		<Italian>level %d1_Num or higher</Italian>
+		<Spanish>level %d1_Num or higher</Spanish>
+		<Japanese>&#12524;&#12505;&#12523;%d1_Num&#20197;&#19978;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_UNIT_WOUNDED</Tag>
+		<English>wounded</English>
+		<French>wounded</French>
+		<German>wounded</German>
+		<Italian>wounded</Italian>
+		<Spanish>wounded</Spanish>
+		<Japanese>&#36000;&#20663;&#12375;&#12390;&#12356;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_UNIT_NOT_WOUNDED</Tag>
+		<English>unhurt</English>
+		<French>unhurt</French>
+		<German>unhurt</German>
+		<Italian>unhurt</Italian>
+		<Spanish>unhurt</Spanish>
+		<Japanese>&#28961;&#20663;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_IF_OPPONENT</Tag>
+		<English>against %s1_Conditions</English>
+		<French>against %s1_Conditions</French>
+		<German>against %s1_Conditions</German>
+		<Italian>against %s1_Conditions</Italian>
+		<Spanish>against %s1_Conditions</Spanish>
+		<Japanese>&#30456;&#25163;&#12364;%s1_Conditions</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_PLOT_IS</Tag>
+		<English>%s1_Types</English>
+		<French>%s1_Types</French>
+		<German>%s1_Types</German>
+		<Italian>%s1_Types</Italian>
+		<Spanish>%s1_Types</Spanish>
+		<Japanese>%s1_Types</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_PLOT_HILLS</Tag>
+		<English>on hills</English>
+		<French>on hills</French>
+		<German>on hills</German>
+		<Italian>on hills</Italian>
+		<Spanish>on hills</Spanish>
+		<Japanese>&#19992;&#38517;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_PLOT_NOT_HILLS</Tag>
+		<English>not on hills</English>
+		<French>not on hills</French>
+		<German>not on hills</German>
+		<Italian>not on hills</Italian>
+		<Spanish>not on hills</Spanish>
+		<Japanese>&#19992;&#38517;&#20197;&#22806;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_PLOT_RIVER</Tag>
+		<English>next to a river</English>
+		<French>next to a river</French>
+		<German>next to a river</German>
+		<Italian>next to a river</Italian>
+		<Spanish>next to a river</Spanish>
+		<Japanese>&#24029;&#27839;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_PLOT_NOT_RIVER</Tag>
+		<English>not next to a river</English>
+		<French>not next to a river</French>
+		<German>not next to a river</German>
+		<Italian>not next to a river</Italian>
+		<Spanish>not next to a river</Spanish>
+		<Japanese>&#24029;&#27839;&#12356;&#20197;&#22806;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_PLOT_COASTAL</Tag>
+		<English>on the coast</English>
+		<French>on the coast</French>
+		<German>on the coast</German>
+		<Italian>on the coast</Italian>
+		<Spanish>on the coast</Spanish>
+		<Japanese>&#27839;&#23736;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_PLOT_NOT_COASTAL</Tag>
+		<English>not on the coast</English>
+		<French>not on the coast</French>
+		<German>not on the coast</German>
+		<Italian>not on the coast</Italian>
+		<Spanish>not on the coast</Spanish>
+		<Japanese>&#27839;&#23736;&#20197;&#22806;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_PLOT_IN_CITY</Tag>
+		<English>in a city</English>
+		<French>in a city</French>
+		<German>in a city</German>
+		<Italian>in a city</Italian>
+		<Spanish>in a city</Spanish>
+		<Japanese>&#37117;&#24066;&#12398;&#20013;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_PLOT_NOT_IN_CITY</Tag>
+		<English>outside cities</English>
+		<French>outside cities</French>
+		<German>outside cities</German>
+		<Italian>outside cities</Italian>
+		<Spanish>outside cities</Spanish>
+		<Japanese>&#37117;&#24066;&#12398;&#22806;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_PLOT_OWN</Tag>
+		<English>in your territory</English>
+		<French>in your territory</French>
+		<German>in your territory</German>
+		<Italian>in your territory</Italian>
+		<Spanish>in your territory</Spanish>
+		<Japanese>&#33258;&#20998;&#12398;&#38936;&#22303;&#12398;&#20013;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_PLOT_NOT_OWN</Tag>
+		<English>outside your territory</English>
+		<French>outside your territory</French>
+		<German>outside your territory</German>
+		<Italian>outside your territory</Italian>
+		<Spanish>outside your territory</Spanish>
+		<Japanese>&#33258;&#20998;&#12398;&#38936;&#22303;&#12398;&#22806;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_PLOT_RIVAL</Tag>
+		<English>in the territory of others</English>
+		<French>in the territory of others</French>
+		<German>in the territory of others</German>
+		<Italian>in the territory of others</Italian>
+		<Spanish>in the territory of others</Spanish>
+		<Japanese>&#20182;&#22269;&#12398;&#38936;&#22303;&#12398;&#20013;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_PLOT_NOT_RIVAL</Tag>
+		<English>not in the territory of others</English>
+		<French>not in the territory of others</French>
+		<German>not in the territory of others</German>
+		<Italian>not in the territory of others</Italian>
+		<Spanish>not in the territory of others</Spanish>
+		<Japanese>&#20182;&#22269;&#12398;&#38936;&#22303;&#12398;&#22806;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_IF_MAX_TIMES_UNIT</Tag>
+		<English>up to %d1_Num [NUM1:time:times] for each unit</English>
+		<French>up to %d1_Num [NUM1:time:times] for each unit</French>
+		<German>up to %d1_Num [NUM1:time:times] for each unit</German>
+		<Italian>up to %d1_Num [NUM1:time:times] for each unit</Italian>
+		<Spanish>up to %d1_Num [NUM1:time:times] for each unit</Spanish>
+		<Japanese>1&#20307;&#12395;&#12388;&#12365;%d1_Num&#22238;&#12414;&#12391;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_DO_EXPERIENCE</Tag>
+		<English>%D1_Num experience</English>
+		<French>%D1_Num experience</French>
+		<German>%D1_Num experience</German>
+		<Italian>%D1_Num experience</Italian>
+		<Spanish>%D1_Num experience</Spanish>
+		<Japanese>&#32076;&#39443;&#20516;%D1_Num</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_DO_HEAL</Tag>
+		<English>heals %d1_Num%% of the hit points</English>
+		<French>heals %d1_Num%% of the hit points</French>
+		<German>heals %d1_Num%% of the hit points</German>
+		<Italian>heals %d1_Num%% of the hit points</Italian>
+		<Spanish>heals %d1_Num%% of the hit points</Spanish>
+		<Japanese>HP&#12364;%d1_Num%%&#22238;&#24489;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_DO_DAMAGE</Tag>
+		<English>%d1_Num%% damage</English>
+		<French>%d1_Num%% damage</French>
+		<German>%d1_Num%% damage</German>
+		<Italian>%d1_Num%% damage</Italian>
+		<Spanish>%d1_Num%% damage</Spanish>
+		<Japanese>%d1_Num%%&#12398;&#12480;&#12513;&#12540;&#12472;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_DO_MOVES</Tag>
+		<English>%D1_Num[ICON_MOVES] this turn</English>
+		<French>%D1_Num[ICON_MOVES] this turn</French>
+		<German>%D1_Num[ICON_MOVES] this turn</German>
+		<Italian>%D1_Num[ICON_MOVES] this turn</Italian>
+		<Spanish>%D1_Num[ICON_MOVES] this turn</Spanish>
+		<Japanese>&#12371;&#12398;&#12479;&#12540;&#12531;&#12398;&#31227;&#21205;&#21147;%D1_Num</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_DO_FINISH_MOVES</Tag>
+		<English>no more movement this turn</English>
+		<French>no more movement this turn</French>
+		<German>no more movement this turn</German>
+		<Italian>no more movement this turn</Italian>
+		<Spanish>no more movement this turn</Spanish>
+		<Japanese>&#12371;&#12398;&#12479;&#12540;&#12531;&#12399;&#12418;&#12358;&#31227;&#21205;&#12391;&#12365;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_DO_KILL_UNIT</Tag>
+		<English>the unit is lost</English>
+		<French>the unit is lost</French>
+		<German>the unit is lost</German>
+		<Italian>the unit is lost</Italian>
+		<Spanish>the unit is lost</Spanish>
+		<Japanese>&#12518;&#12491;&#12483;&#12488;&#12364;&#22833;&#12431;&#12428;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_DO_GAIN_PROMOTIONS</Tag>
+		<English>gains %s1_Promotions</English>
+		<French>gains %s1_Promotions</French>
+		<German>gains %s1_Promotions</German>
+		<Italian>gains %s1_Promotions</Italian>
+		<Spanish>gains %s1_Promotions</Spanish>
+		<Japanese>%s1_Promotions&#12434;&#24471;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_DO_LOSE_PROMOTIONS</Tag>
+		<English>loses %s1_Promotions</English>
+		<French>loses %s1_Promotions</French>
+		<German>loses %s1_Promotions</German>
+		<Italian>loses %s1_Promotions</Italian>
+		<Spanish>loses %s1_Promotions</Spanish>
+		<Japanese>%s1_Promotions&#12434;&#22833;&#12358;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_DO_REMOVE_IMPROVEMENT</Tag>
+		<English>the improvement disappears</English>
+		<French>the improvement disappears</French>
+		<German>the improvement disappears</German>
+		<Italian>the improvement disappears</Italian>
+		<Spanish>the improvement disappears</Spanish>
+		<Japanese>&#12479;&#12452;&#12523;&#12398;&#26045;&#35373;&#12364;&#12394;&#12367;&#12394;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_DO_REMOVE_ROUTE</Tag>
+		<English>the route disappears</English>
+		<French>the route disappears</French>
+		<German>the route disappears</German>
+		<Italian>the route disappears</Italian>
+		<Spanish>the route disappears</Spanish>
+		<Japanese>&#12479;&#12452;&#12523;&#12398;&#36947;&#36335;&#12364;&#12394;&#12367;&#12394;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_DO_REMOVE_FEATURE</Tag>
+		<English>the forest, jungle etc. disappears</English>
+		<French>the forest, jungle etc. disappears</French>
+		<German>the forest, jungle etc. disappears</German>
+		<Italian>the forest, jungle etc. disappears</Italian>
+		<Spanish>the forest, jungle etc. disappears</Spanish>
+		<Japanese>&#12479;&#12452;&#12523;&#12398;&#26862;&#26519;&#12394;&#12393;&#12364;&#12394;&#12367;&#12394;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_DO_PLACE</Tag>
+		<English>%s1_Types on the tile</English>
+		<French>%s1_Types on the tile</French>
+		<German>%s1_Types on the tile</German>
+		<Italian>%s1_Types on the tile</Italian>
+		<Spanish>%s1_Types on the tile</Spanish>
+		<Japanese>&#12479;&#12452;&#12523;&#12395;%s1_Types&#12364;&#12391;&#12365;&#12427;</Japanese>
 	</TEXT>
 </Civ4GameText>

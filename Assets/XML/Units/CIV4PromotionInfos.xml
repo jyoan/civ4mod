@@ -4835,6 +4835,76 @@
 			</Shipwreck>
 			<Button>,Art/Interface/Buttons/Promotions/Navigation1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,7,4</Button>
 		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_TEST_EVENTS</Type>
+			<Description>TXT_KEY_PROMOTION_TEST_EVENTS</Description>
+			<Button>,Art/Interface/Buttons/Promotions/Combat4.dds,Art/Interface/Buttons/Promotions_Atlas.dds,3,6</Button>
+			<!-- A different number in each Action, so the message says which one it was -->
+			<Actions>
+				<Action>
+					<When>OnPromoted</When>
+					<Do>
+						<iGold>31</iGold>
+					</Do>
+				</Action>
+				<Action>
+					<When>OnCombatWin</When>
+					<If>
+						<OpponentCondition>
+							<UnitCombats>
+								<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+								<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+							</UnitCombats>
+						</OpponentCondition>
+						<iMaxTimes>2</iMaxTimes>
+					</If>
+					<Do>
+						<UnitClasses>
+							<UnitClassType>UNITCLASS_WARRIOR</UnitClassType>
+						</UnitClasses>
+					</Do>
+				</Action>
+				<Action>
+					<When>OnBeginTurn</When>
+					<If>
+						<iEveryTurns>3</iEveryTurns>
+					</If>
+					<Do>
+						<iGold>32</iGold>
+					</Do>
+				</Action>
+				<Action>
+					<When>OnMove</When>
+					<If>
+						<PyCondition>(pPlot.getX() + pPlot.getY()) % 2 == 0</PyCondition>
+						<PyConditionText>TXT_KEY_TEST_EVENTS_CONDITION</PyConditionText>
+						<iChance>50</iChance>
+					</If>
+					<Do>
+						<iGold>33</iGold>
+					</Do>
+				</Action>
+				<Action>
+					<When>OnDeath</When>
+					<If>
+						<PlotCondition>
+							<bInCity>0</bInCity>
+						</PlotCondition>
+					</If>
+					<Do>
+						<FeatureType>FEATURE_FOREST</FeatureType>
+					</Do>
+				</Action>
+				<Action>
+					<When>OnPillage</When>
+					<Do>
+						<LosePromotions>
+							<PromotionType>PROMOTION_TEST_EVENTS</PromotionType>
+						</LosePromotions>
+					</Do>
+				</Action>
+			</Actions>
+		</PromotionInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</PromotionInfos>
 </Civ4PromotionInfos>

@@ -608,10 +608,7 @@
 |---|---|---|
 | `TechInfo/PyOnDiscovered` | チームが技術を得たとき（研究・交換・小屋など）、チームの各プレイヤーに 1 回、技術の効果の後。ゲーム開始時の技術では呼ばない。 | `pPlayer`, `eTech`, `bFirst`（そのチームが最初に持ったなら 1。元のゲームの `bFirst` かつ持つチームが 1 つだけ。交換では 0） |
 | `CivicInfo/PyOnAdopt`, `PyOnRevoke` | 社会制度を採用した / やめたとき（やめるほうが先）。ゲーム開始時の社会制度では呼ばない。 | `pPlayer`, `eCivic` |
-| `UnitInfo/PyOnCreated` | その種類のユニットが生まれたとき（生産・Python・偉人など）。作る処理の最後。 | `pUnit`, `pPlayer`（持ち主） |
-| `UnitInfo/PyOnDeath` | その種類のユニットが死んだとき（倒された・解散など）。遅延の死では最初の 1 回だけ（まだタイルにいる）。滅びたプレイヤーのユニットでは呼ばない。 | `pUnit`, `pPlayer`, `iKiller`（倒したプレイヤー。なければ -1） |
-
-- アップグレード・贈与・呪文の `ConvertUnit`（新しいユニットを作って変換する。同じユニットが続くとみなします）では、新しいユニットの `PyOnCreated` も古いユニットの `PyOnDeath` も呼びません。
+| `UnitInfo` の `PyOnCreated`・`PyOnDeath`・`PyOnMove` など 11 個 | その種類のユニットに出来事が起きたとき。 | [actions.md の表](actions.md#ユニットと昇進の出来事)を参照 |
 
 ```xml
 <PyOnDiscovered>gainGold(pPlayer, 50)</PyOnDiscovered>

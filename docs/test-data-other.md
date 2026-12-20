@@ -494,6 +494,36 @@
 - 前提の志向 `TRAIT_TEST`（2026-11-29 から。AI に作らせないため）。
 - タイルと資源はワールドビルダーで置く
 
+## `UNIT_TEST_EVENTS` / `UNITCLASS_TEST_EVENTS`（検証用ユニット（Actions））
+
+- 2026-12-20。`UnitInfo/Actions` とユニットのフックの確認用（複製元は戦士。戦闘力 6、移動力 3、撤退 50%、コスト 15、道・農場・小屋を作れる）。`TRAIT_TEST_EVENTS` を持つ間だけ生産できる。社会制度 `CIVIC_TEST_EVENTS` を採用すると 3 体もらえる。
+- Action は 15 個。数値がすべて違うので、メッセージの数でどれが動いたか分かる:
+  - `OnCreated`: 経験値 +3
+  - `OnDeath`: そのタイルに斥候 1 体
+  - `OnCombatWin`: 攻撃側なら資金 +21・30% 回復・移動力 +1／防御側なら資金 +22
+  - `OnCombatLoss`: 相手に 20% のダメージ（`OPPONENT`）
+  - `OnWithdraw`: 資金 +23
+  - `OnBeginTurn`: 負傷していれば 5% 回復（メッセージなし）
+  - `OnMove`: 森・密林で移動力 +1（1 ターンに 1 回。メッセージなし）／自国の領土の都市の外で道を敷く（1 体につき 5 回まで）／丘で行動終了（メッセージなし。移動経路の表示にも反映される: 丘の先へ右クリックすると、丘のタイルで止まって次のターンの分として表示される）
+  - `OnImprovementBuilt`: 農場で資金 +24／小屋でユニットを使い切る
+  - `OnPillage`: 経験値 +2
+  - `OnCityCaptured`: その都市の人口 +1 と防壁
+  - `OnPromoted`: 戦闘術Ⅰを得ると `PROMOTION_TEST_EVENTS` も得る
+- Python のフック: `PyOnImprovementBuilt`・`PyOnPromoted`（`[検証] …` と出る）。
+- 説明文は自動。
+
+## `PROMOTION_TEST_EVENTS`（検証用昇進（Actions））
+
+- 2026-12-20。`PromotionInfo/Actions` の確認用（複製元なし。レベルアップでは選べない）。`UNIT_TEST_EVENTS` が戦闘術Ⅰを得ると付く。
+- Action は 6 個:
+  - `OnPromoted`: 資金 +31
+  - `OnCombatWin`: 白兵戦・弓術ユニットに勝つと、ユニットのタイルに戦士 1 体（1 体につき 2 回まで。`OpponentCondition`）
+  - `OnBeginTurn`: 3 ターンごとに資金 +32
+  - `OnMove`: 1 タイルおきに 50% で資金 +33（`PyCondition` で `pPlot` を使う）
+  - `OnDeath`: 都市の外なら、そのタイルに森
+  - `OnPillage`: この昇進を失う
+- 説明文は自動。
+
 ## `PROMOTION_TEST`（検証用昇進）
 
 - 複製元: 戦闘術Ⅰ

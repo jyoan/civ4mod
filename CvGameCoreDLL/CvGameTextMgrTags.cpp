@@ -290,6 +290,24 @@ void CvGameTextMgr::parsePromotionStatusEffects(CvWStringBuffer& szBuffer, Promo
 	}
 }
 
+// Actions of a unit or a promotion: "When the unit moves (Forest): +1 moves this turn", one line for each Action. Those of the traits:
+// parseTraitActions
+void CvGameTextMgr::parseActions(CvWStringBuffer& szBuffer, const CvActionList& kActions, const wchar* pcNewline)
+{
+	int iI;
+
+	for (iI = 0; iI < kActions.getNumActions(); iI++)
+	{
+		CvWString szText = kActions.getHelpText(iI, false);
+
+		if (!szText.empty())
+		{
+			szBuffer.append(pcNewline);
+			szBuffer.append(szText);
+		}
+	}
+}
+
 // The part of parsePromotionHelp for the map (ImpassablePlotPassages, iRiverCrossingDamagePercent, FeatureSpreads) (added by Trait Workshop)
 void CvGameTextMgr::parsePromotionMapEffects(CvWStringBuffer& szBuffer, PromotionTypes ePromotion, const wchar* pcNewline)
 {

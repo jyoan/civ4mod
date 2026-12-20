@@ -584,6 +584,7 @@
 	</ElementType>
 	<ElementType name="Routes" content="eltOnly">
 		<element type="FeatureRoute" minOccurs="0" maxOccurs="*"/>
+		<element type="RouteType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="FeatureEffects" content="eltOnly">
 		<element type="Conversions" minOccurs="0"/>
@@ -1422,9 +1423,11 @@
 	<ElementType name="iRiver" content="textOnly" dt:type="int"/>
 	<ElementType name="Terrains" content="eltOnly">
 		<element type="StartBiasTerrain" minOccurs="0" maxOccurs="*"/>
+		<element type="TerrainType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="Features" content="eltOnly">
 		<element type="StartBiasFeature" minOccurs="0" maxOccurs="*"/>
+		<element type="FeatureType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="BonusBiases" content="eltOnly">
 		<element type="StartBiasBonus" minOccurs="0" maxOccurs="*"/>
@@ -1580,6 +1583,45 @@
 	<ElementType name="iEveryTimes" content="textOnly" dt:type="int"/>
 	<ElementType name="iMaxTimes" content="textOnly" dt:type="int"/>
 	<ElementType name="bOncePerTurn" content="textOnly" dt:type="boolean"/>
+	<ElementType name="UnitCombats" content="eltOnly">
+		<element type="UnitCombatType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="Domains" content="eltOnly">
+		<element type="DomainType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="iMinLevel" content="textOnly" dt:type="int"/>
+	<ElementType name="bWounded" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bInCity" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bOwnTerritory" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bRivalTerritory" content="textOnly" dt:type="boolean"/>
+	<ElementType name="UnitCondition" content="eltOnly" order="many">
+		<element type="UnitClasses"/>
+		<element type="UnitCombats"/>
+		<element type="Domains"/>
+		<element type="Promotions"/>
+		<element type="iMinLevel"/>
+		<element type="bWounded"/>
+	</ElementType>
+	<ElementType name="OpponentCondition" content="eltOnly" order="many">
+		<element type="UnitClasses"/>
+		<element type="UnitCombats"/>
+		<element type="Domains"/>
+		<element type="Promotions"/>
+		<element type="iMinLevel"/>
+		<element type="bWounded"/>
+	</ElementType>
+	<ElementType name="PlotCondition" content="eltOnly" order="many">
+		<element type="Terrains"/>
+		<element type="Features"/>
+		<element type="Improvements"/>
+		<element type="Routes"/>
+		<element type="bHills"/>
+		<element type="bRiver"/>
+		<element type="bCoastal"/>
+		<element type="bInCity"/>
+		<element type="bOwnTerritory"/>
+		<element type="bRivalTerritory"/>
+	</ElementType>
 	<ElementType name="If" content="eltOnly" order="many">
 		<element type="UnitClasses"/>
 		<element type="BuildingClasses"/>
@@ -1589,6 +1631,7 @@
 		<element type="Projects"/>
 		<element type="Civics"/>
 		<element type="Improvements"/>
+		<element type="Routes"/>
 		<element type="Promotions"/>
 		<element type="bConquest"/>
 		<element type="bTrade"/>
@@ -1598,6 +1641,9 @@
 		<element type="bCapitulated"/>
 		<element type="bBarbarian"/>
 		<element type="CityCondition"/>
+		<element type="UnitCondition"/>
+		<element type="OpponentCondition"/>
+		<element type="PlotCondition"/>
 		<element type="bAtWar"/>
 		<element type="bAtPeace"/>
 		<element type="bDefensiveWar"/>
@@ -1652,6 +1698,19 @@
 	<ElementType name="Python" content="textOnly"/>
 	<ElementType name="PythonText" content="textOnly"/>
 	<ElementType name="Message" content="textOnly"/>
+	<ElementType name="iHeal" content="textOnly" dt:type="int"/>
+	<ElementType name="iMoves" content="textOnly" dt:type="int"/>
+	<ElementType name="GainPromotions" content="eltOnly">
+		<element type="PromotionType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="LosePromotions" content="eltOnly">
+		<element type="PromotionType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="bFinishMoves" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bKillUnit" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bRemoveImprovement" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bRemoveRoute" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bRemoveFeature" content="textOnly" dt:type="boolean"/>
 	<ElementType name="Do" content="eltOnly" order="many">
 		<element type="Target"/>
 		<element type="CityCondition"/>
@@ -1671,10 +1730,23 @@
 		<element type="iNumUnits"/>
 		<element type="iMissionaries"/>
 		<element type="iExecutives"/>
+		<element type="iExperience"/>
+		<element type="iHeal"/>
+		<element type="iMoves"/>
 		<element type="FreeTraits"/>
 		<element type="GreatPersonClassType"/>
 		<element type="BuildingClasses"/>
 		<element type="UnitClasses"/>
+		<element type="GainPromotions"/>
+		<element type="LosePromotions"/>
+		<element type="bFinishMoves"/>
+		<element type="bKillUnit"/>
+		<element type="ImprovementType"/>
+		<element type="RouteType"/>
+		<element type="FeatureType"/>
+		<element type="bRemoveImprovement"/>
+		<element type="bRemoveRoute"/>
+		<element type="bRemoveFeature"/>
 		<element type="Python"/>
 		<element type="PythonText"/>
 		<element type="Message"/>
