@@ -6,6 +6,15 @@ Each chapter is about one field. Open the chapter that fits what you want to mak
 
 ## Chapters
 
+### If this is your first time
+
+You do not need to know XML yet. Start with these two.
+
+| Chapter | Contents |
+|---|---|
+| [first-trait.md](first-trait.md) | Make your first trait, step by step: copy the mod, add a trait, give it to a leader and play. Also a table for when it does not work. |
+| [samples.md](samples.md) | Ten samples to copy (traits, units, promotions, a building, a civic, a religion), and a table that tells you when to use a tag and when to use `Actions`. |
+
 ### Traits
 
 A trait (`TraitInfo` in `CIV4TraitInfos.xml`) is the main place for new effects. The values of all the traits that a player has are added up.
@@ -19,7 +28,7 @@ A trait (`TraitInfo` in `CIV4TraitInfos.xml`) is the main place for new effects.
 | [trait-religion.md](trait-religion.md) | Religions of a city, missionaries, the spread of religions, unhappiness from foreign culture. |
 | [trait-diplomacy.md](trait-diplomacy.md) | Information about other civilizations, espionage before the first contact, attitude of the AI, trade (including deals), vassals, lending units, resolutions of the Apostolic Palace and the United Nations (excommunication and crusades). |
 | [trait-rules.md](trait-rules.md) | Civics, technology, obsolescence, unique units, hurrying, random events, other rules of the game. |
-| [actions.md](actions.md) | `Actions`: effects of traits, units and promotions at an event (a city is founded, war is declared, a combat is won, the unit moves...), written only in XML. Also the list of the Python hooks of units and promotions. Start here before you write Python. |
+| [actions.md](actions.md) | `Actions`: effects of traits, units, promotions, buildings, technologies, civics, religions, corporations, projects and improvements at an event (a city is founded, war is declared, a combat is won, the unit moves...), written only in XML. Also the list of the Python hooks of units and promotions. Start here before you write Python. |
 | [trait-hooks.md](trait-hooks.md) | Python hooks (`PyOn...`), the common functions of `CvHookUtils.py`, temporary traits and counters, great people by the calendar, treaty zones, `ConditionalFreeTraits`. |
 
 ### Other Infos
@@ -48,8 +57,9 @@ A trait (`TraitInfo` in `CIV4TraitInfos.xml`) is the main place for new effects.
 
 | You want to... | Read |
 |---|---|
+| Make your first trait, or start from an example that works | `first-trait.md`, `samples.md`. |
 | Give a civilization a new bonus or a new rule | The trait chapters. Look for the field in the table above. |
-| Do something once when an event happens (a city is founded, a technology is learned, war is declared) | `actions.md` (for traits, units and promotions, without Python), `trait-hooks.md` (for traits, with Python), and the hooks at the end of `improvement-civic.md` (technologies, civics). |
+| Do something once when an event happens (a city is founded, a technology is learned, war is declared) | `actions.md` (for traits, units, promotions, buildings and more, without Python), `trait-hooks.md` (for traits, with Python), and the hooks at the end of `improvement-civic.md` (technologies, civics). |
 | Make a unique building, unit, improvement, civic or resource | `building-civ.md`, `unit.md`, `improvement-civic.md` (the unique version of each is a `PrereqOrTraits` or a replacement tag). |
 | Make a promotion that changes combat | `promotion-combat.md` and `promotion.md`. |
 | Add a spell or a unit action | `spell.md`. |
@@ -67,7 +77,7 @@ These rules are the same in all the chapters.
 - **A file of the mod replaces the file of the base game with the same name.** To change an XML or Python file of the base game, copy it first to the same relative path under `Assets\`, and then edit the copy. The XML files are ASCII with CRLF; keep that. The Python of the base game is Python 2.4, so there is no `with`, no `a if c else b`, no `except E as e` and no `str.format`.
 - **A new Info goes at the end of its file.** The numbers of the Infos follow the order of the file, so a new trait, promotion, technology or unit is always added at the end. If the number of Infos changes, delete the cache of the game (the `*.dat` files in the `cache` folder under `My Games\Beyond the Sword` in the local application data) while the game is not running.
 - **An Info that is read later.** A tag that refers to an Info that is read after it needs a special step in the DLL (`readPass3`); the tags of this manual already have it. This matters only when you add your own tag in C++.
-- **Text.** The names and help texts are in `Assets\XML\Text\`. A trait's help (`Help`) is not made automatically for a Python hook, so write what a hook does there.
+- **Text.** The names and help texts are in `Assets\XML\Text\`. You can write your own in a new file there (step 3 of [first-trait.md](first-trait.md)). A trait's help (`Help`) is not made automatically for a Python hook, so write what a hook does there.
 - **Multiplayer.** A random number that changes the state of the game must be `CyGame().getSorenRandNum(iNum, "reason")`. Do not use `random` or `rand()` for it. Hooks and spells run on every computer in the same order.
 - **Existing saved games.** A value that is added to the player when the game starts (marked "start" in the tables of the trait chapters) is not given to a saved game that was started without it. Test such a tag in a new game. Everything else is computed each time and works in an old save.
 - **Examples.** The XML examples use names such as `TRAIT_EXAMPLE`. Replace them with the names of your Infos. An example shows only the tags of the section; a real Info also needs the tags of the base game.

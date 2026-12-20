@@ -1,10 +1,16 @@
 # Validates the XML of the mod against its schemas with MSXML 3, as the game does when it loads them.
 # Run before starting the game: it finds the schema errors that would stop the game at startup.
 #   powershell -ExecutionPolicy Bypass -File tools\check_xml.ps1
+# With -Assets "<folder>" it checks that Assets folder (made by tools\make_sample_mod.py) instead of the repository.
 # A file whose schema is not in the mod (the game reads it from the base game) cannot be checked and is only listed.
 # Exit code: 0 = no errors, 1 = errors.
 
+param([string]$Assets = '')
+
 $root = Join-Path (Split-Path -Parent $PSScriptRoot) 'Assets'
+if ($Assets -ne '') {
+	$root = (Resolve-Path $Assets).Path
+}
 $errors = 0
 $skipped = 0
 $count = 0
