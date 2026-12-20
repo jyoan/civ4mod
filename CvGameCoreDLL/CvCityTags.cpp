@@ -31,18 +31,6 @@
 #include "CvDLLInterfaceIFaceBase.h"
 #include "CvEventReporter.h"
 
-// PyOnBuilt (bBuilt) or PyOnBeginTurn of a building (added by Trait Workshop): CvHookInterface.py evaluates the expression with
-// pCity, pPlayer (the owner) and eBuilding
-void CvCity::doBuildingPythonHook(BuildingTypes eBuilding, bool bBuilt)
-{
-	CyCity* pyCity = new CyCity(this);
-	CyArgsList argsList;
-	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));
-	argsList.add((int)eBuilding);
-	gDLL->getPythonIFace()->callFunction(PYHookModule, (bBuilt ? "onBuildingBuilt" : "onBuildingBeginTurn"), argsList.makeFunctionArgs());
-	delete pyCity;	// the python function must not hold on to it
-}
-
 // City screen camera: the exe zooms into a city with the define CAMERA_CITY_ZOOM_IN_DISTANCE. A city that can work
 // a plot of its third or fourth ring (radius 3 or 4 and the plot inside its borders) gets
 // CAMERA_CITY_ZOOM_IN_DISTANCE_RADIUS_3 or _RADIUS_4 for its outermost such ring, so that the outer rows are not

@@ -875,41 +875,6 @@ void CvPlayer::updateTraitDependents(std::vector<bool>& abObsoleteBuilding)
 	}
 }
 
-// PyOnDiscovered of a tech (added by Trait Workshop): CvHookInterface.py evaluates the expression with pPlayer, eTech and bFirst
-// (the team of the player is the first to have it)
-void CvPlayer::doTechPythonHook(TechTypes eTech, bool bFirst)
-{
-	if (isObserver())
-	{
-		return;
-	}
-
-	CyPlayer* pyPlayer = new CyPlayer(this);
-	CyArgsList argsList;
-	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyPlayer));
-	argsList.add((int)eTech);
-	argsList.add(bFirst ? 1 : 0);
-	gDLL->getPythonIFace()->callFunction(PYHookModule, "onTechDiscovered", argsList.makeFunctionArgs());
-	delete pyPlayer;	// the python function must not hold on to it
-}
-
-// PyOnAdopt (bAdopt) or PyOnRevoke of a civic (added by Trait Workshop): CvHookInterface.py evaluates the expression with pPlayer
-// and eCivic
-void CvPlayer::doCivicPythonHook(CivicTypes eCivic, bool bAdopt)
-{
-	if (isObserver())
-	{
-		return;
-	}
-
-	CyPlayer* pyPlayer = new CyPlayer(this);
-	CyArgsList argsList;
-	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyPlayer));
-	argsList.add((int)eCivic);
-	gDLL->getPythonIFace()->callFunction(PYHookModule, (bAdopt ? "onCivicAdopt" : "onCivicRevoke"), argsList.makeFunctionArgs());
-	delete pyPlayer;	// the python function must not hold on to it
-}
-
 CvTraitHookArgs& CvTraitHookArgs::addInt(int iValue)
 {
 	Arg kArg;
@@ -1022,13 +987,16 @@ CvActionRecordList& CvPlayer::getActionRecords()
 	return m_kActionRecords;
 }
 
-// An expression of a trait, a unit or a promotion: calls onTraitHook (CvTraitInterface.py) or onUnitHook (CvHookInterface.py) with
-// szTag, szExpression, pPlayer, the number of the trait or the promotion (-1 for a unit) and the arguments of kArgs in order.
-// bCondition: isTraitHookTrue or isUnitHookTrue instead, whose value is returned (0: the expression is false). The python functions
-// must not hold on to the objects made here
+// An expression of a trait, a unit, a promotion, a building, a tech or a civic: calls onTraitHook (CvTraitInterface.py), onUnitHook or
+// onInfoHook (CvHookInterface.py) with szTag, szExpression, pPlayer, the number of the info (-1 for a unit) and the arguments of kArgs
+// in order; onInfoHook (the buildings, techs and civics) with the kind ("Building") in front of them.
+// bCondition: isTraitHookTrue, isUnitHookTrue or isInfoHookTrue instead, whose value is returned (0: the expression is false). The
+// python functions must not hold on to the objects made here
 long CvPlayer::evalHookPython(ActionOwnerTypes eOwner, int iInfo, const char* szTag, const char* szExpression, const CvTraitHookArgs& kArgs, bool bCondition)
 {
 	bool bTrait = (eOwner == ACTION_OWNER_TRAIT);
+	bool bInfo = isInfoEventOwner(eOwner);
+	const char* szFunction;
 	long lResult = 0;
 	CyArgsList argsList;
 	CyPlayer* pyPlayer = new CyPlayer(this);
@@ -1037,6 +1005,10 @@ long CvPlayer::evalHookPython(ActionOwnerTypes eOwner, int iInfo, const char* sz
 	std::vector<CyPlot*> apyPlots;
 	int iI;
 
+	if (bInfo)
+	{
+		argsList.add(getInfoEventKind(eOwner));
+	}
 	argsList.add(szTag);
 	argsList.add(szExpression);
 	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyPlayer));
@@ -1067,13 +1039,25 @@ long CvPlayer::evalHookPython(ActionOwnerTypes eOwner, int iInfo, const char* sz
 		}
 	}
 
-	if (bCondition)
+	if (bTrait)
 	{
-		gDLL->getPythonIFace()->callFunction((bTrait ? PYTraitModule : PYHookModule), (bTrait ? "isTraitHookTrue" : "isUnitHookTrue"), argsList.makeFunctionArgs(), &lResult);
+		szFunction = (bCondition ? "isTraitHookTrue" : "onTraitHook");
+	}
+	else if (bInfo)
+	{
+		szFunction = (bCondition ? "isInfoHookTrue" : "onInfoHook");
 	}
 	else
 	{
-		gDLL->getPythonIFace()->callFunction((bTrait ? PYTraitModule : PYHookModule), (bTrait ? "onTraitHook" : "onUnitHook"), argsList.makeFunctionArgs());
+		szFunction = (bCondition ? "isUnitHookTrue" : "onUnitHook");
+	}
+	if (bCondition)
+	{
+		gDLL->getPythonIFace()->callFunction((bTrait ? PYTraitModule : PYHookModule), szFunction, argsList.makeFunctionArgs(), &lResult);
+	}
+	else
+	{
+		gDLL->getPythonIFace()->callFunction((bTrait ? PYTraitModule : PYHookModule), szFunction, argsList.makeFunctionArgs());
 	}
 
 	delete pyPlayer;

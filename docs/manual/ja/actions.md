@@ -1,12 +1,15 @@
 # Actions（Python なしで書く、出来事の効果）
 
-`Actions` を使うと、ゲーム中に何かが起きたときに志向・ユニット・昇進の効果を起こせます。都市を建設したらユニットを得る、宣戦されたら数ターンだけ別の志向を得る、戦闘に勝ったら回復する、施設を作ったら資金を得る、といったものです。書くのは XML だけで、説明文は自動で出ます。v3 で加わった機能です。
+`Actions` を使うと、ゲーム中に何かが起きたときに志向・ユニット・昇進・建造物・技術・社会制度の効果を起こせます。都市を建設したらユニットを得る、宣戦されたら数ターンだけ別の志向を得る、戦闘に勝ったら回復する、施設を作ったら資金を得る、といったものです。書くのは XML だけで、説明文は自動で出ます。v3 で加わった機能です。
 
 | 書く場所 | ファイル | スキーマ | 使える出来事 |
 |---|---|---|---|
 | `TraitInfo/Actions` | `CIV4TraitInfos.xml` | `CIV4CivilizationsSchema.xml` | [志向の出来事](#志向の出来事)（50 個） |
 | `UnitInfo/Actions` | `CIV4UnitInfos.xml` | `CIV4UnitSchema.xml` | [ユニットと昇進の出来事](#ユニットと昇進の出来事)（11 個） |
 | `PromotionInfo/Actions` | `CIV4PromotionInfos.xml` | `CIV4UnitSchema.xml` | 同じ 11 個 |
+| `BuildingInfo/Actions` | `CIV4BuildingInfos.xml` | `CIV4BuildingsSchema.xml` | [建造物・技術・社会制度の出来事](#建造物技術社会制度の出来事)（4 個） |
+| `TechInfo/Actions` | `CIV4TechInfos.xml` | `CIV4TechnologiesSchema.xml` | 同じ項（1 個） |
+| `CivicInfo/Actions` | `CIV4CivicInfos.xml` | `CIV4GameInfoSchema.xml` | 同じ項（3 個） |
 
 Action で足りないときは、Python のフック（志向は [trait-hooks.md](trait-hooks.md)、ユニットと昇進は下の表）を使うか、効果だけを Python で書きます（下の `Python`）。ゲーム中ずっと効く数値（産出・戦闘力・維持費など）は Action ではなく、ほかの章のタグです。
 
@@ -79,6 +82,28 @@ Action で足りないときは、Python のフック（志向は [trait-hooks.m
 - アップグレード・贈与・呪文の `ConvertUnit` では、`OnCreated`・`OnDeath`・`OnPromoted` は起きません（同じユニットが続くとみなします）。ワールドビルダーでも起きません。`StackPromotions` で付いたり外れたりする昇進では、`OnPromoted` は起きません。
 - ユニットの持ち主は蛮族のこともあります。蛮族には資金や都市の効果は起きず、ユニットとタイルへの効果と、その場に出る新しいユニットだけが起きます。
 - `OnCombatWin`・`OnCombatLoss` と、志向の `OnCombatWon`・`OnCombatLost` は、どちらの綴りで書いてもかまいません。
+
+### 建造物・技術・社会制度の出来事
+
+`BuildingInfo`・`TechInfo`・`CivicInfo` に書きます。出来事は、その建造物・技術・社会制度自身についてだけ起きます。そのため、どの建造物・技術・社会制度かを指す条件（`BuildingClasses`・`Techs`・`Civics`）は使えません（「この出来事には使えない」と出ます）。`BuildingInfo` の Action では、`If` の `PrereqBuildingClass` も使えません（建造物のスキーマが、建造物の前提条件に同じ名前を使っているためです）。
+
+右の列は同じ出来事の Python フック（`PyOnBuilt` など。それぞれの Info に直接書くタグ）で、`pPlayer` と、その Info 自身（`eBuilding`・`eTech`・`eCivic`）のほかに使える名前です。
+
+| Info | 出来事 | いつ起きるか | 名前 |
+|---|---|---|---|
+| 建造物 | `OnBuilt` | 都市が生産で完成した。無料の建物・イベント・Python で建った場合は起きません。 | `pCity` |
+| 建造物 | `OnBeginTurn` | 持ち主のターンごとに、その建造物がある（陳腐化していない）都市ごとに 1 回。成長と生産の前。 | `pCity` |
+| 建造物 | `OnCityAcquired` | その建造物がある都市を手に入れた（占領・交換・文化の寝返り）。残った建造物だけです。 | `pCity`、`iOldOwner`、`bConquest`、`bTrade` |
+| 建造物 | `OnCityLost` | その建造物があった都市を失った（その場で壊された都市も）。壊される前に起きます。 | `pCity`（新しい持ち主の都市）、`iNewOwner`、`bConquest`、`bTrade` |
+| 技術 | `OnDiscovered` | チームが技術を得た（研究・交換・小屋・Python など）。チームの各プレイヤーに 1 回ずつ、技術の効果のあと。 | `bFirst`（最初に得たチームなら 1） |
+| 社会制度 | `OnAdopt` | 採用した。 | |
+| 社会制度 | `OnRevoke` | やめた（同じ変更で採用するものより先）。 | |
+| 社会制度 | `OnBeginTurn` | 採用している間、持ち主のターンごとに 1 回。 | |
+
+- ゲーム開始時の技術と社会制度、ワールドビルダーでは起きません。
+- 回数（`iEveryTimes`・`iMaxTimes`・`bOncePerTurn`）は、建造物の `OnBuilt` と `OnBeginTurn` では**都市ごと**に数えます（都市が持ち主を変えると、新しい都市として数え直します）。`OnCityAcquired`・`OnCityLost`、技術、社会制度はプレイヤーごとです。
+- 都市の条件（`CityCondition`）は、出来事の都市に対して調べます（技術と社会制度は首都）。新しいユニットは、出来事の都市に出ます（技術と社会制度は首都）。
+- 効果は AI も受けます。
 
 ## If: 条件
 
@@ -165,7 +190,7 @@ Action で足りないときは、Python のフック（志向は [trait-hooks.m
 | `iMaxTimes` | 1 ゲームに N 回まで。 |
 | `bOncePerTurn` | 1 ターンに 1 回まで。`OnMove` では、付けないと 1 歩ごとに起きます。 |
 
-回数はセーブされます。志向の Action はプレイヤーごとに数え、志向を失ってもう一度得ても続きから数えます。ユニットと昇進の Action は**ユニット 1 体ごと**に数え、アップグレードしても続きます。
+回数はセーブされます。志向の Action はプレイヤーごとに数え、志向を失ってもう一度得ても続きから数えます。ユニットと昇進の Action は**ユニット 1 体ごと**に数え、アップグレードしても続きます。建造物・技術・社会制度の数え方は[その項](#建造物技術社会制度の出来事)を見てください。
 
 ## Do: 効果
 
@@ -392,8 +417,8 @@ Action で足りないときは、Python のフック（志向は [trait-hooks.m
 
 ## Python から
 
-`CvTraitInfo`・`CvUnitInfo`・`CvPromotionInfo` の `getNumActions()`、`getActionWhen(i)`（間違いのある Action では空）、`getActionPython(i)`、`getActionPyCondition(i)`。ユニットと昇進のフックの式は `getPythonHookByTag('PyOnMove')` で読めます。
+`CvTraitInfo`・`CvUnitInfo`・`CvPromotionInfo`・`CvBuildingInfo`・`CvTechInfo`・`CvCivicInfo` の `getNumActions()`、`getActionWhen(i)`（間違いのある Action では空）、`getActionPython(i)`、`getActionPyCondition(i)`。ユニット・昇進・建造物・技術・社会制度のフックの式は `getPythonHookByTag('PyOnMove')` で読めます（旧 `getPyOnBuilt()` などは、これに替わって無くなりました）。
 
 ## DLL に足すには
 
-すべて `CvActions.cpp` にあり、何を足すかは先頭のコメントにあります。出来事の中身の条件は `g_aActionLists` か `g_aActionFlags` に 1 行足します。数値の効果は `ACTION_EFFECT_LIST` に 1 行と、`doPlayerEffects`・`doCityEffects`・`doUnitEffects` のどれかに `case` を足します。はい・いいえの効果は `ACTION_SWITCH_LIST` です。ユニットと昇進の出来事は、`CvUnitEvents.h` の `UNIT_EVENT_LIST`、`g_aUnitActionEvents`、`CvHookInterface.py` の `UNIT_HOOK_ARGUMENTS` に 1 行ずつ足し、ゲームのその場所で `doUnitEvent` を呼びます。そのあと、スキーマに要素を（`CIV4CivilizationsSchema.xml` と `CIV4UnitSchema.xml` の両方）、`CIV4GameText_TraitWorkshop_Actions.xml` に文章を足します。`check_hooks.py` が表を読むので、1 行に 1 項目で書いてください。
+すべて `CvActions.cpp` にあり、何を足すかは先頭のコメントにあります。出来事の中身の条件は `g_aActionLists` か `g_aActionFlags` に 1 行足します。数値の効果は `ACTION_EFFECT_LIST` に 1 行と、`doPlayerEffects`・`doCityEffects`・`doUnitEffects` のどれかに `case` を足します。はい・いいえの効果は `ACTION_SWITCH_LIST` です。ユニットと昇進の出来事は、`CvUnitEvents.h` の `UNIT_EVENT_LIST`、`g_aUnitActionEvents`、`CvHookInterface.py` の `UNIT_HOOK_ARGUMENTS` に 1 行ずつ足し、ゲームのその場所で `doUnitEvent` を呼びます。建造物・技術・社会制度の出来事は、`CvInfoEvents.cpp` の `g_asz〜EventTags`、`CvActions.cpp` の `g_aBuildingActionEvents` などの表、`CvHookInterface.py` の `INFO_HOOK_ARGUMENTS` に 1 行ずつ足し、ゲームのその場所で `CvInfoEvents::doEvent` を呼びます。そのあと、スキーマに要素を（ユニットと昇進は `CIV4UnitSchema.xml`、志向は `CIV4CivilizationsSchema.xml`、そのほかの Info は各スキーマの `PyOn〜` の宣言と要素）、`CIV4GameText_TraitWorkshop_Actions.xml` に文章を足します。`If`・`Do` などの要素は `tools\actions_schema.xml` に 1 か所だけあり、`python -I tools\make_actions_schema.py` が各スキーマに書き込みます（志向のスキーマだけは自分の要素を持ち、`check_hooks.py` が同じかどうかを調べます）。`check_hooks.py` が表を読むので、1 行に 1 項目で書いてください。

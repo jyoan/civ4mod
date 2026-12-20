@@ -18,7 +18,7 @@ Civilization IV: Beyond the Sword 日本語版（CyberFront 版）向けの Mod�
 | `build.bat` | ビルドと Mod フォルダへの配置の入口 |
 | `Trait_Workshop.ini` | Mod 設定（`ModularLoading = 0` など）。配置時に Mod フォルダへコピーされる |
 | `Assets/` | Mod 本体（XML・Python・ビルドした `CvGameCoreDLL.dll`） |
-| `tools/` | `check_refs.ps1`（名前の参照）・`check_hooks.py`（XML の Python の式。check_refs が実行する）・`check_xml.ps1`（XML の形式）・`launch.ps1`（Mod を指定して Civ4 を起動。起動中なら終了コード 2 で何もしない）・`make_plot_lsystem.ps1`（ユニークの施設の地面の飾りと、`plot_lsystem*.xml` の断片。build.bat が実行）・`make_edge_wall_nif.py`（辺の長城のモデル）・`make_wall_test_map.py`・`make_labyrinth_test_map.py`・`make_wrap_test_map.py`（長城・迷宮・地図の端のつながりの検証用シナリオ）・`crashdump.py`（強制終了のダンプを読む。`docs/build-env.md`）・`copy_unit_art.py`（ゲームのユニットの 3D を `Assets/Art/Units/` に複製し、テクスチャの別名化と部品の非表示） |
+| `tools/` | `check_refs.ps1`（名前の参照）・`check_hooks.py`（XML の Python の式と Actions。check_refs が実行する）・`make_actions_schema.py`（`tools\actions_schema.xml` の `Actions` の要素を、各スキーマに書き込む。`--check` で確認）・`check_xml.ps1`（XML の形式）・`launch.ps1`（Mod を指定して Civ4 を起動。起動中なら終了コード 2 で何もしない）・`make_plot_lsystem.ps1`（ユニークの施設の地面の飾りと、`plot_lsystem*.xml` の断片。build.bat が実行）・`make_edge_wall_nif.py`（辺の長城のモデル）・`make_wall_test_map.py`・`make_labyrinth_test_map.py`・`make_wrap_test_map.py`（長城・迷宮・地図の端のつながりの検証用シナリオ）・`crashdump.py`（強制終了のダンプを読む。`docs/build-env.md`）・`copy_unit_art.py`（ゲームのユニットの 3D を `Assets/Art/Units/` に複製し、テクスチャの別名化と部品の非表示） |
 
 ## ビルド
 
@@ -136,7 +136,7 @@ Civ4 本体が MSVC 7.1 ランタイムなので、**新しい MSVC や Windows 
   - DLL のタグにするもの: ゲーム中ずっと効く数値（産出・戦闘力・維持費・移動力など）、タイルごと・戦闘ごと・産出の計算のたびに呼ばれるもの（Python では重い）、計算の途中に入るもの（建物の残存率など）、許可を決めるもの（生産・通行・緊急生産）、状態を保存するもの
   - Python のフックの説明文は自動で出ないので、志向の `Help` に手で書く。フックは式を書いた志向を持つプレイヤーにだけ呼ばれる
   - 動作確認済みの既存のタグ（`bConquestHeal` など）は Python に移さない
-- ユニットと昇進のフックは `CvUnitEvents.h` の `UNIT_EVENT_LIST` に足す（手順は `docs/tags/actions.md`）。そのほかの志向以外の Info に Python のフックを足すときは、式を `evalHook` で評価し、`CvHookErrors.py` の `INFO_HOOKS` に 1 行足す（誤りの表示と検査に使う）
+- ユニットと昇進のフックは `CvUnitEvents.h` の `UNIT_EVENT_LIST` に、建造物・技術・社会制度のフックは `CvInfoEvents.cpp` の `g_asz〜EventTags` に足す（手順は `docs/tags/actions.md`）。そのほかの志向以外の Info に Python のフックを足すときは、式を `evalHook` で評価し、`CvHookErrors.py` の `INFO_HOOKS` に 1 行足す（誤りの表示と検査に使う）
 - **Python のフックの書き方**: XML には共通関数を呼ぶ 1 行だけを書き、処理は `CvHookUtils.py`（仕組みごとのファイルがあればそちら）の関数にする。凝った式（条件の連結・計算式・lambda）を XML に書かない
   - 種類は文字列で渡す（`'RELIGION_CHRISTIANITY'`・`'BUILDINGCLASS_HARBOR'`）。建物などは一覧で渡す（`['BUILDINGCLASS_LIGHTHOUSE']`）
   - 文明ごとに変わりそうな条件・数値・テキストキーはパラメータにして、ほかの文明でも使い回せるようにする（例: `addColonyBuildings` の海沿いだけかの `bCoastalOnly`、`rewardImprovementReplaced` の施設ごとの値とメッセージのキー）

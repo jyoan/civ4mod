@@ -18,6 +18,7 @@
 
 #include "CvActions.h"	// added by Trait Workshop
 #include "CvUnitEvents.h"	// added by Trait Workshop
+#include "CvInfoEvents.h"	// added by Trait Workshop
 
 class CvXMLLoadUtility;
 
@@ -416,8 +417,14 @@ public:
 	int getNumDisableTraits() const;				// Exposed to Python
 	int getDisableTraits(int i) const;				// Exposed to Python
 	const std::vector<int>& getDisableTraitsVector() const;
-	// Python hooks (added by Trait Workshop): Python expressions that EntryPoints/CvHookInterface.py evaluates
-	const TCHAR* getPyOnDiscovered() const;	// Exposed to Python
+	// The Python hooks and the Actions (added by Trait Workshop, CvInfoEvents.h)
+	const CvInfoEvents& getEvents() const;
+	void resolveActions(int iInfo);			// after all the infos are loaded
+	const TCHAR* getPythonHookByTag(const char* szTag) const;	// Exposed to Python: the expression of PyOnDiscovered etc.
+	int getNumActions() const;					// Exposed to Python
+	const TCHAR* getActionWhen(int i) const;			// Exposed to Python
+	const TCHAR* getActionPython(int i) const;		// Exposed to Python
+	const TCHAR* getActionPyCondition(int i) const;	// Exposed to Python
 
 	void read(FDataStreamBase* );
 	void write(FDataStreamBase* );
@@ -495,7 +502,7 @@ protected:
 													// are loaded after techs (also in the cache, written before that)
 	std::vector<int> m_aiDisableTraits;			// added by Trait Workshop
 	std::vector<CvString> m_aszDisableTraitTypes;	// as strings until readPass3(), as the FreeTraits
-	CvString m_szPyOnDiscovered;	// added by Trait Workshop
+	CvInfoEvents m_kEvents;	// added by Trait Workshop
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -1918,9 +1925,14 @@ public:
 	int getNumFreeTraits() const;				// Exposed to Python
 	int getFreeTraits(int i) const;				// Exposed to Python
 	const std::vector<int>& getFreeTraitsVector() const;
-	// Python hooks (added by Trait Workshop): Python expressions that EntryPoints/CvHookInterface.py evaluates
-	const TCHAR* getPyOnAdopt() const;	// Exposed to Python
-	const TCHAR* getPyOnRevoke() const;	// Exposed to Python
+	// The Python hooks and the Actions (added by Trait Workshop, CvInfoEvents.h)
+	const CvInfoEvents& getEvents() const;
+	void resolveActions(int iInfo);			// after all the infos are loaded
+	const TCHAR* getPythonHookByTag(const char* szTag) const;	// Exposed to Python: the expression of PyOnAdopt etc.
+	int getNumActions() const;					// Exposed to Python
+	const TCHAR* getActionWhen(int i) const;			// Exposed to Python
+	const TCHAR* getActionPython(int i) const;		// Exposed to Python
+	const TCHAR* getActionPyCondition(int i) const;	// Exposed to Python
 	bool isNoForcedCivics() const;	// Exposed to Python: bNoForcedCivics (added by Trait Workshop)
 	bool isClosedBorders() const;	// Exposed to Python: bClosedBorders (added by Trait Workshop)
 	bool isHiddenTerritory() const;	// Exposed to Python: bHiddenTerritory (added by Trait Workshop)
@@ -2004,8 +2016,7 @@ protected:
 	int* m_piTradeYieldModifier;
 	int* m_piCommerceModifier;
 	int m_iReplacedCivic;
-	CvString m_szPyOnAdopt;	// added by Trait Workshop
-	CvString m_szPyOnRevoke;	// added by Trait Workshop
+	CvInfoEvents m_kEvents;	// added by Trait Workshop
 	bool m_bNoForcedCivics;	// added by Trait Workshop
 	bool m_bClosedBorders;	// added by Trait Workshop
 	bool m_bHiddenTerritory;	// added by Trait Workshop
@@ -2356,9 +2367,14 @@ public:
 	int getNumFreeTraits() const;				// Exposed to Python
 	int getFreeTraits(int i) const;				// Exposed to Python
 	const std::vector<int>& getFreeTraitsVector() const;
-	// Python hooks (added by Trait Workshop): Python expressions that EntryPoints/CvHookInterface.py evaluates
-	const TCHAR* getPyOnBuilt() const;	// Exposed to Python
-	const TCHAR* getPyOnBeginTurn() const;	// Exposed to Python
+	// The Python hooks and the Actions (added by Trait Workshop, CvInfoEvents.h)
+	const CvInfoEvents& getEvents() const;
+	void resolveActions(int iInfo);			// after all the infos are loaded
+	const TCHAR* getPythonHookByTag(const char* szTag) const;	// Exposed to Python: the expression of PyOnBuilt etc.
+	int getNumActions() const;					// Exposed to Python
+	const TCHAR* getActionWhen(int i) const;			// Exposed to Python
+	const TCHAR* getActionPython(int i) const;		// Exposed to Python
+	const TCHAR* getActionPyCondition(int i) const;	// Exposed to Python
 	// PrereqAndSettledSpecialists (added by Trait Workshop): every entry is needed
 	int getNumPrereqAndSettledSpecialists() const;			// Exposed to Python
 	int getPrereqAndSettledSpecialistType(int i) const;		// Exposed to Python
@@ -2636,8 +2652,7 @@ protected:
 	int* m_piAngryCommerceChange;
 	int* m_piUnhealthyYieldChange;
 	int* m_piUnhealthyCommerceChange;
-	CvString m_szPyOnBuilt;	// added by Trait Workshop
-	CvString m_szPyOnBeginTurn;	// added by Trait Workshop
+	CvInfoEvents m_kEvents;	// added by Trait Workshop
 	int* m_piCommerceChangeDoubleTime;
 	int* m_piCommerceModifier;
 	int* m_piGlobalCommerceModifier;

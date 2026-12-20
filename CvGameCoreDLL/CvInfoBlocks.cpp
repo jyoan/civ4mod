@@ -27,8 +27,8 @@
 
 void CvTechInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 {
-	// Python hooks (added by Trait Workshop)
-	pXML->GetChildXmlValByName(m_szPyOnDiscovered, "PyOnDiscovered");
+	// Python hooks and Actions (added by Trait Workshop)
+	m_kEvents.read(pXML, ACTION_OWNER_TECH);
 
 	// Traits are loaded after techs: readPass3() finds the types
 	readTypeList(pXML, "FreeTraits", m_aszFreeTraitTypes);
@@ -60,11 +60,13 @@ void CvTechInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag)
 		}
 	}
 
-	// uiFlag < 2: cache written before the Python hooks existed (added by Trait Workshop)
-	m_szPyOnDiscovered = "";
-	if (uiFlag > 1)
+	// uiFlag < 2: cache written before the Python hooks existed (added by Trait Workshop). From 4 on they are in CvInfoEvents, at the end
+	if (uiFlag > 1 && uiFlag < 4)
 	{
-		stream->ReadString(m_szPyOnDiscovered);
+		CvString szExpression;
+
+		stream->ReadString(szExpression);
+		m_kEvents.setPython(ACTION_OWNER_TECH, TECH_EVENT_DISCOVERED, szExpression);
 	}
 
 	// uiFlag < 3: cache written before DisableTraits existed (added by Trait Workshop). Strings, as the FreeTraits
@@ -83,13 +85,19 @@ void CvTechInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag)
 			m_aszDisableTraitTypes.push_back(szType);
 		}
 	}
+
+	// uiFlag < 4: cache written before CvInfoEvents existed (added by Trait Workshop)
+	if (uiFlag > 3)
+	{
+		m_kEvents.read(stream, ACTION_OWNER_TECH);
+	}
 }
 
 void CvTechInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
 	int iType;
 
-	uint uiFlag=3;	// 1: FreeTraits, 2: PyOnDiscovered, 3: DisableTraits (added by Trait Workshop)
+	uint uiFlag=4;	// 4: CvInfoEvents (the Python hooks and the Actions), 1: FreeTraits, 2: PyOnDiscovered, 3: DisableTraits (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write((int)m_aszFreeTraitTypes.size());
@@ -97,12 +105,12 @@ void CvTechInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	{
 		stream->WriteString(m_aszFreeTraitTypes[iType]);
 	}
-	stream->WriteString(m_szPyOnDiscovered);
 	stream->Write((int)m_aszDisableTraitTypes.size());
 	for (iType = 0; iType < (int)m_aszDisableTraitTypes.size(); iType++)
 	{
 		stream->WriteString(m_aszDisableTraitTypes[iType]);
 	}
+	m_kEvents.write(stream);
 }
 
 // --- CvSpecialistInfo
@@ -1293,9 +1301,8 @@ void CvCivicInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 {
 	CvString szTextVal;
 
-	// Python hooks (added by Trait Workshop)
-	pXML->GetChildXmlValByName(m_szPyOnAdopt, "PyOnAdopt");
-	pXML->GetChildXmlValByName(m_szPyOnRevoke, "PyOnRevoke");
+	// Python hooks and Actions (added by Trait Workshop)
+	m_kEvents.read(pXML, ACTION_OWNER_CIVIC);
 	pXML->GetChildXmlValByName(&m_bNoForcedCivics, "bNoForcedCivics");
 	pXML->GetChildXmlValByName(&m_bClosedBorders, "bClosedBorders");
 	pXML->GetChildXmlValByName(&m_bHiddenTerritory, "bHiddenTerritory");
@@ -1420,13 +1427,15 @@ void CvCivicInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag)
 		stream->Read(&m_iReplacedCivic);
 	}
 
-	// uiFlag < 8: cache written before the Python hooks existed (added by Trait Workshop)
-	m_szPyOnAdopt = "";
-	m_szPyOnRevoke = "";
-	if (uiFlag > 7)
+	// uiFlag < 8: cache written before the Python hooks existed (added by Trait Workshop). From 12 on they are in CvInfoEvents, at the end
+	if (uiFlag > 7 && uiFlag < 12)
 	{
-		stream->ReadString(m_szPyOnAdopt);
-		stream->ReadString(m_szPyOnRevoke);
+		CvString szExpression;
+
+		stream->ReadString(szExpression);
+		m_kEvents.setPython(ACTION_OWNER_CIVIC, CIVIC_EVENT_ADOPT, szExpression);
+		stream->ReadString(szExpression);
+		m_kEvents.setPython(ACTION_OWNER_CIVIC, CIVIC_EVENT_REVOKE, szExpression);
 	}
 
 	// uiFlag < 9: cache written before bNoForcedCivics existed (added by Trait Workshop)
@@ -1454,11 +1463,17 @@ void CvCivicInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag)
 	{
 		m_aiDisableTraits.clear();
 	}
+
+	// uiFlag < 12: cache written before CvInfoEvents existed (added by Trait Workshop)
+	if (uiFlag > 11)
+	{
+		m_kEvents.read(stream, ACTION_OWNER_CIVIC);
+	}
 }
 
 void CvCivicInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag=11;	// 5: FreeTraits, 6: changes per angry citizen and per unhealthiness, 7: ReplacedCivic, 8: Python hooks, 9: bNoForcedCivics, 10: bClosedBorders and bHiddenTerritory, 11: DisableTraits (added by Trait Workshop)
+	uint uiFlag=12;	// 12: CvInfoEvents (the Python hooks and the Actions), 5: FreeTraits, 6: changes per angry citizen and per unhealthiness, 7: ReplacedCivic, 8: Python hooks, 9: bNoForcedCivics, 10: bClosedBorders and bHiddenTerritory, 11: DisableTraits (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(GC.getNumUnitCombatInfos(), m_piUnitCombatFreeExperience);
@@ -1473,12 +1488,11 @@ void CvCivicInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	stream->Write(NUM_YIELD_TYPES, m_piUnhealthyYieldChange);
 	stream->Write(NUM_COMMERCE_TYPES, m_piUnhealthyCommerceChange);
 	stream->Write(m_iReplacedCivic);
-	stream->WriteString(m_szPyOnAdopt);
-	stream->WriteString(m_szPyOnRevoke);
 	stream->Write(m_bNoForcedCivics);
 	stream->Write(m_bClosedBorders);
 	stream->Write(m_bHiddenTerritory);
 	writePrereqOrTraits(stream, m_aiDisableTraits);
+	m_kEvents.write(stream);
 }
 
 // --- CvBuildingInfo
@@ -1532,9 +1546,8 @@ void CvBuildingInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 {
 	CvString szTextVal;
 
-	// Python hooks (added by Trait Workshop)
-	pXML->GetChildXmlValByName(m_szPyOnBuilt, "PyOnBuilt");
-	pXML->GetChildXmlValByName(m_szPyOnBeginTurn, "PyOnBeginTurn");
+	// Python hooks and Actions (added by Trait Workshop)
+	m_kEvents.read(pXML, ACTION_OWNER_BUILDING);
 
 	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
 	readTypeList(pXML,"FreeTraits", m_aiFreeTraits);
@@ -1891,13 +1904,15 @@ void CvBuildingInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag
 	readOptionalArray(stream, &m_piUnhealthyCommerceChange, NUM_COMMERCE_TYPES, uiFlag > 16);
 
 
-	// uiFlag < 18: cache written before the Python hooks existed (added by Trait Workshop)
-	m_szPyOnBuilt = "";
-	m_szPyOnBeginTurn = "";
-	if (uiFlag > 17)
+	// uiFlag < 18: cache written before the Python hooks existed (added by Trait Workshop). From 20 on they are in CvInfoEvents, at the end
+	if (uiFlag > 17 && uiFlag < 20)
 	{
-		stream->ReadString(m_szPyOnBuilt);
-		stream->ReadString(m_szPyOnBeginTurn);
+		CvString szExpression;
+
+		stream->ReadString(szExpression);
+		m_kEvents.setPython(ACTION_OWNER_BUILDING, BUILDING_EVENT_BUILT, szExpression);
+		stream->ReadString(szExpression);
+		m_kEvents.setPython(ACTION_OWNER_BUILDING, BUILDING_EVENT_BEGIN_TURN, szExpression);
 	}
 
 	// uiFlag < 19: cache written before iBaseFreeUnits existed (added by Trait Workshop)
@@ -1906,11 +1921,17 @@ void CvBuildingInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag
 	{
 		stream->Read(&m_iBaseFreeUnits);
 	}
+
+	// uiFlag < 20: cache written before CvInfoEvents existed (added by Trait Workshop)
+	if (uiFlag > 19)
+	{
+		m_kEvents.read(stream, ACTION_OWNER_BUILDING);
+	}
 }
 
 void CvBuildingInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag=19;	// 9: FreeTraits, 10: world wonder changes, 11: city prerequisites, 12: city radius prerequisites, 13: civic prerequisites, 14: building changes, 15: changes per population, 16: GlobalBuildingExtraCommerces, 17: changes per angry citizen and per unhealthiness, 18: Python hooks, 19: iBaseFreeUnits (added by Trait Workshop)
+	uint uiFlag=20;	// 20: CvInfoEvents (the Python hooks and the Actions), 9: FreeTraits, 10: world wonder changes, 11: city prerequisites, 12: city radius prerequisites, 13: civic prerequisites, 14: building changes, 15: changes per population, 16: GlobalBuildingExtraCommerces, 17: changes per angry citizen and per unhealthiness, 18: Python hooks, 19: iBaseFreeUnits (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(GC.getNumUnitCombatInfos(), m_pabUpgradeAnywhereUnitCombat);
@@ -1958,9 +1979,8 @@ void CvBuildingInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	stream->Write(NUM_COMMERCE_TYPES, m_piAngryCommerceChange);
 	stream->Write(NUM_YIELD_TYPES, m_piUnhealthyYieldChange);
 	stream->Write(NUM_COMMERCE_TYPES, m_piUnhealthyCommerceChange);
-	stream->WriteString(m_szPyOnBuilt);
-	stream->WriteString(m_szPyOnBeginTurn);
 	stream->Write(m_iBaseFreeUnits);
+	m_kEvents.write(stream);
 }
 
 // --- CvCivilizationInfo

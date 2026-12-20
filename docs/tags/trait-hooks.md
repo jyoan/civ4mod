@@ -115,7 +115,7 @@
 - ゲームの開始時とロード時に、`checkHookExpressions`（`CvEventManager.onGameStart`・`onLoadGame`）がすべての式を実行せずに調べる: 文法の誤りと、どこにも無い名前（Python 2.4 のバイトコードから読む名前を集める）。フックが呼ばれるのを待たずに分かる。画面にまだ出せないときは、次のプレイヤーのターンの初めに出す（`showHookErrors`）。
 - `PyCondition` の場所は、条件を持つ志向ではなく、**与える志向**（DLL が渡すのがそれだけのため）。式は `CvTraitInfo.getConditionalFreeTraitPyCondition(i)` で引く。
 - ゲームの前の検査は `tools\check_hooks.py`（`check_refs.ps1` が実行する。`docs/build-env.md`）。
-- 志向以外のフックを足すときは、`CvHookErrors.py` の `INFO_HOOKS` に 1 行足す（モジュール・Info・タグ・引数の名前）。志向のフックは `HOOK_ARGUMENTS` から読むので何も要らない。
+- 志向以外のフックを足すときは、`CvHookErrors.py` の `INFO_HOOKS` に 1 行足す（モジュール・Info・タグ・引数の名前）。志向のフックは `HOOK_ARGUMENTS`、ユニットと昇進は `UNIT_HOOK_ARGUMENTS`、建造物・技術・社会制度は `INFO_HOOK_ARGUMENTS`（`CvHookInterface.py`）から読むので何も要らない。
 - 検証: `TRAIT_TEST_PYTHON_API` の `PyOnLost`（わざと 0 で割る）。
 
 ## `TraitInfo/ConditionalFreeTraits`

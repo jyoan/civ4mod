@@ -71,6 +71,7 @@ LDFLAGS = /nologo /DLL /INCREMENTAL:NO /DEBUG /PDB:"$(INTDIR)\CvGameCoreDLL.pdb"
 OBJS = \
 	$(INTDIR)\CvActions.obj \
 	$(INTDIR)\CvUnitEvents.obj \
+	$(INTDIR)\CvInfoEvents.obj \
 	$(INTDIR)\CvArea.obj \
 	$(INTDIR)\CvArtFileMgr.obj \
 	$(INTDIR)\CvBarbarianAllies.obj \

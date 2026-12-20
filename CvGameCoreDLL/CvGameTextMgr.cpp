@@ -4847,6 +4847,8 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 		szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_MILITARY_SUPPORT_COSTS", (GC.getCivicInfo(eCivic).getGoldPerMilitaryUnit() > 0), GC.getCommerceInfo(COMMERCE_GOLD).getChar()));
 	}
 
+	parseActions(szHelpText, GC.getCivicInfo(eCivic).getEvents().getActions(), NEWLINE);	// Actions (added by Trait Workshop)
+
 	if (!CvWString(GC.getCivicInfo(eCivic).getHelp()).empty())
 	{
 		szHelpText.append(CvWString::format(L"%s%s", NEWLINE, GC.getCivicInfo(eCivic).getHelp()).c_str());
@@ -5249,6 +5251,8 @@ void CvGameTextMgr::setTechHelp(CvWStringBuffer &szBuffer, TechTypes eTech, bool
 	{
 		buildSingleLineTechTreeString(szBuffer, eTech, bPlayerContext);
 	}
+
+	parseActions(szBuffer, GC.getTechInfo(eTech).getEvents().getActions(), NEWLINE);	// Actions (added by Trait Workshop)
 
 	if (!CvWString(GC.getTechInfo(eTech).getHelp()).empty())
 	{
@@ -7603,6 +7607,8 @@ void CvGameTextMgr::setBuildingHelp(CvWStringBuffer &szBuffer, BuildingTypes eBu
 			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_FREE_START_ERA", GC.getEraInfo((EraTypes)kBuilding.getFreeStartEra()).getTextKeyWide()));
 		}
 	}
+
+	parseActions(szBuffer, kBuilding.getEvents().getActions(), NEWLINE);	// Actions (added by Trait Workshop)
 
 	if (!CvWString(kBuilding.getHelp()).empty())
 	{

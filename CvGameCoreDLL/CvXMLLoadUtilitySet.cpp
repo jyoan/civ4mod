@@ -694,6 +694,19 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	{
 		GC.getPromotionInfo((PromotionTypes)iActionPromotion).resolveActions(iActionPromotion);
 	}
+	// Actions of the buildings, techs and civics (added by Trait Workshop)
+	for (int iActionBuilding = 0; iActionBuilding < GC.getNumBuildingInfos(); ++iActionBuilding)
+	{
+		GC.getBuildingInfo((BuildingTypes)iActionBuilding).resolveActions(iActionBuilding);
+	}
+	for (int iActionTech = 0; iActionTech < GC.getNumTechInfos(); ++iActionTech)
+	{
+		GC.getTechInfo((TechTypes)iActionTech).resolveActions(iActionTech);
+	}
+	for (int iActionCivic = 0; iActionCivic < GC.getNumCivicInfos(); ++iActionCivic)
+	{
+		GC.getCivicInfo((CivicTypes)iActionCivic).resolveActions(iActionCivic);
+	}
 	LoadGlobalClassInfo(GC.getHints(), "CIV4Hints", "GameInfo", "Civ4Hints/HintInfos/HintInfo", false);
 	LoadGlobalClassInfo(GC.getMainMenus(), "CIV4MainMenus", "Art", "Civ4MainMenus/MainMenus/MainMenu", false);
 	LoadGlobalClassInfo(GC.getSlideShowInfo(), "CIV4SlideShowInfos", "Interface", "Civ4SlideShowInfos/SlideShowInfos/SlideShowInfo", false);

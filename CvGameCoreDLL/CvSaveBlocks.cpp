@@ -455,6 +455,7 @@ void CvCity::resetTraitWorkshop(bool bConstructorCall)
 	m_eHurriedUnit = NO_UNIT;
 	m_eHurriedUnitHurry = NO_HURRY;
 	m_eRevealedWonderProduction = NO_BUILDING;
+	m_kActionRecords.clear();	// added by Trait Workshop
 
 	for (iI = 0; iI < NUM_YIELD_TYPES; iI++)
 	{
@@ -495,7 +496,7 @@ void CvCity::uninitTraitWorkshop()
 
 void CvCity::writeTraitWorkshop(FDataStreamBase* pStream)
 {
-	uint uiFlag = 1;
+	uint uiFlag = 2;	// 2: the counts of the Actions of the buildings
 	pStream->Write(uiFlag);		// flag of the block
 
 	// City plot radius: the radius and the plots after the 21 of BtS
@@ -524,6 +525,9 @@ void CvCity::writeTraitWorkshop(FDataStreamBase* pStream)
 	pStream->Write(m_iAqueductSourceY);
 	pStream->Write(m_bAqueductFreshWater);
 	pStream->Write(NUM_YIELD_TYPES, m_aiBonusCountYield);
+
+	// The counts of the Actions of the buildings
+	m_kActionRecords.write(pStream);
 }
 
 void CvCity::readTraitWorkshop(FDataStreamBase* pStream)
@@ -557,6 +561,12 @@ void CvCity::readTraitWorkshop(FDataStreamBase* pStream)
 	pStream->Read(&m_iAqueductSourceY);
 	pStream->Read(&m_bAqueductFreshWater);
 	pStream->Read(NUM_YIELD_TYPES, m_aiBonusCountYield);
+
+	// uiFlag < 2: saved before the counts of the Actions of the buildings existed
+	if (uiFlag > 1)
+	{
+		m_kActionRecords.read(pStream);
+	}
 
 	// Not saved: the wonder in production when the game was saved counts as announced
 	m_eRevealedWonderProduction = getProductionBuilding();

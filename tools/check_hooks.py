@@ -13,10 +13,11 @@
 #   - a tag of If or Do that the event does not have, a tag twice, a list with the wrong kind of types, and a Do without an effect or
 #     with a part missing
 #   - Do/Python and If/PyCondition, as the hook of the event
-#   - the tables themselves: the events against the names of the Python hooks, and the elements of Actions in the two Schemas
+#   - the tables themselves: the events against the names of the Python hooks, and the elements of Actions in the Schemas (they are
+#     written by tools\make_actions_schema.py from tools\actions_schema.xml)
 # The names in quotes ('TECH_X') are checked by check_refs.ps1. The game looks for the first two kinds itself when a game starts
-# (CvHookErrors.py). The names an expression can use are read from HOOK_ARGUMENTS of CvTraitInterface.py, UNIT_HOOK_ARGUMENTS of
-# CvHookInterface.py and INFO_HOOKS of CvHookErrors.py, so a new hook needs no change here.
+# (CvHookErrors.py). The names an expression can use are read from HOOK_ARGUMENTS of CvTraitInterface.py, UNIT_HOOK_ARGUMENTS and
+# INFO_HOOK_ARGUMENTS of CvHookInterface.py and INFO_HOOKS of CvHookErrors.py, so a new hook needs no change here.
 # Output: one line for each error as check_refs.ps1 writes them, then a line "check_hooks: ..."
 # Exit code: 0 = no errors, 1 = errors.
 
@@ -30,6 +31,8 @@ import sys
 import xml.etree.ElementTree as ElementTree
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import make_actions_schema
 
 # The infos of the XML: the element of an item, and the file
 INFO_FILES = {
@@ -204,7 +207,7 @@ class Actions:
 		if not os.path.exists(path):
 			return
 		text = read(path)
-		for info, table in (('Trait', 'g_aActionEvents'), ('Unit', 'g_aUnitActionEvents')):
+		for info, table in (('Trait', 'g_aActionEvents'), ('Unit', 'g_aUnitActionEvents'), ('Building', 'g_aBuildingActionEvents'), ('Tech', 'g_aTechActionEvents'), ('Civic', 'g_aCivicActionEvents')):
 			rows = re.search(r'ActionEventInfo %s\[\] =\s*\{(.*?)^\};' % table, text, re.M | re.S).group(1)
 			self.events[info] = dict((m.group(1), m.group(2).split(', '))
 				for m in re.finditer(r'^\t\{ "(On\w+)", "\w+", \w+, "\w*", \{ ([^}]*) \} \},', rows, re.M))
@@ -216,7 +219,7 @@ class Actions:
 		self.speeds = re.findall(r'^\t\{ "(\w+)", &CvGameSpeedInfo', text, re.M)
 
 	def table(self, info):
-		return self.events['Trait' if info == 'Trait' else 'Unit']
+		return self.events['Unit' if info == 'Promotion' else info]
 
 	def event(self, info, when):
 		"""The name of the event; the traits and the units have other names for two, and both work"""
@@ -229,7 +232,7 @@ class Actions:
 		"""An event that does not match its Python hook (a mistake in CvActions.cpp, CvTraitInterface.py or CvHookInterface.py), and
 		different elements of Actions in the two Schemas"""
 		found = []
-		for info, own, file in (('Trait', 2, 'CvTraitInterface.py'), ('Unit', 1, 'CvHookInterface.py')):
+		for info, own, file in (('Trait', 2, 'CvTraitInterface.py'), ('Unit', 1, 'CvHookInterface.py'), ('Building', 2, 'CvHookInterface.py'), ('Tech', 2, 'CvHookInterface.py'), ('Civic', 2, 'CvHookInterface.py')):
 			tags = dict((tag[2:], arguments) for (i, tag), (_, arguments) in hooks.items() if i == info and tag.startswith('PyOn'))
 			for when in sorted(set(tags) | set(self.table(info))):
 				if when not in tags or when not in self.table(info):
@@ -241,11 +244,25 @@ class Actions:
 			tags = set(re.findall(r'^\tX\(\w+, "Py(\w+)"\)', read(path), re.M))
 			for when in sorted(tags ^ set(self.table('Unit'))):
 				found.append('%s is only in one of UNIT_EVENT_LIST and g_aUnitActionEvents' % when)
-		schemas = [read(os.path.join(REPO, 'Assets', 'XML', p)) for p in (r'Civilizations\CIV4CivilizationsSchema.xml', r'Units\CIV4UnitSchema.xml')]
+		path = os.path.join(REPO, 'CvGameCoreDLL', 'CvInfoEvents.cpp')
+		if os.path.exists(path):
+			for info, tags in re.findall(r'g_asz(\w+)EventTags\[\w+\] =\s*\{(.*?)\};', read(path), re.S):
+				tags = set(re.findall(r'"Py(\w+)"', tags))
+				for when in sorted(tags ^ set(self.table(info))):
+					found.append('%s is only in one of g_asz%sEventTags of CvInfoEvents.cpp and the table of CvActions.cpp' % (when, info))
+		# The Schemas have the elements of tools\actions_schema.xml (written by tools\make_actions_schema.py), and the Schema of the traits
+		# has the same elements of Actions
+		fragment = make_actions_schema.read(make_actions_schema.FRAGMENT)
+		civilizations = make_actions_schema.read(os.path.join(REPO, 'Assets', 'XML', r'Civilizations\CIV4CivilizationsSchema.xml'))
 		for name in ('If', 'Do', 'UnitCondition', 'OpponentCondition', 'PlotCondition', 'CityCondition', 'Action'):
-			elements = [re.search(r'<ElementType name="%s".*?</ElementType>' % name, schema, re.S) for schema in schemas]
+			elements = [re.search(r'<ElementType name="%s".*?</ElementType>' % name, schema, re.S) for schema in (civilizations, fragment)]
 			if None in elements or ' '.join(elements[0].group().split()) != ' '.join(elements[1].group().split()):
-				found.append('%s is not the same in CIV4CivilizationsSchema.xml and CIV4UnitSchema.xml' % name)
+				found.append('%s is not the same in CIV4CivilizationsSchema.xml and tools\\actions_schema.xml' % name)
+		for schema in make_actions_schema.ANCHORS:
+			messages = []
+			if make_actions_schema.written(schema, fragment, messages) != make_actions_schema.read(os.path.join(REPO, 'Assets', 'XML', schema[0])):
+				found.append('%s is not up to date: run python -I tools\\make_actions_schema.py' % schema[0])
+			found += messages
 		return found
 
 	def problems(self, info, action):
@@ -279,6 +296,8 @@ class Actions:
 		for e in condition:
 			if e.tag in self.needs and not needed(self.needs[e.tag]):
 				found.append('If/%s does not fit %s' % (e.tag, when))
+			if info == 'Building' and e.tag == 'PrereqBuildingClass':
+				found.append('If/PrereqBuildingClass cannot be used in the Actions of a building: the Schema of the buildings uses the name for the prerequisites of the building')
 		tags = [e.tag for e in condition]
 		units = has(*self.OWN_UNIT) or has(*self.OTHER_UNIT)
 		if 'UnitCondition' in tags and not has(*self.OWN_UNIT):
@@ -328,6 +347,10 @@ def main():
 	for tag, arguments in literal(read(os.path.join(python_folder, 'EntryPoints', 'CvHookInterface.py')), 'UNIT_HOOK_ARGUMENTS').items():
 		hooks['Unit', tag] = ('CvHookInterface', ('pPlayer', 'pUnit') + arguments)
 		hooks['Promotion', tag] = ('CvHookInterface', ('pPlayer', 'pUnit', 'ePromotion') + arguments)
+	own_names = {'Building': 'eBuilding', 'Tech': 'eTech', 'Civic': 'eCivic'}
+	for info, table in literal(read(os.path.join(python_folder, 'EntryPoints', 'CvHookInterface.py')), 'INFO_HOOK_ARGUMENTS').items():
+		for tag, arguments in table.items():
+			hooks[info, tag] = ('CvHookInterface', ('pPlayer', own_names[info]) + arguments)
 	for module, info, tag, arguments in literal(read(os.path.join(python_folder, 'CvHookErrors.py')), 'INFO_HOOKS'):
 		hooks[info, tag] = (module, arguments)
 	names = {}

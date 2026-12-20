@@ -7,6 +7,7 @@
 
 #include "CvDLLEntity.h"
 #include "LinkedList.h"
+#include "CvInfoEvents.h"	// added by Trait Workshop: CvActionRecordList, BuildingEventTypes
 
 class CvPlot;
 class CvPlotGroup;
@@ -348,7 +349,8 @@ public:
 	int getMiseryCommerceByBuilding(CommerceTypes eIndex, BuildingTypes eBuilding) const;	// Exposed to Python
 	void updateMiseryChanges();										// added by Trait Workshop
 	void doRevealedWonderAnnouncement();								// added by Trait Workshop
-	void doBuildingPythonHook(BuildingTypes eBuilding, bool bBuilt);	// added by Trait Workshop: PyOnBuilt / PyOnBeginTurn
+	void doBuildingEvent(BuildingTypes eBuilding, BuildingEventTypes eEvent);	// added by Trait Workshop: OnBuilt / OnBeginTurn (CvInfoEvents.h)
+	CvActionRecordList& getActionRecords();		// added by Trait Workshop: the counts of the Actions of the buildings
 	bool isBuildingChangeActive(int iSourceType, int iSource) const;	// added by Trait Workshop
 	int getBuildingChangeTotal(BuildingTypes eBuilding, int iEffect, int iIndex) const;	// added by Trait Workshop: for one building
 	void updateBuildingChangeSpecialists();							// added by Trait Workshop
@@ -1210,6 +1212,7 @@ protected:
 	bool m_bAqueductFreshWater;	// the plots count the long aqueduct as fresh water (added by Trait Workshop)
 	CultureLevelTypes m_eCultureLevel;
 	int m_iCultureRange;	// the culture level with iCultureRangeChange of the owner, as counted in the plots (added by Trait Workshop)
+	CvActionRecordList m_kActionRecords;	// the counts of the Actions of the buildings in the city (added by Trait Workshop)
 	BuildingTypes m_eRevealedWonderProduction;	// the world wonder of the production at the last check, not saved (bRevealWonderProduction, added by Trait Workshop)
 	UnitTypes m_eHurriedUnit;	// the unit hurried this turn and how, for HurryUnitExperiences of the traits (added by Trait Workshop)
 	HurryTypes m_eHurriedUnitHurry;

@@ -721,4 +721,6 @@
   - `OnGained`: 首都に `UNIT_TEST_EVENTS` を 3 体（1 回だけ）
   - `OnCombatWon`: レベル 2 以上の白兵戦ユニットが勝つと、そのユニットに経験値 +4 と衛生兵Ⅰ（志向からユニットへの効果。`UnitCondition`）
 - `UNIT_TEST_EVENTS` の前提の志向（採用している間だけ生産できる）。ユニットと昇進の側は `docs/test-data-other.md`。
+- 社会制度の `Actions`（段階 C1。2026-12-20）: `OnAdopt` 資金 +41／`OnRevoke` 資金 +42／`OnBeginTurn` 3 ターンごとに資金 +43。Python のフック `PyOnAdopt`・`PyOnRevoke`・`PyOnBeginTurn`（5 ターンごと）は `[検証] …` と出る。
+- `BUILDING_TEST_EVENTS` の前提の志向（採用している間だけ建てられる。`docs/test-data-other.md`）。
 - 説明文は自動（`Help` なし）。

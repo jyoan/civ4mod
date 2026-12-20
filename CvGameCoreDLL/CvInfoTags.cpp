@@ -227,10 +227,40 @@ const std::vector<int>& CvTechInfo::getDisableTraitsVector() const
 	return m_aiDisableTraits;
 }
 
-// PyOnDiscovered: each player of the team, when the team gets the tech (CvTeam::setHasTech) (added by Trait Workshop)
-const TCHAR* CvTechInfo::getPyOnDiscovered() const
+// The Python hooks and the Actions (added by Trait Workshop): CvInfoEvents.h has the events, CvTeam::setHasTech runs them
+const CvInfoEvents& CvTechInfo::getEvents() const
 {
-	return m_szPyOnDiscovered;
+	return m_kEvents;
+}
+
+void CvTechInfo::resolveActions(int iInfo)
+{
+	m_kEvents.resolveTypes(ACTION_OWNER_TECH, iInfo, getType());
+}
+
+const TCHAR* CvTechInfo::getPythonHookByTag(const char* szTag) const
+{
+	return m_kEvents.getPythonByTag(szTag);
+}
+
+int CvTechInfo::getNumActions() const
+{
+	return m_kEvents.getActions().getNumActions();
+}
+
+const TCHAR* CvTechInfo::getActionWhen(int i) const
+{
+	return m_kEvents.getActions().getWhen(i);
+}
+
+const TCHAR* CvTechInfo::getActionPython(int i) const
+{
+	return m_kEvents.getActions().getPython(i);
+}
+
+const TCHAR* CvTechInfo::getActionPyCondition(int i) const
+{
+	return m_kEvents.getActions().getPyCondition(i);
 }
 
 // The traits of a list of the techs (added by Trait Workshop)
@@ -1737,16 +1767,40 @@ const std::vector<int>& CvCivicInfo::getFreeTraitsVector() const
 	return m_aiFreeTraits;
 }
 
-// PyOnAdopt: the player adopts the civic (CvPlayer::setCivics) (added by Trait Workshop)
-const TCHAR* CvCivicInfo::getPyOnAdopt() const
+// The Python hooks and the Actions (added by Trait Workshop): CvInfoEvents.h has the events, CvPlayer::setCivics and CvPlayer::doTurn runs them
+const CvInfoEvents& CvCivicInfo::getEvents() const
 {
-	return m_szPyOnAdopt;
+	return m_kEvents;
 }
 
-// PyOnRevoke: the player stops the civic (added by Trait Workshop)
-const TCHAR* CvCivicInfo::getPyOnRevoke() const
+void CvCivicInfo::resolveActions(int iInfo)
 {
-	return m_szPyOnRevoke;
+	m_kEvents.resolveTypes(ACTION_OWNER_CIVIC, iInfo, getType());
+}
+
+const TCHAR* CvCivicInfo::getPythonHookByTag(const char* szTag) const
+{
+	return m_kEvents.getPythonByTag(szTag);
+}
+
+int CvCivicInfo::getNumActions() const
+{
+	return m_kEvents.getActions().getNumActions();
+}
+
+const TCHAR* CvCivicInfo::getActionWhen(int i) const
+{
+	return m_kEvents.getActions().getWhen(i);
+}
+
+const TCHAR* CvCivicInfo::getActionPython(int i) const
+{
+	return m_kEvents.getActions().getPython(i);
+}
+
+const TCHAR* CvCivicInfo::getActionPyCondition(int i) const
+{
+	return m_kEvents.getActions().getPyCondition(i);
 }
 
 // bNoForcedCivics (added by Trait Workshop): a player running the civic is not forced to change civics, in any civic option, by
@@ -2272,16 +2326,40 @@ int CvBuildingInfo::getNewCityCultureLevel() const
 	return m_iNewCityCultureLevel;
 }
 
-// PyOnBuilt: a city completes the building by production (CvCity::popOrder) (added by Trait Workshop)
-const TCHAR* CvBuildingInfo::getPyOnBuilt() const
+// The Python hooks and the Actions (added by Trait Workshop): CvInfoEvents.h has the events, CvCity and CvPlayer::acquireCity runs them
+const CvInfoEvents& CvBuildingInfo::getEvents() const
 {
-	return m_szPyOnBuilt;
+	return m_kEvents;
 }
 
-// PyOnBeginTurn: each city with the building (not obsolete), at the start of its turn (CvCity::doTurn) (added by Trait Workshop)
-const TCHAR* CvBuildingInfo::getPyOnBeginTurn() const
+void CvBuildingInfo::resolveActions(int iInfo)
 {
-	return m_szPyOnBeginTurn;
+	m_kEvents.resolveTypes(ACTION_OWNER_BUILDING, iInfo, getType());
+}
+
+const TCHAR* CvBuildingInfo::getPythonHookByTag(const char* szTag) const
+{
+	return m_kEvents.getPythonByTag(szTag);
+}
+
+int CvBuildingInfo::getNumActions() const
+{
+	return m_kEvents.getActions().getNumActions();
+}
+
+const TCHAR* CvBuildingInfo::getActionWhen(int i) const
+{
+	return m_kEvents.getActions().getWhen(i);
+}
+
+const TCHAR* CvBuildingInfo::getActionPython(int i) const
+{
+	return m_kEvents.getActions().getPython(i);
+}
+
+const TCHAR* CvBuildingInfo::getActionPyCondition(int i) const
+{
+	return m_kEvents.getActions().getPyCondition(i);
 }
 
 // Turns the civic types of a building list into numbers. A wrong name shows an XML Error message.

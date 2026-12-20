@@ -185,7 +185,9 @@
 - 名前は `pPlayer`・`eTech`・`bFirst`（そのチームが最初に持った: BtS の `bFirst` かつ持つチームが 1 つだけ。交換では 0）。
 - ゲーム開始時の技術では呼ばない。
 - `PyOnAdopt` / `PyOnRevoke`: 社会制度を採用した / やめたとき（`CvPlayer::setCivics`。やめる方が先）。
+- `PyOnBeginTurn`（2026-12-20）: 採用している間、持ち主のターンごと（`CvPlayer::doTurn` の `doCivicBeginTurnEvents`）。
 - 名前は `pPlayer`・`eCivic`。
+- 技術・社会制度・建造物のフックは 2026-12-20 から `Actions` と同じ出来事（`CvInfoEvents.h`）。旧 getter `getPyOnDiscovered`・`getPyOnAdopt`・`getPyOnRevoke` は無い（`getPythonHookByTag`）。
 - ゲーム開始時の社会制度では呼ばない。
 - `PyOnCreated` / `PyOnDeath`（2026-12-20 にユニットのフックは 11 個になり、昇進と共通になった。`docs/tags/actions.md`）: その種類のユニットが生まれた（`CvUnit::init` の最後。生産・Python・偉人など）/ 死んだ（`CvUnit::kill`。倒された・解散など。遅延の死では最初の 1 回だけ、まだタイルにいる）とき。
 - 名前は `pUnit`・`pPlayer`（持ち主）、`PyOnDeath` は `iKiller`（倒したプレイヤー、なければ -1）も。

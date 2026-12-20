@@ -290,7 +290,7 @@ void CvGameTextMgr::parsePromotionStatusEffects(CvWStringBuffer& szBuffer, Promo
 	}
 }
 
-// Actions of a unit or a promotion: "When the unit moves (Forest): +1 moves this turn", one line for each Action. Those of the traits:
+// Actions of a unit, a promotion, a building, a tech or a civic: "When the unit moves (Forest): +1 moves this turn", one line for each Action. Those of the traits:
 // parseTraitActions
 void CvGameTextMgr::parseActions(CvWStringBuffer& szBuffer, const CvActionList& kActions, const wchar* pcNewline)
 {

@@ -2025,6 +2025,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	{
 		GET_PLAYER(eOldOwner).doTraitPythonHook(TRAIT_PYHOOK_CITY_LOST, CvTraitHookArgs().addCity(pNewCity).addInt(getID()).addInt(bConquest).addInt(bTrade).addInt(iPopulation).addInt(eOldCultureLevel));
 	}
+	doBuildingCityEvents(pNewCity, eOldOwner, paiNumRealBuilding, bConquest, bTrade);	// OnCityAcquired and OnCityLost of the buildings (added by Trait Workshop)
 
 	SAFE_DELETE_ARRAY(pabHasReligion);
 	SAFE_DELETE_ARRAY(pabHolyCity);
@@ -2816,6 +2817,7 @@ void CvPlayer::doTurn()
 	doGainTraitsOnFriendly();	// GainTraitsOnFriendly of the traits (added by Trait Workshop)
 	updateAttitudeCombatCounts();	// AttitudeCombatPercents of the promotions (added by Trait Workshop)
 	doTraitPythonHook(TRAIT_PYHOOK_BEGIN_TURN);	// PyOnBeginTurn (added by Trait Workshop)
+	doCivicBeginTurnEvents();	// OnBeginTurn of the civics (added by Trait Workshop)
 	doEnemyAttrition();	// EnemyAttrition/iPercent of the traits (added by Trait Workshop)
 	checkIndependenceWar();	// FoundingOverlord of the traits (added by Trait Workshop): any way out of the vassal state
 	doHiddenTerritory();	// bHiddenTerritory of the civics (added by Trait Workshop)

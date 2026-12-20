@@ -11,11 +11,16 @@
 ##                                   (not a free building, an event or Python)
 ## PyOnBeginTurn (BuildingInfo)      each turn, for each city with the building (not        pCity, pPlayer, eBuilding
 ##                                   obsolete), before its growth and production
+## PyOnCityAcquired (BuildingInfo)   the player gets a city (conquest, trade, culture)       pCity, pPlayer, eBuilding, iOldOwner,
+##                                   that has the building (those that stay)                bConquest, bTrade
+## PyOnCityLost (BuildingInfo)       the player loses a city that had the building          pCity (of the new owner), pPlayer, eBuilding,
+##                                   (also when it is razed)                                iNewOwner, bConquest, bTrade
 ## PyOnDiscovered (TechInfo)         the team gets the tech (research, trade, hut, ...):    pPlayer, eTech, bFirst
 ##                                   once for each player of the team. bFirst: 1 when the
 ##                                   team is the first to have it, else 0 (0 by trade)
 ## PyOnAdopt (CivicInfo)             the player adopts the civic                            pPlayer, eCivic
 ## PyOnRevoke (CivicInfo)            the player stops the civic                             pPlayer, eCivic
+## PyOnBeginTurn (CivicInfo)         each turn, for each player that has the civic          pPlayer, eCivic
 ## Units (UnitInfo: the units of the type; PromotionInfo: the units with the promotion, with the name ePromotion too):
 ## PyOnCreated                       the unit is created (trained, from Python, great       pUnit, pPlayer
 ##                                   people, ...). Promotions: those it has then
@@ -101,37 +106,50 @@ UNIT_HOOK_ARGUMENTS = {
 	'PyOnPromoted': ('ePromotion',),
 }
 
-def evalInfoHook(kInfo, szTag, dNames):
-	"Evaluates the expression of the tag of the info with the names of the function that calls this"
-	evalHook(kInfo.getType(), szTag, getattr(kInfo, 'get' + szTag)(), globals(), dNames)
+# The same for the buildings, techs and civics (the tags of CvInfoEvents.cpp): the names an expression can use after pPlayer and the
+# info itself (eBuilding, eTech or eCivic), in the order the DLL gives them. To add a hook, add its line here
+INFO_HOOK_ARGUMENTS = {
+	'Building': {
+		'PyOnBuilt': ('pCity',),
+		'PyOnBeginTurn': ('pCity',),
+		'PyOnCityAcquired': ('pCity', 'iOldOwner', 'bConquest', 'bTrade'),
+		'PyOnCityLost': ('pCity', 'iNewOwner', 'bConquest', 'bTrade'),
+	},
+	'Tech': {
+		'PyOnDiscovered': ('bFirst',),
+	},
+	'Civic': {
+		'PyOnAdopt': (),
+		'PyOnRevoke': (),
+		'PyOnBeginTurn': (),
+	},
+}
 
-## Buildings
+# The name of the info itself in an expression, for each kind
+INFO_OWN_NAMES = {'Building': 'eBuilding', 'Tech': 'eTech', 'Civic': 'eCivic'}
 
-def onBuildingBuilt(argsList):
-	pCity, eBuilding = argsList
-	pPlayer = gc.getPlayer(pCity.getOwner())
-	evalInfoHook(gc.getBuildingInfo(eBuilding), 'PyOnBuilt', locals())
+## Buildings, techs and civics
 
-def onBuildingBeginTurn(argsList):
-	pCity, eBuilding = argsList
-	pPlayer = gc.getPlayer(pCity.getOwner())
-	evalInfoHook(gc.getBuildingInfo(eBuilding), 'PyOnBeginTurn', locals())
+# Called by the DLL (CvPlayer::evalHookPython) for a hook of a building, a tech or a civic: the kind ('Building'), the tag of the hook,
+# its expression, pPlayer, the number of the info and the arguments of the hook. Also for Do/Python of an Action: the tag is then
+# the event ('OnBuilt')
+def onInfoHook(argsList):
+	evalInfoEvent(argsList, False)
 
-## Techs
+# The same for If/PyCondition of an Action: 1 when it is true, else 0
+def isInfoHookTrue(argsList):
+	if evalInfoEvent(argsList, True):
+		return 1
+	return 0
 
-def onTechDiscovered(argsList):
-	pPlayer, eTech, bFirst = argsList
-	evalInfoHook(gc.getTechInfo(eTech), 'PyOnDiscovered', locals())
-
-## Civics
-
-def onCivicAdopt(argsList):
-	pPlayer, eCivic = argsList
-	evalInfoHook(gc.getCivicInfo(eCivic), 'PyOnAdopt', locals())
-
-def onCivicRevoke(argsList):
-	pPlayer, eCivic = argsList
-	evalInfoHook(gc.getCivicInfo(eCivic), 'PyOnRevoke', locals())
+def evalInfoEvent(argsList, bCondition):
+	szKind, szTag, szExpression, pPlayer, iInfo = argsList[:5]
+	kInfo = getattr(gc, 'get' + szKind + 'Info')(iInfo)
+	dNames = {'pPlayer': pPlayer, INFO_OWN_NAMES[szKind]: iInfo}
+	lszNames = INFO_HOOK_ARGUMENTS[szKind][hookTag(szTag)]
+	for i in range(len(lszNames)):
+		dNames[lszNames[i]] = argsList[5 + i]
+	return evalHook(kInfo.getType(), hookPlace(szTag, bCondition), szExpression, globals(), dNames)
 
 ## Units and promotions
 

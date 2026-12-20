@@ -279,16 +279,16 @@ void CvPlayer::setCivicSlot(CivicOptionTypes eIndex, int iSlot, CivicTypes eNewV
 		// ConditionalFreeTraits (PrereqCivic, bFavoriteCivic, StateReligion; added by Trait Workshop)
 		updateConditionalTraits();
 
-		// PyOnRevoke and PyOnAdopt of the civics (added by Trait Workshop). Not for the civics set at the start of the game
+		// OnRevoke and OnAdopt of the civics (added by Trait Workshop). Not for the civics set at the start of the game
 		if (GC.getGameINLINE().isFinalInitialized())
 		{
-			if (eOldCivic != NO_CIVIC && GC.getCivicInfo(eOldCivic).getPyOnRevoke()[0] != '\0')
+			if (eOldCivic != NO_CIVIC && GC.getCivicInfo(eOldCivic).getEvents().has(CIVIC_EVENT_REVOKE))
 			{
-				doCivicPythonHook(eOldCivic, false);
+				doCivicEvent(eOldCivic, CIVIC_EVENT_REVOKE);
 			}
-			if (getCivicSlot(eIndex, iSlot) != NO_CIVIC && GC.getCivicInfo(getCivicSlot(eIndex, iSlot)).getPyOnAdopt()[0] != '\0')
+			if (getCivicSlot(eIndex, iSlot) != NO_CIVIC && GC.getCivicInfo(getCivicSlot(eIndex, iSlot)).getEvents().has(CIVIC_EVENT_ADOPT))
 			{
-				doCivicPythonHook(getCivicSlot(eIndex, iSlot), true);
+				doCivicEvent(getCivicSlot(eIndex, iSlot), CIVIC_EVENT_ADOPT);
 			}
 
 			// PyOnCivicChanged of the traits (added by Trait Workshop): once per slot that changes

@@ -231,9 +231,10 @@ For a condition that is checked during production: if the city stops meeting it 
 </PrereqOrCivics>
 ```
 
-### BuildingInfo/PyOnBuilt, PyOnBeginTurn
+### BuildingInfo/PyOnBuilt, PyOnBeginTurn, PyOnCityAcquired, PyOnCityLost
 
-- Value: a Python expression (a hook).
+- Value: a Python expression (a hook). The same events can be written without Python as `Actions` ([actions.md](actions.md#the-events-of-buildings-techs-and-civics)).
+- `PyOnCityAcquired` / `PyOnCityLost`: when the player gets / loses a city that has the building (conquest, trade, culture). Names: `pCity` (the city of the new owner), `pPlayer`, `eBuilding`, and `iOldOwner` (`iNewOwner` for the loss), `bConquest`, `bTrade`.
 - `PyOnBuilt`: when a city completes the building by production (not for free buildings, events or buildings that Python placed).
 - `PyOnBeginTurn`: every turn, for each city that has the building (not obsolete), before growth and production. Once for each kind of building in the city.
 - The names you can use: `pCity`, `pPlayer` (the owner) and `eBuilding`. Do not delete the city in a hook. A hook is not called in the World Builder.

@@ -102,6 +102,291 @@
 		<element type="TraitType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="PyOnDiscovered" content="textOnly"/>
+	<!-- Actions: begin (written by tools\make_actions_schema.py from tools\actions_schema.xml: change that file, not this part) -->
+	<ElementType name="When" content="textOnly"/>
+	<ElementType name="BuildingClasses" content="eltOnly">
+		<element type="BuildingClassType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="TechType" content="textOnly"/>
+	<ElementType name="Techs" content="eltOnly">
+		<element type="TechType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="Religions" content="eltOnly">
+		<element type="ReligionType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="Corporations" content="eltOnly">
+		<element type="CorporationType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="ProjectType" content="textOnly"/>
+	<ElementType name="Projects" content="eltOnly">
+		<element type="ProjectType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="CivicType" content="textOnly"/>
+	<ElementType name="Civics" content="eltOnly">
+		<element type="CivicType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="Improvements" content="eltOnly">
+		<element type="ImprovementType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="Routes" content="eltOnly">
+		<element type="RouteType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="Promotions" content="eltOnly">
+		<element type="PromotionType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="bConquest" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bFirst" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bAggressor" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bAttacker" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bCapitulated" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bBarbarian" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bCapital" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bCoastal" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bFreshWater" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bFormerCapital" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bHills" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bOverseas" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bConquered" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iMinPopulation" content="textOnly" dt:type="int"/>
+	<ElementType name="CityCondition" content="eltOnly">
+		<element type="bCapital" minOccurs="0"/>
+		<element type="bCoastal" minOccurs="0"/>
+		<element type="bFreshWater" minOccurs="0"/>
+		<element type="bRiver" minOccurs="0"/>
+		<element type="bFormerCapital" minOccurs="0"/>
+		<element type="bHills" minOccurs="0"/>
+		<element type="bOverseas" minOccurs="0"/>
+		<element type="bConquered" minOccurs="0"/>
+		<element type="bStateReligion" minOccurs="0"/>
+		<element type="iMinPopulation" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="Domains" content="eltOnly">
+		<element type="DomainType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="iMinLevel" content="textOnly" dt:type="int"/>
+	<ElementType name="bWounded" content="textOnly" dt:type="boolean"/>
+	<ElementType name="UnitCondition" content="eltOnly" order="many">
+		<element type="UnitClasses"/>
+		<element type="UnitCombats"/>
+		<element type="Domains"/>
+		<element type="Promotions"/>
+		<element type="iMinLevel"/>
+		<element type="bWounded"/>
+	</ElementType>
+	<ElementType name="OpponentCondition" content="eltOnly" order="many">
+		<element type="UnitClasses"/>
+		<element type="UnitCombats"/>
+		<element type="Domains"/>
+		<element type="Promotions"/>
+		<element type="iMinLevel"/>
+		<element type="bWounded"/>
+	</ElementType>
+	<ElementType name="Terrains" content="eltOnly">
+		<element type="TerrainType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="Features" content="eltOnly">
+		<element type="FeatureType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="bInCity" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bOwnTerritory" content="textOnly" dt:type="boolean"/>
+	<ElementType name="PlotCondition" content="eltOnly" order="many">
+		<element type="Terrains"/>
+		<element type="Features"/>
+		<element type="Improvements"/>
+		<element type="Routes"/>
+		<element type="bHills"/>
+		<element type="bRiver"/>
+		<element type="bCoastal"/>
+		<element type="bInCity"/>
+		<element type="bOwnTerritory"/>
+		<element type="bRivalTerritory"/>
+	</ElementType>
+	<ElementType name="bAtWar" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bAtPeace" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bDefensiveWar" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bNoStateReligion" content="textOnly" dt:type="boolean"/>
+	<ElementType name="EraMin" content="textOnly"/>
+	<ElementType name="EraMax" content="textOnly"/>
+	<ElementType name="PrereqCivic" content="textOnly"/>
+	<ElementType name="bFavoriteCivic" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iMinUnitsKilled" content="textOnly" dt:type="int"/>
+	<ElementType name="iMinCitiesConquered" content="textOnly" dt:type="int"/>
+	<ElementType name="bNoGoldenAge" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bAnarchy" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bNoAnarchy" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iMinCities" content="textOnly" dt:type="int"/>
+	<ElementType name="iMaxCities" content="textOnly" dt:type="int"/>
+	<ElementType name="PrereqBonus" content="textOnly"/>
+	<ElementType name="PrereqBuildingClass" content="textOnly"/>
+	<ElementType name="bVassal" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bHasVassal" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iMinScoreRank" content="textOnly" dt:type="int"/>
+	<ElementType name="PyCondition" content="textOnly"/>
+	<ElementType name="PyConditionText" content="textOnly"/>
+	<ElementType name="iEveryTurns" content="textOnly" dt:type="int"/>
+	<ElementType name="iEveryTimes" content="textOnly" dt:type="int"/>
+	<ElementType name="iMaxTimes" content="textOnly" dt:type="int"/>
+	<ElementType name="bOncePerTurn" content="textOnly" dt:type="boolean"/>
+	<ElementType name="If" content="eltOnly" order="many">
+		<element type="UnitClasses"/>
+		<element type="BuildingClasses"/>
+		<element type="Techs"/>
+		<element type="Religions"/>
+		<element type="Corporations"/>
+		<element type="Projects"/>
+		<element type="Civics"/>
+		<element type="Improvements"/>
+		<element type="Routes"/>
+		<element type="Promotions"/>
+		<element type="bConquest"/>
+		<element type="bTrade"/>
+		<element type="bFirst"/>
+		<element type="bAggressor"/>
+		<element type="bAttacker"/>
+		<element type="bCapitulated"/>
+		<element type="bBarbarian"/>
+		<element type="CityCondition"/>
+		<element type="UnitCondition"/>
+		<element type="OpponentCondition"/>
+		<element type="PlotCondition"/>
+		<element type="bAtWar"/>
+		<element type="bAtPeace"/>
+		<element type="bDefensiveWar"/>
+		<element type="StateReligion"/>
+		<element type="bNoStateReligion"/>
+		<element type="EraMin"/>
+		<element type="EraMax"/>
+		<element type="PrereqCivic"/>
+		<element type="bFavoriteCivic"/>
+		<element type="iMinUnitsKilled"/>
+		<element type="iMinCitiesConquered"/>
+		<element type="PrereqTech"/>
+		<element type="bGoldenAge"/>
+		<element type="bNoGoldenAge"/>
+		<element type="bAnarchy"/>
+		<element type="bNoAnarchy"/>
+		<element type="iMinCities"/>
+		<element type="iMaxCities"/>
+		<element type="PrereqBonus"/>
+		<element type="PrereqBuildingClass"/>
+		<element type="bVassal"/>
+		<element type="bHasVassal"/>
+		<element type="iMinScoreRank"/>
+		<element type="PyCondition"/>
+		<element type="PyConditionText"/>
+		<element type="iChance"/>
+		<element type="iEveryTurns"/>
+		<element type="iEveryTimes"/>
+		<element type="iMaxTimes"/>
+		<element type="bOncePerTurn"/>
+	</ElementType>
+	<ElementType name="Target" content="textOnly"/>
+	<ElementType name="SpeedScale" content="textOnly"/>
+	<ElementType name="iResearch" content="textOnly" dt:type="int"/>
+	<ElementType name="iGoldenAgePercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iGreatGeneralPoints" content="textOnly" dt:type="int"/>
+	<ElementType name="iTraitTurns" content="textOnly" dt:type="int"/>
+	<ElementType name="iGreatPeoplePoints" content="textOnly" dt:type="int"/>
+	<ElementType name="iFood" content="textOnly" dt:type="int"/>
+	<ElementType name="iCulture" content="textOnly" dt:type="int"/>
+	<ElementType name="iHappyTurns" content="textOnly" dt:type="int"/>
+	<ElementType name="iAngerTurns" content="textOnly" dt:type="int"/>
+	<ElementType name="iNumUnits" content="textOnly" dt:type="int"/>
+	<ElementType name="iMissionaries" content="textOnly" dt:type="int"/>
+	<ElementType name="iExecutives" content="textOnly" dt:type="int"/>
+	<ElementType name="iHeal" content="textOnly" dt:type="int"/>
+	<ElementType name="GreatPersonClassType" content="textOnly"/>
+	<ElementType name="GainPromotions" content="eltOnly">
+		<element type="PromotionType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="LosePromotions" content="eltOnly">
+		<element type="PromotionType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="bFinishMoves" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bKillUnit" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bRemoveImprovement" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bRemoveRoute" content="textOnly" dt:type="boolean"/>
+	<ElementType name="Python" content="textOnly"/>
+	<ElementType name="PythonText" content="textOnly"/>
+	<ElementType name="Message" content="textOnly"/>
+	<ElementType name="Do" content="eltOnly" order="many">
+		<element type="Target"/>
+		<element type="CityCondition"/>
+		<element type="SpeedScale"/>
+		<element type="iGold"/>
+		<element type="iResearch"/>
+		<element type="iGoldenAgePercent"/>
+		<element type="iGreatGeneralPoints"/>
+		<element type="iTraitTurns"/>
+		<element type="iGreatPeoplePoints"/>
+		<element type="iPopulation"/>
+		<element type="iProduction"/>
+		<element type="iFood"/>
+		<element type="iCulture"/>
+		<element type="iHappyTurns"/>
+		<element type="iAngerTurns"/>
+		<element type="iNumUnits"/>
+		<element type="iMissionaries"/>
+		<element type="iExecutives"/>
+		<element type="iExperience"/>
+		<element type="iHeal"/>
+		<element type="iMoves"/>
+		<element type="FreeTraits"/>
+		<element type="GreatPersonClassType"/>
+		<element type="BuildingClasses"/>
+		<element type="UnitClasses"/>
+		<element type="GainPromotions"/>
+		<element type="LosePromotions"/>
+		<element type="bFinishMoves"/>
+		<element type="bKillUnit"/>
+		<element type="ImprovementType"/>
+		<element type="RouteType"/>
+		<element type="FeatureType"/>
+		<element type="bRemoveImprovement"/>
+		<element type="bRemoveRoute"/>
+		<element type="bRemoveFeature"/>
+		<element type="Python"/>
+		<element type="PythonText"/>
+		<element type="Message"/>
+	</ElementType>
+	<ElementType name="bHidden" content="textOnly" dt:type="boolean"/>
+	<ElementType name="Action" content="eltOnly">
+		<element type="When"/>
+		<element type="If" minOccurs="0"/>
+		<element type="Do"/>
+		<element type="bHidden" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="Actions" content="eltOnly">
+		<element type="Action" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="BuildingClassType" content="textOnly"/>
+	<ElementType name="CorporationType" content="textOnly"/>
+	<ElementType name="FeatureType" content="textOnly"/>
+	<ElementType name="ImprovementType" content="textOnly"/>
+	<ElementType name="PromotionType" content="textOnly"/>
+	<ElementType name="ReligionType" content="textOnly"/>
+	<ElementType name="RouteType" content="textOnly"/>
+	<ElementType name="StateReligion" content="textOnly"/>
+	<ElementType name="UnitClasses" content="eltOnly">
+		<element type="UnitClassType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="UnitCombats" content="eltOnly">
+		<element type="UnitCombatType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="bGoldenAge" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bRemoveFeature" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bRivalTerritory" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bRiver" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bStateReligion" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iChance" content="textOnly" dt:type="int"/>
+	<ElementType name="iExperience" content="textOnly" dt:type="int"/>
+	<ElementType name="iGold" content="textOnly" dt:type="int"/>
+	<ElementType name="iMoves" content="textOnly" dt:type="int"/>
+	<ElementType name="iPopulation" content="textOnly" dt:type="int"/>
+	<ElementType name="iProduction" content="textOnly" dt:type="int"/>
+	<ElementType name="UnitClassType" content="textOnly"/>
+	<ElementType name="UnitCombatType" content="textOnly"/>
+	<!-- Actions: end -->
 	<ElementType name="TechInfo" content="eltOnly">
 		<element type="Type"/>
 		<element type="Description"/>
@@ -158,6 +443,7 @@
 		<element type="FreeTraits" minOccurs="0"/>
 		<element type="DisableTraits" minOccurs="0"/>
 		<element type="PyOnDiscovered" minOccurs="0"/>
+		<element type="Actions" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="TechInfos" content="eltOnly">
 		<element type="TechInfo" maxOccurs="*"/>

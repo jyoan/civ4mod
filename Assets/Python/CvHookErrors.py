@@ -20,16 +20,12 @@ import sys
 
 gc = CyGlobalContext()
 
-# The hooks outside the traits (those are in HOOK_ARGUMENTS of CvTraitInterface.py) and the units and promotions (UNIT_HOOK_ARGUMENTS
-# of CvHookInterface.py): the module that evaluates the expression, the
-# info (get...Info of CyGlobalContext), the tag, and the names the expression can use. To add a hook, add its line here.
+# The hooks that are not of an info with events: those of the traits are in HOOK_ARGUMENTS of CvTraitInterface.py, those of the units,
+# promotions, buildings, techs and civics in UNIT_HOOK_ARGUMENTS and INFO_HOOK_ARGUMENTS of CvHookInterface.py. The module that
+# evaluates the expression, the info (get...Info of CyGlobalContext), the tag, and the names the expression can use. To add a hook,
+# add its line here.
 # tools\check_hooks.py reads this list too, so keep it a plain list of strings
 INFO_HOOKS = (
-	('CvHookInterface', 'Building', 'PyOnBuilt', ('pPlayer', 'pCity', 'eBuilding')),
-	('CvHookInterface', 'Building', 'PyOnBeginTurn', ('pPlayer', 'pCity', 'eBuilding')),
-	('CvHookInterface', 'Tech', 'PyOnDiscovered', ('pPlayer', 'eTech', 'bFirst')),
-	('CvHookInterface', 'Civic', 'PyOnAdopt', ('pPlayer', 'eCivic')),
-	('CvHookInterface', 'Civic', 'PyOnRevoke', ('pPlayer', 'eCivic')),
 	('CvHookInterface', 'Trait', 'PyCondition', ('pPlayer', 'eTrait')),
 	('CvSpellInterface', 'Spell', 'PyRequirement', ('pCaster', 'eSpell')),
 	('CvSpellInterface', 'Spell', 'PyResult', ('pCaster', 'eSpell')),
@@ -146,7 +142,10 @@ def allHookExpressions():
 	for szInfo, pModule, tAlways, dArguments in (
 		('Trait', CvTraitInterface, ('pPlayer', 'eTrait'), CvTraitInterface.HOOK_ARGUMENTS),
 		('Unit', CvHookInterface, ('pPlayer', 'pUnit'), CvHookInterface.UNIT_HOOK_ARGUMENTS),
-		('Promotion', CvHookInterface, ('pPlayer', 'pUnit', 'ePromotion'), CvHookInterface.UNIT_HOOK_ARGUMENTS)):
+		('Promotion', CvHookInterface, ('pPlayer', 'pUnit', 'ePromotion'), CvHookInterface.UNIT_HOOK_ARGUMENTS),
+		('Building', CvHookInterface, ('pPlayer', 'eBuilding'), CvHookInterface.INFO_HOOK_ARGUMENTS['Building']),
+		('Tech', CvHookInterface, ('pPlayer', 'eTech'), CvHookInterface.INFO_HOOK_ARGUMENTS['Tech']),
+		('Civic', CvHookInterface, ('pPlayer', 'eCivic'), CvHookInterface.INFO_HOOK_ARGUMENTS['Civic'])):
 		for i in range(getattr(gc, 'getNum' + szInfo + 'Infos')()):
 			kInfo = getattr(gc, 'get' + szInfo + 'Info')(i)
 			for szTag, tNames in dArguments.items():

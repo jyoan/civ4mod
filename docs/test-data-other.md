@@ -794,3 +794,25 @@
 
 - 2026-11-24。検証用スパイだけ。
 - 戦争中の文明の都市にいるときに使える（`reqInWarEnemyCity`）。その文明と和平し、術者は消える（`spellForcePeaceWithCityOwner`）
+
+## `BUILDING_TEST_EVENTS` / `BUILDINGCLASS_TEST_EVENTS`（検証用建造物（Actions））
+
+- 2026-12-20。V3 のトリガーの段階 C1 の、`BuildingInfo/Actions` と建造物のフックの確認用（複製元は検証用建造物 `BUILDING_TEST`。費用 10）。`TRAIT_TEST_EVENTS` を持つ（社会制度 `CIVIC_TEST_EVENTS` を採用している）間だけ建てられる。
+- Action は 6 個。数値がすべて違うので、メッセージの数でどれが動いたか分かる:
+  - `OnBuilt`: 資金 +51
+  - `OnBeginTurn`: 3 ターンごとに資金 +52
+  - `OnBeginTurn`: 1 つの都市につき 2 回まで資金 +53（都市ごとの回数。2 つの都市に建てると、それぞれ 2 回ずつ）
+  - `OnCityAcquired`: 占領して手に入れたら資金 +54／占領以外（交換・文化）なら +55
+  - `OnCityLost`: 資金 +56
+- Python のフック（`[検証] …` と出る）: `PyOnBuilt`・`PyOnBeginTurn`（4 ターンごと）・`PyOnCityAcquired`・`PyOnCityLost`。
+- `iConquestProb` は 100（占領されても必ず残る。0 だと占領のたびに壊れ、`OnCityAcquired` を占領では確かめられない）。
+- 説明文は自動。
+- 確かめ方: 建てる（+51 と `PyOnBuilt`）→ ターンを進める（3 ターンごとに +52、最初の 2 回だけ +53）。都市を手に入れる・失う: ワールドビルダーでほかの文明の都市にこの建造物を足し、占領する（+54。占領で建造物が残ったときだけ起こる。この建造物は必ず残る）／自分の都市（この建造物がある）を外交で AI に渡すか、AI に占領される（+56）
+
+## `TECH_TEST_EVENTS`（検証用技術（Actions））
+
+- 2026-12-20。V3 のトリガーの段階 C1 の、`TechInfo/Actions` の確認用（複製元は検証用技術 `TECH_TEST`。技術ツリーの `iGridX` 1・`iGridY` 19。研究できる（`bDisable` 0。ワールドビルダーで与えても `OnDiscovered` は起きないため）が、費用 10・AI 評価 -10000・交換できない・小屋から出ない。`FreeTraits` なし）。
+- Action は 2 個: `OnDiscovered` 資金 +61／最初に得たチームなら資金 +62（`bFirst`）
+- Python のフック: `PyOnDiscovered`（`[検証] …` と `bFirst` が出る）。
+- 説明文は自動。
+- 確かめ方: 技術画面の 1 列目の下の方で研究する（最初に得たチームなら +61 と +62、遅れたら +61 だけ。AI は研究しにくいので、普通は最初になる）。ワールドビルダーで与えても起きない（仕様）。時代を進めて始めると、古代の技術は全文明が持った状態で始まるので研究できない（古代で始める）。
