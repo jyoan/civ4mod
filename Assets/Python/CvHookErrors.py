@@ -1,0 +1,168 @@
+## Sid Meier's Civilization 4
+## CvHookErrors.py (added by Trait Workshop)
+##
+## Evaluates the Python expressions of the XML (the hooks PyOn..., PyCondition, and PyRequirement, PyResult and PyMiscast of the
+## spells) and says where an expression with an error is. An error shows
+##   - on the screen and in the event log, once for each place:
+##       XML error in TRAIT_X, PyOnCityFounded: NameError: name 'gainGolds' is not defined
+##   - in Logs\PythonErr.log (LoggingEnabled = 1 in CivilizationIV.ini), with the whole expression. The place is also the name of
+##     the file in the traceback: File "TRAIT_X, PyOnCityFounded"
+## For PyCondition the place is the trait that the item of ConditionalFreeTraits gives.
+## checkHookExpressions looks for the two most common mistakes in all the expressions when a game starts or is loaded, so they
+## show without waiting for the hook to be called: an expression that is not Python, and a name that does not exist.
+## tools\check_hooks.py (run by tools\check_refs.ps1) finds more before the game is started.
+## The other modules get these functions from CvHookUtils.py, which imports everything here.
+
+from CvPythonExtensions import *
+import __builtin__
+import sys
+
+gc = CyGlobalContext()
+
+# The hooks outside the traits (those are in HOOK_ARGUMENTS of CvTraitInterface.py): the module that evaluates the expression, the
+# info (get...Info of CyGlobalContext), the tag, and the names the expression can use. To add a hook, add its line here.
+# tools\check_hooks.py reads this list too, so keep it a plain list of strings
+INFO_HOOKS = (
+	('CvHookInterface', 'Building', 'PyOnBuilt', ('pPlayer', 'pCity', 'eBuilding')),
+	('CvHookInterface', 'Building', 'PyOnBeginTurn', ('pPlayer', 'pCity', 'eBuilding')),
+	('CvHookInterface', 'Promotion', 'PyOnCombatWin', ('pPlayer', 'pUnit', 'pOpponent', 'ePromotion')),
+	('CvHookInterface', 'Promotion', 'PyOnCombatLoss', ('pPlayer', 'pUnit', 'pOpponent', 'ePromotion')),
+	('CvHookInterface', 'Promotion', 'PyOnBeginTurn', ('pPlayer', 'pUnit', 'ePromotion')),
+	('CvHookInterface', 'Tech', 'PyOnDiscovered', ('pPlayer', 'eTech', 'bFirst')),
+	('CvHookInterface', 'Civic', 'PyOnAdopt', ('pPlayer', 'eCivic')),
+	('CvHookInterface', 'Civic', 'PyOnRevoke', ('pPlayer', 'eCivic')),
+	('CvHookInterface', 'Unit', 'PyOnCreated', ('pPlayer', 'pUnit')),
+	('CvHookInterface', 'Unit', 'PyOnDeath', ('pPlayer', 'pUnit', 'iKiller')),
+	('CvHookInterface', 'Trait', 'PyCondition', ('pPlayer', 'eTrait')),
+	('CvSpellInterface', 'Spell', 'PyRequirement', ('pCaster', 'eSpell')),
+	('CvSpellInterface', 'Spell', 'PyResult', ('pCaster', 'eSpell')),
+	('CvSpellInterface', 'Spell', 'PyMiscast', ('pCaster', 'eSpell')),
+)
+
+# At most this many errors on the screen in a game. PythonErr.log has all of them
+MAX_HOOK_ERRORS_SHOWN = 10
+
+# The code of each expression, compiled the first time it is used. eval of a string compiles it again each time; the hooks
+# and the PyRequirement of the spells (each time the action buttons are drawn) are called very often
+g_dHookCode = {}
+
+# The places whose error was shown in this game, and the errors that wait until the screen can show them
+g_dHookErrorPlaces = {}
+g_lHookErrorsWaiting = []
+
+def compileHookExpression(szExpression, szPlace):
+	"The compiled code of a Python expression of the XML, for eval: the same as eval of the string, which skips the spaces and tabs at the start. A traceback shows szPlace as the name of the file"
+	tKey = (szPlace, szExpression)
+	pCode = g_dHookCode.get(tKey)
+	if pCode is None:
+		pCode = compile(szExpression.lstrip(' \t'), szPlace, 'eval')
+		g_dHookCode[tKey] = pCode
+	return pCode
+
+def evalHook(szInfo, szTag, szExpression, dModule, dNames):
+	"The value of the expression of the tag szTag of the item szInfo (PyOnCityFounded of TRAIT_X). It can use the functions of the module that calls this (dModule: globals()) and the names dNames. An error is reported with its place and raised again, so the game handles it as before"
+	# One dictionary for both, so a function inside the expression (lambda) can use the names too
+	dAll = dModule.copy()
+	dAll.update(dNames)
+	try:
+		return eval(compileHookExpression(szExpression, szInfo + ', ' + szTag), dAll)
+	except:
+		kType, kError = sys.exc_info()[:2]
+		reportHookError(szInfo, szTag, szExpression, hookErrorText(kType, kError))
+		raise
+
+def hookErrorText(kType, kError):
+	"An exception in one line, as at the end of a traceback"
+	szType = getattr(kType, '__name__', str(kType))
+	if isinstance(kError, SyntaxError) and kError.offset:
+		return '%s: %s (character %d)' % (szType, kError.msg, kError.offset)
+	return '%s: %s' % (szType, kError)
+
+def reportHookError(szInfo, szTag, szExpression, szError):
+	"Writes an error of an expression to PythonErr.log and shows it on the screen, once for each place and error in a game"
+	tPlace = (szInfo, szTag, szError)
+	if g_dHookErrorPlaces.has_key(tPlace):
+		return
+	g_dHookErrorPlaces[tPlace] = True
+	sys.stderr.write('XML error in %s, %s: %s\n    %s\n' % (szInfo, szTag, szError, szExpression.strip()))
+	if len(g_dHookErrorPlaces) <= MAX_HOOK_ERRORS_SHOWN:
+		g_lHookErrorsWaiting.append(tPlace)
+	showHookErrors()
+
+def showHookErrors():
+	"Shows the waiting errors to the player of this computer (nothing while the game is not ready). Only the messages of the screen: the game itself does not change"
+	if not g_lHookErrorsWaiting or not CyGame().isFinalInitialized() or CyGame().getActivePlayer() == -1:
+		return
+	for tPlace in g_lHookErrorsWaiting:
+		# < and > are font tags in a message
+		tArgs = tuple([szText.replace('<', '(').replace('>', ')') for szText in tPlace])
+		szText = CyTranslator().getText('TXT_KEY_MISC_XML_HOOK_ERROR', tArgs)
+		CyInterface().addMessage(CyGame().getActivePlayer(), True, gc.getDefineINT('EVENT_MESSAGE_TIME_LONG'), szText, '', InterfaceMessageTypes.MESSAGE_TYPE_INFO, None, gc.getInfoTypeForString('COLOR_RED'), -1, -1, False, False)
+	del g_lHookErrorsWaiting[:]
+
+def unknownHookNames(pCode, dNames):
+	"The names that the code reads and neither dNames nor Python defines. Reads the byte code of Python 2.4"
+	lszRead = []
+	dStored = {}
+	i = 0
+	while i < len(pCode.co_code):
+		iOperation = ord(pCode.co_code[i])
+		i += 1
+		if iOperation >= 90:	# the operations with an argument (2 bytes)
+			iArgument = ord(pCode.co_code[i]) + 256 * ord(pCode.co_code[i + 1])
+			i += 2
+			if iOperation in (101, 116):	# LOAD_NAME, LOAD_GLOBAL
+				lszRead.append(pCode.co_names[iArgument])
+			elif iOperation == 90:	# STORE_NAME: the variable of a list comprehension
+				dStored[pCode.co_names[iArgument]] = True
+	lszUnknown = []
+	for szName in lszRead:
+		if not (dNames.has_key(szName) or dStored.has_key(szName) or hasattr(__builtin__, szName) or szName in lszUnknown):
+			lszUnknown.append(szName)
+	for kConstant in pCode.co_consts:
+		if type(kConstant) is type(pCode):
+			lszUnknown.extend(unknownHookNames(kConstant, dNames))
+	return lszUnknown
+
+def allHookExpressions():
+	"Every expression of the XML, as tuples: the type of the item, the tag, the expression, the module that evaluates it and the names it can use"
+	import CvTraitInterface
+	import CvHookInterface
+	import CvSpellInterface
+	dModules = {'CvHookInterface': CvHookInterface, 'CvSpellInterface': CvSpellInterface}
+	lExpressions = []
+	for i in range(gc.getNumTraitInfos()):
+		kInfo = gc.getTraitInfo(i)
+		for szTag, tNames in CvTraitInterface.HOOK_ARGUMENTS.items():
+			szExpression = kInfo.getPythonHookByTag(szTag)
+			if szExpression:
+				lExpressions.append((kInfo.getType(), szTag, szExpression, CvTraitInterface, ('pPlayer', 'eTrait') + tNames))
+	for szModule, szInfo, szTag, tNames in INFO_HOOKS:
+		for i in range(getattr(gc, 'getNum' + szInfo + 'Infos')()):
+			kInfo = getattr(gc, 'get' + szInfo + 'Info')(i)
+			if szTag == 'PyCondition':
+				# The place is the trait given, as in isConditionTrue of CvHookInterface.py
+				lItems = [(gc.getTraitInfo(kInfo.getConditionalFreeTraitType(j)).getType(), kInfo.getConditionalFreeTraitPyCondition(j)) for j in range(kInfo.getNumConditionalFreeTraits())]
+			else:
+				lItems = [(kInfo.getType(), getattr(kInfo, 'get' + szTag)())]
+			for szType, szExpression in lItems:
+				if szExpression:
+					lExpressions.append((szType, szTag, szExpression, dModules[szModule], tNames))
+	return lExpressions
+
+def checkHookExpressions():
+	"Looks for mistakes in every expression of the XML, without running it. Called when a game starts or is loaded (CvEventManager.py)"
+	g_dHookErrorPlaces.clear()
+	for szInfo, szTag, szExpression, pModule, tNames in allHookExpressions():
+		try:
+			pCode = compileHookExpression(szExpression, szInfo + ', ' + szTag)
+		except SyntaxError:
+			kType, kError = sys.exc_info()[:2]
+			reportHookError(szInfo, szTag, szExpression, hookErrorText(kType, kError))
+			continue
+		dNames = vars(pModule).copy()
+		for szName in tNames:
+			dNames[szName] = None
+		for szName in unknownHookNames(pCode, dNames):
+			reportHookError(szInfo, szTag, szExpression, "NameError: name '%s' is not defined" % szName)
+	showHookErrors()

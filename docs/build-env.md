@@ -51,6 +51,8 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
 - 最初の挨拶のない指導者（警告。2026-12-20）: `bPlayable` の文明の `Leaders`（`bLeaderAvailability` が 1）のうち、`AI_DIPLOCOMMENT_FIRST_CONTACT` の `Response` に `LeaderType`（または文明）がないもの。この型だけは全員に当てはまる `Response` がなく、抜けると AI は初対面で何も言わない。ゲームが読む `CIV4DiplomacyInfos.xml`（Mod になければ本体）を調べ、`TEST` を含む名前の指導者は除く。ほかの指導者別の型（会話拒否・和平拒否など）は共通の文があるので調べない
 - 同じ引数を 2 回使うテキスト
 - Python と XML の `Py...` の式の中の引用符で囲んだ名前（コメント行を除く）
+- XML の Python の式（2026-12-20。`tools\check_hooks.py` を呼ぶ。手で実行するなら `python -I tools\check_hooks.py`）: 文法の誤り、Python 2.4 にない書き方（`a if c else b` など）、無い名前（近い名前の候補を出す）、共通関数の引数の数、`pPlayer`・`pCity`・`pUnit`・`pPlot` の無いメソッド（`Cy*Interface*.cpp` の `.def` と照合）。使える引数は `CvTraitInterface.py` の `HOOK_ARGUMENTS` と `CvHookErrors.py` の `INFO_HOOKS` から読む
+  - Python 3 が要る。`build.bat` は PATH を絞るので、レジストリ（`Software\Python\PythonCore`）で探す。無ければ「not checked」と出して、ほかの検査は続ける
 - ソースの形式（ASCII のみ・CRLF）
 
 本体からコピーしたファイルにある本体と同じ誤りは数えるだけで表示しない。

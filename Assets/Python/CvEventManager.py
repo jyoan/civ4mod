@@ -362,10 +362,12 @@ class CvEventManager:
 
 	def onLoadGame(self, argsList):
 		CvAdvisorUtils.resetNoLiberateCities()
+		CvHookUtils.checkHookExpressions()	# added by Trait Workshop
 		return 0
 
 	def onGameStart(self, argsList):
 		'Called at the start of the game'
+		CvHookUtils.checkHookExpressions()	# added by Trait Workshop
 		if (gc.getGame().getGameTurnYear() == gc.getDefineINT("START_YEAR") and not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_ADVANCED_START)):
 			for iPlayer in range(gc.getMAX_PLAYERS()):
 				player = gc.getPlayer(iPlayer)
@@ -407,6 +409,7 @@ class CvEventManager:
 	def onBeginPlayerTurn(self, argsList):
 		'Called at the beginning of a players turn'
 		iGameTurn, iPlayer = argsList
+		CvHookUtils.showHookErrors()	# those found before the screen could show them (added by Trait Workshop)
 
 	def onEndPlayerTurn(self, argsList):
 		'Called at the end of a players turn'

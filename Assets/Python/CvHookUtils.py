@@ -9,26 +9,13 @@
 ## The functions that change the game are called on every computer of a multiplayer game: use CyGame().getSorenRandNum
 ## for random numbers.
 ## The game options (CvHookGameOptions.py), the calendar great people (CvHookCalendar.py) and the treaty zones (CvHookTreaty.py)
-## are in their own files, imported at the end of this one.
+## are in their own files, imported at the end of this one. evalHook, which evaluates the expressions, is in CvHookErrors.py.
 
 from CvPythonExtensions import *
+from CvHookErrors import *
 import heapq
 
 gc = CyGlobalContext()
-
-## The expressions of the XML
-
-# The code of each expression, compiled the first time it is used. eval of a string compiles it again each time; the hooks
-# and the PyRequirement of the spells (each time the action buttons are drawn) are called very often
-g_dHookCode = {}
-
-def compileHookExpression(szExpression):
-	"The compiled code of a Python expression of the XML, for eval: the same as eval of the string, which skips the spaces and tabs at the start"
-	pCode = g_dHookCode.get(szExpression)
-	if pCode is None:
-		pCode = compile(szExpression.lstrip(' \t'), '<string>', 'eval')
-		g_dHookCode[szExpression] = pCode
-	return pCode
 
 ## Values
 

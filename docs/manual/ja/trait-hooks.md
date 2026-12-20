@@ -111,6 +111,27 @@
 - **`PyOnCircumnavigated`:** 世界一周の判定は**チームごと**にしましたが、ゲームのルールは元のままです。移動力 +`CIRCUMNAVIGATE_FREE_MOVES` と通知は 1 番目のチームだけで、2 番目以降のチームは志向のフックの効果だけを得ます（通知もありません）。`iOrder` は 1 番目なら 1、2 番目なら 2 です。プレイヤーごとに呼ばれるので、この志向を持つ 2 人のチームでは 2 回得ます。ゲーム開始時に達成していた世界一周では呼びません。このタグを足す前のセーブで達成済みのゲームでは、誰が 1 番目か分からないので、2 番目以降は起きません。
 - **`PyOnPlayerEliminated`:** プレイヤーが最後の都市を占領した相手が滅亡したあと、志向のほかの処理（`TraitGain/bOnElimination`）の後に呼びます。占領した相手の最後の都市がほかの理由（文化による寝返り・取引など）で失われたときも、最後に都市を占領したプレイヤーに呼びます。「完全な征服」のオプションでは、ユニットもすべて失って滅亡したときに呼びます。最後の都市の占領では、先に `PyOnCityAcquired` が呼ばれます（両方に書けば両方の効果が起きます）。
 
+## 式を間違えたとき
+
+XML の Python の式（志向・建物・昇進・技術・社会制度・ユニットのフック、`PyCondition`、呪文）に間違いがあると、ゲームが場所と内容を教えます。
+
+- **画面とイベントログ:** 赤い文字で「XML の式の誤り: TRAIT_EXAMPLE の PyOnCityFounded: NameError: name 'gainGolds' is not defined」のように出ます。項目の `Type`、タグ、間違いの内容の順です。同じ間違いは 1 ゲームに 1 回だけ出ます。
+- **`PythonErr.log`:** 式の全文も書きます。場所は `My Games\Beyond the Sword\Logs` です（日本語版のフォルダ名は `Beyond the Sword(J)`。`CivilizationIV.ini` の `LoggingEnabled = 1` が必要）。
+
+ゲームの開始時とロード時に、すべての式を調べます。文法の間違いと、存在しない名前は、フックが呼ばれる前に分かります。それ以外の間違い（`pPlayer` にないメソッドなど）は、その式が初めて実行されたときに出ます。
+
+| 内容 | よくある原因 |
+|---|---|
+| `SyntaxError: invalid syntax (character 19)` | コンマや括弧が足りない。数字は、式の先頭から数えた文字の位置です。`a if 条件 else b` は使えません（`条件 and a` と書く）。 |
+| `NameError: name 'gainGolds' is not defined` | 関数の名前の間違い。 |
+| `NameError: name 'pCity' is not defined` | そのフックでは使えない名前（上の表を見てください）。 |
+| `AttributeError: ... has no attribute 'changGold'` | `pPlayer.` や `pCity.` の後の名前の間違い。 |
+| `TypeError: gainGold() takes exactly 2 arguments (1 given)` | 引数の数の間違い。 |
+
+`PyCondition` では、項目の名前は、条件を満たしたときに**与える**志向です。
+
+ソースを持っているなら、`tools\check_hooks.py` がゲームを起動せずに同じ間違いと、引数の数、メソッドの名前を調べます（Python 3 が必要。`python -I tools\check_hooks.py`）。
+
 ## 期間つきの志向とカウンター
 
 - **期間つきの志向:** `CyPlayer.setTraitTurns(eTrait, iTurns)` で、その志向を `iTurns` ターン持ちます（0 で終わる）。残りターンが 1 以上の間は志向の持ち元の 1 つに数えるので、ほかからも得ている志向は、期間が終わっても残ります。そのプレイヤーのターンの初め（`PyOnBeginTurn` の前）に 1 ずつ減ります。得たとき・終わったときに本人へメッセージが出ます。ゲーム中の指導者の説明では、志向の名前のあとに「（残り N ターン）」と出ます。セーブされます。Python は `getTraitTurns(eTrait)`・`setTraitTurns(eTrait, iTurns)`、共通関数 `gainTraitForTurns(pPlayer, 'TRAIT_X', iTurns)`（すでに期間つきなら長いほう。重ねません。ゲーム速度で変えるなら `scaleBySpeed(iTurns, 'GoldenAge')`）。
@@ -315,3 +336,5 @@
 ## DLL にフックを足すには
 
 DLL を改造して新しいフックを足すときは、次を行います。`CvEnums.h` の `TRAIT_PYHOOK_LIST` の末尾に 1 行。`CvTraitInterface.py` の `HOOK_ARGUMENTS` に 1 行（`pPlayer`・`eTrait` の後の引数の名前）。`CIV4CivilizationsSchema.xml` の `ElementType` と `TraitInfo` の `element`。出来事が起きる場所で `CvPlayer::doTraitPythonHook(eHook)`（引数があるときは `doTraitPythonHook(eHook, CvTraitHookArgs().addCity(pCity).addInt(eX))`。引数は順に足す。都市・ユニット・マップ上の位置・整数）を呼びます。読み込みと名前の表は自動で増えます。
+
+志向以外の Info のフックは、`CvHookErrors.py` の `INFO_HOOKS` に 1 行足し（モジュール・Info・タグ・引数の名前）、式を `evalHook` で評価します。

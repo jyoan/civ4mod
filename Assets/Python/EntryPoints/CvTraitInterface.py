@@ -145,7 +145,7 @@ def onTraitHook(argsList):
 	szTag = argsList[0]
 	szExpression = argsList[1]
 	lszNames = ('pPlayer', 'eTrait') + HOOK_ARGUMENTS[szTag]
-	dNames = globals().copy()
+	dNames = {}
 	for i in range(len(lszNames)):
 		dNames[lszNames[i]] = argsList[2 + i]
-	eval(compileHookExpression(szExpression), dNames)
+	evalHook(gc.getTraitInfo(argsList[3]).getType(), szTag, szExpression, globals(), dNames)

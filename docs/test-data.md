@@ -665,6 +665,7 @@
   - 段階 B（2026-12-17）: 自分を `VOTE_TEST_HOLY_WAR` で破門する（共通関数 `excommunicate`。不満 1・態度 −1、無政府期間なし。メッセージ「〜から破門された」）。
   - 段階 B: 自分の国教で、その AI への十字軍を始める（共通関数 `startCrusade`。自分が宣戦する。`startCrusade: True, turns 10` と、参加国の自分に `TRAIT_TEST_HOLY_WAR_CRUSADER`、その AI に `TRAIT_TEST_HOLY_WAR_TARGET` のログ）。
   - 段階 B: その AI が、首都にある国教以外の宗教で自分への十字軍を始める（`bDeclareWar` なし。すでに戦争中なので参加国になる）。その宗教を国教にすると終わる（`bEndOnConversion`）。首都に国教以外の宗教がなければ、ログだけ。
+- `PyOnLost`（失ったとき）: わざと誤った式 `gainGold(pPlayer, 1 / 0)`（2026-12-20）。社会制度をやめると、赤い文字で「XML の式の誤り: TRAIT_TEST_PYTHON_API の PyOnLost: ZeroDivisionError: …」が 1 回だけ出る。
 - `PyOnBeginTurn`（毎ターン）: `testPythonApiTurn`。
   - 首都のタイルの壁をゲームのターン数で 4 段階に変える: 北と東を置く（`walls 3`）→ タイルの壁を消す（`clearLabyrinthWalls`、0）→ 南と西を置く（12）→ プレイヤーの壁を消す（`clearLabyrinth`、0）。
   - 自分のタイルの変化する施設（検証用施設（焼畑など））をすべて変化させる（`transformImprovement`、施設の前後と True）。

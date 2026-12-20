@@ -2233,6 +2233,8 @@
 			</LendLease>
 			<PyOnBeginTurn>testPythonApiTurn(pPlayer)</PyOnBeginTurn>
 			<PyOnGained>testPythonApiGained(pPlayer)</PyOnGained>
+			<!-- A mistake on purpose: the error message of CvHookErrors.py -->
+			<PyOnLost>gainGold(pPlayer, 1 / 0)</PyOnLost>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_TEST_HOLY_WAR_CRUSADER</Type>

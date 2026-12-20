@@ -8,7 +8,7 @@
 - ファイル: `CIV4TraitInfos.xml`
 - 志向の Python フック。
 - Python の式を書き、`EntryPoints\CvTraitInterface.py` が評価する（呪文の `PyResult` と同じ方式）。
-- 式は初めて使うときに 1 回だけコンパイルし、その結果を使い回す（2026-12-17。`CvHookUtils.compileHookExpression`。志向・建物・昇進・技術・社会制度・ユニットのフック、`PyCondition`、呪文の 3 つの式のすべて）。`eval` に文字列を渡すと毎回コンパイルし直すため。先頭の空白とタブを飛ばすのは `eval` と同じ。
+- 式は初めて使うときに 1 回だけコンパイルし、その結果を使い回す（2026-12-17。今は `CvHookErrors.evalHook`。志向・建物・昇進・技術・社会制度・ユニットのフック、`PyCondition`、呪文の 3 つの式のすべて）。`eval` に文字列を渡すと毎回コンパイルし直すため。先頭の空白とタブを飛ばすのは `eval` と同じ。
 - その志向を持つプレイヤーごとに、志向の番号順に呼ぶ（`CvPlayer::doTraitPythonHook`）。
 - `FreeTraits` で社会制度・建物・技術から与えた志向でも呼ばれる。
 - 式で使える名前: `pPlayer`（CyPlayer）・`eTrait`、`PyOnCityFounded` / `PyOnCityAcquired` は `pCity`（CyCity）、`PyOnCityAcquired` はさらに `iOldOwner`・`bConquest`・`bTrade`（1 か 0）。
@@ -104,6 +104,19 @@
 - 例: `iOrder == 1 and startGoldenAge(pPlayer)`。
 - 共通関数 `isCivicIn(eCivic, ['CIVIC_REPRESENTATION'])` も足した。
 - 共通関数 `showMessage(pPlayer, 'TXT_KEY_X', (引数, ...))`（そのプレイヤーのイベントログにテキストを出す。引数はテキストの %s1, %s2...）・`infoDescription('Tech', eTech)`（Info の名前。-1 なら '-'）・`cityName(pCity)`（都市がなければ '-'）も足した
+
+## XML の Python の式の誤りの表示（`CvHookErrors.py`）
+
+- 2026-12-20（V3。SDK を触らない人が間違いに気づけるようにする）。対象は上のすべての式。
+- 式の評価はすべて `evalHook(項目の Type, タグ, 式, globals(), 引数の名前の辞書)` を通す（`CvTraitInterface.py`・`CvHookInterface.py`（`evalInfoHook`）・`CvSpellInterface.py`）。評価のしかたは志向のフックに合わせた: モジュールの名前と引数を 1 つの辞書に入れるので、どの式の lambda からも引数が見える。
+- 誤りが出ると、場所と内容を出してから、同じ例外をもう一度投げる（ゲームの動きは前と同じ）:
+  - 画面とイベントログ（赤、`TXT_KEY_MISC_XML_HOOK_ERROR`）:「XML の式の誤り: TRAIT_X の PyOnCityFounded: NameError: name 'gainGolds' is not defined」。同じ場所の同じ誤りは 1 ゲームに 1 回、全部で 10 個まで（`MAX_HOOK_ERRORS_SHOWN`）。そのコンピューターのプレイヤーにだけ出し、ゲーム状態は変えない。
+  - `Logs\PythonErr.log`: 式の全文も書く。トレースバックの `File` も、`<string>` ではなく `TRAIT_X, PyOnCityFounded` になる。
+- ゲームの開始時とロード時に、`checkHookExpressions`（`CvEventManager.onGameStart`・`onLoadGame`）がすべての式を実行せずに調べる: 文法の誤りと、どこにも無い名前（Python 2.4 のバイトコードから読む名前を集める）。フックが呼ばれるのを待たずに分かる。画面にまだ出せないときは、次のプレイヤーのターンの初めに出す（`showHookErrors`）。
+- `PyCondition` の場所は、条件を持つ志向ではなく、**与える志向**（DLL が渡すのがそれだけのため）。式は `CvTraitInfo.getConditionalFreeTraitPyCondition(i)` で引く。
+- ゲームの前の検査は `tools\check_hooks.py`（`check_refs.ps1` が実行する。`docs/build-env.md`）。
+- 志向以外のフックを足すときは、`CvHookErrors.py` の `INFO_HOOKS` に 1 行足す（モジュール・Info・タグ・引数の名前）。志向のフックは `HOOK_ARGUMENTS` から読むので何も要らない。
+- 検証: `TRAIT_TEST_PYTHON_API` の `PyOnLost`（わざと 0 で割る）。
 
 ## `TraitInfo/ConditionalFreeTraits`
 

@@ -111,6 +111,27 @@ These are called where the Python events of the base game are called.
 - **`PyOnCircumnavigated`:** the check of the circumnavigation is done for each team, but the rules of the game are the same as before: the extra movement (`CIRCUMNAVIGATE_FREE_MOVES`) and the announcement are for the first team only. The second and later teams get only the effect of the hook (and no announcement). `iOrder` is 1 for the first, 2 for the second and so on. The hook is called for each player, so a team of two players with the trait gets the effect twice. It is not called for a circumnavigation that was achieved when the game started. In a saved game where it was achieved before this was added, nobody knows who was first, so nothing happens for the second and later.
 - **`PyOnPlayerEliminated`:** called after the civilization whose last city the player captured is eliminated, after the other processing of the trait (`TraitGain/bOnElimination`). If the last city of the enemy was lost in another way (culture, trade), it is called for the player who captured a city last. With the game option "Complete Kills" it is called when all the units are lost too. When the last city is captured, `PyOnCityAcquired` is called first (if you write both, both effects happen).
 
+## When an expression has a mistake
+
+When a Python expression of the XML (a hook of a trait, building, promotion, technology, civic or unit, a `PyCondition`, or a spell) has a mistake, the game tells you where it is and what is wrong.
+
+- **On the screen and in the event log:** a red line such as "XML error in TRAIT_EXAMPLE, PyOnCityFounded: NameError: name 'gainGolds' is not defined": the `Type` of the item, the tag, and the mistake. The same mistake is shown once in a game.
+- **In `PythonErr.log`:** the whole expression too. The file is in `My Games\Beyond the Sword\Logs` (`LoggingEnabled = 1` in `CivilizationIV.ini`).
+
+All the expressions are checked when a game starts or is loaded. A mistake in the syntax and a name that does not exist show before the hook is called. Other mistakes (a method that `pPlayer` does not have, for example) show when the expression runs for the first time.
+
+| Text | Usual cause |
+|---|---|
+| `SyntaxError: invalid syntax (character 19)` | A missing comma or bracket. The number is the position in the expression. `a if condition else b` does not work (write `condition and a`). |
+| `NameError: name 'gainGolds' is not defined` | The name of a function is wrong. |
+| `NameError: name 'pCity' is not defined` | A name that this hook does not have (see the tables above). |
+| `AttributeError: ... has no attribute 'changGold'` | The name after `pPlayer.`, `pCity.` and so on is wrong. |
+| `TypeError: gainGold() takes exactly 2 arguments (1 given)` | The number of arguments is wrong. |
+
+For `PyCondition` the item is the trait that is **given** when the condition holds.
+
+If you have the sources, `tools\check_hooks.py` finds the same mistakes, wrong numbers of arguments and wrong names of methods without starting the game (it needs Python 3: `python -I tools\check_hooks.py`).
+
 ## Temporary traits and counters
 
 - **Temporary trait:** `CyPlayer.setTraitTurns(eTrait, iTurns)` gives the trait for `iTurns` turns (0 ends it). While the turns left are 1 or more, it counts as one source of the trait, so a trait that something else also gives stays after the turns end. The turns go down by 1 at the start of the player's turn (before `PyOnBeginTurn`). The player gets a message when it is gained and when it ends. The description of the leader in the game shows "(N turns left)" after the name. It is saved. Python: `getTraitTurns(eTrait)`, `setTraitTurns(eTrait, iTurns)`, and the common function `gainTraitForTurns(pPlayer, 'TRAIT_X', iTurns)` (if the trait is already temporary, the longer one is kept: they do not add up; to change the turns by game speed use `scaleBySpeed(iTurns, 'GoldenAge')`).
@@ -315,3 +336,5 @@ Functions in `CvHookTreaty.py` for a treaty that divides the world into two halv
 ## Adding a hook to the DLL
 
 If you change the DLL and want a new hook: add one line at the end of `TRAIT_PYHOOK_LIST` in `CvEnums.h`; add one line to `HOOK_ARGUMENTS` in `CvTraitInterface.py` (the names of the arguments after `pPlayer` and `eTrait`); add the `ElementType` and the `element` of `TraitInfo` in `CIV4CivilizationsSchema.xml`; and call `CvPlayer::doTraitPythonHook(eHook)` (or `doTraitPythonHook(eHook, CvTraitHookArgs().addCity(pCity).addInt(eX))`, with the arguments in order: a city, a unit, a position on the map or an integer) where the event happens. The loading and the table of names grow by themselves.
+
+For a hook of another info, add one line to `INFO_HOOKS` in `CvHookErrors.py` (the module, the info, the tag and the names) and evaluate the expression with `evalHook`.

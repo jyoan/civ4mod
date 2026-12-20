@@ -3101,6 +3101,12 @@ const ConditionalFreeTrait& CvTraitInfo::getConditionalFreeTrait(int i) const
 	return m_aConditionalFreeTraits[i];
 }
 
+// PyCondition of an item of ConditionalFreeTraits, or an empty string: CvHookErrors.py looks for mistakes in it
+const TCHAR* CvTraitInfo::getConditionalFreeTraitPyCondition(int i) const
+{
+	return getConditionalFreeTrait(i).szPyCondition;
+}
+
 int CvTraitInfo::isFreePromotion(int i) const
 {
 	return m_pabFreePromotion ? m_pabFreePromotion[i] : -1; 

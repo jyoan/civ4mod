@@ -5746,6 +5746,7 @@ public:
 	int getNumConditionalFreeTraits() const;		// Exposed to Python
 	int getConditionalFreeTraitType(int i) const;	// Exposed to Python
 	const ConditionalFreeTrait& getConditionalFreeTrait(int i) const;
+	const TCHAR* getConditionalFreeTraitPyCondition(int i) const;	// Exposed to Python
 	int isFreePromotionUnitCombat(int i) const;			
 
 	// FreePromotionSets: each set gives its promotions to its unit combats

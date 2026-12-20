@@ -35,6 +35,7 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("isCommerceFlexible", &CvTraitInfo::isCommerceFlexible, "bool (int iCommerce) - Abilities/CommerceFlexible (added by Trait Workshop)")
 		.def("getFeatureProductionModifier", &CvTraitInfo::getFeatureProductionModifier, "int () - Abilities/iFeatureProductionModifier (added by Trait Workshop)")
 		.def("getPythonHookByTag", &CvTraitInfo::getPythonHookByTag, "string (string szTag) - the expression of a Python hook of the trait, by its XML tag (added by Trait Workshop)")
+		.def("getConditionalFreeTraitPyCondition", &CvTraitInfo::getConditionalFreeTraitPyCondition, "string (int i) - PyCondition of an item of ConditionalFreeTraits (added by Trait Workshop)")
 		.def("getNumCityPlotBuildingProductionModifiers", &CvTraitInfo::getNumCityPlotBuildingProductionModifiers, "int () - (added by Trait Workshop)")
 		.def("getCityPlotBuildingProductionTerrain", &CvTraitInfo::getCityPlotBuildingProductionTerrain, "int (int i) - (added by Trait Workshop)")
 		.def("getCityPlotBuildingProductionFeature", &CvTraitInfo::getCityPlotBuildingProductionFeature, "int (int i) - (added by Trait Workshop)")
