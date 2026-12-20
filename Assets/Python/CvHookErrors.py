@@ -7,7 +7,8 @@
 ##       XML error in TRAIT_X, PyOnCityFounded: NameError: name 'gainGolds' is not defined
 ##   - in Logs\PythonErr.log (LoggingEnabled = 1 in CivilizationIV.ini), with the whole expression. The place is also the name of
 ##     the file in the traceback: File "TRAIT_X, PyOnCityFounded"
-## For PyCondition the place is the trait that the item of ConditionalFreeTraits gives.
+## For PyCondition the place is the trait that the item of ConditionalFreeTraits gives. The place of Do/Python of an Action is the
+## trait and the event: TRAIT_X, Actions/OnCityFounded.
 ## checkHookExpressions looks for the two most common mistakes in all the expressions when a game starts or is loaded, so they
 ## show without waiting for the hook to be called: an expression that is not Python, and a name that does not exist.
 ## tools\check_hooks.py (run by tools\check_refs.ps1) finds more before the game is started.
@@ -137,6 +138,13 @@ def allHookExpressions():
 			szExpression = kInfo.getPythonHookByTag(szTag)
 			if szExpression:
 				lExpressions.append((kInfo.getType(), szTag, szExpression, CvTraitInterface, ('pPlayer', 'eTrait') + tNames))
+		# Actions: Do/Python and If/PyCondition. An Action with a mistake in the XML has no event and does not run
+		for j in range(kInfo.getNumActions()):
+			szWhen = kInfo.getActionWhen(j)
+			if szWhen and kInfo.getActionPython(j):
+				lExpressions.append((kInfo.getType(), 'Actions/' + szWhen, kInfo.getActionPython(j), CvTraitInterface, ('pPlayer', 'eTrait') + CvTraitInterface.HOOK_ARGUMENTS['Py' + szWhen]))
+			if szWhen and kInfo.getActionPyCondition(j):
+				lExpressions.append((kInfo.getType(), 'PyCondition', kInfo.getActionPyCondition(j), CvHookInterface, ('pPlayer', 'eTrait')))
 	for szModule, szInfo, szTag, tNames in INFO_HOOKS:
 		for i in range(getattr(gc, 'getNum' + szInfo + 'Infos')()):
 			kInfo = getattr(gc, 'get' + szInfo + 'Info')(i)

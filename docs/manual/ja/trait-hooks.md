@@ -2,6 +2,8 @@
 
 志向は、ゲーム中に何かが起きたときに Python の式を実行できます（フック、`PyOn...`）。また、条件が成り立ったときにプレイヤーへ志向を与えることもできます（`ConditionalFreeTraits`）。この章では、フックと、フックの中で呼べる共通関数（`CvHookUtils.py`）、カウンターと期間つきの志向、条件を説明します。タグはすべて省略できます。スキーマは `CIV4CivilizationsSchema.xml`、志向は `CIV4TraitInfos.xml` にあります。
 
+Python が要らない効果も多くあります。まず [actions.md](actions.md) を見てください。`Actions` はフックと同じ出来事を使え、説明文も自動で出ます。
+
 タグとフックの使い分け: 1 つの文明だけが使う、出来事で 1 回起きる効果（都市の建設・獲得、技術、宣戦、ゲーム開始など）は、フックで書くのが簡単です。ゲーム中ずっと効く数値（産出・戦闘力・維持費・移動力など）、タイルごと・戦闘ごと・産出の計算のたびに呼ばれるもの（Python では重い）、許可を決めるもの、状態を保存するものは、ほかの章のタグにします。
 
 ## フックの仕組み
@@ -335,6 +337,6 @@ XML の Python の式（志向・建物・昇進・技術・社会制度・ユ�
 
 ## DLL にフックを足すには
 
-DLL を改造して新しいフックを足すときは、次を行います。`CvEnums.h` の `TRAIT_PYHOOK_LIST` の末尾に 1 行。`CvTraitInterface.py` の `HOOK_ARGUMENTS` に 1 行（`pPlayer`・`eTrait` の後の引数の名前）。`CIV4CivilizationsSchema.xml` の `ElementType` と `TraitInfo` の `element`。出来事が起きる場所で `CvPlayer::doTraitPythonHook(eHook)`（引数があるときは `doTraitPythonHook(eHook, CvTraitHookArgs().addCity(pCity).addInt(eX))`。引数は順に足す。都市・ユニット・マップ上の位置・整数）を呼びます。読み込みと名前の表は自動で増えます。
+DLL を改造して新しいフックを足すときは、次を行います。`CvEnums.h` の `TRAIT_PYHOOK_LIST` の末尾に 1 行。`CvTraitInterface.py` の `HOOK_ARGUMENTS` に 1 行（`pPlayer`・`eTrait` の後の引数の名前）。`CIV4CivilizationsSchema.xml` の `ElementType` と `TraitInfo` の `element`。出来事が起きる場所で `CvPlayer::doTraitPythonHook(eHook)`（引数があるときは `doTraitPythonHook(eHook, CvTraitHookArgs().addCity(pCity).addInt(eX))`。引数は順に足す。都市・ユニット・マップ上の位置・整数）を呼びます。読み込みと名前の表は自動で増えます。`CvActions.cpp` の `g_aActionEvents` にも 1 行（とその文章）を足すと、`Actions` でもその出来事を使えます。
 
 志向以外の Info のフックは、`CvHookErrors.py` の `INFO_HOOKS` に 1 行足し（モジュール・Info・タグ・引数の名前）、式を `evalHook` で評価します。

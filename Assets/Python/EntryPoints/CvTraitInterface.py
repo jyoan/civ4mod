@@ -78,6 +78,8 @@
 ## The hooks change the game and are called on every computer of a multiplayer game: use CyGame().getSorenRandNum for
 ## random numbers. Describe the effects in the Help of the trait (the trait text shows it).
 ## The hooks of buildings, promotions, techs, civics and units are in CvHookInterface.py.
+## Many effects need no Python: write them as Actions in the XML (CvActions.cpp of the DLL). Do/Python of an Action is also
+## evaluated here, with the names of the hook of its event.
 
 from CvPythonExtensions import *
 from CvHookUtils import *
@@ -139,12 +141,17 @@ HOOK_ARGUMENTS = {
 	'PyOnCorporationSpread': ('pCity', 'eCorporation'),
 }
 
-# Called by the DLL (CvPlayer::callTraitPythonHook) for each hook of each trait of the player: the tag of the hook, its
-# expression, pPlayer, eTrait and the arguments of the hook
+# Called by the DLL (CvPlayer::evalTraitPython) for each hook of each trait of the player: the tag of the hook, its
+# expression, pPlayer, eTrait and the arguments of the hook. Also for Do/Python of an Action (CvActions.cpp): the tag is then
+# the event ('OnCityFounded'), and the expression can use the names of the hook of the event
 def onTraitHook(argsList):
 	szTag = argsList[0]
 	szExpression = argsList[1]
-	lszNames = ('pPlayer', 'eTrait') + HOOK_ARGUMENTS[szTag]
+	if HOOK_ARGUMENTS.has_key(szTag):
+		lszNames = ('pPlayer', 'eTrait') + HOOK_ARGUMENTS[szTag]
+	else:
+		lszNames = ('pPlayer', 'eTrait') + HOOK_ARGUMENTS['Py' + szTag]
+		szTag = 'Actions/' + szTag
 	dNames = {}
 	for i in range(len(lszNames)):
 		dNames[lszNames[i]] = argsList[2 + i]

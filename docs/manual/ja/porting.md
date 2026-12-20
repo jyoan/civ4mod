@@ -20,6 +20,7 @@ Mod のコードの大部分は、Mod 自身のファイルにあります。自
 | ファイル | 内容 |
 |---|---|
 | `CvTraitInfo.cpp`、`CvPlayerTraits.cpp`、`CvGameTextMgrTrait.cpp` | 志向: 志向の Info クラス（`CIV4TraitInfos.xml` のタグ）、志向のためのプレイヤーの関数（ゲーム中に得る・失う志向、志向のタグの合計とフラグ、フック）、志向の説明文。 |
+| `CvActions.h`、`CvActions.cpp` | `Actions`: XML に書く出来事・条件・効果と、その検査と説明文。 |
 | `CvSpellInfo.cpp`、`CvSpells.cpp` | 呪文（FFH2 の仕組み）: Info クラスと呪文の働き。`spell.md` を参照。 |
 | `CvAqueduct.cpp`、`CvBarbarianAllies.cpp`、`CvCityRelocate.cpp`、`CvCivicSlots.cpp`、`CvExcommunication.cpp`、`CvFoundingVassal.cpp`、`CvGreatPeople.cpp`、`CvLabyrinth.cpp`、`CvLendLease.cpp`、`CvMapWrap.cpp`、`CvRegions.cpp`、`CvRevealedPlans.cpp`、`CvRivers.cpp`、`CvSeaStart.cpp`、`CvTraitBonuses.cpp`、`CvTunnels.cpp` | 仕組みごとに 1 ファイル（長い水道橋、蛮族との同盟、移動する都市、1 つの制度分野に複数の社会制度、破門と十字軍、最初の都市で生まれる属国と宗主国、偉人、迷宮、ユニットの貸与、つながる地図の端、地域、相手の計画の公開、川を掘る、海からの開始、志向の資源、トンネル）。各ファイルの先頭のコメントに、中身と、それを動かす関数が書いてあります。 |
 | `CvCityTags.cpp`、`CvGameTags.cpp`、`CvGameTextMgrTags.cpp`、`CvInfoTags.cpp`、`CvPlayerTags.cpp`、`CvPlayerAITags.cpp`、`CvPlotTags.cpp`、`CvTeamTags.cpp`、`CvUnitTags.cpp`、`CvUnitAITags.cpp` | Mod が BtS のクラスに足したそのほかの関数。クラスごとに 1 ファイル（タグの getter、効果、説明文、AI の評価値）。 |
@@ -126,7 +127,7 @@ Mod のタグがある Info のクラス（`CvInfos.h` の 14 個: 技術、専�
 - **新しいファイル。** `Units\CIV4SpellInfos.xml`（呪文）。読み込みの順序が少し変わります（`CvXMLLoadUtilitySet.cpp`）: 呪文は昇進・ユニット・技術・文明のあとに読みます。生産の種類（`ProcessInfo`）と諜報任務は、志向の説明文に出すので BtS より早く読みます。いくつかの Info には、あとで読む Info を参照するタグのための `readPass3` があります。
 - **なければならない項目。** `CIV4GameOptionInfos.xml` の新しいゲームオプションと、`CIV4CommandInfos.xml` の新しいコマンド（「列挙型」を参照）。
 - **定数。** DLL は `GlobalDefinesAlt.xml` の次の定数を読みます: `CAMERA_CITY_ZOOM_IN_DISTANCE_RADIUS_3`、`CAMERA_CITY_ZOOM_IN_DISTANCE_RADIUS_4`、`RIVER_CROSSING_MOVE_COST`、`REGION_MIN_LAND_PLOTS`、`REGION_DISTANT_PERCENT`、`NUM_CORPORATION_PREREQ_BONUSES`。`misc.md` を参照。
-- **テキスト。** DLL の説明文は、`Text\CIV4GameText_TraitWorkshop.xml`、`CIV4GameText_TraitWorkshop_Traits.xml`、`CIV4GameText_TraitWorkshop_Promotions.xml`、`CIV4GameText_TraitWorkshop_Spells.xml` のキーを使います。これらのファイルをコピーしてください。
+- **テキスト。** DLL の説明文は、`Text\CIV4GameText_TraitWorkshop.xml`、`CIV4GameText_TraitWorkshop_Traits.xml`、`CIV4GameText_TraitWorkshop_Promotions.xml`、`CIV4GameText_TraitWorkshop_Spells.xml`、`CIV4GameText_TraitWorkshop_Actions.xml` のキーを使います。これらのファイルをコピーしてください。
 - **長い水道橋。** `Misc\CIV4DetailManager.xml` の `AQUEDUCT_PLOT_SEARCH_DIST` は、`CvDefines.h` の `MAX_LONG_AQUEDUCT_RANGE` と同じ数にします。
 - **そのほか**の Mod の XML（志向、文明、指導者、ユニット、建物など）は中身です。使いたいものだけを取ってください。ソースのリポジトリには、タグを確かめるための項目も入っています。配布物には入っておらず、組み込む必要はありません。
 

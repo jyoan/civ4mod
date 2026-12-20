@@ -2,6 +2,8 @@
 
 A trait can run a Python expression when something happens in the game (a hook, `PyOn...`), and it can be given to a player when a condition holds (`ConditionalFreeTraits`). This chapter explains the hooks, the common functions you can call in them (`CvHookUtils.py`), the counters and temporary traits, and the conditions. Every tag is optional. The schema is `CIV4CivilizationsSchema.xml` and the traits are in `CIV4TraitInfos.xml`.
 
+Many effects need no Python: see [actions.md](actions.md) first. `Actions` use the same events as the hooks, and their help text is automatic.
+
 Which to use, a tag or a hook: an effect that one civilization uses and that happens once for an event (founding or getting a city, a technology, a declaration of war, the start of the game and so on) is easy to write as a hook. A number that works all through the game (a yield, a combat strength, an upkeep, a movement), anything that is called for every tile, every combat or every calculation of a yield (Python is slow for these), a permission, or something that must be saved, is better as a tag of the other chapters.
 
 ## How hooks work
@@ -335,6 +337,6 @@ Functions in `CvHookTreaty.py` for a treaty that divides the world into two halv
 
 ## Adding a hook to the DLL
 
-If you change the DLL and want a new hook: add one line at the end of `TRAIT_PYHOOK_LIST` in `CvEnums.h`; add one line to `HOOK_ARGUMENTS` in `CvTraitInterface.py` (the names of the arguments after `pPlayer` and `eTrait`); add the `ElementType` and the `element` of `TraitInfo` in `CIV4CivilizationsSchema.xml`; and call `CvPlayer::doTraitPythonHook(eHook)` (or `doTraitPythonHook(eHook, CvTraitHookArgs().addCity(pCity).addInt(eX))`, with the arguments in order: a city, a unit, a position on the map or an integer) where the event happens. The loading and the table of names grow by themselves.
+If you change the DLL and want a new hook: add one line at the end of `TRAIT_PYHOOK_LIST` in `CvEnums.h`; add one line to `HOOK_ARGUMENTS` in `CvTraitInterface.py` (the names of the arguments after `pPlayer` and `eTrait`); add the `ElementType` and the `element` of `TraitInfo` in `CIV4CivilizationsSchema.xml`; and call `CvPlayer::doTraitPythonHook(eHook)` (or `doTraitPythonHook(eHook, CvTraitHookArgs().addCity(pCity).addInt(eX))`, with the arguments in order: a city, a unit, a position on the map or an integer) where the event happens. The loading and the table of names grow by themselves. Add also one line to `g_aActionEvents` in `CvActions.cpp` (and its text), so that `Actions` can use the event.
 
 For a hook of another info, add one line to `INFO_HOOKS` in `CvHookErrors.py` (the module, the info, the tag and the names) and evaluate the expression with `evalHook`.

@@ -2,6 +2,8 @@
 
 2026-12-20 の設計。同じ日にユーザーが下の「決定」を確認し、段階 A から作る。
 
+段階 A（志向）は同じ日に実装した。できたものの使い方は `docs/manual/ja/actions.md`、作りは `docs/tags/actions.md`。設計から変えた点は末尾の「段階 A で変えた点」。
+
 ## 狙い
 
 「いつ・どんなときに・何が起きるか」を、Python を書かずに XML だけで書けるようにする。説明文も自動で出す。
@@ -39,7 +41,7 @@
 | やりたいこと | 今の Python | 新しい形 |
 |---|---|---|
 | 首都を建てたら斥候 1 体 | `pCity.isCapital() and createUnits(pPlayer, 'UNITCLASS_SCOUT', 1, pCity.plot())` | `OnCityFounded` / `bCapital` / 斥候 1 |
-| 蛮族以外の都市を征服したら黄金時代（半分の長さ） | `bConquest and not gc.getPlayer(iOldOwner).isBarbarian() and startGoldenAge(pPlayer, 50)` | `OnCityAcquired` / `bConquest`・`bNotBarbarian` / `iGoldenAgePercent` 50 |
+| 蛮族以外の都市を征服したら黄金時代（半分の長さ） | `bConquest and not gc.getPlayer(iOldOwner).isBarbarian() and startGoldenAge(pPlayer, 50)` | `OnCityAcquired` / `bConquest`・`bBarbarian` 0 / `iGoldenAgePercent` 50 |
 | 宣戦されたら 5 ターンだけ志向を得る | `gainTraitForTurns(pPlayer, 'TRAIT_GREAT_RETURN', scaleBySpeed(5, 'GoldenAge'))` | `OnWarDeclared` / なし / 期間つきの志向 5 ターン |
 
 自動で出る説明文の例: 「穀物庫・水道橋を建てたとき: 都市の人口 +1」。
@@ -91,8 +93,8 @@
 | 都市 | 首都・海沿い・淡水・川・丘・海外・征服した・国教がある・人口など 10 種 | `CityCondition` をそのまま使う |
 | ユニット | `UnitClasses`・`UnitCombats`・`Promotions`・`Domains`・`iMinLevel`・`bWounded` | 新規 |
 | タイル | `Terrains`・`Features`・`Improvements`・`bHills`・`bOwnTerritory`・`bRivalTerritory`・`bInCity` | 新規。`OnMove` で特に使う |
-| 出来事の中身 | `BuildingClasses`・`Techs`・`Religions`・`Projects`・`Civics`・`bConquest`・`bFirst`・`bAggressor`・`bAttacker`・`bNotBarbarian` | 新規。その出来事が持つものだけ書ける |
-| 回数 | `iChance`（%）・`iEveryTurns`・`iMaxTimes`（1 ゲームに何回まで）・`bOncePerTurn` | 新規。後の 2 つは回数をセーブする |
+| 出来事の中身 | `BuildingClasses`・`Techs`・`Religions`・`Projects`・`Civics`・`bConquest`・`bFirst`・`bAggressor`・`bAttacker`・`bBarbarian` | 新規。その出来事が持つものだけ書ける |
+| 回数 | `iChance`（%）・`iEveryTurns`・`iEveryTimes`（N 回に 1 回）・`iMaxTimes`（1 ゲームに何回まで）・`bOncePerTurn` | 新規。後の 3 つは回数をセーブする |
 
 出来事に合わない条件（`OnTechAcquired` に `BuildingClasses` など）を書くと、`check_refs` と `xml.log` に出す。黙って無視しない。
 
@@ -144,3 +146,11 @@
 3. `OnMove` は 1 歩ごとに呼ぶ。`bOncePerTurn` で 1 ターンに 1 回に絞れるようにする
 4. 今の文明の 12 件は書き換えない。新しい文明から使う
 5. CLAUDE.md の方針に「`Actions` で書けるものは `Actions`、書けないものだけ Python」を足す。ゲーム速度で変わる値も、`SpeedScale` を付ければ `Actions` に書いてよい
+
+## 段階 A で変えた点
+
+- `bNotBarbarian` はやめて、はい・いいえの条件はすべて 3 状態にした（1 = そうである、0 = そうでない、タグなし = どちらでも）。`<bBarbarian>0</bBarbarian>` と書く。`bConquest` などでも「〜以外」を書けるようになった
+- `iEveryTimes`（N 回に 1 回）を足した
+- `Target` が `ALL_CITIES` のとき、`Do` の中の `CityCondition` で都市を選べる
+- 不満は `iAngerTurns`、幸福は `iHappyTurns`（どちらもターン数）
+- 間違いのある Action はメッセージボックスと `xml.log` に出し、その Action だけを止める

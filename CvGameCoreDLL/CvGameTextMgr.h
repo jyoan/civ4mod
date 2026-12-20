@@ -174,6 +174,7 @@ public:
 	void buildGlobalBuildingExtraCommercesString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding);	// added by Trait Workshop
 	void parseTraitCivicEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
 	void parseTraitConditionalFreeTraits(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
+	void parseTraitActions(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
 	void parseTraitCityFoundingEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
 	void parseTraitSpreadAndUnitEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait, CivilizationTypes eCivilization);	// added by Trait Workshop
 	void parseTraitTerritoryEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait, CivilizationTypes eCivilization);	// added by Trait Workshop

@@ -131,8 +131,8 @@ Civ4 本体が MSVC 7.1 ランタイムなので、**新しい MSVC や Windows 
 - 志向の説明文は文明選択の画面（ゲーム開始前）からも呼ばれ、そこでは指導者が `NO_LEADER` なので `hasTrait` などを呼ぶと強制終了する。プレイヤーを見るときは `GC.getGameINLINE().isFinalInitialized()` と指導者を先に確かめる
 - 社会制度・建物がすでに持つ「文明全体に効く数値」は、志向にも同じ名前のタグで持たせ、既存の `CvPlayer::change〜()` で適用する。説明文は社会制度のテキストキーを流用する（キーは `[ICON_BULLET]` 始まりで改行を含まないので、コード側で改行と字下げ 2 文字を付ける）
 - 「首都の産出 +X%」系（`CapitalYieldModifiers` など）は計算のたびに現在の首都を参照するので、遷都しても自動で移る
-- **価値がゲーム速度や開始時代で変わる値（開始時の資金など）は、固定値の XML タグにしない**。志向の Python フック（`PyOnGameStart` など。`EntryPoints\CvTraitInterface.py`）で計算式として書く
-- **DLL のタグか Python のフックか**: 1 つの文明だけが使う、出来事で 1 回起きる効果（都市の建設・獲得、技術、宣戦、ゲーム開始など）は、志向の Python フックと `CvHookUtils.py` の共通関数で書く。複数の文明で使い回す数値や仕組みは DLL のタグにする
+- **価値がゲーム速度や開始時代で変わる値（開始時の資金など）は、固定値の XML タグにしない**。志向の Python フック（`PyOnGameStart` など。`EntryPoints\CvTraitInterface.py`）で計算式として書く。`Actions` に書くなら `SpeedScale` を付ける
+- **DLL のタグか `Actions` か Python のフックか**: 1 つの文明だけが使う、出来事で 1 回起きる効果（都市の建設・獲得、技術、宣戦、ゲーム開始など）は、まず志向の `Actions`（`CvActions.cpp`。使い方は `docs/manual/ja/actions.md`）で書き、`Actions` で書けないものだけを Python フックと `CvHookUtils.py` の共通関数で書く（2026-12-20 から。それより前の文明のフックは書き換えない）。複数の文明で使い回す数値や仕組みは DLL のタグにする
   - DLL のタグにするもの: ゲーム中ずっと効く数値（産出・戦闘力・維持費・移動力など）、タイルごと・戦闘ごと・産出の計算のたびに呼ばれるもの（Python では重い）、計算の途中に入るもの（建物の残存率など）、許可を決めるもの（生産・通行・緊急生産）、状態を保存するもの
   - Python のフックの説明文は自動で出ないので、志向の `Help` に手で書く。フックは式を書いた志向を持つプレイヤーにだけ呼ばれる
   - 動作確認済みの既存のタグ（`bConquestHeal` など）は Python に移さない
@@ -183,6 +183,7 @@ Civ4 本体が MSVC 7.1 ランタイムなので、**新しい MSVC や Windows 
 | `docs/test-data.md`・`test-data-other.md` | 検証用データの中身（文明・指導者・志向／それ以外） |
 | `docs/city-radius.md` | 都市圏の半径（都市圏のタイルを扱うコードを書くとき） |
 | `docs/spells.md` | 呪文 |
+| `docs/trigger-design.md` | `Actions`（出来事・条件・効果）の設計と、残りの段階 |
 | `docs/python-screens.md` | 社会制度の画面、ペディア（画面番号の落とし穴）、Mod に入れている Python の一覧 |
 | `docs/ai-hidden-behavior.md` | AI の隠れた態度補正・宣戦の判定・狙う文明と都市・世界遺産・難易度補正 |
 | `docs/test-log.md` | 動作確認の記録 |

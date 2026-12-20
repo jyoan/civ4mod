@@ -1,4 +1,5 @@
-# Checks the Python expressions of the XML (PyOn..., PyCondition, PyRequirement, PyResult, PyMiscast) without starting the game.
+# Checks the Python expressions of the XML (PyOn..., PyCondition, PyRequirement, PyResult, PyMiscast) and the Actions without
+# starting the game.
 # tools\check_refs.ps1 runs it when Python 3 is installed. By hand:
 #   python -I tools\check_hooks.py [<Assets folder>]
 #
@@ -7,6 +8,10 @@
 #   - a name that does not exist, with the nearest name ("did you mean gainGold?")
 #   - a function of CvHookUtils.py etc. with the wrong number of arguments
 #   - a method that CyPlayer, CyCity, CyUnit or CyPlot does not have (only when the C++ sources are in the repository)
+# Actions (only when the C++ sources are in the repository, as the tables of CvActions.cpp are read):
+#   - a When that is not an event, with the nearest name
+#   - a tag of If that the event does not have, a tag twice in If or Do, and a Do without an effect or with a part missing
+#   - Do/Python, as the hook of the event
 # The names in quotes ('TECH_X') are checked by check_refs.ps1. The game looks for the first two kinds itself when a game starts
 # (CvHookErrors.py). The names an expression can use are read from HOOK_ARGUMENTS of CvTraitInterface.py and INFO_HOOKS of
 # CvHookErrors.py, so a new hook needs no change here.
@@ -20,6 +25,7 @@ import html
 import os
 import re
 import sys
+import xml.etree.ElementTree as ElementTree
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -166,6 +172,88 @@ def problems(expression, arguments, names, methods):
 	return found
 
 
+class Actions:
+	"""The tables of CvActions.cpp: the events and what they have, and the tags of If and Do"""
+
+	# Other ways an event has something: (what a tag needs, what the event has)
+	OTHER_ARGS = {
+		'ACTION_ARG_PLAYER': ('ACTION_ARG_TEAM', 'ACTION_ARG_ENEMY', 'ACTION_ARG_FOREIGN_CITY'),
+		'ACTION_ARG_FIRST': ('ACTION_ARG_ORDER',),
+	}
+
+	def __init__(self):
+		self.events = {}
+		path = os.path.join(REPO, 'CvGameCoreDLL', 'CvActions.cpp')
+		if not os.path.exists(path):
+			return
+		text = read(path)
+		for m in re.finditer(r'^\t\{ "(On\w+)", "\w+", \w+, "\w*", \{ ([^}]*) \} \},', text, re.M):
+			self.events[m.group(1)] = [a for a in m.group(2).split(', ') if a != 'NO_ACTION_ARG']
+		self.needs = dict(re.findall(r'^\t\{ "(\w+)", (ACTION_ARG_\w+), (?:ACTION_INFO_\w+ |"\w+", "\w+" )\},', text, re.M))
+		self.numbers = re.findall(r'^\tX\(\w+, "(\w+)"', text, re.M)
+		self.speeds = re.findall(r'^\t\{ "(\w+)", &CvGameSpeedInfo', text, re.M)
+
+	def event(self, when):
+		"""The name of the event; the hooks of the promotions have other names for two"""
+		return {'OnCombatWin': 'OnCombatWon', 'OnCombatLoss': 'OnCombatLost'}.get(when, when)
+
+	def has(self, event, need):
+		return any(a == need or a in self.OTHER_ARGS.get(need, ()) for a in self.events[event])
+
+	def table_problems(self, hooks):
+		"""An event that does not match its Python hook (a mistake in CvActions.cpp or CvTraitInterface.py)"""
+		found = []
+		for (info, tag), (_, arguments) in sorted(hooks.items()):
+			if info == 'Trait' and tag.startswith('PyOn'):
+				event = self.events.get(tag[2:])
+				if event is None:
+					found.append('%s has no line in g_aActionEvents of CvActions.cpp' % tag[2:])
+				elif len(event) != len(arguments) - 2:
+					found.append('%s has %d arguments in CvActions.cpp and %d in CvTraitInterface.py' % (tag[2:], len(event), len(arguments) - 2))
+		return found
+
+	def problems(self, action):
+		"""The mistakes of one <Action> (an XML element), as texts"""
+		found = []
+		when = self.event((action.findtext('When') or '').strip())
+		if when not in self.events:
+			return ['%s is not an event%s' % (when or 'an empty When', nearest(when, self.events))]
+		condition = action.find('If')
+		condition = condition if condition is not None else []
+		effect = action.find('Do')
+		effect = effect if effect is not None else []
+		for part, name in ((condition, 'If'), (effect, 'Do')):
+			tags = [e.tag for e in part]
+			for tag in sorted(set(t for t in tags if tags.count(t) > 1)):
+				found.append('%s twice in %s: only the first one counts' % (tag, name))
+		for e in condition:
+			if e.tag in self.needs and not self.has(when, self.needs[e.tag]):
+				found.append('If/%s does not fit %s' % (e.tag, when))
+
+		do = dict((e.tag, (e.text or '').strip()) for e in effect)
+		target = do.get('Target', '')
+		if target not in ('', 'CAPITAL', 'ALL_CITIES', 'OPPONENT'):
+			found.append('Target %s is not CAPITAL, ALL_CITIES or OPPONENT' % target)
+		if target == 'OPPONENT' and not self.has(when, 'ACTION_ARG_PLAYER'):
+			found.append('Target OPPONENT: %s has no other player' % when)
+		if 'CityCondition' in do and target != 'ALL_CITIES':
+			found.append('Do/CityCondition is only for Target ALL_CITIES (If/CityCondition is the condition of the Action)')
+		if do.get('SpeedScale', 'NONE') not in self.speeds + ['NONE']:
+			found.append('SpeedScale %s is not one of %s' % (do['SpeedScale'], ', '.join(self.speeds)))
+		if 'iExecutives' in do and not self.has(when, 'ACTION_ARG_CORPORATION'):
+			found.append('iExecutives: %s has no corporation' % when)
+		for tag, need in (('iNumUnits', 'UnitClasses'), ('iTraitTurns', 'FreeTraits'), ('GreatPersonClassType', 'iGreatPeoplePoints')):
+			if tag in do and need not in do:
+				found.append('%s without %s' % (tag, need))
+		if not do.get('GreatPersonClassType', 'UNITCLASS_').startswith('UNITCLASS_'):
+			found.append('GreatPersonClassType takes UNITCLASS_ names')
+		numbers = [t for t in self.numbers if do.get(t, '0') not in ('', '0')]
+		others = [t for t in ('FreeTraits', 'BuildingClasses', 'UnitClasses', 'Python', 'Message') if t in do and do.get(t) != 'NONE']
+		if not numbers and not others:
+			found.append('Do has no effect')
+		return found
+
+
 def main():
 	assets = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(REPO, 'Assets')
 	python_folder = os.path.join(assets, 'Python')
@@ -179,9 +267,15 @@ def main():
 		if module not in names:
 			names[module] = Names(python_folder, module)
 	methods = class_methods()
+	actions = Actions()
 
 	errors = 0
 	count = 0
+	action_count = 0
+	if actions.events:
+		for problem in actions.table_problems(hooks):
+			errors += 1
+			print('check_hooks: error: %s' % problem)
 	for info, file in INFO_FILES.items():
 		path = os.path.join(assets, 'XML', file)
 		if not os.path.exists(path):
@@ -190,17 +284,33 @@ def main():
 		text = re.sub(r'<!--.*?-->', lambda m: re.sub(r'[^\n]', ' ', m.group()), read(path), flags=re.S)
 		for item in re.finditer(r'<%sInfo>(.*?)</%sInfo>' % (info, info), text, re.S):
 			item_type = re.search(r'<Type>\s*(\w+)', item.group(1))
+			for m in re.finditer(r'<Action>.*?</Action>', item.group(1), re.S):
+				if not actions.events:
+					break
+				action_count += 1
+				action = ElementTree.fromstring(m.group())
+				when = (action.findtext('When') or '').strip()
+				found = actions.problems(action)
+				expression = action.findtext('Do/Python')
+				if expression and expression.strip() and (info, 'Py' + actions.event(when)) in hooks:
+					count += 1
+					module, arguments = hooks[info, 'Py' + actions.event(when)]
+					found += problems(expression, arguments, names[module], methods)
+				for problem in found:
+					errors += 1
+					line = text.count('\n', 0, item.start(1) + m.start()) + 1
+					print('Assets\\XML\\%s line %d: error: %s, Actions/%s: %s' % (file, line, item_type.group(1) if item_type else '?', when, problem))
 			for m in re.finditer(r'<(Py\w+)>([^<]*)</\1>', item.group(1)):
 				expression = html.unescape(m.group(2))
 				if (info, m.group(1)) not in hooks or not expression.strip():
-					continue	# PyConditionText is a text key
+					continue	# PyConditionText is a text key; Python of the Actions is checked above
 				count += 1
 				module, arguments = hooks[info, m.group(1)]
 				for problem in problems(expression, arguments, names[module], methods):
 					errors += 1
 					line = text.count('\n', 0, item.start(1) + m.start()) + 1
 					print('Assets\\XML\\%s line %d: error: %s, %s: %s' % (file, line, item_type.group(1) if item_type else '?', m.group(1), problem))
-	print('check_hooks: %d Python expressions of the XML: %d errors' % (count, errors))
+	print('check_hooks: %d Python expressions and %d Actions of the XML: %d errors' % (count, action_count, errors))
 	return 1 if errors else 0
 
 

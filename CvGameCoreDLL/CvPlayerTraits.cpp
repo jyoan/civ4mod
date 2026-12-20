@@ -950,6 +950,26 @@ CvTraitHookArgs& CvTraitHookArgs::addPlot(const CvPlot* pPlot)
 	return *this;
 }
 
+int CvTraitHookArgs::getNumArgs() const
+{
+	return (int)m_aArgs.size();
+}
+
+int CvTraitHookArgs::getInt(int i) const
+{
+	return ((i >= 0 && i < getNumArgs() && m_aArgs[i].eKind == ARG_INT) ? m_aArgs[i].iValue : 0);
+}
+
+CvCity* CvTraitHookArgs::getCity(int i) const
+{
+	return ((i >= 0 && i < getNumArgs() && m_aArgs[i].eKind == ARG_CITY) ? (CvCity*)m_aArgs[i].pValue : NULL);
+}
+
+CvUnit* CvTraitHookArgs::getUnit(int i) const
+{
+	return ((i >= 0 && i < getNumArgs() && m_aArgs[i].eKind == ARG_UNIT) ? (CvUnit*)m_aArgs[i].pValue : NULL);
+}
+
 // Python hooks of the traits (added by Trait Workshop): for each trait of the player with the expression of the hook (PyOnGameStart
 // etc.), calls onTraitHook of CvTraitInterface.py, which evaluates it. Called where CvEventReporter reports the Python
 // events, which happens the same way on every computer
@@ -973,22 +993,29 @@ void CvPlayer::doTraitPythonHook(TraitPythonHookTypes eHook, const CvTraitHookAr
 	}
 }
 
-// One trait of the player, if it has the expression of the hook: calls onTraitHook(szTag, szExpression, pPlayer, eTrait, the
-// arguments of kArgs in order). The python functions must not hold on to the objects made here
+// One trait of the player: its Actions for the event (CvActions.cpp), then the expression of the hook, if it has one
 void CvPlayer::callTraitPythonHook(TraitTypes eTrait, TraitPythonHookTypes eHook, const CvTraitHookArgs& kArgs)
 {
+	const char* szTag = getTraitPythonHookTag(eHook);
+
 	// Not for the player watching in the AI observe mode, who has nothing to act on
 	if (isObserver())
 	{
 		return;
 	}
 
-	const TCHAR* szExpression = GC.getTraitInfo(eTrait).getPythonHook(eHook);
-	if (szExpression[0] == '\0')
-	{
-		return;
-	}
+	GC.getTraitInfo(eTrait).getActions().doActions(*this, ACTION_OWNER_TRAIT, eTrait, szTag + strlen("Py"), kArgs);
 
+	if (GC.getTraitInfo(eTrait).getPythonHook(eHook)[0] != '\0')
+	{
+		evalTraitPython(eTrait, szTag, GC.getTraitInfo(eTrait).getPythonHook(eHook), kArgs);
+	}
+}
+
+// An expression of the trait: calls onTraitHook(szTag, szExpression, pPlayer, eTrait, the arguments of kArgs in order). The python
+// functions must not hold on to the objects made here
+void CvPlayer::evalTraitPython(TraitTypes eTrait, const char* szTag, const char* szExpression, const CvTraitHookArgs& kArgs)
+{
 	CyArgsList argsList;
 	CyPlayer* pyPlayer = new CyPlayer(this);
 	std::vector<CyCity*> apyCities;
@@ -996,7 +1023,7 @@ void CvPlayer::callTraitPythonHook(TraitTypes eTrait, TraitPythonHookTypes eHook
 	std::vector<CyPlot*> apyPlots;
 	int iI;
 
-	argsList.add(getTraitPythonHookTag(eHook));
+	argsList.add(szTag);
 	argsList.add(szExpression);
 	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyPlayer));
 	argsList.add((int)eTrait);

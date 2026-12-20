@@ -69,6 +69,7 @@ LDFLAGS = /nologo /DLL /INCREMENTAL:NO /DEBUG /PDB:"$(INTDIR)\CvGameCoreDLL.pdb"
 # Every .cpp listed in CvGameCoreDLL.vcproj except _precompile.cpp (built separately below).
 # New source files must be added here.
 OBJS = \
+	$(INTDIR)\CvActions.obj \
 	$(INTDIR)\CvArea.obj \
 	$(INTDIR)\CvArtFileMgr.obj \
 	$(INTDIR)\CvBarbarianAllies.obj \

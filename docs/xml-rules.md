@@ -30,6 +30,7 @@ CLAUDE.md の「XML」の補足。Info の読み込み順に関わるタグを�
 - テキスト XML（`XML\Text\`）は `encoding="ISO-8859-1"` 宣言の ASCII ファイル。日本語は `<Japanese>` の中に **10 進の数値文字参照**で書く（例: 「戦士」→ `&#25126;&#22763;`）。他の言語タグ（`<English>` など）も元ファイルに倣って残す
 - 新しいテキストキーの置き場所（`Assets\XML\Text\`。`XML\Text\` の xml はすべて読み込まれる）:
   - 志向（`TXT_KEY_TRAIT_*`・`TXT_KEY_CONDITION_*`・`TXT_KEY_START_BIAS*`）: `CIV4GameText_TraitWorkshop_Traits.xml`
+  - `Actions`（`TXT_KEY_ACTION_*`）: `CIV4GameText_TraitWorkshop_Actions.xml`
   - 昇進: `_Promotions.xml`、呪文: `_Spells.xml`、検証用の項目の名前: `_Test.xml`
   - それ以外（メッセージ、建物、社会制度、ゲームオプションなど）: `CIV4GameText_TraitWorkshop.xml`
   - `civ-design` ブランチ: `CIV4GameText_TraitWorkshop_Civs.xml`
