@@ -108,7 +108,7 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 
 **Hammurabi** (Organized, Aggressive): **Law Code** (`TRAIT_LAW_CODE`)
 - Effect: two civics at the same time in the Legal option.
-- In short: the only leader who can run, for example, Bureaucracy and Caste System together. It changes how the civics are put together.
+- In short: the only leader who can run two civics of the Legal category together, for example Bureaucracy with Vassalage or with Nationhood. It changes how the civics are put together.
 
 ## Byzantium
 
