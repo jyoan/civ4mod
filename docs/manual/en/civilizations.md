@@ -6,6 +6,54 @@ Trait Workshop: Civilizations adds **4 new civilizations** (Vatican, Huns, Hawai
 - The game options No Civilization Traits and No Leader Traits turn off the civilization traits or the unique traits of the leaders (`misc.md`).
 - The tags are described in the trait chapters (`trait-economy.md` and the others). To read a trait as an XML example, look for the trait of the same name in `CIV4TraitInfos.xml`.
 
+<!-- glance:start -->
+## At a glance
+
+Each civilization has one civilization trait; each leader has a unique trait of their own (Hannibal has two). Click a civilization to jump to the details of its traits.
+
+| Civilization | Civilization trait | Leaders: unique trait |
+|---|---|---|
+| [America](#america) | **Declaration of Independence**<br>The only civilization that starts as a colony. Choosing when to break free gives an opening that no other civilization has. | Washington: Minutemen<br>Roosevelt: Arsenal of Democracy<br>Lincoln: Emancipation<br>Kennedy: New Frontier |
+| [Arabia](#arabia) | **Last Prophet**<br>The prophet who comes last. Even if you lose the race for religions, the last one is yours, so you need not rush. | Saladin: Coexistence<br>Harun al-Rashid: One Thousand and One Nights |
+| [Aztec](#aztec) | **Human Sacrifice**<br>Workers used up like small great people. Fast terraforming and an economy that turns people into resources. | Montezuma: Flower War |
+| [Babylon](#babylon) | **Hanging Gardens**<br>A science civilization that turns health into research. Each health building makes a city grow. | Hammurabi: Law Code |
+| [Byzantium](#byzantium) | **Taxis**<br>The buildings of faith are the strength of the army. The more religious buildings, the stronger the troops. | Justinian I: Hagia Sophia |
+| [Carthage](#carthage) | **Mercenaries**<br>A merchant state that buys its army. The treasury turns into ready troops with experience. | Hannibal: Crossing the Alps, Italian Campaign |
+| [Celtia](#celtia) | **Druid Forest**<br>Living with the forest. The more forest you keep, the more happiness and military strength. | Brennus: Vae Victis<br>Boudica: Queen of Revenge |
+| [China](#china) | **Hundred Schools**<br>Which thinker goes to which city shapes the state. Planning the combination is a pleasure no other civilization offers. | Qin Shi Huang: Corvee<br>Mao Zedong: Great Leap Forward |
+| [Egypt](#egypt) | **Gift of the Nile**<br>The only civilization that can make rivers. Dig canals into the desert and spread a new Nile with your own hands. | Hatshepsut: Expedition to Punt<br>Ramesses II: My Name Is Ozymandias |
+| [England](#england) | **The Empire on which the Sun Never Sets**<br>A sea empire at its best beyond the sea. Strong expeditions, carried by a fleet that is fast and cheap. | Elizabeth: Letters of Marque<br>Victoria: Great Exhibition<br>Churchill: Never Surrender |
+| [Ethiopia](#ethiopia) | **Highland Kingdom**<br>Every city on a hill. Cities that are easy to defend, and fast religious buildings in hilly land. | Zara Yaqob: King of Faith |
+| [France](#france) | **Revolution**<br>Changing civics pays. The price of anarchy becomes a golden age, and the defense holds during it. | Louis XIV: Sun King<br>Napoleon: Grande Armee<br>De Gaulle: Resistance |
+| [Germany](#germany) | **Industrialization**<br>Strategic resources become industry. The more resources you hold, the more the whole country produces. | Frederick: Miracle of the House of Brandenburg<br>Bismarck: Blood and Iron |
+| [Greece](#greece) | **Agora**<br>Specialist cities are one step stronger. Settling great people pays off better. | Alexander: Orientalism<br>Pericles: Age of Pericles |
+| [Holy Rome](#holy-rome) | **Imperial Estates**<br>The only civilization that starts with an ally. Play the emperor who holds the princes together. | Charlemagne: Twelve Paladins<br>Frederick II: Stupor Mundi |
+| [Inca](#inca) | **People of the Andes**<br>Peaks, which nobody uses, become tiles to work. The more mountainous the land, the better. | Huayna Capac: Qhapaq Nan<br>Pachacuti: Tawantinsuyu |
+| [India](#india) | **Many Faiths**<br>All religions are welcome. The more religions a city has, the richer it is. | Asoka: Edicts of Dhamma<br>Gandhi: Satyagraha |
+| [Japan](#japan) | **Bushido**<br>Bushido of Civ5. Damaged units fight at full strength, so the army is strong in long campaigns. | Tokugawa: Sakoku<br>Hideyoshi: Tenkabito |
+| [Khmer](#khmer) | **People of the Jungle**<br>The jungle that others avoid becomes the best land. Jungle cities grow without clearing. | Suryavarman II: Great Temple |
+| [Korea](#korea) | **Yangban**<br>Specialists without buildings. An economy of great people and specialists from the start. | Wang Kon: Unification of the Later Three Kingdoms |
+| [Mali](#mali) | **Trans-Saharan Trade**<br>Desert makes wealth. Desert cities that others avoid become rich centers of trade. | Mansa Musa: Golden Pilgrimage |
+| [Maya](#maya) | **Long Count**<br>Great people appear at the turns of the calendar. Reaching Theology before the next turning year is a research goal no other civilization has. | Pacal II: Dense City-States |
+| [Mongolia](#mongolia) | **Horse People**<br>The more horses, the stronger the cavalry. You can also chase famous horses across the steppe. | Genghis Khan: Unity of the Steppe<br>Kublai Khan: Great Yuan Ulus |
+| [Native America](#native-america) | **People of the Forest**<br>Living in the forest without cutting it. Move fast through a forest country without building roads. | Sitting Bull: Keeper of the Forest |
+| [Netherlands](#netherlands) | **East India Company**<br>Trading with the world through corporations. Spread corporations early, across closed borders. | Willem van Oranje: Dutch Water Line |
+| [Ottomans](#ottomans) | **Devshirme**<br>Soldiers gathered from conquered lands. Cities with many religions swell the army. | Mehmed II: Siege of Constantinople<br>Suleiman: Kanuni |
+| [Persia](#persia) | **Golden Empire**<br>Golden ages as a weapon. Every golden age sends in a fast and strong army. | Cyrus: King of the Four Quarters<br>Darius I: Daric |
+| [Portugal](#portugal) | **Age of Discovery**<br>Just finding the lands beyond the sea pays. Exploration itself is income. | Joao II: Explorer King |
+| [Rome](#rome) | **Appian Way**<br>All roads lead to Rome. Founding cities builds the road network, and the army moves fast across the country. | Julius Caesar: Veni, Vidi, Vici<br>Augustus Caesar: The Glory of Rome |
+| [Russia](#russia) | **Vast Land**<br>Cold land becomes strength. Fewer but larger cities with wide areas. | Peter: Grand Embassy<br>Catherine: Enlightened Absolutism<br>Stalin: Cheka |
+| [Spain](#spain) | **New World Exploration**<br>A civilization that grows by colonizing a new continent. Cities beyond the sea start already grown. | Isabella: Reconquista |
+| [Sumeria](#sumeria) | **Between the Rivers**<br>Land between rivers grows rich. Strong in a land of many rivers like Mesopotamia. | Gilgamesh: Walls of Uruk |
+| [Vikings](#vikings) | **Longship**<br>Raiding inland up the rivers. Mobility with no border between sea and land. | Ragnar: Raiding |
+| [Zululand](#zululand) | **Amabutho**<br>People become soldiers fast. Regiments of warriors go out one after another, without waiting for Nationalism. | Shaka: Horns of the Buffalo |
+| [Vatican](#vatican-new-civilization) *(new)* | **Holy See**<br>A country of a single city. With a wide city area and stacked resources, make that one city as great as you can. | Innocent III: Plenitude of Power |
+| [Huns](#huns-new-civilization) *(new)* | **Great Migration**<br>A people who eat the land and move on. Moving and plundering form one cycle, so the game plays nothing like a settled civilization. | Attila: Scourge of God |
+| [Hawaii](#hawaii-new-civilization) *(new)* | **Wayfinding**<br>The only civilization that starts at sea. Choose your first landfall, and exploration itself becomes research and gold. | Kamehameha I: Law of the Splintered Paddle |
+| [Vandals](#vandals-new-civilization) *(new)* | **Lord of the Barbarians**<br>A kingdom that commands the barbarians. What threatens others is here reinforcement and income. | Gaiseric: Sack of Rome |
+
+<!-- glance:end -->
+
 ## America
 
 **Civilization trait: Declaration of Independence** (`TRAIT_DECLARATION_OF_INDEPENDENCE`)
