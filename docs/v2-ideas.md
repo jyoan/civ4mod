@@ -1230,7 +1230,12 @@ Claude の案（返事待ち）: 水道は別の志向に分かれるので、**
 - 固有の施設チェママル（Civ6 から）: 森・丘・川・山の近くでだけ作れる。国境の文化（`iCulture`・`iCultureRange`）と、隣の森・山の数による商業（`AdjacentFeatureYieldChanges`・`AdjacentPlotYieldChanges`）を出す。1 都市に 1 つまで（`iMaxPerCity`）。作業は `BuildInfo/PrereqOrTraits` でマプチェだけにする。Civ4 には景観がないので、周りの自然で代わりにする
 - 固有のユニット マロン襲撃隊（Civ6 から）: 騎乗弓兵の置き換え。他国の領土で戦闘力が上がる（新しいタグが要る。`ConditionalCombat/iInBorders` の逆。master で足す）、略奪で移動力を使わない（`Pillage/bNoMoveCost`）
 - 使わないもの: 社会制度トキ、施設の落とし穴、固有の建造物、Civ6 の文明の能力トキとラウタロの「素早い鷹」
-- 未決定: 作れる場所の正確な条件、数値、ラウタロの基本の志向（ブレストは攻撃志向・哲学志向）、画像（Codex に頼む）
+- 2026-12-22 の決定（Claude の案からユーザーが選んだ）:
+  - ラウタロの基本の志向は攻撃志向・防衛志向
+  - チェママルは、そのタイルが丘・森・川沿いなら作れる（BtS の施設の条件。森は残す）
+  - 数値は「標準」: アラウコの抵抗は平均的な技術 1 個分の遅れにつき +1%・上限 +30%（`iPerTechCost` 1・`iMax` 30）。マロン襲撃隊は他国の領土で +25%（騎乗弓兵と同じ戦闘力 6・移動力 2・撤退率 20%・コスト 50）。チェママルは国境の文化 2・範囲 1、隣の森 1 つ（`AdjacentFeatureYieldChanges`）・隣の山 1 つ（`AdjacentPeakYieldChanges`）につき商業 +1
+- DLL のタグは master で完成（ゲームで確認済み）: 182bef0 `ConditionalCombat/iForeignTerritory`、5312ed1 `CombatSpoils/CostCommercePercents`・`iExperiencePercent`・`bUpgradeToLoser`、`CombatPromotions/iStealCount`。動物からは何も得ない（生産コスト -1。ユーザーがそのままにした）
+- 残り: civ-design での XML（文明・指導者・志向・昇進・施設と作業・ユニット・テキスト・ペディア・最初の接触の挨拶）、画像（Codex に頼む）
 
 ## AI を XML で調整する（v3。2026-12-22）
 
