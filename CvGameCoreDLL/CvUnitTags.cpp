@@ -888,6 +888,7 @@ void CvUnit::updatePromotionCounts()
 {
 	m_iCombatPercentInBorders = sumPromotionValues(&CvPromotionInfo::getCombatPercentInBorders);
 	m_iCombatPercentOverseas = sumPromotionValues(&CvPromotionInfo::getCombatPercentOverseas);
+	m_iCombatPercentForeignTerritory = sumPromotionValues(&CvPromotionInfo::getCombatPercentForeignTerritory);
 	m_iOtherReligionCombatPercent = sumPromotionValues(&CvPromotionInfo::getOtherReligionCombatPercent);
 	m_iStateReligionCityAttack = sumPromotionValues(&CvPromotionInfo::getStateReligionCityAttack);
 	m_iConqueredCityAttack = sumPromotionValues(&CvPromotionInfo::getConqueredCityAttack);

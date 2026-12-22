@@ -336,6 +336,15 @@
 		<Japanese>[ICON_BULLET]&#28023;&#22806;&#12391;&#25126;&#38360;&#21147;%D1_Bonus%%</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_COMBAT_PERCENT_FOREIGN_TERRITORY</Tag>
+		<English>[ICON_BULLET]%D1_Bonus%% Strength in foreign territory</English>
+		<French>[ICON_BULLET]%D1_Bonus%% Strength in foreign territory</French>
+		<German>[ICON_BULLET]%D1_Bonus%% Strength in foreign territory</German>
+		<Italian>[ICON_BULLET]%D1_Bonus%% Strength in foreign territory</Italian>
+		<Spanish>[ICON_BULLET]%D1_Bonus%% Strength in foreign territory</Spanish>
+		<Japanese>[ICON_BULLET]&#20182;&#22269;&#12398;&#38936;&#22303;&#12391;&#25126;&#38360;&#21147;%D1_Bonus%%</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_OTHER_RELIGION_COMBAT</Tag>
 		<English>[ICON_BULLET]%D1_Bonus%% Strength against civilizations without your state religion</English>
 		<French>[ICON_BULLET]%D1_Bonus%% Strength against civilizations without your state religion</French>

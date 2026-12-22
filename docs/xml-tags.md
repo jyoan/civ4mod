@@ -128,6 +128,7 @@
   - `EnslavementUnitClasses` → `Enslavement/UnitClasses`
   - `iCombatPercentInBorders` → `ConditionalCombat/iInBorders`
   - `iCombatPercentOverseas` → `ConditionalCombat/iOverseas`
+  - `iCombatPercentForeignTerritory` → `ConditionalCombat/iForeignTerritory`
   - `iOtherReligionCombatPercent` → `ConditionalCombat/iOtherReligion`
   - `iGoldenAgeAdvantageCombatPercent` → `ConditionalCombat/iGoldenAgeAdvantage`
   - `iStateReligionCityAttack` → `ConditionalCombat/iStateReligionCityAttack`

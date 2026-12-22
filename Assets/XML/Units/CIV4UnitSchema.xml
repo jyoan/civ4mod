@@ -1248,6 +1248,7 @@
 	<ElementType name="iStealChance" content="textOnly" dt:type="int"/>
 	<ElementType name="iInBorders" content="textOnly" dt:type="int"/>
 	<ElementType name="iOverseas" content="textOnly" dt:type="int"/>
+	<ElementType name="iForeignTerritory" content="textOnly" dt:type="int"/>
 	<ElementType name="iOtherReligion" content="textOnly" dt:type="int"/>
 	<ElementType name="iGoldenAgeAdvantage" content="textOnly" dt:type="int"/>
 	<ElementType name="iStateReligionCityAttack" content="textOnly" dt:type="int"/>
@@ -1367,6 +1368,7 @@
 	<ElementType name="ConditionalCombat" content="eltOnly">
 		<element type="iInBorders" minOccurs="0"/>
 		<element type="iOverseas" minOccurs="0"/>
+		<element type="iForeignTerritory" minOccurs="0"/>
 		<element type="iOtherReligion" minOccurs="0"/>
 		<element type="iGoldenAgeAdvantage" minOccurs="0"/>
 		<element type="iStateReligionCityAttack" minOccurs="0"/>

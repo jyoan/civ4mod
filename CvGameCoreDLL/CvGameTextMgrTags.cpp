@@ -675,6 +675,13 @@ void CvGameTextMgr::parsePromotionSpecialEffects(CvWStringBuffer& szBuffer, Prom
 		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_COMBAT_PERCENT_OVERSEAS", GC.getPromotionInfo(ePromotion).getCombatPercentOverseas()));
 	}
 
+	// iCombatPercentForeignTerritory (added by Trait Workshop)
+	if (GC.getPromotionInfo(ePromotion).getCombatPercentForeignTerritory() != 0)
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_COMBAT_PERCENT_FOREIGN_TERRITORY", GC.getPromotionInfo(ePromotion).getCombatPercentForeignTerritory()));
+	}
+
 	// bRivalTerritory (added by Trait Workshop)
 	if (GC.getPromotionInfo(ePromotion).isRivalTerritory())
 	{

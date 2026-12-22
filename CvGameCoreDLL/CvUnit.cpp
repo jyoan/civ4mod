@@ -10852,7 +10852,8 @@ void CvUnit::changeAdjacentTileHeal(int iChange)
 }
 
 // With iCombatPercentInBorders of the promotions on the plots of the owner (added by Trait Workshop, as FFH2), and
-// iCombatPercentOverseas in another region than the capital of the owner (added by Trait Workshop). The plot of the unit, as an
+// iCombatPercentOverseas in another region than the capital of the owner (added by Trait Workshop), and
+// iCombatPercentForeignTerritory on the plots of another team (added by Trait Workshop). The plot of the unit, as an
 // attacker too
 int CvUnit::getExtraCombatPercent() const
 {
@@ -10866,6 +10867,11 @@ int CvUnit::getExtraCombatPercent() const
 	if (m_iCombatPercentOverseas != 0 && plot()->isOverseas(getOwnerINLINE()))
 	{
 		iPercent += m_iCombatPercentOverseas;
+	}
+
+	if (m_iCombatPercentForeignTerritory != 0 && plot()->getTeam() != NO_TEAM && plot()->getTeam() != getTeam())
+	{
+		iPercent += m_iCombatPercentForeignTerritory;
 	}
 
 	// BuildingCombatPercents of the promotions (added by Trait Workshop)
@@ -11897,6 +11903,7 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue, bool bEvent)
 		changeExtraCombatPercent(GC.getPromotionInfo(eIndex).getCombatPercent() * iChange);
 		m_iCombatPercentInBorders += GC.getPromotionInfo(eIndex).getCombatPercentInBorders() * iChange;
 		m_iCombatPercentOverseas += GC.getPromotionInfo(eIndex).getCombatPercentOverseas() * iChange;
+		m_iCombatPercentForeignTerritory += GC.getPromotionInfo(eIndex).getCombatPercentForeignTerritory() * iChange;	// added by Trait Workshop
 		m_iOtherReligionCombatPercent += GC.getPromotionInfo(eIndex).getOtherReligionCombatPercent() * iChange;
 		m_iStateReligionCityAttack += GC.getPromotionInfo(eIndex).getStateReligionCityAttack() * iChange;
 		m_iConqueredCityAttack += GC.getPromotionInfo(eIndex).getConqueredCityAttack() * iChange;

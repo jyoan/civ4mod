@@ -306,3 +306,4 @@
 - 2026-12-20: 宗教・企業・プロジェクト・施設の `Actions` と出来事（V3 のトリガーの段階 C2。`TECH_TEST_FOUNDING`・`RELIGION_TEST_EVENTS`・`CORPORATION_TEST_EVENTS`・`PROJECT_TEST_EVENTS`・`IMPROVEMENT_TEST_EVENTS`）を確認（ユーザーの確認）。宗教・企業の広まり、プロジェクトの完成、施設の作成・略奪、広めたユニットの `OnSpreadReligion`・`OnSpreadCorporation` と、広められた都市の側の `OnSpread`。`FontSymbolOf`（宗教・企業の記号を借りる）で、都市の旗の記号が正しく出て、ほかの記号がずれない。
 - 2026-12-20: マニュアルの入門の章と見本（V3 のトリガーの段階 D。`first-trait.md`・`samples.md` の XML から作った `Trait_Workshop_Samples`）を日本語版で確認（ユーザーの確認）。開拓者志向と見本 10 個の説明文と動作。`ドキュメント` の `MODS` に置いた Mod も読み込まれる。ユニットを指したときの説明に、ユニットの種類と昇進の `Actions` の行が出る。UTF-8 で保存したテキストの XML は読み込みのエラーになる
 - 2026-12-20: civ-design で、都市の旗の宗教と企業のアイコンがずれていないことを確認（ユーザーの確認）。東インド会社のアイコンも正しい（`FontSymbolOf`）
+- 2026-12-22: 昇進の `ConditionalCombat/iForeignTerritory`（`PROMOTION_TEST` の +20%）を確認（ユーザーの確認）。剣士が他国の領土で「戦闘力により+30%」（無条件の +10% と合わせて）、持ち主のいないタイルでは 20% 下がる

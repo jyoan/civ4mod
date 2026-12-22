@@ -595,6 +595,7 @@ public:
 	int getCombatPromotionStealChance() const;		// Exposed to Python
 	int getCombatPercentInBorders() const;			// Exposed to Python
 	int getCombatPercentOverseas() const;			// Exposed to Python (added by Trait Workshop)
+	int getCombatPercentForeignTerritory() const;	// Exposed to Python (added by Trait Workshop)
 	int getOtherReligionCombatPercent() const;			// Exposed to Python (added by Trait Workshop)
 	int getGoldenAgeAdvantageCombatPercent() const;	// Exposed to Python (added by Trait Workshop)
 	int getStateReligionCityAttack() const;			// Exposed to Python (added by Trait Workshop)
@@ -797,6 +798,7 @@ protected:
 	int m_iCombatPromotionStealChance;
 	int m_iCombatPercentInBorders;
 	int m_iCombatPercentOverseas;	// added by Trait Workshop
+	int m_iCombatPercentForeignTerritory;	// added by Trait Workshop
 	int m_iOtherReligionCombatPercent;	// added by Trait Workshop
 	int m_iGoldenAgeAdvantageCombatPercent;	// added by Trait Workshop
 	int m_iStateReligionCityAttack;	// added by Trait Workshop

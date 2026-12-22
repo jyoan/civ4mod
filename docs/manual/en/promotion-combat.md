@@ -24,6 +24,7 @@ All of these values are in percent (int).
 |---|---|
 | `iInBorders` | The unit stands on a tile of its own territory (the owner of the tile is the owner of the unit). The tile of the unit itself is used, for an attack too. |
 | `iOverseas` | The unit stands on a tile in a region (area) that is different from that of the capital of its owner. Open ocean belongs to no region, so it is not overseas. The tile of the unit itself is used, for an attack too. |
+| `iForeignTerritory` | The unit stands on a tile of another team's territory. Tiles with no owner do not count. The tile of the unit itself is used, for an attack too. |
 | `iAnarchy` | While the owner is in anarchy. |
 | `iGoldenAge` | While the owner is in a golden age. |
 | `iGoldenAgeAdvantage` | The owner is in a golden age and the player of the opponent is not (a barbarian never has a golden age, so it is always so). It is a different tag from `iGoldenAge`. |

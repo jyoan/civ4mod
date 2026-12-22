@@ -949,6 +949,12 @@ int CvPromotionInfo::getCombatPercentOverseas() const
 	return m_iCombatPercentOverseas;
 }
 
+// iCombatPercentForeignTerritory (added by Trait Workshop): combat strength % on the plots of another team
+int CvPromotionInfo::getCombatPercentForeignTerritory() const
+{
+	return m_iCombatPercentForeignTerritory;
+}
+
 // iOtherReligionCombatPercent (added by Trait Workshop): combat % against the units of players without the state religion of the
 // owner (CvUnit::getOtherReligionCombatModifier)
 int CvPromotionInfo::getOtherReligionCombatPercent() const

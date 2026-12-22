@@ -927,6 +927,7 @@ protected:
 	int m_iExtraCombatPercent;
 	int m_iCombatPercentInBorders;		// added by Trait Workshop: iCombatPercentInBorders of the promotions (not saved)
 	int m_iCombatPercentOverseas;		// added by Trait Workshop: iCombatPercentOverseas of the promotions (not saved)
+	int m_iCombatPercentForeignTerritory;	// added by Trait Workshop: iCombatPercentForeignTerritory of the promotions (not saved)
 	int m_iOtherReligionCombatPercent;	// added by Trait Workshop: of the promotions (not saved)
 	int m_iStateReligionCityAttack;	// added by Trait Workshop: of the promotions (not saved)
 	int m_iConqueredCityAttack;	// added by Trait Workshop: of the promotions (not saved)
