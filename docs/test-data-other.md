@@ -537,6 +537,7 @@
 - 自国の領土で戦闘力 +15%。
 - 検証用資源 1 つにつき戦闘力 +1（`BonusAffinities`。白兵戦の A は種類の分と合わせて +2）。
 - 海外で戦闘力 +25%（`ConditionalCombat/iOverseas`）。
+- 他国の領土で戦闘力 +20%（`ConditionalCombat/iForeignTerritory`。2026-12-22）。
 - 国教が違う文明との戦闘で戦闘力 +20%（`ConditionalCombat/iOtherReligion`）、自国の国教が広まった都市への攻撃 +30%（`ConditionalCombat/iStateReligionCityAttack`）。
 - 自国が黄金期のとき、黄金期でない文明との戦闘で戦闘力 +20%（`ConditionalCombat/iGoldenAgeAdvantage`。2026-11-26）。
 - 2026-11-28 の分: 丘陵から攻撃すると +50%（`ConditionalCombat/AttackFromTerrains` の `TERRAIN_HILL`）、森から攻撃すると +25%（`ConditionalCombat/AttackFromFeatures`）。森の丘陵からなら +75%。検証用資源 1 つにつき戦闘力 +10%、最大 +20%（`ConditionalCombat/BonusCombatPercents`・`ConditionalCombat/iBonusCombatMaxPercent`）。相手との厭戦感情が生むはずの不満の割合 1% につき、その相手との戦闘力 +1%、最大 +50%（`ConditionalCombat/iWarWeariness`・`ConditionalCombat/iWarWearinessMax`）。軍事力が自分より上の文明との戦闘力 +20%（`ConditionalCombat/iStrongerEnemy`）。
@@ -673,6 +674,13 @@
 - 2026-12-13。複製元なし。`Shipwreck` の確認用。
 - `iRange` 2、`iHealthPercent` 50、`DeadlyTerrains` は `TERRAIN_OCEAN`。ボタンは航海術Ⅰ
 - `TRAIT_TEST_SHIPWRECK` が全部の船に配る。
+
+## `PROMOTION_TEST_SPOILS`（検証用昇進（戦利品））・`PROMOTION_TEST_SPOILS_ONE`（検証用昇進（戦利品・1 個））
+
+- 2026-12-22。複製元なし。`CombatSpoils/CostCommercePercents`・`iExperiencePercent`・`bUpgradeToLoser`、`CombatPromotions/iStealCount` の確認用（マプチェのラウタロ）。
+- `PROMOTION_TEST_SPOILS`: 倒したユニットの生産コストの金 10%・研究 50%・文化 20%・諜報 30%、経験値 100%、昇進を全部奪う（`iStealCount` -1）、アップグレードの先なら倒した相手の種類に変わる。ボタンは戦闘術Ⅲ
+- `PROMOTION_TEST_SPOILS_ONE`: 昇進を 1 個だけ奪う（`iStealCount` 1）。ボタンは戦闘術Ⅰ
+- `TRAIT_TEST_SPOILS` が、前者を白兵、後者を弓兵に配る（`docs/test-data.md`）。
 
 ## 検証用呪文（`SPELL_TEST_*`）は無効
 

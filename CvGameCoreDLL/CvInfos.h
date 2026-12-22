@@ -593,8 +593,14 @@ public:
 	int getCombatGoldStealPercent() const;			// Exposed to Python
 	int getCombatGoldStealMax() const;				// Exposed to Python
 	int getCombatPromotionStealChance() const;		// Exposed to Python
+	// CombatSpoils/CostCommercePercents, iExperiencePercent, bUpgradeToLoser, CombatPromotions/iStealCount (added by Trait Workshop)
+	int getCombatCostCommercePercent(int i) const;	// Exposed to Python
+	int getCombatExperiencePercent() const;		// Exposed to Python
+	int getCombatPromotionStealCount() const;		// Exposed to Python
+	bool isUpgradeToLoser() const;				// Exposed to Python
 	int getCombatPercentInBorders() const;			// Exposed to Python
 	int getCombatPercentOverseas() const;			// Exposed to Python (added by Trait Workshop)
+	int getCombatPercentForeignTerritory() const;	// Exposed to Python (added by Trait Workshop)
 	int getOtherReligionCombatPercent() const;			// Exposed to Python (added by Trait Workshop)
 	int getGoldenAgeAdvantageCombatPercent() const;	// Exposed to Python (added by Trait Workshop)
 	int getStateReligionCityAttack() const;			// Exposed to Python (added by Trait Workshop)
@@ -795,8 +801,13 @@ protected:
 	int m_iCombatGoldStealPercent;
 	int m_iCombatGoldStealMax;
 	int m_iCombatPromotionStealChance;
+	int m_aiCombatCostCommercePercent[NUM_COMMERCE_TYPES];	// added by Trait Workshop
+	int m_iCombatExperiencePercent;	// added by Trait Workshop
+	int m_iCombatPromotionStealCount;	// added by Trait Workshop
+	bool m_bUpgradeToLoser;	// added by Trait Workshop
 	int m_iCombatPercentInBorders;
 	int m_iCombatPercentOverseas;	// added by Trait Workshop
+	int m_iCombatPercentForeignTerritory;	// added by Trait Workshop
 	int m_iOtherReligionCombatPercent;	// added by Trait Workshop
 	int m_iGoldenAgeAdvantageCombatPercent;	// added by Trait Workshop
 	int m_iStateReligionCityAttack;	// added by Trait Workshop

@@ -949,6 +949,39 @@ int CvPromotionInfo::getCombatPercentOverseas() const
 	return m_iCombatPercentOverseas;
 }
 
+// iCombatPercentForeignTerritory (added by Trait Workshop): combat strength % on the plots of another team
+int CvPromotionInfo::getCombatPercentForeignTerritory() const
+{
+	return m_iCombatPercentForeignTerritory;
+}
+
+// CombatSpoils/CostCommercePercents (added by Trait Workshop): % of the production cost of the defeated unit's type for each
+// commerce, see CvUnit::doCombatCostCommerces
+int CvPromotionInfo::getCombatCostCommercePercent(int i) const
+{
+	FAssertMsg(i < NUM_COMMERCE_TYPES, "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	return m_aiCombatCostCommercePercent[i];
+}
+
+// CombatSpoils/iExperiencePercent (added by Trait Workshop): % of the experience of the defeated unit
+int CvPromotionInfo::getCombatExperiencePercent() const
+{
+	return m_iCombatExperiencePercent;
+}
+
+// CombatPromotions/iStealCount (added by Trait Workshop): promotions taken from the defeated unit, -1 all
+int CvPromotionInfo::getCombatPromotionStealCount() const
+{
+	return m_iCombatPromotionStealCount;
+}
+
+// CombatSpoils/bUpgradeToLoser (added by Trait Workshop): become the defeated unit's class when it is on the upgrade line
+bool CvPromotionInfo::isUpgradeToLoser() const
+{
+	return m_bUpgradeToLoser;
+}
+
 // iOtherReligionCombatPercent (added by Trait Workshop): combat % against the units of players without the state religion of the
 // owner (CvUnit::getOtherReligionCombatModifier)
 int CvPromotionInfo::getOtherReligionCombatPercent() const

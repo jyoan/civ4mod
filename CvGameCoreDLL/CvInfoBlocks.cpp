@@ -181,8 +181,16 @@ void CvPromotionInfo::initTraitWorkshop()
 	m_iCombatGoldStealPercent = 0;
 	m_iCombatGoldStealMax = 0;
 	m_iCombatPromotionStealChance = 0;
+	for (int iCommerce = 0; iCommerce < NUM_COMMERCE_TYPES; iCommerce++)
+	{
+		m_aiCombatCostCommercePercent[iCommerce] = 0;
+	}
+	m_iCombatExperiencePercent = 0;
+	m_iCombatPromotionStealCount = 0;
+	m_bUpgradeToLoser = false;
 	m_iCombatPercentInBorders = 0;
 	m_iCombatPercentOverseas = 0;
+	m_iCombatPercentForeignTerritory = 0;
 	m_iOtherReligionCombatPercent = 0;
 	m_iGoldenAgeAdvantageCombatPercent = 0;
 	m_iStateReligionCityAttack = 0;
@@ -325,6 +333,7 @@ void CvPromotionInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iPromotionVictoryChance, "iVictoryChance", 100);
 		pXML->GetChildXmlValByName(&m_iPromotionCombatApplyChance, "iApplyChance", 100);
 		pXML->GetChildXmlValByName(&m_iCombatPromotionStealChance, "iStealChance");
+		pXML->GetChildXmlValByName(&m_iCombatPromotionStealCount, "iStealCount");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 
@@ -343,6 +352,17 @@ void CvPromotionInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iCombatGoldPerStrength, "iGoldPerStrength");
 		pXML->GetChildXmlValByName(&m_iCombatCapturePercent, "iCapturePercent");
 		pXML->GetChildXmlValByName(&m_iCombatHealPercent, "iHealPercent");
+		pXML->GetChildXmlValByName(&m_iCombatExperiencePercent, "iExperiencePercent");
+		pXML->GetChildXmlValByName(&m_bUpgradeToLoser, "bUpgradeToLoser");
+		// CostCommercePercents: <iCommerce> in the order of the commerces (gold, research, culture, espionage), as CommerceChanges;
+		// the commerce infos are loaded after the promotions
+		int* piCostCommerce = NULL;
+		readCommerceChanges(pXML, "CostCommercePercents", &piCostCommerce);
+		for (int iCommerce = 0; iCommerce < NUM_COMMERCE_TYPES; iCommerce++)
+		{
+			m_aiCombatCostCommercePercent[iCommerce] = piCostCommerce[iCommerce];
+		}
+		SAFE_DELETE_ARRAY(piCostCommerce);
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 
@@ -387,6 +407,7 @@ void CvPromotionInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 	{
 		pXML->GetChildXmlValByName(&m_iCombatPercentInBorders, "iInBorders");
 		pXML->GetChildXmlValByName(&m_iCombatPercentOverseas, "iOverseas");
+		pXML->GetChildXmlValByName(&m_iCombatPercentForeignTerritory, "iForeignTerritory");
 		pXML->GetChildXmlValByName(&m_iOtherReligionCombatPercent, "iOtherReligion");
 		pXML->GetChildXmlValByName(&m_iGoldenAgeAdvantageCombatPercent, "iGoldenAgeAdvantage");
 		pXML->GetChildXmlValByName(&m_iStateReligionCityAttack, "iStateReligionCityAttack");
@@ -967,11 +988,34 @@ void CvPromotionInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFla
 	{
 		m_kEvents.read(stream);
 	}
+
+	// uiFlag < 34: cache written before iCombatPercentForeignTerritory existed
+	m_iCombatPercentForeignTerritory = 0;
+	if (uiFlag > 33)
+	{
+		stream->Read(&m_iCombatPercentForeignTerritory);
+	}
+
+	// uiFlag < 35: cache written before CostCommercePercents, iExperiencePercent, iStealCount and bUpgradeToLoser existed
+	for (int iCommerce = 0; iCommerce < NUM_COMMERCE_TYPES; iCommerce++)
+	{
+		m_aiCombatCostCommercePercent[iCommerce] = 0;
+	}
+	m_iCombatExperiencePercent = 0;
+	m_iCombatPromotionStealCount = 0;
+	m_bUpgradeToLoser = false;
+	if (uiFlag > 34)
+	{
+		stream->Read(NUM_COMMERCE_TYPES, m_aiCombatCostCommercePercent);
+		stream->Read(&m_iCombatExperiencePercent);
+		stream->Read(&m_iCombatPromotionStealCount);
+		stream->Read(&m_bUpgradeToLoser);
+	}
 }
 
 void CvPromotionInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag = 33;	// 33: CvUnitEvents (the Python hooks and the Actions), 32: Shipwreck, 31: ConditionalCombat/TechGap, 30: Construction, 29: iConqueredCityAttack, 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by Trait Workshop)
+	uint uiFlag = 35;	// 35: CostCommercePercents, iExperiencePercent, iStealCount, bUpgradeToLoser, 34: iCombatPercentForeignTerritory, 33: CvUnitEvents (the Python hooks and the Actions), 32: Shipwreck, 31: ConditionalCombat/TechGap, 30: Construction, 29: iConqueredCityAttack, 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(m_iExpireChance);
@@ -1086,6 +1130,11 @@ void CvPromotionInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	writePrereqOrTraits(stream, m_aiShipwreckDeadlyTerrains);
 
 	m_kEvents.write(stream);
+	stream->Write(m_iCombatPercentForeignTerritory);
+	stream->Write(NUM_COMMERCE_TYPES, m_aiCombatCostCommercePercent);
+	stream->Write(m_iCombatExperiencePercent);
+	stream->Write(m_iCombatPromotionStealCount);
+	stream->Write(m_bUpgradeToLoser);
 }
 
 // --- CvUnitInfo

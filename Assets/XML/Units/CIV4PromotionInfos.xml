@@ -4491,6 +4491,7 @@
 			<ConditionalCombat>
 				<iInBorders>15</iInBorders>
 				<iOverseas>25</iOverseas>
+				<iForeignTerritory>20</iForeignTerritory>
 				<iOtherReligion>20</iOtherReligion>
 				<iGoldenAgeAdvantage>20</iGoldenAgeAdvantage>
 				<iStateReligionCityAttack>30</iStateReligionCityAttack>
@@ -4904,6 +4905,32 @@
 					</Do>
 				</Action>
 			</Actions>
+		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_TEST_SPOILS</Type>
+			<Description>TXT_KEY_PROMOTION_TEST_SPOILS</Description>
+			<CombatPromotions>
+				<iStealCount>-1</iStealCount>
+			</CombatPromotions>
+			<CombatSpoils>
+				<CostCommercePercents>
+					<iCommerce>10</iCommerce>
+					<iCommerce>50</iCommerce>
+					<iCommerce>20</iCommerce>
+					<iCommerce>30</iCommerce>
+				</CostCommercePercents>
+				<iExperiencePercent>100</iExperiencePercent>
+				<bUpgradeToLoser>1</bUpgradeToLoser>
+			</CombatSpoils>
+			<Button>,Art/Interface/Buttons/Promotions/Combat3.dds,Art/Interface/Buttons/Promotions_Atlas.dds,2,6</Button>
+		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_TEST_SPOILS_ONE</Type>
+			<Description>TXT_KEY_PROMOTION_TEST_SPOILS_ONE</Description>
+			<CombatPromotions>
+				<iStealCount>1</iStealCount>
+			</CombatPromotions>
+			<Button>,Art/Interface/Buttons/Promotions/Combat1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,8,2</Button>
 		</PromotionInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<PromotionInfo>

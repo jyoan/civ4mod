@@ -77,8 +77,13 @@ void CvUnit::doTurnPromotions()
 // the winner (the survivor whose opponent died) gets its PromotionVictory promotions, iGoldFromCombat,
 // iCombatGoldStealPercent, iCombatHealPercent and iCombatCapturePercent (added up over its promotions), the
 // enslavement (each promotion in turn) and iCombatPromotionStealChance (added up).
-void CvUnit::doCombatPromotions(CvUnit* pDefender)
+void CvUnit::doCombatPromotions(CvUnit* pDefender, CvUnit*& pUpgradeUnit, UnitTypes& eUpgradeType)
 {
+	int aiCostCommerce[NUM_COMMERCE_TYPES];
+	int iExperiencePercent = 0;
+	int iPromotionStealCount = 0;
+	bool bStealAllPromotions = false;
+	bool bUpgradeToLoser = false;
 	CvWString szBuffer;
 	CvUnit* apUnits[2];
 	std::vector<PromotionTypes> aaePromotions[2];
@@ -103,6 +108,13 @@ void CvUnit::doCombatPromotions(CvUnit* pDefender)
 	int iJ;
 	int iUnit;
 	int iI;
+
+	pUpgradeUnit = NULL;
+	eUpgradeType = NO_UNIT;
+	for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
+	{
+		aiCostCommerce[iI] = 0;
+	}
 
 	apUnits[0] = this;
 	apUnits[1] = pDefender;
@@ -184,6 +196,20 @@ void CvUnit::doCombatPromotions(CvUnit* pDefender)
 			iGoldStealPercent += kPromotion.getCombatGoldStealPercent();
 			iGoldStealMax += kPromotion.getCombatGoldStealMax();
 			iPromotionStealChance += kPromotion.getCombatPromotionStealChance();
+			for (iJ = 0; iJ < NUM_COMMERCE_TYPES; iJ++)
+			{
+				aiCostCommerce[iJ] += kPromotion.getCombatCostCommercePercent(iJ);
+			}
+			iExperiencePercent += kPromotion.getCombatExperiencePercent();
+			if (kPromotion.getCombatPromotionStealCount() < 0)
+			{
+				bStealAllPromotions = true;
+			}
+			else
+			{
+				iPromotionStealCount += kPromotion.getCombatPromotionStealCount();
+			}
+			bUpgradeToLoser = (bUpgradeToLoser || kPromotion.isUpgradeToLoser());
 		}
 
 		pWinner = apUnits[iWinner];
@@ -344,7 +370,287 @@ void CvUnit::doCombatPromotions(CvUnit* pDefender)
 				}
 			}
 		}
+
+		// CostCommercePercents, iExperiencePercent, iStealCount and bUpgradeToLoser (added by Trait Workshop). From an animal only
+		// the commerces; not for barbarian winners
+		if (!GET_PLAYER(pWinner->getOwnerINLINE()).isBarbarian())
+		{
+			pWinner->doCombatCostCommerces(pLoser, aiCostCommerce);
+
+			if (!pLoser->isAnimal())
+			{
+				if (iExperiencePercent > 0 && pLoser->getExperience() > 0)
+				{
+					pWinner->changeExperience((pLoser->getExperience() * iExperiencePercent) / 100);
+					pWinner->testPromotionReady();
+				}
+
+				if (bStealAllPromotions || iPromotionStealCount > 0)
+				{
+					pWinner->stealCombatPromotions(pLoser, aaePromotions[1 - iWinner], (bStealAllPromotions ? -1 : iPromotionStealCount));
+				}
+
+				if (bUpgradeToLoser)
+				{
+					eUpgradeType = pWinner->getCombatUpgradeType(pLoser);
+					if (eUpgradeType != NO_UNIT)
+					{
+						pUpgradeUnit = pWinner;
+					}
+				}
+			}
+		}
 	}
+}
+
+// CostCommercePercents of the promotions (added by Trait Workshop): aiPercents (added up) of the production cost of the loser's unit
+// type, scaled by iTrainPercent of the game speed. Gold goes to the treasury, research to the current research, culture to the
+// capital and espionage to the points against the loser's team (not against barbarians). Units nobody can build (animals) give
+// nothing
+void CvUnit::doCombatCostCommerces(const CvUnit* pLoser, const int* aiPercents)
+{
+	CvPlayer& kPlayer = GET_PLAYER(getOwnerINLINE());
+	CvWString szBuffer;
+	CvCity* pCapital;
+	TechTypes eTech;
+	int iCost;
+	int iAmount;
+	int iI;
+
+	iCost = (GC.getUnitInfo(pLoser->getUnitType()).getProductionCost() * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getTrainPercent()) / 100;
+	if (iCost <= 0)
+	{
+		return;
+	}
+
+	for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
+	{
+		iAmount = (iCost * aiPercents[iI]) / 100;
+		if (iAmount <= 0)
+		{
+			continue;
+		}
+
+		switch (iI)
+		{
+		case COMMERCE_GOLD:
+			kPlayer.changeGold(iAmount);
+			break;
+
+		case COMMERCE_RESEARCH:
+			eTech = kPlayer.getCurrentResearch();
+			if (eTech == NO_TECH)
+			{
+				continue;
+			}
+			GET_TEAM(getTeam()).changeResearchProgress(eTech, iAmount, getOwnerINLINE());
+			break;
+
+		case COMMERCE_CULTURE:
+			pCapital = kPlayer.getCapitalCity();
+			if (pCapital == NULL)
+			{
+				continue;
+			}
+			pCapital->changeCulture(getOwnerINLINE(), iAmount, true, true);
+			break;
+
+		case COMMERCE_ESPIONAGE:
+			if (pLoser->getTeam() == getTeam() || GET_PLAYER(pLoser->getOwnerINLINE()).isBarbarian())
+			{
+				continue;
+			}
+			GET_TEAM(getTeam()).changeEspionagePointsAgainstTeam(pLoser->getTeam(), iAmount);
+			break;
+
+		default:
+			continue;
+		}
+
+		szBuffer = gDLL->getText("TXT_KEY_MISC_COMMERCE_FROM_COMBAT", getNameKey(), iAmount, GC.getCommerceInfo((CommerceTypes)iI).getChar());
+		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), getX_INLINE(), getY_INLINE());
+	}
+}
+
+// Whether ePromotion still waits for a prerequisite among aePending (the promotions still to be taken), so a line is taken in
+// its order (Combat I before Combat II). An OR prerequisite waits only when the unit has neither of them
+static bool isWaitingForStolenPrereq(const CvUnit* pUnit, PromotionTypes ePromotion, const std::vector<PromotionTypes>& aePending)
+{
+	CvPromotionInfo& kPromotion = GC.getPromotionInfo(ePromotion);
+	PromotionTypes ePrereq = (PromotionTypes)kPromotion.getPrereqPromotion();
+	PromotionTypes eOr1 = (PromotionTypes)kPromotion.getPrereqOrPromotion1();
+	PromotionTypes eOr2 = (PromotionTypes)kPromotion.getPrereqOrPromotion2();
+
+	if (ePrereq != NO_PROMOTION && std::find(aePending.begin(), aePending.end(), ePrereq) != aePending.end())
+	{
+		return true;
+	}
+
+	if ((eOr1 != NO_PROMOTION && pUnit->isHasPromotion(eOr1)) || (eOr2 != NO_PROMOTION && pUnit->isHasPromotion(eOr2)))
+	{
+		return false;
+	}
+
+	if (eOr1 != NO_PROMOTION && std::find(aePending.begin(), aePending.end(), eOr1) != aePending.end())
+	{
+		return true;
+	}
+
+	if (eOr2 != NO_PROMOTION && std::find(aePending.begin(), aePending.end(), eOr2) != aePending.end())
+	{
+		return true;
+	}
+
+	return false;
+}
+
+// iStealCount of the promotions (added by Trait Workshop): up to iCount (-1: all) promotions the loser had in the combat and this
+// unit does not have, even ones it could not choose, but not the leader promotions of great generals and not the status promotions
+// (no UnitCombats). Each one is picked at random among those whose prerequisites are not still waiting
+void CvUnit::stealCombatPromotions(const CvUnit* pLoser, const std::vector<PromotionTypes>& aeLoserPromotions, int iCount)
+{
+	std::vector<PromotionTypes> aePending;
+	std::vector<PromotionTypes> aeReady;
+	CvWString szBuffer;
+	PromotionTypes ePromotion;
+	bool bUnitCombat;
+	int iI;
+	int iJ;
+
+	for (iI = 0; iI < (int)aeLoserPromotions.size(); iI++)
+	{
+		ePromotion = aeLoserPromotions[iI];
+		if (isHasPromotion(ePromotion) || GC.getPromotionInfo(ePromotion).isLeader())
+		{
+			continue;
+		}
+
+		bUnitCombat = false;
+		for (iJ = 0; iJ < GC.getNumUnitCombatInfos(); iJ++)
+		{
+			if (GC.getPromotionInfo(ePromotion).getUnitCombat(iJ))
+			{
+				bUnitCombat = true;
+				break;
+			}
+		}
+
+		if (bUnitCombat)
+		{
+			aePending.push_back(ePromotion);
+		}
+	}
+
+	while (!aePending.empty() && iCount != 0)
+	{
+		aeReady.clear();
+		for (iI = 0; iI < (int)aePending.size(); iI++)
+		{
+			if (!isWaitingForStolenPrereq(this, aePending[iI], aePending))
+			{
+				aeReady.push_back(aePending[iI]);
+			}
+		}
+
+		if (aeReady.empty())
+		{
+			break;
+		}
+
+		ePromotion = aeReady[GC.getGameINLINE().getSorenRandNum((int)aeReady.size(), "Stolen promotions")];
+		aePending.erase(std::find(aePending.begin(), aePending.end(), ePromotion));
+		setHasPromotion(ePromotion, true);
+		if (iCount > 0)
+		{
+			iCount--;
+		}
+
+		szBuffer = gDLL->getText("TXT_KEY_MISC_PROMOTION_STOLEN", getNameKey(), GC.getPromotionInfo(ePromotion).getTextKeyWide());
+		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_INFO, GC.getPromotionInfo(ePromotion).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), getX_INLINE(), getY_INLINE());
+		szBuffer = gDLL->getText("TXT_KEY_MISC_PROMOTION_STOLEN_BY", GC.getUnitInfo(getUnitType()).getTextKeyWide(), GC.getPromotionInfo(ePromotion).getTextKeyWide());
+		gDLL->getInterfaceIFace()->addMessage(pLoser->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_INFO, GC.getPromotionInfo(ePromotion).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE());
+	}
+}
+
+// bUpgradeToLoser of the promotions (added by Trait Workshop): the unit of this player's civilization for the loser's unit class
+// (so a unique unit of the loser gives this civilization's unit), when that class is anywhere further along the upgrade line of
+// this unit (the upgrades of each unit type of this civilization on the way). NO_UNIT otherwise
+UnitTypes CvUnit::getCombatUpgradeType(const CvUnit* pLoser) const
+{
+	std::vector<int> aiClasses;
+	std::vector<bool> abSeen(GC.getNumUnitClassInfos(), false);
+	UnitClassTypes eLoserClass = (UnitClassTypes)pLoser->getUnitClassType();
+	UnitTypes eLoopUnit;
+	UnitTypes eUnit;
+	int iNext;
+	int iI;
+
+	if (eLoserClass == NO_UNITCLASS || eLoserClass == getUnitClassType())
+	{
+		return NO_UNIT;
+	}
+
+	aiClasses.push_back(getUnitClassType());
+	abSeen[getUnitClassType()] = true;
+
+	for (iNext = 0; iNext < (int)aiClasses.size(); iNext++)
+	{
+		eLoopUnit = (iNext == 0) ? getUnitType() : (UnitTypes)GET_PLAYER(getOwnerINLINE()).getCivilizationUnit(aiClasses[iNext]);
+		if (eLoopUnit == NO_UNIT)
+		{
+			continue;
+		}
+
+		for (iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
+		{
+			if (GC.getUnitInfo(eLoopUnit).getUpgradeUnitClass(iI) && !abSeen[iI])
+			{
+				if (iI == eLoserClass)
+				{
+					eUnit = (UnitTypes)GET_PLAYER(getOwnerINLINE()).getCivilizationUnit(iI);
+					if (eUnit != NO_UNIT && canInitUnitOnPlot(eUnit, plot(), getOwnerINLINE()))
+					{
+						return eUnit;
+					}
+					return NO_UNIT;
+				}
+
+				abSeen[iI] = true;
+				aiClasses.push_back(iI);
+			}
+		}
+	}
+
+	return NO_UNIT;
+}
+
+// bUpgradeToLoser (added by Trait Workshop): as CvUnit::upgrade, but free, without its checks, keeping the moves and the whole
+// experience. Called at the end of updateCombat, so the old unit has advanced; convert() kills it with a delay
+void CvUnit::upgradeFromCombat(UnitTypes eUnit)
+{
+	CvWString szBuffer;
+	CvUnit* pNewUnit;
+
+	if (isDelayedDeath() || isDead())
+	{
+		return;
+	}
+
+	szBuffer = gDLL->getText("TXT_KEY_MISC_UNIT_UPGRADED_FROM_COMBAT", getNameKey(), GC.getUnitInfo(eUnit).getTextKeyWide());
+
+	s_bReplacingUnit = true;	// no OnCreated / OnDeath
+	pNewUnit = GET_PLAYER(getOwnerINLINE()).initUnit(eUnit, getX_INLINE(), getY_INLINE(), AI_getUnitAIType());
+	if (pNewUnit == NULL)
+	{
+		s_bReplacingUnit = false;
+		return;
+	}
+
+	pNewUnit->joinGroup(getGroup());
+	pNewUnit->convert(this);
+	s_bReplacingUnit = false;
+
+	gDLL->getInterfaceIFace()->addMessage(pNewUnit->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNITCAPTURE", MESSAGE_TYPE_INFO, pNewUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pNewUnit->getX_INLINE(), pNewUnit->getY_INLINE());
 }
 
 // Whether a new unit of the type can be made on the plot (added by Trait Workshop, for summons and enslavement): a city or fort
@@ -888,6 +1194,7 @@ void CvUnit::updatePromotionCounts()
 {
 	m_iCombatPercentInBorders = sumPromotionValues(&CvPromotionInfo::getCombatPercentInBorders);
 	m_iCombatPercentOverseas = sumPromotionValues(&CvPromotionInfo::getCombatPercentOverseas);
+	m_iCombatPercentForeignTerritory = sumPromotionValues(&CvPromotionInfo::getCombatPercentForeignTerritory);
 	m_iOtherReligionCombatPercent = sumPromotionValues(&CvPromotionInfo::getOtherReligionCombatPercent);
 	m_iStateReligionCityAttack = sumPromotionValues(&CvPromotionInfo::getStateReligionCityAttack);
 	m_iConqueredCityAttack = sumPromotionValues(&CvPromotionInfo::getConqueredCityAttack);

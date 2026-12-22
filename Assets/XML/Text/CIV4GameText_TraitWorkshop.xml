@@ -508,6 +508,24 @@
 		<Japanese>&#25973;&#12398;%s1_Unit&#12395;%s2_Promotion&#12434;&#22890;&#12431;&#12428;&#12383;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MISC_COMMERCE_FROM_COMBAT</Tag>
+		<English>%s1_Unit gained %d2_Num%F3_Commerce from the defeated unit</English>
+		<French>%s1_Unit gained %d2_Num%F3_Commerce from the defeated unit</French>
+		<German>%s1_Unit gained %d2_Num%F3_Commerce from the defeated unit</German>
+		<Italian>%s1_Unit gained %d2_Num%F3_Commerce from the defeated unit</Italian>
+		<Spanish>%s1_Unit gained %d2_Num%F3_Commerce from the defeated unit</Spanish>
+		<Japanese>%s1_Unit&#12364;&#20498;&#12375;&#12383;&#30456;&#25163;&#12363;&#12425;%d2_Num%F3_Commerce&#12434;&#24471;&#12383;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_UNIT_UPGRADED_FROM_COMBAT</Tag>
+		<English>%s1_Unit has become %s2_NewUnit</English>
+		<French>%s1_Unit has become %s2_NewUnit</French>
+		<German>%s1_Unit has become %s2_NewUnit</German>
+		<Italian>%s1_Unit has become %s2_NewUnit</Italian>
+		<Spanish>%s1_Unit has become %s2_NewUnit</Spanish>
+		<Japanese>%s1_Unit&#12364;%s2_NewUnit&#12395;&#12394;&#12387;&#12383;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_FREE_TRAITS</Tag>
 		<English>[ICON_BULLET]Gives trait: </English>
 		<French>[ICON_BULLET]Gives trait: </French>

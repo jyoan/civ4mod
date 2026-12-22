@@ -115,6 +115,7 @@
   - `PromotionCombatApply` → `CombatPromotions/Apply`
   - `iPromotionCombatApplyChance` → `CombatPromotions/iApplyChance`
   - `iCombatPromotionStealChance` → `CombatPromotions/iStealChance`
+  - `iCombatPromotionStealCount` → `CombatPromotions/iStealCount`
   - `iFreeXPPerTurn` → `FreeXP/iPerTurn`
   - `iFreeXPCap` → `FreeXP/iCap`
   - `iGoldFromCombat` → `CombatSpoils/iGold`
@@ -123,11 +124,15 @@
   - `iCombatGoldPerStrength` → `CombatSpoils/iGoldPerStrength`
   - `iCombatCapturePercent` → `CombatSpoils/iCapturePercent`
   - `iCombatHealPercent` → `CombatSpoils/iHealPercent`
+  - `aiCombatCostCommercePercent` → `CombatSpoils/CostCommercePercents`
+  - `iCombatExperiencePercent` → `CombatSpoils/iExperiencePercent`
+  - `bUpgradeToLoser` → `CombatSpoils/bUpgradeToLoser`
   - `iEnslavementChance` → `Enslavement/iChance`
   - `EnslavedUnitClass` → `Enslavement/EnslavedUnitClass`
   - `EnslavementUnitClasses` → `Enslavement/UnitClasses`
   - `iCombatPercentInBorders` → `ConditionalCombat/iInBorders`
   - `iCombatPercentOverseas` → `ConditionalCombat/iOverseas`
+  - `iCombatPercentForeignTerritory` → `ConditionalCombat/iForeignTerritory`
   - `iOtherReligionCombatPercent` → `ConditionalCombat/iOtherReligion`
   - `iGoldenAgeAdvantageCombatPercent` → `ConditionalCombat/iGoldenAgeAdvantage`
   - `iStateReligionCityAttack` → `ConditionalCombat/iStateReligionCityAttack`

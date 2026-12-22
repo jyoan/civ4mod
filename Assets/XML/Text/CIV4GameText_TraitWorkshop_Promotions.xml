@@ -156,6 +156,51 @@
 		<Japanese>[ICON_BULLET]&#25126;&#38360;&#12395;&#21213;&#21033;&#12377;&#12427;&#12392;%d1_Chance%%&#12391;&#12289;&#20498;&#12375;&#12383;&#30456;&#25163;&#12398;&#26119;&#36914;&#12434;1&#12388;&#24471;&#12427;&#65288;&#22823;&#23558;&#36557;&#12398;&#26119;&#36914;&#12392;&#29366;&#24907;&#12398;&#26119;&#36914;&#12434;&#38500;&#12367;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_COMBAT_COST_COMMERCE</Tag>
+		<English>[ICON_BULLET]Wins give %d1_Percent%% of the defeated unit's production cost as %F2_Commerce</English>
+		<French>[ICON_BULLET]Wins give %d1_Percent%% of the defeated unit's production cost as %F2_Commerce</French>
+		<German>[ICON_BULLET]Wins give %d1_Percent%% of the defeated unit's production cost as %F2_Commerce</German>
+		<Italian>[ICON_BULLET]Wins give %d1_Percent%% of the defeated unit's production cost as %F2_Commerce</Italian>
+		<Spanish>[ICON_BULLET]Wins give %d1_Percent%% of the defeated unit's production cost as %F2_Commerce</Spanish>
+		<Japanese>[ICON_BULLET]&#25126;&#38360;&#12395;&#21213;&#21033;&#12377;&#12427;&#12392;&#12289;&#20498;&#12375;&#12383;&#12518;&#12491;&#12483;&#12488;&#12398;&#29983;&#29987;&#12467;&#12473;&#12488;&#12398;%d1_Percent%%&#12434;%F2_Commerce&#12392;&#12375;&#12390;&#24471;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_COMBAT_EXPERIENCE_PERCENT</Tag>
+		<English>[ICON_BULLET]Wins give %d1_Percent%% of the defeated unit's experience</English>
+		<French>[ICON_BULLET]Wins give %d1_Percent%% of the defeated unit's experience</French>
+		<German>[ICON_BULLET]Wins give %d1_Percent%% of the defeated unit's experience</German>
+		<Italian>[ICON_BULLET]Wins give %d1_Percent%% of the defeated unit's experience</Italian>
+		<Spanish>[ICON_BULLET]Wins give %d1_Percent%% of the defeated unit's experience</Spanish>
+		<Japanese>[ICON_BULLET]&#25126;&#38360;&#12395;&#21213;&#21033;&#12377;&#12427;&#12392;&#12289;&#20498;&#12375;&#12383;&#12518;&#12491;&#12483;&#12488;&#12398;&#32076;&#39443;&#20516;&#12398;%d1_Percent%%&#12434;&#24471;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_COMBAT_PROMOTION_STEAL_ALL</Tag>
+		<English>[ICON_BULLET]Wins take all promotions of the defeated unit (not those of great generals or status promotions)</English>
+		<French>[ICON_BULLET]Wins take all promotions of the defeated unit (not those of great generals or status promotions)</French>
+		<German>[ICON_BULLET]Wins take all promotions of the defeated unit (not those of great generals or status promotions)</German>
+		<Italian>[ICON_BULLET]Wins take all promotions of the defeated unit (not those of great generals or status promotions)</Italian>
+		<Spanish>[ICON_BULLET]Wins take all promotions of the defeated unit (not those of great generals or status promotions)</Spanish>
+		<Japanese>[ICON_BULLET]&#25126;&#38360;&#12395;&#21213;&#21033;&#12377;&#12427;&#12392;&#12289;&#20498;&#12375;&#12383;&#12518;&#12491;&#12483;&#12488;&#12398;&#26119;&#36914;&#12434;&#12377;&#12409;&#12390;&#22890;&#12358;&#65288;&#22823;&#23558;&#36557;&#12398;&#26119;&#36914;&#12392;&#29366;&#24907;&#12398;&#26119;&#36914;&#12434;&#38500;&#12367;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_COMBAT_PROMOTION_STEAL_COUNT</Tag>
+		<English>[ICON_BULLET]Wins take up to %d1_Num promotions of the defeated unit, each line in its order (not those of great generals or status promotions)</English>
+		<French>[ICON_BULLET]Wins take up to %d1_Num promotions of the defeated unit, each line in its order (not those of great generals or status promotions)</French>
+		<German>[ICON_BULLET]Wins take up to %d1_Num promotions of the defeated unit, each line in its order (not those of great generals or status promotions)</German>
+		<Italian>[ICON_BULLET]Wins take up to %d1_Num promotions of the defeated unit, each line in its order (not those of great generals or status promotions)</Italian>
+		<Spanish>[ICON_BULLET]Wins take up to %d1_Num promotions of the defeated unit, each line in its order (not those of great generals or status promotions)</Spanish>
+		<Japanese>[ICON_BULLET]&#25126;&#38360;&#12395;&#21213;&#21033;&#12377;&#12427;&#12392;&#12289;&#20498;&#12375;&#12383;&#12518;&#12491;&#12483;&#12488;&#12398;&#26119;&#36914;&#12434;%d1_Num&#20491;&#12414;&#12391;&#12289;&#31995;&#32113;&#12398;&#25163;&#21069;&#12363;&#12425;&#22890;&#12358;&#65288;&#22823;&#23558;&#36557;&#12398;&#26119;&#36914;&#12392;&#29366;&#24907;&#12398;&#26119;&#36914;&#12434;&#38500;&#12367;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_UPGRADE_TO_LOSER</Tag>
+		<English>[ICON_BULLET]Wins turn the unit into the defeated unit's type when it is further along its upgrade line</English>
+		<French>[ICON_BULLET]Wins turn the unit into the defeated unit's type when it is further along its upgrade line</French>
+		<German>[ICON_BULLET]Wins turn the unit into the defeated unit's type when it is further along its upgrade line</German>
+		<Italian>[ICON_BULLET]Wins turn the unit into the defeated unit's type when it is further along its upgrade line</Italian>
+		<Spanish>[ICON_BULLET]Wins turn the unit into the defeated unit's type when it is further along its upgrade line</Spanish>
+		<Japanese>[ICON_BULLET]&#25126;&#38360;&#12395;&#21213;&#21033;&#12377;&#12427;&#12392;&#12289;&#20498;&#12375;&#12383;&#12518;&#12491;&#12483;&#12488;&#12398;&#31278;&#39006;&#12364;&#12450;&#12483;&#12503;&#12464;&#12524;&#12540;&#12489;&#12398;&#20808;&#12395;&#12354;&#12428;&#12400;&#12289;&#12381;&#12398;&#31278;&#39006;&#12395;&#22793;&#12431;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_COMBAT_PERCENT_IN_BORDERS</Tag>
 		<English>[ICON_BULLET]%D1_Bonus%% Strength in own territory</English>
 		<French>[ICON_BULLET]%D1_Bonus%% Strength in own territory</French>
@@ -334,6 +379,15 @@
 		<Italian>[ICON_BULLET]%D1_Bonus%% Strength overseas</Italian>
 		<Spanish>[ICON_BULLET]%D1_Bonus%% Strength overseas</Spanish>
 		<Japanese>[ICON_BULLET]&#28023;&#22806;&#12391;&#25126;&#38360;&#21147;%D1_Bonus%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_COMBAT_PERCENT_FOREIGN_TERRITORY</Tag>
+		<English>[ICON_BULLET]%D1_Bonus%% Strength in foreign territory</English>
+		<French>[ICON_BULLET]%D1_Bonus%% Strength in foreign territory</French>
+		<German>[ICON_BULLET]%D1_Bonus%% Strength in foreign territory</German>
+		<Italian>[ICON_BULLET]%D1_Bonus%% Strength in foreign territory</Italian>
+		<Spanish>[ICON_BULLET]%D1_Bonus%% Strength in foreign territory</Spanish>
+		<Japanese>[ICON_BULLET]&#20182;&#22269;&#12398;&#38936;&#22303;&#12391;&#25126;&#38360;&#21147;%D1_Bonus%%</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_OTHER_RELIGION_COMBAT</Tag>

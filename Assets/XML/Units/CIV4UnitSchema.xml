@@ -1246,8 +1246,15 @@
 	<ElementType name="iGoldStealPercent" content="textOnly" dt:type="int"/>
 	<ElementType name="iGoldStealMax" content="textOnly" dt:type="int"/>
 	<ElementType name="iStealChance" content="textOnly" dt:type="int"/>
+	<ElementType name="iStealCount" content="textOnly" dt:type="int"/>
+	<ElementType name="bUpgradeToLoser" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iCommerce" content="textOnly" dt:type="int"/>
+	<ElementType name="CostCommercePercents" content="eltOnly">
+		<element type="iCommerce" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="iInBorders" content="textOnly" dt:type="int"/>
 	<ElementType name="iOverseas" content="textOnly" dt:type="int"/>
+	<ElementType name="iForeignTerritory" content="textOnly" dt:type="int"/>
 	<ElementType name="iOtherReligion" content="textOnly" dt:type="int"/>
 	<ElementType name="iGoldenAgeAdvantage" content="textOnly" dt:type="int"/>
 	<ElementType name="iStateReligionCityAttack" content="textOnly" dt:type="int"/>
@@ -1346,6 +1353,7 @@
 		<element type="Apply" minOccurs="0"/>
 		<element type="iApplyChance" minOccurs="0"/>
 		<element type="iStealChance" minOccurs="0"/>
+		<element type="iStealCount" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="FreeXP" content="eltOnly">
 		<element type="iPerTurn" minOccurs="0"/>
@@ -1358,6 +1366,9 @@
 		<element type="iGoldPerStrength" minOccurs="0"/>
 		<element type="iCapturePercent" minOccurs="0"/>
 		<element type="iHealPercent" minOccurs="0"/>
+		<element type="CostCommercePercents" minOccurs="0"/>
+		<element type="iExperiencePercent" minOccurs="0"/>
+		<element type="bUpgradeToLoser" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="Enslavement" content="eltOnly">
 		<element type="iChance" minOccurs="0"/>
@@ -1367,6 +1378,7 @@
 	<ElementType name="ConditionalCombat" content="eltOnly">
 		<element type="iInBorders" minOccurs="0"/>
 		<element type="iOverseas" minOccurs="0"/>
+		<element type="iForeignTerritory" minOccurs="0"/>
 		<element type="iOtherReligion" minOccurs="0"/>
 		<element type="iGoldenAgeAdvantage" minOccurs="0"/>
 		<element type="iStateReligionCityAttack" minOccurs="0"/>

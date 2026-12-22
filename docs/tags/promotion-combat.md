@@ -20,6 +20,17 @@
 - セーブしない値で、`updatePromotionCounts` で数え直す。
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=13`
 
+### `PromotionInfo/ConditionalCombat/iForeignTerritory`
+
+- ファイル: `CIV4PromotionInfos.xml`
+- 2026-12-22。マプチェのマロン襲撃隊のため（Civ6 から）。
+- 他国の領土（ユニットのいるタイルの持ち主のチームがあり、自分のチームでない）にいるとき戦闘力 %。戦争中かどうかは問わない。属国・宗主国の領土も他国に数える。持ち主のないタイルでは効かない。
+- `ConditionalCombat/iInBorders` と同じく、攻撃でも防御でも**ユニット自身のタイル**で判定する（`CvUnit::getExtraCombatPercent`）。
+- セーブしない値で、`updatePromotionCounts` で数え直す。
+- 説明文 `TXT_KEY_PROMOTION_COMBAT_PERCENT_FOREIGN_TERRITORY`（「他国の領土で戦闘力+20%」）
+- Python は `CvPromotionInfo.getCombatPercentForeignTerritory()`
+- キャッシュの形式: `CvPromotionInfo` `uiFlag=34`
+
 ### `PromotionInfo/ConditionalCombat/iOtherReligion`、`ConditionalCombat/iStateReligionCityAttack`
 
 - ファイル: `CIV4PromotionInfos.xml`
