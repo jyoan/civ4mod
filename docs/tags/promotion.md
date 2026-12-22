@@ -53,6 +53,29 @@
 - 奴隷化・国庫・昇進は両者にメッセージ。
 - 処理の順は 勝利の昇進 → 資金 → 国庫 → 回復 → 捕獲 → 奴隷化 → 昇進の奪取（`CvUnit::doCombatPromotions`）
 
+### `PromotionInfo/CombatSpoils/CostCommercePercents`、`CombatSpoils/iExperiencePercent`、`CombatSpoils/bUpgradeToLoser`、`CombatPromotions/iStealCount`
+
+- ファイル: `CIV4PromotionInfos.xml`
+- 2026-12-22。マプチェのラウタロの志向のため（撃破で研究・経験値・昇進を奪い、倒した相手のユニットに変わる）。
+- どれも勝者の（戦闘中に持っていた）昇進の値の合計で、攻撃でも防御でも勝てば働く。勝者が蛮族のときは働かない。`CvUnit::doCombatPromotions` の最後（昇進の奪取 `iStealChance` の後）に、この順で処理する。
+- `CombatSpoils/CostCommercePercents`: `<iCommerce>` を金・研究・文化・諜報の順に並べる（BtS の `CommerceChanges` と同じ形。商業の Info は昇進より後に読み込まれるので、名前では書けない）。倒したユニットの種類の生産コスト（`CvUnitInfo::getProductionCost`。ゲームの速度の `iTrainPercent` をかける）のこの % を得る（`CvUnit::doCombatCostCommerces`）。
+  - 金は国庫、研究は研究中の技術（ないときは捨てる）、文化は首都（ないときは捨てる）、諜報は倒したユニットのチームへの諜報ポイント（蛮族と動物が相手なら捨てる）。
+  - 商業ごとにメッセージ `TXT_KEY_MISC_COMMERCE_FROM_COMBAT`。
+  - 動物（`iCost` -1）など、作れないユニットからは得ない。
+- 以下の 3 つは、倒したのが動物なら働かない。
+- `CombatSpoils/iExperiencePercent`: 倒したユニットの経験値のこの % を足す（`changeExperience`）。
+- `CombatPromotions/iStealCount`: 倒したユニットが戦闘中に持っていて、自分が持っていない昇進を、この個数まで奪う（`CvUnit::stealCombatPromotions`）。どれかの昇進が -1 なら全部。自分の兵科では選べない昇進も付く。大将軍の昇進（`isLeader`）と状態の昇進（`UnitCombats` が空）は除く（`iStealChance` と同じ）。
+  - 系統の手前から順に奪う: 前提の昇進（`PrereqPromotion`、`PrereqOrPromotion1`・`2`）がまだ奪う候補に残っている昇進は後回し（OR の前提は、どちらかを自分が持っていれば待たない）。取れる候補の中からランダム（`getSorenRandNum`）。
+  - 1 つごとに `iStealChance` と同じメッセージ（`TXT_KEY_MISC_PROMOTION_STOLEN`・`_BY`）。
+- `CombatSpoils/bUpgradeToLoser`: 倒したユニットのユニットクラスが、自分のユニットのアップグレードの線の先（何段先でもよい。途中は自分の文明のそのクラスのユニットのアップグレード先をたどる）にあれば、そのクラスの自分の文明のユニットに変わる（`CvUnit::getCombatUpgradeType`）。相手の固有ユニットからは、自分の文明の同じクラスのユニットになる。
+  - 変わるのは `updateCombat` の最後で、攻撃で勝ったときは前進の後（`CvUnit::upgradeFromCombat`）。`CvUnit::upgrade` と同じく新しいユニットを作って `convert` で引き継ぐ（昇進・経験値・ダメージ・残りの移動力。古いユニットは遅れて消える）。資金・前提の技術・資源・場所は問わず、ターンは終わらず、経験値の上限（`iMaxExperienceAfterUpgrade`）もかけない。
+  - ユニットクラスの数の上限とタイル（陸のユニットを海上に、など）は `canInitUnitOnPlot` で調べる。
+  - メッセージ `TXT_KEY_MISC_UNIT_UPGRADED_FROM_COMBAT`。`OnCreated`・`OnDeath` の出来事は起きない（`s_bReplacingUnit`）。
+- AI: 志向から無料で配る昇進を想定し、昇進の選び方の価値（`AI_promotionValue`）には足していない。
+- 説明文 `TXT_KEY_PROMOTION_COMBAT_COST_COMMERCE`・`TXT_KEY_PROMOTION_COMBAT_EXPERIENCE_PERCENT`・`TXT_KEY_PROMOTION_COMBAT_PROMOTION_STEAL_ALL`・`TXT_KEY_PROMOTION_COMBAT_PROMOTION_STEAL_COUNT`・`TXT_KEY_PROMOTION_UPGRADE_TO_LOSER`。
+- Python は `CvPromotionInfo.getCombatCostCommercePercent(iCommerce)`・`getCombatExperiencePercent()`・`getCombatPromotionStealCount()`・`isUpgradeToLoser()`。
+- キャッシュの形式: `CvPromotionInfo` `uiFlag=35`
+
 ### `PromotionInfo/bRivalTerritory`
 
 - ファイル: `CIV4PromotionInfos.xml`

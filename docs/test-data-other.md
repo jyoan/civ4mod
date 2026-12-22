@@ -675,6 +675,13 @@
 - `iRange` 2、`iHealthPercent` 50、`DeadlyTerrains` は `TERRAIN_OCEAN`。ボタンは航海術Ⅰ
 - `TRAIT_TEST_SHIPWRECK` が全部の船に配る。
 
+## `PROMOTION_TEST_SPOILS`（検証用昇進（戦利品））・`PROMOTION_TEST_SPOILS_ONE`（検証用昇進（戦利品・1 個））
+
+- 2026-12-22。複製元なし。`CombatSpoils/CostCommercePercents`・`iExperiencePercent`・`bUpgradeToLoser`、`CombatPromotions/iStealCount` の確認用（マプチェのラウタロ）。
+- `PROMOTION_TEST_SPOILS`: 倒したユニットの生産コストの金 10%・研究 50%・文化 20%・諜報 30%、経験値 100%、昇進を全部奪う（`iStealCount` -1）、アップグレードの先なら倒した相手の種類に変わる。ボタンは戦闘術Ⅲ
+- `PROMOTION_TEST_SPOILS_ONE`: 昇進を 1 個だけ奪う（`iStealCount` 1）。ボタンは戦闘術Ⅰ
+- `TRAIT_TEST_SPOILS` が、前者を白兵、後者を弓兵に配る（`docs/test-data.md`）。
+
 ## 検証用呪文（`SPELL_TEST_*`）は無効
 
 - 2026-11-26 に `CIV4SpellInfos.xml` で項目をすべてコメントアウトした（確認済み。行動ボタンがほかの確認の邪魔になるため）。使うときはコメントの印を外し、キャッシュを消す。

@@ -1903,6 +1903,51 @@
 		<Japanese>&#25216;&#24046;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TEST_SPOILS</Tag>
+		<English>Test Promotion (Spoils)</English>
+		<French>Test Promotion (Spoils)</French>
+		<German>Test Promotion (Spoils)</German>
+		<Italian>Test Promotion (Spoils)</Italian>
+		<Spanish>Test Promotion (Spoils)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#26119;&#36914;&#65288;&#25126;&#21033;&#21697;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TEST_SPOILS_ONE</Tag>
+		<English>Test Promotion (Spoils, One)</English>
+		<French>Test Promotion (Spoils, One)</French>
+		<German>Test Promotion (Spoils, One)</German>
+		<Italian>Test Promotion (Spoils, One)</Italian>
+		<Spanish>Test Promotion (Spoils, One)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#26119;&#36914;&#65288;&#25126;&#21033;&#21697;&#12539;1&#20491;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_SPOILS</Tag>
+		<English>Test Trait (Spoils)</English>
+		<French>Test Trait (Spoils)</French>
+		<German>Test Trait (Spoils)</German>
+		<Italian>Test Trait (Spoils)</Italian>
+		<Spanish>Test Trait (Spoils)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#25126;&#21033;&#21697;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_SPOILS_SHORT</Tag>
+		<English>Spoils</English>
+		<French>Spoils</French>
+		<German>Spoils</German>
+		<Italian>Spoils</Italian>
+		<Spanish>Spoils</Spanish>
+		<Japanese>&#25126;&#21033;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_SPOILS</Tag>
+		<English>Test Civic (Spoils)</English>
+		<French>Test Civic (Spoils)</French>
+		<German>Test Civic (Spoils)</German>
+		<Italian>Test Civic (Spoils)</Italian>
+		<Spanish>Test Civic (Spoils)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#25126;&#21033;&#21697;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_SPACE</Tag>
 		<English>Test Trait (Spaceship)</English>
 		<French>Test Trait (Spaceship)</French>

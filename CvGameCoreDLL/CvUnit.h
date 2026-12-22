@@ -89,7 +89,12 @@ public:
 	void doTurnPromotions();
 
 	void updateCombat(bool bQuick = false);
-	void doCombatPromotions(CvUnit* pDefender);
+	void doCombatPromotions(CvUnit* pDefender, CvUnit*& pUpgradeUnit, UnitTypes& eUpgradeType);
+	// The spoils taken from the defeated unit (added by Trait Workshop, CvUnitTags.cpp)
+	void doCombatCostCommerces(const CvUnit* pLoser, const int* aiPercents);
+	void stealCombatPromotions(const CvUnit* pLoser, const std::vector<PromotionTypes>& aeLoserPromotions, int iCount);
+	UnitTypes getCombatUpgradeType(const CvUnit* pLoser) const;
+	void upgradeFromCombat(UnitTypes eUnit);
 	// The events of the unit type and of the promotions (added by Trait Workshop, CvUnitEvents.cpp)
 	void doUnitEvent(UnitEventTypes eEvent, const CvTraitHookArgs& kArgs, const std::vector<PromotionTypes>* paePromotions = NULL);
 	void getEventPromotions(UnitEventTypes eEvent, std::vector<PromotionTypes>& aePromotions) const;

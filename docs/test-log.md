@@ -307,3 +307,4 @@
 - 2026-12-20: マニュアルの入門の章と見本（V3 のトリガーの段階 D。`first-trait.md`・`samples.md` の XML から作った `Trait_Workshop_Samples`）を日本語版で確認（ユーザーの確認）。開拓者志向と見本 10 個の説明文と動作。`ドキュメント` の `MODS` に置いた Mod も読み込まれる。ユニットを指したときの説明に、ユニットの種類と昇進の `Actions` の行が出る。UTF-8 で保存したテキストの XML は読み込みのエラーになる
 - 2026-12-20: civ-design で、都市の旗の宗教と企業のアイコンがずれていないことを確認（ユーザーの確認）。東インド会社のアイコンも正しい（`FontSymbolOf`）
 - 2026-12-22: 昇進の `ConditionalCombat/iForeignTerritory`（`PROMOTION_TEST` の +20%）を確認（ユーザーの確認）。剣士が他国の領土で「戦闘力により+30%」（無条件の +10% と合わせて）、持ち主のいないタイルでは 20% 下がる
+- 2026-12-22: 昇進の `CombatSpoils/CostCommercePercents`・`iExperiencePercent`・`bUpgradeToLoser`、`CombatPromotions/iStealCount`（`TRAIT_TEST_SPOILS`・`CIVIC_TEST_SPOILS`・`PROMOTION_TEST_SPOILS`）を確認（ユーザーの確認）。勝利で 4 つの商業（速い速度で戦士から 金 1・研究 5・文化 2・諜報 3）、経験値と昇進の奪取、アップグレードの先のユニットへの変化。ペディアとメッセージの商業のアイコン（`%F`）。動物からは何も得ない（ユーザーの決定）

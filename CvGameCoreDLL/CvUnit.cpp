@@ -1560,7 +1560,10 @@ void CvUnit::updateCombat(bool bQuick)
 		getEventPromotions((isDead() ? UNIT_EVENT_COMBAT_LOSS : UNIT_EVENT_COMBAT_WIN), aeAttackerEventPromotions);
 		pDefender->getEventPromotions((pDefender->isDead() ? UNIT_EVENT_COMBAT_LOSS : UNIT_EVENT_COMBAT_WIN), aeDefenderEventPromotions);
 
-		doCombatPromotions(pDefender);
+		// bUpgradeToLoser of the promotions (added by Trait Workshop): the winner is replaced at the end, after its advance
+		CvUnit* pUpgradeUnit = NULL;
+		UnitTypes eUpgradeType = NO_UNIT;
+		doCombatPromotions(pDefender, pUpgradeUnit, eUpgradeType);
 		doCombatEvents(pDefender, aeAttackerEventPromotions, aeDefenderEventPromotions);
 
 		if (isDead())
@@ -1679,6 +1682,11 @@ void CvUnit::updateCombat(bool bQuick)
 
 			// OnWithdraw (added by Trait Workshop): the attacker, both units survive
 			doUnitEvent(UNIT_EVENT_WITHDRAW, CvTraitHookArgs().addUnit(this).addUnit(pDefender));
+		}
+
+		if (pUpgradeUnit != NULL)	// added by Trait Workshop
+		{
+			pUpgradeUnit->upgradeFromCombat(eUpgradeType);
 		}
 	}
 }

@@ -52,6 +52,7 @@ The results happen in this order: promotions of victory, gold, treasury, healing
 | `Apply` | `<PromotionType>` | After a combat, the opponent that survived gets this promotion (even if the unit with this promotion was killed). |
 | `iApplyChance` | int (%) | The chance of `Apply`. Default 100. |
 | `iStealChance` | int (%) | When the unit wins, with this chance (summed over promotions) it gets one promotion that the opponent had in the combat and the unit does not have, chosen at random. |
+| `iStealCount` | int | When the unit wins, it takes up to this many promotions that the opponent had in the combat and the unit does not have (summed over promotions; -1 in any of them takes all). Promotions that its unit combat type cannot choose are given too. Each line is taken in its order (Combat I before Combat II). Not the promotions of great generals or status promotions, and nothing from animals. |
 
 - Promotions that are removed by combat (`Expire/bByCombat`) are removed before the effects of victory are given, and a promotion that is given by a victory does not disappear in the same combat.
 - It is not checked whether the unit can have the promotion.
@@ -78,6 +79,9 @@ All the values are summed over the promotions of the winner, and they work for b
 | `iGoldStealMax` | int | The most gold that `iGoldStealPercent` takes. 0 is no limit. |
 | `iHealPercent` | int (%) | The damage that the winner heals after a victory. |
 | `iCapturePercent` | int (%) | The chance that a new unit of the same kind as the killed unit appears on the tile of the winner. |
+| `CostCommercePercents` | `<iCommerce>` for gold, research, culture and espionage, in this order | The winner gets this percent of the production cost of the killed unit's type (multiplied by the `iTrainPercent` of the game speed) as that commerce. Gold goes to the treasury, research to the current research, culture to the capital, and espionage to the points against the killed unit's civilization (lost against barbarians). Units that cannot be built (animals) give nothing. |
+| `iExperiencePercent` | int (%) | The winner gets this percent of the experience of the killed unit. |
+| `bUpgradeToLoser` | 0/1 | If the unit class of the killed unit is anywhere further along the upgrade line of the winner, the winner becomes the unit of its own civilization for that class. No gold, techs or resources are needed, and the turn does not end. Promotions, experience, damage and moves are kept. |
 
 - A captured unit does not take the promotions or the experience of the killed unit, but gets the promotions that any new unit gets. It cannot move in that turn.
 - Nothing is captured when the killed unit is an animal, when the domains are different (land and sea), when a land unit won from the water (an attack from a ship), or when the winner is a barbarian.

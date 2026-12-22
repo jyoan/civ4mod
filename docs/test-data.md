@@ -724,3 +724,13 @@
 - 社会制度の `Actions`（段階 C1。2026-12-20）: `OnAdopt` 資金 +41／`OnRevoke` 資金 +42／`OnBeginTurn` 3 ターンごとに資金 +43。Python のフック `PyOnAdopt`・`PyOnRevoke`・`PyOnBeginTurn`（5 ターンごと）は `[検証] …` と出る。
 - `BUILDING_TEST_EVENTS` の前提の志向（採用している間だけ建てられる。`docs/test-data-other.md`）。
 - 説明文は自動（`Help` なし）。
+
+## `TRAIT_TEST_SPOILS`（検証用志向（戦利品））・`CIVIC_TEST_SPOILS`（検証用社会制度（戦利品））
+
+- 2026-12-22。昇進の `CombatSpoils/CostCommercePercents`・`iExperiencePercent`・`bUpgradeToLoser`、`CombatPromotions/iStealCount` の確認用（複製元なし）。検証用社会制度（戦利品）`CIVIC_TEST_SPOILS`（法律の区分。`CIVIC_TEST_EVENTS` の複製で、フックと `Actions` なし。検証用志向・検証用 AI 志向で採用できる）を採用している間だけ持つ。
+- 白兵のユニットに `PROMOTION_TEST_SPOILS`、弓兵に `PROMOTION_TEST_SPOILS_ONE`（`docs/test-data-other.md`）。生成のときに付くので、採用の前からいるユニットには付かない。
+- 確認: 社会制度を採用してから、ワールドビルダーで自分の戦士・剣士・弓兵と、昇進を何段か付けた相手の斧兵・剣士・メイスマン（剣士のアップグレード先）などを置いて戦う。
+  - アップグレードの先（ペディアの「アップグレード先」を何段たどってもよい）の種類を倒すと、その種類に変わる。例: 剣士がメイスマンを倒すとメイスマンに変わる。アップグレードの先にない種類（弓兵など）を倒しても変わらない。
+  - 勝つと「倒した相手から N（商業の記号）を得た」が 4 つ出る（金・研究・文化・諜報）。白兵が剣士（標準の速度でコスト 40）を倒すと、金 4・研究 20・文化 8・諜報 12。
+  - 相手の経験値がそのまま足され、昇進が全部付く（戦闘術Ⅰ → Ⅱ → Ⅲ の順のメッセージ）。弓兵は 1 個だけ（系統の一番手前）。
+  - 昇進の説明に 4 種類の行が出る。

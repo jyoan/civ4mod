@@ -368,6 +368,39 @@ void CvGameTextMgr::parsePromotionStatusEffects(CvWStringBuffer& szBuffer, Promo
 		szBuffer.append(pcNewline);
 		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_COMBAT_PROMOTION_STEAL", GC.getPromotionInfo(ePromotion).getCombatPromotionStealChance()));
 	}
+
+	// CostCommercePercents, iExperiencePercent, iStealCount, bUpgradeToLoser (added by Trait Workshop)
+	for (int iCommerce = 0; iCommerce < NUM_COMMERCE_TYPES; iCommerce++)
+	{
+		if (GC.getPromotionInfo(ePromotion).getCombatCostCommercePercent(iCommerce) > 0)
+		{
+			szBuffer.append(pcNewline);
+			szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_COMBAT_COST_COMMERCE", GC.getPromotionInfo(ePromotion).getCombatCostCommercePercent(iCommerce), GC.getCommerceInfo((CommerceTypes)iCommerce).getChar()));
+		}
+	}
+
+	if (GC.getPromotionInfo(ePromotion).getCombatExperiencePercent() > 0)
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_COMBAT_EXPERIENCE_PERCENT", GC.getPromotionInfo(ePromotion).getCombatExperiencePercent()));
+	}
+
+	if (GC.getPromotionInfo(ePromotion).getCombatPromotionStealCount() < 0)
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_COMBAT_PROMOTION_STEAL_ALL"));
+	}
+	else if (GC.getPromotionInfo(ePromotion).getCombatPromotionStealCount() > 0)
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_COMBAT_PROMOTION_STEAL_COUNT", GC.getPromotionInfo(ePromotion).getCombatPromotionStealCount()));
+	}
+
+	if (GC.getPromotionInfo(ePromotion).isUpgradeToLoser())
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_UPGRADE_TO_LOSER"));
+	}
 }
 
 // Actions of a unit, a promotion, a building, a tech or a civic: "When the unit moves (Forest): +1 moves this turn", one line for each Action. Those of the traits:
