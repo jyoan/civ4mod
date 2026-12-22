@@ -5159,5 +5159,43 @@
 				<iEras>1</iEras>
 			</IgnoreTechPrereqs>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_ARAUCO_RESISTANCE</Type>
+			<Description>TXT_KEY_TRAIT_ARAUCO_RESISTANCE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_ARAUCO_RESISTANCE_SHORT</ShortDescription>
+			<FreePromotionSets>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_ARAUCO_RESISTANCE</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+					<FreePromotionDomains>
+						<DomainType>DOMAIN_LAND</DomainType>
+					</FreePromotionDomains>
+				</FreePromotionSet>
+			</FreePromotionSets>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_LEARN_FROM_ENEMY</Type>
+			<Description>TXT_KEY_TRAIT_LEARN_FROM_ENEMY</Description>
+			<ShortDescription>TXT_KEY_TRAIT_LEARN_FROM_ENEMY_SHORT</ShortDescription>
+			<FreePromotionSets>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_LAUTARO_SPOILS</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+					<FreePromotionDomains>
+						<DomainType>DOMAIN_LAND</DomainType>
+					</FreePromotionDomains>
+				</FreePromotionSet>
+			</FreePromotionSets>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

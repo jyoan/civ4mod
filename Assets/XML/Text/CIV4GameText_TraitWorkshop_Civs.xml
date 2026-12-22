@@ -6248,4 +6248,310 @@
 		<Spanish>Wonder</Spanish>
 		<Japanese>&#39514;&#30064;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_LAUTARO_1</Tag>
+		<English>Mari mari, [CT_NAME]. I am [OUR_NAME], toqui of the Mapuche. I learned the ways of my enemies before I fought them. Come as a friend and you will see our forests; come as a master and you will meet our horsemen.</English>
+		<French>Mari mari, [CT_NAME]. I am [OUR_NAME], toqui of the Mapuche. I learned the ways of my enemies before I fought them. Come as a friend and you will see our forests; come as a master and you will meet our horsemen.</French>
+		<German>Mari mari, [CT_NAME]. I am [OUR_NAME], toqui of the Mapuche. I learned the ways of my enemies before I fought them. Come as a friend and you will see our forests; come as a master and you will meet our horsemen.</German>
+		<Italian>Mari mari, [CT_NAME]. I am [OUR_NAME], toqui of the Mapuche. I learned the ways of my enemies before I fought them. Come as a friend and you will see our forests; come as a master and you will meet our horsemen.</Italian>
+		<Spanish>Mari mari, [CT_NAME]. I am [OUR_NAME], toqui of the Mapuche. I learned the ways of my enemies before I fought them. Come as a friend and you will see our forests; come as a master and you will meet our horsemen.</Spanish>
+		<Japanese>&#12510;&#12522;&#12510;&#12522;&#12289;[CT_NAME]&#12290;&#31169;&#12399;&#12510;&#12503;&#12481;&#12455;&#12398;&#12488;&#12461;&#12289;[OUR_NAME]&#12290;&#25973;&#12392;&#25126;&#12358;&#21069;&#12395;&#12289;&#25973;&#12398;&#12420;&#12426;&#26041;&#12434;&#23398;&#12435;&#12384;&#12290;&#21451;&#12392;&#12375;&#12390;&#26469;&#12427;&#12394;&#12425;&#25105;&#12425;&#12398;&#26862;&#12434;&#35211;&#12379;&#12424;&#12358;&#12290;&#20027;&#12392;&#12375;&#12390;&#26469;&#12427;&#12394;&#12425;&#12289;&#25105;&#12425;&#12398;&#39438;&#20853;&#12364;&#36814;&#12360;&#12427;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MAPUCHE_DESC</Tag>
+		<English>Mapuche Nation</English>
+		<French>Mapuche Nation</French>
+		<German>Mapuche Nation</German>
+		<Italian>Mapuche Nation</Italian>
+		<Spanish>Mapuche Nation</Spanish>
+		<Japanese>&#12510;&#12503;&#12481;&#12455;&#26063;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MAPUCHE_SHORT_DESC</Tag>
+		<English>Mapuche</English>
+		<French>Mapuche</French>
+		<German>Mapuche</German>
+		<Italian>Mapuche</Italian>
+		<Spanish>Mapuche</Spanish>
+		<Japanese>&#12510;&#12503;&#12481;&#12455;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MAPUCHE_ADJECTIVE</Tag>
+		<English>Mapuche</English>
+		<French>Mapuche</French>
+		<German>Mapuche</German>
+		<Italian>Mapuche</Italian>
+		<Spanish>Mapuche</Spanish>
+		<Japanese>&#12510;&#12503;&#12481;&#12455;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MAPUCHE_PEDIA</Tag>
+		<English>The Mapuche of the lands south of the Biobio River stopped the advance of the Inca, and then held off the Spanish Empire for more than three centuries. They had no state and no capital: each lof, a group of related families, followed its own lonko, and in war the groups chose a toqui to lead them. Within a generation they took up the horse of the Spaniards and became feared horsemen. In the parliament of Quilin in 1641 the Spanish recognized the Biobio as the border of their land, which Chile occupied only in the 1880s.</English>
+		<French>The Mapuche of the lands south of the Biobio River stopped the advance of the Inca, and then held off the Spanish Empire for more than three centuries. They had no state and no capital: each lof, a group of related families, followed its own lonko, and in war the groups chose a toqui to lead them. Within a generation they took up the horse of the Spaniards and became feared horsemen. In the parliament of Quilin in 1641 the Spanish recognized the Biobio as the border of their land, which Chile occupied only in the 1880s.</French>
+		<German>The Mapuche of the lands south of the Biobio River stopped the advance of the Inca, and then held off the Spanish Empire for more than three centuries. They had no state and no capital: each lof, a group of related families, followed its own lonko, and in war the groups chose a toqui to lead them. Within a generation they took up the horse of the Spaniards and became feared horsemen. In the parliament of Quilin in 1641 the Spanish recognized the Biobio as the border of their land, which Chile occupied only in the 1880s.</German>
+		<Italian>The Mapuche of the lands south of the Biobio River stopped the advance of the Inca, and then held off the Spanish Empire for more than three centuries. They had no state and no capital: each lof, a group of related families, followed its own lonko, and in war the groups chose a toqui to lead them. Within a generation they took up the horse of the Spaniards and became feared horsemen. In the parliament of Quilin in 1641 the Spanish recognized the Biobio as the border of their land, which Chile occupied only in the 1880s.</Italian>
+		<Spanish>The Mapuche of the lands south of the Biobio River stopped the advance of the Inca, and then held off the Spanish Empire for more than three centuries. They had no state and no capital: each lof, a group of related families, followed its own lonko, and in war the groups chose a toqui to lead them. Within a generation they took up the horse of the Spaniards and became feared horsemen. In the parliament of Quilin in 1641 the Spanish recognized the Biobio as the border of their land, which Chile occupied only in the 1880s.</Spanish>
+		<Japanese>&#12499;&#12458;&#12499;&#12458;&#24029;&#12398;&#21335;&#12398;&#12510;&#12503;&#12481;&#12455;&#12399;&#12289;&#12452;&#12531;&#12459;&#12398;&#36914;&#20986;&#12434;&#27490;&#12417;&#12289;&#12381;&#12398;&#24460; 3 &#19990;&#32000;&#20197;&#19978;&#12395;&#12431;&#12383;&#12387;&#12390;&#12473;&#12506;&#12452;&#12531;&#24093;&#22269;&#12395;&#25239;&#12356;&#32154;&#12369;&#12383;&#12290;&#22269;&#23478;&#12418;&#39318;&#37117;&#12418;&#12394;&#12367;&#12289;&#34880;&#32257;&#12398;&#23478;&#26063;&#12398;&#38598;&#12414;&#12426;&#12391;&#12354;&#12427;&#12525;&#12501;&#12364;&#12381;&#12428;&#12382;&#12428;&#12398;&#12525;&#12531;&#12467;&#12395;&#24467;&#12356;&#12289;&#25126;&#12356;&#12398;&#12392;&#12365;&#12395;&#12399;&#38598;&#12414;&#12426;&#12393;&#12358;&#12375;&#12391;&#25351;&#25582;&#12434;&#21462;&#12427;&#12488;&#12461;&#12434;&#36984;&#12435;&#12384;&#12290;&#12473;&#12506;&#12452;&#12531;&#20154;&#12398;&#39340;&#12434;&#19968;&#19990;&#20195;&#12398;&#12358;&#12385;&#12395;&#33258;&#20998;&#12383;&#12385;&#12398;&#12418;&#12398;&#12395;&#12375;&#12289;&#24656;&#12428;&#12425;&#12428;&#12427;&#39438;&#20853;&#12392;&#12394;&#12387;&#12383;&#12290;1641 &#24180;&#12398;&#12461;&#12522;&#12531;&#12398;&#35696;&#20250;&#12391;&#12473;&#12506;&#12452;&#12531;&#12399;&#12499;&#12458;&#12499;&#12458;&#24029;&#12434;&#22659;&#30028;&#12392;&#35469;&#12417;&#12289;&#12381;&#12398;&#22303;&#22320;&#12364;&#12481;&#12522;&#12395;&#21344;&#38936;&#12373;&#12428;&#12383;&#12398;&#12399; 1880 &#24180;&#20195;&#12398;&#12371;&#12392;&#12384;&#12387;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_LAUTARO</Tag>
+		<English>Lautaro</English>
+		<French>Lautaro</French>
+		<German>Lautaro</German>
+		<Italian>Lautaro</Italian>
+		<Spanish>Lautaro</Spanish>
+		<Japanese>&#12521;&#12454;&#12479;&#12525;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_LAUTARO_PEDIA</Tag>
+		<English>Lautaro (about 1534 to 1557) was taken prisoner by the Spanish as a boy and served as a groom to Pedro de Valdivia, the conqueror of Chile. In his service he learned to ride and to care for the horses, and watched how the Spanish fought. He escaped, and the Mapuche chose him as toqui. At Tucapel in 1553 he sent his warriors against the Spanish in waves, so that the tired horsemen met fresh troops each time, and Valdivia was captured and killed. Lautaro then marched north toward Santiago, but was surprised and killed at Mataquito in 1557.</English>
+		<French>Lautaro (about 1534 to 1557) was taken prisoner by the Spanish as a boy and served as a groom to Pedro de Valdivia, the conqueror of Chile. In his service he learned to ride and to care for the horses, and watched how the Spanish fought. He escaped, and the Mapuche chose him as toqui. At Tucapel in 1553 he sent his warriors against the Spanish in waves, so that the tired horsemen met fresh troops each time, and Valdivia was captured and killed. Lautaro then marched north toward Santiago, but was surprised and killed at Mataquito in 1557.</French>
+		<German>Lautaro (about 1534 to 1557) was taken prisoner by the Spanish as a boy and served as a groom to Pedro de Valdivia, the conqueror of Chile. In his service he learned to ride and to care for the horses, and watched how the Spanish fought. He escaped, and the Mapuche chose him as toqui. At Tucapel in 1553 he sent his warriors against the Spanish in waves, so that the tired horsemen met fresh troops each time, and Valdivia was captured and killed. Lautaro then marched north toward Santiago, but was surprised and killed at Mataquito in 1557.</German>
+		<Italian>Lautaro (about 1534 to 1557) was taken prisoner by the Spanish as a boy and served as a groom to Pedro de Valdivia, the conqueror of Chile. In his service he learned to ride and to care for the horses, and watched how the Spanish fought. He escaped, and the Mapuche chose him as toqui. At Tucapel in 1553 he sent his warriors against the Spanish in waves, so that the tired horsemen met fresh troops each time, and Valdivia was captured and killed. Lautaro then marched north toward Santiago, but was surprised and killed at Mataquito in 1557.</Italian>
+		<Spanish>Lautaro (about 1534 to 1557) was taken prisoner by the Spanish as a boy and served as a groom to Pedro de Valdivia, the conqueror of Chile. In his service he learned to ride and to care for the horses, and watched how the Spanish fought. He escaped, and the Mapuche chose him as toqui. At Tucapel in 1553 he sent his warriors against the Spanish in waves, so that the tired horsemen met fresh troops each time, and Valdivia was captured and killed. Lautaro then marched north toward Santiago, but was surprised and killed at Mataquito in 1557.</Spanish>
+		<Japanese>&#12521;&#12454;&#12479;&#12525;&#65288;1534 &#24180;&#12372;&#12429;&#12316;1557 &#24180;&#65289;&#12399;&#12289;&#23569;&#24180;&#12398;&#12371;&#12429;&#12473;&#12506;&#12452;&#12531;&#20154;&#12395;&#25429;&#12425;&#12360;&#12425;&#12428;&#12289;&#12481;&#12522;&#12398;&#24449;&#26381;&#32773;&#12506;&#12489;&#12525;&#12539;&#12487;&#12539;&#12496;&#12523;&#12487;&#12451;&#12499;&#12450;&#12398;&#39340;&#19969;&#12392;&#12394;&#12387;&#12383;&#12290;&#12381;&#12398;&#38291;&#12395;&#39340;&#12398;&#20055;&#12426;&#26041;&#12392;&#19990;&#35441;&#12434;&#35226;&#12360;&#12289;&#12473;&#12506;&#12452;&#12531;&#20154;&#12398;&#25126;&#12356;&#26041;&#12434;&#35211;&#12390;&#23398;&#12435;&#12384;&#12290;&#36867;&#12370;&#20986;&#12375;&#12383;&#24444;&#12434;&#12510;&#12503;&#12481;&#12455;&#12399;&#12488;&#12461;&#12395;&#36984;&#12435;&#12384;&#12290;1553 &#24180;&#12398;&#12488;&#12453;&#12459;&#12506;&#12523;&#12398;&#25126;&#12356;&#12391;&#12399;&#12289;&#25126;&#22763;&#12434;&#27874;&#12398;&#12424;&#12358;&#12395;&#20837;&#12428;&#26367;&#12360;&#12390;&#12406;&#12388;&#12369;&#12289;&#30130;&#12428;&#12383;&#39438;&#20853;&#12395;&#12356;&#12388;&#12418;&#26032;&#25163;&#12434;&#24403;&#12390;&#12390;&#12289;&#12496;&#12523;&#12487;&#12451;&#12499;&#12450;&#12434;&#25429;&#12425;&#12360;&#12390;&#35342;&#12387;&#12383;&#12290;&#12381;&#12398;&#24460;&#12469;&#12531;&#12486;&#12451;&#12450;&#12468;&#12434;&#30446;&#25351;&#12375;&#12390;&#21271;&#19978;&#12375;&#12383;&#12364;&#12289;1557 &#24180;&#12395;&#12510;&#12479;&#12461;&#12540;&#12488;&#12391;&#22855;&#35186;&#12434;&#21463;&#12369;&#12390;&#25126;&#27515;&#12375;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_ARAUCO_RESISTANCE</Tag>
+		<English>Arauco Resistance</English>
+		<French>Arauco Resistance</French>
+		<German>Arauco Resistance</German>
+		<Italian>Arauco Resistance</Italian>
+		<Spanish>Arauco Resistance</Spanish>
+		<Japanese>&#12450;&#12521;&#12454;&#12467;&#12398;&#25269;&#25239;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_ARAUCO_RESISTANCE_SHORT</Tag>
+		<English>Arauco</English>
+		<French>Arauco</French>
+		<German>Arauco</German>
+		<Italian>Arauco</Italian>
+		<Spanish>Arauco</Spanish>
+		<Japanese>&#25269;&#25239;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_LEARN_FROM_ENEMY</Tag>
+		<English>Learn from the Enemy</English>
+		<French>Learn from the Enemy</French>
+		<German>Learn from the Enemy</German>
+		<Italian>Learn from the Enemy</Italian>
+		<Spanish>Learn from the Enemy</Spanish>
+		<Japanese>&#25973;&#12395;&#23398;&#12406;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_LEARN_FROM_ENEMY_SHORT</Tag>
+		<English>Learn</English>
+		<French>Learn</French>
+		<German>Learn</German>
+		<Italian>Learn</Italian>
+		<Spanish>Learn</Spanish>
+		<Japanese>&#23398;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ARAUCO_RESISTANCE</Tag>
+		<English>Arauco Resistance</English>
+		<French>Arauco Resistance</French>
+		<German>Arauco Resistance</German>
+		<Italian>Arauco Resistance</Italian>
+		<Spanish>Arauco Resistance</Spanish>
+		<Japanese>&#12450;&#12521;&#12454;&#12467;&#12398;&#25269;&#25239;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_LAUTARO_SPOILS</Tag>
+		<English>Learn from the Enemy</English>
+		<French>Learn from the Enemy</French>
+		<German>Learn from the Enemy</German>
+		<Italian>Learn from the Enemy</Italian>
+		<Spanish>Learn from the Enemy</Spanish>
+		<Japanese>&#25973;&#12395;&#23398;&#12406;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_MALON</Tag>
+		<English>Malon</English>
+		<French>Malon</French>
+		<German>Malon</German>
+		<Italian>Malon</Italian>
+		<Spanish>Malon</Spanish>
+		<Japanese>&#12510;&#12525;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MAPUCHE_MALON</Tag>
+		<English>Malon Raider</English>
+		<French>Malon Raider</French>
+		<German>Malon Raider</German>
+		<Italian>Malon Raider</Italian>
+		<Spanish>Malon Raider</Spanish>
+		<Japanese>&#12510;&#12525;&#12531;&#35186;&#25731;&#38538;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MAPUCHE_MALON_PEDIA</Tag>
+		<English>A malon was a raid of Mapuche horsemen across the frontier. Riders struck farms and forts far from their own land, drove off cattle and horses, and were gone before an army could gather.</English>
+		<French>A malon was a raid of Mapuche horsemen across the frontier. Riders struck farms and forts far from their own land, drove off cattle and horses, and were gone before an army could gather.</French>
+		<German>A malon was a raid of Mapuche horsemen across the frontier. Riders struck farms and forts far from their own land, drove off cattle and horses, and were gone before an army could gather.</German>
+		<Italian>A malon was a raid of Mapuche horsemen across the frontier. Riders struck farms and forts far from their own land, drove off cattle and horses, and were gone before an army could gather.</Italian>
+		<Spanish>A malon was a raid of Mapuche horsemen across the frontier. Riders struck farms and forts far from their own land, drove off cattle and horses, and were gone before an army could gather.</Spanish>
+		<Japanese>&#12510;&#12525;&#12531;&#12399;&#12289;&#22269;&#22659;&#12434;&#36234;&#12360;&#12390;&#34892;&#12358;&#12510;&#12503;&#12481;&#12455;&#12398;&#39438;&#39340;&#12398;&#35186;&#25731;&#12384;&#12387;&#12383;&#12290;&#39438;&#25163;&#12383;&#12385;&#12399;&#33258;&#20998;&#12398;&#22303;&#22320;&#12363;&#12425;&#36960;&#12356;&#36786;&#22580;&#12420;&#30758;&#12434;&#35186;&#12356;&#12289;&#29275;&#12392;&#39340;&#12434;&#36861;&#12356;&#31435;&#12390;&#12289;&#36557;&#12364;&#38598;&#12414;&#12427;&#21069;&#12395;&#23039;&#12434;&#28040;&#12375;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MAPUCHE_MALON_STRATEGY</Tag>
+		<English>The Malon Raider is a horse archer that is stronger in foreign territory and pillages without using its moves.</English>
+		<French>The Malon Raider is a horse archer that is stronger in foreign territory and pillages without using its moves.</French>
+		<German>The Malon Raider is a horse archer that is stronger in foreign territory and pillages without using its moves.</German>
+		<Italian>The Malon Raider is a horse archer that is stronger in foreign territory and pillages without using its moves.</Italian>
+		<Spanish>The Malon Raider is a horse archer that is stronger in foreign territory and pillages without using its moves.</Spanish>
+		<Japanese>&#12510;&#12525;&#12531;&#35186;&#25731;&#38538;&#12399;&#12289;&#20182;&#22269;&#12398;&#38936;&#22303;&#12391;&#24375;&#12367;&#12289;&#31227;&#21205;&#21147;&#12434;&#20351;&#12431;&#12378;&#12395;&#30053;&#22890;&#12391;&#12365;&#12427;&#39438;&#20055;&#24339;&#20853;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_CHEMAMULL</Tag>
+		<English>Chemamull</English>
+		<French>Chemamull</French>
+		<German>Chemamull</German>
+		<Italian>Chemamull</Italian>
+		<Spanish>Chemamull</Spanish>
+		<Japanese>&#12481;&#12455;&#12510;&#12510;&#12523;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_CHEMAMULL_PEDIA</Tag>
+		<English>A chemamull, a "wooden person", is a tall statue carved from the trunk of a tree and raised over the grave of an important Mapuche. It stands for the dead and keeps them close to the land of the living.</English>
+		<French>A chemamull, a "wooden person", is a tall statue carved from the trunk of a tree and raised over the grave of an important Mapuche. It stands for the dead and keeps them close to the land of the living.</French>
+		<German>A chemamull, a "wooden person", is a tall statue carved from the trunk of a tree and raised over the grave of an important Mapuche. It stands for the dead and keeps them close to the land of the living.</German>
+		<Italian>A chemamull, a "wooden person", is a tall statue carved from the trunk of a tree and raised over the grave of an important Mapuche. It stands for the dead and keeps them close to the land of the living.</Italian>
+		<Spanish>A chemamull, a "wooden person", is a tall statue carved from the trunk of a tree and raised over the grave of an important Mapuche. It stands for the dead and keeps them close to the land of the living.</Spanish>
+		<Japanese>&#12481;&#12455;&#12510;&#12510;&#12523;&#65288;&#12300;&#26408;&#12398;&#20154;&#12301;&#65289;&#12399;&#12289;&#26408;&#12398;&#24185;&#12434;&#24427;&#12387;&#12390;&#20316;&#12427;&#32972;&#12398;&#39640;&#12356;&#20687;&#12391;&#12289;&#12510;&#12503;&#12481;&#12455;&#12398;&#37325;&#35201;&#12394;&#20154;&#12398;&#22675;&#12395;&#31435;&#12390;&#12425;&#12428;&#12383;&#12290;&#27515;&#32773;&#12398;&#20195;&#12431;&#12426;&#12395;&#31435;&#12385;&#12289;&#27515;&#32773;&#12434;&#29983;&#12365;&#12390;&#12356;&#12427;&#32773;&#12398;&#22303;&#22320;&#12398;&#12381;&#12400;&#12395;&#30041;&#12417;&#12427;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_CHEMAMULL</Tag>
+		<English>Build [LINK=IMPROVEMENT_CHEMAMULL]Chemamull[\LINK]</English>
+		<French>Build [LINK=IMPROVEMENT_CHEMAMULL]Chemamull[\LINK]</French>
+		<German>Build [LINK=IMPROVEMENT_CHEMAMULL]Chemamull[\LINK]</German>
+		<Italian>Build [LINK=IMPROVEMENT_CHEMAMULL]Chemamull[\LINK]</Italian>
+		<Spanish>Build [LINK=IMPROVEMENT_CHEMAMULL]Chemamull[\LINK]</Spanish>
+		<Japanese>[LINK=IMPROVEMENT_CHEMAMULL]&#12481;&#12455;&#12510;&#12510;&#12523;[\LINK]&#12398;&#24314;&#35373;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_ARAUCO</Tag>
+		<English>Arauco</English>
+		<French>Arauco</French>
+		<German>Arauco</German>
+		<Italian>Arauco</Italian>
+		<Spanish>Arauco</Spanish>
+		<Japanese>&#12450;&#12521;&#12454;&#12467;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_PUREN</Tag>
+		<English>Puren</English>
+		<French>Puren</French>
+		<German>Puren</German>
+		<Italian>Puren</Italian>
+		<Spanish>Puren</Spanish>
+		<Japanese>&#12503;&#12524;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_TUCAPEL</Tag>
+		<English>Tucapel</English>
+		<French>Tucapel</French>
+		<German>Tucapel</German>
+		<Italian>Tucapel</Italian>
+		<Spanish>Tucapel</Spanish>
+		<Japanese>&#12488;&#12453;&#12459;&#12506;&#12523;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_ANGOL</Tag>
+		<English>Angol</English>
+		<French>Angol</French>
+		<German>Angol</German>
+		<Italian>Angol</Italian>
+		<Spanish>Angol</Spanish>
+		<Japanese>&#12450;&#12531;&#12468;&#12523;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_TEMUCO</Tag>
+		<English>Temuco</English>
+		<French>Temuco</French>
+		<German>Temuco</German>
+		<Italian>Temuco</Italian>
+		<Spanish>Temuco</Spanish>
+		<Japanese>&#12486;&#12512;&#12467;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_LUMACO</Tag>
+		<English>Lumaco</English>
+		<French>Lumaco</French>
+		<German>Lumaco</German>
+		<Italian>Lumaco</Italian>
+		<Spanish>Lumaco</Spanish>
+		<Japanese>&#12523;&#12510;&#12467;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_COLLIPULLI</Tag>
+		<English>Collipulli</English>
+		<French>Collipulli</French>
+		<German>Collipulli</German>
+		<Italian>Collipulli</Italian>
+		<Spanish>Collipulli</Spanish>
+		<Japanese>&#12467;&#12522;&#12503;&#12472;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_TRAIGUEN</Tag>
+		<English>Traiguen</English>
+		<French>Traiguen</French>
+		<German>Traiguen</German>
+		<Italian>Traiguen</Italian>
+		<Spanish>Traiguen</Spanish>
+		<Japanese>&#12488;&#12521;&#12452;&#12466;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_CURACAUTIN</Tag>
+		<English>Curacautin</English>
+		<French>Curacautin</French>
+		<German>Curacautin</German>
+		<Italian>Curacautin</Italian>
+		<Spanish>Curacautin</Spanish>
+		<Japanese>&#12463;&#12521;&#12459;&#12454;&#12486;&#12451;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_PUCON</Tag>
+		<English>Pucon</English>
+		<French>Pucon</French>
+		<German>Pucon</German>
+		<Italian>Pucon</Italian>
+		<Spanish>Pucon</Spanish>
+		<Japanese>&#12503;&#12467;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_PANGUIPULLI</Tag>
+		<English>Panguipulli</English>
+		<French>Panguipulli</French>
+		<German>Panguipulli</German>
+		<Italian>Panguipulli</Italian>
+		<Spanish>Panguipulli</Spanish>
+		<Japanese>&#12497;&#12531;&#12462;&#12503;&#12472;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_LONQUIMAY</Tag>
+		<English>Lonquimay</English>
+		<French>Lonquimay</French>
+		<German>Lonquimay</German>
+		<Italian>Lonquimay</Italian>
+		<Spanish>Lonquimay</Spanish>
+		<Japanese>&#12525;&#12531;&#12461;&#12510;&#12452;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_NAHUELBUTA</Tag>
+		<English>Nahuelbuta</English>
+		<French>Nahuelbuta</French>
+		<German>Nahuelbuta</German>
+		<Italian>Nahuelbuta</Italian>
+		<Spanish>Nahuelbuta</Spanish>
+		<Japanese>&#12490;&#12454;&#12456;&#12523;&#12502;&#12479;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_VILLARRICA</Tag>
+		<English>Villarrica</English>
+		<French>Villarrica</French>
+		<German>Villarrica</German>
+		<Italian>Villarrica</Italian>
+		<Spanish>Villarrica</Spanish>
+		<Japanese>&#12499;&#12472;&#12515;&#12522;&#12459;</Japanese>
+	</TEXT>
 </Civ4GameText>

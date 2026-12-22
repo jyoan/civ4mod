@@ -817,6 +817,15 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_NEW_FRONTIER`（ニューフロンティア、短縮名「フロンティア」） | ケネディの志向。`KnownTechCost/iUnknownModifier` -15、`BuildingEffects/iGlobalSpaceProductionModifier` 50、`Spaceship/iLaunchDelayPercent` -25・`iLaunchSuccessChange` 10。Python のフックはないので `Help` はない |
 | `LEADER_FREDERICK_II`（フリードリヒ2世） | 神聖ローマの 2 人目の指導者（2026-12-13。シャルルマーニュの複製）。遺産の重み 25（カステル・デル・モンテ）、平和の重み 8（戦わずにエルサレムを得た十字軍）、ほかの宗教への態度 -2 を 0（宗教を問わない宮廷）、好きな社会制度は官僚制（メルフィ憲章）、好きな宗教なし（何度も破門された）。フレーバーは科学 5・文化 2。ほかの性格の値はシャルルマーニュのまま。外交の音楽はシャルルマーニュ、絵は 2D の一枚絵（`ART_DEF_LEADER_FREDERICK_II`）。志向は哲学・海洋・世界の驚異 |
 | `TRAIT_STUPOR_MUNDI`（世界の驚異、短縮名「驚異」） | フリードリヒ2世の志向。`IgnoreTechPrereqs/iEras` 1。`Help` はない |
+| `CIVILIZATION_MAPUCHE`（マプチェ族） | 新しい文明（2026-12-22。Civ6 の施設とユニットを取り入れた）。初期技術は狩猟・農業、色は `PLAYERCOLOR_DARK_GREEN`、旗・都市・ユニットの見た目と声はネイティブ・アメリカン（`ART_DEF_CIVILIZATION_NATIVE_AMERICA`・`ARTSTYLE_SOUTH_AMERICA`）、都市名 14（首都はアラウコ）。固有ユニットはマロン襲撃隊、固有建造物はなし、固有の施設はチェママル |
+| `LEADER_LAUTARO`（ラウタロ） | マプチェの指導者。シャカの複製（AI の性格）で、絵と外交の音楽はシッティング・ブル（`ART_DEF_LEADER_SITTING_BULL`）。好みの社会制度は地方分権。攻撃志向・防衛志向・敵に学ぶ |
+| `TRAIT_ARAUCO_RESISTANCE`（アラウコの抵抗、短縮名「抵抗」） | マプチェの文明の志向。`FreePromotionSets` で陸の全兵科に `PROMOTION_ARAUCO_RESISTANCE`。`BUILD_CHEMAMULL` の前提 |
+| `TRAIT_LEARN_FROM_ENEMY`（敵に学ぶ、短縮名「学」） | ラウタロの志向。`FreePromotionSets` で陸の全兵科に `PROMOTION_LAUTARO_SPOILS` |
+| `PROMOTION_ARAUCO_RESISTANCE`（アラウコの抵抗） | `ConditionalCombat/TechGap`: `iPerTechCost` 1、`iMax` 30。`UnitCombats` は空。ボタンは戦闘術Ⅰ |
+| `PROMOTION_LAUTARO_SPOILS`（敵に学ぶ） | `CombatSpoils/CostCommercePercents` 研究 50、`iExperiencePercent` 100、`bUpgradeToLoser` 1、`CombatPromotions/iStealCount` -1。`UnitCombats` は空。ボタンは戦闘術Ⅲ |
+| `PROMOTION_MALON`（マロン） | `ConditionalCombat/iForeignTerritory` 25、`Pillage/bNoMoveCost` 1。マロン襲撃隊の `FreePromotions`。ボタンは水陸両用 |
+| `UNIT_MAPUCHE_MALON`（マロン襲撃隊） | マプチェの固有の騎乗弓兵（複製に `PROMOTION_MALON`）。3D とボタンは騎乗弓兵のまま |
+| `IMPROVEMENT_CHEMAMULL`・`BUILD_CHEMAMULL`（チェママル） | 新しい施設と作業（2026-12-22）。丘・森・川沿い（`bHillsMakesValid`・`FeatureMakesValids` の森・`bRiverSideMakesValid`。森は残す）、`iMaxPerCity` 1、`iCulture` 2・`iCultureRange` 1、`AdjacentFeatureYieldChanges` 森で商業 +1、`AdjacentPeakYieldChanges` 商業 +1。作業は神秘主義、`iTime` 400、`PrereqOrTraits` `TRAIT_ARAUCO_RESISTANCE`、`UnitsFromBuild` `BUILD_FARM`。見た目は森林保護区（`ART_DEF_IMPROVEMENT_FOREST_PRESERVE`）、ボタンは森林保護区の作業 |
 
 ## 確認の記録
 

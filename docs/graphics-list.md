@@ -573,3 +573,14 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 |---|---|---|---|
 | `Assets/Art/Units/VandalFleet/VandalFleet_256.dds` | `art-src/vandal/handoff/Art/Units/VandalFleet/` | 256×256、DXT3、ミップマップは 1×1 まで | 帆（画像の上半分の左側と中央、巻いた帆を含む）の生成り色の部分を、暗い赤にする。透明な縞はゲームが文明の色を塗る場所なので、アルファを 1 ピクセルも変えない。船体・甲板・櫂は変えない |
 | `Assets/Art/Units/DoubleCanoe/DoubleCanoePaddler_128.dds` | `art-src/hawaii/handoff/Art/Units/DoubleCanoe/` | 128×128、DXT3、ミップマップは 4×4 まで | 漕ぎ手の服がアステカ風なので、ハワイの漕ぎ手にする（首飾り・腕輪・羽の飾りをやめ、素肌と赤と黄の腰布。羽の飾りは形が残るので、髪になじむ暗い色にした）。部品の配置（UV）は動かさない。アルファは変えない |
+
+## T. マプチェ（2026-12-22。未依頼）
+
+今は既存の絵を借りている。専用の絵を頼むときの一覧。
+
+| もの | 今の絵 | メモ |
+|---|---|---|
+| 旗・文明のボタン（`CIVILIZATION_MAPUCHE`） | ネイティブ・アメリカン | 新しい `ART_DEF_CIVILIZATION_MAPUCHE` が要る |
+| 指導者の絵とボタン（`LEADER_LAUTARO`） | シッティング・ブル | 16 世紀のマプチェの若い戦士の指導者 |
+| マロン襲撃隊（`UNIT_MAPUCHE_MALON`） | 騎乗弓兵 | 3D とボタン |
+| チェママル（`IMPROVEMENT_CHEMAMULL`） | 森林保護区 | 木彫りの人の像。3D とボタン |

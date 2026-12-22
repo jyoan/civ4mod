@@ -1746,5 +1746,28 @@
 			<UnitsFromBuild>BUILD_FARM</UnitsFromBuild>
 			<bFromAdjacentPlot>1</bFromAdjacentPlot>
 		</BuildInfo>
+		<BuildInfo>
+			<Type>BUILD_CHEMAMULL</Type>
+			<Description>TXT_KEY_BUILD_CHEMAMULL</Description>
+			<Help/>
+			<PrereqTech>TECH_MYSTICISM</PrereqTech>
+			<iTime>400</iTime>
+			<iCost>0</iCost>
+			<bKill>0</bKill>
+			<ImprovementType>IMPROVEMENT_CHEMAMULL</ImprovementType>
+			<RouteType>NONE</RouteType>
+			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
+			<FeatureStructs/>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<Button>,Art/Interface/Buttons/TerrainFeatures/Forest.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,4,14</Button>
+			<PrereqOrTraits>
+				<TraitType>TRAIT_ARAUCO_RESISTANCE</TraitType>
+			</PrereqOrTraits>
+			<UnitsFromBuild>BUILD_FARM</UnitsFromBuild>
+		</BuildInfo>
 	</BuildInfos>
 </Civ4BuildInfos>

@@ -5425,5 +5425,43 @@
 			</Shipwreck>
 			<Button>Art/Interface/Buttons/Promotions/PROMOTION_SHIPWRECK_LORE.dds</Button>
 		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_ARAUCO_RESISTANCE</Type>
+			<Description>TXT_KEY_PROMOTION_ARAUCO_RESISTANCE</Description>
+			<ConditionalCombat>
+				<TechGap>
+					<iPerTechCost>1</iPerTechCost>
+					<iMax>30</iMax>
+				</TechGap>
+			</ConditionalCombat>
+			<Button>,Art/Interface/Buttons/Promotions/Combat1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,8,2</Button>
+		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_LAUTARO_SPOILS</Type>
+			<Description>TXT_KEY_PROMOTION_LAUTARO_SPOILS</Description>
+			<CombatPromotions>
+				<iStealCount>-1</iStealCount>
+			</CombatPromotions>
+			<CombatSpoils>
+				<CostCommercePercents>
+					<iCommerce>0</iCommerce>
+					<iCommerce>50</iCommerce>
+				</CostCommercePercents>
+				<iExperiencePercent>100</iExperiencePercent>
+				<bUpgradeToLoser>1</bUpgradeToLoser>
+			</CombatSpoils>
+			<Button>,Art/Interface/Buttons/Promotions/Combat3.dds,Art/Interface/Buttons/Promotions_Atlas.dds,2,6</Button>
+		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_MALON</Type>
+			<Description>TXT_KEY_PROMOTION_MALON</Description>
+			<ConditionalCombat>
+				<iForeignTerritory>25</iForeignTerritory>
+			</ConditionalCombat>
+			<Pillage>
+				<bNoMoveCost>1</bNoMoveCost>
+			</Pillage>
+			<Button>,Art/Interface/Buttons/Promotions/Amphibious.dds,Art/Interface/Buttons/Promotions_Atlas.dds,3,1</Button>
+		</PromotionInfo>
 	</PromotionInfos>
 </Civ4PromotionInfos>
