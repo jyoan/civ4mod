@@ -598,30 +598,30 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_TECH_GAP_PER_TECH_COMBAT</Tag>
-		<English>[ICON_BULLET]%D1%%[ICON_STRENGTH] for each technology the enemy knows more than you</English>
-		<French>[ICON_BULLET]%D1%%[ICON_STRENGTH] for each technology the enemy knows more than you</French>
-		<German>[ICON_BULLET]%D1%%[ICON_STRENGTH] for each technology the enemy knows more than you</German>
-		<Italian>[ICON_BULLET]%D1%%[ICON_STRENGTH] for each technology the enemy knows more than you</Italian>
-		<Spanish>[ICON_BULLET]%D1%%[ICON_STRENGTH] for each technology the enemy knows more than you</Spanish>
-		<Japanese>[ICON_BULLET]&#30456;&#25163;&#12398;&#12411;&#12358;&#12364;&#22810;&#12367;&#25345;&#12388;&#25216;&#34899; 1 &#20491;&#12395;&#12388;&#12365;[ICON_STRENGTH] %D1%%</Japanese>
+		<English>[ICON_BULLET]%D1%%[ICON_STRENGTH] for each technology you are behind the enemy</English>
+		<French>[ICON_BULLET]%D1%%[ICON_STRENGTH] for each technology you are behind the enemy</French>
+		<German>[ICON_BULLET]%D1%%[ICON_STRENGTH] for each technology you are behind the enemy</German>
+		<Italian>[ICON_BULLET]%D1%%[ICON_STRENGTH] for each technology you are behind the enemy</Italian>
+		<Spanish>[ICON_BULLET]%D1%%[ICON_STRENGTH] for each technology you are behind the enemy</Spanish>
+		<Japanese>[ICON_BULLET]&#25216;&#34899;&#12364;&#30456;&#25163;&#12424;&#12426;&#36933;&#12428;&#12390;&#12356;&#12427;&#12392;&#12365;&#12289;&#36933;&#12428;&#12390;&#12356;&#12427;&#25216;&#34899; 1 &#20491;&#12395;&#12388;&#12365;[ICON_STRENGTH] %D1%%</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_TECH_GAP_PER_COST_COMBAT</Tag>
-		<English>[ICON_BULLET]%D1%%[ICON_STRENGTH] for each average technology of research cost the enemy knows more than you</English>
-		<French>[ICON_BULLET]%D1%%[ICON_STRENGTH] for each average technology of research cost the enemy knows more than you</French>
-		<German>[ICON_BULLET]%D1%%[ICON_STRENGTH] for each average technology of research cost the enemy knows more than you</German>
-		<Italian>[ICON_BULLET]%D1%%[ICON_STRENGTH] for each average technology of research cost the enemy knows more than you</Italian>
-		<Spanish>[ICON_BULLET]%D1%%[ICON_STRENGTH] for each average technology of research cost the enemy knows more than you</Spanish>
-		<Japanese>[ICON_BULLET]&#30456;&#25163;&#12398;&#12411;&#12358;&#12364;&#22810;&#12367;&#25345;&#12388;&#25216;&#34899;&#12398;&#36027;&#29992;&#12364;&#12289;&#24179;&#22343;&#30340;&#12394;&#25216;&#34899; 1 &#20491;&#20998;&#12395;&#12388;&#12365;[ICON_STRENGTH] %D1%%</Japanese>
+		<English>[ICON_BULLET]%D1%%[ICON_STRENGTH] for each average technology you are behind the enemy (the research cost of the technologies it knows and you do not, counted in average technologies)</English>
+		<French>[ICON_BULLET]%D1%%[ICON_STRENGTH] for each average technology you are behind the enemy (the research cost of the technologies it knows and you do not, counted in average technologies)</French>
+		<German>[ICON_BULLET]%D1%%[ICON_STRENGTH] for each average technology you are behind the enemy (the research cost of the technologies it knows and you do not, counted in average technologies)</German>
+		<Italian>[ICON_BULLET]%D1%%[ICON_STRENGTH] for each average technology you are behind the enemy (the research cost of the technologies it knows and you do not, counted in average technologies)</Italian>
+		<Spanish>[ICON_BULLET]%D1%%[ICON_STRENGTH] for each average technology you are behind the enemy (the research cost of the technologies it knows and you do not, counted in average technologies)</Spanish>
+		<Japanese>[ICON_BULLET]&#25216;&#34899;&#12364;&#30456;&#25163;&#12424;&#12426;&#36933;&#12428;&#12390;&#12356;&#12427;&#12392;&#12365;&#12289;&#36933;&#12428;&#65288;&#30740;&#31350;&#36027;&#29992;&#12434;&#24179;&#22343;&#30340;&#12394;&#25216;&#34899;&#12398;&#20491;&#25968;&#12395;&#30452;&#12375;&#12383;&#12418;&#12398;&#65289; 1 &#20491;&#20998;&#12395;&#12388;&#12365;[ICON_STRENGTH] %D1%%</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_TECH_GAP_MAX</Tag>
-		<English>[ICON_BULLET]Up to +%d1%%[ICON_STRENGTH] from the technology gap</English>
-		<French>[ICON_BULLET]Up to +%d1%%[ICON_STRENGTH] from the technology gap</French>
-		<German>[ICON_BULLET]Up to +%d1%%[ICON_STRENGTH] from the technology gap</German>
-		<Italian>[ICON_BULLET]Up to +%d1%%[ICON_STRENGTH] from the technology gap</Italian>
-		<Spanish>[ICON_BULLET]Up to +%d1%%[ICON_STRENGTH] from the technology gap</Spanish>
-		<Japanese>[ICON_BULLET]&#25216;&#34899;&#12398;&#24046;&#12395;&#12424;&#12427;[ICON_STRENGTH]&#12399;&#26368;&#22823;+%d1%%</Japanese>
+		<English>[ICON_BULLET]Up to +%d1%%[ICON_STRENGTH] from being behind in technology</English>
+		<French>[ICON_BULLET]Up to +%d1%%[ICON_STRENGTH] from being behind in technology</French>
+		<German>[ICON_BULLET]Up to +%d1%%[ICON_STRENGTH] from being behind in technology</German>
+		<Italian>[ICON_BULLET]Up to +%d1%%[ICON_STRENGTH] from being behind in technology</Italian>
+		<Spanish>[ICON_BULLET]Up to +%d1%%[ICON_STRENGTH] from being behind in technology</Spanish>
+		<Japanese>[ICON_BULLET]&#25216;&#34899;&#12398;&#36933;&#12428;&#12395;&#12424;&#12427;[ICON_STRENGTH]&#12399;&#26368;&#22823;+%d1%%</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_REVENGE_COMBAT</Tag>
