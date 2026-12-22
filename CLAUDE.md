@@ -191,3 +191,4 @@ Civ4 本体が MSVC 7.1 ランタイムなので、**新しい MSVC や Windows 
 
 - タグを足したら `docs/tags/` の該当ファイルと `docs/test-data*.md` を更新する（項目の形は `docs/xml-tags.md`）。ユーザーが動作確認したら `docs/test-log.md` に 1 行足す（コミットの前）
 - docs のファイルも UTF-8・CRLF
+- ユーザーが Trait Workshop の v3 計画または v3 開発の開始を指示したら、最初に `docs/planning/v3-civilizations.md` を読み、文明・指導者の保留項目を優先順に提示する。具体案は未確定。実装の指示があるまで改修しない
