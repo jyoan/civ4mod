@@ -48,7 +48,7 @@ XML を書いたことがなくても大丈夫です。この 2 つから始め�
 
 | 章 | 内容 |
 |---|---|
-| [misc.md](misc.md) | ゲームオプション、AI 観戦、ゲーム中の志向の付け外し、`GlobalDefinesAlt.xml` の値、BtS 本体の修正（Unofficial Patch を含む）、画面の表示の追加。 |
+| [misc.md](misc.md) | ゲームオプション、AI 観戦、ゲーム中の志向の付け外し、`GlobalDefinesAlt.xml` の値、AI の重み（`iAIWeight`）、BtS 本体の修正（Unofficial Patch を含む）、画面の表示の追加。 |
 | [labyrinth-walls.md](labyrinth-walls.md) | 迷宮の壁を万里の長城の絵にする（モジュール `EdgeWalls`）。 |
 | [python-api.md](python-api.md) | フックから Mod の仕組みを動かす Python の関数: 志向、迷宮の壁、破門と十字軍、ユニットの貸与、態度、寝返るユニット、施設の変化。マルチプレイで呼んでよい場所。 |
 | [porting.md](porting.md) | この Mod の C++ をほかの DLL Mod に組み込む: Mod のファイル、BtS のファイルの変更、都市圏の半径と列挙型、セーブ、XML、Python、ビルド。 |
@@ -61,6 +61,7 @@ XML を書いたことがなくても大丈夫です。この 2 つから始め�
 | 文明に新しいボーナスや新しいルールを与える | 志向の章。上の表から分野を探す。 |
 | 出来事が起きたときに 1 回だけ何かをする（都市の建設、技術の獲得、宣戦など） | `actions.md`（志向・ユニット・昇進・建物など 10 種類。Python なし）、`trait-hooks.md`（志向。Python）、`improvement-civic.md` の末尾のフック（技術・社会制度）。 |
 | 固有の建物・ユニット・施設・社会制度・資源を作る | `building-civ.md`、`unit.md`、`improvement-civic.md`（固有版は `PrereqOrTraits` か置換のタグ）。 |
+| AI に自分の Info を選ばせる（避けさせる） | `misc.md`（`iAIWeight`）、`actions.md`（`iAIValue`）。 |
 | 戦闘を変える昇進を作る | `promotion-combat.md`、`promotion.md`。 |
 | 呪文やユニットの行動を足す | `spell.md`。 |
 | 地図で効果を変える（新世界・海外・遠方） | `trait-territory.md`。 |

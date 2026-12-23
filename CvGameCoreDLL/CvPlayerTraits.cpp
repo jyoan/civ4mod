@@ -987,6 +987,11 @@ CvActionRecordList& CvPlayer::getActionRecords()
 	return m_kActionRecords;
 }
 
+const CvActionRecordList& CvPlayer::getActionRecords() const
+{
+	return m_kActionRecords;
+}
+
 // An expression of a trait, a unit, a promotion, a building, a tech or a civic: calls onTraitHook (CvTraitInterface.py), onUnitHook or
 // onInfoHook (CvHookInterface.py) with szTag, szExpression, pPlayer, the number of the info (-1 for a unit) and the arguments of kArgs
 // in order; onInfoHook (the buildings, techs and civics) with the kind ("Building") in front of them.

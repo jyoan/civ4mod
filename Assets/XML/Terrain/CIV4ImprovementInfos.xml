@@ -3044,6 +3044,20 @@
 				<Action>
 					<When>OnBuilt</When>
 					<If>
+						<PlotCondition>
+							<Terrains>
+								<TerrainType>TERRAIN_PLAINS</TerrainType>
+							</Terrains>
+						</PlotCondition>
+					</If>
+					<Do>
+						<iGold>-1</iGold>
+					</Do>
+					<iAIValue>-3000</iAIValue>
+				</Action>
+				<Action>
+					<When>OnBuilt</When>
+					<If>
 						<UnitCondition>
 							<UnitClasses>
 								<UnitClassType>UNITCLASS_WORKER</UnitClassType>

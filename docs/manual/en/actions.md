@@ -45,7 +45,7 @@ The help shows: "When you build Granary or Aqueduct: +1 population".
 - **All** the effects in `Do` happen. The tags in `If` and `Do` can be in any order.
 - For "A or B", write two Actions.
 - The Actions of an event run in the order of the XML, before the Python hook of the same event.
-- The AI gets the same effects. It does not plan for them.
+- The AI gets the same effects. It does not plan for them. How much the AI wants a building or a promotion for them can be written with `iAIValue` (see "The value for the AI" below).
 - An Action does not start again while it is running. For example, an Action of `OnCultureExpansion` that gives culture does not go on forever.
 
 ## When: the events
@@ -111,7 +111,7 @@ The right column is the Python hook of the same event (`PyOnBuilt` etc., tags of
 - Nothing runs for the techs and civics a game starts with, nor in the World Builder.
 - The counts (`iEveryTimes`, `iMaxTimes`, `bOncePerTurn`) of `OnBuilt` and `OnBeginTurn` of a building are for **each city** (a city that changes hands counts again as a new one). `OnCityAcquired`, `OnCityLost`, the techs and the civics count for each player.
 - `CityCondition` is checked on the city of the event (the capital for techs and civics). New units appear in the city of the event (the capital for techs and civics).
-- The AI gets the effects too.
+- The AI gets the effects too. How much it wants the Info for them can be written with `iAIValue` (see "The value for the AI" below).
 
 ### The events of religions, corporations, projects and improvements
 
@@ -133,7 +133,7 @@ Written in `ReligionInfo`, `CorporationInfo`, `ProjectInfo` and `ImprovementInfo
 - Nothing runs before the game starts or in the World Builder. All the counts are for each player.
 - `CityCondition` and the place of new units are those of the city of the event (the capital for an improvement).
 - They run at the same place as `OnReligionFounded`, `OnReligionSpread`, `OnCorporationFounded`, `OnCorporationSpread` and `OnProjectBuilt` of the traits, after them.
-- The AI gets the effects too.
+- The AI gets the effects too. How much it wants the Info for them can be written with `iAIValue` (see "The value for the AI" below).
 
 ## If: the conditions
 
@@ -318,6 +318,37 @@ Only for the events with a tile (the same as for `PlotCondition`). First things 
 - Every number can be negative (the units and `iGoldenAgePercent` only positive). A loss takes at most what is there.
 - `<bHidden>1</bHidden>` in `<Action>` (next to `Do`): no line in the help.
 - The `Actions` of a unit and of the promotions it has are also in the text that appears when you point at the unit in the game. `OnCreated` and the `OnPromoted` of a promotion are left out there, because they are already over (the Civilopedia shows them).
+
+## The value for the AI (iAIValue)
+
+The AI chooses buildings, promotions and so on without counting the effects of `Actions`. `iAIValue` (int), the last element of `<Action>` (after `Do` and `bHidden`), is added to the value of the Info when the AI chooses. A negative number makes it smaller.
+
+```xml
+<Action>
+	<When>OnBeginTurn</When>
+	<If>
+		<StateReligion>RELIGION_BUDDHISM</StateReligion>
+	</If>
+	<Do>
+		<iCulture>5</iCulture>
+	</Do>
+	<iAIValue>40</iAIValue>
+</Action>
+```
+
+In a building, this makes the building worth 40 more, only for an AI player whose state religion is Buddhism.
+
+- The size of the number is the same as that of `iAIWeight` of the Info (for a civic it is multiplied by the number of cities). [misc.md](misc.md) has the usual sizes ("The weights for the AI"). Without a condition, `iAIWeight` does the same.
+- Only the conditions of `If` that are known before the event are checked, at the time when the AI chooses. The value of an Action that does not meet them is not added.
+  - The conditions of the player (at war, the state religion, the era, the civics, the technologies, the number of cities and so on).
+  - `CityCondition`: the city, for a building, a project or a corporation. The capital, for an event without a city.
+  - `UnitCondition`: the unit that gets the promotion. `iMinLevel` and `bWounded` are not checked.
+  - `PlotCondition`: the tile of the improvement, or the tile of the city for a building. `Improvements` is not checked.
+  - `iMaxTimes`: an Action that is used up has no value any more.
+- `iChance`, `PyCondition`, `OpponentCondition`, `bConquest` and the like are not checked. For an effect with a chance of 20%, write a number that is smaller in the same way.
+- An effect that happens once, such as `OnAdopt` of a civic, is also counted while the civic is adopted (otherwise the AI would change its civics again and again). When the effect happens only once in a game, add `iMaxTimes`.
+- It does nothing in the `Actions` of a trait, because the AI does not choose traits.
+- It is not shown in the help text.
 
 ## Examples
 

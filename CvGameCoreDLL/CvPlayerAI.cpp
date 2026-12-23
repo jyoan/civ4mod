@@ -4598,6 +4598,7 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAs
 								}
 
 								iValue += GC.getTechInfo((TechTypes)iI).getAIWeight();
+								iValue += GC.getTechInfo((TechTypes)iI).getEvents().getActions().AI_getValue(*this, iI);	// iAIValue of the Actions (added by Trait Workshop)
 
 								if (!isHuman())
 								{
@@ -8139,6 +8140,7 @@ int CvPlayerAI::AI_unitValue(UnitTypes eUnit, UnitAITypes eUnitAI, CvArea* pArea
 	iValue = 1;
 
 	iValue += GC.getUnitInfo(eUnit).getAIWeight();
+	iValue += GC.getUnitInfo(eUnit).getEvents().getActions().AI_getValue(*this, eUnit);	// iAIValue of the Actions (added by Trait Workshop)
 	
 	int iFastMoverMultiplier;
 
@@ -9241,6 +9243,7 @@ int CvPlayerAI::AI_corporationValue(CorporationTypes eCorporation, CvCity* pCity
 	}
 	iBonusValue *= 3;
 	iBonusValue += kCorp.getAIWeight();	// iAIWeight (added by Trait Workshop)
+	iBonusValue += kCorp.getEvents().getActions().AI_getValue(*this, eCorporation, pCity);	// iAIValue of the Actions (added by Trait Workshop)
 	
 	return iBonusValue;
 }
@@ -9532,6 +9535,7 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 	iValue = (getNumCities() * 6);
 
 	iValue += (GC.getCivicInfo(eCivic).getAIWeight() * getNumCities());
+	iValue += (kCivic.getEvents().getActions().AI_getValue(*this, eCivic) * getNumCities());	// iAIValue of the Actions (added by Trait Workshop)
 
 	iValue += (getCivicPercentAnger(eCivic) / 10);
 
@@ -9960,6 +9964,7 @@ int CvPlayerAI::AI_religionValue(ReligionTypes eReligion) const
 	}
 
 	iValue += GC.getReligionInfo(eReligion).getAIWeight();	// iAIWeight (added by Trait Workshop)
+	iValue += GC.getReligionInfo(eReligion).getEvents().getActions().AI_getValue(*this, eReligion);	// iAIValue of the Actions (added by Trait Workshop)
 
 	return iValue;
 }

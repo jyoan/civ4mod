@@ -22,7 +22,7 @@
 - `Do/Python` と `If/PyCondition` は `CvPlayer::evalHookPython` からフックと同じ `onTraitHook`・`onUnitHook`（条件は `isTraitHookTrue`・`isUnitHookTrue`）に渡す。タグは `Py` なしの `OnCityFounded`。間違いの場所は `Actions/OnCityFounded`、条件なら `Actions/OnCityFounded/PyCondition` と出る。`PyCondition` はほかの条件のあとに評価する。
 - `UnitCondition`・`OpponentCondition`・`PlotCondition` と、ユニット・タイルへの効果は、志向でも使える（出来事にユニットやタイルがあるとき）。死ぬユニット（引数の種類 `ACTION_ARG_DYING_UNIT`・`ACTION_ARG_DYING_ENEMY`・`ACTION_ARG_VICTIM`）への効果は、読み込みのときにエラーにする。
 - 新しいユニットの場所: 出来事に都市があればその都市、なければ自分のユニットのタイル、どちらもなければ首都（`isActionUnitsAtUnit`）。
-- AI は効果を得るが、狙って行動しない。
+- AI は効果を得るが、狙って行動しない。Info を選ぶときの価値は `iAIValue`（下の項目）で書ける。
 - 検証: 志向 `TRAIT_TEST_ACTIONS`・社会制度 `CIVIC_TEST_ACTIONS`（`docs/test-data.md`）。
 
 ## `UnitInfo/Actions`・`PromotionInfo/Actions`、`PyOnCreated` などユニットのフック（11 個。あとで 2 個足して 13 個）
@@ -97,3 +97,21 @@
 - 引数の `Religions`・`Corporations`（「宗教」「企業」のリスト）で広めたものを絞れる。`pCity` は広めた先の都市で、持ち主が別の文明のこともある（`CityCondition` はその都市で判定する）。
 - 説明文: 自動（`TXT_KEY_ACTION_UNIT_SPREAD_RELIGION`・`_CORPORATION`）。
 - 検証: `UNIT_TEST_MISSIONARY`（資金 +81）、`UNIT_TEST_EXECUTIVE`（資金 +82）。
+
+## `Action/iAIValue`（AI がその Info を選ぶときの価値）
+
+- ファイル: `Actions` を持つすべての XML（`Action` の最後の要素）
+- 2026-12-23。v3 の「AI を XML で調整する」の段階 2。その Info の `iAIWeight` を足す所で、続けて `iAIValue` の合計を足す（`CvActionList::AI_getValue`）。大きさの単位も `iAIWeight` と同じ（社会制度は都市の数が掛かる）。
+- 足す所: 技術（`AI_bestTech`）・ユニット（`AI_unitValue`）・社会制度（`AI_civicValue`）・宗教（`AI_religionValue`）・企業（`AI_corporationValue`）・建造物（`AI_buildingValueThreshold`。人間のオートの都市では `iAIWeight` と同じく足さない）・プロジェクト（`AI_projectValue`）・施設（`AI_bestPlotBuild`。育つ施設では最後の段階の Info）・昇進（`AI_promotionValue`）。
+- 志向の `Actions` では使わない（AI は志向を選ばない）。check_hooks がエラーにする。
+- 出来事の前にわかる条件を、評価の時点で満たす Action だけを数える（`isActionPossible`）:
+  - プレイヤーの条件（`isConditionalFreeTraitActive`。`PyCondition` は評価しない）
+  - `CityCondition`: 出来事に都市があれば、作る都市（建造物・プロジェクト・企業。技術などで都市がわからないときは満たすとみなす）。なければ、実際の判定と同じく首都
+  - `UnitCondition`: 昇進を得るユニット。`iMinLevel` と `bWounded` は、出来事のときには変わっているので見ない
+  - `PlotCondition`: 施設を作るタイル、都市の出来事では都市のタイル。`Improvements` は、作ると置き換わるので見ない
+  - `iMaxTimes`: 使い切った Action は 0（建造物の `OnBuilt`・`OnBeginTurn` は都市の記録、昇進はユニットの記録、そのほかはプレイヤーの記録）
+- 見ないもの（満たすとみなす）: 出来事の中身の一覧とフラグ、`OpponentCondition`、`iChance`、`iEveryTimes`、`iEveryTurns`、`bOncePerTurn`、`PyCondition`。書く人が、その分小さい値にする。
+- 1 回だけの効果（社会制度の `OnAdopt` など）も、採用中と採用前の両方で数える。片方だけにすると、AI が切り替えを繰り返すため。`iMaxTimes` を付ければ、使い切ったあとはどちらでも 0 になる。
+- 説明文には出さない。
+- キャッシュの形式: `CvTechInfo` `uiFlag=5`、`CvUnitInfo` 10、`CvCivicInfo` 13、`CvBuildingInfo` 21、`CvPromotionInfo` 37、`CvImprovementInfo` 15（`CvActionList::read` の `bAIValues`）
+- 検証: `IMPROVEMENT_TEST_EVENTS`（`docs/test-data-other.md`）

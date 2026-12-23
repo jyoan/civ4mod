@@ -1752,11 +1752,13 @@
 		<element type="Message"/>
 	</ElementType>
 	<ElementType name="bHidden" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iAIValue" content="textOnly" dt:type="int"/>
 	<ElementType name="Action" content="eltOnly">
 		<element type="When"/>
 		<element type="If" minOccurs="0"/>
 		<element type="Do"/>
 		<element type="bHidden" minOccurs="0"/>
+		<element type="iAIValue" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="Actions" content="eltOnly">
 		<element type="Action" minOccurs="0" maxOccurs="*"/>

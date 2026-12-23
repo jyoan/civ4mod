@@ -45,7 +45,7 @@ Action で足りないときは、Python のフック（志向は [trait-hooks.m
 - `Do` に書いた効果は**すべて**起きます。`If` と `Do` の中のタグの順番は自由です。
 - 「A または B のとき」は Action を 2 つ書きます。
 - 同じ出来事の Action は XML の順に動き、そのあとに同じ出来事の Python フックが動きます。
-- AI も同じ効果を得ますが、それを狙って行動することはありません。
+- AI も同じ効果を得ますが、それを狙って行動することはありません。建物や昇進を AI が選ぶときの価値は、`iAIValue` で書けます（下の「AI の価値」）。
 - 動いている最中の Action は、もう一度始まりません。たとえば、`OnCultureExpansion` で文化を得る Action が終わらなくなることはありません。
 
 ## When: 出来事
@@ -111,7 +111,7 @@ Action で足りないときは、Python のフック（志向は [trait-hooks.m
 - ゲーム開始時の技術と社会制度、ワールドビルダーでは起きません。
 - 回数（`iEveryTimes`・`iMaxTimes`・`bOncePerTurn`）は、建造物の `OnBuilt` と `OnBeginTurn` では**都市ごと**に数えます（都市が持ち主を変えると、新しい都市として数え直します）。`OnCityAcquired`・`OnCityLost`、技術、社会制度はプレイヤーごとです。
 - 都市の条件（`CityCondition`）は、出来事の都市に対して調べます（技術と社会制度は首都）。新しいユニットは、出来事の都市に出ます（技術と社会制度は首都）。
-- 効果は AI も受けます。
+- 効果は AI も受けます。AI が選ぶときの価値は `iAIValue` で書けます（下の「AI の価値」）。
 
 ### 宗教・企業・プロジェクト・施設の出来事
 
@@ -133,7 +133,7 @@ Action で足りないときは、Python のフック（志向は [trait-hooks.m
 - ゲーム開始前とワールドビルダーでは起きません。回数は全部プレイヤーごとに数えます。
 - 都市の条件（`CityCondition`）と新しいユニットの出る場所は、出来事の都市（施設は首都）です。
 - 志向の `OnReligionFounded`・`OnReligionSpread`・`OnCorporationFounded`・`OnCorporationSpread`・`OnProjectBuilt` と同じ所で起き、志向のほうが先です。
-- 効果は AI も受けます。
+- 効果は AI も受けます。AI が選ぶときの価値は `iAIValue` で書けます（下の「AI の価値」）。
 
 ## If: 条件
 
@@ -318,6 +318,37 @@ Action で足りないときは、Python のフック（志向は [trait-hooks.m
 - どの数値も負にできます（ユニットの数と `iGoldenAgePercent` は正だけ）。減る量は、今ある量までです。
 - `<Action>` の中（`Do` の隣）に `<bHidden>1</bHidden>` を書くと、説明文に出ません。
 - ユニットの `Actions` と、そのユニットが持っている昇進の `Actions` は、ゲーム中にユニットを指したときの説明にも出ます。もう終わっている `OnCreated` と、昇進の `OnPromoted` は出ません（ペディアには出ます）。
+
+## AI の価値（iAIValue）
+
+AI は、`Actions` の効果を計算に入れずに建物や昇進を選びます。`<Action>` の最後（`Do`・`bHidden` の後）に `iAIValue`（整数）を書くと、AI がその Info を選ぶときの評価値に足します。負なら減ります。
+
+```xml
+<Action>
+	<When>OnBeginTurn</When>
+	<If>
+		<StateReligion>RELIGION_BUDDHISM</StateReligion>
+	</If>
+	<Do>
+		<iCulture>5</iCulture>
+	</Do>
+	<iAIValue>40</iAIValue>
+</Action>
+```
+
+建物に書くと、国教が仏教の AI だけが、この建物の価値を 40 高く見積もります。
+
+- 数の大きさは、その Info の `iAIWeight` と同じです（社会制度は都市の数が掛かります）。目安は [misc.md](misc.md) の「AI の重み」にあります。条件が要らないなら、`iAIWeight` に書いても同じです。
+- `If` の条件のうち、出来事の前にわかるものだけを、AI が選ぶ時点で調べます。満たしていない Action の価値は足しません。
+  - プレイヤーの条件（戦争中、国教、時代、社会制度、技術、都市の数など）。
+  - `CityCondition`: 建物・プロジェクト・企業では、その都市。都市のない出来事では首都。
+  - `UnitCondition`: 昇進で、そのユニット。`iMinLevel` と `bWounded` は調べません。
+  - `PlotCondition`: 施設では、作るタイル。建物では、都市のタイル。`Improvements` は調べません。
+  - `iMaxTimes`: もう使い切った Action の価値は足しません。
+- `iChance`・`PyCondition`・`OpponentCondition`・`bConquest` などは調べません。確率 20% の効果なら、その分だけ小さい数を書いてください。
+- 社会制度の `OnAdopt` のように 1 回だけの効果は、採用中も価値に数えます（数えないと、AI が社会制度の切り替えを繰り返します）。1 ゲームに 1 回だけの効果なら `iMaxTimes` を付けてください。
+- 志向の `Actions` では働きません。AI は志向を選ばないからです。
+- 説明文には出ません。
 
 ## 例
 

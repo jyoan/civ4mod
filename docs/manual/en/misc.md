@@ -1,6 +1,6 @@
 # Game options, features without tags, game rules and fixes
 
-This chapter is about the parts of the mod that are not tags of an Info: the game options, the AI observe mode, giving and taking traits during the game, the rules in `GlobalDefinesAlt.xml`, the fixes to the base game, and the additions to the screens. The regions are described in `trait-territory.md`, and the tags that give or exchange basic traits (`TraitGain`) are in `trait-military.md`.
+This chapter is about the parts of the mod that do not fit in the other chapters: the game options, the AI observe mode, giving and taking traits during the game, the rules in `GlobalDefinesAlt.xml`, the weights for the AI (`iAIWeight`), the fixes to the base game, and the additions to the screens. The regions are described in `trait-territory.md`, and the tags that give or exchange basic traits (`TraitGain`) are in `trait-military.md`.
 
 ## Game options
 
@@ -80,6 +80,23 @@ The mod puts the following values in `Assets\XML\GlobalDefinesAlt.xml`. Write a 
 | `REGION_MIN_LAND_PLOTS` | 10 | A region with fewer land tiles than this joins the nearest large region (`trait-territory.md`). The regions are computed when the game starts, so changing it in the middle of a game changes nothing. |
 | `REGION_DISTANT_PERCENT` | 30 | A tile whose distance from the capital is at least this % of the largest distance of the map is "distant from the capital". It is also used for the "distant cities" of `Regions/iDistantTradeRouteModifier` (the distance between the two cities of the trade route). |
 | `NUM_CORPORATION_PREREQ_BONUSES` | 6 | The number of resources a corporation can need (BtS: 5). See `corporation.md`. |
+
+## The weights for the AI (iAIWeight)
+
+`iAIWeight` (int) is added to the value of the Info when the AI chooses (a negative number makes it smaller). In BtS only the technologies, units, civics and buildings have it. In this mod the following Infos have it too. It is always the last element of the Info.
+
+| Tag | Where it is used | The usual size of the values |
+|---|---|---|
+| `PromotionInfo/iAIWeight` | When a promotion is chosen. | 10 to 50 |
+| `ImprovementInfo/iAIWeight` | When a worker chooses the improvement of a tile of a city. It also works for the automated workers of a human player. | 100 to 300, and 1,000 or more for an improvement that connects a resource |
+| `ProjectInfo/iAIWeight` | When a project is chosen. | 10 to 100 |
+| `ReligionInfo/iAIWeight` | When the state religion is chosen, only while the religion is in a city of the player. | The number of cities of the world with the religion plus the population of your cities with it, and 1.5 times that or more with the holy city |
+| `CorporationInfo/iAIWeight` | When the AI compares the corporations for a city, and where it sends the executives. | 30,000 for each food or production per turn, 18,000 for each gold or research |
+
+- The AI does not count the effects that are written with `Actions` or with Python hooks. Make up for them with this number. To add a value only under a condition, use `iAIValue` of the `Actions` (see "The value for the AI" in [actions.md](actions.md)).
+- For an improvement that grows (from a cottage to a town), only the value of the last stage (the town) is used, the same as in `ImprovementWeightModifiers` of the leaders.
+- It is not shown in the help text.
+- Python: `getAIWeight()` of each Info.
 
 ## Fixes to the base game
 

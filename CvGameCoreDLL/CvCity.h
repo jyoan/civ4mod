@@ -351,6 +351,7 @@ public:
 	void doRevealedWonderAnnouncement();								// added by Trait Workshop
 	void doBuildingEvent(BuildingTypes eBuilding, BuildingEventTypes eEvent);	// added by Trait Workshop: OnBuilt / OnBeginTurn (CvInfoEvents.h)
 	CvActionRecordList& getActionRecords();		// added by Trait Workshop: the counts of the Actions of the buildings
+	const CvActionRecordList& getActionRecords() const;	// added by Trait Workshop
 	bool isBuildingChangeActive(int iSourceType, int iSource) const;	// added by Trait Workshop
 	int getBuildingChangeTotal(BuildingTypes eBuilding, int iEffect, int iIndex) const;	// added by Trait Workshop: for one building
 	void updateBuildingChangeSpecialists();							// added by Trait Workshop

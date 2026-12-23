@@ -1,6 +1,6 @@
 # ゲームオプション・タグのない機能・ゲームルール・修正
 
-この章は、Info のタグではない部分をまとめています。ゲームオプション、AI 観戦、ゲーム中の志向の付け外し、`GlobalDefinesAlt.xml` のルール、BtS 本体の修正、画面の表示の追加です。地域区分は `trait-territory.md`、基本志向を得る・入れ替えるタグ（`TraitGain`）は `trait-military.md` にあります。
+この章は、ほかの章に入らない部分をまとめています。ゲームオプション、AI 観戦、ゲーム中の志向の付け外し、`GlobalDefinesAlt.xml` のルール、AI の重み（`iAIWeight`）、BtS 本体の修正、画面の表示の追加です。地域区分は `trait-territory.md`、基本志向を得る・入れ替えるタグ（`TraitGain`）は `trait-military.md` にあります。
 
 ## ゲームオプション
 
@@ -80,6 +80,23 @@ AI が遊ぶのを眺めるだけのモードです。タグはありません�
 | `REGION_MIN_LAND_PLOTS` | 10 | 陸地がこの数未満の地域は、いちばん近い大きな地域にまとめます（`trait-territory.md`）。地域はゲーム開始時に計算するので、ゲームの途中で変えても何も変わりません。 |
 | `REGION_DISTANT_PERCENT` | 30 | 首都からの距離が、マップの最大距離のこの % 以上のタイルを「首都から遠い」とします。志向の `Regions/iDistantTradeRouteModifier` の「遠く離れた都市」（交易路の 2 つの都市の距離）にも使います。 |
 | `NUM_CORPORATION_PREREQ_BONUSES` | 6 | 企業が前提にできる資源の数（BtS は 5）。`corporation.md` を参照。 |
+
+## AI の重み（iAIWeight）
+
+`iAIWeight` は、AI がその Info を選ぶときの評価値に足す数です（整数。負なら減ります）。BtS では、技術・ユニット・社会制度・建物だけが持っていました。この Mod では、次の Info にもあります。どれも、その Info の要素の最後に書きます。
+
+| タグ | 使うところ | ふつうの評価値の目安 |
+|---|---|---|
+| `PromotionInfo/iAIWeight` | 昇進を選ぶとき。 | 10〜50 |
+| `ImprovementInfo/iAIWeight` | 労働者が都市圏のタイルに作る施設を選ぶとき。人間のオートの労働者にも効きます。 | 100〜300。資源をつなぐ施設は 1,000 以上 |
+| `ProjectInfo/iAIWeight` | プロジェクトを選ぶとき。 | 10〜100 |
+| `ReligionInfo/iAIWeight` | 国教を選ぶとき。その宗教が自国の都市にあるときだけです。 | 世界の、その宗教のある都市の数＋自国の、その宗教のある都市の人口の合計。聖都を持っていればその 1.5 倍以上 |
+| `CorporationInfo/iAIWeight` | 重役の送り先と、都市に置く企業を比べるとき。 | 1 ターンの食料・生産力 1 につき 30,000、金・研究 1 につき 18,000 |
+
+- AI は、`Actions` や Python のフックで書いた効果を評価に入れません。その分をこの数で補います。条件付きで足したいときは、`Actions` の `iAIValue` を使ってください（[actions.md](actions.md) の「AI の価値」）。
+- 育つ施設（小屋から町まで）では、最後の段階（町）に書いた値だけを使います。指導者の `ImprovementWeightModifiers` と同じです。
+- 説明文には出ません。
+- Python: どれも `getAIWeight()`。
 
 ## BtS 本体の修正
 

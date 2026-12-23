@@ -289,6 +289,8 @@ class Actions:
 		condition = condition if condition is not None else []
 		effect = action.find('Do')
 		effect = effect if effect is not None else []
+		if info == 'Trait' and action.find('iAIValue') is not None:
+			found.append('iAIValue does nothing in the Actions of a trait: the AI does not choose traits')
 		parts = [(condition, 'If'), (effect, 'Do')]
 		parts += [(e, 'If/' + e.tag) for e in condition if e.tag in ('UnitCondition', 'OpponentCondition', 'PlotCondition')]
 		for part, name in parts:

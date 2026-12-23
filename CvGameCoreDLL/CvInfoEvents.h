@@ -94,7 +94,7 @@ public:
 
 	void read(CvXMLLoadUtility* pXML, ActionOwnerTypes eOwner);
 	// The caches of the infos
-	void read(FDataStreamBase* pStream, ActionOwnerTypes eOwner);
+	void read(FDataStreamBase* pStream, ActionOwnerTypes eOwner, bool bAIValues);	// bAIValues: the cache has iAIValue of the Actions
 	void write(FDataStreamBase* pStream) const;
 	void setPython(ActionOwnerTypes eOwner, int iEvent, const CvString& szExpression);	// for the caches from before CvInfoEvents
 	// After all the infos are loaded
