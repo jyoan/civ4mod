@@ -584,3 +584,19 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | 指導者の絵とボタン（`LEADER_LAUTARO`） | シッティング・ブル | 16 世紀のマプチェの若い戦士の指導者 |
 | マロン襲撃隊（`UNIT_MAPUCHE_MALON`） | 騎乗弓兵 | 3D とボタン |
 | チェママル（`IMPROVEMENT_CHEMAMULL`） | 森林保護区 | 木彫りの人の像。3D とボタン |
+
+## U. ウィリアム3世（2026-12-24。未依頼）
+
+`civ-design` のイギリスの 4 人目の指導者の分。仕様と作り方は K と同じ。指導者の一枚絵は `art-src/william3/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/william3/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| William3_Happy.dds / William3_Angry.dds（指導者の一枚絵、2 枚） | `art-src/william3/handoff/Art/LeaderHeads/William3/` | ヴィレム1世 | G の国王と同じ形式と手順 |
+| LEADER_WILLIAM_III（ボタン） | `Buttons/LeaderHeads/` | ヴィレム1世 | 縦に縮める前の一枚絵から作る |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| 指導者の一枚絵 | oil painting portrait of King William III of England around 1690, man of about forty, thin pale face with a long hooked nose, long dark brown curly wig, polished steel breastplate with a blue sash and a white lace cravat, reserved expression, half body, background of a grey sea with a fleet of warships | ルイ14世（BtS の絵、華やかな衣装とかつら）と見分けられるようにする。鎧と暗い色にし、王冠はかぶせない |
+| William3_Angry | 同じ絵で、眉を寄せ、口を引き結び、正面をにらむ目にする | 構図は変えない |

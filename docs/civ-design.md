@@ -134,6 +134,7 @@
 | 固有の大将軍（`UniqueUnits`、`UniqueNames` 12 人、`UnitClassUpgrades` で陸上の全軍事ユニットへ、`FreePromotions` で大将軍の昇進）、`PyOnCreated` の `gainExperience`・`keepExperienceOnUpgrade`、昇進の `FreeXP/iPerTurn`・`FreeXP/iCap` | シャルルマーニュ |
 | `KnownTechCost/iUnknownModifier`、`BuildingEffects/iGlobalSpaceProductionModifier`、`Spaceship/iLaunchDelayPercent`・`Spaceship/iLaunchSuccessChange` | ケネディ |
 | `IgnoreTechPrereqs/iEras` | フリードリヒ2世 |
+| `iDebtTurns`（借金） | ウィリアム3世 |
 
 ### 新しい志向で決まったこと（2026-11-15）
 
@@ -171,6 +172,7 @@
 | シッティング・ブル | 森を育む: 領土の森が広がりやすい。陸の非戦闘ユニットにウッドマンⅡ（2026-11-28） | `FeatureEffects/GrowthChanges`、`FreePromotionSets`（`PROMOTION_WOODSMAN2`） | 実装済み `TRAIT_FOREST_KEEPER` |
 | エリザベス | 私掠免状: 外洋に出られる艦（キャラベル船以降。私掠船を除く）が、行動「私掠免状を交付」「私掠免状を返上」で国籍を隠す・戻す（どちらも移動力をすべて使い、1 ターンに 1 回）（2026-11-28 に「フリゲートが国籍を隠す」から替えた） | `FreePromotionSets` で目印の昇進 `PROMOTION_BLUE_WATER`（外洋艦隊）を 12 の艦船のクラスに配る。呪文 `SPELL_ISSUE_LETTERS_OF_MARQUE`（条件は外洋艦隊と `reqNotHasPromotion`）・`SPELL_RETURN_LETTERS_OF_MARQUE` が `PROMOTION_LETTERS_OF_MARQUE`（`bHiddenNationality`）を付け外しし、`PyResult` で `finishMoves`。`Help` | 実装済み、ゲームで確認済み `TRAIT_LETTERS_OF_MARQUE` |
 | チャーチル | ネバーサレンダー（2026-11-28 に「最も輝ける時」から改名。短縮名「不屈」）: 自分に宣戦してきた相手と交戦中は全都市の生産 +15%（2026-11-28 に「戦時」から変更）。航空ユニットに迎撃Ⅰ（2026-11-28） | `bDefensiveWar` で `TRAIT_FINEST_HOUR_WAR`（`YieldModifiers`）、`FreePromotionSets` で `UNITCOMBAT_AIR` に `PROMOTION_INTERCEPTION1` | 実装済み `TRAIT_FINEST_HOUR` |
+| ウィリアム3世 | イングランド銀行（短縮名「国債」。2026-12-24）: 国庫がマイナスになっても、支出の 20 ターン分まではストライキが起きない（借金。利子はない。借りた分では買い物できない） | `iDebtTurns` 20 | 実装済み、ゲームで未確認 `TRAIT_BANK_OF_ENGLAND` |
 | ハンニバル | アルプス越え: 陸上ユニットが山岳に入れる（山岳でターンを迎えると 20% のダメージ）。敵の領土での回復 +10。山岳のタイルから攻撃すると戦闘力 +50%（奇襲。2026-11-28） | 昇進の `Movement/ImpassablePlotPassages`・`iEnemyHealChange`・`ConditionalCombat/AttackFromTerrains`（`TERRAIN_PEAK`） | 実装済み `TRAIT_ALPS` |
 | ハンニバル | イタリア遠征（短縮名「遠征」。4 つ目の志向。2026-12-12。アルプス越えは相手の土地に山岳がないと効かず弱いので足した）: 本国からの補給なしに 15 年戦い、ローマ兵の装備で再武装した。弓兵・騎乗・白兵戦ユニットは自分の領土の外（敵国でも）でアップグレードできる。自分の領土の外の戦闘で経験値 +1。アップグレードしても経験値が減らない。弓兵・騎乗・白兵戦のアップグレード費 -25%（どこでも）。アップグレードしても移動力が残り、移動力を使い切ったユニットもアップグレードできる。AI も戦地でアップグレードする（`AI_upgrade` が `canUpgrade` を通る） | `UpgradeAnywhereUnitCombats`（`UNITCOMBAT_ARCHER`・`MOUNTED`・`MELEE`、`bExcludeEnemyTerritory` なし）、`iExpOutsideBordersChange` 1、`iMaxExperienceAfterUpgrade` -1、`UnitCombatUpgradeDiscounts` 25（3 兵科）、`bUpgradeKeepMoves`、`bUpgradeWithoutMoves` | 実装済み `TRAIT_ITALIAN_CAMPAIGN` |
 | 大キュロス | 四方世界の王（短縮名「四」。2026-11-26 に寛容王（都市を占領しても人口が減らない。サラディンと印象が重なる）から作り直した）: 都市（蛮族を除く）を占領すると、通常の半分の期間の黄金期。最後の都市を占領して文明を滅ぼすと、通常の期間の黄金期（最後の都市では両方起きる）。黄金期の最中なら延び、次に必要な偉人の数は増えない | `PyOnCityAcquired`・`PyOnPlayerEliminated` の `startGoldenAge`（`getGoldenAgeLength` なのでゲーム速度などの補正が乗る）。Help に手で書く | 実装済み `TRAIT_FOUR_QUARTERS` |
@@ -716,6 +718,16 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 入れなかった案: 禁じられた実験、フランクフルトの見本市
 - 画像は接続済み（2026-12-14。`docs/graphics-list.md` の R）
 
+#### イギリスのウィリアム3世（2026-12-24 に決定。新しい指導者。数値は仮）
+
+- ユーザーの決定: 借金の能力（`iDebtTurns`）は、イギリスの新しい指導者ウィリアム3世に付ける。借金の仕様は `docs/v2-ideas.md` の「借金（資金がマイナスでもストライキが起きない）」
+- 次の 3 つは Claude の案で、ユーザーが了承した（2026-12-24）:
+  - 基本志向は組織・海洋（だれも使っていない組み合わせ。組織は議会が支えた財政、海洋は 1688 年に海峡を渡った艦隊から）。エリザベスとヴィクトリアがどちらも金融なので、金融は避けた。空きの組み合わせはほかに、海洋と、宗教・勤労・金融・防衛・帝国主義
+  - 志向「イングランド銀行」（短縮名「国債」）: `iDebtTurns` 20。ターン数はゲーム速度では変わらない
+  - AI の性格はヴィレム1世の複製。好きな社会制度は代議制（権利の章典。国債の利子は議会の定めた税で保証された）、フレーバーは金 5・軍事 2、`UNITAI_ASSAULT_SEA` +100（イングランドに上陸した艦隊）
+- AI はわざと借金をしない（2026-12-13 の決定）ので、AI のウィリアム3世には固有の効果がほとんどない。AI のための効果（証券取引所の生産 +100% など）は足さない（2026-12-24、ユーザー）
+- 画像は仮のもの（指導者の絵はヴィレム1世、外交の音楽はエリザベス）。`docs/graphics-list.md` の U
+
 #### 未決定の小さな点
 
 実装のときに決めればよい。
@@ -826,6 +838,8 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `PROMOTION_MALON`（マロン） | `ConditionalCombat/iForeignTerritory` 25、`Pillage/bNoMoveCost` 1。マロン襲撃隊の `FreePromotions`。ボタンは水陸両用 |
 | `UNIT_MAPUCHE_MALON`（マロン襲撃隊） | マプチェの固有の騎乗弓兵（複製に `PROMOTION_MALON`）。3D とボタンは騎乗弓兵のまま |
 | `IMPROVEMENT_CHEMAMULL`・`BUILD_CHEMAMULL`（チェママル） | 新しい施設と作業（2026-12-22）。丘・森・川沿い（`bHillsMakesValid`・`FeatureMakesValids` の森・`bRiverSideMakesValid`。森は残す）、`iMaxPerCity` 1、`iCulture` 2・`iCultureRange` 1、`AdjacentFeatureYieldChanges` 森で商業 +1、`AdjacentPeakYieldChanges` 商業 +1。作業は神秘主義、`iTime` 400、`PrereqOrTraits` `TRAIT_ARAUCO_RESISTANCE`、`UnitsFromBuild` `BUILD_FARM`。見た目は森林保護区（`ART_DEF_IMPROVEMENT_FOREST_PRESERVE`）、ボタンは森林保護区の作業 |
+| `LEADER_WILLIAM_III`（ウィリアム3世） | イギリスの 4 人目の指導者（2026-12-24。ヴィレム1世の複製）。好きな社会制度は代議制、フレーバーは金 5・軍事 2、`UNITAI_ASSAULT_SEA` +100。絵は `ART_DEF_LEADER_WILLEM_VAN_ORANJE`、外交の音楽はエリザベス。最初の挨拶は `AI_DIPLO_FIRST_CONTACT_LEADER_WILLIAM_III_1` |
+| `TRAIT_BANK_OF_ENGLAND`（イングランド銀行、短縮名「国債」） | ウィリアム3世の志向。`iDebtTurns` 20 だけ。`Help` はない |
 
 ## 確認の記録
 

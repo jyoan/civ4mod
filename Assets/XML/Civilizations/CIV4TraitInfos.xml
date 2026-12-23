@@ -5261,5 +5261,11 @@
 				</FreePromotionSet>
 			</FreePromotionSets>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_BANK_OF_ENGLAND</Type>
+			<Description>TXT_KEY_TRAIT_BANK_OF_ENGLAND</Description>
+			<ShortDescription>TXT_KEY_TRAIT_BANK_OF_ENGLAND_SHORT</ShortDescription>
+			<iDebtTurns>20</iDebtTurns>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>
