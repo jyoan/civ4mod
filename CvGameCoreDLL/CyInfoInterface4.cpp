@@ -256,6 +256,8 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("getLongAqueductPlotYieldChange", &CvTraitInfo::getLongAqueductPlotYieldChange, "int (int i)")
 		.def("getKnownTechCostUnknownModifier", &CvTraitInfo::getKnownTechCostUnknownModifier, "int () - KnownTechCost/iUnknownModifier (added by Trait Workshop)")
 		.def("getIgnoreTechPrereqEras", &CvTraitInfo::getIgnoreTechPrereqEras, "int () - IgnoreTechPrereqs/iEras (added by Trait Workshop)")
+		.def("isIgnoreTechPrereq", &CvTraitInfo::isIgnoreTechPrereq, "bool (int iTech) - the tech is in IgnoreTechPrereqs/Techs (added by Trait Workshop)")
+		.def("getRivalTechCostModifier", &CvTraitInfo::getRivalTechCostModifier, "int (int iTech) - RivalTechCosts, 0 = none (added by Trait Workshop)")
 		;
 
 }

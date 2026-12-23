@@ -90,6 +90,7 @@ public:
 
 	int getResearchCost(TechTypes eTech) const;																// Exposed to Python
 	int getKnownTechCostModifier(TechTypes eTech) const;	// added by Trait Workshop: KnownTechCost of the traits
+	int getRivalTechCostModifier(TechTypes eTech, PlayerTypes* peHolder = NULL) const;	// added by Trait Workshop: RivalTechCosts of the traits of the other teams
 	int getResearchLeft(TechTypes eTech) const;																// Exposed to Python
 
 	bool hasHolyCity(ReligionTypes eReligion) const;																		// Exposed to Python

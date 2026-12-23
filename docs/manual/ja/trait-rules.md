@@ -154,17 +154,40 @@
 
 ### TraitInfo/IgnoreTechPrereqs
 
-- 値: `iEras`（v2）を持つノード。省略か 0 なら効きません。
+- 値: `iEras`（v2）と、`<TechType>` のリスト `<Techs>`（v3）を持つノード。どちらも省略できます。
+- `Techs` の技術は、時代に関係なく、前提技術を持っていなくても研究できます。技術の取引や譲渡でも受け取れます。以下は `iEras` の説明です。
 - 技術の時代が、今の時代（持っている技術のいちばん新しい時代）から `iEras` 先の時代まででなら、前提技術を持っていなくても研究できます。1 なら、今の時代と次の時代の技術です。次の時代の技術を得ると今の時代が上がるので、さらに先まで届きます。研究コストは変わりません。
 - 無料の技術（オラクルなど）の選択と、偉人の技術発見にも効きます。技術の取引と部族集落の技術には効きません。
 - 研究の予約は、前提を飛ばせる技術の前提を入れません。AI もそのまま使います。
 - 説明文に 1 行出ます。
-- Python: `CyPlayer.getIgnoreTechPrereqEras()`・`canIgnoreTechPrereqs(eTech)`・`isTechPrereqsKnown(eTech, bTrade)`。
+- Python: `CyPlayer.getIgnoreTechPrereqEras()`・`canIgnoreTechPrereqs(eTech)`・`isTechPrereqsKnown(eTech, bTrade)`、`CvTraitInfo.isIgnoreTechPrereq(eTech)`（`Techs`）。
 
 ```xml
 <IgnoreTechPrereqs>
 	<iEras>1</iEras>
+	<Techs>
+		<TechType>TECH_IRON_WORKING</TechType>
+	</Techs>
 </IgnoreTechPrereqs>
+```
+
+### TraitInfo/RivalTechCosts
+
+- 値: `<RivalTechCost>`（`<TechType>` と `<iModifier>`、%）のリスト（v3）。
+- 技術の秘密です。この志向を持つ文明がその技術を得るまで、ほかの文明の、その技術の研究コストが `iModifier`% 変わります。
+- まだ出会っていない文明にも効きます。同じチームには効きません。
+- この志向を持つ文明がその技術を得るか、滅びると、元の研究コストに戻ります。持つ文明がいくつかあれば、いちばん大きい値だけが効きます。
+- 志向の説明文のほかに、技術の説明にも「研究費 +100%（ヒッタイトがこの技術を得るまで）」のように出ます。出会っていない文明の名前は出ません。
+- AI は、研究コストが高い技術を後回しにします。
+- Python: `CvTraitInfo.getRivalTechCostModifier(eTech)`。
+
+```xml
+<RivalTechCosts>
+	<RivalTechCost>
+		<TechType>TECH_IRON_WORKING</TechType>
+		<iModifier>100</iModifier>
+	</RivalTechCost>
+</RivalTechCosts>
 ```
 
 ### TraitInfo/iTechCostModifier

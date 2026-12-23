@@ -108,18 +108,35 @@
 
 - ファイル: `CIV4TraitInfos.xml`
 - 2026-12-13（フリードリヒ2世の「世界の驚異」のため）。
-- `<IgnoreTechPrereqs>` に `iEras` を書く（省略可。0 か省略で効かない）。
+- `<IgnoreTechPrereqs>` に `iEras`（時代の数）と `Techs`（`<TechType>` の一覧。2026-12-23、ヒッタイトの「鉄の秘密」のため）を書く。どちらも省略できる。
+- `Techs` の技術は、時代に関係なく前提なしで研究でき、取引や譲渡でも受け取れる。以下は `iEras` の説明。
 - 技術の時代が、プレイヤーの今の時代（`CvPlayer::getCurrentEra`。持っている技術のいちばん新しい時代）から `iEras` 先の時代まででなら、前提技術（AND・OR とも）を持っていなくても研究できる（`CvPlayer::canIgnoreTechPrereqs`）。1 なら今の時代と次の時代の技術。
   - 時代のはしご: 次の時代の技術を 1 つ得ると今の時代が上がり、さらに先の時代まで届く。
   - 研究費は変わらない。
 - 効く場面: 研究（`CvPlayer::canResearch`）、無料の技術（オラクル・自由主義などの選択の一覧）、偉人の技術発見（`getDiscoveryTech`）、スパイの技術を盗む、イベントの技術。
-- 効かない場面: 技術の取引（`canResearch` の `bTrade`。受け取る側の前提が要る）、部族集落の技術（`isTechPrereqsKnown` も見る）。
+- 効かない場面: 技術の取引（`canResearch` の `bTrade`。受け取る側の前提が要る。`Techs` の技術は受け取れる）、部族集落の技術（`isTechPrereqsKnown` も見る。`Techs` も効かない）。
 - 研究の予約（`CvPlayer::pushResearch`）と道筋の長さ（`findPathLength`。AI の技術の評価）は、前提を飛ばせる技術の前提を入れない。
 - `canResearch` は exe から呼ばれる（DllExport）ので引数を変えず、前提の判定を `CvPlayer::isTechPrereqsKnown(eTech, bTrade)` に分けた。
 - 合計は `CvPlayer::sumTraitValues`。
-- 説明文 `TXT_KEY_TRAIT_IGNORE_TECH_PREREQS`。
+- 説明文 `TXT_KEY_TRAIT_IGNORE_TECH_PREREQS`、`Techs` は `TXT_KEY_TRAIT_IGNORE_TECH_PREREQS_TECHS`。
 - AI: `canResearch` と `findPathLength` を使うので、そのまま使う。
-- Python: `CvTraitInfo.getIgnoreTechPrereqEras()`、`CyPlayer.getIgnoreTechPrereqEras()`・`canIgnoreTechPrereqs(eTech)`・`isTechPrereqsKnown(eTech, bTrade)`
+- Python: `CvTraitInfo.getIgnoreTechPrereqEras()`・`isIgnoreTechPrereq(eTech)`（`Techs`）、`CyPlayer.getIgnoreTechPrereqEras()`・`canIgnoreTechPrereqs(eTech)`・`isTechPrereqsKnown(eTech, bTrade)`
+
+## `TraitInfo/RivalTechCosts`
+
+- ファイル: `CIV4TraitInfos.xml`（`IgnoreTechPrereqs` の次）
+- 2026-12-23（ヒッタイトの「鉄の秘密」のため）。技術の秘密。
+- `<RivalTechCost>`（`TechType` + `iModifier`）を何個でも。
+- 志向の持ち主がその技術を持っていない間、ほかのチームの、その技術の研究費が `iModifier`% 変わる（`CvTeam::getRivalTechCostModifier`、`CvTeam::getResearchCost`）。
+- 持ち主と出会っていない文明にも効く。持ち主と同じチームには効かない。
+- 持ち主がその技術を得るか、滅びると終わる。毎回計算するので、セーブするものはない。
+- 持ち主が何人かいれば、まだ持っていない持ち主がいる間は続く。いちばん大きい値だけが効く（足さない）。
+- 小国・蛮族・観戦モードの人間は、持ち主として数えない。
+- 研究費を見るものすべてに効く（取引での技術の価値、技術を盗む諜報任務の費用、イベント）。
+- AI: 研究費が高く見えるので、自然に後回しにする。特別なコードはない。
+- 説明文: 志向は `TXT_KEY_TRAIT_RIVAL_TECH_COST`。技術の説明に `TXT_KEY_TECH_RIVAL_COST`（「研究費 +100%（ヒッタイトがこの技術を得るまで）」。出会っていなければ「未知の文明」。`CvGameTextMgr::parseRivalTechCostHelp`）
+- Python: `CvTraitInfo.getRivalTechCostModifier(eTech)`。割り増しの入った研究費は `CyTeam.getResearchCost(eTech)`
+- 検証: `TRAIT_TEST_TECH_SECRET`
 
 ## `TraitInfo/GoldenAge/iAnarchyPercent`
 

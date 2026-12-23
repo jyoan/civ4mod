@@ -2552,6 +2552,27 @@
 			<iDebtTurns>3</iDebtTurns>
 			<iBaseFreeUnits>-30</iBaseFreeUnits>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_TECH_SECRET</Type>
+			<Description>TXT_KEY_TRAIT_TEST_TECH_SECRET</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_TECH_SECRET_SHORT</ShortDescription>
+			<IgnoreTechPrereqs>
+				<Techs>
+					<TechType>TECH_COMPASS</TechType>
+					<TechType>TECH_PHILOSOPHY</TechType>
+				</Techs>
+			</IgnoreTechPrereqs>
+			<RivalTechCosts>
+				<RivalTechCost>
+					<TechType>TECH_COMPASS</TechType>
+					<iModifier>150</iModifier>
+				</RivalTechCost>
+				<RivalTechCost>
+					<TechType>TECH_ANIMAL_HUSBANDRY</TechType>
+					<iModifier>40</iModifier>
+				</RivalTechCost>
+			</RivalTechCosts>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

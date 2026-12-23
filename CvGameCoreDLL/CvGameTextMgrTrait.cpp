@@ -624,6 +624,33 @@ void CvGameTextMgr::parseTraitCityFoundingEffects(CvWStringBuffer& szHelpString,
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_UNKNOWN_TECH_COST", kTrait.getKnownTechCostUnknownModifier());
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_IGNORE_TECH_PREREQS", kTrait.getIgnoreTechPrereqEras());
 
+	// IgnoreTechPrereqs/Techs (added by Trait Workshop)
+	if (!kTrait.getIgnoreTechPrereqTechs().empty())
+	{
+		CvWString szTechs;
+		for (int iListed = 0; iListed < (int)kTrait.getIgnoreTechPrereqTechs().size(); iListed++)
+		{
+			if (iListed > 0)
+			{
+				szTechs += L", ";
+			}
+			szTechs += getLinkText(GC.getTechInfo((TechTypes)kTrait.getIgnoreTechPrereqTechs()[iListed]).getDescription());
+		}
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_IGNORE_TECH_PREREQS_TECHS", szTechs.GetCString()));
+	}
+
+	// RivalTechCosts (added by Trait Workshop)
+	if (kTrait.isAnyRivalTechCostModifier())
+	{
+		for (int iTech = 0; iTech < GC.getNumTechInfos(); iTech++)
+		{
+			if (kTrait.getRivalTechCostModifier(iTech) != 0)
+			{
+				appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_RIVAL_TECH_COST", getLinkText(GC.getTechInfo((TechTypes)iTech).getDescription()).GetCString(), kTrait.getRivalTechCostModifier(iTech)));
+			}
+		}
+	}
+
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_CONQUEST_HEAL", kTrait.isConquestHeal());
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_STACK_CITY_DEFENSE", kTrait.isStackCityDefense());
 

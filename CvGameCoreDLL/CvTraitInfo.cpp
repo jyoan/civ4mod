@@ -1247,6 +1247,30 @@ int CvTraitInfo::getIgnoreTechPrereqEras() const
 	return m_iIgnoreTechPrereqEras;
 }
 
+// IgnoreTechPrereqs/Techs (added by Trait Workshop): the player can research these techs without their prereqs in any era, and get them
+// in trades
+bool CvTraitInfo::isIgnoreTechPrereq(int iTech) const
+{
+	return (std::find(m_aiIgnoreTechPrereqTechs.begin(), m_aiIgnoreTechPrereqTechs.end(), iTech) != m_aiIgnoreTechPrereqTechs.end());
+}
+
+const std::vector<int>& CvTraitInfo::getIgnoreTechPrereqTechs() const
+{
+	return m_aiIgnoreTechPrereqTechs;
+}
+
+// RivalTechCosts (added by Trait Workshop): research cost % of the tech for the other teams while the player with the trait does not
+// have it. See CvTeam::getRivalTechCostModifier
+int CvTraitInfo::getRivalTechCostModifier(int iTech) const
+{
+	return ((iTech >= 0 && iTech < (int)m_aiRivalTechCostModifier.size()) ? m_aiRivalTechCostModifier[iTech] : 0);
+}
+
+bool CvTraitInfo::isAnyRivalTechCostModifier() const
+{
+	return !m_aiRivalTechCostModifier.empty();
+}
+
 // Conquest/bHeal (added by Trait Workshop): the units that conquer a city are healed (CvUnit::setXY)
 bool CvTraitInfo::isConquestHeal() const
 {
@@ -4038,12 +4062,14 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iKnownTechCostUnknownModifier, "iUnknownModifier");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
-	// IgnoreTechPrereqs: iEras
+	// IgnoreTechPrereqs: iEras, Techs (the techs are loaded before the traits)
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "IgnoreTechPrereqs"))
 	{
 		pXML->GetChildXmlValByName(&m_iIgnoreTechPrereqEras, "iEras");
+		readTypeList(pXML, "Techs", m_aiIgnoreTechPrereqTechs);
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
+	readTypeValueList(pXML, "RivalTechCosts", "RivalTechCost", "TechType", "iModifier", GC.getNumTechInfos(), m_aiRivalTechCostModifier);
 	pXML->GetChildXmlValByName(&m_bStackCityDefense, "bStackCityDefense");
 	pXML->GetChildXmlValByName(&m_bLongCountCalendar, "bLongCountCalendar");
 	pXML->GetChildXmlValByName(&m_bImprovementUpgradeUnworked, "bImprovementUpgradeUnworked");

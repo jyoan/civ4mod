@@ -1027,6 +1027,14 @@
 	<ElementType name="iEras" content="textOnly" dt:type="int"/>
 	<ElementType name="IgnoreTechPrereqs" content="eltOnly">
 		<element type="iEras" minOccurs="0"/>
+		<element type="Techs" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="RivalTechCost" content="eltOnly">
+		<element type="TechType"/>
+		<element type="iModifier"/>
+	</ElementType>
+	<ElementType name="RivalTechCosts" content="eltOnly">
+		<element type="RivalTechCost" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="ProcessType" content="textOnly"/>
 	<ElementType name="NoTechProcesses" content="eltOnly">
@@ -2025,6 +2033,7 @@
 		<element type="iTechCostModifier" minOccurs="0"/>
 		<element type="KnownTechCost" minOccurs="0"/>
 		<element type="IgnoreTechPrereqs" minOccurs="0"/>
+		<element type="RivalTechCosts" minOccurs="0"/>
 		<element type="FreeTechs" minOccurs="0"/>
 		<element type="NoTechProcesses" minOccurs="0"/>
 		<element type="Hurrys" minOccurs="0"/>

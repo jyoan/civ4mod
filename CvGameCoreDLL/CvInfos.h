@@ -5570,6 +5570,10 @@ public:
 	int getKnownTechCostLimit() const;				// Exposed to Python
 	int getKnownTechCostUnknownModifier() const;	// Exposed to Python (added by Trait Workshop)
 	int getIgnoreTechPrereqEras() const;			// Exposed to Python (added by Trait Workshop)
+	bool isIgnoreTechPrereq(int iTech) const;		// Exposed to Python: IgnoreTechPrereqs/Techs (added by Trait Workshop)
+	const std::vector<int>& getIgnoreTechPrereqTechs() const;	// added by Trait Workshop
+	int getRivalTechCostModifier(int iTech) const;	// Exposed to Python: RivalTechCosts, 0 = none (added by Trait Workshop)
+	bool isAnyRivalTechCostModifier() const;	// added by Trait Workshop
 	bool isConquestHeal() const;					// Exposed to Python
 	bool isStackCityDefense() const;				// Exposed to Python
 	bool isRevealWonderProduction() const;			// Exposed to Python
@@ -6081,6 +6085,8 @@ protected:
 	int m_iKnownTechCostLimit;	// added by Trait Workshop
 	int m_iKnownTechCostUnknownModifier;	// added by Trait Workshop
 	int m_iIgnoreTechPrereqEras;	// added by Trait Workshop
+	std::vector<int> m_aiIgnoreTechPrereqTechs;	// added by Trait Workshop: IgnoreTechPrereqs/Techs
+	std::vector<int> m_aiRivalTechCostModifier;	// added by Trait Workshop: RivalTechCosts, [tech], empty when not set
 	bool m_bConquestHeal;	// added by Trait Workshop
 	bool m_bStackCityDefense;	// added by Trait Workshop
 	bool m_bRevealWonderProduction;	// added by Trait Workshop

@@ -2928,4 +2928,31 @@
 		<Spanish>Test Civic (Debt)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#20511;&#37329;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_TECH_SECRET</Tag>
+		<English>Test Trait (Secret Technology)</English>
+		<French>Test Trait (Secret Technology)</French>
+		<German>Test Trait (Secret Technology)</German>
+		<Italian>Test Trait (Secret Technology)</Italian>
+		<Spanish>Test Trait (Secret Technology)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#31192;&#20253;&#12398;&#25216;&#34899;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_TECH_SECRET_SHORT</Tag>
+		<English>Secret Technology</English>
+		<French>Secret Technology</French>
+		<German>Secret Technology</German>
+		<Italian>Secret Technology</Italian>
+		<Spanish>Secret Technology</Spanish>
+		<Japanese>&#31192;&#20253;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_TECH_SECRET</Tag>
+		<English>Test Civic (Secret Technology)</English>
+		<French>Test Civic (Secret Technology)</French>
+		<German>Test Civic (Secret Technology)</German>
+		<Italian>Test Civic (Secret Technology)</Italian>
+		<Spanish>Test Civic (Secret Technology)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#31192;&#20253;&#12398;&#25216;&#34899;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

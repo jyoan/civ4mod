@@ -3609,4 +3609,31 @@
 		<Spanish>[SPACE](debt limit: %d1 [ICON_GOLD])</Spanish>
 		<Japanese>&#65288;&#20511;&#37329;&#12398;&#38480;&#24230;&#38989;: %d1 [ICON_GOLD]&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_IGNORE_TECH_PREREQS_TECHS</Tag>
+		<English>[ICON_BULLET]Can research these technologies without their prerequisites, and get them in trades: %s1</English>
+		<French>[ICON_BULLET]Can research these technologies without their prerequisites, and get them in trades: %s1</French>
+		<German>[ICON_BULLET]Can research these technologies without their prerequisites, and get them in trades: %s1</German>
+		<Italian>[ICON_BULLET]Can research these technologies without their prerequisites, and get them in trades: %s1</Italian>
+		<Spanish>[ICON_BULLET]Can research these technologies without their prerequisites, and get them in trades: %s1</Spanish>
+		<Japanese>[ICON_BULLET]&#21069;&#25552;&#25216;&#34899;&#12364;&#12394;&#12367;&#12390;&#12418;&#12289;&#30740;&#31350;&#12392;&#21462;&#24341;&#12391;&#24471;&#12425;&#12428;&#12427;&#25216;&#34899;: %s1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_RIVAL_TECH_COST</Tag>
+		<English>[ICON_BULLET]%s1: %D2%% research cost for the other civilizations until this civilization has it</English>
+		<French>[ICON_BULLET]%s1: %D2%% research cost for the other civilizations until this civilization has it</French>
+		<German>[ICON_BULLET]%s1: %D2%% research cost for the other civilizations until this civilization has it</German>
+		<Italian>[ICON_BULLET]%s1: %D2%% research cost for the other civilizations until this civilization has it</Italian>
+		<Spanish>[ICON_BULLET]%s1: %D2%% research cost for the other civilizations until this civilization has it</Spanish>
+		<Japanese>[ICON_BULLET]%s1: &#12371;&#12398;&#25991;&#26126;&#12364;&#24471;&#12427;&#12414;&#12391;&#12289;&#12411;&#12363;&#12398;&#25991;&#26126;&#12398;&#30740;&#31350;&#36027; %D2%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_RIVAL_COST</Tag>
+		<English>[ICON_BULLET]%D1%% research cost until %s2 has this technology</English>
+		<French>[ICON_BULLET]%D1%% research cost until %s2 has this technology</French>
+		<German>[ICON_BULLET]%D1%% research cost until %s2 has this technology</German>
+		<Italian>[ICON_BULLET]%D1%% research cost until %s2 has this technology</Italian>
+		<Spanish>[ICON_BULLET]%D1%% research cost until %s2 has this technology</Spanish>
+		<Japanese>[ICON_BULLET]&#30740;&#31350;&#36027; %D1%%&#65288;%s2&#12364;&#12371;&#12398;&#25216;&#34899;&#12434;&#24471;&#12427;&#12414;&#12391;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

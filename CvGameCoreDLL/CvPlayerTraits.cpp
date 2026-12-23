@@ -2723,19 +2723,45 @@ int CvPlayer::getIgnoreTechPrereqEras() const
 	return sumTraitValues(&CvTraitInfo::getIgnoreTechPrereqEras);
 }
 
-// Whether the player can research eTech without its prereqs (IgnoreTechPrereqs of the traits, added by Trait Workshop): the era of
-// the tech is at most getIgnoreTechPrereqEras() after the current era. Used by canResearch (not for trades), findPathLength
-// and pushResearch; the goody huts still need the prereqs
-bool CvPlayer::canIgnoreTechPrereqs(TechTypes eTech) const
+// Whether the player can research eTech without its prereqs (IgnoreTechPrereqs of the traits, added by Trait Workshop): a tech of the
+// list (Techs), or the era of the tech is at most getIgnoreTechPrereqEras() after the current era. bTrade: only the list counts for a
+// tech the player gets in a trade. Used by canResearch, findPathLength and pushResearch; the goody huts still need the prereqs
+bool CvPlayer::canIgnoreTechPrereqs(TechTypes eTech, bool bTrade) const
 {
-	int iEras = getIgnoreTechPrereqEras();
-
-	if (iEras <= 0 || eTech == NO_TECH)
+	if (eTech == NO_TECH)
 	{
 		return false;
 	}
 
-	return (GC.getTechInfo(eTech).getEra() <= (int)getCurrentEra() + iEras);
+	if (hasTraitFlag(&CvTraitInfo::isIgnoreTechPrereq, (int)eTech))
+	{
+		return true;
+	}
+
+	int iEras = (bTrade ? 0 : getIgnoreTechPrereqEras());
+
+	return (iEras > 0 && GC.getTechInfo(eTech).getEra() <= (int)getCurrentEra() + iEras);
+}
+
+// RivalTechCosts of the traits (added by Trait Workshop): research cost % of eTech for the other teams while this player does not have
+// it, 0 if none. The highest one of the traits. See CvTeam::getRivalTechCostModifier
+int CvPlayer::getRivalTechCostModifier(TechTypes eTech) const
+{
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	int iBest = 0;
+	int iModifier;
+	int iI;
+
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
+	{
+		iModifier = GC.getTraitInfo(aeTraits[iI]).getRivalTechCostModifier(eTech);
+		if (iModifier != 0 && (iBest == 0 || iModifier > iBest))
+		{
+			iBest = iModifier;
+		}
+	}
+
+	return iBest;
 }
 
 // bConquestHeal of the traits (added by Trait Workshop): see CvUnit::setXY

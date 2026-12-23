@@ -5266,6 +5266,8 @@ void CvGameTextMgr::setTechHelp(CvWStringBuffer &szBuffer, TechTypes eTech, bool
 		szBuffer.append(CvWString::format(L"%s%s", NEWLINE, GC.getTechInfo(eTech).getHelp()).c_str());
 	}
 
+	parseRivalTechCostHelp(szBuffer, eTech);	// RivalTechCosts of the traits (added by Trait Workshop)
+
 	if (!bCivilopediaText)
 	{
 		if (GC.getGameINLINE().getActivePlayer() == NO_PLAYER)

@@ -32383,7 +32383,12 @@
 					<iValuePercent>200</iValuePercent>
 				</BonusPreference>
 			</BonusPreferences>
-			<Traits/>
+			<Traits>
+				<Trait>
+					<TraitType>TRAIT_TEST_TECH_SECRET</TraitType>
+					<bTrait>1</bTrait>
+				</Trait>
+			</Traits>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_CULTURE</FlavorType>

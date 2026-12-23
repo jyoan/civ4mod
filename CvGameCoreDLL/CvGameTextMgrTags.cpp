@@ -151,6 +151,36 @@ void CvGameTextMgr::setLongCountStr(CvWString& szString, int iGameTurn)
 	szString = gDLL->getText("TXT_KEY_TIME_LONG_COUNT", szDate.GetCString());
 }
 
+// setTechHelp: RivalTechCosts of the traits (added by Trait Workshop): why the tech costs the active team more for now. A civilization
+// that the team has not met is not named
+void CvGameTextMgr::parseRivalTechCostHelp(CvWStringBuffer &szBuffer, TechTypes eTech)
+{
+	TeamTypes eTeam = GC.getGameINLINE().getActiveTeam();
+	PlayerTypes eHolder = NO_PLAYER;
+	CvWString szHolder;
+	int iModifier;
+
+	if (eTeam == NO_TEAM || GET_TEAM(eTeam).isHasTech(eTech))
+	{
+		return;
+	}
+
+	iModifier = GET_TEAM(eTeam).getRivalTechCostModifier(eTech, &eHolder);
+	if (iModifier != 0)
+	{
+		if (GET_TEAM(eTeam).isHasMet(GET_PLAYER(eHolder).getTeam()))
+		{
+			szHolder = GET_PLAYER(eHolder).getCivilizationShortDescription();
+		}
+		else
+		{
+			szHolder = gDLL->getText("TXT_KEY_TOPCIVS_UNKNOWN");
+		}
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_TECH_RIVAL_COST", iModifier, szHolder.GetCString()));
+	}
+}
+
 // parseSpecialistHelp: SpecialistGreatPeoplePoints of the traits of the owner of the city, or of the active player (added by Trait
 // Workshop)
 void CvGameTextMgr::parseSpecialistTraitPointsHelp(CvWStringBuffer &szHelpString, SpecialistTypes eSpecialist, const CvCity* pCity)

@@ -561,7 +561,8 @@ public:
 	int getKnownTechCostLimit() const;				// Exposed to Python
 	int getKnownTechCostUnknownModifier() const;	// Exposed to Python (added by Trait Workshop)
 	int getIgnoreTechPrereqEras() const;			// Exposed to Python (added by Trait Workshop)
-	bool canIgnoreTechPrereqs(TechTypes eTech) const;	// Exposed to Python (added by Trait Workshop)
+	bool canIgnoreTechPrereqs(TechTypes eTech, bool bTrade = false) const;	// Exposed to Python (added by Trait Workshop)
+	int getRivalTechCostModifier(TechTypes eTech) const;	// added by Trait Workshop: RivalTechCosts of the traits
 	bool isTechPrereqsKnown(TechTypes eTech, bool bTrade) const;	// Exposed to Python (added by Trait Workshop)
 	bool isConquestHeal() const;					// Exposed to Python
 	bool isStackCityDefense() const;				// Exposed to Python

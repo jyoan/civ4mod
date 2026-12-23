@@ -7190,8 +7190,8 @@ bool CvPlayer::canResearch(TechTypes eTech, bool bTrade) const
 		return false;
 	}
 
-	// The prereqs, unless IgnoreTechPrereqs of the traits skips them; trades always need them (added by Trait Workshop)
-	if ((bTrade || !canIgnoreTechPrereqs(eTech)) && !isTechPrereqsKnown(eTech, bTrade))
+	// The prereqs, unless IgnoreTechPrereqs of the traits skips them (added by Trait Workshop)
+	if (!canIgnoreTechPrereqs(eTech, bTrade) && !isTechPrereqsKnown(eTech, bTrade))
 	{
 		return false;
 	}
