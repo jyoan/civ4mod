@@ -14159,6 +14159,7 @@ void CvGameTextMgr::setEspionageCostHelp(CvWStringBuffer &szBuffer, EspionageMis
 	}
 
 	setEspionageCostHelpGreatPerson(szBuffer, kMission, kPlayer, pPlot, iExtraData);	// added by Trait Workshop: killing and kidnapping great people (CvGameTextMgrTags.cpp)
+	setEspionageCostHelpSmuggle(szBuffer, eMission, kPlayer, eTargetPlayer, pPlot);	// added by Trait Workshop: SmuggleBonuses (CvSmuggling.cpp)
 
 	if (kMission.getCityPoisonWaterCounter() > 0)
 	{

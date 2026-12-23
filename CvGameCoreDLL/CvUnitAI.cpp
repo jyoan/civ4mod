@@ -3857,6 +3857,13 @@ void CvUnitAI::AI_spyMove()
 {
 	CvTeamAI& kTeam = GET_TEAM(getTeam());
 	int iEspionageChance = 0;
+
+	// SmuggleBonuses of the espionage missions (added by Trait Workshop; CvSmuggling.cpp)
+	if (AI_smuggleSpy(10))
+	{
+		return;
+	}
+
 	if (plot()->isOwned() && (plot()->getTeam() != getTeam()))
 	{
 		switch (kTeam.AI_getAttitude(plot()->getTeam()))

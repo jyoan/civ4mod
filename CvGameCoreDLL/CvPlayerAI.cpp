@@ -10027,6 +10027,9 @@ EspionageMissionTypes CvPlayerAI::AI_bestPlotEspionage(CvPlot* pSpyPlot, PlayerT
 				}
 			}
 			
+			// SmuggleBonuses of the missions (added by Trait Workshop; CvSmuggling.cpp)
+			AI_bestPlotSmuggling(pSpyPlot, iBestValue, eBestMission, eTargetPlayer, pPlot, iData);
+
 			CvCity* pCity = pSpyPlot->getPlotCity();
 			if (pCity != NULL)
 			{
@@ -10464,6 +10467,8 @@ int CvPlayerAI::AI_espionageVal(PlayerTypes eTargetPlayer, EspionageMissionTypes
 
 	// bKillGreatPerson and bKidnapGreatPerson (added by Trait Workshop; CvPlayerAITags.cpp)
 	iValue += AI_greatPersonMissionValue(eMission, pPlot, iData);
+	// SmuggleBonuses (added by Trait Workshop; CvSmuggling.cpp)
+	iValue += AI_smuggleMissionValue(eMission, eTargetPlayer, pPlot);
 
 	if (GC.getEspionageMissionInfo(eMission).getSwitchCivicCostFactor() > 0)
 	{

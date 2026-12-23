@@ -226,6 +226,7 @@ public:
 	void setProductionHelpBuildingMods(CvWStringBuffer& szBuffer, CvCity& city, BuildingTypes eBuilding, int& iBaseModifier);
 	void setCommerceHelpModSources(CvWStringBuffer& szBuffer, CvCity& city, CommerceTypes eCommerceType, CvCommerceInfo& info, int& iBaseCommerceRate);
 	void setEspionageCostHelpGreatPerson(CvWStringBuffer& szBuffer, CvEspionageMissionInfo& kMission, CvPlayer& kPlayer, const CvPlot* pPlot, int iExtraData);
+	void setEspionageCostHelpSmuggle(CvWStringBuffer& szBuffer, EspionageMissionTypes eMission, const CvPlayer& kPlayer, PlayerTypes eTargetPlayer, const CvPlot* pPlot);
 
 	DllExport void buildCityBillboardIconString( CvWStringBuffer& szBuffer, CvCity* pCity);
 	DllExport void buildCityBillboardCityNameString( CvWStringBuffer& szBuffer, CvCity* pCity);

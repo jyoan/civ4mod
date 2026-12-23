@@ -139,6 +139,7 @@ OBJS = \
 	$(INTDIR)\CvSeaStart.obj \
 	$(INTDIR)\CvSelectionGroup.obj \
 	$(INTDIR)\CvSelectionGroupAI.obj \
+	$(INTDIR)\CvSmuggling.obj \
 	$(INTDIR)\CvSpellInfo.obj \
 	$(INTDIR)\CvSpells.obj \
 	$(INTDIR)\CvStatistics.obj \

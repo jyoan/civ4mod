@@ -8429,6 +8429,7 @@ public:
 	bool isSwitchAnyCivic() const;	// added by Trait Workshop
 	bool isSwitchAnyReligion() const;	// added by Trait Workshop
 	bool isSwitchNoReligion() const;	// added by Trait Workshop
+	const std::vector<int>& getSmuggleBonusesVector() const;	// added by Trait Workshop
 
 	bool read(CvXMLLoadUtility* pXML);
 
@@ -8479,6 +8480,7 @@ protected:
 	bool m_bSwitchAnyCivic;	// added by Trait Workshop
 	bool m_bSwitchAnyReligion;	// added by Trait Workshop
 	bool m_bSwitchNoReligion;	// added by Trait Workshop
+	std::vector<int> m_aiSmuggleBonuses;	// added by Trait Workshop
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

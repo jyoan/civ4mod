@@ -27,5 +27,6 @@ void CyPlayerPythonInterface3(python::class_<CyPlayer>& x)
 		.def("declareIndependence", &CyPlayer::declareIndependence, "bool () - the vassal declares the war of independence on its master now")
 
 		.def("getDebtLimit", &CyPlayer::getDebtLimit, "int () - how far the treasury can go below 0 at the end of a turn without a strike (iDebtTurns of the traits)")
+		.def("getSmuggledBonus", &CyPlayer::getSmuggledBonus, "int (int (BonusTypes) eBonus) - the number of the resource brought home by the missions with SmuggleBonuses")
 		;
 }

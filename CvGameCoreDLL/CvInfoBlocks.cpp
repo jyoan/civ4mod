@@ -2940,7 +2940,7 @@ void CvEspionageMissionInfo::initTraitWorkshop()
 
 void CvEspionageMissionInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 {
-	// Added by Trait Workshop. The traits are loaded before the espionage missions
+	// Added by Trait Workshop. The traits and the resources are loaded before the espionage missions
 	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
 	readTypeList(pXML, "DisableTraits", m_aiDisableTraits);
 	pXML->GetChildXmlValByName(&m_bKillGreatPerson, "bKillGreatPerson");
@@ -2948,4 +2948,5 @@ void CvEspionageMissionInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bSwitchAnyCivic, "bSwitchAnyCivic");
 	pXML->GetChildXmlValByName(&m_bSwitchAnyReligion, "bSwitchAnyReligion");
 	pXML->GetChildXmlValByName(&m_bSwitchNoReligion, "bSwitchNoReligion");
+	readTypeList(pXML, "SmuggleBonuses", m_aiSmuggleBonuses);
 }

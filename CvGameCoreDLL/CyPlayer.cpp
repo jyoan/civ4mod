@@ -2037,6 +2037,12 @@ int CyPlayer::getDebtLimit()
 	return m_pPlayer ? m_pPlayer->getDebtLimit() : 0;
 }
 
+// The number of the resource brought home by the missions with SmuggleBonuses (added by Trait Workshop)
+int CyPlayer::getSmuggledBonus(int /*BonusTypes*/ eBonus)
+{
+	return m_pPlayer ? m_pPlayer->getSmuggledBonus((BonusTypes)eBonus) : 0;
+}
+
 int CyPlayer::getPeaceAngerPercentAnger()
 {
 	return m_pPlayer ? m_pPlayer->getPeaceAngerPercentAnger() : 0;

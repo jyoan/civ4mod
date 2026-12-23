@@ -2269,6 +2269,33 @@
 		<Japanese>&#12473;&#12497;&#12452;&#12364;%s1_Unit&#12434;%s2_CityName&#12395;&#36899;&#12428;&#24112;&#12426;&#12414;&#12375;&#12383;&#65281;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_ESPIONAGE_HELP_SMUGGLE_BONUS</Tag>
+		<English>Smuggle %s1_Bonus to %s2_capital</English>
+		<French>Smuggle %s1_Bonus to %s2_capital</French>
+		<German>Smuggle %s1_Bonus to %s2_capital</German>
+		<Italian>Smuggle %s1_Bonus to %s2_capital</Italian>
+		<Spanish>Smuggle %s1_Bonus to %s2_capital</Spanish>
+		<Japanese>%s1_Bonus&#12434;%s2_capital&#12408;&#23494;&#36664;&#12375;&#12414;&#12377;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ESPIONAGE_TARGET_BONUS_SMUGGLED</Tag>
+		<English>%s1_Bonus was smuggled out of our lands by enemy infiltrators!</English>
+		<French>%s1_Bonus was smuggled out of our lands by enemy infiltrators!</French>
+		<German>%s1_Bonus was smuggled out of our lands by enemy infiltrators!</German>
+		<Italian>%s1_Bonus was smuggled out of our lands by enemy infiltrators!</Italian>
+		<Spanish>%s1_Bonus was smuggled out of our lands by enemy infiltrators!</Spanish>
+		<Japanese>&#25973;&#12473;&#12497;&#12452;&#12364;&#25105;&#12364;&#22269;&#12363;&#12425;%s1_Bonus&#12434;&#23494;&#36664;&#12375;&#12414;&#12375;&#12383;&#65281;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ESPIONAGE_BONUS_SMUGGLED_TO</Tag>
+		<English>Our spy has smuggled %s1_Bonus to %s2_CityName!</English>
+		<French>Our spy has smuggled %s1_Bonus to %s2_CityName!</French>
+		<German>Our spy has smuggled %s1_Bonus to %s2_CityName!</German>
+		<Italian>Our spy has smuggled %s1_Bonus to %s2_CityName!</Italian>
+		<Spanish>Our spy has smuggled %s1_Bonus to %s2_CityName!</Spanish>
+		<Japanese>&#12473;&#12497;&#12452;&#12364;%s1_Bonus&#12434;%s2_CityName&#12408;&#23494;&#36664;&#12375;&#12414;&#12375;&#12383;&#65281;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MISC_EXPLORATION_REWARD</Tag>
 		<English>Exploration reward: %s1</English>
 		<French>Exploration reward: %s1</French>

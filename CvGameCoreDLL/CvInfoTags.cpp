@@ -3512,6 +3512,13 @@ bool CvEspionageMissionInfo::isSwitchNoReligion() const
 	return m_bSwitchNoReligion;
 }
 
+// SmuggleBonuses (added by Trait Workshop): on a plot of another civilization with one of the resources, the mission adds the
+// resource to the capital of the player (CvSmuggling.cpp). Empty: the mission does not smuggle
+const std::vector<int>& CvEspionageMissionInfo::getSmuggleBonusesVector() const
+{
+	return m_aiSmuggleBonuses;
+}
+
 // The Python hooks and the Actions (added by Trait Workshop): CvInfoEvents.h has the events, CvCity::setHasReligion and CvPlayer::foundReligion run them
 const TCHAR* CvReligionInfo::getFontSymbolOf() const
 {

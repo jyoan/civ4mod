@@ -2185,6 +2185,32 @@ static bool isTypeInList(const std::vector<int>& aiTypes, int iType)
 	return (std::find(aiTypes.begin(), aiTypes.end(), iType) != aiTypes.end());
 }
 
+// The name of an espionage mission for the trait help, with the resources of SmuggleBonuses: "Smuggle Resource (Silk, Dye)"
+// (added by Trait Workshop)
+static CvWString getEspionageMissionText(const CvEspionageMissionInfo& kMission)
+{
+	const std::vector<int>& aiBonuses = kMission.getSmuggleBonusesVector();
+	CvWString szMission = kMission.getDescription();
+	CvWString szBonuses;
+	int iI;
+
+	for (iI = 0; iI < (int)aiBonuses.size(); iI++)
+	{
+		if (iI > 0)
+		{
+			szBonuses += L", ";
+		}
+		szBonuses += getLinkText(GC.getBonusInfo((BonusTypes)aiBonuses[iI]).getDescription());
+	}
+
+	if (!szBonuses.empty())
+	{
+		szMission += gDLL->getText("TXT_KEY_TRAIT_MISSION_SMUGGLES", szBonuses.GetCString());
+	}
+
+	return szMission;
+}
+
 // The part of the trait help for PrereqOrTraits and DisableTraits of the espionage missions and PrereqOrTraits of the
 // processes (added by Trait Workshop)
 void CvGameTextMgr::parseTraitEspionageMissions(CvWStringBuffer& szHelpString, TraitTypes eTrait)
@@ -2224,7 +2250,7 @@ void CvGameTextMgr::parseTraitEspionageMissions(CvWStringBuffer& szHelpString, T
 		if (isTypeInList(kMission.getPrereqOrTraitsVector(), eTrait) && !isTypeInList(kMission.getDisableTraitsVector(), eTrait) && kMission.getCost() != -1)
 		{
 			szTempBuffer.Format(L"%s  %s", NEWLINE, gDLL->getText("TXT_KEY_TRAIT_ENABLED_ESPIONAGE_MISSIONS").c_str());
-			setListHelp(szHelpString, szTempBuffer.GetCString(), kMission.getDescription(), L", ", bFirst);
+			setListHelp(szHelpString, szTempBuffer.GetCString(), getEspionageMissionText(kMission).GetCString(), L", ", bFirst);
 			bFirst = false;
 		}
 	}

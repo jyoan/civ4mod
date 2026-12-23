@@ -14090,6 +14090,14 @@ int CvPlayer::getEspionageMissionBaseCost(EspionageMissionTypes eMission, Player
 			}
 		}
 	}
+	else if (!kMission.getSmuggleBonusesVector().empty())
+	{
+		// SmuggleBonuses (added by Trait Workshop; CvSmuggling.cpp). The cost: iCost, as the missions without a cost factor
+		if (NO_BONUS != getSmuggleBonus(eMission, eTargetPlayer, pPlot))
+		{
+			iMissionCost = (iBaseMissionCost * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getResearchPercent()) / 100;
+		}
+	}
 	else if (kMission.getCityPoisonWaterCounter() > 0)
 	{
 		FAssert(NULL != pCity);
@@ -14371,6 +14379,14 @@ bool CvPlayer::doEspionageMission(EspionageMissionTypes eMission, PlayerTypes eT
 				}
 			}
 		}
+	}
+
+	//////////////////////////////
+	// Smuggle a resource (SmuggleBonuses, added by Trait Workshop; CvSmuggling.cpp)
+
+	if (doSmuggleMission(eMission, eTargetPlayer, pPlot, szBuffer))
+	{
+		bSomethingHappened = true;
 	}
 
 	//////////////////////////////

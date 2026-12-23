@@ -36,6 +36,7 @@ void CvPlayer::constructTraitWorkshop()
 	m_abFriendlyTraitGainedFrom = new bool[MAX_PLAYERS];	// added by Trait Workshop
 
 	m_paiBarbarianBonus = NULL;
+	m_paiSmuggledBonus = NULL;
 	m_paiFreeTraitCount = NULL;
 	m_bHeldTraitsDirty = true;
 	m_eHeldTraitsLeader = NO_LEADER;
@@ -136,6 +137,13 @@ void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 			m_paiBarbarianBonus[iI] = 0;
 		}
 
+		FAssertMsg(m_paiSmuggledBonus==NULL, "about to leak memory, CvPlayer::m_paiSmuggledBonus");
+		m_paiSmuggledBonus = new int [GC.getNumBonusInfos()];
+		for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
+		{
+			m_paiSmuggledBonus[iI] = 0;
+		}
+
 		FAssertMsg(m_paiFreeTraitCount==NULL, "about to leak memory, CvPlayer::m_paiFreeTraitCount");
 		m_paiFreeTraitCount = new int [GC.getNumTraitInfos()];
 		for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
@@ -214,6 +222,7 @@ void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 void CvPlayer::uninitTraitWorkshop()
 {
 	SAFE_DELETE_ARRAY(m_paiBarbarianBonus);
+	SAFE_DELETE_ARRAY(m_paiSmuggledBonus);
 	SAFE_DELETE_ARRAY(m_paiFreeTraitCount);
 	m_aeHeldTraits.clear();
 	m_bHeldTraitsDirty = true;
@@ -232,7 +241,7 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 4;
+	uint uiFlag = 5;
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Traits given during the game (FreeTraits, ConditionalFreeTraits, temporary and random traits, the counters)
@@ -314,6 +323,9 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 
 	// iDebtTurns of the traits (uiFlag 4)
 	pStream->Write(m_bDebt);
+
+	// SmuggleBonuses of the espionage missions (uiFlag 5)
+	pStream->Write(GC.getNumBonusInfos(), m_paiSmuggledBonus);
 }
 
 void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
@@ -416,6 +428,12 @@ void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
 	if (uiFlag > 3)
 	{
 		pStream->Read(&m_bDebt);
+	}
+
+	// SmuggleBonuses of the espionage missions
+	if (uiFlag > 4)
+	{
+		pStream->Read(GC.getNumBonusInfos(), m_paiSmuggledBonus);
 	}
 
 	// Not saved: the traits held are counted again

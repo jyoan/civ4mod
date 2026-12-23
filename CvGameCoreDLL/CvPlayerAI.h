@@ -230,6 +230,8 @@ public:
 	int AI_greatPersonMissionValue(EspionageMissionTypes eMission, CvPlot* pPlot, int iData) const;
 	int AI_switchAnyCivicValue(PlayerTypes eTargetPlayer, int iData) const;
 	int AI_switchAnyReligionValue(PlayerTypes eTargetPlayer, int iData) const;
+	void AI_bestPlotSmuggling(CvPlot* pSpyPlot, int& iBestValue, EspionageMissionTypes& eBestMission, PlayerTypes& eTargetPlayer, CvPlot*& pPlot, int& iData) const;	// CvSmuggling.cpp
+	int AI_smuggleMissionValue(EspionageMissionTypes eMission, PlayerTypes eTargetPlayer, const CvPlot* pPlot) const;	// CvSmuggling.cpp
 
 	int AI_getPeaceWeight() const;
 	void AI_setPeaceWeight(int iNewValue);

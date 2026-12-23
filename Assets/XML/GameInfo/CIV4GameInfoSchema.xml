@@ -1635,6 +1635,9 @@
 	<ElementType name="bSwitchAnyCivic" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bSwitchAnyReligion" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bSwitchNoReligion" content="textOnly" dt:type="boolean"/>
+	<ElementType name="SmuggleBonuses" content="eltOnly">
+		<element type="BonusType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="EspionageMissionInfo" content="eltOnly">
 		<element type="Type"/>
 		<element type="Description"/>
@@ -1676,6 +1679,7 @@
 		<element type="bSwitchAnyCivic" minOccurs="0"/>
 		<element type="bSwitchAnyReligion" minOccurs="0"/>
 		<element type="bSwitchNoReligion" minOccurs="0"/>
+		<element type="SmuggleBonuses" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="EspionageMissionInfos" content="eltOnly">
 		<element type="EspionageMissionInfo" maxOccurs="*"/>

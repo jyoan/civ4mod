@@ -766,6 +766,13 @@ public:
 	bool isEspionageMissionAllowed(EspionageMissionTypes eMission) const;	// Exposed to Python
 	SpecialistTypes getSpyGreatPersonTarget(const CvCity* pCity, int iExtraData) const;
 	UnitTypes getGreatPersonUnit(SpecialistTypes eSpecialist) const;	// Exposed to Python
+	// SmuggleBonuses of the espionage missions (added by Trait Workshop; CvSmuggling.cpp)
+	bool hasSmuggleMission() const;
+	BonusTypes getSmuggleBonus(EspionageMissionTypes eMission, PlayerTypes eTargetPlayer, const CvPlot* pPlot) const;
+	bool doSmuggleMission(EspionageMissionTypes eMission, PlayerTypes eTargetPlayer, const CvPlot* pPlot, CvWString& szTargetMessage);
+	bool hasOwnBonus(BonusTypes eBonus) const;
+	int getSmuggledBonus(BonusTypes eBonus) const;	// Exposed to Python
+	void changeSmuggledBonus(BonusTypes eBonus, int iChange);
 
 	DllExport void doAdvancedStartAction(AdvancedStartActionTypes eAction, int iX, int iY, int iData, bool bAdd);
 	DllExport int getAdvancedStartUnitCost(UnitTypes eUnit, bool bAdd, CvPlot* pPlot = NULL) const;																													// Exposed to Python 
@@ -1696,6 +1703,7 @@ protected:
 	int* m_paiBonusExport;
 	int* m_paiBonusImport;
 	int* m_paiBarbarianBonus;	// the resources of the barbarian cities (Barbarian/bUseBonuses; added by Trait Workshop)
+	int* m_paiSmuggledBonus;	// the resources brought home by the missions with SmuggleBonuses (added by Trait Workshop)
 	int* m_paiImprovementCount;
 	int* m_paiFreeTraitCount;				// traits given during the game (added by Trait Workshop)
 	// getHeldTraits (added by Trait Workshop, not saved): the list, and what it was made from. Made again when the traits given
