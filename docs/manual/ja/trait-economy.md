@@ -255,6 +255,28 @@
 - 説明文は、増える枠の数と、`-1` のときは「無制限」で出る。
 - Python: `CyPlayer.getTraitSpecialistSlotChange(eSpecialist)`、`CvTraitInfo.getSpecialistSlotChange(i)`。
 
+### TraitInfo/SpecialistGreatPeoplePoints
+
+- 値: `<SpecialistGreatPeoplePoint>`（`<SpecialistType>`、`<UnitClassType>`、`<iGreatPeoplePoints>`）のリスト。
+- その専門家 1 人につき、都市に、その偉人のポイントが毎ターン入る。元のゲームの普通の専門家は 3。
+- 定住した偉人は、元のゲームでは偉人ポイントを出さない。このタグで出せるようになる（例: 定住した大科学者が、次の大科学者を呼ぶ）。
+- 定住した偉人の名前は `SPECIALIST_GREAT_PRIEST`・`SPECIALIST_GREAT_ARTIST`・`SPECIALIST_GREAT_SCIENTIST`・`SPECIALIST_GREAT_MERCHANT`・`SPECIALIST_GREAT_ENGINEER`・`SPECIALIST_GREAT_GENERAL`・`SPECIALIST_GREAT_SPY`。
+- 普通の専門家にも書ける。元のゲームのポイントに足される。
+- 偉人率の補正（%）も掛かる。
+- 志向をゲーム中に得た・失ったときは、いる専門家の分がすぐに足し引きされる。すでに持っている志向のこの値を XML で変えたら、新しいゲームで確かめる。
+- 説明文は、たとえば「定住した大科学者: 大科学者の偉人ポイント+3」。専門家の説明にも出る。
+- Python: `CvTraitInfo.getNumSpecialistGreatPeoplePoints()`、`getSpecialistGreatPeopleSpecialist(i)`、`getSpecialistGreatPeopleUnitClass(i)`、`getSpecialistGreatPeoplePoints(i)`。
+
+```xml
+<SpecialistGreatPeoplePoints>
+	<SpecialistGreatPeoplePoint>
+		<SpecialistType>SPECIALIST_GREAT_SCIENTIST</SpecialistType>
+		<UnitClassType>UNITCLASS_SCIENTIST</UnitClassType>
+		<iGreatPeoplePoints>3</iGreatPeoplePoints>
+	</SpecialistGreatPeoplePoint>
+</SpecialistGreatPeoplePoints>
+```
+
 ### TraitInfo/ImprovementSpecialistThresholds
 
 - 値: `<ImprovementSpecialistThreshold>`（`<ImprovementType>` と `<iThreshold>`）のリスト。

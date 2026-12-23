@@ -4220,6 +4220,7 @@ void CvCity::processSpecialist(SpecialistTypes eSpecialist, int iChange)
 	changeSpecialistFreeExperience(GC.getSpecialistInfo(eSpecialist).getExperience() * iChange);
 
 	processSpecialistCityEffects(eSpecialist, iChange);	// added by Trait Workshop
+	processTraitGreatPeoplePoints(eSpecialist, iChange);	// SpecialistGreatPeoplePoints of the traits (added by Trait Workshop)
 }
 
 

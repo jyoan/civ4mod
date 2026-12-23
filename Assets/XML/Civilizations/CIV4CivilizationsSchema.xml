@@ -677,6 +677,14 @@
 	<ElementType name="SpecialistSlotChanges" content="eltOnly">
 		<element type="SpecialistSlotChange" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="SpecialistGreatPeoplePoint" content="eltOnly">
+		<element type="SpecialistType"/>
+		<element type="UnitClassType"/>
+		<element type="iGreatPeoplePoints"/>
+	</ElementType>
+	<ElementType name="SpecialistGreatPeoplePoints" content="eltOnly">
+		<element type="SpecialistGreatPeoplePoint" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="iThreshold" content="textOnly" dt:type="int"/>
 	<ElementType name="ImprovementSpecialistThreshold" content="eltOnly">
 		<element type="ImprovementType"/>
@@ -1924,6 +1932,7 @@
 		<!-- Specialists and great people -->
 		<element type="iFreeSpecialist" minOccurs="0"/>
 		<element type="SpecialistSlotChanges" minOccurs="0"/>
+		<element type="SpecialistGreatPeoplePoints" minOccurs="0"/>
 		<element type="ImprovementSpecialistThresholds" minOccurs="0"/>
 		<element type="SpecialistExtraYields" minOccurs="0"/>
 		<element type="SpecialistExtraCommerces" minOccurs="0"/>

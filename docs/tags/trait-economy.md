@@ -252,6 +252,25 @@
 - 説明文 `TXT_KEY_TRAIT_WE_LOVE_THE_KING_ALWAYS` / `_CHANCE`、`TXT_KEY_TRAIT_SPECIALIST_SLOTS` / `_UNLIMITED`。
 - Python は `CyPlayer.getWeLoveTheKingChance()`・`getTraitSpecialistSlotChange(eSpecialist)`、`CvTraitInfo.getWeLoveTheKingChance()`・`getSpecialistSlotChange(i)`
 
+## `TraitInfo/SpecialistGreatPeoplePoints`
+
+- ファイル: `CIV4TraitInfos.xml`（`SpecialistSlotChanges` の次）
+- 2026-12-23。定住した偉人からも偉人ポイントを出すための志向のタグ。
+- `<SpecialistGreatPeoplePoint>`（`SpecialistType` + `UnitClassType` + `iGreatPeoplePoints`）を何個でも。
+- その専門家 1 人につき、都市に、その偉人のポイントを毎ターン足す。BtS の普通の専門家は 3。
+- 定住した偉人（`SPECIALIST_GREAT_SCIENTIST` など）は、BtS ではポイントも偉人の種類も持たないので、種類（`UnitClassType`）も書く。
+- 大軍事教官（`SPECIALIST_GREAT_GENERAL`、`UNITCLASS_GREAT_GENERAL`）と大スパイ（`SPECIALIST_GREAT_SPY`、`UNITCLASS_GREAT_SPY`）も同じ。大将軍も都市の偉人として生まれる。
+- 普通の専門家にも書ける（BtS のポイントに足される。種類が違えば、両方のポイントが入る）。
+- ユニットは、その文明のもの（`CvPlayer::getCivilizationUnit`）。
+- BtS のポイントと同じ所に足すので、偉人率の %（建物・社会制度・志向・黄金期）と `GreatPeopleClassRateModifiers` も掛かる。
+- 専門家が増減したとき（`CvCity::processSpecialist` から `processTraitGreatPeoplePoints`）と、志向を得た・失ったとき（`CvPlayer::processTrait` の最初の `processTraitGreatPeoplePoints`。全都市の専門家を数え直す）に足し引きする。
+- 値は BtS の `m_iBaseGreatPeopleRate`・`m_paiGreatPeopleUnitRate` に入るので、セーブの形式は変わらない。すでに持っている志向の XML を途中で変えると、進行中のセーブの値は合わなくなる。
+- AI: 専門家と、偉人を定住させる都市の価値に、1 ポイントにつき 4（偉人を重視する都市では 20）を足す（`CvCityAI::AI_traitGreatPeopleValue`）。
+- 説明文: 志向に `TXT_KEY_TRAIT_SETTLED_SPECIALIST_POINTS`（「定住した大科学者: 大科学者の偉人ポイント+3」。普通の専門家は `TXT_KEY_TRAIT_SPECIALIST_POINTS`）、専門家の説明に `TXT_KEY_SPECIALIST_TRAIT_BIRTH_RATE`（`CvGameTextMgr::parseSpecialistTraitPointsHelp`）。
+- 都市画面の偉人のバーの「基本」の値に入る（別の行は出ない）。
+- Python: `CvTraitInfo.getNumSpecialistGreatPeoplePoints()`・`getSpecialistGreatPeopleSpecialist(i)`・`getSpecialistGreatPeopleUnitClass(i)`・`getSpecialistGreatPeoplePoints(i)`
+- 検証: `TRAIT_TEST_CIVILIAN`
+
 ## `TraitInfo/ImprovementSpecialistThresholds`
 
 - ファイル: `CIV4TraitInfos.xml`（`SpecialistSlotChanges` の次）

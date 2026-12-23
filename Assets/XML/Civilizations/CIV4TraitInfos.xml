@@ -2516,6 +2516,23 @@
 			<Type>TRAIT_TEST_CIVILIAN</Type>
 			<Description>TXT_KEY_TRAIT_TEST_CIVILIAN</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TEST_CIVILIAN_SHORT</ShortDescription>
+			<SpecialistGreatPeoplePoints>
+				<SpecialistGreatPeoplePoint>
+					<SpecialistType>SPECIALIST_GREAT_SCIENTIST</SpecialistType>
+					<UnitClassType>UNITCLASS_SCIENTIST</UnitClassType>
+					<iGreatPeoplePoints>5</iGreatPeoplePoints>
+				</SpecialistGreatPeoplePoint>
+				<SpecialistGreatPeoplePoint>
+					<SpecialistType>SPECIALIST_GREAT_GENERAL</SpecialistType>
+					<UnitClassType>UNITCLASS_GREAT_GENERAL</UnitClassType>
+					<iGreatPeoplePoints>7</iGreatPeoplePoints>
+				</SpecialistGreatPeoplePoint>
+				<SpecialistGreatPeoplePoint>
+					<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
+					<UnitClassType>UNITCLASS_ENGINEER</UnitClassType>
+					<iGreatPeoplePoints>2</iGreatPeoplePoints>
+				</SpecialistGreatPeoplePoint>
+			</SpecialistGreatPeoplePoints>
 			<ImprovementSpecialistThresholds>
 				<ImprovementSpecialistThreshold>
 					<ImprovementType>IMPROVEMENT_FARM</ImprovementType>

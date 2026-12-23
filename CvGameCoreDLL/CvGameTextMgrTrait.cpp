@@ -1502,6 +1502,15 @@ void CvGameTextMgr::parseTraitUnitAndCityEffects(CvWStringBuffer& szHelpString, 
 		}
 	}
 
+	// SpecialistGreatPeoplePoints (added by Trait Workshop): the settled great people are the specialists that cannot be chosen
+	for (iI = 0; iI < kTrait.getNumSpecialistGreatPeoplePoints(); iI++)
+	{
+		const SpecialistGreatPeoplePoint& kPoint = kTrait.getSpecialistGreatPeoplePoint(iI);
+		const CvSpecialistInfo& kSpecialist = GC.getSpecialistInfo((SpecialistTypes)kPoint.iSpecialist);
+		appendTraitLine(szHelpString, gDLL->getText((kSpecialist.isVisible() ? "TXT_KEY_TRAIT_SPECIALIST_POINTS" : "TXT_KEY_TRAIT_SETTLED_SPECIALIST_POINTS"),
+			getLinkText(kSpecialist.getDescription()).GetCString(), GC.getUnitClassInfo((UnitClassTypes)kPoint.iUnitClass).getTextKeyWide(), kPoint.iPoints));
+	}
+
 	// ImprovementSpecialistThresholds (added by Trait Workshop)
 	if (kTrait.isAnyImprovementSpecialistThreshold())
 	{

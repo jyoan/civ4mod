@@ -5309,6 +5309,15 @@ const int NUM_CONDITION_TYPES = 6;		// ConditionalFreeTrait::readConditions
 //  DESC:   
 //
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// An item of SpecialistGreatPeoplePoints of the traits (added by Trait Workshop): each specialist gives the city points for the great
+// person of the unit class. BtS has these points in the specialist (GreatPeopleUnitClass), and none for the settled great people
+struct SpecialistGreatPeoplePoint
+{
+	int iSpecialist;
+	int iUnitClass;
+	int iPoints;
+};
+
 // An item of Hurrys of the traits (added by Trait Workshop): the player can hurry this way without the civic that allows it, for
 // the items the flags name (no flag: units and buildings; several flags: any of them), with the cost modifier and the
 // experience of a hurried unit
@@ -5685,6 +5694,11 @@ public:
 	int getExpOutsideBordersChange() const;		// Exposed to Python
 	int getWeLoveTheKingChance() const;			// Exposed to Python
 	int getSpecialistSlotChange(int iSpecialist) const;	// Exposed to Python: -1 (negative) = no limit
+	int getNumSpecialistGreatPeoplePoints() const;	// Exposed to Python: SpecialistGreatPeoplePoints (added by Trait Workshop)
+	const SpecialistGreatPeoplePoint& getSpecialistGreatPeoplePoint(int i) const;
+	int getSpecialistGreatPeopleSpecialist(int i) const;	// Exposed to Python
+	int getSpecialistGreatPeopleUnitClass(int i) const;	// Exposed to Python
+	int getSpecialistGreatPeoplePoints(int i) const;	// Exposed to Python
 	int getImprovementSpecialistThreshold(int iImprovement) const;	// Exposed to Python: ImprovementSpecialistThresholds, 0 = none (added by Trait Workshop)
 	bool isAnyImprovementSpecialistThreshold() const;	// added by Trait Workshop
 	int getImprovedBonusYieldChange(int iBonus, int iYield) const;	// Exposed to Python
@@ -6178,6 +6192,7 @@ protected:
 	int m_iExpOutsideBordersChange;	// added by Trait Workshop
 	int m_iWeLoveTheKingChance;	// added by Trait Workshop
 	std::vector<int> m_aiSpecialistSlotChange;	// added by Trait Workshop: [specialist], empty when not set
+	std::vector<SpecialistGreatPeoplePoint> m_aSpecialistGreatPeoplePoints;	// added by Trait Workshop: SpecialistGreatPeoplePoints
 	std::vector<int> m_aiImprovementSpecialistThreshold;	// added by Trait Workshop: ImprovementSpecialistThresholds, [improvement], empty when not set
 	std::vector<CvString> m_aszImprovementSpecialistTypes;	// added by Trait Workshop: the same from the XML, until readPass3()
 	std::vector<int> m_aiImprovementSpecialistValues;

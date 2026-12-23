@@ -3564,4 +3564,31 @@
 		<Spanish>[ICON_BULLET]+1 Free Specialist for every %d1 of this improvement around a city: %s2</Spanish>
 		<Japanese>[ICON_BULLET]&#37117;&#24066;&#22287;&#12398;%s2%d1&#12363;&#25152;&#12372;&#12392;&#12395;&#12289;&#12381;&#12398;&#37117;&#24066;&#12395;&#28961;&#20767;&#12398;&#23554;&#38272;&#23478;+1</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SPECIALIST_POINTS</Tag>
+		<English>[ICON_BULLET]Each %s1: %D3[ICON_GREATPEOPLE] points of %s2</English>
+		<French>[ICON_BULLET]Each %s1: %D3[ICON_GREATPEOPLE] points of %s2</French>
+		<German>[ICON_BULLET]Each %s1: %D3[ICON_GREATPEOPLE] points of %s2</German>
+		<Italian>[ICON_BULLET]Each %s1: %D3[ICON_GREATPEOPLE] points of %s2</Italian>
+		<Spanish>[ICON_BULLET]Each %s1: %D3[ICON_GREATPEOPLE] points of %s2</Spanish>
+		<Japanese>[ICON_BULLET]%s1: %s2&#12398;[ICON_GREATPEOPLE]&#20553;&#20154;&#12509;&#12452;&#12531;&#12488;%D3</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SETTLED_SPECIALIST_POINTS</Tag>
+		<English>[ICON_BULLET]Each settled %s1: %D3[ICON_GREATPEOPLE] points of %s2</English>
+		<French>[ICON_BULLET]Each settled %s1: %D3[ICON_GREATPEOPLE] points of %s2</French>
+		<German>[ICON_BULLET]Each settled %s1: %D3[ICON_GREATPEOPLE] points of %s2</German>
+		<Italian>[ICON_BULLET]Each settled %s1: %D3[ICON_GREATPEOPLE] points of %s2</Italian>
+		<Spanish>[ICON_BULLET]Each settled %s1: %D3[ICON_GREATPEOPLE] points of %s2</Spanish>
+		<Japanese>[ICON_BULLET]&#23450;&#20303;&#12375;&#12383;%s1: %s2&#12398;[ICON_GREATPEOPLE]&#20553;&#20154;&#12509;&#12452;&#12531;&#12488;%D3</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALIST_TRAIT_BIRTH_RATE</Tag>
+		<English>[ICON_BULLET]%D1[ICON_GREATPEOPLE] points of %s2 (%s3)</English>
+		<French>[ICON_BULLET]%D1[ICON_GREATPEOPLE] points of %s2 (%s3)</French>
+		<German>[ICON_BULLET]%D1[ICON_GREATPEOPLE] points of %s2 (%s3)</German>
+		<Italian>[ICON_BULLET]%D1[ICON_GREATPEOPLE] points of %s2 (%s3)</Italian>
+		<Spanish>[ICON_BULLET]%D1[ICON_GREATPEOPLE] points of %s2 (%s3)</Spanish>
+		<Japanese>[ICON_BULLET]%s2&#12398;[ICON_GREATPEOPLE]&#20553;&#20154;&#12509;&#12452;&#12531;&#12488;%D1&#65288;%s3&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

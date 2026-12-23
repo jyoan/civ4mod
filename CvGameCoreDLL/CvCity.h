@@ -16,6 +16,7 @@ class CvGenericBuilding;
 class CvArtInfoBuilding;
 class CvSpecialistInfo;	// added by Trait Workshop
 struct CityCondition;	// CvInfos.h (added by Trait Workshop)
+struct SpecialistGreatPeoplePoint;	// CvInfos.h (added by Trait Workshop)
 
 class CvCity : public CvDLLEntity
 {
@@ -173,6 +174,8 @@ public:
 	void processProcess(ProcessTypes eProcess, int iChange);
 	void processSpecialist(SpecialistTypes eSpecialist, int iChange);
 	void processSpecialistCityEffects(SpecialistTypes eSpecialist, int iChange);	// added by Trait Workshop
+	void processTraitGreatPeoplePoints(SpecialistTypes eSpecialist, int iChange);	// added by Trait Workshop: SpecialistGreatPeoplePoints of the traits
+	void changeTraitGreatPeoplePoints(const SpecialistGreatPeoplePoint& kPoint, int iChange);	// added by Trait Workshop
 	bool hasSpecialistFlag(bool (CvSpecialistInfo::*pfFlag)() const) const;	// added by Trait Workshop
 	bool isNoAnarchyDisorder() const;	// Exposed to Python, added by Trait Workshop
 	bool isAnyExtraSpecialistCommerce() const;	// added by Trait Workshop

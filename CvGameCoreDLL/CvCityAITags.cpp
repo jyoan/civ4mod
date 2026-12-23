@@ -1,7 +1,7 @@
 // CvCityAITags.cpp (added by Trait Workshop)
 //
 // The other functions of CvCityAI added by Trait Workshop: the AI values of a city for the tags of the mod (the free
-// specialists of the improvements).
+// specialists of the improvements, the great people points of the specialists).
 
 #include "CvGameCoreDLL.h"
 #include "CvGlobals.h"
@@ -36,4 +36,11 @@ int CvCityAI::AI_improvementSpecialistValue(ImprovementTypes eImprovement) const
 	}
 
 	return iValue;
+}
+
+// AI_specialistValue: SpecialistGreatPeoplePoints of the traits (added by Trait Workshop), with the basic weight BtS gives to the points
+// of a specialist. The settled great people have no unit class of their own, so the special cases of BtS do not fit here
+int CvCityAI::AI_traitGreatPeopleValue(SpecialistTypes eSpecialist)
+{
+	return GET_PLAYER(getOwnerINLINE()).getSpecialistGreatPeoplePoints(eSpecialist) * (AI_isEmphasizeGreatPeople() ? 20 : 4);
 }

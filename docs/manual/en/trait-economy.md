@@ -255,6 +255,28 @@ As with the corporations, the yields of a city grow with the number of copies of
 - The text shows the slots that are added, and "unlimited" for `-1`.
 - Python: `CyPlayer.getTraitSpecialistSlotChange(eSpecialist)`, `CvTraitInfo.getSpecialistSlotChange(i)`.
 
+### TraitInfo/SpecialistGreatPeoplePoints
+
+- Value: a list of `<SpecialistGreatPeoplePoint>` with `<SpecialistType>`, `<UnitClassType>` and `<iGreatPeoplePoints>`.
+- Each of these specialists gives the city points for that great person every turn. A normal specialist of the base game gives 3.
+- In the base game, a great person who has joined a city gives no great people points. With this tag they can (for example, a settled Great Scientist attracts the next one).
+- The names of the settled great people are `SPECIALIST_GREAT_PRIEST`, `SPECIALIST_GREAT_ARTIST`, `SPECIALIST_GREAT_SCIENTIST`, `SPECIALIST_GREAT_MERCHANT`, `SPECIALIST_GREAT_ENGINEER`, `SPECIALIST_GREAT_GENERAL` and `SPECIALIST_GREAT_SPY`.
+- It also works for the normal specialists: the points are added to those of the base game.
+- The modifiers (%) of the great people rate apply.
+- If a trait is gained or lost during the game, the points of the specialists that are there are added or removed at once. If you change this value in the XML of a trait that a player already has, check it in a new game.
+- The text is, for example, "Each settled Great Scientist: +3 points of Great Scientist". The help of the specialist shows it too.
+- Python: `CvTraitInfo.getNumSpecialistGreatPeoplePoints()`, `getSpecialistGreatPeopleSpecialist(i)`, `getSpecialistGreatPeopleUnitClass(i)`, `getSpecialistGreatPeoplePoints(i)`.
+
+```xml
+<SpecialistGreatPeoplePoints>
+	<SpecialistGreatPeoplePoint>
+		<SpecialistType>SPECIALIST_GREAT_SCIENTIST</SpecialistType>
+		<UnitClassType>UNITCLASS_SCIENTIST</UnitClassType>
+		<iGreatPeoplePoints>3</iGreatPeoplePoints>
+	</SpecialistGreatPeoplePoint>
+</SpecialistGreatPeoplePoints>
+```
+
 ### TraitInfo/ImprovementSpecialistThresholds
 
 - Value: a list of `<ImprovementSpecialistThreshold>` with `<ImprovementType>` and `<iThreshold>`.

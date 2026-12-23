@@ -2442,6 +2442,34 @@ int CvTraitInfo::getHurryExperience(int i) const
 	return getHurry(i).iExperience;
 }
 
+// SpecialistGreatPeoplePoints (added by Trait Workshop): the points each specialist gives for a great person
+// (CvCity::processTraitGreatPeoplePoints)
+int CvTraitInfo::getNumSpecialistGreatPeoplePoints() const
+{
+	return (int)m_aSpecialistGreatPeoplePoints.size();
+}
+
+const SpecialistGreatPeoplePoint& CvTraitInfo::getSpecialistGreatPeoplePoint(int i) const
+{
+	FAssertMsg(i >= 0 && i < getNumSpecialistGreatPeoplePoints(), "Index out of bounds");
+	return m_aSpecialistGreatPeoplePoints[i];
+}
+
+int CvTraitInfo::getSpecialistGreatPeopleSpecialist(int i) const
+{
+	return ((i >= 0 && i < getNumSpecialistGreatPeoplePoints()) ? m_aSpecialistGreatPeoplePoints[i].iSpecialist : NO_SPECIALIST);
+}
+
+int CvTraitInfo::getSpecialistGreatPeopleUnitClass(int i) const
+{
+	return ((i >= 0 && i < getNumSpecialistGreatPeoplePoints()) ? m_aSpecialistGreatPeoplePoints[i].iUnitClass : NO_UNITCLASS);
+}
+
+int CvTraitInfo::getSpecialistGreatPeoplePoints(int i) const
+{
+	return ((i >= 0 && i < getNumSpecialistGreatPeoplePoints()) ? m_aSpecialistGreatPeoplePoints[i].iPoints : 0);
+}
+
 // ImprovementSpecialistThresholds (added by Trait Workshop): a city has a free specialist for every so many of its plots with the
 // improvement (CvCity::getTraitImprovementSpecialists). 0 = none
 int CvTraitInfo::getImprovementSpecialistThreshold(int iImprovement) const
@@ -4538,6 +4566,38 @@ void CvTraitInfo::readPlotYieldChanges(CvXMLLoadUtility* pXML)
 	readCommerceChanges(pXML, "UnhealthyCommerceChanges", &m_paiUnhealthyCommerceChange);
 }
 
+// SpecialistGreatPeoplePoints (added by Trait Workshop): the specialists and the unit classes are loaded before the traits
+static void readSpecialistGreatPeoplePoints(CvXMLLoadUtility* pXML, std::vector<SpecialistGreatPeoplePoint>& aPoints)
+{
+	CvString szTextVal;
+
+	aPoints.clear();
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "SpecialistGreatPeoplePoints"))
+	{
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "SpecialistGreatPeoplePoint"))
+		{
+			do
+			{
+				SpecialistGreatPeoplePoint kPoint;
+				pXML->GetChildXmlValByName(szTextVal, "SpecialistType");
+				kPoint.iSpecialist = pXML->FindInInfoClass(szTextVal);
+				pXML->GetChildXmlValByName(szTextVal, "UnitClassType");
+				kPoint.iUnitClass = pXML->FindInInfoClass(szTextVal);
+				pXML->GetChildXmlValByName(&kPoint.iPoints, "iGreatPeoplePoints", 0);
+				if (kPoint.iSpecialist >= 0 && kPoint.iUnitClass >= 0 && kPoint.iPoints != 0)
+				{
+					aPoints.push_back(kPoint);
+				}
+			}
+			while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "SpecialistGreatPeoplePoint"));
+
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+}
+
 // The part of read() for the tags of 2026-11-18: upgrades, combat experience, celebration, specialist slots, hurry, improved
 // bonuses and the changes per extra happiness and health (added by Trait Workshop)
 void CvTraitInfo::readUnitAndCityValues(CvXMLLoadUtility* pXML)
@@ -4551,6 +4611,7 @@ void CvTraitInfo::readUnitAndCityValues(CvXMLLoadUtility* pXML)
 	readTypeValueList(pXML, "SpecialistSlotChanges", "SpecialistSlotChange", "SpecialistType", "iSlots", GC.getNumSpecialistInfos(), m_aiSpecialistSlotChange);
 	// The improvements are loaded after the traits: readPass3()
 	readTypeStringValueList(pXML, "ImprovementSpecialistThresholds", "ImprovementSpecialistThreshold", "ImprovementType", "iThreshold", m_aszImprovementSpecialistTypes, m_aiImprovementSpecialistValues);
+	readSpecialistGreatPeoplePoints(pXML, m_aSpecialistGreatPeoplePoints);
 	// The techs are loaded before the traits
 	readTypeValueList(pXML, "RelocateWaterRanges", "RelocateWaterRange", "TechType", "iWaterPlots", GC.getNumTechInfos(), m_aiRelocateWaterPlots);
 	// The values of the corporations (1/100 per copy). The bonuses are loaded after the traits: readPass3()

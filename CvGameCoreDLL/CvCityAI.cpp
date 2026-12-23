@@ -583,6 +583,8 @@ int CvCityAI::AI_specialistValue(SpecialistTypes eSpecialist, bool bAvoidGrowth,
 		}
 	}
 	
+	iValue += AI_traitGreatPeopleValue(eSpecialist);	// SpecialistGreatPeoplePoints of the traits (added by Trait Workshop)
+
 	int iExperience = GC.getSpecialistInfo(eSpecialist).getExperience();
 	if (0 != iExperience)
 	{

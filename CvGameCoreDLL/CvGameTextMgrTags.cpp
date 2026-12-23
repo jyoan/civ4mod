@@ -151,6 +151,34 @@ void CvGameTextMgr::setLongCountStr(CvWString& szString, int iGameTurn)
 	szString = gDLL->getText("TXT_KEY_TIME_LONG_COUNT", szDate.GetCString());
 }
 
+// parseSpecialistHelp: SpecialistGreatPeoplePoints of the traits of the owner of the city, or of the active player (added by Trait
+// Workshop)
+void CvGameTextMgr::parseSpecialistTraitPointsHelp(CvWStringBuffer &szHelpString, SpecialistTypes eSpecialist, const CvCity* pCity)
+{
+	PlayerTypes ePlayer = (pCity != NULL) ? pCity->getOwnerINLINE() : GC.getGameINLINE().getActivePlayer();
+	int iI, iJ;
+
+	if (ePlayer == NO_PLAYER)
+	{
+		return;
+	}
+
+	const std::vector<TraitTypes>& aeTraits = GET_PLAYER(ePlayer).getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
+	{
+		const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+		for (iJ = 0; iJ < kTrait.getNumSpecialistGreatPeoplePoints(); iJ++)
+		{
+			const SpecialistGreatPeoplePoint& kPoint = kTrait.getSpecialistGreatPeoplePoint(iJ);
+			if (kPoint.iSpecialist == eSpecialist)
+			{
+				szHelpString.append(NEWLINE);
+				szHelpString.append(gDLL->getText("TXT_KEY_SPECIALIST_TRAIT_BIRTH_RATE", kPoint.iPoints, GC.getUnitClassInfo((UnitClassTypes)kPoint.iUnitClass).getTextKeyWide(), kTrait.getTextKeyWide()));
+			}
+		}
+	}
+}
+
 // City effects of the specialist (added by Trait Workshop). The lines of the same effects of the buildings are reused
 void CvGameTextMgr::parseSpecialistCityEffectsHelp(CvWStringBuffer &szHelpString, SpecialistTypes eSpecialist)
 {

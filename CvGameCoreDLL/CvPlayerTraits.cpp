@@ -1107,6 +1107,47 @@ void CvPlayer::processTraitBuildingEffects(const CvTraitInfo& kTrait, int iChang
 	}
 }
 
+// SpecialistGreatPeoplePoints (added by Trait Workshop): a trait gained or lost during the game changes the points of the specialists
+// that the cities have. Later changes of the specialists are in CvCity::processTraitGreatPeoplePoints
+void CvPlayer::processTraitGreatPeoplePoints(const CvTraitInfo& kTrait, int iChange)
+{
+	CvCity* pLoopCity;
+	int iLoop;
+	int iI;
+
+	for (iI = 0; iI < kTrait.getNumSpecialistGreatPeoplePoints(); iI++)
+	{
+		const SpecialistGreatPeoplePoint& kPoint = kTrait.getSpecialistGreatPeoplePoint(iI);
+
+		for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+		{
+			pLoopCity->changeTraitGreatPeoplePoints(kPoint, (pLoopCity->getSpecialistCount((SpecialistTypes)kPoint.iSpecialist) + pLoopCity->getFreeSpecialistCount((SpecialistTypes)kPoint.iSpecialist)) * iChange);
+		}
+	}
+}
+
+// The points of one specialist by the traits, for the AI (the kinds added up)
+int CvPlayer::getSpecialistGreatPeoplePoints(SpecialistTypes eSpecialist) const
+{
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	int iPoints = 0;
+	int iI, iJ;
+
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
+	{
+		const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+		for (iJ = 0; iJ < kTrait.getNumSpecialistGreatPeoplePoints(); iJ++)
+		{
+			if (kTrait.getSpecialistGreatPeoplePoint(iJ).iSpecialist == eSpecialist)
+			{
+				iPoints += kTrait.getSpecialistGreatPeoplePoint(iJ).iPoints;
+			}
+		}
+	}
+
+	return iPoints;
+}
+
 // CivicRules (added by Trait Workshop): the counts that a civic changes in CvPlayer::processCivics, changed by the trait the same way
 void CvPlayer::processTraitCivicRules(const CvTraitInfo& kTrait, int iChange)
 {
@@ -4694,6 +4735,8 @@ void CvPlayer::processTrait(TraitTypes eTrait, int iChange)
 	int iJ;
 
 	CvTraitInfo& kTrait = GC.getTraitInfo(eTrait);
+
+	processTraitGreatPeoplePoints(kTrait, iChange);	// SpecialistGreatPeoplePoints (added by Trait Workshop): first, before anything here changes the specialists
 
 	changeExtraHealth(kTrait.getHealth() * iChange);
 	changeExtraHappiness(kTrait.getHappiness() * iChange);

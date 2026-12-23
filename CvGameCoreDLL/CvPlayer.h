@@ -550,6 +550,7 @@ public:
 	int getGreatPeopleClassRateModifier(UnitClassTypes eUnitClass) const;	// Exposed to Python
 	bool isAnyGreatPeopleClassRateModifier() const;
 	bool isAnyImprovementSpecialistThreshold() const;	// added by Trait Workshop: ImprovementSpecialistThresholds of the traits
+	int getSpecialistGreatPeoplePoints(SpecialistTypes eSpecialist) const;	// added by Trait Workshop: SpecialistGreatPeoplePoints of the traits
 	int getEnemyMoveCostInBorders() const;			// Exposed to Python
 	bool isCityConqueredBy(PlayerTypes ePlayer) const;	// Exposed to Python
 	void setCityConqueredBy(PlayerTypes ePlayer, bool bNewValue);
@@ -1821,6 +1822,7 @@ protected:
 	void processTrait(TraitTypes eTrait, int iChange);
 	void processTraitBuildingEffects(const CvTraitInfo& kTrait, int iChange);	// added by Trait Workshop: BuildingEffects of the traits (what the buildings do to all the cities)
 	void processTraitCivicRules(const CvTraitInfo& kTrait, int iChange);	// added by Trait Workshop: CivicRules of the traits (what the civics do to the player)
+	void processTraitGreatPeoplePoints(const CvTraitInfo& kTrait, int iChange);	// added by Trait Workshop: SpecialistGreatPeoplePoints of the traits
 	void processTraitTeamEffects(const CvTraitInfo& kTrait, int iChange);	// added by Trait Workshop: the effects of a trait on the team (TerrainTrades, Abilities)
 	void moveTraitTeamEffects(int iChange);	// added by Trait Workshop: all of them for the traits of the player, for CvPlayer::setTeam
 	void processTraitAbilities(const CvTraitInfo& kTrait, int iChange);	// added by Trait Workshop: Abilities of the traits (what the techs do to the team)
