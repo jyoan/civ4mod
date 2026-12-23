@@ -3457,6 +3457,9 @@
 			<Type>TRAIT_EMANCIPATION</Type>
 			<Description>TXT_KEY_TRAIT_EMANCIPATION</Description>
 			<ShortDescription>TXT_KEY_TRAIT_EMANCIPATION_SHORT</ShortDescription>
+			<NoTechCivics>
+				<CivicType>CIVIC_EMANCIPATION</CivicType>
+			</NoTechCivics>
 			<NoAnarchyCivics>
 				<CivicType>CIVIC_EMANCIPATION</CivicType>
 			</NoAnarchyCivics>

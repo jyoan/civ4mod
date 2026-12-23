@@ -69,8 +69,8 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 - In short: export your weapons without fighting, a diplomatic tool found nowhere else. Industrial power becomes research and friendship.
 
 **Lincoln** (Philosophical, Charismatic): **Emancipation** (`TRAIT_EMANCIPATION`)
-- Effect: with Liberalism, +1 free specialist in all cities. Changing to the civic Emancipation causes no anarchy.
-- In short: Liberalism in the middle of the game is the turning point. The switch to a specialist economy needs no anarchy.
+- Effect: cannot adopt the civic Slavery (v3). In return, Emancipation can be adopted from the start of the game, without Democracy (v3), and changing to it causes no anarchy. With Liberalism, +1 free specialist in all cities.
+- In short: a leader who builds a country without slave labor. Emancipation turns cottages into towns early, and Liberalism adds specialists.
 
 **Kennedy** (Charismatic, Maritime): **New Frontier** (`TRAIT_NEW_FRONTIER`)
 - Effect: technologies that no civilization you have met has yet cost 15% less research. +50% production of spaceship parts, 25% fewer turns until arrival, and +10 success rate.

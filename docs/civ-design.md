@@ -75,7 +75,7 @@
 | `Borders/EnemyAttrition` | オラニエ公ヴィレム1世 |
 | `iEnemyWarWearinessModifier`、`Religion/iGreatPeopleRate`、`iDenounceAttitudeChange` | ガンジー（`iDefenseCombatPercent` は 2026-11-28 に外した） |
 | `NoObsolescence/BuildingClasses` の世界遺産 | ラムセス２世 |
-| `PrereqTech` + `iFreeSpecialist` | リンカーン |
+| `PrereqTech` + `iFreeSpecialist`、`NoTechCivics`・`NoAnarchyCivics`（奴隷解放）、社会制度の `DisableTraits`（奴隷制） | リンカーン |
 | `iImprovementUpgradeRateModifier`、`bImprovementUpgradeUnworked` | アメリカ |
 | `Regions/iDistantTradeRouteModifier` | 誰も持たない（2026-11-28 にハトシェプストを `iForeignTradeRouteModifier`・`TradeYieldModifiers` の食料・生産に替えた） |
 | `iCityRadiusChange` | スーリヤヴァルマン2世（アンコールは 2026-11-28 にロシアへ移した）。ロシア |
@@ -184,7 +184,7 @@
 | スターリン | NKVD（2026-12-24 に「チェカ」から改名。チェカは 1917〜22 年の組織で、スターリンの時代は NKVD。短縮名も「NKVD」。固有ユニット「チェキスト」の名前はそのまま）: 最初から生産「諜報」（ハンマーを諜報ポイントに）を選べる。固有ユニット「チェキスト」（スパイ。移動力 2、コスト 30）。諜報ポイント +25%。諜報任務「要人の殺害」「要人の誘拐」「体制転覆」（相手が採用できる社会制度を何でも押し付ける）「国教転覆」（自分の国教でない宗教か国教なしを押し付ける）を使える（ほかの文明は使えない。後の 2 つは 2026-11-23 に追加）。水源への毒混入・不満を煽るの値が 8 → 12。ほかの文明と接触する前の諜報ポイントも貯まる（2026-12-10、ユーザーの指定） | 生産の `PrereqOrTraits`（`PROCESS_ESPIONAGE`）、`UniqueUnits`（`UNIT_CHEKIST`）、`CommerceModifiers`、`bStockEspionageBeforeContact`、諜報任務の `PrereqOrTraits`・`DisableTraits`（`ESPIONAGEMISSION_CHEKA_CITY_POISON_WATER`・`_UNHAPPINESS`） | 実装済み `TRAIT_CHEKA`（2026-11-22。焦土 `TRAIT_SCORCHED_EARTH` は同日に削除し、`Borders/EnemyAttrition` はヴィレムへ移した） |
 | ガンジー | 非暴力不服従: 敵の厭戦感情 +100%。都市の宗教 1 つにつき偉人率 +10%（2026-11-28 に防衛時の戦闘力 +10% を外し、+50% から上げた）。非難: ガンジーに宣戦した文明への、ほかの文明の態度 -2（その戦争が続く間。2026-11-28） | `iEnemyWarWearinessModifier`、`Religion/iGreatPeopleRate`、`iDenounceAttitudeChange` -2 | 実装済み `TRAIT_SATYAGRAHA` |
 | ラムセス２世 | 我が名はオジマンディアス（2026-11-28 に「永遠の記念碑」から改名。短縮名「王」）: すべての世界遺産が陳腐化しない（BtS で陳腐化する 13 個を並べた） | `NoObsolescence/BuildingClasses` | 実装済み `TRAIT_ETERNAL_MONUMENTS` |
-| リンカーン | 奴隷解放: 自由主義を得ると全都市に無償の専門家 +1。奴隷解放の社会制度に変えても無政府状態にならない（2026-11-29、`NoAnarchyCivics`。採用の条件にすると遅すぎるので、専門家はそのまま） | `PrereqTech` で `TRAIT_EMANCIPATION_ACT`（`iFreeSpecialist`） | 実装済み、ゲームで確認済み `TRAIT_EMANCIPATION` |
+| リンカーン | 奴隷解放: 社会制度「奴隷制」を採用できない代わりに、「奴隷解放」を技術（民主主義）なしで最初から採用できる（2026-12-24、ユーザーの指定。奴隷解放を採用していない文明に出る BtS の不満は、民主主義を得ていない文明にもそのまま出る）。奴隷解放に変えても無政府状態にならない（2026-11-29、`NoAnarchyCivics`）。自由主義を得ると全都市に無償の専門家 +1（奴隷解放の採用を条件にすると遅すぎるので、条件は技術だけ） | 社会制度「奴隷制」の `DisableTraits`、`NoTechCivics`、`NoAnarchyCivics`、`PrereqTech` で `TRAIT_EMANCIPATION_ACT`（`iFreeSpecialist`） | 実装済み `TRAIT_EMANCIPATION`（2026-12-24 の分はゲームで未確認） |
 | アメリカ（文明） | ホームステッド法: 小屋などの成長 +50%。文化圏の施設は市民を配置しなくても成長する（2026-11-23 に追加） | `iImprovementUpgradeRateModifier`、`bImprovementUpgradeUnworked` | 実装済み、ゲームで確認済み `TRAIT_HOMESTEAD` |
 | ハトシェプスト | プント遠征: 他国との交易路 +50%。交易路の収入の 25% を食料に、25% を生産にも（2026-11-28 に「遠く離れた都市との交易路 +50%」から替えた） | `iForeignTradeRouteModifier`、`TradeYieldModifiers`（食料 25・生産 25） | 実装済み、ゲームで確認済み `TRAIT_PUNT` |
 | スーリヤヴァルマン2世 | アンコール: 文化レベル「洗練」以上の都市は都市圏の半径 +1（2026-11-28 に外した。効果はロシアの文明の志向へ。データは残し、誰も持たない） | `iCityRadiusChange` + `CityRadiusCultureLevel` | 実装済み、ゲームで確認済み `TRAIT_ANGKOR` |
