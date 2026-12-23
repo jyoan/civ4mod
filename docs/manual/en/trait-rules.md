@@ -177,7 +177,7 @@ A trait that forbids civics is written in the civics: [DisableTraits](improvemen
 - A secret technology. Until the civilization with this trait has the technology, its research cost changes by `iModifier`% for the other civilizations.
 - It also works for civilizations that have not met it. It does not work for its own team.
 - The normal cost comes back when the civilization with the trait gets the technology or is destroyed. If several civilizations have such a trait, only the highest value counts.
-- Besides the text of the trait, the help of the technology shows, for example, "+100% research cost until Hittites has this technology". A civilization that the player has not met is not named.
+- Besides the text of the trait, the help of the technology shows, for example, "+100% research cost until Rome has this technology". A civilization that the player has not met is not named.
 - The AI puts off a technology that costs a lot.
 - Python: `CvTraitInfo.getRivalTechCostModifier(eTech)`.
 

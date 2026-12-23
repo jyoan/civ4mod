@@ -21,7 +21,7 @@ XML を書いたことがなくても大丈夫です。この 2 つから始め�
 
 | 章 | 内容 |
 |---|---|
-| [trait-economy.md](trait-economy.md) | 産出、商業、幸福、衛生、専門家、偉人、黄金期、交易路。志向の章に共通のルールもあるので、最初に読んでください。 |
+| [trait-economy.md](trait-economy.md) | 産出、商業、幸福、衛生、専門家、偉人、黄金期、交易路、国庫（利子と借金）。志向の章に共通のルールもあるので、最初に読んでください。 |
 | [trait-military.md](trait-military.md) | ユニット、戦闘、征服、昇進、経験値、維持費、ほかの指導者の基本志向を得る `TraitGain`。 |
 | [trait-cities.md](trait-cities.md) | 都市の建設（1 都市チャレンジを含む）、都市圏、国境と文化、占領した都市、都市の建物。 |
 | [trait-territory.md](trait-territory.md) | 地域区分（新世界・海外・遠方）、地形と地形の特徴、移動、蛮族、資源の発見、開始位置。 |

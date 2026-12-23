@@ -257,7 +257,7 @@ As with the corporations, the yields of a city grow with the number of copies of
 
 ### TraitInfo/SpecialistGreatPeoplePoints
 
-- Value: a list of `<SpecialistGreatPeoplePoint>` with `<SpecialistType>`, `<UnitClassType>` and `<iGreatPeoplePoints>`.
+- Value: a list of `<SpecialistGreatPeoplePoint>` with `<SpecialistType>`, `<UnitClassType>` and `<iGreatPeoplePoints>` (v3).
 - Each of these specialists gives the city points for that great person every turn. A normal specialist of the base game gives 3.
 - In the base game, a great person who has joined a city gives no great people points. With this tag they can (for example, a settled Great Scientist attracts the next one).
 - The names of the settled great people are `SPECIALIST_GREAT_PRIEST`, `SPECIALIST_GREAT_ARTIST`, `SPECIALIST_GREAT_SCIENTIST`, `SPECIALIST_GREAT_MERCHANT`, `SPECIALIST_GREAT_ENGINEER`, `SPECIALIST_GREAT_GENERAL` and `SPECIALIST_GREAT_SPY`.
@@ -279,7 +279,7 @@ As with the corporations, the yields of a city grow with the number of copies of
 
 ### TraitInfo/ImprovementSpecialistThresholds
 
-- Value: a list of `<ImprovementSpecialistThreshold>` with `<ImprovementType>` and `<iThreshold>`.
+- Value: a list of `<ImprovementSpecialistThreshold>` with `<ImprovementType>` and `<iThreshold>` (v3).
 - A city has one free specialist for every `iThreshold` of the improvement around it (rounded down). No building is needed.
 - It counts the improvements on the plots that the city uses, also those where no citizen works.
 - A unique improvement (`ReplacedImprovement`) also counts as the improvement it replaces. Each stage of an improvement that grows (cottage to town) is a different improvement.
@@ -373,7 +373,7 @@ A node about golden ages. All its tags are optional.
 - Value: a node with `iPercent` (needed) and `iMax` (optional).
 - Interest on the treasury. Each turn the player gets `iPercent`% of the gold in the treasury (rounded down), at most `iMax` gold in one turn (0 is no limit).
 - With several traits, the interest is computed for each trait and added. If the treasury is 0 or less, the interest is 0.
-- It is part of the income of a turn, so it is in the gold per turn at the top of the screen and in the estimate of the AI. The Finance Advisor shows a line "Interest" in the income.
+- It is part of the income of a turn, so it is in the gold per turn at the top of the screen and in the estimate of the AI. The Financial Advisor shows a line "Interest" in the income.
 - The text is, for example, "Each turn you get 3% of the treasury as gold (at most 25)".
 
 ```xml
@@ -385,14 +385,14 @@ A node about golden ages. All its tags are optional.
 
 ### TraitInfo/iDebtTurns
 
-- Value: int (turns). Without it 0, which is the rule of the base game.
+- Value: int (turns) (v3). Without it 0, which is the rule of the base game.
 - Debt. A loss at the end of a turn can take the treasury below 0. In the base game the treasury stops at 0 and the units go on strike.
-- The limit is `iDebtTurns` turns of your expenses: the upkeep of the cities, the units and the civics, with inflation (the expenses of the Finance Advisor without the payments to other civilizations). It grows with the empire and the era. The tax rate does not change it.
+- The limit is `iDebtTurns` turns of your expenses: the upkeep of the cities, the units and the civics, with inflation (the expenses of the Financial Advisor without the payments to other civilizations). It grows with the empire and the era. The tax rate does not change it.
 - In a turn with a loss beyond the limit, the treasury stops at the limit and the strike of the base game starts (if it goes on, units are disbanded from the second turn).
 - While the treasury is below 0, the player cannot pay for anything (rushing with gold, upgrades, trades). What costs no gold, such as rushing with population, still works.
 - There is no interest. The debt stays until it is paid back, even if the player loses the trait during the game.
 - The automatic change of the tax rate (the share of gold goes up when the treasury would fall below 0) also waits until the limit. The AI does not make debts on purpose: it only has no strike while it makes a loss.
-- The gold at the top left of the screen shows the limit too, for example "-240/-300". The Finance Advisor shows the limit.
+- The gold at the top left of the screen shows the limit too, for example "-240/-300". The Financial Advisor shows the limit.
 - The values of several traits are added.
 - The text is, for example, "The treasury can go below 0 at the end of a turn without a strike, down to 3 turns of your expenses".
 - Python: `CvTraitInfo.getDebtTurns()`, `CyPlayer.getDebtLimit()`.
@@ -403,7 +403,7 @@ A node about golden ages. All its tags are optional.
 
 ### TraitInfo/iNonMilitaryProductionModifier
 
-- Value: int (%).
+- Value: int (%) (v3).
 - Production of the units that are not military (`bMilitaryProduction` of the `UnitInfo` is 0). In the base game these are the settler, the workers, the missionaries, the executives and the spy.
 - The work boat, the scout and the explorer are military units in the base game (`iMilitaryProductionModifier` counts for them).
 - It does not change the part of the production of settlers and workers that comes from food.

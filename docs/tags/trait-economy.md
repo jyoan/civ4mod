@@ -151,7 +151,7 @@
 - 複数の志向があれば志向ごとに計算して足す。
 - 国庫が 0 以下なら 0。
 - `CvPlayer::calculateGoldRate` に足す（`CvPlayer::getGoldInterest()`）ので、ターンの資金の処理（`doGold`）、画面上部の 1 ターンの資金、AI の資金の見積もりに含まれる。
-- 財務アドバイザー（`Screens\CvFinanceAdvisor.py`。Warlords(J) のコピー）の収入に「利子」の行（`TXT_KEY_FINANCIAL_ADVISOR_INTEREST`）を足した。
+- 財務担当相（`Screens\CvFinanceAdvisor.py`。Warlords(J) のコピー）の収入に「利子」の行（`TXT_KEY_FINANCIAL_ADVISOR_INTEREST`）を足した。
 - 説明文は `TXT_KEY_TRAIT_GOLD_INTEREST_MAX`（「毎ターン国庫の3%の[金]を得る（最大25）」）/ `TXT_KEY_TRAIT_GOLD_INTEREST`
 
 ## `TraitInfo/iDebtTurns`

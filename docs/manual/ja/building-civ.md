@@ -331,7 +331,7 @@
 
 ### LeaderHeadInfo/DislikedCivics, DislikedReligions, BonusPreferences
 
-AI が操作する指導者の好き嫌いです。嫌いな社会制度、嫌いな宗教、好きな資源と嫌いな資源を書けます。`FavoriteReligion` の次に、この順で書きます。人間が操作する指導者には効きません。
+AI が操作する指導者の好き嫌いです（v3）。嫌いな社会制度、嫌いな宗教、好きな資源と嫌いな資源を書けます。`FavoriteReligion` の次に、この順で書きます。人間が操作する指導者には効きません。
 
 3 つの一覧の項目は同じ形です。
 

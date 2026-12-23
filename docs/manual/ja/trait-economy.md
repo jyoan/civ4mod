@@ -257,7 +257,7 @@
 
 ### TraitInfo/SpecialistGreatPeoplePoints
 
-- 値: `<SpecialistGreatPeoplePoint>`（`<SpecialistType>`、`<UnitClassType>`、`<iGreatPeoplePoints>`）のリスト。
+- 値: `<SpecialistGreatPeoplePoint>`（`<SpecialistType>`、`<UnitClassType>`、`<iGreatPeoplePoints>`）のリスト（v3）。
 - その専門家 1 人につき、都市に、その偉人のポイントが毎ターン入る。元のゲームの普通の専門家は 3。
 - 定住した偉人は、元のゲームでは偉人ポイントを出さない。このタグで出せるようになる（例: 定住した大科学者が、次の大科学者を呼ぶ）。
 - 定住した偉人の名前は `SPECIALIST_GREAT_PRIEST`・`SPECIALIST_GREAT_ARTIST`・`SPECIALIST_GREAT_SCIENTIST`・`SPECIALIST_GREAT_MERCHANT`・`SPECIALIST_GREAT_ENGINEER`・`SPECIALIST_GREAT_GENERAL`・`SPECIALIST_GREAT_SPY`。
@@ -279,7 +279,7 @@
 
 ### TraitInfo/ImprovementSpecialistThresholds
 
-- 値: `<ImprovementSpecialistThreshold>`（`<ImprovementType>` と `<iThreshold>`）のリスト。
+- 値: `<ImprovementSpecialistThreshold>`（`<ImprovementType>` と `<iThreshold>`）のリスト（v3）。
 - 都市圏のその施設 `iThreshold` か所ごとに、その都市に無償の専門家が 1 人付く（端数は切り捨て）。建物は要らない。
 - 数えるのは、その都市が使うタイルの施設。市民が働いていないタイルも数える。
 - `ReplacedImprovement` で置き換えた固有の施設は、元の施設としても数える。成長する施設（小屋→町）は、段階ごとに別の施設。
@@ -373,7 +373,7 @@
 - 値: `iPercent`（必須）と `iMax`（省略できる）を持つノード。
 - 国庫の利子。毎ターン、国庫の `iPercent`%（切り捨て）の金を得る。1 ターンの上限は `iMax`（0 で上限なし）。
 - 複数の志向があれば、志向ごとに計算して足す。国庫が 0 以下なら 0。
-- ターンの収入に含まれるので、画面上部の 1 ターンの資金と AI の見積もりに入る。財務アドバイザーの収入に「利子」の行が出る。
+- ターンの収入に含まれるので、画面上部の 1 ターンの資金と AI の見積もりに入る。財務担当相の収入に「利子」の行が出る。
 - 説明文は、たとえば「毎ターン国庫の 3% の金を得る（最大 25）」。
 
 ```xml
@@ -385,14 +385,14 @@
 
 ### TraitInfo/iDebtTurns
 
-- 値: 整数（ターン数）。省略すると 0（元のゲームのまま）。
+- 値: 整数（ターン数）（v3）。省略すると 0（元のゲームのまま）。
 - 借金。ターンの終わりの赤字で、国庫がマイナスになってもよくなる。元のゲームでは国庫は 0 で止まり、ユニットがストライキを起こす。
-- 限度額は「支出の `iDebtTurns` ターン分」。支出は、都市・ユニット・社会制度の維持費とインフレの合計（財務アドバイザーの経費から、ほかの文明への支払いを除いたもの）。国の大きさと時代で増え、税率では変わらない。
+- 限度額は「支出の `iDebtTurns` ターン分」。支出は、都市・ユニット・社会制度の維持費とインフレの合計（財務担当相の経費から、ほかの文明への支払いを除いたもの）。国の大きさと時代で増え、税率では変わらない。
 - 限度額を超える赤字のターンには、国庫は限度額で止まり、元のゲームと同じストライキになる（続くと、2 ターン目からユニットが解散する）。
 - 国庫がマイナスの間は、金を払うこと（金での緊急生産、アップグレード、取引など）はできない。人口での緊急生産のように、金のかからないことはできる。
 - 借金に利子は付かない。返すまで消えず、志向をゲーム中に失っても残る。
 - 税率の自動調整（国庫がマイナスになりそうなとき、金の割合が上がる）も、限度額までは働かない。AI はわざと借金をせず、赤字の間ストライキにならないだけ。
-- 画面の左上の金は「-240/-300」のように、限度額も出る。財務アドバイザーにも限度額が出る。
+- 画面の左上の金は「-240/-300」のように、限度額も出る。財務担当相にも限度額が出る。
 - 複数の志向の値は足す。
 - 説明文は、たとえば「ターンの終わりの赤字で国庫がマイナスになっても、支出の 3 ターン分まではストライキが起きない」。
 - Python: `CvTraitInfo.getDebtTurns()`、`CyPlayer.getDebtLimit()`。
@@ -403,7 +403,7 @@
 
 ### TraitInfo/iNonMilitaryProductionModifier
 
-- 値: 整数（%）。
+- 値: 整数（%）（v3）。
 - 軍事ユニットでないユニット（`UnitInfo` の `bMilitaryProduction` が 0）の生産。元のゲームでは、開拓者・労働者・宣教師・重役・スパイ。
 - 作業船・斥候・探検家は、元のゲームでは軍事ユニットに入る（`iMilitaryProductionModifier` のほうが効く）。
 - 開拓者と労働者の生産のうち、食料から回る分には掛からない。

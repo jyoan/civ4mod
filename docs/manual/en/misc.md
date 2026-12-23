@@ -83,7 +83,7 @@ The mod puts the following values in `Assets\XML\GlobalDefinesAlt.xml`. Write a 
 
 ## The weights for the AI (iAIWeight)
 
-`iAIWeight` (int) is added to the value of the Info when the AI chooses (a negative number makes it smaller). In BtS only the technologies, units, civics and buildings have it. In this mod the following Infos have it too. It is always the last element of the Info.
+`iAIWeight` (int) is added to the value of the Info when the AI chooses (a negative number makes it smaller). In BtS only the technologies, units, civics and buildings have it. In this mod the following Infos have it too (v3). It is always the last element of the Info.
 
 | Tag | Where it is used | The usual size of the values |
 |---|---|---|

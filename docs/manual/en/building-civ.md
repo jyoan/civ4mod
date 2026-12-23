@@ -1,6 +1,6 @@
 # Building, civilization and leader tags
 
-Tags this mod adds to `BuildingInfo` in `CIV4BuildingInfos.xml` (the schema is `CIV4BuildingsSchema.xml`) to `CivilizationInfo` in `CIV4CivilizationInfos.xml` and to `LeaderHeadInfo` in `CIV4LeaderHeadInfos.xml` (the schema of both is `CIV4CivilizationsSchema.xml`). Every tag is optional. Write the tags in the order of the schema. Several of them are tags that also exist in traits or civics; where that is so, it is noted.
+Tags this mod adds to `BuildingInfo` in `CIV4BuildingInfos.xml` (the schema is `CIV4BuildingsSchema.xml`), to `CivilizationInfo` in `CIV4CivilizationInfos.xml` and to `LeaderHeadInfo` in `CIV4LeaderHeadInfos.xml` (the schema of both is `CIV4CivilizationsSchema.xml`). Every tag is optional. Write the tags in the order of the schema. Several of them are tags that also exist in traits or civics; where that is so, it is noted.
 
 A building has an effect only while it is not obsolete, unless it says otherwise. "A building of the class" means any building of the building class, so a unique building counts too.
 
@@ -331,7 +331,7 @@ And in a trait:
 
 ### LeaderHeadInfo/DislikedCivics, DislikedReligions, BonusPreferences
 
-What a leader likes and dislikes when the AI plays it: civics and religions it dislikes, and resources it likes or dislikes. Write them after `FavoriteReligion`, in this order. They do nothing for a leader that a human plays.
+What a leader likes and dislikes when the AI plays it (v3): civics and religions it dislikes, and resources it likes or dislikes. Write them after `FavoriteReligion`, in this order. They do nothing for a leader that a human plays.
 
 The items of the three lists have the same form.
 

@@ -21,7 +21,7 @@ A trait (`TraitInfo` in `CIV4TraitInfos.xml`) is the main place for new effects.
 
 | Chapter | Contents |
 |---|---|
-| [trait-economy.md](trait-economy.md) | Yields, commerce, happiness, health, specialists, great people, golden ages, trade routes. Start here: it also has the common rules of the trait chapters. |
+| [trait-economy.md](trait-economy.md) | Yields, commerce, happiness, health, specialists, great people, golden ages, trade routes, the treasury (interest and debt). Start here: it also has the common rules of the trait chapters. |
 | [trait-military.md](trait-military.md) | Units, combat, conquest, promotions, experience, upkeep, and gaining the basic traits of others (`TraitGain`). |
 | [trait-cities.md](trait-cities.md) | Founding cities (including One City Challenge), the area of a city, borders and culture, conquered cities, buildings in cities. |
 | [trait-territory.md](trait-territory.md) | Regions (New World, overseas, distant), terrain and features, movement, barbarians, discovering resources, starting positions. |
