@@ -483,6 +483,8 @@ public:
 	int getTraitYield(YieldTypes eIndex) const;	// added by Trait Workshop: YieldChanges, YieldPerReligion, (Global)WorldWonderYieldChanges of the traits
 	int getGreatPeopleUnitRateWithTraits(UnitTypes eIndex) const;	// added by Trait Workshop: GreatPeopleClassRateModifiers of the traits
 	int getTraitGreatPeopleRateExtra() const;	// added by Trait Workshop
+	int countImprovementPlots(ImprovementTypes eImprovement) const;	// added by Trait Workshop: with the improvements that replace it
+	int getTraitImprovementSpecialists() const;	// added by Trait Workshop: ImprovementSpecialistThresholds of the traits
 	int getBonusBadHappiness() const;																			// Exposed to Python  
 	void changeBonusGoodHappiness(int iChange);
 	void changeBonusBadHappiness(int iChange);

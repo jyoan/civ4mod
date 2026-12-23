@@ -549,6 +549,7 @@ public:
 	int getTraitStateReligionHealth() const;			// Exposed to Python
 	int getGreatPeopleClassRateModifier(UnitClassTypes eUnitClass) const;	// Exposed to Python
 	bool isAnyGreatPeopleClassRateModifier() const;
+	bool isAnyImprovementSpecialistThreshold() const;	// added by Trait Workshop: ImprovementSpecialistThresholds of the traits
 	int getEnemyMoveCostInBorders() const;			// Exposed to Python
 	bool isCityConqueredBy(PlayerTypes ePlayer) const;	// Exposed to Python
 	void setCityConqueredBy(PlayerTypes ePlayer, bool bNewValue);

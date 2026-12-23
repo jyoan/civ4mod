@@ -78,6 +78,7 @@ OBJS = \
 	$(INTDIR)\CvCity.obj \
 	$(INTDIR)\CvCityAI.obj \
 	$(INTDIR)\CvAqueduct.obj \
+	$(INTDIR)\CvCityAITags.obj \
 	$(INTDIR)\CvCityRelocate.obj \
 	$(INTDIR)\CvCityTags.obj \
 	$(INTDIR)\CvCivicSlots.obj \

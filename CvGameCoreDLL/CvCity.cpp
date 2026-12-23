@@ -4709,6 +4709,8 @@ int CvCity::totalFreeSpecialists() const
 			}
 		}
 
+		iCount += getTraitImprovementSpecialists();	// ImprovementSpecialistThresholds of the traits (added by Trait Workshop)
+
 		// iFreeSpecialist of the CityEffects of the traits (added by Trait Workshop): a negative one takes free specialists away, but no
 		// citizens
 		iCount = std::max(0, iCount + getCityEffectFreeSpecialist());

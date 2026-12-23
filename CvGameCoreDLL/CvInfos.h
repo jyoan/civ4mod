@@ -5685,6 +5685,8 @@ public:
 	int getExpOutsideBordersChange() const;		// Exposed to Python
 	int getWeLoveTheKingChance() const;			// Exposed to Python
 	int getSpecialistSlotChange(int iSpecialist) const;	// Exposed to Python: -1 (negative) = no limit
+	int getImprovementSpecialistThreshold(int iImprovement) const;	// Exposed to Python: ImprovementSpecialistThresholds, 0 = none (added by Trait Workshop)
+	bool isAnyImprovementSpecialistThreshold() const;	// added by Trait Workshop
 	int getImprovedBonusYieldChange(int iBonus, int iYield) const;	// Exposed to Python
 	int getHappyYieldPercent(int i) const;		// Exposed to Python
 	int* getHappyYieldPercentArray() const;
@@ -6176,6 +6178,9 @@ protected:
 	int m_iExpOutsideBordersChange;	// added by Trait Workshop
 	int m_iWeLoveTheKingChance;	// added by Trait Workshop
 	std::vector<int> m_aiSpecialistSlotChange;	// added by Trait Workshop: [specialist], empty when not set
+	std::vector<int> m_aiImprovementSpecialistThreshold;	// added by Trait Workshop: ImprovementSpecialistThresholds, [improvement], empty when not set
+	std::vector<CvString> m_aszImprovementSpecialistTypes;	// added by Trait Workshop: the same from the XML, until readPass3()
+	std::vector<int> m_aiImprovementSpecialistValues;
 	std::vector< std::vector<int> > m_aaiImprovedBonusYieldChange;	// added by Trait Workshop: [bonus][yield], empty when not set
 	std::vector<CvString> m_aszImprovedBonusYieldChangeTypes;	// as strings until readPass3() (bonuses are loaded after traits)
 	std::vector< std::vector<int> > m_aaiImprovedBonusYieldChangeValues;

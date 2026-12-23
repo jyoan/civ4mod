@@ -255,6 +255,26 @@
 - 説明文は、増える枠の数と、`-1` のときは「無制限」で出る。
 - Python: `CyPlayer.getTraitSpecialistSlotChange(eSpecialist)`、`CvTraitInfo.getSpecialistSlotChange(i)`。
 
+### TraitInfo/ImprovementSpecialistThresholds
+
+- 値: `<ImprovementSpecialistThreshold>`（`<ImprovementType>` と `<iThreshold>`）のリスト。
+- 都市圏のその施設 `iThreshold` か所ごとに、その都市に無償の専門家が 1 人付く（端数は切り捨て）。建物は要らない。
+- 数えるのは、その都市が使うタイルの施設。市民が働いていないタイルも数える。
+- `ReplacedImprovement` で置き換えた固有の施設は、元の施設としても数える。成長する施設（小屋→町）は、段階ごとに別の施設。
+- 施設ごとに別々に数える。複数の志向が同じ施設を書いていれば、それぞれの人数を足す。
+- AI の労働者は、その施設を少し好んで作る。
+- 説明文は、たとえば「都市圏の農場3か所ごとに、その都市に無償の専門家+1」。
+- Python: `CvTraitInfo.getImprovementSpecialistThreshold(iImprovement)`（なければ 0）。
+
+```xml
+<ImprovementSpecialistThresholds>
+	<ImprovementSpecialistThreshold>
+		<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
+		<iThreshold>3</iThreshold>
+	</ImprovementSpecialistThreshold>
+</ImprovementSpecialistThresholds>
+```
+
 ### TraitInfo/GreatPeopleClassRateModifiers
 
 - 値: `<GreatPeopleClassRateModifier>`（`<UnitClassType>` と `<iGreatPeopleRateModifier>`）のリスト。

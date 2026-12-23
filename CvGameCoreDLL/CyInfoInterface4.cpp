@@ -144,6 +144,7 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("getExpOutsideBordersChange", &CvTraitInfo::getExpOutsideBordersChange, "int ()")
 		.def("getWeLoveTheKingChance", &CvTraitInfo::getWeLoveTheKingChance, "int ()")
 		.def("getSpecialistSlotChange", &CvTraitInfo::getSpecialistSlotChange, "int (int iSpecialist) - -1 = no limit")
+		.def("getImprovementSpecialistThreshold", &CvTraitInfo::getImprovementSpecialistThreshold, "int (int iImprovement) - ImprovementSpecialistThresholds, 0 = none (added by Trait Workshop)")
 		.def("getImprovedBonusYieldChange", &CvTraitInfo::getImprovedBonusYieldChange, "int (int iBonus, int iYield)")
 		.def("getHappyYieldPercent", &CvTraitInfo::getHappyYieldPercent, "int (int i)")
 		.def("getHappyCommercePercent", &CvTraitInfo::getHappyCommercePercent, "int (int i)")

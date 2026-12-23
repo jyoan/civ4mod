@@ -5712,6 +5712,10 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue)
 				pWorkingCity->AI_setAssignWorkDirty(true);
 
 			}
+			if (GET_PLAYER(pWorkingCity->getOwnerINLINE()).isAnyImprovementSpecialistThreshold())	// ImprovementSpecialistThresholds of the traits (added by Trait Workshop)
+			{
+				pWorkingCity->AI_setAssignWorkDirty(true);
+			}
 		}
 
 		gDLL->getInterfaceIFace()->setDirty(CitizenButtons_DIRTY_BIT, true);

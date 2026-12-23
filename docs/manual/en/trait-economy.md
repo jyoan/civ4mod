@@ -255,6 +255,26 @@ As with the corporations, the yields of a city grow with the number of copies of
 - The text shows the slots that are added, and "unlimited" for `-1`.
 - Python: `CyPlayer.getTraitSpecialistSlotChange(eSpecialist)`, `CvTraitInfo.getSpecialistSlotChange(i)`.
 
+### TraitInfo/ImprovementSpecialistThresholds
+
+- Value: a list of `<ImprovementSpecialistThreshold>` with `<ImprovementType>` and `<iThreshold>`.
+- A city has one free specialist for every `iThreshold` of the improvement around it (rounded down). No building is needed.
+- It counts the improvements on the plots that the city uses, also those where no citizen works.
+- A unique improvement (`ReplacedImprovement`) also counts as the improvement it replaces. Each stage of an improvement that grows (cottage to town) is a different improvement.
+- Each improvement is counted by itself. If several traits have the same improvement, their specialists are added.
+- The workers of the AI like the improvement a little more.
+- The text is, for example, "+1 Free Specialist for every 3 of this improvement around a city: Farm".
+- Python: `CvTraitInfo.getImprovementSpecialistThreshold(iImprovement)` (0 if there is none).
+
+```xml
+<ImprovementSpecialistThresholds>
+	<ImprovementSpecialistThreshold>
+		<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
+		<iThreshold>3</iThreshold>
+	</ImprovementSpecialistThreshold>
+</ImprovementSpecialistThresholds>
+```
+
 ### TraitInfo/GreatPeopleClassRateModifiers
 
 - Value: a list of `<GreatPeopleClassRateModifier>` with `<UnitClassType>` and `<iGreatPeopleRateModifier>`.

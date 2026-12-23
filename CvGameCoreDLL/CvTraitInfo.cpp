@@ -2442,6 +2442,18 @@ int CvTraitInfo::getHurryExperience(int i) const
 	return getHurry(i).iExperience;
 }
 
+// ImprovementSpecialistThresholds (added by Trait Workshop): a city has a free specialist for every so many of its plots with the
+// improvement (CvCity::getTraitImprovementSpecialists). 0 = none
+int CvTraitInfo::getImprovementSpecialistThreshold(int iImprovement) const
+{
+	return getVectorValue(m_aiImprovementSpecialistThreshold, iImprovement);
+}
+
+bool CvTraitInfo::isAnyImprovementSpecialistThreshold() const
+{
+	return !m_aiImprovementSpecialistThreshold.empty();
+}
+
 // FreeBonuses (added by Trait Workshop): as FreeBonus of the buildings, the player has the bonuses in the trade network of the
 // capital, as the imported ones (CvPlot::updatePlotGroupBonus), so they follow the capital
 int CvTraitInfo::getFreeBonus(int iBonus) const
@@ -4537,6 +4549,8 @@ void CvTraitInfo::readUnitAndCityValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iWeLoveTheKingChance, "iWeLoveTheKingChance");
 	// The specialists are loaded before the traits
 	readTypeValueList(pXML, "SpecialistSlotChanges", "SpecialistSlotChange", "SpecialistType", "iSlots", GC.getNumSpecialistInfos(), m_aiSpecialistSlotChange);
+	// The improvements are loaded after the traits: readPass3()
+	readTypeStringValueList(pXML, "ImprovementSpecialistThresholds", "ImprovementSpecialistThreshold", "ImprovementType", "iThreshold", m_aszImprovementSpecialistTypes, m_aiImprovementSpecialistValues);
 	// The techs are loaded before the traits
 	readTypeValueList(pXML, "RelocateWaterRanges", "RelocateWaterRange", "TechType", "iWaterPlots", GC.getNumTechInfos(), m_aiRelocateWaterPlots);
 	// The values of the corporations (1/100 per copy). The bonuses are loaded after the traits: readPass3()
@@ -5404,6 +5418,8 @@ bool CvTraitInfo::readPass3()
 	resolveTypeValueList("BonusHappinessChanges", m_aszBonusHappinessChangeTypes, m_aiBonusHappinessChangeValues, GC.getNumBonusInfos(), m_aiBonusHappinessChange);
 	resolveTypeValueList("BonusHealthChanges", m_aszBonusHealthChangeTypes, m_aiBonusHealthChangeValues, GC.getNumBonusInfos(), m_aiBonusHealthChange);
 	resolveTypeValueList("FreeBonuses", m_aszFreeBonusTypes, m_aiFreeBonusValues, GC.getNumBonusInfos(), m_aiFreeBonus);
+	// ImprovementSpecialistThresholds (added by Trait Workshop)
+	resolveTypeValueList("ImprovementSpecialistThresholds", m_aszImprovementSpecialistTypes, m_aiImprovementSpecialistValues, GC.getNumImprovementInfos(), m_aiImprovementSpecialistThreshold);
 	// BonusProductionModifiers: the items with bWorldWondersOnly go to their own vector
 	{
 		std::vector<CvString> aszAll, aszWonders;

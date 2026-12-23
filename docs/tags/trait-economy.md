@@ -252,6 +252,25 @@
 - 説明文 `TXT_KEY_TRAIT_WE_LOVE_THE_KING_ALWAYS` / `_CHANCE`、`TXT_KEY_TRAIT_SPECIALIST_SLOTS` / `_UNLIMITED`。
 - Python は `CyPlayer.getWeLoveTheKingChance()`・`getTraitSpecialistSlotChange(eSpecialist)`、`CvTraitInfo.getWeLoveTheKingChance()`・`getSpecialistSlotChange(i)`
 
+## `TraitInfo/ImprovementSpecialistThresholds`
+
+- ファイル: `CIV4TraitInfos.xml`（`SpecialistSlotChanges` の次）
+- 2026-12-23。Chronicles of Mankind の `ImprovementInfo/iFreeSpecialistThreshold` の案を、志向のタグにしたもの。
+- `<ImprovementSpecialistThreshold>`（`ImprovementType` + `iThreshold`）を何個でも。
+- 都市圏のその施設 `iThreshold` か所ごとに、その都市に無償の専門家 +1（端数は切り捨て。農場 3 か所ごとなら、2 か所で 0、3 か所で 1、7 か所で 2）。
+- 数えるのは、その都市が使うタイル（`getWorkingCity`）の施設。市民が働いていなくても数える（BtS の `BuildingInfo/ImprovementFreeSpecialists` と同じ）。
+- `ReplacedImprovement` で置き換えた固有の施設も、元の施設として数える（`CvCity::countImprovementPlots`）。
+- 成長する施設（小屋→村落→村→町）は、段階ごとに別の施設。
+- 項目ごとに別々に数えて足す。複数の志向が同じ施設を書いていれば、それぞれ数える。
+- 1 つの志向に同じ施設を 2 回書かないこと（値が足される）。0 以下は効かない。
+- `CvCity::totalFreeSpecialists` でそのつど数える（`getTraitImprovementSpecialists`）。セーブデータは変わらず、既存のセーブでもすぐに効く。
+- 施設が変わると、その都市の市民の割り当てをやり直す（`CvPlot::setImprovementType`）。
+- AI の労働者は、その施設の価値に 2000 / `iThreshold` を足す（`CvCityAI::AI_improvementSpecialistValue`。BtS は建物の `ImprovementFreeSpecialists` の施設に 2000）。
+- 施設は志向のあとに読み込まれるので、`readPass3()` で番号に変える。
+- 説明文 `TXT_KEY_TRAIT_IMPROVEMENT_SPECIALISTS`。
+- Python: `CvTraitInfo.getImprovementSpecialistThreshold(iImprovement)`（なければ 0）
+- 検証: `TRAIT_TEST_CIVILIAN`
+
 ## `TraitInfo/ImprovedBonusYieldChanges`
 
 - ファイル: `CIV4TraitInfos.xml`

@@ -2568,6 +2568,12 @@ int CvPlayer::getTraitStateReligionHealth() const
 	return sumTraitValues(&CvTraitInfo::getStateReligionHealth);
 }
 
+// ImprovementSpecialistThresholds of the traits (added by Trait Workshop): the improvements change the free specialists of the cities
+bool CvPlayer::isAnyImprovementSpecialistThreshold() const
+{
+	return hasTraitFlag(&CvTraitInfo::isAnyImprovementSpecialistThreshold);
+}
+
 // GreatPeopleClassRateModifiers of the traits (added by Trait Workshop): % of the great people points of the unit class
 int CvPlayer::getGreatPeopleClassRateModifier(UnitClassTypes eUnitClass) const
 {

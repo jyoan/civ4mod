@@ -3555,4 +3555,13 @@
 		<Spanish>[ICON_BULLET]%D1%%[ICON_PRODUCTION] for non-military units</Spanish>
 		<Japanese>[ICON_BULLET]&#36557;&#20107;&#20197;&#22806;&#12398;&#12518;&#12491;&#12483;&#12488;&#24314;&#35373;&#12398;&#12383;&#12417;&#12395;[ICON_PRODUCTION]%D1%%</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_IMPROVEMENT_SPECIALISTS</Tag>
+		<English>[ICON_BULLET]+1 Free Specialist for every %d1 of this improvement around a city: %s2</English>
+		<French>[ICON_BULLET]+1 Free Specialist for every %d1 of this improvement around a city: %s2</French>
+		<German>[ICON_BULLET]+1 Free Specialist for every %d1 of this improvement around a city: %s2</German>
+		<Italian>[ICON_BULLET]+1 Free Specialist for every %d1 of this improvement around a city: %s2</Italian>
+		<Spanish>[ICON_BULLET]+1 Free Specialist for every %d1 of this improvement around a city: %s2</Spanish>
+		<Japanese>[ICON_BULLET]&#37117;&#24066;&#22287;&#12398;%s2%d1&#12363;&#25152;&#12372;&#12392;&#12395;&#12289;&#12381;&#12398;&#37117;&#24066;&#12395;&#28961;&#20767;&#12398;&#23554;&#38272;&#23478;+1</Japanese>
+	</TEXT>
 </Civ4GameText>

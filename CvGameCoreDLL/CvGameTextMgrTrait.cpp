@@ -1502,6 +1502,19 @@ void CvGameTextMgr::parseTraitUnitAndCityEffects(CvWStringBuffer& szHelpString, 
 		}
 	}
 
+	// ImprovementSpecialistThresholds (added by Trait Workshop)
+	if (kTrait.isAnyImprovementSpecialistThreshold())
+	{
+		for (iI = 0; iI < GC.getNumImprovementInfos(); iI++)
+		{
+			iValue = kTrait.getImprovementSpecialistThreshold(iI);
+			if (iValue > 0)
+			{
+				appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_IMPROVEMENT_SPECIALISTS", iValue, getLinkText(GC.getImprovementInfo((ImprovementTypes)iI).getDescription()).GetCString()));
+			}
+		}
+	}
+
 	// Hurrys: "Can hurry with gold without the civic (units): cost -25%, +3 experience"
 	for (iI = 0; iI < kTrait.getNumHurrys(); iI++)
 	{

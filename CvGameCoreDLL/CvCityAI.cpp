@@ -8028,6 +8028,7 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 					{
 						iValue += 2000;
 					}
+					iValue += AI_improvementSpecialistValue(eFinalImprovement);	// ImprovementSpecialistThresholds of the traits (added by Trait Workshop)
 					
 					int iHappiness = GC.getImprovementInfo(eFinalImprovement).getHappiness();
 					if ((iHappiness != 0) && !(GET_PLAYER(getOwnerINLINE()).getAdvancedStartPoints() >= 0))

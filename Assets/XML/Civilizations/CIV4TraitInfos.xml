@@ -2516,6 +2516,16 @@
 			<Type>TRAIT_TEST_CIVILIAN</Type>
 			<Description>TXT_KEY_TRAIT_TEST_CIVILIAN</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TEST_CIVILIAN_SHORT</ShortDescription>
+			<ImprovementSpecialistThresholds>
+				<ImprovementSpecialistThreshold>
+					<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
+					<iThreshold>3</iThreshold>
+				</ImprovementSpecialistThreshold>
+				<ImprovementSpecialistThreshold>
+					<ImprovementType>IMPROVEMENT_MINE</ImprovementType>
+					<iThreshold>2</iThreshold>
+				</ImprovementSpecialistThreshold>
+			</ImprovementSpecialistThresholds>
 			<iNonMilitaryProductionModifier>44</iNonMilitaryProductionModifier>
 		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
