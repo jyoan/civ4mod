@@ -3447,4 +3447,94 @@
 		<Spanish>XML error in %s1, %s2: %s3 (PythonErr.log has the whole expression)</Spanish>
 		<Japanese>XML &#12398;&#24335;&#12398;&#35492;&#12426;: %s1 &#12398; %s2: %s3&#65288;&#24335;&#12398;&#20840;&#25991;&#12399; PythonErr.log&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_DISLIKED_CIVIC</Tag>
+		<English>%D1: They use a civic we dislike (%s2)</English>
+		<French>%D1: They use a civic we dislike (%s2)</French>
+		<German>%D1: They use a civic we dislike (%s2)</German>
+		<Italian>%D1: They use a civic we dislike (%s2)</Italian>
+		<Spanish>%D1: They use a civic we dislike (%s2)</Spanish>
+		<Japanese>%D1: &#23244;&#12356;&#12394;&#31038;&#20250;&#21046;&#24230;&#65288;%s2&#65289;&#12434;&#25505;&#29992;&#12375;&#12390;&#12356;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_DISLIKED_RELIGION</Tag>
+		<English>%D1: Their state religion is one we dislike (%s2)</English>
+		<French>%D1: Their state religion is one we dislike (%s2)</French>
+		<German>%D1: Their state religion is one we dislike (%s2)</German>
+		<Italian>%D1: Their state religion is one we dislike (%s2)</Italian>
+		<Spanish>%D1: Their state religion is one we dislike (%s2)</Spanish>
+		<Japanese>%D1: &#23244;&#12356;&#12394;&#23447;&#25945;&#65288;%s2&#65289;&#12434;&#22269;&#25945;&#12395;&#12375;&#12390;&#12356;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_LIKED_BONUS</Tag>
+		<English>%D1: They have a resource we like (%s2)</English>
+		<French>%D1: They have a resource we like (%s2)</French>
+		<German>%D1: They have a resource we like (%s2)</German>
+		<Italian>%D1: They have a resource we like (%s2)</Italian>
+		<Spanish>%D1: They have a resource we like (%s2)</Spanish>
+		<Japanese>%D1: &#22909;&#12365;&#12394;&#36039;&#28304;&#65288;%s2&#65289;&#12434;&#25345;&#12387;&#12390;&#12356;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_DISLIKED_BONUS</Tag>
+		<English>%D1: They have a resource we dislike (%s2)</English>
+		<French>%D1: They have a resource we dislike (%s2)</French>
+		<German>%D1: They have a resource we dislike (%s2)</German>
+		<Italian>%D1: They have a resource we dislike (%s2)</Italian>
+		<Spanish>%D1: They have a resource we dislike (%s2)</Spanish>
+		<Japanese>%D1: &#23244;&#12356;&#12394;&#36039;&#28304;&#65288;%s2&#65289;&#12434;&#25345;&#12387;&#12390;&#12356;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_PREFERENCES</Tag>
+		<English>Likes and dislikes (played by the AI)</English>
+		<French>Likes and dislikes (played by the AI)</French>
+		<German>Likes and dislikes (played by the AI)</German>
+		<Italian>Likes and dislikes (played by the AI)</Italian>
+		<Spanish>Likes and dislikes (played by the AI)</Spanish>
+		<Japanese>&#22909;&#12365;&#23244;&#12356;&#65288;AI &#12364;&#25805;&#20316;&#12377;&#12427;&#12392;&#12365;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_DISLIKED_CIVIC</Tag>
+		<English>[ICON_BULLET]Dislikes the civic %s1</English>
+		<French>[ICON_BULLET]Dislikes the civic %s1</French>
+		<German>[ICON_BULLET]Dislikes the civic %s1</German>
+		<Italian>[ICON_BULLET]Dislikes the civic %s1</Italian>
+		<Spanish>[ICON_BULLET]Dislikes the civic %s1</Spanish>
+		<Japanese>[ICON_BULLET]&#23244;&#12356;&#12394;&#31038;&#20250;&#21046;&#24230;: %s1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_DISLIKED_RELIGION</Tag>
+		<English>[ICON_BULLET]Dislikes the religion %s1</English>
+		<French>[ICON_BULLET]Dislikes the religion %s1</French>
+		<German>[ICON_BULLET]Dislikes the religion %s1</German>
+		<Italian>[ICON_BULLET]Dislikes the religion %s1</Italian>
+		<Spanish>[ICON_BULLET]Dislikes the religion %s1</Spanish>
+		<Japanese>[ICON_BULLET]&#23244;&#12356;&#12394;&#23447;&#25945;: %s1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_LIKED_BONUS</Tag>
+		<English>[ICON_BULLET]Likes the resource %s1</English>
+		<French>[ICON_BULLET]Likes the resource %s1</French>
+		<German>[ICON_BULLET]Likes the resource %s1</German>
+		<Italian>[ICON_BULLET]Likes the resource %s1</Italian>
+		<Spanish>[ICON_BULLET]Likes the resource %s1</Spanish>
+		<Japanese>[ICON_BULLET]&#22909;&#12365;&#12394;&#36039;&#28304;: %s1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_DISLIKED_BONUS</Tag>
+		<English>[ICON_BULLET]Dislikes the resource %s1</English>
+		<French>[ICON_BULLET]Dislikes the resource %s1</French>
+		<German>[ICON_BULLET]Dislikes the resource %s1</German>
+		<Italian>[ICON_BULLET]Dislikes the resource %s1</Italian>
+		<Spanish>[ICON_BULLET]Dislikes the resource %s1</Spanish>
+		<Japanese>[ICON_BULLET]&#23244;&#12356;&#12394;&#36039;&#28304;: %s1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_PREFERENCE_ATTITUDE</Tag>
+		<English>[SPACE](attitude %D1)</English>
+		<French>[SPACE](attitude %D1)</French>
+		<German>[SPACE](attitude %D1)</German>
+		<Italian>[SPACE](attitude %D1)</Italian>
+		<Spanish>[SPACE](attitude %D1)</Spanish>
+		<Japanese>&#65288;&#24907;&#24230; %D1&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

@@ -140,6 +140,11 @@ public:
 	int AI_getFavoriteCivicAttitude(PlayerTypes ePlayer) const;
 	int AI_getStationedUnitAttitude(PlayerTypes ePlayer) const;	// added by Trait Workshop
 	int AI_getDenounceAttitude(PlayerTypes ePlayer) const;		// added by Trait Workshop
+	// DislikedCivics, DislikedReligions and BonusPreferences of the leader (added by Trait Workshop)
+	int AI_getPreferenceAttitude(PlayerTypes ePlayer) const;
+	int AI_getPreferenceAttitude(PlayerTypes ePlayer, LeaderPreferenceTypes eList, int iIndex) const;
+	int AI_preferenceValue(LeaderPreferenceTypes eList, int iType, int iValue) const;
+	void AI_removeDislikedReligions(std::vector<ReligionTypes>& aeReligions) const;
 	int AI_getTradeAttitude(PlayerTypes ePlayer) const;
 	int AI_getRivalTradeAttitude(PlayerTypes ePlayer) const;
 	int AI_getMemoryAttitude(PlayerTypes ePlayer, MemoryTypes eMemory) const;

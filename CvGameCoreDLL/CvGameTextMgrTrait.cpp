@@ -3114,6 +3114,11 @@ void CvGameTextMgr::buildLeaderTraitsString(CvWStringBuffer &szHelpString, Leade
 				parseTraitsWithTurns(szHelpString, ((TraitTypes)iI), eCivilization, bDawnOfMan, ((ePlayer != NO_PLAYER) ? GET_PLAYER(ePlayer).getTraitTurns((TraitTypes)iI) : 0));
 			}
 		}
+
+		if (bCivilopediaText)
+		{
+			parseLeaderPreferences(szHelpString, eLeader);	// added by Trait Workshop
+		}
 	}
 	else
 	{
@@ -3123,4 +3128,55 @@ void CvGameTextMgr::buildLeaderTraitsString(CvWStringBuffer &szHelpString, Leade
 	}
 
 //	return szHelpString;
+}
+
+// DislikedCivics, DislikedReligions and BonusPreferences of the leader (added by Trait Workshop): under the traits on the page of the
+// leader in the Civilopedia. Only the AI has them, so the other places that list the traits leave them out
+void CvGameTextMgr::parseLeaderPreferences(CvWStringBuffer& szHelpString, LeaderHeadTypes eLeader)
+{
+	const CvLeaderHeadInfo& kLeader = GC.getLeaderHeadInfo(eLeader);
+	CvWString szLine;
+	CvWString szName;
+	const char* szKey;
+	bool bFirst = true;
+	int iType;
+	int iAttitude;
+	int iI, iJ;
+
+	for (iI = 0; iI < NUM_LEADER_PREFERENCE_TYPES; iI++)
+	{
+		for (iJ = 0; iJ < kLeader.getNumPreferences(iI); iJ++)
+		{
+			iType = kLeader.getPreferenceType(iI, iJ);
+			iAttitude = kLeader.getPreferenceAttitude(iI, iJ);
+			switch (iI)
+			{
+			case LEADER_PREFERENCE_CIVIC:
+				szKey = "TXT_KEY_LEADER_DISLIKED_CIVIC";
+				szName = getLinkText(GC.getCivicInfo((CivicTypes)iType).getDescription());
+				break;
+			case LEADER_PREFERENCE_RELIGION:
+				szKey = "TXT_KEY_LEADER_DISLIKED_RELIGION";
+				szName = getLinkText(GC.getReligionInfo((ReligionTypes)iType).getDescription());
+				break;
+			default:
+				// Without an attitude, the value tells whether the leader likes the bonus
+				szKey = ((iAttitude > 0 || (iAttitude == 0 && kLeader.getPreferenceValuePercent(iI, iType) > 100)) ? "TXT_KEY_LEADER_LIKED_BONUS" : "TXT_KEY_LEADER_DISLIKED_BONUS");
+				szName = getLinkText(GC.getBonusInfo((BonusTypes)iType).getDescription());
+				break;
+			}
+
+			if (bFirst)
+			{
+				szHelpString.append(CvWString::format(NEWLINE SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_ALT_HIGHLIGHT_TEXT"), gDLL->getText("TXT_KEY_LEADER_PREFERENCES").GetCString()));
+				bFirst = false;
+			}
+			szLine = gDLL->getText(szKey, szName.GetCString());
+			if (iAttitude != 0)
+			{
+				szLine += gDLL->getText("TXT_KEY_LEADER_PREFERENCE_ATTITUDE", iAttitude);
+			}
+			appendTraitLine(szHelpString, szLine);
+		}
+	}
 }

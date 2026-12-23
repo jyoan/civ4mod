@@ -38,7 +38,7 @@ XML を書いたことがなくても大丈夫です。この 2 つから始め�
 | [promotion.md](promotion.md) | 昇進のタグ: 経験値と期限、戦闘の結果、移動、略奪、そのほかの能力、Python のフック。 |
 | [promotion-combat.md](promotion-combat.md) | 戦闘力を % で変える昇進のタグ（`ConditionalCombat`）。 |
 | [unit.md](unit.md) | ユニットのタグ: ユニットを許す志向、アップグレードの割引、費用の増加、都市がユニットを作る条件（`CityPrereqs`）など。 |
-| [building-civ.md](building-civ.md) | 建物と文明のタグ: 都市圏の半径、世界遺産、建設の条件、固有の建造物、開始位置の好み。 |
+| [building-civ.md](building-civ.md) | 建物・文明・指導者のタグ: 都市圏の半径、世界遺産、建設の条件、固有の建造物、開始位置の好み、AI の指導者の好き嫌い。 |
 | [improvement-civic.md](improvement-civic.md) | 施設（トンネル・変化する施設を含む）、作業、専門家、社会制度、資源、技術、イベントのトリガー、生産の種類、プロジェクト（都市の移動を含む）、`FreeTraits`、技術・社会制度・ユニットのフック。 |
 | [corporation.md](corporation.md) | 企業のタグ。 |
 | [espionage.md](espionage.md) | 諜報任務のタグ。 |
@@ -61,7 +61,7 @@ XML を書いたことがなくても大丈夫です。この 2 つから始め�
 | 文明に新しいボーナスや新しいルールを与える | 志向の章。上の表から分野を探す。 |
 | 出来事が起きたときに 1 回だけ何かをする（都市の建設、技術の獲得、宣戦など） | `actions.md`（志向・ユニット・昇進・建物など 10 種類。Python なし）、`trait-hooks.md`（志向。Python）、`improvement-civic.md` の末尾のフック（技術・社会制度）。 |
 | 固有の建物・ユニット・施設・社会制度・資源を作る | `building-civ.md`、`unit.md`、`improvement-civic.md`（固有版は `PrereqOrTraits` か置換のタグ）。 |
-| AI に自分の Info を選ばせる（避けさせる） | `misc.md`（`iAIWeight`）、`actions.md`（`iAIValue`）。 |
+| AI に自分の Info を選ばせる（避けさせる） | `misc.md`（`iAIWeight`）、`actions.md`（`iAIValue`）、`building-civ.md`（指導者の好き嫌い）。 |
 | 戦闘を変える昇進を作る | `promotion-combat.md`、`promotion.md`。 |
 | 呪文やユニットの行動を足す | `spell.md`。 |
 | 地図で効果を変える（新世界・海外・遠方） | `trait-territory.md`。 |

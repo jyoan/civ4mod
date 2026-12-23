@@ -2954,6 +2954,42 @@ void CvGameTextMgr::getAttitudeStringModParts(CvWStringBuffer& szBuffer, PlayerT
 		szBuffer.append(NEWLINE);
 		szBuffer.append(szTempBuffer);
 	}
+
+	// DislikedCivics, DislikedReligions and BonusPreferences of the leader of this player (added by Trait Workshop): a line for each
+	const CvLeaderHeadInfo& kLeader = GC.getLeaderHeadInfo(kPlayer.getPersonalityType());
+	const wchar* szName;
+	const char* szKey;
+	int iType;
+	int iI, iJ;
+	for (iI = 0; iI < NUM_LEADER_PREFERENCE_TYPES; iI++)
+	{
+		for (iJ = 0; iJ < kLeader.getNumPreferences(iI); iJ++)
+		{
+			iAttitudeChange = kPlayer.AI_getPreferenceAttitude(eTargetPlayer, (LeaderPreferenceTypes)iI, iJ);
+			if ((iPass == 0) ? (iAttitudeChange > 0) : (iAttitudeChange < 0))
+			{
+				iType = kLeader.getPreferenceType(iI, iJ);
+				switch (iI)
+				{
+				case LEADER_PREFERENCE_CIVIC:
+					szKey = "TXT_KEY_MISC_ATTITUDE_DISLIKED_CIVIC";
+					szName = GC.getCivicInfo((CivicTypes)iType).getTextKeyWide();
+					break;
+				case LEADER_PREFERENCE_RELIGION:
+					szKey = "TXT_KEY_MISC_ATTITUDE_DISLIKED_RELIGION";
+					szName = GC.getReligionInfo((ReligionTypes)iType).getTextKeyWide();
+					break;
+				default:
+					szKey = ((iAttitudeChange > 0) ? "TXT_KEY_MISC_ATTITUDE_LIKED_BONUS" : "TXT_KEY_MISC_ATTITUDE_DISLIKED_BONUS");
+					szName = GC.getBonusInfo((BonusTypes)iType).getTextKeyWide();
+					break;
+				}
+				szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText(szKey, iAttitudeChange, szName).GetCString());
+				szBuffer.append(NEWLINE);
+				szBuffer.append(szTempBuffer);
+			}
+		}
+	}
 }
 
 // setProductionHelp: the building production modifiers of the traits

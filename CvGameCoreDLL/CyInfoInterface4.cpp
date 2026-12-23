@@ -307,3 +307,14 @@ void CyInfoPythonInterfaceImprovement2(python::class_<CvImprovementInfo, python:
 		.def("getActionPyCondition", &CvImprovementInfo::getActionPyCondition, "string (int i)")
 		;
 }
+
+// The getters of CvLeaderHeadInfo added by Trait Workshop. Called from CyInfoPythonInterface3 with the class
+void CyInfoPythonInterfaceLeaderHead2(python::class_<CvLeaderHeadInfo, python::bases<CvInfoBase> >& kLeaderHeadInfo)
+{
+	kLeaderHeadInfo
+		.def("getNumPreferences", &CvLeaderHeadInfo::getNumPreferences, "int (int iList) - 0: DislikedCivics, 1: DislikedReligions, 2: BonusPreferences (added by Trait Workshop)")
+		.def("getPreferenceType", &CvLeaderHeadInfo::getPreferenceType, "int (int iList, int i) - the civic, religion or bonus")
+		.def("getPreferenceAttitude", &CvLeaderHeadInfo::getPreferenceAttitude, "int (int iList, int i)")
+		.def("getPreferenceValuePercent", &CvLeaderHeadInfo::getPreferenceValuePercent, "int (int iList, int iType) - 100 if the type is not in the list")
+		;
+}

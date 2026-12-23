@@ -248,3 +248,26 @@
 - 説明文: 志向に `TXT_KEY_START_BIAS`、文明の説明（開始時の画面以外）に `TXT_KEY_START_BIAS_HEADING`。
 - 志向の資源のリストは `readPass3()` で番号に変える。
 - キャッシュの形式: `CvCivilizationInfo` `uiFlag=3`
+
+## 指導者
+
+### `LeaderHeadInfo/DislikedCivics`、`LeaderHeadInfo/DislikedReligions`、`LeaderHeadInfo/BonusPreferences`
+
+- ファイル: `CIV4LeaderHeadInfos.xml`（`FavoriteReligion` の次）
+- 2026-12-23。v3 の「AI を XML で調整する」の段階 3。AI が操作する指導者の好き嫌い。
+- 3 つの一覧の項目は同じ形: `DislikedCivic`（`CivicType`）・`DislikedReligion`（`ReligionType`）・`BonusPreference`（`BonusType`）と、`iAttitude`（初期値 0）、`iValuePercent`（初期値 100、0 未満は 0）。
+- `CvLeaderHeadInfo::m_aPreferences[LeaderPreferenceTypes]` に入る。指導者は性格（`getPersonalityType`）で決まる（ゲームオプション「ランダムなキャラクター」では、性格のもとの指導者）。
+- 態度（`CvPlayerAI::AI_getPreferenceAttitude`。`AI_getAttitudeVal` に足す）:
+  - 社会制度: 相手が採用していて、自分は採用していない間。`ReplacedCivic` で置き換えた社会制度も同じに数える（`isCivicOrReplacing`）
+  - 宗教: 相手の国教で、自分の国教ではない間
+  - 資源: 相手の都市のどれかが持つ間（`CvPlayer::hasBonus`。輸入も含む。FFH2 の `AI_getBadBonusAttitude` と同じ判定）。自分が持っているかは見ない
+- 価値（`CvPlayerAI::AI_preferenceValue`。値の絶対値 × (`iValuePercent` - 100)% を足すので、負の値も 100% 未満で下がる）:
+  - 社会制度: `AI_civicValue` の最後。革命・技術の評価・取引・投票・諜報に効く。`ReplacedCivic` の元の社会制度が嫌いなら、置き換えた社会制度にも効く
+  - 宗教: `AI_religionValue` の最後（国教を選ぶ `AI_bestReligion` など）。宗教を創始する技術の乱数の幅（`AI_bestTech`。「宗教を選択」がオフのとき）と、「宗教を選択」で創始する宗教（`AI_removeDislikedReligions`。100% 未満の宗教は、ほかに残っていないときだけ）にも効く
+  - 資源: `AI_bonusVal` の最後。取引の値段（`AI_bonusTradeVal`）・都市の場所選び（`AI_foundValue`）・労働者・略奪など、`AI_bonusVal` を使うすべての所に効く。負の価値にはならないので、嫌いな資源も避けない
+- 人間のプレイヤーの値は変えない（オートの労働者・都市、AI から見た人間の値段）。
+- 態度の内訳に 1 項目 1 行（`TXT_KEY_MISC_ATTITUDE_DISLIKED_CIVIC`・`..._DISLIKED_RELIGION`・`..._LIKED_BONUS`・`..._DISLIKED_BONUS`。`getAttitudeStringModParts`）。
+- ペディアの指導者のページの、志向の下に「好き嫌い（AI が操作するとき）」（`CvGameTextMgr::parseLeaderPreferences`）。文明選択の画面などには出さない（人間が操作すると関係ないため）。
+- Python は `CvLeaderHeadInfo.getNumPreferences(iList)`・`getPreferenceType(iList, i)`・`getPreferenceAttitude(iList, i)`・`getPreferenceValuePercent(iList, iType)`。`iList` は 0 が `DislikedCivics`、1 が `DislikedReligions`、2 が `BonusPreferences`。
+- キャッシュの形式: `CvLeaderHeadInfo` `uiFlag=1`（ブロックはこの版から）
+- 検証: `LEADER_TEST_NORMAL`（`docs/test-data.md`）

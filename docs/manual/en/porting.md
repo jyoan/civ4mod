@@ -108,7 +108,7 @@ In your mod:
 
 ## Infos
 
-The info classes with tags of the mod (14 classes of `CvInfos.h`: techs, specialists, promotions, units, civics, buildings, civilizations, builds, improvements, bonuses, votes, projects, event triggers and espionage missions) keep the text of BtS in `CvInfos.cpp`. Each of their functions calls one function of `CvInfoBlocks.cpp`:
+The info classes with tags of the mod (17 classes of `CvInfos.h`: techs, specialists, promotions, units, civics, buildings, civilizations, leaders, builds, improvements, bonuses, religions, corporations, votes, projects, event triggers and espionage missions) keep the text of BtS in `CvInfos.cpp`. Each of their functions calls one function of `CvInfoBlocks.cpp`:
 
 | Function of BtS | Call |
 |---|---|

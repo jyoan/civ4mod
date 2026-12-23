@@ -38,7 +38,7 @@ A trait (`TraitInfo` in `CIV4TraitInfos.xml`) is the main place for new effects.
 | [promotion.md](promotion.md) | Promotion tags: experience and expiry, results of a combat, movement, pillage, other abilities, and Python hooks. |
 | [promotion-combat.md](promotion-combat.md) | Promotion tags that change the combat strength by percent (`ConditionalCombat`). |
 | [unit.md](unit.md) | Unit tags: traits that allow a unit, upgrade discounts, cost growth, what a city needs to build a unit (`CityPrereqs`), and more. |
-| [building-civ.md](building-civ.md) | Building and civilization tags: the city radius, wonders, conditions to build, unique builds, the start bias. |
+| [building-civ.md](building-civ.md) | Building, civilization and leader tags: the city radius, wonders, conditions to build, unique builds, the start bias, the likes and dislikes of the AI leaders. |
 | [improvement-civic.md](improvement-civic.md) | Improvements (including tunnels and transforming improvements), worker jobs, specialists, civics, resources, technologies, event triggers, processes, projects (including moving cities), `FreeTraits`, and hooks of technologies, civics and units. |
 | [corporation.md](corporation.md) | Corporation tags. |
 | [espionage.md](espionage.md) | Espionage mission tags. |
@@ -61,6 +61,7 @@ A trait (`TraitInfo` in `CIV4TraitInfos.xml`) is the main place for new effects.
 | Give a civilization a new bonus or a new rule | The trait chapters. Look for the field in the table above. |
 | Do something once when an event happens (a city is founded, a technology is learned, war is declared) | `actions.md` (for traits, units, promotions, buildings and more, without Python), `trait-hooks.md` (for traits, with Python), and the hooks at the end of `improvement-civic.md` (technologies, civics). |
 | Make a unique building, unit, improvement, civic or resource | `building-civ.md`, `unit.md`, `improvement-civic.md` (the unique version of each is a `PrereqOrTraits` or a replacement tag). |
+| Make the AI choose (or avoid) your Info | `misc.md` (`iAIWeight`), `actions.md` (`iAIValue`), `building-civ.md` (the likes and dislikes of a leader). |
 | Make a promotion that changes combat | `promotion-combat.md` and `promotion.md`. |
 | Add a spell or a unit action | `spell.md`. |
 | Make an effect depend on the map (New World, overseas, distant) | `trait-territory.md`. |

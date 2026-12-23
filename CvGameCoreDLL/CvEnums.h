@@ -2923,4 +2923,14 @@ enum ExplorePlotTypes
 	NUM_EXPLORE_PLOT_TYPES
 };
 
+// The lists of what a leader likes and dislikes (added by Trait Workshop): CvLeaderHeadInfo::getPreferenceType. Only for the AI
+enum LeaderPreferenceTypes
+{
+	LEADER_PREFERENCE_CIVIC,		// DislikedCivics
+	LEADER_PREFERENCE_RELIGION,		// DislikedReligions
+	LEADER_PREFERENCE_BONUS,		// BonusPreferences
+
+	NUM_LEADER_PREFERENCE_TYPES
+};
+
 #endif	// CVENUMS_h

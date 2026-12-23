@@ -1,6 +1,6 @@
-# Building and civilization tags
+# Building, civilization and leader tags
 
-Tags this mod adds to `BuildingInfo` in `CIV4BuildingInfos.xml` (the schema is `CIV4BuildingsSchema.xml`) and to `CivilizationInfo` in `CIV4CivilizationInfos.xml` (the schema is `CIV4CivilizationsSchema.xml`). Every tag is optional. Write the tags in the order of the schema. Several of them are tags that also exist in traits or civics; where that is so, it is noted.
+Tags this mod adds to `BuildingInfo` in `CIV4BuildingInfos.xml` (the schema is `CIV4BuildingsSchema.xml`) to `CivilizationInfo` in `CIV4CivilizationInfos.xml` and to `LeaderHeadInfo` in `CIV4LeaderHeadInfos.xml` (the schema of both is `CIV4CivilizationsSchema.xml`). Every tag is optional. Write the tags in the order of the schema. Several of them are tags that also exist in traits or civics; where that is so, it is noted.
 
 A building has an effect only while it is not obsolete, unless it says otherwise. "A building of the class" means any building of the building class, so a unique building counts too.
 
@@ -325,4 +325,55 @@ And in a trait:
 		</StartBiasTerrain>
 	</Terrains>
 </StartBias>
+```
+
+## Leaders
+
+### LeaderHeadInfo/DislikedCivics, DislikedReligions, BonusPreferences
+
+What a leader likes and dislikes when the AI plays it: civics and religions it dislikes, and resources it likes or dislikes. Write them after `FavoriteReligion`, in this order. They do nothing for a leader that a human plays.
+
+The items of the three lists have the same form.
+
+| Tag | Type | Default | Meaning |
+|---|---|---|---|
+| `CivicType`, `ReligionType`, `BonusType` | name | (required) | The civic, the religion or the resource. |
+| `iAttitude` | int | 0 | Added to the attitude of this leader toward a player that uses the civic, has the state religion or has the resource. Negative for a dislike. |
+| `iValuePercent` | int (%) | 100 | How much it is worth to this leader: 50 is half, 200 is double, 0 is worth nothing (a negative number counts as 0). |
+
+When the attitude is added:
+
+- Civic: while the other player uses it and this leader does not. A unique civic (`ReplacedCivic`) counts as the civic it replaces.
+- Religion: while it is the state religion of the other player and not of this leader.
+- Resource: while a city of the other player has it (a traded resource too). It does not matter whether this leader has it.
+- The breakdown of the attitude shows a line for each item, for example "-2: They use a civic we dislike (Slavery)".
+- An attitude of 3 or more is Pleased, 10 or more Friendly, -3 or less Annoyed, -10 or less Furious. For one item, -1 to -4 is a good size.
+
+What the value changes:
+
+- Civic: the value when the AI chooses its civics.
+- Religion: the value when the AI chooses its state religion. The AI also avoids founding it, unless no other religion is left.
+- Resource: the price in a trade, the choice of city sites, the order in which the workers connect resources and so on. The AI does not avoid a disliked resource, it only thinks less of it.
+
+The page of the leader in the Civilopedia lists them under the traits. With the game option "Random Personalities", the leader has the likes and dislikes of the leader whose personality it got.
+
+Python: `CvLeaderHeadInfo.getNumPreferences(iList)`, `getPreferenceType(iList, i)`, `getPreferenceAttitude(iList, i)`, `getPreferenceValuePercent(iList, iType)`. `iList` is 0 for the disliked civics, 1 for the disliked religions and 2 for the resources.
+
+```xml
+<FavoriteCivic>CIVIC_THEOCRACY</FavoriteCivic>
+<FavoriteReligion>RELIGION_ISLAM</FavoriteReligion>
+<DislikedCivics>
+	<DislikedCivic>
+		<CivicType>CIVIC_FREE_RELIGION</CivicType>
+		<iAttitude>-2</iAttitude>
+		<iValuePercent>50</iValuePercent>
+	</DislikedCivic>
+</DislikedCivics>
+<BonusPreferences>
+	<BonusPreference>
+		<BonusType>BONUS_PIG</BonusType>
+		<iAttitude>-1</iAttitude>
+		<iValuePercent>50</iValuePercent>
+	</BonusPreference>
+</BonusPreferences>
 ```

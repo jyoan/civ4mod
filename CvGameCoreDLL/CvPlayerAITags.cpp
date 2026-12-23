@@ -1,8 +1,8 @@
 // CvPlayerAITags.cpp (added by Trait Workshop)
 //
 // The other functions of CvPlayerAI added by Trait Workshop, moved out of CvPlayerAI.cpp: the AI values for the tags of
-// the mod (the religions, the city sites near other cities, the hidden and the stationed unit attitudes, the stacked
-// bonuses, the events).
+// the mod (the religions, the city sites near other cities, the hidden and the stationed unit attitudes, the likes and
+// dislikes of the leaders, the stacked bonuses, the events).
 
 #include "CvGameCoreDLL.h"
 #include "CvPlayerAI.h"
@@ -156,6 +156,96 @@ int CvPlayerAI::AI_getDenounceAttitude(PlayerTypes ePlayer) const
 	}
 
 	return iAttitude;
+}
+
+// DislikedCivics, DislikedReligions and BonusPreferences of the leader (added by Trait Workshop): the attitude for one item of a
+// list toward ePlayer. A civic (or one that replaces it) or a state religion this player has itself is no reason to dislike
+// ePlayer. A bonus counts when a city of ePlayer has it, as in FFH2 (AI_getBadBonusAttitude)
+int CvPlayerAI::AI_getPreferenceAttitude(PlayerTypes ePlayer, LeaderPreferenceTypes eList, int iIndex) const
+{
+	const CvLeaderHeadInfo& kLeader = GC.getLeaderHeadInfo(getPersonalityType());
+	const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+	int iType = kLeader.getPreferenceType(eList, iIndex);
+	bool bHas = false;
+
+	switch (eList)
+	{
+	case LEADER_PREFERENCE_CIVIC:
+		bHas = (kPlayer.isCivicOrReplacing((CivicTypes)iType) && !isCivicOrReplacing((CivicTypes)iType));
+		break;
+	case LEADER_PREFERENCE_RELIGION:
+		bHas = (kPlayer.getStateReligion() == iType && getStateReligion() != iType);
+		break;
+	case LEADER_PREFERENCE_BONUS:
+		bHas = kPlayer.hasBonus((BonusTypes)iType);
+		break;
+	}
+
+	return bHas ? kLeader.getPreferenceAttitude(eList, iIndex) : 0;
+}
+
+// The sum of all the items
+int CvPlayerAI::AI_getPreferenceAttitude(PlayerTypes ePlayer) const
+{
+	const CvLeaderHeadInfo& kLeader = GC.getLeaderHeadInfo(getPersonalityType());
+	int iAttitude = 0;
+	int iI, iJ;
+
+	for (iI = 0; iI < NUM_LEADER_PREFERENCE_TYPES; iI++)
+	{
+		for (iJ = 0; iJ < kLeader.getNumPreferences(iI); iJ++)
+		{
+			iAttitude += AI_getPreferenceAttitude(ePlayer, (LeaderPreferenceTypes)iI, iJ);
+		}
+	}
+
+	return iAttitude;
+}
+
+// iValuePercent of the same lists: the value iValue of a civic, a religion or a bonus for this AI player. A value under 0 goes
+// down with a percent under 100 too. A human player (the automated workers and cities) has no likes and dislikes
+int CvPlayerAI::AI_preferenceValue(LeaderPreferenceTypes eList, int iType, int iValue) const
+{
+	const CvLeaderHeadInfo& kLeader = GC.getLeaderHeadInfo(getPersonalityType());
+	int iPercent;
+
+	if (isHuman() || kLeader.getNumPreferences(eList) == 0)
+	{
+		return iValue;
+	}
+
+	iPercent = kLeader.getPreferenceValuePercent(eList, iType);
+	if (eList == LEADER_PREFERENCE_CIVIC)
+	{
+		// A civic that replaces a disliked one is disliked as well
+		while (iPercent == 100 && GC.getCivicInfo((CivicTypes)iType).getReplacedCivic() != NO_CIVIC)
+		{
+			iType = GC.getCivicInfo((CivicTypes)iType).getReplacedCivic();
+			iPercent = kLeader.getPreferenceValuePercent(eList, iType);
+		}
+	}
+
+	return iValue + (abs(iValue) * (iPercent - 100)) / 100;
+}
+
+// GAMEOPTION_PICK_RELIGION: the AI founds a religion the leader dislikes only when there is no other left
+void CvPlayerAI::AI_removeDislikedReligions(std::vector<ReligionTypes>& aeReligions) const
+{
+	std::vector<ReligionTypes> aeLiked;
+	int iI;
+
+	for (iI = 0; iI < (int)aeReligions.size(); iI++)
+	{
+		if (AI_preferenceValue(LEADER_PREFERENCE_RELIGION, aeReligions[iI], 100) >= 100)
+		{
+			aeLiked.push_back(aeReligions[iI]);
+		}
+	}
+
+	if (!aeLiked.empty())
+	{
+		aeReligions = aeLiked;
+	}
 }
 
 // iStationedAttitudeChange of the units of ePlayer on the city plots of this player (added by Trait Workshop): an envoy staying in

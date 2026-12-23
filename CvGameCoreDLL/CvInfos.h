@@ -4454,6 +4454,14 @@ protected:
 //
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 class CvArtInfoLeaderhead;
+// An item of DislikedCivics, DislikedReligions or BonusPreferences of a leader (added by Trait Workshop)
+struct LeaderPreference
+{
+	int iType;			// the civic, religion or bonus
+	int iAttitude;		// the attitude of the AI leader toward a player with it
+	int iValuePercent;	// the value it has for the AI leader; 100: no change
+};
+
 class CvLeaderHeadInfo :
 	public CvInfoBase
 {
@@ -4563,9 +4571,20 @@ public:
 	const TCHAR* getLeaderHead() const;
 	const TCHAR* getButton() const;
 
+	// DislikedCivics, DislikedReligions and BonusPreferences (added by Trait Workshop): iList is a LeaderPreferenceTypes
+	int getNumPreferences(int iList) const;				// Exposed to Python
+	int getPreferenceType(int iList, int i) const;				// Exposed to Python
+	int getPreferenceAttitude(int iList, int i) const;				// Exposed to Python
+	int getPreferenceValuePercent(int iList, int iType) const;				// Exposed to Python: 100 if iType is not in the list
+
 	void write(FDataStreamBase* stream);
 	void read(FDataStreamBase* stream);
 	bool read(CvXMLLoadUtility* pXML);
+
+	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
+	void readTraitWorkshop(CvXMLLoadUtility* pXML);
+	void readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag = SAVE_FLAG_TRAIT_WORKSHOP_BLOCK);
+	void writeTraitWorkshop(FDataStreamBase* stream);
 
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
@@ -4662,6 +4681,8 @@ protected:
 	int* m_piDiploPeaceMusicScriptIds;
 	int* m_piDiploWarIntroMusicScriptIds;
 	int* m_piDiploWarMusicScriptIds;
+
+	std::vector<LeaderPreference> m_aPreferences[NUM_LEADER_PREFERENCE_TYPES];	// added by Trait Workshop
 
 };
 

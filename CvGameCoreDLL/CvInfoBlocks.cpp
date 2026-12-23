@@ -2524,6 +2524,99 @@ void CvImprovementInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	stream->Write(m_iAIWeight);
 }
 
+// --- CvLeaderHeadInfo
+
+// DislikedCivics, DislikedReligions or BonusPreferences: any number of szItemTag with szTypeTag, iAttitude and iValuePercent. A
+// value under 0 would make the AI avoid the item, so it counts as 0
+static void readLeaderPreferences(CvXMLLoadUtility* pXML, const TCHAR* szListTag, const TCHAR* szItemTag, const TCHAR* szTypeTag, std::vector<LeaderPreference>& aPreferences)
+{
+	CvString szTextVal;
+	LeaderPreference kPreference;
+
+	aPreferences.clear();
+
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), szListTag))
+	{
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), szItemTag))
+		{
+			do
+			{
+				pXML->GetChildXmlValByName(szTextVal, szTypeTag);
+				kPreference.iType = pXML->FindInInfoClass(szTextVal);
+				pXML->GetChildXmlValByName(&kPreference.iAttitude, "iAttitude", 0);
+				pXML->GetChildXmlValByName(&kPreference.iValuePercent, "iValuePercent", 100);
+				kPreference.iValuePercent = std::max(0, kPreference.iValuePercent);
+				if (kPreference.iType > -1)
+				{
+					aPreferences.push_back(kPreference);
+				}
+			}
+			while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), const_cast<TCHAR*>(szItemTag)));
+
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+}
+
+void CvLeaderHeadInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
+{
+	// The civics, religions and bonuses are loaded before the leaders
+	readLeaderPreferences(pXML, "DislikedCivics", "DislikedCivic", "CivicType", m_aPreferences[LEADER_PREFERENCE_CIVIC]);
+	readLeaderPreferences(pXML, "DislikedReligions", "DislikedReligion", "ReligionType", m_aPreferences[LEADER_PREFERENCE_RELIGION]);
+	readLeaderPreferences(pXML, "BonusPreferences", "BonusPreference", "BonusType", m_aPreferences[LEADER_PREFERENCE_BONUS]);
+}
+
+void CvLeaderHeadInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag)
+{
+	uint uiFlag = uiClassFlag;	// a cache of BtS or of Trait Workshop before 3.0: the flag of the class
+	LeaderPreference kPreference;
+	int iCount;
+	int iI, iJ;
+
+	if (uiClassFlag >= SAVE_FLAG_TRAIT_WORKSHOP_BLOCK)
+	{
+		stream->Read(&uiFlag);		// flag of the block
+	}
+
+	// uiFlag 0: cache written before the preferences existed
+	for (iI = 0; iI < NUM_LEADER_PREFERENCE_TYPES; iI++)
+	{
+		m_aPreferences[iI].clear();
+		if (uiFlag > 0)
+		{
+			stream->Read(&iCount);
+			for (iJ = 0; iJ < iCount; iJ++)
+			{
+				stream->Read(&kPreference.iType);
+				stream->Read(&kPreference.iAttitude);
+				stream->Read(&kPreference.iValuePercent);
+				m_aPreferences[iI].push_back(kPreference);
+			}
+		}
+	}
+}
+
+void CvLeaderHeadInfo::writeTraitWorkshop(FDataStreamBase* stream)
+{
+	int iI, iJ;
+
+	uint uiFlag=1;	// 1: DislikedCivics, DislikedReligions and BonusPreferences (added by Trait Workshop)
+	stream->Write(uiFlag);		// flag of the block
+
+	for (iI = 0; iI < NUM_LEADER_PREFERENCE_TYPES; iI++)
+	{
+		stream->Write((int)m_aPreferences[iI].size());
+		for (iJ = 0; iJ < (int)m_aPreferences[iI].size(); iJ++)
+		{
+			stream->Write(m_aPreferences[iI][iJ].iType);
+			stream->Write(m_aPreferences[iI][iJ].iAttitude);
+			stream->Write(m_aPreferences[iI][iJ].iValuePercent);
+		}
+	}
+}
+
 // --- CvBonusInfo
 
 void CvBonusInfo::initTraitWorkshop()

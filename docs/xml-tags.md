@@ -17,7 +17,7 @@
 | `docs/tags/promotion.md` | 昇進（戦闘の結果・移動・そのほか、沈んだ船の積み荷の漂着 `Shipwreck`）、昇進・施設・プロジェクト・宗教・企業の AI の重み `iAIWeight` |
 | `docs/tags/promotion-combat.md` | 昇進: 戦闘力（相手・場所・状態による %。かつての宗主国の記録も） |
 | `docs/tags/spell.md` | 呪文 |
-| `docs/tags/building-civ.md` | 建物・文明 |
+| `docs/tags/building-civ.md` | 建物・文明・指導者（AI の好き嫌い `DislikedCivics`・`DislikedReligions`・`BonusPreferences`） |
 | `docs/tags/improvement.md` | 施設・作業（川を掘る作業 `RiverEdge`、作業の禁止 `DisableTraits`、施設の変化 `Transform` も） |
 | `docs/tags/civic.md` | 専門家・社会制度（社会制度と技術の禁止 `DisableTraits` も）・資源（移動する資源 `Wander` も）・イベント（連続イベントの `bNoIgnore`・`canDoUnchosen` も）・生産の種類・プロジェクト（都市を動かす `RelocateDirection`、ユニットの Python フック `PyOnCreated`・`PyOnDeath` も）。2026-12-07 に `improvement-civic.md` を 2 つに分けた |
 | `docs/tags/unit.md` | ユニット（前提・駐留・アップグレードの割引・傑作の反乱の期間） |

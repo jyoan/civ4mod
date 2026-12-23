@@ -3692,3 +3692,40 @@ int CvCorporationInfo::getAIWeight() const
 {
 	return m_iAIWeight;
 }
+
+// DislikedCivics, DislikedReligions and BonusPreferences of the leaders (added by Trait Workshop): what the leader likes and
+// dislikes, for the AI only (CvPlayerAI::AI_getPreferenceAttitude, AI_preferenceValue)
+
+int CvLeaderHeadInfo::getNumPreferences(int iList) const
+{
+	FAssertMsg(iList >= 0 && iList < NUM_LEADER_PREFERENCE_TYPES, "Index out of bounds");
+	return (iList >= 0 && iList < NUM_LEADER_PREFERENCE_TYPES) ? (int)m_aPreferences[iList].size() : 0;
+}
+
+int CvLeaderHeadInfo::getPreferenceType(int iList, int i) const
+{
+	FAssertMsg(i >= 0 && i < getNumPreferences(iList), "Index out of bounds");
+	return (i >= 0 && i < getNumPreferences(iList)) ? m_aPreferences[iList][i].iType : -1;
+}
+
+int CvLeaderHeadInfo::getPreferenceAttitude(int iList, int i) const
+{
+	FAssertMsg(i >= 0 && i < getNumPreferences(iList), "Index out of bounds");
+	return (i >= 0 && i < getNumPreferences(iList)) ? m_aPreferences[iList][i].iAttitude : 0;
+}
+
+int CvLeaderHeadInfo::getPreferenceValuePercent(int iList, int iType) const
+{
+	int iNumPreferences = getNumPreferences(iList);
+	int iI;
+
+	for (iI = 0; iI < iNumPreferences; iI++)
+	{
+		if (m_aPreferences[iList][iI].iType == iType)
+		{
+			return m_aPreferences[iList][iI].iValuePercent;
+		}
+	}
+
+	return 100;
+}

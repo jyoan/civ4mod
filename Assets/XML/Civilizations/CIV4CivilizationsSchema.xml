@@ -182,6 +182,33 @@
 	<ElementType name="DiplomacyIntroMusicWar" content="eltOnly">
 		<element type="DiploMusicWarEra" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<!-- Likes and dislikes of a leader (added by Trait Workshop) -->
+	<ElementType name="iAttitude" content="textOnly" dt:type="int"/>
+	<ElementType name="iValuePercent" content="textOnly" dt:type="int"/>
+	<ElementType name="DislikedCivic" content="eltOnly">
+		<element type="CivicType"/>
+		<element type="iAttitude" minOccurs="0"/>
+		<element type="iValuePercent" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="DislikedCivics" content="eltOnly">
+		<element type="DislikedCivic" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="DislikedReligion" content="eltOnly">
+		<element type="ReligionType"/>
+		<element type="iAttitude" minOccurs="0"/>
+		<element type="iValuePercent" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="DislikedReligions" content="eltOnly">
+		<element type="DislikedReligion" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="BonusPreference" content="eltOnly">
+		<element type="BonusType"/>
+		<element type="iAttitude" minOccurs="0"/>
+		<element type="iValuePercent" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="BonusPreferences" content="eltOnly">
+		<element type="BonusPreference" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="LeaderHeadInfo" content="eltOnly">
 		<element type="Type"/>
 		<element type="Description"/>
@@ -260,6 +287,10 @@
 		<element type="iFreedomAppreciation"/>
 		<element type="FavoriteCivic"/>
 		<element type="FavoriteReligion"/>
+		<!-- added by Trait Workshop -->
+		<element type="DislikedCivics" minOccurs="0"/>
+		<element type="DislikedReligions" minOccurs="0"/>
+		<element type="BonusPreferences" minOccurs="0"/>
 		<element type="Traits"/>
 		<element type="Flavors"/>
 		<element type="ContactRands"/>
