@@ -15626,6 +15626,7 @@ m_paiHolyCityCommerce(NULL),
 m_paiStateReligionCommerce(NULL)
 {
 	reset();
+	initTraitWorkshop();	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 //------------------------------------------------------------------------------------------------------
@@ -15906,6 +15907,7 @@ m_paiCommerceProduced(NULL),
 m_paiYieldProduced(NULL)
 {
 	reset();
+	initTraitWorkshop();	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 //------------------------------------------------------------------------------------------------------

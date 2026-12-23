@@ -740,6 +740,7 @@ public:
 	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 	void initTraitWorkshop();
 	void readTraitWorkshop(CvXMLLoadUtility* pXML);
+	int getAIWeight() const;	// added by Trait Workshop: iAIWeight (CvInfoBlocks.cpp)
 	void readPass2TraitWorkshop(CvXMLLoadUtility* pXML);
 	void readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag = SAVE_FLAG_TRAIT_WORKSHOP_BLOCK);
 	void writeTraitWorkshop(FDataStreamBase* stream);
@@ -819,6 +820,7 @@ protected:
 	int m_iPillageHealPercent;	// added by Trait Workshop
 	int m_iPillageExperience;	// added by Trait Workshop
 	CvUnitEvents m_kEvents;	// added by Trait Workshop
+	int m_iAIWeight;	// added by Trait Workshop
 	std::vector<int> m_aiImpassablePlotPassageTerrain;
 	std::vector<int> m_aiImpassablePlotPassageFeature;
 	std::vector<int> m_aiImpassablePlotPassageDamage;
@@ -3798,6 +3800,7 @@ public:
 	void initTraitWorkshop();
 	void uninitTraitWorkshop();
 	void readTraitWorkshop(CvXMLLoadUtility* pXML);
+	int getAIWeight() const;	// added by Trait Workshop: iAIWeight (CvInfoBlocks.cpp)
 	void readPass2TraitWorkshop(CvXMLLoadUtility* pXML);
 	void readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag = SAVE_FLAG_TRAIT_WORKSHOP_BLOCK);
 	void writeTraitWorkshop(FDataStreamBase* stream);
@@ -3886,6 +3889,7 @@ protected:
 
 	CvImprovementBonusInfo* m_paImprovementBonus;
 	CvInfoEvents m_kEvents;	// added by Trait Workshop
+	int m_iAIWeight;	// added by Trait Workshop
 
 };
 
@@ -5006,6 +5010,7 @@ public:
 	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 	void initTraitWorkshop();
 	void readTraitWorkshop(CvXMLLoadUtility* pXML);
+	int getAIWeight() const;	// added by Trait Workshop: iAIWeight (CvInfoBlocks.cpp)
 
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
@@ -5040,6 +5045,7 @@ protected:
 	std::vector<int> m_aiPrereqOrTraits;	// added by Trait Workshop
 	int m_iRelocateDirection;	// added by Trait Workshop
 	CvInfoEvents m_kEvents;	// added by Trait Workshop
+	int m_iAIWeight;	// added by Trait Workshop
 
 };
 
@@ -5107,7 +5113,9 @@ public:
 	const TCHAR* getActionPyCondition(int i) const;	// Exposed to Python
 
 	bool read(CvXMLLoadUtility* pXML);
+	void initTraitWorkshop();		// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 	void readTraitWorkshop(CvXMLLoadUtility* pXML);		// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
+	int getAIWeight() const;	// added by Trait Workshop: iAIWeight (CvInfoBlocks.cpp)
 
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
@@ -5135,6 +5143,7 @@ protected:
 
 	CvString m_szFontSymbolOf;	// added by Trait Workshop
 	CvInfoEvents m_kEvents;	// added by Trait Workshop
+	int m_iAIWeight;	// added by Trait Workshop
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -5200,13 +5209,16 @@ public:
 	const TCHAR* getActionPyCondition(int i) const;	// Exposed to Python
 
 	bool read(CvXMLLoadUtility* pXML);
+	void initTraitWorkshop();		// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 	void readTraitWorkshop(CvXMLLoadUtility* pXML);		// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
+	int getAIWeight() const;	// added by Trait Workshop: iAIWeight (CvInfoBlocks.cpp)
 
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
 	std::vector<int> m_aiPrereqOrTraits;	// added by Trait Workshop
 	CvString m_szFontSymbolOf;	// added by Trait Workshop
 	CvInfoEvents m_kEvents;	// added by Trait Workshop
+	int m_iAIWeight;	// added by Trait Workshop
 
 	int m_iChar;					
 	int m_iHeadquarterChar;	

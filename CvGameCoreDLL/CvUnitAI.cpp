@@ -6670,6 +6670,8 @@ int CvUnitAI::AI_promotionValue(PromotionTypes ePromotion)
 		}
 	}
 
+	iValue += GC.getPromotionInfo(ePromotion).getAIWeight();	// iAIWeight (added by Trait Workshop)
+
 	if (iValue > 0)
 	{
 		iValue += GC.getGameINLINE().getSorenRandNum(15, "AI Promote");

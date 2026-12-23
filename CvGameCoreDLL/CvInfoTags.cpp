@@ -3665,3 +3665,30 @@ const TCHAR* CvImprovementInfo::getActionPyCondition(int i) const
 {
 	return m_kEvents.getActions().getPyCondition(i);
 }
+
+// iAIWeight of the infos that had none (added by Trait Workshop): added to the value of the AI evaluation
+
+int CvPromotionInfo::getAIWeight() const
+{
+	return m_iAIWeight;
+}
+
+int CvImprovementInfo::getAIWeight() const
+{
+	return m_iAIWeight;
+}
+
+int CvProjectInfo::getAIWeight() const
+{
+	return m_iAIWeight;
+}
+
+int CvReligionInfo::getAIWeight() const
+{
+	return m_iAIWeight;
+}
+
+int CvCorporationInfo::getAIWeight() const
+{
+	return m_iAIWeight;
+}

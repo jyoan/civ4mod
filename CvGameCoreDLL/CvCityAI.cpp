@@ -4309,6 +4309,8 @@ int CvCityAI::AI_projectValue(ProjectTypes eProject)
 		iValue += (std::max(0, (GC.getProjectInfo((ProjectTypes)iI).getProjectsNeeded(eProject) - GET_TEAM(getTeam()).getProjectCount(eProject))) * 10);
 	}
 
+	iValue += GC.getProjectInfo(eProject).getAIWeight();	// iAIWeight (added by Trait Workshop)
+
 	return iValue;
 }
 
@@ -8058,6 +8060,8 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 						iHappyValue += std::max(0, (pPlot->getCityRadiusCount() - 1)) * ((iHappyValue > 0) ? iHappyLevel / 2 : 200);
 						iValue += iHappyValue * iHappiness;
 					}
+
+					iValue += GC.getImprovementInfo(eFinalImprovement).getAIWeight();	// iAIWeight (added by Trait Workshop)
 
 					if (!isHuman())
 					{

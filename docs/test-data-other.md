@@ -845,5 +845,6 @@
 ## `IMPROVEMENT_TEST_EVENTS`・`BUILD_TEST_EVENTS`（検証用施設（Actions））
 
 - 2026-12-20。`ImprovementInfo/Actions` の確認用（複製元は工房。草原・平原の平地。前提の志向 `TRAIT_TEST_EVENTS`。`ReplacedBuild` が `BUILD_WORKSHOP` なので、その志向を持つプレイヤーの労働者は工房の代わりにこの作業を作る。作業時間は 1 ターンほど）。
+- `iAIWeight` 1000（2026-12-22）: 産出のない施設なので、ふつうはオートの労働者も AI も作らない。重みで作るようになることを確かめる。
 - `OnBuilt` 資金 +76、ユニットが労働者（`UNITCLASS_WORKER`）なら続けて +80（`UnitCondition`）。`OnPillage` 資金 +77。`OnPillaged` 資金 +78。Python のフック: `PyOnBuilt`・`PyOnPillage`（`iPlotOwner`）・`PyOnPillaged`（`iPillager`）が `[検証] …` と出る。
 - 確かめ方: `CIVIC_TEST_EVENTS` を採用して労働者で作る（+76 と +80）→ 検証用の戦士などで略奪する（+77。国境内なら `iPlotOwner` に持ち主）。`OnPillaged` は、他のプレイヤーのユニットに自分の領土の施設を略奪されたときで、略奪される側のプレイヤーにしか出ない（AI に略奪されるのを待つか、人間のプレイヤーが 2 人いる場合で確かめる。難しければ省略）。

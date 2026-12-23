@@ -9240,6 +9240,7 @@ int CvPlayerAI::AI_corporationValue(CorporationTypes eCorporation, CvCity* pCity
 		}
 	}
 	iBonusValue *= 3;
+	iBonusValue += kCorp.getAIWeight();	// iAIWeight (added by Trait Workshop)
 	
 	return iBonusValue;
 }
@@ -9957,6 +9958,8 @@ int CvPlayerAI::AI_religionValue(ReligionTypes eReligion) const
 		}
 	}
 	}
+
+	iValue += GC.getReligionInfo(eReligion).getAIWeight();	// iAIWeight (added by Trait Workshop)
 
 	return iValue;
 }

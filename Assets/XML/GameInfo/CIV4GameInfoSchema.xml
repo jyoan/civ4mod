@@ -553,6 +553,7 @@
 		<element type="PyOnFounded" minOccurs="0"/>
 		<element type="PyOnSpread" minOccurs="0"/>
 		<element type="Actions" minOccurs="0"/>
+		<element type="iAIWeight" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="ReligionInfos" content="eltOnly">
 		<element type="ReligionInfo" maxOccurs="*"/>
@@ -581,6 +582,7 @@
 		<element type="PyOnFounded" minOccurs="0"/>
 		<element type="PyOnSpread" minOccurs="0"/>
 		<element type="Actions" minOccurs="0"/>
+		<element type="iAIWeight" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="CorporationInfos" content="eltOnly">
 		<element type="CorporationInfo" minOccurs="0" maxOccurs="*"/>
@@ -904,6 +906,7 @@
 		<element type="MovieDefineTag"/>
 		<element type="PyOnBuilt" minOccurs="0"/>
 		<element type="Actions" minOccurs="0"/>
+		<element type="iAIWeight" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="ProjectInfos" content="eltOnly">
 		<element type="ProjectInfo" minOccurs="0" maxOccurs="*"/>

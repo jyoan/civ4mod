@@ -14,7 +14,7 @@
 | `docs/tags/actions.md` | 志向・ユニット・昇進・建造物・技術・社会制度: 出来事の効果を Python なしで書く `Actions`（`When`・`If`・`Do`）。ユニットと昇進の 11 個の Python フック（`PyOnCreated`・`PyOnMove` など）、建造物・技術・社会制度・宗教・企業・プロジェクト・施設の出来事（`PyOnCityAcquired`・社会制度の `PyOnBeginTurn`・施設の `PyOnPillage` など）も |
 | `docs/tags/trait-hooks.md` | 志向: Python フック（`Py...`）と `CvHookUtils.py` の共通関数（暦の偉人・優先地域）、`ConditionalFreeTraits`、`bLongCountCalendar`、ユニット・戦闘・都市・外交のフック（`PyOnUnitBuilt`・`PyOnCombatWon`・`PyOnCityGrowth`・`PyOnAnarchyStart` など 22 個）、Python から仕組みを動かす関数（`excommunicate`・`joinPlayer`・`setLabyrinthWall`・`startCrusade`・`setExtraWrap` など 21 個） |
 | `docs/tags/espionage.md` | 諜報任務: 志向による使用の制限（`PrereqOrTraits`・`DisableTraits`）、この Mod で足した任務（要人の殺害・誘拐、任意の社会制度を押し付ける体制転覆 `bSwitchAnyCivic`、任意の宗教か国教なしを押し付ける国教転覆 `bSwitchAnyReligion`・`bSwitchNoReligion`） |
-| `docs/tags/promotion.md` | 昇進（戦闘の結果・移動・そのほか、沈んだ船の積み荷の漂着 `Shipwreck`） |
+| `docs/tags/promotion.md` | 昇進（戦闘の結果・移動・そのほか、沈んだ船の積み荷の漂着 `Shipwreck`）、昇進・施設・プロジェクト・宗教・企業の AI の重み `iAIWeight` |
 | `docs/tags/promotion-combat.md` | 昇進: 戦闘力（相手・場所・状態による %。かつての宗主国の記録も） |
 | `docs/tags/spell.md` | 呪文 |
 | `docs/tags/building-civ.md` | 建物・文明 |

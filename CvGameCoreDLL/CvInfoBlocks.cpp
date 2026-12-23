@@ -166,6 +166,7 @@ void CvSpecialistInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 
 void CvPromotionInfo::initTraitWorkshop()
 {
+	m_iAIWeight = 0;
 	m_iExpireChance = 0;
 	m_iPromotionVictory = NO_PROMOTION;
 	m_iPromotionVictoryChance = 100;
@@ -235,6 +236,8 @@ void CvPromotionInfo::initTraitWorkshop()
 void CvPromotionInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 {
 	CvString szTextVal;
+
+	pXML->GetChildXmlValByName(&m_iAIWeight, "iAIWeight");	// added by Trait Workshop
 
 	// Python hooks and Actions (added by Trait Workshop)
 	m_kEvents.read(pXML);
@@ -1011,11 +1014,18 @@ void CvPromotionInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFla
 		stream->Read(&m_iCombatPromotionStealCount);
 		stream->Read(&m_bUpgradeToLoser);
 	}
+
+	// uiFlag < 36: cache written before iAIWeight existed
+	m_iAIWeight = 0;
+	if (uiFlag > 35)
+	{
+		stream->Read(&m_iAIWeight);
+	}
 }
 
 void CvPromotionInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag = 35;	// 35: CostCommercePercents, iExperiencePercent, iStealCount, bUpgradeToLoser, 34: iCombatPercentForeignTerritory, 33: CvUnitEvents (the Python hooks and the Actions), 32: Shipwreck, 31: ConditionalCombat/TechGap, 30: Construction, 29: iConqueredCityAttack, 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by Trait Workshop)
+	uint uiFlag = 36;	// 36: iAIWeight, 35: CostCommercePercents, iExperiencePercent, iStealCount, bUpgradeToLoser, 34: iCombatPercentForeignTerritory, 33: CvUnitEvents (the Python hooks and the Actions), 32: Shipwreck, 31: ConditionalCombat/TechGap, 30: Construction, 29: iConqueredCityAttack, 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(m_iExpireChance);
@@ -1135,6 +1145,7 @@ void CvPromotionInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	stream->Write(m_iCombatExperiencePercent);
 	stream->Write(m_iCombatPromotionStealCount);
 	stream->Write(m_bUpgradeToLoser);
+	stream->Write(m_iAIWeight);
 }
 
 // --- CvUnitInfo
@@ -2200,8 +2211,14 @@ void CvBuildInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 
 // --- CvReligionInfo
 
+void CvReligionInfo::initTraitWorkshop()
+{
+	m_iAIWeight = 0;
+}
+
 void CvReligionInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 {
+	pXML->GetChildXmlValByName(&m_iAIWeight, "iAIWeight");	// added by Trait Workshop
 	// The symbols of another religion in the font (added by Trait Workshop)
 	pXML->GetChildXmlValByName(m_szFontSymbolOf, "FontSymbolOf");
 	// Python hooks and Actions (added by Trait Workshop)
@@ -2210,8 +2227,14 @@ void CvReligionInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 
 // --- CvCorporationInfo
 
+void CvCorporationInfo::initTraitWorkshop()
+{
+	m_iAIWeight = 0;
+}
+
 void CvCorporationInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 {
+	pXML->GetChildXmlValByName(&m_iAIWeight, "iAIWeight");	// added by Trait Workshop
 	// The symbols of another corporation in the font (added by Trait Workshop)
 	pXML->GetChildXmlValByName(m_szFontSymbolOf, "FontSymbolOf");
 	// Python hooks and Actions (added by Trait Workshop)
@@ -2222,6 +2245,7 @@ void CvCorporationInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 
 void CvImprovementInfo::initTraitWorkshop()
 {
+	m_iAIWeight = 0;
 	m_iReplacedImprovement = NO_IMPROVEMENT;
 	m_bMakesPassable = false;
 	m_bEnemyTerritory = false;
@@ -2252,6 +2276,7 @@ void CvImprovementInfo::uninitTraitWorkshop()
 
 void CvImprovementInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 {
+	pXML->GetChildXmlValByName(&m_iAIWeight, "iAIWeight");	// added by Trait Workshop
 	// Python hooks and Actions (added by Trait Workshop)
 	m_kEvents.read(pXML, ACTION_OWNER_IMPROVEMENT);
 
@@ -2454,11 +2479,18 @@ void CvImprovementInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassF
 	{
 		m_kEvents.read(stream, ACTION_OWNER_IMPROVEMENT);
 	}
+
+	// uiFlag < 14: cache written before iAIWeight existed
+	m_iAIWeight = 0;
+	if (uiFlag > 13)
+	{
+		stream->Read(&m_iAIWeight);
+	}
 }
 
 void CvImprovementInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag=13;	// 13: CvInfoEvents (the Python hooks and the Actions), 12: bTunnel, 11: AdjacentPlotYieldChanges, 10: bEnemyTerritory, 9: Transform, 8: PrereqOrTraits, 1: AdjacentPeakYieldChanges, 2: ReplacedImprovement, 3: bMakesPassable, iPassageMoveCost, 4: iUniqueChance, bImpassable, 5: adjacent yields, iUniqueRange, iMaxPerCity, iMaxPerPlayer, 6: iRange, iHealRateChange, iRangeDefenseModifier, iPlotVisibilityChange, 7: iCulture, iCultureRange (added by Trait Workshop)
+	uint uiFlag=14;	// 14: iAIWeight, 13: CvInfoEvents (the Python hooks and the Actions), 12: bTunnel, 11: AdjacentPlotYieldChanges, 10: bEnemyTerritory, 9: Transform, 8: PrereqOrTraits, 1: AdjacentPeakYieldChanges, 2: ReplacedImprovement, 3: bMakesPassable, iPassageMoveCost, 4: iUniqueChance, bImpassable, 5: adjacent yields, iUniqueRange, iMaxPerCity, iMaxPerPlayer, 6: iRange, iHealRateChange, iRangeDefenseModifier, iPlotVisibilityChange, 7: iCulture, iCultureRange (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(NUM_YIELD_TYPES, m_piAdjacentPeakYieldChange);
@@ -2489,6 +2521,7 @@ void CvImprovementInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	writeIntTable(stream, m_aaiAdjacentPlotYieldChange, NUM_YIELD_TYPES);
 	stream->Write(m_bTunnel);
 	m_kEvents.write(stream);
+	stream->Write(m_iAIWeight);
 }
 
 // --- CvBonusInfo
@@ -2722,6 +2755,7 @@ void CvVoteInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 
 void CvProjectInfo::initTraitWorkshop()
 {
+	m_iAIWeight = 0;
 	m_iRelocateDirection = NO_DIRECTION;
 }
 
@@ -2731,6 +2765,7 @@ void CvProjectInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 
 	// Python hooks and Actions (added by Trait Workshop)
 	m_kEvents.read(pXML, ACTION_OWNER_PROJECT);
+	pXML->GetChildXmlValByName(&m_iAIWeight, "iAIWeight");	// added by Trait Workshop
 
 	// PrereqOrTechs and PrereqOrTraits (added by Trait Workshop): the techs and the traits are loaded before the projects
 	readTypeList(pXML, "PrereqOrTechs", m_aiPrereqOrTechs);

@@ -3067,6 +3067,7 @@
 					</Do>
 				</Action>
 			</Actions>
+			<iAIWeight>1000</iAIWeight>
 		</ImprovementInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</ImprovementInfos>

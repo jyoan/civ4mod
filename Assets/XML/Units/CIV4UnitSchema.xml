@@ -1528,6 +1528,7 @@
 		<element type="PyOnPromoted" minOccurs="0"/>
 		<element type="PyOnSpreadReligion" minOccurs="0"/>
 		<element type="PyOnSpreadCorporation" minOccurs="0"/>
+		<element type="iAIWeight" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="PromotionInfos" content="eltOnly">
 		<element type="PromotionInfo" maxOccurs="*"/>
