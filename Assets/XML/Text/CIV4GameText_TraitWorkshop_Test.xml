@@ -1246,6 +1246,15 @@
 		<Japanese>&#19981;&#28288;&#12434;&#29053;&#12427;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_ESPIONAGE_TEST_SMUGGLE_BONUS</Tag>
+		<English>Smuggle Resource (Test)</English>
+		<French>Smuggle Resource (Test)</French>
+		<German>Smuggle Resource (Test)</German>
+		<Italian>Smuggle Resource (Test)</Italian>
+		<Spanish>Smuggle Resource (Test)</Spanish>
+		<Japanese>&#36039;&#28304;&#12398;&#23494;&#36664;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_PROCESS_TEST_ESPIONAGE</Tag>
 		<English>Espionage (Test)</English>
 		<French>Espionage (Test)</French>
@@ -2873,5 +2882,86 @@
 		<Italian>Test Improvement (Actions)</Italian>
 		<Spanish>Test Improvement (Actions)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#26045;&#35373;&#65288;Actions&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_CIVILIAN</Tag>
+		<English>Test Trait (Civilians)</English>
+		<French>Test Trait (Civilians)</French>
+		<German>Test Trait (Civilians)</German>
+		<Italian>Test Trait (Civilians)</Italian>
+		<Spanish>Test Trait (Civilians)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#24066;&#27665;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_CIVILIAN_SHORT</Tag>
+		<English>Civilians</English>
+		<French>Civilians</French>
+		<German>Civilians</German>
+		<Italian>Civilians</Italian>
+		<Spanish>Civilians</Spanish>
+		<Japanese>&#24066;&#27665;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_CIVILIAN</Tag>
+		<English>Test Civic (Civilians)</English>
+		<French>Test Civic (Civilians)</French>
+		<German>Test Civic (Civilians)</German>
+		<Italian>Test Civic (Civilians)</Italian>
+		<Spanish>Test Civic (Civilians)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#24066;&#27665;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_DEBT</Tag>
+		<English>Test Trait (Debt)</English>
+		<French>Test Trait (Debt)</French>
+		<German>Test Trait (Debt)</German>
+		<Italian>Test Trait (Debt)</Italian>
+		<Spanish>Test Trait (Debt)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#20511;&#37329;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_DEBT_SHORT</Tag>
+		<English>Debt</English>
+		<French>Debt</French>
+		<German>Debt</German>
+		<Italian>Debt</Italian>
+		<Spanish>Debt</Spanish>
+		<Japanese>&#20511;&#37329;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_DEBT</Tag>
+		<English>Test Civic (Debt)</English>
+		<French>Test Civic (Debt)</French>
+		<German>Test Civic (Debt)</German>
+		<Italian>Test Civic (Debt)</Italian>
+		<Spanish>Test Civic (Debt)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#20511;&#37329;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_TECH_SECRET</Tag>
+		<English>Test Trait (Secret Technology)</English>
+		<French>Test Trait (Secret Technology)</French>
+		<German>Test Trait (Secret Technology)</German>
+		<Italian>Test Trait (Secret Technology)</Italian>
+		<Spanish>Test Trait (Secret Technology)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#31192;&#20253;&#12398;&#25216;&#34899;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_TECH_SECRET_SHORT</Tag>
+		<English>Secret Technology</English>
+		<French>Secret Technology</French>
+		<German>Secret Technology</German>
+		<Italian>Secret Technology</Italian>
+		<Spanish>Secret Technology</Spanish>
+		<Japanese>&#31192;&#20253;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_TECH_SECRET</Tag>
+		<English>Test Civic (Secret Technology)</English>
+		<French>Test Civic (Secret Technology)</French>
+		<German>Test Civic (Secret Technology)</German>
+		<Italian>Test Civic (Secret Technology)</Italian>
+		<Spanish>Test Civic (Secret Technology)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#31192;&#20253;&#12398;&#25216;&#34899;&#65289;</Japanese>
 	</TEXT>
 </Civ4GameText>

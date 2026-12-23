@@ -179,6 +179,8 @@ protected:
 	int AI_relocateSiteValue(const CvPlot* pCenter) const;	// added by Trait Workshop
 	int AI_relocateBonusWeight(const CvPlot* pPlot) const;	// added by Trait Workshop
 	int AI_relocateBonusValue(const CvPlot* pCenter) const;	// added by Trait Workshop
+	int AI_improvementSpecialistValue(ImprovementTypes eImprovement) const;	// added by Trait Workshop: ImprovementSpecialistThresholds of the traits (CvCityAITags.cpp)
+	int AI_traitGreatPeopleValue(SpecialistTypes eSpecialist);	// added by Trait Workshop: SpecialistGreatPeoplePoints of the traits (CvCityAITags.cpp)
 	bool AI_chooseProcess(CommerceTypes eCommerceType = NO_COMMERCE);
 
 	bool AI_bestSpreadUnit(bool bMissionary, bool bExecutive, int iBaseChance, UnitTypes* eBestSpreadUnit, int* iBestSpreadUnitValue);

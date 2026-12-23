@@ -6300,6 +6300,10 @@ int CvPlayer::getProductionModifier(UnitTypes eUnit) const
 	{
 		iMultiplier += getMilitaryProductionModifier();
 	}
+	else
+	{
+		iMultiplier += getNonMilitaryProductionModifier();	// iNonMilitaryProductionModifier of the traits (added by Trait Workshop)
+	}
 
 	// Only the traits the player has (getHeldTraits, added by Trait Workshop)
 	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
@@ -7186,8 +7190,8 @@ bool CvPlayer::canResearch(TechTypes eTech, bool bTrade) const
 		return false;
 	}
 
-	// The prereqs, unless IgnoreTechPrereqs of the traits skips them; trades always need them (added by Trait Workshop)
-	if ((bTrade || !canIgnoreTechPrereqs(eTech)) && !isTechPrereqsKnown(eTech, bTrade))
+	// The prereqs, unless IgnoreTechPrereqs of the traits skips them (added by Trait Workshop)
+	if (!canIgnoreTechPrereqs(eTech, bTrade) && !isTechPrereqsKnown(eTech, bTrade))
 	{
 		return false;
 	}
@@ -13426,22 +13430,25 @@ void CvPlayer::doGold()
 	}
 
 	iGoldChange = calculateGoldRate();
+	int iMinGold = getMinGold(false);	// iDebtTurns of the traits (added by Trait Workshop): 0 in BtS
 
-	FAssert(isHuman() || isBarbarian() || ((getGold() + iGoldChange) >= 0) || isAnarchy());
+	FAssert(isHuman() || isBarbarian() || ((getGold() + iGoldChange) >= iMinGold) || isAnarchy());
 
 	changeGold(iGoldChange);
 
 	bStrike = false;
 
-	if (getGold() < 0)
+	if (getGold() < iMinGold)
 	{
-		setGold(0);
+		setGold(iMinGold);
 
 		if (!isBarbarian() && (getNumCities() > 0))
 		{
 			bStrike = true;
 		}
 	}
+
+	m_bDebt = (getGold() < 0);	// added by Trait Workshop
 
 	if (bStrike)
 	{
@@ -14083,6 +14090,14 @@ int CvPlayer::getEspionageMissionBaseCost(EspionageMissionTypes eMission, Player
 			}
 		}
 	}
+	else if (!kMission.getSmuggleBonusesVector().empty())
+	{
+		// SmuggleBonuses (added by Trait Workshop; CvSmuggling.cpp). The cost: iCost, as the missions without a cost factor
+		if (NO_BONUS != getSmuggleBonus(eMission, eTargetPlayer, pPlot))
+		{
+			iMissionCost = (iBaseMissionCost * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getResearchPercent()) / 100;
+		}
+	}
 	else if (kMission.getCityPoisonWaterCounter() > 0)
 	{
 		FAssert(NULL != pCity);
@@ -14364,6 +14379,14 @@ bool CvPlayer::doEspionageMission(EspionageMissionTypes eMission, PlayerTypes eT
 				}
 			}
 		}
+	}
+
+	//////////////////////////////
+	// Smuggle a resource (SmuggleBonuses, added by Trait Workshop; CvSmuggling.cpp)
+
+	if (doSmuggleMission(eMission, eTargetPlayer, pPlot, szBuffer))
+	{
+		bSomethingHappened = true;
 	}
 
 	//////////////////////////////
@@ -16338,7 +16361,9 @@ void CvPlayer::doWarnings()
 
 void CvPlayer::verifyGoldCommercePercent()
 {
-	while ((getGold() + calculateGoldRate()) < 0)
+	int iMinGold = getMinGold(true);	// iDebtTurns of the traits (added by Trait Workshop): 0 in BtS
+
+	while ((getGold() + calculateGoldRate()) < iMinGold)
 	{
 		changeCommercePercent(COMMERCE_GOLD, GC.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS"));
 

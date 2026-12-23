@@ -14578,13 +14578,15 @@ void CvLeaderHeadInfo::read(FDataStreamBase* stream)
 	SAFE_DELETE_ARRAY(m_piDiploWarMusicScriptIds);
 	m_piDiploWarMusicScriptIds = new int[GC.getNumEraInfos()];
 	stream->Read(GC.getNumEraInfos(), m_piDiploWarMusicScriptIds);
+
+	readTraitWorkshop(stream, uiFlag);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 void CvLeaderHeadInfo::write(FDataStreamBase* stream)
 {
 	CvInfoBase::write(stream);
 
-	uint uiFlag=0;
+	uint uiFlag=SAVE_FLAG_TRAIT_WORKSHOP_BLOCK;	// changed by Trait Workshop (BtS: 0)
 	stream->Write(uiFlag);		// flag for expansion
 
 	stream->Write(m_iWonderConstructRand);
@@ -14680,6 +14682,7 @@ void CvLeaderHeadInfo::write(FDataStreamBase* stream)
 	stream->Write(GC.getNumEraInfos(), m_piDiploWarIntroMusicScriptIds);
 	stream->Write(GC.getNumEraInfos(), m_piDiploWarMusicScriptIds);
 
+	writeTraitWorkshop(stream);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 const CvArtInfoLeaderhead* CvLeaderHeadInfo::getArtInfo() const
@@ -14824,6 +14827,8 @@ bool CvLeaderHeadInfo::read(CvXMLLoadUtility* pXML)
 	pXML->SetVariableListTagPairForAudioScripts(&m_piDiploPeaceMusicScriptIds, "DiplomacyMusicPeace", sizeof(GC.getEraInfo((EraTypes)0)), GC.getNumEraInfos());
 	pXML->SetVariableListTagPairForAudioScripts(&m_piDiploWarIntroMusicScriptIds, "DiplomacyIntroMusicWar", sizeof(GC.getEraInfo((EraTypes)0)), GC.getNumEraInfos());
 	pXML->SetVariableListTagPairForAudioScripts(&m_piDiploWarMusicScriptIds, "DiplomacyMusicWar", sizeof(GC.getEraInfo((EraTypes)0)), GC.getNumEraInfos());
+
+	readTraitWorkshop(pXML);	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 
 	return true;
 }
@@ -15626,6 +15631,7 @@ m_paiHolyCityCommerce(NULL),
 m_paiStateReligionCommerce(NULL)
 {
 	reset();
+	initTraitWorkshop();	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 //------------------------------------------------------------------------------------------------------
@@ -15906,6 +15912,7 @@ m_paiCommerceProduced(NULL),
 m_paiYieldProduced(NULL)
 {
 	reset();
+	initTraitWorkshop();	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 }
 
 //------------------------------------------------------------------------------------------------------

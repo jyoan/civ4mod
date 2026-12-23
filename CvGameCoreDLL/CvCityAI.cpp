@@ -583,6 +583,8 @@ int CvCityAI::AI_specialistValue(SpecialistTypes eSpecialist, bool bAvoidGrowth,
 		}
 	}
 	
+	iValue += AI_traitGreatPeopleValue(eSpecialist);	// SpecialistGreatPeoplePoints of the traits (added by Trait Workshop)
+
 	int iExperience = GC.getSpecialistInfo(eSpecialist).getExperience();
 	if (0 != iExperience)
 	{
@@ -4097,6 +4099,7 @@ int CvCityAI::AI_buildingValueThreshold(BuildingTypes eBuilding, int iFocusFlags
 			if (iPass > 0 && !isHuman())
 			{
 				iValue += kBuilding.getAIWeight();
+				iValue += kBuilding.getEvents().getActions().AI_getValue(kOwner, eBuilding, this);	// iAIValue of the Actions (added by Trait Workshop)
 				if (iValue > 0)
 				{
 					for (iI = 0; iI < GC.getNumFlavorTypes(); iI++)
@@ -4308,6 +4311,9 @@ int CvCityAI::AI_projectValue(ProjectTypes eProject)
 	{
 		iValue += (std::max(0, (GC.getProjectInfo((ProjectTypes)iI).getProjectsNeeded(eProject) - GET_TEAM(getTeam()).getProjectCount(eProject))) * 10);
 	}
+
+	iValue += GC.getProjectInfo(eProject).getAIWeight();	// iAIWeight (added by Trait Workshop)
+	iValue += GC.getProjectInfo(eProject).getEvents().getActions().AI_getValue(GET_PLAYER(getOwnerINLINE()), eProject, this);	// iAIValue of the Actions (added by Trait Workshop)
 
 	return iValue;
 }
@@ -8024,6 +8030,7 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 					{
 						iValue += 2000;
 					}
+					iValue += AI_improvementSpecialistValue(eFinalImprovement);	// ImprovementSpecialistThresholds of the traits (added by Trait Workshop)
 					
 					int iHappiness = GC.getImprovementInfo(eFinalImprovement).getHappiness();
 					if ((iHappiness != 0) && !(GET_PLAYER(getOwnerINLINE()).getAdvancedStartPoints() >= 0))
@@ -8058,6 +8065,9 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 						iHappyValue += std::max(0, (pPlot->getCityRadiusCount() - 1)) * ((iHappyValue > 0) ? iHappyLevel / 2 : 200);
 						iValue += iHappyValue * iHappiness;
 					}
+
+					iValue += GC.getImprovementInfo(eFinalImprovement).getAIWeight();	// iAIWeight (added by Trait Workshop)
+					iValue += GC.getImprovementInfo(eFinalImprovement).getEvents().getActions().AI_getValue(GET_PLAYER(getOwnerINLINE()), eFinalImprovement, this, NULL, pPlot);	// iAIValue of the Actions (added by Trait Workshop)
 
 					if (!isHuman())
 					{

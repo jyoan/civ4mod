@@ -987,6 +987,11 @@ CvActionRecordList& CvPlayer::getActionRecords()
 	return m_kActionRecords;
 }
 
+const CvActionRecordList& CvPlayer::getActionRecords() const
+{
+	return m_kActionRecords;
+}
+
 // An expression of a trait, a unit, a promotion, a building, a tech or a civic: calls onTraitHook (CvTraitInterface.py), onUnitHook or
 // onInfoHook (CvHookInterface.py) with szTag, szExpression, pPlayer, the number of the info (-1 for a unit) and the arguments of kArgs
 // in order; onInfoHook (the buildings, techs and civics) with the kind ("Building") in front of them.
@@ -1100,6 +1105,47 @@ void CvPlayer::processTraitBuildingEffects(const CvTraitInfo& kTrait, int iChang
 	{
 		GC.getGameINLINE().makeNukesValid(true);
 	}
+}
+
+// SpecialistGreatPeoplePoints (added by Trait Workshop): a trait gained or lost during the game changes the points of the specialists
+// that the cities have. Later changes of the specialists are in CvCity::processTraitGreatPeoplePoints
+void CvPlayer::processTraitGreatPeoplePoints(const CvTraitInfo& kTrait, int iChange)
+{
+	CvCity* pLoopCity;
+	int iLoop;
+	int iI;
+
+	for (iI = 0; iI < kTrait.getNumSpecialistGreatPeoplePoints(); iI++)
+	{
+		const SpecialistGreatPeoplePoint& kPoint = kTrait.getSpecialistGreatPeoplePoint(iI);
+
+		for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+		{
+			pLoopCity->changeTraitGreatPeoplePoints(kPoint, (pLoopCity->getSpecialistCount((SpecialistTypes)kPoint.iSpecialist) + pLoopCity->getFreeSpecialistCount((SpecialistTypes)kPoint.iSpecialist)) * iChange);
+		}
+	}
+}
+
+// The points of one specialist by the traits, for the AI (the kinds added up)
+int CvPlayer::getSpecialistGreatPeoplePoints(SpecialistTypes eSpecialist) const
+{
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	int iPoints = 0;
+	int iI, iJ;
+
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
+	{
+		const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+		for (iJ = 0; iJ < kTrait.getNumSpecialistGreatPeoplePoints(); iJ++)
+		{
+			if (kTrait.getSpecialistGreatPeoplePoint(iJ).iSpecialist == eSpecialist)
+			{
+				iPoints += kTrait.getSpecialistGreatPeoplePoint(iJ).iPoints;
+			}
+		}
+	}
+
+	return iPoints;
 }
 
 // CivicRules (added by Trait Workshop): the counts that a civic changes in CvPlayer::processCivics, changed by the trait the same way
@@ -2029,6 +2075,30 @@ int CvPlayer::getGoldInterest() const
 	return iInterest;
 }
 
+// iDebtTurns of the traits (added by Trait Workshop): the treasury can go so far below 0 without a strike: the turns of all the traits
+// times the expenses of a turn (upkeep of the cities, units and civics, with the inflation). It grows with the empire and the era, and
+// the tax rate does not change it
+int CvPlayer::getDebtLimit() const
+{
+	int iTurns = sumTraitValues(&CvTraitInfo::getDebtTurns);
+
+	return ((iTurns > 0) ? iTurns * calculateInflatedCosts() : 0);
+}
+
+// The lowest treasury at the end of a turn (added by Trait Workshop): below it, doGold calls a strike. bPlanned: for
+// verifyGoldCommercePercent, which raises the tax rate to stay above it. 0 as in BtS, or with iDebtTurns of the traits the debt limit.
+// A debt that is over the limit (the expenses went down, or the trait was lost) stays as it is, and only a turn with a loss is a strike
+int CvPlayer::getMinGold(bool bPlanned) const
+{
+	if (!m_bDebt && sumTraitValues(&CvTraitInfo::getDebtTurns) <= 0)
+	{
+		return 0;
+	}
+
+	// The AI does not make a debt on purpose
+	return std::min(getGold(), ((bPlanned && !isHuman()) ? 0 : -getDebtLimit()));
+}
+
 // PrereqOrTraits of the bonuses (added by Trait Workshop): the plots with the bonuses of the trait count for the team only while a
 // player of the team has it. Also the obsolete bonuses the trait keeps (bIgnoreBonusObsolescence, NoObsoleteBonuses). bAdd
 // false before the trait changes, true after it
@@ -2563,6 +2633,12 @@ int CvPlayer::getTraitStateReligionHealth() const
 	return sumTraitValues(&CvTraitInfo::getStateReligionHealth);
 }
 
+// ImprovementSpecialistThresholds of the traits (added by Trait Workshop): the improvements change the free specialists of the cities
+bool CvPlayer::isAnyImprovementSpecialistThreshold() const
+{
+	return hasTraitFlag(&CvTraitInfo::isAnyImprovementSpecialistThreshold);
+}
+
 // GreatPeopleClassRateModifiers of the traits (added by Trait Workshop): % of the great people points of the unit class
 int CvPlayer::getGreatPeopleClassRateModifier(UnitClassTypes eUnitClass) const
 {
@@ -2647,19 +2723,45 @@ int CvPlayer::getIgnoreTechPrereqEras() const
 	return sumTraitValues(&CvTraitInfo::getIgnoreTechPrereqEras);
 }
 
-// Whether the player can research eTech without its prereqs (IgnoreTechPrereqs of the traits, added by Trait Workshop): the era of
-// the tech is at most getIgnoreTechPrereqEras() after the current era. Used by canResearch (not for trades), findPathLength
-// and pushResearch; the goody huts still need the prereqs
-bool CvPlayer::canIgnoreTechPrereqs(TechTypes eTech) const
+// Whether the player can research eTech without its prereqs (IgnoreTechPrereqs of the traits, added by Trait Workshop): a tech of the
+// list (Techs), or the era of the tech is at most getIgnoreTechPrereqEras() after the current era. bTrade: only the list counts for a
+// tech the player gets in a trade. Used by canResearch, findPathLength and pushResearch; the goody huts still need the prereqs
+bool CvPlayer::canIgnoreTechPrereqs(TechTypes eTech, bool bTrade) const
 {
-	int iEras = getIgnoreTechPrereqEras();
-
-	if (iEras <= 0 || eTech == NO_TECH)
+	if (eTech == NO_TECH)
 	{
 		return false;
 	}
 
-	return (GC.getTechInfo(eTech).getEra() <= (int)getCurrentEra() + iEras);
+	if (hasTraitFlag(&CvTraitInfo::isIgnoreTechPrereq, (int)eTech))
+	{
+		return true;
+	}
+
+	int iEras = (bTrade ? 0 : getIgnoreTechPrereqEras());
+
+	return (iEras > 0 && GC.getTechInfo(eTech).getEra() <= (int)getCurrentEra() + iEras);
+}
+
+// RivalTechCosts of the traits (added by Trait Workshop): research cost % of eTech for the other teams while this player does not have
+// it, 0 if none. The highest one of the traits. See CvTeam::getRivalTechCostModifier
+int CvPlayer::getRivalTechCostModifier(TechTypes eTech) const
+{
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	int iBest = 0;
+	int iModifier;
+	int iI;
+
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
+	{
+		iModifier = GC.getTraitInfo(aeTraits[iI]).getRivalTechCostModifier(eTech);
+		if (iModifier != 0 && (iBest == 0 || iModifier > iBest))
+		{
+			iBest = iModifier;
+		}
+	}
+
+	return iBest;
 }
 
 // bConquestHeal of the traits (added by Trait Workshop): see CvUnit::setXY
@@ -4657,6 +4759,12 @@ bool CvPlayer::isUpgradeAnywhere(UnitCombatTypes eUnitCombat, bool bEnemyTerrito
 	return false;
 }
 
+// iNonMilitaryProductionModifier of the traits (added by Trait Workshop): getProductionModifier of the units that are not military
+int CvPlayer::getNonMilitaryProductionModifier() const
+{
+	return sumTraitValues(&CvTraitInfo::getNonMilitaryProductionModifier);
+}
+
 // iUnitUpkeepModifier of the traits (added by Trait Workshop)
 int CvPlayer::getUnitUpkeepModifier() const
 {
@@ -4677,6 +4785,8 @@ void CvPlayer::processTrait(TraitTypes eTrait, int iChange)
 	int iJ;
 
 	CvTraitInfo& kTrait = GC.getTraitInfo(eTrait);
+
+	processTraitGreatPeoplePoints(kTrait, iChange);	// SpecialistGreatPeoplePoints (added by Trait Workshop): first, before anything here changes the specialists
 
 	changeExtraHealth(kTrait.getHealth() * iChange);
 	changeExtraHappiness(kTrait.getHappiness() * iChange);

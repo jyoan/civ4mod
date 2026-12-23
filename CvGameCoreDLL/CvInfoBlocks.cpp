@@ -89,7 +89,7 @@ void CvTechInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag)
 	// uiFlag < 4: cache written before CvInfoEvents existed (added by Trait Workshop)
 	if (uiFlag > 3)
 	{
-		m_kEvents.read(stream, ACTION_OWNER_TECH);
+		m_kEvents.read(stream, ACTION_OWNER_TECH, (uiFlag > 4));
 	}
 }
 
@@ -97,7 +97,7 @@ void CvTechInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
 	int iType;
 
-	uint uiFlag=4;	// 4: CvInfoEvents (the Python hooks and the Actions), 1: FreeTraits, 2: PyOnDiscovered, 3: DisableTraits (added by Trait Workshop)
+	uint uiFlag=5;	// 5: iAIValue of the Actions, 4: CvInfoEvents (the Python hooks and the Actions), 1: FreeTraits, 2: PyOnDiscovered, 3: DisableTraits (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write((int)m_aszFreeTraitTypes.size());
@@ -166,6 +166,7 @@ void CvSpecialistInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 
 void CvPromotionInfo::initTraitWorkshop()
 {
+	m_iAIWeight = 0;
 	m_iExpireChance = 0;
 	m_iPromotionVictory = NO_PROMOTION;
 	m_iPromotionVictoryChance = 100;
@@ -235,6 +236,8 @@ void CvPromotionInfo::initTraitWorkshop()
 void CvPromotionInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 {
 	CvString szTextVal;
+
+	pXML->GetChildXmlValByName(&m_iAIWeight, "iAIWeight");	// added by Trait Workshop
 
 	// Python hooks and Actions (added by Trait Workshop)
 	m_kEvents.read(pXML);
@@ -986,7 +989,7 @@ void CvPromotionInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFla
 	// uiFlag < 33: cache written before CvUnitEvents existed
 	if (uiFlag > 32)
 	{
-		m_kEvents.read(stream);
+		m_kEvents.read(stream, (uiFlag > 36));
 	}
 
 	// uiFlag < 34: cache written before iCombatPercentForeignTerritory existed
@@ -1011,11 +1014,18 @@ void CvPromotionInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFla
 		stream->Read(&m_iCombatPromotionStealCount);
 		stream->Read(&m_bUpgradeToLoser);
 	}
+
+	// uiFlag < 36: cache written before iAIWeight existed
+	m_iAIWeight = 0;
+	if (uiFlag > 35)
+	{
+		stream->Read(&m_iAIWeight);
+	}
 }
 
 void CvPromotionInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag = 35;	// 35: CostCommercePercents, iExperiencePercent, iStealCount, bUpgradeToLoser, 34: iCombatPercentForeignTerritory, 33: CvUnitEvents (the Python hooks and the Actions), 32: Shipwreck, 31: ConditionalCombat/TechGap, 30: Construction, 29: iConqueredCityAttack, 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by Trait Workshop)
+	uint uiFlag = 37;	// 37: iAIValue of the Actions, 36: iAIWeight, 35: CostCommercePercents, iExperiencePercent, iStealCount, bUpgradeToLoser, 34: iCombatPercentForeignTerritory, 33: CvUnitEvents (the Python hooks and the Actions), 32: Shipwreck, 31: ConditionalCombat/TechGap, 30: Construction, 29: iConqueredCityAttack, 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(m_iExpireChance);
@@ -1135,6 +1145,7 @@ void CvPromotionInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	stream->Write(m_iCombatExperiencePercent);
 	stream->Write(m_iCombatPromotionStealCount);
 	stream->Write(m_bUpgradeToLoser);
+	stream->Write(m_iAIWeight);
 }
 
 // --- CvUnitInfo
@@ -1286,13 +1297,13 @@ void CvUnitInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag)
 	// uiFlag < 9: cache written before CvUnitEvents existed (added by Trait Workshop)
 	if (uiFlag > 8)
 	{
-		m_kEvents.read(stream);
+		m_kEvents.read(stream, (uiFlag > 9));
 	}
 }
 
 void CvUnitInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag=9;	// 9: CvUnitEvents (the Python hooks and the Actions), 8: iCostGrowthPercent and CostGrowthUnitClasses, 1: PrereqOrTraits, 2: city prerequisites, 3: BonusAffinities, 4: Python hooks, 5: iStationedAttitudeChange, 6: iUpgradeDiscount, 7: iGreatWorkOccupationTurns (added by Trait Workshop)
+	uint uiFlag=10;	// 10: iAIValue of the Actions, 9: CvUnitEvents (the Python hooks and the Actions), 8: iCostGrowthPercent and CostGrowthUnitClasses, 1: PrereqOrTraits, 2: city prerequisites, 3: BonusAffinities, 4: Python hooks, 5: iStationedAttitudeChange, 6: iUpgradeDiscount, 7: iGreatWorkOccupationTurns (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	writePrereqOrTraits(stream, m_aiPrereqOrTraits);
@@ -1516,13 +1527,13 @@ void CvCivicInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag)
 	// uiFlag < 12: cache written before CvInfoEvents existed (added by Trait Workshop)
 	if (uiFlag > 11)
 	{
-		m_kEvents.read(stream, ACTION_OWNER_CIVIC);
+		m_kEvents.read(stream, ACTION_OWNER_CIVIC, (uiFlag > 12));
 	}
 }
 
 void CvCivicInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag=12;	// 12: CvInfoEvents (the Python hooks and the Actions), 5: FreeTraits, 6: changes per angry citizen and per unhealthiness, 7: ReplacedCivic, 8: Python hooks, 9: bNoForcedCivics, 10: bClosedBorders and bHiddenTerritory, 11: DisableTraits (added by Trait Workshop)
+	uint uiFlag=13;	// 13: iAIValue of the Actions, 12: CvInfoEvents (the Python hooks and the Actions), 5: FreeTraits, 6: changes per angry citizen and per unhealthiness, 7: ReplacedCivic, 8: Python hooks, 9: bNoForcedCivics, 10: bClosedBorders and bHiddenTerritory, 11: DisableTraits (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(GC.getNumUnitCombatInfos(), m_piUnitCombatFreeExperience);
@@ -1974,13 +1985,13 @@ void CvBuildingInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag
 	// uiFlag < 20: cache written before CvInfoEvents existed (added by Trait Workshop)
 	if (uiFlag > 19)
 	{
-		m_kEvents.read(stream, ACTION_OWNER_BUILDING);
+		m_kEvents.read(stream, ACTION_OWNER_BUILDING, (uiFlag > 20));
 	}
 }
 
 void CvBuildingInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag=20;	// 20: CvInfoEvents (the Python hooks and the Actions), 9: FreeTraits, 10: world wonder changes, 11: city prerequisites, 12: city radius prerequisites, 13: civic prerequisites, 14: building changes, 15: changes per population, 16: GlobalBuildingExtraCommerces, 17: changes per angry citizen and per unhealthiness, 18: Python hooks, 19: iBaseFreeUnits (added by Trait Workshop)
+	uint uiFlag=21;	// 21: iAIValue of the Actions, 20: CvInfoEvents (the Python hooks and the Actions), 9: FreeTraits, 10: world wonder changes, 11: city prerequisites, 12: city radius prerequisites, 13: civic prerequisites, 14: building changes, 15: changes per population, 16: GlobalBuildingExtraCommerces, 17: changes per angry citizen and per unhealthiness, 18: Python hooks, 19: iBaseFreeUnits (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(GC.getNumUnitCombatInfos(), m_pabUpgradeAnywhereUnitCombat);
@@ -2200,8 +2211,14 @@ void CvBuildInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 
 // --- CvReligionInfo
 
+void CvReligionInfo::initTraitWorkshop()
+{
+	m_iAIWeight = 0;
+}
+
 void CvReligionInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 {
+	pXML->GetChildXmlValByName(&m_iAIWeight, "iAIWeight");	// added by Trait Workshop
 	// The symbols of another religion in the font (added by Trait Workshop)
 	pXML->GetChildXmlValByName(m_szFontSymbolOf, "FontSymbolOf");
 	// Python hooks and Actions (added by Trait Workshop)
@@ -2210,8 +2227,14 @@ void CvReligionInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 
 // --- CvCorporationInfo
 
+void CvCorporationInfo::initTraitWorkshop()
+{
+	m_iAIWeight = 0;
+}
+
 void CvCorporationInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 {
+	pXML->GetChildXmlValByName(&m_iAIWeight, "iAIWeight");	// added by Trait Workshop
 	// The symbols of another corporation in the font (added by Trait Workshop)
 	pXML->GetChildXmlValByName(m_szFontSymbolOf, "FontSymbolOf");
 	// Python hooks and Actions (added by Trait Workshop)
@@ -2222,6 +2245,7 @@ void CvCorporationInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 
 void CvImprovementInfo::initTraitWorkshop()
 {
+	m_iAIWeight = 0;
 	m_iReplacedImprovement = NO_IMPROVEMENT;
 	m_bMakesPassable = false;
 	m_bEnemyTerritory = false;
@@ -2252,6 +2276,7 @@ void CvImprovementInfo::uninitTraitWorkshop()
 
 void CvImprovementInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 {
+	pXML->GetChildXmlValByName(&m_iAIWeight, "iAIWeight");	// added by Trait Workshop
 	// Python hooks and Actions (added by Trait Workshop)
 	m_kEvents.read(pXML, ACTION_OWNER_IMPROVEMENT);
 
@@ -2452,13 +2477,20 @@ void CvImprovementInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassF
 	// uiFlag < 13: cache written before CvInfoEvents existed (added by Trait Workshop)
 	if (uiFlag > 12)
 	{
-		m_kEvents.read(stream, ACTION_OWNER_IMPROVEMENT);
+		m_kEvents.read(stream, ACTION_OWNER_IMPROVEMENT, (uiFlag > 14));
+	}
+
+	// uiFlag < 14: cache written before iAIWeight existed
+	m_iAIWeight = 0;
+	if (uiFlag > 13)
+	{
+		stream->Read(&m_iAIWeight);
 	}
 }
 
 void CvImprovementInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag=13;	// 13: CvInfoEvents (the Python hooks and the Actions), 12: bTunnel, 11: AdjacentPlotYieldChanges, 10: bEnemyTerritory, 9: Transform, 8: PrereqOrTraits, 1: AdjacentPeakYieldChanges, 2: ReplacedImprovement, 3: bMakesPassable, iPassageMoveCost, 4: iUniqueChance, bImpassable, 5: adjacent yields, iUniqueRange, iMaxPerCity, iMaxPerPlayer, 6: iRange, iHealRateChange, iRangeDefenseModifier, iPlotVisibilityChange, 7: iCulture, iCultureRange (added by Trait Workshop)
+	uint uiFlag=15;	// 15: iAIValue of the Actions, 14: iAIWeight, 13: CvInfoEvents (the Python hooks and the Actions), 12: bTunnel, 11: AdjacentPlotYieldChanges, 10: bEnemyTerritory, 9: Transform, 8: PrereqOrTraits, 1: AdjacentPeakYieldChanges, 2: ReplacedImprovement, 3: bMakesPassable, iPassageMoveCost, 4: iUniqueChance, bImpassable, 5: adjacent yields, iUniqueRange, iMaxPerCity, iMaxPerPlayer, 6: iRange, iHealRateChange, iRangeDefenseModifier, iPlotVisibilityChange, 7: iCulture, iCultureRange (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(NUM_YIELD_TYPES, m_piAdjacentPeakYieldChange);
@@ -2489,6 +2521,100 @@ void CvImprovementInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	writeIntTable(stream, m_aaiAdjacentPlotYieldChange, NUM_YIELD_TYPES);
 	stream->Write(m_bTunnel);
 	m_kEvents.write(stream);
+	stream->Write(m_iAIWeight);
+}
+
+// --- CvLeaderHeadInfo
+
+// DislikedCivics, DislikedReligions or BonusPreferences: any number of szItemTag with szTypeTag, iAttitude and iValuePercent. A
+// value under 0 would make the AI avoid the item, so it counts as 0
+static void readLeaderPreferences(CvXMLLoadUtility* pXML, const TCHAR* szListTag, const TCHAR* szItemTag, const TCHAR* szTypeTag, std::vector<LeaderPreference>& aPreferences)
+{
+	CvString szTextVal;
+	LeaderPreference kPreference;
+
+	aPreferences.clear();
+
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), szListTag))
+	{
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), szItemTag))
+		{
+			do
+			{
+				pXML->GetChildXmlValByName(szTextVal, szTypeTag);
+				kPreference.iType = pXML->FindInInfoClass(szTextVal);
+				pXML->GetChildXmlValByName(&kPreference.iAttitude, "iAttitude", 0);
+				pXML->GetChildXmlValByName(&kPreference.iValuePercent, "iValuePercent", 100);
+				kPreference.iValuePercent = std::max(0, kPreference.iValuePercent);
+				if (kPreference.iType > -1)
+				{
+					aPreferences.push_back(kPreference);
+				}
+			}
+			while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), const_cast<TCHAR*>(szItemTag)));
+
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+}
+
+void CvLeaderHeadInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
+{
+	// The civics, religions and bonuses are loaded before the leaders
+	readLeaderPreferences(pXML, "DislikedCivics", "DislikedCivic", "CivicType", m_aPreferences[LEADER_PREFERENCE_CIVIC]);
+	readLeaderPreferences(pXML, "DislikedReligions", "DislikedReligion", "ReligionType", m_aPreferences[LEADER_PREFERENCE_RELIGION]);
+	readLeaderPreferences(pXML, "BonusPreferences", "BonusPreference", "BonusType", m_aPreferences[LEADER_PREFERENCE_BONUS]);
+}
+
+void CvLeaderHeadInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag)
+{
+	uint uiFlag = uiClassFlag;	// a cache of BtS or of Trait Workshop before 3.0: the flag of the class
+	LeaderPreference kPreference;
+	int iCount;
+	int iI, iJ;
+
+	if (uiClassFlag >= SAVE_FLAG_TRAIT_WORKSHOP_BLOCK)
+	{
+		stream->Read(&uiFlag);		// flag of the block
+	}
+
+	// uiFlag 0: cache written before the preferences existed
+	for (iI = 0; iI < NUM_LEADER_PREFERENCE_TYPES; iI++)
+	{
+		m_aPreferences[iI].clear();
+		if (uiFlag > 0)
+		{
+			stream->Read(&iCount);
+			for (iJ = 0; iJ < iCount; iJ++)
+			{
+				stream->Read(&kPreference.iType);
+				stream->Read(&kPreference.iAttitude);
+				stream->Read(&kPreference.iValuePercent);
+				m_aPreferences[iI].push_back(kPreference);
+			}
+		}
+	}
+}
+
+void CvLeaderHeadInfo::writeTraitWorkshop(FDataStreamBase* stream)
+{
+	int iI, iJ;
+
+	uint uiFlag=1;	// 1: DislikedCivics, DislikedReligions and BonusPreferences (added by Trait Workshop)
+	stream->Write(uiFlag);		// flag of the block
+
+	for (iI = 0; iI < NUM_LEADER_PREFERENCE_TYPES; iI++)
+	{
+		stream->Write((int)m_aPreferences[iI].size());
+		for (iJ = 0; iJ < (int)m_aPreferences[iI].size(); iJ++)
+		{
+			stream->Write(m_aPreferences[iI][iJ].iType);
+			stream->Write(m_aPreferences[iI][iJ].iAttitude);
+			stream->Write(m_aPreferences[iI][iJ].iValuePercent);
+		}
+	}
 }
 
 // --- CvBonusInfo
@@ -2722,6 +2848,7 @@ void CvVoteInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 
 void CvProjectInfo::initTraitWorkshop()
 {
+	m_iAIWeight = 0;
 	m_iRelocateDirection = NO_DIRECTION;
 }
 
@@ -2731,6 +2858,7 @@ void CvProjectInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 
 	// Python hooks and Actions (added by Trait Workshop)
 	m_kEvents.read(pXML, ACTION_OWNER_PROJECT);
+	pXML->GetChildXmlValByName(&m_iAIWeight, "iAIWeight");	// added by Trait Workshop
 
 	// PrereqOrTechs and PrereqOrTraits (added by Trait Workshop): the techs and the traits are loaded before the projects
 	readTypeList(pXML, "PrereqOrTechs", m_aiPrereqOrTechs);
@@ -2812,7 +2940,7 @@ void CvEspionageMissionInfo::initTraitWorkshop()
 
 void CvEspionageMissionInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 {
-	// Added by Trait Workshop. The traits are loaded before the espionage missions
+	// Added by Trait Workshop. The traits and the resources are loaded before the espionage missions
 	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
 	readTypeList(pXML, "DisableTraits", m_aiDisableTraits);
 	pXML->GetChildXmlValByName(&m_bKillGreatPerson, "bKillGreatPerson");
@@ -2820,4 +2948,5 @@ void CvEspionageMissionInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bSwitchAnyCivic, "bSwitchAnyCivic");
 	pXML->GetChildXmlValByName(&m_bSwitchAnyReligion, "bSwitchAnyReligion");
 	pXML->GetChildXmlValByName(&m_bSwitchNoReligion, "bSwitchNoReligion");
+	readTypeList(pXML, "SmuggleBonuses", m_aiSmuggleBonuses);
 }

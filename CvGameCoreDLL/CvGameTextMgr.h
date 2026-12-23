@@ -67,10 +67,13 @@ public:
 	DllExport void parseLeaderTraits(CvWStringBuffer &szInfoText, LeaderHeadTypes eLeader = NO_LEADER, CivilizationTypes eCivilization = NO_CIVILIZATION, bool bDawnOfMan = false, bool bCivilopediaText = false);
 	void parsePlayerLeaderTraits(CvWStringBuffer &szInfoText, PlayerTypes ePlayer, bool bDawnOfMan = false);
 	void buildLeaderTraitsString(CvWStringBuffer &szInfoText, LeaderHeadTypes eLeader, CivilizationTypes eCivilization, PlayerTypes ePlayer, bool bDawnOfMan, bool bCivilopediaText);
+	void parseLeaderPreferences(CvWStringBuffer& szHelpString, LeaderHeadTypes eLeader);	// added by Trait Workshop
 	DllExport void parseLeaderShortTraits(CvWStringBuffer &szInfoText, LeaderHeadTypes eLeader);
 	DllExport void parseCivInfos(CvWStringBuffer &szHelpString, CivilizationTypes eCivilization, bool bDawnOfMan = false, bool bLinks = true);
 	DllExport void parseSpecialistHelp(CvWStringBuffer &szHelpString, SpecialistTypes eSpecialist, CvCity* pCity, bool bCivilopediaText = false);
 	void parseSpecialistCityEffectsHelp(CvWStringBuffer &szHelpString, SpecialistTypes eSpecialist);	// added by Trait Workshop
+	void parseSpecialistTraitPointsHelp(CvWStringBuffer &szHelpString, SpecialistTypes eSpecialist, const CvCity* pCity);	// added by Trait Workshop
+	void parseRivalTechCostHelp(CvWStringBuffer &szBuffer, TechTypes eTech);	// added by Trait Workshop
 	DllExport void parseFreeSpecialistHelp(CvWStringBuffer &szHelpString, const CvCity& kCity);
 	DllExport void parsePromotionHelp(CvWStringBuffer &szBuffer, PromotionTypes ePromotion, const wchar* pcNewline = NEWLINE);
 	void parsePromotionStatusEffects(CvWStringBuffer& szBuffer, PromotionTypes ePromotion, const wchar* pcNewline);	// added by Trait Workshop
@@ -173,6 +176,7 @@ public:
 	void buildBuildingChangesString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding);	// added by Trait Workshop
 	void buildPerPopulationString(CvWStringBuffer& szBuffer, int iPercent, int iGoodSymbol, int iBadSymbol);	// added by Trait Workshop
 	void buildGlobalBuildingExtraCommercesString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding);	// added by Trait Workshop
+	int setNonMilitaryProductionHelp(CvWStringBuffer& szBuffer, const CvCity& city, UnitTypes eUnit);	// added by Trait Workshop
 	void parseTraitCivicEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
 	void parseTraitConditionalFreeTraits(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
 	void parseTraitActions(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
@@ -222,6 +226,7 @@ public:
 	void setProductionHelpBuildingMods(CvWStringBuffer& szBuffer, CvCity& city, BuildingTypes eBuilding, int& iBaseModifier);
 	void setCommerceHelpModSources(CvWStringBuffer& szBuffer, CvCity& city, CommerceTypes eCommerceType, CvCommerceInfo& info, int& iBaseCommerceRate);
 	void setEspionageCostHelpGreatPerson(CvWStringBuffer& szBuffer, CvEspionageMissionInfo& kMission, CvPlayer& kPlayer, const CvPlot* pPlot, int iExtraData);
+	void setEspionageCostHelpSmuggle(CvWStringBuffer& szBuffer, EspionageMissionTypes eMission, const CvPlayer& kPlayer, PlayerTypes eTargetPlayer, const CvPlot* pPlot);
 
 	DllExport void buildCityBillboardIconString( CvWStringBuffer& szBuffer, CvCity* pCity);
 	DllExport void buildCityBillboardCityNameString( CvWStringBuffer& szBuffer, CvCity* pCity);

@@ -154,17 +154,40 @@ A trait that forbids civics is written in the civics: [DisableTraits](improvemen
 
 ### TraitInfo/IgnoreTechPrereqs
 
-- Value: a node with `iEras` (v2). Omitted or 0, it does nothing.
+- Value: a node with `iEras` (v2) and `<Techs>`, a list of `<TechType>` (v3). Both are optional.
+- The technologies in `Techs` can be researched without their prerequisites in any era. The player can also get them in technology trades and as gifts. The rest of this section is about `iEras`.
 - A technology can be researched without its prerequisites if its era is at most `iEras` eras after your current era (the latest era of the technologies you know). 1 means the technologies of the current era and the next one. When you get a technology of the next era, your current era goes up and you reach further. The research cost does not change.
 - It works for the choice of a free technology (the Oracle and so on) and for the technology that a great person discovers. It does not work for technology trades and the technologies of goody huts.
 - The research queue does not add the prerequisites of a technology whose prerequisites can be skipped. The AI uses it as it is.
 - The text shows one line.
-- Python: `CyPlayer.getIgnoreTechPrereqEras()`, `canIgnoreTechPrereqs(eTech)`, `isTechPrereqsKnown(eTech, bTrade)`.
+- Python: `CyPlayer.getIgnoreTechPrereqEras()`, `canIgnoreTechPrereqs(eTech)`, `isTechPrereqsKnown(eTech, bTrade)`, `CvTraitInfo.isIgnoreTechPrereq(eTech)` (`Techs`).
 
 ```xml
 <IgnoreTechPrereqs>
 	<iEras>1</iEras>
+	<Techs>
+		<TechType>TECH_IRON_WORKING</TechType>
+	</Techs>
 </IgnoreTechPrereqs>
+```
+
+### TraitInfo/RivalTechCosts
+
+- Value: a list of `<RivalTechCost>` with `<TechType>` and `<iModifier>` (%) (v3).
+- A secret technology. Until the civilization with this trait has the technology, its research cost changes by `iModifier`% for the other civilizations.
+- It also works for civilizations that have not met it. It does not work for its own team.
+- The normal cost comes back when the civilization with the trait gets the technology or is destroyed. If several civilizations have such a trait, only the highest value counts.
+- Besides the text of the trait, the help of the technology shows, for example, "+100% research cost until Rome has this technology". A civilization that the player has not met is not named.
+- The AI puts off a technology that costs a lot.
+- Python: `CvTraitInfo.getRivalTechCostModifier(eTech)`.
+
+```xml
+<RivalTechCosts>
+	<RivalTechCost>
+		<TechType>TECH_IRON_WORKING</TechType>
+		<iModifier>100</iModifier>
+	</RivalTechCost>
+</RivalTechCosts>
 ```
 
 ### TraitInfo/iTechCostModifier

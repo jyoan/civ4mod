@@ -78,6 +78,7 @@ OBJS = \
 	$(INTDIR)\CvCity.obj \
 	$(INTDIR)\CvCityAI.obj \
 	$(INTDIR)\CvAqueduct.obj \
+	$(INTDIR)\CvCityAITags.obj \
 	$(INTDIR)\CvCityRelocate.obj \
 	$(INTDIR)\CvCityTags.obj \
 	$(INTDIR)\CvCivicSlots.obj \
@@ -138,6 +139,7 @@ OBJS = \
 	$(INTDIR)\CvSeaStart.obj \
 	$(INTDIR)\CvSelectionGroup.obj \
 	$(INTDIR)\CvSelectionGroupAI.obj \
+	$(INTDIR)\CvSmuggling.obj \
 	$(INTDIR)\CvSpellInfo.obj \
 	$(INTDIR)\CvSpells.obj \
 	$(INTDIR)\CvStatistics.obj \

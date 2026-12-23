@@ -2325,6 +2325,15 @@
 		<Japanese>[ICON_BULLET]&#22266;&#26377;&#12398;&#29983;&#29987;: </Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MISSION_SMUGGLES</Tag>
+		<English>[SPACE](%s1_Bonuses)</English>
+		<French>[SPACE](%s1_Bonuses)</French>
+		<German>[SPACE](%s1_Bonuses)</German>
+		<Italian>[SPACE](%s1_Bonuses)</Italian>
+		<Spanish>[SPACE](%s1_Bonuses)</Spanish>
+		<Japanese>&#65288;%s1_Bonuses&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PROCESS_CONVERTS</Tag>
 		<English>[SPACE](%d1%% of %F2 into %F3)</English>
 		<French>[SPACE](%d1%% of %F2 into %F3)</French>

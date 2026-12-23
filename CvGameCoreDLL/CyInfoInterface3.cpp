@@ -12,6 +12,7 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 void CyInfoPythonInterfaceProject2(python::class_<CvProjectInfo, python::bases<CvInfoBase> >& kProjectInfo);
 void CyInfoPythonInterfaceReligion2(python::class_<CvReligionInfo, python::bases<CvInfoBase> >& kReligionInfo);
 void CyInfoPythonInterfaceCorporation2(python::class_<CvCorporationInfo, python::bases<CvInfoBase> >& kCorporationInfo);
+void CyInfoPythonInterfaceLeaderHead2(python::class_<CvLeaderHeadInfo, python::bases<CvInfoBase> >& kLeaderHeadInfo);
 
 void CyInfoPythonInterface3()
 {
@@ -75,7 +76,8 @@ void CyInfoPythonInterface3()
 		.def("isCtrlDownAlt", &CvInterfaceModeInfo::isCtrlDownAlt, "bool ()")
 		;
 
-	python::class_<CvLeaderHeadInfo, python::bases<CvInfoBase> >("CvLeaderHeadInfo")
+	python::class_<CvLeaderHeadInfo, python::bases<CvInfoBase> > kLeaderHeadInfo("CvLeaderHeadInfo");
+	kLeaderHeadInfo
 		.def("getWonderConstructRand", &CvLeaderHeadInfo::getWonderConstructRand, "int ()")
 		.def("getBaseAttitude", &CvLeaderHeadInfo::getBaseAttitude, "int ()")
 		.def("getBasePeaceWeight", &CvLeaderHeadInfo::getBasePeaceWeight, "int ()")
@@ -174,6 +176,7 @@ void CyInfoPythonInterface3()
 		.def("getLeaderHead", &CvLeaderHeadInfo::getLeaderHead, "string ()")
 		.def("getButton", &CvLeaderHeadInfo::getButton, "string ()")
 		;
+	CyInfoPythonInterfaceLeaderHead2(kLeaderHeadInfo);	// added by Trait Workshop
 
 	// CvProcessInfos
 	python::class_<CvProcessInfo, python::bases<CvInfoBase> >("CvProcessInfo")

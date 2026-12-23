@@ -492,11 +492,13 @@
 		<element type="Message"/>
 	</ElementType>
 	<ElementType name="bHidden" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iAIValue" content="textOnly" dt:type="int"/>
 	<ElementType name="Action" content="eltOnly">
 		<element type="When"/>
 		<element type="If" minOccurs="0"/>
 		<element type="Do"/>
 		<element type="bHidden" minOccurs="0"/>
+		<element type="iAIValue" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="Actions" content="eltOnly">
 		<element type="Action" minOccurs="0" maxOccurs="*"/>
@@ -553,6 +555,7 @@
 		<element type="PyOnFounded" minOccurs="0"/>
 		<element type="PyOnSpread" minOccurs="0"/>
 		<element type="Actions" minOccurs="0"/>
+		<element type="iAIWeight" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="ReligionInfos" content="eltOnly">
 		<element type="ReligionInfo" maxOccurs="*"/>
@@ -581,6 +584,7 @@
 		<element type="PyOnFounded" minOccurs="0"/>
 		<element type="PyOnSpread" minOccurs="0"/>
 		<element type="Actions" minOccurs="0"/>
+		<element type="iAIWeight" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="CorporationInfos" content="eltOnly">
 		<element type="CorporationInfo" minOccurs="0" maxOccurs="*"/>
@@ -904,6 +908,7 @@
 		<element type="MovieDefineTag"/>
 		<element type="PyOnBuilt" minOccurs="0"/>
 		<element type="Actions" minOccurs="0"/>
+		<element type="iAIWeight" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="ProjectInfos" content="eltOnly">
 		<element type="ProjectInfo" minOccurs="0" maxOccurs="*"/>
@@ -1630,6 +1635,9 @@
 	<ElementType name="bSwitchAnyCivic" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bSwitchAnyReligion" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bSwitchNoReligion" content="textOnly" dt:type="boolean"/>
+	<ElementType name="SmuggleBonuses" content="eltOnly">
+		<element type="BonusType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="EspionageMissionInfo" content="eltOnly">
 		<element type="Type"/>
 		<element type="Description"/>
@@ -1671,6 +1679,7 @@
 		<element type="bSwitchAnyCivic" minOccurs="0"/>
 		<element type="bSwitchAnyReligion" minOccurs="0"/>
 		<element type="bSwitchNoReligion" minOccurs="0"/>
+		<element type="SmuggleBonuses" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="EspionageMissionInfos" content="eltOnly">
 		<element type="EspionageMissionInfo" maxOccurs="*"/>

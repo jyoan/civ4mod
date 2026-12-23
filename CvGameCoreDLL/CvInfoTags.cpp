@@ -3512,6 +3512,13 @@ bool CvEspionageMissionInfo::isSwitchNoReligion() const
 	return m_bSwitchNoReligion;
 }
 
+// SmuggleBonuses (added by Trait Workshop): on a plot of another civilization with one of the resources, the mission adds the
+// resource to the capital of the player (CvSmuggling.cpp). Empty: the mission does not smuggle
+const std::vector<int>& CvEspionageMissionInfo::getSmuggleBonusesVector() const
+{
+	return m_aiSmuggleBonuses;
+}
+
 // The Python hooks and the Actions (added by Trait Workshop): CvInfoEvents.h has the events, CvCity::setHasReligion and CvPlayer::foundReligion run them
 const TCHAR* CvReligionInfo::getFontSymbolOf() const
 {
@@ -3664,4 +3671,68 @@ const TCHAR* CvImprovementInfo::getActionPython(int i) const
 const TCHAR* CvImprovementInfo::getActionPyCondition(int i) const
 {
 	return m_kEvents.getActions().getPyCondition(i);
+}
+
+// iAIWeight of the infos that had none (added by Trait Workshop): added to the value of the AI evaluation
+
+int CvPromotionInfo::getAIWeight() const
+{
+	return m_iAIWeight;
+}
+
+int CvImprovementInfo::getAIWeight() const
+{
+	return m_iAIWeight;
+}
+
+int CvProjectInfo::getAIWeight() const
+{
+	return m_iAIWeight;
+}
+
+int CvReligionInfo::getAIWeight() const
+{
+	return m_iAIWeight;
+}
+
+int CvCorporationInfo::getAIWeight() const
+{
+	return m_iAIWeight;
+}
+
+// DislikedCivics, DislikedReligions and BonusPreferences of the leaders (added by Trait Workshop): what the leader likes and
+// dislikes, for the AI only (CvPlayerAI::AI_getPreferenceAttitude, AI_preferenceValue)
+
+int CvLeaderHeadInfo::getNumPreferences(int iList) const
+{
+	FAssertMsg(iList >= 0 && iList < NUM_LEADER_PREFERENCE_TYPES, "Index out of bounds");
+	return (iList >= 0 && iList < NUM_LEADER_PREFERENCE_TYPES) ? (int)m_aPreferences[iList].size() : 0;
+}
+
+int CvLeaderHeadInfo::getPreferenceType(int iList, int i) const
+{
+	FAssertMsg(i >= 0 && i < getNumPreferences(iList), "Index out of bounds");
+	return (i >= 0 && i < getNumPreferences(iList)) ? m_aPreferences[iList][i].iType : -1;
+}
+
+int CvLeaderHeadInfo::getPreferenceAttitude(int iList, int i) const
+{
+	FAssertMsg(i >= 0 && i < getNumPreferences(iList), "Index out of bounds");
+	return (i >= 0 && i < getNumPreferences(iList)) ? m_aPreferences[iList][i].iAttitude : 0;
+}
+
+int CvLeaderHeadInfo::getPreferenceValuePercent(int iList, int iType) const
+{
+	int iNumPreferences = getNumPreferences(iList);
+	int iI;
+
+	for (iI = 0; iI < iNumPreferences; iI++)
+	{
+		if (m_aPreferences[iList][iI].iType == iType)
+		{
+			return m_aPreferences[iList][iI].iValuePercent;
+		}
+	}
+
+	return 100;
 }

@@ -72,6 +72,8 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("isBarbarianTrade", &CvTraitInfo::isBarbarianTrade, "bool ()")
 		.def("isBarbarianUseBonuses", &CvTraitInfo::isBarbarianUseBonuses, "bool ()")
 		.def("isBarbarianSpawnInSight", &CvTraitInfo::isBarbarianSpawnInSight, "bool ()")
+		.def("getNonMilitaryProductionModifier", &CvTraitInfo::getNonMilitaryProductionModifier, "int () - (added by Trait Workshop)")
+		.def("getDebtTurns", &CvTraitInfo::getDebtTurns, "int () - iDebtTurns (added by Trait Workshop)")
 		.def("getUnitUpkeepModifier", &CvTraitInfo::getUnitUpkeepModifier, "int ()")
 		.def("getUnitSupplyModifier", &CvTraitInfo::getUnitSupplyModifier, "int ()")
 		.def("isStackCityDefense", &CvTraitInfo::isStackCityDefense, "bool ()")
@@ -143,6 +145,11 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("getExpOutsideBordersChange", &CvTraitInfo::getExpOutsideBordersChange, "int ()")
 		.def("getWeLoveTheKingChance", &CvTraitInfo::getWeLoveTheKingChance, "int ()")
 		.def("getSpecialistSlotChange", &CvTraitInfo::getSpecialistSlotChange, "int (int iSpecialist) - -1 = no limit")
+		.def("getNumSpecialistGreatPeoplePoints", &CvTraitInfo::getNumSpecialistGreatPeoplePoints, "int () - the items of SpecialistGreatPeoplePoints (added by Trait Workshop)")
+		.def("getSpecialistGreatPeopleSpecialist", &CvTraitInfo::getSpecialistGreatPeopleSpecialist, "int (int i) - the SpecialistType of the item (added by Trait Workshop)")
+		.def("getSpecialistGreatPeopleUnitClass", &CvTraitInfo::getSpecialistGreatPeopleUnitClass, "int (int i) - the UnitClassType of the item (added by Trait Workshop)")
+		.def("getSpecialistGreatPeoplePoints", &CvTraitInfo::getSpecialistGreatPeoplePoints, "int (int i) - the iGreatPeoplePoints of the item (added by Trait Workshop)")
+		.def("getImprovementSpecialistThreshold", &CvTraitInfo::getImprovementSpecialistThreshold, "int (int iImprovement) - ImprovementSpecialistThresholds, 0 = none (added by Trait Workshop)")
 		.def("getImprovedBonusYieldChange", &CvTraitInfo::getImprovedBonusYieldChange, "int (int iBonus, int iYield)")
 		.def("getHappyYieldPercent", &CvTraitInfo::getHappyYieldPercent, "int (int i)")
 		.def("getHappyCommercePercent", &CvTraitInfo::getHappyCommercePercent, "int (int i)")
@@ -249,6 +256,8 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("getLongAqueductPlotYieldChange", &CvTraitInfo::getLongAqueductPlotYieldChange, "int (int i)")
 		.def("getKnownTechCostUnknownModifier", &CvTraitInfo::getKnownTechCostUnknownModifier, "int () - KnownTechCost/iUnknownModifier (added by Trait Workshop)")
 		.def("getIgnoreTechPrereqEras", &CvTraitInfo::getIgnoreTechPrereqEras, "int () - IgnoreTechPrereqs/iEras (added by Trait Workshop)")
+		.def("isIgnoreTechPrereq", &CvTraitInfo::isIgnoreTechPrereq, "bool (int iTech) - the tech is in IgnoreTechPrereqs/Techs (added by Trait Workshop)")
+		.def("getRivalTechCostModifier", &CvTraitInfo::getRivalTechCostModifier, "int (int iTech) - RivalTechCosts, 0 = none (added by Trait Workshop)")
 		;
 
 }
@@ -263,6 +272,7 @@ void CyInfoPythonInterfaceProject2(python::class_<CvProjectInfo, python::bases<C
 		.def("getPrereqOrTraits", &CvProjectInfo::getPrereqOrTraits, "int (int i)")
 		.def("getRelocateDirection", &CvProjectInfo::getRelocateDirection, "int () - DirectionTypes the project moves the city, -1 if none (added by Trait Workshop)")
 		.def("getPythonHookByTag", &CvProjectInfo::getPythonHookByTag, "string (string szTag) - the expression of PyOnBuilt etc. (added by Trait Workshop)")
+		.def("getAIWeight", &CvProjectInfo::getAIWeight, "int () (added by Trait Workshop)")
 		.def("getNumActions", &CvProjectInfo::getNumActions, "int () - Actions (added by Trait Workshop)")
 		.def("getActionWhen", &CvProjectInfo::getActionWhen, "string (int i)")
 		.def("getActionPython", &CvProjectInfo::getActionPython, "string (int i)")
@@ -275,6 +285,7 @@ void CyInfoPythonInterfaceReligion2(python::class_<CvReligionInfo, python::bases
 {
 	kReligionInfo
 		.def("getPythonHookByTag", &CvReligionInfo::getPythonHookByTag, "string (string szTag) - the expression of PyOnFounded etc. (added by Trait Workshop)")
+		.def("getAIWeight", &CvReligionInfo::getAIWeight, "int () (added by Trait Workshop)")
 		.def("getNumActions", &CvReligionInfo::getNumActions, "int () - Actions (added by Trait Workshop)")
 		.def("getActionWhen", &CvReligionInfo::getActionWhen, "string (int i)")
 		.def("getActionPython", &CvReligionInfo::getActionPython, "string (int i)")
@@ -286,6 +297,7 @@ void CyInfoPythonInterfaceCorporation2(python::class_<CvCorporationInfo, python:
 {
 	kCorporationInfo
 		.def("getPythonHookByTag", &CvCorporationInfo::getPythonHookByTag, "string (string szTag) - the expression of PyOnFounded etc. (added by Trait Workshop)")
+		.def("getAIWeight", &CvCorporationInfo::getAIWeight, "int () (added by Trait Workshop)")
 		.def("getNumActions", &CvCorporationInfo::getNumActions, "int () - Actions (added by Trait Workshop)")
 		.def("getActionWhen", &CvCorporationInfo::getActionWhen, "string (int i)")
 		.def("getActionPython", &CvCorporationInfo::getActionPython, "string (int i)")
@@ -297,9 +309,21 @@ void CyInfoPythonInterfaceImprovement2(python::class_<CvImprovementInfo, python:
 {
 	kImprovementInfo
 		.def("getPythonHookByTag", &CvImprovementInfo::getPythonHookByTag, "string (string szTag) - the expression of PyOnBuilt etc. (added by Trait Workshop)")
+		.def("getAIWeight", &CvImprovementInfo::getAIWeight, "int () (added by Trait Workshop)")
 		.def("getNumActions", &CvImprovementInfo::getNumActions, "int () - Actions (added by Trait Workshop)")
 		.def("getActionWhen", &CvImprovementInfo::getActionWhen, "string (int i)")
 		.def("getActionPython", &CvImprovementInfo::getActionPython, "string (int i)")
 		.def("getActionPyCondition", &CvImprovementInfo::getActionPyCondition, "string (int i)")
+		;
+}
+
+// The getters of CvLeaderHeadInfo added by Trait Workshop. Called from CyInfoPythonInterface3 with the class
+void CyInfoPythonInterfaceLeaderHead2(python::class_<CvLeaderHeadInfo, python::bases<CvInfoBase> >& kLeaderHeadInfo)
+{
+	kLeaderHeadInfo
+		.def("getNumPreferences", &CvLeaderHeadInfo::getNumPreferences, "int (int iList) - 0: DislikedCivics, 1: DislikedReligions, 2: BonusPreferences (added by Trait Workshop)")
+		.def("getPreferenceType", &CvLeaderHeadInfo::getPreferenceType, "int (int iList, int i) - the civic, religion or bonus")
+		.def("getPreferenceAttitude", &CvLeaderHeadInfo::getPreferenceAttitude, "int (int iList, int i)")
+		.def("getPreferenceValuePercent", &CvLeaderHeadInfo::getPreferenceValuePercent, "int (int iList, int iType) - 100 if the type is not in the list")
 		;
 }

@@ -351,3 +351,19 @@
 - 説明文 `TXT_KEY_PROMOTION_SHIPWRECK`・`TXT_KEY_PROMOTION_SHIPWRECK_DEADLY`（地形の名前を並べる）・`TXT_KEY_PROMOTION_SHIPWRECK_HEALTH`（1〜99 のとき）。
 - Python は `CvPromotionInfo.getShipwreckRange()`・`getShipwreckHealthPercent()`・`getNumShipwreckDeadlyTerrains()`・`getShipwreckDeadlyTerrain(i)`。
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=32`
+
+### `PromotionInfo/iAIWeight`、`ImprovementInfo/iAIWeight`、`ProjectInfo/iAIWeight`、`ReligionInfo/iAIWeight`、`CorporationInfo/iAIWeight`
+
+- ファイル: `CIV4PromotionInfos.xml`・`CIV4ImprovementInfos.xml`・`CIV4ProjectInfo.xml`・`CIV4ReligionInfo.xml`・`CIV4CorporationInfo.xml`（どれも要素の最後）
+- 2026-12-22（v3）。技術・ユニット・社会制度・建物の `iAIWeight` と同じく、AI の評価の値に足す数（負も可）。`Actions` や Python のフックで書いた効果を AI は数えないので、その分を手で補う。
+- 足す先:
+  - 昇進: `CvUnitAI::AI_promotionValue`（乱数 0〜14 を足す前。ふつうの昇進は 10〜50 ほど）
+  - 施設: `CvCityAI::AI_bestPlotBuild`（指導者の `ImprovementWeightModifiers` を掛ける前。オートの労働者にも効く。0 の施設でも正なら作る）
+    - 育つ施設（小屋→町）では、`ImprovementWeightModifiers` と同じく**最後の段階**（町）の値だけを使う。最初の段階の値を使うと、育った後に価値が消えて、AI が別の施設に作り直すため
+  - プロジェクト: `CvCityAI::AI_projectValue`
+  - 宗教: `CvPlayerAI::AI_religionValue`（国教を選ぶとき）
+  - 企業: `CvPlayerAI::AI_corporationValue`（重役を広める先と、都市の企業の比較。資源の値を 3 倍した後に足す）
+- 説明文には出さない。
+- 条件付きで足す `Actions` の `iAIValue` もある（`docs/tags/actions.md`）。
+- Python はどれも `getAIWeight()`。
+- キャッシュの形式: `CvPromotionInfo` `uiFlag=36`、`CvImprovementInfo` `uiFlag=14`（宗教・企業・プロジェクトはキャッシュに書かないクラス）

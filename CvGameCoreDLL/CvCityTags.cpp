@@ -848,6 +848,85 @@ int CvCity::getCityEffectCommerceModifier(CommerceTypes eIndex, TraitTypes eTrai
 	return GET_PLAYER(getOwnerINLINE()).sumCityEffectValues(this, &CityEffect::getCommerceModifier, eIndex, eTrait);
 }
 
+// SpecialistGreatPeoplePoints of the traits of the owner (added by Trait Workshop): iChange specialists (settled great people too)
+// joined or left the city. The points are stored with those of BtS, so everything about the great people counts them
+void CvCity::processTraitGreatPeoplePoints(SpecialistTypes eSpecialist, int iChange)
+{
+	const std::vector<TraitTypes>& aeTraits = GET_PLAYER(getOwnerINLINE()).getHeldTraits();
+	int iI, iJ;
+
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
+	{
+		const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+		for (iJ = 0; iJ < kTrait.getNumSpecialistGreatPeoplePoints(); iJ++)
+		{
+			if (kTrait.getSpecialistGreatPeoplePoint(iJ).iSpecialist == eSpecialist)
+			{
+				changeTraitGreatPeoplePoints(kTrait.getSpecialistGreatPeoplePoint(iJ), iChange);
+			}
+		}
+	}
+}
+
+// The points of iChange specialists for one item, as processSpecialist does for the points of the specialist itself
+void CvCity::changeTraitGreatPeoplePoints(const SpecialistGreatPeoplePoint& kPoint, int iChange)
+{
+	UnitTypes eGreatPeopleUnit = (UnitTypes)GET_PLAYER(getOwnerINLINE()).getCivilizationUnit(kPoint.iUnitClass);
+
+	if (iChange != 0 && eGreatPeopleUnit != NO_UNIT)
+	{
+		changeGreatPeopleUnitRate(eGreatPeopleUnit, kPoint.iPoints * iChange);
+		changeBaseGreatPeopleRate(kPoint.iPoints * iChange);
+	}
+}
+
+// The plots of the city with the improvement, or with one that replaces it (ReplacedImprovement) (added by Trait Workshop)
+int CvCity::countImprovementPlots(ImprovementTypes eImprovement) const
+{
+	CvPlot* pLoopPlot;
+	int iCount = 0;
+	int iI;
+
+	for (iI = 0; iI < getNumCityPlots(); iI++)
+	{
+		pLoopPlot = getCityIndexPlot(iI);
+		if (pLoopPlot != NULL && pLoopPlot->getWorkingCity() == this && pLoopPlot->isImprovementOrReplacing(eImprovement))
+		{
+			iCount++;
+		}
+	}
+
+	return iCount;
+}
+
+// ImprovementSpecialistThresholds of the traits of the owner (added by Trait Workshop): a free specialist for every so many plots of
+// the city with the improvement, worked or not. Every item of every trait counts by itself. A part of totalFreeSpecialists
+int CvCity::getTraitImprovementSpecialists() const
+{
+	const std::vector<TraitTypes>& aeTraits = GET_PLAYER(getOwnerINLINE()).getHeldTraits();
+	int iCount = 0;
+	int iThreshold;
+	int iI, iJ;
+
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
+	{
+		const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+		if (kTrait.isAnyImprovementSpecialistThreshold())
+		{
+			for (iJ = 0; iJ < GC.getNumImprovementInfos(); iJ++)
+			{
+				iThreshold = kTrait.getImprovementSpecialistThreshold(iJ);
+				if (iThreshold > 0)
+				{
+					iCount += countImprovementPlots((ImprovementTypes)iJ) / iThreshold;
+				}
+			}
+		}
+	}
+
+	return iCount;
+}
+
 // GreatPeopleClassRateModifiers of the traits of the owner (added by Trait Workshop): the points of a great person unit with the %
 // of its unit class. They are added to the progress of the unit (the chance of that great person) and to the total rate
 int CvCity::getGreatPeopleUnitRateWithTraits(UnitTypes eIndex) const

@@ -137,6 +137,7 @@ public:
 	void callTraitPythonHook(TraitTypes eTrait, TraitPythonHookTypes eHook, const CvTraitHookArgs& kArgs);	// one trait, its Actions first; used by doTraitPythonHook
 	long evalHookPython(ActionOwnerTypes eOwner, int iInfo, const char* szTag, const char* szExpression, const CvTraitHookArgs& kArgs, bool bCondition);	// the expression of a hook (PyOnCityFounded) or of an Action (OnCityFounded)
 	CvActionRecordList& getActionRecords();		// the counts of the Actions of the traits
+	const CvActionRecordList& getActionRecords() const;
 	bool isConditionalFreeTraitActive(const ConditionalFreeTrait& kCondition) const;
 	void updateConditionalTraits(bool bNotify = false);								// Exposed to Python
 	int getNumUnitsKilled() const;								// Exposed to Python: iMinUnitsKilled of ConditionalFreeTraits
@@ -505,6 +506,8 @@ public:
 	int getGoldenAgeMovesChange(DomainTypes eDomain) const;				// Exposed to Python: iGoldenAgeLandMovesChange / iGoldenAgeSeaMovesChange of the traits
 	bool isInlandCanals() const;										// Exposed to Python: bInlandCanals of the traits
 	int getGoldInterest() const;									// Exposed to Python: gold of this turn from the traits
+	int getDebtLimit() const;	// Exposed to Python: how far the treasury can go below 0 (iDebtTurns of the traits, added by Trait Workshop)
+	int getMinGold(bool bPlanned) const;	// added by Trait Workshop: the lowest treasury at the end of a turn, 0 in BtS
 	int getPeaceAngerPercentAnger() const;						// Exposed to Python: anger from PeaceAnger/iPerTurn of the traits
 	void doPeaceAnger();										// added by Trait Workshop
 	int sumTraitValues(int (CvTraitInfo::*pGetter)() const) const;								// added by Trait Workshop
@@ -540,6 +543,7 @@ public:
 	void doBarbarianTechShare();				// Barbarian/bShareMilitaryTech of the traits (added by Trait Workshop)
 	void updateBarbarianBonuses();				// Barbarian/bUseBonuses of the traits (added by Trait Workshop)
 	int getBarbarianBonus(BonusTypes eBonus) const;	// added by Trait Workshop: counted by updateBarbarianBonuses
+	int getNonMilitaryProductionModifier() const;	// Exposed to Python: iNonMilitaryProductionModifier of the traits (added by Trait Workshop)
 	int getUnitUpkeepModifier() const;			// iUnitUpkeepModifier of the traits (added by Trait Workshop)
 	int getUnitSupplyModifier() const;			// iUnitSupplyModifier of the traits (added by Trait Workshop)
 	void gainBasicTraitsOf(PlayerTypes eFrom, bool bAll, const char* szMessageKey);	// bGainTraitOnCapitalCapture / bGainTraitsOnElimination / GainTraitsOnFriendly (added by Trait Workshop)
@@ -547,6 +551,8 @@ public:
 	int getTraitStateReligionHealth() const;			// Exposed to Python
 	int getGreatPeopleClassRateModifier(UnitClassTypes eUnitClass) const;	// Exposed to Python
 	bool isAnyGreatPeopleClassRateModifier() const;
+	bool isAnyImprovementSpecialistThreshold() const;	// added by Trait Workshop: ImprovementSpecialistThresholds of the traits
+	int getSpecialistGreatPeoplePoints(SpecialistTypes eSpecialist) const;	// added by Trait Workshop: SpecialistGreatPeoplePoints of the traits
 	int getEnemyMoveCostInBorders() const;			// Exposed to Python
 	bool isCityConqueredBy(PlayerTypes ePlayer) const;	// Exposed to Python
 	void setCityConqueredBy(PlayerTypes ePlayer, bool bNewValue);
@@ -555,7 +561,8 @@ public:
 	int getKnownTechCostLimit() const;				// Exposed to Python
 	int getKnownTechCostUnknownModifier() const;	// Exposed to Python (added by Trait Workshop)
 	int getIgnoreTechPrereqEras() const;			// Exposed to Python (added by Trait Workshop)
-	bool canIgnoreTechPrereqs(TechTypes eTech) const;	// Exposed to Python (added by Trait Workshop)
+	bool canIgnoreTechPrereqs(TechTypes eTech, bool bTrade = false) const;	// Exposed to Python (added by Trait Workshop)
+	int getRivalTechCostModifier(TechTypes eTech) const;	// added by Trait Workshop: RivalTechCosts of the traits
 	bool isTechPrereqsKnown(TechTypes eTech, bool bTrade) const;	// Exposed to Python (added by Trait Workshop)
 	bool isConquestHeal() const;					// Exposed to Python
 	bool isStackCityDefense() const;				// Exposed to Python
@@ -759,6 +766,13 @@ public:
 	bool isEspionageMissionAllowed(EspionageMissionTypes eMission) const;	// Exposed to Python
 	SpecialistTypes getSpyGreatPersonTarget(const CvCity* pCity, int iExtraData) const;
 	UnitTypes getGreatPersonUnit(SpecialistTypes eSpecialist) const;	// Exposed to Python
+	// SmuggleBonuses of the espionage missions (added by Trait Workshop; CvSmuggling.cpp)
+	bool hasSmuggleMission() const;
+	BonusTypes getSmuggleBonus(EspionageMissionTypes eMission, PlayerTypes eTargetPlayer, const CvPlot* pPlot) const;
+	bool doSmuggleMission(EspionageMissionTypes eMission, PlayerTypes eTargetPlayer, const CvPlot* pPlot, CvWString& szTargetMessage);
+	bool hasOwnBonus(BonusTypes eBonus) const;
+	int getSmuggledBonus(BonusTypes eBonus) const;	// Exposed to Python
+	void changeSmuggledBonus(BonusTypes eBonus, int iChange);
 
 	DllExport void doAdvancedStartAction(AdvancedStartActionTypes eAction, int iX, int iY, int iData, bool bAdd);
 	DllExport int getAdvancedStartUnitCost(UnitTypes eUnit, bool bAdd, CvPlot* pPlot = NULL) const;																													// Exposed to Python 
@@ -1628,6 +1642,7 @@ protected:
 	bool m_bExtendedGame;
 	bool m_bFoundedFirstCity;
 	bool m_bStackPromotionsDeferred;	// StackPromotions are not updated while a group moves (not saved, added by Trait Workshop)
+	bool m_bDebt;	// the treasury went below 0 by iDebtTurns of the traits and is not paid back yet (added by Trait Workshop)
 	bool m_bFoundingVassalDone;	// FoundingVassal of the traits was tried (added by Trait Workshop)
 	bool m_bFoundingVassal;		// this player joined the team of another one by FoundingVassal (added by Trait Workshop)
 	HandicapTypes m_eAIHandicap;	// the difficulty of the AI modifiers, NO_HANDICAP = the difficulty of the game (added by Trait Workshop)
@@ -1688,6 +1703,7 @@ protected:
 	int* m_paiBonusExport;
 	int* m_paiBonusImport;
 	int* m_paiBarbarianBonus;	// the resources of the barbarian cities (Barbarian/bUseBonuses; added by Trait Workshop)
+	int* m_paiSmuggledBonus;	// the resources brought home by the missions with SmuggleBonuses (added by Trait Workshop)
 	int* m_paiImprovementCount;
 	int* m_paiFreeTraitCount;				// traits given during the game (added by Trait Workshop)
 	// getHeldTraits (added by Trait Workshop, not saved): the list, and what it was made from. Made again when the traits given
@@ -1818,6 +1834,7 @@ protected:
 	void processTrait(TraitTypes eTrait, int iChange);
 	void processTraitBuildingEffects(const CvTraitInfo& kTrait, int iChange);	// added by Trait Workshop: BuildingEffects of the traits (what the buildings do to all the cities)
 	void processTraitCivicRules(const CvTraitInfo& kTrait, int iChange);	// added by Trait Workshop: CivicRules of the traits (what the civics do to the player)
+	void processTraitGreatPeoplePoints(const CvTraitInfo& kTrait, int iChange);	// added by Trait Workshop: SpecialistGreatPeoplePoints of the traits
 	void processTraitTeamEffects(const CvTraitInfo& kTrait, int iChange);	// added by Trait Workshop: the effects of a trait on the team (TerrainTrades, Abilities)
 	void moveTraitTeamEffects(int iChange);	// added by Trait Workshop: all of them for the traits of the player, for CvPlayer::setTeam
 	void processTraitAbilities(const CvTraitInfo& kTrait, int iChange);	// added by Trait Workshop: Abilities of the traits (what the techs do to the team)

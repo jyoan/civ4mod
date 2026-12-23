@@ -3857,6 +3857,13 @@ void CvUnitAI::AI_spyMove()
 {
 	CvTeamAI& kTeam = GET_TEAM(getTeam());
 	int iEspionageChance = 0;
+
+	// SmuggleBonuses of the espionage missions (added by Trait Workshop; CvSmuggling.cpp)
+	if (AI_smuggleSpy(10))
+	{
+		return;
+	}
+
 	if (plot()->isOwned() && (plot()->getTeam() != getTeam()))
 	{
 		switch (kTeam.AI_getAttitude(plot()->getTeam()))
@@ -6669,6 +6676,9 @@ int CvUnitAI::AI_promotionValue(PromotionTypes ePromotion)
 			iValue += (iTemp / 8);
 		}
 	}
+
+	iValue += GC.getPromotionInfo(ePromotion).getAIWeight();	// iAIWeight (added by Trait Workshop)
+	iValue += GC.getPromotionInfo(ePromotion).getEvents().getActions().AI_getValue(GET_PLAYER(getOwnerINLINE()), ePromotion, NULL, this);	// iAIValue of the Actions (added by Trait Workshop)
 
 	if (iValue > 0)
 	{

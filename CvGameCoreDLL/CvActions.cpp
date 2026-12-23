@@ -492,6 +492,7 @@ struct CvAction
 	ActionOwnerTypes eOwner;			// the kind of the info it belongs to
 	const ActionEventInfo* pEvent;		// NULL when the Action cannot run (a mistake in the XML)
 	bool bHidden;			// no line in the help
+	int iAIValue;			// for AI_getValue()
 
 	// If
 	ActionTypeList aLists[NUM_ACTION_LISTS];
@@ -531,7 +532,7 @@ struct CvAction
 	CvString szPythonText;	// a text key for the help
 	CvString szMessage;		// a text key, empty for the standard message, NONE for no message
 
-	CvAction() : eOwner(ACTION_OWNER_TRAIT), pEvent(NULL), bHidden(false), iChance(0), iEveryTurns(0), iEveryTimes(0), iMaxTimes(0), bOncePerTurn(false), eTarget(ACTION_TARGET_EVENT), iSpeedScale(-1)
+	CvAction() : eOwner(ACTION_OWNER_TRAIT), pEvent(NULL), bHidden(false), iAIValue(0), iChance(0), iEveryTurns(0), iEveryTimes(0), iMaxTimes(0), bOncePerTurn(false), eTarget(ACTION_TARGET_EVENT), iSpeedScale(-1)
 	{
 		int iI;
 
@@ -918,6 +919,7 @@ void CvActionList::read(CvXMLLoadUtility* pXML)
 
 				pXML->GetChildXmlValByName(pAction->szWhen, "When");
 				pXML->GetChildXmlValByName(&pAction->bHidden, "bHidden");
+				pXML->GetChildXmlValByName(&pAction->iAIValue, "iAIValue");
 				readActionIf(pXML, *pAction);
 				readActionDo(pXML, *pAction);
 				m_apActions.push_back(pAction);
@@ -936,6 +938,7 @@ struct ActionStream
 {
 	FDataStreamBase* pStream;
 	bool bWrite;
+	bool bAIValues;		// the stream has iAIValue
 
 	void value(int& iValue)
 	{
@@ -1103,10 +1106,15 @@ struct ActionStream
 		value(kAction.szPython);
 		value(kAction.szPythonText);
 		value(kAction.szMessage);
+
+		if (bAIValues)
+		{
+			value(kAction.iAIValue);
+		}
 	}
 };
 
-void CvActionList::read(FDataStreamBase* pStream)
+void CvActionList::read(FDataStreamBase* pStream, bool bAIValues)
 {
 	ActionStream kStream;
 	int iNum = 0;
@@ -1115,6 +1123,7 @@ void CvActionList::read(FDataStreamBase* pStream)
 	clear();
 	kStream.pStream = pStream;
 	kStream.bWrite = false;
+	kStream.bAIValues = bAIValues;
 	kStream.value(iNum);
 	for (iI = 0; iI < iNum; iI++)
 	{
@@ -1131,6 +1140,7 @@ void CvActionList::write(FDataStreamBase* pStream) const
 
 	kStream.pStream = pStream;
 	kStream.bWrite = true;
+	kStream.bAIValues = true;
 	kStream.value(iNum);
 	for (iI = 0; iI < iNum; iI++)
 	{
@@ -2087,6 +2097,21 @@ CvActionRecord& CvActionRecordList::get(int iOwner, int iInfo, int iAction)
 	return m_aRecords.back();
 }
 
+const CvActionRecord* CvActionRecordList::find(int iOwner, int iInfo, int iAction) const
+{
+	int iI;
+
+	for (iI = 0; iI < (int)m_aRecords.size(); iI++)
+	{
+		if (m_aRecords[iI].iOwner == iOwner && m_aRecords[iI].iInfo == iInfo && m_aRecords[iI].iAction == iAction)
+		{
+			return &(m_aRecords[iI]);
+		}
+	}
+
+	return NULL;
+}
+
 void CvActionRecordList::read(FDataStreamBase* pStream)
 {
 	int iNum = 0;
@@ -2775,6 +2800,111 @@ void CvActionList::doActions(CvPlayer& kPlayer, ActionOwnerTypes eOwner, int iIn
 
 		g_iNumRunningActions--;
 	}
+}
+
+// --- The value for the AI
+
+// The Action can still happen to kPlayer, by what is known before the event: the conditions about the player, the city, the kind of
+// the unit and the tile of the improvement as they are now, and iMaxTimes. The types and the flags of the event, the opponent, the
+// chance and Python count as met: iAIValue is smaller then. An unknown city, unit or tile (NULL) counts as met too
+static bool isActionPossible(const CvAction& kAction, int iInfo, int iAction, const CvPlayer& kPlayer, const CvCity* pCity, const CvUnit* pUnit, const CvPlot* pPlot)
+{
+	const ActionEventInfo& kEvent = kAction.getEvent();
+	bool bCityEvent = (isActionEventArg(kEvent, ACTION_ARG_CITY) || isActionEventArg(kEvent, ACTION_ARG_FOREIGN_CITY));
+
+	if (!kPlayer.isConditionalFreeTraitActive(kAction.kPlayerCondition))
+	{
+		return false;
+	}
+
+	// The city of the event, else the capital, as in isActionConditionMet
+	if (!kAction.kCityCondition.isEmpty())
+	{
+		const CvCity* pConditionCity = (bCityEvent ? pCity : kPlayer.getCapitalCity());
+
+		if (pConditionCity == NULL)
+		{
+			if (!bCityEvent)
+			{
+				return false;
+			}
+		}
+		else if (!pConditionCity->isCityConditionMet(kAction.kCityCondition))
+		{
+			return false;
+		}
+	}
+
+	// The level and the wounds of the unit will be others at the event
+	if (pUnit != NULL && !kAction.kUnitCondition.isEmpty())
+	{
+		ActionUnitCondition kCondition = kAction.kUnitCondition;
+
+		kCondition.iMinLevel = 0;
+		kCondition.iWounded = -1;
+		if (!isActionUnitConditionMet(pUnit, kCondition))
+		{
+			return false;
+		}
+	}
+
+	// The tile of an event of a city is that of the city. The improvement there now would be replaced
+	if (pPlot == NULL && pCity != NULL && bCityEvent)
+	{
+		pPlot = pCity->plot();
+	}
+	if (pPlot != NULL && !kAction.kPlotCondition.isEmpty())
+	{
+		ActionPlotCondition kCondition = kAction.kPlotCondition;
+
+		kCondition.kImprovements = ActionTypeList();
+		if (!isActionPlotConditionMet(pPlot, kPlayer.getTeam(), kCondition))
+		{
+			return false;
+		}
+	}
+
+	if (kAction.iMaxTimes > 0)
+	{
+		const CvActionRecord* pRecord = NULL;
+
+		if (kAction.eOwner == ACTION_OWNER_UNIT || kAction.eOwner == ACTION_OWNER_PROMOTION)
+		{
+			pRecord = ((pUnit != NULL) ? pUnit->getActionRecords().find(kAction.eOwner, iInfo, iAction) : NULL);
+		}
+		else if (isActionCountedPerCity(kAction))
+		{
+			pRecord = ((pCity != NULL) ? pCity->getActionRecords().find(kAction.eOwner, iInfo, iAction) : NULL);
+		}
+		else
+		{
+			pRecord = kPlayer.getActionRecords().find(kAction.eOwner, iInfo, iAction);
+		}
+		if (pRecord != NULL && pRecord->iDone >= kAction.iMaxTimes)
+		{
+			return false;
+		}
+	}
+
+	return true;
+}
+
+int CvActionList::AI_getValue(const CvPlayer& kPlayer, int iInfo, const CvCity* pCity, const CvUnit* pUnit, const CvPlot* pPlot) const
+{
+	int iValue = 0;
+	int iI;
+
+	for (iI = 0; iI < (int)m_apActions.size(); iI++)
+	{
+		const CvAction& kAction = *m_apActions[iI];
+
+		if (kAction.iAIValue != 0 && kAction.pEvent != NULL && isActionPossible(kAction, iInfo, iI, kPlayer, pCity, pUnit, pPlot))
+		{
+			iValue += kAction.iAIValue;
+		}
+	}
+
+	return iValue;
 }
 
 // --- Where a move ends

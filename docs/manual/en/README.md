@@ -21,7 +21,7 @@ A trait (`TraitInfo` in `CIV4TraitInfos.xml`) is the main place for new effects.
 
 | Chapter | Contents |
 |---|---|
-| [trait-economy.md](trait-economy.md) | Yields, commerce, happiness, health, specialists, great people, golden ages, trade routes. Start here: it also has the common rules of the trait chapters. |
+| [trait-economy.md](trait-economy.md) | Yields, commerce, happiness, health, specialists, great people, golden ages, trade routes, the treasury (interest and debt). Start here: it also has the common rules of the trait chapters. |
 | [trait-military.md](trait-military.md) | Units, combat, conquest, promotions, experience, upkeep, and gaining the basic traits of others (`TraitGain`). |
 | [trait-cities.md](trait-cities.md) | Founding cities (including One City Challenge), the area of a city, borders and culture, conquered cities, buildings in cities. |
 | [trait-territory.md](trait-territory.md) | Regions (New World, overseas, distant), terrain and features, movement, barbarians, discovering resources, starting positions. |
@@ -38,7 +38,7 @@ A trait (`TraitInfo` in `CIV4TraitInfos.xml`) is the main place for new effects.
 | [promotion.md](promotion.md) | Promotion tags: experience and expiry, results of a combat, movement, pillage, other abilities, and Python hooks. |
 | [promotion-combat.md](promotion-combat.md) | Promotion tags that change the combat strength by percent (`ConditionalCombat`). |
 | [unit.md](unit.md) | Unit tags: traits that allow a unit, upgrade discounts, cost growth, what a city needs to build a unit (`CityPrereqs`), and more. |
-| [building-civ.md](building-civ.md) | Building and civilization tags: the city radius, wonders, conditions to build, unique builds, the start bias. |
+| [building-civ.md](building-civ.md) | Building, civilization and leader tags: the city radius, wonders, conditions to build, unique builds, the start bias, the likes and dislikes of the AI leaders. |
 | [improvement-civic.md](improvement-civic.md) | Improvements (including tunnels and transforming improvements), worker jobs, specialists, civics, resources, technologies, event triggers, processes, projects (including moving cities), `FreeTraits`, and hooks of technologies, civics and units. |
 | [corporation.md](corporation.md) | Corporation tags. |
 | [espionage.md](espionage.md) | Espionage mission tags. |
@@ -54,7 +54,7 @@ A trait (`TraitInfo` in `CIV4TraitInfos.xml`) is the main place for new effects.
 
 | Chapter | Contents |
 |---|---|
-| [misc.md](misc.md) | Game options, the AI observe mode, giving and taking traits during the game, the values of `GlobalDefinesAlt.xml`, fixes to the base game (including the Unofficial Patch), and additions to the screens. |
+| [misc.md](misc.md) | Game options, the AI observe mode, giving and taking traits during the game, the values of `GlobalDefinesAlt.xml`, the weights for the AI (`iAIWeight`), fixes to the base game (including the Unofficial Patch), and additions to the screens. |
 | [labyrinth-walls.md](labyrinth-walls.md) | Drawing the walls of the labyrinth as the Great Wall (the module `EdgeWalls`). |
 | [python-api.md](python-api.md) | Python functions that set the mechanisms of the mod going from a hook: traits, the walls of the labyrinth, excommunication and crusades, lending units, attitude, units that change sides, transforming improvements. Where they may be called in multiplayer. |
 | [porting.md](porting.md) | Taking the C++ of the mod into another DLL mod: the files of the mod, the changes to the files of BtS, the city radius and the enums, the saves, the XML, the Python and the build. |
@@ -67,6 +67,7 @@ A trait (`TraitInfo` in `CIV4TraitInfos.xml`) is the main place for new effects.
 | Give a civilization a new bonus or a new rule | The trait chapters. Look for the field in the table above. |
 | Do something once when an event happens (a city is founded, a technology is learned, war is declared) | `actions.md` (for traits, units, promotions, buildings and more, without Python), `trait-hooks.md` (for traits, with Python), and the hooks at the end of `improvement-civic.md` (technologies, civics). |
 | Make a unique building, unit, improvement, civic or resource | `building-civ.md`, `unit.md`, `improvement-civic.md` (the unique version of each is a `PrereqOrTraits` or a replacement tag). |
+| Make the AI choose (or avoid) your Info | `misc.md` (`iAIWeight`), `actions.md` (`iAIValue`), `building-civ.md` (the likes and dislikes of a leader). |
 | Make a promotion that changes combat | `promotion-combat.md` and `promotion.md`. |
 | Add a spell or a unit action | `spell.md`. |
 | Make an effect depend on the map (New World, overseas, distant) | `trait-territory.md`. |

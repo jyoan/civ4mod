@@ -46,7 +46,7 @@ void CvUnitEvents::read(CvXMLLoadUtility* pXML)
 	updateEvents();
 }
 
-void CvUnitEvents::read(FDataStreamBase* pStream)
+void CvUnitEvents::read(FDataStreamBase* pStream, bool bAIValues)
 {
 	int iNum = 0;
 	int iI;
@@ -62,7 +62,7 @@ void CvUnitEvents::read(FDataStreamBase* pStream)
 			m_aszPython[iI] = szExpression;
 		}
 	}
-	m_kActions.read(pStream);
+	m_kActions.read(pStream, bAIValues);
 	updateEvents();
 }
 
@@ -162,6 +162,11 @@ void CvUnitEvents::doEvent(CvUnit* pUnit, ActionOwnerTypes eOwner, int iInfo, Un
 // --- CvUnit
 
 CvActionRecordList& CvUnit::getActionRecords()
+{
+	return m_kActionRecords;
+}
+
+const CvActionRecordList& CvUnit::getActionRecords() const
 {
 	return m_kActionRecords;
 }

@@ -7,6 +7,7 @@
 //     <When>OnCityFounded</When>          the event: the tag of the Python hook without "Py"
 //     <If> ... </If>                      the conditions, all of them (none: always)
 //     <Do> ... </Do>                      the effects, all of them
+//     <iAIValue>100</iAIValue>            how much the AI wants the info for this Action (added to the iAIWeight of the info)
 //   </Action>
 // CvActions.cpp has everything: the tables of the events, the conditions and the effects, the reading, the checks, the effects and
 // the help text. An info needs a CvActionList, a call of read() and resolveTypes(), and doActions() where the event happens.
@@ -16,6 +17,7 @@
 
 class CvXMLLoadUtility;
 class CvPlayer;
+class CvCity;
 class CvUnit;
 class CvPlot;
 class CvTraitHookArgs;
@@ -57,6 +59,7 @@ class CvActionRecordList
 public:
 	void clear();
 	CvActionRecord& get(int iOwner, int iInfo, int iAction);	// made when there is none. Valid until the next call
+	const CvActionRecord* find(int iOwner, int iInfo, int iAction) const;	// NULL when there is none
 	void read(FDataStreamBase* pStream);
 	void write(FDataStreamBase* pStream) const;
 
@@ -75,7 +78,7 @@ public:
 	// Reads the node Actions under the current node, if it is there. The names of the types stay strings
 	void read(CvXMLLoadUtility* pXML);
 	// The caches of the infos, before resolveTypes()
-	void read(FDataStreamBase* pStream);
+	void read(FDataStreamBase* pStream, bool bAIValues);	// bAIValues: the cache has iAIValue (the uiFlag of the info knows)
 	void write(FDataStreamBase* pStream) const;
 	// After all the infos are loaded: finds the types and shows the mistakes of the XML (a message box). szOwner: the type of the info
 	void resolveTypes(ActionOwnerTypes eOwner, int iInfo, const char* szOwner);
@@ -92,6 +95,11 @@ public:
 	// Only an Action that depends on no chance, count, turn or Python is known beforehand. The path of the unit uses it
 	bool hasMoveStop() const;
 	bool isMoveStop(CvUnit* pUnit, CvPlot* pPlot) const;
+
+	// For the evaluations of the AI of kPlayer, added where they add the iAIWeight of the info iInfo: the sum of iAIValue of the Actions
+	// that can still happen, by what is known before the event (isActionPossible). pCity: the city that would build it, pUnit: the unit
+	// that would get the promotion, pPlot: the tile of the improvement; NULL when the AI does not think of one
+	int AI_getValue(const CvPlayer& kPlayer, int iInfo, const CvCity* pCity = NULL, const CvUnit* pUnit = NULL, const CvPlot* pPlot = NULL) const;
 
 	// The event szWhen of kPlayer: each Action of the list for it whose conditions hold. kArgs: the arguments of the Python hook of
 	// the event. Called on every computer of a multiplayer game

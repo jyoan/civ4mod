@@ -24,8 +24,8 @@ Mod のコードの大部分は、Mod 自身のファイルにあります。自
 | `CvInfoEvents.h`、`CvInfoEvents.cpp` | 建造物・技術・社会制度・宗教・企業・プロジェクト・施設の出来事（建物が完成した、都市を手に入れた、技術を得た、社会制度を採用した、宗教が広まった、施設を作った・略奪したなど）: `Actions` と Python のフック。BtS の関数からは `CvCity::doBuildingEvent`・`CvPlayer::doTechEvent` などを 1 行で呼びます。 |
 | `CvUnitEvents.h`、`CvUnitEvents.cpp` | ユニットの出来事（生まれた、動いた、戦闘に勝ったなど）: ユニットの種類と昇進の `Actions` と Python のフック。BtS の関数からは `CvUnit::doUnitEvent` などを 1 行で呼びます。 |
 | `CvSpellInfo.cpp`、`CvSpells.cpp` | 呪文（FFH2 の仕組み）: Info クラスと呪文の働き。`spell.md` を参照。 |
-| `CvAqueduct.cpp`、`CvBarbarianAllies.cpp`、`CvCityRelocate.cpp`、`CvCivicSlots.cpp`、`CvExcommunication.cpp`、`CvFoundingVassal.cpp`、`CvGreatPeople.cpp`、`CvLabyrinth.cpp`、`CvLendLease.cpp`、`CvMapWrap.cpp`、`CvRegions.cpp`、`CvRevealedPlans.cpp`、`CvRivers.cpp`、`CvSeaStart.cpp`、`CvTraitBonuses.cpp`、`CvTunnels.cpp` | 仕組みごとに 1 ファイル（長い水道橋、蛮族との同盟、移動する都市、1 つの制度分野に複数の社会制度、破門と十字軍、最初の都市で生まれる属国と宗主国、偉人、迷宮、ユニットの貸与、つながる地図の端、地域、相手の計画の公開、川を掘る、海からの開始、志向の資源、トンネル）。各ファイルの先頭のコメントに、中身と、それを動かす関数が書いてあります。 |
-| `CvCityTags.cpp`、`CvGameTags.cpp`、`CvGameTextMgrTags.cpp`、`CvInfoTags.cpp`、`CvPlayerTags.cpp`、`CvPlayerAITags.cpp`、`CvPlotTags.cpp`、`CvTeamTags.cpp`、`CvUnitTags.cpp`、`CvUnitAITags.cpp` | Mod が BtS のクラスに足したそのほかの関数。クラスごとに 1 ファイル（タグの getter、効果、説明文、AI の評価値）。 |
+| `CvAqueduct.cpp`、`CvBarbarianAllies.cpp`、`CvCityRelocate.cpp`、`CvCivicSlots.cpp`、`CvExcommunication.cpp`、`CvFoundingVassal.cpp`、`CvGreatPeople.cpp`、`CvLabyrinth.cpp`、`CvLendLease.cpp`、`CvMapWrap.cpp`、`CvRegions.cpp`、`CvRevealedPlans.cpp`、`CvRivers.cpp`、`CvSeaStart.cpp`、`CvSmuggling.cpp`、`CvTraitBonuses.cpp`、`CvTunnels.cpp` | 仕組みごとに 1 ファイル（長い水道橋、蛮族との同盟、移動する都市、1 つの制度分野に複数の社会制度、破門と十字軍、最初の都市で生まれる属国と宗主国、偉人、迷宮、ユニットの貸与、つながる地図の端、地域、相手の計画の公開、川を掘る、海からの開始、資源を密輸する諜報任務、志向の資源、トンネル）。各ファイルの先頭のコメントに、中身と、それを動かす関数が書いてあります。 |
+| `CvCityTags.cpp`、`CvCityAITags.cpp`、`CvGameTags.cpp`、`CvGameTextMgrTags.cpp`、`CvInfoTags.cpp`、`CvPlayerTags.cpp`、`CvPlayerAITags.cpp`、`CvPlotTags.cpp`、`CvTeamTags.cpp`、`CvUnitTags.cpp`、`CvUnitAITags.cpp` | Mod が BtS のクラスに足したそのほかの関数。クラスごとに 1 ファイル（タグの getter、効果、説明文、AI の評価値）。 |
 | `CvInfosReadUtils.h`、`CvGameTextMgrUtils.h` | 複数のファイルで共有する補助関数: XML とキャッシュからタグの一覧を読む関数、説明文の部品。 |
 | `CvInfoBlocks.cpp` | Info のクラスの Mod のタグ: 初期値、デストラクタで解放する配列、XML とキャッシュからの読み込み（下の「Info」を参照）。 |
 | `CvSaveBlocks.cpp` | ゲームのクラスにある Mod のデータ: その初期化と、セーブの中のブロック（下の「ゲームのクラスのメンバー」と「セーブ」を参照）。 |
@@ -108,7 +108,7 @@ BtS の関数に残っている行もいくつかあります。`CvTeam`（`m_ab
 
 ## Info
 
-Mod のタグがある Info のクラス（`CvInfos.h` の 14 個: 技術、専門家、昇進、ユニット、社会制度、建物、文明、作業、施設、資源、投票、プロジェクト、イベントのトリガー、諜報任務）は、`CvInfos.cpp` では BtS の文のままです。それぞれの関数が `CvInfoBlocks.cpp` の関数を 1 つ呼びます。
+Mod のタグがある Info のクラス（`CvInfos.h` の 17 個: 技術、専門家、昇進、ユニット、社会制度、建物、文明、指導者、作業、施設、資源、宗教、企業、投票、プロジェクト、イベントのトリガー、諜報任務）は、`CvInfos.cpp` では BtS の文のままです。それぞれの関数が `CvInfoBlocks.cpp` の関数を 1 つ呼びます。
 
 | BtS の関数 | 呼び出し |
 |---|---|

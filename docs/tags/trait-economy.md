@@ -9,6 +9,19 @@
 - 文明全体に 1 回だけ適用。
 - `iFreeExperience` は社会制度と同じく**都市で生産したユニットだけ**に付く（ゲーム開始時に配られるユニットには付かない）
 
+## `TraitInfo/iNonMilitaryProductionModifier`
+
+- ファイル: `CIV4TraitInfos.xml`（`iMilitaryProductionModifier` の次）
+- 2026-12-23。軍事ユニットでないユニット（`UnitInfo/bMilitaryProduction` が 0）の生産に %。`iMilitaryProductionModifier` の反対側。
+- 対象（BtS のユニット）: 開拓者・労働者（固有の労働者も）・宣教師・企業の重役・スパイ。偉人と動物も 0 だが、生産しないので関係ない。
+- 対象外: 作業船・斥候・探検家（BtS では `bMilitaryProduction` が 1 なので、`iMilitaryProductionModifier` のほう）。
+- 開拓者・労働者の生産のうち、食料から回る分（`bFood`）には掛からない（BtS の生産の % と同じ）。
+- 志向の合計を、そのつど `CvPlayer::getProductionModifier(UnitTypes)` で足す。セーブデータは変わらず、既存のセーブでもすぐに効く。
+- AI には専用のコードはない（生産にかかるターン数の見積もりに入る）。
+- 説明文 `TXT_KEY_TRAIT_NON_MILITARY_PRODUCTION`。生産の内訳は `TXT_KEY_MISC_HELP_PROD_NON_MILITARY`（`CvGameTextMgr::setNonMilitaryProductionHelp`）。
+- Python: `CvTraitInfo.getNonMilitaryProductionModifier()`。`CyCity.getUnitProductionModifier(iUnit)` の値にも入る。
+- 検証: `TRAIT_TEST_CIVILIAN`
+
 ## `TraitInfo/YieldModifiers`、`SpecialistExtraCommerces`
 
 - ファイル: `CIV4TraitInfos.xml`
@@ -138,8 +151,27 @@
 - 複数の志向があれば志向ごとに計算して足す。
 - 国庫が 0 以下なら 0。
 - `CvPlayer::calculateGoldRate` に足す（`CvPlayer::getGoldInterest()`）ので、ターンの資金の処理（`doGold`）、画面上部の 1 ターンの資金、AI の資金の見積もりに含まれる。
-- 財務アドバイザー（`Screens\CvFinanceAdvisor.py`。Warlords(J) のコピー）の収入に「利子」の行（`TXT_KEY_FINANCIAL_ADVISOR_INTEREST`）を足した。
+- 財務担当相（`Screens\CvFinanceAdvisor.py`。Warlords(J) のコピー）の収入に「利子」の行（`TXT_KEY_FINANCIAL_ADVISOR_INTEREST`）を足した。
 - 説明文は `TXT_KEY_TRAIT_GOLD_INTEREST_MAX`（「毎ターン国庫の3%の[金]を得る（最大25）」）/ `TXT_KEY_TRAIT_GOLD_INTEREST`
+
+## `TraitInfo/iDebtTurns`
+
+- ファイル: `CIV4TraitInfos.xml`（`GoldInterest` の次）
+- 2026-12-23。借金。ターンの終わりの赤字で国庫がマイナスになっても、限度額まではストライキにならない。
+- 値は「支出の何ターン分か」。限度額 = 毎ターンの支出（`CvPlayer::calculateInflatedCosts`。都市・ユニット・社会制度の維持費とインフレ）× ターン数（`CvPlayer::getDebtLimit`）。税率では変わらず、国の大きさと時代で増える。
+- 複数の志向の値は足す。利子はない。社会制度のタグは作らない（社会制度の `FreeTraits` で志向を付ければ変えられる）。
+- 限度額を超えたら、国庫は −限度額で止まり、BtS と同じストライキになる（2 ターン目から解散。`CvPlayer::doGold`）。借金は消えない。
+- 支出が減って限度額が借金より小さくなったとき、無政府状態（支出 0）のときは、借金はそのまま残り、赤字のターンだけがストライキになる（`CvPlayer::getMinGold`）。
+- 志向を失っても、借金は残る。`CvPlayer::m_bDebt`（借金中か）をセーブするので、BtS のように 0 に戻らない。返し終わると BtS の規則に戻る。
+- 志向を一度も持たなければ BtS のまま（マイナスなら 0 に戻してストライキ）。
+- 借りた分では買い物できない。BtS の「資金が足りるか」の判定のまま。金のかからないもの（人口の緊急生産・無料のアップグレード・無料の企業の拡大）は、マイナスでもできるように判定を直した（`CvCity::canHurry`・`canHurryUnit`・`canHurryBuilding`、`CvUnit::canUpgrade`・`canSpreadCorporation`）。
+- 税率の自動調整（`CvPlayer::verifyGoldCommercePercent`）も、人間のプレイヤーでは −限度額までは働かない。
+- AI には特別なことはしない。わざと借金をせず（税率の自動調整は 0 のまま）、赤字の間ストライキにならないだけ。
+- 表示: 画面左上の金が赤で「-240/-300」（借金/限度額。`CvGameTextMgr::setGoldStr`。マイナスのときの BtS の書式は、最後の `SETCOLR` に渡す値がなく、後ろの文字の色がでたらめになるので、`ENDCOLR` に直した）、財務担当相の国庫の行に「（借金の限度額: 300）」（`CvFinanceAdvisor.py`、`TXT_KEY_FINANCIAL_ADVISOR_DEBT_LIMIT`）。
+- イベントの大恐慌（全員の国庫の 1/4）は、借金を減らさない（`CvRandomEventInterface.py`）。
+- 説明文: `TXT_KEY_TRAIT_DEBT`
+- Python: `CvTraitInfo.getDebtTurns()`、`CyPlayer.getDebtLimit()`
+- 検証: `TRAIT_TEST_DEBT`
 
 ## `TraitInfo/iStateReligionHappiness`、`iStateReligionHealth`
 
@@ -238,6 +270,44 @@
 - どちらもそのつど判定するのでセーブデータは変わらない。
 - 説明文 `TXT_KEY_TRAIT_WE_LOVE_THE_KING_ALWAYS` / `_CHANCE`、`TXT_KEY_TRAIT_SPECIALIST_SLOTS` / `_UNLIMITED`。
 - Python は `CyPlayer.getWeLoveTheKingChance()`・`getTraitSpecialistSlotChange(eSpecialist)`、`CvTraitInfo.getWeLoveTheKingChance()`・`getSpecialistSlotChange(i)`
+
+## `TraitInfo/SpecialistGreatPeoplePoints`
+
+- ファイル: `CIV4TraitInfos.xml`（`SpecialistSlotChanges` の次）
+- 2026-12-23。定住した偉人からも偉人ポイントを出すための志向のタグ。
+- `<SpecialistGreatPeoplePoint>`（`SpecialistType` + `UnitClassType` + `iGreatPeoplePoints`）を何個でも。
+- その専門家 1 人につき、都市に、その偉人のポイントを毎ターン足す。BtS の普通の専門家は 3。
+- 定住した偉人（`SPECIALIST_GREAT_SCIENTIST` など）は、BtS ではポイントも偉人の種類も持たないので、種類（`UnitClassType`）も書く。
+- 大軍事教官（`SPECIALIST_GREAT_GENERAL`、`UNITCLASS_GREAT_GENERAL`）と大スパイ（`SPECIALIST_GREAT_SPY`、`UNITCLASS_GREAT_SPY`）も同じ。大将軍も都市の偉人として生まれる。
+- 普通の専門家にも書ける（BtS のポイントに足される。種類が違えば、両方のポイントが入る）。
+- ユニットは、その文明のもの（`CvPlayer::getCivilizationUnit`）。
+- BtS のポイントと同じ所に足すので、偉人率の %（建物・社会制度・志向・黄金期）と `GreatPeopleClassRateModifiers` も掛かる。
+- 専門家が増減したとき（`CvCity::processSpecialist` から `processTraitGreatPeoplePoints`）と、志向を得た・失ったとき（`CvPlayer::processTrait` の最初の `processTraitGreatPeoplePoints`。全都市の専門家を数え直す）に足し引きする。
+- 値は BtS の `m_iBaseGreatPeopleRate`・`m_paiGreatPeopleUnitRate` に入るので、セーブの形式は変わらない。すでに持っている志向の XML を途中で変えると、進行中のセーブの値は合わなくなる。
+- AI: 専門家と、偉人を定住させる都市の価値に、1 ポイントにつき 4（偉人を重視する都市では 20）を足す（`CvCityAI::AI_traitGreatPeopleValue`）。
+- 説明文: 志向に `TXT_KEY_TRAIT_SETTLED_SPECIALIST_POINTS`（「定住した大科学者: 大科学者の偉人ポイント+3」。普通の専門家は `TXT_KEY_TRAIT_SPECIALIST_POINTS`）、専門家の説明に `TXT_KEY_SPECIALIST_TRAIT_BIRTH_RATE`（`CvGameTextMgr::parseSpecialistTraitPointsHelp`）。
+- 都市画面の偉人のバーの「基本」の値に入る（別の行は出ない）。
+- Python: `CvTraitInfo.getNumSpecialistGreatPeoplePoints()`・`getSpecialistGreatPeopleSpecialist(i)`・`getSpecialistGreatPeopleUnitClass(i)`・`getSpecialistGreatPeoplePoints(i)`
+- 検証: `TRAIT_TEST_CIVILIAN`
+
+## `TraitInfo/ImprovementSpecialistThresholds`
+
+- ファイル: `CIV4TraitInfos.xml`（`SpecialistSlotChanges` の次）
+- 2026-12-23。Chronicles of Mankind の `ImprovementInfo/iFreeSpecialistThreshold` の案を、志向のタグにしたもの。
+- `<ImprovementSpecialistThreshold>`（`ImprovementType` + `iThreshold`）を何個でも。
+- 都市圏のその施設 `iThreshold` か所ごとに、その都市に無償の専門家 +1（端数は切り捨て。農場 3 か所ごとなら、2 か所で 0、3 か所で 1、7 か所で 2）。
+- 数えるのは、その都市が使うタイル（`getWorkingCity`）の施設。市民が働いていなくても数える（BtS の `BuildingInfo/ImprovementFreeSpecialists` と同じ）。
+- `ReplacedImprovement` で置き換えた固有の施設も、元の施設として数える（`CvCity::countImprovementPlots`）。
+- 成長する施設（小屋→村落→村→町）は、段階ごとに別の施設。
+- 項目ごとに別々に数えて足す。複数の志向が同じ施設を書いていれば、それぞれ数える。
+- 1 つの志向に同じ施設を 2 回書かないこと（値が足される）。0 以下は効かない。
+- `CvCity::totalFreeSpecialists` でそのつど数える（`getTraitImprovementSpecialists`）。セーブデータは変わらず、既存のセーブでもすぐに効く。
+- 施設が変わると、その都市の市民の割り当てをやり直す（`CvPlot::setImprovementType`）。
+- AI の労働者は、その施設の価値に 2000 / `iThreshold` を足す（`CvCityAI::AI_improvementSpecialistValue`。BtS は建物の `ImprovementFreeSpecialists` の施設に 2000）。
+- 施設は志向のあとに読み込まれるので、`readPass3()` で番号に変える。
+- 説明文 `TXT_KEY_TRAIT_IMPROVEMENT_SPECIALISTS`。
+- Python: `CvTraitInfo.getImprovementSpecialistThreshold(iImprovement)`（なければ 0）
+- 検証: `TRAIT_TEST_CIVILIAN`
 
 ## `TraitInfo/ImprovedBonusYieldChanges`
 

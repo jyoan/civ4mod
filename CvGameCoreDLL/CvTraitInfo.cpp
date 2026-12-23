@@ -116,6 +116,7 @@ m_iIndependenceEliminateGoldenAgePercent(0),
 m_iTributeDemandTurns(0),
 m_iGoldInterestPercent(0),
 m_iGoldInterestMax(0),
+m_iDebtTurns(0),
 m_iPeaceAngerPerTurn(0),
 m_iPeaceAngerDecayPerTurn(0),
 m_iPeaceAngerMax(0),
@@ -243,6 +244,7 @@ m_iFreeUnitsPopulationPercent(0),
 m_iFreeMilitaryUnitsPopulationPercent(0),
 m_iGoldPerUnit(0),
 m_iGoldPerMilitaryUnit(0),
+m_iNonMilitaryProductionModifier(0),
 m_iUnitUpkeepModifier(0),
 m_iUnitSupplyModifier(0),
 m_iCorporationMaintenanceModifier(0),
@@ -1078,6 +1080,12 @@ int CvTraitInfo::getGoldInterestMax() const
 	return m_iGoldInterestMax;
 }
 
+// iDebtTurns (added by Trait Workshop): the treasury can go below 0, down to so many turns of the expenses (CvPlayer::getDebtLimit)
+int CvTraitInfo::getDebtTurns() const
+{
+	return m_iDebtTurns;
+}
+
 // Anger from peace, in 1/10 % of the population like iCivicPercentAnger (added by Trait Workshop): see CvPlayer::doPeaceAnger()
 int CvTraitInfo::getPeaceAngerPerTurn() const
 {
@@ -1237,6 +1245,30 @@ int CvTraitInfo::getKnownTechCostUnknownModifier() const
 int CvTraitInfo::getIgnoreTechPrereqEras() const
 {
 	return m_iIgnoreTechPrereqEras;
+}
+
+// IgnoreTechPrereqs/Techs (added by Trait Workshop): the player can research these techs without their prereqs in any era, and get them
+// in trades
+bool CvTraitInfo::isIgnoreTechPrereq(int iTech) const
+{
+	return (std::find(m_aiIgnoreTechPrereqTechs.begin(), m_aiIgnoreTechPrereqTechs.end(), iTech) != m_aiIgnoreTechPrereqTechs.end());
+}
+
+const std::vector<int>& CvTraitInfo::getIgnoreTechPrereqTechs() const
+{
+	return m_aiIgnoreTechPrereqTechs;
+}
+
+// RivalTechCosts (added by Trait Workshop): research cost % of the tech for the other teams while the player with the trait does not
+// have it. See CvTeam::getRivalTechCostModifier
+int CvTraitInfo::getRivalTechCostModifier(int iTech) const
+{
+	return ((iTech >= 0 && iTech < (int)m_aiRivalTechCostModifier.size()) ? m_aiRivalTechCostModifier[iTech] : 0);
+}
+
+bool CvTraitInfo::isAnyRivalTechCostModifier() const
+{
+	return !m_aiRivalTechCostModifier.empty();
 }
 
 // Conquest/bHeal (added by Trait Workshop): the units that conquer a city are healed (CvUnit::setXY)
@@ -2441,6 +2473,46 @@ int CvTraitInfo::getHurryExperience(int i) const
 	return getHurry(i).iExperience;
 }
 
+// SpecialistGreatPeoplePoints (added by Trait Workshop): the points each specialist gives for a great person
+// (CvCity::processTraitGreatPeoplePoints)
+int CvTraitInfo::getNumSpecialistGreatPeoplePoints() const
+{
+	return (int)m_aSpecialistGreatPeoplePoints.size();
+}
+
+const SpecialistGreatPeoplePoint& CvTraitInfo::getSpecialistGreatPeoplePoint(int i) const
+{
+	FAssertMsg(i >= 0 && i < getNumSpecialistGreatPeoplePoints(), "Index out of bounds");
+	return m_aSpecialistGreatPeoplePoints[i];
+}
+
+int CvTraitInfo::getSpecialistGreatPeopleSpecialist(int i) const
+{
+	return ((i >= 0 && i < getNumSpecialistGreatPeoplePoints()) ? m_aSpecialistGreatPeoplePoints[i].iSpecialist : NO_SPECIALIST);
+}
+
+int CvTraitInfo::getSpecialistGreatPeopleUnitClass(int i) const
+{
+	return ((i >= 0 && i < getNumSpecialistGreatPeoplePoints()) ? m_aSpecialistGreatPeoplePoints[i].iUnitClass : NO_UNITCLASS);
+}
+
+int CvTraitInfo::getSpecialistGreatPeoplePoints(int i) const
+{
+	return ((i >= 0 && i < getNumSpecialistGreatPeoplePoints()) ? m_aSpecialistGreatPeoplePoints[i].iPoints : 0);
+}
+
+// ImprovementSpecialistThresholds (added by Trait Workshop): a city has a free specialist for every so many of its plots with the
+// improvement (CvCity::getTraitImprovementSpecialists). 0 = none
+int CvTraitInfo::getImprovementSpecialistThreshold(int iImprovement) const
+{
+	return getVectorValue(m_aiImprovementSpecialistThreshold, iImprovement);
+}
+
+bool CvTraitInfo::isAnyImprovementSpecialistThreshold() const
+{
+	return !m_aiImprovementSpecialistThreshold.empty();
+}
+
 // FreeBonuses (added by Trait Workshop): as FreeBonus of the buildings, the player has the bonuses in the trade network of the
 // capital, as the imported ones (CvPlot::updatePlotGroupBonus), so they follow the capital
 int CvTraitInfo::getFreeBonus(int iBonus) const
@@ -2515,6 +2587,12 @@ int CvTraitInfo::getGoldPerUnit() const
 int CvTraitInfo::getGoldPerMilitaryUnit() const
 {
 	return m_iGoldPerMilitaryUnit;
+}
+
+// iNonMilitaryProductionModifier (added by Trait Workshop): production % of the units with bMilitaryProduction 0
+int CvTraitInfo::getNonMilitaryProductionModifier() const
+{
+	return m_iNonMilitaryProductionModifier;
 }
 
 // iUnitUpkeepModifier (added by Trait Workshop): % change of the unit cost
@@ -3616,6 +3694,7 @@ void CvTraitInfo::readModValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iWorkerSpeedModifier, "iWorkerSpeedModifier");
 	pXML->GetChildXmlValByName(&m_iFreeExperience, "iFreeExperience");
 	pXML->GetChildXmlValByName(&m_iMilitaryProductionModifier, "iMilitaryProductionModifier");
+	pXML->GetChildXmlValByName(&m_iNonMilitaryProductionModifier, "iNonMilitaryProductionModifier");
 	pXML->GetChildXmlValByName(&m_iImprovementUpgradeRateModifier, "iImprovementUpgradeRateModifier");
 	pXML->GetChildXmlValByName(&m_iDistanceMaintenanceModifier, "iDistanceMaintenanceModifier");
 	pXML->GetChildXmlValByName(&m_iNumCitiesMaintenanceModifier, "iNumCitiesMaintenanceModifier");
@@ -3930,6 +4009,7 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 // The part of read() for gold interest, peace anger, culture range and the new cities (added by Trait Workshop)
 void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 {
+	pXML->GetChildXmlValByName(&m_iDebtTurns, "iDebtTurns");
 	// GoldInterest: iPercent, iMax (0 = no limit)
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "GoldInterest"))
 	{
@@ -3982,12 +4062,14 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iKnownTechCostUnknownModifier, "iUnknownModifier");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
-	// IgnoreTechPrereqs: iEras
+	// IgnoreTechPrereqs: iEras, Techs (the techs are loaded before the traits)
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "IgnoreTechPrereqs"))
 	{
 		pXML->GetChildXmlValByName(&m_iIgnoreTechPrereqEras, "iEras");
+		readTypeList(pXML, "Techs", m_aiIgnoreTechPrereqTechs);
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
+	readTypeValueList(pXML, "RivalTechCosts", "RivalTechCost", "TechType", "iModifier", GC.getNumTechInfos(), m_aiRivalTechCostModifier);
 	pXML->GetChildXmlValByName(&m_bStackCityDefense, "bStackCityDefense");
 	pXML->GetChildXmlValByName(&m_bLongCountCalendar, "bLongCountCalendar");
 	pXML->GetChildXmlValByName(&m_bImprovementUpgradeUnworked, "bImprovementUpgradeUnworked");
@@ -4518,6 +4600,38 @@ void CvTraitInfo::readPlotYieldChanges(CvXMLLoadUtility* pXML)
 	readCommerceChanges(pXML, "UnhealthyCommerceChanges", &m_paiUnhealthyCommerceChange);
 }
 
+// SpecialistGreatPeoplePoints (added by Trait Workshop): the specialists and the unit classes are loaded before the traits
+static void readSpecialistGreatPeoplePoints(CvXMLLoadUtility* pXML, std::vector<SpecialistGreatPeoplePoint>& aPoints)
+{
+	CvString szTextVal;
+
+	aPoints.clear();
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "SpecialistGreatPeoplePoints"))
+	{
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "SpecialistGreatPeoplePoint"))
+		{
+			do
+			{
+				SpecialistGreatPeoplePoint kPoint;
+				pXML->GetChildXmlValByName(szTextVal, "SpecialistType");
+				kPoint.iSpecialist = pXML->FindInInfoClass(szTextVal);
+				pXML->GetChildXmlValByName(szTextVal, "UnitClassType");
+				kPoint.iUnitClass = pXML->FindInInfoClass(szTextVal);
+				pXML->GetChildXmlValByName(&kPoint.iPoints, "iGreatPeoplePoints", 0);
+				if (kPoint.iSpecialist >= 0 && kPoint.iUnitClass >= 0 && kPoint.iPoints != 0)
+				{
+					aPoints.push_back(kPoint);
+				}
+			}
+			while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "SpecialistGreatPeoplePoint"));
+
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+}
+
 // The part of read() for the tags of 2026-11-18: upgrades, combat experience, celebration, specialist slots, hurry, improved
 // bonuses and the changes per extra happiness and health (added by Trait Workshop)
 void CvTraitInfo::readUnitAndCityValues(CvXMLLoadUtility* pXML)
@@ -4529,6 +4643,9 @@ void CvTraitInfo::readUnitAndCityValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iWeLoveTheKingChance, "iWeLoveTheKingChance");
 	// The specialists are loaded before the traits
 	readTypeValueList(pXML, "SpecialistSlotChanges", "SpecialistSlotChange", "SpecialistType", "iSlots", GC.getNumSpecialistInfos(), m_aiSpecialistSlotChange);
+	// The improvements are loaded after the traits: readPass3()
+	readTypeStringValueList(pXML, "ImprovementSpecialistThresholds", "ImprovementSpecialistThreshold", "ImprovementType", "iThreshold", m_aszImprovementSpecialistTypes, m_aiImprovementSpecialistValues);
+	readSpecialistGreatPeoplePoints(pXML, m_aSpecialistGreatPeoplePoints);
 	// The techs are loaded before the traits
 	readTypeValueList(pXML, "RelocateWaterRanges", "RelocateWaterRange", "TechType", "iWaterPlots", GC.getNumTechInfos(), m_aiRelocateWaterPlots);
 	// The values of the corporations (1/100 per copy). The bonuses are loaded after the traits: readPass3()
@@ -5396,6 +5513,8 @@ bool CvTraitInfo::readPass3()
 	resolveTypeValueList("BonusHappinessChanges", m_aszBonusHappinessChangeTypes, m_aiBonusHappinessChangeValues, GC.getNumBonusInfos(), m_aiBonusHappinessChange);
 	resolveTypeValueList("BonusHealthChanges", m_aszBonusHealthChangeTypes, m_aiBonusHealthChangeValues, GC.getNumBonusInfos(), m_aiBonusHealthChange);
 	resolveTypeValueList("FreeBonuses", m_aszFreeBonusTypes, m_aiFreeBonusValues, GC.getNumBonusInfos(), m_aiFreeBonus);
+	// ImprovementSpecialistThresholds (added by Trait Workshop)
+	resolveTypeValueList("ImprovementSpecialistThresholds", m_aszImprovementSpecialistTypes, m_aiImprovementSpecialistValues, GC.getNumImprovementInfos(), m_aiImprovementSpecialistThreshold);
 	// BonusProductionModifiers: the items with bWorldWondersOnly go to their own vector
 	{
 		std::vector<CvString> aszAll, aszWonders;

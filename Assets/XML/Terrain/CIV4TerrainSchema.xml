@@ -81,6 +81,7 @@
 	<ElementType name="iGoldenAgeYield" content="textOnly" dt:type="int"/>
 	<ElementType name="iGoldenAgeYieldThreshold" content="textOnly" dt:type="int"/>
 	<ElementType name="iAIWeightPercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iAIWeight" content="textOnly" dt:type="int"/>
 	<ElementType name="ColorType" content="textOnly"/>
 	<ElementType name="SymbolPath" content="textOnly"/>
 	<ElementType name="SymbolPaths" content="eltOnly">
@@ -781,11 +782,13 @@
 		<element type="Message"/>
 	</ElementType>
 	<ElementType name="bHidden" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iAIValue" content="textOnly" dt:type="int"/>
 	<ElementType name="Action" content="eltOnly">
 		<element type="When"/>
 		<element type="If" minOccurs="0"/>
 		<element type="Do"/>
 		<element type="bHidden" minOccurs="0"/>
+		<element type="iAIValue" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="Actions" content="eltOnly">
 		<element type="Action" minOccurs="0" maxOccurs="*"/>
@@ -890,6 +893,7 @@
 		<element type="PyOnPillage" minOccurs="0"/>
 		<element type="PyOnPillaged" minOccurs="0"/>
 		<element type="Actions" minOccurs="0"/>
+		<element type="iAIWeight" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="ImprovementInfos" content="eltOnly">
 		<element type="ImprovementInfo" maxOccurs="*"/>

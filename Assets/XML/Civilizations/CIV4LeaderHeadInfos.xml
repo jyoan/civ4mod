@@ -32568,7 +32568,39 @@
 			<iFreedomAppreciation>10</iFreedomAppreciation>
 			<FavoriteCivic>CIVIC_UNIVERSAL_SUFFRAGE</FavoriteCivic>
 			<FavoriteReligion>RELIGION_HINDUISM</FavoriteReligion>
-			<Traits/>
+			<!-- Likes and dislikes (added by Trait Workshop) -->
+			<DislikedCivics>
+				<DislikedCivic>
+					<CivicType>CIVIC_TEST_UNIT_UPKEEP</CivicType>
+					<iAttitude>-3</iAttitude>
+					<iValuePercent>0</iValuePercent>
+				</DislikedCivic>
+			</DislikedCivics>
+			<DislikedReligions>
+				<DislikedReligion>
+					<ReligionType>RELIGION_BUDDHISM</ReligionType>
+					<iAttitude>-4</iAttitude>
+					<iValuePercent>25</iValuePercent>
+				</DislikedReligion>
+			</DislikedReligions>
+			<BonusPreferences>
+				<BonusPreference>
+					<BonusType>BONUS_WHEAT</BonusType>
+					<iAttitude>-5</iAttitude>
+					<iValuePercent>50</iValuePercent>
+				</BonusPreference>
+				<BonusPreference>
+					<BonusType>BONUS_CORN</BonusType>
+					<iAttitude>6</iAttitude>
+					<iValuePercent>200</iValuePercent>
+				</BonusPreference>
+			</BonusPreferences>
+			<Traits>
+				<Trait>
+					<TraitType>TRAIT_TEST_TECH_SECRET</TraitType>
+					<bTrait>1</bTrait>
+				</Trait>
+			</Traits>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_CULTURE</FlavorType>

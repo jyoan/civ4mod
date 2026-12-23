@@ -1,6 +1,6 @@
-# 建物・文明のタグ
+# 建物・文明・指導者のタグ
 
-この Mod が `CIV4BuildingInfos.xml` の `BuildingInfo`（スキーマは `CIV4BuildingsSchema.xml`）と、`CIV4CivilizationInfos.xml` の `CivilizationInfo`（スキーマは `CIV4CivilizationsSchema.xml`）に追加したタグです。タグはすべて省略できます。タグはスキーマの順に書きます。志向や社会制度にも同じタグがあるものは、そのつど書いてあります。
+この Mod が `CIV4BuildingInfos.xml` の `BuildingInfo`（スキーマは `CIV4BuildingsSchema.xml`）と、`CIV4CivilizationInfos.xml` の `CivilizationInfo`、`CIV4LeaderHeadInfos.xml` の `LeaderHeadInfo`（この 2 つのスキーマは `CIV4CivilizationsSchema.xml`）に追加したタグです。タグはすべて省略できます。タグはスキーマの順に書きます。志向や社会制度にも同じタグがあるものは、そのつど書いてあります。
 
 建物の効果は、特に書かれていなければ、陳腐化していない間だけ働きます。「その建物クラスの建物」は、そのクラスのどの建物でもよく、固有建物も含みます。
 
@@ -325,4 +325,55 @@
 		</StartBiasTerrain>
 	</Terrains>
 </StartBias>
+```
+
+## 指導者
+
+### LeaderHeadInfo/DislikedCivics, DislikedReligions, BonusPreferences
+
+AI が操作する指導者の好き嫌いです（v3）。嫌いな社会制度、嫌いな宗教、好きな資源と嫌いな資源を書けます。`FavoriteReligion` の次に、この順で書きます。人間が操作する指導者には効きません。
+
+3 つの一覧の項目は同じ形です。
+
+| タグ | 型 | 初期値 | 内容 |
+|---|---|---|---|
+| `CivicType`・`ReligionType`・`BonusType` | 名前 | （必須） | 社会制度・宗教・資源。 |
+| `iAttitude` | int | 0 | それを採用している（国教にしている、持っている）相手への、この指導者の態度に足す値。嫌いなら負の値。 |
+| `iValuePercent` | int（%） | 100 | この指導者にとっての価値。50 なら半分、200 なら 2 倍、0 なら価値なし（負の値は 0 とみなします）。 |
+
+態度に足すとき:
+
+- 社会制度: 相手が採用していて、この指導者自身は採用していない間。固有の社会制度（`ReplacedCivic`）は、置き換えた元の社会制度と同じに数えます。
+- 宗教: 相手の国教で、この指導者の国教ではない間。
+- 資源: 相手の都市が使える間（取引で得た資源も含みます）。この指導者が持っているかどうかは関係ありません。
+- 態度の内訳に「-2: 嫌いな社会制度（奴隷制）を採用している」のように、1 項目ずつ出ます。
+- 態度の合計が 3 以上で「不満はない」、10 以上で「親しみを感じている」、-3 以下で「いらだっている」、-10 以下で「怒っている」です。1 項目は -1〜-4 くらいが目安です。
+
+価値が変わるもの:
+
+- 社会制度: AI が社会制度を選ぶときの評価値。
+- 宗教: 国教を選ぶときの評価値。創始する宗教を選ぶときも避けます（ほかに残っていなければ創始します）。
+- 資源: 取引の値段、都市の場所選び、労働者がつなぐ順番など。嫌いな資源でも、避けるのではなく、価値が下がるだけです。
+
+ペディアの指導者のページの、志向の下に一覧が出ます。ゲームオプション「ランダムなキャラクター」では、性格のもとになった指導者の好き嫌いになります。
+
+Python: `CvLeaderHeadInfo.getNumPreferences(iList)`・`getPreferenceType(iList, i)`・`getPreferenceAttitude(iList, i)`・`getPreferenceValuePercent(iList, iType)`。`iList` は 0 が嫌いな社会制度、1 が嫌いな宗教、2 が資源です。
+
+```xml
+<FavoriteCivic>CIVIC_THEOCRACY</FavoriteCivic>
+<FavoriteReligion>RELIGION_ISLAM</FavoriteReligion>
+<DislikedCivics>
+	<DislikedCivic>
+		<CivicType>CIVIC_FREE_RELIGION</CivicType>
+		<iAttitude>-2</iAttitude>
+		<iValuePercent>50</iValuePercent>
+	</DislikedCivic>
+</DislikedCivics>
+<BonusPreferences>
+	<BonusPreference>
+		<BonusType>BONUS_PIG</BonusType>
+		<iAttitude>-1</iAttitude>
+		<iValuePercent>50</iValuePercent>
+	</BonusPreference>
+</BonusPreferences>
 ```

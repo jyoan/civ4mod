@@ -28,7 +28,7 @@
 - 足した 2 つの任務は `iCost` 500・800、`iDifficultyMod` 25・50、`PrereqOrTraits` なし（誰でも使える）。
 - メッセージ: 相手に `TXT_KEY_ESPIONAGE_TARGET_GREAT_PERSON_KILLED` / `_KIDNAPPED`、誘拐した側に `TXT_KEY_ESPIONAGE_GREAT_PERSON_KIDNAPPED_TO`。
 - 費用のツールチップ `TXT_KEY_ESPIONAGE_HELP_KILL_GREAT_PERSON` / `_KIDNAP_GREAT_PERSON`。
-- AI は使わない（`AI_espionageVal` が 0）。
+- AI も使う（2026-11-29 から。`CvPlayerAI::AI_greatPersonMissionValue`）: 態度の悪い相手の都市で、その偉人が毎ターン生む分から評価し、費用が足りなければ諜報ポイントを貯める。
 - Python は `CyPlayer.getGreatPersonUnit(eSpecialist)`
 
 ## `EspionageMissionInfo/bSwitchAnyCivic`
@@ -38,7 +38,7 @@
 - BtS の「体制変革」は自分が採用している社会制度しか押し付けられないが、`1` にすると相手が採用でき、まだ採用していない社会制度をすべて選べる（`CvPlayer::canForceCivics` の `bAnyCivic`）。
 - 選ぶ画面は BtS どおり、建物の破壊と同じ標的選択の画面（`bIsTwoPhases` 1。社会制度のアイコンと費用のボタン）。
 - 効果・費用の式・メッセージは BtS の体制変革と同じ。
-- AI は BtS でも社会制度の変更の任務を使わない（`CvPlayerAI::AI_bestPlotEspionage` が評価しない）。
+- BtS の AI は社会制度の変更の任務を使わないが、`bSwitchAnyCivic` の任務は使う（2026-11-29 から。`CvPlayerAI::AI_switchAnyCivicValue`）: 相手にとって今より悪い社会制度だけ。
 - 社会制度の枠が複数ある項目では枠 0 の社会制度と置き換わる（`setCivics`）。
 - 足した任務 `ESPIONAGEMISSION_SUBVERT_CIVIC`「体制転覆」: `iSwitchCivicCostFactor` 90000（体制変革は 60000。普通の速度で 900 と 600）、`iDifficultyMod` 50、`PrereqOrTraits` なし（誰でも使える）。
 - 任務のタグは Python に公開していない
@@ -52,5 +52,28 @@
 - 選ぶ画面は BtS どおり、建物の破壊と同じ標的選択の画面。
 - 費用の式・改宗の待ち期間は BtS の国教変更と同じ。
 - 国教なしにされた相手には `TXT_KEY_ESPIONAGE_TARGET_SWITCH_NO_RELIGION`（「敵スパイが宗教界を乗っ取り、我が国の国教を廃止させました！」）、費用のツールチップは BtS のキーに「国教なし」（`TXT_KEY_RELIGION_SCREEN_NO_STATE`）を入れる。
-- AI は BtS でも宗教の変更の任務を使わない（`CvPlayerAI::AI_bestPlotEspionage` が評価しない。`AI_espionageVal` も国教なしを評価しない）。
+- BtS の AI は宗教の変更の任務を使わないが、`bSwitchAnyReligion`・`bSwitchNoReligion` の任務は使う（2026-11-29 から。`CvPlayerAI::AI_switchAnyReligionValue`。国教なしも評価する）: 自分と同じ国教の相手には使わない。
 - 足した任務 `ESPIONAGEMISSION_SUBVERT_RELIGION`「国教転覆」: 両方 `1`、`iSwitchReligionCostFactor` 90000（国教変更は 60000）、`iDifficultyMod` 50、`PrereqOrTraits` なし
+
+## `EspionageMissionInfo/SmuggleBonuses`
+
+- ファイル: `CIV4EspionageMissionInfo.xml`（末尾のタグ）
+- 2026-12-24。ビザンツ固有の「資源の密輸」のためのタグ（ビザンツの任務そのものは `civ-design` でまだ作っていない）。
+- `<BonusType>` を何個でも書ける（省略で、密輸しない任務）。
+- 相手の領土にある、一覧の資源のタイルの上のスパイが行う。成功すると、その資源が 1 つ、行ったプレイヤーの首都に加わる。
+- 相手のタイル・施設・資源は変わらない。施設がなくてもでき、都市のタイルでもよい。
+- 条件（`CvPlayer::getSmuggleBonus`）: 自分に見えていて陳腐化していない資源、自分の首都がある、その資源を自分では持っていない（`CvPlayer::hasOwnBonus`）。
+- 「持っている」に数えるもの: 自分の領土のタイル（施設や道がなくても）、建物・企業・志向が与える分、前に密輸した分。取引で受け取っている分は数えない（2026-12-15 ユーザーの決定）。
+- 資源の `TechCityTrade` は見ない。技術を条件にするなら、任務の `TechPrereq` に書く。
+- 使える文明は `PrereqOrTraits` で決める。
+- 必要 EP は `iCost`（要人の誘拐と同じく、ゲーム速度の研究の補正をかける。距離などの補正も BtS どおり）。
+- 施設の破壊と同じく、`bSelectPlot` を `1`、`bTargetsCity` を `0` にする（`bSelectPlot` が `0` だと、距離の補正がスパイのタイルではなく相手の首都までで決まる）。
+- 密輸した資源はプレイヤーに記録し（`CvPlayer::changeSmuggledBonus`。セーブする）、輸入した資源と同じく首都の交易網に数える（`CvPlot::updatePlotGroupBonus`）。遷都しても、首都を落とされても、新しい首都に移る。ほかの文明との取引にも出せる。
+- 見つかったときの態度の低下は BtS のまま（`CvUnit::testSpyIntercepted`）。
+- メッセージ: 相手に `TXT_KEY_ESPIONAGE_TARGET_BONUS_SMUGGLED`、行った側に `TXT_KEY_ESPIONAGE_BONUS_SMUGGLED_TO`。任務のツールチップは `TXT_KEY_ESPIONAGE_HELP_SMUGGLE_BONUS`。
+- 志向の説明文の「使える諜報任務」では、任務の名前のあとに資源の一覧が付く（`TXT_KEY_TRAIT_MISSION_SMUGGLES`）。
+- AI の評価: その資源をもう 1 つ得る価値（`AI_bonusVal`）の 2 倍。親しみを感じている相手には行わない。
+- AI のスパイの動き（`CvUnitAI::AI_smuggleSpy`）: 費用を払える対象のタイルのうち、10 ターン以内で着く、いちばん価値の高いものへ向かい、着いた次のターンに行う。1 つのタイルに向かうのは 1 体だけ。相手の都市の中で働いているスパイは動かさない。
+- コードは `CvSmuggling.cpp`。
+- Python: `CyPlayer.getSmuggledBonus(eBonus)`
+- 検証: `ESPIONAGEMISSION_TEST_SMUGGLE_BONUS`

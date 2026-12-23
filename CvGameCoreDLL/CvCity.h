@@ -16,6 +16,7 @@ class CvGenericBuilding;
 class CvArtInfoBuilding;
 class CvSpecialistInfo;	// added by Trait Workshop
 struct CityCondition;	// CvInfos.h (added by Trait Workshop)
+struct SpecialistGreatPeoplePoint;	// CvInfos.h (added by Trait Workshop)
 
 class CvCity : public CvDLLEntity
 {
@@ -173,6 +174,8 @@ public:
 	void processProcess(ProcessTypes eProcess, int iChange);
 	void processSpecialist(SpecialistTypes eSpecialist, int iChange);
 	void processSpecialistCityEffects(SpecialistTypes eSpecialist, int iChange);	// added by Trait Workshop
+	void processTraitGreatPeoplePoints(SpecialistTypes eSpecialist, int iChange);	// added by Trait Workshop: SpecialistGreatPeoplePoints of the traits
+	void changeTraitGreatPeoplePoints(const SpecialistGreatPeoplePoint& kPoint, int iChange);	// added by Trait Workshop
 	bool hasSpecialistFlag(bool (CvSpecialistInfo::*pfFlag)() const) const;	// added by Trait Workshop
 	bool isNoAnarchyDisorder() const;	// Exposed to Python, added by Trait Workshop
 	bool isAnyExtraSpecialistCommerce() const;	// added by Trait Workshop
@@ -351,6 +354,7 @@ public:
 	void doRevealedWonderAnnouncement();								// added by Trait Workshop
 	void doBuildingEvent(BuildingTypes eBuilding, BuildingEventTypes eEvent);	// added by Trait Workshop: OnBuilt / OnBeginTurn (CvInfoEvents.h)
 	CvActionRecordList& getActionRecords();		// added by Trait Workshop: the counts of the Actions of the buildings
+	const CvActionRecordList& getActionRecords() const;	// added by Trait Workshop
 	bool isBuildingChangeActive(int iSourceType, int iSource) const;	// added by Trait Workshop
 	int getBuildingChangeTotal(BuildingTypes eBuilding, int iEffect, int iIndex) const;	// added by Trait Workshop: for one building
 	void updateBuildingChangeSpecialists();							// added by Trait Workshop
@@ -482,6 +486,8 @@ public:
 	int getTraitYield(YieldTypes eIndex) const;	// added by Trait Workshop: YieldChanges, YieldPerReligion, (Global)WorldWonderYieldChanges of the traits
 	int getGreatPeopleUnitRateWithTraits(UnitTypes eIndex) const;	// added by Trait Workshop: GreatPeopleClassRateModifiers of the traits
 	int getTraitGreatPeopleRateExtra() const;	// added by Trait Workshop
+	int countImprovementPlots(ImprovementTypes eImprovement) const;	// added by Trait Workshop: with the improvements that replace it
+	int getTraitImprovementSpecialists() const;	// added by Trait Workshop: ImprovementSpecialistThresholds of the traits
 	int getBonusBadHappiness() const;																			// Exposed to Python  
 	void changeBonusGoodHappiness(int iChange);
 	void changeBonusBadHappiness(int iChange);

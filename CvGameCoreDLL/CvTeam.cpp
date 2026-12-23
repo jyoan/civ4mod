@@ -2632,6 +2632,8 @@ int CvTeam::getResearchCost(TechTypes eTech) const
 		iCost /= 100;
 	}
 
+	iCost = (iCost * std::max(0, 100 + getRivalTechCostModifier(eTech))) / 100;	// RivalTechCosts of the traits of the other teams (added by Trait Workshop)
+
 	return std::max(1, iCost);
 }
 

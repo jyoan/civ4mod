@@ -177,6 +177,24 @@ static void appendTraitPlotYieldChange(CvWStringBuffer& szHelpString, int iChang
 	}
 }
 
+// setProductionHelp: the line of iNonMilitaryProductionModifier of the traits (added by Trait Workshop). Returns the %
+int CvGameTextMgr::setNonMilitaryProductionHelp(CvWStringBuffer& szBuffer, const CvCity& city, UnitTypes eUnit)
+{
+	int iModifier = 0;
+
+	if (!GC.getUnitInfo(eUnit).isMilitaryProduction())
+	{
+		iModifier = GET_PLAYER(city.getOwnerINLINE()).getNonMilitaryProductionModifier();
+		if (iModifier != 0)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_PROD_NON_MILITARY", iModifier));
+			szBuffer.append(NEWLINE);
+		}
+	}
+
+	return iModifier;
+}
+
 // The parts of parseTraits (added by Trait Workshop), in the order of the text.
 void CvGameTextMgr::parseTraitCivicEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait)
 {
@@ -189,6 +207,7 @@ void CvGameTextMgr::parseTraitCivicEffects(CvWStringBuffer& szHelpString, TraitT
 	// so the newline and the trait indent are added here.
 	appendTraitValueLine(szHelpString, "TXT_KEY_CIVIC_FREE_XP", kTrait.getFreeExperience());
 	appendTraitValueLine(szHelpString, "TXT_KEY_CIVIC_MILITARY_PRODUCTION", kTrait.getMilitaryProductionModifier());
+	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_NON_MILITARY_PRODUCTION", kTrait.getNonMilitaryProductionModifier());
 
 	if (kTrait.getImprovementUpgradeRateModifier() != 0)
 	{
@@ -605,6 +624,33 @@ void CvGameTextMgr::parseTraitCityFoundingEffects(CvWStringBuffer& szHelpString,
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_UNKNOWN_TECH_COST", kTrait.getKnownTechCostUnknownModifier());
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_IGNORE_TECH_PREREQS", kTrait.getIgnoreTechPrereqEras());
 
+	// IgnoreTechPrereqs/Techs (added by Trait Workshop)
+	if (!kTrait.getIgnoreTechPrereqTechs().empty())
+	{
+		CvWString szTechs;
+		for (int iListed = 0; iListed < (int)kTrait.getIgnoreTechPrereqTechs().size(); iListed++)
+		{
+			if (iListed > 0)
+			{
+				szTechs += L", ";
+			}
+			szTechs += getLinkText(GC.getTechInfo((TechTypes)kTrait.getIgnoreTechPrereqTechs()[iListed]).getDescription());
+		}
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_IGNORE_TECH_PREREQS_TECHS", szTechs.GetCString()));
+	}
+
+	// RivalTechCosts (added by Trait Workshop)
+	if (kTrait.isAnyRivalTechCostModifier())
+	{
+		for (int iTech = 0; iTech < GC.getNumTechInfos(); iTech++)
+		{
+			if (kTrait.getRivalTechCostModifier(iTech) != 0)
+			{
+				appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_RIVAL_TECH_COST", getLinkText(GC.getTechInfo((TechTypes)iTech).getDescription()).GetCString(), kTrait.getRivalTechCostModifier(iTech)));
+			}
+		}
+	}
+
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_CONQUEST_HEAL", kTrait.isConquestHeal());
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_STACK_CITY_DEFENSE", kTrait.isStackCityDefense());
 
@@ -858,6 +904,8 @@ void CvGameTextMgr::parseTraitEconomyEffects(CvWStringBuffer& szHelpString, Trai
 	CvWString szTempBuffer;
 	CvWString szText;
 	int iI;
+
+	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_DEBT", std::max(0, kTrait.getDebtTurns()));	// iDebtTurns (added by Trait Workshop)
 
 	// GoldInterest/iPercent / GoldInterest/iMax: "3% of the treasury as gold every turn (at most 25)" (added by Trait Workshop)
 	if (kTrait.getGoldInterestPercent() > 0)
@@ -1479,6 +1527,28 @@ void CvGameTextMgr::parseTraitUnitAndCityEffects(CvWStringBuffer& szHelpString, 
 			else
 			{
 				appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_SPECIALIST_SLOTS", szSpecialist.GetCString(), iValue));
+			}
+		}
+	}
+
+	// SpecialistGreatPeoplePoints (added by Trait Workshop): the settled great people are the specialists that cannot be chosen
+	for (iI = 0; iI < kTrait.getNumSpecialistGreatPeoplePoints(); iI++)
+	{
+		const SpecialistGreatPeoplePoint& kPoint = kTrait.getSpecialistGreatPeoplePoint(iI);
+		const CvSpecialistInfo& kSpecialist = GC.getSpecialistInfo((SpecialistTypes)kPoint.iSpecialist);
+		appendTraitLine(szHelpString, gDLL->getText((kSpecialist.isVisible() ? "TXT_KEY_TRAIT_SPECIALIST_POINTS" : "TXT_KEY_TRAIT_SETTLED_SPECIALIST_POINTS"),
+			getLinkText(kSpecialist.getDescription()).GetCString(), GC.getUnitClassInfo((UnitClassTypes)kPoint.iUnitClass).getTextKeyWide(), kPoint.iPoints));
+	}
+
+	// ImprovementSpecialistThresholds (added by Trait Workshop)
+	if (kTrait.isAnyImprovementSpecialistThreshold())
+	{
+		for (iI = 0; iI < GC.getNumImprovementInfos(); iI++)
+		{
+			iValue = kTrait.getImprovementSpecialistThreshold(iI);
+			if (iValue > 0)
+			{
+				appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_IMPROVEMENT_SPECIALISTS", iValue, getLinkText(GC.getImprovementInfo((ImprovementTypes)iI).getDescription()).GetCString()));
 			}
 		}
 	}
@@ -2115,6 +2185,32 @@ static bool isTypeInList(const std::vector<int>& aiTypes, int iType)
 	return (std::find(aiTypes.begin(), aiTypes.end(), iType) != aiTypes.end());
 }
 
+// The name of an espionage mission for the trait help, with the resources of SmuggleBonuses: "Smuggle Resource (Silk, Dye)"
+// (added by Trait Workshop)
+static CvWString getEspionageMissionText(const CvEspionageMissionInfo& kMission)
+{
+	const std::vector<int>& aiBonuses = kMission.getSmuggleBonusesVector();
+	CvWString szMission = kMission.getDescription();
+	CvWString szBonuses;
+	int iI;
+
+	for (iI = 0; iI < (int)aiBonuses.size(); iI++)
+	{
+		if (iI > 0)
+		{
+			szBonuses += L", ";
+		}
+		szBonuses += getLinkText(GC.getBonusInfo((BonusTypes)aiBonuses[iI]).getDescription());
+	}
+
+	if (!szBonuses.empty())
+	{
+		szMission += gDLL->getText("TXT_KEY_TRAIT_MISSION_SMUGGLES", szBonuses.GetCString());
+	}
+
+	return szMission;
+}
+
 // The part of the trait help for PrereqOrTraits and DisableTraits of the espionage missions and PrereqOrTraits of the
 // processes (added by Trait Workshop)
 void CvGameTextMgr::parseTraitEspionageMissions(CvWStringBuffer& szHelpString, TraitTypes eTrait)
@@ -2154,7 +2250,7 @@ void CvGameTextMgr::parseTraitEspionageMissions(CvWStringBuffer& szHelpString, T
 		if (isTypeInList(kMission.getPrereqOrTraitsVector(), eTrait) && !isTypeInList(kMission.getDisableTraitsVector(), eTrait) && kMission.getCost() != -1)
 		{
 			szTempBuffer.Format(L"%s  %s", NEWLINE, gDLL->getText("TXT_KEY_TRAIT_ENABLED_ESPIONAGE_MISSIONS").c_str());
-			setListHelp(szHelpString, szTempBuffer.GetCString(), kMission.getDescription(), L", ", bFirst);
+			setListHelp(szHelpString, szTempBuffer.GetCString(), getEspionageMissionText(kMission).GetCString(), L", ", bFirst);
 			bFirst = false;
 		}
 	}
@@ -3114,6 +3210,11 @@ void CvGameTextMgr::buildLeaderTraitsString(CvWStringBuffer &szHelpString, Leade
 				parseTraitsWithTurns(szHelpString, ((TraitTypes)iI), eCivilization, bDawnOfMan, ((ePlayer != NO_PLAYER) ? GET_PLAYER(ePlayer).getTraitTurns((TraitTypes)iI) : 0));
 			}
 		}
+
+		if (bCivilopediaText)
+		{
+			parseLeaderPreferences(szHelpString, eLeader);	// added by Trait Workshop
+		}
 	}
 	else
 	{
@@ -3123,4 +3224,55 @@ void CvGameTextMgr::buildLeaderTraitsString(CvWStringBuffer &szHelpString, Leade
 	}
 
 //	return szHelpString;
+}
+
+// DislikedCivics, DislikedReligions and BonusPreferences of the leader (added by Trait Workshop): under the traits on the page of the
+// leader in the Civilopedia. Only the AI has them, so the other places that list the traits leave them out
+void CvGameTextMgr::parseLeaderPreferences(CvWStringBuffer& szHelpString, LeaderHeadTypes eLeader)
+{
+	const CvLeaderHeadInfo& kLeader = GC.getLeaderHeadInfo(eLeader);
+	CvWString szLine;
+	CvWString szName;
+	const char* szKey;
+	bool bFirst = true;
+	int iType;
+	int iAttitude;
+	int iI, iJ;
+
+	for (iI = 0; iI < NUM_LEADER_PREFERENCE_TYPES; iI++)
+	{
+		for (iJ = 0; iJ < kLeader.getNumPreferences(iI); iJ++)
+		{
+			iType = kLeader.getPreferenceType(iI, iJ);
+			iAttitude = kLeader.getPreferenceAttitude(iI, iJ);
+			switch (iI)
+			{
+			case LEADER_PREFERENCE_CIVIC:
+				szKey = "TXT_KEY_LEADER_DISLIKED_CIVIC";
+				szName = getLinkText(GC.getCivicInfo((CivicTypes)iType).getDescription());
+				break;
+			case LEADER_PREFERENCE_RELIGION:
+				szKey = "TXT_KEY_LEADER_DISLIKED_RELIGION";
+				szName = getLinkText(GC.getReligionInfo((ReligionTypes)iType).getDescription());
+				break;
+			default:
+				// Without an attitude, the value tells whether the leader likes the bonus
+				szKey = ((iAttitude > 0 || (iAttitude == 0 && kLeader.getPreferenceValuePercent(iI, iType) > 100)) ? "TXT_KEY_LEADER_LIKED_BONUS" : "TXT_KEY_LEADER_DISLIKED_BONUS");
+				szName = getLinkText(GC.getBonusInfo((BonusTypes)iType).getDescription());
+				break;
+			}
+
+			if (bFirst)
+			{
+				szHelpString.append(CvWString::format(NEWLINE SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_ALT_HIGHLIGHT_TEXT"), gDLL->getText("TXT_KEY_LEADER_PREFERENCES").GetCString()));
+				bFirst = false;
+			}
+			szLine = gDLL->getText(szKey, szName.GetCString());
+			if (iAttitude != 0)
+			{
+				szLine += gDLL->getText("TXT_KEY_LEADER_PREFERENCE_ATTITUDE", iAttitude);
+			}
+			appendTraitLine(szHelpString, szLine);
+		}
+	}
 }

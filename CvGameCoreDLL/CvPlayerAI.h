@@ -140,6 +140,11 @@ public:
 	int AI_getFavoriteCivicAttitude(PlayerTypes ePlayer) const;
 	int AI_getStationedUnitAttitude(PlayerTypes ePlayer) const;	// added by Trait Workshop
 	int AI_getDenounceAttitude(PlayerTypes ePlayer) const;		// added by Trait Workshop
+	// DislikedCivics, DislikedReligions and BonusPreferences of the leader (added by Trait Workshop)
+	int AI_getPreferenceAttitude(PlayerTypes ePlayer) const;
+	int AI_getPreferenceAttitude(PlayerTypes ePlayer, LeaderPreferenceTypes eList, int iIndex) const;
+	int AI_preferenceValue(LeaderPreferenceTypes eList, int iType, int iValue) const;
+	void AI_removeDislikedReligions(std::vector<ReligionTypes>& aeReligions) const;
 	int AI_getTradeAttitude(PlayerTypes ePlayer) const;
 	int AI_getRivalTradeAttitude(PlayerTypes ePlayer) const;
 	int AI_getMemoryAttitude(PlayerTypes ePlayer, MemoryTypes eMemory) const;
@@ -225,6 +230,8 @@ public:
 	int AI_greatPersonMissionValue(EspionageMissionTypes eMission, CvPlot* pPlot, int iData) const;
 	int AI_switchAnyCivicValue(PlayerTypes eTargetPlayer, int iData) const;
 	int AI_switchAnyReligionValue(PlayerTypes eTargetPlayer, int iData) const;
+	void AI_bestPlotSmuggling(CvPlot* pSpyPlot, int& iBestValue, EspionageMissionTypes& eBestMission, PlayerTypes& eTargetPlayer, CvPlot*& pPlot, int& iData) const;	// CvSmuggling.cpp
+	int AI_smuggleMissionValue(EspionageMissionTypes eMission, PlayerTypes eTargetPlayer, const CvPlot* pPlot) const;	// CvSmuggling.cpp
 
 	int AI_getPeaceWeight() const;
 	void AI_setPeaceWeight(int iNewValue);

@@ -4523,6 +4523,7 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAs
 																iRoll /= 3;
 															}
 														}
+														iRoll = std::max(1, AI_preferenceValue(LEADER_PREFERENCE_RELIGION, iJ, iRoll));	// DislikedReligions of the leader (added by Trait Workshop)
 													}
 													iReligionValue += 1 + ((bAsync) ? GC.getASyncRand().get(iRoll, "AI Research Religion ASYNC") : GC.getGameINLINE().getSorenRandNum(iRoll, "AI Research Religion"));
 													iRandomMax += iRoll;
@@ -4598,6 +4599,7 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAs
 								}
 
 								iValue += GC.getTechInfo((TechTypes)iI).getAIWeight();
+								iValue += GC.getTechInfo((TechTypes)iI).getEvents().getActions().AI_getValue(*this, iI);	// iAIValue of the Actions (added by Trait Workshop)
 
 								if (!isHuman())
 								{
@@ -5034,6 +5036,7 @@ int CvPlayerAI::AI_getAttitudeVal(PlayerTypes ePlayer, bool bForced) const
 	iAttitude += GET_PLAYER(ePlayer).getAttitudeChange();	// iAttitudeChange of the traits of ePlayer (added by Trait Workshop)
 	iAttitude += AI_getStationedUnitAttitude(ePlayer);	// iStationedAttitudeChange of the units (added by Trait Workshop)
 	iAttitude += AI_getDenounceAttitude(ePlayer);	// iDenounceAttitudeChange of the traits (added by Trait Workshop)
+	iAttitude += AI_getPreferenceAttitude(ePlayer);	// DislikedCivics, DislikedReligions and BonusPreferences of the leader (added by Trait Workshop)
 	iAttitude += getLiberationAttitude(ePlayer);	// Liberation/iAttitudeChange of the traits of ePlayer (added by Trait Workshop)
 	iAttitude += GET_PLAYER(ePlayer).getExcommunicatedAttitude(getID());	// ePlayer is excommunicated from our state religion (added by Trait Workshop)
 	iAttitude += GET_PLAYER(ePlayer).getCrusadeAttitude(getID());	// we are on a crusade against ePlayer (added by Trait Workshop)
@@ -6695,7 +6698,7 @@ int CvPlayerAI::AI_bonusVal(BonusTypes eBonus, int iChange) const
 		int iCities = std::max(1, getNumCities());
 		iValue += (AI_bonusStackPoints(eBonus, iChange) * 10 + iCities - 1) / iCities;
 	}
-	return iValue;
+	return AI_preferenceValue(LEADER_PREFERENCE_BONUS, eBonus, iValue);	// BonusPreferences of the leader (changed by Trait Workshop)
 }
 
 //Value sans corporation
@@ -8139,6 +8142,7 @@ int CvPlayerAI::AI_unitValue(UnitTypes eUnit, UnitAITypes eUnitAI, CvArea* pArea
 	iValue = 1;
 
 	iValue += GC.getUnitInfo(eUnit).getAIWeight();
+	iValue += GC.getUnitInfo(eUnit).getEvents().getActions().AI_getValue(*this, eUnit);	// iAIValue of the Actions (added by Trait Workshop)
 	
 	int iFastMoverMultiplier;
 
@@ -9240,6 +9244,8 @@ int CvPlayerAI::AI_corporationValue(CorporationTypes eCorporation, CvCity* pCity
 		}
 	}
 	iBonusValue *= 3;
+	iBonusValue += kCorp.getAIWeight();	// iAIWeight (added by Trait Workshop)
+	iBonusValue += kCorp.getEvents().getActions().AI_getValue(*this, eCorporation, pCity);	// iAIValue of the Actions (added by Trait Workshop)
 	
 	return iBonusValue;
 }
@@ -9531,6 +9537,7 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 	iValue = (getNumCities() * 6);
 
 	iValue += (GC.getCivicInfo(eCivic).getAIWeight() * getNumCities());
+	iValue += (kCivic.getEvents().getActions().AI_getValue(*this, eCivic) * getNumCities());	// iAIValue of the Actions (added by Trait Workshop)
 
 	iValue += (getCivicPercentAnger(eCivic) / 10);
 
@@ -9836,7 +9843,7 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 	    iValue /= 10;	    
 	}
 
-	return iValue;
+	return AI_preferenceValue(LEADER_PREFERENCE_CIVIC, eCivic, iValue);	// DislikedCivics of the leader (changed by Trait Workshop)
 }
 
 
@@ -9958,7 +9965,10 @@ int CvPlayerAI::AI_religionValue(ReligionTypes eReligion) const
 	}
 	}
 
-	return iValue;
+	iValue += GC.getReligionInfo(eReligion).getAIWeight();	// iAIWeight (added by Trait Workshop)
+	iValue += GC.getReligionInfo(eReligion).getEvents().getActions().AI_getValue(*this, eReligion);	// iAIValue of the Actions (added by Trait Workshop)
+
+	return AI_preferenceValue(LEADER_PREFERENCE_RELIGION, eReligion, iValue);	// DislikedReligions of the leader (changed by Trait Workshop)
 }
 
 EspionageMissionTypes CvPlayerAI::AI_bestPlotEspionage(CvPlot* pSpyPlot, PlayerTypes& eTargetPlayer, CvPlot*& pPlot, int& iData) const
@@ -10017,6 +10027,9 @@ EspionageMissionTypes CvPlayerAI::AI_bestPlotEspionage(CvPlot* pSpyPlot, PlayerT
 				}
 			}
 			
+			// SmuggleBonuses of the missions (added by Trait Workshop; CvSmuggling.cpp)
+			AI_bestPlotSmuggling(pSpyPlot, iBestValue, eBestMission, eTargetPlayer, pPlot, iData);
+
 			CvCity* pCity = pSpyPlot->getPlotCity();
 			if (pCity != NULL)
 			{
@@ -10454,6 +10467,8 @@ int CvPlayerAI::AI_espionageVal(PlayerTypes eTargetPlayer, EspionageMissionTypes
 
 	// bKillGreatPerson and bKidnapGreatPerson (added by Trait Workshop; CvPlayerAITags.cpp)
 	iValue += AI_greatPersonMissionValue(eMission, pPlot, iData);
+	// SmuggleBonuses (added by Trait Workshop; CvSmuggling.cpp)
+	iValue += AI_smuggleMissionValue(eMission, eTargetPlayer, pPlot);
 
 	if (GC.getEspionageMissionInfo(eMission).getSwitchCivicCostFactor() > 0)
 	{
@@ -17263,6 +17278,7 @@ ReligionTypes CvPlayerAI::AI_chooseReligion()
 			aeReligions.push_back((ReligionTypes)iReligion);
 		}
 	}
+	AI_removeDislikedReligions(aeReligions);	// DislikedReligions of the leader (added by Trait Workshop)
 
 	if (aeReligions.size() > 0)
 	{

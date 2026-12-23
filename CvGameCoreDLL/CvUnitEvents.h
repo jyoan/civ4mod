@@ -49,7 +49,7 @@ public:
 
 	void read(CvXMLLoadUtility* pXML);
 	// The caches of the infos
-	void read(FDataStreamBase* pStream);
+	void read(FDataStreamBase* pStream, bool bAIValues);	// bAIValues: the cache has iAIValue of the Actions
 	void write(FDataStreamBase* pStream) const;
 	void setPython(UnitEventTypes eEvent, const CvString& szExpression);	// for the caches from before CvUnitEvents
 	// After all the infos are loaded

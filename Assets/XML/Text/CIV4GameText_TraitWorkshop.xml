@@ -2269,6 +2269,33 @@
 		<Japanese>&#12473;&#12497;&#12452;&#12364;%s1_Unit&#12434;%s2_CityName&#12395;&#36899;&#12428;&#24112;&#12426;&#12414;&#12375;&#12383;&#65281;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_ESPIONAGE_HELP_SMUGGLE_BONUS</Tag>
+		<English>Smuggle %s1_Bonus to %s2_capital</English>
+		<French>Smuggle %s1_Bonus to %s2_capital</French>
+		<German>Smuggle %s1_Bonus to %s2_capital</German>
+		<Italian>Smuggle %s1_Bonus to %s2_capital</Italian>
+		<Spanish>Smuggle %s1_Bonus to %s2_capital</Spanish>
+		<Japanese>%s1_Bonus&#12434;%s2_capital&#12408;&#23494;&#36664;&#12375;&#12414;&#12377;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ESPIONAGE_TARGET_BONUS_SMUGGLED</Tag>
+		<English>%s1_Bonus was smuggled out of our lands by enemy infiltrators!</English>
+		<French>%s1_Bonus was smuggled out of our lands by enemy infiltrators!</French>
+		<German>%s1_Bonus was smuggled out of our lands by enemy infiltrators!</German>
+		<Italian>%s1_Bonus was smuggled out of our lands by enemy infiltrators!</Italian>
+		<Spanish>%s1_Bonus was smuggled out of our lands by enemy infiltrators!</Spanish>
+		<Japanese>&#25973;&#12473;&#12497;&#12452;&#12364;&#25105;&#12364;&#22269;&#12363;&#12425;%s1_Bonus&#12434;&#23494;&#36664;&#12375;&#12414;&#12375;&#12383;&#65281;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ESPIONAGE_BONUS_SMUGGLED_TO</Tag>
+		<English>Our spy has smuggled %s1_Bonus to %s2_CityName!</English>
+		<French>Our spy has smuggled %s1_Bonus to %s2_CityName!</French>
+		<German>Our spy has smuggled %s1_Bonus to %s2_CityName!</German>
+		<Italian>Our spy has smuggled %s1_Bonus to %s2_CityName!</Italian>
+		<Spanish>Our spy has smuggled %s1_Bonus to %s2_CityName!</Spanish>
+		<Japanese>&#12473;&#12497;&#12452;&#12364;%s1_Bonus&#12434;%s2_CityName&#12408;&#23494;&#36664;&#12375;&#12414;&#12375;&#12383;&#65281;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MISC_EXPLORATION_REWARD</Tag>
 		<English>Exploration reward: %s1</English>
 		<French>Exploration reward: %s1</French>
@@ -3446,5 +3473,194 @@
 		<Italian>XML error in %s1, %s2: %s3 (PythonErr.log has the whole expression)</Italian>
 		<Spanish>XML error in %s1, %s2: %s3 (PythonErr.log has the whole expression)</Spanish>
 		<Japanese>XML &#12398;&#24335;&#12398;&#35492;&#12426;: %s1 &#12398; %s2: %s3&#65288;&#24335;&#12398;&#20840;&#25991;&#12399; PythonErr.log&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_DISLIKED_CIVIC</Tag>
+		<English>%D1: They use a civic we dislike (%s2)</English>
+		<French>%D1: They use a civic we dislike (%s2)</French>
+		<German>%D1: They use a civic we dislike (%s2)</German>
+		<Italian>%D1: They use a civic we dislike (%s2)</Italian>
+		<Spanish>%D1: They use a civic we dislike (%s2)</Spanish>
+		<Japanese>%D1: &#23244;&#12356;&#12394;&#31038;&#20250;&#21046;&#24230;&#65288;%s2&#65289;&#12434;&#25505;&#29992;&#12375;&#12390;&#12356;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_DISLIKED_RELIGION</Tag>
+		<English>%D1: Their state religion is one we dislike (%s2)</English>
+		<French>%D1: Their state religion is one we dislike (%s2)</French>
+		<German>%D1: Their state religion is one we dislike (%s2)</German>
+		<Italian>%D1: Their state religion is one we dislike (%s2)</Italian>
+		<Spanish>%D1: Their state religion is one we dislike (%s2)</Spanish>
+		<Japanese>%D1: &#23244;&#12356;&#12394;&#23447;&#25945;&#65288;%s2&#65289;&#12434;&#22269;&#25945;&#12395;&#12375;&#12390;&#12356;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_LIKED_BONUS</Tag>
+		<English>%D1: They have a resource we like (%s2)</English>
+		<French>%D1: They have a resource we like (%s2)</French>
+		<German>%D1: They have a resource we like (%s2)</German>
+		<Italian>%D1: They have a resource we like (%s2)</Italian>
+		<Spanish>%D1: They have a resource we like (%s2)</Spanish>
+		<Japanese>%D1: &#22909;&#12365;&#12394;&#36039;&#28304;&#65288;%s2&#65289;&#12434;&#25345;&#12387;&#12390;&#12356;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_DISLIKED_BONUS</Tag>
+		<English>%D1: They have a resource we dislike (%s2)</English>
+		<French>%D1: They have a resource we dislike (%s2)</French>
+		<German>%D1: They have a resource we dislike (%s2)</German>
+		<Italian>%D1: They have a resource we dislike (%s2)</Italian>
+		<Spanish>%D1: They have a resource we dislike (%s2)</Spanish>
+		<Japanese>%D1: &#23244;&#12356;&#12394;&#36039;&#28304;&#65288;%s2&#65289;&#12434;&#25345;&#12387;&#12390;&#12356;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_PREFERENCES</Tag>
+		<English>Likes and dislikes (played by the AI)</English>
+		<French>Likes and dislikes (played by the AI)</French>
+		<German>Likes and dislikes (played by the AI)</German>
+		<Italian>Likes and dislikes (played by the AI)</Italian>
+		<Spanish>Likes and dislikes (played by the AI)</Spanish>
+		<Japanese>&#22909;&#12365;&#23244;&#12356;&#65288;AI &#12364;&#25805;&#20316;&#12377;&#12427;&#12392;&#12365;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_DISLIKED_CIVIC</Tag>
+		<English>[ICON_BULLET]Dislikes the civic %s1</English>
+		<French>[ICON_BULLET]Dislikes the civic %s1</French>
+		<German>[ICON_BULLET]Dislikes the civic %s1</German>
+		<Italian>[ICON_BULLET]Dislikes the civic %s1</Italian>
+		<Spanish>[ICON_BULLET]Dislikes the civic %s1</Spanish>
+		<Japanese>[ICON_BULLET]&#23244;&#12356;&#12394;&#31038;&#20250;&#21046;&#24230;: %s1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_DISLIKED_RELIGION</Tag>
+		<English>[ICON_BULLET]Dislikes the religion %s1</English>
+		<French>[ICON_BULLET]Dislikes the religion %s1</French>
+		<German>[ICON_BULLET]Dislikes the religion %s1</German>
+		<Italian>[ICON_BULLET]Dislikes the religion %s1</Italian>
+		<Spanish>[ICON_BULLET]Dislikes the religion %s1</Spanish>
+		<Japanese>[ICON_BULLET]&#23244;&#12356;&#12394;&#23447;&#25945;: %s1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_LIKED_BONUS</Tag>
+		<English>[ICON_BULLET]Likes the resource %s1</English>
+		<French>[ICON_BULLET]Likes the resource %s1</French>
+		<German>[ICON_BULLET]Likes the resource %s1</German>
+		<Italian>[ICON_BULLET]Likes the resource %s1</Italian>
+		<Spanish>[ICON_BULLET]Likes the resource %s1</Spanish>
+		<Japanese>[ICON_BULLET]&#22909;&#12365;&#12394;&#36039;&#28304;: %s1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_DISLIKED_BONUS</Tag>
+		<English>[ICON_BULLET]Dislikes the resource %s1</English>
+		<French>[ICON_BULLET]Dislikes the resource %s1</French>
+		<German>[ICON_BULLET]Dislikes the resource %s1</German>
+		<Italian>[ICON_BULLET]Dislikes the resource %s1</Italian>
+		<Spanish>[ICON_BULLET]Dislikes the resource %s1</Spanish>
+		<Japanese>[ICON_BULLET]&#23244;&#12356;&#12394;&#36039;&#28304;: %s1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_PREFERENCE_ATTITUDE</Tag>
+		<English>[SPACE](attitude %D1)</English>
+		<French>[SPACE](attitude %D1)</French>
+		<German>[SPACE](attitude %D1)</German>
+		<Italian>[SPACE](attitude %D1)</Italian>
+		<Spanish>[SPACE](attitude %D1)</Spanish>
+		<Japanese>&#65288;&#24907;&#24230; %D1&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_NON_MILITARY_PRODUCTION</Tag>
+		<English>[ICON_BULLET]%D1%% Production of Non-Military Units (Settlers, Workers, Missionaries, Spies...)</English>
+		<French>[ICON_BULLET]%D1%% Production of Non-Military Units (Settlers, Workers, Missionaries, Spies...)</French>
+		<German>[ICON_BULLET]%D1%% Production of Non-Military Units (Settlers, Workers, Missionaries, Spies...)</German>
+		<Italian>[ICON_BULLET]%D1%% Production of Non-Military Units (Settlers, Workers, Missionaries, Spies...)</Italian>
+		<Spanish>[ICON_BULLET]%D1%% Production of Non-Military Units (Settlers, Workers, Missionaries, Spies...)</Spanish>
+		<Japanese>[ICON_BULLET]&#36557;&#20107;&#20197;&#22806;&#12398;&#12518;&#12491;&#12483;&#12488;&#65288;&#38283;&#25299;&#32773;&#12539;&#21172;&#20685;&#32773;&#12539;&#23459;&#25945;&#24107;&#12539;&#12473;&#12497;&#12452;&#12394;&#12393;&#65289;&#12398;&#29983;&#29987;%D1%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_HELP_PROD_NON_MILITARY</Tag>
+		<English>[ICON_BULLET]%D1%%[ICON_PRODUCTION] for non-military units</English>
+		<French>[ICON_BULLET]%D1%%[ICON_PRODUCTION] for non-military units</French>
+		<German>[ICON_BULLET]%D1%%[ICON_PRODUCTION] for non-military units</German>
+		<Italian>[ICON_BULLET]%D1%%[ICON_PRODUCTION] for non-military units</Italian>
+		<Spanish>[ICON_BULLET]%D1%%[ICON_PRODUCTION] for non-military units</Spanish>
+		<Japanese>[ICON_BULLET]&#36557;&#20107;&#20197;&#22806;&#12398;&#12518;&#12491;&#12483;&#12488;&#24314;&#35373;&#12398;&#12383;&#12417;&#12395;[ICON_PRODUCTION]%D1%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_IMPROVEMENT_SPECIALISTS</Tag>
+		<English>[ICON_BULLET]+1 Free Specialist for every %d1 of this improvement around a city: %s2</English>
+		<French>[ICON_BULLET]+1 Free Specialist for every %d1 of this improvement around a city: %s2</French>
+		<German>[ICON_BULLET]+1 Free Specialist for every %d1 of this improvement around a city: %s2</German>
+		<Italian>[ICON_BULLET]+1 Free Specialist for every %d1 of this improvement around a city: %s2</Italian>
+		<Spanish>[ICON_BULLET]+1 Free Specialist for every %d1 of this improvement around a city: %s2</Spanish>
+		<Japanese>[ICON_BULLET]&#37117;&#24066;&#22287;&#12398;%s2%d1&#12363;&#25152;&#12372;&#12392;&#12395;&#12289;&#12381;&#12398;&#37117;&#24066;&#12395;&#28961;&#20767;&#12398;&#23554;&#38272;&#23478;+1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SPECIALIST_POINTS</Tag>
+		<English>[ICON_BULLET]Each %s1: %D3[ICON_GREATPEOPLE] points of %s2</English>
+		<French>[ICON_BULLET]Each %s1: %D3[ICON_GREATPEOPLE] points of %s2</French>
+		<German>[ICON_BULLET]Each %s1: %D3[ICON_GREATPEOPLE] points of %s2</German>
+		<Italian>[ICON_BULLET]Each %s1: %D3[ICON_GREATPEOPLE] points of %s2</Italian>
+		<Spanish>[ICON_BULLET]Each %s1: %D3[ICON_GREATPEOPLE] points of %s2</Spanish>
+		<Japanese>[ICON_BULLET]%s1: %s2&#12398;[ICON_GREATPEOPLE]&#20553;&#20154;&#12509;&#12452;&#12531;&#12488;%D3</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SETTLED_SPECIALIST_POINTS</Tag>
+		<English>[ICON_BULLET]Each settled %s1: %D3[ICON_GREATPEOPLE] points of %s2</English>
+		<French>[ICON_BULLET]Each settled %s1: %D3[ICON_GREATPEOPLE] points of %s2</French>
+		<German>[ICON_BULLET]Each settled %s1: %D3[ICON_GREATPEOPLE] points of %s2</German>
+		<Italian>[ICON_BULLET]Each settled %s1: %D3[ICON_GREATPEOPLE] points of %s2</Italian>
+		<Spanish>[ICON_BULLET]Each settled %s1: %D3[ICON_GREATPEOPLE] points of %s2</Spanish>
+		<Japanese>[ICON_BULLET]&#23450;&#20303;&#12375;&#12383;%s1: %s2&#12398;[ICON_GREATPEOPLE]&#20553;&#20154;&#12509;&#12452;&#12531;&#12488;%D3</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALIST_TRAIT_BIRTH_RATE</Tag>
+		<English>[ICON_BULLET]%D1[ICON_GREATPEOPLE] points of %s2 (%s3)</English>
+		<French>[ICON_BULLET]%D1[ICON_GREATPEOPLE] points of %s2 (%s3)</French>
+		<German>[ICON_BULLET]%D1[ICON_GREATPEOPLE] points of %s2 (%s3)</German>
+		<Italian>[ICON_BULLET]%D1[ICON_GREATPEOPLE] points of %s2 (%s3)</Italian>
+		<Spanish>[ICON_BULLET]%D1[ICON_GREATPEOPLE] points of %s2 (%s3)</Spanish>
+		<Japanese>[ICON_BULLET]%s2&#12398;[ICON_GREATPEOPLE]&#20553;&#20154;&#12509;&#12452;&#12531;&#12488;%D1&#65288;%s3&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_DEBT</Tag>
+		<English>[ICON_BULLET]The treasury can go below 0 at the end of a turn without a strike, down to %d1 [NUM1:turn:turns] of your expenses</English>
+		<French>[ICON_BULLET]The treasury can go below 0 at the end of a turn without a strike, down to %d1 [NUM1:turn:turns] of your expenses</French>
+		<German>[ICON_BULLET]The treasury can go below 0 at the end of a turn without a strike, down to %d1 [NUM1:turn:turns] of your expenses</German>
+		<Italian>[ICON_BULLET]The treasury can go below 0 at the end of a turn without a strike, down to %d1 [NUM1:turn:turns] of your expenses</Italian>
+		<Spanish>[ICON_BULLET]The treasury can go below 0 at the end of a turn without a strike, down to %d1 [NUM1:turn:turns] of your expenses</Spanish>
+		<Japanese>[ICON_BULLET]&#12479;&#12540;&#12531;&#12398;&#32066;&#12431;&#12426;&#12398;&#36196;&#23383;&#12391;&#22269;&#24235;&#12364;&#12510;&#12452;&#12490;&#12473;&#12395;&#12394;&#12387;&#12390;&#12418;&#12289;&#25903;&#20986;&#12398;%d1&#12479;&#12540;&#12531;&#20998;&#12414;&#12391;&#12399;&#12473;&#12488;&#12521;&#12452;&#12461;&#12364;&#36215;&#12365;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FINANCIAL_ADVISOR_DEBT_LIMIT</Tag>
+		<English>[SPACE](debt limit: %d1 [ICON_GOLD])</English>
+		<French>[SPACE](debt limit: %d1 [ICON_GOLD])</French>
+		<German>[SPACE](debt limit: %d1 [ICON_GOLD])</German>
+		<Italian>[SPACE](debt limit: %d1 [ICON_GOLD])</Italian>
+		<Spanish>[SPACE](debt limit: %d1 [ICON_GOLD])</Spanish>
+		<Japanese>&#65288;&#20511;&#37329;&#12398;&#38480;&#24230;&#38989;: %d1 [ICON_GOLD]&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_IGNORE_TECH_PREREQS_TECHS</Tag>
+		<English>[ICON_BULLET]Can research these technologies without their prerequisites, and get them in trades: %s1</English>
+		<French>[ICON_BULLET]Can research these technologies without their prerequisites, and get them in trades: %s1</French>
+		<German>[ICON_BULLET]Can research these technologies without their prerequisites, and get them in trades: %s1</German>
+		<Italian>[ICON_BULLET]Can research these technologies without their prerequisites, and get them in trades: %s1</Italian>
+		<Spanish>[ICON_BULLET]Can research these technologies without their prerequisites, and get them in trades: %s1</Spanish>
+		<Japanese>[ICON_BULLET]&#21069;&#25552;&#25216;&#34899;&#12364;&#12394;&#12367;&#12390;&#12418;&#12289;&#30740;&#31350;&#12392;&#21462;&#24341;&#12391;&#24471;&#12425;&#12428;&#12427;&#25216;&#34899;: %s1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_RIVAL_TECH_COST</Tag>
+		<English>[ICON_BULLET]%s1: %D2%% research cost for the other civilizations until this civilization has it</English>
+		<French>[ICON_BULLET]%s1: %D2%% research cost for the other civilizations until this civilization has it</French>
+		<German>[ICON_BULLET]%s1: %D2%% research cost for the other civilizations until this civilization has it</German>
+		<Italian>[ICON_BULLET]%s1: %D2%% research cost for the other civilizations until this civilization has it</Italian>
+		<Spanish>[ICON_BULLET]%s1: %D2%% research cost for the other civilizations until this civilization has it</Spanish>
+		<Japanese>[ICON_BULLET]%s1: &#12371;&#12398;&#25991;&#26126;&#12364;&#24471;&#12427;&#12414;&#12391;&#12289;&#12411;&#12363;&#12398;&#25991;&#26126;&#12398;&#30740;&#31350;&#36027; %D2%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_RIVAL_COST</Tag>
+		<English>[ICON_BULLET]%D1%% research cost until %s2 has this technology</English>
+		<French>[ICON_BULLET]%D1%% research cost until %s2 has this technology</French>
+		<German>[ICON_BULLET]%D1%% research cost until %s2 has this technology</German>
+		<Italian>[ICON_BULLET]%D1%% research cost until %s2 has this technology</Italian>
+		<Spanish>[ICON_BULLET]%D1%% research cost until %s2 has this technology</Spanish>
+		<Japanese>[ICON_BULLET]&#30740;&#31350;&#36027; %D1%%&#65288;%s2&#12364;&#12371;&#12398;&#25216;&#34899;&#12434;&#24471;&#12427;&#12414;&#12391;&#65289;</Japanese>
 	</TEXT>
 </Civ4GameText>

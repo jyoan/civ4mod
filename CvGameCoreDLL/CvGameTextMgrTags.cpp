@@ -151,6 +151,64 @@ void CvGameTextMgr::setLongCountStr(CvWString& szString, int iGameTurn)
 	szString = gDLL->getText("TXT_KEY_TIME_LONG_COUNT", szDate.GetCString());
 }
 
+// setTechHelp: RivalTechCosts of the traits (added by Trait Workshop): why the tech costs the active team more for now. A civilization
+// that the team has not met is not named
+void CvGameTextMgr::parseRivalTechCostHelp(CvWStringBuffer &szBuffer, TechTypes eTech)
+{
+	TeamTypes eTeam = GC.getGameINLINE().getActiveTeam();
+	PlayerTypes eHolder = NO_PLAYER;
+	CvWString szHolder;
+	int iModifier;
+
+	if (eTeam == NO_TEAM || GET_TEAM(eTeam).isHasTech(eTech))
+	{
+		return;
+	}
+
+	iModifier = GET_TEAM(eTeam).getRivalTechCostModifier(eTech, &eHolder);
+	if (iModifier != 0)
+	{
+		if (GET_TEAM(eTeam).isHasMet(GET_PLAYER(eHolder).getTeam()))
+		{
+			szHolder = GET_PLAYER(eHolder).getCivilizationShortDescription();
+		}
+		else
+		{
+			szHolder = gDLL->getText("TXT_KEY_TOPCIVS_UNKNOWN");
+		}
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_TECH_RIVAL_COST", iModifier, szHolder.GetCString()));
+	}
+}
+
+// parseSpecialistHelp: SpecialistGreatPeoplePoints of the traits of the owner of the city, or of the active player (added by Trait
+// Workshop)
+void CvGameTextMgr::parseSpecialistTraitPointsHelp(CvWStringBuffer &szHelpString, SpecialistTypes eSpecialist, const CvCity* pCity)
+{
+	PlayerTypes ePlayer = (pCity != NULL) ? pCity->getOwnerINLINE() : GC.getGameINLINE().getActivePlayer();
+	int iI, iJ;
+
+	if (ePlayer == NO_PLAYER)
+	{
+		return;
+	}
+
+	const std::vector<TraitTypes>& aeTraits = GET_PLAYER(ePlayer).getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
+	{
+		const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+		for (iJ = 0; iJ < kTrait.getNumSpecialistGreatPeoplePoints(); iJ++)
+		{
+			const SpecialistGreatPeoplePoint& kPoint = kTrait.getSpecialistGreatPeoplePoint(iJ);
+			if (kPoint.iSpecialist == eSpecialist)
+			{
+				szHelpString.append(NEWLINE);
+				szHelpString.append(gDLL->getText("TXT_KEY_SPECIALIST_TRAIT_BIRTH_RATE", kPoint.iPoints, GC.getUnitClassInfo((UnitClassTypes)kPoint.iUnitClass).getTextKeyWide(), kTrait.getTextKeyWide()));
+			}
+		}
+	}
+}
+
 // City effects of the specialist (added by Trait Workshop). The lines of the same effects of the buildings are reused
 void CvGameTextMgr::parseSpecialistCityEffectsHelp(CvWStringBuffer &szHelpString, SpecialistTypes eSpecialist)
 {
@@ -2953,6 +3011,42 @@ void CvGameTextMgr::getAttitudeStringModParts(CvWStringBuffer& szBuffer, PlayerT
 		szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_DENOUNCED", iAttitudeChange).GetCString());
 		szBuffer.append(NEWLINE);
 		szBuffer.append(szTempBuffer);
+	}
+
+	// DislikedCivics, DislikedReligions and BonusPreferences of the leader of this player (added by Trait Workshop): a line for each
+	const CvLeaderHeadInfo& kLeader = GC.getLeaderHeadInfo(kPlayer.getPersonalityType());
+	const wchar* szName;
+	const char* szKey;
+	int iType;
+	int iI, iJ;
+	for (iI = 0; iI < NUM_LEADER_PREFERENCE_TYPES; iI++)
+	{
+		for (iJ = 0; iJ < kLeader.getNumPreferences(iI); iJ++)
+		{
+			iAttitudeChange = kPlayer.AI_getPreferenceAttitude(eTargetPlayer, (LeaderPreferenceTypes)iI, iJ);
+			if ((iPass == 0) ? (iAttitudeChange > 0) : (iAttitudeChange < 0))
+			{
+				iType = kLeader.getPreferenceType(iI, iJ);
+				switch (iI)
+				{
+				case LEADER_PREFERENCE_CIVIC:
+					szKey = "TXT_KEY_MISC_ATTITUDE_DISLIKED_CIVIC";
+					szName = GC.getCivicInfo((CivicTypes)iType).getTextKeyWide();
+					break;
+				case LEADER_PREFERENCE_RELIGION:
+					szKey = "TXT_KEY_MISC_ATTITUDE_DISLIKED_RELIGION";
+					szName = GC.getReligionInfo((ReligionTypes)iType).getTextKeyWide();
+					break;
+				default:
+					szKey = ((iAttitudeChange > 0) ? "TXT_KEY_MISC_ATTITUDE_LIKED_BONUS" : "TXT_KEY_MISC_ATTITUDE_DISLIKED_BONUS");
+					szName = GC.getBonusInfo((BonusTypes)iType).getTextKeyWide();
+					break;
+				}
+				szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText(szKey, iAttitudeChange, szName).GetCString());
+				szBuffer.append(NEWLINE);
+				szBuffer.append(szTempBuffer);
+			}
+		}
 	}
 }
 

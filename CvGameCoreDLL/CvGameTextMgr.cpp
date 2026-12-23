@@ -332,7 +332,14 @@ void CvGameTextMgr::setGoldStr(CvWString& szString, PlayerTypes ePlayer)
 {
 	if (GET_PLAYER(ePlayer).getGold() < 0)
 	{
-		szString.Format(L"%c: " SETCOLR L"%d" SETCOLR, GC.getCommerceInfo(COMMERCE_GOLD).getChar(), TEXT_COLOR("COLOR_NEGATIVE_TEXT"), GET_PLAYER(ePlayer).getGold());
+		// iDebtTurns of the traits (changed by Trait Workshop): "-240/-300", the debt and its limit. The format of BtS ended with a second
+		// SETCOLR that had no values, so the rest of the line got a random colour
+		szString.Format(L"%c: " SETCOLR L"%d", GC.getCommerceInfo(COMMERCE_GOLD).getChar(), TEXT_COLOR("COLOR_NEGATIVE_TEXT"), GET_PLAYER(ePlayer).getGold());
+		if (GET_PLAYER(ePlayer).getDebtLimit() > 0)
+		{
+			szString += CvWString::format(L"/-%d", GET_PLAYER(ePlayer).getDebtLimit());
+		}
+		szString += ENDCOLR;
 	}
 	else
 	{
@@ -3806,6 +3813,7 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 			szHelpString.append(NEWLINE);
 			szHelpString.append(gDLL->getText("TXT_KEY_SPECIALIST_BIRTH_RATE", GC.getSpecialistInfo(eSpecialist).getGreatPeopleRateChange()));
 		}
+		parseSpecialistTraitPointsHelp(szHelpString, eSpecialist, pCity);	// SpecialistGreatPeoplePoints of the traits (added by Trait Workshop)
 
 		if (!CvWString(GC.getSpecialistInfo(eSpecialist).getHelp()).empty() && !bCivilopediaText)
 		{
@@ -5260,6 +5268,8 @@ void CvGameTextMgr::setTechHelp(CvWStringBuffer &szBuffer, TechTypes eTech, bool
 	{
 		szBuffer.append(CvWString::format(L"%s%s", NEWLINE, GC.getTechInfo(eTech).getHelp()).c_str());
 	}
+
+	parseRivalTechCostHelp(szBuffer, eTech);	// RivalTechCosts of the traits (added by Trait Workshop)
 
 	if (!bCivilopediaText)
 	{
@@ -11650,6 +11660,7 @@ void CvGameTextMgr::setProductionHelp(CvWStringBuffer &szBuffer, CvCity& city)
 				iBaseModifier += iMilitaryMod;
 			}
 		}
+		iBaseModifier += setNonMilitaryProductionHelp(szBuffer, city, eUnit);	// iNonMilitaryProductionModifier of the traits (added by Trait Workshop)
 
 		// Bonus
 		for (int i = 0; i < GC.getNumBonusInfos(); i++)
@@ -14151,6 +14162,7 @@ void CvGameTextMgr::setEspionageCostHelp(CvWStringBuffer &szBuffer, EspionageMis
 	}
 
 	setEspionageCostHelpGreatPerson(szBuffer, kMission, kPlayer, pPlot, iExtraData);	// added by Trait Workshop: killing and kidnapping great people (CvGameTextMgrTags.cpp)
+	setEspionageCostHelpSmuggle(szBuffer, eMission, kPlayer, eTargetPlayer, pPlot);	// added by Trait Workshop: SmuggleBonuses (CvSmuggling.cpp)
 
 	if (kMission.getCityPoisonWaterCounter() > 0)
 	{

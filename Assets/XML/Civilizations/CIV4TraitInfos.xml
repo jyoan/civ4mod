@@ -2512,6 +2512,67 @@
 				</FreePromotionSet>
 			</FreePromotionSets>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_CIVILIAN</Type>
+			<Description>TXT_KEY_TRAIT_TEST_CIVILIAN</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_CIVILIAN_SHORT</ShortDescription>
+			<SpecialistGreatPeoplePoints>
+				<SpecialistGreatPeoplePoint>
+					<SpecialistType>SPECIALIST_GREAT_SCIENTIST</SpecialistType>
+					<UnitClassType>UNITCLASS_SCIENTIST</UnitClassType>
+					<iGreatPeoplePoints>5</iGreatPeoplePoints>
+				</SpecialistGreatPeoplePoint>
+				<SpecialistGreatPeoplePoint>
+					<SpecialistType>SPECIALIST_GREAT_GENERAL</SpecialistType>
+					<UnitClassType>UNITCLASS_GREAT_GENERAL</UnitClassType>
+					<iGreatPeoplePoints>7</iGreatPeoplePoints>
+				</SpecialistGreatPeoplePoint>
+				<SpecialistGreatPeoplePoint>
+					<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
+					<UnitClassType>UNITCLASS_ENGINEER</UnitClassType>
+					<iGreatPeoplePoints>2</iGreatPeoplePoints>
+				</SpecialistGreatPeoplePoint>
+			</SpecialistGreatPeoplePoints>
+			<ImprovementSpecialistThresholds>
+				<ImprovementSpecialistThreshold>
+					<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
+					<iThreshold>3</iThreshold>
+				</ImprovementSpecialistThreshold>
+				<ImprovementSpecialistThreshold>
+					<ImprovementType>IMPROVEMENT_MINE</ImprovementType>
+					<iThreshold>2</iThreshold>
+				</ImprovementSpecialistThreshold>
+			</ImprovementSpecialistThresholds>
+			<iNonMilitaryProductionModifier>44</iNonMilitaryProductionModifier>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_DEBT</Type>
+			<Description>TXT_KEY_TRAIT_TEST_DEBT</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_DEBT_SHORT</ShortDescription>
+			<iDebtTurns>3</iDebtTurns>
+			<iBaseFreeUnits>-30</iBaseFreeUnits>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_TECH_SECRET</Type>
+			<Description>TXT_KEY_TRAIT_TEST_TECH_SECRET</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_TECH_SECRET_SHORT</ShortDescription>
+			<IgnoreTechPrereqs>
+				<Techs>
+					<TechType>TECH_COMPASS</TechType>
+					<TechType>TECH_PHILOSOPHY</TechType>
+				</Techs>
+			</IgnoreTechPrereqs>
+			<RivalTechCosts>
+				<RivalTechCost>
+					<TechType>TECH_COMPASS</TechType>
+					<iModifier>150</iModifier>
+				</RivalTechCost>
+				<RivalTechCost>
+					<TechType>TECH_ANIMAL_HUSBANDRY</TechType>
+					<iModifier>40</iModifier>
+				</RivalTechCost>
+			</RivalTechCosts>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
 			<Type>TRAIT_BUSHIDO</Type>

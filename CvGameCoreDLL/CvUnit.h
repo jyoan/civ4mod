@@ -106,6 +106,7 @@ public:
 	bool doSpreadReligionEvent(CvCity* pCity, ReligionTypes eReligion);			// false if an Action removed the unit
 	bool doSpreadCorporationEvent(CvCity* pCity, CorporationTypes eCorporation);	// false if an Action removed the unit
 	CvActionRecordList& getActionRecords();		// the counts of the Actions
+	const CvActionRecordList& getActionRecords() const;
 	void updateAirCombat(bool bQuick = false);
 	void updateAirStrike(CvPlot* pPlot, bool bQuick, bool bFinish);
 

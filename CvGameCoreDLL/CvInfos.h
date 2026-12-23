@@ -740,6 +740,7 @@ public:
 	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 	void initTraitWorkshop();
 	void readTraitWorkshop(CvXMLLoadUtility* pXML);
+	int getAIWeight() const;	// added by Trait Workshop: iAIWeight (CvInfoTags.cpp)
 	void readPass2TraitWorkshop(CvXMLLoadUtility* pXML);
 	void readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag = SAVE_FLAG_TRAIT_WORKSHOP_BLOCK);
 	void writeTraitWorkshop(FDataStreamBase* stream);
@@ -819,6 +820,7 @@ protected:
 	int m_iPillageHealPercent;	// added by Trait Workshop
 	int m_iPillageExperience;	// added by Trait Workshop
 	CvUnitEvents m_kEvents;	// added by Trait Workshop
+	int m_iAIWeight;	// added by Trait Workshop
 	std::vector<int> m_aiImpassablePlotPassageTerrain;
 	std::vector<int> m_aiImpassablePlotPassageFeature;
 	std::vector<int> m_aiImpassablePlotPassageDamage;
@@ -3798,6 +3800,7 @@ public:
 	void initTraitWorkshop();
 	void uninitTraitWorkshop();
 	void readTraitWorkshop(CvXMLLoadUtility* pXML);
+	int getAIWeight() const;	// added by Trait Workshop: iAIWeight (CvInfoTags.cpp)
 	void readPass2TraitWorkshop(CvXMLLoadUtility* pXML);
 	void readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag = SAVE_FLAG_TRAIT_WORKSHOP_BLOCK);
 	void writeTraitWorkshop(FDataStreamBase* stream);
@@ -3886,6 +3889,7 @@ protected:
 
 	CvImprovementBonusInfo* m_paImprovementBonus;
 	CvInfoEvents m_kEvents;	// added by Trait Workshop
+	int m_iAIWeight;	// added by Trait Workshop
 
 };
 
@@ -4450,6 +4454,14 @@ protected:
 //
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 class CvArtInfoLeaderhead;
+// An item of DislikedCivics, DislikedReligions or BonusPreferences of a leader (added by Trait Workshop)
+struct LeaderPreference
+{
+	int iType;			// the civic, religion or bonus
+	int iAttitude;		// the attitude of the AI leader toward a player with it
+	int iValuePercent;	// the value it has for the AI leader; 100: no change
+};
+
 class CvLeaderHeadInfo :
 	public CvInfoBase
 {
@@ -4559,9 +4571,20 @@ public:
 	const TCHAR* getLeaderHead() const;
 	const TCHAR* getButton() const;
 
+	// DislikedCivics, DislikedReligions and BonusPreferences (added by Trait Workshop): iList is a LeaderPreferenceTypes
+	int getNumPreferences(int iList) const;				// Exposed to Python
+	int getPreferenceType(int iList, int i) const;				// Exposed to Python
+	int getPreferenceAttitude(int iList, int i) const;				// Exposed to Python
+	int getPreferenceValuePercent(int iList, int iType) const;				// Exposed to Python: 100 if iType is not in the list
+
 	void write(FDataStreamBase* stream);
 	void read(FDataStreamBase* stream);
 	bool read(CvXMLLoadUtility* pXML);
+
+	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
+	void readTraitWorkshop(CvXMLLoadUtility* pXML);
+	void readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag = SAVE_FLAG_TRAIT_WORKSHOP_BLOCK);
+	void writeTraitWorkshop(FDataStreamBase* stream);
 
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
@@ -4658,6 +4681,8 @@ protected:
 	int* m_piDiploPeaceMusicScriptIds;
 	int* m_piDiploWarIntroMusicScriptIds;
 	int* m_piDiploWarMusicScriptIds;
+
+	std::vector<LeaderPreference> m_aPreferences[NUM_LEADER_PREFERENCE_TYPES];	// added by Trait Workshop
 
 };
 
@@ -5006,6 +5031,7 @@ public:
 	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 	void initTraitWorkshop();
 	void readTraitWorkshop(CvXMLLoadUtility* pXML);
+	int getAIWeight() const;	// added by Trait Workshop: iAIWeight (CvInfoTags.cpp)
 
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
@@ -5040,6 +5066,7 @@ protected:
 	std::vector<int> m_aiPrereqOrTraits;	// added by Trait Workshop
 	int m_iRelocateDirection;	// added by Trait Workshop
 	CvInfoEvents m_kEvents;	// added by Trait Workshop
+	int m_iAIWeight;	// added by Trait Workshop
 
 };
 
@@ -5107,7 +5134,9 @@ public:
 	const TCHAR* getActionPyCondition(int i) const;	// Exposed to Python
 
 	bool read(CvXMLLoadUtility* pXML);
+	void initTraitWorkshop();		// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 	void readTraitWorkshop(CvXMLLoadUtility* pXML);		// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
+	int getAIWeight() const;	// added by Trait Workshop: iAIWeight (CvInfoTags.cpp)
 
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
@@ -5135,6 +5164,7 @@ protected:
 
 	CvString m_szFontSymbolOf;	// added by Trait Workshop
 	CvInfoEvents m_kEvents;	// added by Trait Workshop
+	int m_iAIWeight;	// added by Trait Workshop
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -5200,13 +5230,16 @@ public:
 	const TCHAR* getActionPyCondition(int i) const;	// Exposed to Python
 
 	bool read(CvXMLLoadUtility* pXML);
+	void initTraitWorkshop();		// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 	void readTraitWorkshop(CvXMLLoadUtility* pXML);		// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
+	int getAIWeight() const;	// added by Trait Workshop: iAIWeight (CvInfoTags.cpp)
 
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
 	std::vector<int> m_aiPrereqOrTraits;	// added by Trait Workshop
 	CvString m_szFontSymbolOf;	// added by Trait Workshop
 	CvInfoEvents m_kEvents;	// added by Trait Workshop
+	int m_iAIWeight;	// added by Trait Workshop
 
 	int m_iChar;					
 	int m_iHeadquarterChar;	
@@ -5276,6 +5309,15 @@ const int NUM_CONDITION_TYPES = 6;		// ConditionalFreeTrait::readConditions
 //  DESC:   
 //
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// An item of SpecialistGreatPeoplePoints of the traits (added by Trait Workshop): each specialist gives the city points for the great
+// person of the unit class. BtS has these points in the specialist (GreatPeopleUnitClass), and none for the settled great people
+struct SpecialistGreatPeoplePoint
+{
+	int iSpecialist;
+	int iUnitClass;
+	int iPoints;
+};
+
 // An item of Hurrys of the traits (added by Trait Workshop): the player can hurry this way without the civic that allows it, for
 // the items the flags name (no flag: units and buildings; several flags: any of them), with the cost modifier and the
 // experience of a hurried unit
@@ -5497,6 +5539,7 @@ public:
 	int getTributeDemandTurns() const;				// Exposed to Python: iTributeDemandTurns (added by Trait Workshop)
 	int getGoldInterestPercent() const;				// Exposed to Python
 	int getGoldInterestMax() const;					// Exposed to Python
+	int getDebtTurns() const;						// Exposed to Python: iDebtTurns (added by Trait Workshop)
 	int getPeaceAngerPerTurn() const;				// Exposed to Python
 	int getPeaceAngerDecayPerTurn() const;			// Exposed to Python
 	int getPeaceAngerMax() const;					// Exposed to Python
@@ -5527,6 +5570,10 @@ public:
 	int getKnownTechCostLimit() const;				// Exposed to Python
 	int getKnownTechCostUnknownModifier() const;	// Exposed to Python (added by Trait Workshop)
 	int getIgnoreTechPrereqEras() const;			// Exposed to Python (added by Trait Workshop)
+	bool isIgnoreTechPrereq(int iTech) const;		// Exposed to Python: IgnoreTechPrereqs/Techs (added by Trait Workshop)
+	const std::vector<int>& getIgnoreTechPrereqTechs() const;	// added by Trait Workshop
+	int getRivalTechCostModifier(int iTech) const;	// Exposed to Python: RivalTechCosts, 0 = none (added by Trait Workshop)
+	bool isAnyRivalTechCostModifier() const;	// added by Trait Workshop
 	bool isConquestHeal() const;					// Exposed to Python
 	bool isStackCityDefense() const;				// Exposed to Python
 	bool isRevealWonderProduction() const;			// Exposed to Python
@@ -5652,6 +5699,13 @@ public:
 	int getExpOutsideBordersChange() const;		// Exposed to Python
 	int getWeLoveTheKingChance() const;			// Exposed to Python
 	int getSpecialistSlotChange(int iSpecialist) const;	// Exposed to Python: -1 (negative) = no limit
+	int getNumSpecialistGreatPeoplePoints() const;	// Exposed to Python: SpecialistGreatPeoplePoints (added by Trait Workshop)
+	const SpecialistGreatPeoplePoint& getSpecialistGreatPeoplePoint(int i) const;
+	int getSpecialistGreatPeopleSpecialist(int i) const;	// Exposed to Python
+	int getSpecialistGreatPeopleUnitClass(int i) const;	// Exposed to Python
+	int getSpecialistGreatPeoplePoints(int i) const;	// Exposed to Python
+	int getImprovementSpecialistThreshold(int iImprovement) const;	// Exposed to Python: ImprovementSpecialistThresholds, 0 = none (added by Trait Workshop)
+	bool isAnyImprovementSpecialistThreshold() const;	// added by Trait Workshop
 	int getImprovedBonusYieldChange(int iBonus, int iYield) const;	// Exposed to Python
 	int getHappyYieldPercent(int i) const;		// Exposed to Python
 	int* getHappyYieldPercentArray() const;
@@ -5713,6 +5767,7 @@ public:
 	int getFreeMilitaryUnitsPopulationPercent() const;	// Exposed to Python (added by Trait Workshop)
 	int getGoldPerUnit() const;	// Exposed to Python (added by Trait Workshop)
 	int getGoldPerMilitaryUnit() const;	// Exposed to Python (added by Trait Workshop)
+	int getNonMilitaryProductionModifier() const;	// Exposed to Python (added by Trait Workshop)
 	int getUnitUpkeepModifier() const;	// Exposed to Python (added by Trait Workshop)
 	int getUnitSupplyModifier() const;	// Exposed to Python (added by Trait Workshop)
 	int getCorporationMaintenanceModifier() const;	// Exposed to Python (added by Trait Workshop)
@@ -5997,6 +6052,7 @@ protected:
 
 	int m_iGoldInterestPercent;
 	int m_iGoldInterestMax;
+	int m_iDebtTurns;	// added by Trait Workshop
 	int m_iPeaceAngerPerTurn;
 	int m_iPeaceAngerDecayPerTurn;
 	int m_iPeaceAngerMax;
@@ -6029,6 +6085,8 @@ protected:
 	int m_iKnownTechCostLimit;	// added by Trait Workshop
 	int m_iKnownTechCostUnknownModifier;	// added by Trait Workshop
 	int m_iIgnoreTechPrereqEras;	// added by Trait Workshop
+	std::vector<int> m_aiIgnoreTechPrereqTechs;	// added by Trait Workshop: IgnoreTechPrereqs/Techs
+	std::vector<int> m_aiRivalTechCostModifier;	// added by Trait Workshop: RivalTechCosts, [tech], empty when not set
 	bool m_bConquestHeal;	// added by Trait Workshop
 	bool m_bStackCityDefense;	// added by Trait Workshop
 	bool m_bRevealWonderProduction;	// added by Trait Workshop
@@ -6142,6 +6200,10 @@ protected:
 	int m_iExpOutsideBordersChange;	// added by Trait Workshop
 	int m_iWeLoveTheKingChance;	// added by Trait Workshop
 	std::vector<int> m_aiSpecialistSlotChange;	// added by Trait Workshop: [specialist], empty when not set
+	std::vector<SpecialistGreatPeoplePoint> m_aSpecialistGreatPeoplePoints;	// added by Trait Workshop: SpecialistGreatPeoplePoints
+	std::vector<int> m_aiImprovementSpecialistThreshold;	// added by Trait Workshop: ImprovementSpecialistThresholds, [improvement], empty when not set
+	std::vector<CvString> m_aszImprovementSpecialistTypes;	// added by Trait Workshop: the same from the XML, until readPass3()
+	std::vector<int> m_aiImprovementSpecialistValues;
 	std::vector< std::vector<int> > m_aaiImprovedBonusYieldChange;	// added by Trait Workshop: [bonus][yield], empty when not set
 	std::vector<CvString> m_aszImprovedBonusYieldChangeTypes;	// as strings until readPass3() (bonuses are loaded after traits)
 	std::vector< std::vector<int> > m_aaiImprovedBonusYieldChangeValues;
@@ -6185,6 +6247,7 @@ protected:
 	int m_iFreeMilitaryUnitsPopulationPercent;	// added by Trait Workshop
 	int m_iGoldPerUnit;	// added by Trait Workshop
 	int m_iGoldPerMilitaryUnit;	// added by Trait Workshop
+	int m_iNonMilitaryProductionModifier;	// added by Trait Workshop
 	int m_iUnitUpkeepModifier;	// added by Trait Workshop
 	int m_iUnitSupplyModifier;	// added by Trait Workshop
 	int m_iCorporationMaintenanceModifier;	// added by Trait Workshop
@@ -8366,6 +8429,7 @@ public:
 	bool isSwitchAnyCivic() const;	// added by Trait Workshop
 	bool isSwitchAnyReligion() const;	// added by Trait Workshop
 	bool isSwitchNoReligion() const;	// added by Trait Workshop
+	const std::vector<int>& getSmuggleBonusesVector() const;	// added by Trait Workshop
 
 	bool read(CvXMLLoadUtility* pXML);
 
@@ -8416,6 +8480,7 @@ protected:
 	bool m_bSwitchAnyCivic;	// added by Trait Workshop
 	bool m_bSwitchAnyReligion;	// added by Trait Workshop
 	bool m_bSwitchNoReligion;	// added by Trait Workshop
+	std::vector<int> m_aiSmuggleBonuses;	// added by Trait Workshop
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

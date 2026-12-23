@@ -66,6 +66,40 @@ void CvTeam::doWarPeaceTraitPythonHooks(TeamTypes eTeam, bool bWar)
 	}
 }
 
+// RivalTechCosts of the traits of the other teams (added by Trait Workshop): the % of the research cost of eTech, 0 if none, while a
+// player with the trait is alive and does not have the tech yet, whether the teams have met or not. With several of them the highest %
+// counts. peHolder: the player with that trait (NO_PLAYER if none), for the text
+int CvTeam::getRivalTechCostModifier(TechTypes eTech, PlayerTypes* peHolder) const
+{
+	PlayerTypes eHolder = NO_PLAYER;
+	int iBest = 0;
+	int iModifier;
+	int iI;
+
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlayer& kHolder = GET_PLAYER((PlayerTypes)iI);
+		if (!kHolder.isAlive() || kHolder.getTeam() == getID() || kHolder.isMinorCiv() || kHolder.isObserver() || GET_TEAM(kHolder.getTeam()).isHasTech(eTech))
+		{
+			continue;
+		}
+
+		iModifier = kHolder.getRivalTechCostModifier(eTech);
+		if (iModifier != 0 && (eHolder == NO_PLAYER || iModifier > iBest))
+		{
+			iBest = iModifier;
+			eHolder = (PlayerTypes)iI;
+		}
+	}
+
+	if (peHolder != NULL)
+	{
+		*peHolder = eHolder;
+	}
+
+	return iBest;
+}
+
 // KnownTechCost/iModifier, KnownTechCost/iLimit and KnownTechCost/iUnknownModifier of the traits of the members (added by Trait Workshop):
 // the % of the research cost of eTech, 0 if none. The other alive teams of full civilizations that this team has met and that have
 // the tech are counted; iUnknownModifier is used when there is none. The member with the lowest % counts
