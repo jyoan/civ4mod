@@ -740,7 +740,7 @@ public:
 	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 	void initTraitWorkshop();
 	void readTraitWorkshop(CvXMLLoadUtility* pXML);
-	int getAIWeight() const;	// added by Trait Workshop: iAIWeight (CvInfoBlocks.cpp)
+	int getAIWeight() const;	// added by Trait Workshop: iAIWeight (CvInfoTags.cpp)
 	void readPass2TraitWorkshop(CvXMLLoadUtility* pXML);
 	void readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag = SAVE_FLAG_TRAIT_WORKSHOP_BLOCK);
 	void writeTraitWorkshop(FDataStreamBase* stream);
@@ -3800,7 +3800,7 @@ public:
 	void initTraitWorkshop();
 	void uninitTraitWorkshop();
 	void readTraitWorkshop(CvXMLLoadUtility* pXML);
-	int getAIWeight() const;	// added by Trait Workshop: iAIWeight (CvInfoBlocks.cpp)
+	int getAIWeight() const;	// added by Trait Workshop: iAIWeight (CvInfoTags.cpp)
 	void readPass2TraitWorkshop(CvXMLLoadUtility* pXML);
 	void readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag = SAVE_FLAG_TRAIT_WORKSHOP_BLOCK);
 	void writeTraitWorkshop(FDataStreamBase* stream);
@@ -5031,7 +5031,7 @@ public:
 	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 	void initTraitWorkshop();
 	void readTraitWorkshop(CvXMLLoadUtility* pXML);
-	int getAIWeight() const;	// added by Trait Workshop: iAIWeight (CvInfoBlocks.cpp)
+	int getAIWeight() const;	// added by Trait Workshop: iAIWeight (CvInfoTags.cpp)
 
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
@@ -5136,7 +5136,7 @@ public:
 	bool read(CvXMLLoadUtility* pXML);
 	void initTraitWorkshop();		// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 	void readTraitWorkshop(CvXMLLoadUtility* pXML);		// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
-	int getAIWeight() const;	// added by Trait Workshop: iAIWeight (CvInfoBlocks.cpp)
+	int getAIWeight() const;	// added by Trait Workshop: iAIWeight (CvInfoTags.cpp)
 
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
@@ -5232,7 +5232,7 @@ public:
 	bool read(CvXMLLoadUtility* pXML);
 	void initTraitWorkshop();		// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
 	void readTraitWorkshop(CvXMLLoadUtility* pXML);		// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
-	int getAIWeight() const;	// added by Trait Workshop: iAIWeight (CvInfoBlocks.cpp)
+	int getAIWeight() const;	// added by Trait Workshop: iAIWeight (CvInfoTags.cpp)
 
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:

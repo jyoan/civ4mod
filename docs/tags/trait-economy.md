@@ -167,7 +167,7 @@
 - 借りた分では買い物できない。BtS の「資金が足りるか」の判定のまま。金のかからないもの（人口の緊急生産・無料のアップグレード・無料の企業の拡大）は、マイナスでもできるように判定を直した（`CvCity::canHurry`・`canHurryUnit`・`canHurryBuilding`、`CvUnit::canUpgrade`・`canSpreadCorporation`）。
 - 税率の自動調整（`CvPlayer::verifyGoldCommercePercent`）も、人間のプレイヤーでは −限度額までは働かない。
 - AI には特別なことはしない。わざと借金をせず（税率の自動調整は 0 のまま）、赤字の間ストライキにならないだけ。
-- 表示: 画面左上の金が「-240/-300」（借金/限度額。`CvGameTextMgr::setGoldStr`）、財務担当相の国庫の行に「（借金の限度額: 300）」（`CvFinanceAdvisor.py`、`TXT_KEY_FINANCIAL_ADVISOR_DEBT_LIMIT`）。
+- 表示: 画面左上の金が赤で「-240/-300」（借金/限度額。`CvGameTextMgr::setGoldStr`。マイナスのときの BtS の書式は、最後の `SETCOLR` に渡す値がなく、後ろの文字の色がでたらめになるので、`ENDCOLR` に直した）、財務担当相の国庫の行に「（借金の限度額: 300）」（`CvFinanceAdvisor.py`、`TXT_KEY_FINANCIAL_ADVISOR_DEBT_LIMIT`）。
 - イベントの大恐慌（全員の国庫の 1/4）は、借金を減らさない（`CvRandomEventInterface.py`）。
 - 説明文: `TXT_KEY_TRAIT_DEBT`
 - Python: `CvTraitInfo.getDebtTurns()`、`CyPlayer.getDebtLimit()`
