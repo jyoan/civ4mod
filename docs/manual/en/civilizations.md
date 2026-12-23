@@ -26,7 +26,7 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 | [Ethiopia](#ethiopia) | **Highland Kingdom**<br>Every city on a hill. Cities that are easy to defend, and fast religious buildings in hilly land. | Zara Yaqob: King of Faith |
 | [France](#france) | **Revolution**<br>Changing civics pays. The price of anarchy becomes a golden age, and the defense holds during it. | Louis XIV: Sun King<br>Napoleon: Grande Armee<br>De Gaulle: Resistance |
 | [Germany](#germany) | **Industrialization**<br>Strategic resources become industry. The more resources you hold, the more the whole country produces. | Frederick: Miracle of the House of Brandenburg<br>Bismarck: Blood and Iron |
-| [Greece](#greece) | **Agora**<br>Specialist cities are one step stronger. Settling great people pays off better. | Alexander: Orientalism<br>Pericles: Age of Pericles |
+| [Greece](#greece) | **Agora**<br>Specialist cities are one step stronger. Settling great people pays off better. | Alexander: Cosmopolitanism<br>Pericles: Age of Pericles |
 | [Holy Rome](#holy-rome) | **Imperial Estates**<br>The only civilization that starts with an ally. Play the emperor who holds the princes together. | Charlemagne: Twelve Paladins<br>Frederick II: Stupor Mundi |
 | [Inca](#inca) | **People of the Andes**<br>Peaks, which nobody uses, become tiles to work. The more mountainous the land, the better. | Huayna Capac: Qhapaq Nan<br>Pachacuti: Tawantinsuyu |
 | [India](#india) | **Many Faiths**<br>All religions are welcome. The more religions a city has, the richer it is. | Asoka: Edicts of Dhamma<br>Gandhi: Satyagraha |
@@ -42,7 +42,7 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 | [Persia](#persia) | **Golden Empire**<br>Golden ages as a weapon. Every golden age sends in a fast and strong army. | Cyrus: King of the Four Quarters<br>Darius I: Daric |
 | [Portugal](#portugal) | **Age of Discovery**<br>Just finding the lands beyond the sea pays. Exploration itself is income. | Joao II: Explorer King |
 | [Rome](#rome) | **Appian Way**<br>All roads lead to Rome. Founding cities builds the road network, and the army moves fast across the country. | Julius Caesar: Veni, Vidi, Vici<br>Augustus Caesar: The Glory of Rome |
-| [Russia](#russia) | **Vast Land**<br>Cold land becomes strength. Fewer but larger cities with wide areas. | Peter: Grand Embassy<br>Catherine: Enlightened Absolutism<br>Stalin: Cheka |
+| [Russia](#russia) | **Vast Land**<br>Cold land becomes strength. Fewer but larger cities with wide areas. | Peter: Grand Embassy<br>Catherine: Enlightened Absolutism<br>Stalin: NKVD |
 | [Spain](#spain) | **New World Exploration**<br>A civilization that grows by colonizing a new continent. Cities beyond the sea start already grown. | Isabella: Reconquista |
 | [Sumeria](#sumeria) | **Between the Rivers**<br>Land between rivers grows rich. Strong in a land of many rivers like Mesopotamia. | Gilgamesh: Walls of Uruk |
 | [Vikings](#vikings) | **Longship**<br>Raiding inland up the rivers. Mobility with no border between sea and land. | Ragnar: Raiding |
@@ -242,7 +242,7 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 - Effect: specialists yield more: engineers +1 production, priests +1 commerce, scientists +1 research, merchants +1 gold, artists +1 culture and so on. Settled great engineers and great prophets give more.
 - In short: specialist cities are one step stronger. Settling great people pays off better.
 
-**Alexander** (Philosophical, Aggressive): **Orientalism** (`TRAIT_ORIENTALISM`)
+**Alexander** (Philosophical, Aggressive): **Cosmopolitanism** (`TRAIT_ORIENTALISM`; called Orientalism in 2.0)
 - Effect: conquering a city lets you build the unique units and unique buildings of its civilization.
 - In short: a king who takes in the cultures he conquers. Every war adds to what you can build.
 
@@ -446,7 +446,7 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 - Effect: great people (Great Artists) can be bought with gold from the great person bar of the city screen. +100% revolt chance in foreign cities where your culture is stronger, and they flip at the first revolt.
 - In short: an empress who takes cities by culture. Buy artists with gold and pull the border cities over.
 
-**Stalin** (Industrious, Aggressive): **Cheka** (`TRAIT_CHEKA`)
+**Stalin** (Industrious, Aggressive): **NKVD** (`TRAIT_CHEKA`; called Cheka in 2.0)
 - Effect: +25% espionage points. The unique unit Chekist replaces the Spy. The process "Espionage" (production into espionage points) and the missions to kill or kidnap a great person and to force a civic or a religion are available. Espionage points made before the first contact with another civilization are kept.
 - In short: a leader who moves other countries by espionage. With missions no one else can use, he can change the civics and religion of others.
 
