@@ -73,6 +73,7 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("isBarbarianUseBonuses", &CvTraitInfo::isBarbarianUseBonuses, "bool ()")
 		.def("isBarbarianSpawnInSight", &CvTraitInfo::isBarbarianSpawnInSight, "bool ()")
 		.def("getNonMilitaryProductionModifier", &CvTraitInfo::getNonMilitaryProductionModifier, "int () - (added by Trait Workshop)")
+		.def("getDebtTurns", &CvTraitInfo::getDebtTurns, "int () - iDebtTurns (added by Trait Workshop)")
 		.def("getUnitUpkeepModifier", &CvTraitInfo::getUnitUpkeepModifier, "int ()")
 		.def("getUnitSupplyModifier", &CvTraitInfo::getUnitSupplyModifier, "int ()")
 		.def("isStackCityDefense", &CvTraitInfo::isStackCityDefense, "bool ()")

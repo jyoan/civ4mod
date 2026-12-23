@@ -5539,6 +5539,7 @@ public:
 	int getTributeDemandTurns() const;				// Exposed to Python: iTributeDemandTurns (added by Trait Workshop)
 	int getGoldInterestPercent() const;				// Exposed to Python
 	int getGoldInterestMax() const;					// Exposed to Python
+	int getDebtTurns() const;						// Exposed to Python: iDebtTurns (added by Trait Workshop)
 	int getPeaceAngerPerTurn() const;				// Exposed to Python
 	int getPeaceAngerDecayPerTurn() const;			// Exposed to Python
 	int getPeaceAngerMax() const;					// Exposed to Python
@@ -6047,6 +6048,7 @@ protected:
 
 	int m_iGoldInterestPercent;
 	int m_iGoldInterestMax;
+	int m_iDebtTurns;	// added by Trait Workshop
 	int m_iPeaceAngerPerTurn;
 	int m_iPeaceAngerDecayPerTurn;
 	int m_iPeaceAngerMax;

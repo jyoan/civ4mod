@@ -13430,22 +13430,25 @@ void CvPlayer::doGold()
 	}
 
 	iGoldChange = calculateGoldRate();
+	int iMinGold = getMinGold(false);	// iDebtTurns of the traits (added by Trait Workshop): 0 in BtS
 
-	FAssert(isHuman() || isBarbarian() || ((getGold() + iGoldChange) >= 0) || isAnarchy());
+	FAssert(isHuman() || isBarbarian() || ((getGold() + iGoldChange) >= iMinGold) || isAnarchy());
 
 	changeGold(iGoldChange);
 
 	bStrike = false;
 
-	if (getGold() < 0)
+	if (getGold() < iMinGold)
 	{
-		setGold(0);
+		setGold(iMinGold);
 
 		if (!isBarbarian() && (getNumCities() > 0))
 		{
 			bStrike = true;
 		}
 	}
+
+	m_bDebt = (getGold() < 0);	// added by Trait Workshop
 
 	if (bStrike)
 	{
@@ -16342,7 +16345,9 @@ void CvPlayer::doWarnings()
 
 void CvPlayer::verifyGoldCommercePercent()
 {
-	while ((getGold() + calculateGoldRate()) < 0)
+	int iMinGold = getMinGold(true);	// iDebtTurns of the traits (added by Trait Workshop): 0 in BtS
+
+	while ((getGold() + calculateGoldRate()) < iMinGold)
 	{
 		changeCommercePercent(COMMERCE_GOLD, GC.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS"));
 

@@ -116,6 +116,7 @@ m_iIndependenceEliminateGoldenAgePercent(0),
 m_iTributeDemandTurns(0),
 m_iGoldInterestPercent(0),
 m_iGoldInterestMax(0),
+m_iDebtTurns(0),
 m_iPeaceAngerPerTurn(0),
 m_iPeaceAngerDecayPerTurn(0),
 m_iPeaceAngerMax(0),
@@ -1077,6 +1078,12 @@ int CvTraitInfo::getGoldInterestPercent() const
 int CvTraitInfo::getGoldInterestMax() const
 {
 	return m_iGoldInterestMax;
+}
+
+// iDebtTurns (added by Trait Workshop): the treasury can go below 0, down to so many turns of the expenses (CvPlayer::getDebtLimit)
+int CvTraitInfo::getDebtTurns() const
+{
+	return m_iDebtTurns;
 }
 
 // Anger from peace, in 1/10 % of the population like iCivicPercentAnger (added by Trait Workshop): see CvPlayer::doPeaceAnger()
@@ -3978,6 +3985,7 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 // The part of read() for gold interest, peace anger, culture range and the new cities (added by Trait Workshop)
 void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 {
+	pXML->GetChildXmlValByName(&m_iDebtTurns, "iDebtTurns");
 	// GoldInterest: iPercent, iMax (0 = no limit)
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "GoldInterest"))
 	{

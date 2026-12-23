@@ -2901,4 +2901,31 @@
 		<Spanish>Test Civic (Civilians)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#24066;&#27665;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_DEBT</Tag>
+		<English>Test Trait (Debt)</English>
+		<French>Test Trait (Debt)</French>
+		<German>Test Trait (Debt)</German>
+		<Italian>Test Trait (Debt)</Italian>
+		<Spanish>Test Trait (Debt)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#20511;&#37329;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_DEBT_SHORT</Tag>
+		<English>Debt</English>
+		<French>Debt</French>
+		<German>Debt</German>
+		<Italian>Debt</Italian>
+		<Spanish>Debt</Spanish>
+		<Japanese>&#20511;&#37329;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_DEBT</Tag>
+		<English>Test Civic (Debt)</English>
+		<French>Test Civic (Debt)</French>
+		<German>Test Civic (Debt)</German>
+		<Italian>Test Civic (Debt)</Italian>
+		<Spanish>Test Civic (Debt)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#20511;&#37329;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

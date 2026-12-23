@@ -154,6 +154,25 @@
 - 財務アドバイザー（`Screens\CvFinanceAdvisor.py`。Warlords(J) のコピー）の収入に「利子」の行（`TXT_KEY_FINANCIAL_ADVISOR_INTEREST`）を足した。
 - 説明文は `TXT_KEY_TRAIT_GOLD_INTEREST_MAX`（「毎ターン国庫の3%の[金]を得る（最大25）」）/ `TXT_KEY_TRAIT_GOLD_INTEREST`
 
+## `TraitInfo/iDebtTurns`
+
+- ファイル: `CIV4TraitInfos.xml`（`GoldInterest` の次）
+- 2026-12-23。借金。ターンの終わりの赤字で国庫がマイナスになっても、限度額まではストライキにならない。
+- 値は「支出の何ターン分か」。限度額 = 毎ターンの支出（`CvPlayer::calculateInflatedCosts`。都市・ユニット・社会制度の維持費とインフレ）× ターン数（`CvPlayer::getDebtLimit`）。税率では変わらず、国の大きさと時代で増える。
+- 複数の志向の値は足す。利子はない。社会制度のタグは作らない（社会制度の `FreeTraits` で志向を付ければ変えられる）。
+- 限度額を超えたら、国庫は −限度額で止まり、BtS と同じストライキになる（2 ターン目から解散。`CvPlayer::doGold`）。借金は消えない。
+- 支出が減って限度額が借金より小さくなったとき、無政府状態（支出 0）のときは、借金はそのまま残り、赤字のターンだけがストライキになる（`CvPlayer::getMinGold`）。
+- 志向を失っても、借金は残る。`CvPlayer::m_bDebt`（借金中か）をセーブするので、BtS のように 0 に戻らない。返し終わると BtS の規則に戻る。
+- 志向を一度も持たなければ BtS のまま（マイナスなら 0 に戻してストライキ）。
+- 借りた分では買い物できない。BtS の「資金が足りるか」の判定のまま。金のかからないもの（人口の緊急生産・無料のアップグレード・無料の企業の拡大）は、マイナスでもできるように判定を直した（`CvCity::canHurry`・`canHurryUnit`・`canHurryBuilding`、`CvUnit::canUpgrade`・`canSpreadCorporation`）。
+- 税率の自動調整（`CvPlayer::verifyGoldCommercePercent`）も、人間のプレイヤーでは −限度額までは働かない。
+- AI には特別なことはしない。わざと借金をせず（税率の自動調整は 0 のまま）、赤字の間ストライキにならないだけ。
+- 表示: 画面左上の金が「-240/-300」（借金/限度額。`CvGameTextMgr::setGoldStr`）、財務担当相の国庫の行に「（借金の限度額: 300）」（`CvFinanceAdvisor.py`、`TXT_KEY_FINANCIAL_ADVISOR_DEBT_LIMIT`）。
+- イベントの大恐慌（全員の国庫の 1/4）は、借金を減らさない（`CvRandomEventInterface.py`）。
+- 説明文: `TXT_KEY_TRAIT_DEBT`
+- Python: `CvTraitInfo.getDebtTurns()`、`CyPlayer.getDebtLimit()`
+- 検証: `TRAIT_TEST_DEBT`
+
 ## `TraitInfo/iStateReligionHappiness`、`iStateReligionHealth`
 
 - ファイル: `CIV4TraitInfos.xml`

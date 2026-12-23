@@ -3591,4 +3591,22 @@
 		<Spanish>[ICON_BULLET]%D1[ICON_GREATPEOPLE] points of %s2 (%s3)</Spanish>
 		<Japanese>[ICON_BULLET]%s2&#12398;[ICON_GREATPEOPLE]&#20553;&#20154;&#12509;&#12452;&#12531;&#12488;%D1&#65288;%s3&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_DEBT</Tag>
+		<English>[ICON_BULLET]The treasury can go below 0 at the end of a turn without a strike, down to %d1 [NUM1:turn:turns] of your expenses</English>
+		<French>[ICON_BULLET]The treasury can go below 0 at the end of a turn without a strike, down to %d1 [NUM1:turn:turns] of your expenses</French>
+		<German>[ICON_BULLET]The treasury can go below 0 at the end of a turn without a strike, down to %d1 [NUM1:turn:turns] of your expenses</German>
+		<Italian>[ICON_BULLET]The treasury can go below 0 at the end of a turn without a strike, down to %d1 [NUM1:turn:turns] of your expenses</Italian>
+		<Spanish>[ICON_BULLET]The treasury can go below 0 at the end of a turn without a strike, down to %d1 [NUM1:turn:turns] of your expenses</Spanish>
+		<Japanese>[ICON_BULLET]&#12479;&#12540;&#12531;&#12398;&#32066;&#12431;&#12426;&#12398;&#36196;&#23383;&#12391;&#22269;&#24235;&#12364;&#12510;&#12452;&#12490;&#12473;&#12395;&#12394;&#12387;&#12390;&#12418;&#12289;&#25903;&#20986;&#12398;%d1&#12479;&#12540;&#12531;&#20998;&#12414;&#12391;&#12399;&#12473;&#12488;&#12521;&#12452;&#12461;&#12364;&#36215;&#12365;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FINANCIAL_ADVISOR_DEBT_LIMIT</Tag>
+		<English>[SPACE](debt limit: %d1 [ICON_GOLD])</English>
+		<French>[SPACE](debt limit: %d1 [ICON_GOLD])</French>
+		<German>[SPACE](debt limit: %d1 [ICON_GOLD])</German>
+		<Italian>[SPACE](debt limit: %d1 [ICON_GOLD])</Italian>
+		<Spanish>[SPACE](debt limit: %d1 [ICON_GOLD])</Spanish>
+		<Japanese>&#65288;&#20511;&#37329;&#12398;&#38480;&#24230;&#38989;: %d1 [ICON_GOLD]&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

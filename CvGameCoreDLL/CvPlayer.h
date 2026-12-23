@@ -506,6 +506,8 @@ public:
 	int getGoldenAgeMovesChange(DomainTypes eDomain) const;				// Exposed to Python: iGoldenAgeLandMovesChange / iGoldenAgeSeaMovesChange of the traits
 	bool isInlandCanals() const;										// Exposed to Python: bInlandCanals of the traits
 	int getGoldInterest() const;									// Exposed to Python: gold of this turn from the traits
+	int getDebtLimit() const;	// Exposed to Python: how far the treasury can go below 0 (iDebtTurns of the traits, added by Trait Workshop)
+	int getMinGold(bool bPlanned) const;	// added by Trait Workshop: the lowest treasury at the end of a turn, 0 in BtS
 	int getPeaceAngerPercentAnger() const;						// Exposed to Python: anger from PeaceAnger/iPerTurn of the traits
 	void doPeaceAnger();										// added by Trait Workshop
 	int sumTraitValues(int (CvTraitInfo::*pGetter)() const) const;								// added by Trait Workshop
@@ -1632,6 +1634,7 @@ protected:
 	bool m_bExtendedGame;
 	bool m_bFoundedFirstCity;
 	bool m_bStackPromotionsDeferred;	// StackPromotions are not updated while a group moves (not saved, added by Trait Workshop)
+	bool m_bDebt;	// the treasury went below 0 by iDebtTurns of the traits and is not paid back yet (added by Trait Workshop)
 	bool m_bFoundingVassalDone;	// FoundingVassal of the traits was tried (added by Trait Workshop)
 	bool m_bFoundingVassal;		// this player joined the team of another one by FoundingVassal (added by Trait Workshop)
 	HandicapTypes m_eAIHandicap;	// the difficulty of the AI modifiers, NO_HANDICAP = the difficulty of the game (added by Trait Workshop)

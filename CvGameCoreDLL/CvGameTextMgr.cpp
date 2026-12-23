@@ -333,6 +333,10 @@ void CvGameTextMgr::setGoldStr(CvWString& szString, PlayerTypes ePlayer)
 	if (GET_PLAYER(ePlayer).getGold() < 0)
 	{
 		szString.Format(L"%c: " SETCOLR L"%d" SETCOLR, GC.getCommerceInfo(COMMERCE_GOLD).getChar(), TEXT_COLOR("COLOR_NEGATIVE_TEXT"), GET_PLAYER(ePlayer).getGold());
+		if (GET_PLAYER(ePlayer).getDebtLimit() > 0)	// iDebtTurns of the traits (added by Trait Workshop): "-240/-300", the debt and its limit
+		{
+			szString += CvWString::format(L"/-%d", GET_PLAYER(ePlayer).getDebtLimit());
+		}
 	}
 	else
 	{

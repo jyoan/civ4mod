@@ -2031,6 +2031,12 @@ int CyPlayer::getGoldInterest()
 	return m_pPlayer ? m_pPlayer->getGoldInterest() : 0;
 }
 
+// iDebtTurns of the traits (added by Trait Workshop)
+int CyPlayer::getDebtLimit()
+{
+	return m_pPlayer ? m_pPlayer->getDebtLimit() : 0;
+}
+
 int CyPlayer::getPeaceAngerPercentAnger()
 {
 	return m_pPlayer ? m_pPlayer->getPeaceAngerPercentAnger() : 0;

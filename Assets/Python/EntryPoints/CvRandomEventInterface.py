@@ -947,7 +947,7 @@ def applyGreatDepression(argsList):
 	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):			
 		loopPlayer = gc.getPlayer(iPlayer)
 		if loopPlayer.isAlive():
-			loopPlayer.changeGold(-loopPlayer.getGold()/4)	
+			loopPlayer.changeGold(-max(0, loopPlayer.getGold())/4)	# max: a debt stays (iDebtTurns of the traits, added by Trait Workshop)	
 			
 			if iPlayer != kTriggeredData.ePlayer:
 				szText = localText.getText("TXT_KEY_EVENTTRIGGER_GREAT_DEPRESSION", (player.getCivilizationAdjectiveKey(), u"", u"", u"", u"", corporation.getTextKey()))

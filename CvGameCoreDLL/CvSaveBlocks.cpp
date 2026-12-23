@@ -87,6 +87,7 @@ void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 	m_iNumCitiesConquered = 0;
 	m_eLastConqueror = NO_PLAYER;
 	m_iRandomBasicTraitTurn = -1;
+	m_bDebt = false;	// iDebtTurns of the traits (added by Trait Workshop)
 	m_bFoundingVassalDone = false;	// FoundingVassal of the traits (added by Trait Workshop)
 	m_bStackPromotionsDeferred = false;	// StackPromotions of the traits (added by Trait Workshop)
 	m_bFoundingVassal = false;
@@ -231,7 +232,7 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 3;
+	uint uiFlag = 4;
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Traits given during the game (FreeTraits, ConditionalFreeTraits, temporary and random traits, the counters)
@@ -310,6 +311,9 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 
 	// The counts of the Actions (uiFlag 3)
 	m_kActionRecords.write(pStream);
+
+	// iDebtTurns of the traits (uiFlag 4)
+	pStream->Write(m_bDebt);
 }
 
 void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
@@ -406,6 +410,12 @@ void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
 	if (uiFlag > 2)
 	{
 		m_kActionRecords.read(pStream);
+	}
+
+	// iDebtTurns of the traits
+	if (uiFlag > 3)
+	{
+		pStream->Read(&m_bDebt);
 	}
 
 	// Not saved: the traits held are counted again

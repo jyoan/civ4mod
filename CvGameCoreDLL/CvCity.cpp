@@ -3427,7 +3427,7 @@ bool CvCity::canHurry(HurryTypes eHurry, bool bTestVisible) const
 			return false;
 		}
 
-		if (GET_PLAYER(getOwnerINLINE()).getGold() < hurryGold(eHurry))
+		if (std::max(0, GET_PLAYER(getOwnerINLINE()).getGold()) < hurryGold(eHurry))	// changed by Trait Workshop: what is free is possible with a debt (iDebtTurns of the traits)
 		{
 			return false;
 		}
@@ -3458,7 +3458,7 @@ bool CvCity::canHurryUnit(HurryTypes eHurry, UnitTypes eUnit, bool bIgnoreNew) c
 		return false;
 	}
 
-	if (GET_PLAYER(getOwnerINLINE()).getGold() < getHurryGold(eHurry, getHurryCost(false, eUnit, bIgnoreNew, eHurry)))
+	if (std::max(0, GET_PLAYER(getOwnerINLINE()).getGold()) < getHurryGold(eHurry, getHurryCost(false, eUnit, bIgnoreNew, eHurry)))	// changed by Trait Workshop (as above)
 	{
 		return false;
 	}
@@ -3488,7 +3488,7 @@ bool CvCity::canHurryBuilding(HurryTypes eHurry, BuildingTypes eBuilding, bool b
 		return false;
 	}
 
-	if (GET_PLAYER(getOwnerINLINE()).getGold() < getHurryGold(eHurry, getHurryCost(false, eBuilding, bIgnoreNew, eHurry)))
+	if (std::max(0, GET_PLAYER(getOwnerINLINE()).getGold()) < getHurryGold(eHurry, getHurryCost(false, eBuilding, bIgnoreNew, eHurry)))	// changed by Trait Workshop (as above)
 	{
 		return false;
 	}

@@ -383,6 +383,24 @@ A node about golden ages. All its tags are optional.
 </GoldInterest>
 ```
 
+### TraitInfo/iDebtTurns
+
+- Value: int (turns). Without it 0, which is the rule of the base game.
+- Debt. A loss at the end of a turn can take the treasury below 0. In the base game the treasury stops at 0 and the units go on strike.
+- The limit is `iDebtTurns` turns of your expenses: the upkeep of the cities, the units and the civics, with inflation (the expenses of the Finance Advisor without the payments to other civilizations). It grows with the empire and the era. The tax rate does not change it.
+- In a turn with a loss beyond the limit, the treasury stops at the limit and the strike of the base game starts (if it goes on, units are disbanded from the second turn).
+- While the treasury is below 0, the player cannot pay for anything (rushing with gold, upgrades, trades). What costs no gold, such as rushing with population, still works.
+- There is no interest. The debt stays until it is paid back, even if the player loses the trait during the game.
+- The automatic change of the tax rate (the share of gold goes up when the treasury would fall below 0) also waits until the limit. The AI does not make debts on purpose: it only has no strike while it makes a loss.
+- The gold at the top left of the screen shows the limit too, for example "-240/-300". The Finance Advisor shows the limit.
+- The values of several traits are added.
+- The text is, for example, "The treasury can go below 0 at the end of a turn without a strike, down to 3 turns of your expenses".
+- Python: `CvTraitInfo.getDebtTurns()`, `CyPlayer.getDebtLimit()`.
+
+```xml
+<iDebtTurns>5</iDebtTurns>
+```
+
 ### TraitInfo/iNonMilitaryProductionModifier
 
 - Value: int (%).

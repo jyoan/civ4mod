@@ -458,6 +458,7 @@ public:
 	int getGoldenAgeMovesChange(int /*DomainTypes*/ eDomain);
 	bool isInlandCanals();
 	int getGoldInterest();
+	int getDebtLimit();	// added by Trait Workshop
 	int getPeaceAngerPercentAnger();
 	int getCultureRangeChange();
 	int getCivilizationUnit(int iUnitClass);

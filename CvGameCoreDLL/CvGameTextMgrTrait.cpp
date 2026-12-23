@@ -878,6 +878,8 @@ void CvGameTextMgr::parseTraitEconomyEffects(CvWStringBuffer& szHelpString, Trai
 	CvWString szText;
 	int iI;
 
+	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_DEBT", std::max(0, kTrait.getDebtTurns()));	// iDebtTurns (added by Trait Workshop)
+
 	// GoldInterest/iPercent / GoldInterest/iMax: "3% of the treasury as gold every turn (at most 25)" (added by Trait Workshop)
 	if (kTrait.getGoldInterestPercent() > 0)
 	{

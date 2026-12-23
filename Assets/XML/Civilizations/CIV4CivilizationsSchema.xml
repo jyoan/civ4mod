@@ -492,6 +492,7 @@
 	<ElementType name="BonusProductionModifiers" content="eltOnly">
 		<element type="BonusProductionModifier" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="iDebtTurns" content="textOnly" dt:type="int"/>
 	<ElementType name="GoldInterest" content="eltOnly">
 		<element type="iPercent"/>
 		<element type="iMax" minOccurs="0"/>
@@ -1905,6 +1906,7 @@
 		<element type="FreeBonuses" minOccurs="0"/>
 		<element type="BonusProductionModifiers" minOccurs="0"/>
 		<element type="GoldInterest" minOccurs="0"/>
+		<element type="iDebtTurns" minOccurs="0"/>
 		<element type="iInflationModifier" minOccurs="0"/>
 		<element type="iPillageGoldModifier" minOccurs="0"/>
 		<!-- Capital -->

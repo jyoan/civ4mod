@@ -5918,7 +5918,7 @@ bool CvUnit::canSpreadCorporation(const CvPlot* pPlot, CorporationTypes eCorpora
 			return false;
 		}
 
-		if (GET_PLAYER(getOwnerINLINE()).getGold() < spreadCorporationCost(eCorporation, pCity))
+		if (std::max(0, GET_PLAYER(getOwnerINLINE()).getGold()) < spreadCorporationCost(eCorporation, pCity))	// changed by Trait Workshop: what is free is possible with a debt (iDebtTurns of the traits)
 		{
 			return false;
 		}
@@ -7292,7 +7292,7 @@ bool CvUnit::canUpgrade(UnitTypes eUnit, bool bTestVisible) const
 	
 	if (!bTestVisible)
 	{
-		if (GET_PLAYER(getOwnerINLINE()).getGold() < upgradePrice(eUnit))
+		if (std::max(0, GET_PLAYER(getOwnerINLINE()).getGold()) < upgradePrice(eUnit))	// changed by Trait Workshop: what is free is possible with a debt (iDebtTurns of the traits)
 		{
 			return false;
 		}

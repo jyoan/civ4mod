@@ -2545,6 +2545,13 @@
 			</ImprovementSpecialistThresholds>
 			<iNonMilitaryProductionModifier>44</iNonMilitaryProductionModifier>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_DEBT</Type>
+			<Description>TXT_KEY_TRAIT_TEST_DEBT</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_DEBT_SHORT</ShortDescription>
+			<iDebtTurns>3</iDebtTurns>
+			<iBaseFreeUnits>-30</iBaseFreeUnits>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

@@ -2075,6 +2075,30 @@ int CvPlayer::getGoldInterest() const
 	return iInterest;
 }
 
+// iDebtTurns of the traits (added by Trait Workshop): the treasury can go so far below 0 without a strike: the turns of all the traits
+// times the expenses of a turn (upkeep of the cities, units and civics, with the inflation). It grows with the empire and the era, and
+// the tax rate does not change it
+int CvPlayer::getDebtLimit() const
+{
+	int iTurns = sumTraitValues(&CvTraitInfo::getDebtTurns);
+
+	return ((iTurns > 0) ? iTurns * calculateInflatedCosts() : 0);
+}
+
+// The lowest treasury at the end of a turn (added by Trait Workshop): below it, doGold calls a strike. bPlanned: for
+// verifyGoldCommercePercent, which raises the tax rate to stay above it. 0 as in BtS, or with iDebtTurns of the traits the debt limit.
+// A debt that is over the limit (the expenses went down, or the trait was lost) stays as it is, and only a turn with a loss is a strike
+int CvPlayer::getMinGold(bool bPlanned) const
+{
+	if (!m_bDebt && sumTraitValues(&CvTraitInfo::getDebtTurns) <= 0)
+	{
+		return 0;
+	}
+
+	// The AI does not make a debt on purpose
+	return std::min(getGold(), ((bPlanned && !isHuman()) ? 0 : -getDebtLimit()));
+}
+
 // PrereqOrTraits of the bonuses (added by Trait Workshop): the plots with the bonuses of the trait count for the team only while a
 // player of the team has it. Also the obsolete bonuses the trait keeps (bIgnoreBonusObsolescence, NoObsoleteBonuses). bAdd
 // false before the trait changes, true after it

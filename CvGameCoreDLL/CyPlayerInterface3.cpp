@@ -25,5 +25,7 @@ void CyPlayerPythonInterface3(python::class_<CyPlayer>& x)
 		.def("gainBasicTraitsOf", &CyPlayer::gainBasicTraitsOf, "void (int ePlayer, bool bAll, string szMessageKey) - one (bAll false, at random) or all of the basic traits of the leader and the civilization of ePlayer that this player does not have, for good; the message szMessageKey has %s1 the leader and %s2 the trait")
 		.def("setIndependenceMaster", &CyPlayer::setIndependenceMaster, "bool (int eMaster, int iPeacePercent, int iCityPercent, int iEliminatePercent) - eMaster, the master of this vassal, becomes the master of the war of independence (as FoundingOverlord); the golden ages in percent of the normal length, -1 for the values of the trait with FoundingOverlord")
 		.def("declareIndependence", &CyPlayer::declareIndependence, "bool () - the vassal declares the war of independence on its master now")
+
+		.def("getDebtLimit", &CyPlayer::getDebtLimit, "int () - how far the treasury can go below 0 at the end of a turn without a strike (iDebtTurns of the traits)")
 		;
 }
