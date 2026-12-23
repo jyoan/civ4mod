@@ -16,7 +16,7 @@ The effect is the same as the tag with the same name in `CivicInfo` or `Building
 | Tag | Value | Meaning | Existing saves |
 |---|---|---|---|
 | `iFreeExperience` | int | Experience of new units. Only units that are trained in cities, not units that are given at the start of the game. | start |
-| `iMilitaryProductionModifier` | int (%) | Production of military units. | start |
+| `iMilitaryProductionModifier` | int (%) | Production of military units. For the other units, see `iNonMilitaryProductionModifier` below. | start |
 | `iImprovementUpgradeRateModifier` | int (%) | Growth speed of improvements like cottages. | start |
 | `iDistanceMaintenanceModifier` | int (%) | Maintenance by distance to the capital. | start |
 | `iNumCitiesMaintenanceModifier` | int (%) | Maintenance by the number of cities. | start |
@@ -339,6 +339,19 @@ A node about golden ages. All its tags are optional.
 	<iPercent>3</iPercent>
 	<iMax>25</iMax>
 </GoldInterest>
+```
+
+### TraitInfo/iNonMilitaryProductionModifier
+
+- Value: int (%).
+- Production of the units that are not military (`bMilitaryProduction` of the `UnitInfo` is 0). In the base game these are the settler, the workers, the missionaries, the executives and the spy.
+- The work boat, the scout and the explorer are military units in the base game (`iMilitaryProductionModifier` counts for them).
+- It does not change the part of the production of settlers and workers that comes from food.
+- The production breakdown shows "+25% for non-military units".
+- Python: `CvTraitInfo.getNonMilitaryProductionModifier()`.
+
+```xml
+<iNonMilitaryProductionModifier>25</iNonMilitaryProductionModifier>
 ```
 
 ### TraitInfo/SpecialBuildingProductionModifiers

@@ -1113,6 +1113,7 @@
 	<!-- Trait tags: Units, experience and promotions -->
 	<ElementType name="iUnitCostModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iMilitaryProductionModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="iNonMilitaryProductionModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="DomainProductionModifier" content="eltOnly">
 		<element type="DomainType"/>
 		<element type="iProductionModifier"/>
@@ -2017,6 +2018,7 @@
 		<!-- Units, experience and promotions -->
 		<element type="iUnitCostModifier" minOccurs="0"/>
 		<element type="iMilitaryProductionModifier" minOccurs="0"/>
+		<element type="iNonMilitaryProductionModifier" minOccurs="0"/>
 		<element type="DomainProductionModifiers" minOccurs="0"/>
 		<element type="UnitCombatProductionModifiers" minOccurs="0"/>
 		<element type="UniqueUnits" minOccurs="0"/>

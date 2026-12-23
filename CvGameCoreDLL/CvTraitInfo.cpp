@@ -243,6 +243,7 @@ m_iFreeUnitsPopulationPercent(0),
 m_iFreeMilitaryUnitsPopulationPercent(0),
 m_iGoldPerUnit(0),
 m_iGoldPerMilitaryUnit(0),
+m_iNonMilitaryProductionModifier(0),
 m_iUnitUpkeepModifier(0),
 m_iUnitSupplyModifier(0),
 m_iCorporationMaintenanceModifier(0),
@@ -2517,6 +2518,12 @@ int CvTraitInfo::getGoldPerMilitaryUnit() const
 	return m_iGoldPerMilitaryUnit;
 }
 
+// iNonMilitaryProductionModifier (added by Trait Workshop): production % of the units with bMilitaryProduction 0
+int CvTraitInfo::getNonMilitaryProductionModifier() const
+{
+	return m_iNonMilitaryProductionModifier;
+}
+
 // iUnitUpkeepModifier (added by Trait Workshop): % change of the unit cost
 int CvTraitInfo::getUnitUpkeepModifier() const
 {
@@ -3616,6 +3623,7 @@ void CvTraitInfo::readModValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iWorkerSpeedModifier, "iWorkerSpeedModifier");
 	pXML->GetChildXmlValByName(&m_iFreeExperience, "iFreeExperience");
 	pXML->GetChildXmlValByName(&m_iMilitaryProductionModifier, "iMilitaryProductionModifier");
+	pXML->GetChildXmlValByName(&m_iNonMilitaryProductionModifier, "iNonMilitaryProductionModifier");
 	pXML->GetChildXmlValByName(&m_iImprovementUpgradeRateModifier, "iImprovementUpgradeRateModifier");
 	pXML->GetChildXmlValByName(&m_iDistanceMaintenanceModifier, "iDistanceMaintenanceModifier");
 	pXML->GetChildXmlValByName(&m_iNumCitiesMaintenanceModifier, "iNumCitiesMaintenanceModifier");

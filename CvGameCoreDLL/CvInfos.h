@@ -5746,6 +5746,7 @@ public:
 	int getFreeMilitaryUnitsPopulationPercent() const;	// Exposed to Python (added by Trait Workshop)
 	int getGoldPerUnit() const;	// Exposed to Python (added by Trait Workshop)
 	int getGoldPerMilitaryUnit() const;	// Exposed to Python (added by Trait Workshop)
+	int getNonMilitaryProductionModifier() const;	// Exposed to Python (added by Trait Workshop)
 	int getUnitUpkeepModifier() const;	// Exposed to Python (added by Trait Workshop)
 	int getUnitSupplyModifier() const;	// Exposed to Python (added by Trait Workshop)
 	int getCorporationMaintenanceModifier() const;	// Exposed to Python (added by Trait Workshop)
@@ -6218,6 +6219,7 @@ protected:
 	int m_iFreeMilitaryUnitsPopulationPercent;	// added by Trait Workshop
 	int m_iGoldPerUnit;	// added by Trait Workshop
 	int m_iGoldPerMilitaryUnit;	// added by Trait Workshop
+	int m_iNonMilitaryProductionModifier;	// added by Trait Workshop
 	int m_iUnitUpkeepModifier;	// added by Trait Workshop
 	int m_iUnitSupplyModifier;	// added by Trait Workshop
 	int m_iCorporationMaintenanceModifier;	// added by Trait Workshop

@@ -2512,6 +2512,12 @@
 				</FreePromotionSet>
 			</FreePromotionSets>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_CIVILIAN</Type>
+			<Description>TXT_KEY_TRAIT_TEST_CIVILIAN</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_CIVILIAN_SHORT</ShortDescription>
+			<iNonMilitaryProductionModifier>44</iNonMilitaryProductionModifier>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

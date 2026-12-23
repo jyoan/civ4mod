@@ -9,6 +9,19 @@
 - 文明全体に 1 回だけ適用。
 - `iFreeExperience` は社会制度と同じく**都市で生産したユニットだけ**に付く（ゲーム開始時に配られるユニットには付かない）
 
+## `TraitInfo/iNonMilitaryProductionModifier`
+
+- ファイル: `CIV4TraitInfos.xml`（`iMilitaryProductionModifier` の次）
+- 2026-12-23。軍事ユニットでないユニット（`UnitInfo/bMilitaryProduction` が 0）の生産に %。`iMilitaryProductionModifier` の反対側。
+- 対象（BtS のユニット）: 開拓者・労働者（固有の労働者も）・宣教師・企業の重役・スパイ。偉人と動物も 0 だが、生産しないので関係ない。
+- 対象外: 作業船・斥候・探検家（BtS では `bMilitaryProduction` が 1 なので、`iMilitaryProductionModifier` のほう）。
+- 開拓者・労働者の生産のうち、食料から回る分（`bFood`）には掛からない（BtS の生産の % と同じ）。
+- 志向の合計を、そのつど `CvPlayer::getProductionModifier(UnitTypes)` で足す。セーブデータは変わらず、既存のセーブでもすぐに効く。
+- AI には専用のコードはない（生産にかかるターン数の見積もりに入る）。
+- 説明文 `TXT_KEY_TRAIT_NON_MILITARY_PRODUCTION`。生産の内訳は `TXT_KEY_MISC_HELP_PROD_NON_MILITARY`（`CvGameTextMgr::setNonMilitaryProductionHelp`）。
+- Python: `CvTraitInfo.getNonMilitaryProductionModifier()`。`CyCity.getUnitProductionModifier(iUnit)` の値にも入る。
+- 検証: `TRAIT_TEST_CIVILIAN`
+
 ## `TraitInfo/YieldModifiers`、`SpecialistExtraCommerces`
 
 - ファイル: `CIV4TraitInfos.xml`

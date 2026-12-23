@@ -11650,6 +11650,7 @@ void CvGameTextMgr::setProductionHelp(CvWStringBuffer &szBuffer, CvCity& city)
 				iBaseModifier += iMilitaryMod;
 			}
 		}
+		iBaseModifier += setNonMilitaryProductionHelp(szBuffer, city, eUnit);	// iNonMilitaryProductionModifier of the traits (added by Trait Workshop)
 
 		// Bonus
 		for (int i = 0; i < GC.getNumBonusInfos(); i++)

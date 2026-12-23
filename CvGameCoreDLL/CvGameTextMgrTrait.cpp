@@ -177,6 +177,24 @@ static void appendTraitPlotYieldChange(CvWStringBuffer& szHelpString, int iChang
 	}
 }
 
+// setProductionHelp: the line of iNonMilitaryProductionModifier of the traits (added by Trait Workshop). Returns the %
+int CvGameTextMgr::setNonMilitaryProductionHelp(CvWStringBuffer& szBuffer, const CvCity& city, UnitTypes eUnit)
+{
+	int iModifier = 0;
+
+	if (!GC.getUnitInfo(eUnit).isMilitaryProduction())
+	{
+		iModifier = GET_PLAYER(city.getOwnerINLINE()).getNonMilitaryProductionModifier();
+		if (iModifier != 0)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_PROD_NON_MILITARY", iModifier));
+			szBuffer.append(NEWLINE);
+		}
+	}
+
+	return iModifier;
+}
+
 // The parts of parseTraits (added by Trait Workshop), in the order of the text.
 void CvGameTextMgr::parseTraitCivicEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait)
 {
@@ -189,6 +207,7 @@ void CvGameTextMgr::parseTraitCivicEffects(CvWStringBuffer& szHelpString, TraitT
 	// so the newline and the trait indent are added here.
 	appendTraitValueLine(szHelpString, "TXT_KEY_CIVIC_FREE_XP", kTrait.getFreeExperience());
 	appendTraitValueLine(szHelpString, "TXT_KEY_CIVIC_MILITARY_PRODUCTION", kTrait.getMilitaryProductionModifier());
+	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_NON_MILITARY_PRODUCTION", kTrait.getNonMilitaryProductionModifier());
 
 	if (kTrait.getImprovementUpgradeRateModifier() != 0)
 	{

@@ -541,6 +541,7 @@ public:
 	void doBarbarianTechShare();				// Barbarian/bShareMilitaryTech of the traits (added by Trait Workshop)
 	void updateBarbarianBonuses();				// Barbarian/bUseBonuses of the traits (added by Trait Workshop)
 	int getBarbarianBonus(BonusTypes eBonus) const;	// added by Trait Workshop: counted by updateBarbarianBonuses
+	int getNonMilitaryProductionModifier() const;	// Exposed to Python: iNonMilitaryProductionModifier of the traits (added by Trait Workshop)
 	int getUnitUpkeepModifier() const;			// iUnitUpkeepModifier of the traits (added by Trait Workshop)
 	int getUnitSupplyModifier() const;			// iUnitSupplyModifier of the traits (added by Trait Workshop)
 	void gainBasicTraitsOf(PlayerTypes eFrom, bool bAll, const char* szMessageKey);	// bGainTraitOnCapitalCapture / bGainTraitsOnElimination / GainTraitsOnFriendly (added by Trait Workshop)

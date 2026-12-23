@@ -4662,6 +4662,12 @@ bool CvPlayer::isUpgradeAnywhere(UnitCombatTypes eUnitCombat, bool bEnemyTerrito
 	return false;
 }
 
+// iNonMilitaryProductionModifier of the traits (added by Trait Workshop): getProductionModifier of the units that are not military
+int CvPlayer::getNonMilitaryProductionModifier() const
+{
+	return sumTraitValues(&CvTraitInfo::getNonMilitaryProductionModifier);
+}
+
 // iUnitUpkeepModifier of the traits (added by Trait Workshop)
 int CvPlayer::getUnitUpkeepModifier() const
 {

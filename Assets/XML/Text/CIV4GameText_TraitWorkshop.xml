@@ -3537,4 +3537,22 @@
 		<Spanish>[SPACE](attitude %D1)</Spanish>
 		<Japanese>&#65288;&#24907;&#24230; %D1&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_NON_MILITARY_PRODUCTION</Tag>
+		<English>[ICON_BULLET]%D1%% Production of Non-Military Units (Settlers, Workers, Missionaries, Spies...)</English>
+		<French>[ICON_BULLET]%D1%% Production of Non-Military Units (Settlers, Workers, Missionaries, Spies...)</French>
+		<German>[ICON_BULLET]%D1%% Production of Non-Military Units (Settlers, Workers, Missionaries, Spies...)</German>
+		<Italian>[ICON_BULLET]%D1%% Production of Non-Military Units (Settlers, Workers, Missionaries, Spies...)</Italian>
+		<Spanish>[ICON_BULLET]%D1%% Production of Non-Military Units (Settlers, Workers, Missionaries, Spies...)</Spanish>
+		<Japanese>[ICON_BULLET]&#36557;&#20107;&#20197;&#22806;&#12398;&#12518;&#12491;&#12483;&#12488;&#65288;&#38283;&#25299;&#32773;&#12539;&#21172;&#20685;&#32773;&#12539;&#23459;&#25945;&#24107;&#12539;&#12473;&#12497;&#12452;&#12394;&#12393;&#65289;&#12398;&#29983;&#29987;%D1%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_HELP_PROD_NON_MILITARY</Tag>
+		<English>[ICON_BULLET]%D1%%[ICON_PRODUCTION] for non-military units</English>
+		<French>[ICON_BULLET]%D1%%[ICON_PRODUCTION] for non-military units</French>
+		<German>[ICON_BULLET]%D1%%[ICON_PRODUCTION] for non-military units</German>
+		<Italian>[ICON_BULLET]%D1%%[ICON_PRODUCTION] for non-military units</Italian>
+		<Spanish>[ICON_BULLET]%D1%%[ICON_PRODUCTION] for non-military units</Spanish>
+		<Japanese>[ICON_BULLET]&#36557;&#20107;&#20197;&#22806;&#12398;&#12518;&#12491;&#12483;&#12488;&#24314;&#35373;&#12398;&#12383;&#12417;&#12395;[ICON_PRODUCTION]%D1%%</Japanese>
+	</TEXT>
 </Civ4GameText>

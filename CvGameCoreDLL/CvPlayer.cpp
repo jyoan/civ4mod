@@ -6300,6 +6300,10 @@ int CvPlayer::getProductionModifier(UnitTypes eUnit) const
 	{
 		iMultiplier += getMilitaryProductionModifier();
 	}
+	else
+	{
+		iMultiplier += getNonMilitaryProductionModifier();	// iNonMilitaryProductionModifier of the traits (added by Trait Workshop)
+	}
 
 	// Only the traits the player has (getHeldTraits, added by Trait Workshop)
 	const std::vector<TraitTypes>& aeTraits = getHeldTraits();

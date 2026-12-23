@@ -16,7 +16,7 @@
 | タグ | 値 | 意味 | 既存のセーブ |
 |---|---|---|---|
 | `iFreeExperience` | 整数 | 新しいユニットの経験値。都市で生産したユニットだけで、ゲーム開始時に配られるユニットには付かない。 | 開始時 |
-| `iMilitaryProductionModifier` | 整数（%） | 軍事ユニットの生産。 | 開始時 |
+| `iMilitaryProductionModifier` | 整数（%） | 軍事ユニットの生産。それ以外のユニットは、下の `iNonMilitaryProductionModifier`。 | 開始時 |
 | `iImprovementUpgradeRateModifier` | 整数（%） | 小屋などの施設の成長速度。 | 開始時 |
 | `iDistanceMaintenanceModifier` | 整数（%） | 首都からの距離による維持費。 | 開始時 |
 | `iNumCitiesMaintenanceModifier` | 整数（%） | 都市の数による維持費。 | 開始時 |
@@ -339,6 +339,19 @@
 	<iPercent>3</iPercent>
 	<iMax>25</iMax>
 </GoldInterest>
+```
+
+### TraitInfo/iNonMilitaryProductionModifier
+
+- 値: 整数（%）。
+- 軍事ユニットでないユニット（`UnitInfo` の `bMilitaryProduction` が 0）の生産。元のゲームでは、開拓者・労働者・宣教師・重役・スパイ。
+- 作業船・斥候・探検家は、元のゲームでは軍事ユニットに入る（`iMilitaryProductionModifier` のほうが効く）。
+- 開拓者と労働者の生産のうち、食料から回る分には掛からない。
+- 生産の内訳に「軍事以外のユニット建設のために +25%」と出る。
+- Python: `CvTraitInfo.getNonMilitaryProductionModifier()`。
+
+```xml
+<iNonMilitaryProductionModifier>25</iNonMilitaryProductionModifier>
 ```
 
 ### TraitInfo/SpecialBuildingProductionModifiers

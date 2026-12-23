@@ -2874,4 +2874,31 @@
 		<Spanish>Test Improvement (Actions)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#26045;&#35373;&#65288;Actions&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_CIVILIAN</Tag>
+		<English>Test Trait (Civilians)</English>
+		<French>Test Trait (Civilians)</French>
+		<German>Test Trait (Civilians)</German>
+		<Italian>Test Trait (Civilians)</Italian>
+		<Spanish>Test Trait (Civilians)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#24066;&#27665;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_CIVILIAN_SHORT</Tag>
+		<English>Civilians</English>
+		<French>Civilians</French>
+		<German>Civilians</German>
+		<Italian>Civilians</Italian>
+		<Spanish>Civilians</Spanish>
+		<Japanese>&#24066;&#27665;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_CIVILIAN</Tag>
+		<English>Test Civic (Civilians)</English>
+		<French>Test Civic (Civilians)</French>
+		<German>Test Civic (Civilians)</German>
+		<Italian>Test Civic (Civilians)</Italian>
+		<Spanish>Test Civic (Civilians)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#24066;&#27665;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>
