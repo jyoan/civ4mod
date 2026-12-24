@@ -35,6 +35,7 @@ void CyCityPythonInterface2(python::class_<CyCity>& x)
 		.def("relocate", &CyCity::relocate, "bool (int /*DirectionTypes*/ eDirection) - the city moves one plot that way, keeping all its data; false if it cannot; call it on every computer (added by Trait Workshop)")
 		.def("getAbsorbedBonus", &CyCity::getAbsorbedBonus, "int (int /*BonusTypes*/ eIndex) - bonuses the city absorbed from transformed improvements (Transform of the improvements; also counted in getFreeBonus; added by Trait Workshop)")
 		.def("getAqueductLength", &CyCity::getAqueductLength, "int () - plots from the city to the source of its long aqueduct, 0 if it has none (Water/LongAqueduct of the traits, added by Trait Workshop)")
+		.def("isFreshWaterCity", &CyCity::isFreshWaterCity, "bool (bool bAround) - the city gives its plot (bAround: and the plots next to it) fresh water (bFreshWater and bAddsFreshWater of the CityEffects of the traits, added by Trait Workshop)")
 		.def("getRevoltTestProbability", &CyCity::getRevoltTestProbability, "int (int ePlayer) - percent chance of the revolt test against the culture of ePlayer, with the traits (added by Trait Workshop)")
 		;
 }

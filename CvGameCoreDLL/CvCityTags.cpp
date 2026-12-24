@@ -606,6 +606,13 @@ bool CvCity::isNewCityConditionMet(const CityCondition& kCondition, const CvPlot
 // city). bTradeRoutes: false when the caller updates the trade routes of all the cities
 void CvCity::updateCityEffects(bool bTradeRoutes)
 {
+	updateFreshWaterEffect();	// first, as the other effects may need it (CityCondition/bFreshWater)
+	updateCityEffectValues(bTradeRoutes);
+}
+
+// The part of updateCityEffects without the fresh water (added by Trait Workshop), for the cities whose fresh water has changed
+void CvCity::updateCityEffectValues(bool bTradeRoutes)
+{
 	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
 
 	if (getPopulation() > 0 && kOwner.hasTraitFlag(&CvTraitInfo::isAnyCityEffect))
@@ -621,6 +628,41 @@ void CvCity::updateCityEffects(bool bTradeRoutes)
 		AI_setAssignWorkDirty(true);	// iHappiness, iHealth and iFreeSpecialist: how many citizens work
 
 		setInfoDirty(true);
+	}
+}
+
+// bFreshWater of the CityEffects of the traits of the owner (added by Trait Workshop): the city plot has fresh water. bAround:
+// bAddsFreshWater, the plots around it as well. For CvPlot::isFreshWater
+bool CvCity::isFreshWaterCity(bool bAround) const
+{
+	return (m_iFreshWaterEffect >= (bAround ? 2 : 1));
+}
+
+// Counts the fresh water of the CityEffects again (added by Trait Workshop). The city keeps what the plots count, so the
+// irrigation, the yields and the health follow each change. An item whose condition needs fresh water gives none
+// (CvTraitInfo::readCityEffects), so the fresh water of a city never depends on that of another. bRemove: the city leaves its plot
+void CvCity::updateFreshWaterEffect(bool bRemove)
+{
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	int iOldEffect = m_iFreshWaterEffect;
+
+	m_iFreshWaterEffect = 0;
+
+	if (!bRemove && getPopulation() > 0)
+	{
+		if (kOwner.sumCityEffectValues(this, &CityEffect::getAddsFreshWater) > 0)
+		{
+			m_iFreshWaterEffect = 2;
+		}
+		else if (kOwner.sumCityEffectValues(this, &CityEffect::getFreshWater) > 0)
+		{
+			m_iFreshWaterEffect = 1;
+		}
+	}
+
+	if (m_iFreshWaterEffect != iOldEffect)
+	{
+		plot()->updateFreshWater((std::max(iOldEffect, m_iFreshWaterEffect) > 1) ? 1 : 0);
 	}
 }
 

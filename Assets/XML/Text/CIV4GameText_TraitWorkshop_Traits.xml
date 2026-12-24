@@ -1281,6 +1281,24 @@
 		<Japanese>[ICON_BULLET]&#20132;&#26131;&#36335;&#65288;[ICON_TRADE]&#65289;%D1%s2</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CITY_FRESH_WATER</Tag>
+		<English>[ICON_BULLET]Fresh water on the city tile%s1</English>
+		<French>[ICON_BULLET]Fresh water on the city tile%s1</French>
+		<German>[ICON_BULLET]Fresh water on the city tile%s1</German>
+		<Italian>[ICON_BULLET]Fresh water on the city tile%s1</Italian>
+		<Spanish>[ICON_BULLET]Fresh water on the city tile%s1</Spanish>
+		<Japanese>[ICON_BULLET]&#37117;&#24066;&#12398;&#12479;&#12452;&#12523;&#12364;&#28129;&#27700;&#12395;&#12394;&#12427;%s1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CITY_ADDS_FRESH_WATER</Tag>
+		<English>[ICON_BULLET]Fresh water on the city tile and the tiles next to it%s1</English>
+		<French>[ICON_BULLET]Fresh water on the city tile and the tiles next to it%s1</French>
+		<German>[ICON_BULLET]Fresh water on the city tile and the tiles next to it%s1</German>
+		<Italian>[ICON_BULLET]Fresh water on the city tile and the tiles next to it%s1</Italian>
+		<Spanish>[ICON_BULLET]Fresh water on the city tile and the tiles next to it%s1</Spanish>
+		<Japanese>[ICON_BULLET]&#37117;&#24066;&#12398;&#12479;&#12452;&#12523;&#12392;&#12381;&#12398;&#38563;&#12398;&#12479;&#12452;&#12523;&#12364;&#28129;&#27700;&#12395;&#12394;&#12427;%s1</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_CITY_PER_POPULATION</Tag>
 		<English>[ICON_BULLET]%s1_Yields per population%s2</English>
 		<French>[ICON_BULLET]%s1_Yields per population%s2</French>

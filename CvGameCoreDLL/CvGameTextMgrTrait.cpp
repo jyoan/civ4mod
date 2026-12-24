@@ -2655,6 +2655,16 @@ void CvGameTextMgr::parseTraitCityEffects(CvWStringBuffer& szHelpString, TraitTy
 		appendCityEffectValueLine(szHelpString, "TXT_KEY_TRAIT_CITY_FREE_SPECIALIST", kEffect.iFreeSpecialist, szCondition);
 		appendCityEffectValueLine(szHelpString, "TXT_KEY_TRAIT_CITY_TRADE_ROUTES", kEffect.iTradeRoutes, szCondition);
 
+		// bAddsFreshWater, bFreshWater: "Fresh water on the city tile in Capital"
+		if (kEffect.bAddsFreshWater)
+		{
+			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_CITY_ADDS_FRESH_WATER", szCondition.GetCString()));
+		}
+		else if (kEffect.bFreshWater)
+		{
+			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_CITY_FRESH_WATER", szCondition.GetCString()));
+		}
+
 		// YieldChanges, CommerceChanges: "+2[production] in Capital"
 		if (!kEffect.aiYieldChanges.empty())
 		{

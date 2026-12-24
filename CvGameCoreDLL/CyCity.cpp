@@ -2401,6 +2401,11 @@ int CyCity::getAqueductLength()
 	return m_pCity ? m_pCity->getAqueductLength() : -1;
 }
 
+bool CyCity::isFreshWaterCity(bool bAround)
+{
+	return m_pCity ? m_pCity->isFreshWaterCity(bAround) : false;
+}
+
 int CyCity::getAbsorbedBonus(int /*BonusTypes*/ eIndex)
 {
 	return m_pCity ? m_pCity->getAbsorbedBonus((BonusTypes)eIndex) : -1;

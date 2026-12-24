@@ -2386,6 +2386,16 @@ int CityEffect::getTradeRoutes() const
 	return iTradeRoutes;
 }
 
+int CityEffect::getFreshWater() const
+{
+	return (bFreshWater ? 1 : 0);
+}
+
+int CityEffect::getAddsFreshWater() const
+{
+	return (bAddsFreshWater ? 1 : 0);
+}
+
 int CityEffect::getYieldChange(int iYield) const
 {
 	return getVectorValue(aiYieldChanges, iYield);
@@ -2443,7 +2453,7 @@ bool CityEffect::isNearbyCityCommerce() const
 // No effect at all: readCityEffects leaves the item out, so every effect must be checked here
 bool CityEffect::isEmpty() const
 {
-	return (iHappiness == 0 && iHealth == 0 && iFreeSpecialist == 0 && iTradeRoutes == 0 && aiYieldChanges.empty() && aiCommerceChanges.empty() && aiPopulationYieldPercents.empty() && aiPopulationCommercePercents.empty() && aiYieldModifiers.empty() && aiCommerceModifiers.empty() && aaiTerrainYieldPercents.empty() && aiBuildingProductionModifiers.empty() && aszBuildingProductionTypes.empty() && !isNearbyCityCommerce());
+	return (iHappiness == 0 && iHealth == 0 && iFreeSpecialist == 0 && iTradeRoutes == 0 && !bFreshWater && !bAddsFreshWater && aiYieldChanges.empty() && aiCommerceChanges.empty() && aiPopulationYieldPercents.empty() && aiPopulationCommercePercents.empty() && aiYieldModifiers.empty() && aiCommerceModifiers.empty() && aaiTerrainYieldPercents.empty() && aiBuildingProductionModifiers.empty() && aszBuildingProductionTypes.empty() && !isNearbyCityCommerce());
 }
 
 // The item applies to the unit or building (added by Trait Workshop). No flag: any unit or building
@@ -4933,6 +4943,14 @@ void CvTraitInfo::readCityEffects(CvXMLLoadUtility* pXML)
 				pXML->GetChildXmlValByName(&kEffect.iHealth, "iHealth");
 				pXML->GetChildXmlValByName(&kEffect.iFreeSpecialist, "iFreeSpecialist");
 				pXML->GetChildXmlValByName(&kEffect.iTradeRoutes, "iTradeRoutes");
+				pXML->GetChildXmlValByName(&kEffect.bFreshWater, "bFreshWater");
+				pXML->GetChildXmlValByName(&kEffect.bAddsFreshWater, "bAddsFreshWater");
+				// Fresh water that needs fresh water would keep itself alive: not with CityCondition/bFreshWater
+				if (kEffect.kCondition.bFreshWater)
+				{
+					kEffect.bFreshWater = false;
+					kEffect.bAddsFreshWater = false;
+				}
 				readCityEffectArray(pXML, "YieldChanges", false, kEffect.aiYieldChanges);
 				readCityEffectArray(pXML, "CommerceChanges", true, kEffect.aiCommerceChanges);
 				readCityEffectArray(pXML, "PopulationYieldPercents", false, kEffect.aiPopulationYieldPercents);

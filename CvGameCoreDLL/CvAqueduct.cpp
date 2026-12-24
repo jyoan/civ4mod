@@ -11,6 +11,9 @@
 // The exe draws the aqueduct to a plot for which CvPlot::getAqueductSourceWeight is not 0. CIV4DetailManager.xml of the mod
 // lets it look and draw that far, and makes the aqueduct straighter (AQUEDUCT_PLOT_SEARCH_DIST, AQUEDUCT_SOURCE_MAX_DIST,
 // AQUEDUCT_SPLIT_NOISE_NORMAL).
+//
+// Also the plots of the other fresh water of the traits, bFreshWater and bAddsFreshWater of the CityEffects
+// (CvCity::updateFreshWaterEffect in CvCityTags.cpp).
 
 #include "CvGameCoreDLL.h"
 #include <algorithm>
@@ -295,6 +298,45 @@ void CvPlot::updateFreshWaterIrrigation()
 	gDLL->getFAStarIFace()->destroy(pIrrigatedFinder);
 }
 
+// The city on the plot gives it fresh water, bAround: the plots around it, too (CityEffects of the traits)
+bool CvPlot::isFreshWaterCity(bool bAround) const
+{
+	CvCity* pCity = getPlotCity();
+
+	return (pCity != NULL && pCity->isFreshWaterCity(bAround));
+}
+
+// The fresh water of the plots within iRange has changed: their irrigation and yields, and the health and the CityEffects of the
+// cities there
+void CvPlot::updateFreshWater(int iRange)
+{
+	CvPlot* pLoopPlot;
+	CvCity* pLoopCity;
+	int iDX, iDY;
+
+	for (iDX = -(iRange); iDX <= iRange; iDX++)
+	{
+		for (iDY = -(iRange); iDY <= iRange; iDY++)
+		{
+			pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+
+			if (pLoopPlot != NULL)
+			{
+				pLoopPlot->updateFreshWaterIrrigation();
+				pLoopPlot->updateYield();	// IrrigatedYieldChange: a farm with fresh water has it without the irrigation
+				pLoopPlot->setLayoutDirty(true);
+
+				pLoopCity = pLoopPlot->getPlotCity();
+				if (pLoopCity != NULL)
+				{
+					pLoopCity->updateFreshWaterHealth();
+					pLoopCity->updateCityEffectValues();	// CityCondition/bFreshWater
+				}
+			}
+		}
+	}
+}
+
 //
 // The city
 //
@@ -351,10 +393,7 @@ void CvCity::updateAqueduct(bool bRemove)
 	std::vector<CvPlot*> apWaterPlots;
 	CvPlot* pOldSource = getAqueductSource();
 	CvPlot* pNewSource = NULL;
-	CvPlot* pLoopPlot;
-	CvCity* pLoopCity;
 	bool bNewFreshWater;
-	int iDX, iDY;
 	int iI;
 	uint uiI;
 
@@ -427,27 +466,7 @@ void CvCity::updateAqueduct(bool bRemove)
 	// bFreshWater: the aqueduct and the plots next to it
 	for (uiI = 0; uiI < apWaterPlots.size(); uiI++)
 	{
-		for (iDX = -1; iDX <= 1; iDX++)
-		{
-			for (iDY = -1; iDY <= 1; iDY++)
-			{
-				pLoopPlot = plotXY(apWaterPlots[uiI]->getX_INLINE(), apWaterPlots[uiI]->getY_INLINE(), iDX, iDY);
-
-				if (pLoopPlot != NULL)
-				{
-					pLoopPlot->updateFreshWaterIrrigation();
-					pLoopPlot->updateYield();	// IrrigatedYieldChange: a farm with fresh water has it without the irrigation
-					pLoopPlot->setLayoutDirty(true);
-
-					pLoopCity = pLoopPlot->getPlotCity();
-					if (pLoopCity != NULL)
-					{
-						pLoopCity->updateFreshWaterHealth();
-						pLoopCity->updateCityEffects();	// CityCondition/bFreshWater
-					}
-				}
-			}
-		}
+		apWaterPlots[uiI]->updateFreshWater(1);
 	}
 
 	// iHealthPerPlot, and the aqueduct is drawn again

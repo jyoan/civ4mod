@@ -548,6 +548,9 @@ public:
 	bool isAqueductOfPlayer(PlayerTypes ePlayer) const;
 	int getAqueductYieldChange(YieldTypes eYield, PlayerTypes ePlayer) const;
 	void updateFreshWaterIrrigation();
+	// Fresh water of the CityEffects of the traits (added by Trait Workshop): see CvAqueduct.cpp
+	bool isFreshWaterCity(bool bAround) const;
+	void updateFreshWater(int iRange);
 	DllExport bool shouldDisplayBridge(CvPlot* pToPlot, PlayerTypes ePlayer) const;
 	DllExport bool checkLateEra() const;
 

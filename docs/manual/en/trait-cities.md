@@ -221,7 +221,7 @@ When a world wonder is completed by production in a city of the player:
 - `CityCondition` (`iMinPopulation` is an integer, the others are booleans; a city must meet every one that is set; without `CityCondition`, every city):
   - `bCapital`: the capital.
   - `bCoastal`: a city on the sea (the same check as for building a harbor; a small lake does not count).
-  - `bFreshWater`: a city with fresh water (a river, a lake or an oasis).
+  - `bFreshWater`: a city with fresh water (a river, a lake or an oasis; also the aqueduct of a trait and the fresh water effects below).
   - `bRiver`: a city on a river.
   - `bFormerCapital`: a city that was the capital of another civilization. Each city remembers the player who last made it a capital. The record is made when the capital is set, and it goes to the new owner when the city changes hands (conquest, a trade, a culture flip, liberation). A city counts if the record is a player other than the present owner. A captured capital counts, and an old capital of the enemy from before it moved its capital counts too. A capital that you left yourself by moving the capital does not count, and neither does your own capital that was taken and then taken back.
   - `bHills`: a city on hills.
@@ -234,6 +234,9 @@ When a world wonder is completed by production in a city of the player:
   - `iHealth` (integer): health. A negative sum is unhealthiness.
   - `iFreeSpecialist` (integer): free specialists of any type. A negative value takes away other free specialists, such as those from buildings, but never citizens.
   - `iTradeRoutes` (integer): number of trade routes. `MAX_TRADE_ROUTES` still limits the total of the city.
+  - `bFreshWater` (boolean, v3): the city tile has fresh water. The city gets the health of fresh water (+2 in the base game), and after Civil Service (the technology that spreads irrigation) the irrigation spreads from the city to the farms on its four sides (not from a city on hills, as in the base game). It is no river, so the condition `bRiver`, Watermills, Levees and the like do not follow it.
+  - `bAddsFreshWater` (boolean, v3): the eight tiles next to the city have fresh water too, as next to an oasis. Farms can be built there even before Civil Service. Another city on one of them gets the health of fresh water as well, even a city of another civilization.
+  - `bFreshWater` and `bAddsFreshWater` do nothing in an item whose `CityCondition` has `bFreshWater`.
   - `YieldChanges` (`<iYield>` list): flat yield of the city. The modifiers (%) of buildings and the like apply to it.
   - `CommerceChanges` (`<iCommerce>` list): flat commerce of the city. The modifiers (%) of buildings and the like apply to it.
   - `PopulationYieldPercents` (`<iYield>` list): yield for each population of the city, in 1/100 (50 is +1 for every 2 population), summed and then rounded down. Angry citizens count too.
@@ -243,14 +246,14 @@ When a world wonder is completed by production in a city of the player:
   - `TerrainYieldPercents`: a list of `<TerrainYieldPercent>` with `<TerrainType>` and `<Yields>`, in 1/100. For each tile of that terrain in the area of the city (only in your territory; the city tile counts too), the city gets the yield, summed and then rounded down. The yield of the tiles themselves does not change. It is updated at the start of the turn, and when the trait or a condition of the city (the capital, the population, a religion and so on) changes.
   - `BuildingProductionModifiers`: a list of `<BuildingProductionModifier>` with `<BuildingClassType>` and `<iProductionModifier>`. Production (%) of the building class.
   - `NearbyCityCommerce`: the same as the tag directly under the trait ([economy](trait-economy.md#traitinfonearbycitycommerce)). Only the cities that meet the condition get it.
-- It is computed each time, so it works in existing saved games, and it follows at once when the capital moves, a city is captured, or the population or a religion of a city changes.
+- It is computed each time, so it works in existing saved games, and it follows at once when the capital moves, a city is captured, or the population or a religion of a city changes. In an existing saved game, the fresh water starts on the next turn.
 - The text has one line for each effect, ending with the condition (" in Capital", " in All Cities", " in Cities That Are All of: Coastal Cities, Cities on a River"). The city breakdowns have lines for it too.
 - **Old tags of v1.0 (removed in v3)**: v2 read these tags as items of `CityEffects`; v3 no longer reads them, and an XML file that still has them fails the schema check when the game loads it. Write them as `CityEffects` (with `<TerrainYieldPercent>` for `<CapitalTerrainYieldPercent>` and `<BuildingProductionModifier>` for `<FormerCapitalBuildingProductionModifier>`). `bCoastalOnly` of [CityFoundedUnits](#traitinfocityfoundedunits) was removed too.
   - `CapitalYieldModifiers`, `CapitalCommerceModifiers`, `CapitalTerrainYieldPercents` → `YieldModifiers`, `CommerceModifiers`, `TerrainYieldPercents` in a `bCapital` item
   - `FormerCapitalBuildingProductionModifiers` → `BuildingProductionModifiers` in a `bFormerCapital` item
   - `bDoubleInCapital` of `NearbyCityCommerce` → one more `bCapital` item with the same `NearbyCityCommerce`
 - A v1.0 saved game started with a trait that had `CapitalYieldModifiers` or `CapitalCommerceModifiers` counts the capital part twice when the trait is written as `CityEffects`. Start a new game.
-- Python: `CvTraitInfo.getNumCityEffects()`, `CyCity.getCityEffectBuildingProductionModifier(eBuilding)`, `getFormerCapitalOwner()`, `isFormerForeignCapital()`. Removed in v2: `CvTraitInfo.getCapitalYieldModifier(i)`, `getCapitalCommerceModifier(i)`, `getCapitalTerrainYieldPercent(iTerrain, iYield)`, `getFormerCapitalBuildingProductionModifier(iBuildingClass)`, `getNearbyCityRange()`, `getNearbyCityCommerce(i)`, `isNearbyCityDoubleInCapital()`, `CyCity.getFormerCapitalBuildingProductionModifier(eBuilding)`.
+- Python: `CvTraitInfo.getNumCityEffects()`, `CyCity.getCityEffectBuildingProductionModifier(eBuilding)`, `isFreshWaterCity(bAround)`, `getFormerCapitalOwner()`, `isFormerForeignCapital()`. Removed in v2: `CvTraitInfo.getCapitalYieldModifier(i)`, `getCapitalCommerceModifier(i)`, `getCapitalTerrainYieldPercent(iTerrain, iYield)`, `getFormerCapitalBuildingProductionModifier(iBuildingClass)`, `getNearbyCityRange()`, `getNearbyCityCommerce(i)`, `isNearbyCityDoubleInCapital()`, `CyCity.getFormerCapitalBuildingProductionModifier(eBuilding)`.
 
 ```xml
 <CityEffects>
@@ -260,6 +263,7 @@ When a world wonder is completed by production in a city of the player:
 		</CityCondition>
 		<iHappiness>2</iHappiness>
 		<iTradeRoutes>1</iTradeRoutes>
+		<bFreshWater>1</bFreshWater>
 		<YieldModifiers>
 			<iYield>0</iYield>
 			<iYield>25</iYield>

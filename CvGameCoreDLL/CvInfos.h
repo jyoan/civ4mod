@@ -5385,6 +5385,8 @@ struct CityEffect
 	int iHealth;									// iHealth: health of the city, unhealthiness when negative
 	int iFreeSpecialist;							// iFreeSpecialist: free specialists of the city, of any type
 	int iTradeRoutes;								// iTradeRoutes: trade routes of the city
+	bool bFreshWater;								// bFreshWater: the city plot has fresh water (CvPlot::isFreshWater)
+	bool bAddsFreshWater;							// bAddsFreshWater: so have the plots around it, as around an oasis
 	std::vector<int> aiYieldChanges;				// YieldChanges: yield of the city [yield]
 	std::vector<int> aiCommerceChanges;				// CommerceChanges: commerce of the city [commerce]
 	std::vector<int> aiPopulationYieldPercents;		// PopulationYieldPercents: yield of the city in 1/100 for each population [yield]
@@ -5398,11 +5400,13 @@ struct CityEffect
 	std::vector<CvString> aszBuildingProductionTypes;	// BuildingProductionModifiers as strings until CvTraitInfo::readPass3()
 	std::vector<int> aiBuildingProductionValues;
 
-	CityEffect() : iHappiness(0), iHealth(0), iFreeSpecialist(0), iTradeRoutes(0), iNearbyCityRange(0) {}
+	CityEffect() : iHappiness(0), iHealth(0), iFreeSpecialist(0), iTradeRoutes(0), bFreshWater(false), bAddsFreshWater(false), iNearbyCityRange(0) {}
 	int getHappiness() const;
 	int getHealth() const;
 	int getFreeSpecialist() const;
 	int getTradeRoutes() const;
+	int getFreshWater() const;						// 1 with bFreshWater, for CvPlayer::sumCityEffectValues
+	int getAddsFreshWater() const;					// 1 with bAddsFreshWater
 	int getYieldChange(int iYield) const;
 	int getCommerceChange(int iCommerce) const;
 	int getPopulationYieldPercent(int iYield) const;

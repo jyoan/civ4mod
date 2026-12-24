@@ -917,12 +917,15 @@
 	<ElementType name="PopulationCommercePercents" content="eltOnly">
 		<element type="iCommerce" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="bAddsFreshWater" content="textOnly" dt:type="boolean"/>
 	<ElementType name="CityEffect" content="eltOnly">
 		<element type="CityCondition" minOccurs="0"/>
 		<element type="iHappiness" minOccurs="0"/>
 		<element type="iHealth" minOccurs="0"/>
 		<element type="iFreeSpecialist" minOccurs="0"/>
 		<element type="iTradeRoutes" minOccurs="0"/>
+		<element type="bFreshWater" minOccurs="0"/>
+		<element type="bAddsFreshWater" minOccurs="0"/>
 		<element type="YieldChanges" minOccurs="0"/>
 		<element type="CommerceChanges" minOccurs="0"/>
 		<element type="PopulationYieldPercents" minOccurs="0"/>

@@ -127,6 +127,40 @@ int CvPlayerAI::AI_nearbyCityFoundValue(int iX, int iY) const
 	return std::max(0, iValue);
 }
 
+// bFreshWater and bAddsFreshWater of the CityEffects of the traits (added by Trait Workshop): a city founded on pPlot would have fresh
+// water of its own, so the AI need not look for a river. The first city is the capital
+bool CvPlayerAI::AI_isNewCityFreshWater(const CvPlot* pPlot) const
+{
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	int iI, iJ;
+
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
+	{
+		const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+
+		for (iJ = 0; iJ < kTrait.getNumCityEffects(); iJ++)
+		{
+			const CityEffect& kEffect = kTrait.getCityEffect(iJ);
+
+			if (kEffect.bFreshWater || kEffect.bAddsFreshWater)
+			{
+				CityCondition kCondition = kEffect.kCondition;
+				if (getNumCities() == 0)
+				{
+					kCondition.bCapital = false;
+				}
+
+				if (CvCity::isNewCityConditionMet(kCondition, pPlot, getID()))
+				{
+					return true;
+				}
+			}
+		}
+	}
+
+	return false;
+}
+
 // iDenounceAttitudeChange of the traits (added by Trait Workshop): for each player of another team with the tag that the team of
 // ePlayer declared the current war on (CvTeam::isWarDeclaredOn), while that war lasts. Not for the players of that team
 // (they have the memory of the declaration) nor of the team of ePlayer, and only if this team has met that team

@@ -817,10 +817,11 @@ void CvPlayer::updateTraitDependents(std::vector<bool>& abObsoleteBuilding)
 		pLoopCity->updateCultureRange(true);
 	}
 
-	// Water/LongAqueduct
+	// Water/LongAqueduct, bFreshWater and bAddsFreshWater of the CityEffects
 	for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 	{
 		pLoopCity->updateAqueduct();
+		pLoopCity->updateFreshWaterEffect();
 	}
 
 	// Plot yields in our territory (TerrainYieldChanges, FeatureYieldChanges, ImprovementYieldChanges, BonusYieldChanges,
