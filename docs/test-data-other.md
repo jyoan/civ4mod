@@ -691,6 +691,12 @@
 - 倒した蛮族を 80% で捕獲（`CombatSpoils/iBarbarianCapturePercent`）。斥候が蛮族の弓兵を守って倒しても仲間になる。動物は捕獲しない。
 - 騎乗の技術を得てから、倒したユニットを 40% で捕獲（`iCapturePercent` と `CapturePrereqTech`）。技術の後は、蛮族は合わせて 100% を超えるので必ず捕獲する。技術の前は、ほかの文明のユニットは捕獲しない。
 
+## `PROMOTION_TEST_WITHDRAWAL`（検証用昇進（退却））
+
+- 2026-12-24。社会制度「検証用社会制度（退却）」の間、全戦闘ユニットに付く（`TRAIT_TEST_WITHDRAWAL`）。
+- 平地の敵を攻撃するとき退却のチャンス +60%（`ConditionalCombat/iFlatlandWithdrawal`）。
+- 撤退すると経験値 +4（`Actions` の `OnWithdraw` と `iExperience`）。BtS の 1 と合わせて 5。
+
 ## 検証用呪文（`SPELL_TEST_*`）は無効
 
 - 2026-11-26 に `CIV4SpellInfos.xml` で項目をすべてコメントアウトした（確認済み。行動ボタンがほかの確認の邪魔になるため）。使うときはコメントの印を外し、キャッシュを消す。

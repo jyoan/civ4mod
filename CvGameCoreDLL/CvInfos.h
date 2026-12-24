@@ -604,6 +604,7 @@ public:
 	int getCombatPercentOverseas() const;			// Exposed to Python (added by Trait Workshop)
 	int getCombatPercentForeignTerritory() const;	// Exposed to Python (added by Trait Workshop)
 	int getFlatlandCombatPercent() const;			// Exposed to Python (added by Trait Workshop)
+	int getFlatlandWithdrawal() const;				// Exposed to Python (added by Trait Workshop)
 	int getBarbarianCombatPercent() const;			// Exposed to Python (added by Trait Workshop)
 	int getOtherReligionCombatPercent() const;			// Exposed to Python (added by Trait Workshop)
 	int getGoldenAgeAdvantageCombatPercent() const;	// Exposed to Python (added by Trait Workshop)
@@ -816,6 +817,7 @@ protected:
 	int m_iCombatPercentOverseas;	// added by Trait Workshop
 	int m_iCombatPercentForeignTerritory;	// added by Trait Workshop
 	int m_iFlatlandCombatPercent;	// added by Trait Workshop
+	int m_iFlatlandWithdrawal;	// added by Trait Workshop
 	int m_iBarbarianCombatPercent;	// added by Trait Workshop
 	int m_iOtherReligionCombatPercent;	// added by Trait Workshop
 	int m_iGoldenAgeAdvantageCombatPercent;	// added by Trait Workshop

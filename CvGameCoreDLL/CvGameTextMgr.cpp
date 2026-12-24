@@ -1840,7 +1840,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 					iWithdrawal += 100 * iCombatOdds;
 				}
 
-				iWithdrawal += std::min(100, pAttacker->withdrawalProbability()) * (1000 - iCombatOdds);
+				iWithdrawal += std::min(100, pAttacker->getWithdrawalProbabilityAgainst(pPlot)) * (1000 - iCombatOdds);	// iFlatlandWithdrawal (changed by Trait Workshop)
 
 				if (iWithdrawal > 0 || pAttacker->combatLimit() < GC.getMAX_HIT_POINTS())
 				{

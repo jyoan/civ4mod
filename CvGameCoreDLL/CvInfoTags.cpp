@@ -973,6 +973,13 @@ int CvPromotionInfo::getFlatlandCombatPercent() const
 	return m_iFlatlandCombatPercent;
 }
 
+// ConditionalCombat/iFlatlandWithdrawal (added by Trait Workshop): withdrawal chance % when the unit attacks a plot of open flat land
+// (CvUnit::getWithdrawalProbabilityAgainst)
+int CvPromotionInfo::getFlatlandWithdrawal() const
+{
+	return m_iFlatlandWithdrawal;
+}
+
 // iBarbarianCombatPercent (added by Trait Workshop): combat strength % against the barbarians (CvUnit::getBarbarianCombatModifier)
 int CvPromotionInfo::getBarbarianCombatPercent() const
 {

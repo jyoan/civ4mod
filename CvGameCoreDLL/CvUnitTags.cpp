@@ -1196,6 +1196,7 @@ void CvUnit::updatePromotionCounts()
 	m_iCombatPercentOverseas = sumPromotionValues(&CvPromotionInfo::getCombatPercentOverseas);
 	m_iCombatPercentForeignTerritory = sumPromotionValues(&CvPromotionInfo::getCombatPercentForeignTerritory);
 	m_iFlatlandCombatPercent = sumPromotionValues(&CvPromotionInfo::getFlatlandCombatPercent);
+	m_iFlatlandWithdrawal = sumPromotionValues(&CvPromotionInfo::getFlatlandWithdrawal);
 	m_iBarbarianCombatPercent = sumPromotionValues(&CvPromotionInfo::getBarbarianCombatPercent);
 	m_iOtherReligionCombatPercent = sumPromotionValues(&CvPromotionInfo::getOtherReligionCombatPercent);
 	m_iStateReligionCityAttack = sumPromotionValues(&CvPromotionInfo::getStateReligionCityAttack);
@@ -1506,6 +1507,26 @@ int CvUnit::getRevengeCombatModifier(PlayerTypes ePlayer) const
 int CvUnit::getFlatlandCombatModifier(const CvPlot* pPlot) const
 {
 	return ((m_iFlatlandCombatPercent != 0 && pPlot != NULL && pPlot->isOpenFlatland()) ? m_iFlatlandCombatPercent : 0);
+}
+
+// ConditionalCombat/iFlatlandWithdrawal of the promotions (added by Trait Workshop): the withdrawal chance of an attack on
+// pAttackedPlot. The promotions add to the chance of BtS on open flat land, up to MAX_WITHDRAWAL_PROBABILITY (the other sources can
+// be above it). As in BtS there is no withdrawal for a land unit that attacks from the water
+int CvUnit::getWithdrawalProbabilityAgainst(const CvPlot* pAttackedPlot) const
+{
+	int iProbability = withdrawalProbability();
+
+	if (m_iFlatlandWithdrawal == 0 || pAttackedPlot == NULL || !pAttackedPlot->isOpenFlatland())
+	{
+		return iProbability;
+	}
+
+	if (getDomainType() == DOMAIN_LAND && plot()->isWater() && !canEnterImpassablePlot(plot()))
+	{
+		return iProbability;
+	}
+
+	return range(iProbability + m_iFlatlandWithdrawal, 0, std::max(iProbability, GC.getDefineINT("MAX_WITHDRAWAL_PROBABILITY")));
 }
 
 // ConditionalCombat/iBarbarian of the promotions (added by Trait Workshop): combat % against the units of the barbarians, the animals too
