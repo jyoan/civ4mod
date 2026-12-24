@@ -843,6 +843,7 @@ void CvUnit::resetTraitWorkshop()
 	m_iCombatPercentForeignTerritory = 0;
 	m_iFlatlandCombatPercent = 0;
 	m_iFlatlandWithdrawal = 0;
+	m_iCoastalCombatPercent = 0;
 	m_iBarbarianCombatPercent = 0;
 	m_iOtherReligionCombatPercent = 0;
 	m_iStateReligionCityAttack = 0;
@@ -871,6 +872,7 @@ void CvUnit::resetTraitWorkshop()
 	m_iAnarchyCombatPercent = 0;
 	m_iGoldenAgeCombatPercent = 0;
 	m_iNoDamagePenaltyCount = 0;
+	m_iAIControlCount = 0;
 	m_iHiddenNationalityCount = 0;
 	m_iMoveStopCount = 0;
 	m_iDuration = 0;

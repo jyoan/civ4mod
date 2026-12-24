@@ -30,6 +30,7 @@ Python が要らない効果も多くあります。まず [actions.md](actions.
 | フック | 呼ばれるとき | 名前 |
 |---|---|---|
 | `PyOnGameStart` | ゲーム開始時に 1 回（開始時の資金とユニットを配ったあと）。シナリオでは呼ばない（シナリオは開始時の配布がない）。開始時に持つ志向だけ（初期の社会制度・技術の `FreeTraits` と、`ConditionalFreeTraits` で与えた志向を含む）。`FoundingVassal` で参加した AI には呼ばない。 | なし |
+| `PyOnTurnStart`（v3） | そのプレイヤーのターンの初め。ユニットが動けるようになり、まだ動いていないとき（AI も）。`PyOnBeginTurn` は都市の処理のときに呼ばれるので、1 人用のゲームでは、人間がターンの終了を押したあとになる。 | なし |
 | `PyOnBeginTurn` | そのプレイヤーのターンの初め。 | なし |
 | `PyOnEndTurn` | そのプレイヤーのターンの終わり（AI も）。 | なし |
 | `PyOnGained` | ゲーム中にその志向を得たとき（`ConditionalFreeTraits` の条件、`FreeTraits`、期間つきの志向、Python）。 | なし |
@@ -195,6 +196,7 @@ XML の Python の式（志向・建物・昇進・技術・社会制度・ユ�
 | `keepExperienceOnUpgrade(pUnit)` | ユニットを、自分と同じ種類の大将軍が合流したユニットとして扱う。元のゲームはアップグレードのとき、大将軍が合流していないユニットの経験値を `MAX_EXPERIENCE_AFTER_UPGRADE`（10）で切り捨てるが、このユニットは切り捨てられない（アップグレードした後も同じ）。大将軍が合流したユニットと同じく、倒されると「将軍が戦死」のメッセージが出て、戦闘の演出と守るユニットの選択（同じ強さなら合流したユニットが後）も変わる。大将軍の昇進（`PROMOTION_LEADER`）は付けない（必要ならユニットの `FreePromotions` で付ける。元のゲームのその昇進は `iUpgradeDiscount` 100 で、アップグレードが無料になる）。ユニットの `PyOnCreated` から使う。 |
 | `makeCityPlotHills(pCity, 'TERRAIN_PLAINS')` | 都市のタイルをその地形の丘陵にする（`PyOnCityFounded` から。残せない地形の特徴は消す）。 |
 | `addCityBonuses(pCity, ['BONUS_FISH', 'BONUS_CRAB'], iNum, 'IMPROVEMENT_X', iNumImproved)`（v3） | 都市の周りの空いたタイルに、一覧の資源を `iNum` 個湧かせ、最初の `iNumImproved` 個には施設も置く（`PyOnCityFounded` から。施設と個数は省略可）。都市の隣から選び、なければ都市圏のほかのタイル。資源が置ける地形だけで、湖・他国の領土・施設のあるタイルは除く。種類がひと回りするまで同じ資源は出ない。本人にメッセージを出し、湧いた数を返す。 |
+| `summonAtEnemyFleet(pPlayer, eTrait, 'UNITCLASS_X', iTurns, iMaxPerWar, iMinUnits)`（v3） | `PyOnTurnStart` から。ほかの文明が仕掛けてきた戦争の間、自分の領海にいる敵の船の隣に、そのユニットを 1 つ出す。`iTurns` ターンで消え（0 なら残る）、1 つの戦争で `iMaxPerWar` 回まで、同時に 1 つだけ。周りの敵のユニットが（積み荷も入れて）`iMinUnits` より少なければ出ない（省くと 1）。自分と、そばの敵にメッセージが出る（そのあとの 2 つの引数で、テキストキーを変えられる。`''` で出さない）。志向のカウンタを使う。例は [`bAIControl`](promotion.md) の嵐。 |
 | `buildRouteToCapital(pCity, 'ROUTE_ROAD', iMaxDistance)` | 首都から陸路 `iMaxDistance` タイル以内でつながる都市なら、首都までその道を敷く（`PyOnCityFounded` から。技術は問わない）。経路は同じ陸地の、通行不能でなく、持ち主がいないか自チームのタイルだけを通り、`iMaxDistance` タイル以内の経路のうち、労働者の経路のようなコストが最小のものです。同等以上の道があるタイルは 1、ないタイルは地形（または地形の特徴 + 丘陵）の移動コスト × 10、川を渡ると +30、斜めに（川の角で）渡るとさらに +30。同等以上の道があるタイル（鉄道は道路で置き換えない）と都市のタイルはそのまま。道を敷いたタイル数を返す（経路がなければ -1）。 |
 | `startGoldenAge(pPlayer, iPercent = 100)` | 通常の長さのこの割合の黄金時代を始める（ゲーム速度などの補正込み。最低 1 ターン）。進行中なら延びる（`PyOnGoldenAgeStart` は呼ばれない）。偉人を消費した回数に数えないので、次に必要な偉人の数は増えない。 |
 | `extendGoldenAge(pPlayer, eTrait, iTurns)` | 黄金時代のあいだなら `iTurns` ターン延ばす（黄金時代でなければ何もしない）。1 回の黄金時代で延ばす合計は、通常の黄金時代の長さまで。延ばした合計は志向のカウンターに入れるので、`<PyOnGoldenAgeStart>pPlayer.setTraitCounter(eTrait, 0)</PyOnGoldenAgeStart>` で 0 に戻します。延ばしたら本人にメッセージを出し、延ばしたターン数を返す。（都市の偉人はプレイヤーのターンの終わりの、黄金時代の残りを 1 減らす前に生まれるので、画面の残りターンは減らずに同じ数のままになる。） |

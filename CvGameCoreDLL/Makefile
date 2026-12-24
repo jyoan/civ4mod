@@ -121,6 +121,7 @@ OBJS = \
 	$(INTDIR)\CvMessageData.obj \
 	$(INTDIR)\CvPersonalUnion.obj \
 	$(INTDIR)\CvSeaCities.obj \
+	$(INTDIR)\CvAIControl.obj \
 	$(INTDIR)\CvTimeZones.obj \
 	$(INTDIR)\CvFoodSharing.obj \
 	$(INTDIR)\CvTribute.obj \

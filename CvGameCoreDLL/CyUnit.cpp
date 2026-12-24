@@ -796,6 +796,12 @@ bool CyUnit::isNoDamagePenalty()
 	return m_pUnit ? m_pUnit->isNoDamagePenalty() : false;
 }
 
+// bAIControl of the promotions (added by Trait Workshop)
+bool CyUnit::isAIControl()
+{
+	return m_pUnit ? m_pUnit->isAIControl() : false;
+}
+
 bool CyUnit::isHurt()
 {
 	return m_pUnit ? m_pUnit->isHurt() : false;

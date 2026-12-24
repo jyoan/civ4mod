@@ -37,7 +37,7 @@
 - 戦闘の昇進は、`doCombatPromotions` の前に集めておく（`getEventPromotions`）。
 - ユニットの持ち主は蛮族のこともある。蛮族と滅びた文明には、ユニットとタイルへの効果と、ユニットのそばに出る新しいユニットだけが起きる。
 - `OnMove` の負担: どの Info も `has(eEvent)` を先に見るので、何も書いていないユニットでは昇進の数だけの確認で終わる。
-- 毎回動く `OnBeginTurn`・`OnEndTurn`・`OnMove` は、標準のメッセージを出さない。
+- 毎回動く `OnTurnStart`・`OnBeginTurn`・`OnEndTurn`・`OnMove` は、標準のメッセージを出さない。
 - 移動の経路（右クリックの予定表示と AI の経路）: `OnMove` の `bFinishMoves` のうち、確率・回数・ターン・`PyCondition` に頼らないものは、`CvUnit::isMoveStopAt(pPlot)`（`CvUnitEvents.cpp`）が経路の計算に教える。`pathCost` と `pathAdd`（`CvGameCoreUtils.cpp`）が、`movementCost` のあとに 3 行ずつ足した呼び出しで、そのタイルに入ると残りの移動力を 0 にする。実際の移動は変えず、止めるのは今までどおり Action。`CvPlot::movementCost` に入れなかったのは、攻撃の移動力の消費（`CvUnit.cpp` の `changeMoves(...movementCost...)`）にも効いてしまうため。
 - 判定は `CvActionList::isMoveStop`（その場の条件を `isActionConditionMet` で評価）。ユニットの種類は `CvUnitEvents::hasMoveStop` の印（`resolveTypes` で作る）、昇進は `CvUnit::m_iMoveStopCount`（`updatePromotionCounts` と `setHasPromotion` で数える。保存しない）で、持たないユニットは経路の計算で何も調べない。
 - `iMoves` の増減は経路に入れていない（1 ターンに 1 回などの回数と、場所の条件が絡むため）。

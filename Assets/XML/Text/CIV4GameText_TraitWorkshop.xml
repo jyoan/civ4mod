@@ -4212,4 +4212,22 @@
 		<Spanish>New resources at %s1: %s2</Spanish>
 		<Japanese>%s1&#12398;&#21608;&#12426;&#12395;&#12289;&#26032;&#12375;&#12356;&#36039;&#28304;&#12364;&#29694;&#12428;&#12414;&#12375;&#12383;: %s2</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_SUMMONED_AT_FLEET</Tag>
+		<English>%s1 appears beside the fleet of %s2!</English>
+		<French>%s1 appears beside the fleet of %s2!</French>
+		<German>%s1 appears beside the fleet of %s2!</German>
+		<Italian>%s1 appears beside the fleet of %s2!</Italian>
+		<Spanish>%s1 appears beside the fleet of %s2!</Spanish>
+		<Japanese>%s2&#12398;&#33382;&#38538;&#12398;&#12381;&#12400;&#12395;&#12289;%s1&#12364;&#29694;&#12428;&#12414;&#12375;&#12383;&#65281;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_SUMMONED_AT_OUR_FLEET</Tag>
+		<English>%s1 of %s2 appears beside our fleet!</English>
+		<French>%s1 of %s2 appears beside our fleet!</French>
+		<German>%s1 of %s2 appears beside our fleet!</German>
+		<Italian>%s1 of %s2 appears beside our fleet!</Italian>
+		<Spanish>%s1 of %s2 appears beside our fleet!</Spanish>
+		<Japanese>&#25105;&#12293;&#12398;&#33382;&#38538;&#12398;&#12381;&#12400;&#12395;&#12289;%s2&#12398;%s1&#12364;&#29694;&#12428;&#12414;&#12375;&#12383;&#65281;</Japanese>
+	</TEXT>
 </Civ4GameText>

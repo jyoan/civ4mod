@@ -58,7 +58,7 @@ Action で足りないときは、Python のフック（志向は [trait-hooks.m
 
 | 分野 | 出来事 |
 |---|---|
-| 時間とプレイヤー | `OnGameStart`、`OnBeginTurn`、`OnEndTurn`、`OnGained`、`OnLost` |
+| 時間とプレイヤー | `OnGameStart`、`OnTurnStart`（v3）、`OnBeginTurn`、`OnEndTurn`、`OnGained`、`OnLost` |
 | 都市と建物 | `OnCityFounded`、`OnCityAcquired`、`OnCityLost`、`OnCityRazed`、`OnOtherCityFounded`、`OnCityGrowth`、`OnCultureExpansion`、`OnCityHurry`、`OnBuildingBuilt`、`OnProjectBuilt`、`OnOtherWonderBuilt`、`OnImprovementChanged`、`OnTimeZones`（v3） |
 | ユニットと戦闘 | `OnUnitBuilt`、`OnUnitPromoted`、`OnGreatPersonBorn`、`OnCombatWon`、`OnCombatLost`、`OnUnitKilled`、`OnUnitLost`、`OnPillage`、`OnPillaged`、`OnGoodyReceived`、`OnCircumnavigated`、`OnFarthestVoyage`（v3） |
 | 宗教と企業 | `OnReligionFounded`、`OnLastReligionClaimed`、`OnOtherReligionFounded`、`OnReligionSpread`、`OnStateReligionChanged`、`OnCorporationFounded`、`OnCorporationSpread` |
@@ -337,7 +337,7 @@ Action で足りないときは、Python のフック（志向は [trait-hooks.m
 | `SpeedScale` | 数値をゲーム速度で変えます。値は、`CIV4GameSpeedInfo.xml` の % の名前から `i` と `Percent` を取ったものです: `Train`、`Construct`、`Create`、`Research`、`Growth`、`Build`、`Improvement`、`GreatPeople`、`Anarchy`、`GoldenAge`、`Hurry`、`UnitTrade`、`UnitGreatWork`。`iPopulation`、ユニットの数、`iExperience`、`iHeal`、`iMoves`、`iGoldenAgePercent`（黄金時代の長さはもともとゲーム速度で変わります）は変わりません。省略すると、書いた数のままです。 |
 | `Python` | Python の式。その出来事のフックと同じ名前を使えます。効果だけに Python が要るときに使います。条件は `If` に書いたままにできます。 |
 | `PythonText` | `Python` が何をするかのテキストキー。説明文とメッセージに出ます。 |
-| `Message` | メッセージのテキストキー。`%s1` は志向の名前（ユニットの Action ではユニット、昇進の Action では昇進の名前）、`%s2` は効果、`%s3` は都市です。`NONE` ならメッセージを出しません。タグがなければ標準のメッセージが出ます。ただし、`OnBeginTurn`・`OnEndTurn`・`OnMove` の Action で、毎回動くもの（確率も回数の条件もないもの）では、標準のメッセージは出ません。 |
+| `Message` | メッセージのテキストキー。`%s1` は志向の名前（ユニットの Action ではユニット、昇進の Action では昇進の名前）、`%s2` は効果、`%s3` は都市です。`NONE` ならメッセージを出しません。タグがなければ標準のメッセージが出ます。ただし、`OnTurnStart`・`OnBeginTurn`・`OnEndTurn`・`OnMove` の Action で、毎回動くもの（確率も回数の条件もないもの）では、標準のメッセージは出ません。 |
 
 - どの数値も負にできます（ユニットの数と `iGoldenAgePercent` は正だけ）。減る量は、今ある量までです。
 - `<Action>` の中（`Do` の隣）に `<bHidden>1</bHidden>` を書くと、説明文に出ません。

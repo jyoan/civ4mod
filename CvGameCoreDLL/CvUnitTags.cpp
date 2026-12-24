@@ -1197,6 +1197,7 @@ void CvUnit::updatePromotionCounts()
 	m_iCombatPercentForeignTerritory = sumPromotionValues(&CvPromotionInfo::getCombatPercentForeignTerritory);
 	m_iFlatlandCombatPercent = sumPromotionValues(&CvPromotionInfo::getFlatlandCombatPercent);
 	m_iFlatlandWithdrawal = sumPromotionValues(&CvPromotionInfo::getFlatlandWithdrawal);
+	m_iCoastalCombatPercent = sumPromotionValues(&CvPromotionInfo::getCoastalCombatPercent);
 	m_iBarbarianCombatPercent = sumPromotionValues(&CvPromotionInfo::getBarbarianCombatPercent);
 	m_iOtherReligionCombatPercent = sumPromotionValues(&CvPromotionInfo::getOtherReligionCombatPercent);
 	m_iStateReligionCityAttack = sumPromotionValues(&CvPromotionInfo::getStateReligionCityAttack);
@@ -1225,6 +1226,7 @@ void CvUnit::updatePromotionCounts()
 	m_iAnarchyCombatPercent = sumPromotionValues(&CvPromotionInfo::getAnarchyCombatPercent);
 	m_iGoldenAgeCombatPercent = sumPromotionValues(&CvPromotionInfo::getGoldenAgeCombatPercent);
 	m_iNoDamagePenaltyCount = countPromotions(&CvPromotionInfo::isNoDamagePenalty);
+	m_iAIControlCount = countPromotions(&CvPromotionInfo::isAIControl);
 	m_iHiddenNationalityCount = countPromotions(&CvPromotionInfo::isHiddenNationality);
 	m_iMoveStopCount = countPromotions(&CvPromotionInfo::hasMoveStop);
 
@@ -1869,6 +1871,32 @@ int CvUnit::getEncirclementPercent(const CvPlot* pCenter, const CvPlot* pFront, 
 bool CvUnit::isChooseGoody() const
 {
 	return hasPromotionFlag(&CvPromotionInfo::isChooseGoody);
+}
+
+// ConditionalCombat/iCoastal of the promotions (added by Trait Workshop): on land beside an ocean (a port too), or in the shallow water of
+// one. The plot of the unit, as iInBorders. Not for aircraft
+int CvUnit::getCoastalCombatPercent() const
+{
+	CvPlot* pPlot = plot();
+
+	if (m_iCoastalCombatPercent == 0 || pPlot == NULL || getDomainType() == DOMAIN_AIR)
+	{
+		return 0;
+	}
+
+	if (pPlot->isWater())
+	{
+		if (pPlot->getTerrainType() != (TerrainTypes)GC.getDefineINT("SHALLOW_WATER_TERRAIN") || pPlot->area()->getNumTiles() < GC.getMIN_WATER_SIZE_FOR_OCEAN())
+		{
+			return 0;
+		}
+	}
+	else if (!pPlot->isCoastalLand(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+	{
+		return 0;
+	}
+
+	return m_iCoastalCombatPercent;
 }
 
 // bNoDamagePenalty of the promotions (added by Trait Workshop). Not for aircraft: their strength is airCurrCombatStr()

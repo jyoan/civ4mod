@@ -3728,7 +3728,8 @@ AutomateTypes CvSelectionGroup::getAutomateType() const
 
 bool CvSelectionGroup::isAutomated()
 {
-	return (getAutomateType() != NO_AUTOMATE);
+	// changed by Trait Workshop: and a unit of a human player that the AI moves (bAIControl of the promotions)
+	return (getAutomateType() != NO_AUTOMATE || (isHuman() && isAIControl()));
 }
 
 

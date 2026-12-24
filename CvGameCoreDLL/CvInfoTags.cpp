@@ -483,6 +483,12 @@ bool CvPromotionInfo::isNoDamagePenalty() const
 	return m_bNoDamagePenalty;
 }
 
+// bAIControl (added by Trait Workshop, as FFH2): the AI moves the unit, also for a human player (CvAIControl.cpp)
+bool CvPromotionInfo::isAIControl() const
+{
+	return m_bAIControl;
+}
+
 // The human player picks the reward of the goody huts the unit enters (added by Trait Workshop)
 bool CvPromotionInfo::isChooseGoody() const
 {
@@ -965,6 +971,12 @@ int CvPromotionInfo::getCombatPercentOverseas() const
 int CvPromotionInfo::getCombatPercentForeignTerritory() const
 {
 	return m_iCombatPercentForeignTerritory;
+}
+
+// ConditionalCombat/iCoastal (added by Trait Workshop): combat strength % on land beside the sea, and for ships in shallow water
+int CvPromotionInfo::getCoastalCombatPercent() const
+{
+	return m_iCoastalCombatPercent;
 }
 
 // iFlatlandCombatPercent (added by Trait Workshop): combat strength % in the battles on open flat land (CvPlot::isOpenFlatland)

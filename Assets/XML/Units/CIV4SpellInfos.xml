@@ -231,6 +231,19 @@
 			<PyResult>spellToggleForcedCivics(['CIVIC_FREE_SPEECH', 'CIVIC_ENVIRONMENTALISM'])</PyResult>
 			<Button>,Art/Interface/Buttons/Civics/Free_Speech.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,2,3</Button>
 		</SpellInfo>
+		<SpellInfo>
+			<Type>SPELL_TEST_STORM</Type>
+			<Description>TXT_KEY_SPELL_TEST_STORM</Description>
+			<Civilopedia>TXT_KEY_CLAUDE_TEST_PEDIA</Civilopedia>
+			<UnitClassPrereq>UNITCLASS_TEST_STORM</UnitClassPrereq>
+			<bHasCasted>1</bHasCasted>
+			<iDamage>20</iDamage>
+			<iRange>1</iRange>
+			<bImmuneTeam>1</bImmuneTeam>
+			<bAllowAI>1</bAllowAI>
+			<Effect>EFFECT_WIND_SWIRL</Effect>
+			<Button>,Art/Interface/Buttons/Actions/Bombard.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,2,1</Button>
+		</SpellInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</SpellInfos>
 </Civ4SpellInfos>

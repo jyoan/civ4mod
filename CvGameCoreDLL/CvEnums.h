@@ -2855,7 +2855,8 @@ enum ImprovementLimitTypes
 	X(OTHER_WONDER_BUILT, "PyOnOtherWonderBuilt") \
 	X(CORPORATION_SPREAD, "PyOnCorporationSpread") \
 	X(FARTHEST_VOYAGE, "PyOnFarthestVoyage") \
-	X(TIME_ZONES, "PyOnTimeZones")
+	X(TIME_ZONES, "PyOnTimeZones") \
+	X(TURN_START, "PyOnTurnStart")
 
 enum TraitPythonHookTypes
 {

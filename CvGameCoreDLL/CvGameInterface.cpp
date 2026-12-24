@@ -1030,7 +1030,7 @@ void CvGame::selectionListGameNetMessage(int eMessage, int iData2, int iData3, i
 
 	pHeadSelectedUnit = gDLL->getInterfaceIFace()->getHeadSelectedUnit();
 
-	if (pHeadSelectedUnit != NULL)
+	if (pHeadSelectedUnit != NULL && !pHeadSelectedUnit->isAIControl())	// changed by Trait Workshop: no orders to a unit that the AI moves (bAIControl of the promotions)
 	{
 		if (pHeadSelectedUnit->getOwnerINLINE() == getActivePlayer())
 		{
@@ -1183,7 +1183,7 @@ bool CvGame::canHandleAction(int iAction, CvPlot* pPlot, bool bTestVisible, bool
 
 	pHeadSelectedUnit = gDLL->getInterfaceIFace()->getHeadSelectedUnit();
 
-	if (pHeadSelectedUnit != NULL)
+	if (pHeadSelectedUnit != NULL && !pHeadSelectedUnit->isAIControl())	// changed by Trait Workshop: no orders to a unit that the AI moves
 	{
 		if (pHeadSelectedUnit->getOwnerINLINE() == getActivePlayer())
 		{

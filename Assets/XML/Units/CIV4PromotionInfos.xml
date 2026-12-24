@@ -4962,6 +4962,20 @@
 				</Action>
 			</Actions>
 		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_TEST_COASTAL</Type>
+			<Description>TXT_KEY_PROMOTION_TEST_COASTAL</Description>
+			<ConditionalCombat>
+				<iCoastal>20</iCoastal>
+			</ConditionalCombat>
+			<Button>,Art/Interface/Buttons/Promotions/Combat2.dds,Art/Interface/Buttons/Promotions_Atlas.dds,1,6</Button>
+		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_TEST_AI_CONTROL</Type>
+			<Description>TXT_KEY_PROMOTION_TEST_AI_CONTROL</Description>
+			<bAIControl>1</bAIControl>
+			<Button>,Art/Interface/Buttons/Promotions/Flanking1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,6,3</Button>
+		</PromotionInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</PromotionInfos>
 </Civ4PromotionInfos>

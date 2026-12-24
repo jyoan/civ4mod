@@ -134,6 +134,7 @@ public:
 
 	AutomateTypes getAutomateType() const;																																		// Exposed to Python
 	bool isAutomated();																																									// Exposed to Python
+	bool isAIControl() const;	// added by Trait Workshop: a unit with bAIControl of the promotions (CvAIControl.cpp)
 	void setAutomateType(AutomateTypes eNewValue);																											// Exposed to Python
 
 	FAStarNode* getPathLastNode() const;

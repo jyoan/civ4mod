@@ -9560,6 +9560,12 @@ bool CvUnit::canJoinGroup(const CvPlot* pPlot, CvSelectionGroup* pSelectionGroup
 		{
 			return false;
 		}
+
+		// bAIControl of the promotions (added by Trait Workshop)
+		if (isAIControl() || pSelectionGroup->isAIControl())
+		{
+			return false;
+		}
 	}
 
 	return true;
@@ -10891,6 +10897,9 @@ int CvUnit::getExtraCombatPercent() const
 		iPercent += m_iCombatPercentForeignTerritory;
 	}
 
+	// ConditionalCombat/iCoastal of the promotions (added by Trait Workshop)
+	iPercent += getCoastalCombatPercent();
+
 	// BuildingCombatPercents of the promotions (added by Trait Workshop)
 	iPercent += getBuildingCombatPercent();
 
@@ -11923,6 +11932,7 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue, bool bEvent)
 		m_iCombatPercentForeignTerritory += GC.getPromotionInfo(eIndex).getCombatPercentForeignTerritory() * iChange;	// added by Trait Workshop
 		m_iFlatlandCombatPercent += GC.getPromotionInfo(eIndex).getFlatlandCombatPercent() * iChange;	// added by Trait Workshop
 		m_iFlatlandWithdrawal += GC.getPromotionInfo(eIndex).getFlatlandWithdrawal() * iChange;	// added by Trait Workshop
+		m_iCoastalCombatPercent += GC.getPromotionInfo(eIndex).getCoastalCombatPercent() * iChange;	// added by Trait Workshop
 		m_iBarbarianCombatPercent += GC.getPromotionInfo(eIndex).getBarbarianCombatPercent() * iChange;	// added by Trait Workshop
 		m_iOtherReligionCombatPercent += GC.getPromotionInfo(eIndex).getOtherReligionCombatPercent() * iChange;
 		m_iStateReligionCityAttack += GC.getPromotionInfo(eIndex).getStateReligionCityAttack() * iChange;
@@ -11951,6 +11961,14 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue, bool bEvent)
 		m_iAnarchyCombatPercent += GC.getPromotionInfo(eIndex).getAnarchyCombatPercent() * iChange;
 		m_iGoldenAgeCombatPercent += GC.getPromotionInfo(eIndex).getGoldenAgeCombatPercent() * iChange;
 		m_iNoDamagePenaltyCount += (GC.getPromotionInfo(eIndex).isNoDamagePenalty() ? iChange : 0);
+
+		// bAIControl (added by Trait Workshop): the unit leaves its group, as the AI moves it alone
+		m_iAIControlCount += (GC.getPromotionInfo(eIndex).isAIControl() ? iChange : 0);
+		if (GC.getPromotionInfo(eIndex).isAIControl() && bNewValue && getGroup() != NULL && getGroup()->getNumUnits() > 1)
+		{
+			joinGroup(NULL);
+		}
+
 		m_iMoveStopCount += (GC.getPromotionInfo(eIndex).hasMoveStop() ? iChange : 0);
 
 		// BonusAffinities (added by Trait Workshop)

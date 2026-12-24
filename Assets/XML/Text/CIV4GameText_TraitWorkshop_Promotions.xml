@@ -848,4 +848,22 @@
 		<Spanish>[ICON_BULLET]Survivors keep %d1%% of their hit points</Spanish>
 		<Japanese>[ICON_BULLET]&#28418;&#30528;&#12375;&#12383;&#12518;&#12491;&#12483;&#12488;&#12398;&#20307;&#21147;&#12399;&#20170;&#12398; %d1%% &#12395;&#12394;&#12427;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_COASTAL_COMBAT_PERCENT</Tag>
+		<English>[ICON_BULLET]%D1_Bonus%% Strength on land beside the sea, and for ships in coastal waters</English>
+		<French>[ICON_BULLET]%D1_Bonus%% Strength on land beside the sea, and for ships in coastal waters</French>
+		<German>[ICON_BULLET]%D1_Bonus%% Strength on land beside the sea, and for ships in coastal waters</German>
+		<Italian>[ICON_BULLET]%D1_Bonus%% Strength on land beside the sea, and for ships in coastal waters</Italian>
+		<Spanish>[ICON_BULLET]%D1_Bonus%% Strength on land beside the sea, and for ships in coastal waters</Spanish>
+		<Japanese>[ICON_BULLET]&#28023;&#12395;&#38754;&#12375;&#12383;&#38520;&#12392;&#12289;&#36817;&#28023;&#12398;&#33337;&#12398;&#25126;&#38360;&#21147;%D1_Bonus%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AI_CONTROL</Tag>
+		<English>[ICON_BULLET]Moves and attacks on its own: cannot be given orders</English>
+		<French>[ICON_BULLET]Moves and attacks on its own: cannot be given orders</French>
+		<German>[ICON_BULLET]Moves and attacks on its own: cannot be given orders</German>
+		<Italian>[ICON_BULLET]Moves and attacks on its own: cannot be given orders</Italian>
+		<Spanish>[ICON_BULLET]Moves and attacks on its own: cannot be given orders</Spanish>
+		<Japanese>[ICON_BULLET]&#33258;&#20998;&#12391;&#21205;&#12365;&#12289;&#25915;&#25731;&#12377;&#12427;&#65288;&#21629;&#20196;&#12391;&#12365;&#12394;&#12356;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

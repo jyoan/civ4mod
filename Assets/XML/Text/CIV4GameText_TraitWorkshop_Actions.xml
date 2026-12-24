@@ -1596,4 +1596,13 @@
 		<Spanish>%s1_Leader becomes the leader</Spanish>
 		<Japanese>&#25351;&#23566;&#32773;&#12364;%s1_Leader&#12395;&#26367;&#12431;&#12427;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_ON_TURN_START</Tag>
+		<English>At the start of a turn, before the units move</English>
+		<French>At the start of a turn, before the units move</French>
+		<German>At the start of a turn, before the units move</German>
+		<Italian>At the start of a turn, before the units move</Italian>
+		<Spanish>At the start of a turn, before the units move</Spanish>
+		<Japanese>&#12479;&#12540;&#12531;&#12398;&#38283;&#22987;&#26178;&#65288;&#12518;&#12491;&#12483;&#12488;&#12434;&#21205;&#12363;&#12377;&#21069;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

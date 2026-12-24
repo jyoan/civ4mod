@@ -1646,15 +1646,19 @@ void CvPlayerAI::AI_doSpells()
 	int iLoop;
 	uint iI;
 
-	if (isHuman() || GC.getNumSpellInfos() == 0)
+	if (GC.getNumSpellInfos() == 0)
 	{
 		return;
 	}
 
-	// The units are collected first, as spells create and kill units
+	// The units are collected first, as spells create and kill units. Of a human player, only the units that the AI moves (bAIControl of
+	// the promotions)
 	for (pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
 	{
-		aiUnits.push_back(pLoopUnit->getID());
+		if (!isHuman() || pLoopUnit->isAIControl())
+		{
+			aiUnits.push_back(pLoopUnit->getID());
+		}
 	}
 
 	for (iI = 0; iI < aiUnits.size(); iI++)

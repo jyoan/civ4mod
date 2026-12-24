@@ -87,6 +87,7 @@ struct ActionEventInfo
 static const ActionEventInfo g_aActionEvents[] =
 {
 	{ "OnGameStart", "TXT_KEY_ACTION_ON_GAME_START", NO_ACTION_ARG, "", { NO_ACTION_ARG } },
+	{ "OnTurnStart", "TXT_KEY_ACTION_ON_TURN_START", NO_ACTION_ARG, "", { NO_ACTION_ARG } },
 	{ "OnBeginTurn", "TXT_KEY_ACTION_ON_BEGIN_TURN", NO_ACTION_ARG, "", { NO_ACTION_ARG } },
 	{ "OnEndTurn", "TXT_KEY_ACTION_ON_END_TURN", NO_ACTION_ARG, "", { NO_ACTION_ARG } },
 	{ "OnGained", "TXT_KEY_ACTION_ON_GAINED", NO_ACTION_ARG, "", { NO_ACTION_ARG } },
@@ -2655,7 +2656,7 @@ static void showActionMessage(const CvPlayer& kPlayer, const CvPlayer& kTarget, 
 	}
 
 	// Not every turn or at every step
-	if (szEffects.empty() || ((strcmp(szWhen, "OnBeginTurn") == 0 || strcmp(szWhen, "OnEndTurn") == 0 || strcmp(szWhen, "OnMove") == 0)
+	if (szEffects.empty() || ((strcmp(szWhen, "OnBeginTurn") == 0 || strcmp(szWhen, "OnEndTurn") == 0 || strcmp(szWhen, "OnTurnStart") == 0 || strcmp(szWhen, "OnMove") == 0)
 		&& kAction.iEveryTurns <= 1 && kAction.iChance <= 0 && kAction.iEveryTimes <= 1 && kAction.iMaxTimes <= 0))
 	{
 		return;

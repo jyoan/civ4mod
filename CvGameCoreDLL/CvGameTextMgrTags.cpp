@@ -767,6 +767,13 @@ void CvGameTextMgr::parsePromotionSpecialEffects(CvWStringBuffer& szBuffer, Prom
 		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_NO_DAMAGE_PENALTY"));
 	}
 
+	// bAIControl (added by Trait Workshop)
+	if (GC.getPromotionInfo(ePromotion).isAIControl())
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_AI_CONTROL"));
+	}
+
 	if (GC.getPromotionInfo(ePromotion).getCombatPercentInBorders() != 0)
 	{
 		szBuffer.append(pcNewline);
@@ -785,6 +792,13 @@ void CvGameTextMgr::parsePromotionSpecialEffects(CvWStringBuffer& szBuffer, Prom
 	{
 		szBuffer.append(pcNewline);
 		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_COMBAT_PERCENT_FOREIGN_TERRITORY", GC.getPromotionInfo(ePromotion).getCombatPercentForeignTerritory()));
+	}
+
+	// ConditionalCombat/iCoastal (added by Trait Workshop)
+	if (GC.getPromotionInfo(ePromotion).getCoastalCombatPercent() != 0)
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_COASTAL_COMBAT_PERCENT", GC.getPromotionInfo(ePromotion).getCoastalCombatPercent()));
 	}
 
 	// iFlatlandCombatPercent (added by Trait Workshop)

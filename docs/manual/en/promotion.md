@@ -284,6 +284,25 @@ When a ship with this promotion is lost, the units aboard do not die: they wash 
 - The AI chooses at random as in the base game. If the Python function `doGoody` handles the village, the base game rule applies.
 - If the game is saved with the window open and loaded again, the reward is lost.
 
+### PromotionInfo/bAIControl (v3)
+
+- Value: boolean. Default false.
+- The AI moves a unit with this promotion, also for a human player. You can select it and look at it, but not give it orders or group it with other units. The end of the turn does not wait for it.
+- It attacks enemies near it (with a chance of 20% or more), or patrols when there are none.
+- **Storms**: give a `bOnlyDefensive` unit a [spell](spell.md) that damages the units around it (`iDamage`, `iRange`, `bAllowAI`; the prerequisite is the unit, its unit class or its promotion). It then follows the enemies instead of attacking them, and casts the spell at the end of each turn. Ships with a cargo come first. With a high strength it cannot be beaten and blocks its tile.
+- Your own units on the tile of the storm are defended by the storm.
+- Give the promotion with `FreePromotions` of the unit. To make the storm appear beside an enemy fleet, use [`summonAtEnemyFleet`](trait-hooks.md) in `PyOnTurnStart` of a trait.
+- Python: `CvPromotionInfo.isAIControl()`, `CyUnit.isAIControl()`
+
+```xml
+<PromotionInfo>
+	<Type>PROMOTION_STORM</Type>
+	<Description>TXT_KEY_PROMOTION_STORM</Description>
+	<bAIControl>1</bAIControl>
+	<Button>...</Button>
+</PromotionInfo>
+```
+
 ### PromotionInfo/bForcedLabor
 
 - Value: boolean. Default false.
