@@ -795,3 +795,19 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | 旗・文明のボタン | a pair of stylized bull horns (horns of consecration) with a double axe standing between them, simple emblem | 旗は白い図柄だけを残す |
 | クレタ弓兵 | a Cretan archer kneeling on a rocky hill, drawing a recurved bow, short kilt with a wide belt, long black curls, quiver on the back, blue sea behind | 全身の服装は壁画の男性に合わせる |
 | 牛跳びの中庭 | bull-leaping in the style of a Minoan fresco, a charging spotted bull with an athlete in a somersault over its back, long paved palace court with red columns and spectators on the steps | 血や怪我を描かない |
+
+## AE. マウイ（2026-12-24。未依頼）
+
+`civ-design` のハワイの 2 人目の指導者の分。仕様と作り方は J・K と同じ。画像は `art-src/maui/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/maui/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Maui_Happy.dds / Maui_Angry.dds（指導者の一枚絵、2 枚） | `art-src/maui/handoff/Art/LeaderHeads/Maui/` | カメハメハ1世（一枚絵） | G の国王と同じ形式と手順 |
+| LEADER_MAUI（ボタン） | `Buttons/LeaderHeads/` | カメハメハ1世 | 縦に縮める前の一枚絵から作る |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| 指導者の一枚絵 | oil painting portrait of the Polynesian demigod Maui from Hawaiian legend, strong lean man of about thirty with long wavy black hair tied back and a sly grin, plain brown bark cloth cloak over one shoulder, necklace of braided cord with a bone pendant, a large carved bone fishhook with a thick rope over his shoulder, half body, background of a double-hulled canoe on a dark blue sea and a green island rising from the waves at sunrise | カメハメハ1世と見分けられるように、羽根の兜と黄色い羽根のマントは着せない。映画『モアナと伝説の海』のマウイ（太った大男、全身の入れ墨）に似せない |
+| Maui_Angry | 同じ絵で、笑みを消し、眉を寄せ、釣り針を握りしめる | 構図は変えない |

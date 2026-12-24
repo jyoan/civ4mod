@@ -1,6 +1,6 @@
 # Civilizations and leaders
 
-Trait Workshop: Civilizations adds **10 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria and the Minoans) and 20 leaders to the 34 civilizations of BtS. It gives each of the 44 civilizations a **civilization trait** (two for Germany and Japan) and each of the 72 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
+Trait Workshop: Civilizations adds **10 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria and the Minoans) and 21 leaders to the 34 civilizations of BtS. It gives each of the 44 civilizations a **civilization trait** (two for Germany and Japan) and each of the 73 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
 
 - The help texts in the game (the screen where you choose the civilization and the leader, the Civilopedia, the text of the flag) have the exact numbers. Here are only the main points. The numbers may change with balance updates.
 - The game options No Civilization Traits and No Leader Traits turn off the civilization traits or the unique traits of the leaders (`misc.md`).
@@ -49,7 +49,7 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 | [Zululand](#zululand) | **Amabutho**<br>People become soldiers fast. Regiments of warriors go out one after another, without waiting for Nationalism. | Shaka: Horns of the Buffalo |
 | [Vatican](#vatican-new-civilization) *(new)* | **Holy See**<br>A country of a single city. With a wide city area and stacked resources, make that one city as great as you can. | Innocent III: Plenitude of Power |
 | [Huns](#huns-new-civilization) *(new)* | **Great Migration**<br>A people who eat the land and move on. Moving and plundering form one cycle, so the game plays nothing like a settled civilization. | Attila: Scourge of God |
-| [Hawaii](#hawaii-new-civilization) *(new)* | **Wayfinding**<br>The only civilization that starts at sea. Choose your first landfall, and exploration itself becomes research and gold. | Kamehameha I: Law of the Splintered Paddle |
+| [Hawaii](#hawaii-new-civilization) *(new)* | **Wayfinding**<br>The only civilization that starts at sea. Choose your first landfall, and exploration itself becomes research and gold. | Kamehameha I: Law of the Splintered Paddle<br>Maui (v3): Fishhook of the Gods |
 | [Vandals](#vandals-new-civilization) *(new)* | **Lord of the Barbarians**<br>A kingdom that commands the barbarians. What threatens others is here reinforcement and income. | Gaiseric: Sack of Rome |
 | [Mapuche](#mapuche-new-civilization) *(new, v3)* | **Arauco Resistance**<br>The further behind, the stronger. Even a great power with better technology finds an equal here. | Lautaro: Learn from the Enemy |
 | [Iroquois](#iroquois-new-civilization) *(new, v3)* | **People of the Forest**<br>Living in the forest without cutting it. Move fast through a forest country without building roads. | Hiawatha: Keeper of the Forest |
@@ -569,6 +569,10 @@ This is the Native America of 2.0 (renamed in v3; the People of the Forest and t
 **Kamehameha I** (Maritime, Expansive): **Law of the Splintered Paddle** (`TRAIT_SPLINTERED_PADDLE`)
 - Effect: enemies cannot pillage in your territory (nor can ships destroy your fishing boats). Cities overseas cost 50% less maintenance and get +1 happiness.
 - In short: a king who protects his islands by law. Cities on far islands are light to keep and cannot be plundered.
+
+**Maui** (Creative, Maritime; v3): **Fishhook of the Gods** (`TRAIT_FISHHOOK_OF_MAUI`)
+- Effect: settlers aboard a ship can found a city on the ocean. The tile rises as an island of plains hills, and the ocean around it becomes coast. Beside each city you found, 2 resources of the sea appear (two of fish, crab and clam), one of them with fishing boats. In return, you cannot found cities on land that does not touch the sea (you may keep inland cities you conquer).
+- In short: a demigod who fishes up islands. Even when no good land is left, your country can grow as long as there is sea. Food and trade come easily; production is what you lack.
 
 ## Vandals (new civilization)
 

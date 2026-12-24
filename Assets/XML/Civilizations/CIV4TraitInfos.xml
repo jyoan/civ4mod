@@ -6228,5 +6228,18 @@
 			</PeaceTribute>
 			<PyOnWarDeclared>raiseLabyrinth(pPlayer, bAggressor, 25, 6)</PyOnWarDeclared>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_FISHHOOK_OF_MAUI</Type>
+			<Description>TXT_KEY_TRAIT_FISHHOOK_OF_MAUI</Description>
+			<ShortDescription>TXT_KEY_TRAIT_FISHHOOK_OF_MAUI_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_FISHHOOK_OF_MAUI_HELP</Help>
+			<SeaCities>
+				<bFoundInOcean>1</bFoundInOcean>
+				<IslandTerrain>TERRAIN_PLAINS</IslandTerrain>
+				<bIslandHills>1</bIslandHills>
+				<bNoInlandCities>1</bNoInlandCities>
+			</SeaCities>
+			<PyOnCityFounded>addCityBonuses(pCity, ['BONUS_FISH', 'BONUS_CRAB', 'BONUS_CLAM'], 2, 'IMPROVEMENT_FISHING_BOATS', 1)</PyOnCityFounded>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>
