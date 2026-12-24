@@ -990,6 +990,51 @@ void CvPlayer::callTraitPythonHook(TraitTypes eTrait, TraitPythonHookTypes eHook
 	}
 }
 
+// A trait of the player has the hook or an Action for its event
+bool CvPlayer::hasTraitEvent(TraitPythonHookTypes eHook) const
+{
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	const char* szWhen = getTraitPythonHookTag(eHook) + strlen("Py");
+	int iI;
+
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
+	{
+		if (GC.getTraitInfo(aeTraits[iI]).getPythonHook(eHook)[0] != '\0' || GC.getTraitInfo(aeTraits[iI]).getActions().hasEvent(szWhen))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+int CvPlayer::getFarthestVoyage() const
+{
+	return m_iFarthestVoyage;
+}
+
+// The ship pShip has moved to pPlot. PyOnFarthestVoyage of the traits when it is farther from the capital than any ship before, by at
+// least 1% of the largest distance on the map, so the maps of all sizes are alike. The record counts only while the player has a trait
+// for the event: a trait gained later starts at 0. It stays when the capital moves
+void CvPlayer::doFarthestVoyage(CvUnit* pShip, CvPlot* pPlot)
+{
+	const CvCity* pCapital = getCapitalCity();
+	int iOldPercent = m_iFarthestVoyage;
+	int iPercent;
+
+	if (pShip->getDomainType() != DOMAIN_SEA || pCapital == NULL || !hasTraitEvent(TRAIT_PYHOOK_FARTHEST_VOYAGE))
+	{
+		return;
+	}
+
+	iPercent = std::min(100, (plotDistance(pCapital->getX_INLINE(), pCapital->getY_INLINE(), pPlot->getX_INLINE(), pPlot->getY_INLINE()) * 100) / GC.getMapINLINE().maxPlotDistance());
+	if (iPercent > iOldPercent)
+	{
+		m_iFarthestVoyage = iPercent;
+		doTraitPythonHook(TRAIT_PYHOOK_FARTHEST_VOYAGE, CvTraitHookArgs().addUnit(pShip).addPlot(pPlot).addInt(iPercent).addInt(iOldPercent));
+	}
+}
+
 CvActionRecordList& CvPlayer::getActionRecords()
 {
 	return m_kActionRecords;

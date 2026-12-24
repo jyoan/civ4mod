@@ -8,7 +8,7 @@
 - ファイル: `CIV4TraitInfos.xml`
 - 2026-12-20。V3 のトリガーの段階 A。`Action` の一覧で、それぞれ `When`（出来事）・`If`（条件）・`Do`（効果）・`bHidden` を持つ。
 - コードは `CvActions.h` と `CvActions.cpp` にまとめてある。出来事・条件・効果は先頭の表に 1 行ずつ。`tools\check_hooks.py` が同じ表を読むので、1 行に 1 項目の形を崩さない。
-- 志向から呼ぶ所: `CvPlayer::callTraitPythonHook` の 1 か所（`CvActionList::doActions`）。50 のフックがすべてここを通る。同じ出来事の Python フックより先に動く。
+- 志向から呼ぶ所: `CvPlayer::callTraitPythonHook` の 1 か所（`CvActionList::doActions`）。51 のフックがすべてここを通る。同じ出来事の Python フックより先に動く。
 - 出来事の引数の意味は `g_aActionEvents` の各行。`HOOK_ARGUMENTS`（`CvTraitInterface.py`）と同じ順で、数が違えば check_hooks がエラーにする。**志向のフックを足したら、ここにも 1 行足す**（テキスト `TXT_KEY_ACTION_ON_〜` も）。
 - 型の名前は、読み込みでは文字列のまま持ち、すべての Info を読み終えてから番号に変える（`CvTraitInfo::resolveActions`。呼ぶのは `CvXMLLoadUtilitySet.cpp`）。志向より後に読まれる Info も書ける。
 - プレイヤーの条件は `ConditionalFreeTrait`（`readConditions`・`resolveConditions`・`isConditionalFreeTraitActive` を共用）、都市の条件は `CityCondition`。`ConditionalFreeTraits` に条件を足せば、Schema の `If` に足すだけでここでも使える。
@@ -46,6 +46,16 @@
 - **ユニットの出来事を足すとき**: `UNIT_EVENT_LIST`、`g_aUnitActionEvents`（`CvActions.cpp`）、`UNIT_HOOK_ARGUMENTS`（`CvHookInterface.py`）に 1 行ずつ、Schema（`CIV4UnitSchema.xml`）に `PyOn〜` の宣言と要素、テキスト `TXT_KEY_ACTION_UNIT_〜`。check_hooks が 3 つの表と Schema を比べる。
 - `If`・`Do` の要素を足すときは、Schema を 2 つとも直す（`CIV4CivilizationsSchema.xml` と `CIV4UnitSchema.xml`。内容は同じ）。
 - 検証: `UNIT_TEST_EVENTS`・`PROMOTION_TEST_EVENTS`（`docs/test-data-other.md`）、`TRAIT_TEST_EVENTS`・`CIVIC_TEST_EVENTS`（`docs/test-data.md`）。
+
+## `If/iVoyagePercent`（最遠の航海）
+
+- ファイル: `CIV4TraitInfos.xml`（`Actions` の `If`、`bBarbarian` の次）
+- 2026-12-24（エンリケ航海王子の「岬の向こう」）。志向の出来事 `OnFarthestVoyage`（`trait-hooks.md` の `PyOnFarthestVoyage`）だけで使える。
+- 自分の船が初めて、首都から地図の最大距離のこの %（1〜100）離れた所に届いたときだけ起きる。書かなければ、記録が伸びるたびに起きる。
+- 前の記録がこの値より小さく、今回の記録がこの値以上のとき（引数 `ACTION_ARG_VOYAGE`・`ACTION_ARG_OLD_VOYAGE`）。1 回だけなので `iMaxTimes` は要らない。
+- 説明文: 出来事の文が「自分の船が初めて、首都から地図の最大距離の 15%（11 タイル）離れた所に届いたとき」になる。タイル数はゲーム中だけ。志向を持つプレイヤーには「今の記録は 7%」か「達成済み」も付く（`TXT_KEY_ACTION_VOYAGE_*`）。
+- キャッシュ（`ActionStream`）には書かない（この出来事は志向だけにあり、志向にはキャッシュがない）。
+- 検証: `TRAIT_TEST_VOYAGE`
 
 ## `BuildingInfo/Actions`・`TechInfo/Actions`・`CivicInfo/Actions`、建造物・技術・社会制度のフック（段階 C1）
 

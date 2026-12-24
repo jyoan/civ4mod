@@ -6,7 +6,7 @@
 
 | 書く場所 | ファイル | スキーマ | 使える出来事 |
 |---|---|---|---|
-| `TraitInfo/Actions` | `CIV4TraitInfos.xml` | `CIV4CivilizationsSchema.xml` | [志向の出来事](#志向の出来事)（50 個） |
+| `TraitInfo/Actions` | `CIV4TraitInfos.xml` | `CIV4CivilizationsSchema.xml` | [志向の出来事](#志向の出来事)（51 個） |
 | `UnitInfo/Actions` | `CIV4UnitInfos.xml` | `CIV4UnitSchema.xml` | [ユニットと昇進の出来事](#ユニットと昇進の出来事)（11 個） |
 | `PromotionInfo/Actions` | `CIV4PromotionInfos.xml` | `CIV4UnitSchema.xml` | 同じ 11 個 |
 | `BuildingInfo/Actions` | `CIV4BuildingInfos.xml` | `CIV4BuildingsSchema.xml` | [建造物・技術・社会制度の出来事](#建造物技術社会制度の出来事)（4 個） |
@@ -54,13 +54,13 @@ Action で足りないときは、Python のフック（志向は [trait-hooks.m
 
 ### 志向の出来事
 
-それぞれがいつ起きるかは[フックの一覧](trait-hooks.md#フックの一覧)にあります。50 個すべてを使えます。
+それぞれがいつ起きるかは[フックの一覧](trait-hooks.md#フックの一覧)にあります。51 個すべてを使えます。
 
 | 分野 | 出来事 |
 |---|---|
 | 時間とプレイヤー | `OnGameStart`、`OnBeginTurn`、`OnEndTurn`、`OnGained`、`OnLost` |
 | 都市と建物 | `OnCityFounded`、`OnCityAcquired`、`OnCityLost`、`OnCityRazed`、`OnOtherCityFounded`、`OnCityGrowth`、`OnCultureExpansion`、`OnCityHurry`、`OnBuildingBuilt`、`OnProjectBuilt`、`OnOtherWonderBuilt`、`OnImprovementChanged` |
-| ユニットと戦闘 | `OnUnitBuilt`、`OnUnitPromoted`、`OnGreatPersonBorn`、`OnCombatWon`、`OnCombatLost`、`OnUnitKilled`、`OnUnitLost`、`OnPillage`、`OnPillaged`、`OnGoodyReceived`、`OnCircumnavigated` |
+| ユニットと戦闘 | `OnUnitBuilt`、`OnUnitPromoted`、`OnGreatPersonBorn`、`OnCombatWon`、`OnCombatLost`、`OnUnitKilled`、`OnUnitLost`、`OnPillage`、`OnPillaged`、`OnGoodyReceived`、`OnCircumnavigated`、`OnFarthestVoyage`（v3） |
 | 宗教と企業 | `OnReligionFounded`、`OnLastReligionClaimed`、`OnOtherReligionFounded`、`OnReligionSpread`、`OnStateReligionChanged`、`OnCorporationFounded`、`OnCorporationSpread` |
 | 技術・時代・社会制度 | `OnTechAcquired`、`OnEraChanged`、`OnCivicChanged`、`OnAnarchyStart`、`OnAnarchyEnd`、`OnGoldenAgeStart`、`OnGoldenAgeEnd` |
 | 外交と戦争 | `OnFirstContact`、`OnWarDeclared`、`OnPeaceMade`、`OnVassalGained`、`OnVassalLost`、`OnBecameVassal`、`OnFreedFromMaster`、`OnPlayerEliminated` |
@@ -160,6 +160,7 @@ Action で足りないときは、Python のフック（志向は [trait-hooks.m
 | `bAttacker` | 自分のユニットが攻撃した側。 | `OnCombatWon`、`OnCombatLost`、`OnCombatWin`、`OnCombatLoss` |
 | `bCapitulated` | 降伏による（平和な合意ではない）。 | `OnVassalGained`、`OnBecameVassal` |
 | `bBarbarian` | 相手が蛮族。 | 相手のプレイヤーがいる出来事すべて |
+| `iVoyagePercent`（v3） | 自分の船が初めて、首都から地図の最大距離のこの %（1〜100）離れた所に届いた。書かなければ、記録が伸びるたびに起きます。 | `OnFarthestVoyage` |
 
 はい・いいえの 7 つのタグには 3 つの状態があります。`1` = そうでなければならない、`0` = そうであっては**ならない**、タグなし = どちらでもよい、です。たとえば `<bBarbarian>0</bBarbarian>` は「相手が蛮族以外」です。
 

@@ -6,7 +6,7 @@ If this is your first time, start with [first-trait.md](first-trait.md) (make yo
 
 | Where | File | Schema | Events |
 |---|---|---|---|
-| `TraitInfo/Actions` | `CIV4TraitInfos.xml` | `CIV4CivilizationsSchema.xml` | [The events of traits](#the-events-of-traits) (50) |
+| `TraitInfo/Actions` | `CIV4TraitInfos.xml` | `CIV4CivilizationsSchema.xml` | [The events of traits](#the-events-of-traits) (51) |
 | `UnitInfo/Actions` | `CIV4UnitInfos.xml` | `CIV4UnitSchema.xml` | [The events of units and promotions](#the-events-of-units-and-promotions) (11) |
 | `PromotionInfo/Actions` | `CIV4PromotionInfos.xml` | `CIV4UnitSchema.xml` | The same 11 |
 | `BuildingInfo/Actions` | `CIV4BuildingInfos.xml` | `CIV4BuildingsSchema.xml` | [The events of buildings, techs and civics](#the-events-of-buildings-techs-and-civics) (4) |
@@ -54,13 +54,13 @@ The help shows: "When you build Granary or Aqueduct: +1 population".
 
 ### The events of traits
 
-When each one is called is written in [The hooks](trait-hooks.md#the-hooks). All 50 can be used:
+When each one is called is written in [The hooks](trait-hooks.md#the-hooks). All 51 can be used:
 
 | Field | Events |
 |---|---|
 | Time and the player | `OnGameStart`, `OnBeginTurn`, `OnEndTurn`, `OnGained`, `OnLost` |
 | Cities and buildings | `OnCityFounded`, `OnCityAcquired`, `OnCityLost`, `OnCityRazed`, `OnOtherCityFounded`, `OnCityGrowth`, `OnCultureExpansion`, `OnCityHurry`, `OnBuildingBuilt`, `OnProjectBuilt`, `OnOtherWonderBuilt`, `OnImprovementChanged` |
-| Units and combat | `OnUnitBuilt`, `OnUnitPromoted`, `OnGreatPersonBorn`, `OnCombatWon`, `OnCombatLost`, `OnUnitKilled`, `OnUnitLost`, `OnPillage`, `OnPillaged`, `OnGoodyReceived`, `OnCircumnavigated` |
+| Units and combat | `OnUnitBuilt`, `OnUnitPromoted`, `OnGreatPersonBorn`, `OnCombatWon`, `OnCombatLost`, `OnUnitKilled`, `OnUnitLost`, `OnPillage`, `OnPillaged`, `OnGoodyReceived`, `OnCircumnavigated`, `OnFarthestVoyage` (v3) |
 | Religion and corporations | `OnReligionFounded`, `OnLastReligionClaimed`, `OnOtherReligionFounded`, `OnReligionSpread`, `OnStateReligionChanged`, `OnCorporationFounded`, `OnCorporationSpread` |
 | Technology, era and civics | `OnTechAcquired`, `OnEraChanged`, `OnCivicChanged`, `OnAnarchyStart`, `OnAnarchyEnd`, `OnGoldenAgeStart`, `OnGoldenAgeEnd` |
 | Diplomacy and war | `OnFirstContact`, `OnWarDeclared`, `OnPeaceMade`, `OnVassalGained`, `OnVassalLost`, `OnBecameVassal`, `OnFreedFromMaster`, `OnPlayerEliminated` |
@@ -160,6 +160,7 @@ These can be used only with an event that has the thing. With another event you 
 | `bAttacker` | Your unit attacked. | `OnCombatWon`, `OnCombatLost`, `OnCombatWin`, `OnCombatLoss` |
 | `bCapitulated` | By capitulation (not a peaceful agreement). | `OnVassalGained`, `OnBecameVassal` |
 | `bBarbarian` | The other side is the barbarians. | Every event with another player |
+| `iVoyagePercent` (v3) | One of your ships is, for the first time, this percentage (1 to 100) of the largest distance on the map away from your capital. Without the tag the Action happens each time the record grows. | `OnFarthestVoyage` |
 
 The seven yes or no tags have three states: `1` = it must be so, `0` = it must **not** be so, no tag = it does not matter. So `<bBarbarian>0</bBarbarian>` means "not against barbarians".
 

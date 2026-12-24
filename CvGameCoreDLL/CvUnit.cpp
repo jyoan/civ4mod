@@ -3061,6 +3061,7 @@ void CvUnit::move(CvPlot* pPlot, bool bShow)
 
 	// OnMove of the unit and its promotions (added by Trait Workshop): each step. The unit is in the middle of a group move
 	doUnitEvent(UNIT_EVENT_MOVE, CvTraitHookArgs().addUnit(this).addPlot(pPlot).addPlot(pOldPlot));
+	GET_PLAYER(getOwnerINLINE()).doFarthestVoyage(this, pPlot);	// PyOnFarthestVoyage of the traits (added by Trait Workshop)
 }
 
 // false if unit is killed

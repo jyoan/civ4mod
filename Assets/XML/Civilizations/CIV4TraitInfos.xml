@@ -2782,6 +2782,49 @@
 				<iGarrison>3</iGarrison>
 			</Marriage>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_VOYAGE</Type>
+			<Description>TXT_KEY_TRAIT_TEST_VOYAGE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_VOYAGE_SHORT</ShortDescription>
+			<Actions>
+				<Action>
+					<When>OnFarthestVoyage</When>
+					<Do>
+						<iResearch>2</iResearch>
+					</Do>
+				</Action>
+				<Action>
+					<When>OnFarthestVoyage</When>
+					<If>
+						<iVoyagePercent>5</iVoyagePercent>
+					</If>
+					<Do>
+						<iGold>11</iGold>
+					</Do>
+				</Action>
+				<Action>
+					<When>OnFarthestVoyage</When>
+					<If>
+						<iVoyagePercent>10</iVoyagePercent>
+					</If>
+					<Do>
+						<FreeTraits>
+							<TraitType>TRAIT_MARITIME</TraitType>
+						</FreeTraits>
+					</Do>
+				</Action>
+				<Action>
+					<When>OnFarthestVoyage</When>
+					<If>
+						<iVoyagePercent>15</iVoyagePercent>
+					</If>
+					<Do>
+						<iExperience>7</iExperience>
+					</Do>
+				</Action>
+			</Actions>
+			<PyOnFarthestVoyage>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnFarthestVoyage', pUnit.getName() + ', ' + str(iOldPercent) + ' -&gt; ' + str(iPercent)))</PyOnFarthestVoyage>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

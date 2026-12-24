@@ -3315,4 +3315,31 @@
 		<Spanish>Test Civic (Royal Marriage)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#23130;&#23035;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_VOYAGE</Tag>
+		<English>Test Trait (Farthest Voyage)</English>
+		<French>Test Trait (Farthest Voyage)</French>
+		<German>Test Trait (Farthest Voyage)</German>
+		<Italian>Test Trait (Farthest Voyage)</Italian>
+		<Spanish>Test Trait (Farthest Voyage)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#26368;&#36960;&#12398;&#33322;&#28023;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_VOYAGE_SHORT</Tag>
+		<English>Voyage</English>
+		<French>Voyage</French>
+		<German>Voyage</German>
+		<Italian>Voyage</Italian>
+		<Spanish>Voyage</Spanish>
+		<Japanese>&#33322;&#28023;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_VOYAGE</Tag>
+		<English>Test Civic (Farthest Voyage)</English>
+		<French>Test Civic (Farthest Voyage)</French>
+		<German>Test Civic (Farthest Voyage)</German>
+		<Italian>Test Civic (Farthest Voyage)</Italian>
+		<Spanish>Test Civic (Farthest Voyage)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#26368;&#36960;&#12398;&#33322;&#28023;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

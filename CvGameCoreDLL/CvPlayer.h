@@ -158,6 +158,9 @@ public:
 	long evalHookPython(ActionOwnerTypes eOwner, int iInfo, const char* szTag, const char* szExpression, const CvTraitHookArgs& kArgs, bool bCondition);	// the expression of a hook (PyOnCityFounded) or of an Action (OnCityFounded)
 	CvActionRecordList& getActionRecords();		// the counts of the Actions of the traits
 	const CvActionRecordList& getActionRecords() const;
+	bool hasTraitEvent(TraitPythonHookTypes eHook) const;	// a trait of the player has the hook or an Action for its event
+	int getFarthestVoyage() const;		// Exposed to Python: how far a ship has been from the capital, in % of the largest distance on the map
+	void doFarthestVoyage(CvUnit* pShip, CvPlot* pPlot);	// from CvUnit::move: PyOnFarthestVoyage of the traits
 	bool isConditionalFreeTraitActive(const ConditionalFreeTrait& kCondition) const;
 	void updateConditionalTraits(bool bNotify = false);								// Exposed to Python
 	int getNumUnitsKilled() const;								// Exposed to Python: iMinUnitsKilled of ConditionalFreeTraits
@@ -1661,6 +1664,7 @@ protected:
 	int m_iWarWearinessPercentAnger;
 	int m_iPeaceAngerTimes100;
 	CvActionRecordList m_kActionRecords;	// added by Trait Workshop: the counts of the Actions (CvActions.cpp)
+	int m_iFarthestVoyage;	// added by Trait Workshop: getFarthestVoyage()
 	std::vector<CvHireWar> m_aHireWars;	// added by Trait Workshop: the contracts of HireWar of the traits (CvWarDiplomacy.cpp)
 	std::vector<CvMarriage> m_aMarriages;	// added by Trait Workshop: Marriage of the traits (CvMarriage.cpp)
 	int m_iNumUnitsKilled;		// added by Trait Workshop: iMinUnitsKilled of ConditionalFreeTraits

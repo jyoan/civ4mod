@@ -1524,4 +1524,49 @@
 		<Spanish>When a unit of another player pillages the improvement on your territory</Spanish>
 		<Japanese>&#20182;&#12398;&#12503;&#12524;&#12452;&#12516;&#12540;&#12398;&#12518;&#12491;&#12483;&#12488;&#12364;&#33258;&#20998;&#12398;&#38936;&#22303;&#12398;&#12371;&#12398;&#26045;&#35373;&#12434;&#30053;&#22890;&#12375;&#12383;&#12392;&#12365;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_ON_FARTHEST_VOYAGE</Tag>
+		<English>When one of your ships gets farther from your capital than any ship before</English>
+		<French>When one of your ships gets farther from your capital than any ship before</French>
+		<German>When one of your ships gets farther from your capital than any ship before</German>
+		<Italian>When one of your ships gets farther from your capital than any ship before</Italian>
+		<Spanish>When one of your ships gets farther from your capital than any ship before</Spanish>
+		<Japanese>&#33258;&#20998;&#12398;&#33337;&#12364;&#12289;&#39318;&#37117;&#12363;&#12425;&#12398;&#36317;&#38626;&#12398;&#35352;&#37682;&#12434;&#20280;&#12400;&#12375;&#12383;&#12392;&#12365;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_ON_FARTHEST_VOYAGE_PERCENT</Tag>
+		<English>When one of your ships first gets %d1_Num%% of the largest distance on the map away from your capital</English>
+		<French>When one of your ships first gets %d1_Num%% of the largest distance on the map away from your capital</French>
+		<German>When one of your ships first gets %d1_Num%% of the largest distance on the map away from your capital</German>
+		<Italian>When one of your ships first gets %d1_Num%% of the largest distance on the map away from your capital</Italian>
+		<Spanish>When one of your ships first gets %d1_Num%% of the largest distance on the map away from your capital</Spanish>
+		<Japanese>&#33258;&#20998;&#12398;&#33337;&#12364;&#21021;&#12417;&#12390;&#12289;&#39318;&#37117;&#12363;&#12425;&#22320;&#22259;&#12398;&#26368;&#22823;&#36317;&#38626;&#12398;%d1_Num%%&#38626;&#12428;&#12383;&#25152;&#12395;&#23626;&#12356;&#12383;&#12392;&#12365;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_ON_FARTHEST_VOYAGE_TILES</Tag>
+		<English>When one of your ships first gets %d1_Num%% of the largest distance on the map (%d2_Tiles [NUM2:tile:tiles]) away from your capital</English>
+		<French>When one of your ships first gets %d1_Num%% of the largest distance on the map (%d2_Tiles [NUM2:tile:tiles]) away from your capital</French>
+		<German>When one of your ships first gets %d1_Num%% of the largest distance on the map (%d2_Tiles [NUM2:tile:tiles]) away from your capital</German>
+		<Italian>When one of your ships first gets %d1_Num%% of the largest distance on the map (%d2_Tiles [NUM2:tile:tiles]) away from your capital</Italian>
+		<Spanish>When one of your ships first gets %d1_Num%% of the largest distance on the map (%d2_Tiles [NUM2:tile:tiles]) away from your capital</Spanish>
+		<Japanese>&#33258;&#20998;&#12398;&#33337;&#12364;&#21021;&#12417;&#12390;&#12289;&#39318;&#37117;&#12363;&#12425;&#22320;&#22259;&#12398;&#26368;&#22823;&#36317;&#38626;&#12398;%d1_Num%%&#65288;%d2_Tiles&#12479;&#12452;&#12523;&#65289;&#38626;&#12428;&#12383;&#25152;&#12395;&#23626;&#12356;&#12383;&#12392;&#12365;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_VOYAGE_RECORD</Tag>
+		<English>your record: %d1_Num%%</English>
+		<French>your record: %d1_Num%%</French>
+		<German>your record: %d1_Num%%</German>
+		<Italian>your record: %d1_Num%%</Italian>
+		<Spanish>your record: %d1_Num%%</Spanish>
+		<Japanese>&#20170;&#12398;&#35352;&#37682;&#12399;%d1_Num%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_VOYAGE_DONE</Tag>
+		<English>done</English>
+		<French>done</French>
+		<German>done</German>
+		<Italian>done</Italian>
+		<Spanish>done</Spanish>
+		<Japanese>&#36948;&#25104;&#28168;&#12415;</Japanese>
+	</TEXT>
 </Civ4GameText>

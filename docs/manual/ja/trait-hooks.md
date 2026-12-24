@@ -94,6 +94,7 @@ Python が要らない効果も多くあります。まず [actions.md](actions.
 | `PyOnAnarchyStart`, `PyOnAnarchyEnd` | 無政府状態が始まる・終わるとき（社会制度・国教の変更、スパイによるものも）。終わるときは、無政府のあとの黄金時代の処理のあとに呼ぶ。 | なし |
 | `PyOnGoldenAgeStart`, `PyOnGoldenAgeEnd` | 黄金時代が始まった・終わったとき（延長では呼ばない）。 | なし |
 | `PyOnCircumnavigated` | プレイヤーのチームが世界一周を達成したあと（下の補足を参照）。 | `iOrder` |
+| `PyOnFarthestVoyage`（v3） | 自分の船が、首都からの距離の記録を伸ばしたあと（下の補足を参照）。 | `pUnit`, `pPlot`, `iPercent`, `iOldPercent`（前の記録） |
 
 ### 外交と戦争
 
@@ -111,6 +112,7 @@ Python が要らない効果も多くあります。まず [actions.md](actions.
 ### 一部のフックの補足
 
 - **`PyOnCircumnavigated`:** 世界一周の判定は**チームごと**にしましたが、ゲームのルールは元のままです。移動力 +`CIRCUMNAVIGATE_FREE_MOVES` と通知は 1 番目のチームだけで、2 番目以降のチームは志向のフックの効果だけを得ます（通知もありません）。`iOrder` は 1 番目なら 1、2 番目なら 2 です。プレイヤーごとに呼ばれるので、この志向を持つ 2 人のチームでは 2 回得ます。ゲーム開始時に達成していた世界一周では呼びません。このタグを足す前のセーブで達成済みのゲームでは、誰が 1 番目か分からないので、2 番目以降は起きません。
+- **`PyOnFarthestVoyage`:** 距離は、地図の最大距離（左右がつながる地図では半周分）に対する % です。標準の大きさの地図では、1 タイルが約 1.4% です。記録は、このフックか `OnFarthestVoyage` の Action を持つ志向がある間だけ伸び、首都が移っても残ります。決まった距離で 1 回だけ起こすには `iOldPercent &lt; 25 &lt;= iPercent and startGoldenAge(pPlayer)` のように書くか、[Actions](actions.md) の `iVoyagePercent` を使います。今の記録は `CyPlayer.getFarthestVoyage()` です。
 - **`PyOnPlayerEliminated`:** プレイヤーが最後の都市を占領した相手が滅亡したあと、志向のほかの処理（`TraitGain/bOnElimination`）の後に呼びます。占領した相手の最後の都市がほかの理由（文化による寝返り・取引など）で失われたときも、最後に都市を占領したプレイヤーに呼びます。「完全な征服」のオプションでは、ユニットもすべて失って滅亡したときに呼びます。最後の都市の占領では、先に `PyOnCityAcquired` が呼ばれます（両方に書けば両方の効果が起きます）。
 
 ## 式を間違えたとき

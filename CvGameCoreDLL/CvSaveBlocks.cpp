@@ -88,6 +88,7 @@ void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 	m_iNumUnitsKilled = 0;
 	m_aHireWars.clear();	// HireWar of the traits (added by Trait Workshop)
 	m_aMarriages.clear();	// Marriage of the traits (added by Trait Workshop)
+	m_iFarthestVoyage = 0;	// PyOnFarthestVoyage of the traits (added by Trait Workshop)
 	m_iNumCitiesConquered = 0;
 	m_eLastConqueror = NO_PLAYER;
 	m_iRandomBasicTraitTurn = -1;
@@ -252,7 +253,7 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 8;
+	uint uiFlag = 9;
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Traits given during the game (FreeTraits, ConditionalFreeTraits, temporary and random traits, the counters)
@@ -362,6 +363,9 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 		pStream->Write(m_aMarriages[iI].bActive);
 		pStream->Write(m_aMarriages[iI].bExtinct);
 	}
+
+	// PyOnFarthestVoyage of the traits (uiFlag 9)
+	pStream->Write(m_iFarthestVoyage);
 }
 
 void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
@@ -517,6 +521,12 @@ void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
 			pStream->Read(&kMarriage.bExtinct);
 			m_aMarriages.push_back(kMarriage);
 		}
+	}
+
+	// PyOnFarthestVoyage of the traits
+	if (uiFlag > 8)
+	{
+		pStream->Read(&m_iFarthestVoyage);
 	}
 
 	// Not saved: the traits held are counted again
