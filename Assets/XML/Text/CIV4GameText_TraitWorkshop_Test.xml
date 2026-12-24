@@ -3036,4 +3036,31 @@
 		<Spanish>Test Civic (Fresh Water)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#28129;&#27700;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_FREE_CITIZEN</Tag>
+		<English>Test Trait (Free Citizens)</English>
+		<French>Test Trait (Free Citizens)</French>
+		<German>Test Trait (Free Citizens)</German>
+		<Italian>Test Trait (Free Citizens)</Italian>
+		<Spanish>Test Trait (Free Citizens)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#28961;&#20767;&#12398;&#24066;&#27665;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_FREE_CITIZEN_SHORT</Tag>
+		<English>Free Citizens</English>
+		<French>Free Citizens</French>
+		<German>Free Citizens</German>
+		<Italian>Free Citizens</Italian>
+		<Spanish>Free Citizens</Spanish>
+		<Japanese>&#24066;&#27665;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_FREE_CITIZEN</Tag>
+		<English>Test Civic (Free Citizens)</English>
+		<French>Test Civic (Free Citizens)</French>
+		<German>Test Civic (Free Citizens)</German>
+		<Italian>Test Civic (Free Citizens)</Italian>
+		<Spanish>Test Civic (Free Citizens)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#28961;&#20767;&#12398;&#24066;&#27665;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

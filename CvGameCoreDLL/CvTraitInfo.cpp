@@ -2396,6 +2396,11 @@ int CityEffect::getAddsFreshWater() const
 	return (bAddsFreshWater ? 1 : 0);
 }
 
+int CityEffect::getFreeCitizen() const
+{
+	return iFreeCitizen;
+}
+
 int CityEffect::getYieldChange(int iYield) const
 {
 	return getVectorValue(aiYieldChanges, iYield);
@@ -2453,7 +2458,7 @@ bool CityEffect::isNearbyCityCommerce() const
 // No effect at all: readCityEffects leaves the item out, so every effect must be checked here
 bool CityEffect::isEmpty() const
 {
-	return (iHappiness == 0 && iHealth == 0 && iFreeSpecialist == 0 && iTradeRoutes == 0 && !bFreshWater && !bAddsFreshWater && aiYieldChanges.empty() && aiCommerceChanges.empty() && aiPopulationYieldPercents.empty() && aiPopulationCommercePercents.empty() && aiYieldModifiers.empty() && aiCommerceModifiers.empty() && aaiTerrainYieldPercents.empty() && aiBuildingProductionModifiers.empty() && aszBuildingProductionTypes.empty() && !isNearbyCityCommerce());
+	return (iHappiness == 0 && iHealth == 0 && iFreeSpecialist == 0 && iTradeRoutes == 0 && !bFreshWater && !bAddsFreshWater && iFreeCitizen == 0 && aiYieldChanges.empty() && aiCommerceChanges.empty() && aiPopulationYieldPercents.empty() && aiPopulationCommercePercents.empty() && aiYieldModifiers.empty() && aiCommerceModifiers.empty() && aaiTerrainYieldPercents.empty() && aiBuildingProductionModifiers.empty() && aszBuildingProductionTypes.empty() && !isNearbyCityCommerce());
 }
 
 // The item applies to the unit or building (added by Trait Workshop). No flag: any unit or building
@@ -4453,6 +4458,23 @@ static int resolveConditionalType(const CvString& szType, int iNumInfos, const c
 	return iIndex;
 }
 
+// CityEffects/FreeCitizenPlots/Improvements (added by Trait Workshop): the types that readCityEffects kept become indices
+static void resolveFreeCitizenImprovements(CityEffect& kEffect)
+{
+	int iImprovement;
+	int i;
+
+	for (i = 0; i < (int)kEffect.aszFreeCitizenImprovementTypes.size(); i++)
+	{
+		iImprovement = resolveConditionalType(kEffect.aszFreeCitizenImprovementTypes[i], GC.getNumImprovementInfos(), "CityEffects/FreeCitizenPlots of CIV4TraitInfos.xml");
+		if (iImprovement != -1)
+		{
+			kEffect.aiFreeCitizenImprovements.push_back(iImprovement);
+		}
+	}
+	kEffect.aszFreeCitizenImprovementTypes.clear();
+}
+
 // The conditions of ConditionalFreeTraits and of If of the Actions (added by Trait Workshop): see CvInfos.h
 ConditionalFreeTrait::ConditionalFreeTrait()
 {
@@ -4950,6 +4972,14 @@ void CvTraitInfo::readCityEffects(CvXMLLoadUtility* pXML)
 				{
 					kEffect.bFreshWater = false;
 					kEffect.bAddsFreshWater = false;
+				}
+				pXML->GetChildXmlValByName(&kEffect.iFreeCitizen, "iFreeCitizen");
+				if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "FreeCitizenPlots"))
+				{
+					pXML->GetChildXmlValByName(&kEffect.bFreeCitizenUnimproved, "bUnimproved");
+					// The improvements are loaded after the traits: readPass3()
+					readTypeList(pXML, "Improvements", kEffect.aszFreeCitizenImprovementTypes);
+					gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 				}
 				readCityEffectArray(pXML, "YieldChanges", false, kEffect.aiYieldChanges);
 				readCityEffectArray(pXML, "CommerceChanges", true, kEffect.aiCommerceChanges);
@@ -5557,11 +5587,12 @@ bool CvTraitInfo::readPass3()
 	resolveTypeValueList("BuildingHappinessChanges", m_aszBuildingHappinessChangeTypes, m_aiBuildingHappinessChangeValues, GC.getNumBuildingClassInfos(), m_aiBuildingHappinessChange);
 	resolveTypeValueList("BuildingHealthChanges", m_aszBuildingHealthChangeTypes, m_aiBuildingHealthChangeValues, GC.getNumBuildingClassInfos(), m_aiBuildingHealthChange);
 	resolveTypeValueList("NationalWonderMaxChanges", m_aszNationalWonderMaxChangeTypes, m_aiNationalWonderMaxChangeValues, GC.getNumBuildingClassInfos(), m_aiNationalWonderMaxChange);
-	// CityEffects/BuildingProductionModifiers (added by Trait Workshop)
+	// CityEffects/BuildingProductionModifiers and FreeCitizenPlots/Improvements (added by Trait Workshop)
 	for (i = 0; i < (int)m_aCityEffects.size(); i++)
 	{
 		CityEffect& kEffect = m_aCityEffects[i];
 		resolveTypeValueList("CityEffects/BuildingProductionModifiers", kEffect.aszBuildingProductionTypes, kEffect.aiBuildingProductionValues, GC.getNumBuildingClassInfos(), kEffect.aiBuildingProductionModifiers);
+		resolveFreeCitizenImprovements(kEffect);
 	}
 	resolveTypeValueList("BonusHappinessChanges", m_aszBonusHappinessChangeTypes, m_aiBonusHappinessChangeValues, GC.getNumBonusInfos(), m_aiBonusHappinessChange);
 	resolveTypeValueList("BonusHealthChanges", m_aszBonusHealthChangeTypes, m_aiBonusHealthChangeValues, GC.getNumBonusInfos(), m_aiBonusHealthChange);

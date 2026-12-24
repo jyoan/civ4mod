@@ -5720,7 +5720,8 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue)
 				pWorkingCity->AI_setAssignWorkDirty(true);
 
 			}
-			if (GET_PLAYER(pWorkingCity->getOwnerINLINE()).isAnyImprovementSpecialistThreshold())	// ImprovementSpecialistThresholds of the traits (added by Trait Workshop)
+			// ImprovementSpecialistThresholds and FreeCitizenPlots (CityEffects) of the traits (added by Trait Workshop)
+			if (GET_PLAYER(pWorkingCity->getOwnerINLINE()).isAnyImprovementSpecialistThreshold() || pWorkingCity->getFreeCitizens() > 0)
 			{
 				pWorkingCity->AI_setAssignWorkDirty(true);
 			}

@@ -181,7 +181,7 @@
 ## `TraitInfo/CityEffects`
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-09（v2 の都市系のタグの整理の段階 1）。都市の条件ごとの効果。2026-12-10 に条件を 5 つ（段階 2a。`bHills` から下）と、効果を 8 つ（段階 2b。`iHappiness` から `PopulationCommercePercents` まで）足した。2026-12-24 に淡水の効果（`bFreshWater`・`bAddsFreshWater`）を足した。
+- 2026-12-09（v2 の都市系のタグの整理の段階 1）。都市の条件ごとの効果。2026-12-10 に条件を 5 つ（段階 2a。`bHills` から下）と、効果を 8 つ（段階 2b。`iHappiness` から `PopulationCommercePercents` まで）足した。2026-12-24 に淡水の効果（`bFreshWater`・`bAddsFreshWater`）と無償の市民（`iFreeCitizen`）を足した。
 - `<CityEffect>` を何個でも書ける。各項目は `CityCondition`（条件）と効果のタグ。条件を満たす都市にだけ、その項目の効果が出る。
 - `CityCondition` の子要素（`iMinPopulation` のほかは真偽。書いたものをすべて満たす都市。書かなければ全都市。`CityFoundedUnits` でも使う）:
   - `bCapital`: 首都
@@ -204,6 +204,14 @@
     - `CityCondition/bFreshWater` を持つ項目では、読み込みのときに 2 つとも消す（自分の淡水が条件を満たし続けてしまうため）。だから、ある都市の淡水がほかの都市の淡水を増減させることはない
     - ほかの効果と違い、都市が覚える（`CvCity::m_iFreshWaterEffect`。0 = なし、1 = 都市のタイル、2 = 隣も。`CvCity` のブロックの `uiFlag` 3 で保存）。タイルの判定が軽くなり、変わったときに周りを更新できる。`CvCity::updateFreshWaterEffect` が数え直し、変わったら `CvPlot::updateFreshWater`（`CvAqueduct.cpp`。長い水道橋と共用）で、灌漑・産出・そこにある都市の淡水の衛生と `CityEffects` を更新する。呼ぶのは `updateCityEffects` の最初、`updateTraitDependents`、都市が動くとき（`relocate`・`beginMapWrapChange` は `bRemove` で消し、着いてから数え直す）。都市がなくなるときは `setPopulation(0)` で消える
     - AI: 都市を建てる場所の評価（`AI_foundValue`）で、自分の淡水を持つことになる都市（`CvPlayerAI::AI_isNewCityFreshWater`）は、どこでも淡水のある場所と同じに数える（川を探して回らない）。最初の都市は首都として見る。都市の移動の評価（`AI_relocateSiteValue`）も同じ
+  - `iFreeCitizen`（整数）・`FreeCitizenPlots`（2026-12-24）: 無償の市民。人口に含まれない市民で、タイルで働くだけ。食料を消費せず、不満や不衛生の原因にもならず、人口を数えるもの（スコア・徴兵・緊急生産・人口 1 につきの産出など）にも入らない。専門家にはならない。合計が 0 より小さければ 0
+    - `FreeCitizenPlots` は働けるタイル: `bUnimproved`（施設のないタイル。水域も入る。道は施設ではない）と `Improvements`（`<ImprovementType>` のリスト。それを置き換える施設 `ReplacedImprovement` も入る）のどちらかに当てはまるもの。書かなければ、どのタイルでも。施設は志向より後に読み込まれるので `readPass3()` で番号に変える
+    - 当てはまる項目がいくつもある都市では、人数は合計し、働けるタイルはどれかの項目が許すもの（人数とタイルの組は区別しない）
+    - 仕組み: 保存しない。都市は「どのタイルに誰がいるか」を持たず、**働けるタイルのうち、無償の市民の人数までを無償の市民が働いているものとみなす**（`CvCity::getWorkingFreeCitizens`）。`visiblePopulation` がその分を人口に数えないので、残りの判定（`extraPopulation` など）は BtS のまま。施設・志向・条件が変わると、すぐに数が変わる。人口の市民も、その人数を超えて同じタイルで働ける
+    - 割り当て: `AI_assignWorkingPlots` が人口の市民を置いたあと、残っている無償の市民を、働けるタイルのうち一番良いところに置く（`AI_addBestCitizen` は、残りが無償の市民だけのとき、そのタイルだけを見て、専門家を選ばない）。`AI_removeWorstCitizen` は、無償の市民だけが働いているタイルを外さない（外しても人口の手が空かない）。`AI_juggleCitizens` は、無償の市民のタイルを 1 回ずつ試して先へ進む。タイルの施設が変わると割り当て直す（`CvPlot::setImprovementType`）
+    - 都市画面のクリック（`alterWorkingPlot`）: 働いているタイルを外すと、無償の市民なら専門家にならず、手が空く（次の割り当てで、また一番良いタイルに行く）。空いている無償の市民がいれば、働けるタイルのクリックでそこへ行く。いなければ、人口の市民を 1 人移し、移せる人がいないときは無償の市民を移す（`removeFreeCitizen`）
+    - 都市画面でタイルにマウスを乗せると、「無償の市民が働けるタイル（1人のうち1人が作業中）」と出る（`setPlotHelpFreeCitizen`、`TXT_KEY_PLOT_FREE_CITIZEN`）
+    - BtS の `WIDGET_FREE_CITIZEN`（都市画面の無償の専門家のアイコン）とは関係ない
   - `YieldChanges`・`CommerceChanges`: 都市の産出・商業に足す固定値。志向の直下の同名タグ（全都市）と同じ扱いで、建物などの % が掛かる
   - `PopulationYieldPercents`（`<iYield>`）・`PopulationCommercePercents`（`<iCommerce>`）: その都市の人口 1 につき足す産出・商業。値は 1/100。怒っている市民も数える。産出は合計してから切り捨て、商業は端数のまま足す（BtS も商業を 1/100 単位で持つ）。% は固定値と同じく掛かる
   - `YieldModifiers`: 産出 %（`<iYield>` は食料・生産・商業）。`CvCity::getBaseYieldRateModifier` に足す
@@ -222,7 +230,7 @@
   - 都市は最後にその都市を首都にしたプレイヤーを覚える（`CvCity::getFormerCapitalOwner`）。`CvPlayer::setCapitalCity` で記録し、`CvPlayer::acquireCity` で新しい持ち主に引き継ぐ（征服・取引・文化による寝返り・解放のどれでも）。
   - 対象は、その記録が今の持ち主以外の都市（`CvCity::isFormerForeignCapital`）。占領した首都も、相手が遷都する前の古い首都も入る。自分が遷都で離れた首都、自分の首都を奪われて取り返したときは入らない。
   - セーブデータ（`CvCity` の `uiFlag` 8）。それより前のセーブでは、読み込んだあとに首都が変わった都市しか記録がない。
-- 説明文: 効果ごとに 1 行で、行末に条件（「（首都で）」「（全都市で）」。2 つ以上なら「（次のすべてに当てはまる都市で: 海に面した都市、川沿いの都市）」。`getCityConditionText`・`CvGameTextMgr::parseTraitCityEffects`）。産出・商業（固定値と %）は社会制度と同じ書き方（`setYieldChangeHelp`）。ほかは `TXT_KEY_TRAIT_CITY_*`（`HAPPINESS`・`HEALTH`・`FREE_SPECIALIST`・`TRADE_ROUTES`・`FRESH_WATER`・`ADDS_FRESH_WATER`・`PER_POPULATION`・`TERRAIN_YIELD`・`BUILDING_PRODUCTION`・`NEARBY_CITY_COMMERCE`）、条件の名前は `TXT_KEY_CITY_CONDITION_*`。XML の値だけを使う。
+- 説明文: 効果ごとに 1 行で、行末に条件（「（首都で）」「（全都市で）」。2 つ以上なら「（次のすべてに当てはまる都市で: 海に面した都市、川沿いの都市）」。`getCityConditionText`・`CvGameTextMgr::parseTraitCityEffects`）。産出・商業（固定値と %）は社会制度と同じ書き方（`setYieldChangeHelp`）。ほかは `TXT_KEY_TRAIT_CITY_*`（`HAPPINESS`・`HEALTH`・`FREE_SPECIALIST`・`TRADE_ROUTES`・`FRESH_WATER`・`ADDS_FRESH_WATER`・`FREE_CITIZEN`・`PER_POPULATION`・`TERRAIN_YIELD`・`BUILDING_PRODUCTION`・`NEARBY_CITY_COMMERCE`）、条件の名前は `TXT_KEY_CITY_CONDITION_*`。無償の市民は 2 行目に説明と働けるタイル（`TXT_KEY_TRAIT_FREE_CITIZEN_PLOTS`・`_ANY`・`_UNIMPROVED`）。XML の値だけを使う。
 - 内訳:
   - 幸福・不満・衛生・不衛生・商業の固定値・建物の生産: 「都市の条件（志向）」（`TXT_KEY_HAPPY_CITY_EFFECTS`・`TXT_KEY_ANGER_CITY_EFFECTS`・`TXT_KEY_MISC_GOOD_HEALTH_FROM_CITY_EFFECTS`・`TXT_KEY_MISC_HEALTH_FROM_CITY_EFFECTS`・`TXT_KEY_MISC_HELP_CITY_EFFECT_COMMERCE`・`TXT_KEY_MISC_HELP_PROD_CITY_EFFECTS`）
   - 人口 1 につきの産出・商業: 「都市の人口（志向）」（`TXT_KEY_MISC_HELP_YIELD_TRAIT_POPULATION`・`TXT_KEY_MISC_HELP_POPULATION_COMMERCE`）
@@ -235,4 +243,4 @@
   - `FormerCapitalBuildingProductionModifiers` → `CityCondition/bFormerCapital` の項目の `BuildingProductionModifiers`
   - `NearbyCityCommerce/bDoubleInCapital` → 同じ `NearbyCityCommerce` を持つ `CityCondition/bCapital` の項目をもう 1 つ（志向の直下の `NearbyCityCommerce` 自体は残す。条件なしの項目になる）
 - 既存のセーブ: v1.0 の `CapitalYieldModifiers`・`CapitalCommerceModifiers` は、プレイヤーの首都の補正（`changeCapitalYieldRateModifier` など。保存される）に足していた。v2 からは足さないので、それを持つ志向で始めた v1.0 のセーブでは、`CityEffects` に書き直すと首都の分が二重になる（使っていたのは検証用の志向だけ）。
-- Python: `CvTraitInfo.getNumCityEffects()`、`CyCity.getCityEffectBuildingProductionModifier(eBuilding)`・`isFreshWaterCity(bAround)`・`getFormerCapitalOwner()`・`isFormerForeignCapital()`。v2 で削除: `CvTraitInfo.getCapitalYieldModifier(i)`・`getCapitalCommerceModifier(i)`・`getCapitalTerrainYieldPercent(iTerrain, iYield)`・`getFormerCapitalBuildingProductionModifier(iBuildingClass)`・`getNearbyCityRange()`・`getNearbyCityCommerce(i)`・`isNearbyCityDoubleInCapital()`、`CyCity.getFormerCapitalBuildingProductionModifier(eBuilding)`
+- Python: `CvTraitInfo.getNumCityEffects()`、`CyCity.getCityEffectBuildingProductionModifier(eBuilding)`・`isFreshWaterCity(bAround)`・`getFreeCitizens()`・`getWorkingFreeCitizens()`・`isFreeCitizenPlot(pPlot)`・`getFormerCapitalOwner()`・`isFormerForeignCapital()`。v2 で削除: `CvTraitInfo.getCapitalYieldModifier(i)`・`getCapitalCommerceModifier(i)`・`getCapitalTerrainYieldPercent(iTerrain, iYield)`・`getFormerCapitalBuildingProductionModifier(iBuildingClass)`・`getNearbyCityRange()`・`getNearbyCityCommerce(i)`・`isNearbyCityDoubleInCapital()`、`CyCity.getFormerCapitalBuildingProductionModifier(eBuilding)`

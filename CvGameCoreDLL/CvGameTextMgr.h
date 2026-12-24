@@ -210,6 +210,7 @@ public:
 	void setCombatPlotHelpDefenderMods(CvWStringBuffer& szString, CvUnit* pAttacker, CvUnit* pDefender);
 	void setPlotHelpAqueduct(CvWStringBuffer& szString, CvPlot* pPlot);
 	void setPlotHelpRegions(CvWStringBuffer& szString, CvPlot* pPlot);
+	void setPlotHelpFreeCitizen(CvWStringBuffer& szString, CvPlot* pPlot, CvCity* pCity);
 	void parseCivInfosImprovementsAndStartBias(CvWStringBuffer& szInfoText, CivilizationTypes eCivilization, bool bDawnOfMan, bool bLinks);
 	void parseCivicInfoTraitRules(CvWStringBuffer& szHelpText, CivicTypes eCivic, bool bCivilopediaText, bool bPlayerContext);
 	void parseCivicInfoUnitCombats(CvWStringBuffer& szHelpText, CivicTypes eCivic);

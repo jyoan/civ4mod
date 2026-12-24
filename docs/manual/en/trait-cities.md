@@ -237,6 +237,8 @@ When a world wonder is completed by production in a city of the player:
   - `bFreshWater` (boolean, v3): the city tile has fresh water. The city gets the health of fresh water (+2 in the base game), and after Civil Service (the technology that spreads irrigation) the irrigation spreads from the city to the farms on its four sides (not from a city on hills, as in the base game). It is no river, so the condition `bRiver`, Watermills, Levees and the like do not follow it.
   - `bAddsFreshWater` (boolean, v3): the eight tiles next to the city have fresh water too, as next to an oasis. Farms can be built there even before Civil Service. Another city on one of them gets the health of fresh water as well, even a city of another civilization.
   - `bFreshWater` and `bAddsFreshWater` do nothing in an item whose `CityCondition` has `bFreshWater`.
+  - `iFreeCitizen` (integer, v3): Free Citizens. They work tiles beyond the population of the city, eat no food and cause no unhappiness or unhealthiness. They never become specialists. A negative sum is none.
+  - `FreeCitizenPlots` (v3): the tiles that the citizens of `iFreeCitizen` can work: `bUnimproved` (boolean; the tiles without an improvement, water too) or one of `Improvements` (a list of `<ImprovementType>`). Without the tag, any tile. When a city meets several items, their numbers are added, and the citizens can work the tiles of any of these items. The city puts its Free Citizens on the best tiles by itself. In the city screen, a click on a tile moves them like the other citizens.
   - `YieldChanges` (`<iYield>` list): flat yield of the city. The modifiers (%) of buildings and the like apply to it.
   - `CommerceChanges` (`<iCommerce>` list): flat commerce of the city. The modifiers (%) of buildings and the like apply to it.
   - `PopulationYieldPercents` (`<iYield>` list): yield for each population of the city, in 1/100 (50 is +1 for every 2 population), summed and then rounded down. Angry citizens count too.
@@ -253,7 +255,7 @@ When a world wonder is completed by production in a city of the player:
   - `FormerCapitalBuildingProductionModifiers` → `BuildingProductionModifiers` in a `bFormerCapital` item
   - `bDoubleInCapital` of `NearbyCityCommerce` → one more `bCapital` item with the same `NearbyCityCommerce`
 - A v1.0 saved game started with a trait that had `CapitalYieldModifiers` or `CapitalCommerceModifiers` counts the capital part twice when the trait is written as `CityEffects`. Start a new game.
-- Python: `CvTraitInfo.getNumCityEffects()`, `CyCity.getCityEffectBuildingProductionModifier(eBuilding)`, `isFreshWaterCity(bAround)`, `getFormerCapitalOwner()`, `isFormerForeignCapital()`. Removed in v2: `CvTraitInfo.getCapitalYieldModifier(i)`, `getCapitalCommerceModifier(i)`, `getCapitalTerrainYieldPercent(iTerrain, iYield)`, `getFormerCapitalBuildingProductionModifier(iBuildingClass)`, `getNearbyCityRange()`, `getNearbyCityCommerce(i)`, `isNearbyCityDoubleInCapital()`, `CyCity.getFormerCapitalBuildingProductionModifier(eBuilding)`.
+- Python: `CvTraitInfo.getNumCityEffects()`, `CyCity.getCityEffectBuildingProductionModifier(eBuilding)`, `isFreshWaterCity(bAround)`, `getFreeCitizens()`, `getWorkingFreeCitizens()`, `isFreeCitizenPlot(pPlot)`, `getFormerCapitalOwner()`, `isFormerForeignCapital()`. Removed in v2: `CvTraitInfo.getCapitalYieldModifier(i)`, `getCapitalCommerceModifier(i)`, `getCapitalTerrainYieldPercent(iTerrain, iYield)`, `getFormerCapitalBuildingProductionModifier(iBuildingClass)`, `getNearbyCityRange()`, `getNearbyCityCommerce(i)`, `isNearbyCityDoubleInCapital()`, `CyCity.getFormerCapitalBuildingProductionModifier(eBuilding)`.
 
 ```xml
 <CityEffects>
@@ -288,6 +290,15 @@ When a world wonder is completed by production in a city of the player:
 			<iCommerce>0</iCommerce>
 			<iCommerce>50</iCommerce>
 		</CommerceModifiers>
+	</CityEffect>
+	<CityEffect>
+		<iFreeCitizen>1</iFreeCitizen>
+		<FreeCitizenPlots>
+			<bUnimproved>1</bUnimproved>
+			<Improvements>
+				<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
+			</Improvements>
+		</FreeCitizenPlots>
 	</CityEffect>
 	<CityEffect>
 		<CityCondition>

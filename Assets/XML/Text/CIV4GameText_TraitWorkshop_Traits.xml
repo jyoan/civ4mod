@@ -1299,6 +1299,42 @@
 		<Japanese>[ICON_BULLET]&#37117;&#24066;&#12398;&#12479;&#12452;&#12523;&#12392;&#12381;&#12398;&#38563;&#12398;&#12479;&#12452;&#12523;&#12364;&#28129;&#27700;&#12395;&#12394;&#12427;%s1</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CITY_FREE_CITIZEN</Tag>
+		<English>[ICON_BULLET]%D1 Free [NUM1:Citizen:Citizens]%s2</English>
+		<French>[ICON_BULLET]%D1 Free [NUM1:Citizen:Citizens]%s2</French>
+		<German>[ICON_BULLET]%D1 Free [NUM1:Citizen:Citizens]%s2</German>
+		<Italian>[ICON_BULLET]%D1 Free [NUM1:Citizen:Citizens]%s2</Italian>
+		<Spanish>[ICON_BULLET]%D1 Free [NUM1:Citizen:Citizens]%s2</Spanish>
+		<Japanese>[ICON_BULLET]&#28961;&#20767;&#12398;&#24066;&#27665;%D1%s2</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_FREE_CITIZEN_ANY</Tag>
+		<English>Free Citizens work tiles beyond the population, eat no food and cause no unhappiness or unhealthiness</English>
+		<French>Free Citizens work tiles beyond the population, eat no food and cause no unhappiness or unhealthiness</French>
+		<German>Free Citizens work tiles beyond the population, eat no food and cause no unhappiness or unhealthiness</German>
+		<Italian>Free Citizens work tiles beyond the population, eat no food and cause no unhappiness or unhealthiness</Italian>
+		<Spanish>Free Citizens work tiles beyond the population, eat no food and cause no unhappiness or unhealthiness</Spanish>
+		<Japanese>&#28961;&#20767;&#12398;&#24066;&#27665;&#12399;&#20154;&#21475;&#12395;&#21547;&#12414;&#12428;&#12378;&#12395;&#12479;&#12452;&#12523;&#12391;&#20685;&#12365;&#12289;&#39135;&#26009;&#12434;&#28040;&#36027;&#12379;&#12378;&#12289;&#19981;&#28288;&#12420;&#19981;&#34907;&#29983;&#12398;&#21407;&#22240;&#12395;&#12418;&#12394;&#12425;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_FREE_CITIZEN_PLOTS</Tag>
+		<English>Free Citizens work tiles beyond the population, eat no food and cause no unhappiness or unhealthiness. They can only work: %s1</English>
+		<French>Free Citizens work tiles beyond the population, eat no food and cause no unhappiness or unhealthiness. They can only work: %s1</French>
+		<German>Free Citizens work tiles beyond the population, eat no food and cause no unhappiness or unhealthiness. They can only work: %s1</German>
+		<Italian>Free Citizens work tiles beyond the population, eat no food and cause no unhappiness or unhealthiness. They can only work: %s1</Italian>
+		<Spanish>Free Citizens work tiles beyond the population, eat no food and cause no unhappiness or unhealthiness. They can only work: %s1</Spanish>
+		<Japanese>&#28961;&#20767;&#12398;&#24066;&#27665;&#12399;&#20154;&#21475;&#12395;&#21547;&#12414;&#12428;&#12378;&#12395;&#12479;&#12452;&#12523;&#12391;&#20685;&#12365;&#12289;&#39135;&#26009;&#12434;&#28040;&#36027;&#12379;&#12378;&#12289;&#19981;&#28288;&#12420;&#19981;&#34907;&#29983;&#12398;&#21407;&#22240;&#12395;&#12418;&#12394;&#12425;&#12394;&#12356;&#12290;&#20685;&#12369;&#12427;&#12479;&#12452;&#12523;: %s1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_FREE_CITIZEN_UNIMPROVED</Tag>
+		<English>tiles without an improvement</English>
+		<French>tiles without an improvement</French>
+		<German>tiles without an improvement</German>
+		<Italian>tiles without an improvement</Italian>
+		<Spanish>tiles without an improvement</Spanish>
+		<Japanese>&#26045;&#35373;&#12398;&#12394;&#12356;&#12479;&#12452;&#12523;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_CITY_PER_POPULATION</Tag>
 		<English>[ICON_BULLET]%s1_Yields per population%s2</English>
 		<French>[ICON_BULLET]%s1_Yields per population%s2</French>

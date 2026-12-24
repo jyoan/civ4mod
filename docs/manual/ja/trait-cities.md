@@ -237,6 +237,8 @@
   - `bFreshWater`（真偽、v3）: 都市のタイルが淡水になる。淡水の衛生（元のゲームでは +2）が付き、官吏（灌漑を広げる技術）のあとは、都市から上下左右の農場へ灌漑が広がる（丘陵の都市からは広がらない。元のゲームの規則）。川ができるわけではないので、条件の `bRiver`・水車・堤防などには効かない。
   - `bAddsFreshWater`（真偽、v3）: 都市のタイルに加えて、隣の 8 タイルも淡水になる（オアシスの隣と同じ）。官吏の前でも、そこに農場を作れる。隣のタイルに別の都市があれば、その都市にも淡水の衛生が付く（ほかの文明の都市も）。
   - `bFreshWater` と `bAddsFreshWater` は、`CityCondition` に `bFreshWater` を書いた項目では働かない。
+  - `iFreeCitizen`（整数、v3）: 無償の市民。人口に含まれずにタイルで働く市民で、食料を消費せず、不満や不衛生の原因にもならない。専門家にはならない。合計が負なら 0 人。
+  - `FreeCitizenPlots`（v3）: `iFreeCitizen` の市民が働けるタイル。`bUnimproved`（真偽。施設のないタイル。水域も入る）と、`Improvements`（`<ImprovementType>` のリスト）のどちらかに当てはまるタイルで働ける。書かなければ、どのタイルでも働ける。いくつもの項目が当てはまる都市では、人数は合計し、働けるタイルはどれかの項目が許すものになる。都市は、無償の市民を一番良いタイルに自動で置く。都市画面では、人口の市民と同じようにタイルのクリックで動かせる。
   - `YieldChanges`（`<iYield>` のリスト）: 都市の産出に足す固定値。建物などの % が掛かる。
   - `CommerceChanges`（`<iCommerce>` のリスト）: 都市の商業に足す固定値。建物などの % が掛かる。
   - `PopulationYieldPercents`（`<iYield>` のリスト）: その都市の人口 1 につき足す産出。単位は 1/100（50 なら人口 2 につき +1）。合計してから切り捨てる。怒っている市民も数える。
@@ -253,7 +255,7 @@
   - `FormerCapitalBuildingProductionModifiers` → `bFormerCapital` の項目の `BuildingProductionModifiers`
   - `NearbyCityCommerce` の `bDoubleInCapital` → 同じ `NearbyCityCommerce` を持つ `bCapital` の項目をもう 1 つ
 - v1.0 の `CapitalYieldModifiers`・`CapitalCommerceModifiers` を持つ志向で始めた v1.0 のセーブは、その志向を `CityEffects` に書き直して続けると、首都の分が二重になる。新しいゲームで始める。
-- Python: `CvTraitInfo.getNumCityEffects()`、`CyCity.getCityEffectBuildingProductionModifier(eBuilding)`、`isFreshWaterCity(bAround)`、`getFormerCapitalOwner()`、`isFormerForeignCapital()`。v2 で次を削除した: `CvTraitInfo.getCapitalYieldModifier(i)`、`getCapitalCommerceModifier(i)`、`getCapitalTerrainYieldPercent(iTerrain, iYield)`、`getFormerCapitalBuildingProductionModifier(iBuildingClass)`、`getNearbyCityRange()`、`getNearbyCityCommerce(i)`、`isNearbyCityDoubleInCapital()`、`CyCity.getFormerCapitalBuildingProductionModifier(eBuilding)`。
+- Python: `CvTraitInfo.getNumCityEffects()`、`CyCity.getCityEffectBuildingProductionModifier(eBuilding)`、`isFreshWaterCity(bAround)`、`getFreeCitizens()`、`getWorkingFreeCitizens()`、`isFreeCitizenPlot(pPlot)`、`getFormerCapitalOwner()`、`isFormerForeignCapital()`。v2 で次を削除した: `CvTraitInfo.getCapitalYieldModifier(i)`、`getCapitalCommerceModifier(i)`、`getCapitalTerrainYieldPercent(iTerrain, iYield)`、`getFormerCapitalBuildingProductionModifier(iBuildingClass)`、`getNearbyCityRange()`、`getNearbyCityCommerce(i)`、`isNearbyCityDoubleInCapital()`、`CyCity.getFormerCapitalBuildingProductionModifier(eBuilding)`。
 
 ```xml
 <CityEffects>
@@ -288,6 +290,15 @@
 			<iCommerce>0</iCommerce>
 			<iCommerce>50</iCommerce>
 		</CommerceModifiers>
+	</CityEffect>
+	<CityEffect>
+		<iFreeCitizen>1</iFreeCitizen>
+		<FreeCitizenPlots>
+			<bUnimproved>1</bUnimproved>
+			<Improvements>
+				<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
+			</Improvements>
+		</FreeCitizenPlots>
 	</CityEffect>
 	<CityEffect>
 		<CityCondition>

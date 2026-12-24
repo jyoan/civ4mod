@@ -1941,6 +1941,17 @@ void CvGameTextMgr::setPlotHelpAqueduct(CvWStringBuffer& szString, CvPlot* pPlot
 	}
 }
 
+// getPlotHelp, in the city screen: the plots of the free citizens
+void CvGameTextMgr::setPlotHelpFreeCitizen(CvWStringBuffer& szString, CvPlot* pPlot, CvCity* pCity)
+{
+	// iFreeCitizen of the CityEffects of the traits (added by Trait Workshop)
+	if (pPlot != pCity->plot() && pCity->getFreeCitizens() > 0 && pCity->isFreeCitizenPlot(pPlot))
+	{
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText("TXT_KEY_PLOT_FREE_CITIZEN", pCity->getWorkingFreeCitizens(), pCity->getFreeCitizens()));
+	}
+}
+
 // setPlotHelp: the regions
 void CvGameTextMgr::setPlotHelpRegions(CvWStringBuffer& szString, CvPlot* pPlot)
 {

@@ -887,6 +887,163 @@ int CvCity::getCityEffectTradeRoutes() const
 	return GET_PLAYER(getOwnerINLINE()).sumCityEffectValues(this, &CityEffect::getTradeRoutes);
 }
 
+// iFreeCitizen of the CityEffects of the traits of the owner (added by Trait Workshop): citizens beyond the population, who work the
+// plots of FreeCitizenPlots. As they are no population, they eat no food and cause no anger or unhealthiness. The city does not keep
+// who works where: of the worked plots that the free citizens can work, as many as there are free citizens are theirs
+// (getWorkingFreeCitizens), and visiblePopulation does not count those against the population. So nothing is saved, and the numbers
+// follow the improvements, the traits and the conditions at once. The population can work these plots, too, beyond that number
+int CvCity::getFreeCitizens() const
+{
+	return ((getPopulation() > 0) ? std::max(0, GET_PLAYER(getOwnerINLINE()).sumCityEffectValues(this, &CityEffect::getFreeCitizen)) : 0);
+}
+
+// The free citizens can work the plot (added by Trait Workshop): it is one of FreeCitizenPlots of an item that gives the city free
+// citizens; without FreeCitizenPlots, any plot. An improvement that replaces one of the list (ReplacedImprovement) counts as that one
+bool CvCity::isFreeCitizenPlot(const CvPlot* pPlot) const
+{
+	const std::vector<TraitTypes>& aeTraits = GET_PLAYER(getOwnerINLINE()).getHeldTraits();
+	bool bValid;
+	int iI, iJ, iK;
+
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
+	{
+		const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+
+		for (iJ = 0; iJ < kTrait.getNumCityEffects(); iJ++)
+		{
+			const CityEffect& kEffect = kTrait.getCityEffect(iJ);
+
+			if (kEffect.iFreeCitizen > 0)
+			{
+				bValid = (!kEffect.bFreeCitizenUnimproved && kEffect.aiFreeCitizenImprovements.empty());
+
+				if (kEffect.bFreeCitizenUnimproved && pPlot->getImprovementType() == NO_IMPROVEMENT)
+				{
+					bValid = true;
+				}
+
+				for (iK = 0; iK < (int)kEffect.aiFreeCitizenImprovements.size() && !bValid; iK++)
+				{
+					bValid = pPlot->isImprovementOrReplacing((ImprovementTypes)kEffect.aiFreeCitizenImprovements[iK]);
+				}
+
+				if (bValid && isCityConditionMet(kEffect.kCondition))
+				{
+					return true;
+				}
+			}
+		}
+	}
+
+	return false;
+}
+
+// The plots the city works that the free citizens can work, without the city plot (added by Trait Workshop)
+int CvCity::countWorkedFreeCitizenPlots() const
+{
+	CvPlot* pLoopPlot;
+	int iCount = 0;
+	int iI;
+
+	for (iI = 0; iI < getNumCityPlots(); iI++)
+	{
+		if (iI != CITY_HOME_PLOT && isWorkingPlot(iI))
+		{
+			pLoopPlot = getCityIndexPlot(iI);
+
+			if (pLoopPlot != NULL && isFreeCitizenPlot(pLoopPlot))
+			{
+				iCount++;
+			}
+		}
+	}
+
+	return iCount;
+}
+
+// The free citizens at work (added by Trait Workshop)
+int CvCity::getWorkingFreeCitizens() const
+{
+	int iFreeCitizens = getFreeCitizens();
+
+	return ((iFreeCitizens > 0) ? std::min(iFreeCitizens, countWorkedFreeCitizenPlots()) : 0);
+}
+
+// The free citizens without a plot (added by Trait Workshop)
+int CvCity::extraFreeCitizens() const
+{
+	return (getFreeCitizens() - getWorkingFreeCitizens());
+}
+
+// A free citizen without a plot can go to pPlot (added by Trait Workshop)
+bool CvCity::isFreeCitizenAvailable(const CvPlot* pPlot) const
+{
+	return (extraFreeCitizens() > 0 && isFreeCitizenPlot(pPlot));
+}
+
+// pPlot, which the city works, is the plot of a free citizen (added by Trait Workshop): when the city stops working it, nobody of the
+// population has a hand free. Not while the population works such plots, too
+bool CvCity::isFreeCitizenWorking(const CvPlot* pPlot) const
+{
+	int iFreeCitizens = getFreeCitizens();
+
+	return (iFreeCitizens > 0 && isFreeCitizenPlot(pPlot) && countWorkedFreeCitizenPlots() <= iFreeCitizens);
+}
+
+// Everybody of the population has a place, only free citizens have none (added by Trait Workshop; CvCityAI::AI_addBestCitizen)
+bool CvCity::isOnlyFreeCitizenLeft() const
+{
+	return (extraFreeCitizens() > 0 && extraPopulation() <= 0);
+}
+
+// The player clicks on pNewPlot, and nobody of the population can go there (added by Trait Workshop; alterWorkingPlot): takes the free
+// citizen with the lowest yields off the plot. False if the free citizens cannot work pNewPlot
+bool CvCity::removeFreeCitizen(const CvPlot* pNewPlot)
+{
+	CvPlot* pLoopPlot;
+	int iValue;
+	int iBestValue = MAX_INT;
+	int iBestPlot = -1;
+	int iI, iJ;
+
+	if (getFreeCitizens() == 0 || !isFreeCitizenPlot(pNewPlot))
+	{
+		return false;
+	}
+
+	for (iI = 0; iI < getNumCityPlots(); iI++)
+	{
+		if (iI != CITY_HOME_PLOT && isWorkingPlot(iI))
+		{
+			pLoopPlot = getCityIndexPlot(iI);
+
+			if (pLoopPlot != NULL && isFreeCitizenPlot(pLoopPlot))
+			{
+				iValue = 0;
+				for (iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
+				{
+					iValue += pLoopPlot->getYield((YieldTypes)iJ);
+				}
+
+				if (iValue < iBestValue)
+				{
+					iBestValue = iValue;
+					iBestPlot = iI;
+				}
+			}
+		}
+	}
+
+	if (iBestPlot == -1)
+	{
+		return false;
+	}
+
+	setWorkingPlot(iBestPlot, false);
+
+	return true;
+}
+
 // YieldChanges / CommerceChanges of the CityEffects (added by Trait Workshop): flat yield and commerce of the city. The yield is a
 // part of getTraitYield, the commerce of getBaseCommerceRateTimes100
 int CvCity::getCityEffectYield(YieldTypes eIndex) const

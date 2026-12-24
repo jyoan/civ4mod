@@ -235,6 +235,16 @@ public:
 	int extraPopulation() const;																						// Exposed to Python
 	int extraSpecialists() const;																						// Exposed to Python
 	int extraFreeSpecialists() const;																				// Exposed to Python
+	// iFreeCitizen of the CityEffects of the traits (added by Trait Workshop): see CvCityTags.cpp
+	int getFreeCitizens() const;																						// Exposed to Python
+	int getWorkingFreeCitizens() const;																			// Exposed to Python
+	int extraFreeCitizens() const;
+	int countWorkedFreeCitizenPlots() const;
+	bool isFreeCitizenPlot(const CvPlot* pPlot) const;											// Exposed to Python
+	bool isFreeCitizenAvailable(const CvPlot* pPlot) const;
+	bool isFreeCitizenWorking(const CvPlot* pPlot) const;
+	bool isOnlyFreeCitizenLeft() const;
+	bool removeFreeCitizen(const CvPlot* pNewPlot);
 
 	int unhealthyPopulation(bool bNoAngry = false, int iExtra = 0) const;	// Exposed to Python
 	int totalGoodBuildingHealth() const;																		// Exposed to Python
