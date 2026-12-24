@@ -2948,6 +2948,13 @@
 			<Description>TXT_KEY_TRAIT_JUNGLE_PEOPLE</Description>
 			<ShortDescription>TXT_KEY_TRAIT_JUNGLE_PEOPLE_SHORT</ShortDescription>
 			<FeatureEffects>
+				<Conversions>
+					<FeatureConversion>
+						<FeatureType>FEATURE_FOREST</FeatureType>
+						<ConvertFeatureType>FEATURE_JUNGLE</ConvertFeatureType>
+						<iConversionChance>100</iConversionChance>
+					</FeatureConversion>
+				</Conversions>
 				<YieldChangeList>
 					<FeatureYieldChange>
 						<FeatureType>FEATURE_JUNGLE</FeatureType>
@@ -2981,7 +2988,7 @@
 				<Features>
 					<StartBiasFeature>
 						<FeatureType>FEATURE_JUNGLE</FeatureType>
-						<iStartBias>10</iStartBias>
+						<iStartBias>20</iStartBias>
 					</StartBiasFeature>
 				</Features>
 			</StartBias>
@@ -5593,6 +5600,12 @@
 			<Type>TRAIT_RUHR</Type>
 			<Description>TXT_KEY_TRAIT_RUHR</Description>
 			<ShortDescription>TXT_KEY_TRAIT_RUHR_SHORT</ShortDescription>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_CARNIVAL</Type>
+			<Description>TXT_KEY_TRAIT_CARNIVAL</Description>
+			<ShortDescription>TXT_KEY_TRAIT_CARNIVAL_SHORT</ShortDescription>
+			<iWeLoveTheKingChance>100</iWeLoveTheKingChance>
 		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

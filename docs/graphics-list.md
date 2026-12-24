@@ -629,3 +629,26 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | ロングハウス | an Iroquois bark longhouse with smoke rising from the roof, forest behind | |
 | クーを数える | a Lakota rider on a galloping horse reaching out with a long curved coup stick decorated with feathers, open grassland and a wide sky behind | 武器で倒す場面にはしない（クーは、敵に触れて生きて帰る名誉） |
 | ブラックヒルズの守り | a Lakota warrior with a lance standing guard, dark pine covered hills with granite peaks behind | |
+
+## W. ブラジル（2026-12-24。未依頼）
+
+`civ-design` の新しい文明ブラジルの分。仕様と作り方は J・K と同じ。画像は `art-src/brazil/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/brazil/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Pedro2_Happy.dds / Pedro2_Angry.dds（指導者の一枚絵、2 枚） | `art-src/brazil/handoff/Art/LeaderHeads/Pedro2/` | ジョアン2世（3D） | G の国王と同じ形式と手順 |
+| LEADER_PEDRO_II（ボタン） | `Buttons/LeaderHeads/` | ジョアン2世 | 縦に縮める前の一枚絵から作る |
+| FlagDECAL_Brazil.dds（旗） | `art-src/brazil/handoff/Art/Interface/TeamColor/` | ポルトガル | 128×128、DXT5、ミップマップ 3 |
+| CIVILIZATION_BRAZIL（文明のボタン） | `Buttons/Civilizations/` | ポルトガル | 旗の図柄から |
+| UNIT_BRAZIL_FATHERLAND_VOLUNTEER（ユニットのボタン） | `Buttons/Units/` | ライフル兵 | 3D はライフル兵のまま |
+| BUILDING_BRAZIL_BOTANICAL_GARDEN（建造物のボタン） | `Buttons/Buildings/` | 天文台 | 3D は天文台のまま |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| 指導者の一枚絵 | oil painting portrait of Emperor Pedro II of Brazil around 1875, man of about fifty with a long full white beard, thick white hair and clear blue eyes, plain black frock coat with a small order on the chest, holding a book, half body, background of a library with tall palms outside the window | 王冠とマントは着けない（質素な服で知られた）。ほかのひげの指導者と見分けられるように、白いひげと黒い上着にする |
+| Pedro2_Angry | 同じ絵で、眉を寄せ、口を引き結び、正面をにらむ目にする | 構図は変えない |
+| 旗・文明のボタン | an armillary sphere over a cross, framed by a branch of coffee and a branch of tobacco, simple emblem of the Empire of Brazil | 旗は白い図柄だけを残す（地はゲームが文明の色を塗る）。文字は入れない |
+| 祖国義勇兵 | a Brazilian infantry volunteer of 1865 in a dark blue coat and a kepi, holding a rifle with a bayonet, jungle and swamp behind | |
+| 植物園 | an avenue of very tall imperial palms leading to a fountain in a tropical botanical garden, green mountains behind | |

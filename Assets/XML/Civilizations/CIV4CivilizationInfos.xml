@@ -3340,7 +3340,7 @@
 				</Trait>
 			</Traits>
 			<iStartBiasCoastal>100</iStartBiasCoastal>
-			<DerivativeCiv>CIVILIZATION_AMERICA</DerivativeCiv>
+			<DerivativeCiv>CIVILIZATION_BRAZIL</DerivativeCiv>
 			<CivilizationSelectionSound>AS3D_PORTUGAL_SELECT</CivilizationSelectionSound>
 			<CivilizationActionSound>AS3D_PORTUGAL_ORDER</CivilizationActionSound>
 		</CivilizationInfo>
@@ -6204,6 +6204,102 @@
 			<DerivativeCiv>NONE</DerivativeCiv>
 			<CivilizationSelectionSound>AS3D_NATIVE_AMERICA_SELECT</CivilizationSelectionSound>
 			<CivilizationActionSound>AS3D_NATIVE_AMERICA_ORDER</CivilizationActionSound>
+		</CivilizationInfo>
+		<CivilizationInfo>
+			<Type>CIVILIZATION_BRAZIL</Type>
+			<Description>TXT_KEY_CIV_BRAZIL_DESC</Description>
+			<ShortDescription>TXT_KEY_CIV_BRAZIL_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_BRAZIL_ADJECTIVE</Adjective>
+			<Civilopedia>TXT_KEY_CIV_BRAZIL_PEDIA</Civilopedia>
+			<DefaultPlayerColor>PLAYERCOLOR_GOLD_AND_BLACK</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_PORTUGAL</ArtDefineTag>
+			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
+			<UnitArtStyleType>UNIT_ARTSTYLE_EUROPEAN</UnitArtStyleType>
+			<bPlayable>1</bPlayable>
+			<bAIPlayable>1</bAIPlayable>
+			<Cities>
+				<City>TXT_KEY_CITY_NAME_RIO_DE_JANEIRO</City>
+				<City>TXT_KEY_CITY_NAME_SALVADOR</City>
+				<City>TXT_KEY_CITY_NAME_SAO_PAOLO</City>
+				<City>TXT_KEY_CITY_NAME_RECIFE</City>
+				<City>TXT_KEY_CITY_NAME_OURO_PRETO</City>
+				<City>TXT_KEY_CITY_NAME_BELEM</City>
+				<City>TXT_KEY_CITY_NAME_PORTO_ALEGRE</City>
+				<City>TXT_KEY_CITY_NAME_MANAUS</City>
+				<City>TXT_KEY_CITY_NAME_PETROPOLIS</City>
+				<City>TXT_KEY_CITY_NAME_BRASILIA</City>
+				<City>TXT_KEY_CITY_NAME_FORTALEZA</City>
+				<City>TXT_KEY_CITY_NAME_CURITIBA</City>
+				<City>TXT_KEY_CITY_NAME_SAO_LUIS</City>
+				<City>TXT_KEY_CITY_NAME_OLINDA</City>
+				<City>TXT_KEY_CITY_NAME_SANTOS</City>
+				<City>TXT_KEY_CITY_NAME_BELO_HORIZONTE</City>
+				<City>TXT_KEY_CITY_NAME_VITORIA</City>
+				<City>TXT_KEY_CITY_NAME_CAMPINAS</City>
+				<City>TXT_KEY_CITY_NAME_CUIABA</City>
+				<City>TXT_KEY_CITY_NAME_NATAL</City>
+				<City>TXT_KEY_CITY_NAME_FLORIANOPOLIS</City>
+				<City>TXT_KEY_CITY_NAME_GOIAS</City>
+				<City>TXT_KEY_CITY_NAME_MACEIO</City>
+				<City>TXT_KEY_CITY_NAME_PELOTAS</City>
+			</Cities>
+			<Buildings>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_OBSERVATORY</BuildingClassType>
+					<BuildingType>BUILDING_BRAZIL_BOTANICAL_GARDEN</BuildingType>
+				</Building>
+			</Buildings>
+			<Units>
+				<Unit>
+					<UnitClassType>UNITCLASS_RIFLEMAN</UnitClassType>
+					<UnitType>UNIT_BRAZIL_FATHERLAND_VOLUNTEER</UnitType>
+				</Unit>
+			</Units>
+			<FreeUnitClasses>
+				<FreeUnitClass>
+					<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
+					<iFreeUnits>1</iFreeUnits>
+				</FreeUnitClass>
+			</FreeUnitClasses>
+			<FreeBuildingClasses>
+				<FreeBuildingClass>
+					<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+					<bFreeBuildingClass>1</bFreeBuildingClass>
+				</FreeBuildingClass>
+			</FreeBuildingClasses>
+			<FreeTechs>
+				<FreeTech>
+					<TechType>TECH_FISHING</TechType>
+					<bFreeTech>1</bFreeTech>
+				</FreeTech>
+				<FreeTech>
+					<TechType>TECH_AGRICULTURE</TechType>
+					<bFreeTech>1</bFreeTech>
+				</FreeTech>
+			</FreeTechs>
+			<DisableTechs/>
+			<InitialCivics>
+				<CivicType>CIVIC_DESPOTISM</CivicType>
+				<CivicType>CIVIC_BARBARISM</CivicType>
+				<CivicType>CIVIC_TRIBALISM</CivicType>
+				<CivicType>CIVIC_DECENTRALIZATION</CivicType>
+				<CivicType>CIVIC_PAGANISM</CivicType>
+			</InitialCivics>
+			<Leaders>
+				<Leader>
+					<LeaderName>LEADER_PEDRO_II</LeaderName>
+					<bLeaderAvailability>1</bLeaderAvailability>
+				</Leader>
+			</Leaders>
+			<Traits>
+				<Trait>
+					<TraitType>TRAIT_JUNGLE_PEOPLE</TraitType>
+					<bTrait>1</bTrait>
+				</Trait>
+			</Traits>
+			<DerivativeCiv>NONE</DerivativeCiv>
+			<CivilizationSelectionSound>AS3D_PORTUGAL_SELECT</CivilizationSelectionSound>
+			<CivilizationActionSound>AS3D_PORTUGAL_ORDER</CivilizationActionSound>
 		</CivilizationInfo>
 	</CivilizationInfos>
 </Civ4CivilizationInfos>
