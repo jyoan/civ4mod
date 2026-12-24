@@ -1,6 +1,6 @@
 # Civilizations and leaders
 
-Trait Workshop: Civilizations adds **4 new civilizations** (Vatican, Huns, Hawaii and the Vandals) and 9 leaders to the 34 civilizations of BtS, and gives each of the 38 civilizations one **civilization trait** and each of the 61 leaders a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait (Hannibal has two unique traits). This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
+Trait Workshop: Civilizations adds **9 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice and Austria) and 19 leaders to the 34 civilizations of BtS. It gives each of the 43 civilizations a **civilization trait** (two for Germany and Japan) and each of the 71 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
 
 - The help texts in the game (the screen where you choose the civilization and the leader, the Civilopedia, the text of the flag) have the exact numbers. Here are only the main points. The numbers may change with balance updates.
 - The game options No Civilization Traits and No Leader Traits turn off the civilization traits or the unique traits of the leaders (`misc.md`).
@@ -9,7 +9,7 @@ Trait Workshop: Civilizations adds **4 new civilizations** (Vatican, Huns, Hawai
 <!-- glance:start -->
 ## At a glance
 
-Each civilization has one civilization trait; each leader has a unique trait of their own (Hannibal has two). Click a civilization to jump to the details of its traits.
+Each civilization has a civilization trait (Germany and Japan have two); each leader has a unique trait of their own (Hannibal has two). "(v3)" marks the leaders that are new in 3.0. Click a civilization to jump to the details of its traits.
 
 | Civilization | Civilization trait | Leaders: unique trait |
 |---|---|---|
@@ -22,7 +22,7 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 | [Celtia](#celtia) | **Druid Forest**<br>Living with the forest. The more forest you keep, the more happiness and military strength. | Brennus: Vae Victis<br>Boudica: Queen of Revenge |
 | [China](#china) | **Hundred Schools**<br>Which thinker goes to which city shapes the state. Planning the combination is a pleasure no other civilization offers. | Qin Shi Huang: Corvee<br>Mao Zedong: Great Leap Forward |
 | [Egypt](#egypt) | **Gift of the Nile**<br>The only civilization that can make rivers. Dig canals into the desert and spread a new Nile with your own hands. | Hatshepsut: Expedition to Punt<br>Ramesses II: My Name Is Ozymandias |
-| [England](#england) | **The Empire on which the Sun Never Sets**<br>A sea empire at its best beyond the sea. Strong expeditions, carried by a fleet that is fast and cheap. | Elizabeth: Letters of Marque<br>Victoria: Great Exhibition<br>Churchill: Never Surrender |
+| [England](#england) | **The Empire on which the Sun Never Sets**<br>A sea empire at its best beyond the sea. Strong expeditions, carried by a fleet that is fast and cheap. | Elizabeth: Letters of Marque<br>Victoria: Great Exhibition<br>Churchill: Never Surrender<br>William III (v3): Bank of England |
 | [Ethiopia](#ethiopia) | **Highland Kingdom**<br>Every city on a hill. Cities that are easy to defend, and fast religious buildings in hilly land. | Zara Yaqob: King of Faith |
 | [France](#france) | **Revolution**<br>Changing civics pays. The price of anarchy becomes a golden age, and the defense holds during it. | Louis XIV: Sun King<br>Napoleon: Grande Armee<br>De Gaulle: Resistance |
 | [Germany](#germany) | **Industrialization, Ruhr Industrial Region**<br>Strategic resources become industry, and railroads bring the production of the whole country together in one city. | Frederick: Miracle of the House of Brandenburg<br>Bismarck: Blood and Iron |
@@ -40,10 +40,10 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 | [Netherlands](#netherlands) | **East India Company**<br>Trading with the world through corporations. Spread corporations early, across closed borders. | Willem van Oranje: Dutch Water Line |
 | [Ottomans](#ottomans) | **Devshirme**<br>Soldiers gathered from conquered lands. Cities with many religions swell the army. | Mehmed II: Siege of Constantinople<br>Suleiman: Kanuni |
 | [Persia](#persia) | **Golden Empire**<br>Golden ages as a weapon. Every golden age sends in a fast and strong army. | Cyrus: King of the Four Quarters<br>Darius I: Daric |
-| [Portugal](#portugal) | **Age of Discovery**<br>Just finding the lands beyond the sea pays. Exploration itself is income. | Joao II: Explorer King |
-| [Rome](#rome) | **Appian Way**<br>All roads lead to Rome. Founding cities builds the road network, and the army moves fast across the country. | Julius Caesar: Veni, Vidi, Vici<br>Augustus Caesar: The Glory of Rome |
+| [Portugal](#portugal) | **Age of Discovery**<br>Just finding the lands beyond the sea pays. Exploration itself is income. | Joao II: Explorer King<br>Henry the Navigator (v3): Beyond the Cape |
+| [Rome](#rome) | **Appian Way**<br>All roads lead to Rome. Founding cities builds the road network, and the army moves fast across the country. | Julius Caesar: Veni, Vidi, Vici<br>Augustus Caesar: The Glory of Rome<br>Nerva (v3, the Five Good Emperors): Alimenta |
 | [Russia](#russia) | **Vast Land**<br>Cold land becomes strength. Fewer but larger cities with wide areas. | Peter: Grand Embassy<br>Catherine: Enlightened Absolutism<br>Stalin: NKVD |
-| [Spain](#spain) | **New World Exploration**<br>A civilization that grows by colonizing a new continent. Cities beyond the sea start already grown. | Isabella: Reconquista |
+| [Spain](#spain) | **New World Exploration**<br>A civilization that grows by colonizing a new continent. Cities beyond the sea start already grown. | Isabella: Reconquista<br>Charles I (v3): Personal Union<br>Philip II (v3): The World Is Not Enough |
 | [Sumeria](#sumeria) | **Between the Rivers**<br>Land between rivers grows rich. Strong in a land of many rivers like Mesopotamia. | Gilgamesh: Walls of Uruk |
 | [Vikings](#vikings) | **Longship**<br>Raiding inland up the rivers. Mobility with no border between sea and land. | Ragnar: Raiding |
 | [Zululand](#zululand) | **Amabutho**<br>People become soldiers fast. Regiments of warriors go out one after another, without waiting for Nationalism. | Shaka: Horns of the Buffalo |
@@ -51,6 +51,11 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 | [Huns](#huns-new-civilization) *(new)* | **Great Migration**<br>A people who eat the land and move on. Moving and plundering form one cycle, so the game plays nothing like a settled civilization. | Attila: Scourge of God |
 | [Hawaii](#hawaii-new-civilization) *(new)* | **Wayfinding**<br>The only civilization that starts at sea. Choose your first landfall, and exploration itself becomes research and gold. | Kamehameha I: Law of the Splintered Paddle |
 | [Vandals](#vandals-new-civilization) *(new)* | **Lord of the Barbarians**<br>A kingdom that commands the barbarians. What threatens others is here reinforcement and income. | Gaiseric: Sack of Rome |
+| [Mapuche](#mapuche-new-civilization) *(new, v3)* | **Arauco Resistance**<br>The further behind, the stronger. Even a great power with better technology finds an equal here. | Lautaro: Learn from the Enemy |
+| [Iroquois](#iroquois-new-civilization) *(new, v3)* | **People of the Forest**<br>Living in the forest without cutting it. Move fast through a forest country without building roads. | Hiawatha: Keeper of the Forest |
+| [Brazil](#brazil-new-civilization) *(new, v3)* | **People of the Jungle**<br>The jungle that others avoid becomes the best land. Jungle cities grow without clearing. | Pedro II: Carnival |
+| [Venice](#venice-new-civilization) *(new, v3)* | **Rialto**<br>A country that trades in resources and corporations. Sell on what you import, and found corporations without waiting for a great person. | Enrico Dandolo: Fourth Crusade |
+| [Austria](#austria-new-civilization) *(new, v3)* | **Tu Felix Austria Nube**<br>More cities without war. Marry into a friendly country, and inherit one of its cities when the term is over. | Maria Theresa: Mother of the Realm |
 
 <!-- glance:end -->
 
@@ -193,6 +198,10 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 **Churchill** (Charismatic, Protective): **Never Surrender** (`TRAIT_FINEST_HOUR`)
 - Effect: +15% production in all cities while at war with a civilization that declared war on you, or while your enemies together have more military power than you (v3). Another +15% while enemy land units are in your territory (v3). Air units get Interception I.
 - In short: a country that rises when it is cornered. Its production is at its highest when the homeland is invaded.
+
+**William III** (Organized, Maritime; v3): **Bank of England** (`TRAIT_BANK_OF_ENGLAND`)
+- Effect: your treasury can fall below zero without strikes, down to 20 turns of your expenses. There is no interest. You cannot buy anything with borrowed money.
+- In short: a king who runs the country on debt. Set gold to 0%, do your research now and pay later. It helps most when a war or a wave of new cities drives up the costs.
 
 ## Ethiopia
 
@@ -428,6 +437,10 @@ This is the Native America of 2.0 (renamed in v3; the People of the Forest and t
 - Effect: recon units choose the reward of tribal villages and have Sentry. A Scout when the capital is founded. The unique project Treaty of Tordesillas divides the world into east and west; when another civilization founds a city on your side, you get gold or a technology, or the city gets the Papal Censure (unhappiness).
 - In short: the king who decides how the world is divided. Rewards from exploration, and "rights" over the colonies of others.
 
+**Henry the Navigator** (Spiritual, Maritime; v3): **Beyond the Cape** (`TRAIT_BEYOND_THE_CAPE`)
+- Effect: each time one of your ships is the first to reach a certain distance from the capital (in % of the greatest distance on the map), you gain an ability for good. Cape Bojador (15%): you can research Optics without its prerequisites. Cape Blanco (25%): ships get +1 move. Cape Verde (35%): +50% yield from trade routes with distant cities. Cape of Good Hope (50%): +1 trade route in coastal cities.
+- In short: a prince whose country changes with every voyage. The capes are distances from the capital and not places, so on every map you decide where to sail.
+
 ## Rome
 
 **Civilization trait: Appian Way** (`TRAIT_APPIAN_WAY`)
@@ -441,6 +454,17 @@ This is the Native America of 2.0 (renamed in v3; the People of the Forest and t
 **Augustus Caesar** (Imperialistic, Industrious): **The Glory of Rome** (`TRAIT_PAX_ROMANA`)
 - Effect: +50% production of a building in other cities when the capital already has that building.
 - In short: an emperor who builds the country on the model of the capital. Buildings of the capital spread fast to the provinces.
+
+**Nerva** (Organized; v3): **Alimenta** (`TRAIT_ALIMENTA`)
+- Effect: +2 food in cities of size 5 or less. He is the first of the Five Good Emperors: when a new era comes, a unique project adopts the next emperor, who becomes the leader once it is complete. The basic traits stay and one more is added, while the unique trait gives way to that of the new emperor.
+- In short: a leader like no other, five emperors who hand on one country. Nerva is weak with his single basic trait, and Marcus Aurelius, the last, has five. The old unique trait goes each time, so choose the moment well.
+
+| Emperor | From (cost) | Added basic trait | Unique trait |
+|---|---|---|---|
+| Trajan | Classical era (300) | Aggressive | **The Greatest Extent** (`TRAIT_LARGEST_EXTENT`): +100 production in the capital when you conquer a city (scaled by game speed). -50% maintenance from the number of cities. |
+| Hadrian | Medieval era (500) | Protective | **Hadrian's Wall** (`TRAIT_HADRIANS_WALL`): a wall stands on your land border. Enemies at war with you and barbarians can enter only through the gates, 1 edge in 4. The wall remains when the next emperor comes. **Hadrian's Aqueduct** (`TRAIT_HADRIANS_AQUEDUCT`): aqueducts reach water up to 4 tiles away. The next two emperors have it too. |
+| Antoninus Pius | Renaissance era (800) | Financial | **The Full Treasury** (`TRAIT_FULL_TREASURY`): in peace, 5% interest on your treasury each turn (50 at most). |
+| Marcus Aurelius | Industrial era (1200) | Philosophical | **Meditations** (`TRAIT_MEDITATIONS`): at war, +20% research in all cities and -50% war weariness. |
 
 ## Russia
 
@@ -469,6 +493,14 @@ This is the Native America of 2.0 (renamed in v3; the People of the Forest and t
 **Isabella** (Spiritual, Expansive): **Reconquista** (`TRAIT_RECONQUISTA`)
 - Effect: all combat units except air units get +25% strength against a civilization with another state religion, and +25% when attacking a city where your state religion is present.
 - In short: a queen who fights under the banner of her faith. Strong against unbelievers and in retaking cities of her own faith.
+
+**Charles I** (no basic trait; v3): **Personal Union** (`TRAIT_PERSONAL_UNION`)
+- Effect: when you found your first city, the Holy Roman Empire of Charles V joins the game 6 to 10 tiles away as a member of your team. Charles V is the same person, and you play his turn too, right after your own (in multiplayer the AI plays it). The two do their research together, and technologies cost 50% more, as for every team of two. While a trade network connects the two capitals, they also share the treasury and the resources. The Holy Roman Empire has its prince, as its civilization trait says.
+- In short: an emperor who plays two civilizations at once, with two turns in every turn. Connect the two capitals first, then let one make gold and the other the army.
+
+**Philip II** (Imperialistic, Maritime; v3): **The World Is Not Enough** (`TRAIT_WORLD_NOT_ENOUGH`)
+- Effect: the map is divided into 12 time zones from west to east. The capital gets +5% production and commerce for each time zone in which you have a city. The first time you have a city in all 12, a golden age starts (zones without land for a city count once you have a city in all the others). Select a settler to see the zones as stripes.
+- In short: a king who builds an empire on which the sun never sets. What makes the capital strong is how far the cities are spread from west to east, not how many there are.
 
 ## Sumeria
 
@@ -549,3 +581,78 @@ This is the Native America of 2.0 (renamed in v3; the People of the Forest and t
 **Gaiseric** (Aggressive, Maritime): **Sack of Rome** (`TRAIT_SACK_OF_ROME`)
 - Effect: +100% gold from conquering cities and from pillage. Unit upkeep and unit supply costs -50%.
 - In short: a king who lives by plunder. Keep the army cheap and pay for war from the cities and lands of the enemy.
+
+## Mapuche (new civilization)
+
+A new civilization of v3.
+
+- Unique unit: **Malon Raider** (replaces the horse archer; +25% strength in foreign territory, and pillaging uses no moves)
+- Unique improvement: **Chemamull** (a wooden statue for hills, riversides and forests, with Mysticism, one in the area of each city; it makes culture every turn and gets +1 commerce for each peak or forest next to it)
+
+**Civilization trait: Arauco Resistance** (`TRAIT_ARAUCO_RESISTANCE`)
+- Effect: land units get more strength against an opponent with better technology than yours. The bigger the gap, the more (up to +30%).
+- In short: the further behind, the stronger. Even a great power with better technology finds an equal here.
+
+**Lautaro** (Aggressive, Protective): **Learn from the Enemy** (`TRAIT_LEARN_FROM_ENEMY`)
+- Effect: when a land unit wins a combat, you get 50% of the production cost of the defeated unit as research, and the winner takes over all its experience and promotions. If your unit could be upgraded to the kind of unit it has defeated, it becomes one on the spot.
+- In short: the young general who learned to ride from the Spanish and then beat them. Every victory over a stronger enemy closes the gap.
+
+## Iroquois (new civilization)
+
+A new civilization of v3. Its trait and that of its leader belonged to the Native America of 2.0.
+
+- Unique unit: **Mohawk Warrior** (replaces the swordsman; needs no iron, +33% strength in forests and jungles)
+- Unique building: **Longhouse** (replaces the forge; only +10% production, but +1 production for each forest tile that the city works)
+
+**Civilization trait: People of the Forest** (`TRAIT_FOREST_PEOPLE`)
+- Effect: forests in your territory count as roads, and improvements keep the forest. Starts near forests.
+- In short: living in the forest without cutting it. Move fast through a forest country without building roads.
+
+**Hiawatha** (Industrious, Protective): **Keeper of the Forest** (`TRAIT_FOREST_KEEPER`)
+- Effect: forests spread more easily (+40%). Land non-combat units get Woodsman II.
+- In short: a chief who grows the forest. New forests become production in the longhouses, and he spreads the land of his people himself.
+
+## Brazil (new civilization)
+
+A new civilization of v3. Its trait belonged to the Khmer in 2.0; the change from forest to jungle is an addition.
+
+- Unique unit: **Fatherland Volunteer** (replaces the rifleman; +25% attack against enemies in forests and jungles)
+- Unique building: **Botanical Garden** (replaces the observatory; only +20% research, but +1 commerce for each jungle tile that the city works)
+
+**Civilization trait: People of the Jungle** (`TRAIT_JUNGLE_PEOPLE`)
+- Effect: +2 food on jungle, and jungle is not unhealthy. Jungle in your territory counts as a road, and improvements keep the jungle. Forests on grassland in your territory become jungle with a 1% chance each turn. Starts near jungle.
+- In short: the jungle that others avoid becomes the best land. Jungle cities grow without clearing.
+
+**Pedro II** (Industrious, Maritime): **Carnival** (`TRAIT_CARNIVAL`)
+- Effect: a city of size 8 or more without angry citizens and without unhealthiness celebrates We Love the King Day every turn. Its maintenance is 0 during the celebration.
+- In short: an emperor whose whole country celebrates. A big city that is happy and healthy costs nothing, so even distant cities are worth growing.
+
+## Venice (new civilization)
+
+A new civilization of v3.
+
+- Unique unit: **Great Galley** (replaces the trireme; strength 3, carries 2 land units)
+- Unique building: **Arsenale** (replaces the drydock; needs Compass instead of Steel)
+
+**Civilization trait: Rialto** (`TRAIT_RIALTO`)
+- Effect: you can export resources that you have imported. The AI offers up to twice as much gold in one deal. You can build the headquarters of a corporation without a great person, for 600 production (the technology and the resources are needed as before).
+- In short: a country that trades in resources and corporations. Buy resources cheap, sell them dear, and collect the headquarters without waiting for great people.
+
+**Enrico Dandolo** (Financial, Maritime): **Fourth Crusade** (`TRAIT_FOURTH_CRUSADE`)
+- Effect: whatever its attitude, an AI declares war on another civilization if you pay enough in a deal. The first coastal city that the hired AI takes from the enemy in this war becomes yours, with 2 units as a garrison.
+- In short: a doge who fights with the armies of others. Choose whom to hire and whom to attack, and a city on the coast comes to you.
+
+## Austria (new civilization)
+
+A new civilization of v3.
+
+- Unique unit: **Hussar** (replaces the cavalry; 3 moves, 40% withdrawal chance)
+- Unique building: **Coffee House** (replaces the grocer; +1 happiness, +25% great people)
+
+**Civilization trait: Tu Felix Austria Nube** (`TRAIT_TU_FELIX_AUSTRIA`)
+- Effect: a deal can include a Royal Marriage for 30 turns, once with each civilization. The AI agrees when its attitude is Pleased or better. Both sides like each other more during the marriage (+2). When the term is over and the other side has 3 cities or more, you inherit the one closest to your capital, but never its capital. If someone else conquers the capital of the AI during the marriage, you inherit all the cities it has left. War between the two ends the marriage and the claim.
+- In short: more cities without war. Marry a country that is about to fall or a neighbor that flourishes, and you inherit different things.
+
+**Maria Theresa** (Organized, Protective): **Mother of the Realm** (`TRAIT_MOTHER_OF_THE_REALM`)
+- Effect: when the attitude of an AI reaches Friendly, you gain one of its basic traits that you do not have, once for each AI and for good.
+- In short: an empress who turns friendship into strength. The more friends, the more traits, and the partner of a marriage can become a teacher as well.
