@@ -307,6 +307,54 @@ def makeCityPlotHills(pCity, szTerrain):
 	if eFeature != -1 and not pPlot.canHaveFeature(eFeature):
 		pPlot.setFeatureType(FeatureTypes.NO_FEATURE, -1)
 
+def cityBonusPlots(pCity, eBonus):
+	"""The free tiles where addCityBonuses can put the resource: those beside the city, or without one the others in its radius. Not
+	the tiles of other players, with an improvement or of a lake"""
+	lpBeside = []
+	lpOthers = []
+	for i in range(pCity.getNumCityPlots()):
+		pPlot = pCity.getCityIndexPlot(i)
+		if pPlot is None or pPlot.isNone() or pPlot.isCity() or pPlot.isLake() or pPlot.getImprovementType() != -1:
+			continue
+		if pPlot.getOwner() not in (-1, pCity.getOwner()) or not pPlot.canHaveBonus(eBonus, True):
+			continue
+		if stepDistance(pCity.getX(), pCity.getY(), pPlot.getX(), pPlot.getY()) == 1:
+			lpBeside.append(pPlot)
+		else:
+			lpOthers.append(pPlot)
+	return lpBeside or lpOthers
+
+def addCityBonuses(pCity, lszBonuses, iNum, szImprovement = '', iNumImproved = 0, szTextKey = 'TXT_KEY_MISC_CITY_BONUSES'):
+	"""For PyOnCityFounded: iNum resources of the kinds in lszBonuses appear on random free tiles, beside the city if there is room
+	(cityBonusPlots). Each kind comes once before any comes again, and only on its terrain (the latitude does not matter).
+	The first iNumImproved of them get the improvement szImprovement at once, without its tech, e.g.
+	addCityBonuses(pCity, ['BONUS_FISH', 'BONUS_CRAB', 'BONUS_CLAM'], 2, 'IMPROVEMENT_FISHING_BOATS', 1). The owner gets a message
+	(szTextKey, %s1: the city, %s2: the resources; '' for none). Returns the number of resources"""
+	leKinds = [gc.getInfoTypeForString(szBonus) for szBonus in lszBonuses]
+	eImprovement = -1
+	if szImprovement:
+		eImprovement = gc.getInfoTypeForString(szImprovement)
+	leLeft = []
+	lszNames = []
+	while len(lszNames) < iNum:
+		if not leLeft:
+			leLeft = list(leKinds)
+			if not leLeft:
+				break
+		eBonus = leLeft.pop(CyGame().getSorenRandNum(len(leLeft), "City bonus kind"))
+		lpPlots = cityBonusPlots(pCity, eBonus)
+		if not lpPlots:
+			leKinds.remove(eBonus)
+			continue
+		pPlot = lpPlots[CyGame().getSorenRandNum(len(lpPlots), "City bonus plot")]
+		pPlot.setBonusType(eBonus)
+		if len(lszNames) < iNumImproved and eImprovement != -1 and pPlot.canHaveImprovement(eImprovement, TeamTypes.NO_TEAM, False):
+			pPlot.setImprovementType(eImprovement)
+		lszNames.append(infoDescription('Bonus', eBonus))
+	if lszNames and szTextKey:
+		showMessage(gc.getPlayer(pCity.getOwner()), szTextKey, (cityName(pCity), ', '.join(lszNames)))
+	return len(lszNames)
+
 ROUTE_COST_EXISTING = 1		# a plot with a route at least as good
 ROUTE_COST_PER_MOVE = 10	# a plot without it, per movement point of its terrain, feature and hills
 ROUTE_COST_RIVER = 30		# crossing a river (a unit without a bridge uses all its moves there)

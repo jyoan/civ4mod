@@ -226,6 +226,7 @@ public:
 	void setPlotHelpAqueduct(CvWStringBuffer& szString, CvPlot* pPlot);
 	void setPlotHelpRegions(CvWStringBuffer& szString, CvPlot* pPlot);
 	void setPlotHelpTimeZone(CvWStringBuffer& szString, CvPlot* pPlot);	// CvTimeZones.cpp
+	void setFoundHelp(CvWStringBuffer& szBuffer, PlayerTypes ePlayer, const CvPlot* pPlot);	// CvSeaCities.cpp
 	void setPlotHelpEdgeWall(CvWStringBuffer& szString, CvPlot* pPlot);	// CvLabyrinth.cpp
 	void setPlotHelpFreeCitizen(CvWStringBuffer& szString, CvPlot* pPlot, CvCity* pCity);
 	void parseCivInfosImprovementsAndStartBias(CvWStringBuffer& szInfoText, CivilizationTypes eCivilization, bool bDawnOfMan, bool bLinks);

@@ -1699,12 +1699,18 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 
 	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
 	
+	// SeaCities of the traits (added by Trait Workshop): the ocean, but no starting location there
+	if (pPlot->isWater() && (bStartingLoc || !AI_isOceanCitySite(pPlot)))
+	{
+		return 0;
+	}
+
 	if (!canFound(iX, iY))
 	{
 		return 0;
 	}
 	
-	bIsCoastal = pPlot->isCoastalLand(GC.getMIN_WATER_SIZE_FOR_OCEAN());
+	bIsCoastal = (pPlot->isWater() || pPlot->isCoastalLand(GC.getMIN_WATER_SIZE_FOR_OCEAN()));	// a city in the ocean is coastal (SeaCities, added by Trait Workshop)
 	pArea = pPlot->area();
 	iNumAreaCities = pArea->getCitiesPerPlayer(getID());
 	
@@ -2611,6 +2617,12 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 		}
 
 		iValue /= (std::max(0, (iDifferentAreaTile - ((iNumCityPlots * 2) / 3))) + 2);
+	}
+
+	// SeaCities of the traits (added by Trait Workshop)
+	if (pPlot->isWater())
+	{
+		return AI_oceanCityFoundValue(pPlot, iValue);
 	}
 
 	return std::max(1, iValue);

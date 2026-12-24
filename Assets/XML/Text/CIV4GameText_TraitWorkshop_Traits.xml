@@ -3593,4 +3593,31 @@
 		<Spanish>[ICON_BULLET]A war between the two ends it</Spanish>
 		<Japanese>[ICON_BULLET]&#12362;&#20114;&#12356;&#12364;&#25126;&#20105;&#12395;&#12394;&#12427;&#12392;&#32066;&#12431;&#12427;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SEA_CITIES_OCEAN</Tag>
+		<English>[ICON_BULLET]Settlers on a ship can found cities in the ocean: the tile becomes an island (%s1), and the ocean around it becomes coast</English>
+		<French>[ICON_BULLET]Settlers on a ship can found cities in the ocean: the tile becomes an island (%s1), and the ocean around it becomes coast</French>
+		<German>[ICON_BULLET]Settlers on a ship can found cities in the ocean: the tile becomes an island (%s1), and the ocean around it becomes coast</German>
+		<Italian>[ICON_BULLET]Settlers on a ship can found cities in the ocean: the tile becomes an island (%s1), and the ocean around it becomes coast</Italian>
+		<Spanish>[ICON_BULLET]Settlers on a ship can found cities in the ocean: the tile becomes an island (%s1), and the ocean around it becomes coast</Spanish>
+		<Japanese>[ICON_BULLET]&#33337;&#12395;&#20055;&#12387;&#12383;&#38283;&#25299;&#32773;&#12391;&#12289;&#22806;&#27915;&#12395;&#37117;&#24066;&#12434;&#24314;&#12390;&#12425;&#12428;&#12427;&#65288;&#12479;&#12452;&#12523;&#12399;%s1&#12398;&#23798;&#12395;&#12394;&#12426;&#12289;&#21608;&#12426;&#12398;&#22806;&#27915;&#12399;&#36817;&#28023;&#12395;&#22793;&#12431;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SEA_CITIES_HILLS</Tag>
+		<English>%s1, Hills</English>
+		<French>%s1, Hills</French>
+		<German>%s1, Hills</German>
+		<Italian>%s1, Hills</Italian>
+		<Spanish>%s1, Hills</Spanish>
+		<Japanese>%s1&#12398;&#19992;&#38517;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SEA_CITIES_NO_INLAND</Tag>
+		<English>[ICON_BULLET]Cannot found cities on land that does not touch the sea</English>
+		<French>[ICON_BULLET]Cannot found cities on land that does not touch the sea</French>
+		<German>[ICON_BULLET]Cannot found cities on land that does not touch the sea</German>
+		<Italian>[ICON_BULLET]Cannot found cities on land that does not touch the sea</Italian>
+		<Spanish>[ICON_BULLET]Cannot found cities on land that does not touch the sea</Spanish>
+		<Japanese>[ICON_BULLET]&#28023;&#12395;&#38754;&#12375;&#12390;&#12356;&#12394;&#12356;&#38520;&#12395;&#12399;&#12289;&#37117;&#24066;&#12434;&#24314;&#12390;&#12425;&#12428;&#12394;&#12356;</Japanese>
+	</TEXT>
 </Civ4GameText>

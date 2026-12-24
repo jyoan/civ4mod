@@ -241,7 +241,7 @@ void CvPlot::erase()
 
 	pUnitNode = headUnitNode();
 
-	while (pUnitNode != NULL)
+	while (pUnitNode != NULL && !isRisingIsland())	// changed by Trait Workshop: not the ones on an island that rises for their new city (SeaCities of the traits)
 	{
 		oldUnits.insertAtEnd(pUnitNode->m_data);
 		pUnitNode = nextUnitNode(pUnitNode);
@@ -769,6 +769,12 @@ void CvPlot::verifyUnitValidPlot()
 {
 	PROFILE_FUNC();
 	
+	// SeaCities of the traits (added by Trait Workshop): the ships wait for the port. CvPlayer::initFoundedCity calls this again
+	if (isRisingIsland())
+	{
+		return;
+	}
+
 	std::vector<CvUnit*> aUnits;
 	CLLNode<IDInfo>* pUnitNode = headUnitNode();
 	while (pUnitNode != NULL)

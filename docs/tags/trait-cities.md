@@ -287,3 +287,27 @@
 - Python: `CvTraitInfo.getFoodSharingPercent()`・`getFoodSharingCappedPercent()`、`CyCity.getSharedFood()`
 - 検証: `TRAIT_TEST_FOOD_SHARING`
 
+
+## `TraitInfo/SeaCities`（`bFoundInOcean`・`IslandTerrain`・`bIslandHills`・`bNoInlandCities`）
+
+- ファイル: `CIV4TraitInfos.xml`（`bFoundInForeignTerritory` の次）
+- 2026-12-24（ハワイの 2 人目の指導者マウイの「神の釣り針」）。コードは `CvSeaCities.cpp`。
+- 中のタグ（どれも省略可）:
+  - `bFoundInOcean`: 船に乗った開拓者が、外洋で都市を建てられる。
+  - `IslandTerrain`: そのときにできる島の地形（`TERRAIN_PLAINS` など）。省くか `NONE`、または水の地形なら、`GlobalDefines` の `LAND_TERRAIN`（草原）。丘陵と山岳の地形（`TERRAIN_HILL`・`TERRAIN_PEAK`）は書かない。
+  - `bIslandHills`: 島を丘陵にする。
+  - `bNoInlandCities`: 海（10 タイル以上の水域）に面していない陸に、都市を建てられない。海のない地図では働かない（1 つも建てられなくなるため）。征服・取引・寝返りで得た内陸の都市は持てる。
+- 建てられる外洋（`CvPlot::isOpenOcean`）: 地形が `DEEP_WATER_TERRAIN`、10 タイル以上の水域、氷がない、陸に隣り合っていない。
+- 都市どうしの距離: 島はどれも別の大陸になるので、BtS の「同じ大陸の都市から 2 タイル」では詰め込めてしまう。外洋では、どの大陸の都市からも `getMinCityRange()` を空ける（他国の都市も）。陸に建てるときは BtS のまま。
+- 都市を建てる流れ（`CvPlayer::found` → `initFoundedCity`）: 先にタイルを陸に変え（`CvPlot::raiseIsland`。`setPlotType` が、隣の外洋を近海に変え、新しい大陸を作る）、それから BtS の `initCity` を呼ぶ。できる都市はふつうの沿岸の都市なので、船・灯台・港・海上の交易路はどれもそのまま働く。
+  - タイルの上のユニット: BtS の `setPlotType` は、水と陸が入れ替わるときに `CvPlot::erase` で上のユニットを消す。島が浮かぶ間（`isRisingIsland`）は消さず、`verifyUnitValidPlot` で追い出すのも止めるので、船と積み荷は都市の港に残る。そのあとで `verifyUnitValidPlot` を呼び、残れない他国のユニットを隣に出す。
+  - そのタイルの資源は消える。
+- 地域（`CvRegions.cpp`）はゲームの始めに決めたままなので、島はどの地域にも入らない（新世界にも海外にもならない）。
+- AI: 都市の候補地（`AI_foundValue`）に、自分の都市から 8 タイル以内の外洋も入れる。資源のあるタイルと、外洋に出られる開拓者用の船をまだ作れないときは除く。価値は、同じ周りを持つ沿岸の都市の 60%、志向の産出を足すと市民 1 人を養える水のタイル 1 つにつき +2%（100% まで）。最初の都市は、10 ターンのあいだ陸の沿岸を探してから。船が候補地に着くと、船の上の開拓者が建てる（`CvUnitAI::AI_foundOceanCity`）。
+- 開始位置: 外洋は候補にならない。`bNoInlandCities` があると、開始位置も海に面した陸になる。海から始めるのは `StartBias/SeaStart`。
+- 画面: 都市の建設のボタンの説明に「ここに島が浮かび上がり、都市が建ちます」か「志向により、海に面していない陸には都市を建てられません」（`setFoundHelp`）。船ではなく、乗っている開拓者を選ぶとボタンが出る。
+- 建てたときの資源などは、`PyOnCityFounded` で共通関数 `addCityBonuses`（`trait-hooks.md`）を使う。
+- セーブするデータはない（タイルの形は BtS が保存する）。
+- 説明文: `TXT_KEY_TRAIT_SEA_CITIES_OCEAN`（島の地形。丘陵なら `_HILLS`）、`TXT_KEY_TRAIT_SEA_CITIES_NO_INLAND`
+- Python: `CvTraitInfo.isFoundInOcean()`・`getIslandTerrain()`・`isIslandHills()`・`isNoInlandCities()`、`CyPlayer.isFoundInOcean()`・`isNoInlandCities()`
+- 検証: `TRAIT_TEST_SEA_CITIES`
