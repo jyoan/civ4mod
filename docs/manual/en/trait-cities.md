@@ -218,7 +218,7 @@ When a world wonder is completed by production in a city of the player:
 ### TraitInfo/CityEffects
 
 - Value: a list of `<CityEffect>`. Each item has a condition `<CityCondition>` and effect tags. Only the cities that meet the condition get the effects of the item.
-- `CityCondition` (`iMinPopulation` is an integer, the others are booleans; a city must meet every one that is set; without `CityCondition`, every city):
+- `CityCondition` (`iMinPopulation` and `iMaxPopulation` are integers, the others are booleans; a city must meet every one that is set; without `CityCondition`, every city):
   - `bCapital`: the capital.
   - `bCoastal`: a city on the sea (the same check as for building a harbor; a small lake does not count).
   - `bFreshWater`: a city with fresh water (a river, a lake or an oasis; also the aqueduct of a trait and the fresh water effects below).
@@ -229,6 +229,7 @@ When a world wonder is completed by production in a city of the player:
   - `bConquered`: a conquered city: the present owner took it by conquest, and another player (or the barbarians) founded it. A city from a trade, a gift or a culture flip does not count, and neither does a city that you founded, lost and then took back.
   - `bStateReligion`: a city that has the state religion of its owner. Without a state religion, no city meets it.
   - `iMinPopulation`: a city with a population of N or more (0 is no condition).
+  - `iMaxPopulation` (v3): a city with a population of N or less (0 is no condition).
 - Effect tags (a tag with the name of a civic or building tag has the same effect). When a city meets several items with the same effect, the values are added:
   - `iHappiness` (integer): happiness. A negative sum is unhappiness.
   - `iHealth` (integer): health. A negative sum is unhealthiness.

@@ -245,6 +245,28 @@ The counts are saved. An Action of a trait counts for each player, and the count
 | `iGreatGeneralPoints` | Points for a great general. |
 | `FreeTraits` | The player gains these traits (a list of `TraitType`): for good, or for some turns with `iTraitTurns`. |
 | `iTraitTurns` | The number of turns of `FreeTraits`. For a trait that already has turns left, the longer of the two. |
+| `LeaderType` (v3) | This leader (`LEADER_...`) takes over. See below. |
+
+About `LeaderType`:
+
+- The traits that only the old leader has go, and those that only the new one has come. The traits of both leaders, those of the civilization and those gained during the game stay.
+- The name, the face, the AI personality and the favorite civic become those of the new leader. A name that the player typed in stays, and so do the colors of the civilization and the names of its cities.
+- Everyone who knows the civilization gets a message. Write `<Message>NONE</Message>` if you do not want the standard message of the Action as well.
+- The new leader does not need to be in the `Leaders` of the civilization. Without that, nobody can choose it at the start of the game. Give it a [StartLeader](building-civ.md#leaderheadinfostartleader-v3) too.
+
+Example: a project that brings a new leader (inside `ProjectInfo`).
+
+```xml
+<Actions>
+	<Action>
+		<When>OnBuilt</When>
+		<Do>
+			<LeaderType>LEADER_MY_SECOND_KING</LeaderType>
+			<Message>NONE</Message>
+		</Do>
+	</Action>
+</Actions>
+```
 
 ### Effects on the city
 

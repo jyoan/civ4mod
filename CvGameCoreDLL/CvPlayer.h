@@ -423,6 +423,9 @@ public:
 	bool makeLabyrinth(int iOpenPercent, int iGateEdges);	// Exposed to Python
 	bool hasLabyrinth() const;	// Exposed to Python
 	void clearLabyrinth();
+	int getBorderWallGateEdges() const;	// Exposed to Python (added by Trait Workshop): Borders/Wall of the traits, -1 without it
+	bool hasBorderWalls() const;	// added by Trait Workshop
+	void updateBorderWalls();	// added by Trait Workshop: puts the walls on the border as it is now
 	int getStartBiasFeature(FeatureTypes eFeature) const;	// added by Trait Workshop: StartBiasFeatures of the civilization and the traits
 	int getStartBiasTerrain(TerrainTypes eTerrain) const;	// added by Trait Workshop: StartBiasTerrains of the civilization and the traits
 	bool hasStartBias() const;	// Exposed to Python (added by Trait Workshop)
@@ -460,6 +463,9 @@ public:
 	void initJoiningPlayer(PlayerTypes eNewPlayer, CivilizationTypes eCiv, LeaderHeadTypes eLeader, HandicapTypes eAIHandicap);
 	static bool isReservedLeader(LeaderHeadTypes eLeader);	// added by Trait Workshop: a leader of no playable civilization
 	void replaceReservedLeader();	// added by Trait Workshop: Lead Any Civ gave a reserved leader to an AI at the start
+	bool replaceByStartLeader(bool bSkipTaken);	// added by Trait Workshop: StartLeader of the leader, at the start (CvLeaderChange.cpp)
+	void setLeaderAndName(LeaderHeadTypes eNewLeader);	// added by Trait Workshop (CvLeaderChange.cpp)
+	void changeLeader(LeaderHeadTypes eNewLeader);	// Exposed to Python (added by Trait Workshop): a new leader during the game
 	// FoundingOverlord of the traits (added by Trait Workshop, CvPlayerTraits.cpp)
 	void doFoundingOverlord(CvCity* pCity);
 	CvPlot* findFoundingOverlordPlot(const CvCity* pCity, PlayerTypes eNewPlayer) const;

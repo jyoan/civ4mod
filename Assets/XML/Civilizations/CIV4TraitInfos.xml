@@ -2893,6 +2893,64 @@
 			</Actions>
 			<PyOnTimeZones>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnTimeZones', str(iOldZones) + ' -&gt; ' + str(iZones)))</PyOnTimeZones>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_BORDER_WALL</Type>
+			<Description>TXT_KEY_TRAIT_TEST_BORDER_WALL</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_BORDER_WALL_SHORT</ShortDescription>
+			<CityEffects>
+				<CityEffect>
+					<CityCondition>
+						<iMaxPopulation>2</iMaxPopulation>
+					</CityCondition>
+					<YieldChanges>
+						<iYield>3</iYield>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+					</YieldChanges>
+				</CityEffect>
+			</CityEffects>
+			<Borders>
+				<Wall>
+					<iGateEdges>3</iGateEdges>
+				</Wall>
+			</Borders>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_SUCCESSION_1</Type>
+			<Description>TXT_KEY_TRAIT_TEST_SUCCESSION_1</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_SUCCESSION_1_SHORT</ShortDescription>
+			<CityEffects>
+				<CityEffect>
+					<CityCondition>
+						<bCapital>1</bCapital>
+					</CityCondition>
+					<YieldModifiers>
+						<iYield>0</iYield>
+						<iYield>17</iYield>
+						<iYield>0</iYield>
+					</YieldModifiers>
+				</CityEffect>
+			</CityEffects>
+			<PyOnLost>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnLost', 'TRAIT_TEST_SUCCESSION_1'))</PyOnLost>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_SUCCESSION_2</Type>
+			<Description>TXT_KEY_TRAIT_TEST_SUCCESSION_2</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_SUCCESSION_2_SHORT</ShortDescription>
+			<CityEffects>
+				<CityEffect>
+					<CityCondition>
+						<bCapital>1</bCapital>
+					</CityCondition>
+					<YieldModifiers>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>19</iYield>
+					</YieldModifiers>
+				</CityEffect>
+			</CityEffects>
+			<PyOnGained>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnGained', 'TRAIT_TEST_SUCCESSION_2'))</PyOnGained>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
 			<Type>TRAIT_BUSHIDO</Type>

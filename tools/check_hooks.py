@@ -332,11 +332,11 @@ class Actions:
 		for tag, need in (('iNumUnits', 'UnitClasses'), ('iTraitTurns', 'FreeTraits'), ('GreatPersonClassType', 'iGreatPeoplePoints')):
 			if tag in do and need not in do:
 				found.append('%s without %s' % (tag, need))
-		for tag, prefix in (('GreatPersonClassType', 'UNITCLASS_'), ('ImprovementType', 'IMPROVEMENT_'), ('RouteType', 'ROUTE_'), ('FeatureType', 'FEATURE_')):
+		for tag, prefix in (('GreatPersonClassType', 'UNITCLASS_'), ('ImprovementType', 'IMPROVEMENT_'), ('RouteType', 'ROUTE_'), ('FeatureType', 'FEATURE_'), ('LeaderType', 'LEADER_')):
 			if do.get(tag, 'NONE') != 'NONE' and not do[tag].startswith(prefix):
 				found.append('%s takes %s names' % (tag, prefix))
 		numbers = [t for t in self.numbers if do.get(t, '0') not in ('', '0')]
-		others = [t for t in ('FreeTraits', 'BuildingClasses', 'UnitClasses', 'Python', 'Message') + self.UNIT_EFFECTS + self.PLOT_EFFECTS if t in do and do.get(t) != 'NONE']
+		others = [t for t in ('FreeTraits', 'LeaderType', 'BuildingClasses', 'UnitClasses', 'Python', 'Message') + self.UNIT_EFFECTS + self.PLOT_EFFECTS if t in do and do.get(t) != 'NONE']
 		if not numbers and not others:
 			found.append('Do has no effect')
 		for tag in numbers + others:

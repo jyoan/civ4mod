@@ -67,8 +67,9 @@ protected:
 	std::vector<CvActionRecord> m_aRecords;
 };
 
-// The version of the Actions in the cache of the infos: 0: before iAIValue, 1: before bOutmatched and bInvaded of If
-const int ACTION_STREAM_VERSION = 2;
+// The version of the Actions in the cache of the infos: 0: before iAIValue, 1: before bOutmatched and bInvaded of If, 2: before
+// LeaderType of Do and iMaxPopulation of CityCondition
+const int ACTION_STREAM_VERSION = 3;
 
 class CvActionList
 {

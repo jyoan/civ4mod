@@ -5586,7 +5586,7 @@ void CvCity::setPopulation(int iNewValue)
 		plot()->updateYield();
 
 		updateMaintenance();
-		updateCityEffects();	// CityCondition/iMinPopulation of the traits (added by Trait Workshop)
+		updateCityEffects();	// CityCondition/iMinPopulation and iMaxPopulation of the traits (added by Trait Workshop)
 
 		if (((iOldPopulation == 1) && (getPopulation() > 1)) ||
 			  ((getPopulation() == 1) && (iOldPopulation > 1))

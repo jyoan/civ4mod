@@ -606,6 +606,9 @@ public:
 	bool isTechPrereqsKnown(int /*TechTypes*/ eTech, bool bTrade);	// added by Trait Workshop
 	bool makeLabyrinth(int iOpenPercent, int iGateEdges);	// added by Trait Workshop
 	bool hasLabyrinth();	// added by Trait Workshop
+	int getBorderWallGateEdges();	// added by Trait Workshop
+	bool hasBorderWalls();	// added by Trait Workshop
+	void changeLeader(int /*LeaderHeadTypes*/ eNewLeader);	// added by Trait Workshop
 	// added by Trait Workshop: functions that set the mechanisms of the mod going
 	void clearLabyrinth();
 	void excommunicate(int /*VoteTypes*/ eVote, int /*VoteSourceTypes*/ eVoteSource);

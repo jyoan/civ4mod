@@ -3423,4 +3423,94 @@
 		<Spanish>Test Civic (Time Zones)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#26178;&#38291;&#24111;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_BORDER_WALL</Tag>
+		<English>Test Trait (Wall on the Border)</English>
+		<French>Test Trait (Wall on the Border)</French>
+		<German>Test Trait (Wall on the Border)</German>
+		<Italian>Test Trait (Wall on the Border)</Italian>
+		<Spanish>Test Trait (Wall on the Border)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#22269;&#22659;&#12398;&#22721;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_BORDER_WALL_SHORT</Tag>
+		<English>Wall</English>
+		<French>Wall</French>
+		<German>Wall</German>
+		<Italian>Wall</Italian>
+		<Spanish>Wall</Spanish>
+		<Japanese>&#22269;&#22659;&#12398;&#22721;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_BORDER_WALL</Tag>
+		<English>Test Civic (Wall on the Border)</English>
+		<French>Test Civic (Wall on the Border)</French>
+		<German>Test Civic (Wall on the Border)</German>
+		<Italian>Test Civic (Wall on the Border)</Italian>
+		<Spanish>Test Civic (Wall on the Border)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#22269;&#22659;&#12398;&#22721;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_SUCCESSION_1</Tag>
+		<English>Test Trait (First Leader)</English>
+		<French>Test Trait (First Leader)</French>
+		<German>Test Trait (First Leader)</German>
+		<Italian>Test Trait (First Leader)</Italian>
+		<Spanish>Test Trait (First Leader)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#21021;&#20195;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_SUCCESSION_1_SHORT</Tag>
+		<English>1st</English>
+		<French>1st</French>
+		<German>1st</German>
+		<Italian>1st</Italian>
+		<Spanish>1st</Spanish>
+		<Japanese>&#21021;&#20195;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_SUCCESSION_2</Tag>
+		<English>Test Trait (Second Leader)</English>
+		<French>Test Trait (Second Leader)</French>
+		<German>Test Trait (Second Leader)</German>
+		<Italian>Test Trait (Second Leader)</Italian>
+		<Spanish>Test Trait (Second Leader)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#20108;&#20195;&#30446;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_SUCCESSION_2_SHORT</Tag>
+		<English>2nd</English>
+		<French>2nd</French>
+		<German>2nd</German>
+		<Italian>2nd</Italian>
+		<Spanish>2nd</Spanish>
+		<Japanese>&#20108;&#20195;&#30446;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_TEST_SUCCESSION_1</Tag>
+		<English>Test Leader (First)</English>
+		<French>Test Leader (First)</French>
+		<German>Test Leader (First)</German>
+		<Italian>Test Leader (First)</Italian>
+		<Spanish>Test Leader (First)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#25351;&#23566;&#32773;&#65288;&#21021;&#20195;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_TEST_SUCCESSION_2</Tag>
+		<English>Test Leader (Second)</English>
+		<French>Test Leader (Second)</French>
+		<German>Test Leader (Second)</German>
+		<Italian>Test Leader (Second)</Italian>
+		<Spanish>Test Leader (Second)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#25351;&#23566;&#32773;&#65288;&#20108;&#20195;&#30446;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_TEST_SUCCESSION</Tag>
+		<English>Test Project (New Leader)</English>
+		<French>Test Project (New Leader)</French>
+		<German>Test Project (New Leader)</German>
+		<Italian>Test Project (New Leader)</Italian>
+		<Spanish>Test Project (New Leader)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12503;&#12525;&#12472;&#12455;&#12463;&#12488;&#65288;&#25351;&#23566;&#32773;&#12398;&#20132;&#20195;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

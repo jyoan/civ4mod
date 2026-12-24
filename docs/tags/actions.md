@@ -67,6 +67,21 @@
 - キャッシュ（`ActionStream`）には書かない（`iVoyagePercent` と同じ）。
 - 検証: `TRAIT_TEST_TIME_ZONES`
 
+## `Do/LeaderType`（指導者の交代）
+
+- ファイル: `Actions` を持つすべての XML（`Do` のプレイヤーの効果、`FreeTraits` の次）
+- 2026-12-24（五賢帝）。`Target` のプレイヤーの指導者が、この指導者に替わる（`CvPlayer::changeLeader`、`CvLeaderChange.cpp`）。蛮族・小文明と、もうその指導者のプレイヤーには何も起きない。
+- 志向: 前の指導者だけが持つ志向は失い、新しい指導者だけが持つ志向を得る（`changeFreeTraitCount` を通るので、`PyOnGained`・`PyOnLost`、1 回だけ適用される効果の足し引き、付けた条件の志向も普通に動く）。両方が持つ志向は付いたまま。文明の志向と、ゲーム中に得た志向は変わらない。
+- 名前: 前の指導者の名前のままなら、新しい指導者の名前になる。プレイヤーが自分で入力した名前は残る。
+- AI の性格・好きな社会制度: 新しい指導者のもの。「ランダムなキャラクター」で別の指導者の性格なら、性格はそのまま。
+- 顔・色: 外交の画面の顔とアイコンは新しい指導者。文明の色と都市の名前は変わらない。
+- 相手の AI の態度の記録は残る。
+- メッセージ: その文明を知っている全員に `TXT_KEY_MISC_LEADER_CHANGED` とリプレイの記録。Action の標準のメッセージ（`Message` を書かないとき）も本人に出るので、いらなければ `<Message>NONE</Message>`。
+- 替わる先の指導者は、文明の `Leaders` に書かなくてよい（書かなければ、ゲームの始まりには選べない。`StartLeader` は `building-civ.md`）。
+- Python: `CyPlayer.changeLeader(eLeader)`
+- キャッシュ: `ACTION_STREAM_VERSION` 3（`docs/xml-rules.md` のブロックの `uiFlag`）
+- 検証: `PROJECT_TEST_SUCCESSION`（`docs/test-data-other.md`）、`LEADER_TEST_SUCCESSION_1`・`_2`（`docs/test-data.md`）
+
 ## `BuildingInfo/Actions`・`TechInfo/Actions`・`CivicInfo/Actions`、建造物・技術・社会制度のフック（段階 C1）
 
 - ファイル: `CIV4BuildingInfos.xml`、`CIV4TechInfos.xml`、`CIV4CivicInfos.xml`

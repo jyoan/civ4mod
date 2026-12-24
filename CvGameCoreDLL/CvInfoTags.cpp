@@ -3834,6 +3834,13 @@ int CvCorporationInfo::getAIWeight() const
 // DislikedCivics, DislikedReligions and BonusPreferences of the leaders (added by Trait Workshop): what the leader likes and
 // dislikes, for the AI only (CvPlayerAI::AI_getPreferenceAttitude, AI_preferenceValue)
 
+// StartLeader (added by Trait Workshop): the leader a game begins with instead of this one (CvPlayer::replaceByStartLeader). A string,
+// as it may be a leader further down in the file
+const char* CvLeaderHeadInfo::getStartLeader() const
+{
+	return m_szStartLeader;
+}
+
 int CvLeaderHeadInfo::getNumPreferences(int iList) const
 {
 	FAssertMsg(iList >= 0 && iList < NUM_LEADER_PREFERENCE_TYPES, "Index out of bounds");

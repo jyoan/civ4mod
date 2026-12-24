@@ -94,7 +94,7 @@ class CvPediaTrait:
 				iNumCivs = 0
 				iLeaderCiv = -1
 				for iCiv in range(gc.getNumCivilizationInfos()):
-					if gc.getCivilizationInfo(iCiv).isLeaders(iLeader):
+					if self.top.isLeaderOfCiv(gc.getCivilizationInfo(iCiv), iLeader):
 						iNumCivs += 1
 						iLeaderCiv = iCiv
 				if iNumCivs != 1:

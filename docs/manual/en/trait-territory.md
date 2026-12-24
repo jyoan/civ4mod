@@ -179,10 +179,15 @@ A node with tags about your territory. `iEnemyMoveCost` and `EnemyAttrition` are
 | `iRouteMovementModifier` | int (%) | The movement cost (%) of a road or a railroad between two tiles in the territory of your team. -50 makes it twice as fast: in the base game a road lets a unit with 1 move go 2 tiles, with -50 it is 4 tiles. A railroad with 0 cost is not changed. The path finding too. |
 | `PassableTerrains` | list of `<TerrainType>` | Units can enter these impassable tiles in the territory of your team. `TERRAIN_PEAK` is a peak tile. |
 | `PassableFeatures` | list of `<FeatureType>` | The same, for features. |
+| `Wall` (v3) | node | A wall on the land border (see below). It has `iGateEdges` (int): one edge in so many stays open as a gate. 4 when left out, 0 for no gates. |
 
 - `PassableTerrains` and `PassableFeatures`: checked in the same order as the base game (peak, feature, terrain). Only for the tiles of the territory of the team, and there is **no damage and no extra movement cost** (the same as `iDamagePercent` 0 of `Movement/ImpassablePlotPassages` of a promotion). All land units can use it (also workers without a unit combat type). The promotion `Movement/ImpassablePlotPassages` lets a unit enter outside the territory too, but with damage.
+- `Wall`: a wall stands on each edge between a land tile of yours and a land tile of another civilization or of nobody, but not next to water or peaks. Units at war with you (barbarians too) can neither move nor attack across it and have to use the gates. Air units fly over it, and all other units pass freely. Each part of your land has at least one gate.
+  - The wall is built anew on the border of the moment each turn. The place of an edge decides whether it is a gate, so the gates stay when the border moves elsewhere.
+  - When the player loses the trait, the wall of that moment stays and moves no more. The walls of a tile go when the tile changes its owner.
+  - With several traits, the smallest `iGateEdges` is used.
 - The texts show a line for each, for example "Units of other nations cannot pillage in your territory".
-- Python: `CyPlayer.isNoGlobalWarmingInBorders()`, `CvTraitInfo.isNoGlobalWarmingInBorders()`, `CvTraitInfo.isPassableTerrainInBorders(i)`, `isPassableFeatureInBorders(i)`.
+- Python: `CyPlayer.isNoGlobalWarmingInBorders()`, `CvTraitInfo.isNoGlobalWarmingInBorders()`, `CvTraitInfo.isPassableTerrainInBorders(i)`, `isPassableFeatureInBorders(i)`, `CvTraitInfo.isBorderWall()`, `getBorderWallGateEdges()`, `CyPlayer.getBorderWallGateEdges()` (-1 without such a trait), `CyPlayer.hasBorderWalls()`.
 
 ```xml
 <Borders>

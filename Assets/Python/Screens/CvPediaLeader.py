@@ -96,7 +96,7 @@ class CvPediaLeader:
 
 		for iCiv in range(gc.getNumCivilizationInfos()):
 			civ = gc.getCivilizationInfo(iCiv)
-			if civ.isLeaders(self.iLeader):
+			if self.top.isLeaderOfCiv(civ, self.iLeader):	# Changed by Trait Workshop: the leaders of a succession too
 				screen.setImageButton(self.top.getNextWidgetName(), civ.getButton(), self.X_CIV, self.Y_CIV, self.W_CIV, self.H_CIV, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIV, iCiv, 1)
 													
 	def placeTraits(self):
@@ -112,7 +112,7 @@ class CvPediaLeader:
 		iLeaderCiv = -1
 		for iCiv in range(gc.getNumCivilizationInfos()):
 			civ = gc.getCivilizationInfo(iCiv)
-			if civ.isLeaders(self.iLeader):
+			if self.top.isLeaderOfCiv(civ, self.iLeader):
 				iNumCivs += 1
 				iLeaderCiv = iCiv
 

@@ -190,6 +190,7 @@
 		<element type="iAttitude" minOccurs="0"/>
 		<element type="iValuePercent" minOccurs="0"/>
 	</ElementType>
+	<ElementType name="StartLeader" content="textOnly"/>
 	<ElementType name="DislikedCivics" content="eltOnly">
 		<element type="DislikedCivic" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
@@ -288,6 +289,7 @@
 		<element type="FavoriteCivic"/>
 		<element type="FavoriteReligion"/>
 		<!-- added by Trait Workshop -->
+		<element type="StartLeader" minOccurs="0"/>
 		<element type="DislikedCivics" minOccurs="0"/>
 		<element type="DislikedReligions" minOccurs="0"/>
 		<element type="BonusPreferences" minOccurs="0"/>
@@ -871,6 +873,7 @@
 	<ElementType name="bOverseas" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bConquered" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iMinPopulation" content="textOnly" dt:type="int"/>
+	<ElementType name="iMaxPopulation" content="textOnly" dt:type="int"/>
 	<ElementType name="CityCondition" content="eltOnly">
 		<element type="bCapital" minOccurs="0"/>
 		<element type="bCoastal" minOccurs="0"/>
@@ -882,6 +885,7 @@
 		<element type="bConquered" minOccurs="0"/>
 		<element type="bStateReligion" minOccurs="0"/>
 		<element type="iMinPopulation" minOccurs="0"/>
+		<element type="iMaxPopulation" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="iNumUnits" content="textOnly" dt:type="int"/>
 	<ElementType name="CityFoundedUnit" content="eltOnly">
@@ -1360,6 +1364,10 @@
 		<element type="iPercent"/>
 		<element type="iLimit" minOccurs="0"/>
 	</ElementType>
+	<ElementType name="iGateEdges" content="textOnly" dt:type="int"/>
+	<ElementType name="Wall" content="eltOnly">
+		<element type="iGateEdges" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="Borders" content="eltOnly">
 		<element type="iEnemyMoveCost" minOccurs="0"/>
 		<element type="iRouteMovementModifier" minOccurs="0"/>
@@ -1367,6 +1375,7 @@
 		<element type="bNoGlobalWarming" minOccurs="0"/>
 		<element type="PassableTerrains" minOccurs="0"/>
 		<element type="PassableFeatures" minOccurs="0"/>
+		<element type="Wall" minOccurs="0"/>
 		<element type="EnemyAttrition" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="bInlandCanals" content="textOnly" dt:type="boolean"/>
@@ -1893,6 +1902,7 @@
 		<element type="iHeal"/>
 		<element type="iMoves"/>
 		<element type="FreeTraits"/>
+		<element type="LeaderType"/>
 		<element type="GreatPersonClassType"/>
 		<element type="BuildingClasses"/>
 		<element type="UnitClasses"/>

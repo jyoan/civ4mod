@@ -23,11 +23,11 @@
 #include "CvInfosReadUtils.h"
 
 
-// The version of the Actions in a cache (ACTION_STREAM_VERSION): uiAIValue and uiWarConditions are the flags of the block since which
-// the Actions have iAIValue, and bOutmatched and bInvaded
-static int getActionVersion(uint uiFlag, uint uiAIValue, uint uiWarConditions)
+// The version of the Actions in a cache (ACTION_STREAM_VERSION): uiAIValue, uiWarConditions and uiLeader are the flags of the block since
+// which the Actions have iAIValue, bOutmatched and bInvaded, and LeaderType and iMaxPopulation
+static int getActionVersion(uint uiFlag, uint uiAIValue, uint uiWarConditions, uint uiLeader)
 {
-	return ((uiFlag >= uiWarConditions) ? 2 : ((uiFlag >= uiAIValue) ? 1 : 0));
+	return ((uiFlag >= uiLeader) ? 3 : ((uiFlag >= uiWarConditions) ? 2 : ((uiFlag >= uiAIValue) ? 1 : 0)));
 }
 
 
@@ -97,7 +97,7 @@ void CvTechInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag)
 	// uiFlag < 4: cache written before CvInfoEvents existed (added by Trait Workshop)
 	if (uiFlag > 3)
 	{
-		m_kEvents.read(stream, ACTION_OWNER_TECH, getActionVersion(uiFlag, 5, 6));
+		m_kEvents.read(stream, ACTION_OWNER_TECH, getActionVersion(uiFlag, 5, 6, 7));
 	}
 }
 
@@ -105,7 +105,7 @@ void CvTechInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
 	int iType;
 
-	uint uiFlag=6;	// 6: bOutmatched and bInvaded in the Actions, 5: iAIValue of the Actions, 4: CvInfoEvents (the Python hooks and the Actions), 1: FreeTraits, 2: PyOnDiscovered, 3: DisableTraits (added by Trait Workshop)
+	uint uiFlag=7;	// 7: LeaderType and iMaxPopulation in the Actions, 6: bOutmatched and bInvaded in the Actions, 5: iAIValue of the Actions, 4: CvInfoEvents (the Python hooks and the Actions), 1: FreeTraits, 2: PyOnDiscovered, 3: DisableTraits (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write((int)m_aszFreeTraitTypes.size());
@@ -1010,7 +1010,7 @@ void CvPromotionInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFla
 	// uiFlag < 33: cache written before CvUnitEvents existed
 	if (uiFlag > 32)
 	{
-		m_kEvents.read(stream, getActionVersion(uiFlag, 37, 39));
+		m_kEvents.read(stream, getActionVersion(uiFlag, 37, 39, 41));
 	}
 
 	// uiFlag < 34: cache written before iCombatPercentForeignTerritory existed
@@ -1071,7 +1071,7 @@ void CvPromotionInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFla
 
 void CvPromotionInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag = 40;	// 40: iFlatlandWithdrawal, 39: iBarbarianCombatPercent, iBarbarianCapturePercent and CapturePrereqTech, bOutmatched and bInvaded in the Actions, 38: iFlatlandCombatPercent, 37: iAIValue of the Actions, 36: iAIWeight, 35: CostCommercePercents, iExperiencePercent, iStealCount, bUpgradeToLoser, 34: iCombatPercentForeignTerritory, 33: CvUnitEvents (the Python hooks and the Actions), 32: Shipwreck, 31: ConditionalCombat/TechGap, 30: Construction, 29: iConqueredCityAttack, 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by Trait Workshop)
+	uint uiFlag = 41;	// 41: LeaderType and iMaxPopulation in the Actions, 40: iFlatlandWithdrawal, 39: iBarbarianCombatPercent, iBarbarianCapturePercent and CapturePrereqTech, bOutmatched and bInvaded in the Actions, 38: iFlatlandCombatPercent, 37: iAIValue of the Actions, 36: iAIWeight, 35: CostCommercePercents, iExperiencePercent, iStealCount, bUpgradeToLoser, 34: iCombatPercentForeignTerritory, 33: CvUnitEvents (the Python hooks and the Actions), 32: Shipwreck, 31: ConditionalCombat/TechGap, 30: Construction, 29: iConqueredCityAttack, 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(m_iExpireChance);
@@ -1348,13 +1348,13 @@ void CvUnitInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag)
 	// uiFlag < 9: cache written before CvUnitEvents existed (added by Trait Workshop)
 	if (uiFlag > 8)
 	{
-		m_kEvents.read(stream, getActionVersion(uiFlag, 10, 11));
+		m_kEvents.read(stream, getActionVersion(uiFlag, 10, 11, 12));
 	}
 }
 
 void CvUnitInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag=11;	// 11: bOutmatched and bInvaded in the Actions, 10: iAIValue of the Actions, 9: CvUnitEvents (the Python hooks and the Actions), 8: iCostGrowthPercent and CostGrowthUnitClasses, 1: PrereqOrTraits, 2: city prerequisites, 3: BonusAffinities, 4: Python hooks, 5: iStationedAttitudeChange, 6: iUpgradeDiscount, 7: iGreatWorkOccupationTurns (added by Trait Workshop)
+	uint uiFlag=12;	// 12: LeaderType and iMaxPopulation in the Actions, 11: bOutmatched and bInvaded in the Actions, 10: iAIValue of the Actions, 9: CvUnitEvents (the Python hooks and the Actions), 8: iCostGrowthPercent and CostGrowthUnitClasses, 1: PrereqOrTraits, 2: city prerequisites, 3: BonusAffinities, 4: Python hooks, 5: iStationedAttitudeChange, 6: iUpgradeDiscount, 7: iGreatWorkOccupationTurns (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	writePrereqOrTraits(stream, m_aiPrereqOrTraits);
@@ -1579,7 +1579,7 @@ void CvCivicInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag)
 	// uiFlag < 12: cache written before CvInfoEvents existed (added by Trait Workshop)
 	if (uiFlag > 11)
 	{
-		m_kEvents.read(stream, ACTION_OWNER_CIVIC, getActionVersion(uiFlag, 13, 15));
+		m_kEvents.read(stream, ACTION_OWNER_CIVIC, getActionVersion(uiFlag, 13, 15, 16));
 	}
 
 	// uiFlag < 14: cache written before FoodProduction existed (added by Trait Workshop)
@@ -1592,7 +1592,7 @@ void CvCivicInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag)
 
 void CvCivicInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag=15;	// 15: bOutmatched and bInvaded in the Actions, 14: FoodProduction, 13: iAIValue of the Actions, 12: CvInfoEvents (the Python hooks and the Actions), 5: FreeTraits, 6: changes per angry citizen and per unhealthiness, 7: ReplacedCivic, 8: Python hooks, 9: bNoForcedCivics, 10: bClosedBorders and bHiddenTerritory, 11: DisableTraits (added by Trait Workshop)
+	uint uiFlag=16;	// 16: LeaderType and iMaxPopulation in the Actions, 15: bOutmatched and bInvaded in the Actions, 14: FoodProduction, 13: iAIValue of the Actions, 12: CvInfoEvents (the Python hooks and the Actions), 5: FreeTraits, 6: changes per angry citizen and per unhealthiness, 7: ReplacedCivic, 8: Python hooks, 9: bNoForcedCivics, 10: bClosedBorders and bHiddenTerritory, 11: DisableTraits (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(GC.getNumUnitCombatInfos(), m_piUnitCombatFreeExperience);
@@ -2047,7 +2047,7 @@ void CvBuildingInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag
 	// uiFlag < 20: cache written before CvInfoEvents existed (added by Trait Workshop)
 	if (uiFlag > 19)
 	{
-		m_kEvents.read(stream, ACTION_OWNER_BUILDING, getActionVersion(uiFlag, 21, 23));
+		m_kEvents.read(stream, ACTION_OWNER_BUILDING, getActionVersion(uiFlag, 21, 23, 24));
 	}
 
 	// uiFlag < 22: cache written before FeatureYieldChanges existed (added by Trait Workshop)
@@ -2063,7 +2063,7 @@ void CvBuildingInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag
 
 void CvBuildingInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag=23;	// 23: bOutmatched and bInvaded in the Actions, 22: FeatureYieldChanges, 21: iAIValue of the Actions, 20: CvInfoEvents (the Python hooks and the Actions), 9: FreeTraits, 10: world wonder changes, 11: city prerequisites, 12: city radius prerequisites, 13: civic prerequisites, 14: building changes, 15: changes per population, 16: GlobalBuildingExtraCommerces, 17: changes per angry citizen and per unhealthiness, 18: Python hooks, 19: iBaseFreeUnits (added by Trait Workshop)
+	uint uiFlag=24;	// 24: LeaderType and iMaxPopulation in the Actions, 23: bOutmatched and bInvaded in the Actions, 22: FeatureYieldChanges, 21: iAIValue of the Actions, 20: CvInfoEvents (the Python hooks and the Actions), 9: FreeTraits, 10: world wonder changes, 11: city prerequisites, 12: city radius prerequisites, 13: civic prerequisites, 14: building changes, 15: changes per population, 16: GlobalBuildingExtraCommerces, 17: changes per angry citizen and per unhealthiness, 18: Python hooks, 19: iBaseFreeUnits (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(GC.getNumUnitCombatInfos(), m_pabUpgradeAnywhereUnitCombat);
@@ -2550,7 +2550,7 @@ void CvImprovementInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassF
 	// uiFlag < 13: cache written before CvInfoEvents existed (added by Trait Workshop)
 	if (uiFlag > 12)
 	{
-		m_kEvents.read(stream, ACTION_OWNER_IMPROVEMENT, getActionVersion(uiFlag, 15, 16));
+		m_kEvents.read(stream, ACTION_OWNER_IMPROVEMENT, getActionVersion(uiFlag, 15, 16, 17));
 	}
 
 	// uiFlag < 14: cache written before iAIWeight existed
@@ -2563,7 +2563,7 @@ void CvImprovementInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassF
 
 void CvImprovementInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag=16;	// 16: bOutmatched and bInvaded in the Actions, 15: iAIValue of the Actions, 14: iAIWeight, 13: CvInfoEvents (the Python hooks and the Actions), 12: bTunnel, 11: AdjacentPlotYieldChanges, 10: bEnemyTerritory, 9: Transform, 8: PrereqOrTraits, 1: AdjacentPeakYieldChanges, 2: ReplacedImprovement, 3: bMakesPassable, iPassageMoveCost, 4: iUniqueChance, bImpassable, 5: adjacent yields, iUniqueRange, iMaxPerCity, iMaxPerPlayer, 6: iRange, iHealRateChange, iRangeDefenseModifier, iPlotVisibilityChange, 7: iCulture, iCultureRange (added by Trait Workshop)
+	uint uiFlag=17;	// 17: LeaderType and iMaxPopulation in the Actions, 16: bOutmatched and bInvaded in the Actions, 15: iAIValue of the Actions, 14: iAIWeight, 13: CvInfoEvents (the Python hooks and the Actions), 12: bTunnel, 11: AdjacentPlotYieldChanges, 10: bEnemyTerritory, 9: Transform, 8: PrereqOrTraits, 1: AdjacentPeakYieldChanges, 2: ReplacedImprovement, 3: bMakesPassable, iPassageMoveCost, 4: iUniqueChance, bImpassable, 5: adjacent yields, iUniqueRange, iMaxPerCity, iMaxPerPlayer, 6: iRange, iHealRateChange, iRangeDefenseModifier, iPlotVisibilityChange, 7: iCulture, iCultureRange (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(NUM_YIELD_TYPES, m_piAdjacentPeakYieldChange);
@@ -2639,6 +2639,11 @@ void CvLeaderHeadInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 	readLeaderPreferences(pXML, "DislikedCivics", "DislikedCivic", "CivicType", m_aPreferences[LEADER_PREFERENCE_CIVIC]);
 	readLeaderPreferences(pXML, "DislikedReligions", "DislikedReligion", "ReligionType", m_aPreferences[LEADER_PREFERENCE_RELIGION]);
 	readLeaderPreferences(pXML, "BonusPreferences", "BonusPreference", "BonusType", m_aPreferences[LEADER_PREFERENCE_BONUS]);
+	pXML->GetChildXmlValByName(m_szStartLeader, "StartLeader");
+	if (m_szStartLeader == "NONE")
+	{
+		m_szStartLeader = "";
+	}
 }
 
 void CvLeaderHeadInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag)
@@ -2669,13 +2674,20 @@ void CvLeaderHeadInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFl
 			}
 		}
 	}
+
+	// uiFlag < 2: cache written before StartLeader existed
+	m_szStartLeader = "";
+	if (uiFlag > 1)
+	{
+		stream->ReadString(m_szStartLeader);
+	}
 }
 
 void CvLeaderHeadInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
 	int iI, iJ;
 
-	uint uiFlag=1;	// 1: DislikedCivics, DislikedReligions and BonusPreferences (added by Trait Workshop)
+	uint uiFlag=2;	// 2: StartLeader, 1: DislikedCivics, DislikedReligions and BonusPreferences (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	for (iI = 0; iI < NUM_LEADER_PREFERENCE_TYPES; iI++)
@@ -2688,6 +2700,8 @@ void CvLeaderHeadInfo::writeTraitWorkshop(FDataStreamBase* stream)
 			stream->Write(m_aPreferences[iI][iJ].iValuePercent);
 		}
 	}
+
+	stream->WriteString(m_szStartLeader);
 }
 
 // --- CvBonusInfo

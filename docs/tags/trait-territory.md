@@ -204,6 +204,22 @@
 - 説明文 `TXT_KEY_TRAIT_PASSABLE_IN_BORDERS`。
 - Python は `CvTraitInfo.isPassableTerrainInBorders(i)`・`isPassableFeatureInBorders(i)`
 
+## `TraitInfo/Borders/Wall`（`iGateEdges`）
+
+- ファイル: `CIV4TraitInfos.xml`（`Borders` の中、`EnemyAttrition` の前）
+- 2026-12-24（五賢帝のハドリアヌス）。コードは `CvLabyrinth.cpp`（迷宮と同じ辺の壁。壁の効果・表示・資源との関係は `trait-hooks.md` の `raiseLabyrinth`）。
+- 志向を持つ間、陸の国境（自国の陸のタイルと、他国・無主の陸のタイルの間の辺）に壁が立つ。水・山岳・同じチームの領土との辺には立たない。
+- `iGateEdges`: 辺が何本に 1 本、門として開くか。省略時 4、0 なら門なし。陸でつながった領土ごとに、最低 1 本は開く。複数の志向が持つときは、一番小さい数（門のない志向と、ある志向なら、ある方）。
+- 門の場所は、辺の座標だけから決まる（`getBorderWallHash`）。乱数は使わない。国境がほかの場所で動いても、門は動かない。
+- 壁は、持ち主と交戦中のチームのユニット（蛮族も）だけを止める。
+- 建て直すのは、毎ターン（`CvPlayer::doTurn`）と、志向が変わったとき（`updateTraitDependents`）の `CvPlayer::updateBorderWalls`。国境でなくなった辺の壁は消える。
+- 志向を失うと建て直しが止まり、その時の壁が残る。タイルの持ち主が変われば消える（`CvPlot::setOwner`）。
+- データ: `CvPlot::m_iLabyrinthWalls` の、迷宮の 4 ビットの上の 4 ビット（`BORDER_WALL_SHIFT`）。セーブの形は変わらない。和平で消えるのは迷宮の壁だけ。
+- タイルの説明: 壁のある辺に接するタイルに「辺に壁がある（…）」（`CvGameTextMgr::setPlotHelpEdgeWall`）。迷宮の壁でも出る。
+- 説明文: `TXT_KEY_TRAIT_BORDER_WALL`（門なしは `_NO_GATE`）。初めて壁が立ったときに、本人へ `TXT_KEY_MISC_BORDER_WALL_BUILT`。
+- Python: `CvTraitInfo.isBorderWall()`・`getBorderWallGateEdges()`、`CyPlayer.getBorderWallGateEdges()`（壁の志向がなければ -1）・`hasBorderWalls()`
+- 検証: `TRAIT_TEST_BORDER_WALL`
+
 ## `TraitInfo/FeatureEffects/HealChanges`
 
 - ファイル: `CIV4TraitInfos.xml`

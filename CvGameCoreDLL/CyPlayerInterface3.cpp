@@ -15,6 +15,9 @@ void CyPlayerPythonInterface3(python::class_<CyPlayer>& x)
 		// Functions that set the mechanisms of the mod going. They change the game: call them where the code runs on every
 		// computer of a multiplayer game (the hooks and the events), not from a screen
 		.def("clearLabyrinth", &CyPlayer::clearLabyrinth, "void () - removes the walls on the plots of the player")
+		.def("getBorderWallGateEdges", &CyPlayer::getBorderWallGateEdges, "int () - Borders/Wall of the traits: one edge in so many is a gate, 0 for none, -1 without the wall")
+		.def("hasBorderWalls", &CyPlayer::hasBorderWalls, "bool () - a wall of Borders/Wall stands on the land of the player")
+		.def("changeLeader", &CyPlayer::changeLeader, "void (int /*LeaderHeadTypes*/ eNewLeader) - a new leader with its traits, name and personality; game state, call it on every computer")
 		.def("excommunicate", &CyPlayer::excommunicate, "void (int eVote, int eVoteSource) - the excommunication of the vote eVote of eVoteSource, without the vote: the tags of Excommunication of the vote give the effects; the player gets a message")
 		.def("liftExcommunication", &CyPlayer::liftExcommunication, "bool () - ends the excommunication of this player at once (False if it was not excommunicated); the player gets a message")
 		.def("startCrusade", &CyPlayer::startCrusade, "bool (int eVote, int eLeader, int eVoteSource, int eReligion, bool bAtWar, bool bDeclareWar, int iTurns, bool bCheckCooldown, string szMessageKey) - a crusade of the vote eVote (its tags of Crusade) against this player without a vote; the candidates are eLeader, the voting members of eVoteSource, the players with the state religion eReligion and with bAtWar the players at war with it (-1: none); with bDeclareWar they declare war; iTurns -1 for the turns of the vote; szMessageKey empty for the default message")

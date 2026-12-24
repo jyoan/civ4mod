@@ -148,6 +148,7 @@
 	<ElementType name="bOverseas" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bConquered" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iMinPopulation" content="textOnly" dt:type="int"/>
+	<ElementType name="iMaxPopulation" content="textOnly" dt:type="int"/>
 	<ElementType name="CityCondition" content="eltOnly">
 		<element type="bCapital" minOccurs="0"/>
 		<element type="bCoastal" minOccurs="0"/>
@@ -159,6 +160,7 @@
 		<element type="bConquered" minOccurs="0"/>
 		<element type="bStateReligion" minOccurs="0"/>
 		<element type="iMinPopulation" minOccurs="0"/>
+		<element type="iMaxPopulation" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="Domains" content="eltOnly">
 		<element type="DomainType" minOccurs="0" maxOccurs="*"/>
@@ -340,6 +342,7 @@
 		<element type="iHeal"/>
 		<element type="iMoves"/>
 		<element type="FreeTraits"/>
+		<element type="LeaderType"/>
 		<element type="GreatPersonClassType"/>
 		<element type="BuildingClasses"/>
 		<element type="UnitClasses"/>
@@ -373,6 +376,7 @@
 	<ElementType name="CorporationType" content="textOnly"/>
 	<ElementType name="FeatureType" content="textOnly"/>
 	<ElementType name="ImprovementType" content="textOnly"/>
+	<ElementType name="LeaderType" content="textOnly"/>
 	<ElementType name="PromotionType" content="textOnly"/>
 	<ElementType name="ReligionType" content="textOnly"/>
 	<ElementType name="RouteType" content="textOnly"/>
