@@ -2630,6 +2630,25 @@ static void appendHundredths(CvWString& szList, int iValue, int iChar)
 	}
 }
 
+// iFreeCitizen of a CityEffect (added by Trait Workshop): what the free citizens are, and the plots they can work, "tiles without an
+// improvement, Farm"
+static CvWString getFreeCitizenText(const CityEffect& kEffect)
+{
+	CvWString szPlots;
+	int iI;
+
+	if (kEffect.bFreeCitizenUnimproved)
+	{
+		appendConditionText(szPlots, gDLL->getText("TXT_KEY_TRAIT_FREE_CITIZEN_UNIMPROVED"));
+	}
+	for (iI = 0; iI < (int)kEffect.aiFreeCitizenImprovements.size(); iI++)
+	{
+		appendConditionText(szPlots, getLinkText(GC.getImprovementInfo((ImprovementTypes)kEffect.aiFreeCitizenImprovements[iI]).getDescription()));
+	}
+
+	return (szPlots.empty() ? gDLL->getText("TXT_KEY_TRAIT_FREE_CITIZEN_ANY") : gDLL->getText("TXT_KEY_TRAIT_FREE_CITIZEN_PLOTS", szPlots.GetCString()));
+}
+
 // CityEffects (added by Trait Workshop): the effects of each item, each line ending with the condition of the item ("(in
 // Capital)"). The values of the XML only, so it also works before the game starts
 void CvGameTextMgr::parseTraitCityEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait)
@@ -2654,6 +2673,23 @@ void CvGameTextMgr::parseTraitCityEffects(CvWStringBuffer& szHelpString, TraitTy
 		appendCityEffectValueLine(szHelpString, "TXT_KEY_TRAIT_CITY_HEALTH", kEffect.iHealth, szCondition);
 		appendCityEffectValueLine(szHelpString, "TXT_KEY_TRAIT_CITY_FREE_SPECIALIST", kEffect.iFreeSpecialist, szCondition);
 		appendCityEffectValueLine(szHelpString, "TXT_KEY_TRAIT_CITY_TRADE_ROUTES", kEffect.iTradeRoutes, szCondition);
+
+		// bAddsFreshWater, bFreshWater: "Fresh water on the city tile in Capital"
+		if (kEffect.bAddsFreshWater)
+		{
+			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_CITY_ADDS_FRESH_WATER", szCondition.GetCString()));
+		}
+		else if (kEffect.bFreshWater)
+		{
+			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_CITY_FRESH_WATER", szCondition.GetCString()));
+		}
+
+		// iFreeCitizen, FreeCitizenPlots: "+1 Free Citizen in All Cities", and a second line
+		appendCityEffectValueLine(szHelpString, "TXT_KEY_TRAIT_CITY_FREE_CITIZEN", kEffect.iFreeCitizen, szCondition);
+		if (kEffect.iFreeCitizen > 0)
+		{
+			appendTraitLine(szHelpString, CvWString(L"    ") + getFreeCitizenText(kEffect));
+		}
 
 		// YieldChanges, CommerceChanges: "+2[production] in Capital"
 		if (!kEffect.aiYieldChanges.empty())

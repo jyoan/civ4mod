@@ -2280,7 +2280,7 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 		iValue += 40;
 	}
 
-	if (pPlot->isFreshWater())
+	if (pPlot->isFreshWater() || (!bStartingLoc && AI_isNewCityFreshWater(pPlot)))	// changed by Trait Workshop: fresh water of the CityEffects of the traits
 	{
 		iValue += 40;
 		iValue += (GC.getDefineINT("FRESH_WATER_HEALTH_CHANGE") * 30);

@@ -4694,7 +4694,7 @@ int CvCity::angryPopulation(int iExtra) const
 
 int CvCity::visiblePopulation() const
 {
-	return (getPopulation() - angryPopulation() - getWorkingPopulation());
+	return (getPopulation() - angryPopulation() - getWorkingPopulation() + getWorkingFreeCitizens());	// changed by Trait Workshop: iFreeCitizen of the CityEffects of the traits
 }
 
 
@@ -10475,9 +10475,15 @@ void CvCity::alterWorkingPlot(int iIndex)
 
 				if (isWorkingPlot(iIndex))
 				{
+					bool bFreeCitizen = isFreeCitizenWorking(pPlot);	// added by Trait Workshop
+
 					setWorkingPlot(iIndex, false);
 
-					if (GC.getDefineINT("DEFAULT_SPECIALIST") != NO_SPECIALIST)
+					if (bFreeCitizen)
+					{
+						// iFreeCitizen of the CityEffects of the traits (added by Trait Workshop): a free citizen becomes no specialist
+					}
+					else if (GC.getDefineINT("DEFAULT_SPECIALIST") != NO_SPECIALIST)
 					{
 						changeSpecialistCount(((SpecialistTypes)GC.getDefineINT("DEFAULT_SPECIALIST")), 1);
 					}
@@ -10488,7 +10494,8 @@ void CvCity::alterWorkingPlot(int iIndex)
 				}
 				else
 				{
-					if ((extraPopulation() > 0) || AI_removeWorstCitizen())
+					// changed by Trait Workshop: a free citizen (iFreeCitizen of the CityEffects of the traits) can go there
+					if ((extraPopulation() > 0) || isFreeCitizenAvailable(pPlot) || AI_removeWorstCitizen() || removeFreeCitizen(pPlot))
 					{
 						setWorkingPlot(iIndex, true);
 					}

@@ -283,6 +283,9 @@ void CvCityAI::AI_assignWorkingPlots()
 		}
 	}
 
+	// iFreeCitizen of the CityEffects of the traits (added by Trait Workshop): the free citizens go to the best of their plots
+	while (extraFreeCitizens() > 0 && AI_addBestCitizen(/*bWorkers*/ true, /*bSpecialists*/ false)) {}
+
 	// if forcing specialists, assign any other specialists that we must place based on forced specialists
 	int iInitialExtraSpecialists = extraSpecialists();
 	int iExtraSpecialists = iInitialExtraSpecialists;
@@ -338,7 +341,7 @@ void CvCityAI::AI_assignWorkingPlots()
 	}
 	
 	// at this point, we should not be over the limit
-	FAssert((getWorkingPopulation() + getSpecialistPopulation()) <= (totalFreeSpecialists() + getPopulation()));
+	FAssert((getWorkingPopulation() + getSpecialistPopulation()) <= (totalFreeSpecialists() + getPopulation() + getWorkingFreeCitizens()));	// changed by Trait Workshop
 
 	AI_setAssignWorkDirty(false);
 
@@ -6472,6 +6475,10 @@ bool CvCityAI::AI_addBestCitizen(bool bWorkers, bool bSpecialists, int* piBestPl
 	bool bIgnoreGrowth = AI_ignoreGrowth();
 	bool bIsSpecialistForced = false;
 
+	// iFreeCitizen of the CityEffects of the traits (added by Trait Workshop): the free citizens can only go to their plots
+	bool bFreeCitizenOnly = (bWorkers && isOnlyFreeCitizenLeft());
+	bSpecialists = (bSpecialists && !bFreeCitizenOnly);
+
 	int iBestSpecialistValue = 0;
 	SpecialistTypes eBestSpecialist = NO_SPECIALIST;
 	SpecialistTypes eBestForcedSpecialist = NO_SPECIALIST;
@@ -6557,7 +6564,7 @@ bool CvCityAI::AI_addBestCitizen(bool bWorkers, bool bSpecialists, int* piBestPl
 
 					if (pLoopPlot != NULL)
 					{
-						if (canWork(pLoopPlot))
+						if (canWork(pLoopPlot) && (!bFreeCitizenOnly || isFreeCitizenPlot(pLoopPlot)))	// changed by Trait Workshop
 						{
 							int iValue = AI_plotValue(pLoopPlot, bAvoidGrowth, /*bRemove*/ false, /*bIgnoreFood*/ false, bIgnoreGrowth);
 
@@ -6682,7 +6689,7 @@ bool CvCityAI::AI_removeWorstCitizen(SpecialistTypes eIgnoreSpecialist)
 			{
 				pLoopPlot = getCityIndexPlot(iI);
 
-				if (pLoopPlot != NULL)
+				if (pLoopPlot != NULL && !isFreeCitizenWorking(pLoopPlot))	// changed by Trait Workshop: that would free nobody of the population
 				{
 					iValue = AI_plotValue(pLoopPlot, bAvoidGrowth, /*bRemove*/ true, /*bIgnoreFood*/ false, bIgnoreGrowth);
 
@@ -6765,7 +6772,8 @@ void CvCityAI::AI_juggleCitizens()
 					{
 						CvPlot* pLoopPlot = getCityIndexPlot(iI);
 
-						if (pLoopPlot != NULL)
+						// changed by Trait Workshop: a free citizen (iFreeCitizen of the CityEffects of the traits) is tried once
+						if (pLoopPlot != NULL && (std::find(aWorstPlots.begin(), aWorstPlots.end(), iI) == aWorstPlots.end() || !isFreeCitizenWorking(pLoopPlot)))
 						{
 								iValue = AI_plotValue(pLoopPlot, bAvoidGrowth, /*bRemove*/ true, /*bIgnoreFood*/ false, bIgnoreGrowth, (iPass == 0));
 
@@ -6794,7 +6802,8 @@ void CvCityAI::AI_juggleCitizens()
 
 				if (AI_addBestCitizen(true, true))
 				{
-					if (isWorkingPlot(iWorstPlot))
+					// changed by Trait Workshop: a free citizen often goes back to the same plot, then the others are still to be tried
+					if (isWorkingPlot(iWorstPlot) && !isFreeCitizenWorking(getCityIndexPlot(iWorstPlot)))
 					{
 						bCompletedChecks = true;
 					}
@@ -7038,7 +7047,7 @@ int CvCityAI::AI_yieldValue(short* piYields, short* piCommerceYields, bool bAvoi
 		int iHealthLevel = goodHealth() - badHealth(/*bNoAngry*/ false, 0);
 		int iHappinessLevel = (isNoUnhappiness() ? std::max(3, iHealthLevel + 5) : happyLevel() - unhappyLevel(0));
 		int iPopulation = getPopulation();
-		int	iExtraPopulationThatCanWork = std::min(iPopulation - range(-iHappinessLevel, 0, iPopulation) + std::min(0, extraFreeSpecialists()) , getNumCityPlots()) - getWorkingPopulation() + ((bRemove) ? 1 : 0);
+		int	iExtraPopulationThatCanWork = std::min(iPopulation - range(-iHappinessLevel, 0, iPopulation) + std::min(0, extraFreeSpecialists()) + getFreeCitizens(), getNumCityPlots()) - getWorkingPopulation() + ((bRemove) ? 1 : 0);	// changed by Trait Workshop: iFreeCitizen of the CityEffects of the traits
 		int iConsumtionPerPop = GC.getFOOD_CONSUMPTION_PER_POPULATION();
 
 		int iAdjustedFoodDifference = (getYieldRate(YIELD_FOOD) + std::min(0, iHealthLevel)) - ((iPopulation + std::min(0, iHappinessLevel) - ((bRemove) ? 1 : 0)) * iConsumtionPerPop);

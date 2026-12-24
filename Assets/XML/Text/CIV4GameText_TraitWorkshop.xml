@@ -3780,4 +3780,13 @@
 		<Spanish>Did you think that we would swallow such an insult in silence? To arms! ([OUR_NAME] declares war!)</Spanish>
 		<Japanese>&#12371;&#12428;&#12411;&#12393;&#12398;&#28961;&#31036;&#12434;&#12289;&#25105;&#12293;&#12364;&#40665;&#12387;&#12390;&#21585;&#12415;&#36796;&#12416;&#12392;&#12391;&#12418;&#24605;&#12387;&#12383;&#12363;&#65281;&#12288;&#27494;&#22120;&#12434;&#21462;&#12428;&#65281;&#65288;[OUR_NAME]&#12399;&#23459;&#25126;&#12434;&#24067;&#21578;&#65281;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PLOT_FREE_CITIZEN</Tag>
+		<English>A Free Citizen can work here (%d1 of %d2 at work)</English>
+		<French>A Free Citizen can work here (%d1 of %d2 at work)</French>
+		<German>A Free Citizen can work here (%d1 of %d2 at work)</German>
+		<Italian>A Free Citizen can work here (%d1 of %d2 at work)</Italian>
+		<Spanish>A Free Citizen can work here (%d1 of %d2 at work)</Spanish>
+		<Japanese>&#28961;&#20767;&#12398;&#24066;&#27665;&#12364;&#20685;&#12369;&#12427;&#12479;&#12452;&#12523;&#65288;%d2&#20154;&#12398;&#12358;&#12385;%d1&#20154;&#12364;&#20316;&#26989;&#20013;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

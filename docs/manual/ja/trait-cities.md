@@ -221,7 +221,7 @@
 - `CityCondition`（`iMinPopulation` は整数、ほかは真偽。書いたものをすべて満たす都市。`CityCondition` を書かなければ全都市）:
   - `bCapital`: 首都。
   - `bCoastal`: 海に面した都市（港を建てられるのと同じ判定。小さい湖は入らない）。
-  - `bFreshWater`: 淡水のある都市（川・湖・オアシス）。
+  - `bFreshWater`: 淡水のある都市（川・湖・オアシス。志向の水道と、下の淡水の効果も）。
   - `bRiver`: 川沿いの都市。
   - `bFormerCapital`: ほかの文明の首都だった都市。都市は、最後にその都市を首都にしたプレイヤーを覚える。首都にしたときに記録し、都市の持ち主が変わるとき（征服・取引・文化による寝返り・解放）に、新しい持ち主へ引き継ぐ。記録が今の持ち主以外の都市が対象。占領した首都も、相手が遷都する前の古い首都も入る。自分が遷都で離れた首都は入らない。自分の首都を奪われて取り返したときも入らない。
   - `bHills`: 丘陵の都市。
@@ -234,6 +234,11 @@
   - `iHealth`（整数）: 衛生。合計がマイナスなら不衛生になる。
   - `iFreeSpecialist`（整数）: 無償の専門家（種類は自由）。マイナスの値は、建物などで得たほかの無償の専門家を減らす。市民は減らない。
   - `iTradeRoutes`（整数）: 交易路の数。ほかの交易路と合わせて、`MAX_TRADE_ROUTES` が上限。
+  - `bFreshWater`（真偽、v3）: 都市のタイルが淡水になる。淡水の衛生（元のゲームでは +2）が付き、官吏（灌漑を広げる技術）のあとは、都市から上下左右の農場へ灌漑が広がる（丘陵の都市からは広がらない。元のゲームの規則）。川ができるわけではないので、条件の `bRiver`・水車・堤防などには効かない。
+  - `bAddsFreshWater`（真偽、v3）: 都市のタイルに加えて、隣の 8 タイルも淡水になる（オアシスの隣と同じ）。官吏の前でも、そこに農場を作れる。隣のタイルに別の都市があれば、その都市にも淡水の衛生が付く（ほかの文明の都市も）。
+  - `bFreshWater` と `bAddsFreshWater` は、`CityCondition` に `bFreshWater` を書いた項目では働かない。
+  - `iFreeCitizen`（整数、v3）: 無償の市民。人口に含まれずにタイルで働く市民で、食料を消費せず、不満や不衛生の原因にもならない。専門家にはならない。合計が負なら 0 人。
+  - `FreeCitizenPlots`（v3）: `iFreeCitizen` の市民が働けるタイル。`bUnimproved`（真偽。施設のないタイル。水域も入る）と、`Improvements`（`<ImprovementType>` のリスト）のどちらかに当てはまるタイルで働ける。書かなければ、どのタイルでも働ける。いくつもの項目が当てはまる都市では、人数は合計し、働けるタイルはどれかの項目が許すものになる。都市は、無償の市民を一番良いタイルに自動で置く。都市画面では、人口の市民と同じようにタイルのクリックで動かせる。
   - `YieldChanges`（`<iYield>` のリスト）: 都市の産出に足す固定値。建物などの % が掛かる。
   - `CommerceChanges`（`<iCommerce>` のリスト）: 都市の商業に足す固定値。建物などの % が掛かる。
   - `PopulationYieldPercents`（`<iYield>` のリスト）: その都市の人口 1 につき足す産出。単位は 1/100（50 なら人口 2 につき +1）。合計してから切り捨てる。怒っている市民も数える。
@@ -243,14 +248,14 @@
   - `TerrainYieldPercents`: `<TerrainYieldPercent>`（`<TerrainType>` と `<Yields>`）のリスト。単位は 1/100。都市圏にあるその地形のタイル（自国の領土だけ。都市のタイルも数える）1 つにつき、都市の産出に足す（合計してから切り捨て）。タイルそのものの産出は変わらない。ターンの初めと、志向や都市の条件（首都・人口・宗教など）が変わったときに更新される。
   - `BuildingProductionModifiers`: `<BuildingProductionModifier>`（`<BuildingClassType>` と `<iProductionModifier>`）のリスト。建物クラスの生産（%）。
   - `NearbyCityCommerce`: 志向の直下の同名のタグ（[経済](trait-economy.md#traitinfonearbycitycommerce)）と同じ。条件を満たす都市だけが受け取る。
-- そのつど計算するので、既存のセーブにも効き、遷都・都市の獲得・人口や宗教の変化にすぐに従う。
+- そのつど計算するので、既存のセーブにも効き、遷都・都市の獲得・人口や宗教の変化にすぐに従う。淡水は、既存のセーブでは次のターンから効く。
 - 説明文は効果ごとに 1 行で、行末に条件が付く（「（首都で）」「（全都市で）」「（次のすべてに当てはまる都市で: 海に面した都市、川沿いの都市）」）。都市の内訳にも行が出る。
 - **v1.0 の旧タグ（v3 で削除）**: v2 では次のタグを `CityEffects` の項目に読み替えていたが、v3 では読まず、残っている XML はゲームが読み込むときに Schema の検査で失敗する。`CityEffects` に書く（`<CapitalTerrainYieldPercent>` は `<TerrainYieldPercent>`、`<FormerCapitalBuildingProductionModifier>` は `<BuildingProductionModifier>` になる）。[CityFoundedUnits](#traitinfocityfoundedunits) の `bCoastalOnly` も削除した。
   - `CapitalYieldModifiers`・`CapitalCommerceModifiers`・`CapitalTerrainYieldPercents` → `bCapital` の項目の `YieldModifiers`・`CommerceModifiers`・`TerrainYieldPercents`
   - `FormerCapitalBuildingProductionModifiers` → `bFormerCapital` の項目の `BuildingProductionModifiers`
   - `NearbyCityCommerce` の `bDoubleInCapital` → 同じ `NearbyCityCommerce` を持つ `bCapital` の項目をもう 1 つ
 - v1.0 の `CapitalYieldModifiers`・`CapitalCommerceModifiers` を持つ志向で始めた v1.0 のセーブは、その志向を `CityEffects` に書き直して続けると、首都の分が二重になる。新しいゲームで始める。
-- Python: `CvTraitInfo.getNumCityEffects()`、`CyCity.getCityEffectBuildingProductionModifier(eBuilding)`、`getFormerCapitalOwner()`、`isFormerForeignCapital()`。v2 で次を削除した: `CvTraitInfo.getCapitalYieldModifier(i)`、`getCapitalCommerceModifier(i)`、`getCapitalTerrainYieldPercent(iTerrain, iYield)`、`getFormerCapitalBuildingProductionModifier(iBuildingClass)`、`getNearbyCityRange()`、`getNearbyCityCommerce(i)`、`isNearbyCityDoubleInCapital()`、`CyCity.getFormerCapitalBuildingProductionModifier(eBuilding)`。
+- Python: `CvTraitInfo.getNumCityEffects()`、`CyCity.getCityEffectBuildingProductionModifier(eBuilding)`、`isFreshWaterCity(bAround)`、`getFreeCitizens()`、`getWorkingFreeCitizens()`、`isFreeCitizenPlot(pPlot)`、`getFormerCapitalOwner()`、`isFormerForeignCapital()`。v2 で次を削除した: `CvTraitInfo.getCapitalYieldModifier(i)`、`getCapitalCommerceModifier(i)`、`getCapitalTerrainYieldPercent(iTerrain, iYield)`、`getFormerCapitalBuildingProductionModifier(iBuildingClass)`、`getNearbyCityRange()`、`getNearbyCityCommerce(i)`、`isNearbyCityDoubleInCapital()`、`CyCity.getFormerCapitalBuildingProductionModifier(eBuilding)`。
 
 ```xml
 <CityEffects>
@@ -260,6 +265,7 @@
 		</CityCondition>
 		<iHappiness>2</iHappiness>
 		<iTradeRoutes>1</iTradeRoutes>
+		<bFreshWater>1</bFreshWater>
 		<YieldModifiers>
 			<iYield>0</iYield>
 			<iYield>25</iYield>
@@ -284,6 +290,15 @@
 			<iCommerce>0</iCommerce>
 			<iCommerce>50</iCommerce>
 		</CommerceModifiers>
+	</CityEffect>
+	<CityEffect>
+		<iFreeCitizen>1</iFreeCitizen>
+		<FreeCitizenPlots>
+			<bUnimproved>1</bUnimproved>
+			<Improvements>
+				<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
+			</Improvements>
+		</FreeCitizenPlots>
 	</CityEffect>
 	<CityEffect>
 		<CityCondition>

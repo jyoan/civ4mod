@@ -2401,6 +2401,27 @@ int CyCity::getAqueductLength()
 	return m_pCity ? m_pCity->getAqueductLength() : -1;
 }
 
+bool CyCity::isFreshWaterCity(bool bAround)
+{
+	return m_pCity ? m_pCity->isFreshWaterCity(bAround) : false;
+}
+
+// iFreeCitizen of the CityEffects of the traits (added by Trait Workshop)
+int CyCity::getFreeCitizens()
+{
+	return m_pCity ? m_pCity->getFreeCitizens() : -1;
+}
+
+int CyCity::getWorkingFreeCitizens()
+{
+	return m_pCity ? m_pCity->getWorkingFreeCitizens() : -1;
+}
+
+bool CyCity::isFreeCitizenPlot(CyPlot* pPlot)
+{
+	return (m_pCity && pPlot && pPlot->getPlot()) ? m_pCity->isFreeCitizenPlot(pPlot->getPlot()) : false;
+}
+
 int CyCity::getAbsorbedBonus(int /*BonusTypes*/ eIndex)
 {
 	return m_pCity ? m_pCity->getAbsorbedBonus((BonusTypes)eIndex) : -1;

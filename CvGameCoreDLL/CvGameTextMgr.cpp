@@ -14628,6 +14628,7 @@ void CvGameTextMgr::getPlotHelp(CvPlot* pMouseOverPlot, CvCity* pCity, CvPlot* p
 					if (pMouseOverPlot->isRevealed(GC.getGameINLINE().getActiveTeam(), true))
 					{
 						setPlotHelp(strHelp, pMouseOverPlot);
+						setPlotHelpFreeCitizen(strHelp, pMouseOverPlot, pHeadSelectedCity);	// added by Trait Workshop (CvGameTextMgrTags.cpp)
 					}
 				}
 			}

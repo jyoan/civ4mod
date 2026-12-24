@@ -198,6 +198,10 @@ public:
 	bool isCityConditionMet(const CityCondition& kCondition) const;	// added by Trait Workshop: CityCondition of the CityEffects
 	static bool isNewCityConditionMet(const CityCondition& kCondition, const CvPlot* pPlot, PlayerTypes ePlayer);	// added by Trait Workshop
 	void updateCityEffects(bool bTradeRoutes = true);	// added by Trait Workshop: CityEffects of the traits
+	void updateCityEffectValues(bool bTradeRoutes = true);	// added by Trait Workshop: the same without the fresh water
+	// bFreshWater and bAddsFreshWater of the CityEffects of the traits (added by Trait Workshop)
+	bool isFreshWaterCity(bool bAround) const;
+	void updateFreshWaterEffect(bool bRemove = false);
 	// LongAqueduct of the traits (added by Trait Workshop): see CvAqueduct.cpp
 	CvPlot* getAqueductSource() const;
 	int getAqueductLength() const;	// Exposed to Python
@@ -231,6 +235,16 @@ public:
 	int extraPopulation() const;																						// Exposed to Python
 	int extraSpecialists() const;																						// Exposed to Python
 	int extraFreeSpecialists() const;																				// Exposed to Python
+	// iFreeCitizen of the CityEffects of the traits (added by Trait Workshop): see CvCityTags.cpp
+	int getFreeCitizens() const;																						// Exposed to Python
+	int getWorkingFreeCitizens() const;																			// Exposed to Python
+	int extraFreeCitizens() const;
+	int countWorkedFreeCitizenPlots() const;
+	bool isFreeCitizenPlot(const CvPlot* pPlot) const;											// Exposed to Python
+	bool isFreeCitizenAvailable(const CvPlot* pPlot) const;
+	bool isFreeCitizenWorking(const CvPlot* pPlot) const;
+	bool isOnlyFreeCitizenLeft() const;
+	bool removeFreeCitizen(const CvPlot* pNewPlot);
 
 	int unhealthyPopulation(bool bNoAngry = false, int iExtra = 0) const;	// Exposed to Python
 	int totalGoodBuildingHealth() const;																		// Exposed to Python
@@ -1217,6 +1231,7 @@ protected:
 	int m_iAqueductSourceX;	// the source of the long aqueduct, INVALID_PLOT_COORD if none (LongAqueduct of the traits, added by Trait Workshop)
 	int m_iAqueductSourceY;	// added by Trait Workshop
 	bool m_bAqueductFreshWater;	// the plots count the long aqueduct as fresh water (added by Trait Workshop)
+	int m_iFreshWaterEffect;	// the fresh water of the CityEffects of the traits: 1 the city plot, 2 the plots around it, too (added by Trait Workshop)
 	CultureLevelTypes m_eCultureLevel;
 	int m_iCultureRange;	// the culture level with iCultureRangeChange of the owner, as counted in the plots (added by Trait Workshop)
 	CvActionRecordList m_kActionRecords;	// the counts of the Actions of the buildings in the city (added by Trait Workshop)

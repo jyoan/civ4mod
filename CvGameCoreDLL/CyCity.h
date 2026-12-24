@@ -450,6 +450,10 @@ public:
 	bool relocate(int /*DirectionTypes*/ eDirection);	// added by Trait Workshop
 	int getAbsorbedBonus(int /*BonusTypes*/ eIndex);	// added by Trait Workshop
 	int getAqueductLength();	// added by Trait Workshop
+	bool isFreshWaterCity(bool bAround);	// added by Trait Workshop
+	int getFreeCitizens();	// added by Trait Workshop
+	int getWorkingFreeCitizens();	// added by Trait Workshop
+	bool isFreeCitizenPlot(CyPlot* pPlot);	// added by Trait Workshop
 	int getImprovementFreeSpecialists(int /*ImprovementTypes*/ iIndex);
 	void changeImprovementFreeSpecialists(int /*ImprovementTypes*/ iIndex, int iChange);
 	int getReligionInfluence(int /*ReligionTypes*/ iIndex);

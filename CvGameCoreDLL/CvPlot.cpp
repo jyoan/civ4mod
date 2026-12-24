@@ -1308,6 +1308,12 @@ bool CvPlot::isFreshWater() const
 		return false;
 	}
 
+	// bFreshWater of the CityEffects of the traits (added by Trait Workshop)
+	if (isFreshWaterCity(false))
+	{
+		return true;
+	}
+
 	if (isImpassable())
 	{
 		return false;
@@ -1331,8 +1337,8 @@ bool CvPlot::isFreshWater() const
 					return true;
 				}
 
-				// LongAqueduct/bFreshWater of the traits (added by Trait Workshop)
-				if (pLoopPlot->isFreshWaterAqueduct())
+				// LongAqueduct/bFreshWater and CityEffects/bAddsFreshWater of the traits (added by Trait Workshop)
+				if (pLoopPlot->isFreshWaterAqueduct() || pLoopPlot->isFreshWaterCity(true))
 				{
 					return true;
 				}
@@ -5714,7 +5720,8 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue)
 				pWorkingCity->AI_setAssignWorkDirty(true);
 
 			}
-			if (GET_PLAYER(pWorkingCity->getOwnerINLINE()).isAnyImprovementSpecialistThreshold())	// ImprovementSpecialistThresholds of the traits (added by Trait Workshop)
+			// ImprovementSpecialistThresholds and FreeCitizenPlots (CityEffects) of the traits (added by Trait Workshop)
+			if (GET_PLAYER(pWorkingCity->getOwnerINLINE()).isAnyImprovementSpecialistThreshold() || pWorkingCity->getFreeCitizens() > 0)
 			{
 				pWorkingCity->AI_setAssignWorkDirty(true);
 			}

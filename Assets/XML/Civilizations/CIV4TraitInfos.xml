@@ -2584,6 +2584,58 @@
 				<MessageText>TXT_KEY_TRAIT_TEST_WAR_DIPLOMACY_MESSAGE</MessageText>
 			</ProvokeWar>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_FRESH_WATER</Type>
+			<Description>TXT_KEY_TRAIT_TEST_FRESH_WATER</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_FRESH_WATER_SHORT</ShortDescription>
+			<CityEffects>
+				<CityEffect>
+					<CityCondition>
+						<bCapital>1</bCapital>
+					</CityCondition>
+					<bFreshWater>1</bFreshWater>
+				</CityEffect>
+				<CityEffect>
+					<CityCondition>
+						<iMinPopulation>3</iMinPopulation>
+					</CityCondition>
+					<bAddsFreshWater>1</bAddsFreshWater>
+				</CityEffect>
+				<CityEffect>
+					<CityCondition>
+						<bFreshWater>1</bFreshWater>
+					</CityCondition>
+					<iHappiness>2</iHappiness>
+				</CityEffect>
+			</CityEffects>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_FREE_CITIZEN</Type>
+			<Description>TXT_KEY_TRAIT_TEST_FREE_CITIZEN</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_FREE_CITIZEN_SHORT</ShortDescription>
+			<CityEffects>
+				<CityEffect>
+					<iFreeCitizen>2</iFreeCitizen>
+					<FreeCitizenPlots>
+						<bUnimproved>1</bUnimproved>
+						<Improvements>
+							<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
+						</Improvements>
+					</FreeCitizenPlots>
+				</CityEffect>
+				<CityEffect>
+					<CityCondition>
+						<iMinPopulation>4</iMinPopulation>
+					</CityCondition>
+					<iFreeCitizen>1</iFreeCitizen>
+					<FreeCitizenPlots>
+						<Improvements>
+							<ImprovementType>IMPROVEMENT_COTTAGE</ImprovementType>
+						</Improvements>
+					</FreeCitizenPlots>
+				</CityEffect>
+			</CityEffects>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
 			<Type>TRAIT_BUSHIDO</Type>

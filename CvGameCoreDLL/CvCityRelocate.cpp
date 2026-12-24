@@ -288,6 +288,7 @@ void CvCity::beginMapWrapChange()
 	}
 
 	updateAqueduct(true);	// LongAqueduct of the traits: found again in endMapWrapChange
+	updateFreshWaterEffect(true);	// CityEffects/bAddsFreshWater of the traits: again with updateCityEffects
 
 	changeCityPlotRadiusCounts(this, -1);
 }
@@ -363,6 +364,7 @@ bool CvCity::relocate(DirectionTypes eDirection)
 	}
 
 	updateAqueduct(true);	// LongAqueduct of the traits: found again below
+	updateFreshWaterEffect(true);	// CityEffects/bFreshWater of the traits: again with updateCityEffects below
 
 	// The culture range is counted around the new plot before it is taken away around the old one, so the plots in both
 	// ranges keep their owner
@@ -645,8 +647,9 @@ int CvCityAI::AI_relocateSiteValue(const CvPlot* pCenter) const
 	}
 	iTotal += iValue * 4;
 
-	// Fresh water as a grassland worked (health, irrigation), the coast (harbor, ships, sea trade) and hills (defense)
-	if (pCenter->isFreshWater())
+	// Fresh water as a grassland worked (health, irrigation; the city may have its own, wherever it stands), the coast (harbor,
+	// ships, sea trade) and hills (defense)
+	if (pCenter->isFreshWater() || isFreshWaterCity(false))
 	{
 		iTotal += 24;
 	}

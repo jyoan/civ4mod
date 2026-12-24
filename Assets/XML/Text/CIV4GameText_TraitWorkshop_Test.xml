@@ -3009,4 +3009,58 @@
 		<Spanish>%s1 has sent the test telegram, and %s2 declares war!</Spanish>
 		<Japanese>%s1&#12364;&#26908;&#35388;&#29992;&#12398;&#38651;&#22577;&#12434;&#36865;&#12426;&#12289;%s2&#12364;&#23459;&#25126;&#12434;&#24067;&#21578;&#12375;&#12414;&#12375;&#12383;&#65281;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_FRESH_WATER</Tag>
+		<English>Test Trait (Fresh Water)</English>
+		<French>Test Trait (Fresh Water)</French>
+		<German>Test Trait (Fresh Water)</German>
+		<Italian>Test Trait (Fresh Water)</Italian>
+		<Spanish>Test Trait (Fresh Water)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#28129;&#27700;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_FRESH_WATER_SHORT</Tag>
+		<English>Fresh Water</English>
+		<French>Fresh Water</French>
+		<German>Fresh Water</German>
+		<Italian>Fresh Water</Italian>
+		<Spanish>Fresh Water</Spanish>
+		<Japanese>&#28129;&#27700;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_FRESH_WATER</Tag>
+		<English>Test Civic (Fresh Water)</English>
+		<French>Test Civic (Fresh Water)</French>
+		<German>Test Civic (Fresh Water)</German>
+		<Italian>Test Civic (Fresh Water)</Italian>
+		<Spanish>Test Civic (Fresh Water)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#28129;&#27700;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_FREE_CITIZEN</Tag>
+		<English>Test Trait (Free Citizens)</English>
+		<French>Test Trait (Free Citizens)</French>
+		<German>Test Trait (Free Citizens)</German>
+		<Italian>Test Trait (Free Citizens)</Italian>
+		<Spanish>Test Trait (Free Citizens)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#28961;&#20767;&#12398;&#24066;&#27665;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_FREE_CITIZEN_SHORT</Tag>
+		<English>Free Citizens</English>
+		<French>Free Citizens</French>
+		<German>Free Citizens</German>
+		<Italian>Free Citizens</Italian>
+		<Spanish>Free Citizens</Spanish>
+		<Japanese>&#24066;&#27665;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_FREE_CITIZEN</Tag>
+		<English>Test Civic (Free Citizens)</English>
+		<French>Test Civic (Free Citizens)</French>
+		<German>Test Civic (Free Citizens)</German>
+		<Italian>Test Civic (Free Citizens)</Italian>
+		<Spanish>Test Civic (Free Citizens)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#28961;&#20767;&#12398;&#24066;&#27665;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>
