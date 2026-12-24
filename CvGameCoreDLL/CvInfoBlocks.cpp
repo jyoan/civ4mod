@@ -1376,6 +1376,7 @@ void CvCivicInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bNoForcedCivics, "bNoForcedCivics");
 	pXML->GetChildXmlValByName(&m_bClosedBorders, "bClosedBorders");
 	pXML->GetChildXmlValByName(&m_bHiddenTerritory, "bHiddenTerritory");
+	m_kFoodProduction.read(pXML);	// FoodProduction (added by Trait Workshop)
 
 	pXML->SetVariableListTagPair(&m_piUnitCombatFreeExperience, "UnitCombatFreeExperiences", sizeof(GC.getUnitCombatInfo((UnitCombatTypes)0)), GC.getNumUnitCombatInfos());
 	pXML->SetVariableListTagPair(&m_piUnitCombatProductionModifier, "UnitCombatProductionModifiers", sizeof(GC.getUnitCombatInfo((UnitCombatTypes)0)), GC.getNumUnitCombatInfos());
@@ -1539,11 +1540,18 @@ void CvCivicInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag)
 	{
 		m_kEvents.read(stream, ACTION_OWNER_CIVIC, (uiFlag > 12));
 	}
+
+	// uiFlag < 14: cache written before FoodProduction existed (added by Trait Workshop)
+	m_kFoodProduction = FoodProductionItems();
+	if (uiFlag > 13)
+	{
+		m_kFoodProduction.read(stream);
+	}
 }
 
 void CvCivicInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag=13;	// 13: iAIValue of the Actions, 12: CvInfoEvents (the Python hooks and the Actions), 5: FreeTraits, 6: changes per angry citizen and per unhealthiness, 7: ReplacedCivic, 8: Python hooks, 9: bNoForcedCivics, 10: bClosedBorders and bHiddenTerritory, 11: DisableTraits (added by Trait Workshop)
+	uint uiFlag=14;	// 14: FoodProduction, 13: iAIValue of the Actions, 12: CvInfoEvents (the Python hooks and the Actions), 5: FreeTraits, 6: changes per angry citizen and per unhealthiness, 7: ReplacedCivic, 8: Python hooks, 9: bNoForcedCivics, 10: bClosedBorders and bHiddenTerritory, 11: DisableTraits (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(GC.getNumUnitCombatInfos(), m_piUnitCombatFreeExperience);
@@ -1563,6 +1571,7 @@ void CvCivicInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	stream->Write(m_bHiddenTerritory);
 	writePrereqOrTraits(stream, m_aiDisableTraits);
 	m_kEvents.write(stream);
+	m_kFoodProduction.write(stream);
 }
 
 // --- CvBuildingInfo

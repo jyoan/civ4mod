@@ -176,7 +176,7 @@ A node with the conditions of conscription. The conditions come from `GlobalDefi
 
 ### TraitInfo/bMilitaryFoodProduction
 
-- Value: boolean. The trait version of the civic tag: spare food goes to the production of military units. Applied at the start of the game ("start").
+- Value: boolean. The trait version of the civic tag: spare food goes to the production of military units. Applied at the start of the game ("start"). For other units, buildings, world wonders and projects, see `FoodProduction` ([trait-rules.md](trait-rules.md)).
 
 ### TraitInfo/iBaseFreeUnits, iBaseFreeMilitaryUnits, iFreeUnitsPopulationPercent, iFreeMilitaryUnitsPopulationPercent, iGoldPerUnit, iGoldPerMilitaryUnit, iCorporationMaintenanceModifier, iMaintenanceModifier
 

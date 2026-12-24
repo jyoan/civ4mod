@@ -2203,9 +2203,45 @@ void CvGameTextMgr::parseCivicInfoTraitRules(CvWStringBuffer& szHelpText, CivicT
 	}
 }
 
-// parseCivicInfo: the unit combat tags and the misery changes of the civic
+// The line of FoodProduction of a trait or a civic (added by Trait Workshop): "Surplus food also goes into units, World Wonders". The
+// names of the items are those of Hurrys. Empty without the tag
+CvWString getFoodProductionText(const FoodProductionItems& kItems)
+{
+	CvWString szItems;
+
+	if (!kItems.isAny())
+	{
+		return szItems;
+	}
+
+	if (kItems.bUnits)
+	{
+		szItems += gDLL->getText("TXT_KEY_TRAIT_HURRY_TARGET_UNITS");
+	}
+	if (kItems.bBuildings)
+	{
+		szItems += (szItems.empty() ? L"" : L", ") + gDLL->getText("TXT_KEY_TRAIT_HURRY_TARGET_BUILDINGS");
+	}
+	if (kItems.bWorldWonders)
+	{
+		szItems += (szItems.empty() ? L"" : L", ") + gDLL->getText("TXT_KEY_TRAIT_HURRY_TARGET_WORLD_WONDERS");
+	}
+	if (kItems.bNationalWonders)
+	{
+		szItems += (szItems.empty() ? L"" : L", ") + gDLL->getText("TXT_KEY_TRAIT_HURRY_TARGET_NATIONAL_WONDERS");
+	}
+	if (kItems.bProjects)
+	{
+		szItems += (szItems.empty() ? L"" : L", ") + gDLL->getText("TXT_KEY_FOOD_PRODUCTION_PROJECTS");
+	}
+
+	return gDLL->getText("TXT_KEY_FOOD_PRODUCTION", szItems.GetCString());
+}
+
+// parseCivicInfo: the unit combat tags, the misery changes and FoodProduction of the civic
 void CvGameTextMgr::parseCivicInfoUnitCombats(CvWStringBuffer& szHelpText, CivicTypes eCivic)
 {
+	CvWString szFoodProduction;
 	int iI;
 
 	//	UnitCombatFreeExperiences / UnitCombatProductionModifiers (building text keys)
@@ -2239,6 +2275,14 @@ void CvGameTextMgr::parseCivicInfoUnitCombats(CvWStringBuffer& szHelpText, Civic
 
 	//	AngryYieldChanges and the like (added by Trait Workshop)
 	buildMiseryChangesString(szHelpText, GC.getCivicInfo(eCivic).getAngryYieldChangeArray(), GC.getCivicInfo(eCivic).getAngryCommerceChangeArray(), GC.getCivicInfo(eCivic).getUnhealthyYieldChangeArray(), GC.getCivicInfo(eCivic).getUnhealthyCommerceChangeArray(), false);
+
+	//	FoodProduction (added by Trait Workshop)
+	szFoodProduction = getFoodProductionText(GC.getCivicInfo(eCivic).getFoodProductionItems());
+	if (!szFoodProduction.empty())
+	{
+		szHelpText.append(NEWLINE);
+		szHelpText.append(szFoodProduction);
+	}
 
 	//	UpgradeAnywhereUnitCombats
 	for (iI = 0; iI < GC.getNumUnitCombatInfos(); ++iI)

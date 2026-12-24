@@ -374,6 +374,34 @@ A node that stops obsolescence.
 </Hurrys>
 ```
 
+### TraitInfo/FoodProduction (also in CivicInfo, v3)
+
+- Value: a node with these flags. Optional. You can write several; any of them is enough. The flags of `Hurry` (`bUnitsOnly` and so on) narrow what it is for; these flags add to it (without any, there is no effect).
+
+| Tag | What is built with the surplus food |
+|---|---|
+| `bUnits` | All units. |
+| `bBuildings` | All buildings (wonders too). |
+| `bWorldWonders` | World wonders. |
+| `bNationalWonders` | National wonders. |
+| `bProjects` | Projects. |
+
+- While a city builds one of these, its surplus food is added to the production, as the base game does for settlers and workers. Each food gives 1 production, and the production modifiers do not apply to it. The city does not grow meanwhile (the stored food stays).
+- For military units only, use `bMilitaryFoodProduction` of the base game.
+- The number of turns shown, the automatic assignment of the citizens and the estimates of the AI also count the food.
+- With `bUnits` or `bBuildings`, a city never grows while it builds something. Limited to world wonders, for example, it becomes a choice of where and when to build.
+- It is tested each time: when the player gains or loses the trait or changes the civic, it switches at once.
+- A city of the AI does not begin a building or project with food while its population is below 4 and it can still grow. The AI gives this tag of a civic no value (add some with `iAIWeight`).
+- The text shows, for example, "Surplus food also goes into World Wonders (the city does not grow meanwhile)".
+- Python: `isFoodProductionUnits()`, `isFoodProductionBuildings()`, `isFoodProductionWorldWonders()`, `isFoodProductionNationalWonders()` and `isFoodProductionProjects()` of `CvTraitInfo` and `CvCivicInfo`, `CyCity.isBuildingFoodProduction(iBuilding)`, `isProjectFoodProduction(iProject)`.
+
+```xml
+<FoodProduction>
+	<bWorldWonders>1</bWorldWonders>
+	<bProjects>1</bProjects>
+</FoodProduction>
+```
+
 ### TraitInfo/LockedImprovements
 
 - Value: a list of `<ImprovementType>`. Optional.

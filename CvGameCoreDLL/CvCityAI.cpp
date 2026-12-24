@@ -2445,7 +2445,7 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 				if (!isHuman() || (GC.getUnitInfo(eLoopUnit).getDefaultUnitAIType() == eUnitAI))
 				{
 				    
-					if (!(bGrowMore && isFoodProduction(eLoopUnit)))
+					if (!(bGrowMore && GC.getUnitInfo(eLoopUnit).isFoodProduction()))	// changed by Trait Workshop: not the units that only the traits and the civics build with food (the defenders)
 					{
 						if (canTrain(eLoopUnit))
 						{
@@ -2476,7 +2476,7 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 				if (!isHuman() || (GC.getUnitInfo(eLoopUnit).getDefaultUnitAIType() == eUnitAI))
 				{
 				    
-					if (!(bGrowMore && isFoodProduction(eLoopUnit)))
+					if (!(bGrowMore && GC.getUnitInfo(eLoopUnit).isFoodProduction()))	// changed by Trait Workshop: not the units that only the traits and the civics build with food (the defenders)
 					{
 						if (canTrain(eLoopUnit))
 						{
@@ -2681,7 +2681,7 @@ BuildingTypes CvCityAI::AI_bestBuildingThreshold(int iFocusFlags, int iMaxTurns,
 				{
 					if ((eIgnoreAdvisor == NO_ADVISOR) || (GC.getBuildingInfo(eLoopBuilding).getAdvisorType() != eIgnoreAdvisor))
 					{
-						if (canConstruct(eLoopBuilding))
+						if (canConstruct(eLoopBuilding) && !(isFoodProduction(eLoopBuilding) && AI_isGrowBeforeFoodProduction()))	// AI_isGrowBeforeFoodProduction added by Trait Workshop
 						{
 							iValue = AI_buildingValueThreshold(eLoopBuilding, iFocusFlags, iMinThreshold);
 
@@ -4231,7 +4231,7 @@ ProjectTypes CvCityAI::AI_bestProject()
 
 	for (iI = 0; iI < GC.getNumProjectInfos(); iI++)
 	{
-		if (canCreate((ProjectTypes)iI))
+		if (canCreate((ProjectTypes)iI) && !(isFoodProduction((ProjectTypes)iI) && AI_isGrowBeforeFoodProduction()))	// AI_isGrowBeforeFoodProduction added by Trait Workshop
 		{
 			iValue = AI_projectValue((ProjectTypes)iI);
 

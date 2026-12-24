@@ -213,6 +213,29 @@
 - 説明文 `TXT_KEY_TRAIT_HURRY`（「社会制度なしで資金による緊急生産ができる（ユニット）：費用-25%、緊急生産したユニットの経験値+3」。対象は `TXT_KEY_TRAIT_HURRY_TARGET_*`、補正は `TXT_KEY_TRAIT_HURRY_COST` / `_IGNORE_COST` / `_EXPERIENCE`）。
 - Python は `CvTraitInfo.getNumHurrys()` / `getHurryType(i)` / `getHurryCostModifier(i)` / `getHurryExperience(i)`、`CyPlayer.isTraitHurry(eHurry, eUnit, eBuilding)` / `getTraitHurryCostModifier(eHurry, eUnit, eBuilding)` / `getTraitHurryExperience(eHurry, eUnit)`
 
+## `TraitInfo/FoodProduction`（`CivicInfo` にも同名タグ）
+
+- ファイル: `CIV4TraitInfos.xml`・`CIV4CivicInfos.xml`
+- 2026-12-24。クメールの指導者の「余剰食料による造営」のために、BtS の社会制度の `bMilitaryFoodProduction`（余った食料を軍事ユニットの生産に回す）を、ほかの生産にも広げたもの。
+- 中に書くフラグ（どれも真偽、既定 0。いくつ書いてもよく、どれかに当てはまればよい）: `bUnits`（すべてのユニット）・`bBuildings`（すべての建造物。遺産も入る）・`bWorldWonders`（世界遺産）・`bNationalWonders`（国家遺産）・`bProjects`（プロジェクト）。軍事ユニットだけなら `bMilitaryFoodProduction`（`docs/tags/trait-military.md`）。
+- フラグの名前は、わざと `Hurrys` の `bUnitsOnly` などと違えてある。`Hurry` はフラグがなければすべてが対象で、フラグは対象を絞る（だから `Only`）。`FoodProduction` はフラグがなければ何も対象にならず、フラグは対象を足す。
+- 効き方は、開拓者・労働者（ユニットの `bFood`）と同じ BtS の仕組み:
+  - 作っている間、余った食料 1 つが生産力 1 になる。食料の分に生産の % は掛からない（`CvCity::getProductionDifference`）。
+  - その間、都市は成長しない（`foodDifference` は 0 以下になる）。貯めた食料は減らない。食料が足りなければ、いつもどおり飢える。
+  - 市民の自動の割り当ては、食料も生産力とみなす。作るものが変わると割り当て直す。
+  - 都市画面の「食料 + 生産力」の表示と、生産の内訳の食料の行も BtS のまま出る。
+- 判定は `CvCity::isFoodProduction()`（先頭の注文）と、`isFoodProduction(BuildingTypes)`・`isFoodProduction(ProjectTypes)`。`CvPlayer::isFoodProductionUnits()`・`isFoodProductionBuilding()`・`isFoodProductionProjects()` が、持っている志向と採用中の社会制度をそのつど見る。何も保存しないので、志向を得る・失う、社会制度を変えるとすぐに切り替わる。
+- 完成までのターン数（`getProductionTurnsLeft`）にも食料が入るので、一覧の表示と AI の見積もりが短くなる。
+- `bUnits` と `bBuildings` を付けた文明は、都市がほとんど成長しなくなる（何かを作っている間は育たない）。`bWorldWonders` などに絞るか、短い間だけの社会制度に付けるとよい。
+- 「一度に複数の生産」のオプション（`GAMEOPTION_MULTIPLE_PRODUCTION`）では、食料を使うものは、その前に完成したものも食料を使っていたときだけ、同じターンに続けて作る。
+- AI:
+  - 人口 4 未満で、まだ育つ都市（食料・幸福・健康・良いタイルに余裕がある）は、食料を使う建造物とプロジェクトを選ばず、先に育つ（`CvCityAI::AI_isGrowBeforeFoodProduction`。`AI_bestBuildingThreshold`・`AI_bestProject`）。
+  - BtS の「育てたい小さい都市では、食料を使うユニットを選ばない」（`AI_bestUnitAI` の `bGrowMore`）は、`bFood` のユニットだけに変えた。志向や社会制度のせいで食料を使うユニットまで避けると、小さい都市が守備のユニットを作らなくなるため。`bMilitaryFoodProduction` の軍事ユニットも同じ。
+  - AI は、社会制度のこのタグを価値に数えない（BtS の `bMilitaryFoodProduction` も 0）。要るなら `iAIWeight` で足す。
+- 説明文 `TXT_KEY_FOOD_PRODUCTION`（「余った食料も世界遺産の生産力になる（その間、都市は成長しない）」。対象の名前は `TXT_KEY_TRAIT_HURRY_TARGET_*` と `TXT_KEY_FOOD_PRODUCTION_PROJECTS`）。
+- キャッシュの形式: `CvCivicInfo` `uiFlag=14`。
+- Python: `CvTraitInfo`・`CvCivicInfo` の `isFoodProductionUnits()`・`isFoodProductionBuildings()`・`isFoodProductionWorldWonders()`・`isFoodProductionNationalWonders()`・`isFoodProductionProjects()`、`CyCity.isBuildingFoodProduction(iBuilding)`・`isProjectFoodProduction(iProject)`（ユニットは BtS の `isUnitFoodProduction(iUnit)`、今の生産は `isFoodProduction()`）
+
 ## `TraitInfo/NoTechProcesses`
 
 - ファイル: `CIV4TraitInfos.xml`

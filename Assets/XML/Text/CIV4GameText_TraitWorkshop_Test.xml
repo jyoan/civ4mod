@@ -3063,4 +3063,40 @@
 		<Spanish>Test Civic (Free Citizens)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#28961;&#20767;&#12398;&#24066;&#27665;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_FOOD_PRODUCTION</Tag>
+		<English>Test Trait (Food Production)</English>
+		<French>Test Trait (Food Production)</French>
+		<German>Test Trait (Food Production)</German>
+		<Italian>Test Trait (Food Production)</Italian>
+		<Spanish>Test Trait (Food Production)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#39135;&#26009;&#12395;&#12424;&#12427;&#29983;&#29987;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_FOOD_PRODUCTION_SHORT</Tag>
+		<English>Food Production</English>
+		<French>Food Production</French>
+		<German>Food Production</German>
+		<Italian>Food Production</Italian>
+		<Spanish>Food Production</Spanish>
+		<Japanese>&#39135;&#26009;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_FOOD_PRODUCTION</Tag>
+		<English>Test Civic (Food Production)</English>
+		<French>Test Civic (Food Production)</French>
+		<German>Test Civic (Food Production)</German>
+		<Italian>Test Civic (Food Production)</Italian>
+		<Spanish>Test Civic (Food Production)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#39135;&#26009;&#12395;&#12424;&#12427;&#29983;&#29987;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_FOOD_BUILDINGS</Tag>
+		<English>Test Civic (Food for Buildings)</English>
+		<French>Test Civic (Food for Buildings)</French>
+		<German>Test Civic (Food for Buildings)</German>
+		<Italian>Test Civic (Food for Buildings)</Italian>
+		<Spanish>Test Civic (Food for Buildings)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#39135;&#26009;&#12395;&#12424;&#12427;&#24314;&#36896;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

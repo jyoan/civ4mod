@@ -118,6 +118,8 @@ public:
 
 	bool isFoodProduction() const;																								// Exposed to Python
 	bool isFoodProduction(UnitTypes eUnit) const;																	// Exposed to Python
+	bool isFoodProduction(BuildingTypes eBuilding) const;	// Exposed to Python (added by Trait Workshop): FoodProduction of the traits and the civics
+	bool isFoodProduction(ProjectTypes eProject) const;	// Exposed to Python (added by Trait Workshop)
 	int getFirstUnitOrder(UnitTypes eUnit) const;																	// Exposed to Python
 	int getFirstBuildingOrder(BuildingTypes eBuilding) const;											// Exposed to Python
 	int getFirstProjectOrder(ProjectTypes eProject) const;												// Exposed to Python

@@ -4,13 +4,14 @@
 //
 // Help text helpers shared by CvGameTextMgr.cpp and CvGameTextMgrTrait.cpp. getBuildResultDescription is defined in
 // CvGameTextMgr.cpp; getLinkText, getConditionalFreeTraitConditions, getCityConditionNames, getCityConditionText and
-// formatHundredths in CvGameTextMgrTrait.cpp.
+// formatHundredths in CvGameTextMgrTrait.cpp; getFoodProductionText in CvGameTextMgrTags.cpp.
 
 #ifndef CV_GAME_TEXT_MGR_UTILS_H
 #define CV_GAME_TEXT_MGR_UTILS_H
 
 struct ConditionalFreeTrait;
 struct CityCondition;
+struct FoodProductionItems;
 
 // What the build makes: the improvement, the route, or the build itself
 const wchar* getBuildResultDescription(const CvBuildInfo& kBuild);
@@ -24,6 +25,8 @@ CvWString getCityConditionNames(const CityCondition& kCondition);
 CvWString getCityConditionText(const CityCondition& kCondition);
 // A value in 1/100 with its sign: "+1" or "+0.50" (added by Trait Workshop)
 CvWString formatHundredths(int iValue);
+// The line of FoodProduction of a trait or a civic: "Surplus food also goes into World Wonders" (added by Trait Workshop); empty without it
+CvWString getFoodProductionText(const FoodProductionItems& kItems);
 
 // FontSymbolOf of the religions and the corporations (added by Trait Workshop; see CvGameTextMgrTags.cpp): the religion or the
 // corporation whose symbols an item uses, or NO_RELIGION / NO_CORPORATION if it has symbols of its own in the font

@@ -1072,6 +1072,17 @@
 	<ElementType name="Hurrys" content="eltOnly">
 		<element type="Hurry" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="bUnits" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bBuildings" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bNationalWonders" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bProjects" content="textOnly" dt:type="boolean"/>
+	<ElementType name="FoodProduction" content="eltOnly">
+		<element type="bUnits" minOccurs="0"/>
+		<element type="bBuildings" minOccurs="0"/>
+		<element type="bWorldWonders" minOccurs="0"/>
+		<element type="bNationalWonders" minOccurs="0"/>
+		<element type="bProjects" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="bLongCountCalendar" content="textOnly" dt:type="boolean"/>
 	<!-- Trait tags: Abilities of the techs (given to the team) -->
 	<ElementType name="bOpenBordersTrading" content="textOnly" dt:type="boolean"/>
@@ -2057,6 +2068,7 @@
 		<element type="FreeTechs" minOccurs="0"/>
 		<element type="NoTechProcesses" minOccurs="0"/>
 		<element type="Hurrys" minOccurs="0"/>
+		<element type="FoodProduction" minOccurs="0"/>
 		<element type="bLongCountCalendar" minOccurs="0"/>
 		<!-- Abilities of the techs (given to the team) -->
 		<element type="Abilities" minOccurs="0"/>

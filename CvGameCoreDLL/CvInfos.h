@@ -1835,6 +1835,23 @@ protected:
 
 };
 
+// FoodProduction of a trait or a civic (added by Trait Workshop): what the cities build with their surplus food, too, as BtS does with
+// the units with bFood (settlers and workers). bMilitaryFoodProduction is the same for the military units
+struct FoodProductionItems
+{
+	bool bUnits;
+	bool bBuildings;			// the wonders, too
+	bool bWorldWonders;
+	bool bNationalWonders;
+	bool bProjects;
+
+	FoodProductionItems();		// nothing
+	bool isAny() const;
+	void read(CvXMLLoadUtility* pXML);
+	void read(FDataStreamBase* pStream);
+	void write(FDataStreamBase* pStream) const;
+};
+
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //
 //  class : CvCivicInfo
@@ -1951,6 +1968,13 @@ public:
 	bool isNoForcedCivics() const;	// Exposed to Python: bNoForcedCivics (added by Trait Workshop)
 	bool isClosedBorders() const;	// Exposed to Python: bClosedBorders (added by Trait Workshop)
 	bool isHiddenTerritory() const;	// Exposed to Python: bHiddenTerritory (added by Trait Workshop)
+	// FoodProduction (added by Trait Workshop): what the cities build with the surplus food, too
+	const FoodProductionItems& getFoodProductionItems() const;
+	bool isFoodProductionUnits() const;	// Exposed to Python
+	bool isFoodProductionBuildings() const;	// Exposed to Python
+	bool isFoodProductionWorldWonders() const;	// Exposed to Python
+	bool isFoodProductionNationalWonders() const;	// Exposed to Python
+	bool isFoodProductionProjects() const;	// Exposed to Python
 	int getBuildingHappinessChanges(int i) const;				// Exposed to Python
 	int getBuildingHealthChanges(int i) const;				// Exposed to Python
 	int getFeatureHappinessChanges(int i) const;				// Exposed to Python
@@ -2035,6 +2059,7 @@ protected:
 	bool m_bNoForcedCivics;	// added by Trait Workshop
 	bool m_bClosedBorders;	// added by Trait Workshop
 	bool m_bHiddenTerritory;	// added by Trait Workshop
+	FoodProductionItems m_kFoodProduction;	// added by Trait Workshop
 	int* m_piCapitalCommerceModifier;
 	int* m_piAngryYieldChange;
 	int* m_piAngryCommerceChange;
@@ -5798,6 +5823,13 @@ public:
 	int getConscriptPopAngerChange() const;	// Exposed to Python (added by Trait Workshop)
 	int getConscriptAngerLengthPercent() const;	// Exposed to Python (added by Trait Workshop)
 	bool isMilitaryFoodProduction() const;	// Exposed to Python (added by Trait Workshop)
+	// FoodProduction (added by Trait Workshop): what the cities build with the surplus food, too
+	const FoodProductionItems& getFoodProductionItems() const;
+	bool isFoodProductionUnits() const;	// Exposed to Python
+	bool isFoodProductionBuildings() const;	// Exposed to Python
+	bool isFoodProductionWorldWonders() const;	// Exposed to Python
+	bool isFoodProductionNationalWonders() const;	// Exposed to Python
+	bool isFoodProductionProjects() const;	// Exposed to Python
 	int getHealRateChange() const;	// Exposed to Python (added by Trait Workshop)
 	int getDomainFreeExperience(int iDomain) const;	// Exposed to Python (added by Trait Workshop)
 	int getDomainProductionModifier(int iDomain) const;	// Exposed to Python (added by Trait Workshop)
@@ -6282,6 +6314,7 @@ protected:
 	int m_iConscriptPopAngerChange;	// added by Trait Workshop
 	int m_iConscriptAngerLengthPercent;	// added by Trait Workshop
 	bool m_bMilitaryFoodProduction;	// added by Trait Workshop
+	FoodProductionItems m_kFoodProduction;	// added by Trait Workshop
 	int m_iHealRateChange;	// added by Trait Workshop
 	std::vector<int> m_aiDomainFreeExperience;	// added by Trait Workshop: [domain], empty when not set
 	std::vector<int> m_aiDomainProductionModifier;	// added by Trait Workshop: [domain], empty when not set

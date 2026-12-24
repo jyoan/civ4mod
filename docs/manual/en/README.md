@@ -27,7 +27,7 @@ A trait (`TraitInfo` in `CIV4TraitInfos.xml`) is the main place for new effects.
 | [trait-territory.md](trait-territory.md) | Regions (New World, overseas, distant), terrain and features, movement, barbarians, discovering resources, starting positions. |
 | [trait-religion.md](trait-religion.md) | Religions of a city, missionaries, the spread of religions, unhappiness from foreign culture. |
 | [trait-diplomacy.md](trait-diplomacy.md) | Information about other civilizations, espionage before the first contact, attitude of the AI, trade (including deals), vassals, lending units, resolutions of the Apostolic Palace and the United Nations (excommunication and crusades). |
-| [trait-rules.md](trait-rules.md) | Civics, technology, obsolescence, unique units, hurrying, random events, other rules of the game. |
+| [trait-rules.md](trait-rules.md) | Civics, technology, obsolescence, unique units, hurrying, production with surplus food, random events, other rules of the game. |
 | [actions.md](actions.md) | `Actions`: effects of traits, units, promotions, buildings, technologies, civics, religions, corporations, projects and improvements at an event (a city is founded, war is declared, a combat is won, the unit moves...), written only in XML. Also the list of the Python hooks of units and promotions. Start here before you write Python. |
 | [trait-hooks.md](trait-hooks.md) | Python hooks (`PyOn...`), the common functions of `CvHookUtils.py`, temporary traits and counters, great people by the calendar, treaty zones, `ConditionalFreeTraits`. |
 

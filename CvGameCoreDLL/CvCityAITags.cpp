@@ -1,7 +1,8 @@
 // CvCityAITags.cpp (added by Trait Workshop)
 //
 // The other functions of CvCityAI added by Trait Workshop: the AI values of a city for the tags of the mod (the free
-// specialists of the improvements, the great people points of the specialists, the feature yields of the buildings).
+// specialists of the improvements, the great people points of the specialists, the feature yields of the buildings, the
+// surplus food in the production).
 
 #include "CvGameCoreDLL.h"
 #include "CvGlobals.h"
@@ -71,4 +72,16 @@ int CvCityAI::AI_improvementSpecialistValue(ImprovementTypes eImprovement) const
 int CvCityAI::AI_traitGreatPeopleValue(SpecialistTypes eSpecialist)
 {
 	return GET_PLAYER(getOwnerINLINE()).getSpecialistGreatPeoplePoints(eSpecialist) * (AI_isEmphasizeGreatPeople() ? 20 : 4);
+}
+
+// AI_bestBuildingThreshold and AI_bestProject: FoodProduction of the traits and the civics (added by Trait Workshop). What is built with
+// the surplus food stops the growth, so a small city that still can grow, as bGrowMore of AI_bestUnitAI sees it, waits with it
+bool CvCityAI::AI_isGrowBeforeFoodProduction()
+{
+	if (getPopulation() >= 4 || getYieldRate(YIELD_FOOD) <= foodConsumption())
+	{
+		return false;
+	}
+
+	return (angryPopulation(1) == 0 && healthRate(false, 1) == 0 && AI_countGoodTiles(true, false, 100) >= getPopulation());
 }

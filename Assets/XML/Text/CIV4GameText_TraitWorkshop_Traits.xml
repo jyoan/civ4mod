@@ -1785,6 +1785,24 @@
 		<Japanese>[ICON_BULLET]%s2_Bonus&#12434;&#20351;&#12360;&#12427;&#37117;&#24066;&#12391;&#19990;&#30028;&#36986;&#29987;&#12398;[ICON_PRODUCTION]%D1%%</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_FOOD_PRODUCTION</Tag>
+		<English>[ICON_BULLET]Surplus [ICON_FOOD] also goes into %s1_Items (the city does not grow meanwhile)</English>
+		<French>[ICON_BULLET]Surplus [ICON_FOOD] also goes into %s1_Items (the city does not grow meanwhile)</French>
+		<German>[ICON_BULLET]Surplus [ICON_FOOD] also goes into %s1_Items (the city does not grow meanwhile)</German>
+		<Italian>[ICON_BULLET]Surplus [ICON_FOOD] also goes into %s1_Items (the city does not grow meanwhile)</Italian>
+		<Spanish>[ICON_BULLET]Surplus [ICON_FOOD] also goes into %s1_Items (the city does not grow meanwhile)</Spanish>
+		<Japanese>[ICON_BULLET]&#20313;&#12387;&#12383;[ICON_FOOD]&#12418;%s1_Items&#12398;[ICON_PRODUCTION]&#12395;&#12394;&#12427;&#65288;&#12381;&#12398;&#38291;&#12289;&#37117;&#24066;&#12399;&#25104;&#38263;&#12375;&#12394;&#12356;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FOOD_PRODUCTION_PROJECTS</Tag>
+		<English>projects</English>
+		<French>projects</French>
+		<German>projects</German>
+		<Italian>projects</Italian>
+		<Spanish>projects</Spanish>
+		<Japanese>&#12503;&#12525;&#12472;&#12455;&#12463;&#12488;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_HURRY</Tag>
 		<English>[ICON_BULLET]Without the civic: %s1_Hurry%s2_Targets%s3_Extras</English>
 		<French>[ICON_BULLET]Without the civic: %s1_Hurry%s2_Targets%s3_Extras</French>

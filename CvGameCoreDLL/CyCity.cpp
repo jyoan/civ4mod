@@ -2426,3 +2426,14 @@ int CyCity::getAbsorbedBonus(int /*BonusTypes*/ eIndex)
 {
 	return m_pCity ? m_pCity->getAbsorbedBonus((BonusTypes)eIndex) : -1;
 }
+
+// FoodProduction of the traits and the civics (added by Trait Workshop): as isUnitFoodProduction
+bool CyCity::isBuildingFoodProduction(int /*BuildingTypes*/ iBuilding)
+{
+	return m_pCity ? m_pCity->isFoodProduction((BuildingTypes)iBuilding) : false;
+}
+
+bool CyCity::isProjectFoodProduction(int /*ProjectTypes*/ iProject)
+{
+	return m_pCity ? m_pCity->isFoodProduction((ProjectTypes)iProject) : false;
+}
