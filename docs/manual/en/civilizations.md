@@ -31,7 +31,7 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 | [Inca](#inca) | **People of the Andes**<br>Peaks, which nobody uses, become tiles to work. The more mountainous the land, the better. | Huayna Capac: Qhapaq Nan<br>Pachacuti: Tawantinsuyu |
 | [India](#india) | **Many Faiths**<br>All religions are welcome. The more religions a city has, the richer it is. | Asoka: Edicts of Dhamma<br>Gandhi: Satyagraha |
 | [Japan](#japan) | **Bushido**<br>Bushido of Civ5. Damaged units fight at full strength, so the army is strong in long campaigns. | Tokugawa: Sakoku<br>Hideyoshi: Tenkabito |
-| [Khmer](#khmer) | **People of the Jungle**<br>The jungle that others avoid becomes the best land. Jungle cities grow without clearing. | Suryavarman II: Great Temple |
+| [Khmer](#khmer) | **Hydraulic City**<br>A people who master the water to feed themselves. Ring the capital with farms before Civil Service, and work one tile more than the population in every city. | Suryavarman II: no trait of his own (v3) |
 | [Korea](#korea) | **Yangban**<br>Specialists without buildings. An economy of great people and specialists from the start. | Wang Kon: Unification of the Later Three Kingdoms |
 | [Mali](#mali) | **Trans-Saharan Trade**<br>Desert makes wealth. Desert cities that others avoid become rich centers of trade. | Mansa Musa: Golden Pilgrimage |
 | [Maya](#maya) | **Long Count**<br>Great people appear at the turns of the calendar. Reaching Theology before the next turning year is a research goal no other civilization has. | Pacal II: Dense City-States |
@@ -308,13 +308,12 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 
 ## Khmer
 
-**Civilization trait: People of the Jungle** (`TRAIT_JUNGLE_PEOPLE`)
-- Effect: +2 food on jungle, and jungle is not unhealthy. Jungle in your territory counts as a road, and improvements keep the jungle. Starts near jungle.
-- In short: the jungle that others avoid becomes the best land. Jungle cities grow without clearing.
+**Civilization trait: Hydraulic City** (`TRAIT_HYDRAULIC_CITY`, v3)
+- Effect: the city tile of the capital and the eight tiles next to it have fresh water, even without a river or a lake. Every city has one Free Citizen beyond its population, who works a farm or a tile without an improvement. Free Citizens eat no food and cause no unhappiness or unhealthiness.
+- In short: a people who master the water to feed themselves. Ring the capital with farms before Civil Service, and work one tile more than the population in every city.
 
-**Suryavarman II** (Expansive, Creative): **Great Temple** (`TRAIT_GREAT_TEMPLE`)
-- Effect: forests in your territory become jungle with a 1% chance each turn. +5% production of world wonders for each jungle in the area of a city. Starts near jungle.
-- In short: a king who turns forest into jungle and builds great wonders like Angkor Wat. He spreads the land of the People of the Jungle himself.
+**Suryavarman II** (Expansive, Creative)
+- He has no trait of his own for now (the Great Temple of 2.0 was taken out in v3, together with the civilization trait People of the Jungle).
 
 ## Korea
 

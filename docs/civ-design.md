@@ -43,7 +43,7 @@
 | `Pillage/bNoMoveCost`・`Pillage/iHealPercent`・`Pillage/iExperience` の昇進 | ラグナル |
 | `Hurrys`（`bWondersOnly`・`bIgnoreCostModifier`） | 始皇帝 |
 | `FeatureEffects/Routes`・`FeatureEffects/Maintain` の森 | イロコイ（2026-12-24 まではアメリカ先住民） |
-| `FeatureEffects/Routes`・`FeatureEffects/Maintain`・`FeatureEffects/HealthChanges`・`FeatureEffects/YieldChangeList` のジャングル | クメール |
+| `FeatureEffects/Routes`・`FeatureEffects/Maintain`・`FeatureEffects/HealthChanges`・`FeatureEffects/YieldChangeList` のジャングル | 誰も持たない（2026-12-24 まではクメール。ブラジルへ渡す） |
 | 昇進の `TerrainDoubleMoves`・`TerrainDefenses` の砂漠、`StartBias/Terrains` の砂漠、石油の `Reveal/Bonuses`・`StartBias/BonusBiases`・`BonusYieldChanges`、オアシスの `FeatureEffects/YieldChangeList` | アラブ |
 | `bClaimLastReligion`、`PyOnLastReligionClaimed` | アラブ（2026-11-27 に文明の志向を最後の預言者に替えた。上の行のベドウィンは XML に残るが誰も持たない） |
 | `Religion/iHappiness`、`Religion/Commerces`、`Religion/CommercePercents`、`SpecialBuildingNotRequireds` | インド |
@@ -79,7 +79,7 @@
 | `iImprovementUpgradeRateModifier`、`bImprovementUpgradeUnworked` | アメリカ |
 | `Regions/iDistantTradeRouteModifier` | 誰も持たない（2026-11-28 にハトシェプストを `iForeignTradeRouteModifier`・`TradeYieldModifiers` の食料・生産に替えた） |
 | `iCityRadiusChange` | スーリヤヴァルマン2世（アンコールは 2026-11-28 にロシアへ移した）。ロシア |
-| `CityPlotBuildingProductionModifiers` のジャングル・世界遺産、`FeatureEffects/Conversions`（森 → ジャングル）、`StartBias/Features` のジャングル | スーリヤヴァルマン2世 |
+| `CityPlotBuildingProductionModifiers` のジャングル・世界遺産、`FeatureEffects/Conversions`（森 → ジャングル）、`StartBias/Features` のジャングル | 誰も持たない（2026-12-24 まではスーリヤヴァルマン2世。ブラジルへ渡す） |
 | `CityPlotBuildingProductionModifiers` の丘陵・宗教建築 | エチオピア |
 | `GoldenAge/iLandMovesChange`、昇進の `ConditionalCombat/iGoldenAge`、`GoldenAge/UnitClasses`（大将軍）、`GoldenAge/iUnitsChange`、昇進の `ConditionalCombat/iGoldenAgeAdvantage` | ペルシャ |
 | `WorldWonderCommerceChanges` の文化、`iWonderProductionCulturePercent` | ルイ14世 |
@@ -138,6 +138,7 @@
 | 昇進の `ConditionalCombat/iFlatland`・`iHillsAttack`・`iHillsDefense`（平地と丘陵） | スー族 |
 | 昇進の `ConditionalCombat/iInBorders`（自国の領土） | シッティング・ブル |
 | 建物の `FeatureYieldChanges`（森のタイルの生産） | イロコイのロングハウス |
+| `CityEffects` の `bCapital` + `bAddsFreshWater`（首都と隣の 8 タイルの淡水）、`iFreeCitizen`・`FreeCitizenPlots`（無償の市民） | クメール |
 
 ### 新しい志向で決まったこと（2026-11-15）
 
@@ -152,7 +153,8 @@
 | 始皇帝 | 奴隷制なしで、遺産（世界遺産・国家遺産）を人口で緊急生産できる。遺産の人口による緊急生産に追加の費用がかからない（生産 0 のときの +50% と人口を使ったときの不満は残る。2026-11-19 に `Hurrys` へ書き換えたので、追加の費用の無視は人口による緊急生産だけになった。以前は資金による緊急生産にも効いていた） | `Hurrys`（`HURRY_POPULATION`、`bWondersOnly`、`bIgnoreCostModifier`） | 実装済み `TRAIT_CORVEE` |
 | スー族（文明。2026-12-24 にアメリカ先住民から改名） | 大平原の騎手（短縮名「平原」。効果も名前も**仮**）: 騎乗ユニットは、平地（森林・ジャングルのないタイル。平地の都市を含む）での戦闘力 +25%、丘陵での攻撃と防御 -20%。平原と馬の近くから始まりやすい | `FreePromotionSets`（`UNITCOMBAT_MOUNTED` に `PROMOTION_PLAINS_RIDER`）、`StartBias`（`TERRAIN_PLAINS` 10・`BONUS_HORSE` 50） | 実装済み、ゲームで未確認 `TRAIT_PLAINS_RIDERS` |
 | イロコイ（文明。2026-12-24 に追加。志向はアメリカ先住民から移した） | 森の民: 自国の領土の森を道路として扱う（移動と交易網）。施設を作っても森が残る | `FeatureEffects/Routes`（森 → `ROUTE_ROAD`）、`FeatureEffects/Maintain`（森） | 実装済み `TRAIT_FOREST_PEOPLE` |
-| クメール（文明） | ジャングルに特化: 自国の領土のジャングルを道路として扱う。ジャングルの不衛生がなくなる。ジャングルの食料 +2（BtS の -1 と合わせて +1）。施設を作ってもジャングルが残る | `FeatureEffects/Routes`（ジャングル → `ROUTE_ROAD`）、`FeatureEffects/HealthChanges`（ジャングル +25。BtS の -25 と合わせて 0）、`FeatureEffects/YieldChangeList`（ジャングル 食料 +2）、`FeatureEffects/Maintain`（ジャングル） | 実装済み、ゲームで確認済み `TRAIT_JUNGLE_PEOPLE` |
+| クメール（文明。2026-12-24） | 水利都市（短縮名「水利」。名前は**仮**）: 首都のタイルと隣の 8 タイルが、いつでも淡水になる。全都市に無償の市民 1 人（人口に含まれず、食料を消費せず、不満や不衛生の原因にもならない。働けるのは農場と施設のないタイルだけ） | `CityEffects`（`bCapital` + `bAddsFreshWater`、条件なしの `iFreeCitizen` 1 + `FreeCitizenPlots`） | 実装済み、ゲームで未確認 `TRAIT_HYDRAULIC_CITY` |
+| クメール（文明。2026-12-24 まで。データは残し、誰も持たない。ブラジルへ渡す） | 密林の民: 自国の領土のジャングルを道路として扱う。ジャングルの不衛生がなくなる。ジャングルの食料 +2（BtS の -1 と合わせて +1）。施設を作ってもジャングルが残る | `FeatureEffects/Routes`（ジャングル → `ROUTE_ROAD`）、`FeatureEffects/HealthChanges`（ジャングル +25。BtS の -25 と合わせて 0）、`FeatureEffects/YieldChangeList`（ジャングル 食料 +2）、`FeatureEffects/Maintain`（ジャングル） | 実装済み、ゲームで確認済み `TRAIT_JUNGLE_PEOPLE` |
 | サラディン | 共存: 占領した都市に国教が広まり寺院が建つ、建物が残りやすい（+50%）。占領しても人口が減らない（2026-11-28） | `Conquest/bStateReligion`、`Conquest/ReligionBuildings`（寺院）、`Conquest/iBuildingSurviveModifier`、`Conquest/bNoPopulationLoss` | 実装済み `TRAIT_COEXISTENCE` |
 | アラブ（文明） | ベドウィン: 騎乗ユニットが砂漠で移動 2 倍・防御 +25%。砂漠のバイアス。2026-11-19 に追加: 石油がゲーム開始時から見え、石油のバイアス（1 つにつき +50%）、石油のタイルの商業 +2、オアシスのタイルの生産 +1・商業 +1（マリの内向きの砂漠経済と分けて、資源とオアシスに寄せた。数値は仮） | 昇進の `TerrainDoubleMoves`・`TerrainDefenses`、`StartBias/Terrains`、`Reveal/Bonuses`・`StartBias/BonusBiases`・`BonusYieldChanges`（石油）、`FeatureEffects/YieldChangeList`（オアシス） | 実装済み `TRAIT_BEDOUIN`（2026-11-27 に下の行の最後の預言者に替えた。XML に残るが誰も持たない） |
 | アラブ（文明） | 最後の預言者（短縮名「預言者」。2026-11-27 にベドウィンから替えた）: 他の文明が残り 2 つの宗教の一方を創始すると、最後の宗教の技術を無償で得て創始する。もう一方の技術も 1 ターン以内に第三の文明が終えそうなら、研究費の高い方を先に奪う。創始した聖地に大預言者 | `bClaimLastReligion`、`PyOnLastReligionClaimed` の `createUnits`（大預言者。偉人の誕生に数えない）。Help に大預言者を手で書く | 実装済み `TRAIT_LAST_PROPHET` |
@@ -195,7 +197,8 @@
 | アメリカ（文明） | ホームステッド法: 小屋などの成長 +50%。文化圏の施設は市民を配置しなくても成長する（2026-11-23 に追加） | `iImprovementUpgradeRateModifier`、`bImprovementUpgradeUnworked` | 実装済み、ゲームで確認済み `TRAIT_HOMESTEAD` |
 | ハトシェプスト | プント遠征: 他国との交易路 +50%。交易路の収入の 25% を食料に、25% を生産にも（2026-11-28 に「遠く離れた都市との交易路 +50%」から替えた） | `iForeignTradeRouteModifier`、`TradeYieldModifiers`（食料 25・生産 25） | 実装済み、ゲームで確認済み `TRAIT_PUNT` |
 | スーリヤヴァルマン2世 | アンコール: 文化レベル「洗練」以上の都市は都市圏の半径 +1（2026-11-28 に外した。効果はロシアの文明の志向へ。データは残し、誰も持たない） | `iCityRadiusChange` + `CityRadiusCultureLevel` | 実装済み、ゲームで確認済み `TRAIT_ANGKOR` |
-| スーリヤヴァルマン2世 | 大寺院（短縮名「寺」。2026-11-28）: 都市圏のジャングル 1 つにつき世界遺産の生産 +5%（自国の領土、施設の下のジャングルも数える）。自国の領土の森が毎ターン 1% でジャングルになる（草原だけ）。開始位置のバイアス ジャングル 1 タイルにつき +10%（文明と合わせて +20%） | `CityPlotBuildingProductionModifiers`（`FEATURE_JUNGLE`・`bWorldWonders`・5）、`FeatureEffects/Conversions`（森 → ジャングル 100）、`StartBias/Features` | 実装済み、ゲームで確認済み `TRAIT_GREAT_TEMPLE` |
+| スーリヤヴァルマン2世 | **未定**: 「大寺院」を 2026-12-24 に外した（ブラジルへ渡す）。今は基本志向（拡張・創造）だけ | — | 未決定 |
+| スーリヤヴァルマン2世（2026-12-24 まで。データは残し、誰も持たない。ブラジルへ渡す） | 大寺院（短縮名「寺」。2026-11-28）: 都市圏のジャングル 1 つにつき世界遺産の生産 +5%（自国の領土、施設の下のジャングルも数える）。自国の領土の森が毎ターン 1% でジャングルになる（草原だけ）。開始位置のバイアス ジャングル 1 タイルにつき +10%（密林の民と合わせて +20%） | `CityPlotBuildingProductionModifiers`（`FEATURE_JUNGLE`・`bWorldWonders`・5）、`FeatureEffects/Conversions`（森 → ジャングル 100）、`StartBias/Features` | 実装済み、ゲームで確認済み `TRAIT_GREAT_TEMPLE` |
 | ペルシャ（文明） | 黄金の帝国（2026-11-26 に作り直した。黄金期を起こしやすく、強くする）: 黄金期は陸上ユニットの移動力 +1、全ユニットの戦闘力 +10%（+15% から下げた）。大将軍でも黄金期を起こせる（偉人とは別の種類）。偉人で起こす黄金期に必要な人数 -1（1・1・2 人…）。自国の黄金期に、黄金期でない文明との戦闘で戦闘力 +20%（戦闘ユニット） | `GoldenAge/iLandMovesChange`、`GoldenAge/UnitClasses`、`GoldenAge/iUnitsChange` -1、`FreePromotionSets` で `PROMOTION_GOLDEN_EMPIRE`（`ConditionalCombat/iGoldenAgeAdvantage` 20・`iGoldenAge` 10。2026-11-29 に条件付きの志向 `TRAIT_GOLDEN_EMPIRE_AGE` から移した） | 実装済み `TRAIT_GOLDEN_EMPIRE` |
 | ダレイオス1世 | ダレイコス金貨（短縮名「貨」。2026-11-26。金で領土を得る）: 平時でも AI から都市を金で買える。AI はダレイオスの出す金を 1.25 倍に評価する（都市の値段は 8 割）。インフレ率 -50% | `Deals/bBuyCities`、`Deals/iGoldValueModifier` 25、`iInflationModifier` -50 | 実装済み `TRAIT_DARIC` |
 | ルイ14世 | 太陽王: 世界遺産のある都市は、遺産 1 つにつき文化 +3。世界遺産を生産で完成させると、生産コストの 50% をその都市の文化に足す（2026-11-28） | `WorldWonderCommerceChanges`、`iWonderProductionCulturePercent` 50 | 実装済み、ゲームで確認済み `TRAIT_SUN_KING` |
@@ -599,6 +602,8 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 
 #### クメール
 
+（2026-12-24 に文明の志向を「水利都市」に替え、「大寺院」も外した。下の「クメールの水利都市」）
+
 - 文明の密林の民: そのまま
 - スーリヤヴァルマン2世: アンコール（ロシアへ移す）の代わりに、新しい志向「密林の大寺院」（名前は仮）: 都市圏のジャングル 1 つにつき、世界遺産の生産 +3%（半径 2 で最大 +60%）
   - クメールの施設の下に残るジャングル（`FeatureEffects/Maintain`）も数える
@@ -765,6 +770,24 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 使い方: 宣戦したのは相手なので、こちらの防衛協定の相手が参戦し、相手の防衛協定は消え、態度の悪化も相手に付く。周りの国とは相互不可侵条約を結んでおけば、狙った 1 国だけと戦える（1870 年のフランス）
 - AI のビスマルクも両方を使う: 戦争中や計画中に、満足以上の相手や自分より強い相手に条約を持ちかけ、開戦するときに電報を使う（人間には使わず、ふつうに宣戦する）
 
+#### クメールの水利都市（2026-12-24 に決定。名前は仮）
+
+- ユーザーの決定:
+  - 首都のタイルと隣の 8 タイルが、無条件で淡水になる（最初の案は首都のタイルだけ。BtS は、開始位置に淡水がなければ川か湖を足すので、それだけではほとんど見えない。`CvGame::normalizeAddRiver`・`normalizeFindLakePlot`）
+  - 全都市に無償の市民を 1 人追加する。無償の専門家のようなもので、不満や不衛生の原因にならず、食料が要らない。農場か施設のないタイルにしか割り振れない
+  - 「密林の民」に加えて、スーリヤヴァルマン2世の「大寺院」もブラジルへ渡す。スーリヤヴァルマン2世には新しい能力が要る（**未定**。今は基本志向だけ）
+- 作り: 志向の `CityEffects` に、汎用の効果を足した（`docs/tags/trait-cities.md` の `bAddsFreshWater`・`iFreeCitizen`）。条件（首都・人口・淡水のある都市など）は XML で変えられる
+- 次は Claude の案（2026-12-24 にユーザーへ報告し、このまま入れた）:
+  - 「施設のないタイル」には、水域と、ジャングル・森も入る。都市の廃墟は施設なので入らない
+  - 名前「水利都市」: アンコールの貯水池（バライ）と水路の網を指して、研究者が使う呼び名
+- 遊び方: 官吏の前から、首都の周りの平地を農場にできる。無償の市民も農場で働くので、首都が早く育つ。初期技術は狩猟と採鉱のままなので、農業は自分で研究する
+- 強さ: 人口 1 の都市が 2 タイル働ける。序盤の伸びは大きく、都市の数だけ効く。強すぎるときは、`CityCondition` で「淡水のある都市だけ」（`bFreshWater`）や「人口 N 以上」（`iMinPopulation`）に絞れる
+- スーリヤヴァルマン2世の新しい能力の案（未決。「寺院の荘園」は Claude の案、ほかは前のメモから）:
+  - 余剰食料による造営（`docs/planning/v3-civilizations.md` の 02）: 世界遺産を建てている間、余った食料が生産に加わる（開拓者の生産と同じで、その間は人口が増えない）。農場で働く無償の市民と一続きになる。新しいタグが 1 つ要る
+  - 寺院の荘園: 国教のある都市は、無償の市民がもう 1 人増える。寺院に仕えた村々から。既存のタグだけ（`CityEffects` の `bStateReligion` + `iFreeCitizen`）
+  - 寺院山（`docs/civ4_mod_design_handoff.md`）: 世界遺産を建てた都市は、周りの土地が肥える（隣のタイルの食料 +1 など）
+  - 乳海攪拌（`docs/ブレスト/civic/existing-leaders-unique-civics.md`）: 戦争中の 2 つの文明の生産の一部が、世界遺産を建てている自分の都市に入る
+
 #### 未決定の小さな点
 
 実装のときに決めればよい。
@@ -882,6 +905,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `PROMOTION_PLAINS_RIDER`（平原の騎手） | `ConditionalCombat/iFlatland` 25、`iHillsAttack`・`iHillsDefense` -20。`UnitCombats` は空。ボタンは機動力 |
 | `TRAIT_BLACK_HILLS`（ブラックヒルズの守り、短縮名「黒い丘」） | シッティング・ブルの志向（2026-12-24）。`FreePromotionSets` で陸の全兵科に `PROMOTION_BLACK_HILLS` |
 | `PROMOTION_BLACK_HILLS`（ブラックヒルズの守り） | `ConditionalCombat/iInBorders` 20。`UnitCombats` は空。ボタンはゲリラⅠ |
+| `TRAIT_HYDRAULIC_CITY`（水利都市、短縮名「水利」） | クメールの文明の志向（2026-12-24）。`CityEffects` の 2 項目: `bCapital` に `bAddsFreshWater`、条件なしに `iFreeCitizen` 1（`FreeCitizenPlots` は `bUnimproved` と `IMPROVEMENT_FARM`） |
 | `CIVILIZATION_IROQUOIS`（イロコイ連邦） | 新しい文明（2026-12-24。Civ5 がモチーフ）。初期技術は狩猟・農業、色は `PLAYERCOLOR_GREEN_AND_BLACK`、旗・都市・ユニットの見た目と声はネイティブ・アメリカン、都市名 24（首都はオノンドーガ。オノンドーガとオナイダは本体のキー）。文明の志向は `TRAIT_FOREST_PEOPLE` |
 | `LEADER_HIAWATHA`（ハイアワサ） | イロコイの指導者。AI の性格はリンカーンの複製（遺産の重み 20、平和の重み 10、防衛協定は満足から）、絵と外交の音楽はシッティング・ブル。好きな社会制度は代議制、フレーバーは生産 5・成長 2。勤労志向・防衛志向・森を育む |
 | `UNIT_IROQUOIS_MOHAWK_WARRIOR`（モホーク戦士） | イロコイの固有の剣士。`BonusType` なし、`FeatureAttacks`・`FeatureDefenses` の森林・ジャングル 33。3D とボタンは犬戦士 |

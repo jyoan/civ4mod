@@ -7256,4 +7256,22 @@
 		<Spanish>Defense of the Black Hills</Spanish>
 		<Japanese>&#12502;&#12521;&#12483;&#12463;&#12498;&#12523;&#12474;&#12398;&#23432;&#12426;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_HYDRAULIC_CITY</Tag>
+		<English>Hydraulic City</English>
+		<French>Hydraulic City</French>
+		<German>Hydraulic City</German>
+		<Italian>Hydraulic City</Italian>
+		<Spanish>Hydraulic City</Spanish>
+		<Japanese>&#27700;&#21033;&#37117;&#24066;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_HYDRAULIC_CITY_SHORT</Tag>
+		<English>Hydraulic</English>
+		<French>Hydraulic</French>
+		<German>Hydraulic</German>
+		<Italian>Hydraulic</Italian>
+		<Spanish>Hydraulic</Spanish>
+		<Japanese>&#27700;&#21033;</Japanese>
+	</TEXT>
 </Civ4GameText>

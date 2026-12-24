@@ -5390,5 +5390,27 @@
 				</FreePromotionSet>
 			</FreePromotionSets>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_HYDRAULIC_CITY</Type>
+			<Description>TXT_KEY_TRAIT_HYDRAULIC_CITY</Description>
+			<ShortDescription>TXT_KEY_TRAIT_HYDRAULIC_CITY_SHORT</ShortDescription>
+			<CityEffects>
+				<CityEffect>
+					<CityCondition>
+						<bCapital>1</bCapital>
+					</CityCondition>
+					<bAddsFreshWater>1</bAddsFreshWater>
+				</CityEffect>
+				<CityEffect>
+					<iFreeCitizen>1</iFreeCitizen>
+					<FreeCitizenPlots>
+						<bUnimproved>1</bUnimproved>
+						<Improvements>
+							<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
+						</Improvements>
+					</FreeCitizenPlots>
+				</CityEffect>
+			</CityEffects>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>
