@@ -33,7 +33,8 @@
 
 | 効果（タグ） | 使ったところ |
 |---|---|
-| `FreePromotionSets` + `bNoDamagePenalty` の昇進 | 日本の武士道 |
+| `FreePromotionSets` + `bNoDamagePenalty` の昇進 | 日本の武士道（2026-12-24 から白兵と火器だけ） |
+| `bMilitaryFoodProduction`（余った食料も軍事ユニットの生産に入る）、`iFreeUnitsPopulationPercent` | 日本の石高制（2026-12-24） |
 | `bInlandCanals`（2026-11-28 から中立地帯・他国の領土の要塞も） | メフメド２世 |
 | `Water/LakeYieldChanges`、`Water/LakeYieldChangesPerEra` | アステカ |
 | `Enslavement/iChance` の昇進 | モンテスマ |
@@ -121,7 +122,8 @@
 | 昇進の `Construction`（白兵・火器の道路と砦）、施設の `bEnemyTerritory`・`iHealRateChange`、`PyOnWarDeclared` で期間つきの志向（`iLandMovesChange`） | 豊臣秀吉 |
 | `iOccupationTimeModifier`、`iWorkerSpeedModifier`、`CityFoundedUnits`（労働者）、施設の `AdjacentPeakYieldChanges`・`AdjacentPlotYieldChanges`（アンデネス）・`bTunnel`（トンネル） | パチャクティ |
 | 志向の `UniqueBuildings`（民族叙事詩）、建物の `FreeTraits`、`Events/bIgnore`・`iChancePercent`・`IgnoreButton`・`IgnoreMessages` | ハールーン・アッ＝ラシード |
-| `HealthyCommercePercents`（研究）、`PyOnBuildingBuilt`（`isBuildingClassIn`） | バビロニア |
+| `BuildingEraCommerceChanges`（図書館の研究。建てたあとに時代が進むごと） | バビロニア（2026-12-24） |
+| `HealthyCommercePercents`（研究）、`PyOnBuildingBuilt`（`isBuildingClassIn`） | （なし。2026-12-24 までバビロニア） |
 | `CivicOptionExtraSlots`（法律） | ハンムラビ |
 | `chooseGreatPeopleByCalendar`（`PyOnBeginTurn`。暦の周期ごとに選んだ偉人。`szTechTrait` で子の志向）、`bLongCountCalendar` | マヤ |
 | `LendLease`（レンドリース） | ルーズヴェルト |
@@ -228,10 +230,12 @@
 | カルタゴ（文明） | 傭兵: 普通選挙なしで、資金でユニットを緊急生産できる。資金で緊急生産したユニットは経験値 +2（普通選挙で緊急生産した場合も）（2026-11-19） | `Hurrys`（`HURRY_GOLD`、`bUnitsOnly`、`iExperience` 2） | 実装済み `TRAIT_MERCENARIES` |
 | ド・ゴール | レジスタンス: 都市を占領される（破壊される）と、その近くにパルチザンが（人口 + 2）体現れる。首都で徴兵できるユニットで、都市の文化レベルに応じて戦闘術Ⅰ～Ⅵを持つ（2026-11-19。人口と文化レベルは占領される前のもの）。解放者（2026-11-30）: 元の持ち主から奪われた都市への攻撃 +25%（全戦闘ユニットに昇進「解放者」）。征服した都市を解放すると、首都に無償の大将軍 1 人、受け取った文明の態度 +2（ずっと） | `PyOnCityLost` で `createPartisans`、`FreePromotionSets` で `PROMOTION_LIBERATOR`（`ConditionalCombat/iConqueredCityAttack` 25）、`Liberation`（`iGreatGenerals` 1・`iAttitudeChange` 2） | 実装済み `TRAIT_RESISTANCE` |
 | ワシントン | ミニットマン: 戦争が始まると（交戦相手がいない状態から）、首都と人口 3 以上の都市に、その都市で徴兵できるユニットが 1 体ずつ現れる（2026-11-19。2026-11-28 に人口 5 → 3）。陸の戦闘ユニットに昇進「デラウェア渡河」（渡河の攻撃の -25% を打ち消す。2026-11-28）。全戦闘ユニットに昇進「自由の息子たち」（現在・かつての宗主国との戦闘力 +25%。数値は仮。2026-11-28） | `bAtWar` で `TRAIT_MINUTEMEN_WAR`、その `PyOnGained` で `createCityConscripts`。`FreePromotionSets` で `bRiver` だけの昇進 `PROMOTION_DELAWARE`、`bFreePromotionAllUnitCombats` で `PROMOTION_SONS_OF_LIBERTY`（`ConditionalCombat/iFormerMaster` 25） | 実装済み `TRAIT_MINUTEMEN` |
+| 日本（文明。2026-12-24） | 武士道: 白兵と火器のユニットは、傷ついても戦闘力が落ちない。石高制（短縮名「石高」。数値は仮）: 軍事ユニットを作っている都市では、余った食料も生産力になる（その間、都市は成長しない）。総人口の 20% の数のユニットに維持費が掛からない | `FreePromotionSets`（`UNITCOMBAT_MELEE`・`UNITCOMBAT_GUN`）、`bMilitaryFoodProduction`、`iFreeUnitsPopulationPercent` 20 | 実装済み、ゲームで未確認 `TRAIT_BUSHIDO`・`TRAIT_KOKUDAKA` |
 | 徳川家康 | 鎖国: 固有の社会制度「鎖国」が重商主義に替わる（2026-11-29 に天下泰平から替えた）。重商主義の効果（都市ごとに専門家 1 人、外国との交易路なし、外国の企業なし）に加えて、相互通行があっても他国のユニットは領土に入れない（戦争中の相手、スパイ・大スパイ、私掠船など国籍を隠したユニットは入れる。オランダの東インド会社の船・大商人・宣教師は入れない）。領土は、見えていない他国の地図では毎ターン未探索に戻る（人工衛星を持つ文明には戻らない）。ポルトガルの探検の報酬で毎ターン稼げるのは承知の上。元の天下泰平の本体 `TRAIT_PAX_TOKUGAWA` は使わずに残し、子の志向はアショーカが使う | `CIVIC_SAKOKU`（`PrereqOrTraits`・`ReplacedCivic` が重商主義、`bClosedBorders`・`bHiddenTerritory`） | 実装済み `TRAIT_SAKOKU` |
 | 朝鮮（文明） | 両班: ゲーム開始時から全都市で全専門家（聖職者・芸術家・科学者・商人・技術者・スパイ）の枠 +1。教育を得ると全専門家の枠が無制限になる（2026-11-21。名前は仮） | `SpecialistSlotChanges`（各 1）、`PrereqTech`（`TECH_EDUCATION`）で `TRAIT_MUNBAN`（文班。`SpecialistSlotChanges` 各 -1） | 実装済み、ゲームで確認済み `TRAIT_YANGBAN` |
 | 王建 | 後三国統一: 征服した都市のほかの文明の文化の 50% を自分の文化に移す（2026-11-21。新羅の帰順・甄萱の亡命を受け入れた統一）。文化と建造物の防御の合計は 2026-11-30 にギルガメッシュへ移した。三京制・西京（2026-11-30。開京・西京・東京）: 紫禁城を 3 つまで建設でき、他国の首都だった都市では紫禁城の生産 +100% | `Conquest/iCulturePercent` 50、`NationalWonderMaxChanges`（紫禁城 +2）、`CityEffects` の `bFormerCapital` の項目の `BuildingProductionModifiers`（紫禁城 100） | 実装済み、ゲームで確認済み `TRAIT_LATER_THREE_KINGDOMS` |
-| バビロニア（文明） | 空中庭園: 余剰の衛生 2 につき、その都市の研究 +1。穀物庫・水道橋・雑貨商・病院・リサイクル施設を生産で建てるたびに、その都市の人口 +1（2026-11-22） | `HealthyCommercePercents`（研究 50）、`PyOnBuildingBuilt` で `isBuildingClassIn` と `pCity.changePopulation(1)` | 実装済み、ゲームで確認済み `TRAIT_HANGING_GARDENS` |
+| バビロニア（文明。2026-12-24） | 天文日誌（短縮名「天文」。名前と数値は仮）: 図書館が、建てたあとに時代が進むごとに研究 +2（古代に建てたら、中世で +4、ルネサンスで +6） | `BuildingEraCommerceChanges`（`BUILDINGCLASS_LIBRARY`、研究 2） | 実装済み、ゲームで未確認 `TRAIT_ASTRONOMICAL_DIARIES` |
+| バビロニア（文明。2026-12-24 まで。データは残し、誰も持たない） | 空中庭園: 余剰の衛生 2 につき、その都市の研究 +1。穀物庫・水道橋・雑貨商・病院・リサイクル施設を生産で建てるたびに、その都市の人口 +1（2026-11-22） | `HealthyCommercePercents`（研究 50）、`PyOnBuildingBuilt` で `isBuildingClassIn` と `pCity.changePopulation(1)` | 実装済み、ゲームで確認済み `TRAIT_HANGING_GARDENS` |
 | ハンムラビ | 法典: 法律の社会制度を同時にさらに 1 つ採用できる | `CivicOptionExtraSlots`（`CIVICOPTION_LEGAL` 1） | 実装済み、ゲームで確認済み `TRAIT_LAW_CODE` |
 | 神聖ローマ（文明） | 帝国諸侯: 最初の都市を建てると、5 タイル以内に諸侯の 6 文明のどれか（2026-11-29 から。それまではドイツ・フリードリッヒ）が AI の初期ユニットを連れて参加し、永久同盟で同じチームになる。参加した AI の AI 補正は、どの難易度でも開拓者（最弱。生産・成長のコスト 160% など）（2026-11-23。強いので補正を最弱にした） | `FoundingVassal`（`HANDICAP_SETTLER`・`iRange` 5・`CivilizationTypes` 諸侯の 6 文明・`bTechCostMember` 1。2026-12-03 から参加した AI も研究コストのチームの人数に数える。1 ターン目から研究がほぼ 2 倍になり強すぎたため） | 実装済み `TRAIT_IMPERIAL_ESTATES` |
 | マヤ（文明） | 長期暦: 神学を得た後、マヤ長期暦の周期（394 年。西暦 830・1224・1618・2012 年）が終わるたびに、偉人を 1 人選んで首都に出す（選んだ偉人は、全員を選ぶまで選べない。全員を選ぶとまた全員を選べる）。神学を得た次のターンから、右上の日付が長期暦になり、マウスを重ねると西暦が出る（Civ5 のマヤ。2026-11-23。2026-11-26 に、暦も偉人と同じ神学から切り替わるようにした。それまではゲーム開始時から長期暦だった） | `PyOnBeginTurn` の `chooseGreatPeopleByCalendar(pPlayer, eTrait, 'TECH_THEOLOGY', 394, 2012, 'TRAIT_LONG_COUNT_CALENDAR')`、子の `TRAIT_LONG_COUNT_CALENDAR`（マヤ暦、短縮名「マヤ暦」）の `bLongCountCalendar`。技術名は Python の 1 か所だけに書く | 実装済み `TRAIT_LONG_COUNT` |
@@ -792,6 +796,22 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
   - AI: 完成までのターン数が短く見えるので、遺産を選びやすくなる。人口 4 未満で育つ都市では始めない。世界遺産を好む重み（`iWonderConstructRand`）は BtS の 40 のまま
   - 採用しなかった案: 寺院の荘園（国教のある都市は、無償の市民がもう 1 人）、寺院山（`docs/civ4_mod_design_handoff.md`。世界遺産を建てた都市の周りが肥える）、乳海攪拌（`docs/ブレスト/civic/existing-leaders-unique-civics.md`。戦争中の 2 つの文明の生産の一部が入る）
 
+#### バビロニアの天文日誌と、日本の石高制（2026-12-24 に決定。数値は仮）
+
+- バビロニア:
+  - ユーザーの決定: 空中庭園の代わりに、図書館が古くなるほど研究が強くなる案を採る。世界遺産の千年ボーナス（1000 年で文化が 2 倍）のような形だが、年数ではなく、時代を越えると強くなるようにする
+  - 効果: 図書館 1 つにつき、建てたあとに時代が 1 つ進むごとに研究 +2。バビロニアは図書館から他に研究の数値を得ないので、都市の % だけが掛かる。汎用のタグ `BuildingEraCommerceChanges`（`docs/tags/trait-economy.md`）
+  - 次は Claude の案: 名前「天文日誌」（バビロニアの天文官は、天体の動き・天気・穀物の値段・川の水位を、数百年にわたって粘土板に記録し続けた）、短縮名「天文」、+2
+  - 遊び方: 早く、多くの都市に図書館を建てるほど得。あとの時代に建てた都市は少なくしか得ない。都市を奪うと、残った図書館の年も引き継ぐ。奪われると失う
+  - なくなった効果: 余剰の衛生 2 につき研究 +1、衛生の建造物を建てるたびに人口 +1（`TRAIT_HANGING_GARDENS`。データは残し、誰も持たない）。UB の庭園（衛生 +2）と世界遺産の空中庭園はそのまま
+- 日本:
+  - ユーザーの決定: 武士道は、白兵と火器のユニットだけに渡す。石高制を足す
+  - 武士道: 弓・騎乗・攻城・偵察・装甲・ヘリコプター・海のユニットは、BtS と同じく傷つくと戦闘力が落ちる。侍（白兵）と歩兵の系統は最後まで残る。豊臣秀吉の一夜城と同じ兵科になった
+  - 石高制: 軍事ユニットを作っている都市では、余った食料も生産力になる（食料 1 つが生産力 1。生産の % は掛からない）。その間、都市は成長しない。総人口の 20% の数のユニットに維持費が掛からない（人口 50 で 10 体）
+  - 次は Claude の案: 軍事ユニットだけに絞ること、20%（石高が、大名の出す兵の数を決めた）
+  - AI: 人口 4 未満でまだ育つ都市は、平和で、守備のユニットがいて、ほかに建てる建造物がある間だけ、軍事ユニットを後回しにする
+- ザラ・ヤコブ: そのままにする（ユーザー。史実のイメージとは違うが、ほかにない能力なので残す）
+
 #### 未決定の小さな点
 
 実装のときに決めればよい。
@@ -802,14 +822,15 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 
 | 文明 | 追加した要素 | 内容 |
 |---|---|---|
-| `CIVILIZATION_JAPAN`（日本） | 文明の `Traits` に `TRAIT_BUSHIDO` | Civ5 の文明能力「武士道」。指導者は徳川家康と豊臣秀吉（2026-12-10） |
+| `CIVILIZATION_JAPAN`（日本） | 文明の `Traits` に `TRAIT_BUSHIDO` と `TRAIT_KOKUDAKA`（2026-12-24） | Civ5 の文明能力「武士道」と石高制。指導者は徳川家康と豊臣秀吉（2026-12-10） |
 | `CIVILIZATION_CHINA`（中国） | 文明の `Traits` に `TRAIT_HUNDRED_SCHOOLS` | 諸子百家（2026-11-24）。指導者の志向は元のまま |
 
 ## 志向と昇進
 
 | 項目 | 内容 |
 |---|---|
-| `TRAIT_BUSHIDO`（武士道、短縮名「武士道」） | `FreePromotionSets` で、航空以外の全戦闘ユニット（偵察・弓兵・騎乗・白兵戦・攻城・銃・装甲・ヘリコプター・海洋）に `PROMOTION_BUSHIDO` を配る |
+| `TRAIT_BUSHIDO`（武士道、短縮名「武士道」） | `FreePromotionSets` で、白兵戦（`UNITCOMBAT_MELEE`）と銃（`UNITCOMBAT_GUN`）に `PROMOTION_BUSHIDO` を配る（2026-12-24 まで、航空以外の全戦闘ユニット） |
+| `TRAIT_KOKUDAKA`（石高制、短縮名「石高」） | 日本の文明の志向の 2 つ目（2026-12-24）。`bMilitaryFoodProduction` 1、`iFreeUnitsPopulationPercent` 20。`Help` はない |
 | `PROMOTION_BUSHIDO`（武士道） | `bNoDamagePenalty` 1。`UnitCombats` は空でレベルアップでは選べない。アイコンはコマンドーの流用 |
 | `TRAIT_HUNDRED_SCHOOLS`（諸子百家、短縮名「百家」） | 7 人の世界ユニット（生産 60、前提技術なし、`PrereqOrTraits` でこの志向だけ）を作れる。1 人作るたびに次の 1 人のコストが 1.5 倍（`iCostGrowthPercent` 50、7 クラスを合算、2026-12-03）。張儀以外の 6 人は専用の専門家として定住し（`bExclusiveSettle` で 1 都市 1 人）、`UnsettleSpecialists` でユニットに戻せる。`StackPromotions` で孫武と同じタイルに孫子の兵法、墨子と同じタイルに墨守 |
 | `UNIT_CONFUCIUS`・`SPECIALIST_CONFUCIUS`（孔子（儒家）） | 法律。幸福 +2、この都市の専門家 1 人につき金 +1・研究 +1（`ExtraSpecialistCommerces`） |
@@ -911,6 +932,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `PROMOTION_BLACK_HILLS`（ブラックヒルズの守り） | `ConditionalCombat/iInBorders` 20。`UnitCombats` は空。ボタンはゲリラⅠ |
 | `TRAIT_HYDRAULIC_CITY`（水利都市、短縮名「水利」） | クメールの文明の志向（2026-12-24）。`CityEffects` の 2 項目: `bCapital` に `bAddsFreshWater`、条件なしに `iFreeCitizen` 1（`FreeCitizenPlots` は `bUnimproved` と `IMPROVEMENT_FARM`） |
 | `TRAIT_GOD_KING_WORKS`（神王の造営、短縮名「造営」） | スーリヤヴァルマン2世の志向（2026-12-24）。`FoodProduction` の `bWorldWonders` だけ。`Help` はない |
+| `TRAIT_ASTRONOMICAL_DIARIES`（天文日誌、短縮名「天文」） | バビロニアの文明の志向（2026-12-24）。`BuildingEraCommerceChanges` の図書館の研究 2 だけ。`Help` はない |
 | `CIVILIZATION_IROQUOIS`（イロコイ連邦） | 新しい文明（2026-12-24。Civ5 がモチーフ）。初期技術は狩猟・農業、色は `PLAYERCOLOR_GREEN_AND_BLACK`、旗・都市・ユニットの見た目と声はネイティブ・アメリカン、都市名 24（首都はオノンドーガ。オノンドーガとオナイダは本体のキー）。文明の志向は `TRAIT_FOREST_PEOPLE` |
 | `LEADER_HIAWATHA`（ハイアワサ） | イロコイの指導者。AI の性格はリンカーンの複製（遺産の重み 20、平和の重み 10、防衛協定は満足から）、絵と外交の音楽はシッティング・ブル。好きな社会制度は代議制、フレーバーは生産 5・成長 2。勤労志向・防衛志向・森を育む |
 | `UNIT_IROQUOIS_MOHAWK_WARRIOR`（モホーク戦士） | イロコイの固有の剣士。`BonusType` なし、`FeatureAttacks`・`FeatureDefenses` の森林・ジャングル 33。3D とボタンは犬戦士 |

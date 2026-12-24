@@ -478,7 +478,7 @@
 			</Leaders>
 			<Traits>
 				<Trait>
-					<TraitType>TRAIT_HANGING_GARDENS</TraitType>
+					<TraitType>TRAIT_ASTRONOMICAL_DIARIES</TraitType>
 					<bTrait>1</bTrait>
 				</Trait>
 			</Traits>
@@ -2201,6 +2201,10 @@
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_BUSHIDO</TraitType>
+					<bTrait>1</bTrait>
+				</Trait>
+				<Trait>
+					<TraitType>TRAIT_KOKUDAKA</TraitType>
 					<bTrait>1</bTrait>
 				</Trait>
 			</Traits>

@@ -16,7 +16,7 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 | [America](#america) | **Declaration of Independence**<br>The only civilization that starts as a colony. Choosing when to break free gives an opening that no other civilization has. | Washington: Minutemen<br>Roosevelt: Arsenal of Democracy<br>Lincoln: Emancipation<br>Kennedy: New Frontier |
 | [Arabia](#arabia) | **Last Prophet**<br>The prophet who comes last. Even if you lose the race for religions, the last one is yours, so you need not rush. | Saladin: Coexistence<br>Harun al-Rashid: One Thousand and One Nights |
 | [Aztec](#aztec) | **Human Sacrifice**<br>Workers used up like small great people. Fast terraforming and an economy that turns people into resources. | Montezuma: Flower War |
-| [Babylon](#babylon) | **Hanging Gardens**<br>A science civilization that turns health into research. Each health building makes a city grow. | Hammurabi: Law Code |
+| [Babylon](#babylon) | **Astronomical Diaries**<br>A science civilization that piles up records. The earlier a library is built, the more research it gives as the eras pass. | Hammurabi: Law Code |
 | [Byzantium](#byzantium) | **Taxis**<br>The buildings of faith are the strength of the army. The more religious buildings, the stronger the troops. | Justinian I: Hagia Sophia |
 | [Carthage](#carthage) | **Mercenaries**<br>A merchant state that buys its army. The treasury turns into ready troops with experience. | Hannibal: Crossing the Alps, Italian Campaign |
 | [Celtia](#celtia) | **Druid Forest**<br>Living with the forest. The more forest you keep, the more happiness and military strength. | Brennus: Vae Victis<br>Boudica: Queen of Revenge |
@@ -30,7 +30,7 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 | [Holy Rome](#holy-rome) | **Imperial Estates**<br>The only civilization that starts with an ally. Play the emperor who holds the princes together. | Charlemagne: Twelve Paladins<br>Frederick II: Stupor Mundi |
 | [Inca](#inca) | **People of the Andes**<br>Peaks, which nobody uses, become tiles to work. The more mountainous the land, the better. | Huayna Capac: Qhapaq Nan<br>Pachacuti: Tawantinsuyu |
 | [India](#india) | **Many Faiths**<br>All religions are welcome. The more religions a city has, the richer it is. | Asoka: Edicts of Dhamma<br>Gandhi: Satyagraha |
-| [Japan](#japan) | **Bushido**<br>Bushido of Civ5. Damaged units fight at full strength, so the army is strong in long campaigns. | Tokugawa: Sakoku<br>Hideyoshi: Tenkabito |
+| [Japan](#japan) | **Bushido, Kokudaka**<br>Foot soldiers who fight at full strength when damaged, fed with rice: surplus food builds them, and their upkeep is low. | Tokugawa: Sakoku<br>Hideyoshi: Tenkabito |
 | [Khmer](#khmer) | **Hydraulic City**<br>A people who master the water to feed themselves. Ring the capital with farms before Civil Service, and work one tile more than the population in every city. | Suryavarman II: Works of the God-King |
 | [Korea](#korea) | **Yangban**<br>Specialists without buildings. An economy of great people and specialists from the start. | Wang Kon: Unification of the Later Three Kingdoms |
 | [Mali](#mali) | **Trans-Saharan Trade**<br>Desert makes wealth. Desert cities that others avoid become rich centers of trade. | Mansa Musa: Golden Pilgrimage |
@@ -102,9 +102,9 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 
 ## Babylon
 
-**Civilization trait: Hanging Gardens** (`TRAIT_HANGING_GARDENS`)
-- Effect: +1 research for each 2 spare health. A city that completes a Granary, Aqueduct, Grocer, Hospital or Recycling Center gets +1 population.
-- In short: a science civilization that turns health into research. Each health building makes a city grow.
+**Civilization trait: Astronomical Diaries** (`TRAIT_ASTRONOMICAL_DIARIES`, v3)
+- Effect: a library gives +2 research for each new era since it was built (one built in the Ancient era gives +4 in the Medieval era and +6 in the Renaissance).
+- In short: a science civilization that piles up records. Build libraries early in many cities and keep them safe.
 
 **Hammurabi** (Organized, Aggressive): **Law Code** (`TRAIT_LAW_CODE`)
 - Effect: two civics at the same time in the Legal option.
@@ -295,8 +295,12 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 ## Japan
 
 **Civilization trait: Bushido** (`TRAIT_BUSHIDO`)
-- Effect: all combat units except air units fight at full strength when damaged.
-- In short: Bushido of Civ5. Damaged units fight at full strength, so the army is strong in long campaigns.
+- Effect: melee and gunpowder units fight at full strength when damaged (since v3; all combat units except air units until 2.0).
+- In short: Bushido of Civ5. From the Samurai to the Infantry, damaged units fight at full strength, so the army is strong in long campaigns.
+
+**Civilization trait: Kokudaka** (`TRAIT_KOKUDAKA`, v3)
+- Effect: while a city builds a military unit, its surplus food also becomes production (1 food is 1 production, without the production modifiers). The city does not grow meanwhile. Units equal to 20% of the total population cost no upkeep.
+- In short: soldiers levied by the rice harvest. A city with much food becomes a place to raise troops, and a larger country feeds more of them.
 
 **Tokugawa** (Protective, Aggressive): **Sakoku** (`TRAIT_SAKOKU`)
 - Effect: the unique civic Sakoku replaces Mercantilism. Besides the effects of Mercantilism, units of other civilizations cannot enter your territory even with open borders, and your territory turns back to unexplored on the maps of others when they cannot see it.

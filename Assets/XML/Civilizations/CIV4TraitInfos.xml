@@ -2680,11 +2680,16 @@
 							<bFreePromotion>1</bFreePromotion>
 						</FreePromotion>
 					</FreePromotions>
-					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
-					<FreePromotionDomains>
-						<DomainType>DOMAIN_LAND</DomainType>
-						<DomainType>DOMAIN_SEA</DomainType>
-					</FreePromotionDomains>
+					<FreePromotionUnitCombats>
+						<FreePromotionUnitCombat>
+							<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+						</FreePromotionUnitCombat>
+						<FreePromotionUnitCombat>
+							<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+						</FreePromotionUnitCombat>
+					</FreePromotionUnitCombats>
 				</FreePromotionSet>
 			</FreePromotionSets>
 		</TraitInfo>
@@ -5450,6 +5455,27 @@
 			<FoodProduction>
 				<bWorldWonders>1</bWorldWonders>
 			</FoodProduction>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_ASTRONOMICAL_DIARIES</Type>
+			<Description>TXT_KEY_TRAIT_ASTRONOMICAL_DIARIES</Description>
+			<ShortDescription>TXT_KEY_TRAIT_ASTRONOMICAL_DIARIES_SHORT</ShortDescription>
+			<BuildingEraCommerceChanges>
+				<BuildingEraCommerceChange>
+					<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
+					<CommerceChanges>
+						<iCommerce>0</iCommerce>
+						<iCommerce>2</iCommerce>
+					</CommerceChanges>
+				</BuildingEraCommerceChange>
+			</BuildingEraCommerceChanges>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_KOKUDAKA</Type>
+			<Description>TXT_KEY_TRAIT_KOKUDAKA</Description>
+			<ShortDescription>TXT_KEY_TRAIT_KOKUDAKA_SHORT</ShortDescription>
+			<iFreeUnitsPopulationPercent>20</iFreeUnitsPopulationPercent>
+			<bMilitaryFoodProduction>1</bMilitaryFoodProduction>
 		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

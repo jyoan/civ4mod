@@ -7292,4 +7292,40 @@
 		<Spanish>God-King</Spanish>
 		<Japanese>&#36896;&#21942;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_ASTRONOMICAL_DIARIES</Tag>
+		<English>Astronomical Diaries</English>
+		<French>Astronomical Diaries</French>
+		<German>Astronomical Diaries</German>
+		<Italian>Astronomical Diaries</Italian>
+		<Spanish>Astronomical Diaries</Spanish>
+		<Japanese>&#22825;&#25991;&#26085;&#35468;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_ASTRONOMICAL_DIARIES_SHORT</Tag>
+		<English>Diaries</English>
+		<French>Diaries</French>
+		<German>Diaries</German>
+		<Italian>Diaries</Italian>
+		<Spanish>Diaries</Spanish>
+		<Japanese>&#22825;&#25991;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_KOKUDAKA</Tag>
+		<English>Kokudaka</English>
+		<French>Kokudaka</French>
+		<German>Kokudaka</German>
+		<Italian>Kokudaka</Italian>
+		<Spanish>Kokudaka</Spanish>
+		<Japanese>&#30707;&#39640;&#21046;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_KOKUDAKA_SHORT</Tag>
+		<English>Kokudaka</English>
+		<French>Kokudaka</French>
+		<German>Kokudaka</German>
+		<Italian>Kokudaka</Italian>
+		<Spanish>Kokudaka</Spanish>
+		<Japanese>&#30707;&#39640;</Japanese>
+	</TEXT>
 </Civ4GameText>
