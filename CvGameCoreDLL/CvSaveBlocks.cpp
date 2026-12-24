@@ -37,6 +37,7 @@ void CvPlayer::constructTraitWorkshop()
 
 	m_paiBarbarianBonus = NULL;
 	m_paiSmuggledBonus = NULL;
+	m_paiEraYear = NULL;
 	m_paiFreeTraitCount = NULL;
 	m_bHeldTraitsDirty = true;
 	m_eHeldTraitsLeader = NO_LEADER;
@@ -214,6 +215,13 @@ void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 			m_paiUnitClassTrained[iI] = 0;
 		}
 
+		FAssertMsg(m_paiEraYear==NULL, "about to leak memory, CvPlayer::m_paiEraYear");
+		m_paiEraYear = new int [GC.getNumEraInfos()];
+		for (iI = 0; iI < GC.getNumEraInfos(); iI++)
+		{
+			m_paiEraYear[iI] = MIN_INT;
+		}
+
 		m_iCivicChangeDepth = 0;
 	}
 }
@@ -223,6 +231,7 @@ void CvPlayer::uninitTraitWorkshop()
 {
 	SAFE_DELETE_ARRAY(m_paiBarbarianBonus);
 	SAFE_DELETE_ARRAY(m_paiSmuggledBonus);
+	SAFE_DELETE_ARRAY(m_paiEraYear);
 	SAFE_DELETE_ARRAY(m_paiFreeTraitCount);
 	m_aeHeldTraits.clear();
 	m_bHeldTraitsDirty = true;
@@ -241,7 +250,7 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 5;
+	uint uiFlag = 6;
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Traits given during the game (FreeTraits, ConditionalFreeTraits, temporary and random traits, the counters)
@@ -326,6 +335,9 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 
 	// SmuggleBonuses of the espionage missions (uiFlag 5)
 	pStream->Write(GC.getNumBonusInfos(), m_paiSmuggledBonus);
+
+	// The years of the eras for BuildingEraCommerceChanges of the traits (uiFlag 6)
+	pStream->Write(GC.getNumEraInfos(), m_paiEraYear);
 }
 
 void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
@@ -434,6 +446,12 @@ void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
 	if (uiFlag > 4)
 	{
 		pStream->Read(GC.getNumBonusInfos(), m_paiSmuggledBonus);
+	}
+
+	// The years of the eras for BuildingEraCommerceChanges of the traits. In an older save the eras of the past do not count
+	if (uiFlag > 5)
+	{
+		pStream->Read(GC.getNumEraInfos(), m_paiEraYear);
 	}
 
 	// Not saved: the traits held are counted again

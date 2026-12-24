@@ -391,7 +391,7 @@ A node that stops obsolescence.
 - The number of turns shown, the automatic assignment of the citizens and the estimates of the AI also count the food.
 - With `bUnits` or `bBuildings`, a city never grows while it builds something. Limited to world wonders, for example, it becomes a choice of where and when to build.
 - It is tested each time: when the player gains or loses the trait or changes the civic, it switches at once.
-- A city of the AI does not begin a building or project with food while its population is below 4 and it can still grow. The AI gives this tag of a civic no value (add some with `iAIWeight`).
+- A city of the AI does not begin a building or project with food while its population is below 4 and it can still grow. It puts off units with food only in peace, with a defender in the city and something else to build. The AI gives this tag of a civic no value (add some with `iAIWeight`).
 - The text shows, for example, "Surplus food also goes into World Wonders (the city does not grow meanwhile)".
 - Python: `isFoodProductionUnits()`, `isFoodProductionBuildings()`, `isFoodProductionWorldWonders()`, `isFoodProductionNationalWonders()` and `isFoodProductionProjects()` of `CvTraitInfo` and `CvCivicInfo`, `CyCity.isBuildingFoodProduction(iBuilding)`, `isProjectFoodProduction(iProject)`.
 

@@ -1785,6 +1785,24 @@
 		<Japanese>[ICON_BULLET]%s2_Bonus&#12434;&#20351;&#12360;&#12427;&#37117;&#24066;&#12391;&#19990;&#30028;&#36986;&#29987;&#12398;[ICON_PRODUCTION]%D1%%</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BUILDING_ERA_COMMERCE</Tag>
+		<English>Each %s1_BuildingName, for each new era since it was built</English>
+		<French>Each %s1_BuildingName, for each new era since it was built</French>
+		<German>Each %s1_BuildingName, for each new era since it was built</German>
+		<Italian>Each %s1_BuildingName, for each new era since it was built</Italian>
+		<Spanish>Each %s1_BuildingName, for each new era since it was built</Spanish>
+		<Japanese>%s1_BuildingName&#65288;&#24314;&#12390;&#12383;&#12354;&#12392;&#12395;&#26178;&#20195;&#12364;&#36914;&#12416;&#12372;&#12392;&#12395;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_ERA_COMMERCE</Tag>
+		<English>For each new era since it was built (%s1_TraitName)</English>
+		<French>For each new era since it was built (%s1_TraitName)</French>
+		<German>For each new era since it was built (%s1_TraitName)</German>
+		<Italian>For each new era since it was built (%s1_TraitName)</Italian>
+		<Spanish>For each new era since it was built (%s1_TraitName)</Spanish>
+		<Japanese>&#24314;&#12390;&#12383;&#12354;&#12392;&#12395;&#26178;&#20195;&#12364;&#36914;&#12416;&#12372;&#12392;&#12395;&#65288;%s1_TraitName&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_FOOD_PRODUCTION</Tag>
 		<English>[ICON_BULLET]Surplus [ICON_FOOD] also goes into %s1_Items (the city does not grow meanwhile)</English>
 		<French>[ICON_BULLET]Surplus [ICON_FOOD] also goes into %s1_Items (the city does not grow meanwhile)</French>

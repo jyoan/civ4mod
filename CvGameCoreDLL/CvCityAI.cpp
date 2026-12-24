@@ -2432,6 +2432,7 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 		}
 	}
 	}
+	bool bGrowBeforeFoodUnits = AI_isGrowBeforeFoodUnits(bAsync);	// added by Trait Workshop
 	iBestOriginalValue = 0;
 
 	for (iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
@@ -2445,7 +2446,7 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 				if (!isHuman() || (GC.getUnitInfo(eLoopUnit).getDefaultUnitAIType() == eUnitAI))
 				{
 				    
-					if (!(bGrowMore && GC.getUnitInfo(eLoopUnit).isFoodProduction()))	// changed by Trait Workshop: not the units that only the traits and the civics build with food (the defenders)
+					if (!(bGrowMore && GC.getUnitInfo(eLoopUnit).isFoodProduction()) && !(bGrowBeforeFoodUnits && isFoodProduction(eLoopUnit)))	// changed by Trait Workshop: the units that only the traits and the civics build with food (the defenders) have a rule of their own
 					{
 						if (canTrain(eLoopUnit))
 						{
@@ -2476,7 +2477,7 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 				if (!isHuman() || (GC.getUnitInfo(eLoopUnit).getDefaultUnitAIType() == eUnitAI))
 				{
 				    
-					if (!(bGrowMore && GC.getUnitInfo(eLoopUnit).isFoodProduction()))	// changed by Trait Workshop: not the units that only the traits and the civics build with food (the defenders)
+					if (!(bGrowMore && GC.getUnitInfo(eLoopUnit).isFoodProduction()) && !(bGrowBeforeFoodUnits && isFoodProduction(eLoopUnit)))	// changed by Trait Workshop: the units that only the traits and the civics build with food (the defenders) have a rule of their own
 					{
 						if (canTrain(eLoopUnit))
 						{
@@ -3716,6 +3717,7 @@ int CvCityAI::AI_buildingValueThreshold(BuildingTypes eBuilding, int iFocusFlags
 
 					iTempValue += (kBuilding.getCommerceChange(iI) * 4);
 					iTempValue += (kBuilding.getObsoleteSafeCommerceChange(iI) * 4);
+					iTempValue += AI_buildingEraCommerceValue(eBuilding, (CommerceTypes)iI);	// added by Trait Workshop
 					iTempValue *= 100 + kBuilding.getCommerceModifier(iI);
 					iTempValue /= 100;
 					

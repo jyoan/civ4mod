@@ -2437,3 +2437,9 @@ bool CyCity::isProjectFoodProduction(int /*ProjectTypes*/ iProject)
 {
 	return m_pCity ? m_pCity->isFoodProduction((ProjectTypes)iProject) : false;
 }
+
+// BuildingEraCommerceChanges of the traits (added by Trait Workshop)
+int CyCity::getNumErasSinceBuilt(int /*BuildingTypes*/ iBuilding)
+{
+	return m_pCity ? m_pCity->getNumErasSinceBuilt((BuildingTypes)iBuilding) : 0;
+}

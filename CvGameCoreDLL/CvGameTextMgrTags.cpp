@@ -2295,6 +2295,29 @@ void CvGameTextMgr::parseCivicInfoUnitCombats(CvWStringBuffer& szHelpText, Civic
 	}
 }
 
+// BuildingEraCommerceChanges of the traits of the active player (added by Trait Workshop), in the help of a building
+void CvGameTextMgr::buildTraitEraCommerceString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding)
+{
+	PlayerTypes ePlayer = GC.getGameINLINE().getActivePlayer();
+	int iI;
+
+	if (ePlayer == NO_PLAYER)
+	{
+		return;
+	}
+
+	const std::vector<TraitTypes>& aeTraits = GET_PLAYER(ePlayer).getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
+	{
+		const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+		int* paiCommerces = kTrait.getBuildingEraCommerceChangeArray(GC.getBuildingInfo(eBuilding).getBuildingClassType());
+		if (paiCommerces != NULL)
+		{
+			setCommerceChangeHelp(szBuffer, gDLL->getText("TXT_KEY_BUILDING_ERA_COMMERCE", kTrait.getTextKeyWide()).c_str(), L": ", L"", paiCommerces);
+		}
+	}
+}
+
 // setBuildingHelp: the effects of the tags of the building
 void CvGameTextMgr::setBuildingHelpModEffects(CvWStringBuffer& szBuffer, BuildingTypes eBuilding, CvBuildingInfo& kBuilding)
 {
@@ -2334,6 +2357,9 @@ void CvGameTextMgr::setBuildingHelpModEffects(CvWStringBuffer& szBuffer, Buildin
 
 	// GlobalBuildingExtraCommerces (added by Trait Workshop)
 	buildGlobalBuildingExtraCommercesString(szBuffer, eBuilding);
+
+	// BuildingEraCommerceChanges of the traits (added by Trait Workshop)
+	buildTraitEraCommerceString(szBuffer, eBuilding);
 
 	// AngryYieldChanges and the like (added by Trait Workshop)
 	buildMiseryChangesString(szBuffer, kBuilding.getAngryYieldChangeArray(), kBuilding.getAngryCommerceChangeArray(), kBuilding.getUnhealthyYieldChangeArray(), kBuilding.getUnhealthyCommerceChangeArray(), false);

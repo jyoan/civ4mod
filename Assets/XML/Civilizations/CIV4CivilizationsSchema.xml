@@ -801,6 +801,13 @@
 	<ElementType name="GlobalWorldWonderCommerceChanges" content="eltOnly">
 		<element type="iCommerce" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="BuildingEraCommerceChange" content="eltOnly">
+		<element type="BuildingClassType"/>
+		<element type="CommerceChanges"/>
+	</ElementType>
+	<ElementType name="BuildingEraCommerceChanges" content="eltOnly">
+		<element type="BuildingEraCommerceChange" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="WorldWonderYieldChanges" content="eltOnly">
 		<element type="iYield" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
@@ -2006,6 +2013,7 @@
 		<element type="GlobalWorldWonderCommerceChanges" minOccurs="0"/>
 		<element type="WorldWonderYieldChanges" minOccurs="0"/>
 		<element type="GlobalWorldWonderYieldChanges" minOccurs="0"/>
+		<element type="BuildingEraCommerceChanges" minOccurs="0"/>
 		<element type="UniqueBuildings" minOccurs="0"/>
 		<element type="NoObsolescence" minOccurs="0"/>
 		<!-- Cities and culture -->

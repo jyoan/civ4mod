@@ -231,6 +231,7 @@
 - AI:
   - 人口 4 未満で、まだ育つ都市（食料・幸福・健康・良いタイルに余裕がある）は、食料を使う建造物とプロジェクトを選ばず、先に育つ（`CvCityAI::AI_isGrowBeforeFoodProduction`。`AI_bestBuildingThreshold`・`AI_bestProject`）。
   - BtS の「育てたい小さい都市では、食料を使うユニットを選ばない」（`AI_bestUnitAI` の `bGrowMore`）は、`bFood` のユニットだけに変えた。志向や社会制度のせいで食料を使うユニットまで避けると、小さい都市が守備のユニットを作らなくなるため。`bMilitaryFoodProduction` の軍事ユニットも同じ。
+  - その代わり、志向や社会制度のせいで食料を使うユニットは、人口 4 未満でまだ育つ都市が、平和で（戦争の計画もなく）、守備のユニットがいて、近くに危険がなく、ほかに建てる建造物があるときだけ、後回しにする（`CvCityAI::AI_isGrowBeforeFoodUnits`。日本の石高制のために追加）。
   - AI は、社会制度のこのタグを価値に数えない（BtS の `bMilitaryFoodProduction` も 0）。要るなら `iAIWeight` で足す。
 - 説明文 `TXT_KEY_FOOD_PRODUCTION`（「余った食料も世界遺産の生産力になる（その間、都市は成長しない）」。対象の名前は `TXT_KEY_TRAIT_HURRY_TARGET_*` と `TXT_KEY_FOOD_PRODUCTION_PROJECTS`）。
 - キャッシュの形式: `CvCivicInfo` `uiFlag=14`。

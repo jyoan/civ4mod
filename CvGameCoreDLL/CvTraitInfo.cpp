@@ -2220,6 +2220,27 @@ int CvTraitInfo::getBuildingHealthChange(int iBuildingClass) const
 	return getVectorValue(m_aiBuildingHealthChange, iBuildingClass);
 }
 
+// BuildingEraCommerceChanges (added by Trait Workshop): the commerce of the buildings of the class for each era that the owner has
+// entered since the building was built (CvCity::getBuildingEraCommerce)
+int CvTraitInfo::getBuildingEraCommerceChange(int iBuildingClass, int iCommerce) const
+{
+	if ((iBuildingClass < 0) || (iBuildingClass >= (int)m_aaiBuildingEraCommerceChange.size()) || (iCommerce < 0) || (iCommerce >= NUM_COMMERCE_TYPES))
+	{
+		return 0;
+	}
+	return m_aaiBuildingEraCommerceChange[iBuildingClass][iCommerce];
+}
+
+// The commerces of one building class, or NULL when the trait has none (for the help text)
+int* CvTraitInfo::getBuildingEraCommerceChangeArray(int iBuildingClass) const
+{
+	if ((iBuildingClass < 0) || (iBuildingClass >= (int)m_aaiBuildingEraCommerceChange.size()))
+	{
+		return NULL;
+	}
+	return const_cast<int*>(&m_aaiBuildingEraCommerceChange[iBuildingClass][0]);
+}
+
 // NationalWonderMaxChanges (added by Trait Workshop): more (or fewer) copies of the national wonders of the building class the
 // player can have (CvPlayer::getMaxPlayerBuildingClassInstances)
 int CvTraitInfo::getNationalWonderMaxChange(int iBuildingClass) const
@@ -4860,6 +4881,7 @@ void CvTraitInfo::readCounterpartValues(CvXMLLoadUtility* pXML)
 	// Building classes and bonuses are loaded after the traits: readPass3()
 	readTypeStringValueList(pXML, "BuildingHappinessChanges", "BuildingHappinessChange", "BuildingClassType", "iHappinessChange", m_aszBuildingHappinessChangeTypes, m_aiBuildingHappinessChangeValues);
 	readTypeStringValueList(pXML, "BuildingHealthChanges", "BuildingHealthChange", "BuildingClassType", "iHealthChange", m_aszBuildingHealthChangeTypes, m_aiBuildingHealthChangeValues);
+	readYieldChanges(pXML, "BuildingEraCommerceChanges", "BuildingEraCommerceChange", "BuildingClassType", "CommerceChanges", m_aszBuildingEraCommerceChangeTypes, m_aaiBuildingEraCommerceChangeValues, true);
 	readTypeStringValueList(pXML, "NationalWonderMaxChanges", "NationalWonderMaxChange", "BuildingClassType", "iMaxChange", m_aszNationalWonderMaxChangeTypes, m_aiNationalWonderMaxChangeValues);
 	readTypeStringValueList(pXML, "BonusHappinessChanges", "BonusHappinessChange", "BonusType", "iHappinessChange", m_aszBonusHappinessChangeTypes, m_aiBonusHappinessChangeValues);
 	readTypeStringValueList(pXML, "BonusHealthChanges", "BonusHealthChange", "BonusType", "iHealthChange", m_aszBonusHealthChangeTypes, m_aiBonusHealthChangeValues);
@@ -5618,6 +5640,9 @@ bool CvTraitInfo::readPass3()
 	m_aszLockedImprovementTypes.clear();
 	resolveTypeValueList("BuildingHappinessChanges", m_aszBuildingHappinessChangeTypes, m_aiBuildingHappinessChangeValues, GC.getNumBuildingClassInfos(), m_aiBuildingHappinessChange);
 	resolveTypeValueList("BuildingHealthChanges", m_aszBuildingHealthChangeTypes, m_aiBuildingHealthChangeValues, GC.getNumBuildingClassInfos(), m_aiBuildingHealthChange);
+	resolveYieldChanges("BuildingEraCommerceChanges", m_aszBuildingEraCommerceChangeTypes, m_aaiBuildingEraCommerceChangeValues, GC.getNumBuildingClassInfos(), m_aaiBuildingEraCommerceChange, NUM_COMMERCE_TYPES);
+	m_aszBuildingEraCommerceChangeTypes.clear();
+	m_aaiBuildingEraCommerceChangeValues.clear();
 	resolveTypeValueList("NationalWonderMaxChanges", m_aszNationalWonderMaxChangeTypes, m_aiNationalWonderMaxChangeValues, GC.getNumBuildingClassInfos(), m_aiNationalWonderMaxChange);
 	// CityEffects/BuildingProductionModifiers and FreeCitizenPlots/Improvements (added by Trait Workshop)
 	for (i = 0; i < (int)m_aCityEffects.size(); i++)

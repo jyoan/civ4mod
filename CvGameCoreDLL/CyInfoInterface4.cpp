@@ -169,6 +169,7 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("getSpecialistExtraYield", &CvTraitInfo::getSpecialistExtraYield, "int (int iYield)")
 		.def("getNonStateReligionHappiness", &CvTraitInfo::getNonStateReligionHappiness, "int ()")
 		.def("getBuildingHappinessChange", &CvTraitInfo::getBuildingHappinessChange, "int (int iBuildingClass)")
+		.def("getBuildingEraCommerceChange", &CvTraitInfo::getBuildingEraCommerceChange, "int (int iBuildingClass, int iCommerce) - for each era since the building was built (added by Trait Workshop)")
 		.def("getBuildingHealthChange", &CvTraitInfo::getBuildingHealthChange, "int (int iBuildingClass)")
 		.def("getBonusHappinessChange", &CvTraitInfo::getBonusHappinessChange, "int (int iBonus)")
 		.def("getBonusHealthChange", &CvTraitInfo::getBonusHealthChange, "int (int iBonus)")

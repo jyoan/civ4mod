@@ -844,6 +844,7 @@ void CvPlayer::updateTraitDependents(std::vector<bool>& abObsoleteBuilding)
 	{
 		pLoopCity->updateFeatureHealth();
 		pLoopCity->updateReligionCommerce();
+		pLoopCity->updateBuildingCommerce();	// BuildingEraCommerceChanges
 		pLoopCity->updateCommerce();	// (Global)WorldWonderCommerceChanges
 		pLoopCity->updateMiseryChanges();	// AngryYieldChanges, HappyYieldPercents and the like
 		pLoopCity->updateFeatureHappiness();	// FeatureHappinessChanges
@@ -1837,6 +1838,49 @@ int CvPlayer::getNumActiveBuildingsForCombat(BuildingClassTypes eBuildingClass, 
 int CvPlayer::getBuildingClassExtraCommerce(BuildingClassTypes eBuildingClass, CommerceTypes eCommerce) const
 {
 	return ((m_paiBuildingClassExtraCommerce != NULL) ? m_paiBuildingClassExtraCommerce[eBuildingClass * NUM_COMMERCE_TYPES + eCommerce] : 0);
+}
+
+// BuildingEraCommerceChanges of the traits (added by Trait Workshop): the game year in which the player entered each era, to compare it
+// with the year a building was built, which BtS keeps (CvCity::getNumErasSinceBuilt). From setCurrentEra; a technology can skip an era
+void CvPlayer::recordEraYears(EraTypes eOldEra)
+{
+	int iI;
+
+	if (m_paiEraYear == NULL)
+	{
+		return;
+	}
+
+	for (iI = std::max(0, eOldEra + 1); iI <= getCurrentEra(); iI++)
+	{
+		if (m_paiEraYear[iI] == MIN_INT)
+		{
+			m_paiEraYear[iI] = GC.getGameINLINE().getGameTurnYear();
+		}
+	}
+
+	updateBuildingCommerce();
+}
+
+int CvPlayer::countErasSince(int iYear) const
+{
+	int iCount = 0;
+	int iI;
+
+	if (m_paiEraYear == NULL)
+	{
+		return 0;
+	}
+
+	for (iI = 0; iI <= getCurrentEra(); iI++)
+	{
+		if (m_paiEraYear[iI] != MIN_INT && m_paiEraYear[iI] > iYear)
+		{
+			iCount++;
+		}
+	}
+
+	return iCount;
 }
 
 void CvPlayer::changeBuildingClassExtraCommerce(BuildingClassTypes eBuildingClass, CommerceTypes eCommerce, int iChange)

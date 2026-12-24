@@ -195,7 +195,7 @@
 - `iMaxConscript`（2026-11-23 に `<Conscription>` の子に移した。毎ターン徴兵できる数。社会制度と同じくマップの大きさの `iMaxConscriptModifier` で補正。国家主義などの社会制度なしでも徴兵できるようになる）と `bMilitaryFoodProduction`（余剰の食料を軍事ユニットの生産に回す）は `CvPlayer::processTrait` で社会制度と同じ `changeMaxConscript` / `changeMilitaryFoodProductionCount` に足す（ゲーム開始時の `init` で適用するので、既存のセーブの指導者・文明に足しても反映されない）。
 - `iHealRateChange`（都市にいるユニットの回復 +%）、`DomainFreeExperiences`（`DomainType` + `iExperience`。その種類のユニットの経験値 +N）、`DomainProductionModifiers`（`DomainType` + `iProductionModifier`。その種類のユニットの生産 %）は建物と同じ書式で、全都市に効く（`CvCity::getHealRate` / `getDomainFreeExperience` / `getDomainProductionModifier` にそのつど志向の合計を足す。生産の内訳は BtS の「○○ユニット」の行に合算）。
 - 説明文は社会制度の `TXT_KEY_CIVIC_CONSCRIPTION`・`TXT_KEY_CIVIC_MILITARY_FOOD`、建物の `TXT_KEY_BUILDING_HEAL_MOD`・`TXT_KEY_BUILDING_FREE_XP`・`TXT_KEY_BUILDING_BUILDS_FASTER_DOMAIN`。
-- 余った食料を軍事ユニット以外（ほかのユニット・建造物・世界遺産・プロジェクト）にも回すのは `FoodProduction`（`docs/tags/trait-rules.md`。2026-12-24）。
+- 余った食料を軍事ユニット以外（ほかのユニット・建造物・世界遺産・プロジェクト）にも回すのは `FoodProduction`（`docs/tags/trait-rules.md`。2026-12-24）。AI がいつ軍事ユニットを後回しにするかも、そこに書いてある。
 - Python は `CvTraitInfo` の同名の getter
 
 ## `TraitInfo/iBaseFreeUnits`、`iBaseFreeMilitaryUnits`、`iFreeUnitsPopulationPercent`、`iFreeMilitaryUnitsPopulationPercent`、`iGoldPerUnit`、`iGoldPerMilitaryUnit`、`iCorporationMaintenanceModifier`、`iMaintenanceModifier`

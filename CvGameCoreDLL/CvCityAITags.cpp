@@ -2,7 +2,7 @@
 //
 // The other functions of CvCityAI added by Trait Workshop: the AI values of a city for the tags of the mod (the free
 // specialists of the improvements, the great people points of the specialists, the feature yields of the buildings, the
-// surplus food in the production).
+// surplus food in the production, the commerce of the buildings for each era).
 
 #include "CvGameCoreDLL.h"
 #include "CvGlobals.h"
@@ -84,4 +84,31 @@ bool CvCityAI::AI_isGrowBeforeFoodProduction()
 	}
 
 	return (angryPopulation(1) == 0 && healthRate(false, 1) == 0 && AI_countGoodTiles(true, false, 100) >= getPopulation());
+}
+
+// AI_bestUnitAI: bMilitaryFoodProduction, and FoodProduction/bUnits (added by Trait Workshop). BtS lets no city that should grow train a unit
+// that takes its food, which would leave a city without defenders here. So a small city waits with these units only in peace, with a
+// defender in it, no danger near it and something else to build
+bool CvCityAI::AI_isGrowBeforeFoodUnits(bool bAsync)
+{
+	if (!GET_PLAYER(getOwnerINLINE()).isMilitaryFoodProduction() && !GET_PLAYER(getOwnerINLINE()).isFoodProductionUnits())
+	{
+		return false;
+	}
+
+	if (GET_TEAM(getTeam()).getAnyWarPlanCount(true) > 0 || plot()->getNumDefenders(getOwnerINLINE()) == 0)
+	{
+		return false;
+	}
+
+	return (AI_isGrowBeforeFoodProduction() && !AI_isDanger() && AI_bestBuilding(0, 0, bAsync) != NO_BUILDING);
+}
+
+// AI_buildingValueThreshold: BuildingEraCommerceChanges of the traits (added by Trait Workshop), valued as BtS values the commerce of a
+// building: 4 for each, as if two more eras would come (fewer at the end of the game)
+int CvCityAI::AI_buildingEraCommerceValue(BuildingTypes eBuilding, CommerceTypes eCommerce) const
+{
+	int iEras = std::max(0, std::min(2, GC.getNumEraInfos() - 1 - GET_PLAYER(getOwnerINLINE()).getCurrentEra()));
+
+	return GET_PLAYER(getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getBuildingEraCommerceChange, GC.getBuildingInfo(eBuilding).getBuildingClassType(), eCommerce) * iEras * 4;
 }

@@ -4,7 +4,7 @@
 
 | ファイル | 内容 |
 |---|---|
-| `docs/tags/trait-economy.md` | 志向: 産出・商業・幸福・健康・偉人・黄金時代・交易路、離れた水源まで届く水道橋 `Water/LongAqueduct`、資源の個数による産出 `BonusCountYields`、軍事ユニット以外のユニットの生産 `iNonMilitaryProductionModifier`、施設の数による無償の専門家 `ImprovementSpecialistThresholds`、専門家ごとの偉人ポイント `SpecialistGreatPeoplePoints`、借金 `iDebtTurns` |
+| `docs/tags/trait-economy.md` | 志向: 産出・商業・幸福・健康・偉人・黄金時代・交易路、離れた水源まで届く水道橋 `Water/LongAqueduct`、資源の個数による産出 `BonusCountYields`、軍事ユニット以外のユニットの生産 `iNonMilitaryProductionModifier`、施設の数による無償の専門家 `ImprovementSpecialistThresholds`、専門家ごとの偉人ポイント `SpecialistGreatPeoplePoints`、建てたあとに時代が進むごとの建物の商業 `BuildingEraCommerceChanges`、借金 `iDebtTurns` |
 | `docs/tags/trait-military.md` | 志向: ユニット・戦闘・征服・昇進・経験値・維持費 |
 | `docs/tags/trait-territory.md` | 志向: 地形・地形の特徴・国境・移動・運河・道・蛮族・資源の発見・地図の端のつながり `MapWrap` |
 | `docs/tags/trait-religion.md` | 志向: 宗教の数による効果、宣教師、宗教の伝播（`PyOnOtherReligionFounded` も）、文化による不満 |

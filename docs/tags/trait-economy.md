@@ -252,6 +252,21 @@
 - 説明文 `TXT_KEY_TRAIT_PER_CITY_WORLD_WONDER`・`TXT_KEY_TRAIT_PER_WORLD_WONDER`。
 - Python は `CyPlayer` / `CvTraitInfo` の同名の関数
 
+## `TraitInfo/BuildingEraCommerceChanges`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-24。バビロニアの志向（天文日誌）の見直しから。BtS の世界遺産の文化が 1000 年で 2 倍になるのと同じく、建物ができた年を使う。年数ではなく、持ち主が越えた時代の数で数える。
+- `<BuildingEraCommerceChange>`（`BuildingClassType` と `CommerceChanges`。`<iCommerce>` は金・研究・文化・諜報の順）のリスト。
+- その建物クラスの建物 1 つにつき、**建ててから持ち主が入った時代 1 つごとに**商業を足す。古代に建てた図書館は、古典で 1 倍、中世で 2 倍、ルネサンスで 3 倍。中世に建てたものは、ルネサンスで初めて 1 倍になる。今の時代の番号を掛ける `…PerEra` のタグとは別。
+- 都市の建物の商業の一部になる（`CvCity::getBuildingCommerceByBuilding` → `getBuildingEraCommerce`）ので、都市の商業の % が掛かり、陳腐化した建物では止まる。都市画面の建物の一覧の値にも入る。
+- 建てた年は BtS の `getBuildingOriginalTime`。都市が征服・譲渡されても残るので、奪った古い図書館にも効く。数えるのは、今の持ち主がそのあとに入った時代。壊れて建て直すと 0 から。無償で与えられただけの建物（`FreeBuilding` の建物）には年がないので効かない。
+- 時代に入った年は `CvPlayer::m_paiEraYear`（全プレイヤーが記録する。`setCurrentEra` → `recordEraYears`）。技術で時代を飛ばしたら、飛ばした時代も同じ年で数える。セーブに保存（`CvPlayer` のブロックの `uiFlag=6`）。それより前のセーブは記録がないので、ロードした後に入った時代だけを数える。
+- 同じ年に建物と時代の両方があれば数えない（年の比較は「より後」）。
+- 時代が変わったときと、志向が変わったとき（`updateTraitDependents`）に、全都市の建物の商業を計算し直す。
+- AI: 建物の価値に、あと 2 つの時代（残りが少なければその数）を越えるものとして足す（`CvCityAI::AI_buildingEraCommerceValue`）。
+- 説明文: 志向は `TXT_KEY_TRAIT_BUILDING_ERA_COMMERCE`（「図書館（建てたあとに時代が進むごとに）: +2 研究」）、建物は `TXT_KEY_BUILDING_ERA_COMMERCE`（操作中のプレイヤーが志向を持っているときだけ）。
+- Python: `CvTraitInfo.getBuildingEraCommerceChange(iBuildingClass, iCommerce)`、`CyCity.getNumErasSinceBuilt(iBuilding)`
+
 ## `TraitInfo/iWeLoveTheKingChance`、`SpecialistSlotChanges`
 
 - ファイル: `CIV4TraitInfos.xml`

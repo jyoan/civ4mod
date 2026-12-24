@@ -5779,6 +5779,8 @@ public:
 	int getNonStateReligionHappiness() const;	// Exposed to Python
 	int getBuildingHappinessChange(int iBuildingClass) const;	// Exposed to Python
 	int getBuildingHealthChange(int iBuildingClass) const;		// Exposed to Python
+	int getBuildingEraCommerceChange(int iBuildingClass, int iCommerce) const;	// Exposed to Python (added by Trait Workshop)
+	int* getBuildingEraCommerceChangeArray(int iBuildingClass) const;
 	int getBonusHappinessChange(int iBonus) const;	// Exposed to Python
 	int getBonusHealthChange(int iBonus) const;		// Exposed to Python
 	bool isAnyBonusHappinessOrHealthChange() const;
@@ -6332,6 +6334,7 @@ protected:
 	bool m_bStockEspionageBeforeContact;	// added by Trait Workshop
 	std::vector<int> m_aiBuildingHappinessChange;	// added by Trait Workshop: [building class], empty when not set
 	std::vector<int> m_aiBuildingHealthChange;	// added by Trait Workshop: [building class], empty when not set
+	std::vector< std::vector<int> > m_aaiBuildingEraCommerceChange;	// added by Trait Workshop: [building class][commerce], empty when not set
 	std::vector<int> m_aiNationalWonderMaxChange;	// added by Trait Workshop: [building class], empty when not set
 	std::vector<int> m_aiBonusHappinessChange;	// added by Trait Workshop: [bonus], empty when not set
 	std::vector<int> m_aiBonusHealthChange;	// added by Trait Workshop: [bonus], empty when not set
@@ -6340,6 +6343,8 @@ protected:
 	std::vector<int> m_aiBuildingHappinessChangeValues;
 	std::vector<CvString> m_aszBuildingHealthChangeTypes;
 	std::vector<int> m_aiBuildingHealthChangeValues;
+	std::vector<CvString> m_aszBuildingEraCommerceChangeTypes;
+	std::vector< std::vector<int> > m_aaiBuildingEraCommerceChangeValues;
 	std::vector<CvString> m_aszNationalWonderMaxChangeTypes;
 	std::vector<int> m_aiNationalWonderMaxChangeValues;
 	std::vector<CvString> m_aszBonusHappinessChangeTypes;

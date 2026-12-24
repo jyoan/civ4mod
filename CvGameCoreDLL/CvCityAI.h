@@ -183,6 +183,8 @@ protected:
 	int AI_buildingFeatureYieldValue(BuildingTypes eBuilding, YieldTypes eYield) const;	// added by Trait Workshop: FeatureYieldChanges of the buildings (CvCityAITags.cpp)
 	int AI_traitGreatPeopleValue(SpecialistTypes eSpecialist);	// added by Trait Workshop: SpecialistGreatPeoplePoints of the traits (CvCityAITags.cpp)
 	bool AI_isGrowBeforeFoodProduction();	// added by Trait Workshop: FoodProduction of the traits and the civics (CvCityAITags.cpp)
+	bool AI_isGrowBeforeFoodUnits(bool bAsync);	// added by Trait Workshop: the same for the units that only the traits and the civics build with food
+	int AI_buildingEraCommerceValue(BuildingTypes eBuilding, CommerceTypes eCommerce) const;	// added by Trait Workshop: BuildingEraCommerceChanges of the traits
 	bool AI_chooseProcess(CommerceTypes eCommerceType = NO_COMMERCE);
 
 	bool AI_bestSpreadUnit(bool bMissionary, bool bExecutive, int iBaseChance, UnitTypes* eBestSpreadUnit, int* iBestSpreadUnitValue);

@@ -762,6 +762,8 @@ public:
 
 	int getBuildingCommerce(CommerceTypes eIndex) const;																				// Exposed to Python
 	int getBuildingCommerceByBuilding(CommerceTypes eIndex, BuildingTypes eBuilding) const;			// Exposed to Python
+	int getNumErasSinceBuilt(BuildingTypes eBuilding) const;	// Exposed to Python (added by Trait Workshop)
+	int getBuildingEraCommerce(BuildingTypes eBuilding, CommerceTypes eCommerce) const;	// BuildingEraCommerceChanges of the traits (added by Trait Workshop)
 	void updateBuildingCommerce();
 
 	int getSpecialistCommerce(CommerceTypes eIndex) const;											// Exposed to Python

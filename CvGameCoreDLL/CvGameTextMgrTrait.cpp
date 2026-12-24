@@ -1779,6 +1779,16 @@ void CvGameTextMgr::parseTraitCounterpartEffects(CvWStringBuffer& szHelpString, 
 		}
 	}
 
+	// BuildingEraCommerceChanges (added by Trait Workshop): "Library for each era since it was built: +2 research"
+	for (iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+	{
+		if (kTrait.getBuildingEraCommerceChangeArray(iI) != NULL)
+		{
+			szFirstBuffer.Format(L"%s  %c%s", NEWLINE, gDLL->getSymbolID(BULLET_CHAR), gDLL->getText("TXT_KEY_TRAIT_BUILDING_ERA_COMMERCE", GC.getBuildingClassInfo((BuildingClassTypes)iI).getTextKeyWide()).c_str());
+			setCommerceChangeHelp(szHelpString, szFirstBuffer, L": ", L"", kTrait.getBuildingEraCommerceChangeArray(iI), false, false);
+		}
+	}
+
 	// BonusHappinessChanges, BonusHealthChanges: "+1[happy] from Wine, Silk", as the buildings
 	iLast = 0;
 	for (iI = 0; iI < GC.getNumBonusInfos(); iI++)

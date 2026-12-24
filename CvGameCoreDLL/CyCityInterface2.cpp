@@ -41,6 +41,7 @@ void CyCityPythonInterface2(python::class_<CyCity>& x)
 		.def("isFreeCitizenPlot", &CyCity::isFreeCitizenPlot, "bool (CyPlot* pPlot) - the free citizens of the city can work the plot (FreeCitizenPlots of the CityEffects of the traits, added by Trait Workshop)")
 		.def("isBuildingFoodProduction", &CyCity::isBuildingFoodProduction, "bool (int /*BuildingTypes*/ iBuilding) - the city builds it with the surplus food, too (FoodProduction of the traits and the civics, added by Trait Workshop)")
 		.def("isProjectFoodProduction", &CyCity::isProjectFoodProduction, "bool (int /*ProjectTypes*/ iProject) - the city creates it with the surplus food, too (FoodProduction of the traits and the civics, added by Trait Workshop)")
+		.def("getNumErasSinceBuilt", &CyCity::getNumErasSinceBuilt, "int (int /*BuildingTypes*/ iBuilding) - the eras that the owner has entered since the building was built (added by Trait Workshop)")
 		.def("getRevoltTestProbability", &CyCity::getRevoltTestProbability, "int (int ePlayer) - percent chance of the revolt test against the culture of ePlayer, with the traits (added by Trait Workshop)")
 		;
 }

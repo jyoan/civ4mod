@@ -468,6 +468,29 @@ The trait versions of the building tags with the same names. The first two use `
 </WorldWonderCommerceChanges>
 ```
 
+### TraitInfo/BuildingEraCommerceChanges (v3)
+
+- Value: a list of `<BuildingEraCommerceChange>`, each with `BuildingClassType` and `CommerceChanges` (`<iCommerce>` list). Optional.
+- The buildings of the class give this commerce again for each new era that the player enters after they were built. With research +2, a library built in the Ancient era gives +2 in the Classical era, +4 in the Medieval era and +6 in the Renaissance. One built in the Medieval era begins with +2 in the Renaissance. Building early and keeping the building pays off.
+- It is part of the commerce of the building, so the modifiers of the city apply to it. An obsolete building gives none.
+- The year a building was built stays when the city is captured. An old building in a captured city counts the eras that its new owner has entered since that year. A building that is destroyed and built again starts over. A building that is only there for free, by the effect of another building, gets nothing.
+- In a save from before this feature, only the eras entered after loading count.
+- The AI adds two more eras of it to the value of the building.
+- The text shows "Each Library, for each new era since it was built: +2 research". For a player with the trait, the help of the building shows it, too.
+- Python: `CvTraitInfo.getBuildingEraCommerceChange(iBuildingClass, iCommerce)`, `CyCity.getNumErasSinceBuilt(iBuilding)`.
+
+```xml
+<BuildingEraCommerceChanges>
+	<BuildingEraCommerceChange>
+		<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
+		<CommerceChanges>
+			<iCommerce>0</iCommerce>
+			<iCommerce>2</iCommerce>
+		</CommerceChanges>
+	</BuildingEraCommerceChange>
+</BuildingEraCommerceChanges>
+```
+
 ### TraitInfo/NearbyCityCommerce
 
 - Value: a node with `iRange` (tiles) and `CommerceChanges` (`<iCommerce>` list).
