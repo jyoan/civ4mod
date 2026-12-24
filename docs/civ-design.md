@@ -80,7 +80,7 @@
 | `NoObsolescence/BuildingClasses` の世界遺産 | ラムセス２世 |
 | `PrereqTech` + `iFreeSpecialist`、`NoTechCivics`・`NoAnarchyCivics`（奴隷解放）、社会制度の `DisableTraits`（奴隷制） | リンカーン |
 | `iImprovementUpgradeRateModifier`、`bImprovementUpgradeUnworked` | アメリカ |
-| `Regions/iDistantTradeRouteModifier` | 誰も持たない（2026-11-28 にハトシェプストを `iForeignTradeRouteModifier`・`TradeYieldModifiers` の食料・生産に替えた） |
+| `Regions/iDistantTradeRouteModifier` | エンリケ航海王子（ヴェルデ岬。2026-12-24。前はハトシェプストが持っていたが、2026-11-28 に `iForeignTradeRouteModifier`・`TradeYieldModifiers` の食料・生産に替えた） |
 | `iCityRadiusChange` | スーリヤヴァルマン2世（アンコールは 2026-11-28 にロシアへ移した）。ロシア |
 | `FoodProduction/bWorldWonders`（余った食料も世界遺産の生産に入る） | スーリヤヴァルマン2世（2026-12-24） |
 | `CityPlotBuildingProductionModifiers` のジャングル・世界遺産 | 誰も持たない（2026-12-24 まではスーリヤヴァルマン2世） |
@@ -137,6 +137,7 @@
 | `HireWar`（AI を雇った戦争と、都市の引き渡し） | エンリコ・ダンドロ |
 | `Marriage`（婚姻と、都市の継承） | オーストリア |
 | `TraitGain/OnFriendly`（親密な AI の基本志向） | マリア・テレジア |
+| `OnFarthestVoyage`・`iVoyagePercent`（最遠の航海。`Actions` の出来事） | エンリケ航海王子 |
 | `NearbyCityCommerce`（研究・文化、首都 2 倍）、`iMinCityRangeChange`、`HealthyCommercePercents`（金） | パカル2世 |
 | `CultureFlip`（`bInstantFlip`・`iRevoltChance`）、`GreatPeopleHurry`（偉大な芸術家） | エカチェリーナ2世 |
 | 固有の社会制度（国有化の置換、`bNoForcedCivics`、`FreeTraits`）、`LockedImprovements`（工房）、`PyOnImprovementChanged`（小屋系・農地 → 工房） | 毛沢東 |
@@ -170,6 +171,7 @@
 | エンリコ・ダンドロ | 第四回十字軍（短縮名「十字軍」。2026-12-24）: AI は、態度に関係なく、取引で宣戦布告を引き受ける。雇った AI がその戦争で相手から最初に奪った海沿いの都市 1 つが、ヴェネツィアのものになる（守備のユニット 2 体付き） | `HireWar`（`bIgnoreAttitude`、`iMaxCities` 1、`bCoastalOnly`、`iGarrison` 2） | 実装済み、ゲームで未確認 `TRAIT_FOURTH_CRUSADE` |
 | オーストリア（文明。2026-12-24 に追加） | 汝は結婚せよ（短縮名「婚姻」）: 取引で「婚姻」（30 ターン）を結べる。1 つの文明と 1 回だけで、AI は態度が満足以上なら応じる。婚姻中はお互いの態度 +2。満期になると、相手の都市（3 つ以上あるとき。首都は除く）のうち、首都に一番近い 1 つを継承する。婚姻中に相手の AI の首都がほかの勢力に征服されると、残りの都市をすべて継承する。守備のユニットが 1 体ずつ付く。戦争になると、婚姻も継承もなくなる | `Marriage`（`iTurns` 30、`AttitudeThreshold` 満足、`iAttitudeChange` 2、`iMinCities` 3、`iMaxCities` 1、`bExtinction`、`iGarrison` 1） | 実装済み、ゲームで未確認 `TRAIT_TU_FELIX_AUSTRIA` |
 | マリア・テレジア | 国母（短縮名も同じ。2026-12-24）: 態度が親密になった AI から、その指導者と文明の基本志向のうち、持っていないものを 1 つ得る（1 人の AI につき 1 回。失わない） | `TraitGain/OnFriendly`（`bAll` 0） | 実装済み、ゲームで未確認 `TRAIT_MOTHER_OF_THE_REALM` |
+| エンリケ航海王子（ポルトガルの 2 人目。2026-12-24 に追加） | 岬の向こう（短縮名「岬」）: 自分の船が初めて、首都から決まった距離（地図の最大距離に対する %）に届くたびに、永続の能力を 1 つ得る。ボジャドール岬 15%: 光学を前提技術なしで研究できる。ブランコ岬 25%: 艦船の移動力 +1。ヴェルデ岬 35%: 遠く離れた都市との交易路の収入 +50%。喜望峰 50%: 沿岸の都市の交易路 +1 | `Actions`（`OnFarthestVoyage`、`iVoyagePercent`、`FreeTraits`）、`IgnoreTechPrereqs/Techs`、`iSeaMovesChange` 1、`Regions/iDistantTradeRouteModifier` 50、`iCoastalTradeRoutes` 1 | 実装済み、ゲームで未確認 `TRAIT_BEYOND_THE_CAPE`・`TRAIT_CAPE_*` |
 | サラディン | 共存: 占領した都市に国教が広まり寺院が建つ、建物が残りやすい（+50%）。占領しても人口が減らない（2026-11-28） | `Conquest/bStateReligion`、`Conquest/ReligionBuildings`（寺院）、`Conquest/iBuildingSurviveModifier`、`Conquest/bNoPopulationLoss` | 実装済み `TRAIT_COEXISTENCE` |
 | アラブ（文明） | ベドウィン: 騎乗ユニットが砂漠で移動 2 倍・防御 +25%。砂漠のバイアス。2026-11-19 に追加: 石油がゲーム開始時から見え、石油のバイアス（1 つにつき +50%）、石油のタイルの商業 +2、オアシスのタイルの生産 +1・商業 +1（マリの内向きの砂漠経済と分けて、資源とオアシスに寄せた。数値は仮） | 昇進の `TerrainDoubleMoves`・`TerrainDefenses`、`StartBias/Terrains`、`Reveal/Bonuses`・`StartBias/BonusBiases`・`BonusYieldChanges`（石油）、`FeatureEffects/YieldChangeList`（オアシス） | 実装済み `TRAIT_BEDOUIN`（2026-11-27 に下の行の最後の預言者に替えた。XML に残るが誰も持たない） |
 | アラブ（文明） | 最後の預言者（短縮名「預言者」。2026-11-27 にベドウィンから替えた）: 他の文明が残り 2 つの宗教の一方を創始すると、最後の宗教の技術を無償で得て創始する。もう一方の技術も 1 ターン以内に第三の文明が終えそうなら、研究費の高い方を先に奪う。創始した聖地に大預言者 | `bClaimLastReligion`、`PyOnLastReligionClaimed` の `createUnits`（大預言者。偉人の誕生に数えない）。Help に大預言者を手で書く | 実装済み `TRAIT_LAST_PROPHET` |
@@ -952,6 +954,25 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
   - ブレストの継承（50 ターンで都市の 3 分の 1、拒むと世界中から態度 -2）。1 回で渡る都市が多すぎるので、1 つと断絶に分けた
 - 画像は仮のもの（`docs/graphics-list.md` の Y）
 
+#### エンリケ航海王子（2026-12-24 に決定。数値は仮）
+
+- ポルトガルの 2 人目の指導者。固有のユニットと建造物（キャラック・フェイトリア）、文明の志向（大航海時代）はそのまま
+- ユーザーの決定: 3 つの案から「岬の向こう」を採用。数値と、基本志向の宗教・海洋も案のとおり
+- 文明の志向「大航海時代」（海外の陸地を初めて見ると金と研究）と重ならないように、陸地ではなく「首都からの距離」を数える。ジョアン2世は斥候と条約、エンリケは船
+- 距離は地図の最大距離に対する %。標準の地図（最大 72 タイル）では 11・18・26・36 タイル（% は切り捨てなので、実際に届くのはこの値に切り上げたタイル）
+- 段階の能力は、岬ごとの子の志向 4 つ（`TRAIT_CAPE_*`）で持たせる。指導者の画面では親の志向だけが見えるので、能力は親の `Help` に書いた。子の数値を変えたら、`Help` と `Message` も直す
+- 次は Claude の案（ユーザーの確認待ち）:
+  - 好きな社会制度は宗教の組織化（キリスト騎士団の総長）、フレーバーは科学 5・宗教 2
+  - AI の性格はジョアン2世の複製（`UNITAI_EXPLORE_SEA` +100 で、海をよく探検する）。AI 用の特別なコードはない。AI の船は探検・交易・輸送で動くので、段階は自然に進む
+  - 船は海のユニットなら何でもよい（作業船も）。輸送中のユニットは数えない
+  - 首都が移っても、記録と能力は残る
+- 強さを変えるところ: 4 つの `iVoyagePercent`、`iDistantTradeRouteModifier`、`iSeaMovesChange`
+- 遊び方: 作業船やガレー船で沿岸をたどって 15% に届かせ、光学を早く取る。キャラベルで 25%・35% と進み、キャラックの時代に喜望峰。海の狭い地図や、大陸の奥の首都では弱い
+- 史実の根拠: 1394 年生まれ、1415 年セウタ攻略、1420 年キリスト騎士団の総長、1434 年ジル・エアネスがボジャドール岬を通過、1437 年タンジェで敗北（弟フェルナンドが人質になり獄死）、1441 年ブランコ岬、1444 年ごろヴェルデ岬、1460 年サグレスで死去。喜望峰は死後の 1488 年。本人は探検の航海に出ていない。サグレスの航海学校は伝説とされるので、能力にしない
+- 1444 年 8 月のラゴスでの奴隷の競売にエンリケが立ち会ったことは、ペディアの文章に書いた。奴隷貿易は能力にしない
+- 採用しなかった案: 「サグレスの学校」「アルギンの商館」「ギニア貿易の独占」
+- 画像は仮のもの（`docs/graphics-list.md` の Z）
+
 #### 未決定の小さな点
 
 実装のときに決めればよい。
@@ -1099,6 +1120,12 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_MOTHER_OF_THE_REALM`（国母） | マリア・テレジアの志向。`TraitGain/OnFriendly`（`bAll` 0）。`Help` はない |
 | `UNIT_AUSTRIA_HUSSAR`（フサール） | オーストリアの固有の騎兵隊。移動力 3、撤退率 40%、`iPower` 17。3D とボタンは騎兵隊 |
 | `BUILDING_AUSTRIA_COFFEE_HOUSE`（コーヒーハウス） | オーストリアの固有の雑貨商。幸福 +1、偉人の出現率 +25%。3D とボタンは雑貨商 |
+| `LEADER_HENRY_NAVIGATOR`（エンリケ航海王子） | ポルトガルの 2 人目の指導者（2026-12-24）。AI の性格・絵・外交の音楽はジョアン2世の複製。好きな社会制度は宗教の組織化、フレーバーは科学 5・宗教 2。宗教志向・海洋志向・`TRAIT_BEYOND_THE_CAPE` |
+| `TRAIT_BEYOND_THE_CAPE`（岬の向こう、短縮名「岬」） | エンリケ航海王子の志向。`Actions` 4 つ（`OnFarthestVoyage`、`iVoyagePercent` 15・25・35・50、`FreeTraits`、`Message`）。`Help` に岬ごとの能力 |
+| `TRAIT_CAPE_BOJADOR`（ボジャドール岬） | 岬の向こうの 1 つ目。`IgnoreTechPrereqs/Techs` 光学 |
+| `TRAIT_CAPE_BLANCO`（ブランコ岬） | 2 つ目。`iSeaMovesChange` 1 |
+| `TRAIT_CAPE_VERDE`（ヴェルデ岬） | 3 つ目。`Regions/iDistantTradeRouteModifier` 50 |
+| `TRAIT_CAPE_GOOD_HOPE`（喜望峰） | 4 つ目。`iCoastalTradeRoutes` 1 |
 
 ## 確認の記録
 
