@@ -14,6 +14,13 @@ its .fpk archives). Textures that only the mod has in Art\Shared (the particle
 textures of an effect) are copied next to the model.
 
   python -I tools\copy_unit_art.py Summons/Djinn Genie --mod "Fall from Heaven 2"
+
+With --erase U0,V0,U1,V1 a rectangle (0 to 1) of the texture stored inside the
+model becomes transparent, for parts of the only mesh. The typhoon is the air
+elemental without its arms:
+
+  python -I tools\copy_unit_art.py "Summons/Air Elemental" Typhoon --mod "Fall from Heaven 2"
+      --erase 0,0,0.55,0.385 --erase 0,0.385,0.2,0.41 --erase 0.55,0,1,0.15
 """
 import argparse
 import math
@@ -173,6 +180,32 @@ def hide(data, names, prefixes):
     return bytes(data), hidden
 
 
+def erase(data, rectangles):
+    """Clears the pixels of rectangles (u0, v0, u1, v1) in every size of the texture inside the model."""
+    for start in range(len(data) - 24):
+        width, height, first, _, _, second = struct.unpack_from('<6I', data, start)
+        if first == 0 and 16 <= width <= 4096 and 16 <= height <= 4096 and second == width * height * 4:
+            break
+    else:
+        raise SystemExit('no uncompressed texture inside the model')
+    sizes = []
+    pos = start
+    while not sizes or min(sizes[-1][:2]) > 1:
+        sizes.append(struct.unpack_from('<3I', data, pos))
+        pos += 12
+    if struct.unpack_from('<I', data, pos)[0] != sizes[-1][2] + 4:
+        raise SystemExit('the texture inside the model has another format')
+    pos += 8    # the number of bytes, and of faces
+    data = bytearray(data)
+    for width, height, offset in sizes:
+        for u0, v0, u1, v1 in rectangles:
+            left, right = round(u0 * width), round(u1 * width)
+            for y in range(round(v0 * height), round(v1 * height)):
+                row = pos + offset + y * width * 4
+                data[row + left * 4:row + right * 4] = bytes((right - left) * 4)
+    return bytes(data)
+
+
 def prefixed(name):
     return struct.pack('<I', len(name)) + name.encode('ascii')
 
@@ -184,6 +217,7 @@ def main():
     parser.add_argument('--rename', action='append', default=[], metavar='OLD.dds=NEW.dds')
     parser.add_argument('--hide', action='append', default=[], metavar='OBJECT')
     parser.add_argument('--hide-texture', action='append', default=[], metavar='PREFIX')
+    parser.add_argument('--erase', action='append', default=[], metavar='U0,V0,U1,V1')
     parser.add_argument('--mod', help='take the files from this mod of BtS\\Mods')
     args = parser.parse_args()
 
@@ -206,6 +240,8 @@ def main():
             if args.hide or args.hide_texture:
                 data, hidden = hide(data, args.hide, args.hide_texture)
                 print('%s: hidden %s' % (name, ', '.join(hidden) or 'nothing'))
+            if args.erase:
+                data = erase(data, [[float(x) for x in item.split(',')] for item in args.erase])
         (output / name).write_bytes(data)
 
     unused = set(renames) - textures
