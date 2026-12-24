@@ -2242,9 +2242,22 @@ bool CvCity::hasPrereqOrSettledSpecialists(BuildingTypes eBuilding) const
 	return false;
 }
 
+// FoodProduction of the traits and the civics (added by Trait Workshop): the surplus food goes into the building or the project, too, as BtS
+// does with the settlers: 1 production for each food, without the production modifiers (getProductionDifference), and the city does not
+// grow meanwhile (foodDifference)
+bool CvCity::isFoodProduction(BuildingTypes eBuilding) const
+{
+	return GET_PLAYER(getOwnerINLINE()).isFoodProductionBuilding(eBuilding);
+}
+
+bool CvCity::isFoodProduction(ProjectTypes /*eProject*/) const
+{
+	return GET_PLAYER(getOwnerINLINE()).isFoodProductionProjects();
+}
+
 // GAMEOPTION_MULTIPLE_PRODUCTION (added by Trait Workshop, with the rules of the Multiple Production mod of denev): the overflow of
 // the item finished this turn also finishes the next items of the queue. Not wonders and projects, to keep them from being
-// prebuilt, and not units that use food, which would stop the growth of the city, unless the first item was one of them
+// prebuilt, and not the items that use food, which would stop the growth of the city, unless the first item was one of them
 void CvCity::doMultipleProduction(bool bWasFoodProduction)
 {
 	int iOverflowProduction;

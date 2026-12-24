@@ -1951,6 +1951,12 @@ void CvGameTextMgr::parseTraitCounterpartEffects(CvWStringBuffer& szHelpString, 
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_NO_CONSCRIPT_EXPERIENCE_PENALTY", kTrait.isNoConscriptExperiencePenalty());
 	appendTraitFlagLine(szHelpString, "TXT_KEY_CIVIC_MILITARY_FOOD", kTrait.isMilitaryFoodProduction());
 
+	// FoodProduction (added by Trait Workshop)
+	if (kTrait.getFoodProductionItems().isAny())
+	{
+		appendTraitLine(szHelpString, getFoodProductionText(kTrait.getFoodProductionItems()));
+	}
+
 	appendTraitValueLine(szHelpString, "TXT_KEY_BUILDING_HEAL_MOD", kTrait.getHealRateChange());
 
 	for (iI = 0; iI < NUM_DOMAIN_TYPES; iI++)

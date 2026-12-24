@@ -374,6 +374,34 @@
 </Hurrys>
 ```
 
+### TraitInfo/FoodProduction（`CivicInfo` にも同名タグ、v3）
+
+- 値: 次のフラグを中に書くノード。省略可。いくつ書いてもよく、どれかに当てはまればよい扱いです。`Hurry` の `bUnitsOnly` などは対象を絞りますが、こちらのフラグは対象を足します（何も書かなければ効果はありません）。
+
+| タグ | 余った食料を使って作るもの |
+|---|---|
+| `bUnits` | すべてのユニット。 |
+| `bBuildings` | すべての建物（遺産も入る）。 |
+| `bWorldWonders` | 世界遺産。 |
+| `bNationalWonders` | 国家遺産。 |
+| `bProjects` | プロジェクト。 |
+
+- 都市が対象のものを作っている間、余った食料も生産に加わります。元のゲームの開拓者や労働者と同じ仕組みです。食料 1 つが生産力 1 になり、生産の % は食料の分には掛かりません。その間、都市は成長しません（貯めた食料は減りません）。
+- 軍事ユニットだけでよければ、元のゲームの `bMilitaryFoodProduction` を使います。
+- 完成までのターン数の表示、市民の自動の割り当て、AI の見積もりにも、食料が入ります。
+- `bUnits` や `bBuildings` を付けると、都市は何かを作っている間ずっと成長しません。世界遺産などに絞ると、「どこで、いつ建てるか」を選ぶ能力になります。
+- そのつど判定します。志向を得る・失う、社会制度を変えると、すぐに切り替わります。
+- AI の都市は、人口 4 未満でまだ育つうちは、食料を使う建物やプロジェクトを始めません。AI は、社会制度のこのタグを価値に数えません（`iAIWeight` で足せます）。
+- 説明文に、たとえば「余った食料も世界遺産の生産力になる（その間、都市は成長しない）」と出ます。
+- Python: `CvTraitInfo`・`CvCivicInfo` の `isFoodProductionUnits()`・`isFoodProductionBuildings()`・`isFoodProductionWorldWonders()`・`isFoodProductionNationalWonders()`・`isFoodProductionProjects()`、`CyCity.isBuildingFoodProduction(iBuilding)`・`isProjectFoodProduction(iProject)`。
+
+```xml
+<FoodProduction>
+	<bWorldWonders>1</bWorldWonders>
+	<bProjects>1</bProjects>
+</FoodProduction>
+```
+
 ### TraitInfo/LockedImprovements
 
 - 値: `<ImprovementType>` のリスト。省略可。

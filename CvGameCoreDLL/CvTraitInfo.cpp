@@ -2702,6 +2702,37 @@ bool CvTraitInfo::isMilitaryFoodProduction() const
 	return m_bMilitaryFoodProduction;
 }
 
+// FoodProduction (added by Trait Workshop): as the civics (CvInfoTags.cpp)
+const FoodProductionItems& CvTraitInfo::getFoodProductionItems() const
+{
+	return m_kFoodProduction;
+}
+
+bool CvTraitInfo::isFoodProductionUnits() const
+{
+	return m_kFoodProduction.bUnits;
+}
+
+bool CvTraitInfo::isFoodProductionBuildings() const
+{
+	return m_kFoodProduction.bBuildings;
+}
+
+bool CvTraitInfo::isFoodProductionWorldWonders() const
+{
+	return m_kFoodProduction.bWorldWonders;
+}
+
+bool CvTraitInfo::isFoodProductionNationalWonders() const
+{
+	return m_kFoodProduction.bNationalWonders;
+}
+
+bool CvTraitInfo::isFoodProductionProjects() const
+{
+	return m_kFoodProduction.bProjects;
+}
+
 // iHealRateChange (added by Trait Workshop): as the buildings, extra heal % of the units in every city (CvCity::getHealRate)
 int CvTraitInfo::getHealRateChange() const
 {
@@ -4868,6 +4899,7 @@ void CvTraitInfo::readCounterpartValues(CvXMLLoadUtility* pXML)
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 	pXML->GetChildXmlValByName(&m_bMilitaryFoodProduction, "bMilitaryFoodProduction");
+	m_kFoodProduction.read(pXML);	// FoodProduction (added by Trait Workshop)
 	pXML->GetChildXmlValByName(&m_iHealRateChange, "iHealRateChange");
 	pXML->GetChildXmlValByName(&m_iLandMovesChange, "iLandMovesChange");
 	pXML->GetChildXmlValByName(&m_iSeaMovesChange, "iSeaMovesChange");

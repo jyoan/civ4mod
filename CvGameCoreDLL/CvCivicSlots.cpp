@@ -310,6 +310,12 @@ void CvPlayer::setCivicSlot(CivicOptionTypes eIndex, int iSlot, CivicTypes eNewV
 
 		if (GC.getGameINLINE().isFinalInitialized())
 		{
+			// FoodProduction (added by Trait Workshop): the growth and the production shown on the cities, as changeMilitaryFoodProductionCount
+			if (getTeam() == GC.getGameINLINE().getActiveTeam())
+			{
+				gDLL->getInterfaceIFace()->setDirty(CityInfo_DIRTY_BIT, true);
+			}
+
 			if (gDLL->isDiplomacy() && (gDLL->getDiplomacyPlayer() == getID()))
 			{
 				gDLL->updateDiplomacyAttitude(true);

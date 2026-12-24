@@ -2636,6 +2636,15 @@
 				</CityEffect>
 			</CityEffects>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_FOOD_PRODUCTION</Type>
+			<Description>TXT_KEY_TRAIT_TEST_FOOD_PRODUCTION</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_FOOD_PRODUCTION_SHORT</ShortDescription>
+			<FoodProduction>
+				<bUnits>1</bUnits>
+				<bWorldWonders>1</bWorldWonders>
+			</FoodProduction>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
 			<Type>TRAIT_BUSHIDO</Type>

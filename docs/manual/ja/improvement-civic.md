@@ -402,6 +402,10 @@
 <bHiddenTerritory>1</bHiddenTerritory>
 ```
 
+### CivicInfo/FoodProduction（v3）
+
+- 採用している間、余った食料も、ユニット・建物・世界遺産・国家遺産・プロジェクトのうち書いたものの生産に加わります。志向の同名タグと同じ書き方です（[trait-rules.md](trait-rules.md)）。
+
 ## 資源
 
 ### BonusInfo/PrereqOrTraits

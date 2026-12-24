@@ -1145,6 +1145,18 @@
 	<ElementType name="bNoForcedCivics" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bClosedBorders" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bHiddenTerritory" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bUnits" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bBuildings" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bWorldWonders" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bNationalWonders" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bProjects" content="textOnly" dt:type="boolean"/>
+	<ElementType name="FoodProduction" content="eltOnly">
+		<element type="bUnits" minOccurs="0"/>
+		<element type="bBuildings" minOccurs="0"/>
+		<element type="bWorldWonders" minOccurs="0"/>
+		<element type="bNationalWonders" minOccurs="0"/>
+		<element type="bProjects" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="CivicInfo" content="eltOnly">
 		<element type="CivicOptionType"/>
 		<element type="Type"/>
@@ -1227,6 +1239,7 @@
 		<element type="bNoForcedCivics" minOccurs="0"/>
 		<element type="bClosedBorders" minOccurs="0"/>
 		<element type="bHiddenTerritory" minOccurs="0"/>
+		<element type="FoodProduction" minOccurs="0"/>
 		<element type="PyOnBeginTurn" minOccurs="0"/>
 		<element type="Actions" minOccurs="0"/>
 	</ElementType>

@@ -2813,7 +2813,13 @@ bool CvCity::isFoodProduction() const
 			break;
 
 		case ORDER_CONSTRUCT:
+			return isFoodProduction((BuildingTypes)(pOrderNode->m_data.iData1));	// FoodProduction of the traits and the civics (added by Trait Workshop)
+			break;
+
 		case ORDER_CREATE:
+			return isFoodProduction((ProjectTypes)(pOrderNode->m_data.iData1));	// added by Trait Workshop
+			break;
+
 		case ORDER_MAINTAIN:
 			break;
 
@@ -2842,7 +2848,7 @@ bool CvCity::isFoodProduction(UnitTypes eUnit) const
 		}
 	}
 
-	return false;
+	return GET_PLAYER(getOwnerINLINE()).isFoodProductionUnits();	// FoodProduction of the traits and the civics (changed by Trait Workshop)
 }
 
 
@@ -3119,7 +3125,7 @@ int CvCity::getProductionTurnsLeft(BuildingTypes eBuilding, int iNum) const
 
 	iProductionModifier = getProductionModifier(eBuilding);
 
-	return getProductionTurnsLeft(iProductionNeeded, iProduction, getProductionDifference(iProductionNeeded, iProduction, iProductionModifier, false, (iNum == 0)), getProductionDifference(iProductionNeeded, iProduction, iProductionModifier, false, false));
+	return getProductionTurnsLeft(iProductionNeeded, iProduction, getProductionDifference(iProductionNeeded, iProduction, iProductionModifier, isFoodProduction(eBuilding), (iNum == 0)), getProductionDifference(iProductionNeeded, iProduction, iProductionModifier, isFoodProduction(eBuilding), false));	// isFoodProduction changed by Trait Workshop
 }
 
 
@@ -3142,7 +3148,7 @@ int CvCity::getProductionTurnsLeft(ProjectTypes eProject, int iNum) const
 	iProductionNeeded = getProductionNeeded(eProject);
 	iProductionModifier = getProductionModifier(eProject);
 
-	return getProductionTurnsLeft(iProductionNeeded, iProduction, getProductionDifference(iProductionNeeded, iProduction, iProductionModifier, false, (iNum == 0)), getProductionDifference(iProductionNeeded, iProduction, iProductionModifier, false, false));
+	return getProductionTurnsLeft(iProductionNeeded, iProduction, getProductionDifference(iProductionNeeded, iProduction, iProductionModifier, isFoodProduction(eProject), (iNum == 0)), getProductionDifference(iProductionNeeded, iProduction, iProductionModifier, isFoodProduction(eProject), false));	// isFoodProduction changed by Trait Workshop
 }
 
 

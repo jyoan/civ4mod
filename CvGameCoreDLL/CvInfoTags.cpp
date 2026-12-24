@@ -1863,6 +1863,83 @@ bool CvCivicInfo::isHiddenTerritory() const
 	return m_bHiddenTerritory;
 }
 
+// FoodProduction (added by Trait Workshop): what the cities build with the surplus food, too (CvPlayer::isFoodProductionUnits and the
+// functions after it). Used by traits and civics
+FoodProductionItems::FoodProductionItems() :
+bUnits(false),
+bBuildings(false),
+bWorldWonders(false),
+bNationalWonders(false),
+bProjects(false)
+{
+}
+
+bool FoodProductionItems::isAny() const
+{
+	return (bUnits || bBuildings || bWorldWonders || bNationalWonders || bProjects);
+}
+
+void FoodProductionItems::read(CvXMLLoadUtility* pXML)
+{
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "FoodProduction"))
+	{
+		pXML->GetChildXmlValByName(&bUnits, "bUnits");
+		pXML->GetChildXmlValByName(&bBuildings, "bBuildings");
+		pXML->GetChildXmlValByName(&bWorldWonders, "bWorldWonders");
+		pXML->GetChildXmlValByName(&bNationalWonders, "bNationalWonders");
+		pXML->GetChildXmlValByName(&bProjects, "bProjects");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+}
+
+void FoodProductionItems::read(FDataStreamBase* pStream)
+{
+	pStream->Read(&bUnits);
+	pStream->Read(&bBuildings);
+	pStream->Read(&bWorldWonders);
+	pStream->Read(&bNationalWonders);
+	pStream->Read(&bProjects);
+}
+
+void FoodProductionItems::write(FDataStreamBase* pStream) const
+{
+	pStream->Write(bUnits);
+	pStream->Write(bBuildings);
+	pStream->Write(bWorldWonders);
+	pStream->Write(bNationalWonders);
+	pStream->Write(bProjects);
+}
+
+const FoodProductionItems& CvCivicInfo::getFoodProductionItems() const
+{
+	return m_kFoodProduction;
+}
+
+bool CvCivicInfo::isFoodProductionUnits() const
+{
+	return m_kFoodProduction.bUnits;
+}
+
+bool CvCivicInfo::isFoodProductionBuildings() const
+{
+	return m_kFoodProduction.bBuildings;
+}
+
+bool CvCivicInfo::isFoodProductionWorldWonders() const
+{
+	return m_kFoodProduction.bWorldWonders;
+}
+
+bool CvCivicInfo::isFoodProductionNationalWonders() const
+{
+	return m_kFoodProduction.bNationalWonders;
+}
+
+bool CvCivicInfo::isFoodProductionProjects() const
+{
+	return m_kFoodProduction.bProjects;
+}
+
 // Reads <UpgradeAnywhereUnitCombats> (used by traits, civics and buildings). Each <UpgradeAnywhereUnitCombat>
 // has UnitCombatType, bUpgradeAnywhere and the optional bExcludeEnemyTerritory (default 0).
 void readUpgradeAnywhereUnitCombats(CvXMLLoadUtility* pXML, bool** ppabUpgradeAnywhere, bool** ppabExcludeEnemy)

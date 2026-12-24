@@ -402,6 +402,10 @@ Several tags in `SpecialistInfo` give a specialist the same effect as the buildi
 <bHiddenTerritory>1</bHiddenTerritory>
 ```
 
+### CivicInfo/FoodProduction (v3)
+
+- While the civic is adopted, surplus food is also added to the production of what you list: units, buildings, world wonders, national wonders, projects. It is written like the tag of the traits with the same name ([trait-rules.md](trait-rules.md)).
+
 ## Resources
 
 ### BonusInfo/PrereqOrTraits

@@ -176,7 +176,7 @@
 
 ### TraitInfo/bMilitaryFoodProduction
 
-- 値: 真偽。社会制度のタグの志向版。余剰の食料を軍事ユニットの生産に回す。ゲーム開始時に適用（開始時）。
+- 値: 真偽。社会制度のタグの志向版。余剰の食料を軍事ユニットの生産に回す。ゲーム開始時に適用（開始時）。ほかのユニット・建物・世界遺産・プロジェクトに回すのは `FoodProduction`（[trait-rules.md](trait-rules.md)）。
 
 ### TraitInfo/iBaseFreeUnits、iBaseFreeMilitaryUnits、iFreeUnitsPopulationPercent、iFreeMilitaryUnitsPopulationPercent、iGoldPerUnit、iGoldPerMilitaryUnit、iCorporationMaintenanceModifier、iMaintenanceModifier
 

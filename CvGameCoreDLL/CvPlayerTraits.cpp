@@ -4766,6 +4766,35 @@ int CvPlayer::getNonMilitaryProductionModifier() const
 	return sumTraitValues(&CvTraitInfo::getNonMilitaryProductionModifier);
 }
 
+// FoodProduction of the traits and the civics (added by Trait Workshop): the cities build all the units, the building or the projects
+// with the surplus food, too (CvCity::isFoodProduction). Looked up when used, nothing is saved
+bool CvPlayer::isFoodProductionUnits() const
+{
+	return (hasTraitFlag(&CvTraitInfo::isFoodProductionUnits) || hasCivicFlag(&CvCivicInfo::isFoodProductionUnits));
+}
+
+bool CvPlayer::isFoodProductionBuilding(BuildingTypes eBuilding) const
+{
+	BuildingClassTypes eBuildingClass = (BuildingClassTypes)GC.getBuildingInfo(eBuilding).getBuildingClassType();
+
+	if (hasTraitFlag(&CvTraitInfo::isFoodProductionBuildings) || hasCivicFlag(&CvCivicInfo::isFoodProductionBuildings))
+	{
+		return true;
+	}
+
+	if (isWorldWonderClass(eBuildingClass) && (hasTraitFlag(&CvTraitInfo::isFoodProductionWorldWonders) || hasCivicFlag(&CvCivicInfo::isFoodProductionWorldWonders)))
+	{
+		return true;
+	}
+
+	return (isNationalWonderClass(eBuildingClass) && (hasTraitFlag(&CvTraitInfo::isFoodProductionNationalWonders) || hasCivicFlag(&CvCivicInfo::isFoodProductionNationalWonders)));
+}
+
+bool CvPlayer::isFoodProductionProjects() const
+{
+	return (hasTraitFlag(&CvTraitInfo::isFoodProductionProjects) || hasCivicFlag(&CvCivicInfo::isFoodProductionProjects));
+}
+
 // iUnitUpkeepModifier of the traits (added by Trait Workshop)
 int CvPlayer::getUnitUpkeepModifier() const
 {
