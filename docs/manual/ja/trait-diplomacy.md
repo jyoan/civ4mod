@@ -317,6 +317,40 @@ AI に、取引で宣戦布告させる能力（元のゲームの「〜に宣�
 </HireWar>
 ```
 
+### TraitInfo/Marriage（v3）
+
+外交の取引で「婚姻」を結び、満期に相手の都市を継承する能力です。取引の画面の「条約」に「婚姻（N ターン）」が出ます。志向を持つ側が継承します（両方が持てば、お互いに）。
+
+| タグ | 値 | 意味 |
+|---|---|---|
+| `iTurns` | int | 婚姻の長さ（標準の速度のターン数。ゲーム速度で変わる）。必須。1 以上。 |
+| `AttitudeThreshold` | `ATTITUDE_*` | AI が、この態度以上なら応じる。省略すると、激怒でなければ応じる。 |
+| `iAttitudeChange` | int | 婚姻中、お互いの態度に足す値。 |
+| `iMinCities` | int | 相手の都市がこの数以上のときだけ、婚姻と継承ができる（最低 2）。 |
+| `iMaxCities` | int | 満期に継承する都市の数。自分の首都に近いものから。相手の首都は渡らない。0 ならなし、-1 なら首都を除くすべて。 |
+| `bExtinction` | boolean | 婚姻中に相手（AI）の首都がほかの勢力に征服されると、相手の残りの都市をすべて継承する。 |
+| `iGarrison` | int | 継承した都市ごとに付く守備のユニットの数。 |
+
+- 1 つの文明と結べるのは、ゲームを通して 1 回だけです。同時にいくつもの文明と結べます。技術は要りません（技術のあとにしたいときは、志向の `PrereqTech` を使います）。
+- お互いが戦争になると、婚姻は終わり、何も継承できません。婚姻そのものは、宣戦布告を禁じません。
+- 都市は、継承する側のターンの始めに渡ります。建物は残り、反乱の期間はありません。
+- 「都市 1 つの挑戦」のプレイヤーは、継承する側になれません。
+- **AI:** 戦争を計画している相手や最大の敵とは結びません。応じるときに、見返りは求めません。志向を持つ AI は自分から持ちかけ、人間には金を付けて提案します。婚姻中の相手には、戦争を仕掛けません。
+- 取引の項目にカーソルを乗せると、いま継承する見込みの都市が出ます。指導者名には、残りのターンが出ます。
+- Python: `CvTraitInfo.getMarriageTurns()`・`getMarriageAttitudeThreshold()`・`getMarriageAttitudeChange()`・`getMarriageMinCities()`・`getMarriageMaxCities()`・`isMarriageExtinction()`・`getMarriageGarrison()`、`CyPlayer.canMarry(ePlayer)`・`isMarried(ePlayer)`・`getMarriageTurns(ePlayer)`。
+
+```xml
+<Marriage>
+	<iTurns>30</iTurns>
+	<AttitudeThreshold>ATTITUDE_PLEASED</AttitudeThreshold>
+	<iAttitudeChange>2</iAttitudeChange>
+	<iMinCities>3</iMinCities>
+	<iMaxCities>1</iMaxCities>
+	<bExtinction>1</bExtinction>
+	<iGarrison>1</iGarrison>
+</Marriage>
+```
+
 ## 決議（バチカン宮殿・国連）
 
 決議の機関（バチカン宮殿 `DIPLOVOTE_POPE`、国連 `DIPLOVOTE_UN`）に関するタグです。志向の 2 つのタグと、`CIV4VoteInfo.xml`（元のゲームのコピー。スキーマは `CIV4GameInfoSchema.xml`）の決議の 3 つのタグがあります。決議の足し方は元のゲームと同じで、`VoteInfo` を末尾に足します。

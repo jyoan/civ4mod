@@ -2008,6 +2008,12 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 		{
 			gainBasicTraitsOf(eOldOwner, false, "TXT_KEY_MISC_TRAIT_GAINED_BY_CAPITAL");
 		}
+
+		// Marriage/bExtinction of the traits (added by Trait Workshop)
+		if (bCapitalConquest)
+		{
+			GET_PLAYER(eOldOwner).startExtinctions();
+		}
 	}
 
 	// iMinCities, iMaxCities, PrereqBuildingClass of ConditionalFreeTraits (added by Trait Workshop): a city and its buildings
@@ -2821,6 +2827,7 @@ void CvPlayer::doTurn()
 	doEnemyAttrition();	// EnemyAttrition/iPercent of the traits (added by Trait Workshop)
 	checkIndependenceWar();	// FoundingOverlord of the traits (added by Trait Workshop): any way out of the vassal state
 	doHireWars();	// HireWar of the traits (added by Trait Workshop)
+	doMarriages();	// Marriage of the traits (added by Trait Workshop)
 	doHiddenTerritory();	// bHiddenTerritory of the civics (added by Trait Workshop)
 	doBarbarianUnitsJoin();	// Barbarian/bUnitsJoin of the traits (added by Trait Workshop)
 	doBarbarianTechShare();	// Barbarian/bShareMilitaryTech of the traits (added by Trait Workshop)
@@ -4259,8 +4266,8 @@ bool CvPlayer::canTradeWith(PlayerTypes eWhoTo) const
 		return true;
 	}
 
-	// iNonAggressionTurns of the traits (added by Trait Workshop)
-	if (canSignNonAggression(eWhoTo))
+	// iNonAggressionTurns and Marriage of the traits (added by Trait Workshop)
+	if (canSignNonAggression(eWhoTo) || canMarry(eWhoTo))
 	{
 		return true;
 	}
@@ -4593,6 +4600,10 @@ bool CvPlayer::canTradeItem(PlayerTypes eWhoTo, TradeData item, bool bTestDenial
 	case TRADE_NON_AGGRESSION:	// added by Trait Workshop
 		return canSignNonAggression(eWhoTo);
 		break;
+
+	case TRADE_MARRIAGE:	// added by Trait Workshop
+		return canMarry(eWhoTo);
+		break;
 	}
 
 	return false;
@@ -4671,6 +4682,10 @@ DenialTypes CvPlayer::getTradeDenial(PlayerTypes eWhoTo, TradeData item) const
 
 	case TRADE_NON_AGGRESSION:	// added by Trait Workshop
 		return GET_TEAM(getTeam()).AI_nonAggressionTrade(GET_PLAYER(eWhoTo).getTeam());
+		break;
+
+	case TRADE_MARRIAGE:	// added by Trait Workshop
+		return GET_PLAYER(getID()).AI_marriageTrade(eWhoTo);
 		break;
 
 	case TRADE_PEACE_TREATY:
@@ -21584,6 +21599,13 @@ void CvPlayer::buildTradeTable(PlayerTypes eOtherPlayer, CLinkList<TradeData>& o
 		ourList.insertAtEnd(item);
 	}
 
+	//	Marriage (added by Trait Workshop)
+	setTradeItem(&item, TRADE_MARRIAGE);
+	if (canTradeItem(eOtherPlayer, item))
+	{
+		ourList.insertAtEnd(item);
+	}
+
 	//	Permanent Alliance
 	setTradeItem(&item, TRADE_PERMANENT_ALLIANCE);
 	if (canTradeItem(eOtherPlayer, item))
@@ -21779,6 +21801,7 @@ bool CvPlayer::getHeadingTradeString(PlayerTypes eOtherPlayer, TradeableItems eI
 		break;
 
 	case TRADE_NON_AGGRESSION:	// added by Trait Workshop
+	case TRADE_MARRIAGE:	// added by Trait Workshop
 		szString = gDLL->getText("TXT_KEY_TRADE_TREATIES");
 		break;
 	default:
@@ -21840,6 +21863,9 @@ bool CvPlayer::getItemTradeString(PlayerTypes eOtherPlayer, bool bOffer, bool bS
 		break;
 	case TRADE_NON_AGGRESSION:	// added by Trait Workshop: the turns of a deal, or of a pact made now
 		szString = gDLL->getText("TXT_KEY_TRADE_NON_AGGRESSION_STRING", (zTradeData.m_iData > 0) ? zTradeData.m_iData : getNonAggressionTurns(eOtherPlayer));
+		break;
+	case TRADE_MARRIAGE:	// added by Trait Workshop
+		szString = gDLL->getText("TXT_KEY_TRADE_MARRIAGE_STRING", getMarriageTurns(eOtherPlayer));
 		break;
 	case TRADE_TECHNOLOGIES:
 		szString = GC.getTechInfo((TechTypes)zTradeData.m_iData).getDescription();

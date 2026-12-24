@@ -266,6 +266,7 @@ public:
 	void setForcePeace(TeamTypes eIndex, bool bNewValue);
 	int getNonAggressionTurnsLeft(TeamTypes eTeam) const;	// Exposed to Python (added by Trait Workshop, CvWarDiplomacy.cpp)
 	bool isNonAggressionPact(TeamTypes eTeam) const;		// Exposed to Python (added by Trait Workshop)
+	bool isMarriageHeir(TeamTypes eTeam) const;	// added by Trait Workshop (CvMarriage.cpp)
 
 	bool isVassal(TeamTypes eIndex) const;																// Exposed to Python
 	void setVassal(TeamTypes eIndex, bool bNewValue, bool bCapitulated);

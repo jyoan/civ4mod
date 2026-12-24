@@ -123,6 +123,13 @@ m_bHireWarCoastalOnly(false),
 m_iHireWarGarrison(0),
 m_iHireWarTurns(0),
 m_bHireWarTotal(false),
+m_iMarriageTurns(0),
+m_iMarriageAttitudeThreshold(NO_ATTITUDE),
+m_iMarriageAttitudeChange(0),
+m_iMarriageMinCities(0),
+m_iMarriageMaxCities(0),
+m_bMarriageExtinction(false),
+m_iMarriageGarrison(0),
 m_iGoldInterestPercent(0),
 m_iGoldInterestMax(0),
 m_iDebtTurns(0),
@@ -1590,6 +1597,50 @@ int CvTraitInfo::getHireWarTurns() const
 bool CvTraitInfo::isHireWarTotal() const
 {
 	return m_bHireWarTotal;
+}
+
+// Marriage (added by Trait Workshop): the player can marry into every other civilization once, in the trade screen (TRADE_MARRIAGE),
+// and inherits cities. See CvMarriage.cpp
+// iTurns: how long the marriage lasts (scaled by the game speed). 0: the trait has none
+int CvTraitInfo::getMarriageTurns() const
+{
+	return m_iMarriageTurns;
+}
+
+// AttitudeThreshold: an AI marries the player only with this attitude or a better one. NO_ATTITUDE: any but furious
+int CvTraitInfo::getMarriageAttitudeThreshold() const
+{
+	return m_iMarriageAttitudeThreshold;
+}
+
+// iAttitudeChange: added to the attitude of both sides during the marriage
+int CvTraitInfo::getMarriageAttitudeChange() const
+{
+	return m_iMarriageAttitudeChange;
+}
+
+// iMinCities: the other side must have so many cities (at least 2), when they marry and when the city is inherited
+int CvTraitInfo::getMarriageMinCities() const
+{
+	return m_iMarriageMinCities;
+}
+
+// iMaxCities: how many cities the player inherits when the marriage ends by itself. -1: all but the capital, 0: none
+int CvTraitInfo::getMarriageMaxCities() const
+{
+	return m_iMarriageMaxCities;
+}
+
+// bExtinction: when somebody else conquers the capital of the other side (an AI), the player inherits all its cities
+bool CvTraitInfo::isMarriageExtinction() const
+{
+	return m_bMarriageExtinction;
+}
+
+// iGarrison: the units that an inherited city begins with
+int CvTraitInfo::getMarriageGarrison() const
+{
+	return m_iMarriageGarrison;
 }
 
 // LendLease/bLendLease (added by Trait Workshop): the units of the player in its own cities get the action button Lend-Lease
@@ -4270,6 +4321,21 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iHireWarGarrison, "iGarrison");
 		pXML->GetChildXmlValByName(&m_iHireWarTurns, "iTurns");
 		pXML->GetChildXmlValByName(&m_bHireWarTotal, "bTotalWar");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+	// Marriage: iTurns, AttitudeThreshold, iAttitudeChange, iMinCities, iMaxCities, bExtinction, iGarrison (the attitudes are loaded
+	// before the traits)
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Marriage"))
+	{
+		CvString szAttitude;
+		pXML->GetChildXmlValByName(&m_iMarriageTurns, "iTurns");
+		pXML->GetChildXmlValByName(szAttitude, "AttitudeThreshold");
+		m_iMarriageAttitudeThreshold = szAttitude.empty() ? NO_ATTITUDE : pXML->FindInInfoClass(szAttitude);
+		pXML->GetChildXmlValByName(&m_iMarriageAttitudeChange, "iAttitudeChange");
+		pXML->GetChildXmlValByName(&m_iMarriageMinCities, "iMinCities");
+		pXML->GetChildXmlValByName(&m_iMarriageMaxCities, "iMaxCities");
+		pXML->GetChildXmlValByName(&m_bMarriageExtinction, "bExtinction");
+		pXML->GetChildXmlValByName(&m_iMarriageGarrison, "iGarrison");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 

@@ -92,6 +92,8 @@ public:
 	CvWString getHireWarCitiesText(TraitTypes eTrait, int iCities) const;	// added by Trait Workshop (CvWarDiplomacy.cpp)
 	void setHireWarTradeHelp(CvWStringBuffer& szBuffer, PlayerTypes eHired, PlayerTypes ePlayer, TeamTypes eTarget);	// added by Trait Workshop (CvWarDiplomacy.cpp)
 	void setHireWarHelp(CvWStringBuffer& szBuffer, TeamTypes eHired);	// added by Trait Workshop (CvWarDiplomacy.cpp)
+	void setMarriageCityHelp(CvWStringBuffer& szBuffer, PlayerTypes eHeir, PlayerTypes eSpouse);	// added by Trait Workshop (CvMarriage.cpp)
+	void setMarriageHelp(CvWStringBuffer& szBuffer, PlayerTypes ePlayer);	// added by Trait Workshop (CvMarriage.cpp)
 	DllExport void parseCivicInfo(CvWStringBuffer &szBuffer, CivicTypes eCivic, bool bCivilopediaText = false, bool bPlayerContext = false, bool bSkipName = false);
 	DllExport void parsePlayerTraits(CvWStringBuffer &szBuffer, PlayerTypes ePlayer);
 	DllExport void parseLeaderHeadHelp(CvWStringBuffer &szBuffer, PlayerTypes eThisPlayer, PlayerTypes eOtherPlayer);

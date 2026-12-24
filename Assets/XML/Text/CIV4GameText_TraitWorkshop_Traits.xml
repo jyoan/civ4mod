@@ -1938,6 +1938,78 @@
 		<Japanese>&#22890;&#12387;&#12383;&#12377;&#12409;&#12390;&#12398;&#28023;&#27839;&#12356;&#12398;&#37117;&#24066;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MARRIAGE</Tag>
+		<English>[ICON_BULLET]Can make a royal marriage in deals, once with each civilization (%d1 [NUM1:turn:turns], scaled by game speed)</English>
+		<French>[ICON_BULLET]Can make a royal marriage in deals, once with each civilization (%d1 [NUM1:turn:turns], scaled by game speed)</French>
+		<German>[ICON_BULLET]Can make a royal marriage in deals, once with each civilization (%d1 [NUM1:turn:turns], scaled by game speed)</German>
+		<Italian>[ICON_BULLET]Can make a royal marriage in deals, once with each civilization (%d1 [NUM1:turn:turns], scaled by game speed)</Italian>
+		<Spanish>[ICON_BULLET]Can make a royal marriage in deals, once with each civilization (%d1 [NUM1:turn:turns], scaled by game speed)</Spanish>
+		<Japanese>[ICON_BULLET]&#21462;&#24341;&#12391;&#12300;&#23130;&#23035;&#12301;&#12434;&#32080;&#12409;&#12427;&#12290;1 &#12388;&#12398;&#25991;&#26126;&#12392; 1 &#22238;&#12384;&#12369;&#65288;%d1 &#12479;&#12540;&#12531;&#12290;&#12466;&#12540;&#12512;&#12398;&#36895;&#24230;&#12391;&#22793;&#12431;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MARRIAGE_ATTITUDE</Tag>
+		<English>[ICON_BULLET]Can make a royal marriage in deals, once with each civilization (%d1 [NUM1:turn:turns], scaled by game speed). AI leaders must be at least %s2_Attitude</English>
+		<French>[ICON_BULLET]Can make a royal marriage in deals, once with each civilization (%d1 [NUM1:turn:turns], scaled by game speed). AI leaders must be at least %s2_Attitude</French>
+		<German>[ICON_BULLET]Can make a royal marriage in deals, once with each civilization (%d1 [NUM1:turn:turns], scaled by game speed). AI leaders must be at least %s2_Attitude</German>
+		<Italian>[ICON_BULLET]Can make a royal marriage in deals, once with each civilization (%d1 [NUM1:turn:turns], scaled by game speed). AI leaders must be at least %s2_Attitude</Italian>
+		<Spanish>[ICON_BULLET]Can make a royal marriage in deals, once with each civilization (%d1 [NUM1:turn:turns], scaled by game speed). AI leaders must be at least %s2_Attitude</Spanish>
+		<Japanese>[ICON_BULLET]&#21462;&#24341;&#12391;&#12300;&#23130;&#23035;&#12301;&#12434;&#32080;&#12409;&#12427;&#12290;1 &#12388;&#12398;&#25991;&#26126;&#12392; 1 &#22238;&#12384;&#12369;&#65288;%d1 &#12479;&#12540;&#12531;&#12290;&#12466;&#12540;&#12512;&#12398;&#36895;&#24230;&#12391;&#22793;&#12431;&#12427;&#65289;&#12290;AI &#12399;&#12289;&#24907;&#24230;&#12364;&#12300;%s2_Attitude&#12301;&#20197;&#19978;&#12394;&#12425;&#24540;&#12376;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MARRIAGE_ATTITUDE_CHANGE</Tag>
+		<English>[ICON_BULLET]During the marriage: %D1 to the attitude of both sides</English>
+		<French>[ICON_BULLET]During the marriage: %D1 to the attitude of both sides</French>
+		<German>[ICON_BULLET]During the marriage: %D1 to the attitude of both sides</German>
+		<Italian>[ICON_BULLET]During the marriage: %D1 to the attitude of both sides</Italian>
+		<Spanish>[ICON_BULLET]During the marriage: %D1 to the attitude of both sides</Spanish>
+		<Japanese>[ICON_BULLET]&#23130;&#23035;&#20013;&#12399;&#12289;&#12362;&#20114;&#12356;&#12398;&#24907;&#24230; %D1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MARRIAGE_CITIES</Tag>
+		<English>[ICON_BULLET]When it ends, you inherit the %d1 [NUM1:city:cities] closest to your capital from the other side (never its capital, and only if it has %d2 or more cities)</English>
+		<French>[ICON_BULLET]When it ends, you inherit the %d1 [NUM1:city:cities] closest to your capital from the other side (never its capital, and only if it has %d2 or more cities)</French>
+		<German>[ICON_BULLET]When it ends, you inherit the %d1 [NUM1:city:cities] closest to your capital from the other side (never its capital, and only if it has %d2 or more cities)</German>
+		<Italian>[ICON_BULLET]When it ends, you inherit the %d1 [NUM1:city:cities] closest to your capital from the other side (never its capital, and only if it has %d2 or more cities)</Italian>
+		<Spanish>[ICON_BULLET]When it ends, you inherit the %d1 [NUM1:city:cities] closest to your capital from the other side (never its capital, and only if it has %d2 or more cities)</Spanish>
+		<Japanese>[ICON_BULLET]&#28288;&#26399;&#12395;&#12394;&#12427;&#12392;&#12289;&#30456;&#25163;&#12398;&#37117;&#24066;&#12398;&#12358;&#12385;&#12289;&#12371;&#12385;&#12425;&#12398;&#39318;&#37117;&#12395;&#36817;&#12356;&#12418;&#12398;&#12363;&#12425; %d1 &#12388;&#12434;&#32153;&#25215;&#12377;&#12427;&#65288;&#39318;&#37117;&#12399;&#38500;&#12367;&#12290;&#30456;&#25163;&#12398;&#37117;&#24066;&#12364; %d2 &#12388;&#20197;&#19978;&#12398;&#12392;&#12365;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MARRIAGE_ALL_CITIES</Tag>
+		<English>[ICON_BULLET]When it ends, you inherit all the cities of the other side except its capital</English>
+		<French>[ICON_BULLET]When it ends, you inherit all the cities of the other side except its capital</French>
+		<German>[ICON_BULLET]When it ends, you inherit all the cities of the other side except its capital</German>
+		<Italian>[ICON_BULLET]When it ends, you inherit all the cities of the other side except its capital</Italian>
+		<Spanish>[ICON_BULLET]When it ends, you inherit all the cities of the other side except its capital</Spanish>
+		<Japanese>[ICON_BULLET]&#28288;&#26399;&#12395;&#12394;&#12427;&#12392;&#12289;&#30456;&#25163;&#12398;&#39318;&#37117;&#12434;&#38500;&#12367;&#12377;&#12409;&#12390;&#12398;&#37117;&#24066;&#12434;&#32153;&#25215;&#12377;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MARRIAGE_EXTINCTION</Tag>
+		<English>[ICON_BULLET]If someone else conquers the capital of the other side (an AI) during the marriage, you inherit all the cities it has left</English>
+		<French>[ICON_BULLET]If someone else conquers the capital of the other side (an AI) during the marriage, you inherit all the cities it has left</French>
+		<German>[ICON_BULLET]If someone else conquers the capital of the other side (an AI) during the marriage, you inherit all the cities it has left</German>
+		<Italian>[ICON_BULLET]If someone else conquers the capital of the other side (an AI) during the marriage, you inherit all the cities it has left</Italian>
+		<Spanish>[ICON_BULLET]If someone else conquers the capital of the other side (an AI) during the marriage, you inherit all the cities it has left</Spanish>
+		<Japanese>[ICON_BULLET]&#23130;&#23035;&#20013;&#12395;&#12289;&#30456;&#25163;&#65288;AI&#65289;&#12398;&#39318;&#37117;&#12364;&#12411;&#12363;&#12398;&#21218;&#21147;&#12395;&#24449;&#26381;&#12373;&#12428;&#12427;&#12392;&#12289;&#30456;&#25163;&#12398;&#27531;&#12426;&#12398;&#37117;&#24066;&#12434;&#12377;&#12409;&#12390;&#32153;&#25215;&#12377;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MARRIAGE_GARRISON</Tag>
+		<English>[ICON_BULLET]Each inherited city comes with %d1 [NUM1:unit:units]</English>
+		<French>[ICON_BULLET]Each inherited city comes with %d1 [NUM1:unit:units]</French>
+		<German>[ICON_BULLET]Each inherited city comes with %d1 [NUM1:unit:units]</German>
+		<Italian>[ICON_BULLET]Each inherited city comes with %d1 [NUM1:unit:units]</Italian>
+		<Spanish>[ICON_BULLET]Each inherited city comes with %d1 [NUM1:unit:units]</Spanish>
+		<Japanese>[ICON_BULLET]&#32153;&#25215;&#12375;&#12383;&#37117;&#24066;&#12395;&#12399;&#12289;&#23432;&#20633;&#12398;&#12518;&#12491;&#12483;&#12488; %d1 &#20307;&#12364;&#20184;&#12367;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MARRIAGE_WAR</Tag>
+		<English>[ICON_BULLET]A war between the two ends the marriage without an inheritance</English>
+		<French>[ICON_BULLET]A war between the two ends the marriage without an inheritance</French>
+		<German>[ICON_BULLET]A war between the two ends the marriage without an inheritance</German>
+		<Italian>[ICON_BULLET]A war between the two ends the marriage without an inheritance</Italian>
+		<Spanish>[ICON_BULLET]A war between the two ends the marriage without an inheritance</Spanish>
+		<Japanese>[ICON_BULLET]&#12362;&#20114;&#12356;&#12364;&#25126;&#20105;&#12395;&#12394;&#12427;&#12392;&#12289;&#23130;&#23035;&#12399;&#32066;&#12431;&#12426;&#12289;&#20309;&#12418;&#32153;&#25215;&#12391;&#12365;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_FOOD_PRODUCTION</Tag>
 		<English>[ICON_BULLET]Surplus [ICON_FOOD] also goes into %s1_Items (the city does not grow meanwhile)</English>
 		<French>[ICON_BULLET]Surplus [ICON_FOOD] also goes into %s1_Items (the city does not grow meanwhile)</French>

@@ -317,6 +317,40 @@ A node that makes the deals in which an AI declares war for you (a deal of the b
 </HireWar>
 ```
 
+### TraitInfo/Marriage (v3)
+
+The player can make a royal marriage in a deal and inherits cities of the other side when it ends. The diplomacy screen shows "Royal Marriage (N Turns)" under "Treaties". The side with the trait inherits (both sides, if both have it).
+
+| Tag | Value | Meaning |
+|---|---|---|
+| `iTurns` | int | How long the marriage lasts (turns at normal speed, scaled by the game speed). Required, 1 or more. |
+| `AttitudeThreshold` | `ATTITUDE_*` | An AI agrees with this attitude or a better one. Without the tag it agrees unless it is furious. |
+| `iAttitudeChange` | int | Added to the attitude of both sides during the marriage. |
+| `iMinCities` | int | The other side must have at least this number of cities to marry and to be inherited from (2 at least). |
+| `iMaxCities` | int | How many cities the player inherits at the end, the ones closest to its own capital first. Never the capital of the other side. 0: none, -1: all but the capital. |
+| `bExtinction` | boolean | If someone else conquers the capital of the other side (an AI) during the marriage, the player inherits all the cities it has left. |
+| `iGarrison` | int | The number of defenders that come with each inherited city. |
+
+- There is only one marriage with each civilization in a game. Marriages with several civilizations at the same time are possible. No technology is needed (use `PrereqTech` of the trait if you want one).
+- A war between the two ends the marriage, and nothing is inherited. The marriage itself does not forbid a declaration of war.
+- The cities change hands at the start of the turn of the side that inherits. They keep their buildings and have no period of revolt.
+- A player in the One City Challenge cannot inherit.
+- **AI:** it does not marry a civilization that it plans to attack, or its worst enemy. It asks for nothing in return when it agrees. An AI with the trait proposes marriages itself, to a human with some gold on top, and starts no war with the other side during the marriage.
+- The item in the diplomacy screen shows the city that would be inherited as things stand. The name of the leader shows the turns left.
+- Python: `CvTraitInfo.getMarriageTurns()`, `getMarriageAttitudeThreshold()`, `getMarriageAttitudeChange()`, `getMarriageMinCities()`, `getMarriageMaxCities()`, `isMarriageExtinction()`, `getMarriageGarrison()`, `CyPlayer.canMarry(ePlayer)`, `isMarried(ePlayer)`, `getMarriageTurns(ePlayer)`.
+
+```xml
+<Marriage>
+	<iTurns>30</iTurns>
+	<AttitudeThreshold>ATTITUDE_PLEASED</AttitudeThreshold>
+	<iAttitudeChange>2</iAttitudeChange>
+	<iMinCities>3</iMinCities>
+	<iMaxCities>1</iMaxCities>
+	<bExtinction>1</bExtinction>
+	<iGarrison>1</iGarrison>
+</Marriage>
+```
+
 ## Resolutions (Apostolic Palace and United Nations)
 
 Tags for the vote sources (the Apostolic Palace `DIPLOVOTE_POPE` and the United Nations `DIPLOVOTE_UN`): two trait tags, and three tags of the resolutions in `CIV4VoteInfo.xml` (a copy of the base game file; its schema is `CIV4GameInfoSchema.xml`). You add a resolution as in the base game, by appending a `VoteInfo` to the end.

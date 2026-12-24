@@ -5040,6 +5040,7 @@ int CvPlayerAI::AI_getAttitudeVal(PlayerTypes ePlayer, bool bForced) const
 	iAttitude += getLiberationAttitude(ePlayer);	// Liberation/iAttitudeChange of the traits of ePlayer (added by Trait Workshop)
 	iAttitude += GET_PLAYER(ePlayer).getExcommunicatedAttitude(getID());	// ePlayer is excommunicated from our state religion (added by Trait Workshop)
 	iAttitude += GET_PLAYER(ePlayer).getCrusadeAttitude(getID());	// we are on a crusade against ePlayer (added by Trait Workshop)
+	iAttitude += getMarriageAttitude(ePlayer);	// Marriage/iAttitudeChange of the traits (added by Trait Workshop)
 
 	return range(iAttitude, -100, 100);
 }
@@ -5888,6 +5889,12 @@ int CvPlayerAI::AI_dealVal(PlayerTypes ePlayer, const CLinkList<TradeData>* pLis
 			if (!bIgnoreAnnual)
 			{
 				iValue += GET_TEAM(getTeam()).AI_nonAggressionTradeVal(GET_PLAYER(ePlayer).getTeam());
+			}
+			break;
+		case TRADE_MARRIAGE:	// added by Trait Workshop: not in the value of the trade with the player, as above
+			if (!bIgnoreAnnual)
+			{
+				iValue += AI_marriageTradeVal(ePlayer);
 			}
 			break;
 		case TRADE_PEACE:
@@ -12500,6 +12507,7 @@ void CvPlayerAI::AI_doDiplo()
 
 									AI_doNonAggressionDiplo((PlayerTypes)iI, abContacted);	// iNonAggressionTurns of the traits (added by Trait Workshop)
 									AI_doHireWarDiplo((PlayerTypes)iI);	// HireWar of the traits (added by Trait Workshop)
+									AI_doMarriageDiplo((PlayerTypes)iI, abContacted);	// Marriage of the traits (added by Trait Workshop)
 
 									if (!(GET_PLAYER((PlayerTypes)iI).isHuman()) || (GET_TEAM(getTeam()).getLeaderID() == getID()))
 									{

@@ -1273,10 +1273,12 @@ void CvTeam::declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan)
 			if (GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
 			{
 				GET_PLAYER((PlayerTypes)iI).startIndependenceWar(eTeam);
+				GET_PLAYER((PlayerTypes)iI).endMarriages(eTeam);	// Marriage of the traits (added by Trait Workshop)
 			}
 			else if (GET_PLAYER((PlayerTypes)iI).getTeam() == eTeam)
 			{
 				GET_PLAYER((PlayerTypes)iI).startIndependenceWar(getID());
+				GET_PLAYER((PlayerTypes)iI).endMarriages(getID());	// Marriage of the traits (added by Trait Workshop)
 			}
 		}
 
