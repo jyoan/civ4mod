@@ -6599,4 +6599,22 @@
 		<Spanish>I am [OUR_NAME], called to the throne by Parliament. I crossed the sea with a great fleet, [CT_NAME], so that no single monarch should have the world at his feet. Share that cause with me, and you will find my credit good.</Spanish>
 		<Japanese>&#20313;&#12399;[OUR_NAME]&#12289;&#35696;&#20250;&#12395;&#36814;&#12360;&#12425;&#12428;&#12390;&#29579;&#12392;&#12394;&#12387;&#12383;&#32773;&#12391;&#12354;&#12427;&#12290;[CT_NAME]&#12424;&#12289;&#20313;&#12364;&#22823;&#33382;&#38538;&#12391;&#28023;&#12434;&#28193;&#12387;&#12383;&#12398;&#12399;&#12289;&#12383;&#12384;&#19968;&#20154;&#12398;&#21531;&#20027;&#12364;&#19990;&#30028;&#12434;&#24847;&#12398;&#12414;&#12414;&#12395;&#12377;&#12427;&#12398;&#12434;&#38450;&#12368;&#12383;&#12417;&#12384;&#12290;&#12381;&#12398;&#24535;&#12434;&#12392;&#12418;&#12395;&#12377;&#12427;&#12394;&#12425;&#12289;&#20313;&#12398;&#20449;&#29992;&#12399;&#30906;&#12363;&#12384;&#12392;&#20998;&#12363;&#12427;&#12384;&#12429;&#12358;&#12290;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_USER_DIPLO_EMS_DISPATCH</Tag>
+		<English>Publish the Ems Dispatch. (THEY DECLARE WAR)</English>
+		<French>Publish the Ems Dispatch. (THEY DECLARE WAR)</French>
+		<German>Publish the Ems Dispatch. (THEY DECLARE WAR)</German>
+		<Italian>Publish the Ems Dispatch. (THEY DECLARE WAR)</Italian>
+		<Spanish>Publish the Ems Dispatch. (THEY DECLARE WAR)</Spanish>
+		<Japanese>&#12456;&#12512;&#12473;&#38651;&#22577;&#12434;&#20844;&#34920;&#12377;&#12427;&#12290;&#65288;&#30456;&#25163;&#12363;&#12425;&#38283;&#25126;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_EMS_DISPATCH</Tag>
+		<English>%s1 has published the Ems Dispatch. Outraged, %s2 declares war!</English>
+		<French>%s1 has published the Ems Dispatch. Outraged, %s2 declares war!</French>
+		<German>%s1 has published the Ems Dispatch. Outraged, %s2 declares war!</German>
+		<Italian>%s1 has published the Ems Dispatch. Outraged, %s2 declares war!</Italian>
+		<Spanish>%s1 has published the Ems Dispatch. Outraged, %s2 declares war!</Spanish>
+		<Japanese>%s1&#12364;&#12456;&#12512;&#12473;&#38651;&#22577;&#12434;&#20844;&#34920;&#12375;&#12414;&#12375;&#12383;&#12290;%s2&#12399;&#24996;&#28608;&#12375;&#12289;&#23459;&#25126;&#12434;&#24067;&#21578;&#12375;&#12414;&#12375;&#12383;&#65281;</Japanese>
+	</TEXT>
 </Civ4GameText>

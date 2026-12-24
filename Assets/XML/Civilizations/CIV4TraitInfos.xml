@@ -3279,6 +3279,12 @@
 					<iProductionModifier>25</iProductionModifier>
 				</UnitCombatProductionModifier>
 			</UnitCombatProductionModifiers>
+			<iNonAggressionTurns>20</iNonAggressionTurns>
+			<ProvokeWar>
+				<bProvokeWar>1</bProvokeWar>
+				<OptionText>TXT_KEY_USER_DIPLO_EMS_DISPATCH</OptionText>
+				<MessageText>TXT_KEY_MISC_EMS_DISPATCH</MessageText>
+			</ProvokeWar>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_ARMY_STATE</Type>

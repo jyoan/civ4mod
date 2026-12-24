@@ -62,7 +62,7 @@
 | `bDefensiveWar` + `YieldModifiers` の生産、航空ユニットへの迎撃Ⅰ（`FreePromotionSets`） | チャーチル |
 | 昇進の `Movement/ImpassablePlotPassages` の山岳・`iEnemyHealChange`・`ConditionalCombat/AttackFromTerrains` の山岳 | ハンニバル |
 | `PyOnCityAcquired`・`PyOnPlayerEliminated`（`startGoldenAge`。占領で半分・滅亡で全部の黄金期） | 大キュロス |
-| `UnitCombatProductionModifiers` の銃火器・装甲 | ビスマルク |
+| `UnitCombatProductionModifiers` の銃火器・装甲、`iNonAggressionTurns`・`ProvokeWar`（相互不可侵条約と挑発） | ビスマルク |
 | `UpgradeAnywhereUnitCombats` の白兵戦・銃火器 | 誰も持たない（2026-11-28 にフリードリッヒから外した） |
 | `UpgradeAnywhereUnitCombats` の弓兵・騎乗・白兵戦（敵国でも可）、`UnitCombatUpgradeDiscounts` の弓兵・騎乗・白兵戦、`iExpOutsideBordersChange`、`iMaxExperienceAfterUpgrade` -1 | ハンニバル（2026-12-12） |
 | 全戦闘ユニットへの `ConditionalCombat/iStrongerEnemy` の昇進 | フリードリッヒ |
@@ -176,7 +176,7 @@
 | ハンニバル | アルプス越え: 陸上ユニットが山岳に入れる（山岳でターンを迎えると 20% のダメージ）。敵の領土での回復 +10。山岳のタイルから攻撃すると戦闘力 +50%（奇襲。2026-11-28） | 昇進の `Movement/ImpassablePlotPassages`・`iEnemyHealChange`・`ConditionalCombat/AttackFromTerrains`（`TERRAIN_PEAK`） | 実装済み `TRAIT_ALPS` |
 | ハンニバル | イタリア遠征（短縮名「遠征」。4 つ目の志向。2026-12-12。アルプス越えは相手の土地に山岳がないと効かず弱いので足した）: 本国からの補給なしに 15 年戦い、ローマ兵の装備で再武装した。弓兵・騎乗・白兵戦ユニットは自分の領土の外（敵国でも）でアップグレードできる。自分の領土の外の戦闘で経験値 +1。アップグレードしても経験値が減らない。弓兵・騎乗・白兵戦のアップグレード費 -25%（どこでも）。アップグレードしても移動力が残り、移動力を使い切ったユニットもアップグレードできる。AI も戦地でアップグレードする（`AI_upgrade` が `canUpgrade` を通る） | `UpgradeAnywhereUnitCombats`（`UNITCOMBAT_ARCHER`・`MOUNTED`・`MELEE`、`bExcludeEnemyTerritory` なし）、`iExpOutsideBordersChange` 1、`iMaxExperienceAfterUpgrade` -1、`UnitCombatUpgradeDiscounts` 25（3 兵科）、`bUpgradeKeepMoves`、`bUpgradeWithoutMoves` | 実装済み `TRAIT_ITALIAN_CAMPAIGN` |
 | 大キュロス | 四方世界の王（短縮名「四」。2026-11-26 に寛容王（都市を占領しても人口が減らない。サラディンと印象が重なる）から作り直した）: 都市（蛮族を除く）を占領すると、通常の半分の期間の黄金期。最後の都市を占領して文明を滅ぼすと、通常の期間の黄金期（最後の都市では両方起きる）。黄金期の最中なら延び、次に必要な偉人の数は増えない | `PyOnCityAcquired`・`PyOnPlayerEliminated` の `startGoldenAge`（`getGoldenAgeLength` なのでゲーム速度などの補正が乗る）。Help に手で書く | 実装済み `TRAIT_FOUR_QUARTERS` |
-| ビスマルク | 鉄と血: 銃火器・装甲ユニットの生産 +25% | `UnitCombatProductionModifiers` | 実装済み `TRAIT_BLOOD_AND_IRON` |
+| ビスマルク | 鉄と血: 銃火器・装甲ユニットの生産 +25%。外交の取引で「相互不可侵条約」（20 ターン。お互いに宣戦布告できない）を結べる。会話の「エムス電報を公表する」で、AI の指導者をこちらに宣戦布告させる（外交は 2026-12-24） | `UnitCombatProductionModifiers`、`iNonAggressionTurns` 20、`ProvokeWar`（`OptionText`・`MessageText` はエムス電報の文） | 実装済み、外交はゲームで未確認 `TRAIT_BLOOD_AND_IRON` |
 | フリードリッヒ | 軍隊を持つ国家: 白兵戦・銃火器ユニットが戦地でアップグレードできる（2026-11-28 に外した。データは残し、誰も持たない） | `UpgradeAnywhereUnitCombats` | 実装済み `TRAIT_ARMY_STATE` |
 | フリードリッヒ | ブランデンブルクの奇跡（短縮名「奇跡」。2026-11-28）: 軍事力が自分より上の文明との戦闘力 +20% | `FreePromotionSets`（`bFreePromotionAllUnitCombats`）で昇進 `PROMOTION_BRANDENBURG_MIRACLE`（`ConditionalCombat/iStrongerEnemy`） | 実装済み、ゲームで確認済み `TRAIT_BRANDENBURG_MIRACLE` |
 | イザベル | レコンキスタ: 異教徒との戦闘力 +25%、国教の広まった都市への攻撃 +25% | 昇進の `ConditionalCombat/iOtherReligion`・`ConditionalCombat/iStateReligionCityAttack` | 実装済み `TRAIT_RECONQUISTA` |
@@ -479,7 +479,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 #### ドイツ
 
 - 文明: 産業化を、資源による生産に替える。鉄 +5%、石炭 +10%、石油 +10%（それぞれ `ConditionalFreeTraits` の既存の条件 `PrereqBonus` で、`YieldModifiers` を持つ子の志向を与える。XML だけ）
-- ビスマルク: そのまま
+- ビスマルク: そのまま（外交は 2026-12-24 に足した。下の「ビスマルクの外交」）
 - フリードリッヒ: 新しい志向「ブランデンブルクの奇跡」（七年戦争）: 軍事力が自分より高い文明との戦闘力 +20%（BtS の軍事力の値。ナポレオンは態度なので被らない）。今の軍隊を持つ国家（`UpgradeAnywhereUnitCombats`）は外して残す（ほかの指導者に回すかもしれない）
 
 #### フランス
@@ -727,6 +727,16 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
   - AI の性格はヴィレム1世の複製。好きな社会制度は代議制（権利の章典。国債の利子は議会の定めた税で保証された）、フレーバーは金 5・軍事 2、`UNITAI_ASSAULT_SEA` +100（イングランドに上陸した艦隊）
 - AI はわざと借金をしない（2026-12-13 の決定）ので、AI のウィリアム3世には固有の効果がほとんどない。AI のための効果（証券取引所の生産 +100% など）は足さない（2026-12-24、ユーザー）
 - 画像は仮のもの（指導者の絵はヴィレム1世、外交の音楽はエリザベス）。`docs/graphics-list.md` の U
+
+#### ビスマルクの外交（2026-12-24 に決定）
+
+- ユーザーの決定: ビスマルクに固有の外交を 2 つ付ける
+  - 相互不可侵条約: 一定のターン数、お互いに宣戦布告できない
+  - エムス電報: 指導者を 1 人選び、自分に宣戦布告させる。相手が宣戦布告できない間（相互不可侵条約、貢ぎ物や和平のあとの強制和平など）は使えない。費用と回数の制限は付けない（本物の戦争になるのが代償）
+- 作り: どちらも汎用の志向のタグにした（`docs/tags/trait-diplomacy.md` の `iNonAggressionTurns`・`ProvokeWar`）。条約は取引の画面の品目、エムス電報は会話の「話題を変えよう...」の選択肢なので、プロジェクトで代用しなくて済んだ。文だけがビスマルクのもの（`TXT_KEY_USER_DIPLO_EMS_DISPATCH`・`TXT_KEY_MISC_EMS_DISPATCH`）
+- 次は Claude の案（2026-12-24 にユーザーへ報告し、このまま入れた）: 条約は 20 ターン（ゲームの速度で変わる）。必要な技術はなく、出会ってすぐ結べる。志向の名前と、銃火器・装甲の生産 +25% はそのまま
+- 使い方: 宣戦したのは相手なので、こちらの防衛協定の相手が参戦し、相手の防衛協定は消え、態度の悪化も相手に付く。周りの国とは相互不可侵条約を結んでおけば、狙った 1 国だけと戦える（1870 年のフランス）
+- AI のビスマルクも両方を使う: 戦争中や計画中に、満足以上の相手や自分より強い相手に条約を持ちかけ、開戦するときに電報を使う（人間には使わず、ふつうに宣戦する）
 
 #### 未決定の小さな点
 

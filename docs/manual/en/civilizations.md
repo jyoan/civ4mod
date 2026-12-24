@@ -233,8 +233,8 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 - In short: a king who is at his best against great powers, in wars where he is outnumbered.
 
 **Bismarck** (Expansive, Industrious): **Blood and Iron** (`TRAIT_BLOOD_AND_IRON`)
-- Effect: +25% production of gunpowder and armored units.
-- In short: a chancellor who builds a modern army early. With Industrialization, he leads the land wars of the industrial era.
+- Effect: +25% production of gunpowder and armored units. Can sign a Non-Aggression Pact in a trade (for 20 turns neither side can declare war on the other; v3). "Publish the Ems Dispatch" in the talk with an AI leader makes them declare war on you (v3).
+- In short: a chancellor who signs pacts with the neighbors and lets the one he has chosen declare war. As the side that was attacked, his defensive pact partners join him.
 
 ## Greece
 
