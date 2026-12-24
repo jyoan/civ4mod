@@ -42,7 +42,7 @@
 | `Shipwreck` の昇進 | ヴァイキング |
 | `Pillage/bNoMoveCost`・`Pillage/iHealPercent`・`Pillage/iExperience` の昇進 | ラグナル |
 | `Hurrys`（`bWondersOnly`・`bIgnoreCostModifier`） | 始皇帝 |
-| `FeatureEffects/Routes`・`FeatureEffects/Maintain` の森 | アメリカ先住民 |
+| `FeatureEffects/Routes`・`FeatureEffects/Maintain` の森 | イロコイ（2026-12-24 まではアメリカ先住民） |
 | `FeatureEffects/Routes`・`FeatureEffects/Maintain`・`FeatureEffects/HealthChanges`・`FeatureEffects/YieldChangeList` のジャングル | クメール |
 | 昇進の `TerrainDoubleMoves`・`TerrainDefenses` の砂漠、`StartBias/Terrains` の砂漠、石油の `Reveal/Bonuses`・`StartBias/BonusBiases`・`BonusYieldChanges`、オアシスの `FeatureEffects/YieldChangeList` | アラブ |
 | `bClaimLastReligion`、`PyOnLastReligionClaimed` | アラブ（2026-11-27 に文明の志向を最後の預言者に替えた。上の行のベドウィンは XML に残るが誰も持たない） |
@@ -57,7 +57,7 @@
 | `Regions/iOverseasCityPopulation`、`Regions/iNewWorldCityPopulation` | スペイン |
 | `ExplorationRewards` の海外の旧世界・新世界、金・研究、艦船への歩哨の昇進 | ポルトガル |
 | `Conquest/bStateReligion`、`Conquest/ReligionBuildings`、`Conquest/iBuildingSurviveModifier`、`Conquest/bNoPopulationLoss` | サラディン |
-| `FeatureEffects/GrowthChanges` の森、陸の非戦闘ユニットへのウッドマンⅡ（`FreePromotionSets` の `bFreePromotionNoUnitCombat`） | シッティング・ブル |
+| `FeatureEffects/GrowthChanges` の森、陸の非戦闘ユニットへのウッドマンⅡ（`FreePromotionSets` の `bFreePromotionNoUnitCombat`） | ハイアワサ（2026-12-24 まではシッティング・ブル） |
 | 外洋艦への目印の昇進と、`bHiddenNationality` の昇進を付け外しする呪文（`PromotionPrereq1`・`AddPromotionType1`・`RemovePromotionType1`・`PyResult`） | エリザベス |
 | `bDefensiveWar` + `YieldModifiers` の生産、航空ユニットへの迎撃Ⅰ（`FreePromotionSets`） | チャーチル |
 | 昇進の `Movement/ImpassablePlotPassages` の山岳・`iEnemyHealChange`・`ConditionalCombat/AttackFromTerrains` の山岳 | ハンニバル |
@@ -135,6 +135,8 @@
 | `KnownTechCost/iUnknownModifier`、`BuildingEffects/iGlobalSpaceProductionModifier`、`Spaceship/iLaunchDelayPercent`・`Spaceship/iLaunchSuccessChange` | ケネディ |
 | `IgnoreTechPrereqs/iEras` | フリードリヒ2世 |
 | `iDebtTurns`（借金） | ウィリアム3世 |
+| 昇進の `ConditionalCombat/iFlatland`・`iHillsAttack`・`iHillsDefense`（平地と丘陵） | スー族 |
+| 建物の `FeatureYieldChanges`（森のタイルの生産） | イロコイのロングハウス |
 
 ### 新しい志向で決まったこと（2026-11-15）
 
@@ -147,7 +149,8 @@
 | ヴァイキング（文明） | 作業船・ガレー船・三段櫂船・キャラベル船・ガレオン船・私掠船が川を進める（2026-11-28 から、川の陸のタイルにいる陸のユニットを攻撃・捕獲できる）。乗船・下船で移動力を余分に使わない。2026-12-13 から、艦船が沈むと積み荷が 3 タイル以内の陸（航空機は自分か味方の都市）に漂着する。外洋で沈んだときは漂着しない | `FreePromotionSets` で、`Movement/bRiverNavigation`・`Movement/bRiverAttack` の昇進を作業船・ガレー船・三段櫂船・キャラベル船・ガレオン船・私掠船に、`Movement/bFreeEmbark` の昇進を陸上ユニットに、`Shipwreck`（`iRange` 3、`DeadlyTerrains` は外洋、体力は変えない）の昇進「難破の心得」（`PROMOTION_SHIPWRECK_LORE`）を全部の艦船に配る | 実装済み `TRAIT_LONGSHIP` |
 | ラグナル | 略奪で移動力を使わない。略奪するとユニットが回復する。自分のチームの領土の外で施設を略奪すると経験値 +3（2026-11-28） | `FreePromotionSets` で、`Pillage/bNoMoveCost`・`Pillage/iHealPercent`・`Pillage/iExperience` の昇進を陸上の戦闘ユニットに配る | 実装済み `TRAIT_RAIDING` |
 | 始皇帝 | 奴隷制なしで、遺産（世界遺産・国家遺産）を人口で緊急生産できる。遺産の人口による緊急生産に追加の費用がかからない（生産 0 のときの +50% と人口を使ったときの不満は残る。2026-11-19 に `Hurrys` へ書き換えたので、追加の費用の無視は人口による緊急生産だけになった。以前は資金による緊急生産にも効いていた） | `Hurrys`（`HURRY_POPULATION`、`bWondersOnly`、`bIgnoreCostModifier`） | 実装済み `TRAIT_CORVEE` |
-| アメリカ先住民（文明） | 森に特化: 自国の領土の森を道路として扱う（移動と交易網）。施設を作っても森が残る | `FeatureEffects/Routes`（森 → `ROUTE_ROAD`）、`FeatureEffects/Maintain`（森） | 実装済み `TRAIT_FOREST_PEOPLE` |
+| スー族（文明。2026-12-24 にアメリカ先住民から改名） | 大平原の騎手（短縮名「平原」。効果も名前も**仮**）: 騎乗ユニットは、平地（森林・ジャングルのないタイル。平地の都市を含む）での戦闘力 +25%、丘陵での攻撃と防御 -20%。平原と馬の近くから始まりやすい | `FreePromotionSets`（`UNITCOMBAT_MOUNTED` に `PROMOTION_PLAINS_RIDER`）、`StartBias`（`TERRAIN_PLAINS` 10・`BONUS_HORSE` 50） | 実装済み、ゲームで未確認 `TRAIT_PLAINS_RIDERS` |
+| イロコイ（文明。2026-12-24 に追加。志向はアメリカ先住民から移した） | 森の民: 自国の領土の森を道路として扱う（移動と交易網）。施設を作っても森が残る | `FeatureEffects/Routes`（森 → `ROUTE_ROAD`）、`FeatureEffects/Maintain`（森） | 実装済み `TRAIT_FOREST_PEOPLE` |
 | クメール（文明） | ジャングルに特化: 自国の領土のジャングルを道路として扱う。ジャングルの不衛生がなくなる。ジャングルの食料 +2（BtS の -1 と合わせて +1）。施設を作ってもジャングルが残る | `FeatureEffects/Routes`（ジャングル → `ROUTE_ROAD`）、`FeatureEffects/HealthChanges`（ジャングル +25。BtS の -25 と合わせて 0）、`FeatureEffects/YieldChangeList`（ジャングル 食料 +2）、`FeatureEffects/Maintain`（ジャングル） | 実装済み、ゲームで確認済み `TRAIT_JUNGLE_PEOPLE` |
 | サラディン | 共存: 占領した都市に国教が広まり寺院が建つ、建物が残りやすい（+50%）。占領しても人口が減らない（2026-11-28） | `Conquest/bStateReligion`、`Conquest/ReligionBuildings`（寺院）、`Conquest/iBuildingSurviveModifier`、`Conquest/bNoPopulationLoss` | 実装済み `TRAIT_COEXISTENCE` |
 | アラブ（文明） | ベドウィン: 騎乗ユニットが砂漠で移動 2 倍・防御 +25%。砂漠のバイアス。2026-11-19 に追加: 石油がゲーム開始時から見え、石油のバイアス（1 つにつき +50%）、石油のタイルの商業 +2、オアシスのタイルの生産 +1・商業 +1（マリの内向きの砂漠経済と分けて、資源とオアシスに寄せた。数値は仮） | 昇進の `TerrainDoubleMoves`・`TerrainDefenses`、`StartBias/Terrains`、`Reveal/Bonuses`・`StartBias/BonusBiases`・`BonusYieldChanges`（石油）、`FeatureEffects/YieldChangeList`（オアシス） | 実装済み `TRAIT_BEDOUIN`（2026-11-27 に下の行の最後の預言者に替えた。XML に残るが誰も持たない） |
@@ -169,7 +172,8 @@
 | アウグストゥス | ローマの栄光（2026-11-29 にパクス・ロマーナから改名。Civ5 のローマの能力が元なので、英語名も Civ5 の The Glory of Rome。短縮名「羅」はそのまま）: 首都にある建物を他の都市で建てるとき生産 +50%（2026-11-17 にローマの文明志向から移した） | `iCapitalBuildingProductionModifier` | 実装済み `TRAIT_PAX_ROMANA` |
 | ポルトガル（文明） | 大航海時代: そのターンに初めて見えた海外の陸地 1 タイルにつき、旧世界なら金 +1・研究 +1、新世界なら金 +2・研究 +2（ターンの終わりにまとめて。端数は持ち越し）。艦船に歩哨（2026-11-22 に作り直した。歩哨のほかの前の内容はスペインへ移した。地図によって弱く、外洋に出られるのも遅いので数値は大きめ。数値は仮） | `ExplorationRewards`（`EXPLORE_PLOT_OVERSEAS_OLD_WORLD` 金・研究 100、`EXPLORE_PLOT_OVERSEAS_NEW_WORLD` 金・研究 200）、`FreePromotionSets`（`PROMOTION_SENTRY`） | 実装済み `TRAIT_AGE_OF_DISCOVERY` |
 | スペイン（文明） | 新世界探検: 海外に建てた都市の人口 +1、新世界に建てた都市の人口 +1（重なる）。そのうち沿岸の都市には灯台、新世界なら港も。最初に世界一周を達成すると黄金時代（2026-11-23 に追加。2 番目以降は何もない）（2026-11-22 にポルトガルの前の志向「大航海時代」を移して改名。艦船の歩哨はポルトガルに残した） | `Regions/iOverseasCityPopulation`、`Regions/iNewWorldCityPopulation`、`PyOnCityFounded`、`PyOnCircumnavigated`（`iOrder == 1 and startGoldenAge(pPlayer)`） | 実装済み `TRAIT_NEW_WORLD_EXPLORATION` |
-| シッティング・ブル | 森を育む: 領土の森が広がりやすい。陸の非戦闘ユニットにウッドマンⅡ（2026-11-28） | `FeatureEffects/GrowthChanges`、`FreePromotionSets`（`PROMOTION_WOODSMAN2`） | 実装済み `TRAIT_FOREST_KEEPER` |
+| ハイアワサ | 森を育む: 領土の森が広がりやすい。陸の非戦闘ユニットにウッドマンⅡ（2026-11-28。2026-12-24 にシッティング・ブルから移した） | `FeatureEffects/GrowthChanges`、`FreePromotionSets`（`PROMOTION_WOODSMAN2`） | 実装済み、ハイアワサではゲームで未確認 `TRAIT_FOREST_KEEPER` |
+| シッティング・ブル | **未定**: 「森を育む」を 2026-12-24 にハイアワサへ移した。今は基本志向（哲学・防衛）だけ | — | 未決定 |
 | エリザベス | 私掠免状: 外洋に出られる艦（キャラベル船以降。私掠船を除く）が、行動「私掠免状を交付」「私掠免状を返上」で国籍を隠す・戻す（どちらも移動力をすべて使い、1 ターンに 1 回）（2026-11-28 に「フリゲートが国籍を隠す」から替えた） | `FreePromotionSets` で目印の昇進 `PROMOTION_BLUE_WATER`（外洋艦隊）を 12 の艦船のクラスに配る。呪文 `SPELL_ISSUE_LETTERS_OF_MARQUE`（条件は外洋艦隊と `reqNotHasPromotion`）・`SPELL_RETURN_LETTERS_OF_MARQUE` が `PROMOTION_LETTERS_OF_MARQUE`（`bHiddenNationality`）を付け外しし、`PyResult` で `finishMoves`。`Help` | 実装済み、ゲームで確認済み `TRAIT_LETTERS_OF_MARQUE` |
 | チャーチル | ネバーサレンダー（2026-11-28 に「最も輝ける時」から改名。短縮名「不屈」）: 自分に宣戦してきた相手と交戦中は全都市の生産 +15%（2026-11-28 に「戦時」から変更）。航空ユニットに迎撃Ⅰ（2026-11-28） | `bDefensiveWar` で `TRAIT_FINEST_HOUR_WAR`（`YieldModifiers`）、`FreePromotionSets` で `UNITCOMBAT_AIR` に `PROMOTION_INTERCEPTION1` | 実装済み `TRAIT_FINEST_HOUR` |
 | ウィリアム3世 | イングランド銀行（短縮名「国債」。2026-12-24）: 国庫がマイナスになっても、支出の 20 ターン分まではストライキが起きない（借金。利子はない。借りた分では買い物できない） | `iDebtTurns` 20 | 実装済み、ゲームで未確認 `TRAIT_BANK_OF_ENGLAND` |
@@ -405,6 +409,8 @@ civfanatics での公開（`master` を枠組み、この Mod をその使用例
 AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜けるので、強くなったら拒否して戦争を始めるルールが要る。
 
 #### アメリカ先住民
+
+（2026-12-24 にスー族とイロコイに分けた。下の「スー族とイロコイ」）
 
 - 文明の森の民: そのまま
 - シッティング・ブル: 森を育むはそのまま。`FreePromotionSets`（`bFreePromotionNoUnitCombat` と `FreePromotionDomains` の `DOMAIN_LAND`）で、非戦闘ユニット（労働者・開拓者・宣教師・重役・偉人・スパイ）に `PROMOTION_WOODSMAN2` を配る
@@ -728,6 +734,24 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - AI はわざと借金をしない（2026-12-13 の決定）ので、AI のウィリアム3世には固有の効果がほとんどない。AI のための効果（証券取引所の生産 +100% など）は足さない（2026-12-24、ユーザー）
 - 画像は仮のもの（指導者の絵はヴィレム1世、外交の音楽はエリザベス）。`docs/graphics-list.md` の U
 
+#### スー族とイロコイ（2026-12-24 に決定。数値は仮）
+
+- ユーザーの決定:
+  - アメリカ先住民を 2 つに分ける。今の文明はスー族に改名し、新しい文明イロコイ（Civ5 がモチーフ）を足す
+  - 文明の志向「森の民」はイロコイに移す
+  - イロコイの指導者はハイアワサ。能力は「森を育む」（森が広がりやすい、非戦闘ユニットにウッドマンⅡ）で、シッティング・ブルから移した。森の民・ロングハウスと合い、大平原のスー族に森の志向が残る問題（`docs/planning/v3-civilizations.md` の 01）も片付く
+  - スー族の文明の志向は**検討中**（ユーザーがもう少し考える）。騎馬系で、平地でボーナス、丘陵でペナルティなど。それまでは仮の「大平原の騎手」を入れておく
+- シッティング・ブルの能力は**未定**（今は基本志向だけ）。案: リトルビッグホーン。技術で上回る相手に強い（`ConditionalCombat/TechGap`。マプチェと重なる）、自国の領土で戦うと強い（`iInBorders`）、数で上回ると強い（ズールーの `Encirclement` と重なる）など
+- 次は Claude の案（2026-12-24 にユーザーへ報告し、このまま入れた。数値は仮）:
+  - スー族の仮の志向「大平原の騎手」: 騎乗ユニットに昇進「平原の騎手」（平地 +25%、丘陵の攻撃・防御 -20%）。ボーナスとペナルティは効果を昇進にまとめたので、数値は `PROMOTION_PLAINS_RIDER` だけで変えられる。モンゴルの「騎馬の民」（馬の数で強くなる・経験値）とは、地形で差が付くところが違う
+  - スー族の都市名: BtS の一覧（カホキア・チャコ渓谷など、別の民の遺跡が中心）をやめ、スーの村・居留地・聖地の 24 にした（首都はスタンディングロック）。犬戦士・トーテムポール・初期技術（農業・漁業）はそのまま。トーテムポールは太平洋岸北西部の民のもので、スーのものではない
+  - イロコイの基本志向は勤労・防衛（`docs/civ4_mod_design_handoff.md` の Civ5 の変換表の値。始皇帝と同じ組み合わせ）。勤労なら、溶鉱炉の代わりのロングハウスが 2 倍の速さで建つ
+  - 固有ユニット「モホーク戦士」: 剣士の代わり。鉄が要らない。森林とジャングルで攻撃・防御 +33%（Civ5 と同じ）
+  - 固有建造物「ロングハウス」: 溶鉱炉の代わり（Civ5 では作業場）。生産は +10%（溶鉱炉は +25%）で、都市が働かせている森林のタイルの生産 +1（建物の新しいタグ `FeatureYieldChanges`）。森の民は施設を作っても森が残るので、森の多い都市ほど溶鉱炉より強い
+  - AI のハイアワサはリンカーンの複製で、もっと平和的にした（平和の重み 10、防衛協定に満足から応じる）。好きな社会制度は代議制（首長たちの大評議会）。フレーバーは生産 5・成長 2
+- ハイアワサの能力のほかの案（不採用。2026-12-24）: 「大いなる平和の法」（五つの部族の連邦。防衛協定の相手の数で幸福や生産など）、「平和の木」（武器を松の根元に埋めた伝承。平和なときに軍事ユニットを解体すると、都市の生産や文化になる）
+- 画像は仮のもの（`docs/graphics-list.md` の V）
+
 #### ビスマルクの外交（2026-12-24 に決定）
 
 - ユーザーの決定: ビスマルクに固有の外交を 2 つ付ける
@@ -850,6 +874,13 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `IMPROVEMENT_CHEMAMULL`・`BUILD_CHEMAMULL`（チェママル） | 新しい施設と作業（2026-12-22）。丘・森・川沿い（`bHillsMakesValid`・`FeatureMakesValids` の森・`bRiverSideMakesValid`。森は残す）、`iMaxPerCity` 1、`iCulture` 2・`iCultureRange` 1、`AdjacentFeatureYieldChanges` 森で商業 +1、`AdjacentPeakYieldChanges` 商業 +1。作業は神秘主義、`iTime` 400、`PrereqOrTraits` `TRAIT_ARAUCO_RESISTANCE`、`UnitsFromBuild` `BUILD_FARM`。見た目は森林保護区（`ART_DEF_IMPROVEMENT_FOREST_PRESERVE`）、ボタンは森林保護区の作業 |
 | `LEADER_WILLIAM_III`（ウィリアム3世） | イギリスの 4 人目の指導者（2026-12-24。ヴィレム1世の複製）。好きな社会制度は代議制、フレーバーは金 5・軍事 2、`UNITAI_ASSAULT_SEA` +100。絵は `ART_DEF_LEADER_WILLEM_VAN_ORANJE`、外交の音楽はエリザベス。最初の挨拶は `AI_DIPLO_FIRST_CONTACT_LEADER_WILLIAM_III_1` |
 | `TRAIT_BANK_OF_ENGLAND`（イングランド銀行、短縮名「国債」） | ウィリアム3世の志向。`iDebtTurns` 20 だけ。`Help` はない |
+| `CIVILIZATION_NATIVE_AMERICA`（スー族） | 2026-12-24 にアメリカ先住民から改名（内部の名前はそのまま）。名前・説明・都市名 24（`TXT_KEY_CIV_SIOUX_…`。首都はスタンディングロック）と文明の志向を替えた。犬戦士とトーテムポールは、説明文の文明名だけを直した |
+| `TRAIT_PLAINS_RIDERS`（大平原の騎手、短縮名「平原」） | スー族の文明の志向（仮）。`FreePromotionSets` で `UNITCOMBAT_MOUNTED` に `PROMOTION_PLAINS_RIDER`、`StartBias` は `TERRAIN_PLAINS` 10・`BONUS_HORSE` 50 |
+| `PROMOTION_PLAINS_RIDER`（平原の騎手） | `ConditionalCombat/iFlatland` 25、`iHillsAttack`・`iHillsDefense` -20。`UnitCombats` は空。ボタンは機動力 |
+| `CIVILIZATION_IROQUOIS`（イロコイ連邦） | 新しい文明（2026-12-24。Civ5 がモチーフ）。初期技術は狩猟・農業、色は `PLAYERCOLOR_GREEN_AND_BLACK`、旗・都市・ユニットの見た目と声はネイティブ・アメリカン、都市名 24（首都はオノンドーガ。オノンドーガとオナイダは本体のキー）。文明の志向は `TRAIT_FOREST_PEOPLE` |
+| `LEADER_HIAWATHA`（ハイアワサ） | イロコイの指導者。AI の性格はリンカーンの複製（遺産の重み 20、平和の重み 10、防衛協定は満足から）、絵と外交の音楽はシッティング・ブル。好きな社会制度は代議制、フレーバーは生産 5・成長 2。勤労志向・防衛志向・森を育む |
+| `UNIT_IROQUOIS_MOHAWK_WARRIOR`（モホーク戦士） | イロコイの固有の剣士。`BonusType` なし、`FeatureAttacks`・`FeatureDefenses` の森林・ジャングル 33。3D とボタンは犬戦士 |
+| `BUILDING_IROQUOIS_LONGHOUSE`（ロングハウス） | イロコイの固有の溶鉱炉。生産 +10%、`FeatureYieldChanges` の森林で生産 +1。3D とボタンは溶鉱炉 |
 
 ## 確認の記録
 

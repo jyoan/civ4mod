@@ -6600,6 +6600,618 @@
 		<Japanese>&#20313;&#12399;[OUR_NAME]&#12289;&#35696;&#20250;&#12395;&#36814;&#12360;&#12425;&#12428;&#12390;&#29579;&#12392;&#12394;&#12387;&#12383;&#32773;&#12391;&#12354;&#12427;&#12290;[CT_NAME]&#12424;&#12289;&#20313;&#12364;&#22823;&#33382;&#38538;&#12391;&#28023;&#12434;&#28193;&#12387;&#12383;&#12398;&#12399;&#12289;&#12383;&#12384;&#19968;&#20154;&#12398;&#21531;&#20027;&#12364;&#19990;&#30028;&#12434;&#24847;&#12398;&#12414;&#12414;&#12395;&#12377;&#12427;&#12398;&#12434;&#38450;&#12368;&#12383;&#12417;&#12384;&#12290;&#12381;&#12398;&#24535;&#12434;&#12392;&#12418;&#12395;&#12377;&#12427;&#12394;&#12425;&#12289;&#20313;&#12398;&#20449;&#29992;&#12399;&#30906;&#12363;&#12384;&#12392;&#20998;&#12363;&#12427;&#12384;&#12429;&#12358;&#12290;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_CIV_SIOUX_DESC</Tag>
+		<English>Sioux Nation</English>
+		<French>Sioux Nation</French>
+		<German>Sioux Nation</German>
+		<Italian>Sioux Nation</Italian>
+		<Spanish>Sioux Nation</Spanish>
+		<Japanese>&#12473;&#12540;&#26063;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SIOUX_SHORT_DESC</Tag>
+		<English>Sioux</English>
+		<French>Sioux</French>
+		<German>Sioux</German>
+		<Italian>Sioux</Italian>
+		<Spanish>Sioux</Spanish>
+		<Japanese>&#12473;&#12540;&#26063;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SIOUX_ADJECTIVE</Tag>
+		<English>Sioux</English>
+		<French>Sioux</French>
+		<German>Sioux</German>
+		<Italian>Sioux</Italian>
+		<Spanish>Sioux</Spanish>
+		<Japanese>&#12473;&#12540;&#26063;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SIOUX_PEDIA</Tag>
+		<English>The Sioux call themselves the Oceti Sakowin, the Seven Council Fires. In the 17th century they lived in villages around the lakes of Minnesota, hunting, fishing and gathering wild rice. The Lakota moved west onto the plains, and in the 18th century the horse, brought to America by the Spanish, changed their life: whole camps now followed the buffalo herds, with the horses dragging their tipis, and their riders became the masters of the northern plains. In the Treaty of Fort Laramie of 1868 the United States recognized the Black Hills as theirs, but then gold was found there. In June 1876, on the river they called the Greasy Grass, the Lakota, the Cheyenne and the Arapaho wiped out Custer and the five companies with him. But the buffalo were being killed off, and within a few years the Sioux were living on reservations.</English>
+		<French>The Sioux call themselves the Oceti Sakowin, the Seven Council Fires. In the 17th century they lived in villages around the lakes of Minnesota, hunting, fishing and gathering wild rice. The Lakota moved west onto the plains, and in the 18th century the horse, brought to America by the Spanish, changed their life: whole camps now followed the buffalo herds, with the horses dragging their tipis, and their riders became the masters of the northern plains. In the Treaty of Fort Laramie of 1868 the United States recognized the Black Hills as theirs, but then gold was found there. In June 1876, on the river they called the Greasy Grass, the Lakota, the Cheyenne and the Arapaho wiped out Custer and the five companies with him. But the buffalo were being killed off, and within a few years the Sioux were living on reservations.</French>
+		<German>The Sioux call themselves the Oceti Sakowin, the Seven Council Fires. In the 17th century they lived in villages around the lakes of Minnesota, hunting, fishing and gathering wild rice. The Lakota moved west onto the plains, and in the 18th century the horse, brought to America by the Spanish, changed their life: whole camps now followed the buffalo herds, with the horses dragging their tipis, and their riders became the masters of the northern plains. In the Treaty of Fort Laramie of 1868 the United States recognized the Black Hills as theirs, but then gold was found there. In June 1876, on the river they called the Greasy Grass, the Lakota, the Cheyenne and the Arapaho wiped out Custer and the five companies with him. But the buffalo were being killed off, and within a few years the Sioux were living on reservations.</German>
+		<Italian>The Sioux call themselves the Oceti Sakowin, the Seven Council Fires. In the 17th century they lived in villages around the lakes of Minnesota, hunting, fishing and gathering wild rice. The Lakota moved west onto the plains, and in the 18th century the horse, brought to America by the Spanish, changed their life: whole camps now followed the buffalo herds, with the horses dragging their tipis, and their riders became the masters of the northern plains. In the Treaty of Fort Laramie of 1868 the United States recognized the Black Hills as theirs, but then gold was found there. In June 1876, on the river they called the Greasy Grass, the Lakota, the Cheyenne and the Arapaho wiped out Custer and the five companies with him. But the buffalo were being killed off, and within a few years the Sioux were living on reservations.</Italian>
+		<Spanish>The Sioux call themselves the Oceti Sakowin, the Seven Council Fires. In the 17th century they lived in villages around the lakes of Minnesota, hunting, fishing and gathering wild rice. The Lakota moved west onto the plains, and in the 18th century the horse, brought to America by the Spanish, changed their life: whole camps now followed the buffalo herds, with the horses dragging their tipis, and their riders became the masters of the northern plains. In the Treaty of Fort Laramie of 1868 the United States recognized the Black Hills as theirs, but then gold was found there. In June 1876, on the river they called the Greasy Grass, the Lakota, the Cheyenne and the Arapaho wiped out Custer and the five companies with him. But the buffalo were being killed off, and within a few years the Sioux were living on reservations.</Spanish>
+		<Japanese>&#12473;&#12540;&#26063;&#12399;&#33258;&#12425;&#12434;&#12458;&#12481;&#12455;&#12486;&#12451;&#12539;&#12471;&#12515;&#12467;&#12454;&#12451;&#12531;&#12289;&#12300;&#19971;&#12388;&#12398;&#20250;&#35696;&#12398;&#28779;&#12301;&#12392;&#21628;&#12406;&#12290;17 &#19990;&#32000;&#12395;&#12399;&#12511;&#12493;&#12477;&#12479;&#12398;&#28246;&#12398;&#12411;&#12392;&#12426;&#12395;&#26449;&#12434;&#20316;&#12426;&#12289;&#29417;&#12426;&#12392;&#28417;&#12392;&#37326;&#29983;&#12398;&#31859;&#12391;&#26286;&#12425;&#12375;&#12390;&#12356;&#12383;&#12290;&#12420;&#12364;&#12390;&#12521;&#12467;&#12479;&#12399;&#35199;&#12398;&#22823;&#24179;&#21407;&#12408;&#31227;&#12426;&#12289;18 &#19990;&#32000;&#12289;&#12473;&#12506;&#12452;&#12531;&#20154;&#12364;&#25345;&#12385;&#36796;&#12435;&#12384;&#39340;&#12364;&#12381;&#12398;&#26286;&#12425;&#12375;&#12434;&#22793;&#12360;&#12383;&#12290;&#20154;&#12293;&#12399;&#39340;&#12395;&#12486;&#12451;&#12500;&#12540;&#12434;&#24341;&#12363;&#12379;&#12289;&#12496;&#12483;&#12501;&#12449;&#12525;&#12540;&#12398;&#32676;&#12428;&#12434;&#36861;&#12387;&#12390;&#23487;&#21942;&#22320;&#12372;&#12392;&#31227;&#21205;&#12377;&#12427;&#12424;&#12358;&#12395;&#12394;&#12426;&#12289;&#12381;&#12398;&#39438;&#25163;&#12383;&#12385;&#12399;&#21271;&#12398;&#22823;&#24179;&#21407;&#12398;&#20027;&#12392;&#12394;&#12387;&#12383;&#12290;1868 &#24180;&#12398;&#12521;&#12521;&#12511;&#12540;&#30758;&#26465;&#32004;&#12391;&#21512;&#34886;&#22269;&#12399;&#12502;&#12521;&#12483;&#12463;&#12498;&#12523;&#12474;&#12434;&#24444;&#12425;&#12398;&#22303;&#22320;&#12392;&#35469;&#12417;&#12383;&#12364;&#12289;&#12381;&#12371;&#12391;&#37329;&#12364;&#35211;&#12388;&#12363;&#12387;&#12383;&#12290;1876 &#24180; 6 &#26376;&#12289;&#12473;&#12540;&#12364;&#12464;&#12522;&#12540;&#12472;&#12540;&#12464;&#12521;&#12473;&#12392;&#21628;&#12406;&#24029;&#12398;&#12411;&#12392;&#12426;&#12391;&#12289;&#12521;&#12467;&#12479;&#12289;&#12471;&#12515;&#12452;&#12450;&#12531;&#12289;&#12450;&#12521;&#12497;&#12507;&#12398;&#25126;&#22763;&#12383;&#12385;&#12399;&#12289;&#12459;&#12473;&#12479;&#12540;&#12392;&#24444;&#12398;&#29575;&#12356;&#12427; 5 &#20491;&#20013;&#38538;&#12434;&#20840;&#28357;&#12373;&#12379;&#12383;&#12290;&#12375;&#12363;&#12375;&#12496;&#12483;&#12501;&#12449;&#12525;&#12540;&#12399;&#27578;&#12375;&#23613;&#12367;&#12373;&#12428;&#12388;&#12388;&#12354;&#12426;&#12289;&#25968;&#24180;&#12398;&#12358;&#12385;&#12395;&#12473;&#12540;&#26063;&#12399;&#23621;&#30041;&#22320;&#12391;&#26286;&#12425;&#12377;&#12424;&#12358;&#12395;&#12394;&#12387;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SIOUX_DOG_SOLDIER_STRATEGY</Tag>
+		<English>This skillful melee unit (the Sioux replacement for the [COLOR_UNIT_TEXT]Axeman[COLOR_REVERT]) needs no resource and receives a massive bonus against melee units, but has a lower strength.</English>
+		<French>This skillful melee unit (the Sioux replacement for the [COLOR_UNIT_TEXT]Axeman[COLOR_REVERT]) needs no resource and receives a massive bonus against melee units, but has a lower strength.</French>
+		<German>This skillful melee unit (the Sioux replacement for the [COLOR_UNIT_TEXT]Axeman[COLOR_REVERT]) needs no resource and receives a massive bonus against melee units, but has a lower strength.</German>
+		<Italian>This skillful melee unit (the Sioux replacement for the [COLOR_UNIT_TEXT]Axeman[COLOR_REVERT]) needs no resource and receives a massive bonus against melee units, but has a lower strength.</Italian>
+		<Spanish>This skillful melee unit (the Sioux replacement for the [COLOR_UNIT_TEXT]Axeman[COLOR_REVERT]) needs no resource and receives a massive bonus against melee units, but has a lower strength.</Spanish>
+		<Japanese>&#12371;&#12428;&#12399;&#12289;[COLOR_UNIT_TEXT]&#26023;&#20853;[COLOR_REVERT]&#12398;&#20195;&#12431;&#12426;&#12395;&#12473;&#12540;&#26063;&#12364;&#29983;&#29987;&#12377;&#12427;&#30333;&#20853;&#25126;&#12518;&#12491;&#12483;&#12488;&#12391;&#12377;&#12290;&#36039;&#28304;&#12364;&#12394;&#12367;&#12390;&#12418;&#29983;&#29987;&#12391;&#12365;&#12289;&#30333;&#20853;&#25126;&#12518;&#12491;&#12483;&#12488;&#12392;&#12398;&#25126;&#12356;&#12391;&#22823;&#12365;&#12394;&#12508;&#12540;&#12490;&#12473;&#12434;&#24471;&#12414;&#12377;&#12364;&#12289;&#25126;&#38360;&#21147;&#12399;&#20302;&#12417;&#12391;&#12377;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SIOUX_TOTEM_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Totem Pole[COLOR_REVERT], the Sioux replacement for the [COLOR_BUILDING_TEXT]Monument[COLOR_REVERT], grants archery units three bonus experience in addition to the usual culture bonus.</English>
+		<French>The [COLOR_BUILDING_TEXT]Totem Pole[COLOR_REVERT], the Sioux replacement for the [COLOR_BUILDING_TEXT]Monument[COLOR_REVERT], grants archery units three bonus experience in addition to the usual culture bonus.</French>
+		<German>The [COLOR_BUILDING_TEXT]Totem Pole[COLOR_REVERT], the Sioux replacement for the [COLOR_BUILDING_TEXT]Monument[COLOR_REVERT], grants archery units three bonus experience in addition to the usual culture bonus.</German>
+		<Italian>The [COLOR_BUILDING_TEXT]Totem Pole[COLOR_REVERT], the Sioux replacement for the [COLOR_BUILDING_TEXT]Monument[COLOR_REVERT], grants archery units three bonus experience in addition to the usual culture bonus.</Italian>
+		<Spanish>The [COLOR_BUILDING_TEXT]Totem Pole[COLOR_REVERT], the Sioux replacement for the [COLOR_BUILDING_TEXT]Monument[COLOR_REVERT], grants archery units three bonus experience in addition to the usual culture bonus.</Spanish>
+		<Japanese>[COLOR_BUILDING_TEXT]&#12488;&#12540;&#12486;&#12512;&#12509;&#12540;&#12523;[COLOR_REVERT]&#12399;&#12289;[COLOR_BUILDING_TEXT]&#12514;&#12491;&#12517;&#12513;&#12531;&#12488;[COLOR_REVERT]&#12398;&#20195;&#12431;&#12426;&#12395;&#12473;&#12540;&#26063;&#12364;&#20316;&#12427;&#24314;&#36896;&#29289;&#12391;&#12377;&#12290;&#12514;&#12491;&#12517;&#12513;&#12531;&#12488;&#12392;&#21516;&#12376;&#12296;&#25991;&#21270;&#21147;&#12297;&#12508;&#12540;&#12490;&#12473;&#12395;&#21152;&#12360;&#12390;&#12289;&#24339;&#20853;&#12395; 3 &#12509;&#12452;&#12531;&#12488;&#12398;&#32076;&#39443;&#20516;&#12364;&#19982;&#12360;&#12425;&#12428;&#12414;&#12377;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_PLAINS_RIDERS</Tag>
+		<English>Riders of the Great Plains</English>
+		<French>Riders of the Great Plains</French>
+		<German>Riders of the Great Plains</German>
+		<Italian>Riders of the Great Plains</Italian>
+		<Spanish>Riders of the Great Plains</Spanish>
+		<Japanese>&#22823;&#24179;&#21407;&#12398;&#39438;&#25163;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_PLAINS_RIDERS_SHORT</Tag>
+		<English>Plains</English>
+		<French>Plains</French>
+		<German>Plains</German>
+		<Italian>Plains</Italian>
+		<Spanish>Plains</Spanish>
+		<Japanese>&#24179;&#21407;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PLAINS_RIDER</Tag>
+		<English>Plains Rider</English>
+		<French>Plains Rider</French>
+		<German>Plains Rider</German>
+		<Italian>Plains Rider</Italian>
+		<Spanish>Plains Rider</Spanish>
+		<Japanese>&#24179;&#21407;&#12398;&#39438;&#25163;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_STANDING_ROCK</Tag>
+		<English>Standing Rock</English>
+		<French>Standing Rock</French>
+		<German>Standing Rock</German>
+		<Italian>Standing Rock</Italian>
+		<Spanish>Standing Rock</Spanish>
+		<Japanese>&#12473;&#12479;&#12531;&#12487;&#12451;&#12531;&#12464;&#12525;&#12483;&#12463;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_PAHA_SAPA</Tag>
+		<English>Paha Sapa</English>
+		<French>Paha Sapa</French>
+		<German>Paha Sapa</German>
+		<Italian>Paha Sapa</Italian>
+		<Spanish>Paha Sapa</Spanish>
+		<Japanese>&#12497;&#12495;&#12539;&#12469;&#12497;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_PINE_RIDGE</Tag>
+		<English>Pine Ridge</English>
+		<French>Pine Ridge</French>
+		<German>Pine Ridge</German>
+		<Italian>Pine Ridge</Italian>
+		<Spanish>Pine Ridge</Spanish>
+		<Japanese>&#12497;&#12452;&#12531;&#12522;&#12483;&#12472;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_ROSEBUD</Tag>
+		<English>Rosebud</English>
+		<French>Rosebud</French>
+		<German>Rosebud</German>
+		<Italian>Rosebud</Italian>
+		<Spanish>Rosebud</Spanish>
+		<Japanese>&#12525;&#12540;&#12474;&#12496;&#12483;&#12489;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_GREASY_GRASS</Tag>
+		<English>Greasy Grass</English>
+		<French>Greasy Grass</French>
+		<German>Greasy Grass</German>
+		<Italian>Greasy Grass</Italian>
+		<Spanish>Greasy Grass</Spanish>
+		<Japanese>&#12464;&#12522;&#12540;&#12472;&#12540;&#12464;&#12521;&#12473;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_IZATYS</Tag>
+		<English>Izatys</English>
+		<French>Izatys</French>
+		<German>Izatys</German>
+		<Italian>Izatys</Italian>
+		<Spanish>Izatys</Spanish>
+		<Japanese>&#12452;&#12470;&#12486;&#12451;&#12473;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_KAPOSIA</Tag>
+		<English>Kaposia</English>
+		<French>Kaposia</French>
+		<German>Kaposia</German>
+		<Italian>Kaposia</Italian>
+		<Spanish>Kaposia</Spanish>
+		<Japanese>&#12459;&#12509;&#12471;&#12450;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_BEAR_BUTTE</Tag>
+		<English>Bear Butte</English>
+		<French>Bear Butte</French>
+		<German>Bear Butte</German>
+		<Italian>Bear Butte</Italian>
+		<Spanish>Bear Butte</Spanish>
+		<Japanese>&#12505;&#12450;&#12539;&#12499;&#12517;&#12483;&#12488;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_MANKATO</Tag>
+		<English>Mankato</English>
+		<French>Mankato</French>
+		<German>Mankato</German>
+		<Italian>Mankato</Italian>
+		<Spanish>Mankato</Spanish>
+		<Japanese>&#12510;&#12531;&#12465;&#12452;&#12488;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_CHEYENNE_RIVER</Tag>
+		<English>Cheyenne River</English>
+		<French>Cheyenne River</French>
+		<German>Cheyenne River</German>
+		<Italian>Cheyenne River</Italian>
+		<Spanish>Cheyenne River</Spanish>
+		<Japanese>&#12471;&#12515;&#12452;&#12450;&#12531;&#12539;&#12522;&#12496;&#12540;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_PIPESTONE</Tag>
+		<English>Pipestone</English>
+		<French>Pipestone</French>
+		<German>Pipestone</German>
+		<Italian>Pipestone</Italian>
+		<Spanish>Pipestone</Spanish>
+		<Japanese>&#12497;&#12452;&#12503;&#12473;&#12488;&#12540;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_YANKTON</Tag>
+		<English>Yankton</English>
+		<French>Yankton</French>
+		<German>Yankton</German>
+		<Italian>Yankton</Italian>
+		<Spanish>Yankton</Spanish>
+		<Japanese>&#12516;&#12531;&#12463;&#12488;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_KEOXA</Tag>
+		<English>Keoxa</English>
+		<French>Keoxa</French>
+		<German>Keoxa</German>
+		<Italian>Keoxa</Italian>
+		<Spanish>Keoxa</Spanish>
+		<Japanese>&#12465;&#12458;&#12463;&#12469;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_SHAKOPEE</Tag>
+		<English>Shakopee</English>
+		<French>Shakopee</French>
+		<German>Shakopee</German>
+		<Italian>Shakopee</Italian>
+		<Spanish>Shakopee</Spanish>
+		<Japanese>&#12471;&#12515;&#12467;&#12500;&#12540;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_SISSETON</Tag>
+		<English>Sisseton</English>
+		<French>Sisseton</French>
+		<German>Sisseton</German>
+		<Italian>Sisseton</Italian>
+		<Spanish>Sisseton</Spanish>
+		<Japanese>&#12471;&#12475;&#12488;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_WAHPETON</Tag>
+		<English>Wahpeton</English>
+		<French>Wahpeton</French>
+		<German>Wahpeton</German>
+		<Italian>Wahpeton</Italian>
+		<Spanish>Wahpeton</Spanish>
+		<Japanese>&#12527;&#12540;&#12506;&#12488;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_SANTEE</Tag>
+		<English>Santee</English>
+		<French>Santee</French>
+		<German>Santee</German>
+		<Italian>Santee</Italian>
+		<Spanish>Santee</Spanish>
+		<Japanese>&#12469;&#12531;&#12486;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_CROW_CREEK</Tag>
+		<English>Crow Creek</English>
+		<French>Crow Creek</French>
+		<German>Crow Creek</German>
+		<Italian>Crow Creek</Italian>
+		<Spanish>Crow Creek</Spanish>
+		<Japanese>&#12463;&#12525;&#12454;&#12463;&#12522;&#12540;&#12463;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_LOWER_BRULE</Tag>
+		<English>Lower Brule</English>
+		<French>Lower Brule</French>
+		<German>Lower Brule</German>
+		<Italian>Lower Brule</Italian>
+		<Spanish>Lower Brule</Spanish>
+		<Japanese>&#12525;&#12454;&#12450;&#12540;&#12539;&#12502;&#12523;&#12540;&#12524;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_SPIRIT_LAKE</Tag>
+		<English>Spirit Lake</English>
+		<French>Spirit Lake</French>
+		<German>Spirit Lake</German>
+		<Italian>Spirit Lake</Italian>
+		<Spanish>Spirit Lake</Spanish>
+		<Japanese>&#12473;&#12500;&#12522;&#12483;&#12488;&#12524;&#12452;&#12463;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_FLANDREAU</Tag>
+		<English>Flandreau</English>
+		<French>Flandreau</French>
+		<German>Flandreau</German>
+		<Italian>Flandreau</Italian>
+		<Spanish>Flandreau</Spanish>
+		<Japanese>&#12501;&#12521;&#12531;&#12489;&#12522;&#12517;&#12540;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_TINTAOTONWE</Tag>
+		<English>Tintaotonwe</English>
+		<French>Tintaotonwe</French>
+		<German>Tintaotonwe</German>
+		<Italian>Tintaotonwe</Italian>
+		<Spanish>Tintaotonwe</Spanish>
+		<Japanese>&#12486;&#12451;&#12531;&#12479;&#12458;&#12488;&#12531;&#12454;&#12455;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_REDWOOD</Tag>
+		<English>Redwood</English>
+		<French>Redwood</French>
+		<German>Redwood</German>
+		<Italian>Redwood</Italian>
+		<Spanish>Redwood</Spanish>
+		<Japanese>&#12524;&#12483;&#12489;&#12454;&#12483;&#12489;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_WOOD_MOUNTAIN</Tag>
+		<English>Wood Mountain</English>
+		<French>Wood Mountain</French>
+		<German>Wood Mountain</German>
+		<Italian>Wood Mountain</Italian>
+		<Spanish>Wood Mountain</Spanish>
+		<Japanese>&#12454;&#12483;&#12489;&#12510;&#12454;&#12531;&#12486;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_IROQUOIS_DESC</Tag>
+		<English>Iroquois Confederacy</English>
+		<French>Iroquois Confederacy</French>
+		<German>Iroquois Confederacy</German>
+		<Italian>Iroquois Confederacy</Italian>
+		<Spanish>Iroquois Confederacy</Spanish>
+		<Japanese>&#12452;&#12525;&#12467;&#12452;&#36899;&#37030;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_IROQUOIS_SHORT_DESC</Tag>
+		<English>Iroquois</English>
+		<French>Iroquois</French>
+		<German>Iroquois</German>
+		<Italian>Iroquois</Italian>
+		<Spanish>Iroquois</Spanish>
+		<Japanese>&#12452;&#12525;&#12467;&#12452;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_IROQUOIS_ADJECTIVE</Tag>
+		<English>Iroquois</English>
+		<French>Iroquois</French>
+		<German>Iroquois</German>
+		<Italian>Iroquois</Italian>
+		<Spanish>Iroquois</Spanish>
+		<Japanese>&#12452;&#12525;&#12467;&#12452;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_IROQUOIS_PEDIA</Tag>
+		<English>The Iroquois call themselves the Haudenosaunee, the People of the Longhouse. In what is now upstate New York, the Mohawk, Oneida, Onondaga, Cayuga and Seneca lived in palisaded villages, grew corn, beans and squash, and fought one another without end. Tradition tells how the Peacemaker and Hiawatha united the five nations under the Great Law of Peace. Each nation kept its own affairs; the chiefs, chosen by the clan mothers, met at the council fire of the Onondaga and talked until they agreed. The Tuscarora joined in 1722 as the sixth nation. For more than a century the league held the balance between the French and the British. The American Revolution split it, and in 1779 an American army burned about forty of its villages. The Grand Council still meets at Onondaga today.</English>
+		<French>The Iroquois call themselves the Haudenosaunee, the People of the Longhouse. In what is now upstate New York, the Mohawk, Oneida, Onondaga, Cayuga and Seneca lived in palisaded villages, grew corn, beans and squash, and fought one another without end. Tradition tells how the Peacemaker and Hiawatha united the five nations under the Great Law of Peace. Each nation kept its own affairs; the chiefs, chosen by the clan mothers, met at the council fire of the Onondaga and talked until they agreed. The Tuscarora joined in 1722 as the sixth nation. For more than a century the league held the balance between the French and the British. The American Revolution split it, and in 1779 an American army burned about forty of its villages. The Grand Council still meets at Onondaga today.</French>
+		<German>The Iroquois call themselves the Haudenosaunee, the People of the Longhouse. In what is now upstate New York, the Mohawk, Oneida, Onondaga, Cayuga and Seneca lived in palisaded villages, grew corn, beans and squash, and fought one another without end. Tradition tells how the Peacemaker and Hiawatha united the five nations under the Great Law of Peace. Each nation kept its own affairs; the chiefs, chosen by the clan mothers, met at the council fire of the Onondaga and talked until they agreed. The Tuscarora joined in 1722 as the sixth nation. For more than a century the league held the balance between the French and the British. The American Revolution split it, and in 1779 an American army burned about forty of its villages. The Grand Council still meets at Onondaga today.</German>
+		<Italian>The Iroquois call themselves the Haudenosaunee, the People of the Longhouse. In what is now upstate New York, the Mohawk, Oneida, Onondaga, Cayuga and Seneca lived in palisaded villages, grew corn, beans and squash, and fought one another without end. Tradition tells how the Peacemaker and Hiawatha united the five nations under the Great Law of Peace. Each nation kept its own affairs; the chiefs, chosen by the clan mothers, met at the council fire of the Onondaga and talked until they agreed. The Tuscarora joined in 1722 as the sixth nation. For more than a century the league held the balance between the French and the British. The American Revolution split it, and in 1779 an American army burned about forty of its villages. The Grand Council still meets at Onondaga today.</Italian>
+		<Spanish>The Iroquois call themselves the Haudenosaunee, the People of the Longhouse. In what is now upstate New York, the Mohawk, Oneida, Onondaga, Cayuga and Seneca lived in palisaded villages, grew corn, beans and squash, and fought one another without end. Tradition tells how the Peacemaker and Hiawatha united the five nations under the Great Law of Peace. Each nation kept its own affairs; the chiefs, chosen by the clan mothers, met at the council fire of the Onondaga and talked until they agreed. The Tuscarora joined in 1722 as the sixth nation. For more than a century the league held the balance between the French and the British. The American Revolution split it, and in 1779 an American army burned about forty of its villages. The Grand Council still meets at Onondaga today.</Spanish>
+		<Japanese>&#12452;&#12525;&#12467;&#12452;&#12399;&#33258;&#12425;&#12434;&#12495;&#12454;&#12487;&#12494;&#12469;&#12454;&#12491;&#12540;&#12289;&#12300;&#12525;&#12531;&#12464;&#12495;&#12454;&#12473;&#12398;&#20154;&#12293;&#12301;&#12392;&#21628;&#12406;&#12290;&#20170;&#12398;&#12491;&#12517;&#12540;&#12520;&#12540;&#12463;&#24030;&#12398;&#21271;&#37096;&#12391;&#12289;&#12514;&#12507;&#12540;&#12463;&#12289;&#12458;&#12490;&#12452;&#12480;&#12289;&#12458;&#12494;&#12531;&#12489;&#12540;&#12460;&#12289;&#12459;&#12518;&#12540;&#12460;&#12289;&#12475;&#12493;&#12459;&#12398;&#20116;&#12388;&#12398;&#37096;&#26063;&#12399;&#12289;&#26613;&#12391;&#22258;&#12435;&#12384;&#26449;&#12395;&#20303;&#12415;&#12289;&#12488;&#12454;&#12514;&#12525;&#12467;&#12471;&#12392;&#35910;&#12392;&#12459;&#12508;&#12481;&#12515;&#12434;&#32946;&#12390;&#12289;&#20114;&#12356;&#12395;&#26524;&#12390;&#12375;&#12394;&#12367;&#20105;&#12387;&#12390;&#12356;&#12383;&#12290;&#20253;&#25215;&#12395;&#12424;&#12428;&#12400;&#12289;&#35519;&#20572;&#32773;&#12487;&#12460;&#12490;&#12454;&#12451;&#12480;&#12392;&#12495;&#12452;&#12450;&#12527;&#12469;&#12364;&#12289;&#12300;&#22823;&#12356;&#12394;&#12427;&#24179;&#21644;&#12398;&#27861;&#12301;&#12398;&#12418;&#12392;&#12395;&#20116;&#37096;&#26063;&#12434;&#19968;&#12388;&#12395;&#12414;&#12392;&#12417;&#12383;&#12290;&#37096;&#26063;&#12398;&#20013;&#12398;&#12371;&#12392;&#12399;&#37096;&#26063;&#12364;&#27770;&#12417;&#12289;&#27663;&#26063;&#12398;&#27597;&#12383;&#12385;&#12364;&#36984;&#12435;&#12384;&#39318;&#38263;&#12383;&#12385;&#12364;&#12458;&#12494;&#12531;&#12489;&#12540;&#12460;&#12398;&#20250;&#35696;&#12398;&#28779;&#12395;&#38598;&#12414;&#12387;&#12390;&#12289;&#20840;&#21729;&#12364;&#32013;&#24471;&#12377;&#12427;&#12414;&#12391;&#35441;&#12375;&#21512;&#12387;&#12383;&#12290;1722 &#24180;&#12395;&#12399;&#12479;&#12473;&#12459;&#12525;&#12540;&#12521;&#12364;&#20845;&#12388;&#30446;&#12398;&#37096;&#26063;&#12392;&#12375;&#12390;&#21152;&#12431;&#12387;&#12383;&#12290;&#36899;&#37030;&#12399; 1 &#19990;&#32000;&#20197;&#19978;&#12395;&#12431;&#12383;&#12387;&#12390;&#12289;&#12501;&#12521;&#12531;&#12473;&#12392;&#12452;&#12462;&#12522;&#12473;&#12398;&#38291;&#12398;&#22343;&#34913;&#12434;&#25569;&#12426;&#32154;&#12369;&#12383;&#12290;&#12375;&#12363;&#12375;&#12450;&#12513;&#12522;&#12459;&#29420;&#31435;&#25126;&#20105;&#12391;&#20108;&#12388;&#12395;&#21106;&#12428;&#12289;1779 &#24180;&#12395;&#12399;&#12450;&#12513;&#12522;&#12459;&#36557;&#12395; 40 &#12411;&#12393;&#12398;&#26449;&#12434;&#28988;&#12363;&#12428;&#12383;&#12290;&#22823;&#35413;&#35696;&#20250;&#12399;&#12289;&#20170;&#12418;&#12458;&#12494;&#12531;&#12489;&#12540;&#12460;&#12391;&#38283;&#12363;&#12428;&#12390;&#12356;&#12427;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_HIAWATHA</Tag>
+		<English>Hiawatha</English>
+		<French>Hiawatha</French>
+		<German>Hiawatha</German>
+		<Italian>Hiawatha</Italian>
+		<Spanish>Hiawatha</Spanish>
+		<Japanese>&#12495;&#12452;&#12450;&#12527;&#12469;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_HIAWATHA_PEDIA</Tag>
+		<English>No one knows when Hiawatha lived: the proposed dates run from the 12th to the 16th century. Tradition says that he was born an Onondaga and lost his wife and daughters to the sorcery of Tadodaho, the tyrant of his own nation, whose hair was full of snakes. Mad with grief, he wandered the forest, stringing shells into belts that would console another mourner, if only someone would come and speak the words to him. The one who came was the Peacemaker, Deganawida. He had a message, that the five nations must stop killing each other and live under one law, but he spoke with difficulty, so Hiawatha spoke for him. One after another the nations agreed. Last of all they went to Tadodaho himself: Hiawatha combed the snakes from his hair, and the tyrant became the keeper of the council fire. The nations threw their weapons into the pit under an uprooted white pine and planted the tree over them, the Tree of Peace. The famous poem by Longfellow took the name of Hiawatha, but tells the stories of another people, the Ojibwe.</English>
+		<French>No one knows when Hiawatha lived: the proposed dates run from the 12th to the 16th century. Tradition says that he was born an Onondaga and lost his wife and daughters to the sorcery of Tadodaho, the tyrant of his own nation, whose hair was full of snakes. Mad with grief, he wandered the forest, stringing shells into belts that would console another mourner, if only someone would come and speak the words to him. The one who came was the Peacemaker, Deganawida. He had a message, that the five nations must stop killing each other and live under one law, but he spoke with difficulty, so Hiawatha spoke for him. One after another the nations agreed. Last of all they went to Tadodaho himself: Hiawatha combed the snakes from his hair, and the tyrant became the keeper of the council fire. The nations threw their weapons into the pit under an uprooted white pine and planted the tree over them, the Tree of Peace. The famous poem by Longfellow took the name of Hiawatha, but tells the stories of another people, the Ojibwe.</French>
+		<German>No one knows when Hiawatha lived: the proposed dates run from the 12th to the 16th century. Tradition says that he was born an Onondaga and lost his wife and daughters to the sorcery of Tadodaho, the tyrant of his own nation, whose hair was full of snakes. Mad with grief, he wandered the forest, stringing shells into belts that would console another mourner, if only someone would come and speak the words to him. The one who came was the Peacemaker, Deganawida. He had a message, that the five nations must stop killing each other and live under one law, but he spoke with difficulty, so Hiawatha spoke for him. One after another the nations agreed. Last of all they went to Tadodaho himself: Hiawatha combed the snakes from his hair, and the tyrant became the keeper of the council fire. The nations threw their weapons into the pit under an uprooted white pine and planted the tree over them, the Tree of Peace. The famous poem by Longfellow took the name of Hiawatha, but tells the stories of another people, the Ojibwe.</German>
+		<Italian>No one knows when Hiawatha lived: the proposed dates run from the 12th to the 16th century. Tradition says that he was born an Onondaga and lost his wife and daughters to the sorcery of Tadodaho, the tyrant of his own nation, whose hair was full of snakes. Mad with grief, he wandered the forest, stringing shells into belts that would console another mourner, if only someone would come and speak the words to him. The one who came was the Peacemaker, Deganawida. He had a message, that the five nations must stop killing each other and live under one law, but he spoke with difficulty, so Hiawatha spoke for him. One after another the nations agreed. Last of all they went to Tadodaho himself: Hiawatha combed the snakes from his hair, and the tyrant became the keeper of the council fire. The nations threw their weapons into the pit under an uprooted white pine and planted the tree over them, the Tree of Peace. The famous poem by Longfellow took the name of Hiawatha, but tells the stories of another people, the Ojibwe.</Italian>
+		<Spanish>No one knows when Hiawatha lived: the proposed dates run from the 12th to the 16th century. Tradition says that he was born an Onondaga and lost his wife and daughters to the sorcery of Tadodaho, the tyrant of his own nation, whose hair was full of snakes. Mad with grief, he wandered the forest, stringing shells into belts that would console another mourner, if only someone would come and speak the words to him. The one who came was the Peacemaker, Deganawida. He had a message, that the five nations must stop killing each other and live under one law, but he spoke with difficulty, so Hiawatha spoke for him. One after another the nations agreed. Last of all they went to Tadodaho himself: Hiawatha combed the snakes from his hair, and the tyrant became the keeper of the council fire. The nations threw their weapons into the pit under an uprooted white pine and planted the tree over them, the Tree of Peace. The famous poem by Longfellow took the name of Hiawatha, but tells the stories of another people, the Ojibwe.</Spanish>
+		<Japanese>&#12495;&#12452;&#12450;&#12527;&#12469;&#12364;&#12356;&#12388;&#12398;&#20154;&#12363;&#12399;&#20998;&#12363;&#12387;&#12390;&#12356;&#12394;&#12356;&#12290;12 &#19990;&#32000;&#12363;&#12425; 16 &#19990;&#32000;&#12414;&#12391;&#12289;&#12373;&#12414;&#12374;&#12414;&#12394;&#35500;&#12364;&#12354;&#12427;&#12290;&#20253;&#25215;&#12395;&#12424;&#12428;&#12400;&#12289;&#24444;&#12399;&#12458;&#12494;&#12531;&#12489;&#12540;&#12460;&#12395;&#29983;&#12414;&#12428;&#12289;&#39658;&#12395;&#34503;&#12434;&#36889;&#12431;&#12379;&#12383;&#26292;&#21531;&#12479;&#12489;&#12480;&#12507;&#12398;&#21610;&#34899;&#12395;&#12424;&#12387;&#12390;&#12289;&#22971;&#12392;&#23064;&#12383;&#12385;&#12434;&#22833;&#12387;&#12383;&#12290;&#24754;&#12375;&#12415;&#12395;&#25105;&#12434;&#24536;&#12428;&#12390;&#26862;&#12434;&#12373;&#12414;&#12424;&#12356;&#12289;&#35997;&#12398;&#29577;&#12434;&#31992;&#12395;&#36890;&#12375;&#12394;&#12364;&#12425;&#12289;&#12384;&#12428;&#12363;&#12364;&#12371;&#12428;&#12434;&#25163;&#12395;&#24944;&#12417;&#12398;&#35328;&#33865;&#12434;&#12363;&#12369;&#12390;&#12367;&#12428;&#12427;&#12398;&#12434;&#24453;&#12387;&#12390;&#12356;&#12383;&#12290;&#12381;&#12371;&#12395;&#29694;&#12428;&#12383;&#12398;&#12364;&#12289;&#35519;&#20572;&#32773;&#12487;&#12460;&#12490;&#12454;&#12451;&#12480;&#12384;&#12387;&#12383;&#12290;&#20116;&#12388;&#12398;&#37096;&#26063;&#12399;&#27578;&#12375;&#21512;&#12356;&#12434;&#12420;&#12417;&#12289;&#19968;&#12388;&#12398;&#27861;&#12398;&#12418;&#12392;&#12395;&#29983;&#12365;&#12427;&#12409;&#12365;&#12384;&#12392;&#35500;&#12367;&#35519;&#20572;&#32773;&#12399;&#12289;&#35328;&#33865;&#12364;&#12358;&#12414;&#12367;&#35441;&#12379;&#12394;&#12363;&#12387;&#12383;&#12398;&#12391;&#12289;&#12495;&#12452;&#12450;&#12527;&#12469;&#12364;&#12381;&#12398;&#22768;&#12392;&#12394;&#12387;&#12383;&#12290;&#37096;&#26063;&#12399;&#19968;&#12388;&#12414;&#12383;&#19968;&#12388;&#12392;&#21516;&#24847;&#12375;&#12289;&#26368;&#24460;&#12395;&#20108;&#20154;&#12399;&#12479;&#12489;&#12480;&#12507;&#12398;&#12418;&#12392;&#12408;&#21521;&#12363;&#12387;&#12383;&#12290;&#12495;&#12452;&#12450;&#12527;&#12469;&#12364;&#39658;&#12398;&#34503;&#12434;&#27355;&#12391;&#26803;&#12365;&#21462;&#12427;&#12392;&#12289;&#26292;&#21531;&#12399;&#20250;&#35696;&#12398;&#28779;&#12398;&#23432;&#12426;&#25163;&#12392;&#12394;&#12387;&#12383;&#12290;&#20116;&#37096;&#26063;&#12399;&#12289;&#26681;&#12363;&#12425;&#24341;&#12365;&#25244;&#12356;&#12383;&#22823;&#12365;&#12394;&#26494;&#12398;&#19979;&#12398;&#31348;&#12395;&#27494;&#22120;&#12434;&#25237;&#12370;&#20837;&#12428;&#12289;&#12381;&#12398;&#19978;&#12395;&#26494;&#12434;&#26893;&#12360;&#30452;&#12375;&#12383;&#12290;&#12371;&#12428;&#12364;&#12300;&#24179;&#21644;&#12398;&#26408;&#12301;&#12391;&#12354;&#12427;&#12290;&#12525;&#12531;&#12464;&#12501;&#12455;&#12525;&#12540;&#12398;&#26377;&#21517;&#12394;&#35433;&#12399;&#12495;&#12452;&#12450;&#12527;&#12469;&#12398;&#21517;&#12434;&#20511;&#12426;&#12390;&#12356;&#12427;&#12364;&#12289;&#35486;&#12425;&#12428;&#12390;&#12356;&#12427;&#12398;&#12399;&#21029;&#12398;&#27665;&#12289;&#12458;&#12472;&#12502;&#12527;&#12398;&#29289;&#35486;&#12391;&#12354;&#12427;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_HIAWATHA_1</Tag>
+		<English>Welcome, [CT_NAME]. I am [OUR_NAME]. Five nations that once lived by killing each other now sit around one fire. Leave your axe under the tree, and there is a place at the fire for you as well.</English>
+		<French>Welcome, [CT_NAME]. I am [OUR_NAME]. Five nations that once lived by killing each other now sit around one fire. Leave your axe under the tree, and there is a place at the fire for you as well.</French>
+		<German>Welcome, [CT_NAME]. I am [OUR_NAME]. Five nations that once lived by killing each other now sit around one fire. Leave your axe under the tree, and there is a place at the fire for you as well.</German>
+		<Italian>Welcome, [CT_NAME]. I am [OUR_NAME]. Five nations that once lived by killing each other now sit around one fire. Leave your axe under the tree, and there is a place at the fire for you as well.</Italian>
+		<Spanish>Welcome, [CT_NAME]. I am [OUR_NAME]. Five nations that once lived by killing each other now sit around one fire. Leave your axe under the tree, and there is a place at the fire for you as well.</Spanish>
+		<Japanese>&#12424;&#12367;&#26469;&#12383;&#12289;[CT_NAME]&#12290;&#31169;&#12399;[OUR_NAME]&#12290;&#12363;&#12388;&#12390;&#27578;&#12375;&#21512;&#12387;&#12390;&#12356;&#12383;&#20116;&#12388;&#12398;&#37096;&#26063;&#12364;&#12289;&#20170;&#12399;&#19968;&#12388;&#12398;&#28779;&#12434;&#22258;&#12435;&#12391;&#12356;&#12427;&#12290;&#12381;&#12398;&#26023;&#12434;&#26408;&#12398;&#26681;&#20803;&#12395;&#22475;&#12417;&#12390;&#26469;&#12427;&#12394;&#12425;&#12289;&#12354;&#12394;&#12383;&#12398;&#24109;&#12418;&#29992;&#24847;&#12375;&#12424;&#12358;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_IROQUOIS_MOHAWK_WARRIOR</Tag>
+		<English>Mohawk Warrior</English>
+		<French>Mohawk Warrior</French>
+		<German>Mohawk Warrior</German>
+		<Italian>Mohawk Warrior</Italian>
+		<Spanish>Mohawk Warrior</Spanish>
+		<Japanese>&#12514;&#12507;&#12540;&#12463;&#25126;&#22763;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_IROQUOIS_MOHAWK_WARRIOR_PEDIA</Tag>
+		<English>The Mohawk were the Keepers of the Eastern Door of the Iroquois league. Their warriors went out in small parties along the forest trails, on snowshoes in winter and by canoe in summer, to strike a village or a convoy at dawn and be gone before help could come. They carried bows, wooden ball-headed clubs and shields of wood and leather. When Dutch traders brought iron axes and muskets in the 17th century, the Mohawk were among the first to use them, and their name was feared from the Hudson to the Great Lakes.</English>
+		<French>The Mohawk were the Keepers of the Eastern Door of the Iroquois league. Their warriors went out in small parties along the forest trails, on snowshoes in winter and by canoe in summer, to strike a village or a convoy at dawn and be gone before help could come. They carried bows, wooden ball-headed clubs and shields of wood and leather. When Dutch traders brought iron axes and muskets in the 17th century, the Mohawk were among the first to use them, and their name was feared from the Hudson to the Great Lakes.</French>
+		<German>The Mohawk were the Keepers of the Eastern Door of the Iroquois league. Their warriors went out in small parties along the forest trails, on snowshoes in winter and by canoe in summer, to strike a village or a convoy at dawn and be gone before help could come. They carried bows, wooden ball-headed clubs and shields of wood and leather. When Dutch traders brought iron axes and muskets in the 17th century, the Mohawk were among the first to use them, and their name was feared from the Hudson to the Great Lakes.</German>
+		<Italian>The Mohawk were the Keepers of the Eastern Door of the Iroquois league. Their warriors went out in small parties along the forest trails, on snowshoes in winter and by canoe in summer, to strike a village or a convoy at dawn and be gone before help could come. They carried bows, wooden ball-headed clubs and shields of wood and leather. When Dutch traders brought iron axes and muskets in the 17th century, the Mohawk were among the first to use them, and their name was feared from the Hudson to the Great Lakes.</Italian>
+		<Spanish>The Mohawk were the Keepers of the Eastern Door of the Iroquois league. Their warriors went out in small parties along the forest trails, on snowshoes in winter and by canoe in summer, to strike a village or a convoy at dawn and be gone before help could come. They carried bows, wooden ball-headed clubs and shields of wood and leather. When Dutch traders brought iron axes and muskets in the 17th century, the Mohawk were among the first to use them, and their name was feared from the Hudson to the Great Lakes.</Spanish>
+		<Japanese>&#12514;&#12507;&#12540;&#12463;&#12399;&#12289;&#12452;&#12525;&#12467;&#12452;&#12398;&#36899;&#37030;&#12398;&#12300;&#26481;&#12398;&#25161;&#12398;&#23432;&#12426;&#25163;&#12301;&#12384;&#12387;&#12383;&#12290;&#12381;&#12398;&#25126;&#22763;&#12383;&#12385;&#12399;&#23567;&#12373;&#12394;&#38538;&#12434;&#32068;&#12415;&#12289;&#20908;&#12399;&#12363;&#12435;&#12376;&#12365;&#12289;&#22799;&#12399;&#12459;&#12492;&#12540;&#12391;&#26862;&#12398;&#20013;&#12434;&#36914;&#12415;&#12289;&#22812;&#26126;&#12369;&#12395;&#26449;&#12420;&#36664;&#36865;&#12398;&#21015;&#12434;&#35186;&#12387;&#12390;&#12399;&#12289;&#21161;&#12369;&#12364;&#26469;&#12427;&#21069;&#12395;&#23039;&#12434;&#28040;&#12375;&#12383;&#12290;&#27494;&#22120;&#12399;&#24339;&#12392;&#12289;&#20808;&#12395;&#29699;&#12398;&#20184;&#12356;&#12383;&#26408;&#12398;&#26829;&#26834;&#12289;&#12381;&#12375;&#12390;&#26408;&#12420;&#38761;&#12398;&#30462;&#12384;&#12387;&#12383;&#12290;17 &#19990;&#32000;&#12395;&#12458;&#12521;&#12531;&#12480;&#12398;&#21830;&#20154;&#12364;&#37444;&#12398;&#26023;&#12392;&#12510;&#12473;&#12465;&#12483;&#12488;&#37507;&#12434;&#25345;&#12385;&#36796;&#12416;&#12392;&#12289;&#12514;&#12507;&#12540;&#12463;&#12399;&#12356;&#12385;&#26089;&#12367;&#12381;&#12428;&#12434;&#20351;&#12356;&#12371;&#12394;&#12375;&#12289;&#12381;&#12398;&#21517;&#12399;&#12495;&#12489;&#12477;&#12531;&#24029;&#12363;&#12425;&#20116;&#22823;&#28246;&#12414;&#12391;&#24656;&#12428;&#12425;&#12428;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_IROQUOIS_MOHAWK_WARRIOR_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Mohawk Warrior[COLOR_REVERT], the Iroquois replacement for the [COLOR_UNIT_TEXT]Swordsman[COLOR_REVERT], needs no Iron and is stronger in forests and jungles, both when it attacks and when it defends.</English>
+		<French>The [COLOR_UNIT_TEXT]Mohawk Warrior[COLOR_REVERT], the Iroquois replacement for the [COLOR_UNIT_TEXT]Swordsman[COLOR_REVERT], needs no Iron and is stronger in forests and jungles, both when it attacks and when it defends.</French>
+		<German>The [COLOR_UNIT_TEXT]Mohawk Warrior[COLOR_REVERT], the Iroquois replacement for the [COLOR_UNIT_TEXT]Swordsman[COLOR_REVERT], needs no Iron and is stronger in forests and jungles, both when it attacks and when it defends.</German>
+		<Italian>The [COLOR_UNIT_TEXT]Mohawk Warrior[COLOR_REVERT], the Iroquois replacement for the [COLOR_UNIT_TEXT]Swordsman[COLOR_REVERT], needs no Iron and is stronger in forests and jungles, both when it attacks and when it defends.</Italian>
+		<Spanish>The [COLOR_UNIT_TEXT]Mohawk Warrior[COLOR_REVERT], the Iroquois replacement for the [COLOR_UNIT_TEXT]Swordsman[COLOR_REVERT], needs no Iron and is stronger in forests and jungles, both when it attacks and when it defends.</Spanish>
+		<Japanese>[COLOR_UNIT_TEXT]&#12514;&#12507;&#12540;&#12463;&#25126;&#22763;[COLOR_REVERT]&#12399;&#12289;[COLOR_UNIT_TEXT]&#21091;&#22763;[COLOR_REVERT]&#12398;&#20195;&#12431;&#12426;&#12395;&#12452;&#12525;&#12467;&#12452;&#12364;&#29983;&#29987;&#12377;&#12427;&#12518;&#12491;&#12483;&#12488;&#12391;&#12377;&#12290;&#37444;&#12364;&#12394;&#12367;&#12390;&#12418;&#29983;&#29987;&#12391;&#12365;&#12289;&#26862;&#26519;&#12392;&#12472;&#12515;&#12531;&#12464;&#12523;&#12391;&#12399;&#12289;&#25915;&#25731;&#12391;&#12418;&#38450;&#24481;&#12391;&#12418;&#24375;&#12367;&#12394;&#12426;&#12414;&#12377;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_IROQUOIS_LONGHOUSE</Tag>
+		<English>Longhouse</English>
+		<French>Longhouse</French>
+		<German>Longhouse</German>
+		<Italian>Longhouse</Italian>
+		<Spanish>Longhouse</Spanish>
+		<Japanese>&#12525;&#12531;&#12464;&#12495;&#12454;&#12473;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_IROQUOIS_LONGHOUSE_PEDIA</Tag>
+		<English>A longhouse was a frame of poles covered with sheets of elm bark, usually about 25 meters long and more than 5 wide; some were three times as long. A row of fires burned down the middle, and up to twenty or more families, most of them related through their mothers, lived on both sides of it. When the family grew, the house was made longer. The five nations saw their league as one great longhouse across the land, with the Mohawk at the eastern door, the Seneca at the western door, and the Onondaga tending the fire in the middle.</English>
+		<French>A longhouse was a frame of poles covered with sheets of elm bark, usually about 25 meters long and more than 5 wide; some were three times as long. A row of fires burned down the middle, and up to twenty or more families, most of them related through their mothers, lived on both sides of it. When the family grew, the house was made longer. The five nations saw their league as one great longhouse across the land, with the Mohawk at the eastern door, the Seneca at the western door, and the Onondaga tending the fire in the middle.</French>
+		<German>A longhouse was a frame of poles covered with sheets of elm bark, usually about 25 meters long and more than 5 wide; some were three times as long. A row of fires burned down the middle, and up to twenty or more families, most of them related through their mothers, lived on both sides of it. When the family grew, the house was made longer. The five nations saw their league as one great longhouse across the land, with the Mohawk at the eastern door, the Seneca at the western door, and the Onondaga tending the fire in the middle.</German>
+		<Italian>A longhouse was a frame of poles covered with sheets of elm bark, usually about 25 meters long and more than 5 wide; some were three times as long. A row of fires burned down the middle, and up to twenty or more families, most of them related through their mothers, lived on both sides of it. When the family grew, the house was made longer. The five nations saw their league as one great longhouse across the land, with the Mohawk at the eastern door, the Seneca at the western door, and the Onondaga tending the fire in the middle.</Italian>
+		<Spanish>A longhouse was a frame of poles covered with sheets of elm bark, usually about 25 meters long and more than 5 wide; some were three times as long. A row of fires burned down the middle, and up to twenty or more families, most of them related through their mothers, lived on both sides of it. When the family grew, the house was made longer. The five nations saw their league as one great longhouse across the land, with the Mohawk at the eastern door, the Seneca at the western door, and the Onondaga tending the fire in the middle.</Spanish>
+		<Japanese>&#12525;&#12531;&#12464;&#12495;&#12454;&#12473;&#12399;&#12289;&#26609;&#12398;&#39592;&#32068;&#12415;&#12434;&#26977;&#12398;&#27193;&#30382;&#12391;&#35206;&#12387;&#12383;&#38263;&#12356;&#23478;&#12391;&#12289;&#38263;&#12373;&#12399;&#12405;&#12388;&#12358; 25 &#12513;&#12540;&#12488;&#12523;&#12411;&#12393;&#12289;&#24133;&#12399; 5 &#12513;&#12540;&#12488;&#12523;&#12354;&#12414;&#12426;&#12290;&#12394;&#12363;&#12395;&#12399; 3 &#20493;&#12398;&#38263;&#12373;&#12398;&#12418;&#12398;&#12418;&#12354;&#12387;&#12383;&#12290;&#20013;&#22830;&#12395;&#28809;&#12364;&#19968;&#21015;&#12395;&#20006;&#12403;&#12289;&#12381;&#12398;&#20001;&#20596;&#12395;&#12289;&#22810;&#12356;&#12392;&#12365;&#12399; 20 &#12434;&#36229;&#12360;&#12427;&#23478;&#26063;&#12364;&#26286;&#12425;&#12375;&#12383;&#12290;&#12381;&#12398;&#12411;&#12392;&#12435;&#12393;&#12399;&#27597;&#26041;&#12398;&#34880;&#12391;&#12388;&#12394;&#12364;&#12387;&#12390;&#12356;&#12390;&#12289;&#23478;&#26063;&#12364;&#22679;&#12360;&#12427;&#12392;&#23478;&#12398;&#12411;&#12358;&#12434;&#32153;&#12366;&#36275;&#12375;&#12383;&#12290;&#20116;&#12388;&#12398;&#37096;&#26063;&#12399;&#33258;&#20998;&#12383;&#12385;&#12398;&#36899;&#37030;&#12434;&#12289;&#22823;&#22320;&#12395;&#27178;&#12383;&#12431;&#12427;&#19968;&#12388;&#12398;&#22823;&#12365;&#12394;&#12525;&#12531;&#12464;&#12495;&#12454;&#12473;&#12392;&#32771;&#12360;&#12390;&#12356;&#12383;&#12290;&#12514;&#12507;&#12540;&#12463;&#12364;&#26481;&#12398;&#25161;&#12434;&#12289;&#12475;&#12493;&#12459;&#12364;&#35199;&#12398;&#25161;&#12434;&#23432;&#12426;&#12289;&#12458;&#12494;&#12531;&#12489;&#12540;&#12460;&#12364;&#20013;&#22830;&#12398;&#28779;&#12434;&#32118;&#12420;&#12373;&#12396;&#24441;&#30446;&#12384;&#12387;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_IROQUOIS_LONGHOUSE_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Longhouse[COLOR_REVERT], the Iroquois replacement for the [COLOR_BUILDING_TEXT]Forge[COLOR_REVERT], has a smaller production bonus, but every forest tile that the city works gives one more production. The more forest you keep around the city, the stronger it is.</English>
+		<French>The [COLOR_BUILDING_TEXT]Longhouse[COLOR_REVERT], the Iroquois replacement for the [COLOR_BUILDING_TEXT]Forge[COLOR_REVERT], has a smaller production bonus, but every forest tile that the city works gives one more production. The more forest you keep around the city, the stronger it is.</French>
+		<German>The [COLOR_BUILDING_TEXT]Longhouse[COLOR_REVERT], the Iroquois replacement for the [COLOR_BUILDING_TEXT]Forge[COLOR_REVERT], has a smaller production bonus, but every forest tile that the city works gives one more production. The more forest you keep around the city, the stronger it is.</German>
+		<Italian>The [COLOR_BUILDING_TEXT]Longhouse[COLOR_REVERT], the Iroquois replacement for the [COLOR_BUILDING_TEXT]Forge[COLOR_REVERT], has a smaller production bonus, but every forest tile that the city works gives one more production. The more forest you keep around the city, the stronger it is.</Italian>
+		<Spanish>The [COLOR_BUILDING_TEXT]Longhouse[COLOR_REVERT], the Iroquois replacement for the [COLOR_BUILDING_TEXT]Forge[COLOR_REVERT], has a smaller production bonus, but every forest tile that the city works gives one more production. The more forest you keep around the city, the stronger it is.</Spanish>
+		<Japanese>[COLOR_BUILDING_TEXT]&#12525;&#12531;&#12464;&#12495;&#12454;&#12473;[COLOR_REVERT]&#12399;&#12289;[COLOR_BUILDING_TEXT]&#28342;&#37489;&#28809;[COLOR_REVERT]&#12398;&#20195;&#12431;&#12426;&#12395;&#12452;&#12525;&#12467;&#12452;&#12364;&#20316;&#12427;&#24314;&#36896;&#29289;&#12391;&#12377;&#12290;&#29983;&#29987;&#21147;&#12398;&#21106;&#12426;&#22679;&#12375;&#12399;&#28342;&#37489;&#28809;&#12424;&#12426;&#23567;&#12373;&#12356;&#12391;&#12377;&#12364;&#12289;&#37117;&#24066;&#12364;&#20685;&#12363;&#12379;&#12390;&#12356;&#12427;&#26862;&#26519;&#12398;&#12479;&#12452;&#12523;&#12372;&#12392;&#12395;&#29983;&#29987;&#21147;&#12364; 1 &#22679;&#12360;&#12414;&#12377;&#12290;&#37117;&#24066;&#12398;&#12414;&#12431;&#12426;&#12398;&#26862;&#12434;&#27531;&#12377;&#12411;&#12393;&#24375;&#12367;&#12394;&#12426;&#12414;&#12377;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_CANAJOHARIE</Tag>
+		<English>Canajoharie</English>
+		<French>Canajoharie</French>
+		<German>Canajoharie</German>
+		<Italian>Canajoharie</Italian>
+		<Spanish>Canajoharie</Spanish>
+		<Japanese>&#12459;&#12490;&#12472;&#12519;&#12495;&#12522;&#12540;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_CAYUGA</Tag>
+		<English>Cayuga</English>
+		<French>Cayuga</French>
+		<German>Cayuga</German>
+		<Italian>Cayuga</Italian>
+		<Spanish>Cayuga</Spanish>
+		<Japanese>&#12459;&#12518;&#12540;&#12460;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_GANONDAGAN</Tag>
+		<English>Ganondagan</English>
+		<French>Ganondagan</French>
+		<German>Ganondagan</German>
+		<Italian>Ganondagan</Italian>
+		<Spanish>Ganondagan</Spanish>
+		<Japanese>&#12460;&#12494;&#12531;&#12480;&#12460;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_AKWESASNE</Tag>
+		<English>Akwesasne</English>
+		<French>Akwesasne</French>
+		<German>Akwesasne</German>
+		<Italian>Akwesasne</Italian>
+		<Spanish>Akwesasne</Spanish>
+		<Japanese>&#12450;&#12463;&#12454;&#12455;&#12469;&#12473;&#12493;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_GRAND_RIVER</Tag>
+		<English>Grand River</English>
+		<French>Grand River</French>
+		<German>Grand River</German>
+		<Italian>Grand River</Italian>
+		<Spanish>Grand River</Spanish>
+		<Japanese>&#12464;&#12521;&#12531;&#12489;&#12539;&#12522;&#12496;&#12540;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_BUFFALO_CREEK</Tag>
+		<English>Buffalo Creek</English>
+		<French>Buffalo Creek</French>
+		<German>Buffalo Creek</German>
+		<Italian>Buffalo Creek</Italian>
+		<Spanish>Buffalo Creek</Spanish>
+		<Japanese>&#12496;&#12483;&#12501;&#12449;&#12525;&#12540;&#12539;&#12463;&#12522;&#12540;&#12463;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_CANANDAIGUA</Tag>
+		<English>Canandaigua</English>
+		<French>Canandaigua</French>
+		<German>Canandaigua</German>
+		<Italian>Canandaigua</Italian>
+		<Spanish>Canandaigua</Spanish>
+		<Japanese>&#12459;&#12490;&#12531;&#12487;&#12452;&#12464;&#12450;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_KAHNAWAKE</Tag>
+		<English>Kahnawake</English>
+		<French>Kahnawake</French>
+		<German>Kahnawake</German>
+		<Italian>Kahnawake</Italian>
+		<Spanish>Kahnawake</Spanish>
+		<Japanese>&#12459;&#12490;&#12527;&#12465;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_CATTARAUGUS</Tag>
+		<English>Cattaraugus</English>
+		<French>Cattaraugus</French>
+		<German>Cattaraugus</German>
+		<Italian>Cattaraugus</Italian>
+		<Spanish>Cattaraugus</Spanish>
+		<Japanese>&#12459;&#12479;&#12525;&#12540;&#12460;&#12473;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_TONAWANDA</Tag>
+		<English>Tonawanda</English>
+		<French>Tonawanda</French>
+		<German>Tonawanda</German>
+		<Italian>Tonawanda</Italian>
+		<Spanish>Tonawanda</Spanish>
+		<Japanese>&#12488;&#12490;&#12527;&#12531;&#12480;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_KANESATAKE</Tag>
+		<English>Kanesatake</English>
+		<French>Kanesatake</French>
+		<German>Kanesatake</German>
+		<Italian>Kanesatake</Italian>
+		<Spanish>Kanesatake</Spanish>
+		<Japanese>&#12459;&#12493;&#12469;&#12479;&#12465;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_OSSERNENON</Tag>
+		<English>Ossernenon</English>
+		<French>Ossernenon</French>
+		<German>Ossernenon</German>
+		<Italian>Ossernenon</Italian>
+		<Spanish>Ossernenon</Spanish>
+		<Japanese>&#12458;&#12475;&#12523;&#12493;&#12494;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_KANADASEAGA</Tag>
+		<English>Kanadaseaga</English>
+		<French>Kanadaseaga</French>
+		<German>Kanadaseaga</German>
+		<Italian>Kanadaseaga</Italian>
+		<Spanish>Kanadaseaga</Spanish>
+		<Japanese>&#12459;&#12490;&#12480;&#12475;&#12450;&#12460;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_ALLEGANY</Tag>
+		<English>Allegany</English>
+		<French>Allegany</French>
+		<German>Allegany</German>
+		<Italian>Allegany</Italian>
+		<Spanish>Allegany</Spanish>
+		<Japanese>&#12450;&#12524;&#12466;&#12491;&#12540;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_OHSWEKEN</Tag>
+		<English>Ohsweken</English>
+		<French>Ohsweken</French>
+		<German>Ohsweken</German>
+		<Italian>Ohsweken</Italian>
+		<Spanish>Ohsweken</Spanish>
+		<Japanese>&#12458;&#12471;&#12517;&#12454;&#12451;&#12540;&#12465;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_TYENDINAGA</Tag>
+		<English>Tyendinaga</English>
+		<French>Tyendinaga</French>
+		<German>Tyendinaga</German>
+		<Italian>Tyendinaga</Italian>
+		<Spanish>Tyendinaga</Spanish>
+		<Japanese>&#12479;&#12452;&#12456;&#12531;&#12487;&#12451;&#12490;&#12460;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_SCHOHARIE</Tag>
+		<English>Schoharie</English>
+		<French>Schoharie</French>
+		<German>Schoharie</German>
+		<Italian>Schoharie</Italian>
+		<Spanish>Schoharie</Spanish>
+		<Japanese>&#12473;&#12467;&#12495;&#12522;&#12540;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_TIONONTOGUEN</Tag>
+		<English>Tionontoguen</English>
+		<French>Tionontoguen</French>
+		<German>Tionontoguen</German>
+		<Italian>Tionontoguen</Italian>
+		<Spanish>Tionontoguen</Spanish>
+		<Japanese>&#12486;&#12451;&#12458;&#12494;&#12531;&#12488;&#12466;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_CHENUSSIO</Tag>
+		<English>Chenussio</English>
+		<French>Chenussio</French>
+		<German>Chenussio</German>
+		<Italian>Chenussio</Italian>
+		<Spanish>Chenussio</Spanish>
+		<Japanese>&#12481;&#12455;&#12492;&#12471;&#12458;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_TEIAIAGON</Tag>
+		<English>Teiaiagon</English>
+		<French>Teiaiagon</French>
+		<German>Teiaiagon</German>
+		<Italian>Teiaiagon</Italian>
+		<Spanish>Teiaiagon</Spanish>
+		<Japanese>&#12486;&#12452;&#12450;&#12452;&#12450;&#12468;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_GANARASKE</Tag>
+		<English>Ganaraske</English>
+		<French>Ganaraske</French>
+		<German>Ganaraske</German>
+		<Italian>Ganaraske</Italian>
+		<Spanish>Ganaraske</Spanish>
+		<Japanese>&#12460;&#12490;&#12521;&#12473;&#12465;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_TIOGA</Tag>
+		<English>Tioga</English>
+		<French>Tioga</French>
+		<German>Tioga</German>
+		<Italian>Tioga</Italian>
+		<Spanish>Tioga</Spanish>
+		<Japanese>&#12479;&#12452;&#12458;&#12460;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_USER_DIPLO_EMS_DISPATCH</Tag>
 		<English>Publish the Ems Dispatch. (THEY DECLARE WAR)</English>
 		<French>Publish the Ems Dispatch. (THEY DECLARE WAR)</French>

@@ -600,3 +600,28 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 |---|---|---|
 | 指導者の一枚絵 | oil painting portrait of King William III of England around 1690, man of about forty, thin pale face with a long hooked nose, long dark brown curly wig, polished steel breastplate with a blue sash and a white lace cravat, reserved expression, half body, background of a grey sea with a fleet of warships | ルイ14世（BtS の絵、華やかな衣装とかつら）と見分けられるようにする。鎧と暗い色にし、王冠はかぶせない |
 | William3_Angry | 同じ絵で、眉を寄せ、口を引き結び、正面をにらむ目にする | 構図は変えない |
+
+## V. イロコイとスー族（2026-12-24。未依頼）
+
+`civ-design` の新しい文明イロコイと、改名したスー族の分。仕様と作り方は J・K と同じ。画像は `art-src/iroquois/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/iroquois/` に置く。ハイアワサの志向は前からある「森を育む」なので、志向の分の画像は要らない。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Hiawatha_Happy.dds / Hiawatha_Angry.dds（指導者の一枚絵、2 枚） | `art-src/iroquois/handoff/Art/LeaderHeads/Hiawatha/` | シッティング・ブル（3D） | G の国王と同じ形式と手順 |
+| LEADER_HIAWATHA（ボタン） | `Buttons/LeaderHeads/` | シッティング・ブル | 縦に縮める前の一枚絵から作る |
+| FlagDECAL_Iroquois.dds（旗） | `art-src/iroquois/handoff/Art/Interface/TeamColor/` | ネイティブ・アメリカン | 128×128、DXT5、ミップマップ 3 |
+| CIVILIZATION_IROQUOIS（文明のボタン） | `Buttons/Civilizations/` | ネイティブ・アメリカン | 旗の図柄から |
+| UNIT_IROQUOIS_MOHAWK_WARRIOR（ユニットのボタン） | `Buttons/Units/` | 犬戦士 | 3D は犬戦士のまま |
+| BUILDING_IROQUOIS_LONGHOUSE（建造物のボタン） | `Buttons/Buildings/` | 溶鉱炉 | 3D は溶鉱炉のまま |
+| PROMOTION_PLAINS_RIDER（昇進のボタン） | `Buttons/Promotions/` | 機動力 | スー族の志向は仮なので、決まってから |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| 指導者の一枚絵 | oil painting portrait of Hiawatha, legendary Iroquois peacemaker, man of about fifty with a calm sad face, dark hair, deerskin robe with porcupine quill embroidery, holding a purple and white wampum belt, half body, background of a tall white pine forest with a bark longhouse and a council fire | 大平原の羽根の冠（ウォーボンネット）はかぶせない。シッティング・ブルと見分けられるようにする |
+| Hiawatha_Angry | 同じ絵で、眉を寄せ、口を引き結び、正面をにらむ目にする | 構図は変えない |
+| 旗・文明のボタン | the design of the Hiawatha wampum belt: a white tree in the centre and two white squares on each side joined by a white line, on purple | 旗は白い図柄だけを残す（地はゲームが文明の色を塗る） |
+| モホーク戦士 | a Mohawk warrior with a scalp lock and face paint, holding a ball-headed war club, forest behind | |
+| ロングハウス | an Iroquois bark longhouse with smoke rising from the roof, forest behind | |
+| 平原の騎手 | a Plains rider on a galloping horse under a wide sky, silhouette | |

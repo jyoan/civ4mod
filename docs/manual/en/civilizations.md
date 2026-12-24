@@ -36,7 +36,7 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 | [Mali](#mali) | **Trans-Saharan Trade**<br>Desert makes wealth. Desert cities that others avoid become rich centers of trade. | Mansa Musa: Golden Pilgrimage |
 | [Maya](#maya) | **Long Count**<br>Great people appear at the turns of the calendar. Reaching Theology before the next turning year is a research goal no other civilization has. | Pacal II: Dense City-States |
 | [Mongolia](#mongolia) | **Horse People**<br>The more horses, the stronger the cavalry. You can also chase famous horses across the steppe. | Genghis Khan: Unity of the Steppe<br>Kublai Khan: Great Yuan Ulus |
-| [Native America](#native-america) | **People of the Forest**<br>Living in the forest without cutting it. Move fast through a forest country without building roads. | Sitting Bull: Keeper of the Forest |
+| [Sioux](#sioux) | **Riders of the Great Plains**<br>Strong cavalry on flat land. Avoid the hills and fight in the open. | Sitting Bull: no trait of his own (v3) |
 | [Netherlands](#netherlands) | **East India Company**<br>Trading with the world through corporations. Spread corporations early, across closed borders. | Willem van Oranje: Dutch Water Line |
 | [Ottomans](#ottomans) | **Devshirme**<br>Soldiers gathered from conquered lands. Cities with many religions swell the army. | Mehmed II: Siege of Constantinople<br>Suleiman: Kanuni |
 | [Persia](#persia) | **Golden Empire**<br>Golden ages as a weapon. Every golden age sends in a fast and strong army. | Cyrus: King of the Four Quarters<br>Darius I: Daric |
@@ -360,15 +360,16 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 - Effect: +1 trade route in all cities. Capturing the capital of an enemy in a war gives one of its leader's basic traits; eliminating a civilization gives all of them.
 - In short: a great empire that takes in the strengths of the nations it conquers. The leader himself grows with every war.
 
-## Native America
+## Sioux
 
-**Civilization trait: People of the Forest** (`TRAIT_FOREST_PEOPLE`)
-- Effect: forests in your territory count as roads, and improvements keep the forest. Starts near forests.
-- In short: living in the forest without cutting it. Move fast through a forest country without building roads.
+This is the Native America of 2.0 (renamed in v3; the People of the Forest moved to the new civilization of the Iroquois).
 
-**Sitting Bull** (Philosophical, Protective): **Keeper of the Forest** (`TRAIT_FOREST_KEEPER`)
-- Effect: forests spread more easily (+40%). Land non-combat units get Woodsman II.
-- In short: a chief who grows the forest, spreading the land of the People of the Forest himself.
+**Civilization trait: Riders of the Great Plains** (`TRAIT_PLAINS_RIDERS`, v3)
+- Effect: mounted units get +25% strength on flat land (tiles without forest or jungle, and cities on flat land) and -20% when they attack or defend on hills. Starts near plains and horses.
+- In short: strong cavalry on flat land. Avoid the hills and fight in the open.
+
+**Sitting Bull** (Philosophical, Protective)
+- He has no trait of his own for now (the Keeper of the Forest of 2.0 moved to Hiawatha of the Iroquois in v3).
 
 ## Netherlands
 

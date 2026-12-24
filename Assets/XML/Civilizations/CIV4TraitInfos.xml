@@ -5284,5 +5284,40 @@
 			<ShortDescription>TXT_KEY_TRAIT_BANK_OF_ENGLAND_SHORT</ShortDescription>
 			<iDebtTurns>20</iDebtTurns>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_PLAINS_RIDERS</Type>
+			<Description>TXT_KEY_TRAIT_PLAINS_RIDERS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_PLAINS_RIDERS_SHORT</ShortDescription>
+			<FreePromotionSets>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_PLAINS_RIDER</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<FreePromotionUnitCombats>
+						<FreePromotionUnitCombat>
+							<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+						</FreePromotionUnitCombat>
+					</FreePromotionUnitCombats>
+				</FreePromotionSet>
+			</FreePromotionSets>
+			<StartBias>
+				<Terrains>
+					<StartBiasTerrain>
+						<TerrainType>TERRAIN_PLAINS</TerrainType>
+						<iStartBias>10</iStartBias>
+					</StartBiasTerrain>
+				</Terrains>
+				<BonusBiases>
+					<StartBiasBonus>
+						<BonusType>BONUS_HORSE</BonusType>
+						<iStartBias>50</iStartBias>
+					</StartBiasBonus>
+				</BonusBiases>
+			</StartBias>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

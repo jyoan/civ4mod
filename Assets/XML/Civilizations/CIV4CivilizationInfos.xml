@@ -2753,10 +2753,10 @@
 		</CivilizationInfo>
 		<CivilizationInfo>
 			<Type>CIVILIZATION_NATIVE_AMERICA</Type>
-			<Description>TXT_KEY_CIV_NATIVE_AMERICA_DESC</Description>
-			<ShortDescription>TXT_KEY_CIV_NATIVE_AMERICA_SHORT_DESC</ShortDescription>
-			<Adjective>TXT_KEY_CIV_NATIVE_AMERICA_ADJECTIVE</Adjective>
-			<Civilopedia>TXT_KEY_CIV_NATIVE_AMERICA_PEDIA</Civilopedia>
+			<Description>TXT_KEY_CIV_SIOUX_DESC</Description>
+			<ShortDescription>TXT_KEY_CIV_SIOUX_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_SIOUX_ADJECTIVE</Adjective>
+			<Civilopedia>TXT_KEY_CIV_SIOUX_PEDIA</Civilopedia>
 			<DefaultPlayerColor>PLAYERCOLOR_LIGHT_BROWN</DefaultPlayerColor>
 			<ArtDefineTag>ART_DEF_CIVILIZATION_NATIVE_AMERICA</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_SOUTH_AMERICA</ArtStyleType>
@@ -2764,56 +2764,30 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<Cities>
-				<City>TXT_KEY_CITY_NAME_CAHOKIA</City>
-				<City>TXT_KEY_CITY_NAME_POVERTY_POINT</City>
-				<City>TXT_KEY_CITY_NAME_MOUND_CITY</City>
-				<City>TXT_KEY_CITY_NAME_CHACO_CANYON</City>
-				<City>TXT_KEY_CITY_NAME_MESA_VERDE</City>
-				<City>TXT_KEY_CITY_NAME_SNAKETOWN</City>
-				<City>TXT_KEY_CITY_NAME_SPIRO</City>
-				<City>TXT_KEY_CITY_NAME_MOUNDVILLE</City>
-				<City>TXT_KEY_CITY_NAME_NACOGDOCHES</City>
-				<City>TXT_KEY_CITY_NAME_NANIH_WAIYA</City>
-				<City>TXT_KEY_CITY_NAME_ANHAICA</City>
-				<City>TXT_KEY_CITY_NAME_ETOWAH</City>
-				<City>TXT_KEY_CITY_NAME_OCMULGEE</City>
-				<City>TXT_KEY_CITY_NAME_KITUHWA</City>
-				<City>TXT_KEY_CITY_NAME_FORT_ANCIENT</City>
-				<City>TXT_KEY_CITY_NAME_ONONDAGA</City>
-				<City>TXT_KEY_CITY_NAME_BAWATING</City>
-				<City>TXT_KEY_CITY_NAME_ACOMA</City>
-				<City>TXT_KEY_CITY_NAME_NAMBE</City>
-				<City>TXT_KEY_CITY_NAME_HOVENSWEEP</City>
-				<City>TXT_KEY_CITY_NAME_CASA_GRANDE</City>
-				<City>TXT_KEY_CITY_NAME_CRIEL</City>
-				<City>TXT_KEY_CITY_NAME_JOARA</City>
-				<City>TXT_KEY_CITY_NAME_LAKE_JACKSON</City>
-				<City>TXT_KEY_CITY_NAME_CHOTA</City>
-				<City>TXT_KEY_CITY_NAME_ONEIDA</City>
-				<City>TXT_KEY_CITY_NAME_LOGSTOWN</City>
-				<City>TXT_KEY_CITY_NAME_FIVE_FINGER_RIDGE</City>
-				<City>TXT_KEY_CITY_NAME_FRIJOLES_CANYON</City>
-				<City>TXT_KEY_CITY_NAME_PUYE_CLIFF</City>
-				<City>TXT_KEY_CITY_NAME_KIET_SIEL</City>
-				<City>TXT_KEY_CITY_NAME_MONTEZUMA_CASTLE</City>
-				<City>TXT_KEY_CITY_NAME_WICKLIFFE</City>
-				<City>TXT_KEY_CITY_NAME_AZTALAN</City>
-				<City>TXT_KEY_CITY_NAME_ANGEL_MOUNDS</City>
-				<City>TXT_KEY_CITY_NAME_TSIREGE</City>
-				<City>TXT_KEY_CITY_NAME_TAOS</City>
-				<City>TXT_KEY_CITY_NAME_ZUNI</City>
-				<City>TXT_KEY_CITY_NAME_TISHOMINGO</City>
-				<City>TXT_KEY_CITY_NAME_SHAUGAWAUMIKONG</City>
-				<City>TXT_KEY_CITY_NAME_ALLUMETTE</City>
-				<City>TXT_KEY_CITY_NAME_WENDAKE</City>
-				<City>TXT_KEY_CITY_NAME_NORRIDGEWOCK</City>
-				<City>TXT_KEY_CITY_NAME_MUTSUN</City>
-				<City>TXT_KEY_CITY_NAME_OZETTE</City>
-				<City>TXT_KEY_CITY_NAME_ESTIPAH_SKIKIKINI_KOTS</City>
-				<City>TXT_KEY_CITY_NAME_HUECO_TANKS</City>
-				<City>TXT_KEY_CITY_NAME_UKPIAGVIK</City>
-				<City>TXT_KEY_CITY_NAME_KETCHIKAN</City>
-				<City>TXT_KEY_CITY_NAME_KUUJJUAQ</City>
+				<City>TXT_KEY_CITY_NAME_STANDING_ROCK</City>
+				<City>TXT_KEY_CITY_NAME_PAHA_SAPA</City>
+				<City>TXT_KEY_CITY_NAME_PINE_RIDGE</City>
+				<City>TXT_KEY_CITY_NAME_ROSEBUD</City>
+				<City>TXT_KEY_CITY_NAME_GREASY_GRASS</City>
+				<City>TXT_KEY_CITY_NAME_IZATYS</City>
+				<City>TXT_KEY_CITY_NAME_KAPOSIA</City>
+				<City>TXT_KEY_CITY_NAME_BEAR_BUTTE</City>
+				<City>TXT_KEY_CITY_NAME_MANKATO</City>
+				<City>TXT_KEY_CITY_NAME_CHEYENNE_RIVER</City>
+				<City>TXT_KEY_CITY_NAME_PIPESTONE</City>
+				<City>TXT_KEY_CITY_NAME_YANKTON</City>
+				<City>TXT_KEY_CITY_NAME_KEOXA</City>
+				<City>TXT_KEY_CITY_NAME_SHAKOPEE</City>
+				<City>TXT_KEY_CITY_NAME_SISSETON</City>
+				<City>TXT_KEY_CITY_NAME_WAHPETON</City>
+				<City>TXT_KEY_CITY_NAME_SANTEE</City>
+				<City>TXT_KEY_CITY_NAME_CROW_CREEK</City>
+				<City>TXT_KEY_CITY_NAME_LOWER_BRULE</City>
+				<City>TXT_KEY_CITY_NAME_SPIRIT_LAKE</City>
+				<City>TXT_KEY_CITY_NAME_FLANDREAU</City>
+				<City>TXT_KEY_CITY_NAME_TINTAOTONWE</City>
+				<City>TXT_KEY_CITY_NAME_REDWOOD</City>
+				<City>TXT_KEY_CITY_NAME_WOOD_MOUNTAIN</City>
 			</Cities>
 			<Buildings>
 				<Building>
@@ -2865,7 +2839,7 @@
 			</Leaders>
 			<Traits>
 				<Trait>
-					<TraitType>TRAIT_FOREST_PEOPLE</TraitType>
+					<TraitType>TRAIT_PLAINS_RIDERS</TraitType>
 					<bTrait>1</bTrait>
 				</Trait>
 			</Traits>
@@ -6120,6 +6094,102 @@
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_ARAUCO_RESISTANCE</TraitType>
+					<bTrait>1</bTrait>
+				</Trait>
+			</Traits>
+			<DerivativeCiv>NONE</DerivativeCiv>
+			<CivilizationSelectionSound>AS3D_NATIVE_AMERICA_SELECT</CivilizationSelectionSound>
+			<CivilizationActionSound>AS3D_NATIVE_AMERICA_ORDER</CivilizationActionSound>
+		</CivilizationInfo>
+		<CivilizationInfo>
+			<Type>CIVILIZATION_IROQUOIS</Type>
+			<Description>TXT_KEY_CIV_IROQUOIS_DESC</Description>
+			<ShortDescription>TXT_KEY_CIV_IROQUOIS_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_IROQUOIS_ADJECTIVE</Adjective>
+			<Civilopedia>TXT_KEY_CIV_IROQUOIS_PEDIA</Civilopedia>
+			<DefaultPlayerColor>PLAYERCOLOR_GREEN_AND_BLACK</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_NATIVE_AMERICA</ArtDefineTag>
+			<ArtStyleType>ARTSTYLE_SOUTH_AMERICA</ArtStyleType>
+			<UnitArtStyleType>UNIT_ARTSTYLE_SOUTH_AMERICA</UnitArtStyleType>
+			<bPlayable>1</bPlayable>
+			<bAIPlayable>1</bAIPlayable>
+			<Cities>
+				<City>TXT_KEY_CITY_NAME_ONONDAGA</City>
+				<City>TXT_KEY_CITY_NAME_ONEIDA</City>
+				<City>TXT_KEY_CITY_NAME_CANAJOHARIE</City>
+				<City>TXT_KEY_CITY_NAME_CAYUGA</City>
+				<City>TXT_KEY_CITY_NAME_GANONDAGAN</City>
+				<City>TXT_KEY_CITY_NAME_AKWESASNE</City>
+				<City>TXT_KEY_CITY_NAME_GRAND_RIVER</City>
+				<City>TXT_KEY_CITY_NAME_BUFFALO_CREEK</City>
+				<City>TXT_KEY_CITY_NAME_CANANDAIGUA</City>
+				<City>TXT_KEY_CITY_NAME_KAHNAWAKE</City>
+				<City>TXT_KEY_CITY_NAME_CATTARAUGUS</City>
+				<City>TXT_KEY_CITY_NAME_TONAWANDA</City>
+				<City>TXT_KEY_CITY_NAME_KANESATAKE</City>
+				<City>TXT_KEY_CITY_NAME_OSSERNENON</City>
+				<City>TXT_KEY_CITY_NAME_KANADASEAGA</City>
+				<City>TXT_KEY_CITY_NAME_ALLEGANY</City>
+				<City>TXT_KEY_CITY_NAME_OHSWEKEN</City>
+				<City>TXT_KEY_CITY_NAME_TYENDINAGA</City>
+				<City>TXT_KEY_CITY_NAME_SCHOHARIE</City>
+				<City>TXT_KEY_CITY_NAME_TIONONTOGUEN</City>
+				<City>TXT_KEY_CITY_NAME_CHENUSSIO</City>
+				<City>TXT_KEY_CITY_NAME_TEIAIAGON</City>
+				<City>TXT_KEY_CITY_NAME_GANARASKE</City>
+				<City>TXT_KEY_CITY_NAME_TIOGA</City>
+			</Cities>
+			<Buildings>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_FORGE</BuildingClassType>
+					<BuildingType>BUILDING_IROQUOIS_LONGHOUSE</BuildingType>
+				</Building>
+			</Buildings>
+			<Units>
+				<Unit>
+					<UnitClassType>UNITCLASS_SWORDSMAN</UnitClassType>
+					<UnitType>UNIT_IROQUOIS_MOHAWK_WARRIOR</UnitType>
+				</Unit>
+			</Units>
+			<FreeUnitClasses>
+				<FreeUnitClass>
+					<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
+					<iFreeUnits>1</iFreeUnits>
+				</FreeUnitClass>
+			</FreeUnitClasses>
+			<FreeBuildingClasses>
+				<FreeBuildingClass>
+					<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+					<bFreeBuildingClass>1</bFreeBuildingClass>
+				</FreeBuildingClass>
+			</FreeBuildingClasses>
+			<FreeTechs>
+				<FreeTech>
+					<TechType>TECH_HUNTING</TechType>
+					<bFreeTech>1</bFreeTech>
+				</FreeTech>
+				<FreeTech>
+					<TechType>TECH_AGRICULTURE</TechType>
+					<bFreeTech>1</bFreeTech>
+				</FreeTech>
+			</FreeTechs>
+			<DisableTechs/>
+			<InitialCivics>
+				<CivicType>CIVIC_DESPOTISM</CivicType>
+				<CivicType>CIVIC_BARBARISM</CivicType>
+				<CivicType>CIVIC_TRIBALISM</CivicType>
+				<CivicType>CIVIC_DECENTRALIZATION</CivicType>
+				<CivicType>CIVIC_PAGANISM</CivicType>
+			</InitialCivics>
+			<Leaders>
+				<Leader>
+					<LeaderName>LEADER_HIAWATHA</LeaderName>
+					<bLeaderAvailability>1</bLeaderAvailability>
+				</Leader>
+			</Leaders>
+			<Traits>
+				<Trait>
+					<TraitType>TRAIT_FOREST_PEOPLE</TraitType>
 					<bTrait>1</bTrait>
 				</Trait>
 			</Traits>
