@@ -1,7 +1,8 @@
 // CvFoundingVassal.cpp (added by Trait Workshop)
 //
 // FoundingVassal and FoundingOverlord of the traits: when the player founds its first city, an AI civilization joins the
-// game in a free player slot as its vassal (CvPlayer::doFoundingVassal) or as its master (CvPlayer::doFoundingOverlord).
+// game in a free player slot as a member of its team or its vassal (CvPlayer::doFoundingVassal), or as its master
+// (CvPlayer::doFoundingOverlord).
 // The AI master demands resources (iTributeDemandTurns), and the vassal can win its independence in a war
 // (CvPlayer::startIndependenceWar, CvTeamAI::AI_doIndependenceWar). A master stays a former master after that.
 
@@ -415,10 +416,35 @@ void CvPlayer::initJoiningPlayer(PlayerTypes eNewPlayer, CivilizationTypes eCiv,
 	kNewPlayer.initFreeState();	// the starting gold
 }
 
+// FoundingVassal/bVassalState and FoundingOverlord of the traits (added by Trait Workshop): the free techs of the start of the
+// game (as CvGame::initFreeState) for a new AI with a team of its own: of the difficulty, the eras before the start era and
+// the civilization
+static void giveStartingTechs(const CvPlayer& kNewPlayer)
+{
+	const CvGame& kGame = GC.getGameINLINE();
+	CvTeam& kNewTeam = GET_TEAM(kNewPlayer.getTeam());
+	bool bValid;
+	int iI;
+
+	for (iI = 0; iI < GC.getNumTechInfos(); iI++)
+	{
+		bValid = (GC.getHandicapInfo(kGame.getHandicapType()).isFreeTechs(iI) || GC.getHandicapInfo(kNewPlayer.getAIHandicapType()).isAIFreeTechs(iI));
+		bValid = bValid || kGame.isStartEraTech((TechTypes)iI);
+		bValid = bValid || GC.getCivilizationInfo(kNewPlayer.getCivilizationType()).isCivilizationFreeTechs(iI);
+		if (bValid && !kNewTeam.isHasTech((TechTypes)iI))
+		{
+			kNewTeam.setHasTech((TechTypes)iI, true, NO_PLAYER, false, false);
+		}
+	}
+}
+
 // FoundingVassal of the traits (added by Trait Workshop): when the player founds its first city, an AI civilization joins the game
 // near it and joins its team (a permanent alliance, CvTeam::addTeam), with the settlers and the defenders of the start of
-// the game. Once per player (m_bFoundingVassalDone), with the first trait that has FoundingVassal. Nothing happens when no
-// player slot is free (MAX_CIV_PLAYERS), when no civilization or leader is left, or when no plot is near the city
+// the game. With bVassalState it keeps its own team and becomes a vassal by agreement, with this player as its parent: the rules
+// of a colony of BtS (CvPlayer::splitEmpire), so it does not leave because of its power (CvTeamAI::AI_surrenderTrade).
+// Once per player (m_bFoundingVassalDone), with the first trait that has FoundingVassal. Nothing happens when no player
+// slot is free (MAX_CIV_PLAYERS), when no civilization or leader is left, when no plot is near the city, or with
+// bVassalState when there are no vassals (No Vassal States, or this team is a vassal itself)
 void CvPlayer::doFoundingVassal(CvCity* pCity)
 {
 	CvPlot* pFallbackPlot;
@@ -427,6 +453,7 @@ void CvPlayer::doFoundingVassal(CvCity* pCity)
 	CivilizationTypes eCiv;
 	LeaderHeadTypes eLeader;
 	TraitTypes eTrait;
+	bool bVassalState;
 	int iRange;
 	int iI;
 
@@ -445,6 +472,12 @@ void CvPlayer::doFoundingVassal(CvCity* pCity)
 
 	CvTraitInfo& kTrait = GC.getTraitInfo(eTrait);
 	iRange = std::max(1, kTrait.getFoundingVassalRange());
+	bVassalState = kTrait.isFoundingVassalState();
+
+	if (bVassalState && (GC.getGameINLINE().isOption(GAMEOPTION_NO_VASSAL_STATES) || GET_TEAM(getTeam()).isAVassal()))
+	{
+		return;
+	}
 
 	pFallbackPlot = findFoundingVassalPlot(pCity, iRange, NO_PLAYER);
 	if (pFallbackPlot == NULL)
@@ -466,7 +499,7 @@ void CvPlayer::doFoundingVassal(CvCity* pCity)
 	initJoiningPlayer(eNewPlayer, eCiv, eLeader, (HandicapTypes)kTrait.getFoundingVassalHandicap());
 
 	CvPlayer& kNewPlayer = GET_PLAYER(eNewPlayer);
-	kNewPlayer.m_bFoundingVassal = true;
+	kNewPlayer.m_bFoundingVassal = !bVassalState;	// a member of the team by the trait
 
 	pStartPlot = findFoundingVassalPlot(pCity, iRange, eNewPlayer);
 	if (pStartPlot == NULL)
@@ -475,10 +508,21 @@ void CvPlayer::doFoundingVassal(CvCity* pCity)
 	}
 	kNewPlayer.setStartingPlot(pStartPlot, true);
 
-	// The permanent alliance: the new team joins the team of this player (techs, contacts, wars and the map are shared)
-	GET_TEAM(getTeam()).addTeam(kNewPlayer.getTeam());
+	if (bVassalState)
+	{
+		// As a colony: this player is the parent, and the agreement is a saved deal (CvTeam::assignVassal, as in doFoundingOverlord)
+		giveStartingTechs(kNewPlayer);
+		kNewPlayer.setParent(getID());
+		GET_TEAM(getTeam()).meet(kNewPlayer.getTeam(), false);
+		GET_TEAM(getTeam()).assignVassal(kNewPlayer.getTeam(), false);
+	}
+	else
+	{
+		// The permanent alliance: the new team joins the team of this player (techs, contacts, wars and the map are shared)
+		GET_TEAM(getTeam()).addTeam(kNewPlayer.getTeam());
+	}
 
-	// The units, with the techs of the team: all the starting units of an AI at the difficulty of its AI modifiers (the free
+	// The units, with the techs of its team: all the starting units of an AI at the difficulty of its AI modifiers (the free
 	// units of the civilization, defenders, workers, explorers), as at the start of the game without Advanced Start
 	kNewPlayer.addStartingUnits();
 
@@ -486,7 +530,7 @@ void CvPlayer::doFoundingVassal(CvCity* pCity)
 	kNewPlayer.doRandomBasicTraits();
 
 	// The message, to the players that know this team (as CvPlayer::splitEmpire)
-	CvWString szMessage = gDLL->getText("TXT_KEY_MISC_FOUNDING_VASSAL_JOINED", GC.getLeaderHeadInfo(eLeader).getTextKeyWide(), GC.getCivilizationInfo(eCiv).getShortDescriptionKey(), getNameKey());
+	CvWString szMessage = gDLL->getText(bVassalState ? "TXT_KEY_MISC_FOUNDING_VASSAL_JOINED_STATE" : "TXT_KEY_MISC_FOUNDING_VASSAL_JOINED", GC.getLeaderHeadInfo(eLeader).getTextKeyWide(), GC.getCivilizationInfo(eCiv).getShortDescriptionKey(), getNameKey());
 	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
 	{
 		if (GET_PLAYER((PlayerTypes)iI).isAlive())
@@ -630,8 +674,7 @@ void CvPlayer::doFoundingOverlord(CvCity* pCity)
 	LeaderHeadTypes eLeader;
 	TraitTypes eTrait;
 	TeamTypes eNewTeam;
-	bool bValid;
-	int iI, iJ;
+	int iJ;
 
 	if (m_bFoundingOverlordDone || pCity == NULL || isBarbarian() || isMinorCiv())
 	{
@@ -675,18 +718,7 @@ void CvPlayer::doFoundingOverlord(CvCity* pCity)
 	CvPlayer& kNewPlayer = GET_PLAYER(eNewPlayer);
 	eNewTeam = kNewPlayer.getTeam();
 
-	// The free techs of the start of the game (as CvGame::initFreeState): of the difficulty, the eras before the start era and
-	// the civilization
-	for (iI = 0; iI < GC.getNumTechInfos(); iI++)
-	{
-		bValid = (GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).isFreeTechs(iI) || GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).isAIFreeTechs(iI));
-		bValid = bValid || GC.getGameINLINE().isStartEraTech((TechTypes)iI);
-		bValid = bValid || GC.getCivilizationInfo(eCiv).isCivilizationFreeTechs(iI);
-		if (bValid && !GET_TEAM(eNewTeam).isHasTech((TechTypes)iI))
-		{
-			GET_TEAM(eNewTeam).setHasTech((TechTypes)iI, true, NO_PLAYER, false, false);
-		}
-	}
+	giveStartingTechs(kNewPlayer);
 
 	pStartPlot = findFoundingOverlordPlot(pCity, eNewPlayer);
 	if (pStartPlot == NULL)

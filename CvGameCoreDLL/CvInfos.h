@@ -5583,6 +5583,7 @@ public:
 	int getFoundingVassalHandicap() const;			// Exposed to Python: NO_HANDICAP = the difficulty of the game
 	int getFoundingVassalRange() const;				// Exposed to Python
 	bool isFoundingVassalTechCostMember() const;	// Exposed to Python: FoundingVassal/bTechCostMember
+	bool isFoundingVassalState() const;			// Exposed to Python: FoundingVassal/bVassalState
 	int getNumFoundingVassalCivilizations() const;	// Exposed to Python: FoundingVassal/CivilizationTypes, the candidates
 	int getFoundingVassalCivilizations(int i) const;	// Exposed to Python
 	const std::vector<int>& getFoundingVassalCivilizationsVector() const;	// added by Trait Workshop
@@ -6120,6 +6121,7 @@ protected:
 	int m_iFoundingVassalHandicap;
 	int m_iFoundingVassalRange;
 	bool m_bFoundingVassalTechCostMember;
+	bool m_bFoundingVassalState;
 	CvString m_szFoundingVassalCivilization;	// read() keeps the types as strings until readPass3() (loaded after the traits)
 	CvString m_szFoundingVassalLeader;
 	CvString m_szFoundingVassalHandicap;

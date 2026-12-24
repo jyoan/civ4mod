@@ -5025,6 +5025,10 @@
 					<bLeaderAvailability>1</bLeaderAvailability>
 				</Leader>
 				<Leader>
+					<LeaderName>LEADER_TEST_VASSAL_STATE</LeaderName>
+					<bLeaderAvailability>1</bLeaderAvailability>
+				</Leader>
+				<Leader>
 					<LeaderName>LEADER_TEST_COLONY</LeaderName>
 					<bLeaderAvailability>1</bLeaderAvailability>
 				</Leader>

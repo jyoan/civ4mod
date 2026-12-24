@@ -160,7 +160,7 @@ A node with three tags that show the inside of other civilizations in the toolti
 ### TraitInfo/FoundingVassal
 
 - Value: a node (all tags optional; if you write the node the effect is on).
-- When the player founds the first city, an AI civilization joins the game near it and joins the team as a permanent ally.
+- When the player founds the first city, an AI civilization joins the game near it and joins the team as a permanent ally. With `bVassalState` 1 it becomes a vassal instead.
 
 | Tag | Meaning |
 |---|---|
@@ -170,6 +170,7 @@ A node with three tags that show the inside of other civilizations in the toolti
 | `iRange` | The distance from the first city (default 5, at least 1). |
 | `CivilizationTypes` | A list of candidate civilizations. |
 | `bTechCostMember` | 1 counts the joined AI in the research cost by the number of team members. |
+| `bVassalState` (v3) | 1 makes the joined AI a vassal by agreement and not a member of the team (see below). |
 
 - **When:** at the end of founding the city (after `PyOnCityFounded` and `CityFoundedUnits`). Only once for each player (even if the player loses all cities and founds again, and even if nothing happened). If several traits have it, the one with the smallest number is used. Barbarians and minor civilizations are excluded. In an advanced start it happens when the first city is placed (the AI stays even if the city is sold back).
 - **Slot of the player:** a slot that has never joined, then the slot of a dead player (when its team is dead too), the same as the split of a colony. If there is no free slot nothing happens.
@@ -180,9 +181,10 @@ A node with three tags that show the inside of other civilizations in the toolti
 - **Units:** all the starting units that an AI of that difficulty has at the start of a game: the starting units of the civilization times (the era's `iStartingUnitMultiplier` + the `iAIStartingUnitMultiplier` of `HandicapType`), and defenders, workers and explorers, each the era's value + the value of the difficulty + the `iAI...` value of `HandicapType`. The kinds are decided by the technologies of the team. At Noble in the Ancient era: 1 settler and 1 explorer (a warrior or a scout). A game with an advanced start gives units, not points.
 - **The difficulty of the AI:** it is the standard difficulty (Noble). If you write `HandicapType`, the AI bonuses of this AI (`iAITrainPercent`, `iAIGrowthPercent`, `iAIUnitCostPercent` and so on) are those of that difficulty instead of the game's. `NONE` or not written uses the game's difficulty, like the other AIs. (`iAIDeclareWarProb`, which works for the team, stays with the game's difficulty.) The research is shared by the team, so it does not change the research cost.
 - **Effect on the team:** the joined AI is not counted in the research cost by the number of team members (`TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER`) and not in the average difficulty of the team (used for the research cost), unless only the joined AIs are alive. With `bTechCostMember` 1 the joined AI is counted in the number of team members (as for a normal permanent alliance), and still not in the average difficulty. If one of the members of the team that did not join has a trait whose `FoundingVassal` has `bTechCostMember` 1, all the joined AIs of the team are counted. The text shows a line for it. Everything else follows the rules of team games (the traits of the AI leader that work for the team, the espionage cost that is multiplied by the number of members, and so on).
+- **A vassal instead of an ally (`bVassalState`):** the joined AI keeps its own team and becomes a vassal with the rules of a colony that was set free. Technologies, maps and research are not shared, and the AI starts with the starting technologies of its civilization. It does not leave because of the balance of power, but after 20 turns (twice `PEACE_TREATY_LENGTH`) it leaves when its attitude is at or below the `VassalRefuseAttitudeThreshold` of its leader (`CIV4LeaderHeadInfos.xml`). Write `ATTITUDE_FURIOUS` there for a loyal vassal. `bTechCostMember` has no meaning. Nothing happens when the game option for no vassals is on or when the player is a vassal itself.
 - The joined AI does not start `FoundingVassal` even if its traits have it. The hook for the start of the game (`PyOnGameStart`) is not called for the joined AI. If the leader of the joined AI has a trait with `TraitGain/RandomBasic`, it gets a basic trait at once when it joins (`iTurns` 0 gives one at random without replacing; used for the princes of the Holy Roman Empire).
 - **Message:** "(Leader) of (Civilization) made a permanent alliance with (you) and joined the game" is shown to the players who know the team, and kept in the replay.
-- Python: `CvTraitInfo.isFoundingVassal()`, `getFoundingVassalCivilization()`, `getFoundingVassalLeader()`, `getFoundingVassalHandicap()`, `getFoundingVassalRange()`, `getNumFoundingVassalCivilizations()`, `getFoundingVassalCivilizations(i)`, `isFoundingVassalTechCostMember()`, `CyPlayer.getAIHandicapType()`, `isFoundingVassal()`.
+- Python: `CvTraitInfo.isFoundingVassal()`, `getFoundingVassalCivilization()`, `getFoundingVassalLeader()`, `getFoundingVassalHandicap()`, `getFoundingVassalRange()`, `getNumFoundingVassalCivilizations()`, `getFoundingVassalCivilizations(i)`, `isFoundingVassalTechCostMember()`, `isFoundingVassalState()`, `CyPlayer.getAIHandicapType()`, `isFoundingVassal()`.
 
 ```xml
 <FoundingVassal>

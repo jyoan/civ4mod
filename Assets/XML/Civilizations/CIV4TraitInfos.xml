@@ -2825,6 +2825,20 @@
 			</Actions>
 			<PyOnFarthestVoyage>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnFarthestVoyage', pUnit.getName() + ', ' + str(iOldPercent) + ' -&gt; ' + str(iPercent)))</PyOnFarthestVoyage>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_VASSAL_STATE</Type>
+			<Description>TXT_KEY_TRAIT_TEST_VASSAL_STATE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_VASSAL_STATE_SHORT</ShortDescription>
+			<FoundingVassal>
+				<HandicapType>HANDICAP_NOBLE</HandicapType>
+				<iRange>6</iRange>
+				<CivilizationTypes>
+					<CivilizationType>CIVILIZATION_TEST_AI</CivilizationType>
+					<CivilizationType>CIVILIZATION_CELT</CivilizationType>
+				</CivilizationTypes>
+				<bVassalState>1</bVassalState>
+			</FoundingVassal>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
 			<Type>TRAIT_BUSHIDO</Type>

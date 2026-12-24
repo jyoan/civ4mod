@@ -160,7 +160,7 @@
 ### TraitInfo/FoundingVassal
 
 - 値: ノード（すべて省略可。ノードを書けば有効）。
-- 最初の都市を建てると、AI の文明がその近くでゲームに参加し、永久同盟としてチームに加わります。
+- 最初の都市を建てると、AI の文明がその近くでゲームに参加し、永久同盟としてチームに加わります。`bVassalState` が 1 なら、チームではなく属国になります。
 
 | タグ | 意味 |
 |---|---|
@@ -170,6 +170,7 @@
 | `iRange` | 最初の都市からの距離（省略時 5、最小 1）。 |
 | `CivilizationTypes` | 候補の文明のリスト。 |
 | `bTechCostMember` | 1 にすると、参加した AI も研究コストのメンバー数の補正に数える。 |
+| `bVassalState`（v3） | 1 にすると、参加した AI はチームに加わらず、自発的な属国になる（下記）。 |
 
 - **発動:** 都市を建てる処理の最後（`PyOnCityFounded` と `CityFoundedUnits` の後）です。1 プレイヤーにつき 1 回だけです（都市をすべて失って建て直しても発動せず、何も起きなかったときも済みになります）。複数の志向が持つときは、番号の小さい志向を使います。蛮族と小さい文明は対象外です。上級スタートでは、最初の都市を置いた時点で発動します（都市を売り戻しても AI は残ります）。
 - **プレイヤーの枠:** 一度も参加していない枠、次に滅んだプレイヤーの枠（チームも滅んでいるもの）の順です（植民地の分離と同じ）。空きがなければ何も起きません。
@@ -180,9 +181,10 @@
 - **ユニット:** その難易度の AI がゲーム開始時に持つ初期ユニットすべてです。文明の初期ユニット × （時代の `iStartingUnitMultiplier` + `HandicapType` の `iAIStartingUnitMultiplier`）、防衛ユニット・労働者・探索ユニットをそれぞれ、時代の値 + 自分の難易度の値 + `HandicapType` の `iAI〜` 体です。種類はチームの技術で決まります。貴族・古代なら、開拓者 1 体と探索ユニット（戦士か斥候）1 体です。上級スタートのゲームでも、開始ポイントではなくユニットを出します。
 - **AI の難易度:** AI 自身の難易度は標準（貴族）です。`HandicapType` を書くと、この AI の AI 補正（`iAITrainPercent`・`iAIGrowthPercent`・`iAIUnitCostPercent` など）は、ゲームの難易度ではなくその難易度のものになります。`NONE` または省略ならゲームの難易度で、ほかの AI と同じです（チーム単位の `iAIDeclareWarProb` はゲームの難易度のままです）。研究はチームで共有するので、研究コストには効きません。
 - **チームへの影響:** 参加した AI は、研究コストのメンバー数の補正（`TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER`）と、チームの難易度の平均（研究コストに使う）に数えません（参加した AI しか生きていなければ数えます）。`bTechCostMember` を 1 にすると、参加した AI も研究コストのメンバー数の補正に数えます（通常の永久同盟と同じ。チームの難易度の平均には今までどおり数えません）。チームの参加していないメンバーのだれかが、`bTechCostMember` が 1 の `FoundingVassal` を持つ志向を持てば、チームの参加した AI すべてを数えます。説明文に行が出ます。そのほかはチーム戦の仕様どおりです（AI の指導者の志向のうちチームで効くもの、諜報任務のコストがメンバー数倍になることなど）。
+- **属国にする（`bVassalState`）:** 参加した AI は自分のチームのまま、植民地の独立と同じ規則の属国になります。技術・地図・研究は共有せず、AI は自分の文明の初期技術で始まります。国力の差では離れませんが、20 ターン（`PEACE_TREATY_LENGTH` の 2 倍）たったあと、態度が指導者の `VassalRefuseAttitudeThreshold`（`CIV4LeaderHeadInfos.xml`）以下になると離れます。離れにくくするには `ATTITUDE_FURIOUS` を書きます。`bTechCostMember` は意味がありません。ゲームオプション「属国なし」のときと、自分がだれかの属国のときは、何も起きません。
 - 参加した AI の志向に `FoundingVassal` があっても発動しません。ゲーム開始時の志向のフック（`PyOnGameStart`）は、参加した AI では呼ばれません。参加した AI の指導者が `TraitGain/RandomBasic` の志向を持てば、参加したときにすぐ基本志向を得ます（`iTurns` 0 で「1 つだけランダムに得て入れ替えない」。神聖ローマの諸侯用）。
 - **メッセージ:** 「（文明）の（指導者）が（自分）と永久同盟を結び、ゲームに参加」を、そのチームを知るプレイヤーに出し、リプレイにも残します。
-- Python: `CvTraitInfo.isFoundingVassal()`・`getFoundingVassalCivilization()`・`getFoundingVassalLeader()`・`getFoundingVassalHandicap()`・`getFoundingVassalRange()`・`getNumFoundingVassalCivilizations()`・`getFoundingVassalCivilizations(i)`・`isFoundingVassalTechCostMember()`、`CyPlayer.getAIHandicapType()`・`isFoundingVassal()`。
+- Python: `CvTraitInfo.isFoundingVassal()`・`getFoundingVassalCivilization()`・`getFoundingVassalLeader()`・`getFoundingVassalHandicap()`・`getFoundingVassalRange()`・`getNumFoundingVassalCivilizations()`・`getFoundingVassalCivilizations(i)`・`isFoundingVassalTechCostMember()`・`isFoundingVassalState()`、`CyPlayer.getAIHandicapType()`・`isFoundingVassal()`。
 
 ```xml
 <FoundingVassal>
