@@ -2573,6 +2573,17 @@
 				</RivalTechCost>
 			</RivalTechCosts>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_WAR_DIPLOMACY</Type>
+			<Description>TXT_KEY_TRAIT_TEST_WAR_DIPLOMACY</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_WAR_DIPLOMACY_SHORT</ShortDescription>
+			<iNonAggressionTurns>7</iNonAggressionTurns>
+			<ProvokeWar>
+				<bProvokeWar>1</bProvokeWar>
+				<OptionText>TXT_KEY_TRAIT_TEST_WAR_DIPLOMACY_OPTION</OptionText>
+				<MessageText>TXT_KEY_TRAIT_TEST_WAR_DIPLOMACY_MESSAGE</MessageText>
+			</ProvokeWar>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

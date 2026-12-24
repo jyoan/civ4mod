@@ -401,6 +401,7 @@ void CvTeam::addTeam(TeamTypes eTeam)
 					if ((pNode->m_data.m_eItemType == TRADE_OPEN_BORDERS) ||
 						  (pNode->m_data.m_eItemType == TRADE_DEFENSIVE_PACT) ||
 						  (pNode->m_data.m_eItemType == TRADE_PEACE_TREATY) ||
+						  (pNode->m_data.m_eItemType == TRADE_NON_AGGRESSION) ||	// added by Trait Workshop
 						  (pNode->m_data.m_eItemType == TRADE_VASSAL) ||
 						  (pNode->m_data.m_eItemType == TRADE_SURRENDER))
 					{
@@ -416,6 +417,7 @@ void CvTeam::addTeam(TeamTypes eTeam)
 					if ((pNode->m_data.m_eItemType == TRADE_OPEN_BORDERS) ||
 						  (pNode->m_data.m_eItemType == TRADE_DEFENSIVE_PACT) ||
 						  (pNode->m_data.m_eItemType == TRADE_PEACE_TREATY) ||
+						  (pNode->m_data.m_eItemType == TRADE_NON_AGGRESSION) ||	// added by Trait Workshop
 						  (pNode->m_data.m_eItemType == TRADE_VASSAL) ||
 						  (pNode->m_data.m_eItemType == TRADE_SURRENDER))
 					{
@@ -1543,7 +1545,8 @@ void CvTeam::declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan)
 		{
 			if (GET_TEAM((TeamTypes)iI).isAlive())
 			{
-				if (GET_TEAM((TeamTypes)iI).isDefensivePact(eTeam))
+				// not with a non-aggression pact with this team (added by Trait Workshop)
+				if (GET_TEAM((TeamTypes)iI).isDefensivePact(eTeam) && !GET_TEAM((TeamTypes)iI).isNonAggressionPact(getID()))
 				{
 					bool bWasDefensivePactJoin = s_bDefensivePactJoin;	// added by Trait Workshop
 					s_bDefensivePactJoin = true;
@@ -3969,6 +3972,7 @@ void CvTeam::setVassal(TeamTypes eIndex, bool bNewValue, bool bCapitulated)
 						for (pNode = pLoopDeal->getFirstTrades()->head(); pNode; pNode = pLoopDeal->getFirstTrades()->next(pNode))
 						{
 							if ((pNode->m_data.m_eItemType == TRADE_DEFENSIVE_PACT) ||
+								(pNode->m_data.m_eItemType == TRADE_NON_AGGRESSION) ||	// added by Trait Workshop
 								(pNode->m_data.m_eItemType == TRADE_PEACE_TREATY))
 							{
 								bValid = false;
@@ -3982,6 +3986,7 @@ void CvTeam::setVassal(TeamTypes eIndex, bool bNewValue, bool bCapitulated)
 						for (pNode = pLoopDeal->getSecondTrades()->head(); pNode; pNode = pLoopDeal->getSecondTrades()->next(pNode))
 						{
 							if ((pNode->m_data.m_eItemType == TRADE_DEFENSIVE_PACT) ||
+								(pNode->m_data.m_eItemType == TRADE_NON_AGGRESSION) ||	// added by Trait Workshop
 								(pNode->m_data.m_eItemType == TRADE_PEACE_TREATY))
 							{
 								bValid = false;

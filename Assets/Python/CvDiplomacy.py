@@ -35,7 +35,8 @@ class CvDiplomacy:
 		self.diploScreen.clearUserComments()
 		
 		# If the AI is declaring war
-		if (self.isComment(eComment, "AI_DIPLOCOMMENT_DECLARE_WAR") ):
+		# Or if we have made it declare war (ProvokeWar of the traits, added by Trait Workshop)
+		if (self.isComment(eComment, "AI_DIPLOCOMMENT_DECLARE_WAR") or self.isComment(eComment, "AI_DIPLOCOMMENT_PROVOKED_WAR")):
 
 			# We respond to their declaration
 			self.addUserComment("USER_DIPLOCOMMENT_WAR_RESPONSE", -1, -1)
@@ -236,6 +237,11 @@ class CvDiplomacy:
 			if (gc.getTeam(gc.getGame().getActiveTeam()).canDeclareWar(gc.getPlayer(self.diploScreen.getWhoTradingWith()).getTeam())):
 				self.addUserComment("USER_DIPLOCOMMENT_WAR", -1, -1)
 
+			# ProvokeWar of the traits (added by Trait Workshop): make the AI declare war on us
+			pActivePlayer = gc.getPlayer(gc.getGame().getActivePlayer())
+			if (pActivePlayer.canProvokeWar(self.diploScreen.getWhoTradingWith())):
+				self.addUserComment("USER_DIPLOCOMMENT_PROVOKE_WAR", -1, -1, pActivePlayer.getProvokeWarOptionKey())
+
 			self.addUserComment("USER_DIPLOCOMMENT_ATTITUDE", -1, -1)
 
 			if (gc.getGame().getActiveTeam() == gc.getPlayer(self.diploScreen.getWhoTradingWith()).getTeam() or gc.getTeam(gc.getPlayer(self.diploScreen.getWhoTradingWith()).getTeam()).isVassal(gc.getGame().getActiveTeam())):
@@ -359,6 +365,7 @@ class CvDiplomacy:
 		       eComment == self.getCommentID("AI_DIPLOCOMMENT_DEMAND_TRIBUTE") ):
 			self.diploScreen.performHeadAction( LeaderheadAction.LEADERANIM_GREETING ) 
 		elif ( eComment == self.getCommentID("AI_DIPLOCOMMENT_ATTITUDE_PLAYER_FURIOUS") or
+		       eComment == self.getCommentID("AI_DIPLOCOMMENT_PROVOKED_WAR") or	# added by Trait Workshop
 		       eComment == self.getCommentID("AI_DIPLOCOMMENT_WORST_ENEMY_TRADING") or
 		       eComment == self.getCommentID("AI_DIPLOCOMMENT_HELP_REFUSED") or
 		       eComment == self.getCommentID("AI_DIPLOCOMMENT_DEMAND_REJECTED") or
@@ -489,6 +496,11 @@ class CvDiplomacy:
 		elif (self.isComment(eComment, "USER_DIPLOCOMMENT_WAR")):
 			diploScreen.declareWar()
 			#diploScreen.closeScreen()
+
+		# If we make them declare war (ProvokeWar of the traits, added by Trait Workshop)
+		elif (self.isComment(eComment, "USER_DIPLOCOMMENT_PROVOKE_WAR")):
+			self.setAIComment(self.getCommentID("AI_DIPLOCOMMENT_PROVOKED_WAR"))
+			diploScreen.diploEvent(DiploEventTypes.DIPLOEVENT_PROVOKE_WAR, -1, -1)
 
 		# If we wish to make a trade proposal or try to renegotiate
 		elif (self.isComment(eComment, "USER_DIPLOCOMMENT_PROPOSAL") or

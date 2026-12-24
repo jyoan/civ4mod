@@ -29,6 +29,8 @@ public:
 	void verify();
 
 	bool isPeaceDeal() const;
+	int getNonAggressionTurns() const;	// added by Trait Workshop (CvWarDiplomacy.cpp)
+	bool isBetweenTeams(TeamTypes eTeam1, TeamTypes eTeam2) const;	// added by Trait Workshop
 	bool isPeaceDealBetweenOthers(CLinkList<TradeData>* pFirstList, CLinkList<TradeData>* pSecondList) const;
 	bool isVassalDeal() const;
 	bool isUncancelableVassalDeal(PlayerTypes eByPlayer, CvWString* pszReason = NULL) const;
@@ -80,6 +82,8 @@ protected:
 
 	void startTeamTrade(TradeableItems eItem, TeamTypes eFromTeam, TeamTypes eToTeam, bool bDual);
 	void endTeamTrade(TradeableItems eItem, TeamTypes eFromTeam, TeamTypes eToTeam);
+	bool startNonAggression(const TradeData& kTrade, PlayerTypes eFromPlayer, PlayerTypes eToPlayer);	// added by Trait Workshop
+	bool isOtherForcedPeace(TeamTypes eTeam1, TeamTypes eTeam2, bool bPeaceTreaties) const;	// added by Trait Workshop
 
 	static bool isVassalTrade(const CLinkList<TradeData>* pFirstList);
 

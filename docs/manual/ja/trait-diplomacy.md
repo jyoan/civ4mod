@@ -1,6 +1,6 @@
 # 志向のタグ: 外交
 
-この Mod が `CIV4TraitInfos.xml` の `TraitInfo` に追加したタグのうち、AI の態度・ほかの文明の情報・接触前の諜報・属国・取引・ユニットの貸与・バチカン宮殿や国連の決議に関するものです（スキーマは `CIV4CivilizationsSchema.xml`）。タグはすべて省略でき、書かなければ 0・false・空のリストになります。タグはスキーマの順に書きます。志向の章に共通のルール（すべての志向の値が合計される）は `trait-economy.md` と同じです。
+この Mod が `CIV4TraitInfos.xml` の `TraitInfo` に追加したタグのうち、AI の態度・ほかの文明の情報・接触前の諜報・属国・取引・ユニットの貸与・不可侵条約と開戦・バチカン宮殿や国連の決議に関するものです（スキーマは `CIV4CivilizationsSchema.xml`）。タグはすべて省略でき、書かなければ 0・false・空のリストになります。タグはスキーマの順に書きます。志向の章に共通のルール（すべての志向の値が合計される）は `trait-economy.md` と同じです。
 
 外交に関するほかのタグは別の章にあります。`iAttitudeChange` と `PeaceAnger` は `trait-rules.md`、`Reveal/Bonuses` は `trait-territory.md`、取引の能力（`bTechTrading` など）は `trait-rules.md` のノード `Abilities`、スパイは `espionage.md` です。
 
@@ -238,6 +238,51 @@
 - 最後に要求されたターンは保存されます。要求の内容と、拒否したときの宣戦は元のゲームどおりです。
 - 説明文に 1 行出ます。
 - Python: `CvTraitInfo.getTributeDemandTurns()`、`CyPlayer.getTributeDemandTurns()`（調整後）・`isTributeDemandWaiting()`。
+
+## 戦争と平和
+
+### TraitInfo/iNonAggressionTurns
+
+- 値: int（ターン）。標準の速度での値で、ゲーム速度の `iGrowthPercent` で調整します。省略すると 0 で、条約は結べません。
+- このプレイヤーは、外交の取引でほかの文明と「相互不可侵条約」を結べます。結ぶと、そのターン数の間、どちらの側も相手に宣戦布告できません。取引の画面では見出し「条約」の下に「相互不可侵条約（20 ターン）」と出て、相互通行条約と同じように両方の側に同時に置かれます。
+- どちらか片方が志向を持っていれば結べます。両方が持つときは、長い方のターン数です。
+- 技術は要らず、出会ったときから結べます。次のときは結べません: 戦争中、すでに条約がある、どちらかが属国、同じチーム、開戦も和平も変えられないゲームオプション。
+- 元のゲームの和平条約と同じ仕組みなので、宣戦できるかを確かめるものすべてに効きます（AI の宣戦、参戦の依頼、イベント、十字軍、`ProvokeWar` など）。防衛協定の相手が攻撃されても、攻撃した側と条約があれば参戦しません。
+- ターン数が過ぎると自動で終わり、もう一度結べます。それまでは、どちらからも破棄できません。ほかの品目と一緒に取引しても条約だけは別の取引になるので、条約が終わってもほかの品目は残ります。
+- どちらかがほかの文明の属国になると、条約は消えます。元のゲームが宣戦の可否を確かめずに起こす戦争（宗主国の戦争に加わるときなど）も止められず、そのときも消えます。
+- **AI:** 受けるかどうかは態度と軍事力で決まります。満足以上なら受けます。用心なら、自分の軍事力が相手の 1.5 倍を超えるときだけ断ります。不満なら、相手の軍事力が自分の 1.1 倍以上のときだけ受けます。激怒なら断ります。最大の敵と、戦争を計画している相手のものも断ります。AI のほうから持ちかけることもあります（どこかと戦争をしているか計画しているとき、態度が満足以上のとき、相手の軍事力が自分の 1.1 倍以上のとき。1 ターンに 1/20 の確率）。
+- 指導者名のツールチップに「相互不可侵条約: あと 12 ターン」と出ます。結んだことは、両方の文明を知るプレイヤーにメッセージで伝わります。
+- 説明文に 1 行出ます。
+- Python: `CvTraitInfo.getNonAggressionTurns()`、`CyPlayer.getNonAggressionTurns(ePlayer)`（今結んだときのターン数）、`CyTeam.getNonAggressionTurnsLeft(eTeam)`・`isNonAggressionPact(eTeam)`。取引の品目は `TradeableItems.TRADE_NON_AGGRESSION` です。
+
+```xml
+<iNonAggressionTurns>20</iNonAggressionTurns>
+```
+
+### TraitInfo/ProvokeWar
+
+AI の文明を挑発して、こちらに宣戦布告させる能力です。3 つのタグを持つノードです。
+
+| タグ | 意味 |
+|---|---|
+| `bProvokeWar` | 1 で有効。 |
+| `OptionText` | 会話の選択肢のテキストキー。省略すると「挑発して、宣戦布告させる。（相手から開戦）」。 |
+| `MessageText` | 宣戦布告のときに出すメッセージのテキストキー。`%s1` がこのプレイヤー、`%s2` が相手の名前。省略すると「〜が〜を挑発し、宣戦布告させました！」。 |
+
+- AI の指導者との会話で「話題を変えよう...」を選ぶと、この選択肢が出ます。選ぶと、その文明はすぐにこちらへ宣戦布告します。費用も、回数や間隔の制限もありません。
+- 宣戦したのは相手なので、元のゲームの規則がそのまま働きます。こちらの防衛協定の相手は参戦し、相手の防衛協定は破棄され、宣戦した側への態度の悪化は相手に付きます。相手の属国も参戦します。
+- 相手が宣戦布告できないときは、選択肢が出ません（和平条約の間、相互不可侵条約の間、すでに戦争中など）。人間のプレイヤー、属国、蛮族には使えず、自分が属国の間も使えません。
+- **AI:** この志向を持つ AI は、戦争を始めるとき、自分から宣戦布告する代わりにこれを使います。使えない相手（人間など）には、ふつうに宣戦布告します。
+- 説明文に、`OptionText` の文で始まる 1 行が出ます。
+- Python: `CvTraitInfo.isProvokeWar()`・`getProvokeWarOptionText()`・`getProvokeWarMessageText()`、`CyPlayer.canProvokeWar(eTarget)`・`provokeWar(eTarget)`・`getProvokeWarOptionKey()`。
+
+```xml
+<ProvokeWar>
+	<bProvokeWar>1</bProvokeWar>
+	<OptionText>TXT_KEY_TRAIT_EXAMPLE_INSULT</OptionText>
+	<MessageText>TXT_KEY_TRAIT_EXAMPLE_INSULT_MESSAGE</MessageText>
+</ProvokeWar>
+```
 
 ## 決議（バチカン宮殿・国連）
 

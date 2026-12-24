@@ -108,4 +108,5 @@ These are described with their tags:
 | `CyCity.unsettleGreatPerson(eSpecialist)`, `hurryGreatPeople()` | [trait-economy.md](trait-economy.md) |
 | `CyGame.changeForceCivicCount(eCivic, iChange)` | [improvement-civic.md](improvement-civic.md) |
 | `CyPlayer.ignoreEvent(iEventTriggeredId)` | [trait-rules.md](trait-rules.md) |
+| `CyPlayer.provokeWar(eTarget)` (the AI `eTarget` declares war on this player) | [trait-diplomacy.md](trait-diplomacy.md) |
 | `CyUnit.cast(iSpell)`, `setHasCasted(bValue)`, `setDuration(iValue)`, `changeDuration(iChange)` | [spell.md](spell.md) |

@@ -82,6 +82,7 @@ public:
 	void parseActions(CvWStringBuffer& szBuffer, const CvActionList& kActions, const wchar* pcNewline);	// added by Trait Workshop: of a unit, a promotion, a building, a tech or a civic
 	void parseSpellHelp(CvWStringBuffer &szBuffer, SpellTypes eSpell, const wchar* pcNewline = NEWLINE);	// added by Trait Workshop (spells)
 	void setSpellHelp(CvWStringBuffer &szBuffer, SpellTypes eSpell, bool bCivilopediaText = false);	// added by Trait Workshop (spells)
+	void setNonAggressionHelp(CvWStringBuffer& szBuffer, TeamTypes eTeam);	// added by Trait Workshop (CvWarDiplomacy.cpp)
 	DllExport void parseCivicInfo(CvWStringBuffer &szBuffer, CivicTypes eCivic, bool bCivilopediaText = false, bool bPlayerContext = false, bool bSkipName = false);
 	DllExport void parsePlayerTraits(CvWStringBuffer &szBuffer, PlayerTypes ePlayer);
 	DllExport void parseLeaderHeadHelp(CvWStringBuffer &szBuffer, PlayerTypes eThisPlayer, PlayerTypes eOtherPlayer);

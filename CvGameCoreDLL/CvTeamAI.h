@@ -92,6 +92,12 @@ public:
 	int AI_defensivePactTradeVal(TeamTypes eTeam) const;
 	DenialTypes AI_defensivePactTrade(TeamTypes eTeam) const;
 
+	// iNonAggressionTurns and ProvokeWar of the traits (added by Trait Workshop, CvWarDiplomacy.cpp)
+	int AI_nonAggressionTradeVal(TeamTypes eTeam) const;
+	DenialTypes AI_nonAggressionTrade(TeamTypes eTeam) const;
+	bool AI_isNonAggressionWanted(TeamTypes eTeam) const;
+	bool AI_provokeWar(TeamTypes eTeam);
+
 	DenialTypes AI_permanentAllianceTrade(TeamTypes eTeam) const;
 
 	TeamTypes AI_getWorstEnemy() const;

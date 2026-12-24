@@ -5537,6 +5537,10 @@ public:
 	int getIndependenceCityGoldenAgePercent() const;		// Exposed to Python: FoundingOverlord/iCityGoldenAgePercent
 	int getIndependenceEliminateGoldenAgePercent() const;	// Exposed to Python: FoundingOverlord/iEliminateGoldenAgePercent
 	int getTributeDemandTurns() const;				// Exposed to Python: iTributeDemandTurns (added by Trait Workshop)
+	int getNonAggressionTurns() const;				// Exposed to Python: iNonAggressionTurns (added by Trait Workshop)
+	bool isProvokeWar() const;						// Exposed to Python: ProvokeWar/bProvokeWar (added by Trait Workshop)
+	const TCHAR* getProvokeWarOptionText() const;	// Exposed to Python: ProvokeWar/OptionText (added by Trait Workshop)
+	const TCHAR* getProvokeWarMessageText() const;	// Exposed to Python: ProvokeWar/MessageText (added by Trait Workshop)
 	int getGoldInterestPercent() const;				// Exposed to Python
 	int getGoldInterestMax() const;					// Exposed to Python
 	int getDebtTurns() const;						// Exposed to Python: iDebtTurns (added by Trait Workshop)
@@ -6049,6 +6053,10 @@ protected:
 	std::vector<CvString> m_aszFoundingOverlordCivilizations;
 	std::vector<int> m_aiFoundingOverlordCivilizations;
 	int m_iTributeDemandTurns;				// added by Trait Workshop
+	int m_iNonAggressionTurns;				// added by Trait Workshop
+	bool m_bProvokeWar;						// added by Trait Workshop
+	CvString m_szProvokeWarOptionText;		// added by Trait Workshop: a text key
+	CvString m_szProvokeWarMessageText;		// added by Trait Workshop: a text key
 
 	int m_iGoldInterestPercent;
 	int m_iGoldInterestMax;

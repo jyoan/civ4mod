@@ -3424,6 +3424,7 @@ void CvDLLWidgetData::parseContactCivHelp(CvWidgetDataStruct &widgetDataStruct, 
 			{
 				szBuffer.append(NEWLINE);
 				szBuffer.append(gDLL->getText("TXT_KEY_MISC_CANNOT_DECLARE_WAR"));
+				GAMETEXT.setNonAggressionHelp(szBuffer, GET_PLAYER((PlayerTypes)widgetDataStruct.m_iData1).getTeam());	// added by Trait Workshop
 			}
 		}
 	}
@@ -3701,6 +3702,9 @@ void CvDLLWidgetData::parseTradeItem(CvWidgetDataStruct &widgetDataStruct, CvWSt
 			break;
 		case TRADE_PEACE_TREATY:
 			szBuffer.append(gDLL->getText("TXT_KEY_TRADE_PEACE_TREATY", GC.getDefineINT("PEACE_TREATY_LENGTH")));
+			break;
+		case TRADE_NON_AGGRESSION:	// added by Trait Workshop
+			szBuffer.append(gDLL->getText("TXT_KEY_TRADE_NON_AGGRESSION", GET_PLAYER(eWhoFrom).getNonAggressionTurns(eWhoTo)));
 			break;
 		}
 

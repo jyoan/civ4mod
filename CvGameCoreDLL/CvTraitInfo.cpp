@@ -114,6 +114,8 @@ m_iIndependencePeaceGoldenAgePercent(0),
 m_iIndependenceCityGoldenAgePercent(0),
 m_iIndependenceEliminateGoldenAgePercent(0),
 m_iTributeDemandTurns(0),
+m_iNonAggressionTurns(0),
+m_bProvokeWar(false),
 m_iGoldInterestPercent(0),
 m_iGoldInterestMax(0),
 m_iDebtTurns(0),
@@ -1078,6 +1080,30 @@ int CvTraitInfo::getGoldInterestPercent() const
 int CvTraitInfo::getGoldInterestMax() const
 {
 	return m_iGoldInterestMax;
+}
+
+// iNonAggressionTurns (added by Trait Workshop): the player can make a non-aggression pact of this many turns in the trade screen
+// (CvWarDiplomacy.cpp)
+int CvTraitInfo::getNonAggressionTurns() const
+{
+	return m_iNonAggressionTurns;
+}
+
+// ProvokeWar (added by Trait Workshop): the player can make an AI declare war on it in the talk with its leader. The text keys of
+// the option of the talk and of the message to everyone (%s1 the player, %s2 the AI), empty for the ones of the mod
+bool CvTraitInfo::isProvokeWar() const
+{
+	return m_bProvokeWar;
+}
+
+const TCHAR* CvTraitInfo::getProvokeWarOptionText() const
+{
+	return m_szProvokeWarOptionText;
+}
+
+const TCHAR* CvTraitInfo::getProvokeWarMessageText() const
+{
+	return m_szProvokeWarMessageText;
 }
 
 // iDebtTurns (added by Trait Workshop): the treasury can go below 0, down to so many turns of the expenses (CvPlayer::getDebtLimit)
@@ -4093,6 +4119,15 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iAttitudeChange, "iAttitudeChange");
 	pXML->GetChildXmlValByName(&m_iDenounceAttitudeChange, "iDenounceAttitudeChange");
 	pXML->GetChildXmlValByName(&m_iTributeDemandTurns, "iTributeDemandTurns");
+	pXML->GetChildXmlValByName(&m_iNonAggressionTurns, "iNonAggressionTurns");
+	// ProvokeWar: bProvokeWar, OptionText, MessageText
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "ProvokeWar"))
+	{
+		pXML->GetChildXmlValByName(&m_bProvokeWar, "bProvokeWar");
+		pXML->GetChildXmlValByName(m_szProvokeWarOptionText, "OptionText");
+		pXML->GetChildXmlValByName(m_szProvokeWarMessageText, "MessageText");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
 
 	// Deals: bBuyCities, iCityValueModifier, iGoldLimitModifier, iGoldValueModifier
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Deals"))

@@ -108,4 +108,5 @@
 | `CyCity.unsettleGreatPerson(eSpecialist)`・`hurryGreatPeople()` | [trait-economy.md](trait-economy.md) |
 | `CyGame.changeForceCivicCount(eCivic, iChange)` | [improvement-civic.md](improvement-civic.md) |
 | `CyPlayer.ignoreEvent(iEventTriggeredId)` | [trait-rules.md](trait-rules.md) |
+| `CyPlayer.provokeWar(eTarget)`（AI の `eTarget` がこのプレイヤーに宣戦布告する） | [trait-diplomacy.md](trait-diplomacy.md) |
 | `CyUnit.cast(iSpell)`・`setHasCasted(bValue)`・`setDuration(iValue)`・`changeDuration(iChange)` | [spell.md](spell.md) |
