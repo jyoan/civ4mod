@@ -469,6 +469,11 @@ public:
 	bool isMarried(int /*PlayerTypes*/ ePlayer);	// added by Trait Workshop
 	int getMarriageTurns(int /*PlayerTypes*/ ePlayer);	// added by Trait Workshop
 	int getFarthestVoyage();	// added by Trait Workshop
+	int /*PlayerTypes*/ getUnionPlayer();	// added by Trait Workshop
+	bool isUnionHead();	// added by Trait Workshop
+	bool isUnionHuman();	// added by Trait Workshop
+	bool isUnionLinked();	// added by Trait Workshop
+	int getUnionBonus(int /*BonusTypes*/ eBonus);	// added by Trait Workshop
 	bool isReexport();	// added by Trait Workshop
 	int getBuildingProductionCost(int /*BuildingTypes*/ eBuilding);	// added by Trait Workshop
 	int getSmuggledBonus(int /*BonusTypes*/ eBonus);	// added by Trait Workshop

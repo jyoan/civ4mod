@@ -91,10 +91,10 @@ static bool isCivilizationInGame(CivilizationTypes eCiv)
 }
 
 // FoundingVassal of the traits (added by Trait Workshop): the starting plot of the new AI. A plot within iRange of pCity (at
-// least 3 away when iRange allows it, out of the borders that grow soon), on land of the same area, passable, not owned,
+// least iMinRange away when iRange allows it, 3 is out of the borders that grow soon), on land of the same area, passable, not owned,
 // without units and goody huts. With eNewPlayer, the plot with the best AI_foundValue of that player as a starting
 // location, or NULL when no plot has a value. With NO_PLAYER, the nearest such plot (any plot will do for the units)
-CvPlot* CvPlayer::findFoundingVassalPlot(const CvCity* pCity, int iRange, PlayerTypes eNewPlayer) const
+CvPlot* CvPlayer::findFoundingVassalPlot(const CvCity* pCity, int iRange, PlayerTypes eNewPlayer, int iMinRange) const
 {
 	CvPlot* pLoopPlot;
 	CvPlot* pBestPlot;
@@ -106,7 +106,7 @@ CvPlot* CvPlayer::findFoundingVassalPlot(const CvCity* pCity, int iRange, Player
 
 	pBestPlot = NULL;
 	iBestValue = 0;
-	iMinDistance = std::min(3, iRange);
+	iMinDistance = std::min(iMinRange, iRange);
 
 	for (iDX = -iRange; iDX <= iRange; iDX++)
 	{
@@ -183,8 +183,8 @@ PlayerTypes CvPlayer::findJoiningPlayerSlot() const
 }
 
 // FoundingVassal and FoundingOverlord of the traits (added by Trait Workshop): the civilization and the leader of a new AI. False
-// when none is left
-bool CvPlayer::chooseJoiningCivAndLeader(CivilizationTypes eTagCiv, const std::vector<int>& aiCandidates, LeaderHeadTypes eTagLeader, CivilizationTypes& eCiv, LeaderHeadTypes& eLeader) const
+// when none is left. With bAllowUsedCiv (PersonalUnion) the civilization of the tag may be in the game already
+bool CvPlayer::chooseJoiningCivAndLeader(CivilizationTypes eTagCiv, const std::vector<int>& aiCandidates, LeaderHeadTypes eTagLeader, CivilizationTypes& eCiv, LeaderHeadTypes& eLeader, bool bAllowUsedCiv) const
 {
 	int iValue;
 	int iBestValue;
@@ -193,7 +193,7 @@ bool CvPlayer::chooseJoiningCivAndLeader(CivilizationTypes eTagCiv, const std::v
 	// The civilization and the leader: the ones of the tag when no player has used them (any pair is allowed), otherwise
 	// chosen as for a colony (CvPlayer::getSplitEmpireLeaders: an unused civilization, the DerivativeCiv first)
 	eCiv = eTagCiv;
-	if (eCiv != NO_CIVILIZATION && (eCiv == GC.getDefineINT("BARBARIAN_CIVILIZATION") || isCivilizationInGame(eCiv)))
+	if (eCiv != NO_CIVILIZATION && (eCiv == GC.getDefineINT("BARBARIAN_CIVILIZATION") || (!bAllowUsedCiv && isCivilizationInGame(eCiv))))
 	{
 		eCiv = NO_CIVILIZATION;
 	}
@@ -325,9 +325,13 @@ bool CvPlayer::isReservedLeader(LeaderHeadTypes eLeader)
 	return true;
 }
 
+// Added by Trait Workshop: set by initJoiningPlayer while the new player is made
+static bool g_bJoiningPlayer = false;
+
 // Added by Trait Workshop: with Lead Any Civ, the game (the exe) may give a random AI a reserved leader (isReservedLeader) that
 // its civilization does not have. Called by CvPlayer::init before the leader is used: the leader becomes a random unused
-// one, a leader of the civilization first. Humans keep the leader they chose
+// one, a leader of the civilization first. Humans keep the leader they chose, and the AIs of initJoiningPlayer the one
+// of the trait (g_bJoiningPlayer)
 void CvPlayer::replaceReservedLeader()
 {
 	std::vector<LeaderHeadTypes> aeCandidates;
@@ -336,7 +340,7 @@ void CvPlayer::replaceReservedLeader()
 	int iI, iJ, iPass;
 
 	eLeader = getLeaderType();
-	if (!GC.getGameINLINE().isOption(GAMEOPTION_LEAD_ANY_CIV) || isBarbarian() || GC.getInitCore().getHuman(getID()))
+	if (g_bJoiningPlayer || !GC.getGameINLINE().isOption(GAMEOPTION_LEAD_ANY_CIV) || isBarbarian() || GC.getInitCore().getHuman(getID()))
 	{
 		return;
 	}
@@ -406,7 +410,9 @@ void CvPlayer::initJoiningPlayer(PlayerTypes eNewPlayer, CivilizationTypes eCiv,
 
 	// The own difficulty of an AI (a recycled slot may keep the one of a human)
 	GC.getInitCore().setHandicap(eNewPlayer, (HandicapTypes)GC.getDefineINT("STANDARD_HANDICAP"));
+	g_bJoiningPlayer = true;	// replaceReservedLeader
 	GC.getGameINLINE().addPlayer(eNewPlayer, eLeader, eCiv);
+	g_bJoiningPlayer = false;
 	GC.getInitCore().setLeaderName(eNewPlayer, GC.getLeaderHeadInfo(eLeader).getTextKeyWide());
 
 	CvPlayer& kNewPlayer = GET_PLAYER(eNewPlayer);
@@ -416,24 +422,24 @@ void CvPlayer::initJoiningPlayer(PlayerTypes eNewPlayer, CivilizationTypes eCiv,
 	kNewPlayer.initFreeState();	// the starting gold
 }
 
-// FoundingVassal/bVassalState and FoundingOverlord of the traits (added by Trait Workshop): the free techs of the start of the
-// game (as CvGame::initFreeState) for a new AI with a team of its own: of the difficulty, the eras before the start era and
-// the civilization
-static void giveStartingTechs(const CvPlayer& kNewPlayer)
+// FoundingVassal/bVassalState, FoundingOverlord and PersonalUnion of the traits (added by Trait Workshop): the free techs of the
+// start of the game (as CvGame::initFreeState) for a player that joins during the game: of the difficulty, the eras before
+// the start era and the civilization
+void CvPlayer::addStartingTechs()
 {
 	const CvGame& kGame = GC.getGameINLINE();
-	CvTeam& kNewTeam = GET_TEAM(kNewPlayer.getTeam());
+	CvTeam& kTeam = GET_TEAM(getTeam());
 	bool bValid;
 	int iI;
 
 	for (iI = 0; iI < GC.getNumTechInfos(); iI++)
 	{
-		bValid = (GC.getHandicapInfo(kGame.getHandicapType()).isFreeTechs(iI) || GC.getHandicapInfo(kNewPlayer.getAIHandicapType()).isAIFreeTechs(iI));
+		bValid = (GC.getHandicapInfo(kGame.getHandicapType()).isFreeTechs(iI) || (!isHuman() && GC.getHandicapInfo(getAIHandicapType()).isAIFreeTechs(iI)));
 		bValid = bValid || kGame.isStartEraTech((TechTypes)iI);
-		bValid = bValid || GC.getCivilizationInfo(kNewPlayer.getCivilizationType()).isCivilizationFreeTechs(iI);
-		if (bValid && !kNewTeam.isHasTech((TechTypes)iI))
+		bValid = bValid || GC.getCivilizationInfo(getCivilizationType()).isCivilizationFreeTechs(iI);
+		if (bValid && !kTeam.isHasTech((TechTypes)iI))
 		{
-			kNewTeam.setHasTech((TechTypes)iI, true, NO_PLAYER, false, false);
+			kTeam.setHasTech((TechTypes)iI, true, NO_PLAYER, false, false);
 		}
 	}
 }
@@ -511,7 +517,7 @@ void CvPlayer::doFoundingVassal(CvCity* pCity)
 	if (bVassalState)
 	{
 		// As a colony: this player is the parent, and the agreement is a saved deal (CvTeam::assignVassal, as in doFoundingOverlord)
-		giveStartingTechs(kNewPlayer);
+		kNewPlayer.addStartingTechs();
 		kNewPlayer.setParent(getID());
 		GET_TEAM(getTeam()).meet(kNewPlayer.getTeam(), false);
 		GET_TEAM(getTeam()).assignVassal(kNewPlayer.getTeam(), false);
@@ -718,7 +724,7 @@ void CvPlayer::doFoundingOverlord(CvCity* pCity)
 	CvPlayer& kNewPlayer = GET_PLAYER(eNewPlayer);
 	eNewTeam = kNewPlayer.getTeam();
 
-	giveStartingTechs(kNewPlayer);
+	kNewPlayer.addStartingTechs();
 
 	pStartPlot = findFoundingOverlordPlot(pCity, eNewPlayer);
 	if (pStartPlot == NULL)

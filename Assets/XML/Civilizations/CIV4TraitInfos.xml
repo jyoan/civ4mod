@@ -2839,6 +2839,20 @@
 				<bVassalState>1</bVassalState>
 			</FoundingVassal>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_PERSONAL_UNION</Type>
+			<Description>TXT_KEY_TRAIT_TEST_PERSONAL_UNION</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_PERSONAL_UNION_SHORT</ShortDescription>
+			<PersonalUnion>
+				<CivilizationType>CIVILIZATION_HOLY_ROMAN</CivilizationType>
+				<LeaderType>LEADER_CHARLEMAGNE</LeaderType>
+				<iRange>7</iRange>
+				<iMinRange>4</iMinRange>
+				<bPlayBoth>1</bPlayBoth>
+				<bShareGold>1</bShareGold>
+				<bShareBonuses>1</bShareBonuses>
+			</PersonalUnion>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
 			<Type>TRAIT_BUSHIDO</Type>

@@ -3369,4 +3369,31 @@
 		<Spanish>Test Leader (Joining Vassal)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#25351;&#23566;&#32773;&#65288;&#21442;&#21152;&#12377;&#12427;&#23646;&#22269;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_PERSONAL_UNION</Tag>
+		<English>Test Trait (Personal Union)</English>
+		<French>Test Trait (Personal Union)</French>
+		<German>Test Trait (Personal Union)</German>
+		<Italian>Test Trait (Personal Union)</Italian>
+		<Spanish>Test Trait (Personal Union)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#21516;&#21531;&#36899;&#21512;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_PERSONAL_UNION_SHORT</Tag>
+		<English>TPU</English>
+		<French>TPU</French>
+		<German>TPU</German>
+		<Italian>TPU</Italian>
+		<Spanish>TPU</Spanish>
+		<Japanese>&#26908; &#21516;&#21531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_TEST_PERSONAL_UNION</Tag>
+		<English>Test Leader (Personal Union)</English>
+		<French>Test Leader (Personal Union)</French>
+		<German>Test Leader (Personal Union)</German>
+		<Italian>Test Leader (Personal Union)</Italian>
+		<Spanish>Test Leader (Personal Union)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#25351;&#23566;&#32773;&#65288;&#21516;&#21531;&#36899;&#21512;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

@@ -106,6 +106,7 @@ public:
 	void addFreeUnitAI(UnitAITypes eUnitAI, int iCount);
 	void addFreeUnit(UnitTypes eUnit, UnitAITypes eUnitAI = NO_UNITAI);
 	void addStartingUnits();	// added by Trait Workshop: the part of initFreeUnits without Advanced Start
+	void addStartingTechs();	// added by Trait Workshop: for a player that joins during the game
 
 	int startingPlotRange() const;																																									// Exposed to Python
 	bool startingPlotWithinRange(CvPlot* pPlot, PlayerTypes ePlayer, int iRange, int iPass) const;									// Exposed to Python
@@ -425,9 +426,28 @@ public:
 	HandicapTypes getAIHandicapType() const;	// Exposed to Python (added by Trait Workshop): the difficulty of the AI modifiers
 	bool isFoundingVassal() const;				// Exposed to Python (added by Trait Workshop): joined the team by FoundingVassal
 	void doFoundingVassal(CvCity* pCity);		// FoundingVassal of the traits (added by Trait Workshop)
-	CvPlot* findFoundingVassalPlot(const CvCity* pCity, int iRange, PlayerTypes eNewPlayer) const;
+	// PersonalUnion of the traits (added by Trait Workshop, CvPersonalUnion.cpp)
+	void doPersonalUnion(CvCity* pCity);
+	void endPersonalUnion();
+	void endUnionHuman();
+	PlayerTypes getUnionPlayer() const;			// Exposed to Python: the other civilization of the union, or NO_PLAYER
+	bool isUnionHead() const;					// Exposed to Python: the one with the trait
+	bool isUnionHuman() const;					// Exposed to Python: a human plays both
+	bool isUnionLinked() const;					// Exposed to Python: a trade network connects the two capitals
+	bool isUnionSecondTurn() const;
+	bool isUnionWaiting() const;
+	int getNextTurnPlayer() const;
+	void startPersonalUnionTurn(bool bDoTurn);
+	void updatePersonalUnion();
+	bool hasUnionFlag(bool (CvTraitInfo::*pGetter)() const) const;
+	int getUnionGold() const;
+	void payFromUnionGold();
+	int getUnionBonus(BonusTypes eBonus) const;	// Exposed to Python
+	void setUnionBonuses(const std::vector<int>& aiBonuses);
+	void updateUnionBonuses(bool bShare);
+	CvPlot* findFoundingVassalPlot(const CvCity* pCity, int iRange, PlayerTypes eNewPlayer, int iMinRange = 3) const;
 	PlayerTypes findJoiningPlayerSlot() const;	// FoundingVassal and FoundingOverlord (added by Trait Workshop)
-	bool chooseJoiningCivAndLeader(CivilizationTypes eTagCiv, const std::vector<int>& aiCandidates, LeaderHeadTypes eTagLeader, CivilizationTypes& eCiv, LeaderHeadTypes& eLeader) const;
+	bool chooseJoiningCivAndLeader(CivilizationTypes eTagCiv, const std::vector<int>& aiCandidates, LeaderHeadTypes eTagLeader, CivilizationTypes& eCiv, LeaderHeadTypes& eLeader, bool bAllowUsedCiv = false) const;
 	void initJoiningPlayer(PlayerTypes eNewPlayer, CivilizationTypes eCiv, LeaderHeadTypes eLeader, HandicapTypes eAIHandicap);
 	static bool isReservedLeader(LeaderHeadTypes eLeader);	// added by Trait Workshop: a leader of no playable civilization
 	void replaceReservedLeader();	// added by Trait Workshop: Lead Any Civ gave a reserved leader to an AI at the start
@@ -1665,6 +1685,12 @@ protected:
 	int m_iPeaceAngerTimes100;
 	CvActionRecordList m_kActionRecords;	// added by Trait Workshop: the counts of the Actions (CvActions.cpp)
 	int m_iFarthestVoyage;	// added by Trait Workshop: getFarthestVoyage()
+	// PersonalUnion of the traits (added by Trait Workshop)
+	bool m_bPersonalUnionDone;
+	bool m_bUnionHead;
+	bool m_bUnionHuman;
+	bool m_bUnionLinked;		// at the start of the last turn, for the message
+	PlayerTypes m_eUnionPlayer;
 	std::vector<CvHireWar> m_aHireWars;	// added by Trait Workshop: the contracts of HireWar of the traits (CvWarDiplomacy.cpp)
 	std::vector<CvMarriage> m_aMarriages;	// added by Trait Workshop: Marriage of the traits (CvMarriage.cpp)
 	int m_iNumUnitsKilled;		// added by Trait Workshop: iMinUnitsKilled of ConditionalFreeTraits
@@ -1773,6 +1799,7 @@ protected:
 	int* m_paiBonusImport;
 	int* m_paiBarbarianBonus;	// the resources of the barbarian cities (Barbarian/bUseBonuses; added by Trait Workshop)
 	int* m_paiSmuggledBonus;	// the resources brought home by the missions with SmuggleBonuses (added by Trait Workshop)
+	int* m_paiUnionBonus;		// the resources of the other civilization of a personal union (PersonalUnion; added by Trait Workshop)
 	int* m_paiEraYear;			// the game year in which the player entered each era, MIN_INT when not yet (added by Trait Workshop)
 	int* m_paiImprovementCount;
 	int* m_paiFreeTraitCount;				// traits given during the game (added by Trait Workshop)

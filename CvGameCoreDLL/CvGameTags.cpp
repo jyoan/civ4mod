@@ -182,6 +182,8 @@ void CvGame::startObserveMode()
 		CvTeam& kTeam = GET_TEAM(getActiveTeam());
 		int iI;
 
+		kPlayer.endUnionHuman();	// PersonalUnion of the traits: an AI plays the other civilization from now on
+
 		m_bObserveMode = true;
 		m_bObserveContinuous = false;
 

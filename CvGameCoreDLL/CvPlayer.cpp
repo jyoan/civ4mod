@@ -2576,7 +2576,7 @@ void CvPlayer::updateHuman()
 	}
 	else
 	{
-		m_bHuman = GC.getInitCore().getHuman(getID());
+		m_bHuman = (GC.getInitCore().getHuman(getID()) || m_bUnionHuman);	// m_bUnionHuman added by Trait Workshop: PersonalUnion of the traits
 	}
 }
 
@@ -3936,6 +3936,13 @@ bool CvPlayer::canContact(PlayerTypes ePlayer) const
 
 	// added by Trait Workshop
 	if (isObserver() || GET_PLAYER(ePlayer).isObserver())
+	{
+		return false;
+	}
+
+	// PersonalUnion of the traits (added by Trait Workshop): a human does not talk to himself,
+	// and the others speak to the one that the human plays at the moment
+	if ((isUnionHuman() && ePlayer == getUnionPlayer()) || GET_PLAYER(ePlayer).isUnionWaiting())
 	{
 		return false;
 	}
@@ -5643,6 +5650,7 @@ void CvPlayer::found(int iX, int iY)
 
 	doFoundingVassal(pCity);	// FoundingVassal of the traits (added by Trait Workshop): only for the first city
 	doFoundingOverlord(pCity);	// FoundingOverlord of the traits (added by Trait Workshop): only for the first city
+	doPersonalUnion(pCity);		// PersonalUnion of the traits (added by Trait Workshop): only for the first city
 
 }
 
@@ -8414,7 +8422,7 @@ void CvPlayer::changeTotalLandScored(int iChange)
 
 int CvPlayer::getGold() const
 {
-	return m_iGold;
+	return m_iGold + getUnionGold();	// getUnionGold added by Trait Workshop: PersonalUnion of the traits
 }
 
 
@@ -8422,7 +8430,8 @@ void CvPlayer::setGold(int iNewValue)
 {
 	if (getGold() != iNewValue)
 	{
-		m_iGold = iNewValue;
+		m_iGold = iNewValue - getUnionGold();	// changed by Trait Workshop: PersonalUnion of the traits, 0 without it
+		payFromUnionGold();
 
 		if (getID() == GC.getGameINLINE().getActivePlayer())
 		{
@@ -10382,6 +10391,8 @@ void CvPlayer::setAlive(bool bNewValue)
 			gDLL->endMPDiplomacy();
 			gDLL->endDiplomacy();
 
+			endPersonalUnion();	// PersonalUnion of the traits (added by Trait Workshop)
+
 			if (!isHuman())
 			{
 				gDLL->closeSlot(getID());
@@ -10554,6 +10565,8 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 				GC.getGameINLINE().setActivePlayer(getID());
 			}
 
+			startPersonalUnionTurn(bDoTurn);	// PersonalUnion of the traits (added by Trait Workshop)
+
 			GC.getGameINLINE().changeNumGameTurnActive(1);
 
 			if (bDoTurn)
@@ -10636,6 +10649,7 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 					{
 						doTurn();
 					}
+					GC.getGameINLINE().updateUnionActivePlayer();	// PersonalUnion of the traits (added by Trait Workshop)
 
 					if ((GC.getGameINLINE().isPbem() || GC.getGameINLINE().isHotSeat()) && isHuman() && GC.getGameINLINE().countHumanPlayersAlive() > 1)
 					{
@@ -10658,7 +10672,7 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 					}
 					else
 					{
-						for (iI = (getID() + 1); iI < MAX_PLAYERS; iI++)
+						for (iI = getNextTurnPlayer(); iI < MAX_PLAYERS; iI++)	// changed by Trait Workshop: from getID() + 1
 						{
 							if (GET_PLAYER((PlayerTypes)iI).isAlive())
 							{

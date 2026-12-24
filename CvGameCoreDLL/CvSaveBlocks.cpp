@@ -37,6 +37,8 @@ void CvPlayer::constructTraitWorkshop()
 
 	m_paiBarbarianBonus = NULL;
 	m_paiSmuggledBonus = NULL;
+	m_paiUnionBonus = NULL;
+	m_bUnionHuman = false;
 	m_paiEraYear = NULL;
 	m_paiFreeTraitCount = NULL;
 	m_bHeldTraitsDirty = true;
@@ -89,6 +91,11 @@ void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 	m_aHireWars.clear();	// HireWar of the traits (added by Trait Workshop)
 	m_aMarriages.clear();	// Marriage of the traits (added by Trait Workshop)
 	m_iFarthestVoyage = 0;	// PyOnFarthestVoyage of the traits (added by Trait Workshop)
+	m_bPersonalUnionDone = false;	// PersonalUnion of the traits (added by Trait Workshop)
+	m_bUnionHead = false;
+	m_bUnionHuman = false;
+	m_bUnionLinked = false;
+	m_eUnionPlayer = NO_PLAYER;
 	m_iNumCitiesConquered = 0;
 	m_eLastConqueror = NO_PLAYER;
 	m_iRandomBasicTraitTurn = -1;
@@ -146,6 +153,13 @@ void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 		for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
 		{
 			m_paiSmuggledBonus[iI] = 0;
+		}
+
+		FAssertMsg(m_paiUnionBonus==NULL, "about to leak memory, CvPlayer::m_paiUnionBonus");
+		m_paiUnionBonus = new int [GC.getNumBonusInfos()];
+		for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
+		{
+			m_paiUnionBonus[iI] = 0;
 		}
 
 		FAssertMsg(m_paiFreeTraitCount==NULL, "about to leak memory, CvPlayer::m_paiFreeTraitCount");
@@ -234,6 +248,8 @@ void CvPlayer::uninitTraitWorkshop()
 {
 	SAFE_DELETE_ARRAY(m_paiBarbarianBonus);
 	SAFE_DELETE_ARRAY(m_paiSmuggledBonus);
+	SAFE_DELETE_ARRAY(m_paiUnionBonus);
+	m_bUnionHuman = false;	// before updateHuman of reset
 	SAFE_DELETE_ARRAY(m_paiEraYear);
 	SAFE_DELETE_ARRAY(m_paiFreeTraitCount);
 	m_aeHeldTraits.clear();
@@ -253,7 +269,7 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 9;
+	uint uiFlag = 10;
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Traits given during the game (FreeTraits, ConditionalFreeTraits, temporary and random traits, the counters)
@@ -366,6 +382,14 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 
 	// PyOnFarthestVoyage of the traits (uiFlag 9)
 	pStream->Write(m_iFarthestVoyage);
+
+	// PersonalUnion of the traits (uiFlag 10)
+	pStream->Write(m_bPersonalUnionDone);
+	pStream->Write(m_bUnionHead);
+	pStream->Write(m_bUnionHuman);
+	pStream->Write(m_bUnionLinked);
+	pStream->Write(m_eUnionPlayer);
+	pStream->Write(GC.getNumBonusInfos(), m_paiUnionBonus);
 }
 
 void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
@@ -527,6 +551,18 @@ void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
 	if (uiFlag > 8)
 	{
 		pStream->Read(&m_iFarthestVoyage);
+	}
+
+	// PersonalUnion of the traits
+	if (uiFlag > 9)
+	{
+		pStream->Read(&m_bPersonalUnionDone);
+		pStream->Read(&m_bUnionHead);
+		pStream->Read(&m_bUnionHuman);
+		pStream->Read(&m_bUnionLinked);
+		pStream->Read((int*)&m_eUnionPlayer);
+		pStream->Read(GC.getNumBonusInfos(), m_paiUnionBonus);
+		updateHuman();
 	}
 
 	// Not saved: the traits held are counted again

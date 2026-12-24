@@ -266,6 +266,36 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 - Python から（2026-12-17。V3 の段階 B）: `CyPlayer.setIndependenceMaster(eMaster, iPeacePercent, iCityPercent, iEliminatePercent)` で、どの属国も今の宗主国を独立戦争の相手にできる（状態 1。上の仕組みがそのまま働く）。黄金期の 3 つの % はプレイヤーに保存し（v3 の保存ブロックの `CvPlayer` の 2）、-1 なら `FoundingOverlord` を持つ志向の値（`endIndependenceWar`）。`declareIndependence()` はすぐ独立戦争を宣言する（`canDeclareWar` の時期の制限を通らない）。共通関数 `setIndependenceMaster(pPlayer, ...)`（`docs/tags/trait-hooks.md`）。
 - AI のアメリカは要求にいつも応じ、自分から属国を抜けない（AI の段階で判断コードが要る）。
 
+## `TraitInfo/PersonalUnion`（`CivilizationType`・`LeaderType`・`iRange`・`iMinRange`・`bPlayBoth`・`bShareGold`・`bShareBonuses`）
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-24（カルロス1世＝カール5世の同君連合用）。
+- 最初の都市を建てると、別の文明がその近くでゲームに参加し、同じチームになる。`bPlayBoth` 1 なら、人間はその文明の手番も自分で動かす。
+- すべて省略可（ノードを書けば有効）。`iRange` は省略時 5、`iMinRange` は省略時 3。
+- **発動**: `CvPlayer::found` の最後、`doFoundingOverlord` の次の `doPersonalUnion`（`CvPersonalUnion.cpp`）。1 プレイヤーにつき 1 回（`m_bPersonalUnionDone`）。複数の志向が持つときは番号の小さい志向。志向を持つ側を「主」（`isUnionHead`）、参加した側を「相手」と呼ぶ。
+- 何も起きないとき: 空きの枠がない、指導者が残っていない、`iRange` 以内に置ける場所がない。
+- **文明と指導者**: `FoundingVassal` と同じ `chooseJoiningCivAndLeader`。ただし `CivilizationType` の文明は、すでにゲームにいても参加する（`bAllowUsedCiv`。シャルルマーニュの神聖ローマがいても、カール5世の神聖ローマが加わる）。指導者は、ゲームにいなければ `LeaderType`。
+- **場所**: `FoundingVassal` と同じ（`findFoundingVassalPlot`）。最初の都市から `iMinRange` 以上離れたタイルを選び、なければ 3 以上に緩める。
+- **相手の文明の能力**: 減らさない。相手の `FoundingVassal`・`FoundingOverlord` も働く（ほかの参加した AI では働かない）。相手の `PersonalUnion` だけは働かない。
+- **技術と研究**: 開始時の無料の技術を与えてから（`addStartingTechs`）、チームに加える（`CvTeam::addTeam`）。普通のチームと同じく、研究は共同で、技術のコストは +`TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER`%。`FoundingVassal` のように数から外すことはしない。
+- **2 つの手番**（`bPlayBoth`、`m_bUnionHuman`）: 人間のシングルプレイだけ。ホットシート・ネットワークのゲームと、AI が志向を持つときは、相手を AI が動かす。
+  - 相手は DLL では人間（`CvPlayer::updateHuman`）。枠（`SlotStatus`）は AI のままなので、exe から見た人間は 1 人。難易度は人間と同じ。
+  - 手番の順は、主 → 相手 → ほかの文明（`getNextTurnPlayer`、`CvGame::doTurn` の `isUnionSecondTurn`）。
+  - 画面の `ActivePlayer` は、相手の手番だけ相手に替わり、ほかの文明の手番の間は主に戻る（`CvGame::updateUnionActivePlayer`）。切り替えは BtS の `CvGame::setActivePlayer(eNew, true)`（ホットシートと同じ処理。パスワードは聞かない）。
+  - 手番の始めに、カメラを首都へ動かし、「～（文明）の手番」と出す。
+  - 相手の手番でセーブしたゲームを読むと、`CvGame::read` は枠が人間の側（主）を選ぶので、`CvGame::update` が相手に切り替える。
+  - AI からの会話は、そのとき画面にいる側にだけ開く（`canContact` の `isUnionWaiting`）。AI は自分の手番で話しかけるので、ふつうは主に来る。相手の側から AI に話しかけることはできる。主と相手は会話しない。
+  - どちらかが滅ぶと、残ったほうだけで続く（`setAlive` の `endPersonalUnion`。主が滅んだら、相手の枠を人間にする）。
+  - AI 観戦モードを始めると、相手は AI になる（`endUnionHuman`）。
+- **接続**（`isUnionLinked`）: 主の首都と相手の首都が交易網でつながっている（`CvPlot::isConnectedTo`）。つながった・切れたときは、手番の始めにメッセージ。
+- **`bShareGold`**: 国庫は 2 つのまま。つながっている間、`CvPlayer::getGold` は 2 つの合計を返す。支払いは自分の国庫が先で、足りない分を相手の国庫から出す（`setGold` の `payFromUnionGold`）。収入は自分の国庫に入る。
+- **`bShareBonuses`**: つながっている間、2 つの首都の交易網の資源の数が、どちらも 2 つの合計になる。輸入と同じように首都の交易網に足す（`m_paiUnionBonus`、`CvPlot::updatePlotGroupBonus`）。2 人のそれぞれの手番の始めに数え直すので、途中で増えた・減った資源は次の手番から。資源を取引に出すと、合計から減る。
+- セーブは `CvPlayer` のブロックの `uiFlag=10`。
+- 説明文は `TXT_KEY_TRAIT_PERSONAL_UNION`・`_PLAY_BOTH`・`_SHARE_GOLD`・`_SHARE_BONUSES`・`_RESEARCH`、メッセージは `TXT_KEY_MISC_PERSONAL_UNION_*`。
+- Python: `CvTraitInfo.isPersonalUnion()`・`getPersonalUnionCivilization()`・`getPersonalUnionLeader()`・`getPersonalUnionRange()`・`getPersonalUnionMinRange()`・`isPersonalUnionPlayBoth()`・`isPersonalUnionShareGold()`・`isPersonalUnionShareBonuses()`、`CyPlayer.getUnionPlayer()`・`isUnionHead()`・`isUnionHuman()`・`isUnionLinked()`・`getUnionBonus(eBonus)`
+- AI: 2 つの文明を AI が 1 つずつ動かす（永久同盟と同じ）。
+- 検証: `TRAIT_TEST_PERSONAL_UNION`
+
 ## `TraitInfo/iTributeDemandTurns`
 
 - ファイル: `CIV4TraitInfos.xml`

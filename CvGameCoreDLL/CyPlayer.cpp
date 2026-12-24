@@ -2094,6 +2094,31 @@ int CyPlayer::getFarthestVoyage()
 	return (m_pPlayer ? m_pPlayer->getFarthestVoyage() : 0);
 }
 
+int CyPlayer::getUnionPlayer()
+{
+	return (m_pPlayer ? m_pPlayer->getUnionPlayer() : NO_PLAYER);
+}
+
+bool CyPlayer::isUnionHead()
+{
+	return (m_pPlayer ? m_pPlayer->isUnionHead() : false);
+}
+
+bool CyPlayer::isUnionHuman()
+{
+	return (m_pPlayer ? m_pPlayer->isUnionHuman() : false);
+}
+
+bool CyPlayer::isUnionLinked()
+{
+	return (m_pPlayer ? m_pPlayer->isUnionLinked() : false);
+}
+
+int CyPlayer::getUnionBonus(int /*BonusTypes*/ eBonus)
+{
+	return (m_pPlayer ? m_pPlayer->getUnionBonus((BonusTypes)eBonus) : 0);
+}
+
 bool CyPlayer::isReexport()
 {
 	return m_pPlayer ? m_pPlayer->isReexport() : false;

@@ -119,6 +119,7 @@ OBJS = \
 	$(INTDIR)\CvMarriage.obj \
 	$(INTDIR)\CvMessageControl.obj \
 	$(INTDIR)\CvMessageData.obj \
+	$(INTDIR)\CvPersonalUnion.obj \
 	$(INTDIR)\CvPlayer.obj \
 	$(INTDIR)\CvPlayerAI.obj \
 	$(INTDIR)\CvPlayerAITags.obj \

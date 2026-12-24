@@ -235,6 +235,44 @@
 </FoundingOverlord>
 ```
 
+### TraitInfo/PersonalUnion（v3）
+
+- 値: ノード（すべて省略可。ノードを書けば有効）。
+- 最初の都市を建てると、別の文明がその近くでゲームに参加し、同じチームになります。`bPlayBoth` が 1 なら、シングルプレイの人間は両方の文明を自分で動かします。1 人の君主が 2 つの国を治める同君連合向けです。
+
+| タグ | 意味 |
+|---|---|
+| `CivilizationType` | 参加する文明。すでにゲームにいる文明でも参加する。省略すると、ゲームにいない文明から選ぶ。 |
+| `LeaderType` | その指導者。省略したとき、またはすでにゲームにいるときは、ほかの指導者から選ぶ。 |
+| `iRange` | 最初の都市からの最大の距離（タイル）。省略時 5。 |
+| `iMinRange` | 最初の都市からの最小の距離（タイル）。省略時 3。置ける場所がなければ 3 まで近づける。 |
+| `bPlayBoth` | 1 にすると、人間が参加した文明の手番も動かす。シングルプレイだけ。 |
+| `bShareGold` | 1 にすると、首都同士が交易網でつながっている間、互いの国庫のゴールドを使える。 |
+| `bShareBonuses` | 1 にすると、首都同士が交易網でつながっている間、互いの資源を使える。 |
+
+- **発動:** `FoundingOverlord` の次に、最初の都市を建てる処理の最後で起きます。1 プレイヤーにつき 1 回です。空きの枠がないとき、指導者が残っていないとき、置ける場所がないときは何も起きません。
+- **手番（`bPlayBoth`）:** 志向を持つ文明の手番のすぐ後に、参加した文明の手番が来ます。そのあとでほかの文明が動きます。画面は、その手番の文明のものに替わります。AI からの会話は、志向を持つ文明に来ます。ホットシートとネットワークのゲーム、AI がこの志向を持つときは、参加した文明を AI が動かします。
+- **研究:** 普通のチームと同じく共同で、技術のコストはメンバーの人数の分だけ上がります（`TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER`。元のゲームで +50%）。首都がつながっていなくても共同です。
+- **国庫（`bShareGold`）:** 国庫は 2 つのままで、つながっている間は合計を使えます。支払いは自分の国庫が先で、足りない分を相手の国庫から出します。
+- **資源（`bShareBonuses`）:** つながっている間、2 つの首都の交易網が、2 つの文明の資源の合計を数えます。それぞれの手番の始めに数え直します。
+- **参加した文明の能力:** 参加した文明の志向は、`FoundingVassal` も含めてすべて働きます（`PersonalUnion` だけは働きません）。
+- **滅亡:** どちらかの文明が滅んでも、残ったほうで続けられます。
+- 説明文に、文明・手番・国庫・資源・研究の行が出ます。
+- Python: `CvTraitInfo.isPersonalUnion()`・`getPersonalUnionCivilization()`・`getPersonalUnionLeader()`・`getPersonalUnionRange()`・`getPersonalUnionMinRange()`・`isPersonalUnionPlayBoth()`・`isPersonalUnionShareGold()`・`isPersonalUnionShareBonuses()`、`CyPlayer.getUnionPlayer()`（相手の番号。いなければ -1）・`isUnionHead()`（志向を持つ側か）・`isUnionHuman()`（人間が両方を動かしているか）・`isUnionLinked()`（首都同士がつながっているか）・`getUnionBonus(eBonus)`（相手から来ている資源の数）
+- AI: 2 つの文明を、永久同盟の 2 人の AI として動かします。
+
+```xml
+<PersonalUnion>
+	<CivilizationType>CIVILIZATION_HOLY_ROMAN</CivilizationType>
+	<LeaderType>LEADER_CHARLEMAGNE</LeaderType>
+	<iRange>10</iRange>
+	<iMinRange>6</iMinRange>
+	<bPlayBoth>1</bPlayBoth>
+	<bShareGold>1</bShareGold>
+	<bShareBonuses>1</bShareBonuses>
+</PersonalUnion>
+```
+
 ### TraitInfo/iTributeDemandTurns
 
 - 値: int（ターン）。
