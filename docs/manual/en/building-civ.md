@@ -86,6 +86,27 @@ Related tags are in other chapters: the building tags for founding and conquerin
 </GlobalBuildingExtraCommerces>
 ```
 
+### BuildingInfo/FeatureYieldChanges
+
+- Value: a list of `<FeatureYieldChange>`, each with `<FeatureType>` and `<YieldChanges>` (in the order food, production, commerce; negative values are allowed).
+- The tiles with that feature (forest and so on) in the radius of the city with this building give more yield. It works as `RiverPlotYieldChanges` of the base game does for river tiles: the city gets the yield of the tiles that its citizens work. Impassable tiles are left out. An obsolete building has no effect.
+- When a tile is in the radius of two cities, only the buildings of the city that the tile is assigned to count. The effect adds to `FeatureEffects/YieldChangeList` of the traits.
+- The AI values the building more for each tile with the feature in the city radius. Whether its workers chop a forest does not change.
+- The text shows "Forest Tiles: +1[production]".
+- Python: `CvBuildingInfo.isFeatureYieldChange()`, `getFeatureYieldChange(iFeature, iYield)`, `CyCity.getFeaturePlotYield(eFeature, eYield)`.
+
+```xml
+<FeatureYieldChanges>
+	<FeatureYieldChange>
+		<FeatureType>FEATURE_FOREST</FeatureType>
+		<YieldChanges>
+			<iYield>0</iYield>
+			<iYield>1</iYield>
+		</YieldChanges>
+	</FeatureYieldChange>
+</FeatureYieldChanges>
+```
+
 ### Building effects that grow
 
 These tags make a building stronger when something happens: a technology is learned, or a resource is available. The effect is for each building (not obsolete), and each has a list of items. Commerce here is an integer like the base game (1 is +1 commerce).

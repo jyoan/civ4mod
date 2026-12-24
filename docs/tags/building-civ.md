@@ -157,6 +157,20 @@
 - キャッシュの形式: `CvBuildingInfo` `uiFlag=16`。
 - Python は `CyPlayer.getBuildingClassExtraCommerce(eBuildingClass, eCommerce)`、`CvBuildingInfo.getNumGlobalBuildingExtraCommerces()` / `getGlobalBuildingExtraCommerceClass(i)` / `Type` / `Value`
 
+### `BuildingInfo/FeatureYieldChanges`
+
+- ファイル: `CIV4BuildingInfos.xml`（`GlobalBuildingExtraCommerces` の次）
+- 2026-12-24。イロコイのロングハウスのため（Civ5 の「働いている森のタイルの生産力 +1」）。
+- `<FeatureYieldChange>`（`FeatureType` + `YieldChanges`）を何個でも。負の値も可（タイルの産出は 0 より下がらない）。
+- この建物（陳腐化していないもの）のある都市の都市圏で、その地形の特徴（森林など）のタイルの産出が変わる。BtS の `RiverPlotYieldChanges` と同じ仕組み（市民が働いているかに関係なくタイルの値が変わり、産出になるのは働いているタイルだけ。通行できないタイルは除く）。
+- 1 つのタイルに 2 つの都市の都市圏が重なるときは、そのタイルを受け持つ都市（`getWorkingCity`）の建物だけが効く。
+- 値は保存しない。タイルが都市に聞き（`CvPlot::getBuildingFeatureYieldChange` → `CvCity::getFeaturePlotYield`）、都市はタグを持つ建物だけを調べる。建物の建設・破壊・陳腐化で都市圏のタイルを計算し直す（`CvCity::processBuilding` の `updateYield`）。
+- 志向の `FeatureEffects/YieldChangeList` と足し算。黄金期の判定（産出が 1 以上のタイル）にも入る。
+- AI: 建物の価値に、都市圏のその特徴のタイルの数 × 産出 × 4 を足す（川沿いのタイルと同じ。`CvCityAI::AI_buildingFeatureYieldValue`）。AI の労働者が伐採するかどうかには入れていない（志向の産出も同じ）。
+- 説明文: `TXT_KEY_BUILDING_FEATURE_PLOTS`（「森林のタイル: +1[生産力]」）。
+- キャッシュの形式: `CvBuildingInfo` `uiFlag=22`。
+- Python は `CvBuildingInfo.isFeatureYieldChange()`・`getFeatureYieldChange(iFeature, iYield)`、`CyCity.getFeaturePlotYield(eFeature, eYield)`
+
 ### `BuildingInfo/WorldWonderYieldChanges`、`WorldWonderCommerceChanges`、`GlobalWorldWonderYieldChanges`、`GlobalWorldWonderCommerceChanges`
 
 - ファイル: `CIV4BuildingInfos.xml`

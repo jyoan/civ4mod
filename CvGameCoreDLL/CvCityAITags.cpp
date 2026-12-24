@@ -1,13 +1,41 @@
 // CvCityAITags.cpp (added by Trait Workshop)
 //
 // The other functions of CvCityAI added by Trait Workshop: the AI values of a city for the tags of the mod (the free
-// specialists of the improvements, the great people points of the specialists).
+// specialists of the improvements, the great people points of the specialists, the feature yields of the buildings).
 
 #include "CvGameCoreDLL.h"
 #include "CvGlobals.h"
 #include "CvCityAI.h"
 #include "CvPlayerAI.h"
+#include "CvPlot.h"
 #include "CvInfos.h"
+
+// AI_buildingValueThreshold: FeatureYieldChanges of a building (added by Trait Workshop), valued as BtS values the river plots: 4 for
+// each yield of a plot that the city can work
+int CvCityAI::AI_buildingFeatureYieldValue(BuildingTypes eBuilding, YieldTypes eYield) const
+{
+	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+	CvPlot* pLoopPlot;
+	int iYield = 0;
+	int iI;
+
+	if (!kBuilding.isFeatureYieldChange())
+	{
+		return 0;
+	}
+
+	for (iI = 0; iI < getNumCityPlots(); iI++)
+	{
+		pLoopPlot = getCityIndexPlot(iI);
+
+		if (pLoopPlot != NULL && pLoopPlot->getWorkingCity() == this && pLoopPlot->getFeatureType() != NO_FEATURE && !pLoopPlot->isImpassable())
+		{
+			iYield += kBuilding.getFeatureYieldChange(pLoopPlot->getFeatureType(), eYield);
+		}
+	}
+
+	return iYield * 4;
+}
 
 // AI_bestPlotBuild: ImprovementSpecialistThresholds of the traits (added by Trait Workshop). BtS gives 2000 to an improvement with a
 // free specialist of the buildings; here a plot is one of iThreshold

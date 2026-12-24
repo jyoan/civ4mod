@@ -700,6 +700,7 @@ public:
 
 	int getRiverPlotYield(YieldTypes eIndex) const;																// Exposed to Python
 	void changeRiverPlotYield(YieldTypes eIndex, int iChange);
+	int getFeaturePlotYield(FeatureTypes eFeature, YieldTypes eYield) const;	// Exposed to Python (added by Trait Workshop): FeatureYieldChanges of the buildings
 
 	int getBaseYieldRate(YieldTypes eIndex) const;															// Exposed to Python
 	int getBaseYieldRateModifier(YieldTypes eIndex, int iExtra = 0) const;			// Exposed to Python

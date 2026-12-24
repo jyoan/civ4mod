@@ -1660,6 +1660,8 @@ void CvBuildingInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iHealthPercentPerPopulation, "iHealthPercentPerPopulation");
 	m_aGlobalBuildingExtraCommerces.clear();
 	readBuildingChanges(pXML, "GlobalBuildingExtraCommerces", "GlobalBuildingExtraCommerce", "BuildingClassType", "CommerceChanges", BUILDINGCHANGE_SOURCE_TECH, BUILDINGCHANGE_EFFECT_COMMERCE, m_aGlobalBuildingExtraCommerces);
+	m_aFeatureYieldChanges.clear();
+	readBuildingChanges(pXML, "FeatureYieldChanges", "FeatureYieldChange", "FeatureType", "YieldChanges", BUILDINGCHANGE_SOURCE_TECH, BUILDINGCHANGE_EFFECT_YIELD, m_aFeatureYieldChanges);
 	readYieldChanges(pXML, "AngryYieldChanges", &m_piAngryYieldChange);
 	readCommerceChanges(pXML, "AngryCommerceChanges", &m_piAngryCommerceChange);
 	readYieldChanges(pXML, "UnhealthyYieldChanges", &m_piUnhealthyYieldChange);
@@ -1997,11 +1999,21 @@ void CvBuildingInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag
 	{
 		m_kEvents.read(stream, ACTION_OWNER_BUILDING, (uiFlag > 20));
 	}
+
+	// uiFlag < 22: cache written before FeatureYieldChanges existed (added by Trait Workshop)
+	if (uiFlag > 21)
+	{
+		readBuildingChanges(stream, m_aFeatureYieldChanges);
+	}
+	else
+	{
+		m_aFeatureYieldChanges.clear();
+	}
 }
 
 void CvBuildingInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag=21;	// 21: iAIValue of the Actions, 20: CvInfoEvents (the Python hooks and the Actions), 9: FreeTraits, 10: world wonder changes, 11: city prerequisites, 12: city radius prerequisites, 13: civic prerequisites, 14: building changes, 15: changes per population, 16: GlobalBuildingExtraCommerces, 17: changes per angry citizen and per unhealthiness, 18: Python hooks, 19: iBaseFreeUnits (added by Trait Workshop)
+	uint uiFlag=22;	// 22: FeatureYieldChanges, 21: iAIValue of the Actions, 20: CvInfoEvents (the Python hooks and the Actions), 9: FreeTraits, 10: world wonder changes, 11: city prerequisites, 12: city radius prerequisites, 13: civic prerequisites, 14: building changes, 15: changes per population, 16: GlobalBuildingExtraCommerces, 17: changes per angry citizen and per unhealthiness, 18: Python hooks, 19: iBaseFreeUnits (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(GC.getNumUnitCombatInfos(), m_pabUpgradeAnywhereUnitCombat);
@@ -2051,6 +2063,7 @@ void CvBuildingInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	stream->Write(NUM_COMMERCE_TYPES, m_piUnhealthyCommerceChange);
 	stream->Write(m_iBaseFreeUnits);
 	m_kEvents.write(stream);
+	writeBuildingChanges(stream, m_aFeatureYieldChanges);
 }
 
 // --- CvCivilizationInfo

@@ -2261,6 +2261,22 @@ void CvGameTextMgr::setBuildingHelpModEffects(CvWStringBuffer& szBuffer, Buildin
 	buildPerPopulationString(szBuffer, kBuilding.getHappinessPercentPerPopulation(), HAPPY_CHAR, UNHAPPY_CHAR);
 	buildPerPopulationString(szBuffer, kBuilding.getHealthPercentPerPopulation(), HEALTHY_CHAR, UNHEALTHY_CHAR);
 
+	// FeatureYieldChanges (added by Trait Workshop): "Forest Tiles: +1 production"
+	if (kBuilding.isFeatureYieldChange())
+	{
+		int aiYields[NUM_YIELD_TYPES];
+		int iJ;
+
+		for (iI = 0; iI < GC.getNumFeatureInfos(); iI++)
+		{
+			for (iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
+			{
+				aiYields[iJ] = kBuilding.getFeatureYieldChange(iI, iJ);
+			}
+			setYieldChangeHelp(szBuffer, gDLL->getText("TXT_KEY_BUILDING_FEATURE_PLOTS", GC.getFeatureInfo((FeatureTypes)iI).getTextKeyWide()).c_str(), L": ", L"", aiYields);
+		}
+	}
+
 	// GlobalBuildingExtraCommerces (added by Trait Workshop)
 	buildGlobalBuildingExtraCommercesString(szBuffer, eBuilding);
 

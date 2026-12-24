@@ -2445,6 +2445,9 @@ public:
 	int getGlobalBuildingExtraCommerceClass(int i) const;		// Exposed to Python
 	int getGlobalBuildingExtraCommerceType(int i) const;		// Exposed to Python
 	int getGlobalBuildingExtraCommerceValue(int i) const;		// Exposed to Python
+	// FeatureYieldChanges (added by Trait Workshop): iSource is the feature, iIndex the yield
+	bool isFeatureYieldChange() const;							// Exposed to Python: the building has the tag
+	int getFeatureYieldChange(int iFeature, int iYield) const;	// Exposed to Python
 	int getProductionTraits(int i) const;				// Exposed to Python
 	int getHappinessTraits(int i) const;				// Exposed to Python
 	int getBuildingHappinessChanges(int i) const;				// Exposed to Python
@@ -2639,6 +2642,7 @@ protected:
 	int m_iHappinessPercentPerPopulation;
 	int m_iHealthPercentPerPopulation;
 	std::vector<BuildingChange> m_aGlobalBuildingExtraCommerces;
+	std::vector<BuildingChange> m_aFeatureYieldChanges;	// added by Trait Workshop
 	int m_iPrereqPopulation;
 	int m_iPrereqCultureLevel;
 	int m_iPlotRadius;

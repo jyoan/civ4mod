@@ -30277,6 +30277,23 @@
 					</CommerceChanges>
 				</GlobalBuildingExtraCommerce>
 			</GlobalBuildingExtraCommerces>
+			<FeatureYieldChanges>
+				<FeatureYieldChange>
+					<FeatureType>FEATURE_FOREST</FeatureType>
+					<YieldChanges>
+						<iYield>0</iYield>
+						<iYield>2</iYield>
+					</YieldChanges>
+				</FeatureYieldChange>
+				<FeatureYieldChange>
+					<FeatureType>FEATURE_JUNGLE</FeatureType>
+					<YieldChanges>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+						<iYield>3</iYield>
+					</YieldChanges>
+				</FeatureYieldChange>
+			</FeatureYieldChanges>
 		</BuildingInfo>
 		<BuildingInfo>
 			<BuildingClass>BUILDINGCLASS_TEST_MISERY</BuildingClass>

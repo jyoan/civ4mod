@@ -2319,6 +2319,29 @@ int CvBuildingInfo::getGlobalBuildingExtraCommerceValue(int i) const
 	return (i > -1 && i < getNumGlobalBuildingExtraCommerces()) ? m_aGlobalBuildingExtraCommerces[i].iChange : 0;
 }
 
+// FeatureYieldChanges (added by Trait Workshop): the change of the yield of the plots with a feature that the city of the building
+// works (CvCity::getFeaturePlotYield)
+bool CvBuildingInfo::isFeatureYieldChange() const
+{
+	return !m_aFeatureYieldChanges.empty();
+}
+
+int CvBuildingInfo::getFeatureYieldChange(int iFeature, int iYield) const
+{
+	int iChange = 0;
+	int iI;
+
+	for (iI = 0; iI < (int)m_aFeatureYieldChanges.size(); iI++)
+	{
+		if (m_aFeatureYieldChanges[iI].iSource == iFeature && m_aFeatureYieldChanges[iI].iIndex == iYield)
+		{
+			iChange += m_aFeatureYieldChanges[iI].iChange;
+		}
+	}
+
+	return iChange;
+}
+
 // The population the city needs to start the building (added by Trait Workshop; 0: any city)
 int CvBuildingInfo::getPrereqPopulation() const
 {

@@ -107,6 +107,7 @@ public:
 	int getImprovementAdjacentYieldChange(ImprovementTypes eImprovement, YieldTypes eYield) const;	// added by Trait Workshop
 	void updateAdjacentImprovementYields();	// added by Trait Workshop
 	int getAdjacentPlotYieldChange(YieldTypes eYield, PlayerTypes ePlayer, bool bDisplay) const;	// added by Trait Workshop
+	int getBuildingFeatureYieldChange(YieldTypes eYield, bool bDisplay) const;	// added by Trait Workshop: FeatureYieldChanges of the buildings of the working city
 	void updateAdjacentPlotYields(ImprovementTypes eOldImprovement);	// added by Trait Workshop
 	ImprovementLimitTypes getImprovementLimit(ImprovementTypes eImprovement, PlayerTypes ePlayer) const;	// added by Trait Workshop
 	int getImprovementRangeValue(TeamTypes eTeam, int (CvImprovementInfo::*pfValue)() const) const;	// added by Trait Workshop

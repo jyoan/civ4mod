@@ -339,6 +339,7 @@ public:
 	int getCultureThreshold();
 	int getSeaPlotYield(int /*YieldTypes*/ eIndex);
 	int getRiverPlotYield(int /*YieldTypes*/ eIndex);
+	int getFeaturePlotYield(int /*FeatureTypes*/ eFeature, int /*YieldTypes*/ eYield);	// added by Trait Workshop
 
 	int getBaseYieldRate(int /*YieldTypes*/ eIndex);
 	void setBaseYieldRate(int /*YieldTypes*/ eIndex, int iNewValue);

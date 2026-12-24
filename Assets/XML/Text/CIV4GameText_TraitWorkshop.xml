@@ -796,6 +796,15 @@
 		<Japanese>&#20840;&#37117;&#24066;&#12398;[LINK=literal]%s1_Building[\LINK]</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEATURE_PLOTS</Tag>
+		<English>%s1_Feature Tiles</English>
+		<French>%s1_Feature Tiles</French>
+		<German>%s1_Feature Tiles</German>
+		<Italian>%s1_Feature Tiles</Italian>
+		<Spanish>%s1_Feature Tiles</Spanish>
+		<Japanese>%s1_Feature&#12398;&#12479;&#12452;&#12523;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_REPLACES</Tag>
 		<English>Replaces %s1_Old</English>
 		<French>Replaces %s1_Old</French>

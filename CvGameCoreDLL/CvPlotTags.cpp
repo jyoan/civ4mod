@@ -878,6 +878,27 @@ ImprovementLimitTypes CvPlot::getImprovementLimit(ImprovementTypes eImprovement,
 	return NO_IMPROVEMENT_LIMIT;
 }
 
+// calculateYield: FeatureYieldChanges of the buildings of the city that works the plot (added by Trait Workshop), with the conditions
+// of RiverPlotYieldChanges
+int CvPlot::getBuildingFeatureYieldChange(YieldTypes eYield, bool bDisplay) const
+{
+	CvCity* pWorkingCity;
+
+	if (getFeatureType() == NO_FEATURE || isImpassable())
+	{
+		return 0;
+	}
+
+	pWorkingCity = getWorkingCity();
+
+	if (pWorkingCity == NULL || (bDisplay && !pWorkingCity->isRevealed(GC.getGameINLINE().getActiveTeam(), false)))
+	{
+		return 0;
+	}
+
+	return pWorkingCity->getFeaturePlotYield(getFeatureType(), eYield);
+}
+
 // TerrainYieldChanges / FeatureYieldChanges / RiverPlotYieldChanges of ePlayer's traits
 // (ImprovementYieldChanges are in calculateImprovementYieldChange).
 // TERRAIN_HILL and TERRAIN_PEAK are graphical only terrains that no plot has, so here they stand for hill and peak plots.

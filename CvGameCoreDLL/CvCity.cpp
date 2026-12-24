@@ -3967,6 +3967,12 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bObsolet
 			GET_PLAYER(getOwnerINLINE()).changeBuildingClassExtraCommerce((BuildingClassTypes)kExtra.iSource, (CommerceTypes)kExtra.iIndex, kExtra.iChange * iChange);
 		}
 
+		// FeatureYieldChanges (added by Trait Workshop): the plots ask the city for its buildings (getFeaturePlotYield)
+		if (GC.getBuildingInfo(eBuilding).isFeatureYieldChange())
+		{
+			updateYield();
+		}
+
 		changeEspionageDefenseModifier(GC.getBuildingInfo(eBuilding).getEspionageDefenseModifier() * iChange);
 		changeGreatPeopleRateModifier(GC.getBuildingInfo(eBuilding).getGreatPeopleRateModifier() * iChange);
 		changeFreeExperience(GC.getBuildingInfo(eBuilding).getFreeExperience() * iChange);
