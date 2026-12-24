@@ -8639,6 +8639,9 @@ int CvCity::getBuildingCommerceByBuilding(CommerceTypes eIndex, BuildingTypes eB
 				// GlobalBuildingExtraCommerces of the owner's buildings (added by Trait Workshop)
 				iCommerce += GET_PLAYER(getOwnerINLINE()).getBuildingClassExtraCommerce((BuildingClassTypes)kBuilding.getBuildingClassType(), eIndex) * getNumActiveBuilding(eBuilding);
 
+				// BuildingEraCommerceChanges of the traits (added by Trait Workshop)
+				iCommerce += getBuildingEraCommerce(eBuilding, eIndex) * getNumActiveBuilding(eBuilding);
+
 				if (GC.getBuildingInfo(eBuilding).getReligionType() != NO_RELIGION)
 				{
 					if (GC.getBuildingInfo(eBuilding).getReligionType() == GET_PLAYER(getOwnerINLINE()).getStateReligion())

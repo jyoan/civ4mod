@@ -391,7 +391,7 @@
 - 完成までのターン数の表示、市民の自動の割り当て、AI の見積もりにも、食料が入ります。
 - `bUnits` や `bBuildings` を付けると、都市は何かを作っている間ずっと成長しません。世界遺産などに絞ると、「どこで、いつ建てるか」を選ぶ能力になります。
 - そのつど判定します。志向を得る・失う、社会制度を変えると、すぐに切り替わります。
-- AI の都市は、人口 4 未満でまだ育つうちは、食料を使う建物やプロジェクトを始めません。AI は、社会制度のこのタグを価値に数えません（`iAIWeight` で足せます）。
+- AI の都市は、人口 4 未満でまだ育つうちは、食料を使う建物やプロジェクトを始めません。軍事ユニットなどは、平和で、守備のユニットがいて、ほかに建てるものがあるときだけ後回しにします。AI は、社会制度のこのタグを価値に数えません（`iAIWeight` で足せます）。
 - 説明文に、たとえば「余った食料も世界遺産の生産力になる（その間、都市は成長しない）」と出ます。
 - Python: `CvTraitInfo`・`CvCivicInfo` の `isFoodProductionUnits()`・`isFoodProductionBuildings()`・`isFoodProductionWorldWonders()`・`isFoodProductionNationalWonders()`・`isFoodProductionProjects()`、`CyCity.isBuildingFoodProduction(iBuilding)`・`isProjectFoodProduction(iProject)`。
 

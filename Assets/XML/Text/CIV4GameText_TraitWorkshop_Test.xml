@@ -3099,4 +3099,31 @@
 		<Spanish>Test Civic (Food for Buildings)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#39135;&#26009;&#12395;&#12424;&#12427;&#24314;&#36896;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_BUILDING_ERA</Tag>
+		<English>Test Trait (Building Eras)</English>
+		<French>Test Trait (Building Eras)</French>
+		<German>Test Trait (Building Eras)</German>
+		<Italian>Test Trait (Building Eras)</Italian>
+		<Spanish>Test Trait (Building Eras)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#24314;&#36896;&#29289;&#12392;&#26178;&#20195;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_BUILDING_ERA_SHORT</Tag>
+		<English>Building Eras</English>
+		<French>Building Eras</French>
+		<German>Building Eras</German>
+		<Italian>Building Eras</Italian>
+		<Spanish>Building Eras</Spanish>
+		<Japanese>&#26178;&#20195;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_BUILDING_ERA</Tag>
+		<English>Test Civic (Building Eras)</English>
+		<French>Test Civic (Building Eras)</French>
+		<German>Test Civic (Building Eras)</German>
+		<Italian>Test Civic (Building Eras)</Italian>
+		<Spanish>Test Civic (Building Eras)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#24314;&#36896;&#29289;&#12392;&#26178;&#20195;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

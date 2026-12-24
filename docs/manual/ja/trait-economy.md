@@ -468,6 +468,29 @@
 </WorldWonderCommerceChanges>
 ```
 
+### TraitInfo/BuildingEraCommerceChanges（v3）
+
+- 値: `<BuildingEraCommerceChange>` のリスト。それぞれに `BuildingClassType` と `CommerceChanges`（`<iCommerce>` のリスト）。省略可。
+- その建物クラスの建物が、建てたあとにプレイヤーが新しい時代に入るたびに、商業を足します。研究 +2 なら、古代に建てた図書館は古典で +2、中世で +4、ルネサンスで +6 です。中世に建てた図書館は、ルネサンスで +2 から始まります。早く建てて長く持つほど得になります。
+- 建物の商業に入るので、都市の % も掛かります。陳腐化した建物では止まります。
+- 建てた年は、都市が征服されても残ります。奪った都市の古い建物は、そのあとに新しい持ち主が入った時代の分だけ効きます。壊れて建て直すと、数え直しです。ほかの建物の効果で無償で付いている建物には効きません。
+- この機能より前のセーブでは、ロードしたあとに入った時代だけを数えます。
+- AI は、建物の価値に、あと 2 つの時代の分を足します。
+- 説明文に「図書館（建てたあとに時代が進むごとに）: +2 研究」と出ます。志向を持つプレイヤーには、建物の説明にも出ます。
+- Python: `CvTraitInfo.getBuildingEraCommerceChange(iBuildingClass, iCommerce)`、`CyCity.getNumErasSinceBuilt(iBuilding)`。
+
+```xml
+<BuildingEraCommerceChanges>
+	<BuildingEraCommerceChange>
+		<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
+		<CommerceChanges>
+			<iCommerce>0</iCommerce>
+			<iCommerce>2</iCommerce>
+		</CommerceChanges>
+	</BuildingEraCommerceChange>
+</BuildingEraCommerceChanges>
+```
+
 ### TraitInfo/NearbyCityCommerce
 
 - 値: `iRange`（タイル数）、`CommerceChanges`（`<iCommerce>` のリスト）を持つノード。

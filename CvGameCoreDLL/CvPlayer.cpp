@@ -10846,6 +10846,8 @@ void CvPlayer::setCurrentEra(EraTypes eNewValue)
 		EraTypes eOldEra = m_eCurrentEra;
 		m_eCurrentEra = eNewValue;
 
+		recordEraYears(eOldEra);	// BuildingEraCommerceChanges of the traits (added by Trait Workshop)
+
 		// ConditionalFreeTraits (EraMin, EraMax; added by Trait Workshop)
 		updateConditionalTraits();
 

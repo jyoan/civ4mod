@@ -498,6 +498,8 @@ public:
 	void updateBuildingChangeEffects();									// added by Trait Workshop
 	int getBuildingClassExtraCommerce(BuildingClassTypes eBuildingClass, CommerceTypes eCommerce) const;	// added by Trait Workshop
 	void changeBuildingClassExtraCommerce(BuildingClassTypes eBuildingClass, CommerceTypes eCommerce, int iChange);	// added by Trait Workshop
+	void recordEraYears(EraTypes eOldEra);								// added by Trait Workshop: BuildingEraCommerceChanges of the traits
+	int countErasSince(int iYear) const;									// added by Trait Workshop: the eras entered after the game year
 	int getSpecialistTypeExtraCommerce(SpecialistTypes eSpecialist, CommerceTypes eCommerce) const;	// Exposed to Python (added by Trait Workshop)
 	int getCapitalBonusEffect(int (CvBonusInfo::*pGetter)() const) const;	// added by Trait Workshop
 	int getBonusHealChange() const;			// Exposed to Python (added by Trait Workshop)
@@ -1714,6 +1716,7 @@ protected:
 	int* m_paiBonusImport;
 	int* m_paiBarbarianBonus;	// the resources of the barbarian cities (Barbarian/bUseBonuses; added by Trait Workshop)
 	int* m_paiSmuggledBonus;	// the resources brought home by the missions with SmuggleBonuses (added by Trait Workshop)
+	int* m_paiEraYear;			// the game year in which the player entered each era, MIN_INT when not yet (added by Trait Workshop)
 	int* m_paiImprovementCount;
 	int* m_paiFreeTraitCount;				// traits given during the game (added by Trait Workshop)
 	// getHeldTraits (added by Trait Workshop, not saved): the list, and what it was made from. Made again when the traits given

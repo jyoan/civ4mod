@@ -2255,6 +2255,23 @@ bool CvCity::isFoodProduction(ProjectTypes /*eProject*/) const
 	return GET_PLAYER(getOwnerINLINE()).isFoodProductionProjects();
 }
 
+// BuildingEraCommerceChanges of the traits (added by Trait Workshop): the eras that the owner has entered since the building was built. The
+// year it was built stays when the city changes hands (CvPlayer::acquireCity). A free building has none
+int CvCity::getNumErasSinceBuilt(BuildingTypes eBuilding) const
+{
+	int iYear = getBuildingOriginalTime(eBuilding);
+
+	return ((iYear == MIN_INT) ? 0 : GET_PLAYER(getOwnerINLINE()).countErasSince(iYear));
+}
+
+// What the traits of the owner add to the commerce of one building of the city, for getBuildingCommerceByBuilding
+int CvCity::getBuildingEraCommerce(BuildingTypes eBuilding, CommerceTypes eCommerce) const
+{
+	int iChange = GET_PLAYER(getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getBuildingEraCommerceChange, GC.getBuildingInfo(eBuilding).getBuildingClassType(), eCommerce);
+
+	return ((iChange == 0) ? 0 : iChange * getNumErasSinceBuilt(eBuilding));
+}
+
 // GAMEOPTION_MULTIPLE_PRODUCTION (added by Trait Workshop, with the rules of the Multiple Production mod of denev): the overflow of
 // the item finished this turn also finishes the next items of the queue. Not wonders and projects, to keep them from being
 // prebuilt, and not the items that use food, which would stop the growth of the city, unless the first item was one of them

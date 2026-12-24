@@ -177,6 +177,7 @@ public:
 	void buildBuildingChangesString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding);	// added by Trait Workshop
 	void buildPerPopulationString(CvWStringBuffer& szBuffer, int iPercent, int iGoodSymbol, int iBadSymbol);	// added by Trait Workshop
 	void buildGlobalBuildingExtraCommercesString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding);	// added by Trait Workshop
+	void buildTraitEraCommerceString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding);	// added by Trait Workshop
 	int setNonMilitaryProductionHelp(CvWStringBuffer& szBuffer, const CvCity& city, UnitTypes eUnit);	// added by Trait Workshop
 	void parseTraitCivicEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
 	void parseTraitConditionalFreeTraits(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
