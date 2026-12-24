@@ -3745,6 +3745,42 @@
 		<Japanese>%s1&#12364;%s2&#12434;&#25361;&#30330;&#12375;&#12289;&#23459;&#25126;&#24067;&#21578;&#12373;&#12379;&#12414;&#12375;&#12383;&#65281;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRADE_HIRE_WAR</Tag>
+		<English>We get %s1 from the target</English>
+		<French>We get %s1 from the target</French>
+		<German>We get %s1 from the target</German>
+		<Italian>We get %s1 from the target</Italian>
+		<Spanish>We get %s1 from the target</Spanish>
+		<Japanese>&#30456;&#25163;&#12363;&#12425;%s1&#12364;&#12289;&#12371;&#12385;&#12425;&#12398;&#12418;&#12398;&#12395;&#12394;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_HIRE_WAR_CITY</Tag>
+		<English>%s1 has handed %s2 over to %s3, as their contract says!</English>
+		<French>%s1 has handed %s2 over to %s3, as their contract says!</French>
+		<German>%s1 has handed %s2 over to %s3, as their contract says!</German>
+		<Italian>%s1 has handed %s2 over to %s3, as their contract says!</Italian>
+		<Spanish>%s1 has handed %s2 over to %s3, as their contract says!</Spanish>
+		<Japanese>%s1&#12364;&#12289;&#22865;&#32004;&#12393;&#12362;&#12426;&#12395;%s2&#12434;%s3&#12408;&#24341;&#12365;&#28193;&#12375;&#12414;&#12375;&#12383;&#65281;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_HIRE_WAR_OVER</Tag>
+		<English>Our contract with %s1 for the war on %s2 is over</English>
+		<French>Our contract with %s1 for the war on %s2 is over</French>
+		<German>Our contract with %s1 for the war on %s2 is over</German>
+		<Italian>Our contract with %s1 for the war on %s2 is over</Italian>
+		<Spanish>Our contract with %s1 for the war on %s2 is over</Spanish>
+		<Japanese>%s1&#12395;%s2&#12434;&#25915;&#12417;&#12373;&#12379;&#12427;&#22865;&#32004;&#12364;&#32066;&#12431;&#12426;&#12414;&#12375;&#12383;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_HIRE_WAR_CONTRACT</Tag>
+		<English>Contract (war on %s1): we get %s2</English>
+		<French>Contract (war on %s1): we get %s2</French>
+		<German>Contract (war on %s1): we get %s2</German>
+		<Italian>Contract (war on %s1): we get %s2</Italian>
+		<Spanish>Contract (war on %s1): we get %s2</Spanish>
+		<Japanese>&#22865;&#32004;&#65288;%s1&#12392;&#12398;&#25126;&#20105;&#65289;: %s2&#12364;&#12289;&#12371;&#12385;&#12425;&#12398;&#12418;&#12398;&#12395;&#12394;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_USER_DIPLO_PROVOKE_WAR_DEFAULT</Tag>
 		<English>Provoke them into war. (THEY DECLARE WAR)</English>
 		<French>Provoke them into war. (THEY DECLARE WAR)</French>

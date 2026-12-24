@@ -754,6 +754,14 @@
 	<ElementType name="iMaxTeamBuildingProductionModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iMaxPlayerBuildingProductionModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iBuildingCostModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="iCost" content="textOnly" dt:type="int"/>
+	<ElementType name="BuildingCost" content="eltOnly">
+		<element type="BuildingType"/>
+		<element type="iCost"/>
+	</ElementType>
+	<ElementType name="BuildingCosts" content="eltOnly">
+		<element type="BuildingCost" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="SpecialBuildingProductionModifier" content="eltOnly">
 		<element type="SpecialBuildingType"/>
 		<element type="iProductionModifier"/>
@@ -1382,11 +1390,13 @@
 	<ElementType name="iCityValueModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iGoldLimitModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iGoldValueModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="bReexport" content="textOnly" dt:type="boolean"/>
 	<ElementType name="Deals" content="eltOnly">
 		<element type="bBuyCities" minOccurs="0"/>
 		<element type="iCityValueModifier" minOccurs="0"/>
 		<element type="iGoldLimitModifier" minOccurs="0"/>
 		<element type="iGoldValueModifier" minOccurs="0"/>
+		<element type="bReexport" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="bLendLease" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iResearchPercent" content="textOnly" dt:type="int"/>
@@ -1472,6 +1482,20 @@
 		<element type="bProvokeWar" minOccurs="0"/>
 		<element type="OptionText" minOccurs="0"/>
 		<element type="MessageText" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="bIgnoreAttitude" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iPriceModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="bCoastalOnly" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iGarrison" content="textOnly" dt:type="int"/>
+	<ElementType name="bTotalWar" content="textOnly" dt:type="boolean"/>
+	<ElementType name="HireWar" content="eltOnly">
+		<element type="bIgnoreAttitude" minOccurs="0"/>
+		<element type="iPriceModifier" minOccurs="0"/>
+		<element type="iMaxCities" minOccurs="0"/>
+		<element type="bCoastalOnly" minOccurs="0"/>
+		<element type="iGarrison" minOccurs="0"/>
+		<element type="iTurns" minOccurs="0"/>
+		<element type="bTotalWar" minOccurs="0"/>
 	</ElementType>
 	<!-- Trait tags: Barbarians and exploration -->
 	<ElementType name="bAlly" content="textOnly" dt:type="boolean"/>
@@ -2007,6 +2031,7 @@
 		<element type="iMaxTeamBuildingProductionModifier" minOccurs="0"/>
 		<element type="iMaxPlayerBuildingProductionModifier" minOccurs="0"/>
 		<element type="iBuildingCostModifier" minOccurs="0"/>
+		<element type="BuildingCosts" minOccurs="0"/>
 		<element type="SpecialBuildingProductionModifiers" minOccurs="0"/>
 		<element type="SpecialBuildingNotRequireds" minOccurs="0"/>
 		<element type="CityPlotBuildingProductionModifiers" minOccurs="0"/>
@@ -2146,6 +2171,7 @@
 		<element type="iTributeDemandTurns" minOccurs="0"/>
 		<element type="iNonAggressionTurns" minOccurs="0"/>
 		<element type="ProvokeWar" minOccurs="0"/>
+		<element type="HireWar" minOccurs="0"/>
 		<!-- Barbarians and exploration -->
 		<element type="Barbarian" minOccurs="0"/>
 		<element type="ExplorationRewards" minOccurs="0"/>

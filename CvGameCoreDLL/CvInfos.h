@@ -5601,6 +5601,13 @@ public:
 	bool isProvokeWar() const;						// Exposed to Python: ProvokeWar/bProvokeWar (added by Trait Workshop)
 	const TCHAR* getProvokeWarOptionText() const;	// Exposed to Python: ProvokeWar/OptionText (added by Trait Workshop)
 	const TCHAR* getProvokeWarMessageText() const;	// Exposed to Python: ProvokeWar/MessageText (added by Trait Workshop)
+	bool isHireWarIgnoreAttitude() const;			// Exposed to Python: HireWar/bIgnoreAttitude (added by Trait Workshop)
+	int getHireWarPriceModifier() const;			// Exposed to Python: HireWar/iPriceModifier (added by Trait Workshop)
+	int getHireWarMaxCities() const;				// Exposed to Python: HireWar/iMaxCities (added by Trait Workshop)
+	bool isHireWarCoastalOnly() const;				// Exposed to Python: HireWar/bCoastalOnly (added by Trait Workshop)
+	int getHireWarGarrison() const;					// Exposed to Python: HireWar/iGarrison (added by Trait Workshop)
+	int getHireWarTurns() const;					// Exposed to Python: HireWar/iTurns (added by Trait Workshop)
+	bool isHireWarTotal() const;					// Exposed to Python: HireWar/bTotalWar (added by Trait Workshop)
 	int getGoldInterestPercent() const;				// Exposed to Python
 	int getGoldInterestMax() const;					// Exposed to Python
 	int getDebtTurns() const;						// Exposed to Python: iDebtTurns (added by Trait Workshop)
@@ -5670,6 +5677,7 @@ public:
 	int getDealCityValueModifier() const;			// Exposed to Python
 	int getDealGoldLimitModifier() const;			// Exposed to Python
 	int getDealGoldValueModifier() const;			// Exposed to Python
+	bool isReexport() const;						// Exposed to Python: Deals/bReexport (added by Trait Workshop)
 	bool isLendLease() const;						// Exposed to Python
 	int getLendLeaseResearchPercent() const;		// Exposed to Python
 	int getLendLeaseGoldPercent() const;			// Exposed to Python
@@ -5920,6 +5928,7 @@ public:
 	int getUniqueBuildingClass(int i) const;				// Exposed to Python
 	int getUniqueBuilding(int i) const;					// Exposed to Python
 	int getUniqueBuildingForClass(int iBuildingClass) const;	// Exposed to Python: NO_BUILDING if the trait has none
+	int getBuildingProductionCost(int iBuilding) const;	// Exposed to Python: BuildingCosts, 0 if the trait has none (added by Trait Workshop)
 	int getLakePlotYieldChange(int i) const;				// Exposed to Python
 	int* getLakePlotYieldChangeArray() const;
 	int getAngryYieldChange(int i) const;				// Exposed to Python
@@ -6126,6 +6135,13 @@ protected:
 	bool m_bProvokeWar;						// added by Trait Workshop
 	CvString m_szProvokeWarOptionText;		// added by Trait Workshop: a text key
 	CvString m_szProvokeWarMessageText;		// added by Trait Workshop: a text key
+	bool m_bHireWarIgnoreAttitude;			// added by Trait Workshop
+	int m_iHireWarPriceModifier;			// added by Trait Workshop
+	int m_iHireWarMaxCities;				// added by Trait Workshop: -1 for all
+	bool m_bHireWarCoastalOnly;				// added by Trait Workshop
+	int m_iHireWarGarrison;					// added by Trait Workshop
+	int m_iHireWarTurns;					// added by Trait Workshop
+	bool m_bHireWarTotal;					// added by Trait Workshop
 
 	int m_iGoldInterestPercent;
 	int m_iGoldInterestMax;
@@ -6186,6 +6202,7 @@ protected:
 	int m_iDealCityValueModifier;	// added by Trait Workshop
 	int m_iDealGoldLimitModifier;	// added by Trait Workshop
 	int m_iDealGoldValueModifier;	// added by Trait Workshop
+	bool m_bReexport;	// added by Trait Workshop
 	bool m_bLendLease;	// added by Trait Workshop
 	int m_iLendLeaseResearchPercent;	// added by Trait Workshop
 	int m_iLendLeaseGoldPercent;	// added by Trait Workshop
@@ -6417,6 +6434,9 @@ protected:
 	std::vector<int> m_aiUniqueUnits;
 	std::vector<int> m_aiUniqueBuildingClasses;
 	std::vector<int> m_aiUniqueBuildings;
+	std::vector<CvString> m_aszBuildingCostTypes;			// BuildingCosts (added by Trait Workshop), as strings until readPass3()
+	std::vector<int> m_aiBuildingCostValues;
+	std::vector<int> m_aiBuildingCost;						// [building], empty when the trait has none
 	int* m_paiAngryYieldChange;
 	int* m_paiAngryCommerceChange;
 	int* m_paiUnhealthyYieldChange;

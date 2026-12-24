@@ -92,7 +92,7 @@ A node with three tags that show the inside of other civilizations in the toolti
 
 ### TraitInfo/Deals
 
-- Value: a node with four optional tags. Conditions of trading with the AI. The values of several traits are added (`bBuyCities` is on if any trait has it). They do not work in trades between two AIs (if the player with the trait is an AI, they work when another AI trades with that player).
+- Value: a node with five optional tags. Conditions of trading with the AI. The values of several traits are added (`bBuyCities` and `bReexport` are on if any trait has them). They do not work in trades between two AIs (if the player with the trait is an AI, they work when another AI trades with that player).
 
 | Tag | Value | Meaning |
 |---|---|---|
@@ -100,10 +100,12 @@ A node with three tags that show the inside of other civilizations in the toolti
 | `iCityValueModifier` | int (%) | The price of a city that this player receives in a trade (-50 is half price). It works also when you ask for a city in a trade that ends a war. It does not change what this player gets for a city that it gives to the AI. |
 | `iGoldLimitModifier` | int (%) | The most gold that the AI gives this player in one trade (both a lump sum and per turn). It is multiplied after the limit of the leader (`iMaxGoldTradePercent` and so on). The limits by the gold, the stored research and the income of the AI stay. |
 | `iGoldValueModifier` | int (%) | The value that the AI puts on the gold this player gives (a lump sum and per turn). In the base game 1 gold is worth 2, and 3 when the AI is in financial trouble. With 50, the AI asks for 2/3 of the gold. It is used for evaluating a deal, for the AI's counter proposal and for the AI's offer of a technology trade. |
+| `bReexport` (v3) | boolean | The player can trade imported resources on to other civilizations. (In the base game, only its own resources.) |
 
 - **`bBuyCities`:** the limits of the base game stay: no capitals, no vassals, and the game option that forbids removing cities. The AI sells when the price (see below) is matched. The base diplomacy screen cannot combine a city with other items in a trade between a human and the AI in peacetime. If either player has `bBuyCities`, a city can be in the same trade with items that are not per turn (gold, technologies and so on; not with per-turn items, as in the base game). The importance of the city (a holy city, wonders) is not in the price (the base formula stays).
+- **`bReexport`:** one import can be used only once: a resource that is exported is not at home any more. When the deal of the import ends and the resource is missing, the deal of the export ends too.
 - **The price on the screen:** when you put the cursor on a city of the AI in the diplomacy screen, it shows "Price: [gold]N (value V)" (for every city of an AI, whatever the traits). V is the value for the receiver, and N is V divided by the worth the AI gives to your gold, rounded up. In peacetime a trade with only N gold is accepted. During a war the value of ending the war is added, so it is not a guide.
-- Python: `CyPlayer.isBuyCities()`, `getDealCityValueModifier()`, `getDealGoldLimitModifier()`, `getDealGoldValueModifier()`.
+- Python: `CyPlayer.isBuyCities()`, `getDealCityValueModifier()`, `getDealGoldLimitModifier()`, `getDealGoldValueModifier()`, `isReexport()`.
 
 ```xml
 <Deals>
@@ -282,6 +284,37 @@ The player can provoke an AI civilization into declaring war. A node with three 
 	<OptionText>TXT_KEY_TRAIT_EXAMPLE_INSULT</OptionText>
 	<MessageText>TXT_KEY_TRAIT_EXAMPLE_INSULT_MESSAGE</MessageText>
 </ProvokeWar>
+```
+
+### TraitInfo/HireWar (v3)
+
+A node that makes the deals in which an AI declares war for you (a deal of the base game) stronger. It can also turn them into a contract: the AI fights, and you get the cities that it takes. Every tag is optional.
+
+| Tag | Value | Meaning |
+|---|---|---|
+| `bIgnoreAttitude` | boolean | The AI does not refuse because of its attitude toward you or toward the target. It still refuses as in the base game when it is too weak or has another war (or plans one). |
+| `iPriceModifier` | int (%) | The price of the declaration of war. -50 is half price. |
+| `iMaxCities` | int | How many of the cities that the hired AI takes from the target in that war go to this player, the first ones first. 0: none, -1: all. |
+| `bCoastalOnly` | boolean | Only coastal cities go to this player. |
+| `iGarrison` | int | The number of defenders that come with each of these cities. |
+| `iTurns` | int | The length of the contract (turns at normal speed, scaled by the game speed). 0: until that war ends. |
+| `bTotalWar` | boolean | The hired AI wages a total war. With 0, the limited war of the base game. |
+
+- A city changes hands at the start of your turn. It keeps its buildings and has no period of revolt. A city that the target takes back before that, and the last city of the hired civilization, do not change hands. The hired AI does not raze a city that goes to you.
+- The contract ends when you have got the number of cities, when the two civilizations make peace, when one of them is destroyed, when `iTurns` are over, or when you and the hired civilization are at war.
+- As in the base game, the target remembers who brought the war on it. You are not at war with the target.
+- There is no contract about cities when you hire a human in a multiplayer game.
+- **AI:** an AI with a trait with `iMaxCities` pays other AIs with gold (and a technology if the gold is not enough) to attack the cities of a civilization it does not like.
+- In the diplomacy screen, the item for the declaration of war shows a guide price and the cities you get. The name of the hired leader shows the contract.
+- Python: `CvTraitInfo.isHireWarIgnoreAttitude()`, `getHireWarPriceModifier()`, `getHireWarMaxCities()`, `isHireWarCoastalOnly()`, `getHireWarGarrison()`, `getHireWarTurns()`, `isHireWarTotal()`, `CyPlayer.getHireWarPriceModifier()`, `getHireWarCitiesLeft(eHiredTeam, eTargetTeam)`.
+
+```xml
+<HireWar>
+	<bIgnoreAttitude>1</bIgnoreAttitude>
+	<iMaxCities>1</iMaxCities>
+	<bCoastalOnly>1</bCoastalOnly>
+	<iGarrison>2</iGarrison>
+</HireWar>
 ```
 
 ## Resolutions (Apostolic Palace and United Nations)

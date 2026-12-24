@@ -71,7 +71,7 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 - Python: `CvTraitInfo.isStockEspionageBeforeContact()`、貯めている量は `CyPlayer.getStockedEspionage()`。
 - 使う志向の予定（civ-design）: スターリンの志向と、接触が遅いハワイの志向
 
-## `TraitInfo/Deals`（`bBuyCities`・`iCityValueModifier`・`iGoldLimitModifier`・`iGoldValueModifier`）
+## `TraitInfo/Deals`（`bBuyCities`・`iCityValueModifier`・`iGoldLimitModifier`・`iGoldValueModifier`・`bReexport`）
 
 - ファイル: `CIV4TraitInfos.xml`
 - 2026-11-24。
@@ -90,10 +90,14 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 - AI の所持金・研究の蓄え・収入による上限はそのまま。
 - `iGoldValueModifier`: このプレイヤーが出す金（一括・毎ターン）を AI が評価する価値 %（`AI_goldTradeValuePercent(eGiver)`。BtS は金 1 = 価値 2、財政難なら 3。50 なら AI が求める金は 2/3）。
 - `AI_dealVal`・逆提案（`AI_counterPropose`）・AI からの技術の取引の提案（`AI_doDiplo`）で使う。
+- `bReexport`（2026-12-24。ヴェネツィアの中継貿易）: 取引で輸入した資源を、ほかの文明に輸出できる（BtS では、自分の産んだ資源だけ）。`CvPlayer::getNumTradeableBonuses` が輸入分を引かなくなる。
+  - 1 つの輸入は 1 回しか使えない。輸出すると、自国ではその資源を使えなくなる（手元に残したければ 2 つ要る）。
+  - 輸入の取引が消えて足りなくなると、輸出の取引も次の確認（`CvDeal::verify`）で消える。
+  - AI は、BtS どおり 2 つ以上ある資源だけを出す。輸入で 2 つになった資源も数える。
 - どれも志向の合計（`bBuyCities` はどれかが持っていれば有効）。
 - AI どうしの取引には効かない（そのプレイヤーが AI でも、相手の AI がこのプレイヤーと取引するときは効く）。
-- Python: `CyPlayer.isBuyCities()`・`getDealCityValueModifier()`・`getDealGoldLimitModifier()`・`getDealGoldValueModifier()`。
-- 説明文 `TXT_KEY_TRAIT_DEAL_BUY_CITIES`・`_CITY_VALUE_MODIFIER`・`_GOLD_LIMIT_MODIFIER`・`_GOLD_VALUE_MODIFIER`。
+- Python: `CyPlayer.isBuyCities()`・`getDealCityValueModifier()`・`getDealGoldLimitModifier()`・`getDealGoldValueModifier()`・`isReexport()`。
+- 説明文 `TXT_KEY_TRAIT_DEAL_BUY_CITIES`・`_CITY_VALUE_MODIFIER`・`_GOLD_LIMIT_MODIFIER`・`_GOLD_VALUE_MODIFIER`・`_REEXPORT`。
 - 外交画面で AI の都市にカーソルを乗せると「値段の目安: [金]N（価値 V）」が出る（志向に関係なく、相手が AI の都市すべて。`CvDLLWidgetData::parseTradeItem`、`TXT_KEY_TRADE_CITY_PRICE`）。
 - V は受け取る側の `AI_cityTradeVal`、N は V を AI がこちらの金につける価値（`AI_goldTradeValuePercent(eGiver)`）で割って切り上げた額で、`AI_considerOffer` と同じ計算。
 - 平時は金 N だけで取引が成立する。
@@ -300,6 +304,31 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 - 説明文: `TXT_KEY_TRAIT_PROVOKE_WAR`（`%s1` が選択肢の文）
 - Python: `CvTraitInfo.isProvokeWar()`・`getProvokeWarOptionText()`・`getProvokeWarMessageText()`、`CyPlayer.canProvokeWar(eTarget)`・`provokeWar(eTarget)`・`getProvokeWarOptionKey()`
 - 検証: `TRAIT_TEST_WAR_DIPLOMACY`
+
+## `TraitInfo/HireWar`（`bIgnoreAttitude`・`iPriceModifier`・`iMaxCities`・`bCoastalOnly`・`iGarrison`・`iTurns`・`bTotalWar`）
+
+- ファイル: `CIV4TraitInfos.xml`（`ProvokeWar` の次）
+- 2026-12-24（エンリコ・ダンドロの第四回十字軍）。AI に取引で宣戦布告させる BtS の仕組み（`TRADE_WAR`）を、「雇って攻めさせ、奪った都市を受け取る」契約にする。すべて省略可。
+- `bIgnoreAttitude`: AI が、こちらへの態度（`iDeclareWarRefuseAttitudeThreshold`）と、相手への態度（`…ThemRefuse…`）を理由に断らない（`CvTeamAI::AI_declareWarTrade`）。戦力が足りない、すでに戦争や戦争の計画がある、相手がこちらの属国か防衛協定の相手、自分が戦争中でないのに相手が核を持つ、のときは BtS どおり断る。
+- `iPriceModifier`: 宣戦布告の値段 %（`CvTeamAI::AI_declareWarTradeVal` の最後。志向の合計で、チームの指導者のもの）。-50 で半額。値段そのものは BtS の式で、相手と仲が良いほど、相手が強いほど、陸でつながっていないほど高い。
+- `iMaxCities`: 雇った AI がその戦争で相手から奪った都市のうち、先に奪ったものから何都市をこのプレイヤーが受け取るか。0（既定）なら受け取らない、-1 ですべて。複数の志向にあるときは、いちばん多い志向の条件を使う。
+- `bCoastalOnly`: 海沿いの都市だけを数える（内陸の都市は、奪った AI のもの）。
+- `iGarrison`: 受け取った都市に付く守備のユニットの数（徴兵と同じ種類。人口は減らない）。
+- `iTurns`: 契約の長さ（標準の速度のターン数。成長の % で変わる）。0（既定）なら、その戦争が終わるまで。
+- `bTotalWar`: 雇った AI が全面戦争（`WARPLAN_TOTAL`）をする。0 なら BtS どおり、限定戦争か尻馬に乗った戦争。都市を奪いやすくなる代わりに、雇われた側の負担も増える。
+- 契約（`CvHireWar`。`CvPlayer::startHireWar`）は、取引が成立したときに雇った側に記録する。人間を雇ったとき（マルチプレイ）は記録しない。同時にいくつでも持てる。
+- 都市の引き渡し（`CvPlayer::doHireWars`）は、雇った側のターンの始め。都市が「占領で得た・前の持ち主が相手のチーム・契約のあとに得た」のどれも満たすとき、取引と同じ形で受け取る（建物は残り、反乱の期間もない）。
+  - それまでに相手が取り返した都市は渡らない（契約は続く）。雇われた側の最後の 1 都市は渡らない。このプレイヤーが都市を増やせないとき（都市 1 つの挑戦など）も渡らない。
+  - 相手のすべての都市が奪われて滅びたときも、先に都市を受け取ってから契約が終わる。
+  - 雇われた AI は、渡すことになる都市を破壊しない（`CvPlayerAI::AI_conquerCity` の `isPromisedCity`）。人口 1 の都市が占領で消えるのは BtS どおり。
+- 契約が終わるとき: 決めた数の都市を受け取った、雇った側と雇われた側が戦争になった（それ以後の都市は渡らない）、2 つの文明が講和した、どちらかが滅びた、`iTurns` が過ぎた。都市を受け取り終わる前に終わると、メッセージが出る。
+- 相手の文明は、BtS どおり「戦争に引き込んだ」（`MEMORY_HIRED_WAR_ALLY`）を根に持つ。こちらは相手と戦争にならない。
+- AI: 志向を持つ AI（`iMaxCities` があるもの）は、嫌いな文明（態度が用心以下）の、知っている都市を狙い、陸でつながっていて戦力も勝る AI を、金（足りなければ技術 1 つを足す）で雇う（`CvPlayerAI::AI_doHireWarDiplo`。`AI_doDiplo` から）。確率と間隔は指導者の `CONTACT_JOIN_WAR`。一度に 1 つの契約だけ。
+- 画面: 取引の画面の宣戦布告の項目に「値段の目安」と、受け取る都市の説明が出る（`HireWar` を持つときだけ。`CvGameTextMgr::setHireWarTradeHelp`）。雇った相手の指導者名のマウスオーバーに、契約の内容が出る（`setHireWarHelp`）。
+- コード: `CvWarDiplomacy.cpp`。セーブ: `CvPlayer` のブロックの `uiFlag=7`。
+- 説明文: `TXT_KEY_TRAIT_HIRE_WAR_*`・`TXT_KEY_HIRE_WAR_*`。
+- Python: `CvTraitInfo.isHireWarIgnoreAttitude()`・`getHireWarPriceModifier()`・`getHireWarMaxCities()`・`isHireWarCoastalOnly()`・`getHireWarGarrison()`・`getHireWarTurns()`・`isHireWarTotal()`、`CyPlayer.getHireWarPriceModifier()`・`getHireWarCitiesLeft(eHiredTeam, eTargetTeam)`
+- 検証: `TRAIT_TEST_HIRE_WAR`
 
 ## `TraitInfo/Liberation`（`iGreatGenerals`・`iAttitudeChange`）
 

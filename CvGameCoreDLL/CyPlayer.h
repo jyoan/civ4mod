@@ -463,6 +463,10 @@ public:
 	bool canProvokeWar(int /*PlayerTypes*/ eTarget);	// added by Trait Workshop
 	void provokeWar(int /*PlayerTypes*/ eTarget);	// added by Trait Workshop
 	std::wstring getProvokeWarOptionKey();	// added by Trait Workshop
+	int getHireWarPriceModifier();	// added by Trait Workshop
+	int getHireWarCitiesLeft(int /*TeamTypes*/ eHired, int /*TeamTypes*/ eTarget);	// added by Trait Workshop
+	bool isReexport();	// added by Trait Workshop
+	int getBuildingProductionCost(int /*BuildingTypes*/ eBuilding);	// added by Trait Workshop
 	int getSmuggledBonus(int /*BonusTypes*/ eBonus);	// added by Trait Workshop
 	int getProductionTransferPercent(int /*ProcessTypes*/ iProcess);	// added by Trait Workshop
 	bool isProcessTraitAllowed(int /*ProcessTypes*/ iProcess);	// added by Trait Workshop

@@ -86,6 +86,7 @@ void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 	m_iAnarchyTurnsSpent = 0;
 	m_kActionRecords.clear();	// added by Trait Workshop
 	m_iNumUnitsKilled = 0;
+	m_aHireWars.clear();	// HireWar of the traits (added by Trait Workshop)
 	m_iNumCitiesConquered = 0;
 	m_eLastConqueror = NO_PLAYER;
 	m_iRandomBasicTraitTurn = -1;
@@ -250,7 +251,7 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 6;
+	uint uiFlag = 7;
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Traits given during the game (FreeTraits, ConditionalFreeTraits, temporary and random traits, the counters)
@@ -338,6 +339,17 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 
 	// The years of the eras for BuildingEraCommerceChanges of the traits (uiFlag 6)
 	pStream->Write(GC.getNumEraInfos(), m_paiEraYear);
+
+	// The contracts of HireWar of the traits (uiFlag 7)
+	pStream->Write((int)m_aHireWars.size());
+	for (iI = 0; iI < (int)m_aHireWars.size(); iI++)
+	{
+		pStream->Write((int)m_aHireWars[iI].eTrait);
+		pStream->Write((int)m_aHireWars[iI].eHired);
+		pStream->Write((int)m_aHireWars[iI].eTarget);
+		pStream->Write(m_aHireWars[iI].iStartTurn);
+		pStream->Write(m_aHireWars[iI].iCitiesLeft);
+	}
 }
 
 void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
@@ -452,6 +464,27 @@ void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
 	if (uiFlag > 5)
 	{
 		pStream->Read(GC.getNumEraInfos(), m_paiEraYear);
+	}
+
+	// The contracts of HireWar of the traits
+	if (uiFlag > 6)
+	{
+		int iNumHireWars = 0;
+		CvHireWar kHireWar;
+
+		pStream->Read(&iNumHireWars);
+		for (iI = 0; iI < iNumHireWars; iI++)
+		{
+			pStream->Read(&iValue);
+			kHireWar.eTrait = (TraitTypes)iValue;
+			pStream->Read(&iValue);
+			kHireWar.eHired = (TeamTypes)iValue;
+			pStream->Read(&iValue);
+			kHireWar.eTarget = (TeamTypes)iValue;
+			pStream->Read(&kHireWar.iStartTurn);
+			pStream->Read(&kHireWar.iCitiesLeft);
+			m_aHireWars.push_back(kHireWar);
+		}
 	}
 
 	// Not saved: the traits held are counted again

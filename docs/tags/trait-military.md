@@ -59,6 +59,22 @@
 - 持っている志向の値の合計で、そのつど合計する（`CvPlayer::getUnitCostModifier()` / `getBuildingCostModifier()`）。
 - 説明文は `TXT_KEY_TRAIT_UNIT_COST_MODIFIER`（「ユニットの生産コスト-20%」）・`TXT_KEY_TRAIT_BUILDING_COST_MODIFIER`
 
+## `TraitInfo/BuildingCosts`
+
+- ファイル: `CIV4TraitInfos.xml`（`iBuildingCostModifier` の次）
+- 2026-12-24。ヴェネツィアの「リアルト」（大商人なしで企業の本社を建てる）のために作った。FFH2 の「志向が前提の、生産力で建てられる士官学校」と同じ考え方だが、建物を別に足さず、志向の側で値段を付ける。
+- `<BuildingCost>`（`BuildingType` と `iCost`）のリスト。志向を持つプレイヤーには、その建物の生産コストが `iCost`（標準の速度の値。1 以上）になる。
+- 自分のコストがない建物（`iCost` -1。企業の本社、聖廟、アカデミー、士官学校など、偉人が建てるもの）も、生産の一覧に出て建設できるようになる。偉人で建てる方法もそのまま使える。
+- 変わるのは値段だけ。前提の技術・資源・宗教、世界で 1 つなどの条件は元のまま（企業の本社なら、技術、都市に資源があること、まだ設立されていないこと、競合する本社がないこと、企業を禁じる社会制度でないこと）。
+- 元からコストのある建物に書くと、その値段に置き換わる（高くも安くもできる）。複数の志向にあるときは、いちばん安い値。
+- ゲーム速度・時代・難易度の補正と `iBuildingCostModifier` は、そのあとに掛かる。遺産の扱いの建物（企業の本社は世界遺産の扱い）には、遺産の生産の % も効く。資金や大技術者での緊急生産もできる。
+- `BuildingType` で指定するので、固有の建物には、その建物の名前を書く。
+- `CvPlayer::getBuildingProductionCost(eBuilding)`（`canConstruct` と `getProductionNeeded` が使う）。持っている志向をそのつど見るので、志向を得る・失うとすぐに変わる。志向を失うと、コストのない建物は生産の注文から消える（投じた生産力は BtS どおりに残り、減っていく）。
+- AI は、BtS の企業の本社の評価（`AI_corporationValue`）で建てるかを決める。コストのない建物はスパイに壊されない（BtS のまま）。
+- 説明文: 志向は `TXT_KEY_TRAIT_BUILDING_COSTS`（「生産力 600 で建設できる: …」。値段ごとに 1 行）、コストのない建物の説明に `TXT_KEY_BUILDING_TRAIT_COST`（「（志向の名前）: 生産力 600 で建設できる」）
+- Python: `CvTraitInfo.getBuildingProductionCost(iBuilding)`（なければ 0）、`CyPlayer.getBuildingProductionCost(iBuilding)`（建設できなければ -1）
+- 検証: `TRAIT_TEST_BUILDING_COSTS`
+
 ## `TraitInfo/iLandMovesChange`・`iSeaMovesChange`
 
 - ファイル: `CIV4TraitInfos.xml`

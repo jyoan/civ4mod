@@ -1230,7 +1230,7 @@ void CvPlayerAI::AI_conquerCity(CvCity* pCity)
 	int iRazeValue;
 	int iI;
 
-	if (canRaze(pCity))
+	if (canRaze(pCity) && !isPromisedCity(pCity))	// changed by Trait Workshop: a city for the player that hired this one (HireWar) stays
 	{
 	    iRazeValue = 0;
 		if (GC.getGameINLINE().getElapsedGameTurns() > 20)
@@ -12499,6 +12499,7 @@ void CvPlayerAI::AI_doDiplo()
 									}
 
 									AI_doNonAggressionDiplo((PlayerTypes)iI, abContacted);	// iNonAggressionTurns of the traits (added by Trait Workshop)
+									AI_doHireWarDiplo((PlayerTypes)iI);	// HireWar of the traits (added by Trait Workshop)
 
 									if (!(GET_PLAYER((PlayerTypes)iI).isHuman()) || (GET_TEAM(getTeam()).getLeaderID() == getID()))
 									{

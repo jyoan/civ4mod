@@ -2093,6 +2093,10 @@ int CvTeamAI::AI_declareWarTradeVal(TeamTypes eWarTeam, TeamTypes eTeam) const
 	iValue *= 60 + (140 * GC.getGameINLINE().getGameTurn()) / std::max(1, GC.getGameINLINE().getEstimateEndTurn());
 	iValue /= 100;
 
+	// HireWar/iPriceModifier of the traits (added by Trait Workshop): this team hires
+	iValue *= std::max(0, 100 + GET_PLAYER(getLeaderID()).getHireWarPriceModifier());
+	iValue /= 100;
+
 	iValue -= (iValue % GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
 
 	if (isHuman())
@@ -2156,6 +2160,12 @@ DenialTypes CvTeamAI::AI_declareWarTrade(TeamTypes eWarTeam, TeamTypes eTeam, bo
 				return DENIAL_NO_GAIN;
 			}
 		}
+	}
+
+	// HireWar/bIgnoreAttitude of the traits of eTeam (added by Trait Workshop): only the test for the nuclear weapons below is left
+	if (GET_TEAM(eTeam).hasPlayerTraitFlag(&CvTraitInfo::isHireWarIgnoreAttitude))
+	{
+		return (!atWar(eWarTeam, eTeam) && GET_TEAM(eWarTeam).getNumNukeUnits() > 0) ? DENIAL_JOKING : NO_DENIAL;
 	}
 
 	eAttitude = AI_getAttitude(eTeam);

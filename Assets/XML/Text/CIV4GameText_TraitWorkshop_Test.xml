@@ -3234,4 +3234,58 @@
 		<Spanish>Test Promotion (Withdrawal)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#26119;&#36914;&#65288;&#36864;&#21364;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_BUILDING_COSTS</Tag>
+		<English>Test Trait (Building Costs)</English>
+		<French>Test Trait (Building Costs)</French>
+		<German>Test Trait (Building Costs)</German>
+		<Italian>Test Trait (Building Costs)</Italian>
+		<Spanish>Test Trait (Building Costs)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#24314;&#35373;&#36027;&#12392;&#20877;&#36664;&#20986;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_BUILDING_COSTS_SHORT</Tag>
+		<English>Costs</English>
+		<French>Costs</French>
+		<German>Costs</German>
+		<Italian>Costs</Italian>
+		<Spanish>Costs</Spanish>
+		<Japanese>&#24314;&#35373;&#36027;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_BUILDING_COSTS</Tag>
+		<English>Test Civic (Building Costs)</English>
+		<French>Test Civic (Building Costs)</French>
+		<German>Test Civic (Building Costs)</German>
+		<Italian>Test Civic (Building Costs)</Italian>
+		<Spanish>Test Civic (Building Costs)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#24314;&#35373;&#36027;&#12392;&#20877;&#36664;&#20986;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_HIRE_WAR</Tag>
+		<English>Test Trait (Hired Wars)</English>
+		<French>Test Trait (Hired Wars)</French>
+		<German>Test Trait (Hired Wars)</German>
+		<Italian>Test Trait (Hired Wars)</Italian>
+		<Spanish>Test Trait (Hired Wars)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#38599;&#12387;&#12383;&#25126;&#20105;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_HIRE_WAR_SHORT</Tag>
+		<English>Hired</English>
+		<French>Hired</French>
+		<German>Hired</German>
+		<Italian>Hired</Italian>
+		<Spanish>Hired</Spanish>
+		<Japanese>&#38599;&#29992;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_HIRE_WAR</Tag>
+		<English>Test Civic (Hired Wars)</English>
+		<French>Test Civic (Hired Wars)</French>
+		<German>Test Civic (Hired Wars)</German>
+		<Italian>Test Civic (Hired Wars)</Italian>
+		<Spanish>Test Civic (Hired Wars)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#38599;&#12387;&#12383;&#25126;&#20105;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

@@ -3406,6 +3406,7 @@ void CvDLLWidgetData::parseContactCivHelp(CvWidgetDataStruct &widgetDataStruct, 
 			GAMETEXT.getEspionageString(szBuffer, ((PlayerTypes)widgetDataStruct.m_iData1), GC.getGameINLINE().getActivePlayer());
 
 			szBuffer.append(gDLL->getText("TXT_KEY_MISC_CTRL_TRADE"));
+			GAMETEXT.setHireWarHelp(szBuffer, GET_PLAYER((PlayerTypes)widgetDataStruct.m_iData1).getTeam());	// added by Trait Workshop
 		}
 		else
 		{
@@ -3669,6 +3670,7 @@ void CvDLLWidgetData::parseTradeItem(CvWidgetDataStruct &widgetDataStruct, CvWSt
 			break;
 		case TRADE_WAR:
 			szBuffer.append(gDLL->getText("TXT_KEY_TRADE_MAKE_WAR", GET_TEAM(GET_PLAYER(eWhoFrom).getTeam()).getName().GetCString(), GET_TEAM((TeamTypes)widgetDataStruct.m_iData2).getName().GetCString()));
+			GAMETEXT.setHireWarTradeHelp(szBuffer, eWhoFrom, eWhoTo, (TeamTypes)widgetDataStruct.m_iData2);	// added by Trait Workshop
 			break;
 		case TRADE_EMBARGO:
 			szBuffer.append(gDLL->getText("TXT_KEY_TRADE_STOP_TRADING", GET_TEAM(GET_PLAYER(eWhoFrom).getTeam()).getName().GetCString(), GET_TEAM((TeamTypes)widgetDataStruct.m_iData2).getName().GetCString()));

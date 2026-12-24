@@ -847,6 +847,23 @@ void CvGameTextMgr::parseTraitTerritoryEffects(CvWStringBuffer& szHelpString, Tr
 		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_PROVOKE_WAR", gDLL->getText(szOption).GetCString()));
 	}
 
+	// HireWar (added by Trait Workshop)
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_HIRE_WAR_IGNORE_ATTITUDE", kTrait.isHireWarIgnoreAttitude());
+	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_HIRE_WAR_PRICE", kTrait.getHireWarPriceModifier());
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_HIRE_WAR_TOTAL", kTrait.isHireWarTotal());
+	if (kTrait.getHireWarMaxCities() != 0)
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_HIRE_WAR_CITIES", getHireWarCitiesText(eTrait, kTrait.getHireWarMaxCities()).GetCString()));
+		if (kTrait.getHireWarGarrison() > 0)
+		{
+			appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_HIRE_WAR_GARRISON", kTrait.getHireWarGarrison()));
+		}
+		if (kTrait.getHireWarTurns() > 0)
+		{
+			appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_HIRE_WAR_TURNS", kTrait.getHireWarTurns()));
+		}
+	}
+
 	// bBarbarianAlly (added by Trait Workshop)
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_ALLY", kTrait.isBarbarianAlly());
 
@@ -1798,6 +1815,37 @@ void CvGameTextMgr::parseTraitCounterpartEffects(CvWStringBuffer& szHelpString, 
 		}
 	}
 
+	// BuildingCosts (added by Trait Workshop): "Can construct for 600 production: ...", one line for each cost
+	iLast = 0;
+	do
+	{
+		iValue = 0;
+		for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+		{
+			int iCost = kTrait.getBuildingProductionCost(iI);
+			if (iCost > iLast && (iValue == 0 || iCost < iValue))
+			{
+				iValue = iCost;
+			}
+		}
+		if (iValue > 0)
+		{
+			bool bFirstCost = true;
+			szFirstBuffer.Format(L"%s  %s", NEWLINE, gDLL->getText("TXT_KEY_TRAIT_BUILDING_COSTS", iValue).c_str());
+			for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+			{
+				if (kTrait.getBuildingProductionCost(iI) == iValue)
+				{
+					szText = getLinkText(GC.getBuildingInfo((BuildingTypes)iI).getDescription());
+					setListHelp(szHelpString, szFirstBuffer, szText, L", ", bFirstCost);
+					bFirstCost = false;
+				}
+			}
+		}
+		iLast = iValue;
+	}
+	while (iValue > 0);
+
 	// BonusHappinessChanges, BonusHealthChanges: "+1[happy] from Wine, Silk", as the buildings
 	iLast = 0;
 	for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
@@ -2109,6 +2157,7 @@ void CvGameTextMgr::parseTraitRevealAndStartEffects(CvWStringBuffer& szHelpStrin
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_DEAL_CITY_VALUE_MODIFIER", kTrait.getDealCityValueModifier());
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_DEAL_GOLD_LIMIT_MODIFIER", kTrait.getDealGoldLimitModifier());
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_DEAL_GOLD_VALUE_MODIFIER", kTrait.getDealGoldValueModifier());
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_DEAL_REEXPORT", kTrait.isReexport());
 
 	// iInflationModifier (added by Trait Workshop)
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_INFLATION_MODIFIER", kTrait.getInflationModifier());

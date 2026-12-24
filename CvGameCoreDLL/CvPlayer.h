@@ -18,6 +18,16 @@ class CvDiploParameters;
 class CvPopupInfo;
 class CvEventTriggerInfo;
 
+// HireWar of the traits (added by Trait Workshop, CvWarDiplomacy.cpp): a war that an AI fights for the player. Saved
+struct CvHireWar
+{
+	TraitTypes eTrait;		// the trait with the terms
+	TeamTypes eHired;
+	TeamTypes eTarget;
+	int iStartTurn;
+	int iCitiesLeft;		// that still go to the player, -1: all
+};
+
 typedef std::list<CvTalkingHeadMessage> CvMessageQueue;
 typedef std::list<CvPopupInfo*> CvPopupQueue;
 typedef std::list<CvDiploParameters*> CvDiploQueue;
@@ -429,6 +439,16 @@ public:
 	bool canProvokeWar(PlayerTypes eTarget) const;			// Exposed to Python
 	void provokeWar(PlayerTypes eTarget);					// Exposed to Python
 	const TCHAR* getProvokeWarText(bool bMessage) const;	// Exposed to Python: a text key
+	// HireWar of the traits (added by Trait Workshop, CvWarDiplomacy.cpp)
+	TraitTypes getHireWarTrait() const;		// the trait whose cities count, NO_TRAIT if none
+	int getHireWarPriceModifier() const;	// Exposed to Python
+	WarPlanTypes getHireWarPlan(PlayerTypes eHired) const;
+	void startHireWar(PlayerTypes eHired, TeamTypes eTarget);
+	void doHireWars();
+	bool isHireWarCity(const CvHireWar& kHireWar, const CvCity* pCity) const;
+	bool isPromisedCity(const CvCity* pCity) const;
+	int getHireWarCitiesLeft(TeamTypes eHired, TeamTypes eTarget) const;	// Exposed to Python: 0 without a contract, -1 all
+	const std::vector<CvHireWar>& getHireWars() const;
 	bool isConquestStateReligion() const;		// Exposed to Python (added by Trait Workshop)
 	bool isConquestReligionBuilding(SpecialBuildingTypes eSpecialBuilding) const;	// Exposed to Python (added by Trait Workshop)
 	bool isNoTechCivic(CivicTypes eCivic) const;	// Exposed to Python (added by Trait Workshop)
@@ -607,6 +627,7 @@ public:
 	int getDealCityValueModifier() const;			// Exposed to Python
 	int getDealGoldLimitModifier() const;			// Exposed to Python
 	int getDealGoldValueModifier() const;			// Exposed to Python
+	bool isReexport() const;						// Exposed to Python: Deals/bReexport of the traits (added by Trait Workshop)
 	bool isLendLease() const;						// Exposed to Python
 	int getLendLeaseResearchPercent() const;		// Exposed to Python
 	int getLendLeaseGoldPercent() const;			// Exposed to Python
@@ -653,6 +674,7 @@ public:
 	int getCityCaptureGoldModifier() const;				// Exposed to Python
 	int getUnitCostModifier() const;				// Exposed to Python
 	int getBuildingCostModifier() const;			// Exposed to Python
+	int getBuildingProductionCost(BuildingTypes eBuilding) const;	// Exposed to Python: with BuildingCosts of the traits, -1 if it cannot be constructed (added by Trait Workshop)
 	CultureLevelTypes getNewCityCultureLevel() const;		// Exposed to Python
 	int getProductionModifier(BuildingTypes eBuilding) const;
 	int getProductionModifier(ProjectTypes eProject) const;
@@ -1615,6 +1637,7 @@ protected:
 	int m_iWarWearinessPercentAnger;
 	int m_iPeaceAngerTimes100;
 	CvActionRecordList m_kActionRecords;	// added by Trait Workshop: the counts of the Actions (CvActions.cpp)
+	std::vector<CvHireWar> m_aHireWars;	// added by Trait Workshop: the contracts of HireWar of the traits (CvWarDiplomacy.cpp)
 	int m_iNumUnitsKilled;		// added by Trait Workshop: iMinUnitsKilled of ConditionalFreeTraits
 	int m_iNumCitiesConquered;	// added by Trait Workshop: iMinCitiesConquered of ConditionalFreeTraits
 	int m_iRevolutionAnarchyTurns;	// added by Trait Workshop: anarchy turns from changes of civics or religion in this anarchy (iAnarchyGoldenAgePercent)

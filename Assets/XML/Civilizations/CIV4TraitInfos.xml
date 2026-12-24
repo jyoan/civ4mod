@@ -2729,6 +2729,45 @@
 				</FreePromotionSet>
 			</FreePromotionSets>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_BUILDING_COSTS</Type>
+			<Description>TXT_KEY_TRAIT_TEST_BUILDING_COSTS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_BUILDING_COSTS_SHORT</ShortDescription>
+			<BuildingCosts>
+				<BuildingCost>
+					<BuildingType>BUILDING_CORPORATION_1</BuildingType>
+					<iCost>37</iCost>
+				</BuildingCost>
+				<BuildingCost>
+					<BuildingType>BUILDING_CORPORATION_2</BuildingType>
+					<iCost>37</iCost>
+				</BuildingCost>
+				<BuildingCost>
+					<BuildingType>BUILDING_ACADEMY</BuildingType>
+					<iCost>41</iCost>
+				</BuildingCost>
+				<BuildingCost>
+					<BuildingType>BUILDING_GRANARY</BuildingType>
+					<iCost>43</iCost>
+				</BuildingCost>
+			</BuildingCosts>
+			<Deals>
+				<bReexport>1</bReexport>
+			</Deals>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_HIRE_WAR</Type>
+			<Description>TXT_KEY_TRAIT_TEST_HIRE_WAR</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_HIRE_WAR_SHORT</ShortDescription>
+			<HireWar>
+				<bIgnoreAttitude>1</bIgnoreAttitude>
+				<iPriceModifier>-90</iPriceModifier>
+				<iMaxCities>2</iMaxCities>
+				<iGarrison>3</iGarrison>
+				<iTurns>25</iTurns>
+				<bTotalWar>1</bTotalWar>
+			</HireWar>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

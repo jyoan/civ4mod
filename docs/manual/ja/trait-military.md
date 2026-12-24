@@ -147,6 +147,25 @@
 - 生産の速さ（`iMilitaryProductionModifier` など）とは別の値。
 - 説明文は、たとえば「ユニットの生産コスト -20%」。
 
+### TraitInfo/BuildingCosts（v3）
+
+- 値: `<BuildingCost>` のリスト。それぞれに `BuildingType` と `iCost`（1 以上）。省略可。
+- 志向を持つプレイヤーには、その建物の生産コストが `iCost`（標準の速度の値）になる。元のコストより安くも高くもできる。複数の志向にあるときは、いちばん安い値。
+- 自分のコストがない建物（`iCost` が -1。企業の本社・聖廟・アカデミー・士官学校など、偉人が建てるもの）も、生産で建設できるようになる。偉人で建てる方法もそのまま使える。
+- 技術・資源・宗教・数の制限などの条件は変わらない。企業の本社なら、技術と、都市にその企業の資源が要る。
+- ゲーム速度などの補正と `iBuildingCostModifier` は、そのあとにかかる。企業の本社は世界遺産の扱いなので、遺産の生産の補正も効く。
+- 説明文は、たとえば「生産力 600 で建設できる: シリアル・ミル, …」。コストのない建物のペディアにも、建設できる志向が出る。
+- Python: `CvTraitInfo.getBuildingProductionCost(iBuilding)`（なければ 0）、`CyPlayer.getBuildingProductionCost(iBuilding)`（建設できなければ -1）。
+
+```xml
+<BuildingCosts>
+	<BuildingCost>
+		<BuildingType>BUILDING_ACADEMY</BuildingType>
+		<iCost>240</iCost>
+	</BuildingCost>
+</BuildingCosts>
+```
+
 ## 徴兵と維持費
 
 ### TraitInfo/Conscription

@@ -1821,6 +1821,123 @@
 		<Japanese>&#24314;&#12390;&#12383;&#12354;&#12392;&#12395;&#26178;&#20195;&#12364;&#36914;&#12416;&#12372;&#12392;&#12395;&#65288;%s1_TraitName&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BUILDING_COSTS</Tag>
+		<English>[ICON_BULLET]Can construct for %d1[ICON_PRODUCTION]: </English>
+		<French>[ICON_BULLET]Can construct for %d1[ICON_PRODUCTION]: </French>
+		<German>[ICON_BULLET]Can construct for %d1[ICON_PRODUCTION]: </German>
+		<Italian>[ICON_BULLET]Can construct for %d1[ICON_PRODUCTION]: </Italian>
+		<Spanish>[ICON_BULLET]Can construct for %d1[ICON_PRODUCTION]: </Spanish>
+		<Japanese>[ICON_BULLET]&#29983;&#29987;&#21147; %d1[ICON_PRODUCTION] &#12391;&#24314;&#35373;&#12391;&#12365;&#12427;: </Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_TRAIT_COST</Tag>
+		<English>[ICON_BULLET]%s1_TraitName: can be constructed for %d2[ICON_PRODUCTION]</English>
+		<French>[ICON_BULLET]%s1_TraitName: can be constructed for %d2[ICON_PRODUCTION]</French>
+		<German>[ICON_BULLET]%s1_TraitName: can be constructed for %d2[ICON_PRODUCTION]</German>
+		<Italian>[ICON_BULLET]%s1_TraitName: can be constructed for %d2[ICON_PRODUCTION]</Italian>
+		<Spanish>[ICON_BULLET]%s1_TraitName: can be constructed for %d2[ICON_PRODUCTION]</Spanish>
+		<Japanese>[ICON_BULLET]%s1_TraitName: &#29983;&#29987;&#21147; %d2[ICON_PRODUCTION] &#12391;&#24314;&#35373;&#12391;&#12365;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_DEAL_REEXPORT</Tag>
+		<English>[ICON_BULLET]Can trade imported resources on to other civilizations</English>
+		<French>[ICON_BULLET]Can trade imported resources on to other civilizations</French>
+		<German>[ICON_BULLET]Can trade imported resources on to other civilizations</German>
+		<Italian>[ICON_BULLET]Can trade imported resources on to other civilizations</Italian>
+		<Spanish>[ICON_BULLET]Can trade imported resources on to other civilizations</Spanish>
+		<Japanese>[ICON_BULLET]&#36664;&#20837;&#12375;&#12383;&#36039;&#28304;&#12434;&#12289;&#21462;&#24341;&#12391;&#12411;&#12363;&#12398;&#25991;&#26126;&#12395;&#28193;&#12379;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_HIRE_WAR_IGNORE_ATTITUDE</Tag>
+		<English>[ICON_BULLET]AI civilizations declare war for you in deals whatever their attitude (not when they are too weak or plan another war)</English>
+		<French>[ICON_BULLET]AI civilizations declare war for you in deals whatever their attitude (not when they are too weak or plan another war)</French>
+		<German>[ICON_BULLET]AI civilizations declare war for you in deals whatever their attitude (not when they are too weak or plan another war)</German>
+		<Italian>[ICON_BULLET]AI civilizations declare war for you in deals whatever their attitude (not when they are too weak or plan another war)</Italian>
+		<Spanish>[ICON_BULLET]AI civilizations declare war for you in deals whatever their attitude (not when they are too weak or plan another war)</Spanish>
+		<Japanese>[ICON_BULLET]AI &#12398;&#25991;&#26126;&#12399;&#12289;&#24907;&#24230;&#12395;&#38306;&#20418;&#12394;&#12367;&#12289;&#21462;&#24341;&#12391;&#12411;&#12363;&#12398;&#25991;&#26126;&#12408;&#12398;&#23459;&#25126;&#24067;&#21578;&#12434;&#24341;&#12365;&#21463;&#12369;&#12427;&#65288;&#25126;&#21147;&#12364;&#36275;&#12426;&#12394;&#12356;&#12392;&#12365;&#12420;&#12289;&#21029;&#12398;&#25126;&#20105;&#12434;&#35336;&#30011;&#12375;&#12390;&#12356;&#12427;&#12392;&#12365;&#12399;&#26029;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_HIRE_WAR_PRICE</Tag>
+		<English>[ICON_BULLET]%D1%% to the price of the wars that AI civilizations declare for you in deals</English>
+		<French>[ICON_BULLET]%D1%% to the price of the wars that AI civilizations declare for you in deals</French>
+		<German>[ICON_BULLET]%D1%% to the price of the wars that AI civilizations declare for you in deals</German>
+		<Italian>[ICON_BULLET]%D1%% to the price of the wars that AI civilizations declare for you in deals</Italian>
+		<Spanish>[ICON_BULLET]%D1%% to the price of the wars that AI civilizations declare for you in deals</Spanish>
+		<Japanese>[ICON_BULLET]&#21462;&#24341;&#12391; AI &#12395;&#23459;&#25126;&#24067;&#21578;&#12373;&#12379;&#12427;&#20516;&#27573; %D1%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_HIRE_WAR_TOTAL</Tag>
+		<English>[ICON_BULLET]AI civilizations that declare war for you in a deal wage a total war</English>
+		<French>[ICON_BULLET]AI civilizations that declare war for you in a deal wage a total war</French>
+		<German>[ICON_BULLET]AI civilizations that declare war for you in a deal wage a total war</German>
+		<Italian>[ICON_BULLET]AI civilizations that declare war for you in a deal wage a total war</Italian>
+		<Spanish>[ICON_BULLET]AI civilizations that declare war for you in a deal wage a total war</Spanish>
+		<Japanese>[ICON_BULLET]&#21462;&#24341;&#12391;&#23459;&#25126;&#24067;&#21578;&#12373;&#12379;&#12383; AI &#12399;&#12289;&#20840;&#38754;&#25126;&#20105;&#12434;&#12377;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_HIRE_WAR_CITIES</Tag>
+		<English>[ICON_BULLET]When an AI civilization declares war for you in a deal, you get %s1 from the target</English>
+		<French>[ICON_BULLET]When an AI civilization declares war for you in a deal, you get %s1 from the target</French>
+		<German>[ICON_BULLET]When an AI civilization declares war for you in a deal, you get %s1 from the target</German>
+		<Italian>[ICON_BULLET]When an AI civilization declares war for you in a deal, you get %s1 from the target</Italian>
+		<Spanish>[ICON_BULLET]When an AI civilization declares war for you in a deal, you get %s1 from the target</Spanish>
+		<Japanese>[ICON_BULLET]&#21462;&#24341;&#12391; AI &#12395;&#23459;&#25126;&#24067;&#21578;&#12373;&#12379;&#12427;&#12392;&#12289;&#12381;&#12398; AI &#12364;&#30456;&#25163;&#12363;&#12425;%s1&#12364;&#12289;&#12371;&#12398;&#25991;&#26126;&#12398;&#12418;&#12398;&#12395;&#12394;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_HIRE_WAR_GARRISON</Tag>
+		<English>[ICON_BULLET]With a garrison of %d1 [NUM1:unit:units]</English>
+		<French>[ICON_BULLET]With a garrison of %d1 [NUM1:unit:units]</French>
+		<German>[ICON_BULLET]With a garrison of %d1 [NUM1:unit:units]</German>
+		<Italian>[ICON_BULLET]With a garrison of %d1 [NUM1:unit:units]</Italian>
+		<Spanish>[ICON_BULLET]With a garrison of %d1 [NUM1:unit:units]</Spanish>
+		<Japanese>[ICON_BULLET]&#23432;&#20633;&#12398;&#12518;&#12491;&#12483;&#12488; %d1 &#20307;&#12364;&#20184;&#12367;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_HIRE_WAR_TURNS</Tag>
+		<English>[ICON_BULLET]Until %d1 [NUM1:turn:turns] after the declaration of war (scaled by game speed)</English>
+		<French>[ICON_BULLET]Until %d1 [NUM1:turn:turns] after the declaration of war (scaled by game speed)</French>
+		<German>[ICON_BULLET]Until %d1 [NUM1:turn:turns] after the declaration of war (scaled by game speed)</German>
+		<Italian>[ICON_BULLET]Until %d1 [NUM1:turn:turns] after the declaration of war (scaled by game speed)</Italian>
+		<Spanish>[ICON_BULLET]Until %d1 [NUM1:turn:turns] after the declaration of war (scaled by game speed)</Spanish>
+		<Japanese>[ICON_BULLET]&#23459;&#25126;&#24067;&#21578;&#12363;&#12425; %d1 &#12479;&#12540;&#12531;&#12414;&#12391;&#65288;&#12466;&#12540;&#12512;&#12398;&#36895;&#24230;&#12391;&#22793;&#12431;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HIRE_WAR_CITIES</Tag>
+		<English>the first %d1 [NUM1:city:cities] it takes</English>
+		<French>the first %d1 [NUM1:city:cities] it takes</French>
+		<German>the first %d1 [NUM1:city:cities] it takes</German>
+		<Italian>the first %d1 [NUM1:city:cities] it takes</Italian>
+		<Spanish>the first %d1 [NUM1:city:cities] it takes</Spanish>
+		<Japanese>&#26368;&#21021;&#12395;&#22890;&#12387;&#12383;&#37117;&#24066; %d1 &#12388;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HIRE_WAR_COASTAL_CITIES</Tag>
+		<English>the first %d1 coastal [NUM1:city:cities] it takes</English>
+		<French>the first %d1 coastal [NUM1:city:cities] it takes</French>
+		<German>the first %d1 coastal [NUM1:city:cities] it takes</German>
+		<Italian>the first %d1 coastal [NUM1:city:cities] it takes</Italian>
+		<Spanish>the first %d1 coastal [NUM1:city:cities] it takes</Spanish>
+		<Japanese>&#26368;&#21021;&#12395;&#22890;&#12387;&#12383;&#28023;&#27839;&#12356;&#12398;&#37117;&#24066; %d1 &#12388;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HIRE_WAR_ALL_CITIES</Tag>
+		<English>every city it takes</English>
+		<French>every city it takes</French>
+		<German>every city it takes</German>
+		<Italian>every city it takes</Italian>
+		<Spanish>every city it takes</Spanish>
+		<Japanese>&#22890;&#12387;&#12383;&#12377;&#12409;&#12390;&#12398;&#37117;&#24066;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HIRE_WAR_ALL_COASTAL_CITIES</Tag>
+		<English>every coastal city it takes</English>
+		<French>every coastal city it takes</French>
+		<German>every coastal city it takes</German>
+		<Italian>every coastal city it takes</Italian>
+		<Spanish>every coastal city it takes</Spanish>
+		<Japanese>&#22890;&#12387;&#12383;&#12377;&#12409;&#12390;&#12398;&#28023;&#27839;&#12356;&#12398;&#37117;&#24066;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_FOOD_PRODUCTION</Tag>
 		<English>[ICON_BULLET]Surplus [ICON_FOOD] also goes into %s1_Items (the city does not grow meanwhile)</English>
 		<French>[ICON_BULLET]Surplus [ICON_FOOD] also goes into %s1_Items (the city does not grow meanwhile)</French>

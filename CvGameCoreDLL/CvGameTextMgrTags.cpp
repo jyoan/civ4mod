@@ -2364,6 +2364,27 @@ void CvGameTextMgr::buildTraitEraCommerceString(CvWStringBuffer& szBuffer, Build
 	}
 }
 
+// BuildingCosts of the traits (added by Trait Workshop), in the help of a building without a cost of its own: which traits construct it
+void CvGameTextMgr::buildTraitBuildingCostString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding)
+{
+	int iI;
+
+	if (GC.getBuildingInfo(eBuilding).getProductionCost() > 0)
+	{
+		return;
+	}
+
+	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	{
+		int iCost = GC.getTraitInfo((TraitTypes)iI).getBuildingProductionCost(eBuilding);
+		if (iCost > 0)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_TRAIT_COST", GC.getTraitInfo((TraitTypes)iI).getTextKeyWide(), iCost));
+		}
+	}
+}
+
 // setBuildingHelp: the effects of the tags of the building
 void CvGameTextMgr::setBuildingHelpModEffects(CvWStringBuffer& szBuffer, BuildingTypes eBuilding, CvBuildingInfo& kBuilding)
 {
@@ -2406,6 +2427,9 @@ void CvGameTextMgr::setBuildingHelpModEffects(CvWStringBuffer& szBuffer, Buildin
 
 	// BuildingEraCommerceChanges of the traits (added by Trait Workshop)
 	buildTraitEraCommerceString(szBuffer, eBuilding);
+
+	// BuildingCosts of the traits (added by Trait Workshop)
+	buildTraitBuildingCostString(szBuffer, eBuilding);
 
 	// AngryYieldChanges and the like (added by Trait Workshop)
 	buildMiseryChangesString(szBuffer, kBuilding.getAngryYieldChangeArray(), kBuilding.getAngryCommerceChangeArray(), kBuilding.getUnhealthyYieldChangeArray(), kBuilding.getUnhealthyCommerceChangeArray(), false);

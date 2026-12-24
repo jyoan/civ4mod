@@ -89,6 +89,9 @@ public:
 	void parseSpellHelp(CvWStringBuffer &szBuffer, SpellTypes eSpell, const wchar* pcNewline = NEWLINE);	// added by Trait Workshop (spells)
 	void setSpellHelp(CvWStringBuffer &szBuffer, SpellTypes eSpell, bool bCivilopediaText = false);	// added by Trait Workshop (spells)
 	void setNonAggressionHelp(CvWStringBuffer& szBuffer, TeamTypes eTeam);	// added by Trait Workshop (CvWarDiplomacy.cpp)
+	CvWString getHireWarCitiesText(TraitTypes eTrait, int iCities) const;	// added by Trait Workshop (CvWarDiplomacy.cpp)
+	void setHireWarTradeHelp(CvWStringBuffer& szBuffer, PlayerTypes eHired, PlayerTypes ePlayer, TeamTypes eTarget);	// added by Trait Workshop (CvWarDiplomacy.cpp)
+	void setHireWarHelp(CvWStringBuffer& szBuffer, TeamTypes eHired);	// added by Trait Workshop (CvWarDiplomacy.cpp)
 	DllExport void parseCivicInfo(CvWStringBuffer &szBuffer, CivicTypes eCivic, bool bCivilopediaText = false, bool bPlayerContext = false, bool bSkipName = false);
 	DllExport void parsePlayerTraits(CvWStringBuffer &szBuffer, PlayerTypes ePlayer);
 	DllExport void parseLeaderHeadHelp(CvWStringBuffer &szBuffer, PlayerTypes eThisPlayer, PlayerTypes eOtherPlayer);
@@ -184,6 +187,7 @@ public:
 	void buildPerPopulationString(CvWStringBuffer& szBuffer, int iPercent, int iGoodSymbol, int iBadSymbol);	// added by Trait Workshop
 	void buildGlobalBuildingExtraCommercesString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding);	// added by Trait Workshop
 	void buildTraitEraCommerceString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding);	// added by Trait Workshop
+	void buildTraitBuildingCostString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding);	// added by Trait Workshop
 	int setNonMilitaryProductionHelp(CvWStringBuffer& szBuffer, const CvCity& city, UnitTypes eUnit);	// added by Trait Workshop
 	void parseTraitCivicEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
 	void parseTraitConditionalFreeTraits(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop

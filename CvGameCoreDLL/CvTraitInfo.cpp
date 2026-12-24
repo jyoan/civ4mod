@@ -116,6 +116,13 @@ m_iIndependenceEliminateGoldenAgePercent(0),
 m_iTributeDemandTurns(0),
 m_iNonAggressionTurns(0),
 m_bProvokeWar(false),
+m_bHireWarIgnoreAttitude(false),
+m_iHireWarPriceModifier(0),
+m_iHireWarMaxCities(0),
+m_bHireWarCoastalOnly(false),
+m_iHireWarGarrison(0),
+m_iHireWarTurns(0),
+m_bHireWarTotal(false),
 m_iGoldInterestPercent(0),
 m_iGoldInterestMax(0),
 m_iDebtTurns(0),
@@ -161,6 +168,7 @@ m_bBuyCities(false),
 m_iDealCityValueModifier(0),
 m_iDealGoldLimitModifier(0),
 m_iDealGoldValueModifier(0),
+m_bReexport(false),
 m_bLendLease(false),
 m_iLendLeaseResearchPercent(0),
 m_iLendLeaseGoldPercent(0),
@@ -1532,6 +1540,56 @@ int CvTraitInfo::getDealGoldLimitModifier() const
 int CvTraitInfo::getDealGoldValueModifier() const
 {
 	return m_iDealGoldValueModifier;
+}
+
+// Deals/bReexport (added by Trait Workshop): the resources that the player gets from others in deals can go on to others again
+// (CvPlayer::getNumTradeableBonuses). A lost import cancels the export (CvDeal::verify)
+bool CvTraitInfo::isReexport() const
+{
+	return m_bReexport;
+}
+
+// HireWar (added by Trait Workshop): the wars that AIs declare for the player in deals (TRADE_WAR). See CvWarDiplomacy.cpp
+// bIgnoreAttitude: the AI does not refuse because of its attitude toward the player or toward the target
+bool CvTraitInfo::isHireWarIgnoreAttitude() const
+{
+	return m_bHireWarIgnoreAttitude;
+}
+
+// iPriceModifier: % to the price that the AI asks for the war
+int CvTraitInfo::getHireWarPriceModifier() const
+{
+	return m_iHireWarPriceModifier;
+}
+
+// iMaxCities: how many of the cities that the hired AI takes from the target in this war go to the player. -1: all, 0: none
+int CvTraitInfo::getHireWarMaxCities() const
+{
+	return m_iHireWarMaxCities;
+}
+
+// bCoastalOnly: only the cities on the sea go to the player
+bool CvTraitInfo::isHireWarCoastalOnly() const
+{
+	return m_bHireWarCoastalOnly;
+}
+
+// iGarrison: the units that a city begins with when it goes to the player
+int CvTraitInfo::getHireWarGarrison() const
+{
+	return m_iHireWarGarrison;
+}
+
+// iTurns: the contract ends after so many turns (scaled by the game speed). 0: with the war
+int CvTraitInfo::getHireWarTurns() const
+{
+	return m_iHireWarTurns;
+}
+
+// bTotalWar: the hired AI wages a total war, not the limited war of BtS
+bool CvTraitInfo::isHireWarTotal() const
+{
+	return m_bHireWarTotal;
 }
 
 // LendLease/bLendLease (added by Trait Workshop): the units of the player in its own cities get the action button Lend-Lease
@@ -3667,6 +3725,13 @@ int CvTraitInfo::getUniqueBuildingForClass(int iBuildingClass) const
 	return NO_BUILDING;
 }
 
+// BuildingCosts (added by Trait Workshop): the production cost of the building for the players with the trait, instead of the cost of
+// the building. It lets them construct a building without a cost (iCost -1: the headquarters of the corporations). 0: none
+int CvTraitInfo::getBuildingProductionCost(int iBuilding) const
+{
+	return getVectorValue(m_aiBuildingCost, iBuilding);
+}
+
 int CvTraitInfo::getAngryYieldChange(int i) const
 {
 	FAssertMsg(i < NUM_YIELD_TYPES, "Index out of bounds");
@@ -4195,14 +4260,27 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(m_szProvokeWarMessageText, "MessageText");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
+	// HireWar: bIgnoreAttitude, iPriceModifier, iMaxCities, bCoastalOnly, iGarrison, iTurns, bTotalWar
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "HireWar"))
+	{
+		pXML->GetChildXmlValByName(&m_bHireWarIgnoreAttitude, "bIgnoreAttitude");
+		pXML->GetChildXmlValByName(&m_iHireWarPriceModifier, "iPriceModifier");
+		pXML->GetChildXmlValByName(&m_iHireWarMaxCities, "iMaxCities");
+		pXML->GetChildXmlValByName(&m_bHireWarCoastalOnly, "bCoastalOnly");
+		pXML->GetChildXmlValByName(&m_iHireWarGarrison, "iGarrison");
+		pXML->GetChildXmlValByName(&m_iHireWarTurns, "iTurns");
+		pXML->GetChildXmlValByName(&m_bHireWarTotal, "bTotalWar");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
 
-	// Deals: bBuyCities, iCityValueModifier, iGoldLimitModifier, iGoldValueModifier
+	// Deals: bBuyCities, iCityValueModifier, iGoldLimitModifier, iGoldValueModifier, bReexport
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Deals"))
 	{
 		pXML->GetChildXmlValByName(&m_bBuyCities, "bBuyCities");
 		pXML->GetChildXmlValByName(&m_iDealCityValueModifier, "iCityValueModifier");
 		pXML->GetChildXmlValByName(&m_iDealGoldLimitModifier, "iGoldLimitModifier");
 		pXML->GetChildXmlValByName(&m_iDealGoldValueModifier, "iGoldValueModifier");
+		pXML->GetChildXmlValByName(&m_bReexport, "bReexport");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 	// LendLease: bLendLease, iResearchPercent, iGoldPercent, iAttitudeChange, iAttitudeLimit, bOpenBordersOnly, bMilitaryOnly
@@ -4886,6 +4964,7 @@ void CvTraitInfo::readCounterpartValues(CvXMLLoadUtility* pXML)
 	readTypeStringValueList(pXML, "BuildingHappinessChanges", "BuildingHappinessChange", "BuildingClassType", "iHappinessChange", m_aszBuildingHappinessChangeTypes, m_aiBuildingHappinessChangeValues);
 	readTypeStringValueList(pXML, "BuildingHealthChanges", "BuildingHealthChange", "BuildingClassType", "iHealthChange", m_aszBuildingHealthChangeTypes, m_aiBuildingHealthChangeValues);
 	readYieldChanges(pXML, "BuildingEraCommerceChanges", "BuildingEraCommerceChange", "BuildingClassType", "CommerceChanges", m_aszBuildingEraCommerceChangeTypes, m_aaiBuildingEraCommerceChangeValues, true);
+	readTypeStringValueList(pXML, "BuildingCosts", "BuildingCost", "BuildingType", "iCost", m_aszBuildingCostTypes, m_aiBuildingCostValues);
 	readTypeStringValueList(pXML, "NationalWonderMaxChanges", "NationalWonderMaxChange", "BuildingClassType", "iMaxChange", m_aszNationalWonderMaxChangeTypes, m_aiNationalWonderMaxChangeValues);
 	readTypeStringValueList(pXML, "BonusHappinessChanges", "BonusHappinessChange", "BonusType", "iHappinessChange", m_aszBonusHappinessChangeTypes, m_aiBonusHappinessChangeValues);
 	readTypeStringValueList(pXML, "BonusHealthChanges", "BonusHealthChange", "BonusType", "iHealthChange", m_aszBonusHealthChangeTypes, m_aiBonusHealthChangeValues);
@@ -5647,6 +5726,7 @@ bool CvTraitInfo::readPass3()
 	resolveYieldChanges("BuildingEraCommerceChanges", m_aszBuildingEraCommerceChangeTypes, m_aaiBuildingEraCommerceChangeValues, GC.getNumBuildingClassInfos(), m_aaiBuildingEraCommerceChange, NUM_COMMERCE_TYPES);
 	m_aszBuildingEraCommerceChangeTypes.clear();
 	m_aaiBuildingEraCommerceChangeValues.clear();
+	resolveTypeValueList("BuildingCosts", m_aszBuildingCostTypes, m_aiBuildingCostValues, GC.getNumBuildingInfos(), m_aiBuildingCost);
 	resolveTypeValueList("NationalWonderMaxChanges", m_aszNationalWonderMaxChangeTypes, m_aiNationalWonderMaxChangeValues, GC.getNumBuildingClassInfos(), m_aiNationalWonderMaxChange);
 	// CityEffects/BuildingProductionModifiers and FreeCitizenPlots/Improvements (added by Trait Workshop)
 	for (i = 0; i < (int)m_aCityEffects.size(); i++)
