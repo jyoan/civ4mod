@@ -1144,7 +1144,8 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 強さを変えるところ: `summonAtEnemyFleet` の数（ターン数・回数・ユニット数）、`SPELL_TYPHOON` の `iDamage`、`PROMOTION_COASTAL_GUARD` の `iCoastal`
 - 遊び方: 海岸の都市を固め、上陸の前に沖で敵を傷つける。台風で弱った船を、近海で +15% の自分の船が沈める。大陸の真ん中では神風が働かない（異国警固も内陸では付かない）ので、海の多い地図の指導者
 - 史実: 執権は 1268 年から 1284 年。文永の役（1274）・使者の処刑（1275）・異国警固番役と石の防塁・弘安の役（1281）・円覚寺（1282、開山は無学祖元）
-- 画像は仮のもの（`docs/graphics-list.md` の AF）
+- 台風の 3D は FfH2 の Air Elemental（ユーザーの案。2026-12-25）。腕のある精霊なので、模型の中のテクスチャの腕の部分を透明にして、白い渦だけにした。大きさ（`fScale` 0.45、FfH2 は 0.25）はゲームで見て決める
+- ほかの画像は仮のもの（`docs/graphics-list.md` の AF）
 
 #### 未決定の小さな点
 
@@ -1320,7 +1321,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `LEADER_HOJO_TOKIMUNE`（北条時宗） | 日本の 3 人目の指導者（2026-12-24）。AI の性格・絵・外交の音楽は豊臣秀吉の複製で、`iBasePeaceWeight` 5、`iMaxWarRand` 300、`iRefuseToTalkWarThreshold` 12、`iBuildUnitProb` 35、`UNITAI_RESERVE_SEA` +50 など。好きな社会制度は封臣制、フレーバーは軍事 5・宗教 2。宗教志向・組織志向・`TRAIT_DIVINE_WIND` |
 | `TRAIT_DIVINE_WIND`（神風、短縮名「神風」） | 時宗の志向。`FreePromotionSets` で全戦闘ユニットに `PROMOTION_COASTAL_GUARD`、`PyOnTurnStart` で `summonAtEnemyFleet`（3 ターン、2 回、3 ユニット以上）。台風の説明は `Help` に手で書いてある（数を変えたら直す） |
 | `PROMOTION_COASTAL_GUARD`（異国警固） | `ConditionalCombat/iCoastal` 15 |
-| `UNITCLASS_TYPHOON`・`UNIT_TYPHOON`（台風） | 検証用の嵐（`UNIT_TEST_STORM`）の複製。戦闘力 100、移動力 4、`bOnlyDefensive`、`bRivalTerritory`、生産不可。初期昇進は `PROMOTION_RAGING_WIND`。絵とボタンは仮に潜水艦 |
+| `UNITCLASS_TYPHOON`・`UNIT_TYPHOON`（台風） | 検証用の嵐（`UNIT_TEST_STORM`）の複製。戦闘力 100、移動力 4、`bOnlyDefensive`、`bRivalTerritory`、生産不可。初期昇進は `PROMOTION_RAGING_WIND`。3D は FfH2 の Air Elemental から腕を消したもの（`ART_DEF_UNIT_TYPHOON`、`Assets/Art/Units/Typhoon/`、`fScale` 0.45。作り方は `tools/copy_unit_art.py` の先頭）。ボタンは仮に FfH2 のもの |
 | `PROMOTION_RAGING_WIND`（荒ぶる風） | `bAIControl`。台風だけが持つ |
 | `SPELL_TYPHOON`（暴風） | 台風だけが使う（`UnitClassPrereq`）。`iDamage` 30、`iRange` 1、`bImmuneTeam`、`bAllowAI`、`EFFECT_WIND_SWIRL` |
 

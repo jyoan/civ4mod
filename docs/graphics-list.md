@@ -823,9 +823,9 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | PROMOTION_COASTAL_GUARD（異国警固） | `Buttons/Promotions/` | 訓練4 | |
 | PROMOTION_RAGING_WIND（荒ぶる風） | `Buttons/Promotions/` | 側面攻撃1 | |
 | SPELL_TYPHOON（暴風） | `Buttons/Spells/` | 側面攻撃1 | |
-| UNIT_TYPHOON（台風のボタン） | `Buttons/Units/` | 潜水艦 | |
+| UNIT_TYPHOON（台風のボタン） | `Buttons/Units/` | FfH2 の Air Elemental のボタン（`Assets/Art/Units/Typhoon/Typhoon_Button.dds`） | |
 
-台風の 3D は今は潜水艦のモデル。ゲームにあるエフェクト（`EFFECT_WIND_SWIRL` など）の nif をユニットに使えるかを、Claude がゲームで試す（画像の依頼ではない）。
+台風の 3D は FfH2 の Air Elemental（`Assets/Art/Units/Typhoon/`。2026-12-25 に `tools\copy_unit_art.py --mod --erase` で複製し、腕を透明にした）。画像の依頼はない。ボタンができたら、`ART_DEF_UNIT_TYPHOON` の `Button` を変えて、仮のボタンを消す。
 
 ### プロンプト（{subject}）
 

@@ -101,8 +101,9 @@ This does not apply to the parts made by others:
   other contributors).
 - The files of the game that are copied into the mod belong to Firaxis Games
   and 2K Games.
-- The 3D models from other mods (the genie from Fall from Heaven 2, and the
-  double canoe, taken from CivGoldEmpires) belong to their authors.
+- The 3D models from other mods (the genie and the typhoon from Fall from
+  Heaven 2, and the double canoe, taken from CivGoldEmpires) belong to their
+  authors.
 
 
 7. Credits
@@ -114,7 +115,8 @@ This does not apply to the parts made by others:
   Mod.
 - Kael and the team of Fall from Heaven 2: the spell system, the names of
   several tags (the effects of resources, improvements and promotions), and the
-  3D model of the genie (their Djinn).
+  3D models of the genie (their Djinn) and the typhoon (their Air Elemental,
+  without its arms).
 - ex, the author of CivGoldEmpires: the 3D model of the double canoe (taken
   from that mod).
 - The team of Caveman2Cosmos: the names of several tags.
