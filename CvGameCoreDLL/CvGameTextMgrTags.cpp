@@ -794,6 +794,13 @@ void CvGameTextMgr::parsePromotionSpecialEffects(CvWStringBuffer& szBuffer, Prom
 		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_FLATLAND_COMBAT", GC.getPromotionInfo(ePromotion).getFlatlandCombatPercent()));
 	}
 
+	// iFlatlandWithdrawal (added by Trait Workshop)
+	if (GC.getPromotionInfo(ePromotion).getFlatlandWithdrawal() != 0)
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_FLATLAND_WITHDRAWAL", GC.getPromotionInfo(ePromotion).getFlatlandWithdrawal()));
+	}
+
 	// iBarbarianCombatPercent (added by Trait Workshop)
 	if (GC.getPromotionInfo(ePromotion).getBarbarianCombatPercent() != 0)
 	{

@@ -778,7 +778,7 @@ int CvUnitAI::AI_attackOdds(const CvPlot* pPlot, bool bPotentialEnemy) const
 	}
 
 	int iOdds = (((iOurStrength * 100) / (iOurStrength + iTheirStrength)));
-	iOdds += ((100 - iOdds) * withdrawalProbability()) / 100;
+	iOdds += ((100 - iOdds) * getWithdrawalProbabilityAgainst(pPlot)) / 100;	// iFlatlandWithdrawal (changed by Trait Workshop)
 	iOdds += GET_PLAYER(getOwnerINLINE()).AI_getAttackOddsChange();
 
 	return std::max(1, std::min(iOdds, 99));
@@ -1038,7 +1038,7 @@ int CvUnitAI::AI_sacrificeValue(const CvPlot* pPlot) const
 		iValue  = 128 * (currEffectiveStr(pPlot, ((pPlot == NULL) ? NULL : this)));
 		iValue *= (100 + iCollateralDamageValue);
 		iValue /= (100 + cityDefenseModifier());
-		iValue *= (100 + withdrawalProbability());		
+		iValue *= (100 + getWithdrawalProbabilityAgainst(pPlot));	// iFlatlandWithdrawal (changed by Trait Workshop)
 		iValue /= std::max(1, (1 + m_pUnitInfo->getProductionCost()));
 		iValue /= (10 + getExperience());
 

@@ -4946,6 +4946,22 @@
 			</CombatSpoils>
 			<Button>,Art/Interface/Buttons/Promotions/Combat2.dds,Art/Interface/Buttons/Promotions_Atlas.dds,1,6</Button>
 		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_TEST_WITHDRAWAL</Type>
+			<Description>TXT_KEY_PROMOTION_TEST_WITHDRAWAL</Description>
+			<ConditionalCombat>
+				<iFlatlandWithdrawal>60</iFlatlandWithdrawal>
+			</ConditionalCombat>
+			<Button>,Art/Interface/Buttons/Promotions/Flanking1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,6,3</Button>
+			<Actions>
+				<Action>
+					<When>OnWithdraw</When>
+					<Do>
+						<iExperience>4</iExperience>
+					</Do>
+				</Action>
+			</Actions>
+		</PromotionInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<PromotionInfo>
 			<Type>PROMOTION_BUSHIDO</Type>

@@ -2713,6 +2713,22 @@
 				<iYield>0</iYield>
 			</YieldModifiers>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_WITHDRAWAL</Type>
+			<Description>TXT_KEY_TRAIT_TEST_WITHDRAWAL</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_WITHDRAWAL_SHORT</ShortDescription>
+			<FreePromotionSets>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_TEST_WITHDRAWAL</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+				</FreePromotionSet>
+			</FreePromotionSets>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
 			<Type>TRAIT_BUSHIDO</Type>

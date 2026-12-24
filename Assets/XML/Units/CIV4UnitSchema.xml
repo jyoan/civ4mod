@@ -1264,6 +1264,7 @@
 	<ElementType name="iOverseas" content="textOnly" dt:type="int"/>
 	<ElementType name="iForeignTerritory" content="textOnly" dt:type="int"/>
 	<ElementType name="iFlatland" content="textOnly" dt:type="int"/>
+	<ElementType name="iFlatlandWithdrawal" content="textOnly" dt:type="int"/>
 	<ElementType name="iBarbarian" content="textOnly" dt:type="int"/>
 	<ElementType name="iOtherReligion" content="textOnly" dt:type="int"/>
 	<ElementType name="iGoldenAgeAdvantage" content="textOnly" dt:type="int"/>
@@ -1392,6 +1393,7 @@
 		<element type="iOverseas" minOccurs="0"/>
 		<element type="iForeignTerritory" minOccurs="0"/>
 		<element type="iFlatland" minOccurs="0"/>
+		<element type="iFlatlandWithdrawal" minOccurs="0"/>
 		<element type="iBarbarian" minOccurs="0"/>
 		<element type="iOtherReligion" minOccurs="0"/>
 		<element type="iGoldenAgeAdvantage" minOccurs="0"/>

@@ -3198,4 +3198,40 @@
 		<Spanish>Test Process (Send Production, Trade Network)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#12503;&#12525;&#12475;&#12473;&#65288;&#20132;&#26131;&#32178;&#12391;&#36865;&#12427;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_WITHDRAWAL</Tag>
+		<English>Test Trait (Withdrawal)</English>
+		<French>Test Trait (Withdrawal)</French>
+		<German>Test Trait (Withdrawal)</German>
+		<Italian>Test Trait (Withdrawal)</Italian>
+		<Spanish>Test Trait (Withdrawal)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#36864;&#21364;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_WITHDRAWAL_SHORT</Tag>
+		<English>Withdrawal</English>
+		<French>Withdrawal</French>
+		<German>Withdrawal</German>
+		<Italian>Withdrawal</Italian>
+		<Spanish>Withdrawal</Spanish>
+		<Japanese>&#36864;&#21364;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_WITHDRAWAL</Tag>
+		<English>Test Civic (Withdrawal)</English>
+		<French>Test Civic (Withdrawal)</French>
+		<German>Test Civic (Withdrawal)</German>
+		<Italian>Test Civic (Withdrawal)</Italian>
+		<Spanish>Test Civic (Withdrawal)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#36864;&#21364;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TEST_WITHDRAWAL</Tag>
+		<English>Test Promotion (Withdrawal)</English>
+		<French>Test Promotion (Withdrawal)</French>
+		<German>Test Promotion (Withdrawal)</German>
+		<Italian>Test Promotion (Withdrawal)</Italian>
+		<Spanish>Test Promotion (Withdrawal)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#26119;&#36914;&#65288;&#36864;&#21364;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

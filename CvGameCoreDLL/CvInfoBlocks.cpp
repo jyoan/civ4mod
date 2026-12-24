@@ -204,6 +204,7 @@ void CvPromotionInfo::initTraitWorkshop()
 	m_iCombatPercentForeignTerritory = 0;
 	m_iOtherReligionCombatPercent = 0;
 	m_iFlatlandCombatPercent = 0;
+	m_iFlatlandWithdrawal = 0;
 	m_iBarbarianCombatPercent = 0;
 	m_iGoldenAgeAdvantageCombatPercent = 0;
 	m_iStateReligionCityAttack = 0;
@@ -429,6 +430,7 @@ void CvPromotionInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iCombatPercentOverseas, "iOverseas");
 		pXML->GetChildXmlValByName(&m_iCombatPercentForeignTerritory, "iForeignTerritory");
 		pXML->GetChildXmlValByName(&m_iFlatlandCombatPercent, "iFlatland");
+		pXML->GetChildXmlValByName(&m_iFlatlandWithdrawal, "iFlatlandWithdrawal");
 		pXML->GetChildXmlValByName(&m_iBarbarianCombatPercent, "iBarbarian");
 		pXML->GetChildXmlValByName(&m_iOtherReligionCombatPercent, "iOtherReligion");
 		pXML->GetChildXmlValByName(&m_iGoldenAgeAdvantageCombatPercent, "iGoldenAgeAdvantage");
@@ -1058,11 +1060,18 @@ void CvPromotionInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFla
 		stream->Read(&m_iBarbarianCapturePercent);
 		stream->Read(&m_iCapturePrereqTech);
 	}
+
+	// uiFlag < 40: cache written before iFlatlandWithdrawal existed
+	m_iFlatlandWithdrawal = 0;
+	if (uiFlag > 39)
+	{
+		stream->Read(&m_iFlatlandWithdrawal);
+	}
 }
 
 void CvPromotionInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag = 39;	// 39: iBarbarianCombatPercent, iBarbarianCapturePercent and CapturePrereqTech, bOutmatched and bInvaded in the Actions, 38: iFlatlandCombatPercent, 37: iAIValue of the Actions, 36: iAIWeight, 35: CostCommercePercents, iExperiencePercent, iStealCount, bUpgradeToLoser, 34: iCombatPercentForeignTerritory, 33: CvUnitEvents (the Python hooks and the Actions), 32: Shipwreck, 31: ConditionalCombat/TechGap, 30: Construction, 29: iConqueredCityAttack, 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by Trait Workshop)
+	uint uiFlag = 40;	// 40: iFlatlandWithdrawal, 39: iBarbarianCombatPercent, iBarbarianCapturePercent and CapturePrereqTech, bOutmatched and bInvaded in the Actions, 38: iFlatlandCombatPercent, 37: iAIValue of the Actions, 36: iAIWeight, 35: CostCommercePercents, iExperiencePercent, iStealCount, bUpgradeToLoser, 34: iCombatPercentForeignTerritory, 33: CvUnitEvents (the Python hooks and the Actions), 32: Shipwreck, 31: ConditionalCombat/TechGap, 30: Construction, 29: iConqueredCityAttack, 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(m_iExpireChance);
@@ -1187,6 +1196,7 @@ void CvPromotionInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	stream->Write(m_iBarbarianCombatPercent);
 	stream->Write(m_iBarbarianCapturePercent);
 	stream->Write(m_iCapturePrereqTech);
+	stream->Write(m_iFlatlandWithdrawal);
 }
 
 // --- CvUnitInfo

@@ -1214,7 +1214,7 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 	int iDefenderOdds;
 
 	getDefenderCombatValues(*pDefender, pPlot, iAttackerStrength, iAttackerFirepower, iDefenderOdds, iDefenderStrength, iAttackerDamage, iDefenderDamage, &cdDefenderDetails);
-	int iAttackerKillOdds = iDefenderOdds * (100 - withdrawalProbability()) / 100;
+	int iAttackerKillOdds = iDefenderOdds * (100 - getWithdrawalProbabilityAgainst(pPlot)) / 100;	// iFlatlandWithdrawal (changed by Trait Workshop)
 
 	if (isHuman() || pDefender->isHuman())
 	{
@@ -1234,7 +1234,7 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 		{
 			if (getCombatFirstStrikes() == 0)
 			{
-				if (getDamage() + iAttackerDamage >= maxHitPoints() && GC.getGameINLINE().getSorenRandNum(100, "Withdrawal") < withdrawalProbability())
+				if (getDamage() + iAttackerDamage >= maxHitPoints() && GC.getGameINLINE().getSorenRandNum(100, "Withdrawal") < getWithdrawalProbabilityAgainst(pPlot))	// iFlatlandWithdrawal (changed by Trait Workshop)
 				{
 					flankingStrikeCombat(pPlot, iAttackerStrength, iAttackerFirepower, iAttackerKillOdds, iDefenderDamage, pDefender);
 
@@ -11921,6 +11921,7 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue, bool bEvent)
 		m_iCombatPercentOverseas += GC.getPromotionInfo(eIndex).getCombatPercentOverseas() * iChange;
 		m_iCombatPercentForeignTerritory += GC.getPromotionInfo(eIndex).getCombatPercentForeignTerritory() * iChange;	// added by Trait Workshop
 		m_iFlatlandCombatPercent += GC.getPromotionInfo(eIndex).getFlatlandCombatPercent() * iChange;	// added by Trait Workshop
+		m_iFlatlandWithdrawal += GC.getPromotionInfo(eIndex).getFlatlandWithdrawal() * iChange;	// added by Trait Workshop
 		m_iBarbarianCombatPercent += GC.getPromotionInfo(eIndex).getBarbarianCombatPercent() * iChange;	// added by Trait Workshop
 		m_iOtherReligionCombatPercent += GC.getPromotionInfo(eIndex).getOtherReligionCombatPercent() * iChange;
 		m_iStateReligionCityAttack += GC.getPromotionInfo(eIndex).getStateReligionCityAttack() * iChange;
