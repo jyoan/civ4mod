@@ -636,6 +636,7 @@ void CvUnit::resetTraitWorkshop()
 	m_iCombatPercentInBorders = 0;
 	m_iCombatPercentOverseas = 0;
 	m_iCombatPercentForeignTerritory = 0;
+	m_iFlatlandCombatPercent = 0;
 	m_iOtherReligionCombatPercent = 0;
 	m_iStateReligionCityAttack = 0;
 	m_iConqueredCityAttack = 0;

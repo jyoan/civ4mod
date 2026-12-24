@@ -4492,6 +4492,7 @@
 				<iInBorders>15</iInBorders>
 				<iOverseas>25</iOverseas>
 				<iForeignTerritory>20</iForeignTerritory>
+				<iFlatland>35</iFlatland>
 				<iOtherReligion>20</iOtherReligion>
 				<iGoldenAgeAdvantage>20</iGoldenAgeAdvantage>
 				<iStateReligionCityAttack>30</iStateReligionCityAttack>

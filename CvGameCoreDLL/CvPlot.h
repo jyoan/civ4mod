@@ -345,6 +345,7 @@ public:
 	DllExport bool isHills() const;																																								// Exposed to Python
 	DllExport bool isPeak() const;																																								// Exposed to Python
 	TerrainTypes getShapeTerrain() const;	// TERRAIN_PEAK, TERRAIN_HILL or NO_TERRAIN (added by Trait Workshop)
+	bool isOpenFlatland() const;	// flat land with no feature that gives a defense bonus (added by Trait Workshop)
 	void setPlotType(PlotTypes eNewValue, bool bRecalculate = true, bool bRebuildGraphics = true);			// Exposed to Python
 
 	DllExport TerrainTypes getTerrainType() const;																																	// Exposed to Python

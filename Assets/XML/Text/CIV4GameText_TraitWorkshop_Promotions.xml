@@ -390,6 +390,15 @@
 		<Japanese>[ICON_BULLET]&#20182;&#22269;&#12398;&#38936;&#22303;&#12391;&#25126;&#38360;&#21147;%D1_Bonus%%</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_FLATLAND_COMBAT</Tag>
+		<English>[ICON_BULLET]%D1_Bonus%% Strength on open flat land (no forest or jungle)</English>
+		<French>[ICON_BULLET]%D1_Bonus%% Strength on open flat land (no forest or jungle)</French>
+		<German>[ICON_BULLET]%D1_Bonus%% Strength on open flat land (no forest or jungle)</German>
+		<Italian>[ICON_BULLET]%D1_Bonus%% Strength on open flat land (no forest or jungle)</Italian>
+		<Spanish>[ICON_BULLET]%D1_Bonus%% Strength on open flat land (no forest or jungle)</Spanish>
+		<Japanese>[ICON_BULLET]&#24179;&#22320;&#12391;&#25126;&#38360;&#21147;%D1_Bonus%%&#65288;&#26862;&#26519;&#12539;&#12472;&#12515;&#12531;&#12464;&#12523;&#12398;&#12394;&#12356;&#12479;&#12452;&#12523;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_OTHER_RELIGION_COMBAT</Tag>
 		<English>[ICON_BULLET]%D1_Bonus%% Strength against civilizations without your state religion</English>
 		<French>[ICON_BULLET]%D1_Bonus%% Strength against civilizations without your state religion</French>

@@ -456,6 +456,7 @@ public:
 	int getFormerMasterCombatModifier(PlayerTypes ePlayer) const;	// added by Trait Workshop: iFormerMasterCombatPercent of the promotions. Exposed to Python
 	int getRevengeCombatModifier(PlayerTypes ePlayer) const;	// added by Trait Workshop: ConditionalCombat/iRevenge of the promotions. Exposed to Python
 	int getTechGapCombatModifier(PlayerTypes ePlayer) const;	// added by Trait Workshop: ConditionalCombat/TechGap of the promotions. Exposed to Python
+	int getFlatlandCombatModifier(const CvPlot* pPlot) const;	// added by Trait Workshop: ConditionalCombat/iFlatland of the promotions, for a battle on pPlot
 	int getDefenseCombatPercent() const;	// added by Trait Workshop: ConditionalCombat/iDefense of the promotions. Exposed to Python
 	int getAttitudeCombatPercent() const;	// added by Trait Workshop: AttitudeCombatPercents of the promotions, after the caps. Exposed to Python
 	int getAttitudeCombatPercentOf(AttitudeTypes eAttitude) const;	// added by Trait Workshop: the part of eAttitude before the caps, for the help texts
@@ -934,6 +935,7 @@ protected:
 	int m_iCombatPercentInBorders;		// added by Trait Workshop: iCombatPercentInBorders of the promotions (not saved)
 	int m_iCombatPercentOverseas;		// added by Trait Workshop: iCombatPercentOverseas of the promotions (not saved)
 	int m_iCombatPercentForeignTerritory;	// added by Trait Workshop: iCombatPercentForeignTerritory of the promotions (not saved)
+	int m_iFlatlandCombatPercent;	// added by Trait Workshop: iFlatlandCombatPercent of the promotions (not saved)
 	int m_iOtherReligionCombatPercent;	// added by Trait Workshop: of the promotions (not saved)
 	int m_iStateReligionCityAttack;	// added by Trait Workshop: of the promotions (not saved)
 	int m_iConqueredCityAttack;	// added by Trait Workshop: of the promotions (not saved)

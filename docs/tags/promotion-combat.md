@@ -31,6 +31,18 @@
 - Python は `CvPromotionInfo.getCombatPercentForeignTerritory()`
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=34`
 
+### `PromotionInfo/ConditionalCombat/iFlatland`
+
+- ファイル: `CIV4PromotionInfos.xml`
+- 2026-12-24。スー族の騎兵のため。
+- 平地での戦闘で戦闘力 %。平地は、丘陵・山・水域でなく、防御ボーナスのある地形の特徴（森林・ジャングル）のないタイル（`CvPlot::isOpenFlatland`）。氾濫原・オアシスは平地に入る。**平地の都市も入る**（BtS の丘陵の補正が丘陵の都市に効くのと同じ）。
+- 判定するのは**攻撃されたタイル**（防衛する側のいるタイル）。攻撃でも防御でも効く。`iInBorders` などの「ユニット自身のタイル」とは違い、BtS の `iHillsAttack`・`iHillsDefense` と同じ（`CvUnit::maxCombatStr`）。
+- 丘陵を苦手にするには、BtS の `iHillsAttack`・`iHillsDefense` に負の値を書く。
+- セーブしない値で、`updatePromotionCounts` で数え直す。
+- 説明文 `TXT_KEY_PROMOTION_FLATLAND_COMBAT`、戦闘の勝率の説明 `TXT_KEY_COMBAT_PLOT_FLATLAND_MOD`（「平地: +20%」）。
+- Python は `CvPromotionInfo.getFlatlandCombatPercent()`
+- キャッシュの形式: `CvPromotionInfo` `uiFlag=38`
+
 ### `PromotionInfo/ConditionalCombat/iOtherReligion`、`ConditionalCombat/iStateReligionCityAttack`
 
 - ファイル: `CIV4PromotionInfos.xml`

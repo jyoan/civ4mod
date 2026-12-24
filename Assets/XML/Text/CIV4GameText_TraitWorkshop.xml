@@ -2755,6 +2755,15 @@
 		<Japanese>[ICON_BULLET]&#25216;&#34899;&#12398;&#24046;: %D1%%</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_COMBAT_PLOT_FLATLAND_MOD</Tag>
+		<English>[ICON_BULLET]%D1%% from Flat Land</English>
+		<French>[ICON_BULLET]%D1%% from Flat Land</French>
+		<German>[ICON_BULLET]%D1%% from Flat Land</German>
+		<Italian>[ICON_BULLET]%D1%% from Flat Land</Italian>
+		<Spanish>[ICON_BULLET]%D1%% from Flat Land</Spanish>
+		<Japanese>[ICON_BULLET]&#24179;&#22320;: %D1%%</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_COMBAT_PLOT_ATTACK_FROM_MOD</Tag>
 		<English>[ICON_BULLET]%D1%% Attacking from Terrain</English>
 		<French>[ICON_BULLET]%D1%% Attacking from Terrain</French>

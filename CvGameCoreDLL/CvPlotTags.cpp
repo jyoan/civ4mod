@@ -573,6 +573,13 @@ TerrainTypes CvPlot::getShapeTerrain() const
 	return NO_TERRAIN;
 }
 
+// ConditionalCombat/iFlatland of the promotions (added by Trait Workshop): flat land (no hill, mountain or water) without a feature
+// that gives a defense bonus, as the forest and the jungle do. A city on flat land is one too
+bool CvPlot::isOpenFlatland() const
+{
+	return (isFlatlands() && (getFeatureType() == NO_FEATURE || GC.getFeatureInfo(getFeatureType()).getDefenseModifier() <= 0));
+}
+
 // The plot has the improvement, or one that replaces it (ReplacedImprovement; added by Trait Workshop)
 bool CvPlot::isImprovementOrReplacing(ImprovementTypes eImprovement) const
 {

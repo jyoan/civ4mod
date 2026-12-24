@@ -955,6 +955,12 @@ int CvPromotionInfo::getCombatPercentForeignTerritory() const
 	return m_iCombatPercentForeignTerritory;
 }
 
+// iFlatlandCombatPercent (added by Trait Workshop): combat strength % in the battles on open flat land (CvPlot::isOpenFlatland)
+int CvPromotionInfo::getFlatlandCombatPercent() const
+{
+	return m_iFlatlandCombatPercent;
+}
+
 // CombatSpoils/CostCommercePercents (added by Trait Workshop): % of the production cost of the defeated unit's type for each
 // commerce, see CvUnit::doCombatCostCommerces
 int CvPromotionInfo::getCombatCostCommercePercent(int i) const
