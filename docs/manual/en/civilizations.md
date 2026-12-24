@@ -36,7 +36,7 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 | [Mali](#mali) | **Trans-Saharan Trade**<br>Desert makes wealth. Desert cities that others avoid become rich centers of trade. | Mansa Musa: Golden Pilgrimage |
 | [Maya](#maya) | **Long Count**<br>Great people appear at the turns of the calendar. Reaching Theology before the next turning year is a research goal no other civilization has. | Pacal II: Dense City-States |
 | [Mongolia](#mongolia) | **Horse People**<br>The more horses, the stronger the cavalry. You can also chase famous horses across the steppe. | Genghis Khan: Unity of the Steppe<br>Kublai Khan: Great Yuan Ulus |
-| [Sioux](#sioux) | **Riders of the Great Plains**<br>Strong cavalry on flat land. Avoid the hills and fight in the open. | Sitting Bull: no trait of his own (v3) |
+| [Sioux](#sioux) | **Riders of the Great Plains**<br>Strong cavalry on flat land. Avoid the hills and fight in the open. | Sitting Bull: Defense of the Black Hills |
 | [Netherlands](#netherlands) | **East India Company**<br>Trading with the world through corporations. Spread corporations early, across closed borders. | Willem van Oranje: Dutch Water Line |
 | [Ottomans](#ottomans) | **Devshirme**<br>Soldiers gathered from conquered lands. Cities with many religions swell the army. | Mehmed II: Siege of Constantinople<br>Suleiman: Kanuni |
 | [Persia](#persia) | **Golden Empire**<br>Golden ages as a weapon. Every golden age sends in a fast and strong army. | Cyrus: King of the Four Quarters<br>Darius I: Daric |
@@ -362,14 +362,15 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 
 ## Sioux
 
-This is the Native America of 2.0 (renamed in v3; the People of the Forest moved to the new civilization of the Iroquois).
+This is the Native America of 2.0 (renamed in v3; the People of the Forest and the Keeper of the Forest moved to the new civilization of the Iroquois).
 
 **Civilization trait: Riders of the Great Plains** (`TRAIT_PLAINS_RIDERS`, v3)
 - Effect: mounted units get +25% strength on flat land (tiles without forest or jungle, and cities on flat land) and -20% when they attack or defend on hills. Starts near plains and horses.
 - In short: strong cavalry on flat land. Avoid the hills and fight in the open.
 
-**Sitting Bull** (Philosophical, Protective)
-- He has no trait of his own for now (the Keeper of the Forest of 2.0 moved to Hiawatha of the Iroquois in v3).
+**Sitting Bull** (Philosophical, Protective): **Defense of the Black Hills** (`TRAIT_BLACK_HILLS`, v3)
+- Effect: land combat units get +20% strength in your own territory, when they attack and when they defend.
+- In short: a chief who does not give up his land. Fight the invaders inside your borders, and attack with the riders on the plains.
 
 ## Netherlands
 

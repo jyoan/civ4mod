@@ -5319,5 +5319,24 @@
 				</BonusBiases>
 			</StartBias>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_BLACK_HILLS</Type>
+			<Description>TXT_KEY_TRAIT_BLACK_HILLS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_BLACK_HILLS_SHORT</ShortDescription>
+			<FreePromotionSets>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_BLACK_HILLS</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+					<FreePromotionDomains>
+						<DomainType>DOMAIN_LAND</DomainType>
+					</FreePromotionDomains>
+				</FreePromotionSet>
+			</FreePromotionSets>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

@@ -136,6 +136,7 @@
 | `IgnoreTechPrereqs/iEras` | フリードリヒ2世 |
 | `iDebtTurns`（借金） | ウィリアム3世 |
 | 昇進の `ConditionalCombat/iFlatland`・`iHillsAttack`・`iHillsDefense`（平地と丘陵） | スー族 |
+| 昇進の `ConditionalCombat/iInBorders`（自国の領土） | シッティング・ブル |
 | 建物の `FeatureYieldChanges`（森のタイルの生産） | イロコイのロングハウス |
 
 ### 新しい志向で決まったこと（2026-11-15）
@@ -173,7 +174,7 @@
 | ポルトガル（文明） | 大航海時代: そのターンに初めて見えた海外の陸地 1 タイルにつき、旧世界なら金 +1・研究 +1、新世界なら金 +2・研究 +2（ターンの終わりにまとめて。端数は持ち越し）。艦船に歩哨（2026-11-22 に作り直した。歩哨のほかの前の内容はスペインへ移した。地図によって弱く、外洋に出られるのも遅いので数値は大きめ。数値は仮） | `ExplorationRewards`（`EXPLORE_PLOT_OVERSEAS_OLD_WORLD` 金・研究 100、`EXPLORE_PLOT_OVERSEAS_NEW_WORLD` 金・研究 200）、`FreePromotionSets`（`PROMOTION_SENTRY`） | 実装済み `TRAIT_AGE_OF_DISCOVERY` |
 | スペイン（文明） | 新世界探検: 海外に建てた都市の人口 +1、新世界に建てた都市の人口 +1（重なる）。そのうち沿岸の都市には灯台、新世界なら港も。最初に世界一周を達成すると黄金時代（2026-11-23 に追加。2 番目以降は何もない）（2026-11-22 にポルトガルの前の志向「大航海時代」を移して改名。艦船の歩哨はポルトガルに残した） | `Regions/iOverseasCityPopulation`、`Regions/iNewWorldCityPopulation`、`PyOnCityFounded`、`PyOnCircumnavigated`（`iOrder == 1 and startGoldenAge(pPlayer)`） | 実装済み `TRAIT_NEW_WORLD_EXPLORATION` |
 | ハイアワサ | 森を育む: 領土の森が広がりやすい。陸の非戦闘ユニットにウッドマンⅡ（2026-11-28。2026-12-24 にシッティング・ブルから移した） | `FeatureEffects/GrowthChanges`、`FreePromotionSets`（`PROMOTION_WOODSMAN2`） | 実装済み、ハイアワサではゲームで未確認 `TRAIT_FOREST_KEEPER` |
-| シッティング・ブル | **未定**: 「森を育む」を 2026-12-24 にハイアワサへ移した。今は基本志向（哲学・防衛）だけ | — | 未決定 |
+| シッティング・ブル | ブラックヒルズの守り（短縮名「黒い丘」。2026-12-24。それまでの「森を育む」はハイアワサへ移した）: 陸上の戦闘ユニットは、自国の領土にいるとき戦闘力 +20%（攻撃でも防御でも） | `FreePromotionSets`（陸の全兵科に `PROMOTION_BLACK_HILLS`。`ConditionalCombat/iInBorders`） | 実装済み、ゲームで未確認 `TRAIT_BLACK_HILLS` |
 | エリザベス | 私掠免状: 外洋に出られる艦（キャラベル船以降。私掠船を除く）が、行動「私掠免状を交付」「私掠免状を返上」で国籍を隠す・戻す（どちらも移動力をすべて使い、1 ターンに 1 回）（2026-11-28 に「フリゲートが国籍を隠す」から替えた） | `FreePromotionSets` で目印の昇進 `PROMOTION_BLUE_WATER`（外洋艦隊）を 12 の艦船のクラスに配る。呪文 `SPELL_ISSUE_LETTERS_OF_MARQUE`（条件は外洋艦隊と `reqNotHasPromotion`）・`SPELL_RETURN_LETTERS_OF_MARQUE` が `PROMOTION_LETTERS_OF_MARQUE`（`bHiddenNationality`）を付け外しし、`PyResult` で `finishMoves`。`Help` | 実装済み、ゲームで確認済み `TRAIT_LETTERS_OF_MARQUE` |
 | チャーチル | ネバーサレンダー（2026-11-28 に「最も輝ける時」から改名。短縮名「不屈」）: 自分に宣戦してきた相手と交戦中は全都市の生産 +15%（2026-11-28 に「戦時」から変更）。航空ユニットに迎撃Ⅰ（2026-11-28） | `bDefensiveWar` で `TRAIT_FINEST_HOUR_WAR`（`YieldModifiers`）、`FreePromotionSets` で `UNITCOMBAT_AIR` に `PROMOTION_INTERCEPTION1` | 実装済み `TRAIT_FINEST_HOUR` |
 | ウィリアム3世 | イングランド銀行（短縮名「国債」。2026-12-24）: 国庫がマイナスになっても、支出の 20 ターン分まではストライキが起きない（借金。利子はない。借りた分では買い物できない） | `iDebtTurns` 20 | 実装済み、ゲームで未確認 `TRAIT_BANK_OF_ENGLAND` |
@@ -741,15 +742,17 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
   - 文明の志向「森の民」はイロコイに移す
   - イロコイの指導者はハイアワサ。能力は「森を育む」（森が広がりやすい、非戦闘ユニットにウッドマンⅡ）で、シッティング・ブルから移した。森の民・ロングハウスと合い、大平原のスー族に森の志向が残る問題（`docs/planning/v3-civilizations.md` の 01）も片付く
   - スー族の文明の志向は**検討中**（ユーザーがもう少し考える）。騎馬系で、平地でボーナス、丘陵でペナルティなど。それまでは仮の「大平原の騎手」を入れておく
-- シッティング・ブルの能力は**未定**（今は基本志向だけ）。案: リトルビッグホーン。技術で上回る相手に強い（`ConditionalCombat/TechGap`。マプチェと重なる）、自国の領土で戦うと強い（`iInBorders`）、数で上回ると強い（ズールーの `Encirclement` と重なる）など
+  - シッティング・ブルの能力は「ブラックヒルズの守り」: 自国の領土で戦うユニットが強くなる。平地で攻めるスー族の志向に対して、守りの能力
 - 次は Claude の案（2026-12-24 にユーザーへ報告し、このまま入れた。数値は仮）:
   - スー族の仮の志向「大平原の騎手」: 騎乗ユニットに昇進「平原の騎手」（平地 +25%、丘陵の攻撃・防御 -20%）。ボーナスとペナルティは効果を昇進にまとめたので、数値は `PROMOTION_PLAINS_RIDER` だけで変えられる。モンゴルの「騎馬の民」（馬の数で強くなる・経験値）とは、地形で差が付くところが違う
+  - 「ブラックヒルズの守り」の数値 +20%: フリードリッヒの +20%、イギリスの海外 +15% と並ぶ値。仮の「大平原の騎手」の丘陵のペナルティ（-20%）は、自国の領土の中ではほぼ打ち消される（守るべき丘では騎兵もほとんど弱くならない）。都市の中でも効くので、防衛志向と合わせて攻め落としにくい
   - スー族の都市名: BtS の一覧（カホキア・チャコ渓谷など、別の民の遺跡が中心）をやめ、スーの村・居留地・聖地の 24 にした（首都はスタンディングロック）。犬戦士・トーテムポール・初期技術（農業・漁業）はそのまま。トーテムポールは太平洋岸北西部の民のもので、スーのものではない
   - イロコイの基本志向は勤労・防衛（`docs/civ4_mod_design_handoff.md` の Civ5 の変換表の値。始皇帝と同じ組み合わせ）。勤労なら、溶鉱炉の代わりのロングハウスが 2 倍の速さで建つ
   - 固有ユニット「モホーク戦士」: 剣士の代わり。鉄が要らない。森林とジャングルで攻撃・防御 +33%（Civ5 と同じ）
   - 固有建造物「ロングハウス」: 溶鉱炉の代わり（Civ5 では作業場）。生産は +10%（溶鉱炉は +25%）で、都市が働かせている森林のタイルの生産 +1（建物の新しいタグ `FeatureYieldChanges`）。森の民は施設を作っても森が残るので、森の多い都市ほど溶鉱炉より強い
   - AI のハイアワサはリンカーンの複製で、もっと平和的にした（平和の重み 10、防衛協定に満足から応じる）。好きな社会制度は代議制（首長たちの大評議会）。フレーバーは生産 5・成長 2
 - ハイアワサの能力のほかの案（不採用。2026-12-24）: 「大いなる平和の法」（五つの部族の連邦。防衛協定の相手の数で幸福や生産など）、「平和の木」（武器を松の根元に埋めた伝承。平和なときに軍事ユニットを解体すると、都市の生産や文化になる）
+- シッティング・ブルの能力のほかの案（不採用。2026-12-24）: 固有の社会制度「ゴーストダンス」（かつての領土で他国の施設が森に還る。`docs/ブレスト/civic/existing-leaders-unique-civics.md`）、技術で上回る相手に強い（マプチェと重なる）、数で上回ると強い（ズールーと重なる）
 - 画像は仮のもの（`docs/graphics-list.md` の V）
 
 #### ビスマルクの外交（2026-12-24 に決定）
@@ -877,6 +880,8 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `CIVILIZATION_NATIVE_AMERICA`（スー族） | 2026-12-24 にアメリカ先住民から改名（内部の名前はそのまま）。名前・説明・都市名 24（`TXT_KEY_CIV_SIOUX_…`。首都はスタンディングロック）と文明の志向を替えた。犬戦士とトーテムポールは、説明文の文明名だけを直した |
 | `TRAIT_PLAINS_RIDERS`（大平原の騎手、短縮名「平原」） | スー族の文明の志向（仮）。`FreePromotionSets` で `UNITCOMBAT_MOUNTED` に `PROMOTION_PLAINS_RIDER`、`StartBias` は `TERRAIN_PLAINS` 10・`BONUS_HORSE` 50 |
 | `PROMOTION_PLAINS_RIDER`（平原の騎手） | `ConditionalCombat/iFlatland` 25、`iHillsAttack`・`iHillsDefense` -20。`UnitCombats` は空。ボタンは機動力 |
+| `TRAIT_BLACK_HILLS`（ブラックヒルズの守り、短縮名「黒い丘」） | シッティング・ブルの志向（2026-12-24）。`FreePromotionSets` で陸の全兵科に `PROMOTION_BLACK_HILLS` |
+| `PROMOTION_BLACK_HILLS`（ブラックヒルズの守り） | `ConditionalCombat/iInBorders` 20。`UnitCombats` は空。ボタンはゲリラⅠ |
 | `CIVILIZATION_IROQUOIS`（イロコイ連邦） | 新しい文明（2026-12-24。Civ5 がモチーフ）。初期技術は狩猟・農業、色は `PLAYERCOLOR_GREEN_AND_BLACK`、旗・都市・ユニットの見た目と声はネイティブ・アメリカン、都市名 24（首都はオノンドーガ。オノンドーガとオナイダは本体のキー）。文明の志向は `TRAIT_FOREST_PEOPLE` |
 | `LEADER_HIAWATHA`（ハイアワサ） | イロコイの指導者。AI の性格はリンカーンの複製（遺産の重み 20、平和の重み 10、防衛協定は満足から）、絵と外交の音楽はシッティング・ブル。好きな社会制度は代議制、フレーバーは生産 5・成長 2。勤労志向・防衛志向・森を育む |
 | `UNIT_IROQUOIS_MOHAWK_WARRIOR`（モホーク戦士） | イロコイの固有の剣士。`BonusType` なし、`FeatureAttacks`・`FeatureDefenses` の森林・ジャングル 33。3D とボタンは犬戦士 |

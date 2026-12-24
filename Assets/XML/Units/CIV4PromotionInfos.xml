@@ -5474,5 +5474,13 @@
 			</ConditionalCombat>
 			<Button>,Art/Interface/Buttons/Promotions/Mobility1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,1,4</Button>
 		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_BLACK_HILLS</Type>
+			<Description>TXT_KEY_PROMOTION_BLACK_HILLS</Description>
+			<ConditionalCombat>
+				<iInBorders>20</iInBorders>
+			</ConditionalCombat>
+			<Button>,Art/Interface/Buttons/Promotions/Guerilla1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,5,5</Button>
+		</PromotionInfo>
 	</PromotionInfos>
 </Civ4PromotionInfos>

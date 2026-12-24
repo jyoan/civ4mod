@@ -7229,4 +7229,31 @@
 		<Spanish>%s1 has published the Ems Dispatch. Outraged, %s2 declares war!</Spanish>
 		<Japanese>%s1&#12364;&#12456;&#12512;&#12473;&#38651;&#22577;&#12434;&#20844;&#34920;&#12375;&#12414;&#12375;&#12383;&#12290;%s2&#12399;&#24996;&#28608;&#12375;&#12289;&#23459;&#25126;&#12434;&#24067;&#21578;&#12375;&#12414;&#12375;&#12383;&#65281;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BLACK_HILLS</Tag>
+		<English>Defense of the Black Hills</English>
+		<French>Defense of the Black Hills</French>
+		<German>Defense of the Black Hills</German>
+		<Italian>Defense of the Black Hills</Italian>
+		<Spanish>Defense of the Black Hills</Spanish>
+		<Japanese>&#12502;&#12521;&#12483;&#12463;&#12498;&#12523;&#12474;&#12398;&#23432;&#12426;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BLACK_HILLS_SHORT</Tag>
+		<English>Black Hills</English>
+		<French>Black Hills</French>
+		<German>Black Hills</German>
+		<Italian>Black Hills</Italian>
+		<Spanish>Black Hills</Spanish>
+		<Japanese>&#40658;&#12356;&#19992;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_BLACK_HILLS</Tag>
+		<English>Defense of the Black Hills</English>
+		<French>Defense of the Black Hills</French>
+		<German>Defense of the Black Hills</German>
+		<Italian>Defense of the Black Hills</Italian>
+		<Spanish>Defense of the Black Hills</Spanish>
+		<Japanese>&#12502;&#12521;&#12483;&#12463;&#12498;&#12523;&#12474;&#12398;&#23432;&#12426;</Japanese>
+	</TEXT>
 </Civ4GameText>

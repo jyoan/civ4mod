@@ -614,6 +614,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | UNIT_IROQUOIS_MOHAWK_WARRIOR（ユニットのボタン） | `Buttons/Units/` | 犬戦士 | 3D は犬戦士のまま |
 | BUILDING_IROQUOIS_LONGHOUSE（建造物のボタン） | `Buttons/Buildings/` | 溶鉱炉 | 3D は溶鉱炉のまま |
 | PROMOTION_PLAINS_RIDER（昇進のボタン） | `Buttons/Promotions/` | 機動力 | スー族の志向は仮なので、決まってから |
+| PROMOTION_BLACK_HILLS（昇進のボタン） | `Buttons/Promotions/` | ゲリラⅠ | シッティング・ブルの志向 |
 
 ### プロンプト（{subject}）
 
@@ -625,3 +626,4 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | モホーク戦士 | a Mohawk warrior with a scalp lock and face paint, holding a ball-headed war club, forest behind | |
 | ロングハウス | an Iroquois bark longhouse with smoke rising from the roof, forest behind | |
 | 平原の騎手 | a Plains rider on a galloping horse under a wide sky, silhouette | |
+| ブラックヒルズの守り | a Lakota warrior with a lance standing guard, dark pine covered hills with granite peaks behind | |
