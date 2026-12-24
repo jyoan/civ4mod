@@ -302,6 +302,52 @@ bool CvTeam::isAtDefensiveWar() const
 	return false;
 }
 
+// bOutmatched of ConditionalFreeTraits (added by Trait Workshop): the teams at war with this team (not the minor civilizations nor
+// the barbarians; the vassals of an enemy are at war too, each with its own power) have more power together than this team and its vassals
+bool CvTeam::isOutmatchedInWar() const
+{
+	int iEnemyPower = 0;
+	int iI;
+
+	for (iI = 0; iI < MAX_CIV_TEAMS; iI++)
+	{
+		if (iI != getID() && GET_TEAM((TeamTypes)iI).isAlive() && !GET_TEAM((TeamTypes)iI).isMinorCiv() && isAtWar((TeamTypes)iI))
+		{
+			iEnemyPower += GET_TEAM((TeamTypes)iI).getPower(false);
+		}
+	}
+
+	return (iEnemyPower > getPower(true));
+}
+
+// bInvaded of ConditionalFreeTraits (added by Trait Workshop): a land unit that can fight, of a team at war with this team (not a
+// minor civilization nor the barbarians), is on land in the territory of this team. The units on ships do not count
+bool CvTeam::isInvaded() const
+{
+	CvUnit* pLoopUnit;
+	int iLoop;
+	int iI;
+
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+
+		if (kLoopPlayer.isAlive() && kLoopPlayer.getTeam() != getID() && !kLoopPlayer.isMinorCiv() && isAtWar(kLoopPlayer.getTeam()))
+		{
+			for (pLoopUnit = kLoopPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kLoopPlayer.nextUnit(&iLoop))
+			{
+				if (pLoopUnit->getDomainType() == DOMAIN_LAND && pLoopUnit->canFight() && !pLoopUnit->isDead()
+					&& pLoopUnit->plot()->getTeam() == getID() && !pLoopUnit->plot()->isWater())
+				{
+					return true;
+				}
+			}
+		}
+	}
+
+	return false;
+}
+
 // The side that declared the war with eEnemy (added by Trait Workshop), for both teams. Updates the ConditionalFreeTraits of their
 // players when it changes
 void CvTeam::setWarDeclaration(TeamTypes eEnemy, bool bThisDeclared, bool bEnemyDeclared)

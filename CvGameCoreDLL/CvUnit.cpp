@@ -8445,6 +8445,10 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 			iTempModifier += getTechGapCombatModifier(pAttacker->getOwnerINLINE());
 			iTempModifier -= pAttacker->getTechGapCombatModifier(getOwnerINLINE());
 
+			// ConditionalCombat/iBarbarian of the promotions of both units (added by Trait Workshop)
+			iTempModifier += getBarbarianCombatModifier(pAttacker->getOwnerINLINE());
+			iTempModifier -= pAttacker->getBarbarianCombatModifier(getOwnerINLINE());
+
 			if (pAttacker->isAnimal())
 			{
 				iExtraModifier = animalCombatModifier();
@@ -11917,6 +11921,7 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue, bool bEvent)
 		m_iCombatPercentOverseas += GC.getPromotionInfo(eIndex).getCombatPercentOverseas() * iChange;
 		m_iCombatPercentForeignTerritory += GC.getPromotionInfo(eIndex).getCombatPercentForeignTerritory() * iChange;	// added by Trait Workshop
 		m_iFlatlandCombatPercent += GC.getPromotionInfo(eIndex).getFlatlandCombatPercent() * iChange;	// added by Trait Workshop
+		m_iBarbarianCombatPercent += GC.getPromotionInfo(eIndex).getBarbarianCombatPercent() * iChange;	// added by Trait Workshop
 		m_iOtherReligionCombatPercent += GC.getPromotionInfo(eIndex).getOtherReligionCombatPercent() * iChange;
 		m_iStateReligionCityAttack += GC.getPromotionInfo(eIndex).getStateReligionCityAttack() * iChange;
 		m_iConqueredCityAttack += GC.getPromotionInfo(eIndex).getConqueredCityAttack() * iChange;

@@ -137,6 +137,8 @@ public:
 	int getCircumnavigatedOrder();		// added by Trait Workshop
 	bool isWarDeclaredOn(int /*TeamTypes*/ eTeam);	// added by Trait Workshop
 	bool isAtDefensiveWar();	// added by Trait Workshop
+	bool isOutmatchedInWar();	// added by Trait Workshop
+	bool isInvaded();			// added by Trait Workshop
 	bool isFormerMaster(int /*TeamTypes*/ eTeam);	// added by Trait Workshop
 	bool isMasterOrFormerMaster(int /*TeamTypes*/ eTeam);	// added by Trait Workshop
 	bool isMapCentering();

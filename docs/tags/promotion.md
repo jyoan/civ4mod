@@ -37,6 +37,19 @@
 - `CombatSpoils/iCapturePercent`: 勝利すると合計 % で、倒したユニットと同じ種類のユニットを勝者のタイルに新しく作る（倒したユニットの昇進・経験値は引き継がない。新しいユニットと同じく志向の昇進の組などは付く。そのターンは動けない。メッセージは BtS の `TXT_KEY_MISC_YOU_CAPTURED_UNIT`）。
 - 捕獲しないのは、倒したのが動物（領土に入れないため）、陸と海などドメインが違う、陸のユニットが水上から勝った（船からの上陸攻撃）、勝者が蛮族のとき
 
+### `PromotionInfo/CombatSpoils/iBarbarianCapturePercent`、`CombatSpoils/CapturePrereqTech`
+
+- ファイル: `CIV4PromotionInfos.xml`
+- 2026-12-24。チンギスの志向（草原の統一）の見直しから。
+- `iBarbarianCapturePercent`: 倒したのが蛮族のユニットのとき、`iCapturePercent` に足す %。動物は捕獲しない（`iCapturePercent` と同じ）。
+- `CapturePrereqTech`: この昇進の `iCapturePercent` は、持ち主のチームがその技術を得てから働く。`iBarbarianCapturePercent` には関係しない（技術の前でも働く）。昇進ごとに見る。
+- 2 つを合わせると「初めは蛮族だけを仲間にし、技術の後はほかの文明のユニットも」になる。
+- 捕獲しない場合、作られるユニット、メッセージは `iCapturePercent` と同じ。合計は `CvUnit::getCapturePercent(ePromotion, pLoser)`。
+- 説明文 `TXT_KEY_PROMOTION_BARBARIAN_CAPTURE`、`TXT_KEY_PROMOTION_COMBAT_CAPTURE_TECH`（「…の獲得後」）。
+- 技術は昇進より先に読み込まれるので `read` で番号に変える。
+- Python は `CvPromotionInfo.getBarbarianCapturePercent()`・`getCapturePrereqTech()`
+- キャッシュの形式: `CvPromotionInfo` `uiFlag=39`
+
 ### `PromotionInfo/CombatSpoils/iHealPercent`、`Enslavement/iChance`、`Enslavement/EnslavedUnitClass`、`Enslavement/UnitClasses`、`CombatSpoils/iGoldStealPercent`、`CombatSpoils/iGoldStealMax`、`CombatPromotions/iStealChance`
 
 - ファイル: `CIV4PromotionInfos.xml`

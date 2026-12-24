@@ -294,6 +294,8 @@ Functions in `CvHookTreaty.py` for a treaty that divides the world into two halv
 | `bAtWar` | At war with anyone except barbarians and minor civilizations (for the team). |
 | `bAtPeace` | Not at war. |
 | `bDefensiveWar` | At war with a team (not barbarians or minor civilizations) that declared war on the player's team. |
+| `bOutmatched` (v3) | The military power of all the civilizations at war with the player's team, taken together, is above the power of the team with its vassals (the power of the game information screen; barbarians and minor civilizations are not counted). It can take effect up to one turn late. |
+| `bInvaded` (v3) | A land unit that can fight, of a civilization at war with the player's team, stands on a land tile of the team's territory (units on ships, barbarians and minor civilizations are not counted). It can take effect up to one turn late. |
 | `StateReligion` | That religion is the state religion. |
 | `bNoStateReligion` | No state religion. |
 | `EraMin`, `EraMax` | The player's present era is in the range. |

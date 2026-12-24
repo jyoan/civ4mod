@@ -214,6 +214,8 @@ public:
 	// The side that declared each war (added by Trait Workshop): bDefensiveWar of ConditionalFreeTraits, iDenounceAttitudeChange
 	bool isWarDeclaredOn(TeamTypes eTeam) const;	// Exposed to Python: this team declared the current war with eTeam
 	bool isAtDefensiveWar() const;					// Exposed to Python: at war with a team (not minor, not barbarian) that declared it on this team
+	bool isOutmatchedInWar() const;					// Exposed to Python (added by Trait Workshop): the war enemies together have more power than this team and its vassals
+	bool isInvaded() const;							// Exposed to Python (added by Trait Workshop): a land combat unit of a war enemy is in the territory of this team
 	void setWarDeclaration(TeamTypes eEnemy, bool bThisDeclared, bool bEnemyDeclared);
 
 	bool isFormerMaster(TeamTypes eTeam) const;			// Exposed to Python (added by Trait Workshop): this team was a vassal of eTeam and is not now

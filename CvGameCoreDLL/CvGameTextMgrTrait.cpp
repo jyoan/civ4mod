@@ -297,6 +297,15 @@ CvWString getConditionalFreeTraitConditions(const ConditionalFreeTrait& kConditi
 	{
 		appendConditionText(szConditions, gDLL->getText("TXT_KEY_CONDITION_DEFENSIVE_WAR"));
 	}
+	// bOutmatched, bInvaded (added by Trait Workshop)
+	if (kCondition.bOutmatched)
+	{
+		appendConditionText(szConditions, gDLL->getText("TXT_KEY_CONDITION_OUTMATCHED"));
+	}
+	if (kCondition.bInvaded)
+	{
+		appendConditionText(szConditions, gDLL->getText("TXT_KEY_CONDITION_INVADED"));
+	}
 	if (kCondition.iStateReligion != NO_RELIGION)
 	{
 		szText = getLinkText(GC.getReligionInfo((ReligionTypes)kCondition.iStateReligion).getDescription());

@@ -684,6 +684,13 @@
 - `PROMOTION_TEST_SPOILS_ONE`: 昇進を 1 個だけ奪う（`iStealCount` 1）。ボタンは戦闘術Ⅰ
 - `TRAIT_TEST_SPOILS` が、前者を白兵、後者を弓兵に配る（`docs/test-data.md`）。
 
+## `PROMOTION_TEST_BARBARIAN`（検証用昇進（蛮族））
+
+- 2026-12-24。社会制度「検証用社会制度（劣勢・蛮族）」の間、全戦闘ユニットに付く（`TRAIT_TEST_LAST_STAND`）。
+- 蛮族との戦闘で戦闘力 +45%（`ConditionalCombat/iBarbarian`）。動物にも効く。勝率の説明に「対蛮族: +45%」。
+- 倒した蛮族を 80% で捕獲（`CombatSpoils/iBarbarianCapturePercent`）。斥候が蛮族の弓兵を守って倒しても仲間になる。動物は捕獲しない。
+- 騎乗の技術を得てから、倒したユニットを 40% で捕獲（`iCapturePercent` と `CapturePrereqTech`）。技術の後は、蛮族は合わせて 100% を超えるので必ず捕獲する。技術の前は、ほかの文明のユニットは捕獲しない。
+
 ## 検証用呪文（`SPELL_TEST_*`）は無効
 
 - 2026-11-26 に `CIV4SpellInfos.xml` で項目をすべてコメントアウトした（確認済み。行動ボタンがほかの確認の邪魔になるため）。使うときはコメントの印を外し、キャッシュを消す。

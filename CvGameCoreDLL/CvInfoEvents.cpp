@@ -123,7 +123,7 @@ void CvInfoEvents::read(CvXMLLoadUtility* pXML, ActionOwnerTypes eOwner)
 	updateEvents();
 }
 
-void CvInfoEvents::read(FDataStreamBase* pStream, ActionOwnerTypes eOwner, bool bAIValues)
+void CvInfoEvents::read(FDataStreamBase* pStream, ActionOwnerTypes eOwner, int iActionVersion)
 {
 	int iNum = 0;
 	int iI;
@@ -140,7 +140,7 @@ void CvInfoEvents::read(FDataStreamBase* pStream, ActionOwnerTypes eOwner, bool 
 			m_aszPython[iI] = szExpression;
 		}
 	}
-	m_kActions.read(pStream, bAIValues);
+	m_kActions.read(pStream, iActionVersion);
 	updateEvents();
 }
 

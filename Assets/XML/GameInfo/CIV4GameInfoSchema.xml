@@ -348,6 +348,8 @@
 	<ElementType name="bAtWar" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bAtPeace" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bDefensiveWar" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bOutmatched" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bInvaded" content="textOnly" dt:type="boolean"/>
 	<ElementType name="EraMin" content="textOnly"/>
 	<ElementType name="EraMax" content="textOnly"/>
 	<ElementType name="PrereqCivic" content="textOnly"/>
@@ -395,6 +397,8 @@
 		<element type="bAtWar"/>
 		<element type="bAtPeace"/>
 		<element type="bDefensiveWar"/>
+		<element type="bOutmatched"/>
+		<element type="bInvaded"/>
 		<element type="StateReligion"/>
 		<element type="bNoStateReligion"/>
 		<element type="EraMin"/>

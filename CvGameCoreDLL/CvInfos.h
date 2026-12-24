@@ -582,6 +582,8 @@ public:
 	int getFreeXPCap() const;				// Exposed to Python
 	int getGoldFromCombat() const;				// Exposed to Python
 	int getCombatCapturePercent() const;				// Exposed to Python
+	int getBarbarianCapturePercent() const;				// Exposed to Python (added by Trait Workshop)
+	int getCapturePrereqTech() const;					// Exposed to Python (added by Trait Workshop)
 	// Combat results (added by Trait Workshop)
 	int getCombatHealPercent() const;				// Exposed to Python
 	int getEnslavementChance() const;				// Exposed to Python
@@ -602,6 +604,7 @@ public:
 	int getCombatPercentOverseas() const;			// Exposed to Python (added by Trait Workshop)
 	int getCombatPercentForeignTerritory() const;	// Exposed to Python (added by Trait Workshop)
 	int getFlatlandCombatPercent() const;			// Exposed to Python (added by Trait Workshop)
+	int getBarbarianCombatPercent() const;			// Exposed to Python (added by Trait Workshop)
 	int getOtherReligionCombatPercent() const;			// Exposed to Python (added by Trait Workshop)
 	int getGoldenAgeAdvantageCombatPercent() const;	// Exposed to Python (added by Trait Workshop)
 	int getStateReligionCityAttack() const;			// Exposed to Python (added by Trait Workshop)
@@ -797,6 +800,8 @@ protected:
 	int m_iFreeXPCap;
 	int m_iGoldFromCombat;
 	int m_iCombatCapturePercent;
+	int m_iBarbarianCapturePercent;	// added by Trait Workshop
+	int m_iCapturePrereqTech;		// added by Trait Workshop
 	int m_iCombatHealPercent;
 	int m_iEnslavementChance;
 	int m_iEnslavedUnitClass;
@@ -811,6 +816,7 @@ protected:
 	int m_iCombatPercentOverseas;	// added by Trait Workshop
 	int m_iCombatPercentForeignTerritory;	// added by Trait Workshop
 	int m_iFlatlandCombatPercent;	// added by Trait Workshop
+	int m_iBarbarianCombatPercent;	// added by Trait Workshop
 	int m_iOtherReligionCombatPercent;	// added by Trait Workshop
 	int m_iGoldenAgeAdvantageCombatPercent;	// added by Trait Workshop
 	int m_iStateReligionCityAttack;	// added by Trait Workshop
@@ -5302,6 +5308,8 @@ struct ConditionalFreeTrait
 	bool bAtWar;				// at war with a team that is not a minor civilization or the barbarians
 	bool bAtPeace;			// not at war (as bAtWar)
 	bool bDefensiveWar;		// at war with a team that declared that war on the team of the player (as bAtWar, added by Trait Workshop)
+	bool bOutmatched;		// at war, and the enemies together have more power than the team and its vassals (added by Trait Workshop)
+	bool bInvaded;			// at war, with a land combat unit of an enemy in the territory of the team (added by Trait Workshop)
 	int iStateReligion;		// NO_RELIGION: any
 	bool bNoStateReligion;
 	int iEraMin;			// NO_ERA: no limit (the current era of the player)

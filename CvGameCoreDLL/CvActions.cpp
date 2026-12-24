@@ -938,7 +938,7 @@ struct ActionStream
 {
 	FDataStreamBase* pStream;
 	bool bWrite;
-	bool bAIValues;		// the stream has iAIValue
+	int iVersion;		// ACTION_STREAM_VERSION (CvActions.h), or an older one
 
 	void value(int& iValue)
 	{
@@ -1053,6 +1053,11 @@ struct ActionStream
 		value(kCondition.bHasVassal);
 		value(kCondition.iMinScoreRank);
 		value(kCondition.szPyConditionText);
+		if (iVersion > 1)
+		{
+			value(kCondition.bOutmatched);
+			value(kCondition.bInvaded);
+		}
 	}
 
 	void value(CvAction& kAction)
@@ -1107,14 +1112,14 @@ struct ActionStream
 		value(kAction.szPythonText);
 		value(kAction.szMessage);
 
-		if (bAIValues)
+		if (iVersion > 0)
 		{
 			value(kAction.iAIValue);
 		}
 	}
 };
 
-void CvActionList::read(FDataStreamBase* pStream, bool bAIValues)
+void CvActionList::read(FDataStreamBase* pStream, int iVersion)
 {
 	ActionStream kStream;
 	int iNum = 0;
@@ -1123,7 +1128,7 @@ void CvActionList::read(FDataStreamBase* pStream, bool bAIValues)
 	clear();
 	kStream.pStream = pStream;
 	kStream.bWrite = false;
-	kStream.bAIValues = bAIValues;
+	kStream.iVersion = iVersion;
 	kStream.value(iNum);
 	for (iI = 0; iI < iNum; iI++)
 	{
@@ -1140,7 +1145,7 @@ void CvActionList::write(FDataStreamBase* pStream) const
 
 	kStream.pStream = pStream;
 	kStream.bWrite = true;
-	kStream.bAIValues = true;
+	kStream.iVersion = ACTION_STREAM_VERSION;
 	kStream.value(iNum);
 	for (iI = 0; iI < iNum; iI++)
 	{

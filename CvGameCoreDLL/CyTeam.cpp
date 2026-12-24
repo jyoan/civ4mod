@@ -563,6 +563,16 @@ bool CyTeam::isAtDefensiveWar()
 	return m_pTeam ? m_pTeam->isAtDefensiveWar() : false;
 }
 
+bool CyTeam::isOutmatchedInWar()
+{
+	return m_pTeam ? m_pTeam->isOutmatchedInWar() : false;
+}
+
+bool CyTeam::isInvaded()
+{
+	return m_pTeam ? m_pTeam->isInvaded() : false;
+}
+
 bool CyTeam::isFormerMaster(int /*TeamTypes*/ eTeam)
 {
 	return m_pTeam ? m_pTeam->isFormerMaster((TeamTypes)eTeam) : false;

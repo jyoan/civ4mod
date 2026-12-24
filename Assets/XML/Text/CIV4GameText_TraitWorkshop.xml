@@ -2773,6 +2773,15 @@
 		<Japanese>[ICON_BULLET]&#24179;&#22320;: %D1%%</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_COMBAT_PLOT_BARBARIAN_MOD</Tag>
+		<English>[ICON_BULLET]%D1%% vs. Barbarians</English>
+		<French>[ICON_BULLET]%D1%% vs. Barbarians</French>
+		<German>[ICON_BULLET]%D1%% vs. Barbarians</German>
+		<Italian>[ICON_BULLET]%D1%% vs. Barbarians</Italian>
+		<Spanish>[ICON_BULLET]%D1%% vs. Barbarians</Spanish>
+		<Japanese>[ICON_BULLET]&#23550;&#34542;&#26063;: %D1%%</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_COMBAT_PLOT_ATTACK_FROM_MOD</Tag>
 		<English>[ICON_BULLET]%D1%% Attacking from Terrain</English>
 		<French>[ICON_BULLET]%D1%% Attacking from Terrain</French>
