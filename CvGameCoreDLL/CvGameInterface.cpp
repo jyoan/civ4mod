@@ -226,6 +226,9 @@ void CvGame::updateColoredPlots()
 	}
 	else if (pHeadSelectedUnit != NULL)
 	{
+		// TimeZones of the traits (added by Trait Workshop): stripes for a settler
+		addTimeZoneColoredPlots(pHeadSelectedUnit);
+
 		// LongAqueduct of the traits (added by Trait Workshop): a settler shows the aqueduct of a city on the plot under the mouse
 		// (CvGameTextMgr::getPlotHelp asks for the update), or on its own plot
 		if (GET_PLAYER(pHeadSelectedUnit->getOwnerINLINE()).getLongAqueductRange() > 0 && gDLL->getInterfaceIFace()->canSelectionListFound())

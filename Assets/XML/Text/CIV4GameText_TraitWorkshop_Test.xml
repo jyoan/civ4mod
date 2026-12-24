@@ -3396,4 +3396,31 @@
 		<Spanish>Test Leader (Personal Union)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#25351;&#23566;&#32773;&#65288;&#21516;&#21531;&#36899;&#21512;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_TIME_ZONES</Tag>
+		<English>Test Trait (Time Zones)</English>
+		<French>Test Trait (Time Zones)</French>
+		<German>Test Trait (Time Zones)</German>
+		<Italian>Test Trait (Time Zones)</Italian>
+		<Spanish>Test Trait (Time Zones)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#26178;&#38291;&#24111;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_TIME_ZONES_SHORT</Tag>
+		<English>Zones</English>
+		<French>Zones</French>
+		<German>Zones</German>
+		<Italian>Zones</Italian>
+		<Spanish>Zones</Spanish>
+		<Japanese>&#26178;&#38291;&#24111;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_TIME_ZONES</Tag>
+		<English>Test Civic (Time Zones)</English>
+		<French>Test Civic (Time Zones)</French>
+		<German>Test Civic (Time Zones)</German>
+		<Italian>Test Civic (Time Zones)</Italian>
+		<Spanish>Test Civic (Time Zones)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#26178;&#38291;&#24111;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

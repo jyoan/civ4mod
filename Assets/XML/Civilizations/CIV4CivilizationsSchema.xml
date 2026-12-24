@@ -962,6 +962,11 @@
 	<ElementType name="CityEffects" content="eltOnly">
 		<element type="CityEffect" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="iNumZones" content="textOnly" dt:type="int"/>
+	<ElementType name="TimeZones" content="eltOnly">
+		<element type="iNumZones" minOccurs="0"/>
+		<element type="YieldModifiers" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="iNewWorldCityPopulation" content="textOnly" dt:type="int"/>
 	<ElementType name="iOverseasCityPopulation" content="textOnly" dt:type="int"/>
 	<ElementType name="iOverseasMaintenanceModifier" content="textOnly" dt:type="int"/>
@@ -1728,6 +1733,7 @@
 	<ElementType name="bBarbarian" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iChance" content="textOnly" dt:type="int"/>
 	<ElementType name="iVoyagePercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iTimeZones" content="textOnly" dt:type="int"/>
 	<ElementType name="iEveryTurns" content="textOnly" dt:type="int"/>
 	<ElementType name="iEveryTimes" content="textOnly" dt:type="int"/>
 	<ElementType name="iMaxTimes" content="textOnly" dt:type="int"/>
@@ -1790,6 +1796,7 @@
 		<element type="bCapitulated"/>
 		<element type="bBarbarian"/>
 		<element type="iVoyagePercent"/>
+		<element type="iTimeZones"/>
 		<element type="CityCondition"/>
 		<element type="UnitCondition"/>
 		<element type="OpponentCondition"/>
@@ -1967,6 +1974,7 @@
 	<ElementType name="PyOnOtherWonderBuilt" content="textOnly"/>
 	<ElementType name="PyOnCorporationSpread" content="textOnly"/>
 	<ElementType name="PyOnFarthestVoyage" content="textOnly"/>
+	<ElementType name="PyOnTimeZones" content="textOnly"/>
 	<ElementType name="TraitInfo" content="eltOnly">
 		<!-- Basic -->
 		<element type="Type"/>
@@ -2093,6 +2101,7 @@
 		<element type="bNoForeignCultureAnger" minOccurs="0"/>
 		<element type="NearbyCityCommerce" minOccurs="0"/>
 		<element type="CityEffects" minOccurs="0"/>
+		<element type="TimeZones" minOccurs="0"/>
 		<element type="Regions" minOccurs="0"/>
 		<element type="RelocateWaterRanges" minOccurs="0"/>
 		<!-- Maintenance and unit upkeep -->
@@ -2265,6 +2274,7 @@
 		<element type="PyOnOtherWonderBuilt" minOccurs="0"/>
 		<element type="PyOnCorporationSpread" minOccurs="0"/>
 		<element type="PyOnFarthestVoyage" minOccurs="0"/>
+		<element type="PyOnTimeZones" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="TraitInfos" content="eltOnly">
 		<element type="TraitInfo" maxOccurs="*"/>

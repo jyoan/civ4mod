@@ -8,7 +8,7 @@
 - ファイル: `CIV4TraitInfos.xml`
 - 2026-12-20。V3 のトリガーの段階 A。`Action` の一覧で、それぞれ `When`（出来事）・`If`（条件）・`Do`（効果）・`bHidden` を持つ。
 - コードは `CvActions.h` と `CvActions.cpp` にまとめてある。出来事・条件・効果は先頭の表に 1 行ずつ。`tools\check_hooks.py` が同じ表を読むので、1 行に 1 項目の形を崩さない。
-- 志向から呼ぶ所: `CvPlayer::callTraitPythonHook` の 1 か所（`CvActionList::doActions`）。51 のフックがすべてここを通る。同じ出来事の Python フックより先に動く。
+- 志向から呼ぶ所: `CvPlayer::callTraitPythonHook` の 1 か所（`CvActionList::doActions`）。52 のフックがすべてここを通る。同じ出来事の Python フックより先に動く。
 - 出来事の引数の意味は `g_aActionEvents` の各行。`HOOK_ARGUMENTS`（`CvTraitInterface.py`）と同じ順で、数が違えば check_hooks がエラーにする。**志向のフックを足したら、ここにも 1 行足す**（テキスト `TXT_KEY_ACTION_ON_〜` も）。
 - 型の名前は、読み込みでは文字列のまま持ち、すべての Info を読み終えてから番号に変える（`CvTraitInfo::resolveActions`。呼ぶのは `CvXMLLoadUtilitySet.cpp`）。志向より後に読まれる Info も書ける。
 - プレイヤーの条件は `ConditionalFreeTrait`（`readConditions`・`resolveConditions`・`isConditionalFreeTraitActive` を共用）、都市の条件は `CityCondition`。`ConditionalFreeTraits` に条件を足せば、Schema の `If` に足すだけでここでも使える。
@@ -56,6 +56,16 @@
 - 説明文: 出来事の文が「自分の船が初めて、首都から地図の最大距離の 15%（11 タイル）離れた所に届いたとき」になる。タイル数はゲーム中だけ。志向を持つプレイヤーには「今の記録は 7%」か「達成済み」も付く（`TXT_KEY_ACTION_VOYAGE_*`）。
 - キャッシュ（`ActionStream`）には書かない（この出来事は志向だけにあり、志向にはキャッシュがない）。
 - 検証: `TRAIT_TEST_VOYAGE`
+
+## `If/iTimeZones`（都市のある時間帯の数）
+
+- ファイル: `CIV4TraitInfos.xml`（`Actions` の `If`、`iVoyagePercent` の次）
+- 2026-12-24（フェリペ2世の「世界では足りない」）。志向の出来事 `OnTimeZones`（`trait-hooks.md` の `PyOnTimeZones`）だけで使える。
+- 自分の都市がある時間帯（`TimeZones`）が、初めてこの数になったときだけ起きる。書かなければ、過去最多になるたびに起きる。
+- 前の記録がこの値より小さく、今回の記録がこの値以上のとき（引数 `ACTION_ARG_TIME_ZONES`・`ACTION_ARG_OLD_TIME_ZONES`）。1 回だけなので `iMaxTimes` は要らない。
+- 説明文: 「自分の都市がある時間帯が、初めて12になったとき（都市を建てられる陸のない時間帯は、残りのすべてに都市があれば数に入る）」。届いたあとは「達成済み」も付く。今の数は `TimeZones` の行に出る。
+- キャッシュ（`ActionStream`）には書かない（`iVoyagePercent` と同じ）。
+- 検証: `TRAIT_TEST_TIME_ZONES`
 
 ## `BuildingInfo/Actions`・`TechInfo/Actions`・`CivicInfo/Actions`、建造物・技術・社会制度のフック（段階 C1）
 

@@ -50,6 +50,7 @@ public:
 
 	DllExport void updateColoredPlots();
 	void addLabyrinthColoredPlots();	// added by Trait Workshop: the walls of the labyrinths that have no picture (CvLabyrinth.cpp)
+	void addTimeZoneColoredPlots(const CvUnit* pUnit);	// added by Trait Workshop: the time zones as stripes, for a settler (CvTimeZones.cpp)
 	DllExport void updateBlockadedPlots();
 
 	DllExport void updatePlotGroups();

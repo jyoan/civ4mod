@@ -244,3 +244,20 @@
   - `NearbyCityCommerce/bDoubleInCapital` → 同じ `NearbyCityCommerce` を持つ `CityCondition/bCapital` の項目をもう 1 つ（志向の直下の `NearbyCityCommerce` 自体は残す。条件なしの項目になる）
 - 既存のセーブ: v1.0 の `CapitalYieldModifiers`・`CapitalCommerceModifiers` は、プレイヤーの首都の補正（`changeCapitalYieldRateModifier` など。保存される）に足していた。v2 からは足さないので、それを持つ志向で始めた v1.0 のセーブでは、`CityEffects` に書き直すと首都の分が二重になる（使っていたのは検証用の志向だけ）。
 - Python: `CvTraitInfo.getNumCityEffects()`、`CyCity.getCityEffectBuildingProductionModifier(eBuilding)`・`isFreshWaterCity(bAround)`・`getFreeCitizens()`・`getWorkingFreeCitizens()`・`isFreeCitizenPlot(pPlot)`・`getFormerCapitalOwner()`・`isFormerForeignCapital()`。v2 で削除: `CvTraitInfo.getCapitalYieldModifier(i)`・`getCapitalCommerceModifier(i)`・`getCapitalTerrainYieldPercent(iTerrain, iYield)`・`getFormerCapitalBuildingProductionModifier(iBuildingClass)`・`getNearbyCityRange()`・`getNearbyCityCommerce(i)`・`isNearbyCityDoubleInCapital()`、`CyCity.getFormerCapitalBuildingProductionModifier(eBuilding)`
+
+## `TraitInfo/TimeZones`（`iNumZones`・`YieldModifiers`）
+
+- ファイル: `CIV4TraitInfos.xml`（`CityEffects` の次）
+- 2026-12-24（フェリペ2世の「世界では足りない」）。コードは `CvTimeZones.cpp`。
+- 地図を東西に `iNumZones`（省略時 12）の「時間帯」に分け、自分の都市がある時間帯 1 つにつき、首都の産出に `YieldModifiers`（% 。`<iYield>` は食料・生産・商業）を足す。同じ時間帯に都市がいくつあっても 1 つ。
+- 時間帯の番号は `x * iNumZones / 地図の幅`（`CvPlayer::getTimeZone`。中では 0 から、画面では 1 から）。どの大きさの地図でも同じ幅に分かれる（標準の 84 なら 7 タイルずつ）。左右がつながる地図でも、境目は x = 0。
+- 複数の志向が持つときは、`iNumZones` は一番大きいもの、% は合計。
+- 産出の % は `CvCity::getCityEffectYieldModifier`（`CityEffects/YieldModifiers` と同じ所。内訳の「志向」の行も同じ）に足す。首都が移ると、新しい首都に付く。
+- 都市がある時間帯の数（`CvPlayer::getNumCityTimeZones`）は控えを持つ（保存しない）。都市を得たとき・失ったとき・動かしたとき（`initCity`・`deleteCity`・`CvCity::relocate`）の `updateTimeZones` で数え直し、変わったら首都の商業と市民の割り当ても更新する。ロードの後は最初に使うときに数える。
+- 出来事 `OnTimeZones`（`PyOnTimeZones`。`trait-hooks.md`）と `If/iTimeZones`（`actions.md`）で、決まった数に届いたときの効果を書ける。
+- 縞模様: 開拓者（都市を建てられるユニット）か、それを乗せた船を選んでいる間、探索済みのタイル（水域も）を時間帯ごとに塗る。自分の都市がない時間帯は黄、ある時間帯は緑で、1 つおきに濃くする（`CvGame::addTimeZoneColoredPlots`。`updateColoredPlots` の、ユニットを選んでいるときの最初）。
+- タイルの説明: 「時間帯7（まだ自分の都市がない）」か「時間帯7（自分の都市がある）」（`CvGameTextMgr::setPlotHelpTimeZone`、`TXT_KEY_PLOT_TIME_ZONE*`）。
+- 説明文: 「地図を東西に12の時間帯に分ける」。志向を持つプレイヤーのゲーム中は「（今、自分の都市がある時間帯は5）」も付く（`parseTraitTimeZones`、`TXT_KEY_TRAIT_TIME_ZONES*`）。
+- AI: `CvPlayerAI::AI_timeZoneValue`。都市を建てる場所の評価（`AI_foundValue`）に、自分の都市がない時間帯なら「% の合計 x 40」を足す（5 + 5 なら 400。海沿いと同じ重み）。征服した都市を破壊するかの判定では、その時間帯でただ 1 つの都市なら、その 1/10 を引く。
+- Python: `CvTraitInfo.getNumTimeZones()`・`getTimeZoneYieldModifier(eYield)`、`CyPlayer.getNumTimeZones()`・`getTimeZone(iX)`・`isCityTimeZone(iZone)`・`getNumCityTimeZones()`・`getTimeZoneRecord()`
+- 検証: `TRAIT_TEST_TIME_ZONES`

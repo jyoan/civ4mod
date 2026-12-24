@@ -1407,6 +1407,8 @@ CvCity* CvPlayer::initCity(int iX, int iY, bool bBumpUnits, bool bUpdatePlotGrou
 
 	pCity->init(pCity->getID(), getID(), iX, iY, bBumpUnits, bUpdatePlotGroups);
 
+	updateTimeZones();	// TimeZones of the traits (added by Trait Workshop)
+
 	return pCity;
 }
 
@@ -2828,6 +2830,7 @@ void CvPlayer::doTurn()
 	checkIndependenceWar();	// FoundingOverlord of the traits (added by Trait Workshop): any way out of the vassal state
 	doHireWars();	// HireWar of the traits (added by Trait Workshop)
 	doMarriages();	// Marriage of the traits (added by Trait Workshop)
+	doTimeZones();	// PyOnTimeZones of the traits (added by Trait Workshop): for the cities that were not founded
 	doHiddenTerritory();	// bHiddenTerritory of the civics (added by Trait Workshop)
 	doBarbarianUnitsJoin();	// Barbarian/bUnitsJoin of the traits (added by Trait Workshop)
 	doBarbarianTechShare();	// Barbarian/bShareMilitaryTech of the traits (added by Trait Workshop)
@@ -5602,6 +5605,7 @@ void CvPlayer::found(int iX, int iY)
 
 	CvEventReporter::getInstance().cityBuilt(pCity);
 	doTraitPythonHook(TRAIT_PYHOOK_CITY_FOUNDED, CvTraitHookArgs().addCity(pCity));	// PyOnCityFounded (added by Trait Workshop)
+	doTimeZones();	// PyOnTimeZones of the traits (added by Trait Workshop)
 
 	// PyOnOtherCityFounded of the traits of the other players alive (added by Trait Workshop): pCity is the city of this player
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
@@ -13056,6 +13060,7 @@ CvCity* CvPlayer::addCity()
 void CvPlayer::deleteCity(int iID)
 {
 	m_cities.removeAt(iID);
+	updateTimeZones();	// TimeZones of the traits (added by Trait Workshop)
 }
 
 

@@ -145,6 +145,7 @@ public:
 	int AI_getRivalVassalAttitude(PlayerTypes ePlayer) const;
 	int AI_getShareWarAttitude(PlayerTypes ePlayer) const;
 	int AI_getFavoriteCivicAttitude(PlayerTypes ePlayer) const;
+	int AI_timeZoneValue(int iX, const CvCity* pIgnoreCity = NULL) const;	// added by Trait Workshop: TimeZones of the traits
 	int AI_getStationedUnitAttitude(PlayerTypes ePlayer) const;	// added by Trait Workshop
 	int AI_getDenounceAttitude(PlayerTypes ePlayer) const;		// added by Trait Workshop
 	// DislikedCivics, DislikedReligions and BonusPreferences of the leader (added by Trait Workshop)

@@ -91,6 +91,10 @@ void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 	m_aHireWars.clear();	// HireWar of the traits (added by Trait Workshop)
 	m_aMarriages.clear();	// Marriage of the traits (added by Trait Workshop)
 	m_iFarthestVoyage = 0;	// PyOnFarthestVoyage of the traits (added by Trait Workshop)
+	m_iTimeZoneRecord = 0;	// TimeZones of the traits (added by Trait Workshop)
+	m_iNumCityTimeZones = 0;
+	m_iCountedTimeZones = 0;
+	m_bCityTimeZonesDirty = true;
 	m_bPersonalUnionDone = false;	// PersonalUnion of the traits (added by Trait Workshop)
 	m_bUnionHead = false;
 	m_bUnionHuman = false;
@@ -269,7 +273,7 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 10;
+	uint uiFlag = 11;
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Traits given during the game (FreeTraits, ConditionalFreeTraits, temporary and random traits, the counters)
@@ -390,6 +394,9 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 	pStream->Write(m_bUnionLinked);
 	pStream->Write(m_eUnionPlayer);
 	pStream->Write(GC.getNumBonusInfos(), m_paiUnionBonus);
+
+	// PyOnTimeZones of the traits (uiFlag 11)
+	pStream->Write(m_iTimeZoneRecord);
 }
 
 void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
@@ -565,8 +572,15 @@ void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
 		updateHuman();
 	}
 
-	// Not saved: the traits held are counted again
+	// PyOnTimeZones of the traits
+	if (uiFlag > 10)
+	{
+		pStream->Read(&m_iTimeZoneRecord);
+	}
+
+	// Not saved: the traits held and the time zones with a city are counted again
 	m_bHeldTraitsDirty = true;
+	m_bCityTimeZonesDirty = true;
 }
 
 

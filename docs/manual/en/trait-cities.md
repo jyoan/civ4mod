@@ -327,3 +327,43 @@ When a world wonder is completed by production in a city of the player:
 	</CityEffect>
 </CityEffects>
 ```
+
+### TraitInfo/TimeZones (v3)
+
+Divides the map from west to east into "time zones" of the same width. The capital yields more for each time zone in which the player has a city.
+
+| Child element | Meaning |
+|---|---|
+| `iNumZones` | How many time zones there are. 12 when left out |
+| `YieldModifiers` | % added to the yield of the capital for each of these zones: `<iYield>` for food, production and commerce, in this order |
+
+- Several cities in one time zone count once. The bonus shrinks when a city is lost, and it follows the capital when the capital moves.
+- The width of the map is divided, so the number of zones is the same on maps of all sizes. On a map of the standard size (84 tiles wide), one of 12 zones is 7 tiles wide.
+- When a player with the trait selects a settler (or a ship with a settler on board), the zones appear as stripes on the revealed tiles: yellow for the zones without a city of the player, green for the others. The help of a tile also shows the number of its zone.
+- For something that happens when the player has cities in a certain number of zones, use `OnTimeZones` and `iTimeZones` of the [Actions](actions.md).
+- The AI slightly prefers city sites in the zones where it has no city.
+- Python: `CvTraitInfo.getNumTimeZones()`, `getTimeZoneYieldModifier(eYield)`, `CyPlayer.getNumTimeZones()`, `getTimeZone(iX)`, `isCityTimeZone(iZone)`, `getNumCityTimeZones()`, `getTimeZoneRecord()`
+
+Example: +5% production and commerce in the capital for each time zone, and one golden age for a city in each of the 12 zones.
+
+```xml
+<TimeZones>
+	<iNumZones>12</iNumZones>
+	<YieldModifiers>
+		<iYield>0</iYield>
+		<iYield>5</iYield>
+		<iYield>5</iYield>
+	</YieldModifiers>
+</TimeZones>
+<Actions>
+	<Action>
+		<When>OnTimeZones</When>
+		<If>
+			<iTimeZones>12</iTimeZones>
+		</If>
+		<Do>
+			<iGoldenAgePercent>100</iGoldenAgePercent>
+		</Do>
+	</Action>
+</Actions>
+```

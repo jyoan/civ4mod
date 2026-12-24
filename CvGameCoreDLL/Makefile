@@ -120,6 +120,7 @@ OBJS = \
 	$(INTDIR)\CvMessageControl.obj \
 	$(INTDIR)\CvMessageData.obj \
 	$(INTDIR)\CvPersonalUnion.obj \
+	$(INTDIR)\CvTimeZones.obj \
 	$(INTDIR)\CvPlayer.obj \
 	$(INTDIR)\CvPlayerAI.obj \
 	$(INTDIR)\CvPlayerAITags.obj \

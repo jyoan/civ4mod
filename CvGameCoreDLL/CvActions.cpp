@@ -66,6 +66,8 @@ enum ActionArgTypes
 	ACTION_ARG_CAPITULATED,
 	ACTION_ARG_VOYAGE,			// how far the ship is, and the record before: in % of the largest distance on the map (iVoyagePercent)
 	ACTION_ARG_OLD_VOYAGE,
+	ACTION_ARG_TIME_ZONES,		// the time zones with a city of the player, and the record before (iTimeZones)
+	ACTION_ARG_OLD_TIME_ZONES,
 
 	NUM_ACTION_ARG_TYPES
 };
@@ -127,6 +129,7 @@ static const ActionEventInfo g_aActionEvents[] =
 	{ "OnGoodyReceived", "TXT_KEY_ACTION_ON_GOODY_RECEIVED", NO_ACTION_ARG, "", { ACTION_ARG_PLOT, ACTION_ARG_IGNORED } },
 	{ "OnCircumnavigated", "TXT_KEY_ACTION_ON_CIRCUMNAVIGATED", NO_ACTION_ARG, "", { ACTION_ARG_ORDER } },
 	{ "OnFarthestVoyage", "TXT_KEY_ACTION_ON_FARTHEST_VOYAGE", NO_ACTION_ARG, "", { ACTION_ARG_UNIT, ACTION_ARG_PLOT, ACTION_ARG_VOYAGE, ACTION_ARG_OLD_VOYAGE } },
+	{ "OnTimeZones", "TXT_KEY_ACTION_ON_TIME_ZONES", NO_ACTION_ARG, "", { ACTION_ARG_TIME_ZONES, ACTION_ARG_OLD_TIME_ZONES } },
 	{ "OnFirstContact", "TXT_KEY_ACTION_ON_FIRST_CONTACT", NO_ACTION_ARG, "", { ACTION_ARG_TEAM } },
 	{ "OnWarDeclared", "TXT_KEY_ACTION_ON_WAR_DECLARED", NO_ACTION_ARG, "", { ACTION_ARG_TEAM, ACTION_ARG_AGGRESSOR } },
 	{ "OnPeaceMade", "TXT_KEY_ACTION_ON_PEACE_MADE", NO_ACTION_ARG, "", { ACTION_ARG_TEAM } },
@@ -501,6 +504,7 @@ struct CvAction
 	ActionTypeList aLists[NUM_ACTION_LISTS];
 	int aiFlags[NUM_ACTION_FLAGS];		// -1 when not set
 	int iVoyagePercent;		// OnFarthestVoyage: the record passes this %, 0 for every new record
+	int iTimeZones;			// OnTimeZones: the record passes this number, 0 for every new record
 	ConditionalFreeTrait kPlayerCondition;
 	std::vector<CvString> aszPlayerConditionTypes;
 	CvString szPyCondition;				// not in kPlayerCondition, as it can use the names of the event
@@ -536,7 +540,7 @@ struct CvAction
 	CvString szPythonText;	// a text key for the help
 	CvString szMessage;		// a text key, empty for the standard message, NONE for no message
 
-	CvAction() : eOwner(ACTION_OWNER_TRAIT), pEvent(NULL), bHidden(false), iAIValue(0), iVoyagePercent(0), iChance(0), iEveryTurns(0), iEveryTimes(0), iMaxTimes(0), bOncePerTurn(false), eTarget(ACTION_TARGET_EVENT), iSpeedScale(-1)
+	CvAction() : eOwner(ACTION_OWNER_TRAIT), pEvent(NULL), bHidden(false), iAIValue(0), iVoyagePercent(0), iTimeZones(0), iChance(0), iEveryTurns(0), iEveryTimes(0), iMaxTimes(0), bOncePerTurn(false), eTarget(ACTION_TARGET_EVENT), iSpeedScale(-1)
 	{
 		int iI;
 
@@ -858,6 +862,7 @@ static void readActionIf(CvXMLLoadUtility* pXML, CvAction& kAction)
 		kAction.aiFlags[iI] = readActionFlag(pXML, g_aActionFlags[iI].szTag);
 	}
 	pXML->GetChildXmlValByName(&kAction.iVoyagePercent, "iVoyagePercent");
+	pXML->GetChildXmlValByName(&kAction.iTimeZones, "iTimeZones");
 	kAction.kPlayerCondition.readConditions(pXML, kAction.aszPlayerConditionTypes);
 	kAction.szPyCondition = kAction.kPlayerCondition.szPyCondition;
 	kAction.kPlayerCondition.szPyCondition = "";
@@ -1065,7 +1070,7 @@ struct ActionStream
 		}
 	}
 
-	// iVoyagePercent is not here: only an event of the traits has it, and the traits have no cache
+	// iVoyagePercent and iTimeZones are not here: only events of the traits have them, and the traits have no cache
 	void value(CvAction& kAction)
 	{
 		int iI;
@@ -1274,6 +1279,11 @@ static bool checkAction(const char* szOwner, const CvAction& kAction)
 	else if (kAction.iVoyagePercent < 0 || kAction.iVoyagePercent > 100)
 	{
 		showActionError(szOwner, kAction, "If/iVoyagePercent is not 1 to 100");
+		bValid = false;
+	}
+	if (kAction.iTimeZones != 0 && !isActionEventArg(kEvent, ACTION_ARG_TIME_ZONES))
+	{
+		showActionError(szOwner, kAction, "If/iTimeZones does not fit this event");
 		bValid = false;
 	}
 
@@ -1744,6 +1754,10 @@ static CvWString getActionConditionText(const CvAction& kAction, bool bShowRecor
 
 		appendActionText(szList, (iRecord >= kAction.iVoyagePercent) ? gDLL->getText("TXT_KEY_ACTION_VOYAGE_DONE") : gDLL->getText("TXT_KEY_ACTION_VOYAGE_RECORD", iRecord));
 	}
+	if (kAction.iTimeZones > 0 && bShowRecord && GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getTimeZoneRecord() >= kAction.iTimeZones)
+	{
+		appendActionText(szList, gDLL->getText("TXT_KEY_ACTION_VOYAGE_DONE"));
+	}
 	if (!kAction.kUnitCondition.isEmpty())
 	{
 		appendActionText(szList, getActionUnitConditionText(kAction.kUnitCondition));
@@ -1806,6 +1820,10 @@ static CvWString getActionWhenText(const CvAction& kAction)
 			return gDLL->getText("TXT_KEY_ACTION_ON_FARTHEST_VOYAGE_TILES", kAction.iVoyagePercent, (GC.getMapINLINE().maxPlotDistance() * kAction.iVoyagePercent + 99) / 100);
 		}
 		return gDLL->getText("TXT_KEY_ACTION_ON_FARTHEST_VOYAGE_PERCENT", kAction.iVoyagePercent);
+	}
+	if (kAction.iTimeZones > 0)
+	{
+		return gDLL->getText("TXT_KEY_ACTION_ON_TIME_ZONES_NUMBER", kAction.iTimeZones);
 	}
 
 	if (kEvent.eObject == NO_ACTION_ARG)
@@ -2077,6 +2095,10 @@ static bool isActionConditionMet(CvPlayer& kPlayer, const CvAction& kAction, int
 
 	// The record was below it before this event
 	if (kAction.iVoyagePercent > 0 && (kEvent.aiValues[ACTION_ARG_VOYAGE] < kAction.iVoyagePercent || kEvent.aiValues[ACTION_ARG_OLD_VOYAGE] >= kAction.iVoyagePercent))
+	{
+		return false;
+	}
+	if (kAction.iTimeZones > 0 && (kEvent.aiValues[ACTION_ARG_TIME_ZONES] < kAction.iTimeZones || kEvent.aiValues[ACTION_ARG_OLD_TIME_ZONES] >= kAction.iTimeZones))
 	{
 		return false;
 	}

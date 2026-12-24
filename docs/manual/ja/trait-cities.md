@@ -327,3 +327,43 @@
 	</CityEffect>
 </CityEffects>
 ```
+
+### TraitInfo/TimeZones（v3）
+
+地図を東西に同じ幅の「時間帯」に分け、自分の都市がある時間帯 1 つにつき、首都の産出を増やします。
+
+| 子要素 | 内容 |
+|---|---|
+| `iNumZones` | 時間帯の数。省略時は 12 |
+| `YieldModifiers` | 時間帯 1 つにつき首都の産出に足す %。`<iYield>` を食料・生産・商業の順に並べる |
+
+- 同じ時間帯に都市がいくつあっても 1 つと数えます。都市を失うと減り、首都が移ると新しい首都に付きます。
+- 地図の幅で割るので、どの大きさの地図でも時間帯の数は同じです。標準の大きさの地図（幅 84）を 12 に分けると、1 つは 7 タイルです。
+- 志向を持つプレイヤーが開拓者（か、開拓者を乗せた船）を選ぶと、探索済みのタイルに時間帯が縞模様で出ます。自分の都市がない時間帯は黄、ある時間帯は緑です。タイルの説明にも時間帯の番号が出ます。
+- 決まった数の時間帯に都市を持ったときの効果は、[Actions](actions.md) の `OnTimeZones` と `iTimeZones` で書きます。
+- AI は、自分の都市がない時間帯の候補地を少し優先します。
+- Python: `CvTraitInfo.getNumTimeZones()`・`getTimeZoneYieldModifier(eYield)`、`CyPlayer.getNumTimeZones()`・`getTimeZone(iX)`・`isCityTimeZone(iZone)`・`getNumCityTimeZones()`・`getTimeZoneRecord()`
+
+例: 時間帯 1 つにつき首都の生産と商業 +5%。12 の時間帯すべてに都市を持つと、黄金時代が 1 回始まる。
+
+```xml
+<TimeZones>
+	<iNumZones>12</iNumZones>
+	<YieldModifiers>
+		<iYield>0</iYield>
+		<iYield>5</iYield>
+		<iYield>5</iYield>
+	</YieldModifiers>
+</TimeZones>
+<Actions>
+	<Action>
+		<When>OnTimeZones</When>
+		<If>
+			<iTimeZones>12</iTimeZones>
+		</If>
+		<Do>
+			<iGoldenAgePercent>100</iGoldenAgePercent>
+		</Do>
+	</Action>
+</Actions>
+```

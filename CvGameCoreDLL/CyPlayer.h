@@ -469,6 +469,12 @@ public:
 	bool isMarried(int /*PlayerTypes*/ ePlayer);	// added by Trait Workshop
 	int getMarriageTurns(int /*PlayerTypes*/ ePlayer);	// added by Trait Workshop
 	int getFarthestVoyage();	// added by Trait Workshop
+	// TimeZones of the traits (added by Trait Workshop)
+	int getNumTimeZones();
+	int getTimeZone(int iX);
+	bool isCityTimeZone(int iZone);
+	int getNumCityTimeZones();
+	int getTimeZoneRecord();
 	int /*PlayerTypes*/ getUnionPlayer();	// added by Trait Workshop
 	bool isUnionHead();	// added by Trait Workshop
 	bool isUnionHuman();	// added by Trait Workshop

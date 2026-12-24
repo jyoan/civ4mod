@@ -527,6 +527,7 @@ bool CvCity::relocate(DirectionTypes eDirection)
 
 	GET_PLAYER(getOwnerINLINE()).updateMaintenance();
 	GET_PLAYER(getOwnerINLINE()).updateNearbyCityCommerce();	// NearbyCityCommerce of the traits (added by Trait Workshop)
+	GET_PLAYER(getOwnerINLINE()).updateTimeZones();	// TimeZones of the traits
 	GC.getGameINLINE().updateTradeRoutes();
 
 	AI_updateBestBuild();

@@ -114,6 +114,7 @@ m_iFoundingOverlordHandicap(NO_HANDICAP),
 m_iIndependencePeaceGoldenAgePercent(0),
 m_iIndependenceCityGoldenAgePercent(0),
 m_iIndependenceEliminateGoldenAgePercent(0),
+m_iNumTimeZones(0),
 m_bPersonalUnion(false),
 m_iPersonalUnionCivilization(NO_CIVILIZATION),
 m_iPersonalUnionLeader(NO_LEADER),
@@ -2446,6 +2447,20 @@ bool CvTraitInfo::isTerrainTrade(int iTerrain) const
 	FAssertMsg(iTerrain < GC.getNumTerrainInfos(), "Index out of bounds");
 	FAssertMsg(iTerrain > -1, "Index out of bounds");
 	return m_pabTerrainTrade ? m_pabTerrainTrade[iTerrain] : false;
+}
+
+// TimeZones (added by Trait Workshop): the map has iNumZones zones from west to east, and for each one with a city of the player the
+// capital gets the YieldModifiers (CvTimeZones.cpp)
+int CvTraitInfo::getNumTimeZones() const
+{
+	return m_iNumTimeZones;
+}
+
+int CvTraitInfo::getTimeZoneYieldModifier(int iYield) const
+{
+	FAssertMsg(iYield < NUM_YIELD_TYPES, "Index out of bounds");
+	FAssertMsg(iYield > -1, "Index out of bounds");
+	return (m_aiTimeZoneYieldModifiers.empty() ? 0 : m_aiTimeZoneYieldModifiers[iYield]);
 }
 
 // CityEffects (added by Trait Workshop): effects in the cities of the player that meet the CityCondition of each item
@@ -5302,6 +5317,17 @@ void CvTraitInfo::readCityEffects(CvXMLLoadUtility* pXML)
 		{
 			m_aCityEffects.push_back(kEffect);
 		}
+	}
+
+	// TimeZones
+	m_iNumTimeZones = 0;
+	m_aiTimeZoneYieldModifiers.clear();
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "TimeZones"))
+	{
+		pXML->GetChildXmlValByName(&m_iNumTimeZones, "iNumZones", 12);
+		m_iNumTimeZones = std::max(0, m_iNumTimeZones);
+		readCityEffectArray(pXML, "YieldModifiers", false, m_aiTimeZoneYieldModifiers);
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 }
 

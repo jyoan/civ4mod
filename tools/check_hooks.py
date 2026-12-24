@@ -218,6 +218,7 @@ class Actions:
 				for m in re.finditer(r'^\t\{ "(On\w+)", "\w+", \w+, "\w*", \{ ([^}]*) \} \},', rows, re.M))
 		self.needs = dict(re.findall(r'^\t\{ "(\w+)", (ACTION_ARG_\w+), (?:ACTION_INFO_\w+ |"\w+", "\w+" )\},', text, re.M))
 		self.needs['iVoyagePercent'] = 'ACTION_ARG_VOYAGE'
+		self.needs['iTimeZones'] = 'ACTION_ARG_TIME_ZONES'
 		effects = re.findall(r'^\tX\(\w+, "(\w+)", "\w+",(?: \w+,)? (ACTION_SCOPE_\w+)\)', text, re.M)
 		self.numbers = [tag for tag, _ in effects]	# and the yes or no effects
 		self.unit_effects = [tag for tag, scope in effects if scope == 'ACTION_SCOPE_UNIT']

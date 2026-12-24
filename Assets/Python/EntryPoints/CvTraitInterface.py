@@ -55,6 +55,9 @@
 ##   PyOnFarthestVoyage  pPlayer, eTrait, pUnit (the ship), pPlot, iPercent, iOldPercent: after a ship of the player gets
 ##                     farther from the capital than any ship before. iPercent: the distance in % of the largest distance on
 ##                     the map, iOldPercent: the record before, e.g. iOldPercent < 25 <= iPercent and startGoldenAge(pPlayer)
+##   PyOnTimeZones       pPlayer, eTrait, iZones, iOldZones: when the player has cities in more time zones (TimeZones of the
+##                     traits) than ever before. iZones: how many zones, iOldZones: the record before, e.g.
+##                     iOldZones < 12 <= iZones and startGoldenAge(pPlayer)
 ##   PyOnOtherCityFounded  pPlayer, eTrait, pCity (CyCity of the founder): after another player (any player alive but this
 ##                     one, the barbarians too) founds a city, e.g. offerTreatyTerms(pPlayer, eTrait, pCity, 100,
 ##                     'BUILDINGCLASS_X')
@@ -143,6 +146,7 @@ HOOK_ARGUMENTS = {
 	'PyOnOtherWonderBuilt': ('pCity', 'eBuilding', 'iBuilder'),
 	'PyOnCorporationSpread': ('pCity', 'eCorporation'),
 	'PyOnFarthestVoyage': ('pUnit', 'pPlot', 'iPercent', 'iOldPercent'),
+	'PyOnTimeZones': ('iZones', 'iOldZones'),
 }
 
 # Called by the DLL (CvPlayer::evalHookPython) for each hook of each trait of the player: the tag of the hook, its

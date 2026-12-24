@@ -201,6 +201,7 @@ public:
 	void parseTraitUnitCombatEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
 	void parseTraitYieldEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
 	void parseTraitCityEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop: CityEffects
+	void parseTraitTimeZones(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop: TimeZones
 	void parseTraitUniqueElements(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
 	void parseTraitMiseryAndLakeEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
 	void parseTraitUnitAndCityEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
@@ -223,6 +224,7 @@ public:
 	void setCombatPlotHelpDefenderMods(CvWStringBuffer& szString, CvUnit* pAttacker, CvUnit* pDefender);
 	void setPlotHelpAqueduct(CvWStringBuffer& szString, CvPlot* pPlot);
 	void setPlotHelpRegions(CvWStringBuffer& szString, CvPlot* pPlot);
+	void setPlotHelpTimeZone(CvWStringBuffer& szString, CvPlot* pPlot);	// CvTimeZones.cpp
 	void setPlotHelpFreeCitizen(CvWStringBuffer& szString, CvPlot* pPlot, CvCity* pCity);
 	void parseCivInfosImprovementsAndStartBias(CvWStringBuffer& szInfoText, CivilizationTypes eCivilization, bool bDawnOfMan, bool bLinks);
 	void parseCivicInfoTraitRules(CvWStringBuffer& szHelpText, CivicTypes eCivic, bool bCivilopediaText, bool bPlayerContext);

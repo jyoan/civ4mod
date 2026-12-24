@@ -2023,6 +2023,8 @@ void CvGameTextMgr::setPlotHelpRegions(CvWStringBuffer& szString, CvPlot* pPlot)
 			szString.append(gDLL->getText("TXT_KEY_PLOT_DISTANT"));
 		}
 
+		setPlotHelpTimeZone(szString, pPlot);	// TimeZones of the traits
+
 		if (GC.getGameINLINE().isDebugMode() && pPlot->getRegion() != -1)
 		{
 			szString.append(NEWLINE);
