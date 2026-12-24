@@ -613,7 +613,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | CIVILIZATION_IROQUOIS（文明のボタン） | `Buttons/Civilizations/` | ネイティブ・アメリカン | 旗の図柄から |
 | UNIT_IROQUOIS_MOHAWK_WARRIOR（ユニットのボタン） | `Buttons/Units/` | 犬戦士 | 3D は犬戦士のまま |
 | BUILDING_IROQUOIS_LONGHOUSE（建造物のボタン） | `Buttons/Buildings/` | 溶鉱炉 | 3D は溶鉱炉のまま |
-| PROMOTION_PLAINS_RIDER（昇進のボタン） | `Buttons/Promotions/` | 機動力 | スー族の志向は仮なので、決まってから |
+| PROMOTION_COUNTING_COUP（昇進のボタン） | `Buttons/Promotions/` | 機動力 | スー族の文明の志向 |
 | PROMOTION_BLACK_HILLS（昇進のボタン） | `Buttons/Promotions/` | ゲリラⅠ | シッティング・ブルの志向 |
 | PROMOTION_STEPPE_UNITY（昇進のボタン） | `Buttons/Promotions/` | 大将軍の昇進 | チンギス・ハーンの志向（モンゴル。2026-12-24） |
 | PROCESS_RUHR（生産のボタン） | `Buttons/Process/` | 鉄道の作業 | ドイツの固有の生産（2026-12-24） |
@@ -627,5 +627,5 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | 旗・文明のボタン | the design of the Hiawatha wampum belt: a white tree in the centre and two white squares on each side joined by a white line, on purple | 旗は白い図柄だけを残す（地はゲームが文明の色を塗る） |
 | モホーク戦士 | a Mohawk warrior with a scalp lock and face paint, holding a ball-headed war club, forest behind | |
 | ロングハウス | an Iroquois bark longhouse with smoke rising from the roof, forest behind | |
-| 平原の騎手 | a Plains rider on a galloping horse under a wide sky, silhouette | |
+| クーを数える | a Lakota rider on a galloping horse reaching out with a long curved coup stick decorated with feathers, open grassland and a wide sky behind | 武器で倒す場面にはしない（クーは、敵に触れて生きて帰る名誉） |
 | ブラックヒルズの守り | a Lakota warrior with a lance standing guard, dark pine covered hills with granite peaks behind | |

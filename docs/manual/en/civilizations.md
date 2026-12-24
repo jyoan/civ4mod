@@ -36,7 +36,7 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 | [Mali](#mali) | **Trans-Saharan Trade**<br>Desert makes wealth. Desert cities that others avoid become rich centers of trade. | Mansa Musa: Golden Pilgrimage |
 | [Maya](#maya) | **Long Count**<br>Great people appear at the turns of the calendar. Reaching Theology before the next turning year is a research goal no other civilization has. | Pacal II: Dense City-States |
 | [Mongolia](#mongolia) | **Horse People**<br>The more horses, the stronger the cavalry. You can also chase famous horses across the steppe. | Genghis Khan: Unity of the Steppe<br>Kublai Khan: Great Yuan Ulus |
-| [Sioux](#sioux) | **Riders of the Great Plains**<br>Strong cavalry on flat land. Avoid the hills and fight in the open. | Sitting Bull: Defense of the Black Hills |
+| [Sioux](#sioux) | **Counting Coup**<br>Cavalry that strikes and rides away on flat land. It survives attacks that it would lose, and learns from each of them. | Sitting Bull: Defense of the Black Hills |
 | [Netherlands](#netherlands) | **East India Company**<br>Trading with the world through corporations. Spread corporations early, across closed borders. | Willem van Oranje: Dutch Water Line |
 | [Ottomans](#ottomans) | **Devshirme**<br>Soldiers gathered from conquered lands. Cities with many religions swell the army. | Mehmed II: Siege of Constantinople<br>Suleiman: Kanuni |
 | [Persia](#persia) | **Golden Empire**<br>Golden ages as a weapon. Every golden age sends in a fast and strong army. | Cyrus: King of the Four Quarters<br>Darius I: Daric |
@@ -372,9 +372,9 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 
 This is the Native America of 2.0 (renamed in v3; the People of the Forest and the Keeper of the Forest moved to the new civilization of the Iroquois).
 
-**Civilization trait: Riders of the Great Plains** (`TRAIT_PLAINS_RIDERS`, v3)
-- Effect: mounted units get +25% strength on flat land (tiles without forest or jungle, and cities on flat land) and -20% when they attack or defend on hills. Starts near plains and horses.
-- In short: strong cavalry on flat land. Avoid the hills and fight in the open.
+**Civilization trait: Counting Coup** (`TRAIT_COUNTING_COUP`, v3)
+- Effect: mounted units and helicopters get +25% withdrawal chance when they attack an enemy on flat land (tiles without forest or jungle, and cities on flat land), up to 90% in all. A withdrawal gives 3 experience (normally 1). -20% strength when they attack or defend on hills. Horseback Riding gives 1 horse. Starts near plains and horses.
+- In short: cavalry that strikes and rides away on flat land. A "coup" is the honor of touching an enemy and coming back alive, higher than killing him. The riders survive attacks that they would lose, and learn from each of them.
 
 **Sitting Bull** (Philosophical, Protective): **Defense of the Black Hills** (`TRAIT_BLACK_HILLS`, v3)
 - Effect: land combat units get +20% strength in your own territory, when they attack and when they defend.

@@ -5454,20 +5454,24 @@
 			<iDebtTurns>20</iDebtTurns>
 		</TraitInfo>
 		<TraitInfo>
-			<Type>TRAIT_PLAINS_RIDERS</Type>
-			<Description>TXT_KEY_TRAIT_PLAINS_RIDERS</Description>
-			<ShortDescription>TXT_KEY_TRAIT_PLAINS_RIDERS_SHORT</ShortDescription>
+			<Type>TRAIT_COUNTING_COUP</Type>
+			<Description>TXT_KEY_TRAIT_COUNTING_COUP</Description>
+			<ShortDescription>TXT_KEY_TRAIT_COUNTING_COUP_SHORT</ShortDescription>
 			<FreePromotionSets>
 				<FreePromotionSet>
 					<FreePromotions>
 						<FreePromotion>
-							<PromotionType>PROMOTION_PLAINS_RIDER</PromotionType>
+							<PromotionType>PROMOTION_COUNTING_COUP</PromotionType>
 							<bFreePromotion>1</bFreePromotion>
 						</FreePromotion>
 					</FreePromotions>
 					<FreePromotionUnitCombats>
 						<FreePromotionUnitCombat>
 							<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+						</FreePromotionUnitCombat>
+						<FreePromotionUnitCombat>
+							<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
 							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
 						</FreePromotionUnitCombat>
 					</FreePromotionUnitCombats>
@@ -5487,6 +5491,23 @@
 					</StartBiasBonus>
 				</BonusBiases>
 			</StartBias>
+			<ConditionalFreeTraits>
+				<ConditionalFreeTrait>
+					<TraitType>TRAIT_COUNTING_COUP_HORSE</TraitType>
+					<PrereqTech>TECH_HORSEBACK_RIDING</PrereqTech>
+				</ConditionalFreeTrait>
+			</ConditionalFreeTraits>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_COUNTING_COUP_HORSE</Type>
+			<Description>TXT_KEY_TRAIT_COUNTING_COUP_HORSE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_COUNTING_COUP_HORSE_SHORT</ShortDescription>
+			<FreeBonuses>
+				<FreeBonus>
+					<BonusType>BONUS_HORSE</BonusType>
+					<iNumBonuses>1</iNumBonuses>
+				</FreeBonus>
+			</FreeBonuses>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_BLACK_HILLS</Type>

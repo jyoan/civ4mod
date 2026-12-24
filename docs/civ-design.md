@@ -156,7 +156,7 @@
 | ヴァイキング（文明） | 作業船・ガレー船・三段櫂船・キャラベル船・ガレオン船・私掠船が川を進める（2026-11-28 から、川の陸のタイルにいる陸のユニットを攻撃・捕獲できる）。乗船・下船で移動力を余分に使わない。2026-12-13 から、艦船が沈むと積み荷が 3 タイル以内の陸（航空機は自分か味方の都市）に漂着する。外洋で沈んだときは漂着しない | `FreePromotionSets` で、`Movement/bRiverNavigation`・`Movement/bRiverAttack` の昇進を作業船・ガレー船・三段櫂船・キャラベル船・ガレオン船・私掠船に、`Movement/bFreeEmbark` の昇進を陸上ユニットに、`Shipwreck`（`iRange` 3、`DeadlyTerrains` は外洋、体力は変えない）の昇進「難破の心得」（`PROMOTION_SHIPWRECK_LORE`）を全部の艦船に配る | 実装済み `TRAIT_LONGSHIP` |
 | ラグナル | 略奪で移動力を使わない。略奪するとユニットが回復する。自分のチームの領土の外で施設を略奪すると経験値 +3（2026-11-28） | `FreePromotionSets` で、`Pillage/bNoMoveCost`・`Pillage/iHealPercent`・`Pillage/iExperience` の昇進を陸上の戦闘ユニットに配る | 実装済み `TRAIT_RAIDING` |
 | 始皇帝 | 奴隷制なしで、遺産（世界遺産・国家遺産）を人口で緊急生産できる。遺産の人口による緊急生産に追加の費用がかからない（生産 0 のときの +50% と人口を使ったときの不満は残る。2026-11-19 に `Hurrys` へ書き換えたので、追加の費用の無視は人口による緊急生産だけになった。以前は資金による緊急生産にも効いていた） | `Hurrys`（`HURRY_POPULATION`、`bWondersOnly`、`bIgnoreCostModifier`） | 実装済み `TRAIT_CORVEE` |
-| スー族（文明。2026-12-24 にアメリカ先住民から改名） | 大平原の騎手（短縮名「平原」。効果も名前も**仮**）: 騎乗ユニットは、平地（森林・ジャングルのないタイル。平地の都市を含む）での戦闘力 +25%、丘陵での攻撃と防御 -20%。平原と馬の近くから始まりやすい | `FreePromotionSets`（`UNITCOMBAT_MOUNTED` に `PROMOTION_PLAINS_RIDER`）、`StartBias`（`TERRAIN_PLAINS` 10・`BONUS_HORSE` 50） | 実装済み、ゲームで未確認 `TRAIT_PLAINS_RIDERS` |
+| スー族（文明。2026-12-24 にアメリカ先住民から改名） | クーを数える（短縮名「クー」）: 騎乗ユニットとヘリコプターは、平地（森林・ジャングルのないタイル。平地の都市を含む）の敵を攻撃するとき撤退率 +25%。撤退に成功すると経験値 3（通常は 1）。丘陵での攻撃と防御 -20%。騎乗の技術を得ると馬 1 つ。平原と馬の近くから始まりやすい | `FreePromotionSets`（`UNITCOMBAT_MOUNTED`・`UNITCOMBAT_HELICOPTER` に `PROMOTION_COUNTING_COUP`）、`StartBias`（`TERRAIN_PLAINS` 10・`BONUS_HORSE` 50）、`ConditionalFreeTraits`（`TECH_HORSEBACK_RIDING` で `TRAIT_COUNTING_COUP_HORSE`） | 実装済み、ゲームで未確認 `TRAIT_COUNTING_COUP` |
 | イロコイ（文明。2026-12-24 に追加。志向はアメリカ先住民から移した） | 森の民: 自国の領土の森を道路として扱う（移動と交易網）。施設を作っても森が残る | `FeatureEffects/Routes`（森 → `ROUTE_ROAD`）、`FeatureEffects/Maintain`（森） | 実装済み `TRAIT_FOREST_PEOPLE` |
 | クメール（文明。2026-12-24） | 水利都市（短縮名「水利」。名前は**仮**）: 首都のタイルと隣の 8 タイルが、いつでも淡水になる。全都市に無償の市民 1 人（人口に含まれず、食料を消費せず、不満や不衛生の原因にもならない。働けるのは農場と施設のないタイルだけ） | `CityEffects`（`bCapital` + `bAddsFreshWater`、条件なしの `iFreeCitizen` 1 + `FreeCitizenPlots`） | 実装済み、ゲームで未確認 `TRAIT_HYDRAULIC_CITY` |
 | クメール（文明。2026-12-24 まで。データは残し、誰も持たない。ブラジルへ渡す） | 密林の民: 自国の領土のジャングルを道路として扱う。ジャングルの不衛生がなくなる。ジャングルの食料 +2（BtS の -1 と合わせて +1）。施設を作ってもジャングルが残る | `FeatureEffects/Routes`（ジャングル → `ROUTE_ROAD`）、`FeatureEffects/HealthChanges`（ジャングル +25。BtS の -25 と合わせて 0）、`FeatureEffects/YieldChangeList`（ジャングル 食料 +2）、`FeatureEffects/Maintain`（ジャングル） | 実装済み、ゲームで確認済み `TRAIT_JUNGLE_PEOPLE` |
@@ -755,11 +755,17 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
   - アメリカ先住民を 2 つに分ける。今の文明はスー族に改名し、新しい文明イロコイ（Civ5 がモチーフ）を足す
   - 文明の志向「森の民」はイロコイに移す
   - イロコイの指導者はハイアワサ。能力は「森を育む」（森が広がりやすい、非戦闘ユニットにウッドマンⅡ）で、シッティング・ブルから移した。森の民・ロングハウスと合い、大平原のスー族に森の志向が残る問題（`docs/planning/v3-civilizations.md` の 01）も片付く
-  - スー族の文明の志向は**検討中**（ユーザーがもう少し考える）。騎馬系で、平地でボーナス、丘陵でペナルティなど。それまでは仮の「大平原の騎手」を入れておく
+  - スー族の文明の志向は「クーを数える」（2026-12-24、ユーザーが 3 案から選んだ。それまでの仮の「大平原の騎手」は平地の戦闘力 +25% で、ブラックヒルズの守りと同じ種類の効果になり、馬がないと働かず、騎兵の後は効かなかったのでやめた）。馬 1 つとヘリコプターも入れる。平地でボーナス・丘陵でペナルティの形は残す
   - シッティング・ブルの能力は「ブラックヒルズの守り」: 自国の領土で戦うユニットが強くなる。平地で攻めるスー族の志向に対して、守りの能力
 - 次は Claude の案（2026-12-24 にユーザーへ報告し、このまま入れた。数値は仮）:
-  - スー族の仮の志向「大平原の騎手」: 騎乗ユニットに昇進「平原の騎手」（平地 +25%、丘陵の攻撃・防御 -20%）。ボーナスとペナルティは効果を昇進にまとめたので、数値は `PROMOTION_PLAINS_RIDER` だけで変えられる。モンゴルの「騎馬の民」（馬の数で強くなる・経験値）とは、地形で差が付くところが違う
-  - 「ブラックヒルズの守り」の数値 +20%: フリードリッヒの +20%、イギリスの海外 +15% と並ぶ値。仮の「大平原の騎手」の丘陵のペナルティ（-20%）は、自国の領土の中ではほぼ打ち消される（守るべき丘では騎兵もほとんど弱くならない）。都市の中でも効くので、防衛志向と合わせて攻め落としにくい
+  - 「クーを数える」: 平原の民の戦士は、敵に触れて生きて帰ること（クー）を、倒すより高い名誉とした。強い敵に何度も当てては逃げ、兵を失わずに相手を削って育てる。撤退を軸にした文明はほかにない
+    - 平地の撤退率は新しいタグ `iFlatlandWithdrawal`、撤退の経験値は `Actions` の `OnWithdraw`（+2。元の 1 と合わせて 3）、丘陵の -20% は BtS の `iHillsAttack`・`iHillsDefense`。数値は `PROMOTION_COUNTING_COUP` だけで変えられる
+    - 平地での撤退率: 戦車（チャリオット）35%、騎乗弓兵 45%、騎士 25%、胸甲騎兵 40%、騎兵 55%、ガンシップ 50%。側面攻撃Ⅰ・Ⅱ（+10%・+20%）を付けても 90% が上限
+    - 足した 2 の経験値は、蛮族が相手でも入り（元の 1 は、蛮族との戦いで得られる経験値の上限 10 まで）、大将軍のポイントにはならない
+    - ヘリコプターにも丘陵の -20% が付く（同じ昇進のため）。米軍のヘリコプター UH-72 の名前が「ラコタ」
+    - 馬 1 つは首都の交易網に入る（`FreeBonuses`）。騎乗の技術からなので、戦車には間に合わないことがある
+    - 選ばなかった案: バイソンの群れ（平原を動く、スー族だけに見える資源。働くと食料 +3）、七つの炉火（都市 1 つにつき騎乗ユニットの平地の戦闘力 +5%、最大 +35%）
+  - 「ブラックヒルズの守り」の数値 +20%: フリードリッヒの +20%、イギリスの海外 +15% と並ぶ値。「クーを数える」の丘陵のペナルティ（-20%）は、自国の領土の中ではほぼ打ち消される（守るべき丘では騎兵もほとんど弱くならない）。都市の中でも効くので、防衛志向と合わせて攻め落としにくい
   - スー族の都市名: BtS の一覧（カホキア・チャコ渓谷など、別の民の遺跡が中心）をやめ、スーの村・居留地・聖地の 24 にした（首都はスタンディングロック）。犬戦士・トーテムポール・初期技術（農業・漁業）はそのまま。トーテムポールは太平洋岸北西部の民のもので、スーのものではない
   - イロコイの基本志向は勤労・防衛（`docs/civ4_mod_design_handoff.md` の Civ5 の変換表の値。始皇帝と同じ組み合わせ）。勤労なら、溶鉱炉の代わりのロングハウスが 2 倍の速さで建つ
   - 固有ユニット「モホーク戦士」: 剣士の代わり。鉄が要らない。森林とジャングルで攻撃・防御 +33%（Civ5 と同じ）
@@ -964,8 +970,9 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `LEADER_WILLIAM_III`（ウィリアム3世） | イギリスの 4 人目の指導者（2026-12-24。ヴィレム1世の複製）。好きな社会制度は代議制、フレーバーは金 5・軍事 2、`UNITAI_ASSAULT_SEA` +100。絵は `ART_DEF_LEADER_WILLEM_VAN_ORANJE`、外交の音楽はエリザベス。最初の挨拶は `AI_DIPLO_FIRST_CONTACT_LEADER_WILLIAM_III_1` |
 | `TRAIT_BANK_OF_ENGLAND`（イングランド銀行、短縮名「国債」） | ウィリアム3世の志向。`iDebtTurns` 20 だけ。`Help` はない |
 | `CIVILIZATION_NATIVE_AMERICA`（スー族） | 2026-12-24 にアメリカ先住民から改名（内部の名前はそのまま）。名前・説明・都市名 24（`TXT_KEY_CIV_SIOUX_…`。首都はスタンディングロック）と文明の志向を替えた。犬戦士とトーテムポールは、説明文の文明名だけを直した |
-| `TRAIT_PLAINS_RIDERS`（大平原の騎手、短縮名「平原」） | スー族の文明の志向（仮）。`FreePromotionSets` で `UNITCOMBAT_MOUNTED` に `PROMOTION_PLAINS_RIDER`、`StartBias` は `TERRAIN_PLAINS` 10・`BONUS_HORSE` 50 |
-| `PROMOTION_PLAINS_RIDER`（平原の騎手） | `ConditionalCombat/iFlatland` 25、`iHillsAttack`・`iHillsDefense` -20。`UnitCombats` は空。ボタンは機動力 |
+| `TRAIT_COUNTING_COUP`（クーを数える、短縮名「クー」） | スー族の文明の志向（2026-12-24。仮の `TRAIT_PLAINS_RIDERS` を置き換えた）。`FreePromotionSets` で `UNITCOMBAT_MOUNTED`・`UNITCOMBAT_HELICOPTER` に `PROMOTION_COUNTING_COUP`、`StartBias` は `TERRAIN_PLAINS` 10・`BONUS_HORSE` 50、`TECH_HORSEBACK_RIDING` で下の志向。`Help` はない |
+| `TRAIT_COUNTING_COUP_HORSE`（クーを数える（騎乗）、短縮名「馬」） | `FreeBonuses` の馬 1 つだけ |
+| `PROMOTION_COUNTING_COUP`（クーを数える） | `ConditionalCombat/iFlatlandWithdrawal` 25、`iHillsAttack`・`iHillsDefense` -20、`Actions` の `OnWithdraw` で `iExperience` 2。`UnitCombats` は空。ボタンは機動力 |
 | `TRAIT_BLACK_HILLS`（ブラックヒルズの守り、短縮名「黒い丘」） | シッティング・ブルの志向（2026-12-24）。`FreePromotionSets` で陸の全兵科に `PROMOTION_BLACK_HILLS` |
 | `PROMOTION_BLACK_HILLS`（ブラックヒルズの守り） | `ConditionalCombat/iInBorders` 20。`UnitCombats` は空。ボタンはゲリラⅠ |
 | `TRAIT_HYDRAULIC_CITY`（水利都市、短縮名「水利」） | クメールの文明の志向（2026-12-24）。`CityEffects` の 2 項目: `bCapital` に `bAddsFreshWater`、条件なしに `iFreeCitizen` 1（`FreeCitizenPlots` は `bUnimproved` と `IMPROVEMENT_FARM`） |

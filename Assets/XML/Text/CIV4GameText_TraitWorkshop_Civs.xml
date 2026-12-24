@@ -6654,31 +6654,49 @@
 		<Japanese>[COLOR_BUILDING_TEXT]&#12488;&#12540;&#12486;&#12512;&#12509;&#12540;&#12523;[COLOR_REVERT]&#12399;&#12289;[COLOR_BUILDING_TEXT]&#12514;&#12491;&#12517;&#12513;&#12531;&#12488;[COLOR_REVERT]&#12398;&#20195;&#12431;&#12426;&#12395;&#12473;&#12540;&#26063;&#12364;&#20316;&#12427;&#24314;&#36896;&#29289;&#12391;&#12377;&#12290;&#12514;&#12491;&#12517;&#12513;&#12531;&#12488;&#12392;&#21516;&#12376;&#12296;&#25991;&#21270;&#21147;&#12297;&#12508;&#12540;&#12490;&#12473;&#12395;&#21152;&#12360;&#12390;&#12289;&#24339;&#20853;&#12395; 3 &#12509;&#12452;&#12531;&#12488;&#12398;&#32076;&#39443;&#20516;&#12364;&#19982;&#12360;&#12425;&#12428;&#12414;&#12377;&#12290;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TRAIT_PLAINS_RIDERS</Tag>
-		<English>Riders of the Great Plains</English>
-		<French>Riders of the Great Plains</French>
-		<German>Riders of the Great Plains</German>
-		<Italian>Riders of the Great Plains</Italian>
-		<Spanish>Riders of the Great Plains</Spanish>
-		<Japanese>&#22823;&#24179;&#21407;&#12398;&#39438;&#25163;</Japanese>
+		<Tag>TXT_KEY_TRAIT_COUNTING_COUP</Tag>
+		<English>Counting Coup</English>
+		<French>Counting Coup</French>
+		<German>Counting Coup</German>
+		<Italian>Counting Coup</Italian>
+		<Spanish>Counting Coup</Spanish>
+		<Japanese>&#12463;&#12540;&#12434;&#25968;&#12360;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TRAIT_PLAINS_RIDERS_SHORT</Tag>
-		<English>Plains</English>
-		<French>Plains</French>
-		<German>Plains</German>
-		<Italian>Plains</Italian>
-		<Spanish>Plains</Spanish>
-		<Japanese>&#24179;&#21407;</Japanese>
+		<Tag>TXT_KEY_TRAIT_COUNTING_COUP_SHORT</Tag>
+		<English>Coup</English>
+		<French>Coup</French>
+		<German>Coup</German>
+		<Italian>Coup</Italian>
+		<Spanish>Coup</Spanish>
+		<Japanese>&#12463;&#12540;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_PROMOTION_PLAINS_RIDER</Tag>
-		<English>Plains Rider</English>
-		<French>Plains Rider</French>
-		<German>Plains Rider</German>
-		<Italian>Plains Rider</Italian>
-		<Spanish>Plains Rider</Spanish>
-		<Japanese>&#24179;&#21407;&#12398;&#39438;&#25163;</Japanese>
+		<Tag>TXT_KEY_TRAIT_COUNTING_COUP_HORSE</Tag>
+		<English>Counting Coup (Horseback Riding)</English>
+		<French>Counting Coup (Horseback Riding)</French>
+		<German>Counting Coup (Horseback Riding)</German>
+		<Italian>Counting Coup (Horseback Riding)</Italian>
+		<Spanish>Counting Coup (Horseback Riding)</Spanish>
+		<Japanese>&#12463;&#12540;&#12434;&#25968;&#12360;&#12427;&#65288;&#39438;&#20055;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_COUNTING_COUP_HORSE_SHORT</Tag>
+		<English>Ponies</English>
+		<French>Ponies</French>
+		<German>Ponies</German>
+		<Italian>Ponies</Italian>
+		<Spanish>Ponies</Spanish>
+		<Japanese>&#39340;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_COUNTING_COUP</Tag>
+		<English>Counting Coup</English>
+		<French>Counting Coup</French>
+		<German>Counting Coup</German>
+		<Italian>Counting Coup</Italian>
+		<Spanish>Counting Coup</Spanish>
+		<Japanese>&#12463;&#12540;&#12434;&#25968;&#12360;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_STANDING_ROCK</Tag>
