@@ -714,3 +714,21 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 |---|---|---|
 | 指導者の一枚絵 | oil painting portrait of Prince Henry the Navigator of Portugal around 1450, lean man in his fifties with a weathered face and a thin moustache, wide black Burgundian chaperon hat with a hanging scarf, plain dark robe with the red cross of the Order of Christ on a chain, half body, background of a rocky headland with caravels under lateen sails on the sea | ジョアン2世と見分けられるように、冠をかぶせず、黒い大きな帽子にする |
 | HenryNavigator_Angry | 同じ絵で、眉を寄せ、口を結び、目を細める | 構図は変えない |
+
+## AA. カルロス1世／カール5世（2026-12-24。未依頼）
+
+`civ-design` のスペインの 2 人目の指導者と、一緒に参加する神聖ローマの指導者の分（同じ人物）。仕様と作り方は J・K と同じ。画像は `art-src/charles/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/charles/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| CharlesI_Happy.dds / CharlesI_Angry.dds（スペイン王の一枚絵、2 枚） | `art-src/charles/handoff/Art/LeaderHeads/CharlesI/` | シャルルマーニュ（3D） | G の国王と同じ形式と手順 |
+| CharlesV_Happy.dds / CharlesV_Angry.dds（皇帝の一枚絵、2 枚） | `art-src/charles/handoff/Art/LeaderHeads/CharlesV/` | シャルルマーニュ（3D） | G の国王と同じ形式と手順。顔はスペイン王の絵と同じ人物にする |
+| LEADER_CHARLES_I・LEADER_CHARLES_V（ボタン、2 枚） | `Buttons/LeaderHeads/` | シャルルマーニュ | 縦に縮める前の一枚絵から作る |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| スペイン王の一枚絵 | oil painting portrait of King Charles I of Spain around 1525, pale young man in his twenties with a long face, a strong jaw and a short reddish-brown beard, flat black velvet cap with a jewel, black doublet with a fur collar, the collar of the Order of the Golden Fleece, half body, background of a sunlit Spanish palace courtyard with arches | 顎を笑いものにする描き方をしない |
+| 皇帝の一枚絵 | oil painting portrait of the same man as Emperor Charles V around 1547, about twenty years older, greying short beard, tired eyes, polished black and gold plate armor with a red sash, the Order of the Golden Fleece on a ribbon, half body, background of a dark evening sky over a German river plain | シャルルマーニュと見分けられるように、長い髭と大きな王冠にしない |
+| CharlesI_Angry・CharlesV_Angry | 同じ絵で、眉を寄せ、口を結ぶ | 構図は変えない |
