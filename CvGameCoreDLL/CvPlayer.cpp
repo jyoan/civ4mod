@@ -2820,6 +2820,7 @@ void CvPlayer::doTurn()
 	doCivicBeginTurnEvents();	// OnBeginTurn of the civics (added by Trait Workshop)
 	doEnemyAttrition();	// EnemyAttrition/iPercent of the traits (added by Trait Workshop)
 	checkIndependenceWar();	// FoundingOverlord of the traits (added by Trait Workshop): any way out of the vassal state
+	doHireWars();	// HireWar of the traits (added by Trait Workshop)
 	doHiddenTerritory();	// bHiddenTerritory of the civics (added by Trait Workshop)
 	doBarbarianUnitsJoin();	// Barbarian/bUnitsJoin of the traits (added by Trait Workshop)
 	doBarbarianTechShare();	// Barbarian/bShareMilitaryTech of the traits (added by Trait Workshop)
@@ -4715,6 +4716,12 @@ int CvPlayer::getNumAvailableBonuses(BonusTypes eBonus) const
 
 int CvPlayer::getNumTradeableBonuses(BonusTypes eBonus) const
 {
+	// Deals/bReexport of the traits (added by Trait Workshop): the imports, too
+	if (isReexport())
+	{
+		return getNumAvailableBonuses(eBonus);
+	}
+
 	return (getNumAvailableBonuses(eBonus) - getBonusImport(eBonus));
 }
 
@@ -5775,7 +5782,7 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 
 	if (!bIgnoreCost)
 	{
-		if (GC.getBuildingInfo(eBuilding).getProductionCost() == -1)
+		if (getBuildingProductionCost(eBuilding) == -1)	// changed by Trait Workshop: BuildingCosts of the traits
 		{
 			return false;
 		}
@@ -6241,7 +6248,7 @@ int CvPlayer::getProductionNeeded(BuildingTypes eBuilding) const
 {
 	int iProductionNeeded;
 
-	iProductionNeeded = GC.getBuildingInfo(eBuilding).getProductionCost();
+	iProductionNeeded = getBuildingProductionCost(eBuilding);	// changed by Trait Workshop: BuildingCosts of the traits
 
 	iProductionNeeded *= GC.getDefineINT("BUILDING_PRODUCTION_PERCENT");
 	iProductionNeeded /= 100;

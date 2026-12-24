@@ -92,7 +92,7 @@
 
 ### TraitInfo/Deals
 
-- 値: 4 つの省略可のタグを持つノード。AI との取引の条件です。複数の志向の値は足されます（`bBuyCities` はどれかが持っていれば有効）。AI 同士の取引には効きません（志向を持つプレイヤーが AI でも、ほかの AI がそのプレイヤーと取引するときには効きます）。
+- 値: 5 つの省略可のタグを持つノード。AI との取引の条件です。複数の志向の値は足されます（`bBuyCities` と `bReexport` はどれかが持っていれば有効）。AI 同士の取引には効きません（志向を持つプレイヤーが AI でも、ほかの AI がそのプレイヤーと取引するときには効きます）。
 
 | タグ | 値 | 意味 |
 |---|---|---|
@@ -100,10 +100,12 @@
 | `iCityValueModifier` | int（%） | このプレイヤーが取引で受け取る都市の値段（-50 で半額）。戦争を終える取引で都市を要求するときにも効く。このプレイヤーが AI に都市を渡すときは変わらない。 |
 | `iGoldLimitModifier` | int（%） | AI がこのプレイヤーに 1 回の取引で出す金の上限（一括・毎ターンの両方）。指導者の `iMaxGoldTradePercent` などの後に掛ける。AI の所持金・研究の蓄え・収入による上限はそのまま。 |
 | `iGoldValueModifier` | int（%） | このプレイヤーが出す金（一括・毎ターン）を AI が評価する価値。元のゲームでは金 1 が価値 2（財政難なら 3）。50 なら AI が求める金は 2/3 になる。取引の評価・AI の逆提案・AI からの技術取引の提案で使われる。 |
+| `bReexport`（v3） | boolean | 取引で輸入した資源を、ほかの文明に輸出できる（元のゲームでは、自分で産んだ資源だけ）。 |
 
 - **`bBuyCities`:** 首都・属国・「都市の排除」のゲームオプションの制限は元のままです。AI は都市の値段（下記）と釣り合えば売ります。元の外交画面は、平時の人間と AI の取引で、都市を都市としか組み合わせられません。どちらかのプレイヤーが `bBuyCities` を持つときは、都市を毎ターンでない品物（金・技術など）と同じ取引に載せられます（毎ターンの品物とは元のとおり組み合わせられません）。都市の重要さ（聖都・遺産）は値段に入りません（元の式のまま）。
+- **`bReexport`:** 1 つの輸入は 1 回しか使えません。輸出すると、自国ではその資源を使えなくなります。輸入の取引が消えて足りなくなると、輸出の取引も消えます。
 - **画面の値段:** 外交画面で AI の都市にカーソルを乗せると「値段の目安: [金]N（価値 V）」と出ます（志向に関係なく、相手が AI の都市すべて）。V は受け取る側から見た価値で、N は V を AI がこちらの金につける価値で割って切り上げた額です。平時は金 N だけで取引が成立します。戦争中は戦争を終える価値が加わるので、目安になりません。
-- Python: `CyPlayer.isBuyCities()`・`getDealCityValueModifier()`・`getDealGoldLimitModifier()`・`getDealGoldValueModifier()`。
+- Python: `CyPlayer.isBuyCities()`・`getDealCityValueModifier()`・`getDealGoldLimitModifier()`・`getDealGoldValueModifier()`・`isReexport()`。
 
 ```xml
 <Deals>
@@ -282,6 +284,37 @@ AI の文明を挑発して、こちらに宣戦布告させる能力です。3 
 	<OptionText>TXT_KEY_TRAIT_EXAMPLE_INSULT</OptionText>
 	<MessageText>TXT_KEY_TRAIT_EXAMPLE_INSULT_MESSAGE</MessageText>
 </ProvokeWar>
+```
+
+### TraitInfo/HireWar（v3）
+
+AI に、取引で宣戦布告させる能力（元のゲームの「〜に宣戦布告する」の取引）を強くするノードです。AI を雇って攻めさせ、奪った都市を受け取る契約も作れます。どのタグも省略できます。
+
+| タグ | 値 | 意味 |
+|---|---|---|
+| `bIgnoreAttitude` | boolean | AI が、こちらや相手への態度を理由に断らない。戦力が足りないときや、別の戦争（とその計画）があるときなどは、元のゲームどおり断る。 |
+| `iPriceModifier` | int（%） | 宣戦布告の値段。-50 で半額。 |
+| `iMaxCities` | int | 雇った AI がその戦争で相手から奪った都市のうち、先に奪ったものから、このプレイヤーが受け取る数。0 ならなし、-1 ですべて。 |
+| `bCoastalOnly` | boolean | 海沿いの都市だけを受け取る。 |
+| `iGarrison` | int | 受け取った都市に付く守備のユニットの数。 |
+| `iTurns` | int | 契約の長さ（標準の速度のターン数。ゲーム速度で変わる）。0 なら、その戦争が終わるまで。 |
+| `bTotalWar` | boolean | 雇った AI が全面戦争をする。0 なら、元のゲームの限定的な戦争。 |
+
+- 都市は、このプレイヤーのターンの始めに渡ります。建物は残り、反乱の期間はありません。それまでに相手が取り返した都市と、雇われた側の最後の都市は渡りません。雇われた AI は、渡すことになる都市を破壊しません。
+- 契約が終わるのは、決めた数の都市を受け取ったとき、2 つの文明が講和したとき、どちらかが滅びたとき、`iTurns` が過ぎたとき、雇った側と雇われた側が戦争になったときです。
+- 相手の文明は、元のゲームと同じく、戦争に引き込んだことを根に持ちます。こちらが相手と戦争になることはありません。
+- マルチプレイで人間を雇っても、都市の契約は付きません。
+- **AI:** `iMaxCities` のある志向を持つ AI は、嫌いな文明の都市を狙って、ほかの AI を金（足りなければ技術も）で雇います。
+- 取引の画面で宣戦布告の項目にカーソルを乗せると、値段の目安と受け取る都市が出ます。雇った相手の指導者名には、契約の内容が出ます。
+- Python: `CvTraitInfo.isHireWarIgnoreAttitude()`・`getHireWarPriceModifier()`・`getHireWarMaxCities()`・`isHireWarCoastalOnly()`・`getHireWarGarrison()`・`getHireWarTurns()`・`isHireWarTotal()`、`CyPlayer.getHireWarPriceModifier()`・`getHireWarCitiesLeft(eHiredTeam, eTargetTeam)`。
+
+```xml
+<HireWar>
+	<bIgnoreAttitude>1</bIgnoreAttitude>
+	<iMaxCities>1</iMaxCities>
+	<bCoastalOnly>1</bCoastalOnly>
+	<iGarrison>2</iGarrison>
+</HireWar>
 ```
 
 ## 決議（バチカン宮殿・国連）

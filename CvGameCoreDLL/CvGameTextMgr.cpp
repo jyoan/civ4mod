@@ -7677,7 +7677,8 @@ void CvGameTextMgr::setBuildingHelp(CvWStringBuffer &szBuffer, BuildingTypes eBu
 		{
 			if (pCity == NULL)
 			{
-				if (kBuilding.getProductionCost() > 0)
+				// changed by Trait Workshop: BuildingCosts of the traits
+				if ((ePlayer != NO_PLAYER ? GET_PLAYER(ePlayer).getBuildingProductionCost(eBuilding) : kBuilding.getProductionCost()) > 0)
 				{
 					szTempBuffer.Format(L"\n%d%c", (ePlayer != NO_PLAYER ? GET_PLAYER(ePlayer).getProductionNeeded(eBuilding) : kBuilding.getProductionCost()), GC.getYieldInfo(YIELD_PRODUCTION).getChar());
 					szBuffer.append(szTempBuffer);

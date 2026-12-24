@@ -147,6 +147,25 @@ The trait versions of the building tags with the same names. They work in all th
 - It is a different value from the speed of production (`iMilitaryProductionModifier` and so on).
 - The text shows, for example, "Production cost of units -20%".
 
+### TraitInfo/BuildingCosts (v3)
+
+- Value: a list of `<BuildingCost>`, each with `BuildingType` and `iCost` (1 or more). Optional.
+- For the players with the trait, the production cost of the building is `iCost` (at normal speed). It can be lower or higher than the cost of the building itself. With several traits, the lowest one counts.
+- A building without a cost of its own (`iCost` -1: what great people build, such as the headquarters of the corporations, the shrines, the academy and the military academy) can then be constructed with production. Great people can still build it.
+- The other conditions do not change: technologies, resources, religions, limits of number and so on. The headquarters of a corporation needs its technology and a resource of the corporation in the city.
+- The modifiers of the game speed and so on, and `iBuildingCostModifier`, are applied after it. The headquarters count as world wonders, so the production modifiers for wonders work too.
+- The text shows, for example, "Can construct for 600: Cereal Mills, ...". The page of a building without a cost shows the traits that can construct it.
+- Python: `CvTraitInfo.getBuildingProductionCost(iBuilding)` (0 if none), `CyPlayer.getBuildingProductionCost(iBuilding)` (-1 if it cannot be constructed).
+
+```xml
+<BuildingCosts>
+	<BuildingCost>
+		<BuildingType>BUILDING_ACADEMY</BuildingType>
+		<iCost>240</iCost>
+	</BuildingCost>
+</BuildingCosts>
+```
+
 ## Conscription and unit upkeep
 
 ### TraitInfo/Conscription

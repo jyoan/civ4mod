@@ -806,7 +806,9 @@ bool CvDeal::startTrade(TradeData trade, PlayerTypes eFromPlayer, PlayerTypes eT
 		break;
 
 	case TRADE_WAR:
-		GET_TEAM(GET_PLAYER(eFromPlayer).getTeam()).declareWar(((TeamTypes)trade.m_iData), true, NO_WARPLAN);
+		// HireWar of the traits (added by Trait Workshop): the war plan (NO_WARPLAN without bTotalWar, as BtS) and the contract
+		GET_TEAM(GET_PLAYER(eFromPlayer).getTeam()).declareWar(((TeamTypes)trade.m_iData), true, GET_PLAYER(eToPlayer).getHireWarPlan(eFromPlayer));
+		GET_PLAYER(eToPlayer).startHireWar(eFromPlayer, (TeamTypes)trade.m_iData);
 
 		for (iI = 0; iI < MAX_PLAYERS; iI++)
 		{

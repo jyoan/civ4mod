@@ -2062,6 +2062,27 @@ std::wstring CyPlayer::getProvokeWarOptionKey()
 	return m_pPlayer ? CvWString(m_pPlayer->getProvokeWarText(false)) : std::wstring();
 }
 
+// HireWar and Deals/bReexport and BuildingCosts of the traits (added by Trait Workshop)
+int CyPlayer::getHireWarPriceModifier()
+{
+	return m_pPlayer ? m_pPlayer->getHireWarPriceModifier() : 0;
+}
+
+int CyPlayer::getHireWarCitiesLeft(int /*TeamTypes*/ eHired, int /*TeamTypes*/ eTarget)
+{
+	return m_pPlayer ? m_pPlayer->getHireWarCitiesLeft((TeamTypes)eHired, (TeamTypes)eTarget) : 0;
+}
+
+bool CyPlayer::isReexport()
+{
+	return m_pPlayer ? m_pPlayer->isReexport() : false;
+}
+
+int CyPlayer::getBuildingProductionCost(int /*BuildingTypes*/ eBuilding)
+{
+	return (m_pPlayer && eBuilding >= 0 && eBuilding < GC.getNumBuildingInfos()) ? m_pPlayer->getBuildingProductionCost((BuildingTypes)eBuilding) : -1;
+}
+
 // The number of the resource brought home by the missions with SmuggleBonuses (added by Trait Workshop)
 int CyPlayer::getSmuggledBonus(int /*BonusTypes*/ eBonus)
 {

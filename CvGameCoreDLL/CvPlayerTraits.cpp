@@ -3262,6 +3262,12 @@ int CvPlayer::getDealGoldValueModifier() const
 	return sumTraitValues(&CvTraitInfo::getDealGoldValueModifier);
 }
 
+// Deals/bReexport of the traits (added by Trait Workshop): getNumTradeableBonuses
+bool CvPlayer::isReexport() const
+{
+	return hasTraitFlag(&CvTraitInfo::isReexport);
+}
+
 // Research for the current tech, or the overflow when there is none (added by Trait Workshop)
 void CvPlayer::receiveResearch(int iResearch)
 {
@@ -3576,6 +3582,27 @@ int CvPlayer::getUnitCostModifier() const
 int CvPlayer::getBuildingCostModifier() const
 {
 	return sumTraitValues(&CvTraitInfo::getBuildingCostModifier);
+}
+
+// The production cost of the building in the XML for this player (added by Trait Workshop): the lowest of BuildingCosts of its traits,
+// or the cost of the building itself (-1: it cannot be constructed). canConstruct and getProductionNeeded use it
+int CvPlayer::getBuildingProductionCost(BuildingTypes eBuilding) const
+{
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	int iBestCost = 0;
+	int iCost;
+	int iI;
+
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
+	{
+		iCost = GC.getTraitInfo(aeTraits[iI]).getBuildingProductionCost(eBuilding);
+		if (iCost > 0 && (iBestCost == 0 || iCost < iBestCost))
+		{
+			iBestCost = iCost;
+		}
+	}
+
+	return (iBestCost > 0) ? iBestCost : GC.getBuildingInfo(eBuilding).getProductionCost();
 }
 
 // The highest NewCityCultureLevel of the traits and of the buildings in any city of this player (not obsolete)
