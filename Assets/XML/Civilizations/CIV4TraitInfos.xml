@@ -4683,7 +4683,7 @@
 			<Description>TXT_KEY_TRAIT_IMPERIAL_ESTATES</Description>
 			<ShortDescription>TXT_KEY_TRAIT_IMPERIAL_ESTATES_SHORT</ShortDescription>
 			<FoundingVassal>
-				<HandicapType>HANDICAP_SETTLER</HandicapType>
+				<HandicapType>HANDICAP_NOBLE</HandicapType>
 				<iRange>5</iRange>
 				<CivilizationTypes>
 					<CivilizationType>CIVILIZATION_NEUSTRIA</CivilizationType>
@@ -4693,7 +4693,7 @@
 					<CivilizationType>CIVILIZATION_SAXONY</CivilizationType>
 					<CivilizationType>CIVILIZATION_BAVARIA</CivilizationType>
 				</CivilizationTypes>
-				<bTechCostMember>1</bTechCostMember>
+				<bVassalState>1</bVassalState>
 			</FoundingVassal>
 		</TraitInfo>
 		<TraitInfo>

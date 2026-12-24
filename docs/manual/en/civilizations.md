@@ -27,7 +27,7 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 | [France](#france) | **Revolution**<br>Changing civics pays. The price of anarchy becomes a golden age, and the defense holds during it. | Louis XIV: Sun King<br>Napoleon: Grande Armee<br>De Gaulle: Resistance |
 | [Germany](#germany) | **Industrialization, Ruhr Industrial Region**<br>Strategic resources become industry, and railroads bring the production of the whole country together in one city. | Frederick: Miracle of the House of Brandenburg<br>Bismarck: Blood and Iron |
 | [Greece](#greece) | **Agora**<br>Specialist cities are one step stronger. Settling great people pays off better. | Alexander: Cosmopolitanism<br>Pericles: Age of Pericles |
-| [Holy Rome](#holy-rome) | **Imperial Estates**<br>The only civilization that starts with an ally. Play the emperor who holds the princes together. | Charlemagne: Twelve Paladins<br>Frederick II: Stupor Mundi |
+| [Holy Rome](#holy-rome) | **Imperial Estates**<br>The only civilization that starts with a vassal. Play the emperor who holds the princes together. | Charlemagne: Twelve Paladins<br>Frederick II: Stupor Mundi |
 | [Inca](#inca) | **People of the Andes**<br>Peaks, which nobody uses, become tiles to work. The more mountainous the land, the better. | Huayna Capac: Qhapaq Nan<br>Pachacuti: Tawantinsuyu |
 | [India](#india) | **Many Faiths**<br>All religions are welcome. The more religions a city has, the richer it is. | Asoka: Edicts of Dhamma<br>Gandhi: Satyagraha |
 | [Japan](#japan) | **Bushido, Kokudaka**<br>Foot soldiers who fight at full strength when damaged, fed with rice: surplus food builds them, and their upkeep is low. | Tokugawa: Sakoku<br>Hideyoshi: Tenkabito |
@@ -257,8 +257,8 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 ## Holy Rome
 
 **Civilization trait: Imperial Estates** (`TRAIT_IMPERIAL_ESTATES`)
-- Effect: when you found your first city, a civilization of the princes (Neustria, Aquitaine, Burgundy, Lombardy, Saxony or Bavaria) joins nearby as an AI and becomes your team in a permanent alliance. The prince plays at the weakest AI handicap and has one random basic trait from its trait Vassal Prince.
-- In short: the only civilization that starts with an ally. Play the emperor who holds the princes together.
+- Effect: when you found your first city, a civilization of the princes (Neustria, Aquitaine, Burgundy, Lombardy, Saxony or Bavaria) joins nearby as an AI and becomes your vassal by agreement (v3; a member of your team up to 2.0). The prince plays with the AI handicap of Noble at every difficulty and has one random basic trait from its trait Vassal Prince. It leaves only when its attitude falls to Furious.
+- In short: the only civilization that starts with a vassal. Play the emperor who holds the princes together.
 
 **Charlemagne** (Imperialistic, Protective): **Twelve Paladins** (`TRAIT_TWELVE_PALADINS`)
 - Effect: paladins (12 names) are born in place of great generals. They start with 30 experience, the Great General promotion and Valor (experience every turn), and can upgrade for free to any land military unit, keeping their name and experience.
