@@ -147,6 +147,8 @@
 | `bAtPeace` + `GoldInterest`（国庫の利子） | アントニヌス・ピウス |
 | `bAtWar` + `CommerceModifiers` の研究・`iWarWearinessModifier` | マルクス・アウレリウス |
 | `Actions` の `LeaderType`（指導者の交代）、`EraMin` で解禁する固有プロジェクト | 五賢帝 |
+| `FoodSharing`（余った食料を、飢えた都市と小さい都市へ） | ミノア |
+| `PyOnWarDeclared` の `raiseLabyrinth`（迷宮）、`PeaceTribute`（講和の後の貢ぎ物） | ミノス |
 | `NearbyCityCommerce`（研究・文化、首都 2 倍）、`iMinCityRangeChange`、`HealthyCommercePercents`（金） | パカル2世 |
 | `CultureFlip`（`bInstantFlip`・`iRevoltChance`）、`GreatPeopleHurry`（偉大な芸術家） | エカチェリーナ2世 |
 | 固有の社会制度（国有化の置換、`bNoForcedCivics`、`FreeTraits`）、`LockedImprovements`（工房）、`PyOnImprovementChanged`（小屋系・農地 → 工房） | 毛沢東 |
@@ -180,6 +182,8 @@
 | エンリコ・ダンドロ | 第四回十字軍（短縮名「十字軍」。2026-12-24）: AI は、態度に関係なく、取引で宣戦布告を引き受ける。雇った AI がその戦争で相手から最初に奪った海沿いの都市 1 つが、ヴェネツィアのものになる（守備のユニット 2 体付き） | `HireWar`（`bIgnoreAttitude`、`iMaxCities` 1、`bCoastalOnly`、`iGarrison` 2） | 実装済み、ゲームで未確認 `TRAIT_FOURTH_CRUSADE` |
 | オーストリア（文明。2026-12-24 に追加） | 汝は結婚せよ（短縮名「婚姻」）: 取引で「婚姻」（30 ターン）を結べる。1 つの文明と 1 回だけで、AI は態度が満足以上なら応じる。婚姻中はお互いの態度 +2。満期になると、相手の都市（3 つ以上あるとき。首都は除く）のうち、首都に一番近い 1 つを継承する。婚姻中に相手の AI の首都がほかの勢力に征服されると、残りの都市をすべて継承する。守備のユニットが 1 体ずつ付く。戦争になると、婚姻も継承もなくなる | `Marriage`（`iTurns` 30、`AttitudeThreshold` 満足、`iAttitudeChange` 2、`iMinCities` 3、`iMaxCities` 1、`bExtinction`、`iGarrison` 1） | 実装済み、ゲームで未確認 `TRAIT_TU_FELIX_AUSTRIA` |
 | マリア・テレジア | 国母（短縮名も同じ。2026-12-24）: 態度が親密になった AI から、その指導者と文明の基本志向のうち、持っていないものを 1 つ得る（1 人の AI につき 1 回。失わない） | `TraitGain/OnFriendly`（`bAll` 0） | 実装済み、ゲームで未確認 `TRAIT_MOTHER_OF_THE_REALM` |
+| ミノア（文明。2026-12-24 に追加） | 宮殿の倉（短縮名「倉」）: 毎ターン、交易網でつながった都市の余った食料の 30% を、飢えている都市へ、残りを成長できる都市へ小さい順に送る。次の市民が怒る都市からは 100% を送る | `FoodSharing`（`iPercent` 30、`iCappedPercent` 100） | 実装済み、ゲームで未確認 `TRAIT_PALACE_STORES` |
+| ミノス | 迷宮と貢ぎ物（短縮名「迷宮」。2026-12-24）: 宣戦されると国土が迷宮になる（交戦中の敵はタイルの間の壁を越えられない。内側の辺の 25% は開いたまま、外周は 6 本に 1 本が門）。優勢のまま講和すると、9 ターンごとに 3 回、相手のいちばん大きい都市の人口 1 が首都に移る | `PyOnWarDeclared`（`raiseLabyrinth(pPlayer, bAggressor, 25, 6)`）、`PeaceTribute`（`iTurns` 9、`iPayments` 3、`iPopulation` 1、`iMinWarSuccess` 10） | 実装済み、ゲームで未確認 `TRAIT_LABYRINTH_AND_TRIBUTE` |
 | エンリケ航海王子（ポルトガルの 2 人目。2026-12-24 に追加） | 岬の向こう（短縮名「岬」）: 自分の船が初めて、首都から決まった距離（地図の最大距離に対する %）に届くたびに、永続の能力を 1 つ得る。ボジャドール岬 15%: 光学を前提技術なしで研究できる。ブランコ岬 25%: 艦船の移動力 +1。ヴェルデ岬 35%: 遠く離れた都市との交易路の収入 +50%。喜望峰 50%: 沿岸の都市の交易路 +1 | `Actions`（`OnFarthestVoyage`、`iVoyagePercent`、`FreeTraits`）、`IgnoreTechPrereqs/Techs`、`iSeaMovesChange` 1、`Regions/iDistantTradeRouteModifier` 50、`iCoastalTradeRoutes` 1 | 実装済み、ゲームで未確認 `TRAIT_BEYOND_THE_CAPE`・`TRAIT_CAPE_*` |
 | カルロス1世（スペインの 2 人目。2026-12-24 に追加） | 同君連合（短縮名「同君」）: 最初の都市を建てると、カール5世の神聖ローマ帝国が 6～10 タイル離れた所に参加し、同じチームになる。人間は、スペインの手番のすぐ後に、神聖ローマの手番も動かす。研究は共同（技術のコストは 2 人のチームと同じ +50%）。首都同士が交易網でつながっている間、国庫と資源も共同で使える。基本志向はない | `PersonalUnion`（`CIVILIZATION_HOLY_ROMAN`・`LEADER_CHARLES_V`・`iRange` 10・`iMinRange` 6・`bPlayBoth`・`bShareGold`・`bShareBonuses`） | 実装済み、ゲームで未確認 `TRAIT_PERSONAL_UNION` |
 | フェリペ2世（スペインの 3 人目。2026-12-24 に追加） | 世界では足りない（短縮名「世界」）: 地図を東西に 12 の時間帯に分ける。自分の都市がある時間帯 1 つにつき、首都の生産 +5%・商業 +5%。初めて 12 の時間帯すべてに都市を持つと、黄金時代が 1 回（都市を建てられる陸のない時間帯は、残りすべてに都市があれば数に入る）。開拓者を選ぶと、時間帯が縞模様で見える | `TimeZones`（`iNumZones` 12、`YieldModifiers` 0・5・5）、`Actions`（`OnTimeZones`、`iTimeZones` 12、`iGoldenAgePercent` 100） | 実装済み、ゲームで未確認 `TRAIT_WORLD_NOT_ENOUGH` |
@@ -1063,6 +1067,33 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - ゲームで確かめること: 交代した時に、得点表・外交の画面・情報の画面の名前と顔が替わるか（`docs/test-data.md` の `LEADER_TEST_SUCCESSION_1` で先に見る）。国境の壁の見やすさ
 - 画像は仮のもの（`docs/graphics-list.md` の AC）
 
+#### ミノアとミノス（2026-12-24 に決定。数値は仮）
+
+- 迷宮の仕組み（`raiseLabyrinth`）は 2026-12-13 に「ミノア文明の案」として作ってあった。文明の本体を足して仕上げた
+- ユーザーの決定:
+  - 文明の志向は「宮殿の倉」（新しいタグ `FoodSharing`）。余った食料は普段は 30%、次の市民が怒る都市からは 100%
+  - ミノスの能力は、迷宮に「貢ぎ物」（新しいタグ `PeaceTribute`）を足す
+  - 固有ユニットのクレタ弓兵と、固有の建造物の牛跳びの中庭は、案のとおり
+- 組み合わせ: 迷宮で攻め手の軍をすり減らして優勢にし、講和で貢ぎ物を取る。貢ぎ物で増えた首都の余った食料が、倉を通って小さい都市に回る
+- 倉の食料は移るだけで、増えない。都市の数が多く、大きさに差があるほど効く。1 都市だけのときと、交易網につながっていない都市には効かない
+- 幸福の限界に達した都市は、もう成長しない食料の供給地になる。BtS の AI と市民の自動配置は、限界の都市で食料を作るのをやめてしまうので（ユーザーの指摘）、受け取れる都市がある間は食料を生産力と同じ価値で数えるようにした
+- 迷宮は宣戦された側のときだけ。貢ぎ物は、自分から始めた戦争でも、優勢なら取れる
+- 次は Claude の案（ユーザーの確認待ち）:
+  - 基本志向は防衛・海洋（海洋との組で最後に残っていたもの）
+  - 初期技術は漁業・神秘主義。`iStartBiasCoastal` 100（海沿いで始まりやすい。ポルトガルやカルタゴと同じ）。色は `PLAYERCOLOR_CYAN_AND_GRAY`（神聖ローマの諸侯のネウストリアと同じ）
+  - 都市名は 24。首都はクノッソスで、ギリシャとも共通（先に建てたほうが使う）
+  - 名前は「ミノアの海の王国」（英語は Minoan Thalassocracy）、短い名前は「ミノア」
+  - AI の性格はペリクレスの複製で、基本の態度 0、戦争を少し好み、講和に応じやすい（`iMakePeaceRand` 30。優勢のうちに講和して貢ぎ物を取るため）。好きな社会制度は世襲制、フレーバーは成長 5・文化 2
+- クレタ弓兵: 弓兵の代わり。先制攻撃 2（1）、昇進「クレタの弓」で自国の領土の戦闘力 +25%。戦闘力 3 と費用 25 は同じ。昇進は格上げしても残る。防衛志向の教練Ⅰと都市駐留Ⅰも付く
+- 牛跳びの中庭: コロシアムの代わり。幸福 +2（+1）、文化 +2（1000 年で倍になる、BtS の文化の決まり）。文化スライダーの幸福は同じ
+- 強さを変えるところ: `FoodSharing` の 2 つの数値、`PeaceTribute` の 4 つの数値、`raiseLabyrinth` の 25 と 6
+- 史実と伝説の根拠: 「ミノア」はエヴァンズが伝説の王から付けた名前で、本人たちの名前は分からない。最初に海軍を持った人物としてのミノスは、トゥキュディデス 1.4。アンドロゲオスの死と戦争のあと、九年ごとに若者 7 人と乙女 7 人の貢ぎ物、三度目にテセウスが来た話は、プルタルコス「テセウス伝」15〜17。
+  宮殿が作物を集めて配り直したという「再分配の経済」は教科書の説明で、どこまでかは議論がある。クレタの弓兵が有名なのは、宮殿の時代よりずっと後（『イリアス』23 巻のメリオネス、クセノポン、アレクサンドロス、カエサル）。牛跳びを中庭でしたかどうかも分からない。ペディアには、どれも分からないことは分からないと書いた
+- 採用しなかった案:
+  - テーラの予言（噴火で滅びるまで。AI に使えない）
+  - 両刃の斧（ラブリュス）の戦士。宗教の道具なので、ユニットにしない
+- 画像は仮のもの（`docs/graphics-list.md` の AD）
+
 #### 未決定の小さな点
 
 実装のときに決めればよい。
@@ -1225,6 +1256,13 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_ALIMENTA`・`TRAIT_LARGEST_EXTENT`・`TRAIT_HADRIANS_WALL`・`TRAIT_HADRIANS_AQUEDUCT`・`TRAIT_FULL_TREASURY`・`TRAIT_MEDITATIONS` | 五賢帝の固有志向。`TRAIT_FULL_TREASURY_PEACE`（平時）と `TRAIT_MEDITATIONS_WAR`（戦時）は、条件つきの子の志向 |
 | `TRAIT_ADOPTION_TRAJAN`・`_HADRIAN`・`_ANTONINUS`・`_MARCUS`（後継者〜、短縮名「後継」） | 時代が来ると、前の皇帝の固有志向から得る志向。効果はなく、次の皇帝のプロジェクトの前提になる |
 | `PROJECT_ADOPT_TRAJAN`・`_HADRIAN`・`_ANTONINUS`・`_MARCUS`（〜を養子に迎える） | 固有プロジェクト。費用 300・500・800・1200、チームで 1 回だけ（作れる都市は同時に 1 つ）。完成すると指導者が替わる（`Actions` の `LeaderType`）。ボタンは次の皇帝のもの |
+| `CIVILIZATION_MINOA`（ミノアの海の王国） | 新しい文明（2026-12-24）。ギリシャの複製で、旗・声・見た目はギリシャ。初期技術は漁業・神秘主義、`iStartBiasCoastal` 100、色は `PLAYERCOLOR_CYAN_AND_GRAY`、都市名 24。文明の志向は `TRAIT_PALACE_STORES` |
+| `LEADER_MINOS`（ミノス） | ミノアの指導者。AI の性格・絵・外交の音楽はペリクレスの複製。好きな社会制度は世襲制、フレーバーは成長 5・文化 2。防衛志向・海洋志向・`TRAIT_LABYRINTH_AND_TRIBUTE` |
+| `TRAIT_PALACE_STORES`（宮殿の倉、短縮名「倉」） | ミノアの文明の志向。`FoodSharing`（`iPercent` 30、`iCappedPercent` 100）。`Help` はない |
+| `TRAIT_LABYRINTH_AND_TRIBUTE`（迷宮と貢ぎ物、短縮名「迷宮」） | ミノスの志向。`PeaceTribute`（`iTurns` 9、`iPayments` 3、`iPopulation` 1、`iMinWarSuccess` 10）、`PyOnWarDeclared`（`raiseLabyrinth`）。迷宮の説明は `Help` に手で書いてある |
+| `PROMOTION_CRETAN_BOW`（クレタの弓） | クレタ弓兵の昇進。`ConditionalCombat/iInBorders` 25 |
+| `UNIT_MINOA_CRETAN_ARCHER`（クレタ弓兵） | ミノアの固有の弓兵。先制攻撃 2、`PROMOTION_CRETAN_BOW`。3D とボタンは弓兵 |
+| `BUILDING_MINOA_BULL_COURT`（牛跳びの中庭） | ミノアの固有のコロシアム。幸福 +2、文化 +2。3D とボタンはコロシアム |
 
 ## 確認の記録
 

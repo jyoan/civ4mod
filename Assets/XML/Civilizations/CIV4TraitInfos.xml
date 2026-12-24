@@ -6195,5 +6195,27 @@
 			</CommerceModifiers>
 			<iWarWearinessModifier>-50</iWarWearinessModifier>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_PALACE_STORES</Type>
+			<Description>TXT_KEY_TRAIT_PALACE_STORES</Description>
+			<ShortDescription>TXT_KEY_TRAIT_PALACE_STORES_SHORT</ShortDescription>
+			<FoodSharing>
+				<iPercent>30</iPercent>
+				<iCappedPercent>100</iCappedPercent>
+			</FoodSharing>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_LABYRINTH_AND_TRIBUTE</Type>
+			<Description>TXT_KEY_TRAIT_LABYRINTH_AND_TRIBUTE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_LABYRINTH_AND_TRIBUTE_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_LABYRINTH_AND_TRIBUTE_HELP</Help>
+			<PeaceTribute>
+				<iTurns>9</iTurns>
+				<iPayments>3</iPayments>
+				<iPopulation>1</iPopulation>
+				<iMinWarSuccess>10</iMinWarSuccess>
+			</PeaceTribute>
+			<PyOnWarDeclared>raiseLabyrinth(pPlayer, bAggressor, 25, 6)</PyOnWarDeclared>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

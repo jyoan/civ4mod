@@ -5533,5 +5533,13 @@
 			</CombatSpoils>
 			<Button>,Art/Interface/Buttons/Promotions/Combat5.dds,Art/Interface/Buttons/Warlords_Atlas_1.dds,5,10</Button>
 		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_CRETAN_BOW</Type>
+			<Description>TXT_KEY_PROMOTION_CRETAN_BOW</Description>
+			<ConditionalCombat>
+				<iInBorders>25</iInBorders>
+			</ConditionalCombat>
+			<Button>,Art/Interface/Buttons/Promotions/Drill4.dds,Art/Interface/Buttons/Promotions_Atlas.dds,5,3</Button>
+		</PromotionInfo>
 	</PromotionInfos>
 </Civ4PromotionInfos>

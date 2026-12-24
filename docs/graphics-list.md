@@ -772,3 +772,26 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | アントニヌス・ピウス | oil painting portrait of the Roman emperor Antoninus Pius around 150 AD, calm kind man in his sixties with grey curly hair and a trimmed grey beard, plain white toga, a rolled letter in his hand, half body, background of a sunlit country villa with vines | ハドリアヌスより年上で、穏やかな顔にする |
 | マルクス・アウレリウス | oil painting portrait of the Roman emperor Marcus Aurelius around 172 AD, tired thoughtful man of about fifty with thick curly dark hair turning grey and a long curly beard, dark cuirass under a heavy cloak, half body, background of a tent at night with an oil lamp and an open notebook | 長い髭で、ハドリアヌスと見分ける |
 | 5 人の Angry | 同じ絵で、眉を寄せ、口を結ぶ | 構図は変えない |
+
+## AD. ミノア（2026-12-24。未依頼）
+
+`civ-design` の新しい文明ミノアの分。仕様と作り方は J・K と同じ。画像は `art-src/minoa/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/minoa/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Minos_Happy.dds / Minos_Angry.dds（指導者の一枚絵、2 枚） | `art-src/minoa/handoff/Art/LeaderHeads/Minos/` | ペリクレス（3D） | G の国王と同じ形式と手順 |
+| LEADER_MINOS（ボタン） | `Buttons/LeaderHeads/` | ペリクレス | 縦に縮める前の一枚絵から作る |
+| FlagDECAL_Minoa.dds（旗） | `art-src/minoa/handoff/Art/Interface/TeamColor/` | ギリシャ | 128×128、DXT5、ミップマップ 3 |
+| CIVILIZATION_MINOA（文明のボタン） | `Buttons/Civilizations/` | ギリシャ | 旗の図柄から |
+| UNIT_MINOA_CRETAN_ARCHER（ユニットのボタン） | `Buttons/Units/` | 弓兵 | 3D は弓兵のまま |
+| BUILDING_MINOA_BULL_COURT（建造物のボタン） | `Buttons/Buildings/` | コロシアム | 3D はコロシアムのまま |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| 指導者の一枚絵 | oil painting portrait of the legendary king Minos of Crete around 1500 BC, dignified man of about fifty with long black curls over the shoulders and a trimmed dark beard with grey, tall crown with lilies and a peacock feather, blue and red patterned woolen robe, gold necklace, half body, background of a palace hall with red columns that taper downward and a fresco of dolphins | ギリシャ風の白い衣と月桂冠にしない。ペリクレスと見分けられるようにする |
+| Minos_Angry | 同じ絵で、眉を寄せ、口を結び、顎を引いて見下ろす | 構図は変えない |
+| 旗・文明のボタン | a pair of stylized bull horns (horns of consecration) with a double axe standing between them, simple emblem | 旗は白い図柄だけを残す |
+| クレタ弓兵 | a Cretan archer kneeling on a rocky hill, drawing a recurved bow, short kilt with a wide belt, long black curls, quiver on the back, blue sea behind | 全身の服装は壁画の男性に合わせる |
+| 牛跳びの中庭 | bull-leaping in the style of a Minoan fresco, a charging spotted bull with an athlete in a somersault over its back, long paved palace court with red columns and spectators on the steps | 血や怪我を描かない |

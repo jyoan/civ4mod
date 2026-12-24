@@ -1,6 +1,6 @@
 # Civilizations and leaders
 
-Trait Workshop: Civilizations adds **9 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice and Austria) and 19 leaders to the 34 civilizations of BtS. It gives each of the 43 civilizations a **civilization trait** (two for Germany and Japan) and each of the 71 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
+Trait Workshop: Civilizations adds **10 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria and the Minoans) and 20 leaders to the 34 civilizations of BtS. It gives each of the 44 civilizations a **civilization trait** (two for Germany and Japan) and each of the 72 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
 
 - The help texts in the game (the screen where you choose the civilization and the leader, the Civilopedia, the text of the flag) have the exact numbers. Here are only the main points. The numbers may change with balance updates.
 - The game options No Civilization Traits and No Leader Traits turn off the civilization traits or the unique traits of the leaders (`misc.md`).
@@ -56,6 +56,7 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 | [Brazil](#brazil-new-civilization) *(new, v3)* | **People of the Jungle**<br>The jungle that others avoid becomes the best land. Jungle cities grow without clearing. | Pedro II: Carnival |
 | [Venice](#venice-new-civilization) *(new, v3)* | **Rialto**<br>A country that trades in resources and corporations. Sell on what you import, and found corporations without waiting for a great person. | Enrico Dandolo: Fourth Crusade |
 | [Austria](#austria-new-civilization) *(new, v3)* | **Tu Felix Austria Nube**<br>More cities without war. Marry into a friendly country, and inherit one of its cities when the term is over. | Maria Theresa: Mother of the Realm |
+| [Minoans](#minoans-new-civilization) *(new, v3)* | **Stores of the Palace**<br>One granary for the whole country. Surplus food reaches the hungry cities and the small ones. | Minos: The Labyrinth and the Tribute |
 
 <!-- glance:end -->
 
@@ -656,3 +657,18 @@ A new civilization of v3.
 **Maria Theresa** (Organized, Protective): **Mother of the Realm** (`TRAIT_MOTHER_OF_THE_REALM`)
 - Effect: when the attitude of an AI reaches Friendly, you gain one of its basic traits that you do not have, once for each AI and for good.
 - In short: an empress who turns friendship into strength. The more friends, the more traits, and the partner of a marriage can become a teacher as well.
+
+## Minoans (new civilization)
+
+A new civilization of v3.
+
+- Unique unit: **Cretan Archer** (replaces the archer; 2 first strikes, +25% strength on its own land)
+- Unique building: **Bull-Leaping Court** (replaces the colosseum; +2 happiness, +2 culture)
+
+**Civilization trait: Stores of the Palace** (`TRAIT_PALACE_STORES`)
+- Effect: each turn, 30% of the surplus food in a trade network goes to other cities: first to those that starve, and the rest to those that can grow, the smallest first. A city where another citizen would be angry sends all of its surplus.
+- In short: one granary for the whole country. A big city that has grown as far as it can becomes the farm that raises the small cities you have just founded and the production cities in the hills.
+
+**Minos** (Protective, Maritime): **The Labyrinth and the Tribute** (`TRAIT_LABYRINTH_AND_TRIBUTE`)
+- Effect: when someone declares war on you, your land becomes a labyrinth, and units at war with you can pass only where there is no wall. The walls fall when you are at peace with every civilization. If a war goes in your favor when you make peace, the enemy also pays a tribute: 3 times, every 9 turns (scaled by game speed), 1 population of its biggest city moves to your capital. A new war between the two ends it.
+- In short: a king whose attackers regret coming. Wear their army down in the labyrinth, make peace while you are ahead, and the tribute still arrives after the war.
