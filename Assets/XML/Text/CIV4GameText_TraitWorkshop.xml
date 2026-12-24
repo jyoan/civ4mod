@@ -4050,4 +4050,22 @@
 		<Spanish>[ICON_BULLET]%s1_Process: sends %d2%% of the %F3</Spanish>
 		<Japanese>[ICON_BULLET]%s1_Process: &#36865;&#12427;%F3&#12364;%d2%%&#12395;&#12394;&#12427;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PLOT_TIME_ZONE</Tag>
+		<English>Time Zone %d1 (no city of yours yet)</English>
+		<French>Time Zone %d1 (no city of yours yet)</French>
+		<German>Time Zone %d1 (no city of yours yet)</German>
+		<Italian>Time Zone %d1 (no city of yours yet)</Italian>
+		<Spanish>Time Zone %d1 (no city of yours yet)</Spanish>
+		<Japanese>&#26178;&#38291;&#24111;%d1&#65288;&#12414;&#12384;&#33258;&#20998;&#12398;&#37117;&#24066;&#12364;&#12394;&#12356;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PLOT_TIME_ZONE_CITY</Tag>
+		<English>Time Zone %d1 (you have a city here)</English>
+		<French>Time Zone %d1 (you have a city here)</French>
+		<German>Time Zone %d1 (you have a city here)</German>
+		<Italian>Time Zone %d1 (you have a city here)</Italian>
+		<Spanish>Time Zone %d1 (you have a city here)</Spanish>
+		<Japanese>&#26178;&#38291;&#24111;%d1&#65288;&#33258;&#20998;&#12398;&#37117;&#24066;&#12364;&#12354;&#12427;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

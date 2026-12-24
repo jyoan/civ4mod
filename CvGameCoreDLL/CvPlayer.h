@@ -162,6 +162,15 @@ public:
 	bool hasTraitEvent(TraitPythonHookTypes eHook) const;	// a trait of the player has the hook or an Action for its event
 	int getFarthestVoyage() const;		// Exposed to Python: how far a ship has been from the capital, in % of the largest distance on the map
 	void doFarthestVoyage(CvUnit* pShip, CvPlot* pPlot);	// from CvUnit::move: PyOnFarthestVoyage of the traits
+	// TimeZones of the traits (added by Trait Workshop, CvTimeZones.cpp)
+	int getNumTimeZones() const;		// Exposed to Python: 0 without the tag
+	int getTimeZone(int iX) const;		// Exposed to Python: from 0, or -1 without the tag
+	bool isCityTimeZone(int iZone, const CvCity* pIgnoreCity = NULL) const;	// Exposed to Python
+	int getNumCityTimeZones() const;	// Exposed to Python
+	int getTimeZoneYieldModifier(YieldTypes eIndex) const;
+	void updateTimeZones();
+	void doTimeZones();
+	int getTimeZoneRecord() const;		// Exposed to Python
 	bool isConditionalFreeTraitActive(const ConditionalFreeTrait& kCondition) const;
 	void updateConditionalTraits(bool bNotify = false);								// Exposed to Python
 	int getNumUnitsKilled() const;								// Exposed to Python: iMinUnitsKilled of ConditionalFreeTraits
@@ -1685,6 +1694,11 @@ protected:
 	int m_iPeaceAngerTimes100;
 	CvActionRecordList m_kActionRecords;	// added by Trait Workshop: the counts of the Actions (CvActions.cpp)
 	int m_iFarthestVoyage;	// added by Trait Workshop: getFarthestVoyage()
+	int m_iTimeZoneRecord;	// added by Trait Workshop: getTimeZoneRecord()
+	// getNumCityTimeZones (added by Trait Workshop, not saved): the number, and of how many zones
+	mutable int m_iNumCityTimeZones;
+	mutable int m_iCountedTimeZones;
+	mutable bool m_bCityTimeZonesDirty;
 	// PersonalUnion of the traits (added by Trait Workshop)
 	bool m_bPersonalUnionDone;
 	bool m_bUnionHead;

@@ -3494,4 +3494,31 @@
 		<Spanish>%s1_UnitName has moved so as not to be shut in by the ice</Spanish>
 		<Japanese>%s1_UnitName &#12399;&#27703;&#12395;&#38281;&#12376;&#36796;&#12417;&#12425;&#12428;&#12394;&#12356;&#12424;&#12358;&#31227;&#21205;&#12375;&#12414;&#12375;&#12383;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TIME_ZONES</Tag>
+		<English>[ICON_BULLET]The map is divided into %d1 time zones from west to east</English>
+		<French>[ICON_BULLET]The map is divided into %d1 time zones from west to east</French>
+		<German>[ICON_BULLET]The map is divided into %d1 time zones from west to east</German>
+		<Italian>[ICON_BULLET]The map is divided into %d1 time zones from west to east</Italian>
+		<Spanish>[ICON_BULLET]The map is divided into %d1 time zones from west to east</Spanish>
+		<Japanese>[ICON_BULLET]&#22320;&#22259;&#12434;&#26481;&#35199;&#12395;%d1&#12398;&#26178;&#38291;&#24111;&#12395;&#20998;&#12369;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TIME_ZONES_NOW</Tag>
+		<English>[ICON_BULLET]The map is divided into %d1 time zones from west to east (you have a city in %d2)</English>
+		<French>[ICON_BULLET]The map is divided into %d1 time zones from west to east (you have a city in %d2)</French>
+		<German>[ICON_BULLET]The map is divided into %d1 time zones from west to east (you have a city in %d2)</German>
+		<Italian>[ICON_BULLET]The map is divided into %d1 time zones from west to east (you have a city in %d2)</Italian>
+		<Spanish>[ICON_BULLET]The map is divided into %d1 time zones from west to east (you have a city in %d2)</Spanish>
+		<Japanese>[ICON_BULLET]&#22320;&#22259;&#12434;&#26481;&#35199;&#12395;%d1&#12398;&#26178;&#38291;&#24111;&#12395;&#20998;&#12369;&#12427;&#65288;&#20170;&#12289;&#33258;&#20998;&#12398;&#37117;&#24066;&#12364;&#12354;&#12427;&#26178;&#38291;&#24111;&#12399;%d2&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TIME_ZONES_CAPITAL</Tag>
+		<English>[SPACE]in the Capital for each time zone with a city of yours</English>
+		<French>[SPACE]in the Capital for each time zone with a city of yours</French>
+		<German>[SPACE]in the Capital for each time zone with a city of yours</German>
+		<Italian>[SPACE]in the Capital for each time zone with a city of yours</Italian>
+		<Spanish>[SPACE]in the Capital for each time zone with a city of yours</Spanish>
+		<Japanese>&#65288;&#39318;&#37117;&#12391;&#12289;&#33258;&#20998;&#12398;&#37117;&#24066;&#12364;&#12354;&#12427;&#26178;&#38291;&#24111;1&#12388;&#12395;&#12388;&#12365;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

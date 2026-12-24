@@ -226,6 +226,7 @@
 	<ElementType name="PyCondition" content="textOnly"/>
 	<ElementType name="PyConditionText" content="textOnly"/>
 	<ElementType name="iVoyagePercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iTimeZones" content="textOnly" dt:type="int"/>
 	<ElementType name="iEveryTurns" content="textOnly" dt:type="int"/>
 	<ElementType name="iEveryTimes" content="textOnly" dt:type="int"/>
 	<ElementType name="iMaxTimes" content="textOnly" dt:type="int"/>
@@ -249,6 +250,7 @@
 		<element type="bCapitulated"/>
 		<element type="bBarbarian"/>
 		<element type="iVoyagePercent"/>
+		<element type="iTimeZones"/>
 		<element type="CityCondition"/>
 		<element type="UnitCondition"/>
 		<element type="OpponentCondition"/>

@@ -2853,6 +2853,46 @@
 				<bShareBonuses>1</bShareBonuses>
 			</PersonalUnion>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_TIME_ZONES</Type>
+			<Description>TXT_KEY_TRAIT_TEST_TIME_ZONES</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_TIME_ZONES_SHORT</ShortDescription>
+			<TimeZones>
+				<iNumZones>6</iNumZones>
+				<YieldModifiers>
+					<iYield>0</iYield>
+					<iYield>7</iYield>
+					<iYield>11</iYield>
+				</YieldModifiers>
+			</TimeZones>
+			<Actions>
+				<Action>
+					<When>OnTimeZones</When>
+					<Do>
+						<iResearch>3</iResearch>
+					</Do>
+				</Action>
+				<Action>
+					<When>OnTimeZones</When>
+					<If>
+						<iTimeZones>2</iTimeZones>
+					</If>
+					<Do>
+						<iGold>13</iGold>
+					</Do>
+				</Action>
+				<Action>
+					<When>OnTimeZones</When>
+					<If>
+						<iTimeZones>6</iTimeZones>
+					</If>
+					<Do>
+						<iGoldenAgePercent>100</iGoldenAgePercent>
+					</Do>
+				</Action>
+			</Actions>
+			<PyOnTimeZones>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnTimeZones', str(iOldZones) + ' -&gt; ' + str(iZones)))</PyOnTimeZones>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
 			<Type>TRAIT_BUSHIDO</Type>

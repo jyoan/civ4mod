@@ -1071,10 +1071,13 @@ int CvCity::getPopulationCommerceTimes100(CommerceTypes eIndex) const
 
 // YieldModifiers / CommerceModifiers of the CityEffects of the traits of the owner (added by Trait Workshop): % in a city that
 // meets the CityCondition of the item (only eTrait unless NO_TRAIT). Counted when used: the yield ranks cache the yield
-// (CvPlayer::setCapitalCity and updateTraitDependents invalidate them), and updateCommerce stores the commerce
+// (CvPlayer::setCapitalCity and updateTraitDependents invalidate them), and updateCommerce stores the commerce.
+// With the YieldModifiers of TimeZones in the capital (CvTimeZones.cpp)
 int CvCity::getCityEffectYieldModifier(YieldTypes eIndex) const
 {
-	return GET_PLAYER(getOwnerINLINE()).sumCityEffectValues(this, &CityEffect::getYieldModifier, eIndex);
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+
+	return kOwner.sumCityEffectValues(this, &CityEffect::getYieldModifier, eIndex) + (isCapital() ? kOwner.getTimeZoneYieldModifier(eIndex) : 0);
 }
 
 int CvCity::getCityEffectCommerceModifier(CommerceTypes eIndex, TraitTypes eTrait) const

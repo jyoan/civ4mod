@@ -2890,6 +2890,37 @@ void CvGameTextMgr::parseTraitCityEffects(CvWStringBuffer& szHelpString, TraitTy
 	}
 }
 
+// TimeZones (added by Trait Workshop): the number of the zones, in a game with the zones of the player so far, and "+5%[production]
+// in the capital for each time zone with a city of yours"
+void CvGameTextMgr::parseTraitTimeZones(CvWStringBuffer& szHelpString, TraitTypes eTrait)
+{
+	const CvTraitInfo& kTrait = GC.getTraitInfo(eTrait);
+	PlayerTypes eActivePlayer = GC.getGameINLINE().getActivePlayer();
+	int aiModifiers[NUM_YIELD_TYPES];
+	int iI;
+
+	if (kTrait.getNumTimeZones() == 0)
+	{
+		return;
+	}
+
+	// As in parseTraitActions
+	if (GC.getGameINLINE().isFinalInitialized() && eActivePlayer != NO_PLAYER && GET_PLAYER(eActivePlayer).getLeaderType() != NO_LEADER && GET_PLAYER(eActivePlayer).hasTrait(eTrait))
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_TIME_ZONES_NOW", GET_PLAYER(eActivePlayer).getNumTimeZones(), GET_PLAYER(eActivePlayer).getNumCityTimeZones()));
+	}
+	else
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_TIME_ZONES", kTrait.getNumTimeZones()));
+	}
+
+	for (iI = 0; iI < NUM_YIELD_TYPES; iI++)
+	{
+		aiModifiers[iI] = kTrait.getTimeZoneYieldModifier(iI);
+	}
+	setYieldChangeHelp(szHelpString, CvWString::format(L"%s  %c", NEWLINE, gDLL->getSymbolID(BULLET_CHAR)), L"", gDLL->getText("TXT_KEY_TRAIT_TIME_ZONES_CAPITAL"), aiModifiers, true, false);
+}
+
 // parseTraits, with the turns left of a temporary trait after its name (added by Trait Workshop; parseTraits is exported, so its
 // arguments stay)
 void CvGameTextMgr::parseTraitsWithTurns(CvWStringBuffer &szHelpString, TraitTypes eTrait, CivilizationTypes eCivilization, bool bDawnOfMan, int iTurnsLeft)
@@ -2999,6 +3030,7 @@ void CvGameTextMgr::parseTraitsWithTurns(CvWStringBuffer &szHelpString, TraitTyp
 		parseTraitUnitCombatEffects(szHelpString, eTrait);
 		parseTraitYieldEffects(szHelpString, eTrait);
 		parseTraitCityEffects(szHelpString, eTrait);
+		parseTraitTimeZones(szHelpString, eTrait);
 		parseTraitUniqueElements(szHelpString, eTrait);
 		parseTraitMiseryAndLakeEffects(szHelpString, eTrait);
 		parseTraitUnitAndCityEffects(szHelpString, eTrait);

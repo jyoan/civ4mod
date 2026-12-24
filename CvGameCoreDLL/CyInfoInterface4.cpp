@@ -210,6 +210,8 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("getCorporationMaintenanceModifier", &CvTraitInfo::getCorporationMaintenanceModifier, "int ()")
 		.def("getMaintenanceModifier", &CvTraitInfo::getMaintenanceModifier, "int ()")
 		.def("isTerrainTrade", &CvTraitInfo::isTerrainTrade, "bool (int iTerrain)")
+		.def("getNumTimeZones", &CvTraitInfo::getNumTimeZones, "int () - TimeZones/iNumZones, 0 without the tag (added by Trait Workshop)")
+		.def("getTimeZoneYieldModifier", &CvTraitInfo::getTimeZoneYieldModifier, "int (int (YieldTypes) eYield) - % for the capital for each time zone with a city (added by Trait Workshop)")
 		.def("getNumCityEffects", &CvTraitInfo::getNumCityEffects, "int () - the items of CityEffects, with the old tags read into it (added by Trait Workshop)")
 		.def("getNumHurrys", &CvTraitInfo::getNumHurrys, "int ()")
 		.def("getHurryType", &CvTraitInfo::getHurryType, "int (int i)")

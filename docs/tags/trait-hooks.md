@@ -106,6 +106,12 @@
   - 首都が移っても、記録は残る。
   - Python: `CyPlayer.getFarthestVoyage()`
   - 検証: `TRAIT_TEST_VOYAGE`
+- `PyOnTimeZones`（2026-12-24 に追加。フェリペ2世のため）は、自分の都市がある時間帯（`TimeZones`。`trait-cities.md`）の数が過去最多になったとき（`CvPlayer::doTimeZones`）で、名前は `pPlayer`・`eTrait`・`iZones`・`iOldZones`（前の記録）。
+  - 調べるのは都市を建てたとき（`PyOnCityFounded` のすぐ後）と、毎ターン（`CvPlayer::doTurn`）。征服・取引で得た都市は、そのターンの終わりにまだ持っていれば数える（占領してすぐ破壊した都市は数えない）。
+  - 都市を建てられる陸のない時間帯は、残りのすべてに自分の都市があるときに、まとめて数に入れる。どの地図でも全部の時間帯に届く。陸の判定は、不毛な地形（海岸や淡水のそばだけの地形はその条件も）・山・都市を建てられない地形の特徴で見て、持ち主とほかの都市との距離は見ない。
+  - 記録（`CvPlayer::m_iTimeZoneRecord`、`CvPlayer` のブロックの `uiFlag` 11）は、このフックか `OnTimeZones` の Action がある志向を持つ間だけ伸びる。都市を失っても減らないので、取り戻しても二度は起きない。首都の % は今の数で決まる（こちらは減る）。
+  - Python: `CyPlayer.getTimeZoneRecord()`
+  - 検証: `TRAIT_TEST_TIME_ZONES`
 - 地図の条件は `CvGame::isCircumnavigationMap()` に分け、`circumnavigationAvailable()`（AI が狙うかの判定）は「まだ誰も達成していない」のまま。
 - 変更前のセーブで達成済みのゲームでは、誰が 1 番目か分からないので 2 番目以降は起きない。
 - 共通関数 `startGoldenAge(pPlayer)`: 通常の長さの黄金期を始める（進行中なら延びる。偉人は消費しない。長さの % は `PyOnPlayerEliminated` の項）。
@@ -383,6 +389,6 @@
 - ユニット・戦闘: `PyOnUnitBuilt`・`PyOnUnitKilled`・`PyOnUnitLost`・`PyOnUnitPromoted`・`PyOnPillage`・`PyOnPillaged`・`PyOnCombatWon`・`PyOnCombatLost`・`PyOnGreatPersonBorn`・`PyOnGoodyReceived`
 - 宗教・企業: `PyOnReligionFounded`・`PyOnReligionSpread`・`PyOnLastReligionClaimed`・`PyOnOtherReligionFounded`・`PyOnStateReligionChanged`・`PyOnCorporationFounded`・`PyOnCorporationSpread`
 - 技術・時代・社会制度: `PyOnTechAcquired`・`PyOnEraChanged`・`PyOnCivicChanged`・`PyOnAnarchyStart`・`PyOnAnarchyEnd`・`PyOnGoldenAgeStart`・`PyOnGoldenAgeEnd`・`PyOnImprovementChanged`
-- 外交: `PyOnWarDeclared`・`PyOnPeaceMade`・`PyOnFirstContact`・`PyOnVassalGained`・`PyOnVassalLost`・`PyOnBecameVassal`・`PyOnFreedFromMaster`・`PyOnPlayerEliminated`・`PyOnCircumnavigated`・`PyOnFarthestVoyage`
+- 外交: `PyOnWarDeclared`・`PyOnPeaceMade`・`PyOnFirstContact`・`PyOnVassalGained`・`PyOnVassalLost`・`PyOnBecameVassal`・`PyOnFreedFromMaster`・`PyOnPlayerEliminated`・`PyOnCircumnavigated`・`PyOnFarthestVoyage`・`PyOnTimeZones`
 - 追加の手順は `CvEnums.h` の `TRAIT_PYHOOK_LIST` のコメントのとおり（表に 1 行、`CvTraitInterface.py` の `HOOK_ARGUMENTS`、Schema、呼ぶ場所）。
 

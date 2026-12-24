@@ -1569,4 +1569,22 @@
 		<Spanish>done</Spanish>
 		<Japanese>&#36948;&#25104;&#28168;&#12415;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_ON_TIME_ZONES</Tag>
+		<English>When you have cities in more time zones than ever before</English>
+		<French>When you have cities in more time zones than ever before</French>
+		<German>When you have cities in more time zones than ever before</German>
+		<Italian>When you have cities in more time zones than ever before</Italian>
+		<Spanish>When you have cities in more time zones than ever before</Spanish>
+		<Japanese>&#33258;&#20998;&#12398;&#37117;&#24066;&#12364;&#12354;&#12427;&#26178;&#38291;&#24111;&#12398;&#25968;&#12364;&#12289;&#36942;&#21435;&#26368;&#22810;&#12395;&#12394;&#12387;&#12383;&#12392;&#12365;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_ON_TIME_ZONES_NUMBER</Tag>
+		<English>When you first have cities in %d1_Num time zones (those without land for a city count once you have a city in all the others)</English>
+		<French>When you first have cities in %d1_Num time zones (those without land for a city count once you have a city in all the others)</French>
+		<German>When you first have cities in %d1_Num time zones (those without land for a city count once you have a city in all the others)</German>
+		<Italian>When you first have cities in %d1_Num time zones (those without land for a city count once you have a city in all the others)</Italian>
+		<Spanish>When you first have cities in %d1_Num time zones (those without land for a city count once you have a city in all the others)</Spanish>
+		<Japanese>&#33258;&#20998;&#12398;&#37117;&#24066;&#12364;&#12354;&#12427;&#26178;&#38291;&#24111;&#12364;&#12289;&#21021;&#12417;&#12390;%d1_Num&#12395;&#12394;&#12387;&#12383;&#12392;&#12365;&#65288;&#37117;&#24066;&#12434;&#24314;&#12390;&#12425;&#12428;&#12427;&#38520;&#12398;&#12394;&#12356;&#26178;&#38291;&#24111;&#12399;&#12289;&#27531;&#12426;&#12398;&#12377;&#12409;&#12390;&#12395;&#37117;&#24066;&#12364;&#12354;&#12428;&#12400;&#25968;&#12395;&#20837;&#12427;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

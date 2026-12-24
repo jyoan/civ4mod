@@ -2089,6 +2089,31 @@ int CyPlayer::getMarriageTurns(int /*PlayerTypes*/ ePlayer)
 	return (m_pPlayer && ePlayer > NO_PLAYER && ePlayer < MAX_PLAYERS) ? m_pPlayer->getMarriageTurns((PlayerTypes)ePlayer) : 0;
 }
 
+int CyPlayer::getNumTimeZones()
+{
+	return (m_pPlayer ? m_pPlayer->getNumTimeZones() : 0);
+}
+
+int CyPlayer::getTimeZone(int iX)
+{
+	return (m_pPlayer ? m_pPlayer->getTimeZone(iX) : -1);
+}
+
+bool CyPlayer::isCityTimeZone(int iZone)
+{
+	return (m_pPlayer ? m_pPlayer->isCityTimeZone(iZone) : false);
+}
+
+int CyPlayer::getNumCityTimeZones()
+{
+	return (m_pPlayer ? m_pPlayer->getNumCityTimeZones() : 0);
+}
+
+int CyPlayer::getTimeZoneRecord()
+{
+	return (m_pPlayer ? m_pPlayer->getTimeZoneRecord() : 0);
+}
+
 int CyPlayer::getFarthestVoyage()
 {
 	return (m_pPlayer ? m_pPlayer->getFarthestVoyage() : 0);

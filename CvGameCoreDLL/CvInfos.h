@@ -5834,6 +5834,8 @@ public:
 	bool isAnyBonusCountYield() const;
 	int getRelocateWaterPlots(int iTech) const;				// Exposed to Python
 	bool isTerrainTrade(int iTerrain) const;	// Exposed to Python (added by Trait Workshop)
+	int getNumTimeZones() const;	// Exposed to Python (added by Trait Workshop): TimeZones/iNumZones, 0 without the tag
+	int getTimeZoneYieldModifier(int iYield) const;	// Exposed to Python (added by Trait Workshop)
 	int getNumCityEffects() const;	// Exposed to Python (added by Trait Workshop): CityEffects
 	const CityEffect& getCityEffect(int i) const;	// added by Trait Workshop
 	bool isAnyCityEffect() const;	// added by Trait Workshop: CityEffects is not empty
@@ -6027,7 +6029,7 @@ public:
 	void readUnitAndCityValues(CvXMLLoadUtility* pXML);	// added by Trait Workshop: a part of read()
 	void readRevealAndStartValues(CvXMLLoadUtility* pXML);	// added by Trait Workshop: a part of read()
 	void readCounterpartValues(CvXMLLoadUtility* pXML);	// added by Trait Workshop: a part of read()
-	void readCityEffects(CvXMLLoadUtility* pXML);	// added by Trait Workshop: a part of read() (CityEffects and the tags it replaces)
+	void readCityEffects(CvXMLLoadUtility* pXML);	// added by Trait Workshop: a part of read() (CityEffects, the tags it replaces and TimeZones)
 	void readNodes(CvXMLLoadUtility* pXML);	// added by Trait Workshop: a part of read() (the nodes of the tags)
 	void readNodes2(CvXMLLoadUtility* pXML);	// added by Trait Workshop: a part of read()
 	void readAbilities(CvXMLLoadUtility* pXML);	// added by Trait Workshop: a part of read() (the node Abilities)
@@ -6356,6 +6358,8 @@ protected:
 	int* m_paiSpecialistExtraYield;	// added by Trait Workshop: SpecialistExtraYields, [yield]
 	int m_iNonStateReligionHappiness;	// added by Trait Workshop
 	bool* m_pabTerrainTrade;	// added by Trait Workshop: TerrainTrades, [terrain]
+	int m_iNumTimeZones;	// added by Trait Workshop: TimeZones
+	std::vector<int> m_aiTimeZoneYieldModifiers;	// added by Trait Workshop: TimeZones/YieldModifiers [yield], empty when not set
 	std::vector<CityEffect> m_aCityEffects;	// added by Trait Workshop: CityEffects (and the old tags read into it)
 	std::vector<TraitHurry> m_aHurrys;	// added by Trait Workshop: Hurrys
 	std::vector<CvString> m_aszHurryTypes;	// the HurryType of each item as a string until readPass3() (hurries are loaded after traits)

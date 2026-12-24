@@ -1306,6 +1306,8 @@ void CvPlayerAI::AI_conquerCity(CvCity* pCity)
 						}
 					}
 					
+					iRazeValue -= AI_timeZoneValue(pCity->getX_INLINE(), pCity) / 10;	// TimeZones of the traits (added by Trait Workshop)
+
 					if (iRazeValue > 0)
 					{
 					    for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
@@ -2284,6 +2286,12 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 	{
 		iValue += 40;
 		iValue += (GC.getDefineINT("FRESH_WATER_HEALTH_CHANGE") * 30);
+	}
+
+	// TimeZones of the traits (added by Trait Workshop): a zone without a city of ours
+	if (!bStartingLoc)
+	{
+		iValue += AI_timeZoneValue(iX);
 	}
 
 	// LongAqueduct of the traits (added by Trait Workshop): the longer the aqueduct, the better. Not for the starting plots, as

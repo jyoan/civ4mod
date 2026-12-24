@@ -95,6 +95,7 @@ These are called where the Python events of the base game are called.
 | `PyOnGoldenAgeStart`, `PyOnGoldenAgeEnd` | A golden age starts or ends (an extension does not call them). | none |
 | `PyOnCircumnavigated` | After the player's team circumnavigates the world (see the notes). | `iOrder` |
 | `PyOnFarthestVoyage` (v3) | After a ship of the player gets farther from the capital than any ship before (see the notes). | `pUnit`, `pPlot`, `iPercent`, `iOldPercent` (the record before) |
+| `PyOnTimeZones` (v3) | When the player has cities in more time zones than ever before (see the notes). | `iZones`, `iOldZones` (the record before) |
 
 ### Diplomacy and war
 
@@ -113,6 +114,7 @@ These are called where the Python events of the base game are called.
 
 - **`PyOnCircumnavigated`:** the check of the circumnavigation is done for each team, but the rules of the game are the same as before: the extra movement (`CIRCUMNAVIGATE_FREE_MOVES`) and the announcement are for the first team only. The second and later teams get only the effect of the hook (and no announcement). `iOrder` is 1 for the first, 2 for the second and so on. The hook is called for each player, so a team of two players with the trait gets the effect twice. It is not called for a circumnavigation that was achieved when the game started. In a saved game where it was achieved before this was added, nobody knows who was first, so nothing happens for the second and later.
 - **`PyOnFarthestVoyage`:** the distance is a percentage of the largest distance on the map (half of the way around, if the map wraps). On a map of the standard size one tile is about 1.4%. The record grows only while the player has a trait with this hook or with an Action of `OnFarthestVoyage`, and it stays when the capital moves. For something that happens once at a certain distance write `iOldPercent &lt; 25 &lt;= iPercent and startGoldenAge(pPlayer)`, or use `iVoyagePercent` of the [Actions](actions.md). `CyPlayer.getFarthestVoyage()` is the record now.
+- **`PyOnTimeZones`:** the tag [TimeZones](trait-cities.md#traitinfotimezones-v3) sets the time zones. A founded city counts at once, a city from a conquest or a trade when the player still has it at the end of the turn. The zones without land for a city count once the player has a city in all the others. The record stays when a city is lost.
 - **`PyOnPlayerEliminated`:** called after the civilization whose last city the player captured is eliminated, after the other processing of the trait (`TraitGain/bOnElimination`). If the last city of the enemy was lost in another way (culture, trade), it is called for the player who captured a city last. With the game option "Complete Kills" it is called when all the units are lost too. When the last city is captured, `PyOnCityAcquired` is called first (if you write both, both effects happen).
 
 ## When an expression has a mistake
