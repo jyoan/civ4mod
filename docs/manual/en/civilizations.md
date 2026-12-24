@@ -31,7 +31,7 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 | [Inca](#inca) | **People of the Andes**<br>Peaks, which nobody uses, become tiles to work. The more mountainous the land, the better. | Huayna Capac: Qhapaq Nan<br>Pachacuti: Tawantinsuyu |
 | [India](#india) | **Many Faiths**<br>All religions are welcome. The more religions a city has, the richer it is. | Asoka: Edicts of Dhamma<br>Gandhi: Satyagraha |
 | [Japan](#japan) | **Bushido**<br>Bushido of Civ5. Damaged units fight at full strength, so the army is strong in long campaigns. | Tokugawa: Sakoku<br>Hideyoshi: Tenkabito |
-| [Khmer](#khmer) | **Hydraulic City**<br>A people who master the water to feed themselves. Ring the capital with farms before Civil Service, and work one tile more than the population in every city. | Suryavarman II: no trait of his own (v3) |
+| [Khmer](#khmer) | **Hydraulic City**<br>A people who master the water to feed themselves. Ring the capital with farms before Civil Service, and work one tile more than the population in every city. | Suryavarman II: Works of the God-King |
 | [Korea](#korea) | **Yangban**<br>Specialists without buildings. An economy of great people and specialists from the start. | Wang Kon: Unification of the Later Three Kingdoms |
 | [Mali](#mali) | **Trans-Saharan Trade**<br>Desert makes wealth. Desert cities that others avoid become rich centers of trade. | Mansa Musa: Golden Pilgrimage |
 | [Maya](#maya) | **Long Count**<br>Great people appear at the turns of the calendar. Reaching Theology before the next turning year is a research goal no other civilization has. | Pacal II: Dense City-States |
@@ -312,8 +312,9 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 - Effect: the city tile of the capital and the eight tiles next to it have fresh water, even without a river or a lake. Every city has one Free Citizen beyond its population, who works a farm or a tile without an improvement. Free Citizens eat no food and cause no unhappiness or unhealthiness.
 - In short: a people who master the water to feed themselves. Ring the capital with farms before Civil Service, and work one tile more than the population in every city.
 
-**Suryavarman II** (Expansive, Creative)
-- He has no trait of his own for now (the Great Temple of 2.0 was taken out in v3, together with the civilization trait People of the Jungle).
+**Suryavarman II** (Expansive, Creative): **Works of the God-King** (`TRAIT_GOD_KING_WORKS`, v3)
+- Effect: while a city builds a world wonder, its surplus food also becomes production (1 food is 1 production, without the production modifiers). The city does not grow meanwhile, as when it builds a settler.
+- In short: a king who raises wonders with the food his people do not need. A city that builds one does not grow, so build them in cities that are already large.
 
 ## Korea
 

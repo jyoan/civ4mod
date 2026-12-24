@@ -79,6 +79,7 @@
 | `iImprovementUpgradeRateModifier`、`bImprovementUpgradeUnworked` | アメリカ |
 | `Regions/iDistantTradeRouteModifier` | 誰も持たない（2026-11-28 にハトシェプストを `iForeignTradeRouteModifier`・`TradeYieldModifiers` の食料・生産に替えた） |
 | `iCityRadiusChange` | スーリヤヴァルマン2世（アンコールは 2026-11-28 にロシアへ移した）。ロシア |
+| `FoodProduction/bWorldWonders`（余った食料も世界遺産の生産に入る） | スーリヤヴァルマン2世（2026-12-24） |
 | `CityPlotBuildingProductionModifiers` のジャングル・世界遺産、`FeatureEffects/Conversions`（森 → ジャングル）、`StartBias/Features` のジャングル | 誰も持たない（2026-12-24 まではスーリヤヴァルマン2世。ブラジルへ渡す） |
 | `CityPlotBuildingProductionModifiers` の丘陵・宗教建築 | エチオピア |
 | `GoldenAge/iLandMovesChange`、昇進の `ConditionalCombat/iGoldenAge`、`GoldenAge/UnitClasses`（大将軍）、`GoldenAge/iUnitsChange`、昇進の `ConditionalCombat/iGoldenAgeAdvantage` | ペルシャ |
@@ -197,7 +198,7 @@
 | アメリカ（文明） | ホームステッド法: 小屋などの成長 +50%。文化圏の施設は市民を配置しなくても成長する（2026-11-23 に追加） | `iImprovementUpgradeRateModifier`、`bImprovementUpgradeUnworked` | 実装済み、ゲームで確認済み `TRAIT_HOMESTEAD` |
 | ハトシェプスト | プント遠征: 他国との交易路 +50%。交易路の収入の 25% を食料に、25% を生産にも（2026-11-28 に「遠く離れた都市との交易路 +50%」から替えた） | `iForeignTradeRouteModifier`、`TradeYieldModifiers`（食料 25・生産 25） | 実装済み、ゲームで確認済み `TRAIT_PUNT` |
 | スーリヤヴァルマン2世 | アンコール: 文化レベル「洗練」以上の都市は都市圏の半径 +1（2026-11-28 に外した。効果はロシアの文明の志向へ。データは残し、誰も持たない） | `iCityRadiusChange` + `CityRadiusCultureLevel` | 実装済み、ゲームで確認済み `TRAIT_ANGKOR` |
-| スーリヤヴァルマン2世 | **未定**: 「大寺院」を 2026-12-24 に外した（ブラジルへ渡す）。今は基本志向（拡張・創造）だけ | — | 未決定 |
+| スーリヤヴァルマン2世 | 神王の造営（短縮名「造営」。名前は仮。2026-12-24）: 世界遺産を作っている都市では、余った食料も生産力になる。その間、都市は成長しない（開拓者を作るときと同じ） | `FoodProduction/bWorldWonders` | 実装済み、ゲームで未確認 `TRAIT_GOD_KING_WORKS` |
 | スーリヤヴァルマン2世（2026-12-24 まで。データは残し、誰も持たない。ブラジルへ渡す） | 大寺院（短縮名「寺」。2026-11-28）: 都市圏のジャングル 1 つにつき世界遺産の生産 +5%（自国の領土、施設の下のジャングルも数える）。自国の領土の森が毎ターン 1% でジャングルになる（草原だけ）。開始位置のバイアス ジャングル 1 タイルにつき +10%（密林の民と合わせて +20%） | `CityPlotBuildingProductionModifiers`（`FEATURE_JUNGLE`・`bWorldWonders`・5）、`FeatureEffects/Conversions`（森 → ジャングル 100）、`StartBias/Features` | 実装済み、ゲームで確認済み `TRAIT_GREAT_TEMPLE` |
 | ペルシャ（文明） | 黄金の帝国（2026-11-26 に作り直した。黄金期を起こしやすく、強くする）: 黄金期は陸上ユニットの移動力 +1、全ユニットの戦闘力 +10%（+15% から下げた）。大将軍でも黄金期を起こせる（偉人とは別の種類）。偉人で起こす黄金期に必要な人数 -1（1・1・2 人…）。自国の黄金期に、黄金期でない文明との戦闘で戦闘力 +20%（戦闘ユニット） | `GoldenAge/iLandMovesChange`、`GoldenAge/UnitClasses`、`GoldenAge/iUnitsChange` -1、`FreePromotionSets` で `PROMOTION_GOLDEN_EMPIRE`（`ConditionalCombat/iGoldenAgeAdvantage` 20・`iGoldenAge` 10。2026-11-29 に条件付きの志向 `TRAIT_GOLDEN_EMPIRE_AGE` から移した） | 実装済み `TRAIT_GOLDEN_EMPIRE` |
 | ダレイオス1世 | ダレイコス金貨（短縮名「貨」。2026-11-26。金で領土を得る）: 平時でも AI から都市を金で買える。AI はダレイオスの出す金を 1.25 倍に評価する（都市の値段は 8 割）。インフレ率 -50% | `Deals/bBuyCities`、`Deals/iGoldValueModifier` 25、`iInflationModifier` -50 | 実装済み `TRAIT_DARIC` |
@@ -775,18 +776,21 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - ユーザーの決定:
   - 首都のタイルと隣の 8 タイルが、無条件で淡水になる（最初の案は首都のタイルだけ。BtS は、開始位置に淡水がなければ川か湖を足すので、それだけではほとんど見えない。`CvGame::normalizeAddRiver`・`normalizeFindLakePlot`）
   - 全都市に無償の市民を 1 人追加する。無償の専門家のようなもので、不満や不衛生の原因にならず、食料が要らない。農場か施設のないタイルにしか割り振れない
-  - 「密林の民」に加えて、スーリヤヴァルマン2世の「大寺院」もブラジルへ渡す。スーリヤヴァルマン2世には新しい能力が要る（**未定**。今は基本志向だけ）
+  - 「密林の民」に加えて、スーリヤヴァルマン2世の「大寺院」もブラジルへ渡す。スーリヤヴァルマン2世には新しい能力が要る（下の「神王の造営」に決まった）
 - 作り: 志向の `CityEffects` に、汎用の効果を足した（`docs/tags/trait-cities.md` の `bAddsFreshWater`・`iFreeCitizen`）。条件（首都・人口・淡水のある都市など）は XML で変えられる
 - 次は Claude の案（2026-12-24 にユーザーへ報告し、このまま入れた）:
   - 「施設のないタイル」には、水域と、ジャングル・森も入る。都市の廃墟は施設なので入らない
   - 名前「水利都市」: アンコールの貯水池（バライ）と水路の網を指して、研究者が使う呼び名
 - 遊び方: 官吏の前から、首都の周りの平地を農場にできる。無償の市民も農場で働くので、首都が早く育つ。初期技術は狩猟と採鉱のままなので、農業は自分で研究する
 - 強さ: 人口 1 の都市が 2 タイル働ける。序盤の伸びは大きく、都市の数だけ効く。強すぎるときは、`CityCondition` で「淡水のある都市だけ」（`bFreshWater`）や「人口 N 以上」（`iMinPopulation`）に絞れる
-- スーリヤヴァルマン2世の新しい能力の案（未決。「寺院の荘園」は Claude の案、ほかは前のメモから）:
-  - 余剰食料による造営（`docs/planning/v3-civilizations.md` の 02）: 世界遺産を建てている間、余った食料が生産に加わる（開拓者の生産と同じで、その間は人口が増えない）。農場で働く無償の市民と一続きになる。新しいタグが 1 つ要る
-  - 寺院の荘園: 国教のある都市は、無償の市民がもう 1 人増える。寺院に仕えた村々から。既存のタグだけ（`CityEffects` の `bStateReligion` + `iFreeCitizen`）
-  - 寺院山（`docs/civ4_mod_design_handoff.md`）: 世界遺産を建てた都市は、周りの土地が肥える（隣のタイルの食料 +1 など）
-  - 乳海攪拌（`docs/ブレスト/civic/existing-leaders-unique-civics.md`）: 戦争中の 2 つの文明の生産の一部が、世界遺産を建てている自分の都市に入る
+- スーリヤヴァルマン2世の新しい能力「神王の造営」（2026-12-24）:
+  - ユーザーの決定: 案の中から「余剰食料による造営」を採用。BtS の社会制度にある、余った食料をユニットに回す機能（`bMilitaryFoodProduction`。BtS ではどの社会制度も使っていない）を、建造物・ユニット・プロジェクトにも使えるようにして、世界遺産をサブタグで指定できるようにする → 志向と社会制度の汎用のタグ `FoodProduction`（`docs/tags/trait-rules.md`）
+  - 効果: 世界遺産を作っている間、余った食料 1 つが生産力 1 になる。食料の分に生産の % は掛からない。その間、都市は成長しない。国家遺産・ほかの建造物・ユニット・プロジェクトは対象にしない
+  - 次は Claude の案: 名前「神王の造営」（クメールの王権は「神王」（デーヴァラージャ）の信仰で知られ、スーリヤヴァルマン2世はアンコール・ワットを建てた）、短縮名「造営」、対象を世界遺産だけに絞ること
+  - 遊び方: 水利都市の農場で余った食料が、そのまま遺産になる。遺産を作っている都市は育たないので、育ちきった都市（幸福の上限）で建てるのが得
+  - 強さの目安: 余った食料が、都市の基本の生産力の半分なら、勤労志向の世界遺産 +50% と同じ大きさ（例: 基本の生産力 12 と食料 +6。石材などの % があっても変わらない）。勤労志向と違って、成長を止める代わりがある
+  - AI: 完成までのターン数が短く見えるので、遺産を選びやすくなる。人口 4 未満で育つ都市では始めない。世界遺産を好む重み（`iWonderConstructRand`）は BtS の 40 のまま
+  - 採用しなかった案: 寺院の荘園（国教のある都市は、無償の市民がもう 1 人）、寺院山（`docs/civ4_mod_design_handoff.md`。世界遺産を建てた都市の周りが肥える）、乳海攪拌（`docs/ブレスト/civic/existing-leaders-unique-civics.md`。戦争中の 2 つの文明の生産の一部が入る）
 
 #### 未決定の小さな点
 
@@ -906,6 +910,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_BLACK_HILLS`（ブラックヒルズの守り、短縮名「黒い丘」） | シッティング・ブルの志向（2026-12-24）。`FreePromotionSets` で陸の全兵科に `PROMOTION_BLACK_HILLS` |
 | `PROMOTION_BLACK_HILLS`（ブラックヒルズの守り） | `ConditionalCombat/iInBorders` 20。`UnitCombats` は空。ボタンはゲリラⅠ |
 | `TRAIT_HYDRAULIC_CITY`（水利都市、短縮名「水利」） | クメールの文明の志向（2026-12-24）。`CityEffects` の 2 項目: `bCapital` に `bAddsFreshWater`、条件なしに `iFreeCitizen` 1（`FreeCitizenPlots` は `bUnimproved` と `IMPROVEMENT_FARM`） |
+| `TRAIT_GOD_KING_WORKS`（神王の造営、短縮名「造営」） | スーリヤヴァルマン2世の志向（2026-12-24）。`FoodProduction` の `bWorldWonders` だけ。`Help` はない |
 | `CIVILIZATION_IROQUOIS`（イロコイ連邦） | 新しい文明（2026-12-24。Civ5 がモチーフ）。初期技術は狩猟・農業、色は `PLAYERCOLOR_GREEN_AND_BLACK`、旗・都市・ユニットの見た目と声はネイティブ・アメリカン、都市名 24（首都はオノンドーガ。オノンドーガとオナイダは本体のキー）。文明の志向は `TRAIT_FOREST_PEOPLE` |
 | `LEADER_HIAWATHA`（ハイアワサ） | イロコイの指導者。AI の性格はリンカーンの複製（遺産の重み 20、平和の重み 10、防衛協定は満足から）、絵と外交の音楽はシッティング・ブル。好きな社会制度は代議制、フレーバーは生産 5・成長 2。勤労志向・防衛志向・森を育む |
 | `UNIT_IROQUOIS_MOHAWK_WARRIOR`（モホーク戦士） | イロコイの固有の剣士。`BonusType` なし、`FeatureAttacks`・`FeatureDefenses` の森林・ジャングル 33。3D とボタンは犬戦士 |

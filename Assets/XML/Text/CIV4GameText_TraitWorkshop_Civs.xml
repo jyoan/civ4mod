@@ -7274,4 +7274,22 @@
 		<Spanish>Hydraulic</Spanish>
 		<Japanese>&#27700;&#21033;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_GOD_KING_WORKS</Tag>
+		<English>Works of the God-King</English>
+		<French>Works of the God-King</French>
+		<German>Works of the God-King</German>
+		<Italian>Works of the God-King</Italian>
+		<Spanish>Works of the God-King</Spanish>
+		<Japanese>&#31070;&#29579;&#12398;&#36896;&#21942;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_GOD_KING_WORKS_SHORT</Tag>
+		<English>God-King</English>
+		<French>God-King</French>
+		<German>God-King</German>
+		<Italian>God-King</Italian>
+		<Spanish>God-King</Spanish>
+		<Japanese>&#36896;&#21942;</Japanese>
+	</TEXT>
 </Civ4GameText>

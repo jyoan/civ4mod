@@ -5421,5 +5421,13 @@
 				</CityEffect>
 			</CityEffects>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_GOD_KING_WORKS</Type>
+			<Description>TXT_KEY_TRAIT_GOD_KING_WORKS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_GOD_KING_WORKS_SHORT</ShortDescription>
+			<FoodProduction>
+				<bWorldWonders>1</bWorldWonders>
+			</FoodProduction>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>
