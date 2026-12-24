@@ -2084,6 +2084,8 @@ void CvGame::update()
 
 	if (!gDLL->GetWorldBuilderMode() || isInAdvancedStart())
 	{
+		updateUnionActivePlayer();	// PersonalUnion of the traits (added by Trait Workshop): a game loaded during the second turn
+
 		// AI observe mode (added by Trait Workshop)
 		if (isObserveMode())
 		{
@@ -4594,7 +4596,10 @@ void CvGame::setActivePlayer(PlayerTypes eNewValue, bool bForceHotSeat)
 
 		if (GET_PLAYER(eNewValue).isHuman() && (isHotSeat() || isPbem() || bForceHotSeat))
 		{
-			gDLL->getPassword(eNewValue);
+			if (!GET_PLAYER(eNewValue).isUnionHuman())	// added by Trait Workshop: PersonalUnion of the traits, the same human
+			{
+				gDLL->getPassword(eNewValue);
+			}
 			setHotPbemBetweenTurns(false);
 			gDLL->getInterfaceIFace()->dirtyTurnLog(eNewValue);
 
@@ -5783,7 +5788,7 @@ void CvGame::doTurn()
 	{
 		for (iI = 0; iI < MAX_PLAYERS; iI++)
 		{
-			if (GET_PLAYER((PlayerTypes)iI).isAlive())
+			if (GET_PLAYER((PlayerTypes)iI).isAlive() && !GET_PLAYER((PlayerTypes)iI).isUnionSecondTurn())	// isUnionSecondTurn added by Trait Workshop
 			{
 				if (isPbem() && GET_PLAYER((PlayerTypes)iI).isHuman())
 				{
@@ -7896,7 +7901,7 @@ void CvGame::read(FDataStreamBase* pStream)
 	{
 		for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
 		{
-			if (GET_PLAYER((PlayerTypes)iI).isHuman())
+			if (GC.getInitCore().getHuman((PlayerTypes)iI))	// changed by Trait Workshop: the slot, as the players are not loaded yet (PersonalUnion)
 			{
 				setActivePlayer((PlayerTypes)iI);
 				break;

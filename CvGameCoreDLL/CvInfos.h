@@ -5597,6 +5597,14 @@ public:
 	int getIndependencePeaceGoldenAgePercent() const;		// Exposed to Python: FoundingOverlord/iPeaceGoldenAgePercent
 	int getIndependenceCityGoldenAgePercent() const;		// Exposed to Python: FoundingOverlord/iCityGoldenAgePercent
 	int getIndependenceEliminateGoldenAgePercent() const;	// Exposed to Python: FoundingOverlord/iEliminateGoldenAgePercent
+	bool isPersonalUnion() const;					// Exposed to Python: PersonalUnion (added by Trait Workshop)
+	int getPersonalUnionCivilization() const;		// Exposed to Python: NO_CIVILIZATION = chosen by the game
+	int getPersonalUnionLeader() const;				// Exposed to Python: NO_LEADER = chosen by the game
+	int getPersonalUnionRange() const;				// Exposed to Python
+	int getPersonalUnionMinRange() const;			// Exposed to Python
+	bool isPersonalUnionPlayBoth() const;			// Exposed to Python
+	bool isPersonalUnionShareGold() const;			// Exposed to Python
+	bool isPersonalUnionShareBonuses() const;		// Exposed to Python
 	int getTributeDemandTurns() const;				// Exposed to Python: iTributeDemandTurns (added by Trait Workshop)
 	int getNonAggressionTurns() const;				// Exposed to Python: iNonAggressionTurns (added by Trait Workshop)
 	bool isProvokeWar() const;						// Exposed to Python: ProvokeWar/bProvokeWar (added by Trait Workshop)
@@ -6139,6 +6147,16 @@ protected:
 	CvString m_szFoundingOverlordHandicap;
 	std::vector<CvString> m_aszFoundingOverlordCivilizations;
 	std::vector<int> m_aiFoundingOverlordCivilizations;
+	bool m_bPersonalUnion;					// PersonalUnion (added by Trait Workshop)
+	int m_iPersonalUnionCivilization;
+	int m_iPersonalUnionLeader;
+	int m_iPersonalUnionRange;
+	int m_iPersonalUnionMinRange;
+	bool m_bPersonalUnionPlayBoth;
+	bool m_bPersonalUnionShareGold;
+	bool m_bPersonalUnionShareBonuses;
+	CvString m_szPersonalUnionCivilization;	// strings until readFoundingVassalTypes(), as FoundingVassal
+	CvString m_szPersonalUnionLeader;
 	int m_iTributeDemandTurns;				// added by Trait Workshop
 	int m_iNonAggressionTurns;				// added by Trait Workshop
 	bool m_bProvokeWar;						// added by Trait Workshop

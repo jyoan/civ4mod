@@ -308,6 +308,7 @@ public:
 
 	DllExport PlayerTypes getActivePlayer() const;																				// Exposed to Python
 	DllExport void setActivePlayer(PlayerTypes eNewValue, bool bForceHotSeat = false);		// Exposed to Python
+	void updateUnionActivePlayer();	// PersonalUnion of the traits (added by Trait Workshop, CvPersonalUnion.cpp)
 	DllExport void updateUnitEnemyGlow();
 
 	DllExport HandicapTypes getHandicapType() const;

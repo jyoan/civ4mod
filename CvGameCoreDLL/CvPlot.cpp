@@ -1099,6 +1099,8 @@ void CvPlot::updatePlotGroupBonus(bool bAdd)
 					pPlotGroup->changeNumBonuses(((BonusTypes)iI), (GET_PLAYER(getOwnerINLINE()).getBarbarianBonus((BonusTypes)iI) * ((bAdd) ? 1 : -1)));
 					// SmuggleBonuses of the espionage missions (added by Trait Workshop)
 					pPlotGroup->changeNumBonuses(((BonusTypes)iI), (GET_PLAYER(getOwnerINLINE()).getSmuggledBonus((BonusTypes)iI) * ((bAdd) ? 1 : -1)));
+					// PersonalUnion of the traits (added by Trait Workshop)
+					pPlotGroup->changeNumBonuses(((BonusTypes)iI), (GET_PLAYER(getOwnerINLINE()).getUnionBonus((BonusTypes)iI) * ((bAdd) ? 1 : -1)));
 				}
 			}
 		}

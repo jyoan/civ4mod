@@ -832,6 +832,27 @@ void CvGameTextMgr::parseTraitTerritoryEffects(CvWStringBuffer& szHelpString, Tr
 		appendTraitLine(szHelpString, CvWString(L"    ") + gDLL->getText("TXT_KEY_TRAIT_INDEPENDENCE_PEACE", kTrait.getIndependencePeaceGoldenAgePercent()));
 	}
 
+	// PersonalUnion (added by Trait Workshop): "When founding the first city, ... joins the game within 10 tiles of it ...", then what
+	// a human plays and what the two share
+	if (kTrait.isPersonalUnion())
+	{
+		CvWString szCiv = getFoundingCivText(kTrait.getPersonalUnionCivilization(), std::vector<int>(), kTrait.getPersonalUnionLeader());
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_PERSONAL_UNION", szCiv.GetCString(), std::max(1, kTrait.getPersonalUnionRange())));
+		if (kTrait.isPersonalUnionPlayBoth())
+		{
+			appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_PERSONAL_UNION_PLAY_BOTH"));
+		}
+		if (kTrait.isPersonalUnionShareGold())
+		{
+			appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_PERSONAL_UNION_SHARE_GOLD"));
+		}
+		if (kTrait.isPersonalUnionShareBonuses())
+		{
+			appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_PERSONAL_UNION_SHARE_BONUSES"));
+		}
+		appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_PERSONAL_UNION_RESEARCH", GC.getDefineINT("TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER")));
+	}
+
 	// iTributeDemandTurns (added by Trait Workshop)
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_TRIBUTE_DEMAND_TURNS", kTrait.getTributeDemandTurns());
 

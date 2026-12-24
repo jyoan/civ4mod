@@ -114,6 +114,14 @@ m_iFoundingOverlordHandicap(NO_HANDICAP),
 m_iIndependencePeaceGoldenAgePercent(0),
 m_iIndependenceCityGoldenAgePercent(0),
 m_iIndependenceEliminateGoldenAgePercent(0),
+m_bPersonalUnion(false),
+m_iPersonalUnionCivilization(NO_CIVILIZATION),
+m_iPersonalUnionLeader(NO_LEADER),
+m_iPersonalUnionRange(0),
+m_iPersonalUnionMinRange(0),
+m_bPersonalUnionPlayBoth(false),
+m_bPersonalUnionShareGold(false),
+m_bPersonalUnionShareBonuses(false),
 m_iTributeDemandTurns(0),
 m_iNonAggressionTurns(0),
 m_bProvokeWar(false),
@@ -947,6 +955,50 @@ int CvTraitInfo::getFoundingOverlordCivilizations(int i) const
 const std::vector<int>& CvTraitInfo::getFoundingOverlordCivilizationsVector() const
 {
 	return m_aiFoundingOverlordCivilizations;
+}
+
+// PersonalUnion (added by Trait Workshop): when the player founds its first city, a second civilization joins its team, iMinRange to
+// iRange plots away, and the player rules both (CvPersonalUnion.cpp)
+bool CvTraitInfo::isPersonalUnion() const
+{
+	return m_bPersonalUnion;
+}
+
+int CvTraitInfo::getPersonalUnionCivilization() const
+{
+	return m_iPersonalUnionCivilization;
+}
+
+int CvTraitInfo::getPersonalUnionLeader() const
+{
+	return m_iPersonalUnionLeader;
+}
+
+int CvTraitInfo::getPersonalUnionRange() const
+{
+	return m_iPersonalUnionRange;
+}
+
+int CvTraitInfo::getPersonalUnionMinRange() const
+{
+	return m_iPersonalUnionMinRange;
+}
+
+// PersonalUnion/bPlayBoth: a human also plays the turns of the second civilization, in a single player game
+bool CvTraitInfo::isPersonalUnionPlayBoth() const
+{
+	return m_bPersonalUnionPlayBoth;
+}
+
+// PersonalUnion/bShareGold, bShareBonuses: while a trade network connects the two capitals
+bool CvTraitInfo::isPersonalUnionShareGold() const
+{
+	return m_bPersonalUnionShareGold;
+}
+
+bool CvTraitInfo::isPersonalUnionShareBonuses() const
+{
+	return m_bPersonalUnionShareBonuses;
 }
 
 // FoundingOverlord: the golden age for winning the war of independence, in percent of the normal length. Peace while the war
@@ -4223,6 +4275,28 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iIndependenceEliminateGoldenAgePercent, "iEliminateGoldenAgePercent", 300);
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
+
+	// PersonalUnion: the types stay strings until readFoundingVassalTypes()
+	m_bPersonalUnion = false;
+	m_iPersonalUnionRange = 0;
+	m_iPersonalUnionMinRange = 0;
+	m_bPersonalUnionPlayBoth = false;
+	m_bPersonalUnionShareGold = false;
+	m_bPersonalUnionShareBonuses = false;
+	m_szPersonalUnionCivilization.clear();
+	m_szPersonalUnionLeader.clear();
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "PersonalUnion"))
+	{
+		m_bPersonalUnion = true;
+		pXML->GetChildXmlValByName(m_szPersonalUnionCivilization, "CivilizationType");
+		pXML->GetChildXmlValByName(m_szPersonalUnionLeader, "LeaderType");
+		pXML->GetChildXmlValByName(&m_iPersonalUnionRange, "iRange", 5);
+		pXML->GetChildXmlValByName(&m_iPersonalUnionMinRange, "iMinRange", 3);
+		pXML->GetChildXmlValByName(&m_bPersonalUnionPlayBoth, "bPlayBoth");
+		pXML->GetChildXmlValByName(&m_bPersonalUnionShareGold, "bShareGold");
+		pXML->GetChildXmlValByName(&m_bPersonalUnionShareBonuses, "bShareBonuses");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
 }
 
 // The part of read() for gold interest, peace anger, culture range and the new cities (added by Trait Workshop)
@@ -5646,6 +5720,10 @@ void CvTraitInfo::readFoundingVassalTypes()
 			m_aiFoundingOverlordCivilizations.push_back(iCiv);
 		}
 	}
+
+	// PersonalUnion (added by Trait Workshop)
+	m_iPersonalUnionCivilization = resolveTraitTypeString(m_szPersonalUnionCivilization, "PersonalUnion/CivilizationType");
+	m_iPersonalUnionLeader = resolveTraitTypeString(m_szPersonalUnionLeader, "PersonalUnion/LeaderType");
 }
 
 bool CvTraitInfo::readPass3()

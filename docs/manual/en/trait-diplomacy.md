@@ -235,6 +235,44 @@ A node with three tags that show the inside of other civilizations in the toolti
 </FoundingOverlord>
 ```
 
+### TraitInfo/PersonalUnion (v3)
+
+- Value: a node (all tags optional; if you write the node the effect is on).
+- When the player founds the first city, another civilization joins the game near it, in the same team. With `bPlayBoth` 1, a human in a single player game plays both civilizations. It is for a personal union: one ruler of two countries.
+
+| Tag | Meaning |
+|---|---|
+| `CivilizationType` | The civilization that joins, even if it is already in the game. If you leave it out, a civilization that is not in the game is chosen. |
+| `LeaderType` | Its leader. If you leave it out, or if the leader is already in the game, another leader is chosen. |
+| `iRange` | The largest distance from the first city, in tiles. Default 5. |
+| `iMinRange` | The smallest distance from the first city, in tiles. Default 3. If there is no place, it goes down to 3. |
+| `bPlayBoth` | 1 lets a human also play the turns of the civilization that joined. Only in single player games. |
+| `bShareGold` | 1 lets each of the two use the gold of the other while a trade network connects the two capitals. |
+| `bShareBonuses` | 1 lets each of the two use the resources of the other while a trade network connects the two capitals. |
+
+- **When:** right after `FoundingOverlord`, at the end of founding the first city. Once for each player. Nothing happens when there is no free slot, no leader is left, or there is no place.
+- **Turns (`bPlayBoth`):** the turn of the civilization that joined comes right after the turn of the civilization with the trait. Then the others move. The screen changes to the civilization whose turn it is. The talks that the AIs begin come to the civilization with the trait. In hot seat and network games, and when an AI has the trait, an AI plays the civilization that joined.
+- **Research:** shared, as in every team, and the cost of the technologies grows with the number of members (`TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER`, +50% in the base game). It is shared even when the capitals are not connected.
+- **Gold (`bShareGold`):** there are still two treasuries, and while the capitals are connected each player can use the sum. A payment takes the own gold first and what is missing from the other treasury.
+- **Resources (`bShareBonuses`):** while the capitals are connected, the trade networks of both capitals count the resources of both civilizations. They are counted again at the start of each of the two turns.
+- **Abilities of the civilization that joined:** all its traits work, `FoundingVassal` too (only `PersonalUnion` does not).
+- **Destruction:** if one of the two is destroyed, the game goes on with the other one.
+- The text shows lines for the civilization, the turns, the gold, the resources and the research.
+- Python: `CvTraitInfo.isPersonalUnion()`, `getPersonalUnionCivilization()`, `getPersonalUnionLeader()`, `getPersonalUnionRange()`, `getPersonalUnionMinRange()`, `isPersonalUnionPlayBoth()`, `isPersonalUnionShareGold()`, `isPersonalUnionShareBonuses()`, `CyPlayer.getUnionPlayer()` (the number of the other one, -1 if there is none), `isUnionHead()` (the one with the trait), `isUnionHuman()` (a human plays both), `isUnionLinked()` (the capitals are connected), `getUnionBonus(eBonus)` (how many of the resource come from the other one)
+- AI: two AIs play the two civilizations, as in a permanent alliance.
+
+```xml
+<PersonalUnion>
+	<CivilizationType>CIVILIZATION_HOLY_ROMAN</CivilizationType>
+	<LeaderType>LEADER_CHARLEMAGNE</LeaderType>
+	<iRange>10</iRange>
+	<iMinRange>6</iMinRange>
+	<bPlayBoth>1</bPlayBoth>
+	<bShareGold>1</bShareGold>
+	<bShareBonuses>1</bShareBonuses>
+</PersonalUnion>
+```
+
 ### TraitInfo/iTributeDemandTurns
 
 - Value: int (turns).

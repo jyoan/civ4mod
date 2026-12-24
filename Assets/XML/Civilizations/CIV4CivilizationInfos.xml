@@ -4803,6 +4803,10 @@
 					<bLeaderAvailability>1</bLeaderAvailability>
 				</Leader>
 				<Leader>
+					<LeaderName>LEADER_TEST_PERSONAL_UNION</LeaderName>
+					<bLeaderAvailability>1</bLeaderAvailability>
+				</Leader>
+				<Leader>
 					<LeaderName>LEADER_TEST_COLONY</LeaderName>
 					<bLeaderAvailability>1</bLeaderAvailability>
 				</Leader>

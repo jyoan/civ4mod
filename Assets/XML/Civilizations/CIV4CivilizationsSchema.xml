@@ -1475,6 +1475,19 @@
 		<element type="iCityGoldenAgePercent" minOccurs="0"/>
 		<element type="iEliminateGoldenAgePercent" minOccurs="0"/>
 	</ElementType>
+	<ElementType name="iMinRange" content="textOnly" dt:type="int"/>
+	<ElementType name="bPlayBoth" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bShareGold" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bShareBonuses" content="textOnly" dt:type="boolean"/>
+	<ElementType name="PersonalUnion" content="eltOnly">
+		<element type="CivilizationType" minOccurs="0"/>
+		<element type="LeaderType" minOccurs="0"/>
+		<element type="iRange" minOccurs="0"/>
+		<element type="iMinRange" minOccurs="0"/>
+		<element type="bPlayBoth" minOccurs="0"/>
+		<element type="bShareGold" minOccurs="0"/>
+		<element type="bShareBonuses" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="iTributeDemandTurns" content="textOnly" dt:type="int"/>
 	<ElementType name="iNonAggressionTurns" content="textOnly" dt:type="int"/>
 	<ElementType name="bProvokeWar" content="textOnly" dt:type="boolean"/>
@@ -2183,6 +2196,7 @@
 		<element type="bHumanCanBeVassal" minOccurs="0"/>
 		<element type="FoundingVassal" minOccurs="0"/>
 		<element type="FoundingOverlord" minOccurs="0"/>
+		<element type="PersonalUnion" minOccurs="0"/>
 		<element type="iTributeDemandTurns" minOccurs="0"/>
 		<element type="iNonAggressionTurns" minOccurs="0"/>
 		<element type="ProvokeWar" minOccurs="0"/>
