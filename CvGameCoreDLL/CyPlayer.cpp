@@ -2089,6 +2089,11 @@ int CyPlayer::getMarriageTurns(int /*PlayerTypes*/ ePlayer)
 	return (m_pPlayer && ePlayer > NO_PLAYER && ePlayer < MAX_PLAYERS) ? m_pPlayer->getMarriageTurns((PlayerTypes)ePlayer) : 0;
 }
 
+int CyPlayer::getFarthestVoyage()
+{
+	return (m_pPlayer ? m_pPlayer->getFarthestVoyage() : 0);
+}
+
 bool CyPlayer::isReexport()
 {
 	return m_pPlayer ? m_pPlayer->isReexport() : false;

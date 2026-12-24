@@ -98,6 +98,14 @@
 - 共通関数 `gainCircumnavigationMoves(pPlayer)`: そのプレイヤーのチームが 1 番目と同じ移動力のボーナスと通知（`TXT_KEY_MISC_YOU_CIRC_GLOBE`）を得る。
 - 例: `iOrder &gt; 1 and gainCircumnavigationMoves(pPlayer)`（XML では `&gt;`）。
 - プレイヤーごとに呼ばれるので、この志向を持つ 2 人のチームでは 2 回得る。
+- `PyOnFarthestVoyage`（2026-12-24 に追加。エンリケ航海王子のため）は自分の船が、首都からの距離の記録を伸ばした後（`CvUnit::move` から `CvPlayer::doFarthestVoyage`。ユニットの `OnMove` のすぐ後）で、名前は `pPlayer`・`eTrait`・`pUnit`（船）・`pPlot`・`iPercent`・`iOldPercent`（前の記録）。
+  - 距離は `plotDistance`（首都とタイル）を、地図の最大距離（`CvMap::maxPlotDistance`。左右がつながる地図では半周分）に対する % にしたもの（切り捨て）。大きさの違う地図でも同じ値を使える。標準の地図（84 × 52、左右がつながる）の最大距離は 72 タイル。
+  - 1% 以上伸びたときだけ呼ぶ。1 タイルで何 % か進むこともある（極小の地図など）ので、段階は `iOldPercent < 25 <= iPercent` の形で調べる（`Actions` なら `iVoyagePercent`）。
+  - 数えるのは海の領域のユニットの 1 歩ごと（作業船も。輸送されているユニット・瞬間移動は数えない）。首都がなければ数えない。
+  - 記録（`CvPlayer::m_iFarthestVoyage`、`CvPlayer` のブロックの `uiFlag` 9）は、このフックか `OnFarthestVoyage` の Action がある志向を持つ間だけ伸びる（`CvPlayer::hasTraitEvent`）。ゲーム中に志向を得ると 0 から始まり、遠くにいる船が次に動いたときに、まとめて達成する。プレイヤーに 1 つなので、2 つの志向で使うと、あとから得たほうは前の記録の続きになる。
+  - 首都が移っても、記録は残る。
+  - Python: `CyPlayer.getFarthestVoyage()`
+  - 検証: `TRAIT_TEST_VOYAGE`
 - 地図の条件は `CvGame::isCircumnavigationMap()` に分け、`circumnavigationAvailable()`（AI が狙うかの判定）は「まだ誰も達成していない」のまま。
 - 変更前のセーブで達成済みのゲームでは、誰が 1 番目か分からないので 2 番目以降は起きない。
 - 共通関数 `startGoldenAge(pPlayer)`: 通常の長さの黄金期を始める（進行中なら延びる。偉人は消費しない。長さの % は `PyOnPlayerEliminated` の項）。
@@ -375,6 +383,6 @@
 - ユニット・戦闘: `PyOnUnitBuilt`・`PyOnUnitKilled`・`PyOnUnitLost`・`PyOnUnitPromoted`・`PyOnPillage`・`PyOnPillaged`・`PyOnCombatWon`・`PyOnCombatLost`・`PyOnGreatPersonBorn`・`PyOnGoodyReceived`
 - 宗教・企業: `PyOnReligionFounded`・`PyOnReligionSpread`・`PyOnLastReligionClaimed`・`PyOnOtherReligionFounded`・`PyOnStateReligionChanged`・`PyOnCorporationFounded`・`PyOnCorporationSpread`
 - 技術・時代・社会制度: `PyOnTechAcquired`・`PyOnEraChanged`・`PyOnCivicChanged`・`PyOnAnarchyStart`・`PyOnAnarchyEnd`・`PyOnGoldenAgeStart`・`PyOnGoldenAgeEnd`・`PyOnImprovementChanged`
-- 外交: `PyOnWarDeclared`・`PyOnPeaceMade`・`PyOnFirstContact`・`PyOnVassalGained`・`PyOnVassalLost`・`PyOnBecameVassal`・`PyOnFreedFromMaster`・`PyOnPlayerEliminated`・`PyOnCircumnavigated`
+- 外交: `PyOnWarDeclared`・`PyOnPeaceMade`・`PyOnFirstContact`・`PyOnVassalGained`・`PyOnVassalLost`・`PyOnBecameVassal`・`PyOnFreedFromMaster`・`PyOnPlayerEliminated`・`PyOnCircumnavigated`・`PyOnFarthestVoyage`
 - 追加の手順は `CvEnums.h` の `TRAIT_PYHOOK_LIST` のコメントのとおり（表に 1 行、`CvTraitInterface.py` の `HOOK_ARGUMENTS`、Schema、呼ぶ場所）。
 

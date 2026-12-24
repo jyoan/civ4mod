@@ -1712,6 +1712,7 @@
 	<ElementType name="bCapitulated" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bBarbarian" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iChance" content="textOnly" dt:type="int"/>
+	<ElementType name="iVoyagePercent" content="textOnly" dt:type="int"/>
 	<ElementType name="iEveryTurns" content="textOnly" dt:type="int"/>
 	<ElementType name="iEveryTimes" content="textOnly" dt:type="int"/>
 	<ElementType name="iMaxTimes" content="textOnly" dt:type="int"/>
@@ -1773,6 +1774,7 @@
 		<element type="bAttacker"/>
 		<element type="bCapitulated"/>
 		<element type="bBarbarian"/>
+		<element type="iVoyagePercent"/>
 		<element type="CityCondition"/>
 		<element type="UnitCondition"/>
 		<element type="OpponentCondition"/>
@@ -1949,6 +1951,7 @@
 	<ElementType name="PyOnGoodyReceived" content="textOnly"/>
 	<ElementType name="PyOnOtherWonderBuilt" content="textOnly"/>
 	<ElementType name="PyOnCorporationSpread" content="textOnly"/>
+	<ElementType name="PyOnFarthestVoyage" content="textOnly"/>
 	<ElementType name="TraitInfo" content="eltOnly">
 		<!-- Basic -->
 		<element type="Type"/>
@@ -2245,6 +2248,7 @@
 		<element type="PyOnGoodyReceived" minOccurs="0"/>
 		<element type="PyOnOtherWonderBuilt" minOccurs="0"/>
 		<element type="PyOnCorporationSpread" minOccurs="0"/>
+		<element type="PyOnFarthestVoyage" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="TraitInfos" content="eltOnly">
 		<element type="TraitInfo" maxOccurs="*"/>
