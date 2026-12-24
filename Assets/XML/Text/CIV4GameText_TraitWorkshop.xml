@@ -3781,6 +3781,105 @@
 		<Japanese>&#22865;&#32004;&#65288;%s1&#12392;&#12398;&#25126;&#20105;&#65289;: %s2&#12364;&#12289;&#12371;&#12385;&#12425;&#12398;&#12418;&#12398;&#12395;&#12394;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRADE_MARRIAGE_STRING</Tag>
+		<English>Royal Marriage (%d1 [NUM1:Turn:Turns])</English>
+		<French>Royal Marriage (%d1 [NUM1:Turn:Turns])</French>
+		<German>Royal Marriage (%d1 [NUM1:Turn:Turns])</German>
+		<Italian>Royal Marriage (%d1 [NUM1:Turn:Turns])</Italian>
+		<Spanish>Royal Marriage (%d1 [NUM1:Turn:Turns])</Spanish>
+		<Japanese>&#23130;&#23035;&#65288;%d1 &#12479;&#12540;&#12531;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRADE_MARRIAGE</Tag>
+		<English>A Royal Marriage for %d1 [NUM1:Turn:Turns]. A War Between the Two Ends It. There Is No Second Marriage</English>
+		<French>A Royal Marriage for %d1 [NUM1:Turn:Turns]. A War Between the Two Ends It. There Is No Second Marriage</French>
+		<German>A Royal Marriage for %d1 [NUM1:Turn:Turns]. A War Between the Two Ends It. There Is No Second Marriage</German>
+		<Italian>A Royal Marriage for %d1 [NUM1:Turn:Turns]. A War Between the Two Ends It. There Is No Second Marriage</Italian>
+		<Spanish>A Royal Marriage for %d1 [NUM1:Turn:Turns]. A War Between the Two Ends It. There Is No Second Marriage</Spanish>
+		<Japanese>&#23130;&#23035;&#12434;&#32080;&#12406;&#65288;%d1 &#12479;&#12540;&#12531;&#65289;&#12290;&#12362;&#20114;&#12356;&#12364;&#25126;&#20105;&#12395;&#12394;&#12427;&#12392;&#32066;&#12431;&#12427;&#12290;&#21516;&#12376;&#25991;&#26126;&#12392;&#12399; 1 &#22238;&#12384;&#12369;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRADE_MARRIAGE_CITY</Tag>
+		<English>When it ends, %s1 inherits %s2 first (as things stand now)</English>
+		<French>When it ends, %s1 inherits %s2 first (as things stand now)</French>
+		<German>When it ends, %s1 inherits %s2 first (as things stand now)</German>
+		<Italian>When it ends, %s1 inherits %s2 first (as things stand now)</Italian>
+		<Spanish>When it ends, %s1 inherits %s2 first (as things stand now)</Spanish>
+		<Japanese>&#28288;&#26399;&#12395;&#12394;&#12427;&#12392;&#12289;%s1&#12364;&#12414;&#12378;%s2&#12434;&#32153;&#25215;&#12377;&#12427;&#65288;&#20170;&#12398;&#35211;&#36796;&#12415;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRADE_MARRIAGE_EXTINCTION</Tag>
+		<English>If the capital of %s2 is conquered, %s1 inherits all its other cities</English>
+		<French>If the capital of %s2 is conquered, %s1 inherits all its other cities</French>
+		<German>If the capital of %s2 is conquered, %s1 inherits all its other cities</German>
+		<Italian>If the capital of %s2 is conquered, %s1 inherits all its other cities</Italian>
+		<Spanish>If the capital of %s2 is conquered, %s1 inherits all its other cities</Spanish>
+		<Japanese>%s2&#12398;&#39318;&#37117;&#12364;&#24449;&#26381;&#12373;&#12428;&#12427;&#12392;&#12289;%s1&#12364;&#27531;&#12426;&#12398;&#37117;&#24066;&#12434;&#12377;&#12409;&#12390;&#32153;&#25215;&#12377;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_MARRIAGE_SIGNED</Tag>
+		<English>%s1 and %s2 have joined their houses in a royal marriage!</English>
+		<French>%s1 and %s2 have joined their houses in a royal marriage!</French>
+		<German>%s1 and %s2 have joined their houses in a royal marriage!</German>
+		<Italian>%s1 and %s2 have joined their houses in a royal marriage!</Italian>
+		<Spanish>%s1 and %s2 have joined their houses in a royal marriage!</Spanish>
+		<Japanese>%s1&#12392;%s2&#12364;&#23130;&#23035;&#12434;&#32080;&#12403;&#12414;&#12375;&#12383;&#65281;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_MARRIAGE_WAR</Tag>
+		<English>The war has ended the marriage between %s1 and %s2. Nothing is inherited</English>
+		<French>The war has ended the marriage between %s1 and %s2. Nothing is inherited</French>
+		<German>The war has ended the marriage between %s1 and %s2. Nothing is inherited</German>
+		<Italian>The war has ended the marriage between %s1 and %s2. Nothing is inherited</Italian>
+		<Spanish>The war has ended the marriage between %s1 and %s2. Nothing is inherited</Spanish>
+		<Japanese>&#25126;&#20105;&#12395;&#12424;&#12426;&#12289;%s1&#12392;%s2&#12398;&#23130;&#23035;&#12364;&#32066;&#12431;&#12426;&#12414;&#12375;&#12383;&#12290;&#32153;&#25215;&#12399;&#12354;&#12426;&#12414;&#12379;&#12435;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_MARRIAGE_CITY</Tag>
+		<English>By marriage, %s1 inherits %s2 from %s3!</English>
+		<French>By marriage, %s1 inherits %s2 from %s3!</French>
+		<German>By marriage, %s1 inherits %s2 from %s3!</German>
+		<Italian>By marriage, %s1 inherits %s2 from %s3!</Italian>
+		<Spanish>By marriage, %s1 inherits %s2 from %s3!</Spanish>
+		<Japanese>&#23130;&#23035;&#12395;&#12424;&#12426;&#12289;%s1&#12364;%s3&#12398;%s2&#12434;&#32153;&#25215;&#12375;&#12414;&#12375;&#12383;&#65281;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_MARRIAGE_EXTINCT</Tag>
+		<English>The ruling house of %s1 has died out! %s2 inherits its last %d3 [NUM3:city:cities]!</English>
+		<French>The ruling house of %s1 has died out! %s2 inherits its last %d3 [NUM3:city:cities]!</French>
+		<German>The ruling house of %s1 has died out! %s2 inherits its last %d3 [NUM3:city:cities]!</German>
+		<Italian>The ruling house of %s1 has died out! %s2 inherits its last %d3 [NUM3:city:cities]!</Italian>
+		<Spanish>The ruling house of %s1 has died out! %s2 inherits its last %d3 [NUM3:city:cities]!</Spanish>
+		<Japanese>%s1&#12398;&#29579;&#23478;&#12364;&#26029;&#32118;&#12375;&#12414;&#12375;&#12383;&#65281; %s2&#12364;&#27531;&#12426;&#12398; %d3 &#37117;&#24066;&#12434;&#32153;&#25215;&#12375;&#12414;&#12375;&#12383;&#65281;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_MARRIAGE_NOTHING</Tag>
+		<English>The marriage between %s1 and %s2 is over. There was no city to inherit</English>
+		<French>The marriage between %s1 and %s2 is over. There was no city to inherit</French>
+		<German>The marriage between %s1 and %s2 is over. There was no city to inherit</German>
+		<Italian>The marriage between %s1 and %s2 is over. There was no city to inherit</Italian>
+		<Spanish>The marriage between %s1 and %s2 is over. There was no city to inherit</Spanish>
+		<Japanese>%s1&#12392;%s2&#12398;&#23130;&#23035;&#12364;&#32066;&#12431;&#12426;&#12414;&#12375;&#12383;&#12290;&#32153;&#25215;&#12391;&#12365;&#12427;&#37117;&#24066;&#12399;&#12354;&#12426;&#12414;&#12379;&#12435;&#12391;&#12375;&#12383;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_MARRIAGE_LEFT</Tag>
+		<English>Royal Marriage: %d1 [NUM1:turn:turns] left</English>
+		<French>Royal Marriage: %d1 [NUM1:turn:turns] left</French>
+		<German>Royal Marriage: %d1 [NUM1:turn:turns] left</German>
+		<Italian>Royal Marriage: %d1 [NUM1:turn:turns] left</Italian>
+		<Spanish>Royal Marriage: %d1 [NUM1:turn:turns] left</Spanish>
+		<Japanese>&#23130;&#23035;: &#12354;&#12392; %d1 &#12479;&#12540;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_MARRIAGE</Tag>
+		<English>%D1: Our houses are joined by marriage</English>
+		<French>%D1: Our houses are joined by marriage</French>
+		<German>%D1: Our houses are joined by marriage</German>
+		<Italian>%D1: Our houses are joined by marriage</Italian>
+		<Spanish>%D1: Our houses are joined by marriage</Spanish>
+		<Japanese>%D1: &#25105;&#12293;&#12398;&#23478;&#12399;&#12289;&#23130;&#23035;&#12391;&#32080;&#12400;&#12428;&#12390;&#12356;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_USER_DIPLO_PROVOKE_WAR_DEFAULT</Tag>
 		<English>Provoke them into war. (THEY DECLARE WAR)</English>
 		<French>Provoke them into war. (THEY DECLARE WAR)</French>

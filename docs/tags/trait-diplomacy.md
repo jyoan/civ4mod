@@ -330,6 +330,35 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 - Python: `CvTraitInfo.isHireWarIgnoreAttitude()`・`getHireWarPriceModifier()`・`getHireWarMaxCities()`・`isHireWarCoastalOnly()`・`getHireWarGarrison()`・`getHireWarTurns()`・`isHireWarTotal()`、`CyPlayer.getHireWarPriceModifier()`・`getHireWarCitiesLeft(eHiredTeam, eTargetTeam)`
 - 検証: `TRAIT_TEST_HIRE_WAR`
 
+## `TraitInfo/Marriage`（`iTurns`・`AttitudeThreshold`・`iAttitudeChange`・`iMinCities`・`iMaxCities`・`bExtinction`・`iGarrison`）
+
+- ファイル: `CIV4TraitInfos.xml`（`HireWar` の次）
+- 2026-12-24（オーストリアの「汝は結婚せよ」）。Civ5 のオーストリアの、都市国家を金で併合する結婚外交を、「時間と友好で都市を継ぐ」形にした。外交の取引の画面の見出し「条約」に「婚姻（N ターン）」が増える。`iTurns` のほかはすべて省略可。
+- `iTurns`: 婚姻の長さ（標準の速度のターン数。成長の % で変わる）。1 以上でこの仕組みが有効になる。
+- `AttitudeThreshold`: AI がこちらとの婚姻に応じる態度（これ以上）。省略すると、激怒でなければ応じる。
+- `iAttitudeChange`: 婚姻中、お互いの態度に足す値。
+- `iMinCities`: 相手の都市がこの数以上のときだけ、婚姻と継承ができる（最低 2）。
+- `iMaxCities`: 満期に継承する都市の数。こちらの首都に近いものから。相手の首都は渡らない。0（既定）ならなし、-1 なら首都を除くすべて。
+- `bExtinction`: 断絶。婚姻中に相手の首都がほかの勢力（蛮族も）に征服されると、次のこちらのターンの始めに、相手の残りの都市をすべて継承する。相手が人間なら起きない（ゲームに負けてしまうため）。
+- `iGarrison`: 継承した都市ごとに付く守備のユニットの数（徴兵と同じ種類。人口は減らない）。
+- 婚姻は、志向を持つ側（継承する側）に記録する（`CvMarriage`・`CvPlayer::m_aMarriages`）。両方が志向を持てば、両方に記録され、お互いに継承する。
+- 1 つの文明とは 1 回だけ。戦争や継承で終わったあとも、もう結べない（終わった記録も残す）。同時にいくつでも結べる。
+- 結べないとき（`CvPlayer::canMarry`）: 戦争中、同じチーム、2 回目、相手の都市が足りない、都市 1 つの挑戦。技術は要らず、出会ったときから結べる（`canTradeWith` にも足した）。早すぎると感じたら、志向の `PrereqTech` か `ConditionalFreeTraits` で、技術のあとに持たせる。
+- 終わるとき（`doMarriages`。継承する側のターンの始め）: 満期、断絶、戦争（`CvTeam::declareWar` から `endMarriages`。継承なし）、永久同盟で同じチームになった、相手が滅びた。
+- 継承は取引の都市と同じ形で受け取る（建物は残り、反乱の期間はない。都市と周りの 8 タイルの相手の文化は消える）。断絶では首都を最後に受け取る（宮殿が何度も移らないように）。
+- 婚姻中も宣戦布告はできる（不可侵条約とは違う）。
+- AI:
+  - 応じるか（`CvPlayerAI::AI_marriageTrade`）: 戦争を計画している相手、最大の敵、激怒の相手は断る。相手が継承する側なら `AttitudeThreshold` も見る。見返りの金は求めない（取引の価値は 0）。
+  - 志向を持つ AI にとっての価値は、継承する見込みの都市の値段の半分（`AI_marriageTradeVal`）。人間はその分の金などを求められる。
+  - 志向を持つ AI は、1 ターンに 1/10 の確率で、結べる相手に持ちかける（`AI_doMarriageDiplo`。`AI_doDiplo` から）。人間には、取引できる範囲の金（持参金）を付けて「取引の提案」の画面で。間隔は防衛協定の `ContactDelay`。
+  - 志向を持つ AI は、婚姻中の相手に戦争を仕掛けない（`AI_startWarVal` が 0）。
+- 画面: 取引の項目のマウスオーバーに、いま継承する見込みの都市と断絶の説明（`setMarriageCityHelp`。知らない都市の名前は出さない）。指導者名のマウスオーバーに「婚姻: あと N ターン」（`setMarriageHelp`）、態度の内訳に「我々の家は、婚姻で結ばれている」。婚姻・継承・断絶・破談は、両方を知るプレイヤーへのメッセージとリプレイ。
+- 取引の品目は `TRADE_MARRIAGE`（`TRADE_NON_AGGRESSION` の次）。取引（`CvDeal`）には何も残らない。金や技術と一緒に取引できる。
+- コード: `CvMarriage.cpp`。セーブ: `CvPlayer` のブロックの `uiFlag=8`。
+- 説明文: `TXT_KEY_TRAIT_MARRIAGE*`・`TXT_KEY_TRADE_MARRIAGE*`・`TXT_KEY_MISC_MARRIAGE_*`・`TXT_KEY_MISC_ATTITUDE_MARRIAGE`。
+- Python: `CvTraitInfo.getMarriageTurns()`・`getMarriageAttitudeThreshold()`・`getMarriageAttitudeChange()`・`getMarriageMinCities()`・`getMarriageMaxCities()`・`isMarriageExtinction()`・`getMarriageGarrison()`、`CyPlayer.canMarry(ePlayer)`・`isMarried(ePlayer)`・`getMarriageTurns(ePlayer)`、`TradeableItems.TRADE_MARRIAGE`
+- 検証: `TRAIT_TEST_MARRIAGE`
+
 ## `TraitInfo/Liberation`（`iGreatGenerals`・`iAttitudeChange`）
 
 - ファイル: `CIV4TraitInfos.xml`

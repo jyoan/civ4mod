@@ -28,6 +28,16 @@ struct CvHireWar
 	int iCitiesLeft;		// that still go to the player, -1: all
 };
 
+// Marriage of the traits (added by Trait Workshop, CvMarriage.cpp): the player inherits from eSpouse. Saved, also when it is over
+struct CvMarriage
+{
+	TraitTypes eTrait;		// the trait with the terms
+	PlayerTypes eSpouse;
+	int iStartTurn;
+	bool bActive;
+	bool bExtinct;			// the capital of eSpouse was conquered: the heir gets everything at the start of its turn
+};
+
 typedef std::list<CvTalkingHeadMessage> CvMessageQueue;
 typedef std::list<CvPopupInfo*> CvPopupQueue;
 typedef std::list<CvDiploParameters*> CvDiploQueue;
@@ -449,6 +459,20 @@ public:
 	bool isPromisedCity(const CvCity* pCity) const;
 	int getHireWarCitiesLeft(TeamTypes eHired, TeamTypes eTarget) const;	// Exposed to Python: 0 without a contract, -1 all
 	const std::vector<CvHireWar>& getHireWars() const;
+	// Marriage of the traits (added by Trait Workshop, CvMarriage.cpp)
+	TraitTypes getMarriageTrait() const;	// NO_TRAIT if none
+	const CvMarriage* getMarriage(PlayerTypes eSpouse) const;	// the one that lets this player inherit, NULL if none
+	bool canInheritByMarriage(PlayerTypes ePlayer) const;
+	bool canMarry(PlayerTypes ePlayer) const;				// Exposed to Python
+	bool isMarried(PlayerTypes ePlayer) const;				// Exposed to Python
+	int getMarriageTurns(PlayerTypes ePlayer) const;		// Exposed to Python: left, or of a marriage made now
+	int getMarriageAttitude(PlayerTypes ePlayer) const;
+	CvCity* getMarriageCity(PlayerTypes eSpouse, bool bCapital) const;
+	void startMarriage(PlayerTypes eSpouse);
+	void endMarriages(TeamTypes eTeam);
+	void startExtinctions();
+	void inheritCities(const CvMarriage& kMarriage, bool bAll);
+	void doMarriages();
 	bool isConquestStateReligion() const;		// Exposed to Python (added by Trait Workshop)
 	bool isConquestReligionBuilding(SpecialBuildingTypes eSpecialBuilding) const;	// Exposed to Python (added by Trait Workshop)
 	bool isNoTechCivic(CivicTypes eCivic) const;	// Exposed to Python (added by Trait Workshop)
@@ -1638,6 +1662,7 @@ protected:
 	int m_iPeaceAngerTimes100;
 	CvActionRecordList m_kActionRecords;	// added by Trait Workshop: the counts of the Actions (CvActions.cpp)
 	std::vector<CvHireWar> m_aHireWars;	// added by Trait Workshop: the contracts of HireWar of the traits (CvWarDiplomacy.cpp)
+	std::vector<CvMarriage> m_aMarriages;	// added by Trait Workshop: Marriage of the traits (CvMarriage.cpp)
 	int m_iNumUnitsKilled;		// added by Trait Workshop: iMinUnitsKilled of ConditionalFreeTraits
 	int m_iNumCitiesConquered;	// added by Trait Workshop: iMinCitiesConquered of ConditionalFreeTraits
 	int m_iRevolutionAnarchyTurns;	// added by Trait Workshop: anarchy turns from changes of civics or religion in this anarchy (iAnarchyGoldenAgePercent)

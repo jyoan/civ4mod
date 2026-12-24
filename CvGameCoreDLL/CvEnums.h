@@ -1843,6 +1843,7 @@ enum TradeableItems						// Exposed to Python
 	TRADE_CIVIC,
 	TRADE_RELIGION,
 	TRADE_NON_AGGRESSION,	// iNonAggressionTurns of the traits (added by Trait Workshop). At the end: the saved deals hold the numbers
+	TRADE_MARRIAGE,	// Marriage of the traits (added by Trait Workshop)
 
 #ifdef _USRDLL
 	NUM_TRADEABLE_HEADINGS,

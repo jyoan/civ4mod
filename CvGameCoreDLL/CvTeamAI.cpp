@@ -1026,6 +1026,12 @@ int CvTeamAI::AI_startWarVal(TeamTypes eTeam, bool bIgnoreCloseness) const
 	}	
 	iValue /= iMaxCultureVictoryAdjustment;
 
+	// Marriage of the traits (added by Trait Workshop): the heir waits for its city and starts no war
+	if (isMarriageHeir(eTeam))
+	{
+		return 0;
+	}
+
 	return iValue;
 }
 

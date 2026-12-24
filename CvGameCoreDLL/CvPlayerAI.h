@@ -83,6 +83,10 @@ public:
 	void AI_doLendLease();	// added by Trait Workshop
 	void AI_doNonAggressionDiplo(PlayerTypes ePlayer, bool* abContacted);	// added by Trait Workshop (CvWarDiplomacy.cpp)
 	void AI_doHireWarDiplo(PlayerTypes ePlayer);	// added by Trait Workshop (CvWarDiplomacy.cpp)
+	// Marriage of the traits (added by Trait Workshop, CvMarriage.cpp)
+	int AI_marriageTradeVal(PlayerTypes ePlayer) const;
+	DenialTypes AI_marriageTrade(PlayerTypes ePlayer) const;
+	void AI_doMarriageDiplo(PlayerTypes ePlayer, bool* abContacted);
 
 	bool AI_acceptUnit(CvUnit* pUnit) const;
 	bool AI_captureUnit(UnitTypes eUnit, CvPlot* pPlot) const;

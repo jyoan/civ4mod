@@ -5608,6 +5608,13 @@ public:
 	int getHireWarGarrison() const;					// Exposed to Python: HireWar/iGarrison (added by Trait Workshop)
 	int getHireWarTurns() const;					// Exposed to Python: HireWar/iTurns (added by Trait Workshop)
 	bool isHireWarTotal() const;					// Exposed to Python: HireWar/bTotalWar (added by Trait Workshop)
+	int getMarriageTurns() const;					// Exposed to Python: Marriage/iTurns (added by Trait Workshop)
+	int getMarriageAttitudeThreshold() const;		// Exposed to Python: Marriage/AttitudeThreshold (added by Trait Workshop)
+	int getMarriageAttitudeChange() const;			// Exposed to Python: Marriage/iAttitudeChange (added by Trait Workshop)
+	int getMarriageMinCities() const;				// Exposed to Python: Marriage/iMinCities (added by Trait Workshop)
+	int getMarriageMaxCities() const;				// Exposed to Python: Marriage/iMaxCities (added by Trait Workshop)
+	bool isMarriageExtinction() const;				// Exposed to Python: Marriage/bExtinction (added by Trait Workshop)
+	int getMarriageGarrison() const;				// Exposed to Python: Marriage/iGarrison (added by Trait Workshop)
 	int getGoldInterestPercent() const;				// Exposed to Python
 	int getGoldInterestMax() const;					// Exposed to Python
 	int getDebtTurns() const;						// Exposed to Python: iDebtTurns (added by Trait Workshop)
@@ -6142,6 +6149,13 @@ protected:
 	int m_iHireWarGarrison;					// added by Trait Workshop
 	int m_iHireWarTurns;					// added by Trait Workshop
 	bool m_bHireWarTotal;					// added by Trait Workshop
+	int m_iMarriageTurns;					// added by Trait Workshop
+	int m_iMarriageAttitudeThreshold;		// added by Trait Workshop: AttitudeTypes
+	int m_iMarriageAttitudeChange;			// added by Trait Workshop
+	int m_iMarriageMinCities;				// added by Trait Workshop
+	int m_iMarriageMaxCities;				// added by Trait Workshop: -1 for all
+	bool m_bMarriageExtinction;				// added by Trait Workshop
+	int m_iMarriageGarrison;				// added by Trait Workshop
 
 	int m_iGoldInterestPercent;
 	int m_iGoldInterestMax;

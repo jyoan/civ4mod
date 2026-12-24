@@ -1298,6 +1298,7 @@ void CyEnumsPythonInterface()
 		.value("TRADE_CIVIC", TRADE_CIVIC)
 		.value("TRADE_RELIGION", TRADE_RELIGION)
 		.value("TRADE_NON_AGGRESSION", TRADE_NON_AGGRESSION)	// added by Trait Workshop
+		.value("TRADE_MARRIAGE", TRADE_MARRIAGE)	// added by Trait Workshop
 		.value("NUM_TRADEABLE_HEADINGS", NUM_TRADEABLE_HEADINGS)
 		.value("NUM_TRADEABLE_ITEMS", NUM_TRADEABLE_ITEMS)
 		;

@@ -3288,4 +3288,31 @@
 		<Spanish>Test Civic (Hired Wars)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#38599;&#12387;&#12383;&#25126;&#20105;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_MARRIAGE</Tag>
+		<English>Test Trait (Royal Marriage)</English>
+		<French>Test Trait (Royal Marriage)</French>
+		<German>Test Trait (Royal Marriage)</German>
+		<Italian>Test Trait (Royal Marriage)</Italian>
+		<Spanish>Test Trait (Royal Marriage)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#23130;&#23035;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_MARRIAGE_SHORT</Tag>
+		<English>Marriage</English>
+		<French>Marriage</French>
+		<German>Marriage</German>
+		<Italian>Marriage</Italian>
+		<Spanish>Marriage</Spanish>
+		<Japanese>&#23130;&#23035;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_MARRIAGE</Tag>
+		<English>Test Civic (Royal Marriage)</English>
+		<French>Test Civic (Royal Marriage)</French>
+		<German>Test Civic (Royal Marriage)</German>
+		<Italian>Test Civic (Royal Marriage)</Italian>
+		<Spanish>Test Civic (Royal Marriage)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#23130;&#23035;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

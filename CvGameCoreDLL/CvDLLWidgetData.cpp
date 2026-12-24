@@ -3407,6 +3407,7 @@ void CvDLLWidgetData::parseContactCivHelp(CvWidgetDataStruct &widgetDataStruct, 
 
 			szBuffer.append(gDLL->getText("TXT_KEY_MISC_CTRL_TRADE"));
 			GAMETEXT.setHireWarHelp(szBuffer, GET_PLAYER((PlayerTypes)widgetDataStruct.m_iData1).getTeam());	// added by Trait Workshop
+			GAMETEXT.setMarriageHelp(szBuffer, (PlayerTypes)widgetDataStruct.m_iData1);	// added by Trait Workshop
 		}
 		else
 		{
@@ -3710,6 +3711,11 @@ void CvDLLWidgetData::parseTradeItem(CvWidgetDataStruct &widgetDataStruct, CvWSt
 			break;
 		case TRADE_NON_AGGRESSION:	// added by Trait Workshop
 			szBuffer.append(gDLL->getText("TXT_KEY_TRADE_NON_AGGRESSION", GET_PLAYER(eWhoFrom).getNonAggressionTurns(eWhoTo)));
+			break;
+		case TRADE_MARRIAGE:	// added by Trait Workshop
+			szBuffer.append(gDLL->getText("TXT_KEY_TRADE_MARRIAGE", GET_PLAYER(eWhoFrom).getMarriageTurns(eWhoTo)));
+			GAMETEXT.setMarriageCityHelp(szBuffer, eWhoFrom, eWhoTo);
+			GAMETEXT.setMarriageCityHelp(szBuffer, eWhoTo, eWhoFrom);
 			break;
 		}
 

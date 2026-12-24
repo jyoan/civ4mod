@@ -2073,6 +2073,22 @@ int CyPlayer::getHireWarCitiesLeft(int /*TeamTypes*/ eHired, int /*TeamTypes*/ e
 	return m_pPlayer ? m_pPlayer->getHireWarCitiesLeft((TeamTypes)eHired, (TeamTypes)eTarget) : 0;
 }
 
+// Marriage of the traits (added by Trait Workshop)
+bool CyPlayer::canMarry(int /*PlayerTypes*/ ePlayer)
+{
+	return (m_pPlayer && ePlayer > NO_PLAYER && ePlayer < MAX_PLAYERS) ? m_pPlayer->canMarry((PlayerTypes)ePlayer) : false;
+}
+
+bool CyPlayer::isMarried(int /*PlayerTypes*/ ePlayer)
+{
+	return (m_pPlayer && ePlayer > NO_PLAYER && ePlayer < MAX_PLAYERS) ? m_pPlayer->isMarried((PlayerTypes)ePlayer) : false;
+}
+
+int CyPlayer::getMarriageTurns(int /*PlayerTypes*/ ePlayer)
+{
+	return (m_pPlayer && ePlayer > NO_PLAYER && ePlayer < MAX_PLAYERS) ? m_pPlayer->getMarriageTurns((PlayerTypes)ePlayer) : 0;
+}
+
 bool CyPlayer::isReexport()
 {
 	return m_pPlayer ? m_pPlayer->isReexport() : false;

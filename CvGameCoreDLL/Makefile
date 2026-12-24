@@ -116,6 +116,7 @@ OBJS = \
 	$(INTDIR)\CvMap.obj \
 	$(INTDIR)\CvMapGenerator.obj \
 	$(INTDIR)\CvMapWrap.obj \
+	$(INTDIR)\CvMarriage.obj \
 	$(INTDIR)\CvMessageControl.obj \
 	$(INTDIR)\CvMessageData.obj \
 	$(INTDIR)\CvPlayer.obj \

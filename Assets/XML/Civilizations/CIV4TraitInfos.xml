@@ -2768,6 +2768,20 @@
 				<bTotalWar>1</bTotalWar>
 			</HireWar>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_MARRIAGE</Type>
+			<Description>TXT_KEY_TRAIT_TEST_MARRIAGE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_MARRIAGE_SHORT</ShortDescription>
+			<Marriage>
+				<iTurns>7</iTurns>
+				<AttitudeThreshold>ATTITUDE_CAUTIOUS</AttitudeThreshold>
+				<iAttitudeChange>4</iAttitudeChange>
+				<iMinCities>3</iMinCities>
+				<iMaxCities>2</iMaxCities>
+				<bExtinction>1</bExtinction>
+				<iGarrison>3</iGarrison>
+			</Marriage>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

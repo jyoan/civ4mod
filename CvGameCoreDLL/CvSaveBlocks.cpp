@@ -87,6 +87,7 @@ void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 	m_kActionRecords.clear();	// added by Trait Workshop
 	m_iNumUnitsKilled = 0;
 	m_aHireWars.clear();	// HireWar of the traits (added by Trait Workshop)
+	m_aMarriages.clear();	// Marriage of the traits (added by Trait Workshop)
 	m_iNumCitiesConquered = 0;
 	m_eLastConqueror = NO_PLAYER;
 	m_iRandomBasicTraitTurn = -1;
@@ -251,7 +252,7 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 7;
+	uint uiFlag = 8;
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Traits given during the game (FreeTraits, ConditionalFreeTraits, temporary and random traits, the counters)
@@ -349,6 +350,17 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 		pStream->Write((int)m_aHireWars[iI].eTarget);
 		pStream->Write(m_aHireWars[iI].iStartTurn);
 		pStream->Write(m_aHireWars[iI].iCitiesLeft);
+	}
+
+	// The marriages of the traits, also the ones that are over (uiFlag 8)
+	pStream->Write((int)m_aMarriages.size());
+	for (iI = 0; iI < (int)m_aMarriages.size(); iI++)
+	{
+		pStream->Write((int)m_aMarriages[iI].eTrait);
+		pStream->Write((int)m_aMarriages[iI].eSpouse);
+		pStream->Write(m_aMarriages[iI].iStartTurn);
+		pStream->Write(m_aMarriages[iI].bActive);
+		pStream->Write(m_aMarriages[iI].bExtinct);
 	}
 }
 
@@ -484,6 +496,26 @@ void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
 			pStream->Read(&kHireWar.iStartTurn);
 			pStream->Read(&kHireWar.iCitiesLeft);
 			m_aHireWars.push_back(kHireWar);
+		}
+	}
+
+	// The marriages of the traits
+	if (uiFlag > 7)
+	{
+		int iNumMarriages = 0;
+		CvMarriage kMarriage;
+
+		pStream->Read(&iNumMarriages);
+		for (iI = 0; iI < iNumMarriages; iI++)
+		{
+			pStream->Read(&iValue);
+			kMarriage.eTrait = (TraitTypes)iValue;
+			pStream->Read(&iValue);
+			kMarriage.eSpouse = (PlayerTypes)iValue;
+			pStream->Read(&kMarriage.iStartTurn);
+			pStream->Read(&kMarriage.bActive);
+			pStream->Read(&kMarriage.bExtinct);
+			m_aMarriages.push_back(kMarriage);
 		}
 	}
 

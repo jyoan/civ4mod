@@ -1497,6 +1497,16 @@
 		<element type="iTurns" minOccurs="0"/>
 		<element type="bTotalWar" minOccurs="0"/>
 	</ElementType>
+	<ElementType name="bExtinction" content="textOnly" dt:type="boolean"/>
+	<ElementType name="Marriage" content="eltOnly">
+		<element type="iTurns"/>
+		<element type="AttitudeThreshold" minOccurs="0"/>
+		<element type="iAttitudeChange" minOccurs="0"/>
+		<element type="iMinCities" minOccurs="0"/>
+		<element type="iMaxCities" minOccurs="0"/>
+		<element type="bExtinction" minOccurs="0"/>
+		<element type="iGarrison" minOccurs="0"/>
+	</ElementType>
 	<!-- Trait tags: Barbarians and exploration -->
 	<ElementType name="bAlly" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bVision" content="textOnly" dt:type="boolean"/>
@@ -2172,6 +2182,7 @@
 		<element type="iNonAggressionTurns" minOccurs="0"/>
 		<element type="ProvokeWar" minOccurs="0"/>
 		<element type="HireWar" minOccurs="0"/>
+		<element type="Marriage" minOccurs="0"/>
 		<!-- Barbarians and exploration -->
 		<element type="Barbarian" minOccurs="0"/>
 		<element type="ExplorationRewards" minOccurs="0"/>

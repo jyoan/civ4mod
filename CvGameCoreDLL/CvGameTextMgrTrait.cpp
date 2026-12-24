@@ -864,6 +864,36 @@ void CvGameTextMgr::parseTraitTerritoryEffects(CvWStringBuffer& szHelpString, Tr
 		}
 	}
 
+	// Marriage (added by Trait Workshop)
+	if (kTrait.getMarriageTurns() > 0)
+	{
+		if (kTrait.getMarriageAttitudeThreshold() != NO_ATTITUDE)
+		{
+			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_MARRIAGE_ATTITUDE", kTrait.getMarriageTurns(), GC.getAttitudeInfo((AttitudeTypes)kTrait.getMarriageAttitudeThreshold()).getTextKeyWide()));
+		}
+		else
+		{
+			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_MARRIAGE", kTrait.getMarriageTurns()));
+		}
+		if (kTrait.getMarriageAttitudeChange() != 0)
+		{
+			appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_MARRIAGE_ATTITUDE_CHANGE", kTrait.getMarriageAttitudeChange()));
+		}
+		if (kTrait.getMarriageMaxCities() != 0)
+		{
+			appendTraitLine(szHelpString, CvWString(L"  ") + ((kTrait.getMarriageMaxCities() < 0) ? gDLL->getText("TXT_KEY_TRAIT_MARRIAGE_ALL_CITIES") : gDLL->getText("TXT_KEY_TRAIT_MARRIAGE_CITIES", kTrait.getMarriageMaxCities(), std::max(2, kTrait.getMarriageMinCities()))));
+		}
+		if (kTrait.isMarriageExtinction())
+		{
+			appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_MARRIAGE_EXTINCTION"));
+		}
+		if (kTrait.getMarriageGarrison() > 0)
+		{
+			appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_MARRIAGE_GARRISON", kTrait.getMarriageGarrison()));
+		}
+		appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_MARRIAGE_WAR"));
+	}
+
 	// bBarbarianAlly (added by Trait Workshop)
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_ALLY", kTrait.isBarbarianAlly());
 

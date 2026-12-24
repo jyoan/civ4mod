@@ -898,6 +898,10 @@ bool CvDeal::startTrade(TradeData trade, PlayerTypes eFromPlayer, PlayerTypes eT
 		bSave = startNonAggression(trade, eFromPlayer, eToPlayer);
 		break;
 
+	case TRADE_MARRIAGE:	// added by Trait Workshop: the heir keeps it, not the deal
+		GET_PLAYER(eFromPlayer).startMarriage(eToPlayer);
+		break;
+
 	default:
 		FAssert(false);
 		break;
@@ -1148,6 +1152,7 @@ bool CvDeal::isDual(TradeableItems eItem, bool bExcludePeace)
 	case TRADE_DEFENSIVE_PACT:
 	case TRADE_PERMANENT_ALLIANCE:
 	case TRADE_NON_AGGRESSION:	// added by Trait Workshop
+	case TRADE_MARRIAGE:	// added by Trait Workshop
 		return true;
 	case TRADE_PEACE_TREATY:
 		return (!bExcludePeace);
@@ -1166,6 +1171,7 @@ bool CvDeal::hasData(TradeableItems eItem)
 		eItem != TRADE_DEFENSIVE_PACT &&
 		eItem != TRADE_PERMANENT_ALLIANCE &&
 		eItem != TRADE_NON_AGGRESSION &&	// added by Trait Workshop
+		eItem != TRADE_MARRIAGE &&	// added by Trait Workshop
 		eItem != TRADE_PEACE_TREATY);
 }
 
