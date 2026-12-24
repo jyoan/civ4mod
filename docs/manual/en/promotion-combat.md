@@ -38,6 +38,7 @@ All of these values are in percent (int).
 | Tag | Meaning |
 |---|---|
 | `iOtherReligion` | The owner has a state religion and the civilization of the opponent has a different one. No state religion also counts as different, so it works against barbarians. |
+| `iBarbarian` (v3) | The opponent is a barbarian (animals too). It is added to the bonus against barbarians of the difficulty level. |
 | `iStateReligionCityAttack` | Attacking a city where the owner's state religion has spread. It is a city attack modifier (the same place as `iCityAttack`). Nothing happens if the owner has no state religion. |
 | `iConqueredCityAttack` | Attacking a city whose original owner (the civilization that founded it) is not its present owner. It is a city attack modifier. It works for a city that was founded by you and taken from you, and also for a city taken by other civilizations in their war. |
 | `iStrongerEnemy` | The opponent is a civilization with greater military power than the owner (the power shown in the game information screen). A team of barbarians does not count. |

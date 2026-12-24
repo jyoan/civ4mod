@@ -4933,6 +4933,19 @@
 			</CombatPromotions>
 			<Button>,Art/Interface/Buttons/Promotions/Combat1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,8,2</Button>
 		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_TEST_BARBARIAN</Type>
+			<Description>TXT_KEY_PROMOTION_TEST_BARBARIAN</Description>
+			<ConditionalCombat>
+				<iBarbarian>45</iBarbarian>
+			</ConditionalCombat>
+			<CombatSpoils>
+				<iCapturePercent>40</iCapturePercent>
+				<CapturePrereqTech>TECH_HORSEBACK_RIDING</CapturePrereqTech>
+				<iBarbarianCapturePercent>80</iBarbarianCapturePercent>
+			</CombatSpoils>
+			<Button>,Art/Interface/Buttons/Promotions/Combat2.dds,Art/Interface/Buttons/Promotions_Atlas.dds,1,6</Button>
+		</PromotionInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<PromotionInfo>
 			<Type>PROMOTION_BUSHIDO</Type>

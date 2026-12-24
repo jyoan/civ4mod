@@ -79,6 +79,8 @@
 | `iGoldStealMax` | 整数 | `iGoldStealPercent` で奪う最大額。0 なら上限なし。 |
 | `iHealPercent` | 整数（%） | 勝利したときに回復するダメージ。 |
 | `iCapturePercent` | 整数（%） | 倒したユニットと同じ種類のユニットを、勝者のタイルに新しく作る確率。 |
+| `iBarbarianCapturePercent`（v3） | 整数（%） | 倒したのが蛮族のユニットのとき、`iCapturePercent` に足す確率。動物は捕獲しない。 |
+| `CapturePrereqTech`（v3） | 技術 | この昇進の `iCapturePercent` は、持ち主のチームがこの技術を得てから働く。`iBarbarianCapturePercent` には関係しない。 |
 | `CostCommercePercents` | `<iCommerce>` を金・研究・文化・諜報の順に | 倒したユニットの種類の生産コスト（ゲーム速度の `iTrainPercent` をかける）のこの % を、その商業として得る。金は国庫、研究は研究中の技術、文化は首都、諜報は倒したユニットの文明への諜報ポイント（蛮族には捨てる）。作れないユニット（動物）からは得ない。 |
 | `iExperiencePercent` | 整数（%） | 倒したユニットの経験値のこの % を得る。 |
 | `bUpgradeToLoser` | 0/1 | 倒したユニットのユニットクラスが、自分のアップグレードの線の先（何段先でも）にあれば、そのクラスの自分の文明のユニットに変わる。資金・前提の技術・資源は要らず、ターンも終わらない。昇進・経験値・ダメージ・移動力は引き継ぐ。 |

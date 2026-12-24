@@ -2861,6 +2861,8 @@ void CvPlayer::doTurn()
 
 	doEspionagePoints();
 
+	updateProductionTargets();	// ProductionTransfer of the processes (added by Trait Workshop)
+
 	for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 	{
 		pLoopCity->doTurn();
@@ -6071,7 +6073,7 @@ bool CvPlayer::canMaintain(ProcessTypes eProcess, bool bContinue) const
 	}
 
 	// PrereqOrTraits of the process (added by Trait Workshop)
-	if (getLeaderType() == NO_LEADER ? !GC.getProcessInfo(eProcess).getPrereqOrTraitsVector().empty() : !hasPrereqOrTrait(GC.getProcessInfo(eProcess).getPrereqOrTraitsVector()))
+	if (!isProcessTraitAllowed(eProcess))
 	{
 		return false;
 	}

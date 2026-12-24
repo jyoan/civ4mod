@@ -1588,6 +1588,8 @@
 	<ElementType name="bAtWar" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bAtPeace" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bDefensiveWar" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bOutmatched" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bInvaded" content="textOnly" dt:type="boolean"/>
 	<ElementType name="StateReligion" content="textOnly"/>
 	<ElementType name="bNoStateReligion" content="textOnly" dt:type="boolean"/>
 	<ElementType name="EraMin" content="textOnly"/>
@@ -1614,6 +1616,8 @@
 		<element type="bAtWar" minOccurs="0"/>
 		<element type="bAtPeace" minOccurs="0"/>
 		<element type="bDefensiveWar" minOccurs="0"/>
+		<element type="bOutmatched" minOccurs="0"/>
+		<element type="bInvaded" minOccurs="0"/>
 		<element type="StateReligion" minOccurs="0"/>
 		<element type="bNoStateReligion" minOccurs="0"/>
 		<element type="EraMin" minOccurs="0"/>
@@ -1742,6 +1746,8 @@
 		<element type="bAtWar"/>
 		<element type="bAtPeace"/>
 		<element type="bDefensiveWar"/>
+		<element type="bOutmatched"/>
+		<element type="bInvaded"/>
 		<element type="StateReligion"/>
 		<element type="bNoStateReligion"/>
 		<element type="EraMin"/>

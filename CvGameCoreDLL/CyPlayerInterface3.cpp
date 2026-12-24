@@ -32,5 +32,7 @@ void CyPlayerPythonInterface3(python::class_<CyPlayer>& x)
 		.def("provokeWar", &CyPlayer::provokeWar, "void (int eTarget) - the AI eTarget declares war on the player if canProvokeWar allows it")
 		.def("getProvokeWarOptionKey", &CyPlayer::getProvokeWarOptionKey, "wstring () - the text key of the option of the talk for ProvokeWar")
 		.def("getSmuggledBonus", &CyPlayer::getSmuggledBonus, "int (int (BonusTypes) eBonus) - the number of the resource brought home by the missions with SmuggleBonuses")
+		.def("getProductionTransferPercent", &CyPlayer::getProductionTransferPercent, "int (int /*ProcessTypes*/ iProcess) - the % of the production that a city sends with the process now (added by Trait Workshop)")
+		.def("isProcessTraitAllowed", &CyPlayer::isProcessTraitAllowed, "bool (int /*ProcessTypes*/ iProcess) - PrereqOrTraits of the process (added by Trait Workshop)")
 		;
 }

@@ -126,6 +126,9 @@
   - `bAtWar`（蛮族・小文明以外のどこかと交戦中。チーム単位）
   - `bAtPeace`（交戦していない）
   - `bDefensiveWar`（自分のチームに宣戦してきた、蛮族・小文明以外のチームと交戦中。宣戦した側の記録 `CvTeam::isAtDefensiveWar` は `docs/tags/trait-diplomacy.md` の `iDenounceAttitudeChange`。2026-11-28、チャーチル用）
+  - `bOutmatched`（交戦中の文明（蛮族・小文明は除く）の軍事力の合計が、属国を含む自分のチームの軍事力より上。軍事力はゲーム情報の画面の値で、敵の側は属国も 1 チームずつ足す。`CvTeam::isOutmatchedInWar`。2026-12-24、チャーチル用）
+  - `bInvaded`（交戦中の文明（蛮族・小文明は除く）の、戦える陸のユニットが、自分のチームの領土の陸のタイルにいる。船に乗っているユニットと、労働者・斥候でも戦闘力のないものは数えない。`CvTeam::isInvaded`。2026-12-24、チャーチル用）
+  - `bOutmatched`・`bInvaded` は、軍事力やユニットの位置が変わるたびには判定しない（`PrereqBonus` と同じく、ターンの初めと、ほかの条件を判定し直すとき）。反映は最大 1 ターン遅れる。Python は `CyTeam.isOutmatchedInWar()`・`isInvaded()`
   - `StateReligion`（その宗教が国教）
   - `bNoStateReligion`（国教なし）
   - `EraMin` / `EraMax`（そのプレイヤーの今の時代が範囲内）

@@ -2773,6 +2773,15 @@
 		<Japanese>[ICON_BULLET]&#24179;&#22320;: %D1%%</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_COMBAT_PLOT_BARBARIAN_MOD</Tag>
+		<English>[ICON_BULLET]%D1%% vs. Barbarians</English>
+		<French>[ICON_BULLET]%D1%% vs. Barbarians</French>
+		<German>[ICON_BULLET]%D1%% vs. Barbarians</German>
+		<Italian>[ICON_BULLET]%D1%% vs. Barbarians</Italian>
+		<Spanish>[ICON_BULLET]%D1%% vs. Barbarians</Spanish>
+		<Japanese>[ICON_BULLET]&#23550;&#34542;&#26063;: %D1%%</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_COMBAT_PLOT_ATTACK_FROM_MOD</Tag>
 		<English>[ICON_BULLET]%D1%% Attacking from Terrain</English>
 		<French>[ICON_BULLET]%D1%% Attacking from Terrain</French>
@@ -3788,5 +3797,122 @@
 		<Italian>A Free Citizen can work here (%d1 of %d2 at work)</Italian>
 		<Spanish>A Free Citizen can work here (%d1 of %d2 at work)</Spanish>
 		<Japanese>&#28961;&#20767;&#12398;&#24066;&#27665;&#12364;&#20685;&#12369;&#12427;&#12479;&#12452;&#12523;&#65288;%d2&#20154;&#12398;&#12358;&#12385;%d1&#20154;&#12364;&#20316;&#26989;&#20013;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROCESS_TRANSFERS</Tag>
+		<English>[ICON_BULLET]Sends %d1%% of the %F2 to another of your cities, which you choose</English>
+		<French>[ICON_BULLET]Sends %d1%% of the %F2 to another of your cities, which you choose</French>
+		<German>[ICON_BULLET]Sends %d1%% of the %F2 to another of your cities, which you choose</German>
+		<Italian>[ICON_BULLET]Sends %d1%% of the %F2 to another of your cities, which you choose</Italian>
+		<Spanish>[ICON_BULLET]Sends %d1%% of the %F2 to another of your cities, which you choose</Spanish>
+		<Japanese>[ICON_BULLET]%F2&#12398;%d1%%&#12434;&#12289;&#36984;&#12435;&#12384;&#33258;&#20998;&#12398;&#37117;&#24066;&#12408;&#36865;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROCESS_TRANSFER_TRADE_NETWORK</Tag>
+		<English>[ICON_BULLET]Only to cities in the same trade network</English>
+		<French>[ICON_BULLET]Only to cities in the same trade network</French>
+		<German>[ICON_BULLET]Only to cities in the same trade network</German>
+		<Italian>[ICON_BULLET]Only to cities in the same trade network</Italian>
+		<Spanish>[ICON_BULLET]Only to cities in the same trade network</Spanish>
+		<Japanese>[ICON_BULLET]&#20132;&#26131;&#32178;&#12391;&#12388;&#12394;&#12364;&#12387;&#12383;&#37117;&#24066;&#12384;&#12369;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROCESS_TRANSFER_TARGET</Tag>
+		<English>Now to %s1_City: %d2%F3 each turn</English>
+		<French>Now to %s1_City: %d2%F3 each turn</French>
+		<German>Now to %s1_City: %d2%F3 each turn</German>
+		<Italian>Now to %s1_City: %d2%F3 each turn</Italian>
+		<Spanish>Now to %s1_City: %d2%F3 each turn</Spanish>
+		<Japanese>&#12356;&#12414;&#12398;&#36865;&#12426;&#20808;: %s1_City&#65288;&#27598;&#12479;&#12540;&#12531;%d2%F3&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PRODUCTION_TARGET_NAME</Tag>
+		<English>%s1_Process (to %s2_City)</English>
+		<French>%s1_Process (to %s2_City)</French>
+		<German>%s1_Process (to %s2_City)</German>
+		<Italian>%s1_Process (to %s2_City)</Italian>
+		<Spanish>%s1_Process (to %s2_City)</Spanish>
+		<Japanese>%s1_Process&#65288;%s2_City&#12408;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_PRODUCTION_TARGET</Tag>
+		<English>Which city receives the production of %s1_City? (%d2%F3 each turn)</English>
+		<French>Which city receives the production of %s1_City? (%d2%F3 each turn)</French>
+		<German>Which city receives the production of %s1_City? (%d2%F3 each turn)</German>
+		<Italian>Which city receives the production of %s1_City? (%d2%F3 each turn)</Italian>
+		<Spanish>Which city receives the production of %s1_City? (%d2%F3 each turn)</Spanish>
+		<Japanese>%s1_City&#12398;&#29983;&#29987;&#21147;&#65288;&#27598;&#12479;&#12540;&#12531;%d2%F3&#65289;&#12434;&#12289;&#12393;&#12398;&#37117;&#24066;&#12408;&#36865;&#12426;&#12414;&#12377;&#12363;&#65311;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PRODUCTION_TARGET_BUTTON</Tag>
+		<English>%s1_City: %s2_Production (%d3_Turns)</English>
+		<French>%s1_City: %s2_Production (%d3_Turns)</French>
+		<German>%s1_City: %s2_Production (%d3_Turns)</German>
+		<Italian>%s1_City: %s2_Production (%d3_Turns)</Italian>
+		<Spanish>%s1_City: %s2_Production (%d3_Turns)</Spanish>
+		<Japanese>%s1_City: %s2_Production&#65288;%d3_Turns&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PRODUCTION_TARGET_RECEIVES</Tag>
+		<English>[SPACE]receiving %d1%F2</English>
+		<French>[SPACE]receiving %d1%F2</French>
+		<German>[SPACE]receiving %d1%F2</German>
+		<Italian>[SPACE]receiving %d1%F2</Italian>
+		<Spanish>[SPACE]receiving %d1%F2</Spanish>
+		<Japanese>&#12288;&#21463;&#12369;&#21462;&#12426;&#20013; %d1%F2</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PRODUCTION_TARGET_NOW</Tag>
+		<English>[SPACE][COLOR_HIGHLIGHT_TEXT]present target[COLOR_REVERT]</English>
+		<French>[SPACE][COLOR_HIGHLIGHT_TEXT]present target[COLOR_REVERT]</French>
+		<German>[SPACE][COLOR_HIGHLIGHT_TEXT]present target[COLOR_REVERT]</German>
+		<Italian>[SPACE][COLOR_HIGHLIGHT_TEXT]present target[COLOR_REVERT]</Italian>
+		<Spanish>[SPACE][COLOR_HIGHLIGHT_TEXT]present target[COLOR_REVERT]</Spanish>
+		<Japanese>&#12288;[COLOR_HIGHLIGHT_TEXT]&#12356;&#12414;&#12398;&#36865;&#12426;&#20808;[COLOR_REVERT]</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PRODUCTION_TARGET_NO_CHOICE</Tag>
+		<English>No choice (the present target, or the first city of the list)</English>
+		<French>No choice (the present target, or the first city of the list)</French>
+		<German>No choice (the present target, or the first city of the list)</German>
+		<Italian>No choice (the present target, or the first city of the list)</Italian>
+		<Spanish>No choice (the present target, or the first city of the list)</Spanish>
+		<Japanese>&#36984;&#12400;&#12394;&#12356;&#65288;&#12356;&#12414;&#12398;&#36865;&#12426;&#20808;&#12363;&#12289;&#19968;&#35239;&#12398;&#20808;&#38957;&#12398;&#37117;&#24066;&#12408;&#36865;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_PRODUCTION_TARGET_CHANGED</Tag>
+		<English>%s1_City now sends its production to %s2_City.</English>
+		<French>%s1_City now sends its production to %s2_City.</French>
+		<German>%s1_City now sends its production to %s2_City.</German>
+		<Italian>%s1_City now sends its production to %s2_City.</Italian>
+		<Spanish>%s1_City now sends its production to %s2_City.</Spanish>
+		<Japanese>%s1_City&#12398;&#29983;&#29987;&#21147;&#12399;&#12289;&#12371;&#12428;&#12363;&#12425;%s2_City&#12408;&#36865;&#12425;&#12428;&#12414;&#12377;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_HELP_PROD_RECEIVED</Tag>
+		<English>+%d1%F2 from %s3_City</English>
+		<French>+%d1%F2 from %s3_City</French>
+		<German>+%d1%F2 from %s3_City</German>
+		<Italian>+%d1%F2 from %s3_City</Italian>
+		<Spanish>+%d1%F2 from %s3_City</Spanish>
+		<Japanese>%s3_City&#12363;&#12425;+%d1%F2</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROCESS_TRANSFER_TECH</Tag>
+		<English>[ICON_BULLET]%d1%% with %s2_Tech</English>
+		<French>[ICON_BULLET]%d1%% with %s2_Tech</French>
+		<German>[ICON_BULLET]%d1%% with %s2_Tech</German>
+		<Italian>[ICON_BULLET]%d1%% with %s2_Tech</Italian>
+		<Spanish>[ICON_BULLET]%d1%% with %s2_Tech</Spanish>
+		<Japanese>[ICON_BULLET]%s2_Tech&#12398;&#29554;&#24471;&#24460;&#12399;%d1%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PROCESS_TRANSFER</Tag>
+		<English>[ICON_BULLET]%s1_Process: sends %d2%% of the %F3</English>
+		<French>[ICON_BULLET]%s1_Process: sends %d2%% of the %F3</French>
+		<German>[ICON_BULLET]%s1_Process: sends %d2%% of the %F3</German>
+		<Italian>[ICON_BULLET]%s1_Process: sends %d2%% of the %F3</Italian>
+		<Spanish>[ICON_BULLET]%s1_Process: sends %d2%% of the %F3</Spanish>
+		<Japanese>[ICON_BULLET]%s1_Process: &#36865;&#12427;%F3&#12364;%d2%%&#12395;&#12394;&#12427;</Japanese>
 	</TEXT>
 </Civ4GameText>

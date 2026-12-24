@@ -191,7 +191,7 @@ void CvUnit::doCombatPromotions(CvUnit* pDefender, CvUnit*& pUpgradeUnit, UnitTy
 
 			iGold += kPromotion.getGoldFromCombat();
 			iGoldPerStrength += kPromotion.getCombatGoldPerStrength();
-			iCapturePercent += kPromotion.getCombatCapturePercent();
+			iCapturePercent += apUnits[iWinner]->getCapturePercent(aaePromotions[iWinner][iI], apUnits[1 - iWinner]);
 			iHeal += kPromotion.getCombatHealPercent();
 			iGoldStealPercent += kPromotion.getCombatGoldStealPercent();
 			iGoldStealMax += kPromotion.getCombatGoldStealMax();
@@ -1196,6 +1196,7 @@ void CvUnit::updatePromotionCounts()
 	m_iCombatPercentOverseas = sumPromotionValues(&CvPromotionInfo::getCombatPercentOverseas);
 	m_iCombatPercentForeignTerritory = sumPromotionValues(&CvPromotionInfo::getCombatPercentForeignTerritory);
 	m_iFlatlandCombatPercent = sumPromotionValues(&CvPromotionInfo::getFlatlandCombatPercent);
+	m_iBarbarianCombatPercent = sumPromotionValues(&CvPromotionInfo::getBarbarianCombatPercent);
 	m_iOtherReligionCombatPercent = sumPromotionValues(&CvPromotionInfo::getOtherReligionCombatPercent);
 	m_iStateReligionCityAttack = sumPromotionValues(&CvPromotionInfo::getStateReligionCityAttack);
 	m_iConqueredCityAttack = sumPromotionValues(&CvPromotionInfo::getConqueredCityAttack);
@@ -1505,6 +1506,32 @@ int CvUnit::getRevengeCombatModifier(PlayerTypes ePlayer) const
 int CvUnit::getFlatlandCombatModifier(const CvPlot* pPlot) const
 {
 	return ((m_iFlatlandCombatPercent != 0 && pPlot != NULL && pPlot->isOpenFlatland()) ? m_iFlatlandCombatPercent : 0);
+}
+
+// ConditionalCombat/iBarbarian of the promotions (added by Trait Workshop): combat % against the units of the barbarians, the animals too
+int CvUnit::getBarbarianCombatModifier(PlayerTypes ePlayer) const
+{
+	return ((m_iBarbarianCombatPercent != 0 && ePlayer != NO_PLAYER && GET_PLAYER(ePlayer).isBarbarian()) ? m_iBarbarianCombatPercent : 0);
+}
+
+// CombatSpoils of the promotion ePromotion of this unit (added by Trait Workshop), for a victory over pLoser: iCapturePercent (once
+// the team has CapturePrereqTech, if there is one), and iBarbarianCapturePercent against a barbarian
+int CvUnit::getCapturePercent(PromotionTypes ePromotion, const CvUnit* pLoser) const
+{
+	const CvPromotionInfo& kPromotion = GC.getPromotionInfo(ePromotion);
+	int iPercent = 0;
+
+	if (kPromotion.getCapturePrereqTech() == NO_TECH || GET_TEAM(getTeam()).isHasTech((TechTypes)kPromotion.getCapturePrereqTech()))
+	{
+		iPercent += kPromotion.getCombatCapturePercent();
+	}
+
+	if (pLoser->isBarbarian())
+	{
+		iPercent += kPromotion.getBarbarianCapturePercent();
+	}
+
+	return iPercent;
 }
 
 // ConditionalCombat/TechGap of the promotions (added by Trait Workshop): combat % against the units of ePlayer when its team knows

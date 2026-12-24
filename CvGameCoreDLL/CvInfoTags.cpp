@@ -356,6 +356,18 @@ int CvPromotionInfo::getCombatCapturePercent() const
 	return m_iCombatCapturePercent;
 }
 
+// CombatSpoils/iBarbarianCapturePercent (added by Trait Workshop): added to iCapturePercent when the defeated unit is a barbarian
+int CvPromotionInfo::getBarbarianCapturePercent() const
+{
+	return m_iBarbarianCapturePercent;
+}
+
+// CombatSpoils/CapturePrereqTech (added by Trait Workshop): iCapturePercent works once the team of the unit has the tech
+int CvPromotionInfo::getCapturePrereqTech() const
+{
+	return m_iCapturePrereqTech;
+}
+
 // Damage healed when the unit wins a combat (FFH2)
 int CvPromotionInfo::getCombatHealPercent() const
 {
@@ -959,6 +971,12 @@ int CvPromotionInfo::getCombatPercentForeignTerritory() const
 int CvPromotionInfo::getFlatlandCombatPercent() const
 {
 	return m_iFlatlandCombatPercent;
+}
+
+// iBarbarianCombatPercent (added by Trait Workshop): combat strength % against the barbarians (CvUnit::getBarbarianCombatModifier)
+int CvPromotionInfo::getBarbarianCombatPercent() const
+{
+	return m_iBarbarianCombatPercent;
 }
 
 // CombatSpoils/CostCommercePercents (added by Trait Workshop): % of the production cost of the defeated unit's type for each

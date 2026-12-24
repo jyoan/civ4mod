@@ -1223,6 +1223,9 @@ void CvDLLWidgetData::doMaintain(CvWidgetDataStruct &widgetDataStruct)
 		GC.getGameINLINE().selectedCitiesGameNetMessage(GAMEMESSAGE_PUSH_ORDER, ORDER_MAINTAIN, widgetDataStruct.m_iData1, -1, false, gDLL->altKey(), gDLL->shiftKey(), gDLL->ctrlKey());
 	}
 
+	// ProductionTransfer of the processes (added by Trait Workshop): asks for the city that receives
+	GET_PLAYER(GC.getGameINLINE().getActivePlayer()).launchProductionTargetPopup((ProcessTypes)widgetDataStruct.m_iData1, widgetDataStruct.m_iData2);
+
 	gDLL->getInterfaceIFace()->setCityTabSelectionRow(CITYTAB_WONDERS);
 }
 

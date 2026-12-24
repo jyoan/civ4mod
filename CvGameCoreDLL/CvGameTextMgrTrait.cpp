@@ -297,6 +297,15 @@ CvWString getConditionalFreeTraitConditions(const ConditionalFreeTrait& kConditi
 	{
 		appendConditionText(szConditions, gDLL->getText("TXT_KEY_CONDITION_DEFENSIVE_WAR"));
 	}
+	// bOutmatched, bInvaded (added by Trait Workshop)
+	if (kCondition.bOutmatched)
+	{
+		appendConditionText(szConditions, gDLL->getText("TXT_KEY_CONDITION_OUTMATCHED"));
+	}
+	if (kCondition.bInvaded)
+	{
+		appendConditionText(szConditions, gDLL->getText("TXT_KEY_CONDITION_INVADED"));
+	}
 	if (kCondition.iStateReligion != NO_RELIGION)
 	{
 		szText = getLinkText(GC.getReligionInfo((ReligionTypes)kCondition.iStateReligion).getDescription());
@@ -2264,6 +2273,7 @@ void CvGameTextMgr::parseTraitEspionageMissions(CvWStringBuffer& szHelpString, T
 					szProcess += gDLL->getText("TXT_KEY_TRAIT_PROCESS_CONVERTS", kProcess.getProductionToCommerceModifier(iJ), GC.getYieldInfo(YIELD_PRODUCTION).getChar(), GC.getCommerceInfo((CommerceTypes)iJ).getChar());
 				}
 			}
+			szProcess += getProcessTransferText((ProcessTypes)iI);
 			szTempBuffer.Format(L"%s  %s", NEWLINE, gDLL->getText("TXT_KEY_TRAIT_UNIQUE_PROCESSES").c_str());
 			setListHelp(szHelpString, szTempBuffer.GetCString(), szProcess.GetCString(), L", ", bFirst);
 			bFirst = false;

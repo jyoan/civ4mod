@@ -2347,7 +2347,7 @@ bool CvCity::canMaintain(ProcessTypes eProcess, bool bContinue) const
 		return false;
 	}
 
-	return true;
+	return isProductionTargetAvailable(eProcess);	// ProductionTransfer of the processes (changed by Trait Workshop, was true)
 }
 
 
@@ -3371,7 +3371,7 @@ int CvCity::getProductionDifference(int iProductionNeeded, int iProduction, int 
 
 	int iOverflow = ((bOverflow) ? (getOverflowProduction() + getFeatureProduction() + getImprovementProduction()) : 0);	// getImprovementProduction added by Trait Workshop
 
-	return (((getBaseYieldRate(YIELD_PRODUCTION) + iOverflow) * getBaseYieldRateModifier(YIELD_PRODUCTION, iProductionModifier)) / 100 + iFoodProduction);
+	return (((getBaseYieldRate(YIELD_PRODUCTION) + iOverflow) * getBaseYieldRateModifier(YIELD_PRODUCTION, iProductionModifier)) / 100 + iFoodProduction + getReceivedProduction());	// getReceivedProduction added by Trait Workshop
 
 }
 
@@ -4196,6 +4196,11 @@ void CvCity::processProcess(ProcessTypes eProcess, int iChange)
 	for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
 	{
 		changeProductionToCommerceModifier(((CommerceTypes)iI), (GC.getProcessInfo(eProcess).getProductionToCommerceModifier(iI) * iChange));
+	}
+
+	if (iChange > 0)
+	{
+		updateProductionTarget(false);	// ProductionTransfer of the processes (added by Trait Workshop)
 	}
 }
 

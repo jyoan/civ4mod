@@ -2667,6 +2667,52 @@
 				</BuildingEraCommerceChange>
 			</BuildingEraCommerceChanges>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_LAST_STAND</Type>
+			<Description>TXT_KEY_TRAIT_TEST_LAST_STAND</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_LAST_STAND_SHORT</ShortDescription>
+			<FreePromotionSets>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_TEST_BARBARIAN</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+				</FreePromotionSet>
+			</FreePromotionSets>
+			<ConditionalFreeTraits>
+				<ConditionalFreeTrait>
+					<TraitType>TRAIT_TEST_COND_OUTMATCHED</TraitType>
+					<bOutmatched>1</bOutmatched>
+				</ConditionalFreeTrait>
+				<ConditionalFreeTrait>
+					<TraitType>TRAIT_TEST_COND_INVADED</TraitType>
+					<bInvaded>1</bInvaded>
+				</ConditionalFreeTrait>
+			</ConditionalFreeTraits>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_COND_OUTMATCHED</Type>
+			<Description>TXT_KEY_TRAIT_TEST_COND_OUTMATCHED</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_COND_SHORT</ShortDescription>
+			<YieldModifiers>
+				<iYield>0</iYield>
+				<iYield>20</iYield>
+				<iYield>0</iYield>
+			</YieldModifiers>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_COND_INVADED</Type>
+			<Description>TXT_KEY_TRAIT_TEST_COND_INVADED</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_COND_SHORT</ShortDescription>
+			<YieldModifiers>
+				<iYield>0</iYield>
+				<iYield>30</iYield>
+				<iYield>0</iYield>
+			</YieldModifiers>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
 			<Type>TRAIT_BUSHIDO</Type>

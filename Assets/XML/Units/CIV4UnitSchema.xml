@@ -760,6 +760,8 @@
 	<ElementType name="bAtWar" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bAtPeace" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bDefensiveWar" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bOutmatched" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bInvaded" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bNoStateReligion" content="textOnly" dt:type="boolean"/>
 	<ElementType name="EraMin" content="textOnly"/>
 	<ElementType name="EraMax" content="textOnly"/>
@@ -808,6 +810,8 @@
 		<element type="bAtWar"/>
 		<element type="bAtPeace"/>
 		<element type="bDefensiveWar"/>
+		<element type="bOutmatched"/>
+		<element type="bInvaded"/>
 		<element type="StateReligion"/>
 		<element type="bNoStateReligion"/>
 		<element type="EraMin"/>
@@ -1235,6 +1239,8 @@
 	<ElementType name="iCap" content="textOnly" dt:type="int"/>
 	<ElementType name="iGold" content="textOnly" dt:type="int"/>
 	<ElementType name="iCapturePercent" content="textOnly" dt:type="int"/>
+	<ElementType name="CapturePrereqTech" content="textOnly"/>
+	<ElementType name="iBarbarianCapturePercent" content="textOnly" dt:type="int"/>
 	<ElementType name="iHealPercent" content="textOnly" dt:type="int"/>
 	<ElementType name="EnslavedUnitClass" content="textOnly"/>
 	<ElementType name="EnslavementUnitClass" content="eltOnly">
@@ -1258,6 +1264,7 @@
 	<ElementType name="iOverseas" content="textOnly" dt:type="int"/>
 	<ElementType name="iForeignTerritory" content="textOnly" dt:type="int"/>
 	<ElementType name="iFlatland" content="textOnly" dt:type="int"/>
+	<ElementType name="iBarbarian" content="textOnly" dt:type="int"/>
 	<ElementType name="iOtherReligion" content="textOnly" dt:type="int"/>
 	<ElementType name="iGoldenAgeAdvantage" content="textOnly" dt:type="int"/>
 	<ElementType name="iStateReligionCityAttack" content="textOnly" dt:type="int"/>
@@ -1368,6 +1375,8 @@
 		<element type="iGoldStealMax" minOccurs="0"/>
 		<element type="iGoldPerStrength" minOccurs="0"/>
 		<element type="iCapturePercent" minOccurs="0"/>
+		<element type="CapturePrereqTech" minOccurs="0"/>
+		<element type="iBarbarianCapturePercent" minOccurs="0"/>
 		<element type="iHealPercent" minOccurs="0"/>
 		<element type="CostCommercePercents" minOccurs="0"/>
 		<element type="iExperiencePercent" minOccurs="0"/>
@@ -1383,6 +1392,7 @@
 		<element type="iOverseas" minOccurs="0"/>
 		<element type="iForeignTerritory" minOccurs="0"/>
 		<element type="iFlatland" minOccurs="0"/>
+		<element type="iBarbarian" minOccurs="0"/>
 		<element type="iOtherReligion" minOccurs="0"/>
 		<element type="iGoldenAgeAdvantage" minOccurs="0"/>
 		<element type="iStateReligionCityAttack" minOccurs="0"/>

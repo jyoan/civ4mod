@@ -165,7 +165,7 @@ The seven yes or no tags have three states: `1` = it must be so, `0` = it must *
 
 ### About the player
 
-All the conditions of [ConditionalFreeTraits](trait-hooks.md#traitinfoconditionalfreetraits) can be written directly in `If`: `bAtWar`, `bAtPeace`, `bDefensiveWar`, `StateReligion`, `bNoStateReligion`, `EraMin`, `EraMax`, `PrereqCivic`, `bFavoriteCivic`, `iMinUnitsKilled`, `iMinCitiesConquered`, `PrereqTech`, `bGoldenAge`, `bNoGoldenAge`, `bAnarchy`, `bNoAnarchy`, `iMinCities`, `iMaxCities`, `PrereqBonus`, `PrereqBuildingClass`, `bVassal`, `bHasVassal`, `iMinScoreRank`, `PyCondition` and `PyConditionText`. `PyCondition` has the same names as the hook of the event (`pPlayer`, `pCity`, `pUnit` and so on). It is checked last, when all the other conditions hold.
+All the conditions of [ConditionalFreeTraits](trait-hooks.md#traitinfoconditionalfreetraits) can be written directly in `If`: `bAtWar`, `bAtPeace`, `bDefensiveWar`, `bOutmatched`, `bInvaded`, `StateReligion`, `bNoStateReligion`, `EraMin`, `EraMax`, `PrereqCivic`, `bFavoriteCivic`, `iMinUnitsKilled`, `iMinCitiesConquered`, `PrereqTech`, `bGoldenAge`, `bNoGoldenAge`, `bAnarchy`, `bNoAnarchy`, `iMinCities`, `iMaxCities`, `PrereqBonus`, `PrereqBuildingClass`, `bVassal`, `bHasVassal`, `iMinScoreRank`, `PyCondition` and `PyConditionText`. `PyCondition` has the same names as the hook of the event (`pPlayer`, `pCity`, `pUnit` and so on). It is checked last, when all the other conditions hold.
 
 ### About the city
 

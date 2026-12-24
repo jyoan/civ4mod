@@ -101,6 +101,20 @@
 	</ElementType>
 	<ElementType name="ProcessType" content="textOnly"/>
 	<ElementType name="Button" content="textOnly"/>
+	<ElementType name="iPercent" content="textOnly" dt:type="int"/>
+	<ElementType name="bTradeNetwork" content="textOnly" dt:type="boolean"/>
+	<ElementType name="TechPercent" content="eltOnly">
+		<element type="TechType"/>
+		<element type="iPercent"/>
+	</ElementType>
+	<ElementType name="TechPercents" content="eltOnly">
+		<element type="TechPercent" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="ProductionTransfer" content="eltOnly">
+		<element type="iPercent" minOccurs="0"/>
+		<element type="TechPercents" minOccurs="0"/>
+		<element type="bTradeNetwork" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="ProcessInfo" content="eltOnly">
 		<element type="Type"/>
 		<element type="Description"/>
@@ -108,6 +122,7 @@
 		<element type="TechPrereq"/>
 		<element type="PrereqOrTraits" minOccurs="0"/>
 		<element type="ProductionToCommerceModifiers"/>
+		<element type="ProductionTransfer" minOccurs="0"/>
 		<element type="Button"/>
 	</ElementType>
 	<ElementType name="iPopulationThreshold" content="textOnly" dt:type="int"/>
@@ -348,6 +363,8 @@
 	<ElementType name="bAtWar" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bAtPeace" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bDefensiveWar" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bOutmatched" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bInvaded" content="textOnly" dt:type="boolean"/>
 	<ElementType name="EraMin" content="textOnly"/>
 	<ElementType name="EraMax" content="textOnly"/>
 	<ElementType name="PrereqCivic" content="textOnly"/>
@@ -395,6 +412,8 @@
 		<element type="bAtWar"/>
 		<element type="bAtPeace"/>
 		<element type="bDefensiveWar"/>
+		<element type="bOutmatched"/>
+		<element type="bInvaded"/>
 		<element type="StateReligion"/>
 		<element type="bNoStateReligion"/>
 		<element type="EraMin"/>

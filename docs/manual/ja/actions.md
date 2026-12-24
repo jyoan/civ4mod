@@ -165,7 +165,7 @@ Action で足りないときは、Python のフック（志向は [trait-hooks.m
 
 ### プレイヤー
 
-[ConditionalFreeTraits](trait-hooks.md#traitinfoconditionalfreetraits) の条件は、すべて `If` の中に直接書けます: `bAtWar`、`bAtPeace`、`bDefensiveWar`、`StateReligion`、`bNoStateReligion`、`EraMin`、`EraMax`、`PrereqCivic`、`bFavoriteCivic`、`iMinUnitsKilled`、`iMinCitiesConquered`、`PrereqTech`、`bGoldenAge`、`bNoGoldenAge`、`bAnarchy`、`bNoAnarchy`、`iMinCities`、`iMaxCities`、`PrereqBonus`、`PrereqBuildingClass`、`bVassal`、`bHasVassal`、`iMinScoreRank`、`PyCondition`、`PyConditionText`。`PyCondition` では、その出来事のフックと同じ名前（`pPlayer`・`pCity`・`pUnit` など）を使えます。ほかの条件がすべて成り立ったときに、最後に調べます。
+[ConditionalFreeTraits](trait-hooks.md#traitinfoconditionalfreetraits) の条件は、すべて `If` の中に直接書けます: `bAtWar`、`bAtPeace`、`bDefensiveWar`、`bOutmatched`、`bInvaded`、`StateReligion`、`bNoStateReligion`、`EraMin`、`EraMax`、`PrereqCivic`、`bFavoriteCivic`、`iMinUnitsKilled`、`iMinCitiesConquered`、`PrereqTech`、`bGoldenAge`、`bNoGoldenAge`、`bAnarchy`、`bNoAnarchy`、`iMinCities`、`iMaxCities`、`PrereqBonus`、`PrereqBuildingClass`、`bVassal`、`bHasVassal`、`iMinScoreRank`、`PyCondition`、`PyConditionText`。`PyCondition` では、その出来事のフックと同じ名前（`pPlayer`・`pCity`・`pUnit` など）を使えます。ほかの条件がすべて成り立ったときに、最後に調べます。
 
 ### 都市
 

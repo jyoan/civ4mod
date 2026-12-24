@@ -540,7 +540,7 @@
 ### ProcessInfo/PrereqOrTraits
 
 - 値: `<TraitType>` のリスト。
-- 生産の種類（富・研究など）の固有版です。どれかの志向を持つプレイヤーだけが、都市で選べます（省略で誰でも）。
+- 生産の種類（富・研究など）の固有版です。どれかの志向を持つプレイヤーだけが、都市で選べます（省略で誰でも）。選べない文明でのゲーム中は、技術の説明と技術ツリーに出ません（v3）。
 - `CIV4ProcessInfo.xml` は Warlords(J) のものです（BtS(J) にはありません）。
 - `TechPrereq` を `NONE` にすると、技術なしで選べます（元のゲームは `NONE` を考えていません）。
 - 元のゲームには諜報ポイントの生産がありませんが、`ProductionToCommerceModifiers` の 4 つ目（諜報）に値を書いた生産の種類を足せば、ハンマーを諜報ポイントに変えられます。
@@ -559,6 +559,38 @@
 		<iProductionToCommerceModifier>0</iProductionToCommerceModifier>
 		<iProductionToCommerceModifier>100</iProductionToCommerceModifier>
 	</ProductionToCommerceModifiers>
+</ProcessInfo>
+```
+
+### ProcessInfo/ProductionTransfer（v3）
+
+- 値: `<iPercent>`（整数）、`<TechPercents>`（`<TechPercent>` のリスト。それぞれに `TechType` と `iPercent`）、`<bTradeNetwork>`（boolean）。省略可。
+- 「富」や「研究」のように都市で選ぶ生産で、都市の生産力を**自分のほかの都市へ送ります**。`iPercent` は、送る都市の生産力のうち届く % です。`TechPercents` の技術を得ると、その % に変わります（足し算ではなく、持っている技術の中でいちばん高い値）。続けている都市の生産と送り先は、そのまま引き継がれます。`bTradeNetwork` を 1 にすると、同じ交易網でつながった都市へだけ送れます。
+- 届いた生産力は、受け取る都市の生産の補正（鍛冶場の +25% など）の後に足すので、補正が二重に掛かりません。ユニット・建造物・プロジェクトのどれにも使えます。
+- 富・研究などを作っている都市（この生産をしている都市も）は受け取れません。受け取れる都市が 1 つもなければ、この生産は選べません。
+- **送り先:** プレイヤーがこの生産を選ぶと、送り先の都市を選ぶポップアップが出ます（都市ごとに、作っている物、残りのターン数、受け取り中の量が並びます）。もう一度クリックすると選び直せます。選ばないときや、送り先が受け取れなくなったときは、世界遺産やプロジェクトを作っている都市などへ自動で送ります。AI は毎ターン選び直します。
+- 生産の説明、`TechPercents` の技術の説明、都市の表示の生産の名前（「ルール工業地帯（ベルリンへ）」）、受け取る都市の生産の内訳、固有の生産を持つ志向の説明文に出ます。
+- Python: `CyCity.getProductionTargetID()`・`getReceivedProduction()`、`CyPlayer.getProductionTransferPercent(iProcess)`、`CvProcessInfo.getProductionTransferPercent()`・`getProductionTransferTechPercent(iTech)`・`isProductionTransferTradeNetwork()`。
+
+```xml
+<ProcessInfo>
+	<Type>PROCESS_EXAMPLE_FREIGHT</Type>
+	<TechPrereq>TECH_STEEL</TechPrereq>
+	<ProductionToCommerceModifiers>
+		<iProductionToCommerceModifier>0</iProductionToCommerceModifier>
+		<iProductionToCommerceModifier>0</iProductionToCommerceModifier>
+		<iProductionToCommerceModifier>0</iProductionToCommerceModifier>
+	</ProductionToCommerceModifiers>
+	<ProductionTransfer>
+		<iPercent>50</iPercent>
+		<TechPercents>
+			<TechPercent>
+				<TechType>TECH_RAILROAD</TechType>
+				<iPercent>100</iPercent>
+			</TechPercent>
+		</TechPercents>
+		<bTradeNetwork>1</bTradeNetwork>
+	</ProductionTransfer>
 </ProcessInfo>
 ```
 

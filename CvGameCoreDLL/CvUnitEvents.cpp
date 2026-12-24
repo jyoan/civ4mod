@@ -46,7 +46,7 @@ void CvUnitEvents::read(CvXMLLoadUtility* pXML)
 	updateEvents();
 }
 
-void CvUnitEvents::read(FDataStreamBase* pStream, bool bAIValues)
+void CvUnitEvents::read(FDataStreamBase* pStream, int iActionVersion)
 {
 	int iNum = 0;
 	int iI;
@@ -62,7 +62,7 @@ void CvUnitEvents::read(FDataStreamBase* pStream, bool bAIValues)
 			m_aszPython[iI] = szExpression;
 		}
 	}
-	m_kActions.read(pStream, bAIValues);
+	m_kActions.read(pStream, iActionVersion);
 	updateEvents();
 }
 

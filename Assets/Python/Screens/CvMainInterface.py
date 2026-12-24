@@ -2633,6 +2633,9 @@ class CvMainInterface:
 
 				elif ( CyInterface().getOrderNodeType(i) == OrderTypes.ORDER_MAINTAIN ):
 					szLeftBuffer = gc.getProcessInfo(CyInterface().getOrderNodeData1(i)).getDescription()
+					# ProductionTransfer of the processes (added by Trait Workshop): the city that receives the production
+					if (i == 0 and pHeadSelectedCity.getProductionTargetID() != -1):
+						szLeftBuffer = localText.getText("TXT_KEY_PRODUCTION_TARGET_NAME", (szLeftBuffer, gc.getPlayer(pHeadSelectedCity.getOwner()).getCity(pHeadSelectedCity.getProductionTargetID()).getName()))
 
 				screen.appendTableRow( "SelectedCityText" )
 				screen.setTableText( "SelectedCityText", 0, iRow, szLeftBuffer, "", WidgetTypes.WIDGET_HELP_SELECTED, i, -1, CvUtil.FONT_LEFT_JUSTIFY )

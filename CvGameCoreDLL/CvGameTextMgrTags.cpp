@@ -373,10 +373,24 @@ void CvGameTextMgr::parsePromotionStatusEffects(CvWStringBuffer& szBuffer, Promo
 		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_COMBAT_GOLD_PER_STRENGTH", GC.getPromotionInfo(ePromotion).getCombatGoldPerStrength()));
 	}
 
+	// CapturePrereqTech and iBarbarianCapturePercent (added by Trait Workshop)
+	if (GC.getPromotionInfo(ePromotion).getBarbarianCapturePercent() != 0)
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_BARBARIAN_CAPTURE", GC.getPromotionInfo(ePromotion).getBarbarianCapturePercent()));
+	}
+
 	if (GC.getPromotionInfo(ePromotion).getCombatCapturePercent() != 0)
 	{
 		szBuffer.append(pcNewline);
-		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_COMBAT_CAPTURE", GC.getPromotionInfo(ePromotion).getCombatCapturePercent()));
+		if (GC.getPromotionInfo(ePromotion).getCapturePrereqTech() != NO_TECH)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_COMBAT_CAPTURE_TECH", GC.getPromotionInfo(ePromotion).getCombatCapturePercent(), GC.getTechInfo((TechTypes)GC.getPromotionInfo(ePromotion).getCapturePrereqTech()).getTextKeyWide()));
+		}
+		else
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_COMBAT_CAPTURE", GC.getPromotionInfo(ePromotion).getCombatCapturePercent()));
+		}
 	}
 
 	// Combat results (added by Trait Workshop)
@@ -778,6 +792,13 @@ void CvGameTextMgr::parsePromotionSpecialEffects(CvWStringBuffer& szBuffer, Prom
 	{
 		szBuffer.append(pcNewline);
 		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_FLATLAND_COMBAT", GC.getPromotionInfo(ePromotion).getFlatlandCombatPercent()));
+	}
+
+	// iBarbarianCombatPercent (added by Trait Workshop)
+	if (GC.getPromotionInfo(ePromotion).getBarbarianCombatPercent() != 0)
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_BARBARIAN_COMBAT", GC.getPromotionInfo(ePromotion).getBarbarianCombatPercent()));
 	}
 
 	// bRivalTerritory (added by Trait Workshop)
@@ -1796,6 +1817,15 @@ void CvGameTextMgr::setCombatPlotHelpAttackerMods(CvWStringBuffer& szString, CvU
 		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_ATTACK_FROM_MOD", iModifier));
 	}
 
+	// ConditionalCombat/iBarbarian of the promotions of the attacker (added by Trait Workshop)
+	iModifier = pAttacker->getBarbarianCombatModifier(pDefender->getOwnerINLINE());
+
+	if (iModifier != 0)
+	{
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_BARBARIAN_MOD", iModifier));
+	}
+
 	// ConditionalCombat/iFlatland of the promotions of the attacker (added by Trait Workshop)
 	iModifier = pAttacker->getFlatlandCombatModifier(pDefender->plot());
 
@@ -1838,6 +1868,15 @@ void CvGameTextMgr::setCombatPlotHelpDefenderMods(CvWStringBuffer& szString, CvU
 	{
 		szString.append(NEWLINE);
 		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_GOLDEN_AGE_ADVANTAGE_MOD", iModifier));
+	}
+
+	// ConditionalCombat/iBarbarian of the promotions of the defender (added by Trait Workshop)
+	iModifier = pDefender->getBarbarianCombatModifier(pAttacker->getOwnerINLINE());
+
+	if (iModifier != 0)
+	{
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_BARBARIAN_MOD", iModifier));
 	}
 
 	// ConditionalCombat/iFlatland of the promotions of the defender (added by Trait Workshop)

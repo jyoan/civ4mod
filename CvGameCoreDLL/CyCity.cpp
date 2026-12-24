@@ -2443,3 +2443,14 @@ int CyCity::getNumErasSinceBuilt(int /*BuildingTypes*/ iBuilding)
 {
 	return m_pCity ? m_pCity->getNumErasSinceBuilt((BuildingTypes)iBuilding) : 0;
 }
+
+// ProductionTransfer of the processes (added by Trait Workshop): the ID of the city that receives the production of this city now, or -1
+int CyCity::getProductionTargetID()
+{
+	return ((m_pCity != NULL && m_pCity->getProductionTarget() != NULL) ? m_pCity->getProductionTarget()->getID() : -1);
+}
+
+int CyCity::getReceivedProduction()
+{
+	return m_pCity ? m_pCity->getReceivedProduction() : 0;
+}

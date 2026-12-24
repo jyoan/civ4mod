@@ -15147,6 +15147,7 @@ CvProcessInfo::CvProcessInfo() :
 m_iTechPrereq(NO_TECH),
 m_paiProductionToCommerceModifier(NULL)
 {
+	initTraitWorkshop();	// added by Trait Workshop
 }
 
 //------------------------------------------------------------------------------------------------------
@@ -15188,6 +15189,7 @@ bool CvProcessInfo::read(CvXMLLoadUtility* pXML)
 
 	// PrereqOrTraits (added by Trait Workshop): the traits are loaded before the processes
 	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
+	readTraitWorkshop(pXML);	// added by Trait Workshop
 
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(),"ProductionToCommerceModifiers"))
 	{

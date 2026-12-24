@@ -564,6 +564,12 @@ bool CvPlayer::isConditionalFreeTraitActive(const ConditionalFreeTrait& kConditi
 		return false;
 	}
 
+	// bOutmatched, bInvaded (added by Trait Workshop)
+	if ((kCondition.bOutmatched && !GET_TEAM(getTeam()).isOutmatchedInWar()) || (kCondition.bInvaded && !GET_TEAM(getTeam()).isInvaded()))
+	{
+		return false;
+	}
+
 	if (kCondition.iStateReligion != NO_RELIGION && getStateReligion() != kCondition.iStateReligion)
 	{
 		return false;

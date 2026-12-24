@@ -205,10 +205,32 @@
 - 生産の種類（富・研究など）の固有。
 - `<TraitType>` を何個でも書け、どれかの志向を持つプレイヤーだけが都市で選べる（`CvPlayer::canMaintain`。省略で誰でも）。
 - 生産の種類は志向より後に読み込まれるので `read` で番号に変える。
+- 技術の説明の「生産可能」と技術ツリーのアイコンには、選べないプレイヤーのゲーム中は出さない（2026-12-24。`CvPlayer::isProcessTraitAllowed`、`CvTechChooser.py`）。メインメニューのシヴィロペディアには出る。
 - `CIV4ProcessInfo.xml` は Warlords(J) のものを Mod に入れた（BtS(J) には無い）。
 - あわせて `TechPrereq` を `NONE` にすると技術なしで選べるようにした（BtS では `NONE` を考えていない）。
 - BtS には諜報ポイントの生産が無いので、`ProductionToCommerceModifiers` の 4 つ目（諜報）に値を書いた生産を足せば、ハンマーを諜報ポイントに変えられる（検証用 `PROCESS_TEST_ESPIONAGE`）。
 - 志向の説明文に `TXT_KEY_TRAIT_UNIQUE_PROCESSES` と `TXT_KEY_TRAIT_PROCESS_CONVERTS`（「固有の生産: 諜報（検証用）（[生産]の100%を[諜報]に変換）」）。2026-12-10 から、メインメニューのシヴィロペディアや文明選択の画面にも出る（`docs/xml-rules.md`）
+
+### `ProcessInfo/ProductionTransfer`
+
+- ファイル: `CIV4ProcessInfo.xml`
+- 2026-12-24。ドイツの志向の見直しから。「富」「研究」のように都市で選ぶ生産で、ハンマーを**自分のほかの都市へ送る**。コードは `CvProductionTransfer.cpp`。
+- `iPercent`: 送る都市の生産力（すべての補正の後の `getYieldRate(YIELD_PRODUCTION)`）のうち、届く %。
+- `TechPercents`: `<TechPercent>`（`TechType` と `iPercent`）を何個でも書ける。チームがその技術を持つと、`iPercent` の代わりにその % になる（足し算ではなく、持っている技術の中でいちばん高い値。`CvPlayer::getProductionTransferPercent`）。生産は 1 つのままなので、技術を得たターンに、続けている都市の生産も送り先も変わらずに % だけが上がる。生産を選べるようになる技術は、いつもの `TechPrereq` に書く。`iPercent` を書かずに `TechPercents` だけにすると、どれかの技術を得るまで選べない。
+- `bTradeNetwork`: 1 なら、同じ交易網でつながった都市だけへ送れる。
+- 受け取る都市では、届いたハンマーを**生産の補正の後に足す**（開拓者の食料と同じ位置。`CvCity::getProductionDifference` の `getReceivedProduction`）。送る側と受け取る側の % が二重に掛からない。残りのターン数と生産のバーにも入る。
+- 受け取れるのは、同じ持ち主の都市で、富・研究などの生産（送る生産も）をしていない都市。受け取る都市が何も作っていないときや無政府状態・反乱のときは、届いた分は失われる。送る都市が反乱・無政府状態なら送らない。
+- 送り先は都市の ID（`CvCity::m_iProductionTarget`）。セーブに保存（`CvCity` のブロックの `uiFlag=4`）。生産をやめても覚えていて、また選ぶと同じ都市へ送る。
+- **送り先の選び方**
+  - 都市の画面か、生産を選ぶポップアップでこの生産を選ぶと、送り先を選ぶポップアップが出る（候補が 2 つ以上のとき。`CvPlayer::launchProductionTargetPopup`、`BUTTONPOPUP_PYTHON`。Python は呼ばない）。都市ごとに、作っている物と残りのターン数、いま受け取っている量を並べる。もう一度この生産をクリックすれば、送り先を選び直せる。
+  - 選択は `ModNetMessage`（`MOD_NET_MESSAGE_PRODUCTION_TARGET` = -20261224。DLL が処理する）で全員のコンピューターに送る。
+  - 選ばないとき、送り先が受け取れなくなったとき（富を作り始めた・失った・交易網が切れた）は、いちばん向いた都市へ自動で送り、ターンの初めに変わったときは本人にメッセージを出す（`CvCity::updateProductionTarget`）。
+  - AI と生産の自動化は、毎ターンの初めに選び直す。
+  - 向いた都市の順（`CvCity::getProductionTargetValue`）: 世界遺産・プロジェクト > 国家遺産、戦争中の軍事ユニット > 建造物 > そのほかのユニット > 何も作っていない。自力でも 2 ターン以内に終わる都市は後回し。同じなら、残りの多い都市。
+- 受け取れる都市が 1 つもなければ、この生産は選べず、続けている途中なら終わる（`canMaintain`）。
+- AI: `AI_processValue` に `iPercent` × 送り先の価値 / 100 を足す（富・研究の 100% が 100）。50% なら、世界遺産を作っている都市があるときに富より上になる。
+- 表示: 生産の説明（「[生産]の50%を、選んだ自分の都市へ送る」「鉄道の獲得後は100%」と、いまの送り先）、`TechPercents` の技術の説明（「ルール工業地帯: 送る[生産]が100%になる」）、都市の一覧の生産の名前（「ルール工業地帯（ベルリンへ）」）、受け取る都市の生産の内訳（「ハンブルクから+12」）、固有の生産を持つ志向の説明文（「（[生産]をほかの都市へ送る: 鋼鉄で50%, 鉄道で100%）」）。
+- Python: `CyCity.getProductionTargetID()`・`getReceivedProduction()`、`CyPlayer.getProductionTransferPercent(iProcess)`（いまの %）、`CvProcessInfo.getProductionTransferPercent()`・`getProductionTransferTechPercent(iTech)`・`isProductionTransferTradeNetwork()`
 
 ### `ProjectInfo/PrereqOrTechs`、`PrereqOrTraits`
 

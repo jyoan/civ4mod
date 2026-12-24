@@ -79,6 +79,8 @@ All the values are summed over the promotions of the winner, and they work for b
 | `iGoldStealMax` | int | The most gold that `iGoldStealPercent` takes. 0 is no limit. |
 | `iHealPercent` | int (%) | The damage that the winner heals after a victory. |
 | `iCapturePercent` | int (%) | The chance that a new unit of the same kind as the killed unit appears on the tile of the winner. |
+| `iBarbarianCapturePercent` (v3) | int (%) | Added to `iCapturePercent` when the killed unit is a barbarian. Animals are not captured. |
+| `CapturePrereqTech` (v3) | technology | The `iCapturePercent` of this promotion only works once the owner's team has this technology. `iBarbarianCapturePercent` does not depend on it. |
 | `CostCommercePercents` | `<iCommerce>` for gold, research, culture and espionage, in this order | The winner gets this percent of the production cost of the killed unit's type (multiplied by the `iTrainPercent` of the game speed) as that commerce. Gold goes to the treasury, research to the current research, culture to the capital, and espionage to the points against the killed unit's civilization (lost against barbarians). Units that cannot be built (animals) give nothing. |
 | `iExperiencePercent` | int (%) | The winner gets this percent of the experience of the killed unit. |
 | `bUpgradeToLoser` | 0/1 | If the unit class of the killed unit is anywhere further along the upgrade line of the winner, the winner becomes the unit of its own civilization for that class. No gold, techs or resources are needed, and the turn does not end. Promotions, experience, damage and moves are kept. |

@@ -3126,4 +3126,76 @@
 		<Spanish>Test Civic (Building Eras)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#24314;&#36896;&#29289;&#12392;&#26178;&#20195;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_LAST_STAND</Tag>
+		<English>Test Trait (Last Stand)</English>
+		<French>Test Trait (Last Stand)</French>
+		<German>Test Trait (Last Stand)</German>
+		<Italian>Test Trait (Last Stand)</Italian>
+		<Spanish>Test Trait (Last Stand)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#21155;&#21218;&#12392;&#20405;&#20837;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_LAST_STAND_SHORT</Tag>
+		<English>Last Stand</English>
+		<French>Last Stand</French>
+		<German>Last Stand</German>
+		<Italian>Last Stand</Italian>
+		<Spanish>Last Stand</Spanish>
+		<Japanese>&#21155;&#21218;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_COND_OUTMATCHED</Tag>
+		<English>Test Trait (Outmatched)</English>
+		<French>Test Trait (Outmatched)</French>
+		<German>Test Trait (Outmatched)</German>
+		<Italian>Test Trait (Outmatched)</Italian>
+		<Spanish>Test Trait (Outmatched)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#36557;&#20107;&#30340;&#21155;&#21218;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_COND_INVADED</Tag>
+		<English>Test Trait (Invaded)</English>
+		<French>Test Trait (Invaded)</French>
+		<German>Test Trait (Invaded)</German>
+		<Italian>Test Trait (Invaded)</Italian>
+		<Spanish>Test Trait (Invaded)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#38936;&#22303;&#12408;&#12398;&#20405;&#20837;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_LAST_STAND</Tag>
+		<English>Test Civic (Last Stand, Barbarians)</English>
+		<French>Test Civic (Last Stand, Barbarians)</French>
+		<German>Test Civic (Last Stand, Barbarians)</German>
+		<Italian>Test Civic (Last Stand, Barbarians)</Italian>
+		<Spanish>Test Civic (Last Stand, Barbarians)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#21155;&#21218;&#12539;&#34542;&#26063;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TEST_BARBARIAN</Tag>
+		<English>Test Promotion (Barbarians)</English>
+		<French>Test Promotion (Barbarians)</French>
+		<German>Test Promotion (Barbarians)</German>
+		<Italian>Test Promotion (Barbarians)</Italian>
+		<Spanish>Test Promotion (Barbarians)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#26119;&#36914;&#65288;&#34542;&#26063;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROCESS_TEST_TRANSFER</Tag>
+		<English>Test Process (Send Production)</English>
+		<French>Test Process (Send Production)</French>
+		<German>Test Process (Send Production)</German>
+		<Italian>Test Process (Send Production)</Italian>
+		<Spanish>Test Process (Send Production)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12503;&#12525;&#12475;&#12473;&#65288;&#29983;&#29987;&#21147;&#12434;&#36865;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROCESS_TEST_FREIGHT</Tag>
+		<English>Test Process (Send Production, Trade Network)</English>
+		<French>Test Process (Send Production, Trade Network)</French>
+		<German>Test Process (Send Production, Trade Network)</German>
+		<Italian>Test Process (Send Production, Trade Network)</Italian>
+		<Spanish>Test Process (Send Production, Trade Network)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12503;&#12525;&#12475;&#12473;&#65288;&#20132;&#26131;&#32178;&#12391;&#36865;&#12427;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

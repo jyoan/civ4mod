@@ -42,6 +42,8 @@ void CyCityPythonInterface2(python::class_<CyCity>& x)
 		.def("isBuildingFoodProduction", &CyCity::isBuildingFoodProduction, "bool (int /*BuildingTypes*/ iBuilding) - the city builds it with the surplus food, too (FoodProduction of the traits and the civics, added by Trait Workshop)")
 		.def("isProjectFoodProduction", &CyCity::isProjectFoodProduction, "bool (int /*ProjectTypes*/ iProject) - the city creates it with the surplus food, too (FoodProduction of the traits and the civics, added by Trait Workshop)")
 		.def("getNumErasSinceBuilt", &CyCity::getNumErasSinceBuilt, "int (int /*BuildingTypes*/ iBuilding) - the eras that the owner has entered since the building was built (added by Trait Workshop)")
+		.def("getProductionTargetID", &CyCity::getProductionTargetID, "int () - the ID of the city that receives the production of this city (ProductionTransfer of the process it runs), or -1 (added by Trait Workshop)")
+		.def("getReceivedProduction", &CyCity::getReceivedProduction, "int () - the production that the other cities send to this city each turn (added by Trait Workshop)")
 		.def("getRevoltTestProbability", &CyCity::getRevoltTestProbability, "int (int ePlayer) - percent chance of the revolt test against the culture of ePlayer, with the traits (added by Trait Workshop)")
 		;
 }

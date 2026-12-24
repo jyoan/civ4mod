@@ -457,6 +457,8 @@ public:
 	bool isBuildingFoodProduction(int /*BuildingTypes*/ iBuilding);	// added by Trait Workshop
 	bool isProjectFoodProduction(int /*ProjectTypes*/ iProject);	// added by Trait Workshop
 	int getNumErasSinceBuilt(int /*BuildingTypes*/ iBuilding);	// added by Trait Workshop
+	int getProductionTargetID();	// added by Trait Workshop
+	int getReceivedProduction();	// added by Trait Workshop
 	int getImprovementFreeSpecialists(int /*ImprovementTypes*/ iIndex);
 	void changeImprovementFreeSpecialists(int /*ImprovementTypes*/ iIndex, int iChange);
 	int getReligionInfluence(int /*ReligionTypes*/ iIndex);

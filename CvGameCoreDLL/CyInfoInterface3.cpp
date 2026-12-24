@@ -13,6 +13,7 @@ void CyInfoPythonInterfaceProject2(python::class_<CvProjectInfo, python::bases<C
 void CyInfoPythonInterfaceReligion2(python::class_<CvReligionInfo, python::bases<CvInfoBase> >& kReligionInfo);
 void CyInfoPythonInterfaceCorporation2(python::class_<CvCorporationInfo, python::bases<CvInfoBase> >& kCorporationInfo);
 void CyInfoPythonInterfaceLeaderHead2(python::class_<CvLeaderHeadInfo, python::bases<CvInfoBase> >& kLeaderHeadInfo);
+void CyInfoPythonInterfaceProcess2(python::class_<CvProcessInfo, python::bases<CvInfoBase> >& kProcessInfo);
 
 void CyInfoPythonInterface3()
 {
@@ -179,13 +180,15 @@ void CyInfoPythonInterface3()
 	CyInfoPythonInterfaceLeaderHead2(kLeaderHeadInfo);	// added by Trait Workshop
 
 	// CvProcessInfos
-	python::class_<CvProcessInfo, python::bases<CvInfoBase> >("CvProcessInfo")
+	python::class_<CvProcessInfo, python::bases<CvInfoBase> > kProcessInfo("CvProcessInfo");	// changed by Trait Workshop (was without a name)
+	kProcessInfo
 		.def("getTechPrereq", &CvProcessInfo::getTechPrereq, "int ()")
 
 		// Arrays
 
 		.def("getProductionToCommerceModifier", &CvProcessInfo::getProductionToCommerceModifier, "int (int i)")
 		;
+	CyInfoPythonInterfaceProcess2(kProcessInfo);	// added by Trait Workshop
 
 	python::class_<CvVoteInfo, python::bases<CvInfoBase> >("CvVoteInfo")
 		.def("getPopulationThreshold", &CvVoteInfo::getPopulationThreshold, "int ()")

@@ -43,6 +43,17 @@
 - Python は `CvPromotionInfo.getFlatlandCombatPercent()`
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=38`
 
+### `PromotionInfo/ConditionalCombat/iBarbarian`
+
+- ファイル: `CIV4PromotionInfos.xml`
+- 2026-12-24。チンギスの志向（草原の統一）の見直しから。
+- 蛮族（動物も）との戦闘で戦闘力 %。攻撃でも防御でも効く（`CvUnit::getBarbarianCombatModifier` を `maxCombatStr` で足す）。難易度による蛮族へのボーナス（`iBarbarianCombatModifier`）とは別に足される。
+- 国籍秘匿のユニット（私掠船など）は蛮族として扱わない（ユニットの持ち主で見る）。
+- セーブしない値で、`updatePromotionCounts` で数え直す。
+- 説明文 `TXT_KEY_PROMOTION_BARBARIAN_COMBAT`、戦闘の勝率の説明 `TXT_KEY_COMBAT_PLOT_BARBARIAN_MOD`（「対蛮族: +25%」）。
+- Python は `CvPromotionInfo.getBarbarianCombatPercent()`
+- キャッシュの形式: `CvPromotionInfo` `uiFlag=39`
+
 ### `PromotionInfo/ConditionalCombat/iOtherReligion`、`ConditionalCombat/iStateReligionCityAttack`
 
 - ファイル: `CIV4PromotionInfos.xml`

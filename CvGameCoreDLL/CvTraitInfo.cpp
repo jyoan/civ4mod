@@ -4534,6 +4534,8 @@ ConditionalFreeTrait::ConditionalFreeTrait()
 	bAtWar = false;
 	bAtPeace = false;
 	bDefensiveWar = false;
+	bOutmatched = false;
+	bInvaded = false;
 	iStateReligion = NO_RELIGION;
 	bNoStateReligion = false;
 	iEraMin = NO_ERA;
@@ -4570,6 +4572,8 @@ void ConditionalFreeTrait::readConditions(CvXMLLoadUtility* pXML, std::vector<Cv
 	pXML->GetChildXmlValByName(&bAtWar, "bAtWar");
 	pXML->GetChildXmlValByName(&bAtPeace, "bAtPeace");
 	pXML->GetChildXmlValByName(&bDefensiveWar, "bDefensiveWar");
+	pXML->GetChildXmlValByName(&bOutmatched, "bOutmatched");
+	pXML->GetChildXmlValByName(&bInvaded, "bInvaded");
 	pXML->GetChildXmlValByName(&bNoStateReligion, "bNoStateReligion");
 	pXML->GetChildXmlValByName(&bFavoriteCivic, "bFavoriteCivic");
 	pXML->GetChildXmlValByName(&iMinUnitsKilled, "iMinUnitsKilled");

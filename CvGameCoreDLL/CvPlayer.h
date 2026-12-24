@@ -617,6 +617,11 @@ public:
 	bool canLendLeaseTo(PlayerTypes eTarget) const;	// Exposed to Python: LendLease of the traits (added by Trait Workshop)
 	void getLendLeaseUnits(const std::vector<CvUnit*>& apUnits, PlayerTypes eTarget, std::vector<CvUnit*>& apSent, int& iNumUnits, CvWString& szDenial) const;	// added by Trait Workshop
 	void launchLendLeasePopup();					// added by Trait Workshop: LendLease of the traits
+	void updateProductionTargets();					// added by Trait Workshop: ProductionTransfer of the processes (CvProductionTransfer.cpp)
+	int getProductionTransferPercent(ProcessTypes eProcess) const;	// added by Trait Workshop; Exposed to Python
+	bool isProcessTraitAllowed(ProcessTypes eProcess) const;	// added by Trait Workshop; Exposed to Python: PrereqOrTraits of the process
+	void launchProductionTargetPopup(ProcessTypes eProcess, int iCityID);	// added by Trait Workshop
+	void sendProductionTarget(const CvPopupInfo& kInfo, int iButton) const;	// added by Trait Workshop
 	void lendLease(PlayerTypes eTarget, int iUnitID);	// added by Trait Workshop: LendLease of the traits
 	void changeLendLeaseAttitude(PlayerTypes eTarget);	// added by Trait Workshop: LendLease of the traits
 	void receiveResearch(int iResearch);			// added by Trait Workshop: research for the current tech, or the overflow

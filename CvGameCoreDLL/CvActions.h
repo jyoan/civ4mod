@@ -67,6 +67,9 @@ protected:
 	std::vector<CvActionRecord> m_aRecords;
 };
 
+// The version of the Actions in the cache of the infos: 0: before iAIValue, 1: before bOutmatched and bInvaded of If
+const int ACTION_STREAM_VERSION = 2;
+
 class CvActionList
 {
 public:
@@ -78,7 +81,7 @@ public:
 	// Reads the node Actions under the current node, if it is there. The names of the types stay strings
 	void read(CvXMLLoadUtility* pXML);
 	// The caches of the infos, before resolveTypes()
-	void read(FDataStreamBase* pStream, bool bAIValues);	// bAIValues: the cache has iAIValue (the uiFlag of the info knows)
+	void read(FDataStreamBase* pStream, int iVersion);	// iVersion: see ACTION_STREAM_VERSION (the uiFlag of the info knows)
 	void write(FDataStreamBase* pStream) const;
 	// After all the infos are loaded: finds the types and shows the mistakes of the XML (a message box). szOwner: the type of the info
 	void resolveTypes(ActionOwnerTypes eOwner, int iInfo, const char* szOwner);
