@@ -243,6 +243,7 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("getFoundingVassalHandicap", &CvTraitInfo::getFoundingVassalHandicap, "int ()")
 		.def("getFoundingVassalRange", &CvTraitInfo::getFoundingVassalRange, "int ()")
 		.def("isFoundingVassalTechCostMember", &CvTraitInfo::isFoundingVassalTechCostMember, "bool ()")
+		.def("isFoundingVassalState", &CvTraitInfo::isFoundingVassalState, "bool ()")
 		.def("getNumFoundingVassalCivilizations", &CvTraitInfo::getNumFoundingVassalCivilizations, "int ()")
 		.def("getFoundingVassalCivilizations", &CvTraitInfo::getFoundingVassalCivilizations, "int (int i)")
 		.def("isFoundingOverlord", &CvTraitInfo::isFoundingOverlord, "bool () - FoundingOverlord (added by Trait Workshop)")

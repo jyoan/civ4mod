@@ -3342,4 +3342,31 @@
 		<Spanish>Test Civic (Farthest Voyage)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#26368;&#36960;&#12398;&#33322;&#28023;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_VASSAL_STATE</Tag>
+		<English>Test Trait (Joining Vassal)</English>
+		<French>Test Trait (Joining Vassal)</French>
+		<German>Test Trait (Joining Vassal)</German>
+		<Italian>Test Trait (Joining Vassal)</Italian>
+		<Spanish>Test Trait (Joining Vassal)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#21442;&#21152;&#12377;&#12427;&#23646;&#22269;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_VASSAL_STATE_SHORT</Tag>
+		<English>TJVs</English>
+		<French>TJVs</French>
+		<German>TJVs</German>
+		<Italian>TJVs</Italian>
+		<Spanish>TJVs</Spanish>
+		<Japanese>&#26908; &#21442;&#23646;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_TEST_VASSAL_STATE</Tag>
+		<English>Test Leader (Joining Vassal)</English>
+		<French>Test Leader (Joining Vassal)</French>
+		<German>Test Leader (Joining Vassal)</German>
+		<Italian>Test Leader (Joining Vassal)</Italian>
+		<Spanish>Test Leader (Joining Vassal)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#25351;&#23566;&#32773;&#65288;&#21442;&#21152;&#12377;&#12427;&#23646;&#22269;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

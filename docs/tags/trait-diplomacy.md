@@ -158,8 +158,8 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 
 - ファイル: `CIV4TraitInfos.xml`
 - 2026-11-23。
-- 最初の都市を建てると、AI の文明がその近くでゲームに参加し、永久同盟としてチームに加わる。
-- `<FoundingVassal>` に `CivilizationType`・`LeaderType`・`HandicapType`・`iRange`・`CivilizationTypes` を書く（すべて省略可。タグを書けば有効）。
+- 最初の都市を建てると、AI の文明がその近くでゲームに参加し、永久同盟としてチームに加わる（`bVassalState` 1 なら属国になる）。
+- `<FoundingVassal>` に `CivilizationType`・`LeaderType`・`HandicapType`・`iRange`・`CivilizationTypes`・`bTechCostMember`・`bVassalState` を書く（すべて省略可。タグを書けば有効）。
 - **発動**: `CvPlayer::found` の最後（`PyOnCityFounded`・`CityFoundedUnits` の後）の `doFoundingVassal`。
 - 1 プレイヤーにつき 1 回だけ（`m_bFoundingVassalDone`。都市をすべて失って建て直しても発動しない。何も起きなかったときも済みになる）。
 - 複数の志向が持つときは番号の小さい志向。
@@ -192,6 +192,16 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 - 研究はチームで共有するので、研究コストには効かない。
 - **チームへの影響**: 参加した AI（`CvPlayer::isFoundingVassal`）は、研究コストのメンバー数の補正（`TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER`）と、チームの難易度の平均（`CvTeam::getHandicapType`。研究コストに使う）に数えない（参加した AI しか生きていなければ数える）。
 - **`bTechCostMember`**（2026-12-03、神聖ローマが 1 ターン目から研究 2 倍になるため）: 1 にすると、参加した AI も研究コストのメンバー数の補正に数える（通常の永久同盟と同じ。チームの難易度の平均には今までどおり数えない）。チームの参加していないメンバーのだれかが、この値が 1 の `FoundingVassal` を持つ志向を持てば、チームの参加した AI すべてを数える。説明文の行 `TXT_KEY_TRAIT_FOUNDING_VASSAL_TECH_COST`（`%d1` は `TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER`）。Python は `CvTraitInfo.isFoundingVassalTechCostMember`。
+- **`bVassalState`**（2026-12-24、神聖ローマの諸侯をチームから属国に替えるため）: 1 にすると、参加した AI は自分のチームのまま、この志向を持つプレイヤーの自発的な属国になる（降伏ではない）。0（省略時）は今までどおり永久同盟。
+  - 規則は BtS の植民地の独立（`CvPlayer::splitEmpire`）と同じ: `CvPlayer::setParent` で志向を持つプレイヤーを「親」にし、`CvTeam::assignVassal` で属国の取引を作る。`doFoundingOverlord` と同じ作り方。
+  - 親なので、属国の AI は国力の差・勝利の近さ・距離・「最悪の敵」では離れない（`CvTeamAI::AI_surrenderTrade` の `isParent`）。離れるのは、取引から `PEACE_TREATY_LENGTH` の 2 倍のターンが過ぎたあと、態度が指導者の `VassalRefuseAttitudeThreshold` 以下か「激怒」のとき。離れにくくするには、その指導者の `VassalRefuseAttitudeThreshold` を `ATTITUDE_FURIOUS` にする。
+  - 親への態度に、指導者の `iFreedomAppreciation` が付く（BtS の「我々の独立を認めてくれた」）。宗主国がその AI のいる大陸の都市を解放する相手にもなる（`CvCity::getLiberationPlayer`）。
+  - 技術・地図・視界は共有しない。参加した AI には、自分の開始時の技術（難易度・開始時代・文明。`giveStartingTechs`）を与える。AI の無料の技術は `HandicapType` の難易度のもの。
+  - 研究は別々なので、`HandicapType` は研究のコスト以外の AI 補正に効く。`bTechCostMember` は意味がない（説明文にも出ない）。
+  - `CvPlayer::isFoundingVassal` は false（チームに加わった AI だけの印なので）。
+  - ゲームオプション「属国なし」のとき、自分のチームがだれかの属国のときは、何も起きない。
+  - 説明文は `TXT_KEY_TRAIT_FOUNDING_VASSAL_STATE`、メッセージは `TXT_KEY_MISC_FOUNDING_VASSAL_JOINED_STATE`。Python は `CvTraitInfo.isFoundingVassalState`。
+  - 検証: `TRAIT_TEST_VASSAL_STATE`
 - そのほかはチーム戦の仕様どおり（AI の指導者の志向のうちチームで効くもの、諜報任務のコストがメンバー数倍など）。
 - 参加した AI の志向に `FoundingVassal` があっても発動しない。
 - ゲーム開始時の志向のフック（`PyOnGameStart`）は、参加した AI では呼ばれない。

@@ -106,6 +106,7 @@ m_iFoundingVassalLeader(NO_LEADER),
 m_iFoundingVassalHandicap(NO_HANDICAP),
 m_iFoundingVassalRange(0),
 m_bFoundingVassalTechCostMember(false),
+m_bFoundingVassalState(false),
 m_bFoundingOverlord(false),
 m_iFoundingOverlordCivilization(NO_CIVILIZATION),
 m_iFoundingOverlordLeader(NO_LEADER),
@@ -850,7 +851,7 @@ const CityCondition& CvTraitInfo::getCityFoundedUnitCondition(int i) const
 }
 
 // FoundingVassal (added by Trait Workshop): when the player founds its first city, an AI civilization joins the game near it,
-// with settlers and defenders, and joins the team of the player (CvPlayer::doFoundingVassal)
+// with settlers and defenders, and joins the team of the player or becomes its vassal (CvPlayer::doFoundingVassal)
 bool CvTraitInfo::isFoundingVassal() const
 {
 	return m_bFoundingVassal;
@@ -882,6 +883,13 @@ int CvTraitInfo::getFoundingVassalRange() const
 bool CvTraitInfo::isFoundingVassalTechCostMember() const
 {
 	return m_bFoundingVassalTechCostMember;
+}
+
+// FoundingVassal/bVassalState (added by Trait Workshop): the AI becomes a vassal, a team of its own with the rules of a colony
+// (CvPlayer::getParent), instead of a member of the team
+bool CvTraitInfo::isFoundingVassalState() const
+{
+	return m_bFoundingVassalState;
 }
 
 // FoundingVassal/CivilizationTypes (added by Trait Workshop): the civilization is chosen at random among these (the ones no player
@@ -4176,6 +4184,7 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 	m_bFoundingVassal = false;
 	m_iFoundingVassalRange = 0;
 	m_bFoundingVassalTechCostMember = false;
+	m_bFoundingVassalState = false;
 	m_szFoundingVassalCivilization.clear();
 	m_szFoundingVassalLeader.clear();
 	m_szFoundingVassalHandicap.clear();
@@ -4189,6 +4198,7 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iFoundingVassalRange, "iRange", 5);
 		readTypeList(pXML, "CivilizationTypes", m_aszFoundingVassalCivilizations);
 		pXML->GetChildXmlValByName(&m_bFoundingVassalTechCostMember, "bTechCostMember");
+		pXML->GetChildXmlValByName(&m_bFoundingVassalState, "bVassalState");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 
