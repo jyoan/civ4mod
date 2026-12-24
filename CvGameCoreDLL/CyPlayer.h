@@ -468,6 +468,9 @@ public:
 	bool canMarry(int /*PlayerTypes*/ ePlayer);	// added by Trait Workshop
 	bool isMarried(int /*PlayerTypes*/ ePlayer);	// added by Trait Workshop
 	int getMarriageTurns(int /*PlayerTypes*/ ePlayer);	// added by Trait Workshop
+	int getTributePaymentsLeft(int /*PlayerTypes*/ ePayer);	// added by Trait Workshop
+	int getTributeTurnsLeft(int /*PlayerTypes*/ ePayer);	// added by Trait Workshop
+	int getTributeWarSuccessLeft(int /*TeamTypes*/ eTeam);	// added by Trait Workshop
 	int getFarthestVoyage();	// added by Trait Workshop
 	// TimeZones of the traits (added by Trait Workshop)
 	int getNumTimeZones();

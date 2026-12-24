@@ -3408,6 +3408,7 @@ void CvDLLWidgetData::parseContactCivHelp(CvWidgetDataStruct &widgetDataStruct, 
 			szBuffer.append(gDLL->getText("TXT_KEY_MISC_CTRL_TRADE"));
 			GAMETEXT.setHireWarHelp(szBuffer, GET_PLAYER((PlayerTypes)widgetDataStruct.m_iData1).getTeam());	// added by Trait Workshop
 			GAMETEXT.setMarriageHelp(szBuffer, (PlayerTypes)widgetDataStruct.m_iData1);	// added by Trait Workshop
+			GAMETEXT.setTributeHelp(szBuffer, (PlayerTypes)widgetDataStruct.m_iData1);	// added by Trait Workshop
 		}
 		else
 		{
@@ -3416,6 +3417,7 @@ void CvDLLWidgetData::parseContactCivHelp(CvWidgetDataStruct &widgetDataStruct, 
 
 			szBuffer.append(NEWLINE);
 			GAMETEXT.getEspionageString(szBuffer, ((PlayerTypes)widgetDataStruct.m_iData1), GC.getGameINLINE().getActivePlayer());
+			GAMETEXT.setTributeHelp(szBuffer, (PlayerTypes)widgetDataStruct.m_iData1);	// added by Trait Workshop
 		}
 
 		if ((GET_PLAYER((PlayerTypes)widgetDataStruct.m_iData1).getTeam() != GC.getGameINLINE().getActiveTeam()) && !(GET_TEAM(GC.getGameINLINE().getActiveTeam()).isAtWar(GET_PLAYER((PlayerTypes)widgetDataStruct.m_iData1).getTeam())))

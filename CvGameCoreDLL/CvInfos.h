@@ -5627,6 +5627,10 @@ public:
 	int getMarriageMaxCities() const;				// Exposed to Python: Marriage/iMaxCities (added by Trait Workshop)
 	bool isMarriageExtinction() const;				// Exposed to Python: Marriage/bExtinction (added by Trait Workshop)
 	int getMarriageGarrison() const;				// Exposed to Python: Marriage/iGarrison (added by Trait Workshop)
+	int getPeaceTributeTurns() const;				// Exposed to Python: PeaceTribute/iTurns (added by Trait Workshop)
+	int getPeaceTributePayments() const;			// Exposed to Python: PeaceTribute/iPayments (added by Trait Workshop)
+	int getPeaceTributePopulation() const;			// Exposed to Python: PeaceTribute/iPopulation (added by Trait Workshop)
+	int getPeaceTributeMinWarSuccess() const;		// Exposed to Python: PeaceTribute/iMinWarSuccess (added by Trait Workshop)
 	int getGoldInterestPercent() const;				// Exposed to Python
 	int getGoldInterestMax() const;					// Exposed to Python
 	int getDebtTurns() const;						// Exposed to Python: iDebtTurns (added by Trait Workshop)
@@ -5889,6 +5893,8 @@ public:
 	int getLargestCityHappiness() const;	// Exposed to Python (added by Trait Workshop)
 	int getHappyPerMilitaryUnit() const;	// Exposed to Python (added by Trait Workshop)
 	int getFoodKept() const;	// Exposed to Python (added by Trait Workshop)
+	int getFoodSharingPercent() const;	// Exposed to Python: FoodSharing/iPercent (added by Trait Workshop)
+	int getFoodSharingCappedPercent() const;	// Exposed to Python: FoodSharing/iCappedPercent (added by Trait Workshop)
 	bool isNoUnhealthyPopulation() const;	// Exposed to Python (added by Trait Workshop)
 	bool isBuildingOnlyHealthy() const;	// Exposed to Python (added by Trait Workshop)
 	int getCoastalTradeRoutes() const;	// Exposed to Python (added by Trait Workshop)
@@ -6183,6 +6189,10 @@ protected:
 	int m_iMarriageMaxCities;				// added by Trait Workshop: -1 for all
 	bool m_bMarriageExtinction;				// added by Trait Workshop
 	int m_iMarriageGarrison;				// added by Trait Workshop
+	int m_iPeaceTributeTurns;				// added by Trait Workshop
+	int m_iPeaceTributePayments;			// added by Trait Workshop: 0 without the tag
+	int m_iPeaceTributePopulation;			// added by Trait Workshop
+	int m_iPeaceTributeMinWarSuccess;		// added by Trait Workshop
 
 	int m_iGoldInterestPercent;
 	int m_iGoldInterestMax;
@@ -6405,6 +6415,8 @@ protected:
 	int m_iLargestCityHappiness;	// added by Trait Workshop
 	int m_iHappyPerMilitaryUnit;	// added by Trait Workshop
 	int m_iFoodKept;	// added by Trait Workshop
+	int m_iFoodSharingPercent;	// added by Trait Workshop
+	int m_iFoodSharingCappedPercent;	// added by Trait Workshop
 	bool m_bNoUnhealthyPopulation;	// added by Trait Workshop
 	bool m_bBuildingOnlyHealthy;	// added by Trait Workshop
 	int m_iCoastalTradeRoutes;	// added by Trait Workshop

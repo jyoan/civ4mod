@@ -2089,6 +2089,22 @@ int CyPlayer::getMarriageTurns(int /*PlayerTypes*/ ePlayer)
 	return (m_pPlayer && ePlayer > NO_PLAYER && ePlayer < MAX_PLAYERS) ? m_pPlayer->getMarriageTurns((PlayerTypes)ePlayer) : 0;
 }
 
+// PeaceTribute of the traits (added by Trait Workshop)
+int CyPlayer::getTributePaymentsLeft(int /*PlayerTypes*/ ePayer)
+{
+	return m_pPlayer ? m_pPlayer->getTributePaymentsLeft((PlayerTypes)ePayer) : 0;
+}
+
+int CyPlayer::getTributeTurnsLeft(int /*PlayerTypes*/ ePayer)
+{
+	return m_pPlayer ? m_pPlayer->getTributeTurnsLeft((PlayerTypes)ePayer) : 0;
+}
+
+int CyPlayer::getTributeWarSuccessLeft(int /*TeamTypes*/ eTeam)
+{
+	return (m_pPlayer && eTeam > NO_TEAM && eTeam < MAX_TEAMS) ? m_pPlayer->getTributeWarSuccessLeft((TeamTypes)eTeam) : -1;
+}
+
 int CyPlayer::getNumTimeZones()
 {
 	return (m_pPlayer ? m_pPlayer->getNumTimeZones() : 0);

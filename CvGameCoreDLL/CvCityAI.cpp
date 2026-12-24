@@ -7362,6 +7362,11 @@ int CvCityAI::AI_yieldValue(short* piYields, short* piCommerceYields, bool bAvoi
 	}
 	
 	iFoodValue += iFoodGPPValue;
+	// FoodSharing of the traits (added by Trait Workshop): food for the other cities is worth as much as production
+	if (!bIgnoreFood)
+	{
+		iFoodValue = std::max(iFoodValue, AI_sharedFoodValue(aiYields[YIELD_FOOD], iBaseProductionValue));
+	}
 /*
 	if (!bWorkerOptimization && AI_isEmphasizeYield(YIELD_COMMERCE))
 	{

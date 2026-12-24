@@ -140,6 +140,10 @@ m_iMarriageMinCities(0),
 m_iMarriageMaxCities(0),
 m_bMarriageExtinction(false),
 m_iMarriageGarrison(0),
+m_iPeaceTributeTurns(0),
+m_iPeaceTributePayments(0),
+m_iPeaceTributePopulation(0),
+m_iPeaceTributeMinWarSuccess(0),
 m_iGoldInterestPercent(0),
 m_iGoldInterestMax(0),
 m_iDebtTurns(0),
@@ -289,6 +293,8 @@ m_iHealRateChange(0),
 m_iLargestCityHappiness(0),
 m_iHappyPerMilitaryUnit(0),
 m_iFoodKept(0),
+m_iFoodSharingPercent(0),
+m_iFoodSharingCappedPercent(0),
 m_bNoUnhealthyPopulation(false),
 m_bBuildingOnlyHealthy(false),
 m_iCoastalTradeRoutes(0),
@@ -1706,6 +1712,32 @@ int CvTraitInfo::getMarriageGarrison() const
 	return m_iMarriageGarrison;
 }
 
+// PeaceTribute (added by Trait Workshop): the enemy pays a tribute in citizens after a war that the player had the better of. See
+// CvTribute.cpp
+// iTurns: the turns between two payments (scaled by the game speed)
+int CvTraitInfo::getPeaceTributeTurns() const
+{
+	return m_iPeaceTributeTurns;
+}
+
+// iPayments: how often the enemy pays. 0: the trait has none
+int CvTraitInfo::getPeaceTributePayments() const
+{
+	return m_iPeaceTributePayments;
+}
+
+// iPopulation: the citizens of each payment
+int CvTraitInfo::getPeaceTributePopulation() const
+{
+	return m_iPeaceTributePopulation;
+}
+
+// iMinWarSuccess: how much more war success than the enemy the player needs
+int CvTraitInfo::getPeaceTributeMinWarSuccess() const
+{
+	return m_iPeaceTributeMinWarSuccess;
+}
+
 // LendLease/bLendLease (added by Trait Workshop): the units of the player in its own cities get the action button Lend-Lease
 // (COMMAND_LEND_LEASE): the selected units go to the capital of a civilization at peace and become its units
 bool CvTraitInfo::isLendLease() const
@@ -2987,6 +3019,18 @@ int CvTraitInfo::getHappyPerMilitaryUnit() const
 int CvTraitInfo::getFoodKept() const
 {
 	return m_iFoodKept;
+}
+
+// FoodSharing (added by Trait Workshop): % of the surplus food of the cities that goes to the cities that would starve and to the small
+// ones, and % of the surplus of a city where another citizen would be angry. See CvFoodSharing.cpp
+int CvTraitInfo::getFoodSharingPercent() const
+{
+	return m_iFoodSharingPercent;
+}
+
+int CvTraitInfo::getFoodSharingCappedPercent() const
+{
+	return m_iFoodSharingCappedPercent;
 }
 
 // bNoUnhealthyPopulation (added by Trait Workshop): as the civics, no unhealthiness from the population (CvPlayer::processTrait)
@@ -4453,6 +4497,15 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iMarriageGarrison, "iGarrison");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
+	// PeaceTribute: iTurns, iPayments, iPopulation, iMinWarSuccess
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "PeaceTribute"))
+	{
+		pXML->GetChildXmlValByName(&m_iPeaceTributeTurns, "iTurns");
+		pXML->GetChildXmlValByName(&m_iPeaceTributePayments, "iPayments", 1);
+		pXML->GetChildXmlValByName(&m_iPeaceTributePopulation, "iPopulation", 1);
+		pXML->GetChildXmlValByName(&m_iPeaceTributeMinWarSuccess, "iMinWarSuccess", 1);
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
 
 	// Deals: bBuyCities, iCityValueModifier, iGoldLimitModifier, iGoldValueModifier, bReexport
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Deals"))
@@ -5195,6 +5248,13 @@ void CvTraitInfo::readCounterpartValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iLargestCityHappiness, "iLargestCityHappiness");
 	pXML->GetChildXmlValByName(&m_iHappyPerMilitaryUnit, "iHappyPerMilitaryUnit");
 	pXML->GetChildXmlValByName(&m_iFoodKept, "iFoodKept");
+	// FoodSharing: iPercent, iCappedPercent (added by Trait Workshop). Without iCappedPercent, all cities give the same part
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "FoodSharing"))
+	{
+		pXML->GetChildXmlValByName(&m_iFoodSharingPercent, "iPercent");
+		pXML->GetChildXmlValByName(&m_iFoodSharingCappedPercent, "iCappedPercent", m_iFoodSharingPercent);
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
 	pXML->GetChildXmlValByName(&m_bNoUnhealthyPopulation, "bNoUnhealthyPopulation");
 	pXML->GetChildXmlValByName(&m_bBuildingOnlyHealthy, "bBuildingOnlyHealthy");
 	// Trade routes and defense, as the buildings

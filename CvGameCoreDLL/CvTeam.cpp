@@ -1274,11 +1274,13 @@ void CvTeam::declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan)
 			{
 				GET_PLAYER((PlayerTypes)iI).startIndependenceWar(eTeam);
 				GET_PLAYER((PlayerTypes)iI).endMarriages(eTeam);	// Marriage of the traits (added by Trait Workshop)
+				GET_PLAYER((PlayerTypes)iI).endTributes(eTeam);	// PeaceTribute of the traits (added by Trait Workshop)
 			}
 			else if (GET_PLAYER((PlayerTypes)iI).getTeam() == eTeam)
 			{
 				GET_PLAYER((PlayerTypes)iI).startIndependenceWar(getID());
 				GET_PLAYER((PlayerTypes)iI).endMarriages(getID());	// Marriage of the traits (added by Trait Workshop)
+				GET_PLAYER((PlayerTypes)iI).endTributes(getID());	// PeaceTribute of the traits (added by Trait Workshop)
 			}
 		}
 
@@ -1603,6 +1605,8 @@ void CvTeam::makePeace(TeamTypes eTeam, bool bBumpUnits)
 				GET_PLAYER((PlayerTypes)iI).endIndependenceWar(getID(), false);
 			}
 		}
+
+		startTributes(eTeam);	// PeaceTribute of the traits (added by Trait Workshop), also before the war success is reset
 
 		for (iI = 0; iI < MAX_PLAYERS; iI++)
 		{

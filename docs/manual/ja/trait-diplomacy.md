@@ -391,6 +391,36 @@ AI に、取引で宣戦布告させる能力（元のゲームの「〜に宣�
 </Marriage>
 ```
 
+### TraitInfo/PeaceTribute（v3）
+
+戦争を優勢のまま講和で終えると、相手が市民を貢ぎ物として納めます。相手のいちばん大きい都市の人口が減り、自分の首都の人口が増えます。
+
+| タグ | 値 | 意味 |
+|---|---|---|
+| `iTurns` | int | 納める間隔（標準の速度のターン数。ゲーム速度で変わる）。必須。 |
+| `iPayments` | int | 納める回数。省略すると 1。 |
+| `iPopulation` | int | 1 回に納める人口。省略すると 1。 |
+| `iMinWarSuccess` | int | 戦勝点で、相手をいくつ上回れば得られるか。省略すると 1。 |
+
+- 戦勝点は、元のゲームが戦争ごとに数えている値です。攻撃に勝つと 4、防衛に勝つと 3、ユニットを捕獲すると 1、都市を占領すると 10 増えます。
+- 最初の貢ぎ物は、講和の次のターンに届きます。宣戦したのがどちらでも得られます。
+- 都市には人口が 1 残ります。どの都市も人口 1 なら、その回は何も届きません。
+- お互いがまた戦争になると、残りはなくなります。
+- 指導者名の説明に、残りの回数と次までのターン数が出ます。志向を持つプレイヤーには、戦争中の相手について、あといくつ戦勝点が要るかも出ます。
+- **AI:** 志向を持つ AI も自動で受け取ります。講和するかどうかの判断は、元のゲームのままです。
+- Python: `CvTraitInfo.getPeaceTributeTurns()`・`getPeaceTributePayments()`・`getPeaceTributePopulation()`・`getPeaceTributeMinWarSuccess()`、`CyPlayer.getTributePaymentsLeft(ePayer)`・`getTributeTurnsLeft(ePayer)`・`getTributeWarSuccessLeft(eTeam)`。
+
+例: 9 ターンごとに 3 回、人口 1 ずつ。
+
+```xml
+<PeaceTribute>
+	<iTurns>9</iTurns>
+	<iPayments>3</iPayments>
+	<iPopulation>1</iPopulation>
+	<iMinWarSuccess>10</iMinWarSuccess>
+</PeaceTribute>
+```
+
 ## 決議（バチカン宮殿・国連）
 
 決議の機関（バチカン宮殿 `DIPLOVOTE_POPE`、国連 `DIPLOVOTE_UN`）に関するタグです。志向の 2 つのタグと、`CIV4VoteInfo.xml`（元のゲームのコピー。スキーマは `CIV4GameInfoSchema.xml`）の決議の 3 つのタグがあります。決議の足し方は元のゲームと同じで、`VoteInfo` を末尾に足します。

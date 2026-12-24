@@ -38,6 +38,15 @@ struct CvMarriage
 	bool bExtinct;			// the capital of eSpouse was conquered: the heir gets everything at the start of its turn
 };
 
+// PeaceTribute of the traits (added by Trait Workshop, CvTribute.cpp): what ePayer still pays to the player. Saved
+struct CvTribute
+{
+	TraitTypes eTrait;		// the trait with the terms
+	PlayerTypes ePayer;
+	int iNextTurn;			// the game turn of the next payment
+	int iPaymentsLeft;
+};
+
 typedef std::list<CvTalkingHeadMessage> CvMessageQueue;
 typedef std::list<CvPopupInfo*> CvPopupQueue;
 typedef std::list<CvDiploParameters*> CvDiploQueue;
@@ -511,6 +520,22 @@ public:
 	void startExtinctions();
 	void inheritCities(const CvMarriage& kMarriage, bool bAll);
 	void doMarriages();
+	// PeaceTribute of the traits (added by Trait Workshop, CvTribute.cpp)
+	TraitTypes getTributeTrait() const;	// NO_TRAIT if none
+	int getTributeWarSuccessLeft(TeamTypes eTeam) const;	// Exposed to Python: 0: enough for a tribute, -1: no trait or no war
+	const CvTribute* getTribute(PlayerTypes ePayer) const;	// NULL if none
+	int getTributePaymentsLeft(PlayerTypes ePayer) const;	// Exposed to Python
+	int getTributeTurnsLeft(PlayerTypes ePayer) const;		// Exposed to Python
+	void startTributes(TeamTypes eTeam);
+	void endTributes(TeamTypes eTeam);
+	void collectTribute(const CvTribute& kTribute);
+	void doTributes();
+	// FoodSharing of the traits (added by Trait Workshop, CvFoodSharing.cpp)
+	int getFoodSharingPercent() const;
+	int getFoodSharingCappedPercent() const;
+	int calculateSharedFood(const CvCity* pCity) const;
+	bool isSharedFoodWanted(const CvCity* pCity) const;
+	void fixSharedFood(bool bFixed);
 	bool isConquestStateReligion() const;		// Exposed to Python (added by Trait Workshop)
 	bool isConquestReligionBuilding(SpecialBuildingTypes eSpecialBuilding) const;	// Exposed to Python (added by Trait Workshop)
 	bool isNoTechCivic(CivicTypes eCivic) const;	// Exposed to Python (added by Trait Workshop)
@@ -1713,6 +1738,7 @@ protected:
 	PlayerTypes m_eUnionPlayer;
 	std::vector<CvHireWar> m_aHireWars;	// added by Trait Workshop: the contracts of HireWar of the traits (CvWarDiplomacy.cpp)
 	std::vector<CvMarriage> m_aMarriages;	// added by Trait Workshop: Marriage of the traits (CvMarriage.cpp)
+	std::vector<CvTribute> m_aTributes;	// added by Trait Workshop: PeaceTribute of the traits (CvTribute.cpp)
 	int m_iNumUnitsKilled;		// added by Trait Workshop: iMinUnitsKilled of ConditionalFreeTraits
 	int m_iNumCitiesConquered;	// added by Trait Workshop: iMinCitiesConquered of ConditionalFreeTraits
 	int m_iRevolutionAnarchyTurns;	// added by Trait Workshop: anarchy turns from changes of civics or religion in this anarchy (iAnarchyGoldenAgePercent)

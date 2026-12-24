@@ -399,6 +399,26 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 - Python: `CvTraitInfo.getMarriageTurns()`・`getMarriageAttitudeThreshold()`・`getMarriageAttitudeChange()`・`getMarriageMinCities()`・`getMarriageMaxCities()`・`isMarriageExtinction()`・`getMarriageGarrison()`、`CyPlayer.canMarry(ePlayer)`・`isMarried(ePlayer)`・`getMarriageTurns(ePlayer)`、`TradeableItems.TRADE_MARRIAGE`
 - 検証: `TRAIT_TEST_MARRIAGE`
 
+## `TraitInfo/PeaceTribute`（`iTurns`・`iPayments`・`iPopulation`・`iMinWarSuccess`）
+
+- ファイル: `CIV4TraitInfos.xml`（`Marriage` の次）
+- 2026-12-24（ミノスの「迷宮と貢ぎ物」）。戦争を優勢のまま講和で終えると、相手が市民を貢ぎ物として納める。
+- `iTurns`: 納める間隔（標準の速度のターン数。成長の % で変わる）。必須。
+- `iPayments`: 納める回数（省略時 1）。
+- `iPopulation`: 1 回に納める人口（省略時 1）。
+- `iMinWarSuccess`: 戦勝点で相手をいくつ上回れば得られるか（省略時 1）。戦勝点は BtS が数えている値で、攻撃に勝つと 4、防衛に勝つと 3、ユニットの捕獲で 1、都市の占領で 10（`GlobalDefines.xml` の `WAR_SUCCESS_*`）。戦争ごとに 0 から数える。
+- 判定は `CvTeam::makePeace` の、戦勝点が消える前（`startTributes`）。宣戦したのがどちらでもよい。相手のチームに複数のプレイヤーがいれば、全員が納める。相手の属国とは、属国どうしの戦勝点で別に決まる。
+- 納める時（`doTributes`。受け取る側のターンの始め）: 最初は講和の次のターン。相手のいちばん人口の多い都市から人口が減り、こちらの首都に加わる。都市には人口が 1 残る。どの都市も人口 1 なら何も来ないが、1 回と数える。こちらに首都がない間は待つ。
+- 終わるとき: 回数を納めきる、お互いが戦争になる（`CvTeam::declareWar` から `endTributes`）、相手が滅びる、同じチームになる。もう一度戦って優勢のまま講和すると、新しい貢ぎ物が始まる。
+- 志向を失っても、決まった貢ぎ物は続く。
+- 画面: 指導者名のマウスオーバーに、受け取る側なら「貢ぎ物を受け取る: あと 2 回（次は 9 ターン後）」、納める側なら「貢ぎ物を納める: 〜」（`setTributeHelp`）。志向を持つプレイヤーが戦争中の相手には「今講和すれば、貢ぎ物を得られる」か「貢ぎ物を得るには、戦勝点があと 6 必要」。始まり・納入・終わりは、両方のプレイヤーへのメッセージ。始まりはリプレイにも残る。
+- AI: 志向を持つ AI も自動で受け取る。AI の講和の判断には入れていない。
+- コード: `CvTribute.cpp`。セーブ: `CvPlayer` のブロックの `uiFlag=12`（`CvPlayer::m_aTributes`）。
+- 説明文: `TXT_KEY_TRAIT_PEACE_TRIBUTE*`・`TXT_KEY_MISC_TRIBUTE_*`
+- Python: `CvTraitInfo.getPeaceTributeTurns()`・`getPeaceTributePayments()`・`getPeaceTributePopulation()`・`getPeaceTributeMinWarSuccess()`、`CyPlayer.getTributePaymentsLeft(ePayer)`・`getTributeTurnsLeft(ePayer)`・`getTributeWarSuccessLeft(eTeam)`（0 = 足りている、-1 = 戦争中でないか志向がない）
+- `iTributeDemandTurns`（AI に貢ぎ物を要求できる間隔）とは別の仕組み。
+- 検証: `TRAIT_TEST_PEACE_TRIBUTE`
+
 ## `TraitInfo/Liberation`（`iGreatGenerals`・`iAttitudeChange`）
 
 - ファイル: `CIV4TraitInfos.xml`

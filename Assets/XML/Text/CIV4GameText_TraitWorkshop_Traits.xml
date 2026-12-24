@@ -3548,4 +3548,49 @@
 		<Spanish>Cities of Population %d1 or Less</Spanish>
 		<Japanese>&#20154;&#21475;%d1&#20197;&#19979;&#12398;&#37117;&#24066;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_FOOD_SHARING</Tag>
+		<English>[ICON_BULLET]Each turn %d1%% of the surplus food of the cities in a trade network goes to the starving cities, and the rest to those that can grow, the smallest first</English>
+		<French>[ICON_BULLET]Each turn %d1%% of the surplus food of the cities in a trade network goes to the starving cities, and the rest to those that can grow, the smallest first</French>
+		<German>[ICON_BULLET]Each turn %d1%% of the surplus food of the cities in a trade network goes to the starving cities, and the rest to those that can grow, the smallest first</German>
+		<Italian>[ICON_BULLET]Each turn %d1%% of the surplus food of the cities in a trade network goes to the starving cities, and the rest to those that can grow, the smallest first</Italian>
+		<Spanish>[ICON_BULLET]Each turn %d1%% of the surplus food of the cities in a trade network goes to the starving cities, and the rest to those that can grow, the smallest first</Spanish>
+		<Japanese>[ICON_BULLET]&#27598;&#12479;&#12540;&#12531;&#12289;&#20132;&#26131;&#32178;&#12391;&#12388;&#12394;&#12364;&#12387;&#12383;&#37117;&#24066;&#12398;&#20313;&#12387;&#12383;&#39135;&#26009;&#12398;%d1%%&#12434;&#12289;&#39138;&#12360;&#12390;&#12356;&#12427;&#37117;&#24066;&#12408;&#12289;&#27531;&#12426;&#12434;&#25104;&#38263;&#12391;&#12365;&#12427;&#37117;&#24066;&#12408;&#23567;&#12373;&#12356;&#38918;&#12395;&#36865;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_FOOD_SHARING_CAPPED</Tag>
+		<English>[ICON_BULLET]%d1%% from a city where another citizen would be angry</English>
+		<French>[ICON_BULLET]%d1%% from a city where another citizen would be angry</French>
+		<German>[ICON_BULLET]%d1%% from a city where another citizen would be angry</German>
+		<Italian>[ICON_BULLET]%d1%% from a city where another citizen would be angry</Italian>
+		<Spanish>[ICON_BULLET]%d1%% from a city where another citizen would be angry</Spanish>
+		<Japanese>[ICON_BULLET]&#27425;&#12398;&#24066;&#27665;&#12364;&#24594;&#12427;&#37117;&#24066;&#12363;&#12425;&#12399;%d1%%&#12434;&#36865;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_PEACE_TRIBUTE</Tag>
+		<English>[ICON_BULLET]Peace after a war that goes in your favor: the enemy pays a tribute, and %d1 population of its biggest city moves to your capital</English>
+		<French>[ICON_BULLET]Peace after a war that goes in your favor: the enemy pays a tribute, and %d1 population of its biggest city moves to your capital</French>
+		<German>[ICON_BULLET]Peace after a war that goes in your favor: the enemy pays a tribute, and %d1 population of its biggest city moves to your capital</German>
+		<Italian>[ICON_BULLET]Peace after a war that goes in your favor: the enemy pays a tribute, and %d1 population of its biggest city moves to your capital</Italian>
+		<Spanish>[ICON_BULLET]Peace after a war that goes in your favor: the enemy pays a tribute, and %d1 population of its biggest city moves to your capital</Spanish>
+		<Japanese>[ICON_BULLET]&#20778;&#21218;&#12398;&#12414;&#12414;&#35611;&#21644;&#12377;&#12427;&#12392;&#12289;&#30456;&#25163;&#12364;&#36002;&#12366;&#29289;&#12434;&#32013;&#12417;&#12427;&#12290;&#30456;&#25163;&#12398;&#12356;&#12385;&#12400;&#12435;&#22823;&#12365;&#12356;&#37117;&#24066;&#12398;&#20154;&#21475;%d1&#12364;&#12289;&#12371;&#12385;&#12425;&#12398;&#39318;&#37117;&#12395;&#31227;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_PEACE_TRIBUTE_PAYMENTS</Tag>
+		<English>[ICON_BULLET]%d1 times, every %d2 [NUM2:turn:turns] (scaled by game speed), beginning on your next turn</English>
+		<French>[ICON_BULLET]%d1 times, every %d2 [NUM2:turn:turns] (scaled by game speed), beginning on your next turn</French>
+		<German>[ICON_BULLET]%d1 times, every %d2 [NUM2:turn:turns] (scaled by game speed), beginning on your next turn</German>
+		<Italian>[ICON_BULLET]%d1 times, every %d2 [NUM2:turn:turns] (scaled by game speed), beginning on your next turn</Italian>
+		<Spanish>[ICON_BULLET]%d1 times, every %d2 [NUM2:turn:turns] (scaled by game speed), beginning on your next turn</Spanish>
+		<Japanese>[ICON_BULLET]&#27425;&#12398;&#12479;&#12540;&#12531;&#12363;&#12425;%d2&#12479;&#12540;&#12531;&#12372;&#12392;&#12395;&#12289;&#21512;&#12431;&#12379;&#12390;%d1&#22238;&#65288;&#12466;&#12540;&#12512;&#12398;&#36895;&#24230;&#12391;&#22793;&#12431;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_PEACE_TRIBUTE_WAR</Tag>
+		<English>[ICON_BULLET]A war between the two ends it</English>
+		<French>[ICON_BULLET]A war between the two ends it</French>
+		<German>[ICON_BULLET]A war between the two ends it</German>
+		<Italian>[ICON_BULLET]A war between the two ends it</Italian>
+		<Spanish>[ICON_BULLET]A war between the two ends it</Spanish>
+		<Japanese>[ICON_BULLET]&#12362;&#20114;&#12356;&#12364;&#25126;&#20105;&#12395;&#12394;&#12427;&#12392;&#32066;&#12431;&#12427;</Japanese>
+	</TEXT>
 </Civ4GameText>

@@ -262,3 +262,28 @@
 - AI: `CvPlayerAI::AI_timeZoneValue`。都市を建てる場所の評価（`AI_foundValue`）に、自分の都市がない時間帯なら「% の合計 x 40」を足す（5 + 5 なら 400。海沿いと同じ重み）。征服した都市を破壊するかの判定では、その時間帯でただ 1 つの都市なら、その 1/10 を引く。
 - Python: `CvTraitInfo.getNumTimeZones()`・`getTimeZoneYieldModifier(eYield)`、`CyPlayer.getNumTimeZones()`・`getTimeZone(iX)`・`isCityTimeZone(iZone)`・`getNumCityTimeZones()`・`getTimeZoneRecord()`
 - 検証: `TRAIT_TEST_TIME_ZONES`
+
+## `TraitInfo/FoodSharing`
+
+- ファイル: `CIV4TraitInfos.xml`（`iFoodKept` の次）
+- 2026-12-24（ミノア文明の「宮殿の倉」）。コードは `CvFoodSharing.cpp`。
+- 毎ターン、交易網でつながった自分の都市どうしで、余った食料を分け合う。食料は動くだけで、合計は変わらない。
+- 中のタグ（どちらも省略可。複数の志向が持てば、それぞれ合計して 100 まで）:
+  - `iPercent`: ふつうの都市の余った食料の合計のうち、集める %。
+  - `iCappedPercent`: 限界の都市（人口が 1 増えると怒る市民が出る都市）の余った食料の合計のうち、集める %。省くと `iPercent` と同じ。
+- 余った食料とは、産出する食料から消費する食料を引いたもの（都市画面の毎ターンの「+N」）。不衛生は消費に入る。
+- 集め方: 2 つの合計に別々に % をかけ、端数は切り捨てる。それぞれ、余りの多い都市から 1 ずつ取る（同じなら人口の多いほうから）。成長できる都市のうちいちばん小さい 1 つからは取らない。
+- 渡す順: まず、食料が足りない都市へ、人口の少ない順に足りない分だけ。残りは、成長できる都市へ、人口の少ない順に（同じなら先に建てた都市から）、そのターンに成長するのに足りない分だけ。どの都市も受け取れない分は、集めずに元の都市に残す（限界の都市の分を先に使う）。
+- 成長できる都市とは、食料が足りていて、人口が 1 増えても怒る市民が出ず、「成長を避ける」を選んでおらず、開拓者や労働者（余った食料を使うもの）を作っていない都市。
+- 限界の都市で食料が足りないときは、貯めた食料で払える間は渡さない（成長しないので貯めておく必要がなく、AI もわざと貯めた分を食べる）。
+- 反乱中・無政府状態の都市は、出しも受け取りもしない。開拓者や労働者を作っている都市は、余りがないものとして数える。
+- 計算（`CvPlayer::calculateSharedFood`）は、聞かれるたびに今の市民の配置で行う。`CvCity::foodDifference(true)`（成長・都市画面・都市の名札）に入り、`foodDifference(false)`（AI の市民の配置と建物の評価）には入らない。
+- ターンの処理では、全都市の分を先に決めてから（`CvPlayer::fixSharedFood`）、都市を順に成長させる。途中で人口が変わっても、食料が消えたり増えたりしない。
+- AI と市民の自動配置: BtS の `CvCityAI::AI_yieldValue` は、限界の都市の食料をほぼ 0 と見るので、市民が鉱山や専門家に移り、送る食料が残らない。そこで、限界の都市で、同じ交易網にほかの成長できる都市がある間（`CvCity::m_bSharedFoodWanted`）は、食料 1 を生産力 1 と同じ価値（15 × `iCappedPercent` %）に数える（`AI_sharedFoodValue`、`CvCityAITags.cpp`）。どの都市も限界なら BtS のまま。
+  - `m_bSharedFoodWanted` は、そのプレイヤーの都市のターンが終わるたびに 1 回だけ決め直し（`CvCity::updateSharedFoodWanted`）、変わったら市民を配置し直す。
+- セーブ: `m_bSharedFoodWanted` を `CvCity` のブロックに保存（`uiFlag=5`）。分ける量は保存しない。
+- 画面: 都市画面の食料の行が「10[食料] - 8[食べた食料] + 2[食料]」になる。人口のバーのマウスオーバーに「ほかの都市から: [食料]+2」か「ほかの都市へ: [食料]-1」。
+- 説明文: `TXT_KEY_TRAIT_FOOD_SHARING`、2 つの % が違うときは `TXT_KEY_TRAIT_FOOD_SHARING_CAPPED`
+- Python: `CvTraitInfo.getFoodSharingPercent()`・`getFoodSharingCappedPercent()`、`CyCity.getSharedFood()`
+- 検証: `TRAIT_TEST_FOOD_SHARING`
+

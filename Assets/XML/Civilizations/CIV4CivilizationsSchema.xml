@@ -899,6 +899,11 @@
 	<ElementType name="bFoundInForeignTerritory" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iMinCityRangeChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iFoodKept" content="textOnly" dt:type="int"/>
+	<ElementType name="iCappedPercent" content="textOnly" dt:type="int"/>
+	<ElementType name="FoodSharing" content="eltOnly">
+		<element type="iPercent" minOccurs="0"/>
+		<element type="iCappedPercent" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="iCultureRangeChange" content="textOnly" dt:type="int"/>
 	<ElementType name="bNoFlip" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bNoRevoltAndNoFlip" content="textOnly" dt:type="boolean"/>
@@ -1536,6 +1541,14 @@
 		<element type="bExtinction" minOccurs="0"/>
 		<element type="iGarrison" minOccurs="0"/>
 	</ElementType>
+	<ElementType name="iPayments" content="textOnly" dt:type="int"/>
+	<ElementType name="iMinWarSuccess" content="textOnly" dt:type="int"/>
+	<ElementType name="PeaceTribute" content="eltOnly">
+		<element type="iTurns"/>
+		<element type="iPayments" minOccurs="0"/>
+		<element type="iPopulation" minOccurs="0"/>
+		<element type="iMinWarSuccess" minOccurs="0"/>
+	</ElementType>
 	<!-- Trait tags: Barbarians and exploration -->
 	<ElementType name="bAlly" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bVision" content="textOnly" dt:type="boolean"/>
@@ -2106,6 +2119,7 @@
 		<element type="bFoundInForeignTerritory" minOccurs="0"/>
 		<element type="iMinCityRangeChange" minOccurs="0"/>
 		<element type="iFoodKept" minOccurs="0"/>
+		<element type="FoodSharing" minOccurs="0"/>
 		<element type="iCultureRangeChange" minOccurs="0"/>
 		<element type="CultureFlip" minOccurs="0"/>
 		<element type="bNoForeignCultureAnger" minOccurs="0"/>
@@ -2221,6 +2235,7 @@
 		<element type="ProvokeWar" minOccurs="0"/>
 		<element type="HireWar" minOccurs="0"/>
 		<element type="Marriage" minOccurs="0"/>
+		<element type="PeaceTribute" minOccurs="0"/>
 		<!-- Barbarians and exploration -->
 		<element type="Barbarian" minOccurs="0"/>
 		<element type="ExplorationRewards" minOccurs="0"/>
