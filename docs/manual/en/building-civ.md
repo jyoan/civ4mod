@@ -398,3 +398,18 @@ Python: `CvLeaderHeadInfo.getNumPreferences(iList)`, `getPreferenceType(iList, i
 	</BonusPreference>
 </BonusPreferences>
 ```
+
+### LeaderHeadInfo/StartLeader (v3)
+
+- Value: the name of a leader (`LEADER_...`). Write it after `FavoriteReligion` and before `DislikedCivics`.
+- This tag is for a leader who takes over during the game with [LeaderType of the Actions](actions.md#effects-on-the-player). Write the first leader here.
+- A later leader who is not in the `Leaders` of a civilization cannot be chosen at the start of a game. The game option that lets any leader lead any civilization offers all the leaders, though. If someone chooses a later leader there, the game begins with its `StartLeader`.
+- The pedia lists the leader with the civilization of its `StartLeader`, on the page of the civilization too.
+- Python: `CvLeaderHeadInfo.getStartLeader()` (an empty string if there is none).
+
+```xml
+<Type>LEADER_MY_SECOND_KING</Type>
+...
+<FavoriteReligion>NONE</FavoriteReligion>
+<StartLeader>LEADER_MY_FIRST_KING</StartLeader>
+```

@@ -339,7 +339,7 @@
 - 壁の効果: 持ち主と交戦中のチームのユニットは、壁のある辺をまたげない（移動も攻撃も。経路探索の `pathValid` と、AI の直接攻撃の `CvSelectionGroup::groupAttack`）。航空ユニットは越える。自国・交戦していない文明のユニットは通れる。
   - 斜めの移動は、角に接する 4 辺のどれかにそのユニットを止める壁があり、角を回る 2 歩の経路（縦→横・横→縦）がどちらも通れない（壁があるか、間のタイルが山岳か、陸どうしの移動で間が水）ときに止める。壁の線を角ですり抜けられない。角に壁がなければ BtS のとおり。
 - 壁の寿命: 戦争が続く間は保つ（別の国から宣戦されても作り直さない）。チームが文明（蛮族・小文明を除く）のどこともと交戦していなくなったら、その持ち主の壁をすべて消す（`CvTeam::setAtWar`）。タイルの持ち主が変わったら、そのタイルの壁を消す（`CvPlot::setOwner`。隣の自国のタイルが持つ、そのタイルへの辺の壁は残る）。
-- データ: `CvPlot::m_iLabyrinthWalls`（4 辺のビット、セーブに保存、`CvPlot` の `uiFlag=3`）。内側の壁は両側のタイル、外周の壁は自国側のタイルだけが持つ。
+- データ: `CvPlot::m_iLabyrinthWalls`（4 辺のビット。その上の 4 ビットは国境の壁 `Borders/Wall` で、`trait-territory.md`。セーブに保存、`CvPlot` の `uiFlag=3`）。内側の壁は両側のタイル、外周の壁は自国側のタイルだけが持つ。
 - 表示: 標準は辺の橙の線（`CvGame::addLabyrinthColoredPlots`、`CvLabyrinth.cpp`）。モジュール `Assets\Modules\EdgeWalls`（ini の `ModularLoading = 1` で読む。2026-12-16 に本体の XML から分けた）があれば、万里の長城のブロックと角の塔で描く。線は、絵がその辺を描くはずのタイルに絵の定義がないときだけ描くので、定義が一部だけでも欠けた所が線になる。使い方と差し替え方は `docs/manual/ja/labyrinth-walls.md`。以下は長城の絵の仕組み。タイルの地面の飾り（プロットビルダー）は施設 1 つと資源 1 つを置くので、壁は資源の枠に入れる（見た目だけで、実際の施設・資源・産出は変わらない）:
   - 資源のない見えている（探索済みの）タイルが、壁を**資源**として描く（`BONUS_EDGE_WALL_<部品>`、`CvPlot::getVisibleBonusState`・`getVisibleEdgeWallBonus`）。農場・小屋・鉱山などの施設の絵はそのまま出る
   - 資源のあるタイル（まだ見えていない資源も。チームによって描き方が変わらないように）は壁を描かず、その辺の壁は向こう側のタイルが描く（`getEdgeWallDrawer`）。以前（9c51099〜）は資源が見えるタイルで壁を施設の枠（`IMPROVEMENT_EDGEWALL_<部品>`）に描いていたが、改良済みの資源の施設の絵（牧草地・鉱山など）が消えるのでやめた（2026-12-16、ユーザーの判断）。資源のあるタイルどうしの辺の壁（ワールドビルダーで資源を置いたときなど）は線になる
@@ -357,13 +357,13 @@
 - ゲーム状態を変えるので、すべてのマシンで動くコード（フック・呪文・イベントのコールバック・`CvEventManager` のイベント）からだけ呼ぶ。画面からは `sendModNetMessage` で送る。
 - 引数の範囲は `Cy*.cpp` の側で確かめ、範囲外なら何もしない（`CvPlayer` などの関数の `FAssert` に届かない）。
 - `CyPlayer`（`CyPlayerInterface3.cpp`。`CyPlayerInterface2.cpp` も C1067 の上限に達したので分けた）:
-  - `clearLabyrinth()`: そのプレイヤーのタイルの壁をすべて消す（`CvPlayer::clearLabyrinth`。和平のときと同じ）。
+  - `clearLabyrinth()`: そのプレイヤーのタイルの迷宮の壁をすべて消す（国境の壁 `Borders/Wall` は残る。`CvPlayer::clearLabyrinth`。和平のときと同じ）。
   - `excommunicate(eVote, eVoteSource)`: その決議の `Excommunication` で破門する（`CvPlayer::excommunicate`。決議の可決と同じ）。生きているプレイヤーだけ。宗教は投票元の宗教、なければ国教。**どちらもないときは不満と態度を変えない**（2026-12-17 に `CvPlayer::excommunicate` を修正。以前は、別の宗教の破門が解けて、見えない不満の値が残った。決議からの呼び出しは使徒宮殿の宗教が必ずあるので変わらない）。無政府期間と取引の停止は起きる。
   - `endCrusade()`: そのプレイヤーへの十字軍を終える（`CvPlayer::endCrusade`。十字軍の対象のプレイヤーが `m_eCrusadeVote` を持つ）。十字軍がなければ何もしない。
   - `lendLease(eTarget, iUnitID)`: そのユニットのグループを送る（`CvPlayer::lendLease`。条件はすべて関数の中で確かめる）。
   - `changeLiberationAttitude(ePlayer, iChange)`: そのプレイヤーの `ePlayer` への態度（`m_aiLiberationAttitude`）。
   - `gainBasicTraitsOf(eFrom, bAll, szMessageKey)`: `eFrom` の基本の志向を得る（`CvPlayer::gainBasicTraitsOf`。`TraitGain` と同じ）。`szMessageKey` が空なら何もしない。
-- `CyPlot`: `getLabyrinthWalls()`・`isLabyrinthWall(eEdge)`・`setLabyrinthWall(eEdge, bValue)`・`clearLabyrinthWalls()`（そのタイルのビットだけを変える。辺は両側のどちらかにビットがあれば閉じる）、`transformImprovement()`（`CvPlot::transformImprovement` に耕している都市 `getWorkingCity()` を渡す。`Transform` のない施設では `NewImprovement` の `NONE` で施設が消えてしまうので、`getImprovementTransformTurns` が 0 なら何もせず False）。
+- `CyPlot`: `getLabyrinthWalls()`・`isLabyrinthWall(eEdge)`・`setLabyrinthWall(eEdge, bValue)`・`clearLabyrinthWalls()`（そのタイルのビットだけを変える。調べる関数と `clearLabyrinthWalls` は国境の壁も含み、`setLabyrinthWall` は迷宮の壁だけ。辺は両側のどちらかにビットがあれば閉じる）、`transformImprovement()`（`CvPlot::transformImprovement` に耕している都市 `getWorkingCity()` を渡す。`Transform` のない施設では `NewImprovement` の `NONE` で施設が消えてしまうので、`getImprovementTransformTurns` が 0 なら何もせず False）。
 - `CyUnit.joinPlayer(ePlayer)`: `CvUnit::joinPlayer`（蛮族の帰順と同じ）。蛮族の帰順の呼び出しと同じく、死ぬところ・輸送中・ユニットを載せているユニットは除く。自分の持ち主と生きていないプレイヤーも除く。新しいユニットを返す（`manage_new_object`。何もしなければ `isNone()`）。
 - 段階 B（2026-12-17）: 新しい設計の 9 個（ユーザーの判断: XML から引数を渡しやすく、十字軍の効果は決議の XML に持たせ、使徒宮殿の決議と同じ処理を通す）。
   - `CyPlayer.startCrusade(eVote, eLeader, eVoteSource, eReligion, bAtWar, bDeclareWar, iTurns, bCheckCooldown, szMessageKey)`: 異教徒の側で呼ぶ。効果はその決議の `Crusade`（ターン・和平不可・昇進・`CrusaderTraits`・`TargetTraits`・態度・終了後のターン・`bEndOnConversion`。`docs/tags/trait-diplomacy.md`）。決議は機関が提案できるものでなくてよい（`DiploVotes` が空でよい）。候補は `eLeader`・`eVoteSource` の投票できる加盟国・国教が `eReligion` の文明・`bAtWar` なら戦争中の文明（-1 は外す。自分のチームは入らない）。`bDeclareWar` なら候補が宣戦し（宣戦できる候補だけ。`eVoteSource` があり決議に `bSecretaryGeneralNoWar` があれば事務総長のチームは除く）、異教徒と戦争中の候補が参加国。十字軍の宗教は `eReligion`、-1 なら `eVoteSource` の宗教。`iTurns` -1 は決議の `iTurns`（どちらもゲーム速度の割合を掛ける。0 なら宣戦だけで False）。`bCheckCooldown` なら前の十字軍の終了後のターンの間は何もしない。すでにある十字軍は先に終わる。異教徒と参加国にメッセージ `szMessageKey`（`%s1` 異教徒の文明。空なら `TXT_KEY_MISC_CRUSADE_BEGINS`）。参加国がいなくても始まる（異教徒の志向だけ）。始まったら True。

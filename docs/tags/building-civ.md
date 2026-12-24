@@ -285,3 +285,14 @@
 - Python は `CvLeaderHeadInfo.getNumPreferences(iList)`・`getPreferenceType(iList, i)`・`getPreferenceAttitude(iList, i)`・`getPreferenceValuePercent(iList, iType)`。`iList` は 0 が `DislikedCivics`、1 が `DislikedReligions`、2 が `BonusPreferences`。
 - キャッシュの形式: `CvLeaderHeadInfo` `uiFlag=1`（ブロックはこの版から）
 - 検証: `LEADER_TEST_NORMAL`（`docs/test-data.md`）
+
+### `LeaderHeadInfo/StartLeader`
+
+- ファイル: `CIV4LeaderHeadInfos.xml`（`FavoriteReligion` の次、`DislikedCivics` の前）
+- 2026-12-24（五賢帝）。ゲームの途中で `Actions` の `LeaderType` によって就く指導者に、最初の指導者を書く。
+- どの文明の `Leaders` にも書かない指導者は、普通は選べない。ゲームオプション「指導者と文明の自由な組み合わせ」（`GAMEOPTION_LEAD_ANY_CIV`）では選べるので、そのときだけ、ゲームの始まりに `StartLeader` の指導者に替える（`CvPlayer::replaceByStartLeader`。呼ぶ所は `replaceReservedLeader`、`CvFoundingVassal.cpp`）。人間も AI も同じ。AI では、ほかのプレイヤーがその指導者を持っていれば替えない。
+- 名前（文字列）のまま持ち、使うときに番号にする（自分より後の指導者も書ける）。
+- ペディア: `StartLeader` の指導者がいる文明の指導者として、一覧と文明のページに出る（`CvPediaMain.isLeaderOfCiv`）。
+- Python は `CvLeaderHeadInfo.getStartLeader()`（なければ空）。
+- キャッシュの形式: `CvLeaderHeadInfo` `uiFlag=2`
+- 検証: `LEADER_TEST_SUCCESSION_2`

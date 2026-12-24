@@ -857,6 +857,12 @@
 - 2026-12-20。`ProjectInfo/Actions` の確認用（複製元は `PROJECT_TEST_TREATY`。前提の志向 `TRAIT_TEST_EVENTS`、技術の前提なし、費用 20、チームの上限なし）。
 - `OnBuilt` 資金 +75、海沿いの都市なら続けて +79（`CityCondition` の `bCoastal`）。Python のフック `PyOnBuilt`。
 
+## `PROJECT_TEST_SUCCESSION`（検証用プロジェクト（指導者の交代））
+
+- 2026-12-24（複製元: `PROJECT_TEST_EVENTS`）。`Actions` の `LeaderType` の確認用。前提の志向 `TRAIT_TEST_SUCCESSION_1`（検証用指導者（初代）が持つ）、技術の前提なし、費用 10、`iAIWeight` 50。
+- 完成すると、指導者が `LEADER_TEST_SUCCESSION_2` に替わる。志向を失うので、もう作れない。確認の手順は `docs/test-data.md`。
+- 確認（説明文）: 「完成したとき: 指導者が検証用指導者（二代目）に替わる」。
+
 ## `IMPROVEMENT_TEST_EVENTS`・`BUILD_TEST_EVENTS`（検証用施設（Actions））
 
 - 2026-12-20。`ImprovementInfo/Actions` の確認用（複製元は工房。草原・平原の平地。前提の志向 `TRAIT_TEST_EVENTS`。`ReplacedBuild` が `BUILD_WORKSHOP` なので、その志向を持つプレイヤーの労働者は工房の代わりにこの作業を作る。作業時間は 1 ターンほど）。

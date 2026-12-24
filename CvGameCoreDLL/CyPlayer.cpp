@@ -2752,6 +2752,25 @@ bool CyPlayer::makeLabyrinth(int iOpenPercent, int iGateEdges)
 	return m_pPlayer ? m_pPlayer->makeLabyrinth(iOpenPercent, iGateEdges) : false;
 }
 
+int CyPlayer::getBorderWallGateEdges()
+{
+	return m_pPlayer ? m_pPlayer->getBorderWallGateEdges() : -1;
+}
+
+bool CyPlayer::hasBorderWalls()
+{
+	return m_pPlayer ? m_pPlayer->hasBorderWalls() : false;
+}
+
+// Changes the game state: call it on every computer
+void CyPlayer::changeLeader(int /*LeaderHeadTypes*/ eNewLeader)
+{
+	if (m_pPlayer)
+	{
+		m_pPlayer->changeLeader((LeaderHeadTypes)eNewLeader);
+	}
+}
+
 bool CyPlayer::hasLabyrinth()
 {
 	return m_pPlayer ? m_pPlayer->hasLabyrinth() : false;

@@ -774,6 +774,46 @@
 				</Action>
 			</Actions>
 		</ProjectInfo>
+		<ProjectInfo>
+			<Type>PROJECT_TEST_SUCCESSION</Type>
+			<Description>TXT_KEY_PROJECT_TEST_SUCCESSION</Description>
+			<Civilopedia>TXT_KEY_CLAUDE_TEST_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_CLAUDE_TEST_PEDIA</Strategy>
+			<VictoryPrereq>NONE</VictoryPrereq>
+			<TechPrereq>NONE</TechPrereq>
+			<PrereqOrTraits>
+				<TraitType>TRAIT_TEST_SUCCESSION_1</TraitType>
+			</PrereqOrTraits>
+			<AnyonePrereqProject>NONE</AnyonePrereqProject>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iCost>10</iCost>
+			<iNukeInterception>0</iNukeInterception>
+			<iTechShare>0</iTechShare>
+			<EveryoneSpecialUnit>NONE</EveryoneSpecialUnit>
+			<EveryoneSpecialBuilding>NONE</EveryoneSpecialBuilding>
+			<bSpaceship>0</bSpaceship>
+			<bAllowsNukes>0</bAllowsNukes>
+			<Button>,Art/Interface/Buttons/Buildings/Internet.dds,Art/Interface/Buttons/Buildings_Atlas.dds,1,4</Button>
+			<PrereqProjects/>
+			<VictoryThresholds/>
+			<VictoryMinThresholds/>
+			<iVictoryDelayPercent>0</iVictoryDelayPercent>
+			<iSuccessRate>0</iSuccessRate>
+			<BonusProductionModifiers/>
+			<CreateSound/>
+			<MovieDefineTag>NONE</MovieDefineTag>
+			<Actions>
+				<Action>
+					<When>OnBuilt</When>
+					<Do>
+						<LeaderType>LEADER_TEST_SUCCESSION_2</LeaderType>
+						<Message>NONE</Message>
+					</Do>
+				</Action>
+			</Actions>
+			<iAIWeight>50</iAIWeight>
+		</ProjectInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</ProjectInfos>
 </Civ4ProjectInfo>

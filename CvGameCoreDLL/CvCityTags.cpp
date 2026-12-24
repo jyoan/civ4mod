@@ -574,6 +574,10 @@ bool CvCity::isCityConditionMet(const CityCondition& kCondition) const
 	{
 		return false;
 	}
+	if (kCondition.iMaxPopulation > 0 && getPopulation() > kCondition.iMaxPopulation)
+	{
+		return false;
+	}
 	if (kCondition.bStateReligion)
 	{
 		ReligionTypes eStateReligion = GET_PLAYER(getOwnerINLINE()).getStateReligion();
@@ -588,7 +592,8 @@ bool CvCity::isCityConditionMet(const CityCondition& kCondition) const
 }
 
 // The same for a city ePlayer would found on pPlot (added by Trait Workshop; CvPlayerAI::AI_nearbyCityFoundValue): it is not the
-// capital, comes from no other player and has no religion yet. iMinPopulation is left out, as the city grows
+// capital, comes from no other player and has no religion yet. iMinPopulation is left out, as the city grows, and so is
+// iMaxPopulation, as it begins small
 bool CvCity::isNewCityConditionMet(const CityCondition& kCondition, const CvPlot* pPlot, PlayerTypes ePlayer)
 {
 	if (kCondition.bCapital || kCondition.bFormerCapital || kCondition.bConquered || kCondition.bStateReligion)

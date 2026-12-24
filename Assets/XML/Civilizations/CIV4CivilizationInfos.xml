@@ -4807,6 +4807,10 @@
 					<bLeaderAvailability>1</bLeaderAvailability>
 				</Leader>
 				<Leader>
+					<LeaderName>LEADER_TEST_SUCCESSION_1</LeaderName>
+					<bLeaderAvailability>1</bLeaderAvailability>
+				</Leader>
+				<Leader>
 					<LeaderName>LEADER_TEST_COLONY</LeaderName>
 					<bLeaderAvailability>1</bLeaderAvailability>
 				</Leader>

@@ -7,9 +7,15 @@
 // CvSelectionGroup::groupAttack for the direct attacks of the AI). Air units fly over. A diagonal step is blocked when a wall
 // that blocks the unit stands on one of the four edges at its corner and neither way around the corner (two steps along the
 // edges) is open, so that a line of walls cannot be crossed at a corner.
-// The walls of a plot go when the plot changes owner (CvPlot::setOwner), all the walls of a player when its team is at peace
-// with every civilization (CvTeam::setAtWar).
+// The walls of a plot go when the plot changes owner (CvPlot::setOwner), all the walls of a labyrinth when the team of the player is
+// at peace with every civilization (CvTeam::setAtWar).
 // CvPlayer::makeLabyrinth builds the walls (CvHookUtils.raiseLabyrinth calls it when a war is declared on the player).
+//
+// Borders/Wall of the traits: the same walls on the land border of the player, with gates. They are other bits of m_iLabyrinthWalls
+// (BORDER_WALL_SHIFT), as they stay in peace and when the player loses the trait. While the player has it, updateBorderWalls puts
+// them on the border as it is, each turn (CvPlayer::doTurn) and when the traits change (updateTraitDependents). Where the gates are
+// depends on the place alone (getBorderWallHash), so they do not move when the border changes elsewhere.
+//
 // As the XML of the mod has no picture for them, the game draws them as lines on the edges (CvGame::addLabyrinthColoredPlots).
 // The module Assets\Modules\EdgeWalls (read with ModularLoading = 1 in the .ini) draws them with the walls of the Great Wall
 // instead. Each edge and each corner tower is drawn by one plot without a bonus (CvPlot::getEdgeWallPicture): the plot shows
@@ -27,24 +33,53 @@
 #include "CvPlayerAI.h"
 #include "CvTeamAI.h"
 #include "CvGameCoreUtils.h"
+#include "CvGameTextMgr.h"
 #include "CvDLLInterfaceIFaceBase.h"
 #include "CvDLLEngineIFaceBase.h"
 
+// The walls of Borders/Wall are the next bits of m_iLabyrinthWalls
+#define BORDER_WALL_SHIFT	NUM_CARDINALDIRECTION_TYPES
+#define EDGE_WALL_MASK		((1 << NUM_CARDINALDIRECTION_TYPES) - 1)
+
+// The walls on the edges, of a labyrinth or on the border
 int CvPlot::getLabyrinthWalls() const
 {
-	return m_iLabyrinthWalls;
+	return ((m_iLabyrinthWalls | (m_iLabyrinthWalls >> BORDER_WALL_SHIFT)) & EDGE_WALL_MASK);
 }
 
 
 bool CvPlot::isLabyrinthWall(CardinalDirectionTypes eEdge) const
 {
-	return ((m_iLabyrinthWalls & (1 << eEdge)) != 0);
+	return ((getLabyrinthWalls() & (1 << eEdge)) != 0);
 }
 
 
+bool CvPlot::hasLabyrinthWalls() const
+{
+	return ((m_iLabyrinthWalls & EDGE_WALL_MASK) != 0);
+}
+
+
+int CvPlot::getBorderWalls() const
+{
+	return ((m_iLabyrinthWalls >> BORDER_WALL_SHIFT) & EDGE_WALL_MASK);
+}
+
+
+void CvPlot::setBorderWalls(int iWalls)
+{
+	if (getBorderWalls() != iWalls)
+	{
+		m_iLabyrinthWalls = (short)((m_iLabyrinthWalls & EDGE_WALL_MASK) | ((iWalls & EDGE_WALL_MASK) << BORDER_WALL_SHIFT));
+		setEdgeWallLayoutDirty();
+	}
+}
+
+
+// A wall of a labyrinth
 void CvPlot::setLabyrinthWall(CardinalDirectionTypes eEdge, bool bNewValue)
 {
-	if (isLabyrinthWall(eEdge) != bNewValue)
+	if (((m_iLabyrinthWalls & (1 << eEdge)) != 0) != bNewValue)
 	{
 		if (bNewValue)
 		{
@@ -59,6 +94,7 @@ void CvPlot::setLabyrinthWall(CardinalDirectionTypes eEdge, bool bNewValue)
 }
 
 
+// All of them, those of Borders/Wall too
 void CvPlot::clearLabyrinthWalls()
 {
 	if (m_iLabyrinthWalls != 0)
@@ -716,7 +752,7 @@ bool CvPlayer::hasLabyrinth() const
 	for (iI = 0; iI < kMap.numPlotsINLINE(); iI++)
 	{
 		pPlot = kMap.plotByIndexINLINE(iI);
-		if (pPlot->getLabyrinthWalls() != 0 && pPlot->getOwnerINLINE() == getID())
+		if (pPlot->hasLabyrinthWalls() && pPlot->getOwnerINLINE() == getID())
 		{
 			return true;
 		}
@@ -730,13 +766,225 @@ void CvPlayer::clearLabyrinth()
 	CvMap& kMap = GC.getMapINLINE();
 	CvPlot* pPlot;
 	int iI;
+	int iEdge;
 
 	for (iI = 0; iI < kMap.numPlotsINLINE(); iI++)
 	{
 		pPlot = kMap.plotByIndexINLINE(iI);
-		if (pPlot->getLabyrinthWalls() != 0 && pPlot->getOwnerINLINE() == getID())
+		if (pPlot->hasLabyrinthWalls() && pPlot->getOwnerINLINE() == getID())
 		{
-			pPlot->clearLabyrinthWalls();
+			// The walls of Borders/Wall stay
+			for (iEdge = 0; iEdge < NUM_CARDINALDIRECTION_TYPES; iEdge++)
+			{
+				pPlot->setLabyrinthWall((CardinalDirectionTypes)iEdge, false);
+			}
+		}
+	}
+}
+
+
+// --- Borders/Wall of the traits
+
+// One edge of the wall in so many is a gate, the smallest number of the traits (0 only when none has gates). -1 without the wall
+int CvPlayer::getBorderWallGateEdges() const
+{
+	int iGateEdges = -1;
+	int iI;
+
+	if (getLeaderType() == NO_LEADER)
+	{
+		return -1;
+	}
+
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
+	{
+		const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+
+		if (kTrait.isBorderWall() && (iGateEdges <= 0 || (kTrait.getBorderWallGateEdges() > 0 && kTrait.getBorderWallGateEdges() < iGateEdges)))
+		{
+			iGateEdges = kTrait.getBorderWallGateEdges();
+		}
+	}
+
+	return iGateEdges;
+}
+
+
+bool CvPlayer::hasBorderWalls() const
+{
+	CvMap& kMap = GC.getMapINLINE();
+	CvPlot* pPlot;
+	int iI;
+
+	for (iI = 0; iI < kMap.numPlotsINLINE(); iI++)
+	{
+		pPlot = kMap.plotByIndexINLINE(iI);
+		if (pPlot->getBorderWalls() != 0 && pPlot->getOwnerINLINE() == getID())
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+
+// A number for an edge that depends on its place alone, the same from both sides: it says where the gates are
+static int getBorderWallHash(const CvPlot* pPlot, CardinalDirectionTypes eEdge)
+{
+	int iX = pPlot->getX_INLINE();
+	int iY = pPlot->getY_INLINE();
+	uint uiHash;
+
+	if (eEdge == CARDINALDIRECTION_SOUTH || eEdge == CARDINALDIRECTION_WEST)
+	{
+		pPlot = plotCardinalDirection(iX, iY, eEdge);
+		if (pPlot != NULL)
+		{
+			iX = pPlot->getX_INLINE();
+			iY = pPlot->getY_INLINE();
+			eEdge = getOppositeCardinalDirection(eEdge);
+		}
+	}
+
+	uiHash = ((uint)iX * 73856093U) ^ ((uint)iY * 19349663U) ^ ((uint)eEdge * 83492791U);
+	uiHash = (uiHash ^ (uiHash >> 13)) * 1274126177U;
+	return (int)((uiHash >> 16) & 0x7fff);
+}
+
+
+// Borders/Wall of the traits: walls on the edges between the land of the player and the land of others or of nobody. None to water, to
+// peaks and to the land of the team. One edge in iGateEdges stays open as a gate, at least one for each part of the land (its plots that
+// touch across edges). The walls on edges that are no border any more go. Nothing happens without the trait, so the walls the player
+// built with it stay. No random numbers: the result is the same whenever it is counted
+void CvPlayer::updateBorderWalls()
+{
+	CvMap& kMap = GC.getMapINLINE();
+	int iGateEdges = getBorderWallGateEdges();
+	int iNumPlots = kMap.numPlotsINLINE();
+	CvPlot* pPlot;
+	CvPlot* pAdjacentPlot;
+	bool bOldWalls = false;
+	bool bNewWalls = false;
+	bool bGate;
+	int iAdjacent;
+	int iFirstGate;
+	int iFirstHash;
+	int iHash;
+	int iEdge;
+	int iI;
+	uint uiJ;
+
+	if (iGateEdges < 0 || !isAlive() || isBarbarian())
+	{
+		return;
+	}
+
+	std::vector<bool> abInPart(iNumPlots, false);
+	std::vector<int> aiWalls(iNumPlots, 0);
+	std::vector<int> aiPart;
+
+	for (iI = 0; iI < iNumPlots; iI++)
+	{
+		if (abInPart[iI] || !isLabyrinthPlot(kMap.plotByIndexINLINE(iI), getID()))
+		{
+			continue;
+		}
+
+		// A part of the land and its outer edges
+		bGate = false;
+		iFirstGate = -1;
+		iFirstHash = MAX_INT;
+		aiPart.clear();
+		aiPart.push_back(iI);
+		abInPart[iI] = true;
+		for (uiJ = 0; uiJ < aiPart.size(); uiJ++)
+		{
+			pPlot = kMap.plotByIndexINLINE(aiPart[uiJ]);
+			for (iEdge = 0; iEdge < NUM_CARDINALDIRECTION_TYPES; iEdge++)
+			{
+				pAdjacentPlot = plotCardinalDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), (CardinalDirectionTypes)iEdge);
+				if (pAdjacentPlot == NULL)
+				{
+					continue;
+				}
+				if (isLabyrinthPlot(pAdjacentPlot, getID()))
+				{
+					iAdjacent = kMap.plotNumINLINE(pAdjacentPlot->getX_INLINE(), pAdjacentPlot->getY_INLINE());
+					if (!abInPart[iAdjacent])
+					{
+						abInPart[iAdjacent] = true;
+						aiPart.push_back(iAdjacent);
+					}
+					continue;
+				}
+				if (pAdjacentPlot->isWater() || pAdjacentPlot->isImpassable() || pAdjacentPlot->getTeam() == getTeam())
+				{
+					continue;
+				}
+				// An edge no plot can draw is open
+				if (!canDrawEdgeWall(pPlot, (CardinalDirectionTypes)iEdge))
+				{
+					bGate = true;
+					continue;
+				}
+
+				iHash = getBorderWallHash(pPlot, (CardinalDirectionTypes)iEdge);
+				if (iGateEdges > 0 && iHash % iGateEdges == 0)
+				{
+					bGate = true;
+					continue;
+				}
+				if (iHash < iFirstHash)
+				{
+					iFirstHash = iHash;
+					iFirstGate = aiPart[uiJ] * NUM_CARDINALDIRECTION_TYPES + iEdge;
+				}
+				aiWalls[aiPart[uiJ]] |= (1 << iEdge);
+			}
+		}
+
+		if (iGateEdges > 0 && !bGate && iFirstGate != -1)
+		{
+			aiWalls[iFirstGate / NUM_CARDINALDIRECTION_TYPES] &= ~(1 << (iFirstGate % NUM_CARDINALDIRECTION_TYPES));
+		}
+	}
+
+	for (iI = 0; iI < iNumPlots; iI++)
+	{
+		pPlot = kMap.plotByIndexINLINE(iI);
+		if (pPlot->getOwnerINLINE() == getID())
+		{
+			bOldWalls = (bOldWalls || pPlot->getBorderWalls() != 0);
+			bNewWalls = (bNewWalls || aiWalls[iI] != 0);
+			pPlot->setBorderWalls(aiWalls[iI]);
+		}
+	}
+
+	if (bNewWalls && !bOldWalls)
+	{
+		gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MISC_BORDER_WALL_BUILT"), "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+	}
+}
+
+
+// The help of a plot with a wall on one of its edges
+void CvGameTextMgr::setPlotHelpEdgeWall(CvWStringBuffer& szString, CvPlot* pPlot)
+{
+	int iEdge;
+
+	if (GC.getGameINLINE().getActiveTeam() == NO_TEAM || !pPlot->isRevealed(GC.getGameINLINE().getActiveTeam(), true))
+	{
+		return;
+	}
+
+	for (iEdge = 0; iEdge < NUM_CARDINALDIRECTION_TYPES; iEdge++)
+	{
+		if (hasWallOnEdge(pPlot, (CardinalDirectionTypes)iEdge))
+		{
+			szString.append(NEWLINE);
+			szString.append(gDLL->getText("TXT_KEY_PLOT_EDGE_WALL"));
+			return;
 		}
 	}
 }

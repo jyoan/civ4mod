@@ -205,6 +205,8 @@ m_iOverseasMaintenanceModifier(0),
 m_iDistantTradeRouteModifier(0),
 m_iEnemyAttritionInBorders(0),
 m_iEnemyAttritionLimit(100),
+m_bBorderWall(false),
+m_iBorderWallGateEdges(0),
 m_iAnarchyGoldenAgePercent(0),
 m_iTechCostModifier(0),
 m_iAttitudeChange(0),
@@ -1832,6 +1834,18 @@ int CvTraitInfo::getEnemyAttritionLimit() const
 	return m_iEnemyAttritionLimit;
 }
 
+// Borders/Wall (added by Trait Workshop): walls on the land border of the player (CvPlayer::updateBorderWalls). iGateEdges: one edge in
+// so many is a gate, 0 for none
+bool CvTraitInfo::isBorderWall() const
+{
+	return m_bBorderWall;
+}
+
+int CvTraitInfo::getBorderWallGateEdges() const
+{
+	return m_iBorderWallGateEdges;
+}
+
 // iAnarchyGoldenAgePercent (added by Trait Workshop): when the anarchy of a change of civics or religion ends, a golden age of
 // this % of the turns spent in that anarchy (CvPlayer::changeAnarchyTurns)
 int CvTraitInfo::getAnarchyGoldenAgePercent() const
@@ -2547,6 +2561,7 @@ int CityCondition::getNumSet() const
 	iNum += (bConquered ? 1 : 0);
 	iNum += (bStateReligion ? 1 : 0);
 	iNum += ((iMinPopulation > 0) ? 1 : 0);
+	iNum += ((iMaxPopulation > 0) ? 1 : 0);
 
 	return iNum;
 }
@@ -2566,6 +2581,7 @@ void CityCondition::read(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&bConquered, "bConquered");
 		pXML->GetChildXmlValByName(&bStateReligion, "bStateReligion");
 		pXML->GetChildXmlValByName(&iMinPopulation, "iMinPopulation");
+		pXML->GetChildXmlValByName(&iMaxPopulation, "iMaxPopulation");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 }
@@ -5475,6 +5491,15 @@ void CvTraitInfo::readNodes2(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_bNoGlobalWarmingInBorders, "bNoGlobalWarming");
 		readTypeList(pXML, "PassableTerrains", m_aiPassableTerrainsInBorders);
 		readTypeList(pXML, "PassableFeatures", m_aiPassableFeaturesInBorders);
+		// Wall: iGateEdges (4 when left out)
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Wall"))
+		{
+			m_bBorderWall = true;
+			pXML->GetChildXmlValByName(&m_iBorderWallGateEdges, "iGateEdges", 4);
+			m_iBorderWallGateEdges = std::max(0, m_iBorderWallGateEdges);
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+
 		// EnemyAttrition: iPercent, iLimit (100 when left out)
 		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "EnemyAttrition"))
 		{

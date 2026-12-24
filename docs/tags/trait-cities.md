@@ -181,9 +181,9 @@
 ## `TraitInfo/CityEffects`
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-09（v2 の都市系のタグの整理の段階 1）。都市の条件ごとの効果。2026-12-10 に条件を 5 つ（段階 2a。`bHills` から下）と、効果を 8 つ（段階 2b。`iHappiness` から `PopulationCommercePercents` まで）足した。2026-12-24 に淡水の効果（`bFreshWater`・`bAddsFreshWater`）と無償の市民（`iFreeCitizen`）を足した。
+- 2026-12-09（v2 の都市系のタグの整理の段階 1）。都市の条件ごとの効果。2026-12-10 に条件を 5 つ（段階 2a。`bHills` から下）と、効果を 8 つ（段階 2b。`iHappiness` から `PopulationCommercePercents` まで）足した。2026-12-24 に淡水の効果（`bFreshWater`・`bAddsFreshWater`）と無償の市民（`iFreeCitizen`）、人口の上限の条件（`iMaxPopulation`）を足した。
 - `<CityEffect>` を何個でも書ける。各項目は `CityCondition`（条件）と効果のタグ。条件を満たす都市にだけ、その項目の効果が出る。
-- `CityCondition` の子要素（`iMinPopulation` のほかは真偽。書いたものをすべて満たす都市。書かなければ全都市。`CityFoundedUnits` でも使う）:
+- `CityCondition` の子要素（`iMinPopulation`・`iMaxPopulation` のほかは真偽。書いたものをすべて満たす都市。書かなければ全都市。`CityFoundedUnits` でも使う）:
   - `bCapital`: 首都
   - `bCoastal`: 海に面した都市（港と同じ判定。`MIN_WATER_SIZE_FOR_OCEAN` より小さい湖は入らない）
   - `bFreshWater`: 淡水のある都市（川・湖・オアシスと、志向の `Water/LongAqueduct` の水道、下の効果の `bFreshWater`・`bAddsFreshWater`。`CvPlot::isFreshWater`）
@@ -194,6 +194,7 @@
   - `bConquered`: 占領した都市（今の持ち主が征服で得た都市で、建てたのはほかのプレイヤー。蛮族が建てた都市も入る。`CvCity::isConqueredForeignCity`）。取引・贈与・文化による寝返りで得た都市と、自分が建てた都市を取り返したときは入らない。征服の記録は `Liberation` と同じ `isAcquiredByConquest`（`CvCity` の `uiFlag` 8）なので、それより前のセーブで占領した都市は入らない
   - `bStateReligion`: 持ち主の国教が広まっている都市。国教がなければどの都市も入らない
   - `iMinPopulation`: 人口が N 以上の都市（0 は条件なし）
+  - `iMaxPopulation`: 人口が N 以下の都市（0 は条件なし。2026-12-24、五賢帝のネルウァ）
   - `bCapital` は建物の Schema の BtS のタグ（宮殿の印）と同じ名前だが、別の Schema なので衝突しない（意味も違う）
 - 効果のタグ（社会制度・建物と同じ名前のタグも、`CityEffect` の中にだけは置く。ノードに入れない規則の例外）。どれも、条件を満たす項目の値を合計してから使う（+4 と -7 なら -3）:
   - `iHappiness`・`iHealth`: 都市の幸福・衛生。合計がマイナスなら不満・不衛生（`happyLevel`・`unhappyLevel`・`goodHealth`・`badHealth`）

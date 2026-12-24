@@ -2892,6 +2892,8 @@ void CvPlayer::doTurn()
 
 	verifyCivics();
 
+	updateBorderWalls();	// Borders/Wall of the traits (added by Trait Workshop), after the culture of the cities has moved the borders
+
 	updateTradeRoutes();
 
 	updateWarWearinessPercentAnger();

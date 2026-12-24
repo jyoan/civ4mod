@@ -243,7 +243,7 @@ class CvPediaCivilization:
 
 		for iLeader in range(gc.getNumLeaderHeadInfos()):
 			civ = gc.getCivilizationInfo(self.iCivilization)
-			if civ.isLeaders(iLeader):
+			if self.top.isLeaderOfCiv(civ, iLeader):	# Changed by Trait Workshop: the leaders of a succession too
 				screen.attachImageButton( panelName, "", gc.getLeaderHeadInfo(iLeader).getButton(), GenericButtonSizes.BUTTON_SIZE_CUSTOM, WidgetTypes.WIDGET_PEDIA_JUMP_TO_LEADER, iLeader, self.iCivilization, False )
 		
 	def placeText(self):

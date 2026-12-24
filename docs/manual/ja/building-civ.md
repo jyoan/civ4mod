@@ -398,3 +398,18 @@ Python: `CvLeaderHeadInfo.getNumPreferences(iList)`・`getPreferenceType(iList, 
 	</BonusPreference>
 </BonusPreferences>
 ```
+
+### LeaderHeadInfo/StartLeader（v3）
+
+- 値: 指導者の名前（`LEADER_...`）。`FavoriteReligion` の次、`DislikedCivics` の前に書きます。
+- ゲームの途中で [Actions の LeaderType](actions.md#プレイヤーの効果) によって就く指導者のためのタグです。最初の指導者を書きます。
+- 途中で就く指導者は、文明の `Leaders` に書かなければ、ゲームの始まりには選べません。ただし、ゲームオプション「指導者と文明の自由な組み合わせ」ではすべての指導者を選べます。そのとき選ばれると、`StartLeader` の指導者で始まります。
+- ペディアでは、`StartLeader` の指導者がいる文明の指導者として、一覧と文明のページに出ます。
+- Python: `CvLeaderHeadInfo.getStartLeader()`（なければ空の文字列）。
+
+```xml
+<Type>LEADER_MY_SECOND_KING</Type>
+...
+<FavoriteReligion>NONE</FavoriteReligion>
+<StartLeader>LEADER_MY_FIRST_KING</StartLeader>
+```

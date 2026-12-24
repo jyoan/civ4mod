@@ -19,6 +19,7 @@ The common functions of `CvHookUtils.py` (`createPartisans`, `raiseLabyrinth`, `
 | Function | What it does |
 |---|---|
 | `CyPlayer.changeFreeTraitCount(eTrait, iChange)` | Gives (+1) or takes (-1) a trait. See "Giving and taking traits during the game" in [misc.md](misc.md). |
+| `CyPlayer.changeLeader(eLeader)` (v3) | A new leader, as with `LeaderType` in [actions.md](actions.md). |
 | `CyPlayer.setTraitTurns(eTrait, iTurns)` | The player has the trait for `iTurns` turns; 0 ends it ([trait-hooks.md](trait-hooks.md)). |
 | `CyPlayer.setTraitCounter(eTrait, iValue)`, `changeTraitCounter(eTrait, iChange)` | The counter of a trait ([trait-hooks.md](trait-hooks.md)). |
 | `CyPlayer.updateConditionalTraits()` | Checks the conditions of `ConditionalFreeTraits` now, and not only at the start of the turn. |
@@ -32,7 +33,7 @@ A wall stands on an edge of a tile. It stops the units of the teams at war with 
 |---|---|
 | `CyPlayer.makeLabyrinth(iOpenPercent, iGateEdges)` | Builds a labyrinth on the land of the player now (what `raiseLabyrinth` does when war is declared). Returns `False` and does nothing if the land has walls already. |
 | `CyPlayer.hasLabyrinth()` | True if a tile of the player has a wall. |
-| `CyPlayer.clearLabyrinth()` | Removes the walls of all the tiles of the player. |
+| `CyPlayer.clearLabyrinth()` | Removes the labyrinth walls of all the tiles of the player. The walls of `Borders/Wall` (a tag of the traits) stay. |
 | `CyPlot.getLabyrinthWalls()` | The walls of the tile as bits: north 1, east 2, south 4, west 8 (`1 << CardinalDirectionTypes`). |
 | `CyPlot.isLabyrinthWall(eEdge)` | True if the tile has a wall on that edge. |
 | `CyPlot.setLabyrinthWall(eEdge, bValue)` | Puts (`True`) or removes (`False`) the wall on that edge of the tile. |

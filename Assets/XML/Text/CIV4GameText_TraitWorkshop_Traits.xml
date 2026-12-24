@@ -3521,4 +3521,31 @@
 		<Spanish>[SPACE]in the Capital for each time zone with a city of yours</Spanish>
 		<Japanese>&#65288;&#39318;&#37117;&#12391;&#12289;&#33258;&#20998;&#12398;&#37117;&#24066;&#12364;&#12354;&#12427;&#26178;&#38291;&#24111;1&#12388;&#12395;&#12388;&#12365;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BORDER_WALL</Tag>
+		<English>[ICON_BULLET]A wall stands on your land border: units at war with you enter only through the gates (1 edge in %d1)[NEWLINE][SPACE][SPACE][ICON_BULLET]The wall follows the border. If you lose this trait, it stays where it stands</English>
+		<French>[ICON_BULLET]A wall stands on your land border: units at war with you enter only through the gates (1 edge in %d1)[NEWLINE][SPACE][SPACE][ICON_BULLET]The wall follows the border. If you lose this trait, it stays where it stands</French>
+		<German>[ICON_BULLET]A wall stands on your land border: units at war with you enter only through the gates (1 edge in %d1)[NEWLINE][SPACE][SPACE][ICON_BULLET]The wall follows the border. If you lose this trait, it stays where it stands</German>
+		<Italian>[ICON_BULLET]A wall stands on your land border: units at war with you enter only through the gates (1 edge in %d1)[NEWLINE][SPACE][SPACE][ICON_BULLET]The wall follows the border. If you lose this trait, it stays where it stands</Italian>
+		<Spanish>[ICON_BULLET]A wall stands on your land border: units at war with you enter only through the gates (1 edge in %d1)[NEWLINE][SPACE][SPACE][ICON_BULLET]The wall follows the border. If you lose this trait, it stays where it stands</Spanish>
+		<Japanese>[ICON_BULLET]&#38520;&#12398;&#22269;&#22659;&#12395;&#22721;&#12364;&#31435;&#12388;&#65288;&#36794;%d1&#26412;&#12395;1&#26412;&#12399;&#38272;&#65289;&#12290;&#20132;&#25126;&#20013;&#12398;&#25973;&#12398;&#12518;&#12491;&#12483;&#12488;&#12399;&#12289;&#38272;&#12363;&#12425;&#12375;&#12363;&#20837;&#12428;&#12394;&#12356;[NEWLINE][SPACE][SPACE][ICON_BULLET]&#22269;&#22659;&#12364;&#21205;&#12367;&#12392;&#12289;&#22721;&#12418;&#21205;&#12367;&#12290;&#12371;&#12398;&#24535;&#21521;&#12434;&#22833;&#12358;&#12392;&#12289;&#12381;&#12398;&#26178;&#12398;&#22721;&#12364;&#27531;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BORDER_WALL_NO_GATE</Tag>
+		<English>[ICON_BULLET]A wall stands on your land border: units at war with you cannot cross it[NEWLINE][SPACE][SPACE][ICON_BULLET]The wall follows the border. If you lose this trait, it stays where it stands</English>
+		<French>[ICON_BULLET]A wall stands on your land border: units at war with you cannot cross it[NEWLINE][SPACE][SPACE][ICON_BULLET]The wall follows the border. If you lose this trait, it stays where it stands</French>
+		<German>[ICON_BULLET]A wall stands on your land border: units at war with you cannot cross it[NEWLINE][SPACE][SPACE][ICON_BULLET]The wall follows the border. If you lose this trait, it stays where it stands</German>
+		<Italian>[ICON_BULLET]A wall stands on your land border: units at war with you cannot cross it[NEWLINE][SPACE][SPACE][ICON_BULLET]The wall follows the border. If you lose this trait, it stays where it stands</Italian>
+		<Spanish>[ICON_BULLET]A wall stands on your land border: units at war with you cannot cross it[NEWLINE][SPACE][SPACE][ICON_BULLET]The wall follows the border. If you lose this trait, it stays where it stands</Spanish>
+		<Japanese>[ICON_BULLET]&#38520;&#12398;&#22269;&#22659;&#12395;&#22721;&#12364;&#31435;&#12388;&#12290;&#20132;&#25126;&#20013;&#12398;&#25973;&#12398;&#12518;&#12491;&#12483;&#12488;&#12399;&#36234;&#12360;&#12425;&#12428;&#12394;&#12356;[NEWLINE][SPACE][SPACE][ICON_BULLET]&#22269;&#22659;&#12364;&#21205;&#12367;&#12392;&#12289;&#22721;&#12418;&#21205;&#12367;&#12290;&#12371;&#12398;&#24535;&#21521;&#12434;&#22833;&#12358;&#12392;&#12289;&#12381;&#12398;&#26178;&#12398;&#22721;&#12364;&#27531;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_CONDITION_MAX_POPULATION</Tag>
+		<English>Cities of Population %d1 or Less</English>
+		<French>Cities of Population %d1 or Less</French>
+		<German>Cities of Population %d1 or Less</German>
+		<Italian>Cities of Population %d1 or Less</Italian>
+		<Spanish>Cities of Population %d1 or Less</Spanish>
+		<Japanese>&#20154;&#21475;%d1&#20197;&#19979;&#12398;&#37117;&#24066;</Japanese>
+	</TEXT>
 </Civ4GameText>

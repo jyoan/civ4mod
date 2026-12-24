@@ -619,6 +619,12 @@ void CvGameTextMgr::parseTraitCityFoundingEffects(CvWStringBuffer& szHelpString,
 
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_ENEMY_MOVE_COST_IN_BORDERS", kTrait.getEnemyMoveCostInBorders());
 
+	// Borders/Wall (added by Trait Workshop)
+	if (kTrait.isBorderWall())
+	{
+		appendTraitLine(szHelpString, (kTrait.getBorderWallGateEdges() > 0) ? gDLL->getText("TXT_KEY_TRAIT_BORDER_WALL", kTrait.getBorderWallGateEdges()) : gDLL->getText("TXT_KEY_TRAIT_BORDER_WALL_NO_GATE"));
+	}
+
 	if (kTrait.getKnownTechCostModifier() != 0)
 	{
 		if (kTrait.getKnownTechCostLimit() != 0)
@@ -2722,6 +2728,7 @@ CvWString getCityConditionNames(const CityCondition& kCondition)
 	appendCityConditionName(szList, kCondition.bConquered, "TXT_KEY_CITY_CONDITION_CONQUERED");
 	appendCityConditionName(szList, kCondition.bStateReligion, "TXT_KEY_CITY_CONDITION_STATE_RELIGION");
 	appendCityConditionName(szList, (kCondition.iMinPopulation > 0), "TXT_KEY_CITY_CONDITION_MIN_POPULATION", kCondition.iMinPopulation);
+	appendCityConditionName(szList, (kCondition.iMaxPopulation > 0), "TXT_KEY_CITY_CONDITION_MAX_POPULATION", kCondition.iMaxPopulation);
 
 	return szList;
 }

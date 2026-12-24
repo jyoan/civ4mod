@@ -210,6 +210,8 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("getCorporationMaintenanceModifier", &CvTraitInfo::getCorporationMaintenanceModifier, "int ()")
 		.def("getMaintenanceModifier", &CvTraitInfo::getMaintenanceModifier, "int ()")
 		.def("isTerrainTrade", &CvTraitInfo::isTerrainTrade, "bool (int iTerrain)")
+		.def("isBorderWall", &CvTraitInfo::isBorderWall, "bool () - Borders/Wall (added by Trait Workshop)")
+		.def("getBorderWallGateEdges", &CvTraitInfo::getBorderWallGateEdges, "int () - one edge of the wall in so many is a gate, 0 for none (added by Trait Workshop)")
 		.def("getNumTimeZones", &CvTraitInfo::getNumTimeZones, "int () - TimeZones/iNumZones, 0 without the tag (added by Trait Workshop)")
 		.def("getTimeZoneYieldModifier", &CvTraitInfo::getTimeZoneYieldModifier, "int (int (YieldTypes) eYield) - % for the capital for each time zone with a city (added by Trait Workshop)")
 		.def("getNumCityEffects", &CvTraitInfo::getNumCityEffects, "int () - the items of CityEffects, with the old tags read into it (added by Trait Workshop)")
@@ -368,6 +370,7 @@ void CyInfoPythonInterfaceImprovement2(python::class_<CvImprovementInfo, python:
 void CyInfoPythonInterfaceLeaderHead2(python::class_<CvLeaderHeadInfo, python::bases<CvInfoBase> >& kLeaderHeadInfo)
 {
 	kLeaderHeadInfo
+		.def("getStartLeader", &CvLeaderHeadInfo::getStartLeader, "string () - the leader a game with Lead Any Civ begins with instead, empty for none (added by Trait Workshop)")
 		.def("getNumPreferences", &CvLeaderHeadInfo::getNumPreferences, "int (int iList) - 0: DislikedCivics, 1: DislikedReligions, 2: BonusPreferences (added by Trait Workshop)")
 		.def("getPreferenceType", &CvLeaderHeadInfo::getPreferenceType, "int (int iList, int i) - the civic, religion or bonus")
 		.def("getPreferenceAttitude", &CvLeaderHeadInfo::getPreferenceAttitude, "int (int iList, int i)")

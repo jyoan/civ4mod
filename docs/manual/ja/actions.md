@@ -245,6 +245,28 @@ Action で足りないときは、Python のフック（志向は [trait-hooks.m
 | `iGreatGeneralPoints` | 大将軍の経験ポイント。 |
 | `FreeTraits` | この志向を得ます（`TraitType` の一覧）。永続です。`iTraitTurns` を付けると期間つきになります。 |
 | `iTraitTurns` | `FreeTraits` の志向を持つターン数。すでに期間つきで持っている志向は、長い方になります。 |
+| `LeaderType`（v3） | 指導者がこの指導者（`LEADER_...`）に替わります。下を参照してください。 |
+
+`LeaderType` について:
+
+- 前の指導者だけが持つ志向を失い、新しい指導者だけが持つ志向を得ます。両方が持つ志向、文明の志向、ゲーム中に得た志向はそのままです。
+- 名前・顔・AI の性格・好きな社会制度が、新しい指導者のものになります。プレイヤーが自分で入力した名前は残ります。文明の色と都市の名前は変わりません。
+- その文明を知っている全員にメッセージが出ます。Action の標準のメッセージがいらなければ `<Message>NONE</Message>` を書きます。
+- 替わる先の指導者は、文明の `Leaders` に書く必要はありません。書かなければ、ゲームの始まりには選べません。[StartLeader](building-civ.md#leaderheadinfostartleaderv3) も書いてください。
+
+例: 完成すると指導者が替わるプロジェクト（`ProjectInfo` の中）。
+
+```xml
+<Actions>
+	<Action>
+		<When>OnBuilt</When>
+		<Do>
+			<LeaderType>LEADER_MY_SECOND_KING</LeaderType>
+			<Message>NONE</Message>
+		</Do>
+	</Action>
+</Actions>
+```
 
 ### 都市の効果
 

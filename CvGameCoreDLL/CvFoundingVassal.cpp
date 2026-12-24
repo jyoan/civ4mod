@@ -330,7 +330,7 @@ static bool g_bJoiningPlayer = false;
 
 // Added by Trait Workshop: with Lead Any Civ, the game (the exe) may give a random AI a reserved leader (isReservedLeader) that
 // its civilization does not have. Called by CvPlayer::init before the leader is used: the leader becomes a random unused
-// one, a leader of the civilization first. Humans keep the leader they chose, and the AIs of initJoiningPlayer the one
+// one, a leader of the civilization first. Humans keep the leader they chose (unless it has a StartLeader), and the AIs of initJoiningPlayer the one
 // of the trait (g_bJoiningPlayer)
 void CvPlayer::replaceReservedLeader()
 {
@@ -339,11 +339,18 @@ void CvPlayer::replaceReservedLeader()
 	bool bUsed;
 	int iI, iJ, iPass;
 
-	eLeader = getLeaderType();
-	if (g_bJoiningPlayer || !GC.getGameINLINE().isOption(GAMEOPTION_LEAD_ANY_CIV) || isBarbarian() || GC.getInitCore().getHuman(getID()))
+	if (g_bJoiningPlayer || !GC.getGameINLINE().isOption(GAMEOPTION_LEAD_ANY_CIV) || isBarbarian())
 	{
 		return;
 	}
+
+	// StartLeader of the leader (CvLeaderChange.cpp), also for a human
+	if (replaceByStartLeader(!GC.getInitCore().getHuman(getID())) || GC.getInitCore().getHuman(getID()))
+	{
+		return;
+	}
+
+	eLeader = getLeaderType();
 
 	if (eLeader == NO_LEADER || getCivilizationType() == NO_CIVILIZATION)
 	{

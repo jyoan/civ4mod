@@ -4068,4 +4068,31 @@
 		<Spanish>Time Zone %d1 (you have a city here)</Spanish>
 		<Japanese>&#26178;&#38291;&#24111;%d1&#65288;&#33258;&#20998;&#12398;&#37117;&#24066;&#12364;&#12354;&#12427;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_LEADER_CHANGED</Tag>
+		<English>%s3_New now leads %s1_Civ in the place of %s2_Old</English>
+		<French>%s3_New now leads %s1_Civ in the place of %s2_Old</French>
+		<German>%s3_New now leads %s1_Civ in the place of %s2_Old</German>
+		<Italian>%s3_New now leads %s1_Civ in the place of %s2_Old</Italian>
+		<Spanish>%s3_New now leads %s1_Civ in the place of %s2_Old</Spanish>
+		<Japanese>%s1_Civ&#12398;&#25351;&#23566;&#32773;&#12364;&#12289;%s2_Old&#12363;&#12425;%s3_New&#12395;&#26367;&#12431;&#12426;&#12414;&#12375;&#12383;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_BORDER_WALL_BUILT</Tag>
+		<English>A wall now stands on your border</English>
+		<French>A wall now stands on your border</French>
+		<German>A wall now stands on your border</German>
+		<Italian>A wall now stands on your border</Italian>
+		<Spanish>A wall now stands on your border</Spanish>
+		<Japanese>&#22269;&#22659;&#12395;&#22721;&#12364;&#31689;&#12363;&#12428;&#12414;&#12375;&#12383;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PLOT_EDGE_WALL</Tag>
+		<English>Wall on an edge (units at war with its owner cannot cross it)</English>
+		<French>Wall on an edge (units at war with its owner cannot cross it)</French>
+		<German>Wall on an edge (units at war with its owner cannot cross it)</German>
+		<Italian>Wall on an edge (units at war with its owner cannot cross it)</Italian>
+		<Spanish>Wall on an edge (units at war with its owner cannot cross it)</Spanish>
+		<Japanese>&#36794;&#12395;&#22721;&#12364;&#12354;&#12427;&#65288;&#25345;&#12385;&#20027;&#12392;&#20132;&#25126;&#20013;&#12398;&#12518;&#12491;&#12483;&#12488;&#12399;&#36234;&#12360;&#12425;&#12428;&#12394;&#12356;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

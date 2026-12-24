@@ -19,6 +19,7 @@
 | 関数 | 働き |
 |---|---|
 | `CyPlayer.changeFreeTraitCount(eTrait, iChange)` | 志向を与える（+1）・取り上げる（-1）。[misc.md](misc.md) の「ゲーム中の志向の付け外し」。 |
+| `CyPlayer.changeLeader(eLeader)`（v3） | 指導者を替える。[actions.md](actions.md) の `LeaderType` と同じ。 |
 | `CyPlayer.setTraitTurns(eTrait, iTurns)` | その志向を `iTurns` ターン持つ。0 で終わる（[trait-hooks.md](trait-hooks.md)）。 |
 | `CyPlayer.setTraitCounter(eTrait, iValue)`・`changeTraitCounter(eTrait, iChange)` | 志向のカウンター（[trait-hooks.md](trait-hooks.md)）。 |
 | `CyPlayer.updateConditionalTraits()` | `ConditionalFreeTraits` の条件を、ターンの初めを待たずに今調べ直す。 |
@@ -32,7 +33,7 @@
 |---|---|
 | `CyPlayer.makeLabyrinth(iOpenPercent, iGateEdges)` | そのプレイヤーの国土を今すぐ迷宮にする（宣戦されたときの `raiseLabyrinth` と同じ）。国土にもう壁があれば何もせず `False` を返す。 |
 | `CyPlayer.hasLabyrinth()` | そのプレイヤーのタイルに壁があれば真。 |
-| `CyPlayer.clearLabyrinth()` | そのプレイヤーのすべてのタイルの壁を消す。 |
+| `CyPlayer.clearLabyrinth()` | そのプレイヤーのすべてのタイルの迷宮の壁を消す。志向の `Borders/Wall` の壁は残る。 |
 | `CyPlot.getLabyrinthWalls()` | そのタイルの壁をビットで返す。北 1、東 2、南 4、西 8（`1 << CardinalDirectionTypes`）。 |
 | `CyPlot.isLabyrinthWall(eEdge)` | そのタイルのその辺に壁があれば真。 |
 | `CyPlot.setLabyrinthWall(eEdge, bValue)` | そのタイルのその辺に壁を置く（`True`）・消す（`False`）。 |

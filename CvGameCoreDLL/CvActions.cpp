@@ -229,7 +229,8 @@ enum ActionInfoTypes
 	ACTION_INFO_UNIT_COMBAT,
 	ACTION_INFO_DOMAIN,
 	ACTION_INFO_TERRAIN,
-	ACTION_INFO_FEATURE
+	ACTION_INFO_FEATURE,
+	ACTION_INFO_LEADER
 };
 
 // The lists of types of If: one of them must be the one of the event
@@ -536,6 +537,7 @@ struct CvAction
 	ActionTypeList kImprovement;
 	ActionTypeList kRoute;
 	ActionTypeList kFeature;
+	ActionTypeList kLeader;				// the new leader of the player
 	CvString szPython;
 	CvString szPythonText;	// a text key for the help
 	CvString szMessage;		// a text key, empty for the standard message, NONE for no message
@@ -738,6 +740,8 @@ static int getNumActionInfos(ActionInfoTypes eInfo)
 		return GC.getNumTerrainInfos();
 	case ACTION_INFO_FEATURE:
 		return GC.getNumFeatureInfos();
+	case ACTION_INFO_LEADER:
+		return GC.getNumLeaderHeadInfos();
 	default:
 		return GC.getNumTraitInfos();
 	}
@@ -775,6 +779,8 @@ static CvInfoBase& getActionInfo(ActionInfoTypes eInfo, int iType)
 		return GC.getTerrainInfo((TerrainTypes)iType);
 	case ACTION_INFO_FEATURE:
 		return GC.getFeatureInfo((FeatureTypes)iType);
+	case ACTION_INFO_LEADER:
+		return GC.getLeaderHeadInfo((LeaderHeadTypes)iType);
 	default:
 		return GC.getTraitInfo((TraitTypes)iType);
 	}
@@ -908,6 +914,7 @@ static void readActionDo(CvXMLLoadUtility* pXML, CvAction& kAction)
 	readActionType(pXML, "ImprovementType", kAction.kImprovement);
 	readActionType(pXML, "RouteType", kAction.kRoute);
 	readActionType(pXML, "FeatureType", kAction.kFeature);
+	readActionType(pXML, "LeaderType", kAction.kLeader);
 	pXML->GetChildXmlValByName(kAction.szPython, "Python");
 	pXML->GetChildXmlValByName(kAction.szPythonText, "PythonText");
 	pXML->GetChildXmlValByName(kAction.szMessage, "Message");
@@ -1016,6 +1023,10 @@ struct ActionStream
 		value(kCondition.bConquered);
 		value(kCondition.bStateReligion);
 		value(kCondition.iMinPopulation);
+		if (iVersion > 2)
+		{
+			value(kCondition.iMaxPopulation);
+		}
 	}
 
 	void value(ActionUnitCondition& kCondition)
@@ -1127,6 +1138,10 @@ struct ActionStream
 		{
 			value(kAction.iAIValue);
 		}
+		if (iVersion > 2)
+		{
+			value(kAction.kLeader);
+		}
 	}
 };
 
@@ -1235,7 +1250,7 @@ static bool isActionScope(const CvAction& kAction, ActionScopeTypes eScope)
 	switch (eScope)
 	{
 	case ACTION_SCOPE_PLAYER:
-		return kAction.kTraits.isSet();
+		return (kAction.kTraits.isSet() || kAction.kLeader.isSet());
 	case ACTION_SCOPE_CITY:
 		return kAction.kBuildingClasses.isSet();
 	case ACTION_SCOPE_NEW_UNITS:
@@ -1381,6 +1396,7 @@ void CvActionList::resolveTypes(ActionOwnerTypes eOwner, int iInfo, const char* 
 		bValid = resolveActionTypes(kAction.kImprovement, ACTION_INFO_IMPROVEMENT, "ImprovementType", szOwner, kAction) && bValid;
 		bValid = resolveActionTypes(kAction.kRoute, ACTION_INFO_ROUTE, "RouteType", szOwner, kAction) && bValid;
 		bValid = resolveActionTypes(kAction.kFeature, ACTION_INFO_FEATURE, "FeatureType", szOwner, kAction) && bValid;
+		bValid = resolveActionTypes(kAction.kLeader, ACTION_INFO_LEADER, "LeaderType", szOwner, kAction) && bValid;
 		bValid = resolveActionUnitCondition(kAction.kUnitCondition, szOwner, kAction) && bValid;
 		bValid = resolveActionUnitCondition(kAction.kOpponentCondition, szOwner, kAction) && bValid;
 		bValid = resolveActionTypes(kAction.kPlotCondition.kTerrains, ACTION_INFO_TERRAIN, "Terrains", szOwner, kAction) && bValid;
@@ -1650,6 +1666,7 @@ static CvWString getActionEffectText(const CvAction& kAction, bool bLink)
 		szNames = getActionTypeNames(kAction.kTraits, ACTION_INFO_TRAIT, "TXT_KEY_CONDITION_SEPARATOR", bLink);
 		appendActionText(szList, gDLL->getText("TXT_KEY_ACTION_DO_TRAITS", szNames.GetCString()));
 	}
+	appendActionTypes(szList, kAction.kLeader, ACTION_INFO_LEADER, "TXT_KEY_ACTION_DO_LEADER", "TXT_KEY_CONDITION_SEPARATOR", bLink);
 	appendActionTypes(szList, kAction.kBuildingClasses, ACTION_INFO_BUILDING_CLASS, "TXT_KEY_ACTION_DO_BUILDINGS", "TXT_KEY_CONDITION_SEPARATOR", bLink);
 	appendActionTypes(szList, kAction.kGainPromotions, ACTION_INFO_PROMOTION, "TXT_KEY_ACTION_DO_GAIN_PROMOTIONS", "TXT_KEY_CONDITION_SEPARATOR", bLink);
 	appendActionTypes(szList, kAction.kLosePromotions, ACTION_INFO_PROMOTION, "TXT_KEY_ACTION_DO_LOSE_PROMOTIONS", "TXT_KEY_CONDITION_SEPARATOR", bLink);
@@ -2342,6 +2359,12 @@ static void doPlayerEffects(CvPlayer& kPlayer, const CvAction& kAction)
 				kPlayer.changeFreeTraitCount((TraitTypes)kAction.kTraits.aiTypes[iI], 1);
 			}
 		}
+	}
+
+	// LeaderType: the traits of the old leader go, those of the new one come
+	if (!kAction.kLeader.aiTypes.empty())
+	{
+		kPlayer.changeLeader((LeaderHeadTypes)kAction.kLeader.aiTypes[0]);
 	}
 }
 

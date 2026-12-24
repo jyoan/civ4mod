@@ -4615,6 +4615,7 @@ public:
 	int getPreferenceType(int iList, int i) const;				// Exposed to Python
 	int getPreferenceAttitude(int iList, int i) const;				// Exposed to Python
 	int getPreferenceValuePercent(int iList, int iType) const;				// Exposed to Python: 100 if iType is not in the list
+	const char* getStartLeader() const;		// added by Trait Workshop: StartLeader, a leader type or empty
 
 	void write(FDataStreamBase* stream);
 	void read(FDataStreamBase* stream);
@@ -4722,6 +4723,7 @@ protected:
 	int* m_piDiploWarMusicScriptIds;
 
 	std::vector<LeaderPreference> m_aPreferences[NUM_LEADER_PREFERENCE_TYPES];	// added by Trait Workshop
+	CvString m_szStartLeader;	// added by Trait Workshop
 
 };
 
@@ -5414,8 +5416,9 @@ struct CityCondition
 	bool bConquered;		// the owner conquered it from another player who founded it (CvCity::isConqueredForeignCity)
 	bool bStateReligion;	// the city has the state religion of its owner
 	int iMinPopulation;		// the population is this or more, 0 when not set
+	int iMaxPopulation;		// the population is this or less, 0 when not set
 
-	CityCondition() : bCapital(false), bCoastal(false), bFreshWater(false), bRiver(false), bFormerCapital(false), bHills(false), bOverseas(false), bConquered(false), bStateReligion(false), iMinPopulation(0) {}
+	CityCondition() : bCapital(false), bCoastal(false), bFreshWater(false), bRiver(false), bFormerCapital(false), bHills(false), bOverseas(false), bConquered(false), bStateReligion(false), iMinPopulation(0), iMaxPopulation(0) {}
 	bool isEmpty() const;
 	int getNumSet() const;
 	void read(CvXMLLoadUtility* pXML);
@@ -5714,6 +5717,8 @@ public:
 	int getDistantTradeRouteModifier() const;			// Exposed to Python
 	int getEnemyAttritionInBorders() const;			// Exposed to Python (added by Trait Workshop)
 	int getEnemyAttritionLimit() const;			// Exposed to Python (added by Trait Workshop)
+	bool isBorderWall() const;					// Exposed to Python (added by Trait Workshop): Borders/Wall
+	int getBorderWallGateEdges() const;			// Exposed to Python (added by Trait Workshop): Borders/Wall/iGateEdges
 	int getAnarchyGoldenAgePercent() const;			// Exposed to Python (added by Trait Workshop)
 	int getTechCostModifier() const;			// Exposed to Python (added by Trait Workshop)
 	int getAttitudeChange() const;			// Exposed to Python (added by Trait Workshop)
@@ -6262,6 +6267,8 @@ protected:
 	int m_iDistantTradeRouteModifier;	// added by Trait Workshop
 	int m_iEnemyAttritionInBorders;	// added by Trait Workshop
 	int m_iEnemyAttritionLimit;	// added by Trait Workshop
+	bool m_bBorderWall;	// added by Trait Workshop
+	int m_iBorderWallGateEdges;	// added by Trait Workshop
 	int m_iAnarchyGoldenAgePercent;	// added by Trait Workshop
 	int m_iTechCostModifier;	// added by Trait Workshop
 	int m_iAttitudeChange;	// added by Trait Workshop

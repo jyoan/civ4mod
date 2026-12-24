@@ -244,6 +244,9 @@ public:
 	bool isLabyrinthWall(CardinalDirectionTypes eEdge) const;
 	void setLabyrinthWall(CardinalDirectionTypes eEdge, bool bNewValue);
 	void clearLabyrinthWalls();
+	bool hasLabyrinthWalls() const;	// without the walls of Borders/Wall
+	int getBorderWalls() const;	// Borders/Wall of the traits: a bit (1 << CardinalDirectionTypes) for each edge
+	void setBorderWalls(int iWalls);
 	int getEdgeWallPicture() const;	// the parts of the walls that the plot draws: edges (1 << CardinalDirectionTypes)
 	void setEdgeWallLayoutDirty();	// the plot and its neighbours, whose pictures depend on its walls and bonus
 	BonusTypes getEdgeWallBonus() const;	// BONUS_EDGE_WALL_<parts> that draws the walls of the plot
@@ -578,7 +581,7 @@ protected:
 	short m_iTransformProgress;	// added by Trait Workshop
 	short m_iAqueductCount;	// added by Trait Workshop: the long aqueducts that cross the plot or end there
 	short m_iFreshWaterAqueductCount;	// added by Trait Workshop: those of them with bFreshWater
-	short m_iLabyrinthWalls;	// added by Trait Workshop: a bit (1 << CardinalDirectionTypes) for each edge with a wall of the labyrinth
+	short m_iLabyrinthWalls;	// added by Trait Workshop: a bit (1 << CardinalDirectionTypes) for each edge with a wall of the labyrinth, and above them (BORDER_WALL_SHIFT) one for each edge with a wall of Borders/Wall
 	short m_iForceUnownedTimer;
 	short m_iCityRadiusCount;
 	int m_iRiverID;

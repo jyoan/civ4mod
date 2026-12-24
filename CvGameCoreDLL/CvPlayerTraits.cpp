@@ -869,6 +869,9 @@ void CvPlayer::updateTraitDependents(std::vector<bool>& abObsoleteBuilding)
 	// YieldModifiers of the CityEffects: counted in CvCity::getBaseYieldRateModifier, which the yield ranks cache
 	invalidateYieldRankCache();
 
+	// Borders/Wall (the walls stay when the trait goes)
+	updateBorderWalls();
+
 	for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 	{
 		pLoopCity->AI_setAssignWorkDirty(true);

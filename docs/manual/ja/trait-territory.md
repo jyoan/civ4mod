@@ -179,10 +179,15 @@
 | `iRouteMovementModifier` | 整数（%） | 自国のチームの領土の 2 タイルの間の、道路・鉄道の移動コスト（%）。-50 で 2 倍の速さ（本体の道路は移動力 1 で 2 タイル、-50 なら 4 タイル）。鉄道の 0 コストの移動はそのまま。経路探索も同じ。 |
 | `PassableTerrains` | `<TerrainType>` のリスト | チームの領土の、これらの通行不能なタイルにユニットが入れる。`TERRAIN_PEAK` は山岳のタイル。 |
 | `PassableFeatures` | `<FeatureType>` のリスト | 同じく、地形の特徴。 |
+| `Wall`（v3） | ノード | 陸の国境に壁が立つ（下を参照）。中に `iGateEdges`（整数。辺が何本に 1 本、門として開くか。省略時は 4、0 で門なし）を書く。 |
 
 - `PassableTerrains`・`PassableFeatures`: 判定は本体と同じ順（山岳 → 地形の特徴 → 地形）。そのチームの領土のタイルだけで、**ダメージも追加の移動コストもない**（昇進の `Movement/ImpassablePlotPassages` の `iDamagePercent` 0 と同じ扱い）。陸上ユニットすべてに効く（兵科のない労働者なども）。昇進の `Movement/ImpassablePlotPassages` は領土の外でも入れるが、ダメージを受ける。
+- `Wall`: 自国の陸のタイルと、他国や無主の陸のタイルの間の辺に壁が立つ。水・山岳との辺には立たない。持ち主と交戦中のユニット（蛮族も）は壁を越えて移動も攻撃もできず、門から入るしかない。航空ユニットは越える。それ以外のユニットは自由に通れる。陸でつながった領土ごとに、門は最低 1 つある。
+  - 壁は毎ターン、その時の国境に建て直される。門の場所は座標で決まるので、国境がほかの所で動いても変わらない。
+  - 志向を失うと、その時の壁が残り、もう動かない。タイルの持ち主が変わると、そのタイルの壁は消える。
+  - 複数の志向が持つときは、`iGateEdges` の一番小さい数を使う。
 - 説明文は行ごとに出る（たとえば「自国の領土では他国のユニットが略奪できない」）。
-- Python: `CyPlayer.isNoGlobalWarmingInBorders()`、`CvTraitInfo.isNoGlobalWarmingInBorders()`、`CvTraitInfo.isPassableTerrainInBorders(i)`、`isPassableFeatureInBorders(i)`。
+- Python: `CyPlayer.isNoGlobalWarmingInBorders()`、`CvTraitInfo.isNoGlobalWarmingInBorders()`、`CvTraitInfo.isPassableTerrainInBorders(i)`、`isPassableFeatureInBorders(i)`、`CvTraitInfo.isBorderWall()`、`getBorderWallGateEdges()`、`CyPlayer.getBorderWallGateEdges()`（壁の志向がなければ -1）、`CyPlayer.hasBorderWalls()`。
 
 ```xml
 <Borders>
