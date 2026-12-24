@@ -675,3 +675,26 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | 旗・文明のボタン | the winged lion of Saint Mark standing in profile with one paw on an open book, simple emblem | 旗は白い図柄だけを残す（地はゲームが文明の色を塗る）。本に文字は入れない |
 | 大ガレー船 | a wide medieval Venetian merchant galley with two lateen sails and a long row of oars, high sterncastle, calm green sea | |
 | アルセナーレ | the entrance of the Venetian Arsenal with two square brick towers on both sides of a canal, unfinished galleys on slipways behind | |
+
+## Y. オーストリア（2026-12-24。未依頼）
+
+`civ-design` の新しい文明オーストリアの分。仕様と作り方は J・K と同じ。画像は `art-src/austria/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/austria/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| MariaTheresa_Happy.dds / MariaTheresa_Angry.dds（指導者の一枚絵、2 枚） | `art-src/austria/handoff/Art/LeaderHeads/MariaTheresa/` | ヴィクトリア（3D） | G の国王と同じ形式と手順 |
+| LEADER_MARIA_THERESA（ボタン） | `Buttons/LeaderHeads/` | ヴィクトリア | 縦に縮める前の一枚絵から作る |
+| FlagDECAL_Austria.dds（旗） | `art-src/austria/handoff/Art/Interface/TeamColor/` | 神聖ローマ | 128×128、DXT5、ミップマップ 3 |
+| CIVILIZATION_AUSTRIA（文明のボタン） | `Buttons/Civilizations/` | 神聖ローマ | 旗の図柄から |
+| UNIT_AUSTRIA_HUSSAR（ユニットのボタン） | `Buttons/Units/` | 騎兵隊 | 3D は騎兵隊のまま |
+| BUILDING_AUSTRIA_COFFEE_HOUSE（建造物のボタン） | `Buttons/Buildings/` | 雑貨商 | 3D は雑貨商のまま |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| 指導者の一枚絵 | oil painting portrait of Empress Maria Theresa of Austria around 1760, stately middle-aged woman with powdered grey hair swept up, small diamond diadem, sky blue silk gown with lace and an ermine mantle, half body, background of a baroque palace hall with a view of formal gardens | ヴィクトリアと見分けられるように、黒い喪服・白いヴェール・小さな王冠の組み合わせにしない |
+| MariaTheresa_Angry | 同じ絵で、眉を寄せ、口を結び、顎を引いて見下ろす | 構図は変えない |
+| 旗・文明のボタン | the double-headed eagle of the Habsburg monarchy with a crown above, a sword in one claw and an orb in the other, simple emblem | 神聖ローマの旗の鷲と見分けられるように、頭を 2 つにし、剣と宝珠を持たせる。旗は白い図柄だけを残す |
+| フサール | a Hungarian hussar of the 1750s on a galloping horse, braided dolman jacket, fur-trimmed pelisse over one shoulder, fur cap, raised curved saber, open plain | |
+| コーヒーハウス | interior of a Viennese coffee house, marble table with a cup of coffee and a glass of water on a small silver tray, bentwood chair, newspaper on a wooden holder, warm light | 新聞に読める文字を入れない |

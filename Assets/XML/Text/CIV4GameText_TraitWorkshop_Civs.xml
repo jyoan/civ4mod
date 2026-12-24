@@ -8084,4 +8084,310 @@
 		<Spanish>Nicosia</Spanish>
 		<Japanese>&#12491;&#12467;&#12471;&#12450;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_AUSTRIA_DESC</Tag>
+		<English>Austrian Empire</English>
+		<French>Austrian Empire</French>
+		<German>Austrian Empire</German>
+		<Italian>Austrian Empire</Italian>
+		<Spanish>Austrian Empire</Spanish>
+		<Japanese>&#12458;&#12540;&#12473;&#12488;&#12522;&#12450;&#24093;&#22269;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_AUSTRIA_SHORT_DESC</Tag>
+		<English>Austria</English>
+		<French>Austria</French>
+		<German>Austria</German>
+		<Italian>Austria</Italian>
+		<Spanish>Austria</Spanish>
+		<Japanese>&#12458;&#12540;&#12473;&#12488;&#12522;&#12450;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_AUSTRIA_ADJECTIVE</Tag>
+		<English>Austrian</English>
+		<French>Austrian</French>
+		<German>Austrian</German>
+		<Italian>Austrian</Italian>
+		<Spanish>Austrian</Spanish>
+		<Japanese>&#12458;&#12540;&#12473;&#12488;&#12522;&#12450;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_AUSTRIA_PEDIA</Tag>
+		<English>Austria began as a border march on the Danube, and it became an empire largely at the altar. The Habsburgs took it over in the thirteenth century. In 1477 Maximilian of Habsburg married the heiress of Burgundy, and his son married a princess of Spain, whose crowns fell to his grandson. In 1515 two of his grandchildren were betrothed in Vienna to the children of the king of Hungary and Bohemia. Eleven years later the young King Louis II of Hungary died in the lost battle of Mohacs against the Ottomans. He had no children, and the Habsburgs claimed both of his crowns. "Let others wage war; you, happy Austria, marry," runs a Latin verse of unknown origin. It was never the whole truth: the claims had to be defended, against the Ottomans, who twice stood before Vienna, against France, and against Prussia. What came out of it was a state of a dozen languages held together by one family, an army and a great many officials. It outlived the Holy Roman Empire, became a double monarchy with Hungary in 1867, and fell apart at the end of the First World War in 1918.</English>
+		<French>Austria began as a border march on the Danube, and it became an empire largely at the altar. The Habsburgs took it over in the thirteenth century. In 1477 Maximilian of Habsburg married the heiress of Burgundy, and his son married a princess of Spain, whose crowns fell to his grandson. In 1515 two of his grandchildren were betrothed in Vienna to the children of the king of Hungary and Bohemia. Eleven years later the young King Louis II of Hungary died in the lost battle of Mohacs against the Ottomans. He had no children, and the Habsburgs claimed both of his crowns. "Let others wage war; you, happy Austria, marry," runs a Latin verse of unknown origin. It was never the whole truth: the claims had to be defended, against the Ottomans, who twice stood before Vienna, against France, and against Prussia. What came out of it was a state of a dozen languages held together by one family, an army and a great many officials. It outlived the Holy Roman Empire, became a double monarchy with Hungary in 1867, and fell apart at the end of the First World War in 1918.</French>
+		<German>Austria began as a border march on the Danube, and it became an empire largely at the altar. The Habsburgs took it over in the thirteenth century. In 1477 Maximilian of Habsburg married the heiress of Burgundy, and his son married a princess of Spain, whose crowns fell to his grandson. In 1515 two of his grandchildren were betrothed in Vienna to the children of the king of Hungary and Bohemia. Eleven years later the young King Louis II of Hungary died in the lost battle of Mohacs against the Ottomans. He had no children, and the Habsburgs claimed both of his crowns. "Let others wage war; you, happy Austria, marry," runs a Latin verse of unknown origin. It was never the whole truth: the claims had to be defended, against the Ottomans, who twice stood before Vienna, against France, and against Prussia. What came out of it was a state of a dozen languages held together by one family, an army and a great many officials. It outlived the Holy Roman Empire, became a double monarchy with Hungary in 1867, and fell apart at the end of the First World War in 1918.</German>
+		<Italian>Austria began as a border march on the Danube, and it became an empire largely at the altar. The Habsburgs took it over in the thirteenth century. In 1477 Maximilian of Habsburg married the heiress of Burgundy, and his son married a princess of Spain, whose crowns fell to his grandson. In 1515 two of his grandchildren were betrothed in Vienna to the children of the king of Hungary and Bohemia. Eleven years later the young King Louis II of Hungary died in the lost battle of Mohacs against the Ottomans. He had no children, and the Habsburgs claimed both of his crowns. "Let others wage war; you, happy Austria, marry," runs a Latin verse of unknown origin. It was never the whole truth: the claims had to be defended, against the Ottomans, who twice stood before Vienna, against France, and against Prussia. What came out of it was a state of a dozen languages held together by one family, an army and a great many officials. It outlived the Holy Roman Empire, became a double monarchy with Hungary in 1867, and fell apart at the end of the First World War in 1918.</Italian>
+		<Spanish>Austria began as a border march on the Danube, and it became an empire largely at the altar. The Habsburgs took it over in the thirteenth century. In 1477 Maximilian of Habsburg married the heiress of Burgundy, and his son married a princess of Spain, whose crowns fell to his grandson. In 1515 two of his grandchildren were betrothed in Vienna to the children of the king of Hungary and Bohemia. Eleven years later the young King Louis II of Hungary died in the lost battle of Mohacs against the Ottomans. He had no children, and the Habsburgs claimed both of his crowns. "Let others wage war; you, happy Austria, marry," runs a Latin verse of unknown origin. It was never the whole truth: the claims had to be defended, against the Ottomans, who twice stood before Vienna, against France, and against Prussia. What came out of it was a state of a dozen languages held together by one family, an army and a great many officials. It outlived the Holy Roman Empire, became a double monarchy with Hungary in 1867, and fell apart at the end of the First World War in 1918.</Spanish>
+		<Japanese>&#12458;&#12540;&#12473;&#12488;&#12522;&#12450;&#12399;&#12489;&#12490;&#12454;&#24029;&#27839;&#12356;&#12398;&#36794;&#22659;&#12398;&#38936;&#22320;&#12392;&#12375;&#12390;&#22987;&#12414;&#12426;&#12289;&#12381;&#12398;&#22810;&#12367;&#12434;&#31085;&#22727;&#12398;&#21069;&#12391;&#25163;&#12395;&#20837;&#12428;&#12390;&#24093;&#22269;&#12395;&#12394;&#12387;&#12383;&#12290;&#12495;&#12503;&#12473;&#12502;&#12523;&#12463;&#23478;&#12364;&#12371;&#12398;&#22320;&#12434;&#24471;&#12383;&#12398;&#12399; 13 &#19990;&#32000;&#12391;&#12354;&#12427;&#12290;1477 &#24180;&#12289;&#12510;&#12463;&#12471;&#12511;&#12522;&#12450;&#12531;&#12364;&#12502;&#12523;&#12468;&#12540;&#12491;&#12517;&#12398;&#22899;&#30456;&#32154;&#20154;&#12392;&#32080;&#23130;&#12375;&#12383;&#12290;&#12381;&#12398;&#24687;&#23376;&#12399;&#12473;&#12506;&#12452;&#12531;&#12398;&#29579;&#22899;&#12392;&#32080;&#23130;&#12375;&#12289;&#12473;&#12506;&#12452;&#12531;&#12398;&#29579;&#20896;&#12399;&#23403;&#12398;&#12418;&#12398;&#12395;&#12394;&#12387;&#12383;&#12290;1515 &#24180;&#12395;&#12399;&#12289;2 &#20154;&#12398;&#23403;&#12364;&#12454;&#12451;&#12540;&#12531;&#12391;&#12289;&#12495;&#12531;&#12460;&#12522;&#12540;&#12392;&#12508;&#12504;&#12511;&#12450;&#12434;&#27835;&#12417;&#12427;&#29579;&#12398;&#23376;&#20379;&#12383;&#12385;&#12392;&#23130;&#32004;&#12375;&#12383;&#12290;11 &#24180;&#24460;&#12289;&#33509;&#12356;&#12495;&#12531;&#12460;&#12522;&#12540;&#29579;&#12521;&#12520;&#12471;&#12517; 2 &#19990;&#12364;&#12289;&#12458;&#12473;&#12510;&#12531;&#24093;&#22269;&#12395;&#25943;&#12428;&#12383;&#12514;&#12495;&#12540;&#12481;&#12398;&#25126;&#12356;&#12391;&#21629;&#12434;&#33853;&#12392;&#12377;&#12290;&#23376;&#12399;&#12394;&#12367;&#12289;&#12495;&#12503;&#12473;&#12502;&#12523;&#12463;&#23478;&#12399; 2 &#12388;&#12398;&#29579;&#20896;&#12434;&#12393;&#12385;&#12425;&#12418;&#33258;&#20998;&#12398;&#12418;&#12398;&#12384;&#12392;&#20027;&#24373;&#12375;&#12383;&#12290;&#12300;&#25126;&#20105;&#12399;&#20182;&#12398;&#32773;&#12395;&#12373;&#12379;&#12390;&#12362;&#12369;&#12290;&#24184;&#12356;&#12394;&#12427;&#12458;&#12540;&#12473;&#12488;&#12522;&#12450;&#12424;&#12289;&#27741;&#12399;&#32080;&#23130;&#12379;&#12424;&#12301;&#8212;&#8212;&#20316;&#32773;&#12398;&#20998;&#12363;&#12425;&#12394;&#12356;&#12521;&#12486;&#12531;&#35486;&#12398;&#35433;&#12399;&#12381;&#12358;&#27468;&#12358;&#12290;&#12418;&#12385;&#12429;&#12435;&#12289;&#12381;&#12428;&#12364;&#12377;&#12409;&#12390;&#12391;&#12399;&#12394;&#12356;&#12290;&#20027;&#24373;&#12399;&#23432;&#12425;&#12394;&#12369;&#12428;&#12400;&#12394;&#12425;&#12394;&#12363;&#12387;&#12383;&#12290;&#20108;&#24230;&#12418;&#12454;&#12451;&#12540;&#12531;&#12398;&#21069;&#12395;&#29694;&#12428;&#12383;&#12458;&#12473;&#12510;&#12531;&#24093;&#22269;&#12363;&#12425;&#12289;&#12501;&#12521;&#12531;&#12473;&#12363;&#12425;&#12289;&#12503;&#12525;&#12452;&#12475;&#12531;&#12363;&#12425;&#12290;&#12381;&#12358;&#12375;&#12390;&#12391;&#12365;&#12354;&#12364;&#12387;&#12383;&#12398;&#12399;&#12289;&#21313;&#12356;&#12367;&#12388;&#12418;&#12398;&#35328;&#33865;&#12364;&#35441;&#12373;&#12428;&#12289;1 &#12388;&#12398;&#23478;&#12392;&#36557;&#38538;&#12289;&#12381;&#12375;&#12390;&#22823;&#21218;&#12398;&#24441;&#20154;&#12364;&#12388;&#12394;&#12366;&#12392;&#12417;&#12427;&#22269;&#12384;&#12387;&#12383;&#12290;&#31070;&#32854;&#12525;&#12540;&#12510;&#24093;&#22269;&#12424;&#12426;&#12418;&#38263;&#12367;&#29983;&#12365;&#12289;1867 &#24180;&#12395;&#12495;&#12531;&#12460;&#12522;&#12540;&#12392;&#12398;&#20108;&#37325;&#24093;&#22269;&#12395;&#12394;&#12426;&#12289;1918 &#24180;&#12289;&#31532;&#19968;&#27425;&#19990;&#30028;&#22823;&#25126;&#12398;&#32066;&#12431;&#12426;&#12395;&#12400;&#12425;&#12400;&#12425;&#12395;&#12394;&#12387;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_MARIA_THERESA</Tag>
+		<English>Maria Theresa</English>
+		<French>Maria Theresa</French>
+		<German>Maria Theresa</German>
+		<Italian>Maria Theresa</Italian>
+		<Spanish>Maria Theresa</Spanish>
+		<Japanese>&#12510;&#12522;&#12450;&#12539;&#12486;&#12524;&#12472;&#12450;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_MARIA_THERESA_PEDIA</Tag>
+		<English>Maria Theresa was twenty-three when her father died in 1740 and left her his lands, an empty treasury and a paper. The paper was the Pragmatic Sanction, in which the courts of Europe had promised to respect the succession of a daughter. Within two months Frederick of Prussia marched into Silesia, and others followed him. In September 1741 the young queen stood before the Hungarian nobles in Pressburg and asked for help. They offered her their lives and their blood. She kept her throne, but not Silesia, and she never forgave its loss. She rebuilt the state to win it back: taxes for the nobles as well, a central administration, a standing army. In 1756 she and her chancellor Kaunitz turned the alliances of Europe upside down and made a friend of France, the enemy of centuries. The Seven Years War that followed did not bring Silesia home. She had sixteen children, and she used them as other rulers use regiments. The youngest daughter went to Versailles in 1770 and is remembered as Marie Antoinette. In 1774 a school law sent all children to school. After the death of her husband in 1765 she wore black until she died in 1780.</English>
+		<French>Maria Theresa was twenty-three when her father died in 1740 and left her his lands, an empty treasury and a paper. The paper was the Pragmatic Sanction, in which the courts of Europe had promised to respect the succession of a daughter. Within two months Frederick of Prussia marched into Silesia, and others followed him. In September 1741 the young queen stood before the Hungarian nobles in Pressburg and asked for help. They offered her their lives and their blood. She kept her throne, but not Silesia, and she never forgave its loss. She rebuilt the state to win it back: taxes for the nobles as well, a central administration, a standing army. In 1756 she and her chancellor Kaunitz turned the alliances of Europe upside down and made a friend of France, the enemy of centuries. The Seven Years War that followed did not bring Silesia home. She had sixteen children, and she used them as other rulers use regiments. The youngest daughter went to Versailles in 1770 and is remembered as Marie Antoinette. In 1774 a school law sent all children to school. After the death of her husband in 1765 she wore black until she died in 1780.</French>
+		<German>Maria Theresa was twenty-three when her father died in 1740 and left her his lands, an empty treasury and a paper. The paper was the Pragmatic Sanction, in which the courts of Europe had promised to respect the succession of a daughter. Within two months Frederick of Prussia marched into Silesia, and others followed him. In September 1741 the young queen stood before the Hungarian nobles in Pressburg and asked for help. They offered her their lives and their blood. She kept her throne, but not Silesia, and she never forgave its loss. She rebuilt the state to win it back: taxes for the nobles as well, a central administration, a standing army. In 1756 she and her chancellor Kaunitz turned the alliances of Europe upside down and made a friend of France, the enemy of centuries. The Seven Years War that followed did not bring Silesia home. She had sixteen children, and she used them as other rulers use regiments. The youngest daughter went to Versailles in 1770 and is remembered as Marie Antoinette. In 1774 a school law sent all children to school. After the death of her husband in 1765 she wore black until she died in 1780.</German>
+		<Italian>Maria Theresa was twenty-three when her father died in 1740 and left her his lands, an empty treasury and a paper. The paper was the Pragmatic Sanction, in which the courts of Europe had promised to respect the succession of a daughter. Within two months Frederick of Prussia marched into Silesia, and others followed him. In September 1741 the young queen stood before the Hungarian nobles in Pressburg and asked for help. They offered her their lives and their blood. She kept her throne, but not Silesia, and she never forgave its loss. She rebuilt the state to win it back: taxes for the nobles as well, a central administration, a standing army. In 1756 she and her chancellor Kaunitz turned the alliances of Europe upside down and made a friend of France, the enemy of centuries. The Seven Years War that followed did not bring Silesia home. She had sixteen children, and she used them as other rulers use regiments. The youngest daughter went to Versailles in 1770 and is remembered as Marie Antoinette. In 1774 a school law sent all children to school. After the death of her husband in 1765 she wore black until she died in 1780.</Italian>
+		<Spanish>Maria Theresa was twenty-three when her father died in 1740 and left her his lands, an empty treasury and a paper. The paper was the Pragmatic Sanction, in which the courts of Europe had promised to respect the succession of a daughter. Within two months Frederick of Prussia marched into Silesia, and others followed him. In September 1741 the young queen stood before the Hungarian nobles in Pressburg and asked for help. They offered her their lives and their blood. She kept her throne, but not Silesia, and she never forgave its loss. She rebuilt the state to win it back: taxes for the nobles as well, a central administration, a standing army. In 1756 she and her chancellor Kaunitz turned the alliances of Europe upside down and made a friend of France, the enemy of centuries. The Seven Years War that followed did not bring Silesia home. She had sixteen children, and she used them as other rulers use regiments. The youngest daughter went to Versailles in 1770 and is remembered as Marie Antoinette. In 1774 a school law sent all children to school. After the death of her husband in 1765 she wore black until she died in 1780.</Spanish>
+		<Japanese>1740 &#24180;&#12395;&#29238;&#12364;&#27515;&#12435;&#12384;&#12392;&#12365;&#12289;&#12510;&#12522;&#12450;&#12539;&#12486;&#12524;&#12472;&#12450;&#12399; 23 &#27507;&#12384;&#12387;&#12383;&#12290;&#27531;&#12373;&#12428;&#12383;&#12398;&#12399;&#12289;&#38936;&#22320;&#12392;&#12289;&#31354;&#12398;&#22269;&#24235;&#12392;&#12289;1 &#26522;&#12398;&#25991;&#26360;&#12391;&#12354;&#12427;&#12290;&#25991;&#26360;&#12399;&#12300;&#22269;&#20107;&#35412;&#26360;&#12301;&#12392;&#12356;&#12356;&#12289;&#12520;&#12540;&#12525;&#12483;&#12497;&#12398;&#23470;&#24311;&#12364;&#12289;&#23064;&#12398;&#30456;&#32154;&#12434;&#35469;&#12417;&#12427;&#12392;&#32004;&#26463;&#12375;&#12383;&#12418;&#12398;&#12384;&#12387;&#12383;&#12290;&#12381;&#12428;&#12363;&#12425; 2 &#12363;&#26376;&#12398;&#12358;&#12385;&#12395;&#12289;&#12503;&#12525;&#12452;&#12475;&#12531;&#12398;&#12501;&#12522;&#12540;&#12489;&#12522;&#12498;&#12364;&#12471;&#12517;&#12524;&#12540;&#12472;&#12456;&#12531;&#12395;&#25915;&#12417;&#36796;&#12415;&#12289;&#12411;&#12363;&#12398;&#22269;&#12293;&#12418;&#32154;&#12356;&#12383;&#12290;1741 &#24180; 9 &#26376;&#12289;&#33509;&#12356;&#22899;&#29579;&#12399;&#12503;&#12524;&#12473;&#12502;&#12523;&#12463;&#12391;&#12495;&#12531;&#12460;&#12522;&#12540;&#12398;&#36020;&#26063;&#12383;&#12385;&#12398;&#21069;&#12395;&#31435;&#12385;&#12289;&#21161;&#12369;&#12434;&#27714;&#12417;&#12383;&#12290;&#36020;&#26063;&#12383;&#12385;&#12399;&#12289;&#21629;&#12392;&#34880;&#12434;&#25447;&#12370;&#12427;&#12392;&#31572;&#12360;&#12383;&#12290;&#29579;&#20301;&#12399;&#23432;&#12428;&#12383;&#12364;&#12289;&#12471;&#12517;&#12524;&#12540;&#12472;&#12456;&#12531;&#12399;&#25147;&#12425;&#12378;&#12289;&#24444;&#22899;&#12399;&#12371;&#12398;&#12371;&#12392;&#12434;&#29983;&#28079;&#35377;&#12373;&#12394;&#12363;&#12387;&#12383;&#12290;&#21462;&#12426;&#36820;&#12377;&#12383;&#12417;&#12395;&#12289;&#22269;&#12434;&#20316;&#12426;&#30452;&#12375;&#12383;&#12290;&#36020;&#26063;&#12363;&#12425;&#12418;&#31246;&#12434;&#21462;&#12426;&#12289;&#34892;&#25919;&#12434;&#20013;&#22830;&#12395;&#38598;&#12417;&#12289;&#24120;&#20633;&#36557;&#12434;&#25972;&#12360;&#12383;&#12290;1756 &#24180;&#12395;&#12399;&#12289;&#23472;&#30456;&#12459;&#12454;&#12491;&#12483;&#12484;&#12392;&#12392;&#12418;&#12395;&#12520;&#12540;&#12525;&#12483;&#12497;&#12398;&#21516;&#30431;&#12434;&#12402;&#12387;&#12367;&#12426;&#36820;&#12375;&#12289;&#20309;&#19990;&#32000;&#12418;&#12398;&#23487;&#25973;&#12501;&#12521;&#12531;&#12473;&#12434;&#21619;&#26041;&#12395;&#12388;&#12369;&#12427;&#12290;&#12384;&#12364;&#12289;&#32154;&#12367;&#19971;&#24180;&#25126;&#20105;&#12391;&#12418;&#12289;&#12471;&#12517;&#12524;&#12540;&#12472;&#12456;&#12531;&#12399;&#25147;&#12425;&#12394;&#12363;&#12387;&#12383;&#12290;&#23376;&#12399; 16 &#20154;&#12290;&#12411;&#12363;&#12398;&#21531;&#20027;&#12364;&#36899;&#38538;&#12434;&#20351;&#12358;&#12424;&#12358;&#12395;&#12289;&#24444;&#22899;&#12399;&#23376;&#20379;&#12383;&#12385;&#12434;&#20351;&#12387;&#12383;&#12290;&#26411;&#12398;&#23064;&#12399; 1770 &#24180;&#12395;&#12532;&#12455;&#12523;&#12469;&#12452;&#12518;&#12408;&#23233;&#12366;&#12289;&#12510;&#12522;&#12540;&#12539;&#12450;&#12531;&#12488;&#12527;&#12493;&#12483;&#12488;&#12398;&#21517;&#12391;&#30693;&#12425;&#12428;&#12390;&#12356;&#12427;&#12290;1774 &#24180;&#12398;&#23398;&#26657;&#20196;&#12399;&#12289;&#12377;&#12409;&#12390;&#12398;&#23376;&#20379;&#12434;&#23398;&#26657;&#12395;&#36890;&#12431;&#12379;&#12383;&#12290;1765 &#24180;&#12395;&#22827;&#12434;&#20129;&#12367;&#12375;&#12390;&#12363;&#12425;&#12399;&#12289;1780 &#24180;&#12395;&#19990;&#12434;&#21435;&#12427;&#12414;&#12391;&#21930;&#26381;&#12391;&#36942;&#12372;&#12375;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_MARIA_THERESA_1</Tag>
+		<English>I am [OUR_NAME]. Do sit down, [CT_NAME]. I have sixteen children, and every one of them has to marry well. Your house and mine are not related yet? No matter. That can be arranged.</English>
+		<French>I am [OUR_NAME]. Do sit down, [CT_NAME]. I have sixteen children, and every one of them has to marry well. Your house and mine are not related yet? No matter. That can be arranged.</French>
+		<German>I am [OUR_NAME]. Do sit down, [CT_NAME]. I have sixteen children, and every one of them has to marry well. Your house and mine are not related yet? No matter. That can be arranged.</German>
+		<Italian>I am [OUR_NAME]. Do sit down, [CT_NAME]. I have sixteen children, and every one of them has to marry well. Your house and mine are not related yet? No matter. That can be arranged.</Italian>
+		<Spanish>I am [OUR_NAME]. Do sit down, [CT_NAME]. I have sixteen children, and every one of them has to marry well. Your house and mine are not related yet? No matter. That can be arranged.</Spanish>
+		<Japanese>[OUR_NAME]&#12391;&#12377;&#12290;&#12393;&#12358;&#12382;&#12362;&#25499;&#12369;&#12395;&#12394;&#12387;&#12390;&#12289;[CT_NAME]&#12290;&#12431;&#12383;&#12367;&#12375;&#12395;&#12399;&#23376;&#12364; 16 &#20154;&#12362;&#12426;&#12414;&#12375;&#12390;&#12397;&#12289;&#12393;&#12398;&#23376;&#12395;&#12418;&#12424;&#12356;&#32257;&#12434;&#35211;&#12388;&#12369;&#12390;&#12420;&#12425;&#12397;&#12400;&#12394;&#12426;&#12414;&#12379;&#12435;&#12290;&#12354;&#12394;&#12383;&#12398;&#23478;&#12392;&#12399;&#12289;&#12414;&#12384;&#35242;&#25114;&#12391;&#12399;&#12354;&#12426;&#12414;&#12379;&#12435;&#12391;&#12375;&#12383;&#12363;&#12375;&#12425;&#12290;&#12372;&#24515;&#37197;&#12394;&#12367;&#12290;&#12377;&#12368;&#12395;&#12289;&#12381;&#12358;&#12394;&#12426;&#12414;&#12377;&#12431;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TU_FELIX_AUSTRIA</Tag>
+		<English>Tu Felix Austria Nube</English>
+		<French>Tu Felix Austria Nube</French>
+		<German>Tu Felix Austria Nube</German>
+		<Italian>Tu Felix Austria Nube</Italian>
+		<Spanish>Tu Felix Austria Nube</Spanish>
+		<Japanese>&#27741;&#12399;&#32080;&#23130;&#12379;&#12424;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TU_FELIX_AUSTRIA_SHORT</Tag>
+		<English>Marriage</English>
+		<French>Marriage</French>
+		<German>Marriage</German>
+		<Italian>Marriage</Italian>
+		<Spanish>Marriage</Spanish>
+		<Japanese>&#23130;&#23035;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MOTHER_OF_THE_REALM</Tag>
+		<English>Mother of the Realm</English>
+		<French>Mother of the Realm</French>
+		<German>Mother of the Realm</German>
+		<Italian>Mother of the Realm</Italian>
+		<Spanish>Mother of the Realm</Spanish>
+		<Japanese>&#22269;&#27597;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MOTHER_OF_THE_REALM_SHORT</Tag>
+		<English>Mother</English>
+		<French>Mother</French>
+		<German>Mother</German>
+		<Italian>Mother</Italian>
+		<Spanish>Mother</Spanish>
+		<Japanese>&#22269;&#27597;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AUSTRIA_HUSSAR</Tag>
+		<English>Hussar</English>
+		<French>Hussar</French>
+		<German>Hussar</German>
+		<Italian>Hussar</Italian>
+		<Spanish>Hussar</Spanish>
+		<Japanese>&#12501;&#12469;&#12540;&#12523;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AUSTRIA_HUSSAR_PEDIA</Tag>
+		<English>The hussars were the light horse of Hungary, raised for the small war on the Ottoman border: scouting, ambush, pursuit, and carrying off whatever could be carried. The Habsburgs took them into their army, and soon every ruler in Europe wanted some, with the same braided jackets, the fur caps and the curved sabers. A hussar was not meant to break a line of infantry. He was meant to be where nobody expected him. In October 1757, in the middle of the Seven Years War, General Andras Hadik rode to Berlin with about 5,100 men, most of them hussars, while the king of Prussia was far away with his army. The city paid a ransom, and the raiders were gone before help arrived. The story goes that Hadik also asked for fine gloves for his empress.</English>
+		<French>The hussars were the light horse of Hungary, raised for the small war on the Ottoman border: scouting, ambush, pursuit, and carrying off whatever could be carried. The Habsburgs took them into their army, and soon every ruler in Europe wanted some, with the same braided jackets, the fur caps and the curved sabers. A hussar was not meant to break a line of infantry. He was meant to be where nobody expected him. In October 1757, in the middle of the Seven Years War, General Andras Hadik rode to Berlin with about 5,100 men, most of them hussars, while the king of Prussia was far away with his army. The city paid a ransom, and the raiders were gone before help arrived. The story goes that Hadik also asked for fine gloves for his empress.</French>
+		<German>The hussars were the light horse of Hungary, raised for the small war on the Ottoman border: scouting, ambush, pursuit, and carrying off whatever could be carried. The Habsburgs took them into their army, and soon every ruler in Europe wanted some, with the same braided jackets, the fur caps and the curved sabers. A hussar was not meant to break a line of infantry. He was meant to be where nobody expected him. In October 1757, in the middle of the Seven Years War, General Andras Hadik rode to Berlin with about 5,100 men, most of them hussars, while the king of Prussia was far away with his army. The city paid a ransom, and the raiders were gone before help arrived. The story goes that Hadik also asked for fine gloves for his empress.</German>
+		<Italian>The hussars were the light horse of Hungary, raised for the small war on the Ottoman border: scouting, ambush, pursuit, and carrying off whatever could be carried. The Habsburgs took them into their army, and soon every ruler in Europe wanted some, with the same braided jackets, the fur caps and the curved sabers. A hussar was not meant to break a line of infantry. He was meant to be where nobody expected him. In October 1757, in the middle of the Seven Years War, General Andras Hadik rode to Berlin with about 5,100 men, most of them hussars, while the king of Prussia was far away with his army. The city paid a ransom, and the raiders were gone before help arrived. The story goes that Hadik also asked for fine gloves for his empress.</Italian>
+		<Spanish>The hussars were the light horse of Hungary, raised for the small war on the Ottoman border: scouting, ambush, pursuit, and carrying off whatever could be carried. The Habsburgs took them into their army, and soon every ruler in Europe wanted some, with the same braided jackets, the fur caps and the curved sabers. A hussar was not meant to break a line of infantry. He was meant to be where nobody expected him. In October 1757, in the middle of the Seven Years War, General Andras Hadik rode to Berlin with about 5,100 men, most of them hussars, while the king of Prussia was far away with his army. The city paid a ransom, and the raiders were gone before help arrived. The story goes that Hadik also asked for fine gloves for his empress.</Spanish>
+		<Japanese>&#12501;&#12469;&#12540;&#12523;&#12399;&#12289;&#12418;&#12392;&#12399;&#12495;&#12531;&#12460;&#12522;&#12540;&#12398;&#36605;&#39438;&#20853;&#12391;&#12354;&#12427;&#12290;&#12458;&#12473;&#12510;&#12531;&#24093;&#22269;&#12392;&#12398;&#22269;&#22659;&#12391;&#32154;&#12367;&#23567;&#12373;&#12394;&#25126;&#20105;&#12398;&#12383;&#12417;&#12395;&#38598;&#12417;&#12425;&#12428;&#12289;&#20597;&#23519;&#12289;&#24453;&#12385;&#20239;&#12379;&#12289;&#36861;&#25731;&#12289;&#12381;&#12375;&#12390;&#36939;&#12409;&#12427;&#12418;&#12398;&#12399;&#20309;&#12391;&#12418;&#25345;&#12385;&#24112;&#12427;&#12371;&#12392;&#12434;&#20181;&#20107;&#12395;&#12375;&#12390;&#12356;&#12383;&#12290;&#12495;&#12503;&#12473;&#12502;&#12523;&#12463;&#23478;&#12364;&#36557;&#12395;&#21462;&#12426;&#20837;&#12428;&#12427;&#12392;&#12289;&#12520;&#12540;&#12525;&#12483;&#12497;&#20013;&#12398;&#21531;&#20027;&#12364;&#12289;&#21516;&#12376;&#39166;&#12426;&#32016;&#12398;&#19978;&#30528;&#12392;&#27611;&#30382;&#12398;&#24125;&#23376;&#12289;&#21453;&#12387;&#12383;&#36557;&#20992;&#12398;&#39438;&#20853;&#12434;&#27442;&#12375;&#12364;&#12387;&#12383;&#12290;&#12501;&#12469;&#12540;&#12523;&#12399;&#12289;&#27497;&#20853;&#12398;&#25126;&#21015;&#12434;&#31361;&#12365;&#30772;&#12427;&#12383;&#12417;&#12398;&#12418;&#12398;&#12391;&#12399;&#12394;&#12356;&#12290;&#35504;&#12418;&#20104;&#24819;&#12375;&#12394;&#12356;&#22580;&#25152;&#12395;&#29694;&#12428;&#12427;&#12383;&#12417;&#12398;&#12418;&#12398;&#12384;&#12387;&#12383;&#12290;&#19971;&#24180;&#25126;&#20105;&#12398;&#12373;&#12394;&#12363;&#12398; 1757 &#24180; 10 &#26376;&#12289;&#12495;&#12487;&#12451;&#12463;&#12539;&#12450;&#12531;&#12489;&#12521;&#12540;&#12471;&#12517;&#23558;&#36557;&#12399;&#12289;&#12501;&#12469;&#12540;&#12523;&#12434;&#20027;&#12392;&#12377;&#12427;&#32004; 5100 &#12398;&#20853;&#12434;&#29575;&#12356;&#12390;&#12505;&#12523;&#12522;&#12531;&#12408;&#20055;&#12426;&#36796;&#12435;&#12384;&#12290;&#12503;&#12525;&#12452;&#12475;&#12531;&#29579;&#12399;&#12289;&#36557;&#12392;&#12392;&#12418;&#12395;&#36960;&#12367;&#12395;&#12356;&#12383;&#12290;&#37117;&#24066;&#12399;&#36523;&#20195;&#37329;&#12434;&#25173;&#12356;&#12289;&#21161;&#12369;&#12364;&#30528;&#12367;&#21069;&#12395;&#12289;&#35186;&#25731;&#32773;&#12383;&#12385;&#12399;&#28040;&#12360;&#12390;&#12356;&#12383;&#12290;&#12495;&#12487;&#12451;&#12463;&#12399;&#22899;&#24093;&#12398;&#12383;&#12417;&#12395;&#12289;&#19978;&#31561;&#12394;&#25163;&#34955;&#12418;&#35201;&#27714;&#12375;&#12383;&#12392;&#20253;&#12360;&#12425;&#12428;&#12390;&#12356;&#12427;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AUSTRIA_HUSSAR_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Hussar[COLOR_REVERT], the Austrian replacement for the [COLOR_UNIT_TEXT]Cavalry[COLOR_REVERT], moves one plot farther and retreats from combat more often. Send it around the enemy to pillage and to catch wounded units and cannons, and to defend an inherited city that is far away.</English>
+		<French>The [COLOR_UNIT_TEXT]Hussar[COLOR_REVERT], the Austrian replacement for the [COLOR_UNIT_TEXT]Cavalry[COLOR_REVERT], moves one plot farther and retreats from combat more often. Send it around the enemy to pillage and to catch wounded units and cannons, and to defend an inherited city that is far away.</French>
+		<German>The [COLOR_UNIT_TEXT]Hussar[COLOR_REVERT], the Austrian replacement for the [COLOR_UNIT_TEXT]Cavalry[COLOR_REVERT], moves one plot farther and retreats from combat more often. Send it around the enemy to pillage and to catch wounded units and cannons, and to defend an inherited city that is far away.</German>
+		<Italian>The [COLOR_UNIT_TEXT]Hussar[COLOR_REVERT], the Austrian replacement for the [COLOR_UNIT_TEXT]Cavalry[COLOR_REVERT], moves one plot farther and retreats from combat more often. Send it around the enemy to pillage and to catch wounded units and cannons, and to defend an inherited city that is far away.</Italian>
+		<Spanish>The [COLOR_UNIT_TEXT]Hussar[COLOR_REVERT], the Austrian replacement for the [COLOR_UNIT_TEXT]Cavalry[COLOR_REVERT], moves one plot farther and retreats from combat more often. Send it around the enemy to pillage and to catch wounded units and cannons, and to defend an inherited city that is far away.</Spanish>
+		<Japanese>[COLOR_UNIT_TEXT]&#12501;&#12469;&#12540;&#12523;[COLOR_REVERT]&#12399;&#12289;[COLOR_UNIT_TEXT]&#39438;&#20853;&#38538;[COLOR_REVERT]&#12398;&#20195;&#12431;&#12426;&#12395;&#12458;&#12540;&#12473;&#12488;&#12522;&#12450;&#12364;&#29983;&#29987;&#12377;&#12427;&#12518;&#12491;&#12483;&#12488;&#12391;&#12377;&#12290;1 &#12479;&#12452;&#12523;&#36960;&#12367;&#12414;&#12391;&#21205;&#12369;&#12289;&#25126;&#38360;&#12363;&#12425;&#25764;&#36864;&#12375;&#12420;&#12377;&#12367;&#12394;&#12387;&#12390;&#12356;&#12414;&#12377;&#12290;&#25973;&#12398;&#24460;&#12429;&#12395;&#22238;&#12426;&#36796;&#12435;&#12391;&#12289;&#26045;&#35373;&#12434;&#30053;&#22890;&#12375;&#12289;&#20663;&#12388;&#12356;&#12383;&#12518;&#12491;&#12483;&#12488;&#12420;&#22823;&#30770;&#12434;&#35186;&#12356;&#12414;&#12375;&#12423;&#12358;&#12290;&#32153;&#25215;&#12375;&#12383;&#36960;&#12367;&#12398;&#37117;&#24066;&#12395;&#39366;&#12369;&#12388;&#12369;&#12427;&#12398;&#12395;&#12418;&#21521;&#12356;&#12390;&#12356;&#12414;&#12377;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AUSTRIA_COFFEE_HOUSE</Tag>
+		<English>Coffee House</English>
+		<French>Coffee House</French>
+		<German>Coffee House</German>
+		<Italian>Coffee House</Italian>
+		<Spanish>Coffee House</Spanish>
+		<Japanese>&#12467;&#12540;&#12498;&#12540;&#12495;&#12454;&#12473;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AUSTRIA_COFFEE_HOUSE_PEDIA</Tag>
+		<English>Every Viennese knows how coffee came to the city. When the Ottoman army fled from its walls in 1683, it left behind sacks of strange beans, and a brave messenger named Kolschitzky, who knew what they were good for, opened the first coffee house. It is a fine story, and it is a legend. The oldest known license, of January 1685, belongs to an Armenian merchant, Johannes Diodato. In the centuries that followed, the coffee house became the second living room of Vienna. For the price of one cup, served with a glass of water, a guest could sit all day, read the newspapers of half of Europe, play chess or billiards, write a book, or plan a revolution. Composers, painters, doctors of the soul and penniless poets had their regular tables, and some had their mail sent there.</English>
+		<French>Every Viennese knows how coffee came to the city. When the Ottoman army fled from its walls in 1683, it left behind sacks of strange beans, and a brave messenger named Kolschitzky, who knew what they were good for, opened the first coffee house. It is a fine story, and it is a legend. The oldest known license, of January 1685, belongs to an Armenian merchant, Johannes Diodato. In the centuries that followed, the coffee house became the second living room of Vienna. For the price of one cup, served with a glass of water, a guest could sit all day, read the newspapers of half of Europe, play chess or billiards, write a book, or plan a revolution. Composers, painters, doctors of the soul and penniless poets had their regular tables, and some had their mail sent there.</French>
+		<German>Every Viennese knows how coffee came to the city. When the Ottoman army fled from its walls in 1683, it left behind sacks of strange beans, and a brave messenger named Kolschitzky, who knew what they were good for, opened the first coffee house. It is a fine story, and it is a legend. The oldest known license, of January 1685, belongs to an Armenian merchant, Johannes Diodato. In the centuries that followed, the coffee house became the second living room of Vienna. For the price of one cup, served with a glass of water, a guest could sit all day, read the newspapers of half of Europe, play chess or billiards, write a book, or plan a revolution. Composers, painters, doctors of the soul and penniless poets had their regular tables, and some had their mail sent there.</German>
+		<Italian>Every Viennese knows how coffee came to the city. When the Ottoman army fled from its walls in 1683, it left behind sacks of strange beans, and a brave messenger named Kolschitzky, who knew what they were good for, opened the first coffee house. It is a fine story, and it is a legend. The oldest known license, of January 1685, belongs to an Armenian merchant, Johannes Diodato. In the centuries that followed, the coffee house became the second living room of Vienna. For the price of one cup, served with a glass of water, a guest could sit all day, read the newspapers of half of Europe, play chess or billiards, write a book, or plan a revolution. Composers, painters, doctors of the soul and penniless poets had their regular tables, and some had their mail sent there.</Italian>
+		<Spanish>Every Viennese knows how coffee came to the city. When the Ottoman army fled from its walls in 1683, it left behind sacks of strange beans, and a brave messenger named Kolschitzky, who knew what they were good for, opened the first coffee house. It is a fine story, and it is a legend. The oldest known license, of January 1685, belongs to an Armenian merchant, Johannes Diodato. In the centuries that followed, the coffee house became the second living room of Vienna. For the price of one cup, served with a glass of water, a guest could sit all day, read the newspapers of half of Europe, play chess or billiards, write a book, or plan a revolution. Composers, painters, doctors of the soul and penniless poets had their regular tables, and some had their mail sent there.</Spanish>
+		<Japanese>&#12467;&#12540;&#12498;&#12540;&#12364;&#12371;&#12398;&#37117;&#24066;&#12395;&#26469;&#12383;&#35441;&#12399;&#12289;&#12454;&#12451;&#12540;&#12531;&#12398;&#20154;&#12394;&#12425;&#35504;&#12391;&#12418;&#30693;&#12387;&#12390;&#12356;&#12427;&#12290;1683 &#24180;&#12289;&#12458;&#12473;&#12510;&#12531;&#24093;&#22269;&#12398;&#36557;&#12364;&#22478;&#22721;&#12398;&#21069;&#12363;&#12425;&#36867;&#12370;&#20986;&#12375;&#12383;&#12392;&#12365;&#12289;&#35211;&#24931;&#12428;&#12394;&#12356;&#35910;&#12398;&#34955;&#12434;&#27531;&#12375;&#12390;&#12356;&#12387;&#12383;&#12290;&#12381;&#12398;&#20351;&#12356;&#36947;&#12434;&#30693;&#12387;&#12390;&#12356;&#12383;&#21191;&#25954;&#12394;&#20253;&#20196;&#12467;&#12523;&#12471;&#12484;&#12461;&#12540;&#12364;&#12289;&#26368;&#21021;&#12398;&#12467;&#12540;&#12498;&#12540;&#12495;&#12454;&#12473;&#12434;&#38283;&#12356;&#12383;&#12289;&#12392;&#12356;&#12358;&#12398;&#12391;&#12354;&#12427;&#12290;&#12424;&#12367;&#12391;&#12365;&#12383;&#35441;&#12384;&#12364;&#12289;&#20253;&#35500;&#12391;&#12354;&#12427;&#12290;&#30693;&#12425;&#12428;&#12390;&#12356;&#12427;&#12356;&#12385;&#12400;&#12435;&#21476;&#12356;&#35377;&#21487;&#12399; 1685 &#24180; 1 &#26376;&#12398;&#12418;&#12398;&#12391;&#12289;&#12450;&#12523;&#12513;&#12491;&#12450;&#20154;&#12398;&#21830;&#20154;&#12520;&#12495;&#12493;&#12473;&#12539;&#12487;&#12451;&#12458;&#12480;&#12540;&#12488;&#12395;&#19982;&#12360;&#12425;&#12428;&#12383;&#12290;&#12381;&#12428;&#12363;&#12425;&#12398;&#25968;&#30334;&#24180;&#12391;&#12289;&#12467;&#12540;&#12498;&#12540;&#12495;&#12454;&#12473;&#12399;&#12454;&#12451;&#12540;&#12531;&#12398;2 &#12388;&#12417;&#12398;&#23621;&#38291;&#12395;&#12394;&#12387;&#12383;&#12290;&#27700;&#12398;&#12464;&#12521;&#12473;&#12434;&#28155;&#12360;&#12383; 1 &#26479;&#12398;&#20516;&#27573;&#12391;&#12289;&#23458;&#12399;&#19968;&#26085;&#20013;&#24231;&#12387;&#12390;&#12356;&#12425;&#12428;&#12383;&#12290;&#12520;&#12540;&#12525;&#12483;&#12497;&#12398;&#21322;&#20998;&#12398;&#26032;&#32862;&#12434;&#35501;&#12415;&#12289;&#12481;&#12455;&#12473;&#12420;&#12499;&#12522;&#12516;&#12540;&#12489;&#12434;&#12375;&#12289;&#26412;&#12434;&#26360;&#12365;&#12289;&#38761;&#21629;&#12434;&#20225;&#12390;&#12427;&#12371;&#12392;&#12418;&#12391;&#12365;&#12383;&#12290;&#20316;&#26354;&#23478;&#12418;&#12289;&#30011;&#23478;&#12418;&#12289;&#24515;&#12398;&#21307;&#32773;&#12418;&#12289;&#25991;&#28961;&#12375;&#12398;&#35433;&#20154;&#12418;&#12289;&#12381;&#12428;&#12382;&#12428;&#27770;&#12414;&#12387;&#12383;&#24109;&#12434;&#25345;&#12385;&#12289;&#25163;&#32025;&#12434;&#12381;&#12371;&#12395;&#23626;&#12369;&#12373;&#12379;&#12427;&#32773;&#12418;&#12356;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AUSTRIA_COFFEE_HOUSE_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Coffee House[COLOR_REVERT], the Austrian replacement for the [COLOR_BUILDING_TEXT]Grocer[COLOR_REVERT], makes one more citizen happy and lets great people appear more often. Build it everywhere: first where your specialists work, then in the cities that you have inherited.</English>
+		<French>The [COLOR_BUILDING_TEXT]Coffee House[COLOR_REVERT], the Austrian replacement for the [COLOR_BUILDING_TEXT]Grocer[COLOR_REVERT], makes one more citizen happy and lets great people appear more often. Build it everywhere: first where your specialists work, then in the cities that you have inherited.</French>
+		<German>The [COLOR_BUILDING_TEXT]Coffee House[COLOR_REVERT], the Austrian replacement for the [COLOR_BUILDING_TEXT]Grocer[COLOR_REVERT], makes one more citizen happy and lets great people appear more often. Build it everywhere: first where your specialists work, then in the cities that you have inherited.</German>
+		<Italian>The [COLOR_BUILDING_TEXT]Coffee House[COLOR_REVERT], the Austrian replacement for the [COLOR_BUILDING_TEXT]Grocer[COLOR_REVERT], makes one more citizen happy and lets great people appear more often. Build it everywhere: first where your specialists work, then in the cities that you have inherited.</Italian>
+		<Spanish>The [COLOR_BUILDING_TEXT]Coffee House[COLOR_REVERT], the Austrian replacement for the [COLOR_BUILDING_TEXT]Grocer[COLOR_REVERT], makes one more citizen happy and lets great people appear more often. Build it everywhere: first where your specialists work, then in the cities that you have inherited.</Spanish>
+		<Japanese>[COLOR_BUILDING_TEXT]&#12467;&#12540;&#12498;&#12540;&#12495;&#12454;&#12473;[COLOR_REVERT]&#12399;&#12289;[COLOR_BUILDING_TEXT]&#38609;&#36008;&#21830;[COLOR_REVERT]&#12398;&#20195;&#12431;&#12426;&#12395;&#12458;&#12540;&#12473;&#12488;&#12522;&#12450;&#12364;&#20316;&#12427;&#24314;&#36896;&#29289;&#12391;&#12377;&#12290;&#24184;&#31119;&#12364; 1 &#12388;&#22679;&#12360;&#12289;&#20553;&#20154;&#12364;&#29983;&#12414;&#12428;&#12420;&#12377;&#12367;&#12394;&#12426;&#12414;&#12377;&#12290;&#12414;&#12378;&#23554;&#38272;&#23478;&#12398;&#12356;&#12427;&#37117;&#24066;&#12395;&#12289;&#27425;&#12395;&#12289;&#32153;&#25215;&#12375;&#12383;&#37117;&#24066;&#12395;&#24314;&#12390;&#12414;&#12375;&#12423;&#12358;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_BUDAPEST</Tag>
+		<English>Budapest</English>
+		<French>Budapest</French>
+		<German>Budapest</German>
+		<Italian>Budapest</Italian>
+		<Spanish>Budapest</Spanish>
+		<Japanese>&#12502;&#12480;&#12506;&#12473;&#12488;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_GRAZ</Tag>
+		<English>Graz</English>
+		<French>Graz</French>
+		<German>Graz</German>
+		<Italian>Graz</Italian>
+		<Spanish>Graz</Spanish>
+		<Japanese>&#12464;&#12521;&#12540;&#12484;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_PRESSBURG</Tag>
+		<English>Pressburg</English>
+		<French>Pressburg</French>
+		<German>Pressburg</German>
+		<Italian>Pressburg</Italian>
+		<Spanish>Pressburg</Spanish>
+		<Japanese>&#12503;&#12524;&#12473;&#12502;&#12523;&#12463;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_LINZ</Tag>
+		<English>Linz</English>
+		<French>Linz</French>
+		<German>Linz</German>
+		<Italian>Linz</Italian>
+		<Spanish>Linz</Spanish>
+		<Japanese>&#12522;&#12531;&#12484;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_MILAN</Tag>
+		<English>Milan</English>
+		<French>Milan</French>
+		<German>Milan</German>
+		<Italian>Milan</Italian>
+		<Spanish>Milan</Spanish>
+		<Japanese>&#12511;&#12521;&#12494;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_TRIESTE</Tag>
+		<English>Trieste</English>
+		<French>Trieste</French>
+		<German>Trieste</German>
+		<Italian>Trieste</Italian>
+		<Spanish>Trieste</Spanish>
+		<Japanese>&#12488;&#12522;&#12456;&#12473;&#12486;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_BRUNN</Tag>
+		<English>Brunn</English>
+		<French>Brunn</French>
+		<German>Brunn</German>
+		<Italian>Brunn</Italian>
+		<Spanish>Brunn</Spanish>
+		<Japanese>&#12502;&#12522;&#12517;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_AGRAM</Tag>
+		<English>Agram</English>
+		<French>Agram</French>
+		<German>Agram</German>
+		<Italian>Agram</Italian>
+		<Spanish>Agram</Spanish>
+		<Japanese>&#12450;&#12464;&#12521;&#12512;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_LEMBERG</Tag>
+		<English>Lemberg</English>
+		<French>Lemberg</French>
+		<German>Lemberg</German>
+		<Italian>Lemberg</Italian>
+		<Spanish>Lemberg</Spanish>
+		<Japanese>&#12524;&#12531;&#12505;&#12523;&#12463;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_KRAKOW</Tag>
+		<English>Krakow</English>
+		<French>Krakow</French>
+		<German>Krakow</German>
+		<Italian>Krakow</Italian>
+		<Spanish>Krakow</Spanish>
+		<Japanese>&#12463;&#12521;&#12463;&#12501;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_LAIBACH</Tag>
+		<English>Laibach</English>
+		<French>Laibach</French>
+		<German>Laibach</German>
+		<Italian>Laibach</Italian>
+		<Spanish>Laibach</Spanish>
+		<Japanese>&#12521;&#12452;&#12496;&#12483;&#12495;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_KLAGENFURT</Tag>
+		<English>Klagenfurt</English>
+		<French>Klagenfurt</French>
+		<German>Klagenfurt</German>
+		<Italian>Klagenfurt</Italian>
+		<Spanish>Klagenfurt</Spanish>
+		<Japanese>&#12463;&#12521;&#12540;&#12466;&#12531;&#12501;&#12523;&#12488;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HERMANNSTADT</Tag>
+		<English>Hermannstadt</English>
+		<French>Hermannstadt</French>
+		<German>Hermannstadt</German>
+		<Italian>Hermannstadt</Italian>
+		<Spanish>Hermannstadt</Spanish>
+		<Japanese>&#12504;&#12523;&#12510;&#12531;&#12471;&#12517;&#12479;&#12483;&#12488;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_TEMESVAR</Tag>
+		<English>Temesvar</English>
+		<French>Temesvar</French>
+		<German>Temesvar</German>
+		<Italian>Temesvar</Italian>
+		<Spanish>Temesvar</Spanish>
+		<Japanese>&#12486;&#12513;&#12471;&#12517;&#12532;&#12449;&#12540;&#12523;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_DEBRECEN</Tag>
+		<English>Debrecen</English>
+		<French>Debrecen</French>
+		<German>Debrecen</German>
+		<Italian>Debrecen</Italian>
+		<Spanish>Debrecen</Spanish>
+		<Japanese>&#12487;&#12502;&#12524;&#12484;&#12455;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_PECS</Tag>
+		<English>Pecs</English>
+		<French>Pecs</French>
+		<German>Pecs</German>
+		<Italian>Pecs</Italian>
+		<Spanish>Pecs</Spanish>
+		<Japanese>&#12506;&#12540;&#12481;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_CZERNOWITZ</Tag>
+		<English>Czernowitz</English>
+		<French>Czernowitz</French>
+		<German>Czernowitz</German>
+		<Italian>Czernowitz</Italian>
+		<Spanish>Czernowitz</Spanish>
+		<Japanese>&#12481;&#12455;&#12523;&#12494;&#12532;&#12451;&#12483;&#12484;</Japanese>
+	</TEXT>
 </Civ4GameText>

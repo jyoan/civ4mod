@@ -135,6 +135,8 @@
 | `Deals`（`bBuyCities`・`iGoldValueModifier`）、`iInflationModifier` | ダレイオス1世 |
 | `Deals`（`bReexport`・`iGoldLimitModifier`）、`BuildingCosts`（企業の本社） | ヴェネツィア |
 | `HireWar`（AI を雇った戦争と、都市の引き渡し） | エンリコ・ダンドロ |
+| `Marriage`（婚姻と、都市の継承） | オーストリア |
+| `TraitGain/OnFriendly`（親密な AI の基本志向） | マリア・テレジア |
 | `NearbyCityCommerce`（研究・文化、首都 2 倍）、`iMinCityRangeChange`、`HealthyCommercePercents`（金） | パカル2世 |
 | `CultureFlip`（`bInstantFlip`・`iRevoltChance`）、`GreatPeopleHurry`（偉大な芸術家） | エカチェリーナ2世 |
 | 固有の社会制度（国有化の置換、`bNoForcedCivics`、`FreeTraits`）、`LockedImprovements`（工房）、`PyOnImprovementChanged`（小屋系・農地 → 工房） | 毛沢東 |
@@ -166,6 +168,8 @@
 | ペドロ2世 | カーニバル（短縮名「祝祭」。2026-12-24）: 人口 8 以上で、怒っている市民も不衛生もない都市は、必ず国王感謝祭を開く（その間は都市の維持費が 0） | `iWeLoveTheKingChance` 100 | 実装済み、ゲームで未確認 `TRAIT_CARNIVAL` |
 | ヴェネツィア（文明。2026-12-24 に追加） | リアルト（短縮名「市場」）: 取引で輸入した資源を、ほかの文明に輸出できる（中継貿易）。AI が 1 回の取引で出す金の上限 2 倍。企業の本社を、偉人なしで、生産力 600 で建設できる（7 社。技術と資源の条件は同じ） | `Deals`（`bReexport`、`iGoldLimitModifier` 100）、`BuildingCosts`（`BUILDING_CORPORATION_1`〜`7` が 600） | 実装済み、ゲームで未確認 `TRAIT_RIALTO` |
 | エンリコ・ダンドロ | 第四回十字軍（短縮名「十字軍」。2026-12-24）: AI は、態度に関係なく、取引で宣戦布告を引き受ける。雇った AI がその戦争で相手から最初に奪った海沿いの都市 1 つが、ヴェネツィアのものになる（守備のユニット 2 体付き） | `HireWar`（`bIgnoreAttitude`、`iMaxCities` 1、`bCoastalOnly`、`iGarrison` 2） | 実装済み、ゲームで未確認 `TRAIT_FOURTH_CRUSADE` |
+| オーストリア（文明。2026-12-24 に追加） | 汝は結婚せよ（短縮名「婚姻」）: 取引で「婚姻」（30 ターン）を結べる。1 つの文明と 1 回だけで、AI は態度が満足以上なら応じる。婚姻中はお互いの態度 +2。満期になると、相手の都市（3 つ以上あるとき。首都は除く）のうち、首都に一番近い 1 つを継承する。婚姻中に相手の AI の首都がほかの勢力に征服されると、残りの都市をすべて継承する。守備のユニットが 1 体ずつ付く。戦争になると、婚姻も継承もなくなる | `Marriage`（`iTurns` 30、`AttitudeThreshold` 満足、`iAttitudeChange` 2、`iMinCities` 3、`iMaxCities` 1、`bExtinction`、`iGarrison` 1） | 実装済み、ゲームで未確認 `TRAIT_TU_FELIX_AUSTRIA` |
+| マリア・テレジア | 国母（短縮名も同じ。2026-12-24）: 態度が親密になった AI から、その指導者と文明の基本志向のうち、持っていないものを 1 つ得る（1 人の AI につき 1 回。失わない） | `TraitGain/OnFriendly`（`bAll` 0） | 実装済み、ゲームで未確認 `TRAIT_MOTHER_OF_THE_REALM` |
 | サラディン | 共存: 占領した都市に国教が広まり寺院が建つ、建物が残りやすい（+50%）。占領しても人口が減らない（2026-11-28） | `Conquest/bStateReligion`、`Conquest/ReligionBuildings`（寺院）、`Conquest/iBuildingSurviveModifier`、`Conquest/bNoPopulationLoss` | 実装済み `TRAIT_COEXISTENCE` |
 | アラブ（文明） | ベドウィン: 騎乗ユニットが砂漠で移動 2 倍・防御 +25%。砂漠のバイアス。2026-11-19 に追加: 石油がゲーム開始時から見え、石油のバイアス（1 つにつき +50%）、石油のタイルの商業 +2、オアシスのタイルの生産 +1・商業 +1（マリの内向きの砂漠経済と分けて、資源とオアシスに寄せた。数値は仮） | 昇進の `TerrainDoubleMoves`・`TerrainDefenses`、`StartBias/Terrains`、`Reveal/Bonuses`・`StartBias/BonusBiases`・`BonusYieldChanges`（石油）、`FeatureEffects/YieldChangeList`（オアシス） | 実装済み `TRAIT_BEDOUIN`（2026-11-27 に下の行の最後の預言者に替えた。XML に残るが誰も持たない） |
 | アラブ（文明） | 最後の預言者（短縮名「預言者」。2026-11-27 にベドウィンから替えた）: 他の文明が残り 2 つの宗教の一方を創始すると、最後の宗教の技術を無償で得て創始する。もう一方の技術も 1 ターン以内に第三の文明が終えそうなら、研究費の高い方を先に奪う。創始した聖地に大預言者 | `bClaimLastReligion`、`PyOnLastReligionClaimed` の `createUnits`（大預言者。偉人の誕生に数えない）。Help に大預言者を手で書く | 実装済み `TRAIT_LAST_PROPHET` |
@@ -252,7 +256,7 @@
 | ルーズヴェルト | 民主主義の兵器廠（短縮名「廠」）: 自国の都市にいるユニットを、行動ボタン「レンドリース」で平和な文明の首都に送る（積み荷も一緒、UnitAI は既定に戻る）。送ったユニットの生産コストの 50% を研究、25% を金として得る。送るたびに相手の態度（取引）+1、+4 まで（2026-11-26。数値は仮。財政難にさせる抜け道は防がない）。2026-12-13 から、相互通行条約を結んだ文明（チームメイトと自分の属国は条約なしで）にだけ、軍事ユニットだけを送れる | `LendLease`（`iResearchPercent` 50・`iGoldPercent` 25・`iAttitudeChange` 1・`bOpenBordersOnly` 1・`bMilitaryOnly` 1） | 実装済み `TRAIT_ARSENAL_OF_DEMOCRACY` |
 | シャカ | 牛の角の陣（短縮名「角」）: 陸上の戦闘ユニットが、攻撃するときは相手の、守るときは自分の周囲にいる自軍の陸上ユニット（戦闘力 1 以上）1 体につき戦闘力 +1%、攻撃側の反対側の 3 タイル（背後）では +2%。1 タイル 10 体まで（横 4 タイルで最大 +40%、背後 3 タイルで +60%、計 +100%）。攻撃側のタイルは数えない。都市の攻撃・防御にも効く（2026-11-26。Civ6 の側面攻撃・支援から） | `FreePromotionSets`（`PROMOTION_BULL_HORNS`。昇進の `ConditionalCombat/Encirclement` 1・2・10。陸上の 8 兵科と `DOMAIN_LAND`） | 実装済み、ゲームで確認済み `TRAIT_BULL_HORNS` |
 | ナポレオン | 大陸軍（短縮名「陸」）: 対仏大同盟 — 自分への態度が「激怒している」AI の文明 1 つにつき全ユニットの戦闘力 +20%、「いらだっている」1 つにつき +10%（上限 +60%。人間・自分のチームは数えない。交戦中かどうかは別に数えない）。大陸軍 — ユニットのままの大将軍と同じタイルにいる白兵戦・騎乗・攻城・銃兵ユニットと、その大将軍自身に昇進「大陸軍」（移動力 +1）（2026-11-26。数値は仮。カリスマ志向の態度 +1 と向きが逆なのは演出として残す） | `FreePromotionSets`（`bFreePromotionAllUnitCombats`）で昇進 `PROMOTION_COALITION`（`ConditionalCombat/AttitudeCombatPercents`）、`StackPromotions`（`UNITCLASS_GREAT_GENERAL` → `PROMOTION_GRANDE_ARMEE`、`bStackUnitsToo`） | 実装済み `TRAIT_GRANDE_ARMEE` |
-| クビライ | 大元ウルス（短縮名「元」）: 戦争で相手の首都を占領すると、相手の基本志向のうち持っていないものから 1 つをランダムに得る。相手を滅ぼすと、持っていない基本志向をすべて得る。ジャムチ（駅伝制）— 全都市の交易路 +1（2026-11-26。設計は 2026-11-25。渡るのは基本志向 11 個だけで、文明志向・指導者固有の志向はクセが強いので渡さない。`TraitGain/OnFriendly` は別の文明のために残す） | `TraitGain/bOnCapitalCapture`、`TraitGain/bOnElimination`、`iTradeRoutes` 1 | 実装済み `TRAIT_YUAN_ULUS` |
+| クビライ | 大元ウルス（短縮名「元」）: 戦争で相手の首都を占領すると、相手の基本志向のうち持っていないものから 1 つをランダムに得る。相手を滅ぼすと、持っていない基本志向をすべて得る。ジャムチ（駅伝制）— 全都市の交易路 +1（2026-11-26。設計は 2026-11-25。渡るのは基本志向 11 個だけで、文明志向・指導者固有の志向はクセが強いので渡さない。`TraitGain/OnFriendly` は別の文明のために残す → 2026-12-24 にマリア・テレジアの「国母」に使った） | `TraitGain/bOnCapitalCapture`、`TraitGain/bOnElimination`、`iTradeRoutes` 1 | 実装済み `TRAIT_YUAN_ULUS` |
 | パカル2世 | 密集する都市国家（短縮名「邦」）: 都市どうしの最低距離 -1（間に 1 マスで建てられる）。余剰の衛生 2 につき、その都市の金 +1（2026-11-26 に 1 につき +1 から下げた。都市数の維持費を払い、狭い都市圏で余る拡張志向の衛生 +2 を生かす）。3 タイル以内にある自分のほかの都市 1 つにつき、その都市の研究 +1・文化 +1、首都では 2 倍（都市を詰めて建てる動機。2026-11-26。設計は 2026-11-25。数値は仮。バビロニアの `HealthyCommercePercents` は研究なので重複としない） | `iMinCityRangeChange` -1、`HealthyCommercePercents`（金 50）、`NearbyCityCommerce`（`iRange` 3・研究 1・文化 1）と、首都の 2 倍の分の `CityEffects`（`bCapital` の項目に同じ `NearbyCityCommerce`） | 実装済み `TRAIT_CITY_STATES` |
 | エカチェリーナ2世 | 啓蒙専制（短縮名「啓」）: ポーランド分割 — 文化で上回った他国の都市は反乱が起きやすく（+100%）、1 回目の反乱で寝返る。エルミタージュ — 都市画面の偉人のプログレスバーをクリックすると、足りない偉人ポイントを 1 ポイントあたり 3 ゴールドで買い、その場で偉大な芸術家が生まれる（1 都市につき 1 ターンに 1 回）。金で芸術家を買い、国境の都市で傑作を使って隣の都市を寝返らせる（スターリンは諜報、ピョートルは技術と分ける。2026-11-26。設計は 2026-11-25。数値は仮） | `CultureFlip`（`bInstantFlip` 1・`iRevoltChance` 100）、`GreatPeopleHurry`（`iGoldPerPoint` 3・`UNITCLASS_ARTIST`） | 実装済み `TRAIT_ENLIGHTENED_ABSOLUTISM` |
 | 毛沢東 | 大躍進（短縮名「進」）: 国有化の代わりに固有の社会制度「大躍進」を採用できる。国有化の効果に加えて工房の生産 +1、決議とスパイによる社会制度の強制を受けない。採用している間は人民公社（短縮名「公社」）を持つ: 小屋・集落・村・町を工房に替えると金（町で大商人の交易任務の平均の 4 分の 1。交易の利益 5 として `(iBaseTrade + iTradeMultiplier × 5) × 速度 / 4`、通常の速度で 375。村 40%・集落 15%・小屋 5%）、農地を工房に替えるとそのタイルの都市に生産（30 × `iTrainPercent`）。工房はほかの施設に変えられず、自分で略奪もできない（敵の略奪は BtS どおり）。都市の将来を売って、いまの工業を買う。共産主義の前は効果がない（承知の上。設計はユーザー、2026-11-25。2026-11-26） | 固有の社会制度 `CIVIC_GREAT_LEAP`（`ReplacedCivic` 国有化、`PrereqOrTraits`、`bNoForcedCivics`、`FreeTraits`）、`LockedImprovements`、`PyOnImprovementChanged` | 実装済み、ゲームで確認済み `TRAIT_GREAT_LEAP`・`TRAIT_PEOPLES_COMMUNE` |
@@ -919,6 +923,35 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
   - 前のブレストの「海の共和国」（他国の都市の商館）・「ドージェ選挙」・ユニットを操作する十字軍の請負（`docs/v2-ideas.md` の評価で見送り）
 - 画像は仮のもの（`docs/graphics-list.md` の X）
 
+#### オーストリアとマリア・テレジア（2026-12-24 に決定。数値は仮）
+
+- ユーザーの問い: 指導者はマリア・テレジアだと思うが、政略結婚の仕組みを Civ4 に落とし込めるか、未使用の XML から逆算して作るか。→ 両方を使った。文明の志向は新しいタグ `Marriage`、指導者の能力は誰も使っていなかった `TraitGain/OnFriendly`
+- ユーザーの決定:
+  - 継承は「満期の 1 都市」と「断絶」の両方
+  - テレジアの能力は「国母」
+  - フサールとコーヒーハウスは、案のとおり
+- Civ5 のオーストリアとの違い: Civ4 には都市国家がなく、都市を金で買うのはダレイオスと重なるので、「時間と友好で都市を継ぐ」形にした。都市が戦わずに手に入る能力はダレイオス・ダンドロ・エカチェリーナに続くが、「断絶」はこの文明だけのもの
+- 組み合わせ: 婚姻の態度 +2 が「親密」への近道になり、国母の基本志向につながる。征服で志向を奪うクビライと対になる
+- 次は Claude の案（ユーザーの確認待ち）:
+  - 基本志向は組織・防衛（パチャクティと同じ組。空いている組は海洋との 3 つだけで、内陸の国に合わない）
+  - 初期技術は農業・採鉱。色は `PLAYERCOLOR_DARK_INDIGO_AND_WHITE`（神聖ローマの諸侯のロンバルディアと同じ）
+  - 都市名は 24。首都はウィーン。ウィーン・プラハ・ザルツブルク・インスブルック・ブリュッセル・オルミュッツ・トリエントは、神聖ローマとも共通（先に建てたほうが使う）
+  - AI の性格はヴィクトリアの複製で、基本の態度 +1、取引で出す金の上限 10%、好きな社会制度は世襲制、フレーバーは文化 5・成長 2
+  - 相手の都市が 3 つ以上のときだけ婚姻でき、継承した都市に守備のユニットが 1 体付く
+  - 相手が人間のときは、断絶は起きない（満期の 1 都市は渡る）
+  - 技術の条件は付けていない。早すぎるようなら、世襲制の技術（君主政治）などのあとに持たせる
+- 婚姻の細かい決まりは `docs/tags/trait-diplomacy.md` の `Marriage`
+- 強さを変えるところ: `iTurns`、`iMaxCities`、`bExtinction`、`AttitudeThreshold`、`iAttitudeChange`
+- 遊び方: 早くから隣人と仲良くし、結べる相手と順に婚姻を結ぶ。強い国に狙われている弱い国は、断絶の見込みがあるので特によい相手。友好を保って親密まで上げれば、基本志向も集まる
+- フサール: 騎兵隊の代わり。移動力 3（2）、撤退率 40%（30%）。戦闘力 15 は同じ
+- コーヒーハウス: 雑貨商の代わり。幸福 +1、偉人の出現率 +25%。金 +25% と資源の衛生は同じ
+- 史実の根拠: 1515 年のウィーンの二重の婚約と、1526 年のモハーチの戦いで子のないハンガリー王が戦死したあとの継承。「汝は結婚せよ」の詩は作者不明で、知られている記録は 17 世紀の後半。テレジアは 1740 年に相続、1741 年にプレスブルクで貴族に助けを求め、1756 年にフランスと同盟、子は 16 人、1774 年に学校令。ハディクのベルリン襲撃は 1757 年 10 月（身代金の額は資料で違うので書かない）。最古のコーヒーハウスの許可は 1685 年で、コルシツキーの話は伝説
+- 採用しなかった案:
+  - テレジア「啓蒙の国母」（余剰の幸福が金と研究になる。`HappyCommercePercents`）、「外交革命」（AI の恨みを帳消しにする）
+  - 前のブレストの「動く宮廷」・ルドルフ2世の「錬金術の宮廷」
+  - ブレストの継承（50 ターンで都市の 3 分の 1、拒むと世界中から態度 -2）。1 回で渡る都市が多すぎるので、1 つと断絶に分けた
+- 画像は仮のもの（`docs/graphics-list.md` の Y）
+
 #### 未決定の小さな点
 
 実装のときに決めればよい。
@@ -1060,6 +1093,12 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_FOURTH_CRUSADE`（第四回十字軍、短縮名「十字軍」） | ダンドロの志向。`HireWar`（`bIgnoreAttitude` 1、`iMaxCities` 1、`bCoastalOnly` 1、`iGarrison` 2）。`Help` はない |
 | `UNIT_VENICE_GREAT_GALLEY`（大ガレー船） | ヴェネツィアの固有の三段櫂船。戦闘力 3、積載 2（陸上）、`iPower` 4。3D とボタンは三段櫂船 |
 | `BUILDING_VENICE_ARSENALE`（アルセナーレ） | ヴェネツィアの固有の乾ドック。前提の技術は羅針盤。3D とボタンは乾ドック |
+| `CIVILIZATION_AUSTRIA`（オーストリア帝国） | 新しい文明（2026-12-24）。神聖ローマの複製で、旗・声・見た目は神聖ローマ。初期技術は農業・採鉱、色は `PLAYERCOLOR_DARK_INDIGO_AND_WHITE`、都市名 24。文明の志向は `TRAIT_TU_FELIX_AUSTRIA` |
+| `LEADER_MARIA_THERESA`（マリア・テレジア） | オーストリアの指導者。AI の性格・絵・外交の音楽はヴィクトリアの複製。好きな社会制度は世襲制、フレーバーは文化 5・成長 2。組織志向・防衛志向・`TRAIT_MOTHER_OF_THE_REALM` |
+| `TRAIT_TU_FELIX_AUSTRIA`（汝は結婚せよ、短縮名「婚姻」） | オーストリアの文明の志向。`Marriage`（`iTurns` 30、`AttitudeThreshold` `ATTITUDE_PLEASED`、`iAttitudeChange` 2、`iMinCities` 3、`iMaxCities` 1、`bExtinction` 1、`iGarrison` 1）。`Help` はない |
+| `TRAIT_MOTHER_OF_THE_REALM`（国母） | マリア・テレジアの志向。`TraitGain/OnFriendly`（`bAll` 0）。`Help` はない |
+| `UNIT_AUSTRIA_HUSSAR`（フサール） | オーストリアの固有の騎兵隊。移動力 3、撤退率 40%、`iPower` 17。3D とボタンは騎兵隊 |
+| `BUILDING_AUSTRIA_COFFEE_HOUSE`（コーヒーハウス） | オーストリアの固有の雑貨商。幸福 +1、偉人の出現率 +25%。3D とボタンは雑貨商 |
 
 ## 確認の記録
 

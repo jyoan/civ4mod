@@ -5710,5 +5710,29 @@
 				<iGarrison>2</iGarrison>
 			</HireWar>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TU_FELIX_AUSTRIA</Type>
+			<Description>TXT_KEY_TRAIT_TU_FELIX_AUSTRIA</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TU_FELIX_AUSTRIA_SHORT</ShortDescription>
+			<Marriage>
+				<iTurns>30</iTurns>
+				<AttitudeThreshold>ATTITUDE_PLEASED</AttitudeThreshold>
+				<iAttitudeChange>2</iAttitudeChange>
+				<iMinCities>3</iMinCities>
+				<iMaxCities>1</iMaxCities>
+				<bExtinction>1</bExtinction>
+				<iGarrison>1</iGarrison>
+			</Marriage>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_MOTHER_OF_THE_REALM</Type>
+			<Description>TXT_KEY_TRAIT_MOTHER_OF_THE_REALM</Description>
+			<ShortDescription>TXT_KEY_TRAIT_MOTHER_OF_THE_REALM_SHORT</ShortDescription>
+			<TraitGain>
+				<OnFriendly>
+					<bAll>0</bAll>
+				</OnFriendly>
+			</TraitGain>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>
