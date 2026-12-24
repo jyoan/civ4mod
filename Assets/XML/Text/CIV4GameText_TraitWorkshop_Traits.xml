@@ -2244,6 +2244,24 @@
 		<Japanese>[ICON_BULLET]AI &#12398;&#23447;&#20027;&#22269;&#12364;&#36039;&#28304;&#12434;&#35201;&#27714;&#12377;&#12427;&#12398;&#12399; %d1 &#12479;&#12540;&#12531;&#12395; 1 &#22238;&#12414;&#12391;&#65288;&#12466;&#12540;&#12512;&#12398;&#36895;&#24230;&#12391;&#22793;&#12431;&#12427;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_NON_AGGRESSION_TURNS</Tag>
+		<English>[ICON_BULLET]Can sign a Non-Aggression Pact in a trade: neither side can declare war on the other for %d1 [NUM1:turn:turns] (scaled by game speed)</English>
+		<French>[ICON_BULLET]Can sign a Non-Aggression Pact in a trade: neither side can declare war on the other for %d1 [NUM1:turn:turns] (scaled by game speed)</French>
+		<German>[ICON_BULLET]Can sign a Non-Aggression Pact in a trade: neither side can declare war on the other for %d1 [NUM1:turn:turns] (scaled by game speed)</German>
+		<Italian>[ICON_BULLET]Can sign a Non-Aggression Pact in a trade: neither side can declare war on the other for %d1 [NUM1:turn:turns] (scaled by game speed)</Italian>
+		<Spanish>[ICON_BULLET]Can sign a Non-Aggression Pact in a trade: neither side can declare war on the other for %d1 [NUM1:turn:turns] (scaled by game speed)</Spanish>
+		<Japanese>[ICON_BULLET]&#22806;&#20132;&#12398;&#21462;&#24341;&#12391;&#12300;&#30456;&#20114;&#19981;&#21487;&#20405;&#26465;&#32004;&#12301;&#12434;&#32080;&#12409;&#12427;: %d1 &#12479;&#12540;&#12531;&#12398;&#38291;&#12289;&#12362;&#20114;&#12356;&#12395;&#23459;&#25126;&#24067;&#21578;&#12391;&#12365;&#12394;&#12356;&#65288;&#12466;&#12540;&#12512;&#12398;&#36895;&#24230;&#12391;&#22793;&#12431;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_PROVOKE_WAR</Tag>
+		<English>[ICON_BULLET]"%s1": in the talk with an AI leader ("Let's discuss something else..."), makes them declare war on this civilization. Not possible while they cannot declare war</English>
+		<French>[ICON_BULLET]"%s1": in the talk with an AI leader ("Let's discuss something else..."), makes them declare war on this civilization. Not possible while they cannot declare war</French>
+		<German>[ICON_BULLET]"%s1": in the talk with an AI leader ("Let's discuss something else..."), makes them declare war on this civilization. Not possible while they cannot declare war</German>
+		<Italian>[ICON_BULLET]"%s1": in the talk with an AI leader ("Let's discuss something else..."), makes them declare war on this civilization. Not possible while they cannot declare war</Italian>
+		<Spanish>[ICON_BULLET]"%s1": in the talk with an AI leader ("Let's discuss something else..."), makes them declare war on this civilization. Not possible while they cannot declare war</Spanish>
+		<Japanese>[ICON_BULLET]&#12300;%s1&#12301;: &#22806;&#20132;&#12398;&#12300;&#35441;&#38988;&#12434;&#22793;&#12360;&#12424;&#12358;...&#12301;&#12391; AI &#12398;&#25351;&#23566;&#32773;&#12395;&#20351;&#12358;&#12392;&#12289;&#12381;&#12398;&#25991;&#26126;&#12364;&#12371;&#12385;&#12425;&#12395;&#23459;&#25126;&#24067;&#21578;&#12377;&#12427;&#65288;&#30456;&#25163;&#12364;&#23459;&#25126;&#24067;&#21578;&#12391;&#12365;&#12394;&#12356;&#38291;&#12399;&#20351;&#12360;&#12394;&#12356;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MISC_FOUNDING_OVERLORD_JOINED</Tag>
 		<English>[COLOR_HIGHLIGHT_TEXT]%s1_leader of %s2_civ has joined the game, and %s3_leader has become its vassal[COLOR_REVERT]</English>
 		<French>[COLOR_HIGHLIGHT_TEXT]%s1_leader of %s2_civ has joined the game, and %s3_leader has become its vassal[COLOR_REVERT]</French>

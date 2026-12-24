@@ -1842,6 +1842,7 @@ enum TradeableItems						// Exposed to Python
 	TRADE_EMBARGO,
 	TRADE_CIVIC,
 	TRADE_RELIGION,
+	TRADE_NON_AGGRESSION,	// iNonAggressionTurns of the traits (added by Trait Workshop). At the end: the saved deals hold the numbers
 
 #ifdef _USRDLL
 	NUM_TRADEABLE_HEADINGS,
@@ -1875,6 +1876,7 @@ enum DiploEventTypes					// Exposed to Python
 	DIPLOEVENT_RESEARCH_TECH,
 	DIPLOEVENT_TARGET_CITY,
 	DIPLOEVENT_MADE_DEMAND_VASSAL,
+	DIPLOEVENT_PROVOKE_WAR,	// ProvokeWar of the traits (added by Trait Workshop)
 
 #ifdef _USRDLL
 	NUM_DIPLOEVENT_TYPES

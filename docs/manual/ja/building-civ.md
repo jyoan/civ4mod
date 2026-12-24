@@ -86,6 +86,27 @@
 </GlobalBuildingExtraCommerces>
 ```
 
+### BuildingInfo/FeatureYieldChanges
+
+- 値: `<FeatureYieldChange>` のリスト。それぞれに `<FeatureType>` と `<YieldChanges>`（食料・生産力・商業の順。負の値も可）。
+- この建物のある都市の都市圏で、その地形の特徴（森林など）のタイルの産出が変わります。元のゲームの `RiverPlotYieldChanges`（川沿いのタイル）と同じ働きで、市民が働いているタイルの分が都市の産出になります。通行できないタイルには効きません。建物が陳腐化すると効かなくなります。
+- タイルが 2 つの都市の都市圏に入るときは、そのタイルを受け持つ都市の建物だけが効きます。志向の `FeatureEffects/YieldChangeList` とは足し算です。
+- AI は、都市圏のその特徴のタイルの数で建物の価値を上げます。AI の労働者が森を伐採するかどうかは変わりません。
+- 説明文は「森林のタイル: +1[生産力]」のように出ます。
+- Python: `CvBuildingInfo.isFeatureYieldChange()`・`getFeatureYieldChange(iFeature, iYield)`、`CyCity.getFeaturePlotYield(eFeature, eYield)`。
+
+```xml
+<FeatureYieldChanges>
+	<FeatureYieldChange>
+		<FeatureType>FEATURE_FOREST</FeatureType>
+		<YieldChanges>
+			<iYield>0</iYield>
+			<iYield>1</iYield>
+		</YieldChanges>
+	</FeatureYieldChange>
+</FeatureYieldChanges>
+```
+
 ### 成長する建物の効果
 
 何かが起きると建物が強くなるタグです。技術を覚えたとき、資源が使えるときに効果が増えます。効果は建物（陳腐化していないもの）1 つにつきで、それぞれ項目のリストを持ちます。ここでの商業は、元のゲームと同じ整数です（1 で商業 +1）。

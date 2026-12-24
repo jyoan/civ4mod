@@ -9867,5 +9867,36 @@
 				</Response>
 			</Responses>
 		</DiplomacyInfo>
+		<!-- ProvokeWar of the traits (added by Trait Workshop) -->
+		<DiplomacyInfo>
+			<Type>AI_DIPLOCOMMENT_PROVOKED_WAR</Type>
+			<Responses>
+				<Response>
+					<Civilizations/>
+					<Leaders/>
+					<Attitudes/>
+					<DiplomacyPowers/>
+					<DiplomacyText>
+						<Text>AI_DIPLO_PROVOKED_WAR_1</Text>
+						<Text>AI_DIPLO_PROVOKED_WAR_2</Text>
+						<Text>AI_DIPLO_PROVOKED_WAR_3</Text>
+					</DiplomacyText>
+				</Response>
+			</Responses>
+		</DiplomacyInfo>
+		<DiplomacyInfo>
+			<Type>USER_DIPLOCOMMENT_PROVOKE_WAR</Type>
+			<Responses>
+				<Response>
+					<Civilizations/>
+					<Leaders/>
+					<Attitudes/>
+					<DiplomacyPowers/>
+					<DiplomacyText>
+						<Text>USER_DIPLO_PROVOKE_WAR_1</Text>
+					</DiplomacyText>
+				</Response>
+			</Responses>
+		</DiplomacyInfo>
 	</DiplomacyInfos>
 </Civ4DiplomacyInfos>

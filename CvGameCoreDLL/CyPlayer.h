@@ -459,6 +459,10 @@ public:
 	bool isInlandCanals();
 	int getGoldInterest();
 	int getDebtLimit();	// added by Trait Workshop
+	int getNonAggressionTurns(int /*PlayerTypes*/ ePlayer);	// added by Trait Workshop
+	bool canProvokeWar(int /*PlayerTypes*/ eTarget);	// added by Trait Workshop
+	void provokeWar(int /*PlayerTypes*/ eTarget);	// added by Trait Workshop
+	std::wstring getProvokeWarOptionKey();	// added by Trait Workshop
 	int getSmuggledBonus(int /*BonusTypes*/ eBonus);	// added by Trait Workshop
 	int getPeaceAngerPercentAnger();
 	int getCultureRangeChange();

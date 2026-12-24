@@ -3564,6 +3564,7 @@ int CvCityAI::AI_buildingValueThreshold(BuildingTypes eBuilding, int iFocusFlags
 					{
 						iTempValue += (kBuilding.getRiverPlotYieldChange(iI) * countNumRiverPlots() * 4);
 					}
+					iTempValue += AI_buildingFeatureYieldValue(eBuilding, (YieldTypes)iI);	// FeatureYieldChanges (added by Trait Workshop)
 					iTempValue += (kBuilding.getGlobalSeaPlotYieldChange(iI) * kOwner.countNumCoastalCities() * 8);
 					iTempValue += (kBuilding.getYieldChange(iI) * 6);
 					iTempValue += ((kBuilding.getYieldModifier(iI) * getBaseYieldRate((YieldTypes)iI)) / 10);
@@ -3640,6 +3641,8 @@ int CvCityAI::AI_buildingValueThreshold(BuildingTypes eBuilding, int iFocusFlags
 					{
 						iValue += (kBuilding.getRiverPlotYieldChange(YIELD_FOOD) * countNumRiverPlots() * 4);
 					}
+
+					iValue += AI_buildingFeatureYieldValue(eBuilding, YIELD_FOOD);	// FeatureYieldChanges (added by Trait Workshop)
 				}
 
 				if (iFocusFlags & BUILDINGFOCUS_PRODUCTION)
@@ -3658,6 +3661,7 @@ int CvCityAI::AI_buildingValueThreshold(BuildingTypes eBuilding, int iFocusFlags
 					{
 						iTempValue += (kBuilding.getRiverPlotYieldChange(YIELD_PRODUCTION) * countNumRiverPlots() * 4);
 					}
+					iTempValue += AI_buildingFeatureYieldValue(eBuilding, YIELD_PRODUCTION);	// FeatureYieldChanges (added by Trait Workshop)
 					if (bProvidesPower && !isPower())
 					{
 						iTempValue += ((getPowerYieldRateModifier(YIELD_PRODUCTION) * getBaseYieldRate(YIELD_PRODUCTION)) / 12);

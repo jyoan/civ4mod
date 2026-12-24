@@ -166,6 +166,8 @@ public:
 	bool isFreeTrade(int /*TeamTypes*/ eIndex);
 	bool isOpenBorders(int /*TeamTypes*/ eIndex);
 	bool isForcePeace(int /*TeamTypes*/ eIndex);
+	int getNonAggressionTurnsLeft(int /*TeamTypes*/ eTeam);	// added by Trait Workshop
+	bool isNonAggressionPact(int /*TeamTypes*/ eTeam);	// added by Trait Workshop
 	bool isVassal(int /*TeamTypes*/ eIndex);
 	void setVassal(int /*TeamTypes*/ eIndex, bool bVassal, bool bCapitulated);
 	void assignVassal(int /*TeamTypes*/ eIndex, bool bSurrender);

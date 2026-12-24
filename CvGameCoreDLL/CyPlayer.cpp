@@ -2037,6 +2037,31 @@ int CyPlayer::getDebtLimit()
 	return m_pPlayer ? m_pPlayer->getDebtLimit() : 0;
 }
 
+// iNonAggressionTurns and ProvokeWar of the traits (added by Trait Workshop)
+int CyPlayer::getNonAggressionTurns(int /*PlayerTypes*/ ePlayer)
+{
+	return (m_pPlayer && ePlayer > NO_PLAYER && ePlayer < MAX_PLAYERS) ? m_pPlayer->getNonAggressionTurns((PlayerTypes)ePlayer) : 0;
+}
+
+bool CyPlayer::canProvokeWar(int /*PlayerTypes*/ eTarget)
+{
+	return (m_pPlayer && eTarget > NO_PLAYER && eTarget < MAX_PLAYERS) ? m_pPlayer->canProvokeWar((PlayerTypes)eTarget) : false;
+}
+
+void CyPlayer::provokeWar(int /*PlayerTypes*/ eTarget)
+{
+	if (m_pPlayer && eTarget > NO_PLAYER && eTarget < MAX_PLAYERS)
+	{
+		m_pPlayer->provokeWar((PlayerTypes)eTarget);
+	}
+}
+
+// The text key of the option of the talk, a wide string as getNameKey (the arguments of the user comments)
+std::wstring CyPlayer::getProvokeWarOptionKey()
+{
+	return m_pPlayer ? CvWString(m_pPlayer->getProvokeWarText(false)) : std::wstring();
+}
+
 // The number of the resource brought home by the missions with SmuggleBonuses (added by Trait Workshop)
 int CyPlayer::getSmuggledBonus(int /*BonusTypes*/ eBonus)
 {

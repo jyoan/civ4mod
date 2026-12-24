@@ -423,6 +423,12 @@ public:
 	int getTributeDemandTurns() const;			// Exposed to Python: scaled by the game speed
 	bool isTributeDemandWaiting() const;		// Exposed to Python
 	void setTributeDemanded();
+	// iNonAggressionTurns and ProvokeWar of the traits (added by Trait Workshop, CvWarDiplomacy.cpp)
+	int getNonAggressionTurns(PlayerTypes ePlayer) const;	// Exposed to Python: of a pact made now, scaled by the game speed
+	bool canSignNonAggression(PlayerTypes ePlayer) const;
+	bool canProvokeWar(PlayerTypes eTarget) const;			// Exposed to Python
+	void provokeWar(PlayerTypes eTarget);					// Exposed to Python
+	const TCHAR* getProvokeWarText(bool bMessage) const;	// Exposed to Python: a text key
 	bool isConquestStateReligion() const;		// Exposed to Python (added by Trait Workshop)
 	bool isConquestReligionBuilding(SpecialBuildingTypes eSpecialBuilding) const;	// Exposed to Python (added by Trait Workshop)
 	bool isNoTechCivic(CivicTypes eCivic) const;	// Exposed to Python (added by Trait Workshop)

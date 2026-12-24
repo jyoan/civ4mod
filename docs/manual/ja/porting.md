@@ -24,7 +24,7 @@ Mod のコードの大部分は、Mod 自身のファイルにあります。自
 | `CvInfoEvents.h`、`CvInfoEvents.cpp` | 建造物・技術・社会制度・宗教・企業・プロジェクト・施設の出来事（建物が完成した、都市を手に入れた、技術を得た、社会制度を採用した、宗教が広まった、施設を作った・略奪したなど）: `Actions` と Python のフック。BtS の関数からは `CvCity::doBuildingEvent`・`CvPlayer::doTechEvent` などを 1 行で呼びます。 |
 | `CvUnitEvents.h`、`CvUnitEvents.cpp` | ユニットの出来事（生まれた、動いた、戦闘に勝ったなど）: ユニットの種類と昇進の `Actions` と Python のフック。BtS の関数からは `CvUnit::doUnitEvent` などを 1 行で呼びます。 |
 | `CvSpellInfo.cpp`、`CvSpells.cpp` | 呪文（FFH2 の仕組み）: Info クラスと呪文の働き。`spell.md` を参照。 |
-| `CvAqueduct.cpp`、`CvBarbarianAllies.cpp`、`CvCityRelocate.cpp`、`CvCivicSlots.cpp`、`CvExcommunication.cpp`、`CvFoundingVassal.cpp`、`CvGreatPeople.cpp`、`CvLabyrinth.cpp`、`CvLendLease.cpp`、`CvMapWrap.cpp`、`CvRegions.cpp`、`CvRevealedPlans.cpp`、`CvRivers.cpp`、`CvSeaStart.cpp`、`CvSmuggling.cpp`、`CvTraitBonuses.cpp`、`CvTunnels.cpp` | 仕組みごとに 1 ファイル（長い水道橋、蛮族との同盟、移動する都市、1 つの制度分野に複数の社会制度、破門と十字軍、最初の都市で生まれる属国と宗主国、偉人、迷宮、ユニットの貸与、つながる地図の端、地域、相手の計画の公開、川を掘る、海からの開始、資源を密輸する諜報任務、志向の資源、トンネル）。各ファイルの先頭のコメントに、中身と、それを動かす関数が書いてあります。 |
+| `CvAqueduct.cpp`、`CvBarbarianAllies.cpp`、`CvCityRelocate.cpp`、`CvCivicSlots.cpp`、`CvExcommunication.cpp`、`CvFoundingVassal.cpp`、`CvGreatPeople.cpp`、`CvLabyrinth.cpp`、`CvLendLease.cpp`、`CvMapWrap.cpp`、`CvRegions.cpp`、`CvRevealedPlans.cpp`、`CvRivers.cpp`、`CvSeaStart.cpp`、`CvSmuggling.cpp`、`CvTraitBonuses.cpp`、`CvTunnels.cpp`、`CvWarDiplomacy.cpp` | 仕組みごとに 1 ファイル（長い水道橋、蛮族との同盟、移動する都市、1 つの制度分野に複数の社会制度、破門と十字軍、最初の都市で生まれる属国と宗主国、偉人、迷宮、ユニットの貸与、つながる地図の端、地域、相手の計画の公開、川を掘る、海からの開始、資源を密輸する諜報任務、志向の資源、トンネル、不可侵条約と開戦の挑発）。各ファイルの先頭のコメントに、中身と、それを動かす関数が書いてあります。 |
 | `CvCityTags.cpp`、`CvCityAITags.cpp`、`CvGameTags.cpp`、`CvGameTextMgrTags.cpp`、`CvInfoTags.cpp`、`CvPlayerTags.cpp`、`CvPlayerAITags.cpp`、`CvPlotTags.cpp`、`CvTeamTags.cpp`、`CvUnitTags.cpp`、`CvUnitAITags.cpp` | Mod が BtS のクラスに足したそのほかの関数。クラスごとに 1 ファイル（タグの getter、効果、説明文、AI の評価値）。 |
 | `CvInfosReadUtils.h`、`CvGameTextMgrUtils.h` | 複数のファイルで共有する補助関数: XML とキャッシュからタグの一覧を読む関数、説明文の部品。 |
 | `CvInfoBlocks.cpp` | Info のクラスの Mod のタグ: 初期値、デストラクタで解放する配列、XML とキャッシュからの読み込み（下の「Info」を参照）。 |
@@ -38,7 +38,7 @@ Mod のコードの大部分は、Mod 自身のファイルにあります。自
 
 ## BtS のファイルの変更
 
-この Mod は BtS のファイルを 78 個変えています。3.0 からは、BtS のファイルにはほかに置けないものだけを残しています。
+この Mod は BtS のファイルを 79 個変えています。3.0 からは、BtS のファイルにはほかに置けないものだけを残しています。
 
 - **ヘッダー:** 新しいメンバーと新しい関数の宣言。多くはクラスの末尾か、関係するメンバーの隣にまとめてあります。
 - **コンストラクタ、`reset()`、デストラクタ:** 新しいメンバーとその配列の初期化。ほとんどのクラスでは呼び出しの 1 行です（「ゲームのクラスのメンバー」と「Info」を参照）。
@@ -70,6 +70,8 @@ exe が使うクラスには、仮想関数を足しておらず、仮想関数�
 |---|---|---|
 | `GameOptionTypes` | `GAMEOPTION_MULTIPLE_PRODUCTION`、`GAMEOPTION_ALWAYS_WAR_AI`、`GAMEOPTION_NO_CIV_TRAITS`、`GAMEOPTION_NO_LEADER_TRAITS` | `CIV4GameOptionInfos.xml` の順序 |
 | `CommandTypes` | `COMMAND_CAST`、`COMMAND_LEND_LEASE` | `CIV4CommandInfos.xml` の順序 |
+| `TradeableItems` | `TRADE_NON_AGGRESSION` | |
+| `DiploEventTypes` | `DIPLOEVENT_PROVOKE_WAR` | |
 | `CivilopediaPageTypes` | `CIVILOPEDIA_PAGE_TRAIT`、`CIVILOPEDIA_PAGE_SPELL` | `CvPediaMain.py` のページの一覧 |
 | `WidgetTypes` | `WIDGET_PEDIA_JUMP_TO_TRAIT`、`WIDGET_PEDIA_JUMP_TO_SPELL` | |
 | `FeatTypes` | `FEAT_GLOBAL_SPELL` | |
@@ -137,7 +139,7 @@ Mod のタグがある Info のクラス（`CvInfos.h` の 17 個: 技術、専�
 
 - **DLL が呼ぶモジュール。** コピーしてください: `EntryPoints\CvTraitInterface.py`（志向のフック）、`EntryPoints\CvHookInterface.py`（ほかの Info のフックと条件）、`EntryPoints\CvSpellInterface.py`（呪文）、`CvHookUtils.py` と `CvHookErrors.py`（式を評価し、間違いを知らせる）・`CvHookGameOptions.py`・`CvHookCalendar.py`・`CvHookTreaty.py`（XML の式が使う共通の関数）。DLL は `EntryPoints\CvScreensInterface.py` の `pediaJumpToTrait` と `pediaJumpToSpell` も呼びます。
 - **新しい画面。** `Screens\CvPediaTrait.py`、`Screens\CvPediaSpell.py`、`Screens\CvPediaTextWrap.py`。そのページを足す `Screens\CvPediaMain.py` と `Screens\CvScreenEnums.py` の変更も必要です。
-- **Mod が変えた BtS のファイル。** 自分の Mod のものと手で合わせてください。多くの変更には「Trait Workshop」のコメントがあります。すべてを見るには、各ファイルを BtS のファイルと比べてください: `CvEventManager.py`（AI 観戦、式の検査）、`CvGameUtils.py`（優先地域の色）、`Screens\CvMainInterface.py`、`Screens\CvCivicsScreen.py`（社会制度の枠）、`Screens\CvTechChooser.py`、`Screens\CvCorporationScreen.py`、`Screens\CvFinanceAdvisor.py`、`Screens\CvVictoryScreen.py`（ゲーム中にプレイヤーが持つ志向）、`Screens\CvWorldBuilderScreen.py`、`Screens\CvPediaCivilization.py`、`Screens\CvPediaLeader.py`。`CvAdvisorUtils.py`、`Screens\CvDomesticAdvisor.py`、`EntryPoints\CvRandomEventInterface.py`、`CvMapGeneratorUtil.py`、`pyHelper\Popup.py` にあるのは Unofficial Patch の修正だけです。
+- **Mod が変えた BtS のファイル。** 自分の Mod のものと手で合わせてください。多くの変更には「Trait Workshop」のコメントがあります。すべてを見るには、各ファイルを BtS のファイルと比べてください: `CvEventManager.py`（AI 観戦、式の検査）、`CvGameUtils.py`（優先地域の色）、`CvDiplomacy.py`（指導者との会話の選択肢）、`Screens\CvMainInterface.py`、`Screens\CvCivicsScreen.py`（社会制度の枠）、`Screens\CvTechChooser.py`、`Screens\CvCorporationScreen.py`、`Screens\CvFinanceAdvisor.py`、`Screens\CvVictoryScreen.py`（ゲーム中にプレイヤーが持つ志向）、`Screens\CvWorldBuilderScreen.py`、`Screens\CvPediaCivilization.py`、`Screens\CvPediaLeader.py`。`CvAdvisorUtils.py`、`Screens\CvDomesticAdvisor.py`、`EntryPoints\CvRandomEventInterface.py`、`CvMapGeneratorUtil.py`、`pyHelper\Popup.py` にあるのは Unofficial Patch の修正だけです。
 - **DLL の Python インターフェース**（`Cy*.cpp`）。BtS のファイルのうち 3 つは MSVC 7.1 の上限に達しているので、この Mod は新しい関数を別のファイルに書いています: `CyPlayerInterface1.cpp` と `CyCityInterface1.cpp`（エラー C1067）の分は `CyPlayerInterface2.cpp` と `CyCityInterface2.cpp` に（`CyPlayerInterface2.cpp` も同じ上限に達したので、その後の分は `CyPlayerInterface3.cpp` に）、`CyInfoInterface3.cpp`（エラー C1204。関数を分けても出ます）の分は `CyInfoInterface4.cpp` にあります。自分の Mod もそこに関数を足していると、同じ上限に達することがあります。
 - `ct.py` は開発中に Python コンソールで使う補助です。組み込みません。
 

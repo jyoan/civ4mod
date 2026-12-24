@@ -262,6 +262,45 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 - 説明文 `TXT_KEY_TRAIT_TRIBUTE_DEMAND_TURNS`。
 - Python: `CvTraitInfo.getTributeDemandTurns`、`CyPlayer.getTributeDemandTurns`（調整後）・`isTributeDemandWaiting`。
 
+## `TraitInfo/iNonAggressionTurns`
+
+- ファイル: `CIV4TraitInfos.xml`（`iTributeDemandTurns` の次）
+- 2026-12-24（ビスマルク）。相互不可侵条約。外交の取引の画面に見出し「条約」と「相互不可侵条約（N ターン）」が増え、結ぶと N ターンの間、どちらの側も宣戦布告できない。
+- 値はターン数（標準の速度。ゲームの速度の `iGrowthPercent` で調整）。1 人の複数の志向の値は足す。片方が志向を持てば結べ、両方が持つときは長い方（`CvPlayer::getNonAggressionTurns(ePlayer)`）。
+- 技術は要らず、出会ったときから結べる（`canTradeWith` にも足したので、ほかに取引できるものがなくても取引の画面が開ける）。
+- 結べないとき（`CvPlayer::canSignNonAggression`）: 戦争中、すでに条約がある、どちらかが属国、同じチーム、開戦も和平も変えられないオプション。
+- 仕組み（`CvWarDiplomacy.cpp`）:
+  - 新しい取引の品目 `TRADE_NON_AGGRESSION`（`TradeableItems` の末尾）。相互通行条約と同じく、両方の側に同時に置かれる（`CvDeal::isDual`）。
+  - 和平条約と同じ「強制和平」（`CvTeam::setForcePeace`）を使う。`canDeclareWar` を通るものすべてに効く: AI の宣戦、参戦の依頼（`TRADE_WAR`）、イベント、十字軍、挑発（`ProvokeWar`）。
+  - 防衛協定の相手が攻撃されても、攻撃した側と条約があれば参戦しない（`CvTeam::declareWar`）。
+  - ほかの品目と一緒に取引しても、条約だけは別の取引（`CvDeal`）になる（`startNonAggression`）。期限が来ると和平条約と同じく自動で消え（`isPeaceDeal`・`verify`）、ほかの品目の取引は残る。
+  - 期限までは、どちらからも破棄できない（`turnsToCancel`）。通商停止（`TRADE_EMBARGO`）や破門の取引の停止でも消えない。
+  - 和平条約と条約が重なったときは、片方が終わっても、もう片方が終わるまで強制和平が続く（`isOtherForcedPeace`）。
+  - どちらかが属国になると消える（`CvTeam::setVassal`）。BtS が `canDeclareWar` を見ずに起こす戦争（宗主国の戦争、決議の戦争など）では、戦争と一緒に消える。
+- セーブ: 取引の中に残る（ターン数は `TradeData::m_iData`）。足したメンバーはない。
+- AI:
+  - 受けるか（`CvTeamAI::AI_nonAggressionTrade`）: 戦争を計画している相手と最大の敵は断る。激怒は断る。不満は、相手の軍事力が自分の 110% 以上なら受ける。用心は、自分の軍事力が相手の 150% を超えるなら断る。満足以上は受ける。計画があるときと、用心で断るときの返事は同じにした（返事から計画が分からないように）。
+  - 取引の価値（`AI_nonAggressionTradeVal`）: 両方の都市の数の合計 × 2。両方の側で同じなので、条約だけなら見返りは要らない。「取引で得た・与えた価値」（態度の「公平な取引」）には数えない。
+  - 自分から持ちかける（`CvPlayerAI::AI_doNonAggressionDiplo`。`AI_doDiplo` の防衛協定の次）: 条約を結べる相手に、1 ターンに 1/20 の確率で。どこかと戦争をしているか計画している、態度が満足以上、相手の軍事力が自分の 110% 以上のどれか。人間には BtS の「取引の提案」の画面で、間隔は防衛協定の `ContactDelay`。
+- 表示: 取引の画面（見出し `TXT_KEY_TRADE_TREATIES`、マウスオーバー `TXT_KEY_TRADE_NON_AGGRESSION`）、取引の一覧、指導者名のツールチップの「あと N ターン」（`CvGameTextMgr::setNonAggressionHelp`）、両方を知るプレイヤーへのメッセージとリプレイ（`TXT_KEY_MISC_NON_AGGRESSION_SIGNED`）。
+- 説明文: `TXT_KEY_TRAIT_NON_AGGRESSION_TURNS`
+- Python: `CvTraitInfo.getNonAggressionTurns()`、`CyPlayer.getNonAggressionTurns(ePlayer)`、`CyTeam.getNonAggressionTurnsLeft(eTeam)`・`isNonAggressionPact(eTeam)`、`TradeableItems.TRADE_NON_AGGRESSION`
+- 検証: `TRAIT_TEST_WAR_DIPLOMACY`
+
+## `TraitInfo/ProvokeWar`（`bProvokeWar`・`OptionText`・`MessageText`）
+
+- ファイル: `CIV4TraitInfos.xml`（`iNonAggressionTurns` の次）
+- 2026-12-24（ビスマルクのエムス電報）。AI の指導者との会話で「話題を変えよう...」の中に選択肢が出て、選ぶとその文明がこちらに宣戦布告する。
+- `bProvokeWar`: 1 で有効。`OptionText`: 選択肢のテキストキー（省略時 `TXT_KEY_USER_DIPLO_PROVOKE_WAR_DEFAULT`）。`MessageText`: 全員に出すメッセージのテキストキー（`%s1` がこのプレイヤー、`%s2` が相手。省略時 `TXT_KEY_MISC_PROVOKED_WAR`）。複数の志向にあるときは、キーを書いた最初の志向のものを使う。
+- 使える相手（`CvPlayer::canProvokeWar`）: 出会っている別のチームの AI。相手が今こちらに宣戦布告できること（`canDeclareWar`）が条件なので、和平条約・貢ぎ物の後の和平・相互不可侵条約の間、戦争中、開戦できないオプションでは選択肢が出ない。人間、属国、蛮族、小文明は不可。自分が属国の間も使えない。
+- 費用も、回数や間隔の制限もない。宣戦の計画は `WARPLAN_LIMITED`（BtS の「要求を断られて宣戦」と同じ）。
+- 宣戦したのは相手なので、BtS の規則がそのまま働く: こちらの防衛協定の相手が参戦し、相手の防衛協定は消え、宣戦した側への態度の悪化（`iDenounceAttitudeChange` も）は相手に付く。相手の属国も参戦する。
+- AI: 志向を持つ AI は、戦争の計画ができて兵が国境を越えるとき、自分から宣戦する代わりにこれを使う（`CvTeamAI::AI_provokeWar`。`CvSelectionGroup::groupDeclareWar` から）。計画の種類（全面戦争など）は残る。使えない相手（人間など）にはふつうに宣戦する。
+- 会話: `CvDiplomacy.py`（BtS のコピーに追記）と `CIV4DiplomacyInfos.xml` の `USER_DIPLOCOMMENT_PROVOKE_WAR`・`AI_DIPLOCOMMENT_PROVOKED_WAR`（相手の台詞 3 つ）。`DIPLOEVENT_PROVOKE_WAR` で全員のマシンに伝わり、`CvPlayer::provokeWar` がもう一度条件を確かめる。
+- 説明文: `TXT_KEY_TRAIT_PROVOKE_WAR`（`%s1` が選択肢の文）
+- Python: `CvTraitInfo.isProvokeWar()`・`getProvokeWarOptionText()`・`getProvokeWarMessageText()`、`CyPlayer.canProvokeWar(eTarget)`・`provokeWar(eTarget)`・`getProvokeWarOptionKey()`
+- 検証: `TRAIT_TEST_WAR_DIPLOMACY`
+
 ## `TraitInfo/Liberation`（`iGreatGenerals`・`iAttitudeChange`）
 
 - ファイル: `CIV4TraitInfos.xml`

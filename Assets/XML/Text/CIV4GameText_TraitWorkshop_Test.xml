@@ -2964,4 +2964,49 @@
 		<Spanish>Test Civic (Secret Technology)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#31192;&#20253;&#12398;&#25216;&#34899;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_WAR_DIPLOMACY</Tag>
+		<English>Test Trait (War Diplomacy)</English>
+		<French>Test Trait (War Diplomacy)</French>
+		<German>Test Trait (War Diplomacy)</German>
+		<Italian>Test Trait (War Diplomacy)</Italian>
+		<Spanish>Test Trait (War Diplomacy)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#38283;&#25126;&#12398;&#22806;&#20132;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_WAR_DIPLOMACY_SHORT</Tag>
+		<English>War Diplomacy</English>
+		<French>War Diplomacy</French>
+		<German>War Diplomacy</German>
+		<Italian>War Diplomacy</Italian>
+		<Spanish>War Diplomacy</Spanish>
+		<Japanese>&#22806;&#20132;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_WAR_DIPLOMACY</Tag>
+		<English>Test Civic (War Diplomacy)</English>
+		<French>Test Civic (War Diplomacy)</French>
+		<German>Test Civic (War Diplomacy)</German>
+		<Italian>Test Civic (War Diplomacy)</Italian>
+		<Spanish>Test Civic (War Diplomacy)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#38283;&#25126;&#12398;&#22806;&#20132;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_WAR_DIPLOMACY_OPTION</Tag>
+		<English>Send the test telegram. (THEY DECLARE WAR)</English>
+		<French>Send the test telegram. (THEY DECLARE WAR)</French>
+		<German>Send the test telegram. (THEY DECLARE WAR)</German>
+		<Italian>Send the test telegram. (THEY DECLARE WAR)</Italian>
+		<Spanish>Send the test telegram. (THEY DECLARE WAR)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38651;&#22577;&#12434;&#36865;&#12427;&#12290;&#65288;&#30456;&#25163;&#12363;&#12425;&#38283;&#25126;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_WAR_DIPLOMACY_MESSAGE</Tag>
+		<English>%s1 has sent the test telegram, and %s2 declares war!</English>
+		<French>%s1 has sent the test telegram, and %s2 declares war!</French>
+		<German>%s1 has sent the test telegram, and %s2 declares war!</German>
+		<Italian>%s1 has sent the test telegram, and %s2 declares war!</Italian>
+		<Spanish>%s1 has sent the test telegram, and %s2 declares war!</Spanish>
+		<Japanese>%s1&#12364;&#26908;&#35388;&#29992;&#12398;&#38651;&#22577;&#12434;&#36865;&#12426;&#12289;%s2&#12364;&#23459;&#25126;&#12434;&#24067;&#21578;&#12375;&#12414;&#12375;&#12383;&#65281;</Japanese>
+	</TEXT>
 </Civ4GameText>

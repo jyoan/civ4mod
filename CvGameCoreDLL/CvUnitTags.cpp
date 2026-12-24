@@ -1195,6 +1195,7 @@ void CvUnit::updatePromotionCounts()
 	m_iCombatPercentInBorders = sumPromotionValues(&CvPromotionInfo::getCombatPercentInBorders);
 	m_iCombatPercentOverseas = sumPromotionValues(&CvPromotionInfo::getCombatPercentOverseas);
 	m_iCombatPercentForeignTerritory = sumPromotionValues(&CvPromotionInfo::getCombatPercentForeignTerritory);
+	m_iFlatlandCombatPercent = sumPromotionValues(&CvPromotionInfo::getFlatlandCombatPercent);
 	m_iOtherReligionCombatPercent = sumPromotionValues(&CvPromotionInfo::getOtherReligionCombatPercent);
 	m_iStateReligionCityAttack = sumPromotionValues(&CvPromotionInfo::getStateReligionCityAttack);
 	m_iConqueredCityAttack = sumPromotionValues(&CvPromotionInfo::getConqueredCityAttack);
@@ -1497,6 +1498,13 @@ int CvUnit::getRevengeCombatModifier(PlayerTypes ePlayer) const
 	}
 
 	return GET_PLAYER(getOwnerINLINE()).isCityConqueredBy(ePlayer) ? m_iRevengeCombatPercent : 0;
+}
+
+// ConditionalCombat/iFlatland of the promotions (added by Trait Workshop): combat % for a battle on pPlot, the plot that is attacked,
+// for both sides as the hills modifiers of BtS
+int CvUnit::getFlatlandCombatModifier(const CvPlot* pPlot) const
+{
+	return ((m_iFlatlandCombatPercent != 0 && pPlot != NULL && pPlot->isOpenFlatland()) ? m_iFlatlandCombatPercent : 0);
 }
 
 // ConditionalCombat/TechGap of the promotions (added by Trait Workshop): combat % against the units of ePlayer when its team knows

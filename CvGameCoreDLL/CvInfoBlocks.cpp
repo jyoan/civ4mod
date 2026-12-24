@@ -193,6 +193,7 @@ void CvPromotionInfo::initTraitWorkshop()
 	m_iCombatPercentOverseas = 0;
 	m_iCombatPercentForeignTerritory = 0;
 	m_iOtherReligionCombatPercent = 0;
+	m_iFlatlandCombatPercent = 0;
 	m_iGoldenAgeAdvantageCombatPercent = 0;
 	m_iStateReligionCityAttack = 0;
 	m_iConqueredCityAttack = 0;
@@ -411,6 +412,7 @@ void CvPromotionInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iCombatPercentInBorders, "iInBorders");
 		pXML->GetChildXmlValByName(&m_iCombatPercentOverseas, "iOverseas");
 		pXML->GetChildXmlValByName(&m_iCombatPercentForeignTerritory, "iForeignTerritory");
+		pXML->GetChildXmlValByName(&m_iFlatlandCombatPercent, "iFlatland");
 		pXML->GetChildXmlValByName(&m_iOtherReligionCombatPercent, "iOtherReligion");
 		pXML->GetChildXmlValByName(&m_iGoldenAgeAdvantageCombatPercent, "iGoldenAgeAdvantage");
 		pXML->GetChildXmlValByName(&m_iStateReligionCityAttack, "iStateReligionCityAttack");
@@ -1021,11 +1023,18 @@ void CvPromotionInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFla
 	{
 		stream->Read(&m_iAIWeight);
 	}
+
+	// uiFlag < 38: cache written before iFlatlandCombatPercent existed
+	m_iFlatlandCombatPercent = 0;
+	if (uiFlag > 37)
+	{
+		stream->Read(&m_iFlatlandCombatPercent);
+	}
 }
 
 void CvPromotionInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag = 37;	// 37: iAIValue of the Actions, 36: iAIWeight, 35: CostCommercePercents, iExperiencePercent, iStealCount, bUpgradeToLoser, 34: iCombatPercentForeignTerritory, 33: CvUnitEvents (the Python hooks and the Actions), 32: Shipwreck, 31: ConditionalCombat/TechGap, 30: Construction, 29: iConqueredCityAttack, 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by Trait Workshop)
+	uint uiFlag = 38;	// 38: iFlatlandCombatPercent, 37: iAIValue of the Actions, 36: iAIWeight, 35: CostCommercePercents, iExperiencePercent, iStealCount, bUpgradeToLoser, 34: iCombatPercentForeignTerritory, 33: CvUnitEvents (the Python hooks and the Actions), 32: Shipwreck, 31: ConditionalCombat/TechGap, 30: Construction, 29: iConqueredCityAttack, 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(m_iExpireChance);
@@ -1146,6 +1155,7 @@ void CvPromotionInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	stream->Write(m_iCombatPromotionStealCount);
 	stream->Write(m_bUpgradeToLoser);
 	stream->Write(m_iAIWeight);
+	stream->Write(m_iFlatlandCombatPercent);
 }
 
 // --- CvUnitInfo
@@ -1650,6 +1660,8 @@ void CvBuildingInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iHealthPercentPerPopulation, "iHealthPercentPerPopulation");
 	m_aGlobalBuildingExtraCommerces.clear();
 	readBuildingChanges(pXML, "GlobalBuildingExtraCommerces", "GlobalBuildingExtraCommerce", "BuildingClassType", "CommerceChanges", BUILDINGCHANGE_SOURCE_TECH, BUILDINGCHANGE_EFFECT_COMMERCE, m_aGlobalBuildingExtraCommerces);
+	m_aFeatureYieldChanges.clear();
+	readBuildingChanges(pXML, "FeatureYieldChanges", "FeatureYieldChange", "FeatureType", "YieldChanges", BUILDINGCHANGE_SOURCE_TECH, BUILDINGCHANGE_EFFECT_YIELD, m_aFeatureYieldChanges);
 	readYieldChanges(pXML, "AngryYieldChanges", &m_piAngryYieldChange);
 	readCommerceChanges(pXML, "AngryCommerceChanges", &m_piAngryCommerceChange);
 	readYieldChanges(pXML, "UnhealthyYieldChanges", &m_piUnhealthyYieldChange);
@@ -1987,11 +1999,21 @@ void CvBuildingInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag
 	{
 		m_kEvents.read(stream, ACTION_OWNER_BUILDING, (uiFlag > 20));
 	}
+
+	// uiFlag < 22: cache written before FeatureYieldChanges existed (added by Trait Workshop)
+	if (uiFlag > 21)
+	{
+		readBuildingChanges(stream, m_aFeatureYieldChanges);
+	}
+	else
+	{
+		m_aFeatureYieldChanges.clear();
+	}
 }
 
 void CvBuildingInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag=21;	// 21: iAIValue of the Actions, 20: CvInfoEvents (the Python hooks and the Actions), 9: FreeTraits, 10: world wonder changes, 11: city prerequisites, 12: city radius prerequisites, 13: civic prerequisites, 14: building changes, 15: changes per population, 16: GlobalBuildingExtraCommerces, 17: changes per angry citizen and per unhealthiness, 18: Python hooks, 19: iBaseFreeUnits (added by Trait Workshop)
+	uint uiFlag=22;	// 22: FeatureYieldChanges, 21: iAIValue of the Actions, 20: CvInfoEvents (the Python hooks and the Actions), 9: FreeTraits, 10: world wonder changes, 11: city prerequisites, 12: city radius prerequisites, 13: civic prerequisites, 14: building changes, 15: changes per population, 16: GlobalBuildingExtraCommerces, 17: changes per angry citizen and per unhealthiness, 18: Python hooks, 19: iBaseFreeUnits (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(GC.getNumUnitCombatInfos(), m_pabUpgradeAnywhereUnitCombat);
@@ -2041,6 +2063,7 @@ void CvBuildingInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	stream->Write(NUM_COMMERCE_TYPES, m_piUnhealthyCommerceChange);
 	stream->Write(m_iBaseFreeUnits);
 	m_kEvents.write(stream);
+	writeBuildingChanges(stream, m_aFeatureYieldChanges);
 }
 
 // --- CvCivilizationInfo

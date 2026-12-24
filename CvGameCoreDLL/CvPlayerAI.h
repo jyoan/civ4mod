@@ -80,6 +80,7 @@ public:
 	void AI_conquerCity(CvCity* pCity);
 	bool AI_isHandOverCity(CvCity* pCity) const;	// added by Trait Workshop
 	void AI_doLendLease();	// added by Trait Workshop
+	void AI_doNonAggressionDiplo(PlayerTypes ePlayer, bool* abContacted);	// added by Trait Workshop (CvWarDiplomacy.cpp)
 
 	bool AI_acceptUnit(CvUnit* pUnit) const;
 	bool AI_captureUnit(UnitTypes eUnit, CvPlot* pPlot) const;

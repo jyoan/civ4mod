@@ -5884,6 +5884,12 @@ int CvPlayerAI::AI_dealVal(PlayerTypes ePlayer, const CLinkList<TradeData>* pLis
 		case TRADE_DEFENSIVE_PACT:
 			iValue += GET_TEAM(getTeam()).AI_defensivePactTradeVal(GET_PLAYER(ePlayer).getTeam());
 			break;
+		case TRADE_NON_AGGRESSION:	// added by Trait Workshop: not in the value of the trade with the player (addTrades)
+			if (!bIgnoreAnnual)
+			{
+				iValue += GET_TEAM(getTeam()).AI_nonAggressionTradeVal(GET_PLAYER(ePlayer).getTeam());
+			}
+			break;
 		case TRADE_PEACE:
 			iValue += GET_TEAM(getTeam()).AI_makePeaceTradeVal(((TeamTypes)(pNode->m_data.m_iData)), GET_PLAYER(ePlayer).getTeam());
 			break;
@@ -12491,6 +12497,8 @@ void CvPlayerAI::AI_doDiplo()
 											}
 										}
 									}
+
+									AI_doNonAggressionDiplo((PlayerTypes)iI, abContacted);	// iNonAggressionTurns of the traits (added by Trait Workshop)
 
 									if (!(GET_PLAYER((PlayerTypes)iI).isHuman()) || (GET_TEAM(getTeam()).getLeaderID() == getID()))
 									{

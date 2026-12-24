@@ -31,6 +31,41 @@
 #include "CvDLLInterfaceIFaceBase.h"
 #include "CvEventReporter.h"
 
+// FeatureYieldChanges of the buildings of the city (added by Trait Workshop): the yield that the plots with eFeature get while the city
+// works them (CvPlot::getBuildingFeatureYieldChange). The buildings with the tag are few, so they are looked up once and the city is
+// asked for them each time. processBuilding brings the plots up to date when such a building comes, goes or becomes obsolete
+int CvCity::getFeaturePlotYield(FeatureTypes eFeature, YieldTypes eYield) const
+{
+	static bool s_bLoaded = false;
+	static std::vector<int> s_aiBuildings;
+	int iYield = 0;
+	int iI;
+
+	if (!s_bLoaded)
+	{
+		for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+		{
+			if (GC.getBuildingInfo((BuildingTypes)iI).isFeatureYieldChange())
+			{
+				s_aiBuildings.push_back(iI);
+			}
+		}
+		s_bLoaded = true;
+	}
+
+	for (iI = 0; iI < (int)s_aiBuildings.size(); iI++)
+	{
+		int iCount = getNumActiveBuilding((BuildingTypes)s_aiBuildings[iI]);
+
+		if (iCount > 0)
+		{
+			iYield += GC.getBuildingInfo((BuildingTypes)s_aiBuildings[iI]).getFeatureYieldChange(eFeature, eYield) * iCount;
+		}
+	}
+
+	return iYield;
+}
+
 // City screen camera: the exe zooms into a city with the define CAMERA_CITY_ZOOM_IN_DISTANCE. A city that can work
 // a plot of its third or fourth ring (radius 3 or 4 and the plot inside its borders) gets
 // CAMERA_CITY_ZOOM_IN_DISTANCE_RADIUS_3 or _RADIUS_4 for its outermost such ring, so that the outer rows are not

@@ -8254,6 +8254,8 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 			}
 		}
 
+		iModifier += getFlatlandCombatModifier(pPlot);	// ConditionalCombat/iFlatland of the promotions (added by Trait Workshop)
+
 		if (pPlot->getFeatureType() != NO_FEATURE)
 		{
 			iExtraModifier = featureDefenseModifier(pPlot->getFeatureType());
@@ -8337,6 +8339,8 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 				pCombatDetails->iHillsAttackModifier = iExtraModifier;
 			}
 		}
+
+		iTempModifier -= pAttacker->getFlatlandCombatModifier(pAttackedPlot);	// ConditionalCombat/iFlatland of the promotions of the attacker (added by Trait Workshop)
 		
 		if (pAttackedPlot->getFeatureType() != NO_FEATURE)
 		{
@@ -11912,6 +11916,7 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue, bool bEvent)
 		m_iCombatPercentInBorders += GC.getPromotionInfo(eIndex).getCombatPercentInBorders() * iChange;
 		m_iCombatPercentOverseas += GC.getPromotionInfo(eIndex).getCombatPercentOverseas() * iChange;
 		m_iCombatPercentForeignTerritory += GC.getPromotionInfo(eIndex).getCombatPercentForeignTerritory() * iChange;	// added by Trait Workshop
+		m_iFlatlandCombatPercent += GC.getPromotionInfo(eIndex).getFlatlandCombatPercent() * iChange;	// added by Trait Workshop
 		m_iOtherReligionCombatPercent += GC.getPromotionInfo(eIndex).getOtherReligionCombatPercent() * iChange;
 		m_iStateReligionCityAttack += GC.getPromotionInfo(eIndex).getStateReligionCityAttack() * iChange;
 		m_iConqueredCityAttack += GC.getPromotionInfo(eIndex).getConqueredCityAttack() * iChange;

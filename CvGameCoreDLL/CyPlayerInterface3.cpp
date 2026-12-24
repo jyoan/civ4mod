@@ -27,6 +27,10 @@ void CyPlayerPythonInterface3(python::class_<CyPlayer>& x)
 		.def("declareIndependence", &CyPlayer::declareIndependence, "bool () - the vassal declares the war of independence on its master now")
 
 		.def("getDebtLimit", &CyPlayer::getDebtLimit, "int () - how far the treasury can go below 0 at the end of a turn without a strike (iDebtTurns of the traits)")
+		.def("getNonAggressionTurns", &CyPlayer::getNonAggressionTurns, "int (int ePlayer) - the turns of a non-aggression pact made now between the two players (iNonAggressionTurns of the traits of either, scaled by the game speed), 0 if neither has the trait")
+		.def("canProvokeWar", &CyPlayer::canProvokeWar, "bool (int eTarget) - if the player can make the AI eTarget declare war on it now (ProvokeWar of the traits)")
+		.def("provokeWar", &CyPlayer::provokeWar, "void (int eTarget) - the AI eTarget declares war on the player if canProvokeWar allows it")
+		.def("getProvokeWarOptionKey", &CyPlayer::getProvokeWarOptionKey, "wstring () - the text key of the option of the talk for ProvokeWar")
 		.def("getSmuggledBonus", &CyPlayer::getSmuggledBonus, "int (int (BonusTypes) eBonus) - the number of the resource brought home by the missions with SmuggleBonuses")
 		;
 }

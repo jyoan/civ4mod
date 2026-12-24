@@ -1523,6 +1523,12 @@ int CyCity::getRiverPlotYield(int /*YieldTypes*/ eIndex)
 	return m_pCity ? m_pCity->getRiverPlotYield((YieldTypes) eIndex) : -1;
 }
 
+// FeatureYieldChanges of the buildings (added by Trait Workshop)
+int CyCity::getFeaturePlotYield(int /*FeatureTypes*/ eFeature, int /*YieldTypes*/ eYield)
+{
+	return (m_pCity && eFeature > NO_FEATURE && eFeature < GC.getNumFeatureInfos() && eYield > NO_YIELD && eYield < NUM_YIELD_TYPES) ? m_pCity->getFeaturePlotYield((FeatureTypes)eFeature, (YieldTypes)eYield) : 0;
+}
+
 int CyCity::getBaseYieldRate(int /*YieldTypes*/ eIndex)
 {
 	return m_pCity ? m_pCity->getBaseYieldRate((YieldTypes)eIndex) : -1;

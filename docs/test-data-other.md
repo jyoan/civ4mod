@@ -169,6 +169,7 @@
 - 複製元: 検証用建物（成長）
 - 前提の志向 `TRAIT_TEST`（2026-11-29 から。AI に作らせないため。ほかの文明で確かめるときは、ワールドビルダーで検証用技術を与える）・費用 20。
 - 持つ間、全都市の兵舎 1 つにつき金 +1、検証用建物（都市圏）1 つにつき研究 +2（`GlobalBuildingExtraCommerces`）。
+- 都市圏の森林のタイルの生産 +2、ジャングルのタイルの食料 +1・商業 +3（`FeatureYieldChanges`。2026-12-24）。森を切るとそのタイルの分が消える。
 - `TECH_WRITING` で陳腐化する（陳腐化で効果が消えることの確認用）
 
 ## `BUILDING_TEST_MISERY` / `BUILDINGCLASS_TEST_MISERY`（検証用建物（怒りの恩恵））
@@ -538,6 +539,7 @@
 - 検証用資源 1 つにつき戦闘力 +1（`BonusAffinities`。白兵戦の A は種類の分と合わせて +2）。
 - 海外で戦闘力 +25%（`ConditionalCombat/iOverseas`）。
 - 他国の領土で戦闘力 +20%（`ConditionalCombat/iForeignTerritory`。2026-12-22）。
+- 平地での戦闘で戦闘力 +35%（`ConditionalCombat/iFlatland`。2026-12-24）。攻撃されたタイルで判定。森林・ジャングル・丘陵のタイルでは付かず、平地の都市では付く。勝率の説明に「平地: +35%」。
 - 国教が違う文明との戦闘で戦闘力 +20%（`ConditionalCombat/iOtherReligion`）、自国の国教が広まった都市への攻撃 +30%（`ConditionalCombat/iStateReligionCityAttack`）。
 - 自国が黄金期のとき、黄金期でない文明との戦闘で戦闘力 +20%（`ConditionalCombat/iGoldenAgeAdvantage`。2026-11-26）。
 - 2026-11-28 の分: 丘陵から攻撃すると +50%（`ConditionalCombat/AttackFromTerrains` の `TERRAIN_HILL`）、森から攻撃すると +25%（`ConditionalCombat/AttackFromFeatures`）。森の丘陵からなら +75%。検証用資源 1 つにつき戦闘力 +10%、最大 +20%（`ConditionalCombat/BonusCombatPercents`・`ConditionalCombat/iBonusCombatMaxPercent`）。相手との厭戦感情が生むはずの不満の割合 1% につき、その相手との戦闘力 +1%、最大 +50%（`ConditionalCombat/iWarWeariness`・`ConditionalCombat/iWarWearinessMax`）。軍事力が自分より上の文明との戦闘力 +20%（`ConditionalCombat/iStrongerEnemy`）。

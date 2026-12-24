@@ -4102,6 +4102,10 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 		GET_TEAM(getTeam()).declareWar(GET_PLAYER(ePlayer).getTeam(), false, WARPLAN_LIMITED);
 		break;
 
+	case DIPLOEVENT_PROVOKE_WAR:	// ProvokeWar of the traits of ePlayer (added by Trait Workshop)
+		GET_PLAYER(ePlayer).provokeWar(getID());
+		break;
+
 	case DIPLOEVENT_CONVERT:
 		AI_changeMemoryCount(ePlayer, MEMORY_ACCEPTED_RELIGION, 1);
 		GET_PLAYER(ePlayer).convert(getStateReligion());
@@ -4248,6 +4252,12 @@ bool CvPlayer::canTradeWith(PlayerTypes eWhoTo) const
 	}
 
 	if (GET_TEAM(getTeam()).isVassalStateTrading() || GET_TEAM(GET_PLAYER(eWhoTo).getTeam()).isVassalStateTrading())
+	{
+		return true;
+	}
+
+	// iNonAggressionTurns of the traits (added by Trait Workshop)
+	if (canSignNonAggression(eWhoTo))
 	{
 		return true;
 	}
@@ -4576,6 +4586,10 @@ bool CvPlayer::canTradeItem(PlayerTypes eWhoTo, TradeData item, bool bTestDenial
 	case TRADE_PEACE_TREATY:
 		return true;
 		break;
+
+	case TRADE_NON_AGGRESSION:	// added by Trait Workshop
+		return canSignNonAggression(eWhoTo);
+		break;
 	}
 
 	return false;
@@ -4650,6 +4664,10 @@ DenialTypes CvPlayer::getTradeDenial(PlayerTypes eWhoTo, TradeData item) const
 
 	case TRADE_PERMANENT_ALLIANCE:
 		return GET_TEAM(getTeam()).AI_permanentAllianceTrade(GET_PLAYER(eWhoTo).getTeam());
+		break;
+
+	case TRADE_NON_AGGRESSION:	// added by Trait Workshop
+		return GET_TEAM(getTeam()).AI_nonAggressionTrade(GET_PLAYER(eWhoTo).getTeam());
 		break;
 
 	case TRADE_PEACE_TREATY:
@@ -21548,6 +21566,13 @@ void CvPlayer::buildTradeTable(PlayerTypes eOtherPlayer, CLinkList<TradeData>& o
 		ourList.insertAtEnd(item);
 	}
 
+	//	Non-aggression pact (added by Trait Workshop)
+	setTradeItem(&item, TRADE_NON_AGGRESSION);
+	if (canTradeItem(eOtherPlayer, item))
+	{
+		ourList.insertAtEnd(item);
+	}
+
 	//	Permanent Alliance
 	setTradeItem(&item, TRADE_PERMANENT_ALLIANCE);
 	if (canTradeItem(eOtherPlayer, item))
@@ -21741,6 +21766,10 @@ bool CvPlayer::getHeadingTradeString(PlayerTypes eOtherPlayer, TradeableItems eI
 	case TRADE_RELIGION:
 		szString = gDLL->getText("TXT_KEY_TRADE_CONVERT");
 		break;
+
+	case TRADE_NON_AGGRESSION:	// added by Trait Workshop
+		szString = gDLL->getText("TXT_KEY_TRADE_TREATIES");
+		break;
 	default:
 		szString.clear();
 		return false;
@@ -21797,6 +21826,9 @@ bool CvPlayer::getItemTradeString(PlayerTypes eOtherPlayer, bool bOffer, bool bS
 		break;
 	case TRADE_PEACE_TREATY:
 		szString = gDLL->getText("TXT_KEY_TRADE_PEACE_TREATY_STRING", GC.getDefineINT("PEACE_TREATY_LENGTH"));
+		break;
+	case TRADE_NON_AGGRESSION:	// added by Trait Workshop: the turns of a deal, or of a pact made now
+		szString = gDLL->getText("TXT_KEY_TRADE_NON_AGGRESSION_STRING", (zTradeData.m_iData > 0) ? zTradeData.m_iData : getNonAggressionTurns(eOtherPlayer));
 		break;
 	case TRADE_TECHNOLOGIES:
 		szString = GC.getTechInfo((TechTypes)zTradeData.m_iData).getDescription();

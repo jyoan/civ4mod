@@ -396,7 +396,7 @@ bool CvDeal::isPeaceDeal() const
 
 	for (pNode = headFirstTradesNode(); (pNode != NULL); pNode = nextFirstTradesNode(pNode))
 	{
-		if (pNode->m_data.m_eItemType == getPeaceItem())
+		if (pNode->m_data.m_eItemType == getPeaceItem() || pNode->m_data.m_eItemType == TRADE_NON_AGGRESSION)	// the pact: added by Trait Workshop
 		{
 			return true;
 		}
@@ -404,7 +404,7 @@ bool CvDeal::isPeaceDeal() const
 
 	for (pNode = headSecondTradesNode(); (pNode != NULL); pNode = nextSecondTradesNode(pNode))
 	{
-		if (pNode->m_data.m_eItemType == getPeaceItem())
+		if (pNode->m_data.m_eItemType == getPeaceItem() || pNode->m_data.m_eItemType == TRADE_NON_AGGRESSION)	// the pact: added by Trait Workshop
 		{
 			return true;
 		}
@@ -892,6 +892,10 @@ bool CvDeal::startTrade(TradeData trade, PlayerTypes eFromPlayer, PlayerTypes eT
 		bSave = true;
 		break;
 
+	case TRADE_NON_AGGRESSION:	// added by Trait Workshop
+		bSave = startNonAggression(trade, eFromPlayer, eToPlayer);
+		break;
+
 	default:
 		FAssert(false);
 		break;
@@ -992,7 +996,11 @@ void CvDeal::endTrade(TradeData trade, PlayerTypes eFromPlayer, PlayerTypes eToP
 		break;
 
 	case TRADE_PEACE_TREATY:
-		GET_TEAM(GET_PLAYER(eFromPlayer).getTeam()).setForcePeace(((TeamTypes)(GET_PLAYER(eToPlayer).getTeam())), false);
+	case TRADE_NON_AGGRESSION:	// added by Trait Workshop: the peace goes on while there is another pact
+		if (!isOtherForcedPeace(GET_PLAYER(eFromPlayer).getTeam(), GET_PLAYER(eToPlayer).getTeam(), (trade.m_eItemType == TRADE_NON_AGGRESSION)))
+		{
+			GET_TEAM(GET_PLAYER(eFromPlayer).getTeam()).setForcePeace(((TeamTypes)(GET_PLAYER(eToPlayer).getTeam())), false);
+		}
 		break;
 
 	default:
@@ -1104,7 +1112,9 @@ bool CvDeal::isCancelable(PlayerTypes eByPlayer, CvWString* pszReason)
 
 int CvDeal::turnsToCancel(PlayerTypes eByPlayer)
 {
-	return (getInitialGameTurn() + GC.getDefineINT("PEACE_TREATY_LENGTH") - GC.getGameINLINE().getGameTurn());
+	int iPactTurns = getNonAggressionTurns();	// added by Trait Workshop: a non-aggression pact has its own number of turns
+
+	return (getInitialGameTurn() + ((iPactTurns > 0) ? iPactTurns : GC.getDefineINT("PEACE_TREATY_LENGTH")) - GC.getGameINLINE().getGameTurn());
 }
 
 // static
@@ -1119,6 +1129,7 @@ bool CvDeal::isAnnual(TradeableItems eItem)
 	case TRADE_OPEN_BORDERS:
 	case TRADE_DEFENSIVE_PACT:
 	case TRADE_PERMANENT_ALLIANCE:
+	case TRADE_NON_AGGRESSION:	// added by Trait Workshop
 		return true;
 		break;
 	}
@@ -1134,6 +1145,7 @@ bool CvDeal::isDual(TradeableItems eItem, bool bExcludePeace)
 	case TRADE_OPEN_BORDERS:
 	case TRADE_DEFENSIVE_PACT:
 	case TRADE_PERMANENT_ALLIANCE:
+	case TRADE_NON_AGGRESSION:	// added by Trait Workshop
 		return true;
 	case TRADE_PEACE_TREATY:
 		return (!bExcludePeace);
@@ -1151,6 +1163,7 @@ bool CvDeal::hasData(TradeableItems eItem)
 		eItem != TRADE_OPEN_BORDERS &&
 		eItem != TRADE_DEFENSIVE_PACT &&
 		eItem != TRADE_PERMANENT_ALLIANCE &&
+		eItem != TRADE_NON_AGGRESSION &&	// added by Trait Workshop
 		eItem != TRADE_PEACE_TREATY);
 }
 

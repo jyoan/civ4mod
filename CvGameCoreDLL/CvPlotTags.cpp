@@ -573,6 +573,13 @@ TerrainTypes CvPlot::getShapeTerrain() const
 	return NO_TERRAIN;
 }
 
+// ConditionalCombat/iFlatland of the promotions (added by Trait Workshop): flat land (no hill, mountain or water) without a feature
+// that gives a defense bonus, as the forest and the jungle do. A city on flat land is one too
+bool CvPlot::isOpenFlatland() const
+{
+	return (isFlatlands() && (getFeatureType() == NO_FEATURE || GC.getFeatureInfo(getFeatureType()).getDefenseModifier() <= 0));
+}
+
 // The plot has the improvement, or one that replaces it (ReplacedImprovement; added by Trait Workshop)
 bool CvPlot::isImprovementOrReplacing(ImprovementTypes eImprovement) const
 {
@@ -869,6 +876,27 @@ ImprovementLimitTypes CvPlot::getImprovementLimit(ImprovementTypes eImprovement,
 	}
 
 	return NO_IMPROVEMENT_LIMIT;
+}
+
+// calculateYield: FeatureYieldChanges of the buildings of the city that works the plot (added by Trait Workshop), with the conditions
+// of RiverPlotYieldChanges
+int CvPlot::getBuildingFeatureYieldChange(YieldTypes eYield, bool bDisplay) const
+{
+	CvCity* pWorkingCity;
+
+	if (getFeatureType() == NO_FEATURE || isImpassable())
+	{
+		return 0;
+	}
+
+	pWorkingCity = getWorkingCity();
+
+	if (pWorkingCity == NULL || (bDisplay && !pWorkingCity->isRevealed(GC.getGameINLINE().getActiveTeam(), false)))
+	{
+		return 0;
+	}
+
+	return pWorkingCity->getFeaturePlotYield(getFeatureType(), eYield);
 }
 
 // TerrainYieldChanges / FeatureYieldChanges / RiverPlotYieldChanges of ePlayer's traits

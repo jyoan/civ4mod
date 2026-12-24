@@ -523,6 +523,13 @@
 	<ElementType name="GlobalBuildingExtraCommerces" content="eltOnly">
 		<element type="GlobalBuildingExtraCommerce" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="FeatureYieldChange" content="eltOnly">
+		<element type="FeatureType"/>
+		<element type="YieldChanges"/>
+	</ElementType>
+	<ElementType name="FeatureYieldChanges" content="eltOnly">
+		<element type="FeatureYieldChange" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="iPlotRadius" content="textOnly" dt:type="int"/>
 	<ElementType name="PlotRadiusCultureLevel" content="textOnly"/>
 	<ElementType name="iNewCityPopulation" content="textOnly" dt:type="int"/>
@@ -1024,6 +1031,7 @@
 		<element type="iHappinessPercentPerPopulation" minOccurs="0"/>
 		<element type="iHealthPercentPerPopulation" minOccurs="0"/>
 		<element type="GlobalBuildingExtraCommerces" minOccurs="0"/>
+		<element type="FeatureYieldChanges" minOccurs="0"/>
 		<element type="AngryYieldChanges" minOccurs="0"/>
 		<element type="AngryCommerceChanges" minOccurs="0"/>
 		<element type="UnhealthyYieldChanges" minOccurs="0"/>

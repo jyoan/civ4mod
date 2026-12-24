@@ -1,6 +1,6 @@
 # Trait tags: diplomacy
 
-Tags this mod adds to `TraitInfo` in `CIV4TraitInfos.xml` (the schema is `CIV4CivilizationsSchema.xml`) about the attitude of the AI, information about other civilizations, espionage before the first contact, vassals, trade, lending units and the resolutions of the Apostolic Palace and the United Nations. Every tag is optional and a tag you leave out is 0, false, or an empty list. Write the tags in the order of the schema. The common rules of the trait chapters (the values of all the traits are added up) are the same as in `trait-economy.md`.
+Tags this mod adds to `TraitInfo` in `CIV4TraitInfos.xml` (the schema is `CIV4CivilizationsSchema.xml`) about the attitude of the AI, information about other civilizations, espionage before the first contact, vassals, trade, lending units, non-aggression pacts, the start of wars and the resolutions of the Apostolic Palace and the United Nations. Every tag is optional and a tag you leave out is 0, false, or an empty list. Write the tags in the order of the schema. The common rules of the trait chapters (the values of all the traits are added up) are the same as in `trait-economy.md`.
 
 Other diplomacy tags are in other chapters: `iAttitudeChange` and `PeaceAnger` in `trait-rules.md`, `Reveal/Bonuses` in `trait-territory.md`, the trade abilities (`bTechTrading` and so on) in the node `Abilities` of `trait-rules.md`, and espionage in `espionage.md`.
 
@@ -238,6 +238,51 @@ A node with three tags that show the inside of other civilizations in the toolti
 - The last turn of a demand is saved. The contents of the demand, and the declaration of war when it is refused, are as in the base game.
 - The text shows a line for it.
 - Python: `CvTraitInfo.getTributeDemandTurns()`, `CyPlayer.getTributeDemandTurns()` (after the adjustment), `isTributeDemandWaiting()`.
+
+## War and peace
+
+### TraitInfo/iNonAggressionTurns
+
+- Value: int (turns), at normal speed. It is adjusted by `iGrowthPercent` of the game speed. Without it 0, and the player cannot make the pact.
+- The player can sign a "Non-Aggression Pact" with another civilization in a trade. For that number of turns neither side can declare war on the other. The trade screen shows "Non-Aggression Pact (20 Turns)" under the heading "Treaties". As with Open Borders, it is put on both sides at once.
+- One side with the trait is enough. If both have it, the longer pact counts.
+- It needs no technology and is possible from the first contact. It is not possible during a war, while there is a pact already, if one of the two is a vassal, within a team, or with a game option that forbids changing war and peace.
+- It works as the peace treaty of the base game, so everything that asks whether war can be declared keeps to it (the AI, a request to join a war, events, crusades, `ProvokeWar` and so on). When a civilization with a defensive pact is attacked, its partner does not join the war if it has a non-aggression pact with the attacker.
+- The pact ends by itself when its turns are over, and can then be signed again. Until then neither side can cancel it. Traded together with other items, the pact becomes a deal of its own, so the other items stay when it ends.
+- The pact ends when one side becomes the vassal of another civilization. The wars that the base game starts without asking whether war can be declared (for example a vassal that joins the war of its master) are not stopped, and end the pact too.
+- **AI:** attitude and military power decide whether the AI accepts. Pleased or better: it accepts. Cautious: it refuses only if its power is more than 1.5 times the power of the other side. Annoyed: it accepts only if the power of the other side is at least 1.1 times its own. Furious: it refuses. It also refuses its worst enemy and anyone it plans a war against. The AI may offer the pact itself (chance of 1/20 per turn) if it is at war or plans a war somewhere, if it is Pleased or better, or if the power of the other side is at least 1.1 times its own.
+- The tooltip of the leader name shows "Non-Aggression Pact: 12 turns left". The players who know both civilizations get a message when a pact is signed.
+- The text shows a line for it.
+- Python: `CvTraitInfo.getNonAggressionTurns()`, `CyPlayer.getNonAggressionTurns(ePlayer)` (the turns of a pact signed now), `CyTeam.getNonAggressionTurnsLeft(eTeam)`, `isNonAggressionPact(eTeam)`. The item of a trade is `TradeableItems.TRADE_NON_AGGRESSION`.
+
+```xml
+<iNonAggressionTurns>20</iNonAggressionTurns>
+```
+
+### TraitInfo/ProvokeWar
+
+The player can provoke an AI civilization into declaring war. A node with three tags:
+
+| Tag | Meaning |
+|---|---|
+| `bProvokeWar` | 1 turns it on. |
+| `OptionText` | The text key of the option in the talk. Without it "Provoke them into war. (THEY DECLARE WAR)". |
+| `MessageText` | The text key of the message shown when war is declared. `%s1` is the name of the player and `%s2` the name of the other side. Without it "... has provoked ... into a declaration of war!". |
+
+- The option appears in the talk with an AI leader, after "Let's discuss something else...". When it is chosen, that civilization declares war on the player at once. It costs nothing and can be used as often as it appears.
+- The other side declared the war, so the rules of the base game apply to it: the partners of the player with a defensive pact join the war, the defensive pacts of the other side are canceled, and the loss of attitude for declaring a war falls on the other side. The vassals of the other side join it.
+- The option does not appear while the other side cannot declare war (during a peace treaty or a non-aggression pact, when already at war, and so on). It cannot be used on human players, vassals or barbarians, nor while the player is a vassal.
+- **AI:** an AI with the trait uses it when it starts a war, instead of declaring war itself. On those it cannot provoke (humans, for example) it declares war as usual.
+- The text shows a line that begins with `OptionText`.
+- Python: `CvTraitInfo.isProvokeWar()`, `getProvokeWarOptionText()`, `getProvokeWarMessageText()`, `CyPlayer.canProvokeWar(eTarget)`, `provokeWar(eTarget)`, `getProvokeWarOptionKey()`.
+
+```xml
+<ProvokeWar>
+	<bProvokeWar>1</bProvokeWar>
+	<OptionText>TXT_KEY_TRAIT_EXAMPLE_INSULT</OptionText>
+	<MessageText>TXT_KEY_TRAIT_EXAMPLE_INSULT_MESSAGE</MessageText>
+</ProvokeWar>
+```
 
 ## Resolutions (Apostolic Palace and United Nations)
 

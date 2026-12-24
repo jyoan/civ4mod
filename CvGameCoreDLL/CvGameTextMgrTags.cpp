@@ -773,6 +773,13 @@ void CvGameTextMgr::parsePromotionSpecialEffects(CvWStringBuffer& szBuffer, Prom
 		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_COMBAT_PERCENT_FOREIGN_TERRITORY", GC.getPromotionInfo(ePromotion).getCombatPercentForeignTerritory()));
 	}
 
+	// iFlatlandCombatPercent (added by Trait Workshop)
+	if (GC.getPromotionInfo(ePromotion).getFlatlandCombatPercent() != 0)
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_FLATLAND_COMBAT", GC.getPromotionInfo(ePromotion).getFlatlandCombatPercent()));
+	}
+
 	// bRivalTerritory (added by Trait Workshop)
 	if (GC.getPromotionInfo(ePromotion).isRivalTerritory())
 	{
@@ -1789,6 +1796,15 @@ void CvGameTextMgr::setCombatPlotHelpAttackerMods(CvWStringBuffer& szString, CvU
 		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_ATTACK_FROM_MOD", iModifier));
 	}
 
+	// ConditionalCombat/iFlatland of the promotions of the attacker (added by Trait Workshop)
+	iModifier = pAttacker->getFlatlandCombatModifier(pDefender->plot());
+
+	if (iModifier != 0)
+	{
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_FLATLAND_MOD", iModifier));
+	}
+
 	// Encirclement of the promotions of the attacker (added by Trait Workshop)
 	iModifier = pAttacker->getEncirclementPercent(pDefender->plot(), pAttacker->plot(), &iEncircleSide, &iEncircleRear);
 
@@ -1822,6 +1838,15 @@ void CvGameTextMgr::setCombatPlotHelpDefenderMods(CvWStringBuffer& szString, CvU
 	{
 		szString.append(NEWLINE);
 		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_GOLDEN_AGE_ADVANTAGE_MOD", iModifier));
+	}
+
+	// ConditionalCombat/iFlatland of the promotions of the defender (added by Trait Workshop)
+	iModifier = pDefender->getFlatlandCombatModifier(pDefender->plot());
+
+	if (iModifier != 0)
+	{
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_FLATLAND_MOD", iModifier));
 	}
 
 	// ConditionalCombat/iDefense of the promotions of the defender (added by Trait Workshop)
@@ -2235,6 +2260,22 @@ void CvGameTextMgr::setBuildingHelpModEffects(CvWStringBuffer& szBuffer, Buildin
 	// Changes per population (added by Trait Workshop)
 	buildPerPopulationString(szBuffer, kBuilding.getHappinessPercentPerPopulation(), HAPPY_CHAR, UNHAPPY_CHAR);
 	buildPerPopulationString(szBuffer, kBuilding.getHealthPercentPerPopulation(), HEALTHY_CHAR, UNHEALTHY_CHAR);
+
+	// FeatureYieldChanges (added by Trait Workshop): "Forest Tiles: +1 production"
+	if (kBuilding.isFeatureYieldChange())
+	{
+		int aiYields[NUM_YIELD_TYPES];
+		int iJ;
+
+		for (iI = 0; iI < GC.getNumFeatureInfos(); iI++)
+		{
+			for (iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
+			{
+				aiYields[iJ] = kBuilding.getFeatureYieldChange(iI, iJ);
+			}
+			setYieldChangeHelp(szBuffer, gDLL->getText("TXT_KEY_BUILDING_FEATURE_PLOTS", GC.getFeatureInfo((FeatureTypes)iI).getTextKeyWide()).c_str(), L": ", L"", aiYields);
+		}
+	}
 
 	// GlobalBuildingExtraCommerces (added by Trait Workshop)
 	buildGlobalBuildingExtraCommercesString(szBuffer, eBuilding);

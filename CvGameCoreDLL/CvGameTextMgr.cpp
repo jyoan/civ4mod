@@ -11251,6 +11251,9 @@ void CvGameTextMgr::getTradeString(CvWStringBuffer& szBuffer, const TradeData& t
 	case TRADE_PEACE_TREATY:
 		szBuffer.append(gDLL->getText("TXT_KEY_MISC_PEACE_TREATY", GC.getDefineINT("PEACE_TREATY_LENGTH")));
 		break;
+	case TRADE_NON_AGGRESSION:	// added by Trait Workshop: the turns of a deal, or of a pact made now
+		szBuffer.append(gDLL->getText("TXT_KEY_TRADE_NON_AGGRESSION_STRING", (tradeData.m_iData > 0) ? tradeData.m_iData : GET_PLAYER(ePlayer1).getNonAggressionTurns(ePlayer2)));
+		break;
 	case TRADE_TECHNOLOGIES:
 		szBuffer.assign(CvWString::format(L"%s", GC.getTechInfo((TechTypes)tradeData.m_iData).getDescription()));
 		break;

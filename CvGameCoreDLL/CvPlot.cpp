@@ -6369,6 +6369,7 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay) const
 	{
 		iYield += calculateTraitYieldChange(eYield, ePlayer);
 		iYield += getAdjacentPlotYieldChange(eYield, ePlayer, bDisplay);	// AdjacentPlotYieldChanges (added by Trait Workshop)
+		iYield += getBuildingFeatureYieldChange(eYield, bDisplay);	// FeatureYieldChanges of the buildings (added by Trait Workshop)
 
 		pCity = getPlotCity();
 

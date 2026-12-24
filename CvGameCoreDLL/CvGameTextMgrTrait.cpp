@@ -826,6 +826,18 @@ void CvGameTextMgr::parseTraitTerritoryEffects(CvWStringBuffer& szHelpString, Tr
 	// iTributeDemandTurns (added by Trait Workshop)
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_TRIBUTE_DEMAND_TURNS", kTrait.getTributeDemandTurns());
 
+	// iNonAggressionTurns and ProvokeWar (added by Trait Workshop): the line of ProvokeWar begins with the option of the talk
+	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_NON_AGGRESSION_TURNS", kTrait.getNonAggressionTurns());
+	if (kTrait.isProvokeWar())
+	{
+		const TCHAR* szOption = kTrait.getProvokeWarOptionText();
+		if (NULL == szOption || szOption[0] == '\0')
+		{
+			szOption = "TXT_KEY_USER_DIPLO_PROVOKE_WAR_DEFAULT";
+		}
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_PROVOKE_WAR", gDLL->getText(szOption).GetCString()));
+	}
+
 	// bBarbarianAlly (added by Trait Workshop)
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_ALLY", kTrait.isBarbarianAlly());
 

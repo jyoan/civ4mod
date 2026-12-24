@@ -691,6 +691,17 @@ bool CyTeam::isForcePeace(int /*TeamTypes*/ eIndex)
 	return m_pTeam ? m_pTeam->isForcePeace((TeamTypes)eIndex) : false;
 }
 
+// iNonAggressionTurns of the traits (added by Trait Workshop)
+int CyTeam::getNonAggressionTurnsLeft(int /*TeamTypes*/ eTeam)
+{
+	return (m_pTeam && eTeam > NO_TEAM && eTeam < MAX_TEAMS) ? m_pTeam->getNonAggressionTurnsLeft((TeamTypes)eTeam) : 0;
+}
+
+bool CyTeam::isNonAggressionPact(int /*TeamTypes*/ eTeam)
+{
+	return (getNonAggressionTurnsLeft(eTeam) > 0);
+}
+
 bool CyTeam::isVassal(int /*TeamTypes*/ eIndex)				 
 {
 	return m_pTeam ? m_pTeam->isVassal((TeamTypes)eIndex) : false;

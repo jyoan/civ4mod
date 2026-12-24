@@ -796,6 +796,15 @@
 		<Japanese>&#20840;&#37117;&#24066;&#12398;[LINK=literal]%s1_Building[\LINK]</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEATURE_PLOTS</Tag>
+		<English>%s1_Feature Tiles</English>
+		<French>%s1_Feature Tiles</French>
+		<German>%s1_Feature Tiles</German>
+		<Italian>%s1_Feature Tiles</Italian>
+		<Spanish>%s1_Feature Tiles</Spanish>
+		<Japanese>%s1_Feature&#12398;&#12479;&#12452;&#12523;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_REPLACES</Tag>
 		<English>Replaces %s1_Old</English>
 		<French>Replaces %s1_Old</French>
@@ -2755,6 +2764,15 @@
 		<Japanese>[ICON_BULLET]&#25216;&#34899;&#12398;&#24046;: %D1%%</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_COMBAT_PLOT_FLATLAND_MOD</Tag>
+		<English>[ICON_BULLET]%D1%% from Flat Land</English>
+		<French>[ICON_BULLET]%D1%% from Flat Land</French>
+		<German>[ICON_BULLET]%D1%% from Flat Land</German>
+		<Italian>[ICON_BULLET]%D1%% from Flat Land</Italian>
+		<Spanish>[ICON_BULLET]%D1%% from Flat Land</Spanish>
+		<Japanese>[ICON_BULLET]&#24179;&#22320;: %D1%%</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_COMBAT_PLOT_ATTACK_FROM_MOD</Tag>
 		<English>[ICON_BULLET]%D1%% Attacking from Terrain</English>
 		<French>[ICON_BULLET]%D1%% Attacking from Terrain</French>
@@ -3662,5 +3680,104 @@
 		<Italian>[ICON_BULLET]%D1%% research cost until %s2 has this technology</Italian>
 		<Spanish>[ICON_BULLET]%D1%% research cost until %s2 has this technology</Spanish>
 		<Japanese>[ICON_BULLET]&#30740;&#31350;&#36027; %D1%%&#65288;%s2&#12364;&#12371;&#12398;&#25216;&#34899;&#12434;&#24471;&#12427;&#12414;&#12391;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRADE_TREATIES</Tag>
+		<English>Treaties</English>
+		<French>Treaties</French>
+		<German>Treaties</German>
+		<Italian>Treaties</Italian>
+		<Spanish>Treaties</Spanish>
+		<Japanese>&#26465;&#32004;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRADE_NON_AGGRESSION_STRING</Tag>
+		<English>Non-Aggression Pact (%d1 [NUM1:Turn:Turns])</English>
+		<French>Non-Aggression Pact (%d1 [NUM1:Turn:Turns])</French>
+		<German>Non-Aggression Pact (%d1 [NUM1:Turn:Turns])</German>
+		<Italian>Non-Aggression Pact (%d1 [NUM1:Turn:Turns])</Italian>
+		<Spanish>Non-Aggression Pact (%d1 [NUM1:Turn:Turns])</Spanish>
+		<Japanese>&#30456;&#20114;&#19981;&#21487;&#20405;&#26465;&#32004;&#65288;%d1 &#12479;&#12540;&#12531;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRADE_NON_AGGRESSION</Tag>
+		<English>A Non-Aggression Pact - Neither Side Can Declare War on the Other for %d1 [NUM1:Turn:Turns]. It Cannot Be Canceled</English>
+		<French>A Non-Aggression Pact - Neither Side Can Declare War on the Other for %d1 [NUM1:Turn:Turns]. It Cannot Be Canceled</French>
+		<German>A Non-Aggression Pact - Neither Side Can Declare War on the Other for %d1 [NUM1:Turn:Turns]. It Cannot Be Canceled</German>
+		<Italian>A Non-Aggression Pact - Neither Side Can Declare War on the Other for %d1 [NUM1:Turn:Turns]. It Cannot Be Canceled</Italian>
+		<Spanish>A Non-Aggression Pact - Neither Side Can Declare War on the Other for %d1 [NUM1:Turn:Turns]. It Cannot Be Canceled</Spanish>
+		<Japanese>&#30456;&#20114;&#19981;&#21487;&#20405;&#26465;&#32004;: %d1 &#12479;&#12540;&#12531;&#12398;&#38291;&#12289;&#12362;&#20114;&#12356;&#12395;&#23459;&#25126;&#24067;&#21578;&#12391;&#12365;&#12394;&#12356;&#12290;&#36884;&#20013;&#12391;&#30772;&#26820;&#12377;&#12427;&#12371;&#12392;&#12418;&#12391;&#12365;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_NON_AGGRESSION_SIGNED</Tag>
+		<English>%s1 and %s2 have signed a non-aggression pact for %d3 [NUM3:turn:turns]</English>
+		<French>%s1 and %s2 have signed a non-aggression pact for %d3 [NUM3:turn:turns]</French>
+		<German>%s1 and %s2 have signed a non-aggression pact for %d3 [NUM3:turn:turns]</German>
+		<Italian>%s1 and %s2 have signed a non-aggression pact for %d3 [NUM3:turn:turns]</Italian>
+		<Spanish>%s1 and %s2 have signed a non-aggression pact for %d3 [NUM3:turn:turns]</Spanish>
+		<Japanese>%s1&#12392;%s2&#12364;&#30456;&#20114;&#19981;&#21487;&#20405;&#26465;&#32004;&#12434;&#32080;&#12403;&#12414;&#12375;&#12383;&#65288;%d3 &#12479;&#12540;&#12531;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_NON_AGGRESSION_LEFT</Tag>
+		<English>Non-Aggression Pact: %d1 [NUM1:turn:turns] left</English>
+		<French>Non-Aggression Pact: %d1 [NUM1:turn:turns] left</French>
+		<German>Non-Aggression Pact: %d1 [NUM1:turn:turns] left</German>
+		<Italian>Non-Aggression Pact: %d1 [NUM1:turn:turns] left</Italian>
+		<Spanish>Non-Aggression Pact: %d1 [NUM1:turn:turns] left</Spanish>
+		<Japanese>&#30456;&#20114;&#19981;&#21487;&#20405;&#26465;&#32004;: &#12354;&#12392; %d1 &#12479;&#12540;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_PROVOKED_WAR</Tag>
+		<English>%s1 has provoked %s2 into a declaration of war!</English>
+		<French>%s1 has provoked %s2 into a declaration of war!</French>
+		<German>%s1 has provoked %s2 into a declaration of war!</German>
+		<Italian>%s1 has provoked %s2 into a declaration of war!</Italian>
+		<Spanish>%s1 has provoked %s2 into a declaration of war!</Spanish>
+		<Japanese>%s1&#12364;%s2&#12434;&#25361;&#30330;&#12375;&#12289;&#23459;&#25126;&#24067;&#21578;&#12373;&#12379;&#12414;&#12375;&#12383;&#65281;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_USER_DIPLO_PROVOKE_WAR_DEFAULT</Tag>
+		<English>Provoke them into war. (THEY DECLARE WAR)</English>
+		<French>Provoke them into war. (THEY DECLARE WAR)</French>
+		<German>Provoke them into war. (THEY DECLARE WAR)</German>
+		<Italian>Provoke them into war. (THEY DECLARE WAR)</Italian>
+		<Spanish>Provoke them into war. (THEY DECLARE WAR)</Spanish>
+		<Japanese>&#25361;&#30330;&#12375;&#12390;&#12289;&#23459;&#25126;&#24067;&#21578;&#12373;&#12379;&#12427;&#12290;&#65288;&#30456;&#25163;&#12363;&#12425;&#38283;&#25126;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>USER_DIPLO_PROVOKE_WAR_1</Tag>
+		<English>%s1</English>
+		<French>%s1</French>
+		<German>%s1</German>
+		<Italian>%s1</Italian>
+		<Spanish>%s1</Spanish>
+		<Japanese>%s1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>AI_DIPLO_PROVOKED_WAR_1</Tag>
+		<English>You dare insult us before the whole world? We shall repay this provocation on the field of battle! ([OUR_NAME] declares war!)</English>
+		<French>You dare insult us before the whole world? We shall repay this provocation on the field of battle! ([OUR_NAME] declares war!)</French>
+		<German>You dare insult us before the whole world? We shall repay this provocation on the field of battle! ([OUR_NAME] declares war!)</German>
+		<Italian>You dare insult us before the whole world? We shall repay this provocation on the field of battle! ([OUR_NAME] declares war!)</Italian>
+		<Spanish>You dare insult us before the whole world? We shall repay this provocation on the field of battle! ([OUR_NAME] declares war!)</Spanish>
+		<Japanese>&#19990;&#30028;&#12398;&#21069;&#12391;&#12289;&#25105;&#12293;&#12434;&#12371;&#12371;&#12414;&#12391;&#20398;&#36785;&#12377;&#12427;&#12392;&#12399;&#65281;&#12288;&#12381;&#12398;&#25361;&#30330;&#12289;&#25126;&#22580;&#12391;&#36023;&#12387;&#12390;&#12420;&#12429;&#12358;&#65281;&#65288;[OUR_NAME]&#12399;&#23459;&#25126;&#12434;&#24067;&#21578;&#65281;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>AI_DIPLO_PROVOKED_WAR_2</Tag>
+		<English>The people fill the streets and cry for war. You have brought this upon yourself, [CT_NAME]! ([OUR_NAME] declares war!)</English>
+		<French>The people fill the streets and cry for war. You have brought this upon yourself, [CT_NAME]! ([OUR_NAME] declares war!)</French>
+		<German>The people fill the streets and cry for war. You have brought this upon yourself, [CT_NAME]! ([OUR_NAME] declares war!)</German>
+		<Italian>The people fill the streets and cry for war. You have brought this upon yourself, [CT_NAME]! ([OUR_NAME] declares war!)</Italian>
+		<Spanish>The people fill the streets and cry for war. You have brought this upon yourself, [CT_NAME]! ([OUR_NAME] declares war!)</Spanish>
+		<Japanese>&#27665;&#34886;&#12399;&#36890;&#12426;&#12395;&#12354;&#12405;&#12428;&#12289;&#38283;&#25126;&#12434;&#21483;&#12435;&#12391;&#12356;&#12427;&#12290;[CT_NAME]&#12424;&#12289;&#12371;&#12428;&#12399;&#36020;&#20844;&#12364;&#25307;&#12356;&#12383;&#12371;&#12392;&#12384;&#65281;&#65288;[OUR_NAME]&#12399;&#23459;&#25126;&#12434;&#24067;&#21578;&#65281;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>AI_DIPLO_PROVOKED_WAR_3</Tag>
+		<English>Did you think that we would swallow such an insult in silence? To arms! ([OUR_NAME] declares war!)</English>
+		<French>Did you think that we would swallow such an insult in silence? To arms! ([OUR_NAME] declares war!)</French>
+		<German>Did you think that we would swallow such an insult in silence? To arms! ([OUR_NAME] declares war!)</German>
+		<Italian>Did you think that we would swallow such an insult in silence? To arms! ([OUR_NAME] declares war!)</Italian>
+		<Spanish>Did you think that we would swallow such an insult in silence? To arms! ([OUR_NAME] declares war!)</Spanish>
+		<Japanese>&#12371;&#12428;&#12411;&#12393;&#12398;&#28961;&#31036;&#12434;&#12289;&#25105;&#12293;&#12364;&#40665;&#12387;&#12390;&#21585;&#12415;&#36796;&#12416;&#12392;&#12391;&#12418;&#24605;&#12387;&#12383;&#12363;&#65281;&#12288;&#27494;&#22120;&#12434;&#21462;&#12428;&#65281;&#65288;[OUR_NAME]&#12399;&#23459;&#25126;&#12434;&#24067;&#21578;&#65281;&#65289;</Japanese>
 	</TEXT>
 </Civ4GameText>
