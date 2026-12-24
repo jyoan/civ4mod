@@ -304,5 +304,18 @@
 			<RemovePromotionType1>PROMOTION_HUN_DISGUISE</RemovePromotionType1>
 			<Button>Art/Interface/Buttons/Spells/SPELL_HUN_REVEAL.dds</Button>
 		</SpellInfo>
+		<SpellInfo>
+			<Type>SPELL_TYPHOON</Type>
+			<Description>TXT_KEY_SPELL_TYPHOON</Description>
+			<Civilopedia>TXT_KEY_UNIT_TYPHOON_PEDIA</Civilopedia>
+			<UnitClassPrereq>UNITCLASS_TYPHOON</UnitClassPrereq>
+			<bHasCasted>1</bHasCasted>
+			<iDamage>30</iDamage>
+			<iRange>1</iRange>
+			<bImmuneTeam>1</bImmuneTeam>
+			<bAllowAI>1</bAllowAI>
+			<Effect>EFFECT_WIND_SWIRL</Effect>
+			<Button>,Art/Interface/Buttons/Promotions/Flanking1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,6,3</Button>
+		</SpellInfo>
 	</SpellInfos>
 </Civ4SpellInfos>

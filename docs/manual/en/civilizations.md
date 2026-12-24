@@ -1,6 +1,6 @@
 # Civilizations and leaders
 
-Trait Workshop: Civilizations adds **10 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria and the Minoans) and 21 leaders to the 34 civilizations of BtS. It gives each of the 44 civilizations a **civilization trait** (two for Germany and Japan) and each of the 73 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
+Trait Workshop: Civilizations adds **10 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria and the Minoans) and 22 leaders to the 34 civilizations of BtS. It gives each of the 44 civilizations a **civilization trait** (two for Germany and Japan) and each of the 74 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
 
 - The help texts in the game (the screen where you choose the civilization and the leader, the Civilopedia, the text of the flag) have the exact numbers. Here are only the main points. The numbers may change with balance updates.
 - The game options No Civilization Traits and No Leader Traits turn off the civilization traits or the unique traits of the leaders (`misc.md`).
@@ -30,7 +30,7 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 | [Holy Rome](#holy-rome) | **Imperial Estates**<br>The only civilization that starts with a vassal. Play the emperor who holds the princes together. | Charlemagne: Twelve Paladins<br>Frederick II: Stupor Mundi |
 | [Inca](#inca) | **People of the Andes**<br>Peaks, which nobody uses, become tiles to work. The more mountainous the land, the better. | Huayna Capac: Qhapaq Nan<br>Pachacuti: Tawantinsuyu |
 | [India](#india) | **Many Faiths**<br>All religions are welcome. The more religions a city has, the richer it is. | Asoka: Edicts of Dhamma<br>Gandhi: Satyagraha |
-| [Japan](#japan) | **Bushido, Kokudaka**<br>Foot soldiers who fight at full strength when damaged, fed with rice: surplus food builds them, and their upkeep is low. | Tokugawa: Sakoku<br>Hideyoshi: Tenkabito |
+| [Japan](#japan) | **Bushido, Kokudaka**<br>Foot soldiers who fight at full strength when damaged, fed with rice: surplus food builds them, and their upkeep is low. | Tokugawa: Sakoku<br>Hideyoshi: Tenkabito<br>Hojo Tokimune (v3): Divine Wind |
 | [Khmer](#khmer) | **Hydraulic City**<br>A people who master the water to feed themselves. Ring the capital with farms before Civil Service, and work one tile more than the population in every city. | Suryavarman II: Works of the God-King |
 | [Korea](#korea) | **Yangban**<br>Specialists without buildings. An economy of great people and specialists from the start. | Wang Kon: Unification of the Later Three Kingdoms |
 | [Mali](#mali) | **Trans-Saharan Trade**<br>Desert makes wealth. Desert cities that others avoid become rich centers of trade. | Mansa Musa: Golden Pilgrimage |
@@ -323,6 +323,10 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 **Hideyoshi** (Charismatic, Creative): **Tenkabito** (`TRAIT_TENKABITO`)
 - Effect: melee and gunpowder units build roads and the unique improvement Overnight Castle as fast as workers. The castle replaces the fort, can also be built in enemy territory, and gives your units on it defense and healing. When a war begins (whoever declares it), Great Return March gives land units +1 moves for 5 turns.
 - In short: build castles and roads on the battlefield, and race back the moment war begins. A leader who remakes the ground, attacking or defending.
+
+**Hojo Tokimune** (Spiritual, Organized; v3): **Divine Wind** (`TRAIT_DIVINE_WIND`)
+- Effect: all combat units get the promotion Coastal Guard: +15% strength on land that touches the sea, and for ships in coastal waters. In a war that others declared on you, a Typhoon appears beside an enemy fleet in your waters, if the fleet has 3 units or more with its cargo (for 3 turns, at most 2 times in each war). The Typhoon follows the enemy ships on its own and deals about 30 damage each turn to all enemies on the tiles beside it. You cannot give it orders.
+- In short: a regent who has the sea on his side. Enemies who come by ship are battered, cargo and all, before they land. In a war you started yourself, no wind blows.
 
 ## Khmer
 

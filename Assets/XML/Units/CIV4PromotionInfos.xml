@@ -5555,5 +5555,21 @@
 			</ConditionalCombat>
 			<Button>,Art/Interface/Buttons/Promotions/Drill4.dds,Art/Interface/Buttons/Promotions_Atlas.dds,5,3</Button>
 		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_COASTAL_GUARD</Type>
+			<Description>TXT_KEY_PROMOTION_COASTAL_GUARD</Description>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<ConditionalCombat>
+				<iCoastal>15</iCoastal>
+			</ConditionalCombat>
+			<Button>,Art/Interface/Buttons/Promotions/Drill4.dds,Art/Interface/Buttons/Promotions_Atlas.dds,5,3</Button>
+		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_RAGING_WIND</Type>
+			<Description>TXT_KEY_PROMOTION_RAGING_WIND</Description>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<bAIControl>1</bAIControl>
+			<Button>,Art/Interface/Buttons/Promotions/Flanking1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,6,3</Button>
+		</PromotionInfo>
 	</PromotionInfos>
 </Civ4PromotionInfos>

@@ -811,3 +811,29 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 |---|---|---|
 | 指導者の一枚絵 | oil painting portrait of the Polynesian demigod Maui from Hawaiian legend, strong lean man of about thirty with long wavy black hair tied back and a sly grin, plain brown bark cloth cloak over one shoulder, necklace of braided cord with a bone pendant, a large carved bone fishhook with a thick rope over his shoulder, half body, background of a double-hulled canoe on a dark blue sea and a green island rising from the waves at sunrise | カメハメハ1世と見分けられるように、羽根の兜と黄色い羽根のマントは着せない。映画『モアナと伝説の海』のマウイ（太った大男、全身の入れ墨）に似せない |
 | Maui_Angry | 同じ絵で、笑みを消し、眉を寄せ、釣り針を握りしめる | 構図は変えない |
+
+## AF. 北条時宗（2026-12-24。未依頼）
+
+`civ-design` の日本の 3 人目の指導者の分。仕様と作り方は J・K と同じ。画像は `art-src/tokimune/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/tokimune/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Hojo_Tokimune_Happy.dds / Hojo_Tokimune_Angry.dds（指導者の一枚絵、2 枚） | `art-src/tokimune/handoff/Art/LeaderHeads/Hojo_Tokimune/` | 豊臣秀吉（一枚絵） | G の国王と同じ形式と手順 |
+| LEADER_HOJO_TOKIMUNE（ボタン） | `Buttons/LeaderHeads/` | 豊臣秀吉 | 縦に縮める前の一枚絵から作る |
+| PROMOTION_COASTAL_GUARD（異国警固） | `Buttons/Promotions/` | 訓練4 | |
+| PROMOTION_RAGING_WIND（荒ぶる風） | `Buttons/Promotions/` | 側面攻撃1 | |
+| SPELL_TYPHOON（暴風） | `Buttons/Spells/` | 側面攻撃1 | |
+| UNIT_TYPHOON（台風のボタン） | `Buttons/Units/` | 潜水艦 | |
+
+台風の 3D は今は潜水艦のモデル。ゲームにあるエフェクト（`EFFECT_WIND_SWIRL` など）の nif をユニットに使えるかを、Claude がゲームで試す（画像の依頼ではない）。
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| 指導者の一枚絵 | oil painting portrait of Hojo Tokimune, regent of Kamakura Japan in the 1270s, calm stern man of about thirty with a shaved head and a thin moustache, plain dark monk-like robe with a wide surplice over the shoulder, holding a folded letter, half body, background of a stone wall along a grey bay with storm clouds gathering over distant ships | 満願寺の肖像と同じ、頭を剃った法衣の姿。戦国時代の鎧や月代の髷にしない。豊臣秀吉・徳川家康と見分けられるように |
+| Hojo_Tokimune_Angry | 同じ絵で、眉を寄せ、手紙を握りつぶしている | 構図は変えない |
+| PROMOTION_COASTAL_GUARD | Kamakura samurai with a longbow standing behind a low stone wall on a sandy shore, sea behind | |
+| PROMOTION_RAGING_WIND | white spiral of wind on a dark blue sky | 暴風のボタンと見分けられるように、海と船は描かない |
+| SPELL_TYPHOON | wooden medieval warships thrown about by huge waves and slanting rain | |
+| UNIT_TYPHOON | typhoon over the sea seen from high above, white spiral cloud with a clear eye | |

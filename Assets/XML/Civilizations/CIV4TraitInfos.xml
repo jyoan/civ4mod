@@ -6258,5 +6258,23 @@
 			</SeaCities>
 			<PyOnCityFounded>addCityBonuses(pCity, ['BONUS_FISH', 'BONUS_CRAB', 'BONUS_CLAM'], 2, 'IMPROVEMENT_FISHING_BOATS', 1)</PyOnCityFounded>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_DIVINE_WIND</Type>
+			<Description>TXT_KEY_TRAIT_DIVINE_WIND</Description>
+			<ShortDescription>TXT_KEY_TRAIT_DIVINE_WIND_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_DIVINE_WIND_HELP</Help>
+			<FreePromotionSets>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_COASTAL_GUARD</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+				</FreePromotionSet>
+			</FreePromotionSets>
+			<PyOnTurnStart>summonAtEnemyFleet(pPlayer, eTrait, 'UNITCLASS_TYPHOON', 3, 2, 3)</PyOnTurnStart>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

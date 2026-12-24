@@ -150,6 +150,7 @@
 | `FoodSharing`（余った食料を、飢えた都市と小さい都市へ） | ミノア |
 | `PyOnWarDeclared` の `raiseLabyrinth`（迷宮）、`PeaceTribute`（講和の後の貢ぎ物） | ミノス |
 | `SeaCities`（外洋の都市。内陸には建てられない）、`PyOnCityFounded` の `addCityBonuses`（都市のそばに資源が湧く） | マウイ |
+| `PyOnTurnStart` の `summonAtEnemyFleet`（敵の艦隊のそばに、自分で動くユニットを出す）、昇進の `bAIControl`（AI が動かすユニット）と `ConditionalCombat/iCoastal`（海に面した陸と近海の戦闘力） | 北条時宗 |
 | `NearbyCityCommerce`（研究・文化、首都 2 倍）、`iMinCityRangeChange`、`HealthyCommercePercents`（金） | パカル2世 |
 | `CultureFlip`（`bInstantFlip`・`iRevoltChance`）、`GreatPeopleHurry`（偉大な芸術家） | エカチェリーナ2世 |
 | 固有の社会制度（国有化の置換、`bNoForcedCivics`、`FreeTraits`）、`LockedImprovements`（工房）、`PyOnImprovementChanged`（小屋系・農地 → 工房） | 毛沢東 |
@@ -186,6 +187,7 @@
 | ミノア（文明。2026-12-24 に追加） | 宮殿の倉（短縮名「倉」）: 毎ターン、交易網でつながった都市の余った食料の 30% を、飢えている都市へ、残りを成長できる都市へ小さい順に送る。次の市民が怒る都市からは 100% を送る | `FoodSharing`（`iPercent` 30、`iCappedPercent` 100） | 実装済み、ゲームで未確認 `TRAIT_PALACE_STORES` |
 | ミノス | 迷宮と貢ぎ物（短縮名「迷宮」。2026-12-24）: 宣戦されると国土が迷宮になる（交戦中の敵はタイルの間の壁を越えられない。内側の辺の 25% は開いたまま、外周は 6 本に 1 本が門）。優勢のまま講和すると、9 ターンごとに 3 回、相手のいちばん大きい都市の人口 1 が首都に移る | `PyOnWarDeclared`（`raiseLabyrinth(pPlayer, bAggressor, 25, 6)`）、`PeaceTribute`（`iTurns` 9、`iPayments` 3、`iPopulation` 1、`iMinWarSuccess` 10） | 実装済み、ゲームで未確認 `TRAIT_LABYRINTH_AND_TRIBUTE` |
 | マウイ（ハワイの 2 人目。2026-12-24 に追加） | 神の釣り針（短縮名「釣り針」）: 船に乗った開拓者が、外洋で都市を建てられる（そのタイルが平原の丘陵の島になり、まわりの外洋が近海になる）。海に面していない陸には、都市を建てられない。都市を建てると、そばの海に魚・蟹・貝のうち 2 種類の資源が湧き、1 つには漁船が付く | `SeaCities`（`bFoundInOcean`、`IslandTerrain` 平原、`bIslandHills`、`bNoInlandCities`）、`PyOnCityFounded`（`addCityBonuses(pCity, [...], 2, 'IMPROVEMENT_FISHING_BOATS', 1)`） | 実装済み、ゲームで未確認 `TRAIT_FISHHOOK_OF_MAUI` |
+| 北条時宗（日本の 3 人目。2026-12-24 に追加） | 神風: ほかの文明に宣戦された戦争で、積み荷も入れて 3 ユニット以上の敵の艦隊が領海に入ると、そのそばに台風が現れる（3 ターン、1 つの戦争に 2 回まで）。台風は自分で動いて敵の船を追い、毎ターン、隣の敵すべてに平均 30 のダメージ。全戦闘ユニットに昇進「異国警固」（海に面した陸と近海の船で戦闘力 +15%） | `PyOnTurnStart`（`summonAtEnemyFleet(pPlayer, eTrait, 'UNITCLASS_TYPHOON', 3, 2, 3)`）、`FreePromotionSets`（`PROMOTION_COASTAL_GUARD`: `ConditionalCombat/iCoastal` 15） | 実装済み、ゲームで未確認 `TRAIT_DIVINE_WIND` |
 | エンリケ航海王子（ポルトガルの 2 人目。2026-12-24 に追加） | 岬の向こう（短縮名「岬」）: 自分の船が初めて、首都から決まった距離（地図の最大距離に対する %）に届くたびに、永続の能力を 1 つ得る。ボジャドール岬 15%: 光学を前提技術なしで研究できる。ブランコ岬 25%: 艦船の移動力 +1。ヴェルデ岬 35%: 遠く離れた都市との交易路の収入 +50%。喜望峰 50%: 沿岸の都市の交易路 +1 | `Actions`（`OnFarthestVoyage`、`iVoyagePercent`、`FreeTraits`）、`IgnoreTechPrereqs/Techs`、`iSeaMovesChange` 1、`Regions/iDistantTradeRouteModifier` 50、`iCoastalTradeRoutes` 1 | 実装済み、ゲームで未確認 `TRAIT_BEYOND_THE_CAPE`・`TRAIT_CAPE_*` |
 | カルロス1世（スペインの 2 人目。2026-12-24 に追加） | 同君連合（短縮名「同君」）: 最初の都市を建てると、カール5世の神聖ローマ帝国が 6～10 タイル離れた所に参加し、同じチームになる。人間は、スペインの手番のすぐ後に、神聖ローマの手番も動かす。研究は共同（技術のコストは 2 人のチームと同じ +50%）。首都同士が交易網でつながっている間、国庫と資源も共同で使える。基本志向はない | `PersonalUnion`（`CIVILIZATION_HOLY_ROMAN`・`LEADER_CHARLES_V`・`iRange` 10・`iMinRange` 6・`bPlayBoth`・`bShareGold`・`bShareBonuses`） | 実装済み、ゲームで未確認 `TRAIT_PERSONAL_UNION` |
 | フェリペ2世（スペインの 3 人目。2026-12-24 に追加） | 世界では足りない（短縮名「世界」）: 地図を東西に 12 の時間帯に分ける。自分の都市がある時間帯 1 つにつき、首都の生産 +5%・商業 +5%。初めて 12 の時間帯すべてに都市を持つと、黄金時代が 1 回（都市を建てられる陸のない時間帯は、残りすべてに都市があれば数に入る）。開拓者を選ぶと、時間帯が縞模様で見える | `TimeZones`（`iNumZones` 12、`YieldModifiers` 0・5・5）、`Actions`（`OnTimeZones`、`iTimeZones` 12、`iGoldenAgePercent` 100） | 実装済み、ゲームで未確認 `TRAIT_WORLD_NOT_ENOUGH` |
@@ -1121,6 +1123,29 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 以前の候補「マナの島」（`docs/ブレスト/new-civs-rulebreakers.md`）は、島を作るところがこれと重なる
 - 画像は仮のもの（`docs/graphics-list.md` の AE）
 
+#### 日本の北条時宗（2026-12-24 に決定。数値は仮）
+
+- 日本の 3 人目の指導者。文明の志向（武士道・石高制）と固有のユニット・建造物はそのまま
+- ユーザーの案（2026-12-15）: 時宗と同盟した「神風」が、宣戦した相手のそばに台風を起こす。詳しくは `docs/v2-ideas.md` の「北条時宗（日本）: 神風」
+- ユーザーの決定:
+  - 台風は時宗のユニットで、動かすのは AI（FFH2 の昇進 `bAIControl`）。蛮族の文明を複数にする案は、プレイヤーの数を変えることになり、直す場所が多すぎるので見送り
+  - 異国警固: 沿岸と近海での戦闘力 +15%。昇進で付ける（Civ6 の時宗の「神風」への敬意）
+  - 台風は 1 つの戦争に 2 回まで、3 ターンで消える。毎ターン、隣の敵に平均 30 のダメージ
+  - 基本志向は宗教・組織。徳川家康（防衛・攻撃）、豊臣秀吉（カリスマ・創造）と重ならない
+- 採らなかった案: 海岸の防塁（元寇防塁）、敵味方の弔い（怨親平等）
+- 出る条件: 宣戦「された」戦争だけ。自分から攻めた戦争では、台風は助けない。防衛協定や属国の戦争も、仕掛けられたものなら入る
+- 台風: 戦闘力 100、移動力 4 の艦船。防御だけで、どの国の海にも入れる。敵の船はそのタイルを通れない。攻撃は呪文「暴風」で、海の船にも海岸の陸のユニットにも当たる。船が沈めば積み荷も沈む
+- 3 ターンで 1 隻に平均 90 のダメージなので、逃げなければほぼ沈む。逃げれば上陸が遅れる
+- 次は Claude の案（ユーザーの確認待ち）:
+  - 敵の艦隊は、積み荷も入れて 3 ユニット以上のときだけ（1 隻の偵察の船で、2 回の台風を使い切らないように）
+  - 名前: 台風（Typhoon）、呪文「暴風」（Gale）、台風の昇進「荒ぶる風」（Raging Wind）、異国警固の英語は Coastal Guard、志向の英語は Divine Wind（Kamikaze は特攻の意味が強いので）
+  - AI の性格は豊臣秀吉の複製から、戦争を仕掛けにくくした（国を守る執権）。攻められると長く話し合いに応じない（12 ターン。使者を処刑した）。ユニットを多めに作り、海の守りを好む。好きな社会制度は封臣制（御家人）、好きな宗教は仏教、フレーバーは軍事 5・宗教 2
+- 知っておくこと: 台風と同じタイルに自分の船を入れると、台風が代わりに防御する。命令できないので、狙ってはできない
+- 強さを変えるところ: `summonAtEnemyFleet` の数（ターン数・回数・ユニット数）、`SPELL_TYPHOON` の `iDamage`、`PROMOTION_COASTAL_GUARD` の `iCoastal`
+- 遊び方: 海岸の都市を固め、上陸の前に沖で敵を傷つける。台風で弱った船を、近海で +15% の自分の船が沈める。大陸の真ん中では神風が働かない（異国警固も内陸では付かない）ので、海の多い地図の指導者
+- 史実: 執権は 1268 年から 1284 年。文永の役（1274）・使者の処刑（1275）・異国警固番役と石の防塁・弘安の役（1281）・円覚寺（1282、開山は無学祖元）
+- 画像は仮のもの（`docs/graphics-list.md` の AF）
+
 #### 未決定の小さな点
 
 実装のときに決めればよい。
@@ -1131,7 +1156,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 
 | 文明 | 追加した要素 | 内容 |
 |---|---|---|
-| `CIVILIZATION_JAPAN`（日本） | 文明の `Traits` に `TRAIT_BUSHIDO` と `TRAIT_KOKUDAKA`（2026-12-24） | Civ5 の文明能力「武士道」と石高制。指導者は徳川家康と豊臣秀吉（2026-12-10） |
+| `CIVILIZATION_JAPAN`（日本） | 文明の `Traits` に `TRAIT_BUSHIDO` と `TRAIT_KOKUDAKA`（2026-12-24） | Civ5 の文明能力「武士道」と石高制。指導者は徳川家康・豊臣秀吉（2026-12-10）・北条時宗（2026-12-24） |
 | `CIVILIZATION_CHINA`（中国） | 文明の `Traits` に `TRAIT_HUNDRED_SCHOOLS` | 諸子百家（2026-11-24）。指導者の志向は元のまま |
 
 ## 志向と昇進
@@ -1292,6 +1317,12 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `BUILDING_MINOA_BULL_COURT`（牛跳びの中庭） | ミノアの固有のコロシアム。幸福 +2、文化 +2。3D とボタンはコロシアム |
 | `LEADER_MAUI`（マウイ） | ハワイの 2 人目の指導者（2026-12-24）。AI の性格・絵・外交の音楽はカメハメハ1世の複製で、`iBasePeaceWeight` 6、`iMaxWarRand` 200、`iEspionageWeight` 130 など。好きな社会制度は自由市場、フレーバーは成長 5・文化 2。創造志向・海洋志向・`TRAIT_FISHHOOK_OF_MAUI` |
 | `TRAIT_FISHHOOK_OF_MAUI`（神の釣り針、短縮名「釣り針」） | マウイの志向。`SeaCities`（`bFoundInOcean`、`IslandTerrain` 平原、`bIslandHills`、`bNoInlandCities`）、`PyOnCityFounded`（`addCityBonuses`: 魚・蟹・貝から 2 つ、1 つに漁船）。資源の説明は `Help` に手で書いてある |
+| `LEADER_HOJO_TOKIMUNE`（北条時宗） | 日本の 3 人目の指導者（2026-12-24）。AI の性格・絵・外交の音楽は豊臣秀吉の複製で、`iBasePeaceWeight` 5、`iMaxWarRand` 300、`iRefuseToTalkWarThreshold` 12、`iBuildUnitProb` 35、`UNITAI_RESERVE_SEA` +50 など。好きな社会制度は封臣制、フレーバーは軍事 5・宗教 2。宗教志向・組織志向・`TRAIT_DIVINE_WIND` |
+| `TRAIT_DIVINE_WIND`（神風、短縮名「神風」） | 時宗の志向。`FreePromotionSets` で全戦闘ユニットに `PROMOTION_COASTAL_GUARD`、`PyOnTurnStart` で `summonAtEnemyFleet`（3 ターン、2 回、3 ユニット以上）。台風の説明は `Help` に手で書いてある（数を変えたら直す） |
+| `PROMOTION_COASTAL_GUARD`（異国警固） | `ConditionalCombat/iCoastal` 15 |
+| `UNITCLASS_TYPHOON`・`UNIT_TYPHOON`（台風） | 検証用の嵐（`UNIT_TEST_STORM`）の複製。戦闘力 100、移動力 4、`bOnlyDefensive`、`bRivalTerritory`、生産不可。初期昇進は `PROMOTION_RAGING_WIND`。絵とボタンは仮に潜水艦 |
+| `PROMOTION_RAGING_WIND`（荒ぶる風） | `bAIControl`。台風だけが持つ |
+| `SPELL_TYPHOON`（暴風） | 台風だけが使う（`UnitClassPrereq`）。`iDamage` 30、`iRange` 1、`bImmuneTeam`、`bAllowAI`、`EFFECT_WIND_SWIRL` |
 
 ## 確認の記録
 
