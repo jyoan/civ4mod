@@ -12432,6 +12432,12 @@ bool CvUnitAI::AI_settlerSeaTransport()
 	
 	FAssert(pSettlerUnit != NULL);
 	
+	// SeaCities of the traits (added by Trait Workshop): at a site in the ocean, the settler founds the city from the ship
+	if (pSettlerUnit != NULL && AI_foundOceanCity(pSettlerUnit))
+	{
+		return true;
+	}
+
 	int iAreaBestFoundValue = 0;
 	CvPlot* pAreaBestPlot = NULL;
 
@@ -12444,7 +12450,7 @@ bool CvUnitAI::AI_settlerSeaTransport()
 		if (GET_PLAYER(getOwnerINLINE()).AI_plotTargetMissionAIs(pCitySitePlot, MISSIONAI_FOUND, getGroup()) == 0)
 		{
 			iValue = pCitySitePlot->getFoundValue(getOwnerINLINE());
-			if (pCitySitePlot->getArea() == getArea())
+			if (pCitySitePlot->getArea() == getArea() && !pCitySitePlot->isWater())	// a settler does not walk to a site in the ocean (SeaCities of the traits, added by Trait Workshop)
 			{
 				if (iValue > iAreaBestFoundValue)
 				{

@@ -2221,6 +2221,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 						szBuffer.append(gDLL->getText("TXT_KEY_ACTION_CANNOT_FOUND", iRange));
 					}
 				}
+				GAMETEXT.setFoundHelp(szBuffer, pHeadSelectedUnit->getOwnerINLINE(), pMissionPlot);	// SeaCities of the traits (added by Trait Workshop)
 			}
 			else if (GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType() == MISSION_SPREAD)
 			{

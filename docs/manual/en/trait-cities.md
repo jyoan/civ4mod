@@ -393,3 +393,32 @@ The cities of the player in a trade network share their surplus food each turn. 
 </FoodSharing>
 ```
 
+
+### TraitInfo/SeaCities (v3)
+
+Rules for the city sites of a nation of the sea.
+
+| Tag | Meaning |
+|---|---|
+| `bFoundInOcean` | Boolean. Settlers on a ship can found cities in the ocean. The tile becomes an island, and the ocean around it becomes coast |
+| `IslandTerrain` | The terrain of the island (e.g. `TERRAIN_PLAINS`). Grassland if left out |
+| `bIslandHills` | Boolean. The island is a hill |
+| `bNoInlandCities` | Boolean. No city can be founded on land that does not touch the sea |
+
+- With the ship in the ocean, select the settler and not the ship: the button that founds a city appears. The ship and the rest of its cargo stay in the port of the new city.
+- The result is an ordinary coastal city: it builds ships, lighthouses and harbors, and its trade routes earn more, as it is on a continent of its own. Most of its tiles are water, so it has little production.
+- The tile must be ocean without ice, not beside land, and more than 2 tiles (changed by `iMinCityRangeChange`) from every other city, on any continent. A resource on the tile is lost.
+- With `bNoInlandCities` you can still keep inland cities from conquest or trade. It does nothing on a map without a sea.
+- The AI also founds cities in the ocean near its own, once it can build a ship that enters the ocean.
+- For resources in the sea around a new city, use [`addCityBonuses`](trait-hooks.md) in `PyOnCityFounded`.
+- Python: `CvTraitInfo.isFoundInOcean()`, `getIslandTerrain()`, `isIslandHills()`, `isNoInlandCities()`, `CyPlayer.isFoundInOcean()`, `isNoInlandCities()`
+
+```xml
+<SeaCities>
+	<bFoundInOcean>1</bFoundInOcean>
+	<IslandTerrain>TERRAIN_PLAINS</IslandTerrain>
+	<bIslandHills>1</bIslandHills>
+	<bNoInlandCities>1</bNoInlandCities>
+</SeaCities>
+<PyOnCityFounded>addCityBonuses(pCity, ['BONUS_FISH', 'BONUS_CRAB', 'BONUS_CLAM'], 2, 'IMPROVEMENT_FISHING_BOATS', 1)</PyOnCityFounded>
+```

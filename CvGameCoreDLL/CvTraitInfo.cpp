@@ -115,6 +115,10 @@ m_iIndependencePeaceGoldenAgePercent(0),
 m_iIndependenceCityGoldenAgePercent(0),
 m_iIndependenceEliminateGoldenAgePercent(0),
 m_iNumTimeZones(0),
+m_bFoundInOcean(false),
+m_iIslandTerrain(NO_TERRAIN),
+m_bIslandHills(false),
+m_bNoInlandCities(false),
 m_bPersonalUnion(false),
 m_iPersonalUnionCivilization(NO_CIVILIZATION),
 m_iPersonalUnionLeader(NO_LEADER),
@@ -695,6 +699,28 @@ int CvTraitInfo::getMinCityRangeChange() const
 bool CvTraitInfo::isFoundInForeignTerritory() const
 {
 	return m_bFoundInForeignTerritory;
+}
+
+// SeaCities (added by Trait Workshop): cities in the ocean, on an island of IslandTerrain (a hill with bIslandHills) that rises for them, and
+// no new cities on land without a coast. See CvSeaCities.cpp
+bool CvTraitInfo::isFoundInOcean() const
+{
+	return m_bFoundInOcean;
+}
+
+int CvTraitInfo::getIslandTerrain() const
+{
+	return m_iIslandTerrain;
+}
+
+bool CvTraitInfo::isIslandHills() const
+{
+	return m_bIslandHills;
+}
+
+bool CvTraitInfo::isNoInlandCities() const
+{
+	return m_bNoInlandCities;
 }
 
 // Global warming does nothing on the plots of the player (added by Trait Workshop)
@@ -4060,6 +4086,17 @@ void CvTraitInfo::readModValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iBuildingCostModifier, "iBuildingCostModifier");
 	pXML->GetChildXmlValByName(&m_iMinCityRangeChange, "iMinCityRangeChange");
 	pXML->GetChildXmlValByName(&m_bFoundInForeignTerritory, "bFoundInForeignTerritory");
+	// SeaCities (the terrains are loaded before the traits)
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "SeaCities"))
+	{
+		CvString szIslandTerrain;
+		pXML->GetChildXmlValByName(&m_bFoundInOcean, "bFoundInOcean");
+		pXML->GetChildXmlValByName(szIslandTerrain, "IslandTerrain", "NONE");
+		m_iIslandTerrain = pXML->FindInInfoClass(szIslandTerrain);
+		pXML->GetChildXmlValByName(&m_bIslandHills, "bIslandHills");
+		pXML->GetChildXmlValByName(&m_bNoInlandCities, "bNoInlandCities");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
 	pXML->GetChildXmlValByName(&m_iReligionSpreadChange, "iReligionSpreadChange");
 	pXML->GetChildXmlValByName(&m_iCorporationSpreadChange, "iCorporationSpreadChange");
 	pXML->GetChildXmlValByName(&m_iInflationModifier, "iInflationModifier");

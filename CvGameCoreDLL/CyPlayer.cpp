@@ -2130,6 +2130,16 @@ int CyPlayer::getTimeZoneRecord()
 	return (m_pPlayer ? m_pPlayer->getTimeZoneRecord() : 0);
 }
 
+bool CyPlayer::isFoundInOcean()
+{
+	return (m_pPlayer ? m_pPlayer->isFoundInOcean() : false);
+}
+
+bool CyPlayer::isNoInlandCities()
+{
+	return (m_pPlayer ? m_pPlayer->isNoInlandCities() : false);
+}
+
 int CyPlayer::getFarthestVoyage()
 {
 	return (m_pPlayer ? m_pPlayer->getFarthestVoyage() : 0);

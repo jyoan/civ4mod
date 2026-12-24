@@ -478,6 +478,9 @@ public:
 	bool isCityTimeZone(int iZone);
 	int getNumCityTimeZones();
 	int getTimeZoneRecord();
+	// SeaCities of the traits (added by Trait Workshop)
+	bool isFoundInOcean();
+	bool isNoInlandCities();
 	int /*PlayerTypes*/ getUnionPlayer();	// added by Trait Workshop
 	bool isUnionHead();	// added by Trait Workshop
 	bool isUnionHuman();	// added by Trait Workshop

@@ -2971,6 +2971,17 @@
 				<iMinWarSuccess>4</iMinWarSuccess>
 			</PeaceTribute>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_SEA_CITIES</Type>
+			<Description>TXT_KEY_TRAIT_TEST_SEA_CITIES</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_SEA_CITIES_SHORT</ShortDescription>
+			<SeaCities>
+				<bFoundInOcean>1</bFoundInOcean>
+				<IslandTerrain>TERRAIN_DESERT</IslandTerrain>
+				<bNoInlandCities>1</bNoInlandCities>
+			</SeaCities>
+			<PyOnCityFounded>addCityBonuses(pCity, ['BONUS_FISH', 'BONUS_CRAB', 'BONUS_CLAM'], 4, 'IMPROVEMENT_FISHING_BOATS', 2)</PyOnCityFounded>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
 			<Type>TRAIT_BUSHIDO</Type>

@@ -146,6 +146,10 @@ public:
 	int AI_getShareWarAttitude(PlayerTypes ePlayer) const;
 	int AI_getFavoriteCivicAttitude(PlayerTypes ePlayer) const;
 	int AI_timeZoneValue(int iX, const CvCity* pIgnoreCity = NULL) const;	// added by Trait Workshop: TimeZones of the traits
+	// SeaCities of the traits (added by Trait Workshop, CvSeaCities.cpp)
+	bool AI_isOceanSettlerShip() const;
+	bool AI_isOceanCitySite(const CvPlot* pPlot) const;
+	int AI_oceanCityFoundValue(const CvPlot* pPlot, int iValue) const;
 	int AI_getStationedUnitAttitude(PlayerTypes ePlayer) const;	// added by Trait Workshop
 	int AI_getDenounceAttitude(PlayerTypes ePlayer) const;		// added by Trait Workshop
 	// DislikedCivics, DislikedReligions and BonusPreferences of the leader (added by Trait Workshop)

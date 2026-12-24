@@ -897,6 +897,16 @@
 		<element type="CityFoundedUnit" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="bFoundInForeignTerritory" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bFoundInOcean" content="textOnly" dt:type="boolean"/>
+	<ElementType name="IslandTerrain" content="textOnly"/>
+	<ElementType name="bIslandHills" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bNoInlandCities" content="textOnly" dt:type="boolean"/>
+	<ElementType name="SeaCities" content="eltOnly">
+		<element type="bFoundInOcean" minOccurs="0"/>
+		<element type="IslandTerrain" minOccurs="0"/>
+		<element type="bIslandHills" minOccurs="0"/>
+		<element type="bNoInlandCities" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="iMinCityRangeChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iFoodKept" content="textOnly" dt:type="int"/>
 	<ElementType name="iCappedPercent" content="textOnly" dt:type="int"/>
@@ -2117,6 +2127,7 @@
 		<element type="NewCityCultureLevel" minOccurs="0"/>
 		<element type="CityFoundedUnits" minOccurs="0"/>
 		<element type="bFoundInForeignTerritory" minOccurs="0"/>
+		<element type="SeaCities" minOccurs="0"/>
 		<element type="iMinCityRangeChange" minOccurs="0"/>
 		<element type="iFoodKept" minOccurs="0"/>
 		<element type="FoodSharing" minOccurs="0"/>

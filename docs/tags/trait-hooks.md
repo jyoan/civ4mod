@@ -44,6 +44,11 @@
 - Python は `CyPlayer.getTraitTurns(eTrait)` / `setTraitTurns(eTrait, iTurns)`、共通関数 `gainTraitForTurns(pPlayer, 'TRAIT_X', iTurns)`（すでに期間つきなら長い方。重ねない。ゲーム速度で変えるなら `scaleBySpeed(iTurns, 'GoldenAge')`）。
 - 永続的に与えるのは `gainTrait(pPlayer, 'TRAIT_X')`（`CyPlayer.changeFreeTraitCount(eTrait, 1)`。すでに持っていれば何もしない。与えたら `True`。2026-11-26）。
 - 共通関数 `makeCityPlotHills(pCity, 'TERRAIN_PLAINS')`（2026-11-19。エチオピアの案）: 都市のタイルをその地形の丘陵にする（`PyOnCityFounded` から。`CyPlot.setPlotType`・`setTerrainType`。残せない地形の特徴は消す）。
+- 共通関数 `addCityBonuses(pCity, ['BONUS_FISH', 'BONUS_CRAB', 'BONUS_CLAM'], iNum, 'IMPROVEMENT_FISHING_BOATS', iNumImproved)`（2026-12-24。マウイの「神の釣り針」）: 都市の周りに資源を `iNum` 個湧かせる（`PyOnCityFounded` から）。
+  - 場所: 都市の隣のタイルからランダムに選び、隣になければ都市圏のほかのタイル。他国の領土、施設のあるタイル、湖、すでに資源のあるタイルは除く（`cityBonusPlots`）。資源が置ける地形だけで、緯度は問わない（`canHaveBonus`）。
+  - 種類: 一覧からランダムに選び、全部の種類が 1 回ずつ出るまで同じものは出ない。
+  - 最初の `iNumImproved` 個には、その施設も置く（技術は問わない）。省けば資源だけ。
+  - 持ち主にメッセージ（`szTextKey`。初めは `TXT_KEY_MISC_CITY_BONUSES`、`''` で出さない）。湧いた数を返す。
 - 共通関数 `buildRouteToCapital(pCity, 'ROUTE_ROAD', iMaxDistance)`（2026-11-23。Civ6 のローマの案）: 首都から陸路 iMaxDistance タイル以内でつながる都市なら、首都までその道を敷く（`PyOnCityFounded` から。技術は問わない）。
 - 経路は同じ陸地の、通行不能でなく、持ち主がいないか自チームのタイルだけを通る、iMaxDistance タイル以内の経路のうち、労働者の経路のようにコストが最小のもの（Python のダイクストラ法。状態は (x, y, タイル数)。`isImprovementPassable` は見ない）。
 - コストは `CvHookUtils.py` の定数 `ROUTE_COST_*`: 同等以上の道があるタイル 1、ないタイルは移動コスト（地形または地形の特徴 + 丘陵）× 10、川を渡ると +30、斜めに（川の角で）渡るとさらに +30（2026-11-23。最初はタイル数が最小の経路にしていたが、川沿いで川を何度もまたぐ道になり見た目が不自然だった）。

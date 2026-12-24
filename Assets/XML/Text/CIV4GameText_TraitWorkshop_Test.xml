@@ -3567,4 +3567,31 @@
 		<Spanish>Test Civic (Tribute)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#36002;&#12366;&#29289;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_SEA_CITIES</Tag>
+		<English>Test Trait (Cities at Sea)</English>
+		<French>Test Trait (Cities at Sea)</French>
+		<German>Test Trait (Cities at Sea)</German>
+		<Italian>Test Trait (Cities at Sea)</Italian>
+		<Spanish>Test Trait (Cities at Sea)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#28023;&#12398;&#37117;&#24066;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_SEA_CITIES_SHORT</Tag>
+		<English>Sea</English>
+		<French>Sea</French>
+		<German>Sea</German>
+		<Italian>Sea</Italian>
+		<Spanish>Sea</Spanish>
+		<Japanese>&#28023;&#12398;&#37117;&#24066;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_SEA_CITIES</Tag>
+		<English>Test Civic (Cities at Sea)</English>
+		<French>Test Civic (Cities at Sea)</French>
+		<German>Test Civic (Cities at Sea)</German>
+		<Italian>Test Civic (Cities at Sea)</Italian>
+		<Spanish>Test Civic (Cities at Sea)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#28023;&#12398;&#37117;&#24066;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

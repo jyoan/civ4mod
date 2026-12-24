@@ -685,6 +685,23 @@ void CvGameTextMgr::parseTraitCityFoundingEffects(CvWStringBuffer& szHelpString,
 
 	// bFoundInForeignTerritory (added by Trait Workshop)
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_FOUND_IN_FOREIGN_TERRITORY", kTrait.isFoundInForeignTerritory());
+
+	// SeaCities (added by Trait Workshop): the island as "Plains, Hills"
+	if (kTrait.isFoundInOcean())
+	{
+		TerrainTypes eIsland = (TerrainTypes)kTrait.getIslandTerrain();
+		if (eIsland == NO_TERRAIN)
+		{
+			eIsland = (TerrainTypes)GC.getDefineINT("LAND_TERRAIN");
+		}
+		CvWString szIsland = getLinkText(GC.getTerrainInfo(eIsland).getDescription());
+		if (kTrait.isIslandHills())
+		{
+			szIsland = gDLL->getText("TXT_KEY_TRAIT_SEA_CITIES_HILLS", szIsland.GetCString());
+		}
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_SEA_CITIES_OCEAN", szIsland.GetCString()));
+	}
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_SEA_CITIES_NO_INLAND", kTrait.isNoInlandCities());
 }
 
 // The part of the trait help for spreads and units (iReligionSpreadChange, golden age moves, CityFoundedUnits) (added by Trait Workshop)

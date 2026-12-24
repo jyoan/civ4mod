@@ -386,13 +386,20 @@ bool CvPlayer::canFoundPlot(int iX, int iY, bool bTestVisible, const CvCity* pIg
 /* UNOFFICIAL_PATCH                        END                                                  */
 /************************************************************************************************/
 
-	if (!bValid)
+	// SeaCities of the traits (added by Trait Workshop): the ocean, where an island rises (CvSeaCities.cpp)
+	if (!bValid && !isOceanCityPlot(pPlot))
 	{
 		return false;
 	}
 
 	if (!bTestVisible)
 	{
+		// bNoInlandCities of SeaCities (added by Trait Workshop)
+		if (isInlandCityForbidden(pPlot))
+		{
+			return false;
+		}
+
 		iRange = getMinCityRange();	// iMinCityRangeChange of the traits (added by Trait Workshop)
 
 		for (iDX = -(iRange); iDX <= iRange; iDX++)
@@ -405,7 +412,7 @@ bool CvPlayer::canFoundPlot(int iX, int iY, bool bTestVisible, const CvCity* pIg
 				{
 					if (pLoopPlot->isCity() && (pLoopPlot->getPlotCity() != pIgnoreCity))
 					{
-						if (pLoopPlot->area() == pPlot->area())
+						if (pLoopPlot->area() == pPlot->area() || pPlot->isWater())	// a new island keeps the distance from every city (SeaCities, added by Trait Workshop)
 						{
 							return false;
 						}

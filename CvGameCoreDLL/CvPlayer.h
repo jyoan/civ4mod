@@ -316,6 +316,12 @@ public:
 
 	DllExport bool canFound(int iX, int iY, bool bTestVisible = false) const;															// Exposed to Python			
 	bool canFoundPlot(int iX, int iY, bool bTestVisible, const CvCity* pIgnoreCity) const;	// added by Trait Workshop: canFound without the city count limits
+	// SeaCities of the traits (added by Trait Workshop, CvSeaCities.cpp)
+	bool isFoundInOcean() const;		// Exposed to Python
+	bool isNoInlandCities() const;		// Exposed to Python
+	bool isOceanCityPlot(const CvPlot* pPlot) const;
+	bool isInlandCityForbidden(const CvPlot* pPlot) const;
+	CvCity* initFoundedCity(int iX, int iY);
 	void found(int iX, int iY);																																			// Exposed to Python			
 
 	DllExport bool canTrain(UnitTypes eUnit, bool bContinue = false, bool bTestVisible = false, bool bIgnoreCost = false) const;										// Exposed to Python

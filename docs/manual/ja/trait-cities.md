@@ -393,3 +393,32 @@
 </FoodSharing>
 ```
 
+
+### TraitInfo/SeaCities（v3）
+
+海の文明のための、都市を建てる場所のきまりです。
+
+| タグ | 内容 |
+|---|---|
+| `bFoundInOcean` | 真偽。船に乗った開拓者が、外洋で都市を建てられる。タイルは島になり、周りの外洋は近海に変わる |
+| `IslandTerrain` | 島の地形（`TERRAIN_PLAINS` など）。省くと草原 |
+| `bIslandHills` | 真偽。島を丘陵にする |
+| `bNoInlandCities` | 真偽。海に面していない陸に、都市を建てられない |
+
+- 船が外洋にいるときに、船ではなく開拓者を選ぶと、都市の建設のボタンが出ます。船とほかの積み荷は、できた都市の港に残ります。
+- できるのはふつうの沿岸の都市です。船・灯台・港を作れ、別の大陸の都市として交易路の利益も増えます。島の都市圏はほとんどが海なので、生産力は低くなります。
+- 建てられるのは、陸と隣り合っていない、氷のない外洋です。同じ大陸でなくても、ほかの都市から 2 タイル（`iMinCityRangeChange` で変わる）より離れている必要があります。タイルに資源があれば消えます。
+- `bNoInlandCities` があっても、征服や取引で得た内陸の都市は持てます。海のない地図では働きません。
+- AI は、外洋に出られる船を作れるようになると、自分の都市の近くの外洋にも都市を建てます。
+- 都市を建てたときに周りの海へ資源を湧かせるには、`PyOnCityFounded` で [`addCityBonuses`](trait-hooks.md) を使います。
+- Python: `CvTraitInfo.isFoundInOcean()`・`getIslandTerrain()`・`isIslandHills()`・`isNoInlandCities()`、`CyPlayer.isFoundInOcean()`・`isNoInlandCities()`
+
+```xml
+<SeaCities>
+	<bFoundInOcean>1</bFoundInOcean>
+	<IslandTerrain>TERRAIN_PLAINS</IslandTerrain>
+	<bIslandHills>1</bIslandHills>
+	<bNoInlandCities>1</bNoInlandCities>
+</SeaCities>
+<PyOnCityFounded>addCityBonuses(pCity, ['BONUS_FISH', 'BONUS_CRAB', 'BONUS_CLAM'], 2, 'IMPROVEMENT_FISHING_BOATS', 1)</PyOnCityFounded>
+```

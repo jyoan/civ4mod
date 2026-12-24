@@ -5845,6 +5845,11 @@ public:
 	bool isTerrainTrade(int iTerrain) const;	// Exposed to Python (added by Trait Workshop)
 	int getNumTimeZones() const;	// Exposed to Python (added by Trait Workshop): TimeZones/iNumZones, 0 without the tag
 	int getTimeZoneYieldModifier(int iYield) const;	// Exposed to Python (added by Trait Workshop)
+	// SeaCities (added by Trait Workshop): all exposed to Python
+	bool isFoundInOcean() const;		// bFoundInOcean
+	int getIslandTerrain() const;		// IslandTerrain, NO_TERRAIN for LAND_TERRAIN
+	bool isIslandHills() const;		// bIslandHills
+	bool isNoInlandCities() const;		// bNoInlandCities
 	int getNumCityEffects() const;	// Exposed to Python (added by Trait Workshop): CityEffects
 	const CityEffect& getCityEffect(int i) const;	// added by Trait Workshop
 	bool isAnyCityEffect() const;	// added by Trait Workshop: CityEffects is not empty
@@ -6377,6 +6382,10 @@ protected:
 	bool* m_pabTerrainTrade;	// added by Trait Workshop: TerrainTrades, [terrain]
 	int m_iNumTimeZones;	// added by Trait Workshop: TimeZones
 	std::vector<int> m_aiTimeZoneYieldModifiers;	// added by Trait Workshop: TimeZones/YieldModifiers [yield], empty when not set
+	bool m_bFoundInOcean;	// added by Trait Workshop: SeaCities
+	int m_iIslandTerrain;	// added by Trait Workshop
+	bool m_bIslandHills;	// added by Trait Workshop
+	bool m_bNoInlandCities;	// added by Trait Workshop
 	std::vector<CityEffect> m_aCityEffects;	// added by Trait Workshop: CityEffects (and the old tags read into it)
 	std::vector<TraitHurry> m_aHurrys;	// added by Trait Workshop: Hurrys
 	std::vector<CvString> m_aszHurryTypes;	// the HurryType of each item as a string until readPass3() (hurries are loaded after traits)

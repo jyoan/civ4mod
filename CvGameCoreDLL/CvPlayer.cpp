@@ -5506,7 +5506,7 @@ void CvPlayer::found(int iX, int iY)
 		return;
 	}
 
-	pCity = initCity(iX, iY, true, true);
+	pCity = initFoundedCity(iX, iY);	// changed by Trait Workshop: was initCity(iX, iY, true, true); in the ocean an island rises first
 	FAssertMsg(pCity != NULL, "City is not assigned a valid value");
 
 	if (isBarbarian())

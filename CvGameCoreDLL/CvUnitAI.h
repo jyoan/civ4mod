@@ -166,6 +166,7 @@ protected:
 	bool AI_assaultSeaTransport(bool bBarbarian = false);
 	bool AI_settlerSeaTransport();
 	bool AI_seaStartExplore();	// SeaStart of the traits (added by Trait Workshop)
+	bool AI_foundOceanCity(CvUnit* pSettlerUnit);	// SeaCities of the traits (added by Trait Workshop)
 	bool AI_settlerSeaFerry();
 	bool AI_specialSeaTransportMissionary();
 	bool AI_specialSeaTransportSpy();

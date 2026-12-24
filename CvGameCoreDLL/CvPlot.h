@@ -545,6 +545,10 @@ public:
 	CvPlot* getLongAqueductSource(PlayerTypes ePlayer, TeamTypes eRevealedTeam) const;
 	void getAqueductPlots(const CvPlot* pSource, std::vector<CvPlot*>& apPlots) const;
 	CvPlot* getShortAqueductPlot() const;
+	// SeaCities of the traits (added by Trait Workshop): see CvSeaCities.cpp
+	bool isRisingIsland() const;
+	bool isOpenOcean() const;
+	void raiseIsland(TerrainTypes eTerrain, bool bHills);
 	bool isAqueduct() const;	// Exposed to Python
 	bool isFreshWaterAqueduct() const;
 	void changeAqueductCount(int iChange, bool bFreshWater);
