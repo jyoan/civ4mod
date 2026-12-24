@@ -3703,6 +3703,10 @@
 					<LeaderName>LEADER_CHARLES_I</LeaderName>
 					<bLeaderAvailability>1</bLeaderAvailability>
 				</Leader>
+				<Leader>
+					<LeaderName>LEADER_PHILIP_II</LeaderName>
+					<bLeaderAvailability>1</bLeaderAvailability>
+				</Leader>
 			</Leaders>
 			<Traits>
 				<Trait>

@@ -732,3 +732,19 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | スペイン王の一枚絵 | oil painting portrait of King Charles I of Spain around 1525, pale young man in his twenties with a long face, a strong jaw and a short reddish-brown beard, flat black velvet cap with a jewel, black doublet with a fur collar, the collar of the Order of the Golden Fleece, half body, background of a sunlit Spanish palace courtyard with arches | 顎を笑いものにする描き方をしない |
 | 皇帝の一枚絵 | oil painting portrait of the same man as Emperor Charles V around 1547, about twenty years older, greying short beard, tired eyes, polished black and gold plate armor with a red sash, the Order of the Golden Fleece on a ribbon, half body, background of a dark evening sky over a German river plain | シャルルマーニュと見分けられるように、長い髭と大きな王冠にしない |
 | CharlesI_Angry・CharlesV_Angry | 同じ絵で、眉を寄せ、口を結ぶ | 構図は変えない |
+
+## AB. フェリペ2世（2026-12-24。未依頼）
+
+`civ-design` のスペインの 3 人目の指導者の分。仕様と作り方は J・K と同じ。画像は `art-src/philip_ii/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/philip_ii/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| PhilipII_Happy.dds / PhilipII_Angry.dds（指導者の一枚絵、2 枚） | `art-src/philip_ii/handoff/Art/LeaderHeads/PhilipII/` | ジョアン2世（3D） | G の国王と同じ形式と手順 |
+| LEADER_PHILIP_II（ボタン） | `Buttons/LeaderHeads/` | ジョアン2世 | 縦に縮める前の一枚絵から作る |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| 指導者の一枚絵 | oil painting portrait of King Philip II of Spain around 1580, pale man in his fifties with a short greying blond beard and tired blue eyes, tall black hat, plain black doublet with a small white ruff, the Order of the Golden Fleece on a thin black ribbon, one hand on a stack of letters, half body, background of a bare stone study with a globe and a window toward the towers of El Escorial | カルロス1世と見分けられるように、黒ずくめの服と高い帽子にする。鎧は着せない |
+| PhilipII_Angry | 同じ絵で、眉を寄せ、口を結び、目を細める | 構図は変えない |

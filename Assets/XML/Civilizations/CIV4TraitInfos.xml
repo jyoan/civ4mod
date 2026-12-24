@@ -5945,5 +5945,30 @@
 				<bShareBonuses>1</bShareBonuses>
 			</PersonalUnion>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_WORLD_NOT_ENOUGH</Type>
+			<Description>TXT_KEY_TRAIT_WORLD_NOT_ENOUGH</Description>
+			<ShortDescription>TXT_KEY_TRAIT_WORLD_NOT_ENOUGH_SHORT</ShortDescription>
+			<TimeZones>
+				<iNumZones>12</iNumZones>
+				<YieldModifiers>
+					<iYield>0</iYield>
+					<iYield>5</iYield>
+					<iYield>5</iYield>
+				</YieldModifiers>
+			</TimeZones>
+			<Actions>
+				<Action>
+					<When>OnTimeZones</When>
+					<If>
+						<iTimeZones>12</iTimeZones>
+					</If>
+					<Do>
+						<iGoldenAgePercent>100</iGoldenAgePercent>
+						<Message>TXT_KEY_TRAIT_WORLD_NOT_ENOUGH_MESSAGE</Message>
+					</Do>
+				</Action>
+			</Actions>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>
