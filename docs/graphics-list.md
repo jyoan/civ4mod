@@ -748,3 +748,27 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 |---|---|---|
 | 指導者の一枚絵 | oil painting portrait of King Philip II of Spain around 1580, pale man in his fifties with a short greying blond beard and tired blue eyes, tall black hat, plain black doublet with a small white ruff, the Order of the Golden Fleece on a thin black ribbon, one hand on a stack of letters, half body, background of a bare stone study with a globe and a window toward the towers of El Escorial | カルロス1世と見分けられるように、黒ずくめの服と高い帽子にする。鎧は着せない |
 | PhilipII_Angry | 同じ絵で、眉を寄せ、口を結び、目を細める | 構図は変えない |
+
+## AC. 五賢帝（2026-12-24。未依頼）
+
+`civ-design` のローマの 3 人目の指導者ネルウァと、その後に続く 4 人の分。仕様と作り方は J・K と同じ。画像は `art-src/five_emperors/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/five_emperors/` に置く。ゲームの途中で顔が替わるので、5 人が並んで見分けられることが大事。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Nerva_Happy.dds / Nerva_Angry.dds（一枚絵、2 枚） | `art-src/five_emperors/handoff/Art/LeaderHeads/Nerva/` | アウグストゥス（3D） | G の国王と同じ形式と手順 |
+| Trajan_Happy.dds / Trajan_Angry.dds（2 枚） | `…/Art/LeaderHeads/Trajan/` | ユリウス・カエサル（3D） | 同上 |
+| Hadrian_Happy.dds / Hadrian_Angry.dds（2 枚） | `…/Art/LeaderHeads/Hadrian/` | ペリクレス（3D） | 同上 |
+| AntoninusPius_Happy.dds / AntoninusPius_Angry.dds（2 枚） | `…/Art/LeaderHeads/AntoninusPius/` | ユスティニアヌス1世（3D） | 同上 |
+| MarcusAurelius_Happy.dds / MarcusAurelius_Angry.dds（2 枚） | `…/Art/LeaderHeads/MarcusAurelius/` | シャルルマーニュ（3D） | 同上 |
+| LEADER_NERVA・LEADER_TRAJAN・LEADER_HADRIAN・LEADER_ANTONINUS_PIUS・LEADER_MARCUS_AURELIUS（ボタン、5 枚） | `Buttons/LeaderHeads/` | 上と同じ指導者 | 縦に縮める前の一枚絵から作る。後の 4 枚は、プロジェクトのボタンにも使う |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| ネルウァ | oil painting portrait of the Roman emperor Nerva in 97 AD, thin clean-shaven man in his late sixties with a long hooked nose, hollow cheeks and short grey hair, white toga with a purple border, laurel wreath, half body, background of the senate house in soft morning light | 5 人の中でいちばん年を取っている |
+| トラヤヌス | oil painting portrait of the Roman emperor Trajan around 106 AD, clean-shaven weathered man in his early fifties with straight grey-brown hair combed onto the forehead, bronze muscle cuirass with a red cloak, half body, background of legion standards and a wooden bridge across a wide river | 鎧を着せるのは、トラヤヌスとマルクス |
+| ハドリアヌス | oil painting portrait of the Roman emperor Hadrian around 125 AD, man in his late forties with curly brown hair and a short full curly beard, traveling cloak over a tunic, half body, background of a long stone wall that runs over green hills under grey clouds | 髭のある最初の皇帝。長城を背景に入れる |
+| アントニヌス・ピウス | oil painting portrait of the Roman emperor Antoninus Pius around 150 AD, calm kind man in his sixties with grey curly hair and a trimmed grey beard, plain white toga, a rolled letter in his hand, half body, background of a sunlit country villa with vines | ハドリアヌスより年上で、穏やかな顔にする |
+| マルクス・アウレリウス | oil painting portrait of the Roman emperor Marcus Aurelius around 172 AD, tired thoughtful man of about fifty with thick curly dark hair turning grey and a long curly beard, dark cuirass under a heavy cloak, half body, background of a tent at night with an oil lamp and an open notebook | 長い髭で、ハドリアヌスと見分ける |
+| 5 人の Angry | 同じ絵で、眉を寄せ、口を結ぶ | 構図は変えない |
