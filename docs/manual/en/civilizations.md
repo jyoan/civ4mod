@@ -25,7 +25,7 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 | [England](#england) | **The Empire on which the Sun Never Sets**<br>A sea empire at its best beyond the sea. Strong expeditions, carried by a fleet that is fast and cheap. | Elizabeth: Letters of Marque<br>Victoria: Great Exhibition<br>Churchill: Never Surrender |
 | [Ethiopia](#ethiopia) | **Highland Kingdom**<br>Every city on a hill. Cities that are easy to defend, and fast religious buildings in hilly land. | Zara Yaqob: King of Faith |
 | [France](#france) | **Revolution**<br>Changing civics pays. The price of anarchy becomes a golden age, and the defense holds during it. | Louis XIV: Sun King<br>Napoleon: Grande Armee<br>De Gaulle: Resistance |
-| [Germany](#germany) | **Industrialization**<br>Strategic resources become industry. The more resources you hold, the more the whole country produces. | Frederick: Miracle of the House of Brandenburg<br>Bismarck: Blood and Iron |
+| [Germany](#germany) | **Industrialization, Ruhr Industrial Region**<br>Strategic resources become industry, and railroads bring the production of the whole country together in one city. | Frederick: Miracle of the House of Brandenburg<br>Bismarck: Blood and Iron |
 | [Greece](#greece) | **Agora**<br>Specialist cities are one step stronger. Settling great people pays off better. | Alexander: Cosmopolitanism<br>Pericles: Age of Pericles |
 | [Holy Rome](#holy-rome) | **Imperial Estates**<br>The only civilization that starts with an ally. Play the emperor who holds the princes together. | Charlemagne: Twelve Paladins<br>Frederick II: Stupor Mundi |
 | [Inca](#inca) | **People of the Andes**<br>Peaks, which nobody uses, become tiles to work. The more mountainous the land, the better. | Huayna Capac: Qhapaq Nan<br>Pachacuti: Tawantinsuyu |
@@ -113,7 +113,7 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 ## Byzantium
 
 **Civilization trait: Taxis** (`TRAIT_RANKS`)
-- Effect: all combat units except air units get +2% strength for each monastery of the state religion, +3% for each temple, +5% for each cathedral and +10% for the holy city (at most +50%).
+- Effect: all combat units except air units get +2% strength for each monastery of the state religion, +3% for each temple, +5% for each cathedral and +10% for the holy city (at most +50%). A unique espionage mission, Smuggle Silkworm Eggs: after Calendar, a spy on a tile with a calendar resource (silk, spices, dye and so on) in another civilization's territory adds one of that resource to your capital, if you do not have it yourself (v3).
 - In short: the buildings of faith are the strength of the army. The more religious buildings, the stronger the troops.
 
 **Justinian I** (Spiritual, Imperialistic): **Hagia Sophia** (`TRAIT_HAGIA_SOPHIA`)
@@ -191,8 +191,8 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 - In short: world wonders make research and great people. The more wonders, the higher the science of the whole country.
 
 **Churchill** (Charismatic, Protective): **Never Surrender** (`TRAIT_FINEST_HOUR`)
-- Effect: +15% production in all cities while at war with a civilization that declared war on you. Air units get Interception I.
-- In short: a country that rises when attacked. During a defensive war, production pushes the enemy back.
+- Effect: +15% production in all cities while at war with a civilization that declared war on you, or while your enemies together have more military power than you (v3). Another +15% while enemy land units are in your territory (v3). Air units get Interception I.
+- In short: a country that rises when it is cornered. Its production is at its highest when the homeland is invaded.
 
 ## Ethiopia
 
@@ -227,6 +227,10 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 **Civilization trait: Industrialization** (`TRAIT_INDUSTRIALIZATION`)
 - Effect: with iron, +5% production in all cities; with coal, +10%; with oil, +10% (they add up). Starts near iron and coal.
 - In short: strategic resources become industry. The more resources you hold, the more the whole country produces.
+
+**Civilization trait: Ruhr Industrial Region** (`TRAIT_RUHR`; v3)
+- Effect: with Steel, the unique process Ruhr Industrial Region sends 50% of a city's production to another city in the same trade network. With Railroad, it sends 100%. You choose the city that receives when you choose the process.
+- In short: the production of the whole country can be brought together in one city, to hurry a wonder or to hold a city at the front.
 
 **Frederick** (Philosophical, Organized): **Miracle of the House of Brandenburg** (`TRAIT_BRANDENBURG_MIRACLE`)
 - Effect: all combat units get +20% strength against a civilization with more military power.
@@ -357,8 +361,8 @@ Each civilization has one civilization trait; each leader has a unique trait of 
 - In short: the more horses, the stronger the cavalry. You can also chase famous horses across the steppe.
 
 **Genghis Khan** (Aggressive, Imperialistic): **Unity of the Steppe** (`TRAIT_STEPPE_UNITY`)
-- Effect: peace with the barbarians, and both can enter each other's territory. With Horseback Riding, you see the barbarian units.
-- In short: a conqueror with the barbarians on his side. While others suffer from barbarians, he alone expands freely.
+- Effect: land combat units (scouts too) get +25% strength against barbarians, and a defeated barbarian (not an animal) joins you with a chance of 50%. After Feudalism, defeated units of other civilizations also join you with a chance of 15%. With Horseback Riding, you see the barbarian units. (Changed in v3; up to 2.0 he was at peace with the barbarians.)
+- In short: a conqueror who wins the tribes of the steppe by fighting them. The army grows the more you ride into barbarian land, and after Feudalism the soldiers of conquered countries join too.
 
 **Kublai Khan** (Aggressive, Creative): **Great Yuan Ulus** (`TRAIT_YUAN_ULUS`)
 - Effect: +1 trade route in all cities. Capturing the capital of an enemy in a war gives one of its leader's basic traits; eliminating a civilization gives all of them.

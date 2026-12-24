@@ -7328,4 +7328,76 @@
 		<Spanish>Kokudaka</Spanish>
 		<Japanese>&#30707;&#39640;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_FINEST_HOUR_INVADED</Tag>
+		<English>Fight on the Beaches (invaded)</English>
+		<French>Fight on the Beaches (invaded)</French>
+		<German>Fight on the Beaches (invaded)</German>
+		<Italian>Fight on the Beaches (invaded)</Italian>
+		<Spanish>Fight on the Beaches (invaded)</Spanish>
+		<Japanese>&#25105;&#12425;&#12399;&#28023;&#23736;&#12391;&#25126;&#12358;&#65288;&#20405;&#25915;&#26178;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_FINEST_HOUR_INVADED_SHORT</Tag>
+		<English>Beaches</English>
+		<French>Beaches</French>
+		<German>Beaches</German>
+		<Italian>Beaches</Italian>
+		<Spanish>Beaches</Spanish>
+		<Japanese>&#28023;&#23736;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_STEPPE_UNITY</Tag>
+		<English>Unity of the Steppe</English>
+		<French>Unity of the Steppe</French>
+		<German>Unity of the Steppe</German>
+		<Italian>Unity of the Steppe</Italian>
+		<Spanish>Unity of the Steppe</Spanish>
+		<Japanese>&#33609;&#21407;&#12398;&#32113;&#19968;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ESPIONAGE_SILK_SMUGGLERS</Tag>
+		<English>Smuggle Silkworm Eggs</English>
+		<French>Smuggle Silkworm Eggs</French>
+		<German>Smuggle Silkworm Eggs</German>
+		<Italian>Smuggle Silkworm Eggs</Italian>
+		<Spanish>Smuggle Silkworm Eggs</Spanish>
+		<Japanese>&#32121;&#12398;&#23494;&#36664;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_RUHR</Tag>
+		<English>Ruhr Industrial Region</English>
+		<French>Ruhr Industrial Region</French>
+		<German>Ruhr Industrial Region</German>
+		<Italian>Ruhr Industrial Region</Italian>
+		<Spanish>Ruhr Industrial Region</Spanish>
+		<Japanese>&#12523;&#12540;&#12523;&#24037;&#26989;&#22320;&#24111;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_RUHR_SHORT</Tag>
+		<English>Ruhr</English>
+		<French>Ruhr</French>
+		<German>Ruhr</German>
+		<Italian>Ruhr</Italian>
+		<Spanish>Ruhr</Spanish>
+		<Japanese>&#12523;&#12540;&#12523;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROCESS_RUHR</Tag>
+		<English>Ruhr Industrial Region</English>
+		<French>Ruhr Industrial Region</French>
+		<German>Ruhr Industrial Region</German>
+		<Italian>Ruhr Industrial Region</Italian>
+		<Spanish>Ruhr Industrial Region</Spanish>
+		<Japanese>&#12523;&#12540;&#12523;&#24037;&#26989;&#22320;&#24111;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROCESS_RUHR_STRATEGY</Tag>
+		<English>A city with nothing to build can send its production to a city that is building a wonder or fighting off an invasion.</English>
+		<French>A city with nothing to build can send its production to a city that is building a wonder or fighting off an invasion.</French>
+		<German>A city with nothing to build can send its production to a city that is building a wonder or fighting off an invasion.</German>
+		<Italian>A city with nothing to build can send its production to a city that is building a wonder or fighting off an invasion.</Italian>
+		<Spanish>A city with nothing to build can send its production to a city that is building a wonder or fighting off an invasion.</Spanish>
+		<Japanese>&#20316;&#12427;&#12418;&#12398;&#12398;&#12394;&#12356;&#37117;&#24066;&#12398;&#29983;&#29987;&#21147;&#12434;&#12289;&#12411;&#12363;&#12398;&#37117;&#24066;&#12408;&#36865;&#12426;&#12414;&#12377;&#12290;&#19990;&#30028;&#36986;&#29987;&#12434;&#20316;&#12427;&#37117;&#24066;&#12420;&#12289;&#21069;&#32218;&#12398;&#37117;&#24066;&#12434;&#21161;&#12369;&#12425;&#12428;&#12414;&#12377;&#12290;</Japanese>
+	</TEXT>
 </Civ4GameText>

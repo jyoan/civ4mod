@@ -1001,5 +1001,51 @@
 				<TraitType>TRAIT_CHEKA</TraitType>
 			</PrereqOrTraits>
 		</EspionageMissionInfo>
+		<EspionageMissionInfo>
+			<Type>ESPIONAGEMISSION_SILK_SMUGGLERS</Type>
+			<Description>TXT_KEY_ESPIONAGE_SILK_SMUGGLERS</Description>
+			<iCost>75</iCost>
+			<bIsPassive>0</bIsPassive>
+			<bIsTwoPhases>0</bIsTwoPhases>
+			<bTargetsCity>0</bTargetsCity>
+			<bSelectPlot>1</bSelectPlot>
+			<TechPrereq>TECH_CALENDAR</TechPrereq>
+			<iVisibilityLevel>0</iVisibilityLevel>
+			<bInvestigateCity>0</bInvestigateCity>
+			<bSeeDemographics>0</bSeeDemographics>
+			<bNoActiveMissions>0</bNoActiveMissions>
+			<bSeeResearch>0</bSeeResearch>
+			<bDestroyImprovement>0</bDestroyImprovement>
+			<iDifficultyMod>-50</iDifficultyMod>
+			<iDestroyBuildingCostFactor>0</iDestroyBuildingCostFactor>
+			<iDestroyUnitCostFactor>0</iDestroyUnitCostFactor>
+			<iDestroyProjectCostFactor>0</iDestroyProjectCostFactor>
+			<iDestroyProductionCostFactor>0</iDestroyProductionCostFactor>
+			<iBuyUnitCostFactor>0</iBuyUnitCostFactor>
+			<iBuyCityCostFactor>0</iBuyCityCostFactor>
+			<iStealTreasuryTypes>0</iStealTreasuryTypes>
+			<iCityInsertCultureAmountFactor>0</iCityInsertCultureAmountFactor>
+			<iCityInsertCultureCostFactor>0</iCityInsertCultureCostFactor>
+			<iCityPoisonWaterCounter>0</iCityPoisonWaterCounter>
+			<iCityUnhappinessCounter>0</iCityUnhappinessCounter>
+			<iCityRevoltCounter>0</iCityRevoltCounter>
+			<iBuyTechCostFactor>0</iBuyTechCostFactor>
+			<iSwitchCivicCostFactor>0</iSwitchCivicCostFactor>
+			<iSwitchReligionCostFactor>0</iSwitchReligionCostFactor>
+			<iPlayerAnarchyCounter>0</iPlayerAnarchyCounter>
+			<iCounterespionageNumTurns>0</iCounterespionageNumTurns>
+			<iCounterespionageMod>0</iCounterespionageMod>
+			<PrereqOrTraits>
+				<TraitType>TRAIT_RANKS</TraitType>
+			</PrereqOrTraits>
+			<SmuggleBonuses>
+				<BonusType>BONUS_BANANA</BonusType>
+				<BonusType>BONUS_DYE</BonusType>
+				<BonusType>BONUS_INCENSE</BonusType>
+				<BonusType>BONUS_SILK</BonusType>
+				<BonusType>BONUS_SPICES</BonusType>
+				<BonusType>BONUS_SUGAR</BonusType>
+			</SmuggleBonuses>
+		</EspionageMissionInfo>
 	</EspionageMissionInfos>
 </Civ4EspionageMissionInfo>

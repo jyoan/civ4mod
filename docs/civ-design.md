@@ -60,7 +60,7 @@
 | `Conquest/bStateReligion`、`Conquest/ReligionBuildings`、`Conquest/iBuildingSurviveModifier`、`Conquest/bNoPopulationLoss` | サラディン |
 | `FeatureEffects/GrowthChanges` の森、陸の非戦闘ユニットへのウッドマンⅡ（`FreePromotionSets` の `bFreePromotionNoUnitCombat`） | ハイアワサ（2026-12-24 まではシッティング・ブル） |
 | 外洋艦への目印の昇進と、`bHiddenNationality` の昇進を付け外しする呪文（`PromotionPrereq1`・`AddPromotionType1`・`RemovePromotionType1`・`PyResult`） | エリザベス |
-| `bDefensiveWar` + `YieldModifiers` の生産、航空ユニットへの迎撃Ⅰ（`FreePromotionSets`） | チャーチル |
+| `bDefensiveWar`・`bOutmatched`・`bInvaded`（2 つは 2026-12-24） + `YieldModifiers` の生産、航空ユニットへの迎撃Ⅰ（`FreePromotionSets`） | チャーチル |
 | 昇進の `Movement/ImpassablePlotPassages` の山岳・`iEnemyHealChange`・`ConditionalCombat/AttackFromTerrains` の山岳 | ハンニバル |
 | `PyOnCityAcquired`・`PyOnPlayerEliminated`（`startGoldenAge`。占領で半分・滅亡で全部の黄金期） | 大キュロス |
 | `UnitCombatProductionModifiers` の銃火器・装甲、`iNonAggressionTurns`・`ProvokeWar`（相互不可侵条約と挑発） | ビスマルク |
@@ -72,7 +72,9 @@
 | 昇進の `ConditionalCombat/iOtherReligion`・`ConditionalCombat/iStateReligionCityAttack` | イザベル |
 | `NoObsolescence/BuildingClasses` の城壁・城、`BuildingHappinessChanges` の城壁・城、`bStackCityDefense`（2026-11-30 に王建から移した） | ギルガメッシュ |
 | `bNewCityStateReligion`、`bOtherReligionsToCapital` | ザラ・ヤコブ |
-| `Barbarian/bAlly`、`PrereqTech`（騎乗）+ `Barbarian/bVision` | チンギス・ハーン |
+| `ConditionalCombat/iBarbarian`・`CombatSpoils/iBarbarianCapturePercent`・`CapturePrereqTech` の昇進（2026-12-24）、`PrereqTech`（騎乗）+ `Barbarian/bVision` | チンギス・ハーン |
+| `EspionageMissionInfo/SmuggleBonuses`（暦の資源の密輸） | ビザンチン（2026-12-24） |
+| `ProcessInfo/ProductionTransfer`（都市の生産力をほかの都市へ送る） | ドイツ（2026-12-24） |
 | `Borders/EnemyAttrition` | オラニエ公ヴィレム1世 |
 | `iEnemyWarWearinessModifier`、`Religion/iGreatPeopleRate`、`iDenounceAttitudeChange` | ガンジー（`iDefenseCombatPercent` は 2026-11-28 に外した） |
 | `NoObsolescence/BuildingClasses` の世界遺産 | ラムセス２世 |
@@ -171,6 +173,7 @@
 | ケルト（文明） | ドルイドの森: 全陸上ユニットが森で移動 2 倍・防御 +25%、森にいるユニットの回復 +20%、都市圏の森 1 つにつき幸福 +1、森のバイアス（2026-11-19。数値は仮。丘陵は固有ユニット・固有建造物に任せる） | `FreePromotionSets`（`PROMOTION_DRUID_FOREST`: `FeatureDoubleMoves`・`FeatureDefenses`）、`FeatureHappinessChanges`、`StartBias/Features`、`FeatureEffects/HealChanges` | 実装済み `TRAIT_DRUID_FOREST` |
 | オランダ（文明） | 東インド会社: 幹部の成功率 +50%、幹部が国境を閉じた国にも入れる、企業を設立すると本社に幹部 3 体 | `iCorporationSpreadChange`、昇進の `bRivalTerritory`、`PyOnCorporationFounded` | 実装済み `TRAIT_VOC` |
 | ドイツ（文明） | 産業化: 鉄があれば全都市の生産 +5%、石炭 +10%、石油 +10%（2026-11-28 に「産業主義で +10%」から替えた。`TRAIT_INDUSTRIAL_POWER` は誰も持たない） | `ConditionalFreeTraits` の `PrereqBonus` で `TRAIT_INDUSTRY_IRON`・`_COAL`・`_OIL`（`YieldModifiers`） | 実装済み、ゲームで確認済み `TRAIT_INDUSTRIALIZATION` |
+| ドイツ（文明の 2 つ目。2026-12-24） | ルール工業地帯（短縮名「ルール」）: 鋼鉄を得ると、固有の生産「ルール工業地帯」で、都市の生産力の 50% を、交易網でつながった別の都市へ送れる。鉄道を得ると 100% になる | `PROCESS_RUHR`（`PrereqOrTraits` `TRAIT_RUHR`、`TechPrereq` 鋼鉄、`ProductionTransfer` の `iPercent` 50・`TechPercents` 鉄道 100・`bTradeNetwork`） | 実装済み、ゲームで未確認 `TRAIT_RUHR` |
 | エジプト（文明） | ナイルの賜物: 氾濫原 生産 +1、不衛生なし。氾濫原のバイアス。工学で労働者が運河を掘れる（自国の領土で、川か湖につながる辺。沿った平地の砂漠は氾濫原に。どのタイルも川の辺は 3 本まで） | `FeatureEffects/YieldChangeList`、`FeatureEffects/HealthChanges`、`StartBias/Features`、作業 `BUILD_NILE_CANAL_*`（`RiverEdge`・`RiverFeature`・`iMaxPlotRiverEdges` 3、`iTime` 1000） | 実装済み `TRAIT_NILE`。運河のボタンは仮（農場） |
 | ロシア（文明） | 広大な大地: 都市圏の半径 +1（3。文化レベルの条件なし）、ツンドラ・雪原の食料 +1（2026-11-28 に文化圏 +1 から替えた。アンコールの効果を移した） | `iCityRadiusChange`、`TerrainYieldChanges` | 実装済み、ゲームで確認済み `TRAIT_VAST_LAND` |
 | モンゴル（文明） | 騎馬の民: 牧草地 食料 +1、騎乗ユニットの経験値 +2。馬のバイアス。騎乗ユニットに昇進「駿馬」: 馬 1 つにつき戦闘力 +10%（輸入した馬も数える。上限 +50%）（2026-11-28）。移動する固有の資源「名馬」: 5 ターンごとに 3 タイル以内へ移り、モンゴルの文化圏に入るかモンゴルのユニットが同じタイルで手番を終えると馬になる。馬と名馬は畜産なしで見える（2026-11-29） | `ImprovementYieldChanges`、`UnitCombatFreeExperiences`、`StartBias/BonusBiases`、`FreePromotionSets`（`PROMOTION_FINE_HORSES`。`ConditionalCombat/BonusCombatPercents`・`ConditionalCombat/iBonusCombatMaxPercent`）、`Reveal/Bonuses`、資源 `BONUS_FAMOUS_HORSE`（`PrereqOrTraits`・`Wander`） | 実装済み `TRAIT_HORSE_PEOPLE` |
@@ -181,7 +184,7 @@
 | ハイアワサ | 森を育む: 領土の森が広がりやすい。陸の非戦闘ユニットにウッドマンⅡ（2026-11-28。2026-12-24 にシッティング・ブルから移した） | `FeatureEffects/GrowthChanges`、`FreePromotionSets`（`PROMOTION_WOODSMAN2`） | 実装済み、ハイアワサではゲームで未確認 `TRAIT_FOREST_KEEPER` |
 | シッティング・ブル | ブラックヒルズの守り（短縮名「黒い丘」。2026-12-24。それまでの「森を育む」はハイアワサへ移した）: 陸上の戦闘ユニットは、自国の領土にいるとき戦闘力 +20%（攻撃でも防御でも） | `FreePromotionSets`（陸の全兵科に `PROMOTION_BLACK_HILLS`。`ConditionalCombat/iInBorders`） | 実装済み、ゲームで未確認 `TRAIT_BLACK_HILLS` |
 | エリザベス | 私掠免状: 外洋に出られる艦（キャラベル船以降。私掠船を除く）が、行動「私掠免状を交付」「私掠免状を返上」で国籍を隠す・戻す（どちらも移動力をすべて使い、1 ターンに 1 回）（2026-11-28 に「フリゲートが国籍を隠す」から替えた） | `FreePromotionSets` で目印の昇進 `PROMOTION_BLUE_WATER`（外洋艦隊）を 12 の艦船のクラスに配る。呪文 `SPELL_ISSUE_LETTERS_OF_MARQUE`（条件は外洋艦隊と `reqNotHasPromotion`）・`SPELL_RETURN_LETTERS_OF_MARQUE` が `PROMOTION_LETTERS_OF_MARQUE`（`bHiddenNationality`）を付け外しし、`PyResult` で `finishMoves`。`Help` | 実装済み、ゲームで確認済み `TRAIT_LETTERS_OF_MARQUE` |
-| チャーチル | ネバーサレンダー（2026-11-28 に「最も輝ける時」から改名。短縮名「不屈」）: 自分に宣戦してきた相手と交戦中は全都市の生産 +15%（2026-11-28 に「戦時」から変更）。航空ユニットに迎撃Ⅰ（2026-11-28） | `bDefensiveWar` で `TRAIT_FINEST_HOUR_WAR`（`YieldModifiers`）、`FreePromotionSets` で `UNITCOMBAT_AIR` に `PROMOTION_INTERCEPTION1` | 実装済み `TRAIT_FINEST_HOUR` |
+| チャーチル | ネバーサレンダー（2026-11-28 に「最も輝ける時」から改名。短縮名「不屈」）: 次のどちらかの間は全都市の生産 +15%: 自分に宣戦してきた相手と交戦中（2026-11-28 に「戦時」から変更）、敵の軍事力の合計が自国より上（2026-12-24）。敵の陸上部隊が自国の領土にいる間はさらに +15%（どちらが宣戦した戦争でも。2026-12-24）。航空ユニットに迎撃Ⅰ（2026-11-28） | `ConditionalFreeTraits` の `bDefensiveWar` と `bOutmatched` で `TRAIT_FINEST_HOUR_WAR`、`bInvaded` で `TRAIT_FINEST_HOUR_INVADED`（どちらも `YieldModifiers`）、`FreePromotionSets` で `UNITCOMBAT_AIR` に `PROMOTION_INTERCEPTION1` | 実装済み（2026-12-24 の分はゲームで未確認） `TRAIT_FINEST_HOUR` |
 | ウィリアム3世 | イングランド銀行（短縮名「国債」。2026-12-24）: 国庫がマイナスになっても、支出の 20 ターン分まではストライキが起きない（借金。利子はない。借りた分では買い物できない） | `iDebtTurns` 20 | 実装済み、ゲームで未確認 `TRAIT_BANK_OF_ENGLAND` |
 | ハンニバル | アルプス越え: 陸上ユニットが山岳に入れる（山岳でターンを迎えると 20% のダメージ）。敵の領土での回復 +10。山岳のタイルから攻撃すると戦闘力 +50%（奇襲。2026-11-28） | 昇進の `Movement/ImpassablePlotPassages`・`iEnemyHealChange`・`ConditionalCombat/AttackFromTerrains`（`TERRAIN_PEAK`） | 実装済み `TRAIT_ALPS` |
 | ハンニバル | イタリア遠征（短縮名「遠征」。4 つ目の志向。2026-12-12。アルプス越えは相手の土地に山岳がないと効かず弱いので足した）: 本国からの補給なしに 15 年戦い、ローマ兵の装備で再武装した。弓兵・騎乗・白兵戦ユニットは自分の領土の外（敵国でも）でアップグレードできる。自分の領土の外の戦闘で経験値 +1。アップグレードしても経験値が減らない。弓兵・騎乗・白兵戦のアップグレード費 -25%（どこでも）。アップグレードしても移動力が残り、移動力を使い切ったユニットもアップグレードできる。AI も戦地でアップグレードする（`AI_upgrade` が `canUpgrade` を通る） | `UpgradeAnywhereUnitCombats`（`UNITCOMBAT_ARCHER`・`MOUNTED`・`MELEE`、`bExcludeEnemyTerritory` なし）、`iExpOutsideBordersChange` 1、`iMaxExperienceAfterUpgrade` -1、`UnitCombatUpgradeDiscounts` 25（3 兵科）、`bUpgradeKeepMoves`、`bUpgradeWithoutMoves` | 実装済み `TRAIT_ITALIAN_CAMPAIGN` |
@@ -192,7 +195,8 @@
 | イザベル | レコンキスタ: 異教徒との戦闘力 +25%、国教の広まった都市への攻撃 +25% | 昇進の `ConditionalCombat/iOtherReligion`・`ConditionalCombat/iStateReligionCityAttack` | 実装済み `TRAIT_RECONQUISTA` |
 | ギルガメッシュ | ウルクの城壁: 城壁と城が陳腐化しない。城壁・城に幸福 +1 ずつ（2026-11-29）。都市の文化による防御と建造物の防御を合計する（2026-11-30 に王建から移した） | `NoObsolescence/BuildingClasses`、`BuildingHappinessChanges`、`bStackCityDefense` | 実装済み `TRAIT_WALLS_OF_URUK` |
 | ザラ・ヤコブ | 信仰の王: 新しい都市に国教が広まる。ほかの文明が宗教を創始すると、首都にその宗教が広まる（さかのぼらない。2026-11-28） | `bNewCityStateReligion`、`bOtherReligionsToCapital` | 実装済み `TRAIT_KING_OF_FAITH` |
-| チンギス・ハーン | 草原の統一: 蛮族と平和。騎乗を得ると蛮族の視界を共有する（蛮族のユニット・動物・都市が見ているタイルが見える。2026-11-19 に追加。視界は強力なので騎乗を条件にした）。ゲーム開始時にゲーム全体を破壊的な蛮族にする（2026-11-29。AI のチンギスでも。「蛮族なし」が有効なら何もしない） | `Barbarian/bAlly`、`ConditionalFreeTraits` の `PrereqTech`（`TECH_HORSEBACK_RIDING`）で `TRAIT_STEPPE_UNITY_VISION`（`Barbarian/bVision`）、`PyOnGameStart` の `forceGameOption(pPlayer, eTrait, 'GAMEOPTION_RAGING_BARBARIANS')`。Help `TXT_KEY_TRAIT_STEPPE_UNITY_HELP` | 実装済み `TRAIT_STEPPE_UNITY` |
+| チンギス・ハーン（2026-12-24） | 草原の統一: 陸上の戦闘ユニット（斥候も）は、蛮族との戦闘力 +25%、倒した蛮族（動物は除く）を 50% で配下にする。封建制度を得ると、ほかの文明の倒したユニットも 15% で配下になる（蛮族は合わせて 65%）。騎乗を得ると蛮族の視界を共有する（蛮族のユニット・動物・都市が見ているタイルが見える。2026-11-19 から） | `FreePromotionSets`（`DOMAIN_LAND` の全兵科に `PROMOTION_STEPPE_UNITY`。`ConditionalCombat/iBarbarian` 25、`CombatSpoils/iBarbarianCapturePercent` 50・`iCapturePercent` 15・`CapturePrereqTech` `TECH_FEUDALISM`）、`ConditionalFreeTraits` の `PrereqTech`（`TECH_HORSEBACK_RIDING`）で `TRAIT_STEPPE_UNITY_VISION`（`Barbarian/bVision`） | 実装済み、ゲームで未確認 `TRAIT_STEPPE_UNITY` |
+| チンギス・ハーン（2026-12-24 まで） | 草原の統一: 蛮族と平和。騎乗を得ると蛮族の視界を共有する（蛮族のユニット・動物・都市が見ているタイルが見える。2026-11-19 に追加。視界は強力なので騎乗を条件にした）。ゲーム開始時にゲーム全体を破壊的な蛮族にする（2026-11-29。AI のチンギスでも。「蛮族なし」が有効なら何もしない） | `Barbarian/bAlly`、`ConditionalFreeTraits` の `PrereqTech`（`TECH_HORSEBACK_RIDING`）で `TRAIT_STEPPE_UNITY_VISION`（`Barbarian/bVision`）、`PyOnGameStart` の `forceGameOption(pPlayer, eTrait, 'GAMEOPTION_RAGING_BARBARIANS')`。Help `TXT_KEY_TRAIT_STEPPE_UNITY_HELP` | 実装済み `TRAIT_STEPPE_UNITY` |
 | スターリン | NKVD（2026-12-24 に「チェカ」から改名。チェカは 1917〜22 年の組織で、スターリンの時代は NKVD。短縮名も「NKVD」。固有ユニット「チェキスト」の名前はそのまま）: 最初から生産「諜報」（ハンマーを諜報ポイントに）を選べる。固有ユニット「チェキスト」（スパイ。移動力 2、コスト 30）。諜報ポイント +25%。諜報任務「要人の殺害」「要人の誘拐」「体制転覆」（相手が採用できる社会制度を何でも押し付ける）「国教転覆」（自分の国教でない宗教か国教なしを押し付ける）を使える（ほかの文明は使えない。後の 2 つは 2026-11-23 に追加）。水源への毒混入・不満を煽るの値が 8 → 12。ほかの文明と接触する前の諜報ポイントも貯まる（2026-12-10、ユーザーの指定） | 生産の `PrereqOrTraits`（`PROCESS_ESPIONAGE`）、`UniqueUnits`（`UNIT_CHEKIST`）、`CommerceModifiers`、`bStockEspionageBeforeContact`、諜報任務の `PrereqOrTraits`・`DisableTraits`（`ESPIONAGEMISSION_CHEKA_CITY_POISON_WATER`・`_UNHAPPINESS`） | 実装済み `TRAIT_CHEKA`（2026-11-22。焦土 `TRAIT_SCORCHED_EARTH` は同日に削除し、`Borders/EnemyAttrition` はヴィレムへ移した） |
 | ガンジー | 非暴力不服従: 敵の厭戦感情 +100%。都市の宗教 1 つにつき偉人率 +10%（2026-11-28 に防衛時の戦闘力 +10% を外し、+50% から上げた）。非難: ガンジーに宣戦した文明への、ほかの文明の態度 -2（その戦争が続く間。2026-11-28） | `iEnemyWarWearinessModifier`、`Religion/iGreatPeopleRate`、`iDenounceAttitudeChange` -2 | 実装済み `TRAIT_SATYAGRAHA` |
 | ラムセス２世 | 我が名はオジマンディアス（2026-11-28 に「永遠の記念碑」から改名。短縮名「王」）: すべての世界遺産が陳腐化しない（BtS で陳腐化する 13 個を並べた） | `NoObsolescence/BuildingClasses` | 実装済み `TRAIT_ETERNAL_MONUMENTS` |
@@ -219,7 +223,7 @@
 | ペリクレス | ペリクレス時代: 黄金時代の期間 +50%、黄金時代の偉人ポイント +100%。黄金時代中に偉人（大将軍を除く）が生まれると黄金時代が 2 ターン延びる（ゲームの速度で調整。1 回の黄金時代で通常の長さまで）。黄金時代中は文化 +25%（2026-11-28） | `iGoldenAgeModifier`、`GoldenAge/iGreatPeopleRateModifier`、`PyOnGreatPersonBorn`（`extendGoldenAge`）・`PyOnGoldenAgeStart`（カウンターを 0 に）、`bGoldenAge` で `TRAIT_AGE_OF_PERICLES_GOLDEN`（`CommerceModifiers`）、`Help` | 実装済み、ゲームで確認済み `TRAIT_AGE_OF_PERICLES` |
 | ブレヌス | 敗者に災いあれ: 戦闘に勝つたびに、負けた側の国庫の 5% を奪い、倒したユニットの基本の戦闘力 × 2 の金を得る（生産の速度で調整。2026-11-28 に金 +5 から替えた） | 昇進の `CombatSpoils/iGoldStealPercent`（上限なし）・`CombatSpoils/iGoldPerStrength` 200（全戦闘ユニット） | 実装済み、ゲームで確認済み `TRAIT_VAE_VICTIS` |
 | ユスティニアヌス1世 | ハギア・ソフィア: 僧院が陳腐化しない。宗教を創始すると、聖都にその宗教の宣教師 +2 体（BtS の 1 体と合わせて 3 体。2026-11-22 に追加）。僧院を生産（購入を含む）で建てると、その都市にその宗教の宣教師が 1 体（上限を無視）。大聖堂の生産 +100%（2026-11-28） | `NoObsolescence/SpecialBuildings`（`SPECIALBUILDING_MONASTERY`）、`PyOnReligionFounded`（`createMissionaries(pPlayer, eReligion, 2, pCity)`）、`PyOnBuildingBuilt`（`isSpecialBuildingIn`・`createMissionaries`）、`SpecialBuildingProductionModifiers`（大聖堂）、`Help` | 実装済み `TRAIT_HAGIA_SOPHIA`（僧院はゲームで確認済み） |
-| ビザンチン（文明） | 位階（Civ6 の位階から。2026-11-29 に英語名を Court Ranks から Civ6 の Taxis に替えた。昇進も同じ）: 航空以外の全戦闘ユニットが、国教の僧院 1 つにつき戦闘力 +2%、寺院 +3%、大聖堂 +5%、聖地 +10%（合計の上限 +50%）。陳腐化した僧院は数えないが、ユスティニアヌス1世なら僧院が陳腐化しないので残る | `FreePromotionSets`（`PROMOTION_RANKS`。昇進の `ConditionalCombat/BuildingCombatPercents` の `bStateReligion`、聖地は 7 宗教の建物クラスを 1 つずつ、`ConditionalCombat/iBuildingCombatMaxPercent` 50） | 実装済み `TRAIT_RANKS` |
+| ビザンチン（文明） | 位階（Civ6 の位階から。2026-11-29 に英語名を Court Ranks から Civ6 の Taxis に替えた。昇進も同じ）: 航空以外の全戦闘ユニットが、国教の僧院 1 つにつき戦闘力 +2%、寺院 +3%、大聖堂 +5%、聖地 +10%（合計の上限 +50%）。陳腐化した僧院は数えないが、ユスティニアヌス1世なら僧院が陳腐化しないので残る。固有の諜報任務「絹の密輸」（2026-12-24）: 相手の領土にある暦の資源（バナナ・染料・香・絹・香辛料・砂糖）のうち、自国が持っていないもののタイルの上でスパイが行うと、その資源が 1 つ首都に加わる。前提は暦。取引で受け取っている資源は「持っている」に数えない | `FreePromotionSets`（`PROMOTION_RANKS`。昇進の `ConditionalCombat/BuildingCombatPercents` の `bStateReligion`、聖地は 7 宗教の建物クラスを 1 つずつ、`ConditionalCombat/iBuildingCombatMaxPercent` 50）、`ESPIONAGEMISSION_SILK_SMUGGLERS`（`PrereqOrTraits` `TRAIT_RANKS`・`SmuggleBonuses`） | 実装済み（任務はゲームで未確認） `TRAIT_RANKS` |
 | アショーカ | ダルマの勅令: 都市の宗教 1 つにつき、その都市で作ったユニットの経験値 +1（2026-11-28 に「国教の都市の幸福 +1・衛生 +1」から替えた。経験値は戦争の準備中に要るので平時も効く）。2026-11-29 に徳川家康と同じ天下泰平（戦争が終わると 20 ターン泰平志向）を足した（カリンガ戦争の悔恨）。徳川はリメイクするので、共有する子の志向の表示名をアショーカ向けに替えた（`TRAIT_PAX_TOKUGAWA_WAR` は「ダルマの勅令（戦時）」、`TRAIT_PAX_TOKUGAWA_PEACE` は「ダルマの治世」。種類名と徳川の本体「天下泰平」はそのまま） | `Religion/iExperience`、`ConditionalFreeTraits`（`TRAIT_PAX_TOKUGAWA_WAR` を共有）、Help は `TXT_KEY_TRAIT_PAX_TOKUGAWA_HELP` を共有 | 実装済み、ゲームで確認済み `TRAIT_DHAMMA` |
 | スレイマン | 立法者（2026-11-28 に「大建築家スィナン」から改名。短縮名「立法」）: 大技術者の偉人ポイント +100%。自国の都市が文化で反乱・寝返りを起こさない。他国の文化による不満がない（2026-11-28） | `GreatPeopleClassRateModifiers`（大技術者）、`CultureFlip/bNoRevoltAndNoFlip`、`bNoForeignCultureAnger` | 実装済み、ゲームで確認済み `TRAIT_SINAN` |
 | オラニエ公ヴィレム1世 | 洪水線: 自国の領土では、交戦中の敵の陸上ユニットの移動コスト +1。自国の領土にいる交戦中の敵が毎ターン最大 HP の 10% を失う（50% まで） | `Borders/iEnemyMoveCost`、`Borders/EnemyAttrition` | 実装済み `TRAIT_RELIEF_OF_LEIDEN`（移動コストはゲームで確認済み。2026-11-22 に「ライデンの解放」から改名し、損耗をスターリンから移した） |
@@ -812,6 +816,40 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
   - AI: 人口 4 未満でまだ育つ都市は、平和で、守備のユニットがいて、ほかに建てる建造物がある間だけ、軍事ユニットを後回しにする
 - ザラ・ヤコブ: そのままにする（ユーザー。史実のイメージとは違うが、ほかにない能力なので残す）
 
+#### チャーチル・チンギス・ビザンチンの見直し（2026-12-24 に決定。数値は仮）
+
+- チャーチル:
+  - 自分から宣戦した戦争でも、押されたとき（敵の軍事力の合計が自国より上）と、本土に攻め込まれたときに働くようにした。軍事力はゲーム情報の画面の値で、自国の側には属国も数える
+  - +15% が 2 段で、最大 +30%。侵攻の分は、敵の戦える陸のユニットが領土のタイルにいる間だけ。沖の船に乗った部隊は数えない
+  - 判定はターンの初めと、戦争・和平などの時点なので、最大 1 ターン遅れる
+  - 名前（Claude の案）: 侵攻の分は「我らは海岸で戦う」（1940 年 6 月 4 日の下院演説）。志向の名前「ネバーサレンダー」も同じ演説から
+  - 2 つの条件は汎用の `ConditionalFreeTraits` の条件（`docs/tags/trait-hooks.md`）
+- チンギス・ハーン:
+  - ユーザーの決定: 最初から蛮族と平和なのはやめる。蛮族との戦闘ボーナスと捕獲を付ける。斥候が蛮族の弓兵を撃退して仲間にするのもよい。「蛮族を 10 体倒すと即位（黄金期）」は現実的でないので入れない。ほかの文明のユニットの 15% の捕獲は、軍事の技術のあとにする
+  - 次は Claude の案: +25%、50%、軍事の技術は封建制度（敵を家来にする、という主題に合わせた。ギルドなら中世の終わりになる）
+  - 遊び方: 序盤は蛮族の多い土地へ出て行くほど軍が増える。ユニットの維持費は増えるので、増やしすぎると研究が遅れる。捕獲したユニットは、勝ったユニットのタイルに現れ、そのターンは動けない
+  - 斥候は攻撃できないので、守って勝ったときだけ仲間にする
+  - 騎乗の視界は残した。敵の蛮族を見つけに行くために使う
+  - ヴァンダルとの違い: ヴァンダルは蛮族と平和で、蛮族を味方として使う（`Barbarian/bAlly`）。チンギスは戦って従える
+- ビザンチン:
+  - ユーザーの決定: 諜報任務「絹の密輸」だけを足し、位階は 今のまま（Civ シリーズがモチーフ）にする
+  - 任務の決まり（2026-12-15 のユーザーの決定）は `docs/v2-ideas.md` の「ビザンツ固有の諜報任務: 資源の密輸」、仕組みは `docs/tags/espionage.md` の `SmuggleBonuses`
+  - 数値は 75 EP（施設の破壊と同じ）、成功しやすさは都市の水への毒と同じ（`iDifficultyMod` -50）
+
+#### ドイツのルール工業地帯（2026-12-24 に決定）
+
+- ユーザーの決定:
+  - 富や研究の生産のように、ハンマーをほかの都市へ送る。送り先の都市は画面で選ぶ
+  - 名前は「ルール工業地帯」。鋼鉄で、生産力の 50% を交易網でつながった都市へ送れる。鉄道のあとは 100% になる
+  - 産業化の鉄 +5%・石炭 +10%・石油 +10% は全部残す
+- 作り:
+  - ドイツの文明の志向の 2 つ目 `TRAIT_RUHR` が、固有の生産 `PROCESS_RUHR` を持つ。汎用のタグは `ProcessInfo/ProductionTransfer`（`docs/tags/civic.md`）
+  - ユーザーの提案は、親の志向が、技術で解禁される 2 つの子の志向（50% と 100%）を持ち、100% を得たら 50% を無効にする形だった。実装は任されたので、生産を 1 つにして、技術で % だけが上がるタグ（`TechPercents`）にした。鉄道を得たときに、生産中の都市の指示も送り先もそのまま引き継がれ、生産の一覧に似た項目が 2 つ並ばない
+  - 鉄道の前提に鋼鉄があるので、鉄道だけを先に得ることはない
+- 遊び方: 工業地帯の都市をいくつか作り、世界遺産・プロジェクト・宇宙船の部品や、前線の都市の守りに生産力を集める。鉄・石炭・石油の生産 +% は送る都市の生産力に掛かるので、送る量も増える
+- 注意: 100% なら、国中の生産力が 1 つの都市に集まる。強すぎると感じたら `TechPercents` の値を下げる
+- AI のドイツは、作るもののない都市で使う。送り先は、世界遺産やプロジェクトを作っている都市が先
+
 #### 未決定の小さな点
 
 実装のときに決めればよい。
@@ -933,6 +971,10 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_HYDRAULIC_CITY`（水利都市、短縮名「水利」） | クメールの文明の志向（2026-12-24）。`CityEffects` の 2 項目: `bCapital` に `bAddsFreshWater`、条件なしに `iFreeCitizen` 1（`FreeCitizenPlots` は `bUnimproved` と `IMPROVEMENT_FARM`） |
 | `TRAIT_GOD_KING_WORKS`（神王の造営、短縮名「造営」） | スーリヤヴァルマン2世の志向（2026-12-24）。`FoodProduction` の `bWorldWonders` だけ。`Help` はない |
 | `TRAIT_ASTRONOMICAL_DIARIES`（天文日誌、短縮名「天文」） | バビロニアの文明の志向（2026-12-24）。`BuildingEraCommerceChanges` の図書館の研究 2 だけ。`Help` はない |
+| `TRAIT_FINEST_HOUR_INVADED`（我らは海岸で戦う（侵攻時）、短縮名「海岸」） | チャーチルの `TRAIT_FINEST_HOUR` が `bInvaded` の間に与える（2026-12-24）。`YieldModifiers` の生産 15 だけ |
+| `PROMOTION_STEPPE_UNITY`（草原の統一） | チンギスの志向が陸の全兵科に配る（2026-12-24）。`iBarbarian` 25、`iBarbarianCapturePercent` 50、`iCapturePercent` 15（`CapturePrereqTech` `TECH_FEUDALISM`）。`UnitCombats` は空。ボタンは大将軍の昇進 |
+| `ESPIONAGEMISSION_SILK_SMUGGLERS`（絹の密輸） | ビザンチンの固有の諜報任務（2026-12-24）。`iCost` 75、`iDifficultyMod` -50、`TechPrereq` 暦、`SmuggleBonuses` は暦の資源 6 つ |
+| `TRAIT_RUHR`（ルール工業地帯、短縮名「ルール」）・`PROCESS_RUHR`（ルール工業地帯） | ドイツの文明の志向の 2 つ目と、その固有の生産（2026-12-24）。志向そのものにはタグがない。生産のボタンは鉄道の作業 |
 | `CIVILIZATION_IROQUOIS`（イロコイ連邦） | 新しい文明（2026-12-24。Civ5 がモチーフ）。初期技術は狩猟・農業、色は `PLAYERCOLOR_GREEN_AND_BLACK`、旗・都市・ユニットの見た目と声はネイティブ・アメリカン、都市名 24（首都はオノンドーガ。オノンドーガとオナイダは本体のキー）。文明の志向は `TRAIT_FOREST_PEOPLE` |
 | `LEADER_HIAWATHA`（ハイアワサ） | イロコイの指導者。AI の性格はリンカーンの複製（遺産の重み 20、平和の重み 10、防衛協定は満足から）、絵と外交の音楽はシッティング・ブル。好きな社会制度は代議制、フレーバーは生産 5・成長 2。勤労志向・防衛志向・森を育む |
 | `UNIT_IROQUOIS_MOHAWK_WARRIOR`（モホーク戦士） | イロコイの固有の剣士。`BonusType` なし、`FeatureAttacks`・`FeatureDefenses` の森林・ジャングル 33。3D とボタンは犬戦士 |

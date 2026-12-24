@@ -123,5 +123,30 @@
 			</ProductionToCommerceModifiers>
 			<Button>Art/Interface/Buttons/Process/ProcessEspionage.dds</Button>
 		</ProcessInfo>
+		<ProcessInfo>
+			<Type>PROCESS_RUHR</Type>
+			<Description>TXT_KEY_PROCESS_RUHR</Description>
+			<Strategy>TXT_KEY_PROCESS_RUHR_STRATEGY</Strategy>
+			<TechPrereq>TECH_STEEL</TechPrereq>
+			<PrereqOrTraits>
+				<TraitType>TRAIT_RUHR</TraitType>
+			</PrereqOrTraits>
+			<ProductionToCommerceModifiers>
+				<iProductionToCommerceModifier>0</iProductionToCommerceModifier>
+				<iProductionToCommerceModifier>0</iProductionToCommerceModifier>
+				<iProductionToCommerceModifier>0</iProductionToCommerceModifier>
+			</ProductionToCommerceModifiers>
+			<ProductionTransfer>
+				<iPercent>50</iPercent>
+				<TechPercents>
+					<TechPercent>
+						<TechType>TECH_RAILROAD</TechType>
+						<iPercent>100</iPercent>
+					</TechPercent>
+				</TechPercents>
+				<bTradeNetwork>1</bTradeNetwork>
+			</ProductionTransfer>
+			<Button>,Art/Interface/Buttons/Builds/BuildRailroad.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,3,9</Button>
+		</ProcessInfo>
 	</ProcessInfos>
 </Civ4ProcessInfo>

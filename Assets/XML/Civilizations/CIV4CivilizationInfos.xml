@@ -1566,6 +1566,10 @@
 					<TraitType>TRAIT_INDUSTRIALIZATION</TraitType>
 					<bTrait>1</bTrait>
 				</Trait>
+				<Trait>
+					<TraitType>TRAIT_RUHR</TraitType>
+					<bTrait>1</bTrait>
+				</Trait>
 			</Traits>
 			<DerivativeCiv>NONE</DerivativeCiv>
 			<CivilizationSelectionSound>AS3D_GERMANY_SELECT</CivilizationSelectionSound>

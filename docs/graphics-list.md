@@ -615,6 +615,8 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | BUILDING_IROQUOIS_LONGHOUSE（建造物のボタン） | `Buttons/Buildings/` | 溶鉱炉 | 3D は溶鉱炉のまま |
 | PROMOTION_PLAINS_RIDER（昇進のボタン） | `Buttons/Promotions/` | 機動力 | スー族の志向は仮なので、決まってから |
 | PROMOTION_BLACK_HILLS（昇進のボタン） | `Buttons/Promotions/` | ゲリラⅠ | シッティング・ブルの志向 |
+| PROMOTION_STEPPE_UNITY（昇進のボタン） | `Buttons/Promotions/` | 大将軍の昇進 | チンギス・ハーンの志向（モンゴル。2026-12-24） |
+| PROCESS_RUHR（生産のボタン） | `Buttons/Process/` | 鉄道の作業 | ドイツの固有の生産（2026-12-24） |
 
 ### プロンプト（{subject}）
 

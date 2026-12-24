@@ -3356,6 +3356,14 @@
 					<TraitType>TRAIT_FINEST_HOUR_WAR</TraitType>
 					<bDefensiveWar>1</bDefensiveWar>
 				</ConditionalFreeTrait>
+				<ConditionalFreeTrait>
+					<TraitType>TRAIT_FINEST_HOUR_WAR</TraitType>
+					<bOutmatched>1</bOutmatched>
+				</ConditionalFreeTrait>
+				<ConditionalFreeTrait>
+					<TraitType>TRAIT_FINEST_HOUR_INVADED</TraitType>
+					<bInvaded>1</bInvaded>
+				</ConditionalFreeTrait>
 			</ConditionalFreeTraits>
 		</TraitInfo>
 		<TraitInfo>
@@ -3490,9 +3498,20 @@
 			<Description>TXT_KEY_TRAIT_STEPPE_UNITY</Description>
 			<ShortDescription>TXT_KEY_TRAIT_STEPPE_UNITY_SHORT</ShortDescription>
 			<!-- Raging Barbarians turned off for the release (left for players to find): <Help>TXT_KEY_TRAIT_STEPPE_UNITY_HELP</Help> -->
-			<Barbarian>
-				<bAlly>1</bAlly>
-			</Barbarian>
+			<FreePromotionSets>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_STEPPE_UNITY</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+					<FreePromotionDomains>
+						<DomainType>DOMAIN_LAND</DomainType>
+					</FreePromotionDomains>
+				</FreePromotionSet>
+			</FreePromotionSets>
 			<ConditionalFreeTraits>
 				<ConditionalFreeTrait>
 					<TraitType>TRAIT_STEPPE_UNITY_VISION</TraitType>
@@ -5522,6 +5541,21 @@
 			<ShortDescription>TXT_KEY_TRAIT_KOKUDAKA_SHORT</ShortDescription>
 			<iFreeUnitsPopulationPercent>20</iFreeUnitsPopulationPercent>
 			<bMilitaryFoodProduction>1</bMilitaryFoodProduction>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_FINEST_HOUR_INVADED</Type>
+			<Description>TXT_KEY_TRAIT_FINEST_HOUR_INVADED</Description>
+			<ShortDescription>TXT_KEY_TRAIT_FINEST_HOUR_INVADED_SHORT</ShortDescription>
+			<YieldModifiers>
+				<iYield>0</iYield>
+				<iYield>15</iYield>
+				<iYield>0</iYield>
+			</YieldModifiers>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_RUHR</Type>
+			<Description>TXT_KEY_TRAIT_RUHR</Description>
+			<ShortDescription>TXT_KEY_TRAIT_RUHR_SHORT</ShortDescription>
 		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>
