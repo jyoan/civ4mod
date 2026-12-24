@@ -5646,5 +5646,55 @@
 			<ShortDescription>TXT_KEY_TRAIT_CARNIVAL_SHORT</ShortDescription>
 			<iWeLoveTheKingChance>100</iWeLoveTheKingChance>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_RIALTO</Type>
+			<Description>TXT_KEY_TRAIT_RIALTO</Description>
+			<ShortDescription>TXT_KEY_TRAIT_RIALTO_SHORT</ShortDescription>
+			<BuildingCosts>
+				<BuildingCost>
+					<BuildingType>BUILDING_CORPORATION_1</BuildingType>
+					<iCost>600</iCost>
+				</BuildingCost>
+				<BuildingCost>
+					<BuildingType>BUILDING_CORPORATION_2</BuildingType>
+					<iCost>600</iCost>
+				</BuildingCost>
+				<BuildingCost>
+					<BuildingType>BUILDING_CORPORATION_3</BuildingType>
+					<iCost>600</iCost>
+				</BuildingCost>
+				<BuildingCost>
+					<BuildingType>BUILDING_CORPORATION_4</BuildingType>
+					<iCost>600</iCost>
+				</BuildingCost>
+				<BuildingCost>
+					<BuildingType>BUILDING_CORPORATION_5</BuildingType>
+					<iCost>600</iCost>
+				</BuildingCost>
+				<BuildingCost>
+					<BuildingType>BUILDING_CORPORATION_6</BuildingType>
+					<iCost>600</iCost>
+				</BuildingCost>
+				<BuildingCost>
+					<BuildingType>BUILDING_CORPORATION_7</BuildingType>
+					<iCost>600</iCost>
+				</BuildingCost>
+			</BuildingCosts>
+			<Deals>
+				<iGoldLimitModifier>100</iGoldLimitModifier>
+				<bReexport>1</bReexport>
+			</Deals>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_FOURTH_CRUSADE</Type>
+			<Description>TXT_KEY_TRAIT_FOURTH_CRUSADE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_FOURTH_CRUSADE_SHORT</ShortDescription>
+			<HireWar>
+				<bIgnoreAttitude>1</bIgnoreAttitude>
+				<iMaxCities>1</iMaxCities>
+				<bCoastalOnly>1</bCoastalOnly>
+				<iGarrison>2</iGarrison>
+			</HireWar>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

@@ -652,3 +652,26 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | 旗・文明のボタン | an armillary sphere over a cross, framed by a branch of coffee and a branch of tobacco, simple emblem of the Empire of Brazil | 旗は白い図柄だけを残す（地はゲームが文明の色を塗る）。文字は入れない |
 | 祖国義勇兵 | a Brazilian infantry volunteer of 1865 in a dark blue coat and a kepi, holding a rifle with a bayonet, jungle and swamp behind | |
 | 植物園 | an avenue of very tall imperial palms leading to a fountain in a tropical botanical garden, green mountains behind | |
+
+## X. ヴェネツィア（2026-12-24。未依頼）
+
+`civ-design` の新しい文明ヴェネツィアの分。仕様と作り方は J・K と同じ。画像は `art-src/venice/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/venice/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Dandolo_Happy.dds / Dandolo_Angry.dds（指導者の一枚絵、2 枚） | `art-src/venice/handoff/Art/LeaderHeads/Dandolo/` | シャルルマーニュ（3D） | G の国王と同じ形式と手順 |
+| LEADER_DANDOLO（ボタン） | `Buttons/LeaderHeads/` | シャルルマーニュ | 縦に縮める前の一枚絵から作る |
+| FlagDECAL_Venice.dds（旗） | `art-src/venice/handoff/Art/Interface/TeamColor/` | ローマ | 128×128、DXT5、ミップマップ 3 |
+| CIVILIZATION_VENICE（文明のボタン） | `Buttons/Civilizations/` | ローマ | 旗の図柄から |
+| UNIT_VENICE_GREAT_GALLEY（ユニットのボタン） | `Buttons/Units/` | 三段櫂船 | 3D は三段櫂船のまま |
+| BUILDING_VENICE_ARSENALE（建造物のボタン） | `Buttons/Buildings/` | 乾ドック | 3D は乾ドックのまま |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| 指導者の一枚絵 | oil painting portrait of Doge Enrico Dandolo of Venice around 1202, very old man with a long white beard and clouded blind eyes, wearing a gold brocade mantle and the early pointed doge's cap with a small cross sewn on it, one hand on the shoulder of a page, half body, background of a lagoon full of galleys | 目は白く濁らせ、視線を正面に向けない。後の時代の角（つの）の形の帽子にはしない。シャルルマーニュと見分けられるように、王冠と剣は持たせない |
+| Dandolo_Angry | 同じ絵で、眉を寄せ、口を固く結び、顎を上げる | 構図は変えない |
+| 旗・文明のボタン | the winged lion of Saint Mark standing in profile with one paw on an open book, simple emblem | 旗は白い図柄だけを残す（地はゲームが文明の色を塗る）。本に文字は入れない |
+| 大ガレー船 | a wide medieval Venetian merchant galley with two lateen sails and a long row of oars, high sterncastle, calm green sea | |
+| アルセナーレ | the entrance of the Venetian Arsenal with two square brick towers on both sides of a canal, unfinished galleys on slipways behind | |
