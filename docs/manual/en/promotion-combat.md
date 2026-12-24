@@ -26,6 +26,7 @@ All of these values are in percent (int).
 | `iOverseas` | The unit stands on a tile in a region (area) that is different from that of the capital of its owner. Open ocean belongs to no region, so it is not overseas. The tile of the unit itself is used, for an attack too. |
 | `iForeignTerritory` | The unit stands on a tile of another team's territory. Tiles with no owner do not count. The tile of the unit itself is used, for an attack too. |
 | `iFlatland` | The battle is on open flat land: a tile that is no hill, mountain or water and has no forest or jungle (no feature with a defense bonus). A city on flat land counts. The tile that is attacked (the one of the defender) is used, for both sides, as for `iHillsAttack` and `iHillsDefense` of the base game. Negative values of those two make a unit weak on hills. |
+| `iCoastal` (v3) | A land unit on land beside the sea (a port too), or a ship in coastal waters. Not in lakes or in the ocean. On any coast, whoever owns it. The tile of the unit itself is used, for an attack too. Not for air units. |
 | `iFlatlandWithdrawal` (v3) | Not strength: it is added to the withdrawal chance, only when the unit **attacks** an enemy on open flat land (as for `iFlatland`). The total goes up to 90%. To give experience or something else on a withdrawal, use `OnWithdraw` of the [Actions](actions.md) of the promotion. |
 | `iAnarchy` | While the owner is in anarchy. |
 | `iGoldenAge` | While the owner is in a golden age. |

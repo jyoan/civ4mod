@@ -3594,4 +3594,67 @@
 		<Spanish>Test Civic (Cities at Sea)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#28023;&#12398;&#37117;&#24066;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_STORM</Tag>
+		<English>Test Trait (Storm)</English>
+		<French>Test Trait (Storm)</French>
+		<German>Test Trait (Storm)</German>
+		<Italian>Test Trait (Storm)</Italian>
+		<Spanish>Test Trait (Storm)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#23888;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_STORM_SHORT</Tag>
+		<English>Storm</English>
+		<French>Storm</French>
+		<German>Storm</German>
+		<Italian>Storm</Italian>
+		<Spanish>Storm</Spanish>
+		<Japanese>&#23888;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_STORM</Tag>
+		<English>Test Civic (Storm)</English>
+		<French>Test Civic (Storm)</French>
+		<German>Test Civic (Storm)</German>
+		<Italian>Test Civic (Storm)</Italian>
+		<Spanish>Test Civic (Storm)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#23888;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TEST_COASTAL</Tag>
+		<English>Test Promotion (Coast)</English>
+		<French>Test Promotion (Coast)</French>
+		<German>Test Promotion (Coast)</German>
+		<Italian>Test Promotion (Coast)</Italian>
+		<Spanish>Test Promotion (Coast)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#26119;&#36914;&#65288;&#27839;&#23736;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TEST_AI_CONTROL</Tag>
+		<English>Test Promotion (AI Control)</English>
+		<French>Test Promotion (AI Control)</French>
+		<German>Test Promotion (AI Control)</German>
+		<Italian>Test Promotion (AI Control)</Italian>
+		<Spanish>Test Promotion (AI Control)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#26119;&#36914;&#65288;&#33258;&#21205;&#34892;&#21205;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TEST_STORM</Tag>
+		<English>Test Storm</English>
+		<French>Test Storm</French>
+		<German>Test Storm</German>
+		<Italian>Test Storm</Italian>
+		<Spanish>Test Storm</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12398;&#23888;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_TEST_STORM</Tag>
+		<English>Test Spell (Storm)</English>
+		<French>Test Spell (Storm)</French>
+		<German>Test Spell (Storm)</German>
+		<Italian>Test Spell (Storm)</Italian>
+		<Spanish>Test Spell (Storm)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#21610;&#25991;&#65288;&#23888;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

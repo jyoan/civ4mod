@@ -117,6 +117,12 @@ bool CvUnitAI::AI_update()
 		return false;
 	}
 
+	// bAIControl of the promotions (added by Trait Workshop)
+	if (AI_controlledMove())
+	{
+		return false;
+	}
+
 	if (getGroup()->isAutomated())
 	{
 		switch (getGroup()->getAutomateType())

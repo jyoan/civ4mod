@@ -3005,6 +3005,8 @@ void CvPlayer::doTurnUnits()
 		}
 	}
 
+	doTraitPythonHook(TRAIT_PYHOOK_TURN_START);	// PyOnTurnStart (added by Trait Workshop): before the AI promotes the units and casts its spells
+
 	if (getID() == GC.getGameINLINE().getActivePlayer())
 	{
 		gDLL->getFAStarIFace()->ForceReset(&GC.getInterfacePathFinder());

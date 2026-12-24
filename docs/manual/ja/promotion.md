@@ -284,6 +284,25 @@
 - AI は本体どおりランダム。Python の `doGoody` が部族集落を処理したときは本体どおり。
 - 画面を開いたままセーブして読み込むと、報酬は失われる。
 
+### PromotionInfo/bAIControl（v3）
+
+- 値: 真偽。既定は偽。
+- その昇進を持つユニットは、人間のプレイヤーのものでも AI が動かす。選んで見ることはできるが、命令はできず、ほかのユニットとグループを組めない。ターンの終了を待たせない。
+- 近くの敵を攻撃し（勝率 20% 以上）、いなければ見回る。
+- **嵐**: `bOnlyDefensive` のユニットに、周りにダメージを与える[呪文](spell.md)（`iDamage`・`iRange`・`bAllowAI`。条件はそのユニットかユニットの分類か昇進）を持たせると、攻撃の代わりに敵を追い、毎ターンの終わりに呪文を唱える。積み荷のある船を先に狙う。戦闘力を高くしておけば、倒されず、そのタイルを塞ぐ。
+- 嵐のタイルに自分のユニットがいると、嵐が代わりに防御する。
+- ユニットの `FreePromotions` で持たせる。敵の艦隊のそばに出すには、志向の `PyOnTurnStart` で [`summonAtEnemyFleet`](trait-hooks.md) を使う。
+- Python: `CvPromotionInfo.isAIControl()`、`CyUnit.isAIControl()`
+
+```xml
+<PromotionInfo>
+	<Type>PROMOTION_STORM</Type>
+	<Description>TXT_KEY_PROMOTION_STORM</Description>
+	<bAIControl>1</bAIControl>
+	<Button>...</Button>
+</PromotionInfo>
+```
+
 ### PromotionInfo/bForcedLabor
 
 - 値: 真偽。既定は偽。

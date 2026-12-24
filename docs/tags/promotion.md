@@ -225,6 +225,26 @@
 - 固有ユニットの初期昇進（`UnitInfo/FreePromotions`）や志向の `FreePromotionSets` で配る。
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=9`
 
+### `PromotionInfo/bAIControl`
+
+- ファイル: `CIV4PromotionInfos.xml`（`bChooseGoody` の次）
+- 2026-12-24。北条時宗の台風のため。FFH2 の同名のタグから。コードは `CvAIControl.cpp`。
+- その昇進を持つユニットは、人間のプレイヤーのものでも AI が動かす。選んで見ることはできるが、命令はできない。
+  - `CvSelectionGroup::isAutomated` が真になる（人間のユニットだけ）ので、BtS の自動化した労働者と同じところ（`CvPlayerAI::AI_unitUpdate`）で動き、ターンの終了も待たせない。
+  - 命令の禁止: ボタンは `CvGame::canHandleAction`、右クリックの移動などは `CvGame::selectionListGameNetMessage`。
+  - ほかのユニットとグループを組めない（`CvUnit::canJoinGroup`）。グループの中で昇進を得たら、そこから抜ける。
+- 動き（`CvUnitAI::AI_controlledMove`）:
+  - 人間のもの: 3 ターン先、次に 10 ターン先までの、勝率 20% 以上の敵を攻撃する。いなければ見回る。
+  - **嵐**: `bOnlyDefensive` のユニットで、自分のユニット・ユニットの分類・昇進を条件にした、周りにダメージを与える呪文（`iDamage` と `iRange`）を持つもの。AI のものも同じ動きをする。このターンに届く範囲で、呪文が一番多くの敵に当たる水のタイル（陸のユニットなら陸）へ動く。船は 10 点、積み荷 1 つにつき +10 点、陸のユニットは 5 点。届くところに敵がいなければ、3 ターン先までの一番近い敵へ向かう。
+  - AI のもの（嵐でない）: ふつうのユニット AI のまま。
+- 呪文: `CvPlayerAI::AI_doSpells` が、人間のものでもこのユニットだけは唱えさせる（`bAllowAI` の呪文。ターンの終わり、動いたあと）。
+- セーブしない値で、`updatePromotionCounts` で数え直す。
+- 説明文 `TXT_KEY_PROMOTION_AI_CONTROL`
+- Python は `CvPromotionInfo.isAIControl()`・`CyUnit.isAIControl()`
+- 嵐を呼ぶ共通関数は `summonAtEnemyFleet`（`trait-hooks.md`）。
+- キャッシュの形式: `CvPromotionInfo` `uiFlag=42`
+- 検証: `PROMOTION_TEST_AI_CONTROL`・`UNIT_TEST_STORM`
+
 ### `PromotionInfo/FeatureSpreads`
 
 - ファイル: `CIV4PromotionInfos.xml`

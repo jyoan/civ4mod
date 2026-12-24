@@ -167,6 +167,11 @@ protected:
 	bool AI_settlerSeaTransport();
 	bool AI_seaStartExplore();	// SeaStart of the traits (added by Trait Workshop)
 	bool AI_foundOceanCity(CvUnit* pSettlerUnit);	// SeaCities of the traits (added by Trait Workshop)
+	// bAIControl of the promotions (added by Trait Workshop, CvAIControl.cpp)
+	bool AI_controlledMove();
+	int AI_getStormRange() const;
+	int AI_stormPlotValue(const CvPlot* pPlot, int iRange) const;
+	void AI_stormMove(int iRange);
 	bool AI_settlerSeaFerry();
 	bool AI_specialSeaTransportMissionary();
 	bool AI_specialSeaTransportSpy();

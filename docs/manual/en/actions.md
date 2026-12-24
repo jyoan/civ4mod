@@ -58,7 +58,7 @@ When each one is called is written in [The hooks](trait-hooks.md#the-hooks). All
 
 | Field | Events |
 |---|---|
-| Time and the player | `OnGameStart`, `OnBeginTurn`, `OnEndTurn`, `OnGained`, `OnLost` |
+| Time and the player | `OnGameStart`, `OnTurnStart` (v3), `OnBeginTurn`, `OnEndTurn`, `OnGained`, `OnLost` |
 | Cities and buildings | `OnCityFounded`, `OnCityAcquired`, `OnCityLost`, `OnCityRazed`, `OnOtherCityFounded`, `OnCityGrowth`, `OnCultureExpansion`, `OnCityHurry`, `OnBuildingBuilt`, `OnProjectBuilt`, `OnOtherWonderBuilt`, `OnImprovementChanged`, `OnTimeZones` (v3) |
 | Units and combat | `OnUnitBuilt`, `OnUnitPromoted`, `OnGreatPersonBorn`, `OnCombatWon`, `OnCombatLost`, `OnUnitKilled`, `OnUnitLost`, `OnPillage`, `OnPillaged`, `OnGoodyReceived`, `OnCircumnavigated`, `OnFarthestVoyage` (v3) |
 | Religion and corporations | `OnReligionFounded`, `OnLastReligionClaimed`, `OnOtherReligionFounded`, `OnReligionSpread`, `OnStateReligionChanged`, `OnCorporationFounded`, `OnCorporationSpread` |
@@ -337,7 +337,7 @@ Only for the events with a tile (the same as for `PlotCondition`). First things 
 | `SpeedScale` | The numbers change with the game speed. The value is the name of a percentage of `CIV4GameSpeedInfo.xml` without `i` and `Percent`: `Train`, `Construct`, `Create`, `Research`, `Growth`, `Build`, `Improvement`, `GreatPeople`, `Anarchy`, `GoldenAge`, `Hurry`, `UnitTrade`, `UnitGreatWork`. It does not change `iPopulation`, the numbers of units, `iExperience`, `iHeal`, `iMoves` and `iGoldenAgePercent` (the length of a golden age already depends on the speed). Without it the numbers are used as they are. |
 | `Python` | A Python expression, with the same names as the hook of the event. Use it when only the effect needs Python: the conditions stay in `If`. |
 | `PythonText` | The text key of what `Python` does, for the help and the message. |
-| `Message` | The text key of the message. `%s1` is the name of the trait (or of the unit, or of the promotion), `%s2` the effects and `%s3` the city. `NONE` = no message. Without the tag there is a standard message. It is left out for an Action of `OnBeginTurn`, `OnEndTurn` or `OnMove` that runs every time (no chance and no count in `If`). |
+| `Message` | The text key of the message. `%s1` is the name of the trait (or of the unit, or of the promotion), `%s2` the effects and `%s3` the city. `NONE` = no message. Without the tag there is a standard message. It is left out for an Action of `OnTurnStart`, `OnBeginTurn`, `OnEndTurn` or `OnMove` that runs every time (no chance and no count in `If`). |
 
 - Every number can be negative (the units and `iGoldenAgePercent` only positive). A loss takes at most what is there.
 - `<bHidden>1</bHidden>` in `<Action>` (next to `Do`): no line in the help.

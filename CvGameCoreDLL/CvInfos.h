@@ -605,6 +605,7 @@ public:
 	int getCombatPercentForeignTerritory() const;	// Exposed to Python (added by Trait Workshop)
 	int getFlatlandCombatPercent() const;			// Exposed to Python (added by Trait Workshop)
 	int getFlatlandWithdrawal() const;				// Exposed to Python (added by Trait Workshop)
+	int getCoastalCombatPercent() const;			// Exposed to Python (added by Trait Workshop)
 	int getBarbarianCombatPercent() const;			// Exposed to Python (added by Trait Workshop)
 	int getOtherReligionCombatPercent() const;			// Exposed to Python (added by Trait Workshop)
 	int getGoldenAgeAdvantageCombatPercent() const;	// Exposed to Python (added by Trait Workshop)
@@ -635,6 +636,7 @@ public:
 	bool isImpassablePlotPassageRemoveFeature(int i) const;	// Exposed to Python
 	int getRiverCrossingDamagePercent() const;		// Exposed to Python
 	bool isNoDamagePenalty() const;				// Exposed to Python
+	bool isAIControl() const;					// Exposed to Python (added by Trait Workshop)
 	bool isChooseGoody() const;					// Exposed to Python
 	int getNumFeatureSpreads() const;			// Exposed to Python
 	int getFeatureSpreadFeature(int i) const;	// Exposed to Python
@@ -818,6 +820,7 @@ protected:
 	int m_iCombatPercentForeignTerritory;	// added by Trait Workshop
 	int m_iFlatlandCombatPercent;	// added by Trait Workshop
 	int m_iFlatlandWithdrawal;	// added by Trait Workshop
+	int m_iCoastalCombatPercent;	// added by Trait Workshop
 	int m_iBarbarianCombatPercent;	// added by Trait Workshop
 	int m_iOtherReligionCombatPercent;	// added by Trait Workshop
 	int m_iGoldenAgeAdvantageCombatPercent;	// added by Trait Workshop
@@ -842,6 +845,7 @@ protected:
 	bool m_bRemovedByCombat;
 	bool m_bRemovedWhenHealed;
 	bool m_bNoDamagePenalty;
+	bool m_bAIControl;	// added by Trait Workshop
 	bool m_bChooseGoody;
 	std::vector<int> m_aiFeatureSpreadFeature;		// FeatureSpreads (added by Trait Workshop)
 	std::vector<int> m_aiFeatureSpreadChance;

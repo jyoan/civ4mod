@@ -31,6 +31,21 @@
 - Python は `CvPromotionInfo.getCombatPercentForeignTerritory()`
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=34`
 
+### `PromotionInfo/ConditionalCombat/iCoastal`
+
+- ファイル: `CIV4PromotionInfos.xml`（`iForeignTerritory` の次）
+- 2026-12-24。北条時宗の「異国警固」のため（Civ6 の時宗の「神風」から）。
+- 海に面した陸にいる陸のユニットと、近海にいる船の戦闘力 %。
+  - 陸: 10 タイル以上の水域に面したタイル（`CvPlot::isCoastalLand`。港の都市も）。
+  - 水上: 近海（`SHALLOW_WATER_TERRAIN`）で、同じ広さの水域。湖と外洋では効かない。都市に入っている船は、陸の判定になる。
+- 攻撃でも防御でも**ユニット自身のタイル**で判定する（`iForeignTerritory` と同じ。`CvUnit::getCoastalCombatPercent`、`getExtraCombatPercent` から）。船から上陸して攻撃する陸のユニットは、近海の船の上なら効く。
+- 領土は問わない（他国の海岸でも効く）。航空ユニットには効かない。
+- セーブしない値で、`updatePromotionCounts` で数え直す。
+- 説明文 `TXT_KEY_PROMOTION_COASTAL_COMBAT_PERCENT`
+- Python は `CvPromotionInfo.getCoastalCombatPercent()`
+- キャッシュの形式: `CvPromotionInfo` `uiFlag=42`
+- 検証: `PROMOTION_TEST_COASTAL`
+
 ### `PromotionInfo/ConditionalCombat/iFlatland`
 
 - ファイル: `CIV4PromotionInfos.xml`

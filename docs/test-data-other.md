@@ -697,6 +697,17 @@
 - 平地の敵を攻撃するとき退却のチャンス +60%（`ConditionalCombat/iFlatlandWithdrawal`）。
 - 撤退すると経験値 +4（`Actions` の `OnWithdraw` と `iExperience`）。BtS の 1 と合わせて 5。
 
+## `PROMOTION_TEST_COASTAL`（検証用昇進（沿岸））
+
+- 2026-12-24。社会制度「検証用社会制度（嵐）」の間、全戦闘ユニットに付く（`TRAIT_TEST_STORM`）。
+- 海に面した陸と近海の船の戦闘力 +20%（`ConditionalCombat/iCoastal`）。
+
+## `UNIT_TEST_STORM`（検証用の嵐）・`PROMOTION_TEST_AI_CONTROL`（検証用昇進（自動行動））・`SPELL_TEST_STORM`（検証用呪文（嵐））
+
+- 2026-12-24。`UNIT_GALLEY` を元に、戦闘力 100、移動力 4、`bOnlyDefensive`、`bRivalTerritory`、生産不可。絵とボタンは潜水艦。初期昇進は `PROMOTION_TEST_AI_CONTROL`（`bAIControl`）。
+- 志向 `TRAIT_TEST_STORM` のフックが出す（`docs/test-data.md`）。ワールドビルダーで置いても、自分で動く（消えない）。
+- 呪文は嵐だけが使う（`UnitClassPrereq`）。周囲 1 タイルの敵に平均 20 のダメージ。ほかの検証用呪文とは違い、有効にしてある（ほかのユニットにはボタンが出ない）。
+
 ## 検証用呪文（`SPELL_TEST_*`）は無効
 
 - 2026-11-26 に `CIV4SpellInfos.xml` で項目をすべてコメントアウトした（確認済み。行動ボタンがほかの確認の邪魔になるため）。使うときはコメントの印を外し、キャッシュを消す。

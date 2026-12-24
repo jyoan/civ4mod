@@ -206,6 +206,7 @@ public:
 	int currHitPoints();
 	bool isHurt();
 	bool isNoDamagePenalty();
+	bool isAIControl();	// added by Trait Workshop
 	bool isDead();
 	void setBaseCombatStr(int iCombat);
 	int baseCombatStr();

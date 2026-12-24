@@ -58,6 +58,9 @@
 ##   PyOnTimeZones       pPlayer, eTrait, iZones, iOldZones: when the player has cities in more time zones (TimeZones of the
 ##                     traits) than ever before. iZones: how many zones, iOldZones: the record before, e.g.
 ##                     iOldZones < 12 <= iZones and startGoldenAge(pPlayer)
+##   PyOnTurnStart       pPlayer, eTrait: at the start of the turn of the player, when the units can move again and before they
+##                     do (PyOnBeginTurn is called at the end of the turn, with the income of the cities), e.g.
+##                     summonAtEnemyFleet(pPlayer, eTrait, 'UNITCLASS_X', 3, 2, 3)
 ##   PyOnOtherCityFounded  pPlayer, eTrait, pCity (CyCity of the founder): after another player (any player alive but this
 ##                     one, the barbarians too) founds a city, e.g. offerTreatyTerms(pPlayer, eTrait, pCity, 100,
 ##                     'BUILDINGCLASS_X')
@@ -147,6 +150,7 @@ HOOK_ARGUMENTS = {
 	'PyOnCorporationSpread': ('pCity', 'eCorporation'),
 	'PyOnFarthestVoyage': ('pUnit', 'pPlot', 'iPercent', 'iOldPercent'),
 	'PyOnTimeZones': ('iZones', 'iOldZones'),
+	'PyOnTurnStart': (),
 }
 
 # Called by the DLL (CvPlayer::evalHookPython) for each hook of each trait of the player: the tag of the hook, its

@@ -439,6 +439,8 @@ public:
 	bool isImpassablePlotPassageRemoveFeature(const CvPlot* pPlot) const;	// added by Trait Workshop
 	int getRiverCrossingDamagePercent() const;	// added by Trait Workshop
 	bool isNoDamagePenalty() const;	// added by Trait Workshop. Exposed to Python
+	bool isAIControl() const;	// added by Trait Workshop: bAIControl of the promotions (CvAIControl.cpp). Exposed to Python
+	int getCoastalCombatPercent() const;	// added by Trait Workshop: ConditionalCombat/iCoastal of the promotions on this plot
 	bool isChooseGoody() const;	// added by Trait Workshop: bChooseGoody of the promotions
 	bool hasPromotionFlag(bool (CvPromotionInfo::*pGetter)() const) const;	// added by Trait Workshop: a promotion of the unit says yes
 	int countPromotions(bool (CvPromotionInfo::*pGetter)() const) const;		// added by Trait Workshop: the promotions of the unit that say yes
@@ -940,6 +942,7 @@ protected:
 	int m_iCombatPercentForeignTerritory;	// added by Trait Workshop: iCombatPercentForeignTerritory of the promotions (not saved)
 	int m_iFlatlandCombatPercent;	// added by Trait Workshop: iFlatlandCombatPercent of the promotions (not saved)
 	int m_iFlatlandWithdrawal;	// added by Trait Workshop: iFlatlandWithdrawal of the promotions (not saved)
+	int m_iCoastalCombatPercent;	// added by Trait Workshop: ConditionalCombat/iCoastal of the promotions (not saved)
 	int m_iBarbarianCombatPercent;	// added by Trait Workshop: iBarbarianCombatPercent of the promotions (not saved)
 	int m_iOtherReligionCombatPercent;	// added by Trait Workshop: of the promotions (not saved)
 	int m_iStateReligionCityAttack;	// added by Trait Workshop: of the promotions (not saved)
@@ -969,6 +972,7 @@ protected:
 	int m_iGoldenAgeCombatPercent;			// added by Trait Workshop: sum over the promotions (not saved)
 	std::vector<int> m_aiBonusAffinity;	// added by Trait Workshop: BonusAffinities of the unit and its promotions, [bonus], empty when none (not saved)
 	int m_iNoDamagePenaltyCount;		// added by Trait Workshop: promotions with bNoDamagePenalty (not saved)
+	int m_iAIControlCount;		// added by Trait Workshop: promotions with bAIControl (not saved)
 	int m_iHiddenNationalityCount;		// added by Trait Workshop: promotions with bHiddenNationality (not saved)
 	int m_iMoveStopCount;		// added by Trait Workshop: promotions with an Action of OnMove with bFinishMoves (not saved)
 	int m_iExtraCityAttackPercent;

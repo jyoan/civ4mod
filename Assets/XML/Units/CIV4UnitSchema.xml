@@ -1271,6 +1271,7 @@
 	<ElementType name="iInBorders" content="textOnly" dt:type="int"/>
 	<ElementType name="iOverseas" content="textOnly" dt:type="int"/>
 	<ElementType name="iForeignTerritory" content="textOnly" dt:type="int"/>
+	<ElementType name="iCoastal" content="textOnly" dt:type="int"/>
 	<ElementType name="iFlatland" content="textOnly" dt:type="int"/>
 	<ElementType name="iFlatlandWithdrawal" content="textOnly" dt:type="int"/>
 	<ElementType name="iBarbarian" content="textOnly" dt:type="int"/>
@@ -1284,6 +1285,7 @@
 	<ElementType name="iRiverCrossingDamagePercent" content="textOnly" dt:type="int"/>
 	<ElementType name="bNoDamagePenalty" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bChooseGoody" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bAIControl" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iSpreadChance" content="textOnly" dt:type="int"/>
 	<ElementType name="iSpreadRange" content="textOnly" dt:type="int"/>
 	<ElementType name="bNotOwnPlot" content="textOnly" dt:type="boolean"/>
@@ -1400,6 +1402,7 @@
 		<element type="iInBorders" minOccurs="0"/>
 		<element type="iOverseas" minOccurs="0"/>
 		<element type="iForeignTerritory" minOccurs="0"/>
+		<element type="iCoastal" minOccurs="0"/>
 		<element type="iFlatland" minOccurs="0"/>
 		<element type="iFlatlandWithdrawal" minOccurs="0"/>
 		<element type="iBarbarian" minOccurs="0"/>
@@ -1474,6 +1477,7 @@
 		<element type="bHiddenNationality" minOccurs="0"/>
 		<element type="bNoDamagePenalty" minOccurs="0"/>
 		<element type="bChooseGoody" minOccurs="0"/>
+		<element type="bAIControl" minOccurs="0"/>
 		<element type="bForcedLabor" minOccurs="0"/>
 		<element type="Construction" minOccurs="0"/>
 		<!-- Movement and visibility -->

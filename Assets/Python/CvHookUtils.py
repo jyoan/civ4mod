@@ -578,6 +578,102 @@ def createBarbarianUnits(pCity, szUnitClass, iNum, iRange):
 		iCreated += 1
 	return iCreated
 
+def showPlotMessage(pPlayer, szKey, tArgs, szButton, pPlot):
+	"As showMessage, with the button and an arrow to the plot: a click on the message shows it"
+	szText = CyTranslator().getText(szKey, tArgs)
+	CyInterface().addMessage(pPlayer.getID(), True, gc.getEVENT_MESSAGE_TIME(), szText, "", InterfaceMessageTypes.MESSAGE_TYPE_INFO, szButton, gc.getInfoTypeForString("COLOR_WHITE"), pPlot.getX(), pPlot.getY(), True, True)
+
+def seenEnemyUnits(pPlot, lePlayers, eTeam):
+	"How many units of these players the team sees on the plot, with the cargo of the ships"
+	iCount = 0
+	if pPlot.isVisible(eTeam, False):
+		for i in range(pPlot.getNumUnits()):
+			pUnit = pPlot.getUnit(i)
+			if pUnit.getOwner() in lePlayers and not pUnit.isInvisible(eTeam, False):
+				iCount += 1 + pUnit.getCargo()
+	return iCount
+
+def fleetsInOurWaters(eTeam, lePlayers):
+	"The plots in the waters of the team with a ship of these players that the team sees"
+	dPlots = {}
+	for ePlayer in lePlayers:
+		pPlayer = gc.getPlayer(ePlayer)
+		(pUnit, iter) = pPlayer.firstUnit(False)
+		while pUnit:
+			pPlot = pUnit.plot()
+			if pUnit.getDomainType() == DomainTypes.DOMAIN_SEA and pPlot.isWater() and pPlot.getTeam() == eTeam:
+				if seenEnemyUnits(pPlot, [ePlayer], eTeam) > 0:
+					dPlots[(pPlot.getX(), pPlot.getY())] = pPlot
+			(pUnit, iter) = pPlayer.nextUnit(iter, False)
+	return dPlots.values()
+
+def summonAtEnemyFleet(pPlayer, eTrait, szUnitClass, iTurns, iMaxPerWar, iMinUnits = 1, szTextKey = 'TXT_KEY_MISC_SUMMONED_AT_FLEET', szEnemyTextKey = 'TXT_KEY_MISC_SUMMONED_AT_OUR_FLEET'):
+	"""For PyOnTurnStart: in a war that others declared on the player, a unit of the class appears beside an enemy fleet in the waters of
+	the player, for iTurns turns (0: it stays), at most iMaxPerWar times (the counter of the trait, 0 again when no such war is left) and
+	one at a time. The plot: water without units (no lake, no ice) beside a ship of an attacker, with the most units of the attackers on
+	and around it, the cargo too, but at least iMinUnits. The player (szTextKey) and the attackers around it (szEnemyTextKey) get a
+	message (%s1: the unit, %s2: the other nation; '' for none). Returns True if the unit appeared"""
+	eTeam = pPlayer.getTeam()
+	if not gc.getTeam(eTeam).isAtDefensiveWar():
+		if pPlayer.getTraitCounter(eTrait) != 0:
+			pPlayer.setTraitCounter(eTrait, 0)
+		return False
+	eUnitClass = gc.getInfoTypeForString(szUnitClass)
+	eUnit = pPlayer.getCivilizationUnit(eUnitClass)
+	if eUnit == -1 or pPlayer.getTraitCounter(eTrait) >= iMaxPerWar or pPlayer.getUnitClassCount(eUnitClass) > 0:
+		return False
+	leAttackers = []
+	for ePlayer in range(gc.getMAX_CIV_PLAYERS()):
+		pLoopPlayer = gc.getPlayer(ePlayer)
+		if pLoopPlayer.isAlive() and gc.getTeam(pLoopPlayer.getTeam()).isAtWar(eTeam) and gc.getTeam(pLoopPlayer.getTeam()).isWarDeclaredOn(eTeam):
+			leAttackers.append(ePlayer)
+	iBest = max(iMinUnits, 1)
+	lpBest = []
+	lSeen = []
+	for pFleetPlot in fleetsInOurWaters(eTeam, leAttackers):
+		for iDX in range(-1, 2):
+			for iDY in range(-1, 2):
+				pPlot = plotXY(pFleetPlot.getX(), pFleetPlot.getY(), iDX, iDY)
+				if pPlot.isNone() or (pPlot.getX(), pPlot.getY()) in lSeen:
+					continue
+				lSeen.append((pPlot.getX(), pPlot.getY()))
+				if not pPlot.isWater() or pPlot.isLake() or pPlot.isImpassable() or pPlot.getNumUnits() > 0:
+					continue
+				iUnits = 0
+				for iDX2 in range(-1, 2):
+					for iDY2 in range(-1, 2):
+						pLoopPlot = plotXY(pPlot.getX(), pPlot.getY(), iDX2, iDY2)
+						if not pLoopPlot.isNone():
+							iUnits += seenEnemyUnits(pLoopPlot, leAttackers, eTeam)
+				if iUnits > iBest:
+					iBest = iUnits
+					lpBest = []
+				if iUnits == iBest:
+					lpBest.append(pPlot)
+	if not lpBest:
+		return False
+	lpBest.sort(lambda pA, pB: cmp((pA.getX(), pA.getY()), (pB.getX(), pB.getY())))
+	pPlot = lpBest[CyGame().getSorenRandNum(len(lpBest), "Unit beside an enemy fleet")]
+	pUnit = pPlayer.initUnit(eUnit, pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+	pUnit.setDuration(iTurns)
+	addTraitCounter(pPlayer, eTrait, 1)
+	lszNames = []
+	for ePlayer in leAttackers:
+		pEnemy = gc.getPlayer(ePlayer)
+		bNear = False
+		for iDX in range(-1, 2):
+			for iDY in range(-1, 2):
+				pLoopPlot = plotXY(pPlot.getX(), pPlot.getY(), iDX, iDY)
+				if not pLoopPlot.isNone() and seenEnemyUnits(pLoopPlot, [ePlayer], eTeam) > 0:
+					bNear = True
+		if bNear:
+			lszNames.append(pEnemy.getCivilizationShortDescription(0))
+			if szEnemyTextKey:
+				showPlotMessage(pEnemy, szEnemyTextKey, (pUnit.getName(), pPlayer.getCivilizationShortDescription(0)), pUnit.getButton(), pPlot)
+	if szTextKey:
+		showPlotMessage(pPlayer, szTextKey, (pUnit.getName(), ', '.join(lszNames)), pUnit.getButton(), pPlot)
+	return True
+
 def raiseLabyrinth(pPlayer, bAggressor, iOpenPercent, iGateEdges, szMessageKey = 'TXT_KEY_MISC_LABYRINTH_RAISED'):
 	"""For PyOnWarDeclared: when a war is declared on the player (bAggressor false) and its land has no walls yet, the land
 	becomes a labyrinth (CyPlayer.makeLabyrinth, CvLabyrinth.cpp). Walls stand on the edges between its plots, so that one way

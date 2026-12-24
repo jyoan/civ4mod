@@ -2008,6 +2008,7 @@
 	<ElementType name="PyOnCorporationSpread" content="textOnly"/>
 	<ElementType name="PyOnFarthestVoyage" content="textOnly"/>
 	<ElementType name="PyOnTimeZones" content="textOnly"/>
+	<ElementType name="PyOnTurnStart" content="textOnly"/>
 	<ElementType name="TraitInfo" content="eltOnly">
 		<!-- Basic -->
 		<element type="Type"/>
@@ -2311,6 +2312,7 @@
 		<element type="PyOnCorporationSpread" minOccurs="0"/>
 		<element type="PyOnFarthestVoyage" minOccurs="0"/>
 		<element type="PyOnTimeZones" minOccurs="0"/>
+		<element type="PyOnTurnStart" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="TraitInfos" content="eltOnly">
 		<element type="TraitInfo" maxOccurs="*"/>

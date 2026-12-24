@@ -329,6 +329,14 @@
 - `PyOnAnarchyStart`・`PyOnAnarchyEnd`（引数なし）: 無政府状態が始まる・終わるとき（社会制度・国教の変更、スパイによるものも）。終わるときは無政府のあとの黄金時代の処理のあとに呼ぶ。
 - `PyOnEndTurn`（引数なし）: そのプレイヤーのターンの終わり（`CvPlayer::doTurn` の最後）。AI も呼ぶ。
 - `PyOnGoodyReceived`（`pPlot`・`eGoody`）: 小屋（村）の報酬を受け取ったとき。
+- `PyOnTurnStart`（引数なし。2026-12-24。北条時宗のため）: そのプレイヤーのターンの初め、ユニットの移動力が戻ったあとで、まだ動かしていないとき（`CvPlayer::doTurnUnits` の終わり）。AI も呼ぶ。`PyOnBeginTurn` は都市の処理（`CvPlayer::doTurn`）の中なので、シングルプレイでは人間がターンの終了を押したあとに呼ばれる。敵の動きのあと、自分が動く前に何かを起こすときは `PyOnTurnStart` を使う。`Actions` では `OnTurnStart`。
+- 共通関数 `summonAtEnemyFleet(pPlayer, eTrait, 'UNITCLASS_X', iTurns, iMaxPerWar, iMinUnits, szTextKey, szEnemyTextKey)`（2026-12-24。北条時宗の「神風」。`PyOnTurnStart` から）: ほかの文明が自分に仕掛けた戦争の間、自分の領海にいる敵の艦隊の隣に、ユニットを 1 つ出す。
+  - 場所: 仕掛けてきた文明の船（見えているもの）に隣り合う、ユニットのいない水のタイル（湖と氷は除く）。そのタイルの周り 3×3 に、その文明のユニットが一番多いところ。積み荷も数え、陸のユニットも数える。`iMinUnits`（省くと 1）より少なければ出さない。同じ数ならランダム。
+  - `iTurns` ターンで消える（0 なら残る）。前のものが残っている間は出ない。
+  - 回数: 志向のカウンタ（`setTraitCounter`）で数え、`iMaxPerWar` 回まで。仕掛けられた戦争が 1 つもなくなると 0 に戻る。戦争が重なっている間は、合わせて `iMaxPerWar` 回。
+  - メッセージ: 自分（`szTextKey`）と、そばに船のいる敵（`szEnemyTextKey`）に、地図の矢印つきで出す。`%s1` はユニット、`%s2` は相手の文明。`''` で出さない。
+  - 属国の戦争も、仕掛けられたものなら入る（`CyTeam.isWarDeclaredOn`）。
+  - 検証: `TRAIT_TEST_STORM`
 
 ## `raiseLabyrinth(pPlayer, bAggressor, iOpenPercent, iGateEdges)`（迷宮。`PyOnWarDeclared` に書く共通関数）
 
@@ -389,7 +397,7 @@
 
 ## `TraitInfo` の Python フックの一覧（2026-12-03 時点）
 
-- `PyOnGameStart`・`PyOnBeginTurn`・`PyOnEndTurn`・`PyOnGained`・`PyOnLost`
+- `PyOnGameStart`・`PyOnTurnStart`・`PyOnBeginTurn`・`PyOnEndTurn`・`PyOnGained`・`PyOnLost`
 - 都市: `PyOnCityFounded`・`PyOnCityAcquired`・`PyOnCityLost`・`PyOnCityRazed`・`PyOnCityGrowth`・`PyOnCultureExpansion`・`PyOnCityHurry`・`PyOnBuildingBuilt`・`PyOnProjectBuilt`・`PyOnOtherCityFounded`・`PyOnOtherWonderBuilt`
 - ユニット・戦闘: `PyOnUnitBuilt`・`PyOnUnitKilled`・`PyOnUnitLost`・`PyOnUnitPromoted`・`PyOnPillage`・`PyOnPillaged`・`PyOnCombatWon`・`PyOnCombatLost`・`PyOnGreatPersonBorn`・`PyOnGoodyReceived`
 - 宗教・企業: `PyOnReligionFounded`・`PyOnReligionSpread`・`PyOnLastReligionClaimed`・`PyOnOtherReligionFounded`・`PyOnStateReligionChanged`・`PyOnCorporationFounded`・`PyOnCorporationSpread`
