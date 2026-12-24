@@ -540,7 +540,7 @@ Several tags in `SpecialistInfo` give a specialist the same effect as the buildi
 ### ProcessInfo/PrereqOrTraits
 
 - Value: a list of `<TraitType>`.
-- A unique kind of production (wealth, research and so on). Only a player who has one of the traits can choose it in a city (omitted: anyone).
+- A unique kind of production (wealth, research and so on). Only a player who has one of the traits can choose it in a city (omitted: anyone). In a game with a civilization that cannot choose it, the texts of the technologies and the technology tree do not show it (v3).
 - `CIV4ProcessInfo.xml` is the one of Warlords (J) (BtS (J) does not have it).
 - If you set `TechPrereq` to `NONE`, it can be chosen without a technology (the base game did not consider `NONE`).
 - The base game has no production of espionage points, but if you add a process with a value in the fourth entry of `ProductionToCommerceModifiers` (espionage), hammers can be turned into espionage points.
@@ -559,6 +559,38 @@ Several tags in `SpecialistInfo` give a specialist the same effect as the buildi
 		<iProductionToCommerceModifier>0</iProductionToCommerceModifier>
 		<iProductionToCommerceModifier>100</iProductionToCommerceModifier>
 	</ProductionToCommerceModifiers>
+</ProcessInfo>
+```
+
+### ProcessInfo/ProductionTransfer (v3)
+
+- Value: `<iPercent>` (int), `<TechPercents>` (a list of `<TechPercent>`, each with `TechType` and `iPercent`) and `<bTradeNetwork>` (boolean). Optional.
+- A process that a city runs like Wealth or Research, but it **sends the production of the city to another of your cities**. `iPercent` is the part of the sending city's production that arrives. With a technology of `TechPercents` it becomes the percent written there (not added up: the highest one of the technologies you have). Cities that are running the process keep it and their target. With `bTradeNetwork` 1, it can only be sent to cities in the same trade network.
+- The production that arrives is added after the production modifiers of the receiving city (such as the +25% of a forge), so modifiers are not applied twice. It can be used for units, buildings and projects.
+- A city that runs a process itself (this one too) cannot receive. If no city can receive, the process cannot be chosen.
+- **The target:** when the player chooses this process, a popup asks which city receives (it lists what each city is producing, the turns left, and what it already receives). Click the process again to change the target. If no choice is made, or the target can no longer receive, the production goes to a suitable city by itself, first of all to one that is producing a world wonder or a project. The AI chooses again every turn.
+- It is shown in the text of the process, in the text of the technologies of `TechPercents`, in the name of the production on the city billboard ("Ruhr Industrial Region (to Berlin)"), in the production breakdown of the receiving city, and in the text of a trait with the unique process.
+- Python: `CyCity.getProductionTargetID()`, `getReceivedProduction()`, `CyPlayer.getProductionTransferPercent(iProcess)`, `CvProcessInfo.getProductionTransferPercent()`, `getProductionTransferTechPercent(iTech)`, `isProductionTransferTradeNetwork()`.
+
+```xml
+<ProcessInfo>
+	<Type>PROCESS_EXAMPLE_FREIGHT</Type>
+	<TechPrereq>TECH_STEEL</TechPrereq>
+	<ProductionToCommerceModifiers>
+		<iProductionToCommerceModifier>0</iProductionToCommerceModifier>
+		<iProductionToCommerceModifier>0</iProductionToCommerceModifier>
+		<iProductionToCommerceModifier>0</iProductionToCommerceModifier>
+	</ProductionToCommerceModifiers>
+	<ProductionTransfer>
+		<iPercent>50</iPercent>
+		<TechPercents>
+			<TechPercent>
+				<TechType>TECH_RAILROAD</TechType>
+				<iPercent>100</iPercent>
+			</TechPercent>
+		</TechPercents>
+		<bTradeNetwork>1</bTradeNetwork>
+	</ProductionTransfer>
 </ProcessInfo>
 ```
 

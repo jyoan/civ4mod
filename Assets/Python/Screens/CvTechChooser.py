@@ -633,7 +633,8 @@ class CvTechChooser:
 
 			# Processes possible
 			for j in range( gc.getNumProcessInfos() ):
-				if (gc.getProcessInfo(j).getTechPrereq() == i):
+				# PrereqOrTraits of the process (changed by Trait Workshop)
+				if (gc.getProcessInfo(j).getTechPrereq() == i and gc.getPlayer(self.iCivSelected).isProcessTraitAllowed(j)):
 					szProcessInfo = "ProcessInfoButton" + str( ( i * 1000 ) + j )
 					screen.addDDSGFCAt( szProcessInfo, szTechRecord, gc.getProcessInfo(j).getButton(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_PROCESS_INFO, i, j, False )
 					fX += X_INCREMENT

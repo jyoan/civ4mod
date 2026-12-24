@@ -2469,6 +2469,33 @@
 		<Japanese>&#65288;%F2&#12398;%d1%%&#12434;%F3&#12395;&#22793;&#25563;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_PROCESS_TRANSFERS</Tag>
+		<English>[SPACE](sends %F1 to another city: %s2_Percents)</English>
+		<French>[SPACE](sends %F1 to another city: %s2_Percents)</French>
+		<German>[SPACE](sends %F1 to another city: %s2_Percents)</German>
+		<Italian>[SPACE](sends %F1 to another city: %s2_Percents)</Italian>
+		<Spanish>[SPACE](sends %F1 to another city: %s2_Percents)</Spanish>
+		<Japanese>&#65288;%F1&#12434;&#12411;&#12363;&#12398;&#37117;&#24066;&#12408;&#36865;&#12427;: %s2_Percents&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_PROCESS_TRANSFER_PERCENT</Tag>
+		<English>%d1%%</English>
+		<French>%d1%%</French>
+		<German>%d1%%</German>
+		<Italian>%d1%%</Italian>
+		<Spanish>%d1%%</Spanish>
+		<Japanese>%d1%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_PROCESS_TRANSFER_TECH</Tag>
+		<English>%d1%% with %s2_Tech</English>
+		<French>%d1%% with %s2_Tech</French>
+		<German>%d1%% with %s2_Tech</German>
+		<Italian>%d1%% with %s2_Tech</Italian>
+		<Spanish>%d1%% with %s2_Tech</Spanish>
+		<Japanese>%s2_Tech&#12391;%d1%%</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_EXPLORATION_REWARD</Tag>
 		<English>[ICON_BULLET]+%s3%F4 for each %d2 %s1 revealed during the turn</English>
 		<French>[ICON_BULLET]+%s3%F4 for each %d2 %s1 revealed during the turn</French>

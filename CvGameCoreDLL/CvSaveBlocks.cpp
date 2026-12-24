@@ -498,6 +498,7 @@ void CvCity::resetTraitWorkshop(bool bConstructorCall)
 	m_iAqueductSourceY = INVALID_PLOT_COORD;	// added by Trait Workshop
 	m_bAqueductFreshWater = false;	// added by Trait Workshop
 	m_iFreshWaterEffect = 0;	// added by Trait Workshop
+	m_iProductionTarget = -1;	// added by Trait Workshop
 	m_iCultureRange = NO_CULTURELEVEL;
 	m_eHurriedUnit = NO_UNIT;
 	m_eHurriedUnitHurry = NO_HURRY;
@@ -543,7 +544,7 @@ void CvCity::uninitTraitWorkshop()
 
 void CvCity::writeTraitWorkshop(FDataStreamBase* pStream)
 {
-	uint uiFlag = 3;	// 3: the fresh water of the CityEffects, 2: the counts of the Actions of the buildings
+	uint uiFlag = 4;	// 4: ProductionTransfer of the processes, 3: the fresh water of the CityEffects, 2: the counts of the Actions of the buildings
 	pStream->Write(uiFlag);		// flag of the block
 
 	// City plot radius: the radius and the plots after the 21 of BtS
@@ -578,6 +579,9 @@ void CvCity::writeTraitWorkshop(FDataStreamBase* pStream)
 
 	// bFreshWater and bAddsFreshWater of the CityEffects of the traits (uiFlag 3)
 	pStream->Write(m_iFreshWaterEffect);
+
+	// ProductionTransfer of the processes (uiFlag 4)
+	pStream->Write(m_iProductionTarget);
 }
 
 void CvCity::readTraitWorkshop(FDataStreamBase* pStream)
@@ -622,6 +626,12 @@ void CvCity::readTraitWorkshop(FDataStreamBase* pStream)
 	if (uiFlag > 2)
 	{
 		pStream->Read(&m_iFreshWaterEffect);
+	}
+
+	// ProductionTransfer of the processes
+	if (uiFlag > 3)
+	{
+		pStream->Read(&m_iProductionTarget);
 	}
 
 	// Not saved: the wonder in production when the game was saved counts as announced

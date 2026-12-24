@@ -80,6 +80,12 @@ public:
 	void parsePromotionMapEffects(CvWStringBuffer& szBuffer, PromotionTypes ePromotion, const wchar* pcNewline);	// added by Trait Workshop
 	void parsePromotionSpecialEffects(CvWStringBuffer& szBuffer, PromotionTypes ePromotion, const wchar* pcNewline);	// added by Trait Workshop
 	void parseActions(CvWStringBuffer& szBuffer, const CvActionList& kActions, const wchar* pcNewline);	// added by Trait Workshop: of a unit, a promotion, a building, a tech or a civic
+	void setProcessHelpTransfer(CvWStringBuffer& szBuffer, ProcessTypes eProcess);	// added by Trait Workshop: ProductionTransfer (CvProductionTransfer.cpp)
+	CvWString getProcessTransferText(ProcessTypes eProcess);	// added by Trait Workshop
+	void parseProductionTransferTechHelp(CvWStringBuffer& szBuffer, TechTypes eTech, bool bPlayerContext);	// added by Trait Workshop
+	bool isProcessInTechHelp(ProcessTypes eProcess, bool bPlayerContext) const;	// added by Trait Workshop
+	int setReceivedProductionHelp(CvWStringBuffer& szBuffer, const CvCity& kCity);	// added by Trait Workshop
+	void setProductionTargetName(CvWStringBuffer& szBuffer, const CvCity* pCity);	// added by Trait Workshop
 	void parseSpellHelp(CvWStringBuffer &szBuffer, SpellTypes eSpell, const wchar* pcNewline = NEWLINE);	// added by Trait Workshop (spells)
 	void setSpellHelp(CvWStringBuffer &szBuffer, SpellTypes eSpell, bool bCivilopediaText = false);	// added by Trait Workshop (spells)
 	void setNonAggressionHelp(CvWStringBuffer& szBuffer, TeamTypes eTeam);	// added by Trait Workshop (CvWarDiplomacy.cpp)

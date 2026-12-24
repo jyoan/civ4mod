@@ -464,6 +464,8 @@ public:
 	void provokeWar(int /*PlayerTypes*/ eTarget);	// added by Trait Workshop
 	std::wstring getProvokeWarOptionKey();	// added by Trait Workshop
 	int getSmuggledBonus(int /*BonusTypes*/ eBonus);	// added by Trait Workshop
+	int getProductionTransferPercent(int /*ProcessTypes*/ iProcess);	// added by Trait Workshop
+	bool isProcessTraitAllowed(int /*ProcessTypes*/ iProcess);	// added by Trait Workshop
 	int getPeaceAngerPercentAnger();
 	int getCultureRangeChange();
 	int getCivilizationUnit(int iUnitClass);

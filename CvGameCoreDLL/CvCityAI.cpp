@@ -4402,6 +4402,8 @@ int CvCityAI::AI_processValue(ProcessTypes eProcess, CommerceTypes eCommerceType
 		iValue += iTempValue;
 	}
 
+	iValue += getProductionTransferValue(eProcess);	// ProductionTransfer (added by Trait Workshop)
+
 	return (bValid ? iValue : 0);
 }
 

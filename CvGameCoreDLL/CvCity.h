@@ -102,6 +102,17 @@ public:
 	bool isProductionBuilding() const;																						// Exposed to Python
 	bool isProductionProject() const;																							// Exposed to Python
 	bool isProductionProcess() const;																		// Exposed to Python
+	// ProductionTransfer of the processes (added by Trait Workshop): see CvProductionTransfer.cpp
+	bool canSendProduction(ProcessTypes eProcess, const CvCity* pCity) const;
+	bool isProductionTargetAvailable(ProcessTypes eProcess) const;
+	CvCity* getProductionTarget() const;																	// Exposed to Python
+	CvCity* getBestProductionTarget(ProcessTypes eProcess) const;
+	int getProductionTargetValue() const;
+	int getProductionTransferValue(ProcessTypes eProcess) const;
+	int getProductionSentBy(ProcessTypes eProcess) const;
+	int getReceivedProduction() const;																		// Exposed to Python
+	void setProductionTarget(int iCityID);
+	void updateProductionTarget(bool bMessage);
 
 	bool canContinueProduction(OrderData order);														// Exposed to Python
 	int getProductionExperience(UnitTypes eUnit = NO_UNIT);									// Exposed to Python
@@ -1236,6 +1247,7 @@ protected:
 	int m_iAqueductSourceY;	// added by Trait Workshop
 	bool m_bAqueductFreshWater;	// the plots count the long aqueduct as fresh water (added by Trait Workshop)
 	int m_iFreshWaterEffect;	// the fresh water of the CityEffects of the traits: 1 the city plot, 2 the plots around it, too (added by Trait Workshop)
+	int m_iProductionTarget;	// ProductionTransfer of the processes: the ID of the city that receives, -1 for none (added by Trait Workshop)
 	CultureLevelTypes m_eCultureLevel;
 	int m_iCultureRange;	// the culture level with iCultureRangeChange of the owner, as counted in the plots (added by Trait Workshop)
 	CvActionRecordList m_kActionRecords;	// the counts of the Actions of the buildings in the city (added by Trait Workshop)

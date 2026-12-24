@@ -427,6 +427,13 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 			break;
 		}
 
+		// The popup of ProductionTransfer of the processes (added by Trait Workshop): data1 city ID (CvProductionTransfer.cpp)
+		if (info.getOnClickedPythonCallback() == "claudeProductionTarget")
+		{
+			GET_PLAYER(GC.getGameINLINE().getActivePlayer()).sendProductionTarget(info, pPopupReturn->getButtonClicked());
+			break;
+		}
+
 		// The popup of LendLease of the traits (added by Trait Workshop): the flags keep which players the buttons are, in their
 		// order (the last button cancels). The selected units are joined into one group first, as for a move, and the
 		// group of the head unit goes (CvPlayer::lendLease)
@@ -2272,7 +2279,9 @@ bool CvDLLButtonPopup::launchPythonPopup(CvPopup* pPopup, CvPopupInfo &info)
 	}
 
 	gDLL->getInterfaceIFace()->popupSetPopupType(pPopup, POPUPEVENT_WARNING, ARTFILEMGR.getInterfaceArtInfo("INTERFACE_POPUPBUTTON_WARNING")->getPath());
-	gDLL->getInterfaceIFace()->popupLaunch(pPopup, false, POPUPSTATE_IMMEDIATE);
+	// The cities of ProductionTransfer (added by Trait Workshop): a long list scrolls, as that of launchProductionPopup
+	int iScroll = ((info.getOnClickedPythonCallback() == "claudeProductionTarget" && info.getNumPythonButtons() > 10) ? 400 : 0);
+	gDLL->getInterfaceIFace()->popupLaunch(pPopup, false, POPUPSTATE_IMMEDIATE, iScroll);
 
 	return (true);
 }

@@ -583,6 +583,20 @@ void CvNetModNetMessage::Execute()
 		return;
 	}
 
+	// ProductionTransfer of the processes (added by Trait Workshop): player, city ID, ID of the city that receives
+	if (m_iData1 == MOD_NET_MESSAGE_PRODUCTION_TARGET)
+	{
+		if (m_iData2 >= 0 && m_iData2 < MAX_PLAYERS)
+		{
+			CvCity* pCity = GET_PLAYER((PlayerTypes)m_iData2).getCity(m_iData3);
+			if (pCity != NULL)
+			{
+				pCity->setProductionTarget(m_iData4);
+			}
+		}
+		return;
+	}
+
 	CvEventReporter::getInstance().reportModNetMessage(m_iData1, m_iData2, m_iData3, m_iData4, m_iData5);
 }
 

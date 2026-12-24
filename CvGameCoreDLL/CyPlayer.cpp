@@ -2068,6 +2068,18 @@ int CyPlayer::getSmuggledBonus(int /*BonusTypes*/ eBonus)
 	return m_pPlayer ? m_pPlayer->getSmuggledBonus((BonusTypes)eBonus) : 0;
 }
 
+// ProductionTransfer of the processes (added by Trait Workshop): the % that a city of the player sends now
+int CyPlayer::getProductionTransferPercent(int /*ProcessTypes*/ iProcess)
+{
+	return ((m_pPlayer != NULL && iProcess >= 0 && iProcess < GC.getNumProcessInfos()) ? m_pPlayer->getProductionTransferPercent((ProcessTypes)iProcess) : 0);
+}
+
+// PrereqOrTraits of the process (added by Trait Workshop): empty, or the player has one of the traits
+bool CyPlayer::isProcessTraitAllowed(int /*ProcessTypes*/ iProcess)
+{
+	return ((m_pPlayer != NULL && iProcess >= 0 && iProcess < GC.getNumProcessInfos()) ? m_pPlayer->isProcessTraitAllowed((ProcessTypes)iProcess) : false);
+}
+
 int CyPlayer::getPeaceAngerPercentAnger()
 {
 	return m_pPlayer ? m_pPlayer->getPeaceAngerPercentAnger() : 0;

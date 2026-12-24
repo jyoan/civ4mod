@@ -58,6 +58,54 @@
 			</ProductionToCommerceModifiers>
 			<Button>Art/Interface/Buttons/Process/ProcessResearch.dds</Button>
 		</ProcessInfo>
+		<ProcessInfo>
+			<Type>PROCESS_TEST_TRANSFER</Type>
+			<Description>TXT_KEY_PROCESS_TEST_TRANSFER</Description>
+			<Strategy>TXT_KEY_CLAUDE_TEST_PEDIA</Strategy>
+			<TechPrereq>NONE</TechPrereq>
+			<PrereqOrTraits>
+				<TraitType>TRAIT_TEST</TraitType>
+				<TraitType>TRAIT_TEST_AI</TraitType>
+			</PrereqOrTraits>
+			<ProductionToCommerceModifiers>
+				<iProductionToCommerceModifier>0</iProductionToCommerceModifier>
+				<iProductionToCommerceModifier>0</iProductionToCommerceModifier>
+				<iProductionToCommerceModifier>0</iProductionToCommerceModifier>
+			</ProductionToCommerceModifiers>
+			<ProductionTransfer>
+				<iPercent>100</iPercent>
+			</ProductionTransfer>
+			<Button>Art/Interface/Buttons/Process/ProcessWealth.dds</Button>
+		</ProcessInfo>
+		<ProcessInfo>
+			<Type>PROCESS_TEST_FREIGHT</Type>
+			<Description>TXT_KEY_PROCESS_TEST_FREIGHT</Description>
+			<Strategy>TXT_KEY_CLAUDE_TEST_PEDIA</Strategy>
+			<TechPrereq>NONE</TechPrereq>
+			<PrereqOrTraits>
+				<TraitType>TRAIT_TEST</TraitType>
+			</PrereqOrTraits>
+			<ProductionToCommerceModifiers>
+				<iProductionToCommerceModifier>0</iProductionToCommerceModifier>
+				<iProductionToCommerceModifier>0</iProductionToCommerceModifier>
+				<iProductionToCommerceModifier>0</iProductionToCommerceModifier>
+			</ProductionToCommerceModifiers>
+			<ProductionTransfer>
+				<iPercent>60</iPercent>
+				<TechPercents>
+					<TechPercent>
+						<TechType>TECH_POTTERY</TechType>
+						<iPercent>80</iPercent>
+					</TechPercent>
+					<TechPercent>
+						<TechType>TECH_MONARCHY</TechType>
+						<iPercent>100</iPercent>
+					</TechPercent>
+				</TechPercents>
+				<bTradeNetwork>1</bTradeNetwork>
+			</ProductionTransfer>
+			<Button>Art/Interface/Buttons/Process/ProcessWealth.dds</Button>
+		</ProcessInfo>
 		<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</ProcessInfos>
 </Civ4ProcessInfo>

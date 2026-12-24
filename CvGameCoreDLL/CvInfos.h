@@ -4866,6 +4866,10 @@ public:
 
 	int getTechPrereq() const;				// Exposed to Python
 	const std::vector<int>& getPrereqOrTraitsVector() const;	// added by Trait Workshop
+	int getProductionTransferPercent() const;		// Exposed to Python (added by Trait Workshop): ProductionTransfer (CvProductionTransfer.cpp)
+	int getProductionTransferTechPercent(int iTech) const;	// Exposed to Python (added by Trait Workshop)
+	bool isProductionTransfer() const;				// added by Trait Workshop
+	bool isProductionTransferTradeNetwork() const;	// Exposed to Python (added by Trait Workshop)
 
 	// Arrays
 
@@ -4878,6 +4882,12 @@ protected:
 
 	int m_iTechPrereq;
 	std::vector<int> m_aiPrereqOrTraits;	// added by Trait Workshop
+	int m_iProductionTransferPercent;		// added by Trait Workshop
+	std::vector<int> m_aiProductionTransferTechPercent;	// added by Trait Workshop: TechPercents, [tech], empty when not set
+	bool m_bProductionTransferTradeNetwork;	// added by Trait Workshop
+
+	void initTraitWorkshop();							// added by Trait Workshop (CvInfoBlocks.cpp)
+	void readTraitWorkshop(CvXMLLoadUtility* pXML);		// added by Trait Workshop (CvInfoBlocks.cpp)
 
 	// Arrays
 

@@ -44,6 +44,8 @@
 #define MOD_NET_MESSAGE_LEND_LEASE									(-20261128)
 // The ModNetMessage of GreatPeopleHurry of the traits: the DLL handles it, Python does not see it (added by Trait Workshop)
 #define MOD_NET_MESSAGE_HURRY_GREAT_PEOPLE							(-20261129)
+// The ModNetMessage of ProductionTransfer of the processes: the DLL handles it, Python does not see it (added by Trait Workshop)
+#define MOD_NET_MESSAGE_PRODUCTION_TARGET							(-20261224)
 // iData1 of WIDGET_GENERAL for the date at the top right of the main interface (CvMainInterface.py writes the same
 // number): the help of CvDLLWidgetData::parseHelp (added by Trait Workshop)
 #define WIDGET_DATA_INTERFACE_TIME								(-20261124)

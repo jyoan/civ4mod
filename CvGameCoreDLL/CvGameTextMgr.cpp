@@ -5232,6 +5232,7 @@ void CvGameTextMgr::setTechHelp(CvWStringBuffer &szBuffer, TechTypes eTech, bool
 	{
 		bFirst = buildProcessInfoString(szBuffer, eTech, iI, bFirst, true, bPlayerContext);
 	}
+	parseProductionTransferTechHelp(szBuffer, eTech, bPlayerContext);	// ProductionTransfer of the processes (added by Trait Workshop)
 
 	bFirst = true;
 	for (iI = 0; iI < GC.getNumReligionInfos(); ++iI)
@@ -8431,6 +8432,8 @@ void CvGameTextMgr::setProcessHelp(CvWStringBuffer &szBuffer, ProcessTypes eProc
 			szBuffer.append(gDLL->getText("TXT_KEY_PROCESS_CONVERTS", GC.getProcessInfo(eProcess).getProductionToCommerceModifier(iI), GC.getYieldInfo(YIELD_PRODUCTION).getChar(), GC.getCommerceInfo((CommerceTypes) iI).getChar()));
 		}
 	}
+
+	setProcessHelpTransfer(szBuffer, eProcess);	// ProductionTransfer (added by Trait Workshop)
 }
 
 void CvGameTextMgr::setBadHealthHelp(CvWStringBuffer &szBuffer, CvCity& city)
@@ -10394,7 +10397,7 @@ bool CvGameTextMgr::buildProcessInfoString(CvWStringBuffer &szBuffer, TechTypes 
 {
 	CvWString szTempBuffer;
 
-	if (GC.getProcessInfo((ProcessTypes) iProcessType).getTechPrereq() == eTech)
+	if (GC.getProcessInfo((ProcessTypes) iProcessType).getTechPrereq() == eTech && isProcessInTechHelp((ProcessTypes) iProcessType, bPlayerContext))	// PrereqOrTraits (changed by Trait Workshop)
 	{
 		if (bList && bFirst)
 		{
@@ -11907,6 +11910,7 @@ void CvGameTextMgr::setProductionHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	}
 
 	int iModProduction = iFoodProduction + (iBaseModifier * iBaseProduction) / 100;
+	iModProduction += setReceivedProductionHelp(szBuffer, city);	// ProductionTransfer of the processes (added by Trait Workshop)
 
 	FAssertMsg(iModProduction == city.getCurrentProductionDifference(false, !bIsProcess), "Modified Production does not match actual value");
 
@@ -12966,6 +12970,7 @@ void CvGameTextMgr::buildCityBillboardProductionString( CvWStringBuffer& szBuffe
 	if (pCity->getOrderQueueLength() > 0)
 	{
 		szBuffer.assign(pCity->getProductionName());
+		setProductionTargetName(szBuffer, pCity);	// ProductionTransfer of the processes (added by Trait Workshop)
 
 		if (gDLL->getGraphicOption(GRAPHICOPTION_CITY_DETAIL))
 		{

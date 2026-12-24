@@ -272,6 +272,16 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 
 }
 
+// The getters of CvProcessInfo added by Trait Workshop. Called from CyInfoPythonInterface3 with the class
+void CyInfoPythonInterfaceProcess2(python::class_<CvProcessInfo, python::bases<CvInfoBase> >& kProcessInfo)
+{
+	kProcessInfo
+		.def("getProductionTransferPercent", &CvProcessInfo::getProductionTransferPercent, "int () - ProductionTransfer/iPercent (added by Trait Workshop)")
+		.def("getProductionTransferTechPercent", &CvProcessInfo::getProductionTransferTechPercent, "int (int iTech) - ProductionTransfer/TechPercents, 0 = none (added by Trait Workshop)")
+		.def("isProductionTransferTradeNetwork", &CvProcessInfo::isProductionTransferTradeNetwork, "bool () - ProductionTransfer/bTradeNetwork (added by Trait Workshop)")
+		;
+}
+
 // The getters of CvProjectInfo added by Trait Workshop. Called from CyInfoPythonInterface3 with the class
 void CyInfoPythonInterfaceProject2(python::class_<CvProjectInfo, python::bases<CvInfoBase> >& kProjectInfo)
 {

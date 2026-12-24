@@ -3013,3 +3013,23 @@ void CvEspionageMissionInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bSwitchNoReligion, "bSwitchNoReligion");
 	readTypeList(pXML, "SmuggleBonuses", m_aiSmuggleBonuses);
 }
+
+
+// --- CvProcessInfo
+
+void CvProcessInfo::initTraitWorkshop()
+{
+	m_iProductionTransferPercent = 0;
+	m_bProductionTransferTradeNetwork = false;
+}
+
+void CvProcessInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
+{
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "ProductionTransfer"))
+	{
+		pXML->GetChildXmlValByName(&m_iProductionTransferPercent, "iPercent");
+		readTypeValueList(pXML, "TechPercents", "TechPercent", "TechType", "iPercent", GC.getNumTechInfos(), m_aiProductionTransferTechPercent);
+		pXML->GetChildXmlValByName(&m_bProductionTransferTradeNetwork, "bTradeNetwork");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+}
