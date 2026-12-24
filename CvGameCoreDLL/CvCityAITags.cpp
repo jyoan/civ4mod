@@ -2,7 +2,7 @@
 //
 // The other functions of CvCityAI added by Trait Workshop: the AI values of a city for the tags of the mod (the free
 // specialists of the improvements, the great people points of the specialists, the feature yields of the buildings, the
-// surplus food in the production, the commerce of the buildings for each era).
+// surplus food in the production, the commerce of the buildings for each era, the food for the other cities).
 
 #include "CvGameCoreDLL.h"
 #include "CvGlobals.h"
@@ -10,6 +10,19 @@
 #include "CvPlayerAI.h"
 #include "CvPlot.h"
 #include "CvInfos.h"
+
+// AI_yieldValue: FoodSharing of the traits (added by Trait Workshop). BtS counts food for next to nothing when another citizen would be
+// angry, but here it feeds the other cities (CvFoodSharing.cpp). iValuePerFood is the value if the city gives all of it. 0 if no city can
+// use it, and in a city whose surplus goes into a settler or a worker
+int CvCityAI::AI_sharedFoodValue(int iFood, int iValuePerFood) const
+{
+	if (!isSharedFoodWanted() || isFoodProduction())
+	{
+		return 0;
+	}
+
+	return (iFood * iValuePerFood * GET_PLAYER(getOwnerINLINE()).getFoodSharingCappedPercent()) / 100;
+}
 
 // AI_buildingValueThreshold: FeatureYieldChanges of a building (added by Trait Workshop), valued as BtS values the river plots: 4 for
 // each yield of a plot that the city can work

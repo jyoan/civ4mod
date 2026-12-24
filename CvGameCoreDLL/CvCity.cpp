@@ -4984,6 +4984,8 @@ int CvCity::foodDifference(bool bBottom) const
 		{
 			iDifference = std::max(0, iDifference);
 		}
+
+		iDifference += getSharedFood();	// FoodSharing of the traits (added by Trait Workshop)
 	}
 
 	return iDifference;

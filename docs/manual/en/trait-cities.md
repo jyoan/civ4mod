@@ -368,3 +368,28 @@ Example: +5% production and commerce in the capital for each time zone, and one 
 	</Action>
 </Actions>
 ```
+
+### TraitInfo/FoodSharing (v3)
+
+The cities of the player in a trade network share their surplus food each turn. The surplus is the food that a city makes less what its citizens and its unhealthiness eat (the "+N" per turn on the city screen).
+
+| Tag | Meaning |
+|---|---|
+| `iPercent` | The share (%) of the surplus food of the cities that is collected |
+| `iCappedPercent` | The same for the cities where another citizen would be angry. As `iPercent` if left out |
+
+- The food goes first to the cities that would starve, the smallest one before the others. The rest goes to the cities that can grow, the smallest one first, each no more than it needs to grow this turn.
+- It is taken from the cities with the most surplus. The sum stays the same, and fractions are rounded down. What no city can take stays where it is.
+- A city "can grow" unless another citizen would be angry, it is told to avoid growth, or it is building a settler or a worker.
+- Cities in revolt or anarchy neither give nor get food.
+- The food line of the city screen and the help of the population bar show what a city gets or gives.
+- It works by itself for the AI, too. In the base game, the AI and the automated citizens stop making food in a city where another citizen would be angry. With this tag they count food as much as production there, while another city can use it.
+- Python: `CvTraitInfo.getFoodSharingPercent()`, `getFoodSharingCappedPercent()`, `CyCity.getSharedFood()` (below 0 for a city that gives)
+
+```xml
+<FoodSharing>
+	<iPercent>30</iPercent>
+	<iCappedPercent>100</iCappedPercent>
+</FoodSharing>
+```
+

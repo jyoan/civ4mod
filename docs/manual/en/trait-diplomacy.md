@@ -391,6 +391,36 @@ The player can make a royal marriage in a deal and inherits cities of the other 
 </Marriage>
 ```
 
+### TraitInfo/PeaceTribute (v3)
+
+When a war that went in the player's favor ends with peace, the enemy pays a tribute in citizens: the population of its biggest city goes down, and that of the player's capital goes up.
+
+| Tag | Value | Meaning |
+|---|---|---|
+| `iTurns` | int | The turns between two payments (turns at normal speed, scaled by the game speed). Required. |
+| `iPayments` | int | How often the enemy pays. 1 when left out. |
+| `iPopulation` | int | The population of each payment. 1 when left out. |
+| `iMinWarSuccess` | int | How much more war success than the enemy the player needs. 1 when left out. |
+
+- The base game counts the war success for each war: 4 for a won attack, 3 for a won defense, 1 for a captured unit, 10 for a conquered city.
+- The first payment comes on the turn after the peace. It does not matter who declared the war.
+- A city keeps at least 1 population. If all cities of the enemy have only 1, nothing comes this time.
+- Another war between the two ends the tribute.
+- The help of the leader's name shows the payments left and the turns until the next one. For an enemy, a player with the trait also sees how much war success is still missing.
+- **AI:** an AI with the trait gets its tributes by itself. It decides about peace as in the base game.
+- Python: `CvTraitInfo.getPeaceTributeTurns()`, `getPeaceTributePayments()`, `getPeaceTributePopulation()`, `getPeaceTributeMinWarSuccess()`, `CyPlayer.getTributePaymentsLeft(ePayer)`, `getTributeTurnsLeft(ePayer)`, `getTributeWarSuccessLeft(eTeam)`.
+
+Example: 1 population three times, 9 turns apart.
+
+```xml
+<PeaceTribute>
+	<iTurns>9</iTurns>
+	<iPayments>3</iPayments>
+	<iPopulation>1</iPopulation>
+	<iMinWarSuccess>10</iMinWarSuccess>
+</PeaceTribute>
+```
+
 ## Resolutions (Apostolic Palace and United Nations)
 
 Tags for the vote sources (the Apostolic Palace `DIPLOVOTE_POPE` and the United Nations `DIPLOVOTE_UN`): two trait tags, and three tags of the resolutions in `CIV4VoteInfo.xml` (a copy of the base game file; its schema is `CIV4GameInfoSchema.xml`). You add a resolution as in the base game, by appending a `VoteInfo` to the end.

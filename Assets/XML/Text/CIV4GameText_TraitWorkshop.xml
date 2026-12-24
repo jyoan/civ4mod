@@ -4095,4 +4095,94 @@
 		<Spanish>Wall on an edge (units at war with its owner cannot cross it)</Spanish>
 		<Japanese>&#36794;&#12395;&#22721;&#12364;&#12354;&#12427;&#65288;&#25345;&#12385;&#20027;&#12392;&#20132;&#25126;&#20013;&#12398;&#12518;&#12491;&#12483;&#12488;&#12399;&#36234;&#12360;&#12425;&#12428;&#12394;&#12356;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_HELP_FOOD_SHARED_GET</Tag>
+		<English>From the other cities: %D1%F2</English>
+		<French>From the other cities: %D1%F2</French>
+		<German>From the other cities: %D1%F2</German>
+		<Italian>From the other cities: %D1%F2</Italian>
+		<Spanish>From the other cities: %D1%F2</Spanish>
+		<Japanese>&#12411;&#12363;&#12398;&#37117;&#24066;&#12363;&#12425;: %F2%D1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_HELP_FOOD_SHARED_GIVE</Tag>
+		<English>To the other cities: %D1%F2</English>
+		<French>To the other cities: %D1%F2</French>
+		<German>To the other cities: %D1%F2</German>
+		<Italian>To the other cities: %D1%F2</Italian>
+		<Spanish>To the other cities: %D1%F2</Spanish>
+		<Japanese>&#12411;&#12363;&#12398;&#37117;&#24066;&#12408;: %F2%D1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_TRIBUTE_BEGINS</Tag>
+		<English>With the peace, %s1 owes %s2 a tribute, to be paid %d3 [NUM3:time:times]!</English>
+		<French>With the peace, %s1 owes %s2 a tribute, to be paid %d3 [NUM3:time:times]!</French>
+		<German>With the peace, %s1 owes %s2 a tribute, to be paid %d3 [NUM3:time:times]!</German>
+		<Italian>With the peace, %s1 owes %s2 a tribute, to be paid %d3 [NUM3:time:times]!</Italian>
+		<Spanish>With the peace, %s1 owes %s2 a tribute, to be paid %d3 [NUM3:time:times]!</Spanish>
+		<Japanese>&#35611;&#21644;&#12398;&#26465;&#20214;&#12392;&#12375;&#12390;&#12289;%s1&#12364;%s2&#12395;&#36002;&#12366;&#29289;&#12434;&#32013;&#12417;&#12414;&#12377;&#65288;%d3&#22238;&#65289;&#65281;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_TRIBUTE_WAR</Tag>
+		<English>The war has ended the tribute of %s1 to %s2</English>
+		<French>The war has ended the tribute of %s1 to %s2</French>
+		<German>The war has ended the tribute of %s1 to %s2</German>
+		<Italian>The war has ended the tribute of %s1 to %s2</Italian>
+		<Spanish>The war has ended the tribute of %s1 to %s2</Spanish>
+		<Japanese>&#25126;&#20105;&#12395;&#12424;&#12426;&#12289;%s1&#12363;&#12425;%s2&#12408;&#12398;&#36002;&#12366;&#29289;&#12399;&#32066;&#12431;&#12426;&#12414;&#12375;&#12383;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_TRIBUTE_PAID</Tag>
+		<English>Tribute: %d3 [NUM3:citizen:citizens] of %s1 [NUM3:moves:move] to %s2 (%d4 [NUM4:payment:payments] left)</English>
+		<French>Tribute: %d3 [NUM3:citizen:citizens] of %s1 [NUM3:moves:move] to %s2 (%d4 [NUM4:payment:payments] left)</French>
+		<German>Tribute: %d3 [NUM3:citizen:citizens] of %s1 [NUM3:moves:move] to %s2 (%d4 [NUM4:payment:payments] left)</German>
+		<Italian>Tribute: %d3 [NUM3:citizen:citizens] of %s1 [NUM3:moves:move] to %s2 (%d4 [NUM4:payment:payments] left)</Italian>
+		<Spanish>Tribute: %d3 [NUM3:citizen:citizens] of %s1 [NUM3:moves:move] to %s2 (%d4 [NUM4:payment:payments] left)</Spanish>
+		<Japanese>&#36002;&#12366;&#29289;: %s1&#12398;&#24066;&#27665;%d3&#20154;&#12364;%s2&#12395;&#31227;&#12426;&#12414;&#12375;&#12383;&#65288;&#12354;&#12392;%d4&#22238;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_TRIBUTE_NOTHING</Tag>
+		<English>%s1 had no citizens to send to %s2 as a tribute (%d3 [NUM3:payment:payments] left)</English>
+		<French>%s1 had no citizens to send to %s2 as a tribute (%d3 [NUM3:payment:payments] left)</French>
+		<German>%s1 had no citizens to send to %s2 as a tribute (%d3 [NUM3:payment:payments] left)</German>
+		<Italian>%s1 had no citizens to send to %s2 as a tribute (%d3 [NUM3:payment:payments] left)</Italian>
+		<Spanish>%s1 had no citizens to send to %s2 as a tribute (%d3 [NUM3:payment:payments] left)</Spanish>
+		<Japanese>%s1&#12395;&#12399;&#12289;&#36002;&#12366;&#29289;&#12392;&#12375;&#12390;%s2&#12395;&#36865;&#12428;&#12427;&#24066;&#27665;&#12364;&#12356;&#12414;&#12379;&#12435;&#12391;&#12375;&#12383;&#65288;&#12354;&#12392;%d3&#22238;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_TRIBUTE_GET</Tag>
+		<English>Pays you a tribute: %d1 [NUM1:payment:payments] left, the next in %d2 [NUM2:turn:turns]</English>
+		<French>Pays you a tribute: %d1 [NUM1:payment:payments] left, the next in %d2 [NUM2:turn:turns]</French>
+		<German>Pays you a tribute: %d1 [NUM1:payment:payments] left, the next in %d2 [NUM2:turn:turns]</German>
+		<Italian>Pays you a tribute: %d1 [NUM1:payment:payments] left, the next in %d2 [NUM2:turn:turns]</Italian>
+		<Spanish>Pays you a tribute: %d1 [NUM1:payment:payments] left, the next in %d2 [NUM2:turn:turns]</Spanish>
+		<Japanese>&#36002;&#12366;&#29289;&#12434;&#21463;&#12369;&#21462;&#12427;: &#12354;&#12392;%d1&#22238;&#65288;&#27425;&#12399;%d2&#12479;&#12540;&#12531;&#24460;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_TRIBUTE_PAY</Tag>
+		<English>You pay a tribute: %d1 [NUM1:payment:payments] left, the next in %d2 [NUM2:turn:turns]</English>
+		<French>You pay a tribute: %d1 [NUM1:payment:payments] left, the next in %d2 [NUM2:turn:turns]</French>
+		<German>You pay a tribute: %d1 [NUM1:payment:payments] left, the next in %d2 [NUM2:turn:turns]</German>
+		<Italian>You pay a tribute: %d1 [NUM1:payment:payments] left, the next in %d2 [NUM2:turn:turns]</Italian>
+		<Spanish>You pay a tribute: %d1 [NUM1:payment:payments] left, the next in %d2 [NUM2:turn:turns]</Spanish>
+		<Japanese>&#36002;&#12366;&#29289;&#12434;&#32013;&#12417;&#12427;: &#12354;&#12392;%d1&#22238;&#65288;&#27425;&#12399;%d2&#12479;&#12540;&#12531;&#24460;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_TRIBUTE_READY</Tag>
+		<English>Peace now would bring you a tribute</English>
+		<French>Peace now would bring you a tribute</French>
+		<German>Peace now would bring you a tribute</German>
+		<Italian>Peace now would bring you a tribute</Italian>
+		<Spanish>Peace now would bring you a tribute</Spanish>
+		<Japanese>&#20170;&#35611;&#21644;&#12377;&#12428;&#12400;&#12289;&#36002;&#12366;&#29289;&#12434;&#24471;&#12425;&#12428;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_TRIBUTE_SUCCESS_LEFT</Tag>
+		<English>A tribute needs %d1 more war success (from combats won and cities taken)</English>
+		<French>A tribute needs %d1 more war success (from combats won and cities taken)</French>
+		<German>A tribute needs %d1 more war success (from combats won and cities taken)</German>
+		<Italian>A tribute needs %d1 more war success (from combats won and cities taken)</Italian>
+		<Spanish>A tribute needs %d1 more war success (from combats won and cities taken)</Spanish>
+		<Japanese>&#36002;&#12366;&#29289;&#12434;&#24471;&#12427;&#12395;&#12399;&#12289;&#25126;&#21213;&#28857;&#12364;&#12354;&#12392;%d1&#24517;&#35201;&#65288;&#25126;&#38360;&#12398;&#21213;&#21033;&#12392;&#37117;&#24066;&#12398;&#21344;&#38936;&#12391;&#22679;&#12360;&#12427;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

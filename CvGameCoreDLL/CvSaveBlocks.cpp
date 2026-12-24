@@ -90,6 +90,7 @@ void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 	m_iNumUnitsKilled = 0;
 	m_aHireWars.clear();	// HireWar of the traits (added by Trait Workshop)
 	m_aMarriages.clear();	// Marriage of the traits (added by Trait Workshop)
+	m_aTributes.clear();	// PeaceTribute of the traits (added by Trait Workshop)
 	m_iFarthestVoyage = 0;	// PyOnFarthestVoyage of the traits (added by Trait Workshop)
 	m_iTimeZoneRecord = 0;	// TimeZones of the traits (added by Trait Workshop)
 	m_iNumCityTimeZones = 0;
@@ -273,7 +274,7 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 11;
+	uint uiFlag = 12;
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Traits given during the game (FreeTraits, ConditionalFreeTraits, temporary and random traits, the counters)
@@ -397,6 +398,16 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 
 	// PyOnTimeZones of the traits (uiFlag 11)
 	pStream->Write(m_iTimeZoneRecord);
+
+	// The tributes of PeaceTribute of the traits (uiFlag 12)
+	pStream->Write((int)m_aTributes.size());
+	for (iI = 0; iI < (int)m_aTributes.size(); iI++)
+	{
+		pStream->Write((int)m_aTributes[iI].eTrait);
+		pStream->Write((int)m_aTributes[iI].ePayer);
+		pStream->Write(m_aTributes[iI].iNextTurn);
+		pStream->Write(m_aTributes[iI].iPaymentsLeft);
+	}
 }
 
 void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
@@ -578,6 +589,25 @@ void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
 		pStream->Read(&m_iTimeZoneRecord);
 	}
 
+	// The tributes of PeaceTribute of the traits
+	if (uiFlag > 11)
+	{
+		int iNumTributes = 0;
+		CvTribute kTribute;
+
+		pStream->Read(&iNumTributes);
+		for (iI = 0; iI < iNumTributes; iI++)
+		{
+			pStream->Read(&iValue);
+			kTribute.eTrait = (TraitTypes)iValue;
+			pStream->Read(&iValue);
+			kTribute.ePayer = (PlayerTypes)iValue;
+			pStream->Read(&kTribute.iNextTurn);
+			pStream->Read(&kTribute.iPaymentsLeft);
+			m_aTributes.push_back(kTribute);
+		}
+	}
+
 	// Not saved: the traits held and the time zones with a city are counted again
 	m_bHeldTraitsDirty = true;
 	m_bCityTimeZonesDirty = true;
@@ -624,6 +654,9 @@ void CvCity::resetTraitWorkshop(bool bConstructorCall)
 	m_bAqueductFreshWater = false;	// added by Trait Workshop
 	m_iFreshWaterEffect = 0;	// added by Trait Workshop
 	m_iProductionTarget = -1;	// added by Trait Workshop
+	m_iSharedFood = 0;	// added by Trait Workshop: FoodSharing of the traits
+	m_bSharedFoodFixed = false;
+	m_bSharedFoodWanted = false;
 	m_iCultureRange = NO_CULTURELEVEL;
 	m_eHurriedUnit = NO_UNIT;
 	m_eHurriedUnitHurry = NO_HURRY;
@@ -669,7 +702,7 @@ void CvCity::uninitTraitWorkshop()
 
 void CvCity::writeTraitWorkshop(FDataStreamBase* pStream)
 {
-	uint uiFlag = 4;	// 4: ProductionTransfer of the processes, 3: the fresh water of the CityEffects, 2: the counts of the Actions of the buildings
+	uint uiFlag = 5;	// 5: FoodSharing of the traits, 4: ProductionTransfer of the processes, 3: the fresh water of the CityEffects, 2: the counts of the Actions of the buildings
 	pStream->Write(uiFlag);		// flag of the block
 
 	// City plot radius: the radius and the plots after the 21 of BtS
@@ -707,6 +740,9 @@ void CvCity::writeTraitWorkshop(FDataStreamBase* pStream)
 
 	// ProductionTransfer of the processes (uiFlag 4)
 	pStream->Write(m_iProductionTarget);
+
+	// FoodSharing of the traits (uiFlag 5)
+	pStream->Write(m_bSharedFoodWanted);
 }
 
 void CvCity::readTraitWorkshop(FDataStreamBase* pStream)
@@ -757,6 +793,12 @@ void CvCity::readTraitWorkshop(FDataStreamBase* pStream)
 	if (uiFlag > 3)
 	{
 		pStream->Read(&m_iProductionTarget);
+	}
+
+	// FoodSharing of the traits
+	if (uiFlag > 4)
+	{
+		pStream->Read(&m_bSharedFoodWanted);
 	}
 
 	// Not saved: the wonder in production when the game was saved counts as announced

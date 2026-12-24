@@ -3513,4 +3513,58 @@
 		<Spanish>Test Project (New Leader)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#12503;&#12525;&#12472;&#12455;&#12463;&#12488;&#65288;&#25351;&#23566;&#32773;&#12398;&#20132;&#20195;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_FOOD_SHARING</Tag>
+		<English>Test Trait (Food Sharing)</English>
+		<French>Test Trait (Food Sharing)</French>
+		<German>Test Trait (Food Sharing)</German>
+		<Italian>Test Trait (Food Sharing)</Italian>
+		<Spanish>Test Trait (Food Sharing)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#39135;&#26009;&#12398;&#20998;&#37197;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_FOOD_SHARING_SHORT</Tag>
+		<English>Food</English>
+		<French>Food</French>
+		<German>Food</German>
+		<Italian>Food</Italian>
+		<Spanish>Food</Spanish>
+		<Japanese>&#20998;&#37197;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_FOOD_SHARING</Tag>
+		<English>Test Civic (Food Sharing)</English>
+		<French>Test Civic (Food Sharing)</French>
+		<German>Test Civic (Food Sharing)</German>
+		<Italian>Test Civic (Food Sharing)</Italian>
+		<Spanish>Test Civic (Food Sharing)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#39135;&#26009;&#12398;&#20998;&#37197;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_PEACE_TRIBUTE</Tag>
+		<English>Test Trait (Tribute)</English>
+		<French>Test Trait (Tribute)</French>
+		<German>Test Trait (Tribute)</German>
+		<Italian>Test Trait (Tribute)</Italian>
+		<Spanish>Test Trait (Tribute)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#36002;&#12366;&#29289;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_PEACE_TRIBUTE_SHORT</Tag>
+		<English>Tribute</English>
+		<French>Tribute</French>
+		<German>Tribute</German>
+		<Italian>Tribute</Italian>
+		<Spanish>Tribute</Spanish>
+		<Japanese>&#36002;&#12366;&#29289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_PEACE_TRIBUTE</Tag>
+		<English>Test Civic (Tribute)</English>
+		<French>Test Civic (Tribute)</French>
+		<German>Test Civic (Tribute)</German>
+		<Italian>Test Civic (Tribute)</Italian>
+		<Spanish>Test Civic (Tribute)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#36002;&#12366;&#29289;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

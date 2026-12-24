@@ -2951,6 +2951,26 @@
 			</CityEffects>
 			<PyOnGained>showMessage(pPlayer, 'TXT_KEY_CLAUDE_TEST_HOOK_LOG', ('PyOnGained', 'TRAIT_TEST_SUCCESSION_2'))</PyOnGained>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_FOOD_SHARING</Type>
+			<Description>TXT_KEY_TRAIT_TEST_FOOD_SHARING</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_FOOD_SHARING_SHORT</ShortDescription>
+			<FoodSharing>
+				<iPercent>40</iPercent>
+				<iCappedPercent>90</iCappedPercent>
+			</FoodSharing>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_PEACE_TRIBUTE</Type>
+			<Description>TXT_KEY_TRAIT_TEST_PEACE_TRIBUTE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_PEACE_TRIBUTE_SHORT</ShortDescription>
+			<PeaceTribute>
+				<iTurns>3</iTurns>
+				<iPayments>2</iPayments>
+				<iPopulation>2</iPopulation>
+				<iMinWarSuccess>4</iMinWarSuccess>
+			</PeaceTribute>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

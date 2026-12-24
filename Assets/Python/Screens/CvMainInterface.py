@@ -1982,6 +1982,12 @@ class CvMainInterface:
 				if (not pHeadSelectedCity.isDisorder() and not pHeadSelectedCity.isFoodProduction()):
 				
 					szBuffer = u"%d%c - %d%c" %(pHeadSelectedCity.getYieldRate(YieldTypes.YIELD_FOOD), gc.getYieldInfo(YieldTypes.YIELD_FOOD).getChar(), pHeadSelectedCity.foodConsumption(False, 0), CyGame().getSymbolID(FontSymbols.EATEN_FOOD_CHAR))
+					# FoodSharing of the traits (added by Trait Workshop)
+					iSharedFood = pHeadSelectedCity.getSharedFood()
+					if (iSharedFood > 0):
+						szBuffer += u" + %d%c" %(iSharedFood, gc.getYieldInfo(YieldTypes.YIELD_FOOD).getChar())
+					elif (iSharedFood < 0):
+						szBuffer += u" - %d%c" %(-iSharedFood, gc.getYieldInfo(YieldTypes.YIELD_FOOD).getChar())
 					screen.setLabel( "PopulationInputText", "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, iCityCenterRow1X - 6, iCityCenterRow1Y, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 					screen.show( "PopulationInputText" )
 					

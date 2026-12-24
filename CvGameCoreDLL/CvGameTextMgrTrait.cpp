@@ -921,6 +921,17 @@ void CvGameTextMgr::parseTraitTerritoryEffects(CvWStringBuffer& szHelpString, Tr
 		appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_MARRIAGE_WAR"));
 	}
 
+	// PeaceTribute (added by Trait Workshop)
+	if (kTrait.getPeaceTributePayments() > 0)
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_PEACE_TRIBUTE", kTrait.getPeaceTributePopulation()));
+		if (kTrait.getPeaceTributePayments() > 1)
+		{
+			appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_PEACE_TRIBUTE_PAYMENTS", kTrait.getPeaceTributePayments(), kTrait.getPeaceTributeTurns()));
+		}
+		appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_PEACE_TRIBUTE_WAR"));
+	}
+
 	// bBarbarianAlly (added by Trait Workshop)
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_ALLY", kTrait.isBarbarianAlly());
 
@@ -1974,6 +1985,15 @@ void CvGameTextMgr::parseTraitCounterpartEffects(CvWStringBuffer& szHelpString, 
 	appendTraitFlagLine(szHelpString, "TXT_KEY_CIVIC_NO_BUILDING_UNHEALTHY", kTrait.isBuildingOnlyHealthy());
 
 	appendTraitValueLine(szHelpString, "TXT_KEY_BUILDING_STORES_FOOD", kTrait.getFoodKept());
+	// FoodSharing (added by Trait Workshop)
+	if (kTrait.getFoodSharingPercent() != 0 || kTrait.getFoodSharingCappedPercent() != 0)
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_FOOD_SHARING", kTrait.getFoodSharingPercent()));
+		if (kTrait.getFoodSharingCappedPercent() != kTrait.getFoodSharingPercent())
+		{
+			appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_FOOD_SHARING_CAPPED", kTrait.getFoodSharingCappedPercent()));
+		}
+	}
 
 	// FreeBonuses, BonusProductionModifiers, CommerceHappinesses, CommerceHealths: the building text keys
 	for (iI = 0; iI < GC.getNumBonusInfos(); iI++)

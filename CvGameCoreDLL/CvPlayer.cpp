@@ -2830,6 +2830,7 @@ void CvPlayer::doTurn()
 	checkIndependenceWar();	// FoundingOverlord of the traits (added by Trait Workshop): any way out of the vassal state
 	doHireWars();	// HireWar of the traits (added by Trait Workshop)
 	doMarriages();	// Marriage of the traits (added by Trait Workshop)
+	doTributes();	// PeaceTribute of the traits (added by Trait Workshop)
 	doTimeZones();	// PyOnTimeZones of the traits (added by Trait Workshop): for the cities that were not founded
 	doHiddenTerritory();	// bHiddenTerritory of the civics (added by Trait Workshop)
 	doBarbarianUnitsJoin();	// Barbarian/bUnitsJoin of the traits (added by Trait Workshop)
@@ -2874,10 +2875,14 @@ void CvPlayer::doTurn()
 
 	updateProductionTargets();	// ProductionTransfer of the processes (added by Trait Workshop)
 
+	fixSharedFood(true);	// FoodSharing of the traits (added by Trait Workshop)
+
 	for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 	{
 		pLoopCity->doTurn();
 	}
+
+	fixSharedFood(false);	// added by Trait Workshop
 
 	if (getGoldenAgeTurns() > 0)
 	{

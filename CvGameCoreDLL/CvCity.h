@@ -267,6 +267,10 @@ public:
 	int healthRate(bool bNoAngry = false, int iExtra = 0) const;	// Exposed to Python
 	int foodConsumption(bool bNoAngry = false, int iExtra = 0) const;				// Exposed to Python
 	int foodDifference(bool bBottom = true) const;								// Exposed to Python
+	int getSharedFood() const;	// Exposed to Python (added by Trait Workshop, CvFoodSharing.cpp): FoodSharing of the traits, in foodDifference(true)
+	void fixSharedFood(bool bFixed);	// added by Trait Workshop
+	bool isSharedFoodWanted() const;	// added by Trait Workshop
+	void updateSharedFoodWanted();	// added by Trait Workshop
 	int growthThreshold() const;																	// Exposed to Python
 
 	int productionLeft() const;																							// Exposed to Python
@@ -1248,6 +1252,9 @@ protected:
 	bool m_bAqueductFreshWater;	// the plots count the long aqueduct as fresh water (added by Trait Workshop)
 	int m_iFreshWaterEffect;	// the fresh water of the CityEffects of the traits: 1 the city plot, 2 the plots around it, too (added by Trait Workshop)
 	int m_iProductionTarget;	// ProductionTransfer of the processes: the ID of the city that receives, -1 for none (added by Trait Workshop)
+	int m_iSharedFood;	// FoodSharing of the traits, only while the cities of the owner grow (added by Trait Workshop, not saved)
+	bool m_bSharedFoodFixed;
+	bool m_bSharedFoodWanted;	// FoodSharing: another citizen would be angry, and another city can use the food (added by Trait Workshop)
 	CultureLevelTypes m_eCultureLevel;
 	int m_iCultureRange;	// the culture level with iCultureRangeChange of the owner, as counted in the plots (added by Trait Workshop)
 	CvActionRecordList m_kActionRecords;	// the counts of the Actions of the buildings in the city (added by Trait Workshop)

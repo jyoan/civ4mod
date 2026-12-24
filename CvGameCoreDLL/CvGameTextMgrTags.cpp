@@ -1662,6 +1662,13 @@ void CvGameTextMgr::setFoodHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_FOOD_EATEN_UNHEALTHY", iEatenUnhealthy, info.getChar()));
 	}
 
+	// FoodSharing of the traits. Nothing is shared in a city in disorder
+	if (!city.isDisorder() && city.getSharedFood() != 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText((city.getSharedFood() > 0) ? "TXT_KEY_MISC_HELP_FOOD_SHARED_GET" : "TXT_KEY_MISC_HELP_FOOD_SHARED_GIVE", city.getSharedFood(), info.getChar()));
+	}
+
 	szBuffer.append(NEWLINE);
 	szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_FOOD_SURPLUS", city.foodDifference(), info.getChar()));
 }
