@@ -1290,5 +1290,38 @@
 			</Actions>
 			<iAIWeight>100</iAIWeight>
 		</ProjectInfo>
+		<ProjectInfo>
+			<Type>PROJECT_BURN_HOLY_CITY</Type>
+			<Description>TXT_KEY_PROJECT_BURN_HOLY_CITY</Description>
+			<Civilopedia>TXT_KEY_PROJECT_BURN_HOLY_CITY_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_PROJECT_BURN_HOLY_CITY_STRATEGY</Strategy>
+			<VictoryPrereq>NONE</VictoryPrereq>
+			<TechPrereq>NONE</TechPrereq>
+			<PrereqOrTraits>
+				<TraitType>TRAIT_BURNING_OF_HIEI</TraitType>
+			</PrereqOrTraits>
+			<AnyonePrereqProject>NONE</AnyonePrereqProject>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iCost>100</iCost>
+			<iNukeInterception>0</iNukeInterception>
+			<iTechShare>0</iTechShare>
+			<EveryoneSpecialUnit>NONE</EveryoneSpecialUnit>
+			<EveryoneSpecialBuilding>NONE</EveryoneSpecialBuilding>
+			<bSpaceship>0</bSpaceship>
+			<bAllowsNukes>0</bAllowsNukes>
+			<bPrereqHolyCity>1</bPrereqHolyCity>
+			<Button>,Art/Interface/Buttons/Actions/Pillage.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,8,2</Button>
+			<PrereqProjects/>
+			<VictoryThresholds/>
+			<VictoryMinThresholds/>
+			<iVictoryDelayPercent>0</iVictoryDelayPercent>
+			<iSuccessRate>0</iSuccessRate>
+			<BonusProductionModifiers/>
+			<CreateSound/>
+			<MovieDefineTag>NONE</MovieDefineTag>
+			<PyOnBuilt>eraseHolyCityReligions(pPlayer, pCity, 10, 1, -3)</PyOnBuilt>
+			<iAIWeight>30</iAIWeight>
+		</ProjectInfo>
 	</ProjectInfos>
 </Civ4ProjectInfo>

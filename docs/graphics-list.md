@@ -1011,3 +1011,21 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | BONUS_CINNAMON | a bundle of rolled cinnamon sticks tied with a cord | シナモンは明るい茶色の棒 |
 | UNIT_INDONESIA_KRIS | a Javanese warrior in dark red batik holding a long wavy kris blade in front of him, side view | 波打つ刃が 64 px でも分かるように大きく描く |
 | BUILDING_INDONESIA_CANDI | a tall slender Javanese stone temple with a stepped pointed tower on a square base, seen from the front, palm trees beside it | クメールの寺院と見分けられるように、塔は 1 つだけにする |
+
+## AO. 織田信長（2026-12-25。未依頼）
+
+`civ-design` の分。仕様と作り方は J・K と同じ。`<名前>` は `oda_nobunaga`。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| OdaNobunaga_Happy.dds / OdaNobunaga_Angry.dds（指導者の一枚絵、2 枚） | `art-src/oda_nobunaga/handoff/Art/LeaderHeads/OdaNobunaga/` | 徳川家康（3D） | G の国王と同じ形式と手順 |
+| LEADER_ODA_NOBUNAGA（ボタン） | `Buttons/LeaderHeads/` | 徳川家康 | 縦に縮める前の一枚絵から作る |
+| PROJECT_BURN_HOLY_CITY（聖都焼き討ち） | `Buttons/Projects/` | 略奪 | 共通（ボタン） |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| OdaNobunaga の一枚絵 | oil painting portrait of Oda Nobunaga, Japanese warlord around 1575, lean man in his early forties with a long narrow face, thin moustache and sharp eyes, hair tied up in a topknot, faint cool smile, black samurai armor under a red European velvet cape with a white ruff collar, half body, background of a golden folding screen with a tall castle tower | 徳川家康・豊臣秀吉・北条時宗と見分けられるように、兜をかぶせず、南蛮風の赤いマントとひだ襟を目立たせる。長興寺の肖像画をなぞらず、新しく描く |
+| OdaNobunaga_Angry | 同じ絵で、笑みを消し、目を細めてにらんでいる | 構図は変えない |
+| PROJECT_BURN_HOLY_CITY | a five-roofed Japanese pagoda on a dark forested mountain, engulfed in flames at night, orange glow and smoke | 人は描かない |
