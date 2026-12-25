@@ -151,6 +151,8 @@ void CyPlotPythonInterface1(python::class_<CyPlot>& x)
 		.def("isLabyrinthWall", &CyPlot::isLabyrinthWall, "bool (int eCardinalDirection) - a wall of the labyrinth on that edge of the plot (added by Trait Workshop)")
 		.def("setLabyrinthWall", &CyPlot::setLabyrinthWall, "void (int eCardinalDirection, bool bNewValue) - puts or removes a wall on that edge of the plot; it stops the units at war with the owner of the plot (added by Trait Workshop)")
 		.def("clearLabyrinthWalls", &CyPlot::clearLabyrinthWalls, "void () - removes the walls on the edges of the plot (added by Trait Workshop)")
+		.def("getOccupier", &CyPlot::getOccupier, "int (PlayerTypes) () - the player that occupies the plot by Borders/Occupation of its traits, -1 for none (added by Trait Workshop)")
+		.def("getOccupationTurns", &CyPlot::getOccupationTurns, "int () - the turns the occupied plot stays after the peace, -1 for ever (added by Trait Workshop)")
 
 		.def("setUpgradeProgress", &CyPlot::setUpgradeProgress, "void (int iNewValue)")
 		.def("changeUpgradeProgress", &CyPlot::changeUpgradeProgress, "void (int iChange)")

@@ -480,6 +480,7 @@ public:
 	void turnTo(DirectionTypes eDirection);	// Exposed to Python
 	void doFeatureSpreads();	// added by Trait Workshop: FeatureSpreads of the promotions
 	bool isHiddenNationality() const;	// added by Trait Workshop: bHiddenNationality of the unit or of its promotions. Exposed to Python
+	bool canOccupyLand() const;	// added by Trait Workshop: Borders/Occupation of the traits (CvOccupation.cpp)
 	bool isHidingUnit() const;	// added by Trait Workshop: the same, also while a law forbids it (CvLaws.cpp)
 	bool canEnterImpassablePlot(const CvPlot* pPlot, bool bTunnel = true) const;	// added by Trait Workshop
 	bool isUnbuiltWaterStep(const CvPlot* pFromPlot, const CvPlot* pToPlot) const;	// added by Trait Workshop

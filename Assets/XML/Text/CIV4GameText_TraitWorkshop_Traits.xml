@@ -2892,6 +2892,96 @@
 		<Japanese>[ICON_BULLET]&#12473;&#12497;&#12452;&#12364;&#37117;&#24066;&#12391;&#24453;&#12388;1&#12479;&#12540;&#12531;&#12372;&#12392;&#12398;&#12289;&#35548;&#22577;&#20219;&#21209;&#12398;&#36027;&#29992;&#12398;&#21106;&#24341;: %d1%%&#65288;&#36890;&#24120;%d2%%&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_OCCUPATION</Tag>
+		<English>[ICON_BULLET]At war, a land combat unit that ends the turn on enemy land occupies the tile (not cities): it becomes your territory</English>
+		<French>[ICON_BULLET]At war, a land combat unit that ends the turn on enemy land occupies the tile (not cities): it becomes your territory</French>
+		<German>[ICON_BULLET]At war, a land combat unit that ends the turn on enemy land occupies the tile (not cities): it becomes your territory</German>
+		<Italian>[ICON_BULLET]At war, a land combat unit that ends the turn on enemy land occupies the tile (not cities): it becomes your territory</Italian>
+		<Spanish>[ICON_BULLET]At war, a land combat unit that ends the turn on enemy land occupies the tile (not cities): it becomes your territory</Spanish>
+		<Japanese>[ICON_BULLET]&#25126;&#20105;&#20013;&#12289;&#38520;&#12398;&#25126;&#38360;&#12518;&#12491;&#12483;&#12488;&#12364;&#25973;&#12398;&#38936;&#22303;&#12391;&#12479;&#12540;&#12531;&#12434;&#32066;&#12360;&#12427;&#12392;&#12289;&#12381;&#12398;&#12479;&#12452;&#12523;&#65288;&#37117;&#24066;&#12434;&#38500;&#12367;&#65289;&#12434;&#21344;&#38936;&#12375;&#12390;&#33258;&#22269;&#12398;&#38936;&#22303;&#12395;&#12377;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_OCCUPATION_KEEP_TURNS</Tag>
+		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]Occupied land goes back %d1 [NUM1:turn:turns] after the peace</English>
+		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]Occupied land goes back %d1 [NUM1:turn:turns] after the peace</French>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]Occupied land goes back %d1 [NUM1:turn:turns] after the peace</German>
+		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]Occupied land goes back %d1 [NUM1:turn:turns] after the peace</Italian>
+		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]Occupied land goes back %d1 [NUM1:turn:turns] after the peace</Spanish>
+		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#21344;&#38936;&#22320;&#12399;&#12289;&#35611;&#21644;&#12398;%d1&#12479;&#12540;&#12531;&#24460;&#12395;&#36820;&#12377;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_OCCUPATION_NO_KEEP</Tag>
+		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]Occupied land goes back as soon as there is peace</English>
+		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]Occupied land goes back as soon as there is peace</French>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]Occupied land goes back as soon as there is peace</German>
+		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]Occupied land goes back as soon as there is peace</Italian>
+		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]Occupied land goes back as soon as there is peace</Spanish>
+		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#21344;&#38936;&#22320;&#12399;&#12289;&#35611;&#21644;&#12377;&#12427;&#12392;&#12377;&#12368;&#12395;&#36820;&#12377;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_OCCUPATION_KEEP</Tag>
+		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]Occupied land stays yours after the peace</English>
+		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]Occupied land stays yours after the peace</French>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]Occupied land stays yours after the peace</German>
+		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]Occupied land stays yours after the peace</Italian>
+		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]Occupied land stays yours after the peace</Spanish>
+		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#21344;&#38936;&#22320;&#12399;&#12289;&#35611;&#21644;&#12375;&#12390;&#12418;&#36820;&#12373;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SIEGE</Tag>
+		<English>[ICON_BULLET]You besiege an enemy city when your units and ships close the 8 tiles around it without %d1 open tiles side by side (peaks and lakes are closed)</English>
+		<French>[ICON_BULLET]You besiege an enemy city when your units and ships close the 8 tiles around it without %d1 open tiles side by side (peaks and lakes are closed)</French>
+		<German>[ICON_BULLET]You besiege an enemy city when your units and ships close the 8 tiles around it without %d1 open tiles side by side (peaks and lakes are closed)</German>
+		<Italian>[ICON_BULLET]You besiege an enemy city when your units and ships close the 8 tiles around it without %d1 open tiles side by side (peaks and lakes are closed)</Italian>
+		<Spanish>[ICON_BULLET]You besiege an enemy city when your units and ships close the 8 tiles around it without %d1 open tiles side by side (peaks and lakes are closed)</Spanish>
+		<Japanese>[ICON_BULLET]&#25973;&#12398;&#37117;&#24066;&#12398;&#21608;&#22258;8&#12479;&#12452;&#12523;&#12434;&#12289;&#31354;&#12365;&#12364;%d1&#12479;&#12452;&#12523;&#32154;&#12363;&#12394;&#12356;&#12424;&#12358;&#12395;&#36557;&#12392;&#33337;&#12391;&#12405;&#12373;&#12368;&#12392;&#12289;&#37117;&#24066;&#12434;&#21253;&#22258;&#12377;&#12427;&#65288;&#23665;&#12392;&#28246;&#12399;&#12405;&#12373;&#12364;&#12428;&#12390;&#12356;&#12427;&#25201;&#12356;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SIEGE_FULL</Tag>
+		<English>[ICON_BULLET]You besiege an enemy city when your units and ships close all 8 tiles around it (peaks and lakes are closed)</English>
+		<French>[ICON_BULLET]You besiege an enemy city when your units and ships close all 8 tiles around it (peaks and lakes are closed)</French>
+		<German>[ICON_BULLET]You besiege an enemy city when your units and ships close all 8 tiles around it (peaks and lakes are closed)</German>
+		<Italian>[ICON_BULLET]You besiege an enemy city when your units and ships close all 8 tiles around it (peaks and lakes are closed)</Italian>
+		<Spanish>[ICON_BULLET]You besiege an enemy city when your units and ships close all 8 tiles around it (peaks and lakes are closed)</Spanish>
+		<Japanese>[ICON_BULLET]&#25973;&#12398;&#37117;&#24066;&#12398;&#21608;&#22258;8&#12479;&#12452;&#12523;&#12434;&#36557;&#12392;&#33337;&#12391;&#12377;&#12409;&#12390;&#12405;&#12373;&#12368;&#12392;&#12289;&#37117;&#24066;&#12434;&#21253;&#22258;&#12377;&#12427;&#65288;&#23665;&#12392;&#28246;&#12399;&#12405;&#12373;&#12364;&#12428;&#12390;&#12356;&#12427;&#25201;&#12356;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SIEGE_NO_FOOD</Tag>
+		<English>[SPACE][SPACE][ICON_BULLET]A besieged city works only its own tile and gets no food, and its units do not heal</English>
+		<French>[SPACE][SPACE][ICON_BULLET]A besieged city works only its own tile and gets no food, and its units do not heal</French>
+		<German>[SPACE][SPACE][ICON_BULLET]A besieged city works only its own tile and gets no food, and its units do not heal</German>
+		<Italian>[SPACE][SPACE][ICON_BULLET]A besieged city works only its own tile and gets no food, and its units do not heal</Italian>
+		<Spanish>[SPACE][SPACE][ICON_BULLET]A besieged city works only its own tile and gets no food, and its units do not heal</Spanish>
+		<Japanese>[SPACE][SPACE][ICON_BULLET]&#21253;&#22258;&#12373;&#12428;&#12383;&#37117;&#24066;&#12399;&#12289;&#37117;&#24066;&#12398;&#12479;&#12452;&#12523;&#12391;&#12375;&#12363;&#20685;&#12369;&#12378;&#12289;&#39135;&#26009;&#12364;&#20837;&#12425;&#12378;&#12289;&#20013;&#12398;&#12518;&#12491;&#12483;&#12488;&#12399;&#22238;&#24489;&#12375;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SIEGE_FOOD</Tag>
+		<English>[SPACE][SPACE][ICON_BULLET]A besieged city works only its own tile and gets %d1%% of its food, and its units do not heal</English>
+		<French>[SPACE][SPACE][ICON_BULLET]A besieged city works only its own tile and gets %d1%% of its food, and its units do not heal</French>
+		<German>[SPACE][SPACE][ICON_BULLET]A besieged city works only its own tile and gets %d1%% of its food, and its units do not heal</German>
+		<Italian>[SPACE][SPACE][ICON_BULLET]A besieged city works only its own tile and gets %d1%% of its food, and its units do not heal</Italian>
+		<Spanish>[SPACE][SPACE][ICON_BULLET]A besieged city works only its own tile and gets %d1%% of its food, and its units do not heal</Spanish>
+		<Japanese>[SPACE][SPACE][ICON_BULLET]&#21253;&#22258;&#12373;&#12428;&#12383;&#37117;&#24066;&#12399;&#12289;&#37117;&#24066;&#12398;&#12479;&#12452;&#12523;&#12391;&#12375;&#12363;&#20685;&#12369;&#12378;&#12289;&#20837;&#12427;&#39135;&#26009;&#12364;%d1%%&#12395;&#28187;&#12426;&#12289;&#20013;&#12398;&#12518;&#12491;&#12483;&#12488;&#12399;&#22238;&#24489;&#12375;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SIEGE_GARRISON_DAMAGE</Tag>
+		<English>[SPACE][SPACE][ICON_BULLET]When its food runs out, the garrison loses %d1%% of its HP each turn</English>
+		<French>[SPACE][SPACE][ICON_BULLET]When its food runs out, the garrison loses %d1%% of its HP each turn</French>
+		<German>[SPACE][SPACE][ICON_BULLET]When its food runs out, the garrison loses %d1%% of its HP each turn</German>
+		<Italian>[SPACE][SPACE][ICON_BULLET]When its food runs out, the garrison loses %d1%% of its HP each turn</Italian>
+		<Spanish>[SPACE][SPACE][ICON_BULLET]When its food runs out, the garrison loses %d1%% of its HP each turn</Spanish>
+		<Japanese>[SPACE][SPACE][ICON_BULLET]&#39135;&#26009;&#12364;&#23613;&#12365;&#12427;&#12392;&#12289;&#23432;&#20633;&#38538;&#12399;&#27598;&#12479;&#12540;&#12531;&#26368;&#22823;HP&#12398;%d1%%&#12434;&#22833;&#12358;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SIEGE_SURRENDER</Tag>
+		<English>[SPACE][SPACE][ICON_BULLET]The city surrenders after %d1 [NUM1:turn:turns] without food: the garrison is disbanded, and you get the city with its population and buildings</English>
+		<French>[SPACE][SPACE][ICON_BULLET]The city surrenders after %d1 [NUM1:turn:turns] without food: the garrison is disbanded, and you get the city with its population and buildings</French>
+		<German>[SPACE][SPACE][ICON_BULLET]The city surrenders after %d1 [NUM1:turn:turns] without food: the garrison is disbanded, and you get the city with its population and buildings</German>
+		<Italian>[SPACE][SPACE][ICON_BULLET]The city surrenders after %d1 [NUM1:turn:turns] without food: the garrison is disbanded, and you get the city with its population and buildings</Italian>
+		<Spanish>[SPACE][SPACE][ICON_BULLET]The city surrenders after %d1 [NUM1:turn:turns] without food: the garrison is disbanded, and you get the city with its population and buildings</Spanish>
+		<Japanese>[SPACE][SPACE][ICON_BULLET]&#39135;&#26009;&#12364;&#23613;&#12365;&#12383;&#12414;&#12414;%d1&#12479;&#12540;&#12531;&#12383;&#12388;&#12392;&#38283;&#22478;&#12377;&#12427;&#12290;&#23432;&#20633;&#38538;&#12399;&#35299;&#25955;&#12375;&#12289;&#37117;&#24066;&#12399;&#20154;&#21475;&#12392;&#24314;&#36896;&#29289;&#12434;&#27531;&#12375;&#12390;&#25163;&#12395;&#20837;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_SUBMISSION_BEFORE_WAR</Tag>
 		<English>[ICON_BULLET]Can demand the capitulation of an AI in peace too: its attitude does not matter, only the difference in power</English>
 		<French>[ICON_BULLET]Can demand the capitulation of an AI in peace too: its attitude does not matter, only the difference in power</French>

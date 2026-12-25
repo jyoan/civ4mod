@@ -268,6 +268,17 @@ public:
 	int foodConsumption(bool bNoAngry = false, int iExtra = 0) const;				// Exposed to Python
 	int foodDifference(bool bBottom = true) const;								// Exposed to Python
 	int getSharedFood() const;	// Exposed to Python (added by Trait Workshop, CvFoodSharing.cpp): FoodSharing of the traits, in foodDifference(true)
+	// Siege of the traits (added by Trait Workshop): see CvSiege.cpp
+	int getSiegeClosedPlots(PlayerTypes ePlanner = NO_PLAYER) const;
+	int getSiegeGap() const;	// Exposed to Python
+	PlayerTypes calculateBesieger() const;
+	PlayerTypes getBesieger() const;	// Exposed to Python
+	bool isBesieged() const;
+	int getSiegeTurns() const;	// Exposed to Python
+	int getSiegeTurnsLeft() const;	// Exposed to Python
+	int getFoodIncome() const;
+	void updateSiege();
+	void doSiegeHunger();
 	void fixSharedFood(bool bFixed);	// added by Trait Workshop
 	bool isSharedFoodWanted() const;	// added by Trait Workshop
 	void updateSharedFoodWanted();	// added by Trait Workshop
@@ -1269,6 +1280,8 @@ protected:
 	int m_iSharedFood;	// FoodSharing of the traits, only while the cities of the owner grow (added by Trait Workshop, not saved)
 	bool m_bSharedFoodFixed;
 	bool m_bSharedFoodWanted;	// FoodSharing: another citizen would be angry, and another city can use the food (added by Trait Workshop)
+	PlayerTypes m_eBesieger;	// Siege of the traits (added by Trait Workshop): the player that besieges the city
+	int m_iSiegeTurns;	// added by Trait Workshop: the turns with an empty store in the siege
 	CultureLevelTypes m_eCultureLevel;
 	int m_iCultureRange;	// the culture level with iCultureRangeChange of the owner, as counted in the plots (added by Trait Workshop)
 	CvActionRecordList m_kActionRecords;	// the counts of the Actions of the buildings in the city (added by Trait Workshop)

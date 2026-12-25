@@ -572,6 +572,17 @@ void CyPlot::clearLabyrinthWalls()
 	}
 }
 
+// Borders/Occupation of the traits (added by Trait Workshop, CvOccupation.cpp)
+int /*PlayerTypes*/ CyPlot::getOccupier()
+{
+	return m_pPlot ? m_pPlot->getOccupier() : -1;
+}
+
+int CyPlot::getOccupationTurns()
+{
+	return m_pPlot ? m_pPlot->getOccupationTurns() : 0;
+}
+
 void CyPlot::setUpgradeProgress(int iNewValue)
 {
 	if (m_pPlot)

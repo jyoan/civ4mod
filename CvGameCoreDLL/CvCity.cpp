@@ -972,6 +972,8 @@ void CvCity::doTurn()
 	// AngryYieldChanges and the like (added by Trait Workshop): before the growth and the production of this turn
 	updateMiseryChanges();
 
+	updateSiege();	// Siege of the traits (added by Trait Workshop): before the growth
+
 	// OnBeginTurn of the buildings (added by Trait Workshop): once for each building the city has (not obsolete), before the
 	// growth and the production of this turn
 	for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
@@ -987,6 +989,8 @@ void CvCity::doTurn()
 	bool bAllowNoProduction = !doCheckProduction();
 
 	doGrowth();
+
+	doSiegeHunger();	// Siege of the traits (added by Trait Workshop)
 
 	doCulture();
 
@@ -1402,6 +1406,12 @@ bool CvCity::canWork(CvPlot* pPlot) const
 	}
 
 	FAssertMsg(getCityPlotIndex(pPlot) != -1, "getCityPlotIndex(pPlot) is expected to be assigned (not -1)");
+
+	// Siege of the traits (added by Trait Workshop): only the plot of the city
+	if (isBesieged() && pPlot != plot())
+	{
+		return false;
+	}
 
 	if (pPlot->plotCheck(PUF_canSiege, getOwnerINLINE()) != NULL)
 	{
@@ -4975,18 +4985,18 @@ int CvCity::foodDifference(bool bBottom) const
 {
 	int iDifference;
 
-	if (isDisorder())
+	if (isDisorder() && !isBesieged())	// isBesieged and getFoodIncome: Siege of the traits (added by Trait Workshop)
 	{
 		return 0;
 	}
 
 	if (isFoodProduction())
 	{
-		iDifference = std::min(0, (getYieldRate(YIELD_FOOD) - foodConsumption()));
+		iDifference = std::min(0, (getFoodIncome() - foodConsumption()));
 	}
 	else
 	{
-		iDifference = (getYieldRate(YIELD_FOOD) - foodConsumption());
+		iDifference = (getFoodIncome() - foodConsumption());
 	}
 
 	if (bBottom)

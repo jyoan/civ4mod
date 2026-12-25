@@ -677,6 +677,23 @@ void CvGameTextMgr::parseTraitCityFoundingEffects(CvWStringBuffer& szHelpString,
 		appendTraitLine(szHelpString, (kTrait.getBorderWallGateEdges() > 0) ? gDLL->getText("TXT_KEY_TRAIT_BORDER_WALL", kTrait.getBorderWallGateEdges()) : gDLL->getText("TXT_KEY_TRAIT_BORDER_WALL_NO_GATE"));
 	}
 
+	// Borders/Occupation (added by Trait Workshop)
+	if (kTrait.isOccupation())
+	{
+		CvWString szReturn;
+
+		if (kTrait.getOccupationKeepTurns() > 0)
+		{
+			szReturn = gDLL->getText("TXT_KEY_TRAIT_OCCUPATION_KEEP_TURNS", kTrait.getOccupationKeepTurns());
+		}
+		else
+		{
+			szReturn = gDLL->getText((kTrait.getOccupationKeepTurns() == 0) ? "TXT_KEY_TRAIT_OCCUPATION_NO_KEEP" : "TXT_KEY_TRAIT_OCCUPATION_KEEP");
+		}
+
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_OCCUPATION") + szReturn);
+	}
+
 	if (kTrait.getKnownTechCostModifier() != 0)
 	{
 		if (kTrait.getKnownTechCostLimit() != 0)
@@ -2860,6 +2877,38 @@ void CvGameTextMgr::parseTraitCivicRuleEffects(CvWStringBuffer& szHelpString, Tr
 	}
 }
 
+// Siege (added by Trait Workshop)
+void CvGameTextMgr::parseTraitSiege(CvWStringBuffer& szHelpString, TraitTypes eTrait)
+{
+	const CvTraitInfo& kTrait = GC.getTraitInfo(eTrait);
+
+	if (!kTrait.isSiege())
+	{
+		return;
+	}
+
+	appendTraitLine(szHelpString, (kTrait.getSiegeMaxGap() > 0) ? gDLL->getText("TXT_KEY_TRAIT_SIEGE", kTrait.getSiegeMaxGap() + 1) : gDLL->getText("TXT_KEY_TRAIT_SIEGE_FULL"));
+
+	if (kTrait.getSiegeFoodPercent() > 0)
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_SIEGE_FOOD", kTrait.getSiegeFoodPercent()));
+	}
+	else
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_SIEGE_NO_FOOD"));
+	}
+
+	if (kTrait.getSiegeGarrisonDamage() > 0)
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_SIEGE_GARRISON_DAMAGE", kTrait.getSiegeGarrisonDamage()));
+	}
+
+	if (kTrait.getSiegeSurrenderTurns() > 0)
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_SIEGE_SURRENDER", kTrait.getSiegeScaledSurrenderTurns()));
+	}
+}
+
 // RuleChanges (added by Trait Workshop): the value of each constant with this trait alone, and the normal one
 void CvGameTextMgr::parseTraitRuleChanges(CvWStringBuffer& szHelpString, TraitTypes eTrait)
 {
@@ -3262,6 +3311,7 @@ void CvGameTextMgr::parseTraitsWithTurns(CvWStringBuffer &szHelpString, TraitTyp
 		parseTraitAbilityEffects(szHelpString, eTrait);
 		parseTraitCivicRuleEffects(szHelpString, eTrait);
 		parseTraitRuleChanges(szHelpString, eTrait);
+		parseTraitSiege(szHelpString, eTrait);
 		parseTraitBuildingEffects(szHelpString, eTrait);
 		parseTraitSpaceship(szHelpString, eTrait);
 		parseTraitEspionageMissions(szHelpString, eTrait);

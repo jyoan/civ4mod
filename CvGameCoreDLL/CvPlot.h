@@ -172,7 +172,14 @@ public:
 	bool isWithinCultureRange(PlayerTypes ePlayer) const;																						// Exposed to Python
 	int getNumCultureRangeCities(PlayerTypes ePlayer) const;																				// Exposed to Python
 
-	PlayerTypes calculateCulturalOwner() const;
+	PlayerTypes calculateCulturalOwner(bool bOccupation = true) const;	// bOccupation (added by Trait Workshop): the occupier first
+	// Borders/Occupation of the traits (added by Trait Workshop): see CvOccupation.cpp
+	PlayerTypes getOccupier() const;	// Exposed to Python
+	int getOccupationTurns() const;	// Exposed to Python
+	void setOccupier(PlayerTypes eOccupier);
+	bool isOccupiable() const;
+	bool isOccupied() const;
+	void countOccupation(bool bWar);
 
 	void plotAction(PlotUnitFunc func, int iData1 = -1, int iData2 = -1, PlayerTypes eOwner = NO_PLAYER, TeamTypes eTeam = NO_TEAM);
 	int plotCount(ConstPlotUnitFunc funcA, int iData1A = -1, int iData2A = -1, PlayerTypes eOwner = NO_PLAYER, TeamTypes eTeam = NO_TEAM, ConstPlotUnitFunc funcB = NULL, int iData1B = -1, int iData2B = -1) const;
@@ -653,6 +660,9 @@ protected:
 	CLinkList<IDInfo> m_units;
 
 	std::vector<CvSymbol*> m_symbols;
+
+	PlayerTypes m_eOccupier;	// added by Trait Workshop: Borders/Occupation of the traits, the player that occupies the plot
+	int m_iOccupationTurns;	// added by Trait Workshop: the turns it stays occupied after the peace, -1 for ever
 
 	void doFeature();
 	void doCulture();

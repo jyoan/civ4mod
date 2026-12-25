@@ -3085,7 +3085,7 @@ int CvPlot::getNumCultureRangeCities(PlayerTypes ePlayer) const
 }
 
 
-PlayerTypes CvPlot::calculateCulturalOwner() const
+PlayerTypes CvPlot::calculateCulturalOwner(bool bOccupation) const	// bOccupation added by Trait Workshop
 {
 	PROFILE("CvPlot::calculateCulturalOwner()")
 
@@ -3103,6 +3103,12 @@ PlayerTypes CvPlot::calculateCulturalOwner() const
 	if (isForceUnowned())
 	{
 		return NO_PLAYER;
+	}
+
+	// Borders/Occupation of the traits (added by Trait Workshop)
+	if (bOccupation && getOccupier() != NO_PLAYER)
+	{
+		return getOccupier();
 	}
 
 	iBestCulture = 0;

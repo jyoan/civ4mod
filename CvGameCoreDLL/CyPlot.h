@@ -155,6 +155,8 @@ public:
 	bool isLabyrinthWall(int /*CardinalDirectionTypes*/ eEdge);	// added by Trait Workshop
 	void setLabyrinthWall(int /*CardinalDirectionTypes*/ eEdge, bool bNewValue);	// added by Trait Workshop
 	void clearLabyrinthWalls();	// added by Trait Workshop
+	int /*PlayerTypes*/ getOccupier();	// added by Trait Workshop
+	int getOccupationTurns();	// added by Trait Workshop
 
 	void setUpgradeProgress(int iNewValue);
 	void changeUpgradeProgress(int iChange);

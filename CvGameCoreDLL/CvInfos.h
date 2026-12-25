@@ -5812,6 +5812,15 @@ public:
 	int getEnemyAttritionLimit() const;			// Exposed to Python (added by Trait Workshop)
 	bool isBorderWall() const;					// Exposed to Python (added by Trait Workshop): Borders/Wall
 	int getBorderWallGateEdges() const;			// Exposed to Python (added by Trait Workshop): Borders/Wall/iGateEdges
+	bool isOccupation() const;					// Exposed to Python (added by Trait Workshop): Borders/Occupation is there
+	int getOccupationKeepTurns() const;			// Exposed to Python (added by Trait Workshop): Borders/Occupation/iKeepTurns
+	bool isSiege() const;						// Exposed to Python (added by Trait Workshop): Siege is there
+	int getSiegeMaxGap() const;					// Exposed to Python: Siege/iMaxGap
+	int getSiegeFoodPercent() const;			// Exposed to Python: Siege/iFoodPercent
+	int getSiegeSurrenderTurns() const;			// Exposed to Python: Siege/iSurrenderTurns
+	int getSiegeScaledSurrenderTurns() const;	// iSurrenderTurns by the game speed (CvSiege.cpp)
+	int getSiegeGarrisonDamage() const;			// Exposed to Python: Siege/iGarrisonDamage
+	int getSiegeGarrisonDamageLimit() const;	// Exposed to Python: Siege/iGarrisonDamageLimit
 	int getAnarchyGoldenAgePercent() const;			// Exposed to Python (added by Trait Workshop)
 	int getTechCostModifier() const;			// Exposed to Python (added by Trait Workshop)
 	int getAttitudeChange() const;			// Exposed to Python (added by Trait Workshop)
@@ -6411,6 +6420,14 @@ protected:
 	int m_iEnemyAttritionLimit;	// added by Trait Workshop
 	bool m_bBorderWall;	// added by Trait Workshop
 	int m_iBorderWallGateEdges;	// added by Trait Workshop
+	bool m_bOccupation;	// Borders/Occupation (added by Trait Workshop)
+	int m_iOccupationKeepTurns;
+	bool m_bSiege;	// Siege (added by Trait Workshop)
+	int m_iSiegeMaxGap;
+	int m_iSiegeFoodPercent;
+	int m_iSiegeSurrenderTurns;
+	int m_iSiegeGarrisonDamage;
+	int m_iSiegeGarrisonDamageLimit;
 	int m_iAnarchyGoldenAgePercent;	// added by Trait Workshop
 	int m_iTechCostModifier;	// added by Trait Workshop
 	int m_iAttitudeChange;	// added by Trait Workshop

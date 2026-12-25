@@ -301,6 +301,8 @@ public:
 	int getPeakRangeTunnels(int iRange) const;
 	void setPeakRangesDirty();
 
+	void doOccupation();	// added by Trait Workshop: Borders/Occupation of the traits, once a turn (CvOccupation.cpp)
+
 	void resetPathDistance();																		// Exposed to Python
 	int calculatePathDistance(CvPlot *pSource, CvPlot *pDest);	// Exposed to Python
 

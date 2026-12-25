@@ -53,12 +53,6 @@ bool CvPlayer::hasBuyCityMission() const
 	return false;
 }
 
-// The unit can march into a city that was bought
-static bool canMarchIntoCity(const CvUnit* pUnit)
-{
-	return (pUnit->getDomainType() == DOMAIN_LAND && pUnit->canFight() && !pUnit->isNoCapture() && !pUnit->isHiddenNationality() && !pUnit->isCargo() && !pUnit->isDelayedDeath());
-}
-
 // BuyCity/bArmy: the strongest unit of the player next to the city, which marches in. NULL when there is none
 CvUnit* CvPlayer::getBuyCityUnit(const CvCity* pCity) const
 {
@@ -76,7 +70,7 @@ CvUnit* CvPlayer::getBuyCityUnit(const CvCity* pCity) const
 			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
 			pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
 
-			if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getID() && canMarchIntoCity(pLoopUnit))
+			if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getID() && pLoopUnit->canOccupyLand())
 			{
 				int iStrength = pLoopUnit->currCombatStr(NULL, NULL);
 				if (iStrength > iBestStrength)
@@ -355,7 +349,7 @@ int CvPlayerAI::AI_getBuyCityArmy(const CvCity* pCity) const
 				CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
 				pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
 
-				if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getID() && canMarchIntoCity(pLoopUnit))
+				if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getID() && pLoopUnit->canOccupyLand())
 				{
 					iCount += ((std::max(abs(iDX), abs(iDY)) <= 1) ? 3 : 1);
 				}

@@ -442,6 +442,12 @@ public:
 	int getBorderWallGateEdges() const;	// Exposed to Python (added by Trait Workshop): Borders/Wall of the traits, -1 without it
 	bool hasBorderWalls() const;	// added by Trait Workshop
 	void updateBorderWalls();	// added by Trait Workshop: puts the walls on the border as it is now
+	bool isOccupation() const;	// added by Trait Workshop: Borders/Occupation of the traits (CvOccupation.cpp)
+	int getOccupationKeepTurns() const;	// added by Trait Workshop: Borders/Occupation/iKeepTurns, -1 for ever, 0 without it
+	// Siege of the traits (added by Trait Workshop): see CvSiege.cpp
+	const CvTraitInfo* getSiegeTrait() const;
+	bool isTakingSurrenderedCity() const;
+	void takeSurrenderedCity(CvCity* pCity);
 	int getStartBiasFeature(FeatureTypes eFeature) const;	// added by Trait Workshop: StartBiasFeatures of the civilization and the traits
 	int getStartBiasTerrain(TerrainTypes eTerrain) const;	// added by Trait Workshop: StartBiasTerrains of the civilization and the traits
 	bool hasStartBias() const;	// Exposed to Python (added by Trait Workshop)
@@ -1795,6 +1801,7 @@ protected:
 	int m_iLargestCityHappiness;
 	int m_iWarWearinessPercentAnger;
 	int m_iPeaceAngerTimes100;
+	bool m_bTakingSurrenderedCity;	// added by Trait Workshop: isTakingSurrenderedCity(), not saved
 	CvActionRecordList m_kActionRecords;	// added by Trait Workshop: the counts of the Actions (CvActions.cpp)
 	int m_iFarthestVoyage;	// added by Trait Workshop: getFarthestVoyage()
 	int m_iTimeZoneRecord;	// added by Trait Workshop: getTimeZoneRecord()

@@ -337,6 +337,8 @@ void CvMap::doTurn()
 
 	int iI;
 
+	doOccupation();	// Borders/Occupation of the traits (added by Trait Workshop)
+
 	for (iI = 0; iI < numPlotsINLINE(); iI++)
 	{
 		plotByIndexINLINE(iI)->doTurn();

@@ -180,14 +180,23 @@ A node with tags about your territory. `iEnemyMoveCost` and `EnemyAttrition` are
 | `PassableTerrains` | list of `<TerrainType>` | Units can enter these impassable tiles in the territory of your team. `TERRAIN_PEAK` is a peak tile. |
 | `PassableFeatures` | list of `<FeatureType>` | The same, for features. |
 | `Wall` (v3) | node | A wall on the land border (see below). It has `iGateEdges` (int): one edge in so many stays open as a gate. 4 when left out, 0 for no gates. |
+| `Occupation` (v3) | node | At war, your units occupy enemy land, which becomes your territory (see below). It has `iKeepTurns` (int): the turns from the peace until the land goes back. When left out it is as long as a peace treaty, 10 (`PEACE_TREATY_LENGTH` of `GlobalDefines.xml`). 0 gives it back at once, -1 never. |
 
 - `PassableTerrains` and `PassableFeatures`: checked in the same order as the base game (peak, feature, terrain). Only for the tiles of the territory of the team, and there is **no damage and no extra movement cost** (the same as `iDamagePercent` 0 of `Movement/ImpassablePlotPassages` of a promotion). All land units can use it (also workers without a unit combat type). The promotion `Movement/ImpassablePlotPassages` lets a unit enter outside the territory too, but with damage.
 - `Wall`: a wall stands on each edge between a land tile of yours and a land tile of another civilization or of nobody, but not next to water or peaks. Units at war with you (barbarians too) can neither move nor attack across it and have to use the gates. Air units fly over it, and all other units pass freely. Each part of your land has at least one gate.
   - The wall is built anew on the border of the moment each turn. The place of an edge decides whether it is a gate, so the gates stay when the border moves elsewhere.
   - When the player loses the trait, the wall of that moment stays and moves no more. The walls of a tile go when the tile changes its owner.
   - With several traits, the smallest `iGateEdges` is used.
+- `Occupation`: when a land combat unit ends the turn in the territory of a civilization you are at war with, it occupies the tile. The tile becomes your territory, whatever the culture says, and stays yours when the unit leaves.
+  - It is like any other land of yours: your cities can work it, its resource and its road join your trade network, your units heal as in your own territory, and it counts for the domination victory. The cities of the enemy cannot use it.
+  - Tiles that cannot be occupied: cities, water, land of nobody, and tiles with the walls of a labyrinth (`raiseLabyrinth` in `trait-hooks.md`).
+  - The tile goes back to its owner when only enemy combat units of the occupier stand on it at the end of the turn. They do not need the trait.
+  - After a peace the land goes back in `iKeepTurns` turns. If there is war again before that, the count starts anew. An enemy that capitulates and becomes a vassal counts as at peace.
+  - A city you found on occupied land stays yours. If you lose the trait, all the occupied land goes back.
+  - With several traits, the longest `iKeepTurns` is used.
+  - **AI:** an AI with the trait spreads its units over the land of the enemy. An AI without it also takes its own land back.
 - The texts show a line for each, for example "Units of other nations cannot pillage in your territory".
-- Python: `CyPlayer.isNoGlobalWarmingInBorders()`, `CvTraitInfo.isNoGlobalWarmingInBorders()`, `CvTraitInfo.isPassableTerrainInBorders(i)`, `isPassableFeatureInBorders(i)`, `CvTraitInfo.isBorderWall()`, `getBorderWallGateEdges()`, `CyPlayer.getBorderWallGateEdges()` (-1 without such a trait), `CyPlayer.hasBorderWalls()`.
+- Python: `CyPlayer.isNoGlobalWarmingInBorders()`, `CvTraitInfo.isNoGlobalWarmingInBorders()`, `CvTraitInfo.isPassableTerrainInBorders(i)`, `isPassableFeatureInBorders(i)`, `CvTraitInfo.isBorderWall()`, `getBorderWallGateEdges()`, `CyPlayer.getBorderWallGateEdges()` (-1 without such a trait), `CyPlayer.hasBorderWalls()`, `CvTraitInfo.isOccupation()`, `getOccupationKeepTurns()`, `CyPlot.getOccupier()` (the player that occupies the tile, -1 for none), `CyPlot.getOccupationTurns()`.
 
 ```xml
 <Borders>

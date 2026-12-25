@@ -1423,6 +1423,10 @@
 	<ElementType name="Wall" content="eltOnly">
 		<element type="iGateEdges" minOccurs="0"/>
 	</ElementType>
+	<ElementType name="iKeepTurns" content="textOnly" dt:type="int"/>
+	<ElementType name="Occupation" content="eltOnly">
+		<element type="iKeepTurns" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="Borders" content="eltOnly">
 		<element type="iEnemyMoveCost" minOccurs="0"/>
 		<element type="iRouteMovementModifier" minOccurs="0"/>
@@ -1431,7 +1435,20 @@
 		<element type="PassableTerrains" minOccurs="0"/>
 		<element type="PassableFeatures" minOccurs="0"/>
 		<element type="Wall" minOccurs="0"/>
+		<element type="Occupation" minOccurs="0"/>
 		<element type="EnemyAttrition" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="iMaxGap" content="textOnly" dt:type="int"/>
+	<ElementType name="iFoodPercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iSurrenderTurns" content="textOnly" dt:type="int"/>
+	<ElementType name="iGarrisonDamage" content="textOnly" dt:type="int"/>
+	<ElementType name="iGarrisonDamageLimit" content="textOnly" dt:type="int"/>
+	<ElementType name="Siege" content="eltOnly">
+		<element type="iMaxGap" minOccurs="0"/>
+		<element type="iFoodPercent" minOccurs="0"/>
+		<element type="iSurrenderTurns" minOccurs="0"/>
+		<element type="iGarrisonDamage" minOccurs="0"/>
+		<element type="iGarrisonDamageLimit" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="bInlandCanals" content="textOnly" dt:type="boolean"/>
 	<!-- Trait tags: Diplomacy and espionage -->
@@ -2310,6 +2327,7 @@
 		<element type="iOccupationTimeModifier" minOccurs="0"/>
 		<element type="Conquest" minOccurs="0"/>
 		<element type="Borders" minOccurs="0"/>
+		<element type="Siege" minOccurs="0"/>
 		<element type="bInlandCanals" minOccurs="0"/>
 		<!-- Diplomacy and espionage -->
 		<element type="iEspionageDefense" minOccurs="0"/>

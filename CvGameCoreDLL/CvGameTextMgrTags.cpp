@@ -2075,6 +2075,7 @@ void CvGameTextMgr::setPlotHelpRegions(CvWStringBuffer& szString, CvPlot* pPlot)
 
 		setPlotHelpTimeZone(szString, pPlot);	// TimeZones of the traits
 		setPlotHelpEdgeWall(szString, pPlot);	// the labyrinth, and Borders/Wall of the traits
+		setPlotHelpOccupation(szString, pPlot);	// Borders/Occupation of the traits
 
 		if (GC.getGameINLINE().isDebugMode() && pPlot->getRegion() != -1)
 		{

@@ -194,6 +194,12 @@ protected:
 	bool AI_routeCity();
 	bool AI_routeTerritory(bool bImprovementOnly = false);
 	bool AI_soldierRoute(int iMaxPath);	// added by Trait Workshop: Construction of the promotions, roads in peace
+	bool AI_isOccupiedOwnLand(const CvPlot* pPlot) const;	// added by Trait Workshop: Borders/Occupation of the traits (CvOccupation.cpp)
+	bool AI_occupyLand(int iRange);	// added by Trait Workshop: Borders/Occupation of the traits, takes enemy land or takes the own back
+	// Siege of the traits (added by Trait Workshop, CvSiege.cpp)
+	bool AI_siegeMove();
+	bool AI_breakSiege(CvCity* pCity);
+	bool AI_besiege(CvCity* pCity);
 	bool AI_soldierFort();	// added by Trait Workshop: Construction of the promotions, a fort (bEnemyTerritory) beside an enemy city
 	bool AI_travelToUpgradeCity();
 	bool AI_retreatToCity(bool bPrimary = false, bool bAirlift = false, int iMaxPath = MAX_INT);
