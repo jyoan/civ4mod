@@ -902,3 +902,27 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | 旗・文明のボタン | a Hittite double-headed eagle relief as at Yazilikaya and Alaca Hoyuk, wings spread, simple emblem | オーストリアの双頭の鷲（冠と剣と宝珠）と見分けられるように、冠を描かず、石の浮き彫りの形にする。旗は白い図柄だけを残す |
 | UNIT_HITTITE_CHARIOT | a light Bronze Age war chariot drawn by two horses carrying three men, a driver, a shield bearer and a spearman, side view | 3 人が 64 px でも数えられるようにする |
 | BUILDING_HITTITE_LION_GATE | a massive stone gateway with two lions carved out of the door jambs, their heads facing forward, seen from the front | 2 頭の獅子が小さくても分かるようにする |
+
+## AJ. 世宗大王・ディードー・バシレイオス2世（2026-12-25。未依頼）
+
+`civ-design` の指導者 3 人の分。仕様と作り方は J・K と同じ。画像は `art-src/<名前>/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/<名前>/` に置く。`<名前>` は `sejong`・`dido`・`basil_ii`。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Sejong_Happy.dds / Sejong_Angry.dds（指導者の一枚絵、2 枚） | `art-src/sejong/handoff/Art/LeaderHeads/Sejong/` | 王建（3D） | G の国王と同じ形式と手順 |
+| Dido_Happy.dds / Dido_Angry.dds（指導者の一枚絵、2 枚） | `art-src/dido/handoff/Art/LeaderHeads/Dido/` | ハトシェプスト（3D） | 同じ |
+| Basil_II_Happy.dds / Basil_II_Angry.dds（指導者の一枚絵、2 枚） | `art-src/basil_ii/handoff/Art/LeaderHeads/Basil_II/` | ユスティニアヌス1世（3D） | 同じ |
+| LEADER_SEJONG・LEADER_DIDO・LEADER_BASIL_II（ボタン） | `Buttons/LeaderHeads/` | 上と同じ指導者 | 縦に縮める前の一枚絵から作る |
+| BUILD_THEME_FORT（テマの砦の建設。施設のボタンにも使う） | `Buttons/Builds/` | 要塞の建設 | 共通（ボタン）。3D は要塞のまま |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| Sejong の一枚絵 | oil painting portrait of King Sejong of Joseon Korea around 1445, calm heavy-set man in his late forties, thin beard and moustache, red royal robe with round golden dragon emblems, black winged ikseongwan cap, a brush in his hand over a sheet of paper, half body, background of a palace study with shelves of thread-bound books and a bronze rain gauge at the window | 王建（鎧）と見分けられるようにする。紙の文字は読めない程度にぼかす |
+| Sejong_Angry | 同じ絵で、眉を寄せ、筆を置いている | 構図は変えない |
+| Dido の一枚絵 | oil painting portrait of Dido, Phoenician queen of Carthage around 814 BC, woman in her thirties, dark hair braided under a thin gold diadem, fully covering purple Tyrian robe with a gold brooch, gold earrings, long narrow strips of oxhide in her hands, half body, background of a hill above a harbor with ships drawn up on the beach and the first walls of a city | ハトシェプスト（エジプトの頭飾り）と見分けられるようにする |
+| Dido_Angry | 同じ絵で、眉を寄せ、皮の紐を強く握っている | 構図は変えない |
+| Basil_II の一枚絵 | oil painting portrait of the Byzantine emperor Basil II around 1015, stern man in his fifties with bright blue eyes, round face and thick grey beard, plain gold lamellar armor over a dark purple tunic, simple closed crown with hanging pearls, one hand on a spear, half body, background of a mountain frontier with a stone fort among fields | ユスティニアヌス1世（宝石の多い礼服）と見分けられるように、質素な武人の姿にする。ヴェネツィアの写本の詩篇の肖像を手がかりにする |
+| Basil_II_Angry | 同じ絵で、眉を寄せ、槍を強く握っている | 構図は変えない |
+| BUILD_THEME_FORT | a small square Byzantine stone fort with banded brick walls and a beacon fire on its tower, wheat fields right up to the walls | 要塞のボタンと見分けられるように、畑とのろしの火を描く |

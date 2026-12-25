@@ -1,10 +1,11 @@
 # Civilizations and leaders
 
-Trait Workshop: Civilizations adds **11 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans and the Hittites) and 25 leaders to the 34 civilizations of BtS. It gives each of the 45 civilizations a **civilization trait** (two for Germany and Japan) and each of the 77 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
+Trait Workshop: Civilizations adds **11 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans and the Hittites) and 28 leaders to the 34 civilizations of BtS. It gives each of the 45 civilizations a **civilization trait** (two for Germany and Japan) and each of the 80 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
 
 - The help texts in the game (the screen where you choose the civilization and the leader, the Civilopedia, the text of the flag) have the exact numbers. Here are only the main points. The numbers may change with balance updates.
 - The game options No Civilization Traits and No Leader Traits turn off the civilization traits or the unique traits of the leaders (`misc.md`).
 - The tags are described in the trait chapters (`trait-economy.md` and the others). To read a trait as an XML example, look for the trait of the same name in `CIV4TraitInfos.xml`.
+- Since 3.0 some leaders have likes and dislikes when the AI plays them. Their attitude is worse toward a player that runs a civic they dislike, and they pay more for a resource they want. Slavery is disliked by Lincoln; Police State by Churchill, Roosevelt and De Gaulle; Free Market by Stalin and Mao Zedong. Wanted resources: Hatshepsut (incense), Genghis Khan (horses), Enrico Dandolo (spices), Dido (dye), Justinian I (silk).
 
 <!-- glance:start -->
 ## At a glance
@@ -17,8 +18,8 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 | [Arabia](#arabia) | **Last Prophet**<br>The prophet who comes last. Even if you lose the race for religions, the last one is yours, so you need not rush. | Saladin: Coexistence<br>Harun al-Rashid: One Thousand and One Nights |
 | [Aztec](#aztec) | **Human Sacrifice**<br>Workers used up like small great people. Fast terraforming and an economy that turns people into resources. | Montezuma: Flower War |
 | [Babylon](#babylon) | **Astronomical Diaries**<br>A science civilization that piles up records. The earlier a library is built, the more research it gives as the eras pass. | Hammurabi: Law Code |
-| [Byzantium](#byzantium) | **Taxis**<br>The buildings of faith are the strength of the army. The more religious buildings, the stronger the troops. | Justinian I: Hagia Sophia |
-| [Carthage](#carthage) | **Mercenaries**<br>A merchant state that buys its army. The treasury turns into ready troops with experience. | Hannibal: Crossing the Alps, Italian Campaign |
+| [Byzantium](#byzantium) | **Taxis**<br>The buildings of faith are the strength of the army. The more religious buildings, the stronger the troops. | Justinian I: Hagia Sophia<br>Basil II (v3): Theme System |
+| [Carthage](#carthage) | **Mercenaries**<br>A merchant state that buys its army. The treasury turns into ready troops with experience. | Hannibal: Crossing the Alps, Italian Campaign<br>Dido (v3): Oxhide |
 | [Celtia](#celtia) | **Druid Forest**<br>Living with the forest. The more forest you keep, the more happiness and military strength. | Brennus: Vae Victis<br>Boudica: Queen of Revenge |
 | [China](#china) | **Hundred Schools**<br>Which thinker goes to which city shapes the state. Planning the combination is a pleasure no other civilization offers. | Qin Shi Huang: Corvee<br>Mao Zedong: Great Leap Forward |
 | [Egypt](#egypt) | **Gift of the Nile**<br>The only civilization that can make rivers. Dig canals into the desert and spread a new Nile with your own hands. | Hatshepsut: Expedition to Punt<br>Ramesses II: My Name Is Ozymandias |
@@ -32,7 +33,7 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 | [India](#india) | **Many Faiths**<br>All religions are welcome. The more religions a city has, the richer it is. | Asoka: Edicts of Dhamma<br>Gandhi: Satyagraha |
 | [Japan](#japan) | **Bushido, Kokudaka**<br>Foot soldiers who fight at full strength when damaged, fed with rice: surplus food builds them, and their upkeep is low. | Tokugawa: Sakoku<br>Hideyoshi: Tenkabito<br>Hojo Tokimune (v3): Divine Wind |
 | [Khmer](#khmer) | **Hydraulic City**<br>A people who master the water to feed themselves. Ring the capital with farms before Civil Service, and work one tile more than the population in every city. | Suryavarman II: Works of the God-King |
-| [Korea](#korea) | **Yangban**<br>Specialists without buildings. An economy of great people and specialists from the start. | Wang Kon: Unification of the Later Three Kingdoms |
+| [Korea](#korea) | **Yangban**<br>Specialists without buildings. An economy of great people and specialists from the start. | Wang Kon: Unification of the Later Three Kingdoms<br>Sejong the Great (v3): Hall of Worthies |
 | [Mali](#mali) | **Trans-Saharan Trade**<br>Desert makes wealth. Desert cities that others avoid become rich centers of trade. | Mansa Musa: Golden Pilgrimage |
 | [Maya](#maya) | **Long Count**<br>Great people appear at the turns of the calendar. Reaching Theology before the next turning year is a research goal no other civilization has. | Pacal II: Dense City-States |
 | [Mongolia](#mongolia) | **Horse People**<br>The more horses, the stronger the cavalry. You can also chase famous horses across the steppe. | Genghis Khan: Unity of the Steppe<br>Kublai Khan: Great Yuan Ulus |
@@ -127,6 +128,10 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 - Effect: founding a religion gives 2 missionaries; building a monastery by production gives 1 missionary. Monasteries never become obsolete. +100% production of cathedrals.
 - In short: an emperor who spreads his religion fast. Monasteries that never become obsolete keep the Taxis strong to the end.
 
+**Basil II** (Aggressive, Organized; v3): **Theme System** (`TRAIT_THEMATA`)
+- Effect: builds the unique improvement Thema Fort in place of the fort. Your units within 2 tiles get +25% defense and +10% healing, and the fort itself sees 2 tiles far. +1 commerce for each farm next to it. Only one fort in the area of a city.
+- In short: an emperor who holds the border with fields and forts. Each city has one fort: put it where you need the defense, or in the middle of the farms, where it pays.
+
 ## Carthage
 
 **Civilization trait: Mercenaries** (`TRAIT_MERCENARIES`)
@@ -140,6 +145,10 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 **Hannibal**'s second unique trait: **Italian Campaign** (`TRAIT_ITALIAN_CAMPAIGN`)
 - Effect: +1 experience from combat outside your territory. Archery, mounted and melee units can upgrade anywhere, at 25% lower cost. Upgrading keeps their moves, works without moves, and does not cut their experience.
 - In short: a general who renews his army in enemy land. The expedition becomes an army of the next era without going home.
+
+**Dido** (Financial, Maritime; v3): **Oxhide** (`TRAIT_OXHIDE`)
+- Effect: can found cities in the territory of other civilizations (in peace this needs open borders). New cities start with Fledgling culture, so their borders are wide from the start. +50% production of units that are not military: settlers, workers, missionaries, spies and so on.
+- In short: a queen who opens towns on the land of others. When there is no free land left, she can still found cities inside a neighbor. The tiles around them go to the stronger culture, so choose the place well and push.
 
 ## Celtia
 
@@ -352,6 +361,10 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 **Wang Kon** (Financial, Protective): **Unification of the Later Three Kingdoms** (`TRAIT_LATER_THREE_KINGDOMS`)
 - Effect: up to 3 Forbidden Palaces. +100% production of the Forbidden Palace in a city that was the capital of another civilization. 50% of the culture of other civilizations in a conquered city becomes yours.
 - In short: a king who makes the capitals he conquers into his second capitals. A large country ruled from several centers.
+
+**Sejong the Great** (Creative, Industrious; v3): **Hall of Worthies** (`TRAIT_HALL_OF_WORTHIES`)
+- Effect: each settled great person gives +3 great people points of its own kind (Great Spies and Great Military Instructors too). With Paper comes Hunminjeongeum: +0.2 research for each population in all cities.
+- In short: a king whose scholars attract more scholars. Use a great person at once, or settle it in a city and let it call the next one. With the specialists of the Yangban, a city of great people grows early.
 
 ## Mali
 

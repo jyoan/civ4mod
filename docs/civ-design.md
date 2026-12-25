@@ -168,6 +168,9 @@
 | `IgnoreTechPrereqs/Techs` の鉄器、`RivalTechCosts`、鉄の `Reveal/Bonuses` | ヒッタイト |
 | 建物の `ObsoleteSafeCommerceChanges`（時代遅れの後も残る文化） | ヒッタイトの獅子の門 |
 | `Abilities/bDefensivePactTrading`（前提技術なしの防衛協定）、`forceGameOption` の永久同盟 | ハットゥシリ3世 |
+| `SpecialistGreatPeoplePoints`（定住した偉人の偉人ポイント）、`CityEffects` の `PopulationCommercePercents`（人口ごとの研究） | 世宗大王 |
+| `bFoundInForeignTerritory`（他国の文化圏に都市）、`NewCityCultureLevel`、`iNonMilitaryProductionModifier` | ディードー |
+| 施設の `iRange`（周りを守る砦）・`iPlotVisibilityChange`・`iMaxPerCity`・`iAIWeight`、`AdjacentImprovementYieldChanges` の農場 | バシレイオス2世 |
 
 ### 新しい志向で決まったこと（2026-11-15）
 
@@ -197,6 +200,9 @@
 | フィリッポス2世（ギリシャの 3 人目。2026-12-25 に追加） | 黄金のロバ（短縮名「ロバ」）: 固有の諜報任務「都市買収」。戦争中の相手の都市のうち、自分の陸上ユニットが隣にいるものを諜報ポイントで買う（首都は対象外。人口と守備隊が多いほど高い）。いちばん強い 1 体が入城し、守備隊は外へ出され、人口も建造物も減らない。槍兵・長槍兵・ファランクス（斧兵の代わり）に昇進「サリッサ」（守るとき、正面の 3 タイルから +50%、背後の 3 タイルから -50%。都市の中では効かない） | 諜報任務の `PrereqOrTraits` と `BuyCity`、`FreePromotionSets`（`PROMOTION_SARISSA`: `ConditionalCombat/Facing`） | 実装済み、ゲームで未確認 `TRAIT_GOLDEN_DONKEY` |
 | ヒッタイト（文明。2026-12-25 に追加） | 鉄の秘密（短縮名「鉄」）: 鉄が最初から見え、鉄器を前提技術なしで研究できる（取引でも受け取れる）。ヒッタイトが鉄器を持つか滅びるまで、ほかの文明の鉄器の研究費 +100% | `IgnoreTechPrereqs/Techs`、`RivalTechCosts`、`Reveal/Bonuses` | 実装済み、ゲームで未確認 `TRAIT_SECRET_OF_IRON` |
 | ハットゥシリ3世 | カデシュ条約（短縮名「条約」）: 職業軍人がなくても防衛協定を結べる。ゲーム開始時に、ゲーム全体の「永久同盟」を有効にする | `Abilities/bDefensivePactTrading`、`PyOnGameStart`（`forceGameOption`） | 実装済み、ゲームで未確認 `TRAIT_TREATY_OF_KADESH` |
+| 世宗大王（朝鮮の 2 人目。2026-12-25 に追加） | 集賢殿（短縮名「集賢」）: 定住した偉人 1 人につき、同じ種類の偉人ポイント +3。紙で「訓民正音」（短縮名「正音」）を得る: 全都市で人口 1 につき研究 +0.2 | `SpecialistGreatPeoplePoints`、`ConditionalFreeTraits` の `PrereqTech`（`TECH_PAPER`）で `TRAIT_HUNMINJEONGEUM`（`CityEffects` の `PopulationCommercePercents`） | 実装済み、ゲームで未確認 `TRAIT_HALL_OF_WORTHIES` |
+| ディードー（カルタゴの 2 人目。2026-12-25 に追加） | 牛の皮（短縮名「牛皮」）: 他国の文化圏にも都市を建てられる。新しい都市は文化レベル「未熟」から。軍事以外のユニットの生産 +50% | `bFoundInForeignTerritory`、`NewCityCultureLevel`、`iNonMilitaryProductionModifier` | 実装済み、ゲームで未確認 `TRAIT_OXHIDE` |
+| バシレイオス2世（ビザンチンの 2 人目。2026-12-25 に追加） | テマ制（短縮名「テマ」）: 要塞が固有の「テマの砦」に替わる。2 タイル以内の味方の防御 +25%・回復 +10%、視界 2 タイル、隣の農場 1 つにつき商業 +1、1 つの都市圏に 1 つまで | 作業の `PrereqOrTraits`・`ReplacedBuild`、施設の `iRange` など | 実装済み、ゲームで未確認 `TRAIT_THEMATA` |
 | エンリケ航海王子（ポルトガルの 2 人目。2026-12-24 に追加） | 岬の向こう（短縮名「岬」）: 自分の船が初めて、首都から決まった距離（地図の最大距離に対する %）に届くたびに、永続の能力を 1 つ得る。ボジャドール岬 15%: 光学を前提技術なしで研究できる。ブランコ岬 25%: 艦船の移動力 +1。ヴェルデ岬 35%: 遠く離れた都市との交易路の収入 +50%。喜望峰 50%: 沿岸の都市の交易路 +1 | `Actions`（`OnFarthestVoyage`、`iVoyagePercent`、`FreeTraits`）、`IgnoreTechPrereqs/Techs`、`iSeaMovesChange` 1、`Regions/iDistantTradeRouteModifier` 50、`iCoastalTradeRoutes` 1 | 実装済み、ゲームで未確認 `TRAIT_BEYOND_THE_CAPE`・`TRAIT_CAPE_*` |
 | カルロス1世（スペインの 2 人目。2026-12-24 に追加） | 同君連合（短縮名「同君」）: 最初の都市を建てると、カール5世の神聖ローマ帝国が 6～10 タイル離れた所に参加し、同じチームになる。人間は、スペインの手番のすぐ後に、神聖ローマの手番も動かす。研究は共同（技術のコストは 2 人のチームと同じ +50%）。首都同士が交易網でつながっている間、国庫と資源も共同で使える。基本志向はない | `PersonalUnion`（`CIVILIZATION_HOLY_ROMAN`・`LEADER_CHARLES_V`・`iRange` 10・`iMinRange` 6・`bPlayBoth`・`bShareGold`・`bShareBonuses`） | 実装済み、ゲームで未確認 `TRAIT_PERSONAL_UNION` |
 | フェリペ2世（スペインの 3 人目。2026-12-24 に追加） | 世界では足りない（短縮名「世界」）: 地図を東西に 12 の時間帯に分ける。自分の都市がある時間帯 1 つにつき、首都の生産 +5%・商業 +5%。初めて 12 の時間帯すべてに都市を持つと、黄金時代が 1 回（都市を建てられる陸のない時間帯は、残りすべてに都市があれば数に入る）。開拓者を選ぶと、時間帯が縞模様で見える | `TimeZones`（`iNumZones` 12、`YieldModifiers` 0・5・5）、`Actions`（`OnTimeZones`、`iTimeZones` 12、`iGoldenAgePercent` 100） | 実装済み、ゲームで未確認 `TRAIT_WORLD_NOT_ENOUGH` |
@@ -1218,6 +1224,34 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 史実: 紀元前 17 世紀〜紀元前 1200 年ごろ、首都はハットゥシャ。ハットゥシリ3世は甥のウルヒ・テシュブから王位を奪い、紀元前 1259 年ごろラムセス2世と和平条約を結んだ。王妃はプドゥヘパ。鉄の独占は、今の研究では疑われている（ペディアにもそう書いた）
 - 画像は仮のもの（`docs/graphics-list.md` の AI）
 
+#### 世宗大王・ディードー・バシレイオス2世（2026-12-25 に決定。数値は仮）
+
+- どれも、`master` に作ってあって誰も使っていなかった仕組みに、使い手を付けたもの。指導者が 1 人だけの文明の 2 人目。3 人とも Claude の案をユーザーが採用した（同じときの赤毛のエイリークは保留。`docs/v2-ideas.md` の「地図の端をつなぐ指導者」）
+- 世宗大王（朝鮮）: 偉人を使い切るか、定住させて次の偉人を呼ぶか。哲学志向は、偉人率の上昇が定住の分にも掛かって膨らむので避けた。大軍事教官と大スパイも対象
+- ディードー（カルタゴ）: 牛の皮 1 枚の土地をもらい、細く切って丘ごと囲んだ建国の伝説から。平時に他国の文化圏へ入るには相互通行が要る。周りのタイルは文化の強い方のもので、文化による離反も本体どおり
+- バシレイオス2世（ビザンチン）: 兵士が農地を持つテマ制から、農場の隣で砦が稼ぐ形にした。商業なのは、テマが税の単位でもあったため
+- 次は、案になかったので Claude が決めた点（ユーザーの確認待ち）:
+  - 砦は 1 つの都市圏に 1 つまで（`iMaxPerCity` 1）。商業が隣の農場の数だけ増えるので、並べると数学の時点で強すぎる。AI が砦だらけにするのも防ぐ。都市圏の外には何個でも造れる
+  - `iAIWeight` は 200（産出 2 ぶんくらい）。AI は範囲の守りを評価しないので、これで都市ごとに 1 つ造らせる
+  - 新しい都市の文化レベルは「未熟」（国境が 2 タイル先まで）
+  - AI の性格: 世宗大王は王建の複製から穏やかにした（`iMaxWarRand` 200）。好きな社会制度は代議制（地税を改めるとき約 17 万人に賛否を聞いた）。ディードーはハンニバルの複製で、開拓者を多く作り（`UNITAI_SETTLE` +100）、相互通行を申し込みやすい。好きな社会制度は世襲制。バシレイオス2世はユスティニアヌス1世の複製で、近くの国への戦争を好み、好きな社会制度は官僚制
+- AI: 世宗大王は偉人の定住の評価が実装済み。ディードーの AI は他国の文化圏を狙って都市を建てない（狙わせるには `master` に AI のコードが要る。後回し）
+- 基本志向の組: 創造・勤労はルイ14世、金融・海洋はエンリコ・ダンドロ、攻撃・組織はハンムラビと同じ
+- 強さを変えるところ: `TRAIT_HALL_OF_WORTHIES` の `iGreatPeoplePoints`、`TRAIT_HUNMINJEONGEUM` の `iCommerce`（20 = 0.2）、`TRAIT_OXHIDE` の `iNonMilitaryProductionModifier`・`NewCityCultureLevel`、`IMPROVEMENT_THEME_FORT` の `iRangeDefenseModifier`・`iHealRateChange`・`Yields`・`iMaxPerCity`・`iAIWeight`
+- 画像は仮のもの（`docs/graphics-list.md` の AJ）。ディードーはハトシェプストの 3D で、音楽はハンニバル
+
+#### 指導者の好き嫌い（2026-12-25 に決定。数値は仮）
+
+- `DislikedCivics`・`BonusPreferences` の最初の使い手。AI が操作するときの性格だけで、人間が選んだときの遊び方は変わらない。史実の根拠がはっきりしている 11 人に付けた（相手はユーザーに見せた例をもとに Claude が選んだ）
+- 嫌いな社会制度（採用している相手への態度が下がり、自分も採用しにくい。`iValuePercent` 25）:
+  - 奴隷制（-3）: リンカーン（奴隷解放）。志向でもともと採用できないので、態度だけ
+  - 警察国家（-2）: チャーチル・ルーズヴェルト・ド・ゴール（ナチスとの戦い）
+  - 自由市場（-2）: スターリン・毛沢東
+- 欲しがる資源（取引で高く評価する。`iValuePercent` 200。態度は変えない）:
+  - 香料: ハトシェプスト（プント遠征）、馬: チンギス・ハーン、香辛料: ダンドロ（東方貿易）、染料: ディードー（フェニキアの紫）、絹: ユスティニアヌス1世（修道士に蚕を持ち出させた）
+- 嫌いな宗教（`DislikedReligions`）は、実在の人物には付けない（実在の宗教への悪意に見えるため）
+- 徳川家康・織田信長など、まだ付けていない指導者は、案があれば足す
+
 #### 未決定の小さな点
 
 実装のときに決めればよい。
@@ -1409,6 +1443,14 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_TREATY_OF_KADESH`（カデシュ条約、短縮名「条約」） | ハットゥシリ3世の志向。`Abilities/bDefensivePactTrading`、`PyOnGameStart` で `forceGameOption`（永久同盟）。永久同盟のことは `Help` に手で書いてある |
 | `UNIT_HITTITE_CHARIOT`（三人乗り戦車） | ヒッタイトの固有のチャリオット兵。戦闘力 5（本体 4）、コスト 35（30）、先制攻撃 1。3D とボタンはチャリオット兵 |
 | `BUILDING_HITTITE_LION_GATE`（獅子の門） | ヒッタイトの固有の防壁。`ObsoleteSafeCommerceChanges` で文化 +2。3D とボタンは防壁 |
+| `LEADER_SEJONG`（世宗大王） | 朝鮮の 2 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽は王建の複製。好きな社会制度は代議制、宗教は儒教。フレーバーは科学 5・文化 2。創造志向・勤労志向・`TRAIT_HALL_OF_WORTHIES` |
+| `TRAIT_HALL_OF_WORTHIES`（集賢殿、短縮名「集賢」） | 世宗大王の志向。定住した偉人 7 種の `SpecialistGreatPeoplePoints` 各 3、`TECH_PAPER` で `TRAIT_HUNMINJEONGEUM` |
+| `TRAIT_HUNMINJEONGEUM`（訓民正音、短縮名「正音」） | 集賢殿から紙で得る志向。`CityEffects`（条件なし）の `PopulationCommercePercents` 研究 20 |
+| `LEADER_DIDO`（ディードー） | カルタゴの 2 人目の指導者（2026-12-25）。AI の性格と外交の音楽はハンニバルの複製、絵はハトシェプスト。好きな社会制度は世襲制。フレーバーは成長 5・金 2。金融志向・海洋志向・`TRAIT_OXHIDE` |
+| `TRAIT_OXHIDE`（牛の皮、短縮名「牛皮」） | ディードーの志向。`bFoundInForeignTerritory`、`NewCityCultureLevel` 未熟、`iNonMilitaryProductionModifier` 50。説明文は自動 |
+| `LEADER_BASIL_II`（バシレイオス2世） | ビザンチンの 2 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽はユスティニアヌス1世の複製。好きな社会制度は官僚制、宗教はキリスト教。フレーバーは軍事 5・金 2。攻撃志向・組織志向・`TRAIT_THEMATA` |
+| `TRAIT_THEMATA`（テマ制、短縮名「テマ」） | バシレイオス2世の志向。中身はなく、`BUILD_THEME_FORT` の `PrereqOrTraits` の対象（説明文は固有の施設の行が出る） |
+| `IMPROVEMENT_THEME_FORT`・`BUILD_THEME_FORT`（テマの砦） | 要塞とその建設の複製。施設は `ReplacedImprovement`、`AdjacentImprovementYieldChanges`（農場 1 つにつき商業 +1）、`iMaxPerCity` 1、`iRange` 2、`iHealRateChange` 10、`iRangeDefenseModifier` 25、`iPlotVisibilityChange` 1、`iAIWeight` 200。作業は `ReplacedBuild` が要塞で、時間と前提技術（数学）は同じ。3D とボタンは要塞 |
 
 ## 確認の記録
 
