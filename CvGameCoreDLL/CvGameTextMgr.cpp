@@ -8329,7 +8329,7 @@ void CvGameTextMgr::setProjectHelp(CvWStringBuffer &szBuffer, ProjectTypes eProj
 			}
 		}
 
-		setProjectHelpPrereqOrs(szBuffer, kProject, pCity, ePlayer);	// added by Trait Workshop: PrereqOrTechs, PrereqOrTraits, bPrereqHolyCity (CvGameTextMgrTags.cpp)
+		setProjectHelpPrereqOrs(szBuffer, eProject, pCity, ePlayer);	// added by Trait Workshop: PrereqOrTechs, PrereqOrTraits, bPrereqHolyCity, iStockPerEra, iCostGrowthPercent (CvGameTextMgrTags.cpp)
 
 		if (bCivilopediaText)
 		{

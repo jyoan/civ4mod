@@ -3963,4 +3963,40 @@
 		<Spanish>Test Project (Religions Erased)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#12503;&#12525;&#12472;&#12455;&#12463;&#12488;&#65288;&#23447;&#25945;&#12434;&#28040;&#12377;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_STOP_WORLD</Tag>
+		<English>Test Trait (World Stopped)</English>
+		<French>Test Trait (World Stopped)</French>
+		<German>Test Trait (World Stopped)</German>
+		<Italian>Test Trait (World Stopped)</Italian>
+		<Spanish>Test Trait (World Stopped)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#19990;&#30028;&#12434;&#27490;&#12417;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_STOP_WORLD_SHORT</Tag>
+		<English>Stop</English>
+		<French>Stop</French>
+		<German>Stop</German>
+		<Italian>Stop</Italian>
+		<Spanish>Stop</Spanish>
+		<Japanese>&#27490;&#12417;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_STOP_WORLD</Tag>
+		<English>Test Civic (World Stopped)</English>
+		<French>Test Civic (World Stopped)</French>
+		<German>Test Civic (World Stopped)</German>
+		<Italian>Test Civic (World Stopped)</Italian>
+		<Spanish>Test Civic (World Stopped)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#19990;&#30028;&#12434;&#27490;&#12417;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_TEST_STOP_WORLD</Tag>
+		<English>Test Project (World Stopped)</English>
+		<French>Test Project (World Stopped)</French>
+		<German>Test Project (World Stopped)</German>
+		<Italian>Test Project (World Stopped)</Italian>
+		<Spanish>Test Project (World Stopped)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12503;&#12525;&#12472;&#12455;&#12463;&#12488;&#65288;&#19990;&#30028;&#12434;&#27490;&#12417;&#12427;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

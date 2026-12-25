@@ -55,6 +55,7 @@ void CvPlayer::constructTraitWorkshop()
 	m_paiBuildingClassExtraCommerce = NULL;
 	m_paiSpecialistTypeExtraCommerce = NULL;
 	m_paiUnitClassTrained = NULL;
+	m_paiProjectsCreated = NULL;
 	m_iCivicChangeDepth = 0;
 }
 
@@ -243,6 +244,13 @@ void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 			m_paiUnitClassTrained[iI] = 0;
 		}
 
+		FAssertMsg(m_paiProjectsCreated==NULL, "about to leak memory, CvPlayer::m_paiProjectsCreated");
+		m_paiProjectsCreated = new int [GC.getNumProjectInfos()];
+		for (iI = 0; iI < GC.getNumProjectInfos(); iI++)
+		{
+			m_paiProjectsCreated[iI] = 0;
+		}
+
 		FAssertMsg(m_paiEraYear==NULL, "about to leak memory, CvPlayer::m_paiEraYear");
 		m_paiEraYear = new int [GC.getNumEraInfos()];
 		for (iI = 0; iI < GC.getNumEraInfos(); iI++)
@@ -274,13 +282,14 @@ void CvPlayer::uninitTraitWorkshop()
 	SAFE_DELETE_ARRAY(m_paiBuildingClassExtraCommerce);
 	SAFE_DELETE_ARRAY(m_paiSpecialistTypeExtraCommerce);
 	SAFE_DELETE_ARRAY(m_paiUnitClassTrained);
+	SAFE_DELETE_ARRAY(m_paiProjectsCreated);
 }
 
 void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 14;
+	uint uiFlag = 15;
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Traits given during the game (FreeTraits, ConditionalFreeTraits, temporary and random traits, the counters)
@@ -429,6 +438,9 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 	{
 		pStream->Write(m_aiStackedBuildings[iI]);
 	}
+
+	// The projects created, for iStockPerEra and iCostGrowthPercent of the projects (uiFlag 15)
+	pStream->Write(GC.getNumProjectInfos(), m_paiProjectsCreated);
 }
 
 void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
@@ -652,6 +664,10 @@ void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
 			pStream->Read(&iValue);
 			m_aiStackedBuildings.push_back(iValue);
 		}
+	}
+	if (uiFlag > 14)
+	{
+		pStream->Read(GC.getNumProjectInfos(), m_paiProjectsCreated);
 	}
 
 	// Not saved: the traits held and the time zones with a city are counted again

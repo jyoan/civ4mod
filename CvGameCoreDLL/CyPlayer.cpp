@@ -2749,6 +2749,16 @@ bool CyPlayer::isStackUniques()
 	return m_pPlayer ? m_pPlayer->isStackUniques() : false;
 }
 
+int CyPlayer::getProjectsCreated(int /*ProjectTypes*/ eProject)
+{
+	return (m_pPlayer && eProject >= 0 && eProject < GC.getNumProjectInfos()) ? m_pPlayer->getProjectsCreated((ProjectTypes)eProject) : 0;
+}
+
+int CyPlayer::getProjectStock(int /*ProjectTypes*/ eProject)
+{
+	return (m_pPlayer && eProject >= 0 && eProject < GC.getNumProjectInfos()) ? m_pPlayer->getProjectStock((ProjectTypes)eProject) : -1;
+}
+
 bool CyPlayer::isNoStateReligion()
 {
 	return m_pPlayer ? m_pPlayer->isNoStateReligion() : false;

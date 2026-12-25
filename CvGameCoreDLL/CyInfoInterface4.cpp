@@ -349,6 +349,8 @@ void CyInfoPythonInterfaceProject2(python::class_<CvProjectInfo, python::bases<C
 		.def("getPrereqOrTraits", &CvProjectInfo::getPrereqOrTraits, "int (int i)")
 		.def("getRelocateDirection", &CvProjectInfo::getRelocateDirection, "int () - DirectionTypes the project moves the city, -1 if none (added by Trait Workshop)")
 		.def("isPrereqHolyCity", &CvProjectInfo::isPrereqHolyCity, "bool () - only the holy city of a religion can create it (added by Trait Workshop)")
+		.def("getStockPerEra", &CvProjectInfo::getStockPerEra, "int () - times that each era allows a player to create it, unused ones are kept; 0 for no such limit (added by Trait Workshop)")
+		.def("getCostGrowthPercent", &CvProjectInfo::getCostGrowthPercent, "int () - growth of the cost for each one created by the player, compounding (added by Trait Workshop)")
 		.def("getPythonHookByTag", &CvProjectInfo::getPythonHookByTag, "string (string szTag) - the expression of PyOnBuilt etc. (added by Trait Workshop)")
 		.def("getAIWeight", &CvProjectInfo::getAIWeight, "int () (added by Trait Workshop)")
 		.def("getNumActions", &CvProjectInfo::getNumActions, "int () - Actions (added by Trait Workshop)")

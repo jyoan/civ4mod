@@ -638,6 +638,22 @@ Several tags in `SpecialistInfo` give a specialist the same effect as the buildi
 - The text shows "Requires the Holy City of a religion".
 - Python: `CvProjectInfo.isPrereqHolyCity()`.
 
+### ProjectInfo/iStockPerEra
+
+- Value: int (v3). The default is 0, no limit.
+- Each era lets a player create the project this many times more, and unused ones are kept for later eras. The starting era counts too: with 1, a game that starts in the Ancient era allows 2 in the Classical era.
+- When none is left, the project leaves the production list and comes back in the next era. With 2 or more left, several cities can make it at the same time.
+- Set `iMaxTeamInstances` and `iMaxGlobalInstances` to -1, and use `PrereqOrTraits` to choose which civilizations can use it.
+- The text shows "Each era allows 1 more, and unused ones are kept". The production list of a city also shows how many are left.
+- Python: `CvProjectInfo.getStockPerEra()`, `CyPlayer.getProjectStock(eProject)` and `getProjectsCreated(eProject)`, the number created.
+
+### ProjectInfo/iCostGrowthPercent
+
+- Value: int (%; v3).
+- Each time the player creates the project, the next one costs this much more, compounding. With 50 and an `iCost` of 200 the costs are 200, 300, 450, 675 and so on. The tag of the units with the same name works in the same way.
+- The text shows "Each one built raises the production cost of the next by 50% (compounding)".
+- Python: `CvProjectInfo.getCostGrowthPercent()`.
+
 ### ProjectInfo/RelocateDirection
 
 - Value: `DIRECTION_NORTH` to `DIRECTION_NORTHWEST`. Omitted: a normal project.

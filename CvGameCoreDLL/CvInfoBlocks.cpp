@@ -3039,6 +3039,8 @@ void CvProjectInfo::initTraitWorkshop()
 	m_iAIWeight = 0;
 	m_iRelocateDirection = NO_DIRECTION;
 	m_bPrereqHolyCity = false;
+	m_iStockPerEra = 0;
+	m_iCostGrowthPercent = 0;
 }
 
 void CvProjectInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
@@ -3054,6 +3056,8 @@ void CvProjectInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
 
 	pXML->GetChildXmlValByName(&m_bPrereqHolyCity, "bPrereqHolyCity");	// added by Trait Workshop
+	pXML->GetChildXmlValByName(&m_iStockPerEra, "iStockPerEra");	// added by Trait Workshop
+	pXML->GetChildXmlValByName(&m_iCostGrowthPercent, "iCostGrowthPercent");	// added by Trait Workshop
 
 	// RelocateDirection (added by Trait Workshop): one of the eight DIRECTION_* of GlobalTypes.xml
 	pXML->GetChildXmlValByName(szTextVal, "RelocateDirection");

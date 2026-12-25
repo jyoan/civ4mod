@@ -2645,9 +2645,10 @@ void CvGameTextMgr::setProjectHelpRelocate(CvWStringBuffer& szBuffer, CvProjectI
 	}
 }
 
-// setProjectHelp: PrereqOrTechs, PrereqOrTraits and bPrereqHolyCity
-void CvGameTextMgr::setProjectHelpPrereqOrs(CvWStringBuffer& szBuffer, CvProjectInfo& kProject, CvCity* pCity, PlayerTypes ePlayer)
+// setProjectHelp: PrereqOrTechs, PrereqOrTraits, bPrereqHolyCity, iStockPerEra and iCostGrowthPercent
+void CvGameTextMgr::setProjectHelpPrereqOrs(CvWStringBuffer& szBuffer, ProjectTypes eProject, CvCity* pCity, PlayerTypes ePlayer)
 {
+	CvProjectInfo& kProject = GC.getProjectInfo(eProject);
 	CvWString szTempBuffer;
 	CvWString szFirstBuffer;
 	bool bFirst;
@@ -2696,6 +2697,24 @@ void CvGameTextMgr::setProjectHelpPrereqOrs(CvWStringBuffer& szBuffer, CvProject
 	{
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_PROJECT_REQUIRES_HOLY_CITY"));
+	}
+
+	// iStockPerEra (added by Trait Workshop): in a city also how many are left
+	if (kProject.getStockPerEra() > 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROJECT_STOCK_PER_ERA", kProject.getStockPerEra()));
+		if (pCity != NULL)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_PROJECT_STOCK_LEFT", GET_PLAYER(ePlayer).getProjectStock(eProject)));
+		}
+	}
+
+	// iCostGrowthPercent (added by Trait Workshop)
+	if (kProject.getCostGrowthPercent() != 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_COST_GROWTH", kProject.getCostGrowthPercent()));
 	}
 }
 

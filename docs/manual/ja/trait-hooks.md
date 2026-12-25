@@ -193,6 +193,7 @@ XML の Python の式（志向・建物・昇進・技術・社会制度・ユ�
 | `addCulture(pCity, iCulture)` | 持ち主の文化（文化範囲のタイルにも）。 |
 | `addPromotion(pUnit, 'PROMOTION_X')` | 昇進を与える。 |
 | `addRandomPromotion(pUnit, ['PROMOTION_X', 'PROMOTION_Y'])`（v3） | 一覧のうち、まだ持っていない昇進を 1 つランダムに与え、持ち主にメッセージを出す。 |
+| `stopTheWorld(pPlayer, iTurns)`（v3） | ほかの全文明と蛮族を `iTurns` ターン（省略すると 1）止める（下の節）。 |
 | `offerReligionErasure(pPlayer, pCity, iGoldPerBuilding, iAnarchyTurns, iAttitude)`（v3） | `PyOnCityAcquired` 用。都市が宗教の聖都なら、その宗教を世界から消すかを選ぶ（下の節）。 |
 | `eraseHolyCityReligions(pPlayer, pCity, iGoldPerBuilding, iAnarchyTurns, iAttitude)`（v3） | 都市が聖都になっている宗教を、聞かずに消す（下の節）。 |
 | `grantNextBonus(pPlayer, eTrait, pCity, ['BONUS_X', 'BONUS_Y'], iNum, iMinCoastalDistance)`（v3） | `PyOnCityFounded` 用。首都と別の陸地の都市か、首都から `iMinCoastalDistance` タイル以上離れた沿岸の都市（0 なら別の陸地だけ）が、一覧の次の資源を `iNum` 個出すようになる。技術も施設も要らない。資源ごとに 1 ゲームに 1 回で、志向のカウンターを使う。 |
@@ -248,6 +249,53 @@ XML の Python の式（志向・建物・昇進・技術・社会制度・ユ�
 - 見えているタイルの壁は、辺の線として地図に出ます。万里の長城の絵にもできます（[labyrinth-walls.md](labyrinth-walls.md)）。持ち主と交戦中の文明にメッセージが出ます（`szMessageKey` で替えられます）。
 - 乱数は `getSorenRandNum` を使うので、マルチプレイでずれません。
 - 説明文は自動では出ないので、志向の `Help` に書きます。
+
+### stopTheWorld（世界を止める）
+
+v3 で足しました。ほかの全文明が `iTurns` ターン（省略すると 1）、無政府状態になり、そのユニットは移動も攻撃もできなくなります。防御と回復はできます。
+
+- **止まるもの:** ほかの全文明と、蛮族のユニット。宗教志向の文明も止まります。
+- **止まらないもの:** 自分のチームと属国。
+- 自分だけが 1 ターン多く動けるのと同じなので、[`iStockPerEra`](improvement-civic.md) のプロジェクトのように、回数を絞って使います。
+- 止まるターンは足し算です。同じターンに 2 回起きると、2 ターン止まります。
+- `PythonText` に `TXT_KEY_ACTION_STOP_THE_WORLD` を書くと、効果が説明文に出ます。
+- メッセージを変えるには、3 番目と 4 番目の引数にテキストキーを書きます（自分・チーム・属国へのものと、止まった文明へのもの。`%d1` はターン数）。
+
+次の例の 2 つ目の `Action` は、AI のためのものです。`bAtWar` の条件と `iAIValue` を持つので、AI は戦争をしている間だけ、このプロジェクトに価値を付けて作ります。
+
+```xml
+<ProjectInfo>
+	<Type>PROJECT_EXAMPLE_STOP</Type>
+	<PrereqOrTraits>
+		<TraitType>TRAIT_EXAMPLE</TraitType>
+	</PrereqOrTraits>
+	<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+	<iMaxTeamInstances>-1</iMaxTeamInstances>
+	<iStockPerEra>1</iStockPerEra>
+	<iCostGrowthPercent>50</iCostGrowthPercent>
+	<Actions>
+		<Action>
+			<When>OnBuilt</When>
+			<Do>
+				<Python>stopTheWorld(pPlayer)</Python>
+				<PythonText>TXT_KEY_ACTION_STOP_THE_WORLD</PythonText>
+				<Message>NONE</Message>
+			</Do>
+		</Action>
+		<Action>
+			<When>OnBuilt</When>
+			<If>
+				<bAtWar>1</bAtWar>
+			</If>
+			<Do>
+				<Message>TXT_KEY_MISC_WORLD_STOPPED_AT_WAR</Message>
+			</Do>
+			<bHidden>1</bHidden>
+			<iAIValue>100</iAIValue>
+		</Action>
+	</Actions>
+</ProjectInfo>
+```
 
 ### offerReligionErasure（宗教を世界から消す）
 

@@ -247,7 +247,7 @@ public:
 	void setBuildingHelpModEffects(CvWStringBuffer& szBuffer, BuildingTypes eBuilding, CvBuildingInfo& kBuilding);
 	void buildBuildingPrereqsString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding, CvBuildingInfo& kBuilding, const CvCity* pCity, PlayerTypes ePlayer, bool bCivilopediaText);
 	void setProjectHelpRelocate(CvWStringBuffer& szBuffer, CvProjectInfo& kProject, CvCity* pCity);
-	void setProjectHelpPrereqOrs(CvWStringBuffer& szBuffer, CvProjectInfo& kProject, CvCity* pCity, PlayerTypes ePlayer);
+	void setProjectHelpPrereqOrs(CvWStringBuffer& szBuffer, ProjectTypes eProject, CvCity* pCity, PlayerTypes ePlayer);
 	void setBadHealthHelpModSources(CvWStringBuffer& szBuffer, CvCity& city);
 	void setGoodHealthHelpModSources(CvWStringBuffer& szBuffer, CvCity& city);
 	void setAngerHelpModSources(CvWStringBuffer& szBuffer, CvCity& city, int& iOldAnger, int& iNewAnger);

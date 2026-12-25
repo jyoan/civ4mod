@@ -744,6 +744,36 @@ def raiseLabyrinth(pPlayer, bAggressor, iOpenPercent, iGateEdges, szMessageKey =
 			showMessage(pLoopPlayer, szMessageKey, (szName,))
 	return True
 
+def stopTheWorld(pPlayer, iTurns = 1, szMessageKey = 'TXT_KEY_MISC_WORLD_STOPPED', szStoppedMessageKey = 'TXT_KEY_MISC_WORLD_STOPPED_US'):
+	"""The other civilizations stand still for their next iTurns turns: they are in anarchy (the Spiritual ones too) and none of their
+	units can move or attack. The units still defend and heal. The units of the barbarians stop too. The team of the player and its
+	vassals go on as usual. For PyOnBuilt of a project, or anything else that happens in the turn of the player. The turns are added
+	to an anarchy that is already there, so two calls in one turn stop the others for two turns. Messages (%d1: iTurns):
+	szMessageKey to the player, its team and its vassals, szStoppedMessageKey to the civilizations that stand still ('' for no
+	message)"""
+	bSimultaneous = CyGame().isMPOption(MultiplayerOptionTypes.MPOPTION_SIMULTANEOUS_TURNS)
+	for iLoopPlayer in range(gc.getMAX_PLAYERS()):
+		pLoopPlayer = gc.getPlayer(iLoopPlayer)
+		if not pLoopPlayer.isBarbarian():
+			if not pLoopPlayer.isAlive():
+				continue
+			if pLoopPlayer.getTeam() == pPlayer.getTeam() or gc.getTeam(pLoopPlayer.getTeam()).isVassal(pPlayer.getTeam()):
+				if szMessageKey:
+					showMessage(pLoopPlayer, szMessageKey, (iTurns,))
+				continue
+			pLoopPlayer.changeAnarchyTurns(iTurns)
+			if szStoppedMessageKey:
+				showMessage(pLoopPlayer, szStoppedMessageKey, (iTurns,))
+		# The timer of a unit goes down at the start of the turn of its owner, before the unit can move: 1 is what is left of a turn
+		# that is over, 2 stops the next turn. With simultaneous turns the players before this one have started the turn already
+		iMinTimer = 1
+		if bSimultaneous and iLoopPlayer < pPlayer.getID():
+			iMinTimer = 0
+		(pUnit, iter) = pLoopPlayer.firstUnit(False)
+		while pUnit:
+			pUnit.setImmobileTimer(max(pUnit.getImmobileTimer(), iMinTimer) + iTurns)
+			(pUnit, iter) = pLoopPlayer.nextUnit(iter, False)
+
 def receiveModNetMessage(iData1, iData2, iData3, iData4, iData5):
 	"The messages of this file from CvEventManager.onModNetMessage (on every computer). Returns True if the message was one of them"
 	if iData1 == MOD_NET_MESSAGE_CHOOSE_GREAT_PERSON:

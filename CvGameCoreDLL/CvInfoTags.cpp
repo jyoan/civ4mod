@@ -3550,6 +3550,20 @@ bool CvProjectInfo::isPrereqHolyCity() const
 	return m_bPrereqHolyCity;
 }
 
+// iStockPerEra (added by Trait Workshop): each era of a player allows the project this many times more, and what was not used stays
+// for later (CvPlayer::getProjectStock). 0: no such limit
+int CvProjectInfo::getStockPerEra() const
+{
+	return m_iStockPerEra;
+}
+
+// iCostGrowthPercent (added by Trait Workshop): the cost grows by this percent, compounding, for every time that the player has
+// created the project (CvPlayer::growProjectCost), as the tag of the units with the same name does
+int CvProjectInfo::getCostGrowthPercent() const
+{
+	return m_iCostGrowthPercent;
+}
+
 // PrereqOrTraits (added by Trait Workshop): CvCity::canConstruct of the headquarters
 int CvCorporationInfo::getNumPrereqOrTraits() const
 {
