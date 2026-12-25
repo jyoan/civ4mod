@@ -773,7 +773,7 @@
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_MERCHANT</Type>
-			<Description>TXT_KEY_UNIT_GREAT_TYCOON</Description>
+			<Description>TXT_KEY_UNIT_GREAT_MERCHANT</Description><!-- (changed by Trait Workshop) the key of BtS has no text -->
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>

@@ -44,6 +44,9 @@
 - Python は `CyPlayer.getTraitTurns(eTrait)` / `setTraitTurns(eTrait, iTurns)`、共通関数 `gainTraitForTurns(pPlayer, 'TRAIT_X', iTurns)`（すでに期間つきなら長い方。重ねない。ゲーム速度で変えるなら `scaleBySpeed(iTurns, 'GoldenAge')`）。
 - 永続的に与えるのは `gainTrait(pPlayer, 'TRAIT_X')`（`CyPlayer.changeFreeTraitCount(eTrait, 1)`。すでに持っていれば何もしない。与えたら `True`。2026-11-26）。
 - 共通関数 `makeCityPlotHills(pCity, 'TERRAIN_PLAINS')`（2026-11-19。エチオピアの案）: 都市のタイルをその地形の丘陵にする（`PyOnCityFounded` から。`CyPlot.setPlotType`・`setTerrainType`。残せない地形の特徴は消す）。
+- 共通関数 `addStartLakes(pPlayer, iNum)`（2026-12-26。アステカの「人身供犠」）: 開始位置の都市圏（半径 2）に湖が `iNum` タイル以上あるようにする（`PyOnGameStart` から）。
+  - 足りない分は、平らな陸のタイル（川・資源・施設・ユニット・開始位置がなく、隣に海がない）を湖にする。開始位置の隣が先。条件に合うタイルがなければ、作れるだけ作る（`canMakeStartLake`）。
+  - 開始位置が基準なので、開拓者を遠くへ動かして建てた首都には残らない。ペディアの開始位置の好み（`iStartBiasLake`）とは別に働く。
 - 共通関数 `addCityBonuses(pCity, ['BONUS_FISH', 'BONUS_CRAB', 'BONUS_CLAM'], iNum, 'IMPROVEMENT_FISHING_BOATS', iNumImproved)`（2026-12-24。マウイの「神の釣り針」）: 都市の周りに資源を `iNum` 個湧かせる（`PyOnCityFounded` から）。
   - 場所: 都市の隣のタイルからランダムに選び、隣になければ都市圏のほかのタイル。他国の領土、施設のあるタイル、湖、すでに資源のあるタイルは除く（`cityBonusPlots`）。資源が置ける地形だけで、緯度は問わない（`canHaveBonus`）。
   - 種類: 一覧からランダムに選び、全部の種類が 1 回ずつ出るまで同じものは出ない。

@@ -56,6 +56,11 @@ class CvPediaCivilization:
 		self.H_IMPROVEMENT = 110	# added by Trait Workshop
 		self.H_TRAIT = 130	# added by Trait Workshop
 		self.W_TRAIT_LIST = 200	# added by Trait Workshop
+		# added by Trait Workshop: with a start bias, a lower icon panel raised to make room for it
+		self.Y_ICON_BIAS = 100
+		self.H_ICON_BIAS = 130
+		self.Y_BIAS = 236
+		self.H_BIAS = 62
 		
 	# Screen construction function
 	def interfaceScreen(self, iCivilization):	
@@ -87,10 +92,16 @@ class CvPediaCivilization:
 		# Icon
 		screen.addPanel( self.top.getNextWidgetName(), "", "", False, False,
 		    self.X_MAIN_PANE, self.Y_MAIN_PANE, self.W_MAIN_PANE, self.H_MAIN_PANE, PanelStyles.PANEL_STYLE_BLUE50)
+		# Changed by Trait Workshop: room for the start bias under the icon
+		szBias = self.getStartBiasText()
+		(iIconY, iIconH) = (self.Y_ICON, self.H_ICON)
+		if szBias:
+			(iIconY, iIconH) = (self.Y_ICON_BIAS, self.H_ICON_BIAS)
+			self.placeStartBias(szBias)
 		screen.addPanel(self.top.getNextWidgetName(), "", "", false, false,
-		    self.X_ICON, self.Y_ICON, self.W_ICON, self.H_ICON, PanelStyles.PANEL_STYLE_MAIN)
+		    self.X_ICON, iIconY, self.W_ICON, iIconH, PanelStyles.PANEL_STYLE_MAIN)
 		screen.addDDSGFC(self.top.getNextWidgetName(), ArtFileMgr.getCivilizationArtInfo(gc.getCivilizationInfo(self.iCivilization).getArtDefineTag()).getButton(),
-		    self.X_ICON + self.W_ICON/2 - self.ICON_SIZE/2, self.Y_ICON + self.H_ICON/2 - self.ICON_SIZE/2, self.ICON_SIZE, self.ICON_SIZE, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		    self.X_ICON + self.W_ICON/2 - self.ICON_SIZE/2, iIconY + iIconH/2 - self.ICON_SIZE/2, self.ICON_SIZE, self.ICON_SIZE, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 
 		self.placeTech()
 		self.placeBuilding()
@@ -101,6 +112,33 @@ class CvPediaCivilization:
 		self.placeText()
 
 		return
+
+	# Added by Trait Workshop: the start bias of the civilization and its traits as a list ("Lake +30% per tile"), empty without one
+	def getStartBiasText(self):
+		lInfos = [gc.getCivilizationInfo(self.iCivilization)]
+		for iTrait in self.getCivTraits():
+			lInfos.append(gc.getTraitInfo(iTrait))
+		lszItems = []
+		for (szGetter, szKey) in (("getStartBiasCoastal", "TXT_KEY_START_BIAS_COASTAL"), ("getStartBiasRiver", "TXT_KEY_START_BIAS_RIVER"), ("getStartBiasLake", "TXT_KEY_START_BIAS_LAKE")):
+			iValue = 0
+			for info in lInfos:
+				iValue += getattr(info, szGetter)()
+			if iValue != 0:
+				lszItems.append(localText.getText(szKey, (iValue, )))
+		for (iNum, szGetter, getInfo) in ((gc.getNumTerrainInfos(), "getStartBiasTerrain", gc.getTerrainInfo), (gc.getNumFeatureInfos(), "getStartBiasFeature", gc.getFeatureInfo), (gc.getNumBonusInfos(), "getStartBiasBonus", gc.getBonusInfo)):
+			for i in range(iNum):
+				iValue = 0
+				for info in lInfos:
+					iValue += getattr(info, szGetter)(i)
+				if iValue != 0:
+					lszItems.append(localText.getText("TXT_KEY_START_BIAS_PLOT", (getInfo(i).getTextKey(), iValue)))
+		return u", ".join(lszItems)
+
+	# Added by Trait Workshop: the start bias under the icon
+	def placeStartBias(self, szBias):
+		screen = self.top.getScreen()
+		szText = u"<font=2>" + localText.getText("TXT_KEY_START_BIAS_HEADING", ()) + u"\n" + szBias + u"</font>"
+		screen.addMultilineText(self.top.getNextWidgetName(), szText, self.X_MAIN_PANE + 10, self.Y_BIAS, self.W_MAIN_PANE - 20, self.H_BIAS, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
 	def placeTech(self):
 		

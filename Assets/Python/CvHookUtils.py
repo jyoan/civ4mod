@@ -330,6 +330,61 @@ def makeCityPlotHills(pCity, szTerrain):
 	if eFeature != -1 and not pPlot.canHaveFeature(eFeature):
 		pPlot.setFeatureType(FeatureTypes.NO_FEATURE, -1)
 
+def canMakeStartLake(pPlot, lStarts):
+	"""Flat land without a river, a resource, an improvement or a unit, not a starting plot, and with no sea beside it (added by Trait Workshop)"""
+	if pPlot.isWater() or not pPlot.isFlatlands() or pPlot.isRiver() or pPlot.isCity():
+		return False
+	if pPlot.getBonusType(-1) != -1 or pPlot.getImprovementType() != -1 or pPlot.getNumUnits() > 0:
+		return False
+	if (pPlot.getX(), pPlot.getY()) in lStarts:
+		return False
+	for iDX in range(-1, 2):
+		for iDY in range(-1, 2):
+			pLoopPlot = plotXY(pPlot.getX(), pPlot.getY(), iDX, iDY)
+			if not pLoopPlot.isNone() and pLoopPlot.isWater() and not pLoopPlot.isLake():
+				return False
+	return True
+
+def addStartLakes(pPlayer, iNum):
+	"""For PyOnGameStart: at least iNum lake plots within the default city radius of the starting plot, e.g. addStartLakes(pPlayer, 2).
+	The missing ones are made from land plots there (canMakeStartLake), those beside the starting plot first. Returns the number of
+	lakes made (added by Trait Workshop)"""
+	pStart = pPlayer.getStartingPlot()
+	if pStart is None or pStart.isNone():
+		return 0
+	lStarts = []
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		pLoopStart = gc.getPlayer(iPlayer).getStartingPlot()
+		if gc.getPlayer(iPlayer).isAlive() and pLoopStart is not None and not pLoopStart.isNone():
+			lStarts.append((pLoopStart.getX(), pLoopStart.getY()))
+	iLakes = 0
+	lpBeside = []
+	lpOthers = []
+	for iDX in range(-2, 3):
+		for iDY in range(-2, 3):
+			if (iDX == 0 and iDY == 0) or (abs(iDX) == 2 and abs(iDY) == 2):
+				continue
+			pPlot = plotXY(pStart.getX(), pStart.getY(), iDX, iDY)
+			if pPlot.isNone():
+				continue
+			if pPlot.isLake():
+				iLakes += 1
+			elif max(abs(iDX), abs(iDY)) == 1:
+				lpBeside.append(pPlot)
+			else:
+				lpOthers.append(pPlot)
+	iMade = 0
+	for lpPlots in (lpBeside, lpOthers):
+		while iLakes + iMade < iNum:
+			# Checked again after each lake
+			lpValid = [pPlot for pPlot in lpPlots if canMakeStartLake(pPlot, lStarts)]
+			if not lpValid:
+				break
+			pPlot = lpValid[CyGame().getSorenRandNum(len(lpValid), "Start lake")]
+			pPlot.setPlotType(PlotTypes.PLOT_OCEAN, True, True)
+			iMade += 1
+	return iMade
+
 def cityBonusPlots(pCity, eBonus):
 	"""The free tiles where addCityBonuses can put the resource: those beside the city, or without one the others in its radius. Not
 	the tiles of other players, with an improvement or of a lake"""
