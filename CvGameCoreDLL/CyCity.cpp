@@ -2043,6 +2043,17 @@ int CyCity::getGreatPeopleHurryPoints()
 	return m_pCity ? m_pCity->getGreatPeopleHurryPoints() : 0;
 }
 
+// iGreatPeoplePoolPercent of the traits (added by Trait Workshop)
+int CyCity::getGreatPeoplePoolProgress()
+{
+	return m_pCity ? m_pCity->getGreatPeoplePoolProgress() : 0;
+}
+
+int CyCity::getGreatPeopleBarRate()
+{
+	return m_pCity ? m_pCity->getGreatPeopleBarRate() : 0;
+}
+
 int CyCity::getGreatPeopleHurryCost()
 {
 	return m_pCity ? m_pCity->getGreatPeopleHurryCost() : 0;

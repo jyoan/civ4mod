@@ -157,6 +157,21 @@ A trait that forbids civics is written in the civics: [DisableTraits](improvemen
 </KnownTechCost>
 ```
 
+### TraitInfo/iTechShare (v3)
+
+- Value: an integer (the number of civilizations). 0 does nothing.
+- The player gets every technology that this many of the civilizations it has met have. It works as the project "The Internet" of the base game.
+- The prerequisites are not needed. The game checks when someone gets a technology, when the player meets a new civilization, and when the player gets the trait.
+- Among several traits and the players of a team, the smallest number is used. With the Internet, the smaller of the two numbers is used.
+- The civilizations of one team count as one.
+- **AI:** it works without anything else.
+- The text is the one of the Internet.
+- Python: `CvTraitInfo.getTechShare()`.
+
+```xml
+<iTechShare>3</iTechShare>
+```
+
 ### TraitInfo/IgnoreTechPrereqs
 
 - Value: a node with `iEras` (v2) and `<Techs>`, a list of `<TechType>` (v3). Both are optional.

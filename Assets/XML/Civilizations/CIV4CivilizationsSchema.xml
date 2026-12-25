@@ -735,6 +735,7 @@
 		<element type="iGoldPerPoint" minOccurs="0"/>
 		<element type="UnitClassType" minOccurs="0"/>
 	</ElementType>
+	<ElementType name="iGreatPeoplePoolPercent" content="textOnly" dt:type="int"/>
 	<!-- Trait tags: Golden ages -->
 	<ElementType name="iGoldenAgeModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iLandMovesChange" content="textOnly" dt:type="int"/>
@@ -801,6 +802,12 @@
 	</ElementType>
 	<ElementType name="NationalWonderMaxChanges" content="eltOnly">
 		<element type="NationalWonderMaxChange" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="iCostModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="bDefeatedOnly" content="textOnly" dt:type="boolean"/>
+	<ElementType name="WonderReplica" content="eltOnly">
+		<element type="iCostModifier" minOccurs="0"/>
+		<element type="bDefeatedOnly" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="iMaxNationalWondersPerCity" content="textOnly" dt:type="int"/>
 	<ElementType name="iMaxNationalWondersPerCityForOCC" content="textOnly" dt:type="int"/>
@@ -1086,6 +1093,7 @@
 		<element type="iLimit" minOccurs="0"/>
 		<element type="iUnknownModifier" minOccurs="0"/>
 	</ElementType>
+	<ElementType name="iTechShare" content="textOnly" dt:type="int"/>
 	<ElementType name="iEras" content="textOnly" dt:type="int"/>
 	<ElementType name="IgnoreTechPrereqs" content="eltOnly">
 		<element type="iEras" minOccurs="0"/>
@@ -1107,7 +1115,6 @@
 	<ElementType name="bBuildingsOnly" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bWondersOnly" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bNationalWondersOnly" content="textOnly" dt:type="boolean"/>
-	<ElementType name="iCostModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="bIgnoreCostModifier" content="textOnly" dt:type="boolean"/>
 	<ElementType name="Hurry" content="eltOnly">
 		<element type="HurryType"/>
@@ -1557,6 +1564,12 @@
 		<element type="bAllVassals" minOccurs="0"/>
 		<element type="bNoIndependence" minOccurs="0"/>
 		<element type="iAttitude" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="bBeforeWar" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iPowerModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="Submission" content="eltOnly">
+		<element type="bBeforeWar" minOccurs="0"/>
+		<element type="iPowerModifier" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="iTributeDemandTurns" content="textOnly" dt:type="int"/>
 	<ElementType name="iNonAggressionTurns" content="textOnly" dt:type="int"/>
@@ -2151,6 +2164,7 @@
 		<element type="iDomesticGreatGeneralRateModifier" minOccurs="0"/>
 		<element type="GreatPeopleClassRateModifiers" minOccurs="0"/>
 		<element type="GreatPeopleHurry" minOccurs="0"/>
+		<element type="iGreatPeoplePoolPercent" minOccurs="0"/>
 		<!-- Golden ages -->
 		<element type="iGoldenAgeModifier" minOccurs="0"/>
 		<element type="GoldenAge" minOccurs="0"/>
@@ -2164,6 +2178,7 @@
 		<element type="SpecialBuildingNotRequireds" minOccurs="0"/>
 		<element type="CityPlotBuildingProductionModifiers" minOccurs="0"/>
 		<element type="NationalWonderMaxChanges" minOccurs="0"/>
+		<element type="WonderReplica" minOccurs="0"/>
 		<element type="iMaxNationalWondersPerCity" minOccurs="0"/>
 		<element type="iMaxNationalWondersPerCityForOCC" minOccurs="0"/>
 		<element type="iWonderGreatPeopleTurns" minOccurs="0"/>
@@ -2234,6 +2249,7 @@
 		<element type="CivicRules" minOccurs="0"/>
 		<element type="iTechCostModifier" minOccurs="0"/>
 		<element type="KnownTechCost" minOccurs="0"/>
+		<element type="iTechShare" minOccurs="0"/>
 		<element type="IgnoreTechPrereqs" minOccurs="0"/>
 		<element type="RivalTechCosts" minOccurs="0"/>
 		<element type="FreeTechs" minOccurs="0"/>
@@ -2303,6 +2319,7 @@
 		<element type="PersonalUnion" minOccurs="0"/>
 		<element type="SplitEmpire" minOccurs="0"/>
 		<element type="VassalLoyalty" minOccurs="0"/>
+		<element type="Submission" minOccurs="0"/>
 		<element type="iTributeDemandTurns" minOccurs="0"/>
 		<element type="iNonAggressionTurns" minOccurs="0"/>
 		<element type="ProvokeWar" minOccurs="0"/>

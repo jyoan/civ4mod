@@ -10,6 +10,8 @@
 // HireWar of the traits: the wars that an AI declares for the player in a deal (TRADE_WAR of BtS). The AI does not refuse because of
 // its attitude, the price can change, and the deal is a contract: the first cities that the AI takes from the target go to the
 // player that hired it. The contracts are saved with that player; it takes the cities at the start of its turn (doHireWars).
+// Submission of the traits: the AI can capitulate (TRADE_SURRENDER of BtS) before a war starts, from fear and not from its attitude,
+// and counts the power of the player higher. The AI with the trait asks for it when it plans a war (CvTeamAI::AI_doSubmission).
 
 #include "CvGameCoreDLL.h"
 #include "CvGlobals.h"
@@ -857,6 +859,67 @@ void CvGameTextMgr::setHireWarHelp(CvWStringBuffer& szBuffer, TeamTypes eHired)
 		{
 			szBuffer.append(NEWLINE);
 			szBuffer.append(gDLL->getText("TXT_KEY_MISC_HIRE_WAR_CONTRACT", GET_TEAM(aHireWars[iI].eTarget).getName().GetCString(), getHireWarCitiesText(aHireWars[iI].eTrait, aHireWars[iI].iCitiesLeft).GetCString()));
+		}
+	}
+}
+
+
+// --- Submission of the traits
+
+// Submission/bBeforeWar: the others can capitulate to this team in peace (CvPlayer::canTradeItem, CvTeamAI::AI_surrenderTrade)
+bool CvTeam::isSubmissionBeforeWar() const
+{
+	return hasPlayerTraitFlag(&CvTraitInfo::isSubmissionBeforeWar);
+}
+
+// Submission/iPowerModifier: the power of this team, in %, when an AI decides to capitulate to it or to become its vassal
+int CvTeam::getSubmissionPowerModifier() const
+{
+	return sumPlayerTraitValues(&CvTraitInfo::getSubmissionPowerModifier);
+}
+
+// The AI with Submission/bBeforeWar asks the AI teams it plans to attack to capitulate first. A human target gets no demand
+void CvTeamAI::AI_doSubmission()
+{
+	CLinkList<TradeData> ourList;
+	CLinkList<TradeData> theirList;
+	TradeData item;
+	int iI;
+
+	if (!isSubmissionBeforeWar())
+	{
+		return;
+	}
+
+	for (iI = 0; iI < MAX_CIV_TEAMS; iI++)
+	{
+		TeamTypes eTarget = (TeamTypes)iI;
+		CvTeam& kTarget = GET_TEAM(eTarget);
+
+		if (iI == getID() || !kTarget.isAlive() || kTarget.isHuman() || kTarget.isMinorCiv())
+		{
+			continue;
+		}
+
+		if (AI_getWarPlan(eTarget) == NO_WARPLAN || isAtWar(eTarget) || !canContact(eTarget))
+		{
+			continue;
+		}
+
+		setTradeItem(&item, TRADE_SURRENDER);
+
+		if (GET_PLAYER(kTarget.getLeaderID()).canTradeItem(getLeaderID(), item, true))
+		{
+			ourList.clear();
+			theirList.clear();
+			theirList.insertAtEnd(item);
+
+			GC.getGameINLINE().implementDeal(getLeaderID(), kTarget.getLeaderID(), &ourList, &theirList);
+
+			if (kTarget.isVassal(getID()) && AI_getWarPlan(eTarget) != NO_WARPLAN)
+			{
+				AI_setWarPlan(eTarget, NO_WARPLAN);
+			}
 		}
 	}
 }

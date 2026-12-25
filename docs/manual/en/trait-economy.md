@@ -348,6 +348,22 @@ A node about golden ages. All its tags are optional.
 </GreatPeopleHurry>
 ```
 
+### TraitInfo/iGreatPeoplePoolPercent (v3)
+
+- Value: an integer (%). Several traits add up.
+- Each turn this share of the great person points of the other cities goes to the capital, and the great people are born there. In the base game each city stores its own points.
+- The points of each kind of great person move too, so the specialists and the wonders of the whole empire decide which kind is born.
+- Below 100, the rest of the points is lost.
+- The great person rate of a city, such as that of the National Epic, works on the points of that city only.
+- While there is no capital, each city stores its own points as in the base game.
+- The great person bar on the city screen shows the bar of the capital in every city. The turns of the capital include the points of the other cities.
+- **AI:** it looks at the bar of the capital when it chooses specialists.
+- Python: `CvTraitInfo.getGreatPeoplePoolPercent()`, `CyCity.getGreatPeoplePoolProgress()`, `getGreatPeopleBarRate()`.
+
+```xml
+<iGreatPeoplePoolPercent>100</iGreatPeoplePoolPercent>
+```
+
 ### TraitInfo/bUnsettleGreatPeople, UnsettleSpecialists
 
 - `bUnsettleGreatPeople`: boolean. The player can turn a great person that is settled in a city back into a unit.

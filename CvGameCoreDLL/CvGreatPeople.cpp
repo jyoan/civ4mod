@@ -1,8 +1,9 @@
 // CvGreatPeople.cpp (added by Trait Workshop)
 //
 // The great people of a city: bUnsettleGreatPeople of the traits (a settled great person becomes a unit again,
-// CvCity::unsettleGreatPerson), GreatPeopleHurry (gold for the missing great people points, CvCity::hurryGreatPeople)
-// and the great person chosen from the stored points (CvCity::chooseGreatPeopleUnit, CvCityAI::AI_chooseTraitGreatPerson).
+// CvCity::unsettleGreatPerson), GreatPeopleHurry (gold for the missing great people points, CvCity::hurryGreatPeople),
+// iGreatPeoplePoolPercent (the points of the cities go to the bar of the capital, CvCity::doGreatPeoplePool) and the great person
+// chosen from the stored points (CvCity::chooseGreatPeopleUnit, CvCityAI::AI_chooseTraitGreatPerson).
 
 #include "CvGameCoreDLL.h"
 #include "CvGlobals.h"
@@ -255,6 +256,114 @@ void CvCity::createGreatPeopleFromProgress(UnitTypes eGreatPersonUnit)
 	}
 
 	createGreatPeople(eGreatPersonUnit, true, false);
+}
+
+// iGreatPeoplePoolPercent of the traits (added by Trait Workshop): the share of the points that reaches the capital
+int CvPlayer::getGreatPeoplePoolPercent() const
+{
+	return std::max(0, sumTraitValues(&CvTraitInfo::getGreatPeoplePoolPercent));
+}
+
+// The city whose bar gets the great people points of this city, the capital. NULL when the city keeps them: without the trait, in
+// the capital, or without a capital (added by Trait Workshop)
+CvCity* CvCity::getGreatPeoplePoolCity() const
+{
+	if (GET_PLAYER(getOwnerINLINE()).getGreatPeoplePoolPercent() <= 0)
+	{
+		return NULL;
+	}
+
+	CvCity* pCapital = GET_PLAYER(getOwnerINLINE()).getCapitalCity();
+
+	return ((pCapital == this) ? NULL : pCapital);
+}
+
+// The points stored in the bar that the points of this city go to, for the screens and the AI (added by Trait Workshop)
+int CvCity::getGreatPeoplePoolProgress() const
+{
+	CvCity* pPoolCity = getGreatPeoplePoolCity();
+
+	return ((pPoolCity != NULL) ? pPoolCity->getGreatPeopleProgress() : getGreatPeopleProgress());
+}
+
+// The points the bar of this city gets each turn: none when they go to the capital, and in the capital with the points of the
+// other cities (added by Trait Workshop)
+int CvCity::getGreatPeopleBarRate() const
+{
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	CvCity* pLoopCity;
+	int iRate;
+	int iLoop;
+
+	if (getGreatPeoplePoolCity() != NULL)
+	{
+		return 0;
+	}
+
+	iRate = getGreatPeopleRate();
+
+	int iPercent = kOwner.getGreatPeoplePoolPercent();
+	if (iPercent > 0 && kOwner.getCapitalCity() == this)
+	{
+		for (pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
+		{
+			if (pLoopCity != this)
+			{
+				iRate += (pLoopCity->getGreatPeopleRate() * iPercent) / 100;
+			}
+		}
+	}
+
+	return iRate;
+}
+
+// Each turn, instead of the bar of the city: its points and those stored in it before go to the capital, each kind to its own. What
+// iGreatPeoplePoolPercent leaves out is lost. false when the city keeps its points (added by Trait Workshop)
+bool CvCity::doGreatPeoplePool()
+{
+	CvCity* pPoolCity = getGreatPeoplePoolCity();
+	int iPercent;
+	int iPoints;
+	int iI;
+
+	if (pPoolCity == NULL)
+	{
+		return false;
+	}
+
+	iPercent = GET_PLAYER(getOwnerINLINE()).getGreatPeoplePoolPercent();
+
+	pPoolCity->changeGreatPeopleProgress(((getGreatPeopleProgress() + getGreatPeopleRate()) * iPercent) / 100);
+	changeGreatPeopleProgress(-getGreatPeopleProgress());
+
+	for (iI = 0; iI < GC.getNumUnitInfos(); iI++)
+	{
+		iPoints = getGreatPeopleUnitProgress((UnitTypes)iI) + getGreatPeopleUnitRateWithTraits((UnitTypes)iI);
+		if (iPoints > 0)
+		{
+			pPoolCity->changeGreatPeopleUnitProgress(((UnitTypes)iI), std::max(1, (iPoints * iPercent) / 100));
+			setGreatPeopleUnitProgress(((UnitTypes)iI), 0);
+		}
+	}
+
+	return true;
+}
+
+// The help of the great people bar with iGreatPeoplePoolPercent of the traits (added by Trait Workshop)
+void CvGameTextMgr::setGreatPeoplePoolHelp(CvWStringBuffer& szBuffer, const CvCity& kCity)
+{
+	CvCity* pPoolCity = kCity.getGreatPeoplePoolCity();
+
+	if (pPoolCity != NULL)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_GREAT_PEOPLE_POOL_CITY", pPoolCity->getNameKey()));
+	}
+	else if (kCity.getGreatPeopleBarRate() > kCity.getGreatPeopleRate())
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_GREAT_PEOPLE_POOL_CAPITAL", kCity.getGreatPeopleBarRate() - kCity.getGreatPeopleRate()));
+	}
 }
 
 // GreatPeopleHurry of the traits (added by Trait Workshop): the AI buys the great people of its cities with the gold above its

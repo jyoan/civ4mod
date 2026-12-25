@@ -90,6 +90,7 @@ public:
 	void setProductionTargetName(CvWStringBuffer& szBuffer, const CvCity* pCity);	// added by Trait Workshop
 	void parseSpellHelp(CvWStringBuffer &szBuffer, SpellTypes eSpell, const wchar* pcNewline = NEWLINE);	// added by Trait Workshop (spells)
 	void setSpellHelp(CvWStringBuffer &szBuffer, SpellTypes eSpell, bool bCivilopediaText = false);	// added by Trait Workshop (spells)
+	void setGreatPeoplePoolHelp(CvWStringBuffer& szBuffer, const CvCity& kCity);	// added by Trait Workshop (CvGreatPeople.cpp)
 	void setNonAggressionHelp(CvWStringBuffer& szBuffer, TeamTypes eTeam);	// added by Trait Workshop (CvWarDiplomacy.cpp)
 	CvWString getHireWarCitiesText(TraitTypes eTrait, int iCities) const;	// added by Trait Workshop (CvWarDiplomacy.cpp)
 	void setHireWarTradeHelp(CvWStringBuffer& szBuffer, PlayerTypes eHired, PlayerTypes ePlayer, TeamTypes eTarget);	// added by Trait Workshop (CvWarDiplomacy.cpp)

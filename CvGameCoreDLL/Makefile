@@ -170,6 +170,7 @@ OBJS = \
 	$(INTDIR)\CvUnitAITags.obj \
 	$(INTDIR)\CvUnitTags.obj \
 	$(INTDIR)\CvWarDiplomacy.obj \
+	$(INTDIR)\CvWonderReplica.obj \
 	$(INTDIR)\CvXMLLoadUtility.obj \
 	$(INTDIR)\CvXMLLoadUtilityGet.obj \
 	$(INTDIR)\CvXMLLoadUtilityInit.obj \

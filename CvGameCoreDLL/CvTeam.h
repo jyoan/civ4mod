@@ -71,6 +71,11 @@ public:
 	bool isAVassal() const;																							// Exposed to Python
 	bool canVassalRevolt(TeamTypes eMaster) const;
 	bool isVassalNoIndependence(TeamTypes eMaster) const;	// Exposed to Python: VassalLoyalty of the traits of eMaster (added by Trait Workshop, CvSplitEmpire.cpp)
+	// Submission of the traits (added by Trait Workshop, CvWarDiplomacy.cpp)
+	bool isSubmissionBeforeWar() const;	// Exposed to Python
+	int getSubmissionPowerModifier() const;
+	int getTraitTechShare() const;	// iTechShare of the traits (added by Trait Workshop, CvTeamTags.cpp)
+	void updateTraitTechShare();	// added by Trait Workshop: a player of the team got a trait with iTechShare (CvTeamTags.cpp)
 
 	int getUnitClassMaking(UnitClassTypes eUnitClass) const;														// Exposed to Python
 	int getUnitClassCountPlusMaking(UnitClassTypes eIndex) const;												// Exposed to Python

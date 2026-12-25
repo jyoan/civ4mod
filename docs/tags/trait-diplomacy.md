@@ -334,6 +334,22 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 - Python: `CvTraitInfo.isVassalLoyaltyAll()`・`isVassalNoIndependence()`・`getVassalLoyaltyAttitude()`、`CyTeam.isVassalNoIndependence(eMaster)`
 - 検証: `TRAIT_TEST_VASSAL_LOYALTY`
 
+## `TraitInfo/Submission`（`bBeforeWar`・`iPowerModifier`）
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-25（ゲーム内は未確認）。AI の降伏の条件（`CvTeamAI::AI_surrenderTrade`）を変える。コードは `CvWarDiplomacy.cpp`。使う文明は未定（案: チンギス・ハーン）。
+- BtS の条件: 降伏（`TRADE_SURRENDER`）は戦争中だけで、封建制度（`bVassalStateTrading`）が要る。戦争の成果も見る。平和なときの属国化（`TRADE_VASSAL`）は、相手の態度で決まる。
+- `bBeforeWar`: 平和なときも、外交の取引に「降伏」が出る（`CvPlayer::canTradeItem`・`buildTradeTable`・`updateTradeList`）。
+  - 相手の態度と「最大の敵」かどうかは見ない。戦争と同じ目安で、自分の軍事力 × 1.4 が全文明の平均以下、かつ、相手の軍事力の 3 分の 2 以下なら応じる（指導者の `iVassalPowerModifier` で変わる）。
+  - 陸でつながる目標でない相手（`AI_isLandTarget`）の軍事力は、BtS と同じく半分に数える。遠すぎる（`DENIAL_TOO_FAR`）、ほかの国との戦争や講和の都合、征服勝利が近い場合も、BtS と同じく断る（`AI_vassalTrade` を通る）。
+  - 結果は、戦争で降伏した属国（`isCapitulated`）と同じ。独立の条件も同じ。
+- `iPowerModifier`: AI が降伏するか属国になるかを決めるとき、自分（宗主国の側）の軍事力をこの % だけ高く数える。戦争中の降伏と、平和なときの `TRADE_VASSAL` にも効く。全文明の平均との比較は変わらない。複数の志向・同じチームのプレイヤーの値は合計。
+- 封建制度の前から使うには、`Abilities/bVassalStateTrading` を一緒に書く。
+- AI: 戦争の計画を立てた AI の相手に、宣戦の前に降伏を求める（`CvTeamAI::AI_doSubmission`。`AI_doWar` の始め）。応じれば計画をやめる。人間には求めない。
+- 説明文: `TXT_KEY_TRAIT_SUBMISSION_BEFORE_WAR`・`TXT_KEY_TRAIT_SUBMISSION_POWER`
+- Python: `CvTraitInfo.isSubmissionBeforeWar()`・`getSubmissionPowerModifier()`、`CyTeam.isSubmissionBeforeWar()`
+- 検証: `TRAIT_TEST_SUBMISSION`
+
 ## `TraitInfo/iTributeDemandTurns`
 
 - ファイル: `CIV4TraitInfos.xml`

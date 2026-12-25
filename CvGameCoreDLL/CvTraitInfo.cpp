@@ -139,6 +139,13 @@ m_iSplitMaxColonies(-1),
 m_bVassalLoyaltyAll(false),
 m_bVassalNoIndependence(false),
 m_iVassalLoyaltyAttitude(0),
+m_bSubmissionBeforeWar(false),
+m_iSubmissionPowerModifier(0),
+m_bWonderReplica(false),
+m_iWonderReplicaCostModifier(0),
+m_bWonderReplicaDefeatedOnly(false),
+m_iGreatPeoplePoolPercent(0),
+m_iTechShare(0),
 m_iTributeDemandTurns(0),
 m_iNonAggressionTurns(0),
 m_bProvokeWar(false),
@@ -1171,6 +1178,49 @@ bool CvTraitInfo::isVassalNoIndependence() const
 int CvTraitInfo::getVassalLoyaltyAttitude() const
 {
 	return m_iVassalLoyaltyAttitude;
+}
+
+// Submission (added by Trait Workshop): the AI can capitulate to the player in peace (bBeforeWar), and counts the power of the
+// player higher when it decides to capitulate or to become a vassal (iPowerModifier, %). See CvWarDiplomacy.cpp
+bool CvTraitInfo::isSubmissionBeforeWar() const
+{
+	return m_bSubmissionBeforeWar;
+}
+
+int CvTraitInfo::getSubmissionPowerModifier() const
+{
+	return m_iSubmissionPowerModifier;
+}
+
+// WonderReplica (added by Trait Workshop): the player can build the world wonders of other civilizations once more, at a cost
+// changed by iCostModifier %, or only those of civilizations it has defeated (bDefeatedOnly). See CvWonderReplica.cpp
+bool CvTraitInfo::isWonderReplica() const
+{
+	return m_bWonderReplica;
+}
+
+int CvTraitInfo::getWonderReplicaCostModifier() const
+{
+	return m_iWonderReplicaCostModifier;
+}
+
+bool CvTraitInfo::isWonderReplicaDefeatedOnly() const
+{
+	return m_bWonderReplicaDefeatedOnly;
+}
+
+// iGreatPeoplePoolPercent (added by Trait Workshop): this share of the great people points of the other cities goes to the bar of
+// the capital (CvCity::doGreatPeoplePool)
+int CvTraitInfo::getGreatPeoplePoolPercent() const
+{
+	return m_iGreatPeoplePoolPercent;
+}
+
+// iTechShare (added by Trait Workshop): as iTechShare of the projects (the Internet), every technology that this many known teams
+// have (CvTeam::updateTechShare)
+int CvTraitInfo::getTechShare() const
+{
+	return m_iTechShare;
 }
 
 // FoundingOverlord: the golden age for winning the war of independence, in percent of the normal length. Peace while the war
@@ -4699,6 +4749,31 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iVassalLoyaltyAttitude, "iAttitude");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
+
+	// Submission (CvWarDiplomacy.cpp)
+	m_bSubmissionBeforeWar = false;
+	m_iSubmissionPowerModifier = 0;
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Submission"))
+	{
+		pXML->GetChildXmlValByName(&m_bSubmissionBeforeWar, "bBeforeWar");
+		pXML->GetChildXmlValByName(&m_iSubmissionPowerModifier, "iPowerModifier");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	// WonderReplica (CvWonderReplica.cpp)
+	m_bWonderReplica = false;
+	m_iWonderReplicaCostModifier = 0;
+	m_bWonderReplicaDefeatedOnly = false;
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "WonderReplica"))
+	{
+		m_bWonderReplica = true;
+		pXML->GetChildXmlValByName(&m_iWonderReplicaCostModifier, "iCostModifier");
+		pXML->GetChildXmlValByName(&m_bWonderReplicaDefeatedOnly, "bDefeatedOnly");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	pXML->GetChildXmlValByName(&m_iGreatPeoplePoolPercent, "iGreatPeoplePoolPercent");
+	pXML->GetChildXmlValByName(&m_iTechShare, "iTechShare");
 }
 
 // The part of read() for gold interest, peace anger, culture range and the new cities (added by Trait Workshop)

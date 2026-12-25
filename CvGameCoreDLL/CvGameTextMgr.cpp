@@ -6703,6 +6703,13 @@ void CvGameTextMgr::setBuildingHelp(CvWStringBuffer &szBuffer, BuildingTypes eBu
 				szBuffer.append(NEWLINE);
 				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_WORLD_WONDER_ALLOWED", GC.getBuildingClassInfo((BuildingClassTypes) kBuilding.getBuildingClassType()).getMaxGlobalInstances()));
 			}
+			// WonderReplica of the traits (added by Trait Workshop)
+			else if (GET_PLAYER(ePlayer).isWonderReplica(eBuilding))
+			{
+				szBuffer.append(NEWLINE);
+				int iReplicaCost = GET_PLAYER(ePlayer).getWonderReplicaCostModifier(eBuilding);
+				szBuffer.append((iReplicaCost != 0) ? gDLL->getText("TXT_KEY_BUILDING_WONDER_REPLICA", iReplicaCost) : gDLL->getText("TXT_KEY_BUILDING_WONDER_REPLICA_SAME_COST"));
+			}
 			else
 			{
 				szBuffer.append(NEWLINE);
@@ -12629,17 +12636,18 @@ void CvGameTextMgr::parseGreatPeopleHelp(CvWStringBuffer &szBuffer, CvCity& city
 	}
 	CvPlayer& owner = GET_PLAYER(city.getOwnerINLINE());
 
-	szBuffer.assign(gDLL->getText("TXT_KEY_MISC_GREAT_PERSON", city.getGreatPeopleProgress(), owner.greatPeopleThreshold(false)));
+	// The bar and the turns of the pool, with iGreatPeoplePoolPercent of the traits (changed by Trait Workshop)
+	szBuffer.assign(gDLL->getText("TXT_KEY_MISC_GREAT_PERSON", city.getGreatPeoplePoolProgress(), owner.greatPeopleThreshold(false)));
 
-	if (city.getGreatPeopleRate() > 0)
+	if (city.getGreatPeopleBarRate() > 0)
 	{
 		int iGPPLeft = owner.greatPeopleThreshold(false) - city.getGreatPeopleProgress();
 
 		if (iGPPLeft > 0)
 		{
-			int iTurnsLeft = iGPPLeft / city.getGreatPeopleRate();
+			int iTurnsLeft = iGPPLeft / city.getGreatPeopleBarRate();
 
-			if (iTurnsLeft * city.getGreatPeopleRate() <  iGPPLeft)
+			if (iTurnsLeft * city.getGreatPeopleBarRate() <  iGPPLeft)
 			{
 				iTurnsLeft++;
 			}
@@ -12648,6 +12656,8 @@ void CvGameTextMgr::parseGreatPeopleHelp(CvWStringBuffer &szBuffer, CvCity& city
 			szBuffer.append(gDLL->getText("INTERFACE_CITY_TURNS", std::max(1, iTurnsLeft)));
 		}
 	}
+
+	setGreatPeoplePoolHelp(szBuffer, city);	// added by Trait Workshop
 
 	iTotalGreatPeopleUnitProgress = 0;
 

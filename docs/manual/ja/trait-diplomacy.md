@@ -327,6 +327,30 @@
 </VassalLoyalty>
 ```
 
+### TraitInfo/Submission（v3）
+
+AI の降伏の条件を変えるノードです。元のゲームでは、AI が降伏するのは戦争中だけです。平和なときの属国化は、相手の態度で決まります。
+
+| タグ | 意味 |
+|---|---|
+| `bBeforeWar` | 平和なときも、外交の取引で AI に「降伏」を求められる。相手の態度は関係なく、軍事力の差で決まる。 |
+| `iPowerModifier` | AI が降伏するか属国になるかを決めるとき、自国の軍事力をこの % だけ高く数える。戦争中の降伏と、平和なときの属国化にも効く。 |
+
+- 平和なときに降伏するのは、軍事力 × 1.4 が、全文明の平均以下で、しかも自国の軍事力の 3 分の 2 以下の相手です。陸で攻め込めない相手には、自国の軍事力が半分に数えられます。
+- 遠すぎる相手と、戦争や講和の都合がつかない相手は断ります。元のゲームの属国化と同じです。
+- 降伏した相手は、戦争で降伏した属国と同じ扱いです。
+- 属国の取引には、元のゲームと同じく封建制度が要ります。最初から使うには、`Abilities` の `bVassalStateTrading` を一緒に書きます。
+- **AI:** 戦争を計画した AI は、相手が AI なら、宣戦の前に降伏を求めます。応じれば戦争をやめます。人間には求めません。
+- 説明文に、タグごとの行が出ます。
+- Python: `CvTraitInfo.isSubmissionBeforeWar()`・`getSubmissionPowerModifier()`、`CyTeam.isSubmissionBeforeWar()`。
+
+```xml
+<Submission>
+	<bBeforeWar>1</bBeforeWar>
+	<iPowerModifier>50</iPowerModifier>
+</Submission>
+```
+
 ### TraitInfo/iTributeDemandTurns
 
 - 値: int（ターン）。

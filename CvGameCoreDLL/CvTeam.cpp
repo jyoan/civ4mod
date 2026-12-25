@@ -5664,6 +5664,8 @@ void CvTeam::updateTechShare(TechTypes eTech)
 		}
 	}
 
+	iBestShare = std::min(iBestShare, getTraitTechShare());	// iTechShare of the traits (added by Trait Workshop)
+
 	if (iBestShare != MAX_INT)
 	{
 		iCount = 0;

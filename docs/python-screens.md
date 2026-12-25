@@ -33,7 +33,7 @@
 - BtS(J) のコピーに追記: `Screens\CvCorporationScreen.py`・`Screens\CvPediaMain.py`・`Screens\CvPediaCivilization.py`・`Screens\CvPediaLeader.py`（志向の欄を `CvPediaTextWrap` で折り返す。2026-12-03）・`Screens\CvScreenEnums.py`・`EntryPoints\CvScreensInterface.py`・`Screens\CvVictoryScreen.py`・`Screens\CvMainInterface.py`・`Screens\CvTechChooser.py`・`CvEventManager.py`・`CvGameUtils.py`（`updateColoredPlots` から優先地域の色分け。2026-11-24）・`CvDiplomacy.py`（指導者との会話の選択肢。`ProvokeWar`。2026-12-24。宣戦と参戦の選択肢の正戦の表示 `addWarUserComment`。2026-12-25）
 - 無印 Civ4(J) のコピーに追記: `Screens\CvCivicsScreen.py`（BtS(J)・Warlords(J) には無く、無印のものが使われている）
 - Warlords(J) のコピーに追記: `Screens\CvFinanceAdvisor.py`（BtS(J) には無い）
-- BtS(J) のコピーに Unofficial Patch の修正: `CvAdvisorUtils.py`・`Screens\CvDomesticAdvisor.py`・`EntryPoints\CvRandomEventInterface.py`
+- BtS(J) のコピーに Unofficial Patch の修正: `CvAdvisorUtils.py`（`SplitEmpire` の解放の提案も）・`Screens\CvDomesticAdvisor.py`（`iGreatPeoplePoolPercent` のターン数も）・`EntryPoints\CvRandomEventInterface.py`
 - Warlords(J) のコピーに Unofficial Patch の修正: `CvMapGeneratorUtil.py`
 - 無印 Civ4(J) のコピーに Unofficial Patch の修正: `pyHelper\Popup.py`
 - 新規: `Screens\CvPediaTrait.py`・`Screens\CvPediaSpell.py`・`Screens\CvPediaTextWrap.py`（ペディアの説明文を先に折り返し、折り返した部分を • の後ろにそろえる。志向・指導者・文明のページが使う）・`EntryPoints\CvSpellInterface.py`・`EntryPoints\CvTraitInterface.py`・`EntryPoints\CvHookInterface.py`・`CvHookErrors.py`（XML の式の評価と、誤りの場所の表示。2026-12-20）・`CvHookUtils.py`・`CvHookGameOptions.py`・`CvHookCalendar.py`・`CvHookTreaty.py`・`CvHookReligion.py`（2026-12-25）（XML の Python の式の共通の関数は `CvHookUtils.py`。ゲームオプション・暦の偉人・優先地域の部分は 2026-12-03 に別ファイルに分け、`CvHookUtils.py` の末尾で `import *` するので、式とポップアップのコールバックの名前は変わらない。新しい共通関数は、分野が合えばそのファイルに、合わなければ `CvHookUtils.py` に足す）

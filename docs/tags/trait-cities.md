@@ -176,6 +176,26 @@
 - 建物クラスは志向より後に読み込まれるので、`readPass3()` で番号に変える。
 - Python は `CyPlayer.getMaxPlayerBuildingClassInstances(eBuildingClass)`、`CvTraitInfo.getNationalWonderMaxChange(iBuildingClass)`
 
+## `TraitInfo/WonderReplica`（`iCostModifier`・`bDefeatedOnly`）
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-25（ゲーム内は未確認）。ほかの文明の都市にある世界遺産を、自国にも 1 つ建てられる。コードは `CvWonderReplica.cpp`。使う文明は未定（案: 始皇帝。破った国の宮殿を写して咸陽に建てさせた）。
+- 条件（`CvPlayer::canReplicateWonder`）: 原本がほかの生きている文明の都市にあり、その都市を自分のチームが見つけている。自国に同じ建物クラスがない。技術・地形・1 都市の遺産の数など、ほかの条件は BtS のまま。
+  - 原本がなくなった（都市が破壊された）遺産は写せない。
+  - 使徒座聖堂と国連（`VoteSourceType` のある建物）は写せない。
+  - 同時に作れるのは、チームの 1 都市だけ。
+- `iCostModifier`: 複製の生産コスト %（省略時は同じコスト）。複数の志向は合計。
+- `bDefeatedOnly`: 破った文明の遺産だけ。破った文明は、自国の属国か、その文明の都市（最初か直前の持ち主がその文明）を自国が持っている相手（`hasDefeatedPlayer`）。`WonderReplica` を持つ志向のどれかが 0 なら、制限はない。
+- 遺産競争に負けても、志向があれば生産はゴールドにならず、上がったコストで複製として続けられる（見つけている都市で完成したとき）。
+- 複製は原本と同じ建物。効果・文化・偉人ポイントのほか、完成したときの効果（無料技術・黄金時代・人口など）も起きる。
+- 世界遺産の上限の判定は `CvPlayer::isWorldWonderMaxedOut`（`CvGame::isBuildingClassMaxedOut` の代わり）。複製は、ゲームの「作られた数」には数えない（`CvGame::incrementBuildingClassCreatedCount`）。
+- 建物の説明の「残り N 個」は「世界遺産の複製: 生産コスト +N%」に変わる（`TXT_KEY_BUILDING_WONDER_REPLICA`）。
+- AI: `canConstruct` を使うので、そのまま建てる。コストも見る。
+- 説明文: `TXT_KEY_TRAIT_WONDER_REPLICA`・`_DEFEATED`・`_COST`
+- Python: `CvTraitInfo.isWonderReplica()`・`getWonderReplicaCostModifier()`・`isWonderReplicaDefeatedOnly()`、`CyPlayer.canReplicateWonder(eBuildingClass)`・`isWonderReplica(eBuilding)`
+- セーブに足したものはない。
+- 検証: `TRAIT_TEST_WONDER_REPLICA`
+
 ## `TraitInfo/RelocateWaterRanges`
 
 - ファイル: `CIV4TraitInfos.xml`

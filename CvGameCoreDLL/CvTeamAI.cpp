@@ -1553,7 +1553,8 @@ int CvTeamAI::AI_vassalTradeVal(TeamTypes eTeam) const
 }
 
 
-DenialTypes CvTeamAI::AI_vassalTrade(TeamTypes eTeam) const
+// iPowerMultiplier and bSubmission: capitulation in peace, Submission/bBeforeWar of the traits (added by Trait Workshop)
+DenialTypes CvTeamAI::AI_vassalTrade(TeamTypes eTeam, int iPowerMultiplier, bool bSubmission) const
 {
 	FAssertMsg(eTeam != getID(), "shouldn't call this function on ourselves");
 
@@ -1605,7 +1606,7 @@ DenialTypes CvTeamAI::AI_vassalTrade(TeamTypes eTeam) const
 		}
 	}
 
-	return AI_surrenderTrade(eTeam);
+	return AI_surrenderTrade(eTeam, iPowerMultiplier, bSubmission);
 }
 
 
@@ -1617,7 +1618,8 @@ int CvTeamAI::AI_surrenderTradeVal(TeamTypes eTeam) const
 }
 
 
-DenialTypes CvTeamAI::AI_surrenderTrade(TeamTypes eTeam, int iPowerMultiplier) const
+// bSubmission: capitulation in peace, where the attitude does not count (Submission/bBeforeWar of the traits, added by Trait Workshop)
+DenialTypes CvTeamAI::AI_surrenderTrade(TeamTypes eTeam, int iPowerMultiplier, bool bSubmission) const
 {
 	PROFILE_FUNC();
 
@@ -1679,6 +1681,8 @@ DenialTypes CvTeamAI::AI_surrenderTrade(TeamTypes eTeam, int iPowerMultiplier) c
 		int iTotalPower = GC.getGameINLINE().countTotalCivPower();
 		int iAveragePower = iTotalPower / std::max(1, GC.getGameINLINE().countCivTeamsAlive());
 		int iMasterPower = GET_TEAM(eTeam).getPower(false);
+		// Submission/iPowerModifier of the traits (added by Trait Workshop)
+		iMasterPower = (iMasterPower * std::max(0, 100 + GET_TEAM(eTeam).getSubmissionPowerModifier())) / 100;
 		int iVassalPower = (getPower(true) * (iPowerMultiplier + iPersonalityModifier / std::max(1, iMembers))) / 100;
 
 		if (isAtWar(eTeam))
@@ -1838,7 +1842,7 @@ DenialTypes CvTeamAI::AI_surrenderTrade(TeamTypes eTeam, int iPowerMultiplier) c
 	{
 		if (!GET_TEAM(eTeam).isParent(getID()))
 		{
-			if (AI_getWorstEnemy() == eTeam)
+			if (AI_getWorstEnemy() == eTeam && !bSubmission)	// bSubmission added by Trait Workshop
 			{
 				return DENIAL_WORST_ENEMY;
 			}
@@ -1847,6 +1851,12 @@ DenialTypes CvTeamAI::AI_surrenderTrade(TeamTypes eTeam, int iPowerMultiplier) c
 			{
 				return DENIAL_TOO_FAR;
 			}
+		}
+
+		// added by Trait Workshop: from fear, as in a war
+		if (bSubmission)
+		{
+			return NO_DENIAL;
 		}
 
 		AttitudeTypes eAttitude = AI_getAttitude(eTeam, false);
@@ -3247,6 +3257,8 @@ void CvTeamAI::AI_doWar()
 		AI_doIndependenceWar();	// added by Trait Workshop
 		return;
 	}
+
+	AI_doSubmission();	// added by Trait Workshop: Submission of the traits
 
 	// allow python to handle it
 	CyArgsList argsList;

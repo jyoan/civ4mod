@@ -507,6 +507,8 @@ public:
 	int getUnitCostModifier();
 	int getBuildingCostModifier();
 	bool isMaxCitiesReached();
+	bool canReplicateWonder(int /*BuildingClassTypes*/ eBuildingClass);	// added by Trait Workshop
+	bool isWonderReplica(int /*BuildingTypes*/ eBuilding);	// added by Trait Workshop
 	bool hasBaseTrait(int /*TraitTypes*/ eTrait);
 	int getConditionalTraitCount(int /*TraitTypes*/ eTrait);
 	int getTraitTurns(int /*TraitTypes*/ eTrait);

@@ -4465,7 +4465,8 @@ bool CvPlayer::canTradeItem(PlayerTypes eWhoTo, TradeData item, bool bTestDenial
 			{
 				if (!kVassalTeam.isAVassal() && !kMasterTeam.isAVassal() && getTeam() != GET_PLAYER(eWhoTo).getTeam())
 				{
-					if ((kMasterTeam.isAtWar(getTeam()) || item.m_iData == 1) && item.m_eItemType == TRADE_SURRENDER)
+					// also in peace with Submission/bBeforeWar of the traits of the master (changed by Trait Workshop)
+					if ((kMasterTeam.isAtWar(getTeam()) || item.m_iData == 1 || kMasterTeam.isSubmissionBeforeWar()) && item.m_eItemType == TRADE_SURRENDER)
 					{
 						return true;
 					}
@@ -4686,6 +4687,11 @@ DenialTypes CvPlayer::getTradeDenial(PlayerTypes eWhoTo, TradeData item) const
 		break;
 
 	case TRADE_SURRENDER:
+		// Submission/bBeforeWar of the traits (added by Trait Workshop): in peace, with the checks of the wars of both sides
+		if (!::atWar(getTeam(), GET_PLAYER(eWhoTo).getTeam()))
+		{
+			return GET_TEAM(getTeam()).AI_vassalTrade(GET_PLAYER(eWhoTo).getTeam(), 140, true);
+		}
 		return GET_TEAM(getTeam()).AI_surrenderTrade(GET_PLAYER(eWhoTo).getTeam(), 140);
 		break;
 
@@ -5920,7 +5926,7 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 		}
 	}
 
-	if (GC.getGameINLINE().isBuildingClassMaxedOut(eBuildingClass))
+	if (isWorldWonderMaxedOut(eBuildingClass, 0))	// WonderReplica of the traits (changed by Trait Workshop)
 	{
 		return false;
 	}
@@ -5951,7 +5957,7 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 
 	if (!bTestVisible)
 	{
-		if (GC.getGameINLINE().isBuildingClassMaxedOut(eBuildingClass, (currentTeam.getBuildingClassMaking(eBuildingClass) + ((bContinue) ? -1 : 0))))
+		if (isWorldWonderMaxedOut(eBuildingClass, (currentTeam.getBuildingClassMaking(eBuildingClass) + ((bContinue) ? -1 : 0))))	// WonderReplica of the traits (changed by Trait Workshop)
 		{
 			return false;
 		}
@@ -6199,7 +6205,7 @@ bool CvPlayer::isProductionMaxedBuildingClass(BuildingClassTypes eBuildingClass,
 
 	if (!bAcquireCity)
 	{
-		if (GC.getGameINLINE().isBuildingClassMaxedOut(eBuildingClass))
+		if (isWorldWonderMaxedOut(eBuildingClass, 0))	// WonderReplica of the traits (changed by Trait Workshop)
 		{
 			return true;
 		}
@@ -6353,6 +6359,10 @@ int CvPlayer::getProductionNeeded(BuildingTypes eBuilding) const
 
 	// iBuildingCostModifier of the traits (added by Trait Workshop)
 	iProductionNeeded *= std::max(0, 100 + getBuildingCostModifier());
+	iProductionNeeded /= 100;
+
+	// WonderReplica of the traits (added by Trait Workshop)
+	iProductionNeeded *= std::max(0, 100 + getWonderReplicaCostModifier(eBuilding));
 	iProductionNeeded /= 100;
 
 	return std::max(1, iProductionNeeded);
@@ -21710,6 +21720,15 @@ void CvPlayer::buildTradeTable(PlayerTypes eOtherPlayer, CLinkList<TradeData>& o
 			ourList.insertAtEnd(item);
 		}
 	}
+	// Submission/bBeforeWar of the traits of the other player (added by Trait Workshop): capitulation in peace
+	else if (GET_TEAM(GET_PLAYER(eOtherPlayer).getTeam()).isSubmissionBeforeWar())
+	{
+		setTradeItem(&item, TRADE_SURRENDER, 0);
+		if (canTradeItem(eOtherPlayer, item))
+		{
+			ourList.insertAtEnd(item);
+		}
+	}
 
 	//	Initial build of the inventory lists and buttons.
 	//	Go through all the possible headings
@@ -22070,7 +22089,8 @@ void CvPlayer::updateTradeList(PlayerTypes eOtherPlayer, CLinkList<TradeData>& o
 		// Don't show peace treaties when not at war
 		if (!::atWar(getTeam(), GET_PLAYER(eOtherPlayer).getTeam()))
 		{
-			if (pNode->m_data.m_eItemType == TRADE_PEACE_TREATY || pNode->m_data.m_eItemType == TRADE_SURRENDER)
+			// the capitulation stays with Submission/bBeforeWar of the traits of the other player (changed by Trait Workshop)
+			if (pNode->m_data.m_eItemType == TRADE_PEACE_TREATY || (pNode->m_data.m_eItemType == TRADE_SURRENDER && !GET_TEAM(GET_PLAYER(eOtherPlayer).getTeam()).isSubmissionBeforeWar()))
 			{
 				pNode->m_data.m_bHidden = true;
 			}

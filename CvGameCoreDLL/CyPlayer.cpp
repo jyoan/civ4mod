@@ -2303,6 +2303,27 @@ int CyPlayer::getMaxCities()
 	return m_pPlayer ? m_pPlayer->getMaxCities() : -1;
 }
 
+// WonderReplica of the traits (added by Trait Workshop)
+bool CyPlayer::canReplicateWonder(int /*BuildingClassTypes*/ eBuildingClass)
+{
+	if (!m_pPlayer || eBuildingClass < 0 || eBuildingClass >= GC.getNumBuildingClassInfos())
+	{
+		return false;
+	}
+
+	return m_pPlayer->canReplicateWonder((BuildingClassTypes)eBuildingClass);
+}
+
+bool CyPlayer::isWonderReplica(int /*BuildingTypes*/ eBuilding)
+{
+	if (!m_pPlayer || eBuilding < 0 || eBuilding >= GC.getNumBuildingInfos())
+	{
+		return false;
+	}
+
+	return m_pPlayer->isWonderReplica((BuildingTypes)eBuilding);
+}
+
 bool CyPlayer::isMaxCitiesReached()
 {
 	return m_pPlayer ? m_pPlayer->isMaxCitiesReached() : false;

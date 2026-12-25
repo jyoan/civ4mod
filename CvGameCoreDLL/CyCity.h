@@ -447,6 +447,8 @@ public:
 	int getGreatPeopleHurryCost();	// added by Trait Workshop
 	bool canHurryGreatPeople();	// added by Trait Workshop
 	bool hurryGreatPeople();	// added by Trait Workshop
+	int getGreatPeoplePoolProgress();	// added by Trait Workshop
+	int getGreatPeopleBarRate();	// added by Trait Workshop
 	bool canRelocate(int /*DirectionTypes*/ eDirection);	// added by Trait Workshop
 	bool relocate(int /*DirectionTypes*/ eDirection);	// added by Trait Workshop
 	int getAbsorbedBonus(int /*BonusTypes*/ eIndex);	// added by Trait Workshop

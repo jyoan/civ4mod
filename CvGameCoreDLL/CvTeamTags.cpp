@@ -505,3 +505,40 @@ void CvTeam::teachVassalUniques(TeamTypes eMaster) const
 		}
 	}
 }
+
+// iTechShare of the traits (added by Trait Workshop): the team gets every technology that this many known teams have, as with the
+// Internet (updateTechShare). The lowest number of the traits of its players, MAX_INT without such a trait
+int CvTeam::getTraitTechShare() const
+{
+	int iBestShare = MAX_INT;
+	int iI;
+	uint iJ;
+
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+
+		if (!kLoopPlayer.isAlive() || kLoopPlayer.getTeam() != getID())
+		{
+			continue;
+		}
+
+		const std::vector<TraitTypes>& aeTraits = kLoopPlayer.getHeldTraits();
+		for (iJ = 0; iJ < aeTraits.size(); iJ++)
+		{
+			int iShare = GC.getTraitInfo(aeTraits[iJ]).getTechShare();
+			if (iShare > 0)
+			{
+				iBestShare = std::min(iBestShare, iShare);
+			}
+		}
+	}
+
+	return iBestShare;
+}
+
+// The technologies that enough known teams have already, when a player of the team gets a trait with iTechShare
+void CvTeam::updateTraitTechShare()
+{
+	updateTechShare();
+}

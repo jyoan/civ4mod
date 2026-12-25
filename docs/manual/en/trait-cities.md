@@ -233,6 +233,31 @@ When a world wonder is completed by production in a city of the player:
 </NationalWonderMaxChanges>
 ```
 
+### TraitInfo/WonderReplica (v3)
+
+With this node the player can build one copy of each world wonder that stands in a city of another civilization. In the base game there is only one of each world wonder.
+
+| Tag | Meaning |
+|---|---|
+| `iCostModifier` | The production cost of the copy (%). 50 is one and a half times. The default is the same cost as the original. |
+| `bDefeatedOnly` | 1 for the wonders of defeated civilizations only: a vassal of the player, or a civilization from which the player has taken a city that it still holds. |
+
+- The node also works without the tags in it, as `<WonderReplica/>`.
+- The team of the player must have seen the city of the original. All other conditions, such as the technology and the terrain, are those of the base game.
+- A wonder that was destroyed with its city cannot be built again. The Apostolic Palace and the United Nations cannot be copied.
+- The copy is the same building as the original. The effects of completing it, such as a free technology or a golden age, happen too.
+- If another civilization finishes a wonder first, the production does not turn into gold when the player has seen that city. It goes on as a copy.
+- **AI:** it builds copies under the same conditions.
+- The text of the building shows "Copy of a World Wonder".
+- Python: `CvTraitInfo.isWonderReplica()`, `getWonderReplicaCostModifier()`, `isWonderReplicaDefeatedOnly()`, `CyPlayer.canReplicateWonder(eBuildingClass)`, `isWonderReplica(eBuilding)`.
+
+```xml
+<WonderReplica>
+	<iCostModifier>50</iCostModifier>
+	<bDefeatedOnly>1</bDefeatedOnly>
+</WonderReplica>
+```
+
 ## Effects by city condition (v2)
 
 ### TraitInfo/CityEffects
