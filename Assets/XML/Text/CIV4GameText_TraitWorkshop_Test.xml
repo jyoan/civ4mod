@@ -4053,4 +4053,112 @@
 		<Spanish>Test Civic (Loyal Vassals)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#38626;&#12428;&#12394;&#12356;&#23646;&#22269;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_WONDER_REPLICA</Tag>
+		<English>Test Trait (Wonder Copies)</English>
+		<French>Test Trait (Wonder Copies)</French>
+		<German>Test Trait (Wonder Copies)</German>
+		<Italian>Test Trait (Wonder Copies)</Italian>
+		<Spanish>Test Trait (Wonder Copies)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#36986;&#29987;&#12398;&#35079;&#35069;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_WONDER_REPLICA_SHORT</Tag>
+		<English>Copy</English>
+		<French>Copy</French>
+		<German>Copy</German>
+		<Italian>Copy</Italian>
+		<Spanish>Copy</Spanish>
+		<Japanese>&#35079;&#35069;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_WONDER_REPLICA</Tag>
+		<English>Test Civic (Wonder Copies)</English>
+		<French>Test Civic (Wonder Copies)</French>
+		<German>Test Civic (Wonder Copies)</German>
+		<Italian>Test Civic (Wonder Copies)</Italian>
+		<Spanish>Test Civic (Wonder Copies)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#36986;&#29987;&#12398;&#35079;&#35069;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_SUBMISSION</Tag>
+		<English>Test Trait (Capitulation in Peace)</English>
+		<French>Test Trait (Capitulation in Peace)</French>
+		<German>Test Trait (Capitulation in Peace)</German>
+		<Italian>Test Trait (Capitulation in Peace)</Italian>
+		<Spanish>Test Trait (Capitulation in Peace)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#38477;&#20239;&#12398;&#21223;&#21578;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_SUBMISSION_SHORT</Tag>
+		<English>Submit</English>
+		<French>Submit</French>
+		<German>Submit</German>
+		<Italian>Submit</Italian>
+		<Spanish>Submit</Spanish>
+		<Japanese>&#21223;&#21578;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_SUBMISSION</Tag>
+		<English>Test Civic (Capitulation in Peace)</English>
+		<French>Test Civic (Capitulation in Peace)</French>
+		<German>Test Civic (Capitulation in Peace)</German>
+		<Italian>Test Civic (Capitulation in Peace)</Italian>
+		<Spanish>Test Civic (Capitulation in Peace)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#38477;&#20239;&#12398;&#21223;&#21578;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_GREAT_PEOPLE_POOL</Tag>
+		<English>Test Trait (Great People of the Capital)</English>
+		<French>Test Trait (Great People of the Capital)</French>
+		<German>Test Trait (Great People of the Capital)</German>
+		<Italian>Test Trait (Great People of the Capital)</Italian>
+		<Spanish>Test Trait (Great People of the Capital)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#39318;&#37117;&#12395;&#38598;&#12414;&#12427;&#20553;&#20154;&#12509;&#12452;&#12531;&#12488;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_GREAT_PEOPLE_POOL_SHORT</Tag>
+		<English>Pool</English>
+		<French>Pool</French>
+		<German>Pool</German>
+		<Italian>Pool</Italian>
+		<Spanish>Pool</Spanish>
+		<Japanese>&#38598;&#12417;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_GREAT_PEOPLE_POOL</Tag>
+		<English>Test Civic (Great People of the Capital)</English>
+		<French>Test Civic (Great People of the Capital)</French>
+		<German>Test Civic (Great People of the Capital)</German>
+		<Italian>Test Civic (Great People of the Capital)</Italian>
+		<Spanish>Test Civic (Great People of the Capital)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#39318;&#37117;&#12395;&#38598;&#12414;&#12427;&#20553;&#20154;&#12509;&#12452;&#12531;&#12488;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_TECH_SHARE</Tag>
+		<English>Test Trait (Shared Technologies)</English>
+		<French>Test Trait (Shared Technologies)</French>
+		<German>Test Trait (Shared Technologies)</German>
+		<Italian>Test Trait (Shared Technologies)</Italian>
+		<Spanish>Test Trait (Shared Technologies)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#25216;&#34899;&#12398;&#20849;&#26377;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_TECH_SHARE_SHORT</Tag>
+		<English>Share</English>
+		<French>Share</French>
+		<German>Share</German>
+		<Italian>Share</Italian>
+		<Spanish>Share</Spanish>
+		<Japanese>&#20849;&#26377;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_TECH_SHARE</Tag>
+		<English>Test Civic (Shared Technologies)</English>
+		<French>Test Civic (Shared Technologies)</French>
+		<German>Test Civic (Shared Technologies)</German>
+		<Italian>Test Civic (Shared Technologies)</Italian>
+		<Spanish>Test Civic (Shared Technologies)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#25216;&#34899;&#12398;&#20849;&#26377;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

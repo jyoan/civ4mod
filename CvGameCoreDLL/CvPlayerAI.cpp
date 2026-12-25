@@ -4289,7 +4289,7 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAs
 													{
 														if (isWorldWonderClass((BuildingClassTypes)iJ))
 														{
-															if (!(GC.getGameINLINE().isBuildingClassMaxedOut((BuildingClassTypes)iJ)))
+															if (!isWorldWonderMaxedOut((BuildingClassTypes)iJ, 0))	// WonderReplica of the traits (changed by Trait Workshop)
 															{
 																bEnablesWonder = true;
 

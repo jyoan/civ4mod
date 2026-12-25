@@ -80,10 +80,10 @@ public:
 	DenialTypes AI_mapTrade(TeamTypes eTeam) const;
 
 	int AI_vassalTradeVal(TeamTypes eTeam) const;
-	DenialTypes AI_vassalTrade(TeamTypes eTeam) const;
+	DenialTypes AI_vassalTrade(TeamTypes eTeam, int iPowerMultiplier = 100, bool bSubmission = false) const;	// iPowerMultiplier and bSubmission: Submission of the traits (added by Trait Workshop)
 
 	int AI_surrenderTradeVal(TeamTypes eTeam) const;
-	DenialTypes AI_surrenderTrade(TeamTypes eTeam, int iPowerMultiplier = 100) const;
+	DenialTypes AI_surrenderTrade(TeamTypes eTeam, int iPowerMultiplier = 100, bool bSubmission = false) const;	// bSubmission: in peace, Submission of the traits (added by Trait Workshop)
 
 	int AI_makePeaceTradeVal(TeamTypes ePeaceTeam, TeamTypes eTeam) const;
 	DenialTypes AI_makePeaceTrade(TeamTypes ePeaceTeam, TeamTypes eTeam) const;
@@ -203,6 +203,7 @@ protected:
 	void AI_doCounter();
 	void AI_doWar();
 	void AI_doIndependenceWar();	// added by Trait Workshop
+	void AI_doSubmission();	// added by Trait Workshop: Submission of the traits (CvWarDiplomacy.cpp)
 
 
 	// added so under cheat mode we can call protected functions for testing

@@ -724,6 +724,14 @@ public:
 	bool isClaimLastReligion() const;				// bClaimLastReligion of the traits (added by Trait Workshop)
 	bool canClaimLastReligion() const;
 	void claimLastReligion(ReligionTypes eSlotReligion);
+	// WonderReplica of the traits (added by Trait Workshop, CvWonderReplica.cpp)
+	bool isWonderReplicaDefeatedOnly() const;
+	bool hasDefeatedPlayer(PlayerTypes ePlayer) const;
+	bool canReplicateWonder(BuildingClassTypes eBuildingClass) const;	// Exposed to Python
+	bool isWorldWonderMaxedOut(BuildingClassTypes eBuildingClass, int iMaking) const;
+	bool isWonderReplica(BuildingTypes eBuilding) const;	// Exposed to Python
+	int getWonderReplicaCostModifier(BuildingTypes eBuilding) const;
+	int getGreatPeoplePoolPercent() const;			// iGreatPeoplePoolPercent of the traits (added by Trait Workshop, CvGreatPeople.cpp)
 	int getGreatPeopleHurryGold() const;			// Exposed to Python
 	UnitTypes getGreatPeopleHurryUnit() const;		// Exposed to Python: GreatPeopleHurry of the traits (added by Trait Workshop)
 	int getCityRadiusGreatGeneralRateModifier(const CvPlot* pPlot) const;	// added by Trait Workshop

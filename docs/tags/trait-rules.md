@@ -104,6 +104,19 @@
 - AI: 研究費として効くので、そのまま使う。
 - Python: `CvTraitInfo.getKnownTechCostUnknownModifier()`、`CyPlayer.getKnownTechCostUnknownModifier()`
 
+## `TraitInfo/iTechShare`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-25（ゲーム内は未確認）。出会った文明（チーム）のうち N つが持つ技術を、自動で得る。BtS のプロジェクト「インターネット」の `iTechShare` と同じ仕組みを志向に付けたもの（`CvTeam::updateTechShare`・`getTraitTechShare`）。使う文明は未定（案: プトレマイオス3世。入港した船の書物を写させた）。
+- 判定するのは、だれかが技術を得たとき、新しい文明に出会ったとき、志向を得たとき。前提技術は要らない。
+- 0 は効果なし。複数の志向と、チームの中のプレイヤーでは、いちばん小さい数を使う。インターネットとも、小さいほうを使う。
+- 最初に見つけた文明への特典（無料技術・偉人）は、もうほかの文明が持っている技術なので起きない。
+- AI: そのまま効く。
+- 説明文: `TXT_KEY_PROJECT_TECH_SHARE`（インターネットと同じ文）
+- Python: `CvTraitInfo.getTechShare()`
+- セーブに足したものはない。
+- 検証: `TRAIT_TEST_TECH_SHARE`
+
 ## `TraitInfo/IgnoreTechPrereqs`
 
 - ファイル: `CIV4TraitInfos.xml`

@@ -488,7 +488,7 @@ int CvCityAI::AI_specialistValue(SpecialistTypes eSpecialist, bool bAvoidGrowth,
 
 		if (!isHuman() || AI_isEmphasizeGreatPeople())
 		{
-			int iProgress = getGreatPeopleProgress();
+			int iProgress = getGreatPeoplePoolProgress();	// changed by Trait Workshop: iGreatPeoplePoolPercent of the traits
 			if (iProgress > 0)
 			{
 				int iThreshold = GET_PLAYER(getOwnerINLINE()).greatPeopleThreshold();

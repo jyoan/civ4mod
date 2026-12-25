@@ -3961,6 +3961,42 @@
 		<Japanese>%D1:&#12300;&#12354;&#12394;&#12383;&#12395;&#20181;&#12360;&#12427;&#12398;&#12399;&#12418;&#12358;&#12383;&#12367;&#12373;&#12435;&#12384;&#65281;&#12301;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WONDER_REPLICA</Tag>
+		<English>[SPACE](Copy of a World Wonder: %D1%% production cost)</English>
+		<French>[SPACE](Copy of a World Wonder: %D1%% production cost)</French>
+		<German>[SPACE](Copy of a World Wonder: %D1%% production cost)</German>
+		<Italian>[SPACE](Copy of a World Wonder: %D1%% production cost)</Italian>
+		<Spanish>[SPACE](Copy of a World Wonder: %D1%% production cost)</Spanish>
+		<Japanese>[SPACE]&#65288;&#19990;&#30028;&#36986;&#29987;&#12398;&#35079;&#35069;: &#29983;&#29987;&#12467;&#12473;&#12488;%D1%%&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WONDER_REPLICA_SAME_COST</Tag>
+		<English>[SPACE](Copy of a World Wonder)</English>
+		<French>[SPACE](Copy of a World Wonder)</French>
+		<German>[SPACE](Copy of a World Wonder)</German>
+		<Italian>[SPACE](Copy of a World Wonder)</Italian>
+		<Spanish>[SPACE](Copy of a World Wonder)</Spanish>
+		<Japanese>[SPACE]&#65288;&#19990;&#30028;&#36986;&#29987;&#12398;&#35079;&#35069;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_GREAT_PEOPLE_POOL_CITY</Tag>
+		<English>The [ICON_GREATPEOPLE] points of this city go to the capital, %s1_CityName</English>
+		<French>The [ICON_GREATPEOPLE] points of this city go to the capital, %s1_CityName</French>
+		<German>The [ICON_GREATPEOPLE] points of this city go to the capital, %s1_CityName</German>
+		<Italian>The [ICON_GREATPEOPLE] points of this city go to the capital, %s1_CityName</Italian>
+		<Spanish>The [ICON_GREATPEOPLE] points of this city go to the capital, %s1_CityName</Spanish>
+		<Japanese>&#12371;&#12398;&#37117;&#24066;&#12398;[ICON_GREATPEOPLE]&#12509;&#12452;&#12531;&#12488;&#12399;&#12289;&#39318;&#37117;&#12398;%s1_CityName&#12395;&#38598;&#12414;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_GREAT_PEOPLE_POOL_CAPITAL</Tag>
+		<English>%D1[ICON_GREATPEOPLE] per turn from the other cities</English>
+		<French>%D1[ICON_GREATPEOPLE] per turn from the other cities</French>
+		<German>%D1[ICON_GREATPEOPLE] per turn from the other cities</German>
+		<Italian>%D1[ICON_GREATPEOPLE] per turn from the other cities</Italian>
+		<Spanish>%D1[ICON_GREATPEOPLE] per turn from the other cities</Spanish>
+		<Japanese>&#12411;&#12363;&#12398;&#37117;&#24066;&#12363;&#12425;&#12289;&#27598;&#12479;&#12540;&#12531;%D1[ICON_GREATPEOPLE]</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MISC_ATTITUDE_MARRIAGE</Tag>
 		<English>%D1: Our houses are joined by marriage</English>
 		<French>%D1: Our houses are joined by marriage</French>

@@ -151,6 +151,26 @@ static void appendVassalLoyaltyLines(CvWStringBuffer& szHelpString, const CvTrai
 	appendTraitValueLine(szHelpString, bAll ? "TXT_KEY_TRAIT_VASSAL_ATTITUDE" : "TXT_KEY_TRAIT_COLONY_ATTITUDE", kTrait.getVassalLoyaltyAttitude());
 }
 
+// Submission (added by Trait Workshop): the capitulation of the AI
+static void appendSubmissionLines(CvWStringBuffer& szHelpString, const CvTraitInfo& kTrait)
+{
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_SUBMISSION_BEFORE_WAR", kTrait.isSubmissionBeforeWar());
+	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_SUBMISSION_POWER", kTrait.getSubmissionPowerModifier());
+}
+
+// WonderReplica (added by Trait Workshop): the wonders that can be built once more, then their cost
+static void appendWonderReplicaLines(CvWStringBuffer& szHelpString, const CvTraitInfo& kTrait)
+{
+	if (kTrait.isWonderReplica())
+	{
+		appendTraitLine(szHelpString, gDLL->getText(kTrait.isWonderReplicaDefeatedOnly() ? "TXT_KEY_TRAIT_WONDER_REPLICA_DEFEATED" : "TXT_KEY_TRAIT_WONDER_REPLICA"));
+		if (kTrait.getWonderReplicaCostModifier() != 0)
+		{
+			appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_WONDER_REPLICA_COST", kTrait.getWonderReplicaCostModifier()));
+		}
+	}
+}
+
 // A name that links to its Civilopedia page (added by Trait Workshop)
 CvWString getLinkText(const wchar* szName)
 {
@@ -669,6 +689,7 @@ void CvGameTextMgr::parseTraitCityFoundingEffects(CvWStringBuffer& szHelpString,
 		}
 	}
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_UNKNOWN_TECH_COST", kTrait.getKnownTechCostUnknownModifier());
+	appendTraitValueLine(szHelpString, "TXT_KEY_PROJECT_TECH_SHARE", kTrait.getTechShare());	// iTechShare (added by Trait Workshop): the text of the Internet
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_IGNORE_TECH_PREREQS", kTrait.getIgnoreTechPrereqEras());
 
 	// IgnoreTechPrereqs/Techs (added by Trait Workshop)
@@ -920,6 +941,7 @@ void CvGameTextMgr::parseTraitTerritoryEffects(CvWStringBuffer& szHelpString, Tr
 	// SplitEmpire and VassalLoyalty (added by Trait Workshop)
 	appendSplitEmpireLines(szHelpString, kTrait);
 	appendVassalLoyaltyLines(szHelpString, kTrait);
+	appendSubmissionLines(szHelpString, kTrait);	// added by Trait Workshop
 
 	// iTributeDemandTurns (added by Trait Workshop)
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_TRIBUTE_DEMAND_TURNS", kTrait.getTributeDemandTurns());
@@ -1266,6 +1288,8 @@ void CvGameTextMgr::parseTraitEconomyEffects(CvWStringBuffer& szHelpString, Trai
 			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_NATIONAL_WONDER_MAX", getLinkText(GC.getBuildingClassInfo((BuildingClassTypes)iI).getDescription()).GetCString(), std::max(0, GC.getBuildingClassInfo((BuildingClassTypes)iI).getMaxPlayerInstances() + kTrait.getNationalWonderMaxChange(iI))));
 		}
 	}
+	appendWonderReplicaLines(szHelpString, kTrait);	// added by Trait Workshop
+	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_GREAT_PEOPLE_POOL", kTrait.getGreatPeoplePoolPercent());	// added by Trait Workshop
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_WONDER_GREAT_PEOPLE_TURNS", kTrait.getWonderGreatPeopleTurns());
 	// FeatureConversions (added by Trait Workshop): "Each turn, a Forest in our territory becomes a Jungle (1%)"
 	for (iI = 0; iI < kTrait.getNumFeatureConversions(); ++iI)

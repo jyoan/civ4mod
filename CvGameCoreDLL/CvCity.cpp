@@ -12408,6 +12408,12 @@ void CvCity::doGreatPeople()
 		return;
 	}
 
+	// iGreatPeoplePoolPercent of the traits (added by Trait Workshop): the points go to the capital
+	if (doGreatPeoplePool())
+	{
+		return;
+	}
+
 	changeGreatPeopleProgress(getGreatPeopleRate());
 
 	for (int iI = 0; iI < GC.getNumUnitInfos(); iI++)

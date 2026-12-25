@@ -3162,6 +3162,38 @@
 				<iAttitude>3</iAttitude>
 			</VassalLoyalty>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_WONDER_REPLICA</Type>
+			<Description>TXT_KEY_TRAIT_TEST_WONDER_REPLICA</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_WONDER_REPLICA_SHORT</ShortDescription>
+			<WonderReplica>
+				<iCostModifier>50</iCostModifier>
+			</WonderReplica>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_SUBMISSION</Type>
+			<Description>TXT_KEY_TRAIT_TEST_SUBMISSION</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_SUBMISSION_SHORT</ShortDescription>
+			<Abilities>
+				<bVassalStateTrading>1</bVassalStateTrading>
+			</Abilities>
+			<Submission>
+				<bBeforeWar>1</bBeforeWar>
+				<iPowerModifier>100</iPowerModifier>
+			</Submission>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_GREAT_PEOPLE_POOL</Type>
+			<Description>TXT_KEY_TRAIT_TEST_GREAT_PEOPLE_POOL</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_GREAT_PEOPLE_POOL_SHORT</ShortDescription>
+			<iGreatPeoplePoolPercent>100</iGreatPeoplePoolPercent>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_TECH_SHARE</Type>
+			<Description>TXT_KEY_TRAIT_TEST_TECH_SHARE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_TECH_SHARE_SHORT</ShortDescription>
+			<iTechShare>2</iTechShare>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
 			<Type>TRAIT_BUSHIDO</Type>

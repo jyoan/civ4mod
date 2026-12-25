@@ -327,6 +327,30 @@ This node keeps the vassals of the player from leaving by themselves. Write it i
 </VassalLoyalty>
 ```
 
+### TraitInfo/Submission (v3)
+
+This node changes when an AI capitulates. In the base game an AI capitulates only during a war. In peace its attitude decides whether it becomes a vassal.
+
+| Tag | Meaning |
+|---|---|
+| `bBeforeWar` | The player can demand "Capitulation" from an AI in a trade in peace too. The attitude of the AI does not matter, only the difference in power. |
+| `iPowerModifier` | When an AI decides whether to capitulate or to become a vassal, the power of the player counts this many percent higher. It also works for a capitulation during a war and for the voluntary vassals of peace. |
+
+- In peace an AI capitulates if 1.4 times its power is at most the average of all civilizations, and at most two thirds of the power of the player. The power of the player counts half if it cannot attack the AI by land.
+- An AI that is too far away refuses, and so does one whose wars or peace treaties do not fit. This is the same as for the vassals of the base game.
+- An AI that capitulates is the same as a vassal that capitulated in a war.
+- As in the base game, vassals need Feudalism. To use the node from the start, write `bVassalStateTrading` of `Abilities` too.
+- **AI:** an AI that plans a war against another AI demands its capitulation before it declares war, and drops the war if the other accepts. It does not ask a human.
+- The text shows a line for each tag.
+- Python: `CvTraitInfo.isSubmissionBeforeWar()`, `getSubmissionPowerModifier()`, `CyTeam.isSubmissionBeforeWar()`.
+
+```xml
+<Submission>
+	<bBeforeWar>1</bBeforeWar>
+	<iPowerModifier>50</iPowerModifier>
+</Submission>
+```
+
 ### TraitInfo/iTributeDemandTurns
 
 - Value: int (turns).

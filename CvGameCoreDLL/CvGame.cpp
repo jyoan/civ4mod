@@ -5073,6 +5073,11 @@ void CvGame::incrementBuildingClassCreatedCount(BuildingClassTypes eIndex)
 {
 	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
 	FAssertMsg(eIndex < GC.getNumBuildingClassInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
+	// a copy of a world wonder is not counted (WonderReplica of the traits, added by Trait Workshop)
+	if (isBuildingClassMaxedOut(eIndex))
+	{
+		return;
+	}
 	m_paiBuildingClassCreatedCount[eIndex]++;
 }
 

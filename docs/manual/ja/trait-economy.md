@@ -348,6 +348,22 @@
 </GreatPeopleHurry>
 ```
 
+### TraitInfo/iGreatPeoplePoolPercent（v3）
+
+- 値: 整数（%）。複数の志向は合計。
+- 首都以外の都市の偉人ポイントの N% が、毎ターン首都に集まる。偉人は首都で生まれる。元のゲームでは、都市ごとに別々にたまる。
+- 偉人の種類ごとのポイントも集まるので、生まれる偉人の種類は、国じゅうの専門家と世界遺産で決まる。
+- 100 未満のとき、残りのポイントは消える。
+- 国家叙事詩など都市の偉人率は、その都市のポイントにだけかかる。
+- 首都がない間は、元のゲームと同じく都市ごとにたまる。
+- 都市画面の偉人のバーは、どの都市でも首都のバーの中身になる。首都のターン数には、ほかの都市の分も入る。
+- **AI:** 専門家を選ぶとき、首都のバーの中身を見る。
+- Python: `CvTraitInfo.getGreatPeoplePoolPercent()`、`CyCity.getGreatPeoplePoolProgress()`、`getGreatPeopleBarRate()`。
+
+```xml
+<iGreatPeoplePoolPercent>100</iGreatPeoplePoolPercent>
+```
+
 ### TraitInfo/bUnsettleGreatPeople、UnsettleSpecialists
 
 - `bUnsettleGreatPeople`: 真偽。都市に定住した偉人をユニットに戻せる。

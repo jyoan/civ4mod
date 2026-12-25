@@ -2542,12 +2542,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_SPLIT_SAME_AREA</Tag>
-		<English>Can choose any city except the capital and grant it independence as a vassal, also on the landmass of the capital</English>
-		<French>Can choose any city except the capital and grant it independence as a vassal, also on the landmass of the capital</French>
-		<German>Can choose any city except the capital and grant it independence as a vassal, also on the landmass of the capital</German>
-		<Italian>Can choose any city except the capital and grant it independence as a vassal, also on the landmass of the capital</Italian>
-		<Spanish>Can choose any city except the capital and grant it independence as a vassal, also on the landmass of the capital</Spanish>
-		<Japanese>&#39318;&#37117;&#20197;&#22806;&#12398;&#22909;&#12365;&#12394;&#37117;&#24066;&#12434;&#36984;&#12435;&#12391;&#12289;&#23646;&#22269;&#12392;&#12375;&#12390;&#29420;&#31435;&#12373;&#12379;&#12425;&#12428;&#12427;&#65288;&#39318;&#37117;&#12392;&#21516;&#12376;&#22823;&#38520;&#12391;&#12418;&#65289;</Japanese>
+		<English>[ICON_BULLET]Can choose any city except the capital and grant it independence as a vassal, also on the landmass of the capital</English>
+		<French>[ICON_BULLET]Can choose any city except the capital and grant it independence as a vassal, also on the landmass of the capital</French>
+		<German>[ICON_BULLET]Can choose any city except the capital and grant it independence as a vassal, also on the landmass of the capital</German>
+		<Italian>[ICON_BULLET]Can choose any city except the capital and grant it independence as a vassal, also on the landmass of the capital</Italian>
+		<Spanish>[ICON_BULLET]Can choose any city except the capital and grant it independence as a vassal, also on the landmass of the capital</Spanish>
+		<Japanese>[ICON_BULLET]&#39318;&#37117;&#20197;&#22806;&#12398;&#22909;&#12365;&#12394;&#37117;&#24066;&#12434;&#36984;&#12435;&#12391;&#12289;&#23646;&#22269;&#12392;&#12375;&#12390;&#29420;&#31435;&#12373;&#12379;&#12425;&#12428;&#12427;&#65288;&#39318;&#37117;&#12392;&#21516;&#12376;&#22823;&#38520;&#12391;&#12418;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_SPLIT_RANGE</Tag>
@@ -2560,66 +2560,120 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_SPLIT_COLONY_AREA</Tag>
-		<English>Can found several colonies on one landmass</English>
-		<French>Can found several colonies on one landmass</French>
-		<German>Can found several colonies on one landmass</German>
-		<Italian>Can found several colonies on one landmass</Italian>
-		<Spanish>Can found several colonies on one landmass</Spanish>
-		<Japanese>1&#12388;&#12398;&#22823;&#38520;&#12395;&#12289;&#26893;&#27665;&#22320;&#12434;&#12356;&#12367;&#12388;&#12418;&#29420;&#31435;&#12373;&#12379;&#12425;&#12428;&#12427;</Japanese>
+		<English>[ICON_BULLET]Can found several colonies on one landmass</English>
+		<French>[ICON_BULLET]Can found several colonies on one landmass</French>
+		<German>[ICON_BULLET]Can found several colonies on one landmass</German>
+		<Italian>[ICON_BULLET]Can found several colonies on one landmass</Italian>
+		<Spanish>[ICON_BULLET]Can found several colonies on one landmass</Spanish>
+		<Japanese>[ICON_BULLET]1&#12388;&#12398;&#22823;&#38520;&#12395;&#12289;&#26893;&#27665;&#22320;&#12434;&#12356;&#12367;&#12388;&#12418;&#29420;&#31435;&#12373;&#12379;&#12425;&#12428;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_SPLIT_MIN_CITIES</Tag>
-		<English>Colonies can be founded with %d1 or more cities</English>
-		<French>Colonies can be founded with %d1 or more cities</French>
-		<German>Colonies can be founded with %d1 or more cities</German>
-		<Italian>Colonies can be founded with %d1 or more cities</Italian>
-		<Spanish>Colonies can be founded with %d1 or more cities</Spanish>
-		<Japanese>&#26893;&#27665;&#22320;&#12434;&#29420;&#31435;&#12373;&#12379;&#12427;&#12398;&#12395;&#24517;&#35201;&#12394;&#37117;&#24066;&#12398;&#25968;: %d1</Japanese>
+		<English>[ICON_BULLET]Colonies can be founded with %d1 or more cities</English>
+		<French>[ICON_BULLET]Colonies can be founded with %d1 or more cities</French>
+		<German>[ICON_BULLET]Colonies can be founded with %d1 or more cities</German>
+		<Italian>[ICON_BULLET]Colonies can be founded with %d1 or more cities</Italian>
+		<Spanish>[ICON_BULLET]Colonies can be founded with %d1 or more cities</Spanish>
+		<Japanese>[ICON_BULLET]&#26893;&#27665;&#22320;&#12434;&#29420;&#31435;&#12373;&#12379;&#12427;&#12398;&#12395;&#24517;&#35201;&#12394;&#37117;&#24066;&#12398;&#25968;: %d1</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_SPLIT_MAX_COLONIES</Tag>
-		<English>At most %d1 colonies at the same time</English>
-		<French>At most %d1 colonies at the same time</French>
-		<German>At most %d1 colonies at the same time</German>
-		<Italian>At most %d1 colonies at the same time</Italian>
-		<Spanish>At most %d1 colonies at the same time</Spanish>
-		<Japanese>&#21516;&#26178;&#12395;&#25345;&#12390;&#12427;&#26893;&#27665;&#22320;&#12398;&#23646;&#22269;&#12399;%d1&#12388;&#12414;&#12391;</Japanese>
+		<English>[ICON_BULLET]At most %d1 colonies at the same time</English>
+		<French>[ICON_BULLET]At most %d1 colonies at the same time</French>
+		<German>[ICON_BULLET]At most %d1 colonies at the same time</German>
+		<Italian>[ICON_BULLET]At most %d1 colonies at the same time</Italian>
+		<Spanish>[ICON_BULLET]At most %d1 colonies at the same time</Spanish>
+		<Japanese>[ICON_BULLET]&#21516;&#26178;&#12395;&#25345;&#12390;&#12427;&#26893;&#27665;&#22320;&#12398;&#23646;&#22269;&#12399;%d1&#12388;&#12414;&#12391;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_VASSAL_NO_INDEPENDENCE</Tag>
-		<English>Vassals cannot become independent by themselves, and AI vassals never refuse a tribute</English>
-		<French>Vassals cannot become independent by themselves, and AI vassals never refuse a tribute</French>
-		<German>Vassals cannot become independent by themselves, and AI vassals never refuse a tribute</German>
-		<Italian>Vassals cannot become independent by themselves, and AI vassals never refuse a tribute</Italian>
-		<Spanish>Vassals cannot become independent by themselves, and AI vassals never refuse a tribute</Spanish>
-		<Japanese>&#23646;&#22269;&#12399;&#33258;&#20998;&#12363;&#12425;&#29420;&#31435;&#12391;&#12365;&#12378;&#12289;AI&#12398;&#23646;&#22269;&#12399;&#36002;&#29289;&#12398;&#35201;&#27714;&#12434;&#26029;&#12425;&#12394;&#12356;</Japanese>
+		<English>[ICON_BULLET]Vassals cannot become independent by themselves, and AI vassals never refuse a tribute</English>
+		<French>[ICON_BULLET]Vassals cannot become independent by themselves, and AI vassals never refuse a tribute</French>
+		<German>[ICON_BULLET]Vassals cannot become independent by themselves, and AI vassals never refuse a tribute</German>
+		<Italian>[ICON_BULLET]Vassals cannot become independent by themselves, and AI vassals never refuse a tribute</Italian>
+		<Spanish>[ICON_BULLET]Vassals cannot become independent by themselves, and AI vassals never refuse a tribute</Spanish>
+		<Japanese>[ICON_BULLET]&#23646;&#22269;&#12399;&#33258;&#20998;&#12363;&#12425;&#29420;&#31435;&#12391;&#12365;&#12378;&#12289;AI&#12398;&#23646;&#22269;&#12399;&#36002;&#29289;&#12398;&#35201;&#27714;&#12434;&#26029;&#12425;&#12394;&#12356;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_COLONY_NO_INDEPENDENCE</Tag>
-		<English>Vassals that were your colonies cannot become independent by themselves, and never refuse a tribute</English>
-		<French>Vassals that were your colonies cannot become independent by themselves, and never refuse a tribute</French>
-		<German>Vassals that were your colonies cannot become independent by themselves, and never refuse a tribute</German>
-		<Italian>Vassals that were your colonies cannot become independent by themselves, and never refuse a tribute</Italian>
-		<Spanish>Vassals that were your colonies cannot become independent by themselves, and never refuse a tribute</Spanish>
-		<Japanese>&#33258;&#22269;&#12398;&#26893;&#27665;&#22320;&#12384;&#12387;&#12383;&#23646;&#22269;&#12399;&#12289;&#33258;&#20998;&#12363;&#12425;&#29420;&#31435;&#12391;&#12365;&#12378;&#12289;&#36002;&#29289;&#12398;&#35201;&#27714;&#12434;&#26029;&#12425;&#12394;&#12356;</Japanese>
+		<English>[ICON_BULLET]Vassals that were your colonies cannot become independent by themselves, and never refuse a tribute</English>
+		<French>[ICON_BULLET]Vassals that were your colonies cannot become independent by themselves, and never refuse a tribute</French>
+		<German>[ICON_BULLET]Vassals that were your colonies cannot become independent by themselves, and never refuse a tribute</German>
+		<Italian>[ICON_BULLET]Vassals that were your colonies cannot become independent by themselves, and never refuse a tribute</Italian>
+		<Spanish>[ICON_BULLET]Vassals that were your colonies cannot become independent by themselves, and never refuse a tribute</Spanish>
+		<Japanese>[ICON_BULLET]&#33258;&#22269;&#12398;&#26893;&#27665;&#22320;&#12384;&#12387;&#12383;&#23646;&#22269;&#12399;&#12289;&#33258;&#20998;&#12363;&#12425;&#29420;&#31435;&#12391;&#12365;&#12378;&#12289;&#36002;&#29289;&#12398;&#35201;&#27714;&#12434;&#26029;&#12425;&#12394;&#12356;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_VASSAL_ATTITUDE</Tag>
-		<English>%D1 attitude of your vassals towards you</English>
-		<French>%D1 attitude of your vassals towards you</French>
-		<German>%D1 attitude of your vassals towards you</German>
-		<Italian>%D1 attitude of your vassals towards you</Italian>
-		<Spanish>%D1 attitude of your vassals towards you</Spanish>
-		<Japanese>&#23646;&#22269;&#12398;&#33258;&#22269;&#12408;&#12398;&#24907;&#24230;%D1</Japanese>
+		<English>[ICON_BULLET]%D1 attitude of your vassals towards you</English>
+		<French>[ICON_BULLET]%D1 attitude of your vassals towards you</French>
+		<German>[ICON_BULLET]%D1 attitude of your vassals towards you</German>
+		<Italian>[ICON_BULLET]%D1 attitude of your vassals towards you</Italian>
+		<Spanish>[ICON_BULLET]%D1 attitude of your vassals towards you</Spanish>
+		<Japanese>[ICON_BULLET]&#23646;&#22269;&#12398;&#33258;&#22269;&#12408;&#12398;&#24907;&#24230;%D1</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_COLONY_ATTITUDE</Tag>
-		<English>%D1 attitude towards you of the vassals that were your colonies</English>
-		<French>%D1 attitude towards you of the vassals that were your colonies</French>
-		<German>%D1 attitude towards you of the vassals that were your colonies</German>
-		<Italian>%D1 attitude towards you of the vassals that were your colonies</Italian>
-		<Spanish>%D1 attitude towards you of the vassals that were your colonies</Spanish>
-		<Japanese>&#33258;&#22269;&#12398;&#26893;&#27665;&#22320;&#12384;&#12387;&#12383;&#23646;&#22269;&#12398;&#12289;&#33258;&#22269;&#12408;&#12398;&#24907;&#24230;%D1</Japanese>
+		<English>[ICON_BULLET]%D1 attitude towards you of the vassals that were your colonies</English>
+		<French>[ICON_BULLET]%D1 attitude towards you of the vassals that were your colonies</French>
+		<German>[ICON_BULLET]%D1 attitude towards you of the vassals that were your colonies</German>
+		<Italian>[ICON_BULLET]%D1 attitude towards you of the vassals that were your colonies</Italian>
+		<Spanish>[ICON_BULLET]%D1 attitude towards you of the vassals that were your colonies</Spanish>
+		<Japanese>[ICON_BULLET]&#33258;&#22269;&#12398;&#26893;&#27665;&#22320;&#12384;&#12387;&#12383;&#23646;&#22269;&#12398;&#12289;&#33258;&#22269;&#12408;&#12398;&#24907;&#24230;%D1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SUBMISSION_BEFORE_WAR</Tag>
+		<English>[ICON_BULLET]Can demand the capitulation of an AI in peace too: its attitude does not matter, only the difference in power</English>
+		<French>[ICON_BULLET]Can demand the capitulation of an AI in peace too: its attitude does not matter, only the difference in power</French>
+		<German>[ICON_BULLET]Can demand the capitulation of an AI in peace too: its attitude does not matter, only the difference in power</German>
+		<Italian>[ICON_BULLET]Can demand the capitulation of an AI in peace too: its attitude does not matter, only the difference in power</Italian>
+		<Spanish>[ICON_BULLET]Can demand the capitulation of an AI in peace too: its attitude does not matter, only the difference in power</Spanish>
+		<Japanese>[ICON_BULLET]&#38283;&#25126;&#21069;&#12391;&#12418;&#12289;AI&#12395;&#38477;&#20239;&#12434;&#27714;&#12417;&#12425;&#12428;&#12427;&#65288;&#24907;&#24230;&#12399;&#38306;&#20418;&#12394;&#12367;&#12289;&#36557;&#20107;&#21147;&#12398;&#24046;&#12391;&#27770;&#12414;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SUBMISSION_POWER</Tag>
+		<English>[ICON_BULLET]%D1%% to your power when an AI decides whether to capitulate or become your vassal</English>
+		<French>[ICON_BULLET]%D1%% to your power when an AI decides whether to capitulate or become your vassal</French>
+		<German>[ICON_BULLET]%D1%% to your power when an AI decides whether to capitulate or become your vassal</German>
+		<Italian>[ICON_BULLET]%D1%% to your power when an AI decides whether to capitulate or become your vassal</Italian>
+		<Spanish>[ICON_BULLET]%D1%% to your power when an AI decides whether to capitulate or become your vassal</Spanish>
+		<Japanese>[ICON_BULLET]AI&#12364;&#38477;&#20239;&#12377;&#12427;&#12363;&#12289;&#23646;&#22269;&#12395;&#12394;&#12427;&#12363;&#12434;&#27770;&#12417;&#12427;&#12392;&#12365;&#12289;&#33258;&#22269;&#12398;&#36557;&#20107;&#21147;%D1%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_WONDER_REPLICA</Tag>
+		<English>[ICON_BULLET]Can build one copy of each world wonder that stands in a city of another civilization (a city you have seen)</English>
+		<French>[ICON_BULLET]Can build one copy of each world wonder that stands in a city of another civilization (a city you have seen)</French>
+		<German>[ICON_BULLET]Can build one copy of each world wonder that stands in a city of another civilization (a city you have seen)</German>
+		<Italian>[ICON_BULLET]Can build one copy of each world wonder that stands in a city of another civilization (a city you have seen)</Italian>
+		<Spanish>[ICON_BULLET]Can build one copy of each world wonder that stands in a city of another civilization (a city you have seen)</Spanish>
+		<Japanese>[ICON_BULLET]&#12411;&#12363;&#12398;&#25991;&#26126;&#12398;&#37117;&#24066;&#12395;&#12354;&#12427;&#19990;&#30028;&#36986;&#29987;&#12434;&#12289;&#33258;&#22269;&#12395;&#12418;1&#12388;&#12378;&#12388;&#24314;&#12390;&#12425;&#12428;&#12427;&#65288;&#12381;&#12398;&#37117;&#24066;&#12434;&#35211;&#12388;&#12369;&#12390;&#12356;&#12427;&#12371;&#12392;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_WONDER_REPLICA_DEFEATED</Tag>
+		<English>[ICON_BULLET]Can build one copy of each world wonder of a defeated civilization: one that is your vassal, or one from which you hold a city (a city you have seen)</English>
+		<French>[ICON_BULLET]Can build one copy of each world wonder of a defeated civilization: one that is your vassal, or one from which you hold a city (a city you have seen)</French>
+		<German>[ICON_BULLET]Can build one copy of each world wonder of a defeated civilization: one that is your vassal, or one from which you hold a city (a city you have seen)</German>
+		<Italian>[ICON_BULLET]Can build one copy of each world wonder of a defeated civilization: one that is your vassal, or one from which you hold a city (a city you have seen)</Italian>
+		<Spanish>[ICON_BULLET]Can build one copy of each world wonder of a defeated civilization: one that is your vassal, or one from which you hold a city (a city you have seen)</Spanish>
+		<Japanese>[ICON_BULLET]&#30772;&#12387;&#12383;&#25991;&#26126;&#65288;&#33258;&#22269;&#12398;&#23646;&#22269;&#12363;&#12289;&#37117;&#24066;&#12434;&#22890;&#12387;&#12383;&#30456;&#25163;&#65289;&#12398;&#19990;&#30028;&#36986;&#29987;&#12434;&#12289;&#33258;&#22269;&#12395;&#12418;1&#12388;&#12378;&#12388;&#24314;&#12390;&#12425;&#12428;&#12427;&#65288;&#12381;&#12398;&#37117;&#24066;&#12434;&#35211;&#12388;&#12369;&#12390;&#12356;&#12427;&#12371;&#12392;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_WONDER_REPLICA_COST</Tag>
+		<English>%D1%% production cost of the copies</English>
+		<French>%D1%% production cost of the copies</French>
+		<German>%D1%% production cost of the copies</German>
+		<Italian>%D1%% production cost of the copies</Italian>
+		<Spanish>%D1%% production cost of the copies</Spanish>
+		<Japanese>&#35079;&#35069;&#12398;&#29983;&#29987;&#12467;&#12473;&#12488;%D1%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_GREAT_PEOPLE_POOL</Tag>
+		<English>[ICON_BULLET]%d1%% of the [ICON_GREATPEOPLE] points of the other cities go to the capital, where the great people are born</English>
+		<French>[ICON_BULLET]%d1%% of the [ICON_GREATPEOPLE] points of the other cities go to the capital, where the great people are born</French>
+		<German>[ICON_BULLET]%d1%% of the [ICON_GREATPEOPLE] points of the other cities go to the capital, where the great people are born</German>
+		<Italian>[ICON_BULLET]%d1%% of the [ICON_GREATPEOPLE] points of the other cities go to the capital, where the great people are born</Italian>
+		<Spanish>[ICON_BULLET]%d1%% of the [ICON_GREATPEOPLE] points of the other cities go to the capital, where the great people are born</Spanish>
+		<Japanese>[ICON_BULLET]&#12411;&#12363;&#12398;&#37117;&#24066;&#12398;[ICON_GREATPEOPLE]&#12509;&#12452;&#12531;&#12488;&#12398;%d1%%&#12364;&#39318;&#37117;&#12395;&#38598;&#12414;&#12427;&#65288;&#20553;&#20154;&#12399;&#39318;&#37117;&#12391;&#29983;&#12414;&#12428;&#12427;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_PERSONAL_UNION_JOINED</Tag>

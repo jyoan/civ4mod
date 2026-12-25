@@ -233,6 +233,31 @@
 </NationalWonderMaxChanges>
 ```
 
+### TraitInfo/WonderReplica（v3）
+
+ほかの文明の都市にある世界遺産を、自国にも 1 つずつ建てられるノードです。元のゲームでは、世界遺産は世界に 1 つだけです。
+
+| タグ | 意味 |
+|---|---|
+| `iCostModifier` | 複製の生産コスト（%）。50 なら 1.5 倍。省略すると原本と同じ。 |
+| `bDefeatedOnly` | 1 なら、破った文明の遺産だけ。破った文明とは、自国の属国か、自国がその文明の都市を奪って持っている相手。 |
+
+- 中のタグを書かずに `<WonderReplica/>` だけでも働きます。
+- 原本のある都市を、自分のチームが見つけている必要があります。技術や地形など、ほかの条件は元のゲームのままです。
+- 原本が都市ごとなくなった遺産は建てられません。使徒座聖堂と国連も建てられません。
+- 複製は原本と同じ建物です。無料の技術や黄金時代など、完成したときの効果も起きます。
+- 遺産競争に負けても、その都市を見つけていれば、生産はゴールドにならずに複製として続きます。
+- **AI:** 同じ条件で複製を建てます。
+- 建物の説明に「世界遺産の複製」と出ます。
+- Python: `CvTraitInfo.isWonderReplica()`・`getWonderReplicaCostModifier()`・`isWonderReplicaDefeatedOnly()`、`CyPlayer.canReplicateWonder(eBuildingClass)`・`isWonderReplica(eBuilding)`。
+
+```xml
+<WonderReplica>
+	<iCostModifier>50</iCostModifier>
+	<bDefeatedOnly>1</bDefeatedOnly>
+</WonderReplica>
+```
+
 ## 都市の条件ごとの効果（v2）
 
 ### TraitInfo/CityEffects

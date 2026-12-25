@@ -5673,6 +5673,13 @@ public:
 	bool isVassalLoyaltyAll() const;				// Exposed to Python: VassalLoyalty/bAllVassals (added by Trait Workshop)
 	bool isVassalNoIndependence() const;			// Exposed to Python: VassalLoyalty/bNoIndependence
 	int getVassalLoyaltyAttitude() const;			// Exposed to Python: VassalLoyalty/iAttitude
+	bool isSubmissionBeforeWar() const;				// Exposed to Python: Submission/bBeforeWar (added by Trait Workshop)
+	int getSubmissionPowerModifier() const;			// Exposed to Python: Submission/iPowerModifier
+	bool isWonderReplica() const;					// Exposed to Python: WonderReplica is there (added by Trait Workshop)
+	int getWonderReplicaCostModifier() const;		// Exposed to Python: WonderReplica/iCostModifier
+	bool isWonderReplicaDefeatedOnly() const;		// Exposed to Python: WonderReplica/bDefeatedOnly
+	int getGreatPeoplePoolPercent() const;			// Exposed to Python: iGreatPeoplePoolPercent (added by Trait Workshop)
+	int getTechShare() const;						// Exposed to Python: iTechShare (added by Trait Workshop)
 	int getTributeDemandTurns() const;				// Exposed to Python: iTributeDemandTurns (added by Trait Workshop)
 	int getNonAggressionTurns() const;				// Exposed to Python: iNonAggressionTurns (added by Trait Workshop)
 	bool isProvokeWar() const;						// Exposed to Python: ProvokeWar/bProvokeWar (added by Trait Workshop)
@@ -6269,6 +6276,13 @@ protected:
 	bool m_bVassalLoyaltyAll;				// VassalLoyalty (added by Trait Workshop)
 	bool m_bVassalNoIndependence;
 	int m_iVassalLoyaltyAttitude;
+	bool m_bSubmissionBeforeWar;			// Submission (added by Trait Workshop)
+	int m_iSubmissionPowerModifier;
+	bool m_bWonderReplica;					// WonderReplica (added by Trait Workshop)
+	int m_iWonderReplicaCostModifier;
+	bool m_bWonderReplicaDefeatedOnly;
+	int m_iGreatPeoplePoolPercent;			// added by Trait Workshop
+	int m_iTechShare;						// added by Trait Workshop
 	int m_iTributeDemandTurns;				// added by Trait Workshop
 	int m_iNonAggressionTurns;				// added by Trait Workshop
 	bool m_bProvokeWar;						// added by Trait Workshop

@@ -516,6 +516,24 @@
   - `CyPlayer.getGreatPeopleHurryGold()`・`getGreatPeopleHurryUnit()`（-1 は割合）
   - `CyCity.getTotalGreatPeopleUnitProgress()`・`getGreatPeopleHurryPoints()`・`getGreatPeopleHurryCost()`・`canHurryGreatPeople()`・`hurryGreatPeople()`（最後は全員のコンピューターで呼ぶこと）
 
+## `TraitInfo/iGreatPeoplePoolPercent`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-25（ゲーム内は未確認）。首都以外の都市の偉人ポイントの N% が、首都の偉人のバーに集まる。BtS では都市ごとに別々にたまる。コードは `CvGreatPeople.cpp`。使う文明は未定（案: 武則天の科挙）。
+- 毎ターン、首都以外の都市は自分のバーに足す代わりに、首都のバーに足す（`CvCity::doGreatPeoplePool`。`doGreatPeople` から）。偉人の種類ごとのポイントも同じ割合で移るので、生まれる偉人の抽選は全国の専門家と遺産で決まる。
+- その都市にすでにたまっていたポイントも、次のターンに移る。100 未満のときの残りは消える。
+- 都市ごとの偉人率（国家叙事詩など）は、その都市のポイントにだけかかる。
+- 首都のターンのあとに届いたポイントで必要数を超えたときは、次のターンに生まれる。首都が暴動中なら、たまるだけで生まれない。暴動中の都市からは届かない。
+- 首都がない間は、BtS と同じく都市ごとにたまる。遷都すると、新しい首都に集まる（前の首都のバーのポイントも移る）。
+- `iWonderGreatPeopleTurns` など都市に直接足したポイントも、次のターンに首都に移る。`GreatPeopleHurry` は首都でだけ意味がある。
+- 複数の志向は合計。
+- 画面: 偉人のバーは、首都のバーの中身を表示する（`CvCity::getGreatPeoplePoolProgress`）。首都の伸びとターン数は、ほかの都市の分も入れる（`getGreatPeopleBarRate`）。バーのマウスオーバーに `TXT_KEY_MISC_GREAT_PEOPLE_POOL_CITY`・`_CAPITAL`。内政アドバイザーのターン数も同じ（`CvDomesticAdvisor.py`）。
+- AI: 専門家の価値で、首都のバーの中身を見る（`AI_specialistValue`）。
+- 説明文: `TXT_KEY_TRAIT_GREAT_PEOPLE_POOL`
+- Python: `CvTraitInfo.getGreatPeoplePoolPercent()`、`CyCity.getGreatPeoplePoolProgress()`・`getGreatPeopleBarRate()`
+- セーブに足したものはない。
+- 検証: `TRAIT_TEST_GREAT_PEOPLE_POOL`
+
 ## `TraitInfo/GoldenAge/UnitClasses`、`GoldenAge/iUnitsChange`
 
 - ファイル: `CIV4TraitInfos.xml`

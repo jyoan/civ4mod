@@ -739,6 +739,12 @@ void CyTeam::assignVassal(int /*TeamTypes*/ eIndex, bool bSurrender)
 	}
 }
 
+// Submission/bBeforeWar of the traits (added by Trait Workshop)
+bool CyTeam::isSubmissionBeforeWar()
+{
+	return m_pTeam ? m_pTeam->isSubmissionBeforeWar() : false;
+}
+
 // VassalLoyalty of the traits of eMaster (added by Trait Workshop)
 bool CyTeam::isVassalNoIndependence(int /*TeamTypes*/ eMaster)
 {
