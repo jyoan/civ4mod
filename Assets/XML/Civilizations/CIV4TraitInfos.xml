@@ -5596,6 +5596,8 @@
 					</FreePromotionUnitClasses>
 				</FreePromotionSet>
 			</FreePromotionSets>
+			<!-- (added by Trait Workshop) lakes around the starting plot -->
+			<PyOnGameStart>addStartLakes(pPlayer, 2)</PyOnGameStart>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_DECLARATION_OF_INDEPENDENCE</Type>
@@ -7054,6 +7056,21 @@
 					<iHealth>1</iHealth>
 				</CapitalBuildingEffect>
 			</CapitalBuildingEffects>
+		</TraitInfo>
+		<!-- (added by Trait Workshop) the other side of TRAIT_PERSONAL_UNION: Charles V leads, Charles I of Spain joins -->
+		<TraitInfo>
+			<Type>TRAIT_PERSONAL_UNION_SPAIN</Type>
+			<Description>TXT_KEY_TRAIT_PERSONAL_UNION_NAME</Description>
+			<ShortDescription>TXT_KEY_TRAIT_PERSONAL_UNION_SHORT</ShortDescription>
+			<PersonalUnion>
+				<CivilizationType>CIVILIZATION_SPAIN</CivilizationType>
+				<LeaderType>LEADER_CHARLES_I</LeaderType>
+				<iRange>10</iRange>
+				<iMinRange>6</iMinRange>
+				<bPlayBoth>1</bPlayBoth>
+				<bShareGold>1</bShareGold>
+				<bShareBonuses>1</bShareBonuses>
+			</PersonalUnion>
 		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

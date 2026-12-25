@@ -213,7 +213,7 @@
 | マリア・テレジア | 国母（短縮名も同じ。2026-12-24）: 態度が親密になった AI から、その指導者と文明の基本志向のうち、持っていないものを 1 つ得る（1 人の AI につき 1 回。失わない） | `TraitGain/OnFriendly`（`bAll` 0） | 実装済み、ゲームで未確認 `TRAIT_MOTHER_OF_THE_REALM` |
 | ミノア（文明。2026-12-24 に追加） | 宮殿の倉（短縮名「倉」）: 毎ターン、交易網でつながった都市の余った食料の 30% を、飢えている都市へ、残りを成長できる都市へ小さい順に送る。次の市民が怒る都市からは 100% を送る | `FoodSharing`（`iPercent` 30、`iCappedPercent` 100） | 実装済み、ゲームで未確認 `TRAIT_PALACE_STORES` |
 | ミノス | 迷宮と貢ぎ物（短縮名「迷宮」。2026-12-24）: 宣戦されると国土が迷宮になる（交戦中の敵はタイルの間の壁を越えられない。内側の辺の 25% は開いたまま、外周は 6 本に 1 本が門）。優勢のまま講和すると、9 ターンごとに 3 回、相手のいちばん大きい都市の人口 1 が首都に移る | `PyOnWarDeclared`（`raiseLabyrinth(pPlayer, bAggressor, 25, 6)`）、`PeaceTribute`（`iTurns` 9、`iPayments` 3、`iPopulation` 1、`iMinWarSuccess` 10） | 実装済み、ゲームで未確認 `TRAIT_LABYRINTH_AND_TRIBUTE` |
-| マウイ（ハワイの 2 人目。2026-12-24 に追加） | 神の釣り針（短縮名「釣り針」）: 船に乗った開拓者が、外洋で都市を建てられる（そのタイルが平原の丘陵の島になり、まわりの外洋が近海になる）。海に面していない陸には、都市を建てられない。都市を建てると、そばの海に魚・蟹・貝のうち 2 種類の資源が湧き、1 つには漁船が付く | `SeaCities`（`bFoundInOcean`、`IslandTerrain` 平原、`bIslandHills`、`bNoInlandCities`）、`PyOnCityFounded`（`addCityBonuses(pCity, [...], 2, 'IMPROVEMENT_FISHING_BOATS', 1)`） | 実装済み、ゲームで未確認 `TRAIT_FISHHOOK_OF_MAUI` |
+| マウイ（ハワイの 2 人目。2026-12-24 に追加） | 神の釣り針（短縮名「釣り針」）: 船に乗った開拓者が、外洋で都市を建てられる（そのタイルが平原の丘陵の島になり、まわりの外洋が近海になる）。海に面していない陸には、都市を建てられない。都市を建てると、そばの海に魚・蟹・貝のうち 2 種類の資源が湧き、1 つには漁船が付く | `SeaCities`（`bFoundInOcean`、`IslandTerrain` 平原、`bIslandHills`、`bNoInlandCities`）、`PyOnCityFounded`（`addCityBonuses(pCity, [...], 2, 'IMPROVEMENT_FISHING_BOATS', 1)`） | 実装済み、ゲームで確認（2026-12-26） `TRAIT_FISHHOOK_OF_MAUI` |
 | 北条時宗（日本の 3 人目。2026-12-24 に追加） | 神風: ほかの文明に宣戦された戦争で、積み荷も入れて 3 ユニット以上の敵の艦隊が領海に入ると、そのそばに台風が現れる（3 ターン、1 つの戦争に 2 回まで）。台風は自分で動いて敵の船を追い、毎ターン、隣の敵すべてに平均 30 のダメージ。全戦闘ユニットに昇進「異国警固」（海に面した陸と近海の船で戦闘力 +15%） | `PyOnTurnStart`（`summonAtEnemyFleet(pPlayer, eTrait, 'UNITCLASS_TYPHOON', 3, 2, 3)`）、`FreePromotionSets`（`PROMOTION_COASTAL_GUARD`: `ConditionalCombat/iCoastal` 15） | 実装済み、ゲームで未確認 `TRAIT_DIVINE_WIND` |
 | 織田信長（日本の 4 人目。2026-12-25 に追加） | 比叡山焼き討ち（短縮名「焼討」）: 聖都を征服すると、その宗教を世界から消し去れる（人間は選ぶ。AI は必ず）。信仰・宗教の建造物・宣教師・使徒宮殿が失われ、二度と創始されない。破壊した建造物 1 つにつき金 +10。国教にしていた文明は 1 ターンの無政府状態、態度 -3。固有プロジェクト「聖都焼き討ち」で、すでに持っている聖都の宗教も消せる。自分は国教を持てない | `PyOnCityAcquired`（`offerReligionErasure`）、`Religion/bNoStateReligion`、`PROJECT_BURN_HOLY_CITY`（`bPrereqHolyCity`、`eraseHolyCityReligions`） | 実装済み、ゲームで未確認 `TRAIT_BURNING_OF_HIEI` |
 | グロティウス（オランダの 2 人目。2026-12-25 に追加） | 戦争と平和の法（短縮名「国際法」）: 大義のある戦争（正戦）で、全戦闘ユニットの戦闘力が大義 1 つにつき +10%（最大 +30%）、厭戦感情の不幸なし、宣戦しても相手の友好国に嫌われない。大義は防衛・回復・懲罰。存在するすべての文明に出会うと、世界遺産「平和宮」を建てられ、国際会議の議長として、全員を縛る法を約 10 ターンごとに 1 つ定めるか廃止するよう提案できる | `JustWar`、`FreePromotionSets`（`PROMOTION_JUST_WAR`: `ConditionalCombat/iJustWar` 10）、建造物の `PrereqOrTraits`・`bPrereqMetAllCivs`・`DiploVoteType`（`DIPLOVOTE_CONGRESS`） | 実装済み、ゲームで未確認 `TRAIT_LAW_OF_WAR_AND_PEACE` |
@@ -234,6 +234,7 @@
 | バシレイオス2世（ビザンチンの 2 人目。2026-12-25 に追加） | テマ制（短縮名「テマ」）: 要塞が固有の「テマの砦」に替わる。2 タイル以内の味方の防御 +25%・回復 +10%、視界 2 タイル、隣の農場 1 つにつき商業 +1、1 つの都市圏に 1 つまで | 作業の `PrereqOrTraits`・`ReplacedBuild`、施設の `iRange` など | 実装済み、ゲームで未確認 `TRAIT_THEMATA` |
 | エンリケ航海王子（ポルトガルの 2 人目。2026-12-24 に追加） | 岬の向こう（短縮名「岬」）: 自分の船が初めて、首都から決まった距離（地図の最大距離に対する %）に届くたびに、永続の能力を 1 つ得る。ボジャドール岬 15%: 光学を前提技術なしで研究できる。ブランコ岬 25%: 艦船の移動力 +1。ヴェルデ岬 35%: 遠く離れた都市との交易路の収入 +50%。喜望峰 50%: 沿岸の都市の交易路 +1 | `Actions`（`OnFarthestVoyage`、`iVoyagePercent`、`FreeTraits`）、`IgnoreTechPrereqs/Techs`、`iSeaMovesChange` 1、`Regions/iDistantTradeRouteModifier` 50、`iCoastalTradeRoutes` 1 | 実装済み、ゲームで未確認 `TRAIT_BEYOND_THE_CAPE`・`TRAIT_CAPE_*` |
 | カルロス1世（スペインの 2 人目。2026-12-24 に追加） | 同君連合（短縮名「同君」）: 最初の都市を建てると、カール5世の神聖ローマ帝国が 6～10 タイル離れた所に参加し、同じチームになる。人間は、スペインの手番のすぐ後に、神聖ローマの手番も動かす。研究は共同（技術のコストは 2 人のチームと同じ +50%）。首都同士が交易網でつながっている間、国庫と資源も共同で使える。基本志向はない | `PersonalUnion`（`CIVILIZATION_HOLY_ROMAN`・`LEADER_CHARLES_V`・`iRange` 10・`iMinRange` 6・`bPlayBoth`・`bShareGold`・`bShareBonuses`） | 実装済み、ゲームで未確認 `TRAIT_PERSONAL_UNION` |
+| カール5世（神聖ローマの 3 人目。2026-12-26 から選べる） | 同君連合（逆向き）: 最初の都市を建てると、カルロス1世のスペインが同じように参加する。ほかはカルロス1世と同じ | `PersonalUnion`（`CIVILIZATION_SPAIN`・`LEADER_CHARLES_I`） | 実装済み、ゲームで未確認 `TRAIT_PERSONAL_UNION_SPAIN` |
 | フェリペ2世（スペインの 3 人目。2026-12-24 に追加） | 世界では足りない（短縮名「世界」）: 地図を東西に 12 の時間帯に分ける。自分の都市がある時間帯 1 つにつき、首都の生産 +5%・商業 +5%。初めて 12 の時間帯すべてに都市を持つと、黄金時代が 1 回（都市を建てられる陸のない時間帯は、残りすべてに都市があれば数に入る）。開拓者を選ぶと、時間帯が縞模様で見える | `TimeZones`（`iNumZones` 12、`YieldModifiers` 0・5・5）、`Actions`（`OnTimeZones`、`iTimeZones` 12、`iGoldenAgePercent` 100） | 実装済み、ゲームで未確認 `TRAIT_WORLD_NOT_ENOUGH` |
 | サラディン | 共存: 占領した都市に国教が広まり寺院が建つ、建物が残りやすい（+50%）。占領しても人口が減らない（2026-11-28） | `Conquest/bStateReligion`、`Conquest/ReligionBuildings`（寺院）、`Conquest/iBuildingSurviveModifier`、`Conquest/bNoPopulationLoss` | 実装済み `TRAIT_COEXISTENCE` |
 | アラブ（文明） | ベドウィン: 騎乗ユニットが砂漠で移動 2 倍・防御 +25%。砂漠のバイアス。2026-11-19 に追加: 石油がゲーム開始時から見え、石油のバイアス（1 つにつき +50%）、石油のタイルの商業 +2、オアシスのタイルの生産 +1・商業 +1（マリの内向きの砂漠経済と分けて、資源とオアシスに寄せた。数値は仮） | 昇進の `TerrainDoubleMoves`・`TerrainDefenses`、`StartBias/Terrains`、`Reveal/Bonuses`・`StartBias/BonusBiases`・`BonusYieldChanges`（石油）、`FeatureEffects/YieldChangeList`（オアシス） | 実装済み `TRAIT_BEDOUIN`（2026-11-27 に下の行の最後の預言者に替えた。XML に残るが誰も持たない） |
@@ -265,7 +266,7 @@
 | シッティング・ブル | ブラックヒルズの守り（短縮名「黒い丘」。2026-12-24。それまでの「森を育む」はハイアワサへ移した）: 陸上の戦闘ユニットは、自国の領土にいるとき戦闘力 +20%（攻撃でも防御でも） | `FreePromotionSets`（陸の全兵科に `PROMOTION_BLACK_HILLS`。`ConditionalCombat/iInBorders`） | 実装済み、ゲームで未確認 `TRAIT_BLACK_HILLS` |
 | エリザベス | 私掠免状: 外洋に出られる艦（キャラベル船以降。私掠船を除く）が、行動「私掠免状を交付」「私掠免状を返上」で国籍を隠す・戻す（どちらも移動力をすべて使い、1 ターンに 1 回）（2026-11-28 に「フリゲートが国籍を隠す」から替えた） | `FreePromotionSets` で目印の昇進 `PROMOTION_BLUE_WATER`（外洋艦隊）を 12 の艦船のクラスに配る。呪文 `SPELL_ISSUE_LETTERS_OF_MARQUE`（条件は外洋艦隊と `reqNotHasPromotion`）・`SPELL_RETURN_LETTERS_OF_MARQUE` が `PROMOTION_LETTERS_OF_MARQUE`（`bHiddenNationality`）を付け外しし、`PyResult` で `finishMoves`。`Help` | 実装済み、ゲームで確認済み `TRAIT_LETTERS_OF_MARQUE` |
 | チャーチル | ネバーサレンダー（2026-11-28 に「最も輝ける時」から改名。短縮名「不屈」）: 次のどちらかの間は全都市の生産 +15%: 自分に宣戦してきた相手と交戦中（2026-11-28 に「戦時」から変更）、敵の軍事力の合計が自国より上（2026-12-24）。敵の陸上部隊が自国の領土にいる間はさらに +15%（どちらが宣戦した戦争でも。2026-12-24）。航空ユニットに迎撃Ⅰ（2026-11-28） | `ConditionalFreeTraits` の `bDefensiveWar` と `bOutmatched` で `TRAIT_FINEST_HOUR_WAR`、`bInvaded` で `TRAIT_FINEST_HOUR_INVADED`（どちらも `YieldModifiers`）、`FreePromotionSets` で `UNITCOMBAT_AIR` に `PROMOTION_INTERCEPTION1` | 実装済み（2026-12-24 の分はゲームで未確認） `TRAIT_FINEST_HOUR` |
-| ウィリアム3世 | イングランド銀行（短縮名「国債」。2026-12-24）: 国庫がマイナスになっても、支出の 20 ターン分まではストライキが起きない（借金。利子はない。借りた分では買い物できない） | `iDebtTurns` 20 | 実装済み、ゲームで未確認 `TRAIT_BANK_OF_ENGLAND` |
+| ウィリアム3世 | イングランド銀行（短縮名「国債」。2026-12-24）: 国庫がマイナスになっても、支出の 20 ターン分まではストライキが起きない（借金。利子はない。借りた分では買い物できない）。銀行（証券取引所）の生産速度 2 倍（2026-12-26） | `iDebtTurns` 20、建造物の `ProductionTraits`（`BUILDING_BANK`・`BUILDING_ENGLISH_STOCK_EXCHANGE`） | 借金はゲームで確認（2026-12-26） `TRAIT_BANK_OF_ENGLAND` |
 | ハンニバル | アルプス越え: 陸上ユニットが山岳に入れる（山岳でターンを迎えると 20% のダメージ）。敵の領土での回復 +10。山岳のタイルから攻撃すると戦闘力 +50%（奇襲。2026-11-28） | 昇進の `Movement/ImpassablePlotPassages`・`iEnemyHealChange`・`ConditionalCombat/AttackFromTerrains`（`TERRAIN_PEAK`） | 実装済み `TRAIT_ALPS` |
 | ハンニバル | イタリア遠征（短縮名「遠征」。4 つ目の志向。2026-12-12。アルプス越えは相手の土地に山岳がないと効かず弱いので足した）: 本国からの補給なしに 15 年戦い、ローマ兵の装備で再武装した。弓兵・騎乗・白兵戦ユニットは自分の領土の外（敵国でも）でアップグレードできる。自分の領土の外の戦闘で経験値 +1。アップグレードしても経験値が減らない。弓兵・騎乗・白兵戦のアップグレード費 -25%（どこでも）。アップグレードしても移動力が残り、移動力を使い切ったユニットもアップグレードできる。AI も戦地でアップグレードする（`AI_upgrade` が `canUpgrade` を通る） | `UpgradeAnywhereUnitCombats`（`UNITCOMBAT_ARCHER`・`MOUNTED`・`MELEE`、`bExcludeEnemyTerritory` なし）、`iExpOutsideBordersChange` 1、`iMaxExperienceAfterUpgrade` -1、`UnitCombatUpgradeDiscounts` 25（3 兵科）、`bUpgradeKeepMoves`、`bUpgradeWithoutMoves` | 実装済み `TRAIT_ITALIAN_CAMPAIGN` |
 | 大キュロス | 四方世界の王（短縮名「四」。2026-11-26 に寛容王（都市を占領しても人口が減らない。サラディンと印象が重なる）から作り直した）: 都市（蛮族を除く）を占領すると、通常の半分の期間の黄金期。最後の都市を占領して文明を滅ぼすと、通常の期間の黄金期（最後の都市では両方起きる）。黄金期の最中なら延び、次に必要な偉人の数は増えない | `PyOnCityAcquired`・`PyOnPlayerEliminated` の `startGoldenAge`（`getGoldenAgeLength` なのでゲーム速度などの補正が乗る）。Help に手で書く | 実装済み `TRAIT_FOUR_QUARTERS` |
@@ -295,7 +296,7 @@
 | オスマン（文明） | デヴシルメ: 都市を征服すると、その都市で徴兵できるユニットが 1 体と、その都市の国教以外の宗教 1 つにつき 1 体加わる（国教がなければすべての宗教を数える。2026-11-28） | `PyOnCityAcquired`（`createConscripts`・`countCityReligions`） | 実装済み `TRAIT_DEVSHIRME` |
 | ギリシャ（文明） | アゴラ: 専門家 1 人につき、科学者 研究 +1、商人 金 +1、技術者 生産 +1、芸術家 文化 +1、スパイ 諜報 +1、聖職者 商業 +1。定住した偉人はそれぞれ 2 倍 | `SpecialistYieldChanges`、`SpecialistCommerceChanges` | 実装済み `TRAIT_AGORA` |
 | カルタゴ・イギリス・ヴァイキング・日本・ポルトガル・オランダ・スペイン（文明） | 開始位置のバイアス: 沿岸 +100%（2026-11-28 にヴァイキング・日本・ポルトガル・オランダ・スペインを足した） | 文明の `iStartBiasCoastal` | 実装済み、ゲームで確認済み |
-| アステカ（文明。2026-12-25） | 開始位置のバイアス: 都市圏の湖 1 タイルごとに +30% | `iStartBiasLake` | 実装済み、ゲームで未確認 |
+| アステカ（文明。2026-12-25） | 開始位置のバイアス: 都市圏の湖 1 タイルごとに +30%。2026-12-26 から、開始位置の都市圏に湖が 2 タイル以上あることも保証（足りない分は湖にする。バイアスだけでは湖のない所から始まった） | `iStartBiasLake`、`TRAIT_HUMAN_SACRIFICE` の `PyOnGameStart`（`addStartLakes(pPlayer, 2)`） | ゲームで確認（2026-12-26） |
 | シュメール（文明） | 両河の間: タイルの川の辺 1 本につき商業 +1、3 本で食料 +1。開始位置のバイアス 川沿い +100%（文明に直接） | `Water/RiverEdgeYieldPercents`（商業 100・食料 34）、文明の `iStartBiasRiver` | 実装済み `TRAIT_MESOPOTAMIA`（バイアスはゲームで確認済み） |
 | アレクサンドロス | コスモポリタニズム（2026-12-24 に「オリエンタリズム」から改名。短縮名「世界市民」）: 都市を征服すると、奪った相手の文明の固有ユニット・固有建造物を学ぶ。既存の建物も建て替え（立地の条件は見ない）、作りかけのハンマーも引き継ぐ。今いるユニットはそのまま。2026-12-25 から、相手が属国になったとき（降伏・自発的・独立させた植民地）も学び、自国の固有や先に学んだ固有と並べて使う（オデオンと球技場を同じ都市に建てられる） | `Conquest/bLearnUniqueUnits`・`bLearnUniqueBuildings`・`bLearnFromVassals`・`bStackUniques` | 実装済み。征服で学ぶところはゲームで確認済み、属国と並べて使うのは未確認 `TRAIT_ORIENTALISM` |
 | イギリス（文明） | 日の沈まぬ帝国: 海外（首都と別の地域）で戦うユニットの戦闘力 +15%。艦船の移動力 +1。艦船の生産 +25%、艦船に戦闘術Ⅰ（2026-11-28。作業船は兵科がないので対象外） | 昇進の `ConditionalCombat/iOverseas`（全戦闘ユニット）、BtS の昇進の `iMovesChange`（海洋）、`UnitCombatProductionModifiers`（海洋）、`FreePromotionSets`（`PROMOTION_COMBAT1`） | 実装済み、ゲームで確認済み `TRAIT_SUN_NEVER_SETS` |
@@ -836,6 +837,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
   - 志向「イングランド銀行」（短縮名「国債」）: `iDebtTurns` 20。ターン数はゲーム速度では変わらない
   - AI の性格はヴィレム1世の複製。好きな社会制度は代議制（権利の章典。国債の利子は議会の定めた税で保証された）、フレーバーは金 5・軍事 2、`UNITAI_ASSAULT_SEA` +100（イングランドに上陸した艦隊）
 - AI はわざと借金をしない（2026-12-13 の決定）ので、AI のウィリアム3世には固有の効果がほとんどない。AI のための効果（証券取引所の生産 +100% など）は足さない（2026-12-24、ユーザー）
+- 2026-12-26、ユーザー: 借金の確認のあと、強さの釣り合いのために銀行の生産速度 2 倍を足す。イギリスの銀行は固有の証券取引所なので、銀行と証券取引所の両方に付けた（建造物の `ProductionTraits`）。AI のウィリアム3世にも効く
 - 画像は仮のもの（指導者の絵はヴィレム1世、外交の音楽はエリザベス）。`docs/graphics-list.md` の U
 
 #### スー族とイロコイ（2026-12-24 に決定。数値は仮）
@@ -1056,14 +1058,15 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - ユーザーの指示: 基本志向はない。代わりにスペインと神聖ローマの 2 つの文明を兼任する。人間は、カルロス1世（スペイン）として遊んだあと、カール5世（神聖ローマ）として遊び、そのあとでほかの AI が動く。2 つの文明の間で戦争はできない。金・研究・資源は、つながっていれば共通
 - ユーザーの決定: 参加はスペインの最初の都市。研究のコストは、普通のチームと同じ 1.5 倍。カール5世の神聖ローマにも諸侯が付く（同君連合は指導者の能力で、文明の能力とは別なので、互いに打ち消さない）
 - 3 つの文明が近くに並ぶ: スペイン、6～10 タイル先の神聖ローマ、その 5 タイル以内の諸侯（神聖ローマが最初の都市を建てたときに参加する属国）。空きの枠を 2 つ使う。1 つしかなければ諸侯は来ない
-- カール5世は、選べる指導者の一覧にない。カルロス1世と一緒にだけ現れる（諸侯と同じ「予約された指導者」）。シャルルマーニュやフリードリヒ2世の神聖ローマがいても、別の神聖ローマとして参加する
+- カール5世も、神聖ローマの指導者として選べる（2026-12-26、ユーザーの指示）。選ぶと、逆にカルロス1世のスペインが参加する。カルロス1世を選んだときは、シャルルマーニュやフリードリヒ2世の神聖ローマがいても、別の神聖ローマとして参加する。相手の指導者がすでにゲームにいるとき（AI が引いたとき）は、その文明の別の指導者が参加する
+- 神聖ローマが主のときは、諸侯が先に付き、そのあとスペインが参加する（諸侯が 2 つの文明の属国になるかはゲームで確かめる）
 - 国庫は 2 つのまま。つながっている間は合計を使え、支払いは自分の国庫が先。研究は、つながっていなくても共同（同じチームのため）
 - 次は Claude の案（ユーザーの確認待ち）:
   - ホットシートとネットワークのゲームでは、カール5世を AI が動かす（永久同盟の AI になる）。カルロス1世が AI のときも同じ
   - AI からの会話は、カルロス1世の画面に来る。カール5世の手番に、こちらから AI に話しかけることはできる
   - どちらかが滅んでも、残ったほうで続けられる
   - 好きな社会制度は 2 人とも世襲（相続で手に入れた帝国）。フレーバーは軍事 5・宗教 2。AI の性格・絵・外交の音楽はシャルルマーニュの複製
-  - カール5世には志向を持たせない
+  - カール5世にもカルロス1世と同じく基本志向はなく、固有の志向の同君連合だけを持つ（2026-12-26 から。それまでは志向なし）
 - 強さを変えるところ: `iRange`・`iMinRange`（開始位置の近さ）、`bShareGold`・`bShareBonuses`。弱すぎるときは、研究のコストを `FoundingVassal/bTechCostMember` のように数えない形にする案がある（DLL の追加が要る）
 - 遊び方: まず 2 つの首都を道でつなぐ。片方を金、もう片方をユニットに寄せて、国庫でまとめて使う。コンキスタドールとランツクネヒトを同じ戦争に出せる。文化の境界が 2 つの文明で押し合うので、都市の間隔を空ける
 - ゲームで確かめること（`docs/test-data.md` の `TRAIT_TEST_PERSONAL_UNION` と同じ）: 手番の切り替え、2 つ目の手番でのセーブと読み込み、AI からの会話、神聖ローマのポップアップ、国庫と資源の共有。もし 2 つの手番がゲームでうまく動かなければ、`bPlayBoth` を 0 にする（カール5世は AI の永久同盟になる）
@@ -1535,7 +1538,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_TWELVE_PALADINS`（十二聖騎士、短縮名「聖騎士」） | シャルルマーニュの 3 つ目の志向。`UniqueUnits` で大将軍を聖騎士に置き換える。`Help` に聖騎士の経験値・アップグレードを書いた |
 | `UNIT_PALADIN`（聖騎士） | 大将軍の複製（合流・定住・陸軍士官学校、グラフィックとボタンも同じ）。`UniqueNames` 12 人（`TXT_KEY_PALADIN_*`）、`UnitClassUpgrades` は陸上で戦闘力と兵科を持つ 36 クラス（偵察・白兵戦・銃・弓兵・騎乗・装甲・ヘリコプター・攻城）、`FreePromotions` 大将軍・武勇、`PyOnCreated` `(gainExperience(pUnit, 30), keepExperienceOnUpgrade(pUnit))` |
 | `PROMOTION_VALOR`（武勇） | `FreeXP/iPerTurn` 1、`FreeXP/iCap` 100。`UnitCombats` は空でレベルアップでは選べない。アイコンは統率の流用 |
-| `TRAIT_HUMAN_SACRIFICE`（人身供犠、短縮名「供犠」） | アステカの文明の志向（`TRAIT_CHINAMPA` の置き換え。チナンパの志向は XML に残し、誰も持たない）。`FreePromotionSets` で `UNITCLASS_WORKER` に `PROMOTION_FORCED_LABOR`。`Help` でマセワリの生贄を説明 |
+| `TRAIT_HUMAN_SACRIFICE`（人身供犠、短縮名「供犠」） | アステカの文明の志向（`TRAIT_CHINAMPA` の置き換え。チナンパの志向は XML に残し、誰も持たない）。`FreePromotionSets` で `UNITCLASS_WORKER` に `PROMOTION_FORCED_LABOR`。`PyOnGameStart` の `addStartLakes(pPlayer, 2)`（2026-12-26）。`Help` でマセワリの生贄と湖を説明 |
 | `PROMOTION_FORCED_LABOR`（強制労働） | `bForcedLabor` 1。名前のキーは `TXT_KEY_PROMOTION_FORCED_LABOR_NAME`（`TXT_KEY_PROMOTION_FORCED_LABOR` は master の説明の行）。ボタンは側面攻撃Ⅰ（検証用昇進の複製のまま） |
 | `UNIT_AZTEC_MACEHUALLI`（マセワリ） | アステカの固有の労働者（検証用労働者の複製）。生産の加速 20 + 1×人口、交易任務 20 + 5×交易の利益、傑作 文化 30、`iGreatWorkOccupationTurns` 1。ペディアは労働者のもの |
 | `TRAIT_DECLARATION_OF_INDEPENDENCE`（独立宣言、短縮名「独立」） | アメリカの文明の志向（`TRAIT_HOMESTEAD` の置き換え。ホームステッド法の志向は XML に残し、誰も持たない）。`FoundingOverlord`（`CIVILIZATION_MOTHER_COUNTRY`・`LEADER_KING`）、`iTributeDemandTurns` 10 |
@@ -1602,7 +1605,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `UNIT_MAPUCHE_MALON`（マロン襲撃隊） | マプチェの固有の騎乗弓兵（複製に `PROMOTION_MALON`）。3D とボタンは騎乗弓兵のまま |
 | `IMPROVEMENT_CHEMAMULL`・`BUILD_CHEMAMULL`（チェママル） | 新しい施設と作業（2026-12-22）。丘・森・川沿い（`bHillsMakesValid`・`FeatureMakesValids` の森・`bRiverSideMakesValid`。森は残す）、`iMaxPerCity` 1、`iCulture` 2・`iCultureRange` 1、`AdjacentFeatureYieldChanges` 森で商業 +1、`AdjacentPeakYieldChanges` 商業 +1。作業は神秘主義、`iTime` 400、`PrereqOrTraits` `TRAIT_ARAUCO_RESISTANCE`、`UnitsFromBuild` `BUILD_FARM`。見た目は森林保護区（`ART_DEF_IMPROVEMENT_FOREST_PRESERVE`）、ボタンは森林保護区の作業 |
 | `LEADER_WILLIAM_III`（ウィリアム3世） | イギリスの 4 人目の指導者（2026-12-24。ヴィレム1世の複製）。好きな社会制度は代議制、フレーバーは金 5・軍事 2、`UNITAI_ASSAULT_SEA` +100。絵は `ART_DEF_LEADER_WILLEM_VAN_ORANJE`、外交の音楽はエリザベス。最初の挨拶は `AI_DIPLO_FIRST_CONTACT_LEADER_WILLIAM_III_1` |
-| `TRAIT_BANK_OF_ENGLAND`（イングランド銀行、短縮名「国債」） | ウィリアム3世の志向。`iDebtTurns` 20 だけ。`Help` はない |
+| `TRAIT_BANK_OF_ENGLAND`（イングランド銀行、短縮名「国債」） | ウィリアム3世の志向。`iDebtTurns` 20。銀行と証券取引所の生産速度 2 倍は、建造物の `ProductionTraits` に置く。`Help` はない |
 | `CIVILIZATION_NATIVE_AMERICA`（スー族） | 2026-12-24 にアメリカ先住民から改名（内部の名前はそのまま）。名前・説明・都市名 24（`TXT_KEY_CIV_SIOUX_…`。首都はスタンディングロック）と文明の志向を替えた。犬戦士とトーテムポールは、説明文の文明名だけを直した |
 | `TRAIT_COUNTING_COUP`（クーを数える、短縮名「クー」） | スー族の文明の志向（2026-12-24。仮の `TRAIT_PLAINS_RIDERS` を置き換えた）。`FreePromotionSets` で `UNITCOMBAT_MOUNTED`・`UNITCOMBAT_HELICOPTER` に `PROMOTION_COUNTING_COUP`、`StartBias` は `TERRAIN_PLAINS` 10・`BONUS_HORSE` 50、`TECH_HORSEBACK_RIDING` で下の志向。`Help` はない |
 | `TRAIT_COUNTING_COUP_HORSE`（クーを数える（騎乗）、短縮名「馬」） | `FreeBonuses` の馬 1 つだけ |
@@ -1644,8 +1647,9 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_CAPE_VERDE`（ヴェルデ岬） | 3 つ目。`Regions/iDistantTradeRouteModifier` 50 |
 | `TRAIT_CAPE_GOOD_HOPE`（喜望峰） | 4 つ目。`iCoastalTradeRoutes` 1 |
 | `LEADER_CHARLES_I`（カルロス1世） | スペインの 2 人目の指導者（2026-12-24）。AI の性格・絵・外交の音楽はシャルルマーニュの複製。好きな社会制度は世襲。志向は `TRAIT_PERSONAL_UNION` だけ（基本志向なし） |
-| `LEADER_CHARLES_V`（カール5世） | 同君連合で参加する神聖ローマの指導者（カルロス1世と同じ人物）。どの文明の指導者の一覧にもない。性格・絵・音楽はカルロス1世と同じ。志向なし |
+| `LEADER_CHARLES_V`（カール5世） | 神聖ローマの 3 人目の指導者（カルロス1世と同じ人物。2026-12-26 から選べる）。性格・絵・音楽はカルロス1世と同じ。`TRAIT_PERSONAL_UNION_SPAIN` |
 | `TRAIT_PERSONAL_UNION`（同君連合、短縮名「同君」） | カルロス1世の志向。`PersonalUnion`。名前のキーは `TXT_KEY_TRAIT_PERSONAL_UNION_NAME`（`TXT_KEY_TRAIT_PERSONAL_UNION` は説明文の行） |
+| `TRAIT_PERSONAL_UNION_SPAIN`（同君連合） | カール5世の志向。`PersonalUnion` の相手が `CIVILIZATION_SPAIN`・`LEADER_CHARLES_I` で、ほかは同じ。名前のキーは共通 |
 | `LEADER_PHILIP_II`（フェリペ2世） | スペインの 3 人目の指導者（2026-12-24）。AI の性格・外交の音楽はイサベル1世の複製（`iRazeCityProb` は 0）、絵はジョアン2世の流用。好きな社会制度は官僚制、フレーバーは宗教 5・金 2。帝国主義志向・海洋志向・`TRAIT_WORLD_NOT_ENOUGH` |
 | `TRAIT_WORLD_NOT_ENOUGH`（世界では足りない、短縮名「世界」） | フェリペ2世の志向。`TimeZones`（`iNumZones` 12、生産 5・商業 5）、`Actions`（`OnTimeZones`、`iTimeZones` 12、`iGoldenAgePercent` 100、`Message`） |
 | `LEADER_NERVA`・`LEADER_TRAJAN`・`LEADER_HADRIAN`・`LEADER_ANTONINUS_PIUS`・`LEADER_MARCUS_AURELIUS`（五賢帝） | ローマの 3 人目の指導者と、その後継者（2026-12-24）。ローマの `Leaders` にあるのはネルウァだけで、ほかの 4 人は `StartLeader` がネルウァ。トラヤヌスはユリウス・カエサル、ほかはアウグストゥスの複製。基本志向は組織・攻撃・防衛・金融・哲学を順に 1 つずつ足す |

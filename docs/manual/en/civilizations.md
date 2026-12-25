@@ -1,6 +1,6 @@
 # Civilizations and leaders
 
-Trait Workshop: Civilizations adds **14 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans, the Hittites, Indonesia, Assyria and Ryukyu) and 39 leaders to the 34 civilizations of BtS. It gives each of the 48 civilizations a **civilization trait** (two for Germany and Japan) and each of the 91 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
+Trait Workshop: Civilizations adds **14 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans, the Hittites, Indonesia, Assyria and Ryukyu) and 40 leaders to the 34 civilizations of BtS. It gives each of the 48 civilizations a **civilization trait** (two for Germany and Japan) and each of the 92 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are four exceptions: Hannibal has two unique traits, Charles I and Charles V have no basic trait but play two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
 
 - The help texts in the game (the screen where you choose the civilization and the leader, the Civilopedia, the text of the flag) have the exact numbers. Here are only the main points. The numbers may change with balance updates.
 - The game options No Civilization Traits and No Leader Traits turn off the civilization traits or the unique traits of the leaders (`misc.md`).
@@ -28,7 +28,7 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 | [France](#france) | **Revolution**<br>Changing civics pays. The price of anarchy becomes a golden age, and the defense holds during it. | Louis XIV: Sun King<br>Napoleon: Grande Armee<br>De Gaulle: Resistance |
 | [Germany](#germany) | **Industrialization, Ruhr Industrial Region**<br>Strategic resources become industry, and railroads bring the production of the whole country together in one city. | Frederick: Miracle of the House of Brandenburg<br>Bismarck: Blood and Iron |
 | [Greece](#greece) | **Agora**<br>Specialist cities are one step stronger. Settling great people pays off better. | Alexander: Cosmopolitanism<br>Pericles: Age of Pericles<br>Philip of Macedon (v3): Golden Donkey |
-| [Holy Rome](#holy-rome) | **Imperial Estates**<br>The only civilization that starts with a vassal. Play the emperor who holds the princes together. | Charlemagne: Twelve Paladins<br>Frederick II: Stupor Mundi |
+| [Holy Rome](#holy-rome) | **Imperial Estates**<br>The only civilization that starts with a vassal. Play the emperor who holds the princes together. | Charlemagne: Twelve Paladins<br>Frederick II: Stupor Mundi<br>Charles V (v3): Personal Union |
 | [Inca](#inca) | **People of the Andes**<br>Peaks, which nobody uses, become tiles to work. The more mountainous the land, the better. | Huayna Capac: Qhapaq Nan<br>Pachacuti: Tawantinsuyu |
 | [India](#india) | **Many Faiths**<br>All religions are welcome. The more religions a city has, the richer it is. | Asoka: Edicts of Dhamma<br>Gandhi: Satyagraha |
 | [Japan](#japan) | **Bushido, Kokudaka**<br>Foot soldiers who fight at full strength when damaged, fed with rice: surplus food builds them, and their upkeep is low. | Tokugawa: Sakoku<br>Hideyoshi: Tenkabito<br>Hojo Tokimune (v3): Divine Wind<br>Oda Nobunaga (v3): Burning of Mount Hiei |
@@ -104,7 +104,7 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 ## Aztec
 
 **Civilization trait: Human Sacrifice** (`TRAIT_HUMAN_SACRIFICE`)
-- Effect: the worker is replaced by the unique unit Macehualli, which finishes its jobs at once (forced labor). A Macehualli can be sacrificed in a city to hurry production, to make culture, or for gold in a foreign city. The start position tends to be near a lake (v3).
+- Effect: the worker is replaced by the unique unit Macehualli, which finishes its jobs at once (forced labor). A Macehualli can be sacrificed in a city to hurry production, to make culture, or for gold in a foreign city. The start position tends to be near a lake, and if there are fewer than 2 lake tiles in its city radius at the start of the game, the missing ones become lakes (v3).
 - In short: workers used up like small great people. Fast terraforming and an economy that turns people into resources.
 
 **Montezuma** (Aggressive, Spiritual): **Flower War** (`TRAIT_FLOWER_WAR`)
@@ -230,7 +230,7 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 - In short: a country that rises when it is cornered. Its production is at its highest when the homeland is invaded.
 
 **William III** (Organized, Maritime; v3): **Bank of England** (`TRAIT_BANK_OF_ENGLAND`)
-- Effect: your treasury can fall below zero without strikes, down to 20 turns of your expenses. There is no interest. You cannot buy anything with borrowed money.
+- Effect: your treasury can fall below zero without strikes, down to 20 turns of your expenses. There is no interest. You cannot buy anything with borrowed money. Banks (the Stock Exchange) are built twice as fast.
 - In short: a king who runs the country on debt. Set gold to 0%, do your research now and pay later. It helps most when a war or a wave of new cities drives up the costs.
 
 ## Ethiopia
@@ -310,6 +310,10 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 **Frederick II** (Philosophical, Maritime): **Stupor Mundi** (`TRAIT_STUPOR_MUNDI`)
 - Effect: you can research technologies up to one era ahead of your present era without their prerequisites.
 - In short: an emperor who reaches ahead out of order. Each technology of the next era carries him further still.
+
+**Charles V** (no basic trait; v3): **Personal Union** (`TRAIT_PERSONAL_UNION_SPAIN`)
+- Effect: the other side of the Personal Union of Charles I of Spain. When you found your first city, the Spain of Charles I joins the game 6 to 10 tiles away as a member of your team. The turns, the research, the treasury and the resources work as for Charles I. The Holy Roman Empire has its prince, as its civilization trait says.
+- In short: the union seen from the Empire. You start with a prince at your side, and Spain joins him.
 
 ## Inca
 

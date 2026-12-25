@@ -405,3 +405,6 @@
 - 2026-12-22: 昇進の `ConditionalCombat/iForeignTerritory`（`PROMOTION_TEST` の +20%）を確認（ユーザーの確認）。剣士が他国の領土で「戦闘力により+30%」（無条件の +10% と合わせて）、持ち主のいないタイルでは 20% 下がる
 - 2026-12-22: 昇進の `CombatSpoils/CostCommercePercents`・`iExperiencePercent`・`bUpgradeToLoser`、`CombatPromotions/iStealCount`（`TRAIT_TEST_SPOILS`・`CIVIC_TEST_SPOILS`・`PROMOTION_TEST_SPOILS`）を確認（ユーザーの確認）。勝利で 4 つの商業（速い速度で戦士から 金 1・研究 5・文化 2・諜報 3）、経験値と昇進の奪取、アップグレードの先のユニットへの変化。ペディアとメッセージの商業のアイコン（`%F`）。動物からは何も得ない（ユーザーの決定）
 - 2026-12-22: マプチェ族（`CIVILIZATION_MAPUCHE`・`LEADER_LAUTARO`・`TRAIT_ARAUCO_RESISTANCE`・`TRAIT_LEARN_FROM_ENEMY`・`UNIT_MAPUCHE_MALON`・`IMPROVEMENT_CHEMAMULL`）を確認（ユーザーの確認）。文明の選択画面、ペディア、チェママルの作れる場所と文化・商業と絵、ユニットの昇進。技術の差の昇進の説明文を直した（master bbcef2b）
+- 2026-12-26: civ-design のマウイ（`LEADER_MAUI`・`TRAIT_FISHHOOK_OF_MAUI`: `SeaCities` と `addCityBonuses`）の挙動を確認（ユーザーの確認）
+- 2026-12-26: civ-design のアステカの開始位置の湖（`addStartLakes`）と、ペディアの文明ページの開始位置の好みを確認（ユーザーの確認）
+- 2026-12-26: civ-design のウィリアム3世の借金（`TRAIT_BANK_OF_ENGLAND` の `iDebtTurns`）を確認（ユーザーの確認）

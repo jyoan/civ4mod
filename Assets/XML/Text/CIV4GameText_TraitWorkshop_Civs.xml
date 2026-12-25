@@ -2866,12 +2866,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_HUMAN_SACRIFICE_HELP</Tag>
-		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]The unique worker Macehualli can be sacrificed in a city: hurry production, culture, or gold in a foreign city</English>
-		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]The unique worker Macehualli can be sacrificed in a city: hurry production, culture, or gold in a foreign city</French>
-		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]The unique worker Macehualli can be sacrificed in a city: hurry production, culture, or gold in a foreign city</German>
-		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]The unique worker Macehualli can be sacrificed in a city: hurry production, culture, or gold in a foreign city</Italian>
-		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]The unique worker Macehualli can be sacrificed in a city: hurry production, culture, or gold in a foreign city</Spanish>
-		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#22266;&#26377;&#12518;&#12491;&#12483;&#12488;&#12398;&#12510;&#12475;&#12527;&#12522;&#12434;&#37117;&#24066;&#12391;&#29983;&#36100;&#12395;&#12391;&#12365;&#12427;&#65288;&#29983;&#29987;&#12398;&#21152;&#36895;&#12289;&#25991;&#21270;&#12289;&#22806;&#22269;&#12398;&#37117;&#24066;&#12391;&#37329;&#65289;</Japanese>
+		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]The unique worker Macehualli can be sacrificed in a city: hurry production, culture, or gold in a foreign city[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of the game, there are at least 2 lake tiles in the city radius of your starting plot (the missing ones are made)</English>
+		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]The unique worker Macehualli can be sacrificed in a city: hurry production, culture, or gold in a foreign city[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of the game, there are at least 2 lake tiles in the city radius of your starting plot (the missing ones are made)</French>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]The unique worker Macehualli can be sacrificed in a city: hurry production, culture, or gold in a foreign city[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of the game, there are at least 2 lake tiles in the city radius of your starting plot (the missing ones are made)</German>
+		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]The unique worker Macehualli can be sacrificed in a city: hurry production, culture, or gold in a foreign city[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of the game, there are at least 2 lake tiles in the city radius of your starting plot (the missing ones are made)</Italian>
+		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]The unique worker Macehualli can be sacrificed in a city: hurry production, culture, or gold in a foreign city[NEWLINE][SPACE][SPACE][ICON_BULLET]At the start of the game, there are at least 2 lake tiles in the city radius of your starting plot (the missing ones are made)</Spanish>
+		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#22266;&#26377;&#12518;&#12491;&#12483;&#12488;&#12398;&#12510;&#12475;&#12527;&#12522;&#12434;&#37117;&#24066;&#12391;&#29983;&#36100;&#12395;&#12391;&#12365;&#12427;&#65288;&#29983;&#29987;&#12398;&#21152;&#36895;&#12289;&#25991;&#21270;&#12289;&#22806;&#22269;&#12398;&#37117;&#24066;&#12391;&#37329;&#65289;[NEWLINE][SPACE][SPACE][ICON_BULLET]&#12466;&#12540;&#12512;&#38283;&#22987;&#26178;&#12289;&#38283;&#22987;&#20301;&#32622;&#12398;&#37117;&#24066;&#22287;&#12395;&#28246;&#12364;2&#12479;&#12452;&#12523;&#20197;&#19978;&#12354;&#12427;&#65288;&#36275;&#12426;&#12394;&#12356;&#20998;&#12399;&#12391;&#12365;&#12427;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_AZTEC_MACEHUALLI</Tag>
