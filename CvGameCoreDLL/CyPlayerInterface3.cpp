@@ -74,6 +74,12 @@ void CyPlayerPythonInterface3(python::class_<CyPlayer>& x)
 		.def("getProjectsCreated", &CyPlayer::getProjectsCreated, "int (int eProject) - times that the cities of the player have completed the project (added by Trait Workshop)")
 		.def("getProjectStock", &CyPlayer::getProjectStock, "int (int eProject) - times that the player can still create the project, -1 without iStockPerEra (added by Trait Workshop)")
 		.def("isNoStateReligion", &CyPlayer::isNoStateReligion, "bool () - a trait keeps the player from having a state religion (added by Trait Workshop)")
+		.def("isSplitSameArea", &CyPlayer::isSplitSameArea, "bool () - can grant independence to a city it chooses (SplitEmpire of the traits, added by Trait Workshop)")
+		.def("isSplitColonyArea", &CyPlayer::isSplitColonyArea, "bool () - can have several colonies on one landmass (SplitEmpire of the traits, added by Trait Workshop)")
+		.def("getSplitMaxColonies", &CyPlayer::getSplitMaxColonies, "int () - the most colonies at the same time, -1 for no limit (SplitEmpire of the traits, added by Trait Workshop)")
+		.def("getNumColonies", &CyPlayer::getNumColonies, "int () - the living civilizations that came out of this one and are its vassals (added by Trait Workshop)")
+		.def("canSplitCity", &CyPlayer::canSplitCity, "bool (CyCity* pCity) - can grant independence to the city, with SplitEmpire/bSameArea of the traits (added by Trait Workshop)")
+		.def("splitEmpireCity", &CyPlayer::splitEmpireCity, "bool (CyCity* pCity) - grants independence to the city and the cities around it, when canSplitCity (added by Trait Workshop)")
 		.def("getLastStateReligion", &CyPlayer::getLastStateReligion, "int () - the state religion, also while the civics or a trait keep it from having an effect; -1 if none (added by Trait Workshop)")
 		;
 }

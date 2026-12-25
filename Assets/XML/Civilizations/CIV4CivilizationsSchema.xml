@@ -1541,6 +1541,23 @@
 		<element type="bShareGold" minOccurs="0"/>
 		<element type="bShareBonuses" minOccurs="0"/>
 	</ElementType>
+	<ElementType name="bSameArea" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bColonyArea" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iMaxColonies" content="textOnly" dt:type="int"/>
+	<ElementType name="SplitEmpire" content="eltOnly">
+		<element type="bSameArea" minOccurs="0"/>
+		<element type="bColonyArea" minOccurs="0"/>
+		<element type="iRange" minOccurs="0"/>
+		<element type="iMinCities" minOccurs="0"/>
+		<element type="iMaxColonies" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="bAllVassals" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bNoIndependence" content="textOnly" dt:type="boolean"/>
+	<ElementType name="VassalLoyalty" content="eltOnly">
+		<element type="bAllVassals" minOccurs="0"/>
+		<element type="bNoIndependence" minOccurs="0"/>
+		<element type="iAttitude" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="iTributeDemandTurns" content="textOnly" dt:type="int"/>
 	<ElementType name="iNonAggressionTurns" content="textOnly" dt:type="int"/>
 	<ElementType name="bProvokeWar" content="textOnly" dt:type="boolean"/>
@@ -2284,6 +2301,8 @@
 		<element type="FoundingVassal" minOccurs="0"/>
 		<element type="FoundingOverlord" minOccurs="0"/>
 		<element type="PersonalUnion" minOccurs="0"/>
+		<element type="SplitEmpire" minOccurs="0"/>
+		<element type="VassalLoyalty" minOccurs="0"/>
 		<element type="iTributeDemandTurns" minOccurs="0"/>
 		<element type="iNonAggressionTurns" minOccurs="0"/>
 		<element type="ProvokeWar" minOccurs="0"/>

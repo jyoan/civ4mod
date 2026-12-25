@@ -181,7 +181,7 @@ A node with three tags that show the inside of other civilizations in the toolti
 - **Units:** all the starting units that an AI of that difficulty has at the start of a game: the starting units of the civilization times (the era's `iStartingUnitMultiplier` + the `iAIStartingUnitMultiplier` of `HandicapType`), and defenders, workers and explorers, each the era's value + the value of the difficulty + the `iAI...` value of `HandicapType`. The kinds are decided by the technologies of the team. At Noble in the Ancient era: 1 settler and 1 explorer (a warrior or a scout). A game with an advanced start gives units, not points.
 - **The difficulty of the AI:** it is the standard difficulty (Noble). If you write `HandicapType`, the AI bonuses of this AI (`iAITrainPercent`, `iAIGrowthPercent`, `iAIUnitCostPercent` and so on) are those of that difficulty instead of the game's. `NONE` or not written uses the game's difficulty, like the other AIs. (`iAIDeclareWarProb`, which works for the team, stays with the game's difficulty.) The research is shared by the team, so it does not change the research cost.
 - **Effect on the team:** the joined AI is not counted in the research cost by the number of team members (`TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER`) and not in the average difficulty of the team (used for the research cost), unless only the joined AIs are alive. With `bTechCostMember` 1 the joined AI is counted in the number of team members (as for a normal permanent alliance), and still not in the average difficulty. If one of the members of the team that did not join has a trait whose `FoundingVassal` has `bTechCostMember` 1, all the joined AIs of the team are counted. The text shows a line for it. Everything else follows the rules of team games (the traits of the AI leader that work for the team, the espionage cost that is multiplied by the number of members, and so on).
-- **A vassal instead of an ally (`bVassalState`):** the joined AI keeps its own team and becomes a vassal with the rules of a colony that was set free. Technologies, maps and research are not shared, and the AI starts with the starting technologies of its civilization. It does not leave because of the balance of power, but after 20 turns (twice `PEACE_TREATY_LENGTH`) it leaves when its attitude is at or below the `VassalRefuseAttitudeThreshold` of its leader (`CIV4LeaderHeadInfos.xml`). Write `ATTITUDE_FURIOUS` there for a loyal vassal. `bTechCostMember` has no meaning. Nothing happens when the game option for no vassals is on or when the player is a vassal itself.
+- **A vassal instead of an ally (`bVassalState`):** the joined AI keeps its own team and becomes a vassal with the rules of a colony that was set free. Technologies, maps and research are not shared, and the AI starts with the starting technologies of its civilization. It does not leave because of the balance of power. With an AI master, after 20 turns (twice `PEACE_TREATY_LENGTH`) it leaves when its attitude is at or below the `VassalRefuseAttitudeThreshold` of its leader (`CIV4LeaderHeadInfos.xml`). With a human master it never leaves by itself, whatever its attitude, but it may refuse a demand for a resource, which means war. Write `ATTITUDE_FURIOUS` there to make both less likely. `bTechCostMember` has no meaning. Nothing happens when the game option for no vassals is on or when the player is a vassal itself.
 - The joined AI does not start `FoundingVassal` even if its traits have it. The hook for the start of the game (`PyOnGameStart`) is not called for the joined AI. If the leader of the joined AI has a trait with `TraitGain/RandomBasic`, it gets a basic trait at once when it joins (`iTurns` 0 gives one at random without replacing; used for the princes of the Holy Roman Empire).
 - **Message:** "(Leader) of (Civilization) made a permanent alliance with (you) and joined the game" is shown to the players who know the team, and kept in the replay.
 - Python: `CvTraitInfo.isFoundingVassal()`, `getFoundingVassalCivilization()`, `getFoundingVassalLeader()`, `getFoundingVassalHandicap()`, `getFoundingVassalRange()`, `getNumFoundingVassalCivilizations()`, `getFoundingVassalCivilizations(i)`, `isFoundingVassalTechCostMember()`, `isFoundingVassalState()`, `CyPlayer.getAIHandicapType()`, `isFoundingVassal()`.
@@ -271,6 +271,60 @@ A node with three tags that show the inside of other civilizations in the toolti
 	<bShareGold>1</bShareGold>
 	<bShareBonuses>1</bShareBonuses>
 </PersonalUnion>
+```
+
+### TraitInfo/SplitEmpire (v3)
+
+This node changes when the player can grant independence to a colony. In the base game a whole landmass becomes independent, only one without the capital, with two or more cities and without the capital of another colony of the player.
+
+| Tag | Meaning |
+|---|---|
+| `bSameArea` | The player can choose any city except the capital, also on the landmass of the capital. The chosen city becomes the capital of the new civilization. |
+| `bColonyArea` | A landmass with the capital of a colony of the player can have more colonies. |
+| `iRange` | With `bSameArea`, the cities of the player within this many tiles of the chosen city go with it. The default is 0, only the chosen city. |
+| `iMinCities` | How many cities are needed. The default is 2 for a landmass and 1 for a chosen city. |
+| `iMaxColonies` | How many colonies the player can have at the same time. The default and -1 mean no limit. |
+
+- The capital stays, and so does every city that is closer to the capital than to the chosen city. The distance also counts over water, so it works on islands.
+- The new civilization is the same as a colony of the base game: an AI with all your technologies that is a voluntary vassal, with 2 defenders in each city. It uses one of the 18 player slots.
+- Each vassal gives +1 happiness in every city of its master. Use `iMaxColonies` if that is too strong.
+- A player who is a vassal cannot grant independence, and nobody can with the game option for no vassals.
+- **How to use it:** press the button at the lower right of the domestic advisor, then "Choose a city to grant independence to...".
+- **Liberation:** with several colonies on one landmass, a city is liberated to the colony with the nearest capital.
+- **AI:** in peace it gives away a group of cities whose maintenance is high for what they bring in, if 4 or more cities stay and the group is at most a third of its cities. It keeps holy cities, cities with a world wonder and cities it has not had for long. It stops doing this when it has 3 colonies.
+- The text shows a line for each tag.
+- Python: `CvTraitInfo.isSplitEmpire()`, `isSplitSameArea()`, `isSplitColonyArea()`, `getSplitRange()`, `getSplitMinCities()`, `getSplitMaxColonies()`, `CyPlayer.isSplitSameArea()`, `isSplitColonyArea()`, `getSplitMaxColonies()`, `getNumColonies()`, `canSplitCity(pCity)`, `splitEmpireCity(pCity)`.
+
+```xml
+<SplitEmpire>
+	<bSameArea>1</bSameArea>
+	<bColonyArea>1</bColonyArea>
+	<iRange>4</iRange>
+	<iMaxColonies>3</iMaxColonies>
+</SplitEmpire>
+```
+
+### TraitInfo/VassalLoyalty (v3)
+
+This node keeps the vassals of the player from leaving by themselves. Write it in a trait of the master.
+
+| Tag | Meaning |
+|---|---|
+| `bAllVassals` | 1 for all vassals. 0 (the default) for the vassals that came out of the player only: its colonies, and the civilizations of `bVassalState` in `FoundingVassal`. |
+| `bNoIndependence` | A vassal cannot end the vassal state itself. An AI vassal also never refuses a demand for a resource. |
+| `iAttitude` | Added to the attitude of the AI vassals towards the player. |
+
+- Write `bNoIndependence` to stop it completely, or `iAttitude` to make it less likely. Both together work too.
+- In the base game an AI vassal of a human never leaves by itself, whatever its attitude. For a human the main gain is that no demand is refused. With an AI master the node decides whether the vassal leaves.
+- Even with `bNoIndependence` a vassal becomes free when its master becomes a vassal of another civilization. The war of independence of `FoundingOverlord` also stays possible.
+- The tooltip of the leader name of the vassal shows that it cannot leave, and the line of the attitude.
+- Python: `CvTraitInfo.isVassalLoyaltyAll()`, `isVassalNoIndependence()`, `getVassalLoyaltyAttitude()`, `CyTeam.isVassalNoIndependence(eMaster)`.
+
+```xml
+<VassalLoyalty>
+	<bAllVassals>1</bAllVassals>
+	<bNoIndependence>1</bNoIndependence>
+</VassalLoyalty>
 ```
 
 ### TraitInfo/iTributeDemandTurns

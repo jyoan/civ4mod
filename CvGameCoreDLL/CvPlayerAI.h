@@ -471,6 +471,7 @@ protected:
 	void AI_doReligion();
 	void AI_doDiplo();
 	void AI_doSplit();
+	void AI_doSplitCities();	// added by Trait Workshop: SplitEmpire of the traits (CvSplitEmpire.cpp)
 	void AI_doCheckFinancialTrouble();
 	
 	bool AI_disbandUnit(int iExpThreshold, bool bObsolete);

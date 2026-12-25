@@ -440,6 +440,11 @@ bool CvDeal::isUncancelableVassalDeal(PlayerTypes eByPlayer, CvWString* pszReaso
 	CLLNode<TradeData>* pNode;
 	CvWStringBuffer szBuffer;
 
+	if (isLoyalVassalDeal(eByPlayer, pszReason))	// VassalLoyalty of the traits of the master (added by Trait Workshop)
+	{
+		return true;
+	}
+
 	for (pNode = headFirstTradesNode(); (pNode != NULL); pNode = nextFirstTradesNode(pNode))
 	{
 		if (isVassal(pNode->m_data.m_eItemType))

@@ -3999,4 +3999,58 @@
 		<Spanish>Test Project (World Stopped)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#12503;&#12525;&#12472;&#12455;&#12463;&#12488;&#65288;&#19990;&#30028;&#12434;&#27490;&#12417;&#12427;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_SPLIT_EMPIRE</Tag>
+		<English>Test Trait (Split Empire)</English>
+		<French>Test Trait (Split Empire)</French>
+		<German>Test Trait (Split Empire)</German>
+		<Italian>Test Trait (Split Empire)</Italian>
+		<Spanish>Test Trait (Split Empire)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#22269;&#12434;&#20998;&#12369;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_SPLIT_EMPIRE_SHORT</Tag>
+		<English>Split</English>
+		<French>Split</French>
+		<German>Split</German>
+		<Italian>Split</Italian>
+		<Spanish>Split</Spanish>
+		<Japanese>&#20998;&#12369;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_SPLIT_EMPIRE</Tag>
+		<English>Test Civic (Split Empire)</English>
+		<French>Test Civic (Split Empire)</French>
+		<German>Test Civic (Split Empire)</German>
+		<Italian>Test Civic (Split Empire)</Italian>
+		<Spanish>Test Civic (Split Empire)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#22269;&#12434;&#20998;&#12369;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_VASSAL_LOYALTY</Tag>
+		<English>Test Trait (Loyal Vassals)</English>
+		<French>Test Trait (Loyal Vassals)</French>
+		<German>Test Trait (Loyal Vassals)</German>
+		<Italian>Test Trait (Loyal Vassals)</Italian>
+		<Spanish>Test Trait (Loyal Vassals)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#38626;&#12428;&#12394;&#12356;&#23646;&#22269;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_VASSAL_LOYALTY_SHORT</Tag>
+		<English>Loyal</English>
+		<French>Loyal</French>
+		<German>Loyal</German>
+		<Italian>Loyal</Italian>
+		<Spanish>Loyal</Spanish>
+		<Japanese>&#38626;&#12428;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_VASSAL_LOYALTY</Tag>
+		<English>Test Civic (Loyal Vassals)</English>
+		<French>Test Civic (Loyal Vassals)</French>
+		<German>Test Civic (Loyal Vassals)</German>
+		<Italian>Test Civic (Loyal Vassals)</Italian>
+		<Spanish>Test Civic (Loyal Vassals)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#38626;&#12428;&#12394;&#12356;&#23646;&#22269;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

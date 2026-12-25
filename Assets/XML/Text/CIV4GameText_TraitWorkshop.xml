@@ -3907,6 +3907,60 @@
 		<Japanese>&#23130;&#23035;: &#12354;&#12392; %d1 &#12479;&#12540;&#12531;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_SPLIT_CITY_CHOOSE</Tag>
+		<English>Choose a city to grant independence to...</English>
+		<French>Choose a city to grant independence to...</French>
+		<German>Choose a city to grant independence to...</German>
+		<Italian>Choose a city to grant independence to...</Italian>
+		<Spanish>Choose a city to grant independence to...</Spanish>
+		<Japanese>&#29420;&#31435;&#12373;&#12379;&#12427;&#37117;&#24066;&#12434;&#36984;&#12406;...</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPLIT_CITY_BODY</Tag>
+		<English>Select the cities to which you wish to grant independence. The first one becomes the capital of the new civilization</English>
+		<French>Select the cities to which you wish to grant independence. The first one becomes the capital of the new civilization</French>
+		<German>Select the cities to which you wish to grant independence. The first one becomes the capital of the new civilization</German>
+		<Italian>Select the cities to which you wish to grant independence. The first one becomes the capital of the new civilization</Italian>
+		<Spanish>Select the cities to which you wish to grant independence. The first one becomes the capital of the new civilization</Spanish>
+		<Japanese>&#29420;&#31435;&#12373;&#12379;&#12427;&#37117;&#24066;&#12434;&#36984;&#25246;&#65288;&#26368;&#21021;&#12398;&#37117;&#24066;&#12364;&#26032;&#12375;&#12356;&#25991;&#26126;&#12398;&#39318;&#37117;&#12395;&#12394;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_EMPIRE_SPLIT_CITY</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]%s1_leader has divided the empire and given a part of it to %s3_leader of %s2_civ[COLOR_REVERT]</English>
+		<French>[COLOR_HIGHLIGHT_TEXT]%s1_leader has divided the empire and given a part of it to %s3_leader of %s2_civ[COLOR_REVERT]</French>
+		<German>[COLOR_HIGHLIGHT_TEXT]%s1_leader has divided the empire and given a part of it to %s3_leader of %s2_civ[COLOR_REVERT]</German>
+		<Italian>[COLOR_HIGHLIGHT_TEXT]%s1_leader has divided the empire and given a part of it to %s3_leader of %s2_civ[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_HIGHLIGHT_TEXT]%s1_leader has divided the empire and given a part of it to %s3_leader of %s2_civ[COLOR_REVERT]</Spanish>
+		<Japanese>[COLOR_HIGHLIGHT_TEXT]%s1_leader&#12364;&#22269;&#12434;&#20998;&#12369;&#12289;&#12381;&#12398;&#19968;&#37096;&#12434;%s2_civ&#12398;%s3_leader&#12395;&#22996;&#12397;&#12383;[COLOR_REVERT]</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_VASSAL_NO_INDEPENDENCE</Tag>
+		<English>[NEWLINE]The traits of the master keep this vassal from becoming independent by itself</English>
+		<French>[NEWLINE]The traits of the master keep this vassal from becoming independent by itself</French>
+		<German>[NEWLINE]The traits of the master keep this vassal from becoming independent by itself</German>
+		<Italian>[NEWLINE]The traits of the master keep this vassal from becoming independent by itself</Italian>
+		<Spanish>[NEWLINE]The traits of the master keep this vassal from becoming independent by itself</Spanish>
+		<Japanese>[NEWLINE]&#23447;&#20027;&#22269;&#12398;&#24535;&#21521;&#12395;&#12424;&#12426;&#12289;&#33258;&#20998;&#12363;&#12425;&#12399;&#29420;&#31435;&#12391;&#12365;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_VASSAL_LOYALTY</Tag>
+		<English>%D1: "We are proud to serve you!"</English>
+		<French>%D1: "We are proud to serve you!"</French>
+		<German>%D1: "We are proud to serve you!"</German>
+		<Italian>%D1: "We are proud to serve you!"</Italian>
+		<Spanish>%D1: "We are proud to serve you!"</Spanish>
+		<Japanese>%D1:&#12300;&#12354;&#12394;&#12383;&#12395;&#20181;&#12360;&#12427;&#12371;&#12392;&#12399;&#25105;&#12293;&#12398;&#35463;&#12426;&#12384;&#65281;&#12301;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_VASSAL_DISLOYALTY</Tag>
+		<English>%D1: "We are tired of serving you!"</English>
+		<French>%D1: "We are tired of serving you!"</French>
+		<German>%D1: "We are tired of serving you!"</German>
+		<Italian>%D1: "We are tired of serving you!"</Italian>
+		<Spanish>%D1: "We are tired of serving you!"</Spanish>
+		<Japanese>%D1:&#12300;&#12354;&#12394;&#12383;&#12395;&#20181;&#12360;&#12427;&#12398;&#12399;&#12418;&#12358;&#12383;&#12367;&#12373;&#12435;&#12384;&#65281;&#12301;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MISC_ATTITUDE_MARRIAGE</Tag>
 		<English>%D1: Our houses are joined by marriage</English>
 		<French>%D1: Our houses are joined by marriage</French>

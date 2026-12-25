@@ -194,7 +194,9 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 - **`bTechCostMember`**（2026-12-03、神聖ローマが 1 ターン目から研究 2 倍になるため）: 1 にすると、参加した AI も研究コストのメンバー数の補正に数える（通常の永久同盟と同じ。チームの難易度の平均には今までどおり数えない）。チームの参加していないメンバーのだれかが、この値が 1 の `FoundingVassal` を持つ志向を持てば、チームの参加した AI すべてを数える。説明文の行 `TXT_KEY_TRAIT_FOUNDING_VASSAL_TECH_COST`（`%d1` は `TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER`）。Python は `CvTraitInfo.isFoundingVassalTechCostMember`。
 - **`bVassalState`**（2026-12-24、神聖ローマの諸侯をチームから属国に替えるため）: 1 にすると、参加した AI は自分のチームのまま、この志向を持つプレイヤーの自発的な属国になる（降伏ではない）。0（省略時）は今までどおり永久同盟。
   - 規則は BtS の植民地の独立（`CvPlayer::splitEmpire`）と同じ: `CvPlayer::setParent` で志向を持つプレイヤーを「親」にし、`CvTeam::assignVassal` で属国の取引を作る。`doFoundingOverlord` と同じ作り方。
-  - 親なので、属国の AI は国力の差・勝利の近さ・距離・「最悪の敵」では離れない（`CvTeamAI::AI_surrenderTrade` の `isParent`）。離れるのは、取引から `PEACE_TREATY_LENGTH` の 2 倍のターンが過ぎたあと、態度が指導者の `VassalRefuseAttitudeThreshold` 以下か「激怒」のとき。離れにくくするには、その指導者の `VassalRefuseAttitudeThreshold` を `ATTITUDE_FURIOUS` にする。
+  - **宗主国が AI のとき**: 親なので、属国の AI は国力の差・勝利の近さ・距離・「最悪の敵」では離れない（`CvTeamAI::AI_surrenderTrade` の `isParent`）。離れるのは、取引から `PEACE_TREATY_LENGTH` の 2 倍のターンが過ぎたあと、態度が指導者の `VassalRefuseAttitudeThreshold` 以下か「激怒」のとき。
+  - **宗主国が人間のとき**: 態度が悪くても、自分からは離れない。`CvPlayerAI::AI_doDiplo` は人間との取引を `AI_considerOffer` で見直すが、属国の取引の価値は 0（`CvTeamAI::AI_vassalTradeVal`）なので、いつも続ける（BtS のまま。どの属国でも同じ）。離れるのは、資源の貢物の要求を断って戦争になったときなど。断ることがあるのは、態度が `VassalRefuseAttitudeThreshold` 以下で、属国が戦争中でなく、宗主国に防衛協定がないとき。
+  - どちらの場合も、離れにくくするには、その指導者の `VassalRefuseAttitudeThreshold` を `ATTITUDE_FURIOUS` にする。
   - 親への態度に、指導者の `iFreedomAppreciation` が付く（BtS の「我々の独立を認めてくれた」）。宗主国がその AI のいる大陸の都市を解放する相手にもなる（`CvCity::getLiberationPlayer`）。
   - 技術・地図・視界は共有しない。参加した AI には、自分の開始時の技術（難易度・開始時代・文明。`giveStartingTechs`）を与える。AI の無料の技術は `HandicapType` の難易度のもの。
   - 研究は別々なので、`HandicapType` は研究のコスト以外の AI 補正に効く。`bTechCostMember` は意味がない（説明文にも出ない）。
@@ -295,6 +297,42 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 - Python: `CvTraitInfo.isPersonalUnion()`・`getPersonalUnionCivilization()`・`getPersonalUnionLeader()`・`getPersonalUnionRange()`・`getPersonalUnionMinRange()`・`isPersonalUnionPlayBoth()`・`isPersonalUnionShareGold()`・`isPersonalUnionShareBonuses()`、`CyPlayer.getUnionPlayer()`・`isUnionHead()`・`isUnionHuman()`・`isUnionLinked()`・`getUnionBonus(eBonus)`
 - AI: 2 つの文明を AI が 1 つずつ動かす（永久同盟と同じ）。
 - 検証: `TRAIT_TEST_PERSONAL_UNION`
+
+## `TraitInfo/SplitEmpire`（`bSameArea`・`bColonyArea`・`iRange`・`iMinCities`・`iMaxColonies`）
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-25（ゲーム内は未確認）。植民地の分離（`CvPlayer::splitEmpire`）の条件を変える。コードは `CvSplitEmpire.cpp`。使う文明は未定。
+- BtS の条件: 首都と別の大陸（陸のタイルが斜めも含めてつながった範囲。`CvArea`）だけを、大陸ごとに分離する。都市が 2 つ以上あり、自分の植民地の首都がまだない大陸に限る。自分がだれかの属国のとき、「属国なし」のオプション、決議 `bNoNewVassals` では、志向があっても分離できない。
+- `bSameArea`: 首都以外の都市を 1 つ選んで分離できる。首都と同じ大陸でもよい。選んだ都市が新しい文明の首都になる。大陸ごとの分離も残る。
+  - `iRange`（省略時 0）: 選んだ都市から N タイル以内の自分の都市も一緒に移る（`getSplitCities`）。首都と、選んだ都市までより首都までのほうが近いか同じ距離の都市は残る。海をまたいで数えるので、群島でも使える。0 なら 1 都市だけ。
+  - 移るタイル（`isSplitPlot`）: 移る都市が働くタイルと、働く都市がない自分のタイル（自分の文化があるタイルも）のうち、いちばん近い自分の都市が移る都市のもの。同じ距離なら残る。
+- `bColonyArea`: 自分の植民地の首都がある大陸でも分離できる。都市の「解放」（`getLiberationPlayer`）の相手は、その大陸に首都がある植民地のうち、首都がいちばん近いもの（`bSameArea` か `bColonyArea` があるとき。`CvCity::getNearestColony`）。
+- `iMinCities`: 分離に必要な都市の数。省略時は、大陸ごとなら BtS の 2、選んだ都市なら 1。書けば両方に効く。
+- `iMaxColonies`: 同時に持てる植民地の数。省略時と -1 は制限なし。0 なら分離できない。数えるのは、生きていて今も自分の属国の、自分から生まれた文明（`getNumColonies`。`FoundingVassal/bVassalState` の諸侯も含む）。独立した植民地は数えない。
+- 複数の志向: フラグはどれかが持てば有効、`iRange` は最大、`iMinCities` は最小、`iMaxColonies` はいちばん緩いもの。
+- 分離のあとは BtS と同じ（自分の技術をすべて持つ自発的な属国、守備兵 2、プレイヤーの枠を 1 つ使う）。メッセージは `TXT_KEY_MISC_EMPIRE_SPLIT_CITY`。属国 1 つにつき自分の全都市の幸福 +1（`VASSAL_HAPPINESS`）なので、制限なしにするときは注意。
+- 操作: 内政アドバイザーの分離のボタン → 「独立させる都市を選ぶ...」 → 都市の一覧（2 つ目のポップアップ。同じ `BUTTONPOPUP_FREE_COLONY` の `data1` が 1）。ネットワークのメッセージは BtS の `sendEmpireSplit` のままで、大陸の ID（正）の代わりに都市の ID を負で送る（`splitEmpire(-都市の ID)`）。
+- 都市アドバイザーの「植民地に解放しては」の提案は、`bSameArea` があるとき、首都と同じ大陸の都市には出さない（`CvAdvisorUtils.py`）。
+- AI: 大陸ごとの分離は BtS のまま（`AI_doSplit`。植民地の維持費で赤字の大陸）。選ぶ分離は `AI_doSplitCities`。戦争中でないとき、（金 + 研究 + 生産力）- 維持費 × 3 の合計がいちばん低くマイナスの組を手放す。都市が 4 つ以上残り、組が全都市の 1/3 以下、どの都市も得てから 30 ターン以上（ゲームの速度で調整）で、聖都・世界遺産・反乱中の都市を含まないときだけ。AI は植民地が 3 つになるとやめる。
+- 説明文: `TXT_KEY_TRAIT_SPLIT_*`
+- Python: `CvTraitInfo.isSplitEmpire()`・`isSplitSameArea()`・`isSplitColonyArea()`・`getSplitRange()`・`getSplitMinCities()`・`getSplitMaxColonies()`、`CyPlayer.isSplitSameArea()`・`isSplitColonyArea()`・`getSplitMaxColonies()`・`getNumColonies()`・`canSplitCity(pCity)`・`splitEmpireCity(pCity)`
+- セーブに足したものはない（植民地の親 `m_eParent` は BtS のもの）。
+- 検証: `TRAIT_TEST_SPLIT_EMPIRE`
+
+## `TraitInfo/VassalLoyalty`（`bAllVassals`・`bNoIndependence`・`iAttitude`）
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-25（ゲーム内は未確認）。宗主国の志向。属国が自分から離れるのを抑える。コードは `CvSplitEmpire.cpp`。使う文明は未定。
+- `bAllVassals`: 1 ならすべての属国（降伏・自発的・植民地）、0（省略時）なら自分から生まれた文明（植民地と `FoundingVassal/bVassalState` の諸侯。`CvTeam::isParent`）だけに効く。
+- `bNoIndependence`: 属国の側から属国の取引を解消できない（`CvDeal::isUncancelableVassalDeal`。人間の属国にも効く）。降伏した属国が領土と人口で条件を満たしても同じ。AI の属国は、資源の貢物の要求を断らない（`AI_considerOffer`）。
+  - 取引の画面とスコアの説明に `TXT_KEY_MISC_VASSAL_NO_INDEPENDENCE` が出る（`setVassalRevoltHelp`）。
+  - それでも離れる場合: 宗主国がほかの国の属国になった、人間の属国が貢物を断って宗主国に宣戦された、宗主国がこの志向を失ったあと。
+  - 独立戦争の相手（`FoundingOverlord`・`setIndependenceMaster`）には効かない。
+- `iAttitude`: 属国の AI の、宗主国への態度（説明の行 `TXT_KEY_MISC_ATTITUDE_VASSAL_LOYALTY`・`_DISLOYALTY`）。`bNoIndependence` なしで書けば、離れにくくするだけになる。複数の志向では合計。
+  - 人間が宗主国のとき、AI の属国は態度が悪くても自分からは離れない（上の `bVassalState`）ので、効くのは貢物を断りにくくなることだけ。AI が宗主国のときは、離れるかどうかに効く。
+- AI: 受け身の効果なので、そのまま効く。
+- Python: `CvTraitInfo.isVassalLoyaltyAll()`・`isVassalNoIndependence()`・`getVassalLoyaltyAttitude()`、`CyTeam.isVassalNoIndependence(eMaster)`
+- 検証: `TRAIT_TEST_VASSAL_LOYALTY`
 
 ## `TraitInfo/iTributeDemandTurns`
 

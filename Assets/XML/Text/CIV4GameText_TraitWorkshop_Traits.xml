@@ -2541,6 +2541,87 @@
 		<Japanese>&#30740;&#31350;&#12399;2&#12388;&#12398;&#25991;&#26126;&#12364;&#20849;&#21516;&#12391;&#34892;&#12356;&#12289;&#25216;&#34899;&#12398;&#12467;&#12473;&#12488;&#12399;2&#20154;&#12398;&#12481;&#12540;&#12512;&#12392;&#21516;&#12376;+%d1%%[ICON_RESEARCH]</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SPLIT_SAME_AREA</Tag>
+		<English>Can choose any city except the capital and grant it independence as a vassal, also on the landmass of the capital</English>
+		<French>Can choose any city except the capital and grant it independence as a vassal, also on the landmass of the capital</French>
+		<German>Can choose any city except the capital and grant it independence as a vassal, also on the landmass of the capital</German>
+		<Italian>Can choose any city except the capital and grant it independence as a vassal, also on the landmass of the capital</Italian>
+		<Spanish>Can choose any city except the capital and grant it independence as a vassal, also on the landmass of the capital</Spanish>
+		<Japanese>&#39318;&#37117;&#20197;&#22806;&#12398;&#22909;&#12365;&#12394;&#37117;&#24066;&#12434;&#36984;&#12435;&#12391;&#12289;&#23646;&#22269;&#12392;&#12375;&#12390;&#29420;&#31435;&#12373;&#12379;&#12425;&#12428;&#12427;&#65288;&#39318;&#37117;&#12392;&#21516;&#12376;&#22823;&#38520;&#12391;&#12418;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SPLIT_RANGE</Tag>
+		<English>Your cities within %d1 tiles of it that are not closer to the capital go with it</English>
+		<French>Your cities within %d1 tiles of it that are not closer to the capital go with it</French>
+		<German>Your cities within %d1 tiles of it that are not closer to the capital go with it</German>
+		<Italian>Your cities within %d1 tiles of it that are not closer to the capital go with it</Italian>
+		<Spanish>Your cities within %d1 tiles of it that are not closer to the capital go with it</Spanish>
+		<Japanese>&#12381;&#12398;&#37117;&#24066;&#12363;&#12425;%d1&#12479;&#12452;&#12523;&#20197;&#20869;&#12398;&#33258;&#20998;&#12398;&#37117;&#24066;&#12418;&#19968;&#32210;&#12395;&#31227;&#12427;&#65288;&#39318;&#37117;&#12398;&#12411;&#12358;&#12364;&#36817;&#12356;&#37117;&#24066;&#12399;&#27531;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SPLIT_COLONY_AREA</Tag>
+		<English>Can found several colonies on one landmass</English>
+		<French>Can found several colonies on one landmass</French>
+		<German>Can found several colonies on one landmass</German>
+		<Italian>Can found several colonies on one landmass</Italian>
+		<Spanish>Can found several colonies on one landmass</Spanish>
+		<Japanese>1&#12388;&#12398;&#22823;&#38520;&#12395;&#12289;&#26893;&#27665;&#22320;&#12434;&#12356;&#12367;&#12388;&#12418;&#29420;&#31435;&#12373;&#12379;&#12425;&#12428;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SPLIT_MIN_CITIES</Tag>
+		<English>Colonies can be founded with %d1 or more cities</English>
+		<French>Colonies can be founded with %d1 or more cities</French>
+		<German>Colonies can be founded with %d1 or more cities</German>
+		<Italian>Colonies can be founded with %d1 or more cities</Italian>
+		<Spanish>Colonies can be founded with %d1 or more cities</Spanish>
+		<Japanese>&#26893;&#27665;&#22320;&#12434;&#29420;&#31435;&#12373;&#12379;&#12427;&#12398;&#12395;&#24517;&#35201;&#12394;&#37117;&#24066;&#12398;&#25968;: %d1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SPLIT_MAX_COLONIES</Tag>
+		<English>At most %d1 colonies at the same time</English>
+		<French>At most %d1 colonies at the same time</French>
+		<German>At most %d1 colonies at the same time</German>
+		<Italian>At most %d1 colonies at the same time</Italian>
+		<Spanish>At most %d1 colonies at the same time</Spanish>
+		<Japanese>&#21516;&#26178;&#12395;&#25345;&#12390;&#12427;&#26893;&#27665;&#22320;&#12398;&#23646;&#22269;&#12399;%d1&#12388;&#12414;&#12391;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_VASSAL_NO_INDEPENDENCE</Tag>
+		<English>Vassals cannot become independent by themselves, and AI vassals never refuse a tribute</English>
+		<French>Vassals cannot become independent by themselves, and AI vassals never refuse a tribute</French>
+		<German>Vassals cannot become independent by themselves, and AI vassals never refuse a tribute</German>
+		<Italian>Vassals cannot become independent by themselves, and AI vassals never refuse a tribute</Italian>
+		<Spanish>Vassals cannot become independent by themselves, and AI vassals never refuse a tribute</Spanish>
+		<Japanese>&#23646;&#22269;&#12399;&#33258;&#20998;&#12363;&#12425;&#29420;&#31435;&#12391;&#12365;&#12378;&#12289;AI&#12398;&#23646;&#22269;&#12399;&#36002;&#29289;&#12398;&#35201;&#27714;&#12434;&#26029;&#12425;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_COLONY_NO_INDEPENDENCE</Tag>
+		<English>Vassals that were your colonies cannot become independent by themselves, and never refuse a tribute</English>
+		<French>Vassals that were your colonies cannot become independent by themselves, and never refuse a tribute</French>
+		<German>Vassals that were your colonies cannot become independent by themselves, and never refuse a tribute</German>
+		<Italian>Vassals that were your colonies cannot become independent by themselves, and never refuse a tribute</Italian>
+		<Spanish>Vassals that were your colonies cannot become independent by themselves, and never refuse a tribute</Spanish>
+		<Japanese>&#33258;&#22269;&#12398;&#26893;&#27665;&#22320;&#12384;&#12387;&#12383;&#23646;&#22269;&#12399;&#12289;&#33258;&#20998;&#12363;&#12425;&#29420;&#31435;&#12391;&#12365;&#12378;&#12289;&#36002;&#29289;&#12398;&#35201;&#27714;&#12434;&#26029;&#12425;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_VASSAL_ATTITUDE</Tag>
+		<English>%D1 attitude of your vassals towards you</English>
+		<French>%D1 attitude of your vassals towards you</French>
+		<German>%D1 attitude of your vassals towards you</German>
+		<Italian>%D1 attitude of your vassals towards you</Italian>
+		<Spanish>%D1 attitude of your vassals towards you</Spanish>
+		<Japanese>&#23646;&#22269;&#12398;&#33258;&#22269;&#12408;&#12398;&#24907;&#24230;%D1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_COLONY_ATTITUDE</Tag>
+		<English>%D1 attitude towards you of the vassals that were your colonies</English>
+		<French>%D1 attitude towards you of the vassals that were your colonies</French>
+		<German>%D1 attitude towards you of the vassals that were your colonies</German>
+		<Italian>%D1 attitude towards you of the vassals that were your colonies</Italian>
+		<Spanish>%D1 attitude towards you of the vassals that were your colonies</Spanish>
+		<Japanese>&#33258;&#22269;&#12398;&#26893;&#27665;&#22320;&#12384;&#12387;&#12383;&#23646;&#22269;&#12398;&#12289;&#33258;&#22269;&#12408;&#12398;&#24907;&#24230;%D1</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MISC_PERSONAL_UNION_JOINED</Tag>
 		<English>[COLOR_HIGHLIGHT_TEXT]%s1_leader of %s2_civ has joined the game in a personal union with %s3_leader[COLOR_REVERT]</English>
 		<French>[COLOR_HIGHLIGHT_TEXT]%s1_leader of %s2_civ has joined the game in a personal union with %s3_leader[COLOR_REVERT]</French>

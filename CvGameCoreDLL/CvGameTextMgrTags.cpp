@@ -3281,6 +3281,15 @@ void CvGameTextMgr::getAttitudeStringModParts(CvWStringBuffer& szBuffer, PlayerT
 		szBuffer.append(szTempBuffer);
 	}
 
+	// VassalLoyalty/iAttitude of the traits of eTargetPlayer, the master of this player (added by Trait Workshop)
+	iAttitudeChange = kPlayer.getVassalLoyaltyAttitude(eTargetPlayer);
+	if ((iPass == 0) ? (iAttitudeChange > 0) : (iAttitudeChange < 0))
+	{
+		szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText((iAttitudeChange > 0) ? "TXT_KEY_MISC_ATTITUDE_VASSAL_LOYALTY" : "TXT_KEY_MISC_ATTITUDE_VASSAL_DISLOYALTY", iAttitudeChange).GetCString());
+		szBuffer.append(NEWLINE);
+		szBuffer.append(szTempBuffer);
+	}
+
 	// Excommunication: eTargetPlayer is excommunicated from the state religion of this player (added by Trait Workshop)
 	iAttitudeChange = GET_PLAYER(eTargetPlayer).getExcommunicatedAttitude(ePlayer);
 	if ((iPass == 0) ? (iAttitudeChange > 0) : (iAttitudeChange < 0))

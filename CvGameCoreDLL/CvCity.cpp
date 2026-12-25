@@ -14318,6 +14318,13 @@ PlayerTypes CvCity::getLiberationPlayer(bool bConquest) const
 		return NO_PLAYER;
 	}
 
+	// SplitEmpire of the traits (added by Trait Workshop): several colonies on the landmass
+	PlayerTypes eNearestColony = getNearestColony();
+	if (NO_PLAYER != eNearestColony)
+	{
+		return eNearestColony;
+	}
+
 	for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; ++iPlayer)
 	{
 		CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayer);

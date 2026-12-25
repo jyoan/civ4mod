@@ -121,6 +121,36 @@ static void appendTraitFlagLine(CvWStringBuffer& szHelpString, const char* szKey
 	}
 }
 
+// SplitEmpire (added by Trait Workshop): the cities that can be granted independence, then the limits
+static void appendSplitEmpireLines(CvWStringBuffer& szHelpString, const CvTraitInfo& kTrait)
+{
+	if (!kTrait.isSplitEmpire())
+	{
+		return;
+	}
+
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_SPLIT_SAME_AREA", kTrait.isSplitSameArea());
+	if (kTrait.isSplitSameArea() && kTrait.getSplitRange() > 0)
+	{
+		appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_SPLIT_RANGE", kTrait.getSplitRange()));
+	}
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_SPLIT_COLONY_AREA", kTrait.isSplitColonyArea());
+	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_SPLIT_MIN_CITIES", kTrait.getSplitMinCities());
+	if (kTrait.getSplitMaxColonies() >= 0)
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_SPLIT_MAX_COLONIES", kTrait.getSplitMaxColonies()));
+	}
+}
+
+// VassalLoyalty (added by Trait Workshop): for all the vassals or for the colonies of the player
+static void appendVassalLoyaltyLines(CvWStringBuffer& szHelpString, const CvTraitInfo& kTrait)
+{
+	bool bAll = kTrait.isVassalLoyaltyAll();
+
+	appendTraitFlagLine(szHelpString, bAll ? "TXT_KEY_TRAIT_VASSAL_NO_INDEPENDENCE" : "TXT_KEY_TRAIT_COLONY_NO_INDEPENDENCE", kTrait.isVassalNoIndependence());
+	appendTraitValueLine(szHelpString, bAll ? "TXT_KEY_TRAIT_VASSAL_ATTITUDE" : "TXT_KEY_TRAIT_COLONY_ATTITUDE", kTrait.getVassalLoyaltyAttitude());
+}
+
 // A name that links to its Civilopedia page (added by Trait Workshop)
 CvWString getLinkText(const wchar* szName)
 {
@@ -886,6 +916,10 @@ void CvGameTextMgr::parseTraitTerritoryEffects(CvWStringBuffer& szHelpString, Tr
 		}
 		appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_PERSONAL_UNION_RESEARCH", GC.getDefineINT("TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER")));
 	}
+
+	// SplitEmpire and VassalLoyalty (added by Trait Workshop)
+	appendSplitEmpireLines(szHelpString, kTrait);
+	appendVassalLoyaltyLines(szHelpString, kTrait);
 
 	// iTributeDemandTurns (added by Trait Workshop)
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_TRIBUTE_DEMAND_TURNS", kTrait.getTributeDemandTurns());

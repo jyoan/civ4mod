@@ -20197,7 +20197,7 @@ PlayerTypes CvPlayer::getSplitEmpirePlayer(int iAreaId) const
 			CvCity* pLoopCapital = kLoopPlayer.getCapitalCity();
 			if (NULL != pLoopCapital)
 			{
-				if (pLoopCapital->area()->getID() == iAreaId)
+				if (pLoopCapital->area()->getID() == iAreaId && !isSplitColonyArea())	// SplitEmpire/bColonyArea of the traits (changed by Trait Workshop)
 				{
 					return NO_PLAYER;
 				}
@@ -20242,7 +20242,7 @@ bool CvPlayer::canSplitEmpire() const
 		return false;
 	}
 
-	if (GET_TEAM(getTeam()).isAVassal())
+	if (GET_TEAM(getTeam()).isAVassal() || isSplitLimitReached())	// SplitEmpire/iMaxColonies of the traits (changed by Trait Workshop)
 	{
 		return false;
 	}
@@ -20264,7 +20264,7 @@ bool CvPlayer::canSplitEmpire() const
 		}
 	}
 
-	if (!bFoundArea)
+	if (!bFoundArea && !canSplitAnyCity())	// SplitEmpire/bSameArea of the traits (changed by Trait Workshop)
 	{
 		return false;
 	}
@@ -20300,7 +20300,7 @@ bool CvPlayer::canSplitArea(int iAreaId) const
 
 	if (!GET_PLAYER(ePlayer).isAlive())
 	{
-		if (pArea->getCitiesPerPlayer(getID()) <= 1)
+		if (pArea->getCitiesPerPlayer(getID()) < getSplitMinCities(2))	// SplitEmpire/iMinCities of the traits (changed by Trait Workshop)
 		{
 			return false;
 		}
@@ -20389,13 +20389,24 @@ bool CvPlayer::splitEmpire(int iAreaId)
 		return false;
 	}
 
-	if (!canSplitArea(iAreaId))
+	// SplitEmpire/bSameArea of the traits (added by Trait Workshop, CvSplitEmpire.cpp): the negative id of a city, which leaves with
+	// the cities around it. pArea is NULL then
+	std::vector<int> aiSplitCities;
+	if (iAreaId < 0)
+	{
+		if (!canSplitCity(getCity(-iAreaId)))
+		{
+			return false;
+		}
+		getSplitCities(getCity(-iAreaId), aiSplitCities);
+	}
+	else if (!canSplitArea(iAreaId))	// changed by Trait Workshop
 	{
 		return false;
 	}
 
-	CvArea* pArea = GC.getMapINLINE().getArea(iAreaId);
-	if (NULL == pArea)
+	CvArea* pArea = (iAreaId < 0) ? NULL : GC.getMapINLINE().getArea(iAreaId);	// changed by Trait Workshop
+	if (NULL == pArea && aiSplitCities.empty())	// changed by Trait Workshop
 	{
 		return false;
 	}
@@ -20441,7 +20452,7 @@ bool CvPlayer::splitEmpire(int iAreaId)
 			return false;
 		}
 
-		CvWString szMessage = gDLL->getText("TXT_KEY_MISC_EMPIRE_SPLIT", getNameKey(), GC.getCivilizationInfo(eBestCiv).getShortDescriptionKey(), GC.getLeaderHeadInfo(eBestLeader).getTextKeyWide());
+		CvWString szMessage = gDLL->getText((aiSplitCities.empty() ? "TXT_KEY_MISC_EMPIRE_SPLIT" : "TXT_KEY_MISC_EMPIRE_SPLIT_CITY"), getNameKey(), GC.getCivilizationInfo(eBestCiv).getShortDescriptionKey(), GC.getLeaderHeadInfo(eBestLeader).getTextKeyWide());
 		for (int i = 0; i < MAX_CIV_PLAYERS; ++i)
 		{
 			if (GET_PLAYER((PlayerTypes)i).isAlive())
@@ -20501,7 +20512,7 @@ bool CvPlayer::splitEmpire(int iAreaId)
 	{
 		CvPlot* pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iPlot);
 
-		bool bTranferPlot = false;
+		bool bTranferPlot = (!aiSplitCities.empty() && isSplitPlot(pLoopPlot, aiSplitCities));	// changed by Trait Workshop
 
 		if (!bTranferPlot && pLoopPlot->area() == pArea)
 		{
@@ -20517,7 +20528,7 @@ bool CvPlayer::splitEmpire(int iAreaId)
 			}
 		}
 
-		if (!bTranferPlot && pLoopPlot->isWater() && pLoopPlot->isAdjacentToArea(pArea))
+		if (!bTranferPlot && NULL != pArea && pLoopPlot->isWater() && pLoopPlot->isAdjacentToArea(pArea))	// changed by Trait Workshop
 		{
 			bTranferPlot = true;
 		}
@@ -20539,6 +20550,8 @@ bool CvPlayer::splitEmpire(int iAreaId)
 			pLoopPlot->setRevealed(GET_PLAYER(eNewPlayer).getTeam(), true, false, getTeam(), false);
 		}
 	}
+
+	giveSplitCities(eNewPlayer, aiSplitCities);	// added by Trait Workshop: the chosen cities. The loop is for an area
 
 	int iLoop;
 	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))

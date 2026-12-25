@@ -739,6 +739,12 @@ void CyTeam::assignVassal(int /*TeamTypes*/ eIndex, bool bSurrender)
 	}
 }
 
+// VassalLoyalty of the traits of eMaster (added by Trait Workshop)
+bool CyTeam::isVassalNoIndependence(int /*TeamTypes*/ eMaster)
+{
+	return m_pTeam ? m_pTeam->isVassalNoIndependence((TeamTypes)eMaster) : false;
+}
+
 void CyTeam::freeVassal(int /*TeamTypes*/ eIndex)				 
 {
 	if (m_pTeam)

@@ -130,6 +130,15 @@ m_iPersonalUnionMinRange(0),
 m_bPersonalUnionPlayBoth(false),
 m_bPersonalUnionShareGold(false),
 m_bPersonalUnionShareBonuses(false),
+m_bSplitEmpire(false),
+m_bSplitSameArea(false),
+m_bSplitColonyArea(false),
+m_iSplitRange(0),
+m_iSplitMinCities(0),
+m_iSplitMaxColonies(-1),
+m_bVassalLoyaltyAll(false),
+m_bVassalNoIndependence(false),
+m_iVassalLoyaltyAttitude(0),
 m_iTributeDemandTurns(0),
 m_iNonAggressionTurns(0),
 m_bProvokeWar(false),
@@ -1113,6 +1122,55 @@ bool CvTraitInfo::isPersonalUnionShareGold() const
 bool CvTraitInfo::isPersonalUnionShareBonuses() const
 {
 	return m_bPersonalUnionShareBonuses;
+}
+
+// SplitEmpire (added by Trait Workshop): the player can grant independence to a city it chooses, with its cities within iRange
+// (bSameArea), and to several colonies on one landmass (bColonyArea). See CvSplitEmpire.cpp
+bool CvTraitInfo::isSplitEmpire() const
+{
+	return m_bSplitEmpire;
+}
+
+bool CvTraitInfo::isSplitSameArea() const
+{
+	return m_bSplitSameArea;
+}
+
+bool CvTraitInfo::isSplitColonyArea() const
+{
+	return m_bSplitColonyArea;
+}
+
+int CvTraitInfo::getSplitRange() const
+{
+	return m_iSplitRange;
+}
+
+int CvTraitInfo::getSplitMinCities() const
+{
+	return m_iSplitMinCities;
+}
+
+int CvTraitInfo::getSplitMaxColonies() const
+{
+	return m_iSplitMaxColonies;
+}
+
+// VassalLoyalty (added by Trait Workshop): the vassals of the player cannot leave by themselves (bNoIndependence) or like it
+// better (iAttitude), all of them (bAllVassals) or its colonies. See CvSplitEmpire.cpp
+bool CvTraitInfo::isVassalLoyaltyAll() const
+{
+	return m_bVassalLoyaltyAll;
+}
+
+bool CvTraitInfo::isVassalNoIndependence() const
+{
+	return m_bVassalNoIndependence;
+}
+
+int CvTraitInfo::getVassalLoyaltyAttitude() const
+{
+	return m_iVassalLoyaltyAttitude;
 }
 
 // FoundingOverlord: the golden age for winning the war of independence, in percent of the normal length. Peace while the war
@@ -4610,6 +4668,35 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_bPersonalUnionPlayBoth, "bPlayBoth");
 		pXML->GetChildXmlValByName(&m_bPersonalUnionShareGold, "bShareGold");
 		pXML->GetChildXmlValByName(&m_bPersonalUnionShareBonuses, "bShareBonuses");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	// SplitEmpire and VassalLoyalty (CvSplitEmpire.cpp)
+	m_bSplitEmpire = false;
+	m_bSplitSameArea = false;
+	m_bSplitColonyArea = false;
+	m_iSplitRange = 0;
+	m_iSplitMinCities = 0;
+	m_iSplitMaxColonies = -1;
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "SplitEmpire"))
+	{
+		m_bSplitEmpire = true;
+		pXML->GetChildXmlValByName(&m_bSplitSameArea, "bSameArea");
+		pXML->GetChildXmlValByName(&m_bSplitColonyArea, "bColonyArea");
+		pXML->GetChildXmlValByName(&m_iSplitRange, "iRange");
+		pXML->GetChildXmlValByName(&m_iSplitMinCities, "iMinCities");
+		pXML->GetChildXmlValByName(&m_iSplitMaxColonies, "iMaxColonies", -1);
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	m_bVassalLoyaltyAll = false;
+	m_bVassalNoIndependence = false;
+	m_iVassalLoyaltyAttitude = 0;
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "VassalLoyalty"))
+	{
+		pXML->GetChildXmlValByName(&m_bVassalLoyaltyAll, "bAllVassals");
+		pXML->GetChildXmlValByName(&m_bVassalNoIndependence, "bNoIndependence");
+		pXML->GetChildXmlValByName(&m_iVassalLoyaltyAttitude, "iAttitude");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 }

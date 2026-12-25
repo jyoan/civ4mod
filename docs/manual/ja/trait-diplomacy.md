@@ -181,7 +181,7 @@
 - **ユニット:** その難易度の AI がゲーム開始時に持つ初期ユニットすべてです。文明の初期ユニット × （時代の `iStartingUnitMultiplier` + `HandicapType` の `iAIStartingUnitMultiplier`）、防衛ユニット・労働者・探索ユニットをそれぞれ、時代の値 + 自分の難易度の値 + `HandicapType` の `iAI〜` 体です。種類はチームの技術で決まります。貴族・古代なら、開拓者 1 体と探索ユニット（戦士か斥候）1 体です。上級スタートのゲームでも、開始ポイントではなくユニットを出します。
 - **AI の難易度:** AI 自身の難易度は標準（貴族）です。`HandicapType` を書くと、この AI の AI 補正（`iAITrainPercent`・`iAIGrowthPercent`・`iAIUnitCostPercent` など）は、ゲームの難易度ではなくその難易度のものになります。`NONE` または省略ならゲームの難易度で、ほかの AI と同じです（チーム単位の `iAIDeclareWarProb` はゲームの難易度のままです）。研究はチームで共有するので、研究コストには効きません。
 - **チームへの影響:** 参加した AI は、研究コストのメンバー数の補正（`TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER`）と、チームの難易度の平均（研究コストに使う）に数えません（参加した AI しか生きていなければ数えます）。`bTechCostMember` を 1 にすると、参加した AI も研究コストのメンバー数の補正に数えます（通常の永久同盟と同じ。チームの難易度の平均には今までどおり数えません）。チームの参加していないメンバーのだれかが、`bTechCostMember` が 1 の `FoundingVassal` を持つ志向を持てば、チームの参加した AI すべてを数えます。説明文に行が出ます。そのほかはチーム戦の仕様どおりです（AI の指導者の志向のうちチームで効くもの、諜報任務のコストがメンバー数倍になることなど）。
-- **属国にする（`bVassalState`）:** 参加した AI は自分のチームのまま、植民地の独立と同じ規則の属国になります。技術・地図・研究は共有せず、AI は自分の文明の初期技術で始まります。国力の差では離れませんが、20 ターン（`PEACE_TREATY_LENGTH` の 2 倍）たったあと、態度が指導者の `VassalRefuseAttitudeThreshold`（`CIV4LeaderHeadInfos.xml`）以下になると離れます。離れにくくするには `ATTITUDE_FURIOUS` を書きます。`bTechCostMember` は意味がありません。ゲームオプション「属国なし」のときと、自分がだれかの属国のときは、何も起きません。
+- **属国にする（`bVassalState`）:** 参加した AI は自分のチームのまま、植民地の独立と同じ規則の属国になります。技術・地図・研究は共有せず、AI は自分の文明の初期技術で始まります。国力の差では離れません。宗主国が AI のときは、20 ターン（`PEACE_TREATY_LENGTH` の 2 倍）たったあと、態度が指導者の `VassalRefuseAttitudeThreshold`（`CIV4LeaderHeadInfos.xml`）以下になると離れます。宗主国が人間のときは、態度が悪くても自分からは離れませんが、資源の貢物の要求を断って戦争になることがあります。どちらも、起きにくくするには `ATTITUDE_FURIOUS` を書きます。`bTechCostMember` は意味がありません。ゲームオプション「属国なし」のときと、自分がだれかの属国のときは、何も起きません。
 - 参加した AI の志向に `FoundingVassal` があっても発動しません。ゲーム開始時の志向のフック（`PyOnGameStart`）は、参加した AI では呼ばれません。参加した AI の指導者が `TraitGain/RandomBasic` の志向を持てば、参加したときにすぐ基本志向を得ます（`iTurns` 0 で「1 つだけランダムに得て入れ替えない」。神聖ローマの諸侯用）。
 - **メッセージ:** 「（文明）の（指導者）が（自分）と永久同盟を結び、ゲームに参加」を、そのチームを知るプレイヤーに出し、リプレイにも残します。
 - Python: `CvTraitInfo.isFoundingVassal()`・`getFoundingVassalCivilization()`・`getFoundingVassalLeader()`・`getFoundingVassalHandicap()`・`getFoundingVassalRange()`・`getNumFoundingVassalCivilizations()`・`getFoundingVassalCivilizations(i)`・`isFoundingVassalTechCostMember()`・`isFoundingVassalState()`、`CyPlayer.getAIHandicapType()`・`isFoundingVassal()`。
@@ -271,6 +271,60 @@
 	<bShareGold>1</bShareGold>
 	<bShareBonuses>1</bShareBonuses>
 </PersonalUnion>
+```
+
+### TraitInfo/SplitEmpire（v3）
+
+植民地を独立させる条件を変えるノードです。元のゲームでは、首都と別の大陸を丸ごと、都市が 2 つ以上あり、自分の植民地の首都がまだないときだけ独立させられます。
+
+| タグ | 意味 |
+|---|---|
+| `bSameArea` | 首都以外の好きな都市を選んで独立させられる。首都と同じ大陸でもよい。選んだ都市が新しい文明の首都になる。 |
+| `bColonyArea` | 自分の植民地の首都がある大陸でも独立させられる。1 つの大陸に植民地をいくつも作れる。 |
+| `iRange` | `bSameArea` で、選んだ都市からこのタイル数以内の自分の都市も一緒に移る。省略すると 0 で、選んだ都市だけ。 |
+| `iMinCities` | 必要な都市の数。省略すると、大陸ごとなら 2、選んだ都市なら 1。 |
+| `iMaxColonies` | 同時に持てる植民地の数。省略と -1 は制限なし。 |
+
+- 首都と、選んだ都市より首都のほうが近い都市は残ります。距離は海をまたいで数えるので、群島でも使えます。
+- 新しい文明は、元のゲームの植民地と同じです。自分の技術をすべて持つ AI で、自発的な属国になり、都市ごとに守備兵が 2 体付きます。プレイヤーの枠を 1 つ使い、枠は全部で 18 です。
+- 属国が 1 つ増えるごとに、宗主国の全都市の幸福が 1 増えます。強すぎるときは `iMaxColonies` で絞ります。
+- 自分がだれかの属国のときと、ゲームオプション「属国なし」のときは、独立させられません。
+- **操作:** 内政アドバイザーの右下のボタンから「独立させる都市を選ぶ...」を選びます。
+- **解放:** 1 つの大陸に植民地がいくつもあるとき、都市を解放する相手は、首都がいちばん近い植民地です。
+- **AI:** 戦争中でないとき、産出のわりに維持費が高い都市の組を手放します。都市が 4 つ以上残り、組が全都市の 3 分の 1 以下のときだけです。聖都・世界遺産のある都市・得たばかりの都市は手放しません。AI がこの方法で手放すのは、植民地が 3 つになるまでです。
+- 説明文に、タグごとの行が出ます。
+- Python: `CvTraitInfo.isSplitEmpire()`・`isSplitSameArea()`・`isSplitColonyArea()`・`getSplitRange()`・`getSplitMinCities()`・`getSplitMaxColonies()`、`CyPlayer.isSplitSameArea()`・`isSplitColonyArea()`・`getSplitMaxColonies()`・`getNumColonies()`・`canSplitCity(pCity)`・`splitEmpireCity(pCity)`。
+
+```xml
+<SplitEmpire>
+	<bSameArea>1</bSameArea>
+	<bColonyArea>1</bColonyArea>
+	<iRange>4</iRange>
+	<iMaxColonies>3</iMaxColonies>
+</SplitEmpire>
+```
+
+### TraitInfo/VassalLoyalty（v3）
+
+自分の属国が、自分から離れるのを抑えるノードです。宗主国の志向に書きます。
+
+| タグ | 意味 |
+|---|---|
+| `bAllVassals` | 1 ならすべての属国、0（省略時）なら自国から生まれた属国（独立させた植民地と、`FoundingVassal` の `bVassalState` の文明）だけに効く。 |
+| `bNoIndependence` | 属国の側から属国をやめられない。AI の属国は、資源の貢物の要求も断らない。 |
+| `iAttitude` | 属国の AI の、自分への態度に足す値。 |
+
+- 完全に止めるなら `bNoIndependence`、離れにくくするだけなら `iAttitude` を書きます。両方書くこともできます。
+- 元のゲームでは、宗主国が人間のとき、AI の属国は態度が悪くても自分からは離れません。人間にとっての利点は、主に貢物を断られないことです。宗主国が AI のときは、離れるかどうかに効きます。
+- `bNoIndependence` でも、宗主国がほかの国の属国になると離れます。`FoundingOverlord` の独立戦争も止めません。
+- 属国の指導者の名前の説明に、独立できないことと態度の行が出ます。
+- Python: `CvTraitInfo.isVassalLoyaltyAll()`・`isVassalNoIndependence()`・`getVassalLoyaltyAttitude()`、`CyTeam.isVassalNoIndependence(eMaster)`。
+
+```xml
+<VassalLoyalty>
+	<bAllVassals>1</bAllVassals>
+	<bNoIndependence>1</bNoIndependence>
+</VassalLoyalty>
 ```
 
 ### TraitInfo/iTributeDemandTurns

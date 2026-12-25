@@ -3141,6 +3141,27 @@
 			<Description>TXT_KEY_TRAIT_TEST_STOP_WORLD</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TEST_STOP_WORLD_SHORT</ShortDescription>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_SPLIT_EMPIRE</Type>
+			<Description>TXT_KEY_TRAIT_TEST_SPLIT_EMPIRE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_SPLIT_EMPIRE_SHORT</ShortDescription>
+			<SplitEmpire>
+				<bSameArea>1</bSameArea>
+				<bColonyArea>1</bColonyArea>
+				<iRange>4</iRange>
+				<iMaxColonies>3</iMaxColonies>
+			</SplitEmpire>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_VASSAL_LOYALTY</Type>
+			<Description>TXT_KEY_TRAIT_TEST_VASSAL_LOYALTY</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_VASSAL_LOYALTY_SHORT</ShortDescription>
+			<VassalLoyalty>
+				<bAllVassals>1</bAllVassals>
+				<bNoIndependence>1</bNoIndependence>
+				<iAttitude>3</iAttitude>
+			</VassalLoyalty>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

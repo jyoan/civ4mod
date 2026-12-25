@@ -537,6 +537,7 @@ void CvPlayerAI::AI_doTurnUnitsPost()
 /************************************************************************************************/
 	// Moved here per alexman's suggestion
 	AI_doSplit();	
+	AI_doSplitCities();	// SplitEmpire of the traits (added by Trait Workshop)
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                        END                                                  */
 /************************************************************************************************/
@@ -5068,6 +5069,7 @@ int CvPlayerAI::AI_getAttitudeVal(PlayerTypes ePlayer, bool bForced) const
 	iAttitude += GET_PLAYER(ePlayer).getExcommunicatedAttitude(getID());	// ePlayer is excommunicated from our state religion (added by Trait Workshop)
 	iAttitude += GET_PLAYER(ePlayer).getCrusadeAttitude(getID());	// we are on a crusade against ePlayer (added by Trait Workshop)
 	iAttitude += getMarriageAttitude(ePlayer);	// Marriage/iAttitudeChange of the traits (added by Trait Workshop)
+	iAttitude += getVassalLoyaltyAttitude(ePlayer);	// VassalLoyalty/iAttitude of the traits of ePlayer (added by Trait Workshop)
 
 	return range(iAttitude, -100, 100);
 }
@@ -6029,7 +6031,8 @@ bool CvPlayerAI::AI_considerOffer(PlayerTypes ePlayer, const CLinkList<TradeData
 		{
 			if (AI_getAttitude(ePlayer, false) <= GC.getLeaderHeadInfo(getPersonalityType()).getVassalRefuseAttitudeThreshold()
 				&& GET_TEAM(getTeam()).getAtWarCount(true) == 0
-				&& GET_TEAM(GET_PLAYER(ePlayer).getTeam()).getDefensivePactCount() == 0)
+				&& GET_TEAM(GET_PLAYER(ePlayer).getTeam()).getDefensivePactCount() == 0
+				&& !GET_TEAM(getTeam()).isVassalNoIndependence(GET_PLAYER(ePlayer).getTeam()))	// VassalLoyalty of the traits of the master (added by Trait Workshop)
 			{
 				iOurValue *= (GET_TEAM(getTeam()).getPower(false) + 10);
 				iOurValue /= (GET_TEAM(GET_PLAYER(ePlayer).getTeam()).getPower(false) + 10);
