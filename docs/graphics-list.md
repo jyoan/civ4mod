@@ -1075,3 +1075,29 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | 旗・文明のボタン | the winged sun disk of Assyria with the god Ashur drawing a bow inside the ring, simple flat emblem, wings spread wide | 旗は白い図柄だけを残す。64 px でも翼と輪が分かるように単純にする |
 | UNIT_ASSYRIA_SIEGE_TOWER | an Assyrian siege engine on wheels covered with hides, a low tower with archers at the front and a long battering pole pushed against a brick wall, on an earth ramp, side view | カタパルトと見分けられるように、投げる腕を描かない |
 | BUILDING_ASSYRIA_EKAL_MASHARTI | a walled Assyrian palace of the arsenal with stepped battlements, a gate flanked by two winged bulls, chariots and spears in the courtyard, seen from above at an angle | 門の両側の有翼の牡牛を大きく描く |
+
+## AR. 周公旦と周の諸侯・プトレマイオス3世（2026-12-25。未依頼）
+
+`civ-design` の中国の指導者の周公旦、その属国になる 6 国、エジプトの指導者のプトレマイオス3世の分。仕様と作り方は J・K と同じ。画像は `art-src/zhou/handoff/`・`art-src/ptolemy/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| DukeOfZhou_Happy.dds / DukeOfZhou_Angry.dds（指導者の一枚絵、2 枚） | `art-src/zhou/handoff/Art/LeaderHeads/DukeOfZhou/` | 始皇帝（3D） | G の国王と同じ形式と手順 |
+| PtolemyIII_Happy.dds / PtolemyIII_Angry.dds（指導者の一枚絵、2 枚） | `art-src/ptolemy/handoff/Art/LeaderHeads/PtolemyIII/` | アレクサンドロス（3D） | G の国王と同じ形式と手順 |
+| LEADER_DUKE_OF_ZHOU・LEADER_PTOLEMY_III（ボタン） | `Buttons/LeaderHeads/` | 始皇帝・アレクサンドロス | 縦に縮める前の一枚絵から作る |
+| 諸侯の君主 6 人の一枚絵（優先度は低い。TaigongWang・Boqin・DukeOfShao・ShuYu・KangShu・WeiziQi） | `art-src/zhou/handoff/Art/LeaderHeads/` | 王建・始皇帝・クビライ（3D） | 1 人 1 枚でよい（表情の違いはなし） |
+| FlagDECAL_Qi.dds ほか 6 国の旗 | `art-src/zhou/handoff/Art/Interface/TeamColor/` | 中国 | 128×128、DXT5、ミップマップ 3 |
+| CIVILIZATION_QI ほか 6 国の文明のボタン | `Buttons/Civilizations/` | 中国 | 旗の図柄から |
+
+旗ができたら、国ごとに新しい `ART_DEF_CIVILIZATION_*` が要る。
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| DukeOfZhou の一枚絵 | oil painting portrait of the Duke of Zhou, Chinese regent around 1040 BC, dignified man in his fifties with a calm kind look, long thin black beard, hair tied in a topknot under a flat ritual cap, dark silk robe with cloud patterns crossed at the chest, a ritual bronze vessel with inscriptions behind him | 秦より 800 年前の人物。玉すだれの付いた皇帝の冠や、後の時代の官服を描かない |
+| DukeOfZhou_Angry | 同じ絵で、眉を寄せ、目を伏せずに見すえている | 構図は変えない |
+| PtolemyIII の一枚絵 | oil painting portrait of King Ptolemy III Euergetes of Egypt around 240 BC, heavy-set Macedonian man in his forties with curly hair and clean-shaven round face, white cloth diadem tied behind the head, purple cloak over a white Greek tunic, one hand on a papyrus scroll, the harbor and lighthouse of Alexandria behind | ギリシャ風の王で、ファラオの頭巾は描かない。大灯台は遠くに小さく |
+| PtolemyIII_Angry | 同じ絵で、笑みを消し、巻物を引き寄せている | 構図は変えない |
+| 諸侯の一枚絵 | oil painting portrait of a feudal lord of the early Zhou dynasty around 1040 BC, robe crossed at the chest, topknot with a small bronze cap | 6 人を見分ける持ち物: 太公望は釣り竿（白髪の老人）、伯禽は竹簡、召公は甘棠の枝、唐叔虞は桐の葉（若者）、康叔は青銅の斧、微子啓は殷の白い衣と青銅の酒器 |
+| 6 国の旗・文明のボタン | ancient Chinese bronze inscription character on a plain field | 国の名の一字（斉・魯・燕・晋・衛・宋）を金文風の太い線で。旗は白い図柄だけを残す。64 px でも読めるように、字の形は単純にする |

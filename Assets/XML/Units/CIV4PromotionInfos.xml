@@ -5561,9 +5561,7 @@
 				<iBarbarian>25</iBarbarian>
 			</ConditionalCombat>
 			<CombatSpoils>
-				<iCapturePercent>15</iCapturePercent>
 				<iBarbarianCapturePercent>50</iBarbarianCapturePercent>
-				<CapturePrereqTech>TECH_FEUDALISM</CapturePrereqTech>
 			</CombatSpoils>
 			<Button>,Art/Interface/Buttons/Promotions/Combat5.dds,Art/Interface/Buttons/Warlords_Atlas_1.dds,5,10</Button>
 		</PromotionInfo>

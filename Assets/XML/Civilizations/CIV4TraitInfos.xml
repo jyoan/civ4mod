@@ -3549,6 +3549,10 @@
 			<Type>TRAIT_CORVEE</Type>
 			<Description>TXT_KEY_TRAIT_CORVEE</Description>
 			<ShortDescription>TXT_KEY_TRAIT_CORVEE_SHORT</ShortDescription>
+			<WonderReplica>
+				<iCostModifier>50</iCostModifier>
+				<bDefeatedOnly>1</bDefeatedOnly>
+			</WonderReplica>
 			<Hurrys>
 				<Hurry>
 					<HurryType>HURRY_POPULATION</HurryType>
@@ -4176,6 +4180,9 @@
 					</FreePromotionDomains>
 				</FreePromotionSet>
 			</FreePromotionSets>
+			<Submission>
+				<bBeforeWar>1</bBeforeWar>
+			</Submission>
 			<ConditionalFreeTraits>
 				<ConditionalFreeTrait>
 					<TraitType>TRAIT_STEPPE_UNITY_VISION</TraitType>
@@ -4368,6 +4375,7 @@
 			<Type>TRAIT_SUN_KING</Type>
 			<Description>TXT_KEY_TRAIT_SUN_KING</Description>
 			<ShortDescription>TXT_KEY_TRAIT_SUN_KING_SHORT</ShortDescription>
+			<iGreatPeoplePoolPercent>100</iGreatPeoplePoolPercent>
 			<iWonderProductionCulturePercent>50</iWonderProductionCulturePercent>
 			<WorldWonderCommerceChanges>
 				<iCommerce>0</iCommerce>
@@ -6959,6 +6967,37 @@
 				<iGarrisonDamage>10</iGarrisonDamage>
 				<iGarrisonDamageLimit>90</iGarrisonDamageLimit>
 			</Siege>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_ENFEOFFMENT</Type>
+			<Description>TXT_KEY_TRAIT_ENFEOFFMENT</Description>
+			<ShortDescription>TXT_KEY_TRAIT_ENFEOFFMENT_SHORT</ShortDescription>
+			<SplitEmpire>
+				<bSameArea>1</bSameArea>
+				<bColonyArea>1</bColonyArea>
+				<iRange>4</iRange>
+				<CivilizationTypes>
+					<CivilizationType>CIVILIZATION_QI</CivilizationType>
+					<CivilizationType>CIVILIZATION_LU</CivilizationType>
+					<CivilizationType>CIVILIZATION_YAN</CivilizationType>
+					<CivilizationType>CIVILIZATION_JIN</CivilizationType>
+					<CivilizationType>CIVILIZATION_WEY</CivilizationType>
+					<CivilizationType>CIVILIZATION_SONG</CivilizationType>
+				</CivilizationTypes>
+			</SplitEmpire>
+			<VassalLoyalty>
+				<bNoIndependence>1</bNoIndependence>
+			</VassalLoyalty>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_BOOKS_OF_THE_SHIPS</Type>
+			<Description>TXT_KEY_TRAIT_BOOKS_OF_THE_SHIPS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_BOOKS_OF_THE_SHIPS_SHORT</ShortDescription>
+			<TechShare>
+				<iTeams>2</iTeams>
+				<AttitudeThreshold>ATTITUDE_FRIENDLY</AttitudeThreshold>
+				<iMaxPerTurn>1</iMaxPerTurn>
+			</TechShare>
 		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

@@ -44,7 +44,7 @@
 | `Movement/bRiverNavigation`・`Movement/bFreeEmbark` の昇進 | ヴァイキング |
 | `Shipwreck` の昇進 | ヴァイキング |
 | `Pillage/bNoMoveCost`・`Pillage/iHealPercent`・`Pillage/iExperience` の昇進 | ラグナル |
-| `Hurrys`（`bWondersOnly`・`bIgnoreCostModifier`） | 始皇帝 |
+| `Hurrys`（`bWondersOnly`・`bIgnoreCostModifier`）、`WonderReplica`（2026-12-25） | 始皇帝 |
 | `FeatureEffects/Routes`・`FeatureEffects/Maintain` の森 | イロコイ（2026-12-24 まではアメリカ先住民） |
 | `FeatureEffects/Routes`・`Maintain`・`HealthChanges`・`YieldChangeList` のジャングル、`FeatureEffects/Conversions`（森 → ジャングル）、`StartBias/Features` のジャングル | ブラジル（2026-12-24 まではクメールとスーリヤヴァルマン2世） |
 | 昇進の `TerrainDoubleMoves`・`TerrainDefenses` の砂漠、`StartBias/Terrains` の砂漠、石油の `Reveal/Bonuses`・`StartBias/BonusBiases`・`BonusYieldChanges`、オアシスの `FeatureEffects/YieldChangeList` | アラブ |
@@ -74,7 +74,7 @@
 | 昇進の `ConditionalCombat/iOtherReligion`・`ConditionalCombat/iStateReligionCityAttack` | イザベル |
 | `NoObsolescence/BuildingClasses` の城壁・城、`BuildingHappinessChanges` の城壁・城、`bStackCityDefense`（2026-11-30 に王建から移した） | ギルガメッシュ |
 | `bNewCityStateReligion`、`bOtherReligionsToCapital` | ザラ・ヤコブ |
-| `ConditionalCombat/iBarbarian`・`CombatSpoils/iBarbarianCapturePercent`・`CapturePrereqTech` の昇進（2026-12-24）、`PrereqTech`（騎乗）+ `Barbarian/bVision` | チンギス・ハーン |
+| `ConditionalCombat/iBarbarian`・`CombatSpoils/iBarbarianCapturePercent` の昇進（2026-12-24）、`PrereqTech`（騎乗）+ `Barbarian/bVision`、`Submission/bBeforeWar`（2026-12-25） | チンギス・ハーン |
 | `EspionageMissionInfo/SmuggleBonuses`（暦の資源の密輸） | ビザンチン（2026-12-24） |
 | `ProcessInfo/ProductionTransfer`（都市の生産力をほかの都市へ送る） | ドイツ（2026-12-24） |
 | `Borders/EnemyAttrition` | オラニエ公ヴィレム1世 |
@@ -88,7 +88,7 @@
 | `CityPlotBuildingProductionModifiers` のジャングル・世界遺産 | 誰も持たない（2026-12-24 まではスーリヤヴァルマン2世） |
 | `CityPlotBuildingProductionModifiers` の丘陵・宗教建築 | エチオピア |
 | `GoldenAge/iLandMovesChange`、昇進の `ConditionalCombat/iGoldenAge`、`GoldenAge/UnitClasses`（大将軍）、`GoldenAge/iUnitsChange`、昇進の `ConditionalCombat/iGoldenAgeAdvantage` | ペルシャ |
-| `WorldWonderCommerceChanges` の文化、`iWonderProductionCulturePercent` | ルイ14世 |
+| `WorldWonderCommerceChanges` の文化、`iWonderProductionCulturePercent`、`iGreatPeoplePoolPercent`（2026-12-25） | ルイ14世 |
 | `Water/RiverEdgeYieldPercents` | シュメール |
 | 偵察ユニットへの `bChooseGoody`・歩哨の昇進、首都の建設時の斥候（`PyOnCityFounded`） | ジョアン2世 |
 | `Hurrys` の資金（制限なし）、大商人の `UniqueUnits` | マンサ・ムサ |
@@ -179,6 +179,8 @@
 | `Conquest/Knowledge`（征服した都市の技術と研究） | アッシリア |
 | `Borders/Occupation`（敵の土地の占領） | ティグラト・ピレセル3世 |
 | `Siege`（都市の包囲と開城） | アッシュールバニパル |
+| `SplitEmpire`（`bSameArea`・`bColonyArea`・`iRange`・`CivilizationTypes`）、`VassalLoyalty/bNoIndependence` | 周公旦 |
+| `TechShare`（友好的な相手の技術） | プトレマイオス3世 |
 | 建物の `iOccupationTimeModifierPerCity`（建てた都市の数だけ、占領した都市の反乱が短くなる） | アッシリアのエカル・マシャルティ |
 | `Conquest/bLearnFromVassals`（属国の固有も学ぶ）、`bStackUniques`（固有を並べて使う） | アレクサンドロス |
 | `SpecialistGreatPeoplePoints`（定住した偉人の偉人ポイント）、`CityEffects` の `PopulationCommercePercents`（人口ごとの研究） | 世宗大王 |
@@ -197,7 +199,7 @@
 | ヴァイキング（文明） | 作業船・ガレー船・三段櫂船・キャラベル船・ガレオン船・私掠船が川を進める（2026-11-28 から、川の陸のタイルにいる陸のユニットを攻撃・捕獲できる）。乗船・下船で移動力を余分に使わない。2026-12-13 から、艦船が沈むと積み荷が 3 タイル以内の陸（航空機は自分か味方の都市）に漂着する。外洋で沈んだときは漂着しない | `FreePromotionSets` で、`Movement/bRiverNavigation`・`Movement/bRiverAttack` の昇進を作業船・ガレー船・三段櫂船・キャラベル船・ガレオン船・私掠船に、`Movement/bFreeEmbark` の昇進を陸上ユニットに、`Shipwreck`（`iRange` 3、`DeadlyTerrains` は外洋、体力は変えない）の昇進「難破の心得」（`PROMOTION_SHIPWRECK_LORE`）を全部の艦船に配る | 実装済み `TRAIT_LONGSHIP` |
 | ラグナル | 略奪で移動力を使わない。略奪するとユニットが回復する。自分のチームの領土の外で施設を略奪すると経験値 +3（2026-11-28） | `FreePromotionSets` で、`Pillage/bNoMoveCost`・`Pillage/iHealPercent`・`Pillage/iExperience` の昇進を陸上の戦闘ユニットに配る | 実装済み `TRAIT_RAIDING` |
 | 赤毛のエイリーク（ヴァイキングの 2 人目。2026-12-25 に追加） | 緑の島（短縮名「緑」）: 都市を建設すると、都市のタイルと周囲 1 マスのツンドラが草原に、氷土が平原になる。陸上・海上の全ユニットに無料の昇進「流氷渡り」（氷河を通れる） | `CityFoundedTerrains`、`FreePromotionSets`、昇進の `Movement/ImpassablePlotPassages` | 実装済み、ゲームで未確認 `TRAIT_GREEN_ISLAND` |
-| 始皇帝 | 奴隷制なしで、遺産（世界遺産・国家遺産）を人口で緊急生産できる。遺産の人口による緊急生産に追加の費用がかからない（生産 0 のときの +50% と人口を使ったときの不満は残る。2026-11-19 に `Hurrys` へ書き換えたので、追加の費用の無視は人口による緊急生産だけになった。以前は資金による緊急生産にも効いていた） | `Hurrys`（`HURRY_POPULATION`、`bWondersOnly`、`bIgnoreCostModifier`） | 実装済み `TRAIT_CORVEE` |
+| 始皇帝 | 奴隷制なしで、遺産（世界遺産・国家遺産）を人口で緊急生産できる。遺産の人口による緊急生産に追加の費用がかからない（生産 0 のときの +50% と人口を使ったときの不満は残る。2026-11-19 に `Hurrys` へ書き換えたので、追加の費用の無視は人口による緊急生産だけになった。以前は資金による緊急生産にも効いていた）。破った文明の世界遺産を、コスト +50% で自国にも建てられる（2026-12-25） | `Hurrys`（`HURRY_POPULATION`、`bWondersOnly`、`bIgnoreCostModifier`）、`WonderReplica`（`bDefeatedOnly` 1、`iCostModifier` 50） | 実装済み `TRAIT_CORVEE`（複製はゲームで未確認） |
 | スー族（文明。2026-12-24 にアメリカ先住民から改名） | クーを数える（短縮名「クー」）: 騎乗ユニットとヘリコプターは、平地（森林・ジャングルのないタイル。平地の都市を含む）の敵を攻撃するとき撤退率 +25%。撤退に成功すると経験値 3（通常は 1）。丘陵での攻撃と防御 -20%。騎乗の技術を得ると馬 1 つ。平原と馬の近くから始まりやすい | `FreePromotionSets`（`UNITCOMBAT_MOUNTED`・`UNITCOMBAT_HELICOPTER` に `PROMOTION_COUNTING_COUP`）、`StartBias`（`TERRAIN_PLAINS` 10・`BONUS_HORSE` 50）、`ConditionalFreeTraits`（`TECH_HORSEBACK_RIDING` で `TRAIT_COUNTING_COUP_HORSE`） | 実装済み、ゲームで未確認 `TRAIT_COUNTING_COUP` |
 | イロコイ（文明。2026-12-24 に追加。志向はアメリカ先住民から移した） | 森の民: 自国の領土の森を道路として扱う（移動と交易網）。施設を作っても森が残る | `FeatureEffects/Routes`（森 → `ROUTE_ROAD`）、`FeatureEffects/Maintain`（森） | 実装済み `TRAIT_FOREST_PEOPLE` |
 | クメール（文明。2026-12-24） | 水利都市（短縮名「水利」。名前は**仮**）: 首都のタイルと隣の 8 タイルが、いつでも淡水になる。全都市に無償の市民 1 人（人口に含まれず、食料を消費せず、不満や不衛生の原因にもならない。働けるのは農場と施設のないタイルだけ） | `CityEffects`（`bCapital` + `bAddsFreshWater`、条件なしの `iFreeCitizen` 1 + `FreeCitizenPlots`） | 実装済み、ゲームで未確認 `TRAIT_HYDRAULIC_CITY` |
@@ -221,6 +223,8 @@
 | アッシリア（文明。2026-12-25 に追加） | 粘土板の戦利品（短縮名「粘土板」）: 都市を征服すると、相手の技術を 1 つ得る（今すぐ研究できるものから選ぶ）。なければ研究を得る（人口 1 につき 20・建造物の費用の 20%・文化の 10%）。都市につき 1 回。蛮族の都市は研究だけ | `Conquest/Knowledge` | 実装済み、ゲームで未確認 `TRAIT_TABLET_SPOILS` |
 | ティグラト・ピレセル3世 | 帝国の属州（短縮名「属州」）: 戦争中、敵の領土でターンを終えた戦闘ユニットが、そのタイルを占領する。講和の 10 ターン後に返す | `Borders/Occupation`（`iKeepTurns` 10） | 実装済み、ゲームで未確認 `TRAIT_IMPERIAL_PROVINCES` |
 | アッシュールバニパル | バビロンの包囲（短縮名「包囲」）: 都市の周囲をふさぐと食料が入らなくなり、食料が尽きて 5 ターンで、人口と建造物を残して開城する | `Siege`（`iMaxGap` 1・`iSurrenderTurns` 5・`iGarrisonDamage` 10・`iGarrisonDamageLimit` 90） | 実装済み、ゲームで未確認 `TRAIT_SIEGE_OF_BABYLON` |
+| 周公旦（中国。2026-12-25 に追加） | 封建（短縮名「封建」）: 首都以外の都市を選び、4 タイル以内の自国の都市と一緒に属国として独立させる。周の諸侯の 6 国のどれかになる。諸侯は自分から離れられない | `SplitEmpire`（`bSameArea`・`bColonyArea`・`iRange` 4・`CivilizationTypes` 6 国）、`VassalLoyalty`（`bNoIndependence`） | 実装済み、ゲームでは未確認 `TRAIT_ENFEOFFMENT` |
+| プトレマイオス3世（エジプト。2026-12-25 に追加） | 船の書物（短縮名「書物」）: 態度が「親しみを感じている」以上の AI の指導者 2 人が知っている技術を、1 ターンに 1 つまで自動で得る | `TechShare`（`iTeams` 2・`ATTITUDE_FRIENDLY`・`iMaxPerTurn` 1） | 実装済み、ゲームでは未確認 `TRAIT_BOOKS_OF_THE_SHIPS` |
 | 世宗大王（朝鮮の 2 人目。2026-12-25 に追加） | 集賢殿（短縮名「集賢」）: 定住した偉人 1 人につき、同じ種類の偉人ポイント +3。紙で「訓民正音」（短縮名「正音」）を得る: 全都市で人口 1 につき研究 +0.2 | `SpecialistGreatPeoplePoints`、`ConditionalFreeTraits` の `PrereqTech`（`TECH_PAPER`）で `TRAIT_HUNMINJEONGEUM`（`CityEffects` の `PopulationCommercePercents`） | 実装済み、ゲームで未確認 `TRAIT_HALL_OF_WORTHIES` |
 | ディードー（カルタゴの 2 人目。2026-12-25 に追加） | 牛の皮（短縮名「牛皮」）: 他国の文化圏にも都市を建てられる。新しい都市は文化レベル「未熟」から。軍事以外のユニットの生産 +50% | `bFoundInForeignTerritory`、`NewCityCultureLevel`、`iNonMilitaryProductionModifier` | 実装済み、ゲームで未確認 `TRAIT_OXHIDE` |
 | バシレイオス2世（ビザンチンの 2 人目。2026-12-25 に追加） | テマ制（短縮名「テマ」）: 要塞が固有の「テマの砦」に替わる。2 タイル以内の味方の防御 +25%・回復 +10%、視界 2 タイル、隣の農場 1 つにつき商業 +1、1 つの都市圏に 1 つまで | 作業の `PrereqOrTraits`・`ReplacedBuild`、施設の `iRange` など | 実装済み、ゲームで未確認 `TRAIT_THEMATA` |
@@ -268,7 +272,7 @@
 | ギルガメッシュ | ウルクの城壁: 城壁と城が陳腐化しない。城壁・城に幸福 +1 ずつ（2026-11-29）。都市の文化による防御と建造物の防御を合計する（2026-11-30 に王建から移した） | `NoObsolescence/BuildingClasses`、`BuildingHappinessChanges`、`bStackCityDefense` | 実装済み `TRAIT_WALLS_OF_URUK` |
 | ジウスドラ（シュメールの 2 人目。2026-12-25 に追加） | ディルムンの岸（短縮名「彼岸」）: 自分のユニットだけが、地図の端を越えて移動・攻撃する（普通の地図では南北の端）。艦船に無料の昇進「死の水の渡し」（氷に入れる） | `MapWrap/bUnitsWrapX`・`bUnitsWrapY`、`FreePromotionSets`、昇進の `Movement/ImpassablePlotPassages` | 実装済み、ゲームで未確認 `TRAIT_SHORE_OF_DILMUN` |
 | ザラ・ヤコブ | 信仰の王: 新しい都市に国教が広まる。ほかの文明が宗教を創始すると、首都にその宗教が広まる（さかのぼらない。2026-11-28） | `bNewCityStateReligion`、`bOtherReligionsToCapital` | 実装済み `TRAIT_KING_OF_FAITH` |
-| チンギス・ハーン（2026-12-24） | 草原の統一: 陸上の戦闘ユニット（斥候も）は、蛮族との戦闘力 +25%、倒した蛮族（動物は除く）を 50% で配下にする。封建制度を得ると、ほかの文明の倒したユニットも 15% で配下になる（蛮族は合わせて 65%）。騎乗を得ると蛮族の視界を共有する（蛮族のユニット・動物・都市が見ているタイルが見える。2026-11-19 から） | `FreePromotionSets`（`DOMAIN_LAND` の全兵科に `PROMOTION_STEPPE_UNITY`。`ConditionalCombat/iBarbarian` 25、`CombatSpoils/iBarbarianCapturePercent` 50・`iCapturePercent` 15・`CapturePrereqTech` `TECH_FEUDALISM`）、`ConditionalFreeTraits` の `PrereqTech`（`TECH_HORSEBACK_RIDING`）で `TRAIT_STEPPE_UNITY_VISION`（`Barbarian/bVision`） | 実装済み、ゲームで未確認 `TRAIT_STEPPE_UNITY` |
+| チンギス・ハーン（2026-12-25） | 草原の統一: 陸上の戦闘ユニット（斥候も）は、蛮族との戦闘力 +25%、倒した蛮族（動物は除く）を 50% で配下にする。封建制度を得ると、宣戦の前でも AI の文明に降伏を求められる（2026-12-25 に、ほかの文明のユニットの 15% の捕獲と入れ替えた）。騎乗を得ると蛮族の視界を共有する（蛮族のユニット・動物・都市が見ているタイルが見える。2026-11-19 から） | `FreePromotionSets`（`DOMAIN_LAND` の全兵科に `PROMOTION_STEPPE_UNITY`。`ConditionalCombat/iBarbarian` 25、`CombatSpoils/iBarbarianCapturePercent` 50）、`Submission/bBeforeWar` 1、`ConditionalFreeTraits` の `PrereqTech`（`TECH_HORSEBACK_RIDING`）で `TRAIT_STEPPE_UNITY_VISION`（`Barbarian/bVision`） | 実装済み、ゲームで未確認 `TRAIT_STEPPE_UNITY` |
 | チンギス・ハーン（2026-12-24 まで） | 草原の統一: 蛮族と平和。騎乗を得ると蛮族の視界を共有する（蛮族のユニット・動物・都市が見ているタイルが見える。2026-11-19 に追加。視界は強力なので騎乗を条件にした）。ゲーム開始時にゲーム全体を破壊的な蛮族にする（2026-11-29。AI のチンギスでも。「蛮族なし」が有効なら何もしない） | `Barbarian/bAlly`、`ConditionalFreeTraits` の `PrereqTech`（`TECH_HORSEBACK_RIDING`）で `TRAIT_STEPPE_UNITY_VISION`（`Barbarian/bVision`）、`PyOnGameStart` の `forceGameOption(pPlayer, eTrait, 'GAMEOPTION_RAGING_BARBARIANS')`。Help `TXT_KEY_TRAIT_STEPPE_UNITY_HELP` | 実装済み `TRAIT_STEPPE_UNITY` |
 | スターリン | NKVD（2026-12-24 に「チェカ」から改名。チェカは 1917〜22 年の組織で、スターリンの時代は NKVD。短縮名も「NKVD」。固有ユニット「チェキスト」の名前はそのまま）: 最初から生産「諜報」（ハンマーを諜報ポイントに）を選べる。固有ユニット「チェキスト」（スパイ。移動力 2、コスト 30）。諜報ポイント +25%。諜報任務「要人の殺害」「要人の誘拐」「体制転覆」（相手が採用できる社会制度を何でも押し付ける）「国教転覆」（自分の国教でない宗教か国教なしを押し付ける）を使える（ほかの文明は使えない。後の 2 つは 2026-11-23 に追加）。水源への毒混入・不満を煽るの値が 8 → 12。ほかの文明と接触する前の諜報ポイントも貯まる（2026-12-10、ユーザーの指定） | 生産の `PrereqOrTraits`（`PROCESS_ESPIONAGE`）、`UniqueUnits`（`UNIT_CHEKIST`）、`CommerceModifiers`、`bStockEspionageBeforeContact`、諜報任務の `PrereqOrTraits`・`DisableTraits`（`ESPIONAGEMISSION_CHEKA_CITY_POISON_WATER`・`_UNHAPPINESS`） | 実装済み `TRAIT_CHEKA`（2026-11-22。焦土 `TRAIT_SCORCHED_EARTH` は同日に削除し、`Borders/EnemyAttrition` はヴィレムへ移した） |
 | ガンジー | 非暴力不服従: 敵の厭戦感情 +100%。都市の宗教 1 つにつき偉人率 +10%（2026-11-28 に防衛時の戦闘力 +10% を外し、+50% から上げた）。非難: ガンジーに宣戦した文明への、ほかの文明の態度 -2（その戦争が続く間。2026-11-28） | `iEnemyWarWearinessModifier`、`Religion/iGreatPeopleRate`、`iDenounceAttitudeChange` -2 | 実装済み `TRAIT_SATYAGRAHA` |
@@ -281,7 +285,7 @@
 | スーリヤヴァルマン2世（2026-12-24 まで。データは残し、誰も持たない。森の変化と開始位置のバイアスは、ブラジルの「密林の民」に入れた） | 大寺院（短縮名「寺」。2026-11-28）: 都市圏のジャングル 1 つにつき世界遺産の生産 +5%（自国の領土、施設の下のジャングルも数える）。自国の領土の森が毎ターン 1% でジャングルになる（草原だけ）。開始位置のバイアス ジャングル 1 タイルにつき +10%（密林の民と合わせて +20%） | `CityPlotBuildingProductionModifiers`（`FEATURE_JUNGLE`・`bWorldWonders`・5）、`FeatureEffects/Conversions`（森 → ジャングル 100）、`StartBias/Features` | 実装済み、ゲームで確認済み `TRAIT_GREAT_TEMPLE` |
 | ペルシャ（文明） | 黄金の帝国（2026-11-26 に作り直した。黄金期を起こしやすく、強くする）: 黄金期は陸上ユニットの移動力 +1、全ユニットの戦闘力 +10%（+15% から下げた）。大将軍でも黄金期を起こせる（偉人とは別の種類）。偉人で起こす黄金期に必要な人数 -1（1・1・2 人…）。自国の黄金期に、黄金期でない文明との戦闘で戦闘力 +20%（戦闘ユニット） | `GoldenAge/iLandMovesChange`、`GoldenAge/UnitClasses`、`GoldenAge/iUnitsChange` -1、`FreePromotionSets` で `PROMOTION_GOLDEN_EMPIRE`（`ConditionalCombat/iGoldenAgeAdvantage` 20・`iGoldenAge` 10。2026-11-29 に条件付きの志向 `TRAIT_GOLDEN_EMPIRE_AGE` から移した） | 実装済み `TRAIT_GOLDEN_EMPIRE` |
 | ダレイオス1世 | ダレイコス金貨（短縮名「貨」。2026-11-26。金で領土を得る）: 平時でも AI から都市を金で買える。AI はダレイオスの出す金を 1.25 倍に評価する（都市の値段は 8 割）。インフレ率 -50% | `Deals/bBuyCities`、`Deals/iGoldValueModifier` 25、`iInflationModifier` -50 | 実装済み `TRAIT_DARIC` |
-| ルイ14世 | 太陽王: 世界遺産のある都市は、遺産 1 つにつき文化 +3。世界遺産を生産で完成させると、生産コストの 50% をその都市の文化に足す（2026-11-28） | `WorldWonderCommerceChanges`、`iWonderProductionCulturePercent` 50 | 実装済み、ゲームで確認済み `TRAIT_SUN_KING` |
+| ルイ14世 | 太陽王: 世界遺産のある都市は、遺産 1 つにつき文化 +3。世界遺産を生産で完成させると、生産コストの 50% をその都市の文化に足す（2026-11-28）。全都市の偉人ポイントが首都のバーに集まる（2026-12-25） | `WorldWonderCommerceChanges`、`iWonderProductionCulturePercent` 50、`iGreatPeoplePoolPercent` 100 | 実装済み、文化はゲームで確認済み、偉人のバーは未確認 `TRAIT_SUN_KING` |
 | ジョアン2世 | 探検王: 偵察ユニットが部族集落の報酬を選べ、歩哨の昇進も持つ。首都を建設すると斥候 1 体。固有プロジェクト「トルデシリャス条約」（2026-11-24。光学か紙。コスト 300・数値は仮）: 完成時の首都を通る線で地図を東西に分け、選んだ側（AI は陸の多い側）が優先地域。優先地域の他文明の都市 1 つにつき毎ターン金 +1。他文明が優先地域に都市を建てると、建てた側が 25 ×（建てた側の時代 + 1）× 都市の人口（ゲーム速度で変わる）の金を払う・技術を 1 つ渡す・その都市に「教皇の非難」（`BUILDING_TORDESILLAS_VIOLATION`。不満 +3、建設不可、占領されても残る、核で消えない。2026-11-24 に「トルデシリャス条約違反」から改名。条約が教皇の勅書を下敷きにしていたため）が建つ、から選ぶ | `FreePromotionSets`（`bChooseGoody` の昇進 `PROMOTION_EXPLORER_KING`、`PROMOTION_SENTRY`）、`PyOnCityFounded`、`PROJECT_TORDESILLAS`（`PrereqOrTechs`・`PrereqOrTraits`）、`PyOnProjectBuilt` の `chooseTreatyZone`・`PyOnBeginTurn` の `treatyZoneTurn`・`PyOnOtherCityFounded` の `offerTreatyTerms`、`BUILDING_TORDESILLAS_VIOLATION` | 実装済み `TRAIT_EXPLORER_KING` |
 | マンサ・ムサ | 黄金の巡礼: 普通選挙なしで資金による緊急生産ができる（2026-11-19 に「普通選挙を最初から採用できる」から変更）。大商人の代わりにワンガラ商人（移動力 3、交易任務の金 1.5 倍） | `Hurrys`（`HURRY_GOLD`）、`UniqueUnits`（`UNIT_WANGARA_TRADER`） | 実装済み `TRAIT_GOLDEN_PILGRIMAGE` |
 | オスマン（文明） | デヴシルメ: 都市を征服すると、その都市で徴兵できるユニットが 1 体と、その都市の国教以外の宗教 1 つにつき 1 体加わる（国教がなければすべての宗教を数える。2026-11-28） | `PyOnCityAcquired`（`createConscripts`・`countCityReligions`） | 実装済み `TRAIT_DEVSHIRME` |
@@ -1390,6 +1394,51 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 史実: 1560 年の桶狭間、1567 年からの「天下布武」の印と楽市、1571 年の比叡山、1570〜1580 年の石山合戦、1575 年の長篠、1582 年の本能寺
 - 画像は仮のもの（`docs/graphics-list.md` の AO）
 
+#### 周公旦と周の諸侯・プトレマイオス3世（2026-12-25 に決定。数値は仮）
+
+- 作ってあって使う人のいなかった仕組みの持ち主として足した、中国とエジプトの 3 人目の指導者
+- ユーザーの決定:
+  - 周の属国は、改名ではなく、文明をあらかじめ用意しておく。神聖ローマの諸侯と同じく、選択画面には出さない
+  - プトレマイオス3世の条件は「友好的な 2 人」。最初の案（出会った 3 文明が持つ技術）は強すぎ、ピョートルとも近い。態度を条件にするのはユーザーの案
+  - チャンドラグプタ・マウリヤ（断食の誓い: 聖職者が食料を食べない）は没
+- Claude の案をユーザーが了承: 諸侯の君主 6 人（それぞれの国の始祖）、範囲は 4 タイル、1 ターンに 1 つまで
+- 実装のときに Claude が選んだもの:
+  - 周公旦は宗教・組織（アショーカ・北条時宗と同じ組）、プトレマイオス3世は哲学・海洋（グロティウス・フリードリヒ2世と同じ組）
+  - 諸侯の 6 国に、固有ユニット・固有の建造物・文明の志向はない。君主は、国の特色に合わせた基本志向を 2 つずつ持つ（固有の志向はない）
+
+| 文明 | 君主 | 基本志向 | 色 | 理由 |
+|---|---|---|---|---|
+| 斉 `CIVILIZATION_QI` | 太公望 | 金融・攻撃 | 青緑とレモン | 魚と塩で栄えた国と、兵法の祖 |
+| 魯 `CIVILIZATION_LU` | 伯禽 | 宗教・哲学 | 赤と金 | 周の礼を守り、孔子が生まれた国 |
+| 燕 `CIVILIZATION_YAN` | 召公 | 組織・防衛 | 黒と緑 | 公正な裁きの話と、長城を築いた北の国 |
+| 晋 `CIVILIZATION_JIN` | 唐叔虞 | 拡張・帝国主義 | 金と黒 | 大きく広がり、覇者になった国 |
+| 衛 `CIVILIZATION_WEY` | 康叔 | 組織・カリスマ | 緑と白 | 殷の民を治めた国 |
+| 宋 `CIVILIZATION_SONG` | 微子啓 | 創造・宗教 | 藍と白 | 殷の祭りを受け継いだ国 |
+
+- 知っておくこと:
+  - どの国になるかは乱数。6 国を使い切ると、BtS と同じく、まだいない普通の文明から選ぶ。滅んだ国の名前は、もう使わない
+  - BtS の植民地は、固有を持つ普通の文明がなるので、6 国は少し弱い
+  - 独立させた都市の名前は変わらない。6 国の都市名（10 ずつ）は、その国が新しく建てる都市に使う
+  - 属国 1 つにつき、自分の全都市の幸福 +1。`iMaxColonies` は書いていない（制限なし）ので、強すぎれば書く
+  - AI の周公旦は、維持費の高い都市の組だけを、3 国まで手放す
+  - 自発的な属国の AI は、いつも「親しみを感じている」になる。プトレマイオス3世が自発的な属国を持つと、その 1 人に数えられる。人間は数えない
+  - 態度の「友好的」は、日本語版の画面では「親しみを感じている」（`ATTITUDE_FRIENDLY`。10 以上）
+- 強さを変えるところ: `TRAIT_ENFEOFFMENT` の `iRange`・`iMaxColonies`、`TRAIT_BOOKS_OF_THE_SHIPS` の `iTeams`・`AttitudeThreshold`・`iMaxPerTurn`（例: `ATTITUDE_PLEASED` と 3 人）
+- AI の性格: 周公旦は始皇帝の複製で、より平和的。好きな社会制度は主従制、好きな宗教は儒教。プトレマイオス3世はペリクレスの複製で、技術の取引に応じやすい。好きな社会制度は信教の自由（アレクサンドリアのセラペウムを建てた）。諸侯は絵を借りた指導者の複製
+- 絵・音楽・旗・声: 周公旦は始皇帝、プトレマイオス3世の絵はアレクサンドロス（音楽はペリクレス）。6 国の旗と声は中国、君主の絵は王建（太公望・微子啓）・始皇帝（伯禽・唐叔虞）・クビライ（召公・康叔）
+- 史実: 荀子（儒効篇）は、周公の代に立てられた国を 71、うち姫姓を 53 と数える。船の書物は、ガレノスの伝える「船より」と記された写本の話。アテネから悲劇の公式の写本を 15 タラントンの担保で借り、原本を返さなかった
+- 画像は仮のもの（`docs/graphics-list.md` の AR）
+
+#### 始皇帝・チンギス・ハーン・ルイ14世: 持ち主のいない仕組みを足す（2026-12-25 に決定。数値は仮）
+
+- 新しい文明を作らず、今いる指導者の固有の志向に、使われていなかった仕組みを足した。ゲームでは未確認
+- 目安（ユーザーの「強すぎるか」の相談から）: 固有の能力が 1 つだけの指導者には足し、2 つ以上ある指導者では入れ替える
+- 始皇帝（賦役）: `WonderReplica`。破った文明（自国の属国か、都市を奪った相手）の世界遺産だけ。コスト +50% は、勤労志向の遺産の生産 +50% と、割り増しのない人口での緊急生産が重なるため。史実: 諸侯の国を破るたびに、その宮殿を写して咸陽の北に建てた（『史記』秦始皇本紀）
+- チンギス・ハーン（草原の統一）: `Submission/bBeforeWar`。ほかの文明のユニットの 15% の捕獲（封建制度のあと）を外して入れ替えた。どちらも封建制度のあとに敵を従える能力で、役割が重なる
+  - `iPowerModifier` は付けない。+50 では、大勝している戦争で、自分の軍事力が相手の約 7 割でも降伏する
+  - 付けないときの目安（平和なとき）: 相手の軍事力が全文明の平均の約 7 割以下で、自分の軍事力が相手の約 2.1 倍以上（陸でつながる目標でなければ約 4.2 倍）。相手の指導者の `iVassalPowerModifier` で変わる
+- ルイ14世（太陽王）: `iGreatPeoplePoolPercent` 100。必要なポイントは 100・200・300 と増えるので、ポイントが 2 倍でも偉人は約 1.4 倍。史実: 1682 年に宮廷をヴェルサイユに移し、大貴族に宮廷で暮らすことを求めた
+
 #### アレクサンドロス: 属国からも学び、固有を並べて使う（2026-12-25 に決定）
 
 - ユーザーの案: 属国の固有ももらえるようにし、種類の制限を外して、オデオンとマヤの球技場を同じ都市に建てられるようにする
@@ -1535,7 +1584,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_GOD_KING_WORKS`（神王の造営、短縮名「造営」） | スーリヤヴァルマン2世の志向（2026-12-24）。`FoodProduction` の `bWorldWonders` だけ。`Help` はない |
 | `TRAIT_ASTRONOMICAL_DIARIES`（天文日誌、短縮名「天文」） | バビロニアの文明の志向（2026-12-24）。`BuildingEraCommerceChanges` の図書館の研究 2 だけ。`Help` はない |
 | `TRAIT_FINEST_HOUR_INVADED`（我らは海岸で戦う（侵攻時）、短縮名「海岸」） | チャーチルの `TRAIT_FINEST_HOUR` が `bInvaded` の間に与える（2026-12-24）。`YieldModifiers` の生産 15 だけ |
-| `PROMOTION_STEPPE_UNITY`（草原の統一） | チンギスの志向が陸の全兵科に配る（2026-12-24）。`iBarbarian` 25、`iBarbarianCapturePercent` 50、`iCapturePercent` 15（`CapturePrereqTech` `TECH_FEUDALISM`）。`UnitCombats` は空。ボタンは大将軍の昇進 |
+| `PROMOTION_STEPPE_UNITY`（草原の統一） | チンギスの志向が陸の全兵科に配る（2026-12-24）。`iBarbarian` 25、`iBarbarianCapturePercent` 50（ほかの文明のユニットの捕獲 15% は 2026-12-25 に外した）。`UnitCombats` は空。ボタンは大将軍の昇進 |
 | `ESPIONAGEMISSION_SILK_SMUGGLERS`（絹の密輸） | ビザンチンの固有の諜報任務（2026-12-24）。`iCost` 75、`iDifficultyMod` -50、`TechPrereq` 暦、`SmuggleBonuses` は暦の資源 6 つ |
 | `TRAIT_RUHR`（ルール工業地帯、短縮名「ルール」）・`PROCESS_RUHR`（ルール工業地帯） | ドイツの文明の志向の 2 つ目と、その固有の生産（2026-12-24）。志向そのものにはタグがない。生産のボタンは鉄道の作業 |
 | `CIVILIZATION_IROQUOIS`（イロコイ連邦） | 新しい文明（2026-12-24。Civ5 がモチーフ）。初期技術は狩猟・農業、色は `PLAYERCOLOR_GREEN_AND_BLACK`、旗・都市・ユニットの見た目と声はネイティブ・アメリカン、都市名 24（首都はオノンドーガ。オノンドーガとオナイダは本体のキー）。文明の志向は `TRAIT_FOREST_PEOPLE` |
@@ -1635,6 +1684,12 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_SIEGE_OF_BABYLON`（バビロンの包囲、短縮名「包囲」） | アッシュールバニパルの志向。`Siege`（1・5・10・90）。説明文は自動 |
 | `UNIT_ASSYRIA_SIEGE_TOWER`（攻城塔） | アッシリアの固有のカタパルト。`iBombardRate` 16（本体 8）、`bIgnoreBuildingDefense` 1、`bNoDefensiveBonus` 0。3D とボタンはカタパルト |
 | `BUILDING_ASSYRIA_EKAL_MASHARTI`（エカル・マシャルティ） | アッシリアの固有の兵舎。`iOccupationTimeModifierPerCity` -10。3D とボタンは兵舎 |
+| `LEADER_DUKE_OF_ZHOU`（周公旦） | 中国の 3 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽は始皇帝の複製で、より平和的。好きな社会制度は主従制、好きな宗教は儒教。宗教志向・組織志向・`TRAIT_ENFEOFFMENT` |
+| `LEADER_PTOLEMY_III`（プトレマイオス3世） | エジプトの 3 人目の指導者（2026-12-25）。AI の性格と外交の音楽はペリクレスの複製、絵はアレクサンドロス。好きな社会制度は信教の自由。哲学志向・海洋志向・`TRAIT_BOOKS_OF_THE_SHIPS` |
+| `TRAIT_ENFEOFFMENT`（封建、短縮名「封建」） | 周公旦の志向。`SplitEmpire`（1・1・`iRange` 4・`CivilizationTypes` 6 国）と `VassalLoyalty`（`bNoIndependence`）。説明文は自動 |
+| `TRAIT_BOOKS_OF_THE_SHIPS`（船の書物、短縮名「書物」） | プトレマイオス3世の志向。`TechShare`（2・`ATTITUDE_FRIENDLY`・1）。説明文は自動 |
+| `CIVILIZATION_QI`・`LU`・`YAN`・`JIN`・`WEY`・`SONG` | 周の諸侯の国（斉・魯・燕・晋・衛・宋）。`bPlayable`・`bAIPlayable` 0、文明の志向と固有はなし。初期技術は農業・採鉱、都市名は 10 ずつ、旗と声は中国 |
+| `LEADER_TAIGONG_WANG`・`BOQIN`・`DUKE_OF_SHAO`・`SHU_YU`・`KANG_SHU`・`WEIZI_QI` | 諸侯の君主（太公望・伯禽・召公・唐叔虞・康叔・微子啓）。基本志向 2 つだけ。挨拶は共通の `AI_DIPLO_FIRST_CONTACT_LEADER_ZHOU_LORD_1` |
 | `LEADER_ODA_NOBUNAGA`（織田信長） | 日本の 4 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽は徳川家康の複製で、`iMaxWarRand` 50、`iLimitedWarRand` 50、`iBaseAttackOddsChange` 4、`UNITAI_ATTACK_CITY` +50 など。好きな社会制度は自由市場、嫌いな社会制度は神権政治。フレーバーは軍事 5・金 2。攻撃志向・金融志向・`TRAIT_BURNING_OF_HIEI` |
 | `TRAIT_BURNING_OF_HIEI`（比叡山焼き討ち、短縮名「焼討」） | 信長の志向。`Religion/bNoStateReligion`、`PyOnCityAcquired` の `offerReligionErasure`（建造物 1 つに金 10、無政府 1 ターン、態度 -3）。焼き討ちの説明は `Help` に手で書いてある（数を変えたら、`PROJECT_BURN_HOLY_CITY` と一緒に直す） |
 | `PROJECT_BURN_HOLY_CITY`（聖都焼き討ち） | 固有プロジェクト。費用 100、`bPrereqHolyCity`、回数の制限なし、`iAIWeight` 30、`PyOnBuilt` で `eraseHolyCityReligions`（数は志向と同じ）。ボタンは略奪 |

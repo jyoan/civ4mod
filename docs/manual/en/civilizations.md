@@ -1,6 +1,6 @@
 # Civilizations and leaders
 
-Trait Workshop: Civilizations adds **13 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans, the Hittites, Indonesia and Assyria) and 36 leaders to the 34 civilizations of BtS. It gives each of the 47 civilizations a **civilization trait** (two for Germany and Japan) and each of the 88 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
+Trait Workshop: Civilizations adds **13 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans, the Hittites, Indonesia and Assyria) and 38 leaders to the 34 civilizations of BtS. It gives each of the 47 civilizations a **civilization trait** (two for Germany and Japan) and each of the 90 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
 
 - The help texts in the game (the screen where you choose the civilization and the leader, the Civilopedia, the text of the flag) have the exact numbers. Here are only the main points. The numbers may change with balance updates.
 - The game options No Civilization Traits and No Leader Traits turn off the civilization traits or the unique traits of the leaders (`misc.md`).
@@ -21,8 +21,8 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 | [Byzantium](#byzantium) | **Taxis**<br>The buildings of faith are the strength of the army. The more religious buildings, the stronger the troops. | Justinian I: Hagia Sophia<br>Basil II (v3): Theme System |
 | [Carthage](#carthage) | **Mercenaries**<br>A merchant state that buys its army. The treasury turns into ready troops with experience. | Hannibal: Crossing the Alps, Italian Campaign<br>Dido (v3): Oxhide |
 | [Celtia](#celtia) | **Druid Forest**<br>Living with the forest. The more forest you keep, the more happiness and military strength. | Brennus: Vae Victis<br>Boudica: Queen of Revenge<br>Medb (v3): Cattle Raid of Cooley |
-| [China](#china) | **Hundred Schools**<br>Which thinker goes to which city shapes the state. Planning the combination is a pleasure no other civilization offers. | Qin Shi Huang: Corvee<br>Mao Zedong: Great Leap Forward |
-| [Egypt](#egypt) | **Gift of the Nile**<br>The only civilization that can make rivers. Dig canals into the desert and spread a new Nile with your own hands. | Hatshepsut: Expedition to Punt<br>Ramesses II: My Name Is Ozymandias |
+| [China](#china) | **Hundred Schools**<br>Which thinker goes to which city shapes the state. Planning the combination is a pleasure no other civilization offers. | Qin Shi Huang: Corvee<br>Mao Zedong: Great Leap Forward<br>Duke of Zhou: Enfeoffment (v3) |
+| [Egypt](#egypt) | **Gift of the Nile**<br>The only civilization that can make rivers. Dig canals into the desert and spread a new Nile with your own hands. | Hatshepsut: Expedition to Punt<br>Ramesses II: My Name Is Ozymandias<br>Ptolemy III: Books from the Ships (v3) |
 | [England](#england) | **The Empire on which the Sun Never Sets**<br>A sea empire at its best beyond the sea. Strong expeditions, carried by a fleet that is fast and cheap. | Elizabeth: Letters of Marque<br>Victoria: Great Exhibition<br>Churchill: Never Surrender<br>William III (v3): Bank of England |
 | [Ethiopia](#ethiopia) | **Highland Kingdom**<br>Every city on a hill. Cities that are easy to defend, and fast religious buildings in hilly land. | Zara Yaqob: King of Faith |
 | [France](#france) | **Revolution**<br>Changing civics pays. The price of anarchy becomes a golden age, and the defense holds during it. | Louis XIV: Sun King<br>Napoleon: Grande Armee<br>De Gaulle: Resistance |
@@ -181,12 +181,16 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 - In short: which thinker goes to which city shapes the state. Planning the combination is a pleasure no other civilization offers.
 
 **Qin Shi Huang** (Industrious, Protective): **Corvee** (`TRAIT_CORVEE`)
-- Effect: wonders can be hurried with population without Slavery, with no extra cost for hurrying a wonder with population.
-- In short: an emperor who builds wonders with people. Great works like the Great Wall are finished at once by the force of population.
+- Effect: wonders can be hurried with population without Slavery, with no extra cost for hurrying a wonder with population. You can build your own copy of each world wonder in the cities of a civilization you have defeated (your vassal, or one you took a city from), for +50% production cost. (The copies were added in v3.)
+- In short: an emperor who builds wonders with people. Great works like the Great Wall are finished at once by the force of population. Like the palaces of the defeated states, which he had copied at his capital, the wonders of the others can stand in your country too.
 
 **Mao Zedong** (Expansive, Protective): **Great Leap Forward** (`TRAIT_GREAT_LEAP`)
 - Effect: the unique civic Great Leap Forward replaces State Property. It raises the yield of workshops and is not affected by forced civics. While it is adopted: People's Commune (workshops cannot be replaced by other improvements; replacing an improvement with a workshop gives gold and production by the value of the old improvement).
 - In short: a planned economy that turns the country into workshops. Every cottage or farm replaced by a workshop pays back, which rewards a bold change.
+
+**Duke of Zhou** (Spiritual, Organized; v3): **Enfeoffment** (`TRAIT_ENFEOFFMENT`)
+- Effect: you can choose any city except the capital and make it independent as your vassal, together with your cities within 4 tiles of it. It can be on the landmass of the capital, and there is no limit (the button at the lower right of the domestic advisor). The new country is one of six states of the Zhou lords while it is not in the game yet: Qi under Taigong Wang, Lu under Boqin, Yan under the Duke of Shao, Jin under Shu Yu of Tang, Wey under Kang Shu, or Song under Weizi Qi. From the seventh on, other civilizations take their place. The lords cannot stop being your vassals, and they do not refuse a tribute of resources.
+- In short: a ruler who saves maintenance by leaving distant cities to lords. Each vassal also makes the cities that stay happier by 1. How far do you rule yourself, and where do you let others rule?
 
 ## Egypt
 
@@ -201,6 +205,10 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 **Ramesses II** (Spiritual, Industrious): **My Name Is Ozymandias** (`TRAIT_ETERNAL_MONUMENTS`)
 - Effect: 13 ancient and medieval world wonders (Stonehenge, the Great Library, the Great Lighthouse, the Colossus, the Parthenon and others) never become obsolete.
 - In short: wonders that work forever. The more you build, the larger the lead in the later eras.
+
+**Ptolemy III** (Philosophical, Maritime; v3): **Books from the Ships** (`TRAIT_BOOKS_OF_THE_SHIPS`)
+- Effect: you get every technology that two AI leaders with a Friendly attitude to you know, without the prerequisites. At most one each turn, the cheapest first.
+- In short: a king who does his research in the libraries of his friends. Make two close friends with treaties, religion and gifts, and what both of them know, you know too.
 
 ## England
 
@@ -241,8 +249,8 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 - In short: changing civics pays. The price of anarchy becomes a golden age, and the defense holds during it.
 
 **Louis XIV** (Industrious, Creative): **Sun King** (`TRAIT_SUN_KING`)
-- Effect: +3 culture in a city for each world wonder in that city. A world wonder completed by production adds 50% of its production cost to the culture of the city.
-- In short: wonders make culture. Build a glorious cultural capital like Versailles.
+- Effect: +3 culture in a city for each world wonder in that city. A world wonder completed by production adds 50% of its production cost to the culture of the city. The great people points of all cities go into the great people bar of the capital. (The shared bar was added in v3.)
+- In short: wonders make culture, and the talents of the whole country gather at the court. Build a glorious cultural capital like Versailles.
 
 **Napoleon** (Organized, Charismatic): **Grande Armee** (`TRAIT_GRANDE_ARMEE`)
 - Effect: all combat units get +20% strength against an AI civilization that is furious with you and +10% against one that is annoyed (at most +60%; the Coalition). Melee, mounted, siege and gunpowder units on the tile of a great general, and the great general, get +1 move.
@@ -407,8 +415,8 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 - In short: the more horses, the stronger the cavalry. You can also chase famous horses across the steppe.
 
 **Genghis Khan** (Aggressive, Imperialistic): **Unity of the Steppe** (`TRAIT_STEPPE_UNITY`)
-- Effect: land combat units (scouts too) get +25% strength against barbarians, and a defeated barbarian (not an animal) joins you with a chance of 50%. After Feudalism, defeated units of other civilizations also join you with a chance of 15%. With Horseback Riding, you see the barbarian units. (Changed in v3; up to 2.0 he was at peace with the barbarians.)
-- In short: a conqueror who wins the tribes of the steppe by fighting them. The army grows the more you ride into barbarian land, and after Feudalism the soldiers of conquered countries join too.
+- Effect: land combat units (scouts too) get +25% strength against barbarians, and a defeated barbarian (not an animal) joins you with a chance of 50%. With Horseback Riding, you see the barbarian units. With Feudalism, you can demand that an AI civilization capitulates before any war (its attitude does not matter, only the difference in power). (Changed in v3; up to 2.0 he was at peace with the barbarians.)
+- In short: a conqueror who wins the tribes of the steppe by fighting them. The army grows the more you ride into barbarian land, and after Feudalism weak neighbors submit without a fight.
 
 **Kublai Khan** (Aggressive, Creative): **Great Yuan Ulus** (`TRAIT_YUAN_ULUS`)
 - Effect: +1 trade route in all cities. Capturing the capital of an enemy in a war gives one of its leader's basic traits; eliminating a civilization gives all of them.
