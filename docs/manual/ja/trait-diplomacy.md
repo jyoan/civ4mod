@@ -421,9 +421,42 @@ AI に、取引で宣戦布告させる能力（元のゲームの「〜に宣�
 </PeaceTribute>
 ```
 
-## 決議（バチカン宮殿・国連）
+### TraitInfo/JustWar（v3）
 
-決議の機関（バチカン宮殿 `DIPLOVOTE_POPE`、国連 `DIPLOVOTE_UN`）に関するタグです。志向の 2 つのタグと、`CIV4VoteInfo.xml`（元のゲームのコピー。スキーマは `CIV4GameInfoSchema.xml`）の決議の 3 つのタグがあります。決議の足し方は元のゲームと同じで、`VoteInfo` を末尾に足します。
+戦争の相手に対する「大義」があるかを調べ、大義のある戦争（正戦）に利点を与えます。宣戦する前から、正戦になるかどうかが画面に出ます。
+
+| タグ | 値 | 意味 |
+|---|---|---|
+| `bDefense` | boolean | 大義「防衛」: 相手が自分に宣戦した。 |
+| `bRecovery` | boolean | 大義「回復」: 相手が、もと自分の都市を持っている。 |
+| `bPunishment` | boolean | 大義「懲罰」: 相手がほかの文明に宣戦し、その戦争が続いている。 |
+| `bNoWarWeariness` | boolean | 正戦の相手との厭戦感情が、不幸を生まない。 |
+| `bNoAttitudePenalty` | boolean | 大義のある相手に宣戦しても、その友好国の態度が悪くならない。 |
+
+- 書いた大義だけを数えます。大義を 1 つも書かなければ、正戦になる戦争はありません。
+- 戦闘力の補正は、昇進の `ConditionalCombat/iJustWar`（大義 1 つごとの %。[promotion-combat.md](promotion-combat.md)）です。志向の無償の昇進で、ユニットに持たせます。
+- **回復:** 取引・贈与・婚姻で渡した都市と、独立させた植民地の都市は数えません。スパイに買収された都市と、決議で渡された都市は数えます。
+- **懲罰:** 宣戦された側の文明は、自分が出会っていて、自分と戦争中でないものに限ります。その文明も自分から始めた戦争を続けていれば、数えません。
+- 宗主国と属国は 1 つの陣営とみなします。陣営のどれかへの大義は、陣営の全員に効きます。蛮族には大義がありません。
+- 厭戦感情そのものは溜まり続け、正戦でなくなると不幸として出ます。
+- 宣戦された相手自身の態度は、元のゲームと同じだけ悪くなります。
+- 志向を持つプレイヤーには、「正戦（戦闘力 +20%）: 防衛（宣戦された）、回復（ハーグを奪われている）」か「正戦ではない」と出ます。場所は、宣戦の確認の窓、スコアの文明名のマウスオーバー、外交の会話（自分から宣戦する選択肢と、参戦を頼まれて受ける選択肢）、戦争を求める決議の投票の窓です。
+- **AI:** 大義のない相手には宣戦しにくく、大義のある相手には宣戦しやすくなります。AI に参戦を頼む値段も、大義があれば安く、なければ高くなります。
+- Python: `CvTraitInfo.isJustWar()`・`isJustWarDefense()`・`isJustWarRecovery()`・`isJustWarPunishment()`・`isJustWarNoWarWeariness()`・`isJustWarNoAttitudePenalty()`、`CyPlayer.hasJustWarTrait()`・`getJustWarCauses(eTeam)`（今ある大義の合計。防衛 1・回復 2・懲罰 4）・`isJustWar(eTeam)`・`getJustWarCombatPercent(eTeam)`・`getJustWarCausesText(eTeam)`、`CyCity.isCededBy(ePlayer)`（そのプレイヤーが渡した都市か）。
+
+```xml
+<JustWar>
+	<bDefense>1</bDefense>
+	<bRecovery>1</bRecovery>
+	<bPunishment>1</bPunishment>
+	<bNoWarWeariness>1</bNoWarWeariness>
+	<bNoAttitudePenalty>1</bNoAttitudePenalty>
+</JustWar>
+```
+
+## 決議（バチカン宮殿・国連・国際会議）
+
+決議の機関（バチカン宮殿 `DIPLOVOTE_POPE`、国連 `DIPLOVOTE_UN`、この Mod の国際会議 `DIPLOVOTE_CONGRESS`）に関するタグです。志向の 2 つのタグと、`CIV4VoteInfo.xml`（元のゲームのコピー。スキーマは `CIV4GameInfoSchema.xml`）の決議の 4 つのタグがあります。決議の足し方は元のゲームと同じで、`VoteInfo` を末尾に足します。
 
 ### TraitInfo/Excommunication
 
@@ -551,4 +584,74 @@ AI に、取引で宣戦布告させる能力（元のゲームの「〜に宣�
 	</TargetTraits>
 	<bEndOnConversion>1</bEndOnConversion>
 </Crusade>
+```
+
+### VoteInfo/Law（v3）
+
+- 値: ノード。あれば、その決議は「法」になります。可決すると、廃止されるまで、すべての文明に効き続けます。
+
+| タグ | 値 | 意味 |
+|---|---|---|
+| `iRepealThreshold` | int | 廃止に必要な票の割合（%）。省略すると 51。法を定めるときの割合は `iPopulationThreshold`。 |
+| `GameOptions` | `GameOptionType` の一覧 | 法がある間、そのゲームオプションが有効になる。 |
+| `bFreeSeas` | boolean | どの文明の船も、相互通行条約なしで他国の領海に入れる。他国の港には入れない。 |
+| `bNoNewWars` | boolean | ほかの文明に宣戦できない（蛮族とは戦える）。今の戦争は続く。 |
+| `bNoNewVassals` | boolean | 新しく属国になることも、植民地を独立させることもできない。今の属国はそのまま。 |
+| `bNoSpyMissions` | boolean | スパイは任務を行えない。諜報ポイントで見える情報は変わらない。 |
+| `bNoHiddenNationality` | boolean | ユニットは国籍を隠せない（私掠船と、昇進の `bHiddenNationality`）。戦争中の相手しか攻撃できなくなる。 |
+
+- 元のゲームのタグ `bFreeTrade`・`iTradeRoutes`・`bNoNukes`・`ForceCivics` も、法の効果に使えます。法がなくなると、効果も消えます。
+- **提案:** 機関の事務総長（議長）が、まだない法を定めるか、今ある法を廃止するかを 1 つ選びます。このゲームで何も変えない法は、選択肢に出ません（たとえば、そのゲームオプションが初めから有効なとき）。
+- **投票:** 可決された法は、だれも拒否できません。議長の文明も従います。
+- **矛盾する設定:** ゲームの設定と矛盾するオプションは、法でも有効になりません（「常に戦争」のゲームでの永久同盟など）。
+- **失効:** 機関の建物が世界に 1 つもなくなると、その機関の法はすべて効力を失います。
+- `Help`（`VoteInfo` の `Description` の次。省略可）: 補足の文のテキストキー。自動の説明の後に出ます。
+- **AI:** 議長と友好的なら賛成します。そうでなければ、軍事力・技術・文化・諜報の順位、海沿いの都市の数、戦争の計画、指導者の性格から、自分に得かどうかで決めます。どちらでもなければ棄権します。AI の議長は、自分に得な法のうち、通りそうなものを提案します。
+- Python: `CyGame.isVotePassed(eVote)`（法なら、今あるかどうか）・`isLaw(eVote)`・`getLawHelp(eVote)`・`isFreeSeas()`・`isNoNewWars()`・`isNoNewVassals()`・`isNoSpyMissions()`・`isNoHiddenNationality()`。
+
+```xml
+<iPopulationThreshold>75</iPopulationThreshold>
+...
+<Law>
+	<iRepealThreshold>51</iRepealThreshold>
+	<GameOptions>
+		<GameOptionType>GAMEOPTION_NO_CITY_RAZING</GameOptionType>
+	</GameOptions>
+	<bNoNewWars>1</bNoNewWars>
+</Law>
+```
+
+#### 国際会議（DIPLOVOTE_CONGRESS）
+
+`CIV4VoteSourceInfos.xml` に、3 つ目の機関「国際会議」を足してあります（10 ターンごと）。使うには、建物の `DiploVoteType` に `DIPLOVOTE_CONGRESS` と書きます。この機関には事務総長を選ぶ決議がないので、選挙はなく、建物の持ち主がそのまま議長になります。建物のある都市が占領されると、占領した文明が議長になります。
+
+`CIV4VoteInfo.xml` には、国際会議の 9 つの法があります。どれも人口の票の 51% で定まり（不戦条約だけ 75%）、51% で廃止されます。会議の建物がないゲームでは、何も起きません。
+
+| 法 | 効果 |
+|---|---|
+| `VOTE_LAW_FREE_SEAS`（海洋の自由） | `bFreeSeas` と `bFreeTrade` |
+| `VOTE_LAW_NO_RAZING`（都市を焼くな） | `GAMEOPTION_NO_CITY_RAZING` |
+| `VOTE_LAW_NO_TECH_BROKERING`（発明の保護） | `GAMEOPTION_NO_TECH_BROKERING`。法の前に得た技術は、そのまま取引できる。 |
+| `VOTE_LAW_NO_CITY_FLIPPING`（領土の保全） | `GAMEOPTION_NO_CITY_FLIPPING` |
+| `VOTE_LAW_NO_NEW_WARS`（不戦条約） | `bNoNewWars` |
+| `VOTE_LAW_PERMANENT_ALLIANCES`（集団安全保障） | `GAMEOPTION_PERMANENT_ALLIANCES` |
+| `VOTE_LAW_NO_NEW_VASSALS`（属国の禁止） | `bNoNewVassals` |
+| `VOTE_LAW_NO_SPY_MISSIONS`（諜報の禁止） | `bNoSpyMissions` |
+| `VOTE_LAW_NO_HIDDEN_NATIONALITY`（国籍秘匿の禁止） | `bNoHiddenNationality` |
+
+会議の建物の例。`bPrereqMetAllCivs` は [building-civ.md](building-civ.md) を参照。
+
+```xml
+<BuildingInfo>
+	<BuildingClass>BUILDINGCLASS_EXAMPLE_CONGRESS</BuildingClass>
+	<Type>BUILDING_EXAMPLE_CONGRESS</Type>
+	...
+	<PrereqOrTraits>
+		<TraitType>TRAIT_EXAMPLE_JURIST</TraitType>
+	</PrereqOrTraits>
+	<bPrereqMetAllCivs>1</bPrereqMetAllCivs>
+	...
+	<DiploVoteType>DIPLOVOTE_CONGRESS</DiploVoteType>
+	...
+</BuildingInfo>
 ```

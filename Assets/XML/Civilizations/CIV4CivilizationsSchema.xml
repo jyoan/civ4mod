@@ -1559,6 +1559,18 @@
 		<element type="iPopulation" minOccurs="0"/>
 		<element type="iMinWarSuccess" minOccurs="0"/>
 	</ElementType>
+	<ElementType name="bDefense" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bRecovery" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bPunishment" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bNoWarWeariness" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bNoAttitudePenalty" content="textOnly" dt:type="boolean"/>
+	<ElementType name="JustWar" content="eltOnly">
+		<element type="bDefense" minOccurs="0"/>
+		<element type="bRecovery" minOccurs="0"/>
+		<element type="bPunishment" minOccurs="0"/>
+		<element type="bNoWarWeariness" minOccurs="0"/>
+		<element type="bNoAttitudePenalty" minOccurs="0"/>
+	</ElementType>
 	<!-- Trait tags: Barbarians and exploration -->
 	<ElementType name="bAlly" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bVision" content="textOnly" dt:type="boolean"/>
@@ -2248,6 +2260,7 @@
 		<element type="HireWar" minOccurs="0"/>
 		<element type="Marriage" minOccurs="0"/>
 		<element type="PeaceTribute" minOccurs="0"/>
+		<element type="JustWar" minOccurs="0"/>
 		<!-- Barbarians and exploration -->
 		<element type="Barbarian" minOccurs="0"/>
 		<element type="ExplorationRewards" minOccurs="0"/>

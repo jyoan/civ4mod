@@ -247,6 +247,7 @@ public:
 	void changeExtraMoves(DomainTypes eIndex, int iChange);							// Exposed to Python
 
 	bool isHasMet(TeamTypes eIndex) const;																		// Exposed to Python
+	bool hasMetAllCivs() const;	// Exposed to Python: bPrereqMetAllCivs of the buildings (added by Trait Workshop, CvLaws.cpp)
 	void makeHasMet(TeamTypes eIndex, bool bNewDiplo);
 
 	DllExport bool isAtWar(TeamTypes eIndex) const;																			// Exposed to Python

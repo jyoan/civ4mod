@@ -157,6 +157,49 @@
 
 - `CyPlayer.getSmuggledBonus(eBonus)`: そのプレイヤーが密輸した、その資源の数。
 
+## EspionageMissionInfo/BuyCity
+
+都市を買収する任務の条件と値段（v3）。都市を買収する任務は、元のゲームの `iBuyCityCostFactor` を 0 より大きくすると働く（元のゲームの XML にはその任務がない）。`BuyCity` は、それに条件を足す。
+
+| タグ | 値 | 意味 |
+|---|---|---|
+| `bArmy` | boolean | 戦争中の相手の都市で、隣に自分の陸上ユニットがいるときだけできる。 |
+| `bNoCapital` | boolean | 首都は買収できない。 |
+| `iCostPerPopulation` | int | 人口が 1 増えるごとに、費用に足す %。 |
+| `iCostPerDefender` | int | 都市を守るユニット 1 体ごとに、費用に足す %。 |
+
+- 費用の元は `iBuyCityCostFactor` ÷ 100（標準の速度のとき。ゲームの速度で変わる）。そこに、上の 2 つと、距離・文化・都市で待ったスパイなど、元のゲームの補正が掛かる。
+- 成功すると、都市が自分のものになる。人口と建物は減らず、反乱の期間もない。
+- `bArmy` があると、隣にいた一番強いユニットが入城し（移動力はなくなる）、都市にいた敵は近くのタイルへ出される。ないと、平和な相手の都市も買収できる。
+- `bArmy` で数えるのは、戦えて、都市を占領できる陸のユニット。輸送中のものと、国籍を隠したものは数えない。
+- 講和の交渉では、都市を占領したのと同じ戦勝点が付く。
+- 「都市 1 つの挑戦」のプレイヤーは使えない。
+- どの文明でも使えないように、`PrereqOrTraits` を書く。
+- 志向の説明文に、任務ごとの条件と値段の行が出る。
+
+```xml
+<EspionageMissionInfo>
+	<Type>ESPIONAGEMISSION_EXAMPLE_BUY_CITY</Type>
+	...
+	<iCost>0</iCost>
+	<bIsTwoPhases>0</bIsTwoPhases>
+	<bTargetsCity>1</bTargetsCity>
+	<bSelectPlot>0</bSelectPlot>
+	...
+	<iBuyCityCostFactor>30000</iBuyCityCostFactor>
+	...
+	<PrereqOrTraits>
+		<TraitType>TRAIT_EXAMPLE_BRIBERY</TraitType>
+	</PrereqOrTraits>
+	<BuyCity>
+		<bNoCapital>1</bNoCapital>
+		<bArmy>1</bArmy>
+		<iCostPerPopulation>10</iCostPerPopulation>
+		<iCostPerDefender>25</iCostPerDefender>
+	</BuyCity>
+</EspionageMissionInfo>
+```
+
 ## AI
 
 AI は、スパイの狙いを評価するときに、この Mod の任務も使う。
@@ -166,4 +209,5 @@ AI は、スパイの狙いを評価するときに、この Mod の任務も使
 - 社会制度を変えるのは、対象にとって悪くなる社会制度のときだけ。値は、対象の人口 1 人につき 2 に、損失の 2 倍を足したもの。
 - 宗教を変えるときは、宗教の価値の損失に、人口 1 人につき 3 と損失を足して評価する。AI は自分の国教を廃止させることはしない。
 - 資源の密輸は、その資源をもう 1 つ得る価値の 2 倍で評価する。AI のスパイは、費用を払える対象のタイルへ 10 ターン以内で着けるなら向かい、着いた次のターンに任務を行う。態度が「親しみを感じている」相手からは密輸しない。
+- 都市の買収ができる AI は、戦争の前と戦争中に諜報ポイントを溜め、自分の軍隊が近くにいる敵の都市にスパイを送り、費用が足りしだい買収する。戦争中は、都市を 2 つ買える分が溜まるまで、その相手への任務には使わない。
 - 任務の無政府状態のカウンターは AI は使わない。

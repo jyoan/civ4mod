@@ -214,6 +214,7 @@ protected:
 	bool AI_cityOffenseSpy(int iRange);
 	bool AI_espionageSpy();
 	bool AI_smuggleSpy(int iMaxPath);	// added by Trait Workshop (CvSmuggling.cpp)
+	bool AI_buyCitySpy(int iMaxPath);	// added by Trait Workshop (CvBuyCity.cpp)
 	bool AI_moveToStagingCity();
 	bool AI_seaRetreatFromCityDanger();
 	bool AI_airRetreatFromCityDanger();

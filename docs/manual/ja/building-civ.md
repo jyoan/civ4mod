@@ -252,6 +252,18 @@
 </PrereqOrCivics>
 ```
 
+#### BuildingInfo/bPrereqMetAllCivs（v3）
+
+- 値: boolean。生き残っているすべての文明に出会っていないと、建て始められません。
+- 蛮族と滅びた文明は数えません。属国は数えます。
+- 確かめるのは、生産の列に入れるときだけです。建て始めたあとに新しい文明（独立した植民地など）が現れても、列から外れません。
+- 満たしていない間は、説明文に「まだ出会っていない文明がある」と出ます。まだ知らない文明の数や名前は出ません。
+- Python: `CvBuildingInfo.isPrereqMetAllCivs()`、`CyTeam.hasMetAllCivs()`。
+
+```xml
+<bPrereqMetAllCivs>1</bPrereqMetAllCivs>
+```
+
 ### BuildingInfo/PyOnBuilt, PyOnBeginTurn, PyOnCityAcquired, PyOnCityLost
 
 - 値: Python の式（フック）。同じ出来事を、Python なしの `Actions` でも書けます（[actions.md](actions.md#建造物技術社会制度の出来事)）。

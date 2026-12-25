@@ -208,5 +208,13 @@
 			<bVisible>1</bVisible>
 			<Button>Art/Interface/Buttons/Actions/GiveUnits.dds</Button>
 		</CommandInfo>
+		<!-- Added by Trait Workshop (ConditionalCombat/Facing of the promotions). The order must match CommandTypes in CvEnums.h -->
+		<CommandInfo>
+			<Type>COMMAND_TURN</Type>
+			<Description>TXT_KEY_COMMAND_TURN</Description>
+			<Help>TXT_KEY_COMMAND_TURN_HELP</Help>
+			<bVisible>1</bVisible>
+			<Button>Art/Interface/Buttons/Actions/Automate.dds</Button>
+		</CommandInfo>
 	</CommandInfos>
 </Civ4CommandInfos>

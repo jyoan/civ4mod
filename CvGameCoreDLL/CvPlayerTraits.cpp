@@ -213,6 +213,12 @@ void CvPlayer::changeFreeTraitCount(TraitTypes eTrait, int iChange)
 			GET_TEAM(getTeam()).updateBarbarianVision();
 		}
 
+		// JustWar (added by Trait Workshop)
+		if (GC.getTraitInfo(eTrait).isJustWar())
+		{
+			updateJustWars();
+		}
+
 		processTrait(eTrait, (hasTrait(eTrait) ? 1 : -1));
 
 		if (bUpdate)

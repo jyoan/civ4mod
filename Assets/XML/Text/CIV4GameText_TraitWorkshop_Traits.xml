@@ -3620,4 +3620,94 @@
 		<Spanish>[ICON_BULLET]Cannot found cities on land that does not touch the sea</Spanish>
 		<Japanese>[ICON_BULLET]&#28023;&#12395;&#38754;&#12375;&#12390;&#12356;&#12394;&#12356;&#38520;&#12395;&#12399;&#12289;&#37117;&#24066;&#12434;&#24314;&#12390;&#12425;&#12428;&#12394;&#12356;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_JUST_WAR</Tag>
+		<English>[ICON_BULLET]Just war: a war against an enemy you have a cause against</English>
+		<French>[ICON_BULLET]Just war: a war against an enemy you have a cause against</French>
+		<German>[ICON_BULLET]Just war: a war against an enemy you have a cause against</German>
+		<Italian>[ICON_BULLET]Just war: a war against an enemy you have a cause against</Italian>
+		<Spanish>[ICON_BULLET]Just war: a war against an enemy you have a cause against</Spanish>
+		<Japanese>[ICON_BULLET]&#27491;&#25126;: &#22823;&#32681;&#12398;&#12354;&#12427;&#30456;&#25163;&#12392;&#12398;&#25126;&#20105;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_JUST_WAR_DEFENSE</Tag>
+		<English>[ICON_BULLET]Cause of defense: they declared the war on you</English>
+		<French>[ICON_BULLET]Cause of defense: they declared the war on you</French>
+		<German>[ICON_BULLET]Cause of defense: they declared the war on you</German>
+		<Italian>[ICON_BULLET]Cause of defense: they declared the war on you</Italian>
+		<Spanish>[ICON_BULLET]Cause of defense: they declared the war on you</Spanish>
+		<Japanese>[ICON_BULLET]&#22823;&#32681;&#12300;&#38450;&#34907;&#12301;: &#30456;&#25163;&#12364;&#23459;&#25126;&#12375;&#12390;&#12365;&#12383;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_JUST_WAR_RECOVERY</Tag>
+		<English>[ICON_BULLET]Cause of recovery: they hold a city that was yours (not one that you gave away)</English>
+		<French>[ICON_BULLET]Cause of recovery: they hold a city that was yours (not one that you gave away)</French>
+		<German>[ICON_BULLET]Cause of recovery: they hold a city that was yours (not one that you gave away)</German>
+		<Italian>[ICON_BULLET]Cause of recovery: they hold a city that was yours (not one that you gave away)</Italian>
+		<Spanish>[ICON_BULLET]Cause of recovery: they hold a city that was yours (not one that you gave away)</Spanish>
+		<Japanese>[ICON_BULLET]&#22823;&#32681;&#12300;&#22238;&#24489;&#12301;: &#30456;&#25163;&#12364;&#12289;&#12418;&#12392;&#33258;&#20998;&#12398;&#37117;&#24066;&#12434;&#25345;&#12387;&#12390;&#12356;&#12427;&#65288;&#33258;&#20998;&#12363;&#12425;&#35698;&#12387;&#12383;&#37117;&#24066;&#12399;&#38500;&#12367;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_JUST_WAR_PUNISHMENT</Tag>
+		<English>[ICON_BULLET]Cause of punishment: they declared a war on another civilization, and it goes on</English>
+		<French>[ICON_BULLET]Cause of punishment: they declared a war on another civilization, and it goes on</French>
+		<German>[ICON_BULLET]Cause of punishment: they declared a war on another civilization, and it goes on</German>
+		<Italian>[ICON_BULLET]Cause of punishment: they declared a war on another civilization, and it goes on</Italian>
+		<Spanish>[ICON_BULLET]Cause of punishment: they declared a war on another civilization, and it goes on</Spanish>
+		<Japanese>[ICON_BULLET]&#22823;&#32681;&#12300;&#25074;&#32624;&#12301;: &#30456;&#25163;&#12364;&#12411;&#12363;&#12398;&#25991;&#26126;&#12395;&#23459;&#25126;&#12375;&#12289;&#12381;&#12398;&#25126;&#20105;&#12364;&#32154;&#12356;&#12390;&#12356;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_JUST_WAR_NO_WAR_WEARINESS</Tag>
+		<English>[ICON_BULLET]No war weariness from a just war</English>
+		<French>[ICON_BULLET]No war weariness from a just war</French>
+		<German>[ICON_BULLET]No war weariness from a just war</German>
+		<Italian>[ICON_BULLET]No war weariness from a just war</Italian>
+		<Spanish>[ICON_BULLET]No war weariness from a just war</Spanish>
+		<Japanese>[ICON_BULLET]&#27491;&#25126;&#12391;&#12399;&#12289;&#21421;&#25126;&#24863;&#24773;&#12395;&#12424;&#12427;&#19981;&#24184;&#12364;&#20986;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_JUST_WAR_NO_ATTITUDE_PENALTY</Tag>
+		<English>[ICON_BULLET]The friends of the enemy do not mind the declaration of a just war</English>
+		<French>[ICON_BULLET]The friends of the enemy do not mind the declaration of a just war</French>
+		<German>[ICON_BULLET]The friends of the enemy do not mind the declaration of a just war</German>
+		<Italian>[ICON_BULLET]The friends of the enemy do not mind the declaration of a just war</Italian>
+		<Spanish>[ICON_BULLET]The friends of the enemy do not mind the declaration of a just war</Spanish>
+		<Japanese>[ICON_BULLET]&#27491;&#25126;&#12398;&#23459;&#25126;&#12391;&#12399;&#12289;&#30456;&#25163;&#12398;&#21451;&#22909;&#22269;&#12398;&#24907;&#24230;&#12364;&#24746;&#12367;&#12394;&#12425;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BUY_CITY_ARMY</Tag>
+		<English>[ICON_BULLET]%s1_Mission: only in a war, for a city with one of your land units next to it. The strongest one marches in and the garrison has to leave. The population and the buildings stay</English>
+		<French>[ICON_BULLET]%s1_Mission: only in a war, for a city with one of your land units next to it. The strongest one marches in and the garrison has to leave. The population and the buildings stay</French>
+		<German>[ICON_BULLET]%s1_Mission: only in a war, for a city with one of your land units next to it. The strongest one marches in and the garrison has to leave. The population and the buildings stay</German>
+		<Italian>[ICON_BULLET]%s1_Mission: only in a war, for a city with one of your land units next to it. The strongest one marches in and the garrison has to leave. The population and the buildings stay</Italian>
+		<Spanish>[ICON_BULLET]%s1_Mission: only in a war, for a city with one of your land units next to it. The strongest one marches in and the garrison has to leave. The population and the buildings stay</Spanish>
+		<Japanese>[ICON_BULLET]%s1_Mission: &#25126;&#20105;&#20013;&#12398;&#30456;&#25163;&#12398;&#37117;&#24066;&#12398;&#12358;&#12385;&#12289;&#33258;&#20998;&#12398;&#38520;&#19978;&#12518;&#12491;&#12483;&#12488;&#12364;&#38563;&#12395;&#12356;&#12427;&#12418;&#12398;&#12384;&#12369;&#12290;&#12356;&#12385;&#12400;&#12435;&#24375;&#12356;1&#20307;&#12364;&#20837;&#22478;&#12375;&#12289;&#23432;&#20633;&#38538;&#12399;&#37117;&#24066;&#12398;&#22806;&#12408;&#20986;&#12373;&#12428;&#12427;&#12290;&#20154;&#21475;&#12392;&#24314;&#36896;&#29289;&#12399;&#28187;&#12425;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BUY_CITY_NO_CAPITAL</Tag>
+		<English>[ICON_BULLET]%s1_Mission: not for a capital</English>
+		<French>[ICON_BULLET]%s1_Mission: not for a capital</French>
+		<German>[ICON_BULLET]%s1_Mission: not for a capital</German>
+		<Italian>[ICON_BULLET]%s1_Mission: not for a capital</Italian>
+		<Spanish>[ICON_BULLET]%s1_Mission: not for a capital</Spanish>
+		<Japanese>[ICON_BULLET]%s1_Mission: &#39318;&#37117;&#12399;&#23550;&#35937;&#22806;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BUY_CITY_COST_POPULATION</Tag>
+		<English>[ICON_BULLET]%s1_Mission: cost %D2%% for each population of the city after the first</English>
+		<French>[ICON_BULLET]%s1_Mission: cost %D2%% for each population of the city after the first</French>
+		<German>[ICON_BULLET]%s1_Mission: cost %D2%% for each population of the city after the first</German>
+		<Italian>[ICON_BULLET]%s1_Mission: cost %D2%% for each population of the city after the first</Italian>
+		<Spanish>[ICON_BULLET]%s1_Mission: cost %D2%% for each population of the city after the first</Spanish>
+		<Japanese>[ICON_BULLET]%s1_Mission: &#37117;&#24066;&#12398;&#20154;&#21475;&#12364;2&#20197;&#19978;&#12394;&#12425;&#12289;&#22679;&#12360;&#12383;1&#12372;&#12392;&#12395;&#36027;&#29992;%D2%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BUY_CITY_COST_DEFENDER</Tag>
+		<English>[ICON_BULLET]%s1_Mission: cost %D2%% for each unit that defends the city</English>
+		<French>[ICON_BULLET]%s1_Mission: cost %D2%% for each unit that defends the city</French>
+		<German>[ICON_BULLET]%s1_Mission: cost %D2%% for each unit that defends the city</German>
+		<Italian>[ICON_BULLET]%s1_Mission: cost %D2%% for each unit that defends the city</Italian>
+		<Spanish>[ICON_BULLET]%s1_Mission: cost %D2%% for each unit that defends the city</Spanish>
+		<Japanese>[ICON_BULLET]%s1_Mission: &#37117;&#24066;&#12434;&#23432;&#12427;&#12518;&#12491;&#12483;&#12488;1&#20307;&#12372;&#12392;&#12395;&#36027;&#29992;%D2%%</Japanese>
+	</TEXT>
 </Civ4GameText>

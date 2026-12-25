@@ -48,7 +48,7 @@ class CvDiplomacy:
 
 			# if you are on different teams and NOT at war, give the user the option to declare war
 			if (gc.getTeam(gc.getGame().getActiveTeam()).canDeclareWar(gc.getPlayer(self.diploScreen.getWhoTradingWith()).getTeam())):
-				self.addUserComment("USER_DIPLOCOMMENT_WAR", -1, -1)
+				self.addWarUserComment("USER_DIPLOCOMMENT_WAR", gc.getPlayer(self.diploScreen.getWhoTradingWith()).getTeam())	# added by Trait Workshop
 
 			# We say hi and begin our peace
 			self.addUserComment("USER_DIPLOCOMMENT_PEACE", -1, -1)
@@ -128,7 +128,7 @@ class CvDiplomacy:
 		elif (self.isComment(eComment, "AI_DIPLOCOMMENT_JOIN_WAR")):
 	
 			# We can accept their demands
-			self.addUserComment("USER_DIPLOCOMMENT_JOIN_WAR", -1, -1)
+			self.addWarUserComment("USER_DIPLOCOMMENT_JOIN_WAR", self.diploScreen.getData())	# added by Trait Workshop
 			# Or reject them...
 			self.addUserComment("USER_DIPLOCOMMENT_NO_JOIN_WAR", -1, -1)
 	
@@ -235,7 +235,7 @@ class CvDiplomacy:
 
 		elif (self.isComment(eComment, "AI_DIPLOCOMMENT_SOMETHING_ELSE")):
 			if (gc.getTeam(gc.getGame().getActiveTeam()).canDeclareWar(gc.getPlayer(self.diploScreen.getWhoTradingWith()).getTeam())):
-				self.addUserComment("USER_DIPLOCOMMENT_WAR", -1, -1)
+				self.addWarUserComment("USER_DIPLOCOMMENT_WAR", gc.getPlayer(self.diploScreen.getWhoTradingWith()).getTeam())	# added by Trait Workshop
 
 			# ProvokeWar of the traits (added by Trait Workshop): make the AI declare war on us
 			pActivePlayer = gc.getPlayer(gc.getGame().getActivePlayer())
@@ -320,6 +320,24 @@ class CvDiplomacy:
 		iComment = self.getCommentID( eComment )
 		self.diploScreen.addUserComment( iComment, iData1, iData2, self.getDiplomacyComment(iComment), args)
 		
+	def addWarUserComment(self, eComment, iTeam):
+		" An option that begins a war with iTeam: with whether the war would be just, if we have a trait with JustWar (added by Trait Workshop) "
+		pPlayer = gc.getActivePlayer()
+		if (not pPlayer.hasJustWarTrait()):
+			self.addUserComment(eComment, -1, -1)
+			return
+
+		iComment = self.getCommentID( eComment )
+		szOption = CyTranslator().getText(self.getDiplomacyComment(iComment), ())
+		szCauses = pPlayer.getJustWarCausesText(iTeam)
+		iPercent = pPlayer.getJustWarCombatPercent(iTeam)
+		if (not szCauses):
+			self.diploScreen.addUserComment( iComment, -1, -1, "TXT_KEY_DIPLO_JUST_WAR_NOT", (szOption, ))
+		elif (iPercent != 0):
+			self.diploScreen.addUserComment( iComment, -1, -1, "TXT_KEY_DIPLO_JUST_WAR", (szOption, u"%+d" %(iPercent,), szCauses))
+		else:
+			self.diploScreen.addUserComment( iComment, -1, -1, "TXT_KEY_DIPLO_JUST_WAR_NO_BONUS", (szOption, szCauses))
+
 	def setAIComment (self, eComment, *args):
 		" Handles the determining the AI comments"
 		AIString = self.getDiplomacyComment(eComment)

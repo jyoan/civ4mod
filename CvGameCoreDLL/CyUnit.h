@@ -183,12 +183,16 @@ public:
 	int getStrongerEnemyCombatModifier(int ePlayer);	// added by Trait Workshop
 	int getFormerMasterCombatModifier(int ePlayer);	// added by Trait Workshop
 	int getRevengeCombatModifier(int ePlayer);	// added by Trait Workshop
+	int getJustWarCombatModifier(int ePlayer);	// added by Trait Workshop
 	int getTechGapCombatModifier(int ePlayer);	// added by Trait Workshop
 	int getDefenseCombatPercent();	// added by Trait Workshop
 	int getAttitudeCombatPercent();	// added by Trait Workshop
 	int getAnarchyCombatModifier();	// added by Trait Workshop
 	int getGoldenAgeCombatModifier();	// added by Trait Workshop
 	int getEncirclementPercent(CyPlot* pCenter, CyPlot* pFront);	// added by Trait Workshop
+	bool isFacingCombat();	// added by Trait Workshop
+	int getFacingCombatPercent(CyPlot* pFrom);	// added by Trait Workshop
+	void turnTo(int /*DirectionTypes*/ eDirection);	// added by Trait Workshop
 	bool isFreeEmbark();	// added by Trait Workshop
 	bool isMilitaryHappiness();
 	bool isInvestigate();

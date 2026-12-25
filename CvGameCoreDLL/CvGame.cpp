@@ -462,6 +462,7 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_iInitWonders = 0;
 	m_iAIAutoPlay = 0;
 	m_bObserveMode = false;
+	updateLaws();	// no law in force (added by Trait Workshop, CvLaws.cpp)
 	m_bObserveContinuous = false;
 
 	m_uiInitialTime = 0;
@@ -2799,7 +2800,7 @@ TeamTypes CvGame::findHighestVoteTeam(const VoteTriggeredData& kData) const
 
 int CvGame::getVoteRequired(VoteTypes eVote, VoteSourceTypes eVoteSource) const
 {
-	return ((countPossibleVote(eVote, eVoteSource) * GC.getVoteInfo(eVote).getPopulationThreshold()) / 100);
+	return ((countPossibleVote(eVote, eVoteSource) * getVoteThreshold(eVote)) / 100);	// Law/iRepealThreshold (changed by Trait Workshop)
 }
 
 
@@ -4037,6 +4038,12 @@ void CvGame::changeDiploVote(VoteSourceTypes eVoteSource, int iChange)
 
 bool CvGame::canDoResolution(VoteSourceTypes eVoteSource, const VoteSelectionSubData& kData) const
 {
+	// Laws (added by Trait Workshop, CvLaws.cpp)
+	if (GC.getVoteInfo(kData.eVote).isLaw() && !canVoteOnLaw(eVoteSource, kData))
+	{
+		return false;
+	}
+
 	if (GC.getVoteInfo(kData.eVote).isVictory())
 	{
 		for (int iTeam = 0; iTeam < MAX_CIV_TEAMS; ++iTeam)
@@ -4289,6 +4296,11 @@ bool CvGame::isValidVoteSelection(VoteSourceTypes eVoteSource, const VoteSelecti
 	{
 		CvPlayer& kPlayer = GET_PLAYER(kData.ePlayer);
 		CvTeam& kTeam = GET_TEAM(kPlayer.getTeam());
+
+		if (isNoNewWars())	// Law/bNoNewWars of the votes (added by Trait Workshop, CvLaws.cpp)
+		{
+			return false;
+		}
 
 		if (kTeam.isAVassal())
 		{
@@ -4950,7 +4962,7 @@ void CvGame::setTeamScore(TeamTypes eTeam, int iScore)
 
 bool CvGame::isOption(GameOptionTypes eIndex) const
 {
-	return GC.getInitCore().getOption(eIndex);
+	return (GC.getInitCore().getOption(eIndex) || isLawOption(eIndex));	// Law/GameOptions of the votes (changed by Trait Workshop)
 }
 
 
@@ -6196,6 +6208,8 @@ void CvGame::doDiploVote()
 
 	doVoteResults();
 
+	checkLaws();	// added by Trait Workshop (CvLaws.cpp)
+
 	doVoteSelection();
 }
 
@@ -6705,6 +6719,7 @@ void CvGame::updateMoves()
 					{
 						// AI units cast spells again at the end of the turn, after they have moved (added by Trait Workshop, as in FFH2)
 						GET_PLAYER((PlayerTypes)(aiShuffle[iI])).AI_doSpells();
+						GET_PLAYER((PlayerTypes)(aiShuffle[iI])).AI_turnUnits();	// ConditionalCombat/Facing of the promotions (added by Trait Workshop; CvFacing.cpp)
 
 						player.setAutoMoves(false);
 					}
@@ -7218,6 +7233,11 @@ void CvGame::processVote(const VoteTriggeredData& kData, int iChange)
 	changeFreeTradeCount(kVote.isFreeTrade() ? iChange : 0);
 	changeNoNukesCount(kVote.isNoNukes() ? iChange : 0);
 
+	if (kVote.isLaw())	// added by Trait Workshop (CvLaws.cpp)
+	{
+		processLaw(kData.kVoteOption.eVote, iChange);
+	}
+
 	for (int iI = 0; iI < GC.getNumCivicInfos(); iI++)
 	{
 		changeForceCivicCount((CivicTypes)iI, kVote.isForceCivic(iI) ? iChange : 0);
@@ -7350,7 +7370,15 @@ void CvGame::processVote(const VoteTriggeredData& kData, int iChange)
 			{
 				if (NO_PLAYER != kData.kVoteOption.eOtherPlayer && kData.kVoteOption.eOtherPlayer != pCity->getOwnerINLINE())
 				{
+					CvPlot* pCityPlot = pCity->plot();	// added by Trait Workshop
 					GET_PLAYER(kData.kVoteOption.eOtherPlayer).acquireCity(pCity, false, true, true);
+
+					// JustWar/bRecovery of the traits (added by Trait Workshop): the owner did not give the city away
+					if (pCityPlot->getPlotCity() != NULL)
+					{
+						pCityPlot->getPlotCity()->setCededBy(kData.kVoteOption.ePlayer, false);
+						updateJustWars();
+					}
 				}
 			}
 
@@ -8682,6 +8710,14 @@ VoteSelectionData* CvGame::addVoteSelection(VoteSourceTypes eVoteSource)
 							}
 						}
 					}
+					// Laws (added by Trait Workshop, CvLaws.cpp): to make the law, or to repeal it while it is in force
+					else if (GC.getVoteInfo(kData.eVote).isLaw())
+					{
+						if (setLawSelection(eVoteSource, kData))
+						{
+							pData->aVoteOptions.push_back(kData);
+						}
+					}
 					else if (GC.getVoteInfo(kData.eVote).isOpenBorders())
 					{
 						if (isValidVoteSelection(eVoteSource, kData))
@@ -9001,7 +9037,7 @@ void CvGame::doVoteResults()
 					}
 				}
 
-				szBuffer += NEWLINE + gDLL->getText((bPassed ? "TXT_KEY_POPUP_DIPLOMATIC_VOTING_SUCCEEDS" : "TXT_KEY_POPUP_DIPLOMATIC_VOTING_FAILURE"), GC.getVoteInfo(eVote).getTextKeyWide(), countVote(*pVoteTriggered, PLAYER_VOTE_YES), getVoteRequired(eVote, eVoteSource), countPossibleVote(eVote, eVoteSource));
+				szBuffer += NEWLINE + gDLL->getText((bPassed ? "TXT_KEY_POPUP_DIPLOMATIC_VOTING_SUCCEEDS" : "TXT_KEY_POPUP_DIPLOMATIC_VOTING_FAILURE"), getVoteName(pVoteTriggered->kVoteOption).GetCString(), countVote(*pVoteTriggered, PLAYER_VOTE_YES), getVoteRequired(eVote, eVoteSource), countPossibleVote(eVote, eVoteSource));
 
 				for (int iI = PLAYER_VOTE_NEVER; iI <= PLAYER_VOTE_YES; ++iI)
 				{
@@ -9034,7 +9070,7 @@ void CvGame::doVoteResults()
 					}
 				}
 
-				setVoteOutcome(*pVoteTriggered, bPassed ? PLAYER_VOTE_YES : PLAYER_VOTE_NO);
+				setVoteOutcome(*pVoteTriggered, (bPassed != isLawRepeal(pVoteTriggered->kVoteOption)) ? PLAYER_VOTE_YES : PLAYER_VOTE_NO);	// the repeal of a law (changed by Trait Workshop)
 			}
 
 			for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)

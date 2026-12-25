@@ -32,5 +32,17 @@
 			</ReligionYields>
 			<ReligionCommerces/>
 		</VoteSourceInfo>
+		<VoteSourceInfo>
+			<Type>DIPLOVOTE_CONGRESS</Type>
+			<Description>TXT_KEY_VOTE_SOURCE_CONGRESS</Description>
+			<PopupText>TXT_KEY_POPUP_CONGRESS_ELECTION</PopupText>
+			<SecretaryGeneralText>TXT_KEY_CONGRESS_CHAIR</SecretaryGeneralText>
+			<iVoteInterval>10</iVoteInterval>
+			<FreeSpecialist>NONE</FreeSpecialist>
+			<Civic>NONE</Civic>
+			<ReligionYields/>
+			<ReligionCommerces/>
+		</VoteSourceInfo>
+	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</VoteSourceInfos>
 </Civ4VoteSourceInfos>

@@ -3657,4 +3657,148 @@
 		<Spanish>Test Spell (Storm)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#21610;&#25991;&#65288;&#23888;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_JUST_WAR</Tag>
+		<English>Test Trait (Just War)</English>
+		<French>Test Trait (Just War)</French>
+		<German>Test Trait (Just War)</German>
+		<Italian>Test Trait (Just War)</Italian>
+		<Spanish>Test Trait (Just War)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#27491;&#25126;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_JUST_WAR_SHORT</Tag>
+		<English>Just War</English>
+		<French>Just War</French>
+		<German>Just War</German>
+		<Italian>Just War</Italian>
+		<Spanish>Just War</Spanish>
+		<Japanese>&#27491;&#25126;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_JUST_WAR</Tag>
+		<English>Test Civic (Just War)</English>
+		<French>Test Civic (Just War)</French>
+		<German>Test Civic (Just War)</German>
+		<Italian>Test Civic (Just War)</Italian>
+		<Spanish>Test Civic (Just War)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#27491;&#25126;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TEST_JUST_WAR</Tag>
+		<English>Test Promotion (Just War)</English>
+		<French>Test Promotion (Just War)</French>
+		<German>Test Promotion (Just War)</German>
+		<Italian>Test Promotion (Just War)</Italian>
+		<Spanish>Test Promotion (Just War)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#26119;&#36914;&#65288;&#27491;&#25126;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_CONGRESS</Tag>
+		<English>Test Trait (Congress)</English>
+		<French>Test Trait (Congress)</French>
+		<German>Test Trait (Congress)</German>
+		<Italian>Test Trait (Congress)</Italian>
+		<Spanish>Test Trait (Congress)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#22269;&#38555;&#20250;&#35696;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_CONGRESS_SHORT</Tag>
+		<English>Congress</English>
+		<French>Congress</French>
+		<German>Congress</German>
+		<Italian>Congress</Italian>
+		<Spanish>Congress</Spanish>
+		<Japanese>&#20250;&#35696;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_CONGRESS</Tag>
+		<English>Test Civic (Congress)</English>
+		<French>Test Civic (Congress)</French>
+		<German>Test Civic (Congress)</German>
+		<Italian>Test Civic (Congress)</Italian>
+		<Spanish>Test Civic (Congress)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#22269;&#38555;&#20250;&#35696;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_TEST_CONGRESS</Tag>
+		<English>Test Wonder (Congress)</English>
+		<French>Test Wonder (Congress)</French>
+		<German>Test Wonder (Congress)</German>
+		<Italian>Test Wonder (Congress)</Italian>
+		<Spanish>Test Wonder (Congress)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#19990;&#30028;&#36986;&#29987;&#65288;&#22269;&#38555;&#20250;&#35696;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_BUY_CITY</Tag>
+		<English>Test Trait (Bribe City)</English>
+		<French>Test Trait (Bribe City)</French>
+		<German>Test Trait (Bribe City)</German>
+		<Italian>Test Trait (Bribe City)</Italian>
+		<Spanish>Test Trait (Bribe City)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#37117;&#24066;&#36023;&#21454;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_BUY_CITY_SHORT</Tag>
+		<English>Bribe City</English>
+		<French>Bribe City</French>
+		<German>Bribe City</German>
+		<Italian>Bribe City</Italian>
+		<Spanish>Bribe City</Spanish>
+		<Japanese>&#36023;&#21454;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_BUY_CITY</Tag>
+		<English>Test Civic (Bribe City)</English>
+		<French>Test Civic (Bribe City)</French>
+		<German>Test Civic (Bribe City)</German>
+		<Italian>Test Civic (Bribe City)</Italian>
+		<Spanish>Test Civic (Bribe City)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#37117;&#24066;&#36023;&#21454;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ESPIONAGE_TEST_BUY_CITY</Tag>
+		<English>Bribe City (Test)</English>
+		<French>Bribe City (Test)</French>
+		<German>Bribe City (Test)</German>
+		<Italian>Bribe City (Test)</Italian>
+		<Spanish>Bribe City (Test)</Spanish>
+		<Japanese>&#37117;&#24066;&#36023;&#21454;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_FACING</Tag>
+		<English>Test Trait (Front Warrior)</English>
+		<French>Test Trait (Front Warrior)</French>
+		<German>Test Trait (Front Warrior)</German>
+		<Italian>Test Trait (Front Warrior)</Italian>
+		<Spanish>Test Trait (Front Warrior)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#27491;&#38754;&#25126;&#22763;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_FACING_SHORT</Tag>
+		<English>Front</English>
+		<French>Front</French>
+		<German>Front</German>
+		<Italian>Front</Italian>
+		<Spanish>Front</Spanish>
+		<Japanese>&#27491;&#38754;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_FACING</Tag>
+		<English>Test Civic (Front Warrior)</English>
+		<French>Test Civic (Front Warrior)</French>
+		<German>Test Civic (Front Warrior)</German>
+		<Italian>Test Civic (Front Warrior)</Italian>
+		<Spanish>Test Civic (Front Warrior)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#27491;&#38754;&#25126;&#22763;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TEST_FACING</Tag>
+		<English>Front Warrior</English>
+		<French>Front Warrior</French>
+		<German>Front Warrior</German>
+		<Italian>Front Warrior</Italian>
+		<Spanish>Front Warrior</Spanish>
+		<Japanese>&#27491;&#38754;&#25126;&#22763;</Japanese>
+	</TEXT>
 </Civ4GameText>

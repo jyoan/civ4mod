@@ -1480,6 +1480,7 @@ enum CommandTypes					// Exposed to Python
 	COMMAND_HOTKEY,
 	COMMAND_CAST,		// added by Trait Workshop (spells, same as FFH2)
 	COMMAND_LEND_LEASE,	// added by Trait Workshop (LendLease of the traits)
+	COMMAND_TURN,		// added by Trait Workshop (ConditionalCombat/Facing of the promotions)
 
 #ifdef _USRDLL
 	NUM_COMMAND_TYPES
@@ -1811,6 +1812,26 @@ enum FunctionTypes
 #ifdef _USRDLL
 	NUM_FUNC_TYPES	// = NiAnimationKey::NUMKEYTYPES
 #endif
+};
+
+// The causes of a just war, JustWar of the traits (added by Trait Workshop, CvJustWar.cpp)
+enum JustWarTypes
+{
+	JUST_WAR_DEFENSE,
+	JUST_WAR_RECOVERY,
+	JUST_WAR_PUNISHMENT,
+
+	NUM_JUST_WAR_TYPES
+};
+
+// The sides of a unit, ConditionalCombat/Facing of the promotions (added by Trait Workshop, CvFacing.cpp)
+enum FacingSideTypes
+{
+	NO_FACING_SIDE = -1,
+
+	FACING_FRONT,
+	FACING_SIDE,
+	FACING_REAR
 };
 
 enum TradeableItems						// Exposed to Python

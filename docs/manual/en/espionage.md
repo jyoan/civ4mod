@@ -157,6 +157,49 @@ Anyone can use them, as nothing is written in `PrereqOrTraits`. Give them a `Pre
 
 - `CyPlayer.getSmuggledBonus(eBonus)`: how many of the resource the player has smuggled.
 
+## EspionageMissionInfo/BuyCity
+
+The conditions and the price of a mission that buys a city (v3). A mission buys a city when `iBuyCityCostFactor` of the base game is more than 0 (no mission of the base game uses it). `BuyCity` adds conditions to it.
+
+| Tag | Value | Meaning |
+|---|---|---|
+| `bArmy` | boolean | Only for a city of an enemy at war, with a land unit of the player next to it. |
+| `bNoCapital` | boolean | Not for a capital. |
+| `iCostPerPopulation` | int | Percent added to the cost for each population of the city after the first. |
+| `iCostPerDefender` | int | Percent added to the cost for each unit that defends the city. |
+
+- The cost starts from `iBuyCityCostFactor` / 100 (at normal speed, changed by the game speed). The two tags above and the modifiers of the base game (distance, culture, a spy that waited in the city and so on) multiply it.
+- If the mission succeeds, the city belongs to the player. It keeps its population and its buildings and has no period of revolt.
+- With `bArmy`, the strongest unit next to the city marches in (it has no movement points left), and the enemies in the city are moved to a plot nearby. Without it, the cities of civilizations at peace can be bought too.
+- For `bArmy`, a land unit counts if it can fight and capture cities. Units in a transport and units that hide their nationality do not count.
+- In peace talks the city counts as much as a captured one.
+- A player in the One City Challenge cannot use the mission.
+- Write `PrereqOrTraits`, or every civilization can use the mission.
+- The text of a trait shows the conditions and the cost of each such mission.
+
+```xml
+<EspionageMissionInfo>
+	<Type>ESPIONAGEMISSION_EXAMPLE_BUY_CITY</Type>
+	...
+	<iCost>0</iCost>
+	<bIsTwoPhases>0</bIsTwoPhases>
+	<bTargetsCity>1</bTargetsCity>
+	<bSelectPlot>0</bSelectPlot>
+	...
+	<iBuyCityCostFactor>30000</iBuyCityCostFactor>
+	...
+	<PrereqOrTraits>
+		<TraitType>TRAIT_EXAMPLE_BRIBERY</TraitType>
+	</PrereqOrTraits>
+	<BuyCity>
+		<bNoCapital>1</bNoCapital>
+		<bArmy>1</bArmy>
+		<iCostPerPopulation>10</iCostPerPopulation>
+		<iCostPerDefender>25</iCostPerDefender>
+	</BuyCity>
+</EspionageMissionInfo>
+```
+
 ## The AI
 
 The AI uses the missions of this mod when it evaluates the targets of its spies:
@@ -166,4 +209,5 @@ The AI uses the missions of this mod when it evaluates the targets of its spies:
 - Changing a civic is done only to a civic that is worse for the target. The value is 2 for each citizen of the target plus 2 times the loss.
 - Changing the religion is valued by the loss of the religion values, plus 3 for each citizen and the loss. The AI never removes its own state religion.
 - Smuggling is valued by 2 times what one more of the resource is worth to the AI. A spy of the AI goes to a plot it can pay the mission for if it gets there within 10 turns, and does the mission in the turn after it arrived. The AI does not smuggle from a civilization that it is friendly to.
+- An AI that can buy cities saves espionage points before and during a war, sends its spies to the enemy cities that its army is close to, and buys them as soon as it can pay. During the war it does no other mission against that enemy until it has the points for two cities.
 - The anarchy counter of a mission is not used by the AI.

@@ -663,6 +663,11 @@ public:
 	int getEncirclementRearPercent() const;			// Exposed to Python
 	int getEncirclementMaxUnitsPerPlot() const;		// Exposed to Python
 	bool isEncirclement() const;						// has iSidePercent or iRearPercent
+	// ConditionalCombat/Facing (added by Trait Workshop): combat % when the unit is attacked on its front, side and back (CvFacing.cpp)
+	int getFacingFrontPercent() const;				// Exposed to Python
+	int getFacingSidePercent() const;				// Exposed to Python
+	int getFacingRearPercent() const;				// Exposed to Python
+	bool isFacing() const;							// has one of them
 	// AttackFromTerrains / AttackFromFeatures (added by Trait Workshop): attack % when the unit attacks from a plot of the terrain
 	// (TERRAIN_HILL also for hills, TERRAIN_PEAK for peaks) or with the feature
 	int getAttackFromTerrainPercent(int iTerrain) const;	// Exposed to Python
@@ -683,6 +688,8 @@ public:
 	int getFormerMasterCombatPercent() const;				// Exposed to Python
 	// ConditionalCombat/iRevenge (added by Trait Workshop): combat % against the players that have conquered a city of the owner
 	int getRevengeCombatPercent() const;					// Exposed to Python
+	// ConditionalCombat/iJustWar (added by Trait Workshop): combat % for each cause of the owner against the enemy (JustWar of the traits)
+	int getJustWarCombatPercent() const;					// Exposed to Python
 	// ConditionalCombat/iDefense (added by Trait Workshop): combat % when the unit defends
 	int getDefenseCombatPercent() const;					// Exposed to Python
 	// ConditionalCombat/TechGap (added by Trait Workshop): combat % against the players whose team knows more technologies than the
@@ -866,6 +873,9 @@ protected:
 	int m_iEncirclementSidePercent;		// Encirclement (added by Trait Workshop)
 	int m_iEncirclementRearPercent;
 	int m_iEncirclementMaxUnitsPerPlot;
+	int m_iFacingFrontPercent;	// added by Trait Workshop
+	int m_iFacingSidePercent;	// added by Trait Workshop
+	int m_iFacingRearPercent;	// added by Trait Workshop
 	std::vector<int> m_aiAttackFromTerrainPercent;	// AttackFromTerrains, [terrain], empty when not set (added by Trait Workshop)
 	std::vector<int> m_aiAttackFromFeaturePercent;	// AttackFromFeatures, [feature], empty when not set (added by Trait Workshop)
 	std::vector<int> m_aiBonusCombatPercent;		// BonusCombatPercents, [bonus], empty when not set (added by Trait Workshop)
@@ -878,6 +888,7 @@ protected:
 	int m_iCombatGoldPerStrength;			// added by Trait Workshop
 	int m_iFormerMasterCombatPercent;		// added by Trait Workshop
 	int m_iRevengeCombatPercent;			// added by Trait Workshop
+	int m_iJustWarCombatPercent;			// added by Trait Workshop
 	int m_iDefenseCombatPercent;			// added by Trait Workshop
 	int m_iTechGapPerTech;				// added by Trait Workshop: ConditionalCombat/TechGap
 	int m_iTechGapPerTechCost;			// added by Trait Workshop
@@ -980,6 +991,7 @@ public:
 	bool isSacrificeCaster() const;					// Exposed to Python
 	bool isRemoveHasCasted() const;					// Exposed to Python
 	const TCHAR* getSound() const;					// Exposed to Python
+	bool isAddHiddenNationality() const;			// one of its promotions has bHiddenNationality (CvLaws.cpp)
 
 	// Effects on the units in range (spell stage 2b)
 	int getRange() const;							// Exposed to Python
@@ -2254,6 +2266,7 @@ public:
 	int getGlobalHurryModifier() const;				// Exposed to Python
 	int getFreeExperience() const;				// Exposed to Python
 	int getBaseFreeUnits() const;				// Exposed to Python (added by Trait Workshop)
+	bool isPrereqMetAllCivs() const;			// Exposed to Python: bPrereqMetAllCivs (added by Trait Workshop)
 	int getGlobalFreeExperience() const;				// Exposed to Python
 	int getFoodKept() const;				// Exposed to Python
 	int getAirlift() const;				// Exposed to Python
@@ -2571,6 +2584,7 @@ protected:
 	int m_iFreeExperience;
 	int m_iBaseFreeUnits;	// added by Trait Workshop
 	int m_iGlobalFreeExperience;						
+	bool m_bPrereqMetAllCivs;	// added by Trait Workshop
 	int m_iFoodKept;
 	int m_iAirlift;
 	int m_iAirModifier;									
@@ -4956,6 +4970,16 @@ public:
 	int getNumCrusadeTargetTraits() const;
 	int getCrusadeTargetTraits(int i) const;
 	bool isCrusadeEndOnConversion() const;
+	// Law (added by Trait Workshop, CvLaws.cpp): the vote stays in force for everybody until a vote repeals it
+	bool isLaw() const;
+	int getLawRepealThreshold() const;
+	int getNumLawGameOptions() const;
+	int getLawGameOption(int i) const;
+	bool isLawFreeSeas() const;
+	bool isLawNoNewWars() const;
+	bool isLawNoNewVassals() const;
+	bool isLawNoSpyMissions() const;
+	bool isLawNoHiddenNationality() const;
 	// PrereqOrTraits (added by Trait Workshop): the secretary general can choose the vote only if a player of its team has one
 	int getNumPrereqOrTraits() const;
 	int getPrereqOrTraits(int i) const;
@@ -5010,6 +5034,14 @@ protected:
 	std::vector<int> m_aiCrusaderTraits;	// added by Trait Workshop
 	std::vector<int> m_aiCrusadeTargetTraits;	// added by Trait Workshop
 	bool m_bCrusadeEndOnConversion;	// added by Trait Workshop
+	bool m_bLaw;	// added by Trait Workshop
+	int m_iLawRepealThreshold;	// added by Trait Workshop
+	std::vector<int> m_aiLawGameOptions;	// added by Trait Workshop
+	bool m_bLawFreeSeas;	// added by Trait Workshop
+	bool m_bLawNoNewWars;	// added by Trait Workshop
+	bool m_bLawNoNewVassals;	// added by Trait Workshop
+	bool m_bLawNoSpyMissions;	// added by Trait Workshop
+	bool m_bLawNoHiddenNationality;	// added by Trait Workshop
 	std::vector<int> m_aiPrereqOrTraits;	// added by Trait Workshop
 
 	// Arrays
@@ -5635,6 +5667,12 @@ public:
 	int getPeaceTributePayments() const;			// Exposed to Python: PeaceTribute/iPayments (added by Trait Workshop)
 	int getPeaceTributePopulation() const;			// Exposed to Python: PeaceTribute/iPopulation (added by Trait Workshop)
 	int getPeaceTributeMinWarSuccess() const;		// Exposed to Python: PeaceTribute/iMinWarSuccess (added by Trait Workshop)
+	bool isJustWar() const;							// Exposed to Python: JustWar with a cause (added by Trait Workshop)
+	bool isJustWarDefense() const;					// Exposed to Python: JustWar/bDefense (added by Trait Workshop)
+	bool isJustWarRecovery() const;					// Exposed to Python: JustWar/bRecovery (added by Trait Workshop)
+	bool isJustWarPunishment() const;				// Exposed to Python: JustWar/bPunishment (added by Trait Workshop)
+	bool isJustWarNoWarWeariness() const;			// Exposed to Python: JustWar/bNoWarWeariness (added by Trait Workshop)
+	bool isJustWarNoAttitudePenalty() const;		// Exposed to Python: JustWar/bNoAttitudePenalty (added by Trait Workshop)
 	int getGoldInterestPercent() const;				// Exposed to Python
 	int getGoldInterestMax() const;					// Exposed to Python
 	int getDebtTurns() const;						// Exposed to Python: iDebtTurns (added by Trait Workshop)
@@ -6202,6 +6240,11 @@ protected:
 	int m_iPeaceTributePayments;			// added by Trait Workshop: 0 without the tag
 	int m_iPeaceTributePopulation;			// added by Trait Workshop
 	int m_iPeaceTributeMinWarSuccess;		// added by Trait Workshop
+	bool m_bJustWarDefense;					// added by Trait Workshop
+	bool m_bJustWarRecovery;				// added by Trait Workshop
+	bool m_bJustWarPunishment;				// added by Trait Workshop
+	bool m_bJustWarNoWarWeariness;			// added by Trait Workshop
+	bool m_bJustWarNoAttitudePenalty;		// added by Trait Workshop
 
 	int m_iGoldInterestPercent;
 	int m_iGoldInterestMax;
@@ -8601,6 +8644,11 @@ public:
 	bool isSwitchAnyReligion() const;	// added by Trait Workshop
 	bool isSwitchNoReligion() const;	// added by Trait Workshop
 	const std::vector<int>& getSmuggleBonusesVector() const;	// added by Trait Workshop
+	// BuyCity (added by Trait Workshop)
+	bool isBuyCityNoCapital() const;
+	bool isBuyCityArmy() const;
+	int getBuyCityCostPerPopulation() const;
+	int getBuyCityCostPerDefender() const;
 
 	bool read(CvXMLLoadUtility* pXML);
 
@@ -8652,6 +8700,10 @@ protected:
 	bool m_bSwitchAnyReligion;	// added by Trait Workshop
 	bool m_bSwitchNoReligion;	// added by Trait Workshop
 	std::vector<int> m_aiSmuggleBonuses;	// added by Trait Workshop
+	bool m_bBuyCityNoCapital;	// added by Trait Workshop
+	bool m_bBuyCityArmy;	// added by Trait Workshop
+	int m_iBuyCityCostPerPopulation;	// added by Trait Workshop
+	int m_iBuyCityCostPerDefender;	// added by Trait Workshop
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

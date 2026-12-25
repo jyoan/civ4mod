@@ -694,6 +694,12 @@ int CyUnit::getRevengeCombatModifier(int ePlayer)
 	return m_pUnit ? m_pUnit->getRevengeCombatModifier((PlayerTypes)ePlayer) : 0;
 }
 
+// added by Trait Workshop
+int CyUnit::getJustWarCombatModifier(int ePlayer)
+{
+	return m_pUnit ? m_pUnit->getJustWarCombatModifier((PlayerTypes)ePlayer) : 0;
+}
+
 int CyUnit::getTechGapCombatModifier(int ePlayer)
 {
 	return m_pUnit ? m_pUnit->getTechGapCombatModifier((PlayerTypes)ePlayer) : 0;
@@ -723,6 +729,25 @@ int CyUnit::getGoldenAgeCombatModifier()
 int CyUnit::getEncirclementPercent(CyPlot* pCenter, CyPlot* pFront)
 {
 	return (m_pUnit && pCenter && pFront) ? m_pUnit->getEncirclementPercent(pCenter->getPlot(), pFront->getPlot()) : 0;
+}
+
+// ConditionalCombat/Facing of the promotions (added by Trait Workshop)
+bool CyUnit::isFacingCombat()
+{
+	return m_pUnit ? m_pUnit->isFacingCombat() : false;
+}
+
+int CyUnit::getFacingCombatPercent(CyPlot* pFrom)
+{
+	return (m_pUnit && pFrom) ? m_pUnit->getFacingCombatPercent(pFrom->getPlot()) : 0;
+}
+
+void CyUnit::turnTo(int /*DirectionTypes*/ eDirection)
+{
+	if (m_pUnit && eDirection >= 0 && eDirection < NUM_DIRECTION_TYPES)
+	{
+		m_pUnit->turnTo((DirectionTypes)eDirection);
+	}
 }
 
 bool CyUnit::isFreeEmbark()

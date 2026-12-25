@@ -124,6 +124,13 @@ def gainGold(pPlayer, iGold):
 	"The player gains gold (loses it when iGold is negative)"
 	pPlayer.changeGold(iGold)
 
+def gainEspionagePoints(pPlayer, iPoints):
+	"The player gains espionage points against each civilization it has met (scaleBySpeed for the game speed)"
+	pTeam = gc.getTeam(pPlayer.getTeam())
+	for iTeam in range(gc.getMAX_CIV_TEAMS()):
+		if iTeam != pPlayer.getTeam() and gc.getTeam(iTeam).isAlive() and pTeam.isHasMet(iTeam):
+			pTeam.changeEspionagePointsAgainstTeam(iTeam, iPoints)
+
 def barbarianTribute(pPlayer, iGoldPerCity, szTextKey = 'TXT_KEY_MISC_BARBARIAN_TRIBUTE'):
 	"""For PyOnBeginTurn: the player gains iGoldPerCity gold for each barbarian city while at peace with the barbarians, with
 	a message (szTextKey, %d1: the gold). Returns the number of those cities"""

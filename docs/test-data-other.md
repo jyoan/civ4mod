@@ -702,6 +702,12 @@
 - 2026-12-24。社会制度「検証用社会制度（嵐）」の間、全戦闘ユニットに付く（`TRAIT_TEST_STORM`）。
 - 海に面した陸と近海の船の戦闘力 +20%（`ConditionalCombat/iCoastal`）。
 
+## `PROMOTION_TEST_JUST_WAR`（検証用昇進（正戦））・`PROMOTION_TEST_FACING`（正面戦士）
+
+- 2026-12-25。複製元なし。ボタンは戦闘術Ⅰ
+- `PROMOTION_TEST_JUST_WAR`: 正戦の大義 1 つごとに戦闘力 +7%（`ConditionalCombat/iJustWar`）。社会制度「検証用社会制度（正戦）」の間、全戦闘ユニットに付く。
+- `PROMOTION_TEST_FACING`: 正面 +53%、真横 +7%、背後 −47%（`ConditionalCombat/Facing`）。社会制度「検証用社会制度（正面戦士）」の間、全戦闘ユニットに付く。名前は「不思議のダンジョン 風来のシレン」の敵から。
+
 ## `UNIT_TEST_STORM`（検証用の嵐）・`PROMOTION_TEST_AI_CONTROL`（検証用昇進（自動行動））・`SPELL_TEST_STORM`（検証用呪文（嵐））
 
 - 2026-12-24。`UNIT_GALLEY` を元に、戦闘力 100、移動力 4、`bOnlyDefensive`、`bRivalTerritory`、生産不可。絵とボタンは潜水艦。初期昇進は `PROMOTION_TEST_AI_CONTROL`（`bAIControl`）。
@@ -832,6 +838,13 @@
 ## `TRAIT_TEST_EVENTS` の `FreeBonuses`（検証用企業の前提の資源）
 
 - 2026-12-20。`TRAIT_TEST_EVENTS` に `BONUS_TEST` を 1 つ与える `FreeBonuses` を足した（検証用企業 `CORPORATION_TEST_EVENTS` の前提の資源。ほかの検証には影響しない）。
+
+## `BUILDING_TEST_CONGRESS` / `BUILDINGCLASS_TEST_CONGRESS`（検証用世界遺産（国際会議））
+
+- 2026-12-25。複製元なし。絵は国連。費用 10。技術は不要。
+- 国際会議（`DIPLOVOTE_CONGRESS`）の建物で、持ち主が議長になる。
+- `PrereqOrTraits` は `TRAIT_TEST_CONGRESS`、`bPrereqMetAllCivs` 1。確認することは `docs/test-data.md` の `TRAIT_TEST_CONGRESS`。
+- 法（`VOTE_LAW_*`）と国際会議は検証用ではなく、`civ-design` の平和宮も使う（名前に `TEST` がないので、配布物にも残る）。
 
 ## `BUILDING_TEST_EVENTS` / `BUILDINGCLASS_TEST_EVENTS`（検証用建造物（Actions））
 

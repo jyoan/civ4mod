@@ -79,6 +79,7 @@
 | 関数 | 働き |
 |---|---|
 | `CyUnit.joinPlayer(ePlayer)` | そのユニットが、同じタイルで `ePlayer` のユニットになる（`Barbarian/bUnitsJoin` で蛮族が配下になるのと同じ）。経験値・レベル・昇進・損傷・使った移動力・名前は残り（アップグレードと同じ）、新しい持ち主の無料の昇進が付く。ユニットの `PyOnCreated` と `PyOnDeath` は呼ばない。死ぬところのユニット、輸送中のユニット、ユニットを載せているユニットはできない。自分の持ち主や、生きていないプレイヤーにもできない。新しいユニットを返し、何もしなかったときは `None` のオブジェクトを返す。元のユニットはなくなるので、返ったユニットを使う。 |
+| `CyUnit.turnTo(eDirection)`（v3） | ユニットを `eDirection`（`DirectionTypes`）の方向に向け、残りの移動力をすべて使う。向きが戦闘に効くのは、昇進の `Facing`（[promotion-combat.md](promotion-combat.md)）を持つユニットだけ。 |
 
 ## 独立戦争
 

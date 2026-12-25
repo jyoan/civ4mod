@@ -4230,4 +4230,553 @@
 		<Spanish>%s1 of %s2 appears beside our fleet!</Spanish>
 		<Japanese>&#25105;&#12293;&#12398;&#33382;&#38538;&#12398;&#12381;&#12400;&#12395;&#12289;%s2&#12398;%s1&#12364;&#29694;&#12428;&#12414;&#12375;&#12383;&#65281;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMBAT_PLOT_JUST_WAR_MOD</Tag>
+		<English>[ICON_BULLET]%D1%% Just War</English>
+		<French>[ICON_BULLET]%D1%% Just War</French>
+		<German>[ICON_BULLET]%D1%% Just War</German>
+		<Italian>[ICON_BULLET]%D1%% Just War</Italian>
+		<Spanish>[ICON_BULLET]%D1%% Just War</Spanish>
+		<Japanese>[ICON_BULLET]&#27491;&#25126;: %D1%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JUST_WAR</Tag>
+		<English>Just war (%D1%% strength): %s2</English>
+		<French>Just war (%D1%% strength): %s2</French>
+		<German>Just war (%D1%% strength): %s2</German>
+		<Italian>Just war (%D1%% strength): %s2</Italian>
+		<Spanish>Just war (%D1%% strength): %s2</Spanish>
+		<Japanese>&#27491;&#25126;&#65288;&#25126;&#38360;&#21147; %D1%%&#65289;: %s2</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JUST_WAR_NO_BONUS</Tag>
+		<English>Just war: %s1</English>
+		<French>Just war: %s1</French>
+		<German>Just war: %s1</German>
+		<Italian>Just war: %s1</Italian>
+		<Spanish>Just war: %s1</Spanish>
+		<Japanese>&#27491;&#25126;: %s1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JUST_WAR_NOT</Tag>
+		<English>Not a just war</English>
+		<French>Not a just war</French>
+		<German>Not a just war</German>
+		<Italian>Not a just war</Italian>
+		<Spanish>Not a just war</Spanish>
+		<Japanese>&#27491;&#25126;&#12391;&#12399;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JUST_WAR_SEPARATOR</Tag>
+		<English>,[SPACE]</English>
+		<French>,[SPACE]</French>
+		<German>,[SPACE]</German>
+		<Italian>,[SPACE]</Italian>
+		<Spanish>,[SPACE]</Spanish>
+		<Japanese>&#12289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JUST_WAR_DEFENSE</Tag>
+		<English>defense (they declared war on us)</English>
+		<French>defense (they declared war on us)</French>
+		<German>defense (they declared war on us)</German>
+		<Italian>defense (they declared war on us)</Italian>
+		<Spanish>defense (they declared war on us)</Spanish>
+		<Japanese>&#38450;&#34907;&#65288;&#23459;&#25126;&#12373;&#12428;&#12383;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JUST_WAR_RECOVERY</Tag>
+		<English>recovery (they hold %s1)</English>
+		<French>recovery (they hold %s1)</French>
+		<German>recovery (they hold %s1)</German>
+		<Italian>recovery (they hold %s1)</Italian>
+		<Spanish>recovery (they hold %s1)</Spanish>
+		<Japanese>&#22238;&#24489;&#65288;%s1&#12434;&#22890;&#12431;&#12428;&#12390;&#12356;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JUST_WAR_RECOVERY_CITIES</Tag>
+		<English>recovery (they hold %d2 cities of ours, %s1 among them)</English>
+		<French>recovery (they hold %d2 cities of ours, %s1 among them)</French>
+		<German>recovery (they hold %d2 cities of ours, %s1 among them)</German>
+		<Italian>recovery (they hold %d2 cities of ours, %s1 among them)</Italian>
+		<Spanish>recovery (they hold %d2 cities of ours, %s1 among them)</Spanish>
+		<Japanese>&#22238;&#24489;&#65288;%s1&#12394;&#12393; %d2 &#37117;&#24066;&#12434;&#22890;&#12431;&#12428;&#12390;&#12356;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JUST_WAR_PUNISHMENT</Tag>
+		<English>punishment (they declared war on %s1)</English>
+		<French>punishment (they declared war on %s1)</French>
+		<German>punishment (they declared war on %s1)</German>
+		<Italian>punishment (they declared war on %s1)</Italian>
+		<Spanish>punishment (they declared war on %s1)</Spanish>
+		<Japanese>&#25074;&#32624;&#65288;%s1&#12395;&#23459;&#25126;&#12375;&#12383;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JUST_WAR_PUNISHMENT_CIVS</Tag>
+		<English>punishment (they declared war on %d2 civilizations, %s1 among them)</English>
+		<French>punishment (they declared war on %d2 civilizations, %s1 among them)</French>
+		<German>punishment (they declared war on %d2 civilizations, %s1 among them)</German>
+		<Italian>punishment (they declared war on %d2 civilizations, %s1 among them)</Italian>
+		<Spanish>punishment (they declared war on %d2 civilizations, %s1 among them)</Spanish>
+		<Japanese>&#25074;&#32624;&#65288;%s1&#12394;&#12393; %d2 &#25991;&#26126;&#12395;&#23459;&#25126;&#12375;&#12383;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DIPLO_JUST_WAR</Tag>
+		<English>%s1 Just war %s2%%: %s3</English>
+		<French>%s1 Just war %s2%%: %s3</French>
+		<German>%s1 Just war %s2%%: %s3</German>
+		<Italian>%s1 Just war %s2%%: %s3</Italian>
+		<Spanish>%s1 Just war %s2%%: %s3</Spanish>
+		<Japanese>%s1 &#27491;&#25126; %s2%%: %s3</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DIPLO_JUST_WAR_NO_BONUS</Tag>
+		<English>%s1 Just war: %s2</English>
+		<French>%s1 Just war: %s2</French>
+		<German>%s1 Just war: %s2</German>
+		<Italian>%s1 Just war: %s2</Italian>
+		<Spanish>%s1 Just war: %s2</Spanish>
+		<Japanese>%s1 &#27491;&#25126;: %s2</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DIPLO_JUST_WAR_NOT</Tag>
+		<English>%s1 Not a just war</English>
+		<French>%s1 Not a just war</French>
+		<German>%s1 Not a just war</German>
+		<Italian>%s1 Not a just war</Italian>
+		<Spanish>%s1 Not a just war</Spanish>
+		<Japanese>%s1 &#27491;&#25126;&#12391;&#12399;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_JUST_WAR</Tag>
+		<English>The war against %s1 is just (%D2%% strength): %s3</English>
+		<French>The war against %s1 is just (%D2%% strength): %s3</French>
+		<German>The war against %s1 is just (%D2%% strength): %s3</German>
+		<Italian>The war against %s1 is just (%D2%% strength): %s3</Italian>
+		<Spanish>The war against %s1 is just (%D2%% strength): %s3</Spanish>
+		<Japanese>%s1&#12392;&#12398;&#25126;&#20105;&#12399;&#27491;&#25126;&#12391;&#12377;&#65288;&#25126;&#38360;&#21147; %D2%%&#65289;: %s3</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_JUST_WAR_NO_BONUS</Tag>
+		<English>The war against %s1 is just: %s2</English>
+		<French>The war against %s1 is just: %s2</French>
+		<German>The war against %s1 is just: %s2</German>
+		<Italian>The war against %s1 is just: %s2</Italian>
+		<Spanish>The war against %s1 is just: %s2</Spanish>
+		<Japanese>%s1&#12392;&#12398;&#25126;&#20105;&#12399;&#27491;&#25126;&#12391;&#12377;: %s2</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_JUST_WAR_END</Tag>
+		<English>The war against %s1 is no longer just</English>
+		<French>The war against %s1 is no longer just</French>
+		<German>The war against %s1 is no longer just</German>
+		<Italian>The war against %s1 is no longer just</Italian>
+		<Spanish>The war against %s1 is no longer just</Spanish>
+		<Japanese>%s1&#12392;&#12398;&#25126;&#20105;&#12399;&#12289;&#27491;&#25126;&#12391;&#12399;&#12394;&#12367;&#12394;&#12426;&#12414;&#12375;&#12383;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_SOURCE_CONGRESS</Tag>
+		<English>International Congress</English>
+		<French>International Congress</French>
+		<German>International Congress</German>
+		<Italian>International Congress</Italian>
+		<Spanish>International Congress</Spanish>
+		<Japanese>&#22269;&#38555;&#20250;&#35696;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_CONGRESS_ELECTION</Tag>
+		<English>As the chair of the congress, you can propose to make or to repeal one law. A law binds every civilization, yours too.</English>
+		<French>As the chair of the congress, you can propose to make or to repeal one law. A law binds every civilization, yours too.</French>
+		<German>As the chair of the congress, you can propose to make or to repeal one law. A law binds every civilization, yours too.</German>
+		<Italian>As the chair of the congress, you can propose to make or to repeal one law. A law binds every civilization, yours too.</Italian>
+		<Spanish>As the chair of the congress, you can propose to make or to repeal one law. A law binds every civilization, yours too.</Spanish>
+		<Japanese>&#22269;&#38555;&#20250;&#35696;&#12398;&#35696;&#38263;&#12392;&#12375;&#12390;&#12289;&#27861;&#12434;1&#12388;&#23450;&#12417;&#12427;&#12363;&#12289;&#24259;&#27490;&#12377;&#12427;&#12424;&#12358;&#25552;&#26696;&#12391;&#12365;&#12414;&#12377;&#12290;&#27861;&#12395;&#12399;&#12289;&#12354;&#12394;&#12383;&#12434;&#21547;&#12416;&#12377;&#12409;&#12390;&#12398;&#25991;&#26126;&#12364;&#24467;&#12356;&#12414;&#12377;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONGRESS_CHAIR</Tag>
+		<English>Chair of the Congress</English>
+		<French>Chair of the Congress</French>
+		<German>Chair of the Congress</German>
+		<Italian>Chair of the Congress</Italian>
+		<Spanish>Chair of the Congress</Spanish>
+		<Japanese>&#22269;&#38555;&#20250;&#35696;&#12398;&#35696;&#38263;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_LAW_FREE_SEAS</Tag>
+		<English>Freedom of the Seas</English>
+		<French>Freedom of the Seas</French>
+		<German>Freedom of the Seas</German>
+		<Italian>Freedom of the Seas</Italian>
+		<Spanish>Freedom of the Seas</Spanish>
+		<Japanese>&#28023;&#27915;&#12398;&#33258;&#30001;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_LAW_NO_RAZING</Tag>
+		<English>Protection of Cities</English>
+		<French>Protection of Cities</French>
+		<German>Protection of Cities</German>
+		<Italian>Protection of Cities</Italian>
+		<Spanish>Protection of Cities</Spanish>
+		<Japanese>&#37117;&#24066;&#12434;&#28988;&#12367;&#12394;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_LAW_NO_TECH_BROKERING</Tag>
+		<English>Protection of Inventions</English>
+		<French>Protection of Inventions</French>
+		<German>Protection of Inventions</German>
+		<Italian>Protection of Inventions</Italian>
+		<Spanish>Protection of Inventions</Spanish>
+		<Japanese>&#30330;&#26126;&#12398;&#20445;&#35703;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_LAW_NO_TECH_BROKERING_HELP</Tag>
+		<English>[ICON_BULLET]Technologies acquired before the law can still be traded.</English>
+		<French>[ICON_BULLET]Technologies acquired before the law can still be traded.</French>
+		<German>[ICON_BULLET]Technologies acquired before the law can still be traded.</German>
+		<Italian>[ICON_BULLET]Technologies acquired before the law can still be traded.</Italian>
+		<Spanish>[ICON_BULLET]Technologies acquired before the law can still be traded.</Spanish>
+		<Japanese>[ICON_BULLET]&#27861;&#12364;&#12391;&#12365;&#12427;&#21069;&#12395;&#24471;&#12383;&#12486;&#12463;&#12494;&#12525;&#12472;&#12540;&#12399;&#12289;&#12381;&#12398;&#12414;&#12414;&#21462;&#24341;&#12391;&#12365;&#12414;&#12377;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_LAW_NO_CITY_FLIPPING</Tag>
+		<English>Territorial Integrity</English>
+		<French>Territorial Integrity</French>
+		<German>Territorial Integrity</German>
+		<Italian>Territorial Integrity</Italian>
+		<Spanish>Territorial Integrity</Spanish>
+		<Japanese>&#38936;&#22303;&#12398;&#20445;&#20840;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_LAW_NO_CITY_FLIPPING_HELP</Tag>
+		<English>[ICON_BULLET]Cities under foreign culture still revolt.</English>
+		<French>[ICON_BULLET]Cities under foreign culture still revolt.</French>
+		<German>[ICON_BULLET]Cities under foreign culture still revolt.</German>
+		<Italian>[ICON_BULLET]Cities under foreign culture still revolt.</Italian>
+		<Spanish>[ICON_BULLET]Cities under foreign culture still revolt.</Spanish>
+		<Japanese>[ICON_BULLET]&#22806;&#22269;&#12398;&#25991;&#21270;&#12364;&#24375;&#12356;&#37117;&#24066;&#12398;&#21453;&#20081;&#12399;&#12289;&#12371;&#12428;&#12414;&#12391;&#12393;&#12362;&#12426;&#36215;&#12365;&#12414;&#12377;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_LAW_NO_NEW_WARS</Tag>
+		<English>Renunciation of War</English>
+		<French>Renunciation of War</French>
+		<German>Renunciation of War</German>
+		<Italian>Renunciation of War</Italian>
+		<Spanish>Renunciation of War</Spanish>
+		<Japanese>&#19981;&#25126;&#26465;&#32004;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_LAW_PERMANENT_ALLIANCES</Tag>
+		<English>Collective Security</English>
+		<French>Collective Security</French>
+		<German>Collective Security</German>
+		<Italian>Collective Security</Italian>
+		<Spanish>Collective Security</Spanish>
+		<Japanese>&#38598;&#22243;&#23433;&#20840;&#20445;&#38556;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_LAW_PERMANENT_ALLIANCES_HELP</Tag>
+		<English>[ICON_BULLET]One of the two needs Fascism or Communism.</English>
+		<French>[ICON_BULLET]One of the two needs Fascism or Communism.</French>
+		<German>[ICON_BULLET]One of the two needs Fascism or Communism.</German>
+		<Italian>[ICON_BULLET]One of the two needs Fascism or Communism.</Italian>
+		<Spanish>[ICON_BULLET]One of the two needs Fascism or Communism.</Spanish>
+		<Japanese>[ICON_BULLET]&#12393;&#12385;&#12425;&#12363;&#12398;&#25991;&#26126;&#12395;&#12289;&#12501;&#12449;&#12471;&#12474;&#12512;&#12363;&#20849;&#29987;&#20027;&#32681;&#12398;&#12486;&#12463;&#12494;&#12525;&#12472;&#12540;&#12364;&#24517;&#35201;&#12391;&#12377;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_LAW_NO_NEW_VASSALS</Tag>
+		<English>Ban on Vassalage</English>
+		<French>Ban on Vassalage</French>
+		<German>Ban on Vassalage</German>
+		<Italian>Ban on Vassalage</Italian>
+		<Spanish>Ban on Vassalage</Spanish>
+		<Japanese>&#23646;&#22269;&#12398;&#31105;&#27490;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_LAW_NO_SPY_MISSIONS</Tag>
+		<English>Ban on Espionage</English>
+		<French>Ban on Espionage</French>
+		<German>Ban on Espionage</German>
+		<Italian>Ban on Espionage</Italian>
+		<Spanish>Ban on Espionage</Spanish>
+		<Japanese>&#35548;&#22577;&#12398;&#31105;&#27490;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_LAW_NO_HIDDEN_NATIONALITY</Tag>
+		<English>Ban on False Flags</English>
+		<French>Ban on False Flags</French>
+		<German>Ban on False Flags</German>
+		<Italian>Ban on False Flags</Italian>
+		<Spanish>Ban on False Flags</Spanish>
+		<Japanese>&#22269;&#31821;&#31192;&#21311;&#12398;&#31105;&#27490;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LAW_GAME_OPTION</Tag>
+		<English>[ICON_BULLET]%s1</English>
+		<French>[ICON_BULLET]%s1</French>
+		<German>[ICON_BULLET]%s1</German>
+		<Italian>[ICON_BULLET]%s1</Italian>
+		<Spanish>[ICON_BULLET]%s1</Spanish>
+		<Japanese>[ICON_BULLET]%s1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LAW_FREE_SEAS</Tag>
+		<English>[ICON_BULLET]The ships of every civilization can enter the waters of the others without open borders.</English>
+		<French>[ICON_BULLET]The ships of every civilization can enter the waters of the others without open borders.</French>
+		<German>[ICON_BULLET]The ships of every civilization can enter the waters of the others without open borders.</German>
+		<Italian>[ICON_BULLET]The ships of every civilization can enter the waters of the others without open borders.</Italian>
+		<Spanish>[ICON_BULLET]The ships of every civilization can enter the waters of the others without open borders.</Spanish>
+		<Japanese>[ICON_BULLET]&#12393;&#12398;&#25991;&#26126;&#12398;&#33337;&#12418;&#12289;&#30456;&#20114;&#36890;&#34892;&#26465;&#32004;&#12394;&#12375;&#12391;&#20182;&#22269;&#12398;&#38936;&#28023;&#12395;&#20837;&#12428;&#12414;&#12377;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LAW_FREE_TRADE</Tag>
+		<English>[ICON_BULLET]Trade routes ([ICON_TRADE]) with the cities of the others do not need open borders.</English>
+		<French>[ICON_BULLET]Trade routes ([ICON_TRADE]) with the cities of the others do not need open borders.</French>
+		<German>[ICON_BULLET]Trade routes ([ICON_TRADE]) with the cities of the others do not need open borders.</German>
+		<Italian>[ICON_BULLET]Trade routes ([ICON_TRADE]) with the cities of the others do not need open borders.</Italian>
+		<Spanish>[ICON_BULLET]Trade routes ([ICON_TRADE]) with the cities of the others do not need open borders.</Spanish>
+		<Japanese>[ICON_BULLET]&#30456;&#20114;&#36890;&#34892;&#26465;&#32004;&#12364;&#12394;&#12367;&#12390;&#12418;&#12289;&#20182;&#22269;&#12398;&#37117;&#24066;&#12392;&#20132;&#26131;&#36335;&#65288;[ICON_TRADE]&#65289;&#12434;&#32080;&#12409;&#12414;&#12377;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LAW_TRADE_ROUTES</Tag>
+		<English>[ICON_BULLET]%D1 trade routes ([ICON_TRADE]) in all cities.</English>
+		<French>[ICON_BULLET]%D1 trade routes ([ICON_TRADE]) in all cities.</French>
+		<German>[ICON_BULLET]%D1 trade routes ([ICON_TRADE]) in all cities.</German>
+		<Italian>[ICON_BULLET]%D1 trade routes ([ICON_TRADE]) in all cities.</Italian>
+		<Spanish>[ICON_BULLET]%D1 trade routes ([ICON_TRADE]) in all cities.</Spanish>
+		<Japanese>[ICON_BULLET]&#20840;&#37117;&#24066;&#12391;&#20132;&#26131;&#36335;&#65288;[ICON_TRADE]&#65289;%D1&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LAW_NO_NEW_WARS</Tag>
+		<English>[ICON_BULLET]No civilization can declare war on another. The wars that are on go on.</English>
+		<French>[ICON_BULLET]No civilization can declare war on another. The wars that are on go on.</French>
+		<German>[ICON_BULLET]No civilization can declare war on another. The wars that are on go on.</German>
+		<Italian>[ICON_BULLET]No civilization can declare war on another. The wars that are on go on.</Italian>
+		<Spanish>[ICON_BULLET]No civilization can declare war on another. The wars that are on go on.</Spanish>
+		<Japanese>[ICON_BULLET]&#12393;&#12398;&#25991;&#26126;&#12418;&#12289;&#12411;&#12363;&#12398;&#25991;&#26126;&#12395;&#23459;&#25126;&#12391;&#12365;&#12414;&#12379;&#12435;&#12290;&#12356;&#12414;&#12398;&#25126;&#20105;&#12399;&#12381;&#12398;&#12414;&#12414;&#32154;&#12365;&#12414;&#12377;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LAW_NO_NEW_VASSALS</Tag>
+		<English>[ICON_BULLET]No civilization can become a vassal, and no colonies can be freed. The vassals of today stay vassals.</English>
+		<French>[ICON_BULLET]No civilization can become a vassal, and no colonies can be freed. The vassals of today stay vassals.</French>
+		<German>[ICON_BULLET]No civilization can become a vassal, and no colonies can be freed. The vassals of today stay vassals.</German>
+		<Italian>[ICON_BULLET]No civilization can become a vassal, and no colonies can be freed. The vassals of today stay vassals.</Italian>
+		<Spanish>[ICON_BULLET]No civilization can become a vassal, and no colonies can be freed. The vassals of today stay vassals.</Spanish>
+		<Japanese>[ICON_BULLET]&#26032;&#12383;&#12395;&#23646;&#22269;&#12395;&#12394;&#12427;&#12371;&#12392;&#12418;&#12289;&#26893;&#27665;&#22320;&#12434;&#29420;&#31435;&#12373;&#12379;&#12427;&#12371;&#12392;&#12418;&#12391;&#12365;&#12414;&#12379;&#12435;&#12290;&#12356;&#12414;&#12398;&#23646;&#22269;&#12399;&#12381;&#12398;&#12414;&#12414;&#12391;&#12377;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LAW_NO_SPY_MISSIONS</Tag>
+		<English>[ICON_BULLET]Spies cannot carry out missions.</English>
+		<French>[ICON_BULLET]Spies cannot carry out missions.</French>
+		<German>[ICON_BULLET]Spies cannot carry out missions.</German>
+		<Italian>[ICON_BULLET]Spies cannot carry out missions.</Italian>
+		<Spanish>[ICON_BULLET]Spies cannot carry out missions.</Spanish>
+		<Japanese>[ICON_BULLET]&#12473;&#12497;&#12452;&#12399;&#35548;&#22577;&#20219;&#21209;&#12434;&#34892;&#12360;&#12414;&#12379;&#12435;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LAW_NO_HIDDEN_NATIONALITY</Tag>
+		<English>[ICON_BULLET]No unit can hide its nationality. Privateers and the like show their flag and attack only enemies at war.</English>
+		<French>[ICON_BULLET]No unit can hide its nationality. Privateers and the like show their flag and attack only enemies at war.</French>
+		<German>[ICON_BULLET]No unit can hide its nationality. Privateers and the like show their flag and attack only enemies at war.</German>
+		<Italian>[ICON_BULLET]No unit can hide its nationality. Privateers and the like show their flag and attack only enemies at war.</Italian>
+		<Spanish>[ICON_BULLET]No unit can hide its nationality. Privateers and the like show their flag and attack only enemies at war.</Spanish>
+		<Japanese>[ICON_BULLET]&#12518;&#12491;&#12483;&#12488;&#12399;&#22269;&#31821;&#12434;&#38560;&#12379;&#12414;&#12379;&#12435;&#12290;&#31169;&#25504;&#33337;&#12394;&#12393;&#12418;&#22269;&#31821;&#12364;&#20998;&#12363;&#12426;&#12289;&#25126;&#20105;&#20013;&#12398;&#30456;&#25163;&#12375;&#12363;&#25915;&#25731;&#12391;&#12365;&#12414;&#12379;&#12435;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_ELECTION_LAW</Tag>
+		<English>Make the law: %s1_LawName (Requires %d2_ReqNum of %d3_TotNum Total Votes)</English>
+		<French>Make the law: %s1_LawName (Requires %d2_ReqNum of %d3_TotNum Total Votes)</French>
+		<German>Make the law: %s1_LawName (Requires %d2_ReqNum of %d3_TotNum Total Votes)</German>
+		<Italian>Make the law: %s1_LawName (Requires %d2_ReqNum of %d3_TotNum Total Votes)</Italian>
+		<Spanish>Make the law: %s1_LawName (Requires %d2_ReqNum of %d3_TotNum Total Votes)</Spanish>
+		<Japanese>&#27861;&#12434;&#23450;&#12417;&#12427;: %s1_LawName &#65288;&#20840;&#25237;&#31080;&#25968;%d3_TotNum&#20013;%d2_ReqNum&#24517;&#35201;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_ELECTION_REPEAL_LAW</Tag>
+		<English>Repeal the law: %s1_LawName (Requires %d2_ReqNum of %d3_TotNum Total Votes)</English>
+		<French>Repeal the law: %s1_LawName (Requires %d2_ReqNum of %d3_TotNum Total Votes)</French>
+		<German>Repeal the law: %s1_LawName (Requires %d2_ReqNum of %d3_TotNum Total Votes)</German>
+		<Italian>Repeal the law: %s1_LawName (Requires %d2_ReqNum of %d3_TotNum Total Votes)</Italian>
+		<Spanish>Repeal the law: %s1_LawName (Requires %d2_ReqNum of %d3_TotNum Total Votes)</Spanish>
+		<Japanese>&#27861;&#12434;&#24259;&#27490;&#12377;&#12427;: %s1_LawName &#65288;&#20840;&#25237;&#31080;&#25968;%d3_TotNum&#20013;%d2_ReqNum&#24517;&#35201;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LAW_REPEAL_NAME</Tag>
+		<English>Repeal of %s1_LawName</English>
+		<French>Repeal of %s1_LawName</French>
+		<German>Repeal of %s1_LawName</German>
+		<Italian>Repeal of %s1_LawName</Italian>
+		<Spanish>Repeal of %s1_LawName</Spanish>
+		<Japanese>%s1_LawName&#12398;&#24259;&#27490;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LAW_IN_FORCE</Tag>
+		<English>%s1_LawName (in force)</English>
+		<French>%s1_LawName (in force)</French>
+		<German>%s1_LawName (in force)</German>
+		<Italian>%s1_LawName (in force)</Italian>
+		<Spanish>%s1_LawName (in force)</Spanish>
+		<Japanese>%s1_LawName&#65288;&#23455;&#26045;&#20013;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LAW_LAPSED</Tag>
+		<English>The %s1_VoteSource is no more. The law "%s2_LawName" is no longer in force.</English>
+		<French>The %s1_VoteSource is no more. The law "%s2_LawName" is no longer in force.</French>
+		<German>The %s1_VoteSource is no more. The law "%s2_LawName" is no longer in force.</German>
+		<Italian>The %s1_VoteSource is no more. The law "%s2_LawName" is no longer in force.</Italian>
+		<Spanish>The %s1_VoteSource is no more. The law "%s2_LawName" is no longer in force.</Spanish>
+		<Japanese>%s1_VoteSource&#12364;&#12394;&#12367;&#12394;&#12426;&#12289;&#27861;&#12300;%s2_LawName&#12301;&#12399;&#21177;&#21147;&#12434;&#22833;&#12356;&#12414;&#12375;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LAW_FORBIDS</Tag>
+		<English>[COLOR_WARNING_TEXT]Forbidden by a law of the %s1_VoteSource: %s2_LawName[COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT]Forbidden by a law of the %s1_VoteSource: %s2_LawName[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]Forbidden by a law of the %s1_VoteSource: %s2_LawName[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]Forbidden by a law of the %s1_VoteSource: %s2_LawName[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]Forbidden by a law of the %s1_VoteSource: %s2_LawName[COLOR_REVERT]</Spanish>
+		<Japanese>[COLOR_WARNING_TEXT]%s1_VoteSource&#12398;&#27861;&#12300;%s2_LawName&#12301;&#12364;&#31105;&#12376;&#12390;&#12356;&#12414;&#12377;[COLOR_REVERT]</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_LAWS</Tag>
+		<English>[ICON_BULLET]Its owner is the chair and proposes laws: %s1</English>
+		<French>[ICON_BULLET]Its owner is the chair and proposes laws: %s1</French>
+		<German>[ICON_BULLET]Its owner is the chair and proposes laws: %s1</German>
+		<Italian>[ICON_BULLET]Its owner is the chair and proposes laws: %s1</Italian>
+		<Spanish>[ICON_BULLET]Its owner is the chair and proposes laws: %s1</Spanish>
+		<Japanese>[ICON_BULLET]&#25345;&#12385;&#20027;&#12364;&#35696;&#38263;&#12395;&#12394;&#12426;&#12289;&#27861;&#12434;&#25552;&#26696;&#12391;&#12365;&#12427;: %s1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_REQUIRES_MET_ALL_CIVS</Tag>
+		<English>[ICON_BULLET]Requires contact with every living civilization</English>
+		<French>[ICON_BULLET]Requires contact with every living civilization</French>
+		<German>[ICON_BULLET]Requires contact with every living civilization</German>
+		<Italian>[ICON_BULLET]Requires contact with every living civilization</Italian>
+		<Spanish>[ICON_BULLET]Requires contact with every living civilization</Spanish>
+		<Japanese>[ICON_BULLET]&#23384;&#22312;&#12377;&#12427;&#12377;&#12409;&#12390;&#12398;&#25991;&#26126;&#12392;&#12398;&#36973;&#36935;&#12364;&#24517;&#35201;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_HAVENT_MET_ALL_CIVS</Tag>
+		<English>[COLOR_WARNING_TEXT]There are civilizations you have not met yet[COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT]There are civilizations you have not met yet[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]There are civilizations you have not met yet[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]There are civilizations you have not met yet[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]There are civilizations you have not met yet[COLOR_REVERT]</Spanish>
+		<Japanese>[COLOR_WARNING_TEXT]&#12414;&#12384;&#20986;&#20250;&#12387;&#12390;&#12356;&#12394;&#12356;&#25991;&#26126;&#12364;&#12354;&#12427;[COLOR_REVERT]</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_LAWS</Tag>
+		<English>International Law</English>
+		<French>International Law</French>
+		<German>International Law</German>
+		<Italian>International Law</Italian>
+		<Spanish>International Law</Spanish>
+		<Japanese>&#22269;&#38555;&#27861;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_LAWS_PEDIA</Tag>
+		<English>[H1]International Law[\H1][PARAGRAPH:2]A congress makes laws that are the same for every civilization. The owner of the building that holds the congress is the chair. Every few turns the chair proposes to make one law, or to repeal one that is in force.[PARAGRAPH:1]All the civilizations vote, by their population. A majority of the votes repeals a law. Unlike a resolution of the United Nations, a law cannot be defied, and it binds the chair too.[PARAGRAPH:1]When the city of the building is captured, its new owner is the chair. When the building is lost, all the laws end.[PARAGRAPH:2]The laws[PARAGRAPH:1]Freedom of the Seas: the ships of every civilization can enter the waters of the others, and trade routes do not need open borders.[PARAGRAPH:1]Protection of Cities: captured cities cannot be razed.[PARAGRAPH:1]Protection of Inventions: only the technologies you researched yourself can be traded, and those you got before the law.[PARAGRAPH:1]Territorial Integrity: no city changes its owner because of culture. Cities still revolt.[PARAGRAPH:1]Renunciation of War: nobody can declare war on another civilization. The wars that are on go on. The law needs three quarters of the votes.[PARAGRAPH:1]Collective Security: civilizations can sign permanent alliances. One of the two needs Fascism or Communism.[PARAGRAPH:1]Ban on Vassalage: nobody can become a vassal, and no colonies can be freed. The vassals of today stay vassals.[PARAGRAPH:1]Ban on Espionage: spies cannot carry out missions.[PARAGRAPH:1]Ban on False Flags: no unit can hide its nationality. Privateers and the like attack only enemies at war.</English>
+		<French>[H1]International Law[\H1][PARAGRAPH:2]A congress makes laws that are the same for every civilization. The owner of the building that holds the congress is the chair. Every few turns the chair proposes to make one law, or to repeal one that is in force.[PARAGRAPH:1]All the civilizations vote, by their population. A majority of the votes repeals a law. Unlike a resolution of the United Nations, a law cannot be defied, and it binds the chair too.[PARAGRAPH:1]When the city of the building is captured, its new owner is the chair. When the building is lost, all the laws end.[PARAGRAPH:2]The laws[PARAGRAPH:1]Freedom of the Seas: the ships of every civilization can enter the waters of the others, and trade routes do not need open borders.[PARAGRAPH:1]Protection of Cities: captured cities cannot be razed.[PARAGRAPH:1]Protection of Inventions: only the technologies you researched yourself can be traded, and those you got before the law.[PARAGRAPH:1]Territorial Integrity: no city changes its owner because of culture. Cities still revolt.[PARAGRAPH:1]Renunciation of War: nobody can declare war on another civilization. The wars that are on go on. The law needs three quarters of the votes.[PARAGRAPH:1]Collective Security: civilizations can sign permanent alliances. One of the two needs Fascism or Communism.[PARAGRAPH:1]Ban on Vassalage: nobody can become a vassal, and no colonies can be freed. The vassals of today stay vassals.[PARAGRAPH:1]Ban on Espionage: spies cannot carry out missions.[PARAGRAPH:1]Ban on False Flags: no unit can hide its nationality. Privateers and the like attack only enemies at war.</French>
+		<German>[H1]International Law[\H1][PARAGRAPH:2]A congress makes laws that are the same for every civilization. The owner of the building that holds the congress is the chair. Every few turns the chair proposes to make one law, or to repeal one that is in force.[PARAGRAPH:1]All the civilizations vote, by their population. A majority of the votes repeals a law. Unlike a resolution of the United Nations, a law cannot be defied, and it binds the chair too.[PARAGRAPH:1]When the city of the building is captured, its new owner is the chair. When the building is lost, all the laws end.[PARAGRAPH:2]The laws[PARAGRAPH:1]Freedom of the Seas: the ships of every civilization can enter the waters of the others, and trade routes do not need open borders.[PARAGRAPH:1]Protection of Cities: captured cities cannot be razed.[PARAGRAPH:1]Protection of Inventions: only the technologies you researched yourself can be traded, and those you got before the law.[PARAGRAPH:1]Territorial Integrity: no city changes its owner because of culture. Cities still revolt.[PARAGRAPH:1]Renunciation of War: nobody can declare war on another civilization. The wars that are on go on. The law needs three quarters of the votes.[PARAGRAPH:1]Collective Security: civilizations can sign permanent alliances. One of the two needs Fascism or Communism.[PARAGRAPH:1]Ban on Vassalage: nobody can become a vassal, and no colonies can be freed. The vassals of today stay vassals.[PARAGRAPH:1]Ban on Espionage: spies cannot carry out missions.[PARAGRAPH:1]Ban on False Flags: no unit can hide its nationality. Privateers and the like attack only enemies at war.</German>
+		<Italian>[H1]International Law[\H1][PARAGRAPH:2]A congress makes laws that are the same for every civilization. The owner of the building that holds the congress is the chair. Every few turns the chair proposes to make one law, or to repeal one that is in force.[PARAGRAPH:1]All the civilizations vote, by their population. A majority of the votes repeals a law. Unlike a resolution of the United Nations, a law cannot be defied, and it binds the chair too.[PARAGRAPH:1]When the city of the building is captured, its new owner is the chair. When the building is lost, all the laws end.[PARAGRAPH:2]The laws[PARAGRAPH:1]Freedom of the Seas: the ships of every civilization can enter the waters of the others, and trade routes do not need open borders.[PARAGRAPH:1]Protection of Cities: captured cities cannot be razed.[PARAGRAPH:1]Protection of Inventions: only the technologies you researched yourself can be traded, and those you got before the law.[PARAGRAPH:1]Territorial Integrity: no city changes its owner because of culture. Cities still revolt.[PARAGRAPH:1]Renunciation of War: nobody can declare war on another civilization. The wars that are on go on. The law needs three quarters of the votes.[PARAGRAPH:1]Collective Security: civilizations can sign permanent alliances. One of the two needs Fascism or Communism.[PARAGRAPH:1]Ban on Vassalage: nobody can become a vassal, and no colonies can be freed. The vassals of today stay vassals.[PARAGRAPH:1]Ban on Espionage: spies cannot carry out missions.[PARAGRAPH:1]Ban on False Flags: no unit can hide its nationality. Privateers and the like attack only enemies at war.</Italian>
+		<Spanish>[H1]International Law[\H1][PARAGRAPH:2]A congress makes laws that are the same for every civilization. The owner of the building that holds the congress is the chair. Every few turns the chair proposes to make one law, or to repeal one that is in force.[PARAGRAPH:1]All the civilizations vote, by their population. A majority of the votes repeals a law. Unlike a resolution of the United Nations, a law cannot be defied, and it binds the chair too.[PARAGRAPH:1]When the city of the building is captured, its new owner is the chair. When the building is lost, all the laws end.[PARAGRAPH:2]The laws[PARAGRAPH:1]Freedom of the Seas: the ships of every civilization can enter the waters of the others, and trade routes do not need open borders.[PARAGRAPH:1]Protection of Cities: captured cities cannot be razed.[PARAGRAPH:1]Protection of Inventions: only the technologies you researched yourself can be traded, and those you got before the law.[PARAGRAPH:1]Territorial Integrity: no city changes its owner because of culture. Cities still revolt.[PARAGRAPH:1]Renunciation of War: nobody can declare war on another civilization. The wars that are on go on. The law needs three quarters of the votes.[PARAGRAPH:1]Collective Security: civilizations can sign permanent alliances. One of the two needs Fascism or Communism.[PARAGRAPH:1]Ban on Vassalage: nobody can become a vassal, and no colonies can be freed. The vassals of today stay vassals.[PARAGRAPH:1]Ban on Espionage: spies cannot carry out missions.[PARAGRAPH:1]Ban on False Flags: no unit can hide its nationality. Privateers and the like attack only enemies at war.</Spanish>
+		<Japanese>[H1]&#22269;&#38555;&#27861;[\H1][PARAGRAPH:2]&#22269;&#38555;&#20250;&#35696;&#12391;&#12399;&#12289;&#12377;&#12409;&#12390;&#12398;&#25991;&#26126;&#12395;&#31561;&#12375;&#12367;&#21177;&#12367;&#27861;&#12364;&#23450;&#12417;&#12425;&#12428;&#12414;&#12377;&#12290;&#20250;&#35696;&#12434;&#38283;&#12367;&#24314;&#36896;&#29289;&#12398;&#25345;&#12385;&#20027;&#12364;&#35696;&#38263;&#12395;&#12394;&#12426;&#12289;&#25968;&#12479;&#12540;&#12531;&#12372;&#12392;&#12395;&#12289;&#27861;&#12434;1&#12388;&#23450;&#12417;&#12427;&#12363;&#12289;&#12356;&#12414;&#12398;&#27861;&#12434;1&#12388;&#24259;&#27490;&#12377;&#12427;&#12424;&#12358;&#25552;&#26696;&#12375;&#12414;&#12377;&#12290;[PARAGRAPH:1]&#25237;&#31080;&#12395;&#12399;&#12377;&#12409;&#12390;&#12398;&#25991;&#26126;&#12364;&#21152;&#12431;&#12426;&#12289;&#31080;&#12398;&#25968;&#12399;&#20154;&#21475;&#12391;&#27770;&#12414;&#12426;&#12414;&#12377;&#12290;&#24259;&#27490;&#12399;&#36942;&#21322;&#25968;&#12391;&#27770;&#12414;&#12426;&#12414;&#12377;&#12290;&#22269;&#36899;&#12398;&#27770;&#35696;&#12392;&#36949;&#12387;&#12390;&#12289;&#27861;&#12399;&#25298;&#21542;&#12391;&#12365;&#12378;&#12289;&#35696;&#38263;&#12398;&#25991;&#26126;&#12418;&#24467;&#12356;&#12414;&#12377;&#12290;[PARAGRAPH:1]&#24314;&#36896;&#29289;&#12398;&#12354;&#12427;&#37117;&#24066;&#12364;&#21344;&#38936;&#12373;&#12428;&#12427;&#12392;&#12289;&#21344;&#38936;&#12375;&#12383;&#25991;&#26126;&#12364;&#35696;&#38263;&#12395;&#12394;&#12426;&#12414;&#12377;&#12290;&#24314;&#36896;&#29289;&#12364;&#22833;&#12431;&#12428;&#12427;&#12392;&#12289;&#12377;&#12409;&#12390;&#12398;&#27861;&#12364;&#21177;&#21147;&#12434;&#22833;&#12356;&#12414;&#12377;&#12290;[PARAGRAPH:2]&#27861;&#12398;&#19968;&#35239;[PARAGRAPH:1]&#28023;&#27915;&#12398;&#33258;&#30001;: &#12393;&#12398;&#25991;&#26126;&#12398;&#33337;&#12418;&#20182;&#22269;&#12398;&#38936;&#28023;&#12395;&#20837;&#12428;&#12414;&#12377;&#12290;&#30456;&#20114;&#36890;&#34892;&#26465;&#32004;&#12364;&#12394;&#12367;&#12390;&#12418;&#20132;&#26131;&#36335;&#12434;&#32080;&#12409;&#12414;&#12377;&#12290;[PARAGRAPH:1]&#37117;&#24066;&#12434;&#28988;&#12367;&#12394;: &#21344;&#38936;&#12375;&#12383;&#37117;&#24066;&#12434;&#30772;&#22730;&#12391;&#12365;&#12414;&#12379;&#12435;&#12290;[PARAGRAPH:1]&#30330;&#26126;&#12398;&#20445;&#35703;: &#33258;&#20998;&#12391;&#30740;&#31350;&#12375;&#12383;&#12486;&#12463;&#12494;&#12525;&#12472;&#12540;&#12384;&#12369;&#12434;&#21462;&#24341;&#12391;&#12365;&#12414;&#12377;&#12290;&#27861;&#12364;&#12391;&#12365;&#12427;&#21069;&#12395;&#24471;&#12383;&#12486;&#12463;&#12494;&#12525;&#12472;&#12540;&#12399;&#21462;&#24341;&#12391;&#12365;&#12414;&#12377;&#12290;[PARAGRAPH:1]&#38936;&#22303;&#12398;&#20445;&#20840;: &#25991;&#21270;&#12395;&#12424;&#12387;&#12390;&#37117;&#24066;&#12398;&#25345;&#12385;&#20027;&#12364;&#22793;&#12431;&#12426;&#12414;&#12379;&#12435;&#12290;&#37117;&#24066;&#12398;&#21453;&#20081;&#12399;&#36215;&#12365;&#12414;&#12377;&#12290;[PARAGRAPH:1]&#19981;&#25126;&#26465;&#32004;: &#12411;&#12363;&#12398;&#25991;&#26126;&#12395;&#23459;&#25126;&#12391;&#12365;&#12414;&#12379;&#12435;&#12290;&#12356;&#12414;&#12398;&#25126;&#20105;&#12399;&#12381;&#12398;&#12414;&#12414;&#32154;&#12365;&#12414;&#12377;&#12290;&#21487;&#27770;&#12395;&#12399;4&#20998;&#12398;3&#12398;&#31080;&#12364;&#24517;&#35201;&#12391;&#12377;&#12290;[PARAGRAPH:1]&#38598;&#22243;&#23433;&#20840;&#20445;&#38556;: &#27704;&#20037;&#21516;&#30431;&#12434;&#32080;&#12409;&#12414;&#12377;&#12290;&#12393;&#12385;&#12425;&#12363;&#12398;&#25991;&#26126;&#12395;&#12289;&#12501;&#12449;&#12471;&#12474;&#12512;&#12363;&#20849;&#29987;&#20027;&#32681;&#12398;&#12486;&#12463;&#12494;&#12525;&#12472;&#12540;&#12364;&#24517;&#35201;&#12391;&#12377;&#12290;[PARAGRAPH:1]&#23646;&#22269;&#12398;&#31105;&#27490;: &#26032;&#12383;&#12395;&#23646;&#22269;&#12395;&#12394;&#12427;&#12371;&#12392;&#12418;&#12289;&#26893;&#27665;&#22320;&#12434;&#29420;&#31435;&#12373;&#12379;&#12427;&#12371;&#12392;&#12418;&#12391;&#12365;&#12414;&#12379;&#12435;&#12290;&#12356;&#12414;&#12398;&#23646;&#22269;&#12399;&#12381;&#12398;&#12414;&#12414;&#12391;&#12377;&#12290;[PARAGRAPH:1]&#35548;&#22577;&#12398;&#31105;&#27490;: &#12473;&#12497;&#12452;&#12399;&#35548;&#22577;&#20219;&#21209;&#12434;&#34892;&#12360;&#12414;&#12379;&#12435;&#12290;[PARAGRAPH:1]&#22269;&#31821;&#31192;&#21311;&#12398;&#31105;&#27490;: &#12518;&#12491;&#12483;&#12488;&#12399;&#22269;&#31821;&#12434;&#38560;&#12379;&#12414;&#12379;&#12435;&#12290;&#31169;&#25504;&#33337;&#12394;&#12393;&#12418;&#12289;&#25126;&#20105;&#20013;&#12398;&#30456;&#25163;&#12375;&#12363;&#25915;&#25731;&#12391;&#12365;&#12414;&#12379;&#12435;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ESPIONAGE_HELP_BUY_CITY_ARMY</Tag>
+		<English>Your %s1_Unit marches in, and the garrison has to leave the city</English>
+		<French>Your %s1_Unit marches in, and the garrison has to leave the city</French>
+		<German>Your %s1_Unit marches in, and the garrison has to leave the city</German>
+		<Italian>Your %s1_Unit marches in, and the garrison has to leave the city</Italian>
+		<Spanish>Your %s1_Unit marches in, and the garrison has to leave the city</Spanish>
+		<Japanese>%s1_Unit&#12364;&#20837;&#22478;&#12375;&#12289;&#23432;&#20633;&#38538;&#12399;&#37117;&#24066;&#12398;&#22806;&#12408;&#20986;&#12373;&#12428;&#12414;&#12377;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ESPIONAGE_DEFENDERS_MOD</Tag>
+		<English>%D1%% for the garrison (%d2 units)</English>
+		<French>%D1%% for the garrison (%d2 units)</French>
+		<German>%D1%% for the garrison (%d2 units)</German>
+		<Italian>%D1%% for the garrison (%d2 units)</Italian>
+		<Spanish>%D1%% for the garrison (%d2 units)</Spanish>
+		<Japanese>%D1%%&#65306;&#23432;&#20633;&#12518;&#12491;&#12483;&#12488;%d2&#20307;&#12395;&#12424;&#12426;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ESPIONAGE_CITY_GATES_OPENED</Tag>
+		<English>The gates of %s1_CityName are open! Your %s2_Unit marched in, and the garrison had to leave.</English>
+		<French>The gates of %s1_CityName are open! Your %s2_Unit marched in, and the garrison had to leave.</French>
+		<German>The gates of %s1_CityName are open! Your %s2_Unit marched in, and the garrison had to leave.</German>
+		<Italian>The gates of %s1_CityName are open! Your %s2_Unit marched in, and the garrison had to leave.</Italian>
+		<Spanish>The gates of %s1_CityName are open! Your %s2_Unit marched in, and the garrison had to leave.</Spanish>
+		<Japanese>%s1_CityName&#12398;&#22478;&#38272;&#12364;&#38283;&#12365;&#12414;&#12375;&#12383;&#65281;%s2_Unit&#12364;&#20837;&#22478;&#12375;&#12289;&#23432;&#20633;&#38538;&#12399;&#37117;&#24066;&#12398;&#22806;&#12408;&#20986;&#12373;&#12428;&#12414;&#12375;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ESPIONAGE_TARGET_CITY_GATES</Tag>
+		<English>Enemy spies bribed the people of %s1_CityName, and they opened the gates. The city is lost!</English>
+		<French>Enemy spies bribed the people of %s1_CityName, and they opened the gates. The city is lost!</French>
+		<German>Enemy spies bribed the people of %s1_CityName, and they opened the gates. The city is lost!</German>
+		<Italian>Enemy spies bribed the people of %s1_CityName, and they opened the gates. The city is lost!</Italian>
+		<Spanish>Enemy spies bribed the people of %s1_CityName, and they opened the gates. The city is lost!</Spanish>
+		<Japanese>&#25973;&#12473;&#12497;&#12452;&#12395;&#36023;&#21454;&#12373;&#12428;&#12383;&#32773;&#12364;&#22478;&#38272;&#12434;&#38283;&#12365;&#12289;%s1_CityName&#12434;&#22890;&#12431;&#12428;&#12414;&#12375;&#12383;&#65281;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_CITY_BOUGHT_BY</Tag>
+		<English>%s1_CityName has been bribed by %s2_CivName!!!</English>
+		<French>%s1_CityName has been bribed by %s2_CivName!!!</French>
+		<German>%s1_CityName has been bribed by %s2_CivName!!!</German>
+		<Italian>%s1_CityName has been bribed by %s2_CivName!!!</Italian>
+		<Spanish>%s1_CityName has been bribed by %s2_CivName!!!</Spanish>
+		<Japanese>%s1_CityName&#12399;&#12289;%s2_CivName&#12395;&#36023;&#21454;&#12373;&#12428;&#12414;&#12375;&#12383;&#65281;&#65281;&#65281;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMMAND_TURN</Tag>
+		<English>Turn</English>
+		<French>Turn</French>
+		<German>Turn</German>
+		<Italian>Turn</Italian>
+		<Spanish>Turn</Spanish>
+		<Japanese>&#21521;&#12365;&#12434;&#22793;&#12360;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMMAND_TURN_HELP</Tag>
+		<English>Pick a plot: the units turn their front to it. This takes all their movement points. Not in a city</English>
+		<French>Pick a plot: the units turn their front to it. This takes all their movement points. Not in a city</French>
+		<German>Pick a plot: the units turn their front to it. This takes all their movement points. Not in a city</German>
+		<Italian>Pick a plot: the units turn their front to it. This takes all their movement points. Not in a city</Italian>
+		<Spanish>Pick a plot: the units turn their front to it. This takes all their movement points. Not in a city</Spanish>
+		<Japanese>&#27491;&#38754;&#12434;&#21521;&#12369;&#12427;&#12479;&#12452;&#12523;&#12434;&#36984;&#12406;&#12290;&#27531;&#12426;&#12398;&#31227;&#21205;&#21147;&#12434;&#12377;&#12409;&#12390;&#20351;&#12358;&#12290;&#37117;&#24066;&#12398;&#20013;&#12391;&#12399;&#12391;&#12365;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FACING</Tag>
+		<English>front: %s1_Direction</English>
+		<French>front: %s1_Direction</French>
+		<German>front: %s1_Direction</German>
+		<Italian>front: %s1_Direction</Italian>
+		<Spanish>front: %s1_Direction</Spanish>
+		<Japanese>&#27491;&#38754;: %s1_Direction</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMBAT_PLOT_FACING_FRONT_MOD</Tag>
+		<English>[ICON_BULLET]%D1%% Attacked on the Front</English>
+		<French>[ICON_BULLET]%D1%% Attacked on the Front</French>
+		<German>[ICON_BULLET]%D1%% Attacked on the Front</German>
+		<Italian>[ICON_BULLET]%D1%% Attacked on the Front</Italian>
+		<Spanish>[ICON_BULLET]%D1%% Attacked on the Front</Spanish>
+		<Japanese>[ICON_BULLET]&#27491;&#38754;&#12408;&#12398;&#25915;&#25731;: %D1%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMBAT_PLOT_FACING_SIDE_MOD</Tag>
+		<English>[ICON_BULLET]%D1%% Attacked on the Side</English>
+		<French>[ICON_BULLET]%D1%% Attacked on the Side</French>
+		<German>[ICON_BULLET]%D1%% Attacked on the Side</German>
+		<Italian>[ICON_BULLET]%D1%% Attacked on the Side</Italian>
+		<Spanish>[ICON_BULLET]%D1%% Attacked on the Side</Spanish>
+		<Japanese>[ICON_BULLET]&#30495;&#27178;&#12408;&#12398;&#25915;&#25731;: %D1%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMBAT_PLOT_FACING_REAR_MOD</Tag>
+		<English>[ICON_BULLET]%D1%% Attacked on the Back</English>
+		<French>[ICON_BULLET]%D1%% Attacked on the Back</French>
+		<German>[ICON_BULLET]%D1%% Attacked on the Back</German>
+		<Italian>[ICON_BULLET]%D1%% Attacked on the Back</Italian>
+		<Spanish>[ICON_BULLET]%D1%% Attacked on the Back</Spanish>
+		<Japanese>[ICON_BULLET]&#32972;&#24460;&#12408;&#12398;&#25915;&#25731;: %D1%%</Japanese>
+	</TEXT>
 </Civ4GameText>

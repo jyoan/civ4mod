@@ -4921,6 +4921,11 @@ bool CvPlayerAI::AI_demandRebukedWar(PlayerTypes ePlayer) const
 	FAssert(!(GET_TEAM(getTeam()).isAVassal()));
 	FAssert(!(GET_TEAM(getTeam()).isHuman()));
 
+	if (GC.getGameINLINE().isNoNewWars())	// Law/bNoNewWars of the votes (added by Trait Workshop, CvLaws.cpp)
+	{
+		return false;
+	}
+
 	// needs to be async because it only happens on the computer of the player who is in diplomacy...
 	if (GC.getASyncRand().get(100, "AI Demand Rebuked ASYNC") < GC.getLeaderHeadInfo(getPersonalityType()).getDemandRebukedWarProb())
 	{
@@ -5461,6 +5466,12 @@ PlayerVoteTypes CvPlayerAI::AI_diploVote(const VoteSelectionSubData& kVoteData, 
 					return PLAYER_VOTE_YES;
 				}
 			}
+		}
+
+		// Laws (added by Trait Workshop, CvLaws.cpp)
+		if (GC.getVoteInfo(eVote).isLaw())
+		{
+			return AI_lawVote(kVoteData);
 		}
 		
 		bool bDefy = false;
@@ -8112,7 +8123,7 @@ int CvPlayerAI::AI_unitValue(UnitTypes eUnit, UnitAITypes eUnitAI, CvArea* pArea
 			break;
 
 		case UNITAI_PIRATE_SEA:
-			if (GC.getUnitInfo(eUnit).isAlwaysHostile() && GC.getUnitInfo(eUnit).isHiddenNationality())
+			if (GC.getUnitInfo(eUnit).isAlwaysHostile() && GC.getUnitInfo(eUnit).isHiddenNationality() && !GC.getGameINLINE().isNoHiddenNationality())	// the laws (changed by Trait Workshop)
 			{
 				bValid = true;
 			}
@@ -10017,6 +10028,11 @@ EspionageMissionTypes CvPlayerAI::AI_bestPlotEspionage(CvPlot* pSpyPlot, PlayerT
 	int iBestValue = 0;
 	// Killing or kidnapping a settled great person we cannot pay yet (added by Trait Workshop): see the end
 	int iBestSaveValue = 0;
+
+	if (AI_isSavingForBuyCity(pSpyPlot->getTeam()))	// BuyCity of the missions (added by Trait Workshop; CvBuyCity.cpp): no other mission
+	{
+		return NO_ESPIONAGEMISSION;
+	}
 	
 	if (pSpyPlot->isOwned())
 	{
@@ -11270,6 +11286,7 @@ void CvPlayerAI::AI_doCommerce()
 				int iTarget = (kLoopTeam.getEspionagePointsAgainstTeam(getTeam()) - GET_TEAM(getTeam()).getEspionagePointsAgainstTeam((TeamTypes)iTeam)) / 8;
 
 				iTarget -= GET_TEAM(getTeam()).AI_getAttitudeVal((TeamTypes)iTeam);
+				iTarget += AI_getBuyCitySpending((TeamTypes)iTeam);	// BuyCity of the missions (added by Trait Workshop; CvBuyCity.cpp)
 
 				if (iTarget > 0)
 				{

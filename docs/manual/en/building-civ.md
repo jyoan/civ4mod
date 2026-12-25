@@ -252,6 +252,18 @@ For a condition that is checked during production: if the city stops meeting it 
 </PrereqOrCivics>
 ```
 
+#### BuildingInfo/bPrereqMetAllCivs (v3)
+
+- Value: boolean. The player can start the building only after meeting every civilization that is still alive.
+- The barbarians and the civilizations that are gone do not count. Vassals do.
+- It is checked only when the building is put into the production queue. A new civilization (such as a freed colony) that appears after that does not remove the building from the queue.
+- While the condition is not met, the text shows "There are civilizations you have not met yet". It does not show how many or which ones.
+- Python: `CvBuildingInfo.isPrereqMetAllCivs()`, `CyTeam.hasMetAllCivs()`.
+
+```xml
+<bPrereqMetAllCivs>1</bPrereqMetAllCivs>
+```
+
 ### BuildingInfo/PyOnBuilt, PyOnBeginTurn, PyOnCityAcquired, PyOnCityLost
 
 - Value: a Python expression (a hook). The same events can be written without Python as `Actions` ([actions.md](actions.md#the-events-of-buildings-techs-and-civics)).

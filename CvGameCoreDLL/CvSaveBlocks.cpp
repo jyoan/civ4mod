@@ -134,6 +134,10 @@ void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 	{
 		m_aiAttitudeCombatCount[iI] = 0;
 	}
+	for (iI = 0; iI < MAX_TEAMS; iI++)
+	{
+		m_aiJustWarCauses[iI] = 0;	// JustWar of the traits (added by Trait Workshop)
+	}
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
 	{
 		m_aiLiberationAttitude[iI] = 0;
@@ -274,7 +278,7 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 12;
+	uint uiFlag = 13;
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Traits given during the game (FreeTraits, ConditionalFreeTraits, temporary and random traits, the counters)
@@ -408,6 +412,9 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 		pStream->Write(m_aTributes[iI].iNextTurn);
 		pStream->Write(m_aTributes[iI].iPaymentsLeft);
 	}
+
+	// JustWar of the traits (uiFlag 13)
+	pStream->Write(MAX_TEAMS, m_aiJustWarCauses);
 }
 
 void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
@@ -608,6 +615,12 @@ void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
 		}
 	}
 
+	// JustWar of the traits
+	if (uiFlag > 12)
+	{
+		pStream->Read(MAX_TEAMS, m_aiJustWarCauses);
+	}
+
 	// Not saved: the traits held and the time zones with a city are counted again
 	m_bHeldTraitsDirty = true;
 	m_bCityTimeZonesDirty = true;
@@ -649,6 +662,10 @@ void CvCity::resetTraitWorkshop(bool bConstructorCall)
 	m_iImprovementProduction = 0;
 	m_eFormerCapitalOwner = NO_PLAYER;
 	m_bAcquiredByConquest = false;
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		m_abCededBy[iI] = false;	// JustWar of the traits (added by Trait Workshop)
+	}
 	m_iAqueductSourceX = INVALID_PLOT_COORD;	// added by Trait Workshop
 	m_iAqueductSourceY = INVALID_PLOT_COORD;	// added by Trait Workshop
 	m_bAqueductFreshWater = false;	// added by Trait Workshop
@@ -702,7 +719,7 @@ void CvCity::uninitTraitWorkshop()
 
 void CvCity::writeTraitWorkshop(FDataStreamBase* pStream)
 {
-	uint uiFlag = 5;	// 5: FoodSharing of the traits, 4: ProductionTransfer of the processes, 3: the fresh water of the CityEffects, 2: the counts of the Actions of the buildings
+	uint uiFlag = 6;	// 6: the players that gave the city away, 5: FoodSharing of the traits, 4: ProductionTransfer of the processes, 3: the fresh water of the CityEffects, 2: the counts of the Actions of the buildings
 	pStream->Write(uiFlag);		// flag of the block
 
 	// City plot radius: the radius and the plots after the 21 of BtS
@@ -743,6 +760,9 @@ void CvCity::writeTraitWorkshop(FDataStreamBase* pStream)
 
 	// FoodSharing of the traits (uiFlag 5)
 	pStream->Write(m_bSharedFoodWanted);
+
+	// The players that gave the city away, for JustWar of the traits (uiFlag 6)
+	pStream->Write(MAX_PLAYERS, m_abCededBy);
 }
 
 void CvCity::readTraitWorkshop(FDataStreamBase* pStream)
@@ -801,6 +821,12 @@ void CvCity::readTraitWorkshop(FDataStreamBase* pStream)
 		pStream->Read(&m_bSharedFoodWanted);
 	}
 
+	// The players that gave the city away, for JustWar of the traits
+	if (uiFlag > 5)
+	{
+		pStream->Read(MAX_PLAYERS, m_abCededBy);
+	}
+
 	// Not saved: the wonder in production when the game was saved counts as announced
 	m_eRevealedWonderProduction = getProductionBuilding();
 	if (m_eRevealedWonderProduction != NO_BUILDING && !isWorldWonderClass((BuildingClassTypes)GC.getBuildingInfo(m_eRevealedWonderProduction).getBuildingClassType()))
@@ -857,6 +883,10 @@ void CvUnit::resetTraitWorkshop()
 	m_iFreeEmbarkCount = 0;
 	m_iBuildingCombatCount = 0;
 	m_iEncirclementCount = 0;
+	m_iFacingCount = 0;
+	m_iFacingFrontPercent = 0;
+	m_iFacingSidePercent = 0;
+	m_iFacingRearPercent = 0;
 	m_iBonusCombatCount = 0;
 	m_iAttackFromPlotCount = 0;
 	m_iWarWearinessCombatPercent = 0;
@@ -864,6 +894,7 @@ void CvUnit::resetTraitWorkshop()
 	m_iStrongerEnemyCombatPercent = 0;
 	m_iFormerMasterCombatPercent = 0;
 	m_iRevengeCombatPercent = 0;
+	m_iJustWarCombatPercent = 0;	// JustWar of the promotions (added by Trait Workshop)
 	m_iDefenseCombatPercent = 0;
 	m_iTechGapPerTech = 0;
 	m_iTechGapPerTechCost = 0;
@@ -1010,6 +1041,8 @@ void CvGame::readTraitWorkshop(FDataStreamBase* pStream)
 
 	// The AI observe mode. m_bObserveContinuous is not saved
 	pStream->Read(&m_bObserveMode);
+
+	updateLaws();	// from the outcomes of the votes, read before (CvLaws.cpp)
 }
 
 

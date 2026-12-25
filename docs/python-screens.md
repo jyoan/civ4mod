@@ -30,7 +30,7 @@
 
 元の Python ファイルをどこからコピーしたか（`Assets\Python\` からの相対パス）。
 
-- BtS(J) のコピーに追記: `Screens\CvCorporationScreen.py`・`Screens\CvPediaMain.py`・`Screens\CvPediaCivilization.py`・`Screens\CvPediaLeader.py`（志向の欄を `CvPediaTextWrap` で折り返す。2026-12-03）・`Screens\CvScreenEnums.py`・`EntryPoints\CvScreensInterface.py`・`Screens\CvVictoryScreen.py`・`Screens\CvMainInterface.py`・`Screens\CvTechChooser.py`・`CvEventManager.py`・`CvGameUtils.py`（`updateColoredPlots` から優先地域の色分け。2026-11-24）・`CvDiplomacy.py`（指導者との会話の選択肢。`ProvokeWar`。2026-12-24）
+- BtS(J) のコピーに追記: `Screens\CvCorporationScreen.py`・`Screens\CvPediaMain.py`・`Screens\CvPediaCivilization.py`・`Screens\CvPediaLeader.py`（志向の欄を `CvPediaTextWrap` で折り返す。2026-12-03）・`Screens\CvScreenEnums.py`・`EntryPoints\CvScreensInterface.py`・`Screens\CvVictoryScreen.py`・`Screens\CvMainInterface.py`・`Screens\CvTechChooser.py`・`CvEventManager.py`・`CvGameUtils.py`（`updateColoredPlots` から優先地域の色分け。2026-11-24）・`CvDiplomacy.py`（指導者との会話の選択肢。`ProvokeWar`。2026-12-24。宣戦と参戦の選択肢の正戦の表示 `addWarUserComment`。2026-12-25）
 - 無印 Civ4(J) のコピーに追記: `Screens\CvCivicsScreen.py`（BtS(J)・Warlords(J) には無く、無印のものが使われている）
 - Warlords(J) のコピーに追記: `Screens\CvFinanceAdvisor.py`（BtS(J) には無い）
 - BtS(J) のコピーに Unofficial Patch の修正: `CvAdvisorUtils.py`・`Screens\CvDomesticAdvisor.py`・`EntryPoints\CvRandomEventInterface.py`

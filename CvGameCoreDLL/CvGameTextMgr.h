@@ -24,6 +24,8 @@ class CvCity;
 class CvDeal;
 class CvPopupInfo;
 class CvPlayer;
+class CvVoteInfo;	// added by Trait Workshop
+struct VoteSelectionData;	// added by Trait Workshop
 
 //
 // Class:		CvGameTextMgr
@@ -95,6 +97,12 @@ public:
 	void setMarriageCityHelp(CvWStringBuffer& szBuffer, PlayerTypes eHeir, PlayerTypes eSpouse);	// added by Trait Workshop (CvMarriage.cpp)
 	void setMarriageHelp(CvWStringBuffer& szBuffer, PlayerTypes ePlayer);	// added by Trait Workshop (CvMarriage.cpp)
 	void setTributeHelp(CvWStringBuffer& szBuffer, PlayerTypes ePlayer);	// added by Trait Workshop (CvTribute.cpp)
+	void setJustWarHelp(CvWStringBuffer& szBuffer, TeamTypes eTeam);	// added by Trait Workshop (CvJustWar.cpp)
+	// The laws, Law of the votes (added by Trait Workshop, CvLaws.cpp)
+	void setLawHelp(CvWStringBuffer& szBuffer, VoteTypes eVote);
+	void setLawSelectionHelp(CvWStringBuffer& szBuffer, const VoteSelectionData& kData);
+	void setBuildingLawsHelp(CvWStringBuffer& szBuffer, VoteSourceTypes eVoteSource);
+	void setLawReason(CvWStringBuffer& szBuffer, bool (CvVoteInfo::*pGetter)() const);
 	DllExport void parseCivicInfo(CvWStringBuffer &szBuffer, CivicTypes eCivic, bool bCivilopediaText = false, bool bPlayerContext = false, bool bSkipName = false);
 	DllExport void parsePlayerTraits(CvWStringBuffer &szBuffer, PlayerTypes ePlayer);
 	DllExport void parseLeaderHeadHelp(CvWStringBuffer &szBuffer, PlayerTypes eThisPlayer, PlayerTypes eOtherPlayer);
@@ -220,6 +228,10 @@ public:
 
 	// added by Trait Workshop: the larger blocks of the mod in the help texts of BtS (CvGameTextMgrTags.cpp)
 	void setUnitHelpSpellStatus(CvWStringBuffer& szString, const CvUnit* pUnit);
+	// ConditionalCombat/Facing of the promotions (CvFacing.cpp)
+	void setPromotionHelpFacing(CvWStringBuffer& szBuffer, PromotionTypes ePromotion, const wchar* pcNewline);
+	void setUnitHelpFacing(CvWStringBuffer& szString, const CvUnit* pUnit);
+	void setCombatPlotHelpFacing(CvWStringBuffer& szString, const CvUnit* pAttacker, const CvUnit* pDefender);
 	void setUnitHelpActions(CvWStringBuffer& szString, const CvUnit* pUnit);
 	void setCombatPlotHelpAttackerMods(CvWStringBuffer& szString, CvUnit* pAttacker, CvUnit* pDefender);
 	void setCombatPlotHelpDefenderMods(CvWStringBuffer& szString, CvUnit* pAttacker, CvUnit* pDefender);
@@ -247,6 +259,9 @@ public:
 	void setCommerceHelpModSources(CvWStringBuffer& szBuffer, CvCity& city, CommerceTypes eCommerceType, CvCommerceInfo& info, int& iBaseCommerceRate);
 	void setEspionageCostHelpGreatPerson(CvWStringBuffer& szBuffer, CvEspionageMissionInfo& kMission, CvPlayer& kPlayer, const CvPlot* pPlot, int iExtraData);
 	void setEspionageCostHelpSmuggle(CvWStringBuffer& szBuffer, EspionageMissionTypes eMission, const CvPlayer& kPlayer, PlayerTypes eTargetPlayer, const CvPlot* pPlot);
+	// BuyCity of the espionage missions (CvBuyCity.cpp)
+	void setEspionageCostHelpBuyCity(CvWStringBuffer& szBuffer, const CvEspionageMissionInfo& kMission, const CvPlayer& kPlayer, const CvPlot* pPlot);
+	void setEspionageCostHelpBuyCityMods(CvWStringBuffer& szBuffer, const CvEspionageMissionInfo& kMission, const CvPlayer& kPlayer, const CvCity* pCity, int& iModifier);
 
 	DllExport void buildCityBillboardIconString( CvWStringBuffer& szBuffer, CvCity* pCity);
 	DllExport void buildCityBillboardCityNameString( CvWStringBuffer& szBuffer, CvCity* pCity);

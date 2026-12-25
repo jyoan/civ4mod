@@ -714,6 +714,8 @@ public:
 	bool isAcquiredByConquest() const;	// Exposed to Python: the owner took the city by conquest (added by Trait Workshop)
 	bool isConqueredForeignCity() const;	// added by Trait Workshop: the same, and the owner did not found it
 	void setAcquiredByConquest(bool bNewValue);	// added by Trait Workshop
+	bool isCededBy(PlayerTypes ePlayer) const;	// Exposed to Python: the player gave the city away (JustWar of the traits, added by Trait Workshop, CvJustWar.cpp)
+	void setCededBy(PlayerTypes ePlayer, bool bNewValue);	// added by Trait Workshop
 
 	CultureLevelTypes getCultureLevel() const;														// Exposed to Python
 	int getCultureRange() const;																// Exposed to Python: how far the borders reach (added by Trait Workshop)
@@ -1247,6 +1249,7 @@ protected:
 	PlayerTypes m_eOriginalOwner;
 	PlayerTypes m_eFormerCapitalOwner;	// the last player that had this city as its capital, NO_PLAYER if none (added by Trait Workshop)
 	bool m_bAcquiredByConquest;	// the owner took the city by conquest (Liberation of the traits, added by Trait Workshop)
+	bool m_abCededBy[MAX_PLAYERS];	// the players that gave the city away and have not had it since (JustWar of the traits, added by Trait Workshop)
 	int m_iAqueductSourceX;	// the source of the long aqueduct, INVALID_PLOT_COORD if none (LongAqueduct of the traits, added by Trait Workshop)
 	int m_iAqueductSourceY;	// added by Trait Workshop
 	bool m_bAqueductFreshWater;	// the plots count the long aqueduct as fresh water (added by Trait Workshop)

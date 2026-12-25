@@ -660,6 +660,8 @@ void CvTeam::addTeam(TeamTypes eTeam)
 	AI_updateAreaStragies();
 
 	GC.getGameINLINE().updateScore(true);
+
+	GC.getGameINLINE().updateJustWars();	// JustWar of the traits (added by Trait Workshop)
 }
 
 
@@ -1193,6 +1195,12 @@ bool CvTeam::canDeclareWar(TeamTypes eTeam) const
 		return false;
 	}
 
+	// Law/bNoNewWars of the votes (added by Trait Workshop, CvLaws.cpp): not against the barbarians
+	if (GC.getGameINLINE().isNoNewWars() && !isBarbarian() && !GET_TEAM(eTeam).isBarbarian())
+	{
+		return false;
+	}
+
 	if(GC.getUSE_CAN_DECLARE_WAR_CALLBACK())
 	{
 		CyArgsList argsList;
@@ -1389,7 +1397,7 @@ void CvTeam::declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan)
 							{
 								if (GET_TEAM(GET_PLAYER((PlayerTypes)iJ).getTeam()).isHasMet(eTeam))
 								{
-									if ((GET_TEAM(GET_PLAYER((PlayerTypes)iJ).getTeam()).AI_getAttitude(eTeam) >= ATTITUDE_PLEASED) && !(GET_TEAM(GET_PLAYER((PlayerTypes)iJ).getTeam()).isAtWar(eTeam)))
+									if ((GET_TEAM(GET_PLAYER((PlayerTypes)iJ).getTeam()).AI_getAttitude(eTeam) >= ATTITUDE_PLEASED) && !(GET_TEAM(GET_PLAYER((PlayerTypes)iJ).getTeam()).isAtWar(eTeam)) && !GET_PLAYER((PlayerTypes)iI).isNoWarDeclarationPenalty(eTeam))	// JustWar/bNoAttitudePenalty of the traits (added by Trait Workshop)
 									{
 										GET_PLAYER((PlayerTypes)iJ).AI_changeMemoryCount(((PlayerTypes)iI), MEMORY_DECLARED_WAR_ON_FRIEND, 1);
 									}
@@ -1542,6 +1550,7 @@ void CvTeam::declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan)
 		{
 			GET_PLAYER((PlayerTypes)iI).updateAttitudeCombatCounts();
 		}
+		GC.getGameINLINE().updateJustWars();	// JustWar of the traits (added by Trait Workshop)
 
 		cancelDefensivePacts();
 
@@ -1716,6 +1725,7 @@ void CvTeam::makePeace(TeamTypes eTeam, bool bBumpUnits)
 		{
 			GET_PLAYER((PlayerTypes)iI).updateAttitudeCombatCounts();
 		}
+		GC.getGameINLINE().updateJustWars();	// JustWar of the traits (added by Trait Workshop)
 
 		for (iI = 0; iI < MAX_TEAMS; iI++)
 		{
@@ -3208,7 +3218,7 @@ int CvTeam::getVassalTradingCount() const
 
 bool CvTeam::isVassalStateTrading() const
 {
-	if (GC.getGameINLINE().isOption(GAMEOPTION_NO_VASSAL_STATES))
+	if (GC.getGameINLINE().isOption(GAMEOPTION_NO_VASSAL_STATES) || GC.getGameINLINE().isNoNewVassals())	// Law/bNoNewVassals of the votes (changed by Trait Workshop)
 	{
 		return false;
 	}
@@ -4175,6 +4185,8 @@ void CvTeam::setVassal(TeamTypes eIndex, bool bNewValue, bool bCapitulated)
 				kLoopPlayer.updateConditionalTraits();
 			}
 		}
+
+		GC.getGameINLINE().updateJustWars();	// JustWar of the traits (added by Trait Workshop)
 
 		if (GC.getGameINLINE().isFinalInitialized() && !(gDLL->GetWorldBuilderMode()))
 		{

@@ -637,6 +637,13 @@ void CvGameTextMgr::parsePromotionSpecialEffects(CvWStringBuffer& szBuffer, Prom
 		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_REVENGE_COMBAT", GC.getPromotionInfo(ePromotion).getRevengeCombatPercent()));
 	}
 
+	// ConditionalCombat/iJustWar (added by Trait Workshop)
+	if (GC.getPromotionInfo(ePromotion).getJustWarCombatPercent() != 0)
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_JUST_WAR_COMBAT", GC.getPromotionInfo(ePromotion).getJustWarCombatPercent()));
+	}
+
 	// ConditionalCombat/iDefense (added by Trait Workshop)
 	if (GC.getPromotionInfo(ePromotion).getDefenseCombatPercent() != 0)
 	{
@@ -732,6 +739,8 @@ void CvGameTextMgr::parsePromotionSpecialEffects(CvWStringBuffer& szBuffer, Prom
 		szBuffer.append(pcNewline);
 		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_BUILDING_COMBAT_MAX", GC.getPromotionInfo(ePromotion).getBuildingCombatMaxPercent()));
 	}
+
+	setPromotionHelpFacing(szBuffer, ePromotion, pcNewline);	// ConditionalCombat/Facing (added by Trait Workshop; CvFacing.cpp)
 
 	// Encirclement (added by Trait Workshop)
 	if (GC.getPromotionInfo(ePromotion).isEncirclement())
@@ -1801,6 +1810,15 @@ void CvGameTextMgr::setCombatPlotHelpAttackerMods(CvWStringBuffer& szString, CvU
 		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_REVENGE_MOD", iModifier));
 	}
 
+	// ConditionalCombat/iJustWar of the promotions of the attacker (added by Trait Workshop)
+	iModifier = pAttacker->getJustWarCombatModifier(pDefender->getCombatOwner(pAttacker->getTeam(), pDefender->plot()));
+
+	if (iModifier != 0)
+	{
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_JUST_WAR_MOD", iModifier));
+	}
+
 	// iWarWearinessCombatPercent and iStrongerEnemyCombatPercent of the promotions of the attacker (added by Trait Workshop)
 	iModifier = pAttacker->getWarWearinessCombatModifier(pDefender->getOwnerINLINE());
 
@@ -1934,6 +1952,8 @@ void CvGameTextMgr::setCombatPlotHelpDefenderMods(CvWStringBuffer& szString, CvU
 		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_SUPPORT_MOD", iModifier, iEncircleSide, iEncircleRear));
 	}
 
+	setCombatPlotHelpFacing(szString, pAttacker, pDefender);	// ConditionalCombat/Facing of the promotions of the defender (added by Trait Workshop; CvFacing.cpp)
+
 	// ConditionalCombat/iRevenge of the promotions of the defender (added by Trait Workshop)
 	iModifier = pDefender->getRevengeCombatModifier(pAttacker->getOwnerINLINE());
 
@@ -1941,6 +1961,15 @@ void CvGameTextMgr::setCombatPlotHelpDefenderMods(CvWStringBuffer& szString, CvU
 	{
 		szString.append(NEWLINE);
 		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_REVENGE_MOD", iModifier));
+	}
+
+	// ConditionalCombat/iJustWar of the promotions of the defender (added by Trait Workshop)
+	iModifier = pDefender->getJustWarCombatModifier(pAttacker->getCombatOwner(pDefender->getTeam(), pDefender->plot()));
+
+	if (iModifier != 0)
+	{
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_JUST_WAR_MOD", iModifier));
 	}
 
 	// iWarWearinessCombatPercent and iStrongerEnemyCombatPercent of the promotions of the defender (added by Trait Workshop)
@@ -2514,6 +2543,21 @@ void CvGameTextMgr::buildBuildingPrereqsString(CvWStringBuffer& szBuffer, Buildi
 	if (bCivilopediaText || (ePlayer == NO_PLAYER) || !(GET_PLAYER(ePlayer).hasPrereqOrTrait(kBuilding.getPrereqOrTraitsVector())))
 	{
 		buildPrereqOrTraitsString(szBuffer, kBuilding.getPrereqOrTraitsVector());
+	}
+
+	// bPrereqMetAllCivs (added by Trait Workshop)
+	if (kBuilding.isPrereqMetAllCivs())
+	{
+		if (bCivilopediaText || ePlayer == NO_PLAYER)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_REQUIRES_MET_ALL_CIVS"));
+		}
+		else if (!GET_TEAM(GET_PLAYER(ePlayer).getTeam()).hasMetAllCivs())
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_HAVENT_MET_ALL_CIVS"));
+		}
 	}
 
 	if (bCivilopediaText || pCity == NULL || !pCity->hasPrereqAndSettledSpecialists(eBuilding))

@@ -894,7 +894,9 @@ int CvTeamAI::AI_chooseElection(const VoteSelectionData& kVoteSelectionData) con
 					{
 						PlayerVoteTypes eVote = GET_PLAYER((PlayerTypes)iJ).AI_diploVote(kVoteSelectionData.aVoteOptions[iI], eVoteSource, true);
 
-						if (eVote != PLAYER_VOTE_YES || eVote == GC.getGameINLINE().getVoteOutcome((VoteTypes)iI))
+						// changed by Trait Workshop: BtS read the outcome of vote iI, the place in the list. The repeal of a law
+						// (CvLaws.cpp) is a vote on one that passed
+						if (eVote != PLAYER_VOTE_YES || (!kVoteInfo.isLaw() && eVote == GC.getGameINLINE().getVoteOutcome(kVoteSelectionData.aVoteOptions[iI].eVote)))
 						{
 							bValid = false;
 							break;
@@ -917,6 +919,11 @@ int CvTeamAI::AI_chooseElection(const VoteSelectionData& kVoteSelectionData) con
 			else if (kVoteInfo.isCrusade())
 			{
 				iValue += 5000;
+			}
+			// Laws (added by Trait Workshop, CvLaws.cpp)
+			else if (kVoteInfo.isLaw())
+			{
+				iValue += 100 * AI_lawProposalValue(kVoteSelectionData.aVoteOptions[iI], eVoteSource);
 			}
 
 			if (iValue > iBestValue)
@@ -1031,6 +1038,8 @@ int CvTeamAI::AI_startWarVal(TeamTypes eTeam, bool bIgnoreCloseness) const
 	{
 		return 0;
 	}
+
+	iValue = AI_justWarValue(eTeam, iValue);	// JustWar of the traits (added by Trait Workshop)
 
 	return iValue;
 }
@@ -2102,6 +2111,7 @@ int CvTeamAI::AI_declareWarTradeVal(TeamTypes eWarTeam, TeamTypes eTeam) const
 	// HireWar/iPriceModifier of the traits (added by Trait Workshop): this team hires
 	iValue *= std::max(0, 100 + GET_PLAYER(getLeaderID()).getHireWarPriceModifier());
 	iValue /= 100;
+	iValue = AI_justWarPrice(eWarTeam, iValue);	// JustWar of the traits (added by Trait Workshop)
 
 	iValue -= (iValue % GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
 
