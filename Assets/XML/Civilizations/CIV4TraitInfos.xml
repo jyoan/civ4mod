@@ -6690,5 +6690,12 @@
 			</Religion>
 			<PyOnCityAcquired>bConquest and offerReligionErasure(pPlayer, pCity, 10, 1, -3)</PyOnCityAcquired>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_CATTLE_RAID</Type>
+			<Description>TXT_KEY_TRAIT_CATTLE_RAID</Description>
+			<ShortDescription>TXT_KEY_TRAIT_CATTLE_RAID_SHORT</ShortDescription>
+			<!-- the effect of PROJECT_CURSE_OF_MACHA, which needs this trait -->
+			<Help>TXT_KEY_TRAIT_CATTLE_RAID_HELP</Help>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

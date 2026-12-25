@@ -1,11 +1,11 @@
 # Civilizations and leaders
 
-Trait Workshop: Civilizations adds **12 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans, the Hittites and Indonesia) and 33 leaders to the 34 civilizations of BtS. It gives each of the 46 civilizations a **civilization trait** (two for Germany and Japan) and each of the 85 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
+Trait Workshop: Civilizations adds **12 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans, the Hittites and Indonesia) and 34 leaders to the 34 civilizations of BtS. It gives each of the 46 civilizations a **civilization trait** (two for Germany and Japan) and each of the 86 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
 
 - The help texts in the game (the screen where you choose the civilization and the leader, the Civilopedia, the text of the flag) have the exact numbers. Here are only the main points. The numbers may change with balance updates.
 - The game options No Civilization Traits and No Leader Traits turn off the civilization traits or the unique traits of the leaders (`misc.md`).
 - The tags are described in the trait chapters (`trait-economy.md` and the others). To read a trait as an XML example, look for the trait of the same name in `CIV4TraitInfos.xml`.
-- Since 3.0 some leaders have likes and dislikes when the AI plays them. Their attitude is worse toward a player that runs a civic they dislike, and they pay more for a resource they want. Slavery is disliked by Lincoln; Police State by Churchill, Roosevelt and De Gaulle; Free Market by Stalin and Mao Zedong; Theocracy by Oda Nobunaga. Wanted resources: Hatshepsut (incense), Genghis Khan (horses), Enrico Dandolo (spices), Dido (dye), Justinian I (silk).
+- Since 3.0 some leaders have likes and dislikes when the AI plays them. Their attitude is worse toward a player that runs a civic they dislike, and they pay more for a resource they want. Slavery is disliked by Lincoln; Police State by Churchill, Roosevelt and De Gaulle; Free Market by Stalin and Mao Zedong; Theocracy by Oda Nobunaga. Wanted resources: Hatshepsut (incense), Genghis Khan (horses), Enrico Dandolo (spices), Dido (dye), Justinian I (silk), Medb (cows).
 
 <!-- glance:start -->
 ## At a glance
@@ -20,7 +20,7 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 | [Babylon](#babylon) | **Astronomical Diaries**<br>A science civilization that piles up records. The earlier a library is built, the more research it gives as the eras pass. | Hammurabi: Law Code |
 | [Byzantium](#byzantium) | **Taxis**<br>The buildings of faith are the strength of the army. The more religious buildings, the stronger the troops. | Justinian I: Hagia Sophia<br>Basil II (v3): Theme System |
 | [Carthage](#carthage) | **Mercenaries**<br>A merchant state that buys its army. The treasury turns into ready troops with experience. | Hannibal: Crossing the Alps, Italian Campaign<br>Dido (v3): Oxhide |
-| [Celtia](#celtia) | **Druid Forest**<br>Living with the forest. The more forest you keep, the more happiness and military strength. | Brennus: Vae Victis<br>Boudica: Queen of Revenge |
+| [Celtia](#celtia) | **Druid Forest**<br>Living with the forest. The more forest you keep, the more happiness and military strength. | Brennus: Vae Victis<br>Boudica: Queen of Revenge<br>Medb (v3): Cattle Raid of Cooley |
 | [China](#china) | **Hundred Schools**<br>Which thinker goes to which city shapes the state. Planning the combination is a pleasure no other civilization offers. | Qin Shi Huang: Corvee<br>Mao Zedong: Great Leap Forward |
 | [Egypt](#egypt) | **Gift of the Nile**<br>The only civilization that can make rivers. Dig canals into the desert and spread a new Nile with your own hands. | Hatshepsut: Expedition to Punt<br>Ramesses II: My Name Is Ozymandias |
 | [England](#england) | **The Empire on which the Sun Never Sets**<br>A sea empire at its best beyond the sea. Strong expeditions, carried by a fleet that is fast and cheap. | Elizabeth: Letters of Marque<br>Victoria: Great Exhibition<br>Churchill: Never Surrender<br>William III (v3): Bank of England |
@@ -168,6 +168,10 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 **Boudica** (Charismatic, Aggressive): **Queen of Revenge** (`TRAIT_REVENGE_QUEEN`)
 - Effect: no unhappiness from war weariness. +25% strength against a civilization that has ever conquered one of your cities, and more strength from the war weariness against that enemy (at most +50%).
 - In short: a queen who grows stronger by losing. A rare kind of military trait, made for comebacks.
+
+**Medb** (Financial, Expansive; v3): **Cattle Raid of Cooley** (`TRAIT_CATTLE_RAID`)
+- Effect: her unique project, The Curse of Macha (requires Polytheism), stops the world for 1 turn. Every civilization except her, her team and her vassals is in anarchy, and neither its units nor the barbarians can move or attack. They still defend and heal. Each era allows one more, and unused ones are kept. The cost starts at 200 and grows by 50% each time. The AI builds it only during a war.
+- In short: she takes turns away from her enemies. No counterattack meets the army that has marched in, and no relief reaches the city under siege. Use it early while it is cheap, or save it up and stop the world for several turns in a decisive war.
 
 ## China
 

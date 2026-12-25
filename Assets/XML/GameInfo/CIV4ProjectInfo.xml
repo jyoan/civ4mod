@@ -1376,5 +1376,59 @@
 			<PyOnBuilt>eraseHolyCityReligions(pPlayer, pCity, 10, 1, -3)</PyOnBuilt>
 			<iAIWeight>30</iAIWeight>
 		</ProjectInfo>
+		<ProjectInfo>
+			<Type>PROJECT_CURSE_OF_MACHA</Type>
+			<Description>TXT_KEY_PROJECT_CURSE_OF_MACHA</Description>
+			<Civilopedia>TXT_KEY_PROJECT_CURSE_OF_MACHA_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_PROJECT_CURSE_OF_MACHA_STRATEGY</Strategy>
+			<VictoryPrereq>NONE</VictoryPrereq>
+			<TechPrereq>TECH_POLYTHEISM</TechPrereq>
+			<PrereqOrTraits>
+				<TraitType>TRAIT_CATTLE_RAID</TraitType>
+			</PrereqOrTraits>
+			<AnyonePrereqProject>NONE</AnyonePrereqProject>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iCost>200</iCost>
+			<iNukeInterception>0</iNukeInterception>
+			<iTechShare>0</iTechShare>
+			<EveryoneSpecialUnit>NONE</EveryoneSpecialUnit>
+			<EveryoneSpecialBuilding>NONE</EveryoneSpecialBuilding>
+			<bSpaceship>0</bSpaceship>
+			<bAllowsNukes>0</bAllowsNukes>
+			<iStockPerEra>1</iStockPerEra>
+			<iCostGrowthPercent>50</iCostGrowthPercent>
+			<Button>,Art/Interface/Buttons/TechTree/Polytheism.dds,Art/Interface/Buttons/TechTree_Atlas.dds,7,6</Button>
+			<PrereqProjects/>
+			<VictoryThresholds/>
+			<VictoryMinThresholds/>
+			<iVictoryDelayPercent>0</iVictoryDelayPercent>
+			<iSuccessRate>0</iSuccessRate>
+			<BonusProductionModifiers/>
+			<CreateSound/>
+			<MovieDefineTag>NONE</MovieDefineTag>
+			<Actions>
+				<Action>
+					<When>OnBuilt</When>
+					<Do>
+						<Python>stopTheWorld(pPlayer, 1, 'TXT_KEY_MISC_CURSE_OF_MACHA', 'TXT_KEY_MISC_CURSE_OF_MACHA_US')</Python>
+						<PythonText>TXT_KEY_ACTION_STOP_THE_WORLD</PythonText>
+						<Message>NONE</Message>
+					</Do>
+				</Action>
+				<!-- for the AI: the project has a value only during a war -->
+				<Action>
+					<When>OnBuilt</When>
+					<If>
+						<bAtWar>1</bAtWar>
+					</If>
+					<Do>
+						<Message>TXT_KEY_MISC_WORLD_STOPPED_AT_WAR</Message>
+					</Do>
+					<bHidden>1</bHidden>
+					<iAIValue>100</iAIValue>
+				</Action>
+			</Actions>
+		</ProjectInfo>
 	</ProjectInfos>
 </Civ4ProjectInfo>

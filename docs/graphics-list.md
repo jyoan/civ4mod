@@ -1029,3 +1029,21 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | OdaNobunaga の一枚絵 | oil painting portrait of Oda Nobunaga, Japanese warlord around 1575, lean man in his early forties with a long narrow face, thin moustache and sharp eyes, hair tied up in a topknot, faint cool smile, black samurai armor under a red European velvet cape with a white ruff collar, half body, background of a golden folding screen with a tall castle tower | 徳川家康・豊臣秀吉・北条時宗と見分けられるように、兜をかぶせず、南蛮風の赤いマントとひだ襟を目立たせる。長興寺の肖像画をなぞらず、新しく描く |
 | OdaNobunaga_Angry | 同じ絵で、笑みを消し、目を細めてにらんでいる | 構図は変えない |
 | PROJECT_BURN_HOLY_CITY | a five-roofed Japanese pagoda on a dark forested mountain, engulfed in flames at night, orange glow and smoke | 人は描かない |
+
+## AP. メイヴ（2026-12-25。未依頼）
+
+`civ-design` の分。仕様と作り方は J・K と同じ。`<名前>` は `medb`。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Medb_Happy.dds / Medb_Angry.dds（指導者の一枚絵、2 枚） | `art-src/medb/handoff/Art/LeaderHeads/Medb/` | ブーディカ（3D） | G の国王と同じ形式と手順 |
+| LEADER_MEDB（ボタン） | `Buttons/LeaderHeads/` | ブーディカ | 縦に縮める前の一枚絵から作る |
+| PROJECT_CURSE_OF_MACHA（マハの呪い） | `Buttons/Projects/` | 多神教（技術） | 共通（ボタン） |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| Medb の一枚絵 | oil painting portrait of Queen Medb of Connacht, legendary Iron Age Irish queen, proud woman in her forties with long pale golden hair, confident half smile, heavy twisted gold torc, gold circlet, crimson wool cloak fastened with a large round brooch, holding a slender spear, half body, background of misty green Irish hills with a herd of cattle and a round earthwork fort | ブーディカ（赤毛）と見分けられるように、淡い金髪にし、金の飾りで豊かさを見せる。背景に牛を入れる。肌の出ない衣装にする |
+| Medb_Angry | 同じ絵で、笑みを消し、あごを上げて見下ろしている | 構図は変えない |
+| PROJECT_CURSE_OF_MACHA | a ghostly red-cloaked woman running ahead of two chariot horses under a stormy sky, shields and spears of fallen asleep warriors in the grass below | 顔は細かく描かない |
