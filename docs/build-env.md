@@ -15,7 +15,7 @@ CLAUDE.md の「ビルド」「配置」の補足。ビルドや配置で困っ�
 
 日本語版と英語版は、ブランチを分けず **1 つのソースからビルドと配布のときに切り替える**。差分は DLL の `CYBERFRONT`（5 ファイル 30 行。文字コード・日付・GameSpy・exe とのインターフェースの型）と、Python 4 ファイルの `CYBERFRONT` の囲みだけで、テキスト XML は両言語が同居している。
 
-- DLL: `build.bat en`（`en rebuild`・`en clean` も可）。`Makefile` が `EDITION=EN` のとき `CYBERFRONT` を定義せず、出力を `CvGameCoreDLL\Release_en\` に分ける（日本語版の `Release\` と上書きし合わない）。`Assets\` へのコピーも配置もしない（日本語版 exe では動かない）。全ビルド約 2 分
+- DLL: `build.bat en`（`en rebuild`・`en clean` も可）。`Makefile` が `EDITION=EN` のとき `CYBERFRONT` を定義せず、出力を `CvGameCoreDLL\Release_en\` に分ける（日本語版の `Release\` と上書きし合わない）。`Assets\` へのコピーも配置もしない（日本語版 exe では動かない）。全ビルド約 2 分。リンクのときに `LNK4089: all references to 'KERNEL32.dll' discarded by /OPT:REF` が 1 行出るが、害はない（`KERNEL32` を使うのは、日本語版だけの文字コードの変換）
 - Python: `tools\make_english.py`（Python 3、`-I` で実行）。`# >>> CYBERFRONT` と `# <<< CYBERFRONT` の間で、行頭が `#` の行（元の英語版の行）の `#` を外し、それ以外の行（日本語版で足した行）を捨てる。`--check` は囲みの対応だけを調べる。`python -I tools\make_english.py OUT_DIR` は、変更したファイルだけを `OUT_DIR\Assets\Python\...` に書く
 - フォント: `tools\make_english_font.py`。英語版の `GameFont.tga`・`GameFont_75.tga` は日本語版と少し違う（狭い範囲）。Mod が足したシンボルは別の範囲なので、英語版のシートに、Mod が変えたピクセル（Mod と日本語版の元ファイルの差）だけを貼り込んで作る。範囲が重なったら失敗にする
 - 英語版の Mod フォルダへの配置: `python -I tools\deploy_english.py "<英語版の Beyond the Sword フォルダ>"`。`Assets\` を一時フォルダに複製し、Python・フォント・DLL を英語版に差し替えて、`<英語版>\Mods\<MODNAME>\` へミラー同期する（先に `build.bat en`）。起動は `tools\launch.ps1 -EnglishBts "<同じフォルダ>"`

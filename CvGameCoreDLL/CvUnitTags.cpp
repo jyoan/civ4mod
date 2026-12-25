@@ -1135,7 +1135,7 @@ bool CvUnit::isHiddenNationality() const
 		return false;
 	}
 
-	return (m_pUnitInfo->isHiddenNationality() || m_iHiddenNationalityCount > 0);
+	return (isHidingUnit() && !GC.getGameINLINE().isNoHiddenNationality());	// Law/bNoHiddenNationality of the votes (CvLaws.cpp)
 }
 
 // A promotion of the unit says yes (added by Trait Workshop)
@@ -1211,6 +1211,7 @@ void CvUnit::updatePromotionCounts()
 	m_iFreeEmbarkCount = countPromotions(&CvPromotionInfo::isFreeEmbark);
 	m_iBuildingCombatCount = countPromotions(&CvPromotionInfo::isBuildingCombat);
 	m_iEncirclementCount = countPromotions(&CvPromotionInfo::isEncirclement);
+	updateFacingPromotions();
 	m_iBonusCombatCount = countPromotions(&CvPromotionInfo::isBonusCombat);
 	m_iAttackFromPlotCount = countPromotions(&CvPromotionInfo::isAttackFromPlot);
 	m_iWarWearinessCombatPercent = sumPromotionValues(&CvPromotionInfo::getWarWearinessCombatPercent);
@@ -1218,6 +1219,7 @@ void CvUnit::updatePromotionCounts()
 	m_iStrongerEnemyCombatPercent = sumPromotionValues(&CvPromotionInfo::getStrongerEnemyCombatPercent);
 	m_iFormerMasterCombatPercent = sumPromotionValues(&CvPromotionInfo::getFormerMasterCombatPercent);
 	m_iRevengeCombatPercent = sumPromotionValues(&CvPromotionInfo::getRevengeCombatPercent);
+	m_iJustWarCombatPercent = sumPromotionValues(&CvPromotionInfo::getJustWarCombatPercent);
 	m_iDefenseCombatPercent = sumPromotionValues(&CvPromotionInfo::getDefenseCombatPercent);
 	m_iTechGapPerTech = sumPromotionValues(&CvPromotionInfo::getTechGapPerTech);
 	m_iTechGapPerTechCost = sumPromotionValues(&CvPromotionInfo::getTechGapPerTechCost);

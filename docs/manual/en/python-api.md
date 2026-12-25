@@ -79,6 +79,7 @@ A wall stands on an edge of a tile. It stops the units of the teams at war with 
 | Function | What it does |
 |---|---|
 | `CyUnit.joinPlayer(ePlayer)` | The unit becomes a unit of `ePlayer` on the same tile, as the barbarians that join with `Barbarian/bUnitsJoin`. It keeps its experience, level, promotions, damage, moves used and name (as when a unit is upgraded), and gets the free promotions of its new owner. `PyOnCreated` and `PyOnDeath` of the unit are not called. Not for a unit that is being killed, is on a transport or carries units, nor to its own owner or a dead player. Returns the new unit, or a `None` object when nothing happened. The old unit is gone afterwards: use the returned one. |
+| `CyUnit.turnTo(eDirection)` (v3) | The unit looks in the direction `eDirection` (`DirectionTypes`) and uses all its movement points. The direction matters in combat only for a unit with a `Facing` promotion ([promotion-combat.md](promotion-combat.md)). |
 
 ## Wars of independence
 

@@ -134,6 +134,35 @@
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=20`。
 - Python は `CvPromotionInfo.getEncirclementSidePercent()` / `getEncirclementRearPercent()` / `getEncirclementMaxUnitsPerPlot()`、`CyUnit.getEncirclementPercent(pCenter, pFront)`（中心のタイルと攻撃側のタイル）
 
+### `PromotionInfo/ConditionalCombat/Facing`（`iFrontPercent`・`iSidePercent`・`iRearPercent`）と `COMMAND_TURN`
+
+- ファイル: `CIV4PromotionInfos.xml`（`Encirclement` の次）
+- 2026-12-25（フィリッポス2世のサリッサ。検証用の昇進の名前は「正面戦士」）。守るとき、攻撃してきた相手のいる方向で戦闘力が変わる。
+- 正面の 3 タイル（向いている方向とその両隣）から攻撃されると `iFrontPercent`、真横の 2 タイルなら `iSidePercent`、背後の 3 タイルなら `iRearPercent`。どれも省略すると 0 で、負の値も書ける。
+- 効くのは守るときだけ。都市の中と、隣でないタイルからの攻撃では効かない。砦では効く。
+- 向きは BtS がユニットごとに持っている値（`CvUnit::m_eFacingDirection`。BtS のデータとしてセーブされる）で、BtS では `bLineOfSight` のユニットの視界にしか使われていない。
+  - 動くと、動いた方向を向く。作られたばかりのユニットは南を向く。
+  - 攻撃したユニットは相手の方を向く。
+  - この昇進を持つユニットが攻撃されると、**戦闘のあとで**相手の方を向く（`CvUnit::turnToAttacker`）。ほかのユニットは BtS のとおり戦闘の前に向き直る。だから、片側から攻撃して振り向かせ、反対側から背後を突ける。
+- `COMMAND_TURN`（「向きを変える」のボタン。`CIV4CommandInfos.xml`）:
+  - 昇進を持つユニットを選ぶと出る。押してからタイルを選ぶと、その方向を向く。遠くのタイルでもよい。選んでいるユニットのうち、昇進を持つもの全部に効く。
+  - 残りの移動力をすべて使う（動いた扱いなので、そのターンは回復も要塞化も進まない）。都市の中・輸送中・移動力がないときはできない。
+  - タイルを選ぶ仕組みは `INTERFACEMODE_PYTHON_PICK_PLOT`（施設の `bFromAdjacentPlot` と同じ。`CvGame::handleTurnPlotPicked`）。
+- 表示:
+  - 昇進を持つユニットを選ぶと、正面の 3 タイルが緑、背後の 3 タイルが赤になる。向きを選んでいるあいだは周りの 8 タイルが白くなる。
+  - ユニットの説明に「正面: 北東」（見えているユニットなら敵のものも）。
+  - 勝率の内訳に「正面への攻撃: +50%」「真横への攻撃: …」「背後への攻撃: −50%」。
+- 守り手を選ぶとき（`isBetterDefenderThan`）も、この補正を含めて比べる。向きの違うユニットを重ねておくと、攻撃される側を向いたものが守る。
+- AI:
+  - ターンの終わり（`CvGame::updateMoves` から `CvPlayerAI::AI_turnUnits`）に、まだ動けるユニットを 2 タイル以内の敵の方へ向ける。得が戦闘力の 25%（もう動いたユニットは 10%）に満たなければ向けない。同じタイルに昇進を持つユニットが重なっていれば、別々の方向を受け持つ。
+  - 攻撃では、勝率の計算を通して背後を突く。囮で振り向かせることは考えない。
+  - 昇進を選ぶときの価値は付けていない（`iAIWeight` を使う）。
+- 昇進が複数あれば値を合計する。合計はセーブせず、`updatePromotionCounts` で数え直す。
+- コード: `CvFacing.cpp`。キャッシュの形式: `CvPromotionInfo` `uiFlag=44`。
+- 説明文: `TXT_KEY_PROMOTION_FACING_*`・`TXT_KEY_COMBAT_PLOT_FACING_*_MOD`・`TXT_KEY_UNIT_FACING`・`TXT_KEY_COMMAND_TURN*`。方向の名前は `TXT_KEY_RELOCATE_DIRECTION_*`。
+- Python: `CvPromotionInfo.getFacingFrontPercent()`・`getFacingSidePercent()`・`getFacingRearPercent()`、`CyUnit.isFacingCombat()`・`getFacingCombatPercent(pFrom)`（`pFrom` は攻撃してくる側のタイル）・`turnTo(eDirection)`（移動力をすべて使う）
+- 検証: `PROMOTION_TEST_FACING`・`TRAIT_TEST_FACING`
+
 ### `PromotionInfo/ConditionalCombat/iGoldenAgeAdvantage`
 
 - ファイル: `CIV4PromotionInfos.xml`
@@ -219,6 +248,17 @@
 - 勝率の内訳に `TXT_KEY_COMBAT_PLOT_REVENGE_MOD`（「復讐」）、昇進の説明に `TXT_KEY_PROMOTION_REVENGE_COMBAT`。
 - Python は `CvPromotionInfo.getRevengeCombatPercent()`、`CyUnit.getRevengeCombatModifier(ePlayer)`、`CyPlayer.isCityConqueredBy(ePlayer)`。
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=26`
+
+### `PromotionInfo/ConditionalCombat/iJustWar`
+
+- ファイル: `CIV4PromotionInfos.xml`（`iRevenge` の次）
+- 2026-12-25（グロティウス）。正戦（志向の `JustWar`。`trait-diplomacy.md`）の相手のユニットとの戦闘力 %。大義 1 つごとに足すので、10 なら最大 +30%。
+- 大義は、ユニットの持ち主が今の戦争で持っているもの（`CvPlayer::getJustWarCauses`）。持ち主に `JustWar` の志向がなければ効かない。攻撃・防御のどちらでも効く。
+- 国籍を隠したユニットは蛮族として扱われるので、その相手には効かない。
+- 勝率の内訳に `TXT_KEY_COMBAT_PLOT_JUST_WAR_MOD`（「正戦: +20%」）、昇進の説明に `TXT_KEY_PROMOTION_JUST_WAR_COMBAT`。
+- Python は `CvPromotionInfo.getJustWarCombatPercent()`、`CyUnit.getJustWarCombatModifier(ePlayer)`。
+- キャッシュの形式: `CvPromotionInfo` `uiFlag=43`
+- 検証: `PROMOTION_TEST_JUST_WAR`
 
 ### `PromotionInfo/ConditionalCombat/TechGap`（`iPerTech`・`iPerTechCost`・`iMax`）
 

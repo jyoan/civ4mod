@@ -77,3 +77,30 @@
 - コードは `CvSmuggling.cpp`。
 - Python: `CyPlayer.getSmuggledBonus(eBonus)`
 - 検証: `ESPIONAGEMISSION_TEST_SMUGGLE_BONUS`
+
+## `EspionageMissionInfo/BuyCity`（`bNoCapital`・`bArmy`・`iCostPerPopulation`・`iCostPerDefender`）
+
+- ファイル: `CIV4EspionageMissionInfo.xml`（`SmuggleBonuses` の次）
+- 2026-12-25（フィリッポス2世の「黄金のロバ」）。都市を買収する任務の条件と値段。
+- 都市を買収する任務そのものは BtS の DLL にあり、`iBuyCityCostFactor` を 0 より大きくすると働く。BtS の XML にはその任務がなく、そのまま使うと、戦争中でも守備隊が都市に残り、値段は都市によらず同じで、AI は使えなかった。
+- 使えるプレイヤーは `PrereqOrTraits` で決める。
+- `bArmy`: 戦争中の相手の都市で、隣の 8 タイルに自分の陸上ユニットがいるときだけできる（`CvPlayer::canBuyCity`）。
+  - 数えるのは、戦闘力があり、都市を占領できるユニット。輸送中・`bNoCapture`・国籍を隠したユニットは数えない。
+  - 成功すると、そのうちいちばん強い 1 体が入城する。移動力はなくなる。
+  - 都市にいた敵は、いられる一番近いタイルへ出る（船も）。スパイは残る。
+- `bNoCapital`: 首都は買えない。
+- 値段: `iBuyCityCostFactor` ÷ 100 × 成長の速度の %（標準の速度で 30000 なら 300）に、次を順に掛ける。
+  - `iCostPerPopulation`: 人口が 1 増えるごとの %（人口 1 なら足さない）
+  - `iCostPerDefender`: 都市を守るユニット 1 体ごとの %
+  - 距離・文化・宗教・待ったスパイなど、BtS のほかの任務と同じ補正
+- 渡った都市の人口と建物は減らず、反乱の期間もない（BtS の動きのまま）。
+- 講和の交渉では、都市を占領したのと同じ戦勝点が付く。
+- 「都市 1 つの挑戦」の人間は使えない。
+- 奪われた側にとっては、譲った都市ではない（志向の `JustWar/bRecovery`）。
+- 表示: 任務の説明に「（ユニット）が入城し、守備隊は都市の外へ出されます」と、人口・守備ユニットの補正。志向の説明文に、任務ごとの決まり（`TXT_KEY_TRAIT_BUY_CITY_*`）。買収は、その都市を知る全員に知らせる。
+- AI（`CvBuyCity.cpp`）:
+  - 戦争中か戦争を計画している相手への諜報費を増やし、15 ターンで 1 都市分を溜める（`AI_getBuyCitySpending`）。
+  - 戦争中は、平均の値段の 2 倍までポイントを溜め、ほかの任務に使わない（`AI_isSavingForBuyCity`）。
+  - スパイを、自分の軍隊が 3 タイル以内にいる敵の都市に送り、買えるようになりしだい買う（`CvUnitAI::AI_buyCitySpy`）。
+- Python の関数はない（`CyInfoInterface3.cpp` がコンパイラの上限のため）。
+- 検証: `ESPIONAGEMISSION_TEST_BUY_CITY`（`TRAIT_TEST_BUY_CITY`）

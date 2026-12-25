@@ -2553,6 +2553,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 				szBuffer.append(gDLL->getText("TXT_KEY_ACTION_ESPIONAGE_MISSION"));
 
 				GAMETEXT.setEspionageMissionHelp(szBuffer, pHeadSelectedUnit);
+				GAMETEXT.setLawReason(szBuffer, &CvVoteInfo::isLawNoSpyMissions);	// added by Trait Workshop
 			}
 			else if (GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType() == MISSION_BUILD)
 			{
@@ -3433,8 +3434,10 @@ void CvDLLWidgetData::parseContactCivHelp(CvWidgetDataStruct &widgetDataStruct, 
 				szBuffer.append(NEWLINE);
 				szBuffer.append(gDLL->getText("TXT_KEY_MISC_CANNOT_DECLARE_WAR"));
 				GAMETEXT.setNonAggressionHelp(szBuffer, GET_PLAYER((PlayerTypes)widgetDataStruct.m_iData1).getTeam());	// added by Trait Workshop
+				GAMETEXT.setLawReason(szBuffer, &CvVoteInfo::isLawNoNewWars);	// added by Trait Workshop
 			}
 		}
+		GAMETEXT.setJustWarHelp(szBuffer, GET_PLAYER((PlayerTypes)widgetDataStruct.m_iData1).getTeam());	// added by Trait Workshop
 	}
 
 	if (GET_PLAYER((PlayerTypes)widgetDataStruct.m_iData1).isHuman())

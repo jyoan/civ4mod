@@ -75,6 +75,7 @@ OBJS = \
 	$(INTDIR)\CvArea.obj \
 	$(INTDIR)\CvArtFileMgr.obj \
 	$(INTDIR)\CvBarbarianAllies.obj \
+	$(INTDIR)\CvBuyCity.obj \
 	$(INTDIR)\CvCity.obj \
 	$(INTDIR)\CvCityAI.obj \
 	$(INTDIR)\CvAqueduct.obj \
@@ -91,6 +92,7 @@ OBJS = \
 	$(INTDIR)\CvDllTranslator.obj \
 	$(INTDIR)\CvDLLWidgetData.obj \
 	$(INTDIR)\CvEventReporter.obj \
+	$(INTDIR)\CvFacing.obj \
 	$(INTDIR)\CvExcommunication.obj \
 	$(INTDIR)\CvFoundingVassal.obj \
 	$(INTDIR)\CvFractal.obj \
@@ -111,7 +113,9 @@ OBJS = \
 	$(INTDIR)\CvInfoTags.obj \
 	$(INTDIR)\CvInfoWater.obj \
 	$(INTDIR)\CvInitCore.obj \
+	$(INTDIR)\CvJustWar.obj \
 	$(INTDIR)\CvLabyrinth.obj \
+	$(INTDIR)\CvLaws.obj \
 	$(INTDIR)\CvLendLease.obj \
 	$(INTDIR)\CvMap.obj \
 	$(INTDIR)\CvMapGenerator.obj \

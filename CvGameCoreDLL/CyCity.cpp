@@ -2385,6 +2385,12 @@ bool CyCity::isAcquiredByConquest()
 	return m_pCity ? m_pCity->isAcquiredByConquest() : false;
 }
 
+// JustWar of the traits (added by Trait Workshop): the player gave the city away and has not had it since
+bool CyCity::isCededBy(int /*PlayerTypes*/ ePlayer)
+{
+	return m_pCity ? m_pCity->isCededBy((PlayerTypes)ePlayer) : false;
+}
+
 // RelocateDirection of the projects (added by Trait Workshop)
 bool CyCity::canRelocate(int /*DirectionTypes*/ eDirection)
 {

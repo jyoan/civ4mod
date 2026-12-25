@@ -229,6 +229,9 @@ void CvGame::updateColoredPlots()
 		// TimeZones of the traits (added by Trait Workshop): stripes for a settler
 		addTimeZoneColoredPlots(pHeadSelectedUnit);
 
+		// ConditionalCombat/Facing of the promotions (added by Trait Workshop; CvFacing.cpp): the front and the back of the unit
+		addFacingColoredPlots(pHeadSelectedUnit);
+
 		// LongAqueduct of the traits (added by Trait Workshop): a settler shows the aqueduct of a city on the plot under the mouse
 		// (CvGameTextMgr::getPlotHelp asks for the update), or on its own plot
 		if (GET_PLAYER(pHeadSelectedUnit->getOwnerINLINE()).getLongAqueductRange() > 0 && gDLL->getInterfaceIFace()->canSelectionListFound())
@@ -1294,6 +1297,7 @@ void CvGame::handleAction(int iAction)
 	if (GC.getActionInfo(iAction).getMissionType() == MISSION_BUILD && GC.getBuildInfo((BuildTypes)GC.getActionInfo(iAction).getMissionData()).isFromAdjacentPlot())
 	{
 		s_ePickBuild = (BuildTypes)GC.getActionInfo(iAction).getMissionData();
+		setTurnPick(false);
 		gDLL->getInterfaceIFace()->setInterfaceMode(INTERFACEMODE_PYTHON_PICK_PLOT);
 	}
 	else if (GC.getActionInfo(iAction).getMissionType() != NO_MISSION)
@@ -1310,6 +1314,14 @@ void CvGame::handleAction(int iAction)
 		if (GC.getActionInfo(iAction).getCommandType() == COMMAND_LEND_LEASE)
 		{
 			GET_PLAYER(getActivePlayer()).launchLendLeasePopup();
+			bSkip = true;
+		}
+
+		// COMMAND_TURN (added by Trait Workshop; CvFacing.cpp): the player picks a plot first (handleTurnPlotPicked)
+		if (GC.getActionInfo(iAction).getCommandType() == COMMAND_TURN)
+		{
+			s_ePickBuild = NO_BUILD;
+			setTurnPick(true);
 			bSkip = true;
 		}
 

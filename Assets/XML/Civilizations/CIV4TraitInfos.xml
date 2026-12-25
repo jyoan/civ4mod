@@ -2999,6 +2999,65 @@
 			</FreePromotionSets>
 			<PyOnTurnStart>summonAtEnemyFleet(pPlayer, eTrait, 'UNITCLASS_TEST_STORM', 2, 3, 1)</PyOnTurnStart>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_JUST_WAR</Type>
+			<Description>TXT_KEY_TRAIT_TEST_JUST_WAR</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_JUST_WAR_SHORT</ShortDescription>
+			<FreePromotionSets>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_TEST_JUST_WAR</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+				</FreePromotionSet>
+			</FreePromotionSets>
+			<JustWar>
+				<bDefense>1</bDefense>
+				<bRecovery>1</bRecovery>
+				<bPunishment>1</bPunishment>
+				<bNoWarWeariness>1</bNoWarWeariness>
+				<bNoAttitudePenalty>1</bNoAttitudePenalty>
+			</JustWar>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_CONGRESS</Type>
+			<Description>TXT_KEY_TRAIT_TEST_CONGRESS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_CONGRESS_SHORT</ShortDescription>
+			<VoteSources>
+				<IntervalPercents>
+					<IntervalPercent>
+						<DiploVoteType>DIPLOVOTE_CONGRESS</DiploVoteType>
+						<iPercent>-70</iPercent>
+					</IntervalPercent>
+				</IntervalPercents>
+			</VoteSources>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_BUY_CITY</Type>
+			<Description>TXT_KEY_TRAIT_TEST_BUY_CITY</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_BUY_CITY_SHORT</ShortDescription>
+			<!-- points for ESPIONAGEMISSION_TEST_BUY_CITY -->
+			<PyOnBeginTurn>gainEspionagePoints(pPlayer, 300)</PyOnBeginTurn>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_FACING</Type>
+			<Description>TXT_KEY_TRAIT_TEST_FACING</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_FACING_SHORT</ShortDescription>
+			<FreePromotionSets>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_TEST_FACING</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+				</FreePromotionSet>
+			</FreePromotionSets>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
 			<Type>TRAIT_BUSHIDO</Type>

@@ -63,8 +63,13 @@ public:
 	int AI_getMemoryCount(TeamTypes eTeam, MemoryTypes eMemory) const;
 
 	int AI_chooseElection(const VoteSelectionData& kVoteSelectionData) const;
+	int AI_lawProposalValue(const VoteSelectionSubData& kData, VoteSourceTypes eVoteSource) const;	// added by Trait Workshop (CvLaws.cpp)
 
 	int AI_startWarVal(TeamTypes eTeam, bool bIgnoreCloseness = false) const;
+	// JustWar of the traits (added by Trait Workshop, CvJustWar.cpp)
+	int AI_countJustWarCauses(TeamTypes eTeam) const;
+	int AI_justWarValue(TeamTypes eTeam, int iValue) const;
+	int AI_justWarPrice(TeamTypes eTeam, int iValue) const;
 	void AI_announceWarPlan(TeamTypes eTarget);	// added by Trait Workshop
 	int AI_endWarVal(TeamTypes eTeam) const;
 

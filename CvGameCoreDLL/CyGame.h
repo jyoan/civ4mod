@@ -226,6 +226,16 @@ public:
 
 	CyCity* getHeadquarters(int /*CorporationTypes*/ eIndex);
 	bool isCorporationInGame(int /*CorporationTypes*/ eCorporation);	// added by Trait Workshop
+	// The laws, Law of the votes (added by Trait Workshop)
+	bool isLaw(int /*VoteTypes*/ eVote) const;
+	std::wstring getLawHelp(int /*VoteTypes*/ eVote) const;
+	bool isFreeSeas() const;
+	bool isNoNewWars() const;
+	bool isNoNewVassals() const;
+	bool isNoSpyMissions() const;
+	bool isNoHiddenNationality() const;
+	bool isBuildingInGame(int /*BuildingTypes*/ eBuilding) const;	// added by Trait Workshop
+	bool isVoteSourceInGame(int /*VoteSourceTypes*/ eVoteSource) const;	// added by Trait Workshop
 	void setHeadquarters(int /*CorporationTypes*/ eIndex, CyCity* pNewValue, bool bAnnounce);
 	void clearHeadquarters(int /*CorporationTypes*/ eIndex);
 

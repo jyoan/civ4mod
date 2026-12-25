@@ -72,6 +72,7 @@
 - どれも `CvEventManager` のイベントと同じく全マシンで呼ばれるので、乱数は `getSorenRandNum`。
 - `CvTraitInterface.py` の共通関数: 値 `scaleBySpeed(iValue, 'Train')`（ゲーム速度の `iTrainPercent` などで掛ける）・`startEra()`・`isEveryTurns(iTurns)`・`capitalPlot(pPlayer)`、効果 `gainGold`・`createUnits(pPlayer, 'UNITCLASS_X', iNum, pPlot)`（文明のユニット）・`addBuilding(pCity, 'BUILDINGCLASS_X')`（文明の建物）。
 - 2026-11-15 に、都市の判定 `isCoastalCity(pCity)`（海に面する）・`isOverseasCity(pCity)`・`isNewWorldCity(pCity)` と、`createExecutives(pPlayer, eCorporation, iNum, pCity)`（その企業を広める文明のユニット）を足した。
+- `gainEspionagePoints(pPlayer, iPoints)`（2026-12-25）: 出会っているすべての文明（チーム）への諜報ポイントを `iPoints` ずつ増やす。
 - `addColonyBuildings(pCity, ['BUILDINGCLASS_LIGHTHOUSE'], ['BUILDINGCLASS_HARBOR'], True)`（2026-12-05。ポルトガルの式を関数にした）: 都市が海外か新大陸なら（`bCoastalOnly` が True なら海に面した都市だけ） 1 つ目の一覧の建物、新大陸ならさらに 2 つ目の一覧の建物を置く（`addBuilding`）。
 - 効果の説明は志向の `Help` に書く（志向の説明文に出る。BtS の志向のテキストと同じく `[NEWLINE][SPACE][SPACE][ICON_BULLET]` で始める）。
 - キャッシュなし（`CvTraitInfo` はストリーム版の `read` / `write` を持たない）。

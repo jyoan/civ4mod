@@ -281,6 +281,7 @@ public:
 	int getFormerCapitalOwner();	// added by Trait Workshop
 	bool isFormerForeignCapital();	// added by Trait Workshop
 	bool isAcquiredByConquest();	// added by Trait Workshop
+	bool isCededBy(int /*PlayerTypes*/ ePlayer);	// added by Trait Workshop
 	int getMilitaryProductionModifier();
 	int getSpaceProductionModifier();
 	int getExtraTradeRoutes();

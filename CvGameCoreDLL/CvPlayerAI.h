@@ -59,6 +59,7 @@ public:
 	void AI_doTurnUnitsPre();
 	void AI_doTurnUnitsPost();
 	void AI_doSpells();
+	void AI_turnUnits();	// added by Trait Workshop: ConditionalCombat/Facing of the promotions (CvFacing.cpp)
 	void AI_doGreatPeopleHurry();	// added by Trait Workshop
 	int AI_nearbyCityFoundValue(int iX, int iY) const;	// added by Trait Workshop
 	bool AI_isNewCityFreshWater(const CvPlot* pPlot) const;	// added by Trait Workshop
@@ -164,6 +165,9 @@ public:
 
 	PlayerVoteTypes AI_diploVote(const VoteSelectionSubData& kVoteData, VoteSourceTypes eVoteSource, bool bPropose);
 	PlayerVoteTypes AI_excommunicationVote(const VoteSelectionSubData& kVoteData, VoteSourceTypes eVoteSource, bool bPropose);	// added by Trait Workshop: excommunication and crusade (CvExcommunication.cpp)
+	// The laws, Law of the votes (added by Trait Workshop, CvLaws.cpp)
+	int AI_lawValue(VoteTypes eVote) const;
+	PlayerVoteTypes AI_lawVote(const VoteSelectionSubData& kVoteData) const;
 
 	int AI_dealVal(PlayerTypes ePlayer, const CLinkList<TradeData>* pList, bool bIgnoreAnnual = false, int iExtra = 1) const;
 	bool AI_goldDeal(const CLinkList<TradeData>* pList) const;
@@ -244,6 +248,12 @@ public:
 	int AI_switchAnyReligionValue(PlayerTypes eTargetPlayer, int iData) const;
 	void AI_bestPlotSmuggling(CvPlot* pSpyPlot, int& iBestValue, EspionageMissionTypes& eBestMission, PlayerTypes& eTargetPlayer, CvPlot*& pPlot, int& iData) const;	// CvSmuggling.cpp
 	int AI_smuggleMissionValue(EspionageMissionTypes eMission, PlayerTypes eTargetPlayer, const CvPlot* pPlot) const;	// CvSmuggling.cpp
+	// BuyCity of the espionage missions (added by Trait Workshop; CvBuyCity.cpp)
+	int AI_getBuyCityCost(TeamTypes eTeam) const;
+	bool AI_isSavingForBuyCity(TeamTypes eTeam) const;
+	int AI_getBuyCitySpending(TeamTypes eTeam) const;
+	int AI_getBuyCityArmy(const CvCity* pCity) const;
+	EspionageMissionTypes AI_bestBuyCityMission(CvCity* pCity, const CvUnit* pSpyUnit) const;
 
 	int AI_getPeaceWeight() const;
 	void AI_setPeaceWeight(int iNewValue);

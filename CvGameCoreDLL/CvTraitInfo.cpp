@@ -148,6 +148,11 @@ m_iPeaceTributeTurns(0),
 m_iPeaceTributePayments(0),
 m_iPeaceTributePopulation(0),
 m_iPeaceTributeMinWarSuccess(0),
+m_bJustWarDefense(false),
+m_bJustWarRecovery(false),
+m_bJustWarPunishment(false),
+m_bJustWarNoWarWeariness(false),
+m_bJustWarNoAttitudePenalty(false),
 m_iGoldInterestPercent(0),
 m_iGoldInterestMax(0),
 m_iDebtTurns(0),
@@ -1762,6 +1767,42 @@ int CvTraitInfo::getPeaceTributePopulation() const
 int CvTraitInfo::getPeaceTributeMinWarSuccess() const
 {
 	return m_iPeaceTributeMinWarSuccess;
+}
+
+// JustWar (added by Trait Workshop): the causes of a just war and its effects. See CvJustWar.cpp
+bool CvTraitInfo::isJustWar() const
+{
+	return (m_bJustWarDefense || m_bJustWarRecovery || m_bJustWarPunishment);
+}
+
+// bDefense: the enemy declared the war on the player
+bool CvTraitInfo::isJustWarDefense() const
+{
+	return m_bJustWarDefense;
+}
+
+// bRecovery: the enemy holds a city that was the player's and that it did not give away
+bool CvTraitInfo::isJustWarRecovery() const
+{
+	return m_bJustWarRecovery;
+}
+
+// bPunishment: the enemy declared a war on somebody else, who had begun no war, and that war goes on
+bool CvTraitInfo::isJustWarPunishment() const
+{
+	return m_bJustWarPunishment;
+}
+
+// bNoWarWeariness: no war weariness from an enemy with a cause against it
+bool CvTraitInfo::isJustWarNoWarWeariness() const
+{
+	return m_bJustWarNoWarWeariness;
+}
+
+// bNoAttitudePenalty: the friends of an enemy with a cause against it do not mind that the player declares the war
+bool CvTraitInfo::isJustWarNoAttitudePenalty() const
+{
+	return m_bJustWarNoAttitudePenalty;
 }
 
 // LendLease/bLendLease (added by Trait Workshop): the units of the player in its own cities get the action button Lend-Lease
@@ -4541,6 +4582,16 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iPeaceTributePayments, "iPayments", 1);
 		pXML->GetChildXmlValByName(&m_iPeaceTributePopulation, "iPopulation", 1);
 		pXML->GetChildXmlValByName(&m_iPeaceTributeMinWarSuccess, "iMinWarSuccess", 1);
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+	// JustWar: bDefense, bRecovery, bPunishment, bNoWarWeariness, bNoAttitudePenalty
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "JustWar"))
+	{
+		pXML->GetChildXmlValByName(&m_bJustWarDefense, "bDefense");
+		pXML->GetChildXmlValByName(&m_bJustWarRecovery, "bRecovery");
+		pXML->GetChildXmlValByName(&m_bJustWarPunishment, "bPunishment");
+		pXML->GetChildXmlValByName(&m_bJustWarNoWarWeariness, "bNoWarWeariness");
+		pXML->GetChildXmlValByName(&m_bJustWarNoAttitudePenalty, "bNoAttitudePenalty");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 

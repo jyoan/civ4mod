@@ -1353,7 +1353,11 @@ bool CvDLLButtonPopup::launchChooseElectionPopup(CvPopup* pPopup, CvPopupInfo &i
 
 	VoteSourceTypes eVoteSource = pVoteSelectionData->eVoteSource;
 
-	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, GC.getVoteSourceInfo(eVoteSource).getPopupText());
+	// Laws (added by Trait Workshop, CvLaws.cpp): what they do
+	CvWStringBuffer szBody;
+	szBody.append(GC.getVoteSourceInfo(eVoteSource).getPopupText());
+	GAMETEXT.setLawSelectionHelp(szBody, *pVoteSelectionData);
+	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, szBody.getCString());
 
 	for (int iI = 0; iI < (int)pVoteSelectionData->aVoteOptions.size(); ++iI)
 	{
@@ -1382,7 +1386,25 @@ bool CvDLLButtonPopup::launchDiploVotePopup(CvPopup* pPopup, CvPopupInfo &info)
 	bool bEligible = false;
 
 	gDLL->getInterfaceIFace()->popupSetHeaderString(pPopup, GC.getVoteSourceInfo(eVoteSource).getDescription());
-	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, pVoteTriggered->kVoteOption.szText);
+	// JustWar of the traits (added by Trait Workshop): whether the war of the vote would be just
+	CvWString szBody = pVoteTriggered->kVoteOption.szText;
+	if ((GC.getVoteInfo(eVote).isForceWar() || GC.getVoteInfo(eVote).isCrusade()) && pVoteTriggered->kVoteOption.ePlayer != NO_PLAYER)
+	{
+		CvWStringBuffer szJustWar;
+		GAMETEXT.setJustWarHelp(szJustWar, GET_PLAYER(pVoteTriggered->kVoteOption.ePlayer).getTeam());
+		if (!szJustWar.isEmpty())
+		{
+			szBody += szJustWar.getCString();
+		}
+	}
+	// Laws (added by Trait Workshop, CvLaws.cpp): what the law does
+	if (GC.getVoteInfo(eVote).isLaw())
+	{
+		CvWStringBuffer szLaw;
+		GAMETEXT.setLawHelp(szLaw, eVote);
+		szBody += szLaw.getCString();
+	}
+	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, szBody);
 	if (GC.getGameINLINE().isTeamVote(eVote))
 	{
 		for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
@@ -1730,6 +1752,15 @@ bool CvDLLButtonPopup::launchDeclareWarMovePopup(CvPopup* pPopup, CvPopupInfo &i
 	{
 		szBuffer = gDLL->getText("TXT_KEY_POPUP_DOES_THIS_MEAN_WAR", GET_TEAM(eRivalTeam).getName().GetCString());
 	}
+
+	// JustWar of the traits (added by Trait Workshop): whether the war would be just
+	CvWStringBuffer szJustWar;
+	GAMETEXT.setJustWarHelp(szJustWar, eRivalTeam);
+	if (!szJustWar.isEmpty())
+	{
+		szBuffer += szJustWar.getCString();
+	}
+
 	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, szBuffer);
 	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_DECLARE_WAR_YES").c_str(), NULL, 0);
 	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_DECLARE_WAR_NO").c_str());

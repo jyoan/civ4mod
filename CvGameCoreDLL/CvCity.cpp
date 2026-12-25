@@ -927,6 +927,7 @@ void CvCity::kill(bool bUpdatePlotGroups)
 	if (bUpdatePlotGroups)
 	{
 		GC.getGameINLINE().updatePlotGroups();
+		GC.getGameINLINE().updateJustWars();	// JustWar/bRecovery of the traits (added by Trait Workshop): a razed city. acquireCity does it later
 	}
 
 	if (eOwner == GC.getGameINLINE().getActivePlayer())

@@ -65,6 +65,12 @@ bool CvUnit::canCast(int spell, bool bTestVisible)
 		return false;
 	}
 
+	// Law/bNoHiddenNationality of the votes (CvLaws.cpp)
+	if (GC.getGameINLINE().isNoHiddenNationality() && kSpell.isAddHiddenNationality())
+	{
+		return false;
+	}
+
 	// The AI casts only the spells with bAllowAI (FFH2)
 	if (!isHuman())
 	{

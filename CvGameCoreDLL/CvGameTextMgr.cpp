@@ -624,6 +624,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 	}
 
 	setUnitHelpSpellStatus(szString, pUnit);	// added by Trait Workshop: casting, delayed spells and the duration of the unit (CvGameTextMgrTags.cpp)
+	setUnitHelpFacing(szString, pUnit);	// added by Trait Workshop: ConditionalCombat/Facing of the promotions (CvFacing.cpp)
 
 	/*if (!bOneLine)
 	{
@@ -6843,6 +6844,7 @@ void CvGameTextMgr::setBuildingHelp(CvWStringBuffer &szBuffer, BuildingTypes eBu
 		{
 			szBuffer.append(NEWLINE);
 			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_DIPLO_VOTE", GC.getVoteSourceInfo((VoteSourceTypes)iI).getTextKeyWide()));
+			setBuildingLawsHelp(szBuffer, (VoteSourceTypes)iI);	// added by Trait Workshop (CvLaws.cpp)
 		}
 	}
 
@@ -14175,6 +14177,7 @@ void CvGameTextMgr::setEspionageCostHelp(CvWStringBuffer &szBuffer, EspionageMis
 
 	setEspionageCostHelpGreatPerson(szBuffer, kMission, kPlayer, pPlot, iExtraData);	// added by Trait Workshop: killing and kidnapping great people (CvGameTextMgrTags.cpp)
 	setEspionageCostHelpSmuggle(szBuffer, eMission, kPlayer, eTargetPlayer, pPlot);	// added by Trait Workshop: SmuggleBonuses (CvSmuggling.cpp)
+	setEspionageCostHelpBuyCity(szBuffer, kMission, kPlayer, pPlot);	// added by Trait Workshop: BuyCity (CvBuyCity.cpp)
 
 	if (kMission.getCityPoisonWaterCounter() > 0)
 	{
@@ -14377,6 +14380,8 @@ void CvGameTextMgr::setEspionageCostHelp(CvWStringBuffer &szBuffer, EspionageMis
 				iModifier *= 100 + iTempModifier;
 				iModifier /= 100;
 			}
+
+			setEspionageCostHelpBuyCityMods(szBuffer, kMission, kPlayer, pCity, iModifier);	// added by Trait Workshop: BuyCity (CvBuyCity.cpp)
 		}
 
 		// Distance mod

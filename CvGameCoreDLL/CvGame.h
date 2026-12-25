@@ -88,6 +88,10 @@ public:
 	// bFromAdjacentPlot of the builds (added by Trait Workshop): the plot picked in INTERFACEMODE_PYTHON_PICK_PLOT
 	bool isBuildPickPlot(const CvPlot* pPlot) const;
 	bool handleBuildPlotPicked(CvPlot* pPlot);
+	// COMMAND_TURN (added by Trait Workshop; CvFacing.cpp): the plot picked in the same mode
+	void setTurnPick(bool bNewValue);
+	bool handleTurnPlotPicked(CvPlot* pPlot);
+	void addFacingColoredPlots(const CvUnit* pUnit);
 
 	bool canDoControl(ControlTypes eControl) const;
 	void doControl(ControlTypes eControl);
@@ -282,6 +286,20 @@ public:
 	bool isValidVoteSelection(VoteSourceTypes eVoteSource, const VoteSelectionSubData& kData) const;
 	PlayerTypes getExcommunicationJudge(VoteSourceTypes eVoteSource, PlayerTypes eTarget) const;	// added by Trait Workshop
 	bool isVoteTraitValid(VoteTypes eVote, VoteSourceTypes eVoteSource) const;	// added by Trait Workshop
+	void updateJustWars();	// JustWar of the traits (added by Trait Workshop, CvJustWar.cpp)
+	// The laws, Law of the votes (added by Trait Workshop, CvLaws.cpp)
+	void updateLaws();
+	bool isLawOption(GameOptionTypes eOption) const { return (eOption >= 0 && eOption < NUM_GAMEOPTION_TYPES && m_abLawOption[eOption]); }
+	bool isLawRepeal(const VoteSelectionSubData& kData) const;
+	int getVoteThreshold(VoteTypes eVote) const;
+	CvWString getVoteName(const VoteSelectionSubData& kData) const;
+	bool isFreeSeas() const { return m_bFreeSeas; }								// Exposed to Python
+	bool isNoNewWars() const { return m_bNoNewWars; }							// Exposed to Python
+	bool isNoNewVassals() const { return m_bNoNewVassals; }						// Exposed to Python
+	bool isNoSpyMissions() const { return m_bNoSpyMissions; }					// Exposed to Python
+	bool isNoHiddenNationality() const { return m_bNoHiddenNationality; }		// Exposed to Python
+	bool isBuildingInGame(BuildingTypes eBuilding) const;						// Exposed to Python
+	bool isVoteSourceInGame(VoteSourceTypes eVoteSource) const;					// Exposed to Python
 
 	DllExport bool isDebugMode() const;																			// Exposed to Python
 	DllExport void toggleDebugMode();																				// Exposed to Python
@@ -610,6 +628,13 @@ protected:
 	int m_iAIAutoPlay;
 	bool m_bObserveMode;
 	bool m_bObserveContinuous;
+	// The laws in force (added by Trait Workshop, CvGame::updateLaws). Not saved
+	bool m_abLawOption[NUM_GAMEOPTION_TYPES];
+	bool m_bFreeSeas;
+	bool m_bNoNewWars;
+	bool m_bNoNewVassals;
+	bool m_bNoSpyMissions;
+	bool m_bNoHiddenNationality;
 
 	unsigned int m_uiInitialTime;
 
@@ -713,6 +738,11 @@ protected:
 	void testVictory();
 
 	void processVote(const VoteTriggeredData& kData, int iChange);
+	// The laws (added by Trait Workshop, CvLaws.cpp)
+	void processLaw(VoteTypes eVote, int iChange);
+	void checkLaws();
+	bool canVoteOnLaw(VoteSourceTypes eVoteSource, const VoteSelectionSubData& kData) const;
+	bool setLawSelection(VoteSourceTypes eVoteSource, VoteSelectionSubData& kData) const;
 
 	int getTeamClosenessScore(int** aaiDistances, int* aiStartingLocs);
 	void normalizeStartingPlotLocations();

@@ -2105,6 +2105,32 @@ int CyPlayer::getTributeWarSuccessLeft(int /*TeamTypes*/ eTeam)
 	return (m_pPlayer && eTeam > NO_TEAM && eTeam < MAX_TEAMS) ? m_pPlayer->getTributeWarSuccessLeft((TeamTypes)eTeam) : -1;
 }
 
+// JustWar of the traits (added by Trait Workshop)
+bool CyPlayer::hasJustWarTrait()
+{
+	return m_pPlayer ? m_pPlayer->hasTraitFlag(&CvTraitInfo::isJustWar) : false;
+}
+
+int CyPlayer::getJustWarCauses(int /*TeamTypes*/ eTeam)
+{
+	return m_pPlayer ? m_pPlayer->calculateJustWarCauses((TeamTypes)eTeam) : 0;
+}
+
+bool CyPlayer::isJustWar(int /*TeamTypes*/ eTeam)
+{
+	return m_pPlayer ? m_pPlayer->isJustWar((TeamTypes)eTeam) : false;
+}
+
+int CyPlayer::getJustWarCombatPercent(int /*TeamTypes*/ eTeam)
+{
+	return m_pPlayer ? m_pPlayer->getJustWarCombatPercent((TeamTypes)eTeam) : 0;
+}
+
+std::wstring CyPlayer::getJustWarCausesText(int /*TeamTypes*/ eTeam)
+{
+	return m_pPlayer ? m_pPlayer->getJustWarCausesText((TeamTypes)eTeam) : std::wstring();
+}
+
 int CyPlayer::getNumTimeZones()
 {
 	return (m_pPlayer ? m_pPlayer->getNumTimeZones() : 0);

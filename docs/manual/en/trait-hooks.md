@@ -171,6 +171,7 @@ All are in `CvHookUtils.py` (and the files it imports at its end). You can call 
 | Function | Meaning |
 |---|---|
 | `gainGold(pPlayer, iGold)` | Gold (negative loses gold). |
+| `gainEspionagePoints(pPlayer, iPoints)` (v3) | Espionage points against each civilization that the player has met (negative loses points). |
 | `gainProduction(pCity, iProduction)` | Adds production to what the city is building now (unit, building or project). Nothing if there is nothing, for a process like wealth, or if `pCity.isNone()`. |
 | `gainImprovementProduction(pCity, iProduction)` | Stores production in the city like the production from chopping a forest; it is added to the next production with the production modifiers, and kept while the city runs a process. The production help of the city shows a line "from replacing improvements". |
 | `createUnits(pPlayer, 'UNITCLASS_X', iNum, pPlot)` | Creates units of the civilization's unit of that class. |

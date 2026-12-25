@@ -421,9 +421,42 @@ Example: 1 population three times, 9 turns apart.
 </PeaceTribute>
 ```
 
-## Resolutions (Apostolic Palace and United Nations)
+### TraitInfo/JustWar (v3)
 
-Tags for the vote sources (the Apostolic Palace `DIPLOVOTE_POPE` and the United Nations `DIPLOVOTE_UN`): two trait tags, and three tags of the resolutions in `CIV4VoteInfo.xml` (a copy of the base game file; its schema is `CIV4GameInfoSchema.xml`). You add a resolution as in the base game, by appending a `VoteInfo` to the end.
+The game checks whether the player has a cause against an enemy, and gives advantages in a war with a cause (a just war). The screen shows whether a war would be just before the player declares it.
+
+| Tag | Value | Meaning |
+|---|---|---|
+| `bDefense` | boolean | Cause of defense: the enemy declared war on the player. |
+| `bRecovery` | boolean | Cause of recovery: the enemy holds a city that was the player's. |
+| `bPunishment` | boolean | Cause of punishment: the enemy declared war on another civilization, and that war goes on. |
+| `bNoWarWeariness` | boolean | The war weariness from a just war makes nobody unhappy. |
+| `bNoAttitudePenalty` | boolean | The friends of an enemy do not mind that the player declares war on it with a cause. |
+
+- Only the causes that you write count. Without any of them no war is just.
+- The combat strength comes from `ConditionalCombat/iJustWar` of a promotion (percent for each cause, [promotion-combat.md](promotion-combat.md)). Give the promotion to the units with the free promotions of the trait.
+- **Recovery:** a city that the player gave away in a deal, as a gift or by a marriage, and the cities of a colony that the player freed, do not count. A city that was bought by spies or assigned by a resolution does.
+- **Punishment:** the civilization that was attacked must be one that the player has met and is not at war with. It does not count if it is also fighting a war that it began itself.
+- A master and its vassals are one side. A cause against one of them works against all of them. There is no cause against the barbarians.
+- War weariness itself still adds up, and makes people unhappy as soon as the war is no longer just.
+- The enemy itself resents the declaration of war as in the base game.
+- The player with the trait sees "Just war (+20% strength): defense (they declared war on us), recovery (they hold The Hague)" or "Not a just war": in the popup that confirms a declaration of war, over the name of a civilization in the scoreboard, in the diplomacy screen (the options to declare war and to agree to join a war), and in the popup of a resolution that asks for a war.
+- **AI:** it is less likely to declare a war without a cause, and more likely to declare one with a cause. The price for which an AI joins a war is lower with a cause and higher without one.
+- Python: `CvTraitInfo.isJustWar()`, `isJustWarDefense()`, `isJustWarRecovery()`, `isJustWarPunishment()`, `isJustWarNoWarWeariness()`, `isJustWarNoAttitudePenalty()`, `CyPlayer.hasJustWarTrait()`, `getJustWarCauses(eTeam)` (the causes of now, added up: defense 1, recovery 2, punishment 4), `isJustWar(eTeam)`, `getJustWarCombatPercent(eTeam)`, `getJustWarCausesText(eTeam)`, `CyCity.isCededBy(ePlayer)` (whether the player gave the city away).
+
+```xml
+<JustWar>
+	<bDefense>1</bDefense>
+	<bRecovery>1</bRecovery>
+	<bPunishment>1</bPunishment>
+	<bNoWarWeariness>1</bNoWarWeariness>
+	<bNoAttitudePenalty>1</bNoAttitudePenalty>
+</JustWar>
+```
+
+## Resolutions (Apostolic Palace, United Nations and International Congress)
+
+Tags for the vote sources (the Apostolic Palace `DIPLOVOTE_POPE`, the United Nations `DIPLOVOTE_UN` and the International Congress of this mod, `DIPLOVOTE_CONGRESS`): two trait tags, and four tags of the resolutions in `CIV4VoteInfo.xml` (a copy of the base game file; its schema is `CIV4GameInfoSchema.xml`). You add a resolution as in the base game, by appending a `VoteInfo` to the end.
 
 ### TraitInfo/Excommunication
 
@@ -551,4 +584,74 @@ Tags for the vote sources (the Apostolic Palace `DIPLOVOTE_POPE` and the United 
 	</TargetTraits>
 	<bEndOnConversion>1</bEndOnConversion>
 </Crusade>
+```
+
+### VoteInfo/Law (v3)
+
+- Value: a node. With it, the resolution is a law. Once it passes, it stays in force for every civilization until it is repealed.
+
+| Tag | Value | Meaning |
+|---|---|---|
+| `iRepealThreshold` | int | The percent of the votes that repeals the law. Default 51. The percent that makes the law is `iPopulationThreshold`. |
+| `GameOptions` | list of `GameOptionType` | These game options are on while the law is in force. |
+| `bFreeSeas` | boolean | The ships of every civilization can enter the waters of the others without open borders. Not their ports. |
+| `bNoNewWars` | boolean | No civilization can declare war on another (only on the barbarians). The wars of today go on. |
+| `bNoNewVassals` | boolean | No civilization can become a vassal, and no colonies can be freed. The vassals of today stay vassals. |
+| `bNoSpyMissions` | boolean | Spies cannot carry out missions. What espionage points show does not change. |
+| `bNoHiddenNationality` | boolean | No unit hides its nationality (privateers, and the promotion tag `bHiddenNationality`). Such units can attack only enemies at war. |
+
+- The base game tags `bFreeTrade`, `iTradeRoutes`, `bNoNukes` and `ForceCivics` also work as effects of a law. They end with the law.
+- **The proposal:** the Secretary General of the vote source (the chair) chooses one thing: to make a law, or to repeal one that is in force. A law that would change nothing in this game is not offered (for example when its game option was on from the start).
+- **The vote:** nobody can defy a law that passed. It binds the civilization of the chair too.
+- **Settings that do not fit:** a law does not turn on a game option that contradicts the settings of the game (such as permanent alliances in an Always War game).
+- **The end:** when no building of the vote source is left in the world, all its laws end.
+- `Help` (after `Description` of the `VoteInfo`, optional): the text key of an extra line. It is shown after the automatic lines.
+- **AI:** it votes yes if it is Friendly with the chair. Otherwise it decides by its own interest: its rank in power, technologies, culture and espionage, its coastal cities, its war plans and its leader. It abstains when it does not care. An AI chair proposes a law that is good for itself and is likely to pass.
+- Python: `CyGame.isVotePassed(eVote)` (for a law: whether it is in force), `isLaw(eVote)`, `getLawHelp(eVote)`, `isFreeSeas()`, `isNoNewWars()`, `isNoNewVassals()`, `isNoSpyMissions()`, `isNoHiddenNationality()`.
+
+```xml
+<iPopulationThreshold>75</iPopulationThreshold>
+...
+<Law>
+	<iRepealThreshold>51</iRepealThreshold>
+	<GameOptions>
+		<GameOptionType>GAMEOPTION_NO_CITY_RAZING</GameOptionType>
+	</GameOptions>
+	<bNoNewWars>1</bNoNewWars>
+</Law>
+```
+
+#### The International Congress (DIPLOVOTE_CONGRESS)
+
+`CIV4VoteSourceInfos.xml` has a third vote source, the International Congress (a session every 10 turns). To use it, write `DIPLOVOTE_CONGRESS` in the `DiploVoteType` of a building. No resolution of this vote source elects a Secretary General, so there is no election: the owner of the building is the chair. When the city of the building is captured, its new owner is the chair.
+
+`CIV4VoteInfo.xml` has nine laws for the congress. All of them need 51% of the votes by population (the Renunciation of War 75%), and 51% to be repealed. Without a building of the congress in the game, they do nothing.
+
+| Law | Effect |
+|---|---|
+| `VOTE_LAW_FREE_SEAS` (Freedom of the Seas) | `bFreeSeas` and `bFreeTrade` |
+| `VOTE_LAW_NO_RAZING` (Protection of Cities) | `GAMEOPTION_NO_CITY_RAZING` |
+| `VOTE_LAW_NO_TECH_BROKERING` (Protection of Inventions) | `GAMEOPTION_NO_TECH_BROKERING`. Technologies acquired before the law can still be traded. |
+| `VOTE_LAW_NO_CITY_FLIPPING` (Territorial Integrity) | `GAMEOPTION_NO_CITY_FLIPPING` |
+| `VOTE_LAW_NO_NEW_WARS` (Renunciation of War) | `bNoNewWars` |
+| `VOTE_LAW_PERMANENT_ALLIANCES` (Collective Security) | `GAMEOPTION_PERMANENT_ALLIANCES` |
+| `VOTE_LAW_NO_NEW_VASSALS` (Ban on Vassalage) | `bNoNewVassals` |
+| `VOTE_LAW_NO_SPY_MISSIONS` (Ban on Espionage) | `bNoSpyMissions` |
+| `VOTE_LAW_NO_HIDDEN_NATIONALITY` (Ban on False Flags) | `bNoHiddenNationality` |
+
+A building for the congress. For `bPrereqMetAllCivs`, see [building-civ.md](building-civ.md).
+
+```xml
+<BuildingInfo>
+	<BuildingClass>BUILDINGCLASS_EXAMPLE_CONGRESS</BuildingClass>
+	<Type>BUILDING_EXAMPLE_CONGRESS</Type>
+	...
+	<PrereqOrTraits>
+		<TraitType>TRAIT_EXAMPLE_JURIST</TraitType>
+	</PrereqOrTraits>
+	<bPrereqMetAllCivs>1</bPrereqMetAllCivs>
+	...
+	<DiploVoteType>DIPLOVOTE_CONGRESS</DiploVoteType>
+	...
+</BuildingInfo>
 ```

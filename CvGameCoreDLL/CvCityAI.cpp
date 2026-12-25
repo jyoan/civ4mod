@@ -1877,6 +1877,7 @@ void CvCityAI::AI_chooseProduction()
 	int iNumSpies = (kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_SPY));
 	int iNeededSpies = iNumCitiesInArea / 3;
 	iNeededSpies += isCapital() ? 1 : 0;
+	iNeededSpies = (GC.getGameINLINE().isNoSpyMissions() ? 0 : iNeededSpies);	// Law/bNoSpyMissions of the votes (added by Trait Workshop)
 	if (iNumSpies < iNeededSpies)
 	{
 		if (GC.getGameINLINE().getSorenRandNum(100, "AI Train Spy") < 5 + 50 / (1 + iNumSpies))

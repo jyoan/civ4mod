@@ -3870,6 +3870,12 @@ void CvUnitAI::AI_spyMove()
 		return;
 	}
 
+	// BuyCity of the espionage missions (added by Trait Workshop; CvBuyCity.cpp)
+	if (AI_buyCitySpy(10))
+	{
+		return;
+	}
+
 	if (plot()->isOwned() && (plot()->getTeam() != getTeam()))
 	{
 		switch (kTeam.AI_getAttitude(plot()->getTeam()))

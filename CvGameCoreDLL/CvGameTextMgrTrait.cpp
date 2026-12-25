@@ -949,6 +949,32 @@ void CvGameTextMgr::parseTraitTerritoryEffects(CvWStringBuffer& szHelpString, Tr
 		appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_PEACE_TRIBUTE_WAR"));
 	}
 
+	// JustWar (added by Trait Workshop)
+	if (kTrait.isJustWar())
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_JUST_WAR"));
+		if (kTrait.isJustWarDefense())
+		{
+			appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_JUST_WAR_DEFENSE"));
+		}
+		if (kTrait.isJustWarRecovery())
+		{
+			appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_JUST_WAR_RECOVERY"));
+		}
+		if (kTrait.isJustWarPunishment())
+		{
+			appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_JUST_WAR_PUNISHMENT"));
+		}
+		if (kTrait.isJustWarNoWarWeariness())
+		{
+			appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_JUST_WAR_NO_WAR_WEARINESS"));
+		}
+		if (kTrait.isJustWarNoAttitudePenalty())
+		{
+			appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_JUST_WAR_NO_ATTITUDE_PENALTY"));
+		}
+	}
+
 	// bBarbarianAlly (added by Trait Workshop)
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_BARBARIAN_ALLY", kTrait.isBarbarianAlly());
 
@@ -2391,6 +2417,35 @@ static CvWString getEspionageMissionText(const CvEspionageMissionInfo& kMission)
 	return szMission;
 }
 
+// BuyCity of an espionage mission for the trait help: "Bribe City: ..." (added by Trait Workshop)
+static void appendBuyCityLines(CvWStringBuffer& szHelpString, const CvEspionageMissionInfo& kMission)
+{
+	if (kMission.getBuyCityCostFactor() <= 0)
+	{
+		return;
+	}
+
+	if (kMission.isBuyCityArmy())
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_BUY_CITY_ARMY", kMission.getTextKeyWide()));
+	}
+
+	if (kMission.isBuyCityNoCapital())
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_BUY_CITY_NO_CAPITAL", kMission.getTextKeyWide()));
+	}
+
+	if (kMission.getBuyCityCostPerPopulation() != 0)
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_BUY_CITY_COST_POPULATION", kMission.getTextKeyWide(), kMission.getBuyCityCostPerPopulation()));
+	}
+
+	if (kMission.getBuyCityCostPerDefender() != 0)
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_BUY_CITY_COST_DEFENDER", kMission.getTextKeyWide(), kMission.getBuyCityCostPerDefender()));
+	}
+}
+
 // The part of the trait help for PrereqOrTraits and DisableTraits of the espionage missions and PrereqOrTraits of the
 // processes (added by Trait Workshop)
 void CvGameTextMgr::parseTraitEspionageMissions(CvWStringBuffer& szHelpString, TraitTypes eTrait)
@@ -2433,6 +2488,13 @@ void CvGameTextMgr::parseTraitEspionageMissions(CvWStringBuffer& szHelpString, T
 			szTempBuffer.Format(L"%s  %s", NEWLINE, gDLL->getText("TXT_KEY_TRAIT_ENABLED_ESPIONAGE_MISSIONS").c_str());
 			setListHelp(szHelpString, szTempBuffer.GetCString(), getEspionageMissionText(kMission).GetCString(), L", ", bFirst);
 			bFirst = false;
+		}
+	}
+	for (iI = 0; iI < GC.getNumEspionageMissionInfos(); iI++)
+	{
+		if (isTypeInList(GC.getEspionageMissionInfo((EspionageMissionTypes)iI).getPrereqOrTraitsVector(), eTrait))
+		{
+			appendBuyCityLines(szHelpString, GC.getEspionageMissionInfo((EspionageMissionTypes)iI));
 		}
 	}
 

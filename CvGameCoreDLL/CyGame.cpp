@@ -13,6 +13,7 @@
 #include "CyReplayInfo.h"
 #include "CvReplayInfo.h"
 #include "CyPlot.h"
+#include "CvGameTextMgr.h"
 
 CyGame::CyGame() : m_pGame(NULL)
 {
@@ -942,6 +943,60 @@ bool CyGame::isCorporationInGame(int /*CorporationTypes*/ eCorporation)
 		return false;
 	}
 	return m_pGame->isCorporationInGame((CorporationTypes)eCorporation);
+}
+
+// The laws, Law of the votes (added by Trait Workshop, CvLaws.cpp). isVotePassed says whether a law is in force
+bool CyGame::isLaw(int /*VoteTypes*/ eVote) const
+{
+	return (eVote >= 0 && eVote < GC.getNumVoteInfos() && GC.getVoteInfo((VoteTypes)eVote).isLaw());
+}
+
+std::wstring CyGame::getLawHelp(int /*VoteTypes*/ eVote) const
+{
+	CvWStringBuffer szBuffer;
+
+	if (isLaw(eVote))
+	{
+		GAMETEXT.setLawHelp(szBuffer, (VoteTypes)eVote);
+	}
+	return szBuffer.getCString();
+}
+
+bool CyGame::isFreeSeas() const
+{
+	return m_pGame ? m_pGame->isFreeSeas() : false;
+}
+
+bool CyGame::isNoNewWars() const
+{
+	return m_pGame ? m_pGame->isNoNewWars() : false;
+}
+
+bool CyGame::isNoNewVassals() const
+{
+	return m_pGame ? m_pGame->isNoNewVassals() : false;
+}
+
+bool CyGame::isNoSpyMissions() const
+{
+	return m_pGame ? m_pGame->isNoSpyMissions() : false;
+}
+
+bool CyGame::isNoHiddenNationality() const
+{
+	return m_pGame ? m_pGame->isNoHiddenNationality() : false;
+}
+
+// Somebody has the building or can have its PrereqOrTraits (added by Trait Workshop)
+bool CyGame::isBuildingInGame(int /*BuildingTypes*/ eBuilding) const
+{
+	return (m_pGame != NULL && eBuilding >= 0 && eBuilding < GC.getNumBuildingInfos() && m_pGame->isBuildingInGame((BuildingTypes)eBuilding));
+}
+
+// A building of the vote source can appear in this game (added by Trait Workshop)
+bool CyGame::isVoteSourceInGame(int /*VoteSourceTypes*/ eVoteSource) const
+{
+	return (m_pGame != NULL && eVoteSource >= 0 && eVoteSource < GC.getNumVoteSourceInfos() && m_pGame->isVoteSourceInGame((VoteSourceTypes)eVoteSource));
 }
 
 void CyGame::setHeadquarters(int /*CorporationTypes*/ eIndex, CyCity* pNewValue, bool bAnnounce)

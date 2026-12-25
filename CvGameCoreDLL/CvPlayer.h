@@ -536,6 +536,15 @@ public:
 	void endTributes(TeamTypes eTeam);
 	void collectTribute(const CvTribute& kTribute);
 	void doTributes();
+	// JustWar of the traits (added by Trait Workshop, CvJustWar.cpp)
+	int calculateJustWarCauses(TeamTypes eTeam) const;		// Exposed to Python: the bits of JustWarTypes, also before a war
+	int getJustWarCauses(TeamTypes eTeam) const;			// of the war that goes on
+	bool isJustWar(TeamTypes eTeam) const;					// Exposed to Python: a war that goes on
+	int getJustWarCombatPercent(TeamTypes eTeam) const;	// Exposed to Python
+	CvWString getJustWarCausesText(TeamTypes eTeam) const;	// Exposed to Python
+	bool isNoWarWeariness(TeamTypes eTeam) const;
+	bool isNoWarDeclarationPenalty(TeamTypes eTeam) const;
+	void updateJustWars();
 	// FoodSharing of the traits (added by Trait Workshop, CvFoodSharing.cpp)
 	int getFoodSharingPercent() const;
 	int getFoodSharingCappedPercent() const;
@@ -902,6 +911,14 @@ public:
 	bool hasSmuggleMission() const;
 	BonusTypes getSmuggleBonus(EspionageMissionTypes eMission, PlayerTypes eTargetPlayer, const CvPlot* pPlot) const;
 	bool doSmuggleMission(EspionageMissionTypes eMission, PlayerTypes eTargetPlayer, const CvPlot* pPlot, CvWString& szTargetMessage);
+	// BuyCity of the espionage missions (added by Trait Workshop; CvBuyCity.cpp)
+	bool isBuyCityMissionOpen(EspionageMissionTypes eMission) const;
+	bool hasBuyCityMission() const;
+	CvUnit* getBuyCityUnit(const CvCity* pCity) const;
+	bool canBuyCity(EspionageMissionTypes eMission, const CvCity* pCity) const;
+	int countBuyCityDefenders(const CvCity* pCity) const;
+	int getBuyCityCostModifier(EspionageMissionTypes eMission, const CvCity* pCity) const;
+	void buyCity(EspionageMissionTypes eMission, CvCity* pCity, CvWString& szTargetMessage);
 	bool hasOwnBonus(BonusTypes eBonus) const;
 	int getSmuggledBonus(BonusTypes eBonus) const;	// Exposed to Python
 	void changeSmuggledBonus(BonusTypes eBonus, int iChange);
@@ -1562,6 +1579,7 @@ public:
 	void processVoteSourceBonus(VoteSourceTypes eVoteSource, bool bActive);
 	bool canDoResolution(VoteSourceTypes eVoteSource, const VoteSelectionSubData& kData) const;
 	bool canDefyResolution(VoteSourceTypes eVoteSource, const VoteSelectionSubData& kData) const;
+	int countHidingUnits() const;	// the units that hide their nationality or can do so by a spell (added by Trait Workshop, CvLaws.cpp)
 	void setDefiedResolution(VoteSourceTypes eVoteSource, const VoteSelectionSubData& kData);
 	void setEndorsedResolution(VoteSourceTypes eVoteSource, const VoteSelectionSubData& kData);
 	bool isFullMember(VoteSourceTypes eVoteSource) const;    // Exposed to Python
@@ -1745,6 +1763,7 @@ protected:
 	std::vector<CvHireWar> m_aHireWars;	// added by Trait Workshop: the contracts of HireWar of the traits (CvWarDiplomacy.cpp)
 	std::vector<CvMarriage> m_aMarriages;	// added by Trait Workshop: Marriage of the traits (CvMarriage.cpp)
 	std::vector<CvTribute> m_aTributes;	// added by Trait Workshop: PeaceTribute of the traits (CvTribute.cpp)
+	int m_aiJustWarCauses[MAX_TEAMS];	// added by Trait Workshop: JustWar of the traits, the causes of the wars that go on (CvJustWar.cpp)
 	int m_iNumUnitsKilled;		// added by Trait Workshop: iMinUnitsKilled of ConditionalFreeTraits
 	int m_iNumCitiesConquered;	// added by Trait Workshop: iMinCitiesConquered of ConditionalFreeTraits
 	int m_iRevolutionAnarchyTurns;	// added by Trait Workshop: anarchy turns from changes of civics or religion in this anarchy (iAnarchyGoldenAgePercent)

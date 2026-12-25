@@ -4976,6 +4976,26 @@
 			<bAIControl>1</bAIControl>
 			<Button>,Art/Interface/Buttons/Promotions/Flanking1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,6,3</Button>
 		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_TEST_JUST_WAR</Type>
+			<Description>TXT_KEY_PROMOTION_TEST_JUST_WAR</Description>
+			<ConditionalCombat>
+				<iJustWar>7</iJustWar>
+			</ConditionalCombat>
+			<Button>,Art/Interface/Buttons/Promotions/Combat1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,8,2</Button>
+		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_TEST_FACING</Type>
+			<Description>TXT_KEY_PROMOTION_TEST_FACING</Description>
+			<ConditionalCombat>
+				<Facing>
+					<iFrontPercent>53</iFrontPercent>
+					<iSidePercent>7</iSidePercent>
+					<iRearPercent>-47</iRearPercent>
+				</Facing>
+			</ConditionalCombat>
+			<Button>,Art/Interface/Buttons/Promotions/Combat1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,8,2</Button>
+		</PromotionInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<PromotionInfo>
 			<Type>PROMOTION_BUSHIDO</Type>

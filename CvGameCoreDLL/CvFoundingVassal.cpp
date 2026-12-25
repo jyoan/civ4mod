@@ -487,7 +487,7 @@ void CvPlayer::doFoundingVassal(CvCity* pCity)
 	iRange = std::max(1, kTrait.getFoundingVassalRange());
 	bVassalState = kTrait.isFoundingVassalState();
 
-	if (bVassalState && (GC.getGameINLINE().isOption(GAMEOPTION_NO_VASSAL_STATES) || GET_TEAM(getTeam()).isAVassal()))
+	if (bVassalState && (GC.getGameINLINE().isOption(GAMEOPTION_NO_VASSAL_STATES) || GC.getGameINLINE().isNoNewVassals() || GET_TEAM(getTeam()).isAVassal()))
 	{
 		return;
 	}
@@ -702,7 +702,7 @@ void CvPlayer::doFoundingOverlord(CvCity* pCity)
 
 	m_bFoundingOverlordDone = true;
 
-	if (GC.getGameINLINE().isOption(GAMEOPTION_NO_VASSAL_STATES) || GET_TEAM(getTeam()).isAVassal())
+	if (GC.getGameINLINE().isOption(GAMEOPTION_NO_VASSAL_STATES) || GC.getGameINLINE().isNoNewVassals() || GET_TEAM(getTeam()).isAVassal())
 	{
 		return;
 	}
@@ -809,6 +809,11 @@ void CvPlayer::checkIndependenceWar()
 		return;
 	}
 
+	if (GC.getGameINLINE().isNoNewWars())
+	{
+		return;	// Law/bNoNewWars of the votes (CvLaws.cpp): the war comes when the law is repealed
+	}
+
 	GET_TEAM(eOverlordTeam).declareWar(getTeam(), false, WARPLAN_TOTAL);
 }
 
@@ -822,6 +827,11 @@ bool CvPlayer::canDeclareIndependenceWar() const
 	int iLoop;
 
 	if (m_iIndependenceState != 1 || m_eFoundingOverlord == NO_PLAYER || !GET_PLAYER(m_eFoundingOverlord).isAlive())
+	{
+		return false;
+	}
+
+	if (GC.getGameINLINE().isNoNewWars())	// Law/bNoNewWars of the votes (CvLaws.cpp)
 	{
 		return false;
 	}
@@ -997,7 +1007,7 @@ bool CvPlayer::declareIndependence()
 	}
 
 	TeamTypes eMasterTeam = GET_PLAYER(m_eFoundingOverlord).getTeam();
-	if (!GET_TEAM(getTeam()).isVassal(eMasterTeam) || GET_TEAM(getTeam()).isAtWar(eMasterTeam))
+	if (!GET_TEAM(getTeam()).isVassal(eMasterTeam) || GET_TEAM(getTeam()).isAtWar(eMasterTeam) || GC.getGameINLINE().isNoNewWars())
 	{
 		return false;
 	}

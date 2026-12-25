@@ -457,6 +457,7 @@ public:
 	int getStrongerEnemyCombatModifier(PlayerTypes ePlayer) const;	// added by Trait Workshop: iStrongerEnemyCombatPercent of the promotions. Exposed to Python
 	int getFormerMasterCombatModifier(PlayerTypes ePlayer) const;	// added by Trait Workshop: iFormerMasterCombatPercent of the promotions. Exposed to Python
 	int getRevengeCombatModifier(PlayerTypes ePlayer) const;	// added by Trait Workshop: ConditionalCombat/iRevenge of the promotions. Exposed to Python
+	int getJustWarCombatModifier(PlayerTypes ePlayer) const;	// added by Trait Workshop: ConditionalCombat/iJustWar of the promotions (CvJustWar.cpp). Exposed to Python
 	int getTechGapCombatModifier(PlayerTypes ePlayer) const;	// added by Trait Workshop: ConditionalCombat/TechGap of the promotions. Exposed to Python
 	int getFlatlandCombatModifier(const CvPlot* pPlot) const;	// added by Trait Workshop: ConditionalCombat/iFlatland of the promotions, for a battle on pPlot
 	int getWithdrawalProbabilityAgainst(const CvPlot* pAttackedPlot) const;	// added by Trait Workshop: withdrawalProbability with ConditionalCombat/iFlatlandWithdrawal, for an attack on pAttackedPlot
@@ -468,8 +469,17 @@ public:
 	int getAnarchyCombatModifier() const;	// added by Trait Workshop: ConditionalCombat/iAnarchy of the promotions, now. Exposed to Python
 	int getGoldenAgeCombatModifier() const;	// added by Trait Workshop: ConditionalCombat/iGoldenAge of the promotions, now. Exposed to Python
 	int getEncirclementPercent(const CvPlot* pCenter, const CvPlot* pFront, int* piSide = NULL, int* piRear = NULL) const;	// added by Trait Workshop: Encirclement of the promotions. Exposed to Python
+	// ConditionalCombat/Facing of the promotions and COMMAND_TURN (added by Trait Workshop; CvFacing.cpp)
+	void updateFacingPromotions();
+	bool isFacingCombat() const;	// Exposed to Python
+	int getFacingPercent(FacingSideTypes eSide) const;
+	int getFacingCombatPercent(const CvPlot* pFrom, FacingSideTypes* peSide = NULL) const;	// Exposed to Python
+	void turnToAttacker(const CvPlot* pFrom);
+	bool canTurn(int iDirection, bool bTestVisible) const;
+	void turnTo(DirectionTypes eDirection);	// Exposed to Python
 	void doFeatureSpreads();	// added by Trait Workshop: FeatureSpreads of the promotions
 	bool isHiddenNationality() const;	// added by Trait Workshop: bHiddenNationality of the unit or of its promotions. Exposed to Python
+	bool isHidingUnit() const;	// added by Trait Workshop: the same, also while a law forbids it (CvLaws.cpp)
 	bool canEnterImpassablePlot(const CvPlot* pPlot, bool bTunnel = true) const;	// added by Trait Workshop
 	bool canUseTunnel(const CvPlot* pPlot) const;	// added by Trait Workshop: bTunnel of the improvements
 	bool isTunnelOnlyPlot(const CvPlot* pPlot) const;	// added by Trait Workshop: passable only through the tunnel
@@ -956,6 +966,10 @@ protected:
 	int m_iFreeEmbarkCount;	// added by Trait Workshop: promotions with bFreeEmbark (not saved)
 	int m_iBuildingCombatCount;	// added by Trait Workshop: promotions with BuildingCombatPercents (not saved)
 	int m_iEncirclementCount;	// added by Trait Workshop: promotions with Encirclement (not saved)
+	int m_iFacingCount;	// added by Trait Workshop: promotions with ConditionalCombat/Facing (not saved)
+	int m_iFacingFrontPercent;	// added by Trait Workshop: sums over the promotions (not saved)
+	int m_iFacingSidePercent;
+	int m_iFacingRearPercent;
 	int m_iBonusCombatCount;	// added by Trait Workshop: promotions with BonusCombatPercents (not saved)
 	int m_iAttackFromPlotCount;	// added by Trait Workshop: promotions with AttackFromTerrains or AttackFromFeatures (not saved)
 	int m_iWarWearinessCombatPercent;		// added by Trait Workshop: sum over the promotions (not saved)
@@ -963,6 +977,7 @@ protected:
 	int m_iStrongerEnemyCombatPercent;		// added by Trait Workshop: sum over the promotions (not saved)
 	int m_iFormerMasterCombatPercent;		// added by Trait Workshop: sum over the promotions (not saved)
 	int m_iRevengeCombatPercent;			// added by Trait Workshop: sum over the promotions (not saved)
+	int m_iJustWarCombatPercent;			// added by Trait Workshop: sum over the promotions (not saved)
 	int m_iDefenseCombatPercent;			// added by Trait Workshop: sum over the promotions (not saved)
 	int m_iTechGapPerTech;				// added by Trait Workshop: sum over the promotions (not saved)
 	int m_iTechGapPerTechCost;			// added by Trait Workshop: sum over the promotions (not saved)

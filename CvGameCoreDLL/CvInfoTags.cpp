@@ -599,6 +599,27 @@ bool CvPromotionInfo::isEncirclement() const
 	return (m_iEncirclementSidePercent != 0 || m_iEncirclementRearPercent != 0);
 }
 
+// ConditionalCombat/Facing (added by Trait Workshop): see CvUnit::getFacingCombatPercent (CvFacing.cpp)
+int CvPromotionInfo::getFacingFrontPercent() const
+{
+	return m_iFacingFrontPercent;
+}
+
+int CvPromotionInfo::getFacingSidePercent() const
+{
+	return m_iFacingSidePercent;
+}
+
+int CvPromotionInfo::getFacingRearPercent() const
+{
+	return m_iFacingRearPercent;
+}
+
+bool CvPromotionInfo::isFacing() const
+{
+	return (m_iFacingFrontPercent != 0 || m_iFacingSidePercent != 0 || m_iFacingRearPercent != 0);
+}
+
 // AttackFromTerrains (added by Trait Workshop): TERRAIN_HILL and TERRAIN_PEAK stand for hills and peaks (see CvUnit)
 int CvPromotionInfo::getAttackFromTerrainPercent(int iTerrain) const
 {
@@ -661,6 +682,12 @@ int CvPromotionInfo::getFormerMasterCombatPercent() const
 int CvPromotionInfo::getRevengeCombatPercent() const
 {
 	return m_iRevengeCombatPercent;
+}
+
+// ConditionalCombat/iJustWar (added by Trait Workshop): see CvUnit::getJustWarCombatModifier (CvJustWar.cpp)
+int CvPromotionInfo::getJustWarCombatPercent() const
+{
+	return m_iJustWarCombatPercent;
 }
 
 // ConditionalCombat/TechGap (added by Trait Workshop): see CvUnit::getTechGapCombatModifier
@@ -2017,6 +2044,12 @@ void readUpgradeAnywhereUnitCombats(CvXMLLoadUtility* pXML, bool** ppabUpgradeAn
 int CvBuildingInfo::getBaseFreeUnits() const
 {
 	return m_iBaseFreeUnits;
+}
+
+// bPrereqMetAllCivs (added by Trait Workshop): the owner has met every other living civilization (CvPlayer::canConstruct)
+bool CvBuildingInfo::isPrereqMetAllCivs() const
+{
+	return m_bPrereqMetAllCivs;
 }
 
 int CvBuildingInfo::getWorldWonderYieldChange(int i) const
@@ -3391,6 +3424,59 @@ bool CvVoteInfo::isCrusadeEndOnConversion() const
 	return m_bCrusadeEndOnConversion;
 }
 
+// Law (added by Trait Workshop): the vote is a law, in force for everybody until a vote repeals it (CvLaws.cpp)
+bool CvVoteInfo::isLaw() const
+{
+	return m_bLaw;
+}
+
+// Law/iRepealThreshold: the percent of the votes that repeals the law
+int CvVoteInfo::getLawRepealThreshold() const
+{
+	return m_iLawRepealThreshold;
+}
+
+// Law/GameOptions: the game options that are on while the law is in force (CvGame::isOption)
+int CvVoteInfo::getNumLawGameOptions() const
+{
+	return (int)m_aiLawGameOptions.size();
+}
+
+int CvVoteInfo::getLawGameOption(int i) const
+{
+	return (i > -1 && i < getNumLawGameOptions()) ? m_aiLawGameOptions[i] : -1;
+}
+
+// Law/bFreeSeas: the ships enter the waters of every civilization, not the ports (CvUnit::canEnterTerritory)
+bool CvVoteInfo::isLawFreeSeas() const
+{
+	return m_bLawFreeSeas;
+}
+
+// Law/bNoNewWars: nobody can declare war on a civilization; the wars that are on go on (CvTeam::canDeclareWar)
+bool CvVoteInfo::isLawNoNewWars() const
+{
+	return m_bLawNoNewWars;
+}
+
+// Law/bNoNewVassals: nobody can become a vassal, nor free colonies; the vassals stay (CvTeam::isVassalStateTrading)
+bool CvVoteInfo::isLawNoNewVassals() const
+{
+	return m_bLawNoNewVassals;
+}
+
+// Law/bNoSpyMissions: the spies do no missions (CvUnit::canEspionage)
+bool CvVoteInfo::isLawNoSpyMissions() const
+{
+	return m_bLawNoSpyMissions;
+}
+
+// Law/bNoHiddenNationality: no unit hides its nationality (CvUnit::isHiddenNationality)
+bool CvVoteInfo::isLawNoHiddenNationality() const
+{
+	return m_bLawNoHiddenNationality;
+}
+
 int CvVoteInfo::getNumPrereqOrTraits() const
 {
 	return (int)m_aiPrereqOrTraits.size();
@@ -3660,6 +3746,31 @@ bool CvEspionageMissionInfo::isSwitchNoReligion() const
 const std::vector<int>& CvEspionageMissionInfo::getSmuggleBonusesVector() const
 {
 	return m_aiSmuggleBonuses;
+}
+
+// BuyCity (added by Trait Workshop, CvBuyCity.cpp), for a mission with iBuyCityCostFactor. bNoCapital: not the capitals
+bool CvEspionageMissionInfo::isBuyCityNoCapital() const
+{
+	return m_bBuyCityNoCapital;
+}
+
+// BuyCity/bArmy: only in a war and with a land unit of the player next to the city. The strongest one marches in, and the enemies in
+// the city have to leave
+bool CvEspionageMissionInfo::isBuyCityArmy() const
+{
+	return m_bBuyCityArmy;
+}
+
+// BuyCity/iCostPerPopulation: % of the price for each citizen after the first
+int CvEspionageMissionInfo::getBuyCityCostPerPopulation() const
+{
+	return m_iBuyCityCostPerPopulation;
+}
+
+// BuyCity/iCostPerDefender: % of the price for each unit that defends the city
+int CvEspionageMissionInfo::getBuyCityCostPerDefender() const
+{
+	return m_iBuyCityCostPerDefender;
 }
 
 // The Python hooks and the Actions (added by Trait Workshop): CvInfoEvents.h has the events, CvCity::setHasReligion and CvPlayer::foundReligion run them

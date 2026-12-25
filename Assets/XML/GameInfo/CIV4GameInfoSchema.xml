@@ -198,9 +198,29 @@
 		<element type="TargetTraits" minOccurs="0"/>
 		<element type="bEndOnConversion" minOccurs="0"/>
 	</ElementType>
+	<ElementType name="iRepealThreshold" content="textOnly" dt:type="int"/>
+	<ElementType name="GameOptionType" content="textOnly"/>
+	<ElementType name="GameOptions" content="eltOnly">
+		<element type="GameOptionType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="bFreeSeas" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bNoNewWars" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bNoNewVassals" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bNoSpyMissions" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bNoHiddenNationality" content="textOnly" dt:type="boolean"/>
+	<ElementType name="Law" content="eltOnly">
+		<element type="iRepealThreshold" minOccurs="0"/>
+		<element type="GameOptions" minOccurs="0"/>
+		<element type="bFreeSeas" minOccurs="0"/>
+		<element type="bNoNewWars" minOccurs="0"/>
+		<element type="bNoNewVassals" minOccurs="0"/>
+		<element type="bNoSpyMissions" minOccurs="0"/>
+		<element type="bNoHiddenNationality" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="VoteInfo" content="eltOnly">
 		<element type="Type"/>
 		<element type="Description"/>
+		<element type="Help" minOccurs="0"/>
 		<element type="iPopulationThreshold"/>
 		<element type="bCityVoting"/>
 		<element type="bCivVoting"/>
@@ -219,6 +239,7 @@
 		<element type="bAssignCity"/>
 		<element type="Excommunication" minOccurs="0"/>
 		<element type="Crusade" minOccurs="0"/>
+		<element type="Law" minOccurs="0"/>
 		<element type="ForceCivics"/>
 		<element type="DiploVotes"/>
 		<element type="PrereqOrTraits" minOccurs="0"/>
@@ -1677,6 +1698,16 @@
 	<ElementType name="SmuggleBonuses" content="eltOnly">
 		<element type="BonusType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="bNoCapital" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bArmy" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iCostPerPopulation" content="textOnly" dt:type="int"/>
+	<ElementType name="iCostPerDefender" content="textOnly" dt:type="int"/>
+	<ElementType name="BuyCity" content="eltOnly">
+		<element type="bNoCapital" minOccurs="0"/>
+		<element type="bArmy" minOccurs="0"/>
+		<element type="iCostPerPopulation" minOccurs="0"/>
+		<element type="iCostPerDefender" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="EspionageMissionInfo" content="eltOnly">
 		<element type="Type"/>
 		<element type="Description"/>
@@ -1719,6 +1750,7 @@
 		<element type="bSwitchAnyReligion" minOccurs="0"/>
 		<element type="bSwitchNoReligion" minOccurs="0"/>
 		<element type="SmuggleBonuses" minOccurs="0"/>
+		<element type="BuyCity" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="EspionageMissionInfos" content="eltOnly">
 		<element type="EspionageMissionInfo" maxOccurs="*"/>

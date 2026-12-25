@@ -171,6 +171,7 @@ XML の Python の式（志向・建物・昇進・技術・社会制度・ユ�
 | 関数 | 意味 |
 |---|---|
 | `gainGold(pPlayer, iGold)` | 金（負で失う）。 |
+| `gainEspionagePoints(pPlayer, iPoints)`（v3） | 出会っている文明それぞれへの諜報ポイント（負で失う）。 |
 | `gainProduction(pCity, iProduction)` | 都市がいま作っているもの（ユニット・建物・プロジェクト）に生産を足す。作るものがないとき、富などの仕事のとき、`pCity.isNone()` のときは何もしない。 |
 | `gainImprovementProduction(pCity, iProduction)` | 伐採の生産と同じく都市に貯め、次の生産に生産の補正込みで足す（仕事をしている間も残る）。都市の生産の内訳に「施設の転換により」の行が出る。 |
 | `createUnits(pPlayer, 'UNITCLASS_X', iNum, pPlot)` | その文明のそのクラスのユニットを作る。 |

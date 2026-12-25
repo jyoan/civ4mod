@@ -226,7 +226,11 @@ void CvPromotionInfo::initTraitWorkshop()
 	m_iCombatGoldPerStrength = 0;
 	m_iFormerMasterCombatPercent = 0;
 	m_iRevengeCombatPercent = 0;
+	m_iJustWarCombatPercent = 0;
 	m_iDefenseCombatPercent = 0;
+	m_iFacingFrontPercent = 0;
+	m_iFacingSidePercent = 0;
+	m_iFacingRearPercent = 0;
 	m_iTechGapPerTech = 0;
 	m_iTechGapPerTechCost = 0;
 	m_iTechGapMaxPercent = 0;
@@ -443,6 +447,7 @@ void CvPromotionInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iStrongerEnemyCombatPercent, "iStrongerEnemy");
 		pXML->GetChildXmlValByName(&m_iFormerMasterCombatPercent, "iFormerMaster");
 		pXML->GetChildXmlValByName(&m_iRevengeCombatPercent, "iRevenge");
+		pXML->GetChildXmlValByName(&m_iJustWarCombatPercent, "iJustWar");
 		pXML->GetChildXmlValByName(&m_iDefenseCombatPercent, "iDefense");
 		pXML->GetChildXmlValByName(&m_iAnarchyCombatPercent, "iAnarchy");
 		pXML->GetChildXmlValByName(&m_iGoldenAgeCombatPercent, "iGoldenAge");
@@ -460,6 +465,14 @@ void CvPromotionInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 			pXML->GetChildXmlValByName(&m_iEncirclementSidePercent, "iSidePercent");
 			pXML->GetChildXmlValByName(&m_iEncirclementRearPercent, "iRearPercent");
 			pXML->GetChildXmlValByName(&m_iEncirclementMaxUnitsPerPlot, "iMaxUnitsPerPlot", -1);
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+		// Facing: iFrontPercent, iSidePercent, iRearPercent
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Facing"))
+		{
+			pXML->GetChildXmlValByName(&m_iFacingFrontPercent, "iFrontPercent");
+			pXML->GetChildXmlValByName(&m_iFacingSidePercent, "iSidePercent");
+			pXML->GetChildXmlValByName(&m_iFacingRearPercent, "iRearPercent");
 			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 		}
 			// TechGap: iPerTech, iPerTechCost, iMax
@@ -1080,11 +1093,29 @@ void CvPromotionInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFla
 		stream->Read(&m_iCoastalCombatPercent);
 		stream->Read(&m_bAIControl);
 	}
+
+	// uiFlag < 43: cache written before ConditionalCombat/iJustWar existed
+	m_iJustWarCombatPercent = 0;
+	if (uiFlag > 42)
+	{
+		stream->Read(&m_iJustWarCombatPercent);
+	}
+
+	// uiFlag < 44: cache written before ConditionalCombat/Facing existed
+	m_iFacingFrontPercent = 0;
+	m_iFacingSidePercent = 0;
+	m_iFacingRearPercent = 0;
+	if (uiFlag > 43)
+	{
+		stream->Read(&m_iFacingFrontPercent);
+		stream->Read(&m_iFacingSidePercent);
+		stream->Read(&m_iFacingRearPercent);
+	}
 }
 
 void CvPromotionInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag = 42;	// 42: ConditionalCombat/iCoastal and bAIControl, 41: LeaderType and iMaxPopulation in the Actions, 40: iFlatlandWithdrawal, 39: iBarbarianCombatPercent, iBarbarianCapturePercent and CapturePrereqTech, bOutmatched and bInvaded in the Actions, 38: iFlatlandCombatPercent, 37: iAIValue of the Actions, 36: iAIWeight, 35: CostCommercePercents, iExperiencePercent, iStealCount, bUpgradeToLoser, 34: iCombatPercentForeignTerritory, 33: CvUnitEvents (the Python hooks and the Actions), 32: Shipwreck, 31: ConditionalCombat/TechGap, 30: Construction, 29: iConqueredCityAttack, 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by Trait Workshop)
+	uint uiFlag = 44;	// 44: ConditionalCombat/Facing, 43: ConditionalCombat/iJustWar, 42: ConditionalCombat/iCoastal and bAIControl, 41: LeaderType and iMaxPopulation in the Actions, 40: iFlatlandWithdrawal, 39: iBarbarianCombatPercent, iBarbarianCapturePercent and CapturePrereqTech, bOutmatched and bInvaded in the Actions, 38: iFlatlandCombatPercent, 37: iAIValue of the Actions, 36: iAIWeight, 35: CostCommercePercents, iExperiencePercent, iStealCount, bUpgradeToLoser, 34: iCombatPercentForeignTerritory, 33: CvUnitEvents (the Python hooks and the Actions), 32: Shipwreck, 31: ConditionalCombat/TechGap, 30: Construction, 29: iConqueredCityAttack, 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(m_iExpireChance);
@@ -1212,6 +1243,10 @@ void CvPromotionInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	stream->Write(m_iFlatlandWithdrawal);
 	stream->Write(m_iCoastalCombatPercent);
 	stream->Write(m_bAIControl);
+	stream->Write(m_iJustWarCombatPercent);
+	stream->Write(m_iFacingFrontPercent);
+	stream->Write(m_iFacingSidePercent);
+	stream->Write(m_iFacingRearPercent);
 }
 
 // --- CvUnitInfo
@@ -1646,6 +1681,7 @@ void CvBuildingInfo::initTraitWorkshop()
 	m_bNewCityStateReligion = false;
 
 	m_iBaseFreeUnits = 0;	// added by Trait Workshop
+	m_bPrereqMetAllCivs = false;
 
 	m_piWorldWonderYieldChange = NULL;
 	m_piWorldWonderCommerceChange = NULL;
@@ -1741,6 +1777,7 @@ void CvBuildingInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iOccupationTimeModifier, "iOccupationTimeModifier");
 
 	pXML->GetChildXmlValByName(&m_iBaseFreeUnits, "iBaseFreeUnits");	// added by Trait Workshop
+	pXML->GetChildXmlValByName(&m_bPrereqMetAllCivs, "bPrereqMetAllCivs");	// added by Trait Workshop
 
 	// Per world wonder in the city / owned by the player (added by Trait Workshop)
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(),"WorldWonderYieldChanges"))
@@ -2074,11 +2111,18 @@ void CvBuildingInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag
 	{
 		m_aFeatureYieldChanges.clear();
 	}
+
+	// uiFlag < 25: cache written before bPrereqMetAllCivs existed (added by Trait Workshop)
+	m_bPrereqMetAllCivs = false;
+	if (uiFlag > 24)
+	{
+		stream->Read(&m_bPrereqMetAllCivs);
+	}
 }
 
 void CvBuildingInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag=24;	// 24: LeaderType and iMaxPopulation in the Actions, 23: bOutmatched and bInvaded in the Actions, 22: FeatureYieldChanges, 21: iAIValue of the Actions, 20: CvInfoEvents (the Python hooks and the Actions), 9: FreeTraits, 10: world wonder changes, 11: city prerequisites, 12: city radius prerequisites, 13: civic prerequisites, 14: building changes, 15: changes per population, 16: GlobalBuildingExtraCommerces, 17: changes per angry citizen and per unhealthiness, 18: Python hooks, 19: iBaseFreeUnits (added by Trait Workshop)
+	uint uiFlag=25;	// 25: bPrereqMetAllCivs, 24: LeaderType and iMaxPopulation in the Actions, 23: bOutmatched and bInvaded in the Actions, 22: FeatureYieldChanges, 21: iAIValue of the Actions, 20: CvInfoEvents (the Python hooks and the Actions), 9: FreeTraits, 10: world wonder changes, 11: city prerequisites, 12: city radius prerequisites, 13: civic prerequisites, 14: building changes, 15: changes per population, 16: GlobalBuildingExtraCommerces, 17: changes per angry citizen and per unhealthiness, 18: Python hooks, 19: iBaseFreeUnits (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(GC.getNumUnitCombatInfos(), m_pabUpgradeAnywhereUnitCombat);
@@ -2129,6 +2173,7 @@ void CvBuildingInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	stream->Write(m_iBaseFreeUnits);
 	m_kEvents.write(stream);
 	writeBuildingChanges(stream, m_aFeatureYieldChanges);
+	stream->Write(m_bPrereqMetAllCivs);
 }
 
 // --- CvCivilizationInfo
@@ -2904,6 +2949,13 @@ void CvVoteInfo::initTraitWorkshop()
 	m_bCrusadeSecretaryGeneralNoWar = false;
 	m_iCrusadeCooldownTurns = 0;
 	m_bCrusadeEndOnConversion = false;
+	m_bLaw = false;
+	m_iLawRepealThreshold = 0;
+	m_bLawFreeSeas = false;
+	m_bLawNoNewWars = false;
+	m_bLawNoNewVassals = false;
+	m_bLawNoSpyMissions = false;
+	m_bLawNoHiddenNationality = false;
 }
 
 void CvVoteInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
@@ -2940,6 +2992,20 @@ void CvVoteInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 		readTypeList(pXML, "CrusaderTraits", m_aiCrusaderTraits);
 		readTypeList(pXML, "TargetTraits", m_aiCrusadeTargetTraits);
 		pXML->GetChildXmlValByName(&m_bCrusadeEndOnConversion, "bEndOnConversion");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+	// Law (added by Trait Workshop; the game options are loaded before the votes). Without iRepealThreshold, as many votes repeal
+	// the law as make it
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Law"))
+	{
+		m_bLaw = true;
+		pXML->GetChildXmlValByName(&m_iLawRepealThreshold, "iRepealThreshold", m_iPopulationThreshold);
+		readTypeList(pXML, "GameOptions", m_aiLawGameOptions);
+		pXML->GetChildXmlValByName(&m_bLawFreeSeas, "bFreeSeas");
+		pXML->GetChildXmlValByName(&m_bLawNoNewWars, "bNoNewWars");
+		pXML->GetChildXmlValByName(&m_bLawNoNewVassals, "bNoNewVassals");
+		pXML->GetChildXmlValByName(&m_bLawNoSpyMissions, "bNoSpyMissions");
+		pXML->GetChildXmlValByName(&m_bLawNoHiddenNationality, "bNoHiddenNationality");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 	// PrereqOrTraits (added by Trait Workshop; the traits are loaded before the votes)
@@ -3038,6 +3104,10 @@ void CvEspionageMissionInfo::initTraitWorkshop()
 	m_bSwitchAnyCivic = false;
 	m_bSwitchAnyReligion = false;
 	m_bSwitchNoReligion = false;
+	m_bBuyCityNoCapital = false;
+	m_bBuyCityArmy = false;
+	m_iBuyCityCostPerPopulation = 0;
+	m_iBuyCityCostPerDefender = 0;
 }
 
 void CvEspionageMissionInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
@@ -3051,6 +3121,16 @@ void CvEspionageMissionInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bSwitchAnyReligion, "bSwitchAnyReligion");
 	pXML->GetChildXmlValByName(&m_bSwitchNoReligion, "bSwitchNoReligion");
 	readTypeList(pXML, "SmuggleBonuses", m_aiSmuggleBonuses);
+
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "BuyCity"))
+	{
+		pXML->GetChildXmlValByName(&m_bBuyCityNoCapital, "bNoCapital");
+		pXML->GetChildXmlValByName(&m_bBuyCityArmy, "bArmy");
+		pXML->GetChildXmlValByName(&m_iBuyCityCostPerPopulation, "iCostPerPopulation");
+		pXML->GetChildXmlValByName(&m_iBuyCityCostPerDefender, "iCostPerDefender");
+
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
 }
 
 

@@ -153,6 +153,15 @@ class CvVictoryScreen:
 				screen.setText(self.UN_MEMBERS_TAB_ID, "", u"<font=4>" + localText.getColorText("TXT_KEY_MEMBERS_TITLE", (), gc.getInfoTypeForString("COLOR_YELLOW")).upper() + "</font>", CvUtil.FONT_CENTER_JUSTIFY, xLink, self.Y_LINK, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 			xLink += self.DX_LINK
 
+	# Whether the votes of the building can win the game (added by Trait Workshop)
+	def isVictoryBuildingClass(self, iBuildingClass):
+		for i in range(gc.getNumBuildingInfos()):
+			if (gc.getBuildingInfo(i).getBuildingClassType() == iBuildingClass and gc.getBuildingInfo(i).getVoteSourceType() != -1):
+				for j in range(gc.getNumVoteInfos()):
+					if (gc.getVoteInfo(j).isVictory() and gc.getVoteInfo(j).isVoteSourceType(gc.getBuildingInfo(i).getVoteSourceType())):
+						return True
+		return False
+
 	def showVotingScreen(self):
 	
 		self.deleteAllWidgets()
@@ -163,7 +172,8 @@ class CvVictoryScreen:
 		aiVoteBuildingClass = []
 		for i in range(gc.getNumBuildingInfos()):
 			for j in range(gc.getNumVoteSourceInfos()):
-				if (gc.getBuildingInfo(i).getVoteSourceType() == j):								
+				# not a building that nobody can have, for want of a trait (added by Trait Workshop)
+				if (gc.getBuildingInfo(i).getVoteSourceType() == j and gc.getGame().isBuildingInGame(i)):								
 					iUNTeam = -1
 					bUnknown = true
 					for iLoopTeam in range(gc.getMAX_CIV_TEAMS()):
@@ -201,7 +211,10 @@ class CvVictoryScreen:
 				screen.setTableText(szTable, 1, iRow, localText.getText("TXT_KEY_VICTORY_SCREEN_NOT_BUILT", ()), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
 		for i in range(gc.getNumVoteSourceInfos()):
-			if (gc.getGame().canHaveSecretaryGeneral(i) and -1 != gc.getGame().getSecretaryGeneral(i)):
+			if (not gc.getGame().isVoteSourceInGame(i)):	# added by Trait Workshop
+				continue
+			# the chair of a congress is not elected, so canHaveSecretaryGeneral is not asked (changed by Trait Workshop)
+			if (-1 != gc.getGame().getSecretaryGeneral(i)):
 				iRow = screen.appendTableRow(szTable)
 				screen.setTableText(szTable, 0, iRow, gc.getVoteSourceInfo(i).getSecretaryGeneralText(), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 				screen.setTableText(szTable, 1, iRow, gc.getTeam(gc.getGame().getSecretaryGeneral(i)).getName(), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
@@ -255,13 +268,17 @@ class CvVictoryScreen:
 								iSecretaryGeneralVote = j
 								break
 				print iSecretaryGeneralVote
+				# a congress has no election of its chair: the votes for its laws (added by Trait Workshop)
+				for j in range(gc.getNumVoteInfos()):
+					if (-1 == iSecretaryGeneralVote and gc.getGame().isLaw(j) and gc.getVoteInfo(j).isVoteSourceType(i)):
+						iSecretaryGeneralVote = j
 								
 				for j in range(gc.getMAX_PLAYERS()):
 					if gc.getPlayer(j).isAlive() and not gc.getPlayer(j).isBarbarian() and gc.getTeam(iActiveTeam).isHasMet(gc.getPlayer(j).getTeam()):
 						szPlayerText = gc.getPlayer(j).getName()
 						if (-1 != iSecretaryGeneralVote):
 							szPlayerText += localText.getText("TXT_KEY_VICTORY_SCREEN_PLAYER_VOTES", (gc.getPlayer(j).getVotes(iSecretaryGeneralVote, i), )) 
-						if (gc.getGame().canHaveSecretaryGeneral(i) and gc.getGame().getSecretaryGeneral(i) == gc.getPlayer(j).getTeam()):
+						if (gc.getGame().getSecretaryGeneral(i) == gc.getPlayer(j).getTeam()):	# also the chair of a congress (changed by Trait Workshop)
 							iRow = screen.appendTableRow(szTable)
 							screen.setTableText(szTable, 0, iRow, szPlayerText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 							screen.setTableText(szTable, 1, iRow, gc.getVoteSourceInfo(i).getSecretaryGeneralText(), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
@@ -455,7 +472,8 @@ class CvVictoryScreen:
 		aiVoteBuildingClass = []
 		for i in range(gc.getNumBuildingInfos()):
 			for j in range(gc.getNumVoteSourceInfos()):
-				if (gc.getBuildingInfo(i).getVoteSourceType() == j):
+				# not a building that nobody can have, for want of a trait (added by Trait Workshop)
+				if (gc.getBuildingInfo(i).getVoteSourceType() == j and gc.getGame().isBuildingInGame(i)):
 					iUNTeam = -1
 					bUnknown = true 
 					for iLoopTeam in range(gc.getMAX_CIV_TEAMS()):
@@ -655,6 +673,8 @@ class CvVictoryScreen:
 						
 				if (victory.isDiploVote()):
 					for (iVoteBuildingClass, iUNTeam, bUnknown) in aiVoteBuildingClass:
+						if (not self.isVictoryBuildingClass(iVoteBuildingClass)):	# a congress only makes laws (added by Trait Workshop)
+							continue
 						iRow = screen.appendTableRow(szTable)
 						screen.setTableText(szTable, 0, iRow, localText.getText("TXT_KEY_VICTORY_SCREEN_ELECTION", (gc.getBuildingClassInfo(iVoteBuildingClass).getTextKey(), )), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 						if (iUNTeam != -1):

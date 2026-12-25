@@ -26,7 +26,7 @@ XML を書いたことがなくても大丈夫です。この 2 つから始め�
 | [trait-cities.md](trait-cities.md) | 都市の建設（1 都市チャレンジを含む）、都市圏、国境と文化、占領した都市、都市の建物。 |
 | [trait-territory.md](trait-territory.md) | 地域区分（新世界・海外・遠方）、地形と地形の特徴、移動、蛮族、資源の発見、開始位置。 |
 | [trait-religion.md](trait-religion.md) | 都市の宗教、宣教師、宗教の伝播、他国の文化による不満。 |
-| [trait-diplomacy.md](trait-diplomacy.md) | 他国の情報、接触前の諜報、AI の態度、交易（取引を含む）、属国、ユニットの貸与、バチカン宮殿と国連の決議（破門・十字軍）。 |
+| [trait-diplomacy.md](trait-diplomacy.md) | 他国の情報、接触前の諜報、AI の態度、交易（取引を含む）、属国、ユニットの貸与、大義のある戦争（正戦）、バチカン宮殿と国連の決議（破門・十字軍）、国際会議の法。 |
 | [trait-rules.md](trait-rules.md) | 社会制度、技術、陳腐化、固有ユニット、急ぎ、余った食料での生産、ランダムイベント、そのほかのゲームルール。 |
 | [actions.md](actions.md) | `Actions`: 志向・ユニット・昇進・建物・技術・社会制度・宗教・企業・プロジェクト・施設に、出来事の効果（都市を建設した、宣戦された、戦闘に勝った、1 歩進んだなど）を XML だけで書く方法。ユニットと昇進の Python のフックの一覧も。Python を書く前に、まずここを読んでください。 |
 | [trait-hooks.md](trait-hooks.md) | Python のフック（`PyOn...`）、`CvHookUtils.py` の共通関数、一時的な志向とカウンター、暦による偉人、条約圏、`ConditionalFreeTraits`。 |

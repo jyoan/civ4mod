@@ -1639,6 +1639,15 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 		aiAbsorbedBonus[iI] = pOldCity->getAbsorbedBonus((BonusTypes)iI);
 	}
 
+	// The players that gave the city away (JustWar/bRecovery of the traits, added by Trait Workshop)
+	std::vector<bool> abCededBy(MAX_PLAYERS, false);
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		abCededBy[iI] = pOldCity->isCededBy((PlayerTypes)iI);
+	}
+	abCededBy[eOldOwner] = bTrade;
+	abCededBy[getID()] = false;
+
 	for (iI = 0; iI < GC.getNumSpecialistInfos(); ++iI)
 	{
 		aeFreeSpecialists.push_back(pOldCity->getAddedFreeSpecialistCount((SpecialistTypes)iI));
@@ -1757,6 +1766,11 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 		{
 			pNewCity->changeAbsorbedBonus((BonusTypes)iI, aiAbsorbedBonus[iI]);	// added by Trait Workshop
 		}
+	}
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		pNewCity->setCededBy((PlayerTypes)iI, abCededBy[iI]);	// added by Trait Workshop
 	}
 
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
@@ -2025,6 +2039,8 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	{
 		GET_PLAYER(eOldOwner).updateConditionalTraits();
 	}
+
+	GC.getGameINLINE().updateJustWars();	// JustWar/bRecovery of the traits (added by Trait Workshop)
 
 	CvEventReporter::getInstance().cityAcquired(eOldOwner, getID(), pNewCity, bConquest, bTrade);
 	doTraitPythonHook(TRAIT_PYHOOK_CITY_ACQUIRED, CvTraitHookArgs().addCity(pNewCity).addInt(eOldOwner).addInt(bConquest).addInt(bTrade));	// PyOnCityAcquired (added by Trait Workshop)
@@ -2824,6 +2840,7 @@ void CvPlayer::doTurn()
 	doRandomBasicTraits();	// RandomBasicTraits of the traits (added by Trait Workshop)
 	doGainTraitsOnFriendly();	// GainTraitsOnFriendly of the traits (added by Trait Workshop)
 	updateAttitudeCombatCounts();	// AttitudeCombatPercents of the promotions (added by Trait Workshop)
+	GC.getGameINLINE().updateJustWars();	// JustWar of the traits (added by Trait Workshop)
 	doTraitPythonHook(TRAIT_PYHOOK_BEGIN_TURN);	// PyOnBeginTurn (added by Trait Workshop)
 	doCivicBeginTurnEvents();	// OnBeginTurn of the civics (added by Trait Workshop)
 	doEnemyAttrition();	// EnemyAttrition/iPercent of the traits (added by Trait Workshop)
@@ -5940,6 +5957,12 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 
 		// PrereqAndCivics and PrereqOrCivics (added by Trait Workshop)
 		if (!hasPrereqAndCivics(eBuilding) || !hasPrereqOrCivics(eBuilding))
+		{
+			return false;
+		}
+
+		// bPrereqMetAllCivs (added by Trait Workshop): a civilization that appears later does not stop the construction
+		if (!bContinue && GC.getBuildingInfo(eBuilding).isPrereqMetAllCivs() && !currentTeam.hasMetAllCivs())
 		{
 			return false;
 		}
@@ -9553,7 +9576,7 @@ void CvPlayer::updateWarWearinessPercentAnger()
 			CvTeam& kTeam = GET_TEAM((TeamTypes)iI);
 			if (kTeam.isAlive() && !kTeam.isMinorCiv())
 			{
-				if (kTeam.isAtWar(getTeam()))
+				if (kTeam.isAtWar(getTeam()) && !isNoWarWeariness((TeamTypes)iI))	// JustWar/bNoWarWeariness of the traits (added by Trait Workshop)
 				{
 					iNewWarWearinessPercentAnger += (GET_TEAM(getTeam()).getWarWeariness((TeamTypes)iI) * std::max(0, 100 + kTeam.getEnemyWarWearinessModifier())) / 10000;
 				}
@@ -14122,7 +14145,7 @@ int CvPlayer::getEspionageMissionBaseCost(EspionageMissionTypes eMission, Player
 	else if (kMission.getBuyCityCostFactor() > 0)
 	{
 		// Buy City
-		if (NULL != pCity)
+		if (NULL != pCity && canBuyCity(eMission, pCity))	// BuyCity (changed by Trait Workshop, CvBuyCity.cpp)
 		{
 			iMissionCost = iBaseMissionCost + (kMission.getBuyCityCostFactor() * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent()) / 10000;
 		}
@@ -14292,6 +14315,9 @@ int CvPlayer::getEspionageMissionCostModifier(EspionageMissionTypes eMission, Pl
 		iModifier /= 100;
 
 		iModifier *= 100 + pCity->getEspionageDefenseModifier();
+		iModifier /= 100;
+
+		iModifier *= getBuyCityCostModifier(eMission, pCity);	// BuyCity (added by Trait Workshop, CvBuyCity.cpp)
 		iModifier /= 100;
 	}
 
@@ -14566,7 +14592,7 @@ bool CvPlayer::doEspionageMission(EspionageMissionTypes eMission, PlayerTypes eT
 			if (NULL != pCity)
 			{
 				szBuffer = gDLL->getText("TXT_KEY_ESPIONAGE_TARGET_CITY_BOUGHT", pCity->getNameKey()).GetCString();
-				acquireCity(pCity, false, true, true);
+				buyCity(eMission, pCity, szBuffer);	// BuyCity (changed by Trait Workshop, CvBuyCity.cpp). BtS: acquireCity(pCity, false, true, true)
 
 				bSomethingHappened = true;
 			}
@@ -20194,7 +20220,7 @@ bool CvPlayer::canSplitEmpire() const
 {
 	int iLoopArea;
 
-	if (GC.getGameINLINE().isOption(GAMEOPTION_NO_VASSAL_STATES))
+	if (GC.getGameINLINE().isOption(GAMEOPTION_NO_VASSAL_STATES) || GC.getGameINLINE().isNoNewVassals())	// Law/bNoNewVassals of the votes (changed by Trait Workshop)
 	{
 		return false;
 	}
@@ -21083,8 +21109,8 @@ bool CvPlayer::canDefyResolution(VoteSourceTypes eVoteSource, const VoteSelectio
 		return false;
 	}
 
-	// Excommunication (added by Trait Workshop): cannot be defied
-	if (GC.getVoteInfo(kData.eVote).isExcommunicate())
+	// Excommunication and laws (added by Trait Workshop): cannot be defied
+	if (GC.getVoteInfo(kData.eVote).isExcommunicate() || GC.getVoteInfo(kData.eVote).isLaw())
 	{
 		return false;
 	}

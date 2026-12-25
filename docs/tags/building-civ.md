@@ -99,6 +99,17 @@
 - 説明文は `TXT_KEY_REQUIRES` + `TXT_KEY_AND` / `TXT_KEY_OR`（「必要条件: 原始部族社会 と 精霊崇拝」「必要条件: 世襲統治 または 検証用社会制度」。`CvGameTextMgr::buildPrereqCivicsString`。ペディアでは常に、ゲーム中は満たしていない条件だけ）。
 - キャッシュの形式: `CvBuildingInfo` `uiFlag=13`
 
+### `BuildingInfo/bPrereqMetAllCivs`
+
+- ファイル: `CIV4BuildingInfos.xml`（`PrereqOrCivics` の次）
+- 2026-12-25（平和宮）。生き残っているすべての文明に出会っていないと、建て始められない（`CvTeam::hasMetAllCivs`）。属国も数える。蛮族・小文明・滅びた文明は数えない。
+- 生産の一覧には灰色で出る（`CvPlayer::canConstruct` の `bTestVisible` の後で判定）。
+- 確かめるのは生産の列に入れるときだけ。建て始めてから新しい文明（独立した植民地など）が現れても、列から外れない。
+- 説明文: ペディアでは「存在するすべての文明との遭遇が必要」（`TXT_KEY_BUILDING_REQUIRES_MET_ALL_CIVS`）、ゲーム中は満たしていないときだけ「まだ出会っていない文明がある」（`TXT_KEY_BUILDING_HAVENT_MET_ALL_CIVS`）。まだ知らない文明の数や名前は出さない。
+- Python: `CvBuildingInfo.isPrereqMetAllCivs()`、`CyTeam.hasMetAllCivs()`
+- キャッシュの形式: `CvBuildingInfo` `uiFlag=25`
+- 検証: `BUILDING_TEST_CONGRESS`
+
 ### `BuildingInfo/TechChanges/Commerces`、`TechChanges/Yields`、`TechChanges/Happiness`、`TechChanges/Health`、`TechChanges/Specialists`
 
 - ファイル: `CIV4BuildingInfos.xml`

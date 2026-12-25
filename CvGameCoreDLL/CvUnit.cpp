@@ -1416,7 +1416,7 @@ void CvUnit::updateCombat(bool bQuick)
 
 			//rotate enemy to face us
 			newDirection = estimateDirection(pDefender->plot(), this->plot());
-			if (newDirection != NO_DIRECTION)
+			if (newDirection != NO_DIRECTION && !pDefender->isFacingCombat())	// changed by Trait Workshop: turnToAttacker after the combat
 			{
 				pDefender->setFacingDirection(newDirection);
 			}
@@ -1495,6 +1495,7 @@ void CvUnit::updateCombat(bool bQuick)
 			kBattle.setDamage(BATTLE_UNIT_DEFENDER, BATTLE_TIME_BEGIN, pDefender->getDamage());
 
 			resolveCombat(pDefender, pPlot, kBattle);
+			pDefender->turnToAttacker(plot());	// ConditionalCombat/Facing of the promotions (added by Trait Workshop; CvFacing.cpp)
 
 			if (!bVisible)
 			{
@@ -2201,6 +2202,13 @@ bool CvUnit::canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bT
 		}
 		break;
 
+	case COMMAND_TURN:
+		if (canTurn(iData1, bTestVisible))
+		{
+			return true;
+		}
+		break;
+
 	default:
 		FAssert(false);
 		break;
@@ -2299,6 +2307,11 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 			// Not sent as a command: CvGame::handleAction opens the popup, the choice comes as a ModNetMessage
 			break;
 
+		case COMMAND_TURN:
+			turnTo((DirectionTypes)iData1);
+			bCycle = true;
+			break;
+
 		default:
 			FAssert(false);
 			break;
@@ -2357,6 +2370,12 @@ bool CvUnit::canEnterTerritory(TeamTypes eTeam, bool bIgnoreRightOfPassage) cons
 	if (GET_TEAM(eTeam).hasPlayerCivicFlag(&CvCivicInfo::isClosedBorders))
 	{
 		return (alwaysInvisible() || isHiddenNationality() || GET_TEAM(getTeam()).isBarbarian());
+	}
+
+	// Law/bFreeSeas of the votes (added by Trait Workshop, CvLaws.cpp): the ships of everybody
+	if (getDomainType() == DOMAIN_SEA && GC.getGameINLINE().isFreeSeas())
+	{
+		return true;
 	}
 
 	if (isRivalTerritory())
@@ -6613,6 +6632,11 @@ bool CvUnit::canEspionage(const CvPlot* pPlot, bool bTestVisible) const
 
 	if (!bTestVisible)
 	{
+		if (GC.getGameINLINE().isNoSpyMissions())	// Law/bNoSpyMissions of the votes (added by Trait Workshop, CvLaws.cpp)
+		{
+			return false;
+		}
+
 		if (isMadeAttack())
 		{
 			return false;
@@ -8428,9 +8452,16 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 			// Encirclement of the promotions of this unit, the defender: its units around itself (added by Trait Workshop)
 			iTempModifier += getEncirclementPercent(pAttackedPlot, pAttacker->plot());
 
+			// ConditionalCombat/Facing of the promotions of this unit, the defender: the side it is attacked on (added by Trait Workshop)
+			iTempModifier += getFacingCombatPercent(pAttacker->plot());
+
 			// ConditionalCombat/iRevenge of the promotions of both units (added by Trait Workshop)
 			iTempModifier += getRevengeCombatModifier(pAttacker->getOwnerINLINE());
 			iTempModifier -= pAttacker->getRevengeCombatModifier(getOwnerINLINE());
+
+			// ConditionalCombat/iJustWar of the promotions of both units (added by Trait Workshop)
+			iTempModifier += getJustWarCombatModifier(pAttacker->getCombatOwner(getTeam(), pAttackedPlot));
+			iTempModifier -= pAttacker->getJustWarCombatModifier(getCombatOwner(pAttacker->getTeam(), pAttackedPlot));
 
 			// iWarWearinessCombatPercent and iStrongerEnemyCombatPercent of the promotions of both units (added by Trait Workshop)
 			iTempModifier += getWarWearinessCombatModifier(pAttacker->getOwnerINLINE());
@@ -11946,6 +11977,10 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue, bool bEvent)
 		m_iFreeEmbarkCount += (GC.getPromotionInfo(eIndex).isFreeEmbark() ? iChange : 0);
 		m_iBuildingCombatCount += (GC.getPromotionInfo(eIndex).isBuildingCombat() ? iChange : 0);
 		m_iEncirclementCount += (GC.getPromotionInfo(eIndex).isEncirclement() ? iChange : 0);
+		if (GC.getPromotionInfo(eIndex).isFacing())
+		{
+			updateFacingPromotions();
+		}
 		m_iBonusCombatCount += (GC.getPromotionInfo(eIndex).isBonusCombat() ? iChange : 0);
 		m_iAttackFromPlotCount += (GC.getPromotionInfo(eIndex).isAttackFromPlot() ? iChange : 0);
 		m_iWarWearinessCombatPercent += GC.getPromotionInfo(eIndex).getWarWearinessCombatPercent() * iChange;
@@ -11953,6 +11988,7 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue, bool bEvent)
 		m_iStrongerEnemyCombatPercent += GC.getPromotionInfo(eIndex).getStrongerEnemyCombatPercent() * iChange;
 		m_iFormerMasterCombatPercent += GC.getPromotionInfo(eIndex).getFormerMasterCombatPercent() * iChange;
 		m_iRevengeCombatPercent += GC.getPromotionInfo(eIndex).getRevengeCombatPercent() * iChange;
+		m_iJustWarCombatPercent += GC.getPromotionInfo(eIndex).getJustWarCombatPercent() * iChange;	// added by Trait Workshop
 		m_iDefenseCombatPercent += GC.getPromotionInfo(eIndex).getDefenseCombatPercent() * iChange;
 		m_iTechGapPerTech += GC.getPromotionInfo(eIndex).getTechGapPerTech() * iChange;
 		m_iTechGapPerTechCost += GC.getPromotionInfo(eIndex).getTechGapPerTechCost() * iChange;
@@ -13431,6 +13467,12 @@ bool CvUnit::isAlwaysHostile(const CvPlot* pPlot) const
 {
 	// A unit that hides its nationality is always hostile (added by Trait Workshop, as FFH2)
 	if (!m_pUnitInfo->isAlwaysHostile() && !isHiddenNationality())
+	{
+		return false;
+	}
+
+	// Law/bNoHiddenNationality of the votes (added by Trait Workshop, CvLaws.cpp): it can attack only the enemies
+	if (m_pUnitInfo->isHiddenNationality() && GC.getGameINLINE().isNoHiddenNationality())
 	{
 		return false;
 	}

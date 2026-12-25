@@ -669,6 +669,12 @@ bool CyTeam::isHasMet(int /*TeamTypes*/ eIndex)
 	return m_pTeam ? m_pTeam->isHasMet((TeamTypes)eIndex) : false;
 }
 
+// bPrereqMetAllCivs of the buildings (added by Trait Workshop)
+bool CyTeam::hasMetAllCivs()
+{
+	return m_pTeam ? m_pTeam->hasMetAllCivs() : false;
+}
+
 bool CyTeam::isAtWar(int /*TeamTypes*/ iIndex)
 {
 	if (iIndex == NO_TEAM) return false;
