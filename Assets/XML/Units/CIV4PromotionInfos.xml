@@ -5600,5 +5600,17 @@
 			</ConditionalCombat>
 			<Button>,Art/Interface/Buttons/Buildings/Courthouse.dds,Art/Interface/Buttons/Buildings_Atlas.dds,4,2</Button>
 		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_SARISSA</Type>
+			<Description>TXT_KEY_PROMOTION_SARISSA</Description>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<ConditionalCombat>
+				<Facing>
+					<iFrontPercent>50</iFrontPercent>
+					<iRearPercent>-50</iRearPercent>
+				</Facing>
+			</ConditionalCombat>
+			<Button>,Art/Interface/Buttons/Promotions/Formation.dds,Art/Interface/Buttons/Promotions_Atlas.dds,1,2</Button>
+		</PromotionInfo>
 	</PromotionInfos>
 </Civ4PromotionInfos>

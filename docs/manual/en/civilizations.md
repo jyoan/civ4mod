@@ -1,6 +1,6 @@
 # Civilizations and leaders
 
-Trait Workshop: Civilizations adds **10 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria and the Minoans) and 23 leaders to the 34 civilizations of BtS. It gives each of the 44 civilizations a **civilization trait** (two for Germany and Japan) and each of the 75 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
+Trait Workshop: Civilizations adds **10 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria and the Minoans) and 24 leaders to the 34 civilizations of BtS. It gives each of the 44 civilizations a **civilization trait** (two for Germany and Japan) and each of the 76 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
 
 - The help texts in the game (the screen where you choose the civilization and the leader, the Civilopedia, the text of the flag) have the exact numbers. Here are only the main points. The numbers may change with balance updates.
 - The game options No Civilization Traits and No Leader Traits turn off the civilization traits or the unique traits of the leaders (`misc.md`).
@@ -26,7 +26,7 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 | [Ethiopia](#ethiopia) | **Highland Kingdom**<br>Every city on a hill. Cities that are easy to defend, and fast religious buildings in hilly land. | Zara Yaqob: King of Faith |
 | [France](#france) | **Revolution**<br>Changing civics pays. The price of anarchy becomes a golden age, and the defense holds during it. | Louis XIV: Sun King<br>Napoleon: Grande Armee<br>De Gaulle: Resistance |
 | [Germany](#germany) | **Industrialization, Ruhr Industrial Region**<br>Strategic resources become industry, and railroads bring the production of the whole country together in one city. | Frederick: Miracle of the House of Brandenburg<br>Bismarck: Blood and Iron |
-| [Greece](#greece) | **Agora**<br>Specialist cities are one step stronger. Settling great people pays off better. | Alexander: Cosmopolitanism<br>Pericles: Age of Pericles |
+| [Greece](#greece) | **Agora**<br>Specialist cities are one step stronger. Settling great people pays off better. | Alexander: Cosmopolitanism<br>Pericles: Age of Pericles<br>Philip of Macedon (v3): Golden Donkey |
 | [Holy Rome](#holy-rome) | **Imperial Estates**<br>The only civilization that starts with a vassal. Play the emperor who holds the princes together. | Charlemagne: Twelve Paladins<br>Frederick II: Stupor Mundi |
 | [Inca](#inca) | **People of the Andes**<br>Peaks, which nobody uses, become tiles to work. The more mountainous the land, the better. | Huayna Capac: Qhapaq Nan<br>Pachacuti: Tawantinsuyu |
 | [India](#india) | **Many Faiths**<br>All religions are welcome. The more religions a city has, the richer it is. | Asoka: Edicts of Dhamma<br>Gandhi: Satyagraha |
@@ -263,6 +263,10 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 **Pericles** (Philosophical, Creative): **Age of Pericles** (`TRAIT_AGE_OF_PERICLES`)
 - Effect: golden ages +50% longer. During a golden age, +100% great person points and +25% culture; a great person (not a great general) born during a golden age extends it by 2 turns.
 - In short: golden ages that call more golden ages. Great people and golden ages feed each other into a long prosperity.
+
+**Philip of Macedon** (Aggressive, Financial; v3): **Golden Donkey** (`TRAIT_GOLDEN_DONKEY`)
+- Effect: a unique espionage mission buys a city of an enemy at war for espionage points, if one of your land units stands next to it (not a capital; the more people and defenders, the higher the price). Your strongest unit there marches in, the garrison has to leave, and the population and the buildings stay. Spearmen and pikemen get the promotion Sarissa: when they defend, +50% strength against attacks on their front (the 3 plots ahead) and -50% against attacks on their back (the 3 plots behind). The front is the direction of the last move, and the promotion has no effect in a city.
+- In short: a king who can storm the gate or buy it. The wall of pikes is as strong as your guess where the enemy comes from.
 
 ## Holy Rome
 

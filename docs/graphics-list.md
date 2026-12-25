@@ -859,3 +859,21 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | Grotius_Angry | 同じ絵で、眉を寄せ、口を結び、本を閉じて手で押さえている | 構図は変えない |
 | PROMOTION_JUST_WAR | a pair of golden scales hanging from the hilt of an upright steel sword, dark background | 裁判所のボタン（建物）と見分けられるように、剣をはっきりさせる |
 | BUILDING_PEACE_PALACE | the Peace Palace in The Hague, long red brick and sandstone palace with a tall slender clock tower on one side, steep slate roofs, formal garden in front | 塔が小さくても分かるようにする。国際連合（ガラスの高い板）と見分けられるように |
+
+## AH. フィリッポス2世（2026-12-25。未依頼）
+
+`civ-design` のギリシャの 3 人目の指導者の分。仕様と作り方は J・K と同じ。画像は `art-src/philip_macedon/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/philip_macedon/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Philip_Macedon_Happy.dds / Philip_Macedon_Angry.dds（指導者の一枚絵、2 枚） | `art-src/philip_macedon/handoff/Art/LeaderHeads/Philip_Macedon/` | アレクサンドロス（3D） | G の国王と同じ形式と手順 |
+| LEADER_PHILIP_MACEDON（ボタン） | `Buttons/LeaderHeads/` | アレクサンドロス | 縦に縮める前の一枚絵から作る |
+| PROMOTION_SARISSA（サリッサ） | `Buttons/Promotions/` | 密集隊形のボタン | 共通（昇進のボタン） |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| 指導者の一枚絵 | oil painting portrait of King Philip II of Macedon around 340 BC, sturdy bearded man in his early forties, curly dark hair and full beard, a scar across his blind right eye, simple gold wreath, bronze muscle cuirass under a purple cloak, a few gold coins in his open hand, half body, background of a rocky path up to a walled town with a laden donkey climbing it | ヴェルギナの象牙の小像を手がかりにする。ひげのない若いアレクサンドロス、兜をかぶったペリクレスと見分けられるように。フェリペ2世（スペイン）とは別人 |
+| Philip_Macedon_Angry | 同じ絵で、眉を寄せ、硬貨を握りしめている | 構図は変えない |
+| PROMOTION_SARISSA | a dense row of very long Macedonian pikes lowered to one side, bronze shields behind them | 密集隊形のボタンと見分けられるように、槍を長く、そろって同じ方向に向ける |

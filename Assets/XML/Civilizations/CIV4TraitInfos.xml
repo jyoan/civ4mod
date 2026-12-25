@@ -6359,5 +6359,24 @@
 				<bNoAttitudePenalty>1</bNoAttitudePenalty>
 			</JustWar>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_GOLDEN_DONKEY</Type>
+			<Description>TXT_KEY_TRAIT_GOLDEN_DONKEY</Description>
+			<ShortDescription>TXT_KEY_TRAIT_GOLDEN_DONKEY_SHORT</ShortDescription>
+			<FreePromotionSets>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_SARISSA</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<FreePromotionUnitClasses>
+						<UnitClassType>UNITCLASS_SPEARMAN</UnitClassType>
+						<UnitClassType>UNITCLASS_PIKEMAN</UnitClassType>
+					</FreePromotionUnitClasses>
+				</FreePromotionSet>
+			</FreePromotionSets>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>
