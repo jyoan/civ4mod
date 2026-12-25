@@ -5274,4 +5274,49 @@
 		<Spanish>[ICON_BULLET]%D1%% Attacked on the Back</Spanish>
 		<Japanese>[ICON_BULLET]&#32972;&#24460;&#12408;&#12398;&#25915;&#25731;: %D1%%</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HAPPY_MASTERS</Tag>
+		<English>+%d1_Change[ICON_HAPPY] from our Masters (Trait)</English>
+		<French>+%d1_Change[ICON_HAPPY] from our Masters (Trait)</French>
+		<German>+%d1_Change[ICON_HAPPY] from our Masters (Trait)</German>
+		<Italian>+%d1_Change[ICON_HAPPY] from our Masters (Trait)</Italian>
+		<Spanish>+%d1_Change[ICON_HAPPY] from our Masters (Trait)</Spanish>
+		<Japanese>[ICON_HAPPY]+%d1_Change:&#23447;&#20027;&#22269;&#65288;&#24535;&#21521;&#65289;&#12395;&#12424;&#12426;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HAPPY_CAPITAL_BUILDINGS</Tag>
+		<English>+%d1_Change[ICON_HAPPY] from the Buildings of the other Cities (Trait)</English>
+		<French>+%d1_Change[ICON_HAPPY] from the Buildings of the other Cities (Trait)</French>
+		<German>+%d1_Change[ICON_HAPPY] from the Buildings of the other Cities (Trait)</German>
+		<Italian>+%d1_Change[ICON_HAPPY] from the Buildings of the other Cities (Trait)</Italian>
+		<Spanish>+%d1_Change[ICON_HAPPY] from the Buildings of the other Cities (Trait)</Spanish>
+		<Japanese>[ICON_HAPPY]+%d1_Change:&#12411;&#12363;&#12398;&#37117;&#24066;&#12398;&#24314;&#36896;&#29289;&#65288;&#24535;&#21521;&#65289;&#12395;&#12424;&#12426;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_GOOD_HEALTH_FROM_MASTERS</Tag>
+		<English>%D1_Change[ICON_HEALTHY] from our Masters (Trait)</English>
+		<French>%D1_Change[ICON_HEALTHY] from our Masters (Trait)</French>
+		<German>%D1_Change[ICON_HEALTHY] from our Masters (Trait)</German>
+		<Italian>%D1_Change[ICON_HEALTHY] from our Masters (Trait)</Italian>
+		<Spanish>%D1_Change[ICON_HEALTHY] from our Masters (Trait)</Spanish>
+		<Japanese>&#23447;&#20027;&#22269;&#65288;&#24535;&#21521;&#65289;&#12395;&#12424;&#12426;[ICON_HEALTHY]%D1_Change</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_GOOD_HEALTH_FROM_CAPITAL_BUILDINGS</Tag>
+		<English>%D1_Change[ICON_HEALTHY] from the Buildings of the other Cities (Trait)</English>
+		<French>%D1_Change[ICON_HEALTHY] from the Buildings of the other Cities (Trait)</French>
+		<German>%D1_Change[ICON_HEALTHY] from the Buildings of the other Cities (Trait)</German>
+		<Italian>%D1_Change[ICON_HEALTHY] from the Buildings of the other Cities (Trait)</Italian>
+		<Spanish>%D1_Change[ICON_HEALTHY] from the Buildings of the other Cities (Trait)</Spanish>
+		<Japanese>&#12411;&#12363;&#12398;&#37117;&#24066;&#12398;&#24314;&#36896;&#29289;&#65288;&#24535;&#21521;&#65289;&#12395;&#12424;&#12426;[ICON_HEALTHY]%D1_Change</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_HELP_YIELD_TRAIT_MASTERS</Tag>
+		<English>[SPACE][SPACE][ICON_BULLET]Foreign trade of the masters (trait): %d1%F2</English>
+		<French>[SPACE][SPACE][ICON_BULLET]Foreign trade of the masters (trait): %d1%F2</French>
+		<German>[SPACE][SPACE][ICON_BULLET]Foreign trade of the masters (trait): %d1%F2</German>
+		<Italian>[SPACE][SPACE][ICON_BULLET]Foreign trade of the masters (trait): %d1%F2</Italian>
+		<Spanish>[SPACE][SPACE][ICON_BULLET]Foreign trade of the masters (trait): %d1%F2</Spanish>
+		<Japanese>[SPACE][SPACE][ICON_BULLET]&#23447;&#20027;&#22269;&#12398;&#22806;&#22269;&#20132;&#26131;&#65288;&#24535;&#21521;&#65289;: %F2%d1</Japanese>
+	</TEXT>
 </Civ4GameText>

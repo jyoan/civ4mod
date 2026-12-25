@@ -432,9 +432,9 @@
 | `SHIP_BLOCKADE_RANGE` | 3 | 1〜10 | 船の海上封鎖が届くマス数。 |
 | `MAX_CITY_DEFENSE_DAMAGE` | 100 | 0〜100 | 自国の都市の防御が、砲撃で失われる割合の上限（%）。0 なら砲撃されない。 |
 | `CITY_DEFENSE_DAMAGE_HEAL_RATE` | 5 | 0〜100 | 砲撃された自国の都市の防御の、1 ターンごとの回復（%）。 |
-| `GREAT_PEOPLE_THRESHOLD_INCREASE` | 50 | 0〜1000 | 偉人が 1 人生まれるごとに、次に必要なポイントが増える割合（%）。志向を持つ前に増えた分は変わらない。 |
+| `GREAT_PEOPLE_THRESHOLD_INCREASE` | 50 | 0〜1000 | 偉人が 1 人生まれるごとに、次に必要なポイントが増える割合（%）のうち、自分の分。チームの分（+50%）は別に足され、この定数では変わらない。志向を持つ前に増えた分は変わらない。 |
 | `GREAT_GENERALS_THRESHOLD` | 30 | 1〜10000 | 大将軍の誕生に必要な経験ポイントの基本値（ゲーム速度などの補正の前）。 |
-| `GREAT_GENERALS_THRESHOLD_INCREASE` | 50 | 0〜1000 | 大将軍が 1 人生まれるごとに、次に必要な経験ポイントが増える割合（%）。すでに増えた分は変わらない。 |
+| `GREAT_GENERALS_THRESHOLD_INCREASE` | 50 | 0〜1000 | 大将軍が 1 人生まれるごとに、次に必要な経験ポイントが増える割合（%）のうち、自分の分。チームの分（+50%）は別に足され、この定数では変わらない。すでに増えた分は変わらない。 |
 | `GOLDEN_AGE_UNITS_MULTIPLIER` | 1 | 0〜100 | 偉人で黄金時代を起こすたびに、次に必要な偉人が増える人数。0 ならいつも 1 人で起こせる。 |
 | `FOOD_CONSUMPTION_PER_POPULATION` | 2 | 1〜10 | 市民 1 人が食べる食料。 |
 | `CITY_GROWTH_MULTIPLIER` | 2 | 0〜100 | 都市の成長に必要な食料が、人口 1 ごとに増える量（ゲーム速度の補正の前）。元のゲームの必要量は 20 + 人口 × 2。 |
@@ -453,6 +453,7 @@
 - `SHIP_BLOCKADE_RANGE`: 封鎖されたタイルの数は保存されるので、志向を得る・失うときに、封鎖中の船の封鎖を元の範囲で解いてから、新しい範囲で始め直す（`CvPlayer::updateTraitRules`）。
 - `MAX_CITY_DEFENSE_DAMAGE`: 上限だけを変える。防御の計算（`getDefenseModifier`）の分母は元の値のまま。上限まで削れた都市は、砲撃できない（`CvCity::isBombardable`）。
 - `GREAT_PEOPLE_THRESHOLD_INCREASE`・`GREAT_GENERALS_THRESHOLD_INCREASE`: 偉人が生まれたときに足されて保存されるので、あとから志向を得ても、それまでの分は変わらない。
+- 同じ 2 つの定数には、対になる `GREAT_PEOPLE_THRESHOLD_INCREASE_TEAM`・`GREAT_GENERALS_THRESHOLD_INCREASE_TEAM`（どちらも 50）がある。BtS は偉人が 1 人生まれるごとに（`CvPlayer::createGreatPeople`）、生んだプレイヤーに元の定数を、そのプレイヤーを含むチーム全員に `_TEAM` の定数を足す。生んだプレイヤーの増え方は合計 +100% で、`RuleChanges` で減らせるのは半分の +50% まで。`_TEAM` はチーム全員に効くので、表に入れていない。どちらも、10 人目からは 2 倍、20 人目からは 3 倍の数が足される。
 - `MIN_REVOLUTION_TURNS`・`MIN_CONVERSION_TURNS`: 次に変えたときから効く。残りのターン数は変わらない。
 - `RIVER_ATTACK_MODIFIER` をプラスにしたときのボーナスは、渡河のペナルティを受けない昇進（上陸作戦など）のユニットには付かない（BtS が計算を飛ばすため）。
 - 開始地点の調整（`CvGame` の食料の調整）と、得点の最大人口の計算は、元の値のまま。

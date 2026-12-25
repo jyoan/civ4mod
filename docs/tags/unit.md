@@ -74,3 +74,8 @@
 - ユニットの説明（ペディア・生産の候補）に `TXT_KEY_UNIT_COST_GROWTH`（「作るたびにコストが 50% ずつ増える（複利）」）。
 - セーブ: `CvPlayer` `uiFlag=23`。キャッシュ: `CvUnitInfo` `uiFlag=8`。
 - Python: `CvUnitInfo.getCostGrowthPercent()`
+
+## AI: 交易任務を持つ船
+
+- 2026-12-25（ゲーム内は未確認）。BtS の AI は、交易任務（`iBaseTrade`・`iTradeMultiplier`）を陸の偉人でしか使わない。探索用の船（`UNITAI_EXPLORE_SEA`）が交易任務を持つときは、探索するものがなくなると、いちばん高く売れる外国の港へ行って任務を行う（`CvUnitAI::AI_shipTrade`。`CvMultipleMasters.cpp`）。得る金がユニットの生産コストより少なければ行わない。
+- 使うユニット（`civ-design`）: 進貢船（琉球）。

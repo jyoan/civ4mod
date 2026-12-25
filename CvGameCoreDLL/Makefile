@@ -124,6 +124,7 @@ OBJS = \
 	$(INTDIR)\CvMarriage.obj \
 	$(INTDIR)\CvMessageControl.obj \
 	$(INTDIR)\CvMessageData.obj \
+	$(INTDIR)\CvMultipleMasters.obj \
 	$(INTDIR)\CvOccupation.obj \
 	$(INTDIR)\CvPersonalUnion.obj \
 	$(INTDIR)\CvSeaCities.obj \

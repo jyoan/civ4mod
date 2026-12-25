@@ -1050,7 +1050,7 @@ void CvTeam::updateCommerce()
 }
 
 
-bool CvTeam::canChangeWarPeace(TeamTypes eTeam, bool bAllowVassal) const
+bool CvTeam::canChangeWarPeace(TeamTypes eTeam, bool bAllowVassal, bool bIgnoreMasters) const
 {
 	if (GC.getGameINLINE().isOption(GAMEOPTION_NO_CHANGING_WAR_PEACE))
 	{
@@ -1113,7 +1113,7 @@ bool CvTeam::canChangeWarPeace(TeamTypes eTeam, bool bAllowVassal) const
 	}
 
 	// FoundingOverlord of the traits (added by Trait Workshop): a vassal may still declare the war of independence on its master
-	if (isAVassal() && !canDeclareIndependenceWar(eTeam))
+	if (!bIgnoreMasters && isAVassal() && !canDeclareIndependenceWar(eTeam))
 	{
 		return false;
 	}
@@ -1561,7 +1561,8 @@ void CvTeam::declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan)
 			if (GET_TEAM((TeamTypes)iI).isAlive())
 			{
 				// not with a non-aggression pact with this team (added by Trait Workshop)
-				if (GET_TEAM((TeamTypes)iI).isDefensivePact(eTeam) && !GET_TEAM((TeamTypes)iI).isNonAggressionPact(getID()))
+				// nor a master of this team with it (MultipleMasters of the traits)
+				if (GET_TEAM((TeamTypes)iI).isDefensivePact(eTeam) && !GET_TEAM((TeamTypes)iI).isNonAggressionPact(getID()) && !isVassal((TeamTypes)iI))
 				{
 					bool bWasDefensivePactJoin = s_bDefensivePactJoin;	// added by Trait Workshop
 					s_bDefensivePactJoin = true;
@@ -1579,14 +1580,7 @@ void CvTeam::declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan)
 			{
 				if (GET_TEAM((TeamTypes)iI).isAlive())
 				{
-					if (GET_TEAM((TeamTypes)iI).isVassal(eTeam) || GET_TEAM(eTeam).isVassal((TeamTypes)iI))
-					{
-						declareWar((TeamTypes)iI, bNewDiplo, AI_getWarPlan(eTeam));
-					}
-					else if (GET_TEAM((TeamTypes)iI).isVassal(getID()) || isVassal((TeamTypes)iI))
-					{
-						GET_TEAM((TeamTypes)iI).declareWar(eTeam, bNewDiplo, WARPLAN_DOGPILE);
-					}
+					spreadWarToVassals((TeamTypes)iI, eTeam, bNewDiplo);	// a function for MultipleMasters of the traits (changed by Trait Workshop)
 				}
 			}
 		}
@@ -1735,14 +1729,7 @@ void CvTeam::makePeace(TeamTypes eTeam, bool bBumpUnits)
 			{
 				if (GET_TEAM((TeamTypes)iI).isAlive())
 				{
-					if (GET_TEAM((TeamTypes)iI).isVassal(eTeam))
-					{
-						GET_TEAM((TeamTypes)iI).makePeace(getID(), bBumpUnits);
-					}
-					else if (GET_TEAM((TeamTypes)iI).isVassal(getID()))
-					{
-						GET_TEAM((TeamTypes)iI).makePeace(eTeam, bBumpUnits);
-					}
+					spreadPeaceToVassals((TeamTypes)iI, eTeam, bBumpUnits);	// a function for MultipleMasters of the traits (changed by Trait Workshop)
 				}
 			}
 		}
@@ -4040,27 +4027,7 @@ void CvTeam::setVassal(TeamTypes eIndex, bool bNewValue, bool bCapitulated)
 							GET_TEAM(eIndex).meet((TeamTypes)iI, true);
 						}
 
-						// The side that declared the war is copied from the team whose war is joined (added by Trait Workshop)
-						if (GET_TEAM(eIndex).isAtWar((TeamTypes)iI))
-						{
-							if (!isAtWar((TeamTypes)iI))
-							{
-								declareWar(((TeamTypes)iI), false, WARPLAN_DOGPILE);
-								setWarDeclaration((TeamTypes)iI, GET_TEAM(eIndex).isWarDeclaredOn((TeamTypes)iI), GET_TEAM((TeamTypes)iI).isWarDeclaredOn(eIndex));
-							}
-						}
-						else if (isAtWar((TeamTypes)iI))
-						{
-							if (bCapitulated)
-							{
-								makePeace((TeamTypes)iI);
-							}
-							else
-							{
-								GET_TEAM(eIndex).declareWar((TeamTypes)iI, false, WARPLAN_DOGPILE);
-								GET_TEAM(eIndex).setWarDeclaration((TeamTypes)iI, isWarDeclaredOn((TeamTypes)iI), GET_TEAM((TeamTypes)iI).isWarDeclaredOn(getID()));
-							}
-						}
+						shareWarWithMaster((TeamTypes)iI, eIndex, bCapitulated);	// a function for MultipleMasters of the traits (changed by Trait Workshop)
 					}
 				}
 			}
@@ -4169,6 +4136,8 @@ void CvTeam::setVassal(TeamTypes eIndex, bool bNewValue, bool bCapitulated)
 			}
 
 			m_bCapitulated = false;
+
+			leaveMasterWars();	// MultipleMasters of the traits (added by Trait Workshop)
 		}
 
 		for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
@@ -4187,6 +4156,10 @@ void CvTeam::setVassal(TeamTypes eIndex, bool bNewValue, bool bCapitulated)
 			if (kLoopPlayer.isAlive() && (kLoopPlayer.getTeam() == getID() || kLoopPlayer.getTeam() == eIndex))
 			{
 				kLoopPlayer.updateConditionalTraits();
+			}
+			if (kLoopPlayer.isAlive() && kLoopPlayer.getTeam() == getID())
+			{
+				kLoopPlayer.updateMasterEffects();	// MultipleMasters of the traits (added by Trait Workshop)
 			}
 		}
 

@@ -838,6 +838,7 @@ int CvCity::getTraitYield(YieldTypes eIndex) const
 	iYield += getTraitCityTerrainYield(eIndex);
 	iYield += getCityEffectYield(eIndex);
 	iYield += getPopulationYield(eIndex);
+	iYield += getMasterTradeYield(eIndex);	// MultipleMasters of the traits
 
 	return iYield;
 }

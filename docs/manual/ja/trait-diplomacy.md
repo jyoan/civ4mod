@@ -333,6 +333,43 @@
 </VassalLoyalty>
 ```
 
+### TraitInfo/MultipleMasters（v3）
+
+同時に複数の国の属国になれるようにするノードです。属国になる側の志向に書きます。ノードを書けば有効で、中のタグはすべて省略できます。人間のプレイヤーが AI の属国になるには、`bHumanCanBeVassal` も書きます。
+
+| タグ | 意味 |
+|---|---|
+| `iMaxMasters` | 宗主国の数の上限。省略すると -1 で、制限なし。 |
+| `TechType` | 自分がこの技術を持っていれば、宗主国が封建制を知らなくても属国になれる。省略すると元のゲームと同じ。 |
+| `iTradeCommercePercent` | 各宗主国が外国との交易路から得る商業の、この % を首都の商業に足す。宗主国の商業は減らない。 |
+| `bNoUnhappiness` | 属国であることによる不満をなくす。 |
+| `iHappiness`、`iHealth` | 宗主国 1 か国ごとに、すべての都市に足す幸福と衛生（0 以上）。 |
+| `iMaxBonusMasters` | 商業・幸福・衛生で数える宗主国の数の上限。省略すると -1 で、制限なし。商業は多い国から数える。 |
+
+- 宗主国どうしの戦争には加わらず、両方の属国のままでいます。ほかの宗主国の属国との戦争にも加わりません。
+- それ以外の宗主国の戦争には、元のゲームと同じく加わります。そのとき、ほかの宗主国は巻き込まれません。
+- 自分が宣戦されると、すべての宗主国が参戦します。貢物を断ってある宗主国と戦争になると、残りの宗主国が味方で参戦します。
+- 宗主国の 1 つが講和しても、別の宗主国が戦争中なら、その戦争は続きます。どの宗主国も戦っていない戦争は終わります。
+- 宗主国が戦争している相手の属国には、戦争が終わるまでなれません。
+- 降伏による属国には使えません。降伏した国は、2 か国目の属国になれません。
+- 宗主国は自分の属国に宣戦できません。宗主国が多いほど攻められにくくなるので、強すぎるときは `iMaxMasters` か `iMaxBonusMasters` を書きます。
+- 宗主国が増えると、貢物の要求も増えます。`iTributeDemandTurns` で減らせます（すべての宗主国を合わせた間隔です）。
+- **AI:** この志向を持つ AI は、自分より強く、態度が悪くない文明に、遠くても属国になることを申し出ます。態度の基準は、指導者の `VassalRefuseAttitudeThreshold` です。
+- 説明文に、タグごとの行が出ます。
+- Python: `CvTraitInfo.isMultipleMasters()`・`getMaxMasters()`・`getMastersTech()`・`getMasterTradePercent()`・`isNoMasterUnhappiness()`・`getMasterHappiness()`・`getMasterHealth()`・`getMaxBonusMasters()`、`CyTeam.isMultipleMasters()`・`getNumMasters()`・`getMaxMasters()`・`canTakeMaster(eMaster)`・`isVassalNeutral(eTeam)`、`CyPlayer.getMasterHappiness()`・`getMasterHealth()`・`getMasterTradeCommerce()`。
+
+```xml
+<bHumanCanBeVassal>1</bHumanCanBeVassal>
+<MultipleMasters>
+	<TechType>TECH_WRITING</TechType>
+	<iTradeCommercePercent>25</iTradeCommercePercent>
+	<bNoUnhappiness>1</bNoUnhappiness>
+	<iHappiness>1</iHappiness>
+	<iHealth>1</iHealth>
+	<iMaxBonusMasters>3</iMaxBonusMasters>
+</MultipleMasters>
+```
+
 ### TraitInfo/Submission（v3）
 
 AI の降伏の条件を変えるノードです。元のゲームでは、AI が降伏するのは戦争中だけです。平和なときの属国化は、相手の態度で決まります。

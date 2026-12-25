@@ -2785,12 +2785,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RULE_GREAT_PEOPLE_THRESHOLD_INCREASE</Tag>
-		<English>[ICON_BULLET]Each great person raises the points needed for the next one by %d1%% (normally %d2%%)</English>
-		<French>[ICON_BULLET]Each great person raises the points needed for the next one by %d1%% (normally %d2%%)</French>
-		<German>[ICON_BULLET]Each great person raises the points needed for the next one by %d1%% (normally %d2%%)</German>
-		<Italian>[ICON_BULLET]Each great person raises the points needed for the next one by %d1%% (normally %d2%%)</Italian>
-		<Spanish>[ICON_BULLET]Each great person raises the points needed for the next one by %d1%% (normally %d2%%)</Spanish>
-		<Japanese>[ICON_BULLET]&#20553;&#20154;&#12364;1&#20154;&#29983;&#12414;&#12428;&#12427;&#12372;&#12392;&#12395;&#12289;&#27425;&#12395;&#24517;&#35201;&#12394;&#12509;&#12452;&#12531;&#12488;&#12364;&#22679;&#12360;&#12427;&#21106;&#21512;: %d1%%&#65288;&#36890;&#24120;%d2%%&#65289;</Japanese>
+		<English>[ICON_BULLET]Each great person raises the points needed for the next one by %d1%% (normally %d2%%), besides the share of the team</English>
+		<French>[ICON_BULLET]Each great person raises the points needed for the next one by %d1%% (normally %d2%%), besides the share of the team</French>
+		<German>[ICON_BULLET]Each great person raises the points needed for the next one by %d1%% (normally %d2%%), besides the share of the team</German>
+		<Italian>[ICON_BULLET]Each great person raises the points needed for the next one by %d1%% (normally %d2%%), besides the share of the team</Italian>
+		<Spanish>[ICON_BULLET]Each great person raises the points needed for the next one by %d1%% (normally %d2%%), besides the share of the team</Spanish>
+		<Japanese>[ICON_BULLET]&#20553;&#20154;&#12364;1&#20154;&#29983;&#12414;&#12428;&#12427;&#12372;&#12392;&#12395;&#12289;&#27425;&#12395;&#24517;&#35201;&#12394;&#12509;&#12452;&#12531;&#12488;&#12364;&#22679;&#12360;&#12427;&#21106;&#21512;: %d1%%&#65288;&#36890;&#24120;%d2%%&#12290;&#12481;&#12540;&#12512;&#12398;&#20998;&#12399;&#21029;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RULE_GREAT_GENERALS_THRESHOLD</Tag>
@@ -2803,12 +2803,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RULE_GREAT_GENERALS_THRESHOLD_INCREASE</Tag>
-		<English>[ICON_BULLET]Each Great General raises the experience needed for the next one by %d1%% (normally %d2%%)</English>
-		<French>[ICON_BULLET]Each Great General raises the experience needed for the next one by %d1%% (normally %d2%%)</French>
-		<German>[ICON_BULLET]Each Great General raises the experience needed for the next one by %d1%% (normally %d2%%)</German>
-		<Italian>[ICON_BULLET]Each Great General raises the experience needed for the next one by %d1%% (normally %d2%%)</Italian>
-		<Spanish>[ICON_BULLET]Each Great General raises the experience needed for the next one by %d1%% (normally %d2%%)</Spanish>
-		<Japanese>[ICON_BULLET]&#22823;&#23558;&#36557;&#12364;1&#20154;&#29983;&#12414;&#12428;&#12427;&#12372;&#12392;&#12395;&#12289;&#27425;&#12395;&#24517;&#35201;&#12394;&#32076;&#39443;&#12509;&#12452;&#12531;&#12488;&#12364;&#22679;&#12360;&#12427;&#21106;&#21512;: %d1%%&#65288;&#36890;&#24120;%d2%%&#65289;</Japanese>
+		<English>[ICON_BULLET]Each Great General raises the experience needed for the next one by %d1%% (normally %d2%%), besides the share of the team</English>
+		<French>[ICON_BULLET]Each Great General raises the experience needed for the next one by %d1%% (normally %d2%%), besides the share of the team</French>
+		<German>[ICON_BULLET]Each Great General raises the experience needed for the next one by %d1%% (normally %d2%%), besides the share of the team</German>
+		<Italian>[ICON_BULLET]Each Great General raises the experience needed for the next one by %d1%% (normally %d2%%), besides the share of the team</Italian>
+		<Spanish>[ICON_BULLET]Each Great General raises the experience needed for the next one by %d1%% (normally %d2%%), besides the share of the team</Spanish>
+		<Japanese>[ICON_BULLET]&#22823;&#23558;&#36557;&#12364;1&#20154;&#29983;&#12414;&#12428;&#12427;&#12372;&#12392;&#12395;&#12289;&#27425;&#12395;&#24517;&#35201;&#12394;&#32076;&#39443;&#12509;&#12452;&#12531;&#12488;&#12364;&#22679;&#12360;&#12427;&#21106;&#21512;: %d1%%&#65288;&#36890;&#24120;%d2%%&#12290;&#12481;&#12540;&#12512;&#12398;&#20998;&#12399;&#21029;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RULE_GOLDEN_AGE_UNITS_MULTIPLIER</Tag>
@@ -4438,5 +4438,104 @@
 		<Italian>[ICON_BULLET]%s1_Mission: cost %D2%% for each unit that defends the city</Italian>
 		<Spanish>[ICON_BULLET]%s1_Mission: cost %D2%% for each unit that defends the city</Spanish>
 		<Japanese>[ICON_BULLET]%s1_Mission: &#37117;&#24066;&#12434;&#23432;&#12427;&#12518;&#12491;&#12483;&#12488;1&#20307;&#12372;&#12392;&#12395;&#36027;&#29992;%D2%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MASTERS_ANY</Tag>
+		<English>[ICON_BULLET]Can be the vassal of any number of civilizations at the same time</English>
+		<French>[ICON_BULLET]Can be the vassal of any number of civilizations at the same time</French>
+		<German>[ICON_BULLET]Can be the vassal of any number of civilizations at the same time</German>
+		<Italian>[ICON_BULLET]Can be the vassal of any number of civilizations at the same time</Italian>
+		<Spanish>[ICON_BULLET]Can be the vassal of any number of civilizations at the same time</Spanish>
+		<Japanese>[ICON_BULLET]&#21516;&#26178;&#12395;&#20309;&#12363;&#22269;&#12398;&#23646;&#22269;&#12395;&#12418;&#12394;&#12428;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MASTERS_LIMIT</Tag>
+		<English>[ICON_BULLET]Can be the vassal of up to %d1 civilizations at the same time</English>
+		<French>[ICON_BULLET]Can be the vassal of up to %d1 civilizations at the same time</French>
+		<German>[ICON_BULLET]Can be the vassal of up to %d1 civilizations at the same time</German>
+		<Italian>[ICON_BULLET]Can be the vassal of up to %d1 civilizations at the same time</Italian>
+		<Spanish>[ICON_BULLET]Can be the vassal of up to %d1 civilizations at the same time</Spanish>
+		<Japanese>[ICON_BULLET]&#21516;&#26178;&#12395; %d1 &#12363;&#22269;&#12414;&#12391;&#12398;&#23646;&#22269;&#12395;&#12394;&#12428;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MASTERS_NEUTRAL</Tag>
+		<English>Stays out of a war between its masters, as the vassal of both</English>
+		<French>Stays out of a war between its masters, as the vassal of both</French>
+		<German>Stays out of a war between its masters, as the vassal of both</German>
+		<Italian>Stays out of a war between its masters, as the vassal of both</Italian>
+		<Spanish>Stays out of a war between its masters, as the vassal of both</Spanish>
+		<Japanese>&#23447;&#20027;&#22269;&#12393;&#12358;&#12375;&#12398;&#25126;&#20105;&#12395;&#12399;&#21152;&#12431;&#12425;&#12378;&#12289;&#20001;&#26041;&#12398;&#23646;&#22269;&#12398;&#12414;&#12414;&#12391;&#12356;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MASTERS_TECH</Tag>
+		<English>Can become a vassal once it knows %s1</English>
+		<French>Can become a vassal once it knows %s1</French>
+		<German>Can become a vassal once it knows %s1</German>
+		<Italian>Can become a vassal once it knows %s1</Italian>
+		<Spanish>Can become a vassal once it knows %s1</Spanish>
+		<Japanese>%s1&#12434;&#30693;&#12387;&#12390;&#12356;&#12428;&#12400;&#23646;&#22269;&#12395;&#12394;&#12428;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MASTERS_NO_UNHAPPINESS</Tag>
+		<English>No [ICON_UNHAPPY] from being a vassal</English>
+		<French>No [ICON_UNHAPPY] from being a vassal</French>
+		<German>No [ICON_UNHAPPY] from being a vassal</German>
+		<Italian>No [ICON_UNHAPPY] from being a vassal</Italian>
+		<Spanish>No [ICON_UNHAPPY] from being a vassal</Spanish>
+		<Japanese>&#23646;&#22269;&#12391;&#12354;&#12427;&#12371;&#12392;&#12395;&#12424;&#12427;[ICON_UNHAPPY]&#12394;&#12375;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MASTERS_HAPPINESS</Tag>
+		<English>[ICON_BULLET]%D1[ICON_HAPPY] in all cities for each master</English>
+		<French>[ICON_BULLET]%D1[ICON_HAPPY] in all cities for each master</French>
+		<German>[ICON_BULLET]%D1[ICON_HAPPY] in all cities for each master</German>
+		<Italian>[ICON_BULLET]%D1[ICON_HAPPY] in all cities for each master</Italian>
+		<Spanish>[ICON_BULLET]%D1[ICON_HAPPY] in all cities for each master</Spanish>
+		<Japanese>[ICON_BULLET]&#23447;&#20027;&#22269;1&#12363;&#22269;&#12372;&#12392;&#12395;&#12289;&#12377;&#12409;&#12390;&#12398;&#37117;&#24066;&#12391;[ICON_HAPPY]%D1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MASTERS_HEALTH</Tag>
+		<English>[ICON_BULLET]%D1[ICON_HEALTHY] in all cities for each master</English>
+		<French>[ICON_BULLET]%D1[ICON_HEALTHY] in all cities for each master</French>
+		<German>[ICON_BULLET]%D1[ICON_HEALTHY] in all cities for each master</German>
+		<Italian>[ICON_BULLET]%D1[ICON_HEALTHY] in all cities for each master</Italian>
+		<Spanish>[ICON_BULLET]%D1[ICON_HEALTHY] in all cities for each master</Spanish>
+		<Japanese>[ICON_BULLET]&#23447;&#20027;&#22269;1&#12363;&#22269;&#12372;&#12392;&#12395;&#12289;&#12377;&#12409;&#12390;&#12398;&#37117;&#24066;&#12391;[ICON_HEALTHY]%D1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MASTERS_TRADE</Tag>
+		<English>[ICON_BULLET]The capital gets %d1%% of the commerce that each master has from its foreign trade routes (the master loses nothing)</English>
+		<French>[ICON_BULLET]The capital gets %d1%% of the commerce that each master has from its foreign trade routes (the master loses nothing)</French>
+		<German>[ICON_BULLET]The capital gets %d1%% of the commerce that each master has from its foreign trade routes (the master loses nothing)</German>
+		<Italian>[ICON_BULLET]The capital gets %d1%% of the commerce that each master has from its foreign trade routes (the master loses nothing)</Italian>
+		<Spanish>[ICON_BULLET]The capital gets %d1%% of the commerce that each master has from its foreign trade routes (the master loses nothing)</Spanish>
+		<Japanese>[ICON_BULLET]&#21508;&#23447;&#20027;&#22269;&#12364;&#22806;&#22269;&#12392;&#12398;&#20132;&#26131;&#36335;&#12363;&#12425;&#24471;&#12427;&#21830;&#26989;&#12398;%d1%%&#12434;&#12289;&#39318;&#37117;&#12391;&#12418;&#24471;&#12427;&#65288;&#23447;&#20027;&#22269;&#12398;&#21830;&#26989;&#12399;&#28187;&#12425;&#12394;&#12356;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MASTERS_MAX_BONUS</Tag>
+		<English>At most %d1 [NUM1:master counts:masters count] for this</English>
+		<French>At most %d1 [NUM1:master counts:masters count] for this</French>
+		<German>At most %d1 [NUM1:master counts:masters count] for this</German>
+		<Italian>At most %d1 [NUM1:master counts:masters count] for this</Italian>
+		<Spanish>At most %d1 [NUM1:master counts:masters count] for this</Spanish>
+		<Japanese>&#25968;&#12360;&#12427;&#23447;&#20027;&#22269;&#12399; %d1 &#12363;&#22269;&#12414;&#12391;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CAPITAL_BUILDING</Tag>
+		<English>[ICON_BULLET]For each %s1 in the other cities, the capital gets %s2</English>
+		<French>[ICON_BULLET]For each %s1 in the other cities, the capital gets %s2</French>
+		<German>[ICON_BULLET]For each %s1 in the other cities, the capital gets %s2</German>
+		<Italian>[ICON_BULLET]For each %s1 in the other cities, the capital gets %s2</Italian>
+		<Spanish>[ICON_BULLET]For each %s1 in the other cities, the capital gets %s2</Spanish>
+		<Japanese>[ICON_BULLET]&#39318;&#37117;&#20197;&#22806;&#12398;&#37117;&#24066;&#12398;%s1&#12372;&#12392;&#12395;&#12289;&#39318;&#37117;&#12395;%s2</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CAPITAL_BUILDING_SPECIALIST</Tag>
+		<English>%D1 free [NUM1:specialist:specialists]</English>
+		<French>%D1 free [NUM1:specialist:specialists]</French>
+		<German>%D1 free [NUM1:specialist:specialists]</German>
+		<Italian>%D1 free [NUM1:specialist:specialists]</Italian>
+		<Spanish>%D1 free [NUM1:specialist:specialists]</Spanish>
+		<Japanese>&#28961;&#20767;&#12398;&#23554;&#38272;&#23478;%D1</Japanese>
 	</TEXT>
 </Civ4GameText>

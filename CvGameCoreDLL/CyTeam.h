@@ -176,6 +176,11 @@ public:
 	void assignVassal(int /*TeamTypes*/ eIndex, bool bSurrender);
 	void freeVassal(int /*TeamTypes*/ eIndex);
 	bool isVassalNoIndependence(int /*TeamTypes*/ eMaster);	// added by Trait Workshop
+	bool isMultipleMasters();	// added by Trait Workshop
+	int getNumMasters();	// added by Trait Workshop
+	int getMaxMasters();	// added by Trait Workshop
+	bool canTakeMaster(int /*TeamTypes*/ eMaster);	// added by Trait Workshop
+	bool isVassalNeutral(int /*TeamTypes*/ eTeam);	// added by Trait Workshop
 	bool isSubmissionBeforeWar();	// added by Trait Workshop
 	bool isDefensivePact(int /*TeamTypes*/ eIndex);
 	int getRouteChange(int /*RouteTypes*/ eIndex);

@@ -4611,6 +4611,11 @@ int CvCity::getVassalUnhappiness() const
 {
 	int iUnhappy = 0;
 
+	if (GET_PLAYER(getOwnerINLINE()).isNoMasterUnhappiness())	// MultipleMasters of the traits (added by Trait Workshop)
+	{
+		return 0;
+	}
+
 	for (int i = 0; i < MAX_TEAMS; i++)
 	{
 		if (getTeam() != i)
@@ -4698,6 +4703,7 @@ int CvCity::happyLevel() const
 	iHappiness += std::max(0, getTraitReligionHappiness());	// added by Trait Workshop
 	iHappiness += getTraitBonusHappiness(true);	// added by Trait Workshop
 	iHappiness += std::max(0, getCityEffectHappiness());	// added by Trait Workshop
+	iHappiness += std::max(0, getMasterAndCapitalHappiness());	// added by Trait Workshop
 	iHappiness += std::max(0, getReligionGoodHappiness());
 	iHappiness += std::max(0, getCommerceHappiness());
 	iHappiness += std::max(0, area()->getBuildingHappiness(getOwnerINLINE()));
@@ -4749,6 +4755,7 @@ int CvCity::totalFreeSpecialists() const
 		}
 
 		iCount += getTraitImprovementSpecialists();	// ImprovementSpecialistThresholds of the traits (added by Trait Workshop)
+		iCount += getCapitalBuildingSpecialists();	// CapitalBuildingEffects of the traits (added by Trait Workshop)
 
 		// iFreeSpecialist of the CityEffects of the traits (added by Trait Workshop): a negative one takes free specialists away, but no
 		// citizens
@@ -4859,6 +4866,7 @@ int CvCity::goodHealth() const
 	iTotalHealth += getTraitBonusHealth(true);
 	iTotalHealth += std::max(0, getTraitCommerceHealth());	// CommerceHealths of the traits (added by Trait Workshop)
 	iTotalHealth += std::max(0, getCityEffectHealth());	// iHealth of the CityEffects of the traits (added by Trait Workshop)
+	iTotalHealth += std::max(0, getMasterAndCapitalHealth());	// MultipleMasters and CapitalBuildingEffects of the traits (added by Trait Workshop)
 	iTotalHealth += std::max(0, getAqueductHealth());	// LongAqueduct/iHealthPerPlot of the traits (added by Trait Workshop)
 
 	iHealth = totalGoodBuildingHealth();

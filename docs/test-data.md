@@ -1170,6 +1170,25 @@
   - 態度がそれより悪い文明だけが持つ技術は得ない。
   - 次のターンに、また 1 つ得る。
 
+## `TRAIT_TEST_MULTIPLE_MASTERS`（検証用志向（複数の宗主国））・`CIVIC_TEST_MULTIPLE_MASTERS`
+
+- 2026-12-25。`MultipleMasters`（`iMaxMasters` 3・`TechType` 神秘主義・`iTradeCommercePercent` 50・`bNoUnhappiness` 1・`iHappiness` 1・`iHealth` 2・`iMaxBonusMasters` 2）と、`bHumanCanBeVassal`・`iTributeDemandTurns` 10 の確認用。社会制度（労働の区分）を採用している間だけ持つ（`FreeTraits`）。
+- 確認:
+  - 神秘主義があれば、封建制を知らない AI との取引にも「属国になる」が出る。1 か国目の属国になったあとも、ほかの AI との取引に出る。3 か国の属国になると出なくなる。
+  - 1 か国目で全都市の幸福 +1・衛生 +2、2 か国目で +2・+4、3 か国目では増えない。「他国の影響を減らさなければ」の不満は出ない。
+  - 首都の商業の内訳に「宗主国の外国交易（志向）」が出る。宗主国と交易路がつながると増える。
+  - 宗主国どうしが戦争になっても、どちらとも戦争にならず、取引の一覧に両方の属国の取引が残る。
+  - 宗主国がほかの国と戦争になると、自分も加わる。もう片方の宗主国は加わらない。その宗主国との取引を解消すると、その国との戦争が終わる（もう片方がその国と戦争していなければ）。
+  - 貢物の要求を断ると、その宗主国と戦争になり、残りの宗主国が味方で参戦する。
+
+## `TRAIT_TEST_CAPITAL_BUILDING`（検証用志向（首都への建造物の効果））・`CIVIC_TEST_CAPITAL_BUILDING`
+
+- 2026-12-25。`CapitalBuildingEffects`（兵舎: `iFreeSpecialist` 1・`iHappiness` 1・`iHealth` 2）の確認用。社会制度（宗教の区分）を採用している間だけ持つ（`FreeTraits`）。
+- 確認:
+  - 首都以外の都市に兵舎を 1 つ建てると、首都の無償の専門家が 1 人、幸福が 1、衛生が 2 増える。首都の兵舎は数えない。
+  - 兵舎のある都市を失うと、その分が減る。
+  - 遷都すると、新しい首都に移る。
+
 ## `TRAIT_TEST_RULE_CHANGES`（検証用志向（定数の変更））・`CIVIC_TEST_RULE_CHANGES`
 
 - 2026-12-25。`RuleChanges` の確認用。30 個の定数をすべて変える。社会制度（経済の区分）を採用している間だけ持つ（`FreeTraits`）。

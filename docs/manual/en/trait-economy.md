@@ -297,6 +297,33 @@ As with the corporations, the yields of a city grow with the number of copies of
 </ImprovementSpecialistThresholds>
 ```
 
+### TraitInfo/CapitalBuildingEffects (v3)
+
+A list of effects that the capital gets for each building of a class in the other cities.
+
+| Tag of `CapitalBuildingEffect` | Meaning |
+|---|---|
+| `BuildingClassType` | The class of the buildings to count (required). A unique building counts as its class. |
+| `iFreeSpecialist` | Free specialists in the capital (0 or more). |
+| `iHappiness`, `iHealth` | Happiness and health in the capital (0 or more). |
+
+- A building in the capital and an obsolete building do not count.
+- When the capital moves, the effects move with it.
+- **AI:** its other cities prefer the building.
+- The text shows a line for each item.
+- Python: `CvTraitInfo.getNumCapitalBuildingEffects()`, `getCapitalBuildingEffectClass(i)`, `getCapitalBuildingEffectSpecialist(i)`, `getCapitalBuildingEffectHappiness(i)`, `getCapitalBuildingEffectHealth(i)`.
+
+```xml
+<CapitalBuildingEffects>
+	<CapitalBuildingEffect>
+		<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
+		<iFreeSpecialist>1</iFreeSpecialist>
+		<iHappiness>1</iHappiness>
+		<iHealth>1</iHealth>
+	</CapitalBuildingEffect>
+</CapitalBuildingEffects>
+```
+
 ### TraitInfo/GreatPeopleClassRateModifiers
 
 - Value: a list of `<GreatPeopleClassRateModifier>` with `<UnitClassType>` and `<iGreatPeopleRateModifier>`.

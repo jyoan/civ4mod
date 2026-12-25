@@ -5419,6 +5419,16 @@ struct SpecialistGreatPeoplePoint
 	int iPoints;
 };
 
+// An item of CapitalBuildingEffects of the traits (added by Trait Workshop): what the capital gets for each building of the class in the
+// other cities of the player
+struct CapitalBuildingEffect
+{
+	int iBuildingClass;
+	int iFreeSpecialist;
+	int iHappiness;
+	int iHealth;
+};
+
 // An item of Hurrys of the traits (added by Trait Workshop): the player can hurry this way without the civic that allows it, for
 // the items the flags name (no flag: units and buildings; several flags: any of them), with the cost modifier and the
 // experience of a hurried unit
@@ -5687,6 +5697,21 @@ public:
 	bool isVassalLoyaltyAll() const;				// Exposed to Python: VassalLoyalty/bAllVassals (added by Trait Workshop)
 	bool isVassalNoIndependence() const;			// Exposed to Python: VassalLoyalty/bNoIndependence
 	int getVassalLoyaltyAttitude() const;			// Exposed to Python: VassalLoyalty/iAttitude
+	bool isMultipleMasters() const;					// Exposed to Python: MultipleMasters is there (added by Trait Workshop)
+	int getMaxMasters() const;						// Exposed to Python: MultipleMasters/iMaxMasters, -1 for no limit
+	int getMastersTech() const;						// Exposed to Python: MultipleMasters/TechType, NO_TECH when not set
+	int getMasterTradePercent() const;				// Exposed to Python: MultipleMasters/iTradeCommercePercent
+	bool isNoMasterUnhappiness() const;				// Exposed to Python: MultipleMasters/bNoUnhappiness
+	int getMasterHappiness() const;					// Exposed to Python: MultipleMasters/iHappiness
+	int getMasterHealth() const;					// Exposed to Python: MultipleMasters/iHealth
+	int getMaxBonusMasters() const;					// Exposed to Python: MultipleMasters/iMaxBonusMasters, -1 for no limit
+	int getNumCapitalBuildingEffects() const;		// Exposed to Python: CapitalBuildingEffects (added by Trait Workshop)
+	const CapitalBuildingEffect& getCapitalBuildingEffect(int i) const;
+	int getCapitalBuildingEffectClass(int i) const;			// Exposed to Python
+	int getCapitalBuildingEffectSpecialist(int i) const;	// Exposed to Python
+	int getCapitalBuildingEffectHappiness(int i) const;		// Exposed to Python
+	int getCapitalBuildingEffectHealth(int i) const;		// Exposed to Python
+	bool isAnyCapitalBuildingEffect() const;
 	bool isSubmissionBeforeWar() const;				// Exposed to Python: Submission/bBeforeWar (added by Trait Workshop)
 	int getSubmissionPowerModifier() const;			// Exposed to Python: Submission/iPowerModifier
 	bool isWonderReplica() const;					// Exposed to Python: WonderReplica is there (added by Trait Workshop)
@@ -6315,6 +6340,16 @@ protected:
 	bool m_bVassalLoyaltyAll;				// VassalLoyalty (added by Trait Workshop)
 	bool m_bVassalNoIndependence;
 	int m_iVassalLoyaltyAttitude;
+	bool m_bMultipleMasters;				// MultipleMasters (added by Trait Workshop)
+	int m_iMaxMasters;
+	int m_iMastersTech;
+	int m_iMasterTradePercent;
+	bool m_bNoMasterUnhappiness;
+	int m_iMasterHappiness;
+	int m_iMasterHealth;
+	int m_iMaxBonusMasters;
+	std::vector<CvString> m_aszCapitalBuildingClassTypes;	// CapitalBuildingEffects (added by Trait Workshop): strings until readPass3()
+	std::vector<CapitalBuildingEffect> m_aCapitalBuildingEffects;
 	bool m_bSubmissionBeforeWar;			// Submission (added by Trait Workshop)
 	int m_iSubmissionPowerModifier;
 	bool m_bWonderReplica;					// WonderReplica (added by Trait Workshop)

@@ -84,5 +84,8 @@ void CyPlayerPythonInterface3(python::class_<CyPlayer>& x)
 		.def("canSplitCity", &CyPlayer::canSplitCity, "bool (CyCity* pCity) - can grant independence to the city, with SplitEmpire/bSameArea of the traits (added by Trait Workshop)")
 		.def("splitEmpireCity", &CyPlayer::splitEmpireCity, "bool (CyCity* pCity) - grants independence to the city and the cities around it, when canSplitCity (added by Trait Workshop)")
 		.def("getLastStateReligion", &CyPlayer::getLastStateReligion, "int () - the state religion, also while the civics or a trait keep it from having an effect; -1 if none (added by Trait Workshop)")
+		.def("getMasterHappiness", &CyPlayer::getMasterHappiness, "int () - the happiness of every city from the masters (MultipleMasters of the traits, added by Trait Workshop)")
+		.def("getMasterHealth", &CyPlayer::getMasterHealth, "int () - the health of every city from the masters (MultipleMasters of the traits, added by Trait Workshop)")
+		.def("getMasterTradeCommerce", &CyPlayer::getMasterTradeCommerce, "int () - the commerce of the capital from the foreign trade of the masters (MultipleMasters of the traits, added by Trait Workshop)")
 		;
 }

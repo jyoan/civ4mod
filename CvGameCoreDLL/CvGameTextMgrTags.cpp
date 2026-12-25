@@ -1525,6 +1525,7 @@ void CvGameTextMgr::setBaseYieldBreakdownHelp(CvWStringBuffer &szBuffer, CvCity&
 	int iTraitWonders;
 	int iTraitCityTerrain;
 	int iTraitPopulation;
+	int iTraitMasters;
 	int iTraitOther;
 	int iTradeRoutes = 0;
 	int iCorporations = 0;
@@ -1568,7 +1569,8 @@ void CvGameTextMgr::setBaseYieldBreakdownHelp(CvWStringBuffer &szBuffer, CvCity&
 	iTraitWonders = GET_PLAYER(city.getOwnerINLINE()).getTraitWorldWonderYield(eYieldType) * city.getNumWorldWonders() + GET_PLAYER(city.getOwnerINLINE()).getTraitGlobalWorldWonderYield(eYieldType) * GET_PLAYER(city.getOwnerINLINE()).getNumWorldWonders();
 	iTraitCityTerrain = city.getTraitCityTerrainYield(eYieldType);
 	iTraitPopulation = city.getPopulationYield(eYieldType);
-	iTraitOther = iTraits - iTraitReligions - iTraitWonders - iTraitCityTerrain - iTraitPopulation;
+	iTraitMasters = city.getMasterTradeYield(eYieldType);
+	iTraitOther = iTraits - iTraitReligions - iTraitWonders - iTraitCityTerrain - iTraitPopulation - iTraitMasters;
 
 	iTradeRoutes = city.getTradeYield(eYieldType);
 	iCorporations = city.getCorporationYield(eYieldType);
@@ -1614,6 +1616,12 @@ void CvGameTextMgr::setBaseYieldBreakdownHelp(CvWStringBuffer &szBuffer, CvCity&
 	if (iTraitPopulation != 0)
 	{
 		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_YIELD_TRAIT_POPULATION", iTraitPopulation, info.getChar()));
+		szBuffer.append(NEWLINE);
+	}
+
+	if (iTraitMasters != 0)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_YIELD_TRAIT_MASTERS", iTraitMasters, info.getChar()));
 		szBuffer.append(NEWLINE);
 	}
 
@@ -2838,6 +2846,20 @@ void CvGameTextMgr::setGoodHealthHelpModSources(CvWStringBuffer& szBuffer, CvCit
 		szBuffer.append(NEWLINE);
 	}
 
+	// MultipleMasters and CapitalBuildingEffects of the traits (added by Trait Workshop)
+	iHealth = GET_PLAYER(city.getOwnerINLINE()).getMasterHealth();
+	if (iHealth > 0)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_GOOD_HEALTH_FROM_MASTERS", iHealth));
+		szBuffer.append(NEWLINE);
+	}
+	iHealth = city.getCapitalBuildingHealth();
+	if (iHealth > 0)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_GOOD_HEALTH_FROM_CAPITAL_BUILDINGS", iHealth));
+		szBuffer.append(NEWLINE);
+	}
+
 	// LongAqueduct/iHealthPerPlot of the traits (added by Trait Workshop)
 	iHealth = city.getAqueductHealth();
 	if (iHealth > 0)
@@ -2931,6 +2953,22 @@ void CvGameTextMgr::setHappyHelpModSources(CvWStringBuffer& szBuffer, CvCity& ci
 	{
 		iTotalHappy += iHappy;
 		szBuffer.append(gDLL->getText("TXT_KEY_HAPPY_CITY_EFFECTS", iHappy));
+		szBuffer.append(NEWLINE);
+	}
+
+	// MultipleMasters and CapitalBuildingEffects of the traits (added by Trait Workshop)
+	iHappy = GET_PLAYER(city.getOwnerINLINE()).getMasterHappiness();
+	if (iHappy > 0)
+	{
+		iTotalHappy += iHappy;
+		szBuffer.append(gDLL->getText("TXT_KEY_HAPPY_MASTERS", iHappy));
+		szBuffer.append(NEWLINE);
+	}
+	iHappy = city.getCapitalBuildingHappiness();
+	if (iHappy > 0)
+	{
+		iTotalHappy += iHappy;
+		szBuffer.append(gDLL->getText("TXT_KEY_HAPPY_CAPITAL_BUILDINGS", iHappy));
 		szBuffer.append(NEWLINE);
 	}
 }

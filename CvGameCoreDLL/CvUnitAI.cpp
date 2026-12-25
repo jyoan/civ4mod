@@ -4800,6 +4800,11 @@ void CvUnitAI::AI_exploreSeaMove()
 		}
 	}
 	
+	if (AI_shipTrade())	// before the ship is upgraded or disbanded (added by Trait Workshop)
+	{
+		return;
+	}
+
 	if (!isHuman())
 	{
 		if (AI_travelToUpgradeCity())

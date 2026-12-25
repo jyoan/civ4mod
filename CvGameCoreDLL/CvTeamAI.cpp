@@ -1565,7 +1565,8 @@ DenialTypes CvTeamAI::AI_vassalTrade(TeamTypes eTeam, int iPowerMultiplier, bool
 		CvTeam& kLoopTeam = GET_TEAM((TeamTypes)iLoopTeam);
 		if (kLoopTeam.isAlive() && iLoopTeam != getID() && iLoopTeam != kMasterTeam.getID())
 		{
-			if (!kLoopTeam.isAtWar(kMasterTeam.getID()) && kLoopTeam.isAtWar(getID()))
+			// The master does not join a war that this team has for another master (MultipleMasters, changed by Trait Workshop)
+			if (!kLoopTeam.isAtWar(kMasterTeam.getID()) && kLoopTeam.isAtWar(getID()) && !isMasterAtWar((TeamTypes)iLoopTeam))
 			{
 				if (kMasterTeam.isForcePeace((TeamTypes)iLoopTeam) || !kMasterTeam.canChangeWarPeace((TeamTypes)iLoopTeam))
 				{
@@ -1634,7 +1635,7 @@ DenialTypes CvTeamAI::AI_surrenderTrade(TeamTypes eTeam, int iPowerMultiplier, b
 		{
 			if (kLoopTeam.isAtWar(kMasterTeam.getID()) && !kLoopTeam.isAtWar(getID()))
 			{
-				if (isForcePeace((TeamTypes)iLoopTeam) || !canChangeWarPeace((TeamTypes)iLoopTeam))
+				if (isForcePeace((TeamTypes)iLoopTeam) || !canJoinMasterWar((TeamTypes)iLoopTeam))	// canChangeWarPeace in BtS (changed by Trait Workshop)
 				{
 					if (!kLoopTeam.isAVassal())
 					{
@@ -1642,7 +1643,7 @@ DenialTypes CvTeamAI::AI_surrenderTrade(TeamTypes eTeam, int iPowerMultiplier, b
 					}
 				}
 			}
-			else if (!kLoopTeam.isAtWar(kMasterTeam.getID()) && kLoopTeam.isAtWar(getID()))
+			else if (!kLoopTeam.isAtWar(kMasterTeam.getID()) && kLoopTeam.isAtWar(getID()) && !isMasterAtWar((TeamTypes)iLoopTeam))	// changed by Trait Workshop, as in AI_vassalTrade
 			{
 				if (!canChangeWarPeace((TeamTypes)iLoopTeam))
 				{
@@ -1658,6 +1659,12 @@ DenialTypes CvTeamAI::AI_surrenderTrade(TeamTypes eTeam, int iPowerMultiplier, b
 	if (isHuman())
 	{
 		return NO_DENIAL;
+	}
+
+	// MultipleMasters of the traits (added by Trait Workshop)
+	if (!bSubmission && !isAtWar(eTeam) && isMultipleMasters())
+	{
+		return AI_multipleMastersTrade(eTeam);
 	}
 
 	int iAttitudeModifier = 0;

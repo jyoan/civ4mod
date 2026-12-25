@@ -3370,6 +3370,35 @@
 				<iMaxPerTurn>1</iMaxPerTurn>
 			</TechShare>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_MULTIPLE_MASTERS</Type>
+			<Description>TXT_KEY_TRAIT_TEST_MULTIPLE_MASTERS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_MULTIPLE_MASTERS_SHORT</ShortDescription>
+			<bHumanCanBeVassal>1</bHumanCanBeVassal>
+			<MultipleMasters>
+				<iMaxMasters>3</iMaxMasters>
+				<TechType>TECH_MYSTICISM</TechType>
+				<iTradeCommercePercent>50</iTradeCommercePercent>
+				<bNoUnhappiness>1</bNoUnhappiness>
+				<iHappiness>1</iHappiness>
+				<iHealth>2</iHealth>
+				<iMaxBonusMasters>2</iMaxBonusMasters>
+			</MultipleMasters>
+			<iTributeDemandTurns>10</iTributeDemandTurns>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_CAPITAL_BUILDING</Type>
+			<Description>TXT_KEY_TRAIT_TEST_CAPITAL_BUILDING</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_CAPITAL_BUILDING_SHORT</ShortDescription>
+			<CapitalBuildingEffects>
+				<CapitalBuildingEffect>
+					<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
+					<iFreeSpecialist>1</iFreeSpecialist>
+					<iHappiness>1</iHappiness>
+					<iHealth>2</iHealth>
+				</CapitalBuildingEffect>
+			</CapitalBuildingEffects>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

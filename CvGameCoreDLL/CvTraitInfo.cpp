@@ -139,6 +139,14 @@ m_iSplitMaxColonies(-1),
 m_bVassalLoyaltyAll(false),
 m_bVassalNoIndependence(false),
 m_iVassalLoyaltyAttitude(0),
+m_bMultipleMasters(false),
+m_iMaxMasters(-1),
+m_iMastersTech(NO_TECH),
+m_iMasterTradePercent(0),
+m_bNoMasterUnhappiness(false),
+m_iMasterHappiness(0),
+m_iMasterHealth(0),
+m_iMaxBonusMasters(-1),
 m_bSubmissionBeforeWar(false),
 m_iSubmissionPowerModifier(0),
 m_bWonderReplica(false),
@@ -1215,6 +1223,86 @@ bool CvTraitInfo::isVassalNoIndependence() const
 int CvTraitInfo::getVassalLoyaltyAttitude() const
 {
 	return m_iVassalLoyaltyAttitude;
+}
+
+// MultipleMasters (added by Trait Workshop): the player can be the vassal of several teams at once, and gets something for each of them.
+// See CvMultipleMasters.cpp
+bool CvTraitInfo::isMultipleMasters() const
+{
+	return m_bMultipleMasters;
+}
+
+int CvTraitInfo::getMaxMasters() const
+{
+	return m_iMaxMasters;
+}
+
+int CvTraitInfo::getMastersTech() const
+{
+	return m_iMastersTech;
+}
+
+int CvTraitInfo::getMasterTradePercent() const
+{
+	return m_iMasterTradePercent;
+}
+
+bool CvTraitInfo::isNoMasterUnhappiness() const
+{
+	return m_bNoMasterUnhappiness;
+}
+
+int CvTraitInfo::getMasterHappiness() const
+{
+	return m_iMasterHappiness;
+}
+
+int CvTraitInfo::getMasterHealth() const
+{
+	return m_iMasterHealth;
+}
+
+int CvTraitInfo::getMaxBonusMasters() const
+{
+	return m_iMaxBonusMasters;
+}
+
+// CapitalBuildingEffects (added by Trait Workshop): the capital gets free specialists, happiness and health for each building of a class in
+// the other cities. See CvMultipleMasters.cpp
+int CvTraitInfo::getNumCapitalBuildingEffects() const
+{
+	return (int)m_aCapitalBuildingEffects.size();
+}
+
+const CapitalBuildingEffect& CvTraitInfo::getCapitalBuildingEffect(int i) const
+{
+	FAssertMsg(i >= 0 && i < getNumCapitalBuildingEffects(), "Index out of bounds");
+	return m_aCapitalBuildingEffects[i];
+}
+
+int CvTraitInfo::getCapitalBuildingEffectClass(int i) const
+{
+	return ((i >= 0 && i < getNumCapitalBuildingEffects()) ? m_aCapitalBuildingEffects[i].iBuildingClass : NO_BUILDINGCLASS);
+}
+
+int CvTraitInfo::getCapitalBuildingEffectSpecialist(int i) const
+{
+	return ((i >= 0 && i < getNumCapitalBuildingEffects()) ? m_aCapitalBuildingEffects[i].iFreeSpecialist : 0);
+}
+
+int CvTraitInfo::getCapitalBuildingEffectHappiness(int i) const
+{
+	return ((i >= 0 && i < getNumCapitalBuildingEffects()) ? m_aCapitalBuildingEffects[i].iHappiness : 0);
+}
+
+int CvTraitInfo::getCapitalBuildingEffectHealth(int i) const
+{
+	return ((i >= 0 && i < getNumCapitalBuildingEffects()) ? m_aCapitalBuildingEffects[i].iHealth : 0);
+}
+
+bool CvTraitInfo::isAnyCapitalBuildingEffect() const
+{
+	return !m_aCapitalBuildingEffects.empty();
 }
 
 // Submission (added by Trait Workshop): the AI can capitulate to the player in peace (bBeforeWar), and counts the power of the
@@ -4469,6 +4557,38 @@ static void readUniqueTypes(CvXMLLoadUtility* pXML, const TCHAR* szListTag, cons
 	}
 }
 
+// CapitalBuildingEffects (added by Trait Workshop): the building classes are loaded after the traits, so they stay strings until readPass3()
+static void readCapitalBuildingEffects(CvXMLLoadUtility* pXML, std::vector<CvString>& aszClasses, std::vector<CapitalBuildingEffect>& aEffects)
+{
+	CvString szClass;
+
+	aszClasses.clear();
+	aEffects.clear();
+
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CapitalBuildingEffects"))
+	{
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CapitalBuildingEffect"))
+		{
+			do
+			{
+				CapitalBuildingEffect kEffect;
+				kEffect.iBuildingClass = NO_BUILDINGCLASS;
+				pXML->GetChildXmlValByName(szClass, "BuildingClassType");
+				pXML->GetChildXmlValByName(&kEffect.iFreeSpecialist, "iFreeSpecialist", 0);
+				pXML->GetChildXmlValByName(&kEffect.iHappiness, "iHappiness", 0);
+				pXML->GetChildXmlValByName(&kEffect.iHealth, "iHealth", 0);
+				aszClasses.push_back(szClass);
+				aEffects.push_back(kEffect);
+			}
+			while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "CapitalBuildingEffect"));
+
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+}
+
 // The part of read() for the simple values of the mod (iWorkerSpeedModifier ... bBarbarianAlly) (added by Trait Workshop)
 void CvTraitInfo::readModValues(CvXMLLoadUtility* pXML)
 {
@@ -4896,6 +5016,31 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iVassalLoyaltyAttitude, "iAttitude");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
+
+	// MultipleMasters and CapitalBuildingEffects (CvMultipleMasters.cpp)
+	m_bMultipleMasters = false;
+	m_iMaxMasters = -1;
+	m_iMastersTech = NO_TECH;
+	m_iMasterTradePercent = 0;
+	m_bNoMasterUnhappiness = false;
+	m_iMasterHappiness = 0;
+	m_iMasterHealth = 0;
+	m_iMaxBonusMasters = -1;
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "MultipleMasters"))
+	{
+		m_bMultipleMasters = true;
+		pXML->GetChildXmlValByName(&m_iMaxMasters, "iMaxMasters", -1);
+		CvString szMastersTech;
+		pXML->GetChildXmlValByName(szMastersTech, "TechType");
+		m_iMastersTech = (szMastersTech.empty() ? NO_TECH : pXML->FindInInfoClass(szMastersTech));	// the techs are loaded before the traits
+		pXML->GetChildXmlValByName(&m_iMasterTradePercent, "iTradeCommercePercent");
+		pXML->GetChildXmlValByName(&m_bNoMasterUnhappiness, "bNoUnhappiness");
+		pXML->GetChildXmlValByName(&m_iMasterHappiness, "iHappiness");
+		pXML->GetChildXmlValByName(&m_iMasterHealth, "iHealth");
+		pXML->GetChildXmlValByName(&m_iMaxBonusMasters, "iMaxBonusMasters", -1);
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+	readCapitalBuildingEffects(pXML, m_aszCapitalBuildingClassTypes, m_aCapitalBuildingEffects);
 
 	// Submission (CvWarDiplomacy.cpp)
 	m_bSubmissionBeforeWar = false;
@@ -6786,6 +6931,19 @@ bool CvTraitInfo::readPass3()
 	}
 	m_aszSpecialBuildingProductionTypes.clear();
 	m_aiSpecialBuildingProductionValues.clear();
+
+	// CapitalBuildingEffects (added by Trait Workshop)
+	for (i = (int)m_aszCapitalBuildingClassTypes.size() - 1; i >= 0; i--)
+	{
+		m_aCapitalBuildingEffects[i].iBuildingClass = GC.getInfoTypeForString(m_aszCapitalBuildingClassTypes[i].GetCString(), true);
+		if (m_aCapitalBuildingEffects[i].iBuildingClass < 0 || m_aCapitalBuildingEffects[i].iBuildingClass >= GC.getNumBuildingClassInfos())
+		{
+			sprintf(szMessage, "Tag: %s in CapitalBuildingEffects of CIV4TraitInfos.xml was incorrect", m_aszCapitalBuildingClassTypes[i].GetCString());
+			gDLL->MessageBox(szMessage, "XML Error");
+			m_aCapitalBuildingEffects.erase(m_aCapitalBuildingEffects.begin() + i);
+		}
+	}
+	m_aszCapitalBuildingClassTypes.clear();
 
 	// CivicOptionExtraSlots (added by Trait Workshop)
 	m_aiCivicOptionExtraSlots.clear();
