@@ -6094,6 +6094,11 @@ bool CvPlayer::canCreate(ProjectTypes eProject, bool bContinue, bool bTestVisibl
 		return false;
 	}
 
+	if (!isProjectInStock(eProject, bContinue, bTestVisible))	// added by Trait Workshop: iStockPerEra (CvPlayerTags.cpp)
+	{
+		return false;
+	}
+
 	if (!bTestVisible)
 	{
 		if (GC.getGameINLINE().isProjectMaxedOut(eProject, (GET_TEAM(getTeam()).getProjectMaking(eProject) + ((bContinue) ? -1 : 0))))
@@ -6359,6 +6364,7 @@ int CvPlayer::getProductionNeeded(ProjectTypes eProject) const
 	int iProductionNeeded;
 
 	iProductionNeeded = GC.getProjectInfo(eProject).getProductionCost();
+	iProductionNeeded = growProjectCost(eProject, iProductionNeeded);	// added by Trait Workshop: iCostGrowthPercent (CvPlayerTags.cpp)
 
 	iProductionNeeded *= GC.getDefineINT("PROJECT_PRODUCTION_PERCENT");
 	iProductionNeeded /= 100;

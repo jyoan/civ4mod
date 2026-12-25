@@ -11690,6 +11690,9 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 			{
 				GET_PLAYER(getOwnerINLINE()).changeGold(iProductionGold);
 			}
+
+			// iStockPerEra and iCostGrowthPercent of the projects (added by Trait Workshop): after the overflow, which is that of the old cost
+			GET_PLAYER(getOwnerINLINE()).changeProjectsCreated(eCreateProject, 1);
 		}
 		break;
 

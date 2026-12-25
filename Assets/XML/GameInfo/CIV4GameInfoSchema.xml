@@ -925,6 +925,8 @@
 	</ElementType>
 	<ElementType name="RelocateDirection" content="textOnly"/>
 	<ElementType name="bPrereqHolyCity" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iStockPerEra" content="textOnly" dt:type="int"/>
+	<ElementType name="iCostGrowthPercent" content="textOnly" dt:type="int"/>
 	<ElementType name="ProjectInfo" content="eltOnly">
 		<element type="Type"/>
 		<element type="Description"/>
@@ -946,6 +948,8 @@
 		<element type="bAllowsNukes"/>
 		<element type="RelocateDirection" minOccurs="0"/>
 		<element type="bPrereqHolyCity" minOccurs="0"/>
+		<element type="iStockPerEra" minOccurs="0"/>
+		<element type="iCostGrowthPercent" minOccurs="0"/>
 		<element type="Button"/>
 		<element type="PrereqProjects"/>
 		<element type="VictoryThresholds"/>

@@ -638,6 +638,22 @@
 - 説明文に「宗教の聖都が必要」と出ます。
 - Python: `CvProjectInfo.isPrereqHolyCity()`。
 
+### ProjectInfo/iStockPerEra
+
+- 値: 整数（v3）。省略すると 0 で、制限はありません。
+- 各プレイヤーが作れる回数が、時代ごとにこの数だけたまります。使わなかった分は次の時代に持ち越します。開始時代の分もあるので、1 なら、古代から始めて古典時代に入ったときに 2 回分です。
+- 残りがなくなると生産の一覧から消え、次の時代に入るとまた出ます。残りが 2 以上なら、複数の都市で同時に作れます。
+- `iMaxTeamInstances` と `iMaxGlobalInstances` は -1 にし、使える文明は `PrereqOrTraits` で絞ります。
+- 説明文に「1つの時代につき1回分たまり、使わなかった分は持ち越す」と出ます。都市の生産の一覧では、残りの回数も出ます。
+- Python: `CvProjectInfo.getStockPerEra()`、`CyPlayer.getProjectStock(eProject)`・`getProjectsCreated(eProject)`（作った数）。
+
+### ProjectInfo/iCostGrowthPercent
+
+- 値: 整数（%。v3）。
+- そのプレイヤーが 1 回作るたびに、次のコストがこの割合だけ増えます（複利）。50 で `iCost` が 200 なら、200・300・450・675…となります。ユニットの同じ名前のタグと同じ計算です。
+- 説明文に「作るたびに生産コストが 50% ずつ増える（複利）」と出ます。
+- Python: `CvProjectInfo.getCostGrowthPercent()`。
+
 ### ProjectInfo/RelocateDirection
 
 - 値: `DIRECTION_NORTH`〜`DIRECTION_NORTHWEST`。省略すると普通のプロジェクトです。

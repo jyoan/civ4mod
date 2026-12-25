@@ -758,6 +758,11 @@ public:
 	void updateProductionTargets();					// added by Trait Workshop: ProductionTransfer of the processes (CvProductionTransfer.cpp)
 	int getProductionTransferPercent(ProcessTypes eProcess) const;	// added by Trait Workshop; Exposed to Python
 	bool isProcessTraitAllowed(ProcessTypes eProcess) const;	// added by Trait Workshop; Exposed to Python: PrereqOrTraits of the process
+	int getProjectsCreated(ProjectTypes eProject) const;	// added by Trait Workshop; Exposed to Python: times that the cities of this player completed the project
+	void changeProjectsCreated(ProjectTypes eProject, int iChange);	// added by Trait Workshop
+	int getProjectStock(ProjectTypes eProject) const;	// added by Trait Workshop; Exposed to Python: iStockPerEra of the projects
+	bool isProjectInStock(ProjectTypes eProject, bool bContinue, bool bTestVisible) const;	// added by Trait Workshop
+	int growProjectCost(ProjectTypes eProject, int iCost) const;	// added by Trait Workshop: iCostGrowthPercent of the projects
 	void launchProductionTargetPopup(ProcessTypes eProcess, int iCityID);	// added by Trait Workshop
 	void sendProductionTarget(const CvPopupInfo& kInfo, int iButton) const;	// added by Trait Workshop
 	void lendLease(PlayerTypes eTarget, int iUnitID);	// added by Trait Workshop: LendLease of the traits
@@ -1924,6 +1929,7 @@ protected:
 	int* m_paiUnitClassCount;
 	int* m_paiUnitClassMaking;
 	int* m_paiUnitClassTrained;	// added by Trait Workshop
+	int* m_paiProjectsCreated;	// added by Trait Workshop
 	// Excommunication (added by Trait Workshop): the religion this player is excommunicated from (NO_RELIGION: none), the
 	// unhappiness in its cities with it, the attitude of the players with it as state religion, and their decay
 	ReligionTypes m_eExcommunicationReligion;

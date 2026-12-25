@@ -606,6 +606,8 @@ public:
 	bool isLearnFromVassals();	// added by Trait Workshop
 	bool isStackUniques();	// added by Trait Workshop
 	bool isNoStateReligion();	// added by Trait Workshop
+	int getProjectsCreated(int /*ProjectTypes*/ eProject);	// added by Trait Workshop
+	int getProjectStock(int /*ProjectTypes*/ eProject);	// added by Trait Workshop
 	int /*ReligionTypes*/ getLastStateReligion();	// added by Trait Workshop
 	int getNumTrainableUnits();	// added by Trait Workshop
 	int getTrainableUnit(int iIndex);	// added by Trait Workshop

@@ -3214,6 +3214,24 @@
 		<Japanese>[COLOR_WARNING_TEXT]&#23447;&#25945;&#12398;&#32854;&#37117;&#12364;&#24517;&#35201;[COLOR_REVERT]</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_PROJECT_STOCK_PER_ERA</Tag>
+		<English>[ICON_BULLET]Each era allows %d1 more, and unused ones are kept</English>
+		<French>[ICON_BULLET]Each era allows %d1 more, and unused ones are kept</French>
+		<German>[ICON_BULLET]Each era allows %d1 more, and unused ones are kept</German>
+		<Italian>[ICON_BULLET]Each era allows %d1 more, and unused ones are kept</Italian>
+		<Spanish>[ICON_BULLET]Each era allows %d1 more, and unused ones are kept</Spanish>
+		<Japanese>[ICON_BULLET]1&#12388;&#12398;&#26178;&#20195;&#12395;&#12388;&#12365;%d1&#22238;&#20998;&#12383;&#12414;&#12426;&#12289;&#20351;&#12431;&#12394;&#12363;&#12387;&#12383;&#20998;&#12399;&#25345;&#12385;&#36234;&#12377;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_STOCK_LEFT</Tag>
+		<English>[SPACE](%d1 left)</English>
+		<French>[SPACE](%d1 left)</French>
+		<German>[SPACE](%d1 left)</German>
+		<Italian>[SPACE](%d1 left)</Italian>
+		<Spanish>[SPACE](%d1 left)</Spanish>
+		<Japanese>&#65288;&#27531;&#12426;%d1&#22238;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MISC_CITY_RELOCATED</Tag>
 		<English>%s1_City has moved %s2_Direction.</English>
 		<French>%s1_City has moved %s2_Direction.</French>
@@ -4301,6 +4319,42 @@
 		<Italian>We destroyed %d1 religious building(s) and seized %d2[ICON_GOLD]</Italian>
 		<Spanish>We destroyed %d1 religious building(s) and seized %d2[ICON_GOLD]</Spanish>
 		<Japanese>&#23447;&#25945;&#12398;&#24314;&#36896;&#29289;%d1&#26847;&#12434;&#30772;&#22730;&#12375;&#12289;%d2[ICON_GOLD]&#12434;&#27809;&#21454;&#12375;&#12414;&#12375;&#12383;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_STOP_THE_WORLD</Tag>
+		<English>every civilization other than us and our vassals is in anarchy for a turn, and neither its units nor the barbarians can move or attack</English>
+		<French>every civilization other than us and our vassals is in anarchy for a turn, and neither its units nor the barbarians can move or attack</French>
+		<German>every civilization other than us and our vassals is in anarchy for a turn, and neither its units nor the barbarians can move or attack</German>
+		<Italian>every civilization other than us and our vassals is in anarchy for a turn, and neither its units nor the barbarians can move or attack</Italian>
+		<Spanish>every civilization other than us and our vassals is in anarchy for a turn, and neither its units nor the barbarians can move or attack</Spanish>
+		<Japanese>&#33258;&#20998;&#12392;&#23646;&#22269;&#12434;&#38500;&#12367;&#12377;&#12409;&#12390;&#12398;&#25991;&#26126;&#12364;1&#12479;&#12540;&#12531;&#28961;&#25919;&#24220;&#29366;&#24907;&#12395;&#12394;&#12426;&#12289;&#12381;&#12398;&#12518;&#12491;&#12483;&#12488;&#12392;&#34542;&#26063;&#12399;&#31227;&#21205;&#12418;&#25915;&#25731;&#12418;&#12391;&#12365;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_WORLD_STOPPED</Tag>
+		<English>The world stands still! For %d1 turn(s) the other civilizations are in anarchy and their units cannot move.</English>
+		<French>The world stands still! For %d1 turn(s) the other civilizations are in anarchy and their units cannot move.</French>
+		<German>The world stands still! For %d1 turn(s) the other civilizations are in anarchy and their units cannot move.</German>
+		<Italian>The world stands still! For %d1 turn(s) the other civilizations are in anarchy and their units cannot move.</Italian>
+		<Spanish>The world stands still! For %d1 turn(s) the other civilizations are in anarchy and their units cannot move.</Spanish>
+		<Japanese>&#19990;&#30028;&#12364;&#27490;&#12414;&#12426;&#12414;&#12375;&#12383;&#65281; &#12411;&#12363;&#12398;&#25991;&#26126;&#12399;%d1&#12479;&#12540;&#12531;&#12398;&#38291;&#12289;&#28961;&#25919;&#24220;&#29366;&#24907;&#12395;&#38501;&#12426;&#12289;&#12518;&#12491;&#12483;&#12488;&#12434;&#21205;&#12363;&#12379;&#12414;&#12379;&#12435;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_WORLD_STOPPED_US</Tag>
+		<English>The world stands still! For %d1 turn(s) we are in anarchy and our units cannot move.</English>
+		<French>The world stands still! For %d1 turn(s) we are in anarchy and our units cannot move.</French>
+		<German>The world stands still! For %d1 turn(s) we are in anarchy and our units cannot move.</German>
+		<Italian>The world stands still! For %d1 turn(s) we are in anarchy and our units cannot move.</Italian>
+		<Spanish>The world stands still! For %d1 turn(s) we are in anarchy and our units cannot move.</Spanish>
+		<Japanese>&#19990;&#30028;&#12364;&#27490;&#12414;&#12426;&#12414;&#12375;&#12383;&#65281; &#25105;&#12293;&#12399;%d1&#12479;&#12540;&#12531;&#12398;&#38291;&#12289;&#28961;&#25919;&#24220;&#29366;&#24907;&#12395;&#38501;&#12426;&#12289;&#12518;&#12491;&#12483;&#12488;&#12434;&#21205;&#12363;&#12379;&#12414;&#12379;&#12435;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_WORLD_STOPPED_AT_WAR</Tag>
+		<English>The enemy army cannot move. Now is the time to strike!</English>
+		<French>The enemy army cannot move. Now is the time to strike!</French>
+		<German>The enemy army cannot move. Now is the time to strike!</German>
+		<Italian>The enemy army cannot move. Now is the time to strike!</Italian>
+		<Spanish>The enemy army cannot move. Now is the time to strike!</Spanish>
+		<Japanese>&#25973;&#12398;&#36557;&#21218;&#12418;&#21205;&#12369;&#12414;&#12379;&#12435;&#12290;&#25915;&#12417;&#12427;&#12394;&#12425;&#20170;&#12391;&#12377;&#65281;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_CITY_GRANTED_BONUS</Tag>

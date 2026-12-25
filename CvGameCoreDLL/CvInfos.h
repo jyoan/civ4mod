@@ -5108,6 +5108,8 @@ public:
 
 	int getRelocateDirection() const;						// Exposed to Python: RelocateDirection (added by Trait Workshop)
 	bool isPrereqHolyCity() const;							// Exposed to Python: bPrereqHolyCity (added by Trait Workshop)
+	int getStockPerEra() const;								// Exposed to Python: iStockPerEra (added by Trait Workshop)
+	int getCostGrowthPercent() const;						// Exposed to Python: iCostGrowthPercent (added by Trait Workshop)
 	// The Python hooks and the Actions (added by Trait Workshop, CvInfoEvents.h)
 	const CvInfoEvents& getEvents() const;
 	void resolveActions(int iInfo);			// after all the infos are loaded
@@ -5158,6 +5160,8 @@ protected:
 	std::vector<int> m_aiPrereqOrTraits;	// added by Trait Workshop
 	int m_iRelocateDirection;	// added by Trait Workshop
 	bool m_bPrereqHolyCity;	// added by Trait Workshop
+	int m_iStockPerEra;	// added by Trait Workshop
+	int m_iCostGrowthPercent;	// added by Trait Workshop
 	CvInfoEvents m_kEvents;	// added by Trait Workshop
 	int m_iAIWeight;	// added by Trait Workshop
 

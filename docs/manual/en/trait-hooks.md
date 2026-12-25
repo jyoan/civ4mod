@@ -193,6 +193,7 @@ All are in `CvHookUtils.py` (and the files it imports at its end). You can call 
 | `addCulture(pCity, iCulture)` | Culture of the owner (and of the tiles in the culture range). |
 | `addPromotion(pUnit, 'PROMOTION_X')` | Gives a promotion. |
 | `addRandomPromotion(pUnit, ['PROMOTION_X', 'PROMOTION_Y'])` (v3) | Gives one random promotion of the list that the unit does not have yet, and tells the owner. |
+| `stopTheWorld(pPlayer, iTurns)` (v3) | Stops all the other civilizations and the barbarians for `iTurns` turns, 1 by default (see below). |
 | `offerReligionErasure(pPlayer, pCity, iGoldPerBuilding, iAnarchyTurns, iAttitude)` (v3) | For `PyOnCityAcquired`. If the city is the holy city of a religion, the player can erase the religion from the world (see below). |
 | `eraseHolyCityReligions(pPlayer, pCity, iGoldPerBuilding, iAnarchyTurns, iAttitude)` (v3) | Erases the religions whose holy city is the city, without asking (see below). |
 | `grantNextBonus(pPlayer, eTrait, pCity, ['BONUS_X', 'BONUS_Y'], iNum, iMinCoastalDistance)` (v3) | For `PyOnCityFounded`. A city on another landmass than the capital, or a coastal city at least `iMinCoastalDistance` tiles from the capital (0: only another landmass), produces `iNum` of the next resource of the list. It needs no technology and no improvement. Each resource is given once in a game, counted with the counter of the trait. |
@@ -248,6 +249,53 @@ On the side that war is declared on (`bAggressor` false), if the land has no wal
 - Walls of visible tiles are drawn as lines on the edges. They can also be drawn as the Great Wall ([labyrinth-walls.md](labyrinth-walls.md)). The civilizations at war with the owner get a message (`szMessageKey` replaces it).
 - The random numbers use `getSorenRandNum`, so multiplayer stays in step.
 - The help is not written automatically; write it in the trait's `Help`.
+
+### stopTheWorld (stop the world)
+
+Added in v3. All the other civilizations are in anarchy for `iTurns` turns (1 by default), and their units can neither move nor attack. The units still defend and heal.
+
+- **What stops:** every other civilization, Spiritual ones too, and the units of the barbarians.
+- **What does not stop:** your team and your vassals.
+- It works like an extra turn for you, so limit how often it happens, for example with an [`iStockPerEra`](improvement-civic.md) project.
+- The turns add up. If it happens twice in one turn, the others stop for two turns.
+- With `TXT_KEY_ACTION_STOP_THE_WORLD` in `PythonText`, the text shows the effect.
+- To change the messages, give text keys as the third and the fourth argument: one for you, your team and your vassals, and one for the civilizations that stop. `%d1` is the number of turns.
+
+The second `Action` in this example is for the AI. It has the condition `bAtWar` and an `iAIValue`, so the project has a value for the AI only during a war, and the AI builds it only then.
+
+```xml
+<ProjectInfo>
+	<Type>PROJECT_EXAMPLE_STOP</Type>
+	<PrereqOrTraits>
+		<TraitType>TRAIT_EXAMPLE</TraitType>
+	</PrereqOrTraits>
+	<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+	<iMaxTeamInstances>-1</iMaxTeamInstances>
+	<iStockPerEra>1</iStockPerEra>
+	<iCostGrowthPercent>50</iCostGrowthPercent>
+	<Actions>
+		<Action>
+			<When>OnBuilt</When>
+			<Do>
+				<Python>stopTheWorld(pPlayer)</Python>
+				<PythonText>TXT_KEY_ACTION_STOP_THE_WORLD</PythonText>
+				<Message>NONE</Message>
+			</Do>
+		</Action>
+		<Action>
+			<When>OnBuilt</When>
+			<If>
+				<bAtWar>1</bAtWar>
+			</If>
+			<Do>
+				<Message>TXT_KEY_MISC_WORLD_STOPPED_AT_WAR</Message>
+			</Do>
+			<bHidden>1</bHidden>
+			<iAIValue>100</iAIValue>
+		</Action>
+	</Actions>
+</ProjectInfo>
+```
 
 ### offerReligionErasure (erase a religion from the world)
 

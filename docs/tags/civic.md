@@ -287,6 +287,25 @@
 - 説明文 `TXT_KEY_PROJECT_REQUIRES_HOLY_CITY`（「宗教の聖都が必要」。ペディアと、満たしていない都市）。
 - Python: `CvProjectInfo.isPrereqHolyCity()`
 
+### `ProjectInfo/iStockPerEra`
+
+- ファイル: `CIV4ProjectInfo.xml`
+- 2026-12-25（ゲーム内は未確認）。各プレイヤーが作れる回数が、時代ごとに N 回分ずつたまる。使わなかった分は持ち越す。0（省略時）なら制限なし。`iMaxGlobalInstances` と `iMaxTeamInstances` は -1 にする。
+- 残りの回数 = N ×（ゲームの開始時代から今の時代までの数）- 作った数（`CvPlayer::getProjectStock`）。開始時代の分も数えるので、古代から始めると、古典時代で 2 回分になる。前提技術や志向を得る前の時代の分もたまっている。
+- 残りがなければ、生産の一覧に出ない。残りの数まで、複数の都市で同時に作れる（作っている数はチームで数える `getProjectMaking`）。
+- 作った数 `CvPlayer::m_paiProjectsCreated`（`getProjectsCreated`）は、都市で完成させた数をプレイヤーごとに数える（`CvCity::popOrder`）。`RelocateDirection` のプロジェクトも数える。セーブに保存（`CvPlayer` のブロックの `uiFlag` 15。古いセーブは 0 から）。
+- 説明文 `TXT_KEY_PROJECT_STOCK_PER_ERA`（「1つの時代につき1回分たまり、使わなかった分は持ち越す」）。都市の生産の一覧では、残りの回数 `TXT_KEY_PROJECT_STOCK_LEFT` も出る。
+- Python: `CvProjectInfo.getStockPerEra()`、`CyPlayer.getProjectStock(eProject)`（制限なしは -1）・`getProjectsCreated(eProject)`
+
+### `ProjectInfo/iCostGrowthPercent`
+
+- ファイル: `CIV4ProjectInfo.xml`
+- 2026-12-25（ゲーム内は未確認）。そのプレイヤーが 1 回作るたびに、次のコストが `iCostGrowthPercent`% ずつ**複利**で増える（50 なら 200、300、450、675…）。ユニットの同じ名前のタグ（`docs/tags/unit.md`。諸子百家）と同じ計算。
+- 数えるのは `iStockPerEra` と同じ `getProjectsCreated`。計算は `CvPlayer::growProjectCost`（`getProductionNeeded(ProjectTypes)` から呼ぶ）。
+- 完成したときの余りの生産は、上がる前のコストで計算する（数えるのは余りの計算の後）。複数の都市で同時に作っていると、1 つ完成したときに、残りの都市のコストも上がる。
+- 説明文 `TXT_KEY_UNIT_COST_GROWTH`（ユニットと共通）。
+- Python: `CvProjectInfo.getCostGrowthPercent()`
+
 ### `ProjectInfo/RelocateDirection`
 
 - ファイル: `CIV4ProjectInfo.xml`

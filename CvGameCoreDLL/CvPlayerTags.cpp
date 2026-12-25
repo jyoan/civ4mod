@@ -3,7 +3,7 @@
 // The other functions of CvPlayer added by Trait Workshop, moved out of CvPlayer.cpp (those of the traits are in
 // CvPlayerTraits.cpp): the starting units, the goody of your choice, the plots where a city can be founded, the prereqs
 // of the builds and the techs, the forced and the hidden civics, the espionage points stocked before contact, the
-// espionage missions against great people and the votes.
+// espionage missions against great people, the votes and the projects with a stock per era.
 
 #include "CvGameCoreDLL.h"
 #include "CvGlobals.h"
@@ -862,4 +862,63 @@ UnitTypes CvPlayer::getGreatPersonUnit(SpecialistTypes eSpecialist) const
 	}
 
 	return (UnitTypes)getCivilizationUnit(eUnitClass);
+}
+
+// Times that the cities of this player have completed the project (added by Trait Workshop: iStockPerEra and iCostGrowthPercent of the
+// projects). The count of the team (CvTeam::getProjectCount) has no projects with RelocateDirection and is shared with the allies
+int CvPlayer::getProjectsCreated(ProjectTypes eProject) const
+{
+	FAssertMsg(eProject >= 0 && eProject < GC.getNumProjectInfos(), "eProject is expected to be within maximum bounds (invalid Index)");
+	return m_paiProjectsCreated[eProject];
+}
+
+void CvPlayer::changeProjectsCreated(ProjectTypes eProject, int iChange)
+{
+	FAssertMsg(eProject >= 0 && eProject < GC.getNumProjectInfos(), "eProject is expected to be within maximum bounds (invalid Index)");
+	m_paiProjectsCreated[eProject] += iChange;
+}
+
+// iStockPerEra of the projects (added by Trait Workshop): how many times the player can still create the project. Each era from the one
+// in which the game started up to the current one gives iStockPerEra, and what was not used stays. -1 without the tag: no such limit
+int CvPlayer::getProjectStock(ProjectTypes eProject) const
+{
+	int iStockPerEra = GC.getProjectInfo(eProject).getStockPerEra();
+
+	if (iStockPerEra <= 0)
+	{
+		return -1;
+	}
+
+	int iEras = std::max(0, (int)getCurrentEra() - (int)GC.getGameINLINE().getStartEra()) + 1;
+	return std::max(0, iStockPerEra * iEras - getProjectsCreated(eProject));
+}
+
+// For canCreate: the cities can make at the same time as many as there are in stock
+bool CvPlayer::isProjectInStock(ProjectTypes eProject, bool bContinue, bool bTestVisible) const
+{
+	int iStock = getProjectStock(eProject);
+
+	if (iStock < 0)
+	{
+		return true;
+	}
+
+	return (iStock > (bTestVisible ? 0 : GET_TEAM(getTeam()).getProjectMaking(eProject) + (bContinue ? -1 : 0)));
+}
+
+// iCostGrowthPercent of the projects (added by Trait Workshop), for getProductionNeeded: x(100 + percent)% for each one created
+int CvPlayer::growProjectCost(ProjectTypes eProject, int iCost) const
+{
+	int iPercent = GC.getProjectInfo(eProject).getCostGrowthPercent();
+	int iI;
+
+	if (iPercent != 0)
+	{
+		for (iI = 0; iI < getProjectsCreated(eProject) && iCost < MAX_INT / 10000; iI++)
+		{
+			iCost = iCost * (100 + iPercent) / 100;
+		}
+	}
+
+	return iCost;
 }
