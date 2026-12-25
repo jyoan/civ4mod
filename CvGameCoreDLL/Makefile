@@ -76,6 +76,7 @@ OBJS = \
 	$(INTDIR)\CvArtFileMgr.obj \
 	$(INTDIR)\CvBarbarianAllies.obj \
 	$(INTDIR)\CvBuyCity.obj \
+	$(INTDIR)\CvConquestKnowledge.obj \
 	$(INTDIR)\CvCity.obj \
 	$(INTDIR)\CvCityAI.obj \
 	$(INTDIR)\CvAqueduct.obj \

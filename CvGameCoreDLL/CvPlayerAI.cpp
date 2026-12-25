@@ -2737,6 +2737,7 @@ int CvPlayerAI::AI_targetCityValue(CvCity* pCity, bool bRandomize, bool bIgnoreA
 	{
 		iValue += 3;
 	}
+	iValue += AI_conquestKnowledgeValue(pCity);	// Conquest/Knowledge of the traits (added by Trait Workshop)
 	if (!bIgnoreAttackers)
 	{
 	iValue += AI_adjacentPotentialAttackers(pCity->plot());

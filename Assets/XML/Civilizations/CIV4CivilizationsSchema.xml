@@ -1391,6 +1391,18 @@
 		<element type="SpecialBuildingType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="iGoldModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="bTech" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bTechFromBarbarians" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iResearchPerPopulation" content="textOnly" dt:type="int"/>
+	<ElementType name="iResearchBuildingCostPercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iResearchCulturePercent" content="textOnly" dt:type="int"/>
+	<ElementType name="Knowledge" content="eltOnly">
+		<element type="bTech" minOccurs="0"/>
+		<element type="bTechFromBarbarians" minOccurs="0"/>
+		<element type="iResearchPerPopulation" minOccurs="0"/>
+		<element type="iResearchBuildingCostPercent" minOccurs="0"/>
+		<element type="iResearchCulturePercent" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="Conquest" content="eltOnly">
 		<element type="iCulturePercent" minOccurs="0"/>
 		<element type="iBuildingSurviveModifier" minOccurs="0"/>
@@ -1404,6 +1416,7 @@
 		<element type="bStateReligion" minOccurs="0"/>
 		<element type="ReligionBuildings" minOccurs="0"/>
 		<element type="iGoldModifier" minOccurs="0"/>
+		<element type="Knowledge" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="iEnemyMoveCost" content="textOnly" dt:type="int"/>
 	<ElementType name="iRouteMovementModifier" content="textOnly" dt:type="int"/>

@@ -157,6 +157,14 @@
 - 有効になるのは、その志向を持つか、その建物（陳腐化していないもの）をどこかの都市に持つとき。値は足し算。
 - 説明文は、たとえば「占領した都市の反乱期間 -50%」。
 
+### BuildingInfo/iOccupationTimeModifierPerCity（v3）
+
+- 値: 整数（%）。`iOccupationTimeModifier` と同じく、占領した都市の反乱期間を変える。違いは数え方で、その建物（陳腐化していないもの）のある自国の都市**1 つにつき**足す。`iOccupationTimeModifier` は、何都市にあっても 1 回分。
+- 普通の建物に付けて、建てるほど反乱が短くなる文明を作れる。-10 なら、10 都市に建てると反乱なし。
+- 志向の `iOccupationTimeModifier` とも足し合わせる。
+- 説明文は、たとえば「この建造物のある自国の都市1つにつき、占領した都市の反乱期間-10%」。
+- Python: `CvBuildingInfo.getOccupationTimeModifierPerCity()`、合計は `CyPlayer.getOccupationTimeModifier()`。
+
 ### TraitInfo/CultureFlip
 
 文化による反乱と寝返りを持つノード。本体の流れは次のとおり。文化で上回られた（文化の持ち主が別チーム）占拠中でない都市は、毎ターン、`REVOLT_TEST_PROB` × (100 − ユニットの反乱防止)% の確率で判定され、`rand(cultureStrength) > cultureGarrison` なら反乱する（守備ユニットの HP が半分になる）。寝返る条件は、「都市の寝返りなし」オプションが無効、相手が元の持ち主でない（「征服後の寝返り」オプションで無視）、相手の文化による反乱が `NUM_WARNING_REVOLTS`（1）回以上、のすべて。満たさなければ、反乱回数が 1 増えて占拠される。

@@ -28845,6 +28845,7 @@
 			<iNewCityPopulation>2</iNewCityPopulation>
 			<bNewCityStateReligion>1</bNewCityStateReligion>
 			<iOccupationTimeModifier>100</iOccupationTimeModifier>
+			<iOccupationTimeModifierPerCity>-25</iOccupationTimeModifierPerCity>
 			<NewCityCultureLevel>CULTURELEVEL_DEVELOPING</NewCityCultureLevel>
 		</BuildingInfo>
 		<BuildingInfo>

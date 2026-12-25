@@ -65,6 +65,7 @@ public:
 	bool AI_isNewCityFreshWater(const CvPlot* pPlot) const;	// added by Trait Workshop
 	int AI_foundedTerrainYieldChange(const CvPlot* pCityPlot, const CvPlot* pPlot, YieldTypes eYield) const;	// added by Trait Workshop: CityFoundedTerrains of the traits
 	int AI_religionCountValue() const;	// added by Trait Workshop
+	int AI_conquestKnowledgeValue(const CvCity* pCity) const;	// added by Trait Workshop: Conquest/Knowledge of the traits (CvConquestKnowledge.cpp)
 
 	void AI_doPeace();
 

@@ -597,6 +597,16 @@ void CvNetModNetMessage::Execute()
 		return;
 	}
 
+	// Conquest/Knowledge of the traits (added by Trait Workshop): player, old owner of the city, tech, research without a tech
+	if (m_iData1 == MOD_NET_MESSAGE_CONQUEST_TECH)
+	{
+		if (m_iData2 >= 0 && m_iData2 < MAX_PLAYERS)
+		{
+			GET_PLAYER((PlayerTypes)m_iData2).receiveConquestKnowledge((TechTypes)m_iData4, (PlayerTypes)m_iData3, m_iData5);
+		}
+		return;
+	}
+
 	CvEventReporter::getInstance().reportModNetMessage(m_iData1, m_iData2, m_iData3, m_iData4, m_iData5);
 }
 

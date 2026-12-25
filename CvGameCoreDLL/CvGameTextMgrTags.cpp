@@ -2521,6 +2521,12 @@ void CvGameTextMgr::setBuildingHelpModEffects(CvWStringBuffer& szBuffer, Buildin
 		szBuffer.append(gDLL->getText("TXT_KEY_OCCUPATION_TIME_MODIFIER", kBuilding.getOccupationTimeModifier()));
 	}
 
+	if (kBuilding.getOccupationTimeModifierPerCity() != 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_OCCUPATION_TIME_MODIFIER_PER_CITY", kBuilding.getOccupationTimeModifierPerCity()));
+	}
+
 	if (kBuilding.getNewCityCultureLevel() != NO_CULTURELEVEL)
 	{
 		szBuffer.append(NEWLINE);

@@ -3342,6 +3342,19 @@
 				<iGarrisonDamageLimit>50</iGarrisonDamageLimit>
 			</Siege>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_KNOWLEDGE</Type>
+			<Description>TXT_KEY_TRAIT_TEST_KNOWLEDGE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_KNOWLEDGE_SHORT</ShortDescription>
+			<Conquest>
+				<Knowledge>
+					<bTech>1</bTech>
+					<iResearchPerPopulation>10</iResearchPerPopulation>
+					<iResearchBuildingCostPercent>50</iResearchBuildingCostPercent>
+					<iResearchCulturePercent>20</iResearchCulturePercent>
+				</Knowledge>
+			</Conquest>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

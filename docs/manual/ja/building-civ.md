@@ -4,7 +4,7 @@
 
 建物の効果は、特に書かれていなければ、陳腐化していない間だけ働きます。「その建物クラスの建物」は、そのクラスのどの建物でもよく、固有建物も含みます。
 
-関連するタグはほかの章にあります。都市の建設・占領に関する建物のタグ（`iNewCityPopulation`・`bNewCityStateReligion`・`NewCityCultureLevel`・`iOccupationTimeModifier`）は志向のタグと一緒に `trait-cities.md`、建物の `FreeTraits` は `improvement-civic.md`、`CityPrereqs` はユニットにも同じタグがあります（`unit.md`）。
+関連するタグはほかの章にあります。都市の建設・占領に関する建物のタグ（`iNewCityPopulation`・`bNewCityStateReligion`・`NewCityCultureLevel`・`iOccupationTimeModifier`・`iOccupationTimeModifierPerCity`）は志向のタグと一緒に `trait-cities.md`、建物の `FreeTraits` は `improvement-civic.md`、`CityPrereqs` はユニットにも同じタグがあります（`unit.md`）。
 
 ## 建物
 

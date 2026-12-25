@@ -4242,4 +4242,31 @@
 		<Spanish>Test Civic (Siege)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#21253;&#22258;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_KNOWLEDGE</Tag>
+		<English>Test Trait (Conquered Knowledge)</English>
+		<French>Test Trait (Conquered Knowledge)</French>
+		<German>Test Trait (Conquered Knowledge)</German>
+		<Italian>Test Trait (Conquered Knowledge)</Italian>
+		<Spanish>Test Trait (Conquered Knowledge)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#24449;&#26381;&#12398;&#30693;&#35672;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_KNOWLEDGE_SHORT</Tag>
+		<English>Know</English>
+		<French>Know</French>
+		<German>Know</German>
+		<Italian>Know</Italian>
+		<Spanish>Know</Spanish>
+		<Japanese>&#30693;&#35672;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_KNOWLEDGE</Tag>
+		<English>Test Civic (Conquered Knowledge)</English>
+		<French>Test Civic (Conquered Knowledge)</French>
+		<German>Test Civic (Conquered Knowledge)</German>
+		<Italian>Test Civic (Conquered Knowledge)</Italian>
+		<Spanish>Test Civic (Conquered Knowledge)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#24449;&#26381;&#12398;&#30693;&#35672;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

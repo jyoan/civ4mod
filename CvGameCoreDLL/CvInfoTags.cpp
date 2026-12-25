@@ -2529,6 +2529,12 @@ int CvBuildingInfo::getOccupationTimeModifier() const
 	return m_iOccupationTimeModifier;
 }
 
+// iOccupationTimeModifierPerCity (added by Trait Workshop): the same, added up for each city with the building
+int CvBuildingInfo::getOccupationTimeModifierPerCity() const
+{
+	return m_iOccupationTimeModifierPerCity;
+}
+
 // The same as the trait tag, for a player with the building in any city (added by Trait Workshop)
 int CvBuildingInfo::getNewCityCultureLevel() const
 {
