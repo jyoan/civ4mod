@@ -993,6 +993,8 @@ void CvTeam::doTurn()
 
 	testCircumnavigated();
 
+	doTraitTechShare();	// TechShare of the traits (added by Trait Workshop)
+
 	AI_doTurnPost();
 }
 
@@ -5664,7 +5666,7 @@ void CvTeam::updateTechShare(TechTypes eTech)
 		}
 	}
 
-	iBestShare = std::min(iBestShare, getTraitTechShare());	// iTechShare of the traits (added by Trait Workshop)
+	iBestShare = std::min(iBestShare, getTraitTechShare());	// TechShare of the traits (added by Trait Workshop)
 
 	if (iBestShare != MAX_INT)
 	{

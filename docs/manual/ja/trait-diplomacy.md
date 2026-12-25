@@ -284,16 +284,18 @@
 | `iRange` | `bSameArea` で、選んだ都市からこのタイル数以内の自分の都市も一緒に移る。省略すると 0 で、選んだ都市だけ。 |
 | `iMinCities` | 必要な都市の数。省略すると、大陸ごとなら 2、選んだ都市なら 1。 |
 | `iMaxColonies` | 同時に持てる植民地の数。省略と -1 は制限なし。 |
+| `CivilizationTypes` | 独立した国がなる文明の一覧。まだゲームにいないものからランダムに選ぶ。全部使ったあとと、省略したときは、元のゲームと同じ選び方。 |
 
 - 首都と、選んだ都市より首都のほうが近い都市は残ります。距離は海をまたいで数えるので、群島でも使えます。
 - 新しい文明は、元のゲームの植民地と同じです。自分の技術をすべて持つ AI で、自発的な属国になり、都市ごとに守備兵が 2 体付きます。プレイヤーの枠を 1 つ使い、枠は全部で 18 です。
+- `CivilizationTypes` には、選択画面に出ない文明（`bPlayable`・`bAIPlayable` が 0）も書けます。この志向のためだけの国を用意できます。
 - 属国が 1 つ増えるごとに、宗主国の全都市の幸福が 1 増えます。強すぎるときは `iMaxColonies` で絞ります。
 - 自分がだれかの属国のときと、ゲームオプション「属国なし」のときは、独立させられません。
 - **操作:** 内政アドバイザーの右下のボタンから「独立させる都市を選ぶ...」を選びます。
 - **解放:** 1 つの大陸に植民地がいくつもあるとき、都市を解放する相手は、首都がいちばん近い植民地です。
 - **AI:** 戦争中でないとき、産出のわりに維持費が高い都市の組を手放します。都市が 4 つ以上残り、組が全都市の 3 分の 1 以下のときだけです。聖都・世界遺産のある都市・得たばかりの都市は手放しません。AI がこの方法で手放すのは、植民地が 3 つになるまでです。
 - 説明文に、タグごとの行が出ます。
-- Python: `CvTraitInfo.isSplitEmpire()`・`isSplitSameArea()`・`isSplitColonyArea()`・`getSplitRange()`・`getSplitMinCities()`・`getSplitMaxColonies()`、`CyPlayer.isSplitSameArea()`・`isSplitColonyArea()`・`getSplitMaxColonies()`・`getNumColonies()`・`canSplitCity(pCity)`・`splitEmpireCity(pCity)`。
+- Python: `CvTraitInfo.isSplitEmpire()`・`isSplitSameArea()`・`isSplitColonyArea()`・`getSplitRange()`・`getSplitMinCities()`・`getSplitMaxColonies()`・`getNumSplitCivilizations()`・`getSplitCivilization(i)`、`CyPlayer.isSplitSameArea()`・`isSplitColonyArea()`・`getSplitMaxColonies()`・`getNumColonies()`・`canSplitCity(pCity)`・`splitEmpireCity(pCity)`。
 
 ```xml
 <SplitEmpire>
@@ -301,6 +303,10 @@
 	<bColonyArea>1</bColonyArea>
 	<iRange>4</iRange>
 	<iMaxColonies>3</iMaxColonies>
+	<CivilizationTypes>
+		<CivilizationType>CIVILIZATION_CELT</CivilizationType>
+		<CivilizationType>CIVILIZATION_VIKING</CivilizationType>
+	</CivilizationTypes>
 </SplitEmpire>
 ```
 

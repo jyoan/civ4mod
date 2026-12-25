@@ -59,7 +59,7 @@ bool CvPlayer::isFoundingVassal() const
 }
 
 // A leader or a civilization already used by a player that has ever been alive (as CvPlayer::getSplitEmpireLeaders)
-static bool isLeaderInGame(LeaderHeadTypes eLeader)
+bool CvPlayer::isLeaderInGame(LeaderHeadTypes eLeader)
 {
 	int iI;
 
@@ -75,7 +75,7 @@ static bool isLeaderInGame(LeaderHeadTypes eLeader)
 	return false;
 }
 
-static bool isCivilizationInGame(CivilizationTypes eCiv)
+bool CvPlayer::isCivilizationInGame(CivilizationTypes eCiv)
 {
 	int iI;
 

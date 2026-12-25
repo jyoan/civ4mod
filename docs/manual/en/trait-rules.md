@@ -220,19 +220,30 @@ In this example the penalty for attacks across rivers (-25%) is gone, and units 
 </KnownTechCost>
 ```
 
-### TraitInfo/iTechShare (v3)
+### TraitInfo/TechShare (v3)
 
-- Value: an integer (the number of civilizations). 0 does nothing.
-- The player gets every technology that this many of the civilizations it has met have. It works as the project "The Internet" of the base game.
-- The prerequisites are not needed. The game checks when someone gets a technology, when the player meets a new civilization, and when the player gets the trait.
-- Among several traits and the players of a team, the smallest number is used. With the Internet, the smaller of the two numbers is used.
-- The civilizations of one team count as one.
+With this node the player gets technologies that other civilizations have. With `iTeams` alone it works as the project "The Internet" of the base game.
+
+| Tag | Meaning |
+|---|---|
+| `iTeams` | The player gets a technology when this many of the civilizations it has met have it. The default is 1. |
+| `AttitudeThreshold` | Only AI leaders whose attitude to the player is at least this one count (`ATTITUDE_PLEASED`, `ATTITUDE_FRIENDLY` and so on). Humans do not count. Without it everyone counts. |
+| `iMaxPerTurn` | At most this many technologies each turn. The default and 0 mean no limit. |
+
+- The prerequisites are not needed. The civilizations of one team count as one.
+- With `iTeams` alone the technology comes at once: when someone gets it, when the player meets a new civilization, and when the player gets the trait. Among several traits, the players of a team and the Internet, the smallest number is used.
+- With `AttitudeThreshold` or `iMaxPerTurn` the game checks at the start of the turn, and the cheapest technologies come first.
+- An AI that is a voluntary vassal always has `ATTITUDE_FRIENDLY`.
 - **AI:** it works without anything else.
-- The text is the one of the Internet.
-- Python: `CvTraitInfo.getTechShare()`.
+- The text shows lines for the condition and the limit.
+- Python: `CvTraitInfo.getTechShare()`, `getTechShareAttitude()`, `getTechShareMaxPerTurn()`.
 
 ```xml
-<iTechShare>3</iTechShare>
+<TechShare>
+	<iTeams>2</iTeams>
+	<AttitudeThreshold>ATTITUDE_FRIENDLY</AttitudeThreshold>
+	<iMaxPerTurn>1</iMaxPerTurn>
+</TechShare>
 ```
 
 ### TraitInfo/IgnoreTechPrereqs

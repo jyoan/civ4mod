@@ -284,16 +284,18 @@ This node changes when the player can grant independence to a colony. In the bas
 | `iRange` | With `bSameArea`, the cities of the player within this many tiles of the chosen city go with it. The default is 0, only the chosen city. |
 | `iMinCities` | How many cities are needed. The default is 2 for a landmass and 1 for a chosen city. |
 | `iMaxColonies` | How many colonies the player can have at the same time. The default and -1 mean no limit. |
+| `CivilizationTypes` | What the new countries become: one of these civilizations, at random, while it is not in the game yet. When all of them have been used, and without this tag, the base game chooses. |
 
 - The capital stays, and so does every city that is closer to the capital than to the chosen city. The distance also counts over water, so it works on islands.
 - The new civilization is the same as a colony of the base game: an AI with all your technologies that is a voluntary vassal, with 2 defenders in each city. It uses one of the 18 player slots.
+- `CivilizationTypes` can also hold civilizations that are not in the selection screen (`bPlayable` and `bAIPlayable` 0), so a trait can have countries of its own.
 - Each vassal gives +1 happiness in every city of its master. Use `iMaxColonies` if that is too strong.
 - A player who is a vassal cannot grant independence, and nobody can with the game option for no vassals.
 - **How to use it:** press the button at the lower right of the domestic advisor, then "Choose a city to grant independence to...".
 - **Liberation:** with several colonies on one landmass, a city is liberated to the colony with the nearest capital.
 - **AI:** in peace it gives away a group of cities whose maintenance is high for what they bring in, if 4 or more cities stay and the group is at most a third of its cities. It keeps holy cities, cities with a world wonder and cities it has not had for long. It stops doing this when it has 3 colonies.
 - The text shows a line for each tag.
-- Python: `CvTraitInfo.isSplitEmpire()`, `isSplitSameArea()`, `isSplitColonyArea()`, `getSplitRange()`, `getSplitMinCities()`, `getSplitMaxColonies()`, `CyPlayer.isSplitSameArea()`, `isSplitColonyArea()`, `getSplitMaxColonies()`, `getNumColonies()`, `canSplitCity(pCity)`, `splitEmpireCity(pCity)`.
+- Python: `CvTraitInfo.isSplitEmpire()`, `isSplitSameArea()`, `isSplitColonyArea()`, `getSplitRange()`, `getSplitMinCities()`, `getSplitMaxColonies()`, `getNumSplitCivilizations()`, `getSplitCivilization(i)`, `CyPlayer.isSplitSameArea()`, `isSplitColonyArea()`, `getSplitMaxColonies()`, `getNumColonies()`, `canSplitCity(pCity)`, `splitEmpireCity(pCity)`.
 
 ```xml
 <SplitEmpire>
@@ -301,6 +303,10 @@ This node changes when the player can grant independence to a colony. In the bas
 	<bColonyArea>1</bColonyArea>
 	<iRange>4</iRange>
 	<iMaxColonies>3</iMaxColonies>
+	<CivilizationTypes>
+		<CivilizationType>CIVILIZATION_CELT</CivilizationType>
+		<CivilizationType>CIVILIZATION_VIKING</CivilizationType>
+	</CivilizationTypes>
 </SplitEmpire>
 ```
 

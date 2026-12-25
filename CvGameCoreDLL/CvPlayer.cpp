@@ -20264,7 +20264,7 @@ bool CvPlayer::canSplitEmpire() const
 	}
 
 	CivLeaderArray aLeaders;
-	if (!getSplitEmpireLeaders(aLeaders))
+	if (!getSplitCivLeaders(aLeaders))	// SplitEmpire/CivilizationTypes of the traits (changed by Trait Workshop)
 	{
 		return false;
 	}
@@ -20442,7 +20442,7 @@ bool CvPlayer::splitEmpire(int iAreaId)
 		CivilizationTypes eBestCiv = NO_CIVILIZATION;
 
 		CivLeaderArray aLeaders;
-		if (getSplitEmpireLeaders(aLeaders))
+		if (getSplitCivLeaders(aLeaders))	// SplitEmpire/CivilizationTypes of the traits (changed by Trait Workshop)
 		{
 			CivLeaderArray::iterator it;
 			for (it = aLeaders.begin(); it != aLeaders.end(); ++it)

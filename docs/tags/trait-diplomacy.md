@@ -298,10 +298,10 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 - AI: 2 つの文明を AI が 1 つずつ動かす（永久同盟と同じ）。
 - 検証: `TRAIT_TEST_PERSONAL_UNION`
 
-## `TraitInfo/SplitEmpire`（`bSameArea`・`bColonyArea`・`iRange`・`iMinCities`・`iMaxColonies`）
+## `TraitInfo/SplitEmpire`（`bSameArea`・`bColonyArea`・`iRange`・`iMinCities`・`iMaxColonies`・`CivilizationTypes`）
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-25（ゲーム内は未確認）。植民地の分離（`CvPlayer::splitEmpire`）の条件を変える。コードは `CvSplitEmpire.cpp`。使う文明は未定。
+- 2026-12-25（ゲーム内は未確認）。植民地の分離（`CvPlayer::splitEmpire`）の条件を変える。コードは `CvSplitEmpire.cpp`。使う指導者（`civ-design`）: 周公旦。
 - BtS の条件: 首都と別の大陸（陸のタイルが斜めも含めてつながった範囲。`CvArea`）だけを、大陸ごとに分離する。都市が 2 つ以上あり、自分の植民地の首都がまだない大陸に限る。自分がだれかの属国のとき、「属国なし」のオプション、決議 `bNoNewVassals` では、志向があっても分離できない。
 - `bSameArea`: 首都以外の都市を 1 つ選んで分離できる。首都と同じ大陸でもよい。選んだ都市が新しい文明の首都になる。大陸ごとの分離も残る。
   - `iRange`（省略時 0）: 選んだ都市から N タイル以内の自分の都市も一緒に移る（`getSplitCities`）。首都と、選んだ都市までより首都までのほうが近いか同じ距離の都市は残る。海をまたいで数えるので、群島でも使える。0 なら 1 都市だけ。
@@ -309,20 +309,24 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 - `bColonyArea`: 自分の植民地の首都がある大陸でも分離できる。都市の「解放」（`getLiberationPlayer`）の相手は、その大陸に首都がある植民地のうち、首都がいちばん近いもの（`bSameArea` か `bColonyArea` があるとき。`CvCity::getNearestColony`）。
 - `iMinCities`: 分離に必要な都市の数。省略時は、大陸ごとなら BtS の 2、選んだ都市なら 1。書けば両方に効く。
 - `iMaxColonies`: 同時に持てる植民地の数。省略時と -1 は制限なし。0 なら分離できない。数えるのは、生きていて今も自分の属国の、自分から生まれた文明（`getNumColonies`。`FoundingVassal/bVassalState` の諸侯も含む）。独立した植民地は数えない。
-- 複数の志向: フラグはどれかが持てば有効、`iRange` は最大、`iMinCities` は最小、`iMaxColonies` はいちばん緩いもの。
+- `CivilizationTypes`（中に `CivilizationType` を並べる）: 分離した国がなる文明（`getSplitCivLeaders`）。一覧のうち、このゲームでまだ使われていない文明と、その文明の未使用の指導者から乱数で選ぶ。全部使ったあとと、書かないときは、BtS の選び方（`getSplitEmpireLeaders`）。
+  - 文明は `bPlayable`・`bAIPlayable` がどちらも 0 でもよい。その文明にしかいない指導者は、ほかの文明に付かない（上の `FoundingVassal` の「予約された指導者」。`isReservedLeader`）。
+  - 滅んだ国の文明は、使われたままなので選ばない（BtS と同じ）。
+  - 文明は志向のあとに読み込まれるので、`readFoundingVassalTypes` で番号に変える。
+- 複数の志向: フラグはどれかが持てば有効、`iRange` は最大、`iMinCities` は最小、`iMaxColonies` はいちばん緩いもの、`CivilizationTypes` は全部の一覧。
 - 分離のあとは BtS と同じ（自分の技術をすべて持つ自発的な属国、守備兵 2、プレイヤーの枠を 1 つ使う）。メッセージは `TXT_KEY_MISC_EMPIRE_SPLIT_CITY`。属国 1 つにつき自分の全都市の幸福 +1（`VASSAL_HAPPINESS`）なので、制限なしにするときは注意。
 - 操作: 内政アドバイザーの分離のボタン → 「独立させる都市を選ぶ...」 → 都市の一覧（2 つ目のポップアップ。同じ `BUTTONPOPUP_FREE_COLONY` の `data1` が 1）。ネットワークのメッセージは BtS の `sendEmpireSplit` のままで、大陸の ID（正）の代わりに都市の ID を負で送る（`splitEmpire(-都市の ID)`）。
 - 都市アドバイザーの「植民地に解放しては」の提案は、`bSameArea` があるとき、首都と同じ大陸の都市には出さない（`CvAdvisorUtils.py`）。
 - AI: 大陸ごとの分離は BtS のまま（`AI_doSplit`。植民地の維持費で赤字の大陸）。選ぶ分離は `AI_doSplitCities`。戦争中でないとき、（金 + 研究 + 生産力）- 維持費 × 3 の合計がいちばん低くマイナスの組を手放す。都市が 4 つ以上残り、組が全都市の 1/3 以下、どの都市も得てから 30 ターン以上（ゲームの速度で調整）で、聖都・世界遺産・反乱中の都市を含まないときだけ。AI は植民地が 3 つになるとやめる。
 - 説明文: `TXT_KEY_TRAIT_SPLIT_*`
-- Python: `CvTraitInfo.isSplitEmpire()`・`isSplitSameArea()`・`isSplitColonyArea()`・`getSplitRange()`・`getSplitMinCities()`・`getSplitMaxColonies()`、`CyPlayer.isSplitSameArea()`・`isSplitColonyArea()`・`getSplitMaxColonies()`・`getNumColonies()`・`canSplitCity(pCity)`・`splitEmpireCity(pCity)`
+- Python: `CvTraitInfo.isSplitEmpire()`・`isSplitSameArea()`・`isSplitColonyArea()`・`getSplitRange()`・`getSplitMinCities()`・`getSplitMaxColonies()`・`getNumSplitCivilizations()`・`getSplitCivilization(i)`、`CyPlayer.isSplitSameArea()`・`isSplitColonyArea()`・`getSplitMaxColonies()`・`getNumColonies()`・`canSplitCity(pCity)`・`splitEmpireCity(pCity)`
 - セーブに足したものはない（植民地の親 `m_eParent` は BtS のもの）。
 - 検証: `TRAIT_TEST_SPLIT_EMPIRE`
 
 ## `TraitInfo/VassalLoyalty`（`bAllVassals`・`bNoIndependence`・`iAttitude`）
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-25（ゲーム内は未確認）。宗主国の志向。属国が自分から離れるのを抑える。コードは `CvSplitEmpire.cpp`。使う文明は未定。
+- 2026-12-25（ゲーム内は未確認）。宗主国の志向。属国が自分から離れるのを抑える。コードは `CvSplitEmpire.cpp`。使う指導者（`civ-design`）: 周公旦。
 - `bAllVassals`: 1 ならすべての属国（降伏・自発的・植民地）、0（省略時）なら自分から生まれた文明（植民地と `FoundingVassal/bVassalState` の諸侯。`CvTeam::isParent`）だけに効く。
 - `bNoIndependence`: 属国の側から属国の取引を解消できない（`CvDeal::isUncancelableVassalDeal`。人間の属国にも効く）。降伏した属国が領土と人口で条件を満たしても同じ。AI の属国は、資源の貢物の要求を断らない（`AI_considerOffer`）。
   - 取引の画面とスコアの説明に `TXT_KEY_MISC_VASSAL_NO_INDEPENDENCE` が出る（`setVassalRevoltHelp`）。
@@ -337,7 +341,7 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 ## `TraitInfo/Submission`（`bBeforeWar`・`iPowerModifier`）
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-25（ゲーム内は未確認）。AI の降伏の条件（`CvTeamAI::AI_surrenderTrade`）を変える。コードは `CvWarDiplomacy.cpp`。使う文明は未定（案: チンギス・ハーン）。
+- 2026-12-25（ゲーム内は未確認）。AI の降伏の条件（`CvTeamAI::AI_surrenderTrade`）を変える。コードは `CvWarDiplomacy.cpp`。使う指導者（`civ-design`）: チンギス・ハーン。
 - BtS の条件: 降伏（`TRADE_SURRENDER`）は戦争中だけで、封建制度（`bVassalStateTrading`）が要る。戦争の成果も見る。平和なときの属国化（`TRADE_VASSAL`）は、相手の態度で決まる。
 - `bBeforeWar`: 平和なときも、外交の取引に「降伏」が出る（`CvPlayer::canTradeItem`・`buildTradeTable`・`updateTradeList`）。
   - 相手の態度と「最大の敵」かどうかは見ない。戦争と同じ目安で、自分の軍事力 × 1.4 が全文明の平均以下、かつ、相手の軍事力の 3 分の 2 以下なら応じる（指導者の `iVassalPowerModifier` で変わる）。

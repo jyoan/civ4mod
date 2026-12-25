@@ -506,8 +506,9 @@ void CvTeam::teachVassalUniques(TeamTypes eMaster) const
 	}
 }
 
-// iTechShare of the traits (added by Trait Workshop): the team gets every technology that this many known teams have, as with the
-// Internet (updateTechShare). The lowest number of the traits of its players, MAX_INT without such a trait
+// TechShare of the traits (added by Trait Workshop): the team gets every technology that this many known teams have, as with the
+// Internet (updateTechShare). The lowest number of the traits of its players, MAX_INT without such a trait. The traits with an
+// attitude or a limit per turn are left to doTraitTechShare
 int CvTeam::getTraitTechShare() const
 {
 	int iBestShare = MAX_INT;
@@ -526,10 +527,10 @@ int CvTeam::getTraitTechShare() const
 		const std::vector<TraitTypes>& aeTraits = kLoopPlayer.getHeldTraits();
 		for (iJ = 0; iJ < aeTraits.size(); iJ++)
 		{
-			int iShare = GC.getTraitInfo(aeTraits[iJ]).getTechShare();
-			if (iShare > 0)
+			const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iJ]);
+			if (kTrait.getTechShare() > 0 && !kTrait.isTechShareTurn())
 			{
-				iBestShare = std::min(iBestShare, iShare);
+				iBestShare = std::min(iBestShare, kTrait.getTechShare());
 			}
 		}
 	}
@@ -537,8 +538,112 @@ int CvTeam::getTraitTechShare() const
 	return iBestShare;
 }
 
-// The technologies that enough known teams have already, when a player of the team gets a trait with iTechShare
+// The technologies that enough known teams have already, when a player of the team gets a trait with TechShare
 void CvTeam::updateTraitTechShare()
 {
 	updateTechShare();
+}
+
+// TechShare/AttitudeThreshold (added by Trait Workshop): the team has an AI leader that likes the player at least that much. What a
+// human thinks is not known, so a team of humans does not count
+static bool isTechShareFriend(TeamTypes eTeam, PlayerTypes ePlayer, int iAttitude)
+{
+	int iI;
+
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		CvPlayerAI& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (kLoopPlayer.isAlive() && kLoopPlayer.getTeam() == eTeam && !kLoopPlayer.isHuman() && kLoopPlayer.AI_getAttitude(ePlayer) >= iAttitude)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+// TechShare of the traits with AttitudeThreshold or iMaxPerTurn (added by Trait Workshop), at the start of the turn: the
+// technologies that iTeams of those teams have, the cheapest ones first
+void CvTeam::doTraitTechShare()
+{
+	int iPlayer;
+	int iTeam;
+	int iTech;
+	int iTaken;
+	int iCount;
+	uint iTrait;
+	uint iFriend;
+
+	for (iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		if (!kPlayer.isAlive() || kPlayer.getTeam() != getID())
+		{
+			continue;
+		}
+
+		const std::vector<TraitTypes> aeTraits = kPlayer.getHeldTraits();	// a copy: a technology can change the traits
+		for (iTrait = 0; iTrait < aeTraits.size(); iTrait++)
+		{
+			const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iTrait]);
+			std::vector<TeamTypes> aeFriends;
+
+			if (!kTrait.isTechShareTurn())
+			{
+				continue;
+			}
+
+			for (iTeam = 0; iTeam < MAX_CIV_TEAMS; iTeam++)
+			{
+				if (iTeam != getID() && GET_TEAM((TeamTypes)iTeam).isAlive() && isHasMet((TeamTypes)iTeam))
+				{
+					if (kTrait.getTechShareAttitude() == NO_ATTITUDE || isTechShareFriend((TeamTypes)iTeam, kPlayer.getID(), kTrait.getTechShareAttitude()))
+					{
+						aeFriends.push_back((TeamTypes)iTeam);
+					}
+				}
+			}
+
+			for (iTaken = 0; kTrait.getTechShareMaxPerTurn() <= 0 || iTaken < kTrait.getTechShareMaxPerTurn(); iTaken++)
+			{
+				TechTypes eBestTech = NO_TECH;
+
+				for (iTech = 0; iTech < GC.getNumTechInfos(); iTech++)
+				{
+					if (isHasTech((TechTypes)iTech) || isTechDisabled((TechTypes)iTech))
+					{
+						continue;
+					}
+
+					iCount = 0;
+					for (iFriend = 0; iFriend < aeFriends.size(); iFriend++)
+					{
+						if (GET_TEAM(aeFriends[iFriend]).isHasTech((TechTypes)iTech))
+						{
+							iCount++;
+						}
+					}
+
+					if (iCount >= kTrait.getTechShare() && (eBestTech == NO_TECH || GC.getTechInfo((TechTypes)iTech).getResearchCost() < GC.getTechInfo(eBestTech).getResearchCost()))
+					{
+						eBestTech = (TechTypes)iTech;
+					}
+				}
+
+				if (eBestTech == NO_TECH)
+				{
+					break;
+				}
+
+				setHasTech(eBestTech, true, kPlayer.getID(), true, true);
+				if (!isHasTech(eBestTech))
+				{
+					break;
+				}
+
+				CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_TECH_SHARE", GC.getTechInfo(eBestTech).getTextKeyWide());
+				gDLL->getInterfaceIFace()->addMessage(kPlayer.getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MINOR_EVENT, GC.getTechInfo(eBestTech).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"));
+			}
+		}
+	}
 }
