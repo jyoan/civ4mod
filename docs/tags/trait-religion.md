@@ -26,6 +26,18 @@
 - 説明文 `TXT_KEY_TRAIT_COMMERCE_PERCENT_PER_RELIGION`・`TXT_KEY_TRAIT_EXPERIENCE_PER_RELIGION`・`TXT_KEY_TRAIT_GREAT_PEOPLE_RATE_PER_RELIGION`。
 - Python は `CvTraitInfo`・`CyPlayer` の同名の関数（`CyPlayer` は未公開）
 
+## `TraitInfo/Religion/bNoStateReligion`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-25（ゲーム内は未確認）。織田信長の比叡山焼き討ち。
+- そのプレイヤーは、社会制度にかかわらず国教を持てない（`CvPlayer::isStateReligion` が偽になる）。改宗の画面・外交での改宗・スパイの改宗任務（`canForceReligion`）の対象にならない。
+- 前に持っていた国教（`getLastStateReligion`）は残り、志向を失うと戻る。
+- 国教を条件にするもの（国教のある都市の効果、使徒宮殿の正会員、`ConditionalFreeTraits` の `StateReligion` など）は、国教なしとして扱う。
+- AI: `AI_bestReligion` が宗教を選ばない。社会制度の評価で、国教の効果を数えない（`AI_civicValue`）。
+- 説明文 `TXT_KEY_TRAIT_NO_STATE_RELIGION`。セーブデータは変わらない。
+- 要素 `bNoStateReligion` の宣言は `ConditionalFreeTraits` の条件と共通。
+- Python: `CvTraitInfo.isNoStateReligion()`、`CyPlayer.isNoStateReligion()`・`getLastStateReligion()`
+
 ## `TraitInfo/SpecialBuildingNotRequireds`（`CivicInfo` にも同名タグ）
 
 - ファイル: `CIV4TraitInfos.xml`

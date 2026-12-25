@@ -4253,6 +4253,13 @@ bool CvPlayer::isOtherReligionsToCapital() const
 	return hasTraitFlag(&CvTraitInfo::isOtherReligionsToCapital);
 }
 
+// Religion/bNoStateReligion of the traits: isStateReligion() is false whatever the civics are, so the religion that the player had
+// before (getLastStateReligion) does not count while a trait has the tag
+bool CvPlayer::isNoStateReligion() const
+{
+	return hasTraitFlag(&CvTraitInfo::isNoStateReligion);
+}
+
 bool CvPlayer::isNoForeignCultureAnger() const
 {
 	return hasTraitFlag(&CvTraitInfo::isNoForeignCultureAnger);

@@ -631,6 +631,13 @@ Several tags in `SpecialistInfo` give a specialist the same effect as the buildi
 </PrereqOrTraits>
 ```
 
+### ProjectInfo/bPrereqHolyCity
+
+- Value: boolean (v3).
+- Only the holy city of a religion can build the project. It is not on the production list of the other cities.
+- The text shows "Requires the Holy City of a religion".
+- Python: `CvProjectInfo.isPrereqHolyCity()`.
+
 ### ProjectInfo/RelocateDirection
 
 - Value: `DIRECTION_NORTH` to `DIRECTION_NORTHWEST`. Omitted: a normal project.

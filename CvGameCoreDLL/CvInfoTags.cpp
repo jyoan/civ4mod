@@ -3544,6 +3544,12 @@ int CvProjectInfo::getRelocateDirection() const
 	return m_iRelocateDirection;
 }
 
+// bPrereqHolyCity (added by Trait Workshop): only the holy city of a religion can create the project (CvCity::canCreate)
+bool CvProjectInfo::isPrereqHolyCity() const
+{
+	return m_bPrereqHolyCity;
+}
+
 // PrereqOrTraits (added by Trait Workshop): CvCity::canConstruct of the headquarters
 int CvCorporationInfo::getNumPrereqOrTraits() const
 {

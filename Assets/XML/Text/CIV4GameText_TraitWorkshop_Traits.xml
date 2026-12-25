@@ -3243,6 +3243,15 @@
 		<Japanese>[ICON_BULLET]&#12411;&#12363;&#12398;&#25991;&#26126;&#12364;&#23447;&#25945;&#12434;&#21109;&#22987;&#12377;&#12427;&#12392;&#12289;&#39318;&#37117;&#12395;&#12381;&#12398;&#23447;&#25945;&#12364;&#24195;&#12414;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_NO_STATE_RELIGION</Tag>
+		<English>[ICON_BULLET]Can never have a state religion</English>
+		<French>[ICON_BULLET]Can never have a state religion</French>
+		<German>[ICON_BULLET]Can never have a state religion</German>
+		<Italian>[ICON_BULLET]Can never have a state religion</Italian>
+		<Spanish>[ICON_BULLET]Can never have a state religion</Spanish>
+		<Japanese>[ICON_BULLET]&#22269;&#25945;&#12434;&#25345;&#12388;&#12371;&#12392;&#12364;&#12391;&#12365;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_NO_FOREIGN_CULTURE_ANGER</Tag>
 		<English>[ICON_BULLET]No unhappiness from the culture of other civilizations</English>
 		<French>[ICON_BULLET]No unhappiness from the culture of other civilizations</French>

@@ -9843,7 +9843,7 @@ int CvPlayer::getStateReligionCount() const
 
 bool CvPlayer::isStateReligion() const	 
 {
-	return (getStateReligionCount() > 0);
+	return (getStateReligionCount() > 0 && !isNoStateReligion());	// isNoStateReligion added by Trait Workshop
 }
 
 
@@ -21351,7 +21351,7 @@ bool CvPlayer::canForceCivics(PlayerTypes eTarget, CivicTypes eCivic, bool bAnyC
 // of this player
 bool CvPlayer::canForceReligion(PlayerTypes eTarget, ReligionTypes eReligion, bool bAnyReligion) const
 {
-	return (GET_PLAYER(eTarget).canDoReligion(eReligion) && GET_PLAYER(eTarget).getStateReligion() != eReligion && (bAnyReligion || getStateReligion() == eReligion));
+	return (GET_PLAYER(eTarget).canDoReligion(eReligion) && !GET_PLAYER(eTarget).isNoStateReligion() && GET_PLAYER(eTarget).getStateReligion() != eReligion && (bAnyReligion || getStateReligion() == eReligion));	// isNoStateReligion added by Trait Workshop
 }
 
 bool CvPlayer::canSpyDestroyUnit(PlayerTypes eTarget, CvUnit& kUnit) const

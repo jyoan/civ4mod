@@ -3038,6 +3038,7 @@ void CvProjectInfo::initTraitWorkshop()
 {
 	m_iAIWeight = 0;
 	m_iRelocateDirection = NO_DIRECTION;
+	m_bPrereqHolyCity = false;
 }
 
 void CvProjectInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
@@ -3051,6 +3052,8 @@ void CvProjectInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 	// PrereqOrTechs and PrereqOrTraits (added by Trait Workshop): the techs and the traits are loaded before the projects
 	readTypeList(pXML, "PrereqOrTechs", m_aiPrereqOrTechs);
 	readPrereqOrTraits(pXML, m_aiPrereqOrTraits);
+
+	pXML->GetChildXmlValByName(&m_bPrereqHolyCity, "bPrereqHolyCity");	// added by Trait Workshop
 
 	// RelocateDirection (added by Trait Workshop): one of the eight DIRECTION_* of GlobalTypes.xml
 	pXML->GetChildXmlValByName(szTextVal, "RelocateDirection");

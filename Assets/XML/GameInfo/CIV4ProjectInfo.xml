@@ -814,6 +814,39 @@
 			</Actions>
 			<iAIWeight>50</iAIWeight>
 		</ProjectInfo>
+		<ProjectInfo>
+			<Type>PROJECT_TEST_ERASE_RELIGION</Type>
+			<Description>TXT_KEY_PROJECT_TEST_ERASE_RELIGION</Description>
+			<Civilopedia>TXT_KEY_CLAUDE_TEST_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_CLAUDE_TEST_PEDIA</Strategy>
+			<VictoryPrereq>NONE</VictoryPrereq>
+			<TechPrereq>NONE</TechPrereq>
+			<PrereqOrTraits>
+				<TraitType>TRAIT_TEST_ERASE_RELIGION</TraitType>
+			</PrereqOrTraits>
+			<AnyonePrereqProject>NONE</AnyonePrereqProject>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iCost>10</iCost>
+			<iNukeInterception>0</iNukeInterception>
+			<iTechShare>0</iTechShare>
+			<EveryoneSpecialUnit>NONE</EveryoneSpecialUnit>
+			<EveryoneSpecialBuilding>NONE</EveryoneSpecialBuilding>
+			<bSpaceship>0</bSpaceship>
+			<bAllowsNukes>0</bAllowsNukes>
+			<bPrereqHolyCity>1</bPrereqHolyCity>
+			<Button>,Art/Interface/Buttons/Buildings/Internet.dds,Art/Interface/Buttons/Buildings_Atlas.dds,1,4</Button>
+			<PrereqProjects/>
+			<VictoryThresholds/>
+			<VictoryMinThresholds/>
+			<iVictoryDelayPercent>0</iVictoryDelayPercent>
+			<iSuccessRate>0</iSuccessRate>
+			<BonusProductionModifiers/>
+			<CreateSound/>
+			<MovieDefineTag>NONE</MovieDefineTag>
+			<PyOnBuilt>eraseHolyCityReligions(pPlayer, pCity, 10, 1, -3)</PyOnBuilt>
+			<iAIWeight>50</iAIWeight>
+		</ProjectInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</ProjectInfos>
 </Civ4ProjectInfo>

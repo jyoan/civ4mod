@@ -631,6 +631,13 @@
 </PrereqOrTraits>
 ```
 
+### ProjectInfo/bPrereqHolyCity
+
+- 値: 真偽（v3）。
+- どれかの宗教の聖都だけが作れます。ほかの都市の生産の一覧には出ません。
+- 説明文に「宗教の聖都が必要」と出ます。
+- Python: `CvProjectInfo.isPrereqHolyCity()`。
+
 ### ProjectInfo/RelocateDirection
 
 - 値: `DIRECTION_NORTH`〜`DIRECTION_NORTHWEST`。省略すると普通のプロジェクトです。

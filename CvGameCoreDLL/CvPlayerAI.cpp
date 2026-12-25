@@ -9046,7 +9046,7 @@ int CvPlayerAI::AI_missionaryValue(CvArea* pArea, ReligionTypes eReligion, Playe
 						
 						if (kLoopPlayer.getStateReligion() == NO_RELIGION)
 						{
-							if (kLoopPlayer.getStateReligionCount() > 0)
+							if (kLoopPlayer.isStateReligion())	// was getStateReligionCount() > 0 (changed by Trait Workshop: bNoStateReligion)
 							{
 								int iTotalReligions = kLoopPlayer.countTotalHasReligion();
 								iMultiplier += 100 * std::max(0, kLoopPlayer.getNumCities() - iTotalReligions);
@@ -9744,7 +9744,7 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 	
 	iValue += (kCivic.getNonStateReligionHappiness() * (iTotalReligonCount - iHighestReligionCount) * 5);
 
-	if (kCivic.isStateReligion())
+	if (kCivic.isStateReligion() && !isNoStateReligion())	// isNoStateReligion added by Trait Workshop
 	{
 		if (iHighestReligionCount > 0)
 		{
@@ -9899,6 +9899,12 @@ ReligionTypes CvPlayerAI::AI_bestReligion() const
 	int iValue;
 	int iBestValue;
 	int iI;
+
+	// bNoStateReligion of the traits (added by Trait Workshop): no religion is better for the player than another
+	if (isNoStateReligion())
+	{
+		return NO_RELIGION;
+	}
 
 	iBestValue = 0;
 	eBestReligion = NO_RELIGION;

@@ -1189,6 +1189,7 @@ void CvGameTextMgr::parseTraitEconomyEffects(CvWStringBuffer& szHelpString, Trai
 	}
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_OTHER_RELIGIONS_TO_CAPITAL", kTrait.isOtherReligionsToCapital());
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_NO_FOREIGN_CULTURE_ANGER", kTrait.isNoForeignCultureAnger());
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_NO_STATE_RELIGION", kTrait.isNoStateReligion());	// Religion/bNoStateReligion
 	// CityPlotBuildingProductionModifiers, iWonderGreatPeopleTurns, iWonderProductionCulturePercent (added by Trait Workshop)
 	for (iI = 0; iI < kTrait.getNumCityPlotBuildingProductionModifiers(); ++iI)
 	{
