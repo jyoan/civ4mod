@@ -227,7 +227,7 @@ void CvPlayer::changeFreeTraitCount(TraitTypes eTrait, int iChange)
 		}
 
 		// MapWrap (added by Trait Workshop): the edges of the map follow the traits of the living players
-		if (GC.getTraitInfo(eTrait).isWrapX() || GC.getTraitInfo(eTrait).isWrapY())
+		if (GC.getTraitInfo(eTrait).isAnyMapWrap())
 		{
 			GC.getMapINLINE().updateTraitWrap();
 		}

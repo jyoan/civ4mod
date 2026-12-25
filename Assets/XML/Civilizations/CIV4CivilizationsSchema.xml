@@ -1643,10 +1643,14 @@
 	<ElementType name="bWrapX" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bWrapY" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bMeltIce" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bUnitsWrapX" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bUnitsWrapY" content="textOnly" dt:type="boolean"/>
 	<ElementType name="MapWrap" content="eltOnly">
 		<element type="bWrapX" minOccurs="0"/>
 		<element type="bWrapY" minOccurs="0"/>
 		<element type="bMeltIce" minOccurs="0"/>
+		<element type="bUnitsWrapX" minOccurs="0"/>
+		<element type="bUnitsWrapY" minOccurs="0"/>
 	</ElementType>
 	<!-- Trait tags: Random events and gaining traits -->
 	<ElementType name="bIgnore" content="textOnly" dt:type="boolean"/>

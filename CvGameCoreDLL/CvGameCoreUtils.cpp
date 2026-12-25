@@ -142,7 +142,11 @@ DirectionTypes estimateDirection(int iDX, int iDY)
 
 DirectionTypes estimateDirection(const CvPlot* pFromPlot, const CvPlot* pToPlot)
 {
-	return estimateDirection(dxWrap(pToPlot->getX_INLINE() - pFromPlot->getX_INLINE()), dyWrap(pToPlot->getY_INLINE() - pFromPlot->getY_INLINE()));
+	int iDX = dxWrap(pToPlot->getX_INLINE() - pFromPlot->getX_INLINE());
+	int iDY = dyWrap(pToPlot->getY_INLINE() - pFromPlot->getY_INLINE());
+
+	GC.getMapINLINE().adjustEdgeStep(iDX, iDY);	// added by Trait Workshop: MapWrap/bUnitsWrapX of the traits
+	return estimateDirection(iDX, iDY);
 }
 
 
@@ -1464,7 +1468,7 @@ int pathDestValid(int iToX, int iToY, const void* pointer, FAStar* finder)
 
 int pathHeuristic(int iFromX, int iFromY, int iToX, int iToY)
 {
-	return (stepDistance(iFromX, iFromY, iToX, iToY) * PATH_MOVEMENT_WEIGHT);
+	return (GC.getMapINLINE().getUnitsStepDistance(iFromX, iFromY, iToX, iToY) * PATH_MOVEMENT_WEIGHT);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 }
 
 
@@ -1631,6 +1635,12 @@ int pathValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointe
 	FAssert(pToPlot != NULL);
 
 	pSelectionGroup = ((CvSelectionGroup *)pointer);
+
+	// Across an edge of the map only with MapWrap/bUnitsWrapX of the traits (added by Trait Workshop)
+	if (GC.getMapINLINE().isEdgeStepBlocked(pSelectionGroup->getHeadOwner(), pFromPlot, pToPlot))
+	{
+		return FALSE;
+	}
 
 	// XXX might want to take this out...
 	if (pSelectionGroup->getDomainType() == DOMAIN_SEA)

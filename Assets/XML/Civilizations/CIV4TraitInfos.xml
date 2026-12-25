@@ -3059,6 +3059,32 @@
 				</FreePromotionSet>
 			</FreePromotionSets>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_EDGE</Type>
+			<Description>TXT_KEY_TRAIT_TEST_EDGE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_EDGE_SHORT</ShortDescription>
+			<!-- the ships pass the ice of the north and south edges -->
+			<FreePromotionSets>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_TEST_PASSAGE</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<FreePromotionUnitCombats>
+						<FreePromotionUnitCombat>
+							<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
+							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+						</FreePromotionUnitCombat>
+					</FreePromotionUnitCombats>
+				</FreePromotionSet>
+			</FreePromotionSets>
+			<MapWrap>
+				<bUnitsWrapX>1</bUnitsWrapX>
+				<bUnitsWrapY>1</bUnitsWrapY>
+			</MapWrap>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

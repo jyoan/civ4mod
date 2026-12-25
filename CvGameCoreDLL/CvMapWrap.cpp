@@ -3,7 +3,8 @@
 // MapWrap of the traits: an edge of the map is connected while a living player has a trait with it
 // (CvMap::updateTraitWrap, CvMap::setWrap), with what changes at that edge (the cities and their culture), and the ice
 // that melts with bMeltIce and comes back (CvMap::setIceMelted, rescueIceTrappedUnits). Python can connect the edges and
-// melt the ice too (CvMap::setExtraWrap).
+// melt the ice too (CvMap::setExtraWrap). With bUnitsWrapX and bUnitsWrapY only the units of the player cross the edges, and the
+// map stays as it is (CvMap::updateUnitsWrap).
 
 #include "CvGameCoreDLL.h"
 #include <algorithm>
@@ -41,6 +42,7 @@
 #include "CvMessageControl.h"
 
 static void rescueIceTrappedUnits(const std::vector<int>& aiFrozenPlots);
+static void rebuildLandscape();
 
 // MapWrap of the traits during the game (added by Trait Workshop): an edge of the map is connected while a living player has a
 // trait with bWrapX (east and west) or bWrapY (north and south), on top of the wrapping the map was made with (the map
@@ -124,6 +126,8 @@ void CvMap::updateTraitWrap()
 			rescueIceTrappedUnits(aiFrozenPlots);	// after the message about the ice
 		}
 	}
+
+	updateUnitsWrap();
 }
 
 // The edges and the ice of Python (added by Trait Workshop, CyMap.setExtraWrap): bWrapX connects the east and the west edge,
@@ -308,15 +312,7 @@ void CvMap::setWrap(bool bNewWrapX, bool bNewWrapY)
 
 	GC.getGameINLINE().updateTradeRoutes();
 
-	if (GC.IsGraphicsInitialized())
-	{
-		// As CvMap::setAllPlotTypes (the World Builder)
-		gDLL->getEngineIFace()->RebuildAllPlots();
-		updateMinimapColor();
-		gDLL->getEngineIFace()->SetDirty(MinimapTexture_DIRTY_BIT, true);
-		gDLL->getEngineIFace()->SetDirty(GlobeTexture_DIRTY_BIT, true);
-		gDLL->getInterfaceIFace()->setDirty(ColoredPlots_DIRTY_BIT, true);
-	}
+	rebuildLandscape();
 
 	if (GC.getGameINLINE().isFinalInitialized())
 	{
@@ -338,6 +334,223 @@ void CvMap::setWrap(bool bNewWrapX, bool bNewWrapY)
 		}
 	}
 }
+
+// The landscape after an edge was connected or disconnected on the screen: as CvMap::setAllPlotTypes (the World Builder)
+static void rebuildLandscape()
+{
+	if (GC.IsGraphicsInitialized())
+	{
+		gDLL->getEngineIFace()->RebuildAllPlots();
+		GC.getMapINLINE().updateMinimapColor();
+		gDLL->getEngineIFace()->SetDirty(MinimapTexture_DIRTY_BIT, true);
+		gDLL->getEngineIFace()->SetDirty(GlobeTexture_DIRTY_BIT, true);
+		gDLL->getInterfaceIFace()->setDirty(ColoredPlots_DIRTY_BIT, true);
+	}
+}
+
+
+// Units across the edges (MapWrap/bUnitsWrapX, bUnitsWrapY of the traits). The map stays disconnected (m_bWrapX, m_bWrapY), so the city
+// plots, the culture, the trade networks, the areas and the distances end at the edge for everyone, the player with the
+// trait too. These cross it: the paths of the units (the path finders of the units are given connected edges in
+// CvMap::setup, and pathValid stops the units of the other players there), the attacks (CvSelectionGroup::groupAttack,
+// groupAmphibMove), the sight of the units (CvPlot::changeAdjacentSight) and the screen of the active player
+// (CvMap::isWrapX, isWrapY, plot, which only the exe uses)
+
+bool CvMap::isUnitsWrapX(PlayerTypes ePlayer) const
+{
+	return (ePlayer != NO_PLAYER && m_abUnitsWrapX[ePlayer]);
+}
+
+bool CvMap::isUnitsWrapY(PlayerTypes ePlayer) const
+{
+	return (ePlayer != NO_PLAYER && m_abUnitsWrapY[ePlayer]);
+}
+
+bool CvMap::isAnyUnitsWrapX() const
+{
+	return m_bAnyUnitsWrapX;
+}
+
+bool CvMap::isAnyUnitsWrapY() const
+{
+	return m_bAnyUnitsWrapY;
+}
+
+void CvMap::updateAnyUnitsWrap()
+{
+	int iI;
+
+	m_bAnyUnitsWrapX = false;
+	m_bAnyUnitsWrapY = false;
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (m_abUnitsWrapX[iI])
+		{
+			m_bAnyUnitsWrapX = true;
+		}
+		if (m_abUnitsWrapY[iI])
+		{
+			m_bAnyUnitsWrapY = true;
+		}
+	}
+}
+
+// The players whose units cross the edges, from the traits of the living players. Called by updateTraitWrap. The sight is taken
+// away before the change and given again after it, as in setWrap
+void CvMap::updateUnitsWrap()
+{
+	bool abNewWrapX[MAX_PLAYERS];
+	bool abNewWrapY[MAX_PLAYERS];
+	bool bOldViewX = isWrapX();
+	bool bOldViewY = isWrapY();
+	bool bChanged = false;
+	int iI;
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+
+		abNewWrapX[iI] = (kPlayer.isAlive() && kPlayer.hasTraitFlag(&CvTraitInfo::isUnitsWrapX));
+		abNewWrapY[iI] = (kPlayer.isAlive() && kPlayer.hasTraitFlag(&CvTraitInfo::isUnitsWrapY));
+		if (abNewWrapX[iI] != m_abUnitsWrapX[iI] || abNewWrapY[iI] != m_abUnitsWrapY[iI])
+		{
+			bChanged = true;
+		}
+	}
+
+	if (!bChanged)
+	{
+		return;
+	}
+
+	updateSight(false);
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		m_abUnitsWrapX[iI] = abNewWrapX[iI];
+		m_abUnitsWrapY[iI] = abNewWrapY[iI];
+	}
+	updateAnyUnitsWrap();
+	setup();	// the path finders
+
+	updateSight(true);	// and the plot groups
+
+	if (isWrapX() != bOldViewX || isWrapY() != bOldViewY)
+	{
+		rebuildLandscape();
+	}
+}
+
+// CvGame::setActivePlayer: the screen of the new active player connects other edges than the one of the old
+void CvMap::updateViewWrap(PlayerTypes eOldActivePlayer)
+{
+	PlayerTypes eActivePlayer = GC.getGameINLINE().getActivePlayer();
+
+	if ((!isWrapXINLINE() && isUnitsWrapX(eActivePlayer) != isUnitsWrapX(eOldActivePlayer)) ||
+		(!isWrapYINLINE() && isUnitsWrapY(eActivePlayer) != isUnitsWrapY(eOldActivePlayer)))
+	{
+		rebuildLandscape();
+	}
+}
+
+// Whether two plots are next to each other only across an edge of the map that is not connected, and across which edges
+static bool isEdgeStep(const CvPlot* pFromPlot, const CvPlot* pToPlot, bool& bEdgeX, bool& bEdgeY)
+{
+	CvMap& kMap = GC.getMapINLINE();
+	int iDX = abs(pFromPlot->getX_INLINE() - pToPlot->getX_INLINE());
+	int iDY = abs(pFromPlot->getY_INLINE() - pToPlot->getY_INLINE());
+
+	bEdgeX = (!kMap.isWrapXINLINE() && iDX > 1 && iDX == kMap.getGridWidthINLINE() - 1);
+	bEdgeY = (!kMap.isWrapYINLINE() && iDY > 1 && iDY == kMap.getGridHeightINLINE() - 1);
+
+	if (!bEdgeX && !bEdgeY)
+	{
+		return false;
+	}
+
+	return ((bEdgeX || xDistance(pFromPlot->getX_INLINE(), pToPlot->getX_INLINE()) <= 1) && (bEdgeY || yDistance(pFromPlot->getY_INLINE(), pToPlot->getY_INLINE()) <= 1));
+}
+
+// A step across an edge that the units of ePlayer can take, where stepDistance is not 1
+bool CvMap::isUnitsEdgeStep(PlayerTypes ePlayer, const CvPlot* pFromPlot, const CvPlot* pToPlot) const
+{
+	bool bEdgeX;
+	bool bEdgeY;
+
+	if (!isUnitsWrapX(ePlayer) && !isUnitsWrapY(ePlayer))
+	{
+		return false;
+	}
+
+	return (isEdgeStep(pFromPlot, pToPlot, bEdgeX, bEdgeY) && (!bEdgeX || isUnitsWrapX(ePlayer)) && (!bEdgeY || isUnitsWrapY(ePlayer)));
+}
+
+// pathValid: a step across an edge that the units of ePlayer cannot take. The path finder has the edges connected once any
+// player crosses them
+bool CvMap::isEdgeStepBlocked(PlayerTypes ePlayer, const CvPlot* pFromPlot, const CvPlot* pToPlot) const
+{
+	bool bEdgeX;
+	bool bEdgeY;
+
+	if (!m_bAnyUnitsWrapX && !m_bAnyUnitsWrapY)
+	{
+		return false;
+	}
+
+	return (isEdgeStep(pFromPlot, pToPlot, bEdgeX, bEdgeY) && ((bEdgeX && !isUnitsWrapX(ePlayer)) || (bEdgeY && !isUnitsWrapY(ePlayer))));
+}
+
+// A step across an edge that is not connected on the screen of the active player: the unit is set down there, or it would slide
+// across the whole map. Only for the graphics
+bool CvMap::isEdgeStepOffView(const CvPlot* pFromPlot, const CvPlot* pToPlot) const
+{
+	return (pFromPlot != NULL && pToPlot != NULL && isEdgeStepBlocked(GC.getGameINLINE().getActivePlayer(), pFromPlot, pToPlot));
+}
+
+// estimateDirection: the difference of two plots that are next to each other across an edge that units cross
+void CvMap::adjustEdgeStep(int& iDX, int& iDY) const
+{
+	bool bEdgeX = (m_bAnyUnitsWrapX && !isWrapXINLINE() && abs(iDX) > 1 && abs(iDX) == getGridWidthINLINE() - 1);
+	bool bEdgeY = (m_bAnyUnitsWrapY && !isWrapYINLINE() && abs(iDY) > 1 && abs(iDY) == getGridHeightINLINE() - 1);
+
+	if ((bEdgeX || bEdgeY) && (bEdgeX || abs(iDX) <= 1) && (bEdgeY || abs(iDY) <= 1))
+	{
+		if (bEdgeX)
+		{
+			iDX = ((iDX > 0) ? -1 : 1);
+		}
+		if (bEdgeY)
+		{
+			iDY = ((iDY > 0) ? -1 : 1);
+		}
+	}
+}
+
+// pathHeuristic: stepDistance across the edges that any units cross. The path finder does not say whose path it is; for the
+// others it is lower than it could be, which does not change the length of the path
+int CvMap::getUnitsStepDistance(int iFromX, int iFromY, int iToX, int iToY) const
+{
+	return std::max(coordDistance(iFromX, iToX, getGridWidthINLINE(), isWrapXINLINE() || m_bAnyUnitsWrapX), coordDistance(iFromY, iToY, getGridHeightINLINE(), isWrapYINLINE() || m_bAnyUnitsWrapY));
+}
+
+// plotForUnitsINLINE, off the map
+CvPlot* CvMap::plotAcrossEdge(PlayerTypes ePlayer, int iX, int iY) const
+{
+	int iMapX;
+	int iMapY;
+
+	if (iX == INVALID_PLOT_COORD || iY == INVALID_PLOT_COORD)
+	{
+		return NULL;
+	}
+
+	iMapX = coordRange(iX, getGridWidthINLINE(), isWrapXINLINE() || isUnitsWrapX(ePlayer));
+	iMapY = coordRange(iY, getGridHeightINLINE(), isWrapYINLINE() || isUnitsWrapY(ePlayer));
+
+	return (isPlotINLINE(iMapX, iMapY) ? &(m_pMapPlots[plotNumINLINE(iMapX, iMapY)]) : NULL);
+}
+
 
 // The ice of MapWrap/bMeltIce (CvMap::setIceMelted): the impassable features on water (FEATURE_ICE in BtS)
 static bool isMeltableIce(const CvPlot* pPlot)

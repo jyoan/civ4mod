@@ -101,6 +101,8 @@ m_iSeaStartUnitClass(NO_UNITCLASS),
 m_bWrapX(false),
 m_bWrapY(false),
 m_bMeltIce(false),
+m_bUnitsWrapX(false),
+m_bUnitsWrapY(false),
 m_bFoundingVassal(false),
 m_iFoundingVassalCivilization(NO_CIVILIZATION),
 m_iFoundingVassalLeader(NO_LEADER),
@@ -878,6 +880,23 @@ bool CvTraitInfo::isMeltIceX() const
 bool CvTraitInfo::isMeltIceY() const
 {
 	return m_bMeltIce && m_bWrapY;
+}
+
+// MapWrap/bUnitsWrapX, bUnitsWrapY (added by Trait Workshop): the units of the player cross the east and west edges / the north and
+// south edges of the map, which stay disconnected for everything else and everyone else (CvMap::updateUnitsWrap)
+bool CvTraitInfo::isUnitsWrapX() const
+{
+	return m_bUnitsWrapX;
+}
+
+bool CvTraitInfo::isUnitsWrapY() const
+{
+	return m_bUnitsWrapY;
+}
+
+bool CvTraitInfo::isAnyMapWrap() const
+{
+	return m_bWrapX || m_bWrapY || m_bUnitsWrapX || m_bUnitsWrapY;
 }
 
 // CityFoundedUnits (added by Trait Workshop): units the player gets in each city it founds
@@ -4340,15 +4359,19 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 	m_aiStartBiasBonusValues.clear();
 	m_bSeaStart = false;
 	m_iSeaStartUnitClass = NO_UNITCLASS;
-	// MapWrap (added by Trait Workshop): bWrapX, bWrapY, bMeltIce
+	// MapWrap (added by Trait Workshop): bWrapX, bWrapY, bMeltIce, bUnitsWrapX, bUnitsWrapY
 	m_bWrapX = false;
 	m_bWrapY = false;
 	m_bMeltIce = false;
+	m_bUnitsWrapX = false;
+	m_bUnitsWrapY = false;
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "MapWrap"))
 	{
 		pXML->GetChildXmlValByName(&m_bWrapX, "bWrapX");
 		pXML->GetChildXmlValByName(&m_bWrapY, "bWrapY");
 		pXML->GetChildXmlValByName(&m_bMeltIce, "bMeltIce");
+		pXML->GetChildXmlValByName(&m_bUnitsWrapX, "bUnitsWrapX");
+		pXML->GetChildXmlValByName(&m_bUnitsWrapY, "bUnitsWrapY");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "StartBias"))

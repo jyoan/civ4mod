@@ -828,6 +828,8 @@ void CvGameTextMgr::parseTraitTerritoryEffects(CvWStringBuffer& szHelpString, Tr
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_MAP_WRAP_X", kTrait.isWrapX());
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_MAP_WRAP_Y", kTrait.isWrapY());
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_MAP_MELT_ICE", kTrait.isMeltIce());
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_MAP_UNITS_WRAP_X", kTrait.isUnitsWrapX());
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_MAP_UNITS_WRAP_Y", kTrait.isUnitsWrapY());
 
 	// FoundingVassal (added by Trait Workshop): "When founding the first city, Rome led by Caesar joins the game within 5 tiles of
 	// it ...", then the difficulty of its AI modifiers

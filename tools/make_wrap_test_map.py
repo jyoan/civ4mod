@@ -17,6 +17,7 @@ import os
 
 WIDTH = 24
 HEIGHT = 16
+DESCRIPTION = 'Claude test: the edges of the map and the ice (destroy India, then adopt the test civic)'
 PLOT_LAND = 2
 PLOT_OCEAN = 3
 # The polar seas: x 3 to 11, y 0 to 2 (south) and 13 to 15 (north)
@@ -84,7 +85,7 @@ def build_plots():
 def write(path):
 	lines = ['Version=11', 'BeginGame', '\tEra=ERA_ANCIENT', '\tSpeed=GAMESPEED_NORMAL', '\tCalendar=CALENDAR_DEFAULT',
 		'\tGameTurn=0', '\tMaxTurns=0', '\tMaxCityElimination=0', '\tTargetScore=0', '\tStartYear=-4000',
-		'\tDescription=Claude test: the edges of the map and the ice (destroy India, then adopt the test civic)',
+		'\tDescription=' + DESCRIPTION,
 		'\tModPath=Mods\\Trait_Workshop', 'EndGame']
 	for team in range(18):
 		lines += ['BeginTeam', '\tTeamID=%d' % team, '\tContactWithTeam=%d' % team]

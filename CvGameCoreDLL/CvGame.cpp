@@ -4638,6 +4638,7 @@ void CvGame::setActivePlayer(PlayerTypes eNewValue, bool bForceHotSeat)
 
 		if (GC.IsGraphicsInitialized())
 		{
+			GC.getMapINLINE().updateViewWrap(eOldActivePlayer);	// added by Trait Workshop: MapWrap/bUnitsWrapX of the traits
 			GC.getMapINLINE().updateFog();
 			GC.getMapINLINE().updateVisibility();
 			GC.getMapINLINE().updateSymbols();
@@ -8382,7 +8383,7 @@ void CvGame::setPlotExtraYield(int iX, int iY, YieldTypes eYield, int iExtraYiel
 		m_aPlotExtraYields.push_back(kExtraYield);
 	}
 
-	CvPlot* pPlot = GC.getMapINLINE().plot(iX, iY);
+	CvPlot* pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
 	if (NULL != pPlot)
 	{
 		pPlot->updateYield();
@@ -8400,7 +8401,7 @@ void CvGame::removePlotExtraYield(int iX, int iY)
 		}
 	}
 
-	CvPlot* pPlot = GC.getMapINLINE().plot(iX, iY);
+	CvPlot* pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
 	if (NULL != pPlot)
 	{
 		pPlot->updateYield();

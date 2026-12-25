@@ -211,6 +211,30 @@ public:
 	bool isExtraWrapX() const;	// Exposed to Python (added by Trait Workshop)
 	bool isExtraWrapY() const;	// Exposed to Python (added by Trait Workshop)
 	bool isExtraMeltIce() const;	// Exposed to Python (added by Trait Workshop)
+
+	// MapWrap/bUnitsWrapX, bUnitsWrapY of the traits (added by Trait Workshop, CvMapWrap.cpp): the units of a player cross an edge of the
+	// map that is not connected. isWrapX, isWrapY, isWrap, plot and pointToPlot are for the exe: they follow the active
+	// player, whose screen shows the edges its units cross connected. The code of the DLL uses the INLINE functions
+	bool isUnitsWrapX(PlayerTypes ePlayer) const;
+	bool isUnitsWrapY(PlayerTypes ePlayer) const;
+	bool isAnyUnitsWrapX() const;
+	bool isAnyUnitsWrapY() const;
+	void updateUnitsWrap();
+	void updateViewWrap(PlayerTypes eOldActivePlayer);
+	bool isUnitsEdgeStep(PlayerTypes ePlayer, const CvPlot* pFromPlot, const CvPlot* pToPlot) const;
+	bool isEdgeStepBlocked(PlayerTypes ePlayer, const CvPlot* pFromPlot, const CvPlot* pToPlot) const;
+	bool isEdgeStepOffView(const CvPlot* pFromPlot, const CvPlot* pToPlot) const;
+	void adjustEdgeStep(int& iDX, int& iDY) const;
+	int getUnitsStepDistance(int iFromX, int iFromY, int iToX, int iToY) const;
+	CvPlot* plotAcrossEdge(PlayerTypes ePlayer, int iX, int iY) const;
+#ifdef _USRDLL
+	// The plot at iX, iY for the units of ePlayer (NO_PLAYER: plotINLINE)
+	inline CvPlot* plotForUnitsINLINE(PlayerTypes ePlayer, int iX, int iY) const
+	{
+		CvPlot* pPlot = plotINLINE(iX, iY);
+		return ((pPlot == NULL && ePlayer != NO_PLAYER && (m_abUnitsWrapX[ePlayer] || m_abUnitsWrapY[ePlayer])) ? plotAcrossEdge(ePlayer, iX, iY) : pPlot);
+	}
+#endif
 	DllExport WorldSizeTypes getWorldSize();															// Exposed to Python
 	DllExport ClimateTypes getClimate();																	// Exposed to Python
 	DllExport SeaLevelTypes getSeaLevel();																// Exposed to Python
@@ -342,10 +366,18 @@ protected:
 	std::vector<int> m_aiMeltedIceFeatures;
 	std::vector<int> m_aiMeltedIceVarieties;
 
+	// MapWrap/bUnitsWrapX, bUnitsWrapY of the traits (added by Trait Workshop): the players whose units cross the edges. Saved, not asked
+	// from the traits, because the sight of the units on the map was counted with them. m_bAny...: whether there is any
+	bool m_abUnitsWrapX[MAX_PLAYERS];
+	bool m_abUnitsWrapY[MAX_PLAYERS];
+	bool m_bAnyUnitsWrapX;
+	bool m_bAnyUnitsWrapY;
+
 	void calculateAreas();
 	void ensureRegions() const;
 	void calculatePeakRanges();
 	void ensurePeakRanges() const;
+	void updateAnyUnitsWrap();
 
 };
 
