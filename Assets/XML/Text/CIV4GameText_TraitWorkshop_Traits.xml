@@ -633,6 +633,15 @@
 		<Japanese>&#24029;&#27839;&#12356;%D1_Num%%</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_START_BIAS_LAKE</Tag>
+		<English>Lake %D1_Num%% per tile</English>
+		<French>Lake %D1_Num%% per tile</French>
+		<German>Lake %D1_Num%% per tile</German>
+		<Italian>Lake %D1_Num%% per tile</Italian>
+		<Spanish>Lake %D1_Num%% per tile</Spanish>
+		<Japanese>&#28246;1&#12479;&#12452;&#12523;&#12372;&#12392;&#12395;%D1_Num%%</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_START_BIAS_PLOT</Tag>
 		<English>%s1_Name %D2_Num%% per tile</English>
 		<French>%s1_Name %D2_Num%% per tile</French>

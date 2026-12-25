@@ -2184,6 +2184,7 @@ void CvCivilizationInfo::initTraitWorkshop()
 	m_pbUniqueBuilds = NULL;
 	m_iStartBiasCoastal = 0;
 	m_iStartBiasRiver = 0;
+	m_iStartBiasLake = 0;
 	m_piStartBiasTerrains = NULL;
 	m_piStartBiasFeatures = NULL;
 	m_piStartBiasBonuses = NULL;
@@ -2207,6 +2208,7 @@ void CvCivilizationInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 	// Start bias (added by Trait Workshop): the terrains, features and bonuses are loaded before the civilizations
 	pXML->GetChildXmlValByName(&m_iStartBiasCoastal, "iStartBiasCoastal");
 	pXML->GetChildXmlValByName(&m_iStartBiasRiver, "iStartBiasRiver");
+	pXML->GetChildXmlValByName(&m_iStartBiasLake, "iStartBiasLake");
 	pXML->SetVariableListTagPair(&m_piStartBiasTerrains, "StartBiasTerrains", sizeof(GC.getTerrainInfo((TerrainTypes)0)), GC.getNumTerrainInfos());
 	pXML->SetVariableListTagPair(&m_piStartBiasFeatures, "StartBiasFeatures", sizeof(GC.getFeatureInfo((FeatureTypes)0)), GC.getNumFeatureInfos());
 	pXML->SetVariableListTagPair(&m_piStartBiasBonuses, "StartBiasBonuses", sizeof(GC.getBonusInfo((BonusTypes)0)), GC.getNumBonusInfos());
@@ -2283,11 +2285,18 @@ void CvCivilizationInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClass
 			m_piStartBiasBonuses[iBias] = 0;
 		}
 	}
+
+	// uiFlag < 4: cache written before iStartBiasLake existed
+	m_iStartBiasLake = 0;
+	if (uiFlag > 3)
+	{
+		stream->Read(&m_iStartBiasLake);
+	}
 }
 
 void CvCivilizationInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag=3;
+	uint uiFlag=4;	// 4: iStartBiasLake
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(GC.getNumTraitInfos(), m_pbTraits);
@@ -2297,6 +2306,7 @@ void CvCivilizationInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	stream->Write(GC.getNumTerrainInfos(), m_piStartBiasTerrains);
 	stream->Write(GC.getNumFeatureInfos(), m_piStartBiasFeatures);
 	stream->Write(GC.getNumBonusInfos(), m_piStartBiasBonuses);
+	stream->Write(m_iStartBiasLake);
 }
 
 // --- CvBuildInfo
@@ -2383,6 +2393,7 @@ void CvImprovementInfo::initTraitWorkshop()
 	m_bMakesPassable = false;
 	m_bEnemyTerritory = false;
 	m_bTunnel = false;
+	m_bRequiresLake = false;
 	m_iPassageMoveCost = 0;
 	m_iUniqueChance = 0;
 	m_bImpassable = false;
@@ -2410,6 +2421,7 @@ void CvImprovementInfo::uninitTraitWorkshop()
 void CvImprovementInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 {
 	pXML->GetChildXmlValByName(&m_iAIWeight, "iAIWeight");	// added by Trait Workshop
+	pXML->GetChildXmlValByName(&m_bRequiresLake, "bRequiresLake");	// added by Trait Workshop
 	// Python hooks and Actions (added by Trait Workshop)
 	m_kEvents.read(pXML, ACTION_OWNER_IMPROVEMENT);
 
@@ -2619,11 +2631,18 @@ void CvImprovementInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassF
 	{
 		stream->Read(&m_iAIWeight);
 	}
+
+	// uiFlag < 18: cache written before bRequiresLake existed
+	m_bRequiresLake = false;
+	if (uiFlag > 17)
+	{
+		stream->Read(&m_bRequiresLake);
+	}
 }
 
 void CvImprovementInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag=17;	// 17: LeaderType and iMaxPopulation in the Actions, 16: bOutmatched and bInvaded in the Actions, 15: iAIValue of the Actions, 14: iAIWeight, 13: CvInfoEvents (the Python hooks and the Actions), 12: bTunnel, 11: AdjacentPlotYieldChanges, 10: bEnemyTerritory, 9: Transform, 8: PrereqOrTraits, 1: AdjacentPeakYieldChanges, 2: ReplacedImprovement, 3: bMakesPassable, iPassageMoveCost, 4: iUniqueChance, bImpassable, 5: adjacent yields, iUniqueRange, iMaxPerCity, iMaxPerPlayer, 6: iRange, iHealRateChange, iRangeDefenseModifier, iPlotVisibilityChange, 7: iCulture, iCultureRange (added by Trait Workshop)
+	uint uiFlag=18;	// 18: bRequiresLake, 17: LeaderType and iMaxPopulation in the Actions, 16: bOutmatched and bInvaded in the Actions, 15: iAIValue of the Actions, 14: iAIWeight, 13: CvInfoEvents (the Python hooks and the Actions), 12: bTunnel, 11: AdjacentPlotYieldChanges, 10: bEnemyTerritory, 9: Transform, 8: PrereqOrTraits, 1: AdjacentPeakYieldChanges, 2: ReplacedImprovement, 3: bMakesPassable, iPassageMoveCost, 4: iUniqueChance, bImpassable, 5: adjacent yields, iUniqueRange, iMaxPerCity, iMaxPerPlayer, 6: iRange, iHealRateChange, iRangeDefenseModifier, iPlotVisibilityChange, 7: iCulture, iCultureRange (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(NUM_YIELD_TYPES, m_piAdjacentPeakYieldChange);
@@ -2655,6 +2674,7 @@ void CvImprovementInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	stream->Write(m_bTunnel);
 	m_kEvents.write(stream);
 	stream->Write(m_iAIWeight);
+	stream->Write(m_bRequiresLake);
 }
 
 // --- CvLeaderHeadInfo

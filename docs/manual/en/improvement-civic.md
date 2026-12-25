@@ -98,7 +98,7 @@ The mod uses `PrereqOrTraits` in several infos. It is a list of `<TraitType>`: t
 - Roads can be built, and trade routes and resources connect. The tile is still impassable in the other tests, so a city cannot be built and the yield of the tile stays 0.
 - Before the improvement is built, only workers that can build it can enter the peak, so peaks in the area where it can be built are also used by the paths of workers.
 - If it is pillaged it cannot be passed (units on it can leave). On a finished improvement, units do not take the damage of `Movement/ImpassablePlotPassages` of a promotion, and the movement cost is only `iPassageMoveCost`.
-- **It can be used for a water improvement (`bWater` 1)** (like the polders of the Netherlands in Civ6). A lake and the coast are `TERRAIN_COAST`. Land units can walk on the tile and there is no penalty for landing. Citizens can work it without `isWaterWork`, and a blockade does not affect it. Before it is built, only workers can enter that water tile, and only **from land** (so that they cannot walk on the sea). If it is pillaged, the land units on it move to land nearby. The tile is still water, so ships can pass it too.
+- **It can be used for a water improvement (`bWater` 1)** (like the polders of the Netherlands in Civ6). A lake and the coast are `TERRAIN_COAST`. Land units can walk on the tile and there is no penalty for landing. Citizens can work it without `isWaterWork`, and a blockade does not affect it. Before it is built, only workers can enter that water tile, and only **from land** or from a finished improvement of this kind (so that they cannot walk on the sea). The tiles in the middle of a lake are built one after another from the shore. The workers of the AI build them too. If it is pillaged, the land units on it move to land nearby. The tile is still water, so ships can pass it too.
 - The text shows lines for these.
 
 ```xml
@@ -110,6 +110,25 @@ The mod uses `PrereqOrTraits` in several infos. It is a list of `<TraitType>`: t
 		<bMakesValid>1</bMakesValid>
 	</TerrainMakesValid>
 </TerrainMakesValids>
+```
+
+### ImprovementInfo/bRequiresLake
+
+- Value: a boolean.
+- An improvement that can only be built on lake tiles. Lakes and the coast of the sea have the same terrain (`TERRAIN_COAST`), so `TerrainMakesValids` cannot tell them apart.
+- Also write `bWater` 1 and `TERRAIN_COAST` in `TerrainMakesValids`. Write `bMakesPassable` too if land units should walk on it.
+- The text shows a line "Can only be built on a lake".
+
+```xml
+<bWater>1</bWater>
+<TerrainMakesValids>
+	<TerrainMakesValid>
+		<TerrainType>TERRAIN_COAST</TerrainType>
+		<bMakesValid>1</bMakesValid>
+	</TerrainMakesValid>
+</TerrainMakesValids>
+<bMakesPassable>1</bMakesPassable>
+<bRequiresLake>1</bRequiresLake>
 ```
 
 ### ImprovementInfo/iUniqueChance, PrereqOrTraits, bImpassable

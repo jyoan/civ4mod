@@ -2174,6 +2174,12 @@ bool CvPlot::canHaveImprovement(ImprovementTypes eImprovement, TeamTypes eTeam, 
 		return false;
 	}
 
+	// bRequiresLake (added by Trait Workshop)
+	if (GC.getImprovementInfo(eImprovement).isRequiresLake() && !isLake())
+	{
+		return false;
+	}
+
 	if (getFeatureType() != NO_FEATURE)
 	{
 		if (GC.getFeatureInfo(getFeatureType()).isNoImprovement())

@@ -1300,6 +1300,24 @@ int changeIrrigated(FAStarNode* parent, FAStarNode* node, int data, const void* 
 }
 
 
+// bMakesPassable of the improvements on water (added by Trait Workshop): a unit of the group may not step between these two plots
+static bool isGroupUnbuiltWaterStep(CvSelectionGroup* pSelectionGroup, const CvPlot* pFromPlot, const CvPlot* pToPlot)
+{
+	CLLNode<IDInfo>* pUnitNode;
+	CvUnit* pLoopUnit;
+
+	for (pUnitNode = pSelectionGroup->headUnitNode(); pUnitNode != NULL; pUnitNode = pSelectionGroup->nextUnitNode(pUnitNode))
+	{
+		pLoopUnit = ::getUnit(pUnitNode->m_data);
+		if (pLoopUnit != NULL && pLoopUnit->isUnbuiltWaterStep(pFromPlot, pToPlot))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
 // Tunnels (bTunnel of the improvements, added by Trait Workshop): a unit of the group that goes through the tunnel there
 static bool isGroupTunnelOnlyPlot(CvSelectionGroup* pSelectionGroup, const CvPlot* pPlot)
 {
@@ -1644,6 +1662,12 @@ int pathValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointe
 		{
 			return FALSE;
 		}
+	}
+
+	// Land units between two water plots, only over improvements with bMakesPassable (added by Trait Workshop)
+	if (pSelectionGroup->getDomainType() == DOMAIN_LAND && pFromPlot->isWater() && pToPlot->isWater() && isGroupUnbuiltWaterStep(pSelectionGroup, pFromPlot, pToPlot))
+	{
+		return FALSE;
 	}
 
 	// No step across a wall of a labyrinth of a player at war with the group (added by Trait Workshop, CvLabyrinth.cpp)

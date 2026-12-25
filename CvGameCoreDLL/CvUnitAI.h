@@ -137,6 +137,7 @@ protected:
 	bool AI_switchHurry();
 	bool AI_hurry();
 	bool AI_workerSacrifice();	// added by Trait Workshop
+	bool AI_isPassableWaterValid(const CvPlot* pPlot) const;	// added by Trait Workshop: a part of AI_plotValid
 	bool AI_greatWork();
 	bool AI_offensiveAirlift();
 	bool AI_paradrop(int iRange);

@@ -248,7 +248,7 @@
 - キャッシュの形式: `CvCivilizationInfo` `uiFlag=2`。
 - Python は `CvCivilizationInfo.isUniqueBuild(i)` / `isBuildOfCivilization(i)`
 
-### 文明: `iStartBiasCoastal`・`iStartBiasRiver`・`StartBiasTerrains`・`StartBiasFeatures`・`StartBiasBonuses`。志向: `StartBias`（`iCoastal`・`iRiver`・`Terrains`・`Features`・`BonusBiases`）
+### 文明: `iStartBiasCoastal`・`iStartBiasRiver`・`iStartBiasLake`・`StartBiasTerrains`・`StartBiasFeatures`・`StartBiasBonuses`。志向: `StartBias`（`iCoastal`・`iRiver`・`iLake`・`Terrains`・`Features`・`BonusBiases`）
 
 - ファイル: `CIV4CivilizationInfos.xml` / `CIV4TraitInfos.xml`
 - 志向の側は 2026-11-23 に `<StartBias>` の子に移し、名前から `StartBias` を省いた（`StartBiasBonuses` は `BonusBiases`。`<NoObsolescence><Bonuses>` と Schema の要素名が重なるため）。
@@ -259,6 +259,7 @@
 - 開始位置は、プレイヤーごとに都市を建てる価値の一番高いタイルを選ぶ（`CvPlayer::findStartingPlot`）ので、その価値に % を足す（合計が -100% 未満なら 0）。
 - `iStartBiasCoastal`: 開始タイルが海（湖でない。`MIN_WATER_SIZE_FOR_OCEAN`）に面していれば。
 - `iStartBiasRiver`: 川沿いなら。
+- `iStartBiasLake`（2026-12-25）: 都市圏（既定の半径の 21 タイル）の湖 1 タイルごとに。湖と海の沿岸は同じ地形なので、`StartBiasTerrains` では湖だけを好めない。説明文は `TXT_KEY_START_BIAS_LAKE`。文明のキャッシュの `uiFlag` 4。
 - `StartBiasTerrains`（`TerrainType` + `iStartBias`）・`StartBiasFeatures`（`FeatureType` + `iStartBias`）・`StartBiasBonuses`（`BonusType` + `iStartBias`）: 都市圏（既定の半径の 21 タイル）の 1 タイルごとに。
 - 丘陵は `TERRAIN_HILL` と下の地形の両方、山岳は `TERRAIN_PEAK` として数える。
 - 文明と、そのプレイヤーの志向（指導者・文明・開始時の志向）の値を合計する。

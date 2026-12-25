@@ -348,6 +348,7 @@
 	</ElementType>
 	<ElementType name="iStartBiasCoastal" content="textOnly" dt:type="int"/>
 	<ElementType name="iStartBiasRiver" content="textOnly" dt:type="int"/>
+	<ElementType name="iStartBiasLake" content="textOnly" dt:type="int"/>
 	<ElementType name="iStartBias" content="textOnly" dt:type="int"/>
 	<ElementType name="StartBiasTerrain" content="eltOnly">
 		<element type="TerrainType"/>
@@ -1614,6 +1615,7 @@
 	<!-- Trait tags: Start of the game -->
 	<ElementType name="iCoastal" content="textOnly" dt:type="int"/>
 	<ElementType name="iRiver" content="textOnly" dt:type="int"/>
+	<ElementType name="iLake" content="textOnly" dt:type="int"/>
 	<ElementType name="Terrains" content="eltOnly">
 		<element type="StartBiasTerrain" minOccurs="0" maxOccurs="*"/>
 		<element type="TerrainType" minOccurs="0" maxOccurs="*"/>
@@ -1632,6 +1634,7 @@
 	<ElementType name="StartBias" content="eltOnly">
 		<element type="iCoastal" minOccurs="0"/>
 		<element type="iRiver" minOccurs="0"/>
+		<element type="iLake" minOccurs="0"/>
 		<element type="Terrains" minOccurs="0"/>
 		<element type="Features" minOccurs="0"/>
 		<element type="BonusBiases" minOccurs="0"/>
@@ -2441,6 +2444,7 @@
 		<element type="UniqueBuilds" minOccurs="0"/>
 		<element type="iStartBiasCoastal" minOccurs="0"/>
 		<element type="iStartBiasRiver" minOccurs="0"/>
+		<element type="iStartBiasLake" minOccurs="0"/>
 		<element type="StartBiasTerrains" minOccurs="0"/>
 		<element type="StartBiasFeatures" minOccurs="0"/>
 		<element type="StartBiasBonuses" minOccurs="0"/>

@@ -3029,6 +3029,7 @@ public:
 	void updateCivilizationUniqueBuilds();
 	int getStartBiasCoastal() const;				// Exposed to Python: start bias (added by Trait Workshop)
 	int getStartBiasRiver() const;					// Exposed to Python
+	int getStartBiasLake() const;					// Exposed to Python
 	int getStartBiasTerrain(int i) const;			// Exposed to Python
 	int getStartBiasFeature(int i) const;			// Exposed to Python
 	int getStartBiasBonus(int i) const;				// Exposed to Python
@@ -3087,6 +3088,7 @@ protected:
 	bool* m_pbUniqueBuilds;
 	int m_iStartBiasCoastal;				// start bias (added by Trait Workshop)
 	int m_iStartBiasRiver;
+	int m_iStartBiasLake;
 	int* m_piStartBiasTerrains;
 	int* m_piStartBiasFeatures;
 	int* m_piStartBiasBonuses;
@@ -3781,6 +3783,7 @@ public:
 	bool isMakesPassable() const;					// Exposed to Python: bMakesPassable (added by Trait Workshop)
 	bool isEnemyTerritory() const;					// Exposed to Python: bEnemyTerritory (added by Trait Workshop)
 	bool isTunnel() const;					// Exposed to Python: bTunnel (added by Trait Workshop)
+	bool isRequiresLake() const;			// Exposed to Python: bRequiresLake (added by Trait Workshop)
 	int getPassageMoveCost() const;				// Exposed to Python: iPassageMoveCost (added by Trait Workshop)
 	int getReplacedImprovement() const;				// Exposed to Python: ReplacedImprovement (added by Trait Workshop)
 	void setImprovementUpgrade(int i);
@@ -3886,6 +3889,7 @@ protected:
 	bool m_bMakesPassable;
 	bool m_bEnemyTerritory;	// added by Trait Workshop
 	bool m_bTunnel;	// added by Trait Workshop
+	bool m_bRequiresLake;	// added by Trait Workshop
 	int m_iPassageMoveCost;
 	int m_iUniqueChance;
 	std::vector<int> m_aiPrereqOrTraits;	// added by Trait Workshop
@@ -5602,6 +5606,7 @@ public:
 	int* getLakePlotYieldChangePerEraArray() const;
 	int getStartBiasCoastal() const;				// Exposed to Python: start bias (added by Trait Workshop)
 	int getStartBiasRiver() const;					// Exposed to Python
+	int getStartBiasLake() const;					// Exposed to Python
 	int getStartBiasTerrain(int i) const;			// Exposed to Python
 	int getStartBiasFeature(int i) const;			// Exposed to Python
 	int getStartBiasBonus(int i) const;				// Exposed to Python
@@ -6170,6 +6175,7 @@ protected:
 	int* m_paiLakePlotYieldChangePerEra;
 	int m_iStartBiasCoastal;				// start bias (added by Trait Workshop)
 	int m_iStartBiasRiver;
+	int m_iStartBiasLake;
 	int* m_piStartBiasTerrains;
 	int* m_piStartBiasFeatures;
 	int* m_piStartBiasBonuses;

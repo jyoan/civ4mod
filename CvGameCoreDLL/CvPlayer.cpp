@@ -1111,6 +1111,7 @@ struct StartBias
 {
 	int iCoastal;
 	int iRiver;
+	int iLake;
 	int iHillTerrain;
 	int iPeakTerrain;
 	std::vector<int> aiTerrain;
@@ -1126,6 +1127,7 @@ static bool buildStartBias(const CvPlayer& kPlayer, StartBias& kBias)
 
 	kBias.iCoastal = 0;
 	kBias.iRiver = 0;
+	kBias.iLake = 0;
 	kBias.iHillTerrain = getHillTerrain();
 	kBias.iPeakTerrain = getPeakTerrain();
 	kBias.aiTerrain.assign(GC.getNumTerrainInfos(), 0);
@@ -1156,6 +1158,7 @@ static bool buildStartBias(const CvPlayer& kPlayer, StartBias& kBias)
 			CvCivilizationInfo& kCiv = GC.getCivilizationInfo(kPlayer.getCivilizationType());
 			kBias.iCoastal += kCiv.getStartBiasCoastal();
 			kBias.iRiver += kCiv.getStartBiasRiver();
+			kBias.iLake += kCiv.getStartBiasLake();
 			for (iJ = 0; iJ < GC.getNumTerrainInfos(); iJ++)
 			{
 				kBias.aiTerrain[iJ] += kCiv.getStartBiasTerrain(iJ);
@@ -1174,6 +1177,7 @@ static bool buildStartBias(const CvPlayer& kPlayer, StartBias& kBias)
 			CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iI);
 			kBias.iCoastal += kTrait.getStartBiasCoastal();
 			kBias.iRiver += kTrait.getStartBiasRiver();
+			kBias.iLake += kTrait.getStartBiasLake();
 			for (iJ = 0; iJ < GC.getNumTerrainInfos(); iJ++)
 			{
 				kBias.aiTerrain[iJ] += kTrait.getStartBiasTerrain(iJ);
@@ -1189,7 +1193,7 @@ static bool buildStartBias(const CvPlayer& kPlayer, StartBias& kBias)
 		}
 	}
 
-	bAny = (kBias.iCoastal != 0 || kBias.iRiver != 0);
+	bAny = (kBias.iCoastal != 0 || kBias.iRiver != 0 || kBias.iLake != 0);
 	for (iJ = 0; iJ < GC.getNumTerrainInfos() && !bAny; iJ++)
 	{
 		bAny = (kBias.aiTerrain[iJ] != 0);
@@ -1206,7 +1210,7 @@ static bool buildStartBias(const CvPlayer& kPlayer, StartBias& kBias)
 	return bAny;
 }
 
-// The % the bias adds to the found value of a plot: coast (an ocean, not a lake) and river at the plot; terrains (hills and
+// The % the bias adds to the found value of a plot: coast (an ocean, not a lake) and river at the plot; lakes, terrains (hills and
 // peaks count as TERRAIN_HILL and TERRAIN_PEAK, hills also as the terrain below), features and bonuses for each plot of the
 // default city radius
 static int getStartBiasPercent(const CvPlot* pPlot, const StartBias& kBias)
@@ -1229,6 +1233,11 @@ static int getStartBiasPercent(const CvPlot* pPlot, const StartBias& kBias)
 		if (pLoopPlot == NULL)
 		{
 			continue;
+		}
+
+		if (kBias.iLake != 0 && pLoopPlot->isLake())
+		{
+			iBias += kBias.iLake;
 		}
 
 		if (pLoopPlot->isPeak())

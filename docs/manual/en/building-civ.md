@@ -325,6 +325,7 @@ The start position of each player is the tile where a city is the most valuable 
 |---|---|---|
 | `iStartBiasCoastal` | `iCoastal` | The start tile touches the ocean (not a lake; `MIN_WATER_SIZE_FOR_OCEAN`). |
 | `iStartBiasRiver` | `iRiver` | The start tile is next to a river. |
+| `iStartBiasLake` | `iLake` | For each lake tile in the city area (the 21 tiles of the default radius). Lakes and the coast of the sea have the same terrain (`TERRAIN_COAST`), so `StartBiasTerrains` cannot tell them apart. |
 | `StartBiasTerrains`: `<StartBiasTerrain>` (`<TerrainType>`, `<iStartBias>`) | `Terrains`: `<StartBiasTerrain>` | For each such tile in the city area (the 21 tiles of the default radius). |
 | `StartBiasFeatures`: `<StartBiasFeature>` (`<FeatureType>`, `<iStartBias>`) | `Features`: `<StartBiasFeature>` | The same, for features. |
 | `StartBiasBonuses`: `<StartBiasBonus>` (`<BonusType>`, `<iStartBias>`) | `BonusBiases`: `<StartBiasBonus>` | The same, for resources. (The trait uses `BonusBiases` because `Bonuses` is already the name of an element of `NoObsolescence`.) |

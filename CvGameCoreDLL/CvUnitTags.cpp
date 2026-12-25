@@ -1919,8 +1919,9 @@ bool CvUnit::canEnterImpassablePlot(const CvPlot* pPlot, bool bTunnel) const
 	}
 
 	// bMakesPassable of the improvement, on impassable and water plots, and the workers that can build it there and could not
-	// get there otherwise (added by Trait Workshop). On water only from land or the plot they are on, or a worker of a civilization
-	// with polders would walk across the sea of its borders. Not canBuild(): it asks this function for the domain
+	// get there otherwise (added by Trait Workshop). On water only from land, from such an improvement or the plot they are on, or a
+	// worker of a civilization with polders would walk across the sea of its borders (isUnbuiltWaterStep does the same for the steps
+	// of a path). Not canBuild(): it asks this function for the domain
 	if (getDomainType() == DOMAIN_LAND && (pPlot->isImpassable() || pPlot->isWater()))
 	{
 		if (pPlot->isImprovementPassable())
@@ -1928,7 +1929,7 @@ bool CvUnit::canEnterImpassablePlot(const CvPlot* pPlot, bool bTunnel) const
 			return true;
 		}
 
-		if (workRate(true) > 0 && (!pPlot->isWater() || atPlot(pPlot) || (plot() != NULL && !plot()->isWater())))
+		if (workRate(true) > 0 && (!pPlot->isWater() || atPlot(pPlot) || (plot() != NULL && (!plot()->isWater() || plot()->isImprovementPassable()))))
 		{
 			for (iI = 0; iI < GC.getNumBuildInfos(); iI++)
 			{
@@ -1947,6 +1948,19 @@ bool CvUnit::canEnterImpassablePlot(const CvPlot* pPlot, bool bTunnel) const
 	}
 
 	return (getImpassablePlotPassageDamage(pPlot) >= 0);
+}
+
+// A step of this unit between two water plots without a bMakesPassable improvement, where only its work lets it in
+// (canEnterImpassablePlot): not allowed, so the paths of the workers reach the middle of a lake over finished improvements only
+// (added by Trait Workshop)
+bool CvUnit::isUnbuiltWaterStep(const CvPlot* pFromPlot, const CvPlot* pToPlot) const
+{
+	if (getDomainType() != DOMAIN_LAND || !pFromPlot->isWater() || !pToPlot->isWater() || canMoveAllTerrain())
+	{
+		return false;
+	}
+
+	return (!pFromPlot->isImprovementPassable() && !pToPlot->isImprovementPassable() && getImpassablePlotPassageDamage(pToPlot) < 0);
 }
 
 // Shipwreck (added by Trait Workshop): the promotion of the unit with the longest Shipwreck/iRange (the first one on a tie), whose
