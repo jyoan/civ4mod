@@ -1047,3 +1047,31 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | Medb の一枚絵 | oil painting portrait of Queen Medb of Connacht, legendary Iron Age Irish queen, proud woman in her forties with long pale golden hair, confident half smile, heavy twisted gold torc, gold circlet, crimson wool cloak fastened with a large round brooch, holding a slender spear, half body, background of misty green Irish hills with a herd of cattle and a round earthwork fort | ブーディカ（赤毛）と見分けられるように、淡い金髪にし、金の飾りで豊かさを見せる。背景に牛を入れる。肌の出ない衣装にする |
 | Medb_Angry | 同じ絵で、笑みを消し、あごを上げて見下ろしている | 構図は変えない |
 | PROJECT_CURSE_OF_MACHA | a ghostly red-cloaked woman running ahead of two chariot horses under a stormy sky, shields and spears of fallen asleep warriors in the grass below | 顔は細かく描かない |
+
+## AQ. アッシリア（2026-12-25。未依頼）
+
+`civ-design` の文明アッシリア（指導者ティグラト・ピレセル3世・アッシュールバニパル）の分。仕様と作り方は J・K と同じ。画像は `art-src/assyria/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/assyria/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| TiglathPileser_Happy.dds / TiglathPileser_Angry.dds（指導者の一枚絵、2 枚） | `art-src/assyria/handoff/Art/LeaderHeads/TiglathPileser/` | ギルガメシュ（3D） | G の国王と同じ形式と手順 |
+| Ashurbanipal_Happy.dds / Ashurbanipal_Angry.dds（指導者の一枚絵、2 枚） | `art-src/assyria/handoff/Art/LeaderHeads/Ashurbanipal/` | ハンムラビ（3D） | G の国王と同じ形式と手順 |
+| LEADER_TIGLATH_PILESER・LEADER_ASHURBANIPAL（ボタン） | `Buttons/LeaderHeads/` | ギルガメシュ・ハンムラビ | 縦に縮める前の一枚絵から作る |
+| FlagDECAL_Assyria.dds（旗） | `art-src/assyria/handoff/Art/Interface/TeamColor/` | バビロニア | 128×128、DXT5、ミップマップ 3 |
+| CIVILIZATION_ASSYRIA（文明のボタン） | `Buttons/Civilizations/` | バビロニア | 旗の図柄から |
+| UNIT_ASSYRIA_SIEGE_TOWER（攻城塔） | `Buttons/Units/` | カタパルトのボタン | 共通（ボタン）。3D はカタパルトのまま |
+| BUILDING_ASSYRIA_EKAL_MASHARTI（エカル・マシャルティ） | `Buttons/Buildings/` | 兵舎のボタン | 共通（ボタン） |
+
+旗ができたら、新しい `ART_DEF_CIVILIZATION_ASSYRIA` が要る。
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| TiglathPileser の一枚絵 | oil painting portrait of King Tiglath-Pileser III of Assyria around 740 BC, powerful man in his fifties with a hard calm look, long square-cut beard in rows of tight curls, shoulder-length curled hair, tall conical royal cap with a small spike and a wide band of rosettes, fringed robe of deep blue and white, one hand on a long staff, half body, background of an army camp with round tents before the walls of a city at dawn | ギルガメシュ・ハンムラビと見分けられるように、先のとがった高い冠をはっきり描く |
+| TiglathPileser_Angry | 同じ絵で、眉を寄せ、杖を強く握っている | 構図は変えない |
+| Ashurbanipal の一枚絵 | oil painting portrait of King Ashurbanipal of Assyria around 645 BC, man in his forties with an attentive proud look, long square-cut curled beard, diadem of gold rosettes instead of a tall crown, richly embroidered dark red robe with fringes, gold bracelets with rosettes, a writing stylus stuck in his belt, holding a clay tablet covered with cuneiform, half body, background of a palace room with shelves of clay tablets lit by an oil lamp | ティグラト・ピレセル3世と見分けられるように、冠はかぶらせず、粘土板の棚を背景にする。腰の筆記具は獅子狩りの浮き彫りから |
+| Ashurbanipal_Angry | 同じ絵で、眉を寄せ、粘土板を強く握っている | 構図は変えない |
+| 旗・文明のボタン | the winged sun disk of Assyria with the god Ashur drawing a bow inside the ring, simple flat emblem, wings spread wide | 旗は白い図柄だけを残す。64 px でも翼と輪が分かるように単純にする |
+| UNIT_ASSYRIA_SIEGE_TOWER | an Assyrian siege engine on wheels covered with hides, a low tower with archers at the front and a long battering pole pushed against a brick wall, on an earth ramp, side view | カタパルトと見分けられるように、投げる腕を描かない |
+| BUILDING_ASSYRIA_EKAL_MASHARTI | a walled Assyrian palace of the arsenal with stepped battlements, a gate flanked by two winged bulls, chariots and spears in the courtyard, seen from above at an angle | 門の両側の有翼の牡牛を大きく描く |

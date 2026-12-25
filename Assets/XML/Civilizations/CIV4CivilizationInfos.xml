@@ -407,10 +407,6 @@
 				<City>TXT_KEY_CITY_NAME_KUTHA</City>
 				<City>TXT_KEY_CITY_NAME_SIRPURLA</City>
 				<City>TXT_KEY_CITY_NAME_NERIBTUM</City>
-				<City>TXT_KEY_CITY_NAME_ASHUR</City>
-				<City>TXT_KEY_CITY_NAME_NINEVEH</City>
-				<City>TXT_KEY_CITY_NAME_NIMRUD</City>
-				<City>TXT_KEY_CITY_NAME_ARBELA</City>
 				<City>TXT_KEY_CITY_NAME_NUZI</City>
 				<City>TXT_KEY_CITY_NAME_TUTUB</City>
 				<City>TXT_KEY_CITY_NAME_ARRAPKHA</City>
@@ -4146,7 +4142,6 @@
 				<City>TXT_KEY_CITY_NAME_SARMATIAN</City>
 				<City>TXT_KEY_CITY_NAME_SCYTHIAN</City>
 				<City>TXT_KEY_CITY_NAME_VISIGOTH</City>
-				<City>TXT_KEY_CITY_NAME_ASSYRIAN</City>
 				<City>TXT_KEY_CITY_NAME_HARAPPAN</City>
 				<City>TXT_KEY_CITY_NAME_MAURYAN</City>
 				<City>TXT_KEY_CITY_NAME_PARTHIAN</City>
@@ -4281,7 +4276,6 @@
 				<City>TXT_KEY_CITY_NAME_SARMATIAN</City>
 				<City>TXT_KEY_CITY_NAME_SCYTHIAN</City>
 				<City>TXT_KEY_CITY_NAME_VISIGOTH</City>
-				<City>TXT_KEY_CITY_NAME_ASSYRIAN</City>
 				<City>TXT_KEY_CITY_NAME_HARAPPAN</City>
 				<City>TXT_KEY_CITY_NAME_MAURYAN</City>
 				<City>TXT_KEY_CITY_NAME_PARTHIAN</City>
@@ -6845,6 +6839,105 @@
 			<DerivativeCiv>NONE</DerivativeCiv>
 			<CivilizationSelectionSound>AS3D_KHMER_SELECT</CivilizationSelectionSound>
 			<CivilizationActionSound>AS3D_KHMER_ORDER</CivilizationActionSound>
+		</CivilizationInfo>
+		<CivilizationInfo>
+			<Type>CIVILIZATION_ASSYRIA</Type>
+			<Description>TXT_KEY_CIV_ASSYRIA_DESC</Description>
+			<ShortDescription>TXT_KEY_CIV_ASSYRIA_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_ASSYRIA_ADJECTIVE</Adjective>
+			<Civilopedia>TXT_KEY_CIV_ASSYRIA_PEDIA</Civilopedia>
+			<DefaultPlayerColor>PLAYERCOLOR_GOLD_AND_BLACK</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_BABYLON</ArtDefineTag>
+			<ArtStyleType>ARTSTYLE_MIDDLE_EAST</ArtStyleType>
+			<UnitArtStyleType>UNIT_ARTSTYLE_MIDDLE_EAST</UnitArtStyleType>
+			<bPlayable>1</bPlayable>
+			<bAIPlayable>1</bAIPlayable>
+			<Cities>
+				<City>TXT_KEY_CITY_NAME_ASHUR</City>
+				<City>TXT_KEY_CITY_NAME_NINEVEH</City>
+				<City>TXT_KEY_CITY_NAME_NIMRUD</City>
+				<City>TXT_KEY_CITY_NAME_ARBELA</City>
+				<City>TXT_KEY_CITY_NAME_DUR_SHARRUKIN</City>
+				<City>TXT_KEY_CITY_NAME_HARRAN</City>
+				<City>TXT_KEY_CITY_NAME_KAR_TUKULTI_NINURTA</City>
+				<City>TXT_KEY_CITY_NAME_GUZANA</City>
+				<City>TXT_KEY_CITY_NAME_NASIBINA</City>
+				<City>TXT_KEY_CITY_NAME_TIL_BARSIP</City>
+				<City>TXT_KEY_CITY_NAME_TUSHHAN</City>
+				<City>TXT_KEY_CITY_NAME_DUR_KATLIMMU</City>
+				<City>TXT_KEY_CITY_NAME_IMGUR_ENLIL</City>
+				<City>TXT_KEY_CITY_NAME_KILIZU</City>
+				<City>TXT_KEY_CITY_NAME_SHIBANIBA</City>
+				<City>TXT_KEY_CITY_NAME_EKALLATUM</City>
+				<City>TXT_KEY_CITY_NAME_HADATU</City>
+				<City>TXT_KEY_CITY_NAME_SHADIKANNI</City>
+				<City>TXT_KEY_CITY_NAME_RASAPPA</City>
+				<City>TXT_KEY_CITY_NAME_AMEDI</City>
+				<City>TXT_KEY_CITY_NAME_ARPAD</City>
+				<City>TXT_KEY_CITY_NAME_KAR_ASHURNASIRPAL</City>
+				<City>TXT_KEY_CITY_NAME_KAHAT</City>
+			</Cities>
+			<Buildings>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
+					<BuildingType>BUILDING_ASSYRIA_EKAL_MASHARTI</BuildingType>
+				</Building>
+			</Buildings>
+			<Units>
+				<Unit>
+					<UnitClassType>UNITCLASS_CATAPULT</UnitClassType>
+					<UnitType>UNIT_ASSYRIA_SIEGE_TOWER</UnitType>
+				</Unit>
+			</Units>
+			<FreeUnitClasses>
+				<FreeUnitClass>
+					<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
+					<iFreeUnits>1</iFreeUnits>
+				</FreeUnitClass>
+			</FreeUnitClasses>
+			<FreeBuildingClasses>
+				<FreeBuildingClass>
+					<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+					<bFreeBuildingClass>1</bFreeBuildingClass>
+				</FreeBuildingClass>
+			</FreeBuildingClasses>
+			<FreeTechs>
+				<FreeTech>
+					<TechType>TECH_AGRICULTURE</TechType>
+					<bFreeTech>1</bFreeTech>
+				</FreeTech>
+				<FreeTech>
+					<TechType>TECH_HUNTING</TechType>
+					<bFreeTech>1</bFreeTech>
+				</FreeTech>
+			</FreeTechs>
+			<DisableTechs/>
+			<InitialCivics>
+				<CivicType>CIVIC_DESPOTISM</CivicType>
+				<CivicType>CIVIC_BARBARISM</CivicType>
+				<CivicType>CIVIC_TRIBALISM</CivicType>
+				<CivicType>CIVIC_DECENTRALIZATION</CivicType>
+				<CivicType>CIVIC_PAGANISM</CivicType>
+			</InitialCivics>
+			<Leaders>
+				<Leader>
+					<LeaderName>LEADER_TIGLATH_PILESER</LeaderName>
+					<bLeaderAvailability>1</bLeaderAvailability>
+				</Leader>
+				<Leader>
+					<LeaderName>LEADER_ASHURBANIPAL</LeaderName>
+					<bLeaderAvailability>1</bLeaderAvailability>
+				</Leader>
+			</Leaders>
+			<Traits>
+				<Trait>
+					<TraitType>TRAIT_TABLET_SPOILS</TraitType>
+					<bTrait>1</bTrait>
+				</Trait>
+			</Traits>
+			<DerivativeCiv>NONE</DerivativeCiv>
+			<CivilizationSelectionSound>AS3D_BABYLON_SELECT</CivilizationSelectionSound>
+			<CivilizationActionSound>AS3D_BABYLON_ORDER</CivilizationActionSound>
 		</CivilizationInfo>
 	</CivilizationInfos>
 </Civ4CivilizationInfos>

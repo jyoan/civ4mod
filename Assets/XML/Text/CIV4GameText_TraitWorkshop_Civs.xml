@@ -11054,4 +11054,373 @@
 		<Spanish>The curse of Macha has fallen on us, and our warriors cannot rise from their beds. For %d1 turn(s) we are in anarchy and our units cannot move.</Spanish>
 		<Japanese>&#12510;&#12495;&#12398;&#21610;&#12356;&#12364;&#38477;&#12426;&#12363;&#12363;&#12426;&#12289;&#25105;&#12293;&#12398;&#25126;&#22763;&#12399;&#24202;&#12363;&#12425;&#36215;&#12365;&#19978;&#12364;&#12428;&#12414;&#12379;&#12435;&#12290;&#25105;&#12293;&#12399;%d1&#12479;&#12540;&#12531;&#12398;&#38291;&#12289;&#28961;&#25919;&#24220;&#29366;&#24907;&#12395;&#38501;&#12426;&#12289;&#12518;&#12491;&#12483;&#12488;&#12434;&#21205;&#12363;&#12379;&#12414;&#12379;&#12435;&#12290;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ASSYRIA_DESC</Tag>
+		<English>Assyrian Empire</English>
+		<French>Assyrian Empire</French>
+		<German>Assyrian Empire</German>
+		<Italian>Assyrian Empire</Italian>
+		<Spanish>Assyrian Empire</Spanish>
+		<Japanese>&#12450;&#12483;&#12471;&#12522;&#12450;&#24093;&#22269;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ASSYRIA_SHORT_DESC</Tag>
+		<English>Assyria</English>
+		<French>Assyria</French>
+		<German>Assyria</German>
+		<Italian>Assyria</Italian>
+		<Spanish>Assyria</Spanish>
+		<Japanese>&#12450;&#12483;&#12471;&#12522;&#12450;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ASSYRIA_ADJECTIVE</Tag>
+		<English>Assyrian</English>
+		<French>Assyrian</French>
+		<German>Assyrian</German>
+		<Italian>Assyrian</Italian>
+		<Spanish>Assyrian</Spanish>
+		<Japanese>&#12450;&#12483;&#12471;&#12522;&#12450;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ASSYRIA_PEDIA</Tag>
+		<English>Assyria took its name from Ashur, a city on the Tigris, and from the god of the same name who was held to be its true king. In the 19th century BC its merchants sent donkey caravans with tin and textiles into Anatolia, and left thousands of letters there. For a time the city was ruled by the kings of Mitanni. In the 14th century BC it shook them off and became one of the great powers. In the 13th century BC Tukulti-Ninurta I took Babylon, and a poem in praise of his victory counts the tablets of the scribes among the booty. After a time of weakness the kings of the 9th century BC began to take the land back, and from Tiglath-Pileser III on Assyria became an empire such as the world had not seen, from the Persian Gulf to Egypt. It was held together by governors, by roads with stations where riders changed their mounts, and by a standing army. It was also feared: the palaces are covered with reliefs of burning cities, and whole peoples were led away and settled at the other end of the empire. The end came quickly. In 612 BC the Babylonians and the Medes took Nineveh, and a few years later Assyria was gone. Under the ruins of the palaces lay the tablets that its kings had collected, and with them much of what we know of Mesopotamia today.</English>
+		<French>Assyria took its name from Ashur, a city on the Tigris, and from the god of the same name who was held to be its true king. In the 19th century BC its merchants sent donkey caravans with tin and textiles into Anatolia, and left thousands of letters there. For a time the city was ruled by the kings of Mitanni. In the 14th century BC it shook them off and became one of the great powers. In the 13th century BC Tukulti-Ninurta I took Babylon, and a poem in praise of his victory counts the tablets of the scribes among the booty. After a time of weakness the kings of the 9th century BC began to take the land back, and from Tiglath-Pileser III on Assyria became an empire such as the world had not seen, from the Persian Gulf to Egypt. It was held together by governors, by roads with stations where riders changed their mounts, and by a standing army. It was also feared: the palaces are covered with reliefs of burning cities, and whole peoples were led away and settled at the other end of the empire. The end came quickly. In 612 BC the Babylonians and the Medes took Nineveh, and a few years later Assyria was gone. Under the ruins of the palaces lay the tablets that its kings had collected, and with them much of what we know of Mesopotamia today.</French>
+		<German>Assyria took its name from Ashur, a city on the Tigris, and from the god of the same name who was held to be its true king. In the 19th century BC its merchants sent donkey caravans with tin and textiles into Anatolia, and left thousands of letters there. For a time the city was ruled by the kings of Mitanni. In the 14th century BC it shook them off and became one of the great powers. In the 13th century BC Tukulti-Ninurta I took Babylon, and a poem in praise of his victory counts the tablets of the scribes among the booty. After a time of weakness the kings of the 9th century BC began to take the land back, and from Tiglath-Pileser III on Assyria became an empire such as the world had not seen, from the Persian Gulf to Egypt. It was held together by governors, by roads with stations where riders changed their mounts, and by a standing army. It was also feared: the palaces are covered with reliefs of burning cities, and whole peoples were led away and settled at the other end of the empire. The end came quickly. In 612 BC the Babylonians and the Medes took Nineveh, and a few years later Assyria was gone. Under the ruins of the palaces lay the tablets that its kings had collected, and with them much of what we know of Mesopotamia today.</German>
+		<Italian>Assyria took its name from Ashur, a city on the Tigris, and from the god of the same name who was held to be its true king. In the 19th century BC its merchants sent donkey caravans with tin and textiles into Anatolia, and left thousands of letters there. For a time the city was ruled by the kings of Mitanni. In the 14th century BC it shook them off and became one of the great powers. In the 13th century BC Tukulti-Ninurta I took Babylon, and a poem in praise of his victory counts the tablets of the scribes among the booty. After a time of weakness the kings of the 9th century BC began to take the land back, and from Tiglath-Pileser III on Assyria became an empire such as the world had not seen, from the Persian Gulf to Egypt. It was held together by governors, by roads with stations where riders changed their mounts, and by a standing army. It was also feared: the palaces are covered with reliefs of burning cities, and whole peoples were led away and settled at the other end of the empire. The end came quickly. In 612 BC the Babylonians and the Medes took Nineveh, and a few years later Assyria was gone. Under the ruins of the palaces lay the tablets that its kings had collected, and with them much of what we know of Mesopotamia today.</Italian>
+		<Spanish>Assyria took its name from Ashur, a city on the Tigris, and from the god of the same name who was held to be its true king. In the 19th century BC its merchants sent donkey caravans with tin and textiles into Anatolia, and left thousands of letters there. For a time the city was ruled by the kings of Mitanni. In the 14th century BC it shook them off and became one of the great powers. In the 13th century BC Tukulti-Ninurta I took Babylon, and a poem in praise of his victory counts the tablets of the scribes among the booty. After a time of weakness the kings of the 9th century BC began to take the land back, and from Tiglath-Pileser III on Assyria became an empire such as the world had not seen, from the Persian Gulf to Egypt. It was held together by governors, by roads with stations where riders changed their mounts, and by a standing army. It was also feared: the palaces are covered with reliefs of burning cities, and whole peoples were led away and settled at the other end of the empire. The end came quickly. In 612 BC the Babylonians and the Medes took Nineveh, and a few years later Assyria was gone. Under the ruins of the palaces lay the tablets that its kings had collected, and with them much of what we know of Mesopotamia today.</Spanish>
+		<Japanese>&#12450;&#12483;&#12471;&#12522;&#12450;&#12398;&#21517;&#12399;&#12289;&#12481;&#12464;&#12522;&#12473;&#24029;&#12398;&#12411;&#12392;&#12426;&#12398;&#37117;&#24066;&#12450;&#12483;&#12471;&#12517;&#12540;&#12523;&#12392;&#12289;&#12381;&#12398;&#30495;&#12398;&#29579;&#12392;&#12373;&#12428;&#12383;&#21516;&#12376;&#21517;&#12398;&#31070;&#12395;&#30001;&#26469;&#12377;&#12427;&#12290;&#32000;&#20803;&#21069;19&#19990;&#32000;&#12289;&#12371;&#12398;&#30010;&#12398;&#21830;&#20154;&#12399;&#37675;&#12392;&#32340;&#29289;&#12434;&#31309;&#12435;&#12384;&#12525;&#12496;&#12398;&#38538;&#21830;&#12434;&#12450;&#12490;&#12488;&#12522;&#12450;&#12408;&#36865;&#12426;&#12289;&#20309;&#21315;&#36890;&#12418;&#12398;&#25163;&#32025;&#12434;&#27531;&#12375;&#12383;&#12290;&#19968;&#26178;&#12399;&#12511;&#12479;&#12531;&#12491;&#12398;&#29579;&#12395;&#24467;&#12387;&#12383;&#12364;&#12289;&#32000;&#20803;&#21069;14&#19990;&#32000;&#12395;&#12381;&#12398;&#25903;&#37197;&#12434;&#25391;&#12426;&#25173;&#12356;&#12289;&#22823;&#22269;&#12398;&#19968;&#12388;&#12392;&#12394;&#12387;&#12383;&#12290;&#32000;&#20803;&#21069;13&#19990;&#32000;&#12395;&#12399;&#12488;&#12453;&#12463;&#12523;&#12486;&#12451;&#12539;&#12491;&#12492;&#12523;&#12479;1&#19990;&#12364;&#12496;&#12499;&#12525;&#12531;&#12434;&#33853;&#12392;&#12375;&#12383;&#12290;&#12381;&#12398;&#21213;&#21033;&#12434;&#12383;&#12383;&#12360;&#12427;&#35433;&#12399;&#12289;&#25126;&#21033;&#21697;&#12398;&#20013;&#12395;&#26360;&#35352;&#12383;&#12385;&#12398;&#31896;&#22303;&#26495;&#12434;&#25968;&#12360;&#12390;&#12356;&#12427;&#12290;&#34928;&#12360;&#12383;&#26178;&#26399;&#12434;&#32076;&#12390;&#12289;&#32000;&#20803;&#21069;9&#19990;&#32000;&#12398;&#29579;&#12383;&#12385;&#12364;&#22833;&#12387;&#12383;&#22303;&#22320;&#12434;&#21462;&#12426;&#25147;&#12375;&#22987;&#12417;&#12289;&#12486;&#12451;&#12464;&#12521;&#12488;&#12539;&#12500;&#12524;&#12475;&#12523;3&#19990;&#12398;&#24460;&#12289;&#12450;&#12483;&#12471;&#12522;&#12450;&#12399;&#12506;&#12523;&#12471;&#12450;&#28286;&#12363;&#12425;&#12456;&#12472;&#12503;&#12488;&#12395;&#21450;&#12406;&#12289;&#12363;&#12388;&#12390;&#12394;&#12356;&#24093;&#22269;&#12392;&#12394;&#12387;&#12383;&#12290;&#24093;&#22269;&#12434;&#12414;&#12392;&#12417;&#12383;&#12398;&#12399;&#12289;&#21508;&#22320;&#12398;&#32207;&#30563;&#12289;&#26089;&#39340;&#12434;&#20055;&#12426;&#32153;&#12368;&#39365;&#12434;&#20633;&#12360;&#12383;&#36947;&#12289;&#12381;&#12375;&#12390;&#24120;&#20633;&#12398;&#36557;&#12391;&#12354;&#12427;&#12290;&#21516;&#26178;&#12395;&#12289;&#24656;&#12428;&#12425;&#12428;&#12418;&#12375;&#12383;&#12290;&#29579;&#23470;&#12398;&#22721;&#12399;&#29123;&#12360;&#12427;&#37117;&#24066;&#12398;&#28014;&#12365;&#24427;&#12426;&#12391;&#22475;&#12414;&#12426;&#12289;&#12356;&#12367;&#12388;&#12418;&#12398;&#27665;&#12364;&#24093;&#22269;&#12398;&#21453;&#23550;&#12398;&#31471;&#12408;&#36899;&#12428;&#12390;&#34892;&#12363;&#12428;&#12289;&#12381;&#12371;&#12395;&#20303;&#12414;&#12431;&#12373;&#12428;&#12383;&#12290;&#32066;&#12431;&#12426;&#12399;&#26089;&#12363;&#12387;&#12383;&#12290;&#32000;&#20803;&#21069;612&#24180;&#12289;&#12496;&#12499;&#12525;&#12491;&#12450;&#20154;&#12392;&#12513;&#12487;&#12451;&#12450;&#20154;&#12364;&#12491;&#12493;&#12532;&#12455;&#12434;&#33853;&#12392;&#12375;&#12289;&#25968;&#24180;&#24460;&#12395;&#12399;&#12450;&#12483;&#12471;&#12522;&#12450;&#12399;&#28040;&#12360;&#12390;&#12356;&#12383;&#12290;&#29579;&#23470;&#12398;&#24259;&#22687;&#12398;&#19979;&#12395;&#12399;&#12289;&#29579;&#12383;&#12385;&#12364;&#38598;&#12417;&#12383;&#31896;&#22303;&#26495;&#12364;&#30496;&#12387;&#12390;&#12356;&#12383;&#12290;&#20170;&#26085;&#12513;&#12477;&#12509;&#12479;&#12511;&#12450;&#12395;&#12388;&#12356;&#12390;&#30693;&#12425;&#12428;&#12390;&#12356;&#12427;&#12371;&#12392;&#12398;&#22810;&#12367;&#12399;&#12289;&#12381;&#12371;&#12363;&#12425;&#26469;&#12390;&#12356;&#12427;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_TIGLATH_PILESER</Tag>
+		<English>Tiglath-Pileser III</English>
+		<French>Tiglath-Pileser III</French>
+		<German>Tiglath-Pileser III</German>
+		<Italian>Tiglath-Pileser III</Italian>
+		<Spanish>Tiglath-Pileser III</Spanish>
+		<Japanese>&#12486;&#12451;&#12464;&#12521;&#12488;&#12539;&#12500;&#12524;&#12475;&#12523;3&#19990;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_TIGLATH_PILESER_PEDIA</Tag>
+		<English>Tiglath-Pileser came to the throne in 745 BC, after a revolt in the royal city of Kalhu. His inscriptions say little of his family, and it is not certain that he had a right to it. He found a kingdom in which great governors had ruled their provinces like princes. He divided the provinces into smaller ones, and turned what had been a yearly call to arms into a standing army with soldiers from every part of the empire. Kings before him had marched out, taken tribute and gone home. He stayed. Land that he conquered was added to Assyria, and an official was set over it as governor. The city of Arpad held out for years and became a province. Before Damascus he camped for forty-five days, shut up its king Rezin "like a bird in a cage", cut down the orchards and laid waste 591 towns in the land around, and in 732 BC the city fell. Whole peoples were moved from one border to another, so that they would work new land and have no old one to fight for. In 729 BC he took the hand of the god Marduk and made himself king of Babylon as well. When he died in 727 BC, Assyria was more than twice as large as he had found it. The Bible calls him Pul.</English>
+		<French>Tiglath-Pileser came to the throne in 745 BC, after a revolt in the royal city of Kalhu. His inscriptions say little of his family, and it is not certain that he had a right to it. He found a kingdom in which great governors had ruled their provinces like princes. He divided the provinces into smaller ones, and turned what had been a yearly call to arms into a standing army with soldiers from every part of the empire. Kings before him had marched out, taken tribute and gone home. He stayed. Land that he conquered was added to Assyria, and an official was set over it as governor. The city of Arpad held out for years and became a province. Before Damascus he camped for forty-five days, shut up its king Rezin "like a bird in a cage", cut down the orchards and laid waste 591 towns in the land around, and in 732 BC the city fell. Whole peoples were moved from one border to another, so that they would work new land and have no old one to fight for. In 729 BC he took the hand of the god Marduk and made himself king of Babylon as well. When he died in 727 BC, Assyria was more than twice as large as he had found it. The Bible calls him Pul.</French>
+		<German>Tiglath-Pileser came to the throne in 745 BC, after a revolt in the royal city of Kalhu. His inscriptions say little of his family, and it is not certain that he had a right to it. He found a kingdom in which great governors had ruled their provinces like princes. He divided the provinces into smaller ones, and turned what had been a yearly call to arms into a standing army with soldiers from every part of the empire. Kings before him had marched out, taken tribute and gone home. He stayed. Land that he conquered was added to Assyria, and an official was set over it as governor. The city of Arpad held out for years and became a province. Before Damascus he camped for forty-five days, shut up its king Rezin "like a bird in a cage", cut down the orchards and laid waste 591 towns in the land around, and in 732 BC the city fell. Whole peoples were moved from one border to another, so that they would work new land and have no old one to fight for. In 729 BC he took the hand of the god Marduk and made himself king of Babylon as well. When he died in 727 BC, Assyria was more than twice as large as he had found it. The Bible calls him Pul.</German>
+		<Italian>Tiglath-Pileser came to the throne in 745 BC, after a revolt in the royal city of Kalhu. His inscriptions say little of his family, and it is not certain that he had a right to it. He found a kingdom in which great governors had ruled their provinces like princes. He divided the provinces into smaller ones, and turned what had been a yearly call to arms into a standing army with soldiers from every part of the empire. Kings before him had marched out, taken tribute and gone home. He stayed. Land that he conquered was added to Assyria, and an official was set over it as governor. The city of Arpad held out for years and became a province. Before Damascus he camped for forty-five days, shut up its king Rezin "like a bird in a cage", cut down the orchards and laid waste 591 towns in the land around, and in 732 BC the city fell. Whole peoples were moved from one border to another, so that they would work new land and have no old one to fight for. In 729 BC he took the hand of the god Marduk and made himself king of Babylon as well. When he died in 727 BC, Assyria was more than twice as large as he had found it. The Bible calls him Pul.</Italian>
+		<Spanish>Tiglath-Pileser came to the throne in 745 BC, after a revolt in the royal city of Kalhu. His inscriptions say little of his family, and it is not certain that he had a right to it. He found a kingdom in which great governors had ruled their provinces like princes. He divided the provinces into smaller ones, and turned what had been a yearly call to arms into a standing army with soldiers from every part of the empire. Kings before him had marched out, taken tribute and gone home. He stayed. Land that he conquered was added to Assyria, and an official was set over it as governor. The city of Arpad held out for years and became a province. Before Damascus he camped for forty-five days, shut up its king Rezin "like a bird in a cage", cut down the orchards and laid waste 591 towns in the land around, and in 732 BC the city fell. Whole peoples were moved from one border to another, so that they would work new land and have no old one to fight for. In 729 BC he took the hand of the god Marduk and made himself king of Babylon as well. When he died in 727 BC, Assyria was more than twice as large as he had found it. The Bible calls him Pul.</Spanish>
+		<Japanese>&#12486;&#12451;&#12464;&#12521;&#12488;&#12539;&#12500;&#12524;&#12475;&#12523;&#12399;&#32000;&#20803;&#21069;745&#24180;&#12289;&#29579;&#37117;&#12459;&#12523;&#12501;&#12398;&#21453;&#20081;&#12398;&#24460;&#12395;&#29579;&#20301;&#12395;&#23601;&#12356;&#12383;&#12290;&#30865;&#25991;&#12399;&#20986;&#33258;&#12395;&#12388;&#12356;&#12390;&#12411;&#12392;&#12435;&#12393;&#35486;&#12425;&#12378;&#12289;&#27491;&#24403;&#12394;&#32153;&#25215;&#32773;&#12384;&#12387;&#12383;&#12363;&#12393;&#12358;&#12363;&#12418;&#30906;&#12363;&#12391;&#12399;&#12394;&#12356;&#12290;&#24444;&#12364;&#21463;&#12369;&#32153;&#12356;&#12384;&#12398;&#12399;&#12289;&#22823;&#32207;&#30563;&#12383;&#12385;&#12364;&#33258;&#20998;&#12398;&#24030;&#12434;&#21531;&#20027;&#12398;&#12424;&#12358;&#12395;&#27835;&#12417;&#12427;&#22269;&#12384;&#12387;&#12383;&#12290;&#24444;&#12399;&#24030;&#12434;&#23567;&#12373;&#12367;&#20998;&#12369;&#12289;&#24180;&#12372;&#12392;&#12398;&#21484;&#38598;&#12395;&#38972;&#12387;&#12390;&#12356;&#12383;&#36557;&#12434;&#12289;&#24093;&#22269;&#12398;&#12354;&#12425;&#12422;&#12427;&#22303;&#22320;&#12398;&#20853;&#12363;&#12425;&#12394;&#12427;&#24120;&#20633;&#36557;&#12395;&#22793;&#12360;&#12383;&#12290;&#12381;&#12428;&#12414;&#12391;&#12398;&#29579;&#12399;&#12289;&#36960;&#24449;&#12375;&#12390;&#36002;&#12366;&#29289;&#12434;&#21462;&#12427;&#12392;&#24112;&#12387;&#12390;&#12356;&#12387;&#12383;&#12290;&#24444;&#12399;&#12392;&#12393;&#12414;&#12387;&#12383;&#12290;&#24449;&#26381;&#12375;&#12383;&#22303;&#22320;&#12399;&#12450;&#12483;&#12471;&#12522;&#12450;&#12395;&#21152;&#12360;&#12425;&#12428;&#12289;&#24441;&#20154;&#12364;&#32207;&#30563;&#12392;&#12375;&#12390;&#32622;&#12363;&#12428;&#12383;&#12290;&#37117;&#24066;&#12450;&#12523;&#12497;&#12489;&#12399;&#20309;&#24180;&#12418;&#25345;&#12385;&#12371;&#12383;&#12360;&#12383;&#26411;&#12395;&#24030;&#12392;&#12394;&#12387;&#12383;&#12290;&#12480;&#12510;&#12473;&#12459;&#12473;&#12398;&#21069;&#12395;&#12399;45&#26085;&#38291;&#38499;&#12434;&#24373;&#12426;&#12289;&#29579;&#12524;&#12484;&#12451;&#12531;&#12434;&#12300;&#31840;&#12398;&#40165;&#12398;&#12424;&#12358;&#12395;&#12301;&#38281;&#12376;&#36796;&#12417;&#12390;&#12289;&#26524;&#27193;&#22290;&#12434;&#20999;&#12426;&#20498;&#12375;&#12289;&#21608;&#12426;&#12398;591&#12398;&#30010;&#12434;&#33618;&#12425;&#12375;&#12383;&#12290;&#32000;&#20803;&#21069;732&#24180;&#12289;&#37117;&#24066;&#12399;&#33853;&#12385;&#12383;&#12290;&#12356;&#12367;&#12388;&#12418;&#12398;&#27665;&#12364;&#22269;&#22659;&#12363;&#12425;&#22269;&#22659;&#12408;&#12392;&#31227;&#12373;&#12428;&#12383;&#12290;&#26032;&#12375;&#12356;&#22303;&#22320;&#12434;&#32789;&#12373;&#12379;&#12289;&#23432;&#12427;&#12409;&#12365;&#25925;&#37111;&#12434;&#24536;&#12428;&#12373;&#12379;&#12427;&#12383;&#12417;&#12391;&#12354;&#12427;&#12290;&#32000;&#20803;&#21069;729&#24180;&#12395;&#12399;&#12510;&#12523;&#12489;&#12453;&#12463;&#31070;&#12398;&#25163;&#12434;&#21462;&#12426;&#12289;&#12496;&#12499;&#12525;&#12531;&#12398;&#29579;&#12418;&#20860;&#12397;&#12383;&#12290;&#32000;&#20803;&#21069;727&#24180;&#12395;&#27515;&#12435;&#12384;&#12392;&#12365;&#12289;&#12450;&#12483;&#12471;&#12522;&#12450;&#12399;&#21363;&#20301;&#12398;&#12392;&#12365;&#12398;2&#20493;&#12434;&#36229;&#12360;&#12427;&#24195;&#12373;&#12395;&#12394;&#12387;&#12390;&#12356;&#12383;&#12290;&#32854;&#26360;&#12399;&#24444;&#12434;&#12503;&#12523;&#12392;&#21628;&#12435;&#12391;&#12356;&#12427;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_TIGLATH_PILESER_1</Tag>
+		<English>You stand before [OUR_NAME], the great king, king of Assyria. Where my soldiers make their camp, there I set a governor. Tell me, [CT_NAME], how far does your land reach today?</English>
+		<French>You stand before [OUR_NAME], the great king, king of Assyria. Where my soldiers make their camp, there I set a governor. Tell me, [CT_NAME], how far does your land reach today?</French>
+		<German>You stand before [OUR_NAME], the great king, king of Assyria. Where my soldiers make their camp, there I set a governor. Tell me, [CT_NAME], how far does your land reach today?</German>
+		<Italian>You stand before [OUR_NAME], the great king, king of Assyria. Where my soldiers make their camp, there I set a governor. Tell me, [CT_NAME], how far does your land reach today?</Italian>
+		<Spanish>You stand before [OUR_NAME], the great king, king of Assyria. Where my soldiers make their camp, there I set a governor. Tell me, [CT_NAME], how far does your land reach today?</Spanish>
+		<Japanese>&#20313;&#12399;&#22823;&#29579;&#12289;&#12450;&#12483;&#12471;&#12522;&#12450;&#12398;&#29579;&#12289;[OUR_NAME]&#12391;&#12354;&#12427;&#12290;&#12431;&#12364;&#20853;&#12364;&#38499;&#12434;&#24373;&#12387;&#12383;&#22303;&#22320;&#12395;&#12399;&#12289;&#32207;&#30563;&#12434;&#32622;&#12367;&#12371;&#12392;&#12395;&#12375;&#12390;&#12356;&#12427;&#12290;&#12392;&#12371;&#12429;&#12391;[CT_NAME]&#12424;&#12289;&#12381;&#12394;&#12383;&#12398;&#22269;&#12399;&#12289;&#20170;&#26085;&#12399;&#12393;&#12371;&#12414;&#12391;&#12384;&#65311;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_ASHURBANIPAL</Tag>
+		<English>Ashurbanipal</English>
+		<French>Ashurbanipal</French>
+		<German>Ashurbanipal</German>
+		<Italian>Ashurbanipal</Italian>
+		<Spanish>Ashurbanipal</Spanish>
+		<Japanese>&#12450;&#12483;&#12471;&#12517;&#12540;&#12523;&#12496;&#12491;&#12497;&#12523;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_ASHURBANIPAL_PEDIA</Tag>
+		<English>Ashurbanipal, son of Esarhaddon, became king of Assyria in 669 BC. He was a younger son and had been taught the art of the scribes, and he was proud of it all his life: he boasted that he could solve difficult sums and read stones from before the Flood. On the reliefs of his lion hunts he carries a stylus in his belt beside the weapons. His father had left Babylon to another son, Shamash-shum-ukin. In 652 BC the brother rose against him with Elam and others at his side. Ashurbanipal closed in on Babylon, and the city was besieged for years. In 648 BC it fell, and Shamash-shum-ukin is said to have died in the flames. In the following year long lists of tablets were brought from Babylonia into the library of Nineveh. For years his men had copied and collected there everything that had been written: omens, prayers, cures for the sick, the story of Gilgamesh. Then he turned on Elam and destroyed Susa. Of his last years almost nothing is known, and some twenty years after his death Nineveh burned. The fire baked the clay. When the tablets were dug up in the 19th century, about thirty thousand of them and their fragments came to the British Museum.</English>
+		<French>Ashurbanipal, son of Esarhaddon, became king of Assyria in 669 BC. He was a younger son and had been taught the art of the scribes, and he was proud of it all his life: he boasted that he could solve difficult sums and read stones from before the Flood. On the reliefs of his lion hunts he carries a stylus in his belt beside the weapons. His father had left Babylon to another son, Shamash-shum-ukin. In 652 BC the brother rose against him with Elam and others at his side. Ashurbanipal closed in on Babylon, and the city was besieged for years. In 648 BC it fell, and Shamash-shum-ukin is said to have died in the flames. In the following year long lists of tablets were brought from Babylonia into the library of Nineveh. For years his men had copied and collected there everything that had been written: omens, prayers, cures for the sick, the story of Gilgamesh. Then he turned on Elam and destroyed Susa. Of his last years almost nothing is known, and some twenty years after his death Nineveh burned. The fire baked the clay. When the tablets were dug up in the 19th century, about thirty thousand of them and their fragments came to the British Museum.</French>
+		<German>Ashurbanipal, son of Esarhaddon, became king of Assyria in 669 BC. He was a younger son and had been taught the art of the scribes, and he was proud of it all his life: he boasted that he could solve difficult sums and read stones from before the Flood. On the reliefs of his lion hunts he carries a stylus in his belt beside the weapons. His father had left Babylon to another son, Shamash-shum-ukin. In 652 BC the brother rose against him with Elam and others at his side. Ashurbanipal closed in on Babylon, and the city was besieged for years. In 648 BC it fell, and Shamash-shum-ukin is said to have died in the flames. In the following year long lists of tablets were brought from Babylonia into the library of Nineveh. For years his men had copied and collected there everything that had been written: omens, prayers, cures for the sick, the story of Gilgamesh. Then he turned on Elam and destroyed Susa. Of his last years almost nothing is known, and some twenty years after his death Nineveh burned. The fire baked the clay. When the tablets were dug up in the 19th century, about thirty thousand of them and their fragments came to the British Museum.</German>
+		<Italian>Ashurbanipal, son of Esarhaddon, became king of Assyria in 669 BC. He was a younger son and had been taught the art of the scribes, and he was proud of it all his life: he boasted that he could solve difficult sums and read stones from before the Flood. On the reliefs of his lion hunts he carries a stylus in his belt beside the weapons. His father had left Babylon to another son, Shamash-shum-ukin. In 652 BC the brother rose against him with Elam and others at his side. Ashurbanipal closed in on Babylon, and the city was besieged for years. In 648 BC it fell, and Shamash-shum-ukin is said to have died in the flames. In the following year long lists of tablets were brought from Babylonia into the library of Nineveh. For years his men had copied and collected there everything that had been written: omens, prayers, cures for the sick, the story of Gilgamesh. Then he turned on Elam and destroyed Susa. Of his last years almost nothing is known, and some twenty years after his death Nineveh burned. The fire baked the clay. When the tablets were dug up in the 19th century, about thirty thousand of them and their fragments came to the British Museum.</Italian>
+		<Spanish>Ashurbanipal, son of Esarhaddon, became king of Assyria in 669 BC. He was a younger son and had been taught the art of the scribes, and he was proud of it all his life: he boasted that he could solve difficult sums and read stones from before the Flood. On the reliefs of his lion hunts he carries a stylus in his belt beside the weapons. His father had left Babylon to another son, Shamash-shum-ukin. In 652 BC the brother rose against him with Elam and others at his side. Ashurbanipal closed in on Babylon, and the city was besieged for years. In 648 BC it fell, and Shamash-shum-ukin is said to have died in the flames. In the following year long lists of tablets were brought from Babylonia into the library of Nineveh. For years his men had copied and collected there everything that had been written: omens, prayers, cures for the sick, the story of Gilgamesh. Then he turned on Elam and destroyed Susa. Of his last years almost nothing is known, and some twenty years after his death Nineveh burned. The fire baked the clay. When the tablets were dug up in the 19th century, about thirty thousand of them and their fragments came to the British Museum.</Spanish>
+		<Japanese>&#12450;&#12483;&#12471;&#12517;&#12540;&#12523;&#12496;&#12491;&#12497;&#12523;&#12399;&#12456;&#12469;&#12523;&#12495;&#12489;&#12531;&#12398;&#23376;&#12391;&#12289;&#32000;&#20803;&#21069;669&#24180;&#12395;&#12450;&#12483;&#12471;&#12522;&#12450;&#12398;&#29579;&#12392;&#12394;&#12387;&#12383;&#12290;&#24180;&#19979;&#12398;&#29579;&#23376;&#12384;&#12387;&#12383;&#24444;&#12399;&#26360;&#35352;&#12398;&#25216;&#12434;&#23398;&#12435;&#12391;&#12362;&#12426;&#12289;&#29983;&#28079;&#12381;&#12428;&#12434;&#35463;&#12426;&#12392;&#12375;&#12383;&#12290;&#38627;&#12375;&#12356;&#35336;&#31639;&#12434;&#35299;&#12365;&#12289;&#22823;&#27946;&#27700;&#12424;&#12426;&#21069;&#12398;&#30865;&#25991;&#12418;&#35501;&#12417;&#12427;&#12392;&#33258;&#24930;&#12375;&#12390;&#12356;&#12427;&#12290;&#29509;&#23376;&#29417;&#12426;&#12398;&#28014;&#12365;&#24427;&#12426;&#12391;&#12399;&#12289;&#27494;&#22120;&#12392;&#20006;&#12409;&#12390;&#31558;&#35352;&#20855;&#12434;&#33136;&#12395;&#24046;&#12375;&#12390;&#12356;&#12427;&#12290;&#29238;&#12399;&#12496;&#12499;&#12525;&#12531;&#12434;&#12289;&#21029;&#12398;&#24687;&#23376;&#12471;&#12515;&#12510;&#12471;&#12517;&#12539;&#12471;&#12517;&#12512;&#12539;&#12454;&#12461;&#12531;&#12395;&#27531;&#12375;&#12390;&#12356;&#12383;&#12290;&#32000;&#20803;&#21069;652&#24180;&#12289;&#12371;&#12398;&#20804;&#24351;&#12364;&#12456;&#12521;&#12512;&#12394;&#12393;&#12434;&#21619;&#26041;&#12395;&#12388;&#12369;&#12390;&#32972;&#12356;&#12383;&#12290;&#12450;&#12483;&#12471;&#12517;&#12540;&#12523;&#12496;&#12491;&#12497;&#12523;&#12399;&#12496;&#12499;&#12525;&#12531;&#12395;&#36843;&#12426;&#12289;&#37117;&#24066;&#12399;&#20309;&#24180;&#12418;&#21253;&#22258;&#12373;&#12428;&#12383;&#12290;&#32000;&#20803;&#21069;648&#24180;&#12395;&#37117;&#24066;&#12399;&#33853;&#12385;&#12289;&#12471;&#12515;&#12510;&#12471;&#12517;&#12539;&#12471;&#12517;&#12512;&#12539;&#12454;&#12461;&#12531;&#12399;&#28814;&#12398;&#20013;&#12391;&#27515;&#12435;&#12384;&#12392;&#20253;&#12360;&#12425;&#12428;&#12427;&#12290;&#32716;&#24180;&#12289;&#12496;&#12499;&#12525;&#12491;&#12450;&#12398;&#31896;&#22303;&#26495;&#12364;&#12491;&#12493;&#12532;&#12455;&#12398;&#22259;&#26360;&#39208;&#12395;&#36939;&#12403;&#36796;&#12414;&#12428;&#12289;&#12381;&#12398;&#38263;&#12356;&#30446;&#37682;&#12364;&#27531;&#12387;&#12390;&#12356;&#12427;&#12290;&#29579;&#12398;&#37096;&#19979;&#12383;&#12385;&#12399;&#20197;&#21069;&#12363;&#12425;&#12289;&#26360;&#12363;&#12428;&#12383;&#12418;&#12398;&#12394;&#12425;&#20309;&#12391;&#12418;&#20889;&#12375;&#12289;&#38598;&#12417;&#12390;&#12356;&#12383;&#12290;&#21344;&#12356;&#12289;&#31048;&#12426;&#12289;&#30149;&#12398;&#27835;&#12375;&#26041;&#12289;&#12462;&#12523;&#12460;&#12513;&#12471;&#12517;&#12398;&#29289;&#35486;&#12290;&#24444;&#12399;&#12381;&#12398;&#24460;&#12456;&#12521;&#12512;&#12395;&#30683;&#20808;&#12434;&#21521;&#12369;&#12289;&#12473;&#12540;&#12469;&#12434;&#28357;&#12412;&#12375;&#12383;&#12290;&#26217;&#24180;&#12398;&#12371;&#12392;&#12399;&#12411;&#12392;&#12435;&#12393;&#20998;&#12363;&#12425;&#12394;&#12356;&#12290;&#27515;&#24460;20&#24180;&#12411;&#12393;&#12391;&#12491;&#12493;&#12532;&#12455;&#12399;&#29123;&#12360;&#12289;&#28779;&#12399;&#31896;&#22303;&#12434;&#28988;&#12365;&#22266;&#12417;&#12383;&#12290;19&#19990;&#32000;&#12395;&#25496;&#12426;&#20986;&#12373;&#12428;&#12383;&#31896;&#22303;&#26495;&#12399;&#12289;&#30772;&#29255;&#12434;&#21512;&#12431;&#12379;&#12390;&#12362;&#12424;&#12381;3&#19975;&#28857;&#12364;&#22823;&#33521;&#21338;&#29289;&#39208;&#12395;&#21454;&#12417;&#12425;&#12428;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_ASHURBANIPAL_1</Tag>
+		<English>I am [OUR_NAME], king of the world, king of Assyria. I have read stones from before the Flood. What is written in your cities, [CT_NAME]? My scribes will want to see it, one way or another.</English>
+		<French>I am [OUR_NAME], king of the world, king of Assyria. I have read stones from before the Flood. What is written in your cities, [CT_NAME]? My scribes will want to see it, one way or another.</French>
+		<German>I am [OUR_NAME], king of the world, king of Assyria. I have read stones from before the Flood. What is written in your cities, [CT_NAME]? My scribes will want to see it, one way or another.</German>
+		<Italian>I am [OUR_NAME], king of the world, king of Assyria. I have read stones from before the Flood. What is written in your cities, [CT_NAME]? My scribes will want to see it, one way or another.</Italian>
+		<Spanish>I am [OUR_NAME], king of the world, king of Assyria. I have read stones from before the Flood. What is written in your cities, [CT_NAME]? My scribes will want to see it, one way or another.</Spanish>
+		<Japanese>&#19990;&#30028;&#12398;&#29579;&#12289;&#12450;&#12483;&#12471;&#12522;&#12450;&#12398;&#29579;&#12289;[OUR_NAME]&#12391;&#12354;&#12427;&#12290;&#20313;&#12399;&#22823;&#27946;&#27700;&#12424;&#12426;&#21069;&#12398;&#30865;&#25991;&#12418;&#35501;&#12435;&#12384;&#12290;[CT_NAME]&#12424;&#12289;&#12381;&#12394;&#12383;&#12398;&#37117;&#24066;&#12395;&#12399;&#20309;&#12364;&#26360;&#12365;&#27531;&#12373;&#12428;&#12390;&#12356;&#12427;&#65311;&#12288;&#12431;&#12364;&#26360;&#35352;&#12383;&#12385;&#12364;&#35211;&#12383;&#12364;&#12387;&#12390;&#12362;&#12427;&#12290;&#12356;&#12378;&#12428;&#12289;&#12393;&#12398;&#12424;&#12358;&#12394;&#24418;&#12391;&#12354;&#12428;&#12394;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TABLET_SPOILS</Tag>
+		<English>Spoils of Clay</English>
+		<French>Spoils of Clay</French>
+		<German>Spoils of Clay</German>
+		<Italian>Spoils of Clay</Italian>
+		<Spanish>Spoils of Clay</Spanish>
+		<Japanese>&#31896;&#22303;&#26495;&#12398;&#25126;&#21033;&#21697;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TABLET_SPOILS_SHORT</Tag>
+		<English>Tablets</English>
+		<French>Tablets</French>
+		<German>Tablets</German>
+		<Italian>Tablets</Italian>
+		<Spanish>Tablets</Spanish>
+		<Japanese>&#31896;&#22303;&#26495;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_IMPERIAL_PROVINCES</Tag>
+		<English>Provinces of the Empire</English>
+		<French>Provinces of the Empire</French>
+		<German>Provinces of the Empire</German>
+		<Italian>Provinces of the Empire</Italian>
+		<Spanish>Provinces of the Empire</Spanish>
+		<Japanese>&#24093;&#22269;&#12398;&#23646;&#24030;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_IMPERIAL_PROVINCES_SHORT</Tag>
+		<English>Provinces</English>
+		<French>Provinces</French>
+		<German>Provinces</German>
+		<Italian>Provinces</Italian>
+		<Spanish>Provinces</Spanish>
+		<Japanese>&#23646;&#24030;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SIEGE_OF_BABYLON</Tag>
+		<English>Siege of Babylon</English>
+		<French>Siege of Babylon</French>
+		<German>Siege of Babylon</German>
+		<Italian>Siege of Babylon</Italian>
+		<Spanish>Siege of Babylon</Spanish>
+		<Japanese>&#12496;&#12499;&#12525;&#12531;&#12398;&#21253;&#22258;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SIEGE_OF_BABYLON_SHORT</Tag>
+		<English>Siege</English>
+		<French>Siege</French>
+		<German>Siege</German>
+		<Italian>Siege</Italian>
+		<Spanish>Siege</Spanish>
+		<Japanese>&#21253;&#22258;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ASSYRIA_SIEGE_TOWER</Tag>
+		<English>Siege Tower</English>
+		<French>Siege Tower</French>
+		<German>Siege Tower</German>
+		<Italian>Siege Tower</Italian>
+		<Spanish>Siege Tower</Spanish>
+		<Japanese>&#25915;&#22478;&#22612;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ASSYRIA_SIEGE_TOWER_PEDIA</Tag>
+		<English>The walls of the Assyrian palaces show how a city was taken. Soldiers heap up a ramp of earth and stones, and on it a machine on wheels is pushed against the wall. It is covered against arrows and has a long pole with a metal head, which pries the bricks apart. From the top archers shoot at the men on the wall. The defenders throw down torches, and one of the crew pours water over the front of the machine. The reliefs of Lachish, which Sennacherib took in 701 BC, show several of them at work at once, and the ramp that they rolled on can still be seen today in the hill of Lachish in Israel. It is the only Assyrian siege ramp that has been found.</English>
+		<French>The walls of the Assyrian palaces show how a city was taken. Soldiers heap up a ramp of earth and stones, and on it a machine on wheels is pushed against the wall. It is covered against arrows and has a long pole with a metal head, which pries the bricks apart. From the top archers shoot at the men on the wall. The defenders throw down torches, and one of the crew pours water over the front of the machine. The reliefs of Lachish, which Sennacherib took in 701 BC, show several of them at work at once, and the ramp that they rolled on can still be seen today in the hill of Lachish in Israel. It is the only Assyrian siege ramp that has been found.</French>
+		<German>The walls of the Assyrian palaces show how a city was taken. Soldiers heap up a ramp of earth and stones, and on it a machine on wheels is pushed against the wall. It is covered against arrows and has a long pole with a metal head, which pries the bricks apart. From the top archers shoot at the men on the wall. The defenders throw down torches, and one of the crew pours water over the front of the machine. The reliefs of Lachish, which Sennacherib took in 701 BC, show several of them at work at once, and the ramp that they rolled on can still be seen today in the hill of Lachish in Israel. It is the only Assyrian siege ramp that has been found.</German>
+		<Italian>The walls of the Assyrian palaces show how a city was taken. Soldiers heap up a ramp of earth and stones, and on it a machine on wheels is pushed against the wall. It is covered against arrows and has a long pole with a metal head, which pries the bricks apart. From the top archers shoot at the men on the wall. The defenders throw down torches, and one of the crew pours water over the front of the machine. The reliefs of Lachish, which Sennacherib took in 701 BC, show several of them at work at once, and the ramp that they rolled on can still be seen today in the hill of Lachish in Israel. It is the only Assyrian siege ramp that has been found.</Italian>
+		<Spanish>The walls of the Assyrian palaces show how a city was taken. Soldiers heap up a ramp of earth and stones, and on it a machine on wheels is pushed against the wall. It is covered against arrows and has a long pole with a metal head, which pries the bricks apart. From the top archers shoot at the men on the wall. The defenders throw down torches, and one of the crew pours water over the front of the machine. The reliefs of Lachish, which Sennacherib took in 701 BC, show several of them at work at once, and the ramp that they rolled on can still be seen today in the hill of Lachish in Israel. It is the only Assyrian siege ramp that has been found.</Spanish>
+		<Japanese>&#12450;&#12483;&#12471;&#12522;&#12450;&#12398;&#29579;&#23470;&#12398;&#22721;&#12395;&#12399;&#12289;&#37117;&#24066;&#12398;&#33853;&#12392;&#12375;&#26041;&#12364;&#24427;&#12425;&#12428;&#12390;&#12356;&#12427;&#12290;&#20853;&#22763;&#12383;&#12385;&#12364;&#22303;&#12392;&#30707;&#12391;&#26012;&#36335;&#12434;&#31309;&#12415;&#19978;&#12370;&#12289;&#36554;&#36650;&#12398;&#20184;&#12356;&#12383;&#27231;&#26800;&#12434;&#12381;&#12398;&#19978;&#12363;&#12425;&#22478;&#22721;&#12395;&#25276;&#12375;&#24403;&#12390;&#12427;&#12290;&#27231;&#26800;&#12399;&#30690;&#12434;&#38450;&#12368;&#35206;&#12356;&#12395;&#21253;&#12414;&#12428;&#12289;&#37329;&#23646;&#12398;&#38957;&#12398;&#20184;&#12356;&#12383;&#38263;&#12356;&#26834;&#12391;&#29001;&#29926;&#12434;&#12371;&#12376;&#23849;&#12377;&#12290;&#19978;&#12363;&#12425;&#12399;&#24339;&#20853;&#12364;&#22721;&#12398;&#19978;&#12398;&#25973;&#12434;&#23556;&#12427;&#12290;&#23432;&#12427;&#20596;&#12399;&#26494;&#26126;&#12434;&#25237;&#12370;&#19979;&#12429;&#12375;&#12289;&#20055;&#21729;&#12398;&#19968;&#20154;&#12364;&#27231;&#26800;&#12398;&#21069;&#12395;&#27700;&#12434;&#12363;&#12369;&#12427;&#12290;&#12475;&#12531;&#12490;&#12465;&#12522;&#12502;&#12364;&#32000;&#20803;&#21069;701&#24180;&#12395;&#33853;&#12392;&#12375;&#12383;&#12521;&#12461;&#12471;&#12517;&#12398;&#28014;&#12365;&#24427;&#12426;&#12395;&#12399;&#12289;&#20309;&#21488;&#12418;&#12364;&#21516;&#26178;&#12395;&#20685;&#12367;&#27096;&#23376;&#12364;&#35211;&#12360;&#12427;&#12290;&#12381;&#12398;&#27231;&#26800;&#12364;&#19978;&#12387;&#12383;&#26012;&#36335;&#12399;&#12289;&#12452;&#12473;&#12521;&#12456;&#12523;&#12398;&#12521;&#12461;&#12471;&#12517;&#12398;&#19992;&#12395;&#20170;&#12418;&#27531;&#12387;&#12390;&#12356;&#12427;&#12290;&#12450;&#12483;&#12471;&#12522;&#12450;&#12398;&#25915;&#22478;&#29992;&#12398;&#26012;&#36335;&#12391;&#35211;&#12388;&#12363;&#12387;&#12390;&#12356;&#12427;&#12398;&#12399;&#12289;&#12371;&#12428;&#12384;&#12369;&#12391;&#12354;&#12427;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ASSYRIA_SIEGE_TOWER_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Siege Tower[COLOR_REVERT], the Assyrian replacement for the [COLOR_UNIT_TEXT]Catapult[COLOR_REVERT], breaks down the defenses of a city twice as fast, and walls and castles do not slow it down. It also receives defensive bonuses, so it can hold a hill or a forest beside the city.</English>
+		<French>The [COLOR_UNIT_TEXT]Siege Tower[COLOR_REVERT], the Assyrian replacement for the [COLOR_UNIT_TEXT]Catapult[COLOR_REVERT], breaks down the defenses of a city twice as fast, and walls and castles do not slow it down. It also receives defensive bonuses, so it can hold a hill or a forest beside the city.</French>
+		<German>The [COLOR_UNIT_TEXT]Siege Tower[COLOR_REVERT], the Assyrian replacement for the [COLOR_UNIT_TEXT]Catapult[COLOR_REVERT], breaks down the defenses of a city twice as fast, and walls and castles do not slow it down. It also receives defensive bonuses, so it can hold a hill or a forest beside the city.</German>
+		<Italian>The [COLOR_UNIT_TEXT]Siege Tower[COLOR_REVERT], the Assyrian replacement for the [COLOR_UNIT_TEXT]Catapult[COLOR_REVERT], breaks down the defenses of a city twice as fast, and walls and castles do not slow it down. It also receives defensive bonuses, so it can hold a hill or a forest beside the city.</Italian>
+		<Spanish>The [COLOR_UNIT_TEXT]Siege Tower[COLOR_REVERT], the Assyrian replacement for the [COLOR_UNIT_TEXT]Catapult[COLOR_REVERT], breaks down the defenses of a city twice as fast, and walls and castles do not slow it down. It also receives defensive bonuses, so it can hold a hill or a forest beside the city.</Spanish>
+		<Japanese>[COLOR_UNIT_TEXT]&#25915;&#22478;&#22612;[COLOR_REVERT]&#12399;&#12289;[COLOR_UNIT_TEXT]&#12459;&#12479;&#12497;&#12523;&#12488;[COLOR_REVERT]&#12398;&#20195;&#12431;&#12426;&#12395;&#12450;&#12483;&#12471;&#12522;&#12450;&#12364;&#29983;&#29987;&#12377;&#12427;&#12518;&#12491;&#12483;&#12488;&#12391;&#12377;&#12290;&#37117;&#24066;&#12398;&#38450;&#24481;&#12434;2&#20493;&#12398;&#36895;&#12373;&#12391;&#30770;&#25731;&#12391;&#23849;&#12375;&#12289;&#38450;&#22721;&#12420;&#22478;&#12395;&#12418;&#22952;&#12370;&#12425;&#12428;&#12414;&#12379;&#12435;&#12290;&#38450;&#24481;&#12508;&#12540;&#12490;&#12473;&#12418;&#21463;&#12369;&#12427;&#12398;&#12391;&#12289;&#37117;&#24066;&#12398;&#12381;&#12400;&#12398;&#19992;&#12420;&#26862;&#12434;&#23432;&#12427;&#12371;&#12392;&#12418;&#12391;&#12365;&#12414;&#12377;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_ASSYRIA_EKAL_MASHARTI</Tag>
+		<English>Ekal Masharti</English>
+		<French>Ekal Masharti</French>
+		<German>Ekal Masharti</German>
+		<Italian>Ekal Masharti</Italian>
+		<Spanish>Ekal Masharti</Spanish>
+		<Japanese>&#12456;&#12459;&#12523;&#12539;&#12510;&#12471;&#12515;&#12523;&#12486;&#12451;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_ASSYRIA_EKAL_MASHARTI_PEDIA</Tag>
+		<English>The ekal masharti, the palace of the review, was palace, barracks and arsenal in one. At Kalhu King Shalmaneser III built one in the middle of the 9th century BC, a square of great courts behind a wall of its own, which archaeologists have named Fort Shalmaneser. Here the horses, the chariots and the weapons of the army were gathered and inspected before the campaign, and here the booty of the wars was stored: in its rooms lay thousands of pieces of carved ivory, which had once covered the furniture of kings in Syria and Phoenicia. Another one stood at Nineveh. From such places the army marched out every year, and the people of the conquered lands were led away by its side to a new home, farmers and craftsmen with their families, to work for the king of Assyria.</English>
+		<French>The ekal masharti, the palace of the review, was palace, barracks and arsenal in one. At Kalhu King Shalmaneser III built one in the middle of the 9th century BC, a square of great courts behind a wall of its own, which archaeologists have named Fort Shalmaneser. Here the horses, the chariots and the weapons of the army were gathered and inspected before the campaign, and here the booty of the wars was stored: in its rooms lay thousands of pieces of carved ivory, which had once covered the furniture of kings in Syria and Phoenicia. Another one stood at Nineveh. From such places the army marched out every year, and the people of the conquered lands were led away by its side to a new home, farmers and craftsmen with their families, to work for the king of Assyria.</French>
+		<German>The ekal masharti, the palace of the review, was palace, barracks and arsenal in one. At Kalhu King Shalmaneser III built one in the middle of the 9th century BC, a square of great courts behind a wall of its own, which archaeologists have named Fort Shalmaneser. Here the horses, the chariots and the weapons of the army were gathered and inspected before the campaign, and here the booty of the wars was stored: in its rooms lay thousands of pieces of carved ivory, which had once covered the furniture of kings in Syria and Phoenicia. Another one stood at Nineveh. From such places the army marched out every year, and the people of the conquered lands were led away by its side to a new home, farmers and craftsmen with their families, to work for the king of Assyria.</German>
+		<Italian>The ekal masharti, the palace of the review, was palace, barracks and arsenal in one. At Kalhu King Shalmaneser III built one in the middle of the 9th century BC, a square of great courts behind a wall of its own, which archaeologists have named Fort Shalmaneser. Here the horses, the chariots and the weapons of the army were gathered and inspected before the campaign, and here the booty of the wars was stored: in its rooms lay thousands of pieces of carved ivory, which had once covered the furniture of kings in Syria and Phoenicia. Another one stood at Nineveh. From such places the army marched out every year, and the people of the conquered lands were led away by its side to a new home, farmers and craftsmen with their families, to work for the king of Assyria.</Italian>
+		<Spanish>The ekal masharti, the palace of the review, was palace, barracks and arsenal in one. At Kalhu King Shalmaneser III built one in the middle of the 9th century BC, a square of great courts behind a wall of its own, which archaeologists have named Fort Shalmaneser. Here the horses, the chariots and the weapons of the army were gathered and inspected before the campaign, and here the booty of the wars was stored: in its rooms lay thousands of pieces of carved ivory, which had once covered the furniture of kings in Syria and Phoenicia. Another one stood at Nineveh. From such places the army marched out every year, and the people of the conquered lands were led away by its side to a new home, farmers and craftsmen with their families, to work for the king of Assyria.</Spanish>
+		<Japanese>&#12456;&#12459;&#12523;&#12539;&#12510;&#12471;&#12515;&#12523;&#12486;&#12451;&#12399;&#12300;&#38322;&#20853;&#12398;&#23470;&#27583;&#12301;&#12434;&#24847;&#21619;&#12375;&#12289;&#29579;&#23470;&#12392;&#20853;&#33294;&#12392;&#27494;&#22120;&#24235;&#12434;&#20860;&#12397;&#12390;&#12356;&#12383;&#12290;&#12459;&#12523;&#12501;&#12391;&#12399;&#32000;&#20803;&#21069;9&#19990;&#32000;&#12398;&#21322;&#12400;&#12395;&#12289;&#12471;&#12515;&#12523;&#12510;&#12493;&#12475;&#12523;3&#19990;&#12364;&#12371;&#12428;&#12434;&#24314;&#12390;&#12383;&#12290;&#22823;&#12365;&#12394;&#20013;&#24237;&#12434;&#20006;&#12409;&#12383;&#22235;&#35282;&#12356;&#24314;&#29289;&#12391;&#12289;&#29420;&#33258;&#12398;&#22478;&#22721;&#12395;&#22258;&#12414;&#12428;&#12390;&#12356;&#12427;&#12290;&#32771;&#21476;&#23398;&#32773;&#12399;&#12371;&#12428;&#12434;&#12471;&#12515;&#12523;&#12510;&#12493;&#12475;&#12523;&#30758;&#12392;&#21517;&#12389;&#12369;&#12383;&#12290;&#36960;&#24449;&#12398;&#21069;&#12395;&#12399;&#12371;&#12371;&#12395;&#36557;&#12398;&#39340;&#12392;&#25126;&#36554;&#12392;&#27494;&#22120;&#12364;&#38598;&#12417;&#12425;&#12428;&#12289;&#29579;&#12398;&#26908;&#38322;&#12434;&#21463;&#12369;&#12383;&#12290;&#25126;&#21033;&#21697;&#12418;&#12371;&#12371;&#12395;&#32013;&#12417;&#12425;&#12428;&#12383;&#12290;&#37096;&#23627;&#12363;&#12425;&#12399;&#12289;&#12363;&#12388;&#12390;&#12471;&#12522;&#12450;&#12420;&#12501;&#12455;&#12491;&#12461;&#12450;&#12398;&#29579;&#12398;&#23478;&#20855;&#12434;&#39166;&#12387;&#12390;&#12356;&#12383;&#35937;&#29273;&#12398;&#24427;&#21051;&#12364;&#20309;&#21315;&#28857;&#12418;&#35211;&#12388;&#12363;&#12387;&#12390;&#12356;&#12427;&#12290;&#12491;&#12493;&#12532;&#12455;&#12395;&#12418;&#21516;&#12376;&#12418;&#12398;&#12364;&#12354;&#12387;&#12383;&#12290;&#36557;&#12399;&#27598;&#24180;&#12371;&#12358;&#12375;&#12383;&#22580;&#25152;&#12363;&#12425;&#20986;&#38499;&#12375;&#12383;&#12290;&#12381;&#12375;&#12390;&#24449;&#26381;&#12373;&#12428;&#12383;&#22303;&#22320;&#12398;&#20154;&#12293;&#12399;&#12289;&#36786;&#27665;&#12418;&#32887;&#20154;&#12418;&#23478;&#26063;&#12392;&#12392;&#12418;&#12395;&#36557;&#12395;&#36899;&#12428;&#12425;&#12428;&#12390;&#26032;&#12375;&#12356;&#22303;&#22320;&#12408;&#31227;&#12426;&#12289;&#12450;&#12483;&#12471;&#12522;&#12450;&#12398;&#29579;&#12398;&#12383;&#12417;&#12395;&#20685;&#12356;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_ASSYRIA_EKAL_MASHARTI_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Ekal Masharti[COLOR_REVERT], the Assyrian replacement for [COLOR_BUILDING_TEXT]Barracks[COLOR_REVERT], trains the troops as they do. In addition each one shortens the revolt of every city that the empire conquers. The effects of all your cities add up, and with ten of them there is no revolt.</English>
+		<French>The [COLOR_BUILDING_TEXT]Ekal Masharti[COLOR_REVERT], the Assyrian replacement for [COLOR_BUILDING_TEXT]Barracks[COLOR_REVERT], trains the troops as they do. In addition each one shortens the revolt of every city that the empire conquers. The effects of all your cities add up, and with ten of them there is no revolt.</French>
+		<German>The [COLOR_BUILDING_TEXT]Ekal Masharti[COLOR_REVERT], the Assyrian replacement for [COLOR_BUILDING_TEXT]Barracks[COLOR_REVERT], trains the troops as they do. In addition each one shortens the revolt of every city that the empire conquers. The effects of all your cities add up, and with ten of them there is no revolt.</German>
+		<Italian>The [COLOR_BUILDING_TEXT]Ekal Masharti[COLOR_REVERT], the Assyrian replacement for [COLOR_BUILDING_TEXT]Barracks[COLOR_REVERT], trains the troops as they do. In addition each one shortens the revolt of every city that the empire conquers. The effects of all your cities add up, and with ten of them there is no revolt.</Italian>
+		<Spanish>The [COLOR_BUILDING_TEXT]Ekal Masharti[COLOR_REVERT], the Assyrian replacement for [COLOR_BUILDING_TEXT]Barracks[COLOR_REVERT], trains the troops as they do. In addition each one shortens the revolt of every city that the empire conquers. The effects of all your cities add up, and with ten of them there is no revolt.</Spanish>
+		<Japanese>[COLOR_BUILDING_TEXT]&#12456;&#12459;&#12523;&#12539;&#12510;&#12471;&#12515;&#12523;&#12486;&#12451;[COLOR_REVERT]&#12399;&#12289;[COLOR_BUILDING_TEXT]&#20853;&#33294;[COLOR_REVERT]&#12398;&#20195;&#12431;&#12426;&#12395;&#12450;&#12483;&#12471;&#12522;&#12450;&#12364;&#20316;&#12427;&#24314;&#36896;&#29289;&#12391;&#12377;&#12290;&#20853;&#33294;&#12392;&#21516;&#12376;&#12424;&#12358;&#12395;&#37096;&#38538;&#12395;&#32076;&#39443;&#20516;&#12434;&#19982;&#12360;&#12427;&#12411;&#12363;&#12289;1&#12388;&#12372;&#12392;&#12395;&#12289;&#24093;&#22269;&#12364;&#24449;&#26381;&#12377;&#12427;&#12377;&#12409;&#12390;&#12398;&#37117;&#24066;&#12398;&#21453;&#20081;&#12434;&#30701;&#12367;&#12375;&#12414;&#12377;&#12290;&#33258;&#22269;&#12398;&#20840;&#37117;&#24066;&#12398;&#20998;&#12364;&#36275;&#12373;&#12428;&#12289;10&#37117;&#24066;&#12395;&#24314;&#12390;&#12427;&#12392;&#21453;&#20081;&#12364;&#36215;&#12365;&#12394;&#12367;&#12394;&#12426;&#12414;&#12377;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_DUR_SHARRUKIN</Tag>
+		<English>Dur-Sharrukin</English>
+		<French>Dur-Sharrukin</French>
+		<German>Dur-Sharrukin</German>
+		<Italian>Dur-Sharrukin</Italian>
+		<Spanish>Dur-Sharrukin</Spanish>
+		<Japanese>&#12489;&#12453;&#12523;&#12539;&#12471;&#12515;&#12523;&#12461;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HARRAN</Tag>
+		<English>Harran</English>
+		<French>Harran</French>
+		<German>Harran</German>
+		<Italian>Harran</Italian>
+		<Spanish>Harran</Spanish>
+		<Japanese>&#12495;&#12521;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_KAR_TUKULTI_NINURTA</Tag>
+		<English>Kar-Tukulti-Ninurta</English>
+		<French>Kar-Tukulti-Ninurta</French>
+		<German>Kar-Tukulti-Ninurta</German>
+		<Italian>Kar-Tukulti-Ninurta</Italian>
+		<Spanish>Kar-Tukulti-Ninurta</Spanish>
+		<Japanese>&#12459;&#12540;&#12523;&#12539;&#12488;&#12453;&#12463;&#12523;&#12486;&#12451;&#12539;&#12491;&#12492;&#12523;&#12479;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_GUZANA</Tag>
+		<English>Guzana</English>
+		<French>Guzana</French>
+		<German>Guzana</German>
+		<Italian>Guzana</Italian>
+		<Spanish>Guzana</Spanish>
+		<Japanese>&#12464;&#12470;&#12490;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_NASIBINA</Tag>
+		<English>Nasibina</English>
+		<French>Nasibina</French>
+		<German>Nasibina</German>
+		<Italian>Nasibina</Italian>
+		<Spanish>Nasibina</Spanish>
+		<Japanese>&#12490;&#12471;&#12499;&#12490;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_TIL_BARSIP</Tag>
+		<English>Til Barsip</English>
+		<French>Til Barsip</French>
+		<German>Til Barsip</German>
+		<Italian>Til Barsip</Italian>
+		<Spanish>Til Barsip</Spanish>
+		<Japanese>&#12486;&#12451;&#12523;&#12539;&#12496;&#12523;&#12471;&#12503;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_TUSHHAN</Tag>
+		<English>Tushhan</English>
+		<French>Tushhan</French>
+		<German>Tushhan</German>
+		<Italian>Tushhan</Italian>
+		<Spanish>Tushhan</Spanish>
+		<Japanese>&#12488;&#12453;&#12471;&#12517;&#12495;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_DUR_KATLIMMU</Tag>
+		<English>Dur-Katlimmu</English>
+		<French>Dur-Katlimmu</French>
+		<German>Dur-Katlimmu</German>
+		<Italian>Dur-Katlimmu</Italian>
+		<Spanish>Dur-Katlimmu</Spanish>
+		<Japanese>&#12489;&#12453;&#12523;&#12539;&#12459;&#12488;&#12522;&#12531;&#12512;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_IMGUR_ENLIL</Tag>
+		<English>Imgur-Enlil</English>
+		<French>Imgur-Enlil</French>
+		<German>Imgur-Enlil</German>
+		<Italian>Imgur-Enlil</Italian>
+		<Spanish>Imgur-Enlil</Spanish>
+		<Japanese>&#12452;&#12512;&#12464;&#12523;&#12539;&#12456;&#12531;&#12522;&#12523;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_KILIZU</Tag>
+		<English>Kilizu</English>
+		<French>Kilizu</French>
+		<German>Kilizu</German>
+		<Italian>Kilizu</Italian>
+		<Spanish>Kilizu</Spanish>
+		<Japanese>&#12461;&#12522;&#12474;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_SHIBANIBA</Tag>
+		<English>Shibaniba</English>
+		<French>Shibaniba</French>
+		<German>Shibaniba</German>
+		<Italian>Shibaniba</Italian>
+		<Spanish>Shibaniba</Spanish>
+		<Japanese>&#12471;&#12496;&#12491;&#12496;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_EKALLATUM</Tag>
+		<English>Ekallatum</English>
+		<French>Ekallatum</French>
+		<German>Ekallatum</German>
+		<Italian>Ekallatum</Italian>
+		<Spanish>Ekallatum</Spanish>
+		<Japanese>&#12456;&#12459;&#12521;&#12488;&#12453;&#12512;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HADATU</Tag>
+		<English>Hadatu</English>
+		<French>Hadatu</French>
+		<German>Hadatu</German>
+		<Italian>Hadatu</Italian>
+		<Spanish>Hadatu</Spanish>
+		<Japanese>&#12495;&#12480;&#12488;&#12453;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_SHADIKANNI</Tag>
+		<English>Shadikanni</English>
+		<French>Shadikanni</French>
+		<German>Shadikanni</German>
+		<Italian>Shadikanni</Italian>
+		<Spanish>Shadikanni</Spanish>
+		<Japanese>&#12471;&#12515;&#12487;&#12451;&#12459;&#12531;&#12491;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_RASAPPA</Tag>
+		<English>Rasappa</English>
+		<French>Rasappa</French>
+		<German>Rasappa</German>
+		<Italian>Rasappa</Italian>
+		<Spanish>Rasappa</Spanish>
+		<Japanese>&#12521;&#12469;&#12483;&#12497;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_AMEDI</Tag>
+		<English>Amedi</English>
+		<French>Amedi</French>
+		<German>Amedi</German>
+		<Italian>Amedi</Italian>
+		<Spanish>Amedi</Spanish>
+		<Japanese>&#12450;&#12513;&#12487;&#12451;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_ARPAD</Tag>
+		<English>Arpad</English>
+		<French>Arpad</French>
+		<German>Arpad</German>
+		<Italian>Arpad</Italian>
+		<Spanish>Arpad</Spanish>
+		<Japanese>&#12450;&#12523;&#12497;&#12489;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_KAR_ASHURNASIRPAL</Tag>
+		<English>Kar-Ashurnasirpal</English>
+		<French>Kar-Ashurnasirpal</French>
+		<German>Kar-Ashurnasirpal</German>
+		<Italian>Kar-Ashurnasirpal</Italian>
+		<Spanish>Kar-Ashurnasirpal</Spanish>
+		<Japanese>&#12459;&#12540;&#12523;&#12539;&#12450;&#12483;&#12471;&#12517;&#12540;&#12523;&#12490;&#12484;&#12451;&#12523;&#12497;&#12523;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_KAHAT</Tag>
+		<English>Kahat</English>
+		<French>Kahat</French>
+		<German>Kahat</German>
+		<Italian>Kahat</Italian>
+		<Spanish>Kahat</Spanish>
+		<Japanese>&#12459;&#12495;&#12488;</Japanese>
+	</TEXT>
 </Civ4GameText>

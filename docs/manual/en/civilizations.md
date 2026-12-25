@@ -1,6 +1,6 @@
 # Civilizations and leaders
 
-Trait Workshop: Civilizations adds **12 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans, the Hittites and Indonesia) and 34 leaders to the 34 civilizations of BtS. It gives each of the 46 civilizations a **civilization trait** (two for Germany and Japan) and each of the 86 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
+Trait Workshop: Civilizations adds **13 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans, the Hittites, Indonesia and Assyria) and 36 leaders to the 34 civilizations of BtS. It gives each of the 47 civilizations a **civilization trait** (two for Germany and Japan) and each of the 88 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
 
 - The help texts in the game (the screen where you choose the civilization and the leader, the Civilopedia, the text of the flag) have the exact numbers. Here are only the main points. The numbers may change with balance updates.
 - The game options No Civilization Traits and No Leader Traits turn off the civilization traits or the unique traits of the leaders (`misc.md`).
@@ -60,6 +60,7 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 | [Minoans](#minoans-new-civilization) *(new, v3)* | **Stores of the Palace**<br>One granary for the whole country. Surplus food reaches the hungry cities and the small ones. | Minos: The Labyrinth and the Tribute |
 | [Hittites](#hittites-new-civilization) *(new, v3)* | **The Secret of Iron**<br>The civilization that holds the key to iron. It goes straight to Iron Working, and everybody else pays twice for it. | Hattusili III: Treaty of Kadesh |
 | [Indonesia](#indonesia-new-civilization) *(new, v3)* | **Nusantara**<br>Many islands, one country. Troops cross from one coastal city to another without a ship. | Gajah Mada: Spice Islands |
+| [Assyria](#assyria-new-civilization) *(new, v3)* | **Spoils of Clay**<br>The civilization that brings technologies home from the cities it conquers. Its wars are its research. | Tiglath-Pileser III: Provinces of the Empire<br>Ashurbanipal: Siege of Babylon |
 
 <!-- glance:end -->
 
@@ -753,3 +754,22 @@ A new civilization of v3.
 **Gajah Mada** (Imperialistic, Maritime): **Spice Islands** (`TRAIT_SPICE_ISLANDS`)
 - Effect: Nutmeg, Cloves and Cinnamon, resources that only Indonesia can see (+1 happiness each), appear in the forests and jungles of the tropics. They need Calendar and a plantation. In addition, the first three cities founded on another landmass than the capital, or on the coast at least 10 tiles from the capital, produce 2 of these resources, one kind each.
 - In short: a minister who gathers spices from island to island. What is left over is something the others can get only by trading with you.
+
+## Assyria (new civilization)
+
+A new civilization of v3.
+
+- Unique unit: **Siege Tower** (replaces the catapult; breaks down 16% of the defense of a city each turn, where the catapult breaks down 8%, and walls and castles do not slow it down; it also receives defensive bonuses)
+- Unique building: **Ekal Masharti** (replaces the barracks; the effects of the barracks, and each one shortens the revolt of every city that Assyria conquers by 10%. Those of all your cities add up: with ten there is no revolt)
+
+**Civilization trait: Spoils of Clay** (`TRAIT_TABLET_SPOILS`)
+- Effect: when you conquer a city, you take one technology of its civilization (you choose among those you could research now). Without such a technology you get research: 20 per population, 20% of the cost of the buildings and 10% of the culture (the parts for population and buildings scale with the game speed). Both only once per city. The cities of the barbarians give only research. You also get it when you destroy the city.
+- In short: a civilization that does its research by war. The more advanced the enemy, the more it pays. Point at a city to see how many technologies there are to choose from.
+
+**Tiglath-Pileser III** (Imperialistic, Organized): **Provinces of the Empire** (`TRAIT_IMPERIAL_PROVINCES`)
+- Effect: at war, a land combat unit that ends the turn on enemy land occupies the tile (not cities), which becomes your territory. Occupied land goes back 10 turns after the peace.
+- In short: a king who takes the land tile by tile. The farms and the resources of the enemy are yours before the city falls.
+
+**Ashurbanipal** (Aggressive, Philosophical): **Siege of Babylon** (`TRAIT_SIEGE_OF_BABYLON`)
+- Effect: you besiege an enemy city when your units and ships close the 8 tiles around it without 2 open tiles side by side (peaks and lakes count as closed). A besieged city works only its own tile and gets no food, and its units do not heal. When its food runs out, the garrison loses 10% of its HP each turn, and after 5 turns (scaled by the game speed) the city surrenders: the garrison is disbanded, and you get the city with the population and the buildings that are left.
+- In short: a king who takes cities without storming them. The buildings survive, so there is also more research when there is no technology to take.

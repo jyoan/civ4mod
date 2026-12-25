@@ -176,6 +176,10 @@
 | `CityFoundedTerrains`（都市を建設すると周りの地形が変わる）、全ユニットの `ImpassablePlotPassages`（氷河） | 赤毛のエイリーク |
 | `PyOnCityAcquired` の `offerReligionErasure`（宗教を世界から消す）、`Religion/bNoStateReligion`（国教を持てない）、プロジェクトの `bPrereqHolyCity` | 織田信長 |
 | プロジェクトの `iStockPerEra`（時代ごとに回数がたまる）・`iCostGrowthPercent`（作るたびにコスト増）、共通関数 `stopTheWorld`（世界を止める） | メイヴ |
+| `Conquest/Knowledge`（征服した都市の技術と研究） | アッシリア |
+| `Borders/Occupation`（敵の土地の占領） | ティグラト・ピレセル3世 |
+| `Siege`（都市の包囲と開城） | アッシュールバニパル |
+| 建物の `iOccupationTimeModifierPerCity`（建てた都市の数だけ、占領した都市の反乱が短くなる） | アッシリアのエカル・マシャルティ |
 | `Conquest/bLearnFromVassals`（属国の固有も学ぶ）、`bStackUniques`（固有を並べて使う） | アレクサンドロス |
 | `SpecialistGreatPeoplePoints`（定住した偉人の偉人ポイント）、`CityEffects` の `PopulationCommercePercents`（人口ごとの研究） | 世宗大王 |
 | `bFoundInForeignTerritory`（他国の文化圏に都市）、`NewCityCultureLevel`、`iNonMilitaryProductionModifier` | ディードー |
@@ -214,6 +218,9 @@
 | ハットゥシリ3世 | カデシュ条約（短縮名「条約」）: 職業軍人がなくても防衛協定を結べる。ゲーム開始時に、ゲーム全体の「永久同盟」を有効にする | `Abilities/bDefensivePactTrading`、`PyOnGameStart`（`forceGameOption`） | 実装済み、ゲームで未確認 `TRAIT_TREATY_OF_KADESH` |
 | インドネシア（文明。2026-12-25 に追加） | ヌサンタラ（短縮名「群島」）: 海に面した都市から、10 マス以内の海に面した自分の都市へ、毎ターン 1 体を空輸できる。外洋は越えられず、天文学で越えられる | `BuildingEffects` の `iAirlift` 1・`iAirliftRange` 10・`bAirliftCoastalOnly`・`bAirliftNoOcean`・`AirliftOceanTech` | 実装済み、ゲームで未確認 `TRAIT_NUSANTARA` |
 | ガジャ・マダ | 香料諸島（短縮名「香料」）: ナツメグ・クローブ・シナモン（幸福 +1。志向を持つ文明にだけ見える暦の資源）が熱帯の森とジャングルに分布する。首都と別の陸地か、首都から 10 マス以上離れた沿岸に建設した最初の 3 都市が、1 種類ずつ 2 つ産出する | 資源の `PrereqOrTraits`、`StartBias/BonusBiases`、`PyOnCityFounded`（`grantNextBonus`） | 実装済み、ゲームで未確認 `TRAIT_SPICE_ISLANDS` |
+| アッシリア（文明。2026-12-25 に追加） | 粘土板の戦利品（短縮名「粘土板」）: 都市を征服すると、相手の技術を 1 つ得る（今すぐ研究できるものから選ぶ）。なければ研究を得る（人口 1 につき 20・建造物の費用の 20%・文化の 10%）。都市につき 1 回。蛮族の都市は研究だけ | `Conquest/Knowledge` | 実装済み、ゲームで未確認 `TRAIT_TABLET_SPOILS` |
+| ティグラト・ピレセル3世 | 帝国の属州（短縮名「属州」）: 戦争中、敵の領土でターンを終えた戦闘ユニットが、そのタイルを占領する。講和の 10 ターン後に返す | `Borders/Occupation`（`iKeepTurns` 10） | 実装済み、ゲームで未確認 `TRAIT_IMPERIAL_PROVINCES` |
+| アッシュールバニパル | バビロンの包囲（短縮名「包囲」）: 都市の周囲をふさぐと食料が入らなくなり、食料が尽きて 5 ターンで、人口と建造物を残して開城する | `Siege`（`iMaxGap` 1・`iSurrenderTurns` 5・`iGarrisonDamage` 10・`iGarrisonDamageLimit` 90） | 実装済み、ゲームで未確認 `TRAIT_SIEGE_OF_BABYLON` |
 | 世宗大王（朝鮮の 2 人目。2026-12-25 に追加） | 集賢殿（短縮名「集賢」）: 定住した偉人 1 人につき、同じ種類の偉人ポイント +3。紙で「訓民正音」（短縮名「正音」）を得る: 全都市で人口 1 につき研究 +0.2 | `SpecialistGreatPeoplePoints`、`ConditionalFreeTraits` の `PrereqTech`（`TECH_PAPER`）で `TRAIT_HUNMINJEONGEUM`（`CityEffects` の `PopulationCommercePercents`） | 実装済み、ゲームで未確認 `TRAIT_HALL_OF_WORTHIES` |
 | ディードー（カルタゴの 2 人目。2026-12-25 に追加） | 牛の皮（短縮名「牛皮」）: 他国の文化圏にも都市を建てられる。新しい都市は文化レベル「未熟」から。軍事以外のユニットの生産 +50% | `bFoundInForeignTerritory`、`NewCityCultureLevel`、`iNonMilitaryProductionModifier` | 実装済み、ゲームで未確認 `TRAIT_OXHIDE` |
 | バシレイオス2世（ビザンチンの 2 人目。2026-12-25 に追加） | テマ制（短縮名「テマ」）: 要塞が固有の「テマの砦」に替わる。2 タイル以内の味方の防御 +25%・回復 +10%、視界 2 タイル、隣の農場 1 つにつき商業 +1、1 つの都市圏に 1 つまで | 作業の `PrereqOrTraits`・`ReplacedBuild`、施設の `iRange` など | 実装済み、ゲームで未確認 `TRAIT_THEMATA` |
@@ -1322,6 +1329,29 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 史実: 982 年ごろアイスランドを追放され、グリーンランドを探検して「良い名前なら人が来たがる」と名づけた。985 年か 986 年に 25 隻で移住し、14 隻が着いた。子のレイフは北アメリカに着いた
 - 画像は仮のもの（`docs/graphics-list.md` の AM）
 
+#### アッシリアとティグラト・ピレセル3世・アッシュールバニパル（2026-12-25 に決定。数値は仮）
+
+- 新しい文明。文明の志向はユーザーの案（都市を占領すると、その文明の技術を得る。なければ、都市の人口・建造物・文化に比例した研究を得る。都市につき 1 回）
+- ユーザーの決定:
+  - エカル・マシャルティの効果は、建てた都市だけでなく、文明全体で加算する。今までの `iOccupationTimeModifier` は、何都市に建てても 1 回分なので、新しいタグ `iOccupationTimeModifierPerCity` を作った
+  - ほかは Claude の案を了承
+- 次は Claude の案（2026-12-25 にユーザーが了承。文明の細部は実装のときに Claude が選んだ）:
+  - 志向は 1 つずつ: 文明に粘土板、ティグラト・ピレセル3世に占領、アッシュールバニパルに包囲
+  - 技術は自分で選ぶ。小さな都市からも得られる（包囲で人口が減るので、下限を付けると相性が悪い）。蛮族の都市は研究だけ。焼き払っても得られる
+  - 基本志向は、ティグラト・ピレセル3世が帝国主義・組織（カエサルと同じ組）、アッシュールバニパルが攻撃・哲学（アレクサンドロスと同じ組）
+  - 初期技術は農業・狩猟（ペルシアと同じ）。好きな社会制度は、ティグラト・ピレセル3世が官僚制、アッシュールバニパルが世襲制。好きな宗教はなし
+  - 色は金と黒（空いた色がないので、ブラジルと共用）。旗と声はバビロニア、絵と外交の音楽は、ティグラト・ピレセル3世がギルガメシュ、アッシュールバニパルがハンムラビ
+  - AI の性格: ティグラト・ピレセル3世はギルガメシュの複製から、戦争と軍備を増やし、世界遺産を減らした。アッシュールバニパルはハンムラビの複製から、戦争と軍備を増やした。フレーバーは軍事 5・生産 2 と、科学 5・軍事 5
+  - 都市名 23（首都はアッシュール）。アッシュール・ニネヴェ・ニムルド・アルベラの 4 つは、バビロニアの一覧から移した。小国と蛮族の都市名の一覧から、本体の `TXT_KEY_CITY_NAME_ASSYRIAN` を外した
+- 知っておくこと:
+  - 技術を選ぶ画面は、都市を残すか破壊するかを選ぶ画面とは別に出る
+  - 自分が一度でも持った都市（取引や文化で手に入れた都市も）からは、何も得ない
+  - 反乱の期間は、エカル・マシャルティを 10 都市に建てるとなくなる。陳腐化はしない（兵舎と同じ）
+  - 攻城塔は戦闘の数値がカタパルトと同じ。副次的損害も与える
+- 強さを変えるところ: `TRAIT_TABLET_SPOILS` の `Knowledge` の数値、`TRAIT_IMPERIAL_PROVINCES` の `iKeepTurns`、`TRAIT_SIEGE_OF_BABYLON` の `Siege` の数値、`UNIT_ASSYRIA_SIEGE_TOWER` の `iBombardRate`、`BUILDING_ASSYRIA_EKAL_MASHARTI` の `iOccupationTimeModifierPerCity`
+- 史実: ティグラト・ピレセル3世は紀元前 745〜727 年。征服した土地を州にして総督を置き、ダマスカスを 45 日間囲んで、周りの 591 の町を荒らした（年代記）。アッシュールバニパルは紀元前 669〜631 年ごろ。バビロンを包囲して紀元前 648 年に落とし（包囲は約 2 年とする資料が多い）、翌年、粘土板 1,469 枚が図書館に入った。シャマシュ・シュム・ウキンが炎の中で死んだという話は、ペディアでは「伝えられる」とした。ラキシュの斜路は、見つかっている唯一のアッシリアの攻城用の斜路
+- 画像は仮のもの（`docs/graphics-list.md` の AQ）
+
 #### メイヴ: クアルンゲの牛捕り（2026-12-25 に決定。数値は仮）
 
 - ケルトの 3 人目の指導者（アルスター物語群のコノートの女王。神話の人物）。文明の志向（ドルイドの森）と固有のユニット・建造物はそのまま
@@ -1597,6 +1627,14 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `LEADER_ERIK_THE_RED`（赤毛のエイリーク） | ヴァイキングの 2 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽はラグナルの複製。好きな社会制度は世襲制。フレーバーは成長 5・金 2。拡張志向・海洋志向・`TRAIT_GREEN_ISLAND` |
 | `TRAIT_GREEN_ISLAND`（緑の島、短縮名「緑」） | 赤毛のエイリークの志向。`CityFoundedTerrains`（`iRange` 1。ツンドラ → 草原、氷土 → 平原）、`FreePromotionSets` で陸上・海上の全ユニットに `PROMOTION_DRIFT_ICE`。説明文は自動 |
 | `PROMOTION_DRIFT_ICE`（流氷渡り） | 無料の昇進（レベルアップでは選べない）。`PROMOTION_WATERS_OF_DEATH` の複製。ボタンは航海術 II |
+| `CIVILIZATION_ASSYRIA`（アッシリア帝国） | 新しい文明（2026-12-25）。初期技術は農業・狩猟、色は `PLAYERCOLOR_GOLD_AND_BLACK`、旗と声はバビロニア、都市名 23（首都はアッシュール）。文明の志向は `TRAIT_TABLET_SPOILS` |
+| `LEADER_TIGLATH_PILESER`（ティグラト・ピレセル3世） | アッシリアの指導者。AI の性格・絵・外交の音楽はギルガメシュの複製で、より好戦的。好きな社会制度は官僚制。帝国主義志向・組織志向・`TRAIT_IMPERIAL_PROVINCES` |
+| `LEADER_ASHURBANIPAL`（アッシュールバニパル） | アッシリアの 2 人目の指導者。AI の性格・絵・外交の音楽はハンムラビの複製で、より好戦的。好きな社会制度は世襲制。攻撃志向・哲学志向・`TRAIT_SIEGE_OF_BABYLON` |
+| `TRAIT_TABLET_SPOILS`（粘土板の戦利品、短縮名「粘土板」） | アッシリアの文明の志向。`Conquest/Knowledge`（20・20・10）。説明文は自動 |
+| `TRAIT_IMPERIAL_PROVINCES`（帝国の属州、短縮名「属州」） | ティグラト・ピレセル3世の志向。`Borders/Occupation`（`iKeepTurns` 10）。説明文は自動 |
+| `TRAIT_SIEGE_OF_BABYLON`（バビロンの包囲、短縮名「包囲」） | アッシュールバニパルの志向。`Siege`（1・5・10・90）。説明文は自動 |
+| `UNIT_ASSYRIA_SIEGE_TOWER`（攻城塔） | アッシリアの固有のカタパルト。`iBombardRate` 16（本体 8）、`bIgnoreBuildingDefense` 1、`bNoDefensiveBonus` 0。3D とボタンはカタパルト |
+| `BUILDING_ASSYRIA_EKAL_MASHARTI`（エカル・マシャルティ） | アッシリアの固有の兵舎。`iOccupationTimeModifierPerCity` -10。3D とボタンは兵舎 |
 | `LEADER_ODA_NOBUNAGA`（織田信長） | 日本の 4 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽は徳川家康の複製で、`iMaxWarRand` 50、`iLimitedWarRand` 50、`iBaseAttackOddsChange` 4、`UNITAI_ATTACK_CITY` +50 など。好きな社会制度は自由市場、嫌いな社会制度は神権政治。フレーバーは軍事 5・金 2。攻撃志向・金融志向・`TRAIT_BURNING_OF_HIEI` |
 | `TRAIT_BURNING_OF_HIEI`（比叡山焼き討ち、短縮名「焼討」） | 信長の志向。`Religion/bNoStateReligion`、`PyOnCityAcquired` の `offerReligionErasure`（建造物 1 つに金 10、無政府 1 ターン、態度 -3）。焼き討ちの説明は `Help` に手で書いてある（数を変えたら、`PROJECT_BURN_HOLY_CITY` と一緒に直す） |
 | `PROJECT_BURN_HOLY_CITY`（聖都焼き討ち） | 固有プロジェクト。費用 100、`bPrereqHolyCity`、回数の制限なし、`iAIWeight` 30、`PyOnBuilt` で `eraseHolyCityReligions`（数は志向と同じ）。ボタンは略奪 |

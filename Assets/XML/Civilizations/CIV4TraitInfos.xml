@@ -6911,5 +6911,39 @@
 			<!-- the effect of PROJECT_CURSE_OF_MACHA, which needs this trait -->
 			<Help>TXT_KEY_TRAIT_CATTLE_RAID_HELP</Help>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TABLET_SPOILS</Type>
+			<Description>TXT_KEY_TRAIT_TABLET_SPOILS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TABLET_SPOILS_SHORT</ShortDescription>
+			<Conquest>
+				<Knowledge>
+					<bTech>1</bTech>
+					<iResearchPerPopulation>20</iResearchPerPopulation>
+					<iResearchBuildingCostPercent>20</iResearchBuildingCostPercent>
+					<iResearchCulturePercent>10</iResearchCulturePercent>
+				</Knowledge>
+			</Conquest>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_IMPERIAL_PROVINCES</Type>
+			<Description>TXT_KEY_TRAIT_IMPERIAL_PROVINCES</Description>
+			<ShortDescription>TXT_KEY_TRAIT_IMPERIAL_PROVINCES_SHORT</ShortDescription>
+			<Borders>
+				<Occupation>
+					<iKeepTurns>10</iKeepTurns>
+				</Occupation>
+			</Borders>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_SIEGE_OF_BABYLON</Type>
+			<Description>TXT_KEY_TRAIT_SIEGE_OF_BABYLON</Description>
+			<ShortDescription>TXT_KEY_TRAIT_SIEGE_OF_BABYLON_SHORT</ShortDescription>
+			<Siege>
+				<iMaxGap>1</iMaxGap>
+				<iSurrenderTurns>5</iSurrenderTurns>
+				<iGarrisonDamage>10</iGarrisonDamage>
+				<iGarrisonDamageLimit>90</iGarrisonDamageLimit>
+			</Siege>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>
