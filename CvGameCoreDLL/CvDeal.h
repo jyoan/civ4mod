@@ -86,6 +86,7 @@ protected:
 	bool isOtherForcedPeace(TeamTypes eTeam1, TeamTypes eTeam2, bool bPeaceTreaties) const;	// added by Trait Workshop
 
 	static bool isVassalTrade(const CLinkList<TradeData>* pFirstList);
+	bool isLoyalVassalDeal(PlayerTypes eByPlayer, CvWString* pszReason) const;	// added by Trait Workshop: VassalLoyalty of the traits (CvSplitEmpire.cpp)
 
 	int m_iID;
 	int m_iInitialGameTurn;

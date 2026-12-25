@@ -70,6 +70,7 @@ public:
 	int getVassalCount(TeamTypes eTeam = NO_TEAM) const;
 	bool isAVassal() const;																							// Exposed to Python
 	bool canVassalRevolt(TeamTypes eMaster) const;
+	bool isVassalNoIndependence(TeamTypes eMaster) const;	// Exposed to Python: VassalLoyalty of the traits of eMaster (added by Trait Workshop, CvSplitEmpire.cpp)
 
 	int getUnitClassMaking(UnitClassTypes eUnitClass) const;														// Exposed to Python
 	int getUnitClassCountPlusMaking(UnitClassTypes eIndex) const;												// Exposed to Python

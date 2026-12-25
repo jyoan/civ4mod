@@ -5664,6 +5664,15 @@ public:
 	bool isPersonalUnionPlayBoth() const;			// Exposed to Python
 	bool isPersonalUnionShareGold() const;			// Exposed to Python
 	bool isPersonalUnionShareBonuses() const;		// Exposed to Python
+	bool isSplitEmpire() const;						// Exposed to Python: SplitEmpire is there (added by Trait Workshop)
+	bool isSplitSameArea() const;					// Exposed to Python: SplitEmpire/bSameArea
+	bool isSplitColonyArea() const;					// Exposed to Python: SplitEmpire/bColonyArea
+	int getSplitRange() const;						// Exposed to Python: SplitEmpire/iRange
+	int getSplitMinCities() const;					// Exposed to Python: SplitEmpire/iMinCities, 0 when not set
+	int getSplitMaxColonies() const;				// Exposed to Python: SplitEmpire/iMaxColonies, -1 for no limit
+	bool isVassalLoyaltyAll() const;				// Exposed to Python: VassalLoyalty/bAllVassals (added by Trait Workshop)
+	bool isVassalNoIndependence() const;			// Exposed to Python: VassalLoyalty/bNoIndependence
+	int getVassalLoyaltyAttitude() const;			// Exposed to Python: VassalLoyalty/iAttitude
 	int getTributeDemandTurns() const;				// Exposed to Python: iTributeDemandTurns (added by Trait Workshop)
 	int getNonAggressionTurns() const;				// Exposed to Python: iNonAggressionTurns (added by Trait Workshop)
 	bool isProvokeWar() const;						// Exposed to Python: ProvokeWar/bProvokeWar (added by Trait Workshop)
@@ -6251,6 +6260,15 @@ protected:
 	bool m_bPersonalUnionShareBonuses;
 	CvString m_szPersonalUnionCivilization;	// strings until readFoundingVassalTypes(), as FoundingVassal
 	CvString m_szPersonalUnionLeader;
+	bool m_bSplitEmpire;					// SplitEmpire (added by Trait Workshop)
+	bool m_bSplitSameArea;
+	bool m_bSplitColonyArea;
+	int m_iSplitRange;
+	int m_iSplitMinCities;
+	int m_iSplitMaxColonies;
+	bool m_bVassalLoyaltyAll;				// VassalLoyalty (added by Trait Workshop)
+	bool m_bVassalNoIndependence;
+	int m_iVassalLoyaltyAttitude;
 	int m_iTributeDemandTurns;				// added by Trait Workshop
 	int m_iNonAggressionTurns;				// added by Trait Workshop
 	bool m_bProvokeWar;						// added by Trait Workshop

@@ -1050,6 +1050,7 @@ public:
 	void setBuildingHealthChange(BuildingClassTypes eBuildingClass, int iChange);          // Exposed to Python
 
 	PlayerTypes getLiberationPlayer(bool bConquest) const;   // Exposed to Python
+	PlayerTypes getNearestColony() const;	// added by Trait Workshop: SplitEmpire of the traits (CvSplitEmpire.cpp)
 	void liberate(bool bConquest);    // Exposed to Python
 
 	void changeNoBonusCount(BonusTypes eBonus, int iChange);   // Exposed to Python

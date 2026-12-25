@@ -3529,6 +3529,37 @@ bool CyPlayer::canSplitArea(int iAreaId) const
 	return false;
 }
 
+// SplitEmpire of the traits (added by Trait Workshop)
+bool CyPlayer::isSplitSameArea() const
+{
+	return m_pPlayer ? m_pPlayer->isSplitSameArea() : false;
+}
+
+bool CyPlayer::isSplitColonyArea() const
+{
+	return m_pPlayer ? m_pPlayer->isSplitColonyArea() : false;
+}
+
+int CyPlayer::getSplitMaxColonies() const
+{
+	return m_pPlayer ? m_pPlayer->getSplitMaxColonies() : -1;
+}
+
+int CyPlayer::getNumColonies() const
+{
+	return m_pPlayer ? m_pPlayer->getNumColonies() : 0;
+}
+
+bool CyPlayer::canSplitCity(CyCity* pCity) const
+{
+	return (m_pPlayer && pCity) ? (m_pPlayer->canSplitEmpire() && m_pPlayer->canSplitCity(pCity->getCity())) : false;
+}
+
+bool CyPlayer::splitEmpireCity(CyCity* pCity)
+{
+	return (m_pPlayer && pCity && pCity->getCity()) ? m_pPlayer->splitEmpire(-pCity->getCity()->getID()) : false;
+}
+
 bool CyPlayer::canHaveTradeRoutesWith(int iPlayer)
 {
 	return m_pPlayer ? m_pPlayer->canHaveTradeRoutesWith((PlayerTypes)iPlayer) : false;

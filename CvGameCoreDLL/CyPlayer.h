@@ -749,6 +749,13 @@ public:
 	bool splitEmpire(int iAreaId);
 	bool canSplitEmpire() const;
 	bool canSplitArea(int iAreaId) const;
+	// SplitEmpire of the traits (added by Trait Workshop)
+	bool isSplitSameArea() const;
+	bool isSplitColonyArea() const;
+	int getSplitMaxColonies() const;
+	int getNumColonies() const;
+	bool canSplitCity(CyCity* pCity) const;
+	bool splitEmpireCity(CyCity* pCity);
 
 	bool canHaveTradeRoutesWith(int iPlayer);
 

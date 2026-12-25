@@ -1590,6 +1590,22 @@ public:
 	bool canSplitArea(int iAreaId) const;
 	PlayerTypes getSplitEmpirePlayer(int iAreaId) const;
 	bool getSplitEmpireLeaders(CivLeaderArray& aLeaders) const;
+	// SplitEmpire and VassalLoyalty of the traits (added by Trait Workshop, CvSplitEmpire.cpp). splitEmpire and the network message
+	// take the negative id of a city for a city the player chose
+	bool isSplitSameArea() const;				// Exposed to Python
+	bool isSplitColonyArea() const;				// Exposed to Python
+	int getSplitRange() const;
+	int getSplitMinCities(int iDefault) const;
+	int getSplitMaxColonies() const;			// Exposed to Python
+	int getNumColonies() const;					// Exposed to Python
+	bool isSplitLimitReached() const;
+	void getSplitCities(const CvCity* pCity, std::vector<int>& aiCities) const;
+	bool canSplitCity(const CvCity* pCity) const;	// Exposed to Python
+	bool canSplitAnyCity() const;
+	bool isSplitPlot(const CvPlot* pPlot, const std::vector<int>& aiCities) const;
+	void giveSplitCities(PlayerTypes eNewPlayer, const std::vector<int>& aiCities);
+	bool isVassalNoIndependence(bool bColony) const;
+	int getVassalLoyaltyAttitude(PlayerTypes ePlayer) const;
 
 	DllExport void launch(VictoryTypes victoryType);
 

@@ -12574,6 +12574,12 @@ void CvGameTextMgr::setVassalRevoltHelp(CvWStringBuffer& szBuffer, TeamTypes eMa
 		return;
 	}
 
+	if (GET_TEAM(eVassal).isVassalNoIndependence(eMaster))	// VassalLoyalty of the traits of the master (added by Trait Workshop)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_VASSAL_NO_INDEPENDENCE"));
+		return;
+	}
+
 	if (!GET_TEAM(eVassal).isCapitulated())
 	{
 		return;

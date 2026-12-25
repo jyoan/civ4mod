@@ -473,6 +473,12 @@ def cityAdvise(pCity, iPlayer):
 		if (gc.getGame().getGameTurn() % 40 == pCity.getGameTurnFounded() % 40):
 			if (not pCity.getID() in g_listNoLiberateCities):
 				eLiberationPlayer = pCity.getLiberationPlayer(false)
+				# SplitEmpire/bSameArea of the traits (added by Trait Workshop): with a colony on the landmass of the capital, not for
+				# every city at home
+				if (eLiberationPlayer != -1 and gc.getPlayer(iPlayer).isSplitSameArea()):
+					pCapital = gc.getPlayer(iPlayer).getCapitalCity()
+					if (not pCapital.isNone() and pCapital.area().getID() == pCity.area().getID()):
+						eLiberationPlayer = -1
 				if (eLiberationPlayer != -1):
 					# UNOFFICIAL_PATCH begin
 					if( gc.getTeam(gc.getPlayer(iPlayer).getTeam()).isHasMet(gc.getPlayer(eLiberationPlayer).getTeam()) ) :
