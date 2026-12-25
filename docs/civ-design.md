@@ -151,6 +151,7 @@
 | `PyOnWarDeclared` の `raiseLabyrinth`（迷宮）、`PeaceTribute`（講和の後の貢ぎ物） | ミノス |
 | `SeaCities`（外洋の都市。内陸には建てられない）、`PyOnCityFounded` の `addCityBonuses`（都市のそばに資源が湧く） | マウイ |
 | `PyOnTurnStart` の `summonAtEnemyFleet`（敵の艦隊のそばに、自分で動くユニットを出す）、昇進の `bAIControl`（AI が動かすユニット）と `ConditionalCombat/iCoastal`（海に面した陸と近海の戦闘力） | 北条時宗 |
+| `JustWar`（大義のある戦争）と昇進の `ConditionalCombat/iJustWar`、国際会議の法（`VoteInfo/Law`・`DIPLOVOTE_CONGRESS`）、建造物の `bPrereqMetAllCivs` | グロティウス |
 | `NearbyCityCommerce`（研究・文化、首都 2 倍）、`iMinCityRangeChange`、`HealthyCommercePercents`（金） | パカル2世 |
 | `CultureFlip`（`bInstantFlip`・`iRevoltChance`）、`GreatPeopleHurry`（偉大な芸術家） | エカチェリーナ2世 |
 | 固有の社会制度（国有化の置換、`bNoForcedCivics`、`FreeTraits`）、`LockedImprovements`（工房）、`PyOnImprovementChanged`（小屋系・農地 → 工房） | 毛沢東 |
@@ -188,6 +189,7 @@
 | ミノス | 迷宮と貢ぎ物（短縮名「迷宮」。2026-12-24）: 宣戦されると国土が迷宮になる（交戦中の敵はタイルの間の壁を越えられない。内側の辺の 25% は開いたまま、外周は 6 本に 1 本が門）。優勢のまま講和すると、9 ターンごとに 3 回、相手のいちばん大きい都市の人口 1 が首都に移る | `PyOnWarDeclared`（`raiseLabyrinth(pPlayer, bAggressor, 25, 6)`）、`PeaceTribute`（`iTurns` 9、`iPayments` 3、`iPopulation` 1、`iMinWarSuccess` 10） | 実装済み、ゲームで未確認 `TRAIT_LABYRINTH_AND_TRIBUTE` |
 | マウイ（ハワイの 2 人目。2026-12-24 に追加） | 神の釣り針（短縮名「釣り針」）: 船に乗った開拓者が、外洋で都市を建てられる（そのタイルが平原の丘陵の島になり、まわりの外洋が近海になる）。海に面していない陸には、都市を建てられない。都市を建てると、そばの海に魚・蟹・貝のうち 2 種類の資源が湧き、1 つには漁船が付く | `SeaCities`（`bFoundInOcean`、`IslandTerrain` 平原、`bIslandHills`、`bNoInlandCities`）、`PyOnCityFounded`（`addCityBonuses(pCity, [...], 2, 'IMPROVEMENT_FISHING_BOATS', 1)`） | 実装済み、ゲームで未確認 `TRAIT_FISHHOOK_OF_MAUI` |
 | 北条時宗（日本の 3 人目。2026-12-24 に追加） | 神風: ほかの文明に宣戦された戦争で、積み荷も入れて 3 ユニット以上の敵の艦隊が領海に入ると、そのそばに台風が現れる（3 ターン、1 つの戦争に 2 回まで）。台風は自分で動いて敵の船を追い、毎ターン、隣の敵すべてに平均 30 のダメージ。全戦闘ユニットに昇進「異国警固」（海に面した陸と近海の船で戦闘力 +15%） | `PyOnTurnStart`（`summonAtEnemyFleet(pPlayer, eTrait, 'UNITCLASS_TYPHOON', 3, 2, 3)`）、`FreePromotionSets`（`PROMOTION_COASTAL_GUARD`: `ConditionalCombat/iCoastal` 15） | 実装済み、ゲームで未確認 `TRAIT_DIVINE_WIND` |
+| グロティウス（オランダの 2 人目。2026-12-25 に追加） | 戦争と平和の法（短縮名「国際法」）: 大義のある戦争（正戦）で、全戦闘ユニットの戦闘力が大義 1 つにつき +10%（最大 +30%）、厭戦感情の不幸なし、宣戦しても相手の友好国に嫌われない。大義は防衛・回復・懲罰。存在するすべての文明に出会うと、世界遺産「平和宮」を建てられ、国際会議の議長として、全員を縛る法を約 10 ターンごとに 1 つ定めるか廃止するよう提案できる | `JustWar`、`FreePromotionSets`（`PROMOTION_JUST_WAR`: `ConditionalCombat/iJustWar` 10）、建造物の `PrereqOrTraits`・`bPrereqMetAllCivs`・`DiploVoteType`（`DIPLOVOTE_CONGRESS`） | 実装済み、ゲームで未確認 `TRAIT_LAW_OF_WAR_AND_PEACE` |
 | エンリケ航海王子（ポルトガルの 2 人目。2026-12-24 に追加） | 岬の向こう（短縮名「岬」）: 自分の船が初めて、首都から決まった距離（地図の最大距離に対する %）に届くたびに、永続の能力を 1 つ得る。ボジャドール岬 15%: 光学を前提技術なしで研究できる。ブランコ岬 25%: 艦船の移動力 +1。ヴェルデ岬 35%: 遠く離れた都市との交易路の収入 +50%。喜望峰 50%: 沿岸の都市の交易路 +1 | `Actions`（`OnFarthestVoyage`、`iVoyagePercent`、`FreeTraits`）、`IgnoreTechPrereqs/Techs`、`iSeaMovesChange` 1、`Regions/iDistantTradeRouteModifier` 50、`iCoastalTradeRoutes` 1 | 実装済み、ゲームで未確認 `TRAIT_BEYOND_THE_CAPE`・`TRAIT_CAPE_*` |
 | カルロス1世（スペインの 2 人目。2026-12-24 に追加） | 同君連合（短縮名「同君」）: 最初の都市を建てると、カール5世の神聖ローマ帝国が 6～10 タイル離れた所に参加し、同じチームになる。人間は、スペインの手番のすぐ後に、神聖ローマの手番も動かす。研究は共同（技術のコストは 2 人のチームと同じ +50%）。首都同士が交易網でつながっている間、国庫と資源も共同で使える。基本志向はない | `PersonalUnion`（`CIVILIZATION_HOLY_ROMAN`・`LEADER_CHARLES_V`・`iRange` 10・`iMinRange` 6・`bPlayBoth`・`bShareGold`・`bShareBonuses`） | 実装済み、ゲームで未確認 `TRAIT_PERSONAL_UNION` |
 | フェリペ2世（スペインの 3 人目。2026-12-24 に追加） | 世界では足りない（短縮名「世界」）: 地図を東西に 12 の時間帯に分ける。自分の都市がある時間帯 1 つにつき、首都の生産 +5%・商業 +5%。初めて 12 の時間帯すべてに都市を持つと、黄金時代が 1 回（都市を建てられる陸のない時間帯は、残りすべてに都市があれば数に入る）。開拓者を選ぶと、時間帯が縞模様で見える | `TimeZones`（`iNumZones` 12、`YieldModifiers` 0・5・5）、`Actions`（`OnTimeZones`、`iTimeZones` 12、`iGoldenAgePercent` 100） | 実装済み、ゲームで未確認 `TRAIT_WORLD_NOT_ENOUGH` |
@@ -1147,6 +1149,27 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 台風の 3D は FfH2 の Air Elemental（ユーザーの案。2026-12-25）。腕のある精霊なので、模型の中のテクスチャの腕の部分を透明にして、白い渦だけにした。大きさ（`fScale` 0.45、FfH2 は 0.25）はゲームで見て決める
 - ほかの画像は仮のもの（`docs/graphics-list.md` の AF）
 
+#### オランダのグロティウス（2026-12-25 に決定。数値は仮）
+
+- オランダの 2 人目の指導者。文明の志向（東インド会社）と固有のユニット・建造物はそのまま。『海洋自由論』は、東インド会社によるポルトガル船の捕獲を弁護する仕事から生まれたので、文明の志向と史実でつながる
+- もとの案は、2026-12-25 の志向のブレインストーミングの「国際法」。ユーザーが、オランダの指導者としてグロティウスを選んだ
+- ユーザーの決定:
+  - 可決された法は、議長を含む全員を縛り、誰も破れない。「破れるが制裁がある」「投票で背いた国は縛られない」の 2 案は採らなかった
+  - 法は 9 つ。国籍を隠すことの禁止は、私掠船だけでなく、エリザベス1世の私掠船とフン族の偽装した騎兵にも効く
+  - 国際会議は世界遺産「平和宮」で始まる。建てる条件は存在するすべての文明との遭遇で、前提技術はない
+  - 正戦も入れる。宣戦するときと、AI に参戦を頼まれたときに、正戦かどうかが分かるようにする。戦闘ボーナスも付ける
+- 正戦（最初から使える）: 大義は、防衛（相手が宣戦してきた）・回復（もと自分の都市を持っている）・懲罰（ほかの文明に宣戦し、その戦争が続いている）の 3 つ。細かい決まりは `docs/tags/trait-diplomacy.md` の `JustWar`
+- 国際会議: 議長は平和宮のある都市の持ち主で、選挙はない。都市ごと奪えば議長も移り、平和宮がなくなると法はすべて失効する。法の一覧と AI の投票は `docs/tags/vote.md` の `VoteInfo/Law`。不戦条約だけ 75% の票が要る（ほかの法と廃止は 51%）
+- 基本志向は哲学・海洋。フリードリヒ2世と同じ組（12 の基本志向の 66 組は、すべて誰かが使っている）
+- 次は Claude の案（ユーザーの確認待ち）:
+  - 名前: 志向「戦争と平和の法」（Law of War and Peace。主著の題名）、短縮名「国際法」、昇進「正戦」（Just War）
+  - AI の性格はオラニエ公ヴィレム1世の複製から、平和を好み（`iBasePeaceWeight` 8）、宣戦しにくく（`iMaxWarRand` 200）、要求を断られても戦争にしない。正戦の相手は優先して狙う（`JustWar` の AI）。世界遺産を作りたがる（`iWonderConstructRand` 40）。好きな社会制度は自由市場（海洋自由論は交易の自由の本）、好きな宗教はキリスト教、フレーバーは科学 5・金 2
+  - 平和宮: コスト 400（バチカン宮殿と同じ。国際連合は 1000）、3 チーム以上のゲームだけ、大科学者のポイント +2、文化 +4、緊急生産の費用は 4 倍。完成のムービーはない
+- 強さを変えるところ: `PROMOTION_JUST_WAR` の `iJustWar`、`BUILDING_PEACE_PALACE` の `iCost`、`DIPLOVOTE_CONGRESS` の `iVoteInterval`（`CIV4VoteSourceInfos.xml`）、法ごとの `iPopulationThreshold`（`CIV4VoteInfo.xml`）
+- 遊び方: 平和宮までは、大義のある相手を選んで戦う。ほかの文明に攻め込んだ国を討てば、戦闘力が上がり、誰にも嫌われない。会議が始まったら、自分の得意を残して相手の得意を禁じる。技術で先頭に立ってから発明の保護を通す、といった時機の判断が要る。不戦条約を通すと、自分の正戦もできなくなる
+- 史実: 1583 年デルフト生まれ。『海洋自由論』（1609）、ルーフェスタイン城からの脱獄（1621）、『戦争と平和の法』（1625）、スウェーデンの駐仏大使（1635〜1645）、ロストックで死去（1645 年 8 月 28 日）。平和宮は、1913 年の同じ日にハーグで開かれた
+- 画像は仮のもの（`docs/graphics-list.md` の AG）。平和宮の 3D はオックスフォード大学のモデル（中庭と塔があって、本物に近い）、ボタンは国際連合
+
 #### 未決定の小さな点
 
 実装のときに決めればよい。
@@ -1324,6 +1347,10 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `UNITCLASS_TYPHOON`・`UNIT_TYPHOON`（台風） | 検証用の嵐（`UNIT_TEST_STORM`）の複製。戦闘力 100、移動力 4、`bOnlyDefensive`、`bRivalTerritory`、生産不可。初期昇進は `PROMOTION_RAGING_WIND`。3D は FfH2 の Air Elemental から腕を消したもの（`ART_DEF_UNIT_TYPHOON`、`Assets/Art/Units/Typhoon/`、`fScale` 0.45。作り方は `tools/copy_unit_art.py` の先頭）。ボタンは仮に FfH2 のもの |
 | `PROMOTION_RAGING_WIND`（荒ぶる風） | `bAIControl`。台風だけが持つ |
 | `SPELL_TYPHOON`（暴風） | 台風だけが使う（`UnitClassPrereq`）。`iDamage` 30、`iRange` 1、`bImmuneTeam`、`bAllowAI`、`EFFECT_WIND_SWIRL` |
+| `LEADER_GROTIUS`（グロティウス） | オランダの 2 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽はヴィレム1世の複製で、`iBasePeaceWeight` 8、`iMaxWarRand` 200、`iWonderConstructRand` 40、`iEspionageWeight` 50 など。好きな社会制度は自由市場、フレーバーは科学 5・金 2。哲学志向・海洋志向・`TRAIT_LAW_OF_WAR_AND_PEACE` |
+| `TRAIT_LAW_OF_WAR_AND_PEACE`（戦争と平和の法、短縮名「国際法」） | グロティウスの志向。`JustWar`（5 つとも 1）、`FreePromotionSets` で全戦闘ユニットに `PROMOTION_JUST_WAR`。平和宮のことは `Help` に手で書いてある |
+| `PROMOTION_JUST_WAR`（正戦） | `ConditionalCombat/iJustWar` 10 |
+| `BUILDINGCLASS_PEACE_PALACE`・`BUILDING_PEACE_PALACE`（平和宮） | 世界遺産。`BUILDING_VATICAN` の複製から宗教と選挙を外したもの。`PrereqOrTraits` は `TRAIT_LAW_OF_WAR_AND_PEACE`、`bPrereqMetAllCivs`、`DiploVoteType` は `DIPLOVOTE_CONGRESS`、コスト 400、`iTeamsPrereq` 3、大科学者のポイント +2、文化 +4 |
 
 ## 確認の記録
 

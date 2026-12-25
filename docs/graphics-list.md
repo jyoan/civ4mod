@@ -837,3 +837,25 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | PROMOTION_RAGING_WIND | white spiral of wind on a dark blue sky | 暴風のボタンと見分けられるように、海と船は描かない |
 | SPELL_TYPHOON | wooden medieval warships thrown about by huge waves and slanting rain | |
 | UNIT_TYPHOON | typhoon over the sea seen from high above, white spiral cloud with a clear eye | |
+
+## AG. グロティウスと平和宮（2026-12-25。未依頼）
+
+`civ-design` のオランダの 2 人目の指導者の分。仕様と作り方は J・K と同じ。画像は `art-src/grotius/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/grotius/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Grotius_Happy.dds / Grotius_Angry.dds（指導者の一枚絵、2 枚） | `art-src/grotius/handoff/Art/LeaderHeads/Grotius/` | オラニエ公ヴィレム1世（3D） | G の国王と同じ形式と手順 |
+| LEADER_GROTIUS（ボタン） | `Buttons/LeaderHeads/` | オラニエ公ヴィレム1世 | 縦に縮める前の一枚絵から作る |
+| PROMOTION_JUST_WAR（正戦） | `Buttons/Promotions/` | 裁判所のボタン | 共通（昇進のボタン） |
+| BUILDING_PEACE_PALACE（平和宮） | `Buttons/Buildings/` | 国際連合のボタン | 共通（ボタン） |
+
+平和宮の 3D はオックスフォード大学のモデルを使う（画像の依頼はない）。ボタンができたら、`ART_DEF_BUILDING_PEACE_PALACE` の `Button` を変える。
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| 指導者の一枚絵 | oil painting portrait of Hugo Grotius, Dutch jurist around 1631, man in his late forties with short wavy brown hair, brown moustache and small pointed beard, calm thoughtful eyes, black doublet with a wide white pleated ruff, one hand on a thick open book, half body, background of a study with a large wooden book chest and a window toward a harbor with Dutch sailing ships | 1631 年のミーレフェルトの肖像を手がかりにする。ヴィレム1世（黒い頭巾）・ウィリアム3世（長い巻き毛のかつら）と見分けられるように |
+| Grotius_Angry | 同じ絵で、眉を寄せ、口を結び、本を閉じて手で押さえている | 構図は変えない |
+| PROMOTION_JUST_WAR | a pair of golden scales hanging from the hilt of an upright steel sword, dark background | 裁判所のボタン（建物）と見分けられるように、剣をはっきりさせる |
+| BUILDING_PEACE_PALACE | the Peace Palace in The Hague, long red brick and sandstone palace with a tall slender clock tower on one side, steep slate roofs, formal garden in front | 塔が小さくても分かるようにする。国際連合（ガラスの高い板）と見分けられるように |

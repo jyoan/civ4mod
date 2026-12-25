@@ -1,6 +1,6 @@
 # Civilizations and leaders
 
-Trait Workshop: Civilizations adds **10 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria and the Minoans) and 22 leaders to the 34 civilizations of BtS. It gives each of the 44 civilizations a **civilization trait** (two for Germany and Japan) and each of the 74 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
+Trait Workshop: Civilizations adds **10 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria and the Minoans) and 23 leaders to the 34 civilizations of BtS. It gives each of the 44 civilizations a **civilization trait** (two for Germany and Japan) and each of the 75 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
 
 - The help texts in the game (the screen where you choose the civilization and the leader, the Civilopedia, the text of the flag) have the exact numbers. Here are only the main points. The numbers may change with balance updates.
 - The game options No Civilization Traits and No Leader Traits turn off the civilization traits or the unique traits of the leaders (`misc.md`).
@@ -37,7 +37,7 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 | [Maya](#maya) | **Long Count**<br>Great people appear at the turns of the calendar. Reaching Theology before the next turning year is a research goal no other civilization has. | Pacal II: Dense City-States |
 | [Mongolia](#mongolia) | **Horse People**<br>The more horses, the stronger the cavalry. You can also chase famous horses across the steppe. | Genghis Khan: Unity of the Steppe<br>Kublai Khan: Great Yuan Ulus |
 | [Sioux](#sioux) | **Counting Coup**<br>Cavalry that strikes and rides away on flat land. It survives attacks that it would lose, and learns from each of them. | Sitting Bull: Defense of the Black Hills |
-| [Netherlands](#netherlands) | **East India Company**<br>Trading with the world through corporations. Spread corporations early, across closed borders. | Willem van Oranje: Dutch Water Line |
+| [Netherlands](#netherlands) | **East India Company**<br>Trading with the world through corporations. Spread corporations early, across closed borders. | Willem van Oranje: Dutch Water Line<br>Hugo Grotius (v3): Law of War and Peace |
 | [Ottomans](#ottomans) | **Devshirme**<br>Soldiers gathered from conquered lands. Cities with many religions swell the army. | Mehmed II: Siege of Constantinople<br>Suleiman: Kanuni |
 | [Persia](#persia) | **Golden Empire**<br>Golden ages as a weapon. Every golden age sends in a fast and strong army. | Cyrus: King of the Four Quarters<br>Darius I: Daric |
 | [Portugal](#portugal) | **Age of Discovery**<br>Just finding the lands beyond the sea pays. Exploration itself is income. | Joao II: Explorer King<br>Henry the Navigator (v3): Beyond the Cape |
@@ -403,6 +403,10 @@ This is the Native America of 2.0 (renamed in v3; the People of the Forest and t
 **Willem van Oranje** (Creative, Financial): **Dutch Water Line** (`TRAIT_RELIEF_OF_LEIDEN`)
 - Effect: in your territory, enemy land units pay +1 move per tile, and enemy units lose 10% of their HP each turn (down to 50%).
 - In short: the land itself is a fortress. Invaders grow weaker the further they go.
+
+**Hugo Grotius** (Philosophical, Maritime; v3): **Law of War and Peace** (`TRAIT_LAW_OF_WAR_AND_PEACE`)
+- Effect: in a war against an enemy you have a cause against (a just war), all combat units get +10% strength for each cause (up to +30%), the war brings no unhappiness from war weariness, and the friends of the enemy do not mind your declaration. The causes are defense (they declared the war), recovery (they hold a city that was yours) and punishment (they declared a war on another civilization). Once you have met every living civilization, you can build the Peace Palace, a world wonder. The owner of its city is the chair of the International Congress and can propose about every 10 turns to make or to repeal one of nine laws, such as Freedom of the Seas, the Renunciation of War or the Ban on Espionage. A law that passes binds every civilization, the chair included.
+- In short: a lawyer who chooses his reasons to fight, and in the end rewrites the rules of the world. Keep what you are good at and forbid what the others are good at, at the right moment.
 
 ## Ottomans
 

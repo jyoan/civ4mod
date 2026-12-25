@@ -5591,5 +5591,14 @@
 			<bAIControl>1</bAIControl>
 			<Button>,Art/Interface/Buttons/Promotions/Flanking1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,6,3</Button>
 		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_JUST_WAR</Type>
+			<Description>TXT_KEY_PROMOTION_JUST_WAR</Description>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<ConditionalCombat>
+				<iJustWar>10</iJustWar>
+			</ConditionalCombat>
+			<Button>,Art/Interface/Buttons/Buildings/Courthouse.dds,Art/Interface/Buttons/Buildings_Atlas.dds,4,2</Button>
+		</PromotionInfo>
 	</PromotionInfos>
 </Civ4PromotionInfos>

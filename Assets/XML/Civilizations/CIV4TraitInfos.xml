@@ -6335,5 +6335,29 @@
 			</FreePromotionSets>
 			<PyOnTurnStart>summonAtEnemyFleet(pPlayer, eTrait, 'UNITCLASS_TYPHOON', 3, 2, 3)</PyOnTurnStart>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_LAW_OF_WAR_AND_PEACE</Type>
+			<Description>TXT_KEY_TRAIT_LAW_OF_WAR_AND_PEACE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_LAW_OF_WAR_AND_PEACE_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_LAW_OF_WAR_AND_PEACE_HELP</Help>
+			<FreePromotionSets>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_JUST_WAR</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+				</FreePromotionSet>
+			</FreePromotionSets>
+			<JustWar>
+				<bDefense>1</bDefense>
+				<bRecovery>1</bRecovery>
+				<bPunishment>1</bPunishment>
+				<bNoWarWeariness>1</bNoWarWeariness>
+				<bNoAttitudePenalty>1</bNoAttitudePenalty>
+			</JustWar>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

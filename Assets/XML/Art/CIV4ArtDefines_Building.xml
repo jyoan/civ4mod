@@ -1667,5 +1667,15 @@
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/BUILDING_THOUSAND_AND_ONE_NIGHTS.dds</Button>
 		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_PEACE_PALACE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.83</fScale>
+			<fInterfaceScale>0.33</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/OxfordUniversity/OxfordUniversity.nif</NIF>
+			<KFM/>
+			<Button>,Art/Interface/Buttons/Buildings/UnitedNations.dds,Art/Interface/Buttons/Buildings_Atlas.dds,5,7</Button>
+		</BuildingArtInfo>
 	</BuildingArtInfos>
 </Civ4ArtDefines>
