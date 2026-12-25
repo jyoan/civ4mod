@@ -6380,5 +6380,36 @@
 				</FreePromotionSet>
 			</FreePromotionSets>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_SECRET_OF_IRON</Type>
+			<Description>TXT_KEY_TRAIT_SECRET_OF_IRON</Description>
+			<ShortDescription>TXT_KEY_TRAIT_SECRET_OF_IRON_SHORT</ShortDescription>
+			<IgnoreTechPrereqs>
+				<Techs>
+					<TechType>TECH_IRON_WORKING</TechType>
+				</Techs>
+			</IgnoreTechPrereqs>
+			<RivalTechCosts>
+				<RivalTechCost>
+					<TechType>TECH_IRON_WORKING</TechType>
+					<iModifier>100</iModifier>
+				</RivalTechCost>
+			</RivalTechCosts>
+			<Reveal>
+				<Bonuses>
+					<BonusType>BONUS_IRON</BonusType>
+				</Bonuses>
+			</Reveal>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TREATY_OF_KADESH</Type>
+			<Description>TXT_KEY_TRAIT_TREATY_OF_KADESH</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TREATY_OF_KADESH_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_TREATY_OF_KADESH_HELP</Help>
+			<Abilities>
+				<bDefensivePactTrading>1</bDefensivePactTrading>
+			</Abilities>
+			<PyOnGameStart>forceGameOption(pPlayer, eTrait, 'GAMEOPTION_PERMANENT_ALLIANCES')</PyOnGameStart>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

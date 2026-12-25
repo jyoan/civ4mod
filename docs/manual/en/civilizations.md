@@ -1,6 +1,6 @@
 # Civilizations and leaders
 
-Trait Workshop: Civilizations adds **10 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria and the Minoans) and 24 leaders to the 34 civilizations of BtS. It gives each of the 44 civilizations a **civilization trait** (two for Germany and Japan) and each of the 76 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
+Trait Workshop: Civilizations adds **11 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans and the Hittites) and 25 leaders to the 34 civilizations of BtS. It gives each of the 45 civilizations a **civilization trait** (two for Germany and Japan) and each of the 77 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
 
 - The help texts in the game (the screen where you choose the civilization and the leader, the Civilopedia, the text of the flag) have the exact numbers. Here are only the main points. The numbers may change with balance updates.
 - The game options No Civilization Traits and No Leader Traits turn off the civilization traits or the unique traits of the leaders (`misc.md`).
@@ -57,6 +57,7 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 | [Venice](#venice-new-civilization) *(new, v3)* | **Rialto**<br>A country that trades in resources and corporations. Sell on what you import, and found corporations without waiting for a great person. | Enrico Dandolo: Fourth Crusade |
 | [Austria](#austria-new-civilization) *(new, v3)* | **Tu Felix Austria Nube**<br>More cities without war. Marry into a friendly country, and inherit one of its cities when the term is over. | Maria Theresa: Mother of the Realm |
 | [Minoans](#minoans-new-civilization) *(new, v3)* | **Stores of the Palace**<br>One granary for the whole country. Surplus food reaches the hungry cities and the small ones. | Minos: The Labyrinth and the Tribute |
+| [Hittites](#hittites-new-civilization) *(new, v3)* | **The Secret of Iron**<br>The civilization that holds the key to iron. It goes straight to Iron Working, and everybody else pays twice for it. | Hattusili III: Treaty of Kadesh |
 
 <!-- glance:end -->
 
@@ -688,3 +689,18 @@ A new civilization of v3.
 **Minos** (Protective, Maritime): **The Labyrinth and the Tribute** (`TRAIT_LABYRINTH_AND_TRIBUTE`)
 - Effect: when someone declares war on you, your land becomes a labyrinth, and units at war with you can pass only where there is no wall. The walls fall when you are at peace with every civilization. If a war goes in your favor when you make peace, the enemy also pays a tribute: 3 times, every 9 turns (scaled by game speed), 1 population of its biggest city moves to your capital. A new war between the two ends it.
 - In short: a king whose attackers regret coming. Wear their army down in the labyrinth, make peace while you are ahead, and the tribute still arrives after the war.
+
+## Hittites (new civilization)
+
+A new civilization of v3.
+
+- Unique unit: **Three-Man Chariot** (replaces the chariot; strength 5, 1 first strike, cost 35)
+- Unique building: **Lion Gate** (replaces walls; +2 culture, which stays after walls are obsolete)
+
+**Civilization trait: Secret of Iron** (`TRAIT_SECRET_OF_IRON`)
+- Effect: iron is visible from the start, and Iron Working can be researched without any prerequisite (and received by trade). Until the Hittites have Iron Working or are gone, it costs every other civilization twice as much to research (also those that have not met them).
+- In short: the civilization that gets hold of iron first. Research it early and attack with swordsmen, or leave it alone and keep the others paying double. Axemen and spearmen can be built with iron without Iron Working.
+
+**Hattusili III** (Spiritual, Charismatic): **Treaty of Kadesh** (`TRAIT_TREATY_OF_KADESH`)
+- Effect: can sign defensive pacts without Military Tradition (the other side does not need it either). At the start of the game, turns on the game option Permanent Alliances for the whole game (a permanent alliance still needs its technology).
+- In short: a king who protects himself with treaties. Cover your back with pacts from early on, and let those friendships grow into permanent alliances.

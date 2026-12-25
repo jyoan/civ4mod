@@ -4114,7 +4114,6 @@
 				<City>TXT_KEY_CITY_NAME_SCYTHIAN</City>
 				<City>TXT_KEY_CITY_NAME_VISIGOTH</City>
 				<City>TXT_KEY_CITY_NAME_ASSYRIAN</City>
-				<City>TXT_KEY_CITY_NAME_HITTITE</City>
 				<City>TXT_KEY_CITY_NAME_HARAPPAN</City>
 				<City>TXT_KEY_CITY_NAME_MAURYAN</City>
 				<City>TXT_KEY_CITY_NAME_PARTHIAN</City>
@@ -4250,7 +4249,6 @@
 				<City>TXT_KEY_CITY_NAME_SCYTHIAN</City>
 				<City>TXT_KEY_CITY_NAME_VISIGOTH</City>
 				<City>TXT_KEY_CITY_NAME_ASSYRIAN</City>
-				<City>TXT_KEY_CITY_NAME_HITTITE</City>
 				<City>TXT_KEY_CITY_NAME_HARAPPAN</City>
 				<City>TXT_KEY_CITY_NAME_MAURYAN</City>
 				<City>TXT_KEY_CITY_NAME_PARTHIAN</City>
@@ -6634,6 +6632,94 @@
 			<DerivativeCiv>NONE</DerivativeCiv>
 			<CivilizationSelectionSound>AS3D_GREECE_SELECT</CivilizationSelectionSound>
 			<CivilizationActionSound>AS3D_GREECE_ORDER</CivilizationActionSound>
+		</CivilizationInfo>
+		<CivilizationInfo>
+			<Type>CIVILIZATION_HITTITE</Type>
+			<Description>TXT_KEY_CIV_HITTITE_DESC</Description>
+			<ShortDescription>TXT_KEY_CIV_HITTITE_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_HITTITE_ADJECTIVE</Adjective>
+			<Civilopedia>TXT_KEY_CIV_HITTITE_PEDIA</Civilopedia>
+			<DefaultPlayerColor>PLAYERCOLOR_BLACK_AND_GREEN</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_SUMERIA</ArtDefineTag>
+			<ArtStyleType>ARTSTYLE_MIDDLE_EAST</ArtStyleType>
+			<UnitArtStyleType>UNIT_ARTSTYLE_MIDDLE_EAST</UnitArtStyleType>
+			<bPlayable>1</bPlayable>
+			<bAIPlayable>1</bAIPlayable>
+			<Cities>
+				<City>TXT_KEY_CITY_NAME_HATTUSA</City>
+				<City>TXT_KEY_CITY_NAME_KANESH</City>
+				<City>TXT_KEY_CITY_NAME_NERIK</City>
+				<City>TXT_KEY_CITY_NAME_ARINNA</City>
+				<City>TXT_KEY_CITY_NAME_ZIPPALANDA</City>
+				<City>TXT_KEY_CITY_NAME_TARHUNTASSA</City>
+				<City>TXT_KEY_CITY_NAME_SAPINUWA</City>
+				<City>TXT_KEY_CITY_NAME_SAMUHA</City>
+				<City>TXT_KEY_CITY_NAME_CARCHEMISH</City>
+				<City>TXT_KEY_CITY_NAME_KUSSARA</City>
+				<City>TXT_KEY_CITY_NAME_ZALPA</City>
+				<City>TXT_KEY_CITY_NAME_PURUSHANDA</City>
+				<City>TXT_KEY_CITY_NAME_TAPIKKA</City>
+				<City>TXT_KEY_CITY_NAME_SARISSA</City>
+				<City>TXT_KEY_CITY_NAME_TUWANUWA</City>
+				<City>TXT_KEY_CITY_NAME_ANKUWA</City>
+			</Cities>
+			<Buildings>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
+					<BuildingType>BUILDING_HITTITE_LION_GATE</BuildingType>
+				</Building>
+			</Buildings>
+			<Units>
+				<Unit>
+					<UnitClassType>UNITCLASS_CHARIOT</UnitClassType>
+					<UnitType>UNIT_HITTITE_CHARIOT</UnitType>
+				</Unit>
+			</Units>
+			<FreeUnitClasses>
+				<FreeUnitClass>
+					<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
+					<iFreeUnits>1</iFreeUnits>
+				</FreeUnitClass>
+			</FreeUnitClasses>
+			<FreeBuildingClasses>
+				<FreeBuildingClass>
+					<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+					<bFreeBuildingClass>1</bFreeBuildingClass>
+				</FreeBuildingClass>
+			</FreeBuildingClasses>
+			<FreeTechs>
+				<FreeTech>
+					<TechType>TECH_MINING</TechType>
+					<bFreeTech>1</bFreeTech>
+				</FreeTech>
+				<FreeTech>
+					<TechType>TECH_THE_WHEEL</TechType>
+					<bFreeTech>1</bFreeTech>
+				</FreeTech>
+			</FreeTechs>
+			<DisableTechs/>
+			<InitialCivics>
+				<CivicType>CIVIC_DESPOTISM</CivicType>
+				<CivicType>CIVIC_BARBARISM</CivicType>
+				<CivicType>CIVIC_TRIBALISM</CivicType>
+				<CivicType>CIVIC_DECENTRALIZATION</CivicType>
+				<CivicType>CIVIC_PAGANISM</CivicType>
+			</InitialCivics>
+			<Leaders>
+				<Leader>
+					<LeaderName>LEADER_HATTUSILI</LeaderName>
+					<bLeaderAvailability>1</bLeaderAvailability>
+				</Leader>
+			</Leaders>
+			<Traits>
+				<Trait>
+					<TraitType>TRAIT_SECRET_OF_IRON</TraitType>
+					<bTrait>1</bTrait>
+				</Trait>
+			</Traits>
+			<DerivativeCiv>NONE</DerivativeCiv>
+			<CivilizationSelectionSound>AS3D_SUMERIA_SELECT</CivilizationSelectionSound>
+			<CivilizationActionSound>AS3D_SUMERIA_ORDER</CivilizationActionSound>
 		</CivilizationInfo>
 	</CivilizationInfos>
 </Civ4CivilizationInfos>

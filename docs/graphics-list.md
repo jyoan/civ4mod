@@ -877,3 +877,28 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | 指導者の一枚絵 | oil painting portrait of King Philip II of Macedon around 340 BC, sturdy bearded man in his early forties, curly dark hair and full beard, a scar across his blind right eye, simple gold wreath, bronze muscle cuirass under a purple cloak, a few gold coins in his open hand, half body, background of a rocky path up to a walled town with a laden donkey climbing it | ヴェルギナの象牙の小像を手がかりにする。ひげのない若いアレクサンドロス、兜をかぶったペリクレスと見分けられるように。フェリペ2世（スペイン）とは別人 |
 | Philip_Macedon_Angry | 同じ絵で、眉を寄せ、硬貨を握りしめている | 構図は変えない |
 | PROMOTION_SARISSA | a dense row of very long Macedonian pikes lowered to one side, bronze shields behind them | 密集隊形のボタンと見分けられるように、槍を長く、そろって同じ方向に向ける |
+
+## AI. ヒッタイト（2026-12-25。未依頼）
+
+`civ-design` の文明ヒッタイト（指導者ハットゥシリ3世）の分。仕様と作り方は J・K と同じ。画像は `art-src/hittite/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/hittite/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Hattusili_Happy.dds / Hattusili_Angry.dds（指導者の一枚絵、2 枚） | `art-src/hittite/handoff/Art/LeaderHeads/Hattusili/` | ハンムラビ（3D） | G の国王と同じ形式と手順 |
+| LEADER_HATTUSILI（ボタン） | `Buttons/LeaderHeads/` | ハンムラビ | 縦に縮める前の一枚絵から作る |
+| FlagDECAL_Hittite.dds（旗） | `art-src/hittite/handoff/Art/Interface/TeamColor/` | シュメール | 128×128、DXT5、ミップマップ 3 |
+| CIVILIZATION_HITTITE（文明のボタン） | `Buttons/Civilizations/` | シュメール | 旗の図柄から |
+| UNIT_HITTITE_CHARIOT（三人乗り戦車） | `Buttons/Units/` | チャリオット兵のボタン | 共通（ボタン）。3D はチャリオット兵のまま |
+| BUILDING_HITTITE_LION_GATE（獅子の門） | `Buttons/Buildings/` | 防壁のボタン | 共通（ボタン） |
+
+旗ができたら、新しい `ART_DEF_CIVILIZATION_HITTITE` が要る。
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| 指導者の一枚絵 | oil painting portrait of King Hattusili III of the Hittites around 1260 BC, man in his fifties, clean shaven upper lip and short beard, long dark hair to the shoulders, tight rounded cap with small horns, long embroidered robe with a cloak over one shoulder, holding a small silver tablet covered with cuneiform writing, half body, background of the great stone walls of Hattusa and a gate flanked by two carved lions | ハンムラビ（長いあごひげ、縁のある帽子）と見分けられるようにする。ヤズルカヤとフィルクティンの浮き彫りを手がかりにする |
+| Hattusili_Angry | 同じ絵で、眉を寄せ、粘土板を強く握っている | 構図は変えない |
+| 旗・文明のボタン | a Hittite double-headed eagle relief as at Yazilikaya and Alaca Hoyuk, wings spread, simple emblem | オーストリアの双頭の鷲（冠と剣と宝珠）と見分けられるように、冠を描かず、石の浮き彫りの形にする。旗は白い図柄だけを残す |
+| UNIT_HITTITE_CHARIOT | a light Bronze Age war chariot drawn by two horses carrying three men, a driver, a shield bearer and a spearman, side view | 3 人が 64 px でも数えられるようにする |
+| BUILDING_HITTITE_LION_GATE | a massive stone gateway with two lions carved out of the door jambs, their heads facing forward, seen from the front | 2 頭の獅子が小さくても分かるようにする |

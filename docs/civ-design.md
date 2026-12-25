@@ -165,6 +165,9 @@
 | 建物の `FeatureYieldChanges`（森のタイルの生産、ジャングルのタイルの商業） | イロコイのロングハウス、ブラジルの植物園 |
 | `iWeLoveTheKingChance`（国王感謝祭） | ペドロ2世 |
 | `CityEffects` の `bCapital` + `bAddsFreshWater`（首都と隣の 8 タイルの淡水）、`iFreeCitizen`・`FreeCitizenPlots`（無償の市民） | クメール |
+| `IgnoreTechPrereqs/Techs` の鉄器、`RivalTechCosts`、鉄の `Reveal/Bonuses` | ヒッタイト |
+| 建物の `ObsoleteSafeCommerceChanges`（時代遅れの後も残る文化） | ヒッタイトの獅子の門 |
+| `Abilities/bDefensivePactTrading`（前提技術なしの防衛協定）、`forceGameOption` の永久同盟 | ハットゥシリ3世 |
 
 ### 新しい志向で決まったこと（2026-11-15）
 
@@ -192,6 +195,8 @@
 | 北条時宗（日本の 3 人目。2026-12-24 に追加） | 神風: ほかの文明に宣戦された戦争で、積み荷も入れて 3 ユニット以上の敵の艦隊が領海に入ると、そのそばに台風が現れる（3 ターン、1 つの戦争に 2 回まで）。台風は自分で動いて敵の船を追い、毎ターン、隣の敵すべてに平均 30 のダメージ。全戦闘ユニットに昇進「異国警固」（海に面した陸と近海の船で戦闘力 +15%） | `PyOnTurnStart`（`summonAtEnemyFleet(pPlayer, eTrait, 'UNITCLASS_TYPHOON', 3, 2, 3)`）、`FreePromotionSets`（`PROMOTION_COASTAL_GUARD`: `ConditionalCombat/iCoastal` 15） | 実装済み、ゲームで未確認 `TRAIT_DIVINE_WIND` |
 | グロティウス（オランダの 2 人目。2026-12-25 に追加） | 戦争と平和の法（短縮名「国際法」）: 大義のある戦争（正戦）で、全戦闘ユニットの戦闘力が大義 1 つにつき +10%（最大 +30%）、厭戦感情の不幸なし、宣戦しても相手の友好国に嫌われない。大義は防衛・回復・懲罰。存在するすべての文明に出会うと、世界遺産「平和宮」を建てられ、国際会議の議長として、全員を縛る法を約 10 ターンごとに 1 つ定めるか廃止するよう提案できる | `JustWar`、`FreePromotionSets`（`PROMOTION_JUST_WAR`: `ConditionalCombat/iJustWar` 10）、建造物の `PrereqOrTraits`・`bPrereqMetAllCivs`・`DiploVoteType`（`DIPLOVOTE_CONGRESS`） | 実装済み、ゲームで未確認 `TRAIT_LAW_OF_WAR_AND_PEACE` |
 | フィリッポス2世（ギリシャの 3 人目。2026-12-25 に追加） | 黄金のロバ（短縮名「ロバ」）: 固有の諜報任務「都市買収」。戦争中の相手の都市のうち、自分の陸上ユニットが隣にいるものを諜報ポイントで買う（首都は対象外。人口と守備隊が多いほど高い）。いちばん強い 1 体が入城し、守備隊は外へ出され、人口も建造物も減らない。槍兵・長槍兵・ファランクス（斧兵の代わり）に昇進「サリッサ」（守るとき、正面の 3 タイルから +50%、背後の 3 タイルから -50%。都市の中では効かない） | 諜報任務の `PrereqOrTraits` と `BuyCity`、`FreePromotionSets`（`PROMOTION_SARISSA`: `ConditionalCombat/Facing`） | 実装済み、ゲームで未確認 `TRAIT_GOLDEN_DONKEY` |
+| ヒッタイト（文明。2026-12-25 に追加） | 鉄の秘密（短縮名「鉄」）: 鉄が最初から見え、鉄器を前提技術なしで研究できる（取引でも受け取れる）。ヒッタイトが鉄器を持つか滅びるまで、ほかの文明の鉄器の研究費 +100% | `IgnoreTechPrereqs/Techs`、`RivalTechCosts`、`Reveal/Bonuses` | 実装済み、ゲームで未確認 `TRAIT_SECRET_OF_IRON` |
+| ハットゥシリ3世 | カデシュ条約（短縮名「条約」）: 職業軍人がなくても防衛協定を結べる。ゲーム開始時に、ゲーム全体の「永久同盟」を有効にする | `Abilities/bDefensivePactTrading`、`PyOnGameStart`（`forceGameOption`） | 実装済み、ゲームで未確認 `TRAIT_TREATY_OF_KADESH` |
 | エンリケ航海王子（ポルトガルの 2 人目。2026-12-24 に追加） | 岬の向こう（短縮名「岬」）: 自分の船が初めて、首都から決まった距離（地図の最大距離に対する %）に届くたびに、永続の能力を 1 つ得る。ボジャドール岬 15%: 光学を前提技術なしで研究できる。ブランコ岬 25%: 艦船の移動力 +1。ヴェルデ岬 35%: 遠く離れた都市との交易路の収入 +50%。喜望峰 50%: 沿岸の都市の交易路 +1 | `Actions`（`OnFarthestVoyage`、`iVoyagePercent`、`FreeTraits`）、`IgnoreTechPrereqs/Techs`、`iSeaMovesChange` 1、`Regions/iDistantTradeRouteModifier` 50、`iCoastalTradeRoutes` 1 | 実装済み、ゲームで未確認 `TRAIT_BEYOND_THE_CAPE`・`TRAIT_CAPE_*` |
 | カルロス1世（スペインの 2 人目。2026-12-24 に追加） | 同君連合（短縮名「同君」）: 最初の都市を建てると、カール5世の神聖ローマ帝国が 6～10 タイル離れた所に参加し、同じチームになる。人間は、スペインの手番のすぐ後に、神聖ローマの手番も動かす。研究は共同（技術のコストは 2 人のチームと同じ +50%）。首都同士が交易網でつながっている間、国庫と資源も共同で使える。基本志向はない | `PersonalUnion`（`CIVILIZATION_HOLY_ROMAN`・`LEADER_CHARLES_V`・`iRange` 10・`iMinRange` 6・`bPlayBoth`・`bShareGold`・`bShareBonuses`） | 実装済み、ゲームで未確認 `TRAIT_PERSONAL_UNION` |
 | フェリペ2世（スペインの 3 人目。2026-12-24 に追加） | 世界では足りない（短縮名「世界」）: 地図を東西に 12 の時間帯に分ける。自分の都市がある時間帯 1 つにつき、首都の生産 +5%・商業 +5%。初めて 12 の時間帯すべてに都市を持つと、黄金時代が 1 回（都市を建てられる陸のない時間帯は、残りすべてに都市があれば数に入る）。開拓者を選ぶと、時間帯が縞模様で見える | `TimeZones`（`iNumZones` 12、`YieldModifiers` 0・5・5）、`Actions`（`OnTimeZones`、`iTimeZones` 12、`iGoldenAgePercent` 100） | 実装済み、ゲームで未確認 `TRAIT_WORLD_NOT_ENOUGH` |
@@ -1192,6 +1197,27 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 史実: 若いころテーバイの人質（前 368 年ごろから）、即位（前 359）、パンガイオンの金鉱（前 356）、オリュントスの陥落（前 348。指導者 2 人が買収されたと伝わる）、カイロネイアの戦い（前 338）、アイガイで暗殺（前 336）。黄金を積んだロバの話はプルタルコスの『王と将軍たちの名言集』にある
 - 画像は仮のもの（`docs/graphics-list.md` の AH）
 
+#### ヒッタイトとハットゥシリ3世（2026-12-25 に決定。数値は仮）
+
+- 新しい文明。文明の志向「鉄の秘密」はユーザーの案（`docs/v2-ideas.md` の「ヒッタイト: 鉄の秘密」。2026-12-13 に仕様、2026-12-23 に `master` にタグ）
+- ユーザーの決定:
+  - 指導者はハットゥシリ3世。能力は「前提技術なしで防衛協定を結べる」と「ゲームオプション『永久同盟』を強制で有効にする」
+  - 固有ユニット（三人乗り戦車）と固有の建造物（獅子の門）は Claude の案を了承
+- カデシュ条約の最初の案は「あまりおもしろくない」ので採らなかった
+- 次は Claude の案（2026-12-25 にユーザーが了承）:
+  - 永久同盟を結ぶ技術（ファシズム・共産主義）は、要るままにする
+  - 初期技術は採鉱・車輪、好きな社会制度は主従制、好きな宗教はなし（「千の神々」）、基本志向は宗教・カリスマ（ブレヌスと同じ組）
+  - 色は黒と緑（空いた色はなく、遊べない文明のザクセンだけが使っている）。旗と声はシュメール、指導者の絵と外交の音楽はハンムラビ
+  - AI の性格はハンムラビの複製から、防衛協定を申し出やすくし（`CONTACT_DEFENSIVE_PACT` の `iContactRand` 80 → 20）、態度が「不満はない」以上なら応じる（`ATTITUDE_CAUTIOUS`）。フレーバーは軍事 5・宗教 2
+  - 都市名 16（首都はハットゥシャ）。小国と蛮族の都市名の一覧から、本体の `TXT_KEY_CITY_NAME_HITTITE` を外した
+- 知っておくこと:
+  - ヒッタイトが鉄器を研究しなければ、ほかの文明の割り増しは続く。鉄の斧兵・長槍兵は鉄器がなくても作れるので、研究を遅らせる遊び方ができる
+  - 防衛協定は、どちらか片方が結べれば成立する（BtS の規則）。どちらも戦争していないことが条件なのも BtS のまま
+  - 永久同盟のゲームオプションは全員に効く。「常に戦争」が有効なら何もしない。シナリオでは `PyOnGameStart` が呼ばれない
+- 強さを変えるところ: `TRAIT_SECRET_OF_IRON` の `RivalTechCosts` の `iModifier`、`UNIT_HITTITE_CHARIOT` の `iCombat`・`iCost`、`BUILDING_HITTITE_LION_GATE` の `ObsoleteSafeCommerceChanges`
+- 史実: 紀元前 17 世紀〜紀元前 1200 年ごろ、首都はハットゥシャ。ハットゥシリ3世は甥のウルヒ・テシュブから王位を奪い、紀元前 1259 年ごろラムセス2世と和平条約を結んだ。王妃はプドゥヘパ。鉄の独占は、今の研究では疑われている（ペディアにもそう書いた）
+- 画像は仮のもの（`docs/graphics-list.md` の AI）
+
 #### 未決定の小さな点
 
 実装のときに決めればよい。
@@ -1377,6 +1403,12 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_GOLDEN_DONKEY`（黄金のロバ、短縮名「ロバ」） | フィリッポス2世の志向。`FreePromotionSets` で槍兵・長槍兵・斧兵（ファランクス）に `PROMOTION_SARISSA`。諜報任務のほうは、任務の `PrereqOrTraits` がこの志向を指す（説明文は自動） |
 | `PROMOTION_SARISSA`（サリッサ） | `ConditionalCombat/Facing`: `iFrontPercent` 50、`iRearPercent` -50（真横は 0） |
 | `ESPIONAGEMISSION_BUY_CITY`（都市買収） | 検証用の任務（`ESPIONAGEMISSION_TEST_BUY_CITY`）の複製で、`PrereqOrTraits` が `TRAIT_GOLDEN_DONKEY`。`iBuyCityCostFactor` 30000、`BuyCity`（`bNoCapital`、`bArmy`、`iCostPerPopulation` 10、`iCostPerDefender` 25） |
+| `CIVILIZATION_HITTITE`（ヒッタイト帝国） | 新しい文明（2026-12-25）。初期技術は採鉱・車輪、色は `PLAYERCOLOR_BLACK_AND_GREEN`、旗と声はシュメール、都市名 16（首都はハットゥシャ）。文明の志向は `TRAIT_SECRET_OF_IRON` |
+| `LEADER_HATTUSILI`（ハットゥシリ3世） | ヒッタイトの指導者。AI の性格はハンムラビの複製（防衛協定に積極的）、絵と外交の音楽もハンムラビ。好きな社会制度は主従制。宗教志向・カリスマ志向・`TRAIT_TREATY_OF_KADESH` |
+| `TRAIT_SECRET_OF_IRON`（鉄の秘密、短縮名「鉄」） | ヒッタイトの文明の志向。`IgnoreTechPrereqs/Techs` 鉄器、`RivalTechCosts` 鉄器 100、`Reveal/Bonuses` 鉄。説明文は自動 |
+| `TRAIT_TREATY_OF_KADESH`（カデシュ条約、短縮名「条約」） | ハットゥシリ3世の志向。`Abilities/bDefensivePactTrading`、`PyOnGameStart` で `forceGameOption`（永久同盟）。永久同盟のことは `Help` に手で書いてある |
+| `UNIT_HITTITE_CHARIOT`（三人乗り戦車） | ヒッタイトの固有のチャリオット兵。戦闘力 5（本体 4）、コスト 35（30）、先制攻撃 1。3D とボタンはチャリオット兵 |
+| `BUILDING_HITTITE_LION_GATE`（獅子の門） | ヒッタイトの固有の防壁。`ObsoleteSafeCommerceChanges` で文化 +2。3D とボタンは防壁 |
 
 ## 確認の記録
 
