@@ -246,6 +246,27 @@ A node with tags about your territory. `iEnemyMoveCost` and `EnemyAttrition` are
 </TerritoryRoutes>
 ```
 
+### TraitInfo/MapWrap
+
+- Value: a node with five flags, all optional.
+- The edges of the map. On a normal map (a cylinder) the east and west edges are connected for everyone from the start, and the north and south edges are not. On a flat map neither is.
+- `bWrapX`, `bWrapY`: connect the east and west edges, or the north and south edges, **for everyone in the game**. When a new map is made, the traits of the leaders and civilizations that take part decide it. A trait gained during the game connects them while a player who has it is alive. Movement, sight, city tiles, borders, trade routes and distances all cross the edge.
+- `bMeltIce`: while `bWrapX` or `bWrapY` connects an edge during the game, all the ice of the map melts. When the edge is disconnected the ice comes back, and ships that it would shut in move to the open sea.
+- `bUnitsWrapX`, `bUnitsWrapY`: **only the units of this player** cross the east and west edges, or the north and south edges.
+  - What crosses: the movement of the units, attacks and landings across the edge, and the sight of the units. The edges look connected on the screen of this player.
+  - What does not: city tiles, borders, the trade network, the distance for maintenance, and the range of aircraft. This is the same for the cities of this player.
+  - The units of the other players cannot cross, and cannot strike back across the edge.
+  - On a normal map the sea at the north and south edges is all ice. To let ships cross it, give them a promotion that can enter ice (`ImpassablePlotPassages`, [promotion.md](promotion.md)) with `FreePromotionSets` ([trait-military.md](trait-military.md)).
+  - The AI crosses with its ships. Its land units do not choose targets beyond the edge.
+- To change `bWrapX` and `bWrapY` from Python, use `CyMap.setExtraWrap` ([python-api.md](python-api.md)).
+
+```xml
+<MapWrap>
+	<bUnitsWrapX>1</bUnitsWrapX>
+	<bUnitsWrapY>1</bUnitsWrapY>
+</MapWrap>
+```
+
 ## Barbarians
 
 ### TraitInfo/Barbarian

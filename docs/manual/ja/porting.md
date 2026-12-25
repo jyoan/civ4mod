@@ -95,6 +95,8 @@ Mod のメンバーを持つゲームのクラスは、コンストラクタ、�
 
 自分の Mod の関数にも同じ呼び出しを足してください。`CvMap::reset` は、端のつながりを決める `else` の側の最後（地図スクリプトの後）で `applyTraitMapWrap();`（`CvMapWrap.cpp`）も呼びます。新しい地図のときに、プレイヤーが最初から持つ志向に合わせて地図の端をつなぎます。
 
+`CvMap` の `isWrapX`・`isWrapY`・`isWrap`・`plot`・`pointToPlot` は、ゲーム本体（exe）の画面のためのものになりました。志向の `MapWrap/bUnitsWrapX`・`bUnitsWrapY` があると、見ているプレイヤーによって答えが変わります。DLL のコードでは `isWrapXINLINE`・`isWrapYINLINE`・`plotINLINE` を使ってください。そうしないと、マルチプレイの同期が外れます。
+
 BtS の関数に残っている行もいくつかあります。`CvTeam`（`m_abWarDeclaredOn`、`m_abFormerMaster`、`m_iCircumnavigatedOrder`）、`CvGame::reset`（`m_bObserveMode`、`m_bObserveContinuous`）、`CvPlayer::reset` の `m_paeCivics` の長さ（`getNumCivicEntries()`。1 つの制度分野に複数の社会制度）、`CvCity::reset` と `CvCityAI::AI_reset` の都市圏のタイルの配列の長さ（`NUM_MAX_CITY_PLOTS`。「都市圏の半径」を参照）です。
 
 ## セーブ

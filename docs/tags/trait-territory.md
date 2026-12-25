@@ -377,7 +377,7 @@
 ## `TraitInfo/MapWrap`
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-15。`<MapWrap>` の子 `bWrapX`（東西の端をつなぐ）・`bWrapY`（南北の端をつなぐ）・`bMeltIce`（端をつないでいる間、地図の氷を解かす。下の「氷」）。書いた方向だけ有効（0 にしても、地図スクリプトのつながりを切ることはない）。
+- 2026-12-15。`<MapWrap>` の子 `bWrapX`（東西の端をつなぐ）・`bWrapY`（南北の端をつなぐ）・`bMeltIce`（端をつないでいる間、地図の氷を解かす。下の「氷」）。持ち主のユニットだけが端を越える `bUnitsWrapX`・`bUnitsWrapY` は、次の見出し。書いた方向だけ有効（0 にしても、地図スクリプトのつながりを切ることはない）。
 - **ゲームの全員に効く**: 地図は志向を持つプレイヤーより先に作られるので、新しい地図を作るとき（`CvMap::reset` の `pInitInfo` なし）に、ゲーム設定の枠（`SS_TAKEN`・`SS_COMPUTER`）の指導者と文明の志向を調べる（`CvGame::isMapWrapInGame`。判定は `isStartingTrait` と同じなので、「文明の志向なし」「指導者の志向なし」のオプションが効く）。持つ枠が 1 つでもあれば、地図スクリプトの設定に加えて、その方向の端がつながる。
 - **ゲームの途中で得た志向**（2026-12-15。実験版）: `FreeTraits`・`TraitGain`・`ConditionalFreeTraits` などで志向を得るか失うとき（`CvPlayer::changeFreeTraitCount`）、志向を持つプレイヤーが滅ぶか生き返るとき（`CvPlayer::setAlive`）と、ゲームの開始時（`CvGame::setFinalInitialized`）に、生きているプレイヤーの志向から端のつながりを計算し直す（`CvMap::updateTraitWrap`）。地図を作ったときのつながり（地図スクリプトと最初から持つ志向。`m_bBaseWrapX`・`m_bBaseWrapY` に保存）は残り、その上に、志向を持つ生きているプレイヤーがいる方向の端がつながる。持つプレイヤーがいなくなれば（志向を失うか滅ぶ）、地図を作ったときのつながりに戻る。
   - 切り替え（`CvMap::setWrap`）: 視界をいったん全部外して戻す（`CvTeam::changeExtraWaterSeeFromCount` と同じ形）。都市圏が切り替わる端に届く都市は、市民がタイルを離れ、都市圏の数を数え直してから付け直す（`CvCity::beginMapWrapChange`・`endMapWrapChange`。都市の移動と同じ手順）。
@@ -400,6 +400,24 @@
   - **閉じ込められた船**（`rescueIceTrappedUnits`）: 氷が戻ったあと、氷が戻ったタイルがある海（area）で、通れる水のタイルを 8 方向につないだ「部分」を作り、いちばん大きい部分を外の海とする。戻った氷の上にいる船と、外の海から切り離された部分にいる船は、外の海のいちばん近いタイルへ移る（`CvUnit::jumpToNearestValidPlot` と同じ条件。積み荷も一緒。移れるタイルがなければそのまま）。人間のプレイヤーにメッセージ（`TXT_KEY_MAP_ICE_UNIT_MOVED`）。もともと氷で切り離されていた入り江で造った船も外の海へ移る。通れないタイルを通れる船（`canMoveImpassable`）は移さない。
 - 説明文: `TXT_KEY_TRAIT_MAP_WRAP_X`・`TXT_KEY_TRAIT_MAP_WRAP_Y`・`TXT_KEY_TRAIT_MAP_MELT_ICE`（`CvGameTextMgrTrait.cpp`）。
 - Python は公開していない（`CvTraitInfo::isWrapX()`・`isWrapY()`・`isMeltIce()` は DLL の中だけ）
+
+## `TraitInfo/MapWrap` の `bUnitsWrapX`・`bUnitsWrapY`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-25（ゲーム内は未確認）。`<MapWrap>` の子。この志向を持つプレイヤーの**ユニットだけ**が、つながっていない東西の端（`bUnitsWrapX`）・南北の端（`bUnitsWrapY`）を越える。始めからつながっている端には何も足さない（普通の円筒の地図では、効くのは `bUnitsWrapY` だけ）。`bWrapX`・`bWrapY` と違い、ほかのプレイヤーには効かない。
+- **越えるもの**: 移動と経路、端をまたぐ攻撃・上陸、ユニットの視界、このプレイヤーの画面のスクロールと継ぎ目の地形。
+- **越えないもの**（このプレイヤーも）: 都市圏の市民、文化圏と国境、都市の視界、交易網、維持費などの距離、大陸と海の区分、航空ユニットの航続距離、端をまたぐ川・囲み・向きの効果。ほかのプレイヤーのユニットは、端をまたいで動くことも攻撃し返すこともできない。
+- 仕組み（`CvMapWrap.cpp`）: 地図のデータ（`m_bWrapX`・`m_bWrapY`）は切れたままにし、次の場所だけが端の向こうを見る。
+  - `CvMap::updateUnitsWrap`: 生きているプレイヤーの志向から、端を越えるプレイヤーの一覧（`m_abUnitsWrapX`・`m_abUnitsWrapY`）を作り直す。`updateTraitWrap` が呼ぶ（志向の増減、滅亡・復活、ゲームの開始時）。変わるときは、視界をいったん全部外して戻す。一覧はセーブに保存する（`CvMap` のブロックの `uiFlag` 3）。視界の数を、そのときの一覧で数えてあるため。
+  - 経路: ユニットの経路探索（`getPathFinder`・`getInterfacePathFinder`）だけに、つながった端を渡す（`CvMap::setup`。1 人でも持っていれば）。持たないプレイヤーの端の 1 歩は `pathValid` で止める（`isEdgeStepBlocked`）。`pathHeuristic` は `getUnitsStepDistance`。
+  - 隣かどうか: `CvSelectionGroup::groupAttack`・`groupAmphibMove` は `isUnitsEdgeStep` も見る。向きは `estimateDirection`（`adjustEdgeStep`）。
+  - 視界: `CvPlot::changeAdjacentSight` と `canSeeDisplacementPlot` が、ユニットの持ち主の `plotForUnitsINLINE` でタイルを引く。
+  - 画面: exe が呼ぶ `CvMap::isWrapX`・`isWrapY`・`isWrap`・`plot`・`pointToPlot` は、見ているプレイヤー（`getActivePlayer`）が越える端をつながっていると答える。**DLL の中のコードは `isWrapXINLINE`・`plotINLINE` などを使う**（INLINE でない方は人ごとに答えが違うので、ゲーム状態に使うと OOS になる）。見ているプレイヤーが変わるとき（`CvGame::setActivePlayer`）は `updateViewWrap` が地形を描き直す。
+  - 端がつながっていない画面では、端をまたいだユニットは滑らずに移る（`isEdgeStepOffView`）。AI が端をまたいで攻撃する戦闘は、アニメーションを出さない（`CvUnit::isCombatVisible`）。
+- 氷: 円筒の地図の北端と南端の海は、地図スクリプトがすべて氷にする。船が越えるには、氷に入れる昇進（`PromotionInfo/Movement/ImpassablePlotPassages`）を `FreePromotionSets` で配る。`bMeltIce` は `bWrapX`・`bWrapY` にだけ効く。
+- AI: 船は、経路が端を越える目標も選ぶ。陸のユニットは、端の向こうを別の大陸とみなして目標にしない（`pathDestValid`）。ほかの文明の AI は、端の向こうの敵を近くの危険に数えない。
+- 説明文: `TXT_KEY_TRAIT_MAP_UNITS_WRAP_X`・`TXT_KEY_TRAIT_MAP_UNITS_WRAP_Y`。
+- Python は公開していない（`CyMap.isWrapX()`・`isWrapY()` は地図のつながりを答え、このタグでは変わらない）
 
 ## `TraitInfo/bImprovementUpgradeUnworked`
 

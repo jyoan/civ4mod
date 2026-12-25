@@ -95,6 +95,8 @@ The classes of the game with members of the mod keep the text of BtS in their co
 
 Add the same calls to the functions of your mod. `CvMap::reset` also calls `applyTraitMapWrap();` (`CvMapWrap.cpp`) at the end of the `else` branch of the wrapping, after the map script: for a new map, it connects the edges of the map for the traits that the players start with.
 
+`isWrapX`, `isWrapY`, `isWrap`, `plot` and `pointToPlot` of `CvMap` are now for the screen of the game itself (the exe). With `MapWrap/bUnitsWrapX` or `bUnitsWrapY` of the traits, their answer depends on the player who is looking. In the code of the DLL use `isWrapXINLINE`, `isWrapYINLINE` and `plotINLINE`, or a multiplayer game goes out of sync.
+
 A few lines are still in the functions of BtS: in `CvTeam` (`m_abWarDeclaredOn`, `m_abFormerMaster`, `m_iCircumnavigatedOrder`), in `CvGame::reset` (`m_bObserveMode`, `m_bObserveContinuous`), the length of `m_paeCivics` in `CvPlayer::reset` (`getNumCivicEntries()`, several civics in one civic option), and the length of the arrays of the city plots in `CvCity::reset` and `CvCityAI::AI_reset` (`NUM_MAX_CITY_PLOTS`, see "The city radius").
 
 ## Saves

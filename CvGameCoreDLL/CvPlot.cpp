@@ -1687,6 +1687,7 @@ int CvPlot::seeThroughLevel() const
 void CvPlot::changeAdjacentSight(TeamTypes eTeam, int iRange, bool bIncrement, CvUnit* pUnit, bool bUpdatePlotGroups)
 {
 	bool bAerial = (pUnit != NULL && pUnit->getDomainType() == DOMAIN_AIR);
+	PlayerTypes eUnitOwner = ((pUnit != NULL) ? pUnit->getOwnerINLINE() : NO_PLAYER);	// added by Trait Workshop: units see across the edges they cross (plotForUnitsINLINE)
 
 	DirectionTypes eFacingDirection = NO_DIRECTION;
 	if (!bAerial && NULL != pUnit)
@@ -1731,9 +1732,9 @@ void CvPlot::changeAdjacentSight(TeamTypes eTeam, int iRange, bool bIncrement, C
 					}
 
 					//check if anything blocking the plot
-					if (bAerial || canSeeDisplacementPlot(eTeam, dx, dy, dx, dy, true, outerRing))
+					if (bAerial || canSeeDisplacementPlot(eTeam, dx, dy, dx, dy, true, outerRing, eUnitOwner))
 					{
-						CvPlot* pPlot = plotXY(getX_INLINE(), getY_INLINE(), dx, dy);
+						CvPlot* pPlot = GC.getMapINLINE().plotForUnitsINLINE(eUnitOwner, getX_INLINE() + dx, getY_INLINE() + dy);
 						if (NULL != pPlot)
 						{
 							pPlot->changeVisibilityCount(eTeam, ((bIncrement) ? 1 : -1), aSeeInvisibleTypes[i], bUpdatePlotGroups);
@@ -1745,7 +1746,7 @@ void CvPlot::changeAdjacentSight(TeamTypes eTeam, int iRange, bool bIncrement, C
 				{
 					if((abs(dx) <= 1) && (abs(dy) <= 1)) //always reveal adjacent plots when using line of sight
 					{
-						CvPlot* pPlot = plotXY(getX_INLINE(), getY_INLINE(), dx, dy);
+						CvPlot* pPlot = GC.getMapINLINE().plotForUnitsINLINE(eUnitOwner, getX_INLINE() + dx, getY_INLINE() + dy);
 						if (NULL != pPlot)
 						{
 							pPlot->changeVisibilityCount(eTeam, 1, aSeeInvisibleTypes[i], bUpdatePlotGroups);
@@ -1792,9 +1793,10 @@ bool CvPlot::canSeePlot(CvPlot *pPlot, TeamTypes eTeam, int iRange, DirectionTyp
 	return false;
 }
 
-bool CvPlot::canSeeDisplacementPlot(TeamTypes eTeam, int dx, int dy, int originalDX, int originalDY, bool firstPlot, bool outerRing) const
+// eUnitOwner: added by Trait Workshop, the owner of the unit that looks (plotForUnitsINLINE)
+bool CvPlot::canSeeDisplacementPlot(TeamTypes eTeam, int dx, int dy, int originalDX, int originalDY, bool firstPlot, bool outerRing, PlayerTypes eUnitOwner) const
 {
-	CvPlot *pPlot = plotXY(getX_INLINE(), getY_INLINE(), dx, dy);
+	CvPlot *pPlot = GC.getMapINLINE().plotForUnitsINLINE(eUnitOwner, getX_INLINE() + dx, getY_INLINE() + dy);
 	if (pPlot != NULL)
 	{
 		//base case is current plot
@@ -1833,13 +1835,13 @@ bool CvPlot::canSeeDisplacementPlot(TeamTypes eTeam, int dx, int dy, int origina
 			{
 				if(allClosest[i] == closest)
 				{
-					if(canSeeDisplacementPlot(eTeam, nextDX, nextDY, originalDX, originalDY, false, false))
+					if(canSeeDisplacementPlot(eTeam, nextDX, nextDY, originalDX, originalDY, false, false, eUnitOwner))
 					{
 						int fromLevel = seeFromLevel(eTeam);
 						int throughLevel = pPlot->seeThroughLevel();
 						if(outerRing) //check strictly higher level
 						{
-							CvPlot *passThroughPlot = plotXY(getX_INLINE(), getY_INLINE(), nextDX, nextDY);
+							CvPlot *passThroughPlot = GC.getMapINLINE().plotForUnitsINLINE(eUnitOwner, getX_INLINE() + nextDX, getY_INLINE() + nextDY);
 							int passThroughLevel = passThroughPlot->seeThroughLevel();
 							if (fromLevel >= passThroughLevel)
 							{

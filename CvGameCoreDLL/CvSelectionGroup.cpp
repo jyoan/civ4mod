@@ -3020,7 +3020,8 @@ bool CvSelectionGroup::groupAttack(int iX, int iY, int iFlags, bool& bFailedAlre
 
 	if (getNumUnits() > 0)
 	{
-		if ((getDomainType() == DOMAIN_AIR) || (stepDistance(getX(), getY(), pDestPlot->getX_INLINE(), pDestPlot->getY_INLINE()) == 1))
+		// isUnitsEdgeStep: added by Trait Workshop
+		if ((getDomainType() == DOMAIN_AIR) || (stepDistance(getX(), getY(), pDestPlot->getX_INLINE(), pDestPlot->getY_INLINE()) == 1) || GC.getMapINLINE().isUnitsEdgeStep(getOwnerINLINE(), plot(), pDestPlot))
 		{
 			// No attack across a wall of a labyrinth (added by Trait Workshop, CvLabyrinth.cpp): MOVE_DIRECT_ATTACK skips the path
 			if (getDomainType() != DOMAIN_AIR && plot()->isLabyrinthStepBlocked(pDestPlot, getTeam()))
@@ -3471,7 +3472,7 @@ bool CvSelectionGroup::groupAmphibMove(CvPlot* pPlot, int iFlags)
 
 	if (isAmphibPlot(pPlot))
 	{
-		if (stepDistance(getX(), getY(), pPlot->getX_INLINE(), pPlot->getY_INLINE()) == 1)
+		if (stepDistance(getX(), getY(), pPlot->getX_INLINE(), pPlot->getY_INLINE()) == 1 || GC.getMapINLINE().isUnitsEdgeStep(getOwnerINLINE(), plot(), pPlot))	// isUnitsEdgeStep: added by Trait Workshop
 		{
 			pUnitNode1 = headUnitNode();
 

@@ -1431,6 +1431,10 @@ void CvUnit::updateCombat(bool bQuick)
 			if (bFocused)
 			{
 				DirectionTypes directionType = directionXY(plot(), pPlot);
+				if (directionType == NO_DIRECTION)	// across an edge of the map (added by Trait Workshop)
+				{
+					directionType = estimateDirection(plot(), pPlot);
+				}
 				//								N			NE				E				SE					S				SW					W				NW
 				NiPoint2 directions[8] = {NiPoint2(0, 1), NiPoint2(1, 1), NiPoint2(1, 0), NiPoint2(1, -1), NiPoint2(0, -1), NiPoint2(-1, -1), NiPoint2(-1, 0), NiPoint2(-1, 1)};
 				NiPoint3 attackDirection = NiPoint3(directions[directionType].x, directions[directionType].y, 0);
@@ -2950,6 +2954,10 @@ void CvUnit::attackForDamage(CvUnit *pDefender, int attackerDamageChange, int de
 		if (bFocused)
 		{
 			DirectionTypes directionType = directionXY(plot(), pPlot);
+			if (directionType == NO_DIRECTION)	// across an edge of the map (added by Trait Workshop)
+			{
+				directionType = estimateDirection(plot(), pPlot);
+			}
 			//								N			NE				E				SE					S				SW					W				NW
 			NiPoint2 directions[8] = {NiPoint2(0, 1), NiPoint2(1, 1), NiPoint2(1, 0), NiPoint2(1, -1), NiPoint2(0, -1), NiPoint2(-1, -1), NiPoint2(-1, 0), NiPoint2(-1, 1)};
 			NiPoint3 attackDirection = NiPoint3(directions[directionType].x, directions[directionType].y, 0);
@@ -10123,6 +10131,12 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 			if(bCheckPlotVisible && pNewPlot->isVisibleToWatchingHuman())
 				bShow = true;
 
+			// Across an edge that the screen does not connect (added by Trait Workshop)
+			if (GC.getMapINLINE().isEdgeStepOffView(pOldPlot, pNewPlot))
+			{
+				bShow = false;
+			}
+
 			if (bShow)
 			{
 				QueueMove(pNewPlot);
@@ -12811,7 +12825,7 @@ bool CvUnit::rangeStrike(int iX, int iY)
 	int iUnitDamage;
 	int iDamage;
 
-	CvPlot* pPlot = GC.getMapINLINE().plot(iX, iY);
+	CvPlot* pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
 	if (NULL == pPlot)
 	{
 		return false;
@@ -13505,6 +13519,12 @@ bool CvUnit::verifyStackValid()
 bool CvUnit::isCombatVisible(const CvUnit* pDefender) const
 {
 	bool bVisible = false;
+
+	// The computer attacks across an edge of the map (added by Trait Workshop): not connected on the screen of the defender
+	if (NULL != pDefender && !isHuman() && GC.getMapINLINE().isUnitsEdgeStep(getOwnerINLINE(), plot(), pDefender->plot()))
+	{
+		return false;
+	}
 
 	if (!m_pUnitInfo->isQuickCombat())
 	{

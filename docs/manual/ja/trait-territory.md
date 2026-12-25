@@ -246,6 +246,27 @@
 </TerritoryRoutes>
 ```
 
+### TraitInfo/MapWrap
+
+- 値: 5 つのフラグを持つノード。どれも省略できる。
+- 地図の端。普通の地図（円筒）は、東西の端が始めから全員につながっていて、南北の端はつながっていない。平らな地図は、どちらもつながっていない。
+- `bWrapX`・`bWrapY`: 東西の端・南北の端を、**ゲームの全員に**つなぐ。新しい地図を作るときに、参加する指導者と文明の志向を調べて決める。ゲームの途中で得た志向は、持つプレイヤーが生きている間つなぐ。移動・視界・都市圏・国境・交易路・距離のすべてが端を越える。
+- `bMeltIce`: ゲームの途中で `bWrapX`・`bWrapY` が端をつないでいる間、地図の氷をすべて解かす。つながりがなくなると氷は戻り、閉じ込められた船は外の海へ移る。
+- `bUnitsWrapX`・`bUnitsWrapY`: 東西の端・南北の端を、**このプレイヤーのユニットだけ**が越える。
+  - 越えるもの: ユニットの移動、端をまたぐ攻撃と上陸、ユニットの視界。このプレイヤーの画面では、端がつながって見える。
+  - 越えないもの: 都市圏・国境・交易網・維持費の距離・航空ユニットの航続距離。このプレイヤーの都市も同じ。
+  - ほかのプレイヤーのユニットは越えられず、端の向こうから攻撃し返すこともできない。
+  - 普通の地図の北端と南端の海は、すべて氷。船で越えさせるには、氷に入れる昇進（`ImpassablePlotPassages`。[promotion.md](promotion.md)）を `FreePromotionSets`（[trait-military.md](trait-military.md)）で配る。
+  - AI は、船では端を越える。陸のユニットは、端の向こうを目標にしない。
+- `bWrapX`・`bWrapY` を Python から変えるには、`CyMap.setExtraWrap`（[python-api.md](python-api.md)）。
+
+```xml
+<MapWrap>
+	<bUnitsWrapX>1</bUnitsWrapX>
+	<bUnitsWrapY>1</bUnitsWrapY>
+</MapWrap>
+```
+
 ## 蛮族
 
 ### TraitInfo/Barbarian

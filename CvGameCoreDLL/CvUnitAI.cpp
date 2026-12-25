@@ -962,16 +962,16 @@ void CvUnitAI::AI_setBirthmark(int iNewValue)
 			m_iBirthmark -= m_iBirthmark % 4;
 			int iExplorerCount = GET_PLAYER(getOwnerINLINE()).AI_getNumAIUnits(UNITAI_EXPLORE_SEA);
 			iExplorerCount += getOwnerINLINE() % 4;
-			if (GC.getMap().isWrapX())
+			if (GC.getMapINLINE().isWrapXINLINE())
 			{
 				if ((iExplorerCount % 2) == 1)
 				{
 					m_iBirthmark += 1;
 				}
 			}
-			if (GC.getMap().isWrapY())
+			if (GC.getMapINLINE().isWrapYINLINE())
 			{
-				if (!GC.getMap().isWrapX())
+				if (!GC.getMapINLINE().isWrapXINLINE())
 				{
 					iExplorerCount *= 2;
 				}
@@ -10605,7 +10605,7 @@ bool CvUnitAI::AI_exploreRange(int iRange)
 												iDirectionModifier += (50 * (abs(iDX) + abs(iDY))) / iSearchRange;
 												if (GC.getGame().circumnavigationAvailable())
 												{
-													if (GC.getMap().isWrapX())
+													if (GC.getMapINLINE().isWrapXINLINE())
 													{
 														if ((iDX * ((AI_getBirthmark() % 2 == 0) ? 1 : -1)) > 0)
 														{
@@ -10616,7 +10616,7 @@ bool CvUnitAI::AI_exploreRange(int iRange)
 															iDirectionModifier /= 2;
 														}
 													}
-													if (GC.getMap().isWrapY())
+													if (GC.getMapINLINE().isWrapYINLINE())
 													{
 														if ((iDY * (((AI_getBirthmark() >> 1) % 2 == 0) ? 1 : -1)) > 0)
 														{

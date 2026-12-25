@@ -3819,4 +3819,31 @@
 		<Spanish>Build Test Improvement (Lake)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#26045;&#35373;&#65288;&#28246;&#65289;&#12398;&#24314;&#35373;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_EDGE</Tag>
+		<English>Test Trait (Units Across the Edges)</English>
+		<French>Test Trait (Units Across the Edges)</French>
+		<German>Test Trait (Units Across the Edges)</German>
+		<Italian>Test Trait (Units Across the Edges)</Italian>
+		<Spanish>Test Trait (Units Across the Edges)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#31471;&#12434;&#36234;&#12360;&#12427;&#12518;&#12491;&#12483;&#12488;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_EDGE_SHORT</Tag>
+		<English>Edge</English>
+		<French>Edge</French>
+		<German>Edge</German>
+		<Italian>Edge</Italian>
+		<Spanish>Edge</Spanish>
+		<Japanese>&#31471;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_EDGE</Tag>
+		<English>Test Civic (Units Across the Edges)</English>
+		<French>Test Civic (Units Across the Edges)</French>
+		<German>Test Civic (Units Across the Edges)</German>
+		<Italian>Test Civic (Units Across the Edges)</Italian>
+		<Spanish>Test Civic (Units Across the Edges)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#31471;&#12434;&#36234;&#12360;&#12427;&#12518;&#12491;&#12483;&#12488;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

@@ -250,8 +250,9 @@ void CvMap::setup()
 {
 	PROFILE("CvMap::setup");
 
-	gDLL->getFAStarIFace()->Initialize(&GC.getPathFinder(), getGridWidthINLINE(), getGridHeightINLINE(), isWrapXINLINE(), isWrapYINLINE(), pathDestValid, pathHeuristic, pathCost, pathValid, pathAdd, NULL, NULL);
-	gDLL->getFAStarIFace()->Initialize(&GC.getInterfacePathFinder(), getGridWidthINLINE(), getGridHeightINLINE(), isWrapXINLINE(), isWrapYINLINE(), pathDestValid, pathHeuristic, pathCost, pathValid, pathAdd, NULL, NULL);
+	// The paths of the units across the edges too (MapWrap/bUnitsWrapX of the traits, added by Trait Workshop): pathValid stops the others
+	gDLL->getFAStarIFace()->Initialize(&GC.getPathFinder(), getGridWidthINLINE(), getGridHeightINLINE(), isWrapXINLINE() || isAnyUnitsWrapX(), isWrapYINLINE() || isAnyUnitsWrapY(), pathDestValid, pathHeuristic, pathCost, pathValid, pathAdd, NULL, NULL);
+	gDLL->getFAStarIFace()->Initialize(&GC.getInterfacePathFinder(), getGridWidthINLINE(), getGridHeightINLINE(), isWrapXINLINE() || isAnyUnitsWrapX(), isWrapYINLINE() || isAnyUnitsWrapY(), pathDestValid, pathHeuristic, pathCost, pathValid, pathAdd, NULL, NULL);
 	gDLL->getFAStarIFace()->Initialize(&GC.getStepFinder(), getGridWidthINLINE(), getGridHeightINLINE(), isWrapXINLINE(), isWrapYINLINE(), stepDestValid, stepHeuristic, stepCost, stepValid, stepAdd, NULL, NULL);
 	gDLL->getFAStarIFace()->Initialize(&GC.getRouteFinder(), getGridWidthINLINE(), getGridHeightINLINE(), isWrapXINLINE(), isWrapYINLINE(), NULL, NULL, NULL, routeValid, NULL, NULL, NULL);
 	gDLL->getFAStarIFace()->Initialize(&GC.getBorderFinder(), getGridWidthINLINE(), getGridHeightINLINE(), isWrapXINLINE(), isWrapYINLINE(), NULL, NULL, NULL, borderValid, NULL, NULL, NULL);
@@ -1056,20 +1057,21 @@ void CvMap::incrementNextRiverID()
 }
 
 
+// isWrapX, isWrapY, isWrap: changed by Trait Workshop, for the exe (MapWrap/bUnitsWrapX of the traits, CvMap.h)
 bool CvMap::isWrapX()
 {
-	return isWrapXINLINE();
+	return isWrapXINLINE() || isUnitsWrapX(GC.getGameINLINE().getActivePlayer());
 }
 
 
 bool CvMap::isWrapY()
 {
-	return isWrapYINLINE();
+	return isWrapYINLINE() || isUnitsWrapY(GC.getGameINLINE().getActivePlayer());
 }
 
 bool CvMap::isWrap()
 {
-	return isWrapINLINE();
+	return isWrapX() || isWrapY();
 }
 
 WorldSizeTypes CvMap::getWorldSize()
@@ -1143,15 +1145,16 @@ CvPlot* CvMap::plotByIndex(int iIndex) const
 }
 
 
+// changed by Trait Workshop, for the exe (MapWrap/bUnitsWrapX of the traits, CvMap.h)
 CvPlot* CvMap::plot(int iX, int iY) const
 {
-	return plotINLINE(iX, iY);
+	return plotForUnitsINLINE(GC.getGameINLINE().getActivePlayer(), iX, iY);
 }
 
 
 CvPlot* CvMap::pointToPlot(float fX, float fY)													
 {
-	return plotINLINE(pointXToPlotX(fX), pointYToPlotY(fY));
+	return plot(pointXToPlotX(fX), pointYToPlotY(fY));	// changed by Trait Workshop: plot
 }
 
 

@@ -1073,13 +1073,23 @@ void CvMap::resetTraitWorkshop()
 	m_aiMeltedIcePlots.clear();
 	m_aiMeltedIceFeatures.clear();
 	m_aiMeltedIceVarieties.clear();
+
+	// MapWrap/bUnitsWrapX, bUnitsWrapY of the traits (added by Trait Workshop)
+	int iI;
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		m_abUnitsWrapX[iI] = false;
+		m_abUnitsWrapY[iI] = false;
+	}
+	m_bAnyUnitsWrapX = false;
+	m_bAnyUnitsWrapY = false;
 }
 
 void CvMap::writeTraitWorkshop(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 2;
+	uint uiFlag = 3;
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Regions
@@ -1116,6 +1126,10 @@ void CvMap::writeTraitWorkshop(FDataStreamBase* pStream)
 	pStream->Write(m_bExtraWrapX);
 	pStream->Write(m_bExtraWrapY);
 	pStream->Write(m_bExtraMeltIce);
+
+	// MapWrap/bUnitsWrapX, bUnitsWrapY of the traits (uiFlag 3)
+	pStream->Write(MAX_PLAYERS, m_abUnitsWrapX);
+	pStream->Write(MAX_PLAYERS, m_abUnitsWrapY);
 }
 
 void CvMap::readTraitWorkshop(FDataStreamBase* pStream)
@@ -1173,5 +1187,13 @@ void CvMap::readTraitWorkshop(FDataStreamBase* pStream)
 		pStream->Read(&m_bExtraWrapX);
 		pStream->Read(&m_bExtraWrapY);
 		pStream->Read(&m_bExtraMeltIce);
+	}
+
+	// MapWrap/bUnitsWrapX, bUnitsWrapY of the traits
+	if (uiFlag > 2)
+	{
+		pStream->Read(MAX_PLAYERS, m_abUnitsWrapX);
+		pStream->Read(MAX_PLAYERS, m_abUnitsWrapY);
+		updateAnyUnitsWrap();
 	}
 }
