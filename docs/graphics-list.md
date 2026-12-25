@@ -946,3 +946,21 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | Itzcoatl の一枚絵 | oil painting portrait of Itzcoatl, ruler of Tenochtitlan around 1435, lean man in his fifties with a calm sharp gaze, turquoise pointed diadem, jade ear ornaments, cloak of woven cotton with a serpent pattern fully covering the chest, half body, background of an island city with white temples on a wide lake and long green field beds with canoes between them | モンテスマ（羽根の大きな頭飾り）と見分けられるようにする |
 | Itzcoatl_Angry | 同じ絵で、眉を寄せ、口を固く結んでいる | 構図は変えない |
 | BUILD_CHINAMPA | a long rectangular bed of maize and flowers standing just above a shallow lake, held by a woven fence and willow trees, a small canoe beside it | 農場のボタンと見分けられるように、周りを水にする |
+
+## AL. ジウスドラ（2026-12-25。未依頼）
+
+`civ-design` の分。仕様と作り方は J・K と同じ。`<名前>` は `ziusudra`。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Ziusudra_Happy.dds / Ziusudra_Angry.dds（指導者の一枚絵、2 枚） | `art-src/ziusudra/handoff/Art/LeaderHeads/Ziusudra/` | ギルガメッシュ（3D） | G の国王と同じ形式と手順 |
+| LEADER_ZIUSUDRA（ボタン） | `Buttons/LeaderHeads/` | ギルガメッシュ | 縦に縮める前の一枚絵から作る |
+| PROMOTION_WATERS_OF_DEATH（死の水の渡し） | `Buttons/Promotions/` | 航海術 II | 共通（ボタン） |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| Ziusudra の一枚絵 | oil painting portrait of Ziusudra, legendary Sumerian king who survived the flood, very old man with calm deep eyes, shaved head, long white square-cut beard, white woolen fleece robe fully covering the chest, plain gold band on the head, half body, background of a still sea at sunrise with a great reed boat resting on a green shore | ギルガメッシュ（黒いひげの戦士の王）と見分けられるようにする |
+| Ziusudra_Angry | 同じ絵で、眉を寄せ、空が暗い雲に変わっている | 構図は変えない |
+| PROMOTION_WATERS_OF_DEATH | a small Sumerian reed boat with a lone ferryman passing between floes of ice on dark water | 小さい画像でも、船と氷がはっきり見えるように |

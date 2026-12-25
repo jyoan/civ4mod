@@ -6527,5 +6527,31 @@
 				<bWaterWork>1</bWaterWork>
 			</Abilities>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_SHORE_OF_DILMUN</Type>
+			<Description>TXT_KEY_TRAIT_SHORE_OF_DILMUN</Description>
+			<ShortDescription>TXT_KEY_TRAIT_SHORE_OF_DILMUN_SHORT</ShortDescription>
+			<!-- the ships pass the ice of the north and south edges -->
+			<FreePromotionSets>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_WATERS_OF_DEATH</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<FreePromotionUnitCombats>
+						<FreePromotionUnitCombat>
+							<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
+							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+						</FreePromotionUnitCombat>
+					</FreePromotionUnitCombats>
+				</FreePromotionSet>
+			</FreePromotionSets>
+			<MapWrap>
+				<bUnitsWrapX>1</bUnitsWrapX>
+				<bUnitsWrapY>1</bUnitsWrapY>
+			</MapWrap>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

@@ -1,6 +1,6 @@
 # Civilizations and leaders
 
-Trait Workshop: Civilizations adds **11 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans and the Hittites) and 29 leaders to the 34 civilizations of BtS. It gives each of the 45 civilizations a **civilization trait** (two for Germany and Japan) and each of the 81 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
+Trait Workshop: Civilizations adds **11 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans and the Hittites) and 30 leaders to the 34 civilizations of BtS. It gives each of the 45 civilizations a **civilization trait** (two for Germany and Japan) and each of the 82 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
 
 - The help texts in the game (the screen where you choose the civilization and the leader, the Civilopedia, the text of the flag) have the exact numbers. Here are only the main points. The numbers may change with balance updates.
 - The game options No Civilization Traits and No Leader Traits turn off the civilization traits or the unique traits of the leaders (`misc.md`).
@@ -45,7 +45,7 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 | [Rome](#rome) | **Appian Way**<br>All roads lead to Rome. Founding cities builds the road network, and the army moves fast across the country. | Julius Caesar: Veni, Vidi, Vici<br>Augustus Caesar: The Glory of Rome<br>Nerva (v3, the Five Good Emperors): Alimenta |
 | [Russia](#russia) | **Vast Land**<br>Cold land becomes strength. Fewer but larger cities with wide areas. | Peter: Grand Embassy<br>Catherine: Enlightened Absolutism<br>Stalin: NKVD |
 | [Spain](#spain) | **New World Exploration**<br>A civilization that grows by colonizing a new continent. Cities beyond the sea start already grown. | Isabella: Reconquista<br>Charles I (v3): Personal Union<br>Philip II (v3): The World Is Not Enough |
-| [Sumeria](#sumeria) | **Between the Rivers**<br>Land between rivers grows rich. Strong in a land of many rivers like Mesopotamia. | Gilgamesh: Walls of Uruk |
+| [Sumeria](#sumeria) | **Between the Rivers**<br>Land between rivers grows rich. Strong in a land of many rivers like Mesopotamia. | Gilgamesh: Walls of Uruk<br>Ziusudra (v3): Shore of Dilmun |
 | [Vikings](#vikings) | **Longship**<br>Raiding inland up the rivers. Mobility with no border between sea and land. | Ragnar: Raiding |
 | [Zululand](#zululand) | **Amabutho**<br>People become soldiers fast. Regiments of warriors go out one after another, without waiting for Nationalism. | Shaka: Horns of the Buffalo |
 | [Vatican](#vatican-new-civilization) *(new)* | **Holy See**<br>A country of a single city. With a wide city area and stacked resources, make that one city as great as you can. | Innocent III: Plenitude of Power |
@@ -542,6 +542,10 @@ This is the Native America of 2.0 (renamed in v3; the People of the Forest and t
 **Gilgamesh** (Protective, Creative): **Walls of Uruk** (`TRAIT_WALLS_OF_URUK`)
 - Effect: walls and castles never become obsolete and give +1 happiness each. The culture defense and the building defense of a city are added together.
 - In short: a king proud of his walls. The walls serve to the end, for defense and for the happiness of the people.
+
+**Ziusudra** (Spiritual, Expansive; v3): **Shore of Dilmun** (`TRAIT_SHORE_OF_DILMUN`)
+- Effect: his units, and only his, move and attack across the edges of the map: past the poles on a normal map, and past the east and west edges too on a flat one. His ships can enter ice. City tiles, borders and trade routes still end at the edge.
+- In short: the king who outlived the flood in a boat and lives at the end of the world. His fleet comes out of a sea that the others take for the end of everything, and they cannot follow it back.
 
 ## Vikings
 

@@ -5612,5 +5612,19 @@
 			</ConditionalCombat>
 			<Button>,Art/Interface/Buttons/Promotions/Formation.dds,Art/Interface/Buttons/Promotions_Atlas.dds,1,2</Button>
 		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_WATERS_OF_DEATH</Type>
+			<Description>TXT_KEY_PROMOTION_WATERS_OF_DEATH</Description>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<Movement>
+				<ImpassablePlotPassages>
+					<ImpassablePlotPassage>
+						<FeatureType>FEATURE_ICE</FeatureType>
+						<iDamagePercent>0</iDamagePercent>
+					</ImpassablePlotPassage>
+				</ImpassablePlotPassages>
+			</Movement>
+			<Button>,Art/Interface/Buttons/Promotions/Navigation2.dds,Art/Interface/Buttons/Promotions_Atlas.dds,8,4</Button>
+		</PromotionInfo>
 	</PromotionInfos>
 </Civ4PromotionInfos>
