@@ -1,6 +1,6 @@
 # Civilizations and leaders
 
-Trait Workshop: Civilizations adds **13 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans, the Hittites, Indonesia and Assyria) and 38 leaders to the 34 civilizations of BtS. It gives each of the 47 civilizations a **civilization trait** (two for Germany and Japan) and each of the 90 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
+Trait Workshop: Civilizations adds **14 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans, the Hittites, Indonesia, Assyria and Ryukyu) and 39 leaders to the 34 civilizations of BtS. It gives each of the 48 civilizations a **civilization trait** (two for Germany and Japan) and each of the 91 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
 
 - The help texts in the game (the screen where you choose the civilization and the leader, the Civilopedia, the text of the flag) have the exact numbers. Here are only the main points. The numbers may change with balance updates.
 - The game options No Civilization Traits and No Leader Traits turn off the civilization traits or the unique traits of the leaders (`misc.md`).
@@ -61,6 +61,7 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 | [Hittites](#hittites-new-civilization) *(new, v3)* | **The Secret of Iron**<br>The civilization that holds the key to iron. It goes straight to Iron Working, and everybody else pays twice for it. | Hattusili III: Treaty of Kadesh |
 | [Indonesia](#indonesia-new-civilization) *(new, v3)* | **Nusantara**<br>Many islands, one country. Troops cross from one coastal city to another without a ship. | Gajah Mada: Spice Islands |
 | [Assyria](#assyria-new-civilization) *(new, v3)* | **Spoils of Clay**<br>The civilization that brings technologies home from the cities it conquers. Its wars are its research. | Tiglath-Pileser III: Provinces of the Empire<br>Ashurbanipal: Siege of Babylon |
+| [Ryukyu](#ryukyu-new-civilization) *(new, v3)* | **Bridge of Nations**<br>The civilization that is the vassal of several masters at once. Each new master makes it safer and richer. | Sho Shin: The Aji of Shuri |
 
 <!-- glance:end -->
 
@@ -781,3 +782,18 @@ A new civilization of v3.
 **Ashurbanipal** (Aggressive, Philosophical): **Siege of Babylon** (`TRAIT_SIEGE_OF_BABYLON`)
 - Effect: you besiege an enemy city when your units and ships close the 8 tiles around it without 2 open tiles side by side (peaks and lakes count as closed). A besieged city works only its own tile and gets no food, and its units do not heal. When its food runs out, the garrison loses 10% of its HP each turn, and after 5 turns (scaled by the game speed) the city surrenders: the garrison is disbanded, and you get the city with the population and the buildings that are left.
 - In short: a king who takes cities without storming them. The buildings survive, so there is also more research when there is no technology to take.
+
+## Ryukyu (new civilization)
+
+A new civilization of v3.
+
+- Unique unit: **Tribute Ship** (replaces the caravel; can carry out a small trade mission in a foreign port, which uses up the ship and brings about 60 to 180 gold at normal speed)
+- Unique building: **Gusuku** (replaces the castle; costs 80 instead of 100 and never becomes obsolete)
+
+**Civilization trait: Bridge of Nations** (`TRAIT_BRIDGE_OF_NATIONS`)
+- Effect: you can be the vassal of any number of civilizations at the same time, also as a human player. With Writing you can become a vassal without waiting for Feudalism. You stay out of wars between your masters and remain the vassal of both. Being a vassal causes no unhappiness, and each master gives +1 happiness and +1 health in every city. The capital gets 25% of the commerce that each master has from its foreign trade routes (the master loses nothing). AI masters demand a resource at most once every 20 turns, all of them together (scaled by the game speed).
+- In short: the more masters you bow to, the more you gain. A master cannot declare war on you, and when someone attacks you, all of them join on your side. In return you are drawn into every other war they fight, and refusing a tribute means war with that master.
+
+**Sho Shin** (Spiritual, Maritime): **The Aji of Shuri** (`TRAIT_AJI_OF_SHURI`)
+- Effect: for each gusuku in your other cities, the capital gets 1 free specialist, +1 happiness and +1 health.
+- In short: a king whose castles in the country make the capital grow. A gusuku never becomes obsolete, so every new city can make Shuri bigger.

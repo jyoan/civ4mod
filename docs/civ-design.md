@@ -181,6 +181,8 @@
 | `Siege`（都市の包囲と開城） | アッシュールバニパル |
 | `SplitEmpire`（`bSameArea`・`bColonyArea`・`iRange`・`CivilizationTypes`）、`VassalLoyalty/bNoIndependence` | 周公旦 |
 | `TechShare`（友好的な相手の技術） | プトレマイオス3世 |
+| `MultipleMasters`（複数の国の属国） | 琉球 |
+| `CapitalBuildingEffects`（ほかの都市の建物が首都に与える効果） | 尚真王 |
 | 建物の `iOccupationTimeModifierPerCity`（建てた都市の数だけ、占領した都市の反乱が短くなる） | アッシリアのエカル・マシャルティ |
 | `Conquest/bLearnFromVassals`（属国の固有も学ぶ）、`bStackUniques`（固有を並べて使う） | アレクサンドロス |
 | `SpecialistGreatPeoplePoints`（定住した偉人の偉人ポイント）、`CityEffects` の `PopulationCommercePercents`（人口ごとの研究） | 世宗大王 |
@@ -225,6 +227,8 @@
 | アッシュールバニパル | バビロンの包囲（短縮名「包囲」）: 都市の周囲をふさぐと食料が入らなくなり、食料が尽きて 5 ターンで、人口と建造物を残して開城する | `Siege`（`iMaxGap` 1・`iSurrenderTurns` 5・`iGarrisonDamage` 10・`iGarrisonDamageLimit` 90） | 実装済み、ゲームで未確認 `TRAIT_SIEGE_OF_BABYLON` |
 | 周公旦（中国。2026-12-25 に追加） | 封建（短縮名「封建」）: 首都以外の都市を選び、4 タイル以内の自国の都市と一緒に属国として独立させる。周の諸侯の 6 国のどれかになる。諸侯は自分から離れられない | `SplitEmpire`（`bSameArea`・`bColonyArea`・`iRange` 4・`CivilizationTypes` 6 国）、`VassalLoyalty`（`bNoIndependence`） | 実装済み、ゲームでは未確認 `TRAIT_ENFEOFFMENT` |
 | プトレマイオス3世（エジプト。2026-12-25 に追加） | 船の書物（短縮名「書物」）: 態度が「親しみを感じている」以上の AI の指導者 2 人が知っている技術を、1 ターンに 1 つまで自動で得る | `TechShare`（`iTeams` 2・`ATTITUDE_FRIENDLY`・`iMaxPerTurn` 1） | 実装済み、ゲームでは未確認 `TRAIT_BOOKS_OF_THE_SHIPS` |
+| 琉球（文明。2026-12-25 に追加） | 万国津梁（短縮名「津梁」）: 筆記から、同時に何か国の属国にもなれる。宗主国どうしの戦争には加わらない。宗主国 1 か国ごとに全都市の幸福 +1・衛生 +1、首都に宗主国の外国交易路の商業の 25%。貢物の要求は 20 ターンに 1 回まで | `MultipleMasters`・`bHumanCanBeVassal`・`iTributeDemandTurns` | 実装済み、ゲームで未確認 `TRAIT_BRIDGE_OF_NATIONS` |
+| 尚真王 | 首里に集う按司（短縮名「按司」）: 首都以外の都市の城（グスク）1 つごとに、首都の無償の専門家 +1・幸福 +1・衛生 +1 | `CapitalBuildingEffects` | 実装済み、ゲームで未確認 `TRAIT_AJI_OF_SHURI` |
 | 世宗大王（朝鮮の 2 人目。2026-12-25 に追加） | 集賢殿（短縮名「集賢」）: 定住した偉人 1 人につき、同じ種類の偉人ポイント +3。紙で「訓民正音」（短縮名「正音」）を得る: 全都市で人口 1 につき研究 +0.2 | `SpecialistGreatPeoplePoints`、`ConditionalFreeTraits` の `PrereqTech`（`TECH_PAPER`）で `TRAIT_HUNMINJEONGEUM`（`CityEffects` の `PopulationCommercePercents`） | 実装済み、ゲームで未確認 `TRAIT_HALL_OF_WORTHIES` |
 | ディードー（カルタゴの 2 人目。2026-12-25 に追加） | 牛の皮（短縮名「牛皮」）: 他国の文化圏にも都市を建てられる。新しい都市は文化レベル「未熟」から。軍事以外のユニットの生産 +50% | `bFoundInForeignTerritory`、`NewCityCultureLevel`、`iNonMilitaryProductionModifier` | 実装済み、ゲームで未確認 `TRAIT_OXHIDE` |
 | バシレイオス2世（ビザンチンの 2 人目。2026-12-25 に追加） | テマ制（短縮名「テマ」）: 要塞が固有の「テマの砦」に替わる。2 タイル以内の味方の防御 +25%・回復 +10%、視界 2 タイル、隣の農場 1 つにつき商業 +1、1 つの都市圏に 1 つまで | 作業の `PrereqOrTraits`・`ReplacedBuild`、施設の `iRange` など | 実装済み、ゲームで未確認 `TRAIT_THEMATA` |
@@ -1394,6 +1398,31 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 史実: 1560 年の桶狭間、1567 年からの「天下布武」の印と楽市、1571 年の比叡山、1570〜1580 年の石山合戦、1575 年の長篠、1582 年の本能寺
 - 画像は仮のもの（`docs/graphics-list.md` の AO）
 
+#### 琉球と尚真王（2026-12-25 に決定。数値は仮）
+
+- 新しい文明。もとはユーザーの案（史実の琉球のように、日本と中国の両方の属国になる）
+- ユーザーの決定:
+  - 宗主国の数は無制限
+  - 宗主国どうしの戦争には参戦しない（はじめは「攻められた側で参戦」だったが、作業の途中で変えた）
+  - 貢物を断ると戦争になる BtS の規則は残し、要求の回数を減らす
+  - 宗主国ごとの不満はなくし、代わりに幸福と衛生を付ける（資源を持っていかれがちなので）
+  - 尚真王の志向に、専門家だけでなく幸福と衛生も付ける
+  - ほかは Claude の案を了承（筆記から属国になれる、中継貿易 25%、進貢船、グスク）
+- 次は実装のときに Claude が選んだ:
+  - 幸福と衛生は、宗主国 1 か国につき全都市に +1 ずつ。尚真王の分は、グスク 1 つにつき首都に +1 ずつ
+  - `iTributeDemandTurns` は 20（アメリカは 10）。すべての宗主国を合わせた間隔
+  - 初期技術は漁業・神秘主義（スペインと同じ）。好きな社会制度は官僚制、好きな宗教は仏教（円覚寺を建てた）
+  - 色はオレンジと緑（空いた色がないので、ヴァンダルと共用）。旗は朝鮮（琉球王家の紋の左三つ巴に似た渦）、声は日本、絵と外交の音楽は始皇帝
+  - AI の性格は王建の複製で、より平和的。`VassalRefuseAttitudeThreshold` は `ATTITUDE_ANNOYED`（用心以上の相手の属国になる）
+  - 都市名 25（首都は首里）。那覇は日本の一覧から移した
+- 知っておくこと:
+  - 宗主国は自分の属国に宣戦できない（BtS）。すべての文明の属国になると、だれも琉球に宣戦できず、どの戦争にも加わらない。宗主国が 6 か国なら、全都市の幸福と衛生が +6 ずつ、首都の基本の商業は中盤で +70 ほどになる見込み（未確認）。その代わり、制覇勝利では琉球の土地と人口の半分が各宗主国の分に数えられ、貢物の要求が続く
+  - 宗主国と戦争中の国の属国にはなれない。先に両方の属国になっておけば、あとで両国が戦争になっても続く
+  - エンリケ航海王子（ポルトガル）も宗教・海洋で、ポルトガルの固有ユニットもキャラベル船の代わり。スペインの固有の建造物も城の代わり
+- 強さを変えるところ: `TRAIT_BRIDGE_OF_NATIONS` の `iMaxMasters`（宗主国の数）・`iMaxBonusMasters`（商業・幸福・衛生で数える数。どちらも今は書いていないので制限なし）・`iTradeCommercePercent`・`iHappiness`・`iHealth`・`iTributeDemandTurns`、`TRAIT_AJI_OF_SHURI` の 3 つの数値、`UNIT_RYUKYU_TRIBUTE_SHIP` の `iTradeMultiplier`、`BUILDING_RYUKYU_GUSUKU` の `iCost`
+- 史実: 「万国津梁」は 1458 年の首里城正殿の鐘の銘。1609 年の薩摩の侵攻のあと、中国への進貢を続けながら薩摩に従い、清の使者には薩摩の支配を隠した。尚真王は 1477〜1526 年ごろ。按司を首里に集め、神女の組織を整え、1500 年に八重山を従え、1501 年に玉陵を完成させた。刀狩りの話は近年の研究で否定されているので使わない
+- 画像は仮のもの（`docs/graphics-list.md` の AS）
+
 #### 周公旦と周の諸侯・プトレマイオス3世（2026-12-25 に決定。数値は仮）
 
 - 作ってあって使う人のいなかった仕組みの持ち主として足した、中国とエジプトの 3 人目の指導者
@@ -1688,6 +1717,12 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `LEADER_PTOLEMY_III`（プトレマイオス3世） | エジプトの 3 人目の指導者（2026-12-25）。AI の性格と外交の音楽はペリクレスの複製、絵はアレクサンドロス。好きな社会制度は信教の自由。哲学志向・海洋志向・`TRAIT_BOOKS_OF_THE_SHIPS` |
 | `TRAIT_ENFEOFFMENT`（封建、短縮名「封建」） | 周公旦の志向。`SplitEmpire`（1・1・`iRange` 4・`CivilizationTypes` 6 国）と `VassalLoyalty`（`bNoIndependence`）。説明文は自動 |
 | `TRAIT_BOOKS_OF_THE_SHIPS`（船の書物、短縮名「書物」） | プトレマイオス3世の志向。`TechShare`（2・`ATTITUDE_FRIENDLY`・1）。説明文は自動 |
+| `CIVILIZATION_RYUKYU`（琉球王国） | 新しい文明（2026-12-25）。初期技術は漁業・神秘主義、色は `PLAYERCOLOR_ORANGE_AND_GREEN`、旗は朝鮮、声は日本、海沿いから始まる、都市名 25（首都は首里）。文明の志向は `TRAIT_BRIDGE_OF_NATIONS` |
+| `LEADER_SHO_SHIN`（尚真王） | 琉球の指導者。AI の性格は王建の複製で、より平和的。絵と外交の音楽は始皇帝。好きな社会制度は官僚制、好きな宗教は仏教。宗教志向・海洋志向・`TRAIT_AJI_OF_SHURI` |
+| `TRAIT_BRIDGE_OF_NATIONS`（万国津梁、短縮名「津梁」） | 琉球の文明の志向。`bHumanCanBeVassal`・`MultipleMasters`（制限なし・筆記・25%・不満なし・1・1）・`iTributeDemandTurns` 20。説明文は自動 |
+| `TRAIT_AJI_OF_SHURI`（首里に集う按司、短縮名「按司」） | 尚真王の志向。`CapitalBuildingEffects`（城: 1・1・1）。説明文は自動 |
+| `UNIT_RYUKYU_TRIBUTE_SHIP`（進貢船） | 琉球の固有のキャラベル船。`iTradeMultiplier` 20（大商人は 200）。3D とボタンはキャラベル船 |
+| `BUILDING_RYUKYU_GUSUKU`（グスク） | 琉球の固有の城。`iCost` 80（本体 100）、`ObsoleteTech` なし。3D とボタンは城 |
 | `CIVILIZATION_QI`・`LU`・`YAN`・`JIN`・`WEY`・`SONG` | 周の諸侯の国（斉・魯・燕・晋・衛・宋）。`bPlayable`・`bAIPlayable` 0、文明の志向と固有はなし。初期技術は農業・採鉱、都市名は 10 ずつ、旗と声は中国 |
 | `LEADER_TAIGONG_WANG`・`BOQIN`・`DUKE_OF_SHAO`・`SHU_YU`・`KANG_SHU`・`WEIZI_QI` | 諸侯の君主（太公望・伯禽・召公・唐叔虞・康叔・微子啓）。基本志向 2 つだけ。挨拶は共通の `AI_DIPLO_FIRST_CONTACT_LEADER_ZHOU_LORD_1` |
 | `LEADER_ODA_NOBUNAGA`（織田信長） | 日本の 4 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽は徳川家康の複製で、`iMaxWarRand` 50、`iLimitedWarRand` 50、`iBaseAttackOddsChange` 4、`UNITAI_ATTACK_CITY` +50 など。好きな社会制度は自由市場、嫌いな社会制度は神権政治。フレーバーは軍事 5・金 2。攻撃志向・金融志向・`TRAIT_BURNING_OF_HIEI` |

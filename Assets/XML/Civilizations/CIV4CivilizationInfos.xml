@@ -2173,7 +2173,6 @@
 				<City>TXT_KEY_CITY_NAME_AOMORI</City>
 				<City>TXT_KEY_CITY_NAME_KAMAKURO</City>
 				<City>TXT_KEY_CITY_NAME_KOCHI</City>
-				<City>TXT_KEY_CITY_NAME_NAHA</City>
 			</Cities>
 			<Buildings>
 				<Building>
@@ -7348,6 +7347,104 @@
 			<DerivativeCiv>NONE</DerivativeCiv>
 			<CivilizationSelectionSound>AS3D_CHINA_SELECT</CivilizationSelectionSound>
 			<CivilizationActionSound>AS3D_CHINA_ORDER</CivilizationActionSound>
+		</CivilizationInfo>
+		<CivilizationInfo>
+			<Type>CIVILIZATION_RYUKYU</Type>
+			<Description>TXT_KEY_CIV_RYUKYU_DESC</Description>
+			<ShortDescription>TXT_KEY_CIV_RYUKYU_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_RYUKYU_ADJECTIVE</Adjective>
+			<Civilopedia>TXT_KEY_CIV_RYUKYU_PEDIA</Civilopedia>
+			<DefaultPlayerColor>PLAYERCOLOR_ORANGE_AND_GREEN</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_KOREA</ArtDefineTag>
+			<ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType>
+			<UnitArtStyleType>UNIT_ARTSTYLE_ASIAN</UnitArtStyleType>
+			<bPlayable>1</bPlayable>
+			<bAIPlayable>1</bAIPlayable>
+			<Cities>
+				<City>TXT_KEY_CITY_NAME_SHURI</City>
+				<City>TXT_KEY_CITY_NAME_NAHA</City>
+				<City>TXT_KEY_CITY_NAME_URASOE</City>
+				<City>TXT_KEY_CITY_NAME_NAKIJIN</City>
+				<City>TXT_KEY_CITY_NAME_NAKAGUSUKU</City>
+				<City>TXT_KEY_CITY_NAME_KATSUREN</City>
+				<City>TXT_KEY_CITY_NAME_ZAKIMI</City>
+				<City>TXT_KEY_CITY_NAME_OZATO</City>
+				<City>TXT_KEY_CITY_NAME_ITOMAN</City>
+				<City>TXT_KEY_CITY_NAME_TAMAGUSUKU</City>
+				<City>TXT_KEY_CITY_NAME_NAGO</City>
+				<City>TXT_KEY_CITY_NAME_CHATAN</City>
+				<City>TXT_KEY_CITY_NAME_YOMITAN</City>
+				<City>TXT_KEY_CITY_NAME_HIRARA</City>
+				<City>TXT_KEY_CITY_NAME_ISHIGAKI</City>
+				<City>TXT_KEY_CITY_NAME_NAZE</City>
+				<City>TXT_KEY_CITY_NAME_KUMEJIMA</City>
+				<City>TXT_KEY_CITY_NAME_CHINEN</City>
+				<City>TXT_KEY_CITY_NAME_SASHIKI</City>
+				<City>TXT_KEY_CITY_NAME_KUNIGAMI</City>
+				<City>TXT_KEY_CITY_NAME_GUSHIKAWA</City>
+				<City>TXT_KEY_CITY_NAME_IEJIMA</City>
+				<City>TXT_KEY_CITY_NAME_IZENA</City>
+				<City>TXT_KEY_CITY_NAME_YORON</City>
+				<City>TXT_KEY_CITY_NAME_YONAGUNI</City>
+			</Cities>
+			<Buildings>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
+					<BuildingType>BUILDING_RYUKYU_GUSUKU</BuildingType>
+				</Building>
+			</Buildings>
+			<Units>
+				<Unit>
+					<UnitClassType>UNITCLASS_CARAVEL</UnitClassType>
+					<UnitType>UNIT_RYUKYU_TRIBUTE_SHIP</UnitType>
+				</Unit>
+			</Units>
+			<FreeUnitClasses>
+				<FreeUnitClass>
+					<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
+					<iFreeUnits>1</iFreeUnits>
+				</FreeUnitClass>
+			</FreeUnitClasses>
+			<FreeBuildingClasses>
+				<FreeBuildingClass>
+					<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+					<bFreeBuildingClass>1</bFreeBuildingClass>
+				</FreeBuildingClass>
+			</FreeBuildingClasses>
+			<FreeTechs>
+				<FreeTech>
+					<TechType>TECH_FISHING</TechType>
+					<bFreeTech>1</bFreeTech>
+				</FreeTech>
+				<FreeTech>
+					<TechType>TECH_MYSTICISM</TechType>
+					<bFreeTech>1</bFreeTech>
+				</FreeTech>
+			</FreeTechs>
+			<DisableTechs/>
+			<InitialCivics>
+				<CivicType>CIVIC_DESPOTISM</CivicType>
+				<CivicType>CIVIC_BARBARISM</CivicType>
+				<CivicType>CIVIC_TRIBALISM</CivicType>
+				<CivicType>CIVIC_DECENTRALIZATION</CivicType>
+				<CivicType>CIVIC_PAGANISM</CivicType>
+			</InitialCivics>
+			<Leaders>
+				<Leader>
+					<LeaderName>LEADER_SHO_SHIN</LeaderName>
+					<bLeaderAvailability>1</bLeaderAvailability>
+				</Leader>
+			</Leaders>
+			<Traits>
+				<Trait>
+					<TraitType>TRAIT_BRIDGE_OF_NATIONS</TraitType>
+					<bTrait>1</bTrait>
+				</Trait>
+			</Traits>
+			<iStartBiasCoastal>100</iStartBiasCoastal>
+			<DerivativeCiv>NONE</DerivativeCiv>
+			<CivilizationSelectionSound>AS3D_JAPAN_SELECT</CivilizationSelectionSound>
+			<CivilizationActionSound>AS3D_JAPAN_ORDER</CivilizationActionSound>
 		</CivilizationInfo>
 	</CivilizationInfos>
 </Civ4CivilizationInfos>

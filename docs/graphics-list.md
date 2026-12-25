@@ -1101,3 +1101,28 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | PtolemyIII_Angry | 同じ絵で、笑みを消し、巻物を引き寄せている | 構図は変えない |
 | 諸侯の一枚絵 | oil painting portrait of a feudal lord of the early Zhou dynasty around 1040 BC, robe crossed at the chest, topknot with a small bronze cap | 6 人を見分ける持ち物: 太公望は釣り竿（白髪の老人）、伯禽は竹簡、召公は甘棠の枝、唐叔虞は桐の葉（若者）、康叔は青銅の斧、微子啓は殷の白い衣と青銅の酒器 |
 | 6 国の旗・文明のボタン | ancient Chinese bronze inscription character on a plain field | 国の名の一字（斉・魯・燕・晋・衛・宋）を金文風の太い線で。旗は白い図柄だけを残す。64 px でも読めるように、字の形は単純にする |
+
+## AS. 琉球（2026-12-25。未依頼）
+
+`civ-design` の文明琉球（指導者尚真王）の分。仕様と作り方は J・K と同じ。画像は `art-src/ryukyu/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/ryukyu/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| ShoShin_Happy.dds / ShoShin_Angry.dds（指導者の一枚絵、2 枚） | `art-src/ryukyu/handoff/Art/LeaderHeads/ShoShin/` | 始皇帝（3D） | G の国王と同じ形式と手順 |
+| LEADER_SHO_SHIN（ボタン） | `Buttons/LeaderHeads/` | 始皇帝 | 縦に縮める前の一枚絵から作る |
+| FlagDECAL_Ryukyu.dds（旗） | `art-src/ryukyu/handoff/Art/Interface/TeamColor/` | 朝鮮 | 128×128、DXT5、ミップマップ 3 |
+| CIVILIZATION_RYUKYU（文明のボタン） | `Buttons/Civilizations/` | 朝鮮 | 旗の図柄から |
+| UNIT_RYUKYU_TRIBUTE_SHIP（進貢船） | `Buttons/Units/` | キャラベル船のボタン | 共通（ボタン）。3D はキャラベル船のまま |
+| BUILDING_RYUKYU_GUSUKU（グスク） | `Buttons/Buildings/` | 城のボタン | 共通（ボタン） |
+
+旗ができたら、新しい `ART_DEF_CIVILIZATION_RYUKYU` が要る。
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| ShoShin の一枚絵 | oil painting portrait of King Sho Shin of Ryukyu around 1500, calm man in his thirties with a thin moustache and a small beard, black Ming style crown with rows of coloured beads and a golden hairpin, red silk robe with golden dragons and a jade belt, half body, background of a red wooden palace hall above curved limestone walls and a blue bay with junks | 始皇帝・王建と見分けられるように、赤い宮殿と青い海を背景にする |
+| ShoShin_Angry | 同じ絵で、眉を寄せ、口を結んでいる | 構図は変えない |
+| 旗・文明のボタン | the crest of the Ryukyu royal house, three comma shapes swirling to the left inside a circle, simple flat emblem | 旗は白い図柄だけを残す。朝鮮の旗と見分けられるように、巴を 3 つはっきり描く |
+| UNIT_RYUKYU_TRIBUTE_SHIP | a Ryukyuan tribute junk with a high stern, a flat bow, a large painted eye on the side, ribbed sails and many long flags, side view on a blue sea | キャラベル船と見分けられるように、舷側の目と、桟の入った帆を大きく描く |
+| BUILDING_RYUKYU_GUSUKU | an Okinawan gusuku castle on a green hill, long curved walls of pale limestone with a small arched gate, no towers, sea behind, seen from above at an angle | 西洋の城と見分けられるように、塔を描かず、曲がった石垣を大きく描く |

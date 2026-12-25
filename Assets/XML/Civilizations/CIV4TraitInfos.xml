@@ -7028,5 +7028,32 @@
 				<iMaxPerTurn>1</iMaxPerTurn>
 			</TechShare>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_BRIDGE_OF_NATIONS</Type>
+			<Description>TXT_KEY_TRAIT_BRIDGE_OF_NATIONS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_BRIDGE_OF_NATIONS_SHORT</ShortDescription>
+			<bHumanCanBeVassal>1</bHumanCanBeVassal>
+			<MultipleMasters>
+				<TechType>TECH_WRITING</TechType>
+				<iTradeCommercePercent>25</iTradeCommercePercent>
+				<bNoUnhappiness>1</bNoUnhappiness>
+				<iHappiness>1</iHappiness>
+				<iHealth>1</iHealth>
+			</MultipleMasters>
+			<iTributeDemandTurns>20</iTributeDemandTurns>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_AJI_OF_SHURI</Type>
+			<Description>TXT_KEY_TRAIT_AJI_OF_SHURI</Description>
+			<ShortDescription>TXT_KEY_TRAIT_AJI_OF_SHURI_SHORT</ShortDescription>
+			<CapitalBuildingEffects>
+				<CapitalBuildingEffect>
+					<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
+					<iFreeSpecialist>1</iFreeSpecialist>
+					<iHappiness>1</iHappiness>
+					<iHealth>1</iHealth>
+				</CapitalBuildingEffect>
+			</CapitalBuildingEffects>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>
