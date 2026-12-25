@@ -926,3 +926,23 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | Basil_II の一枚絵 | oil painting portrait of the Byzantine emperor Basil II around 1015, stern man in his fifties with bright blue eyes, round face and thick grey beard, plain gold lamellar armor over a dark purple tunic, simple closed crown with hanging pearls, one hand on a spear, half body, background of a mountain frontier with a stone fort among fields | ユスティニアヌス1世（宝石の多い礼服）と見分けられるように、質素な武人の姿にする。ヴェネツィアの写本の詩篇の肖像を手がかりにする |
 | Basil_II_Angry | 同じ絵で、眉を寄せ、槍を強く握っている | 構図は変えない |
 | BUILD_THEME_FORT | a small square Byzantine stone fort with banded brick walls and a beacon fire on its tower, wheat fields right up to the walls | 要塞のボタンと見分けられるように、畑とのろしの火を描く |
+
+## AK. イツコアトルとチナンパ（2026-12-25。未依頼）
+
+`civ-design` の分。仕様と作り方は J・K と同じ。`<名前>` は `itzcoatl`。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Itzcoatl_Happy.dds / Itzcoatl_Angry.dds（指導者の一枚絵、2 枚） | `art-src/itzcoatl/handoff/Art/LeaderHeads/Itzcoatl/` | モンテスマ（3D） | G の国王と同じ形式と手順 |
+| LEADER_ITZCOATL（ボタン） | `Buttons/LeaderHeads/` | モンテスマ | 縦に縮める前の一枚絵から作る |
+| BUILD_CHINAMPA（チナンパの建設。施設のボタンにも使う） | `Buttons/Builds/` | 農場の建設 | 共通（ボタン） |
+
+チナンパの 3D は漁船のまま（湖の上に畑を置くモデルは、ゲームで見てから考える）。
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| Itzcoatl の一枚絵 | oil painting portrait of Itzcoatl, ruler of Tenochtitlan around 1435, lean man in his fifties with a calm sharp gaze, turquoise pointed diadem, jade ear ornaments, cloak of woven cotton with a serpent pattern fully covering the chest, half body, background of an island city with white temples on a wide lake and long green field beds with canoes between them | モンテスマ（羽根の大きな頭飾り）と見分けられるようにする |
+| Itzcoatl_Angry | 同じ絵で、眉を寄せ、口を固く結んでいる | 構図は変えない |
+| BUILD_CHINAMPA | a long rectangular bed of maize and flowers standing just above a shallow lake, held by a woven fence and willow trees, a small canoe beside it | 農場のボタンと見分けられるように、周りを水にする |

@@ -1,6 +1,6 @@
 # Civilizations and leaders
 
-Trait Workshop: Civilizations adds **11 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans and the Hittites) and 28 leaders to the 34 civilizations of BtS. It gives each of the 45 civilizations a **civilization trait** (two for Germany and Japan) and each of the 80 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
+Trait Workshop: Civilizations adds **11 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans and the Hittites) and 29 leaders to the 34 civilizations of BtS. It gives each of the 45 civilizations a **civilization trait** (two for Germany and Japan) and each of the 81 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
 
 - The help texts in the game (the screen where you choose the civilization and the leader, the Civilopedia, the text of the flag) have the exact numbers. Here are only the main points. The numbers may change with balance updates.
 - The game options No Civilization Traits and No Leader Traits turn off the civilization traits or the unique traits of the leaders (`misc.md`).
@@ -16,7 +16,7 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 |---|---|---|
 | [America](#america) | **Declaration of Independence**<br>The only civilization that starts as a colony. Choosing when to break free gives an opening that no other civilization has. | Washington: Minutemen<br>Roosevelt: Arsenal of Democracy<br>Lincoln: Emancipation<br>Kennedy: New Frontier |
 | [Arabia](#arabia) | **Last Prophet**<br>The prophet who comes last. Even if you lose the race for religions, the last one is yours, so you need not rush. | Saladin: Coexistence<br>Harun al-Rashid: One Thousand and One Nights |
-| [Aztec](#aztec) | **Human Sacrifice**<br>Workers used up like small great people. Fast terraforming and an economy that turns people into resources. | Montezuma: Flower War |
+| [Aztec](#aztec) | **Human Sacrifice**<br>Workers used up like small great people. Fast terraforming and an economy that turns people into resources. | Montezuma: Flower War<br>Itzcoatl (v3): City on the Lake |
 | [Babylon](#babylon) | **Astronomical Diaries**<br>A science civilization that piles up records. The earlier a library is built, the more research it gives as the eras pass. | Hammurabi: Law Code |
 | [Byzantium](#byzantium) | **Taxis**<br>The buildings of faith are the strength of the army. The more religious buildings, the stronger the troops. | Justinian I: Hagia Sophia<br>Basil II (v3): Theme System |
 | [Carthage](#carthage) | **Mercenaries**<br>A merchant state that buys its army. The treasury turns into ready troops with experience. | Hannibal: Crossing the Alps, Italian Campaign<br>Dido (v3): Oxhide |
@@ -101,12 +101,16 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 ## Aztec
 
 **Civilization trait: Human Sacrifice** (`TRAIT_HUMAN_SACRIFICE`)
-- Effect: the worker is replaced by the unique unit Macehualli, which finishes its jobs at once (forced labor). A Macehualli can be sacrificed in a city to hurry production, to make culture, or for gold in a foreign city.
+- Effect: the worker is replaced by the unique unit Macehualli, which finishes its jobs at once (forced labor). A Macehualli can be sacrificed in a city to hurry production, to make culture, or for gold in a foreign city. The start position tends to be near a lake (v3).
 - In short: workers used up like small great people. Fast terraforming and an economy that turns people into resources.
 
 **Montezuma** (Aggressive, Spiritual): **Flower War** (`TRAIT_FLOWER_WAR`)
 - Effect: a land unit that defeats an enemy captures it as a worker with a 25% chance.
 - In short: war is a source of labor. The captives work in place of the Macehualli, so the battlefield feeds the Aztec economy.
+
+**Itzcoatl** (Imperialistic, Creative; v3): **City on the Lake** (`TRAIT_LAKE_CAPITAL`)
+- Effect: citizens can work water tiles from the start, without Fishing. +1 food and +1 production on lake tiles. With Construction, workers can build the unique improvement Chinampa on lakes only (+1 food, +1 production, and land units can walk on it).
+- In short: a king who turns lakes into fields and roads. The Macehualli fill a lake from the shore at once, and a city beside it grows on tiles of 4 food and 2 production. Everything depends on holding land with lakes.
 
 ## Babylon
 

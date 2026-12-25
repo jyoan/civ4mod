@@ -36,7 +36,8 @@
 | `FreePromotionSets` + `bNoDamagePenalty` の昇進 | 日本の武士道（2026-12-24 から白兵と火器だけ） |
 | `bMilitaryFoodProduction`（余った食料も軍事ユニットの生産に入る）、`iFreeUnitsPopulationPercent` | 日本の石高制（2026-12-24） |
 | `bInlandCanals`（2026-11-28 から中立地帯・他国の領土の要塞も） | メフメド２世 |
-| `Water/LakeYieldChanges`、`Water/LakeYieldChangesPerEra` | アステカ |
+| `Water/LakeYieldChanges`、`Abilities/bWaterWork`、施設の `bRequiresLake`・`bMakesPassable`（湖の上） | イツコアトル |
+| 文明の `iStartBiasLake`（開始位置の湖の好み） | アステカ |
 | `Enslavement/iChance` の昇進 | モンテスマ |
 | `GoldenAge/iAnarchyPercent`、昇進の `ConditionalCombat/iAnarchy` | フランス |
 | `Movement/bRiverNavigation`・`Movement/bFreeEmbark` の昇進 | ヴァイキング |
@@ -179,6 +180,7 @@
 | メフメド２世 | 艦隊の山越え: 艦船が、水に面していない要塞・都市にも入れる。どこの領土でもない要塞と、入れる他国の領土（相互通行か戦争中）の要塞にも入れる（2026-11-28） | `bInlandCanals` | 実装済み `TRAIT_OVERLAND_FLEET` |
 | アステカ（文明） | テノチティトラン: 湖のタイルの産出が増える。時代が 1 つ進むごとに湖の商業 +1（2026-11-19 に追加） | `Water/LakeYieldChanges`、`Water/LakeYieldChangesPerEra` | 実装済み `TRAIT_CHINAMPA` |
 | モンテスマ | 花の戦争: 倒した敵を捕虜（労働者）にする | 昇進の `Enslavement/iChance` | 実装済み `TRAIT_FLOWER_WAR` |
+| イツコアトル（アステカの 2 人目。2026-12-25 に追加） | 湖上の都（短縮名「湖都」）: 最初から水上のタイルを使える。湖の食料 +1・生産 +1。建築学で固有の施設「チナンパ」（湖だけ。食料 +1・生産 +1、上を歩ける） | `Abilities/bWaterWork`、`Water/LakeYieldChanges`、作業の `PrereqOrTraits`、施設の `bRequiresLake`・`bMakesPassable` | 実装済み、ゲームで未確認 `TRAIT_LAKE_CAPITAL` |
 | フランス（文明） | 革命: 無政府期間が明けると黄金期。無政府期間中は全ユニットの戦闘力が上がる | `GoldenAge/iAnarchyPercent`、`FreePromotionSets`（`bFreePromotionAllUnitCombats`）で昇進 `PROMOTION_REVOLUTIONARY_FERVOR`（`ConditionalCombat/iAnarchy` 25。2026-11-29 に条件付きの志向から移した） | 実装済み `TRAIT_REVOLUTION` |
 | ヴァイキング（文明） | 作業船・ガレー船・三段櫂船・キャラベル船・ガレオン船・私掠船が川を進める（2026-11-28 から、川の陸のタイルにいる陸のユニットを攻撃・捕獲できる）。乗船・下船で移動力を余分に使わない。2026-12-13 から、艦船が沈むと積み荷が 3 タイル以内の陸（航空機は自分か味方の都市）に漂着する。外洋で沈んだときは漂着しない | `FreePromotionSets` で、`Movement/bRiverNavigation`・`Movement/bRiverAttack` の昇進を作業船・ガレー船・三段櫂船・キャラベル船・ガレオン船・私掠船に、`Movement/bFreeEmbark` の昇進を陸上ユニットに、`Shipwreck`（`iRange` 3、`DeadlyTerrains` は外洋、体力は変えない）の昇進「難破の心得」（`PROMOTION_SHIPWRECK_LORE`）を全部の艦船に配る | 実装済み `TRAIT_LONGSHIP` |
 | ラグナル | 略奪で移動力を使わない。略奪するとユニットが回復する。自分のチームの領土の外で施設を略奪すると経験値 +3（2026-11-28） | `FreePromotionSets` で、`Pillage/bNoMoveCost`・`Pillage/iHealPercent`・`Pillage/iExperience` の昇進を陸上の戦闘ユニットに配る | 実装済み `TRAIT_RAIDING` |
@@ -265,6 +267,7 @@
 | オスマン（文明） | デヴシルメ: 都市を征服すると、その都市で徴兵できるユニットが 1 体と、その都市の国教以外の宗教 1 つにつき 1 体加わる（国教がなければすべての宗教を数える。2026-11-28） | `PyOnCityAcquired`（`createConscripts`・`countCityReligions`） | 実装済み `TRAIT_DEVSHIRME` |
 | ギリシャ（文明） | アゴラ: 専門家 1 人につき、科学者 研究 +1、商人 金 +1、技術者 生産 +1、芸術家 文化 +1、スパイ 諜報 +1、聖職者 商業 +1。定住した偉人はそれぞれ 2 倍 | `SpecialistYieldChanges`、`SpecialistCommerceChanges` | 実装済み `TRAIT_AGORA` |
 | カルタゴ・イギリス・ヴァイキング・日本・ポルトガル・オランダ・スペイン（文明） | 開始位置のバイアス: 沿岸 +100%（2026-11-28 にヴァイキング・日本・ポルトガル・オランダ・スペインを足した） | 文明の `iStartBiasCoastal` | 実装済み、ゲームで確認済み |
+| アステカ（文明。2026-12-25） | 開始位置のバイアス: 都市圏の湖 1 タイルごとに +30% | `iStartBiasLake` | 実装済み、ゲームで未確認 |
 | シュメール（文明） | 両河の間: タイルの川の辺 1 本につき商業 +1、3 本で食料 +1。開始位置のバイアス 川沿い +100%（文明に直接） | `Water/RiverEdgeYieldPercents`（商業 100・食料 34）、文明の `iStartBiasRiver` | 実装済み `TRAIT_MESOPOTAMIA`（バイアスはゲームで確認済み） |
 | アレクサンドロス | コスモポリタニズム（2026-12-24 に「オリエンタリズム」から改名。短縮名「世界市民」）: 都市を征服すると、奪った相手の文明の固有ユニット・固有建造物を学ぶ（自分の固有がない種類だけ。同じ種類は後に学んだものに替わる）。既存の建物も建て替え（立地の条件は見ない）、作りかけのハンマーも引き継ぐ。今いるユニットはそのまま。ギリシャのファランクス・オデオンは替わらない | `Conquest/bLearnUniqueUnits`、`Conquest/bLearnUniqueBuildings` | 実装済み、ゲームで確認済み `TRAIT_ORIENTALISM` |
 | イギリス（文明） | 日の沈まぬ帝国: 海外（首都と別の地域）で戦うユニットの戦闘力 +15%。艦船の移動力 +1。艦船の生産 +25%、艦船に戦闘術Ⅰ（2026-11-28。作業船は兵科がないので対象外） | 昇進の `ConditionalCombat/iOverseas`（全戦闘ユニット）、BtS の昇進の `iMovesChange`（海洋）、`UnitCombatProductionModifiers`（海洋）、`FreePromotionSets`（`PROMOTION_COMBAT1`） | 実装済み、ゲームで確認済み `TRAIT_SUN_NEVER_SETS` |
@@ -1240,6 +1243,22 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 強さを変えるところ: `TRAIT_HALL_OF_WORTHIES` の `iGreatPeoplePoints`、`TRAIT_HUNMINJEONGEUM` の `iCommerce`（20 = 0.2）、`TRAIT_OXHIDE` の `iNonMilitaryProductionModifier`・`NewCityCultureLevel`、`IMPROVEMENT_THEME_FORT` の `iRangeDefenseModifier`・`iHealRateChange`・`Yields`・`iMaxPerCity`・`iAIWeight`
 - 画像は仮のもの（`docs/graphics-list.md` の AJ）。ディードーはハトシェプストの 3D で、音楽はハンニバル
 
+#### イツコアトルとチナンパ（2026-12-25 に決定。数値は仮）
+
+- ユーザーの案。ポルダーの仕組み（水の上の `bMakesPassable`）を、アステカの 2 人目の指導者に使った
+- 産出（ユーザーが決めた数値）: 志向で湖の食料 +1・生産 +1、チナンパでさらに食料 +1・生産 +1。湖のタイルは合計で食料 4・生産 2・商業 2
+- 漁業の「水上のタイルを使える」は、湖だけでなく海も（今あるタグが両方いっしょのため）
+- 強制労働（`bForcedLabor`）はどの作業にも効くので、チナンパもすぐに完成し、残りの日数だけマセワリが動けなくなる。岸から順に、湖の真ん中まで造れる
+- 次は、案になかったので Claude が決めた点（ユーザーの確認待ち）:
+  - 志向の名前「湖上の都」（前の文明の志向 `TRAIT_CHINAMPA` が「チナンパ」の名前を持ち、データが残っているので分けた）
+  - 開始位置のバイアスは湖 1 タイルごとに +30%（湖 3〜4 タイルで、ほかの文明の沿岸 +100% と同じくらい）
+  - 作業時間は農場と同じ（500）
+  - AI の性格: モンテスマの複製から穏やかにした（`iMaxWarRand` 100）。三都市同盟から、防衛協定と永久同盟を申し込みやすく、受けやすい。労働者と開拓者を多めに作る。好きな社会制度は封建制度（貢ぎ物で従わせた）
+- 前の `TRAIT_CHINAMPA`（時代ごとの湖の商業 +1）は使わない。データは残す
+- 基本志向の組（帝国主義・創造）は、エカチェリーナ2世と同じ
+- 強さを変えるところ: `TRAIT_LAKE_CAPITAL` の `LakeYieldChanges`、`IMPROVEMENT_CHINAMPA` の `YieldChanges`、`BUILD_CHINAMPA` の `iTime`、アステカの `iStartBiasLake`
+- 画像は仮のもの（`docs/graphics-list.md` の AK）。チナンパの見た目は漁船
+
 #### 指導者の好き嫌い（2026-12-25 に決定。数値は仮）
 
 - `DislikedCivics`・`BonusPreferences` の最初の使い手。AI が操作するときの性格だけで、人間が選んだときの遊び方は変わらない。史実の根拠がはっきりしている 11 人に付けた（相手はユーザーに見せた例をもとに Claude が選んだ）
@@ -1451,6 +1470,9 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `LEADER_BASIL_II`（バシレイオス2世） | ビザンチンの 2 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽はユスティニアヌス1世の複製。好きな社会制度は官僚制、宗教はキリスト教。フレーバーは軍事 5・金 2。攻撃志向・組織志向・`TRAIT_THEMATA` |
 | `TRAIT_THEMATA`（テマ制、短縮名「テマ」） | バシレイオス2世の志向。中身はなく、`BUILD_THEME_FORT` の `PrereqOrTraits` の対象（説明文は固有の施設の行が出る） |
 | `IMPROVEMENT_THEME_FORT`・`BUILD_THEME_FORT`（テマの砦） | 要塞とその建設の複製。施設は `ReplacedImprovement`、`AdjacentImprovementYieldChanges`（農場 1 つにつき商業 +1）、`iMaxPerCity` 1、`iRange` 2、`iHealRateChange` 10、`iRangeDefenseModifier` 25、`iPlotVisibilityChange` 1、`iAIWeight` 200。作業は `ReplacedBuild` が要塞で、時間と前提技術（数学）は同じ。3D とボタンは要塞 |
+| `LEADER_ITZCOATL`（イツコアトル） | アステカの 2 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽はモンテスマの複製。好きな社会制度は封建制度。フレーバーは成長 5・軍事 2。帝国主義志向・創造志向・`TRAIT_LAKE_CAPITAL` |
+| `TRAIT_LAKE_CAPITAL`（湖上の都、短縮名「湖都」） | イツコアトルの志向。`Water/LakeYieldChanges` 食料 1・生産 1、`Abilities/bWaterWork`。`BUILD_CHINAMPA` の `PrereqOrTraits` の対象。説明文は自動 |
+| `IMPROVEMENT_CHINAMPA`・`BUILD_CHINAMPA`（チナンパ） | 施設は検証用施設（湖）の複製で、食料 1・生産 1、`bWater`・`bRequiresLake`・`bMakesPassable`。作業は農場の建設の複製で、前提技術は建築学（`TECH_CONSTRUCTION`）、`UnitsFromBuild` が農場の建設。3D は漁船、ボタンは農場の建設 |
 
 ## 確認の記録
 

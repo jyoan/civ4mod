@@ -48,7 +48,7 @@ A trait (`TraitInfo` in `CIV4TraitInfos.xml`) is the main place for new effects.
 
 | Chapter | Contents |
 |---|---|
-| [civilizations.md](civilizations.md) | The traits of the 45 civilizations and 80 leaders (11 new civilizations included) of Trait Workshop: Civilizations: the effect of each, and what makes it attractive and different. |
+| [civilizations.md](civilizations.md) | The traits of the 45 civilizations and 81 leaders (11 new civilizations included) of Trait Workshop: Civilizations: the effect of each, and what makes it attractive and different. |
 
 ### The mod as a whole
 

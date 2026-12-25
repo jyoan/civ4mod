@@ -6486,5 +6486,20 @@
 			<Description>TXT_KEY_TRAIT_THEMATA</Description>
 			<ShortDescription>TXT_KEY_TRAIT_THEMATA_SHORT</ShortDescription>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_LAKE_CAPITAL</Type>
+			<Description>TXT_KEY_TRAIT_LAKE_CAPITAL</Description>
+			<ShortDescription>TXT_KEY_TRAIT_LAKE_CAPITAL_SHORT</ShortDescription>
+			<Water>
+				<LakeYieldChanges>
+					<iYield>1</iYield>
+					<iYield>1</iYield>
+					<iYield>0</iYield>
+				</LakeYieldChanges>
+			</Water>
+			<Abilities>
+				<bWaterWork>1</bWaterWork>
+			</Abilities>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

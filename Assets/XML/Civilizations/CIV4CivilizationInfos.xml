@@ -363,6 +363,10 @@
 					<LeaderName>LEADER_MONTEZUMA</LeaderName>
 					<bLeaderAvailability>1</bLeaderAvailability>
 				</Leader>
+				<Leader>
+					<LeaderName>LEADER_ITZCOATL</LeaderName>
+					<bLeaderAvailability>1</bLeaderAvailability>
+				</Leader>
 			</Leaders>
 			<Traits>
 				<Trait>
@@ -370,6 +374,7 @@
 					<bTrait>1</bTrait>
 				</Trait>
 			</Traits>
+			<iStartBiasLake>30</iStartBiasLake>
 			<DerivativeCiv>CIVILIZATION_AMERICA</DerivativeCiv>
 			<CivilizationSelectionSound>AS3D_AZTEC_SELECT</CivilizationSelectionSound>
 			<CivilizationActionSound>AS3D_AZTEC_ORDER</CivilizationActionSound>
