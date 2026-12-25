@@ -77,6 +77,7 @@ void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 	int iI;
 
 	m_iPeaceAngerTimes100 = 0;
+	m_bTakingSurrenderedCity = false;	// added by Trait Workshop: Siege of the traits, not saved
 	m_eExcommunicationReligion = NO_RELIGION;	// added by Trait Workshop
 	m_iExcommunicationUnhappiness = 0;
 	m_iExcommunicationAttitude = 0;
@@ -727,6 +728,8 @@ void CvCity::resetTraitWorkshop(bool bConstructorCall)
 	m_iSharedFood = 0;	// added by Trait Workshop: FoodSharing of the traits
 	m_bSharedFoodFixed = false;
 	m_bSharedFoodWanted = false;
+	m_eBesieger = NO_PLAYER;	// added by Trait Workshop: Siege of the traits
+	m_iSiegeTurns = 0;
 	m_iCultureRange = NO_CULTURELEVEL;
 	m_eHurriedUnit = NO_UNIT;
 	m_eHurriedUnitHurry = NO_HURRY;
@@ -772,7 +775,7 @@ void CvCity::uninitTraitWorkshop()
 
 void CvCity::writeTraitWorkshop(FDataStreamBase* pStream)
 {
-	uint uiFlag = 6;	// 6: the players that gave the city away, 5: FoodSharing of the traits, 4: ProductionTransfer of the processes, 3: the fresh water of the CityEffects, 2: the counts of the Actions of the buildings
+	uint uiFlag = 7;	// 7: Siege of the traits, 6: the players that gave the city away, 5: FoodSharing of the traits, 4: ProductionTransfer of the processes, 3: the fresh water of the CityEffects, 2: the counts of the Actions of the buildings
 	pStream->Write(uiFlag);		// flag of the block
 
 	// City plot radius: the radius and the plots after the 21 of BtS
@@ -816,6 +819,10 @@ void CvCity::writeTraitWorkshop(FDataStreamBase* pStream)
 
 	// The players that gave the city away, for JustWar of the traits (uiFlag 6)
 	pStream->Write(MAX_PLAYERS, m_abCededBy);
+
+	// Siege of the traits (uiFlag 7)
+	pStream->Write(m_eBesieger);
+	pStream->Write(m_iSiegeTurns);
 }
 
 void CvCity::readTraitWorkshop(FDataStreamBase* pStream)
@@ -878,6 +885,13 @@ void CvCity::readTraitWorkshop(FDataStreamBase* pStream)
 	if (uiFlag > 5)
 	{
 		pStream->Read(MAX_PLAYERS, m_abCededBy);
+	}
+
+	// Siege of the traits
+	if (uiFlag > 6)
+	{
+		pStream->Read((int*)&m_eBesieger);
+		pStream->Read(&m_iSiegeTurns);
 	}
 
 	// Not saved: the wonder in production when the game was saved counts as announced
@@ -1024,11 +1038,13 @@ void CvPlot::resetTraitWorkshop()
 	m_iAqueductCount = 0;	// added by Trait Workshop
 	m_iFreshWaterAqueductCount = 0;	// added by Trait Workshop
 	m_iLabyrinthWalls = 0;	// added by Trait Workshop
+	m_eOccupier = NO_PLAYER;	// added by Trait Workshop
+	m_iOccupationTurns = 0;	// added by Trait Workshop
 }
 
 void CvPlot::writeTraitWorkshop(FDataStreamBase* pStream)
 {
-	uint uiFlag = 1;
+	uint uiFlag = 2;
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Transform of the improvements; Water/LongAqueduct of the traits; the walls of the labyrinth
@@ -1036,6 +1052,10 @@ void CvPlot::writeTraitWorkshop(FDataStreamBase* pStream)
 	pStream->Write(m_iAqueductCount);
 	pStream->Write(m_iFreshWaterAqueductCount);
 	pStream->Write(m_iLabyrinthWalls);
+
+	// Borders/Occupation of the traits
+	pStream->Write(m_eOccupier);
+	pStream->Write(m_iOccupationTurns);
 }
 
 void CvPlot::readTraitWorkshop(FDataStreamBase* pStream)
@@ -1048,6 +1068,13 @@ void CvPlot::readTraitWorkshop(FDataStreamBase* pStream)
 	pStream->Read(&m_iAqueductCount);
 	pStream->Read(&m_iFreshWaterAqueductCount);
 	pStream->Read(&m_iLabyrinthWalls);
+
+	// Borders/Occupation of the traits
+	if (uiFlag > 1)
+	{
+		pStream->Read((int*)&m_eOccupier);
+		pStream->Read(&m_iOccupationTurns);
+	}
 }
 
 

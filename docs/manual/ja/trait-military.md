@@ -255,6 +255,36 @@
 </Borders>
 ```
 
+### TraitInfo/Siege（v3）
+
+敵の都市を囲み、飢えさせて開城させる。都市の周囲 8 タイルを軍と船でふさぐと、包囲になる。
+
+| タグ | 省略時 | 意味 |
+|---|---|---|
+| `iMaxGap` | 1 | 続けて空いていてよいタイルの数。1 なら、平地の都市は 1 つおきに 4 タイルをふさげば足りる。0 なら、8 タイルすべて。 |
+| `iFoodPercent` | 0 | 包囲された都市に入る食料（%）。0 なら、まったく入らない。 |
+| `iSurrenderTurns` | 5 | 食料が尽きてから開城するまでのターン数。ゲーム速度で伸び縮みする。0 なら、開城しない。 |
+| `iGarrisonDamage` | 10 | 食料が尽きたあと、守備隊が毎ターン失う HP（最大 HP の %）。 |
+| `iGarrisonDamageLimit` | 90 | 守備隊のダメージの上限（最大 HP の %）。100 なら、飢えで死ぬこともある。 |
+
+- ふさがれたタイルになるのは、都市の持ち主と戦争中のユニット（味方の文明のものも）がいるタイル、船が海上封鎖している海、山などの通行不能のタイル、湖、地図の端。海のタイルは船でふさぐ。
+- 囲む側の陸の戦闘ユニットが、少なくとも 1 体は要る。
+- 包囲された都市は、都市のタイルでしか働けず、中のユニットは回復しない。食料が尽きると、人口が毎ターン 1 減る。
+- 開城すると、守備隊は解散する。都市は征服したことになるが、残った人口と建造物は減らない。周囲で一番強いユニットが入城する。
+- 囲みに `iMaxGap` を超える穴が開くと包囲が解け、ターン数は 0 に戻る。都市の持ち主は、自分のターンのうちに破ればよい。
+- 都市にマウスを重ねると、包囲している文明と、開城までのターン数が出る。志向を持つプレイヤーには、戦争中の敵の都市に、あといくつ空いているかも出る。
+- 複数の志向が持つときは、一番早く開城する志向の値をまとめて使う。
+- **AI:** 志向を持つ AI は、強攻できない都市の周囲に軍を分けて待つ。包囲された AI は、守備隊が打って出る。
+- Python: `CvTraitInfo.isSiege()`、`getSiegeMaxGap()`、`getSiegeFoodPercent()`、`getSiegeSurrenderTurns()`、`getSiegeGarrisonDamage()`、`getSiegeGarrisonDamageLimit()`、`CyCity.getBesieger()`（なければ -1）、`CyCity.getSiegeTurns()`、`CyCity.getSiegeTurnsLeft()`（開城しないなら -1）、`CyCity.getSiegeGap()`。
+
+```xml
+<Siege>
+	<iMaxGap>1</iMaxGap>
+	<iSurrenderTurns>5</iSurrenderTurns>
+	<iGarrisonDamage>10</iGarrisonDamage>
+</Siege>
+```
+
 ### TraitInfo/iEnemyWarWearinessModifier
 
 - 同じ名前の建物のタグと同じ。

@@ -153,6 +153,35 @@
 - 説明文: `bStackUniques` があると `TXT_KEY_TRAIT_STACK_UNIQUE_UNITS` / `_BUILDINGS`、`bLearnFromVassals` は `TXT_KEY_TRAIT_LEARN_FROM_VASSALS`。メッセージは征服と同じ。
 - Python は `CyPlayer.isLearnFromVassals()`・`isStackUniques()`・`getNumTrainableUnits()`・`getTrainableUnit(i)`・`getNumConstructableBuildings()`・`getConstructableBuilding(i)` と、`CvTraitInfo.isLearnFromVassals()`・`isStackUniques()`
 
+## `TraitInfo/Siege`（`iMaxGap`・`iFoodPercent`・`iSurrenderTurns`・`iGarrisonDamage`・`iGarrisonDamageLimit`）
+
+- ファイル: `CIV4TraitInfos.xml`（`Borders` の後）
+- 2026-12-25（ゲーム内は未確認）。コードは `CvSiege.cpp`。使う文明は未定（アッシリアの案）。
+- 包囲の条件: 敵の都市の周囲 8 タイルで、ふさがれていないタイルが続けて `iMaxGap` 以下で、志向を持つプレイヤーの陸の戦闘ユニット（`CvUnit::canOccupyLand`）が 1 体以上そこにいる。平地の内陸の都市なら、省略時の 1 で最少 4 タイル。
+- ふさがれたタイル（`CvCity::getSiegeClosedPlots`）:
+  - 都市の持ち主と交戦中のユニットがいる（どの文明でもよい。海のタイルは船）。守れないユニット・姿の見えないユニットは数えない（`CvUnit::canSiege`）。
+  - 船が海上封鎖している水のタイル。
+  - 通行不能（山など）、湖、地図の端。
+- 何人かが包囲しているときは、志向を持つ中で、周囲の陸の戦闘ユニットが一番多いプレイヤーのもの。
+- 包囲された都市:
+  - 都市のタイルでしか働けない（`CvCity::canWork`）。残りの市民は専門家になる。
+  - 入る食料は `iFoodPercent` %（省略時 0。`CvCity::getFoodIncome`）。`FoodSharing` の分配からも外れる。反乱や無政府の間も食料を食べる。
+  - 中のユニットは回復しない（`CvUnit::healRate`）。
+  - 食料が尽きると、BtS と同じく人口が毎ターン 1 減る（1 まで）。加えて、守備隊が毎ターン最大 HP の `iGarrisonDamage` %（省略時 10）を失う。`iGarrisonDamageLimit` %（省略時 90）を超えるダメージにはならない。100 なら死ぬこともある。
+  - 食料が尽きたまま `iSurrenderTurns` ターン（省略時 5。ゲーム速度の `iGrowthPercent` で伸縮）たつと開城する。0 なら開城しない。
+- 開城（`CvPlayer::takeSurrenderedCity`）: 中の敵の戦闘ユニットは解散、労働者などは捕獲。都市は征服として手に入る（`Conquest` のタグ・Python のフック・`Actions` の征服も動く）が、人口は減らず、建造物は全部残る（征服で残らない宮殿などの `bNeverCapture` を除く）。周囲で一番強いユニットが入城する。反乱の期間と、略奪した金は征服と同じ。
+- 判定は 1 ターンに 2 回。都市の持ち主のターンの終わり（成長の前。`CvCity::doTurn`）と、全員が動いたあと（`CvGame::doSieges`。開城はここだけ）。持ち主は自分のターンに囲みを破れば間に合い、囲む側は自分のターンに離れると解ける。
+- 囲みが解けると、ターン数は 0 に戻る。
+- 複数の志向: 一番早く開城する志向の値を、まとめて使う（`CvPlayer::getSiegeTrait`）。
+- データ: `CvCity::m_eBesieger`・`m_iSiegeTurns`（`CvCity` のブロックの `uiFlag` 7）。
+- 表示: 包囲の始まりと終わり、食料が尽きてからの残りターン数、開城のメッセージ（`TXT_KEY_MISC_SIEGE_〜`）。都市の説明に、包囲している文明と開城までのターン数。志向を持つプレイヤーには、戦争中の敵の都市に「周囲で続けて空いているタイル」（`CvGameTextMgr::setCityHelpSiege`）。
+- 説明文: `TXT_KEY_TRAIT_SIEGE`（`iMaxGap` 0 は `_FULL`）、`_NO_FOOD`（`iFoodPercent` があれば `_FOOD`）、`_GARRISON_DAMAGE`、`_SURRENDER`（`CvGameTextMgr::parseTraitSiege`）
+- AI（`CvUnitAI::AI_siegeMove`。`AI_update` から、ユニットの役割ごとの行動の前に呼ぶ）:
+  - 囲む側: 敵の都市の隣に着いた軍が、強攻できるほど強くなく（戦力の比が 250 未満）、守備隊の 1.5 倍以上の数がいるとき、足りないタイルへ兵を分ける。タイルの数が一番少なく、防御の高い組み合わせを選ぶ。囲んだ軍は、開城するか囲みが崩れるまで動かない。
+  - 囲まれた側: 都市の守備隊が隣の敵を攻撃する。勝率の基準は 55%、食料が尽きると 40%、最後のターンは問わない。最後のターンの前は、1 部隊は残る。
+- Python: `CvTraitInfo.isSiege()`・`getSiegeMaxGap()`・`getSiegeFoodPercent()`・`getSiegeSurrenderTurns()`・`getSiegeGarrisonDamage()`・`getSiegeGarrisonDamageLimit()`、`CyCity.getBesieger()`（なければ -1）・`getSiegeTurns()`・`getSiegeTurnsLeft()`（開城しないなら -1）・`getSiegeGap()`
+- 検証: `TRAIT_TEST_SIEGE`
+
 ## `TraitInfo/Borders/iEnemyMoveCost`
 
 - ファイル: `CIV4TraitInfos.xml`

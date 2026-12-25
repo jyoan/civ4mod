@@ -114,10 +114,10 @@ int CvPlayer::calculateSharedFood(const CvCity* pCity) const
 	}
 
 	// The cities of the network, from the smallest to the biggest, equal ones in the order of the player. Not those in disorder: they
-	// neither eat nor grow (foodDifference)
+	// neither eat nor grow (foodDifference). Nor those under siege (Siege of the traits)
 	for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 	{
-		if (!pLoopCity->isDisorder() && pLoopCity->plot()->getPlotGroup(getID()) == pNetwork)
+		if (!pLoopCity->isDisorder() && !pLoopCity->isBesieged() && pLoopCity->plot()->getPlotGroup(getID()) == pNetwork)
 		{
 			kCity.pCity = pLoopCity;
 			kCity.iPopulation = pLoopCity->getPopulation();

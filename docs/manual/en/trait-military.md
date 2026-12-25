@@ -255,6 +255,36 @@ The trait versions of the tags with the same names in civics and buildings.
 </Borders>
 ```
 
+### TraitInfo/Siege (v3)
+
+Your units surround an enemy city and starve it out. The city is besieged when units and ships close the 8 tiles around it.
+
+| Tag | When left out | Meaning |
+|---|---|---|
+| `iMaxGap` | 1 | How many tiles side by side may stay open. With 1, every second tile is enough: 4 tiles for a city on open land. With 0, all 8 tiles. |
+| `iFoodPercent` | 0 | The food that comes into a besieged city (%). With 0, none at all. |
+| `iSurrenderTurns` | 5 | The turns without food until the city surrenders, longer or shorter with the game speed. With 0, it never does. |
+| `iGarrisonDamage` | 10 | The HP the garrison loses each turn without food (% of the maximum HP). |
+| `iGarrisonDamageLimit` | 90 | The most damage the garrison takes this way (% of the maximum HP). With 100, units can starve to death. |
+
+- A tile is closed when a unit at war with the owner of the city stands on it (units of your allies too), when ships blockade it, and when it is impassable (a peak), a lake or the edge of the map. The sea is closed by ships.
+- At least one land combat unit of yours has to stand there.
+- A besieged city works only its own tile, and its units do not heal. Without food it loses 1 population each turn.
+- When the city surrenders, the garrison is disbanded. You conquer the city, but it keeps the population that is left and its buildings. The strongest unit beside it marches in.
+- The siege is over, and the turns start from 0 again, when there is a gap larger than `iMaxGap`. The owner of the city has its own turn to break it.
+- The mouse over a city shows who besieges it and the turns until it surrenders. A player with the trait also sees how many tiles are still open around the cities of its enemies.
+- With several traits, all the numbers of the one that makes the city surrender first are used.
+- **AI:** an AI with the trait spreads its army around a city it cannot storm, and waits. The garrison of a besieged AI city fights its way out.
+- Python: `CvTraitInfo.isSiege()`, `getSiegeMaxGap()`, `getSiegeFoodPercent()`, `getSiegeSurrenderTurns()`, `getSiegeGarrisonDamage()`, `getSiegeGarrisonDamageLimit()`, `CyCity.getBesieger()` (-1 for none), `CyCity.getSiegeTurns()`, `CyCity.getSiegeTurnsLeft()` (-1 if it never surrenders), `CyCity.getSiegeGap()`.
+
+```xml
+<Siege>
+	<iMaxGap>1</iMaxGap>
+	<iSurrenderTurns>5</iSurrenderTurns>
+	<iGarrisonDamage>10</iGarrisonDamage>
+</Siege>
+```
+
 ### TraitInfo/iEnemyWarWearinessModifier
 
 - The same as the building tag with the same name.

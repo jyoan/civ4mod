@@ -3844,6 +3844,12 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 
 	iTotalHeal = 0;
 
+	// Siege of the traits (added by Trait Workshop): nobody heals in a besieged city
+	if (pCity != NULL && pCity->isBesieged())
+	{
+		return 0;
+	}
+
 	// bHeal of the traits (added by Trait Workshop): the barbarian lands and cities count as friendly
 	bool bFriendly = GET_TEAM(getTeam()).isFriendlyTerritory(pPlot->getTeam()) || (pPlot->getTeam() == BARBARIAN_TEAM && GET_TEAM(getTeam()).isBarbarianHeal());
 

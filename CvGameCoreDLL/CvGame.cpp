@@ -5725,6 +5725,8 @@ void CvGame::doTurn()
 		}
 	}
 
+	doSieges();	// Siege of the traits (added by Trait Workshop)
+
 	GC.getMapINLINE().doTurn();
 
 	createBarbarianCities();

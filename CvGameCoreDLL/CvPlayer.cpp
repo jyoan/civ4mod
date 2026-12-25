@@ -1761,8 +1761,8 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	pNewCity->setGameTurnFounded(iGameTurnFounded);
 	pNewCity->setFormerCapitalOwner(eFormerCapitalOwner);	// added by Trait Workshop
 	pNewCity->setAcquiredByConquest(bConquest);	// Liberation of the traits (added by Trait Workshop)
-	// bNoConquestPopulationLoss of the traits (added by Trait Workshop): the city keeps its population
-	pNewCity->setPopulation((bConquest && !bRecapture && !isNoConquestPopulationLoss()) ? std::max(1, (iPopulation - 1)) : iPopulation);
+	// bNoConquestPopulationLoss of the traits (added by Trait Workshop): the city keeps its population. So does one that surrendered (Siege)
+	pNewCity->setPopulation((bConquest && !bRecapture && !isNoConquestPopulationLoss() && !isTakingSurrenderedCity()) ? std::max(1, (iPopulation - 1)) : iPopulation);
 	pNewCity->setHighestPopulation(iHighestPopulation);
 	pNewCity->updateCityEffects();	// CityCondition/bFormerCapital and bConquered of the traits (added by Trait Workshop)
 	pNewCity->setName(szName);
@@ -1875,7 +1875,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 							{
 								iSurviveChance = range((iSurviveChance * (100 + getConquestBuildingSurviveModifier())) / 100, 0, 100);
 							}
-							if (!bConquest || bRecapture || GC.getGameINLINE().getSorenRandNum(100, "Capture Probability") < iSurviveChance)
+							if (!bConquest || bRecapture || isTakingSurrenderedCity() || GC.getGameINLINE().getSorenRandNum(100, "Capture Probability") < iSurviveChance)	// isTakingSurrenderedCity added by Trait Workshop
 							{
 								iNum += paiNumRealBuilding[iI];
 							}

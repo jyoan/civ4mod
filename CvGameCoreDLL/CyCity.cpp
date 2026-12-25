@@ -2467,6 +2467,27 @@ int CyCity::getSharedFood()
 	return m_pCity ? m_pCity->getSharedFood() : 0;
 }
 
+// Siege of the traits (added by Trait Workshop, CvSiege.cpp)
+int /*PlayerTypes*/ CyCity::getBesieger()
+{
+	return m_pCity ? m_pCity->getBesieger() : -1;
+}
+
+int CyCity::getSiegeTurns()
+{
+	return m_pCity ? m_pCity->getSiegeTurns() : 0;
+}
+
+int CyCity::getSiegeTurnsLeft()
+{
+	return m_pCity ? m_pCity->getSiegeTurnsLeft() : -1;
+}
+
+int CyCity::getSiegeGap()
+{
+	return m_pCity ? m_pCity->getSiegeGap() : 0;
+}
+
 // ProductionTransfer of the processes (added by Trait Workshop): the ID of the city that receives the production of this city now, or -1
 int CyCity::getProductionTargetID()
 {

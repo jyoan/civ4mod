@@ -123,6 +123,7 @@ OBJS = \
 	$(INTDIR)\CvMarriage.obj \
 	$(INTDIR)\CvMessageControl.obj \
 	$(INTDIR)\CvMessageData.obj \
+	$(INTDIR)\CvOccupation.obj \
 	$(INTDIR)\CvPersonalUnion.obj \
 	$(INTDIR)\CvSeaCities.obj \
 	$(INTDIR)\CvSplitEmpire.obj \
@@ -153,6 +154,7 @@ OBJS = \
 	$(INTDIR)\CvSeaStart.obj \
 	$(INTDIR)\CvSelectionGroup.obj \
 	$(INTDIR)\CvSelectionGroupAI.obj \
+	$(INTDIR)\CvSiege.obj \
 	$(INTDIR)\CvProductionTransfer.obj \
 	$(INTDIR)\CvSmuggling.obj \
 	$(INTDIR)\CvSpellInfo.obj \

@@ -4188,4 +4188,58 @@
 		<Spanish>Test Civic (Changed Constants)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#23450;&#25968;&#12398;&#22793;&#26356;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_OCCUPATION</Tag>
+		<English>Test Trait (Military Occupation)</English>
+		<French>Test Trait (Military Occupation)</French>
+		<German>Test Trait (Military Occupation)</German>
+		<Italian>Test Trait (Military Occupation)</Italian>
+		<Spanish>Test Trait (Military Occupation)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#36557;&#20107;&#21344;&#38936;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_OCCUPATION_SHORT</Tag>
+		<English>Occ</English>
+		<French>Occ</French>
+		<German>Occ</German>
+		<Italian>Occ</Italian>
+		<Spanish>Occ</Spanish>
+		<Japanese>&#21344;&#38936;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_OCCUPATION</Tag>
+		<English>Test Civic (Military Occupation)</English>
+		<French>Test Civic (Military Occupation)</French>
+		<German>Test Civic (Military Occupation)</German>
+		<Italian>Test Civic (Military Occupation)</Italian>
+		<Spanish>Test Civic (Military Occupation)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#36557;&#20107;&#21344;&#38936;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_SIEGE</Tag>
+		<English>Test Trait (Siege)</English>
+		<French>Test Trait (Siege)</French>
+		<German>Test Trait (Siege)</German>
+		<Italian>Test Trait (Siege)</Italian>
+		<Spanish>Test Trait (Siege)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#21253;&#22258;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_SIEGE_SHORT</Tag>
+		<English>Siege</English>
+		<French>Siege</French>
+		<German>Siege</German>
+		<Italian>Siege</Italian>
+		<Spanish>Siege</Spanish>
+		<Japanese>&#21253;&#22258;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_SIEGE</Tag>
+		<English>Test Civic (Siege)</English>
+		<French>Test Civic (Siege)</French>
+		<German>Test Civic (Siege)</German>
+		<Italian>Test Civic (Siege)</Italian>
+		<Spanish>Test Civic (Siege)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#21253;&#22258;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

@@ -153,6 +153,7 @@ public:
 	void updateTraitBonuses();										// added by Trait Workshop
 	void removeUnusedTraitBonuses();								// added by Trait Workshop
 	void doWanderingBonuses();										// added by Trait Workshop: iWanderTurns of the bonuses
+	void doSieges();												// added by Trait Workshop: Siege of the traits (CvSiege.cpp)
 	bool isWanderingBonusStopped(const CvPlot* pPlot, BonusTypes eBonus) const;	// added by Trait Workshop
 	bool settleWanderingBonus(CvPlot* pPlot, BonusTypes eBonus);	// added by Trait Workshop
 	int getActiveCivilizationUnit(int iUnitClass) const;			// added by Trait Workshop: with UniqueUnits of the traits

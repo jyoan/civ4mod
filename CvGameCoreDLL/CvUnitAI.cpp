@@ -123,6 +123,12 @@ bool CvUnitAI::AI_update()
 		return false;
 	}
 
+	// Siege of the traits (added by Trait Workshop)
+	if (AI_siegeMove())
+	{
+		return false;
+	}
+
 	if (getGroup()->isAutomated())
 	{
 		switch (getGroup()->getAutomateType())
@@ -1854,6 +1860,12 @@ void CvUnitAI::AI_attackMove()
 		
 		if (bDanger)
 		{
+			// Borders/Occupation of the traits (added by Trait Workshop)
+			if (AI_occupyLand(1))
+			{
+				return;
+			}
+
 			if (AI_pillageRange(1, 20))
 			{
 				return;
@@ -1955,6 +1967,12 @@ void CvUnitAI::AI_attackMove()
 					return;
 				}
 			}
+		}
+
+		// Borders/Occupation of the traits (added by Trait Workshop)
+		if (AI_occupyLand(3))
+		{
+			return;
 		}
 
 		if (AI_guardCity(false, true, 3))
@@ -2600,6 +2618,12 @@ void CvUnitAI::AI_pillageMove()
 		}
 	}
 	
+	// Borders/Occupation of the traits (added by Trait Workshop)
+	if (AI_occupyLand(3))
+	{
+		return;
+	}
+
 	if (AI_pillageRange(3, 11))
 	{
 		return;
@@ -2925,6 +2949,12 @@ void CvUnitAI::AI_counterMove()
 		return;
 	}
 	
+	// Borders/Occupation of the traits (added by Trait Workshop)
+	if (AI_occupyLand(3))
+	{
+		return;
+	}
+
 	if (AI_guardCity(false, true, 3))
 	{
 		return;
@@ -16455,6 +16485,12 @@ int CvUnitAI::AI_pillageValue(CvPlot* pPlot, int iBonusValueThreshold)
 
 	// A fort the invader can use (bEnemyTerritory, added by Trait Workshop)
 	if (pPlot->isEnemyTerritoryImprovement(getTeam()))
+	{
+		return 0;
+	}
+
+	// Own land that an enemy occupies (Borders/Occupation of the traits, added by Trait Workshop)
+	if (AI_isOccupiedOwnLand(pPlot))
 	{
 		return 0;
 	}

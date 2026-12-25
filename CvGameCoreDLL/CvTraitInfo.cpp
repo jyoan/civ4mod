@@ -242,6 +242,14 @@ m_iEnemyAttritionInBorders(0),
 m_iEnemyAttritionLimit(100),
 m_bBorderWall(false),
 m_iBorderWallGateEdges(0),
+m_bOccupation(false),
+m_iOccupationKeepTurns(0),
+m_bSiege(false),
+m_iSiegeMaxGap(0),
+m_iSiegeFoodPercent(0),
+m_iSiegeSurrenderTurns(0),
+m_iSiegeGarrisonDamage(0),
+m_iSiegeGarrisonDamageLimit(0),
 m_iAnarchyGoldenAgePercent(0),
 m_iTechCostModifier(0),
 m_iAttitudeChange(0),
@@ -2143,6 +2151,51 @@ bool CvTraitInfo::isBorderWall() const
 int CvTraitInfo::getBorderWallGateEdges() const
 {
 	return m_iBorderWallGateEdges;
+}
+
+// Borders/Occupation (added by Trait Workshop): the land units of the player occupy the enemy land they stand on at the end of the
+// turn (CvOccupation.cpp). iKeepTurns: it goes back so many turns after the peace, -1 never
+bool CvTraitInfo::isOccupation() const
+{
+	return m_bOccupation;
+}
+
+int CvTraitInfo::getOccupationKeepTurns() const
+{
+	return m_iOccupationKeepTurns;
+}
+
+// Siege (added by Trait Workshop): the units of the player starve an enemy city out when they close the plots around it, but for gaps
+// of iMaxGap plots (CvSiege.cpp). iFoodPercent % of the food still comes in; with an empty store the garrison loses iGarrisonDamage %
+// of its health a turn, down to iGarrisonDamageLimit, and the city surrenders after iSurrenderTurns turns (0: never)
+bool CvTraitInfo::isSiege() const
+{
+	return m_bSiege;
+}
+
+int CvTraitInfo::getSiegeMaxGap() const
+{
+	return m_iSiegeMaxGap;
+}
+
+int CvTraitInfo::getSiegeFoodPercent() const
+{
+	return m_iSiegeFoodPercent;
+}
+
+int CvTraitInfo::getSiegeSurrenderTurns() const
+{
+	return m_iSiegeSurrenderTurns;
+}
+
+int CvTraitInfo::getSiegeGarrisonDamage() const
+{
+	return m_iSiegeGarrisonDamage;
+}
+
+int CvTraitInfo::getSiegeGarrisonDamageLimit() const
+{
+	return m_iSiegeGarrisonDamageLimit;
 }
 
 // iAnarchyGoldenAgePercent (added by Trait Workshop): when the anarchy of a change of civics or religion ends, a golden age of
@@ -6028,6 +6081,15 @@ void CvTraitInfo::readNodes2(CvXMLLoadUtility* pXML)
 			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 		}
 
+		// Occupation: iKeepTurns (as long as a peace treaty when left out)
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Occupation"))
+		{
+			m_bOccupation = true;
+			pXML->GetChildXmlValByName(&m_iOccupationKeepTurns, "iKeepTurns", GC.getDefineINT("PEACE_TREATY_LENGTH"));
+			m_iOccupationKeepTurns = std::max(-1, m_iOccupationKeepTurns);
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+
 		// EnemyAttrition: iPercent, iLimit (100 when left out)
 		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "EnemyAttrition"))
 		{
@@ -6035,6 +6097,23 @@ void CvTraitInfo::readNodes2(CvXMLLoadUtility* pXML)
 			pXML->GetChildXmlValByName(&m_iEnemyAttritionLimit, "iLimit", 100);
 			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 		}
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	// Siege: the numbers that are left out are those of the manual
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Siege"))
+	{
+		m_bSiege = true;
+		pXML->GetChildXmlValByName(&m_iSiegeMaxGap, "iMaxGap", 1);
+		pXML->GetChildXmlValByName(&m_iSiegeFoodPercent, "iFoodPercent");
+		pXML->GetChildXmlValByName(&m_iSiegeSurrenderTurns, "iSurrenderTurns", 5);
+		pXML->GetChildXmlValByName(&m_iSiegeGarrisonDamage, "iGarrisonDamage", 10);
+		pXML->GetChildXmlValByName(&m_iSiegeGarrisonDamageLimit, "iGarrisonDamageLimit", 90);
+		m_iSiegeMaxGap = range(m_iSiegeMaxGap, 0, NUM_DIRECTION_TYPES);
+		m_iSiegeFoodPercent = range(m_iSiegeFoodPercent, 0, 100);
+		m_iSiegeSurrenderTurns = std::max(0, m_iSiegeSurrenderTurns);
+		m_iSiegeGarrisonDamage = range(m_iSiegeGarrisonDamage, 0, 100);
+		m_iSiegeGarrisonDamageLimit = range(m_iSiegeGarrisonDamageLimit, 0, 100);
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 

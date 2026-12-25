@@ -3321,6 +3321,27 @@
 				</RuleChange>
 			</RuleChanges>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_OCCUPATION</Type>
+			<Description>TXT_KEY_TRAIT_TEST_OCCUPATION</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_OCCUPATION_SHORT</ShortDescription>
+			<Borders>
+				<Occupation>
+					<iKeepTurns>3</iKeepTurns>
+				</Occupation>
+			</Borders>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_SIEGE</Type>
+			<Description>TXT_KEY_TRAIT_TEST_SIEGE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_SIEGE_SHORT</ShortDescription>
+			<Siege>
+				<iMaxGap>1</iMaxGap>
+				<iSurrenderTurns>3</iSurrenderTurns>
+				<iGarrisonDamage>20</iGarrisonDamage>
+				<iGarrisonDamageLimit>50</iGarrisonDamageLimit>
+			</Siege>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

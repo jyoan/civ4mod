@@ -220,6 +220,30 @@
 - Python: `CvTraitInfo.isBorderWall()`・`getBorderWallGateEdges()`、`CyPlayer.getBorderWallGateEdges()`（壁の志向がなければ -1）・`hasBorderWalls()`
 - 検証: `TRAIT_TEST_BORDER_WALL`
 
+## `TraitInfo/Borders/Occupation`（`iKeepTurns`）
+
+- ファイル: `CIV4TraitInfos.xml`（`Borders` の中、`Wall` の後）
+- 2026-12-25（ゲーム内は未確認）。コードは `CvOccupation.cpp`。使う文明は未定（アッシリアの案）。
+- 戦争中の相手の領土のタイルで、志向を持つプレイヤーの陸の戦闘ユニットがターンを終えると、そのタイルを占領する。占領したタイルは、文化に関係なく自国の領土になる（`CvPlot::calculateCulturalOwner` が占領者を返す）。ユニットが離れても残る。
+- 領土と同じに扱われるもの: 自国の都市が働ける、資源と道が自国の交易網に入る、自国の領土としての回復と移動、制覇勝利と得点の土地。施設は壊れない。自国の都市も建てられる（都市になったタイルは返さない）。
+- タイルの文化の数値は変えない。元の持ち主（文化での持ち主）は `calculateCulturalOwner(false)`。
+- 占領できないタイル: 都市、水、無主の土地、迷宮の壁があるタイル（`raiseLabyrinth`。持ち主が変わると壁が消えるため）。`Borders/Wall` の壁だけのタイルは占領できる。
+- 占領できるユニット: `CvUnit::canOccupyLand`（陸・戦闘できる・都市を占領できる。動物・国籍を隠すユニット・輸送中を除く）。
+- 占領が終わるとき:
+  - 占領者の敵の同じようなユニットが、そのタイルでターンを終えた（占領者のユニットがいないとき）。志向はいらない。元の持ち主に戻る。その敵が志向を持ち、元の持ち主とも戦争中なら、その敵が占領する。
+  - 元の持ち主と講和して、`iKeepTurns` ターンたった。再び戦争になれば、数え直す。
+  - 占領者が志向を失った、または滅んだ。
+  - 文化で占領者かそのチームの領土になった、都市が建った（何も言わずに終わる）。
+- `iKeepTurns`: 省略時は平和条約と同じ（`GlobalDefines.xml` の `PEACE_TREATY_LENGTH`、10）。0 で講和のターンの終わりに返す。-1 で返さない。ゲーム速度では変わらない（平和条約も変わらないため）。複数の志向が持つときは、一番長いもの。
+- 判定は全員が動いたあとの 1 回（`CvMap::doTurn` の先頭の `CvMap::doOccupation`）。乱数は使わない。
+- 降伏して属国になった相手も、講和と同じ扱い。
+- データ: `CvPlot::m_eOccupier`・`m_iOccupationTurns`（`CvPlot` のブロックの `uiFlag` 2）。World Builder のシナリオには保存しない。
+- 表示: 取った・取られた・返したタイルの数を、相手ごとに 1 行のメッセージで出す（`TXT_KEY_MISC_OCCUPATION_〜`）。タイルの説明に「占領地（元は〜の土地）」と、返すまでのターン数（`CvGameTextMgr::setPlotHelpOccupation`）。
+- 説明文: `TXT_KEY_TRAIT_OCCUPATION` に、返し方の `_KEEP_TURNS`・`_NO_KEEP`・`_KEEP` を続ける。
+- AI: `CvUnitAI::AI_occupyLand`。攻撃・略奪・対抗のユニット（`AI_attackMove`・`AI_pillageMove`・`AI_counterMove`）が、3 ターン以内の土地へ行ってターンを終える。志向を持つ AI は敵の土地、持たない AI も占領された自国の土地を狙う（産出・資源・都市圏のタイルほど優先し、敵が多いところは避ける）。占領された自国の土地は略奪しない（`AI_pillageValue`）。
+- Python: `CvTraitInfo.isOccupation()`・`getOccupationKeepTurns()`、`CyPlot.getOccupier()`（なければ -1）・`getOccupationTurns()`
+- 検証: `TRAIT_TEST_OCCUPATION`
+
 ## `TraitInfo/FeatureEffects/HealChanges`
 
 - ファイル: `CIV4TraitInfos.xml`
