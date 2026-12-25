@@ -65,5 +65,11 @@ void CyPlayerPythonInterface3(python::class_<CyPlayer>& x)
 		.def("getSmuggledBonus", &CyPlayer::getSmuggledBonus, "int (int (BonusTypes) eBonus) - the number of the resource brought home by the missions with SmuggleBonuses")
 		.def("getProductionTransferPercent", &CyPlayer::getProductionTransferPercent, "int (int /*ProcessTypes*/ iProcess) - the % of the production that a city sends with the process now (added by Trait Workshop)")
 		.def("isProcessTraitAllowed", &CyPlayer::isProcessTraitAllowed, "bool (int /*ProcessTypes*/ iProcess) - PrereqOrTraits of the process (added by Trait Workshop)")
+		.def("isLearnFromVassals", &CyPlayer::isLearnFromVassals, "bool () - learns the uniques of the civilizations that become vassals too (traits, added by Trait Workshop)")
+		.def("isStackUniques", &CyPlayer::isStackUniques, "bool () - the learned uniques stand beside the others of their class (traits, added by Trait Workshop)")
+		.def("getNumTrainableUnits", &CyPlayer::getNumTrainableUnits, "int () - the unit classes and the learned units beside them (added by Trait Workshop)")
+		.def("getTrainableUnit", &CyPlayer::getTrainableUnit, "int (int iIndex) - the unit of the class (as getCivilizationUnit), after the classes the learned units beside them; can be -1 (added by Trait Workshop)")
+		.def("getNumConstructableBuildings", &CyPlayer::getNumConstructableBuildings, "int () - the building classes and the learned buildings beside them (added by Trait Workshop)")
+		.def("getConstructableBuilding", &CyPlayer::getConstructableBuilding, "int (int iIndex) - the building of the class (as getCivilizationBuilding), after the classes the learned buildings beside them; can be -1 (added by Trait Workshop)")
 		;
 }

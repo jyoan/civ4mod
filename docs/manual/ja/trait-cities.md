@@ -108,6 +108,26 @@
 </CityFoundedUnits>
 ```
 
+### TraitInfo/CityFoundedTerrains
+
+都市を建設すると、都市のタイルと周りのタイルの地形が変わります（v3）。
+
+- 値: `<iRange>`（都市から何マスまでか。省略すると 1）と、`<CityFoundedTerrain>`（`<TerrainType>` が `<NewTerrainType>` に変わる）のリスト。
+- 丘・森などの特徴・資源・施設は残ります。山と、ほかの文明の領土のタイルは変わりません。陸を水に、水を陸に変えることはできません。
+- 最初の都市も含みます。占領や取引で得た都市では起きません。変わった地形は、あとで元に戻りません。
+- AI は、都市を建てる場所を、変わった後の産出で選びます。
+- Python: `CvTraitInfo.getCityFoundedTerrainRange()`、`getNumCityFoundedTerrains()`、`getCityFoundedTerrainFrom(i)`、`getCityFoundedTerrainTo(i)`。
+
+```xml
+<CityFoundedTerrains>
+	<iRange>1</iRange>
+	<CityFoundedTerrain>
+		<TerrainType>TERRAIN_TUNDRA</TerrainType>
+		<NewTerrainType>TERRAIN_GRASS</NewTerrainType>
+	</CityFoundedTerrain>
+</CityFoundedTerrains>
+```
+
 ### TraitInfo/RelocateWaterRanges
 
 都市の移動（`ProjectInfo/RelocateDirection`）が、技術に応じて水タイルを越えられます（v2）。

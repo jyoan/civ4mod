@@ -13,6 +13,8 @@
 # With the environment variable LSYSTEM_LOG=1 it turns on the log of the game (Logs\LSystem.log), which is large.
 # Example: IMPROVEMENT_TEST_FARM has ART_DEF_IMPROVEMENT_FARM, so "IMPROVEMENT_FARM" becomes
 # "IMPROVEMENT_FARM,IMPROVEMENT_TEST_FARM" and "...,!IMPROVEMENT_FARM" becomes "...,!IMPROVEMENT_FARM,!IMPROVEMENT_TEST_FARM".
+# The resources of the mod get the same: one with the art define or the model (<NIF>) of a resource of the base game that the lists
+# name (the spices, the dye) is added next to it in the <Attribute Class="Bonus"> lists and gets a copy of its goal:BONUS_...
 # build.bat runs it before each deploy; tools\package.py runs it again on the package after removing the test data.
 # The file is generated, not edited by hand (ignored by git). When no improvement of the mod shares the art of a base game
 # improvement, the file is removed and the game uses its own.
@@ -47,11 +49,11 @@ function Find-BaseFile([string]$relative) {
 	return $null
 }
 
-# Type -> ArtDefineTag of the improvements of a CIV4ImprovementInfos.xml, in the order of the file
-function Read-ImprovementArt([string]$path) {
+# Type -> ArtDefineTag of the improvements of a CIV4ImprovementInfos.xml (or of the resources), in the order of the file
+function Read-ImprovementArt([string]$path, [string]$element = 'ImprovementInfo') {
 	$art = New-Object 'System.Collections.Specialized.OrderedDictionary'
 	$text = $latin1.GetString([IO.File]::ReadAllBytes($path))
-	foreach ($m in [regex]::Matches($text, '(?s)<ImprovementInfo>.*?</ImprovementInfo>')) {
+	foreach ($m in [regex]::Matches($text, "(?s)<$element>.*?</$element>")) {
 		$type = [regex]::Match($m.Value, '<Type>\s*(\w+)\s*</Type>')
 		$tag = [regex]::Match($m.Value, '<ArtDefineTag>\s*(\w+)\s*</ArtDefineTag>')
 		if ($type.Success -and $tag.Success) {
@@ -61,11 +63,11 @@ function Read-ImprovementArt([string]$path) {
 	return $art
 }
 
-# ArtDefineTag -> the <NIF> and <KFM> of a CIV4ArtDefines_Improvement.xml
-function Read-ImprovementModel([string]$path) {
+# ArtDefineTag -> the <NIF> and <KFM> of a CIV4ArtDefines_Improvement.xml (or _Bonus.xml)
+function Read-ImprovementModel([string]$path, [string]$element = 'ImprovementArtInfo') {
 	$model = @{}
 	$text = $latin1.GetString([IO.File]::ReadAllBytes($path))
-	foreach ($m in [regex]::Matches($text, '(?s)<ImprovementArtInfo>.*?</ImprovementArtInfo>')) {
+	foreach ($m in [regex]::Matches($text, "(?s)<$element>.*?</$element>")) {
 		$type = [regex]::Match($m.Value, '<Type>\s*(\w+)\s*</Type>')
 		$nif = [regex]::Match($m.Value, '<NIF>\s*([^<\s][^<]*?)\s*</NIF>')
 		$kfm = [regex]::Match($m.Value, '<KFM>\s*([^<\s][^<]*?)\s*</KFM>')
@@ -125,6 +127,35 @@ if (Test-Path $modImprovements) {
 	}
 }
 
+# Base game resource -> the resources of the mod with its model
+$addedBonus = @{}
+$baseBonuses = Find-BaseFile 'XML\Terrain\CIV4BonusInfos.xml'
+$modBonuses = Join-Path $Assets 'XML\Terrain\CIV4BonusInfos.xml'
+if ($baseBonuses -ne $null -and (Test-Path $modBonuses)) {
+	$baseBonusArt = Read-ImprovementArt $baseBonuses 'BonusInfo'
+	$modBonusArt = Read-ImprovementArt $modBonuses 'BonusInfo'
+	$bonusArtPath = Join-Path $Assets 'XML\Art\CIV4ArtDefines_Bonus.xml'
+	if (-not (Test-Path $bonusArtPath)) {
+		$bonusArtPath = Find-BaseFile 'XML\Art\CIV4ArtDefines_Bonus.xml'
+	}
+	$bonusModel = Read-ImprovementModel $bonusArtPath 'BonusArtInfo'
+	foreach ($type in $modBonusArt.Keys) {
+		$tag = $modBonusArt[$type]
+		if ($baseBonusArt.Contains($type) -or -not $bonusModel.ContainsKey($tag)) {
+			continue
+		}
+		foreach ($baseType in $baseBonusArt.Keys) {
+			$baseTag = $baseBonusArt[$baseType]
+			if ($bonusModel.ContainsKey($baseTag) -and $bonusModel[$baseTag].Nif -eq $bonusModel[$tag].Nif) {
+				if (-not $addedBonus.ContainsKey($baseType)) {
+					$addedBonus[$baseType] = New-Object 'System.Collections.Generic.List[string]'
+				}
+				$addedBonus[$baseType].Add($type)
+			}
+		}
+	}
+}
+
 $text = $latin1.GetString([IO.File]::ReadAllBytes($baseLSystem))
 # The base game improvements the lists name and that improvements of the mod share the art of
 $used = @{}
@@ -176,6 +207,43 @@ $goalEvaluator = [Text.RegularExpressions.MatchEvaluator] {
 	return $result
 }
 $text = [regex]::Replace($text, '(?m)^([ \t]*)<ArtRef Name="goal:(IMPROVEMENT_\w+)">(?s:.*?)</ArtRef>\r\n', $goalEvaluator)
+
+# The same for the resources: the lists, then the goals
+$usedBonus = @{}
+$bonusEvaluator = [Text.RegularExpressions.MatchEvaluator] {
+	param($m)
+	$result = New-Object 'System.Collections.Generic.List[string]'
+	foreach ($part in $m.Groups[2].Value.Split(',')) {
+		$token = $part.Trim()
+		$result.Add($token)
+		$prefix = ''
+		if ($token.StartsWith('!')) {
+			$prefix = '!'
+		}
+		$name = $token.Substring($prefix.Length)
+		if ($addedBonus.ContainsKey($name)) {
+			$usedBonus[$name] = 1
+			foreach ($type in $addedBonus[$name]) {
+				$result.Add($prefix + $type)
+			}
+		}
+	}
+	return $m.Groups[1].Value + ($result -join ',') + $m.Groups[3].Value
+}
+$text = [regex]::Replace($text, '(<Attribute Class="Bonus">)([^<]*)(</Attribute>)', $bonusEvaluator)
+$bonusGoalEvaluator = [Text.RegularExpressions.MatchEvaluator] {
+	param($m)
+	$name = $m.Groups[2].Value
+	$result = $m.Value
+	if ($addedBonus.ContainsKey($name)) {
+		$usedBonus[$name] = 1
+		foreach ($type in $addedBonus[$name]) {
+			$result += $m.Value.Replace('<ArtRef Name="goal:' + $name + '">', '<ArtRef Name="goal:' + $type + '">')
+		}
+	}
+	return $result
+}
+$text = [regex]::Replace($text, '(?m)^([ \t]*)<ArtRef Name="goal:(BONUS_\w+)">(?s:.*?)</ArtRef>\r\n', $bonusGoalEvaluator)
 
 # The entries of the mod (tools\plot_lsystem*.xml), each file when every improvement it names is in the mod
 $extraCount = 0
@@ -255,7 +323,7 @@ if ($env:LSYSTEM_LOG -eq '1') {
 	$text = $text.Replace('<Attribute Class="Scalar">bEnableLogging:0</Attribute>', '<Attribute Class="Scalar">bEnableLogging:1</Attribute>')
 	Write-Output 'make_plot_lsystem: bEnableLogging:1 (LSYSTEM_LOG=1)'
 }
-if ($used.Count -eq 0 -and $extraCount -eq 0) {
+if ($used.Count -eq 0 -and $usedBonus.Count -eq 0 -and $extraCount -eq 0) {
 	if (Test-Path $output) {
 		Remove-Item $output -Confirm:$false
 	}
@@ -284,4 +352,8 @@ foreach ($name in $used.Keys) {
 }
 $list = ($used.Keys | Sort-Object | ForEach-Object { $_.Replace('IMPROVEMENT_', '') + ': ' + (($added[$_] | ForEach-Object { $_.Replace('IMPROVEMENT_', '') }) -join ' ') }) -join '; '
 Write-Output "make_plot_lsystem: CIV4PlotLSystem.xml with $count improvements of the mod ($list), $extraCount productions of $($extraFiles -join ', ')"
+if ($usedBonus.Count -gt 0) {
+	$list = ($usedBonus.Keys | Sort-Object | ForEach-Object { $_.Replace('BONUS_', '') + ': ' + (($addedBonus[$_] | ForEach-Object { $_.Replace('BONUS_', '') }) -join ' ') }) -join '; '
+	Write-Output "make_plot_lsystem: resources of the mod with the crops of the base game ($list)"
+}
 exit 0

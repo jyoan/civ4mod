@@ -1402,8 +1402,9 @@ class CvMainInterface:
 				bFound = False
 
 				# Units to construct
-				for i in range ( g_NumUnitClassInfos ):
-					eLoopUnit = gc.getPlayer(pHeadSelectedCity.getOwner()).getCivilizationUnit(i)
+				# getTrainableUnit: also the learned units beside the ones of the classes (added by Trait Workshop)
+				for i in range ( gc.getPlayer(pHeadSelectedCity.getOwner()).getNumTrainableUnits() ):
+					eLoopUnit = gc.getPlayer(pHeadSelectedCity.getOwner()).getTrainableUnit(i)
 
 					if (pHeadSelectedCity.canTrain(eLoopUnit, False, True)):
 						szButton = gc.getPlayer(pHeadSelectedCity.getOwner()).getUnitButton(eLoopUnit)
@@ -1422,9 +1423,10 @@ class CvMainInterface:
 				bFound = False
 
 				# Buildings to construct
-				for i in range ( g_NumBuildingClassInfos ):
-					if (not isLimitedWonderClass(i)):
-						eLoopBuilding = gc.getPlayer(pHeadSelectedCity.getOwner()).getCivilizationBuilding(i)
+				# getConstructableBuilding: also the learned buildings beside the ones of the classes, never wonders (added by Trait Workshop)
+				for i in range ( gc.getPlayer(pHeadSelectedCity.getOwner()).getNumConstructableBuildings() ):
+					if (i >= g_NumBuildingClassInfos or not isLimitedWonderClass(i)):
+						eLoopBuilding = gc.getPlayer(pHeadSelectedCity.getOwner()).getConstructableBuilding(i)
 
 						if (pHeadSelectedCity.canConstruct(eLoopBuilding, False, True, False)):
 							screen.appendMultiListButton( "BottomButtonContainer", gc.getBuildingInfo(eLoopBuilding).getButton(), iRow, WidgetTypes.WIDGET_CONSTRUCT, i, -1, False )

@@ -1186,7 +1186,7 @@ void CvDLLWidgetData::doConstruct(CvWidgetDataStruct &widgetDataStruct)
 		GC.getGameINLINE().selectedCitiesGameNetMessage(GAMEMESSAGE_PUSH_ORDER, ORDER_CONSTRUCT, eBuilding, -1, false, gDLL->altKey(), gDLL->shiftKey(), gDLL->ctrlKey());
 	}
 
-	if (isLimitedWonderClass((BuildingClassTypes)(widgetDataStruct.m_iData1)))
+	if (eBuilding != NO_BUILDING && isLimitedWonderClass((BuildingClassTypes)GC.getBuildingInfo(eBuilding).getBuildingClassType()))	// changed by Trait Workshop: m_iData1 can be an index of getConstructableBuilding
 	{
 		gDLL->getInterfaceIFace()->setCityTabSelectionRow(CITYTAB_WONDERS);
 	}
@@ -1768,7 +1768,7 @@ void CvDLLWidgetData::parseTrainHelp(CvWidgetDataStruct &widgetDataStruct, CvWSt
 
 	if (pHeadSelectedCity != NULL)
 	{
-		eUnit = (UnitTypes)GET_PLAYER(pHeadSelectedCity->getOwnerINLINE()).getCivilizationUnit(widgetDataStruct.m_iData1);
+		eUnit = (UnitTypes)GET_PLAYER(pHeadSelectedCity->getOwnerINLINE()).getTrainableUnit(widgetDataStruct.m_iData1);	// changed by Trait Workshop
 
 		GAMETEXT.setUnitHelp(szBuffer, eUnit, false, widgetDataStruct.m_bOption, false, pHeadSelectedCity);
 	}
@@ -1791,7 +1791,7 @@ void CvDLLWidgetData::parseConstructHelp(CvWidgetDataStruct &widgetDataStruct, C
 
 	if (pHeadSelectedCity != NULL)
 	{
-		eBuilding = (BuildingTypes)GET_PLAYER(pHeadSelectedCity->getOwnerINLINE()).getCivilizationBuilding(widgetDataStruct.m_iData1);
+		eBuilding = (BuildingTypes)GET_PLAYER(pHeadSelectedCity->getOwnerINLINE()).getConstructableBuilding(widgetDataStruct.m_iData1);	// changed by Trait Workshop
 
 		GAMETEXT.setBuildingHelp(szBuffer, eBuilding, false, widgetDataStruct.m_bOption, false, pHeadSelectedCity);
 	}

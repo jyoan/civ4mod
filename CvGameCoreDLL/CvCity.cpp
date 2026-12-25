@@ -1923,9 +1923,9 @@ bool CvCity::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool b
 
 bool CvCity::canTrain(UnitCombatTypes eUnitCombat) const
 {
-	for (int i = 0; i < GC.getNumUnitClassInfos(); i++)
+	for (int i = 0; i < GET_PLAYER(getOwnerINLINE()).getNumTrainableUnits(); i++)	// changed by Trait Workshop: bStackUniques of the traits
 	{
-		UnitTypes eUnit = (UnitTypes)GET_PLAYER(getOwnerINLINE()).getCivilizationUnit(i);
+		UnitTypes eUnit = (UnitTypes)GET_PLAYER(getOwnerINLINE()).getTrainableUnit(i);
 
 		if (NO_UNIT != eUnit)
 		{
@@ -2202,7 +2202,7 @@ bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVis
 
 				if (ePrereqBuilding != NO_BUILDING)
 				{
-					if (0 == getNumBuilding(ePrereqBuilding) /* && (bContinue || (getFirstBuildingOrder(ePrereqBuilding) == -1))*/)
+					if (!hasBuildingOfClass((BuildingClassTypes)iI) /* && (bContinue || (getFirstBuildingOrder(ePrereqBuilding) == -1))*/)	// changed by Trait Workshop: bStackUniques of the traits
 					{
 						return false;
 					}
@@ -3564,9 +3564,9 @@ UnitTypes CvCity::getConscriptUnit() const
 	iBestValue = 0;
 	eBestUnit = NO_UNIT;
 
-	for (iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
+	for (iI = 0; iI < GET_PLAYER(getOwnerINLINE()).getNumTrainableUnits(); iI++)	// changed by Trait Workshop: bStackUniques of the traits
 	{
-		eLoopUnit = (UnitTypes)GET_PLAYER(getOwnerINLINE()).getCivilizationUnit(iI);
+		eLoopUnit = (UnitTypes)GET_PLAYER(getOwnerINLINE()).getTrainableUnit(iI);
 
 		if (eLoopUnit != NO_UNIT)
 		{
@@ -4152,8 +4152,12 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bObsolet
 			}
 		}
 
-		GET_TEAM(getTeam()).changeBuildingClassCount((BuildingClassTypes)GC.getBuildingInfo(eBuilding).getBuildingClassType(), iChange);
-		GET_PLAYER(getOwnerINLINE()).changeBuildingClassCount((BuildingClassTypes)GC.getBuildingInfo(eBuilding).getBuildingClassType(), iChange);
+		// hasOtherBuildingOfClass added by Trait Workshop: the uniques of one class side by side (bStackUniques) count once per city
+		if (!hasOtherBuildingOfClass(eBuilding))
+		{
+			GET_TEAM(getTeam()).changeBuildingClassCount((BuildingClassTypes)GC.getBuildingInfo(eBuilding).getBuildingClassType(), iChange);
+			GET_PLAYER(getOwnerINLINE()).changeBuildingClassCount((BuildingClassTypes)GC.getBuildingInfo(eBuilding).getBuildingClassType(), iChange);
+		}
 
 		GET_PLAYER(getOwnerINLINE()).changeWondersScore(getWonderScore((BuildingClassTypes)(GC.getBuildingInfo(eBuilding).getBuildingClassType())) * iChange);
 	}
@@ -7354,7 +7358,7 @@ void CvCity::changeCurrAirlift(int iChange)
 int CvCity::getMaxAirlift() const
 {
 	// BuildingEffects/iAirlift of the traits of the owner (added by Trait Workshop)
-	return std::max(0, m_iMaxAirlift + GET_PLAYER(getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getAirlift));
+	return std::max(0, m_iMaxAirlift + getTraitAirlift());
 }
 
 

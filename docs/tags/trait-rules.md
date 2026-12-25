@@ -395,6 +395,7 @@
   - `iHurryAngerModifier`（緊急生産の怒りの持続の増減 %）。`CvCity::getHurryAngerModifier` が建物の値に足す。
   - `iAirUnitCapacity`（都市に置ける空軍ユニットの数）。`CvCity::getAirUnitCapacity` が足す。
   - `iAirlift`（空輸の数）。`CvCity::getMaxAirlift` が足す。全都市が空輸の出発地・到着地になる。
+  - `iAirlift` の制限（2026-12-25。ゲーム内は未確認）: `iAirliftRange`（マス数。航空ユニットと同じ `plotDistance`。0 で無制限）、`bAirliftCoastalOnly`（出発地も到着地も海に面した都市。内陸の都市は空輸の数も増えない）、`bAirliftNoOcean`（外洋を越えられない。`CvPlot::getRegion` が違う都市へは飛べない = 浅い海でつながった島へは飛べる）、`AirliftOceanTech`（この技術で `bAirliftNoOcean` がなくなる）。判定は `CvCity::canTraitAirliftTo`（`CvUnit::canAirliftAt` から）。出発する都市に空港（建物の `iAirlift`）があれば、制限はない。
   - `bAllowsNukes`（核が使えるようになる）。志向を得たときに `CvGame::makeNukesValid(true)`。建物・プロジェクトと同じく全プレイヤーが対象で、あとで失っても戻らない。核のユニットの技術は別に必要。
   - `bNukeImmuneBuildings`（核攻撃を受けたこの志向のプレイヤーの都市で、建物が壊れない）。`CvPlot::nuke`。建物の `bNukeImmune` を都市全体に広げたもの。ユニットと人口は影響を受ける。
   - `GlobalSeaPlotYieldChanges`（全都市の海タイルの産出。`iYield` を食料・生産・商業の順に）。`CvPlayer::changeSeaPlotYield`。
@@ -403,7 +404,7 @@
 - 建物と違い、都市ごとの値（緊急生産の怒り・空軍の数・空輸）はそのつど志向を合計するので、志向を得た後に建てた都市にも、失ったときにも自動で反映される。セーブデータは変わらない。
 - 志向を失って空軍の上限が下がっても、超えた空軍ユニットを追い出す処理はない。緊急生産の怒りの残りの期間は、志向の得失では比率で調整し直さない。
 - AI は BtS と同じ関数で値を見るので、AI 側の追加はない。
-- Python: `CvTraitInfo.getAnarchyModifier()`・`getHurryAngerModifier()`・`getAirUnitCapacity()`・`getAirlift()`・`isAllowsNukes()`・`isNukeImmuneBuildings()`・`getGlobalSeaPlotYieldChange(i)`・`getGlobalSpaceProductionModifier()`
+- Python: `CvTraitInfo.getAnarchyModifier()`・`getHurryAngerModifier()`・`getAirUnitCapacity()`・`getAirlift()`・`getAirliftRange()`・`isAirliftCoastalOnly()`・`isAirliftNoOcean()`・`getAirliftOceanTech()`・`isAllowsNukes()`・`isNukeImmuneBuildings()`・`getGlobalSeaPlotYieldChange(i)`・`getGlobalSpaceProductionModifier()`
 
 ## `TraitInfo/Spaceship`（宇宙船の打ち上げ）
 

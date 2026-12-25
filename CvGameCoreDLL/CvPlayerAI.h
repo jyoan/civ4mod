@@ -63,6 +63,7 @@ public:
 	void AI_doGreatPeopleHurry();	// added by Trait Workshop
 	int AI_nearbyCityFoundValue(int iX, int iY) const;	// added by Trait Workshop
 	bool AI_isNewCityFreshWater(const CvPlot* pPlot) const;	// added by Trait Workshop
+	int AI_foundedTerrainYieldChange(const CvPlot* pCityPlot, const CvPlot* pPlot, YieldTypes eYield) const;	// added by Trait Workshop: CityFoundedTerrains of the traits
 	int AI_religionCountValue() const;	// added by Trait Workshop
 
 	void AI_doPeace();

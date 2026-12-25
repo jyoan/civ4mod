@@ -1201,9 +1201,9 @@ bool CvDLLButtonPopup::launchProductionPopup(CvPopup* pPopup, CvPopupInfo &info)
 		iNumBuilds++;
 	}
 
-	for (int iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
+	for (int iI = 0; iI < GET_PLAYER(pCity->getOwnerINLINE()).getNumTrainableUnits(); iI++)	// changed by Trait Workshop: bStackUniques of the traits
 	{
-		UnitTypes eLoopUnit = (UnitTypes)GET_PLAYER(pCity->getOwnerINLINE()).getCivilizationUnit(iI);
+		UnitTypes eLoopUnit = (UnitTypes)GET_PLAYER(pCity->getOwnerINLINE()).getTrainableUnit(iI);
 
 		if (eLoopUnit != NO_UNIT)
 		{
@@ -1219,9 +1219,9 @@ bool CvDLLButtonPopup::launchProductionPopup(CvPopup* pPopup, CvPopupInfo &info)
 			}
 		}
 	}
-	for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+	for (int iI = 0; iI < GET_PLAYER(pCity->getOwnerINLINE()).getNumConstructableBuildings(); iI++)	// changed by Trait Workshop: bStackUniques of the traits
 	{
-		BuildingTypes eLoopBuilding = ((BuildingTypes)(GET_PLAYER(pCity->getOwnerINLINE()).getCivilizationBuilding(iI)));
+		BuildingTypes eLoopBuilding = (BuildingTypes)GET_PLAYER(pCity->getOwnerINLINE()).getConstructableBuilding(iI);
 
 		if (eLoopBuilding != NO_BUILDING)
 		{

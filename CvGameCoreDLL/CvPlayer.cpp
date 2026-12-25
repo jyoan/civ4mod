@@ -1851,7 +1851,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 		if (paiNumRealBuilding[iI] > 0)
 		{
 			BuildingClassTypes eBuildingClass = (BuildingClassTypes)GC.getBuildingInfo((BuildingTypes)iI).getBuildingClassType();
-			if (::isWorldWonderClass(eBuildingClass))
+			if (::isWorldWonderClass(eBuildingClass) || isCivilizationBuilding((BuildingTypes)iI))	// isCivilizationBuilding added by Trait Workshop: bStackUniques
 			{
 				eBuilding = (BuildingTypes)iI;
 			}
@@ -5583,6 +5583,8 @@ void CvPlayer::found(int iX, int iY)
 		pCity->setHasReligion(getStateReligion(), true, true, true);
 	}
 
+	changeFoundedTerrains(pCity);	// CityFoundedTerrains of the traits (added by Trait Workshop)
+
 	// NewCityCultureLevel: the culture of the level for the game speed
 	if (getNewCityCultureLevel() != NO_CULTURELEVEL)
 	{
@@ -5703,8 +5705,8 @@ bool CvPlayer::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool
 
 	eUnitClass = ((UnitClassTypes)(GC.getUnitInfo(eUnit).getUnitClassType()));
 
-	FAssert(getCivilizationUnit(eUnitClass) == eUnit);
-	if (getCivilizationUnit(eUnitClass) != eUnit)
+	FAssert(isCivilizationUnit(eUnit));
+	if (!isCivilizationUnit(eUnit))	// changed by Trait Workshop: bStackUniques of the traits
 	{
 		return false;
 	}
@@ -5830,8 +5832,8 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 
 	eBuildingClass = ((BuildingClassTypes)(GC.getBuildingInfo(eBuilding).getBuildingClassType()));
 
-	FAssert(getCivilizationBuilding(eBuildingClass) == eBuilding);
-	if (getCivilizationBuilding(eBuildingClass) != eBuilding)
+	FAssert(isCivilizationBuilding(eBuilding));
+	if (!isCivilizationBuilding(eBuilding))	// changed by Trait Workshop: bStackUniques of the traits
 	{
 		return false;
 	}

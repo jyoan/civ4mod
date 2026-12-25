@@ -2061,9 +2061,9 @@ void CvGame::startFlyoutMenu(const CvPlot* pPlot, std::vector<CvFlyoutMenuData>&
 		{
 			szBuffer = gDLL->getText("TXT_KEY_CHANGE_PRODUCTION");
 			aFlyoutItems.push_back(CvFlyoutMenuData(NO_FLYOUT, -1, -1, -1, szBuffer));
-			for (int iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
+			for (int iI = 0; iI < GET_PLAYER(pCity->getOwnerINLINE()).getNumTrainableUnits(); iI++)	// changed by Trait Workshop: bStackUniques of the traits
 			{
-				UnitTypes eLoopUnit = (UnitTypes) GET_PLAYER(pCity->getOwnerINLINE()).getCivilizationUnit(iI);
+				UnitTypes eLoopUnit = (UnitTypes) GET_PLAYER(pCity->getOwnerINLINE()).getTrainableUnit(iI);
 				if (eLoopUnit != NO_UNIT)
 				{
 					if (pCity->canTrain(eLoopUnit))
@@ -2074,9 +2074,9 @@ void CvGame::startFlyoutMenu(const CvPlot* pPlot, std::vector<CvFlyoutMenuData>&
 				}
 			}
 
-			for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+			for (int iI = 0; iI < GET_PLAYER(pCity->getOwnerINLINE()).getNumConstructableBuildings(); iI++)	// changed by Trait Workshop: bStackUniques of the traits
 			{
-				BuildingTypes eLoopBuilding = (BuildingTypes)GET_PLAYER(pCity->getOwnerINLINE()).getCivilizationBuilding(iI);
+				BuildingTypes eLoopBuilding = (BuildingTypes)GET_PLAYER(pCity->getOwnerINLINE()).getConstructableBuilding(iI);
 				if (eLoopBuilding != NO_BUILDING)
 				{
 					if (pCity->canConstruct(eLoopBuilding))

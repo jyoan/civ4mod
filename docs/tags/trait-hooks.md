@@ -73,6 +73,8 @@
 - `CvTraitInterface.py` の共通関数: 値 `scaleBySpeed(iValue, 'Train')`（ゲーム速度の `iTrainPercent` などで掛ける）・`startEra()`・`isEveryTurns(iTurns)`・`capitalPlot(pPlayer)`、効果 `gainGold`・`createUnits(pPlayer, 'UNITCLASS_X', iNum, pPlot)`（文明のユニット）・`addBuilding(pCity, 'BUILDINGCLASS_X')`（文明の建物）。
 - 2026-11-15 に、都市の判定 `isCoastalCity(pCity)`（海に面する）・`isOverseasCity(pCity)`・`isNewWorldCity(pCity)` と、`createExecutives(pPlayer, eCorporation, iNum, pCity)`（その企業を広める文明のユニット）を足した。
 - `gainEspionagePoints(pPlayer, iPoints)`（2026-12-25）: 出会っているすべての文明（チーム）への諜報ポイントを `iPoints` ずつ増やす。
+- `isDistantCity(pPlayer, pCity, iMinCoastalDistance)`・`grantNextBonus(pPlayer, eTrait, pCity, ['BONUS_SPICES', 'BONUS_INCENSE'], iNum, iMinCoastalDistance)`（2026-12-25）: `PyOnCityFounded` 用。首都と違う陸地（`CyCity.area`）か、同じ陸地なら首都から `iMinCoastalDistance` マス以上離れた沿岸の都市に、一覧の次の資源を `iNum` 個出させる（`CyCity.changeFreeBonus`。技術も施設も要らない）。資源ごとに 1 ゲームに 1 回で、志向のカウンターを使う。
+- `addRandomPromotion(pUnit, ['PROMOTION_COMBAT1', 'PROMOTION_DRILL1'])`（2026-12-25）: 一覧のうち、まだ持っていない昇進を 1 つランダムに得て、持ち主にメッセージを出す。
 - `addColonyBuildings(pCity, ['BUILDINGCLASS_LIGHTHOUSE'], ['BUILDINGCLASS_HARBOR'], True)`（2026-12-05。ポルトガルの式を関数にした）: 都市が海外か新大陸なら（`bCoastalOnly` が True なら海に面した都市だけ） 1 つ目の一覧の建物、新大陸ならさらに 2 つ目の一覧の建物を置く（`addBuilding`）。
 - 効果の説明は志向の `Help` に書く（志向の説明文に出る。BtS の志向のテキストと同じく `[NEWLINE][SPACE][SPACE][ICON_BULLET]` で始める）。
 - キャッシュなし（`CvTraitInfo` はストリーム版の `read` / `write` を持たない）。

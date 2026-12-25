@@ -90,6 +90,16 @@
 - 志向の分は `readPass3()` で番号に変える。
 - 説明文は `TXT_KEY_NEW_CITY_CULTURE_LEVEL`（「新しい都市は文化レベル未熟から始まる」）で、志向と建物で共通
 
+## `TraitInfo/CityFoundedTerrains`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-25（ゲーム内は未確認）。都市を建設すると、都市のタイルと周囲 `iRange` マス（省略すると 1）の地形が変わる。`<CityFoundedTerrain>` の `TerrainType` が `NewTerrainType` になる。地形は地形の特徴ではない（`TERRAIN_TUNDRA` など）。
+- 丘・地形の特徴・資源・施設は残る。山と、ほかのプレイヤーの領土のタイルは変わらない。陸と水を入れ替える組は読み込みで捨てる。変わった地形は、志向や都市を失っても戻らない。占領・取引で得た都市では起きない。
+- `CvPlayer::found` → `CvPlayer::changeFoundedTerrains`（判定は `getFoundedTerrain`）。`PyOnCityFounded` より前。
+- AI は、都市の場所を選ぶとき、変わった後の産出で計算する（`AI_foundValue` の `AI_foundedTerrainYieldChange`。ゲーム開始の位置を決めるときは含まない）。
+- 説明文は `TXT_KEY_TRAIT_CITY_FOUNDED_TERRAIN`（組ごとに 1 行）。セーブデータは変わらない。
+- Python: `CvTraitInfo.getCityFoundedTerrainRange()`・`getNumCityFoundedTerrains()`・`getCityFoundedTerrainFrom(i)`・`getCityFoundedTerrainTo(i)`
+
 ## `TraitInfo/CityFoundedUnits`
 
 - ファイル: `CIV4TraitInfos.xml`

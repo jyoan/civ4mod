@@ -4067,6 +4067,12 @@ bool CvUnit::canAirliftAt(const CvPlot* pPlot, int iX, int iY) const
 		return false;
 	}
 
+	// The limits of iAirlift of the traits (added by Trait Workshop)
+	if (!pPlot->getPlotCity()->canTraitAirliftTo(pTargetCity))
+	{
+		return false;
+	}
+
 	return true;
 }
 
@@ -7436,7 +7442,7 @@ CvCity* CvUnit::getUpgradeCity(UnitTypes eUnit, bool bSearch, int* iSearchValue)
 	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
 	CvUnitInfo& kUnitInfo = GC.getUnitInfo(eUnit);
 
-	if (kPlayer.getCivilizationUnit(kUnitInfo.getUnitClassType()) != eUnit)
+	if (!kPlayer.isCivilizationUnit(eUnit))	// changed by Trait Workshop: bStackUniques of the traits
 	{
 		return false;
 	}

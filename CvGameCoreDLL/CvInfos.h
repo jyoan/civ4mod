@@ -5624,6 +5624,12 @@ public:
 	int getCityFoundedUnitClass(int i) const;		// Exposed to Python
 	int getCityFoundedUnitNum(int i) const;			// Exposed to Python
 	const CityCondition& getCityFoundedUnitCondition(int i) const;
+	int getCityFoundedTerrainRange() const;		// Exposed to Python: CityFoundedTerrains (added by Trait Workshop)
+	int getNumCityFoundedTerrains() const;			// Exposed to Python
+	int getCityFoundedTerrainFrom(int i) const;		// Exposed to Python
+	int getCityFoundedTerrainTo(int i) const;		// Exposed to Python
+	bool isAnyCityFoundedTerrain() const;
+	int getCityFoundedTerrainChange(int iTerrain) const;	// the new terrain, NO_TERRAIN if it stays
 	bool isFoundingVassal() const;					// Exposed to Python: FoundingVassal (added by Trait Workshop)
 	int getFoundingVassalCivilization() const;		// Exposed to Python: NO_CIVILIZATION = chosen by the game
 	int getFoundingVassalLeader() const;			// Exposed to Python: NO_LEADER = chosen by the game
@@ -5699,6 +5705,8 @@ public:
 	bool isNoAutoRaze() const;				// Exposed to Python (added by Trait Workshop)
 	bool isConquestLearnUniqueUnits() const;		// Exposed to Python (added by Trait Workshop): see CvPlayer::learnConquestUniques
 	bool isConquestLearnUniqueBuildings() const;	// Exposed to Python (added by Trait Workshop)
+	bool isLearnFromVassals() const;	// Exposed to Python: Conquest/bLearnFromVassals (added by Trait Workshop)
+	bool isStackUniques() const;	// Exposed to Python: Conquest/bStackUniques (added by Trait Workshop)
 	// Batch of 2026-11-17 (added by Trait Workshop)
 	int getStateReligionHappiness() const;			// Exposed to Python: as the civics
 	int getStateReligionHealth() const;				// Exposed to Python
@@ -6046,6 +6054,10 @@ public:
 	int getHurryAngerModifier() const;	// Exposed to Python: BuildingEffects/iHurryAngerModifier (added by Trait Workshop)
 	int getAirUnitCapacity() const;	// Exposed to Python: BuildingEffects/iAirUnitCapacity (added by Trait Workshop)
 	int getAirlift() const;	// Exposed to Python: BuildingEffects/iAirlift (added by Trait Workshop)
+	int getAirliftRange() const;	// Exposed to Python: BuildingEffects/iAirliftRange, 0 = no limit (added by Trait Workshop)
+	bool isAirliftCoastalOnly() const;	// Exposed to Python: BuildingEffects/bAirliftCoastalOnly (added by Trait Workshop)
+	bool isAirliftNoOcean() const;	// Exposed to Python: BuildingEffects/bAirliftNoOcean (added by Trait Workshop)
+	int getAirliftOceanTech() const;	// Exposed to Python: BuildingEffects/AirliftOceanTech, NO_TECH if none (added by Trait Workshop)
 	bool isAllowsNukes() const;	// Exposed to Python: BuildingEffects/bAllowsNukes (added by Trait Workshop)
 	bool isNukeImmuneBuildings() const;	// Exposed to Python: BuildingEffects/bNukeImmuneBuildings (added by Trait Workshop)
 	int getGlobalSeaPlotYieldChange(int i) const;	// Exposed to Python: BuildingEffects/GlobalSeaPlotYieldChanges (added by Trait Workshop)
@@ -6080,6 +6092,7 @@ public:
 
 	bool read(CvXMLLoadUtility* pXML);
 	void readModValues(CvXMLLoadUtility* pXML);	// added by Trait Workshop: a part of read()
+	void readCityFoundedTerrains(CvXMLLoadUtility* pXML);	// added by Trait Workshop: a part of read()
 	void readCityFoundedUnits(CvXMLLoadUtility* pXML);	// added by Trait Workshop: a part of read()
 	void readSpecialBuildingProductionModifiers(CvXMLLoadUtility* pXML);	// added by Trait Workshop: a part of read()
 	void readCivicOptionExtraSlots(CvXMLLoadUtility* pXML);	// added by Trait Workshop: a part of read()
@@ -6194,6 +6207,9 @@ protected:
 	std::vector<int> m_aiCityFoundedUnitClasses;	// CityFoundedUnits (added by Trait Workshop)
 	std::vector<int> m_aiCityFoundedUnitNums;
 	std::vector<CityCondition> m_aCityFoundedUnitConditions;
+	int m_iCityFoundedTerrainRange;				// CityFoundedTerrains (added by Trait Workshop)
+	std::vector<int> m_aiCityFoundedTerrainFrom;
+	std::vector<int> m_aiCityFoundedTerrainTo;
 	bool m_bFoundingVassal;					// FoundingVassal (added by Trait Workshop)
 	int m_iFoundingVassalCivilization;
 	int m_iFoundingVassalLeader;
@@ -6281,6 +6297,8 @@ protected:
 	bool m_bNoAutoRaze;	// added by Trait Workshop
 	bool m_bConquestLearnUniqueUnits;	// added by Trait Workshop
 	bool m_bConquestLearnUniqueBuildings;	// added by Trait Workshop
+	bool m_bLearnFromVassals;	// added by Trait Workshop: Conquest/bLearnFromVassals
+	bool m_bStackUniques;	// added by Trait Workshop: Conquest/bStackUniques
 	int m_iStateReligionHappiness;	// added by Trait Workshop
 	int m_iStateReligionHealth;	// added by Trait Workshop
 	int m_iStateReligionGreatPeopleRateModifier;	// added by Trait Workshop
@@ -6592,6 +6610,10 @@ protected:
 	int m_iHurryAngerModifier;	// added by Trait Workshop: BuildingEffects/iHurryAngerModifier
 	int m_iAirUnitCapacity;	// added by Trait Workshop: BuildingEffects/iAirUnitCapacity
 	int m_iAirlift;	// added by Trait Workshop: BuildingEffects/iAirlift
+	int m_iAirliftRange;	// added by Trait Workshop: BuildingEffects/iAirliftRange
+	bool m_bAirliftCoastalOnly;	// added by Trait Workshop: BuildingEffects/bAirliftCoastalOnly
+	bool m_bAirliftNoOcean;	// added by Trait Workshop: BuildingEffects/bAirliftNoOcean
+	int m_iAirliftOceanTech;	// added by Trait Workshop: BuildingEffects/AirliftOceanTech
 	bool m_bAllowsNukes;	// added by Trait Workshop: BuildingEffects/bAllowsNukes
 	bool m_bNukeImmuneBuildings;	// added by Trait Workshop: BuildingEffects/bNukeImmuneBuildings
 	int* m_paiGlobalSeaPlotYieldChange;	// added by Trait Workshop: BuildingEffects/GlobalSeaPlotYieldChanges

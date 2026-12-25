@@ -91,6 +91,8 @@ void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 	m_aHireWars.clear();	// HireWar of the traits (added by Trait Workshop)
 	m_aMarriages.clear();	// Marriage of the traits (added by Trait Workshop)
 	m_aTributes.clear();	// PeaceTribute of the traits (added by Trait Workshop)
+	m_aiStackedUnits.clear();	// bStackUniques of the traits (added by Trait Workshop)
+	m_aiStackedBuildings.clear();
 	m_iFarthestVoyage = 0;	// PyOnFarthestVoyage of the traits (added by Trait Workshop)
 	m_iTimeZoneRecord = 0;	// TimeZones of the traits (added by Trait Workshop)
 	m_iNumCityTimeZones = 0;
@@ -278,7 +280,7 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 13;
+	uint uiFlag = 14;
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Traits given during the game (FreeTraits, ConditionalFreeTraits, temporary and random traits, the counters)
@@ -415,6 +417,18 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 
 	// JustWar of the traits (uiFlag 13)
 	pStream->Write(MAX_TEAMS, m_aiJustWarCauses);
+
+	// The uniques of bStackUniques of the traits (uiFlag 14)
+	pStream->Write((int)m_aiStackedUnits.size());
+	for (iI = 0; iI < (int)m_aiStackedUnits.size(); iI++)
+	{
+		pStream->Write(m_aiStackedUnits[iI]);
+	}
+	pStream->Write((int)m_aiStackedBuildings.size());
+	for (iI = 0; iI < (int)m_aiStackedBuildings.size(); iI++)
+	{
+		pStream->Write(m_aiStackedBuildings[iI]);
+	}
 }
 
 void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
@@ -619,6 +633,25 @@ void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
 	if (uiFlag > 12)
 	{
 		pStream->Read(MAX_TEAMS, m_aiJustWarCauses);
+	}
+
+	// The uniques of bStackUniques of the traits
+	if (uiFlag > 13)
+	{
+		int iNumStacked = 0;
+
+		pStream->Read(&iNumStacked);
+		for (iI = 0; iI < iNumStacked; iI++)
+		{
+			pStream->Read(&iValue);
+			m_aiStackedUnits.push_back(iValue);
+		}
+		pStream->Read(&iNumStacked);
+		for (iI = 0; iI < iNumStacked; iI++)
+		{
+			pStream->Read(&iValue);
+			m_aiStackedBuildings.push_back(iValue);
+		}
 	}
 
 	// Not saved: the traits held and the time zones with a city are counted again

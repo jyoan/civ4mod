@@ -326,6 +326,19 @@
 - 学ぶとメッセージが出る。
 - Python: `CyPlayer.isConquestLearnUniqueUnits()`、`isConquestLearnUniqueBuildings()`、`getLearnedUnit(eUnitClass)`、`getLearnedBuilding(eBuildingClass)`（なければ -1）。
 
+### Conquest/bLearnFromVassals、bStackUniques
+
+- 値: 真偽（v3）。`bLearnUniqueUnits`・`bLearnUniqueBuildings` と一緒に書く。
+- `bLearnFromVassals`: ほかの文明が属国になったときも、その文明の固有を学ぶ（降伏、平和的な属国化、独立させた自分の植民地）。属国が離れても失わない。
+- `bStackUniques`: 学んだ固有を、自国の固有や先に学んだ固有と**並べて**使う。
+  - 自国の固有があるか、すでに学んだ種類では、新しい固有が追加され、どちらも作れる。固有のない種類で最初に学んだものは、これまでどおり普通のものと替わる。
+  - 同じ種類の固有建造物が、1 つの都市に並んで建つ。効果は足される。ほかの建物の前提の数では、都市ごとに 1 つと数える。社会制度などの、種類ごとの幸福と衛生は、1 つにだけ付く。
+  - 世界遺産・チーム遺産・国家遺産は並ばない。
+  - 都市を取られると、並んだ建物は相手の建物 1 つにまとまる。
+  - 志向を失うと、並べた固有は作れなくなる（建ったものは残る）。
+- AI は、生産するものを選ぶときに、並べた固有も比べる。
+- Python: `CyPlayer.isLearnFromVassals()`、`isStackUniques()`、`getNumTrainableUnits()`、`getTrainableUnit(i)`、`getNumConstructableBuildings()`、`getConstructableBuilding(i)`。`i` は種類の番号で、種類の数から先が並べた固有（なければ -1）。都市画面を変えた Mod では、`getCivilizationUnit(i)` の代わりにこれを使うと、並べた固有も一覧に出る。
+
 ### Conquest/bHeal
 
 - 値: 真偽。

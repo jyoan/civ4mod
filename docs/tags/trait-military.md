@@ -135,6 +135,24 @@
 - 説明文は `TXT_KEY_TRAIT_CONQUEST_LEARN_UNIQUE_UNITS` / `_BUILDINGS`。
 - Python は `CyPlayer.isConquestLearnUniqueUnits` / `isConquestLearnUniqueBuildings` / `getLearnedUnit(iUnitClass)` / `getLearnedBuilding(iBuildingClass)`（なければ -1）
 
+## `TraitInfo/Conquest/bLearnFromVassals`、`bStackUniques`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-25（ゲーム内は未確認）。どちらも `bLearnUniqueUnits`・`bLearnUniqueBuildings` に足して使う（単独では何も起きない）。
+- `bLearnFromVassals`: ほかのチームが属国になった時点で（降伏・平和的な属国化・自分が独立させた植民地。`CvTeam::setVassal` → `CvTeam::teachVassalUniques`）、そのチームの文明の固有を征服と同じように学ぶ（`CvPlayer::learnConquestUniques`）。属国が離れても失わない。
+- `bStackUniques`: 固有を並べて使う。
+  - 自国の固有がある種類と、すでに学んだ種類では、新しく学んだ固有を、置き換えずに追加する（`CvPlayer::m_aiStackedUnits`・`m_aiStackedBuildings`。`CvPlayer` のブロックの `uiFlag` 14）。固有のない種類で最初に学んだものは、これまでどおり普通のものと替わる（建て替えも同じ）。
+  - 世界遺産・チーム遺産・国家遺産の種類（`isLimitedWonderClass`）は並べない（これまでどおり、自国の固有がなければ替わる）。
+  - 同じ都市に、同じ種類の建物が並んで建つ（オデオンと球技場）。効果はそれぞれが足される。
+  - 前提の数（大聖堂に寺院 3 つなど）と都市内の前提では、その種類を**都市ごとに 1** と数える（`CvCity::processBuilding` の `hasOtherBuildingOfClass`、`hasBuildingOfClass`）。
+  - 種類ごとの幸福・衛生（社会制度・建物の `BuildingHappinessChanges` など）は、その種類の本来の 1 つにだけ付く。
+  - ほかの文明に都市を取られると、BtS の仕組みで、並んだ建物は相手の 1 つにまとまる。自分が占領した都市の、学んだ固有はそのまま残る。
+  - 志向を失うと、並べた固有は作れなくなる（建った建物とユニットは残る。志向が戻れば、また作れる）。
+- 仕組み: 「種類 → 1 つ」の `getCivilizationUnit`・`getCivilizationBuilding` はそのままで、作れるものを回るところだけが `getNumTrainableUnits`・`getTrainableUnit(i)`、`getNumConstructableBuildings`・`getConstructableBuilding(i)` を使う（番号は種類の数までが種類、その先が並べた固有。都市画面・生産の選択・`WIDGET_TRAIN`・`WIDGET_CONSTRUCT` の番号も同じ）。作れるかは `isCivilizationUnit`・`isCivilizationBuilding`。
+- AI は、生産するユニットと建物を選ぶときに、並べた固有も比べる（`AI_bestUnitAI`・`AI_bestBuildingThreshold`）。アップグレードの資金の見積もりは、種類ごとの 1 つだけで計算する。
+- 説明文: `bStackUniques` があると `TXT_KEY_TRAIT_STACK_UNIQUE_UNITS` / `_BUILDINGS`、`bLearnFromVassals` は `TXT_KEY_TRAIT_LEARN_FROM_VASSALS`。メッセージは征服と同じ。
+- Python は `CyPlayer.isLearnFromVassals()`・`isStackUniques()`・`getNumTrainableUnits()`・`getTrainableUnit(i)`・`getNumConstructableBuildings()`・`getConstructableBuilding(i)` と、`CvTraitInfo.isLearnFromVassals()`・`isStackUniques()`
+
 ## `TraitInfo/Borders/iEnemyMoveCost`
 
 - ファイル: `CIV4TraitInfos.xml`

@@ -172,6 +172,9 @@ m_bNoConquestPopulationLoss(false),
 m_bNoAutoRaze(false),
 m_bConquestLearnUniqueUnits(false),
 m_bConquestLearnUniqueBuildings(false),
+m_bLearnFromVassals(false),
+m_bStackUniques(false),
+m_iCityFoundedTerrainRange(1),
 m_iStateReligionHappiness(0),
 m_iStateReligionHealth(0),
 m_iStateReligionGreatPeopleRateModifier(0),
@@ -355,6 +358,10 @@ m_iAnarchyModifier(0),
 m_iHurryAngerModifier(0),
 m_iAirUnitCapacity(0),
 m_iAirlift(0),
+m_iAirliftRange(0),
+m_bAirliftCoastalOnly(false),
+m_bAirliftNoOcean(false),
+m_iAirliftOceanTech(NO_TECH),
 m_bAllowsNukes(false),
 m_bNukeImmuneBuildings(false),
 m_paiGlobalSeaPlotYieldChange(NULL),
@@ -899,6 +906,47 @@ bool CvTraitInfo::isAnyMapWrap() const
 	return m_bWrapX || m_bWrapY || m_bUnitsWrapX || m_bUnitsWrapY;
 }
 
+// CityFoundedTerrains (added by Trait Workshop): the terrain around a new city changes (CvPlayer::changeFoundedTerrains)
+int CvTraitInfo::getCityFoundedTerrainRange() const
+{
+	return m_iCityFoundedTerrainRange;
+}
+
+int CvTraitInfo::getNumCityFoundedTerrains() const
+{
+	return (int)m_aiCityFoundedTerrainFrom.size();
+}
+
+int CvTraitInfo::getCityFoundedTerrainFrom(int i) const
+{
+	return (i > -1 && i < getNumCityFoundedTerrains()) ? m_aiCityFoundedTerrainFrom[i] : NO_TERRAIN;
+}
+
+int CvTraitInfo::getCityFoundedTerrainTo(int i) const
+{
+	return (i > -1 && i < getNumCityFoundedTerrains()) ? m_aiCityFoundedTerrainTo[i] : NO_TERRAIN;
+}
+
+bool CvTraitInfo::isAnyCityFoundedTerrain() const
+{
+	return !m_aiCityFoundedTerrainFrom.empty();
+}
+
+int CvTraitInfo::getCityFoundedTerrainChange(int iTerrain) const
+{
+	int iI;
+
+	for (iI = 0; iI < getNumCityFoundedTerrains(); iI++)
+	{
+		if (m_aiCityFoundedTerrainFrom[iI] == iTerrain)
+		{
+			return m_aiCityFoundedTerrainTo[iI];
+		}
+	}
+
+	return NO_TERRAIN;
+}
+
 // CityFoundedUnits (added by Trait Workshop): units the player gets in each city it founds
 int CvTraitInfo::getNumCityFoundedUnits() const
 {
@@ -1328,6 +1376,20 @@ bool CvTraitInfo::isConquestLearnUniqueUnits() const
 bool CvTraitInfo::isConquestLearnUniqueBuildings() const
 {
 	return m_bConquestLearnUniqueBuildings;
+}
+
+// Conquest/bLearnFromVassals (added by Trait Workshop): what bLearnUniqueUnits and bLearnUniqueBuildings teach, also from a
+// civilization that becomes a vassal (CvTeam::teachVassalUniques)
+bool CvTraitInfo::isLearnFromVassals() const
+{
+	return m_bLearnFromVassals;
+}
+
+// Conquest/bStackUniques (added by Trait Workshop): the learned uniques stand beside the unique of the player and the ones learned
+// before (CvPlayer::getTrainableUnit, getConstructableBuilding)
+bool CvTraitInfo::isStackUniques() const
+{
+	return m_bStackUniques;
 }
 
 // iStateReligionHappiness (added by Trait Workshop): as the civics, happiness of the cities with the state religion
@@ -3551,6 +3613,28 @@ int CvTraitInfo::getAirlift() const
 	return m_iAirlift;
 }
 
+// The limits of iAirlift (added by Trait Workshop): see CvCity::getTraitAirlift and canTraitAirliftTo. The slots of the buildings
+// (airport) have no limit
+int CvTraitInfo::getAirliftRange() const
+{
+	return m_iAirliftRange;
+}
+
+bool CvTraitInfo::isAirliftCoastalOnly() const
+{
+	return m_bAirliftCoastalOnly;
+}
+
+bool CvTraitInfo::isAirliftNoOcean() const
+{
+	return m_bAirliftNoOcean;
+}
+
+int CvTraitInfo::getAirliftOceanTech() const
+{
+	return m_iAirliftOceanTech;
+}
+
 bool CvTraitInfo::isAllowsNukes() const
 {
 	return m_bAllowsNukes;
@@ -4169,6 +4253,46 @@ void CvTraitInfo::readModValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bInlandCanals, "bInlandCanals");
 }
 
+// The part of read() for CityFoundedTerrains (added by Trait Workshop): the terrains are loaded before the traits. An item with a
+// missing terrain, or one that would turn land into water or water into land, is dropped
+void CvTraitInfo::readCityFoundedTerrains(CvXMLLoadUtility* pXML)
+{
+	m_iCityFoundedTerrainRange = 1;
+	m_aiCityFoundedTerrainFrom.clear();
+	m_aiCityFoundedTerrainTo.clear();
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CityFoundedTerrains"))
+	{
+		pXML->GetChildXmlValByName(&m_iCityFoundedTerrainRange, "iRange", 1);
+
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CityFoundedTerrain"))
+		{
+			do
+			{
+				CvString szTerrain;
+				int iFrom;
+				int iTo;
+
+				pXML->GetChildXmlValByName(szTerrain, "TerrainType");
+				iFrom = pXML->FindInInfoClass(szTerrain);
+				szTerrain = "";
+				pXML->GetChildXmlValByName(szTerrain, "NewTerrainType");
+				iTo = pXML->FindInInfoClass(szTerrain);
+
+				if (iFrom > -1 && iTo > -1 && iFrom != iTo && GC.getTerrainInfo((TerrainTypes)iFrom).isWater() == GC.getTerrainInfo((TerrainTypes)iTo).isWater())
+				{
+					m_aiCityFoundedTerrainFrom.push_back(iFrom);
+					m_aiCityFoundedTerrainTo.push_back(iTo);
+				}
+			}
+			while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "CityFoundedTerrain"));
+
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+}
+
 // The part of read() for CityFoundedUnits (added by Trait Workshop). v3 removed bCoastalOnly of v1.0 (CityCondition/bCoastal)
 void CvTraitInfo::readCityFoundedUnits(CvXMLLoadUtility* pXML)
 {
@@ -4518,6 +4642,8 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_bNoAutoRaze, "bNoAutoRaze");
 		pXML->GetChildXmlValByName(&m_bConquestLearnUniqueUnits, "bLearnUniqueUnits");
 		pXML->GetChildXmlValByName(&m_bConquestLearnUniqueBuildings, "bLearnUniqueBuildings");
+		pXML->GetChildXmlValByName(&m_bLearnFromVassals, "bLearnFromVassals");
+		pXML->GetChildXmlValByName(&m_bStackUniques, "bStackUniques");
 		pXML->GetChildXmlValByName(&m_bConquestHeal, "bHeal");
 		pXML->GetChildXmlValByName(&m_bConquestStateReligion, "bStateReligion");
 		readTypeList(pXML, "ReligionBuildings", m_aszConquestReligionBuildingTypes);
@@ -4890,12 +5016,21 @@ void CvTraitInfo::readCivicRules(CvXMLLoadUtility* pXML)
 // the cities or to the player, in the format of CIV4BuildingInfos.xml
 void CvTraitInfo::readBuildingEffects(CvXMLLoadUtility* pXML)
 {
+	CvString szTextVal;
+
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "BuildingEffects"))
 	{
 		pXML->GetChildXmlValByName(&m_iAnarchyModifier, "iAnarchyModifier");
 		pXML->GetChildXmlValByName(&m_iHurryAngerModifier, "iHurryAngerModifier");
 		pXML->GetChildXmlValByName(&m_iAirUnitCapacity, "iAirUnitCapacity");
 		pXML->GetChildXmlValByName(&m_iAirlift, "iAirlift");
+		pXML->GetChildXmlValByName(&m_iAirliftRange, "iAirliftRange");
+		pXML->GetChildXmlValByName(&m_bAirliftCoastalOnly, "bAirliftCoastalOnly");
+		pXML->GetChildXmlValByName(&m_bAirliftNoOcean, "bAirliftNoOcean");
+		if (pXML->GetChildXmlValByName(szTextVal, "AirliftOceanTech"))
+		{
+			m_iAirliftOceanTech = pXML->FindInInfoClass(szTextVal);	// the techs are loaded before the traits
+		}
 		pXML->GetChildXmlValByName(&m_bAllowsNukes, "bAllowsNukes");
 		pXML->GetChildXmlValByName(&m_bNukeImmuneBuildings, "bNukeImmuneBuildings");
 		readYieldChanges(pXML, "GlobalSeaPlotYieldChanges", &m_paiGlobalSeaPlotYieldChange);
@@ -5845,6 +5980,7 @@ bool CvTraitInfo::read(CvXMLLoadUtility* pXML)
 	// The rest, in parts in the order it was read before: the tags of the mod and some arrays of BtS (changed by Trait Workshop)
 	readModValues(pXML);
 	readCityFoundedUnits(pXML);
+	readCityFoundedTerrains(pXML);
 	readStartBias(pXML);
 	readCityAndEconomyValues(pXML);
 	readYieldAndUnitArrays(pXML);

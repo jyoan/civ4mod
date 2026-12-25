@@ -2515,6 +2515,176 @@ int CvPlayer::getLearnedBuilding(int iBuildingClass) const
 	return ((m_paiLearnedBuilding != NULL && iBuildingClass >= 0 && iBuildingClass < GC.getNumBuildingClassInfos()) ? m_paiLearnedBuilding[iBuildingClass] : NO_BUILDING);
 }
 
+// Conquest/bLearnFromVassals of the traits (added by Trait Workshop): see CvTeam::teachVassalUniques
+bool CvPlayer::isLearnFromVassals() const
+{
+	return hasTraitFlag(&CvTraitInfo::isLearnFromVassals);
+}
+
+// Conquest/bStackUniques of the traits (added by Trait Workshop): the uniques of m_aiStackedUnits and m_aiStackedBuildings can be
+// trained and constructed beside the unit and the building of their class. Only while a trait has the tag
+bool CvPlayer::isStackUniques() const
+{
+	return hasTraitFlag(&CvTraitInfo::isStackUniques);
+}
+
+bool CvPlayer::isCivilizationUnit(UnitTypes eUnit) const
+{
+	if (eUnit == NO_UNIT)
+	{
+		return false;
+	}
+
+	if (getCivilizationUnit(GC.getUnitInfo(eUnit).getUnitClassType()) == eUnit)
+	{
+		return true;
+	}
+
+	return (!m_aiStackedUnits.empty() && std::find(m_aiStackedUnits.begin(), m_aiStackedUnits.end(), (int)eUnit) != m_aiStackedUnits.end() && isStackUniques());
+}
+
+bool CvPlayer::isCivilizationBuilding(BuildingTypes eBuilding) const
+{
+	if (eBuilding == NO_BUILDING)
+	{
+		return false;
+	}
+
+	if (getCivilizationBuilding(GC.getBuildingInfo(eBuilding).getBuildingClassType()) == eBuilding)
+	{
+		return true;
+	}
+
+	return (!m_aiStackedBuildings.empty() && std::find(m_aiStackedBuildings.begin(), m_aiStackedBuildings.end(), (int)eBuilding) != m_aiStackedBuildings.end() && isStackUniques());
+}
+
+int CvPlayer::getNumTrainableUnits() const
+{
+	return GC.getNumUnitClassInfos() + ((!m_aiStackedUnits.empty() && isStackUniques()) ? (int)m_aiStackedUnits.size() : 0);
+}
+
+int CvPlayer::getTrainableUnit(int iIndex) const
+{
+	int iStacked = iIndex - GC.getNumUnitClassInfos();
+
+	if (iStacked < 0)
+	{
+		return getCivilizationUnit(iIndex);
+	}
+
+	if (iStacked >= (int)m_aiStackedUnits.size() || !isStackUniques())
+	{
+		return NO_UNIT;
+	}
+
+	// already in the list as the unit of its class (UniqueUnits of a trait gained later)
+	if (getCivilizationUnit(GC.getUnitInfo((UnitTypes)m_aiStackedUnits[iStacked]).getUnitClassType()) == m_aiStackedUnits[iStacked])
+	{
+		return NO_UNIT;
+	}
+
+	return m_aiStackedUnits[iStacked];
+}
+
+int CvPlayer::getNumConstructableBuildings() const
+{
+	return GC.getNumBuildingClassInfos() + ((!m_aiStackedBuildings.empty() && isStackUniques()) ? (int)m_aiStackedBuildings.size() : 0);
+}
+
+int CvPlayer::getConstructableBuilding(int iIndex) const
+{
+	int iStacked = iIndex - GC.getNumBuildingClassInfos();
+
+	if (iStacked < 0)
+	{
+		return getCivilizationBuilding(iIndex);
+	}
+
+	if (iStacked >= (int)m_aiStackedBuildings.size() || !isStackUniques())
+	{
+		return NO_BUILDING;
+	}
+
+	if (getCivilizationBuilding(GC.getBuildingInfo((BuildingTypes)m_aiStackedBuildings[iStacked]).getBuildingClassType()) == m_aiStackedBuildings[iStacked])
+	{
+		return NO_BUILDING;
+	}
+
+	return m_aiStackedBuildings[iStacked];
+}
+
+// CityFoundedTerrains of the traits (added by Trait Workshop): the terrain that pPlot gets when this player founds a city on
+// pCityPlot, NO_TERRAIN if it stays. Not the peaks, and not the territory of other players. Also for the AI, before the city exists
+TerrainTypes CvPlayer::getFoundedTerrain(const CvPlot* pCityPlot, const CvPlot* pPlot) const
+{
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	int iDistance;
+	int iTerrain;
+	int iI;
+
+	if (pPlot->isPeak() || (pPlot->isOwned() && pPlot->getOwnerINLINE() != getID()))
+	{
+		return NO_TERRAIN;
+	}
+
+	iDistance = stepDistance(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
+	{
+		CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+
+		if (kTrait.isAnyCityFoundedTerrain() && iDistance <= kTrait.getCityFoundedTerrainRange())
+		{
+			iTerrain = kTrait.getCityFoundedTerrainChange(pPlot->getTerrainType());
+
+			if (iTerrain != NO_TERRAIN && GC.getTerrainInfo((TerrainTypes)iTerrain).isWater() == pPlot->isWater())
+			{
+				return (TerrainTypes)iTerrain;
+			}
+		}
+	}
+
+	return NO_TERRAIN;
+}
+
+// From found(), when the city exists. Hills, features, resources and improvements stay
+void CvPlayer::changeFoundedTerrains(const CvCity* pCity)
+{
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	CvPlot* pLoopPlot;
+	TerrainTypes eTerrain;
+	int iRange = -1;
+	int iDX;
+	int iDY;
+	int iI;
+
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
+	{
+		if (GC.getTraitInfo(aeTraits[iI]).isAnyCityFoundedTerrain())
+		{
+			iRange = std::max(iRange, GC.getTraitInfo(aeTraits[iI]).getCityFoundedTerrainRange());
+		}
+	}
+
+	for (iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			pLoopPlot = plotXY(pCity->getX_INLINE(), pCity->getY_INLINE(), iDX, iDY);
+
+			if (pLoopPlot != NULL)
+			{
+				eTerrain = getFoundedTerrain(pCity->plot(), pLoopPlot);
+
+				if (eTerrain != NO_TERRAIN)
+				{
+					pLoopPlot->setTerrainType(eTerrain, true, true);
+				}
+			}
+		}
+	}
+}
+
 // bGainTraitOnCapitalCapture (bAll false: acquireCity, when this player conquers the capital of eFrom),
 // bGainTraitsOnElimination (bAll true: setAlive, when eFrom is eliminated) and GainTraitsOnFriendly (doGainTraitsOnFriendly, when
 // eFrom becomes friendly) of the traits (added by Trait Workshop). The candidates are
@@ -2567,7 +2737,9 @@ void CvPlayer::gainBasicTraitsOf(PlayerTypes eFrom, bool bAll, const char* szMes
 // player conquers a city of eOldOwner, before the buildings of the city are given to this player. This player learns the unique
 // units and buildings of the civilization of eOldOwner (CIV4CivilizationInfos.xml, not the traits of eOldOwner) for the classes
 // where it has no unique of its own (getNativeCivilizationUnit / getNativeCivilizationBuilding give the default one). A later
-// one replaces an earlier one of the same class. The existing units stay as they are. In the cities of this player, the
+// one replaces an earlier one of the same class. With bStackUniques the classes with a unique (of its own or learned before) get the
+// new one beside it (m_aiStackedUnits, m_aiStackedBuildings; not the wonders, and nothing is rebuilt). CvTeam::teachVassalUniques
+// calls it for the vassals. The existing units stay as they are. In the cities of this player, the
 // buildings of the class are rebuilt as the learned one, and the orders and the production of the old unit or building move to
 // the learned one. The free buildings (setNumFreeBuilding) stay as they are, since the things that give them take them back
 void CvPlayer::learnConquestUniques(PlayerTypes eOldOwner)
@@ -2584,6 +2756,8 @@ void CvPlayer::learnConquestUniques(PlayerTypes eOldOwner)
 	PlayerTypes eBuildingOwner;
 	bool bUnits;
 	bool bBuildings;
+	bool bStackUniques;
+	bool bStack;
 	int iNum;
 	int iTime;
 	int iLoop;
@@ -2601,6 +2775,7 @@ void CvPlayer::learnConquestUniques(PlayerTypes eOldOwner)
 
 	bUnits = isConquestLearnUniqueUnits();
 	bBuildings = isConquestLearnUniqueBuildings();
+	bStackUniques = isStackUniques();
 	eOldCiv = GET_PLAYER(eOldOwner).getCivilizationType();
 
 	if ((!bUnits && !bBuildings) || eOldCiv == NO_CIVILIZATION)
@@ -2619,15 +2794,33 @@ void CvPlayer::learnConquestUniques(PlayerTypes eOldOwner)
 				continue;
 			}
 
-			if (getNativeCivilizationUnit(iI) != GC.getUnitClassInfo((UnitClassTypes)iI).getDefaultUnitIndex())
+			// bStackUniques: beside the unique of its own or the one learned before
+			bStack = (bStackUniques && getCivilizationUnit(iI) != NO_UNIT && getCivilizationUnit(iI) != GC.getUnitClassInfo((UnitClassTypes)iI).getDefaultUnitIndex());
+
+			if (bStack)
+			{
+				if (isCivilizationUnit(eNewUnit))
+				{
+					continue;
+				}
+			}
+			else if (getNativeCivilizationUnit(iI) != GC.getUnitClassInfo((UnitClassTypes)iI).getDefaultUnitIndex())
 			{
 				continue;	// a unique of its own (or a class the player cannot train)
 			}
 
 			eOldUnit = (UnitTypes)getCivilizationUnit(iI);
-			m_paiLearnedUnit[iI] = eNewUnit;
 
-			if (eOldUnit != NO_UNIT && eOldUnit != eNewUnit)
+			if (bStack)
+			{
+				m_aiStackedUnits.push_back(eNewUnit);
+			}
+			else
+			{
+				m_paiLearnedUnit[iI] = eNewUnit;
+			}
+
+			if (!bStack && eOldUnit != NO_UNIT && eOldUnit != eNewUnit)
 			{
 				for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 				{
@@ -2668,15 +2861,34 @@ void CvPlayer::learnConquestUniques(PlayerTypes eOldOwner)
 				continue;
 			}
 
-			if (getNativeCivilizationBuilding(iI) != GC.getBuildingClassInfo((BuildingClassTypes)iI).getDefaultBuildingIndex())
+			// bStackUniques: beside the unique of its own or the one learned before, but not the wonders
+			bStack = (bStackUniques && !isLimitedWonderClass((BuildingClassTypes)iI) && getCivilizationBuilding(iI) != NO_BUILDING &&
+				getCivilizationBuilding(iI) != GC.getBuildingClassInfo((BuildingClassTypes)iI).getDefaultBuildingIndex());
+
+			if (bStack)
+			{
+				if (isCivilizationBuilding(eNewBuilding))
+				{
+					continue;
+				}
+			}
+			else if (getNativeCivilizationBuilding(iI) != GC.getBuildingClassInfo((BuildingClassTypes)iI).getDefaultBuildingIndex())
 			{
 				continue;	// a unique of its own (or a class the player cannot build)
 			}
 
 			eOldBuilding = (BuildingTypes)getCivilizationBuilding(iI);
-			m_paiLearnedBuilding[iI] = eNewBuilding;
 
-			if (eOldBuilding != NO_BUILDING && eOldBuilding != eNewBuilding)
+			if (bStack)
+			{
+				m_aiStackedBuildings.push_back(eNewBuilding);
+			}
+			else
+			{
+				m_paiLearnedBuilding[iI] = eNewBuilding;
+			}
+
+			if (!bStack && eOldBuilding != NO_BUILDING && eOldBuilding != eNewBuilding)
 			{
 				for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 				{

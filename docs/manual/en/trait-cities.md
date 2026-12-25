@@ -108,6 +108,26 @@ Some tags have a building version with the same name; it is noted where it appli
 </CityFoundedUnits>
 ```
 
+### TraitInfo/CityFoundedTerrains
+
+Founding a city changes the terrain of its tile and of the tiles around it (v3).
+
+- Value: `<iRange>` (how many tiles from the city, 1 if omitted) and a list of `<CityFoundedTerrain>` (`<TerrainType>` becomes `<NewTerrainType>`).
+- Hills, features such as forests, resources and improvements stay. Peaks and tiles in the territory of another player do not change. Land cannot become water, or water land.
+- The first city is counted too. A city that you conquered or got by a trade does not do it. The terrain does not change back later.
+- The AI chooses the places for its cities with the yields after the change.
+- Python: `CvTraitInfo.getCityFoundedTerrainRange()`, `getNumCityFoundedTerrains()`, `getCityFoundedTerrainFrom(i)`, `getCityFoundedTerrainTo(i)`.
+
+```xml
+<CityFoundedTerrains>
+	<iRange>1</iRange>
+	<CityFoundedTerrain>
+		<TerrainType>TERRAIN_TUNDRA</TerrainType>
+		<NewTerrainType>TERRAIN_GRASS</NewTerrainType>
+	</CityFoundedTerrain>
+</CityFoundedTerrains>
+```
+
 ### TraitInfo/RelocateWaterRanges
 
 A moving city (`ProjectInfo/RelocateDirection`) can cross water, depending on the techs (v2).

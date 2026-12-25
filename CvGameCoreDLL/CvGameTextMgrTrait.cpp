@@ -581,8 +581,10 @@ void CvGameTextMgr::parseTraitCityFoundingEffects(CvWStringBuffer& szHelpString,
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_NO_AUTO_RAZE", kTrait.isNoAutoRaze());
 
 	// bConquestLearnUniqueUnits and bConquestLearnUniqueBuildings (added by Trait Workshop)
-	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_CONQUEST_LEARN_UNIQUE_UNITS", kTrait.isConquestLearnUniqueUnits());
-	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_CONQUEST_LEARN_UNIQUE_BUILDINGS", kTrait.isConquestLearnUniqueBuildings());
+	// (bStackUniques: beside the others of their class)
+	appendTraitFlagLine(szHelpString, (kTrait.isStackUniques() ? "TXT_KEY_TRAIT_STACK_UNIQUE_UNITS" : "TXT_KEY_TRAIT_CONQUEST_LEARN_UNIQUE_UNITS"), kTrait.isConquestLearnUniqueUnits());
+	appendTraitFlagLine(szHelpString, (kTrait.isStackUniques() ? "TXT_KEY_TRAIT_STACK_UNIQUE_BUILDINGS" : "TXT_KEY_TRAIT_CONQUEST_LEARN_UNIQUE_BUILDINGS"), kTrait.isConquestLearnUniqueBuildings());
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_LEARN_FROM_VASSALS", kTrait.isLearnFromVassals());
 
 	// Batch of 2026-11-17 (added by Trait Workshop). iStateReligionHappiness uses the civic text key
 	if (kTrait.getStateReligionHappiness() != 0)
@@ -777,6 +779,13 @@ void CvGameTextMgr::parseTraitSpreadAndUnitEffects(CvWStringBuffer& szHelpString
 			szTempBuffer = getCityConditionText(kFoundedUnitCondition);
 		}
 		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_CITY_FOUNDED_UNIT", szText.GetCString(), kTrait.getCityFoundedUnitNum(iI), szTempBuffer.GetCString()));
+	}
+
+	// CityFoundedTerrains (added by Trait Workshop): "Founding a city turns Tundra into Grassland on it and the plots around it"
+	for (iI = 0; iI < kTrait.getNumCityFoundedTerrains(); iI++)
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_CITY_FOUNDED_TERRAIN", GC.getTerrainInfo((TerrainTypes)kTrait.getCityFoundedTerrainFrom(iI)).getTextKeyWide(),
+			GC.getTerrainInfo((TerrainTypes)kTrait.getCityFoundedTerrainTo(iI)).getTextKeyWide(), kTrait.getCityFoundedTerrainRange()));
 	}
 }
 
@@ -2725,7 +2734,38 @@ void CvGameTextMgr::parseTraitBuildingEffects(CvWStringBuffer& szHelpString, Tra
 
 	if (kTrait.getAirlift() > 0)
 	{
-		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_BUILDING_AIRLIFT", kTrait.getAirlift()));
+		// the limits (added by Trait Workshop): "between coastal cities, at most 10 plots apart, not across an ocean before Astronomy"
+		CvWString szLimits;
+
+		if (kTrait.isAirliftCoastalOnly())
+		{
+			szLimits += gDLL->getText("TXT_KEY_TRAIT_AIRLIFT_COASTAL");
+		}
+		if (kTrait.getAirliftRange() > 0)
+		{
+			szLimits += (szLimits.empty() ? CvWString(L"") : gDLL->getText("TXT_KEY_TRAIT_AIRLIFT_SEPARATOR")) + gDLL->getText("TXT_KEY_TRAIT_AIRLIFT_RANGE", kTrait.getAirliftRange());
+		}
+		if (kTrait.isAirliftNoOcean())
+		{
+			szLimits += (szLimits.empty() ? CvWString(L"") : gDLL->getText("TXT_KEY_TRAIT_AIRLIFT_SEPARATOR"));
+			if (kTrait.getAirliftOceanTech() != NO_TECH)
+			{
+				szLimits += gDLL->getText("TXT_KEY_TRAIT_AIRLIFT_OCEAN_TECH", GC.getTechInfo((TechTypes)kTrait.getAirliftOceanTech()).getTextKeyWide());
+			}
+			else
+			{
+				szLimits += gDLL->getText("TXT_KEY_TRAIT_AIRLIFT_NO_OCEAN");
+			}
+		}
+
+		if (szLimits.empty())
+		{
+			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_BUILDING_AIRLIFT", kTrait.getAirlift()));
+		}
+		else
+		{
+			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_AIRLIFT_LIMITED", kTrait.getAirlift(), szLimits.GetCString()));
+		}
 	}
 	appendTraitValueLine(szHelpString, "TXT_KEY_BUILDING_AIR_UNIT_CAPACITY", kTrait.getAirUnitCapacity());
 	appendTraitValueLine(szHelpString, "TXT_KEY_BUILDING_HURRY_ANGER_MOD", kTrait.getHurryAngerModifier());

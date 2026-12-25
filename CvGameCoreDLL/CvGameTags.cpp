@@ -137,7 +137,7 @@ int CvGame::getActiveCivilizationUnit(int iUnitClass) const
 		return GC.getCivilizationInfo(getActiveCivilizationType()).getCivilizationUnits(iUnitClass);
 	}
 
-	return GET_PLAYER(getActivePlayer()).getCivilizationUnit(iUnitClass);
+	return GET_PLAYER(getActivePlayer()).getTrainableUnit(iUnitClass);	// the indexes after the classes: bStackUniques of the traits
 }
 
 int CvGame::getActiveCivilizationBuilding(int iBuildingClass) const
@@ -147,7 +147,7 @@ int CvGame::getActiveCivilizationBuilding(int iBuildingClass) const
 		return GC.getCivilizationInfo(getActiveCivilizationType()).getCivilizationBuildings(iBuildingClass);
 	}
 
-	return GET_PLAYER(getActivePlayer()).getCivilizationBuilding(iBuildingClass);
+	return GET_PLAYER(getActivePlayer()).getConstructableBuilding(iBuildingClass);
 }
 
 // AI observe mode (added by Trait Workshop). The active player loses everything but stays alive (CvPlayer::isObserver): the exe

@@ -326,6 +326,19 @@ All of these are in the node `Conquest`, which also has tags in the other chapte
 - A message is shown when something is learned.
 - Python: `CyPlayer.isConquestLearnUniqueUnits()`, `isConquestLearnUniqueBuildings()`, `getLearnedUnit(eUnitClass)`, `getLearnedBuilding(eBuildingClass)` (-1 if none).
 
+### Conquest/bLearnFromVassals, bStackUniques
+
+- Value: booleans (v3). Write them together with `bLearnUniqueUnits` and `bLearnUniqueBuildings`.
+- `bLearnFromVassals`: the player also learns the uniques of a civilization that becomes its vassal (by capitulation, by treaty, or a colony that the player set free). They stay when the vassal leaves.
+- `bStackUniques`: learned uniques are used **beside** the player's own unique and the ones learned before.
+  - For a kind that has a unique, of the civilization or learned, the new unique is added and both can be made. The first one learned for a kind without a unique replaces the normal one, as before.
+  - Unique buildings of the same kind can stand in one city. Their effects add up. For the number of buildings that another building needs, the city counts as one. Happiness and health that a civic or a building gives to a kind of building go to only one of them.
+  - World, team and national wonders do not stand side by side.
+  - When the city is taken, the buildings become the one building of the new owner.
+  - When the trait is lost, the added uniques can no longer be made. The ones that exist stay.
+- The AI compares the added uniques too when it chooses what to produce.
+- Python: `CyPlayer.isLearnFromVassals()`, `isStackUniques()`, `getNumTrainableUnits()`, `getTrainableUnit(i)`, `getNumConstructableBuildings()`, `getConstructableBuilding(i)`. `i` is the number of the class, and after the classes come the added uniques (-1 if none). If your mod changes the city screen, use these instead of `getCivilizationUnit(i)` to list the added uniques.
+
 ### Conquest/bHeal
 
 - Value: boolean.

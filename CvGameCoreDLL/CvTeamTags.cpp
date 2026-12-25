@@ -477,3 +477,31 @@ PlayerTypes CvTeam::getLastReligionClaim(TechTypes eTech, bool bBeforeFounding, 
 
 	return NO_PLAYER;
 }
+
+// Conquest/bLearnFromVassals of the traits (added by Trait Workshop): from setVassal, when this team becomes a vassal of eMaster (a
+// capitulation, a treaty or a colony that got its freedom). The players of the master with the trait learn the uniques of the
+// civilizations of this team as from a conquered city. They keep them when the vassal leaves
+void CvTeam::teachVassalUniques(TeamTypes eMaster) const
+{
+	int iI;
+	int iJ;
+
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		CvPlayer& kMaster = GET_PLAYER((PlayerTypes)iI);
+
+		if (kMaster.getTeam() != eMaster || !kMaster.isAlive() || !kMaster.isLearnFromVassals())
+		{
+			continue;
+		}
+
+		for (iJ = 0; iJ < MAX_CIV_PLAYERS; iJ++)
+		{
+			// a colony has no city yet and is not alive (CvPlayer::splitEmpire)
+			if (GET_PLAYER((PlayerTypes)iJ).getTeam() == getID() && (GET_PLAYER((PlayerTypes)iJ).isAlive() || !isAlive()))
+			{
+				kMaster.learnConquestUniques((PlayerTypes)iJ);
+			}
+		}
+	}
+}
