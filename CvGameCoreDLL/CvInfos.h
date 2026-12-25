@@ -2425,6 +2425,7 @@ public:
 	int getNewCityPopulation() const;				// Exposed to Python
 	bool isNewCityStateReligion() const;			// Exposed to Python
 	int getOccupationTimeModifier() const;			// Exposed to Python
+	int getOccupationTimeModifierPerCity() const;	// Exposed to Python (added by Trait Workshop)
 	int getNumPrereqOrTraits() const;				// Exposed to Python
 	int getPrereqOrTraits(int i) const;				// Exposed to Python
 	const std::vector<int>& getPrereqOrTraitsVector() const;
@@ -2701,6 +2702,7 @@ protected:
 	int m_iNewCityCultureLevel;
 	int m_iNewCityPopulation;
 	int m_iOccupationTimeModifier;
+	int m_iOccupationTimeModifierPerCity;	// added by Trait Workshop
 	bool m_bNewCityStateReligion;
 	int* m_piProductionTraits;
 	int* m_piHappinessTraits;
@@ -5738,6 +5740,14 @@ public:
 	bool isConquestLearnUniqueBuildings() const;	// Exposed to Python (added by Trait Workshop)
 	bool isLearnFromVassals() const;	// Exposed to Python: Conquest/bLearnFromVassals (added by Trait Workshop)
 	bool isStackUniques() const;	// Exposed to Python: Conquest/bStackUniques (added by Trait Workshop)
+	// Conquest/Knowledge (added by Trait Workshop): see CvConquestKnowledge.cpp
+	bool isConquestKnowledge() const;				// Exposed to Python: Conquest/Knowledge is there
+	bool isConquestTech() const;					// Exposed to Python: bTech
+	bool isConquestTechFromBarbarians() const;		// Exposed to Python: bTechFromBarbarians
+	int getConquestResearchPerPopulation() const;	// Exposed to Python: iResearchPerPopulation
+	int getConquestScaledResearchPerPopulation() const;
+	int getConquestResearchBuildingCostPercent() const;	// Exposed to Python: iResearchBuildingCostPercent
+	int getConquestResearchCulturePercent() const;	// Exposed to Python: iResearchCulturePercent
 	// Batch of 2026-11-17 (added by Trait Workshop)
 	int getStateReligionHappiness() const;			// Exposed to Python: as the civics
 	int getStateReligionHealth() const;				// Exposed to Python
@@ -6359,6 +6369,12 @@ protected:
 	bool m_bConquestLearnUniqueBuildings;	// added by Trait Workshop
 	bool m_bLearnFromVassals;	// added by Trait Workshop: Conquest/bLearnFromVassals
 	bool m_bStackUniques;	// added by Trait Workshop: Conquest/bStackUniques
+	bool m_bConquestKnowledge;	// Conquest/Knowledge (added by Trait Workshop)
+	bool m_bConquestTech;
+	bool m_bConquestTechFromBarbarians;
+	int m_iConquestResearchPerPopulation;
+	int m_iConquestResearchBuildingCostPercent;
+	int m_iConquestResearchCulturePercent;
 	int m_iStateReligionHappiness;	// added by Trait Workshop
 	int m_iStateReligionHealth;	// added by Trait Workshop
 	int m_iStateReligionGreatPeopleRateModifier;	// added by Trait Workshop

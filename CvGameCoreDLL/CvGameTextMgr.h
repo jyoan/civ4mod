@@ -221,6 +221,7 @@ public:
 	void parseTraitCivicRuleEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop: CivicRules
 	void parseTraitRuleChanges(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop: RuleChanges
 	void parseTraitSiege(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop: Siege
+	void parseTraitConquestKnowledge(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop: Conquest/Knowledge
 	void parseTraitAbilityEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop: Abilities
 	void parseTraitExplorationRewards(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
 	void parseTraitEspionageMissions(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
@@ -245,6 +246,7 @@ public:
 	void setPlotHelpEdgeWall(CvWStringBuffer& szString, CvPlot* pPlot);	// CvLabyrinth.cpp
 	void setPlotHelpOccupation(CvWStringBuffer& szString, CvPlot* pPlot);	// CvOccupation.cpp
 	void setCityHelpSiege(CvWStringBuffer& szString, CvCity* pCity);	// CvSiege.cpp
+	void setCityHelpConquestKnowledge(CvWStringBuffer& szString, CvCity* pCity);	// CvConquestKnowledge.cpp
 	void setPlotHelpFreeCitizen(CvWStringBuffer& szString, CvPlot* pPlot, CvCity* pCity);
 	void parseCivInfosImprovementsAndStartBias(CvWStringBuffer& szInfoText, CivilizationTypes eCivilization, bool bDawnOfMan, bool bLinks);
 	void parseCivicInfoTraitRules(CvWStringBuffer& szHelpText, CivicTypes eCivic, bool bCivilopediaText, bool bPlayerContext);

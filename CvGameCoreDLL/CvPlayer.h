@@ -16,6 +16,7 @@
 
 class CvDiploParameters;
 class CvPopupInfo;
+class CvPopup;	// added by Trait Workshop
 class CvEventTriggerInfo;
 
 // HireWar of the traits (added by Trait Workshop, CvWarDiplomacy.cpp): a war that an AI fights for the player. Saved
@@ -360,6 +361,7 @@ public:
 	// New and conquered cities (added by Trait Workshop): traits, and buildings in any city of this player (not obsolete, each
 	// building type once), computed on each call
 	bool hasActiveBuilding(BuildingTypes eBuilding) const;
+	int countCitiesWithActiveBuilding(BuildingTypes eBuilding) const;	// added by Trait Workshop
 	int getNewCityPopulation() const;				// Exposed to Python
 	bool isNewCityStateReligion() const;				// Exposed to Python
 	int getOccupationTimeModifier() const;				// Exposed to Python
@@ -448,6 +450,16 @@ public:
 	const CvTraitInfo* getSiegeTrait() const;
 	bool isTakingSurrenderedCity() const;
 	void takeSurrenderedCity(CvCity* pCity);
+	// Conquest/Knowledge of the traits (added by Trait Workshop): see CvConquestKnowledge.cpp
+	bool isConquestKnowledge() const;
+	bool canTakeTechFrom(TechTypes eTech, PlayerTypes ePlayer) const;
+	int countTechsToTake(PlayerTypes ePlayer) const;
+	TechTypes getBestTechToTake(PlayerTypes ePlayer) const;
+	int getConquestResearch(const CvCity* pCity, int iPopulation) const;
+	void takeConquestKnowledge(const CvCity* pCity, PlayerTypes eOldOwner, int iPopulation);
+	void receiveConquestKnowledge(TechTypes eTech, PlayerTypes eOldOwner, int iResearch);
+	bool launchConquestTechPopup(CvPopup* pPopup, const CvPopupInfo& kInfo) const;
+	void sendConquestTech(const CvPopupInfo& kInfo, TechTypes eTech) const;
 	int getStartBiasFeature(FeatureTypes eFeature) const;	// added by Trait Workshop: StartBiasFeatures of the civilization and the traits
 	int getStartBiasTerrain(TerrainTypes eTerrain) const;	// added by Trait Workshop: StartBiasTerrains of the civilization and the traits
 	bool hasStartBias() const;	// Exposed to Python (added by Trait Workshop)

@@ -356,6 +356,38 @@ All of these are in the node `Conquest`, which also has tags in the other chapte
 - A message is shown when something is learned.
 - Python: `CyPlayer.isConquestLearnUniqueUnits()`, `isConquestLearnUniqueBuildings()`, `getLearnedUnit(eUnitClass)`, `getLearnedBuilding(eBuildingClass)` (-1 if none).
 
+### Conquest/Knowledge (v3)
+
+A conquered city gives a technology of its civilization, or research. Once for each city.
+
+| Tag | Default | Meaning |
+|---|---|---|
+| `bTech` | 1 | You get one technology that the other civilization knows and that you could research now (you have its prerequisites). With two or more, you choose in a window. The AI takes the one with the most research left. |
+| `bTechFromBarbarians` | 0 | With 1, the cities of the barbarians give technologies too. With 0 they give only research. |
+| `iResearchPerPopulation` | 20 | Without a technology to take: the research for each population before the conquest. It scales with the game speed. |
+| `iResearchBuildingCostPercent` | 20 | Without a technology to take: the percent of the cost (`iCost`) of the buildings that are left which becomes research. It scales with the game speed. |
+| `iResearchCulturePercent` | 10 | Without a technology to take: the percent of the culture in the city (of all players) which becomes research. |
+
+```xml
+<Conquest>
+	<Knowledge>
+		<bTech>1</bTech>
+		<iResearchPerPopulation>20</iResearchPerPopulation>
+		<iResearchBuildingCostPercent>20</iResearchBuildingCostPercent>
+		<iResearchCulturePercent>10</iResearchCulturePercent>
+	</Knowledge>
+</Conquest>
+```
+
+- A city you have ever owned gives nothing: one you founded, one you conquered before, or one you got by a deal or by culture.
+- You also get it when you destroy the city. A city that surrendered to a `Siege` keeps all its buildings, so it gives more research.
+- The research goes to the technology you are researching.
+- For research only, set `bTech` to 0.
+- The mouse over text of a foreign city shows what it would give.
+- With several traits the numbers are added up, and one trait is enough for the booleans.
+- **AI:** it prefers the cities that give a technology or much research as its targets.
+- Python: `CvTraitInfo.isConquestKnowledge()`, `isConquestTech()`, `isConquestTechFromBarbarians()`, `getConquestResearchPerPopulation()`, `getConquestResearchBuildingCostPercent()`, `getConquestResearchCulturePercent()`.
+
 ### Conquest/bLearnFromVassals, bStackUniques
 
 - Value: booleans (v3). Write them together with `bLearnUniqueUnits` and `bLearnUniqueBuildings`.

@@ -5,7 +5,7 @@
 | ファイル | 内容 |
 |---|---|
 | `docs/tags/trait-economy.md` | 志向: 産出・商業・幸福・健康・偉人・黄金時代・交易路、離れた水源まで届く水道橋 `Water/LongAqueduct`、資源の個数による産出 `BonusCountYields`、軍事ユニット以外のユニットの生産 `iNonMilitaryProductionModifier`、施設の数による無償の専門家 `ImprovementSpecialistThresholds`、専門家ごとの偉人ポイント `SpecialistGreatPeoplePoints`、偉人ポイントを首都に集める `iGreatPeoplePoolPercent`、建てたあとに時代が進むごとの建物の商業 `BuildingEraCommerceChanges`、借金 `iDebtTurns` |
-| `docs/tags/trait-military.md` | 志向: ユニット・戦闘・征服・昇進・経験値・維持費・生産コスト（建物ごとの値段 `BuildingCosts` も）・都市の包囲と開城 `Siege` |
+| `docs/tags/trait-military.md` | 志向: ユニット・戦闘・征服・昇進・経験値・維持費・生産コスト（建物ごとの値段 `BuildingCosts` も）・都市の包囲と開城 `Siege`・征服した都市の技術と研究 `Conquest/Knowledge` |
 | `docs/tags/trait-territory.md` | 志向: 地形・地形の特徴・国境・移動・運河・道・蛮族・資源の発見・地図の端のつながり `MapWrap`・国境の壁 `Borders/Wall`・敵の土地の占領 `Borders/Occupation` |
 | `docs/tags/trait-religion.md` | 志向: 宗教の数による効果、宣教師、宗教の伝播（`PyOnOtherReligionFounded` も）、文化による不満 |
 | `docs/tags/trait-cities.md` | 志向: 都市・都市圏・都市の数・文化圏・新しい都市・都市の移動が水を越える `RelocateWaterRanges`・文化による反乱・都市圏の地形による建物の生産・世界遺産の完成時・国家遺産の数・世界遺産の複製 `WonderReplica`・都市の条件ごとの効果 `CityEffects`（首都・海沿い・淡水・川沿い・他国の旧首都・丘陵・海外・占領した都市・国教のある都市・人口の下限と上限。都市の淡水 `bFreshWater`、無償の市民 `iFreeCitizen` も）、都市のある時間帯の数による首都の産出 `TimeZones`（開拓者を選ぶと縞模様が出る）、都市どうしの食料の分配 `FoodSharing`、外洋に島を浮かべて建てる都市と内陸の禁止 `SeaCities` |

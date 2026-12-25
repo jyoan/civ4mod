@@ -3466,6 +3466,7 @@ void CvGameTextMgr::setCityBarHelp(CvWStringBuffer &szString, CvCity* pCity)
 	}
 
 	setCityHelpSiege(szString, pCity);	// Siege of the traits (added by Trait Workshop)
+	setCityHelpConquestKnowledge(szString, pCity);	// Conquest/Knowledge of the traits (added by Trait Workshop)
 
 	szString.append(NEWLINE);
 

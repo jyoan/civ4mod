@@ -4,7 +4,7 @@ Tags this mod adds to `BuildingInfo` in `CIV4BuildingInfos.xml` (the schema is `
 
 A building has an effect only while it is not obsolete, unless it says otherwise. "A building of the class" means any building of the building class, so a unique building counts too.
 
-Related tags are in other chapters: the building tags for founding and conquering cities (`iNewCityPopulation`, `bNewCityStateReligion`, `NewCityCultureLevel`, `iOccupationTimeModifier`) are described with the trait tags in `trait-cities.md`; `FreeTraits` of a building is in `improvement-civic.md`; `CityPrereqs` has the same tags for units (`unit.md`).
+Related tags are in other chapters: the building tags for founding and conquering cities (`iNewCityPopulation`, `bNewCityStateReligion`, `NewCityCultureLevel`, `iOccupationTimeModifier`, `iOccupationTimeModifierPerCity`) are described with the trait tags in `trait-cities.md`; `FreeTraits` of a building is in `improvement-civic.md`; `CityPrereqs` has the same tags for units (`unit.md`).
 
 ## Buildings
 

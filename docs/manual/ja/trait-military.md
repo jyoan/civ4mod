@@ -356,6 +356,38 @@
 - 学ぶとメッセージが出る。
 - Python: `CyPlayer.isConquestLearnUniqueUnits()`、`isConquestLearnUniqueBuildings()`、`getLearnedUnit(eUnitClass)`、`getLearnedBuilding(eBuildingClass)`（なければ -1）。
 
+### Conquest/Knowledge（v3）
+
+征服した都市から、相手の文明の技術か、研究を得る。1 つの都市につき 1 回。
+
+| タグ | 省略時 | 意味 |
+|---|---|---|
+| `bTech` | 1 | 相手が知っていて、自分が今すぐ研究できる技術（前提技術がそろったもの）を 1 つ得る。2 つ以上あれば、画面で選ぶ。AI は残りの研究が一番多いもの。 |
+| `bTechFromBarbarians` | 0 | 1 なら、蛮族の都市からも技術を得る。0 なら、蛮族の都市から得るのは研究だけ。 |
+| `iResearchPerPopulation` | 20 | 得られる技術がないとき: 征服する前の人口 1 につき得る研究。ゲーム速度で伸縮する。 |
+| `iResearchBuildingCostPercent` | 20 | 得られる技術がないとき: 残った建造物の費用（`iCost`）の合計のうち、研究になる %。ゲーム速度で伸縮する。 |
+| `iResearchCulturePercent` | 10 | 得られる技術がないとき: 都市にある文化（全プレイヤーの合計）のうち、研究になる %。 |
+
+```xml
+<Conquest>
+	<Knowledge>
+		<bTech>1</bTech>
+		<iResearchPerPopulation>20</iResearchPerPopulation>
+		<iResearchBuildingCostPercent>20</iResearchBuildingCostPercent>
+		<iResearchCulturePercent>10</iResearchCulturePercent>
+	</Knowledge>
+</Conquest>
+```
+
+- 一度でも持ったことのある都市からは、何も得ない（自分が建てた都市、前に征服した都市、取引や文化で手に入れた都市）。
+- 都市を破壊しても得る。`Siege` で開城した都市は建造物がすべて残るので、研究が増える。
+- 研究は、研究中の技術に入る。
+- 技術を得なくする（研究だけにする）なら、`bTech` を 0 にする。
+- 他国の都市のマウスオーバーに、得られるものが出る。
+- 複数の志向が持つときは、数値を足し、真偽はどれか 1 つで有効。
+- **AI:** 技術か研究を多く得られる都市を、優先して狙う。
+- Python: `CvTraitInfo.isConquestKnowledge()`、`isConquestTech()`、`isConquestTechFromBarbarians()`、`getConquestResearchPerPopulation()`、`getConquestResearchBuildingCostPercent()`、`getConquestResearchCulturePercent()`。
+
 ### Conquest/bLearnFromVassals、bStackUniques
 
 - 値: 真偽（v3）。`bLearnUniqueUnits`・`bLearnUniqueBuildings` と一緒に書く。

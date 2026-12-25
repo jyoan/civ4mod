@@ -80,6 +80,16 @@
 - `CvPlayer::getNewCityPopulation()` / `isNewCityStateReligion()` / `getOccupationTimeModifier()` がそのつど合計するので、セーブデータは変わらず、既存のセーブにも効く。
 - 説明文は `TXT_KEY_NEW_CITY_POPULATION`（「新しい都市の人口+1」）・`TXT_KEY_NEW_CITY_STATE_RELIGION`・`TXT_KEY_OCCUPATION_TIME_MODIFIER`（「占領した都市の反乱期間-50%」）で、志向と建物で共通
 
+## `BuildingInfo/iOccupationTimeModifierPerCity`
+
+- ファイル: `CIV4BuildingInfos.xml`（`iOccupationTimeModifier` の後）
+- 2026-12-25（ゲーム内は未確認）。使う建造物: アッシリアのエカル・マシャルティ（`civ-design`）。
+- 占領した都市の反乱期間 ○%。`iOccupationTimeModifier` と違い、その建造物（陳腐化していないもの）のある自国の都市の数だけ足す。効くのは文明全体（建てた都市でなく、占領した都市）。
+- `iOccupationTimeModifier` と一緒に合計し、-100 以下で反乱なし（`CvPlayer::getOccupationTimeModifier`）。上限はないので、普通の建造物に付けるときは、都市の数で反乱がなくなる値になる（-10 なら 10 都市）。
+- 説明文: `TXT_KEY_OCCUPATION_TIME_MODIFIER_PER_CITY`
+- Python: `CvBuildingInfo.getOccupationTimeModifierPerCity()`。合計は `CyPlayer.getOccupationTimeModifier()`
+- 検証: `BUILDING_TEST_CITY`（-25）
+
 ## `TraitInfo/NewCityCultureLevel`（`BuildingInfo` にも同名タグ）
 
 - ファイル: `CIV4TraitInfos.xml`、`CIV4BuildingInfos.xml`

@@ -157,6 +157,14 @@ A moving city (`ProjectInfo/RelocateDirection`) can cross water, depending on th
 - It is active with the trait, or with the building (not obsolete, in any city). Values are added up.
 - The text shows, for example, "Revolt of conquered cities -50%".
 
+### BuildingInfo/iOccupationTimeModifierPerCity (v3)
+
+- Value: int (%). Like `iOccupationTimeModifier` it changes the length of the revolt of the cities you conquer, but it is added **for each** of your cities with the building (not obsolete). `iOccupationTimeModifier` counts once, however many cities have the building.
+- Put it on a normal building for a civilization whose conquered cities calm down faster the more of them it builds. With -10 there is no revolt from 10 cities on.
+- It is added to the `iOccupationTimeModifier` of the traits.
+- The text shows, for example, "-10% revolt time in the cities you conquer for each of your cities with this building".
+- Python: `CvBuildingInfo.getOccupationTimeModifierPerCity()`, the sum is `CyPlayer.getOccupationTimeModifier()`.
+
 ### TraitInfo/CultureFlip
 
 A node about revolts and culture flips caused by culture. In the base game, a city that is not occupied and whose culture is beaten by another team (the cultural owner is another team) is tested each turn with the chance `REVOLT_TEST_PROB` x (100 - the revolt protection of units)%, and when `rand(cultureStrength) > cultureGarrison` it revolts (the defending units lose half of their HP). A city flips to the other side when: the "No city flipping" option is off, the other side is not the original owner (the "Flip after conquest" option ignores this), and that side has caused revolts at least `NUM_WARNING_REVOLTS` (1) times; if not, the count of revolts goes up by one and the city is occupied.

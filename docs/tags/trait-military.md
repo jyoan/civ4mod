@@ -153,10 +153,32 @@
 - 説明文: `bStackUniques` があると `TXT_KEY_TRAIT_STACK_UNIQUE_UNITS` / `_BUILDINGS`、`bLearnFromVassals` は `TXT_KEY_TRAIT_LEARN_FROM_VASSALS`。メッセージは征服と同じ。
 - Python は `CyPlayer.isLearnFromVassals()`・`isStackUniques()`・`getNumTrainableUnits()`・`getTrainableUnit(i)`・`getNumConstructableBuildings()`・`getConstructableBuilding(i)` と、`CvTraitInfo.isLearnFromVassals()`・`isStackUniques()`
 
+## `TraitInfo/Conquest/Knowledge`（`bTech`・`bTechFromBarbarians`・`iResearchPerPopulation`・`iResearchBuildingCostPercent`・`iResearchCulturePercent`）
+
+- ファイル: `CIV4TraitInfos.xml`（`Conquest` の最後）
+- 2026-12-25（ゲーム内は未確認）。コードは `CvConquestKnowledge.cpp`。使う文明: アッシリア（`civ-design`）。
+- 都市を征服すると、都市を失った文明の技術を 1 つ得る。得られる技術がなければ、研究を得る。どちらも、都市につき 1 回。
+- 1 回の判定: 征服の前に、その都市を一度も持ったことがない（BtS の `CvCity::isEverOwned`。新しい保存データはない）。自分が建てた都市や、一度征服した都市を取り返しても、何も得ない。取引・文化による寝返りで先に手に入れた都市も、持ったことがある扱い。
+- `bTech`（省略時 1）: 相手のチームが知っていて、自分が今すぐ研究できる技術（`CvPlayer::canResearch`。何度も研究できる技術を除く）から 1 つ。人間は 2 つ以上あれば画面で選ぶ。AI は残りの研究が一番多いもの。
+- `bTechFromBarbarians`（省略時 0）: 蛮族の都市からも技術を得る。0 なら、蛮族の都市は研究だけ。
+- 研究: 次の合計を、研究中の技術に入れる（`CvPlayer::receiveResearch`。なければ余剰の研究になる）。
+  - `iResearchPerPopulation`（省略時 20）: 征服する前の人口 1 につき。ゲーム速度（`iResearchPercent`）で伸縮する。
+  - `iResearchBuildingCostPercent`（省略時 20）: 征服のあとに残った建造物の `iCost` の合計の %。ゲーム速度で伸縮する。無償の建造物は数えない。
+  - `iResearchCulturePercent`（省略時 10）: 都市にある全プレイヤーの文化の合計の %。
+- いつ: `CvPlayer::acquireCity` の、フックの前。都市を焼き払う前なので、焼き払っても得る（自動の破壊も同じ）。包囲（`Siege`）の開城でも得る。
+- 技術は `setHasTech`（最初に得た扱い）で、研究と同じく、そのターンは取引に出せない。
+- 画面: `BUTTONPOPUP_PYTHON` に印（`claudeConquestTech`）を付けて、開くときに候補を並べ直す（`CvPlayer::launchConquestTechPopup`）。選択は `MOD_NET_MESSAGE_CONQUEST_TECH` で全員に送る。もう得られない技術なら、残りの研究が一番多いもの、それもなければ研究になる。
+- 複数の志向: 真偽はどれか 1 つで有効、数値は足し算。
+- 表示: 都市の説明に「征服すると技術を 1 つ得る（候補 N）」。技術がなく、都市の中が見えていれば（諜報など）研究の量（`CvGameTextMgr::setCityHelpConquestKnowledge`）。
+- 説明文: `TXT_KEY_TRAIT_CONQUEST_TECH`、`_RESEARCH_INSTEAD`（`bTech` 0 なら `_RESEARCH`）、`_NO_TECH_BARBARIANS`・`_TECH_BARBARIANS`（`CvGameTextMgr::parseTraitConquestKnowledge`）
+- AI: 狙う都市を選ぶとき（`AI_targetCityValue`）に、自分の研究で何ターン分になるかを 10 まで足す（`CvPlayerAI::AI_conquestKnowledgeValue`）。
+- Python: `CvTraitInfo.isConquestKnowledge()`・`isConquestTech()`・`isConquestTechFromBarbarians()`・`getConquestResearchPerPopulation()`・`getConquestResearchBuildingCostPercent()`・`getConquestResearchCulturePercent()`
+- 検証: `TRAIT_TEST_KNOWLEDGE`
+
 ## `TraitInfo/Siege`（`iMaxGap`・`iFoodPercent`・`iSurrenderTurns`・`iGarrisonDamage`・`iGarrisonDamageLimit`）
 
 - ファイル: `CIV4TraitInfos.xml`（`Borders` の後）
-- 2026-12-25（ゲーム内は未確認）。コードは `CvSiege.cpp`。使う文明は未定（アッシリアの案）。
+- 2026-12-25（ゲーム内は未確認）。コードは `CvSiege.cpp`。使う指導者: アッシュールバニパル（`civ-design`）。
 - 包囲の条件: 敵の都市の周囲 8 タイルで、ふさがれていないタイルが続けて `iMaxGap` 以下で、志向を持つプレイヤーの陸の戦闘ユニット（`CvUnit::canOccupyLand`）が 1 体以上そこにいる。平地の内陸の都市なら、省略時の 1 で最少 4 タイル。
 - ふさがれたタイル（`CvCity::getSiegeClosedPlots`）:
   - 都市の持ち主と交戦中のユニットがいる（どの文明でもよい。海のタイルは船）。守れないユニット・姿の見えないユニットは数えない（`CvUnit::canSiege`）。

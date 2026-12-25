@@ -190,6 +190,12 @@ m_bConquestLearnUniqueUnits(false),
 m_bConquestLearnUniqueBuildings(false),
 m_bLearnFromVassals(false),
 m_bStackUniques(false),
+m_bConquestKnowledge(false),
+m_bConquestTech(false),
+m_bConquestTechFromBarbarians(false),
+m_iConquestResearchPerPopulation(0),
+m_iConquestResearchBuildingCostPercent(0),
+m_iConquestResearchCulturePercent(0),
 m_iCityFoundedTerrainRange(1),
 m_iStateReligionHappiness(0),
 m_iStateReligionHealth(0),
@@ -1511,6 +1517,38 @@ bool CvTraitInfo::isLearnFromVassals() const
 bool CvTraitInfo::isStackUniques() const
 {
 	return m_bStackUniques;
+}
+
+// Conquest/Knowledge (added by Trait Workshop): a conquered city gives a technology of its old owner, or research, once per city
+// (CvConquestKnowledge.cpp)
+bool CvTraitInfo::isConquestKnowledge() const
+{
+	return m_bConquestKnowledge;
+}
+
+bool CvTraitInfo::isConquestTech() const
+{
+	return m_bConquestTech;
+}
+
+bool CvTraitInfo::isConquestTechFromBarbarians() const
+{
+	return m_bConquestTechFromBarbarians;
+}
+
+int CvTraitInfo::getConquestResearchPerPopulation() const
+{
+	return m_iConquestResearchPerPopulation;
+}
+
+int CvTraitInfo::getConquestResearchBuildingCostPercent() const
+{
+	return m_iConquestResearchBuildingCostPercent;
+}
+
+int CvTraitInfo::getConquestResearchCulturePercent() const
+{
+	return m_iConquestResearchCulturePercent;
 }
 
 // iStateReligionHappiness (added by Trait Workshop): as the civics, happiness of the cities with the state religion
@@ -4875,7 +4913,7 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bNewCityStateReligion, "bNewCityStateReligion");
 	pXML->GetChildXmlValByName(&m_iOccupationTimeModifier, "iOccupationTimeModifier");
 	// Conquest: iCulturePercent, iBuildingSurviveModifier, bNoPopulationLoss, bNoAutoRaze, bLearnUniqueUnits, bLearnUniqueBuildings,
-	// bHeal, bStateReligion, ReligionBuildings (special buildings: readPass3()), iGoldModifier
+	// bHeal, bStateReligion, ReligionBuildings (special buildings: readPass3()), iGoldModifier, Knowledge
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Conquest"))
 	{
 		pXML->GetChildXmlValByName(&m_iConquestCulturePercent, "iCulturePercent");
@@ -4890,6 +4928,17 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_bConquestStateReligion, "bStateReligion");
 		readTypeList(pXML, "ReligionBuildings", m_aszConquestReligionBuildingTypes);
 		pXML->GetChildXmlValByName(&m_iCityCaptureGoldModifier, "iGoldModifier");
+		// The numbers that are left out are those of the manual
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Knowledge"))
+		{
+			m_bConquestKnowledge = true;
+			pXML->GetChildXmlValByName(&m_bConquestTech, "bTech", true);
+			pXML->GetChildXmlValByName(&m_bConquestTechFromBarbarians, "bTechFromBarbarians");
+			pXML->GetChildXmlValByName(&m_iConquestResearchPerPopulation, "iResearchPerPopulation", 20);
+			pXML->GetChildXmlValByName(&m_iConquestResearchBuildingCostPercent, "iResearchBuildingCostPercent", 20);
+			pXML->GetChildXmlValByName(&m_iConquestResearchCulturePercent, "iResearchCulturePercent", 10);
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 	pXML->GetChildXmlValByName(&m_iStateReligionHappiness, "iStateReligionHappiness");

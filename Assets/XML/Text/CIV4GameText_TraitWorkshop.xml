@@ -247,6 +247,15 @@
 		<Japanese>[ICON_BULLET]&#21344;&#38936;&#12375;&#12383;&#37117;&#24066;&#12398;&#21453;&#20081;&#26399;&#38291;%D1_Percent%%</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_OCCUPATION_TIME_MODIFIER_PER_CITY</Tag>
+		<English>[ICON_BULLET]%D1_Percent%% revolt time in the cities you conquer for each of your cities with this building</English>
+		<French>[ICON_BULLET]%D1_Percent%% revolt time in the cities you conquer for each of your cities with this building</French>
+		<German>[ICON_BULLET]%D1_Percent%% revolt time in the cities you conquer for each of your cities with this building</German>
+		<Italian>[ICON_BULLET]%D1_Percent%% revolt time in the cities you conquer for each of your cities with this building</Italian>
+		<Spanish>[ICON_BULLET]%D1_Percent%% revolt time in the cities you conquer for each of your cities with this building</Spanish>
+		<Japanese>[ICON_BULLET]&#12371;&#12398;&#24314;&#36896;&#29289;&#12398;&#12354;&#12427;&#33258;&#22269;&#12398;&#37117;&#24066;1&#12388;&#12395;&#12388;&#12365;&#12289;&#21344;&#38936;&#12375;&#12383;&#37117;&#24066;&#12398;&#21453;&#20081;&#26399;&#38291;%D1_Percent%%</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MISC_PER_ADJACENT_PEAK</Tag>
 		<English>[SPACE]per adjacent Peak</English>
 		<French>[SPACE]per adjacent Peak</French>
@@ -4175,6 +4184,60 @@
 		<Italian>Open tiles side by side around the city: %d1_Num (besieged with %d2_Max or fewer)</Italian>
 		<Spanish>Open tiles side by side around the city: %d1_Num (besieged with %d2_Max or fewer)</Spanish>
 		<Japanese>&#21608;&#22258;&#12391;&#32154;&#12369;&#12390;&#31354;&#12356;&#12390;&#12356;&#12427;&#12479;&#12452;&#12523;: %d1_Num&#65288;%d2_Max&#20197;&#19979;&#12391;&#21253;&#22258;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_CONQUEST_TECH</Tag>
+		<English>Which technology do we take from %s1_CityName?</English>
+		<French>Which technology do we take from %s1_CityName?</French>
+		<German>Which technology do we take from %s1_CityName?</German>
+		<Italian>Which technology do we take from %s1_CityName?</Italian>
+		<Spanish>Which technology do we take from %s1_CityName?</Spanish>
+		<Japanese>%s1_CityName&#12363;&#12425;&#12289;&#12393;&#12398;&#25216;&#34899;&#12434;&#25163;&#12395;&#20837;&#12428;&#12414;&#12377;&#12363;&#65311;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_CONQUEST_TECH</Tag>
+		<English>We have learned %s2_TechName from the conquered city of %s1_CivName.</English>
+		<French>We have learned %s2_TechName from the conquered city of %s1_CivName.</French>
+		<German>We have learned %s2_TechName from the conquered city of %s1_CivName.</German>
+		<Italian>We have learned %s2_TechName from the conquered city of %s1_CivName.</Italian>
+		<Spanish>We have learned %s2_TechName from the conquered city of %s1_CivName.</Spanish>
+		<Japanese>&#24449;&#26381;&#12375;&#12383;%s1_CivName&#12398;&#37117;&#24066;&#12363;&#12425;&#12289;&#12300;%s2_TechName&#12301;&#12434;&#23398;&#12403;&#12414;&#12375;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_CONQUEST_RESEARCH</Tag>
+		<English>The conquered city of %s1_CivName gives us %d2_Num%F3.</English>
+		<French>The conquered city of %s1_CivName gives us %d2_Num%F3.</French>
+		<German>The conquered city of %s1_CivName gives us %d2_Num%F3.</German>
+		<Italian>The conquered city of %s1_CivName gives us %d2_Num%F3.</Italian>
+		<Spanish>The conquered city of %s1_CivName gives us %d2_Num%F3.</Spanish>
+		<Japanese>&#24449;&#26381;&#12375;&#12383;%s1_CivName&#12398;&#37117;&#24066;&#12363;&#12425;&#12289;%d2_Num%F3&#12434;&#24471;&#12414;&#12375;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_BAR_CONQUEST_TECH</Tag>
+		<English>Conquest: one technology (of %d1_Num)</English>
+		<French>Conquest: one technology (of %d1_Num)</French>
+		<German>Conquest: one technology (of %d1_Num)</German>
+		<Italian>Conquest: one technology (of %d1_Num)</Italian>
+		<Spanish>Conquest: one technology (of %d1_Num)</Spanish>
+		<Japanese>&#24449;&#26381;&#12377;&#12427;&#12392;&#25216;&#34899;&#12434;1&#12388;&#24471;&#12427;&#65288;&#20505;&#35036;%d1_Num&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_BAR_CONQUEST_RESEARCH</Tag>
+		<English>Conquest: up to %d1_Num%F2</English>
+		<French>Conquest: up to %d1_Num%F2</French>
+		<German>Conquest: up to %d1_Num%F2</German>
+		<Italian>Conquest: up to %d1_Num%F2</Italian>
+		<Spanish>Conquest: up to %d1_Num%F2</Spanish>
+		<Japanese>&#24449;&#26381;&#12377;&#12427;&#12392;&#26368;&#22823;%d1_Num%F2&#12434;&#24471;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_BAR_CONQUEST_RESEARCH_UNKNOWN</Tag>
+		<English>Conquest: research (no technology to take)</English>
+		<French>Conquest: research (no technology to take)</French>
+		<German>Conquest: research (no technology to take)</German>
+		<Italian>Conquest: research (no technology to take)</Italian>
+		<Spanish>Conquest: research (no technology to take)</Spanish>
+		<Japanese>&#24449;&#26381;&#12377;&#12427;&#12392;&#30740;&#31350;&#12434;&#24471;&#12427;&#65288;&#24471;&#12425;&#12428;&#12427;&#25216;&#34899;&#12399;&#12394;&#12356;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_ATTITUDE_MARRIAGE</Tag>

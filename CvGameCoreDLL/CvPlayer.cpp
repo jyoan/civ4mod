@@ -1668,6 +1668,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 		aiCulture[iI] = pOldCity->getCultureTimes100((PlayerTypes)iI);
 	}
 
+	bool bEverOwned = abEverOwned[getID()];	// for Conquest/Knowledge of the traits (added by Trait Workshop)
 	abEverOwned[getID()] = true;
 
 	for (iI = 0; iI < GC.getNumReligionInfos(); iI++)
@@ -2050,6 +2051,11 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	}
 
 	GC.getGameINLINE().updateJustWars();	// JustWar/bRecovery of the traits (added by Trait Workshop)
+
+	if (bConquest && !bEverOwned)
+	{
+		takeConquestKnowledge(pNewCity, eOldOwner, iPopulation);	// Conquest/Knowledge of the traits (added by Trait Workshop)
+	}
 
 	CvEventReporter::getInstance().cityAcquired(eOldOwner, getID(), pNewCity, bConquest, bTrade);
 	doTraitPythonHook(TRAIT_PYHOOK_CITY_ACQUIRED, CvTraitHookArgs().addCity(pNewCity).addInt(eOldOwner).addInt(bConquest).addInt(bTrade));	// PyOnCityAcquired (added by Trait Workshop)

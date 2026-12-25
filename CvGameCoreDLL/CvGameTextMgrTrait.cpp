@@ -2877,6 +2877,46 @@ void CvGameTextMgr::parseTraitCivicRuleEffects(CvWStringBuffer& szHelpString, Tr
 	}
 }
 
+// Conquest/Knowledge (added by Trait Workshop)
+void CvGameTextMgr::parseTraitConquestKnowledge(CvWStringBuffer& szHelpString, TraitTypes eTrait)
+{
+	const CvTraitInfo& kTrait = GC.getTraitInfo(eTrait);
+	CvWString szResearch;
+
+	if (!kTrait.isConquestKnowledge())
+	{
+		return;
+	}
+
+	if (kTrait.getConquestScaledResearchPerPopulation() != 0)
+	{
+		szResearch += gDLL->getText("TXT_KEY_TRAIT_CONQUEST_RESEARCH_POPULATION", kTrait.getConquestScaledResearchPerPopulation());
+	}
+	if (kTrait.getConquestResearchBuildingCostPercent() != 0)
+	{
+		szResearch += (szResearch.empty() ? L"" : L", ");
+		szResearch += gDLL->getText("TXT_KEY_TRAIT_CONQUEST_RESEARCH_BUILDINGS", kTrait.getConquestResearchBuildingCostPercent());
+	}
+	if (kTrait.getConquestResearchCulturePercent() != 0)
+	{
+		szResearch += (szResearch.empty() ? L"" : L", ");
+		szResearch += gDLL->getText("TXT_KEY_TRAIT_CONQUEST_RESEARCH_CULTURE", kTrait.getConquestResearchCulturePercent());
+	}
+
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_CONQUEST_TECH", kTrait.isConquestTech());
+
+	if (!szResearch.empty())
+	{
+		appendTraitLine(szHelpString, gDLL->getText((kTrait.isConquestTech() ? "TXT_KEY_TRAIT_CONQUEST_RESEARCH_INSTEAD" : "TXT_KEY_TRAIT_CONQUEST_RESEARCH"), szResearch.GetCString()));
+	}
+
+	if (kTrait.isConquestTech())
+	{
+		appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_CONQUEST_TECH_BARBARIANS", kTrait.isConquestTechFromBarbarians());
+		appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_CONQUEST_NO_TECH_BARBARIANS", !kTrait.isConquestTechFromBarbarians() && !szResearch.empty());
+	}
+}
+
 // Siege (added by Trait Workshop)
 void CvGameTextMgr::parseTraitSiege(CvWStringBuffer& szHelpString, TraitTypes eTrait)
 {
@@ -3312,6 +3352,7 @@ void CvGameTextMgr::parseTraitsWithTurns(CvWStringBuffer &szHelpString, TraitTyp
 		parseTraitCivicRuleEffects(szHelpString, eTrait);
 		parseTraitRuleChanges(szHelpString, eTrait);
 		parseTraitSiege(szHelpString, eTrait);
+		parseTraitConquestKnowledge(szHelpString, eTrait);
 		parseTraitBuildingEffects(szHelpString, eTrait);
 		parseTraitSpaceship(szHelpString, eTrait);
 		parseTraitEspionageMissions(szHelpString, eTrait);

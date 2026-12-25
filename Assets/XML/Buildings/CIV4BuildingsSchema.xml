@@ -535,6 +535,7 @@
 	<ElementType name="iNewCityPopulation" content="textOnly" dt:type="int"/>
 	<ElementType name="bNewCityStateReligion" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iOccupationTimeModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="iOccupationTimeModifierPerCity" content="textOnly" dt:type="int"/>
 	<ElementType name="NewCityCultureLevel" content="textOnly"/>
 	<ElementType name="AngryYieldChanges" content="eltOnly">
 		<element type="iYield" minOccurs="0" maxOccurs="*"/>
@@ -1037,6 +1038,7 @@
 		<element type="iNewCityPopulation" minOccurs="0"/>
 		<element type="bNewCityStateReligion" minOccurs="0"/>
 		<element type="iOccupationTimeModifier" minOccurs="0"/>
+		<element type="iOccupationTimeModifierPerCity" minOccurs="0"/>
 		<element type="NewCityCultureLevel" minOccurs="0"/>
 		<element type="TechChanges" minOccurs="0"/>
 		<element type="BonusCommerceChanges" minOccurs="0"/>

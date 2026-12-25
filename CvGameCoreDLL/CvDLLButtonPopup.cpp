@@ -463,6 +463,13 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 			break;
 		}
 
+		// The popup of Conquest/Knowledge of the traits (added by Trait Workshop): the buttons are the techs
+		if (info.getOnClickedPythonCallback() == "claudeConquestTech")
+		{
+			GET_PLAYER(GC.getGameINLINE().getActivePlayer()).sendConquestTech(info, (TechTypes)pPopupReturn->getButtonClicked());
+			break;
+		}
+
 		// The popup of bChooseGoody (added by Trait Workshop): the choice goes to every computer, Python is not called
 		if (info.getOnClickedPythonCallback() == "claudeChooseGoody")
 		{
@@ -2307,6 +2314,12 @@ bool CvDLLButtonPopup::launchCancelDeal(CvPopup* pPopup, CvPopupInfo &info)
 
 bool CvDLLButtonPopup::launchPythonPopup(CvPopup* pPopup, CvPopupInfo &info)
 {
+	// Conquest/Knowledge of the traits (added by Trait Workshop): the list as it is when the popup opens
+	if (info.getOnClickedPythonCallback() == "claudeConquestTech")
+	{
+		return GET_PLAYER(GC.getGameINLINE().getActivePlayer()).launchConquestTechPopup(pPopup, info);
+	}
+
 	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, info.getText());
 	for (int i = 0; i < info.getNumPythonButtons(); i++)
 	{

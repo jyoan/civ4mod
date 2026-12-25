@@ -3924,6 +3924,23 @@ bool CvPlayer::hasActiveBuilding(BuildingTypes eBuilding) const
 	return false;
 }
 
+int CvPlayer::countCitiesWithActiveBuilding(BuildingTypes eBuilding) const
+{
+	CvCity* pLoopCity;
+	int iLoop;
+	int iCount = 0;
+
+	for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	{
+		if (pLoopCity->getNumActiveBuilding(eBuilding) > 0)
+		{
+			iCount++;
+		}
+	}
+
+	return iCount;
+}
+
 // Extra population of the cities this player founds (CvPlayer::found)
 int CvPlayer::getNewCityPopulation() const
 {
@@ -3982,6 +3999,12 @@ int CvPlayer::getOccupationTimeModifier() const
 			{
 				iModifier += GC.getBuildingInfo((BuildingTypes)iI).getOccupationTimeModifier();
 			}
+		}
+
+		// iOccupationTimeModifierPerCity: each city with the building adds it
+		if (GC.getBuildingInfo((BuildingTypes)iI).getOccupationTimeModifierPerCity() != 0)
+		{
+			iModifier += GC.getBuildingInfo((BuildingTypes)iI).getOccupationTimeModifierPerCity() * countCitiesWithActiveBuilding((BuildingTypes)iI);
 		}
 	}
 
