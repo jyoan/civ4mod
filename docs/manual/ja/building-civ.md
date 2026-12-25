@@ -325,6 +325,7 @@
 |---|---|---|
 | `iStartBiasCoastal` | `iCoastal` | 開始タイルが海（湖でない。`MIN_WATER_SIZE_FOR_OCEAN`）に面していれば。 |
 | `iStartBiasRiver` | `iRiver` | 開始タイルが川沿いなら。 |
+| `iStartBiasLake` | `iLake` | 都市圏（既定の半径の 21 タイル）の湖のタイル 1 つごとに。湖と海の沿岸は同じ地形（`TERRAIN_COAST`）なので、`StartBiasTerrains` では分けられません。 |
 | `StartBiasTerrains`: `<StartBiasTerrain>`（`<TerrainType>`・`<iStartBias>`） | `Terrains`: `<StartBiasTerrain>` | 都市圏（既定の半径の 21 タイル）の、その地形のタイル 1 つごとに。 |
 | `StartBiasFeatures`: `<StartBiasFeature>`（`<FeatureType>`・`<iStartBias>`） | `Features`: `<StartBiasFeature>` | 地形の特徴について同じ。 |
 | `StartBiasBonuses`: `<StartBiasBonus>`（`<BonusType>`・`<iStartBias>`） | `BonusBiases`: `<StartBiasBonus>` | 資源について同じ。（志向で `BonusBiases` なのは、`Bonuses` が `NoObsolescence` の要素名とすでに重なるため。） |

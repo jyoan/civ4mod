@@ -5100,6 +5100,7 @@
 				</UniqueBuild>
 			</UniqueBuilds>
 			<iStartBiasCoastal>200</iStartBiasCoastal>
+			<iStartBiasLake>20</iStartBiasLake>
 			<DerivativeCiv>NONE</DerivativeCiv>
 			<CivilizationSelectionSound>AS3D_JAPAN_SELECT</CivilizationSelectionSound>
 			<CivilizationActionSound>AS3D_JAPAN_ORDER</CivilizationActionSound>

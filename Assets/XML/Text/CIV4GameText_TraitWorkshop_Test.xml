@@ -3801,4 +3801,22 @@
 		<Spanish>Front Warrior</Spanish>
 		<Japanese>&#27491;&#38754;&#25126;&#22763;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_LAKE</Tag>
+		<English>Test Improvement (Lake)</English>
+		<French>Test Improvement (Lake)</French>
+		<German>Test Improvement (Lake)</German>
+		<Italian>Test Improvement (Lake)</Italian>
+		<Spanish>Test Improvement (Lake)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#26045;&#35373;&#65288;&#28246;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_TEST_LAKE</Tag>
+		<English>Build Test Improvement (Lake)</English>
+		<French>Build Test Improvement (Lake)</French>
+		<German>Build Test Improvement (Lake)</German>
+		<Italian>Build Test Improvement (Lake)</Italian>
+		<Spanish>Build Test Improvement (Lake)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#26045;&#35373;&#65288;&#28246;&#65289;&#12398;&#24314;&#35373;</Japanese>
+	</TEXT>
 </Civ4GameText>

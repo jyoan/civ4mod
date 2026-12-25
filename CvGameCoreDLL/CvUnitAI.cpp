@@ -16684,6 +16684,11 @@ bool CvUnitAI::AI_plotValid(CvPlot* pPlot)
 		{
 			return true;
 		}
+		// Added by Trait Workshop: the water plots with a bMakesPassable improvement, and those where this worker can build one
+		else if (AI_isPassableWaterValid(pPlot))
+		{
+			return true;
+		}
 		break;
 
 	case DOMAIN_IMMOBILE:

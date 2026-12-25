@@ -949,6 +949,15 @@
 		<Japanese>[ICON_BULLET]&#38520;&#19978;&#12518;&#12491;&#12483;&#12488;&#12364;&#12371;&#12398;&#12479;&#12452;&#12523;&#12434;&#36890;&#12428;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_REQUIRES_LAKE</Tag>
+		<English>[ICON_BULLET]Can only be built on a lake</English>
+		<French>[ICON_BULLET]Can only be built on a lake</French>
+		<German>[ICON_BULLET]Can only be built on a lake</German>
+		<Italian>[ICON_BULLET]Can only be built on a lake</Italian>
+		<Spanish>[ICON_BULLET]Can only be built on a lake</Spanish>
+		<Japanese>[ICON_BULLET]&#28246;&#12395;&#12384;&#12369;&#20316;&#12428;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_PASSAGE_MOVE_COST</Tag>
 		<English>[ICON_BULLET]+%d1 movement cost</English>
 		<French>[ICON_BULLET]+%d1 movement cost</French>

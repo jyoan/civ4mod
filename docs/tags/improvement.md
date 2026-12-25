@@ -150,9 +150,18 @@
 - 湖と沿岸は `TERRAIN_COAST`。
 - 陸上ユニットがそのタイルを歩け、上陸のペナルティもない。
 - 市民は `isWaterWork` なしで働け、封鎖の影響も受けない。
-- 作る前の水上タイルには、作れる労働者が**陸から**だけ入れる（海を歩けないように）。
+- 作る前の水上タイルには、作れる労働者が**陸から**か、完成した `bMakesPassable` の施設の上からだけ入れる（海を歩けないように）。施設の上からは 2026-12-25（湖の中ほどのタイルにも、岸から順に作れるように）。経路も同じで、施設のない水上タイルから施設のない水上タイルへは進めない（`CvUnit::isUnbuiltWaterStep`。`pathValid` が見る）。
+- AI の労働者（自動化した労働者も）は、都市圏の水上タイルの作業も候補にする（2026-12-25。`CvUnitAI::AI_plotValid` は同じ陸塊のタイルしか候補にしなかったので、水上の施設を作らず、施設の上に立つと陸の仕事を見つけられなかった。`AI_isPassableWaterValid`）。水上に立つ AI の労働者は、偉人の任務で消費しない（`AI_workerSacrifice`）。
 - 略奪されると、上の陸上ユニットは近くの陸へ移る（`verifyUnitValidPlot`）。
 - タイルは水のままなので、船も通れる
+
+### `ImprovementInfo/bRequiresLake`
+
+- ファイル: `CIV4ImprovementInfos.xml`
+- 2026-12-25。湖のタイルだけに作れる（`CvPlot::isLake`。`CvPlot::canHaveImprovement` で調べる）。湖と海の沿岸は同じ地形（`TERRAIN_COAST`）なので、`TerrainMakesValids` では分けられない。
+- `bWater` 1 と、`TerrainMakesValids` の `TERRAIN_COAST` もいっしょに書く。陸上ユニットが上を歩けるようにするなら `bMakesPassable` も書く。
+- 資源があるタイル（`BonusTypeStructs`）でも、湖でなければ作れない。
+- 説明文は `TXT_KEY_IMPROVEMENT_REQUIRES_LAKE`。キャッシュの `uiFlag` 18。Python は `CvImprovementInfo.isRequiresLake()`
 
 ### `ImprovementInfo/iUniqueChance`、`PrereqOrTraits`、`bImpassable`
 

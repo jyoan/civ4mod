@@ -98,7 +98,7 @@
 - 道路を引けて、交易路や資源もつながります。ほかの判定ではタイルは通れないままなので、都市は建てられず、タイルの産出も 0 のままです。
 - 作る前の山岳には、その施設を作れる労働者だけが入れます。そのため、作れる範囲の山岳は労働者の経路にも使われます。
 - 略奪されると通れなくなります（上にいるユニットは出られます）。完成した施設の上では、昇進の `Movement/ImpassablePlotPassages` のダメージを受けず、移動コストも `iPassageMoveCost` だけになります。
-- **水上の施設（`bWater` 1）にも使えます**（Civ6 のオランダのポルダーのようなもの）。湖と沿岸は `TERRAIN_COAST` です。陸上ユニットがそのタイルを歩け、上陸のペナルティもありません。市民は `isWaterWork` なしで働け、封鎖の影響も受けません。作る前の水上タイルには、作れる労働者が**陸から**だけ入れます（海を歩けないように）。略奪されると、上の陸上ユニットは近くの陸へ移ります。タイルは水のままなので、船も通れます。
+- **水上の施設（`bWater` 1）にも使えます**（Civ6 のオランダのポルダーのようなもの）。湖と沿岸は `TERRAIN_COAST` です。陸上ユニットがそのタイルを歩け、上陸のペナルティもありません。市民は `isWaterWork` なしで働け、封鎖の影響も受けません。作る前の水上タイルには、作れる労働者が**陸から**か、完成したこの種類の施設の上からだけ入れます（海を歩けないように）。湖の中ほどのタイルには、岸から順に作っていきます。AI の労働者も作ります。略奪されると、上の陸上ユニットは近くの陸へ移ります。タイルは水のままなので、船も通れます。
 - 説明文に、これらの行が出ます。
 
 ```xml
@@ -110,6 +110,25 @@
 		<bMakesValid>1</bMakesValid>
 	</TerrainMakesValid>
 </TerrainMakesValids>
+```
+
+### ImprovementInfo/bRequiresLake
+
+- 値: boolean。
+- 湖のタイルだけに作れる施設です。湖と海の沿岸は同じ地形（`TERRAIN_COAST`）なので、`TerrainMakesValids` では分けられません。
+- `bWater` 1 と、`TerrainMakesValids` の `TERRAIN_COAST` もいっしょに書きます。陸上ユニットが上を歩けるようにするなら、`bMakesPassable` も書きます。
+- 説明文に「湖にだけ作れる」の行が出ます。
+
+```xml
+<bWater>1</bWater>
+<TerrainMakesValids>
+	<TerrainMakesValid>
+		<TerrainType>TERRAIN_COAST</TerrainType>
+		<bMakesValid>1</bMakesValid>
+	</TerrainMakesValid>
+</TerrainMakesValids>
+<bMakesPassable>1</bMakesPassable>
+<bRequiresLake>1</bRequiresLake>
 ```
 
 ### ImprovementInfo/iUniqueChance, PrereqOrTraits, bImpassable

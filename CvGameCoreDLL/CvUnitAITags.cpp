@@ -37,6 +37,13 @@ bool CvUnitAI::AI_workerSacrifice()
 		return false;
 	}
 
+	// On an improvement on water (bMakesPassable): the area is the lake, which needs no workers, so every worker there would count
+	// as one too many
+	if (plot()->isWater())
+	{
+		return false;
+	}
+
 	bool bHurry = (m_pUnitInfo->getBaseHurry() > 0 || m_pUnitInfo->getHurryMultiplier() > 0);
 	bool bTrade = (m_pUnitInfo->getBaseTrade() > 0 || m_pUnitInfo->getTradeMultiplier() > 0);
 	bool bGreatWork = (m_pUnitInfo->getGreatWorkCulture() > 0);
@@ -253,4 +260,42 @@ bool CvUnitAI::AI_soldierFort()
 	}
 
 	return bBuilt;
+}
+
+// A part of AI_plotValid for land units (added by Trait Workshop): bMakesPassable of the improvements on water. A water plot has the
+// area of its lake or sea, so the test of the area there leaves out the plots where a worker can build such an improvement, and
+// for a unit that stands on one every land plot. The land beside the water counts as the area of both. Whether there is a way is
+// left to generatePath, as for the plots of the same area
+bool CvUnitAI::AI_isPassableWaterValid(const CvPlot* pPlot) const
+{
+	int iLandArea = getArea();
+
+	if (plot()->isWater())
+	{
+		if (isCargo())
+		{
+			return false;
+		}
+
+		iLandArea = plot()->getNearestLandArea();
+
+		if (!pPlot->isWater())
+		{
+			return (pPlot->getArea() == iLandArea);
+		}
+	}
+	else if (!pPlot->isWater())
+	{
+		return false;
+	}
+
+	if (!pPlot->isImprovementPassable())
+	{
+		if (workRate(true) <= 0 || pPlot->getOwnerINLINE() != getOwnerINLINE() || !canEnterImpassablePlot(pPlot))
+		{
+			return false;
+		}
+	}
+
+	return (pPlot->getNearestLandArea() == iLandArea);
 }

@@ -481,6 +481,7 @@ public:
 	bool isHiddenNationality() const;	// added by Trait Workshop: bHiddenNationality of the unit or of its promotions. Exposed to Python
 	bool isHidingUnit() const;	// added by Trait Workshop: the same, also while a law forbids it (CvLaws.cpp)
 	bool canEnterImpassablePlot(const CvPlot* pPlot, bool bTunnel = true) const;	// added by Trait Workshop
+	bool isUnbuiltWaterStep(const CvPlot* pFromPlot, const CvPlot* pToPlot) const;	// added by Trait Workshop
 	bool canUseTunnel(const CvPlot* pPlot) const;	// added by Trait Workshop: bTunnel of the improvements
 	bool isTunnelOnlyPlot(const CvPlot* pPlot) const;	// added by Trait Workshop: passable only through the tunnel
 	PromotionTypes getShipwreckPromotion() const;	// added by Trait Workshop: the promotion with the longest Shipwreck/iRange

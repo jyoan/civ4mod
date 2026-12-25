@@ -3132,6 +3132,13 @@ void CvGameTextMgr::setImprovementHelpModEffects(CvWStringBuffer& szBuffer, Impr
 		szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_IMPASSABLE"));
 	}
 
+	// bRequiresLake (added by Trait Workshop)
+	if (info.isRequiresLake())
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_REQUIRES_LAKE"));
+	}
+
 	// bMakesPassable, iPassageMoveCost (added by Trait Workshop)
 	if (info.isMakesPassable())
 	{

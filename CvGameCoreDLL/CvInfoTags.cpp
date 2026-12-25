@@ -2620,6 +2620,11 @@ int CvCivilizationInfo::getStartBiasRiver() const
 	return m_iStartBiasRiver;
 }
 
+int CvCivilizationInfo::getStartBiasLake() const
+{
+	return m_iStartBiasLake;
+}
+
 int CvCivilizationInfo::getStartBiasTerrain(int i) const
 {
 	return (m_piStartBiasTerrains != NULL && i > -1 && i < GC.getNumTerrainInfos()) ? m_piStartBiasTerrains[i] : 0;
@@ -2786,6 +2791,13 @@ bool CvImprovementInfo::isEnemyTerritory() const
 bool CvImprovementInfo::isTunnel() const
 {
 	return m_bTunnel;
+}
+
+// bRequiresLake (added by Trait Workshop): only on the plots of a lake (CvPlot::canHaveImprovement), for improvements with bWater:
+// lakes and the coast of the sea have the same terrain
+bool CvImprovementInfo::isRequiresLake() const
+{
+	return m_bRequiresLake;
 }
 
 int CvImprovementInfo::getPassageMoveCost() const
