@@ -1,8 +1,9 @@
 // CvSplitEmpire.cpp (added by Trait Workshop)
 //
 // SplitEmpire of the traits: the player can grant independence to a city it chooses, with its cities around it, also on the
-// landmass of the capital, and can found several colonies on one landmass. CvPlayer::splitEmpire of BtS does the work: the id of
-// an area is positive as in BtS, the negative id of a city is the chosen city (popup, network message and AI).
+// landmass of the capital, can found several colonies on one landmass, and can have civilizations of its own for them.
+// CvPlayer::splitEmpire of BtS does the work: the id of an area is positive as in BtS, the negative id of a city is the chosen
+// city (popup, network message and AI).
 // VassalLoyalty of the traits: the vassals of the player cannot leave by themselves, or like their master better.
 
 #include "CvGameCoreDLL.h"
@@ -101,6 +102,43 @@ int CvPlayer::getSplitMinCities(int iDefault) const
 	}
 
 	return (iMin > 0) ? iMin : iDefault;
+}
+
+// SplitEmpire/CivilizationTypes of the traits: what a new colony can be, the civilizations of the lists that nobody has used in
+// this game, with their own leaders. They need not be in the selection screen. Without a list, or when all of it has been used, the
+// civilizations of BtS (getSplitEmpireLeaders)
+bool CvPlayer::getSplitCivLeaders(CivLeaderArray& aLeaders) const
+{
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	uint iI;
+	uint iJ;
+	int iK;
+
+	aLeaders.clear();
+
+	for (iI = 0; iI < aeTraits.size(); iI++)
+	{
+		const std::vector<int>& aiCivs = GC.getTraitInfo(aeTraits[iI]).getSplitCivilizationsVector();
+		for (iJ = 0; iJ < aiCivs.size(); iJ++)
+		{
+			CivilizationTypes eCiv = (CivilizationTypes)aiCivs[iJ];
+
+			if (eCiv == GC.getDefineINT("BARBARIAN_CIVILIZATION") || isCivilizationInGame(eCiv))
+			{
+				continue;
+			}
+
+			for (iK = 0; iK < GC.getNumLeaderHeadInfos(); iK++)
+			{
+				if (GC.getCivilizationInfo(eCiv).isLeaders(iK) && !isLeaderInGame((LeaderHeadTypes)iK))
+				{
+					aLeaders.push_back(std::make_pair(eCiv, (LeaderHeadTypes)iK));
+				}
+			}
+		}
+	}
+
+	return (aLeaders.size() > 0) ? true : getSplitEmpireLeaders(aLeaders);
 }
 
 // SplitEmpire/iMaxColonies of the traits: how many colonies the player can have at the same time, -1 for no limit. With several

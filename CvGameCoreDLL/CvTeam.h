@@ -74,8 +74,9 @@ public:
 	// Submission of the traits (added by Trait Workshop, CvWarDiplomacy.cpp)
 	bool isSubmissionBeforeWar() const;	// Exposed to Python
 	int getSubmissionPowerModifier() const;
-	int getTraitTechShare() const;	// iTechShare of the traits (added by Trait Workshop, CvTeamTags.cpp)
-	void updateTraitTechShare();	// added by Trait Workshop: a player of the team got a trait with iTechShare (CvTeamTags.cpp)
+	int getTraitTechShare() const;	// TechShare of the traits (added by Trait Workshop, CvTeamTags.cpp)
+	void updateTraitTechShare();	// added by Trait Workshop: a player of the team got a trait with TechShare (CvTeamTags.cpp)
+	void doTraitTechShare();	// added by Trait Workshop: TechShare with an attitude or a limit per turn (CvTeamTags.cpp)
 
 	int getUnitClassMaking(UnitClassTypes eUnitClass) const;														// Exposed to Python
 	int getUnitClassCountPlusMaking(UnitClassTypes eIndex) const;												// Exposed to Python

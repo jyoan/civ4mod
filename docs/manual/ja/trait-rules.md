@@ -220,19 +220,30 @@
 </KnownTechCost>
 ```
 
-### TraitInfo/iTechShare（v3）
+### TraitInfo/TechShare（v3）
 
-- 値: 整数（文明の数）。0 は効果なし。
-- 出会った文明のうち N つが持つ技術を、自動で得る。元のゲームのプロジェクト「インターネット」と同じ働き。
-- 前提技術がなくても得る。だれかが技術を得たとき、新しい文明に出会ったとき、この志向を得たときに調べる。
-- 複数の志向と、同じチームのプレイヤーでは、いちばん小さい数を使う。インターネットがあれば、それとも比べて小さいほうになる。
-- 同じチームの文明は 1 つに数える。
-- **AI:** そのまま効く。
-- 説明文は、インターネットと同じ文。
-- Python: `CvTraitInfo.getTechShare()`。
+ほかの文明が持つ技術を、自動で得るノードです。`iTeams` だけなら、元のゲームのプロジェクト「インターネット」と同じ働きです。
+
+| タグ | 意味 |
+|---|---|
+| `iTeams` | 出会った文明のうち、この数の文明が持つ技術を得る。省略すると 1。 |
+| `AttitudeThreshold` | 自分への態度がこれ以上の AI の指導者だけを数える（`ATTITUDE_PLEASED`・`ATTITUDE_FRIENDLY` など）。人間は数えない。省略すると、だれでも数える。 |
+| `iMaxPerTurn` | 1 ターンに得る技術の数の上限。省略と 0 は制限なし。 |
+
+- 前提技術がなくても得ます。同じチームの文明は 1 つに数えます。
+- `iTeams` だけのときは、だれかが技術を得たとき、新しい文明に出会ったとき、この志向を得たときに、その場で得ます。複数の志向・同じチームのプレイヤー・インターネットの間では、いちばん小さい数を使います。
+- `AttitudeThreshold` か `iMaxPerTurn` を書くと、ターンの始めに調べ、研究費の安い技術から得ます。
+- 自発的な属国の AI は、いつも `ATTITUDE_FRIENDLY` です。
+- **AI:** そのまま効きます。
+- 説明文に、条件と上限の行が出ます。
+- Python: `CvTraitInfo.getTechShare()`・`getTechShareAttitude()`・`getTechShareMaxPerTurn()`。
 
 ```xml
-<iTechShare>3</iTechShare>
+<TechShare>
+	<iTeams>2</iTeams>
+	<AttitudeThreshold>ATTITUDE_FRIENDLY</AttitudeThreshold>
+	<iMaxPerTurn>1</iMaxPerTurn>
+</TechShare>
 ```
 
 ### TraitInfo/IgnoreTechPrereqs

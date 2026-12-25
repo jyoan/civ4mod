@@ -62,12 +62,29 @@ static void appendTraitValueLine(CvWStringBuffer& szHelpString, const char* szKe
 	}
 }
 
+// "A, B, C" with the civilizations of a CivilizationTypes list (added by Trait Workshop)
+static CvWString getCivListText(const std::vector<int>& aiCivs)
+{
+	CvWString szList;
+	int iI;
+
+	for (iI = 0; iI < (int)aiCivs.size(); iI++)
+	{
+		if (!szList.empty())
+		{
+			szList += L", ";
+		}
+		szList += getLinkText(GC.getCivilizationInfo((CivilizationTypes)aiCivs[iI]).getShortDescription());
+	}
+
+	return szList;
+}
+
 // FoundingVassal and FoundingOverlord (added by Trait Workshop): "Rome", "one of A, B (at random)" or "a civilization", with
 // "led by Caesar" when the leader is set
 static CvWString getFoundingCivText(int iCiv, const std::vector<int>& aiCivs, int iLeader)
 {
 	CvWString szCiv;
-	int iI;
 
 	if (iCiv != NO_CIVILIZATION)
 	{
@@ -76,16 +93,7 @@ static CvWString getFoundingCivText(int iCiv, const std::vector<int>& aiCivs, in
 	else if (!aiCivs.empty())
 	{
 		// CivilizationTypes: "one of A, B, C (at random)"
-		CvWString szList;
-		for (iI = 0; iI < (int)aiCivs.size(); iI++)
-		{
-			if (!szList.empty())
-			{
-				szList += L", ";
-			}
-			szList += getLinkText(GC.getCivilizationInfo((CivilizationTypes)aiCivs[iI]).getShortDescription());
-		}
-		szCiv = gDLL->getText("TXT_KEY_TRAIT_FOUNDING_VASSAL_ONE_OF", szList.GetCString());
+		szCiv = gDLL->getText("TXT_KEY_TRAIT_FOUNDING_VASSAL_ONE_OF", getCivListText(aiCivs).GetCString());
 	}
 	else
 	{
@@ -139,6 +147,33 @@ static void appendSplitEmpireLines(CvWStringBuffer& szHelpString, const CvTraitI
 	if (kTrait.getSplitMaxColonies() >= 0)
 	{
 		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_SPLIT_MAX_COLONIES", kTrait.getSplitMaxColonies()));
+	}
+	if (kTrait.getNumSplitCivilizations() > 0)
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_SPLIT_CIVILIZATIONS", getCivListText(kTrait.getSplitCivilizationsVector()).GetCString()));
+	}
+}
+
+// TechShare (added by Trait Workshop): the text of the Internet, or the attitude the leaders need, then the limit per turn
+static void appendTechShareLines(CvWStringBuffer& szHelpString, const CvTraitInfo& kTrait)
+{
+	if (kTrait.getTechShare() <= 0)
+	{
+		return;
+	}
+
+	if (kTrait.getTechShareAttitude() != NO_ATTITUDE)
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_TECH_SHARE_ATTITUDE", kTrait.getTechShare(), GC.getAttitudeInfo((AttitudeTypes)kTrait.getTechShareAttitude()).getTextKeyWide()));
+	}
+	else
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_PROJECT_TECH_SHARE", kTrait.getTechShare()));
+	}
+
+	if (kTrait.getTechShareMaxPerTurn() > 0)
+	{
+		appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_TECH_SHARE_LIMIT", kTrait.getTechShareMaxPerTurn()));
 	}
 }
 
@@ -706,7 +741,7 @@ void CvGameTextMgr::parseTraitCityFoundingEffects(CvWStringBuffer& szHelpString,
 		}
 	}
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_UNKNOWN_TECH_COST", kTrait.getKnownTechCostUnknownModifier());
-	appendTraitValueLine(szHelpString, "TXT_KEY_PROJECT_TECH_SHARE", kTrait.getTechShare());	// iTechShare (added by Trait Workshop): the text of the Internet
+	appendTechShareLines(szHelpString, kTrait);	// TechShare (added by Trait Workshop)
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_IGNORE_TECH_PREREQS", kTrait.getIgnoreTechPrereqEras());
 
 	// IgnoreTechPrereqs/Techs (added by Trait Workshop)

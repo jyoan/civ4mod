@@ -1102,7 +1102,13 @@
 		<element type="iLimit" minOccurs="0"/>
 		<element type="iUnknownModifier" minOccurs="0"/>
 	</ElementType>
-	<ElementType name="iTechShare" content="textOnly" dt:type="int"/>
+	<ElementType name="iTeams" content="textOnly" dt:type="int"/>
+	<ElementType name="iMaxPerTurn" content="textOnly" dt:type="int"/>
+	<ElementType name="TechShare" content="eltOnly">
+		<element type="iTeams" minOccurs="0"/>
+		<element type="AttitudeThreshold" minOccurs="0"/>
+		<element type="iMaxPerTurn" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="iEras" content="textOnly" dt:type="int"/>
 	<ElementType name="IgnoreTechPrereqs" content="eltOnly">
 		<element type="iEras" minOccurs="0"/>
@@ -1596,6 +1602,7 @@
 		<element type="iRange" minOccurs="0"/>
 		<element type="iMinCities" minOccurs="0"/>
 		<element type="iMaxColonies" minOccurs="0"/>
+		<element type="CivilizationTypes" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="bAllVassals" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bNoIndependence" content="textOnly" dt:type="boolean"/>
@@ -2289,7 +2296,7 @@
 		<element type="RuleChanges" minOccurs="0"/>
 		<element type="iTechCostModifier" minOccurs="0"/>
 		<element type="KnownTechCost" minOccurs="0"/>
-		<element type="iTechShare" minOccurs="0"/>
+		<element type="TechShare" minOccurs="0"/>
 		<element type="IgnoreTechPrereqs" minOccurs="0"/>
 		<element type="RivalTechCosts" minOccurs="0"/>
 		<element type="FreeTechs" minOccurs="0"/>

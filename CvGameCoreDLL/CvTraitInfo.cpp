@@ -146,6 +146,8 @@ m_iWonderReplicaCostModifier(0),
 m_bWonderReplicaDefeatedOnly(false),
 m_iGreatPeoplePoolPercent(0),
 m_iTechShare(0),
+m_iTechShareAttitude(NO_ATTITUDE),
+m_iTechShareMaxPerTurn(0),
 m_iTributeDemandTurns(0),
 m_iNonAggressionTurns(0),
 m_bProvokeWar(false),
@@ -1181,6 +1183,23 @@ int CvTraitInfo::getSplitMaxColonies() const
 	return m_iSplitMaxColonies;
 }
 
+// SplitEmpire/CivilizationTypes (added by Trait Workshop): the civilizations that the first colonies of the player become. They
+// need not be in the selection screen (CvPlayer::getSplitCivLeaders)
+const std::vector<int>& CvTraitInfo::getSplitCivilizationsVector() const
+{
+	return m_aiSplitCivilizations;
+}
+
+int CvTraitInfo::getNumSplitCivilizations() const
+{
+	return (int)m_aiSplitCivilizations.size();
+}
+
+int CvTraitInfo::getSplitCivilization(int i) const
+{
+	return (i >= 0 && i < getNumSplitCivilizations()) ? m_aiSplitCivilizations[i] : -1;
+}
+
 // VassalLoyalty (added by Trait Workshop): the vassals of the player cannot leave by themselves (bNoIndependence) or like it
 // better (iAttitude), all of them (bAllVassals) or its colonies. See CvSplitEmpire.cpp
 bool CvTraitInfo::isVassalLoyaltyAll() const
@@ -1234,11 +1253,27 @@ int CvTraitInfo::getGreatPeoplePoolPercent() const
 	return m_iGreatPeoplePoolPercent;
 }
 
-// iTechShare (added by Trait Workshop): as iTechShare of the projects (the Internet), every technology that this many known teams
-// have (CvTeam::updateTechShare)
+// TechShare (added by Trait Workshop): as iTechShare of the projects (the Internet), every technology that iTeams known teams have
+// (CvTeam::updateTechShare). With AttitudeThreshold only the teams with an AI leader that likes the player at least that much
+// count, and with iMaxPerTurn only so many technologies come each turn (CvTeam::doTraitTechShare)
 int CvTraitInfo::getTechShare() const
 {
 	return m_iTechShare;
+}
+
+int CvTraitInfo::getTechShareAttitude() const
+{
+	return m_iTechShareAttitude;
+}
+
+int CvTraitInfo::getTechShareMaxPerTurn() const
+{
+	return m_iTechShareMaxPerTurn;
+}
+
+bool CvTraitInfo::isTechShareTurn() const
+{
+	return (m_iTechShare > 0 && (m_iTechShareAttitude != NO_ATTITUDE || m_iTechShareMaxPerTurn > 0));
 }
 
 // FoundingOverlord: the golden age for winning the war of independence, in percent of the normal length. Peace while the war
@@ -4838,6 +4873,7 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 	m_iSplitRange = 0;
 	m_iSplitMinCities = 0;
 	m_iSplitMaxColonies = -1;
+	m_aszSplitCivilizations.clear();
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "SplitEmpire"))
 	{
 		m_bSplitEmpire = true;
@@ -4846,6 +4882,7 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iSplitRange, "iRange");
 		pXML->GetChildXmlValByName(&m_iSplitMinCities, "iMinCities");
 		pXML->GetChildXmlValByName(&m_iSplitMaxColonies, "iMaxColonies", -1);
+		readTypeList(pXML, "CivilizationTypes", m_aszSplitCivilizations);
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 
@@ -4883,7 +4920,20 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 	}
 
 	pXML->GetChildXmlValByName(&m_iGreatPeoplePoolPercent, "iGreatPeoplePoolPercent");
-	pXML->GetChildXmlValByName(&m_iTechShare, "iTechShare");
+
+	// TechShare (CvTeamTags.cpp; the attitudes are loaded before the traits)
+	m_iTechShare = 0;
+	m_iTechShareAttitude = NO_ATTITUDE;
+	m_iTechShareMaxPerTurn = 0;
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "TechShare"))
+	{
+		CvString szAttitude;
+		pXML->GetChildXmlValByName(&m_iTechShare, "iTeams", 1);
+		pXML->GetChildXmlValByName(szAttitude, "AttitudeThreshold");
+		m_iTechShareAttitude = szAttitude.empty() ? NO_ATTITUDE : pXML->FindInInfoClass(szAttitude);
+		pXML->GetChildXmlValByName(&m_iTechShareMaxPerTurn, "iMaxPerTurn");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
 }
 
 // The part of read() for gold interest, peace anger, culture range and the new cities (added by Trait Workshop)
@@ -6412,6 +6462,17 @@ void CvTraitInfo::readFoundingVassalTypes()
 		if (iCiv >= 0)
 		{
 			m_aiFoundingVassalCivilizations.push_back(iCiv);
+		}
+	}
+
+	// SplitEmpire/CivilizationTypes (added by Trait Workshop)
+	m_aiSplitCivilizations.clear();
+	for (iI = 0; iI < (int)m_aszSplitCivilizations.size(); iI++)
+	{
+		int iCiv = resolveTraitTypeString(m_aszSplitCivilizations[iI], "SplitEmpire/CivilizationTypes");
+		if (iCiv >= 0)
+		{
+			m_aiSplitCivilizations.push_back(iCiv);
 		}
 	}
 

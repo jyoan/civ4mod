@@ -3150,6 +3150,9 @@
 				<bColonyArea>1</bColonyArea>
 				<iRange>4</iRange>
 				<iMaxColonies>3</iMaxColonies>
+				<CivilizationTypes>
+					<CivilizationType>CIVILIZATION_TEST_AI</CivilizationType>
+				</CivilizationTypes>
 			</SplitEmpire>
 		</TraitInfo>
 		<TraitInfo>
@@ -3192,7 +3195,9 @@
 			<Type>TRAIT_TEST_TECH_SHARE</Type>
 			<Description>TXT_KEY_TRAIT_TEST_TECH_SHARE</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TEST_TECH_SHARE_SHORT</ShortDescription>
-			<iTechShare>2</iTechShare>
+			<TechShare>
+				<iTeams>2</iTeams>
+			</TechShare>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_TEST_RULE_CHANGES</Type>
@@ -3354,6 +3359,16 @@
 					<iResearchCulturePercent>20</iResearchCulturePercent>
 				</Knowledge>
 			</Conquest>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_TECH_SHARE_FRIENDS</Type>
+			<Description>TXT_KEY_TRAIT_TEST_TECH_SHARE_FRIENDS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_TECH_SHARE_FRIENDS_SHORT</ShortDescription>
+			<TechShare>
+				<iTeams>1</iTeams>
+				<AttitudeThreshold>ATTITUDE_CAUTIOUS</AttitudeThreshold>
+				<iMaxPerTurn>1</iMaxPerTurn>
+			</TechShare>
 		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>

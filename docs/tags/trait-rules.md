@@ -104,18 +104,23 @@
 - AI: 研究費として効くので、そのまま使う。
 - Python: `CvTraitInfo.getKnownTechCostUnknownModifier()`、`CyPlayer.getKnownTechCostUnknownModifier()`
 
-## `TraitInfo/iTechShare`
+## `TraitInfo/TechShare`（`iTeams`・`AttitudeThreshold`・`iMaxPerTurn`）
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-25（ゲーム内は未確認）。出会った文明（チーム）のうち N つが持つ技術を、自動で得る。BtS のプロジェクト「インターネット」の `iTechShare` と同じ仕組みを志向に付けたもの（`CvTeam::updateTechShare`・`getTraitTechShare`）。使う文明は未定（案: プトレマイオス3世。入港した船の書物を写させた）。
-- 判定するのは、だれかが技術を得たとき、新しい文明に出会ったとき、志向を得たとき。前提技術は要らない。
-- 0 は効果なし。複数の志向と、チームの中のプレイヤーでは、いちばん小さい数を使う。インターネットとも、小さいほうを使う。
+- 2026-12-25（ゲーム内は未確認）。出会った文明（チーム）のうち `iTeams`（ノードを書いて省略すると 1）個が持つ技術を、自動で得る。BtS のプロジェクト「インターネット」の `iTechShare` を志向に付けたもの。はじめは 1 つのタグ `iTechShare` だったが、同じ日にノードに変えた。コードは `CvTeamTags.cpp`。使う指導者（`civ-design`）: プトレマイオス3世（2・`ATTITUDE_FRIENDLY`・1）。
+- `AttitudeThreshold`（例: `ATTITUDE_PLEASED`）: 持ち主への態度がこれ以上の AI の指導者がいる文明だけを数える。人間は、相手をどう思っているかをゲームが知らないので数えない。自発的な属国は、いつも「親しみを感じている」（`ATTITUDE_FRIENDLY`）になる。省略すると、態度を見ず、人間も数える。
+- `iMaxPerTurn`: 1 ターンに得る技術の数の上限。0（省略時）は制限なし。
+- 2 つの動き:
+  - どちらも書かないとき: インターネットと同じ（`CvTeam::updateTechShare`・`getTraitTechShare`）。だれかが技術を得たとき、新しい文明に出会ったとき、志向を得たときに、その場で得る。複数の志向・チームの中のプレイヤー・インターネットの間では、いちばん小さい数を使う。
+  - どちらかを書いたとき（`isTechShareTurn`）: チームのターンの始めに調べる（`CvTeam::doTraitTechShare`）。研究費の安い技術から得る。志向ごとに別々に数える。態度は変わりやすいので、その場では調べない。
+- 前提技術は要らない。`DisableTraits` などで持てない技術は飛ばす。
 - 最初に見つけた文明への特典（無料技術・偉人）は、もうほかの文明が持っている技術なので起きない。
+- 態度は、技術を贈っても最大 +4（`AI_getTradeAttitude`）なので、配るだけでは「親しみを感じている」（10 以上）に届きにくい。
 - AI: そのまま効く。
-- 説明文: `TXT_KEY_PROJECT_TECH_SHARE`（インターネットと同じ文）
-- Python: `CvTraitInfo.getTechShare()`
+- 説明文: 態度を書かなければ `TXT_KEY_PROJECT_TECH_SHARE`（インターネットと同じ文）、書けば `TXT_KEY_TRAIT_TECH_SHARE_ATTITUDE`。上限は `TXT_KEY_TRAIT_TECH_SHARE_LIMIT`。得たときのメッセージは `TXT_KEY_MISC_TECH_SHARE`（ターンの始めに得るときだけ）
+- Python: `CvTraitInfo.getTechShare()`（`iTeams`）・`getTechShareAttitude()`・`getTechShareMaxPerTurn()`
 - セーブに足したものはない。
-- 検証: `TRAIT_TEST_TECH_SHARE`
+- 検証: `TRAIT_TEST_TECH_SHARE`・`TRAIT_TEST_TECH_SHARE_FRIENDS`
 
 ## `TraitInfo/IgnoreTechPrereqs`
 

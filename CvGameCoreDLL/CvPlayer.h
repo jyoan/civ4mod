@@ -496,6 +496,8 @@ public:
 	bool chooseJoiningCivAndLeader(CivilizationTypes eTagCiv, const std::vector<int>& aiCandidates, LeaderHeadTypes eTagLeader, CivilizationTypes& eCiv, LeaderHeadTypes& eLeader, bool bAllowUsedCiv = false) const;
 	void initJoiningPlayer(PlayerTypes eNewPlayer, CivilizationTypes eCiv, LeaderHeadTypes eLeader, HandicapTypes eAIHandicap);
 	static bool isReservedLeader(LeaderHeadTypes eLeader);	// added by Trait Workshop: a leader of no playable civilization
+	static bool isLeaderInGame(LeaderHeadTypes eLeader);	// added by Trait Workshop: used by a player that has ever been alive
+	static bool isCivilizationInGame(CivilizationTypes eCiv);	// added by Trait Workshop
 	void replaceReservedLeader();	// added by Trait Workshop: Lead Any Civ gave a reserved leader to an AI at the start
 	bool replaceByStartLeader(bool bSkipTaken);	// added by Trait Workshop: StartLeader of the leader, at the start (CvLeaderChange.cpp)
 	void setLeaderAndName(LeaderHeadTypes eNewLeader);	// added by Trait Workshop (CvLeaderChange.cpp)
@@ -1627,6 +1629,7 @@ public:
 	int getSplitRange() const;
 	int getSplitMinCities(int iDefault) const;
 	int getSplitMaxColonies() const;			// Exposed to Python
+	bool getSplitCivLeaders(CivLeaderArray& aLeaders) const;	// the civilizations of SplitEmpire/CivilizationTypes, or those of BtS
 	int getNumColonies() const;					// Exposed to Python
 	bool isSplitLimitReached() const;
 	void getSplitCities(const CvCity* pCity, std::vector<int>& aiCities) const;

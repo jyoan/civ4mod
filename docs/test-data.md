@@ -1107,10 +1107,11 @@
 
 ## `TRAIT_TEST_SPLIT_EMPIRE`（検証用志向（国を分ける））・`CIVIC_TEST_SPLIT_EMPIRE`
 
-- 2026-12-25。`SplitEmpire` の確認用（`bSameArea`・`bColonyArea`・`iRange` 4・`iMaxColonies` 3）。社会制度（法律の区分）を採用している間だけ持つ（`FreeTraits`）。
+- 2026-12-25。`SplitEmpire` の確認用（`bSameArea`・`bColonyArea`・`iRange` 4・`iMaxColonies` 3・`CivilizationTypes` に `CIVILIZATION_TEST_AI`）。社会制度（法律の区分）を採用している間だけ持つ（`FreeTraits`）。
 - 確認:
   - 首都と同じ大陸に 2 つ以上の都市を持つと、内政アドバイザーに分離のボタンが出る。「独立させる都市を選ぶ...」で一覧が出て、最初の名前が選んだ都市、続く名前が一緒に移る都市。
   - 選ぶと新しい文明が属国として現れ、選んだ都市が首都になる。4 タイル以内の都市も移り、自分の首都のほうが近い都市は残る。都市のまわりのタイルの色も変わる。
+  - 1 つ目の植民地は検証用 AI 文明になる（その文明がゲームにいないとき）。2 つ目からは BtS と同じく、未使用の文明から選ばれる。
   - 同じ大陸でもう一度分離できる。残った都市の「解放」の相手は、首都がいちばん近い植民地になる。
   - 植民地が 3 つになると分離できなくなる。1 つが滅ぶか離れると、またできる。
   - 1 都市だけの島も分離できる。
@@ -1155,11 +1156,19 @@
 
 ## `TRAIT_TEST_TECH_SHARE`（検証用志向（技術の共有））・`CIVIC_TEST_TECH_SHARE`
 
-- 2026-12-25。`iTechShare`（2）の確認用。社会制度（宗教の区分）を採用している間だけ持つ（`FreeTraits`）。
+- 2026-12-25。`TechShare`（`iTeams` 2）の確認用。社会制度（宗教の区分）を採用している間だけ持つ（`FreeTraits`）。
 - 確認:
   - 採用したとき、出会った文明のうち 2 つが持つ技術をすべて得る。
   - そのあとも、2 つ目の文明が得た技術や、新しく出会った文明で 2 つ目になる技術を、すぐに得る。
   - 社会制度をやめても、得た技術は残る。
+
+## `TRAIT_TEST_TECH_SHARE_FRIENDS`（検証用志向（友好国の技術））・`CIVIC_TEST_TECH_SHARE_FRIENDS`
+
+- 2026-12-25。`TechShare`（`iTeams` 1・`AttitudeThreshold` `ATTITUDE_CAUTIOUS`・`iMaxPerTurn` 1）の確認用。社会制度（宗教の区分）を採用している間だけ持つ（`FreeTraits`）。
+- 確認:
+  - ターンの始めに、態度が「用心している」（`ATTITUDE_CAUTIOUS`）以上の AI が知っている技術を、研究費の安いものから 1 つ得る。メッセージが出る。
+  - 態度がそれより悪い文明だけが持つ技術は得ない。
+  - 次のターンに、また 1 つ得る。
 
 ## `TRAIT_TEST_RULE_CHANGES`（検証用志向（定数の変更））・`CIVIC_TEST_RULE_CHANGES`
 

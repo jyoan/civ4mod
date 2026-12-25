@@ -4269,4 +4269,31 @@
 		<Spanish>Test Civic (Conquered Knowledge)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#24449;&#26381;&#12398;&#30693;&#35672;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_TECH_SHARE_FRIENDS</Tag>
+		<English>Test Trait (Technologies of Friends)</English>
+		<French>Test Trait (Technologies of Friends)</French>
+		<German>Test Trait (Technologies of Friends)</German>
+		<Italian>Test Trait (Technologies of Friends)</Italian>
+		<Spanish>Test Trait (Technologies of Friends)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#21451;&#22909;&#22269;&#12398;&#25216;&#34899;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_TECH_SHARE_FRIENDS_SHORT</Tag>
+		<English>Friends</English>
+		<French>Friends</French>
+		<German>Friends</German>
+		<Italian>Friends</Italian>
+		<Spanish>Friends</Spanish>
+		<Japanese>&#21451;&#22909;&#22269;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_TECH_SHARE_FRIENDS</Tag>
+		<English>Test Civic (Technologies of Friends)</English>
+		<French>Test Civic (Technologies of Friends)</French>
+		<German>Test Civic (Technologies of Friends)</German>
+		<Italian>Test Civic (Technologies of Friends)</Italian>
+		<Spanish>Test Civic (Technologies of Friends)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#21451;&#22909;&#22269;&#12398;&#25216;&#34899;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

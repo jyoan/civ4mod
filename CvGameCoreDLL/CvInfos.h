@@ -5681,6 +5681,9 @@ public:
 	int getSplitRange() const;						// Exposed to Python: SplitEmpire/iRange
 	int getSplitMinCities() const;					// Exposed to Python: SplitEmpire/iMinCities, 0 when not set
 	int getSplitMaxColonies() const;				// Exposed to Python: SplitEmpire/iMaxColonies, -1 for no limit
+	const std::vector<int>& getSplitCivilizationsVector() const;	// SplitEmpire/CivilizationTypes, empty when not set
+	int getNumSplitCivilizations() const;			// Exposed to Python
+	int getSplitCivilization(int i) const;			// Exposed to Python
 	bool isVassalLoyaltyAll() const;				// Exposed to Python: VassalLoyalty/bAllVassals (added by Trait Workshop)
 	bool isVassalNoIndependence() const;			// Exposed to Python: VassalLoyalty/bNoIndependence
 	int getVassalLoyaltyAttitude() const;			// Exposed to Python: VassalLoyalty/iAttitude
@@ -5690,7 +5693,10 @@ public:
 	int getWonderReplicaCostModifier() const;		// Exposed to Python: WonderReplica/iCostModifier
 	bool isWonderReplicaDefeatedOnly() const;		// Exposed to Python: WonderReplica/bDefeatedOnly
 	int getGreatPeoplePoolPercent() const;			// Exposed to Python: iGreatPeoplePoolPercent (added by Trait Workshop)
-	int getTechShare() const;						// Exposed to Python: iTechShare (added by Trait Workshop)
+	int getTechShare() const;						// Exposed to Python: TechShare/iTeams, 0 without the node (added by Trait Workshop)
+	int getTechShareAttitude() const;				// Exposed to Python: TechShare/AttitudeThreshold, NO_ATTITUDE when not set
+	int getTechShareMaxPerTurn() const;				// Exposed to Python: TechShare/iMaxPerTurn, 0 for no limit
+	bool isTechShareTurn() const;					// TechShare with one of the two: at the start of a turn, not at once
 	int getTributeDemandTurns() const;				// Exposed to Python: iTributeDemandTurns (added by Trait Workshop)
 	int getNonAggressionTurns() const;				// Exposed to Python: iNonAggressionTurns (added by Trait Workshop)
 	bool isProvokeWar() const;						// Exposed to Python: ProvokeWar/bProvokeWar (added by Trait Workshop)
@@ -6304,6 +6310,8 @@ protected:
 	int m_iSplitRange;
 	int m_iSplitMinCities;
 	int m_iSplitMaxColonies;
+	std::vector<CvString> m_aszSplitCivilizations;	// strings until readFoundingVassalTypes(), as FoundingVassal
+	std::vector<int> m_aiSplitCivilizations;
 	bool m_bVassalLoyaltyAll;				// VassalLoyalty (added by Trait Workshop)
 	bool m_bVassalNoIndependence;
 	int m_iVassalLoyaltyAttitude;
@@ -6313,7 +6321,9 @@ protected:
 	int m_iWonderReplicaCostModifier;
 	bool m_bWonderReplicaDefeatedOnly;
 	int m_iGreatPeoplePoolPercent;			// added by Trait Workshop
-	int m_iTechShare;						// added by Trait Workshop
+	int m_iTechShare;						// TechShare (added by Trait Workshop)
+	int m_iTechShareAttitude;
+	int m_iTechShareMaxPerTurn;
 	int m_iTributeDemandTurns;				// added by Trait Workshop
 	int m_iNonAggressionTurns;				// added by Trait Workshop
 	bool m_bProvokeWar;						// added by Trait Workshop

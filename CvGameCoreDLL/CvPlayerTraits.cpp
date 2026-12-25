@@ -235,7 +235,7 @@ void CvPlayer::changeFreeTraitCount(TraitTypes eTrait, int iChange)
 			GC.getMapINLINE().updateTraitWrap();
 		}
 
-		// iTechShare (added by Trait Workshop): the technologies that enough known civilizations have already
+		// TechShare (added by Trait Workshop): the technologies that enough known civilizations have already
 		if (GC.getTraitInfo(eTrait).getTechShare() > 0 && hasTrait(eTrait))
 		{
 			GET_TEAM(getTeam()).updateTraitTechShare();
