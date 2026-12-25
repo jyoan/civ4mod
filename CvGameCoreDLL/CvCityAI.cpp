@@ -5125,7 +5125,7 @@ void CvCityAI::AI_updateBestBuild()
 				}
 				else
 				{
-					if (aiFinalYields[YIELD_FOOD] >= GC.getFOOD_CONSUMPTION_PER_POPULATION())
+					if (aiFinalYields[YIELD_FOOD] >= getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION))	// RuleChanges of the traits (changed by Trait Workshop)
 					{
 						iWorkableFood += aiFinalYields[YIELD_FOOD];
 						iWorkableFoodPlotCount++;
@@ -5153,19 +5153,19 @@ void CvCityAI::AI_updateBestBuild()
 
 				if (eBonus != NO_BONUS)
 				{
-                    int iNetFood = (aiFinalYields[YIELD_FOOD] - GC.getFOOD_CONSUMPTION_PER_POPULATION());
+                    int iNetFood = (aiFinalYields[YIELD_FOOD] - getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION));	// RuleChanges of the traits (changed by Trait Workshop)
                     iBonusFoodSurplus += std::max(0, iNetFood);
                     iBonusFoodDeficit += std::max(0, -iNetFood);
 				}
 
 				if ((pLoopPlot->getFeatureType()) != NO_FEATURE)
 				{
-					iFeatureFoodSurplus += std::max(0, pLoopPlot->calculateNatureYield(YIELD_FOOD, getTeam()) - GC.getFOOD_CONSUMPTION_PER_POPULATION());
+					iFeatureFoodSurplus += std::max(0, pLoopPlot->calculateNatureYield(YIELD_FOOD, getTeam()) - getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION));	// RuleChanges of the traits (changed by Trait Workshop)
 				}
 
 				if ((pLoopPlot->isHills()))
 				{
-					iHillFoodDeficit += std::max(0, GC.getFOOD_CONSUMPTION_PER_POPULATION() - pLoopPlot->calculateNatureYield(YIELD_FOOD, getTeam()));
+					iHillFoodDeficit += std::max(0, getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION) - pLoopPlot->calculateNatureYield(YIELD_FOOD, getTeam()));	// RuleChanges of the traits (changed by Trait Workshop)
 				}
 			}
 		}
@@ -5207,7 +5207,7 @@ void CvCityAI::AI_updateBestBuild()
 		iExtraFoodForGrowth ++;
 	}
 
-	int iFoodDifference = iFoodTotal - ((iTargetSize * GC.getFOOD_CONSUMPTION_PER_POPULATION()) + iExtraFoodForGrowth);;
+	int iFoodDifference = iFoodTotal - ((iTargetSize * getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION)) + iExtraFoodForGrowth);;	// RuleChanges of the traits (changed by Trait Workshop)
 	
 	int iDesiredFoodChange = -iFoodDifference + std::max(0, -iHealth);
 	if (iTargetSize > getPopulation())
@@ -6006,10 +6006,10 @@ void CvCityAI::AI_doHurry(bool bForce)
 
 					if (!bWait)
 					{
-						if (iHurryAngerLength > 0)
+						if (iHurryAngerLength > 0 && getRuleValue(TRAIT_RULE_HURRY_POP_ANGER) > 0)	// RuleChanges of the traits (changed by Trait Workshop)
 						{
 							//is the whip just too small or the population just too reduced to bother?
-							if (!bEssential && ((iHurryPopulation < (1 + GC.getDefineINT("HURRY_POP_ANGER"))) || ((getPopulation() - iHurryPopulation) <= std::max(3, (getHighestPopulation() / 2)))))
+							if (!bEssential && ((iHurryPopulation < (1 + getRuleValue(TRAIT_RULE_HURRY_POP_ANGER))) || ((getPopulation() - iHurryPopulation) <= std::max(3, (getHighestPopulation() / 2)))))	// RuleChanges of the traits (changed by Trait Workshop)
 							{
 								bWait = true;
 							}
@@ -6022,7 +6022,7 @@ void CvCityAI::AI_doHurry(bool bForce)
 									{
 										bWait = true;
 									}
-									else if (GC.getDefineINT("HURRY_POP_ANGER") == iHurryPopulation && angryPopulation() > 0)
+									else if (getRuleValue(TRAIT_RULE_HURRY_POP_ANGER) == iHurryPopulation && angryPopulation() > 0)	// RuleChanges of the traits (changed by Trait Workshop)
 									{
 										//ideally we'll whip something more expensive
 										bWait = true;
@@ -6047,7 +6047,7 @@ void CvCityAI::AI_doHurry(bool bForce)
 										{
 											if (pLoopPlot->getWorkingCity() == this)
 											{
-												iFoodSurplus += std::max(0, pLoopPlot->getYield(YIELD_FOOD) - GC.getFOOD_CONSUMPTION_PER_POPULATION());
+												iFoodSurplus += std::max(0, pLoopPlot->getYield(YIELD_FOOD) - getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION));	// RuleChanges of the traits (changed by Trait Workshop)
 											}
 										}
 									}
@@ -6145,7 +6145,7 @@ void CvCityAI::AI_doEmphasize()
 				int iHighHammerPlotCount = 0;
 				int iHighHammerTotal = 0;
 				int iGoodFoodSink = 0;
-				int iFoodPerPop = GC.getFOOD_CONSUMPTION_PER_POPULATION();
+				int iFoodPerPop = getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION);	// RuleChanges of the traits (changed by Trait Workshop)
 				for (int iPlot = 0; iPlot < getNumCityPlots(); iPlot++)
 				{
 					CvPlot* pLoopPlot = plotCity(getX_INLINE(), getY_INLINE(), iPlot);
@@ -6847,7 +6847,7 @@ void CvCityAI::AI_juggleCitizens()
 
 bool CvCityAI::AI_potentialPlot(short* piYields)
 {
-	int iNetFood = piYields[YIELD_FOOD] - GC.getFOOD_CONSUMPTION_PER_POPULATION();
+	int iNetFood = piYields[YIELD_FOOD] - getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION);	// RuleChanges of the traits (changed by Trait Workshop)
 
 	if (iNetFood < 0)
 	{
@@ -7066,7 +7066,7 @@ int CvCityAI::AI_yieldValue(short* piYields, short* piCommerceYields, bool bAvoi
 		int iHappinessLevel = (isNoUnhappiness() ? std::max(3, iHealthLevel + 5) : happyLevel() - unhappyLevel(0));
 		int iPopulation = getPopulation();
 		int	iExtraPopulationThatCanWork = std::min(iPopulation - range(-iHappinessLevel, 0, iPopulation) + std::min(0, extraFreeSpecialists()) + getFreeCitizens(), getNumCityPlots()) - getWorkingPopulation() + ((bRemove) ? 1 : 0);	// changed by Trait Workshop: iFreeCitizen of the CityEffects of the traits
-		int iConsumtionPerPop = GC.getFOOD_CONSUMPTION_PER_POPULATION();
+		int iConsumtionPerPop = getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION);	// RuleChanges of the traits (changed by Trait Workshop)
 
 		int iAdjustedFoodDifference = (getYieldRate(YIELD_FOOD) + std::min(0, iHealthLevel)) - ((iPopulation + std::min(0, iHappinessLevel) - ((bRemove) ? 1 : 0)) * iConsumtionPerPop);
 		
@@ -7998,7 +7998,7 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 						iValue += (aiFinalYields[YIELD_PRODUCTION] * 6);
 						iValue += (aiFinalYields[YIELD_COMMERCE] * 4);
 
-						if (aiFinalYields[YIELD_FOOD] >= GC.getFOOD_CONSUMPTION_PER_POPULATION())
+						if (aiFinalYields[YIELD_FOOD] >= getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION))	// RuleChanges of the traits (changed by Trait Workshop)
 						{
 							//this is a food yielding tile
 							if (iFoodPriority > 100)
@@ -8008,7 +8008,7 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 							}
 							if (iFoodChange > 0)
 							{
-								iValue += (10 * (1 + aiDiffYields[YIELD_FOOD]) * (1 + aiFinalYields[YIELD_FOOD] - GC.getFOOD_CONSUMPTION_PER_POPULATION()) * iFoodChange * iFoodPriority) / 100;
+								iValue += (10 * (1 + aiDiffYields[YIELD_FOOD]) * (1 + aiFinalYields[YIELD_FOOD] - getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION)) * iFoodChange * iFoodPriority) / 100;	// RuleChanges of the traits (changed by Trait Workshop)
 							}
 							if (iCommercePriority > 100)
 							{
@@ -8016,7 +8016,7 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 								iValue /= 100;
 							}
 						}
-						else if (aiFinalYields[YIELD_FOOD] < GC.getFOOD_CONSUMPTION_PER_POPULATION())
+						else if (aiFinalYields[YIELD_FOOD] < getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION))	// RuleChanges of the traits (changed by Trait Workshop)
 						{
 							if ((aiDiffYields[YIELD_PRODUCTION] > 0) && (aiFinalYields[YIELD_FOOD]+aiFinalYields[YIELD_PRODUCTION] > 3))
 							{
@@ -8154,7 +8154,7 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 						{
 							if (isWorkingPlot(pPlot))
 							{
-								if (((iFoodPriority < 100) && (aiFinalYields[YIELD_FOOD] >= GC.getFOOD_CONSUMPTION_PER_POPULATION())) || (GC.getImprovementInfo(pPlot->getImprovementType()).getImprovementPillage() != NO_IMPROVEMENT))
+								if (((iFoodPriority < 100) && (aiFinalYields[YIELD_FOOD] >= getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION))) || (GC.getImprovementInfo(pPlot->getImprovementType()).getImprovementPillage() != NO_IMPROVEMENT))	// RuleChanges of the traits (changed by Trait Workshop)
 								{
 									iValue -= 70;
 									iValue *= 2;
@@ -8355,7 +8355,7 @@ int CvCityAI::AI_getHappyFromHurry(HurryTypes eHurry)
 
 int CvCityAI::AI_getHappyFromHurry(int iHurryPopulation)
 {
-	int iHappyDiff = iHurryPopulation - GC.getDefineINT("HURRY_POP_ANGER");
+	int iHappyDiff = iHurryPopulation - getRuleValue(TRAIT_RULE_HURRY_POP_ANGER);	// RuleChanges of the traits (changed by Trait Workshop)
 	if (iHappyDiff > 0)
 	{
 		if (getHurryAngerTimer() <= 1)
@@ -8759,7 +8759,7 @@ int CvCityAI::AI_getYieldMagicValue(const int* piYieldsTimes100, bool bHealthy)
 {
 	FAssert(piYieldsTimes100 != NULL);
 
-    int iPopEats = GC.getFOOD_CONSUMPTION_PER_POPULATION();
+    int iPopEats = getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION);	// RuleChanges of the traits (changed by Trait Workshop)
     iPopEats += (bHealthy ? 0 : 1);
     iPopEats *= 100;
 
@@ -8862,7 +8862,7 @@ int CvCityAI::AI_calculateTargetCulturePerTurn()
         if (pLoopPlot != NULL)
         {
 			if ((pLoopPlot->getBonusType(getTeam()) != NO_BONUS)
-				|| (pLoopPlot->getYield(YIELD_FOOD) > GC.getFOOD_CONSUMPTION_PER_POPULATION()))
+				|| (pLoopPlot->getYield(YIELD_FOOD) > getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION)))	// RuleChanges of the traits (changed by Trait Workshop)
 			{
 				if (!pLoopPlot->isOwned())
 				{

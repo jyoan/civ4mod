@@ -2936,6 +2936,53 @@ enum TraitCivicRuleTypes
 	NUM_TRAIT_CIVIC_RULE_TYPES
 };
 
+// The constants of GlobalDefines.xml that a trait can change for its player (TraitInfo/RuleChanges; added by Trait Workshop,
+// CvRuleChanges.cpp). One entry per constant: its name, the lowest and the highest value that the traits can make. The text key of
+// the line of the help is TXT_KEY_RULE_ and the name (%d1 the new value, %d2 the normal one). To add one: add a line here, use
+// getRuleValue of CvPlayer, CvCity or CvUnit wherever the DLL reads the constant for a player, add the text, and the docs.
+#define TRAIT_RULE_LIST(X) \
+	X(CITY_HEAL_RATE, 0, 100) \
+	X(FRIENDLY_HEAL_RATE, 0, 100) \
+	X(NEUTRAL_HEAL_RATE, 0, 100) \
+	X(ENEMY_HEAL_RATE, 0, 100) \
+	X(MAX_FORTIFY_TURNS, 0, 100) \
+	X(FORTIFY_MODIFIER_PER_TURN, 0, 100) \
+	X(RIVER_ATTACK_MODIFIER, -100, 100) \
+	X(AMPHIB_ATTACK_MODIFIER, -100, 100) \
+	X(MAX_WITHDRAWAL_PROBABILITY, 0, 100) \
+	X(MAX_EXPERIENCE_PER_COMBAT, 1, 1000) \
+	X(WARLORD_EXTRA_EXPERIENCE_PER_UNIT_PERCENT, 0, 50) \
+	X(SHIP_BLOCKADE_RANGE, 1, 10) \
+	X(MAX_CITY_DEFENSE_DAMAGE, 0, 100) \
+	X(CITY_DEFENSE_DAMAGE_HEAL_RATE, 0, 100) \
+	X(GREAT_PEOPLE_THRESHOLD_INCREASE, 0, 1000) \
+	X(GREAT_GENERALS_THRESHOLD, 1, 10000) \
+	X(GREAT_GENERALS_THRESHOLD_INCREASE, 0, 1000) \
+	X(GOLDEN_AGE_UNITS_MULTIPLIER, 0, 100) \
+	X(FOOD_CONSUMPTION_PER_POPULATION, 1, 10) \
+	X(CITY_GROWTH_MULTIPLIER, 0, 100) \
+	X(HURRY_POP_ANGER, 0, 10) \
+	X(HURRY_ANGER_DIVISOR, 1, 1000) \
+	X(MAXED_BUILDING_GOLD_PERCENT, 0, 1000) \
+	X(UNIT_UPGRADE_COST_PER_PRODUCTION, 0, 100) \
+	X(OVERSEAS_TRADE_MODIFIER, 0, 10000) \
+	X(TECH_COST_KNOWN_PREREQ_MODIFIER, 0, 1000) \
+	X(MIN_REVOLUTION_TURNS, 0, 100) \
+	X(MIN_CONVERSION_TURNS, 0, 100) \
+	X(VASSAL_HAPPINESS, 0, 10) \
+	X(ESPIONAGE_EACH_TURN_UNIT_COST_DECREASE, 0, 100)
+
+enum TraitRuleTypes
+{
+	NO_TRAIT_RULE = -1,
+
+#define TRAIT_RULE_ENUM(eName, iMin, iMax) TRAIT_RULE_##eName,
+	TRAIT_RULE_LIST(TRAIT_RULE_ENUM)
+#undef TRAIT_RULE_ENUM
+
+	NUM_TRAIT_RULE_TYPES
+};
+
 // Kinds of plots of ExplorationRewards of the traits (added by Trait Workshop): see CvPlayer::getExplorePlotType. The names are
 // the values of <ExplorePlotType> in the XML
 enum ExplorePlotTypes

@@ -9658,7 +9658,7 @@ int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUp
 			if (eUpgradeImprovement != NO_IMPROVEMENT)
 			{
 				//unless it's commerce on a low food tile, in which case only use 1 level higher
-				if ((eYield != YIELD_COMMERCE) || (getYield(YIELD_FOOD) >= GC.getFOOD_CONSUMPTION_PER_POPULATION()))
+				if ((eYield != YIELD_COMMERCE) || (getYield(YIELD_FOOD) >= (isOwned() ? GET_PLAYER(getOwnerINLINE()).getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION) : GC.getFOOD_CONSUMPTION_PER_POPULATION())))	// RuleChanges of the traits (changed by Trait Workshop)
 				{
 					ImprovementTypes eUpgradeImprovement2 = (ImprovementTypes)GC.getImprovementInfo(eUpgradeImprovement).getImprovementUpgrade();
 					if (eUpgradeImprovement2 != NO_IMPROVEMENT)

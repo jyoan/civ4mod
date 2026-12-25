@@ -396,6 +396,10 @@ m_iLaunchSuccessChange(0)
 	{
 		m_abCivicRule[iI] = false;
 	}
+	for (iI = 0; iI < NUM_TRAIT_RULE_TYPES; iI++)
+	{
+		m_aiRuleChanges[iI] = 0;
+	}
 	for (iI = 0; iI < NUM_DOMAIN_TYPES; iI++)
 	{
 		m_aiDomainExtraMoves[iI] = 0;
@@ -3707,6 +3711,21 @@ const char* getTraitCivicRuleTextKey(TraitCivicRuleTypes eRule)
 	return aszTextKeys[eRule];
 }
 
+// RuleChanges (added by Trait Workshop): what the trait adds to a constant of GlobalDefines.xml for its player (CvRuleChanges.cpp)
+int CvTraitInfo::getRuleChange(TraitRuleTypes eRule) const
+{
+	FAssertMsg(eRule >= 0 && eRule < NUM_TRAIT_RULE_TYPES, "Index out of bounds");
+	return m_aiRuleChanges[eRule];
+}
+
+int CvTraitInfo::getRuleChangeByName(const char* szName) const
+{
+	TraitRuleTypes eRule = findTraitRule(szName);
+
+	FAssertMsg(eRule != NO_TRAIT_RULE, "Unknown constant of RuleChanges");
+	return ((eRule != NO_TRAIT_RULE) ? m_aiRuleChanges[eRule] : 0);
+}
+
 // BuildingEffects (added by Trait Workshop): what a building does to all the cities or to the player, given by the trait
 // (CvPlayer::processTraitBuildingEffects, CvCity::getHurryAngerModifier / getMaxAirlift / getAirUnitCapacity, CvPlot::nuke)
 int CvTraitInfo::getAnarchyModifier() const
@@ -5182,6 +5201,31 @@ void CvTraitInfo::readCivicRules(CvXMLLoadUtility* pXML)
 	}
 }
 
+// The part of read() for the node RuleChanges (added by Trait Workshop): the constants of GlobalDefines.xml by name
+void CvTraitInfo::readRuleChanges(CvXMLLoadUtility* pXML)
+{
+	std::vector<CvString> aszNames;
+	std::vector<int> aiChanges;
+	CvString szMessage;
+	int iI;
+
+	readTypeStringValueList(pXML, "RuleChanges", "RuleChange", "DefineName", "iChange", aszNames, aiChanges);
+
+	for (iI = 0; iI < (int)aszNames.size(); iI++)
+	{
+		TraitRuleTypes eRule = findTraitRule(aszNames[iI].GetCString());
+
+		if (eRule == NO_TRAIT_RULE)
+		{
+			szMessage.Format("RuleChanges of %s: the traits cannot change %s", getType(), aszNames[iI].GetCString());
+			gDLL->MessageBox(szMessage.GetCString(), "XML Error");
+			continue;
+		}
+
+		m_aiRuleChanges[eRule] += aiChanges[iI];
+	}
+}
+
 // The part of read() for the node BuildingEffects (added by Trait Workshop): the tags of the buildings that the trait gives to all
 // the cities or to the player, in the format of CIV4BuildingInfos.xml
 void CvTraitInfo::readBuildingEffects(CvXMLLoadUtility* pXML)
@@ -6159,6 +6203,7 @@ bool CvTraitInfo::read(CvXMLLoadUtility* pXML)
 	readObsolescenceAndHooks(pXML);
 	readAbilities(pXML);
 	readCivicRules(pXML);
+	readRuleChanges(pXML);
 	readBuildingEffects(pXML);
 	readSpaceship(pXML);
 	readConditionalFreeTraits(pXML);

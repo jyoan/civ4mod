@@ -1530,7 +1530,7 @@ int CvUnit::getWithdrawalProbabilityAgainst(const CvPlot* pAttackedPlot) const
 		return iProbability;
 	}
 
-	return range(iProbability + m_iFlatlandWithdrawal, 0, std::max(iProbability, GC.getDefineINT("MAX_WITHDRAWAL_PROBABILITY")));
+	return range(iProbability + m_iFlatlandWithdrawal, 0, std::max(iProbability, getRuleValue(TRAIT_RULE_MAX_WITHDRAWAL_PROBABILITY)));	// RuleChanges of the traits (changed by Trait Workshop)
 }
 
 // ConditionalCombat/iBarbarian of the promotions (added by Trait Workshop): combat % against the units of the barbarians, the animals too

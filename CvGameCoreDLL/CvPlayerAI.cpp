@@ -2075,7 +2075,7 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 				iTempValue += aiYield[YIELD_PRODUCTION] * 60;
 				iTempValue += aiYield[YIELD_COMMERCE] * 40;
 			}
-			else if (aiYield[YIELD_FOOD] >= GC.getFOOD_CONSUMPTION_PER_POPULATION())
+			else if (aiYield[YIELD_FOOD] >= getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION))	// RuleChanges of the traits (changed by Trait Workshop)
 			{
 				iTempValue += aiYield[YIELD_FOOD] * 40;
 				iTempValue += aiYield[YIELD_PRODUCTION] * 40;
@@ -2086,7 +2086,7 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 					iTempValue *= 2;
 				}
 			}
-			else if (aiYield[YIELD_FOOD] == GC.getFOOD_CONSUMPTION_PER_POPULATION() - 1)
+			else if (aiYield[YIELD_FOOD] == getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION) - 1)	// RuleChanges of the traits (changed by Trait Workshop)
 			{
 				iTempValue += aiYield[YIELD_FOOD] * 25;
 				iTempValue += aiYield[YIELD_PRODUCTION] * 25;
@@ -2104,7 +2104,7 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 				if (aiYield[YIELD_COMMERCE] > 1)
 				{
 					iTempValue += bIsCoastal ? 30 : -20;
-					if (bIsCoastal && (aiYield[YIELD_FOOD] >= GC.getFOOD_CONSUMPTION_PER_POPULATION()))
+					if (bIsCoastal && (aiYield[YIELD_FOOD] >= getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION)))	// RuleChanges of the traits (changed by Trait Workshop)
 					{
 						iSpecialFoodPlus += 1;                    	
 					}
@@ -2157,7 +2157,7 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 					{
 						iHealth += GC.getFeatureInfo(eFeature).getHealthPercent();
 
-						iSpecialFoodPlus += std::max(0, aiYield[YIELD_FOOD] - GC.getFOOD_CONSUMPTION_PER_POPULATION());
+						iSpecialFoodPlus += std::max(0, aiYield[YIELD_FOOD] - getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION));	// RuleChanges of the traits (changed by Trait Workshop)
 					}
 				}
 
@@ -2194,7 +2194,7 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 
 							iSpecialFood += iSpecialFoodTemp;
 
-							iSpecialFoodTemp -= GC.getFOOD_CONSUMPTION_PER_POPULATION();
+							iSpecialFoodTemp -= getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION);	// RuleChanges of the traits (changed by Trait Workshop)
 
 							iSpecialFoodPlus += std::max(0,iSpecialFoodTemp);
 							iSpecialFoodMinus -= std::min(0,iSpecialFoodTemp);
@@ -2568,7 +2568,7 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 		int iFoodSurplus = std::max(0, iSpecialFoodPlus - iSpecialFoodMinus);
 		int iFoodDeficit = std::max(0, iSpecialFoodMinus - iSpecialFoodPlus);
 
-		iValue *= 100 + 20 * std::max(0, std::min(iFoodSurplus, 2 * GC.getFOOD_CONSUMPTION_PER_POPULATION()));
+		iValue *= 100 + 20 * std::max(0, std::min(iFoodSurplus, 2 * getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION)));	// RuleChanges of the traits (changed by Trait Workshop)
 		iValue /= 100 + 20 * std::max(0, iFoodDeficit);
 	}
 	
@@ -2822,7 +2822,7 @@ CvCity* CvPlayerAI::AI_findTargetCity(CvArea* pArea) const
 
 bool CvPlayerAI::AI_isCommercePlot(CvPlot* pPlot) const
 {
-	return (pPlot->getYield(YIELD_FOOD) >= GC.getFOOD_CONSUMPTION_PER_POPULATION());
+	return (pPlot->getYield(YIELD_FOOD) >= getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION));	// RuleChanges of the traits (changed by Trait Workshop)
 }
 
 
@@ -11413,7 +11413,7 @@ void CvPlayerAI::AI_doCivics()
 	if (canRevolution(paeBestCivic))
 	{
 		revolution(paeBestCivic);
-		AI_setCivicTimer((getMaxAnarchyTurns() == 0) ? (GC.getDefineINT("MIN_REVOLUTION_TURNS") * 2) : CIVIC_CHANGE_DELAY);
+		AI_setCivicTimer((getMaxAnarchyTurns() == 0) ? (getRuleValue(TRAIT_RULE_MIN_REVOLUTION_TURNS) * 2) : CIVIC_CHANGE_DELAY);	// RuleChanges of the traits (changed by Trait Workshop)
 	}
 
 	SAFE_DELETE_ARRAY(paeBestCivic);
@@ -11449,7 +11449,7 @@ void CvPlayerAI::AI_doReligion()
 	if (canConvert(eBestReligion))
 	{
 		convert(eBestReligion);
-		AI_setReligionTimer((getMaxAnarchyTurns() == 0) ? (GC.getDefineINT("MIN_CONVERSION_TURNS") * 2) : RELIGION_CHANGE_DELAY);
+		AI_setReligionTimer((getMaxAnarchyTurns() == 0) ? (getRuleValue(TRAIT_RULE_MIN_CONVERSION_TURNS) * 2) : RELIGION_CHANGE_DELAY);	// RuleChanges of the traits (changed by Trait Workshop)
 	}
 }
 
@@ -13455,7 +13455,7 @@ int CvPlayerAI::AI_eventValue(EventTypes eEvent, const EventTriggeredData& kTrig
 		iValue += kEvent.getFoodPercent() / 4;
 		iValue += kEvent.getPopulationChange() * 30;
 		iValue -= kEvent.getRevoltTurns() * (12 + iCityPopulation * 16);
-		iValue -= (kEvent.getHurryAnger() * 6 * GC.getDefineINT("HURRY_ANGER_DIVISOR") * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getHurryConscriptAngerPercent()) / 100;
+		iValue -= (kEvent.getHurryAnger() * 6 * getRuleValue(TRAIT_RULE_HURRY_ANGER_DIVISOR) * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getHurryConscriptAngerPercent()) / 100;	// RuleChanges of the traits (changed by Trait Workshop)
 		iValue += kEvent.getHappyTurns() * 10;
 		iValue += kEvent.getCulture() / 2;
 	}
@@ -13470,7 +13470,7 @@ int CvPlayerAI::AI_eventValue(EventTypes eEvent, const EventTriggeredData& kTrig
 		iValue += (kEvent.getFood() * iNumCities);
 		iValue += (kEvent.getFoodPercent() * iNumCities) / 4;
 		iValue += (kEvent.getPopulationChange() * iNumCities * 40);
-		iValue -= (iNumCities * kEvent.getHurryAnger() * 6 * GC.getDefineINT("HURRY_ANGER_DIVISOR") * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getHurryConscriptAngerPercent()) / 100;
+		iValue -= (iNumCities * kEvent.getHurryAnger() * 6 * getRuleValue(TRAIT_RULE_HURRY_ANGER_DIVISOR) * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getHurryConscriptAngerPercent()) / 100;	// RuleChanges of the traits (changed by Trait Workshop)
 		iValue += iNumCities * kEvent.getHappyTurns() * 10;
 		iValue += iNumCities * kEvent.getCulture() / 2;
 	}

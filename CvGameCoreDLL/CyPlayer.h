@@ -507,6 +507,7 @@ public:
 	int getUnitCostModifier();
 	int getBuildingCostModifier();
 	bool isMaxCitiesReached();
+	int getRuleValue(std::string szDefineName);	// added by Trait Workshop
 	bool canReplicateWonder(int /*BuildingClassTypes*/ eBuildingClass);	// added by Trait Workshop
 	bool isWonderReplica(int /*BuildingTypes*/ eBuilding);	// added by Trait Workshop
 	bool hasBaseTrait(int /*TraitTypes*/ eTrait);

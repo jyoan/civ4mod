@@ -219,6 +219,7 @@ public:
 	void parseTraitBuildingEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop: BuildingEffects
 	void parseTraitSpaceship(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop: Spaceship
 	void parseTraitCivicRuleEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop: CivicRules
+	void parseTraitRuleChanges(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop: RuleChanges
 	void parseTraitAbilityEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop: Abilities
 	void parseTraitExplorationRewards(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop
 	void parseTraitEspionageMissions(CvWStringBuffer& szHelpString, TraitTypes eTrait);	// added by Trait Workshop

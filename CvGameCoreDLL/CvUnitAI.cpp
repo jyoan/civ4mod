@@ -3920,7 +3920,7 @@ void CvUnitAI::AI_spyMove()
 		
 		if (plot()->isCity() && plot()->getTeam() != getTeam())
 		{
-			if (getFortifyTurns() >= GC.getDefineINT("MAX_FORTIFY_TURNS"))
+			if (getFortifyTurns() >= getRuleValue(TRAIT_RULE_MAX_FORTIFY_TURNS))	// RuleChanges of the traits (changed by Trait Workshop)
 			{
 				if (AI_espionageSpy())
 				{
@@ -10770,7 +10770,7 @@ bool CvUnitAI::AI_targetCity(int iFlags)
 
 								if (!(pAdjacentPlot->isRiverCrossing(directionXY(pAdjacentPlot, pBestCity->plot()))))
 								{
-									iValue += (12 * -(GC.getRIVER_ATTACK_MODIFIER()));
+									iValue += (12 * -(getRuleValue(TRAIT_RULE_RIVER_ATTACK_MODIFIER)));	// RuleChanges of the traits (changed by Trait Workshop)
 								}
 
 								if (!isEnemy(pAdjacentPlot->getTeam(), pAdjacentPlot))
@@ -10888,7 +10888,7 @@ bool CvUnitAI::AI_targetBarbCity()
 
 							if (!(pAdjacentPlot->isRiverCrossing(directionXY(pAdjacentPlot, pBestCity->plot()))))
 							{
-								iValue += (10 * -(GC.getRIVER_ATTACK_MODIFIER()));
+								iValue += (10 * -(getRuleValue(TRAIT_RULE_RIVER_ATTACK_MODIFIER)));	// RuleChanges of the traits (changed by Trait Workshop)
 							}
 
 							iValue = std::max(1, iValue);
@@ -10957,7 +10957,7 @@ bool CvUnitAI::AI_bombardCity()
 		//getGroup()->AI_compareStacks(pBombardCity->plot(), /*bPotentialEnemy*/ true, /*bCheckCanAttack*/ true, /*bCheckCanMove*/ true);
 		//int iOurStrength = pBombardCity->plot()->AI_sumStrength(getOwnerINLINE(), NO_PLAYER, DOMAIN_LAND, false, false, false)
 		
-		if (pBombardCity->getDefenseDamage() < ((GC.getMAX_CITY_DEFENSE_DAMAGE() * 3) / 4))
+		if (pBombardCity->getDefenseDamage() < ((pBombardCity->getMaxDefenseDamage() * 3) / 4))	// RuleChanges of the traits (changed by Trait Workshop)
 		{
 			getGroup()->pushMission(MISSION_BOMBARD);
 			return true;
@@ -11469,7 +11469,7 @@ bool CvUnitAI::AI_pirateBlockade()
 						{
 							int iBlockadedCount = 0;
 							int iPopulationValue = 0;
-							int iRange = GC.getDefineINT("SHIP_BLOCKADE_RANGE") - 1;
+							int iRange = getRuleValue(TRAIT_RULE_SHIP_BLOCKADE_RANGE) - 1;	// RuleChanges of the traits (changed by Trait Workshop)
 							for (int iX = -iRange; iX <= iRange; iX++)
 							{
 								for (int iY = -iRange; iY <= iRange; iY++)
@@ -11648,7 +11648,7 @@ bool CvUnitAI::AI_seaBombardRange(int iMaxRange)
 			{
 				CvCity* pBombardCity = bombardTarget(pLoopPlot);
 
-				if (pBombardCity != NULL && isEnemy(pBombardCity->getTeam(), pLoopPlot) && pBombardCity->getDefenseDamage() < GC.getMAX_CITY_DEFENSE_DAMAGE())
+				if (pBombardCity != NULL && isEnemy(pBombardCity->getTeam(), pLoopPlot) && pBombardCity->getDefenseDamage() < pBombardCity->getMaxDefenseDamage())	// RuleChanges of the traits (changed by Trait Workshop)
 				{
 					int iPathTurns;
 					if (generatePath(pLoopPlot, 0, true, &iPathTurns))
@@ -11694,7 +11694,7 @@ bool CvUnitAI::AI_seaBombardRange(int iMaxRange)
 
 				// if city bombarded enough, wake up any units that were waiting to bombard this city
 				CvCity* pBombardCity = bombardTarget(pBestBombardPlot); // is NULL if city cannot be bombarded any more
-				if (pBombardCity == NULL || pBombardCity->getDefenseDamage() < ((GC.getMAX_CITY_DEFENSE_DAMAGE()*5)/6))
+				if (pBombardCity == NULL || pBombardCity->getDefenseDamage() < ((pBombardCity->getMaxDefenseDamage()*5)/6))	// RuleChanges of the traits (changed by Trait Workshop)
 				{
 					kPlayer.AI_wakePlotTargetMissionAIs(pBestBombardPlot, MISSIONAI_BLOCKADE, getGroup());
 				}
@@ -12267,7 +12267,7 @@ bool CvUnitAI::AI_assaultSeaTransport(bool bBarbarian)
 
 										if (!(pLoopPlot->isRiverCrossing(directionXY(pLoopPlot, pCity->plot()))))
 										{
-											iValue += (50 * -(GC.getRIVER_ATTACK_MODIFIER()));
+											iValue += (50 * -(getRuleValue(TRAIT_RULE_RIVER_ATTACK_MODIFIER)));	// RuleChanges of the traits (changed by Trait Workshop)
 										}
 
 										iValue += 15 * (pLoopPlot->defenseModifier(getTeam(), false));
@@ -15446,7 +15446,7 @@ bool CvUnitAI::AI_airBombDefenses()
 
 						if (iPotentialAttackers > 1)
 						{
-							iValue += std::max(0, (std::min((pCity->getDefenseDamage() + airBombCurrRate()), GC.getMAX_CITY_DEFENSE_DAMAGE()) - pCity->getDefenseDamage()));
+							iValue += std::max(0, (std::min((pCity->getDefenseDamage() + airBombCurrRate()), pCity->getMaxDefenseDamage()) - pCity->getDefenseDamage()));	// RuleChanges of the traits (changed by Trait Workshop)
 
 							iValue *= 4 + iPotentialAttackers;
 
@@ -16718,9 +16718,9 @@ int CvUnitAI::AI_finalOddsThreshold(CvPlot* pPlot, int iOddsThreshold)
 
 	if (pCity != NULL)
 	{
-		if (pCity->getDefenseDamage() < ((GC.getMAX_CITY_DEFENSE_DAMAGE() * 3) / 4))
+		if (pCity->getDefenseDamage() < ((pCity->getMaxDefenseDamage() * 3) / 4))	// RuleChanges of the traits (changed by Trait Workshop)
 		{
-			iFinalOddsThreshold += std::max(0, (pCity->getDefenseDamage() - pCity->getLastDefenseDamage() - (GC.getDefineINT("CITY_DEFENSE_DAMAGE_HEAL_RATE") * 2)));
+			iFinalOddsThreshold += std::max(0, (pCity->getDefenseDamage() - pCity->getLastDefenseDamage() - (pCity->getRuleValue(TRAIT_RULE_CITY_DEFENSE_DAMAGE_HEAL_RATE) * 2)));	// RuleChanges of the traits (changed by Trait Workshop)
 		}
 	}
 

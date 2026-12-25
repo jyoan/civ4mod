@@ -2622,6 +2622,276 @@
 		<Japanese>[ICON_BULLET]&#33258;&#22269;&#12398;&#26893;&#27665;&#22320;&#12384;&#12387;&#12383;&#23646;&#22269;&#12398;&#12289;&#33258;&#22269;&#12408;&#12398;&#24907;&#24230;%D1</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_RULE_CITY_HEAL_RATE</Tag>
+		<English>[ICON_BULLET]Units in a city heal %d1%% per turn (normally %d2%%)</English>
+		<French>[ICON_BULLET]Units in a city heal %d1%% per turn (normally %d2%%)</French>
+		<German>[ICON_BULLET]Units in a city heal %d1%% per turn (normally %d2%%)</German>
+		<Italian>[ICON_BULLET]Units in a city heal %d1%% per turn (normally %d2%%)</Italian>
+		<Spanish>[ICON_BULLET]Units in a city heal %d1%% per turn (normally %d2%%)</Spanish>
+		<Japanese>[ICON_BULLET]&#37117;&#24066;&#12395;&#12356;&#12427;&#12518;&#12491;&#12483;&#12488;&#12398;&#22238;&#24489;: &#27598;&#12479;&#12540;&#12531;%d1%%&#65288;&#36890;&#24120;%d2%%&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_FRIENDLY_HEAL_RATE</Tag>
+		<English>[ICON_BULLET]Units in friendly lands heal %d1%% per turn (normally %d2%%)</English>
+		<French>[ICON_BULLET]Units in friendly lands heal %d1%% per turn (normally %d2%%)</French>
+		<German>[ICON_BULLET]Units in friendly lands heal %d1%% per turn (normally %d2%%)</German>
+		<Italian>[ICON_BULLET]Units in friendly lands heal %d1%% per turn (normally %d2%%)</Italian>
+		<Spanish>[ICON_BULLET]Units in friendly lands heal %d1%% per turn (normally %d2%%)</Spanish>
+		<Japanese>[ICON_BULLET]&#33258;&#22269;&#12420;&#21451;&#22909;&#22269;&#12398;&#38936;&#22303;&#12395;&#12356;&#12427;&#12518;&#12491;&#12483;&#12488;&#12398;&#22238;&#24489;: &#27598;&#12479;&#12540;&#12531;%d1%%&#65288;&#36890;&#24120;%d2%%&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_NEUTRAL_HEAL_RATE</Tag>
+		<English>[ICON_BULLET]Units in neutral lands heal %d1%% per turn (normally %d2%%)</English>
+		<French>[ICON_BULLET]Units in neutral lands heal %d1%% per turn (normally %d2%%)</French>
+		<German>[ICON_BULLET]Units in neutral lands heal %d1%% per turn (normally %d2%%)</German>
+		<Italian>[ICON_BULLET]Units in neutral lands heal %d1%% per turn (normally %d2%%)</Italian>
+		<Spanish>[ICON_BULLET]Units in neutral lands heal %d1%% per turn (normally %d2%%)</Spanish>
+		<Japanese>[ICON_BULLET]&#20013;&#31435;&#12398;&#22303;&#22320;&#12395;&#12356;&#12427;&#12518;&#12491;&#12483;&#12488;&#12398;&#22238;&#24489;: &#27598;&#12479;&#12540;&#12531;%d1%%&#65288;&#36890;&#24120;%d2%%&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_ENEMY_HEAL_RATE</Tag>
+		<English>[ICON_BULLET]Units in enemy lands heal %d1%% per turn (normally %d2%%)</English>
+		<French>[ICON_BULLET]Units in enemy lands heal %d1%% per turn (normally %d2%%)</French>
+		<German>[ICON_BULLET]Units in enemy lands heal %d1%% per turn (normally %d2%%)</German>
+		<Italian>[ICON_BULLET]Units in enemy lands heal %d1%% per turn (normally %d2%%)</Italian>
+		<Spanish>[ICON_BULLET]Units in enemy lands heal %d1%% per turn (normally %d2%%)</Spanish>
+		<Japanese>[ICON_BULLET]&#25973;&#12398;&#38936;&#22303;&#12395;&#12356;&#12427;&#12518;&#12491;&#12483;&#12488;&#12398;&#22238;&#24489;: &#27598;&#12479;&#12540;&#12531;%d1%%&#65288;&#36890;&#24120;%d2%%&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_MAX_FORTIFY_TURNS</Tag>
+		<English>[ICON_BULLET]The fortify bonus grows for %d1 turns (normally %d2)</English>
+		<French>[ICON_BULLET]The fortify bonus grows for %d1 turns (normally %d2)</French>
+		<German>[ICON_BULLET]The fortify bonus grows for %d1 turns (normally %d2)</German>
+		<Italian>[ICON_BULLET]The fortify bonus grows for %d1 turns (normally %d2)</Italian>
+		<Spanish>[ICON_BULLET]The fortify bonus grows for %d1 turns (normally %d2)</Spanish>
+		<Japanese>[ICON_BULLET]&#23432;&#12426;&#12434;&#22266;&#12417;&#12383;&#12508;&#12540;&#12490;&#12473;&#12364;&#22679;&#12360;&#32154;&#12369;&#12427;&#12479;&#12540;&#12531;&#25968;: %d1&#65288;&#36890;&#24120;%d2&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_FORTIFY_MODIFIER_PER_TURN</Tag>
+		<English>[ICON_BULLET]Fortify bonus: %d1%% for each turn (normally %d2%%)</English>
+		<French>[ICON_BULLET]Fortify bonus: %d1%% for each turn (normally %d2%%)</French>
+		<German>[ICON_BULLET]Fortify bonus: %d1%% for each turn (normally %d2%%)</German>
+		<Italian>[ICON_BULLET]Fortify bonus: %d1%% for each turn (normally %d2%%)</Italian>
+		<Spanish>[ICON_BULLET]Fortify bonus: %d1%% for each turn (normally %d2%%)</Spanish>
+		<Japanese>[ICON_BULLET]&#23432;&#12426;&#12434;&#22266;&#12417;&#12383;&#12508;&#12540;&#12490;&#12473;: 1&#12479;&#12540;&#12531;&#12372;&#12392;&#12395;%d1%%&#65288;&#36890;&#24120;%d2%%&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_RIVER_ATTACK_MODIFIER</Tag>
+		<English>[ICON_BULLET]Strength when attacking across a river: %d1%% (normally %d2%%)</English>
+		<French>[ICON_BULLET]Strength when attacking across a river: %d1%% (normally %d2%%)</French>
+		<German>[ICON_BULLET]Strength when attacking across a river: %d1%% (normally %d2%%)</German>
+		<Italian>[ICON_BULLET]Strength when attacking across a river: %d1%% (normally %d2%%)</Italian>
+		<Spanish>[ICON_BULLET]Strength when attacking across a river: %d1%% (normally %d2%%)</Spanish>
+		<Japanese>[ICON_BULLET]&#24029;&#12434;&#28193;&#12387;&#12390;&#25915;&#25731;&#12377;&#12427;&#12392;&#12365;&#12398;&#25126;&#38360;&#21147;&#12398;&#20462;&#27491;: %d1%%&#65288;&#36890;&#24120;%d2%%&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_AMPHIB_ATTACK_MODIFIER</Tag>
+		<English>[ICON_BULLET]Strength when attacking from a ship: %d1%% (normally %d2%%)</English>
+		<French>[ICON_BULLET]Strength when attacking from a ship: %d1%% (normally %d2%%)</French>
+		<German>[ICON_BULLET]Strength when attacking from a ship: %d1%% (normally %d2%%)</German>
+		<Italian>[ICON_BULLET]Strength when attacking from a ship: %d1%% (normally %d2%%)</Italian>
+		<Spanish>[ICON_BULLET]Strength when attacking from a ship: %d1%% (normally %d2%%)</Spanish>
+		<Japanese>[ICON_BULLET]&#33337;&#12363;&#12425;&#19978;&#38520;&#12375;&#12390;&#25915;&#25731;&#12377;&#12427;&#12392;&#12365;&#12398;&#25126;&#38360;&#21147;&#12398;&#20462;&#27491;: %d1%%&#65288;&#36890;&#24120;%d2%%&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_MAX_WITHDRAWAL_PROBABILITY</Tag>
+		<English>[ICON_BULLET]Promotions can raise the withdrawal chance up to %d1%% (normally %d2%%)</English>
+		<French>[ICON_BULLET]Promotions can raise the withdrawal chance up to %d1%% (normally %d2%%)</French>
+		<German>[ICON_BULLET]Promotions can raise the withdrawal chance up to %d1%% (normally %d2%%)</German>
+		<Italian>[ICON_BULLET]Promotions can raise the withdrawal chance up to %d1%% (normally %d2%%)</Italian>
+		<Spanish>[ICON_BULLET]Promotions can raise the withdrawal chance up to %d1%% (normally %d2%%)</Spanish>
+		<Japanese>[ICON_BULLET]&#26119;&#36914;&#12391;&#19978;&#12370;&#12425;&#12428;&#12427;&#36864;&#21364;&#12398;&#12481;&#12515;&#12531;&#12473;&#12398;&#19978;&#38480;: %d1%%&#65288;&#36890;&#24120;%d2%%&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_MAX_EXPERIENCE_PER_COMBAT</Tag>
+		<English>[ICON_BULLET]At most %d1 experience for one battle (normally %d2)</English>
+		<French>[ICON_BULLET]At most %d1 experience for one battle (normally %d2)</French>
+		<German>[ICON_BULLET]At most %d1 experience for one battle (normally %d2)</German>
+		<Italian>[ICON_BULLET]At most %d1 experience for one battle (normally %d2)</Italian>
+		<Spanish>[ICON_BULLET]At most %d1 experience for one battle (normally %d2)</Spanish>
+		<Japanese>[ICON_BULLET]1&#22238;&#12398;&#25126;&#38360;&#12391;&#24471;&#12425;&#12428;&#12427;&#32076;&#39443;&#20516;&#12398;&#19978;&#38480;: %d1&#65288;&#36890;&#24120;%d2&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_WARLORD_EXTRA_EXPERIENCE_PER_UNIT_PERCENT</Tag>
+		<English>[ICON_BULLET]The experience a Great General gives grows by %d1%% for each unit after the first (normally %d2%%, at most +50%%)</English>
+		<French>[ICON_BULLET]The experience a Great General gives grows by %d1%% for each unit after the first (normally %d2%%, at most +50%%)</French>
+		<German>[ICON_BULLET]The experience a Great General gives grows by %d1%% for each unit after the first (normally %d2%%, at most +50%%)</German>
+		<Italian>[ICON_BULLET]The experience a Great General gives grows by %d1%% for each unit after the first (normally %d2%%, at most +50%%)</Italian>
+		<Spanish>[ICON_BULLET]The experience a Great General gives grows by %d1%% for each unit after the first (normally %d2%%, at most +50%%)</Spanish>
+		<Japanese>[ICON_BULLET]&#22823;&#23558;&#36557;&#12364;&#19982;&#12360;&#12427;&#32076;&#39443;&#20516;: 2&#20307;&#30446;&#12363;&#12425;&#12398;&#12518;&#12491;&#12483;&#12488;1&#20307;&#12372;&#12392;&#12395;%d1%%&#22679;&#12360;&#12427;&#65288;&#36890;&#24120;%d2%%&#12289;&#21512;&#35336;&#12391;50%%&#12414;&#12391;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_SHIP_BLOCKADE_RANGE</Tag>
+		<English>[ICON_BULLET]Ships blockade up to %d1 tiles away (normally %d2)</English>
+		<French>[ICON_BULLET]Ships blockade up to %d1 tiles away (normally %d2)</French>
+		<German>[ICON_BULLET]Ships blockade up to %d1 tiles away (normally %d2)</German>
+		<Italian>[ICON_BULLET]Ships blockade up to %d1 tiles away (normally %d2)</Italian>
+		<Spanish>[ICON_BULLET]Ships blockade up to %d1 tiles away (normally %d2)</Spanish>
+		<Japanese>[ICON_BULLET]&#33337;&#12398;&#28023;&#19978;&#23553;&#37782;&#12364;&#23626;&#12367;&#31684;&#22258;: %d1&#12510;&#12473;&#65288;&#36890;&#24120;%d2&#12510;&#12473;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_MAX_CITY_DEFENSE_DAMAGE</Tag>
+		<English>[ICON_BULLET]Bombarding takes away at most %d1%% of the defense of your cities (normally %d2%%)</English>
+		<French>[ICON_BULLET]Bombarding takes away at most %d1%% of the defense of your cities (normally %d2%%)</French>
+		<German>[ICON_BULLET]Bombarding takes away at most %d1%% of the defense of your cities (normally %d2%%)</German>
+		<Italian>[ICON_BULLET]Bombarding takes away at most %d1%% of the defense of your cities (normally %d2%%)</Italian>
+		<Spanish>[ICON_BULLET]Bombarding takes away at most %d1%% of the defense of your cities (normally %d2%%)</Spanish>
+		<Japanese>[ICON_BULLET]&#33258;&#22269;&#12398;&#37117;&#24066;&#12398;&#38450;&#24481;&#12364;&#30770;&#25731;&#12391;&#22833;&#12431;&#12428;&#12427;&#21106;&#21512;: &#26368;&#22823;%d1%%&#65288;&#36890;&#24120;%d2%%&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_CITY_DEFENSE_DAMAGE_HEAL_RATE</Tag>
+		<English>[ICON_BULLET]The bombarded defense of your cities recovers %d1%% per turn (normally %d2%%)</English>
+		<French>[ICON_BULLET]The bombarded defense of your cities recovers %d1%% per turn (normally %d2%%)</French>
+		<German>[ICON_BULLET]The bombarded defense of your cities recovers %d1%% per turn (normally %d2%%)</German>
+		<Italian>[ICON_BULLET]The bombarded defense of your cities recovers %d1%% per turn (normally %d2%%)</Italian>
+		<Spanish>[ICON_BULLET]The bombarded defense of your cities recovers %d1%% per turn (normally %d2%%)</Spanish>
+		<Japanese>[ICON_BULLET]&#30770;&#25731;&#12373;&#12428;&#12383;&#33258;&#22269;&#12398;&#37117;&#24066;&#12398;&#38450;&#24481;&#12398;&#22238;&#24489;: &#27598;&#12479;&#12540;&#12531;%d1%%&#65288;&#36890;&#24120;%d2%%&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_GREAT_PEOPLE_THRESHOLD_INCREASE</Tag>
+		<English>[ICON_BULLET]Each great person raises the points needed for the next one by %d1%% (normally %d2%%)</English>
+		<French>[ICON_BULLET]Each great person raises the points needed for the next one by %d1%% (normally %d2%%)</French>
+		<German>[ICON_BULLET]Each great person raises the points needed for the next one by %d1%% (normally %d2%%)</German>
+		<Italian>[ICON_BULLET]Each great person raises the points needed for the next one by %d1%% (normally %d2%%)</Italian>
+		<Spanish>[ICON_BULLET]Each great person raises the points needed for the next one by %d1%% (normally %d2%%)</Spanish>
+		<Japanese>[ICON_BULLET]&#20553;&#20154;&#12364;1&#20154;&#29983;&#12414;&#12428;&#12427;&#12372;&#12392;&#12395;&#12289;&#27425;&#12395;&#24517;&#35201;&#12394;&#12509;&#12452;&#12531;&#12488;&#12364;&#22679;&#12360;&#12427;&#21106;&#21512;: %d1%%&#65288;&#36890;&#24120;%d2%%&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_GREAT_GENERALS_THRESHOLD</Tag>
+		<English>[ICON_BULLET]Base experience needed for a Great General: %d1 (normally %d2)</English>
+		<French>[ICON_BULLET]Base experience needed for a Great General: %d1 (normally %d2)</French>
+		<German>[ICON_BULLET]Base experience needed for a Great General: %d1 (normally %d2)</German>
+		<Italian>[ICON_BULLET]Base experience needed for a Great General: %d1 (normally %d2)</Italian>
+		<Spanish>[ICON_BULLET]Base experience needed for a Great General: %d1 (normally %d2)</Spanish>
+		<Japanese>[ICON_BULLET]&#22823;&#23558;&#36557;&#12398;&#35477;&#29983;&#12395;&#24517;&#35201;&#12394;&#32076;&#39443;&#12509;&#12452;&#12531;&#12488;&#12398;&#22522;&#26412;&#20516;: %d1&#65288;&#36890;&#24120;%d2&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_GREAT_GENERALS_THRESHOLD_INCREASE</Tag>
+		<English>[ICON_BULLET]Each Great General raises the experience needed for the next one by %d1%% (normally %d2%%)</English>
+		<French>[ICON_BULLET]Each Great General raises the experience needed for the next one by %d1%% (normally %d2%%)</French>
+		<German>[ICON_BULLET]Each Great General raises the experience needed for the next one by %d1%% (normally %d2%%)</German>
+		<Italian>[ICON_BULLET]Each Great General raises the experience needed for the next one by %d1%% (normally %d2%%)</Italian>
+		<Spanish>[ICON_BULLET]Each Great General raises the experience needed for the next one by %d1%% (normally %d2%%)</Spanish>
+		<Japanese>[ICON_BULLET]&#22823;&#23558;&#36557;&#12364;1&#20154;&#29983;&#12414;&#12428;&#12427;&#12372;&#12392;&#12395;&#12289;&#27425;&#12395;&#24517;&#35201;&#12394;&#32076;&#39443;&#12509;&#12452;&#12531;&#12488;&#12364;&#22679;&#12360;&#12427;&#21106;&#21512;: %d1%%&#65288;&#36890;&#24120;%d2%%&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_GOLDEN_AGE_UNITS_MULTIPLIER</Tag>
+		<English>[ICON_BULLET]Each golden age by great people needs %d1 more of them the next time (normally %d2)</English>
+		<French>[ICON_BULLET]Each golden age by great people needs %d1 more of them the next time (normally %d2)</French>
+		<German>[ICON_BULLET]Each golden age by great people needs %d1 more of them the next time (normally %d2)</German>
+		<Italian>[ICON_BULLET]Each golden age by great people needs %d1 more of them the next time (normally %d2)</Italian>
+		<Spanish>[ICON_BULLET]Each golden age by great people needs %d1 more of them the next time (normally %d2)</Spanish>
+		<Japanese>[ICON_BULLET]&#20553;&#20154;&#12391;&#40644;&#37329;&#26178;&#20195;&#12434;&#36215;&#12371;&#12377;&#12383;&#12403;&#12395;&#12289;&#27425;&#12395;&#24517;&#35201;&#12394;&#20553;&#20154;&#12364;&#22679;&#12360;&#12427;&#20154;&#25968;: %d1&#65288;&#36890;&#24120;%d2&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_FOOD_CONSUMPTION_PER_POPULATION</Tag>
+		<English>[ICON_BULLET]Each citizen eats %d1 [ICON_FOOD] (normally %d2)</English>
+		<French>[ICON_BULLET]Each citizen eats %d1 [ICON_FOOD] (normally %d2)</French>
+		<German>[ICON_BULLET]Each citizen eats %d1 [ICON_FOOD] (normally %d2)</German>
+		<Italian>[ICON_BULLET]Each citizen eats %d1 [ICON_FOOD] (normally %d2)</Italian>
+		<Spanish>[ICON_BULLET]Each citizen eats %d1 [ICON_FOOD] (normally %d2)</Spanish>
+		<Japanese>[ICON_BULLET]&#24066;&#27665;1&#20154;&#12364;&#39135;&#12409;&#12427;[ICON_FOOD]: %d1&#65288;&#36890;&#24120;%d2&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_CITY_GROWTH_MULTIPLIER</Tag>
+		<English>[ICON_BULLET]The [ICON_FOOD] needed for a city to grow rises by %d1 for each population (normally %d2)</English>
+		<French>[ICON_BULLET]The [ICON_FOOD] needed for a city to grow rises by %d1 for each population (normally %d2)</French>
+		<German>[ICON_BULLET]The [ICON_FOOD] needed for a city to grow rises by %d1 for each population (normally %d2)</German>
+		<Italian>[ICON_BULLET]The [ICON_FOOD] needed for a city to grow rises by %d1 for each population (normally %d2)</Italian>
+		<Spanish>[ICON_BULLET]The [ICON_FOOD] needed for a city to grow rises by %d1 for each population (normally %d2)</Spanish>
+		<Japanese>[ICON_BULLET]&#37117;&#24066;&#12398;&#25104;&#38263;&#12395;&#24517;&#35201;&#12394;[ICON_FOOD]&#12364;&#12289;&#20154;&#21475;1&#12372;&#12392;&#12395;&#22679;&#12360;&#12427;&#37327;: %d1&#65288;&#36890;&#24120;%d2&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_HURRY_POP_ANGER</Tag>
+		<English>[ICON_BULLET]Hurrying production with population makes %d1 unhappy (normally %d2)</English>
+		<French>[ICON_BULLET]Hurrying production with population makes %d1 unhappy (normally %d2)</French>
+		<German>[ICON_BULLET]Hurrying production with population makes %d1 unhappy (normally %d2)</German>
+		<Italian>[ICON_BULLET]Hurrying production with population makes %d1 unhappy (normally %d2)</Italian>
+		<Spanish>[ICON_BULLET]Hurrying production with population makes %d1 unhappy (normally %d2)</Spanish>
+		<Japanese>[ICON_BULLET]&#20154;&#21475;&#12434;&#20351;&#12358;&#32202;&#24613;&#29983;&#29987;1&#22238;&#12398;[ICON_UNHAPPY]: %d1&#65288;&#36890;&#24120;%d2&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_HURRY_ANGER_DIVISOR</Tag>
+		<English>[ICON_BULLET]The unhappiness from hurrying production lasts %d1 turns at normal speed (normally %d2)</English>
+		<French>[ICON_BULLET]The unhappiness from hurrying production lasts %d1 turns at normal speed (normally %d2)</French>
+		<German>[ICON_BULLET]The unhappiness from hurrying production lasts %d1 turns at normal speed (normally %d2)</German>
+		<Italian>[ICON_BULLET]The unhappiness from hurrying production lasts %d1 turns at normal speed (normally %d2)</Italian>
+		<Spanish>[ICON_BULLET]The unhappiness from hurrying production lasts %d1 turns at normal speed (normally %d2)</Spanish>
+		<Japanese>[ICON_BULLET]&#32202;&#24613;&#29983;&#29987;&#12395;&#12424;&#12427;[ICON_UNHAPPY]&#12364;&#32154;&#12367;&#12479;&#12540;&#12531;&#25968;&#65288;&#27161;&#28310;&#12398;&#36895;&#24230;&#65289;: %d1&#65288;&#36890;&#24120;%d2&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_MAXED_BUILDING_GOLD_PERCENT</Tag>
+		<English>[ICON_BULLET]Production lost in a wonder race turns into gold at %d1%% (normally %d2%%)</English>
+		<French>[ICON_BULLET]Production lost in a wonder race turns into gold at %d1%% (normally %d2%%)</French>
+		<German>[ICON_BULLET]Production lost in a wonder race turns into gold at %d1%% (normally %d2%%)</German>
+		<Italian>[ICON_BULLET]Production lost in a wonder race turns into gold at %d1%% (normally %d2%%)</Italian>
+		<Spanish>[ICON_BULLET]Production lost in a wonder race turns into gold at %d1%% (normally %d2%%)</Spanish>
+		<Japanese>[ICON_BULLET]&#36986;&#29987;&#31478;&#20105;&#12395;&#36000;&#12369;&#12383;&#29983;&#29987;&#12434;&#12468;&#12540;&#12523;&#12489;&#12395;&#25563;&#12360;&#12427;&#21106;&#21512;: %d1%%&#65288;&#36890;&#24120;%d2%%&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_UNIT_UPGRADE_COST_PER_PRODUCTION</Tag>
+		<English>[ICON_BULLET]Upgrading a unit costs %d1 [ICON_GOLD] for each point of the difference in production cost (normally %d2)</English>
+		<French>[ICON_BULLET]Upgrading a unit costs %d1 [ICON_GOLD] for each point of the difference in production cost (normally %d2)</French>
+		<German>[ICON_BULLET]Upgrading a unit costs %d1 [ICON_GOLD] for each point of the difference in production cost (normally %d2)</German>
+		<Italian>[ICON_BULLET]Upgrading a unit costs %d1 [ICON_GOLD] for each point of the difference in production cost (normally %d2)</Italian>
+		<Spanish>[ICON_BULLET]Upgrading a unit costs %d1 [ICON_GOLD] for each point of the difference in production cost (normally %d2)</Spanish>
+		<Japanese>[ICON_BULLET]&#12450;&#12483;&#12503;&#12464;&#12524;&#12540;&#12489;&#12398;&#36027;&#29992;: &#29983;&#29987;&#12467;&#12473;&#12488;&#12398;&#24046;1&#12372;&#12392;&#12395;%d1[ICON_GOLD]&#65288;&#36890;&#24120;%d2&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_OVERSEAS_TRADE_MODIFIER</Tag>
+		<English>[ICON_BULLET]Trade routes with cities overseas: +%d1%% yield (normally +%d2%%)</English>
+		<French>[ICON_BULLET]Trade routes with cities overseas: +%d1%% yield (normally +%d2%%)</French>
+		<German>[ICON_BULLET]Trade routes with cities overseas: +%d1%% yield (normally +%d2%%)</German>
+		<Italian>[ICON_BULLET]Trade routes with cities overseas: +%d1%% yield (normally +%d2%%)</Italian>
+		<Spanish>[ICON_BULLET]Trade routes with cities overseas: +%d1%% yield (normally +%d2%%)</Spanish>
+		<Japanese>[ICON_BULLET]&#28023;&#22806;&#12398;&#37117;&#24066;&#12392;&#12398;&#20132;&#26131;&#36335;&#12398;&#21454;&#20837;: +%d1%%&#65288;&#36890;&#24120;+%d2%%&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_TECH_COST_KNOWN_PREREQ_MODIFIER</Tag>
+		<English>[ICON_BULLET]Research +%d1%% for each alternative prerequisite that is known (normally +%d2%%)</English>
+		<French>[ICON_BULLET]Research +%d1%% for each alternative prerequisite that is known (normally +%d2%%)</French>
+		<German>[ICON_BULLET]Research +%d1%% for each alternative prerequisite that is known (normally +%d2%%)</German>
+		<Italian>[ICON_BULLET]Research +%d1%% for each alternative prerequisite that is known (normally +%d2%%)</Italian>
+		<Spanish>[ICON_BULLET]Research +%d1%% for each alternative prerequisite that is known (normally +%d2%%)</Spanish>
+		<Japanese>[ICON_BULLET]&#36984;&#25246;&#12391;&#12365;&#12427;&#21069;&#25552;&#25216;&#34899;&#12434;1&#12388;&#30693;&#12427;&#12372;&#12392;&#12398;&#30740;&#31350;&#12398;&#21106;&#12426;&#22679;&#12375;: +%d1%%&#65288;&#36890;&#24120;+%d2%%&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_MIN_REVOLUTION_TURNS</Tag>
+		<English>[ICON_BULLET]Civics can change again after %d1 turns (normally %d2, at least 1)</English>
+		<French>[ICON_BULLET]Civics can change again after %d1 turns (normally %d2, at least 1)</French>
+		<German>[ICON_BULLET]Civics can change again after %d1 turns (normally %d2, at least 1)</German>
+		<Italian>[ICON_BULLET]Civics can change again after %d1 turns (normally %d2, at least 1)</Italian>
+		<Spanish>[ICON_BULLET]Civics can change again after %d1 turns (normally %d2, at least 1)</Spanish>
+		<Japanese>[ICON_BULLET]&#31038;&#20250;&#21046;&#24230;&#12434;&#22793;&#12360;&#12390;&#12363;&#12425;&#27425;&#12395;&#22793;&#12360;&#12425;&#12428;&#12427;&#12414;&#12391;&#12398;&#12479;&#12540;&#12531;&#25968;: %d1&#65288;&#36890;&#24120;%d2&#12289;&#26368;&#20302;1&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_MIN_CONVERSION_TURNS</Tag>
+		<English>[ICON_BULLET]The state religion can change again after %d1 turns (normally %d2, at least 1)</English>
+		<French>[ICON_BULLET]The state religion can change again after %d1 turns (normally %d2, at least 1)</French>
+		<German>[ICON_BULLET]The state religion can change again after %d1 turns (normally %d2, at least 1)</German>
+		<Italian>[ICON_BULLET]The state religion can change again after %d1 turns (normally %d2, at least 1)</Italian>
+		<Spanish>[ICON_BULLET]The state religion can change again after %d1 turns (normally %d2, at least 1)</Spanish>
+		<Japanese>[ICON_BULLET]&#22269;&#25945;&#12434;&#22793;&#12360;&#12390;&#12363;&#12425;&#27425;&#12395;&#22793;&#12360;&#12425;&#12428;&#12427;&#12414;&#12391;&#12398;&#12479;&#12540;&#12531;&#25968;: %d1&#65288;&#36890;&#24120;%d2&#12289;&#26368;&#20302;1&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_VASSAL_HAPPINESS</Tag>
+		<English>[ICON_BULLET]Happiness in your cities for each vassal (unhappiness while you are a vassal): %d1 (normally %d2)</English>
+		<French>[ICON_BULLET]Happiness in your cities for each vassal (unhappiness while you are a vassal): %d1 (normally %d2)</French>
+		<German>[ICON_BULLET]Happiness in your cities for each vassal (unhappiness while you are a vassal): %d1 (normally %d2)</German>
+		<Italian>[ICON_BULLET]Happiness in your cities for each vassal (unhappiness while you are a vassal): %d1 (normally %d2)</Italian>
+		<Spanish>[ICON_BULLET]Happiness in your cities for each vassal (unhappiness while you are a vassal): %d1 (normally %d2)</Spanish>
+		<Japanese>[ICON_BULLET]&#23646;&#22269;1&#12388;&#12372;&#12392;&#12395;&#33258;&#22269;&#12398;&#37117;&#24066;&#12398;[ICON_HAPPY]&#12364;&#22679;&#12360;&#12427;&#37327;&#65288;&#33258;&#22269;&#12364;&#23646;&#22269;&#12398;&#12392;&#12365;&#12399;[ICON_UNHAPPY]&#65289;: %d1&#65288;&#36890;&#24120;%d2&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RULE_ESPIONAGE_EACH_TURN_UNIT_COST_DECREASE</Tag>
+		<English>[ICON_BULLET]Espionage missions cost %d1%% less for each turn that the spy waits in the city (normally %d2%%)</English>
+		<French>[ICON_BULLET]Espionage missions cost %d1%% less for each turn that the spy waits in the city (normally %d2%%)</French>
+		<German>[ICON_BULLET]Espionage missions cost %d1%% less for each turn that the spy waits in the city (normally %d2%%)</German>
+		<Italian>[ICON_BULLET]Espionage missions cost %d1%% less for each turn that the spy waits in the city (normally %d2%%)</Italian>
+		<Spanish>[ICON_BULLET]Espionage missions cost %d1%% less for each turn that the spy waits in the city (normally %d2%%)</Spanish>
+		<Japanese>[ICON_BULLET]&#12473;&#12497;&#12452;&#12364;&#37117;&#24066;&#12391;&#24453;&#12388;1&#12479;&#12540;&#12531;&#12372;&#12392;&#12398;&#12289;&#35548;&#22577;&#20219;&#21209;&#12398;&#36027;&#29992;&#12398;&#21106;&#24341;: %d1%%&#65288;&#36890;&#24120;%d2%%&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_SUBMISSION_BEFORE_WAR</Tag>
 		<English>[ICON_BULLET]Can demand the capitulation of an AI in peace too: its attitude does not matter, only the difference in power</English>
 		<French>[ICON_BULLET]Can demand the capitulation of an AI in peace too: its attitude does not matter, only the difference in power</French>

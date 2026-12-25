@@ -248,7 +248,7 @@ void CvPlayer::buyCity(EspionageMissionTypes eMission, CvCity* pCity, CvWString&
 // (BuyCity/bArmy aside). 0: there is none
 int CvPlayerAI::AI_getBuyCityCost(TeamTypes eTeam) const
 {
-	int iWaitPercent = std::max(0, 100 - GC.getDefineINT("MAX_FORTIFY_TURNS") * GC.getDefineINT("ESPIONAGE_EACH_TURN_UNIT_COST_DECREASE"));
+	int iWaitPercent = std::max(0, 100 - getRuleValue(TRAIT_RULE_MAX_FORTIFY_TURNS) * getRuleValue(TRAIT_RULE_ESPIONAGE_EACH_TURN_UNIT_COST_DECREASE));
 	int iTotal = 0;
 	int iCount = 0;
 	int iLoop;

@@ -459,6 +459,7 @@ public:
 	int getRevengeCombatModifier(PlayerTypes ePlayer) const;	// added by Trait Workshop: ConditionalCombat/iRevenge of the promotions. Exposed to Python
 	int getJustWarCombatModifier(PlayerTypes ePlayer) const;	// added by Trait Workshop: ConditionalCombat/iJustWar of the promotions (CvJustWar.cpp). Exposed to Python
 	int getTechGapCombatModifier(PlayerTypes ePlayer) const;	// added by Trait Workshop: ConditionalCombat/TechGap of the promotions. Exposed to Python
+	int getRuleValue(TraitRuleTypes eRule) const;	// added by Trait Workshop: RuleChanges of the traits of the owner (CvRuleChanges.cpp)
 	int getFlatlandCombatModifier(const CvPlot* pPlot) const;	// added by Trait Workshop: ConditionalCombat/iFlatland of the promotions, for a battle on pPlot
 	int getWithdrawalProbabilityAgainst(const CvPlot* pAttackedPlot) const;	// added by Trait Workshop: withdrawalProbability with ConditionalCombat/iFlatlandWithdrawal, for an attack on pAttackedPlot
 	int getBarbarianCombatModifier(PlayerTypes ePlayer) const;	// added by Trait Workshop: ConditionalCombat/iBarbarian of the promotions

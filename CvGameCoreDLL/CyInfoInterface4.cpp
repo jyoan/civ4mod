@@ -42,6 +42,7 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("getLaunchDelayPercent", &CvTraitInfo::getLaunchDelayPercent, "int () - Spaceship/iLaunchDelayPercent (added by Trait Workshop)")
 		.def("getLaunchSuccessChange", &CvTraitInfo::getLaunchSuccessChange, "int () - Spaceship/iLaunchSuccessChange (added by Trait Workshop)")
 		.def("isCivicRuleByTag", &CvTraitInfo::isCivicRuleByTag, "bool (string szTag) - CivicRules, by the XML tag, e.g. bNoForeignTrade (added by Trait Workshop)")
+		.def("getRuleChangeByName", &CvTraitInfo::getRuleChangeByName, "int (string szDefineName) - RuleChanges, by the name of the constant, e.g. CITY_HEAL_RATE (added by Trait Workshop)")
 		.def("isAbilityByTag", &CvTraitInfo::isAbilityByTag, "bool (string szTag) - Abilities, by the XML tag, e.g. bIrrigation (added by Trait Workshop)")
 		.def("getDomainExtraMoves", &CvTraitInfo::getDomainExtraMoves, "int (int iDomain) - Abilities/DomainExtraMoves (added by Trait Workshop)")
 		.def("isCommerceFlexible", &CvTraitInfo::isCommerceFlexible, "bool (int iCommerce) - Abilities/CommerceFlexible (added by Trait Workshop)")

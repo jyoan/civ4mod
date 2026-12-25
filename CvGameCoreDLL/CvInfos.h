@@ -5527,6 +5527,15 @@ const char* getTraitAbilityTextKey(TraitAbilityTypes eAbility);
 // The XML tag and the text key of a rule of the civics that a trait gives; the table is TRAIT_CIVIC_RULE_LIST in CvEnums.h (added by Trait Workshop)
 const char* getTraitCivicRuleTag(TraitCivicRuleTypes eRule);
 const char* getTraitCivicRuleTextKey(TraitCivicRuleTypes eRule);
+// The constants of GlobalDefines.xml that a trait can change; the table is TRAIT_RULE_LIST in CvEnums.h (added by Trait Workshop,
+// CvRuleChanges.cpp)
+const char* getTraitRuleName(TraitRuleTypes eRule);
+const char* getTraitRuleTextKey(TraitRuleTypes eRule);
+TraitRuleTypes findTraitRule(const char* szName);
+void cacheTraitRuleBases();
+int getTraitRuleBase(TraitRuleTypes eRule);
+int limitTraitRule(TraitRuleTypes eRule, int iValue);
+int getActivePlayerRuleValue(TraitRuleTypes eRule);
 
 class CvTraitInfo :
 	public CvInfoBase
@@ -6073,6 +6082,8 @@ public:
 	int getFeatureProductionModifier() const;	// Exposed to Python: Abilities/iFeatureProductionModifier (added by Trait Workshop)
 	bool isCivicRule(TraitCivicRuleTypes eRule) const;	// CivicRules (added by Trait Workshop)
 	bool isCivicRuleByTag(const char* szTag) const;	// Exposed to Python: CivicRules, by the XML tag ("bNoForeignTrade")
+	int getRuleChange(TraitRuleTypes eRule) const;	// RuleChanges (added by Trait Workshop)
+	int getRuleChangeByName(const char* szName) const;	// Exposed to Python: RuleChanges, by the name of the constant ("CITY_HEAL_RATE")
 	int getAnarchyModifier() const;	// Exposed to Python: BuildingEffects/iAnarchyModifier (added by Trait Workshop)
 	int getHurryAngerModifier() const;	// Exposed to Python: BuildingEffects/iHurryAngerModifier (added by Trait Workshop)
 	int getAirUnitCapacity() const;	// Exposed to Python: BuildingEffects/iAirUnitCapacity (added by Trait Workshop)
@@ -6136,6 +6147,7 @@ public:
 	void readNodes2(CvXMLLoadUtility* pXML);	// added by Trait Workshop: a part of read()
 	void readAbilities(CvXMLLoadUtility* pXML);	// added by Trait Workshop: a part of read() (the node Abilities)
 	void readCivicRules(CvXMLLoadUtility* pXML);	// added by Trait Workshop: a part of read() (the node CivicRules)
+	void readRuleChanges(CvXMLLoadUtility* pXML);	// added by Trait Workshop: a part of read() (the node RuleChanges)
 	void readBuildingEffects(CvXMLLoadUtility* pXML);	// added by Trait Workshop: a part of read() (the node BuildingEffects)
 	void readSpaceship(CvXMLLoadUtility* pXML);	// added by Trait Workshop: a part of read() (the node Spaceship)
 	bool readPass3();
@@ -6646,6 +6658,7 @@ protected:
 	bool m_abCommerceFlexible[NUM_COMMERCE_TYPES];	// added by Trait Workshop: Abilities/CommerceFlexible
 	int m_iFeatureProductionModifier;	// added by Trait Workshop: Abilities/iFeatureProductionModifier
 	bool m_abCivicRule[NUM_TRAIT_CIVIC_RULE_TYPES];	// added by Trait Workshop: CivicRules
+	int m_aiRuleChanges[NUM_TRAIT_RULE_TYPES];	// added by Trait Workshop: RuleChanges
 	int m_iAnarchyModifier;	// added by Trait Workshop: BuildingEffects/iAnarchyModifier
 	int m_iHurryAngerModifier;	// added by Trait Workshop: BuildingEffects/iHurryAngerModifier
 	int m_iAirUnitCapacity;	// added by Trait Workshop: BuildingEffects/iAirUnitCapacity

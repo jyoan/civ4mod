@@ -4161,4 +4161,31 @@
 		<Spanish>Test Civic (Shared Technologies)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#25216;&#34899;&#12398;&#20849;&#26377;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_RULE_CHANGES</Tag>
+		<English>Test Trait (Changed Constants)</English>
+		<French>Test Trait (Changed Constants)</French>
+		<German>Test Trait (Changed Constants)</German>
+		<Italian>Test Trait (Changed Constants)</Italian>
+		<Spanish>Test Trait (Changed Constants)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#23450;&#25968;&#12398;&#22793;&#26356;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_RULE_CHANGES_SHORT</Tag>
+		<English>Rules</English>
+		<French>Rules</French>
+		<German>Rules</German>
+		<Italian>Rules</Italian>
+		<Spanish>Rules</Spanish>
+		<Japanese>&#23450;&#25968;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_RULE_CHANGES</Tag>
+		<English>Test Civic (Changed Constants)</English>
+		<French>Test Civic (Changed Constants)</French>
+		<German>Test Civic (Changed Constants)</German>
+		<Italian>Test Civic (Changed Constants)</Italian>
+		<Spanish>Test Civic (Changed Constants)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#23450;&#25968;&#12398;&#22793;&#26356;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

@@ -1004,7 +1004,7 @@ void CvUnit::resolveAirCombat(CvUnit* pInterceptor, CvPlot* pPlot, CvAirMissionD
 		{
 			int iExperience = attackXPValue();
 			iExperience = (iExperience * iOurStrength) / std::max(1, iTheirStrength);
-			iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT"));
+			iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), pInterceptor->getRuleValue(TRAIT_RULE_MAX_EXPERIENCE_PER_COMBAT));	// RuleChanges of the traits (changed by Trait Workshop)
 			pInterceptor->changeExperience(iExperience, maxXPValue(), true, pPlot->getOwnerINLINE() == pInterceptor->getOwnerINLINE(), !isBarbarian());
 		}
 	}
@@ -1012,7 +1012,7 @@ void CvUnit::resolveAirCombat(CvUnit* pInterceptor, CvPlot* pPlot, CvAirMissionD
 	{
 		int iExperience = pInterceptor->defenseXPValue();
 		iExperience = (iExperience * iTheirStrength) / std::max(1, iOurStrength);
-		iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT"));
+		iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), getRuleValue(TRAIT_RULE_MAX_EXPERIENCE_PER_COMBAT));	// RuleChanges of the traits (changed by Trait Workshop)
 		changeExperience(iExperience, pInterceptor->maxXPValue(), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pInterceptor->isBarbarian());
 	}
 	else if (iOurDamage > 0)
@@ -1312,7 +1312,7 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 			{
 				int iExperience = defenseXPValue();
 				iExperience = ((iExperience * iAttackerStrength) / iDefenderStrength);
-				iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT"));
+				iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), pDefender->getRuleValue(TRAIT_RULE_MAX_EXPERIENCE_PER_COMBAT));	// RuleChanges of the traits (changed by Trait Workshop)
 				pDefender->changeExperience(iExperience, maxXPValue(), true, pPlot->getOwnerINLINE() == pDefender->getOwnerINLINE(), !isBarbarian());
 			}
 			else
@@ -1321,7 +1321,7 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 
 				int iExperience = pDefender->attackXPValue();
 				iExperience = ((iExperience * iDefenderStrength) / iAttackerStrength);
-				iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT"));
+				iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), getRuleValue(TRAIT_RULE_MAX_EXPERIENCE_PER_COMBAT));	// RuleChanges of the traits (changed by Trait Workshop)
 				changeExperience(iExperience, pDefender->maxXPValue(), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pDefender->isBarbarian());
 			}
 
@@ -3849,7 +3849,7 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 
 	if (pPlot->isCity(true, getTeam()))
 	{
-		iTotalHeal += GC.getDefineINT("CITY_HEAL_RATE") + (bFriendly ? getExtraFriendlyHeal() : getExtraNeutralHeal());
+		iTotalHeal += getRuleValue(TRAIT_RULE_CITY_HEAL_RATE) + (bFriendly ? getExtraFriendlyHeal() : getExtraNeutralHeal());	// RuleChanges of the traits (changed by Trait Workshop)
 		if (pCity && !pCity->isOccupation())
 		{
 			iTotalHeal += pCity->getHealRate();
@@ -3861,7 +3861,7 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 		{
 			if (isEnemy(pPlot->getTeam(), pPlot))
 			{
-				iTotalHeal += (GC.getDefineINT("ENEMY_HEAL_RATE") + getExtraEnemyHeal());
+				iTotalHeal += (getRuleValue(TRAIT_RULE_ENEMY_HEAL_RATE) + getExtraEnemyHeal());	// RuleChanges of the traits (changed by Trait Workshop)
 
 				// iHealChangeEnemy of the bonuses of the owner of the plot (added by Trait Workshop, FFH2)
 				if (pPlot->isOwned())
@@ -3871,12 +3871,12 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 			}
 			else
 			{
-				iTotalHeal += (GC.getDefineINT("NEUTRAL_HEAL_RATE") + getExtraNeutralHeal());
+				iTotalHeal += (getRuleValue(TRAIT_RULE_NEUTRAL_HEAL_RATE) + getExtraNeutralHeal());	// RuleChanges of the traits (changed by Trait Workshop)
 			}
 		}
 		else
 		{
-			iTotalHeal += (GC.getDefineINT("FRIENDLY_HEAL_RATE") + getExtraFriendlyHeal());
+			iTotalHeal += (getRuleValue(TRAIT_RULE_FRIENDLY_HEAL_RATE) + getExtraFriendlyHeal());	// RuleChanges of the traits (changed by Trait Workshop)
 			iTotalHeal += GET_PLAYER(getOwnerINLINE()).getBonusHealChange();	// iHealChange of the bonuses (added by Trait Workshop, FFH2)
 		}
 	}
@@ -5138,7 +5138,7 @@ bool CvUnit::plunder()
 
 void CvUnit::updatePlunder(int iChange, bool bUpdatePlotGroups)
 {
-	int iBlockadeRange = GC.getDefineINT("SHIP_BLOCKADE_RANGE");
+	int iBlockadeRange = getRuleValue(TRAIT_RULE_SHIP_BLOCKADE_RANGE);	// RuleChanges of the traits (changed by Trait Workshop)
 
 	bool bOldTradeNet;
 	bool bChanged = false;
@@ -7229,7 +7229,7 @@ bool CvUnit::giveExperience()
 
 int CvUnit::getStackExperienceToGive(int iNumUnits) const
 {
-	return (m_pUnitInfo->getLeaderExperience() * (100 + std::min(50, (iNumUnits - 1) * GC.getDefineINT("WARLORD_EXTRA_EXPERIENCE_PER_UNIT_PERCENT")))) / 100;
+	return (m_pUnitInfo->getLeaderExperience() * (100 + std::min(50, (iNumUnits - 1) * getRuleValue(TRAIT_RULE_WARLORD_EXTRA_EXPERIENCE_PER_UNIT_PERCENT)))) / 100;	// RuleChanges of the traits (changed by Trait Workshop)
 }
 
 int CvUnit::upgradePrice(UnitTypes eUnit) const
@@ -7254,7 +7254,7 @@ int CvUnit::upgradePrice(UnitTypes eUnit) const
 
 	iPrice = GC.getDefineINT("BASE_UNIT_UPGRADE_COST");
 
-	iPrice += (std::max(0, (GET_PLAYER(getOwnerINLINE()).getProductionNeeded(eUnit) - GET_PLAYER(getOwnerINLINE()).getProductionNeeded(getUnitType()))) * GC.getDefineINT("UNIT_UPGRADE_COST_PER_PRODUCTION"));
+	iPrice += (std::max(0, (GET_PLAYER(getOwnerINLINE()).getProductionNeeded(eUnit) - GET_PLAYER(getOwnerINLINE()).getProductionNeeded(getUnitType()))) * getRuleValue(TRAIT_RULE_UNIT_UPGRADE_COST_PER_PRODUCTION));	// RuleChanges of the traits (changed by Trait Workshop)
 
 	if (!isHuman() && !isBarbarian())
 	{
@@ -8520,7 +8520,7 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 		{
 			if (pAttacker->plot()->isRiverCrossing(directionXY(pAttacker->plot(), pAttackedPlot)))
 			{
-				iExtraModifier = -GC.getRIVER_ATTACK_MODIFIER();
+				iExtraModifier = -pAttacker->getRuleValue(TRAIT_RULE_RIVER_ATTACK_MODIFIER);	// RuleChanges of the traits (changed by Trait Workshop)
 				iTempModifier += iExtraModifier;
 				if (pCombatDetails != NULL)
 				{
@@ -8533,7 +8533,7 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 		{
 			if (!(pAttackedPlot->isWater()) && pAttacker->plot()->isWater() && !pAttacker->canEnterImpassablePlot(pAttacker->plot()))
 			{
-				iExtraModifier = -GC.getAMPHIB_ATTACK_MODIFIER();
+				iExtraModifier = -pAttacker->getRuleValue(TRAIT_RULE_AMPHIB_ATTACK_MODIFIER);	// RuleChanges of the traits (changed by Trait Workshop)
 				iTempModifier += iExtraModifier;
 				if (pCombatDetails != NULL)
 				{
@@ -9039,7 +9039,7 @@ int CvUnit::fortifyModifier() const
 		return 0;
 	}
 
-	return (getFortifyTurns() * GC.getFORTIFY_MODIFIER_PER_TURN());
+	return (getFortifyTurns() * getRuleValue(TRAIT_RULE_FORTIFY_MODIFIER_PER_TURN));	// RuleChanges of the traits (changed by Trait Workshop)
 }
 
 
@@ -10617,7 +10617,7 @@ int CvUnit::getFortifyTurns() const
 
 void CvUnit::setFortifyTurns(int iNewValue)
 {
-	iNewValue = range(iNewValue, 0, GC.getDefineINT("MAX_FORTIFY_TURNS"));
+	iNewValue = range(iNewValue, 0, getRuleValue(TRAIT_RULE_MAX_FORTIFY_TURNS));	// RuleChanges of the traits (changed by Trait Workshop)
 
 	if (iNewValue != getFortifyTurns())
 	{
@@ -11333,7 +11333,7 @@ void CvUnit::collectBlockadeGold()
 		return;
 	}
 
-	int iBlockadeRange = GC.getDefineINT("SHIP_BLOCKADE_RANGE");
+	int iBlockadeRange = getRuleValue(TRAIT_RULE_SHIP_BLOCKADE_RANGE);	// RuleChanges of the traits (changed by Trait Workshop)
 
 	for (int i = -iBlockadeRange; i <= iBlockadeRange; ++i)
 	{
@@ -11899,7 +11899,7 @@ bool CvUnit::isPromotionValid(PromotionTypes ePromotion) const
 	// The caps only stop promotions that raise the value (changed by Trait Workshop). Units can go over a cap with
 	// promotions they did not choose (trait promotion sets, PromotionVictory, PromotionCombatApply), and then
 	// these checks blocked every promotion, including the great general's.
-	if (promotionInfo.getWithdrawalChange() > 0 && promotionInfo.getWithdrawalChange() + m_pUnitInfo->getWithdrawalProbability() + getExtraWithdrawal() > GC.getDefineINT("MAX_WITHDRAWAL_PROBABILITY"))
+	if (promotionInfo.getWithdrawalChange() > 0 && promotionInfo.getWithdrawalChange() + m_pUnitInfo->getWithdrawalProbability() + getExtraWithdrawal() > getRuleValue(TRAIT_RULE_MAX_WITHDRAWAL_PROBABILITY))	// RuleChanges of the traits (changed by Trait Workshop)
 	{
 		return false;
 	}

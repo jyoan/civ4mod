@@ -10,6 +10,8 @@
 #   error    a name with a known prefix (TRAIT_, UNIT_, ...) that is not defined, e.g. TRAIT_INDUSTRIUS
 #   error    a TXT_KEY_ that no text XML has (the game would show the key itself)
 #   error    a <Type> twice in a file
+#   error    a <DefineName> in the RuleChanges of a trait that the traits cannot change, and a constant of TRAIT_RULE_LIST
+#            (CvEnums.h) without its text or that no GlobalDefines file has
 #   warning  a name of another kind than the element takes (e.g. a UNIT_ name in <TraitType>). The kinds an element
 #            takes are learned from the base game files; an element they do not use takes the kind its name gives
 #            (<SpecialBuildingType> takes SPECIALBUILDING_ names)
@@ -182,6 +184,26 @@ foreach ($pair in $learned) {
 	$elementPrefixes[$parts[0]].Add($parts[1])
 }
 
+# The constants that RuleChanges of the traits can change: TRAIT_RULE_LIST in CvEnums.h
+$traitRules = New-Object 'System.Collections.Generic.HashSet[string]'
+$enumFile = Join-Path $repo 'CvGameCoreDLL\CvEnums.h'
+if (Test-Path $enumFile) {
+	$ruleList = [regex]::Match((Read-Text $enumFile), '#define TRAIT_RULE_LIST\(X\)(.*?)\r\n\r\n', 'Singleline')
+	foreach ($m in [regex]::Matches($ruleList.Groups[1].Value, 'X\((\w+),')) {
+		$value = $m.Groups[1].Value
+		[void]$traitRules.Add($value)
+		if (-not $textTags.Contains("TXT_KEY_RULE_$value")) {
+			Write-Problem 'error' 'CvGameCoreDLL\CvEnums.h' 0 "TRAIT_RULE_LIST: TXT_KEY_RULE_$value is not in the text XML"
+		}
+		if (-not $defined.Contains($value)) {
+			Write-Problem 'error' 'CvGameCoreDLL\CvEnums.h' 0 "TRAIT_RULE_LIST: $value is not in a GlobalDefines file"
+		}
+	}
+	if ($traitRules.Count -eq 0) {
+		Write-Problem 'error' 'CvGameCoreDLL\CvEnums.h' 0 'TRAIT_RULE_LIST was not found'
+	}
+}
+
 # The XML of the mod. The loops run for each name of the mod: no function call on the way of a name that is fine
 $modXml = Join-Path $roots[0] 'XML'
 $modTags = @{}
@@ -214,6 +236,12 @@ foreach ($rel in ($xmlFiles.Keys | Sort-Object)) {
 			continue
 		}
 		if ($rel -eq 'globaltypes.xml') {
+			continue
+		}
+		if ($element -eq 'DefineName' -and $rel -eq 'civilizations\civ4traitinfos.xml') {
+			if ($traitRules.Count -gt 0 -and -not $traitRules.Contains($value)) {
+				Write-Problem 'error' $display (Get-Line $text $m.Index) "RuleChanges: the traits cannot change $value (TRAIT_RULE_LIST in CvEnums.h)"
+			}
 			continue
 		}
 		if ($definingElements.ContainsKey($element)) {

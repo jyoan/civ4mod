@@ -936,6 +936,8 @@ public:
 	bool hurryGreatPeople();	// Exposed to Python, added by Trait Workshop
 	UnitTypes chooseGreatPeopleUnit();	// added by Trait Workshop
 	void createGreatPeopleFromProgress(UnitTypes eGreatPersonUnit);	// added by Trait Workshop
+	int getRuleValue(TraitRuleTypes eRule) const;	// added by Trait Workshop: RuleChanges of the traits of the owner (CvRuleChanges.cpp)
+	int getMaxDefenseDamage() const;	// added by Trait Workshop
 	CvCity* getGreatPeoplePoolCity() const;	// added by Trait Workshop: iGreatPeoplePoolPercent of the traits (CvGreatPeople.cpp)
 	int getGreatPeoplePoolProgress() const;	// Exposed to Python, added by Trait Workshop
 	int getGreatPeopleBarRate() const;	// Exposed to Python, added by Trait Workshop

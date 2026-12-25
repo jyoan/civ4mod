@@ -2304,6 +2304,20 @@ int CyPlayer::getMaxCities()
 }
 
 // WonderReplica of the traits (added by Trait Workshop)
+// RuleChanges of the traits (added by Trait Workshop): a constant of GlobalDefines.xml for this player. One that the traits cannot change
+// has the value of the file
+int CyPlayer::getRuleValue(std::string szDefineName)
+{
+	TraitRuleTypes eRule = findTraitRule(szDefineName.c_str());
+
+	if (m_pPlayer == NULL || eRule == NO_TRAIT_RULE)
+	{
+		return GC.getDefineINT(szDefineName.c_str());
+	}
+
+	return m_pPlayer->getRuleValue(eRule);
+}
+
 bool CyPlayer::canReplicateWonder(int /*BuildingClassTypes*/ eBuildingClass)
 {
 	if (!m_pPlayer || eBuildingClass < 0 || eBuildingClass >= GC.getNumBuildingClassInfos())

@@ -1161,6 +1161,20 @@
   - そのあとも、2 つ目の文明が得た技術や、新しく出会った文明で 2 つ目になる技術を、すぐに得る。
   - 社会制度をやめても、得た技術は残る。
 
+## `TRAIT_TEST_RULE_CHANGES`（検証用志向（定数の変更））・`CIVIC_TEST_RULE_CHANGES`
+
+- 2026-12-25。`RuleChanges` の確認用。30 個の定数をすべて変える。社会制度（経済の区分）を採用している間だけ持つ（`FreeTraits`）。
+- 値: `CITY_HEAL_RATE` 20→50、`FRIENDLY_HEAL_RATE` 15→30、`NEUTRAL_HEAL_RATE` 10→20、`ENEMY_HEAL_RATE` 5→20、`MAX_FORTIFY_TURNS` 5→8、`FORTIFY_MODIFIER_PER_TURN` 5→10、`RIVER_ATTACK_MODIFIER` -25→0、`AMPHIB_ATTACK_MODIFIER` -50→0、`MAX_WITHDRAWAL_PROBABILITY` 90→100、`MAX_EXPERIENCE_PER_COMBAT` 10→20、`WARLORD_EXTRA_EXPERIENCE_PER_UNIT_PERCENT` 0→10、`SHIP_BLOCKADE_RANGE` 3→5、`MAX_CITY_DEFENSE_DAMAGE` 100→50、`CITY_DEFENSE_DAMAGE_HEAL_RATE` 5→10、`GREAT_PEOPLE_THRESHOLD_INCREASE` 50→25、`GREAT_GENERALS_THRESHOLD` 30→20、`GREAT_GENERALS_THRESHOLD_INCREASE` 50→25、`GOLDEN_AGE_UNITS_MULTIPLIER` 1→0、`FOOD_CONSUMPTION_PER_POPULATION` 2→1、`CITY_GROWTH_MULTIPLIER` 2→1、`HURRY_POP_ANGER` 1→0、`HURRY_ANGER_DIVISOR` 10→5、`MAXED_BUILDING_GOLD_PERCENT` 100→200、`UNIT_UPGRADE_COST_PER_PRODUCTION` 3→2、`OVERSEAS_TRADE_MODIFIER` 100→200、`TECH_COST_KNOWN_PREREQ_MODIFIER` 20→40、`MIN_REVOLUTION_TURNS` 5→1、`MIN_CONVERSION_TURNS` 5→1、`VASSAL_HAPPINESS` 1→2、`ESPIONAGE_EACH_TURN_UNIT_COST_DECREASE` 10→15。
+- 確認:
+  - 志向のペディアに 30 行出て、それぞれの値と「通常」の値が上と合っている。
+  - 採用すると、都市画面の食料の消費が人口 × 1 に、成長に必要な食料が減る。
+  - ユニットの回復のターン数が短くなる。守りを固めると 1 ターンに 10% ずつ、8 ターンまで増える。
+  - 川越しと上陸の攻撃で、戦闘の予測にペナルティの行が出ない。敵が川越しに攻めてくるときは、−25% のまま。
+  - 船の海上封鎖の範囲が 5 マスになる。封鎖したまま社会制度をやめると、範囲が 3 マスに戻り、外れた都市の交易路が戻る。
+  - 自国の都市は、砲撃されても防御が半分までしか減らない。半分になると、敵の砲撃の対象にならない。
+  - 人口を使う緊急生産のあと、不満が出ない。
+  - 社会制度と国教を、変えた次のターンにまた変えられる。
+
 ## `TRAIT_TEST_PYTHON_API`（検証用志向（Python の関数））・`CIVIC_TEST_PYTHON_API`（検証用社会制度（Python の関数））
 
 - 2026-12-17。Python から仕組みを動かす関数 12 個の確認用（複製元なし / 検証用社会制度（端のループ））。社会制度（経済の区分）を採用している間だけ持つ（`FreeTraits`）。

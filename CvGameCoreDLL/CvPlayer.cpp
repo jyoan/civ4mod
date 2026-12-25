@@ -7144,7 +7144,7 @@ int CvPlayer::calculateResearchModifier(TechTypes eTech) const
 
 	FAssertMsg(iPossiblePaths >= iUnknownPaths, "The number of possible paths is expected to match or exceed the number of unknown ones");
 
-	iModifier += (iPossiblePaths - iUnknownPaths) * GC.getDefineINT("TECH_COST_KNOWN_PREREQ_MODIFIER");
+	iModifier += (iPossiblePaths - iUnknownPaths) * getRuleValue(TRAIT_RULE_TECH_COST_KNOWN_PREREQ_MODIFIER);	// RuleChanges of the traits (changed by Trait Workshop)
 
 	return iModifier;
 }
@@ -7670,7 +7670,7 @@ void CvPlayer::revolution(CivicTypes* paeNewCivics, bool bForce)
 	m_iCivicChangeDepth--;
 	verifyCivicSlots();
 
-	setRevolutionTimer(std::max(1, ((100 + getAnarchyModifier()) * GC.getDefineINT("MIN_REVOLUTION_TURNS")) / 100) + iAnarchyLength);
+	setRevolutionTimer(std::max(1, ((100 + getAnarchyModifier()) * getRuleValue(TRAIT_RULE_MIN_REVOLUTION_TURNS)) / 100) + iAnarchyLength);	// RuleChanges of the traits (changed by Trait Workshop)
 
 	if (getID() == GC.getGameINLINE().getActivePlayer())
 	{
@@ -7805,7 +7805,7 @@ void CvPlayer::convert(ReligionTypes eReligion)
 
 	setLastStateReligion(eReligion);
 
-	setConversionTimer(std::max(1, ((100 + getAnarchyModifier()) * GC.getDefineINT("MIN_CONVERSION_TURNS")) / 100) + iAnarchyLength);
+	setConversionTimer(std::max(1, ((100 + getAnarchyModifier()) * getRuleValue(TRAIT_RULE_MIN_CONVERSION_TURNS)) / 100) + iAnarchyLength);	// RuleChanges of the traits (changed by Trait Workshop)
 }
 
 
@@ -8169,7 +8169,7 @@ int CvPlayer::getReligionAnarchyLength() const
 
 int CvPlayer::unitsRequiredForGoldenAge() const
 {
-	int iUnits = (GC.getDefineINT("BASE_GOLDEN_AGE_UNITS") + (getNumUnitGoldenAges() * GC.getDefineINT("GOLDEN_AGE_UNITS_MULTIPLIER")));
+	int iUnits = (GC.getDefineINT("BASE_GOLDEN_AGE_UNITS") + (getNumUnitGoldenAges() * getRuleValue(TRAIT_RULE_GOLDEN_AGE_UNITS_MULTIPLIER)));	// RuleChanges of the traits (changed by Trait Workshop)
 
 	// iGoldenAgeUnitsChange of the traits (added by Trait Workshop): at least 1
 	if (getLeaderType() != NO_LEADER)
@@ -8314,7 +8314,7 @@ int CvPlayer::greatPeopleThreshold(bool bMilitary) const
 
 	if (bMilitary)
 	{
-		iThreshold = ((GC.getDefineINT("GREAT_GENERALS_THRESHOLD") * std::max(0, (getGreatGeneralsThresholdModifier() + 100))) / 100);
+		iThreshold = ((getRuleValue(TRAIT_RULE_GREAT_GENERALS_THRESHOLD) * std::max(0, (getGreatGeneralsThresholdModifier() + 100))) / 100);	// RuleChanges of the traits (changed by Trait Workshop)
 	}
 	else
 	{
@@ -14377,7 +14377,7 @@ int CvPlayer::getEspionageMissionCostModifier(EspionageMissionTypes eMission, Pl
 	// Spy presence mission cost alteration
 	if (NULL != pSpyUnit)
 	{
-		iModifier *= 100 - (pSpyUnit->getFortifyTurns() * GC.getDefineINT("ESPIONAGE_EACH_TURN_UNIT_COST_DECREASE"));
+		iModifier *= std::max(0, 100 - (pSpyUnit->getFortifyTurns() * getRuleValue(TRAIT_RULE_ESPIONAGE_EACH_TURN_UNIT_COST_DECREASE)));	// RuleChanges of the traits (changed by Trait Workshop)
 		iModifier /= 100;
 	}
 
@@ -14778,7 +14778,7 @@ bool CvPlayer::doEspionageMission(EspionageMissionTypes eMission, PlayerTypes eT
 
 			szBuffer = gDLL->getText("TXT_KEY_ESPIONAGE_TARGET_SWITCH_CIVIC", GC.getCivicInfo((CivicTypes) iCivic).getDescription()).GetCString();
 			GET_PLAYER(eTargetPlayer).setCivics((CivicOptionTypes) GC.getCivicInfo((CivicTypes) iCivic).getCivicOptionType(), (CivicTypes) iCivic);
-			GET_PLAYER(eTargetPlayer).setRevolutionTimer(std::max(1, ((100 + GET_PLAYER(eTargetPlayer).getAnarchyModifier()) * GC.getDefineINT("MIN_REVOLUTION_TURNS")) / 100));
+			GET_PLAYER(eTargetPlayer).setRevolutionTimer(std::max(1, ((100 + GET_PLAYER(eTargetPlayer).getAnarchyModifier()) * GET_PLAYER(eTargetPlayer).getRuleValue(TRAIT_RULE_MIN_REVOLUTION_TURNS)) / 100));	// RuleChanges of the traits (changed by Trait Workshop)
 			bSomethingHappened = true;
 		}
 	}
@@ -14803,7 +14803,7 @@ bool CvPlayer::doEspionageMission(EspionageMissionTypes eMission, PlayerTypes eT
 				szBuffer = gDLL->getText("TXT_KEY_ESPIONAGE_TARGET_SWITCH_RELIGION", GC.getReligionInfo((ReligionTypes) iReligion).getDescription()).GetCString();
 				GET_PLAYER(eTargetPlayer).setLastStateReligion((ReligionTypes) iReligion);
 			}
-			GET_PLAYER(eTargetPlayer).setConversionTimer(std::max(1, ((100 + GET_PLAYER(eTargetPlayer).getAnarchyModifier()) * GC.getDefineINT("MIN_CONVERSION_TURNS")) / 100));
+			GET_PLAYER(eTargetPlayer).setConversionTimer(std::max(1, ((100 + GET_PLAYER(eTargetPlayer).getAnarchyModifier()) * GET_PLAYER(eTargetPlayer).getRuleValue(TRAIT_RULE_MIN_CONVERSION_TURNS)) / 100));	// RuleChanges of the traits (changed by Trait Workshop)
 			bSomethingHappened = true;
 		}
 	}
@@ -17537,7 +17537,7 @@ void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThre
 	{
 		incrementGreatPeopleCreated();
 
-		changeGreatPeopleThresholdModifier(GC.getDefineINT("GREAT_PEOPLE_THRESHOLD_INCREASE") * ((getGreatPeopleCreated() / 10) + 1));
+		changeGreatPeopleThresholdModifier(getRuleValue(TRAIT_RULE_GREAT_PEOPLE_THRESHOLD_INCREASE) * ((getGreatPeopleCreated() / 10) + 1));	// RuleChanges of the traits (changed by Trait Workshop)
 
 		for (int iI = 0; iI < MAX_PLAYERS; iI++)
 		{
@@ -17552,7 +17552,7 @@ void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThre
 	{
 		incrementGreatGeneralsCreated();
 
-		changeGreatGeneralsThresholdModifier(GC.getDefineINT("GREAT_GENERALS_THRESHOLD_INCREASE") * ((getGreatGeneralsCreated() / 10) + 1));
+		changeGreatGeneralsThresholdModifier(getRuleValue(TRAIT_RULE_GREAT_GENERALS_THRESHOLD_INCREASE) * ((getGreatGeneralsCreated() / 10) + 1));	// RuleChanges of the traits (changed by Trait Workshop)
 
 		for (int iI = 0; iI < MAX_PLAYERS; iI++)
 		{
@@ -21587,7 +21587,7 @@ int CvPlayer::getGrowthThreshold(int iPopulation) const
 {
 	int iThreshold;
 
-	iThreshold = (GC.getDefineINT("BASE_CITY_GROWTH_THRESHOLD") + (iPopulation * GC.getDefineINT("CITY_GROWTH_MULTIPLIER")));
+	iThreshold = (GC.getDefineINT("BASE_CITY_GROWTH_THRESHOLD") + (iPopulation * getRuleValue(TRAIT_RULE_CITY_GROWTH_MULTIPLIER)));	// RuleChanges of the traits (changed by Trait Workshop)
 
 	iThreshold *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent();
 	iThreshold /= 100;
