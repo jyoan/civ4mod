@@ -6374,6 +6374,8 @@
 					<FreePromotionUnitClasses>
 						<UnitClassType>UNITCLASS_SPEARMAN</UnitClassType>
 						<UnitClassType>UNITCLASS_PIKEMAN</UnitClassType>
+						<!-- axemen: the Greek phalanx (added by Trait Workshop) -->
+						<UnitClassType>UNITCLASS_AXEMAN</UnitClassType>
 					</FreePromotionUnitClasses>
 				</FreePromotionSet>
 			</FreePromotionSets>

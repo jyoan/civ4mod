@@ -265,7 +265,7 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 - In short: golden ages that call more golden ages. Great people and golden ages feed each other into a long prosperity.
 
 **Philip of Macedon** (Aggressive, Financial; v3): **Golden Donkey** (`TRAIT_GOLDEN_DONKEY`)
-- Effect: a unique espionage mission buys a city of an enemy at war for espionage points, if one of your land units stands next to it (not a capital; the more people and defenders, the higher the price). Your strongest unit there marches in, the garrison has to leave, and the population and the buildings stay. Spearmen and pikemen get the promotion Sarissa: when they defend, +50% strength against attacks on their front (the 3 plots ahead) and -50% against attacks on their back (the 3 plots behind). The front is the direction of the last move, and the promotion has no effect in a city.
+- Effect: a unique espionage mission buys a city of an enemy at war for espionage points, if one of your land units stands next to it (not a capital; the more people and defenders, the higher the price). Your strongest unit there marches in, the garrison has to leave, and the population and the buildings stay. Spearmen, pikemen and phalanxes get the promotion Sarissa: when they defend, +50% strength against attacks on their front (the 3 plots ahead) and -50% against attacks on their back (the 3 plots behind). The front is the direction of the last move, and the promotion has no effect in a city.
 - In short: a king who can storm the gate or buy it. The wall of pikes is as strong as your guess where the enemy comes from.
 
 ## Holy Rome

@@ -191,7 +191,7 @@
 | マウイ（ハワイの 2 人目。2026-12-24 に追加） | 神の釣り針（短縮名「釣り針」）: 船に乗った開拓者が、外洋で都市を建てられる（そのタイルが平原の丘陵の島になり、まわりの外洋が近海になる）。海に面していない陸には、都市を建てられない。都市を建てると、そばの海に魚・蟹・貝のうち 2 種類の資源が湧き、1 つには漁船が付く | `SeaCities`（`bFoundInOcean`、`IslandTerrain` 平原、`bIslandHills`、`bNoInlandCities`）、`PyOnCityFounded`（`addCityBonuses(pCity, [...], 2, 'IMPROVEMENT_FISHING_BOATS', 1)`） | 実装済み、ゲームで未確認 `TRAIT_FISHHOOK_OF_MAUI` |
 | 北条時宗（日本の 3 人目。2026-12-24 に追加） | 神風: ほかの文明に宣戦された戦争で、積み荷も入れて 3 ユニット以上の敵の艦隊が領海に入ると、そのそばに台風が現れる（3 ターン、1 つの戦争に 2 回まで）。台風は自分で動いて敵の船を追い、毎ターン、隣の敵すべてに平均 30 のダメージ。全戦闘ユニットに昇進「異国警固」（海に面した陸と近海の船で戦闘力 +15%） | `PyOnTurnStart`（`summonAtEnemyFleet(pPlayer, eTrait, 'UNITCLASS_TYPHOON', 3, 2, 3)`）、`FreePromotionSets`（`PROMOTION_COASTAL_GUARD`: `ConditionalCombat/iCoastal` 15） | 実装済み、ゲームで未確認 `TRAIT_DIVINE_WIND` |
 | グロティウス（オランダの 2 人目。2026-12-25 に追加） | 戦争と平和の法（短縮名「国際法」）: 大義のある戦争（正戦）で、全戦闘ユニットの戦闘力が大義 1 つにつき +10%（最大 +30%）、厭戦感情の不幸なし、宣戦しても相手の友好国に嫌われない。大義は防衛・回復・懲罰。存在するすべての文明に出会うと、世界遺産「平和宮」を建てられ、国際会議の議長として、全員を縛る法を約 10 ターンごとに 1 つ定めるか廃止するよう提案できる | `JustWar`、`FreePromotionSets`（`PROMOTION_JUST_WAR`: `ConditionalCombat/iJustWar` 10）、建造物の `PrereqOrTraits`・`bPrereqMetAllCivs`・`DiploVoteType`（`DIPLOVOTE_CONGRESS`） | 実装済み、ゲームで未確認 `TRAIT_LAW_OF_WAR_AND_PEACE` |
-| フィリッポス2世（ギリシャの 3 人目。2026-12-25 に追加） | 黄金のロバ（短縮名「ロバ」）: 固有の諜報任務「都市買収」。戦争中の相手の都市のうち、自分の陸上ユニットが隣にいるものを諜報ポイントで買う（首都は対象外。人口と守備隊が多いほど高い）。いちばん強い 1 体が入城し、守備隊は外へ出され、人口も建造物も減らない。槍兵と長槍兵に昇進「サリッサ」（守るとき、正面の 3 タイルから +50%、背後の 3 タイルから -50%。都市の中では効かない） | 諜報任務の `PrereqOrTraits` と `BuyCity`、`FreePromotionSets`（`PROMOTION_SARISSA`: `ConditionalCombat/Facing`） | 実装済み、ゲームで未確認 `TRAIT_GOLDEN_DONKEY` |
+| フィリッポス2世（ギリシャの 3 人目。2026-12-25 に追加） | 黄金のロバ（短縮名「ロバ」）: 固有の諜報任務「都市買収」。戦争中の相手の都市のうち、自分の陸上ユニットが隣にいるものを諜報ポイントで買う（首都は対象外。人口と守備隊が多いほど高い）。いちばん強い 1 体が入城し、守備隊は外へ出され、人口も建造物も減らない。槍兵・長槍兵・ファランクス（斧兵の代わり）に昇進「サリッサ」（守るとき、正面の 3 タイルから +50%、背後の 3 タイルから -50%。都市の中では効かない） | 諜報任務の `PrereqOrTraits` と `BuyCity`、`FreePromotionSets`（`PROMOTION_SARISSA`: `ConditionalCombat/Facing`） | 実装済み、ゲームで未確認 `TRAIT_GOLDEN_DONKEY` |
 | エンリケ航海王子（ポルトガルの 2 人目。2026-12-24 に追加） | 岬の向こう（短縮名「岬」）: 自分の船が初めて、首都から決まった距離（地図の最大距離に対する %）に届くたびに、永続の能力を 1 つ得る。ボジャドール岬 15%: 光学を前提技術なしで研究できる。ブランコ岬 25%: 艦船の移動力 +1。ヴェルデ岬 35%: 遠く離れた都市との交易路の収入 +50%。喜望峰 50%: 沿岸の都市の交易路 +1 | `Actions`（`OnFarthestVoyage`、`iVoyagePercent`、`FreeTraits`）、`IgnoreTechPrereqs/Techs`、`iSeaMovesChange` 1、`Regions/iDistantTradeRouteModifier` 50、`iCoastalTradeRoutes` 1 | 実装済み、ゲームで未確認 `TRAIT_BEYOND_THE_CAPE`・`TRAIT_CAPE_*` |
 | カルロス1世（スペインの 2 人目。2026-12-24 に追加） | 同君連合（短縮名「同君」）: 最初の都市を建てると、カール5世の神聖ローマ帝国が 6～10 タイル離れた所に参加し、同じチームになる。人間は、スペインの手番のすぐ後に、神聖ローマの手番も動かす。研究は共同（技術のコストは 2 人のチームと同じ +50%）。首都同士が交易網でつながっている間、国庫と資源も共同で使える。基本志向はない | `PersonalUnion`（`CIVILIZATION_HOLY_ROMAN`・`LEADER_CHARLES_V`・`iRange` 10・`iMinRange` 6・`bPlayBoth`・`bShareGold`・`bShareBonuses`） | 実装済み、ゲームで未確認 `TRAIT_PERSONAL_UNION` |
 | フェリペ2世（スペインの 3 人目。2026-12-24 に追加） | 世界では足りない（短縮名「世界」）: 地図を東西に 12 の時間帯に分ける。自分の都市がある時間帯 1 つにつき、首都の生産 +5%・商業 +5%。初めて 12 の時間帯すべてに都市を持つと、黄金時代が 1 回（都市を建てられる陸のない時間帯は、残りすべてに都市があれば数に入る）。開拓者を選ぶと、時間帯が縞模様で見える | `TimeZones`（`iNumZones` 12、`YieldModifiers` 0・5・5）、`Actions`（`OnTimeZones`、`iTimeZones` 12、`iGoldenAgePercent` 100） | 実装済み、ゲームで未確認 `TRAIT_WORLD_NOT_ENOUGH` |
@@ -1163,7 +1163,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 正戦（最初から使える）: 大義は、防衛（相手が宣戦してきた）・回復（もと自分の都市を持っている）・懲罰（ほかの文明に宣戦し、その戦争が続いている）の 3 つ。細かい決まりは `docs/tags/trait-diplomacy.md` の `JustWar`
 - 国際会議: 議長は平和宮のある都市の持ち主で、選挙はない。都市ごと奪えば議長も移り、平和宮がなくなると法はすべて失効する。法の一覧と AI の投票は `docs/tags/vote.md` の `VoteInfo/Law`。不戦条約だけ 75% の票が要る（ほかの法と廃止は 51%）
 - 基本志向は哲学・海洋。フリードリヒ2世と同じ組（12 の基本志向の 66 組は、すべて誰かが使っている）
-- 次は Claude の案（ユーザーの確認待ち）:
+- 次は Claude の案（2026-12-25 にユーザーが了承）:
   - 名前: 志向「戦争と平和の法」（Law of War and Peace。主著の題名）、短縮名「国際法」、昇進「正戦」（Just War）
   - AI の性格はオラニエ公ヴィレム1世の複製から、平和を好み（`iBasePeaceWeight` 8）、宣戦しにくく（`iMaxWarRand` 200）、要求を断られても戦争にしない。正戦の相手は優先して狙う（`JustWar` の AI）。世界遺産を作りたがる（`iWonderConstructRand` 40）。好きな社会制度は自由市場（海洋自由論は交易の自由の本）、好きな宗教はキリスト教、フレーバーは科学 5・金 2
   - 平和宮: コスト 400（バチカン宮殿と同じ。国際連合は 1000）、3 チーム以上のゲームだけ、大科学者のポイント +2、文化 +4、緊急生産の費用は 4 倍。完成のムービーはない
@@ -1178,14 +1178,14 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - もとの案は、2026-12-25 の志向のブレインストーミングの「黄金のロバ」（BtS の眠っている諜報任務）と「密集隊の正面」（ユニットの向き）
 - ユーザーの決定:
   - どちらも採用。向きのほうは昇進にする（風来のシレンの「正面戦士」から。`master` の検証用の昇進の名前にした）
-  - 2 つをフィリッポス2世にまとめる。志向が「黄金のロバ」、槍兵と長槍兵の昇進が「サリッサ」
+  - 2 つをフィリッポス2世にまとめる。志向が「黄金のロバ」、槍兵と長槍兵の昇進が「サリッサ」（2026-12-25 にファランクスも加えた）
 - 都市買収: 費用は、標準の速度で 300 に、2 人目からの人口 1 ごとに +10%、都市を守るユニット 1 体ごとに +25%。BtS の費用の補正（距離、都市で待ったスパイの -50% など）もかかる。反乱は起きない。細かい決まりは `docs/tags/espionage.md` の `BuyCity`
 - サリッサ: 正面は最後に動いた方向。戦闘のあとで攻撃した相手の方を向くので、囮で振り向かせてから背後を突ける。その場で向きを変える命令は、残りの移動力をすべて使う。細かい決まりは `docs/tags/promotion-combat.md` の `Facing`
 - 基本志向は攻撃・金融。ラグナルと同じ組（12 の基本志向の 66 組は、すべて誰かが使っている）
-- 次は Claude の案（ユーザーの確認待ち）:
+- 次は Claude の案（2026-12-25 にユーザーが了承）:
   - 名前: 志向の英語は Golden Donkey、昇進の英語は Sarissa
   - AI の性格はアレクサンドロスの複製から、相手の弱みを待つ性格にした（`iMaxWarRand` 70、ほかの国と戦っている相手を狙う `iDogpileWarRand` 30）。諜報を重んじ（`iEspionageWeight` 150）、スパイと対抗ユニットを多めに作る。好きな社会制度は世襲制、フレーバーは金 5・軍事 2
-  - サリッサは槍兵と長槍兵だけ。固有ユニットのファランクス（斧兵の代わり）には付けていない
+  - サリッサは槍兵・長槍兵と、固有ユニットのファランクス（斧兵の代わり）に付ける（斧兵の枠に配るので、指導者の制限なしでほかの文明を選ぶと、その文明の斧兵の枠にも付く）
 - 知っておくこと: 昇進はアップグレードしても残るので、長槍兵からライフル兵にしてもサリッサは効く
 - 強さを変えるところ: `ESPIONAGEMISSION_BUY_CITY` の `iBuyCityCostFactor`・`iCostPerPopulation`・`iCostPerDefender`、`PROMOTION_SARISSA` の `iFrontPercent`・`iRearPercent`
 - 遊び方: 開戦の前から諜報ポイントを貯め、スパイを都市に入れておく。軍を隣に進めたら、攻めるより安い都市を買う。守備隊は消えずに外へ出るので、そのあとの野戦は要る。槍兵は、敵の来る側を向けて止める。挟まれたら、どちらかに背を見せることになる
@@ -1374,7 +1374,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `PROMOTION_JUST_WAR`（正戦） | `ConditionalCombat/iJustWar` 10 |
 | `BUILDINGCLASS_PEACE_PALACE`・`BUILDING_PEACE_PALACE`（平和宮） | 世界遺産。`BUILDING_VATICAN` の複製から宗教と選挙を外したもの。`PrereqOrTraits` は `TRAIT_LAW_OF_WAR_AND_PEACE`、`bPrereqMetAllCivs`、`DiploVoteType` は `DIPLOVOTE_CONGRESS`、コスト 400、`iTeamsPrereq` 3、大科学者のポイント +2、文化 +4 |
 | `LEADER_PHILIP_MACEDON`（フィリッポス2世） | ギリシャの 3 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽はアレクサンドロスの複製で、`iBasePeaceWeight` 2、`iMaxWarRand` 70、`iDogpileWarRand` 30、`iEspionageWeight` 150 など。好きな社会制度は世襲制、フレーバーは金 5・軍事 2。攻撃志向・金融志向・`TRAIT_GOLDEN_DONKEY` |
-| `TRAIT_GOLDEN_DONKEY`（黄金のロバ、短縮名「ロバ」） | フィリッポス2世の志向。`FreePromotionSets` で槍兵・長槍兵に `PROMOTION_SARISSA`。諜報任務のほうは、任務の `PrereqOrTraits` がこの志向を指す（説明文は自動） |
+| `TRAIT_GOLDEN_DONKEY`（黄金のロバ、短縮名「ロバ」） | フィリッポス2世の志向。`FreePromotionSets` で槍兵・長槍兵・斧兵（ファランクス）に `PROMOTION_SARISSA`。諜報任務のほうは、任務の `PrereqOrTraits` がこの志向を指す（説明文は自動） |
 | `PROMOTION_SARISSA`（サリッサ） | `ConditionalCombat/Facing`: `iFrontPercent` 50、`iRearPercent` -50（真横は 0） |
 | `ESPIONAGEMISSION_BUY_CITY`（都市買収） | 検証用の任務（`ESPIONAGEMISSION_TEST_BUY_CITY`）の複製で、`PrereqOrTraits` が `TRAIT_GOLDEN_DONKEY`。`iBuyCityCostFactor` 30000、`BuyCity`（`bNoCapital`、`bArmy`、`iCostPerPopulation` 10、`iCostPerDefender` 25） |
 
