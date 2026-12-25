@@ -2929,15 +2929,6 @@
 		<Japanese>&#20511;&#37329;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CIVIC_TEST_DEBT</Tag>
-		<English>Test Civic (Debt)</English>
-		<French>Test Civic (Debt)</French>
-		<German>Test Civic (Debt)</German>
-		<Italian>Test Civic (Debt)</Italian>
-		<Spanish>Test Civic (Debt)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#20511;&#37329;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_TECH_SECRET</Tag>
 		<English>Test Trait (Secret Technology)</English>
 		<French>Test Trait (Secret Technology)</French>
@@ -3584,15 +3575,6 @@
 		<Italian>Sea</Italian>
 		<Spanish>Sea</Spanish>
 		<Japanese>&#28023;&#12398;&#37117;&#24066;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIVIC_TEST_SEA_CITIES</Tag>
-		<English>Test Civic (Cities at Sea)</English>
-		<French>Test Civic (Cities at Sea)</French>
-		<German>Test Civic (Cities at Sea)</German>
-		<Italian>Test Civic (Cities at Sea)</Italian>
-		<Spanish>Test Civic (Cities at Sea)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#28023;&#12398;&#37117;&#24066;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_STORM</Tag>
