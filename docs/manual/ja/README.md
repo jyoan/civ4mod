@@ -48,7 +48,7 @@ XML を書いたことがなくても大丈夫です。この 2 つから始め�
 
 | 章 | 内容 |
 |---|---|
-| [civilizations.md](civilizations.md) | Trait Workshop: Civilizations の 45 文明・82 人の指導者の志向（新しい 11 文明を含む）: それぞれの効果と、魅力・ほかとの違い。 |
+| [civilizations.md](civilizations.md) | Trait Workshop: Civilizations の 46 文明・84 人の指導者の志向（新しい 12 文明を含む）: それぞれの効果と、魅力・ほかとの違い。 |
 
 ### Mod 全体
 

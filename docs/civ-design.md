@@ -170,6 +170,11 @@
 | `IgnoreTechPrereqs/Techs` の鉄器、`RivalTechCosts`、鉄の `Reveal/Bonuses` | ヒッタイト |
 | 建物の `ObsoleteSafeCommerceChanges`（時代遅れの後も残る文化） | ヒッタイトの獅子の門 |
 | `Abilities/bDefensivePactTrading`（前提技術なしの防衛協定）、`forceGameOption` の永久同盟 | ハットゥシリ3世 |
+| `BuildingEffects/iAirlift`・`iAirliftRange`・`bAirliftCoastalOnly`・`bAirliftNoOcean`・`AirliftOceanTech`（海辺の都市どうしの空輸） | インドネシア |
+| 志向だけの資源（`PrereqOrTraits`）と `StartBias/BonusBiases`、`grantNextBonus`（離れた都市に資源） | ガジャ・マダ |
+| ユニットの `Actions` の `OnCombatWin` + `iMaxTimes` 1、`addRandomPromotion`（昇進を 1 つランダムに） | インドネシアのクリス剣士 |
+| `CityFoundedTerrains`（都市を建設すると周りの地形が変わる）、全ユニットの `ImpassablePlotPassages`（氷河） | 赤毛のエイリーク |
+| `Conquest/bLearnFromVassals`（属国の固有も学ぶ）、`bStackUniques`（固有を並べて使う） | アレクサンドロス |
 | `SpecialistGreatPeoplePoints`（定住した偉人の偉人ポイント）、`CityEffects` の `PopulationCommercePercents`（人口ごとの研究） | 世宗大王 |
 | `bFoundInForeignTerritory`（他国の文化圏に都市）、`NewCityCultureLevel`、`iNonMilitaryProductionModifier` | ディードー |
 | 施設の `iRange`（周りを守る砦）・`iPlotVisibilityChange`・`iMaxPerCity`・`iAIWeight`、`AdjacentImprovementYieldChanges` の農場 | バシレイオス2世 |
@@ -185,6 +190,7 @@
 | フランス（文明） | 革命: 無政府期間が明けると黄金期。無政府期間中は全ユニットの戦闘力が上がる | `GoldenAge/iAnarchyPercent`、`FreePromotionSets`（`bFreePromotionAllUnitCombats`）で昇進 `PROMOTION_REVOLUTIONARY_FERVOR`（`ConditionalCombat/iAnarchy` 25。2026-11-29 に条件付きの志向から移した） | 実装済み `TRAIT_REVOLUTION` |
 | ヴァイキング（文明） | 作業船・ガレー船・三段櫂船・キャラベル船・ガレオン船・私掠船が川を進める（2026-11-28 から、川の陸のタイルにいる陸のユニットを攻撃・捕獲できる）。乗船・下船で移動力を余分に使わない。2026-12-13 から、艦船が沈むと積み荷が 3 タイル以内の陸（航空機は自分か味方の都市）に漂着する。外洋で沈んだときは漂着しない | `FreePromotionSets` で、`Movement/bRiverNavigation`・`Movement/bRiverAttack` の昇進を作業船・ガレー船・三段櫂船・キャラベル船・ガレオン船・私掠船に、`Movement/bFreeEmbark` の昇進を陸上ユニットに、`Shipwreck`（`iRange` 3、`DeadlyTerrains` は外洋、体力は変えない）の昇進「難破の心得」（`PROMOTION_SHIPWRECK_LORE`）を全部の艦船に配る | 実装済み `TRAIT_LONGSHIP` |
 | ラグナル | 略奪で移動力を使わない。略奪するとユニットが回復する。自分のチームの領土の外で施設を略奪すると経験値 +3（2026-11-28） | `FreePromotionSets` で、`Pillage/bNoMoveCost`・`Pillage/iHealPercent`・`Pillage/iExperience` の昇進を陸上の戦闘ユニットに配る | 実装済み `TRAIT_RAIDING` |
+| 赤毛のエイリーク（ヴァイキングの 2 人目。2026-12-25 に追加） | 緑の島（短縮名「緑」）: 都市を建設すると、都市のタイルと周囲 1 マスのツンドラが草原に、氷土が平原になる。陸上・海上の全ユニットに無料の昇進「流氷渡り」（氷河を通れる） | `CityFoundedTerrains`、`FreePromotionSets`、昇進の `Movement/ImpassablePlotPassages` | 実装済み、ゲームで未確認 `TRAIT_GREEN_ISLAND` |
 | 始皇帝 | 奴隷制なしで、遺産（世界遺産・国家遺産）を人口で緊急生産できる。遺産の人口による緊急生産に追加の費用がかからない（生産 0 のときの +50% と人口を使ったときの不満は残る。2026-11-19 に `Hurrys` へ書き換えたので、追加の費用の無視は人口による緊急生産だけになった。以前は資金による緊急生産にも効いていた） | `Hurrys`（`HURRY_POPULATION`、`bWondersOnly`、`bIgnoreCostModifier`） | 実装済み `TRAIT_CORVEE` |
 | スー族（文明。2026-12-24 にアメリカ先住民から改名） | クーを数える（短縮名「クー」）: 騎乗ユニットとヘリコプターは、平地（森林・ジャングルのないタイル。平地の都市を含む）の敵を攻撃するとき撤退率 +25%。撤退に成功すると経験値 3（通常は 1）。丘陵での攻撃と防御 -20%。騎乗の技術を得ると馬 1 つ。平原と馬の近くから始まりやすい | `FreePromotionSets`（`UNITCOMBAT_MOUNTED`・`UNITCOMBAT_HELICOPTER` に `PROMOTION_COUNTING_COUP`）、`StartBias`（`TERRAIN_PLAINS` 10・`BONUS_HORSE` 50）、`ConditionalFreeTraits`（`TECH_HORSEBACK_RIDING` で `TRAIT_COUNTING_COUP_HORSE`） | 実装済み、ゲームで未確認 `TRAIT_COUNTING_COUP` |
 | イロコイ（文明。2026-12-24 に追加。志向はアメリカ先住民から移した） | 森の民: 自国の領土の森を道路として扱う（移動と交易網）。施設を作っても森が残る | `FeatureEffects/Routes`（森 → `ROUTE_ROAD`）、`FeatureEffects/Maintain`（森） | 実装済み `TRAIT_FOREST_PEOPLE` |
@@ -203,6 +209,8 @@
 | フィリッポス2世（ギリシャの 3 人目。2026-12-25 に追加） | 黄金のロバ（短縮名「ロバ」）: 固有の諜報任務「都市買収」。戦争中の相手の都市のうち、自分の陸上ユニットが隣にいるものを諜報ポイントで買う（首都は対象外。人口と守備隊が多いほど高い）。いちばん強い 1 体が入城し、守備隊は外へ出され、人口も建造物も減らない。槍兵・長槍兵・ファランクス（斧兵の代わり）に昇進「サリッサ」（守るとき、正面の 3 タイルから +50%、背後の 3 タイルから -50%。都市の中では効かない） | 諜報任務の `PrereqOrTraits` と `BuyCity`、`FreePromotionSets`（`PROMOTION_SARISSA`: `ConditionalCombat/Facing`） | 実装済み、ゲームで未確認 `TRAIT_GOLDEN_DONKEY` |
 | ヒッタイト（文明。2026-12-25 に追加） | 鉄の秘密（短縮名「鉄」）: 鉄が最初から見え、鉄器を前提技術なしで研究できる（取引でも受け取れる）。ヒッタイトが鉄器を持つか滅びるまで、ほかの文明の鉄器の研究費 +100% | `IgnoreTechPrereqs/Techs`、`RivalTechCosts`、`Reveal/Bonuses` | 実装済み、ゲームで未確認 `TRAIT_SECRET_OF_IRON` |
 | ハットゥシリ3世 | カデシュ条約（短縮名「条約」）: 職業軍人がなくても防衛協定を結べる。ゲーム開始時に、ゲーム全体の「永久同盟」を有効にする | `Abilities/bDefensivePactTrading`、`PyOnGameStart`（`forceGameOption`） | 実装済み、ゲームで未確認 `TRAIT_TREATY_OF_KADESH` |
+| インドネシア（文明。2026-12-25 に追加） | ヌサンタラ（短縮名「群島」）: 海に面した都市から、10 マス以内の海に面した自分の都市へ、毎ターン 1 体を空輸できる。外洋は越えられず、天文学で越えられる | `BuildingEffects` の `iAirlift` 1・`iAirliftRange` 10・`bAirliftCoastalOnly`・`bAirliftNoOcean`・`AirliftOceanTech` | 実装済み、ゲームで未確認 `TRAIT_NUSANTARA` |
+| ガジャ・マダ | 香料諸島（短縮名「香料」）: ナツメグ・クローブ・シナモン（幸福 +1。志向を持つ文明にだけ見える暦の資源）が熱帯の森とジャングルに分布する。首都と別の陸地か、首都から 10 マス以上離れた沿岸に建設した最初の 3 都市が、1 種類ずつ 2 つ産出する | 資源の `PrereqOrTraits`、`StartBias/BonusBiases`、`PyOnCityFounded`（`grantNextBonus`） | 実装済み、ゲームで未確認 `TRAIT_SPICE_ISLANDS` |
 | 世宗大王（朝鮮の 2 人目。2026-12-25 に追加） | 集賢殿（短縮名「集賢」）: 定住した偉人 1 人につき、同じ種類の偉人ポイント +3。紙で「訓民正音」（短縮名「正音」）を得る: 全都市で人口 1 につき研究 +0.2 | `SpecialistGreatPeoplePoints`、`ConditionalFreeTraits` の `PrereqTech`（`TECH_PAPER`）で `TRAIT_HUNMINJEONGEUM`（`CityEffects` の `PopulationCommercePercents`） | 実装済み、ゲームで未確認 `TRAIT_HALL_OF_WORTHIES` |
 | ディードー（カルタゴの 2 人目。2026-12-25 に追加） | 牛の皮（短縮名「牛皮」）: 他国の文化圏にも都市を建てられる。新しい都市は文化レベル「未熟」から。軍事以外のユニットの生産 +50% | `bFoundInForeignTerritory`、`NewCityCultureLevel`、`iNonMilitaryProductionModifier` | 実装済み、ゲームで未確認 `TRAIT_OXHIDE` |
 | バシレイオス2世（ビザンチンの 2 人目。2026-12-25 に追加） | テマ制（短縮名「テマ」）: 要塞が固有の「テマの砦」に替わる。2 タイル以内の味方の防御 +25%・回復 +10%、視界 2 タイル、隣の農場 1 つにつき商業 +1、1 つの都市圏に 1 つまで | 作業の `PrereqOrTraits`・`ReplacedBuild`、施設の `iRange` など | 実装済み、ゲームで未確認 `TRAIT_THEMATA` |
@@ -271,7 +279,7 @@
 | カルタゴ・イギリス・ヴァイキング・日本・ポルトガル・オランダ・スペイン（文明） | 開始位置のバイアス: 沿岸 +100%（2026-11-28 にヴァイキング・日本・ポルトガル・オランダ・スペインを足した） | 文明の `iStartBiasCoastal` | 実装済み、ゲームで確認済み |
 | アステカ（文明。2026-12-25） | 開始位置のバイアス: 都市圏の湖 1 タイルごとに +30% | `iStartBiasLake` | 実装済み、ゲームで未確認 |
 | シュメール（文明） | 両河の間: タイルの川の辺 1 本につき商業 +1、3 本で食料 +1。開始位置のバイアス 川沿い +100%（文明に直接） | `Water/RiverEdgeYieldPercents`（商業 100・食料 34）、文明の `iStartBiasRiver` | 実装済み `TRAIT_MESOPOTAMIA`（バイアスはゲームで確認済み） |
-| アレクサンドロス | コスモポリタニズム（2026-12-24 に「オリエンタリズム」から改名。短縮名「世界市民」）: 都市を征服すると、奪った相手の文明の固有ユニット・固有建造物を学ぶ（自分の固有がない種類だけ。同じ種類は後に学んだものに替わる）。既存の建物も建て替え（立地の条件は見ない）、作りかけのハンマーも引き継ぐ。今いるユニットはそのまま。ギリシャのファランクス・オデオンは替わらない | `Conquest/bLearnUniqueUnits`、`Conquest/bLearnUniqueBuildings` | 実装済み、ゲームで確認済み `TRAIT_ORIENTALISM` |
+| アレクサンドロス | コスモポリタニズム（2026-12-24 に「オリエンタリズム」から改名。短縮名「世界市民」）: 都市を征服すると、奪った相手の文明の固有ユニット・固有建造物を学ぶ。既存の建物も建て替え（立地の条件は見ない）、作りかけのハンマーも引き継ぐ。今いるユニットはそのまま。2026-12-25 から、相手が属国になったとき（降伏・自発的・独立させた植民地）も学び、自国の固有や先に学んだ固有と並べて使う（オデオンと球技場を同じ都市に建てられる） | `Conquest/bLearnUniqueUnits`・`bLearnUniqueBuildings`・`bLearnFromVassals`・`bStackUniques` | 実装済み。征服で学ぶところはゲームで確認済み、属国と並べて使うのは未確認 `TRAIT_ORIENTALISM` |
 | イギリス（文明） | 日の沈まぬ帝国: 海外（首都と別の地域）で戦うユニットの戦闘力 +15%。艦船の移動力 +1。艦船の生産 +25%、艦船に戦闘術Ⅰ（2026-11-28。作業船は兵科がないので対象外） | 昇進の `ConditionalCombat/iOverseas`（全戦闘ユニット）、BtS の昇進の `iMovesChange`（海洋）、`UnitCombatProductionModifiers`（海洋）、`FreePromotionSets`（`PROMOTION_COMBAT1`） | 実装済み、ゲームで確認済み `TRAIT_SUN_NEVER_SETS` |
 | エチオピア（文明） | 高地の王国: 建設した都市のタイルが平原の丘陵になる（2026-11-19 にアドワの戦い（自国の領土の経験値 +50%・戦闘力 +15%）から作り直した。名前は仮）。岩窟教会: 都市圏の丘陵 1 つにつき宗教建築の生産 +10%（都市のタイルは数えない。2026-11-28） | `PyOnCityFounded` の `makeCityPlotHills`、`CityPlotBuildingProductionModifiers`（`TERRAIN_HILL`・`bReligiousBuildings`・10） | 実装済み `TRAIT_HIGHLAND_KINGDOM` |
 | ズールー（文明） | アマブト（年齢連隊）: 社会制度なしで毎ターン 2 体まで徴兵できる（マップの大きさで補正。デュエル・タイニーでも 1 体）。失う人口の計算 -50%（歩兵・機械化歩兵も 1 人）、必要な人口 -2（徴兵の分と合わせて 4）、必要な自国の文化 -10%（0%）、不満 -1 人（2 人）、不満の期間 -25%、徴兵したユニットも都市の経験値を全部得る（イカンダの +3 で昇進 1 つ）。2026-11-26 に `iFreeExperience` +2 から作り直した | `Conscription` の一式 | 実装済み、ゲームで確認済み `TRAIT_AMABUTHO` |
@@ -1274,6 +1282,50 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 根拠: シュメールの洪水物語（ニップルの粘土板）で、神官でもある王。洪水のあと、神々から永遠の命を与えられ、日の昇る地ディルムンに住んだ。「死の水」は『ギルガメシュ叙事詩』で、世界の果てに住む彼（ウトナピシュティム）のもとへ渡る海
 - 画像は仮のもの（`docs/graphics-list.md` の AL）
 
+#### インドネシアとガジャ・マダ（2026-12-25 に決定。数値は仮）
+
+- 新しい文明。ユーザーの案（2026-12-15。Civ5 のインドネシアがモチーフ。`docs/v2-ideas.md` の「新文明: インドネシア」）
+- ユーザーの決定:
+  - 空輸（`iAirlift`）にマス数の制限を付け、外洋を越えられるかも判定する
+  - 3 つの資源の名前はナツメグ・クローブ・シナモン
+  - 資源は「離れた都市への自動の支給」と「インドネシアにしか見えない暦の資源として、熱帯付近に分布」の両方
+  - ほかは Claude の案を了承
+- 次は Claude の案（2026-12-25 にユーザーが了承。文明の細部は実装のときに Claude が選んだ）:
+  - 空輸の距離は 10 マス、外洋を越える技術は天文学。支給は首都と別の陸地か、首都から 10 マス以上離れた沿岸の、最初の 3 都市に 2 つずつ
+  - 本体の香辛料（`BONUS_SPICES`）はそのまま。3 つの資源は香辛料の複製で、緯度 25 度まで、置く順番はほかの資源の後（本体の資源の場所を取らない）。数は置けるタイル 40 につき 1 つ（標準のマップでそれぞれ 3〜4 個の見込み。少なくとも 1 個）
+  - 初期技術は漁業・神秘主義、好きな社会制度は主従制、好きな宗教はなし、基本志向は帝国主義・海洋（フェリペ2世と同じ組）
+  - 色は暗い赤（空いた色がないので、ほかの文明と共用）。建物とユニットの絵・旗・声はクメール、指導者の絵と外交の音楽はスーリヤヴァルマン2世。開始位置は沿岸 +100%
+  - AI の性格はスーリヤヴァルマン2世の複製で、開拓者を運ぶ船と上陸部隊の船を多めに作り、世界遺産はあまり作らない。フレーバーは成長 5・軍事 2
+  - 都市名 18（首都はマジャパヒト）
+- 知っておくこと:
+  - 空輸で移したユニットは、BtS の空輸と同じく、そのターンは動けない。艦船は運べない。到着の都市に枠があれば、受け入れる数に制限はない
+  - 支給の資源には技術も大規模農場も要らないが、地図の資源には暦と大規模農場が要る
+  - ほかの文明は 3 つの資源を見ることも使うこともできないが、取引では受け取れる。志向を持つ文明がいないゲームでは、地図に置かれない
+  - クリス剣士の昇進は、ユニットごとに 1 回。すべて持っていれば何も起きない。特別奇襲と行軍は、普通は後でしか取れない当たりの昇進
+- 強さを変えるところ: `TRAIT_NUSANTARA` の `iAirliftRange`、`TRAIT_SPICE_ISLANDS` の `grantNextBonus` の数、3 つの資源の `iTilesPer`・`iMaxLatitude`、`UNIT_INDONESIA_KRIS` の昇進の一覧、`BUILDING_INDONESIA_CANDI` の `iGreatPeopleRateModifier`
+- 史実: マジャパヒト王国は 1293 年にラデン・ウィジャヤが建て、14 世紀のハヤム・ウルク王と宰相ガジャ・マダのときが最盛期。ガジャ・マダは、ヌサンタラを従えるまで「パラパ」を口にしないと誓った（香辛料のこととする説が多いが、確かではない。ペディアにもそう書いた）。ナツメグはバンダ諸島、クローブはモルッカ諸島の北部だけの産物だった
+- 画像は仮のもの（`docs/graphics-list.md` の AN）
+
+#### 赤毛のエイリーク（2026-12-25 に決定。数値は仮）
+
+- ヴァイキングの 2 人目。はじめは地図の端をつなぐ指導者の候補で、ユーザーの提案で、氷河と緑の島だけの指導者にした
+- ユーザーの決定: ツンドラが草原に、氷土が平原になる。氷河は全ユニットが渡れる（ダメージなし）
+- 基本志向は拡張・海洋（カメハメハ1世と同じ組）。氷河は、開拓者・労働者・作業船も渡れる
+- 変わる地形は都市のタイルと周囲 1 マスだけ。丘・森・資源はそのまま残り、都市を失っても戻らない。占領した都市では変わらない
+- 氷河の上に都市は建てられない。外洋に入れない船（ガレー船）は、外洋の上の氷河には入れない
+- AI: 都市の場所を、変わった後の産出で選ぶ。性格はラグナルの複製から平和的にした（`iMaxWarRand` 200、`iRazeCityProb` 10）。海の探検の船と開拓者を運ぶ船を多めに作る。好きな社会制度は世襲制（ラグナルのまま）。フレーバーは成長 5・金 2
+- BtS の偉人の名前に「赤毛のエリック」がいるが、そのまま残した
+- 史実: 982 年ごろアイスランドを追放され、グリーンランドを探検して「良い名前なら人が来たがる」と名づけた。985 年か 986 年に 25 隻で移住し、14 隻が着いた。子のレイフは北アメリカに着いた
+- 画像は仮のもの（`docs/graphics-list.md` の AM）
+
+#### アレクサンドロス: 属国からも学び、固有を並べて使う（2026-12-25 に決定）
+
+- ユーザーの案: 属国の固有ももらえるようにし、種類の制限を外して、オデオンとマヤの球技場を同じ都市に建てられるようにする
+- 属国は、降伏・自発的・独立させた植民地のどれでも学ぶ。属国が離れても残る（征服で学んだものと同じ）
+- 並べて使うのは、`bStackUniques` を持つこの志向だけ。ほかの文明の「1 つの種類に 1 つ」は変えない
+- 大聖堂の寺院のような「○つ必要」では、同じ都市の同じ種類は 1 つと数える。世界遺産・国家遺産は並べない
+- 仕様は `docs/tags/trait-military.md` の `bLearnFromVassals`・`bStackUniques`
+
 #### 指導者の好き嫌い（2026-12-25 に決定。数値は仮）
 
 - `DislikedCivics`・`BonusPreferences` の最初の使い手。AI が操作するときの性格だけで、人間が選んだときの遊び方は変わらない。史実の根拠がはっきりしている 11 人に付けた（相手はユーザーに見せた例をもとに Claude が選んだ）
@@ -1491,6 +1543,16 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `LEADER_ZIUSUDRA`（ジウスドラ） | シュメールの 2 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽はギルガメッシュの複製。好きな社会制度は世襲制。フレーバーは成長 5・宗教 2。宗教志向・拡張志向・`TRAIT_SHORE_OF_DILMUN` |
 | `TRAIT_SHORE_OF_DILMUN`（ディルムンの岸、短縮名「彼岸」） | ジウスドラの志向。`MapWrap/bUnitsWrapX`・`bUnitsWrapY`、`FreePromotionSets` で艦船に `PROMOTION_WATERS_OF_DEATH`。説明文は自動 |
 | `PROMOTION_WATERS_OF_DEATH`（死の水の渡し） | 無料の昇進（レベルアップでは選べない）。`Movement/ImpassablePlotPassages` の `FEATURE_ICE`（ダメージ 0）。ボタンは航海術 II |
+| `CIVILIZATION_INDONESIA`（インドネシア帝国） | 新しい文明（2026-12-25）。初期技術は漁業・神秘主義、色は `PLAYERCOLOR_DARK_RED`、旗と声と絵の様式はクメール、都市名 18（首都はマジャパヒト）。文明の志向は `TRAIT_NUSANTARA` |
+| `LEADER_GAJAH_MADA`（ガジャ・マダ） | インドネシアの指導者。AI の性格・絵・外交の音楽はスーリヤヴァルマン2世の複製。好きな社会制度は主従制。帝国主義志向・海洋志向・`TRAIT_SPICE_ISLANDS` |
+| `TRAIT_NUSANTARA`（ヌサンタラ、短縮名「群島」） | インドネシアの文明の志向。`BuildingEffects` の空輸のタグ。説明文は自動 |
+| `TRAIT_SPICE_ISLANDS`（香料諸島、短縮名「香料」） | ガジャ・マダの志向。3 つの資源の `PrereqOrTraits` の対象。`StartBias/BonusBiases` 50 ずつ、`PyOnCityFounded` で `grantNextBonus`。支給のことは `Help` に手で書いてある |
+| `BONUS_NUTMEG`・`BONUS_CLOVES`・`BONUS_CINNAMON`（ナツメグ・クローブ・シナモン） | 香辛料の複製で、`iPlacementOrder` 7、`iMaxLatitude` 25、`iTilesPer` 40。絵は `ART_DEF_BONUS_NUTMEG` など（中身は香辛料と同じ）。大規模農場（フンの大規模農場も）で使える |
+| `UNIT_INDONESIA_KRIS`（クリス剣士） | インドネシアの固有の剣士。`Actions` で、最初に戦闘に勝ったときに昇進を 1 つランダムに得る。3D とボタンは剣士 |
+| `BUILDING_INDONESIA_CANDI`（チャンディ） | インドネシアの固有のモニュメント。`iGreatPeopleRateModifier` 25、時代遅れにならない（本体は天文学）。3D とボタンはモニュメント |
+| `LEADER_ERIK_THE_RED`（赤毛のエイリーク） | ヴァイキングの 2 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽はラグナルの複製。好きな社会制度は世襲制。フレーバーは成長 5・金 2。拡張志向・海洋志向・`TRAIT_GREEN_ISLAND` |
+| `TRAIT_GREEN_ISLAND`（緑の島、短縮名「緑」） | 赤毛のエイリークの志向。`CityFoundedTerrains`（`iRange` 1。ツンドラ → 草原、氷土 → 平原）、`FreePromotionSets` で陸上・海上の全ユニットに `PROMOTION_DRIFT_ICE`。説明文は自動 |
+| `PROMOTION_DRIFT_ICE`（流氷渡り） | 無料の昇進（レベルアップでは選べない）。`PROMOTION_WATERS_OF_DEATH` の複製。ボタンは航海術 II |
 
 ## 確認の記録
 

@@ -5626,5 +5626,19 @@
 			</Movement>
 			<Button>,Art/Interface/Buttons/Promotions/Navigation2.dds,Art/Interface/Buttons/Promotions_Atlas.dds,8,4</Button>
 		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_DRIFT_ICE</Type>
+			<Description>TXT_KEY_PROMOTION_DRIFT_ICE</Description>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<Movement>
+				<ImpassablePlotPassages>
+					<ImpassablePlotPassage>
+						<FeatureType>FEATURE_ICE</FeatureType>
+						<iDamagePercent>0</iDamagePercent>
+					</ImpassablePlotPassage>
+				</ImpassablePlotPassages>
+			</Movement>
+			<Button>,Art/Interface/Buttons/Promotions/Navigation2.dds,Art/Interface/Buttons/Promotions_Atlas.dds,8,4</Button>
+		</PromotionInfo>
 	</PromotionInfos>
 </Civ4PromotionInfos>

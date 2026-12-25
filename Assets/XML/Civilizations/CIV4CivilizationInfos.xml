@@ -3966,6 +3966,10 @@
 					<LeaderName>LEADER_RAGNAR</LeaderName>
 					<bLeaderAvailability>1</bLeaderAvailability>
 				</Leader>
+				<Leader>
+					<LeaderName>LEADER_ERIK_THE_RED</LeaderName>
+					<bLeaderAvailability>1</bLeaderAvailability>
+				</Leader>
 			</Leaders>
 			<Traits>
 				<Trait>
@@ -6742,6 +6746,97 @@
 			<DerivativeCiv>NONE</DerivativeCiv>
 			<CivilizationSelectionSound>AS3D_SUMERIA_SELECT</CivilizationSelectionSound>
 			<CivilizationActionSound>AS3D_SUMERIA_ORDER</CivilizationActionSound>
+		</CivilizationInfo>
+		<CivilizationInfo>
+			<Type>CIVILIZATION_INDONESIA</Type>
+			<Description>TXT_KEY_CIV_INDONESIA_DESC</Description>
+			<ShortDescription>TXT_KEY_CIV_INDONESIA_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_INDONESIA_ADJECTIVE</Adjective>
+			<Civilopedia>TXT_KEY_CIV_INDONESIA_PEDIA</Civilopedia>
+			<DefaultPlayerColor>PLAYERCOLOR_DARK_RED</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_KHMER</ArtDefineTag>
+			<ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType>
+			<UnitArtStyleType>UNIT_ARTSTYLE_ASIAN</UnitArtStyleType>
+			<bPlayable>1</bPlayable>
+			<bAIPlayable>1</bAIPlayable>
+			<Cities>
+				<City>TXT_KEY_CITY_NAME_MAJAPAHIT</City>
+				<City>TXT_KEY_CITY_NAME_SINGHASARI</City>
+				<City>TXT_KEY_CITY_NAME_DAHA</City>
+				<City>TXT_KEY_CITY_NAME_TUBAN</City>
+				<City>TXT_KEY_CITY_NAME_GRESIK</City>
+				<City>TXT_KEY_CITY_NAME_SURABAYA</City>
+				<City>TXT_KEY_CITY_NAME_PALEMBANG</City>
+				<City>TXT_KEY_CITY_NAME_DEMAK</City>
+				<City>TXT_KEY_CITY_NAME_CIREBON</City>
+				<City>TXT_KEY_CITY_NAME_BANTEN</City>
+				<City>TXT_KEY_CITY_NAME_TERNATE</City>
+				<City>TXT_KEY_CITY_NAME_TIDORE</City>
+				<City>TXT_KEY_CITY_NAME_MAKASSAR</City>
+				<City>TXT_KEY_CITY_NAME_BANDA</City>
+				<City>TXT_KEY_CITY_NAME_PASAI</City>
+				<City>TXT_KEY_CITY_NAME_MATARAM</City>
+				<City>TXT_KEY_CITY_NAME_JAKARTA</City>
+				<City>TXT_KEY_CITY_NAME_YOGYAKARTA</City>
+			</Cities>
+			<Buildings>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_OBELISK</BuildingClassType>
+					<BuildingType>BUILDING_INDONESIA_CANDI</BuildingType>
+				</Building>
+			</Buildings>
+			<Units>
+				<Unit>
+					<UnitClassType>UNITCLASS_SWORDSMAN</UnitClassType>
+					<UnitType>UNIT_INDONESIA_KRIS</UnitType>
+				</Unit>
+			</Units>
+			<FreeUnitClasses>
+				<FreeUnitClass>
+					<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
+					<iFreeUnits>1</iFreeUnits>
+				</FreeUnitClass>
+			</FreeUnitClasses>
+			<FreeBuildingClasses>
+				<FreeBuildingClass>
+					<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+					<bFreeBuildingClass>1</bFreeBuildingClass>
+				</FreeBuildingClass>
+			</FreeBuildingClasses>
+			<FreeTechs>
+				<FreeTech>
+					<TechType>TECH_FISHING</TechType>
+					<bFreeTech>1</bFreeTech>
+				</FreeTech>
+				<FreeTech>
+					<TechType>TECH_MYSTICISM</TechType>
+					<bFreeTech>1</bFreeTech>
+				</FreeTech>
+			</FreeTechs>
+			<DisableTechs/>
+			<InitialCivics>
+				<CivicType>CIVIC_DESPOTISM</CivicType>
+				<CivicType>CIVIC_BARBARISM</CivicType>
+				<CivicType>CIVIC_TRIBALISM</CivicType>
+				<CivicType>CIVIC_DECENTRALIZATION</CivicType>
+				<CivicType>CIVIC_PAGANISM</CivicType>
+			</InitialCivics>
+			<Leaders>
+				<Leader>
+					<LeaderName>LEADER_GAJAH_MADA</LeaderName>
+					<bLeaderAvailability>1</bLeaderAvailability>
+				</Leader>
+			</Leaders>
+			<Traits>
+				<Trait>
+					<TraitType>TRAIT_NUSANTARA</TraitType>
+					<bTrait>1</bTrait>
+				</Trait>
+			</Traits>
+			<iStartBiasCoastal>100</iStartBiasCoastal>
+			<DerivativeCiv>NONE</DerivativeCiv>
+			<CivilizationSelectionSound>AS3D_KHMER_SELECT</CivilizationSelectionSound>
+			<CivilizationActionSound>AS3D_KHMER_ORDER</CivilizationActionSound>
 		</CivilizationInfo>
 	</CivilizationInfos>
 </Civ4CivilizationInfos>

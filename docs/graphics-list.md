@@ -964,3 +964,50 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | Ziusudra の一枚絵 | oil painting portrait of Ziusudra, legendary Sumerian king who survived the flood, very old man with calm deep eyes, shaved head, long white square-cut beard, white woolen fleece robe fully covering the chest, plain gold band on the head, half body, background of a still sea at sunrise with a great reed boat resting on a green shore | ギルガメッシュ（黒いひげの戦士の王）と見分けられるようにする |
 | Ziusudra_Angry | 同じ絵で、眉を寄せ、空が暗い雲に変わっている | 構図は変えない |
 | PROMOTION_WATERS_OF_DEATH | a small Sumerian reed boat with a lone ferryman passing between floes of ice on dark water | 小さい画像でも、船と氷がはっきり見えるように |
+
+## AM. 赤毛のエイリーク（2026-12-25。未依頼）
+
+`civ-design` の分。仕様と作り方は J・K と同じ。`<名前>` は `erik_the_red`。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| ErikTheRed_Happy.dds / ErikTheRed_Angry.dds（指導者の一枚絵、2 枚） | `art-src/erik_the_red/handoff/Art/LeaderHeads/ErikTheRed/` | ラグナル（3D） | G の国王と同じ形式と手順 |
+| LEADER_ERIK_THE_RED（ボタン） | `Buttons/LeaderHeads/` | ラグナル | 縦に縮める前の一枚絵から作る |
+| PROMOTION_DRIFT_ICE（流氷渡り） | `Buttons/Promotions/` | 航海術 II | 共通（ボタン） |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| ErikTheRed の一枚絵 | oil painting portrait of Erik the Red, Norse explorer around 985, broad man in his thirties with long wild red hair and a full red beard, weathered face with a confident half smile, fur-trimmed dark green cloak held by a large silver brooch over a wool tunic, half body, background of a green fjord under snowy mountains with a longship at the shore | ラグナルと見分けられるように、兜をかぶせず、緑の景色と赤い髪を目立たせる |
+| ErikTheRed_Angry | 同じ絵で、眉を寄せ、歯を食いしばっている | 構図は変えない |
+| PROMOTION_DRIFT_ICE | a line of footprints crossing floating ice floes on dark blue water toward a snowy shore | 死の水の渡し（船と氷）と見分けられるように、船を描かない |
+
+## AN. インドネシア（2026-12-25。未依頼）
+
+`civ-design` の文明インドネシア（指導者ガジャ・マダ）の分。仕様と作り方は J・K と同じ。画像は `art-src/indonesia/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/indonesia/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| GajahMada_Happy.dds / GajahMada_Angry.dds（指導者の一枚絵、2 枚） | `art-src/indonesia/handoff/Art/LeaderHeads/GajahMada/` | スーリヤヴァルマン2世（3D） | G の国王と同じ形式と手順 |
+| LEADER_GAJAH_MADA（ボタン） | `Buttons/LeaderHeads/` | スーリヤヴァルマン2世 | 縦に縮める前の一枚絵から作る |
+| FlagDECAL_Indonesia.dds（旗） | `art-src/indonesia/handoff/Art/Interface/TeamColor/` | クメール | 128×128、DXT5、ミップマップ 3 |
+| CIVILIZATION_INDONESIA（文明のボタン） | `Buttons/Civilizations/` | クメール | 旗の図柄から |
+| BONUS_NUTMEG・BONUS_CLOVES・BONUS_CINNAMON（ナツメグ・クローブ・シナモン） | `Buttons/`（資源） | 香辛料のボタン | 共通（ボタン）。文字の中の小さい絵（GameFont。今は香辛料の 28 番）と地面の 3D は香辛料のまま |
+| UNIT_INDONESIA_KRIS（クリス剣士） | `Buttons/Units/` | 剣士のボタン | 共通（ボタン）。3D は剣士のまま |
+| BUILDING_INDONESIA_CANDI（チャンディ） | `Buttons/Buildings/` | モニュメントのボタン | 共通（ボタン） |
+
+旗ができたら、新しい `ART_DEF_CIVILIZATION_INDONESIA` が要る。
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| GajahMada の一枚絵 | oil painting portrait of Gajah Mada, first minister of Majapahit around 1340, powerful broad-faced man in his forties with a stern determined look, hair tied up in a high knot, thin moustache, gold ear ornaments and collar, dark red batik cloth with gold pattern draped over one shoulder and fully covering the chest, hand on the hilt of a kris, half body, background of a red brick split gate and tropical trees at sunset | 顔はよく知られた素焼きの像をなぞらず、新しく描く |
+| GajahMada_Angry | 同じ絵で、眉を寄せ、クリスの柄を強く握っている | 構図は変えない |
+| 旗・文明のボタン | an eight-pointed sun emblem of Majapahit (Surya Majapahit), eight pointed rays around a round center, simple flat emblem | 旗は白い図柄だけを残す。人や文字は入れない |
+| BONUS_NUTMEG | two whole nutmeg seeds, one of them wrapped in bright red mace, and a split yellow fruit | 3 つを並べたときに色で見分けられるように: ナツメグは赤と黄 |
+| BONUS_CLOVES | a small heap of dried dark brown cloves with a sprig of pink-green clove buds | クローブは濃い茶色と緑 |
+| BONUS_CINNAMON | a bundle of rolled cinnamon sticks tied with a cord | シナモンは明るい茶色の棒 |
+| UNIT_INDONESIA_KRIS | a Javanese warrior in dark red batik holding a long wavy kris blade in front of him, side view | 波打つ刃が 64 px でも分かるように大きく描く |
+| BUILDING_INDONESIA_CANDI | a tall slender Javanese stone temple with a stepped pointed tower on a square base, seen from the front, palm trees beside it | クメールの寺院と見分けられるように、塔は 1 つだけにする |

@@ -1,6 +1,6 @@
 # Civilizations and leaders
 
-Trait Workshop: Civilizations adds **11 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans and the Hittites) and 30 leaders to the 34 civilizations of BtS. It gives each of the 45 civilizations a **civilization trait** (two for Germany and Japan) and each of the 82 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
+Trait Workshop: Civilizations adds **12 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans, the Hittites and Indonesia) and 32 leaders to the 34 civilizations of BtS. It gives each of the 46 civilizations a **civilization trait** (two for Germany and Japan) and each of the 84 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are three exceptions: Hannibal has two unique traits, Charles I has no basic trait but plays two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
 
 - The help texts in the game (the screen where you choose the civilization and the leader, the Civilopedia, the text of the flag) have the exact numbers. Here are only the main points. The numbers may change with balance updates.
 - The game options No Civilization Traits and No Leader Traits turn off the civilization traits or the unique traits of the leaders (`misc.md`).
@@ -46,7 +46,7 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 | [Russia](#russia) | **Vast Land**<br>Cold land becomes strength. Fewer but larger cities with wide areas. | Peter: Grand Embassy<br>Catherine: Enlightened Absolutism<br>Stalin: NKVD |
 | [Spain](#spain) | **New World Exploration**<br>A civilization that grows by colonizing a new continent. Cities beyond the sea start already grown. | Isabella: Reconquista<br>Charles I (v3): Personal Union<br>Philip II (v3): The World Is Not Enough |
 | [Sumeria](#sumeria) | **Between the Rivers**<br>Land between rivers grows rich. Strong in a land of many rivers like Mesopotamia. | Gilgamesh: Walls of Uruk<br>Ziusudra (v3): Shore of Dilmun |
-| [Vikings](#vikings) | **Longship**<br>Raiding inland up the rivers. Mobility with no border between sea and land. | Ragnar: Raiding |
+| [Vikings](#vikings) | **Longship**<br>Raiding inland up the rivers. Mobility with no border between sea and land. | Ragnar: Raiding<br>Erik the Red (v3): Greenland |
 | [Zululand](#zululand) | **Amabutho**<br>People become soldiers fast. Regiments of warriors go out one after another, without waiting for Nationalism. | Shaka: Horns of the Buffalo |
 | [Vatican](#vatican-new-civilization) *(new)* | **Holy See**<br>A country of a single city. With a wide city area and stacked resources, make that one city as great as you can. | Innocent III: Plenitude of Power |
 | [Huns](#huns-new-civilization) *(new)* | **Great Migration**<br>A people who eat the land and move on. Moving and plundering form one cycle, so the game plays nothing like a settled civilization. | Attila: Scourge of God |
@@ -59,6 +59,7 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 | [Austria](#austria-new-civilization) *(new, v3)* | **Tu Felix Austria Nube**<br>More cities without war. Marry into a friendly country, and inherit one of its cities when the term is over. | Maria Theresa: Mother of the Realm |
 | [Minoans](#minoans-new-civilization) *(new, v3)* | **Stores of the Palace**<br>One granary for the whole country. Surplus food reaches the hungry cities and the small ones. | Minos: The Labyrinth and the Tribute |
 | [Hittites](#hittites-new-civilization) *(new, v3)* | **The Secret of Iron**<br>The civilization that holds the key to iron. It goes straight to Iron Working, and everybody else pays twice for it. | Hattusili III: Treaty of Kadesh |
+| [Indonesia](#indonesia-new-civilization) *(new, v3)* | **Nusantara**<br>Many islands, one country. Troops cross from one coastal city to another without a ship. | Gajah Mada: Spice Islands |
 
 <!-- glance:end -->
 
@@ -271,8 +272,8 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 - In short: specialist cities are one step stronger. Settling great people pays off better.
 
 **Alexander** (Philosophical, Aggressive): **Cosmopolitanism** (`TRAIT_ORIENTALISM`; called Orientalism in 2.0)
-- Effect: conquering a city lets you build the unique units and unique buildings of its civilization.
-- In short: a king who takes in the cultures he conquers. Every war adds to what you can build.
+- Effect: conquering a city of a civilization, or making it a vassal, lets you build its unique units and unique buildings (vassals and colonies that you set free since 3.0). Since 3.0 uniques of the same kind can be used side by side: a city with an Odeon can also build the Ball Court of the Maya, and has the effects of both.
+- In short: a king who takes in the cultures he meets. Wars and vassals both add to what you can build, until the unique buildings of the whole world stand in one city.
 
 **Pericles** (Philosophical, Creative): **Age of Pericles** (`TRAIT_AGE_OF_PERICLES`)
 - Effect: golden ages +50% longer. During a golden age, +100% great person points and +25% culture; a great person (not a great general) born during a golden age extends it by 2 turns.
@@ -557,6 +558,10 @@ This is the Native America of 2.0 (renamed in v3; the People of the Forest and t
 - Effect: land combat units pillage without using moves, heal when they pillage, and get +3 experience for pillaging an improvement outside your territory.
 - In short: a king whose army grows by plunder. Land from the longships and grow stronger while raiding.
 
+**Erik the Red** (Expansive, Maritime; v3): **Greenland** (`TRAIT_GREEN_ISLAND`)
+- Effect: when he founds a city, tundra turns into grassland and snow into plains on the city tile and the 8 tiles around it. All land and sea units can cross ice.
+- In short: a king who makes his home in the far north that nobody wants. His settlers walk over the ice to the land the others gave up.
+
 ## Zululand
 
 **Civilization trait: Amabutho** (`TRAIT_AMABUTHO`)
@@ -725,3 +730,18 @@ A new civilization of v3.
 **Hattusili III** (Spiritual, Charismatic): **Treaty of Kadesh** (`TRAIT_TREATY_OF_KADESH`)
 - Effect: can sign defensive pacts without Military Tradition (the other side does not need it either). At the start of the game, turns on the game option Permanent Alliances for the whole game (a permanent alliance still needs its technology).
 - In short: a king who protects himself with treaties. Cover your back with pacts from early on, and let those friendships grow into permanent alliances.
+
+## Indonesia (new civilization)
+
+A new civilization of v3.
+
+- Unique unit: **Kris Swordsman** (replaces the swordsman; gets one random promotion after its first victory: Combat I, City Raider I, Medic I, Amphibious, March or Commando)
+- Unique building: **Candi** (replaces the monument; +25% great people birth rate, and never becomes obsolete)
+
+**Civilization trait: Nusantara** (`TRAIT_NUSANTARA`)
+- Effect: each coastal city can move one unit a turn to another coastal city of yours up to 10 tiles away (it works like the airlift of an airport). It reaches islands across shallow water, and with Astronomy also lands beyond the ocean. Starts near the sea.
+- In short: many islands, one country. Troops cross from one coastal city to another without a ship.
+
+**Gajah Mada** (Imperialistic, Maritime): **Spice Islands** (`TRAIT_SPICE_ISLANDS`)
+- Effect: Nutmeg, Cloves and Cinnamon, resources that only Indonesia can see (+1 happiness each), appear in the forests and jungles of the tropics. They need Calendar and a plantation. In addition, the first three cities founded on another landmass than the capital, or on the coast at least 10 tiles from the capital, produce 2 of these resources, one kind each.
+- In short: a minister who gathers spices from island to island. What is left over is something the others can get only by trading with you.

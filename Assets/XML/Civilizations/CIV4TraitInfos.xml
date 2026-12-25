@@ -4332,6 +4332,8 @@
 			<Conquest>
 				<bLearnUniqueUnits>1</bLearnUniqueUnits>
 				<bLearnUniqueBuildings>1</bLearnUniqueBuildings>
+				<bLearnFromVassals>1</bLearnFromVassals>
+				<bStackUniques>1</bStackUniques>
 			</Conquest>
 		</TraitInfo>
 		<TraitInfo>
@@ -6594,6 +6596,74 @@
 				<bUnitsWrapX>1</bUnitsWrapX>
 				<bUnitsWrapY>1</bUnitsWrapY>
 			</MapWrap>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_NUSANTARA</Type>
+			<Description>TXT_KEY_TRAIT_NUSANTARA</Description>
+			<ShortDescription>TXT_KEY_TRAIT_NUSANTARA_SHORT</ShortDescription>
+			<BuildingEffects>
+				<iAirlift>1</iAirlift>
+				<iAirliftRange>10</iAirliftRange>
+				<bAirliftCoastalOnly>1</bAirliftCoastalOnly>
+				<bAirliftNoOcean>1</bAirliftNoOcean>
+				<AirliftOceanTech>TECH_ASTRONOMY</AirliftOceanTech>
+			</BuildingEffects>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_SPICE_ISLANDS</Type>
+			<Description>TXT_KEY_TRAIT_SPICE_ISLANDS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_SPICE_ISLANDS_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_SPICE_ISLANDS_HELP</Help>
+			<StartBias>
+				<BonusBiases>
+					<StartBiasBonus>
+						<BonusType>BONUS_NUTMEG</BonusType>
+						<iStartBias>50</iStartBias>
+					</StartBiasBonus>
+					<StartBiasBonus>
+						<BonusType>BONUS_CLOVES</BonusType>
+						<iStartBias>50</iStartBias>
+					</StartBiasBonus>
+					<StartBiasBonus>
+						<BonusType>BONUS_CINNAMON</BonusType>
+						<iStartBias>50</iStartBias>
+					</StartBiasBonus>
+				</BonusBiases>
+			</StartBias>
+			<PyOnCityFounded>grantNextBonus(pPlayer, eTrait, pCity, ['BONUS_NUTMEG', 'BONUS_CLOVES', 'BONUS_CINNAMON'], 2, 10)</PyOnCityFounded>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_GREEN_ISLAND</Type>
+			<Description>TXT_KEY_TRAIT_GREEN_ISLAND</Description>
+			<ShortDescription>TXT_KEY_TRAIT_GREEN_ISLAND_SHORT</ShortDescription>
+			<CityFoundedTerrains>
+				<iRange>1</iRange>
+				<CityFoundedTerrain>
+					<TerrainType>TERRAIN_TUNDRA</TerrainType>
+					<NewTerrainType>TERRAIN_GRASS</NewTerrainType>
+				</CityFoundedTerrain>
+				<CityFoundedTerrain>
+					<TerrainType>TERRAIN_SNOW</TerrainType>
+					<NewTerrainType>TERRAIN_PLAINS</NewTerrainType>
+				</CityFoundedTerrain>
+			</CityFoundedTerrains>
+			<!-- all the units walk and sail over the ice -->
+			<FreePromotionSets>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_DRIFT_ICE</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+					<bFreePromotionNoUnitCombat>1</bFreePromotionNoUnitCombat>
+					<FreePromotionDomains>
+						<DomainType>DOMAIN_LAND</DomainType>
+						<DomainType>DOMAIN_SEA</DomainType>
+					</FreePromotionDomains>
+				</FreePromotionSet>
+			</FreePromotionSets>
 		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>
