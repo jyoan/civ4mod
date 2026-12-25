@@ -518,6 +518,13 @@ public:
 	int getCityEffectHealth() const;	// iHealth
 	int getCityEffectFreeSpecialist() const;	// iFreeSpecialist
 	int getCityEffectTradeRoutes() const;	// iTradeRoutes
+	// MultipleMasters and CapitalBuildingEffects of the traits of the owner (added by Trait Workshop, CvMultipleMasters.cpp)
+	int getCapitalBuildingSpecialists() const;
+	int getCapitalBuildingHappiness() const;
+	int getCapitalBuildingHealth() const;
+	int getMasterAndCapitalHappiness() const;
+	int getMasterAndCapitalHealth() const;
+	int getMasterTradeYield(YieldTypes eIndex) const;
 	int getCityEffectYield(YieldTypes eIndex) const;	// YieldChanges
 	int getCityEffectCommerce(CommerceTypes eIndex) const;	// CommerceChanges
 	int getPopulationYield(YieldTypes eIndex) const;	// PopulationYieldPercents

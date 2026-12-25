@@ -333,6 +333,43 @@ This node keeps the vassals of the player from leaving by themselves. Write it i
 </VassalLoyalty>
 ```
 
+### TraitInfo/MultipleMasters (v3)
+
+With this node the player can be the vassal of several civilizations at the same time. Write it in a trait of the vassal. The node itself turns the effect on, and every tag in it is optional. A human player also needs `bHumanCanBeVassal` to become the vassal of an AI.
+
+| Tag | Meaning |
+|---|---|
+| `iMaxMasters` | The most masters at the same time. The default is -1, no limit. |
+| `TechType` | With this technology the player can become a vassal even if the master does not know Feudalism. Without the tag it is as in the base game. |
+| `iTradeCommercePercent` | The capital gets this percent of the commerce that each master has from its foreign trade routes. The master loses nothing. |
+| `bNoUnhappiness` | No unhappiness from being a vassal. |
+| `iHappiness`, `iHealth` | Happiness and health in every city for each master (0 or more). |
+| `iMaxBonusMasters` | The most masters that count for the commerce, happiness and health. The default is -1, no limit. For the commerce the masters with the most trade count first. |
+
+- The vassal stays out of a war between its masters and remains the vassal of both. It also stays out of wars with the other vassals of its masters.
+- It joins every other war of a master, as in the base game. The other masters are not drawn into that war.
+- When someone declares war on the vassal, all masters join. When it refuses a tribute and is at war with one master, the other masters join on its side.
+- When one master makes peace, the war goes on while another master still fights. A war that no master fights any more ends.
+- The player cannot become the vassal of a civilization that is at war with one of its masters until that war is over.
+- The node does not cover capitulation. A civilization that has capitulated cannot take a second master.
+- A master cannot declare war on its own vassal, so more masters also mean fewer possible attackers. If that is too strong, write `iMaxMasters` or `iMaxBonusMasters`.
+- More masters also demand more tributes. `iTributeDemandTurns` makes them rarer (the interval is shared by all masters).
+- **AI:** an AI with this trait offers to become a vassal to every civilization that is at least as strong as itself and that it does not dislike, however far away. `VassalRefuseAttitudeThreshold` of the leader sets the attitude.
+- The text shows a line for each tag.
+- Python: `CvTraitInfo.isMultipleMasters()`, `getMaxMasters()`, `getMastersTech()`, `getMasterTradePercent()`, `isNoMasterUnhappiness()`, `getMasterHappiness()`, `getMasterHealth()`, `getMaxBonusMasters()`, `CyTeam.isMultipleMasters()`, `getNumMasters()`, `getMaxMasters()`, `canTakeMaster(eMaster)`, `isVassalNeutral(eTeam)`, `CyPlayer.getMasterHappiness()`, `getMasterHealth()`, `getMasterTradeCommerce()`.
+
+```xml
+<bHumanCanBeVassal>1</bHumanCanBeVassal>
+<MultipleMasters>
+	<TechType>TECH_WRITING</TechType>
+	<iTradeCommercePercent>25</iTradeCommercePercent>
+	<bNoUnhappiness>1</bNoUnhappiness>
+	<iHappiness>1</iHappiness>
+	<iHealth>1</iHealth>
+	<iMaxBonusMasters>3</iMaxBonusMasters>
+</MultipleMasters>
+```
+
 ### TraitInfo/Submission (v3)
 
 This node changes when an AI capitulates. In the base game an AI capitulates only during a war. In peace its attitude decides whether it becomes a vassal.

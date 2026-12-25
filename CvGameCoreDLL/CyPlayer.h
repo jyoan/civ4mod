@@ -534,6 +534,9 @@ public:
 	bool canDeclareIndependenceWar();	// added by Trait Workshop (FoundingOverlord)
 	int getTributeDemandTurns();	// added by Trait Workshop (iTributeDemandTurns)
 	bool isTributeDemandWaiting();	// added by Trait Workshop (iTributeDemandTurns)
+	int getMasterHappiness();	// added by Trait Workshop (MultipleMasters)
+	int getMasterHealth();	// added by Trait Workshop (MultipleMasters)
+	int getMasterTradeCommerce();	// added by Trait Workshop (MultipleMasters)
 	int getBuildingClassExtraCommerce(int /*BuildingClassTypes*/ eBuildingClass, int /*CommerceTypes*/ eCommerce);
 	void updateConditionalTraits();
 	int getNumUnitsKilled();

@@ -517,6 +517,13 @@ public:
 	int getTributeDemandTurns() const;			// Exposed to Python: scaled by the game speed
 	bool isTributeDemandWaiting() const;		// Exposed to Python
 	void setTributeDemanded();
+	// MultipleMasters and CapitalBuildingEffects of the traits (added by Trait Workshop, CvMultipleMasters.cpp)
+	bool isNoMasterUnhappiness() const;
+	int getMasterHappiness() const;				// Exposed to Python
+	int getMasterHealth() const;				// Exposed to Python
+	int getMasterTradeCommerce() const;			// Exposed to Python
+	void updateMasterEffects();
+	void updateCapitalBuildingEffects(BuildingClassTypes eBuildingClass);
 	// iNonAggressionTurns and ProvokeWar of the traits (added by Trait Workshop, CvWarDiplomacy.cpp)
 	int getNonAggressionTurns(PlayerTypes ePlayer) const;	// Exposed to Python: of a pact made now, scaled by the game speed
 	bool canSignNonAggression(PlayerTypes ePlayer) const;

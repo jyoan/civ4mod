@@ -3368,6 +3368,7 @@ int CvCityAI::AI_buildingValueThreshold(BuildingTypes eBuilding, int iFocusFlags
 				iValue += (-(kBuilding.getNukeModifier()) / ((iHasMetCount > 0) ? 10 : 20));
 
 				iValue += (kBuilding.getFreeSpecialist() * 16);
+				iValue += AI_capitalBuildingValue(eBuilding);	// CapitalBuildingEffects of the traits (added by Trait Workshop)
 				iValue += (kBuilding.getAreaFreeSpecialist() * iNumCitiesInArea * 12);
 				iValue += (kBuilding.getGlobalFreeSpecialist() * iNumCities * 12);
 

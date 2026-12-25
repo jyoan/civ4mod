@@ -38,7 +38,7 @@ public:
 	void updatePowerHealth();
 	void updateCommerce();
 
-	bool canChangeWarPeace(TeamTypes eTeam, bool bAllowVassal = false) const;																			// Exposed to Python
+	bool canChangeWarPeace(TeamTypes eTeam, bool bAllowVassal = false, bool bIgnoreMasters = false) const;	// Exposed to Python. bIgnoreMasters added by Trait Workshop: a new vassal agreement of a vassal (canJoinMasterWar)
 	bool canDeclareIndependenceWar(TeamTypes eMaster) const;	// added by Trait Workshop: FoundingOverlord of the traits
 	DllExport bool canDeclareWar(TeamTypes eTeam) const;																// Exposed to Python
 	DllExport void declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan);										// Exposed to Python
@@ -71,6 +71,20 @@ public:
 	bool isAVassal() const;																							// Exposed to Python
 	bool canVassalRevolt(TeamTypes eMaster) const;
 	bool isVassalNoIndependence(TeamTypes eMaster) const;	// Exposed to Python: VassalLoyalty of the traits of eMaster (added by Trait Workshop, CvSplitEmpire.cpp)
+	// MultipleMasters of the traits (added by Trait Workshop, CvMultipleMasters.cpp)
+	bool isMultipleMasters() const;		// Exposed to Python
+	int getNumMasters() const;			// Exposed to Python
+	int getMaxMasters() const;			// Exposed to Python: -1 for no limit, 1 as in BtS
+	bool canTakeMaster(TeamTypes eMaster) const;	// Exposed to Python: for TRADE_VASSAL
+	bool isVassalByOwnTech() const;
+	bool isVassalNeutral(TeamTypes eTeam) const;	// Exposed to Python
+	bool isMasterAtWar(TeamTypes eEnemy) const;
+	bool canJoinMasterWar(TeamTypes eEnemy) const;
+	void declareWarOfMaster(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan);
+	void spreadWarToVassals(TeamTypes eLoopTeam, TeamTypes eTeam, bool bNewDiplo);
+	void spreadPeaceToVassals(TeamTypes eLoopTeam, TeamTypes eTeam, bool bBumpUnits);
+	void shareWarWithMaster(TeamTypes eLoopTeam, TeamTypes eMaster, bool bCapitulated);
+	void leaveMasterWars();
 	// Submission of the traits (added by Trait Workshop, CvWarDiplomacy.cpp)
 	bool isSubmissionBeforeWar() const;	// Exposed to Python
 	int getSubmissionPowerModifier() const;

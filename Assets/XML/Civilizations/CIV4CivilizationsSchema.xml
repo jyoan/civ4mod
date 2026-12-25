@@ -504,6 +504,15 @@
 	<ElementType name="iPillageGoldModifier" content="textOnly" dt:type="int"/>
 	<!-- Trait tags: Capital (the effects in the capital only: CityEffects with CityCondition/bCapital) -->
 	<ElementType name="iCapitalBuildingProductionModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="CapitalBuildingEffect" content="eltOnly">
+		<element type="BuildingClassType"/>
+		<element type="iFreeSpecialist" minOccurs="0"/>
+		<element type="iHappiness" minOccurs="0"/>
+		<element type="iHealth" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="CapitalBuildingEffects" content="eltOnly">
+		<element type="CapitalBuildingEffect" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<!-- Trait tags: Terrain, features, rivers and improvements -->
 	<ElementType name="TerrainYieldChange" content="eltOnly">
 		<element type="TerrainType"/>
@@ -1611,6 +1620,19 @@
 		<element type="bNoIndependence" minOccurs="0"/>
 		<element type="iAttitude" minOccurs="0"/>
 	</ElementType>
+	<ElementType name="iMaxMasters" content="textOnly" dt:type="int"/>
+	<ElementType name="iTradeCommercePercent" content="textOnly" dt:type="int"/>
+	<ElementType name="bNoUnhappiness" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iMaxBonusMasters" content="textOnly" dt:type="int"/>
+	<ElementType name="MultipleMasters" content="eltOnly">
+		<element type="iMaxMasters" minOccurs="0"/>
+		<element type="TechType" minOccurs="0"/>
+		<element type="iTradeCommercePercent" minOccurs="0"/>
+		<element type="bNoUnhappiness" minOccurs="0"/>
+		<element type="iHappiness" minOccurs="0"/>
+		<element type="iHealth" minOccurs="0"/>
+		<element type="iMaxBonusMasters" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="bBeforeWar" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iPowerModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="Submission" content="eltOnly">
@@ -2174,6 +2196,7 @@
 		<element type="iPillageGoldModifier" minOccurs="0"/>
 		<!-- Capital -->
 		<element type="iCapitalBuildingProductionModifier" minOccurs="0"/>
+		<element type="CapitalBuildingEffects" minOccurs="0"/>
 		<!-- Terrain, features, rivers and improvements -->
 		<element type="TerrainYieldChanges" minOccurs="0"/>
 		<element type="TerrainYieldChangesPerEra" minOccurs="0"/>
@@ -2367,6 +2390,7 @@
 		<element type="PersonalUnion" minOccurs="0"/>
 		<element type="SplitEmpire" minOccurs="0"/>
 		<element type="VassalLoyalty" minOccurs="0"/>
+		<element type="MultipleMasters" minOccurs="0"/>
 		<element type="Submission" minOccurs="0"/>
 		<element type="iTributeDemandTurns" minOccurs="0"/>
 		<element type="iNonAggressionTurns" minOccurs="0"/>

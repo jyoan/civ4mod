@@ -297,6 +297,33 @@
 </ImprovementSpecialistThresholds>
 ```
 
+### TraitInfo/CapitalBuildingEffects（v3）
+
+首都以外の都市にある建造物 1 つごとに、首都が効果を得るリストです。
+
+| `CapitalBuildingEffect` のタグ | 意味 |
+|---|---|
+| `BuildingClassType` | 数える建造物のクラス（必須）。固有建造物も同じクラスとして数える。 |
+| `iFreeSpecialist` | 首都の無償の専門家（0 以上）。 |
+| `iHappiness`、`iHealth` | 首都の幸福と衛生（0 以上）。 |
+
+- 首都にある建造物と、陳腐化した建造物は数えません。
+- 遷都すると、効果は新しい首都に移ります。
+- **AI:** 首都以外の都市で、その建造物を優先して建てます。
+- 説明文に、項目ごとに 1 行出ます。
+- Python: `CvTraitInfo.getNumCapitalBuildingEffects()`・`getCapitalBuildingEffectClass(i)`・`getCapitalBuildingEffectSpecialist(i)`・`getCapitalBuildingEffectHappiness(i)`・`getCapitalBuildingEffectHealth(i)`。
+
+```xml
+<CapitalBuildingEffects>
+	<CapitalBuildingEffect>
+		<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
+		<iFreeSpecialist>1</iFreeSpecialist>
+		<iHappiness>1</iHappiness>
+		<iHealth>1</iHealth>
+	</CapitalBuildingEffect>
+</CapitalBuildingEffects>
+```
+
 ### TraitInfo/GreatPeopleClassRateModifiers
 
 - 値: `<GreatPeopleClassRateModifier>`（`<UnitClassType>` と `<iGreatPeopleRateModifier>`）のリスト。

@@ -751,6 +751,32 @@ bool CyTeam::isVassalNoIndependence(int /*TeamTypes*/ eMaster)
 	return m_pTeam ? m_pTeam->isVassalNoIndependence((TeamTypes)eMaster) : false;
 }
 
+// MultipleMasters of the traits (added by Trait Workshop)
+bool CyTeam::isMultipleMasters()
+{
+	return m_pTeam ? m_pTeam->isMultipleMasters() : false;
+}
+
+int CyTeam::getNumMasters()
+{
+	return m_pTeam ? m_pTeam->getNumMasters() : 0;
+}
+
+int CyTeam::getMaxMasters()
+{
+	return m_pTeam ? m_pTeam->getMaxMasters() : 1;
+}
+
+bool CyTeam::canTakeMaster(int /*TeamTypes*/ eMaster)
+{
+	return m_pTeam ? m_pTeam->canTakeMaster((TeamTypes)eMaster) : false;
+}
+
+bool CyTeam::isVassalNeutral(int /*TeamTypes*/ eTeam)
+{
+	return m_pTeam ? m_pTeam->isVassalNeutral((TeamTypes)eTeam) : false;
+}
+
 void CyTeam::freeVassal(int /*TeamTypes*/ eIndex)				 
 {
 	if (m_pTeam)

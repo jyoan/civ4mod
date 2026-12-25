@@ -4296,4 +4296,58 @@
 		<Spanish>Test Civic (Technologies of Friends)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#21451;&#22909;&#22269;&#12398;&#25216;&#34899;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_MULTIPLE_MASTERS</Tag>
+		<English>Test Trait (Several Masters)</English>
+		<French>Test Trait (Several Masters)</French>
+		<German>Test Trait (Several Masters)</German>
+		<Italian>Test Trait (Several Masters)</Italian>
+		<Spanish>Test Trait (Several Masters)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#35079;&#25968;&#12398;&#23447;&#20027;&#22269;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_MULTIPLE_MASTERS_SHORT</Tag>
+		<English>Masters</English>
+		<French>Masters</French>
+		<German>Masters</German>
+		<Italian>Masters</Italian>
+		<Spanish>Masters</Spanish>
+		<Japanese>&#23447;&#20027;&#22269;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_MULTIPLE_MASTERS</Tag>
+		<English>Test Civic (Several Masters)</English>
+		<French>Test Civic (Several Masters)</French>
+		<German>Test Civic (Several Masters)</German>
+		<Italian>Test Civic (Several Masters)</Italian>
+		<Spanish>Test Civic (Several Masters)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#35079;&#25968;&#12398;&#23447;&#20027;&#22269;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_CAPITAL_BUILDING</Tag>
+		<English>Test Trait (Buildings for the Capital)</English>
+		<French>Test Trait (Buildings for the Capital)</French>
+		<German>Test Trait (Buildings for the Capital)</German>
+		<Italian>Test Trait (Buildings for the Capital)</Italian>
+		<Spanish>Test Trait (Buildings for the Capital)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#39318;&#37117;&#12408;&#12398;&#24314;&#36896;&#29289;&#12398;&#21177;&#26524;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_CAPITAL_BUILDING_SHORT</Tag>
+		<English>Capital</English>
+		<French>Capital</French>
+		<German>Capital</German>
+		<Italian>Capital</Italian>
+		<Spanish>Capital</Spanish>
+		<Japanese>&#39318;&#37117;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_CAPITAL_BUILDING</Tag>
+		<English>Test Civic (Buildings for the Capital)</English>
+		<French>Test Civic (Buildings for the Capital)</French>
+		<German>Test Civic (Buildings for the Capital)</German>
+		<Italian>Test Civic (Buildings for the Capital)</Italian>
+		<Spanish>Test Civic (Buildings for the Capital)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#39318;&#37117;&#12408;&#12398;&#24314;&#36896;&#29289;&#12398;&#21177;&#26524;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

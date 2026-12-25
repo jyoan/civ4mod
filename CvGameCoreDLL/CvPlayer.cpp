@@ -4317,6 +4317,12 @@ bool CvPlayer::canTradeWith(PlayerTypes eWhoTo) const
 		return true;
 	}
 
+	// MultipleMasters/TechType of the traits (added by Trait Workshop)
+	if (GET_TEAM(getTeam()).isVassalByOwnTech() || GET_TEAM(GET_PLAYER(eWhoTo).getTeam()).isVassalByOwnTech())
+	{
+		return true;
+	}
+
 	// iNonAggressionTurns and Marriage of the traits (added by Trait Workshop)
 	if (canSignNonAggression(eWhoTo) || canMarry(eWhoTo))
 	{
@@ -4467,9 +4473,11 @@ bool CvPlayer::canTradeItem(PlayerTypes eWhoTo, TradeData item, bool bTestDenial
 		{
 			CvTeam& kVassalTeam = GET_TEAM(getTeam());
 			CvTeam& kMasterTeam = GET_TEAM(GET_PLAYER(eWhoTo).getTeam());
-			if (kMasterTeam.isVassalStateTrading()) // the master must possess the tech
+			// the master must possess the tech, or the vassal the one of MultipleMasters of the traits, which also allows several masters
+			// (changed by Trait Workshop)
+			if (kMasterTeam.isVassalStateTrading() || (item.m_eItemType == TRADE_VASSAL && kVassalTeam.isVassalByOwnTech()))
 			{
-				if (!kVassalTeam.isAVassal() && !kMasterTeam.isAVassal() && getTeam() != GET_PLAYER(eWhoTo).getTeam())
+				if ((!kVassalTeam.isAVassal() || (item.m_eItemType == TRADE_VASSAL && kVassalTeam.canTakeMaster(kMasterTeam.getID()))) && !kMasterTeam.isAVassal() && getTeam() != GET_PLAYER(eWhoTo).getTeam())
 				{
 					// also in peace with Submission/bBeforeWar of the traits of the master (changed by Trait Workshop)
 					if ((kMasterTeam.isAtWar(getTeam()) || item.m_iData == 1 || kMasterTeam.isSubmissionBeforeWar()) && item.m_eItemType == TRADE_SURRENDER)
@@ -10076,6 +10084,7 @@ void CvPlayer::setCapitalCity(CvCity* pNewCapitalCity)
 		// CityCondition/bCapital and bOverseas of the CityEffects of the traits (added by Trait Workshop): every city, as a new capital
 		// in another region changes which cities are overseas
 		updateCityEffects();
+		updateMasterEffects();	// MultipleMasters and CapitalBuildingEffects of the traits (added by Trait Workshop)
 	}
 }
 
@@ -12045,6 +12054,7 @@ void CvPlayer::changeBuildingClassCount(BuildingClassTypes eIndex, int iChange)
 	FAssertMsg(eIndex < GC.getNumBuildingClassInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
 	m_paiBuildingClassCount[eIndex] = (m_paiBuildingClassCount[eIndex] + iChange);
 	FAssert(getBuildingClassCount(eIndex) >= 0);
+	updateCapitalBuildingEffects(eIndex);	// CapitalBuildingEffects of the traits (added by Trait Workshop)
 }
 
 

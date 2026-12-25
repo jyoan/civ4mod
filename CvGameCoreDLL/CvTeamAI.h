@@ -84,6 +84,7 @@ public:
 
 	int AI_surrenderTradeVal(TeamTypes eTeam) const;
 	DenialTypes AI_surrenderTrade(TeamTypes eTeam, int iPowerMultiplier = 100, bool bSubmission = false) const;	// bSubmission: in peace, Submission of the traits (added by Trait Workshop)
+	DenialTypes AI_multipleMastersTrade(TeamTypes eMaster) const;	// added by Trait Workshop: MultipleMasters of the traits (CvMultipleMasters.cpp)
 
 	int AI_makePeaceTradeVal(TeamTypes ePeaceTeam, TeamTypes eTeam) const;
 	DenialTypes AI_makePeaceTrade(TeamTypes ePeaceTeam, TeamTypes eTeam) const;

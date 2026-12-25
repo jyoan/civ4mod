@@ -3650,6 +3650,22 @@ bool CyPlayer::isTributeDemandWaiting()
 	return m_pPlayer ? m_pPlayer->isTributeDemandWaiting() : false;
 }
 
+// MultipleMasters of the traits (added by Trait Workshop)
+int CyPlayer::getMasterHappiness()
+{
+	return m_pPlayer ? m_pPlayer->getMasterHappiness() : 0;
+}
+
+int CyPlayer::getMasterHealth()
+{
+	return m_pPlayer ? m_pPlayer->getMasterHealth() : 0;
+}
+
+int CyPlayer::getMasterTradeCommerce()
+{
+	return m_pPlayer ? m_pPlayer->getMasterTradeCommerce() : 0;
+}
+
 
 // ExplorationRewards of the traits (added by Trait Workshop)
 int CyPlayer::getExploredPlotCount(int /*ExplorePlotTypes*/ eExplorePlot)

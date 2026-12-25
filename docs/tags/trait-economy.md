@@ -570,3 +570,15 @@
 - 都市の商業の内訳の行は「近隣の都市（志向）」（`TXT_KEY_MISC_HELP_NEARBY_CITY_COMMERCE`）。
 - 説明文 `TXT_KEY_TRAIT_CITY_NEARBY_CITY_COMMERCE`（行末に条件。「（全都市で）」など。v2 で `TXT_KEY_TRAIT_NEARBY_CITY_COMMERCE`・`_CAPITAL` から替えた）。XML の値だけを使う。
 - Python: なし（v2 で `CvTraitInfo.getNearbyCityRange()`・`getNearbyCityCommerce(i)`・`isNearbyCityDoubleInCapital()` を削除。項目の数は `getNumCityEffects()`）
+
+## `TraitInfo/CapitalBuildingEffects`（`CapitalBuildingEffect`）
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-25（ゲーム内は未確認）。首都以外の都市にある `BuildingClassType` の建造物 1 つごとに、首都が無償の専門家 `iFreeSpecialist`・幸福 `iHappiness`・衛生 `iHealth`（どれも 0 以上）を得る。コードは `CvMultipleMasters.cpp`。使う指導者（`civ-design`）: 尚真王。
+- 固有建造物も同じクラスとして数える。陳腐化した建造物と、首都の建造物は数えない（`CvPlayer::getBuildingClassCount`）。
+- 計算のたびに現在の首都を見るので、遷都すると新しい首都に移る。建造物の数が変わると、首都の市民の配置をやり直す（`CvPlayer::updateCapitalBuildingEffects`）。
+- 建物クラスは志向のあとに読み込まれるので、`readPass3` で番号に変える。
+- AI: 首都以外の都市で、その建造物の価値に、専門家 16・幸福 8・衛生 4 ずつを足す（`CvCityAI::AI_capitalBuildingValue`）。
+- 説明文: `TXT_KEY_TRAIT_CAPITAL_BUILDING`・`_SPECIALIST`。都市の画面の内訳は `TXT_KEY_HAPPY_CAPITAL_BUILDINGS`・`TXT_KEY_MISC_GOOD_HEALTH_FROM_CAPITAL_BUILDINGS`
+- Python: `CvTraitInfo.getNumCapitalBuildingEffects()`・`getCapitalBuildingEffectClass(i)`・`getCapitalBuildingEffectSpecialist(i)`・`getCapitalBuildingEffectHappiness(i)`・`getCapitalBuildingEffectHealth(i)`
+- 検証: `TRAIT_TEST_CAPITAL_BUILDING`

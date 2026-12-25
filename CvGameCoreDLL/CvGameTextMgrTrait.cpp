@@ -186,6 +186,63 @@ static void appendVassalLoyaltyLines(CvWStringBuffer& szHelpString, const CvTrai
 	appendTraitValueLine(szHelpString, bAll ? "TXT_KEY_TRAIT_VASSAL_ATTITUDE" : "TXT_KEY_TRAIT_COLONY_ATTITUDE", kTrait.getVassalLoyaltyAttitude());
 }
 
+// MultipleMasters (added by Trait Workshop): the masters at the same time, then what each of them gives
+static void appendMultipleMastersLines(CvWStringBuffer& szHelpString, const CvTraitInfo& kTrait)
+{
+	CvWString szIndent = L"  ";
+
+	if (!kTrait.isMultipleMasters())
+	{
+		return;
+	}
+
+	appendTraitLine(szHelpString, (kTrait.getMaxMasters() < 0) ? gDLL->getText("TXT_KEY_TRAIT_MASTERS_ANY") : gDLL->getText("TXT_KEY_TRAIT_MASTERS_LIMIT", kTrait.getMaxMasters()));
+	appendTraitLine(szHelpString, szIndent + gDLL->getText("TXT_KEY_TRAIT_MASTERS_NEUTRAL"));
+	if (kTrait.getMastersTech() != NO_TECH)
+	{
+		appendTraitLine(szHelpString, szIndent + gDLL->getText("TXT_KEY_TRAIT_MASTERS_TECH", getLinkText(GC.getTechInfo((TechTypes)kTrait.getMastersTech()).getDescription()).GetCString()));
+	}
+	if (kTrait.isNoMasterUnhappiness())
+	{
+		appendTraitLine(szHelpString, szIndent + gDLL->getText("TXT_KEY_TRAIT_MASTERS_NO_UNHAPPINESS"));
+	}
+	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_MASTERS_HAPPINESS", kTrait.getMasterHappiness());
+	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_MASTERS_HEALTH", kTrait.getMasterHealth());
+	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_MASTERS_TRADE", kTrait.getMasterTradePercent());
+	if (kTrait.getMaxBonusMasters() >= 0)
+	{
+		appendTraitLine(szHelpString, szIndent + gDLL->getText("TXT_KEY_TRAIT_MASTERS_MAX_BONUS", kTrait.getMaxBonusMasters()));
+	}
+}
+
+// CapitalBuildingEffects (added by Trait Workshop): "Each Castle in another city gives the capital: +1 free specialist, ..."
+static void appendCapitalBuildingLines(CvWStringBuffer& szHelpString, const CvTraitInfo& kTrait)
+{
+	int iI;
+
+	for (iI = 0; iI < kTrait.getNumCapitalBuildingEffects(); iI++)
+	{
+		const CapitalBuildingEffect& kEffect = kTrait.getCapitalBuildingEffect(iI);
+		CvWString szBuilding = getLinkText(GC.getBuildingClassInfo((BuildingClassTypes)kEffect.iBuildingClass).getDescription());
+		CvWString szEffects;
+
+		if (kEffect.iFreeSpecialist != 0)
+		{
+			szEffects = gDLL->getText("TXT_KEY_TRAIT_CAPITAL_BUILDING_SPECIALIST", kEffect.iFreeSpecialist);
+		}
+		if (kEffect.iHappiness != 0)
+		{
+			szEffects += (szEffects.empty() ? L"" : L", ") + CvWString::format(L"%+d%c", kEffect.iHappiness, gDLL->getSymbolID(HAPPY_CHAR));
+		}
+		if (kEffect.iHealth != 0)
+		{
+			szEffects += (szEffects.empty() ? L"" : L", ") + CvWString::format(L"%+d%c", kEffect.iHealth, gDLL->getSymbolID(HEALTHY_CHAR));
+		}
+
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_CAPITAL_BUILDING", szBuilding.GetCString(), szEffects.GetCString()));
+	}
+}
+
 // Submission (added by Trait Workshop): the capitulation of the AI
 static void appendSubmissionLines(CvWStringBuffer& szHelpString, const CvTraitInfo& kTrait)
 {
@@ -994,6 +1051,8 @@ void CvGameTextMgr::parseTraitTerritoryEffects(CvWStringBuffer& szHelpString, Tr
 	appendSplitEmpireLines(szHelpString, kTrait);
 	appendVassalLoyaltyLines(szHelpString, kTrait);
 	appendSubmissionLines(szHelpString, kTrait);	// added by Trait Workshop
+	appendMultipleMastersLines(szHelpString, kTrait);	// added by Trait Workshop
+	appendCapitalBuildingLines(szHelpString, kTrait);	// added by Trait Workshop
 
 	// iTributeDemandTurns (added by Trait Workshop)
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_TRIBUTE_DEMAND_TURNS", kTrait.getTributeDemandTurns());

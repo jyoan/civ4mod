@@ -338,6 +338,33 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 - Python: `CvTraitInfo.isVassalLoyaltyAll()`・`isVassalNoIndependence()`・`getVassalLoyaltyAttitude()`、`CyTeam.isVassalNoIndependence(eMaster)`
 - 検証: `TRAIT_TEST_VASSAL_LOYALTY`
 
+## `TraitInfo/MultipleMasters`（`iMaxMasters`・`TechType`・`iTradeCommercePercent`・`bNoUnhappiness`・`iHappiness`・`iHealth`・`iMaxBonusMasters`）
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-25（ゲーム内は未確認）。同時に複数の国の自発的な属国（`TRADE_VASSAL`）になれる。属国になる側の志向。コードは `CvMultipleMasters.cpp`。使う文明（`civ-design`）: 琉球。
+- 人間が AI の属国になるには、`bHumanCanBeVassal` も要る。
+- `iMaxMasters`: 宗主国の数の上限。-1（省略時）は制限なし。複数の志向では、いちばん緩いもの。
+- `TechType`: 自分がこの技術を持てば、宗主国が封建制（`bVassalStateTrading`）を知らなくても属国になれる（`CvTeam::isVassalByOwnTech`）。省略すると BtS と同じ。属国なしのゲームオプションと、決議の法 `bNoNewVassals` には従う。
+- 数の制限を外したのは取引の判定（`CvPlayer::canTradeItem`・`CvTeam::canTakeMaster`）。BtS の `CvTeam::m_abVassal` は、もとから宗主国ごとの配列なので、セーブに足したものはない。
+- 降伏（`TRADE_SURRENDER`）は、どこの属国でもないときだけ。降伏した属国は、2 か国目の属国になれない。
+- 戦争:
+  - 宗主国どうしの戦争と、宗主国とほかの宗主国の属国の戦争には加わらない。両方の属国のままでいる（`CvTeam::isVassalNeutral`）。
+  - それ以外の宗主国の戦争には、BtS と同じく加わる。ほかの宗主国は巻き込まない（`spreadWarToVassals`・`declareWarOfMaster`）。
+  - 自分が宣戦されたときと、貢物を断って宗主国と戦争になったときは、（残りの）宗主国が全部参戦する。防衛協定があっても、宗主国が自分の属国に宣戦することはない。
+  - 宗主国の 1 つが講和しても、ほかの宗主国が戦争中なら続ける。どの宗主国も戦っていない戦争は終わる（宗主国をやめたときも。`leaveMasterWars`）。
+  - 宗主国と戦争中の国の属国にはなれない（自分もその国と戦争中なので）。
+  - 自分の属国には宣戦できない（BtS）ので、宗主国が増えるほど攻められにくくなる。
+- `iTradeCommercePercent`: 各宗主国の都市が、ほかのチームの都市との交易路から得る商業の合計の N% を、首都の基本の商業に足す（`CvPlayer::getMasterTradeCommerce`）。宗主国の商業は減らない。首都の商業の補正（図書館など）が掛かる。ターンの始めと、宗主国・首都・志向が変わったときに数え直す。
+- `bNoUnhappiness`: 属国であることによる不満（`VASSAL_HAPPINESS`。宗主国 1 つにつき 1）をなくす。
+- `iHappiness`・`iHealth`（0 以上）: 宗主国 1 つにつき、全都市の幸福と衛生。
+- `iMaxBonusMasters`: 上の 3 つで数える宗主国の数の上限。-1（省略時）は制限なし。商業は、多い宗主国から数える。
+- AI:
+  - 持ち主の AI は、軍事力が自分以上で、最大の敵ではなく、態度が指導者の `VassalRefuseAttitudeThreshold` より良い相手なら、遠くても、すでにどこかの属国でも、属国になることを申し出る（`CvTeamAI::AI_multipleMastersTrade`・`AI_doDiplo`）。加わりたくない戦争をしている相手には申し出ない。
+  - 受ける側の AI の判断は BtS と同じ（`AI_vassalTrade`）。ほかの宗主国の戦争は数えない。
+- 説明文: `TXT_KEY_TRAIT_MASTERS_〜`。都市の画面の内訳は `TXT_KEY_HAPPY_MASTERS`・`TXT_KEY_MISC_GOOD_HEALTH_FROM_MASTERS`・`TXT_KEY_MISC_HELP_YIELD_TRAIT_MASTERS`
+- Python: `CvTraitInfo.isMultipleMasters()`・`getMaxMasters()`・`getMastersTech()`・`getMasterTradePercent()`・`isNoMasterUnhappiness()`・`getMasterHappiness()`・`getMasterHealth()`・`getMaxBonusMasters()`、`CyTeam.isMultipleMasters()`・`getNumMasters()`・`getMaxMasters()`・`canTakeMaster(eMaster)`・`isVassalNeutral(eTeam)`、`CyPlayer.getMasterHappiness()`・`getMasterHealth()`・`getMasterTradeCommerce()`
+- 検証: `TRAIT_TEST_MULTIPLE_MASTERS`
+
 ## `TraitInfo/Submission`（`bBeforeWar`・`iPowerModifier`）
 
 - ファイル: `CIV4TraitInfos.xml`

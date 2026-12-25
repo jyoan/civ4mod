@@ -80,9 +80,9 @@ A trait that forbids civics is written in the civics: [DisableTraits](improvemen
 | `SHIP_BLOCKADE_RANGE` | 3 | 1 to 10 | How far a ship blockades (tiles). |
 | `MAX_CITY_DEFENSE_DAMAGE` | 100 | 0 to 100 | The most of the defense of your cities that bombarding can take away (%). At 0 they cannot be bombarded. |
 | `CITY_DEFENSE_DAMAGE_HEAL_RATE` | 5 | 0 to 100 | How much of the bombarded defense of your cities comes back per turn (%). |
-| `GREAT_PEOPLE_THRESHOLD_INCREASE` | 50 | 0 to 1000 | How much each great person raises the points for the next one (%). What was added before the player had the trait stays. |
+| `GREAT_PEOPLE_THRESHOLD_INCREASE` | 50 | 0 to 1000 | How much each great person raises the points for the next one (%), your own share. The share of the team (+50%) is added on top, and this constant does not change it. What was added before the player had the trait stays. |
 | `GREAT_GENERALS_THRESHOLD` | 30 | 1 to 10000 | The base of the experience for a Great General, before the game speed and the rest. |
-| `GREAT_GENERALS_THRESHOLD_INCREASE` | 50 | 0 to 1000 | How much each Great General raises the experience for the next one (%). What was added before stays. |
+| `GREAT_GENERALS_THRESHOLD_INCREASE` | 50 | 0 to 1000 | How much each Great General raises the experience for the next one (%), your own share. The share of the team (+50%) is added on top, and this constant does not change it. What was added before stays. |
 | `GOLDEN_AGE_UNITS_MULTIPLIER` | 1 | 0 to 100 | How many more great people the next golden age needs. At 0 one is always enough. |
 | `FOOD_CONSUMPTION_PER_POPULATION` | 2 | 1 to 10 | The food that each citizen eats. |
 | `CITY_GROWTH_MULTIPLIER` | 2 | 0 to 100 | How much the food for the growth of a city rises for each population, before the game speed. In the base game a city needs 20 + 2 for each population. |
@@ -99,6 +99,7 @@ A trait that forbids civics is written in the civics: [DisableTraits](improvemen
 
 - The constants of battles work for the units of the player with the trait, wherever they are. `RIVER_ATTACK_MODIFIER` and `AMPHIB_ATTACK_MODIFIER` work only when such a unit attacks.
 - The constants of cities work for the cities of the player with the trait. The two for the defense of cities are the same whoever attacks.
+- In the base game each great person raises the points for the next one by 100% in all: 50% as your own share (`GREAT_PEOPLE_THRESHOLD_INCREASE`) and 50% as the share of the team. This node changes only your own share, so even an `iChange` of -50 still leaves +50%. Both are doubled from the 10th great person on and tripled from the 20th. It is the same for Great Generals (`GREAT_GENERALS_THRESHOLD_INCREASE`).
 - A name that is not in the table shows an "XML Error" when the game starts, and the entry is ignored.
 - **AI:** the same values work for the AI. It also uses them where it decides about citizens, city sites, hurried production, bombarding and so on.
 - The text shows a line for each constant, such as "Units in a city heal 50% per turn (normally 20%)".
