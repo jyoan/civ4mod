@@ -1696,6 +1696,8 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 	// A player with iMinCityRangeChange < 0 or NearbyCityCommerce of the traits packs its cities: more shared tiles and a
 	// shorter distance to the nearest city are accepted (added by Trait Workshop)
 	bool bDenseCities = !bStartingLoc && (getMinCityRange() < GC.getMIN_CITY_RANGE() || hasTraitFlag(&CvTraitInfo::isAnyNearbyCityCommerce));
+	// CityFoundedTerrains of the traits (added by Trait Workshop): the plots count as what they become, but not for the first city
+	bool bFoundedTerrains = !bStartingLoc && hasTraitFlag(&CvTraitInfo::isAnyCityFoundedTerrain);
 
 	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
 	
@@ -1846,7 +1848,7 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 			{
 				iBadTile += 2;
 			}
-			else if (!(pLoopPlot->isFreshWater()) && !(pLoopPlot->isHills()))
+			else if (!(pLoopPlot->isFreshWater()) && !(pLoopPlot->isHills()) && !(bFoundedTerrains && getFoundedTerrain(pPlot, pLoopPlot) != NO_TERRAIN))	// getFoundedTerrain added by Trait Workshop
 			{
 				if ((pLoopPlot->calculateBestNatureYield(YIELD_FOOD, getTeam()) == 0) || (pLoopPlot->calculateTotalBestNatureYield(getTeam()) <= 1))
 				{
@@ -2024,7 +2026,7 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 			for (int iYieldType = 0; iYieldType < NUM_YIELD_TYPES; ++iYieldType)
 			{
 				YieldTypes eYield = (YieldTypes)iYieldType;
-				aiYield[eYield] = pLoopPlot->getYield(eYield);
+				aiYield[eYield] = pLoopPlot->getYield(eYield) + (bFoundedTerrains ? AI_foundedTerrainYieldChange(pPlot, pLoopPlot, eYield) : 0);	// AI_foundedTerrainYieldChange added by Trait Workshop
 
 				if (iI == CITY_HOME_PLOT)
 				{

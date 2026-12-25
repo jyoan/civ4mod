@@ -2436,9 +2436,9 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 	bool bGrowBeforeFoodUnits = AI_isGrowBeforeFoodUnits(bAsync);	// added by Trait Workshop
 	iBestOriginalValue = 0;
 
-	for (iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
+	for (iI = 0; iI < GET_PLAYER(getOwnerINLINE()).getNumTrainableUnits(); iI++)	// changed by Trait Workshop: bStackUniques of the traits
 	{
-		eLoopUnit = ((UnitTypes)(GET_PLAYER(getOwnerINLINE()).getCivilizationUnit(iI)));
+		eLoopUnit = ((UnitTypes)(GET_PLAYER(getOwnerINLINE()).getTrainableUnit(iI)));
 
 		if (eLoopUnit != NO_UNIT)
 		{
@@ -2467,9 +2467,9 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 	iBestValue = 0;
 	eBestUnit = NO_UNIT;
 
-	for (iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
+	for (iI = 0; iI < GET_PLAYER(getOwnerINLINE()).getNumTrainableUnits(); iI++)	// changed by Trait Workshop: bStackUniques of the traits
 	{
-		eLoopUnit = ((UnitTypes)(GET_PLAYER(getOwnerINLINE()).getCivilizationUnit(iI)));
+		eLoopUnit = ((UnitTypes)(GET_PLAYER(getOwnerINLINE()).getTrainableUnit(iI)));
 
 		if (eLoopUnit != NO_UNIT)
 		{
@@ -2665,11 +2665,24 @@ BuildingTypes CvCityAI::AI_bestBuildingThreshold(int iFocusFlags, int iMaxTurns,
 		return eBestBuilding;
 	}
 
-	for (iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+	// changed by Trait Workshop: also the learned uniques of bStackUniques of the traits. iI stays the class of the building
+	int iNumConstructable = GET_PLAYER(getOwnerINLINE()).getNumConstructableBuildings();
+	for (int iConstructable = 0; iConstructable < iNumConstructable; iConstructable++)
 	{
+		iI = iConstructable;
+		if (iConstructable >= GC.getNumBuildingClassInfos())
+		{
+			eLoopBuilding = ((BuildingTypes)(GET_PLAYER(getOwnerINLINE()).getConstructableBuilding(iConstructable)));
+			if (eLoopBuilding == NO_BUILDING)
+			{
+				continue;
+			}
+			iI = GC.getBuildingInfo(eLoopBuilding).getBuildingClassType();
+		}
+
 		if (!(GET_PLAYER(getOwnerINLINE()).isBuildingClassMaxedOut(((BuildingClassTypes)iI), GC.getBuildingClassInfo((BuildingClassTypes)iI).getExtraPlayerInstances())))
 		{
-			eLoopBuilding = ((BuildingTypes)(GET_PLAYER(getOwnerINLINE()).getCivilizationBuilding(iI)));
+			eLoopBuilding = ((BuildingTypes)(GET_PLAYER(getOwnerINLINE()).getConstructableBuilding(iConstructable)));
 
 			if ((eLoopBuilding != NO_BUILDING) && (getNumBuilding(eLoopBuilding) < GC.getCITY_MAX_NUM_BUILDINGS())
 			&&  (!isProductionAutomated() || !(isWorldWonderClass((BuildingClassTypes)iI) || isNationalWonderClass((BuildingClassTypes)iI))))

@@ -192,6 +192,8 @@ XML の Python の式（志向・建物・昇進・技術・社会制度・ユ�
 | `addBuilding(pCity, 'BUILDINGCLASS_X')` | 持ち主の文明のその建物を与える。 |
 | `addCulture(pCity, iCulture)` | 持ち主の文化（文化範囲のタイルにも）。 |
 | `addPromotion(pUnit, 'PROMOTION_X')` | 昇進を与える。 |
+| `addRandomPromotion(pUnit, ['PROMOTION_X', 'PROMOTION_Y'])`（v3） | 一覧のうち、まだ持っていない昇進を 1 つランダムに与え、持ち主にメッセージを出す。 |
+| `grantNextBonus(pPlayer, eTrait, pCity, ['BONUS_X', 'BONUS_Y'], iNum, iMinCoastalDistance)`（v3） | `PyOnCityFounded` 用。首都と別の陸地の都市か、首都から `iMinCoastalDistance` タイル以上離れた沿岸の都市（0 なら別の陸地だけ）が、一覧の次の資源を `iNum` 個出すようになる。技術も施設も要らない。資源ごとに 1 ゲームに 1 回で、志向のカウンターを使う。 |
 | `healUnit(pUnit, iPercent)` | 最大体力のこの割合だけ回復する。 |
 | `gainExperience(pUnit, iExperience)` | ユニットの経験値 +N。戦闘の経験値ではないので、経験値の補正・大将軍ポイント・上限なし。 |
 | `keepExperienceOnUpgrade(pUnit)` | ユニットを、自分と同じ種類の大将軍が合流したユニットとして扱う。元のゲームはアップグレードのとき、大将軍が合流していないユニットの経験値を `MAX_EXPERIENCE_AFTER_UPGRADE`（10）で切り捨てるが、このユニットは切り捨てられない（アップグレードした後も同じ）。大将軍が合流したユニットと同じく、倒されると「将軍が戦死」のメッセージが出て、戦闘の演出と守るユニットの選択（同じ強さなら合流したユニットが後）も変わる。大将軍の昇進（`PROMOTION_LEADER`）は付けない（必要ならユニットの `FreePromotions` で付ける。元のゲームのその昇進は `iUpgradeDiscount` 100 で、アップグレードが無料になる）。ユニットの `PyOnCreated` から使う。 |

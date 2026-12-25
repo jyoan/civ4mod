@@ -1966,6 +1966,119 @@ void CvCity::processBonusPresence(BonusTypes eBonus, int iChange)
 	}
 }
 
+// The city has the building of the class: the one of the owner, or one of the uniques beside it (bStackUniques of the traits)
+bool CvCity::hasBuildingOfClass(BuildingClassTypes eBuildingClass) const
+{
+	CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	BuildingTypes eLoopBuilding = (BuildingTypes)kOwner.getCivilizationBuilding(eBuildingClass);
+	int iI;
+
+	if (eLoopBuilding != NO_BUILDING && getNumBuilding(eLoopBuilding) > 0)
+	{
+		return true;
+	}
+
+	for (iI = GC.getNumBuildingClassInfos(); iI < kOwner.getNumConstructableBuildings(); iI++)
+	{
+		eLoopBuilding = (BuildingTypes)kOwner.getConstructableBuilding(iI);
+
+		if (eLoopBuilding != NO_BUILDING && GC.getBuildingInfo(eLoopBuilding).getBuildingClassType() == eBuildingClass && getNumBuilding(eLoopBuilding) > 0)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+// Another building of the class of eBuilding stands in the city: processBuilding counts the class once. It looks only at the
+// buildings, so it gives the same answer when they come and when they go
+bool CvCity::hasOtherBuildingOfClass(BuildingTypes eBuilding) const
+{
+	int iBuildingClass = GC.getBuildingInfo(eBuilding).getBuildingClassType();
+	int iI;
+
+	for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+	{
+		if (iI != eBuilding && GC.getBuildingInfo((BuildingTypes)iI).getBuildingClassType() == iBuildingClass && getNumBuilding((BuildingTypes)iI) > 0)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+// BuildingEffects/iAirlift of the traits of the owner: the slots of this city. An inland city has none with bAirliftCoastalOnly
+int CvCity::getTraitAirlift() const
+{
+	const std::vector<TraitTypes>& aeTraits = GET_PLAYER(getOwnerINLINE()).getHeldTraits();
+	int iAirlift = 0;
+	int iI;
+
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
+	{
+		CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+
+		if (kTrait.getAirlift() != 0 && (!kTrait.isAirliftCoastalOnly() || isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN())))
+		{
+			iAirlift += kTrait.getAirlift();
+		}
+	}
+
+	return iAirlift;
+}
+
+// The limits of iAirlift, for CvUnit::canAirliftAt: iAirliftRange (the distance of the air units), bAirliftCoastalOnly (both cities)
+// and bAirliftNoOcean (both cities in one region, land joined by shallow water; AirliftOceanTech ends it). An airport in this city
+// lifts to any city, and with several traits one that allows it is enough
+bool CvCity::canTraitAirliftTo(const CvCity* pTargetCity) const
+{
+	const std::vector<TraitTypes>& aeTraits = GET_PLAYER(getOwnerINLINE()).getHeldTraits();
+	bool bLimited = false;
+	int iI;
+
+	if (m_iMaxAirlift > 0)
+	{
+		return true;
+	}
+
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
+	{
+		CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+
+		if (kTrait.getAirlift() <= 0)
+		{
+			continue;
+		}
+
+		bLimited = true;
+
+		if (kTrait.isAirliftCoastalOnly() && (!isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()) || !pTargetCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN())))
+		{
+			continue;
+		}
+
+		if (kTrait.getAirliftRange() > 0 &&
+			plotDistance(getX_INLINE(), getY_INLINE(), pTargetCity->getX_INLINE(), pTargetCity->getY_INLINE()) > kTrait.getAirliftRange())
+		{
+			continue;
+		}
+
+		if (kTrait.isAirliftNoOcean() && plot()->getRegion() != pTargetCity->plot()->getRegion())
+		{
+			if (kTrait.getAirliftOceanTech() == NO_TECH || !GET_TEAM(getTeam()).isHasTech((TechTypes)kTrait.getAirliftOceanTech()))
+			{
+				continue;
+			}
+		}
+
+		return true;
+	}
+
+	return !bLimited;
+}
+
 // PrereqOrBuildingClasses of the building: this city has one of the classes. Obsolete buildings count, as for
 // BuildingClassNeededs. A class this civilization has no building for is ignored, also as for BuildingClassNeededs, so a
 // list with no usable class needs nothing.
@@ -1981,7 +2094,7 @@ bool CvCity::hasPrereqOrBuildingClasses(BuildingTypes eBuilding) const
 
 		if (ePrereqBuilding != NO_BUILDING)
 		{
-			if (getNumBuilding(ePrereqBuilding) > 0)
+			if (hasBuildingOfClass((BuildingClassTypes)kBuilding.getPrereqOrBuildingClass(iI)))
 			{
 				return true;
 			}
@@ -2005,7 +2118,7 @@ bool CvCity::hasPrereqNotInCityBuildingClasses(BuildingTypes eBuilding) const
 
 		if (eLoopBuilding != NO_BUILDING)
 		{
-			if (getNumBuilding(eLoopBuilding) > 0)
+			if (hasBuildingOfClass((BuildingClassTypes)kBuilding.getPrereqNotInCityBuildingClass(iI)))
 			{
 				return false;
 			}

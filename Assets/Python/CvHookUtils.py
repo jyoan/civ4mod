@@ -276,6 +276,22 @@ def addPromotion(pUnit, szPromotion):
 	"The unit gains the promotion"
 	pUnit.setHasPromotion(gc.getInfoTypeForString(szPromotion), True)
 
+def addRandomPromotion(pUnit, lszPromotions, szTextKey = 'TXT_KEY_MISC_RANDOM_PROMOTION'):
+	"""The unit gains one of the promotions of the list that it does not have yet, and the owner gets a message. Returns the promotion,
+	-1 if the unit has them all, e.g. addRandomPromotion(pUnit, ['PROMOTION_COMBAT1', 'PROMOTION_DRILL1'])"""
+	leMissing = []
+	for szPromotion in lszPromotions:
+		ePromotion = gc.getInfoTypeForString(szPromotion)
+		if ePromotion != -1 and not pUnit.isHasPromotion(ePromotion):
+			leMissing.append(ePromotion)
+	if len(leMissing) == 0:
+		return -1
+	ePromotion = leMissing[CyGame().getSorenRandNum(len(leMissing), "Random promotion")]
+	pUnit.setHasPromotion(ePromotion, True)
+	if szTextKey != '':
+		showMessage(gc.getPlayer(pUnit.getOwner()), szTextKey, (pUnit.getNameKey(), gc.getPromotionInfo(ePromotion).getTextKey()))
+	return ePromotion
+
 def createConscripts(pPlayer, pCity, iNum):
 	"Creates iNum units of what the city can conscript now (CyCity.getConscriptUnit) in the city. Returns the number of units"
 	eUnit = pCity.getConscriptUnit()
@@ -330,6 +346,32 @@ def cityBonusPlots(pCity, eBonus):
 		else:
 			lpOthers.append(pPlot)
 	return lpBeside or lpOthers
+
+def isDistantCity(pPlayer, pCity, iMinCoastalDistance):
+	"""The city is on another landmass than the capital, or on the same one, on the coast and at least iMinCoastalDistance plots
+	from the capital (0: only another landmass). The capital itself is never distant"""
+	pCapital = pPlayer.getCapitalCity()
+	if pCapital is None or pCapital.isNone() or pCapital.getID() == pCity.getID():
+		return False
+	if pCity.area().getID() != pCapital.area().getID():
+		return True
+	return iMinCoastalDistance > 0 and isCoastalCity(pCity) and plotDistance(pCity.getX(), pCity.getY(), pCapital.getX(), pCapital.getY()) >= iMinCoastalDistance
+
+def grantNextBonus(pPlayer, eTrait, pCity, lszBonuses, iNum, iMinCoastalDistance, szTextKey = 'TXT_KEY_MISC_CITY_GRANTED_BONUS'):
+	"""For PyOnCityFounded: a distant city (isDistantCity) produces iNum of the next resource of the list, each resource once in a
+	game (the counter of the trait: do not use it for something else). No improvement and no tech is needed. Returns the resource, -1
+	if none, e.g. grantNextBonus(pPlayer, eTrait, pCity, ['BONUS_SPICES', 'BONUS_INCENSE'], 2, 10)"""
+	iGranted = pPlayer.getTraitCounter(eTrait)
+	if iGranted >= len(lszBonuses) or not isDistantCity(pPlayer, pCity, iMinCoastalDistance):
+		return -1
+	pPlayer.changeTraitCounter(eTrait, 1)
+	eBonus = gc.getInfoTypeForString(lszBonuses[iGranted])
+	if eBonus == -1:
+		return -1
+	pCity.changeFreeBonus(eBonus, iNum)
+	if szTextKey != '':
+		showMessage(pPlayer, szTextKey, (pCity.getNameKey(), iNum, gc.getBonusInfo(eBonus).getTextKey()))
+	return eBonus
 
 def addCityBonuses(pCity, lszBonuses, iNum, szImprovement = '', iNumImproved = 0, szTextKey = 'TXT_KEY_MISC_CITY_BONUSES'):
 	"""For PyOnCityFounded: iNum resources of the kinds in lszBonuses appear on random free tiles, beside the city if there is room

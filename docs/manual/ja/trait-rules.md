@@ -91,14 +91,19 @@
 | `iHurryAngerModifier` | int（%） | 急使による不満の長さ。 |
 | `iAirUnitCapacity` | int | 都市が収容できる航空ユニットの数。 |
 | `iAirlift` | int | 空輸の回数。全都市が空輸の出発地・到着地になれる。 |
+| `iAirliftRange` | int | `iAirlift` の空輸が届くマス数（v3）。0 か省略で無制限。 |
+| `bAirliftCoastalOnly` | boolean | `iAirlift` の空輸を、海に面した都市どうしに限る（v3）。 |
+| `bAirliftNoOcean` | boolean | `iAirlift` の空輸は外洋を越えられない（v3）。浅い海でつながった島へは飛べる。 |
+| `AirliftOceanTech` | 技術 | この技術があれば、`bAirliftNoOcean` があっても外洋を越えられる（v3）。 |
 | `bAllowsNukes` | boolean | 核兵器を使えるようになる。建物やプロジェクトと同じく全プレイヤーに効き、あとで志向を失っても戻らない。核ユニットの技術は別に必要。 |
 | `bNukeImmuneBuildings` | boolean | このプレイヤーの都市が核攻撃を受けても建物が壊れない（建物のタグ `bNukeImmune` を都市全体に与える）。ユニットと人口は影響を受ける。 |
 | `GlobalSeaPlotYieldChanges` | `<iYield>` のリスト | 全都市の海タイルの産出（食料・生産・商業）。 |
 | `iGlobalSpaceProductionModifier` | int（%） | 全都市で、宇宙船の部品（`bSpaceship` のプロジェクト）の生産に足す補正。都市の生産の説明にも出る。 |
 
 - 都市ごとの値（急使による不満・航空ユニット・空輸）はそのつど合計するので、志向を得たあとに建てた都市にも、失ったときにも効きます。
+- 空輸の制限は、志向の空輸にだけかかります。出発する都市に空港（`iAirlift` のある建物）があれば、制限はありません。
 - 航空ユニットの上限が下がっても、超えた分は追い出されません。急使による不満の残りターンは、志向を得たとき・失ったときに調整されません。
-- Python: `CvTraitInfo.getAnarchyModifier()`・`getHurryAngerModifier()`・`getAirUnitCapacity()`・`getAirlift()`・`isAllowsNukes()`・`isNukeImmuneBuildings()`・`getGlobalSeaPlotYieldChange(i)`・`getGlobalSpaceProductionModifier()`。
+- Python: `CvTraitInfo.getAnarchyModifier()`・`getHurryAngerModifier()`・`getAirUnitCapacity()`・`getAirlift()`・`getAirliftRange()`・`isAirliftCoastalOnly()`・`isAirliftNoOcean()`・`getAirliftOceanTech()`・`isAllowsNukes()`・`isNukeImmuneBuildings()`・`getGlobalSeaPlotYieldChange(i)`・`getGlobalSpaceProductionModifier()`。
 
 ```xml
 <BuildingEffects>

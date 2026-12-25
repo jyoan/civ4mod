@@ -4222,6 +4222,24 @@
 		<Japanese>%s1&#12398;&#21608;&#12426;&#12395;&#12289;&#26032;&#12375;&#12356;&#36039;&#28304;&#12364;&#29694;&#12428;&#12414;&#12375;&#12383;: %s2</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MISC_CITY_GRANTED_BONUS</Tag>
+		<English>%s1 sends home %d2 %s3</English>
+		<French>%s1 sends home %d2 %s3</French>
+		<German>%s1 sends home %d2 %s3</German>
+		<Italian>%s1 sends home %d2 %s3</Italian>
+		<Spanish>%s1 sends home %d2 %s3</Spanish>
+		<Japanese>%s1&#12363;&#12425;%s3&#12364;%d2&#12388;&#23626;&#12367;&#12424;&#12358;&#12395;&#12394;&#12387;&#12383;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_RANDOM_PROMOTION</Tag>
+		<English>%s1 has gained the promotion %s2</English>
+		<French>%s1 has gained the promotion %s2</French>
+		<German>%s1 has gained the promotion %s2</German>
+		<Italian>%s1 has gained the promotion %s2</Italian>
+		<Spanish>%s1 has gained the promotion %s2</Spanish>
+		<Japanese>%s1&#12364;&#26119;&#36914;&#12300;%s2&#12301;&#12434;&#24471;&#12383;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MISC_SUMMONED_AT_FLEET</Tag>
 		<English>%s1 appears beside the fleet of %s2!</English>
 		<French>%s1 appears beside the fleet of %s2!</French>

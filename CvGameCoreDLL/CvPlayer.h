@@ -664,6 +664,20 @@ public:
 	int getLearnedUnit(int iUnitClass) const;			// Exposed to Python: NO_UNIT if none
 	int getLearnedBuilding(int iBuildingClass) const;	// Exposed to Python: NO_BUILDING if none
 	void learnConquestUniques(PlayerTypes eOldOwner);
+	// Conquest/bLearnFromVassals and bStackUniques of the traits (added by Trait Workshop)
+	bool isLearnFromVassals() const;					// Exposed to Python
+	bool isStackUniques() const;						// Exposed to Python
+	bool isCivilizationUnit(UnitTypes eUnit) const;				// the player can train this unit of its class
+	bool isCivilizationBuilding(BuildingTypes eBuilding) const;	// the same for buildings
+	// What the player can train and construct: the index of a class gives its unit (getCivilizationUnit), the ones after the classes
+	// are the learned uniques of bStackUniques
+	int getNumTrainableUnits() const;					// Exposed to Python
+	int getTrainableUnit(int iIndex) const;				// Exposed to Python: can be NO_UNIT
+	int getNumConstructableBuildings() const;			// Exposed to Python
+	int getConstructableBuilding(int iIndex) const;		// Exposed to Python: can be NO_BUILDING
+	// CityFoundedTerrains of the traits (added by Trait Workshop)
+	TerrainTypes getFoundedTerrain(const CvPlot* pCityPlot, const CvPlot* pPlot) const;
+	void changeFoundedTerrains(const CvCity* pCity);
 	// Barbarian/bHandOverCities of the traits (added by Trait Workshop)
 	bool canHandOverToBarbarians(const CvCity* pCity) const;
 	void handOverToBarbarians(CvCity* pCity);	// deletes pCity
@@ -1887,6 +1901,8 @@ protected:
 	int* m_paiConditionalTraitCount;		// the part of m_paiFreeTraitCount given by ConditionalFreeTraits (added by Trait Workshop)
 	int* m_paiLearnedUnit;					// the unit learned by conquest per unit class, NO_UNIT if none (added by Trait Workshop)
 	int* m_paiLearnedBuilding;				// the building learned by conquest per building class, NO_BUILDING if none (added by Trait Workshop)
+	std::vector<int> m_aiStackedUnits;		// the units learned beside another one of their class (bStackUniques, added by Trait Workshop)
+	std::vector<int> m_aiStackedBuildings;	// the same for buildings
 	PlayerTypes m_eLastConqueror;			// the player that conquered the last city of this player (bGainTraitsOnElimination, added by Trait Workshop)
 	bool* m_abCityConqueredBy;				// the players that have conquered a city of this player (ConditionalCombat/iRevenge of the promotions, added by Trait Workshop)
 	bool* m_abFriendlyTraitGainedFrom;		// the AI players whose traits were checked when they became friendly (GainTraitsOnFriendly, added by Trait Workshop)

@@ -671,3 +671,20 @@ int CvPlayerAI::AI_switchAnyReligionValue(PlayerTypes eTargetPlayer, int iData) 
 
 	return iValue;
 }
+
+// CityFoundedTerrains of the traits (added by Trait Workshop), for AI_foundValue: how the yield of pPlot changes when this player
+// founds a city on pCityPlot
+int CvPlayerAI::AI_foundedTerrainYieldChange(const CvPlot* pCityPlot, const CvPlot* pPlot, YieldTypes eYield) const
+{
+	TerrainTypes eTerrain = getFoundedTerrain(pCityPlot, pPlot);
+	int iHillsChange;
+
+	if (eTerrain == NO_TERRAIN || pPlot->getTerrainType() == NO_TERRAIN)
+	{
+		return 0;
+	}
+
+	iHillsChange = (pPlot->isHills() ? GC.getYieldInfo(eYield).getHillsChange() : 0);
+
+	return (std::max(0, GC.getTerrainInfo(eTerrain).getYield(eYield) + iHillsChange) - std::max(0, GC.getTerrainInfo(pPlot->getTerrainType()).getYield(eYield) + iHillsChange));
+}

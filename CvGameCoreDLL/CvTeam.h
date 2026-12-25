@@ -269,6 +269,7 @@ public:
 	bool isNonAggressionPact(TeamTypes eTeam) const;		// Exposed to Python (added by Trait Workshop)
 	bool isMarriageHeir(TeamTypes eTeam) const;	// added by Trait Workshop (CvMarriage.cpp)
 	void startTributes(TeamTypes eTeam);	// added by Trait Workshop (CvTribute.cpp)
+	void teachVassalUniques(TeamTypes eMaster) const;	// added by Trait Workshop: Conquest/bLearnFromVassals of the traits of the master
 
 	bool isVassal(TeamTypes eIndex) const;																// Exposed to Python
 	void setVassal(TeamTypes eIndex, bool bNewValue, bool bCapitulated);

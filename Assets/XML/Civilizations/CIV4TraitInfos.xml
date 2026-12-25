@@ -3085,6 +3085,48 @@
 				<bUnitsWrapY>1</bUnitsWrapY>
 			</MapWrap>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_STACK</Type>
+			<Description>TXT_KEY_TRAIT_TEST_STACK</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_STACK_SHORT</ShortDescription>
+			<Conquest>
+				<bLearnUniqueUnits>1</bLearnUniqueUnits>
+				<bLearnUniqueBuildings>1</bLearnUniqueBuildings>
+				<bLearnFromVassals>1</bLearnFromVassals>
+				<bStackUniques>1</bStackUniques>
+			</Conquest>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_AIRLIFT</Type>
+			<Description>TXT_KEY_TRAIT_TEST_AIRLIFT</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_AIRLIFT_SHORT</ShortDescription>
+			<BuildingEffects>
+				<iAirlift>1</iAirlift>
+				<iAirliftRange>10</iAirliftRange>
+				<bAirliftCoastalOnly>1</bAirliftCoastalOnly>
+				<bAirliftNoOcean>1</bAirliftNoOcean>
+				<AirliftOceanTech>TECH_ASTRONOMY</AirliftOceanTech>
+			</BuildingEffects>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_FOUNDED_TERRAIN</Type>
+			<Description>TXT_KEY_TRAIT_TEST_FOUNDED_TERRAIN</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_FOUNDED_TERRAIN_SHORT</ShortDescription>
+			<CityFoundedTerrains>
+				<iRange>1</iRange>
+				<CityFoundedTerrain>
+					<TerrainType>TERRAIN_GRASS</TerrainType>
+					<NewTerrainType>TERRAIN_DESERT</NewTerrainType>
+				</CityFoundedTerrain>
+				<CityFoundedTerrain>
+					<TerrainType>TERRAIN_PLAINS</TerrainType>
+					<NewTerrainType>TERRAIN_GRASS</NewTerrainType>
+				</CityFoundedTerrain>
+			</CityFoundedTerrains>
+			<!-- the helpers grantNextBonus and addRandomPromotion of CvHookUtils -->
+			<PyOnCityFounded>grantNextBonus(pPlayer, eTrait, pCity, ['BONUS_INCENSE', 'BONUS_SPICES'], 2, 5)</PyOnCityFounded>
+			<PyOnUnitBuilt>addRandomPromotion(pUnit, ['PROMOTION_COMBAT1', 'PROMOTION_COVER', 'PROMOTION_SHOCK'])</PyOnUnitBuilt>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

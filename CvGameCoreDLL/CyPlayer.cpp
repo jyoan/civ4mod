@@ -2739,6 +2739,36 @@ int CyPlayer::getLearnedBuilding(int iBuildingClass)
 	return m_pPlayer ? m_pPlayer->getLearnedBuilding(iBuildingClass) : -1;
 }
 
+bool CyPlayer::isLearnFromVassals()
+{
+	return m_pPlayer ? m_pPlayer->isLearnFromVassals() : false;
+}
+
+bool CyPlayer::isStackUniques()
+{
+	return m_pPlayer ? m_pPlayer->isStackUniques() : false;
+}
+
+int CyPlayer::getNumTrainableUnits()
+{
+	return m_pPlayer ? m_pPlayer->getNumTrainableUnits() : 0;
+}
+
+int CyPlayer::getTrainableUnit(int iIndex)
+{
+	return m_pPlayer ? m_pPlayer->getTrainableUnit(iIndex) : -1;
+}
+
+int CyPlayer::getNumConstructableBuildings()
+{
+	return m_pPlayer ? m_pPlayer->getNumConstructableBuildings() : 0;
+}
+
+int CyPlayer::getConstructableBuilding(int iIndex)
+{
+	return m_pPlayer ? m_pPlayer->getConstructableBuilding(iIndex) : -1;
+}
+
 int CyPlayer::getTraitStateReligionHealth()
 {
 	return m_pPlayer ? m_pPlayer->getTraitStateReligionHealth() : 0;

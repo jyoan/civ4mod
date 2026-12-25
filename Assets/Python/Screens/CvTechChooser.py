@@ -230,8 +230,8 @@ class CvTechChooser:
 			k = 0
 
 			# Unlockable units...
-			for j in range( gc.getNumUnitClassInfos() ):
-				eLoopUnit = gc.getActivePlayer().getCivilizationUnit(j)
+			for j in range( gc.getActivePlayer().getNumTrainableUnits() ):	# changed by Trait Workshop: also the learned units beside the ones of the classes
+				eLoopUnit = gc.getActivePlayer().getTrainableUnit(j)
 				if (eLoopUnit != -1):
 					if (gc.getUnitInfo(eLoopUnit).getPrereqAndTech() == i):
 						szUnitButton = "Unit" + str(j)
@@ -242,9 +242,9 @@ class CvTechChooser:
 			k = 0
 
 			# Unlockable Buildings...
-			for j in range(gc.getNumBuildingClassInfos()):
+			for j in range(gc.getActivePlayer().getNumConstructableBuildings()):	# changed by Trait Workshop
 				bTechFound = 0
-				eLoopBuilding = gc.getActivePlayer().getCivilizationBuilding(j)
+				eLoopBuilding = gc.getActivePlayer().getConstructableBuilding(j)
 
 				if (eLoopBuilding != -1):
 					if (gc.getBuildingInfo(eLoopBuilding).getPrereqAndTech() == i and self.isBuildingOfPlayer(gc.getActivePlayer(), eLoopBuilding)):

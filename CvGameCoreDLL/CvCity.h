@@ -611,6 +611,8 @@ public:
 	void changeCurrAirlift(int iChange);
 
 	int getMaxAirlift() const;																						// Exposed to Python
+	int getTraitAirlift() const;	// added by Trait Workshop: BuildingEffects/iAirlift of the traits of the owner
+	bool canTraitAirliftTo(const CvCity* pTargetCity) const;	// added by Trait Workshop: its limits
 	void changeMaxAirlift(int iChange);
 
 	int getAirModifier() const;																						// Exposed to Python
@@ -935,6 +937,8 @@ public:
 	UnitTypes chooseGreatPeopleUnit();	// added by Trait Workshop
 	void createGreatPeopleFromProgress(UnitTypes eGreatPersonUnit);	// added by Trait Workshop
 	bool hasPrereqOrBuildingClasses(BuildingTypes eBuilding) const;	// added by Trait Workshop
+	bool hasBuildingOfClass(BuildingClassTypes eBuildingClass) const;	// added by Trait Workshop: also the uniques of bStackUniques
+	bool hasOtherBuildingOfClass(BuildingTypes eBuilding) const;	// added by Trait Workshop
 	bool hasPrereqNotInCityBuildingClasses(BuildingTypes eBuilding) const;	// added by Trait Workshop
 	bool hasPrereqOrTerrains(const std::vector<int>& aiTerrains) const;	// added by Trait Workshop
 	bool hasPrereqOrFeatures(const std::vector<int>& aiFeatures) const;	// added by Trait Workshop

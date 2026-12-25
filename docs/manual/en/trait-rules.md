@@ -91,14 +91,19 @@ A trait that forbids civics is written in the civics: [DisableTraits](improvemen
 | `iHurryAngerModifier` | int (%) | Length of the unhappiness from hurrying. |
 | `iAirUnitCapacity` | int | Air units that a city can hold. |
 | `iAirlift` | int | Airlifts. All the cities can be the start and the end of an airlift. |
+| `iAirliftRange` | int | How many plots the airlifts of `iAirlift` reach (v3). 0 or no tag is no limit. |
+| `bAirliftCoastalOnly` | boolean | The airlifts of `iAirlift` go only from one coastal city to another (v3). |
+| `bAirliftNoOcean` | boolean | The airlifts of `iAirlift` cannot cross an ocean (v3). They reach islands that shallow water connects. |
+| `AirliftOceanTech` | technology | With this technology they cross an ocean in spite of `bAirliftNoOcean` (v3). |
 | `bAllowsNukes` | boolean | Nuclear weapons can be used. It applies to all players as for buildings and projects, and does not go back if the trait is lost later. The technology of the nuclear unit is still needed. |
 | `bNukeImmuneBuildings` | boolean | In the cities of this player that are hit by a nuclear attack, buildings are not destroyed (the building tag `bNukeImmune` for the whole city). Units and population are still affected. |
 | `GlobalSeaPlotYieldChanges` | `<iYield>` list | Yield of the sea tiles of all cities (food, production, commerce). |
 | `iGlobalSpaceProductionModifier` | int (%) | In all cities, a modifier added to the production of spaceship parts (projects with `bSpaceship`). It shows in the production help of a city. |
 
 - The values for each city (the unhappiness from hurrying, air units, airlifts) are summed each time, so they apply also to cities that you build after you get the trait, and when you lose it.
+- The limits apply only to the airlifts of the trait. From a city with an airport (a building with `iAirlift`) there is no limit.
 - If the limit of air units goes down, units over the limit are not forced out. The turns left of the unhappiness from hurrying are not adjusted when the trait is gained or lost.
-- Python: `CvTraitInfo.getAnarchyModifier()`, `getHurryAngerModifier()`, `getAirUnitCapacity()`, `getAirlift()`, `isAllowsNukes()`, `isNukeImmuneBuildings()`, `getGlobalSeaPlotYieldChange(i)`, `getGlobalSpaceProductionModifier()`.
+- Python: `CvTraitInfo.getAnarchyModifier()`, `getHurryAngerModifier()`, `getAirUnitCapacity()`, `getAirlift()`, `getAirliftRange()`, `isAirliftCoastalOnly()`, `isAirliftNoOcean()`, `getAirliftOceanTech()`, `isAllowsNukes()`, `isNukeImmuneBuildings()`, `getGlobalSeaPlotYieldChange(i)`, `getGlobalSpaceProductionModifier()`.
 
 ```xml
 <BuildingEffects>

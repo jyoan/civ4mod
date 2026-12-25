@@ -603,6 +603,12 @@ public:
 	bool isConquestLearnUniqueBuildings();	// added by Trait Workshop
 	int getLearnedUnit(int iUnitClass);	// added by Trait Workshop
 	int getLearnedBuilding(int iBuildingClass);	// added by Trait Workshop
+	bool isLearnFromVassals();	// added by Trait Workshop
+	bool isStackUniques();	// added by Trait Workshop
+	int getNumTrainableUnits();	// added by Trait Workshop
+	int getTrainableUnit(int iIndex);	// added by Trait Workshop
+	int getNumConstructableBuildings();	// added by Trait Workshop
+	int getConstructableBuilding(int iIndex);	// added by Trait Workshop
 	int getTraitStateReligionHealth();	// added by Trait Workshop
 	int getGreatPeopleClassRateModifier(int iUnitClass);	// added by Trait Workshop
 	int getEnemyMoveCostInBorders();	// added by Trait Workshop

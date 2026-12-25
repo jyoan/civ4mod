@@ -660,6 +660,15 @@
 		<Japanese>[ICON_BULLET]&#37117;&#24066;&#12434;&#24314;&#35373;&#12377;&#12427;&#12392;%s1_Unit&#12434;%d2_Num&#20307;&#24471;&#12427;%s3</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CITY_FOUNDED_TERRAIN</Tag>
+		<English>[ICON_BULLET]Founding a city turns %s1 into %s2 (the city plot and %d3 plot(s) around it; hills and forests stay)</English>
+		<French>[ICON_BULLET]Founding a city turns %s1 into %s2 (the city plot and %d3 plot(s) around it; hills and forests stay)</French>
+		<German>[ICON_BULLET]Founding a city turns %s1 into %s2 (the city plot and %d3 plot(s) around it; hills and forests stay)</German>
+		<Italian>[ICON_BULLET]Founding a city turns %s1 into %s2 (the city plot and %d3 plot(s) around it; hills and forests stay)</Italian>
+		<Spanish>[ICON_BULLET]Founding a city turns %s1 into %s2 (the city plot and %d3 plot(s) around it; hills and forests stay)</Spanish>
+		<Japanese>[ICON_BULLET]&#37117;&#24066;&#12434;&#24314;&#35373;&#12377;&#12427;&#12392;&#12289;&#37117;&#24066;&#12392;&#12381;&#12398;&#21608;&#22258;%d3&#12510;&#12473;&#12398;%s1&#12364;%s2&#12395;&#12394;&#12427;&#65288;&#19992;&#12420;&#26862;&#12399;&#27531;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_DIG_RIVER</Tag>
 		<English>Workers can dig rivers in your territory, from a river or a lake</English>
 		<French>Workers can dig rivers in your territory, from a river or a lake</French>
@@ -1432,6 +1441,33 @@
 		<Italian>[ICON_BULLET]Learns the unique buildings of the civilizations it conquers cities from and rebuilds the existing buildings (only the classes without a unique of its own; a later one replaces an earlier one)</Italian>
 		<Spanish>[ICON_BULLET]Learns the unique buildings of the civilizations it conquers cities from and rebuilds the existing buildings (only the classes without a unique of its own; a later one replaces an earlier one)</Spanish>
 		<Japanese>[ICON_BULLET]&#37117;&#24066;&#12434;&#24449;&#26381;&#12377;&#12427;&#12392;&#12289;&#12381;&#12398;&#25991;&#26126;&#12398;&#22266;&#26377;&#24314;&#36896;&#29289;&#12434;&#23398;&#12403;&#12289;&#26082;&#23384;&#12398;&#24314;&#29289;&#12418;&#24314;&#12390;&#26367;&#12360;&#12427;&#65288;&#33258;&#22269;&#12398;&#22266;&#26377;&#12364;&#12394;&#12356;&#31278;&#39006;&#12384;&#12369;&#12290;&#21516;&#12376;&#31278;&#39006;&#12399;&#24460;&#12395;&#23398;&#12435;&#12384;&#12418;&#12398;&#12395;&#26367;&#12431;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_STACK_UNIQUE_UNITS</Tag>
+		<English>[ICON_BULLET]Learns the unique units of the civilizations it conquers cities from. They can be trained beside the uniques of its own and the ones learned before</English>
+		<French>[ICON_BULLET]Learns the unique units of the civilizations it conquers cities from. They can be trained beside the uniques of its own and the ones learned before</French>
+		<German>[ICON_BULLET]Learns the unique units of the civilizations it conquers cities from. They can be trained beside the uniques of its own and the ones learned before</German>
+		<Italian>[ICON_BULLET]Learns the unique units of the civilizations it conquers cities from. They can be trained beside the uniques of its own and the ones learned before</Italian>
+		<Spanish>[ICON_BULLET]Learns the unique units of the civilizations it conquers cities from. They can be trained beside the uniques of its own and the ones learned before</Spanish>
+		<Japanese>[ICON_BULLET]&#37117;&#24066;&#12434;&#24449;&#26381;&#12377;&#12427;&#12392;&#12289;&#12381;&#12398;&#25991;&#26126;&#12398;&#22266;&#26377;&#12518;&#12491;&#12483;&#12488;&#12434;&#23398;&#12406;&#65288;&#33258;&#22269;&#12398;&#22266;&#26377;&#12420;&#12289;&#20808;&#12395;&#23398;&#12435;&#12384;&#12418;&#12398;&#12392;&#20006;&#12409;&#12390;&#20316;&#12428;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_STACK_UNIQUE_BUILDINGS</Tag>
+		<English>[ICON_BULLET]Learns the unique buildings of the civilizations it conquers cities from. They can stand in one city beside the uniques of its own and the ones learned before (not the wonders)</English>
+		<French>[ICON_BULLET]Learns the unique buildings of the civilizations it conquers cities from. They can stand in one city beside the uniques of its own and the ones learned before (not the wonders)</French>
+		<German>[ICON_BULLET]Learns the unique buildings of the civilizations it conquers cities from. They can stand in one city beside the uniques of its own and the ones learned before (not the wonders)</German>
+		<Italian>[ICON_BULLET]Learns the unique buildings of the civilizations it conquers cities from. They can stand in one city beside the uniques of its own and the ones learned before (not the wonders)</Italian>
+		<Spanish>[ICON_BULLET]Learns the unique buildings of the civilizations it conquers cities from. They can stand in one city beside the uniques of its own and the ones learned before (not the wonders)</Spanish>
+		<Japanese>[ICON_BULLET]&#37117;&#24066;&#12434;&#24449;&#26381;&#12377;&#12427;&#12392;&#12289;&#12381;&#12398;&#25991;&#26126;&#12398;&#22266;&#26377;&#24314;&#36896;&#29289;&#12434;&#23398;&#12406;&#65288;&#33258;&#22269;&#12398;&#22266;&#26377;&#12420;&#12289;&#20808;&#12395;&#23398;&#12435;&#12384;&#12418;&#12398;&#12392;&#21516;&#12376;&#37117;&#24066;&#12395;&#20006;&#12409;&#12390;&#24314;&#12390;&#12425;&#12428;&#12427;&#12290;&#19990;&#30028;&#36986;&#29987;&#12392;&#22269;&#23478;&#36986;&#29987;&#12399;&#38500;&#12367;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_LEARN_FROM_VASSALS</Tag>
+		<English>[ICON_BULLET]Learns them from a civilization that becomes its vassal too</English>
+		<French>[ICON_BULLET]Learns them from a civilization that becomes its vassal too</French>
+		<German>[ICON_BULLET]Learns them from a civilization that becomes its vassal too</German>
+		<Italian>[ICON_BULLET]Learns them from a civilization that becomes its vassal too</Italian>
+		<Spanish>[ICON_BULLET]Learns them from a civilization that becomes its vassal too</Spanish>
+		<Japanese>[ICON_BULLET]&#23646;&#22269;&#12395;&#12394;&#12387;&#12383;&#25991;&#26126;&#12363;&#12425;&#12418;&#12289;&#22266;&#26377;&#12398;&#12418;&#12398;&#12434;&#23398;&#12406;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_STATE_RELIGION_HEALTH</Tag>
@@ -3358,6 +3394,60 @@
 		<Italian>[ICON_BULLET]Buildings are not destroyed by nuclear attacks</Italian>
 		<Spanish>[ICON_BULLET]Buildings are not destroyed by nuclear attacks</Spanish>
 		<Japanese>[ICON_BULLET]&#26680;&#25915;&#25731;&#12391;&#24314;&#29289;&#12364;&#30772;&#22730;&#12373;&#12428;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_AIRLIFT_LIMITED</Tag>
+		<English>[ICON_BULLET]Each city can airlift %d1 land unit(s) per turn (%s2)</English>
+		<French>[ICON_BULLET]Each city can airlift %d1 land unit(s) per turn (%s2)</French>
+		<German>[ICON_BULLET]Each city can airlift %d1 land unit(s) per turn (%s2)</German>
+		<Italian>[ICON_BULLET]Each city can airlift %d1 land unit(s) per turn (%s2)</Italian>
+		<Spanish>[ICON_BULLET]Each city can airlift %d1 land unit(s) per turn (%s2)</Spanish>
+		<Japanese>[ICON_BULLET]&#37117;&#24066;&#12372;&#12392;&#12395;&#27598;&#12479;&#12540;&#12531;%d1&#20307;&#12398;&#38520;&#19978;&#12518;&#12491;&#12483;&#12488;&#12434;&#31354;&#36664;&#12391;&#12365;&#12427;&#65288;%s2&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_AIRLIFT_SEPARATOR</Tag>
+		<English>, </English>
+		<French>, </French>
+		<German>, </German>
+		<Italian>, </Italian>
+		<Spanish>, </Spanish>
+		<Japanese>&#12289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_AIRLIFT_COASTAL</Tag>
+		<English>between coastal cities</English>
+		<French>between coastal cities</French>
+		<German>between coastal cities</German>
+		<Italian>between coastal cities</Italian>
+		<Spanish>between coastal cities</Spanish>
+		<Japanese>&#27839;&#23736;&#12398;&#37117;&#24066;&#12393;&#12358;&#12375;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_AIRLIFT_RANGE</Tag>
+		<English>at most %d1 plots</English>
+		<French>at most %d1 plots</French>
+		<German>at most %d1 plots</German>
+		<Italian>at most %d1 plots</Italian>
+		<Spanish>at most %d1 plots</Spanish>
+		<Japanese>%d1&#12510;&#12473;&#20197;&#20869;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_AIRLIFT_NO_OCEAN</Tag>
+		<English>not across an ocean</English>
+		<French>not across an ocean</French>
+		<German>not across an ocean</German>
+		<Italian>not across an ocean</Italian>
+		<Spanish>not across an ocean</Spanish>
+		<Japanese>&#22806;&#27915;&#12399;&#36234;&#12360;&#12425;&#12428;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_AIRLIFT_OCEAN_TECH</Tag>
+		<English>across an ocean only with %s1</English>
+		<French>across an ocean only with %s1</French>
+		<German>across an ocean only with %s1</German>
+		<Italian>across an ocean only with %s1</Italian>
+		<Spanish>across an ocean only with %s1</Spanish>
+		<Japanese>&#22806;&#27915;&#12434;&#36234;&#12360;&#12427;&#12395;&#12399;%s1&#12364;&#24517;&#35201;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_DISABLED_BUILDS</Tag>

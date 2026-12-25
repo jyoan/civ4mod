@@ -897,6 +897,15 @@
 	<ElementType name="CityFoundedUnits" content="eltOnly">
 		<element type="CityFoundedUnit" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="NewTerrainType" content="textOnly"/>
+	<ElementType name="CityFoundedTerrain" content="eltOnly">
+		<element type="TerrainType"/>
+		<element type="NewTerrainType"/>
+	</ElementType>
+	<ElementType name="CityFoundedTerrains" content="eltOnly">
+		<element type="iRange" minOccurs="0"/>
+		<element type="CityFoundedTerrain" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="bFoundInForeignTerritory" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bFoundInOcean" content="textOnly" dt:type="boolean"/>
 	<ElementType name="IslandTerrain" content="textOnly"/>
@@ -1174,6 +1183,10 @@
 	<ElementType name="iHurryAngerModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iAirUnitCapacity" content="textOnly" dt:type="int"/>
 	<ElementType name="iAirlift" content="textOnly" dt:type="int"/>
+	<ElementType name="iAirliftRange" content="textOnly" dt:type="int"/>
+	<ElementType name="bAirliftCoastalOnly" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bAirliftNoOcean" content="textOnly" dt:type="boolean"/>
+	<ElementType name="AirliftOceanTech" content="textOnly"/>
 	<ElementType name="bAllowsNukes" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bNukeImmuneBuildings" content="textOnly" dt:type="boolean"/>
 	<ElementType name="GlobalSeaPlotYieldChanges" content="eltOnly">
@@ -1185,6 +1198,10 @@
 		<element type="iHurryAngerModifier" minOccurs="0"/>
 		<element type="iAirUnitCapacity" minOccurs="0"/>
 		<element type="iAirlift" minOccurs="0"/>
+		<element type="iAirliftRange" minOccurs="0"/>
+		<element type="bAirliftCoastalOnly" minOccurs="0"/>
+		<element type="bAirliftNoOcean" minOccurs="0"/>
+		<element type="AirliftOceanTech" minOccurs="0"/>
 		<element type="bAllowsNukes" minOccurs="0"/>
 		<element type="bNukeImmuneBuildings" minOccurs="0"/>
 		<element type="GlobalSeaPlotYieldChanges" minOccurs="0"/>
@@ -1349,6 +1366,8 @@
 	<ElementType name="bNoAutoRaze" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bLearnUniqueUnits" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bLearnUniqueBuildings" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bLearnFromVassals" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bStackUniques" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bHeal" content="textOnly" dt:type="boolean"/>
 	<ElementType name="ReligionBuildings" content="eltOnly">
 		<element type="SpecialBuildingType" minOccurs="0" maxOccurs="*"/>
@@ -1361,6 +1380,8 @@
 		<element type="bNoAutoRaze" minOccurs="0"/>
 		<element type="bLearnUniqueUnits" minOccurs="0"/>
 		<element type="bLearnUniqueBuildings" minOccurs="0"/>
+		<element type="bLearnFromVassals" minOccurs="0"/>
+		<element type="bStackUniques" minOccurs="0"/>
 		<element type="bHeal" minOccurs="0"/>
 		<element type="bStateReligion" minOccurs="0"/>
 		<element type="ReligionBuildings" minOccurs="0"/>
@@ -2146,6 +2167,7 @@
 		<element type="bNewCityStateReligion" minOccurs="0"/>
 		<element type="NewCityCultureLevel" minOccurs="0"/>
 		<element type="CityFoundedUnits" minOccurs="0"/>
+		<element type="CityFoundedTerrains" minOccurs="0"/>
 		<element type="bFoundInForeignTerritory" minOccurs="0"/>
 		<element type="SeaCities" minOccurs="0"/>
 		<element type="iMinCityRangeChange" minOccurs="0"/>

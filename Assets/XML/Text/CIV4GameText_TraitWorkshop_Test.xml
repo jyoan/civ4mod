@@ -3846,4 +3846,85 @@
 		<Spanish>Test Civic (Units Across the Edges)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#31471;&#12434;&#36234;&#12360;&#12427;&#12518;&#12491;&#12483;&#12488;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_STACK</Tag>
+		<English>Test Trait (Uniques Side by Side)</English>
+		<French>Test Trait (Uniques Side by Side)</French>
+		<German>Test Trait (Uniques Side by Side)</German>
+		<Italian>Test Trait (Uniques Side by Side)</Italian>
+		<Spanish>Test Trait (Uniques Side by Side)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#22266;&#26377;&#12434;&#20006;&#12409;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_STACK_SHORT</Tag>
+		<English>Side by Side</English>
+		<French>Side by Side</French>
+		<German>Side by Side</German>
+		<Italian>Side by Side</Italian>
+		<Spanish>Side by Side</Spanish>
+		<Japanese>&#20006;&#12409;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_STACK</Tag>
+		<English>Test Civic (Uniques Side by Side)</English>
+		<French>Test Civic (Uniques Side by Side)</French>
+		<German>Test Civic (Uniques Side by Side)</German>
+		<Italian>Test Civic (Uniques Side by Side)</Italian>
+		<Spanish>Test Civic (Uniques Side by Side)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#22266;&#26377;&#12434;&#20006;&#12409;&#12427;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_AIRLIFT</Tag>
+		<English>Test Trait (Airlift Limits)</English>
+		<French>Test Trait (Airlift Limits)</French>
+		<German>Test Trait (Airlift Limits)</German>
+		<Italian>Test Trait (Airlift Limits)</Italian>
+		<Spanish>Test Trait (Airlift Limits)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#31354;&#36664;&#12398;&#21046;&#38480;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_AIRLIFT_SHORT</Tag>
+		<English>Airlift</English>
+		<French>Airlift</French>
+		<German>Airlift</German>
+		<Italian>Airlift</Italian>
+		<Spanish>Airlift</Spanish>
+		<Japanese>&#31354;&#36664;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_AIRLIFT</Tag>
+		<English>Test Civic (Airlift Limits)</English>
+		<French>Test Civic (Airlift Limits)</French>
+		<German>Test Civic (Airlift Limits)</German>
+		<Italian>Test Civic (Airlift Limits)</Italian>
+		<Spanish>Test Civic (Airlift Limits)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#31354;&#36664;&#12398;&#21046;&#38480;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_FOUNDED_TERRAIN</Tag>
+		<English>Test Trait (Terrain of a New City)</English>
+		<French>Test Trait (Terrain of a New City)</French>
+		<German>Test Trait (Terrain of a New City)</German>
+		<Italian>Test Trait (Terrain of a New City)</Italian>
+		<Spanish>Test Trait (Terrain of a New City)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#24314;&#35373;&#12391;&#22793;&#12431;&#12427;&#22320;&#24418;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_FOUNDED_TERRAIN_SHORT</Tag>
+		<English>Terrain</English>
+		<French>Terrain</French>
+		<German>Terrain</German>
+		<Italian>Terrain</Italian>
+		<Spanish>Terrain</Spanish>
+		<Japanese>&#22320;&#24418;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_FOUNDED_TERRAIN</Tag>
+		<English>Test Civic (Terrain of a New City)</English>
+		<French>Test Civic (Terrain of a New City)</French>
+		<German>Test Civic (Terrain of a New City)</German>
+		<Italian>Test Civic (Terrain of a New City)</Italian>
+		<Spanish>Test Civic (Terrain of a New City)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#24314;&#35373;&#12391;&#22793;&#12431;&#12427;&#22320;&#24418;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>
