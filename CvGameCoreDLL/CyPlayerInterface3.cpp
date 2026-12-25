@@ -71,5 +71,7 @@ void CyPlayerPythonInterface3(python::class_<CyPlayer>& x)
 		.def("getTrainableUnit", &CyPlayer::getTrainableUnit, "int (int iIndex) - the unit of the class (as getCivilizationUnit), after the classes the learned units beside them; can be -1 (added by Trait Workshop)")
 		.def("getNumConstructableBuildings", &CyPlayer::getNumConstructableBuildings, "int () - the building classes and the learned buildings beside them (added by Trait Workshop)")
 		.def("getConstructableBuilding", &CyPlayer::getConstructableBuilding, "int (int iIndex) - the building of the class (as getCivilizationBuilding), after the classes the learned buildings beside them; can be -1 (added by Trait Workshop)")
+		.def("isNoStateReligion", &CyPlayer::isNoStateReligion, "bool () - a trait keeps the player from having a state religion (added by Trait Workshop)")
+		.def("getLastStateReligion", &CyPlayer::getLastStateReligion, "int () - the state religion, also while the civics or a trait keep it from having an effect; -1 if none (added by Trait Workshop)")
 		;
 }

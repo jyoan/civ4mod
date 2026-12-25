@@ -3927,4 +3927,40 @@
 		<Spanish>Test Civic (Terrain of a New City)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#24314;&#35373;&#12391;&#22793;&#12431;&#12427;&#22320;&#24418;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_ERASE_RELIGION</Tag>
+		<English>Test Trait (Religions Erased)</English>
+		<French>Test Trait (Religions Erased)</French>
+		<German>Test Trait (Religions Erased)</German>
+		<Italian>Test Trait (Religions Erased)</Italian>
+		<Spanish>Test Trait (Religions Erased)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#23447;&#25945;&#12434;&#28040;&#12377;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_ERASE_RELIGION_SHORT</Tag>
+		<English>Erase</English>
+		<French>Erase</French>
+		<German>Erase</German>
+		<Italian>Erase</Italian>
+		<Spanish>Erase</Spanish>
+		<Japanese>&#28040;&#12377;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_ERASE_RELIGION</Tag>
+		<English>Test Civic (Religions Erased)</English>
+		<French>Test Civic (Religions Erased)</French>
+		<German>Test Civic (Religions Erased)</German>
+		<Italian>Test Civic (Religions Erased)</Italian>
+		<Spanish>Test Civic (Religions Erased)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#23447;&#25945;&#12434;&#28040;&#12377;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_TEST_ERASE_RELIGION</Tag>
+		<English>Test Project (Religions Erased)</English>
+		<French>Test Project (Religions Erased)</French>
+		<German>Test Project (Religions Erased)</German>
+		<Italian>Test Project (Religions Erased)</Italian>
+		<Spanish>Test Project (Religions Erased)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12503;&#12525;&#12472;&#12455;&#12463;&#12488;&#65288;&#23447;&#25945;&#12434;&#28040;&#12377;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

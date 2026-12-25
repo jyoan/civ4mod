@@ -2749,6 +2749,16 @@ bool CyPlayer::isStackUniques()
 	return m_pPlayer ? m_pPlayer->isStackUniques() : false;
 }
 
+bool CyPlayer::isNoStateReligion()
+{
+	return m_pPlayer ? m_pPlayer->isNoStateReligion() : false;
+}
+
+int /*ReligionTypes*/ CyPlayer::getLastStateReligion()
+{
+	return m_pPlayer ? (int)m_pPlayer->getLastStateReligion() : -1;
+}
+
 int CyPlayer::getNumTrainableUnits()
 {
 	return m_pPlayer ? m_pPlayer->getNumTrainableUnits() : 0;

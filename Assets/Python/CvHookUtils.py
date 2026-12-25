@@ -8,8 +8,8 @@
 ## Names are given as strings ('UNITCLASS_WARRIOR'), so the XML stays readable; tools\check_refs.ps1 checks them.
 ## The functions that change the game are called on every computer of a multiplayer game: use CyGame().getSorenRandNum
 ## for random numbers.
-## The game options (CvHookGameOptions.py), the calendar great people (CvHookCalendar.py) and the treaty zones (CvHookTreaty.py)
-## are in their own files, imported at the end of this one. evalHook, which evaluates the expressions, is in CvHookErrors.py.
+## The game options (CvHookGameOptions.py), the calendar great people (CvHookCalendar.py), the treaty zones (CvHookTreaty.py) and
+## the erased religions (CvHookReligion.py) are in their own files, imported at the end of this one. evalHook, which evaluates the expressions, is in CvHookErrors.py.
 
 from CvPythonExtensions import *
 from CvHookErrors import *
@@ -767,6 +767,11 @@ def receiveModNetMessage(iData1, iData2, iData3, iData4, iData5):
 			iGoldAndBuilding = iData5 / NUM_TREATY_TERMS
 			applyTreatyTerms(gc.getPlayer(iData3), pCity, iData5 % NUM_TREATY_TERMS, iGoldAndBuilding % TREATY_TERMS_GOLD_LIMIT, iGoldAndBuilding / TREATY_TERMS_GOLD_LIMIT - 1)
 		return True
+	if iData1 == MOD_NET_MESSAGE_ERASE_RELIGION:
+		# iData2: player, iData3: religion, iData4: gold for each building, iData5: the anarchy and the attitude (applyReligionErasure)
+		if iData2 >= 0 and iData2 < gc.getMAX_PLAYERS() and iData3 >= 0 and iData3 < gc.getNumReligionInfos() and iData5 >= 0:
+			applyReligionErasure(gc.getPlayer(iData2), iData3, iData4, iData5)
+		return True
 	return False
 
 def infoTypeOrNone(szType):
@@ -1038,3 +1043,4 @@ def testPythonIndependence(pPlayer):
 from CvHookGameOptions import *
 from CvHookCalendar import *
 from CvHookTreaty import *
+from CvHookReligion import *

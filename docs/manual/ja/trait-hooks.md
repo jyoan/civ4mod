@@ -193,6 +193,8 @@ XML の Python の式（志向・建物・昇進・技術・社会制度・ユ�
 | `addCulture(pCity, iCulture)` | 持ち主の文化（文化範囲のタイルにも）。 |
 | `addPromotion(pUnit, 'PROMOTION_X')` | 昇進を与える。 |
 | `addRandomPromotion(pUnit, ['PROMOTION_X', 'PROMOTION_Y'])`（v3） | 一覧のうち、まだ持っていない昇進を 1 つランダムに与え、持ち主にメッセージを出す。 |
+| `offerReligionErasure(pPlayer, pCity, iGoldPerBuilding, iAnarchyTurns, iAttitude)`（v3） | `PyOnCityAcquired` 用。都市が宗教の聖都なら、その宗教を世界から消すかを選ぶ（下の節）。 |
+| `eraseHolyCityReligions(pPlayer, pCity, iGoldPerBuilding, iAnarchyTurns, iAttitude)`（v3） | 都市が聖都になっている宗教を、聞かずに消す（下の節）。 |
 | `grantNextBonus(pPlayer, eTrait, pCity, ['BONUS_X', 'BONUS_Y'], iNum, iMinCoastalDistance)`（v3） | `PyOnCityFounded` 用。首都と別の陸地の都市か、首都から `iMinCoastalDistance` タイル以上離れた沿岸の都市（0 なら別の陸地だけ）が、一覧の次の資源を `iNum` 個出すようになる。技術も施設も要らない。資源ごとに 1 ゲームに 1 回で、志向のカウンターを使う。 |
 | `healUnit(pUnit, iPercent)` | 最大体力のこの割合だけ回復する。 |
 | `gainExperience(pUnit, iExperience)` | ユニットの経験値 +N。戦闘の経験値ではないので、経験値の補正・大将軍ポイント・上限なし。 |
@@ -245,6 +247,21 @@ XML の Python の式（志向・建物・昇進・技術・社会制度・ユ�
 - **寿命:** 戦争が続く間は残ります。チームがどの文明（蛮族・小文明を除く）とも交戦しなくなると、壁はすべて消えます。持ち主が変わったタイルの壁も消えます。セーブされます。
 - 見えているタイルの壁は、辺の線として地図に出ます。万里の長城の絵にもできます（[labyrinth-walls.md](labyrinth-walls.md)）。持ち主と交戦中の文明にメッセージが出ます（`szMessageKey` で替えられます）。
 - 乱数は `getSorenRandNum` を使うので、マルチプレイでずれません。
+- 説明文は自動では出ないので、志向の `Help` に書きます。
+
+### offerReligionErasure（宗教を世界から消す）
+
+v3 で足しました（`CvHookReligion.py`）。聖都を占領したとき、その宗教を世界から消せます。人間はポップアップで選び、AI は必ず消します。
+
+```xml
+<PyOnCityAcquired>bConquest and offerReligionErasure(pPlayer, pCity, 10, 1, -3)</PyOnCityAcquired>
+```
+
+- **なくなるもの:** すべての都市の信仰と聖都、その宗教の寺院・僧院・大聖堂・聖堂（建物の `ReligionType`）、宣教師。その宗教の使徒宮殿もなくなります。ほかの世界遺産は残ります。消えた宗教は二度と創始されません。
+- **得るもの:** 壊した建物 1 つにつき `iGoldPerBuilding` の金（ゲーム速度で変わります）。
+- **国教にしていた文明:** 国教を失い、`iAnarchyTurns` ターンの無政府状態になります。消したプレイヤーへの態度が `iAttitude` だけ変わり、元に戻りません。
+- `eraseHolyCityReligions` は、占領のときでなくても、都市が聖都になっている宗教を消します。[`bPrereqHolyCity`](improvement-civic.md) のプロジェクトの `PyOnBuilt` に書くと、すでに持っている聖都の宗教を消すプロジェクトになります。
+- 宗教を 1 つ指定して消すには `eraseReligion(pPlayer, eReligion, iGoldPerBuilding, iAnarchyTurns, iAttitude)` を使います。
 - 説明文は自動では出ないので、志向の `Help` に書きます。
 
 ## 暦による偉人

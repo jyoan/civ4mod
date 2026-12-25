@@ -193,6 +193,8 @@ All are in `CvHookUtils.py` (and the files it imports at its end). You can call 
 | `addCulture(pCity, iCulture)` | Culture of the owner (and of the tiles in the culture range). |
 | `addPromotion(pUnit, 'PROMOTION_X')` | Gives a promotion. |
 | `addRandomPromotion(pUnit, ['PROMOTION_X', 'PROMOTION_Y'])` (v3) | Gives one random promotion of the list that the unit does not have yet, and tells the owner. |
+| `offerReligionErasure(pPlayer, pCity, iGoldPerBuilding, iAnarchyTurns, iAttitude)` (v3) | For `PyOnCityAcquired`. If the city is the holy city of a religion, the player can erase the religion from the world (see below). |
+| `eraseHolyCityReligions(pPlayer, pCity, iGoldPerBuilding, iAnarchyTurns, iAttitude)` (v3) | Erases the religions whose holy city is the city, without asking (see below). |
 | `grantNextBonus(pPlayer, eTrait, pCity, ['BONUS_X', 'BONUS_Y'], iNum, iMinCoastalDistance)` (v3) | For `PyOnCityFounded`. A city on another landmass than the capital, or a coastal city at least `iMinCoastalDistance` tiles from the capital (0: only another landmass), produces `iNum` of the next resource of the list. It needs no technology and no improvement. Each resource is given once in a game, counted with the counter of the trait. |
 | `healUnit(pUnit, iPercent)` | Heals the percent of the maximum hit points. |
 | `gainExperience(pUnit, iExperience)` | Experience +N for the unit. It is not from combat, so no experience modifiers, no great general points and no limit. |
@@ -246,6 +248,21 @@ On the side that war is declared on (`bAggressor` false), if the land has no wal
 - Walls of visible tiles are drawn as lines on the edges. They can also be drawn as the Great Wall ([labyrinth-walls.md](labyrinth-walls.md)). The civilizations at war with the owner get a message (`szMessageKey` replaces it).
 - The random numbers use `getSorenRandNum`, so multiplayer stays in step.
 - The help is not written automatically; write it in the trait's `Help`.
+
+### offerReligionErasure (erase a religion from the world)
+
+Added in v3 (`CvHookReligion.py`). A player who captures a holy city can erase its religion from the world. A human player chooses in a popup, and the AI always does it.
+
+```xml
+<PyOnCityAcquired>bConquest and offerReligionErasure(pPlayer, pCity, 10, 1, -3)</PyOnCityAcquired>
+```
+
+- **What is lost:** the religion in every city and its holy city, its temples, monasteries, cathedrals and shrine (the `ReligionType` of the buildings), and its missionaries. An Apostolic Palace of the religion is lost too. The other world wonders stay. The religion can never be founded again.
+- **What the player gets:** `iGoldPerBuilding` gold for each building destroyed (it depends on the game speed).
+- **Civilizations with this state religion:** they lose it and have `iAnarchyTurns` turns of anarchy. Their attitude to the player changes by `iAttitude` for good.
+- `eraseHolyCityReligions` erases the religions of a holy city at any time. In `PyOnBuilt` of a project with [`bPrereqHolyCity`](improvement-civic.md) it makes a project that erases the religion of a holy city you already own.
+- To erase one religion, use `eraseReligion(pPlayer, eReligion, iGoldPerBuilding, iAnarchyTurns, iAttitude)`.
+- The text of the trait does not show this, so write it in the `Help` of the trait.
 
 ## Great people by the calendar
 

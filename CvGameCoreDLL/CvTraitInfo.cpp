@@ -242,6 +242,7 @@ m_iGreatPeopleRatePerReligion(0),
 m_pabSpecialBuildingNotRequired(NULL),
 m_bOtherReligionsToCapital(false),
 m_bNoForeignCultureAnger(false),
+m_bNoStateReligion(false),
 m_iWonderGreatPeopleTurns(0),
 m_iWonderProductionCulturePercent(0),
 m_paiWorldWonderCommerceChange(NULL),
@@ -2159,6 +2160,13 @@ bool CvTraitInfo::isSpecialBuildingNotRequired(int i) const
 bool CvTraitInfo::isOtherReligionsToCapital() const
 {
 	return m_bOtherReligionsToCapital;
+}
+
+// Religion/bNoStateReligion (added by Trait Workshop): the player never has a state religion, whatever its civics are
+// (CvPlayer::isStateReligion)
+bool CvTraitInfo::isNoStateReligion() const
+{
+	return m_bNoStateReligion;
 }
 
 // bNoForeignCultureAnger (added by Trait Workshop): no unhappiness from the culture of other players (CvCity::getCulturePercentAnger)
@@ -5698,7 +5706,7 @@ void CvTraitInfo::readPass4()
 // the old names. A list that is an array is set to zero when its node is left out
 void CvTraitInfo::readNodes(CvXMLLoadUtility* pXML)
 {
-	// Religion: the effects per religion in the cities
+	// Religion: the effects per religion in the cities, and no state religion
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Religion"))
 	{
 		pXML->GetChildXmlValByName(&m_iHappinessPerReligion, "iHappiness");
@@ -5708,6 +5716,7 @@ void CvTraitInfo::readNodes(CvXMLLoadUtility* pXML)
 		readYieldChanges(pXML, "Yields", &m_paiYieldPerReligion);
 		pXML->GetChildXmlValByName(&m_iExperiencePerReligion, "iExperience");
 		pXML->GetChildXmlValByName(&m_iGreatPeopleRatePerReligion, "iGreatPeopleRate");
+		pXML->GetChildXmlValByName(&m_bNoStateReligion, "bNoStateReligion");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 	else

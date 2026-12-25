@@ -280,6 +280,13 @@
 - キャッシュの形式: `CvCivicInfo` `uiFlag=10`。
 - Python: `CvCivicInfo.isClosedBorders()`・`isHiddenTerritory()`
 
+### `ProjectInfo/bPrereqHolyCity`
+
+- ファイル: `CIV4ProjectInfo.xml`
+- 2026-12-25（ゲーム内は未確認）。どれかの宗教の聖都だけが作れる。ほかの都市の生産の一覧には出ない（`CvCity::canCreate`）。建設中に聖都でなくなると、キューから外れる。
+- 説明文 `TXT_KEY_PROJECT_REQUIRES_HOLY_CITY`（「宗教の聖都が必要」。ペディアと、満たしていない都市）。
+- Python: `CvProjectInfo.isPrereqHolyCity()`
+
 ### `ProjectInfo/RelocateDirection`
 
 - ファイル: `CIV4ProjectInfo.xml`

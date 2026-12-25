@@ -1035,6 +1035,7 @@
 		<element type="iCommerce" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="iGreatPeopleRate" content="textOnly" dt:type="int"/>
+	<ElementType name="bNoStateReligion" content="textOnly" dt:type="boolean"/>
 	<ElementType name="Religion" content="eltOnly">
 		<element type="iHappiness" minOccurs="0"/>
 		<element type="iHealth" minOccurs="0"/>
@@ -1043,6 +1044,7 @@
 		<element type="Yields" minOccurs="0"/>
 		<element type="iExperience" minOccurs="0"/>
 		<element type="iGreatPeopleRate" minOccurs="0"/>
+		<element type="bNoStateReligion" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="bOtherReligionsToCapital" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bClaimLastReligion" content="textOnly" dt:type="boolean"/>
@@ -1717,7 +1719,6 @@
 	<ElementType name="bOutmatched" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bInvaded" content="textOnly" dt:type="boolean"/>
 	<ElementType name="StateReligion" content="textOnly"/>
-	<ElementType name="bNoStateReligion" content="textOnly" dt:type="boolean"/>
 	<ElementType name="EraMin" content="textOnly"/>
 	<ElementType name="EraMax" content="textOnly"/>
 	<ElementType name="PrereqCivic" content="textOnly"/>

@@ -17,12 +17,14 @@
 | `Yields` | `<iYield>` のリスト | 宗教 1 つにつき、都市の産出。食料・生産・商業の順。 |
 | `iExperience` | 整数 | 宗教 1 つにつき、その都市で作ったユニットの経験値（徴兵は本体どおり半分）。 |
 | `iGreatPeopleRate` | 整数（%） | 宗教 1 つにつき、都市の偉人率の補正。 |
+| `bNoStateReligion` | 真偽（v3） | プレイヤーは国教を持てない。宗教の数とは関係なく効く。 |
 
 - リストは項目の数より短くてよい。残りは 0。
 - `Commerces` と `Yields` は、本体の宗教が与える商業（聖都の聖堂など）に足される。都市画面の内訳では宗教の分に入る。
 - 幸福・健康・補正は、都市の内訳に「都市の宗教の数により」の行で出る。
 - 都市画面の宗教のアイコンの説明に、その宗教の分の値が出る（たとえば「+5% 研究」）。
 - 志向の説明文に、それぞれの行が出る（たとえば「都市の宗教 1 つにつき +1 文化」）。
+- `bNoStateReligion` があると、どの社会制度を採用しても国教がない状態になる。改宗できず、外交やスパイでも改宗させられない。志向を失うと、前の国教に戻る。AI は、国教に関する社会制度の効果を数えずに社会制度を選ぶ。
 
 ```xml
 <Religion>
@@ -44,8 +46,8 @@
 
 ### Python
 
-- `CvTraitInfo`: `getHappinessPerReligion()`、`getHealthPerReligion()`、`getCommercePerReligion(eCommerce)`、`getCommercePercentPerReligion(eCommerce)`、`getYieldPerReligion(eYield)`、`getExperiencePerReligion()`、`getGreatPeopleRatePerReligion()`。
-- `CyPlayer`: `getHappinessPerReligion()`、`getHealthPerReligion()`、`getCommercePerReligion(eCommerce)`、`getYieldPerReligion(eYield)`。プレイヤーの志向の合計を返す。
+- `CvTraitInfo`: `getHappinessPerReligion()`、`getHealthPerReligion()`、`getCommercePerReligion(eCommerce)`、`getCommercePercentPerReligion(eCommerce)`、`getYieldPerReligion(eYield)`、`getExperiencePerReligion()`、`getGreatPeopleRatePerReligion()`、`isNoStateReligion()`。
+- `CyPlayer`: `getHappinessPerReligion()`、`getHealthPerReligion()`、`getCommercePerReligion(eCommerce)`、`getYieldPerReligion(eYield)`。プレイヤーの志向の合計を返す。`isNoStateReligion()`、`getLastStateReligion()`（社会制度や志向のせいで効いていない間も含めた国教。なければ -1）。
 
 ## TraitInfo/SpecialBuildingNotRequireds
 

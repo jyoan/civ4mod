@@ -424,6 +424,7 @@ public:
 	int getGreatPeopleRatePerReligion() const;	// Exposed to Python (added by Trait Workshop)
 	bool isOtherReligionsToCapital() const;	// Exposed to Python (added by Trait Workshop)
 	bool isNoForeignCultureAnger() const;	// Exposed to Python (added by Trait Workshop)
+	bool isNoStateReligion() const;	// Exposed to Python (added by Trait Workshop)
 	int getWonderGreatPeopleTurns() const;	// added by Trait Workshop
 	int getWonderProductionCulturePercent() const;	// added by Trait Workshop
 	int getFeatureConversionChance(FeatureTypes eFrom, FeatureTypes eTo) const;	// added by Trait Workshop: FeatureConversions of the traits

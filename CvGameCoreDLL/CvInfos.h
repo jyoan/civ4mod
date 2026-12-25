@@ -5107,6 +5107,7 @@ public:
 	const std::vector<int>& getPrereqOrTraitsVector() const;
 
 	int getRelocateDirection() const;						// Exposed to Python: RelocateDirection (added by Trait Workshop)
+	bool isPrereqHolyCity() const;							// Exposed to Python: bPrereqHolyCity (added by Trait Workshop)
 	// The Python hooks and the Actions (added by Trait Workshop, CvInfoEvents.h)
 	const CvInfoEvents& getEvents() const;
 	void resolveActions(int iInfo);			// after all the infos are loaded
@@ -5156,6 +5157,7 @@ protected:
 	std::vector<int> m_aiPrereqOrTechs;	// added by Trait Workshop
 	std::vector<int> m_aiPrereqOrTraits;	// added by Trait Workshop
 	int m_iRelocateDirection;	// added by Trait Workshop
+	bool m_bPrereqHolyCity;	// added by Trait Workshop
 	CvInfoEvents m_kEvents;	// added by Trait Workshop
 	int m_iAIWeight;	// added by Trait Workshop
 
@@ -5802,6 +5804,7 @@ public:
 	bool isSpecialBuildingNotRequired(int i) const;	// Exposed to Python (added by Trait Workshop), as the civics
 	bool isOtherReligionsToCapital() const;		// Exposed to Python (added by Trait Workshop)
 	bool isNoForeignCultureAnger() const;		// Exposed to Python (added by Trait Workshop)
+	bool isNoStateReligion() const;				// Exposed to Python: Religion/bNoStateReligion (added by Trait Workshop)
 	// CityPlotBuildingProductionModifiers (added by Trait Workshop): production % of the buildings of the target (a building class,
 	// a special building, the religious buildings or the world wonders) for each plot of the terrain and/or feature in the
 	// city radius (our territory, not the city plot). NO_... for the parts not set
@@ -6381,6 +6384,7 @@ protected:
 	std::vector<int> m_aiSpecialBuildingNotRequiredValues;
 	bool m_bOtherReligionsToCapital;	// added by Trait Workshop
 	bool m_bNoForeignCultureAnger;	// added by Trait Workshop
+	bool m_bNoStateReligion;	// added by Trait Workshop
 	std::vector<int> m_aiCityPlotProdTerrain;	// CityPlotBuildingProductionModifiers (added by Trait Workshop)
 	std::vector<int> m_aiCityPlotProdFeature;
 	std::vector<int> m_aiCityPlotProdBuildingClass;	// resolved in readPass3()

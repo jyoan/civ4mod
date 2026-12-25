@@ -213,6 +213,23 @@
 - 名前は `pPlayer`（志向の持ち主）・`eTrait`・`pCity`（建てたプレイヤーの都市。建てた人は `pCity.getOwner()`）。
 - DLL は `CvPlayer::doTraitPythonHook(TRAIT_PYHOOK_OTHER_CITY_FOUNDED, pCity)`
 
+## 宗教を世界から消す（`offerReligionErasure`・`eraseHolyCityReligions`・`eraseReligion`）
+
+- ファイル: `CvHookReligion.py`
+- 2026-12-25（ゲーム内は未確認）。織田信長の比叡山焼き討ち。
+- `offerReligionErasure(pPlayer, pCity, iGoldPerBuilding, iAnarchyTurns, iAttitude)`: `PyOnCityAcquired` 用。都市が宗教の聖都なら、その宗教を消すかを選ぶ。人間はポップアップ（宗教ごとに 1 つ。`TXT_KEY_POPUP_ERASE_RELIGION`、ModNetMessage `-20261225`）、AI は必ず消す。例: `bConquest and offerReligionErasure(pPlayer, pCity, 10, 1, -3)`
+  - 答えが届いたとき、聖都がほかのプレイヤーのものなら何もしない。続けて出る「都市を破壊するか」で破壊して聖都がなくなっていても、消せる。
+  - 答える前にロードすると、もう一度は出ない（プロジェクトのほうで消せる）。
+- `eraseHolyCityReligions(pPlayer, pCity, ...)`: 都市が聖都になっている宗教を、聞かずにすべて消す（`bPrereqHolyCity` のプロジェクトの `PyOnBuilt` 用）。消した数を返す。
+- `eraseReligion(pPlayer, eReligion, ...)`: 宗教を消す。どの都市にもなければ何もしない。
+  - 全都市（蛮族も）から宗教がなくなり、聖都もなくなる。創始された記録は残るので、二度と創始されない。
+  - `ReligionType` がその宗教の建物（寺院・僧院・大聖堂・聖堂）と、その宗教の決議の建物（`VoteSourceType`。使徒宮殿とバチカン）を壊す。ほかの世界遺産は残る。決議の宗教は「なし」に戻す。
+  - その宗教を広めるユニット（宣教師）が消える。
+  - 国教にしていた文明は国教を失い、`iAnarchyTurns` ターンの無政府状態（宗教志向でも起きる）と、`pPlayer` への態度 `iAttitude`（`AI_changeAttitudeExtra`。消えない。同じチームは除く）。社会制度が国教を認めていない間の、前の国教も消える。
+  - 壊した建物 1 つにつき `iGoldPerBuilding` の金（ゲーム速度の `Train` で掛ける）。世界中の分を数える。
+  - 全員に `TXT_KEY_MISC_RELIGION_ERASED`、国教だった文明に `TXT_KEY_MISC_STATE_RELIGION_ERASED`、本人に没収した金 `TXT_KEY_MISC_RELIGION_ERASED_GOLD`。
+- 志向とプロジェクトの説明文には自動で出ないので、`Help` と `Strategy` に書く。
+
 ## 優先地域（`chooseTreatyZone`・`treatyZoneTurn`・`offerTreatyTerms`）
 
 - ファイル: `CvHookUtils.py`

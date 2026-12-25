@@ -924,6 +924,7 @@
 		<element type="TechType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="RelocateDirection" content="textOnly"/>
+	<ElementType name="bPrereqHolyCity" content="textOnly" dt:type="boolean"/>
 	<ElementType name="ProjectInfo" content="eltOnly">
 		<element type="Type"/>
 		<element type="Description"/>
@@ -944,6 +945,7 @@
 		<element type="bSpaceship"/>
 		<element type="bAllowsNukes"/>
 		<element type="RelocateDirection" minOccurs="0"/>
+		<element type="bPrereqHolyCity" minOccurs="0"/>
 		<element type="Button"/>
 		<element type="PrereqProjects"/>
 		<element type="VictoryThresholds"/>

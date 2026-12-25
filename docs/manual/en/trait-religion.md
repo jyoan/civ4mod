@@ -17,12 +17,14 @@ A node that gives a bonus **for each religion in a city**. A religion counts if 
 | `Yields` | list of `<iYield>` | Yield of the city for each religion: food, production, commerce, in this order. |
 | `iExperience` | int | Experience points of the units trained in the city, for each religion (a drafted unit gets half, as in the base game). |
 | `iGreatPeopleRate` | int (%) | Great person rate modifier of the city for each religion. |
+| `bNoStateReligion` | boolean (v3) | The player cannot have a state religion. This does not depend on the number of religions. |
 
 - A list can be shorter than the number of entries; the rest is 0.
 - `Commerces` and `Yields` are added to the commerce that religions give in the base game (the holy city shrine and so on), so on the city screen they are shown in the part of religions.
 - The happiness, the health and the modifiers appear in the breakdown of the city, in a line "by the number of religions in the city".
 - The icon of each religion in the city screen shows the value of that religion in its help text (for example "+5% research").
 - The text of the trait shows each line, for example "+1 culture for each religion in the city".
+- With `bNoStateReligion` the player has no state religion under any civic. The player cannot convert, and neither diplomacy nor spies can convert the player. When the trait is lost, the earlier state religion comes back. The AI ignores what a civic does for a state religion when it chooses civics.
 
 ```xml
 <Religion>
@@ -44,8 +46,8 @@ A node that gives a bonus **for each religion in a city**. A religion counts if 
 
 ### Python
 
-- `CvTraitInfo`: `getHappinessPerReligion()`, `getHealthPerReligion()`, `getCommercePerReligion(eCommerce)`, `getCommercePercentPerReligion(eCommerce)`, `getYieldPerReligion(eYield)`, `getExperiencePerReligion()`, `getGreatPeopleRatePerReligion()`.
-- `CyPlayer`: `getHappinessPerReligion()`, `getHealthPerReligion()`, `getCommercePerReligion(eCommerce)`, `getYieldPerReligion(eYield)` give the sum of the traits of the player.
+- `CvTraitInfo`: `getHappinessPerReligion()`, `getHealthPerReligion()`, `getCommercePerReligion(eCommerce)`, `getCommercePercentPerReligion(eCommerce)`, `getYieldPerReligion(eYield)`, `getExperiencePerReligion()`, `getGreatPeopleRatePerReligion()`, `isNoStateReligion()`.
+- `CyPlayer`: `getHappinessPerReligion()`, `getHealthPerReligion()`, `getCommercePerReligion(eCommerce)`, `getYieldPerReligion(eYield)` give the sum of the traits of the player. `isNoStateReligion()`; `getLastStateReligion()` is the state religion, also while the civics or a trait keep it from having an effect (-1 if none).
 
 ## TraitInfo/SpecialBuildingNotRequireds
 

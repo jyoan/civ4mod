@@ -3127,6 +3127,15 @@
 			<PyOnCityFounded>grantNextBonus(pPlayer, eTrait, pCity, ['BONUS_INCENSE', 'BONUS_SPICES'], 2, 5)</PyOnCityFounded>
 			<PyOnUnitBuilt>addRandomPromotion(pUnit, ['PROMOTION_COMBAT1', 'PROMOTION_COVER', 'PROMOTION_SHOCK'])</PyOnUnitBuilt>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_ERASE_RELIGION</Type>
+			<Description>TXT_KEY_TRAIT_TEST_ERASE_RELIGION</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_ERASE_RELIGION_SHORT</ShortDescription>
+			<Religion>
+				<bNoStateReligion>1</bNoStateReligion>
+			</Religion>
+			<PyOnCityAcquired>bConquest and offerReligionErasure(pPlayer, pCity, 10, 1, -3)</PyOnCityAcquired>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
 			<Type>TRAIT_BUSHIDO</Type>

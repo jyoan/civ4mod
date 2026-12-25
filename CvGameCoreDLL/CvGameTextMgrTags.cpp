@@ -2645,7 +2645,7 @@ void CvGameTextMgr::setProjectHelpRelocate(CvWStringBuffer& szBuffer, CvProjectI
 	}
 }
 
-// setProjectHelp: PrereqOrTechs and PrereqOrTraits
+// setProjectHelp: PrereqOrTechs, PrereqOrTraits and bPrereqHolyCity
 void CvGameTextMgr::setProjectHelpPrereqOrs(CvWStringBuffer& szBuffer, CvProjectInfo& kProject, CvCity* pCity, PlayerTypes ePlayer)
 {
 	CvWString szTempBuffer;
@@ -2689,6 +2689,13 @@ void CvGameTextMgr::setProjectHelpPrereqOrs(CvWStringBuffer& szBuffer, CvProject
 		{
 			buildPrereqOrTraitsString(szBuffer, kProject.getPrereqOrTraitsVector());
 		}
+	}
+
+	// bPrereqHolyCity (added by Trait Workshop)
+	if (kProject.isPrereqHolyCity() && (pCity == NULL || !pCity->isHolyCity()))
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROJECT_REQUIRES_HOLY_CITY"));
 	}
 }
 

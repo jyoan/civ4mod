@@ -2297,6 +2297,12 @@ bool CvCity::canCreate(ProjectTypes eProject, bool bContinue, bool bTestVisible)
 		}
 	}
 
+	// bPrereqHolyCity of the project (added by Trait Workshop): hidden in the other cities
+	if (GC.getProjectInfo(eProject).isPrereqHolyCity() && !isHolyCity())
+	{
+		return false;
+	}
+
 	pyCity = new CyCity((CvCity*)this);
 	CyArgsList argsList2; // XXX
 	argsList2.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
