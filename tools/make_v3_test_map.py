@@ -1,6 +1,6 @@
 # Writes PublicMaps\Claude_Test_V3.CivBeyondSwordWBSave: one test scenario for the features that were added to v3 on 2026-12-22 to
 # 2026-12-24 without a check in the game: iAIWeight of the improvements, iAIValue of the Actions, the likes and dislikes of the
-# leaders, iNonMilitaryProductionModifier, ImprovementSpecialistThresholds, SpecialistGreatPeoplePoints, iDebtTurns,
+# leaders, iNonMilitaryProductionModifier, ImprovementSpecialistThresholds, SpecialistGreatPeoplePoints,
 # IgnoreTechPrereqs/Techs, RivalTechCosts and SmuggleBonuses. The steps and the expected values are in docs/test-data.md; the numbers
 # of the signs on the map are the numbers of the steps.
 # The human player (player 0: the test AI civilization, which can change its civics every turn) starts with everything that the AI
