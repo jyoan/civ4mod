@@ -1676,7 +1676,7 @@ void CvGameTextMgr::setFoodHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		szBuffer.append(NEWLINE);
 	}
 
-	szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_FOOD_EATEN_POPULATION", city.getPopulation() * GC.getFOOD_CONSUMPTION_PER_POPULATION(), info.getChar()));
+	szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_FOOD_EATEN_POPULATION", city.getPopulation() * city.getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION), info.getChar()));	// RuleChanges of the traits (changed by Trait Workshop)
 
 	iEatenUnhealthy = std::max(0, -city.healthRate());
 	if (iEatenUnhealthy > 0)

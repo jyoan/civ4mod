@@ -399,8 +399,6 @@ void CvGame::updateColoredPlots()
 
 		if (pHeadSelectedUnit->isBlockading())
 		{
-			int iBlockadeRange = GC.getDefineINT("SHIP_BLOCKADE_RANGE");
-
 			for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; ++iPlayer)
 			{
 				CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
@@ -412,6 +410,8 @@ void CvGame::updateColoredPlots()
 					{
 						if (pLoopUnit->isBlockading())
 						{
+							int iBlockadeRange = pLoopUnit->getRuleValue(TRAIT_RULE_SHIP_BLOCKADE_RANGE);	// RuleChanges of the traits (changed by Trait Workshop)
+
 							for (int i = -iBlockadeRange; i <= iBlockadeRange; ++i)
 							{
 								for (int j = -iBlockadeRange; j <= iBlockadeRange; ++j)

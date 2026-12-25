@@ -46,6 +46,10 @@ void CvPlayer::constructTraitWorkshop()
 	m_eHeldTraitsCivilization = NO_CIVILIZATION;
 	m_bHeldTraitsNoCivTraits = false;
 	m_bHeldTraitsNoLeaderTraits = false;
+	for (int iI = 0; iI < NUM_TRAIT_RULE_TYPES; iI++)
+	{
+		m_aiRuleChanges[iI] = 0;	// RuleChanges of the traits
+	}
 	m_paiConditionalTraitCount = NULL;
 	m_paiTraitTurns = NULL;
 	m_paiTraitCounter = NULL;

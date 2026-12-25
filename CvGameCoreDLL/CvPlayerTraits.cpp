@@ -128,6 +128,7 @@ const std::vector<TraitTypes>& CvPlayer::getHeldTraits() const
 		m_eHeldTraitsCivilization = eCivilization;
 		m_bHeldTraitsNoCivTraits = bNoCivTraits;
 		m_bHeldTraitsNoLeaderTraits = bNoLeaderTraits;
+		cacheRuleChanges();	// RuleChanges (CvRuleChanges.cpp)
 	}
 #if TRAIT_CACHE_SELF_CHECK
 	else
@@ -191,6 +192,7 @@ void CvPlayer::changeFreeTraitCount(TraitTypes eTrait, int iChange)
 	if (bOldHasTrait != (hasBaseTrait(eTrait) || (getFreeTraitCount(eTrait) + iChange > 0)))
 	{
 		updateTraitBonusPlots(eTrait, false);
+		updateTraitRules(eTrait, false);	// RuleChanges (added by Trait Workshop)
 	}
 
 	m_paiFreeTraitCount[eTrait] += iChange;
@@ -200,6 +202,7 @@ void CvPlayer::changeFreeTraitCount(TraitTypes eTrait, int iChange)
 	if (bOldHasTrait != hasTrait(eTrait))
 	{
 		updateTraitBonusPlots(eTrait, true);
+		updateTraitRules(eTrait, true);	// RuleChanges (added by Trait Workshop)
 
 		// bBarbarianAlly (added by Trait Workshop)
 		if (GC.getTraitInfo(eTrait).isBarbarianAlly())

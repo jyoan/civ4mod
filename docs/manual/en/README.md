@@ -65,7 +65,7 @@ A trait (`TraitInfo` in `CIV4TraitInfos.xml`) is the main place for new effects.
 | Make a promotion that changes combat | `promotion-combat.md` and `promotion.md`. |
 | Add a spell or a unit action | `spell.md`. |
 | Make an effect depend on the map (New World, overseas, distant) | `trait-territory.md`. |
-| Change a rule for the whole game | `misc.md` (game options, `GlobalDefinesAlt.xml`). |
+| Change a rule for the whole game | `misc.md` (game options, `GlobalDefinesAlt.xml`). To change a constant for one civilization only, see `RuleChanges` in [trait-rules.md](trait-rules.md). |
 | Start a mechanism of the mod from Python (walls, an excommunication, a unit that changes sides) | `python-api.md`. |
 
 ## Common rules

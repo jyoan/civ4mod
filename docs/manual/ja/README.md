@@ -65,7 +65,7 @@ XML を書いたことがなくても大丈夫です。この 2 つから始め�
 | 戦闘を変える昇進を作る | `promotion-combat.md`、`promotion.md`。 |
 | 呪文やユニットの行動を足す | `spell.md`。 |
 | 地図で効果を変える（新世界・海外・遠方） | `trait-territory.md`。 |
-| ゲーム全体のルールを変える | `misc.md`（ゲームオプション、`GlobalDefinesAlt.xml`）。 |
+| ゲーム全体のルールを変える | `misc.md`（ゲームオプション、`GlobalDefinesAlt.xml`）。1 つの文明だけ定数を変えるときは [trait-rules.md](trait-rules.md) の `RuleChanges`。 |
 | Mod の仕組みを Python から動かす（壁、破門、寝返るユニット） | `python-api.md`。 |
 
 ## 共通のルール

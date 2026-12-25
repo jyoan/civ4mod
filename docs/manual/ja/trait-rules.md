@@ -56,6 +56,69 @@
 </CivicRules>
 ```
 
+### TraitInfo/RuleChanges（v3）
+
+- 値: `RuleChange` のリスト。それぞれ、定数の名前 `DefineName` と、足す数 `iChange`（マイナスも可）を持つ。
+- `GlobalDefines.xml` の定数は、元のゲームでは全文明に共通です。このノードは、志向を持つプレイヤーの値だけを変えます。ほかの文明の値は変わりません。
+- 全文明の値を変えたいときは、`GlobalDefines.xml` を書き換えます。志向はその値に足し引きします。
+- 複数の志向が同じ定数を変えるときは、合計します。結果は、下の表の範囲に収まります。
+- 変えられるのは、次の 30 個です。
+
+| 定数 | 元の値 | 範囲 | 意味 |
+|---|---|---|---|
+| `CITY_HEAL_RATE` | 20 | 0〜100 | 都市でのユニットの回復（%）。 |
+| `FRIENDLY_HEAL_RATE` | 15 | 0〜100 | 自国・同じチーム・属国などの領土での回復（%）。 |
+| `NEUTRAL_HEAL_RATE` | 10 | 0〜100 | 中立の土地での回復（%）。 |
+| `ENEMY_HEAL_RATE` | 5 | 0〜100 | 敵の領土での回復（%）。 |
+| `MAX_FORTIFY_TURNS` | 5 | 0〜100 | 守りを固めたボーナスが増え続けるターン数。スパイが都市で待つ割引のターン数も同じ。 |
+| `FORTIFY_MODIFIER_PER_TURN` | 5 | 0〜100 | 守りを固めたボーナスの、1 ターンごとの増え方（%）。 |
+| `RIVER_ATTACK_MODIFIER` | -25 | -100〜100 | 川を渡って攻撃するときの修正（%）。プラスにすると、川越しの攻撃が有利になる。 |
+| `AMPHIB_ATTACK_MODIFIER` | -50 | -100〜100 | 船の上から陸を攻撃するときの修正（%）。 |
+| `MAX_WITHDRAWAL_PROBABILITY` | 90 | 0〜100 | 昇進で上げられる退却のチャンスの上限（%）。 |
+| `MAX_EXPERIENCE_PER_COMBAT` | 10 | 1〜1000 | 1 回の戦闘で得られる経験値の上限。 |
+| `WARLORD_EXTRA_EXPERIENCE_PER_UNIT_PERCENT` | 0 | 0〜50 | 大将軍が同じマスのユニットに与える経験値の、2 体目からの 1 体ごとの増え方（%）。合計で +50% まで。元のゲームは 0。 |
+| `SHIP_BLOCKADE_RANGE` | 3 | 1〜10 | 船の海上封鎖が届くマス数。 |
+| `MAX_CITY_DEFENSE_DAMAGE` | 100 | 0〜100 | 自国の都市の防御が、砲撃で失われる割合の上限（%）。0 なら砲撃されない。 |
+| `CITY_DEFENSE_DAMAGE_HEAL_RATE` | 5 | 0〜100 | 砲撃された自国の都市の防御の、1 ターンごとの回復（%）。 |
+| `GREAT_PEOPLE_THRESHOLD_INCREASE` | 50 | 0〜1000 | 偉人が 1 人生まれるごとに、次に必要なポイントが増える割合（%）。志向を持つ前に増えた分は変わらない。 |
+| `GREAT_GENERALS_THRESHOLD` | 30 | 1〜10000 | 大将軍の誕生に必要な経験ポイントの基本値（ゲーム速度などの補正の前）。 |
+| `GREAT_GENERALS_THRESHOLD_INCREASE` | 50 | 0〜1000 | 大将軍が 1 人生まれるごとに、次に必要な経験ポイントが増える割合（%）。すでに増えた分は変わらない。 |
+| `GOLDEN_AGE_UNITS_MULTIPLIER` | 1 | 0〜100 | 偉人で黄金時代を起こすたびに、次に必要な偉人が増える人数。0 ならいつも 1 人で起こせる。 |
+| `FOOD_CONSUMPTION_PER_POPULATION` | 2 | 1〜10 | 市民 1 人が食べる食料。 |
+| `CITY_GROWTH_MULTIPLIER` | 2 | 0〜100 | 都市の成長に必要な食料が、人口 1 ごとに増える量（ゲーム速度の補正の前）。元のゲームの必要量は 20 + 人口 × 2。 |
+| `HURRY_POP_ANGER` | 1 | 0〜10 | 人口を使う緊急生産 1 回で不満になる人数。 |
+| `HURRY_ANGER_DIVISOR` | 10 | 1〜1000 | その不満が続くターン数（標準の速度）。 |
+| `MAXED_BUILDING_GOLD_PERCENT` | 100 | 0〜1000 | ほかの文明に先に建てられた遺産の生産を、ゴールドに換える割合（%）。あふれて失われる建造物の生産も同じ。 |
+| `UNIT_UPGRADE_COST_PER_PRODUCTION` | 3 | 0〜100 | アップグレードの費用の、生産コストの差 1 ごとのゴールド。 |
+| `OVERSEAS_TRADE_MODIFIER` | 100 | 0〜10000 | 別の大陸の都市との交易路の割り増し（%）。相手の都市の収入は変わらない。 |
+| `TECH_COST_KNOWN_PREREQ_MODIFIER` | 20 | 0〜1000 | 「どれか 1 つでよい」前提技術を 1 つ知るごとの、研究の割り増し（%）。 |
+| `MIN_REVOLUTION_TURNS` | 5 | 0〜100 | 社会制度を変えてから、次に変えられるまでのターン数（無政府状態は別）。0 でも 1 ターンは待つ。 |
+| `MIN_CONVERSION_TURNS` | 5 | 0〜100 | 国教を変えてから、次に変えられるまでのターン数。0 でも 1 ターンは待つ。 |
+| `VASSAL_HAPPINESS` | 1 | 0〜10 | 属国 1 つごとに、自国の都市で増える幸福。自国が属国のときは、同じ数の不満になる。 |
+| `ESPIONAGE_EACH_TURN_UNIT_COST_DECREASE` | 10 | 0〜100 | スパイが都市で 1 ターン待つごとの、諜報任務の費用の割引（%）。待つターン数の上限は `MAX_FORTIFY_TURNS`。合計で 100% を超えると 0 になる。 |
+
+- 戦闘の定数は、志向を持つプレイヤーのユニットに、どこにいても効きます。`RIVER_ATTACK_MODIFIER` と `AMPHIB_ATTACK_MODIFIER` は、そのユニットが攻めるときだけです。
+- 都市の定数は、志向を持つプレイヤーの都市に効きます。都市の防御の 2 つは、だれが攻めても同じです。
+- 表に無い名前を書くと、ゲームの起動時に「XML Error」が出て、その行は無視されます。
+- **AI:** AI にも同じ値が効きます。市民の配置・都市の建設地・緊急生産・砲撃などの判断も、その値で計算します。
+- 説明文に、定数ごとの行が出ます。例: 「都市にいるユニットの回復: 毎ターン50%（通常20%）」。
+- Python: `CvTraitInfo.getRuleChangeByName('CITY_HEAL_RATE')`、`CyPlayer.getRuleValue('CITY_HEAL_RATE')`。`getRuleValue` は、表に無い定数ではファイルの値を返します。
+
+次の例では、川を渡る攻撃のペナルティ（−25%）がなくなり、都市での回復が 20% から 50% になります。
+
+```xml
+<RuleChanges>
+	<RuleChange>
+		<DefineName>RIVER_ATTACK_MODIFIER</DefineName>
+		<iChange>25</iChange>
+	</RuleChange>
+	<RuleChange>
+		<DefineName>CITY_HEAL_RATE</DefineName>
+		<iChange>30</iChange>
+	</RuleChange>
+</RuleChanges>
+```
+
 ### TraitInfo/PeaceAnger
 
 - 値: `iPerTurn`（必須）・`iDecayPerTurn`（省略可）・`iMax`（必須）を持つノード。

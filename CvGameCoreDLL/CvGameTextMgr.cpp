@@ -524,7 +524,7 @@ void CvGameTextMgr::setEspionageMissionHelp(CvWStringBuffer &szBuffer, const CvU
 			}
 			else if (pUnit->getFortifyTurns() > 0)
 			{
-				int iModifier = -(pUnit->getFortifyTurns() * GC.getDefineINT("ESPIONAGE_EACH_TURN_UNIT_COST_DECREASE"));
+				int iModifier = std::max(-100, -(pUnit->getFortifyTurns() * pUnit->getRuleValue(TRAIT_RULE_ESPIONAGE_EACH_TURN_UNIT_COST_DECREASE)));	// RuleChanges of the traits (changed by Trait Workshop)
 				if (0 != iModifier)
 				{
 					szBuffer.append(NEWLINE);
@@ -2066,7 +2066,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 			{
 				if (pAttacker->plot()->isRiverCrossing(directionXY(pAttacker->plot(), pPlot)))
 				{
-					iModifier = GC.getRIVER_ATTACK_MODIFIER();
+					iModifier = pAttacker->getRuleValue(TRAIT_RULE_RIVER_ATTACK_MODIFIER);	// RuleChanges of the traits (changed by Trait Workshop)
 
 					if (iModifier != 0)
 					{
@@ -2080,7 +2080,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 			{
 				if (!(pPlot->isWater()) && pAttacker->plot()->isWater() && !pAttacker->canEnterImpassablePlot(pAttacker->plot()))
 				{
-					iModifier = GC.getAMPHIB_ATTACK_MODIFIER();
+					iModifier = pAttacker->getRuleValue(TRAIT_RULE_AMPHIB_ATTACK_MODIFIER);	// RuleChanges of the traits (changed by Trait Workshop)
 
 					if (iModifier != 0)
 					{
@@ -5392,7 +5392,7 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 
 	if (GC.getUnitInfo(eUnit).getLeaderExperience() > 0)
 	{
-		if (0 == GC.getDefineINT("WARLORD_EXTRA_EXPERIENCE_PER_UNIT_PERCENT"))
+		if (0 == getActivePlayerRuleValue(TRAIT_RULE_WARLORD_EXTRA_EXPERIENCE_PER_UNIT_PERCENT))	// RuleChanges of the traits (changed by Trait Workshop)
 		{
 			szBuffer.append(NEWLINE);
 			szBuffer.append(gDLL->getText("TXT_KEY_UNIT_LEADER", GC.getUnitInfo(eUnit).getLeaderExperience()));
@@ -14007,7 +14007,7 @@ void CvGameTextMgr::setTradeRouteHelp(CvWStringBuffer &szBuffer, int iRoute, CvC
 			{
 				if (pCity->area() != pOtherCity->area())
 				{
-					iNewMod = GC.getDefineINT("OVERSEAS_TRADE_MODIFIER");
+					iNewMod = pCity->getRuleValue(TRAIT_RULE_OVERSEAS_TRADE_MODIFIER);	// RuleChanges of the traits (changed by Trait Workshop)
 					if (0 != iNewMod)
 					{
 						szBuffer.append(NEWLINE);
@@ -14435,7 +14435,7 @@ void CvGameTextMgr::setEspionageCostHelp(CvWStringBuffer &szBuffer, EspionageMis
 		// Spy presence mission cost alteration
 		if (NULL != pSpyUnit)
 		{
-			iTempModifier = -(pSpyUnit->getFortifyTurns() * GC.getDefineINT("ESPIONAGE_EACH_TURN_UNIT_COST_DECREASE"));
+			iTempModifier = std::max(-100, -(pSpyUnit->getFortifyTurns() * pSpyUnit->getRuleValue(TRAIT_RULE_ESPIONAGE_EACH_TURN_UNIT_COST_DECREASE)));	// RuleChanges of the traits (changed by Trait Workshop)
 			if (0 != iTempModifier)
 			{
 				szBuffer.append(NEWLINE);

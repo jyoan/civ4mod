@@ -724,6 +724,10 @@ public:
 	bool isClaimLastReligion() const;				// bClaimLastReligion of the traits (added by Trait Workshop)
 	bool canClaimLastReligion() const;
 	void claimLastReligion(ReligionTypes eSlotReligion);
+	// RuleChanges of the traits (added by Trait Workshop, CvRuleChanges.cpp)
+	int getRuleValue(TraitRuleTypes eRule) const;	// Exposed to Python
+	void cacheRuleChanges() const;
+	void updateTraitRules(TraitTypes eTrait, bool bAfter);
 	// WonderReplica of the traits (added by Trait Workshop, CvWonderReplica.cpp)
 	bool isWonderReplicaDefeatedOnly() const;
 	bool hasDefeatedPlayer(PlayerTypes ePlayer) const;
@@ -1926,6 +1930,7 @@ protected:
 	mutable CivilizationTypes m_eHeldTraitsCivilization;
 	mutable bool m_bHeldTraitsNoCivTraits;
 	mutable bool m_bHeldTraitsNoLeaderTraits;
+	mutable int m_aiRuleChanges[NUM_TRAIT_RULE_TYPES];	// RuleChanges of the held traits (added by Trait Workshop, made with the list)
 	int* m_paiBuildingClassExtraCommerce;	// GlobalBuildingExtraCommerces of the buildings the player has, per building class and commerce (added by Trait Workshop)
 	int* m_paiSpecialistTypeExtraCommerce;	// SpecialistCommerceChanges of the traits, per specialist type and commerce (added by Trait Workshop)
 	int* m_paiConditionalTraitCount;		// the part of m_paiFreeTraitCount given by ConditionalFreeTraits (added by Trait Workshop)

@@ -1085,6 +1085,15 @@
 		<element type="bNoNonStateReligionSpread" minOccurs="0"/>
 		<element type="bStateReligion" minOccurs="0"/>
 	</ElementType>
+	<ElementType name="DefineName" content="textOnly"/>
+	<ElementType name="iChange" content="textOnly" dt:type="int"/>
+	<ElementType name="RuleChange" content="eltOnly">
+		<element type="DefineName"/>
+		<element type="iChange"/>
+	</ElementType>
+	<ElementType name="RuleChanges" content="eltOnly">
+		<element type="RuleChange" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="iTechCostModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iUnknownModifier" content="textOnly" dt:type="int"/>
@@ -2247,6 +2256,7 @@
 		<element type="NoAnarchyCivics" minOccurs="0"/>
 		<element type="CivicOptionExtraSlots" minOccurs="0"/>
 		<element type="CivicRules" minOccurs="0"/>
+		<element type="RuleChanges" minOccurs="0"/>
 		<element type="iTechCostModifier" minOccurs="0"/>
 		<element type="KnownTechCost" minOccurs="0"/>
 		<element type="iTechShare" minOccurs="0"/>

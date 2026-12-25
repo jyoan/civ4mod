@@ -56,6 +56,69 @@ A trait that forbids civics is written in the civics: [DisableTraits](improvemen
 </CivicRules>
 ```
 
+### TraitInfo/RuleChanges (v3)
+
+- Value: a list of `RuleChange`. Each has the name of a constant, `DefineName`, and the number to add, `iChange` (it can be negative).
+- In the base game the constants of `GlobalDefines.xml` are the same for every civilization. This node changes them only for the player with the trait. The other civilizations keep the normal values.
+- To change a value for every civilization, edit `GlobalDefines.xml`. The traits add to that value.
+- If several traits change the same constant, the changes add up. The result stays in the range of the table.
+- These 30 constants can be changed:
+
+| Constant | Normal | Range | Meaning |
+|---|---|---|---|
+| `CITY_HEAL_RATE` | 20 | 0 to 100 | How much a unit in a city heals per turn (%). |
+| `FRIENDLY_HEAL_RATE` | 15 | 0 to 100 | The same in friendly lands (%). |
+| `NEUTRAL_HEAL_RATE` | 10 | 0 to 100 | The same in neutral lands (%). |
+| `ENEMY_HEAL_RATE` | 5 | 0 to 100 | The same in enemy lands (%). |
+| `MAX_FORTIFY_TURNS` | 5 | 0 to 100 | For how many turns the fortify bonus grows. The discount of a waiting spy grows for as long. |
+| `FORTIFY_MODIFIER_PER_TURN` | 5 | 0 to 100 | The fortify bonus of each turn (%). |
+| `RIVER_ATTACK_MODIFIER` | -25 | -100 to 100 | The modifier of an attack across a river (%). Above 0 it is a bonus. |
+| `AMPHIB_ATTACK_MODIFIER` | -50 | -100 to 100 | The modifier of a land unit that attacks from a ship (%). |
+| `MAX_WITHDRAWAL_PROBABILITY` | 90 | 0 to 100 | Up to where promotions can raise the withdrawal chance (%). |
+| `MAX_EXPERIENCE_PER_COMBAT` | 10 | 1 to 1000 | The most experience a unit gets for one battle. |
+| `WARLORD_EXTRA_EXPERIENCE_PER_UNIT_PERCENT` | 0 | 0 to 50 | How much the experience that a Great General gives to a stack grows for each unit after the first (%), at most +50% in all. 0 in the base game. |
+| `SHIP_BLOCKADE_RANGE` | 3 | 1 to 10 | How far a ship blockades (tiles). |
+| `MAX_CITY_DEFENSE_DAMAGE` | 100 | 0 to 100 | The most of the defense of your cities that bombarding can take away (%). At 0 they cannot be bombarded. |
+| `CITY_DEFENSE_DAMAGE_HEAL_RATE` | 5 | 0 to 100 | How much of the bombarded defense of your cities comes back per turn (%). |
+| `GREAT_PEOPLE_THRESHOLD_INCREASE` | 50 | 0 to 1000 | How much each great person raises the points for the next one (%). What was added before the player had the trait stays. |
+| `GREAT_GENERALS_THRESHOLD` | 30 | 1 to 10000 | The base of the experience for a Great General, before the game speed and the rest. |
+| `GREAT_GENERALS_THRESHOLD_INCREASE` | 50 | 0 to 1000 | How much each Great General raises the experience for the next one (%). What was added before stays. |
+| `GOLDEN_AGE_UNITS_MULTIPLIER` | 1 | 0 to 100 | How many more great people the next golden age needs. At 0 one is always enough. |
+| `FOOD_CONSUMPTION_PER_POPULATION` | 2 | 1 to 10 | The food that each citizen eats. |
+| `CITY_GROWTH_MULTIPLIER` | 2 | 0 to 100 | How much the food for the growth of a city rises for each population, before the game speed. In the base game a city needs 20 + 2 for each population. |
+| `HURRY_POP_ANGER` | 1 | 0 to 10 | How many citizens are unhappy for each time that the player hurries production with population. |
+| `HURRY_ANGER_DIVISOR` | 10 | 1 to 1000 | How many turns this unhappiness lasts, at normal speed. |
+| `MAXED_BUILDING_GOLD_PERCENT` | 100 | 0 to 1000 | How much gold the production of a lost wonder race gives (%). The same for the overflow of a building that is lost. |
+| `UNIT_UPGRADE_COST_PER_PRODUCTION` | 3 | 0 to 100 | The gold of an upgrade for each point that the new unit costs more to build. |
+| `OVERSEAS_TRADE_MODIFIER` | 100 | 0 to 10000 | The bonus of a trade route with a city on another landmass (%). The yield of the other city stays the same. |
+| `TECH_COST_KNOWN_PREREQ_MODIFIER` | 20 | 0 to 1000 | The research bonus for each known technology among the prerequisites of which one is enough (%). |
+| `MIN_REVOLUTION_TURNS` | 5 | 0 to 100 | The turns before the civics can change again, apart from the anarchy. At 0 it is still 1 turn. |
+| `MIN_CONVERSION_TURNS` | 5 | 0 to 100 | The same for the state religion. |
+| `VASSAL_HAPPINESS` | 1 | 0 to 10 | The happiness in your cities for each vassal. While you are a vassal yourself, it is unhappiness. |
+| `ESPIONAGE_EACH_TURN_UNIT_COST_DECREASE` | 10 | 0 to 100 | The discount of the missions for each turn that the spy waits in the city (%), for up to `MAX_FORTIFY_TURNS` turns. The cost is never below 0. |
+
+- The constants of battles work for the units of the player with the trait, wherever they are. `RIVER_ATTACK_MODIFIER` and `AMPHIB_ATTACK_MODIFIER` work only when such a unit attacks.
+- The constants of cities work for the cities of the player with the trait. The two for the defense of cities are the same whoever attacks.
+- A name that is not in the table shows an "XML Error" when the game starts, and the entry is ignored.
+- **AI:** the same values work for the AI. It also uses them where it decides about citizens, city sites, hurried production, bombarding and so on.
+- The text shows a line for each constant, such as "Units in a city heal 50% per turn (normally 20%)".
+- Python: `CvTraitInfo.getRuleChangeByName('CITY_HEAL_RATE')`, `CyPlayer.getRuleValue('CITY_HEAL_RATE')`. For a constant that is not in the table, `getRuleValue` gives the value of the file.
+
+In this example the penalty for attacks across rivers (-25%) is gone, and units in cities heal 50% instead of 20%.
+
+```xml
+<RuleChanges>
+	<RuleChange>
+		<DefineName>RIVER_ATTACK_MODIFIER</DefineName>
+		<iChange>25</iChange>
+	</RuleChange>
+	<RuleChange>
+		<DefineName>CITY_HEAL_RATE</DefineName>
+		<iChange>30</iChange>
+	</RuleChange>
+</RuleChanges>
+```
+
 ### TraitInfo/PeaceAnger
 
 - Value: a node with `iPerTurn` (needed), `iDecayPerTurn` (optional) and `iMax` (needed).

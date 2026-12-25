@@ -1582,7 +1582,7 @@ int pathCost(FAStarNode* parent, FAStarNode* node, int data, const void* pointer
 									{
 										if (!(pLoopUnit->isRiver()))
 										{
-											iCost += (PATH_RIVER_WEIGHT * -(GC.getRIVER_ATTACK_MODIFIER()));
+											iCost += (PATH_RIVER_WEIGHT * std::max(0, -(pLoopUnit->getRuleValue(TRAIT_RULE_RIVER_ATTACK_MODIFIER))));	// RuleChanges of the traits (changed by Trait Workshop)
 											iCost += (PATH_MOVEMENT_WEIGHT * iMovesLeft);
 										}
 									}

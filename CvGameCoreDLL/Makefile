@@ -143,6 +143,7 @@ OBJS = \
 	$(INTDIR)\CvPopupReturn.obj \
 	$(INTDIR)\CvRandom.obj \
 	$(INTDIR)\CvRegions.obj \
+	$(INTDIR)\CvRuleChanges.obj \
 	$(INTDIR)\CvReplayInfo.obj \
 	$(INTDIR)\CvReplayMessage.obj \
 	$(INTDIR)\CvRevealedPlans.obj \

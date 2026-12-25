@@ -946,7 +946,7 @@ void CvCity::doTurn()
 
 	if (!isBombarded())
 	{
-		changeDefenseDamage(-(GC.getDefineINT("CITY_DEFENSE_DAMAGE_HEAL_RATE")));
+		changeDefenseDamage(-(getRuleValue(TRAIT_RULE_CITY_DEFENSE_DAMAGE_HEAL_RATE)));	// RuleChanges of the traits (changed by Trait Workshop)
 	}
 
 	setLastDefenseDamage(getDefenseDamage());
@@ -4523,12 +4523,12 @@ int CvCity::getReligionPercentAnger() const
 
 int CvCity::getHurryPercentAnger(int iExtra) const
 {
-	if (getHurryAngerTimer() == 0)
+	if (getHurryAngerTimer() == 0 || getRuleValue(TRAIT_RULE_HURRY_POP_ANGER) == 0)	// RuleChanges of the traits (changed by Trait Workshop)
 	{
 		return 0;
 	}
 
-	return ((((((getHurryAngerTimer() - 1) / flatHurryAngerLength()) + 1) * GC.getDefineINT("HURRY_POP_ANGER") * GC.getPERCENT_ANGER_DIVISOR()) / std::max(1, getPopulation() + iExtra)) + 1);
+	return ((((((getHurryAngerTimer() - 1) / flatHurryAngerLength()) + 1) * getRuleValue(TRAIT_RULE_HURRY_POP_ANGER) * GC.getPERCENT_ANGER_DIVISOR()) / std::max(1, getPopulation() + iExtra)) + 1);	// RuleChanges of the traits (changed by Trait Workshop)
 }
 
 
@@ -4589,7 +4589,7 @@ int CvCity::getVassalHappiness() const
 		{
 			if (GET_TEAM((TeamTypes)i).isVassal(getTeam()))
 			{
-				iHappy += GC.getDefineINT("VASSAL_HAPPINESS");
+				iHappy += getRuleValue(TRAIT_RULE_VASSAL_HAPPINESS);	// RuleChanges of the traits (changed by Trait Workshop)
 			}
 		}
 	}
@@ -4607,7 +4607,7 @@ int CvCity::getVassalUnhappiness() const
 		{
 			if (GET_TEAM(getTeam()).isVassal((TeamTypes)i))
 			{
-				iUnhappy += GC.getDefineINT("VASSAL_HAPPINESS");
+				iUnhappy += getRuleValue(TRAIT_RULE_VASSAL_HAPPINESS);	// RuleChanges of the traits (changed by Trait Workshop)
 			}
 		}
 	}
@@ -4967,7 +4967,7 @@ int CvCity::healthRate(bool bNoAngry, int iExtra) const
 
 int CvCity::foodConsumption(bool bNoAngry, int iExtra) const
 {
-	return ((((getPopulation() + iExtra) - ((bNoAngry) ? angryPopulation(iExtra) : 0)) * GC.getFOOD_CONSUMPTION_PER_POPULATION()) - healthRate(bNoAngry, iExtra));
+	return ((((getPopulation() + iExtra) - ((bNoAngry) ? angryPopulation(iExtra) : 0)) * getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION)) - healthRate(bNoAngry, iExtra));	// RuleChanges of the traits (changed by Trait Workshop)
 }
 
 
@@ -5188,7 +5188,7 @@ int CvCity::flatHurryAngerLength() const
 {
 	int iAnger;
 
-	iAnger = GC.getDefineINT("HURRY_ANGER_DIVISOR");
+	iAnger = getRuleValue(TRAIT_RULE_HURRY_ANGER_DIVISOR);	// RuleChanges of the traits (changed by Trait Workshop)
 	iAnger *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getHurryConscriptAngerPercent();
 	iAnger /= 100;
 	iAnger *= std::max(0, 100 + getHurryAngerModifier());
@@ -7509,7 +7509,7 @@ void CvCity::changeDefenseDamage(int iChange)
 {
 	if (iChange != 0)
 	{
-		m_iDefenseDamage = range((m_iDefenseDamage + iChange), 0, GC.getMAX_CITY_DEFENSE_DAMAGE());
+		m_iDefenseDamage = range((m_iDefenseDamage + iChange), 0, getMaxDefenseDamage());	// RuleChanges of the traits (changed by Trait Workshop)
 
 		if (iChange > 0)
 		{
@@ -7555,7 +7555,7 @@ bool CvCity::isBombardable(const CvUnit* pUnit) const
 		return false;
 	}
 
-	return (getDefenseModifier(false) > 0);
+	return (getDefenseModifier(false) > 0 && getDefenseDamage() < getMaxDefenseDamage());	// RuleChanges of the traits (changed by Trait Workshop)
 }
 
 
@@ -8310,7 +8310,7 @@ int CvCity::totalTradeModifier(CvCity* pOtherCity) const
 	{
 		if (area() != pOtherCity->area())
 		{
-			iModifier += GC.getDefineINT("OVERSEAS_TRADE_MODIFIER");
+			iModifier += getRuleValue(TRAIT_RULE_OVERSEAS_TRADE_MODIFIER);	// RuleChanges of the traits (changed by Trait Workshop)
 		}
 
 		// iDistantTradeRouteModifier of the traits (added by Trait Workshop): with a city far from this one
@@ -11552,7 +11552,7 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 
 			// * Limited which production modifiers affect gold from production overflow. 2/3
 			// (Trait Workshop: doOverflowGold does the calculation of the patch and the message of GAMEOPTION_MULTIPLE_PRODUCTION)
-			int iProductionGold = doOverflowGold(iLostProduction, getProductionModifier(eConstructBuilding), GC.getDefineINT("MAXED_BUILDING_GOLD_PERCENT"));
+			int iProductionGold = doOverflowGold(iLostProduction, getProductionModifier(eConstructBuilding), getRuleValue(TRAIT_RULE_MAXED_BUILDING_GOLD_PERCENT));	// RuleChanges of the traits (changed by Trait Workshop)
 			// UNOFFICIAL_PATCH End
 			if (iProductionGold > 0)
 			{
@@ -12090,7 +12090,7 @@ bool CvCity::doCheckProduction()
 		{
 			if (GET_PLAYER(getOwnerINLINE()).isProductionMaxedBuildingClass((BuildingClassTypes)(GC.getBuildingInfo((BuildingTypes)iI).getBuildingClassType())))
 			{
-				iProductionGold = ((getBuildingProduction((BuildingTypes)iI) * GC.getDefineINT("MAXED_BUILDING_GOLD_PERCENT")) / 100);
+				iProductionGold = ((getBuildingProduction((BuildingTypes)iI) * getRuleValue(TRAIT_RULE_MAXED_BUILDING_GOLD_PERCENT)) / 100);	// RuleChanges of the traits (changed by Trait Workshop)
 
 				if (iProductionGold > 0)
 				{

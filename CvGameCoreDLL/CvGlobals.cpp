@@ -2692,6 +2692,8 @@ void CvGlobals::cacheGlobals()
 	m_iUSE_ON_UPDATE_CALLBACK = getDefineINT("USE_ON_UPDATE_CALLBACK");
 	m_iUSE_ON_UNIT_CREATED_CALLBACK = getDefineINT("USE_ON_UNIT_CREATED_CALLBACK");
 	m_iUSE_ON_UNIT_LOST_CALLBACK = getDefineINT("USE_ON_UNIT_LOST_CALLBACK");
+
+	cacheTraitRuleBases();	// added by Trait Workshop: RuleChanges of the traits (CvRuleChanges.cpp)
 }
 
 int CvGlobals::getDefineINT( const char * szName ) const

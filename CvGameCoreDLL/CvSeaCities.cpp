@@ -231,7 +231,7 @@ int CvPlayerAI::AI_oceanCityFoundValue(const CvPlot* pPlot, int iValue) const
 		pLoopPlot = plotCity(pPlot->getX_INLINE(), pPlot->getY_INLINE(), iI);
 		if (pLoopPlot != NULL && pLoopPlot != pPlot && pLoopPlot->isWater() && !pLoopPlot->isImpassable())
 		{
-			if (pLoopPlot->calculateNatureYield(YIELD_FOOD, getTeam()) + pLoopPlot->calculateTraitYieldChange(YIELD_FOOD, getID()) >= GC.getFOOD_CONSUMPTION_PER_POPULATION())
+			if (pLoopPlot->calculateNatureYield(YIELD_FOOD, getTeam()) + pLoopPlot->calculateTraitYieldChange(YIELD_FOOD, getID()) >= getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION))	// RuleChanges of the traits (changed by Trait Workshop)
 			{
 				iPercent += 2;
 			}

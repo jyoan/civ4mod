@@ -2860,6 +2860,23 @@ void CvGameTextMgr::parseTraitCivicRuleEffects(CvWStringBuffer& szHelpString, Tr
 	}
 }
 
+// RuleChanges (added by Trait Workshop): the value of each constant with this trait alone, and the normal one
+void CvGameTextMgr::parseTraitRuleChanges(CvWStringBuffer& szHelpString, TraitTypes eTrait)
+{
+	CvTraitInfo& kTrait = GC.getTraitInfo(eTrait);
+	int iI;
+
+	for (iI = 0; iI < NUM_TRAIT_RULE_TYPES; iI++)
+	{
+		TraitRuleTypes eRule = (TraitRuleTypes)iI;
+
+		if (kTrait.getRuleChange(eRule) != 0)
+		{
+			appendTraitLine(szHelpString, gDLL->getText(getTraitRuleTextKey(eRule), limitTraitRule(eRule, getTraitRuleBase(eRule) + kTrait.getRuleChange(eRule)), getTraitRuleBase(eRule)));
+		}
+	}
+}
+
 // Abilities (added by Trait Workshop): the lines of the techs that the trait gives to the team, with the text keys of the tech help
 void CvGameTextMgr::parseTraitAbilityEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait)
 {
@@ -3244,6 +3261,7 @@ void CvGameTextMgr::parseTraitsWithTurns(CvWStringBuffer &szHelpString, TraitTyp
 		parseTraitRevealAndStartEffects(szHelpString, eTrait);
 		parseTraitAbilityEffects(szHelpString, eTrait);
 		parseTraitCivicRuleEffects(szHelpString, eTrait);
+		parseTraitRuleChanges(szHelpString, eTrait);
 		parseTraitBuildingEffects(szHelpString, eTrait);
 		parseTraitSpaceship(szHelpString, eTrait);
 		parseTraitEspionageMissions(szHelpString, eTrait);
