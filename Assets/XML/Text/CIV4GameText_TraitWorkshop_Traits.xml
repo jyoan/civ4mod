@@ -3504,6 +3504,15 @@
 		<Japanese>&#28023;&#22806;&#12398;&#26032;&#19990;&#30028;&#12398;&#38520;&#22320;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_OVERSEAS_BY_LANDMASS</Tag>
+		<English>[ICON_BULLET]For the exploration rewards, land that is not joined to your capital by land also counts as overseas</English>
+		<French>[ICON_BULLET]For the exploration rewards, land that is not joined to your capital by land also counts as overseas</French>
+		<German>[ICON_BULLET]For the exploration rewards, land that is not joined to your capital by land also counts as overseas</German>
+		<Italian>[ICON_BULLET]For the exploration rewards, land that is not joined to your capital by land also counts as overseas</Italian>
+		<Spanish>[ICON_BULLET]For the exploration rewards, land that is not joined to your capital by land also counts as overseas</Spanish>
+		<Japanese>[ICON_BULLET]&#25506;&#26908;&#12398;&#22577;&#37228;&#12391;&#12399;&#12289;&#39318;&#37117;&#12392;&#38520;&#32154;&#12365;&#12391;&#12394;&#12356;&#38520;&#22320;&#12418;&#28023;&#22806;&#12395;&#25968;&#12360;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_LONG_COUNT_CALENDAR</Tag>
 		<English>[ICON_BULLET]The date is shown in the Maya Long Count</English>
 		<French>[ICON_BULLET]The date is shown in the Maya Long Count</French>

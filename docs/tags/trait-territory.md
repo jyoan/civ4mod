@@ -285,6 +285,7 @@
 - `iPercent` が 0 以下の行は無視。
 - **種類**（`CvPlayer::getExplorePlotType`）: `EXPLORE_PLOT_WATER`（水タイルすべて。外洋・沿岸・湖）、`EXPLORE_PLOT_HOME`（本国の陸地。`!isOverseas`）、`EXPLORE_PLOT_OVERSEAS_OLD_WORLD`（海外で新世界でない陸地）、`EXPLORE_PLOT_OVERSEAS_NEW_WORLD`（海外で新世界の陸地）。
 - 本国が優先するので、首都が新世界にあればその地域は本国（SeaStart の文明で起こりやすい）。
+- `bOverseasByLandmass`（`TraitInfo` の直下。`ExplorationRewards` の後。2026-12-26）: 地域は浅い海でもつながるので、群島では海外の陸地がほとんど残らない。これがあると、本国の地域の陸地でも、首都（建てる前は開始位置）と別の陸塊（`CvArea`）なら `EXPLORE_PLOT_OVERSEAS_OLD_WORLD` に数える。探検の報酬だけに効き、ほかの「海外」の判定は変わらない。首都を移すと本国の島も変わる。説明文は `TXT_KEY_TRAIT_OVERSEAS_BY_LANDMASS`、Python は `CvTraitInfo.isOverseasByLandmass()`。
 - 種類は明らかになった時点で決める。
 - **報酬**: 金は国庫、研究は研究中の技術（なければ `changeOverflowResearch`。使うときに研究の補正が掛かるので、補正を割って入れる）、文化は首都、諜報は BtS の商業と同じく相手ごとの比重で分ける（`receiveEspionage`。`getEspionageSpending` に配る総量の引数を足した）。
 - **最初の都市の前**（2026-12-10）: 報酬は失われない。金は国庫、研究は溢れた研究に入り、最初の都市を建てると使われる。文化は、首都ができるまで端数ごと持ち越す（`m_aiExplorationRemainder`）。

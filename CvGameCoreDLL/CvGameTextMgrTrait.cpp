@@ -2531,6 +2531,9 @@ void CvGameTextMgr::parseTraitExplorationRewards(CvWStringBuffer& szHelpString, 
 	int iPlots;
 	int iI;
 
+	// bOverseasByLandmass (added by Trait Workshop)
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_OVERSEAS_BY_LANDMASS", kTrait.isOverseasByLandmass());
+
 	if (kTrait.getNumExplorationRewards() <= 0)
 	{
 		return;

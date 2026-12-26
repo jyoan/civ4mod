@@ -205,6 +205,7 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("getExplorationRewardCommerceType", &CvTraitInfo::getExplorationRewardCommerceType, "int (int iIndex)")
 		.def("getExplorationRewardPercent", &CvTraitInfo::getExplorationRewardPercent, "int (int iIndex)")
 		.def("getExplorationRewardPercentFor", &CvTraitInfo::getExplorationRewardPercentFor, "int (int iExplorePlot, int iCommerce)")
+		.def("isOverseasByLandmass", &CvTraitInfo::isOverseasByLandmass, "bool () - bOverseasByLandmass (added by Trait Workshop)")
 		.def("getLargestCityHappiness", &CvTraitInfo::getLargestCityHappiness, "int ()")
 		.def("getHappyPerMilitaryUnit", &CvTraitInfo::getHappyPerMilitaryUnit, "int ()")
 		.def("getFoodKept", &CvTraitInfo::getFoodKept, "int ()")

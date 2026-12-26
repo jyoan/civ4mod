@@ -64,6 +64,8 @@
 - 説明文は報酬ごとに 1 行（たとえば「ターン中に明らかにした水タイル（海・湖）10 枚ごとに +1 金」。`iPercent` が 100 の約数なら「N 枚ごとに +1」、それ以外は「1 枚ごとに +2.5」）。最後に、数えないもの・持ち越し・概念「地域区分」へのリンクの注釈が 1 行出る。
 - Python: `CvTraitInfo.getNumExplorationRewards()`、`getExplorationRewardPlotType(i)`、`getExplorationRewardCommerceType(i)`、`getExplorationRewardPercent(i)`、`getExplorationRewardPercentFor(ePlotType, eCommerce)`、`CyPlayer.getExploredPlotCount(ePlotType)`。
 
+志向の `bOverseasByLandmass`（真偽。`TraitInfo` の直下で `ExplorationRewards` の後。v3）を 1 にすると、探検の報酬では、首都と陸続きでない陸地も海外（旧世界）に数えます。群島のように、浅い海で島がつながる地図向けです。Python は `CvTraitInfo.isOverseasByLandmass()`。
+
 ```xml
 <ExplorationRewards>
 	<ExplorationReward>

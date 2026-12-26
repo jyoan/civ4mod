@@ -1088,6 +1088,7 @@
 					<iPercent>250</iPercent>
 				</ExplorationReward>
 			</ExplorationRewards>
+			<bOverseasByLandmass>1</bOverseasByLandmass>
 			<!-- Start of the game -->
 			<StartBias>
 				<iRiver>50</iRiver>

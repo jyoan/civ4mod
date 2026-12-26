@@ -5920,6 +5920,7 @@ public:
 	int getExplorationRewardCommerceType(int iIndex) const;	// Exposed to Python (added by Trait Workshop)
 	int getExplorationRewardPercent(int iIndex) const;	// Exposed to Python (added by Trait Workshop)
 	int getExplorationRewardPercentFor(int iExplorePlot, int iCommerce) const;	// Exposed to Python (added by Trait Workshop): sum of the entries
+	bool isOverseasByLandmass() const;	// Exposed to Python (added by Trait Workshop): bOverseasByLandmass
 	int getMaxNationalWondersPerCity() const;	// Exposed to Python (added by Trait Workshop)
 	int getMaxNationalWondersPerCityForOCC() const;	// Exposed to Python (added by Trait Workshop)
 	bool isHumanCanBeVassal() const;	// Exposed to Python (added by Trait Workshop)
@@ -6645,6 +6646,7 @@ protected:
 	int m_iBombardDefense;	// added by Trait Workshop
 	int m_iEspionageDefense;	// added by Trait Workshop
 	bool m_bStockEspionageBeforeContact;	// added by Trait Workshop
+	bool m_bOverseasByLandmass;	// added by Trait Workshop
 	std::vector<int> m_aiBuildingHappinessChange;	// added by Trait Workshop: [building class], empty when not set
 	std::vector<int> m_aiBuildingHealthChange;	// added by Trait Workshop: [building class], empty when not set
 	std::vector< std::vector<int> > m_aaiBuildingEraCommerceChange;	// added by Trait Workshop: [building class][commerce], empty when not set

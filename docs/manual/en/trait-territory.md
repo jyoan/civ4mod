@@ -64,6 +64,8 @@ A node with four tags.
 - The text shows a line for each reward, for example "+1 gold for each 10 water tiles (sea, lake) revealed in a turn" (if `iPercent` divides 100, "for each N tiles"; otherwise "for each tile +2.5"), and a note about what is not counted, the carry-over, and a link to the concept "Regions".
 - Python: `CvTraitInfo.getNumExplorationRewards()`, `getExplorationRewardPlotType(i)`, `getExplorationRewardCommerceType(i)`, `getExplorationRewardPercent(i)`, `getExplorationRewardPercentFor(ePlotType, eCommerce)`, `CyPlayer.getExploredPlotCount(ePlotType)`.
 
+With `bOverseasByLandmass` (boolean, directly under `TraitInfo`, after `ExplorationRewards`; v3) set to 1, land that is not joined to the capital by land also counts as overseas (Old World) for the exploration rewards. It is meant for maps such as archipelagos, where shallow water joins the islands. Python: `CvTraitInfo.isOverseasByLandmass()`.
+
 ```xml
 <ExplorationRewards>
 	<ExplorationReward>
