@@ -2459,3 +2459,29 @@ int CvCity::doOverflowGold(int iLostProduction, int iItemProductionModifier, int
 
 	return iGold;
 }
+
+// BuildingEffects/AirliftText and AirliftButton (added by Trait Workshop): the trait whose name and button the airlift of this
+// city shows, NO_TRAIT for the normal airlift (a city with an airport) or none
+TraitTypes CvCity::getAirliftTrait() const
+{
+	const std::vector<TraitTypes>& aeTraits = GET_PLAYER(getOwnerINLINE()).getHeldTraits();
+	int iI;
+
+	if (m_iMaxAirlift > 0)
+	{
+		return NO_TRAIT;
+	}
+
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
+	{
+		CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+
+		if (kTrait.getAirlift() > 0 && (!kTrait.isAirliftCoastalOnly() || isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+			&& (kTrait.getAirliftText()[0] != '\0' || kTrait.getAirliftButton()[0] != '\0'))
+		{
+			return aeTraits[iI];
+		}
+	}
+
+	return NO_TRAIT;
+}

@@ -314,3 +314,4 @@
 - 2026-12-26: `bOverseasByLandmass`（`TRAIT_TEST`。群島で、沿岸でつながる別の島を見つけると海外の報酬の諜報が出る）を確認（ユーザーの確認）。
 - 2026-12-26: `FoodSharing/iDeliveryBonus`（`TRAIT_TEST_FOOD_SHARING`。届く食料が増える）を確認（ユーザーの確認）。
 - 2026-12-26: `SplitEmpire`（`TRAIT_TEST_SPLIT_EMPIRE`・`CIVIC_TEST_SPLIT_EMPIRE`）の植民地の分離を、直したポップアップ（独立させる都市のボタンを最初の画面に並べる）で確認（ユーザーの確認）。
+- 2026-12-26: インドネシア（`civ-design`）の挙動（沿岸都市の空輸、開拓者の「遠方の都市」の表示、香料の資源の配置）を確認（ユーザーの確認）。

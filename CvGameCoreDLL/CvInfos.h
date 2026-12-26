@@ -6147,6 +6147,8 @@ public:
 	bool isAirliftCoastalOnly() const;	// Exposed to Python: BuildingEffects/bAirliftCoastalOnly (added by Trait Workshop)
 	bool isAirliftNoOcean() const;	// Exposed to Python: BuildingEffects/bAirliftNoOcean (added by Trait Workshop)
 	int getAirliftOceanTech() const;	// Exposed to Python: BuildingEffects/AirliftOceanTech, NO_TECH if none (added by Trait Workshop)
+	const TCHAR* getAirliftText() const;	// Exposed to Python: BuildingEffects/AirliftText (added by Trait Workshop)
+	const TCHAR* getAirliftButton() const;	// Exposed to Python: BuildingEffects/AirliftButton (added by Trait Workshop)
 	bool isAllowsNukes() const;	// Exposed to Python: BuildingEffects/bAllowsNukes (added by Trait Workshop)
 	bool isNukeImmuneBuildings() const;	// Exposed to Python: BuildingEffects/bNukeImmuneBuildings (added by Trait Workshop)
 	int getGlobalSeaPlotYieldChange(int i) const;	// Exposed to Python: BuildingEffects/GlobalSeaPlotYieldChanges (added by Trait Workshop)
@@ -6754,6 +6756,8 @@ protected:
 	int m_iAirliftRange;	// added by Trait Workshop: BuildingEffects/iAirliftRange
 	bool m_bAirliftCoastalOnly;	// added by Trait Workshop: BuildingEffects/bAirliftCoastalOnly
 	bool m_bAirliftNoOcean;	// added by Trait Workshop: BuildingEffects/bAirliftNoOcean
+	CvString m_szAirliftText;	// added by Trait Workshop: BuildingEffects/AirliftText
+	CvString m_szAirliftButton;	// added by Trait Workshop: BuildingEffects/AirliftButton
 	int m_iAirliftOceanTech;	// added by Trait Workshop: BuildingEffects/AirliftOceanTech
 	bool m_bAllowsNukes;	// added by Trait Workshop: BuildingEffects/bAllowsNukes
 	bool m_bNukeImmuneBuildings;	// added by Trait Workshop: BuildingEffects/bNukeImmuneBuildings
