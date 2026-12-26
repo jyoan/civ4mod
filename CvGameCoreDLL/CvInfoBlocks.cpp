@@ -1259,6 +1259,7 @@ void CvUnitInfo::initTraitWorkshop()
 	m_iGreatWorkOccupationTurns = 0;
 	m_iCostGrowthPercent = 0;
 	m_iPrereqCultureLevel = NO_CULTURELEVEL;
+	m_bAttackOnlyInOwnBorders = false;
 }
 
 void CvUnitInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
@@ -1308,6 +1309,11 @@ void CvUnitInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 	}
 	// BonusAffinities (added by Trait Workshop): the bonuses are loaded before the units
 	readTypeValueList(pXML, "BonusAffinities", "BonusAffinity", "BonusType", "iAffinity", GC.getNumBonusInfos(), m_aiBonusAffinity);
+
+	// The eras and the improvements are loaded before the units
+	readTypeValueList(pXML, "EraCombats", "EraCombat", "EraType", "iCombat", GC.getNumEraInfos(), m_aiEraCombats);
+	pXML->GetChildXmlValByName(&m_bAttackOnlyInOwnBorders, "bAttackOnlyInOwnBorders");
+	readTypeList(pXML, "RefugeImprovements", m_aiRefugeImprovements);
 }
 
 void CvUnitInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag)
@@ -1400,11 +1406,19 @@ void CvUnitInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag)
 	{
 		m_kEvents.read(stream, getActionVersion(uiFlag, 10, 11, 12));
 	}
+
+	// EraCombats, bAttackOnlyInOwnBorders and RefugeImprovements (added by Trait Workshop)
+	if (uiFlag > 12)
+	{
+		readPrereqOrTraits(stream, m_aiEraCombats);
+		stream->Read(&m_bAttackOnlyInOwnBorders);
+		readPrereqOrTraits(stream, m_aiRefugeImprovements);
+	}
 }
 
 void CvUnitInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag=12;	// 12: LeaderType and iMaxPopulation in the Actions, 11: bOutmatched and bInvaded in the Actions, 10: iAIValue of the Actions, 9: CvUnitEvents (the Python hooks and the Actions), 8: iCostGrowthPercent and CostGrowthUnitClasses, 1: PrereqOrTraits, 2: city prerequisites, 3: BonusAffinities, 4: Python hooks, 5: iStationedAttitudeChange, 6: iUpgradeDiscount, 7: iGreatWorkOccupationTurns (added by Trait Workshop)
+	uint uiFlag=13;	// 13: EraCombats, bAttackOnlyInOwnBorders and RefugeImprovements, 12: LeaderType and iMaxPopulation in the Actions, 11: bOutmatched and bInvaded in the Actions, 10: iAIValue of the Actions, 9: CvUnitEvents (the Python hooks and the Actions), 8: iCostGrowthPercent and CostGrowthUnitClasses, 1: PrereqOrTraits, 2: city prerequisites, 3: BonusAffinities, 4: Python hooks, 5: iStationedAttitudeChange, 6: iUpgradeDiscount, 7: iGreatWorkOccupationTurns (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	writePrereqOrTraits(stream, m_aiPrereqOrTraits);
@@ -1422,6 +1436,9 @@ void CvUnitInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	stream->Write(m_iCostGrowthPercent);
 	writePrereqOrTraits(stream, m_aiCostGrowthUnitClasses);
 	m_kEvents.write(stream);
+	writePrereqOrTraits(stream, m_aiEraCombats);
+	stream->Write(m_bAttackOnlyInOwnBorders);
+	writePrereqOrTraits(stream, m_aiRefugeImprovements);
 }
 
 // --- CvCivicInfo

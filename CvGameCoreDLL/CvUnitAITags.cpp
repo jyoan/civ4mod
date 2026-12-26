@@ -24,6 +24,59 @@
 #include "CvDLLFAStarIFaceBase.h"
 
 // Returns true if a mission was pushed...
+// RefugeImprovements (the Byzantine stratiotes, added by Trait Workshop): with an enemy near, the worker goes to the nearest of
+// these improvements in the own territory and stays in it, or to a city when there is none
+bool CvUnitAI::AI_workerRefuge()
+{
+	PROFILE_FUNC();
+
+	CvPlot* pLoopPlot;
+	CvPlot* pBestPlot = NULL;
+	int iBestTurns = MAX_INT;
+	int iPathTurns;
+	int iI;
+
+	if (m_pUnitInfo->getNumRefugeImprovements() == 0 || GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), 2) == 0)
+	{
+		return false;
+	}
+
+	if (plot()->getOwnerINLINE() == getOwnerINLINE() && m_pUnitInfo->isRefugeImprovement(plot()->getImprovementType()))
+	{
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+
+	for (iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
+	{
+		pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iI);
+
+		if (pLoopPlot->getOwnerINLINE() != getOwnerINLINE() || pLoopPlot->area() != area() || !m_pUnitInfo->isRefugeImprovement(pLoopPlot->getImprovementType()))
+		{
+			continue;
+		}
+		// not one far away: the path search of every fort of a large empire would be slow
+		if (stepDistance(getX_INLINE(), getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()) > 6 || pLoopPlot->isVisibleEnemyUnit(this))
+		{
+			continue;
+		}
+		if (generatePath(pLoopPlot, MOVE_SAFE_TERRITORY, true, &iPathTurns) && iPathTurns < iBestTurns)
+		{
+			iBestTurns = iPathTurns;
+			pBestPlot = pLoopPlot;
+		}
+	}
+
+	if (pBestPlot != NULL)
+	{
+		getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), MOVE_SAFE_TERRITORY);
+		return true;
+	}
+
+	return AI_retreatToCity();
+}
+
+// Returns true if a mission was pushed...
 // Workers with the missions of great people (the Aztec Macehualli, added by Trait Workshop): the AI sacrifices a worker that the
 // area does not need, as a great person would: hurry a wonder (AI_hurry), a trade mission worth at least half the cost of
 // the unit (AI_trade) or a great work in a city under culture pressure (AI_greatWork). Only a unit alone in its group,

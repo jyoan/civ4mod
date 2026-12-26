@@ -1012,8 +1012,10 @@
 		<element type="CityEffect" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="iNumZones" content="textOnly" dt:type="int"/>
+	<ElementType name="iSeaZoneLand" content="textOnly" dt:type="int"/>
 	<ElementType name="TimeZones" content="eltOnly">
 		<element type="iNumZones" minOccurs="0"/>
+		<element type="iSeaZoneLand" minOccurs="0"/>
 		<element type="YieldModifiers" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="iNewWorldCityPopulation" content="textOnly" dt:type="int"/>

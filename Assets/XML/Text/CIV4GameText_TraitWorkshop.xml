@@ -5337,4 +5337,58 @@
 		<Spanish>%d1 plots from the capital: not a distant city (coast, %d2 or more, or another landmass)</Spanish>
 		<Japanese>&#39318;&#37117;&#12363;&#12425;%d1&#12510;&#12473;: &#36960;&#26041;&#12398;&#37117;&#24066;&#12395;&#12394;&#12425;&#12394;&#12356;&#65288;&#27839;&#23736;&#12391;%d2&#12510;&#12473;&#20197;&#19978;&#12363;&#12289;&#21029;&#12398;&#38520;&#22320;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PLOT_TIME_ZONE_SEA</Tag>
+		<English>Time Zone %d1 (sea zone: sail a ship into it)</English>
+		<French>Time Zone %d1 (sea zone: sail a ship into it)</French>
+		<German>Time Zone %d1 (sea zone: sail a ship into it)</German>
+		<Italian>Time Zone %d1 (sea zone: sail a ship into it)</Italian>
+		<Spanish>Time Zone %d1 (sea zone: sail a ship into it)</Spanish>
+		<Japanese>&#26178;&#38291;&#24111;%d1&#65288;&#28023;&#12398;&#26178;&#38291;&#24111;&#12290;&#12414;&#12384;&#33322;&#28023;&#12375;&#12390;&#12356;&#12394;&#12356;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PLOT_TIME_ZONE_SEA_SAILED</Tag>
+		<English>Time Zone %d1 (sea zone, sailed)</English>
+		<French>Time Zone %d1 (sea zone, sailed)</French>
+		<German>Time Zone %d1 (sea zone, sailed)</German>
+		<Italian>Time Zone %d1 (sea zone, sailed)</Italian>
+		<Spanish>Time Zone %d1 (sea zone, sailed)</Spanish>
+		<Japanese>&#26178;&#38291;&#24111;%d1&#65288;&#28023;&#12398;&#26178;&#38291;&#24111;&#12290;&#33322;&#28023;&#12375;&#12383;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_SEA_ZONE_SAILED</Tag>
+		<English>Your ship has sailed into Time Zone %d1!</English>
+		<French>Your ship has sailed into Time Zone %d1!</French>
+		<German>Your ship has sailed into Time Zone %d1!</German>
+		<Italian>Your ship has sailed into Time Zone %d1!</Italian>
+		<Spanish>Your ship has sailed into Time Zone %d1!</Spanish>
+		<Japanese>&#33382;&#33337;&#12364;&#26178;&#38291;&#24111;%d1&#12398;&#28023;&#12395;&#21040;&#36948;&#12375;&#12383;&#65281;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TIME_ZONES_SEA</Tag>
+		<English>[ICON_BULLET]A time zone with fewer than %d1 land plots counts once a ship of yours has been in it</English>
+		<French>[ICON_BULLET]A time zone with fewer than %d1 land plots counts once a ship of yours has been in it</French>
+		<German>[ICON_BULLET]A time zone with fewer than %d1 land plots counts once a ship of yours has been in it</German>
+		<Italian>[ICON_BULLET]A time zone with fewer than %d1 land plots counts once a ship of yours has been in it</Italian>
+		<Spanish>[ICON_BULLET]A time zone with fewer than %d1 land plots counts once a ship of yours has been in it</Spanish>
+		<Japanese>[ICON_BULLET]&#38520;&#12364;%d1&#12479;&#12452;&#12523;&#26410;&#28288;&#12398;&#26178;&#38291;&#24111;&#12399;&#12289;&#33258;&#20998;&#12398;&#33382;&#33337;&#12364;&#19968;&#24230;&#20837;&#12428;&#12400;&#25968;&#12360;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ERA_COMBAT</Tag>
+		<English>[ICON_BULLET]Strength follows your era: %s1</English>
+		<French>[ICON_BULLET]Strength follows your era: %s1</French>
+		<German>[ICON_BULLET]Strength follows your era: %s1</German>
+		<Italian>[ICON_BULLET]Strength follows your era: %s1</Italian>
+		<Spanish>[ICON_BULLET]Strength follows your era: %s1</Spanish>
+		<Japanese>[ICON_BULLET]&#25126;&#38360;&#21147;&#12399;&#26178;&#20195;&#12391;&#22793;&#12431;&#12427;: %s1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ATTACK_ONLY_IN_BORDERS</Tag>
+		<English>[ICON_BULLET]Cannot attack outside your borders</English>
+		<French>[ICON_BULLET]Cannot attack outside your borders</French>
+		<German>[ICON_BULLET]Cannot attack outside your borders</German>
+		<Italian>[ICON_BULLET]Cannot attack outside your borders</Italian>
+		<Spanish>[ICON_BULLET]Cannot attack outside your borders</Spanish>
+		<Japanese>[ICON_BULLET]&#33258;&#20998;&#12398;&#38936;&#22303;&#12398;&#22806;&#12391;&#12399;&#25915;&#25731;&#12391;&#12365;&#12394;&#12356;</Japanese>
+	</TEXT>
 </Civ4GameText>

@@ -1474,6 +1474,13 @@ public:
 	const std::vector<int>& getPrereqOrImprovementsVector() const;
 	// BonusAffinities (added by Trait Workshop, FFH2): strength for each copy of the bonus the owner has
 	int getBonusAffinity(int iBonus) const;			// Exposed to Python
+	// EraCombats, bAttackOnlyInOwnBorders and RefugeImprovements (added by Trait Workshop)
+	int getEraCombat(int iEra) const;		// the strength in the era of the owner, 0: iCombat
+	bool isAnyEraCombat() const;
+	bool isAttackOnlyInOwnBorders() const;
+	bool isRefugeImprovement(int iImprovement) const;
+	int getNumRefugeImprovements() const;
+	int getRefugeImprovement(int i) const;
 	// The Python hooks and the Actions (added by Trait Workshop, CvUnitEvents.h)
 	const CvUnitEvents& getEvents() const;
 	void resolveActions(int iInfo);			// after all the infos are loaded
@@ -1684,6 +1691,9 @@ protected:
 	std::vector<int> m_aiCostGrowthUnitClasses;	// [unit class], added by Trait Workshop
 	int m_iPrereqCultureLevel;	// added by Trait Workshop
 	std::vector<int> m_aiBonusAffinity;	// [bonus], empty when not set (added by Trait Workshop)
+	std::vector<int> m_aiEraCombats;	// [era], empty when not set (added by Trait Workshop)
+	bool m_bAttackOnlyInOwnBorders;	// added by Trait Workshop
+	std::vector<int> m_aiRefugeImprovements;	// added by Trait Workshop
 	CvUnitEvents m_kEvents;	// added by Trait Workshop
 	int* m_piProductionTraits;
 	int* m_piFlavorValue;
@@ -5988,6 +5998,7 @@ public:
 	int getRelocateWaterPlots(int iTech) const;				// Exposed to Python
 	bool isTerrainTrade(int iTerrain) const;	// Exposed to Python (added by Trait Workshop)
 	int getNumTimeZones() const;	// Exposed to Python (added by Trait Workshop): TimeZones/iNumZones, 0 without the tag
+	int getSeaZoneLand() const;	// Exposed to Python (added by Trait Workshop): TimeZones/iSeaZoneLand
 	int getTimeZoneYieldModifier(int iYield) const;	// Exposed to Python (added by Trait Workshop)
 	// SeaCities (added by Trait Workshop): all exposed to Python
 	bool isFoundInOcean() const;		// bFoundInOcean
@@ -6598,6 +6609,7 @@ protected:
 	int m_iNonStateReligionHappiness;	// added by Trait Workshop
 	bool* m_pabTerrainTrade;	// added by Trait Workshop: TerrainTrades, [terrain]
 	int m_iNumTimeZones;	// added by Trait Workshop: TimeZones
+	int m_iSeaZoneLand;	// added by Trait Workshop: TimeZones/iSeaZoneLand
 	std::vector<int> m_aiTimeZoneYieldModifiers;	// added by Trait Workshop: TimeZones/YieldModifiers [yield], empty when not set
 	bool m_bFoundInOcean;	// added by Trait Workshop: SeaCities
 	int m_iIslandTerrain;	// added by Trait Workshop

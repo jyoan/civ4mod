@@ -481,6 +481,8 @@ public:
 	int getNumTimeZones();
 	int getTimeZone(int iX);
 	bool isCityTimeZone(int iZone);
+	bool isSeaTimeZone(int iZone);
+	bool isTimeZoneHeld(int iZone);
 	int getNumCityTimeZones();
 	int getTimeZoneRecord();
 	// SeaCities of the traits (added by Trait Workshop)

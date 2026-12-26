@@ -176,6 +176,9 @@ public:
 	int getNumTimeZones() const;		// Exposed to Python: 0 without the tag
 	int getTimeZone(int iX) const;		// Exposed to Python: from 0, or -1 without the tag
 	bool isCityTimeZone(int iZone, const CvCity* pIgnoreCity = NULL) const;	// Exposed to Python
+	bool isSeaTimeZone(int iZone) const;	// Exposed to Python: fewer land plots than TimeZones/iSeaZoneLand
+	bool isTimeZoneHeld(int iZone, const CvCity* pIgnoreCity = NULL) const;	// Exposed to Python: a city, or a sea zone a ship has been in
+	void visitTimeZone(const CvPlot* pPlot);	// from CvUnit::setXY of a ship
 	int getNumCityTimeZones() const;	// Exposed to Python
 	int getTimeZoneYieldModifier(YieldTypes eIndex) const;
 	void updateTimeZones();
@@ -1833,6 +1836,8 @@ protected:
 	mutable int m_iNumCityTimeZones;
 	mutable int m_iCountedTimeZones;
 	mutable bool m_bCityTimeZonesDirty;
+	int m_iSeaZonesVisited;	// added by Trait Workshop: the sea zones a ship has been in, a bit for each
+	mutable std::vector<int> m_aiTimeZoneLand;	// added by Trait Workshop, not saved: land plots of each zone (never changes in a game)
 	// PersonalUnion of the traits (added by Trait Workshop)
 	bool m_bPersonalUnionDone;
 	bool m_bUnionHead;

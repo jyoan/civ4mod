@@ -1347,6 +1347,38 @@ int CvUnitInfo::getBonusAffinity(int iBonus) const
 	return ((iBonus > -1) && (iBonus < (int)m_aiBonusAffinity.size())) ? m_aiBonusAffinity[iBonus] : 0;
 }
 
+// EraCombats (added by Trait Workshop): the strength in each era of the owner
+int CvUnitInfo::getEraCombat(int iEra) const
+{
+	return ((iEra > -1) && (iEra < (int)m_aiEraCombats.size())) ? m_aiEraCombats[iEra] : 0;
+}
+
+bool CvUnitInfo::isAnyEraCombat() const
+{
+	return !m_aiEraCombats.empty();
+}
+
+bool CvUnitInfo::isAttackOnlyInOwnBorders() const
+{
+	return m_bAttackOnlyInOwnBorders;
+}
+
+// RefugeImprovements (added by Trait Workshop): where the AI takes the worker when enemies come (CvUnitAI::AI_workerRefuge)
+bool CvUnitInfo::isRefugeImprovement(int iImprovement) const
+{
+	return (std::find(m_aiRefugeImprovements.begin(), m_aiRefugeImprovements.end(), iImprovement) != m_aiRefugeImprovements.end());
+}
+
+int CvUnitInfo::getNumRefugeImprovements() const
+{
+	return (int)m_aiRefugeImprovements.size();
+}
+
+int CvUnitInfo::getRefugeImprovement(int i) const
+{
+	return m_aiRefugeImprovements[i];
+}
+
 // PrereqOrTraits (units, buildings and civics): the player needs at least one of the traits. The same functions read and
 // write the other lists of info types (FreeTraits, the city prerequisites of buildings).
 // An empty list means no trait is needed.

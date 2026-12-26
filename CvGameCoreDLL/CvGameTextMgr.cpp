@@ -6221,6 +6221,8 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 
 	setBasicUnitHelp(szBuffer, eUnit, bCivilopediaText);
 
+	setUnitHelpGuard(szBuffer, eUnit);	// added by Trait Workshop
+
 	// BonusAffinities (added by Trait Workshop)
 	for (int iAffinityBonus = 0; iAffinityBonus < GC.getNumBonusInfos(); ++iAffinityBonus)
 	{

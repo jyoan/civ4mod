@@ -101,6 +101,8 @@ void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 	m_aiStackedBuildings.clear();
 	m_iFarthestVoyage = 0;	// PyOnFarthestVoyage of the traits (added by Trait Workshop)
 	m_iTimeZoneRecord = 0;	// TimeZones of the traits (added by Trait Workshop)
+	m_iSeaZonesVisited = 0;
+	m_aiTimeZoneLand.clear();
 	m_iNumCityTimeZones = 0;
 	m_iCountedTimeZones = 0;
 	m_bCityTimeZonesDirty = true;
@@ -294,7 +296,7 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 15;
+	uint uiFlag = 16;
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Traits given during the game (FreeTraits, ConditionalFreeTraits, temporary and random traits, the counters)
@@ -446,6 +448,9 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 
 	// The projects created, for iStockPerEra and iCostGrowthPercent of the projects (uiFlag 15)
 	pStream->Write(GC.getNumProjectInfos(), m_paiProjectsCreated);
+
+	// The sea zones of TimeZones (uiFlag 16)
+	pStream->Write(m_iSeaZonesVisited);
 }
 
 void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
@@ -673,6 +678,12 @@ void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
 	if (uiFlag > 14)
 	{
 		pStream->Read(GC.getNumProjectInfos(), m_paiProjectsCreated);
+	}
+
+	// The sea zones of TimeZones
+	if (uiFlag > 15)
+	{
+		pStream->Read(&m_iSeaZonesVisited);
 	}
 
 	// Not saved: the traits held and the time zones with a city are counted again

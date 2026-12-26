@@ -312,6 +312,11 @@
 - AI: `CvPlayerAI::AI_timeZoneValue`。都市を建てる場所の評価（`AI_foundValue`）に、自分の都市がない時間帯なら「% の合計 x 40」を足す（5 + 5 なら 400。海沿いと同じ重み）。征服した都市を破壊するかの判定では、その時間帯でただ 1 つの都市なら、その 1/10 を引く。
 - Python: `CvTraitInfo.getNumTimeZones()`・`getTimeZoneYieldModifier(eYield)`、`CyPlayer.getNumTimeZones()`・`getTimeZone(iX)`・`isCityTimeZone(iZone)`・`getNumCityTimeZones()`・`getTimeZoneRecord()`
 - 検証: `TRAIT_TEST_TIME_ZONES`
+- **海の時間帯**（`iSeaZoneLand`。2026-12-26、ゲーム内は未確認）: 陸のタイル（山岳を除く）がこの数より少ない時間帯は、自分の艦船が一度入れば、都市がなくても永久に数える（%・`OnTimeZones` の両方）。省略時 0（なし）。陸と水はゲーム中に変わらないので、判定は保存せずに数える。航海した時間帯は `CvPlayer` のブロックの `uiFlag` 16（時間帯は 31 個まで）。`CvUnit::setXY` → `CvPlayer::visitTimeZone`。志向を得たときにすでにその海にいる船は、次に動いたときに数える。
+  - 使う志向があると、「陸のない時間帯は、残りすべてに都市があれば数に入る」は働かない。
+  - 縞模様は、まだ航海していない海の時間帯が青。タイルの説明は「時間帯7（海の時間帯。まだ航海していない）」。
+  - AI はこのためには船を送らない。
+  - Python: `CvTraitInfo.getSeaZoneLand()`、`CyPlayer.isSeaTimeZone(iZone)`・`isTimeZoneHeld(iZone)`
 
 ## `TraitInfo/FoodSharing`
 

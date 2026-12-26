@@ -2524,6 +2524,16 @@ bool CvUnit::canMoveInto(const CvPlot* pPlot, bool bAttack, bool bDeclareWar, bo
 		return false;
 	}
 
+	// bAttackOnlyInOwnBorders (added by Trait Workshop): outside the own territory no attack, and no move that takes a city or
+	// an enemy unit
+	if (m_pUnitInfo->isAttackOnlyInOwnBorders() && pPlot->getOwnerINLINE() != getOwnerINLINE())
+	{
+		if (bAttack || (pPlot->isVisible(getTeam(), false) && (pPlot->isEnemyCity(*this) || pPlot->isVisibleEnemyUnit(this))))
+		{
+			return false;
+		}
+	}
+
 	if (GC.getUSE_SPIES_NO_ENTER_BORDERS())
 	{
 		if (isSpy() && NO_PLAYER != pPlot->getOwnerINLINE())
@@ -8064,6 +8074,17 @@ void CvUnit::setBaseCombatStr(int iCombat)
 
 int CvUnit::baseCombatStr() const
 {
+	// EraCombats (added by Trait Workshop): the strength follows the era of the owner
+	if (m_pUnitInfo->isAnyEraCombat())
+	{
+		int iEraCombat = m_pUnitInfo->getEraCombat(GET_PLAYER(getOwnerINLINE()).getCurrentEra());
+
+		if (iEraCombat > 0)
+		{
+			return iEraCombat;
+		}
+	}
+
 	// BonusAffinities (added by Trait Workshop, FFH2): only for units with a strength, which keep at least 1
 	if (m_iBaseCombat > 0 && !m_aiBonusAffinity.empty())
 	{
@@ -10051,6 +10072,12 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 		pNewPlot->changeAdjacentSight(getTeam(), visibilityRange(), true, this, true); // needs to be here so that the square is considered visible when we move into it...
 
 		pNewPlot->addUnit(this, bUpdate && !hasCargo());
+
+		// TimeZones/iSeaZoneLand (added by Trait Workshop): a ship sails the sea zone
+		if (getDomainType() == DOMAIN_SEA)
+		{
+			GET_PLAYER(getOwnerINLINE()).visitTimeZone(pNewPlot);
+		}
 
 		pNewPlot->area()->changeUnitsPerPlayer(getOwnerINLINE(), 1);
 		pNewPlot->area()->changePower(getOwnerINLINE(), m_pUnitInfo->getPowerValue());

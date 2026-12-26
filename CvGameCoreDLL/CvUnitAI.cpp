@@ -1270,6 +1270,12 @@ void CvUnitAI::AI_workerMove()
 		return;
 	}
 
+	// Workers with RefugeImprovements (added by Trait Workshop): they withdraw into them when enemies come
+	if (AI_workerRefuge())
+	{
+		return;
+	}
+
 	// XXX could be trouble...
 	if (plot()->getOwnerINLINE() != getOwnerINLINE())
 	{
