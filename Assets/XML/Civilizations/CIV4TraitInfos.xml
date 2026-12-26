@@ -3126,6 +3126,7 @@
 				</CityFoundedTerrain>
 			</CityFoundedTerrains>
 			<!-- the helpers grantNextBonus and addRandomPromotion of CvHookUtils -->
+			<iDistantCityPlotHelp>5</iDistantCityPlotHelp>
 			<PyOnCityFounded>grantNextBonus(pPlayer, eTrait, pCity, ['BONUS_INCENSE', 'BONUS_SPICES'], 2, 5)</PyOnCityFounded>
 			<PyOnUnitBuilt>addRandomPromotion(pUnit, ['PROMOTION_COMBAT1', 'PROMOTION_COVER', 'PROMOTION_SHOCK'])</PyOnUnitBuilt>
 		</TraitInfo>

@@ -3525,3 +3525,43 @@ void CvGameTextMgr::setEspionageCostHelpGreatPerson(CvWStringBuffer& szBuffer, C
 		}
 	}
 }
+
+// iDistantCityPlotHelp of the traits (added by Trait Workshop): with a unit that can found a city selected, whether a city on
+// this plot would be distant: on another landmass than the capital, or on its coast and that far from it
+void CvGameTextMgr::setPlotHelpDistantCity(CvWStringBuffer& szString, CvPlot* pPlot)
+{
+	if (!GC.getGameINLINE().isFinalInitialized())
+	{
+		return;
+	}
+
+	CvUnit* pUnit = gDLL->getInterfaceIFace()->getHeadSelectedUnit();
+	if (pUnit == NULL || !pUnit->isFound() || pUnit->getOwnerINLINE() != GC.getGameINLINE().getActivePlayer() || pPlot->isWater() || pPlot->isImpassable())
+	{
+		return;
+	}
+
+	CvPlayer& kPlayer = GET_PLAYER(pUnit->getOwnerINLINE());
+	int iMinDistance = kPlayer.sumTraitValues(&CvTraitInfo::getDistantCityPlotHelp);
+	CvCity* pCapital = kPlayer.getCapitalCity();
+	if (iMinDistance <= 0 || pCapital == NULL)
+	{
+		return;
+	}
+
+	int iDistance = plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pCapital->getX_INLINE(), pCapital->getY_INLINE());
+
+	szString.append(NEWLINE);
+	if (pPlot->getArea() != pCapital->getArea())
+	{
+		szString.append(gDLL->getText("TXT_KEY_PLOT_DISTANT_CITY_LANDMASS", iDistance));
+	}
+	else if (iDistance >= iMinDistance && pPlot->isCoastalLand(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+	{
+		szString.append(gDLL->getText("TXT_KEY_PLOT_DISTANT_CITY_YES", iDistance));
+	}
+	else
+	{
+		szString.append(gDLL->getText("TXT_KEY_PLOT_DISTANT_CITY_NO", iDistance, iMinDistance));
+	}
+}

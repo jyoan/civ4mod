@@ -241,6 +241,7 @@ public:
 	void setCombatPlotHelpDefenderMods(CvWStringBuffer& szString, CvUnit* pAttacker, CvUnit* pDefender);
 	void setPlotHelpAqueduct(CvWStringBuffer& szString, CvPlot* pPlot);
 	void setPlotHelpRegions(CvWStringBuffer& szString, CvPlot* pPlot);
+	void setPlotHelpDistantCity(CvWStringBuffer& szString, CvPlot* pPlot);	// added by Trait Workshop
 	void setPlotHelpTimeZone(CvWStringBuffer& szString, CvPlot* pPlot);	// CvTimeZones.cpp
 	void setFoundHelp(CvWStringBuffer& szBuffer, PlayerTypes ePlayer, const CvPlot* pPlot);	// CvSeaCities.cpp
 	void setPlotHelpEdgeWall(CvWStringBuffer& szString, CvPlot* pPlot);	// CvLabyrinth.cpp

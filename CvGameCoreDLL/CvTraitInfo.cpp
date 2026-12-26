@@ -206,6 +206,7 @@ m_bConquestTechFromBarbarians(false),
 m_iConquestResearchPerPopulation(0),
 m_iConquestResearchBuildingCostPercent(0),
 m_iConquestResearchCulturePercent(0),
+m_iDistantCityPlotHelp(0),
 m_iCityFoundedTerrainRange(1),
 m_iStateReligionHappiness(0),
 m_iStateReligionHealth(0),
@@ -953,6 +954,13 @@ bool CvTraitInfo::isUnitsWrapY() const
 bool CvTraitInfo::isAnyMapWrap() const
 {
 	return m_bWrapX || m_bWrapY || m_bUnitsWrapX || m_bUnitsWrapY;
+}
+
+// iDistantCityPlotHelp (added by Trait Workshop): the help of a plot, with a settler selected, tells whether a city there
+// would be distant from the capital (CvHookUtils.isDistantCity with this distance)
+int CvTraitInfo::getDistantCityPlotHelp() const
+{
+	return m_iDistantCityPlotHelp;
 }
 
 // CityFoundedTerrains (added by Trait Workshop): the terrain around a new city changes (CvPlayer::changeFoundedTerrains)
@@ -6552,6 +6560,7 @@ bool CvTraitInfo::read(CvXMLLoadUtility* pXML)
 	readModValues(pXML);
 	readCityFoundedUnits(pXML);
 	readCityFoundedTerrains(pXML);
+	pXML->GetChildXmlValByName(&m_iDistantCityPlotHelp, "iDistantCityPlotHelp");
 	readStartBias(pXML);
 	readCityAndEconomyValues(pXML);
 	readYieldAndUnitArrays(pXML);

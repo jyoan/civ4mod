@@ -100,6 +100,11 @@
 - 志向の分は `readPass3()` で番号に変える。
 - 説明文は `TXT_KEY_NEW_CITY_CULTURE_LEVEL`（「新しい都市は文化レベル未熟から始まる」）で、志向と建物で共通
 
+## `TraitInfo/iDistantCityPlotHelp`
+
+- 型: int（首都からのマス数）。建設できるユニットを選んでタイルにマウスを乗せると、そこに建てた都市が「遠方の都市」（首都と別の陸地か、沿岸で首都からこのマス数以上。`CvHookUtils.isDistantCity` と同じ条件）になるかを表示する。表示だけで、効果はない。`grantNextBonus` などに渡すマス数と同じ値を書く。0（省略）は表示なし。
+- 例: 検証用志向 `TRAIT_TEST_FOUNDED_TERRAIN` の 5。
+
 ## `TraitInfo/CityFoundedTerrains`
 
 - ファイル: `CIV4TraitInfos.xml`

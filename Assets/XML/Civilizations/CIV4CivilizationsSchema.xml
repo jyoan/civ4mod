@@ -918,6 +918,8 @@
 		<element type="TerrainType"/>
 		<element type="NewTerrainType"/>
 	</ElementType>
+	<!-- added by Trait Workshop -->
+	<ElementType name="iDistantCityPlotHelp" content="textOnly" dt:type="int"/>
 	<ElementType name="CityFoundedTerrains" content="eltOnly">
 		<element type="iRange" minOccurs="0"/>
 		<element type="CityFoundedTerrain" minOccurs="0" maxOccurs="*"/>
@@ -2277,6 +2279,7 @@
 		<element type="NewCityCultureLevel" minOccurs="0"/>
 		<element type="CityFoundedUnits" minOccurs="0"/>
 		<element type="CityFoundedTerrains" minOccurs="0"/>
+		<element type="iDistantCityPlotHelp" minOccurs="0"/>
 		<element type="bFoundInForeignTerritory" minOccurs="0"/>
 		<element type="SeaCities" minOccurs="0"/>
 		<element type="iMinCityRangeChange" minOccurs="0"/>

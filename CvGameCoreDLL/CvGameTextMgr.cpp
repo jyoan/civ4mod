@@ -3082,6 +3082,7 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 		}
 
 		setPlotHelpRegions(szString, pPlot);	// added by Trait Workshop: the regions (CvGameTextMgrTags.cpp)
+		setPlotHelpDistantCity(szString, pPlot);	// added by Trait Workshop: iDistantCityPlotHelp of the traits (CvGameTextMgrTags.cpp)
 
 		if (GC.getGameINLINE().isDebugMode())
 		{
