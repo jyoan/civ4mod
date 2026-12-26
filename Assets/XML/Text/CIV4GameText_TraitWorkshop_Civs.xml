@@ -12782,4 +12782,31 @@
 		<Spanish>Ships the unit to the selected city</Spanish>
 		<Japanese>&#36984;&#25246;&#12375;&#12383;&#37117;&#24066;&#12408;&#12289;&#12518;&#12491;&#12483;&#12488;&#12434;&#33337;&#12391;&#36939;&#12403;&#12414;&#12377;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BYZANTINE_STRATIOTES</Tag>
+		<English>Stratiotes</English>
+		<French>Stratiotes</French>
+		<German>Stratiotes</German>
+		<Italian>Stratiotes</Italian>
+		<Spanish>Stratiotes</Spanish>
+		<Japanese>&#12473;&#12488;&#12521;&#12486;&#12451;&#12458;&#12486;&#12451;&#12473;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BYZANTINE_STRATIOTES_PEDIA</Tag>
+		<English>The stratiotes held a plot of military land: a farmer in peace, a soldier of the theme when the enemy came.</English>
+		<French>The stratiotes held a plot of military land: a farmer in peace, a soldier of the theme when the enemy came.</French>
+		<German>The stratiotes held a plot of military land: a farmer in peace, a soldier of the theme when the enemy came.</German>
+		<Italian>The stratiotes held a plot of military land: a farmer in peace, a soldier of the theme when the enemy came.</Italian>
+		<Spanish>The stratiotes held a plot of military land: a farmer in peace, a soldier of the theme when the enemy came.</Spanish>
+		<Japanese>&#12473;&#12488;&#12521;&#12486;&#12451;&#12458;&#12486;&#12451;&#12473;&#12399;&#36557;&#24441;&#12434;&#36000;&#12358;&#22303;&#22320;&#12434;&#25345;&#12388;&#36786;&#27665;&#20853;&#12391;&#12354;&#12427;&#12290;&#24179;&#26178;&#12399;&#30033;&#12434;&#32789;&#12375;&#12289;&#25973;&#12364;&#26469;&#12428;&#12400;&#27494;&#22120;&#12434;&#21462;&#12387;&#12390;&#12486;&#12510;&#65288;&#36557;&#31649;&#21306;&#65289;&#12434;&#23432;&#12387;&#12383;&#12290;8&#19990;&#32000;&#12363;&#12425;10&#19990;&#32000;&#12398;&#12499;&#12470;&#12531;&#12484;&#24093;&#22269;&#12391;&#12399;&#12289;&#12371;&#12398;&#20853;&#22763;&#12383;&#12385;&#12364;&#22269;&#22659;&#12398;&#38450;&#34907;&#12434;&#25903;&#12360;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BYZANTINE_STRATIOTES_STRATEGY</Tag>
+		<English>A worker that can defend itself. It cannot attack outside your borders.</English>
+		<French>A worker that can defend itself. It cannot attack outside your borders.</French>
+		<German>A worker that can defend itself. It cannot attack outside your borders.</German>
+		<Italian>A worker that can defend itself. It cannot attack outside your borders.</Italian>
+		<Spanish>A worker that can defend itself. It cannot attack outside your borders.</Spanish>
+		<Japanese>&#36523;&#12434;&#23432;&#12428;&#12427;&#21172;&#20685;&#32773;&#12290;&#38936;&#22303;&#12398;&#22806;&#12391;&#12399;&#25915;&#25731;&#12391;&#12365;&#12394;&#12356;&#12290;&#25973;&#12364;&#36817;&#12389;&#12367;&#12392;&#12289;AI&#12392;&#33258;&#21205;&#21270;&#12375;&#12383;&#21172;&#20685;&#32773;&#12399;&#12486;&#12510;&#12398;&#30758;&#12395;&#12371;&#12418;&#12427;&#12290;</Japanese>
+	</TEXT>
 </Civ4GameText>

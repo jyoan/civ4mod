@@ -6492,6 +6492,7 @@
 			<ShortDescription>TXT_KEY_TRAIT_WORLD_NOT_ENOUGH_SHORT</ShortDescription>
 			<TimeZones>
 				<iNumZones>12</iNumZones>
+				<iSeaZoneLand>10</iSeaZoneLand>
 				<YieldModifiers>
 					<iYield>0</iYield>
 					<iYield>5</iYield>
@@ -6861,6 +6862,12 @@
 			<Type>TRAIT_THEMATA</Type>
 			<Description>TXT_KEY_TRAIT_THEMATA</Description>
 			<ShortDescription>TXT_KEY_TRAIT_THEMATA_SHORT</ShortDescription>
+			<UniqueUnits>
+				<UniqueUnit>
+					<UnitClassType>UNITCLASS_WORKER</UnitClassType>
+					<UnitType>UNIT_BYZANTINE_STRATIOTES</UnitType>
+				</UniqueUnit>
+			</UniqueUnits>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_LAKE_CAPITAL</Type>
