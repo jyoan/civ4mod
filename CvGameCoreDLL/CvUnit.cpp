@@ -6914,7 +6914,8 @@ bool CvUnit::canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestVisible)
 		return false;
 	}
 
-	if (!pPlot->isValidDomainForAction(*this))
+	// bFromAdjacentPlot (changed by Trait Workshop): a human land unit builds a bMakesPassable improvement on the water next to it
+	if (!pPlot->isValidDomainForAction(*this) && !canBuildFromShore(pPlot, eBuild))
 	{
 		return false;
 	}
