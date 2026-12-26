@@ -12773,4 +12773,13 @@
 		<Spanish>Sea Transport</Spanish>
 		<Japanese>&#28023;&#19978;&#36664;&#36865;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AIRLIFT_NUSANTARA_HELP</Tag>
+		<English>Ships the unit to the selected city</English>
+		<French>Ships the unit to the selected city</French>
+		<German>Ships the unit to the selected city</German>
+		<Italian>Ships the unit to the selected city</Italian>
+		<Spanish>Ships the unit to the selected city</Spanish>
+		<Japanese>&#36984;&#25246;&#12375;&#12383;&#37117;&#24066;&#12408;&#12289;&#12518;&#12491;&#12483;&#12488;&#12434;&#33337;&#12391;&#36939;&#12403;&#12414;&#12377;</Japanese>
+	</TEXT>
 </Civ4GameText>

@@ -6902,6 +6902,7 @@
 				<bAirliftNoOcean>1</bAirliftNoOcean>
 				<AirliftOceanTech>TECH_ASTRONOMY</AirliftOceanTech>
 				<AirliftText>TXT_KEY_AIRLIFT_NUSANTARA</AirliftText>
+				<AirliftHelp>TXT_KEY_AIRLIFT_NUSANTARA_HELP</AirliftHelp>
 				<AirliftButton>,Art/Interface/Buttons/Units/Galleon.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,5,9</AirliftButton>
 			</BuildingEffects>
 		</TraitInfo>
