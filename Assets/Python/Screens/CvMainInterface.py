@@ -1203,7 +1203,7 @@ class CvMainInterface:
 	# BuildingEffects/AirliftButton of the traits (added by Trait Workshop): another button for the airlift
 	def getActionButton(self, iAction, pUnit):
 		pAction = gc.getActionInfo(iAction)
-		if pAction.getMissionType() == MissionTypes.MISSION_AIRLIFT:
+		if pAction.getInterfaceModeType() == InterfaceModeTypes.INTERFACEMODE_AIRLIFT:
 			pCity = pUnit.plot().getPlotCity()
 			if not pCity.isNone():
 				eTrait = pCity.getAirliftTrait()

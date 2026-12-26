@@ -2026,7 +2026,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 	pHeadSelectedUnit = gDLL->getInterfaceIFace()->getHeadSelectedUnit();
 
 	// BuildingEffects/AirliftText of the traits (added by Trait Workshop): another name for the airlift
-	if (pHeadSelectedUnit != NULL && GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType() == MISSION_AIRLIFT)
+	if (pHeadSelectedUnit != NULL && GC.getActionInfo(widgetDataStruct.m_iData1).getInterfaceModeType() == INTERFACEMODE_AIRLIFT)
 	{
 		CvCity* pAirliftCity = pHeadSelectedUnit->plot()->getPlotCity();
 		TraitTypes eAirliftTrait = (pAirliftCity != NULL) ? pAirliftCity->getAirliftTrait() : NO_TRAIT;
