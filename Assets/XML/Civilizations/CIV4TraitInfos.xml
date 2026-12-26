@@ -6652,6 +6652,7 @@
 			<FoodSharing>
 				<iPercent>30</iPercent>
 				<iCappedPercent>100</iCappedPercent>
+				<iDeliveryBonus>50</iDeliveryBonus>
 			</FoodSharing>
 		</TraitInfo>
 		<TraitInfo>
