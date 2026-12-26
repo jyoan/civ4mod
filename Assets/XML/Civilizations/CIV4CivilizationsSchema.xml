@@ -1226,6 +1226,7 @@
 	<ElementType name="AirliftOceanTech" content="textOnly"/>
 	<!-- added by Trait Workshop -->
 	<ElementType name="AirliftText" content="textOnly"/>
+	<ElementType name="AirliftHelp" content="textOnly"/>
 	<ElementType name="AirliftButton" content="textOnly"/>
 	<ElementType name="bAllowsNukes" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bNukeImmuneBuildings" content="textOnly" dt:type="boolean"/>
@@ -1243,6 +1244,7 @@
 		<element type="bAirliftNoOcean" minOccurs="0"/>
 		<element type="AirliftOceanTech" minOccurs="0"/>
 		<element type="AirliftText" minOccurs="0"/>
+		<element type="AirliftHelp" minOccurs="0"/>
 		<element type="AirliftButton" minOccurs="0"/>
 		<element type="bAllowsNukes" minOccurs="0"/>
 		<element type="bNukeImmuneBuildings" minOccurs="0"/>

@@ -108,8 +108,9 @@ Some tags have a building version with the same name; it is noted where it appli
 </CityFoundedUnits>
 ```
 
-### TraitInfo/BuildingEffects/AirliftText, AirliftButton
+### TraitInfo/BuildingEffects/AirliftText, AirliftHelp, AirliftButton
 
+- `AirliftHelp` (a text key) replaces the help line under the name.
 - Type: a text key and an art path. The name and the button the airlift action shows in a city that lifts by the trait (`iAirlift`). A city with an airport shows the normal airlift.
 
 ### TraitInfo/iDistantCityPlotHelp

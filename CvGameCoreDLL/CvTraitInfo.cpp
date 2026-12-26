@@ -4021,6 +4021,11 @@ const TCHAR* CvTraitInfo::getAirliftText() const
 	return m_szAirliftText;
 }
 
+const TCHAR* CvTraitInfo::getAirliftHelp() const
+{
+	return m_szAirliftHelp;
+}
+
 const TCHAR* CvTraitInfo::getAirliftButton() const
 {
 	return m_szAirliftButton;
@@ -5586,6 +5591,7 @@ void CvTraitInfo::readBuildingEffects(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_bAirliftCoastalOnly, "bAirliftCoastalOnly");
 		pXML->GetChildXmlValByName(&m_bAirliftNoOcean, "bAirliftNoOcean");
 		pXML->GetChildXmlValByName(m_szAirliftText, "AirliftText");
+		pXML->GetChildXmlValByName(m_szAirliftHelp, "AirliftHelp");
 		pXML->GetChildXmlValByName(m_szAirliftButton, "AirliftButton");
 		if (pXML->GetChildXmlValByName(szTextVal, "AirliftOceanTech"))
 		{

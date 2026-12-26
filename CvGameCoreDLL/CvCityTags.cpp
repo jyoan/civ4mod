@@ -2460,7 +2460,7 @@ int CvCity::doOverflowGold(int iLostProduction, int iItemProductionModifier, int
 	return iGold;
 }
 
-// BuildingEffects/AirliftText and AirliftButton (added by Trait Workshop): the trait whose name and button the airlift of this
+// BuildingEffects/AirliftText, AirliftHelp and AirliftButton (added by Trait Workshop): the trait whose name and button the airlift of this
 // city shows, NO_TRAIT for the normal airlift (a city with an airport) or none
 TraitTypes CvCity::getAirliftTrait() const
 {
@@ -2477,7 +2477,7 @@ TraitTypes CvCity::getAirliftTrait() const
 		CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
 
 		if (kTrait.getAirlift() > 0 && (!kTrait.isAirliftCoastalOnly() || isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
-			&& (kTrait.getAirliftText()[0] != '\0' || kTrait.getAirliftButton()[0] != '\0'))
+			&& (kTrait.getAirliftText()[0] != '\0' || kTrait.getAirliftHelp()[0] != '\0' || kTrait.getAirliftButton()[0] != '\0'))
 		{
 			return aeTraits[iI];
 		}
