@@ -127,6 +127,7 @@
 - 作業のボタンは、ユニットのいるタイルか隣のタイルのどれかで作業できれば出る（人間のグループだけ。`CvSelectionGroup::canStartMission`）。押すとタイルを選ぶモード（`INTERFACEMODE_PYTHON_PICK_PLOT`）になり、作れるタイルが緑になる（`CvGame::updateColoredPlots`）。クリックすると、そのタイルの作業が始まる（`CvEventReporter::plotPicked` → `CvGame::handleBuildPlotPicked`）。右クリックなどでモードを抜けると取りやめ。
 - 選んだタイルは `MISSION_BUILD` の `iData2`（タイルの番号。BtS では -1）で送るので、マルチプレイでも同期し、命令の列と一緒にセーブされる。ユニットは毎ターン、そのタイルの作業を進める（`CvSelectionGroup::groupBuild`・`CvUnit::build` の `pPlot`）。
 - 人間の労働者は、この作業のために通れないタイル（山岳など）に入らなくなる（`bMakesPassable`・`bTunnel` の施設の作業。`CvUnit::canEnterImpassablePlot`）。
+- 水上のタイルに `bMakesPassable` の施設（チナンパ）を作る作業にこのタグを付けると、人間の陸のユニットは水に入らず、隣のタイルから作れる（2026-12-26。`CvUnit::canBuildFromShore`）。
 - AI（自動化した労働者も）は、これまでどおり自分のいるタイルで作業する。
 - 作業のボタンの説明に 1 行（`TXT_KEY_ACTION_PICK_ADJACENT_PLOT`）。ボタンの説明の産出の予測は、ユニットのいるタイルのまま。
 - `bForcedLabor` の昇進の即時完成は、選んだタイルの作業にも効く（2026-12-12）。
@@ -135,6 +136,7 @@
 ### `ImprovementInfo/bMakesPassable`、`iPassageMoveCost`
 
 - ファイル: `CIV4ImprovementInfos.xml`
+- 山岳と水上のタイルには、道路と鉄道を建てられない（2026-12-26。トンネルやチナンパで労働者が入れても同じ。`CvPlot::canBuild`）。
 - 山岳など通れないタイルに作れて、陸上ユニットがその上を通れるようになる施設（Civ6 のインカのトンネル）。
 - 作れる地形は `TerrainMakesValids`（山岳は `TERRAIN_PEAK`）で書く。
 - 通れる相手は国境のふつうのルールのとおり。

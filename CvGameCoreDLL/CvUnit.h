@@ -299,6 +299,7 @@ public:
 	bool goldenAge();
 
 	bool canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestVisible = false) const;				// Exposed to Python
+	bool canBuildFromShore(const CvPlot* pPlot, BuildTypes eBuild) const;	// added by Trait Workshop
 	bool build(BuildTypes eBuild, CvPlot* pPlot = NULL);	// pPlot (added by Trait Workshop): the plot of the build, NULL for the plot of the unit
 	bool forcedLaborBuild(BuildTypes eBuild, CvPlot* pPlot);	// added by Trait Workshop: bForcedLabor of the promotions
 

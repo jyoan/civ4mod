@@ -2393,6 +2393,13 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible)
 
 	if (eRoute != NO_ROUTE)
 	{
+		// No routes on peaks and water (changed by Trait Workshop): units get there only by a tunnel or a bMakesPassable
+		// improvement (a chinampa), and a road up a mountain or across a lake looks wrong
+		if (isPeak() || isWater())
+		{
+			return false;
+		}
+
 		if (getRouteType() != NO_ROUTE)
 		{
 			if (GC.getRouteInfo(getRouteType()).getValue() >= GC.getRouteInfo(eRoute).getValue())

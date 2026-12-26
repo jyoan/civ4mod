@@ -2158,3 +2158,15 @@ int CvUnit::getConqueredCityAttackModifier(const CvCity* pCity) const
 
 	return m_iConqueredCityAttack;
 }
+
+// bFromAdjacentPlot of the builds (added by Trait Workshop): a land unit of a human, which does not enter the water for the
+// work, builds a bMakesPassable improvement (a chinampa) on a water plot next to it. An automated worker does not (the AI works
+// on its own plot)
+bool CvUnit::canBuildFromShore(const CvPlot* pPlot, BuildTypes eBuild) const
+{
+	ImprovementTypes eImprovement = (ImprovementTypes)GC.getBuildInfo(eBuild).getImprovement();
+
+	return (getDomainType() == DOMAIN_LAND && isHuman() && !isAutomated() && pPlot->isWater() && GC.getBuildInfo(eBuild).isFromAdjacentPlot() &&
+		eImprovement != NO_IMPROVEMENT && GC.getImprovementInfo(eImprovement).isMakesPassable() &&
+		stepDistance(getX_INLINE(), getY_INLINE(), pPlot->getX_INLINE(), pPlot->getY_INLINE()) <= 1);
+}
