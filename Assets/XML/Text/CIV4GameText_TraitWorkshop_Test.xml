@@ -3235,15 +3235,6 @@
 		<Japanese>&#24314;&#35373;&#36027;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CIVIC_TEST_BUILDING_COSTS</Tag>
-		<English>Test Civic (Building Costs)</English>
-		<French>Test Civic (Building Costs)</French>
-		<German>Test Civic (Building Costs)</German>
-		<Italian>Test Civic (Building Costs)</Italian>
-		<Spanish>Test Civic (Building Costs)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#24314;&#35373;&#36027;&#12392;&#20877;&#36664;&#20986;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_HIRE_WAR</Tag>
 		<English>Test Trait (Hired Wars)</English>
 		<French>Test Trait (Hired Wars)</French>
@@ -3260,15 +3251,6 @@
 		<Italian>Hired</Italian>
 		<Spanish>Hired</Spanish>
 		<Japanese>&#38599;&#29992;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIVIC_TEST_HIRE_WAR</Tag>
-		<English>Test Civic (Hired Wars)</English>
-		<French>Test Civic (Hired Wars)</French>
-		<German>Test Civic (Hired Wars)</German>
-		<Italian>Test Civic (Hired Wars)</Italian>
-		<Spanish>Test Civic (Hired Wars)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#38599;&#12387;&#12383;&#25126;&#20105;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_MARRIAGE</Tag>
@@ -3503,15 +3485,6 @@
 		<Italian>Tribute</Italian>
 		<Spanish>Tribute</Spanish>
 		<Japanese>&#36002;&#12366;&#29289;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIVIC_TEST_PEACE_TRIBUTE</Tag>
-		<English>Test Civic (Tribute)</English>
-		<French>Test Civic (Tribute)</French>
-		<German>Test Civic (Tribute)</German>
-		<Italian>Test Civic (Tribute)</Italian>
-		<Spanish>Test Civic (Tribute)</Spanish>
-		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#36002;&#12366;&#29289;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TEST_SEA_CITIES</Tag>
