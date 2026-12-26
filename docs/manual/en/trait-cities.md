@@ -108,6 +108,10 @@ Some tags have a building version with the same name; it is noted where it appli
 </CityFoundedUnits>
 ```
 
+### TraitInfo/iDistantCityPlotHelp
+
+- Type: int (plots from the capital). With a unit that can found a city selected, the help of a plot tells whether a city there would be distant (another landmass than the capital, or on the coast and at least this far from it, as `CvHookUtils.isDistantCity`). Display only. Write the same number as given to `grantNextBonus`. 0 (omitted): nothing is shown.
+
 ### TraitInfo/CityFoundedTerrains
 
 Founding a city changes the terrain of its tile and of the tiles around it (v3).

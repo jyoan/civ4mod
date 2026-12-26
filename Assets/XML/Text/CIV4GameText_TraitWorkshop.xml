@@ -5310,4 +5310,31 @@
 		<Spanish>[SPACE][SPACE][ICON_BULLET]Foreign trade of the masters (trait): %d1%F2</Spanish>
 		<Japanese>[SPACE][SPACE][ICON_BULLET]&#23447;&#20027;&#22269;&#12398;&#22806;&#22269;&#20132;&#26131;&#65288;&#24535;&#21521;&#65289;: %F2%d1</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PLOT_DISTANT_CITY_LANDMASS</Tag>
+		<English>%d1 plots from the capital: a distant city (another landmass)</English>
+		<French>%d1 plots from the capital: a distant city (another landmass)</French>
+		<German>%d1 plots from the capital: a distant city (another landmass)</German>
+		<Italian>%d1 plots from the capital: a distant city (another landmass)</Italian>
+		<Spanish>%d1 plots from the capital: a distant city (another landmass)</Spanish>
+		<Japanese>&#39318;&#37117;&#12363;&#12425;%d1&#12510;&#12473;: &#36960;&#26041;&#12398;&#37117;&#24066;&#12395;&#12394;&#12427;&#65288;&#21029;&#12398;&#38520;&#22320;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PLOT_DISTANT_CITY_YES</Tag>
+		<English>%d1 plots from the capital: a distant city (on the coast)</English>
+		<French>%d1 plots from the capital: a distant city (on the coast)</French>
+		<German>%d1 plots from the capital: a distant city (on the coast)</German>
+		<Italian>%d1 plots from the capital: a distant city (on the coast)</Italian>
+		<Spanish>%d1 plots from the capital: a distant city (on the coast)</Spanish>
+		<Japanese>&#39318;&#37117;&#12363;&#12425;%d1&#12510;&#12473;: &#36960;&#26041;&#12398;&#37117;&#24066;&#12395;&#12394;&#12427;&#65288;&#27839;&#23736;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PLOT_DISTANT_CITY_NO</Tag>
+		<English>%d1 plots from the capital: not a distant city (coast, %d2 or more, or another landmass)</English>
+		<French>%d1 plots from the capital: not a distant city (coast, %d2 or more, or another landmass)</French>
+		<German>%d1 plots from the capital: not a distant city (coast, %d2 or more, or another landmass)</German>
+		<Italian>%d1 plots from the capital: not a distant city (coast, %d2 or more, or another landmass)</Italian>
+		<Spanish>%d1 plots from the capital: not a distant city (coast, %d2 or more, or another landmass)</Spanish>
+		<Japanese>&#39318;&#37117;&#12363;&#12425;%d1&#12510;&#12473;: &#36960;&#26041;&#12398;&#37117;&#24066;&#12395;&#12394;&#12425;&#12394;&#12356;&#65288;&#27839;&#23736;&#12391;%d2&#12510;&#12473;&#20197;&#19978;&#12363;&#12289;&#21029;&#12398;&#38520;&#22320;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

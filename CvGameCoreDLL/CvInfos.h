@@ -5652,6 +5652,7 @@ public:
 	int getCityFoundedUnitNum(int i) const;			// Exposed to Python
 	const CityCondition& getCityFoundedUnitCondition(int i) const;
 	int getCityFoundedTerrainRange() const;		// Exposed to Python: CityFoundedTerrains (added by Trait Workshop)
+	int getDistantCityPlotHelp() const;			// Exposed to Python (added by Trait Workshop)
 	int getNumCityFoundedTerrains() const;			// Exposed to Python
 	int getCityFoundedTerrainFrom(int i) const;		// Exposed to Python
 	int getCityFoundedTerrainTo(int i) const;		// Exposed to Python
@@ -6297,6 +6298,7 @@ protected:
 	std::vector<int> m_aiCityFoundedUnitNums;
 	std::vector<CityCondition> m_aCityFoundedUnitConditions;
 	int m_iCityFoundedTerrainRange;				// CityFoundedTerrains (added by Trait Workshop)
+	int m_iDistantCityPlotHelp;					// added by Trait Workshop
 	std::vector<int> m_aiCityFoundedTerrainFrom;
 	std::vector<int> m_aiCityFoundedTerrainTo;
 	bool m_bFoundingVassal;					// FoundingVassal (added by Trait Workshop)
