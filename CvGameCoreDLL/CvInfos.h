@@ -6043,6 +6043,7 @@ public:
 	int getFoodKept() const;	// Exposed to Python (added by Trait Workshop)
 	int getFoodSharingPercent() const;	// Exposed to Python: FoodSharing/iPercent (added by Trait Workshop)
 	int getFoodSharingCappedPercent() const;	// Exposed to Python: FoodSharing/iCappedPercent (added by Trait Workshop)
+	int getFoodSharingDeliveryBonus() const;	// Exposed to Python: FoodSharing/iDeliveryBonus (added by Trait Workshop)
 	bool isNoUnhealthyPopulation() const;	// Exposed to Python (added by Trait Workshop)
 	bool isBuildingOnlyHealthy() const;	// Exposed to Python (added by Trait Workshop)
 	int getCoastalTradeRoutes() const;	// Exposed to Python (added by Trait Workshop)
@@ -6637,6 +6638,7 @@ protected:
 	int m_iFoodKept;	// added by Trait Workshop
 	int m_iFoodSharingPercent;	// added by Trait Workshop
 	int m_iFoodSharingCappedPercent;	// added by Trait Workshop
+	int m_iFoodSharingDeliveryBonus;	// added by Trait Workshop
 	bool m_bNoUnhealthyPopulation;	// added by Trait Workshop
 	bool m_bBuildingOnlyHealthy;	// added by Trait Workshop
 	int m_iCoastalTradeRoutes;	// added by Trait Workshop

@@ -430,6 +430,7 @@ The cities of the player in a trade network share their surplus food each turn. 
 |---|---|
 | `iPercent` | The share (%) of the surplus food of the cities that is collected |
 | `iCappedPercent` | The same for the cities where another citizen would be angry. As `iPercent` if left out |
+| `iDeliveryBonus` | The food that arrives is this % more: with 50, 10 given arrive as 15. 0 if left out |
 
 - The food goes first to the cities that would starve, the smallest one before the others. The rest goes to the cities that can grow, the smallest one first, each no more than it needs to grow this turn.
 - It is taken from the cities with the most surplus. The sum stays the same, and fractions are rounded down. What no city can take stays where it is.

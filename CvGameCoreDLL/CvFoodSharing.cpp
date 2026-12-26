@@ -5,7 +5,8 @@
 // What they give: the cities where another citizen would be angry give iCappedPercent % of their surplus, the others iPercent % of theirs.
 // Both are counted together and taken from the cities with the most surplus. The smallest city that can grow gives nothing.
 // Who gets it: first the cities that would starve, then the cities that can grow, the smallest one before the others, each no more
-// than it needs to grow this turn. What nobody needs stays where it is. Food only moves: the sum is the same as before.
+// than it needs to grow this turn. What nobody needs stays where it is. With iDeliveryBonus what arrives is that much % more than what is
+// given (rounded down for the whole network), else food only moves and the sum is the same as before.
 //
 // CvCity::foodDifference(true) (the growth, the city screen and the city bars) has the share. foodDifference(false), which the AI uses for
 // the citizens and the buildings, has not. The share is worked out whenever it is asked for, as it depends on the citizens of all the
@@ -97,6 +98,8 @@ int CvPlayer::calculateSharedFood(const CvCity* pCity) const
 	int iCappedFood = 0;
 	int iFood = 0;
 	int iRoom = 0;
+	int iNeed;
+	int iDelivery;
 	int iGet;
 	int iPass;
 	int iLoop;
@@ -166,8 +169,12 @@ int CvPlayer::calculateSharedFood(const CvCity* pCity) const
 		}
 	}
 
-	iCappedFood = std::min(iRoom, (iCappedFood * iCappedPercent) / 100);
-	iFood = std::min(iRoom - iCappedFood, (iFood * iPercent) / 100);
+	// No more is taken than it needs to fill the room with the bonus
+	iDelivery = 100 + std::max(0, sumTraitValues(&CvTraitInfo::getFoodSharingDeliveryBonus));
+	iNeed = (iRoom * 100 + iDelivery - 1) / iDelivery;
+
+	iCappedFood = std::min(iNeed, (iCappedFood * iCappedPercent) / 100);
+	iFood = std::min(iNeed - iCappedFood, (iFood * iPercent) / 100);
 	if (iCappedFood + iFood <= 0)
 	{
 		return 0;
@@ -177,7 +184,7 @@ int CvPlayer::calculateSharedFood(const CvCity* pCity) const
 	takeSharedFood(aCities, false, iSmallest, iFood);
 
 	// The cities that would starve, then the cities that can grow
-	iFood += iCappedFood;
+	iFood = ((iFood + iCappedFood) * iDelivery) / 100;
 	for (iPass = 0; iPass < 2; iPass++)
 	{
 		for (iI = 0; iI < (int)aCities.size(); iI++)
