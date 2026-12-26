@@ -6987,6 +6987,7 @@
 			<Borders>
 				<Occupation>
 					<iKeepTurns>10</iKeepTurns>
+					<iUnheldTurns>5</iUnheldTurns>
 				</Occupation>
 			</Borders>
 		</TraitInfo>

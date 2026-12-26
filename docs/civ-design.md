@@ -223,7 +223,7 @@
 | インドネシア（文明。2026-12-25 に追加） | ヌサンタラ（短縮名「群島」）: 海に面した都市から、10 マス以内の海に面した自分の都市へ、毎ターン 1 体を空輸できる。外洋は越えられず、天文学で越えられる | `BuildingEffects` の `iAirlift` 1・`iAirliftRange` 10・`bAirliftCoastalOnly`・`bAirliftNoOcean`・`AirliftOceanTech` | 実装済み、ゲームで未確認 `TRAIT_NUSANTARA` |
 | ガジャ・マダ | 香料諸島（短縮名「香料」）: ナツメグ・クローブ・シナモン（幸福 +1。志向を持つ文明にだけ見える暦の資源）が熱帯の森とジャングルに分布する。首都と別の陸地か、首都から 10 マス以上離れた沿岸に建設した最初の 3 都市が、1 種類ずつ 2 つ産出する | 資源の `PrereqOrTraits`、`StartBias/BonusBiases`、`PyOnCityFounded`（`grantNextBonus`） | 実装済み、ゲームで未確認 `TRAIT_SPICE_ISLANDS` |
 | アッシリア（文明。2026-12-25 に追加） | 粘土板の戦利品（短縮名「粘土板」）: 都市を征服すると、相手の技術を 1 つ得る（今すぐ研究できるものから選ぶ）。なければ研究を得る（人口 1 につき 20・建造物の費用の 20%・文化の 10%）。都市につき 1 回。蛮族の都市は研究だけ | `Conquest/Knowledge` | 実装済み、ゲームで未確認 `TRAIT_TABLET_SPOILS` |
-| ティグラト・ピレセル3世 | 帝国の属州（短縮名「属州」）: 戦争中、敵の領土でターンを終えた戦闘ユニットが、そのタイルを占領する。講和の 10 ターン後に返す | `Borders/Occupation`（`iKeepTurns` 10） | 実装済み、ゲームで未確認 `TRAIT_IMPERIAL_PROVINCES` |
+| ティグラト・ピレセル3世 | 帝国の属州（短縮名「属州」）: 戦争中、敵の領土でターンを終えた戦闘ユニットが、そのタイルを占領する。講和の 10 ターン後に返す。ユニットがいないまま 5 ターンでも返る（2026-12-26） | `Borders/Occupation`（`iKeepTurns` 10、`iUnheldTurns` 5） | 実装済み、ゲームで未確認 `TRAIT_IMPERIAL_PROVINCES` |
 | アッシュールバニパル | バビロンの包囲（短縮名「包囲」）: 都市の周囲をふさぐと食料が入らなくなり、食料が尽きて 5 ターンで、人口と建造物を残して開城する | `Siege`（`iMaxGap` 1・`iSurrenderTurns` 5・`iGarrisonDamage` 10・`iGarrisonDamageLimit` 90） | 実装済み、ゲームで未確認 `TRAIT_SIEGE_OF_BABYLON` |
 | 周公旦（中国。2026-12-25 に追加） | 封建（短縮名「封建」）: 首都以外の都市を選び、4 タイル以内の自国の都市と一緒に属国として独立させる。周の諸侯の 6 国のどれかになる。諸侯は自分から離れられない | `SplitEmpire`（`bSameArea`・`bColonyArea`・`iRange` 4・`CivilizationTypes` 6 国）、`VassalLoyalty`（`bNoIndependence`） | 実装済み、ゲームでは未確認 `TRAIT_ENFEOFFMENT` |
 | プトレマイオス3世（エジプト。2026-12-25 に追加） | 船の書物（短縮名「書物」）: 態度が「親しみを感じている」以上の AI の指導者 2 人が知っている技術を、1 ターンに 1 つまで自動で得る | `TechShare`（`iTeams` 2・`ATTITUDE_FRIENDLY`・`iMaxPerTurn` 1） | 実装済み、ゲームでは未確認 `TRAIT_BOOKS_OF_THE_SHIPS` |
@@ -275,7 +275,7 @@
 | フリードリッヒ | ブランデンブルクの奇跡（短縮名「奇跡」。2026-11-28）: 軍事力が自分より上の文明との戦闘力 +20% | `FreePromotionSets`（`bFreePromotionAllUnitCombats`）で昇進 `PROMOTION_BRANDENBURG_MIRACLE`（`ConditionalCombat/iStrongerEnemy`） | 実装済み、ゲームで確認済み `TRAIT_BRANDENBURG_MIRACLE` |
 | イザベル | レコンキスタ: 異教徒との戦闘力 +25%、国教の広まった都市への攻撃 +25% | 昇進の `ConditionalCombat/iOtherReligion`・`ConditionalCombat/iStateReligionCityAttack` | 実装済み `TRAIT_RECONQUISTA` |
 | ギルガメッシュ | ウルクの城壁: 城壁と城が陳腐化しない。城壁・城に幸福 +1 ずつ（2026-11-29）。都市の文化による防御と建造物の防御を合計する（2026-11-30 に王建から移した） | `NoObsolescence/BuildingClasses`、`BuildingHappinessChanges`、`bStackCityDefense` | 実装済み `TRAIT_WALLS_OF_URUK` |
-| ジウスドラ（シュメールの 2 人目。2026-12-25 に追加） | ディルムンの岸（短縮名「彼岸」）: 自分のユニット・国境・都市圏・交易網だけが、地図の端を越える（普通の地図では南北の端）。艦船に無料の昇進「死の水の渡し」（氷に入れる） | `MapWrap/bUnitsWrapX`・`bUnitsWrapY`、`FreePromotionSets`、昇進の `Movement/ImpassablePlotPassages` | 実装済み。国境・都市圏・交易網は 2026-12-26 にシナリオで確認、ほかは未確認 `TRAIT_SHORE_OF_DILMUN` |
+| ジウスドラ（シュメールの 2 人目。2026-12-25 に追加） | ディルムンの岸（短縮名「彼岸」）: 自分のユニット・国境・都市圏・交易網だけが、地図の端を越える（普通の地図では南北の端）。艦船に無料の昇進「死の水の渡し」（氷に入れる） | `MapWrap/bUnitsWrapX`・`bUnitsWrapY`、`FreePromotionSets`、昇進の `Movement/ImpassablePlotPassages` | 実装済み。端を越える仕組みは 2026-12-26 に検証用のシナリオで確認 `TRAIT_SHORE_OF_DILMUN` |
 | ザラ・ヤコブ | 信仰の王: 新しい都市に国教が広まる。ほかの文明が宗教を創始すると、首都にその宗教が広まる（さかのぼらない。2026-11-28） | `bNewCityStateReligion`、`bOtherReligionsToCapital` | 実装済み `TRAIT_KING_OF_FAITH` |
 | チンギス・ハーン（2026-12-25） | 草原の統一: 陸上の戦闘ユニット（斥候も）は、蛮族との戦闘力 +25%、倒した蛮族（動物は除く）を 50% で配下にする。封建制度を得ると、宣戦の前でも AI の文明に降伏を求められる（2026-12-25 に、ほかの文明のユニットの 15% の捕獲と入れ替えた）。騎乗を得ると蛮族の視界を共有する（蛮族のユニット・動物・都市が見ているタイルが見える。2026-11-19 から） | `FreePromotionSets`（`DOMAIN_LAND` の全兵科に `PROMOTION_STEPPE_UNITY`。`ConditionalCombat/iBarbarian` 25、`CombatSpoils/iBarbarianCapturePercent` 50）、`Submission/bBeforeWar` 1、`ConditionalFreeTraits` の `PrereqTech`（`TECH_HORSEBACK_RIDING`）で `TRAIT_STEPPE_UNITY_VISION`（`Barbarian/bVision`） | 実装済み、ゲームで未確認 `TRAIT_STEPPE_UNITY` |
 | チンギス・ハーン（2026-12-24 まで） | 草原の統一: 蛮族と平和。騎乗を得ると蛮族の視界を共有する（蛮族のユニット・動物・都市が見ているタイルが見える。2026-11-19 に追加。視界は強力なので騎乗を条件にした）。ゲーム開始時にゲーム全体を破壊的な蛮族にする（2026-11-29。AI のチンギスでも。「蛮族なし」が有効なら何もしない） | `Barbarian/bAlly`、`ConditionalFreeTraits` の `PrereqTech`（`TECH_HORSEBACK_RIDING`）で `TRAIT_STEPPE_UNITY_VISION`（`Barbarian/bVision`）、`PyOnGameStart` の `forceGameOption(pPlayer, eTrait, 'GAMEOPTION_RAGING_BARBARIANS')`。Help `TXT_KEY_TRAIT_STEPPE_UNITY_HELP` | 実装済み `TRAIT_STEPPE_UNITY` |
@@ -1360,7 +1360,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
   - 自分が一度でも持った都市（取引や文化で手に入れた都市も）からは、何も得ない
   - 反乱の期間は、エカル・マシャルティを 10 都市に建てるとなくなる。陳腐化はしない（兵舎と同じ）
   - 攻城塔は戦闘の数値がカタパルトと同じ。副次的損害も与える
-- 強さを変えるところ: `TRAIT_TABLET_SPOILS` の `Knowledge` の数値、`TRAIT_IMPERIAL_PROVINCES` の `iKeepTurns`、`TRAIT_SIEGE_OF_BABYLON` の `Siege` の数値、`UNIT_ASSYRIA_SIEGE_TOWER` の `iBombardRate`、`BUILDING_ASSYRIA_EKAL_MASHARTI` の `iOccupationTimeModifierPerCity`
+- 強さを変えるところ: `TRAIT_TABLET_SPOILS` の `Knowledge` の数値、`TRAIT_IMPERIAL_PROVINCES` の `iKeepTurns`・`iUnheldTurns`、`TRAIT_SIEGE_OF_BABYLON` の `Siege` の数値、`UNIT_ASSYRIA_SIEGE_TOWER` の `iBombardRate`、`BUILDING_ASSYRIA_EKAL_MASHARTI` の `iOccupationTimeModifierPerCity`
 - 史実: ティグラト・ピレセル3世は紀元前 745〜727 年。征服した土地を州にして総督を置き、ダマスカスを 45 日間囲んで、周りの 591 の町を荒らした（年代記）。アッシュールバニパルは紀元前 669〜631 年ごろ。バビロンを包囲して紀元前 648 年に落とし（包囲は約 2 年とする資料が多い）、翌年、粘土板 1,469 枚が図書館に入った。シャマシュ・シュム・ウキンが炎の中で死んだという話は、ペディアでは「伝えられる」とした。ラキシュの斜路は、見つかっている唯一のアッシリアの攻城用の斜路
 - 画像は仮のもの（`docs/graphics-list.md` の AQ）
 
@@ -1714,7 +1714,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `LEADER_TIGLATH_PILESER`（ティグラト・ピレセル3世） | アッシリアの指導者。AI の性格・絵・外交の音楽はギルガメシュの複製で、より好戦的。好きな社会制度は官僚制。帝国主義志向・組織志向・`TRAIT_IMPERIAL_PROVINCES` |
 | `LEADER_ASHURBANIPAL`（アッシュールバニパル） | アッシリアの 2 人目の指導者。AI の性格・絵・外交の音楽はハンムラビの複製で、より好戦的。好きな社会制度は世襲制。攻撃志向・哲学志向・`TRAIT_SIEGE_OF_BABYLON` |
 | `TRAIT_TABLET_SPOILS`（粘土板の戦利品、短縮名「粘土板」） | アッシリアの文明の志向。`Conquest/Knowledge`（20・20・10）。説明文は自動 |
-| `TRAIT_IMPERIAL_PROVINCES`（帝国の属州、短縮名「属州」） | ティグラト・ピレセル3世の志向。`Borders/Occupation`（`iKeepTurns` 10）。説明文は自動 |
+| `TRAIT_IMPERIAL_PROVINCES`（帝国の属州、短縮名「属州」） | ティグラト・ピレセル3世の志向。`Borders/Occupation`（`iKeepTurns` 10、`iUnheldTurns` 5）。説明文は自動 |
 | `TRAIT_SIEGE_OF_BABYLON`（バビロンの包囲、短縮名「包囲」） | アッシュールバニパルの志向。`Siege`（1・5・10・90）。説明文は自動 |
 | `UNIT_ASSYRIA_SIEGE_TOWER`（攻城塔） | アッシリアの固有のカタパルト。`iBombardRate` 16（本体 8）、`bIgnoreBuildingDefense` 1、`bNoDefensiveBonus` 0。3D とボタンはカタパルト |
 | `BUILDING_ASSYRIA_EKAL_MASHARTI`（エカル・マシャルティ） | アッシリアの固有の兵舎。`iOccupationTimeModifierPerCity` -10。3D とボタンは兵舎 |
