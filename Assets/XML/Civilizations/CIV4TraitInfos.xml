@@ -6924,6 +6924,7 @@
 					</StartBiasBonus>
 				</BonusBiases>
 			</StartBias>
+			<iDistantCityPlotHelp>10</iDistantCityPlotHelp>
 			<PyOnCityFounded>grantNextBonus(pPlayer, eTrait, pCity, ['BONUS_NUTMEG', 'BONUS_CLOVES', 'BONUS_CINNAMON'], 2, 10)</PyOnCityFounded>
 		</TraitInfo>
 		<TraitInfo>

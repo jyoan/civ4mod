@@ -2191,7 +2191,7 @@
 				<iRandApp4>0</iRandApp4>
 			</Rands>
 			<iPlayer>0</iPlayer>
-			<iTilesPer>40</iTilesPer>
+			<iTilesPer>20</iTilesPer>
 			<iMinLandPercent>0</iMinLandPercent>
 			<iUnique>3</iUnique>
 			<iGroupRange>0</iGroupRange>
@@ -2256,7 +2256,7 @@
 				<iRandApp4>0</iRandApp4>
 			</Rands>
 			<iPlayer>0</iPlayer>
-			<iTilesPer>40</iTilesPer>
+			<iTilesPer>20</iTilesPer>
 			<iMinLandPercent>0</iMinLandPercent>
 			<iUnique>3</iUnique>
 			<iGroupRange>0</iGroupRange>
@@ -2321,7 +2321,7 @@
 				<iRandApp4>0</iRandApp4>
 			</Rands>
 			<iPlayer>0</iPlayer>
-			<iTilesPer>40</iTilesPer>
+			<iTilesPer>20</iTilesPer>
 			<iMinLandPercent>0</iMinLandPercent>
 			<iUnique>3</iUnique>
 			<iGroupRange>0</iGroupRange>
