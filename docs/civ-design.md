@@ -255,11 +255,11 @@
 | モンゴル（文明） | 騎馬の民: 牧草地 食料 +1、騎乗ユニットの経験値 +2。馬のバイアス。騎乗ユニットに昇進「駿馬」: 馬 1 つにつき戦闘力 +10%（輸入した馬も数える。上限 +50%）（2026-11-28）。移動する固有の資源「名馬」: 5 ターンごとに 3 タイル以内へ移り、モンゴルの文化圏に入るかモンゴルのユニットが同じタイルで手番を終えると馬になる。馬と名馬は畜産なしで見える（2026-11-29） | `ImprovementYieldChanges`、`UnitCombatFreeExperiences`、`StartBias/BonusBiases`、`FreePromotionSets`（`PROMOTION_FINE_HORSES`。`ConditionalCombat/BonusCombatPercents`・`ConditionalCombat/iBonusCombatMaxPercent`）、`Reveal/Bonuses`、資源 `BONUS_FAMOUS_HORSE`（`PrereqOrTraits`・`Wander`） | 実装済み `TRAIT_HORSE_PEOPLE` |
 | ローマ（文明） | アッピア街道: 自国の領土の道路・鉄道の移動コスト -50%（道路で 2 倍進める）。都市を建設すると、陸路 6 タイル以内で首都とつながるなら首都までの道路が最初から敷かれる（技術は不要。Civ6 のローマの能力から。2026-11-23） | `Borders/iRouteMovementModifier`、`PyOnCityFounded` の `buildRouteToCapital(pCity, 'ROUTE_ROAD', 6)` | 実装済み `TRAIT_APPIAN_WAY` |
 | アウグストゥス | ローマの栄光（2026-11-29 にパクス・ロマーナから改名。Civ5 のローマの能力が元なので、英語名も Civ5 の The Glory of Rome。短縮名「羅」はそのまま）: 首都にある建物を他の都市で建てるとき生産 +50%（2026-11-17 にローマの文明志向から移した） | `iCapitalBuildingProductionModifier` | 実装済み `TRAIT_PAX_ROMANA` |
-| ネルウァ（ローマの 3 人目。2026-12-24 に追加。五賢帝の 1 人目） | アリメンタ（短縮名「養育」）: 人口 5 以下の都市の食料 +2。基本志向は組織だけ。古典時代から、プロジェクト「トラヤヌスを養子に迎える」（費用 300）で次の皇帝に替わる | `CityEffects`（`iMaxPopulation` 5、`YieldChanges` 食料 2）、`ConditionalFreeTraits`（`EraMin` → `TRAIT_ADOPTION_TRAJAN`）、`PROJECT_ADOPT_TRAJAN`（`Actions` の `LeaderType`） | 実装済み、ゲームで未確認 `TRAIT_ALIMENTA` |
-| トラヤヌス（五賢帝の 2 人目） | 最大版図（短縮名「版図」）: 都市を占領すると首都に生産力 +100（ゲーム速度で変わる）、都市の数による維持費 -50%。基本志向は組織・攻撃。中世から「ハドリアヌスを養子に迎える」（500） | `Actions`（`OnCityAcquired`、`bConquest`、`Target` `CAPITAL`、`iProduction` 100、`SpeedScale` `Construct`）、`iNumCitiesMaintenanceModifier` -50 | 実装済み、ゲームで未確認 `TRAIT_LARGEST_EXTENT` |
-| ハドリアヌス（五賢帝の 3 人目） | ハドリアヌスの長城（短縮名「長城」）: 陸の国境に壁が立ち、4 本に 1 本が門。交戦中の敵と蛮族は門からしか入れない。国境が動くと建て直し、次の皇帝に替わると、その時の壁が残る。＋ハドリアヌスの水道（短縮名「水道」。後の 2 人も持つ）: 水道橋が 4 タイル先の水源まで届く。基本志向は組織・攻撃・防衛。ルネサンスから「アントニヌス・ピウスを養子に迎える」（800） | `Borders/Wall`（`iGateEdges` 4）、`Water/LongAqueduct`（`iRange` 4、淡水、1 タイルにつき衛生 +1、水道のタイルの商業 +1） | 実装済み、ゲームで未確認 `TRAIT_HADRIANS_WALL`・`TRAIT_HADRIANS_AQUEDUCT` |
-| アントニヌス・ピウス（五賢帝の 4 人目） | 満ちた国庫（短縮名「国庫」）: 平和な間、毎ターン国庫の 5% の利子（最大 50）。＋水道。基本志向は組織・攻撃・防衛・金融。工業化時代から「マルクス・アウレリウスを養子に迎える」（1200） | `ConditionalFreeTraits`（`bAtPeace` → `TRAIT_FULL_TREASURY_PEACE`）、`GoldInterest`（`iPercent` 5、`iMax` 50） | 実装済み、ゲームで未確認 `TRAIT_FULL_TREASURY` |
-| マルクス・アウレリウス（五賢帝の 5 人目。最後） | 自省録（短縮名「自省」）: 戦争中、全都市の研究 +20%、厭戦感情 -50%。＋水道。基本志向は組織・攻撃・防衛・金融・哲学 | `ConditionalFreeTraits`（`bAtWar` → `TRAIT_MEDITATIONS_WAR`）、`CommerceModifiers`（研究 20）、`iWarWearinessModifier` -50 | 実装済み、ゲームで未確認 `TRAIT_MEDITATIONS` |
+| ネルウァ（ローマの 3 人目。2026-12-24 に追加。五賢帝の 1 人目） | アリメンタ（短縮名「養育」）: 人口 5 以下の都市の食料 +2。基本志向は拡張だけ。古典時代から、プロジェクト「トラヤヌスを養子に迎える」（費用 250）で次の皇帝に替わる | `CityEffects`（`iMaxPopulation` 5、`YieldChanges` 食料 2）、`ConditionalFreeTraits`（`EraMin` → `TRAIT_ADOPTION_TRAJAN`）、`PROJECT_ADOPT_TRAJAN`（`Actions` の `LeaderType`） | 実装済み、ゲームで未確認 `TRAIT_ALIMENTA` |
+| トラヤヌス（五賢帝の 2 人目） | 最大版図（短縮名「版図」）: 都市を占領すると首都に生産力 +100（ゲーム速度で変わる）、都市の数による維持費 -50%。基本志向は拡張・攻撃。中世から「ハドリアヌスを養子に迎える」（450） | `Actions`（`OnCityAcquired`、`bConquest`、`Target` `CAPITAL`、`iProduction` 100、`SpeedScale` `Construct`）、`iNumCitiesMaintenanceModifier` -50 | 実装済み、ゲームで未確認 `TRAIT_LARGEST_EXTENT` |
+| ハドリアヌス（五賢帝の 3 人目） | ハドリアヌスの長城（短縮名「長城」）: 陸の国境に壁が立ち、4 本に 1 本が門。交戦中の敵と蛮族は門からしか入れない。国境が動くと建て直し、次の皇帝に替わると、その時の壁が残る。＋ハドリアヌスの水道（短縮名「水道」。後の 2 人も持つ）: 水道橋が 4 タイル先の水源まで届く。基本志向は拡張・攻撃・防衛。ルネサンスから「アントニヌス・ピウスを養子に迎える」（750） | `Borders/Wall`（`iGateEdges` 4）、`Water/LongAqueduct`（`iRange` 4、淡水、1 タイルにつき衛生 +1、水道のタイルの商業 +1） | 実装済み、ゲームで未確認 `TRAIT_HADRIANS_WALL`・`TRAIT_HADRIANS_AQUEDUCT` |
+| アントニヌス・ピウス（五賢帝の 4 人目） | 満ちた国庫（短縮名「国庫」）: 平和な間、毎ターン国庫の 5% の利子（最大 50）。＋水道。基本志向は拡張・攻撃・防衛・金融。工業化時代から「マルクス・アウレリウスを養子に迎える」（1150） | `ConditionalFreeTraits`（`bAtPeace` → `TRAIT_FULL_TREASURY_PEACE`）、`GoldInterest`（`iPercent` 5、`iMax` 50） | 実装済み、ゲームで未確認 `TRAIT_FULL_TREASURY` |
+| マルクス・アウレリウス（五賢帝の 5 人目。最後） | 自省録（短縮名「自省」）: 戦争中、全都市の研究 +20%、厭戦感情 -50%。＋水道。基本志向は拡張・攻撃・防衛・金融・哲学 | `ConditionalFreeTraits`（`bAtWar` → `TRAIT_MEDITATIONS_WAR`）、`CommerceModifiers`（研究 20）、`iWarWearinessModifier` -50 | 実装済み、ゲームで未確認 `TRAIT_MEDITATIONS` |
 | ポルトガル（文明） | 大航海時代: そのターンに初めて見えた海外の陸地 1 タイルにつき、旧世界なら金 +1・研究 +1、新世界なら金 +2・研究 +2（ターンの終わりにまとめて。端数は持ち越し）。首都と陸続きでない陸地も海外（旧世界）に数える（2026-12-26。群島で弱いため）。艦船に歩哨（2026-11-22 に作り直した。歩哨のほかの前の内容はスペインへ移した。地図によって弱く、外洋に出られるのも遅いので数値は大きめ。数値は仮） | `ExplorationRewards`（`EXPLORE_PLOT_OVERSEAS_OLD_WORLD` 金・研究 100、`EXPLORE_PLOT_OVERSEAS_NEW_WORLD` 金・研究 200）、`bOverseasByLandmass`、`FreePromotionSets`（`PROMOTION_SENTRY`） | 実装済み `TRAIT_AGE_OF_DISCOVERY` |
 | スペイン（文明） | 新世界探検: 海外に建てた都市の人口 +1、新世界に建てた都市の人口 +1（重なる）。そのうち沿岸の都市には灯台、新世界なら港も。最初に世界一周を達成すると黄金時代（2026-11-23 に追加。2 番目以降は何もない）（2026-11-22 にポルトガルの前の志向「大航海時代」を移して改名。艦船の歩哨はポルトガルに残した） | `Regions/iOverseasCityPopulation`、`Regions/iNewWorldCityPopulation`、`PyOnCityFounded`、`PyOnCircumnavigated`（`iOrder == 1 and startGoldenAge(pPlayer)`） | 実装済み `TRAIT_NEW_WORLD_EXPLORATION` |
 | ハイアワサ | 森を育む: 領土の森が広がりやすい。陸の非戦闘ユニットにウッドマンⅡ（2026-11-28。2026-12-24 にシッティング・ブルから移した） | `FeatureEffects/GrowthChanges`、`FreePromotionSets`（`PROMOTION_WOODSMAN2`） | 実装済み、ハイアワサではゲームで未確認 `TRAIT_FOREST_KEEPER` |
@@ -1101,17 +1101,17 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 
 | 皇帝 | 解禁 | 足す基本志向 | 固有志向 | 交代の費用 |
 |---|---|---|---|---|
-| ネルウァ | 開始時 | 組織 | アリメンタ | — |
-| トラヤヌス | 古典 | 攻撃 | 最大版図 | 300 |
-| ハドリアヌス | 中世 | 防衛 | ハドリアヌスの長城・水道 | 500 |
-| アントニヌス・ピウス | ルネサンス | 金融 | 満ちた国庫・水道 | 800 |
-| マルクス・アウレリウス | 工業化 | 哲学 | 自省録・水道 | 1200 |
+| ネルウァ | 開始時 | 拡張 | アリメンタ | — |
+| トラヤヌス | 古典 | 攻撃 | 最大版図 | 250 |
+| ハドリアヌス | 中世 | 防衛 | ハドリアヌスの長城・水道 | 450 |
+| アントニヌス・ピウス | ルネサンス | 金融 | 満ちた国庫・水道 | 750 |
+| マルクス・アウレリウス | 工業化 | 哲学 | 自省録・水道 | 1150 |
 
 - 交代は損得のある選択: 前の皇帝の固有志向はなくなる。小さい都市を育て終えてからトラヤヌス、征服を済ませてからハドリアヌス、国境が落ち着いてからアントニヌス、国庫をためてから戦争の時代のマルクス
 - 後の時代から始めたとき、解禁の条件は「その時代から」なので、続けて交代できる（1 人ずつ、プロジェクトの費用は払う）
 - 強さ: ほかの指導者は最初から基本志向 2 つ。ネルウァは 1 つなので序盤は弱く、中世で並び、ルネサンスから追い越す
 - 次は Claude の案（ユーザーの確認待ち）:
-  - 足す基本志向の順番（組織 → 攻撃 → 防衛 → 金融 → 哲学）と、プロジェクトの費用
+  - 足す基本志向の順番（拡張 → 攻撃 → 防衛 → 金融 → 哲学）と、プロジェクトの費用
   - 好きな社会制度: 代議制（ネルウァ。元老院が選んだ皇帝）、主従制（トラヤヌス）、官僚制（ハドリアヌス）、自由市場（アントニヌス）、表現の自由（マルクス。『自省録』の 1 巻 14 に、臣下の自由と平等な発言を重んじる王政への賛同がある）
   - AI の性格: トラヤヌスはユリウス・カエサル、ほかはアウグストゥスの複製で、戦争の好みを変えた（アントニヌスが一番平和的）。外交の音楽はローマの曲。AI は `iAIWeight` 100 で、解禁されると交代する
   - 絵は流用（ネルウァはアウグストゥス、トラヤヌスはユリウス・カエサル、ハドリアヌスはペリクレス、アントニヌスはユスティニアヌス1世、マルクスはシャルルマーニュ）。交代が見て分かるように、全員違う顔にした
@@ -1653,10 +1653,10 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_PERSONAL_UNION_SPAIN`（同君連合） | カール5世の志向。`PersonalUnion` の相手が `CIVILIZATION_SPAIN`・`LEADER_CHARLES_I` で、ほかは同じ。名前のキーは共通 |
 | `LEADER_PHILIP_II`（フェリペ2世） | スペインの 3 人目の指導者（2026-12-24）。AI の性格・外交の音楽はイサベル1世の複製（`iRazeCityProb` は 0）、絵はジョアン2世の流用。好きな社会制度は官僚制、フレーバーは宗教 5・金 2。帝国主義志向・海洋志向・`TRAIT_WORLD_NOT_ENOUGH` |
 | `TRAIT_WORLD_NOT_ENOUGH`（世界では足りない、短縮名「世界」） | フェリペ2世の志向。`TimeZones`（`iNumZones` 12、生産 5・商業 5）、`Actions`（`OnTimeZones`、`iTimeZones` 12、`iGoldenAgePercent` 100、`Message`） |
-| `LEADER_NERVA`・`LEADER_TRAJAN`・`LEADER_HADRIAN`・`LEADER_ANTONINUS_PIUS`・`LEADER_MARCUS_AURELIUS`（五賢帝） | ローマの 3 人目の指導者と、その後継者（2026-12-24）。ローマの `Leaders` にあるのはネルウァだけで、ほかの 4 人は `StartLeader` がネルウァ。トラヤヌスはユリウス・カエサル、ほかはアウグストゥスの複製。基本志向は組織・攻撃・防衛・金融・哲学を順に 1 つずつ足す |
+| `LEADER_NERVA`・`LEADER_TRAJAN`・`LEADER_HADRIAN`・`LEADER_ANTONINUS_PIUS`・`LEADER_MARCUS_AURELIUS`（五賢帝） | ローマの 3 人目の指導者と、その後継者（2026-12-24）。ローマの `Leaders` にあるのはネルウァだけで、ほかの 4 人は `StartLeader` がネルウァ。トラヤヌスはユリウス・カエサル、ほかはアウグストゥスの複製。基本志向は拡張・攻撃・防衛・金融・哲学を順に 1 つずつ足す |
 | `TRAIT_ALIMENTA`・`TRAIT_LARGEST_EXTENT`・`TRAIT_HADRIANS_WALL`・`TRAIT_HADRIANS_AQUEDUCT`・`TRAIT_FULL_TREASURY`・`TRAIT_MEDITATIONS` | 五賢帝の固有志向。`TRAIT_FULL_TREASURY_PEACE`（平時）と `TRAIT_MEDITATIONS_WAR`（戦時）は、条件つきの子の志向 |
 | `TRAIT_ADOPTION_TRAJAN`・`_HADRIAN`・`_ANTONINUS`・`_MARCUS`（後継者〜、短縮名「後継」） | 時代が来ると、前の皇帝の固有志向から得る志向。効果はなく、次の皇帝のプロジェクトの前提になる |
-| `PROJECT_ADOPT_TRAJAN`・`_HADRIAN`・`_ANTONINUS`・`_MARCUS`（〜を養子に迎える） | 固有プロジェクト。費用 300・500・800・1200、チームで 1 回だけ（作れる都市は同時に 1 つ）。完成すると指導者が替わる（`Actions` の `LeaderType`）。ボタンは次の皇帝のもの |
+| `PROJECT_ADOPT_TRAJAN`・`_HADRIAN`・`_ANTONINUS`・`_MARCUS`（〜を養子に迎える） | 固有プロジェクト。費用 250・450・750・1150、チームで 1 回だけ（作れる都市は同時に 1 つ）。完成すると指導者が替わる（`Actions` の `LeaderType`）。ボタンは次の皇帝のもの |
 | `CIVILIZATION_MINOA`（ミノアの海の王国） | 新しい文明（2026-12-24）。ギリシャの複製で、旗・声・見た目はギリシャ。初期技術は漁業・神秘主義、`iStartBiasCoastal` 100、色は `PLAYERCOLOR_CYAN_AND_GRAY`、都市名 24。文明の志向は `TRAIT_PALACE_STORES` |
 | `LEADER_MINOS`（ミノス） | ミノアの指導者。AI の性格・絵・外交の音楽はペリクレスの複製。好きな社会制度は世襲制、フレーバーは成長 5・文化 2。防衛志向・海洋志向・`TRAIT_LABYRINTH_AND_TRIBUTE` |
 | `TRAIT_PALACE_STORES`（宮殿の倉、短縮名「倉」） | ミノアの文明の志向。`FoodSharing`（`iPercent` 30、`iCappedPercent` 100）。`Help` はない |
