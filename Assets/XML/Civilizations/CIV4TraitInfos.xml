@@ -6348,6 +6348,8 @@
 			<Type>TRAIT_TU_FELIX_AUSTRIA</Type>
 			<Description>TXT_KEY_TRAIT_TU_FELIX_AUSTRIA</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TU_FELIX_AUSTRIA_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_TU_FELIX_AUSTRIA_HELP</Help>
+			<iAttitudeChange>2</iAttitudeChange>
 			<Marriage>
 				<iTurns>30</iTurns>
 				<AttitudeThreshold>ATTITUDE_PLEASED</AttitudeThreshold>

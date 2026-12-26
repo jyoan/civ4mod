@@ -8166,6 +8166,15 @@
 		<Japanese>&#23130;&#23035;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TU_FELIX_AUSTRIA_HELP</Tag>
+		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]You can marry a civilization with 3 or more cities that is not at war with you and not in your team, once for each. Not in the One City Challenge[NEWLINE][SPACE][SPACE][ICON_BULLET]The AI accepts when its attitude is Pleased or better, it plans no war on you and you are not its worst enemy</English>
+		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]You can marry a civilization with 3 or more cities that is not at war with you and not in your team, once for each. Not in the One City Challenge[NEWLINE][SPACE][SPACE][ICON_BULLET]The AI accepts when its attitude is Pleased or better, it plans no war on you and you are not its worst enemy</French>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]You can marry a civilization with 3 or more cities that is not at war with you and not in your team, once for each. Not in the One City Challenge[NEWLINE][SPACE][SPACE][ICON_BULLET]The AI accepts when its attitude is Pleased or better, it plans no war on you and you are not its worst enemy</German>
+		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]You can marry a civilization with 3 or more cities that is not at war with you and not in your team, once for each. Not in the One City Challenge[NEWLINE][SPACE][SPACE][ICON_BULLET]The AI accepts when its attitude is Pleased or better, it plans no war on you and you are not its worst enemy</Italian>
+		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]You can marry a civilization with 3 or more cities that is not at war with you and not in your team, once for each. Not in the One City Challenge[NEWLINE][SPACE][SPACE][ICON_BULLET]The AI accepts when its attitude is Pleased or better, it plans no war on you and you are not its worst enemy</Spanish>
+		<Japanese>[NEWLINE][SPACE][SPACE][ICON_BULLET]&#32080;&#12409;&#12427;&#26465;&#20214;: &#30456;&#25163;&#12398;&#37117;&#24066;&#12364; 3 &#12388;&#20197;&#19978;&#12391;&#12289;&#25126;&#20105;&#20013;&#12420;&#21516;&#12376;&#12481;&#12540;&#12512;&#65288;&#27704;&#20037;&#21516;&#30431;&#65289;&#12391;&#12399;&#12394;&#12356;&#12290;&#19968;&#24230;&#23130;&#23035;&#12375;&#12383;&#30456;&#25163;&#12392;&#12399;&#32080;&#12409;&#12394;&#12356;&#12290;&#37117;&#24066; 1 &#12388;&#25361;&#25126;&#12391;&#12399;&#32080;&#12409;&#12394;&#12356;[NEWLINE][SPACE][SPACE][ICON_BULLET]AI &#12364;&#24540;&#12376;&#12427;&#26465;&#20214;: &#24907;&#24230;&#12364;&#12300;&#19981;&#28288;&#12399;&#12394;&#12356;&#12301;&#20197;&#19978;&#12391;&#12289;&#12371;&#12385;&#12425;&#12408;&#12398;&#25126;&#20105;&#12434;&#35336;&#30011;&#12375;&#12390;&#12362;&#12425;&#12378;&#12289;&#12371;&#12385;&#12425;&#12364;&#26368;&#22823;&#12398;&#25973;&#12391;&#12399;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_MOTHER_OF_THE_REALM</Tag>
 		<English>Mother of the Realm</English>
 		<French>Mother of the Realm</French>
