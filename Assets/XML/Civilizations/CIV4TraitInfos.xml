@@ -3644,7 +3644,7 @@
 				<HealthChanges>
 					<FeatureHealthChange>
 						<FeatureType>FEATURE_JUNGLE</FeatureType>
-						<iHealthPercent>25</iHealthPercent>
+						<iHealthPercent>75</iHealthPercent>
 					</FeatureHealthChange>
 				</HealthChanges>
 				<Maintain>
@@ -6325,6 +6325,9 @@
 					<iCost>600</iCost>
 				</BuildingCost>
 			</BuildingCosts>
+			<Abilities>
+				<bGoldTrading>1</bGoldTrading>
+			</Abilities>
 			<Deals>
 				<iGoldLimitModifier>100</iGoldLimitModifier>
 				<bReexport>1</bReexport>
