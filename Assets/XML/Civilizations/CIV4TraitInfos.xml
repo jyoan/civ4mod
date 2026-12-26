@@ -6901,6 +6901,8 @@
 				<bAirliftCoastalOnly>1</bAirliftCoastalOnly>
 				<bAirliftNoOcean>1</bAirliftNoOcean>
 				<AirliftOceanTech>TECH_ASTRONOMY</AirliftOceanTech>
+				<AirliftText>TXT_KEY_AIRLIFT_NUSANTARA</AirliftText>
+				<AirliftButton>,Art/Interface/Buttons/Units/Galleon.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,5,9</AirliftButton>
 			</BuildingEffects>
 		</TraitInfo>
 		<TraitInfo>
