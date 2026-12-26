@@ -789,7 +789,7 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 		break;
 
 	case BUTTONPOPUP_FREE_COLONY:
-		if (clickSplitCity(pPopupReturn->getButtonClicked(), info))	// SplitEmpire of the traits (added by Trait Workshop)
+		if (clickSplitCity(pPopupReturn->getButtonClicked()))	// SplitEmpire of the traits (added by Trait Workshop)
 		{
 			break;
 		}
@@ -2655,16 +2655,11 @@ bool CvDLLButtonPopup::launchFreeColonyPopup(CvPopup* pPopup, CvPopupInfo &info)
 		return false;
 	}
 
-	if (launchSplitCityPopup(pPopup, info, ePlayer))	// SplitEmpire of the traits (added by Trait Workshop)
-	{
-		return true;
-	}
-
 	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, gDLL->getText("TXT_KEY_FREE_COLONY"));
 
 	if (GET_PLAYER(ePlayer).canSplitEmpire())
 	{
-		addSplitCityButton(pPopup, ePlayer);	// added by Trait Workshop
+		addSplitCityButtons(pPopup, ePlayer);	// added by Trait Workshop
 
 		for(CvArea* pLoopArea = GC.getMapINLINE().firstArea(&iLoop); pLoopArea != NULL; pLoopArea = GC.getMapINLINE().nextArea(&iLoop))
 		{

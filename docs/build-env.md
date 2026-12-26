@@ -95,7 +95,7 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
 
 - `Assets\` → `Mods\Trait_Workshop\Assets\` を robocopy `/MIR` で**ミラー同期**する。リポジトリから消したファイルは Mod 側からも消える（`*EXTRA File` と表示される）
 - `Trait_Workshop.ini`（`ModularLoading = 0` など）→ `Mods\Trait_Workshop\Trait_Workshop.ini` を上書きコピーする。Mod フォルダ直下のその他のファイル（`Trait_Workshop.ini.bak` など）には触れない
-- `PublicMaps\`（検証用のシナリオ。`tools\make_wall_test_map.py`・`tools\make_labyrinth_test_map.py`・`tools\make_wrap_test_map.py`・`tools\make_edge_test_map.py`・`tools\make_v3_test_map.py` が書く）→ `Mods\Trait_Workshop\PublicMaps\` をミラー同期する。「シナリオをプレイ」で選ぶ。配布物（`tools\package.py`）には入らない
+- `PublicMaps\`（検証用のシナリオ。`tools\make_wall_test_map.py`・`tools\make_wrap_test_map.py`・`tools\make_v3_test_map.py` が書く）→ `Mods\Trait_Workshop\PublicMaps\` をミラー同期する。「シナリオをプレイ」で選ぶ。配布物（`tools\package.py`）には入らない
 - `Mods\Trait_Workshop\` は普通のフォルダ（ジャンクションではない）
 - Civ4 の起動中に、それでもファイルがロックされていた場合は `DEPLOY FAILED`（終了コード `1`）。ゲームを終了してから `build.bat deploy` を実行する
 - Civ4 は DLL を起動時に読み込むので、起動中のゲームに新しい DLL は反映されない（反映には再起動が必要）

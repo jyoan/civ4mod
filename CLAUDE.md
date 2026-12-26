@@ -18,7 +18,7 @@ Civilization IV: Beyond the Sword 日本語版（CyberFront 版）向けの Mod�
 | `build.bat` | ビルドと Mod フォルダへの配置の入口 |
 | `Trait_Workshop.ini` | Mod 設定（`ModularLoading = 0` など）。配置時に Mod フォルダへコピーされる |
 | `Assets/` | Mod 本体（XML・Python・ビルドした `CvGameCoreDLL.dll`） |
-| `tools/` | `check_refs.ps1`（名前の参照）・`check_hooks.py`（XML の Python の式と Actions。check_refs が実行する）・`make_actions_schema.py`（`tools\actions_schema.xml` の `Actions` の要素を、各スキーマに書き込む。`--check` で確認）・`check_xml.ps1`（XML の形式）・`launch.ps1`（Mod を指定して Civ4 を起動。起動中なら終了コード 2 で何もしない）・`make_plot_lsystem.ps1`（ユニークの施設の地面の飾りと、`plot_lsystem*.xml` の断片。build.bat が実行）・`make_edge_wall_nif.py`（辺の長城のモデル）・`make_wall_test_map.py`・`make_labyrinth_test_map.py`・`make_wrap_test_map.py`・`make_edge_test_map.py`（長城・迷宮・地図の端のつながり・端を越えるユニットの検証用シナリオ）・`make_sample_mod.py`（マニュアルの入門の章の XML から、動かして確かめる Mod `Trait_Workshop_Samples` を作る。`docs/build-env.md`）・`crashdump.py`（強制終了のダンプを読む。`docs/build-env.md`）・`copy_unit_art.py`（ゲームのユニットの 3D を `Assets/Art/Units/` に複製し、テクスチャの別名化と部品の非表示） |
+| `tools/` | `check_refs.ps1`（名前の参照）・`check_hooks.py`（XML の Python の式と Actions。check_refs が実行する）・`make_actions_schema.py`（`tools\actions_schema.xml` の `Actions` の要素を、各スキーマに書き込む。`--check` で確認）・`check_xml.ps1`（XML の形式）・`launch.ps1`（Mod を指定して Civ4 を起動。起動中なら終了コード 2 で何もしない）・`make_plot_lsystem.ps1`（ユニークの施設の地面の飾りと、`plot_lsystem*.xml` の断片。build.bat が実行）・`make_edge_wall_nif.py`（辺の長城のモデル）・`make_wall_test_map.py`・`make_wrap_test_map.py`（長城・地図の端のつながりの検証用シナリオ）・`make_sample_mod.py`（マニュアルの入門の章の XML から、動かして確かめる Mod `Trait_Workshop_Samples` を作る。`docs/build-env.md`）・`crashdump.py`（強制終了のダンプを読む。`docs/build-env.md`）・`copy_unit_art.py`（ゲームのユニットの 3D を `Assets/Art/Units/` に複製し、テクスチャの別名化と部品の非表示） |
 
 ## ビルド
 

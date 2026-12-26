@@ -29,8 +29,9 @@
 
 // The second popup of BUTTONPOPUP_FREE_COLONY, with the cities to choose from: data1 of its CvPopupInfo, and the button of the
 // first popup that opens it (the other buttons have the ids of areas and cities)
-#define SPLIT_CITY_POPUP			(1)
-#define SPLIT_CITY_BUTTON			(MAX_INT)
+// A button of a city in the popup of the colonies: its ID with this bit. The other buttons of BtS are area IDs (above 0),
+// cities to liberate (below 0) and 0 for none
+#define SPLIT_CITY_FLAG				(0x40000000)
 
 // The AI keeps this many cities, gives away at most one city out of three at a time, and only cities it has had for a while
 #define AI_SPLIT_KEEP_CITIES		(4)
@@ -365,84 +366,47 @@ PlayerTypes CvCity::getNearestColony() const
 	return eBestPlayer;
 }
 
-// The button of the popup of the colonies that opens the list of the cities
-void CvDLLButtonPopup::addSplitCityButton(CvPopup* pPopup, PlayerTypes ePlayer)
-{
-	if (GET_PLAYER(ePlayer).canSplitAnyCity())
-	{
-		gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_SPLIT_CITY_CHOOSE"), ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CITYSELECTION")->getPath(), SPLIT_CITY_BUTTON, WIDGET_GENERAL);
-	}
-}
-
-// The list of the cities that can become the capital of a colony, each with the cities that leave with it. False when pInfo is
-// the first popup
-bool CvDLLButtonPopup::launchSplitCityPopup(CvPopup* pPopup, CvPopupInfo &info, PlayerTypes ePlayer)
+// The cities that can become the capital of a colony, each with the cities that leave with it, as buttons of the popup of the
+// colonies. They are in that popup itself: a button that opened a second popup did nothing in the game
+void CvDLLButtonPopup::addSplitCityButtons(CvPopup* pPopup, PlayerTypes ePlayer)
 {
 	const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
 	const CvCity* pLoopCity;
 	int iLoop;
 	uint iI;
 
-	if (info.getData1() != SPLIT_CITY_POPUP)
+	for (pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+	{
+		if (kPlayer.canSplitCity(pLoopCity))
+		{
+			std::vector<int> aiCities;
+			CvWString szCityList;
+
+			kPlayer.getSplitCities(pLoopCity, aiCities);
+			for (iI = 0; iI < aiCities.size(); iI++)
+			{
+				if (!szCityList.empty())
+				{
+					szCityList += L", ";
+				}
+				szCityList += kPlayer.getCity(aiCities[iI])->getName();
+			}
+
+			gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_SPLIT_EMPIRE", szCityList.GetCString()), ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CITYSELECTION")->getPath(), (pLoopCity->getID() | SPLIT_CITY_FLAG), WIDGET_GENERAL);
+		}
+	}
+}
+
+// A click on one of those buttons. False for the buttons of BtS
+bool CvDLLButtonPopup::clickSplitCity(int iButton)
+{
+	if (iButton <= 0 || (iButton & SPLIT_CITY_FLAG) == 0)
 	{
 		return false;
 	}
 
-	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, gDLL->getText("TXT_KEY_SPLIT_CITY_BODY"));
-
-	if (kPlayer.canSplitEmpire())
-	{
-		for (pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
-		{
-			if (kPlayer.canSplitCity(pLoopCity))
-			{
-				std::vector<int> aiCities;
-				CvWString szCityList;
-
-				kPlayer.getSplitCities(pLoopCity, aiCities);
-				for (iI = 0; iI < aiCities.size(); iI++)
-				{
-					if (!szCityList.empty())
-					{
-						szCityList += L", ";
-					}
-					szCityList += kPlayer.getCity(aiCities[iI])->getName();
-				}
-
-				gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_SPLIT_EMPIRE", szCityList.GetCString()), ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CITYSELECTION")->getPath(), pLoopCity->getID(), WIDGET_GENERAL);
-			}
-		}
-	}
-
-	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_NEVER_MIND"), ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL")->getPath(), 0, WIDGET_GENERAL);
-	gDLL->getInterfaceIFace()->popupLaunch(pPopup, false, POPUPSTATE_IMMEDIATE);
-
+	CvMessageControl::getInstance().sendEmpireSplit(GC.getGameINLINE().getActivePlayer(), -(iButton & ~SPLIT_CITY_FLAG));
 	return true;
-}
-
-// A click in one of the two popups. False for the buttons of BtS
-bool CvDLLButtonPopup::clickSplitCity(int iButton, CvPopupInfo &info)
-{
-	if (info.getData1() == SPLIT_CITY_POPUP)
-	{
-		if (iButton > 0)
-		{
-			CvMessageControl::getInstance().sendEmpireSplit(GC.getGameINLINE().getActivePlayer(), -iButton);
-		}
-		return true;
-	}
-
-	if (iButton == SPLIT_CITY_BUTTON)
-	{
-		CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_FREE_COLONY, SPLIT_CITY_POPUP);
-		if (NULL != pInfo)
-		{
-			gDLL->getInterfaceIFace()->addPopup(pInfo);
-		}
-		return true;
-	}
-
-	return false;
 }
 
 // AI_cityValue without its limits, and with the whole maintenance of the city and not only that of a colony: what the city brings

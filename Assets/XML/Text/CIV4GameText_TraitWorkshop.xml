@@ -3916,24 +3916,6 @@
 		<Japanese>&#23130;&#23035;: &#12354;&#12392; %d1 &#12479;&#12540;&#12531;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_SPLIT_CITY_CHOOSE</Tag>
-		<English>Choose a city to grant independence to...</English>
-		<French>Choose a city to grant independence to...</French>
-		<German>Choose a city to grant independence to...</German>
-		<Italian>Choose a city to grant independence to...</Italian>
-		<Spanish>Choose a city to grant independence to...</Spanish>
-		<Japanese>&#29420;&#31435;&#12373;&#12379;&#12427;&#37117;&#24066;&#12434;&#36984;&#12406;...</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_SPLIT_CITY_BODY</Tag>
-		<English>Select the cities to which you wish to grant independence. The first one becomes the capital of the new civilization</English>
-		<French>Select the cities to which you wish to grant independence. The first one becomes the capital of the new civilization</French>
-		<German>Select the cities to which you wish to grant independence. The first one becomes the capital of the new civilization</German>
-		<Italian>Select the cities to which you wish to grant independence. The first one becomes the capital of the new civilization</Italian>
-		<Spanish>Select the cities to which you wish to grant independence. The first one becomes the capital of the new civilization</Spanish>
-		<Japanese>&#29420;&#31435;&#12373;&#12379;&#12427;&#37117;&#24066;&#12434;&#36984;&#25246;&#65288;&#26368;&#21021;&#12398;&#37117;&#24066;&#12364;&#26032;&#12375;&#12356;&#25991;&#26126;&#12398;&#39318;&#37117;&#12395;&#12394;&#12427;&#65289;</Japanese>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_MISC_EMPIRE_SPLIT_CITY</Tag>
 		<English>[COLOR_HIGHLIGHT_TEXT]%s1_leader has divided the empire and given a part of it to %s3_leader of %s2_civ[COLOR_REVERT]</English>
 		<French>[COLOR_HIGHLIGHT_TEXT]%s1_leader has divided the empire and given a part of it to %s3_leader of %s2_civ[COLOR_REVERT]</French>

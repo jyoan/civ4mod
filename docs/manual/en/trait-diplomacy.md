@@ -291,7 +291,7 @@ This node changes when the player can grant independence to a colony. In the bas
 - `CivilizationTypes` can also hold civilizations that are not in the selection screen (`bPlayable` and `bAIPlayable` 0), so a trait can have countries of its own.
 - Each vassal gives +1 happiness in every city of its master. Use `iMaxColonies` if that is too strong.
 - A player who is a vassal cannot grant independence, and nobody can with the game option for no vassals.
-- **How to use it:** press the button at the lower right of the domestic advisor, then "Choose a city to grant independence to...".
+- **How to use it:** press the button at the lower right of the domestic advisor. It shows a button for each city that can become independent, with the names of the cities that leave with it.
 - **Liberation:** with several colonies on one landmass, a city is liberated to the colony with the nearest capital.
 - **AI:** in peace it gives away a group of cities whose maintenance is high for what they bring in, if 4 or more cities stay and the group is at most a third of its cities. It keeps holy cities, cities with a world wonder and cities it has not had for long. It stops doing this when it has 3 colonies.
 - The text shows a line for each tag.
