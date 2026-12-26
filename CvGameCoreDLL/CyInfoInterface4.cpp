@@ -30,6 +30,7 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("isAirliftNoOcean", &CvTraitInfo::isAirliftNoOcean, "bool () - BuildingEffects/bAirliftNoOcean (added by Trait Workshop)")
 		.def("getAirliftOceanTech", &CvTraitInfo::getAirliftOceanTech, "int () - BuildingEffects/AirliftOceanTech, -1 if none (added by Trait Workshop)")
 		.def("getAirliftText", &CvTraitInfo::getAirliftText, "string () - BuildingEffects/AirliftText (added by Trait Workshop)")
+		.def("getAirliftHelp", &CvTraitInfo::getAirliftHelp, "string () - BuildingEffects/AirliftHelp (added by Trait Workshop)")
 		.def("getAirliftButton", &CvTraitInfo::getAirliftButton, "string () - BuildingEffects/AirliftButton (added by Trait Workshop)")
 		.def("isLearnFromVassals", &CvTraitInfo::isLearnFromVassals, "bool () - Conquest/bLearnFromVassals (added by Trait Workshop)")
 		.def("isStackUniques", &CvTraitInfo::isStackUniques, "bool () - Conquest/bStackUniques (added by Trait Workshop)")

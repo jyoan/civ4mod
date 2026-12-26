@@ -3125,7 +3125,23 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 		}
 	}
 
-	if (GC.getActionInfo(widgetDataStruct.m_iData1).getInterfaceModeType() != NO_INTERFACEMODE)
+	// BuildingEffects/AirliftHelp of the traits (added by Trait Workshop): another help line for the airlift
+	CvWString szAirliftHelp;
+	if (pHeadSelectedUnit != NULL && GC.getActionInfo(widgetDataStruct.m_iData1).getInterfaceModeType() == INTERFACEMODE_AIRLIFT)
+	{
+		CvCity* pAirliftCity = pHeadSelectedUnit->plot()->getPlotCity();
+		TraitTypes eAirliftTrait = (pAirliftCity != NULL) ? pAirliftCity->getAirliftTrait() : NO_TRAIT;
+		if (eAirliftTrait != NO_TRAIT && GC.getTraitInfo(eAirliftTrait).getAirliftHelp()[0] != '\0')
+		{
+			szAirliftHelp = gDLL->getText(GC.getTraitInfo(eAirliftTrait).getAirliftHelp());
+		}
+	}
+
+	if (!szAirliftHelp.empty())
+	{
+		szBuffer.append(CvWString::format(L"%s%s", NEWLINE, szAirliftHelp.c_str()).c_str());
+	}
+	else if (GC.getActionInfo(widgetDataStruct.m_iData1).getInterfaceModeType() != NO_INTERFACEMODE)
 	{
 		if (!CvWString(GC.getInterfaceModeInfo((InterfaceModeTypes)(GC.getActionInfo(widgetDataStruct.m_iData1).getInterfaceModeType())).getHelp()).empty())
 		{

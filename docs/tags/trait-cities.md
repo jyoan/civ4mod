@@ -100,8 +100,9 @@
 - 志向の分は `readPass3()` で番号に変える。
 - 説明文は `TXT_KEY_NEW_CITY_CULTURE_LEVEL`（「新しい都市は文化レベル未熟から始まる」）で、志向と建物で共通
 
-## `TraitInfo/BuildingEffects/AirliftText`・`AirliftButton`
+## `TraitInfo/BuildingEffects/AirliftText`・`AirliftHelp`・`AirliftButton`
 
+- `AirliftHelp`（テキストキー）は、名前の下の説明文を差し替える。
 - 型: テキストキーと画像のパス。志向の `iAirlift` で空輸する都市で、空輸のボタンに出す名前とアイコンを変える。空港のある都市は通常の空輸のまま。
 
 ## `TraitInfo/iDistantCityPlotHelp`
