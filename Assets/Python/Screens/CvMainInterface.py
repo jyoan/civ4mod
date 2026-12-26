@@ -1200,6 +1200,17 @@ class CvMainInterface:
 			yResolution = screen.getYResolution()
 			screen.addFlagWidgetGFC( "CivilizationFlag", xResolution - 288, yResolution - 138, 68, 250, gc.getGame().getActivePlayer(), WidgetTypes.WIDGET_FLAG, gc.getGame().getActivePlayer(), -1)
 		
+	# BuildingEffects/AirliftButton of the traits (added by Trait Workshop): another button for the airlift
+	def getActionButton(self, iAction, pUnit):
+		pAction = gc.getActionInfo(iAction)
+		if pAction.getMissionType() == MissionTypes.MISSION_AIRLIFT:
+			pCity = pUnit.plot().getPlotCity()
+			if not pCity.isNone():
+				eTrait = pCity.getAirliftTrait()
+				if eTrait != -1 and gc.getTraitInfo(eTrait).getAirliftButton() != "":
+					return gc.getTraitInfo(eTrait).getAirliftButton()
+		return pAction.getButton()
+
 	# Will hide and show the selection buttons and their associated buttons
 	def updateSelectionButtons( self ):
 	
@@ -1503,11 +1514,12 @@ class CvMainInterface:
 
 					actions = CyInterface().getActionsToShow()
 					for i in actions:
-						screen.appendMultiListButton( "BottomButtonContainer", gc.getActionInfo(i).getButton(), 0, WidgetTypes.WIDGET_ACTION, i, -1, False )
+						szButton = self.getActionButton(i, pHeadSelectedUnit)	# added by Trait Workshop
+						screen.appendMultiListButton( "BottomButtonContainer", szButton, 0, WidgetTypes.WIDGET_ACTION, i, -1, False )
 						screen.show( "BottomButtonContainer" )
 				
 						if ( not CyInterface().canHandleAction(i, False) ):
-							screen.disableMultiListButton( "BottomButtonContainer", 0, iCount, gc.getActionInfo(i).getButton() )
+							screen.disableMultiListButton( "BottomButtonContainer", 0, iCount, szButton )
 							
 						if ( pHeadSelectedUnit.isActionRecommended(i) ):#or gc.getActionInfo(i).getCommandType() == CommandTypes.COMMAND_PROMOTION ):
 							screen.enableMultiListPulse( "BottomButtonContainer", True, 0, iCount )

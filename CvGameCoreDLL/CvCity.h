@@ -630,6 +630,7 @@ public:
 
 	int getMaxAirlift() const;																						// Exposed to Python
 	int getTraitAirlift() const;	// added by Trait Workshop: BuildingEffects/iAirlift of the traits of the owner
+	TraitTypes getAirliftTrait() const;	// added by Trait Workshop: the trait that renames the airlift of this city
 	bool canTraitAirliftTo(const CvCity* pTargetCity) const;	// added by Trait Workshop: its limits
 	void changeMaxAirlift(int iChange);
 

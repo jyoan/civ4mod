@@ -661,6 +661,12 @@ int CyCity::getRevoltTestProbability(int /*PlayerTypes*/ ePlayer)
 	return m_pCity ? m_pCity->getRevoltTestProbability((PlayerTypes)ePlayer) : -1;
 }
 
+// BuildingEffects/AirliftButton of the traits (added by Trait Workshop)
+int CyCity::getAirliftTrait()
+{
+	return m_pCity ? m_pCity->getAirliftTrait() : -1;
+}
+
 int CyCity::cultureGarrison(int /*PlayerTypes*/ ePlayer)
 {
 	return m_pCity ? m_pCity->cultureGarrison((PlayerTypes)ePlayer) : -1;

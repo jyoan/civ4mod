@@ -4016,6 +4016,16 @@ bool CvTraitInfo::isAirliftNoOcean() const
 	return m_bAirliftNoOcean;
 }
 
+const TCHAR* CvTraitInfo::getAirliftText() const
+{
+	return m_szAirliftText;
+}
+
+const TCHAR* CvTraitInfo::getAirliftButton() const
+{
+	return m_szAirliftButton;
+}
+
 int CvTraitInfo::getAirliftOceanTech() const
 {
 	return m_iAirliftOceanTech;
@@ -5575,6 +5585,8 @@ void CvTraitInfo::readBuildingEffects(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iAirliftRange, "iAirliftRange");
 		pXML->GetChildXmlValByName(&m_bAirliftCoastalOnly, "bAirliftCoastalOnly");
 		pXML->GetChildXmlValByName(&m_bAirliftNoOcean, "bAirliftNoOcean");
+		pXML->GetChildXmlValByName(m_szAirliftText, "AirliftText");
+		pXML->GetChildXmlValByName(m_szAirliftButton, "AirliftButton");
 		if (pXML->GetChildXmlValByName(szTextVal, "AirliftOceanTech"))
 		{
 			m_iAirliftOceanTech = pXML->FindInInfoClass(szTextVal);	// the techs are loaded before the traits

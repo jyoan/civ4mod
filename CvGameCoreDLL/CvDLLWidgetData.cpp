@@ -2025,6 +2025,18 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 
 	pHeadSelectedUnit = gDLL->getInterfaceIFace()->getHeadSelectedUnit();
 
+	// BuildingEffects/AirliftText of the traits (added by Trait Workshop): another name for the airlift
+	if (pHeadSelectedUnit != NULL && GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType() == MISSION_AIRLIFT)
+	{
+		CvCity* pAirliftCity = pHeadSelectedUnit->plot()->getPlotCity();
+		TraitTypes eAirliftTrait = (pAirliftCity != NULL) ? pAirliftCity->getAirliftTrait() : NO_TRAIT;
+		if (eAirliftTrait != NO_TRAIT && GC.getTraitInfo(eAirliftTrait).getAirliftText()[0] != '\0')
+		{
+			szTemp.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"), gDLL->getText(GC.getTraitInfo(eAirliftTrait).getAirliftText()).c_str());
+			szBuffer.assign(szTemp);
+		}
+	}
+
 	if (pHeadSelectedUnit != NULL)
 	{
 		if (GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType() != NO_MISSION)
