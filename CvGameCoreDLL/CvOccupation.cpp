@@ -9,7 +9,9 @@
 // once a turn, when every player has moved (CvMap::doTurn):
 // - Not occupied: water, cities, unowned land and the plots with a labyrinth (a border wall is no hindrance).
 // - An enemy of the occupier that stands there alone ends the occupation, with or without the trait. An enemy with the trait that
-//   is also at war with the owner by culture takes the plot for itself.
+//   is also at war with the owner by culture takes the plot for itself. With bRetakeOnEnter it is enough that the enemy
+//   enters the plot (doOccupationEntered, from CvUnit::setXY).
+// - With iUnheldTurns it goes back when the turn ends so many times in a row without a unit of the occupier on it.
 // - At war with the owner by culture, the plot stays. In peace it goes back after iKeepTurns turns (-1: never, 0: at once).
 // - It ends without a word when the occupier is the owner by culture, or of its team, or when a city stands on the plot.
 
@@ -91,6 +93,68 @@ int CvPlayer::getOccupationKeepTurns() const
 }
 
 
+// 0 (never) when one of the traits has no limit, else the longest
+int CvPlayer::getOccupationUnheldTurns() const
+{
+	int iTurns = 0;
+	int iI;
+
+	if (getLeaderType() == NO_LEADER)
+	{
+		return 0;
+	}
+
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
+	{
+		const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+
+		if (kTrait.isOccupation())
+		{
+			if (kTrait.getOccupationUnheldTurns() <= 0)
+			{
+				return 0;
+			}
+
+			iTurns = std::max(iTurns, kTrait.getOccupationUnheldTurns());
+		}
+	}
+
+	return iTurns;
+}
+
+
+// Every trait with the occupation has bRetakeOnEnter
+bool CvPlayer::isOccupationRetakeOnEnter() const
+{
+	bool bRetake = false;
+	int iI;
+
+	if (getLeaderType() == NO_LEADER)
+	{
+		return false;
+	}
+
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
+	{
+		const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+
+		if (kTrait.isOccupation())
+		{
+			if (!kTrait.isOccupationRetakeOnEnter())
+			{
+				return false;
+			}
+
+			bRetake = true;
+		}
+	}
+
+	return bRetake;
+}
+
+
 // --- CvPlot
 
 // The player that occupies the plot. NO_PLAYER: nobody, or a city stands on it
@@ -111,6 +175,7 @@ void CvPlot::setOccupier(PlayerTypes eOccupier)
 {
 	m_eOccupier = eOccupier;
 	m_iOccupationTurns = ((eOccupier != NO_PLAYER) ? GET_PLAYER(eOccupier).getOccupationKeepTurns() : 0);
+	m_iOccupationUnheldTurns = 0;
 	updateCulture(true, true);
 }
 
@@ -230,7 +295,9 @@ static void doPlotOccupation(CvPlot* pPlot, const std::vector<bool>& abHolder, O
 
 	bWar = (eNaturalOwner != NO_PLAYER && ::atWar(GET_PLAYER(eNaturalOwner).getTeam(), GET_PLAYER(eOccupier).getTeam()));
 
-	if (!abHolder[eOccupier] || (!bWar && pPlot->getOccupationTurns() == 0))
+	bool bUnheld = pPlot->countOccupationUnheld(bHeld);
+
+	if (!abHolder[eOccupier] || bUnheld || (!bWar && pPlot->getOccupationTurns() == 0))
 	{
 		kReturned[std::make_pair((int)eNaturalOwner, (int)eOccupier)].add(pPlot);
 		pPlot->setOccupier(NO_PLAYER);
@@ -260,6 +327,49 @@ void CvPlot::countOccupation(bool bWar)
 	{
 		m_iOccupationTurns--;
 	}
+}
+
+
+bool CvPlot::countOccupationUnheld(bool bHeld)
+{
+	int iLimit = GET_PLAYER(m_eOccupier).getOccupationUnheldTurns();
+
+	m_iOccupationUnheldTurns = (bHeld ? 0 : (m_iOccupationUnheldTurns + 1));
+	return (iLimit > 0 && m_iOccupationUnheldTurns >= iLimit);
+}
+
+
+int CvPlot::getOccupationUnheldTurns() const
+{
+	return m_iOccupationUnheldTurns;
+}
+
+
+static void addOccupationMessage(PlayerTypes ePlayer, const CvWString& szMessage, const CvPlot* pPlot, bool bGood);
+
+// bRetakeOnEnter: an enemy of the occupier has entered the plot. Not when the owner by culture is a third player at peace with
+// the unit, which would then stand in closed land
+void CvPlot::doOccupationEntered(CvUnit* pUnit)
+{
+	PlayerTypes eOccupier = getOccupier();
+	PlayerTypes eNaturalOwner;
+
+	if (eOccupier == NO_PLAYER || pUnit->getOwnerINLINE() == eOccupier || !pUnit->canOccupyLand() || !::atWar(pUnit->getTeam(), getTeam())
+		|| !GET_PLAYER(eOccupier).isOccupationRetakeOnEnter())
+	{
+		return;
+	}
+
+	eNaturalOwner = calculateCulturalOwner(false);
+	if (eNaturalOwner != NO_PLAYER && GET_PLAYER(eNaturalOwner).getTeam() != pUnit->getTeam() && !::atWar(pUnit->getTeam(), GET_PLAYER(eNaturalOwner).getTeam()))
+	{
+		return;
+	}
+
+	setOccupier(NO_PLAYER);
+
+	addOccupationMessage(eNaturalOwner, gDLL->getText("TXT_KEY_MISC_OCCUPATION_REGAINED", GET_PLAYER(eOccupier).getCivilizationShortDescriptionKey(), 1), this, true);
+	addOccupationMessage(eOccupier, gDLL->getText("TXT_KEY_MISC_OCCUPATION_LOST", 1), this, false);
 }
 
 
@@ -497,5 +607,11 @@ void CvGameTextMgr::setPlotHelpOccupation(CvWStringBuffer& szString, CvPlot* pPl
 	if (pPlot->getOccupationTurns() >= 0 && (eNaturalOwner == NO_PLAYER || !::atWar(GET_PLAYER(eNaturalOwner).getTeam(), GET_PLAYER(eOccupier).getTeam())))
 	{
 		szString.append(gDLL->getText("TXT_KEY_PLOT_OCCUPIED_TURNS", pPlot->getOccupationTurns() + 1));
+	}
+
+	int iUnheldTurns = GET_PLAYER(eOccupier).getOccupationUnheldTurns();
+	if (iUnheldTurns > 0 && pPlot->getOccupationUnheldTurns() > 0)
+	{
+		szString.append(gDLL->getText("TXT_KEY_PLOT_OCCUPIED_UNHELD", std::max(1, iUnheldTurns - pPlot->getOccupationUnheldTurns())));
 	}
 }

@@ -3333,6 +3333,8 @@
 			<Borders>
 				<Occupation>
 					<iKeepTurns>3</iKeepTurns>
+					<iUnheldTurns>5</iUnheldTurns>
+					<bRetakeOnEnter>1</bRetakeOnEnter>
 				</Occupation>
 			</Borders>
 		</TraitInfo>

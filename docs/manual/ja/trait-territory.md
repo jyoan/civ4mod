@@ -180,14 +180,14 @@
 | `PassableTerrains` | `<TerrainType>` のリスト | チームの領土の、これらの通行不能なタイルにユニットが入れる。`TERRAIN_PEAK` は山岳のタイル。 |
 | `PassableFeatures` | `<FeatureType>` のリスト | 同じく、地形の特徴。 |
 | `Wall`（v3） | ノード | 陸の国境に壁が立つ（下を参照）。中に `iGateEdges`（整数。辺が何本に 1 本、門として開くか。省略時は 4、0 で門なし）を書く。 |
-| `Occupation`（v3） | ノード | 戦争中に、敵の土地を占領して自国の領土にする（下を参照）。中に `iKeepTurns`（整数。講和してから返すまでのターン数）を書く。省略時は平和条約と同じ 10（`GlobalDefines.xml` の `PEACE_TREATY_LENGTH`）。0 ですぐ返し、-1 で返さない。 |
+| `Occupation`（v3） | ノード | 戦争中に、敵の土地を占領して自国の領土にする（下を参照）。中に `iKeepTurns`（整数。講和してから返すまでのターン数）を書く。省略時は平和条約と同じ 10（`GlobalDefines.xml` の `PEACE_TREATY_LENGTH`）。0 ですぐ返し、-1 で返さない。`iUnheldTurns`（整数）は、自分のユニットがいないままこの回数ターンが終わると返す（省略時と 0 は返さない）。`bRetakeOnEnter`（真偽）を 1 にすると、敵のユニットが入った瞬間に取り返される。 |
 
 - `PassableTerrains`・`PassableFeatures`: 判定は本体と同じ順（山岳 → 地形の特徴 → 地形）。そのチームの領土のタイルだけで、**ダメージも追加の移動コストもない**（昇進の `Movement/ImpassablePlotPassages` の `iDamagePercent` 0 と同じ扱い）。陸上ユニットすべてに効く（兵科のない労働者なども）。昇進の `Movement/ImpassablePlotPassages` は領土の外でも入れるが、ダメージを受ける。
 - `Wall`: 自国の陸のタイルと、他国や無主の陸のタイルの間の辺に壁が立つ。水・山岳との辺には立たない。持ち主と交戦中のユニット（蛮族も）は壁を越えて移動も攻撃もできず、門から入るしかない。航空ユニットは越える。それ以外のユニットは自由に通れる。陸でつながった領土ごとに、門は最低 1 つある。
   - 壁は毎ターン、その時の国境に建て直される。門の場所は座標で決まるので、国境がほかの所で動いても変わらない。
   - 志向を失うと、その時の壁が残り、もう動かない。タイルの持ち主が変わると、そのタイルの壁は消える。
   - 複数の志向が持つときは、`iGateEdges` の一番小さい数を使う。
-- `Occupation`: 戦争中の相手の領土で、陸の戦闘ユニットがターンを終えると、そのタイルを占領する。占領したタイルは、文化に関係なく自国の領土になる。ユニットが離れても、そのまま残る。
+- `Occupation`: 戦争中の相手の領土で、陸の戦闘ユニットがターンを終えると、そのタイルを占領する。占領したタイルは、文化に関係なく自国の領土になる。ユニットが離れても、そのまま残る（`iUnheldTurns` があれば、その回数で返る）。
   - 自国の領土と同じに使える: 自国の都市が働く、資源と道が自国の交易網に入る、ユニットが自国の領土として回復する、制覇勝利の土地に数える。相手の都市は、そのタイルを使えない。
   - 占領できないタイル: 都市、水、だれのものでもない土地、迷宮の壁があるタイル（`trait-hooks.md` の `raiseLabyrinth`）。
   - 占領者の敵の戦闘ユニットだけがそのタイルでターンを終えると、元の持ち主に戻る。取り返す側に志向はいらない。
@@ -196,7 +196,7 @@
   - 複数の志向が持つときは、一番長い `iKeepTurns` を使う。
   - **AI:** 志向を持つ AI は、敵の土地に部隊を広げる。志向のない AI も、取られた土地を取り返しに行く。
 - 説明文は行ごとに出る（たとえば「自国の領土では他国のユニットが略奪できない」）。
-- Python: `CyPlayer.isNoGlobalWarmingInBorders()`、`CvTraitInfo.isNoGlobalWarmingInBorders()`、`CvTraitInfo.isPassableTerrainInBorders(i)`、`isPassableFeatureInBorders(i)`、`CvTraitInfo.isBorderWall()`、`getBorderWallGateEdges()`、`CyPlayer.getBorderWallGateEdges()`（壁の志向がなければ -1）、`CyPlayer.hasBorderWalls()`、`CvTraitInfo.isOccupation()`、`getOccupationKeepTurns()`、`CyPlot.getOccupier()`（占領しているプレイヤー。なければ -1）、`CyPlot.getOccupationTurns()`。
+- Python: `CyPlayer.isNoGlobalWarmingInBorders()`、`CvTraitInfo.isNoGlobalWarmingInBorders()`、`CvTraitInfo.isPassableTerrainInBorders(i)`、`isPassableFeatureInBorders(i)`、`CvTraitInfo.isBorderWall()`、`getBorderWallGateEdges()`、`CyPlayer.getBorderWallGateEdges()`（壁の志向がなければ -1）、`CyPlayer.hasBorderWalls()`、`CvTraitInfo.isOccupation()`、`getOccupationKeepTurns()`、`getOccupationUnheldTurns()`、`isOccupationRetakeOnEnter()`、`CyPlot.getOccupier()`（占領しているプレイヤー。なければ -1）、`CyPlot.getOccupationTurns()`。
 
 ```xml
 <Borders>

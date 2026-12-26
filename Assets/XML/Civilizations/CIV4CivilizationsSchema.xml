@@ -1452,8 +1452,12 @@
 		<element type="iGateEdges" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="iKeepTurns" content="textOnly" dt:type="int"/>
+	<ElementType name="iUnheldTurns" content="textOnly" dt:type="int"/>
+	<ElementType name="bRetakeOnEnter" content="textOnly" dt:type="boolean"/>
 	<ElementType name="Occupation" content="eltOnly">
 		<element type="iKeepTurns" minOccurs="0"/>
+		<element type="iUnheldTurns" minOccurs="0"/>
+		<element type="bRetakeOnEnter" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="Borders" content="eltOnly">
 		<element type="iEnemyMoveCost" minOccurs="0"/>

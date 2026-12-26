@@ -220,13 +220,15 @@
 - Python: `CvTraitInfo.isBorderWall()`・`getBorderWallGateEdges()`、`CyPlayer.getBorderWallGateEdges()`（壁の志向がなければ -1）・`hasBorderWalls()`
 - 検証: `TRAIT_TEST_BORDER_WALL`
 
-## `TraitInfo/Borders/Occupation`（`iKeepTurns`）
+## `TraitInfo/Borders/Occupation`（`iKeepTurns`・`iUnheldTurns`・`bRetakeOnEnter`）
 
 - ファイル: `CIV4TraitInfos.xml`（`Borders` の中、`Wall` の後）
 - 2026-12-25（ゲーム内は未確認）。コードは `CvOccupation.cpp`。使う指導者: ティグラト・ピレセル3世（`civ-design`）。
 - 戦争中の相手の領土のタイルで、志向を持つプレイヤーの陸の戦闘ユニットがターンを終えると、そのタイルを占領する。占領したタイルは、文化に関係なく自国の領土になる（`CvPlot::calculateCulturalOwner` が占領者を返す）。ユニットが離れても残る。
 - 領土と同じに扱われるもの: 自国の都市が働ける、資源と道が自国の交易網に入る、自国の領土としての回復と移動、制覇勝利と得点の土地。施設は壊れない。自国の都市も建てられる（都市になったタイルは返さない）。
 - タイルの文化の数値は変えない。元の持ち主（文化での持ち主）は `calculateCulturalOwner(false)`。
+- `iUnheldTurns`（2026-12-26。ゲーム内は未確認）: 占領者の戦闘ユニット（`canOccupyLand`）がそのタイルにいない状態でターンの終わりを続けてこの回数迎えると、元の持ち主に戻る（戦争中でも）。省略時と 0 は戻らない。占領したターンは数えない。複数の志向が持つときは、1 つでも 0 なら戻らず、そうでなければ一番長いもの。タイルの説明に残りのターン数（`TXT_KEY_PLOT_OCCUPIED_UNHELD`）。
+- `bRetakeOnEnter`（同）: 占領者と戦争中の戦闘ユニットがタイルに入った時点（通り抜けるだけでも）で、元の持ち主に戻る（`CvPlot::doOccupationEntered`。`CvUnit::setXY` から）。志向はいらない。ただし元の持ち主が、入ったユニットと戦争中でない別の文明のときは、戻らない（ターンの終わりの判定に任せる）。複数の志向が持つときは、すべてが持つ場合だけ。なくても、敵がそこでターンを終えれば戻る。AI はこの 2 つを考えて占領地を守ることはしない。
 - 占領できないタイル: 都市、水、無主の土地、迷宮の壁があるタイル（`raiseLabyrinth`。持ち主が変わると壁が消えるため）。`Borders/Wall` の壁だけのタイルは占領できる。
 - 占領できるユニット: `CvUnit::canOccupyLand`（陸・戦闘できる・都市を占領できる。動物・国籍を隠すユニット・輸送中を除く）。
 - 占領が終わるとき:
@@ -237,7 +239,7 @@
 - `iKeepTurns`: 省略時は平和条約と同じ（`GlobalDefines.xml` の `PEACE_TREATY_LENGTH`、10）。0 で講和のターンの終わりに返す。-1 で返さない。ゲーム速度では変わらない（平和条約も変わらないため）。複数の志向が持つときは、一番長いもの。
 - 判定は全員が動いたあとの 1 回（`CvMap::doTurn` の先頭の `CvMap::doOccupation`）。乱数は使わない。
 - 降伏して属国になった相手も、講和と同じ扱い。
-- データ: `CvPlot::m_eOccupier`・`m_iOccupationTurns`（`CvPlot` のブロックの `uiFlag` 2）。World Builder のシナリオには保存しない。
+- データ: `CvPlot::m_eOccupier`・`m_iOccupationTurns`・`m_iOccupationUnheldTurns`（`CvPlot` のブロックの `uiFlag` 3）。World Builder のシナリオには保存しない。
 - 表示: 取った・取られた・返したタイルの数を、相手ごとに 1 行のメッセージで出す（`TXT_KEY_MISC_OCCUPATION_〜`）。タイルの説明に「占領地（元は〜の土地）」と、返すまでのターン数（`CvGameTextMgr::setPlotHelpOccupation`）。
 - 説明文: `TXT_KEY_TRAIT_OCCUPATION` に、返し方の `_KEEP_TURNS`・`_NO_KEEP`・`_KEEP` を続ける。
 - AI: `CvUnitAI::AI_occupyLand`。攻撃・略奪・対抗のユニット（`AI_attackMove`・`AI_pillageMove`・`AI_counterMove`）が、3 ターン以内の土地へ行ってターンを終える。志向を持つ AI は敵の土地、持たない AI も占領された自国の土地を狙う（産出・資源・都市圏のタイルほど優先し、敵が多いところは避ける）。占領された自国の土地は略奪しない（`AI_pillageValue`）。
@@ -428,7 +430,7 @@
 ## `TraitInfo/MapWrap` の `bUnitsWrapX`・`bUnitsWrapY`
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-25（国境・都市圏・交易網は 2026-12-26。この 3 つはゲーム内で確認）。`<MapWrap>` の子。この志向を持つプレイヤーの**ユニット・都市圏・国境・交易網だけ**が、つながっていない東西の端（`bUnitsWrapX`）・南北の端（`bUnitsWrapY`）を越える。始めからつながっている端には何も足さない（普通の円筒の地図では、効くのは `bUnitsWrapY` だけ）。`bWrapX`・`bWrapY` と違い、ほかのプレイヤーには効かない。
+- 2026-12-25（国境・都市圏・交易網は 2026-12-26。ユニットの移動・攻撃とあわせてゲーム内で確認）。`<MapWrap>` の子。この志向を持つプレイヤーの**ユニット・都市圏・国境・交易網だけ**が、つながっていない東西の端（`bUnitsWrapX`）・南北の端（`bUnitsWrapY`）を越える。始めからつながっている端には何も足さない（普通の円筒の地図では、効くのは `bUnitsWrapY` だけ）。`bWrapX`・`bWrapY` と違い、ほかのプレイヤーには効かない。
 - **越えるもの**: 移動と経路、端をまたぐ攻撃・上陸、ユニットの視界、このプレイヤーの画面のスクロールと継ぎ目の地形。このプレイヤーの都市の**都市圏**（市民の配置、産出、資源のないタイルと同じ扱いの衛生・幸福、都市圏の数）と**文化圏**（国境。`iCulture` の施設の文化も）。端の向こうの都市圏のすぐそばには、自分の都市を作れない。このプレイヤーの**交易網**（道路・鉄道・沿岸と海）。端の向こうの資源がつながり、都市どうしの交易路ができる。
 - **越えないもの**（このプレイヤーも）: 川による交易のつながり、都市の視界、維持費などの距離、大陸と海の区分、航空ユニットの航続距離、端をまたぐ川・囲み・向きの効果。ほかのプレイヤーのユニット・都市圏・文化圏・交易網は、端をまたがない。交易の利益の距離は端を越えずに数える（端の向こうの隣の都市も遠い都市の扱い）。ほかの文明の交易網は端を越えないので、端の向こうでしかつながらない相手とは、資源の取引や交易路が片方だけになることがある（未確認）。
 - 仕組み（`CvMapWrap.cpp`）: 地図のデータ（`m_bWrapX`・`m_bWrapY`）は切れたままにし、次の場所だけが端の向こうを見る。

@@ -180,6 +180,9 @@ public:
 	bool isOccupiable() const;
 	bool isOccupied() const;
 	void countOccupation(bool bWar);
+	bool countOccupationUnheld(bool bHeld);	// true: it goes back
+	int getOccupationUnheldTurns() const;
+	void doOccupationEntered(CvUnit* pUnit);
 
 	void plotAction(PlotUnitFunc func, int iData1 = -1, int iData2 = -1, PlayerTypes eOwner = NO_PLAYER, TeamTypes eTeam = NO_TEAM);
 	int plotCount(ConstPlotUnitFunc funcA, int iData1A = -1, int iData2A = -1, PlayerTypes eOwner = NO_PLAYER, TeamTypes eTeam = NO_TEAM, ConstPlotUnitFunc funcB = NULL, int iData1B = -1, int iData2B = -1) const;
@@ -664,6 +667,7 @@ protected:
 
 	PlayerTypes m_eOccupier;	// added by Trait Workshop: Borders/Occupation of the traits, the player that occupies the plot
 	int m_iOccupationTurns;	// added by Trait Workshop: the turns it stays occupied after the peace, -1 for ever
+	int m_iOccupationUnheldTurns;	// added by Trait Workshop: the turns without a unit of the occupier
 
 	void doFeature();
 	void doCulture();

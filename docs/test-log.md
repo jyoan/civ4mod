@@ -309,3 +309,5 @@
 - 2026-12-22: 昇進の `ConditionalCombat/iForeignTerritory`（`PROMOTION_TEST` の +20%）を確認（ユーザーの確認）。剣士が他国の領土で「戦闘力により+30%」（無条件の +10% と合わせて）、持ち主のいないタイルでは 20% 下がる
 - 2026-12-22: 昇進の `CombatSpoils/CostCommercePercents`・`iExperiencePercent`・`bUpgradeToLoser`、`CombatPromotions/iStealCount`（`TRAIT_TEST_SPOILS`・`CIVIC_TEST_SPOILS`・`PROMOTION_TEST_SPOILS`）を確認（ユーザーの確認）。勝利で 4 つの商業（速い速度で戦士から 金 1・研究 5・文化 2・諜報 3）、経験値と昇進の奪取、アップグレードの先のユニットへの変化。ペディアとメッセージの商業のアイコン（`%F`）。動物からは何も得ない（ユーザーの決定）
 - 2026-12-26: `MapWrap/bUnitsWrapX`・`bUnitsWrapY`（`TRAIT_TEST_EDGE`・`CIVIC_TEST_EDGE`、シナリオ `Claude_Test_Edge`）で、自分の国境・都市圏・交易網が地図の端を越えることを確認（ユーザーの確認）。東西の継ぎ目の国境の線が消え、都市圏で継ぎ目の向こうに市民を置け、道でつながる都市どうしに交易路ができ、国境が北端を越える。社会制度を戻すと端で切れる。社会制度の画面の、9 件以上ある区分のスクロールも確認（`CvCivicsScreen.py`）。
+- 2026-12-26: シナリオ `Claude_Test_Edge` の残りの手順（ユニットが端を越える移動・視界・攻撃、ガレー船が氷を通る、インドは越えない、セーブと読み込み）を確認（ユーザーの確認）。
+- 2026-12-26: イロコイ、暦資源の密輸、定住した偉人からの偉人ポイント、建設で変わる地形、遺産の複製、好きな資源の好感度、征服による技術の奪取、軍事占領（`Borders/Occupation`）を確認（ユーザーの確認）。
