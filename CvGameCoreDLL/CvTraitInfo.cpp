@@ -260,6 +260,8 @@ m_bBorderWall(false),
 m_iBorderWallGateEdges(0),
 m_bOccupation(false),
 m_iOccupationKeepTurns(0),
+m_iOccupationUnheldTurns(0),
+m_bOccupationRetakeOnEnter(false),
 m_bSiege(false),
 m_iSiegeMaxGap(0),
 m_iSiegeFoodPercent(0),
@@ -2324,6 +2326,18 @@ bool CvTraitInfo::isOccupation() const
 int CvTraitInfo::getOccupationKeepTurns() const
 {
 	return m_iOccupationKeepTurns;
+}
+
+// iUnheldTurns: it goes back after so many turns without a unit of the player on it, 0 never
+int CvTraitInfo::getOccupationUnheldTurns() const
+{
+	return m_iOccupationUnheldTurns;
+}
+
+// bRetakeOnEnter: an enemy unit that enters the plot takes it back at once
+bool CvTraitInfo::isOccupationRetakeOnEnter() const
+{
+	return m_bOccupationRetakeOnEnter;
 }
 
 // Siege (added by Trait Workshop): the units of the player starve an enemy city out when they close the plots around it, but for gaps
@@ -6325,12 +6339,14 @@ void CvTraitInfo::readNodes2(CvXMLLoadUtility* pXML)
 			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 		}
 
-		// Occupation: iKeepTurns (as long as a peace treaty when left out)
+		// Occupation: iKeepTurns (as long as a peace treaty when left out), iUnheldTurns, bRetakeOnEnter
 		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Occupation"))
 		{
 			m_bOccupation = true;
 			pXML->GetChildXmlValByName(&m_iOccupationKeepTurns, "iKeepTurns", GC.getDefineINT("PEACE_TREATY_LENGTH"));
 			m_iOccupationKeepTurns = std::max(-1, m_iOccupationKeepTurns);
+			pXML->GetChildXmlValByName(&m_iOccupationUnheldTurns, "iUnheldTurns");
+			pXML->GetChildXmlValByName(&m_bOccupationRetakeOnEnter, "bRetakeOnEnter");
 			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 		}
 

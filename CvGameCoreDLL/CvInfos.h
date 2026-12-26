@@ -5855,6 +5855,8 @@ public:
 	int getBorderWallGateEdges() const;			// Exposed to Python (added by Trait Workshop): Borders/Wall/iGateEdges
 	bool isOccupation() const;					// Exposed to Python (added by Trait Workshop): Borders/Occupation is there
 	int getOccupationKeepTurns() const;			// Exposed to Python (added by Trait Workshop): Borders/Occupation/iKeepTurns
+	int getOccupationUnheldTurns() const;		// Exposed to Python (added by Trait Workshop): Borders/Occupation/iUnheldTurns
+	bool isOccupationRetakeOnEnter() const;		// Exposed to Python (added by Trait Workshop): Borders/Occupation/bRetakeOnEnter
 	bool isSiege() const;						// Exposed to Python (added by Trait Workshop): Siege is there
 	int getSiegeMaxGap() const;					// Exposed to Python: Siege/iMaxGap
 	int getSiegeFoodPercent() const;			// Exposed to Python: Siege/iFoodPercent
@@ -6483,6 +6485,8 @@ protected:
 	int m_iBorderWallGateEdges;	// added by Trait Workshop
 	bool m_bOccupation;	// Borders/Occupation (added by Trait Workshop)
 	int m_iOccupationKeepTurns;
+	int m_iOccupationUnheldTurns;	// added by Trait Workshop
+	bool m_bOccupationRetakeOnEnter;	// added by Trait Workshop
 	bool m_bSiege;	// Siege (added by Trait Workshop)
 	int m_iSiegeMaxGap;
 	int m_iSiegeFoodPercent;

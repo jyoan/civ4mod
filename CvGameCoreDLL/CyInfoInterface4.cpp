@@ -229,6 +229,8 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("getBorderWallGateEdges", &CvTraitInfo::getBorderWallGateEdges, "int () - one edge of the wall in so many is a gate, 0 for none (added by Trait Workshop)")
 		.def("isOccupation", &CvTraitInfo::isOccupation, "bool () - Borders/Occupation (added by Trait Workshop)")
 		.def("getOccupationKeepTurns", &CvTraitInfo::getOccupationKeepTurns, "int () - the turns the occupied land stays after the peace, -1 for ever (added by Trait Workshop)")
+		.def("getOccupationUnheldTurns", &CvTraitInfo::getOccupationUnheldTurns, "int () - the turns without a unit after which the occupied land goes back, 0 never (added by Trait Workshop)")
+		.def("isOccupationRetakeOnEnter", &CvTraitInfo::isOccupationRetakeOnEnter, "bool () - an enemy unit that enters the occupied land takes it back (added by Trait Workshop)")
 		.def("isConquestKnowledge", &CvTraitInfo::isConquestKnowledge, "bool () - Conquest/Knowledge (added by Trait Workshop)")
 		.def("isConquestTech", &CvTraitInfo::isConquestTech, "bool () - Conquest/Knowledge/bTech (added by Trait Workshop)")
 		.def("isConquestTechFromBarbarians", &CvTraitInfo::isConquestTechFromBarbarians, "bool () - Conquest/Knowledge/bTechFromBarbarians (added by Trait Workshop)")

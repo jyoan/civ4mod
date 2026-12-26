@@ -10227,6 +10227,12 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 		gDLL->getEntityIFace()->updateEnemyGlow(getUnitEntity());
 	}
 
+	// Borders/Occupation/bRetakeOnEnter of the traits (added by Trait Workshop)
+	if (pNewPlot != NULL && pNewPlot->isOccupied())
+	{
+		pNewPlot->doOccupationEntered(this);
+	}
+
 	// report event to Python, along with some other key state
 	CvEventReporter::getInstance().unitSetXY(pNewPlot, this);
 

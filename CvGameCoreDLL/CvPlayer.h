@@ -446,6 +446,8 @@ public:
 	void updateBorderWalls();	// added by Trait Workshop: puts the walls on the border as it is now
 	bool isOccupation() const;	// added by Trait Workshop: Borders/Occupation of the traits (CvOccupation.cpp)
 	int getOccupationKeepTurns() const;	// added by Trait Workshop: Borders/Occupation/iKeepTurns, -1 for ever, 0 without it
+	int getOccupationUnheldTurns() const;	// added by Trait Workshop: Borders/Occupation/iUnheldTurns, 0 never
+	bool isOccupationRetakeOnEnter() const;	// added by Trait Workshop: Borders/Occupation/bRetakeOnEnter
 	// Siege of the traits (added by Trait Workshop): see CvSiege.cpp
 	const CvTraitInfo* getSiegeTrait() const;
 	bool isTakingSurrenderedCity() const;

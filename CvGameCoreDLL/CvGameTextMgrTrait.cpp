@@ -783,6 +783,15 @@ void CvGameTextMgr::parseTraitCityFoundingEffects(CvWStringBuffer& szHelpString,
 			szReturn = gDLL->getText((kTrait.getOccupationKeepTurns() == 0) ? "TXT_KEY_TRAIT_OCCUPATION_NO_KEEP" : "TXT_KEY_TRAIT_OCCUPATION_KEEP");
 		}
 
+		if (kTrait.getOccupationUnheldTurns() > 0)
+		{
+			szReturn += gDLL->getText("TXT_KEY_TRAIT_OCCUPATION_UNHELD", kTrait.getOccupationUnheldTurns());
+		}
+		if (kTrait.isOccupationRetakeOnEnter())
+		{
+			szReturn += gDLL->getText("TXT_KEY_TRAIT_OCCUPATION_RETAKE");
+		}
+
 		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_OCCUPATION") + szReturn);
 	}
 

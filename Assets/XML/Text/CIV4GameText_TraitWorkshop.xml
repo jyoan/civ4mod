@@ -4087,6 +4087,15 @@
 		<Japanese>&#65306;&#12354;&#12392;%d1_Num&#12479;&#12540;&#12531;&#12391;&#36820;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_PLOT_OCCUPIED_UNHELD</Tag>
+		<English> (without a unit, goes back in %d1_Num [NUM1:turn:turns])</English>
+		<French> (without a unit, goes back in %d1_Num [NUM1:turn:turns])</French>
+		<German> (without a unit, goes back in %d1_Num [NUM1:turn:turns])</German>
+		<Italian> (without a unit, goes back in %d1_Num [NUM1:turn:turns])</Italian>
+		<Spanish> (without a unit, goes back in %d1_Num [NUM1:turn:turns])</Spanish>
+		<Japanese>&#65306;&#12518;&#12491;&#12483;&#12488;&#12364;&#12356;&#12394;&#12356;&#12392;&#12289;&#12354;&#12392;%d1_Num&#12479;&#12540;&#12531;&#12391;&#36820;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MISC_SIEGE_BEGINS</Tag>
 		<English>We are besieging %s1_CityName.</English>
 		<French>We are besieging %s1_CityName.</French>
