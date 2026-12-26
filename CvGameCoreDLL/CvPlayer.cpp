@@ -1516,7 +1516,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 			{
 				if (pOldCity->cultureDistance(iDX, iDY) <= iRange)
 				{
-					pLoopPlot = plotXY(pOldCity->getX_INLINE(),pOldCity-> getY_INLINE(), iDX, iDY);
+					pLoopPlot = GC.getMapINLINE().plotXYForUnits(pOldCity->getOwnerINLINE(), pOldCity->getX_INLINE(), pOldCity->getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 
 					if (pLoopPlot != NULL)
 					{
@@ -1743,7 +1743,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 		{
 			for (iDY = -1; iDY <= 1; iDY++)
 			{
-				pLoopPlot	= plotXY(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), iDX, iDY);
+				pLoopPlot	= GC.getMapINLINE().plotXYForUnits(eOldOwner, pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 
 				if (pLoopPlot != NULL)
 				{
@@ -1826,7 +1826,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 				{
 					if (pNewCity->cultureDistance(iDX, iDY) <= iRange)
 					{
-						pLoopPlot = plotXY(pNewCity->getX_INLINE(), pNewCity->getY_INLINE(), iDX, iDY);
+						pLoopPlot = GC.getMapINLINE().plotXYForUnits(pNewCity->getOwnerINLINE(), pNewCity->getX_INLINE(), pNewCity->getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 
 						if (pLoopPlot != NULL)
 						{
@@ -3837,7 +3837,7 @@ int CvPlayer::countCityFeatures(FeatureTypes eFeature) const
 	{
 		for (iI = 0; iI < pLoopCity->getNumCityPlots(); iI++)
 		{
-			pLoopPlot = plotCity(pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), iI);
+			pLoopPlot = pLoopCity->getCityIndexPlot(iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 
 			if (pLoopPlot != NULL)
 			{
@@ -22576,7 +22576,7 @@ void CvPlayer::getReligionLayerColors(ReligionTypes eSelectedReligion, std::vect
 						// loop through the city's plots
 						for (int iJ = 0; iJ < pLoopCity->getNumCityPlots(); iJ++)
 						{
-							CvPlot* pLoopPlot = plotCity(pLoopCity->getX(), pLoopCity->getY(), iJ);
+							CvPlot* pLoopPlot = pLoopCity->getCityIndexPlot(iJ);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 							if (pLoopPlot != NULL)
 							{
 								// visibility query

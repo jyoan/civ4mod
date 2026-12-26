@@ -406,13 +406,13 @@ bool CvPlayer::canFoundPlot(int iX, int iY, bool bTestVisible, const CvCity* pIg
 		{
 			for (iDY = -(iRange); iDY <= iRange; iDY++)
 			{
-				pLoopPlot	= plotXY(pPlot->getX_INLINE(), pPlot->getY_INLINE(), iDX, iDY);
+				pLoopPlot	= GC.getMapINLINE().plotXYForUnits(getID(), pPlot->getX_INLINE(), pPlot->getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 
 				if (pLoopPlot != NULL)
 				{
 					if (pLoopPlot->isCity() && (pLoopPlot->getPlotCity() != pIgnoreCity))
 					{
-						if (pLoopPlot->area() == pPlot->area() || pPlot->isWater())	// a new island keeps the distance from every city (SeaCities, added by Trait Workshop)
+						if (pLoopPlot->area() == pPlot->area() || pPlot->isWater() || GC.getMapINLINE().isAreaAcrossEdges(getID(), pPlot->getArea(), pLoopPlot->getArea()))	// a new island keeps the distance from every city (SeaCities, added by Trait Workshop)	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 						{
 							return false;
 						}

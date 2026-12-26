@@ -49,7 +49,12 @@ int plotCityXY(int iDX, int iDY)
 // -1 also for a plot outside the radius of this city (changed by Trait Workshop)
 int plotCityXY(const CvCity* pCity, const CvPlot* pPlot)
 {
-	int iIndex = plotCityXY(dxWrap(pPlot->getX_INLINE() - pCity->getX_INLINE()), dyWrap(pPlot->getY_INLINE() - pCity->getY_INLINE()));
+	int iDX = dxWrap(pPlot->getX_INLINE() - pCity->getX_INLINE());
+	int iDY = dyWrap(pPlot->getY_INLINE() - pCity->getY_INLINE());
+
+	GC.getMapINLINE().wrapUnitsDifference(pCity->getOwnerINLINE(), iDX, iDY);	// added by Trait Workshop: MapWrap/bUnitsWrapX
+
+	int iIndex = plotCityXY(iDX, iDY);
 
 	if (iIndex >= pCity->getNumCityPlots())
 	{
@@ -1401,7 +1406,8 @@ int pathDestValid(int iToX, int iToY, const void* pointer, FAStar* finder)
 			int iGroupAreaID = pSelectionGroup->getArea();
 			if (pToPlot->getArea() != iGroupAreaID)
 			{
-				if (!(pToPlot->isAdjacentToArea(iGroupAreaID)))
+				// The same area across the edges the units cross (MapWrap/bUnitsWrapX of the traits, added by Trait Workshop)
+				if (!(pToPlot->isAdjacentToArea(iGroupAreaID)) && !GC.getMapINLINE().isAreaAcrossEdges(pSelectionGroup->getHeadOwner(), iGroupAreaID, pToPlot->getArea()))
 				{
 					return FALSE;
 				}
@@ -1992,6 +1998,12 @@ int plotGroupValid(FAStarNode* parent, FAStarNode* node, int data, const void* p
 
 	ePlayer = ((PlayerTypes)(gDLL->getFAStarIFace()->GetInfo(finder)));
 	TeamTypes eTeam = GET_PLAYER(ePlayer).getTeam();
+
+	// The trade network of a player who does not cross an edge ends there (MapWrap/bUnitsWrapX of the traits, added by Trait Workshop)
+	if (GC.getMapINLINE().isEdgeStepBlocked(ePlayer, pOldPlot, pNewPlot))
+	{
+		return FALSE;
+	}
 
 	if (pOldPlot->getPlotGroup(ePlayer) == pNewPlot->getPlotGroup(ePlayer))
 	{

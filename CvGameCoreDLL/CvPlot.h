@@ -333,6 +333,7 @@ public:
 	bool isPotentialCityWork() const;																																						// Exposed to Python
 	bool isPotentialCityWorkForArea(CvArea* pArea) const;																												// Exposed to Python
 	bool isPotentialCityWorkForArea(CvArea* pArea, int iRadius) const;	// added by Trait Workshop: for a city with iRadius
+	bool isPotentialCityWorkAcrossEdges(PlayerTypes ePlayer, int iArea, int iRadius) const;	// added by Trait Workshop: MapWrap/bUnitsWrapX
 	void updatePotentialCityWork();
 
 	bool isShowCitySymbols() const;

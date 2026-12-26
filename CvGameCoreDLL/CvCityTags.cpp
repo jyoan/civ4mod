@@ -144,7 +144,7 @@ void CvCity::setPlotRadius(int iNewValue)
 
 	for (iI = std::min(iOldNumPlots, iNewNumPlots); iI < std::max(iOldNumPlots, iNewNumPlots); iI++)
 	{
-		pLoopPlot = plotCity(getX_INLINE(), getY_INLINE(), iI);
+		pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 
 		if (pLoopPlot != NULL)
 		{
@@ -157,7 +157,7 @@ void CvCity::setPlotRadius(int iNewValue)
 
 	for (iI = 0; iI < std::max(iOldNumPlots, iNewNumPlots); iI++)
 	{
-		pLoopPlot = plotCity(getX_INLINE(), getY_INLINE(), iI);
+		pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 
 		if (pLoopPlot != NULL)
 		{
@@ -1682,7 +1682,7 @@ void CvCity::updateCultureRange(bool bUpdatePlotGroups)
 
 			if (iCultureRange > iNewRange && iCultureRange <= iOldRange)
 			{
-				pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+				pLoopPlot = GC.getMapINLINE().plotXYForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 
 				if (pLoopPlot != NULL)
 				{
@@ -1700,7 +1700,7 @@ void CvCity::updateCultureRange(bool bUpdatePlotGroups)
 
 			if (iCultureRange > iOldRange && iCultureRange <= iNewRange)
 			{
-				pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+				pLoopPlot = GC.getMapINLINE().plotXYForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 
 				if (pLoopPlot != NULL)
 				{
@@ -1729,8 +1729,8 @@ void CvCity::initWiderBorderCulture(bool bBumpUnits)
 				iDistance = cultureDistance(iDX, iDY);
 				if (iDistance > 1 && iDistance <= getCultureRange())
 				{
-					pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
-					if (pLoopPlot != NULL && pLoopPlot->isPotentialCityWorkForArea(area(), getPlotRadius()))
+					pLoopPlot = GC.getMapINLINE().plotXYForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+					if (pLoopPlot != NULL && (pLoopPlot->isPotentialCityWorkForArea(area(), getPlotRadius()) || pLoopPlot->isPotentialCityWorkAcrossEdges(getOwnerINLINE(), area()->getID(), getPlotRadius())))	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 					{
 						if (pLoopPlot->getCulture(getOwnerINLINE()) < GC.getDefineINT("FREE_CITY_ADJACENT_CULTURE"))
 						{

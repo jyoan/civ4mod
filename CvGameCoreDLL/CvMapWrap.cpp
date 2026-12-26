@@ -3,8 +3,8 @@
 // MapWrap of the traits: an edge of the map is connected while a living player has a trait with it
 // (CvMap::updateTraitWrap, CvMap::setWrap), with what changes at that edge (the cities and their culture), and the ice
 // that melts with bMeltIce and comes back (CvMap::setIceMelted, rescueIceTrappedUnits). Python can connect the edges and
-// melt the ice too (CvMap::setExtraWrap). With bUnitsWrapX and bUnitsWrapY only the units of the player cross the edges, and the
-// map stays as it is (CvMap::updateUnitsWrap).
+// melt the ice too (CvMap::setExtraWrap). With bUnitsWrapX and bUnitsWrapY only the units, the city plots, the culture and the trade
+// network of the player cross the edges, and the map stays as it is (CvMap::updateUnitsWrap).
 
 #include "CvGameCoreDLL.h"
 #include <algorithm>
@@ -200,7 +200,7 @@ static void addCultureRangePlots(const CvCity* pCity, std::vector<CvPlot*>& apPl
 
 			if (iCultureRange <= iRange)
 			{
-				pLoopPlot = plotXY(pCity->getX_INLINE(), pCity->getY_INLINE(), iDX, iDY);
+				pLoopPlot = GC.getMapINLINE().plotXYForUnits(pCity->getOwnerINLINE(), pCity->getX_INLINE(), pCity->getY_INLINE(), iDX, iDY);
 
 				if (pLoopPlot != NULL)
 				{
@@ -344,17 +344,19 @@ static void rebuildLandscape()
 		GC.getMapINLINE().updateMinimapColor();
 		gDLL->getEngineIFace()->SetDirty(MinimapTexture_DIRTY_BIT, true);
 		gDLL->getEngineIFace()->SetDirty(GlobeTexture_DIRTY_BIT, true);
+		gDLL->getEngineIFace()->SetDirty(CultureBorders_DIRTY_BIT, true);
 		gDLL->getInterfaceIFace()->setDirty(ColoredPlots_DIRTY_BIT, true);
 	}
 }
 
 
-// Units across the edges (MapWrap/bUnitsWrapX, bUnitsWrapY of the traits). The map stays disconnected (m_bWrapX, m_bWrapY), so the city
-// plots, the culture, the trade networks, the areas and the distances end at the edge for everyone, the player with the
-// trait too. These cross it: the paths of the units (the path finders of the units are given connected edges in
-// CvMap::setup, and pathValid stops the units of the other players there), the attacks (CvSelectionGroup::groupAttack,
-// groupAmphibMove), the sight of the units (CvPlot::changeAdjacentSight) and the screen of the active player
-// (CvMap::isWrapX, isWrapY, plot, which only the exe uses)
+// Units across the edges (MapWrap/bUnitsWrapX, bUnitsWrapY of the traits). The map stays disconnected (m_bWrapX, m_bWrapY), so the
+// areas and the distances end at the edge for everyone, the player with the trait too. These cross it for that player: the
+// paths of the units (the path finders of the units are given connected edges in CvMap::setup, and pathValid stops the units
+// of the other players there), the attacks (CvSelectionGroup::groupAttack, groupAmphibMove), the sight of the units
+// (CvPlot::changeAdjacentSight), the city plots and the culture of the cities (plotCityForUnits, plotXYForUnits), the trade
+// network (CvPlot::updatePlotGroup, plotGroupValid) and the screen of the active player (CvMap::isWrapX, isWrapY, plot, which
+// only the exe uses)
 
 bool CvMap::isUnitsWrapX(PlayerTypes ePlayer) const
 {
@@ -397,15 +399,24 @@ void CvMap::updateAnyUnitsWrap()
 }
 
 // The players whose units cross the edges, from the traits of the living players. Called by updateTraitWrap. The sight is taken
-// away before the change and given again after it, as in setWrap
+// away before the change and given again after it, and the cities of these players whose city plots or culture range reach an
+// edge count them again, as in setWrap
 void CvMap::updateUnitsWrap()
 {
 	bool abNewWrapX[MAX_PLAYERS];
 	bool abNewWrapY[MAX_PLAYERS];
+	std::vector<CvCity*> apEdgeCities;
+	std::vector<CvCity*> apCultureCities;
+	std::vector<CvPlot*> apOldCulturePlots;	// the culture ranges of apCultureCities before the change
+	std::vector<int> aiOldCultureRanges;
+	std::vector<PlayerTypes> aeOldCultureOwners;
+	CvCity* pLoopCity;
 	bool bOldViewX = isWrapX();
 	bool bOldViewY = isWrapY();
 	bool bChanged = false;
-	int iI;
+	bool bChangeX;
+	bool bChangeY;
+	int iI, iLoop;
 
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
 	{
@@ -428,6 +439,30 @@ void CvMap::updateUnitsWrap()
 
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
 	{
+		bChangeX = (!isWrapXINLINE() && abNewWrapX[iI] != m_abUnitsWrapX[iI]);
+		bChangeY = (!isWrapYINLINE() && abNewWrapY[iI] != m_abUnitsWrapY[iI]);
+
+		if (bChangeX || bChangeY)
+		{
+			for (pLoopCity = GET_PLAYER((PlayerTypes)iI).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER((PlayerTypes)iI).nextCity(&iLoop))
+			{
+				if (isCityAtChangingEdge(pLoopCity, pLoopCity->getPlotRadius(), bChangeX, bChangeY))
+				{
+					pLoopCity->beginMapWrapChange();
+					apEdgeCities.push_back(pLoopCity);
+				}
+
+				if (isCityAtChangingEdge(pLoopCity, pLoopCity->getCultureRange(), bChangeX, bChangeY))
+				{
+					addCultureRangePlots(pLoopCity, apOldCulturePlots, aiOldCultureRanges, aeOldCultureOwners);
+					apCultureCities.push_back(pLoopCity);
+				}
+			}
+		}
+	}
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
 		m_abUnitsWrapX[iI] = abNewWrapX[iI];
 		m_abUnitsWrapY[iI] = abNewWrapY[iI];
 	}
@@ -435,6 +470,33 @@ void CvMap::updateUnitsWrap()
 	setup();	// the path finders
 
 	updateSight(true);	// and the plot groups
+
+	for (iI = 0; iI < (int)apCultureCities.size(); iI++)
+	{
+		apCultureCities[iI]->changeCultureRangeCitiesAround(apCultureCities[iI]->plot(), 1);
+	}
+
+	for (iI = 0; iI < (int)apOldCulturePlots.size(); iI++)
+	{
+		apOldCulturePlots[iI]->changeCultureRangeCities(aeOldCultureOwners[iI], aiOldCultureRanges[iI], -1, false);
+	}
+
+	updateWorkingCity();
+
+	for (iI = 0; iI < (int)apEdgeCities.size(); iI++)
+	{
+		apEdgeCities[iI]->endMapWrapChange();
+	}
+
+	for (iI = 0; iI < numPlotsINLINE(); iI++)
+	{
+		plotByIndexINLINE(iI)->updatePotentialCityWork();
+	}
+
+	if (!apCultureCities.empty())
+	{
+		GC.getGameINLINE().updatePlotGroups();	// the owners the culture ranges changed
+	}
 
 	if (isWrapX() != bOldViewX || isWrapY() != bOldViewY)
 	{
@@ -549,6 +611,167 @@ CvPlot* CvMap::plotAcrossEdge(PlayerTypes ePlayer, int iX, int iY) const
 	iMapY = coordRange(iY, getGridHeightINLINE(), isWrapYINLINE() || isUnitsWrapY(ePlayer));
 
 	return (isPlotINLINE(iMapX, iMapY) ? &(m_pMapPlots[plotNumINLINE(iMapX, iMapY)]) : NULL);
+}
+
+
+// The city plots and the culture across the edges (added by Trait Workshop; see CvMap.h)
+bool CvMap::isUnitsWrap(PlayerTypes ePlayer) const
+{
+	return (isUnitsWrapX(ePlayer) || isUnitsWrapY(ePlayer));
+}
+
+CvPlot* CvMap::plotXYForUnits(PlayerTypes ePlayer, int iX, int iY, int iDX, int iDY) const
+{
+	return plotForUnitsINLINE(ePlayer, iX + iDX, iY + iDY);
+}
+
+CvPlot* CvMap::plotCityForUnits(PlayerTypes ePlayer, int iX, int iY, int iIndex) const
+{
+	return plotForUnitsINLINE(ePlayer, iX + GC.getCityPlotX()[iIndex], iY + GC.getCityPlotY()[iIndex]);
+}
+
+CvPlot* CvMap::plotCityForAnyUnits(int iX, int iY, int iIndex) const
+{
+	int iPlotX = iX + GC.getCityPlotX()[iIndex];
+	int iPlotY = iY + GC.getCityPlotY()[iIndex];
+	CvPlot* pPlot = plotINLINE(iPlotX, iPlotY);
+
+	if (pPlot == NULL && (m_bAnyUnitsWrapX || m_bAnyUnitsWrapY))
+	{
+		pPlot = plotINLINE(coordRange(iPlotX, getGridWidthINLINE(), isWrapXINLINE() || m_bAnyUnitsWrapX), coordRange(iPlotY, getGridHeightINLINE(), isWrapYINLINE() || m_bAnyUnitsWrapY));
+	}
+
+	return pPlot;
+}
+
+// plotCityXY: the shorter way from a city to a plot across the edges its owner crosses
+void CvMap::wrapUnitsDifference(PlayerTypes ePlayer, int& iDX, int& iDY) const
+{
+	if (!isWrapXINLINE() && isUnitsWrapX(ePlayer))
+	{
+		iDX = wrapCoordDifference(iDX, getGridWidthINLINE(), true);
+	}
+	if (!isWrapYINLINE() && isUnitsWrapY(ePlayer))
+	{
+		iDY = wrapCoordDifference(iDY, getGridHeightINLINE(), true);
+	}
+}
+
+// For findAreasAcrossEdges: adds the area of one of the two plots when the area of the other is in aiAreas
+static bool joinAreasAcrossEdge(const CvPlot* pPlotA, const CvPlot* pPlotB, std::vector<int>& aiAreas)
+{
+	bool bHasA;
+	bool bHasB;
+
+	if (pPlotA == NULL || pPlotB == NULL || pPlotA->isWater() != pPlotB->isWater())	// as areaValid
+	{
+		return false;
+	}
+
+	bHasA = (std::find(aiAreas.begin(), aiAreas.end(), pPlotA->getArea()) != aiAreas.end());
+	bHasB = (std::find(aiAreas.begin(), aiAreas.end(), pPlotB->getArea()) != aiAreas.end());
+
+	if (bHasA == bHasB)
+	{
+		return false;
+	}
+
+	aiAreas.push_back(bHasA ? pPlotB->getArea() : pPlotA->getArea());
+	return true;
+}
+
+// iArea and the areas that touch it across the edges ePlayer crosses, directly or through other areas: on a connected map they
+// would be one area
+void CvMap::findAreasAcrossEdges(PlayerTypes ePlayer, int iArea, std::vector<int>& aiAreas) const
+{
+	bool bEdgeX = (!isWrapXINLINE() && isUnitsWrapX(ePlayer));
+	bool bEdgeY = (!isWrapYINLINE() && isUnitsWrapY(ePlayer));
+	bool bChanged;
+	int iStep;
+	int iI;
+
+	aiAreas.clear();
+	aiAreas.push_back(iArea);
+
+	if (!bEdgeX && !bEdgeY)
+	{
+		return;
+	}
+
+	do
+	{
+		bChanged = false;
+
+		for (iStep = -1; iStep <= 1; iStep++)
+		{
+			if (bEdgeX)
+			{
+				for (iI = 0; iI < getGridHeightINLINE(); iI++)
+				{
+					if (joinAreasAcrossEdge(plotINLINE(0, iI), plotForUnitsINLINE(ePlayer, -1, iI + iStep), aiAreas))
+					{
+						bChanged = true;
+					}
+				}
+			}
+			if (bEdgeY)
+			{
+				for (iI = 0; iI < getGridWidthINLINE(); iI++)
+				{
+					if (joinAreasAcrossEdge(plotINLINE(iI, 0), plotForUnitsINLINE(ePlayer, iI + iStep, -1), aiAreas))
+					{
+						bChanged = true;
+					}
+				}
+			}
+		}
+	} while (bChanged);
+}
+
+bool CvMap::isAreaAcrossEdges(PlayerTypes ePlayer, int iFromArea, int iToArea) const
+{
+	std::vector<int> aiAreas;
+
+	if (!isUnitsWrap(ePlayer))
+	{
+		return false;
+	}
+
+	findAreasAcrossEdges(ePlayer, iFromArea, aiAreas);
+
+	return (std::find(aiAreas.begin(), aiAreas.end(), iToArea) != aiAreas.end());
+}
+
+// isPotentialCityWorkForArea across the edges ePlayer crosses, for the culture of its cities there: a land plot of the area of
+// the city, or of an area joined to it across the edges, is within iRadius of this plot
+bool CvPlot::isPotentialCityWorkAcrossEdges(PlayerTypes ePlayer, int iArea, int iRadius) const
+{
+	CvMap& kMap = GC.getMapINLINE();
+	std::vector<int> aiAreas;
+	CvPlot* pLoopPlot;
+	int iI;
+
+	if (!kMap.isUnitsWrap(ePlayer))
+	{
+		return false;
+	}
+
+	kMap.findAreasAcrossEdges(ePlayer, iArea, aiAreas);
+
+	for (iI = 0; iI < calculateNumCityPlots(iRadius); iI++)
+	{
+		pLoopPlot = kMap.plotCityForUnits(ePlayer, getX_INLINE(), getY_INLINE(), iI);
+
+		if (pLoopPlot != NULL && (!pLoopPlot->isWater() || GC.getDefineINT("WATER_POTENTIAL_CITY_WORK_FOR_AREA")))
+		{
+			if (std::find(aiAreas.begin(), aiAreas.end(), pLoopPlot->getArea()) != aiAreas.end())
+			{
+				return true;
+			}
+		}
+	}
+
+	return false;
 }
 
 

@@ -197,7 +197,7 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 
 	for (iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
 	{
-		pAdjacentPlot = plotDirection(getX_INLINE(), getY_INLINE(), ((DirectionTypes)iI));
+		pAdjacentPlot = GC.getMapINLINE().plotXYForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), GC.getPlotDirectionX()[iI], GC.getPlotDirectionY()[iI]);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 
 		if (pAdjacentPlot != NULL)
 		{
@@ -1394,7 +1394,7 @@ CvPlot* CvCity::getCityIndexPlot(int iIndex) const
 		return NULL;
 	}
 
-	return plotCity(getX_INLINE(), getY_INLINE(), iIndex);
+	return GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iIndex);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 }
 
 
@@ -12054,11 +12054,11 @@ void CvCity::doPlotCulture(bool bUpdate, PlayerTypes ePlayer, int iCultureRate)
 
 					if (iCultureRange <= iRange)
 					{
-						pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+						pLoopPlot = GC.getMapINLINE().plotXYForUnits(ePlayer, getX_INLINE(), getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 
 						if (pLoopPlot != NULL)
 						{
-							if (pLoopPlot->isPotentialCityWorkForArea(area(), getPlotRadius())) // with the radius of this city (changed by Trait Workshop)
+							if (pLoopPlot->isPotentialCityWorkForArea(area(), getPlotRadius()) || pLoopPlot->isPotentialCityWorkAcrossEdges(ePlayer, area()->getID(), getPlotRadius())) // with the radius of this city, and across the edges (changed by Trait Workshop)
 							{
 								pLoopPlot->changeCulture(ePlayer, (((iRange - iCultureRange) * iFreeCultureRate) + iCultureRate + 1), (bUpdate || !(pLoopPlot->isOwned())));
 							}
@@ -14441,7 +14441,7 @@ PlayerTypes CvCity::getLiberationPlayer(bool bConquest) const
 
 		for (int iPlot = 0; iPlot < getNumCityPlots(); ++iPlot)
 		{
-			CvPlot* pLoopPlot = ::plotCity(getX_INLINE(), getY_INLINE(), iPlot);
+			CvPlot* pLoopPlot = getCityIndexPlot(iPlot);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 
 			if (NULL != pLoopPlot)
 			{

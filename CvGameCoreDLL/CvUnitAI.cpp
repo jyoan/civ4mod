@@ -816,7 +816,7 @@ bool CvUnitAI::AI_bestCityBuild(CvCity* pCity, CvPlot** ppBestPlot, BuildTypes* 
 	{
 		for (iI = 0; iI < pCity->getNumCityPlots(); iI++)
 		{
-			CvPlot* pLoopPlot = plotCity(pCity->getX_INLINE(), pCity->getY_INLINE(), iI);
+			CvPlot* pLoopPlot = GC.getMapINLINE().plotCityForUnits(pCity->getOwnerINLINE(), pCity->getX_INLINE(), pCity->getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 
 			if (pLoopPlot != NULL)
 			{
@@ -16727,6 +16727,11 @@ bool CvUnitAI::AI_plotValid(CvPlot* pPlot)
 		}
 		// Added by Trait Workshop: the water plots with a bMakesPassable improvement, and those where this worker can build one
 		else if (AI_isPassableWaterValid(pPlot))
+		{
+			return true;
+		}
+		// Added by Trait Workshop: the city plots across the edges (MapWrap/bUnitsWrapX of the traits), for the workers
+		else if (pPlot->isPlayerCityRadius(getOwnerINLINE()) && GC.getMapINLINE().isAreaAcrossEdges(getOwnerINLINE(), getArea(), pPlot->getArea()))
 		{
 			return true;
 		}

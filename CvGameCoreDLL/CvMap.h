@@ -227,6 +227,16 @@ public:
 	void adjustEdgeStep(int& iDX, int& iDY) const;
 	int getUnitsStepDistance(int iFromX, int iFromY, int iToX, int iToY) const;
 	CvPlot* plotAcrossEdge(PlayerTypes ePlayer, int iX, int iY) const;
+	// The city plots and the culture of a player with bUnitsWrapX, bUnitsWrapY cross the edges too (added by Trait Workshop). From a city
+	// to its plots: plotCityForUnits and plotXYForUnits with the player. From a plot to the cities around it: plotCityForAnyUnits (across
+	// the edges of any player), then CvCity::getCityPlotIndex of the city says whether the plot is one of its city plots
+	bool isUnitsWrap(PlayerTypes ePlayer) const;
+	CvPlot* plotXYForUnits(PlayerTypes ePlayer, int iX, int iY, int iDX, int iDY) const;
+	CvPlot* plotCityForUnits(PlayerTypes ePlayer, int iX, int iY, int iIndex) const;
+	CvPlot* plotCityForAnyUnits(int iX, int iY, int iIndex) const;
+	void wrapUnitsDifference(PlayerTypes ePlayer, int& iDX, int& iDY) const;
+	bool isAreaAcrossEdges(PlayerTypes ePlayer, int iFromArea, int iToArea) const;
+	void findAreasAcrossEdges(PlayerTypes ePlayer, int iArea, std::vector<int>& aiAreas) const;
 #ifdef _USRDLL
 	// The plot at iX, iY for the units of ePlayer (NO_PLAYER: plotINLINE)
 	inline CvPlot* plotForUnitsINLINE(PlayerTypes ePlayer, int iX, int iY) const
