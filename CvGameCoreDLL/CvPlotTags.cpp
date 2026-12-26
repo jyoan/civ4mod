@@ -363,7 +363,7 @@ bool CvPlot::isImprovementCultureRange(PlayerTypes ePlayer) const
 	{
 		for (iDY = -iMaxRange; iDY <= iMaxRange; iDY++)
 		{
-			pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			pLoopPlot = GC.getMapINLINE().plotXYForUnits(ePlayer, getX_INLINE(), getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 			if (pLoopPlot == NULL || pLoopPlot->getOwnerINLINE() != ePlayer)
 			{
 				continue;
@@ -372,7 +372,7 @@ bool CvPlot::isImprovementCultureRange(PlayerTypes ePlayer) const
 			eImprovement = pLoopPlot->getImprovementType();
 			if (eImprovement != NO_IMPROVEMENT && GC.getImprovementInfo(eImprovement).getCulture() > 0)
 			{
-				if (plotDistance(getX_INLINE(), getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()) <= std::max(0, GC.getImprovementInfo(eImprovement).getCultureRange()))
+				if (plotDistance(0, 0, iDX, iDY) <= std::max(0, GC.getImprovementInfo(eImprovement).getCultureRange()))	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 				{
 					return true;
 				}
@@ -413,8 +413,8 @@ void CvPlot::doImprovementCulture()
 	{
 		for (iDY = -iRange; iDY <= iRange; iDY++)
 		{
-			pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
-			if (pLoopPlot != NULL && plotDistance(getX_INLINE(), getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()) <= iRange)
+			pLoopPlot = GC.getMapINLINE().plotXYForUnits(eOwner, getX_INLINE(), getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+			if (pLoopPlot != NULL && plotDistance(0, 0, iDX, iDY) <= iRange)	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 			{
 				pLoopPlot->changeCulture(eOwner, iCulture, true);
 			}
@@ -829,14 +829,14 @@ ImprovementLimitTypes CvPlot::getImprovementLimit(ImprovementTypes eImprovement,
 	{
 		for (iI = 0; iI < NUM_MAX_CITY_PLOTS; iI++)
 		{
-			pLoopPlot = plotCity(getX_INLINE(), getY_INLINE(), iI);
+			pLoopPlot = GC.getMapINLINE().plotCityForAnyUnits(getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 			if (pLoopPlot == NULL)
 			{
 				continue;
 			}
 
 			pLoopCity = pLoopPlot->getPlotCity();
-			if (pLoopCity == NULL || pLoopCity->getOwnerINLINE() != ePlayer || iI >= pLoopCity->getNumCityPlots())
+			if (pLoopCity == NULL || pLoopCity->getOwnerINLINE() != ePlayer || iI >= pLoopCity->getNumCityPlots() || pLoopCity->getCityPlotIndex(this) == -1)
 			{
 				continue;
 			}

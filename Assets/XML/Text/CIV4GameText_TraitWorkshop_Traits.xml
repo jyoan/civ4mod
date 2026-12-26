@@ -4180,21 +4180,21 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_MAP_UNITS_WRAP_X</Tag>
-		<English>[ICON_BULLET]Your units, and only yours, move and attack across the east and west edges of the map (borders and city tiles still end there)</English>
-		<French>[ICON_BULLET]Your units, and only yours, move and attack across the east and west edges of the map (borders and city tiles still end there)</French>
-		<German>[ICON_BULLET]Your units, and only yours, move and attack across the east and west edges of the map (borders and city tiles still end there)</German>
-		<Italian>[ICON_BULLET]Your units, and only yours, move and attack across the east and west edges of the map (borders and city tiles still end there)</Italian>
-		<Spanish>[ICON_BULLET]Your units, and only yours, move and attack across the east and west edges of the map (borders and city tiles still end there)</Spanish>
-		<Japanese>[ICON_BULLET]&#33258;&#20998;&#12398;&#12518;&#12491;&#12483;&#12488;&#12384;&#12369;&#12364;&#12289;&#12510;&#12483;&#12503;&#12398;&#26481;&#35199;&#12398;&#31471;&#12434;&#36234;&#12360;&#12390;&#31227;&#21205;&#12539;&#25915;&#25731;&#12391;&#12365;&#12427;&#65288;&#22269;&#22659;&#12392;&#37117;&#24066;&#22287;&#12399;&#36234;&#12360;&#12394;&#12356;&#65289;</Japanese>
+		<English>[ICON_BULLET]Your units, borders, city tiles and trade network, and only yours, cross the east and west edges of the map</English>
+		<French>[ICON_BULLET]Your units, borders, city tiles and trade network, and only yours, cross the east and west edges of the map</French>
+		<German>[ICON_BULLET]Your units, borders, city tiles and trade network, and only yours, cross the east and west edges of the map</German>
+		<Italian>[ICON_BULLET]Your units, borders, city tiles and trade network, and only yours, cross the east and west edges of the map</Italian>
+		<Spanish>[ICON_BULLET]Your units, borders, city tiles and trade network, and only yours, cross the east and west edges of the map</Spanish>
+		<Japanese>[ICON_BULLET]&#33258;&#20998;&#12398;&#12518;&#12491;&#12483;&#12488;&#12539;&#22269;&#22659;&#12539;&#37117;&#24066;&#22287;&#12539;&#20132;&#26131;&#32178;&#12384;&#12369;&#12364;&#12289;&#12510;&#12483;&#12503;&#12398;&#26481;&#35199;&#12398;&#31471;&#12434;&#36234;&#12360;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_MAP_UNITS_WRAP_Y</Tag>
-		<English>[ICON_BULLET]Your units, and only yours, move and attack across the north and south edges of the map (borders and city tiles still end there)</English>
-		<French>[ICON_BULLET]Your units, and only yours, move and attack across the north and south edges of the map (borders and city tiles still end there)</French>
-		<German>[ICON_BULLET]Your units, and only yours, move and attack across the north and south edges of the map (borders and city tiles still end there)</German>
-		<Italian>[ICON_BULLET]Your units, and only yours, move and attack across the north and south edges of the map (borders and city tiles still end there)</Italian>
-		<Spanish>[ICON_BULLET]Your units, and only yours, move and attack across the north and south edges of the map (borders and city tiles still end there)</Spanish>
-		<Japanese>[ICON_BULLET]&#33258;&#20998;&#12398;&#12518;&#12491;&#12483;&#12488;&#12384;&#12369;&#12364;&#12289;&#12510;&#12483;&#12503;&#12398;&#21335;&#21271;&#12398;&#31471;&#12434;&#36234;&#12360;&#12390;&#31227;&#21205;&#12539;&#25915;&#25731;&#12391;&#12365;&#12427;&#65288;&#22269;&#22659;&#12392;&#37117;&#24066;&#22287;&#12399;&#36234;&#12360;&#12394;&#12356;&#65289;</Japanese>
+		<English>[ICON_BULLET]Your units, borders, city tiles and trade network, and only yours, cross the north and south edges of the map</English>
+		<French>[ICON_BULLET]Your units, borders, city tiles and trade network, and only yours, cross the north and south edges of the map</French>
+		<German>[ICON_BULLET]Your units, borders, city tiles and trade network, and only yours, cross the north and south edges of the map</German>
+		<Italian>[ICON_BULLET]Your units, borders, city tiles and trade network, and only yours, cross the north and south edges of the map</Italian>
+		<Spanish>[ICON_BULLET]Your units, borders, city tiles and trade network, and only yours, cross the north and south edges of the map</Spanish>
+		<Japanese>[ICON_BULLET]&#33258;&#20998;&#12398;&#12518;&#12491;&#12483;&#12488;&#12539;&#22269;&#22659;&#12539;&#37117;&#24066;&#22287;&#12539;&#20132;&#26131;&#32178;&#12384;&#12369;&#12364;&#12289;&#12510;&#12483;&#12503;&#12398;&#21335;&#21271;&#12398;&#31471;&#12434;&#36234;&#12360;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_ICE_MELTED</Tag>

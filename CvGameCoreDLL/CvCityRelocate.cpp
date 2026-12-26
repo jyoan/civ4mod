@@ -135,7 +135,7 @@ void CvCity::changeCultureRangeCitiesAround(const CvPlot* pCenter, int iChange)
 
 			if (iCultureRange <= m_iCultureRange)
 			{
-				pLoopPlot = plotXY(pCenter->getX_INLINE(), pCenter->getY_INLINE(), iDX, iDY);
+				pLoopPlot = GC.getMapINLINE().plotXYForUnits(getOwnerINLINE(), pCenter->getX_INLINE(), pCenter->getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 
 				if (pLoopPlot != NULL)
 				{
@@ -177,7 +177,7 @@ void CvCity::showRelocateColoredPlots() const
 	color.a = 1.0f;
 	for (iI = 0; iI < getNumCityPlots(); iI++)
 	{
-		pLoopPlot = plotCity(pNewPlot->getX_INLINE(), pNewPlot->getY_INLINE(), iI);
+		pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), pNewPlot->getX_INLINE(), pNewPlot->getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 
 		if (pLoopPlot != NULL)
 		{
@@ -425,7 +425,7 @@ bool CvCity::relocate(DirectionTypes eDirection)
 
 	for (iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
 	{
-		pLoopPlot = plotDirection(getX_INLINE(), getY_INLINE(), ((DirectionTypes)iI));
+		pLoopPlot = GC.getMapINLINE().plotXYForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), GC.getPlotDirectionX()[iI], GC.getPlotDirectionY()[iI]);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 
 		if (pLoopPlot != NULL)
 		{
@@ -582,7 +582,7 @@ int CvCityAI::AI_relocateSiteValue(const CvPlot* pCenter) const
 
 	for (iI = 1; iI < getNumCityPlots(); iI++)
 	{
-		pLoopPlot = plotCity(pCenter->getX_INLINE(), pCenter->getY_INLINE(), iI);
+		pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), pCenter->getX_INLINE(), pCenter->getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 
 		if (pLoopPlot == NULL)
 		{
@@ -770,7 +770,7 @@ int CvCityAI::AI_relocateBonusValue(const CvPlot* pCenter) const
 
 	for (iI = 1; iI < getNumCityPlots(); iI++)
 	{
-		pLoopPlot = plotCity(pCenter->getX_INLINE(), pCenter->getY_INLINE(), iI);
+		pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), pCenter->getX_INLINE(), pCenter->getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 
 		if ((pLoopPlot == NULL) || !pLoopPlot->isRevealed(getTeam(), false))
 		{
@@ -898,7 +898,7 @@ bool CvCityAI::AI_chooseRelocateProject()
 		{
 			for (iDY = -iSearchRange; iDY <= iSearchRange; iDY++)
 			{
-				pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+				pLoopPlot = GC.getMapINLINE().plotXYForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
 
 				if ((pLoopPlot == NULL) || !pLoopPlot->isRevealed(getTeam(), false) || (getCityPlotIndex(pLoopPlot) != -1))
 				{

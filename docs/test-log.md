@@ -408,3 +408,4 @@
 - 2026-12-26: civ-design のマウイ（`LEADER_MAUI`・`TRAIT_FISHHOOK_OF_MAUI`: `SeaCities` と `addCityBonuses`）の挙動を確認（ユーザーの確認）
 - 2026-12-26: civ-design のアステカの開始位置の湖（`addStartLakes`）と、ペディアの文明ページの開始位置の好みを確認（ユーザーの確認）
 - 2026-12-26: civ-design のウィリアム3世の借金（`TRAIT_BANK_OF_ENGLAND` の `iDebtTurns`）を確認（ユーザーの確認）
+- 2026-12-26: `MapWrap/bUnitsWrapX`・`bUnitsWrapY`（`TRAIT_TEST_EDGE`・`CIVIC_TEST_EDGE`、シナリオ `Claude_Test_Edge`）で、自分の国境・都市圏・交易網が地図の端を越えることを確認（ユーザーの確認）。東西の継ぎ目の国境の線が消え、都市圏で継ぎ目の向こうに市民を置け、道でつながる都市どうしに交易路ができ、国境が北端を越える。社会制度を戻すと端で切れる。社会制度の画面の、9 件以上ある区分のスクロールも確認（`CvCivicsScreen.py`）。

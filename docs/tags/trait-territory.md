@@ -428,18 +428,22 @@
 ## `TraitInfo/MapWrap` の `bUnitsWrapX`・`bUnitsWrapY`
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-25（ゲーム内は未確認）。`<MapWrap>` の子。この志向を持つプレイヤーの**ユニットだけ**が、つながっていない東西の端（`bUnitsWrapX`）・南北の端（`bUnitsWrapY`）を越える。始めからつながっている端には何も足さない（普通の円筒の地図では、効くのは `bUnitsWrapY` だけ）。`bWrapX`・`bWrapY` と違い、ほかのプレイヤーには効かない。
-- **越えるもの**: 移動と経路、端をまたぐ攻撃・上陸、ユニットの視界、このプレイヤーの画面のスクロールと継ぎ目の地形。
-- **越えないもの**（このプレイヤーも）: 都市圏の市民、文化圏と国境、都市の視界、交易網、維持費などの距離、大陸と海の区分、航空ユニットの航続距離、端をまたぐ川・囲み・向きの効果。ほかのプレイヤーのユニットは、端をまたいで動くことも攻撃し返すこともできない。
+- 2026-12-25（国境・都市圏・交易網は 2026-12-26。この 3 つはゲーム内で確認）。`<MapWrap>` の子。この志向を持つプレイヤーの**ユニット・都市圏・国境・交易網だけ**が、つながっていない東西の端（`bUnitsWrapX`）・南北の端（`bUnitsWrapY`）を越える。始めからつながっている端には何も足さない（普通の円筒の地図では、効くのは `bUnitsWrapY` だけ）。`bWrapX`・`bWrapY` と違い、ほかのプレイヤーには効かない。
+- **越えるもの**: 移動と経路、端をまたぐ攻撃・上陸、ユニットの視界、このプレイヤーの画面のスクロールと継ぎ目の地形。このプレイヤーの都市の**都市圏**（市民の配置、産出、資源のないタイルと同じ扱いの衛生・幸福、都市圏の数）と**文化圏**（国境。`iCulture` の施設の文化も）。端の向こうの都市圏のすぐそばには、自分の都市を作れない。このプレイヤーの**交易網**（道路・鉄道・沿岸と海）。端の向こうの資源がつながり、都市どうしの交易路ができる。
+- **越えないもの**（このプレイヤーも）: 川による交易のつながり、都市の視界、維持費などの距離、大陸と海の区分、航空ユニットの航続距離、端をまたぐ川・囲み・向きの効果。ほかのプレイヤーのユニット・都市圏・文化圏・交易網は、端をまたがない。交易の利益の距離は端を越えずに数える（端の向こうの隣の都市も遠い都市の扱い）。ほかの文明の交易網は端を越えないので、端の向こうでしかつながらない相手とは、資源の取引や交易路が片方だけになることがある（未確認）。
 - 仕組み（`CvMapWrap.cpp`）: 地図のデータ（`m_bWrapX`・`m_bWrapY`）は切れたままにし、次の場所だけが端の向こうを見る。
   - `CvMap::updateUnitsWrap`: 生きているプレイヤーの志向から、端を越えるプレイヤーの一覧（`m_abUnitsWrapX`・`m_abUnitsWrapY`）を作り直す。`updateTraitWrap` が呼ぶ（志向の増減、滅亡・復活、ゲームの開始時）。変わるときは、視界をいったん全部外して戻す。一覧はセーブに保存する（`CvMap` のブロックの `uiFlag` 3）。視界の数を、そのときの一覧で数えてあるため。
   - 経路: ユニットの経路探索（`getPathFinder`・`getInterfacePathFinder`）だけに、つながった端を渡す（`CvMap::setup`。1 人でも持っていれば）。持たないプレイヤーの端の 1 歩は `pathValid` で止める（`isEdgeStepBlocked`）。`pathHeuristic` は `getUnitsStepDistance`。
   - 隣かどうか: `CvSelectionGroup::groupAttack`・`groupAmphibMove` は `isUnitsEdgeStep` も見る。向きは `estimateDirection`（`adjustEdgeStep`）。
   - 視界: `CvPlot::changeAdjacentSight` と `canSeeDisplacementPlot` が、ユニットの持ち主の `plotForUnitsINLINE` でタイルを引く。
+  - 都市圏と文化圏: 都市からタイルを引くとき（`CvCity::getCityIndexPlot`、文化を広げる `doPlotCulture` など）は、都市の持ち主の `plotCityForUnits`・`plotXYForUnits`。タイルから周りの都市を探すとき（`CvPlot::calculateCulturalOwner` など）は `plotCityForAnyUnits` で探してから、`CvCity::getCityPlotIndex`（`plotCityXY` が持ち主の端を越えて数える）で都市圏かどうかを確かめる。**都市のマスを引く新しいコードは、`plotCity` ではなく `getCityIndexPlot` を使う**。
+  - 交易網: `CvPlot::updatePlotGroup` は隣のタイルを持ち主の端の向こうまで見る。交易網の経路探索（`getPlotGroupFinder`）にもつながった端を渡し、持たないプレイヤーは `plotGroupValid` で止める。切り替わるときは `updateSight` の中の `updatePlotGroups` が作り直す。
+  - 大陸の区分: 地図の区分は端で切れたままなので、端をまたいで接する区分は同じとみなす（`findAreasAcrossEdges`）。文化が届くかどうか（`isPotentialCityWorkAcrossEdges`）、都市を作れる距離、自分の都市圏のタイルへ行く労働者（`AI_plotValid`・`pathDestValid`）で使う。
+  - 志向の増減で切り替わるときは、端に届く都市の市民と都市圏の数、文化圏の数を付け直す（`updateUnitsWrap`。`setWrap` と同じ形）。新しく越えた先のタイルは、ターンの終わりに都市が文化を広げたときに国境に入る。国境の線は地形と一緒に描き直す（`CultureBorders_DIRTY_BIT`）。
   - 画面: exe が呼ぶ `CvMap::isWrapX`・`isWrapY`・`isWrap`・`plot`・`pointToPlot` は、見ているプレイヤー（`getActivePlayer`）が越える端をつながっていると答える。**DLL の中のコードは `isWrapXINLINE`・`plotINLINE` などを使う**（INLINE でない方は人ごとに答えが違うので、ゲーム状態に使うと OOS になる）。見ているプレイヤーが変わるとき（`CvGame::setActivePlayer`）は `updateViewWrap` が地形を描き直す。
   - 端がつながっていない画面では、端をまたいだユニットは滑らずに移る（`isEdgeStepOffView`）。AI が端をまたいで攻撃する戦闘は、アニメーションを出さない（`CvUnit::isCombatVisible`）。
 - 氷: 円筒の地図の北端と南端の海は、地図スクリプトがすべて氷にする。船が越えるには、氷に入れる昇進（`PromotionInfo/Movement/ImpassablePlotPassages`）を `FreePromotionSets` で配る。`bMeltIce` は `bWrapX`・`bWrapY` にだけ効く。
-- AI: 船は、経路が端を越える目標も選ぶ。陸のユニットは、端の向こうを別の大陸とみなして目標にしない（`pathDestValid`）。ほかの文明の AI は、端の向こうの敵を近くの危険に数えない。
+- AI: 船は、経路が端を越える目標も選ぶ。陸のユニットは、自分の都市圏のタイル（労働者の改善）のほかは、端の向こうを別の大陸とみなして目標にしないことが多い。ほかの文明の AI は、端の向こうの敵を近くの危険に数えない。
 - 説明文: `TXT_KEY_TRAIT_MAP_UNITS_WRAP_X`・`TXT_KEY_TRAIT_MAP_UNITS_WRAP_Y`。
 - Python は公開していない（`CyMap.isWrapX()`・`isWrapY()` は地図のつながりを答え、このタグでは変わらない）
 
