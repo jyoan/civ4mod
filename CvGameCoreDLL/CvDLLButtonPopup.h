@@ -65,9 +65,8 @@ private:
 	bool launchEventPopup(CvPopup* pPopup, CvPopupInfo &info);
 	bool launchFreeColonyPopup(CvPopup* pPopup, CvPopupInfo &info);
 	// SplitEmpire of the traits (added by Trait Workshop, CvSplitEmpire.cpp)
-	void addSplitCityButton(CvPopup* pPopup, PlayerTypes ePlayer);
-	bool launchSplitCityPopup(CvPopup* pPopup, CvPopupInfo &info, PlayerTypes ePlayer);
-	bool clickSplitCity(int iButton, CvPopupInfo &info);
+	void addSplitCityButtons(CvPopup* pPopup, PlayerTypes ePlayer);
+	bool clickSplitCity(int iButton);
 	bool launchLaunchPopup(CvPopup* pPopup, CvPopupInfo &info);
 	bool launchFoundReligionPopup(CvPopup* pPopup, CvPopupInfo &info);
 };
