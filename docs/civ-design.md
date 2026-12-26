@@ -38,7 +38,7 @@
 | `bInlandCanals`（2026-11-28 から中立地帯・他国の領土の要塞も） | メフメド２世 |
 | `Water/LakeYieldChanges`、`Abilities/bWaterWork`、施設の `bRequiresLake`・`bMakesPassable`（湖の上） | イツコアトル |
 | 文明の `iStartBiasLake`（開始位置の湖の好み） | アステカ |
-| `MapWrap/bUnitsWrapX`・`bUnitsWrapY`（自分のユニットだけが地図の端を越える） | ジウスドラ |
+| `MapWrap/bUnitsWrapX`・`bUnitsWrapY`（自分のユニット・国境・都市圏・交易網だけが地図の端を越える） | ジウスドラ |
 | `Enslavement/iChance` の昇進 | モンテスマ |
 | `GoldenAge/iAnarchyPercent`、昇進の `ConditionalCombat/iAnarchy` | フランス |
 | `Movement/bRiverNavigation`・`Movement/bFreeEmbark` の昇進 | ヴァイキング |
@@ -275,7 +275,7 @@
 | フリードリッヒ | ブランデンブルクの奇跡（短縮名「奇跡」。2026-11-28）: 軍事力が自分より上の文明との戦闘力 +20% | `FreePromotionSets`（`bFreePromotionAllUnitCombats`）で昇進 `PROMOTION_BRANDENBURG_MIRACLE`（`ConditionalCombat/iStrongerEnemy`） | 実装済み、ゲームで確認済み `TRAIT_BRANDENBURG_MIRACLE` |
 | イザベル | レコンキスタ: 異教徒との戦闘力 +25%、国教の広まった都市への攻撃 +25% | 昇進の `ConditionalCombat/iOtherReligion`・`ConditionalCombat/iStateReligionCityAttack` | 実装済み `TRAIT_RECONQUISTA` |
 | ギルガメッシュ | ウルクの城壁: 城壁と城が陳腐化しない。城壁・城に幸福 +1 ずつ（2026-11-29）。都市の文化による防御と建造物の防御を合計する（2026-11-30 に王建から移した） | `NoObsolescence/BuildingClasses`、`BuildingHappinessChanges`、`bStackCityDefense` | 実装済み `TRAIT_WALLS_OF_URUK` |
-| ジウスドラ（シュメールの 2 人目。2026-12-25 に追加） | ディルムンの岸（短縮名「彼岸」）: 自分のユニットだけが、地図の端を越えて移動・攻撃する（普通の地図では南北の端）。艦船に無料の昇進「死の水の渡し」（氷に入れる） | `MapWrap/bUnitsWrapX`・`bUnitsWrapY`、`FreePromotionSets`、昇進の `Movement/ImpassablePlotPassages` | 実装済み、ゲームで未確認 `TRAIT_SHORE_OF_DILMUN` |
+| ジウスドラ（シュメールの 2 人目。2026-12-25 に追加） | ディルムンの岸（短縮名「彼岸」）: 自分のユニット・国境・都市圏・交易網だけが、地図の端を越える（普通の地図では南北の端）。艦船に無料の昇進「死の水の渡し」（氷に入れる） | `MapWrap/bUnitsWrapX`・`bUnitsWrapY`、`FreePromotionSets`、昇進の `Movement/ImpassablePlotPassages` | 実装済み。国境・都市圏・交易網は 2026-12-26 にシナリオで確認、ほかは未確認 `TRAIT_SHORE_OF_DILMUN` |
 | ザラ・ヤコブ | 信仰の王: 新しい都市に国教が広まる。ほかの文明が宗教を創始すると、首都にその宗教が広まる（さかのぼらない。2026-11-28） | `bNewCityStateReligion`、`bOtherReligionsToCapital` | 実装済み `TRAIT_KING_OF_FAITH` |
 | チンギス・ハーン（2026-12-25） | 草原の統一: 陸上の戦闘ユニット（斥候も）は、蛮族との戦闘力 +25%、倒した蛮族（動物は除く）を 50% で配下にする。封建制度を得ると、宣戦の前でも AI の文明に降伏を求められる（2026-12-25 に、ほかの文明のユニットの 15% の捕獲と入れ替えた）。騎乗を得ると蛮族の視界を共有する（蛮族のユニット・動物・都市が見ているタイルが見える。2026-11-19 から） | `FreePromotionSets`（`DOMAIN_LAND` の全兵科に `PROMOTION_STEPPE_UNITY`。`ConditionalCombat/iBarbarian` 25、`CombatSpoils/iBarbarianCapturePercent` 50）、`Submission/bBeforeWar` 1、`ConditionalFreeTraits` の `PrereqTech`（`TECH_HORSEBACK_RIDING`）で `TRAIT_STEPPE_UNITY_VISION`（`Barbarian/bVision`） | 実装済み、ゲームで未確認 `TRAIT_STEPPE_UNITY` |
 | チンギス・ハーン（2026-12-24 まで） | 草原の統一: 蛮族と平和。騎乗を得ると蛮族の視界を共有する（蛮族のユニット・動物・都市が見ているタイルが見える。2026-11-19 に追加。視界は強力なので騎乗を条件にした）。ゲーム開始時にゲーム全体を破壊的な蛮族にする（2026-11-29。AI のチンギスでも。「蛮族なし」が有効なら何もしない） | `Barbarian/bAlly`、`ConditionalFreeTraits` の `PrereqTech`（`TECH_HORSEBACK_RIDING`）で `TRAIT_STEPPE_UNITY_VISION`（`Barbarian/bVision`）、`PyOnGameStart` の `forceGameOption(pPlayer, eTrait, 'GAMEOPTION_RAGING_BARBARIANS')`。Help `TXT_KEY_TRAIT_STEPPE_UNITY_HELP` | 実装済み `TRAIT_STEPPE_UNITY` |
@@ -1294,6 +1294,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 #### ジウスドラとディルムンの岸（2026-12-25 に決定）
 
 - ユーザーの案（地図の端をつなぐ、神話的な古代の指導者。持ち主だけが行き来できる）から。方法を決めた経緯は `docs/v2-ideas.md` の「地図の端をつなぐ指導者」、タグの仕様は `docs/tags/trait-territory.md`
+- 国境・都市圏・交易網も端を越える（2026-12-26、ユーザーの指示。それまではユニットだけだった）
 - 能力は 2 つだけ（ユーザーの決定）: 世界の果て（ユニットが端を越える）と、死の水の渡し（艦船が氷に入れる）。案にあった「新しい都市の人口 +1」と「首都からの距離による維持費 -50%」は入れない
 - 端をまたぐ攻撃は許す。氷に入れるのは艦船だけで、陸のユニットは入れない（古代から歩いて極を越えられると強すぎるため）
 - 普通の地図は東西が始めから全員につながっているので、志向が足すのは南北だけ。平らな地図では東西も
