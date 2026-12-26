@@ -418,3 +418,4 @@
 - 2026-12-26: `bOverseasByLandmass`（`TRAIT_TEST`。群島で、沿岸でつながる別の島を見つけると海外の報酬の諜報が出る）を確認（ユーザーの確認）。
 - 2026-12-26: civ-design で、ポルトガルの大航海時代が群島マップで別の島を海外に数えること（`bOverseasByLandmass`）を確認（ユーザーの確認）。
 - 2026-12-26: civ-design で、五賢帝の世代交代、長城の絵（`ModularLoading = 1`）、ミノスの迷宮を確認（ユーザーの確認）。
+- 2026-12-26: `FoodSharing/iDeliveryBonus`（`TRAIT_TEST_FOOD_SHARING`。届く食料が増える）を確認（ユーザーの確認）。

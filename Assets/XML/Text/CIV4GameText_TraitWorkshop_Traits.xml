@@ -4323,6 +4323,15 @@
 		<Japanese>[ICON_BULLET]&#27425;&#12398;&#24066;&#27665;&#12364;&#24594;&#12427;&#37117;&#24066;&#12363;&#12425;&#12399;%d1%%&#12434;&#36865;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_FOOD_SHARING_BONUS</Tag>
+		<English>[ICON_BULLET]The food that reaches the other cities is %d1% more</English>
+		<French>[ICON_BULLET]The food that reaches the other cities is %d1% more</French>
+		<German>[ICON_BULLET]The food that reaches the other cities is %d1% more</German>
+		<Italian>[ICON_BULLET]The food that reaches the other cities is %d1% more</Italian>
+		<Spanish>[ICON_BULLET]The food that reaches the other cities is %d1% more</Spanish>
+		<Japanese>[ICON_BULLET]&#12411;&#12363;&#12398;&#37117;&#24066;&#12395;&#23626;&#12367;&#39135;&#26009;&#12399; %d1% &#22679;&#12360;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PEACE_TRIBUTE</Tag>
 		<English>[ICON_BULLET]Peace after a war that goes in your favor: the enemy pays a tribute, and %d1 population of its biggest city moves to your capital</English>
 		<French>[ICON_BULLET]Peace after a war that goes in your favor: the enemy pays a tribute, and %d1 population of its biggest city moves to your capital</French>

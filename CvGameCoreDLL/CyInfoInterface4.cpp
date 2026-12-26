@@ -211,6 +211,7 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("getFoodKept", &CvTraitInfo::getFoodKept, "int ()")
 		.def("getFoodSharingPercent", &CvTraitInfo::getFoodSharingPercent, "int () - FoodSharing/iPercent (added by Trait Workshop)")
 		.def("getFoodSharingCappedPercent", &CvTraitInfo::getFoodSharingCappedPercent, "int () - FoodSharing/iCappedPercent (added by Trait Workshop)")
+		.def("getFoodSharingDeliveryBonus", &CvTraitInfo::getFoodSharingDeliveryBonus, "int () - FoodSharing/iDeliveryBonus (added by Trait Workshop)")
 		.def("isNoUnhealthyPopulation", &CvTraitInfo::isNoUnhealthyPopulation, "bool ()")
 		.def("isBuildingOnlyHealthy", &CvTraitInfo::isBuildingOnlyHealthy, "bool ()")
 		.def("isOneCityChallenge", &CvTraitInfo::isOneCityChallenge, "bool ()")

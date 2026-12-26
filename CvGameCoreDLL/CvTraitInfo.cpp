@@ -353,6 +353,7 @@ m_iHappyPerMilitaryUnit(0),
 m_iFoodKept(0),
 m_iFoodSharingPercent(0),
 m_iFoodSharingCappedPercent(0),
+m_iFoodSharingDeliveryBonus(0),
 m_bNoUnhealthyPopulation(false),
 m_bBuildingOnlyHealthy(false),
 m_iCoastalTradeRoutes(0),
@@ -3543,6 +3544,12 @@ int CvTraitInfo::getFoodSharingCappedPercent() const
 	return m_iFoodSharingCappedPercent;
 }
 
+// iDeliveryBonus (added by Trait Workshop): the food that goes to the other cities arrives that much % bigger
+int CvTraitInfo::getFoodSharingDeliveryBonus() const
+{
+	return m_iFoodSharingDeliveryBonus;
+}
+
 // bNoUnhealthyPopulation (added by Trait Workshop): as the civics, no unhealthiness from the population (CvPlayer::processTrait)
 bool CvTraitInfo::isNoUnhealthyPopulation() const
 {
@@ -6039,6 +6046,7 @@ void CvTraitInfo::readCounterpartValues(CvXMLLoadUtility* pXML)
 	{
 		pXML->GetChildXmlValByName(&m_iFoodSharingPercent, "iPercent");
 		pXML->GetChildXmlValByName(&m_iFoodSharingCappedPercent, "iCappedPercent", m_iFoodSharingPercent);
+		pXML->GetChildXmlValByName(&m_iFoodSharingDeliveryBonus, "iDeliveryBonus");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 	pXML->GetChildXmlValByName(&m_bNoUnhealthyPopulation, "bNoUnhealthyPopulation");

@@ -2226,6 +2226,10 @@ void CvGameTextMgr::parseTraitCounterpartEffects(CvWStringBuffer& szHelpString, 
 		{
 			appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_FOOD_SHARING_CAPPED", kTrait.getFoodSharingCappedPercent()));
 		}
+		if (kTrait.getFoodSharingDeliveryBonus() > 0)
+		{
+			appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_FOOD_SHARING_BONUS", kTrait.getFoodSharingDeliveryBonus()));
+		}
 	}
 
 	// FreeBonuses, BonusProductionModifiers, CommerceHappinesses, CommerceHealths: the building text keys

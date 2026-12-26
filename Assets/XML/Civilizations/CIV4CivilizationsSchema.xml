@@ -936,9 +936,11 @@
 	<ElementType name="iMinCityRangeChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iFoodKept" content="textOnly" dt:type="int"/>
 	<ElementType name="iCappedPercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iDeliveryBonus" content="textOnly" dt:type="int"/>
 	<ElementType name="FoodSharing" content="eltOnly">
 		<element type="iPercent" minOccurs="0"/>
 		<element type="iCappedPercent" minOccurs="0"/>
+		<element type="iDeliveryBonus" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="iCultureRangeChange" content="textOnly" dt:type="int"/>
 	<ElementType name="bNoFlip" content="textOnly" dt:type="boolean"/>
