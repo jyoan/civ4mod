@@ -1288,6 +1288,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
   - AI の性格: モンテスマの複製から穏やかにした（`iMaxWarRand` 100）。三都市同盟から、防衛協定と永久同盟を申し込みやすく、受けやすい。労働者と開拓者を多めに作る。好きな社会制度は封建制度（貢ぎ物で従わせた）
 - 前の `TRAIT_CHINAMPA`（時代ごとの湖の商業 +1）は使わない。データは残す
 - 基本志向の組（帝国主義・創造）は、エカチェリーナ2世と同じ
+- 人間の労働者は、湖の隣のタイルからチナンパを作る（2026-12-26、ユーザーの要望。`bFromAdjacentPlot`）。湖には道路を建てられない
 - 強さを変えるところ: `TRAIT_LAKE_CAPITAL` の `LakeYieldChanges`、`IMPROVEMENT_CHINAMPA` の `YieldChanges`、`BUILD_CHINAMPA` の `iTime`、アステカの `iStartBiasLake`
 - 画像は仮のもの（`docs/graphics-list.md` の AK）。チナンパの見た目は漁船
 

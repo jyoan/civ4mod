@@ -1852,6 +1852,7 @@
 				<TraitType>TRAIT_LAKE_CAPITAL</TraitType>
 			</PrereqOrTraits>
 			<UnitsFromBuild>BUILD_FARM</UnitsFromBuild>
+			<bFromAdjacentPlot>1</bFromAdjacentPlot>
 		</BuildInfo>
 	</BuildInfos>
 </Civ4BuildInfos>
