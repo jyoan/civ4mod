@@ -6843,7 +6843,7 @@
 			<ShortDescription>TXT_KEY_TRAIT_OXHIDE_SHORT</ShortDescription>
 			<NewCityCultureLevel>CULTURELEVEL_FLEDGLING</NewCityCultureLevel>
 			<bFoundInForeignTerritory>1</bFoundInForeignTerritory>
-			<iNonMilitaryProductionModifier>50</iNonMilitaryProductionModifier>
+			<iNonMilitaryProductionModifier>25</iNonMilitaryProductionModifier>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_THEMATA</Type>
