@@ -79,3 +79,12 @@
 
 - 2026-12-25（ゲーム内は未確認）。BtS の AI は、交易任務（`iBaseTrade`・`iTradeMultiplier`）を陸の偉人でしか使わない。探索用の船（`UNITAI_EXPLORE_SEA`）が交易任務を持つときは、探索するものがなくなると、いちばん高く売れる外国の港へ行って任務を行う（`CvUnitAI::AI_shipTrade`。`CvMultipleMasters.cpp`）。得る金がユニットの生産コストより少なければ行わない。
 - 使うユニット（`civ-design`）: 進貢船（琉球）。
+
+### `UnitInfo/EraCombats`・`bAttackOnlyInOwnBorders`・`RefugeImprovements`
+
+- 2026-12-26（ストラティオティス。ゲーム内は未確認）。コードは `CvUnit.cpp`・`CvUnitAITags.cpp`。
+- `EraCombats`（`EraCombat` の一覧: `EraType`・`iCombat`）: 持ち主の今の時代の値が戦闘力になる。書いていない時代は `iCombat`。`iCombat` は 0 にしない。
+- `bAttackOnlyInOwnBorders`: 自分の領土の外のタイルは攻撃できない（敵の都市・ユニットのいるタイルに入れない）。自分の領土の中では攻撃できる。
+- `RefugeImprovements`: AI（と自動化）の労働者は、2 タイル以内に敵が来ると、6 タイル以内の自分の領土のこの施設へ行ってこもる。なければ都市へ戻る（`CvUnitAI::AI_workerRefuge`）。手で動かすユニットには効かない。
+- セーブ（キャッシュ）: `CvUnitInfo` `uiFlag=13`。
+- 検証: `UNIT_TEST_GUARD_WORKER`

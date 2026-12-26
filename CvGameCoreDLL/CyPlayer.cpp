@@ -2146,6 +2146,16 @@ bool CyPlayer::isCityTimeZone(int iZone)
 	return (m_pPlayer ? m_pPlayer->isCityTimeZone(iZone) : false);
 }
 
+bool CyPlayer::isSeaTimeZone(int iZone)
+{
+	return (m_pPlayer ? m_pPlayer->isSeaTimeZone(iZone) : false);
+}
+
+bool CyPlayer::isTimeZoneHeld(int iZone)
+{
+	return (m_pPlayer ? m_pPlayer->isTimeZoneHeld(iZone) : false);
+}
+
 int CyPlayer::getNumCityTimeZones()
 {
 	return (m_pPlayer ? m_pPlayer->getNumCityTimeZones() : 0);

@@ -118,6 +118,7 @@ m_iIndependencePeaceGoldenAgePercent(0),
 m_iIndependenceCityGoldenAgePercent(0),
 m_iIndependenceEliminateGoldenAgePercent(0),
 m_iNumTimeZones(0),
+m_iSeaZoneLand(0),
 m_bFoundInOcean(false),
 m_iIslandTerrain(NO_TERRAIN),
 m_bIslandHills(false),
@@ -3019,6 +3020,13 @@ bool CvTraitInfo::isTerrainTrade(int iTerrain) const
 int CvTraitInfo::getNumTimeZones() const
 {
 	return m_iNumTimeZones;
+}
+
+// iSeaZoneLand: a zone with fewer land plots than this (peaks not counted) is a sea zone, counted once a ship of the player
+// has been in it
+int CvTraitInfo::getSeaZoneLand() const
+{
+	return m_iSeaZoneLand;
 }
 
 int CvTraitInfo::getTimeZoneYieldModifier(int iYield) const
@@ -6218,11 +6226,13 @@ void CvTraitInfo::readCityEffects(CvXMLLoadUtility* pXML)
 
 	// TimeZones
 	m_iNumTimeZones = 0;
+	m_iSeaZoneLand = 0;
 	m_aiTimeZoneYieldModifiers.clear();
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "TimeZones"))
 	{
 		pXML->GetChildXmlValByName(&m_iNumTimeZones, "iNumZones", 12);
-		m_iNumTimeZones = std::max(0, m_iNumTimeZones);
+		m_iNumTimeZones = std::max(0, std::min(31, m_iNumTimeZones));	// the zones sailed are bits of an int
+		pXML->GetChildXmlValByName(&m_iSeaZoneLand, "iSeaZoneLand", 0);
 		readCityEffectArray(pXML, "YieldModifiers", false, m_aiTimeZoneYieldModifiers);
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}

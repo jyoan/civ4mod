@@ -953,6 +953,20 @@
 	<ElementType name="PyOnPromoted" content="textOnly"/>
 	<ElementType name="PyOnSpreadReligion" content="textOnly"/>
 	<ElementType name="PyOnSpreadCorporation" content="textOnly"/>
+	<!-- EraCombats, bAttackOnlyInOwnBorders, RefugeImprovements (added by Trait Workshop) -->
+	<ElementType name="EraType" content="textOnly"/>
+	<ElementType name="EraCombat" content="eltOnly">
+		<element type="EraType"/>
+		<element type="iCombat"/>
+	</ElementType>
+	<ElementType name="EraCombats" content="eltOnly">
+		<element type="EraCombat" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="bAttackOnlyInOwnBorders" content="textOnly" dt:type="boolean"/>
+	<ElementType name="RefugeImprovement" content="textOnly"/>
+	<ElementType name="RefugeImprovements" content="eltOnly">
+		<element type="RefugeImprovement" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="UnitInfo" content="eltOnly">
 		<element type="Class"/>
 		<element type="Type"/>
@@ -1033,6 +1047,9 @@
 		<element type="PrereqOrTraits" minOccurs="0"/>
 		<element type="CityPrereqs" minOccurs="0"/>
 		<element type="BonusAffinities" minOccurs="0"/>
+		<element type="EraCombats" minOccurs="0"/>
+		<element type="bAttackOnlyInOwnBorders" minOccurs="0"/>
+		<element type="RefugeImprovements" minOccurs="0"/>
 		<element type="ProductionTraits"/>
 		<element type="Flavors"/>
 		<element type="iAIWeight"/>

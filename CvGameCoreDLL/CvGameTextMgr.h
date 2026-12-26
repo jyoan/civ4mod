@@ -243,6 +243,7 @@ public:
 	void setPlotHelpRegions(CvWStringBuffer& szString, CvPlot* pPlot);
 	void setPlotHelpDistantCity(CvWStringBuffer& szString, CvPlot* pPlot);	// added by Trait Workshop
 	void setPlotHelpTimeZone(CvWStringBuffer& szString, CvPlot* pPlot);	// CvTimeZones.cpp
+	void setUnitHelpGuard(CvWStringBuffer& szString, UnitTypes eUnit);	// added by Trait Workshop (CvUnitTags.cpp)
 	void setFoundHelp(CvWStringBuffer& szBuffer, PlayerTypes ePlayer, const CvPlot* pPlot);	// CvSeaCities.cpp
 	void setPlotHelpEdgeWall(CvWStringBuffer& szString, CvPlot* pPlot);	// CvLabyrinth.cpp
 	void setPlotHelpOccupation(CvWStringBuffer& szString, CvPlot* pPlot);	// CvOccupation.cpp

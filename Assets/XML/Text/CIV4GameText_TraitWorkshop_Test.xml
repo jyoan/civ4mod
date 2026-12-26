@@ -4197,4 +4197,58 @@
 		<Spanish>Test Civic (Buildings for the Capital)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#39318;&#37117;&#12408;&#12398;&#24314;&#36896;&#29289;&#12398;&#21177;&#26524;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_GUARD_WORKER</Tag>
+		<English>Guard Worker (test)</English>
+		<French>Guard Worker (test)</French>
+		<German>Guard Worker (test)</German>
+		<Italian>Guard Worker (test)</Italian>
+		<Spanish>Guard Worker (test)</Spanish>
+		<Japanese>&#34907;&#20853;&#21172;&#20685;&#32773;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_GUARD_WORKER_SHORT</Tag>
+		<English>Guard</English>
+		<French>Guard</French>
+		<German>Guard</German>
+		<Italian>Guard</Italian>
+		<Spanish>Guard</Spanish>
+		<Japanese>&#34907;&#20853;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_GUARD_WORKER</Tag>
+		<English>Guard Worker (test)</English>
+		<French>Guard Worker (test)</French>
+		<German>Guard Worker (test)</German>
+		<Italian>Guard Worker (test)</Italian>
+		<Spanish>Guard Worker (test)</Spanish>
+		<Japanese>&#34907;&#20853;&#21172;&#20685;&#32773;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TEST_GUARD_WORKER</Tag>
+		<English>Armed Worker (test)</English>
+		<French>Armed Worker (test)</French>
+		<German>Armed Worker (test)</German>
+		<Italian>Armed Worker (test)</Italian>
+		<Spanish>Armed Worker (test)</Spanish>
+		<Japanese>&#27494;&#35013;&#21172;&#20685;&#32773;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TEST_GUARD_WORKER_PEDIA</Tag>
+		<English>Test unit.</English>
+		<French>Test unit.</French>
+		<German>Test unit.</German>
+		<Italian>Test unit.</Italian>
+		<Spanish>Test unit.</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12398;&#12518;&#12491;&#12483;&#12488;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TEST_GUARD_WORKER_STRATEGY</Tag>
+		<English>Test unit.</English>
+		<French>Test unit.</French>
+		<German>Test unit.</German>
+		<Italian>Test unit.</Italian>
+		<Spanish>Test unit.</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12398;&#12518;&#12491;&#12483;&#12488;&#12290;</Japanese>
+	</TEXT>
 </Civ4GameText>

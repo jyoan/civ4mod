@@ -249,6 +249,7 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("getSiegeGarrisonDamage", &CvTraitInfo::getSiegeGarrisonDamage, "int () - Siege/iGarrisonDamage (added by Trait Workshop)")
 		.def("getSiegeGarrisonDamageLimit", &CvTraitInfo::getSiegeGarrisonDamageLimit, "int () - Siege/iGarrisonDamageLimit (added by Trait Workshop)")
 		.def("getNumTimeZones", &CvTraitInfo::getNumTimeZones, "int () - TimeZones/iNumZones, 0 without the tag (added by Trait Workshop)")
+		.def("getSeaZoneLand", &CvTraitInfo::getSeaZoneLand, "int () - TimeZones/iSeaZoneLand (added by Trait Workshop)")
 		.def("getTimeZoneYieldModifier", &CvTraitInfo::getTimeZoneYieldModifier, "int (int (YieldTypes) eYield) - % for the capital for each time zone with a city (added by Trait Workshop)")
 		.def("isFoundInOcean", &CvTraitInfo::isFoundInOcean, "bool () - SeaCities/bFoundInOcean (added by Trait Workshop)")
 		.def("getIslandTerrain", &CvTraitInfo::getIslandTerrain, "int () - SeaCities/IslandTerrain, -1 for the LAND_TERRAIN of the game (added by Trait Workshop)")

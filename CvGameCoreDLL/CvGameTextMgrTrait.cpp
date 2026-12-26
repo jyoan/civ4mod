@@ -3342,6 +3342,7 @@ void CvGameTextMgr::parseTraitTimeZones(CvWStringBuffer& szHelpString, TraitType
 		aiModifiers[iI] = kTrait.getTimeZoneYieldModifier(iI);
 	}
 	setYieldChangeHelp(szHelpString, CvWString::format(L"%s  %c", NEWLINE, gDLL->getSymbolID(BULLET_CHAR)), L"", gDLL->getText("TXT_KEY_TRAIT_TIME_ZONES_CAPITAL"), aiModifiers, true, false);
+	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_TIME_ZONES_SEA", kTrait.getSeaZoneLand());
 }
 
 // parseTraits, with the turns left of a temporary trait after its name (added by Trait Workshop; parseTraits is exported, so its

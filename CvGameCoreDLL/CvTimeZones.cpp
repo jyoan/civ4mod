@@ -4,6 +4,9 @@
 // the player the capital gets the YieldModifiers (in CvCity::getCityEffectYieldModifier). The number of these zones is kept
 // (CvPlayer::getNumCityTimeZones, not saved) and counted again when the player gains, loses or moves a city (updateTimeZones).
 //
+// With TimeZones/iSeaZoneLand a zone with little land is a sea zone: it also counts once a ship of the player has been in it
+// (visitTimeZone, m_iSeaZonesVisited). isTimeZoneHeld is the test for a zone that counts.
+//
 // PyOnTimeZones of the traits (and OnTimeZones of their Actions) runs when the player has cities in more zones than ever before
 // (doTimeZones, m_iTimeZoneRecord). The zones without land for a city count for it once the player has a city in all the others, so
 // the whole number can be reached on any map.
@@ -72,7 +75,81 @@ bool CvPlayer::isCityTimeZone(int iZone, const CvCity* pIgnoreCity) const
 	return false;
 }
 
-// The zones with a city of the player. Used for every yield of the capital, so the number is kept until updateTimeZones or until the
+// A zone with fewer land plots than iSeaZoneLand of the traits (peaks not counted)
+bool CvPlayer::isSeaTimeZone(int iZone) const
+{
+	int iNumZones = getNumTimeZones();
+	int iSeaZoneLand = 0;
+	int iI;
+
+	if (iNumZones == 0)
+	{
+		return false;
+	}
+
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
+	{
+		iSeaZoneLand = std::max(iSeaZoneLand, GC.getTraitInfo(aeTraits[iI]).getSeaZoneLand());
+	}
+	if (iSeaZoneLand == 0)
+	{
+		return false;
+	}
+
+	if ((int)m_aiTimeZoneLand.size() != iNumZones)
+	{
+		const CvMap& kMap = GC.getMapINLINE();
+
+		m_aiTimeZoneLand.assign(iNumZones, 0);
+		for (iI = 0; iI < kMap.numPlotsINLINE(); iI++)
+		{
+			CvPlot* pLoopPlot = kMap.plotByIndexINLINE(iI);
+
+			if (!pLoopPlot->isWater() && !pLoopPlot->isPeak())
+			{
+				m_aiTimeZoneLand[getTimeZone(pLoopPlot->getX_INLINE())]++;
+			}
+		}
+	}
+
+	return (m_aiTimeZoneLand[iZone] < iSeaZoneLand);
+}
+
+// The zone counts: a city of the player in it, or a sea zone a ship of the player has been in
+bool CvPlayer::isTimeZoneHeld(int iZone, const CvCity* pIgnoreCity) const
+{
+	if ((m_iSeaZonesVisited & (1 << iZone)) != 0 && isSeaTimeZone(iZone))
+	{
+		return true;
+	}
+
+	return isCityTimeZone(iZone, pIgnoreCity);
+}
+
+// A ship of the player is on the plot
+void CvPlayer::visitTimeZone(const CvPlot* pPlot)
+{
+	int iZone;
+
+	if (getNumTimeZones() == 0)
+	{
+		return;
+	}
+
+	iZone = getTimeZone(pPlot->getX_INLINE());
+	if ((m_iSeaZonesVisited & (1 << iZone)) != 0 || !isSeaTimeZone(iZone))
+	{
+		return;
+	}
+
+	m_iSeaZonesVisited |= (1 << iZone);
+	updateTimeZones();
+
+	gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MISC_SEA_ZONE_SAILED", iZone + 1), "AS2D_FIRST_TO_TECH", MESSAGE_TYPE_MINOR_EVENT);
+}
+
+// The zones that count for the player. Used for every yield of the capital, so the number is kept until updateTimeZones or until the
 // traits have another number of zones
 int CvPlayer::getNumCityTimeZones() const
 {
@@ -89,7 +166,7 @@ int CvPlayer::getNumCityTimeZones() const
 		m_iNumCityTimeZones = 0;
 		for (iI = 0; iI < iNumZones; iI++)
 		{
-			if (isCityTimeZone(iI))
+			if (isTimeZoneHeld(iI))
 			{
 				m_iNumCityTimeZones++;
 			}
@@ -175,8 +252,16 @@ void CvPlayer::doTimeZones()
 		return;
 	}
 
-	// All the zones, when no plot of the others has land for a city
-	if (iZones < iNumZones)
+	// All the zones, when no plot of the others has land for a city. Not with sea zones: those are sailed
+	bool bSeaZones = false;
+	for (iI = 0; iI < (int)getHeldTraits().size(); iI++)
+	{
+		if (GC.getTraitInfo(getHeldTraits()[iI]).getSeaZoneLand() > 0)
+		{
+			bSeaZones = true;
+		}
+	}
+	if (iZones < iNumZones && !bSeaZones)
 	{
 		std::vector<bool> abCityZones(iNumZones, false);
 
@@ -232,7 +317,7 @@ int CvPlayerAI::AI_timeZoneValue(int iX, const CvCity* pIgnoreCity) const
 		iPercent += sumTraitValues(&CvTraitInfo::getTimeZoneYieldModifier, iI);
 	}
 
-	return ((iPercent != 0 && !isCityTimeZone(getTimeZone(iX), pIgnoreCity)) ? (iPercent * 40) : 0);
+	return ((iPercent != 0 && !isTimeZoneHeld(getTimeZone(iX), pIgnoreCity)) ? (iPercent * 40) : 0);
 }
 
 
@@ -283,7 +368,7 @@ void CvGame::addTimeZoneColoredPlots(const CvUnit* pUnit)
 	std::vector<bool> abCityZones(iNumZones, false);
 	for (iI = 0; iI < iNumZones; iI++)
 	{
-		abCityZones[iI] = kPlayer.isCityTimeZone(iI);
+		abCityZones[iI] = kPlayer.isTimeZoneHeld(iI);
 	}
 
 	for (iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
@@ -300,6 +385,12 @@ void CvGame::addTimeZoneColoredPlots(const CvUnit* pUnit)
 				kColor.r = 0.1f;
 				kColor.g = 1.0f;
 				kColor.b = 0.3f;
+			}
+			else if (kPlayer.isSeaTimeZone(iZone))	// blue: to be sailed
+			{
+				kColor.r = 0.2f;
+				kColor.g = 0.5f;
+				kColor.b = 1.0f;
 			}
 			gDLL->getEngineIFace()->addColoredPlot(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), kColor, PLOT_STYLE_BOX_FILL, PLOT_LANDSCAPE_LAYER_BASE);
 		}
@@ -321,6 +412,17 @@ void CvGameTextMgr::setPlotHelpTimeZone(CvWStringBuffer& szString, CvPlot* pPlot
 	if (iZone != -1)
 	{
 		szString.append(NEWLINE);
-		szString.append(gDLL->getText(GET_PLAYER(eActivePlayer).isCityTimeZone(iZone) ? "TXT_KEY_PLOT_TIME_ZONE_CITY" : "TXT_KEY_PLOT_TIME_ZONE", iZone + 1));
+		const CvPlayer& kPlayer = GET_PLAYER(eActivePlayer);
+		const char* szKey = "TXT_KEY_PLOT_TIME_ZONE";
+
+		if (kPlayer.isCityTimeZone(iZone))
+		{
+			szKey = "TXT_KEY_PLOT_TIME_ZONE_CITY";
+		}
+		else if (kPlayer.isSeaTimeZone(iZone))
+		{
+			szKey = (kPlayer.isTimeZoneHeld(iZone) ? "TXT_KEY_PLOT_TIME_ZONE_SEA_SAILED" : "TXT_KEY_PLOT_TIME_ZONE_SEA");
+		}
+		szString.append(gDLL->getText(szKey, iZone + 1));
 	}
 }

@@ -2861,6 +2861,7 @@
 			<ShortDescription>TXT_KEY_TRAIT_TEST_TIME_ZONES_SHORT</ShortDescription>
 			<TimeZones>
 				<iNumZones>6</iNumZones>
+				<iSeaZoneLand>10</iSeaZoneLand>
 				<YieldModifiers>
 					<iYield>0</iYield>
 					<iYield>7</iYield>
@@ -3403,6 +3404,17 @@
 					<iHealth>2</iHealth>
 				</CapitalBuildingEffect>
 			</CapitalBuildingEffects>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_GUARD_WORKER</Type>
+			<Description>TXT_KEY_TRAIT_TEST_GUARD_WORKER</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_GUARD_WORKER_SHORT</ShortDescription>
+			<UniqueUnits>
+				<UniqueUnit>
+					<UnitClassType>UNITCLASS_WORKER</UnitClassType>
+					<UnitType>UNIT_TEST_GUARD_WORKER</UnitType>
+				</UniqueUnit>
+			</UniqueUnits>
 		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>

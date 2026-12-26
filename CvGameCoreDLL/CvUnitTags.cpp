@@ -30,6 +30,7 @@
 #include "FProfiler.h"
 #include "CvPopupInfo.h"
 #include "CvArtFileMgr.h"
+#include "CvGameTextMgr.h"
 
 // Status promotions at the start of the owner's turn, after healing (added by Trait Workshop):
 // iFreeXPPerTurn (up to iFreeXPCap), bRemovedWhenHealed and iExpireChance
@@ -2169,4 +2170,36 @@ bool CvUnit::canBuildFromShore(const CvPlot* pPlot, BuildTypes eBuild) const
 	return (getDomainType() == DOMAIN_LAND && isHuman() && !isAutomated() && pPlot->isWater() && GC.getBuildInfo(eBuild).isFromAdjacentPlot() &&
 		eImprovement != NO_IMPROVEMENT && GC.getImprovementInfo(eImprovement).isMakesPassable() &&
 		stepDistance(getX_INLINE(), getY_INLINE(), pPlot->getX_INLINE(), pPlot->getY_INLINE()) <= 1);
+}
+
+// EraCombats and bAttackOnlyInOwnBorders (added by Trait Workshop)
+void CvGameTextMgr::setUnitHelpGuard(CvWStringBuffer& szString, UnitTypes eUnit)
+{
+	const CvUnitInfo& kUnit = GC.getUnitInfo(eUnit);
+	int iI;
+
+	if (kUnit.isAnyEraCombat())
+	{
+		CvWString szList;
+
+		for (iI = 0; iI < GC.getNumEraInfos(); iI++)
+		{
+			if (kUnit.getEraCombat(iI) > 0)
+			{
+				if (!szList.empty())
+				{
+					szList += L", ";
+				}
+				szList += CvWString::format(L"%s %d", GC.getEraInfo((EraTypes)iI).getDescription(), kUnit.getEraCombat(iI));
+			}
+		}
+
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText("TXT_KEY_UNIT_ERA_COMBAT", szList.GetCString()));
+	}
+	if (kUnit.isAttackOnlyInOwnBorders())
+	{
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText("TXT_KEY_UNIT_ATTACK_ONLY_IN_BORDERS"));
+	}
 }
