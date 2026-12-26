@@ -399,7 +399,7 @@
   - 壁の見た目だけを見るシナリオ `Claude_Test_Walls`（`tools\make_wall_test_map.py`。壁の資源を直接置く。モジュールが必要）。長城そのものを建てる作業と効果は未作成
 - メッセージ: 本人と、交戦中の文明のプレイヤーに `TXT_KEY_MISC_LABYRINTH_RAISED`（`%s1` 文明の名前。引数 `szMessageKey` で替えられる）。
 - 説明文は自動で出ないので、志向の `Help` に手で書く。
-- 検証: 志向 `TRAIT_TEST_LABYRINTH`、シナリオ `Claude_Test_Labyrinth`（`tools\make_labyrinth_test_map.py`）。
+- 検証: 志向 `TRAIT_TEST_LABYRINTH`。
 
 ## Python から仕組みを動かす関数（`CyPlayer.excommunicate` ほか 21 個）
 
