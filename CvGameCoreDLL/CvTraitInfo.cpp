@@ -362,6 +362,7 @@ m_iAllCityDefense(0),
 m_iBombardDefense(0),
 m_iEspionageDefense(0),
 m_bStockEspionageBeforeContact(false),
+m_bOverseasByLandmass(false),
 m_bNewCityStateReligion(false),
 m_paiExtraYieldThreshold(NULL),
 m_paiYieldModifier(NULL),
@@ -2660,6 +2661,13 @@ bool CvTraitInfo::isNoAnarchyCivic(int i) const
 int CvTraitInfo::getCivicOptionExtraSlots(int iCivicOption) const
 {
 	return (iCivicOption >= 0 && iCivicOption < (int)m_aiCivicOptionExtraSlots.size()) ? m_aiCivicOptionExtraSlots[iCivicOption] : 0;
+}
+
+// bOverseasByLandmass (added by Trait Workshop): for ExplorationRewards, the land that no land path joins to the capital is
+// overseas too, also where shallow water joins it to the region of the home (CvPlayer::getExplorePlotType)
+bool CvTraitInfo::isOverseasByLandmass() const
+{
+	return m_bOverseasByLandmass;
 }
 
 // ExplorationRewards (added by Trait Workshop): each entry gives iPercent/100 of the commerce for each plot of the kind the player
@@ -6043,6 +6051,7 @@ void CvTraitInfo::readCounterpartValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iBombardDefense, "iBombardDefense");
 	pXML->GetChildXmlValByName(&m_iEspionageDefense, "iEspionageDefense");
 	pXML->GetChildXmlValByName(&m_bStockEspionageBeforeContact, "bStockEspionageBeforeContact");
+	pXML->GetChildXmlValByName(&m_bOverseasByLandmass, "bOverseasByLandmass");
 }
 
 // A list of yields (<iYield>) or commerce (<iCommerce>) under szTag for a CityEffect (added by Trait Workshop): aiValues is left

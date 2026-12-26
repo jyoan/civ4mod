@@ -1734,6 +1734,7 @@
 		<element type="CommerceType"/>
 		<element type="iPercent"/>
 	</ElementType>
+	<ElementType name="bOverseasByLandmass" content="textOnly" dt:type="boolean"/>
 	<ElementType name="ExplorationRewards" content="eltOnly">
 		<element type="ExplorationReward" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
@@ -2406,6 +2407,7 @@
 		<!-- Barbarians and exploration -->
 		<element type="Barbarian" minOccurs="0"/>
 		<element type="ExplorationRewards" minOccurs="0"/>
+		<element type="bOverseasByLandmass" minOccurs="0"/>
 		<!-- Start of the game -->
 		<element type="StartBias" minOccurs="0"/>
 		<element type="MapWrap" minOccurs="0"/>

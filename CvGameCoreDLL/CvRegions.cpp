@@ -465,6 +465,13 @@ ExplorePlotTypes CvPlayer::getExplorePlotType(const CvPlot* pPlot) const
 
 	if (!pPlot->isOverseas(getID()))
 	{
+		// bOverseasByLandmass of the traits: another island of the home region counts as overseas land of the old world
+		const CvPlot* pHomePlot = getHomePlot();
+		if (pHomePlot != NULL && !pHomePlot->isWater() && pHomePlot->getArea() != pPlot->getArea() && hasTraitFlag(&CvTraitInfo::isOverseasByLandmass))
+		{
+			return EXPLORE_PLOT_OVERSEAS_OLD_WORLD;
+		}
+
 		return EXPLORE_PLOT_HOME;
 	}
 
