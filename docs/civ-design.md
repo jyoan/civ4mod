@@ -126,7 +126,7 @@
 | 昇進の `Construction`（白兵・火器の道路と砦）、施設の `bEnemyTerritory`・`iHealRateChange`、`PyOnWarDeclared` で期間つきの志向（`iLandMovesChange`） | 豊臣秀吉 |
 | `iOccupationTimeModifier`、`iWorkerSpeedModifier`、`CityFoundedUnits`（労働者）、施設の `AdjacentPeakYieldChanges`・`AdjacentPlotYieldChanges`（アンデネス）・`bTunnel`（トンネル） | パチャクティ |
 | 志向の `UniqueBuildings`（民族叙事詩）、建物の `FreeTraits`、`Events/bIgnore`・`iChancePercent`・`IgnoreButton`・`IgnoreMessages` | ハールーン・アッ＝ラシード |
-| `BuildingEraCommerceChanges`（図書館の研究。建てたあとに時代が進むごと） | バビロニア（2026-12-24） |
+| `BuildingEraChanges`（図書館の研究。建てたあとに時代が進むごと） | バビロニア（2026-12-24） |
 | `HealthyCommercePercents`（研究）、`PyOnBuildingBuilt`（`isBuildingClassIn`） | （なし。2026-12-24 までバビロニア） |
 | `CivicOptionExtraSlots`（法律） | ハンムラビ |
 | `chooseGreatPeopleByCalendar`（`PyOnBeginTurn`。暦の周期ごとに選んだ偉人。`szTechTrait` で子の志向）、`bLongCountCalendar` | マヤ |
@@ -170,7 +170,7 @@
 | `IgnoreTechPrereqs/Techs` の鉄器、`RivalTechCosts`、鉄の `Reveal/Bonuses` | ヒッタイト |
 | 建物の `ObsoleteSafeCommerceChanges`（時代遅れの後も残る文化） | ヒッタイトの獅子の門 |
 | `Abilities/bDefensivePactTrading`（前提技術なしの防衛協定）、`forceGameOption` の永久同盟 | ハットゥシリ3世 |
-| `BuildingEffects/iAirlift`・`iAirliftRange`・`bAirliftCoastalOnly`・`bAirliftNoOcean`・`AirliftOceanTech`（海辺の都市どうしの空輸） | インドネシア |
+| `BuildingEffects/iAirlift` とノード `Airlift`（`iRange`・`CityCondition`・`bNoOcean`・`OceanTech`）（海辺の都市どうしの空輸） | インドネシア |
 | 志向だけの資源（`PrereqOrTraits`）と `StartBias/BonusBiases`、`grantNextBonus`（離れた都市に資源） | ガジャ・マダ |
 | ユニットの `Actions` の `OnCombatWin` + `iMaxTimes` 1、`addRandomPromotion`（昇進を 1 つランダムに） | インドネシアのクリス剣士 |
 | `CityFoundedTerrains`（都市を建設すると周りの地形が変わる）、全ユニットの `ImpassablePlotPassages`（氷河） | 赤毛のエイリーク |
@@ -220,7 +220,7 @@
 | フィリッポス2世（ギリシャの 3 人目。2026-12-25 に追加） | 黄金のロバ（短縮名「ロバ」）: 固有の諜報任務「都市買収」。戦争中の相手の都市のうち、自分の陸上ユニットが隣にいるものを諜報ポイントで買う（首都は対象外。人口と守備隊が多いほど高い）。いちばん強い 1 体が入城し、守備隊は外へ出され、人口も建造物も減らない。槍兵・長槍兵・ファランクス（斧兵の代わり）に昇進「サリッサ」（守るとき、正面の 3 タイルから +50%、背後の 3 タイルから -50%。都市の中では効かない） | 諜報任務の `PrereqOrTraits` と `BuyCity`、`FreePromotionSets`（`PROMOTION_SARISSA`: `ConditionalCombat/Facing`） | 実装済み、ゲームで未確認 `TRAIT_GOLDEN_DONKEY` |
 | ヒッタイト（文明。2026-12-25 に追加） | 鉄の秘密（短縮名「鉄」）: 鉄が最初から見え、鉄器を前提技術なしで研究できる（取引でも受け取れる）。ヒッタイトが鉄器を持つか滅びるまで、ほかの文明の鉄器の研究費 +100% | `IgnoreTechPrereqs/Techs`、`RivalTechCosts`、`Reveal/Bonuses` | 実装済み、ゲームで未確認 `TRAIT_SECRET_OF_IRON` |
 | ハットゥシリ3世 | カデシュ条約（短縮名「条約」）: 職業軍人がなくても防衛協定を結べる。ゲーム開始時に、ゲーム全体の「永久同盟」を有効にする | `Abilities/bDefensivePactTrading`、`PyOnGameStart`（`forceGameOption`） | 実装済み、ゲームで未確認 `TRAIT_TREATY_OF_KADESH` |
-| インドネシア（文明。2026-12-25 に追加） | ヌサンタラ（短縮名「群島」）: 海に面した都市から、10 マス以内の海に面した自分の都市へ、毎ターン 1 体を空輸できる。外洋は越えられず、天文学で越えられる | `BuildingEffects` の `iAirlift` 1・`iAirliftRange` 10・`bAirliftCoastalOnly`・`bAirliftNoOcean`・`AirliftOceanTech` | 実装済み、ゲームで未確認 `TRAIT_NUSANTARA` |
+| インドネシア（文明。2026-12-25 に追加） | ヌサンタラ（短縮名「群島」）: 海に面した都市から、10 マス以内の海に面した自分の都市へ、毎ターン 1 体を空輸できる。外洋は越えられず、天文学で越えられる | `BuildingEffects` の `iAirlift` 1・ノード `Airlift`（`iRange` 10・`CityCondition`・`bNoOcean`・`OceanTech`） | 実装済み、ゲームで未確認 `TRAIT_NUSANTARA` |
 | ガジャ・マダ | 香料諸島（短縮名「香料」）: ナツメグ・クローブ・シナモン（幸福 +1。志向を持つ文明にだけ見える暦の資源）が熱帯の森とジャングルに分布する。首都と別の陸地か、首都から 10 マス以上離れた沿岸に建設した最初の 3 都市が、1 種類ずつ 2 つ産出する | 資源の `PrereqOrTraits`、`StartBias/BonusBiases`、`PyOnCityFounded`（`grantNextBonus`） | 実装済み、ゲームで未確認 `TRAIT_SPICE_ISLANDS` |
 | アッシリア（文明。2026-12-25 に追加） | 粘土板の戦利品（短縮名「粘土板」）: 都市を征服すると、相手の技術を 1 つ得る（今すぐ研究できるものから選ぶ）。なければ研究を得る（人口 1 につき 20・建造物の費用の 20%・文化の 10%）。都市につき 1 回。蛮族の都市は研究だけ | `Conquest/Knowledge` | 実装済み、ゲームで未確認 `TRAIT_TABLET_SPOILS` |
 | ティグラト・ピレセル3世 | 帝国の属州（短縮名「属州」）: 戦争中、敵の領土でターンを終えた戦闘ユニットが、そのタイルを占領する。講和の 10 ターン後に返す。ユニットがいないまま 5 ターンでも返る（2026-12-26） | `Borders/Occupation`（`iKeepTurns` 10、`iUnheldTurns` 5） | 実装済み、ゲームで未確認 `TRAIT_IMPERIAL_PROVINCES` |
@@ -322,7 +322,7 @@
 | 徳川家康 | 鎖国: 固有の社会制度「鎖国」が重商主義に替わる（2026-11-29 に天下泰平から替えた）。重商主義の効果（都市ごとに専門家 1 人、外国との交易路なし、外国の企業なし）に加えて、相互通行があっても他国のユニットは領土に入れない（戦争中の相手、スパイ・大スパイ、私掠船など国籍を隠したユニットは入れる。オランダの東インド会社の船・大商人・宣教師は入れない）。領土は、見えていない他国の地図では毎ターン未探索に戻る（人工衛星を持つ文明には戻らない）。ポルトガルの探検の報酬で毎ターン稼げるのは承知の上。元の天下泰平の本体 `TRAIT_PAX_TOKUGAWA` は使わずに残し、子の志向はアショーカが使う | `CIVIC_SAKOKU`（`PrereqOrTraits`・`ReplacedCivic` が重商主義、`bClosedBorders`・`bHiddenTerritory`） | 実装済み `TRAIT_SAKOKU` |
 | 朝鮮（文明） | 両班: ゲーム開始時から全都市で全専門家（聖職者・芸術家・科学者・商人・技術者・スパイ）の枠 +1。教育を得ると全専門家の枠が無制限になる（2026-11-21。名前は仮） | `SpecialistSlotChanges`（各 1）、`PrereqTech`（`TECH_EDUCATION`）で `TRAIT_MUNBAN`（文班。`SpecialistSlotChanges` 各 -1） | 実装済み、ゲームで確認済み `TRAIT_YANGBAN` |
 | 王建 | 後三国統一: 征服した都市のほかの文明の文化の 50% を自分の文化に移す（2026-11-21。新羅の帰順・甄萱の亡命を受け入れた統一）。文化と建造物の防御の合計は 2026-11-30 にギルガメッシュへ移した。三京制・西京（2026-11-30。開京・西京・東京）: 紫禁城を 3 つまで建設でき、他国の首都だった都市では紫禁城の生産 +100% | `Conquest/iCulturePercent` 50、`NationalWonderMaxChanges`（紫禁城 +2）、`CityEffects` の `bFormerCapital` の項目の `BuildingProductionModifiers`（紫禁城 100） | 実装済み、ゲームで確認済み `TRAIT_LATER_THREE_KINGDOMS` |
-| バビロニア（文明。2026-12-24） | 天文日誌（短縮名「天文」。名前と数値は仮）: 図書館が、建てたあとに時代が進むごとに研究 +2（古代に建てたら、中世で +4、ルネサンスで +6） | `BuildingEraCommerceChanges`（`BUILDINGCLASS_LIBRARY`、研究 2） | 実装済み、ゲームで未確認 `TRAIT_ASTRONOMICAL_DIARIES` |
+| バビロニア（文明。2026-12-24） | 天文日誌（短縮名「天文」。名前と数値は仮）: 図書館が、建てたあとに時代が進むごとに研究 +2（古代に建てたら、中世で +4、ルネサンスで +6） | `BuildingEraChanges`（`BUILDINGCLASS_LIBRARY`、研究 2） | 実装済み、ゲームで未確認 `TRAIT_ASTRONOMICAL_DIARIES` |
 | バビロニア（文明。2026-12-24 まで。データは残し、誰も持たない） | 空中庭園: 余剰の衛生 2 につき、その都市の研究 +1。穀物庫・水道橋・雑貨商・病院・リサイクル施設を生産で建てるたびに、その都市の人口 +1（2026-11-22） | `HealthyCommercePercents`（研究 50）、`PyOnBuildingBuilt` で `isBuildingClassIn` と `pCity.changePopulation(1)` | 実装済み、ゲームで確認済み `TRAIT_HANGING_GARDENS` |
 | ハンムラビ | 法典: 法律の社会制度を同時にさらに 1 つ採用できる | `CivicOptionExtraSlots`（`CIVICOPTION_LEGAL` 1） | 実装済み、ゲームで確認済み `TRAIT_LAW_CODE` |
 | 神聖ローマ（文明） | 帝国諸侯: 最初の都市を建てると、5 タイル以内に諸侯の 6 文明のどれかが AI の初期ユニットを連れて参加し、自発的な属国になる（2026-12-24 から。それまでは永久同盟で同じチーム）。諸侯の AI 補正は、どの難易度でも貴族（2026-12-24 から。それまでは開拓者）。技術と研究は別々で、国力の差では離反しない。離反するのは、皇帝が AI で、態度が「激怒」まで落ちたときだけ（皇帝が人間なら、自分からは離反しない） | `FoundingVassal`（`HANDICAP_NOBLE`・`iRange` 5・`CivilizationTypes` 諸侯の 6 文明・`bVassalState` 1）、諸侯の指導者の `VassalRefuseAttitudeThreshold` を `ATTITUDE_FURIOUS` | 参加は 2026-11-29 に確認済み、属国はゲームで未確認 `TRAIT_IMPERIAL_ESTATES` |
@@ -901,7 +901,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 
 - バビロニア:
   - ユーザーの決定: 空中庭園の代わりに、図書館が古くなるほど研究が強くなる案を採る。世界遺産の千年ボーナス（1000 年で文化が 2 倍）のような形だが、年数ではなく、時代を越えると強くなるようにする
-  - 効果: 図書館 1 つにつき、建てたあとに時代が 1 つ進むごとに研究 +2。バビロニアは図書館から他に研究の数値を得ないので、都市の % だけが掛かる。汎用のタグ `BuildingEraCommerceChanges`（`docs/tags/trait-economy.md`）
+  - 効果: 図書館 1 つにつき、建てたあとに時代が 1 つ進むごとに研究 +2。バビロニアは図書館から他に研究の数値を得ないので、都市の % だけが掛かる。汎用のタグ `BuildingEraChanges`（`docs/tags/trait-economy.md`）
   - 次は Claude の案: 名前「天文日誌」（バビロニアの天文官は、天体の動き・天気・穀物の値段・川の水位を、数百年にわたって粘土板に記録し続けた）、短縮名「天文」、+2
   - 遊び方: 早く、多くの都市に図書館を建てるほど得。あとの時代に建てた都市は少なくしか得ない。都市を奪うと、残った図書館の年も引き継ぐ。奪われると失う
   - なくなった効果: 余剰の衛生 2 につき研究 +1、衛生の建造物を建てるたびに人口 +1（`TRAIT_HANGING_GARDENS`。データは残し、誰も持たない）。UB の庭園（衛生 +2）と世界遺産の空中庭園はそのまま
@@ -992,7 +992,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
   - 都市に付く守備のユニットは 2 体（BtS の植民地の独立と同じ数）
   - 雇った AI は BtS どおりの限定的な戦争をする。弱すぎると感じたら `HireWar/bTotalWar` を 1 にする
 - 契約の細かい決まり（`docs/tags/trait-diplomacy.md` の `HireWar`）: 都市は次のこちらのターンの始めに渡る。2 つの文明が講和するか、どちらかが滅びると、契約は終わる。相手の文明は「戦争に引き込んだ」を根に持つが、こちらは戦争にならない
-- 強さを変えるところ: `iMaxCities`（都市の数）、`bCoastalOnly`、`iPriceModifier`（宣戦布告の値段 %）、`iTurns`（契約の長さ）、`iGarrison`、`bTotalWar`、`iCost`（本社の値段）
+- 強さを変えるところ: `iMaxCities`（都市の数）、`CityCondition`（受け取る都市の条件）、`iPriceModifier`（宣戦布告の値段 %）、`iTurns`（契約の長さ）、`iGarrison`、`bTotalWar`、`iCost`（本社の値段）
 - 遊び方: 輸入した資源を転売し、AI の金庫を大きく引き出して資金を貯める。その金で隣人を雇い、欲しい港を落とさせる。近代からは、技術さえ早ければ、企業を次々に設立できる
 - 大ガレー船: 三段櫂船の代わり。戦闘力 3（三段櫂船は 2）、陸上ユニットを 2 体運べる。大洋に入れないのは同じ
 - アルセナーレ: 乾ドックの代わり。鋼鉄ではなく羅針盤で建てられる。効果（艦船の経験 +4・生産 +50%、不衛生 1）は同じ
@@ -1328,8 +1328,8 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
   - 支給の資源には技術も大規模農場も要らないが、地図の資源には暦と大規模農場が要る
   - ほかの文明は 3 つの資源を見ることも使うこともできないが、取引では受け取れる。志向を持つ文明がいないゲームでは、地図に置かれない
   - クリス剣士の昇進は、ユニットごとに 1 回。すべて持っていれば何も起きない。特別奇襲と行軍は、普通は後でしか取れない当たりの昇進
-- 空輸は「海上輸送」の名前とガレオン船のボタンで表示する（2026-12-26、ユーザーの要望。`AirliftText`・`AirliftButton`）
-- 強さを変えるところ: `TRAIT_NUSANTARA` の `iAirliftRange`、`TRAIT_SPICE_ISLANDS` の `grantNextBonus` の数、3 つの資源の `iTilesPer`・`iMaxLatitude`、`UNIT_INDONESIA_KRIS` の昇進の一覧、`BUILDING_INDONESIA_CANDI` の `iGreatPeopleRateModifier`
+- 空輸は「海上輸送」の名前とガレオン船のボタンで表示する（2026-12-26、ユーザーの要望。`Airlift` の `Text`・`Button`）
+- 強さを変えるところ: `TRAIT_NUSANTARA` の `Airlift/iRange`、`TRAIT_SPICE_ISLANDS` の `grantNextBonus` の数、3 つの資源の `iTilesPer`・`iMaxLatitude`、`UNIT_INDONESIA_KRIS` の昇進の一覧、`BUILDING_INDONESIA_CANDI` の `iGreatPeopleRateModifier`
 - 史実: マジャパヒト王国は 1293 年にラデン・ウィジャヤが建て、14 世紀のハヤム・ウルク王と宰相ガジャ・マダのときが最盛期。ガジャ・マダは、ヌサンタラを従えるまで「パラパ」を口にしないと誓った（香辛料のこととする説が多いが、確かではない。ペディアにもそう書いた）。ナツメグはバンダ諸島、クローブはモルッカ諸島の北部だけの産物だった
 - 画像は仮のもの（`docs/graphics-list.md` の AN）
 
@@ -1619,7 +1619,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `PROMOTION_BLACK_HILLS`（ブラックヒルズの守り） | `ConditionalCombat/iInBorders` 20。`UnitCombats` は空。ボタンはゲリラⅠ |
 | `TRAIT_HYDRAULIC_CITY`（水利都市、短縮名「水利」） | クメールの文明の志向（2026-12-24）。`CityEffects` の 2 項目: `bCapital` に `bAddsFreshWater`、条件なしに `iFreeCitizen` 1（`FreeCitizenPlots` は `bUnimproved` と `IMPROVEMENT_FARM`） |
 | `TRAIT_GOD_KING_WORKS`（神王の造営、短縮名「造営」） | スーリヤヴァルマン2世の志向（2026-12-24）。`FoodProduction` の `bWorldWonders` だけ。`Help` はない |
-| `TRAIT_ASTRONOMICAL_DIARIES`（天文日誌、短縮名「天文」） | バビロニアの文明の志向（2026-12-24）。`BuildingEraCommerceChanges` の図書館の研究 2 だけ。`Help` はない |
+| `TRAIT_ASTRONOMICAL_DIARIES`（天文日誌、短縮名「天文」） | バビロニアの文明の志向（2026-12-24）。`BuildingEraChanges` の図書館の研究 2 だけ。`Help` はない |
 | `TRAIT_FINEST_HOUR_INVADED`（我らは海岸で戦う（侵攻時）、短縮名「海岸」） | チャーチルの `TRAIT_FINEST_HOUR` が `bInvaded` の間に与える（2026-12-24）。`YieldModifiers` の生産 15 だけ |
 | `PROMOTION_STEPPE_UNITY`（草原の統一） | チンギスの志向が陸の全兵科に配る（2026-12-24）。`iBarbarian` 25、`iBarbarianCapturePercent` 50（ほかの文明のユニットの捕獲 15% は 2026-12-25 に外した）。`UnitCombats` は空。ボタンは大将軍の昇進 |
 | `ESPIONAGEMISSION_SILK_SMUGGLERS`（絹の密輸） | ビザンチンの固有の諜報任務（2026-12-24）。`iCost` 75、`iDifficultyMod` -50、`TechPrereq` 暦、`SmuggleBonuses` は暦の資源 6 つ |
@@ -1636,7 +1636,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `CIVILIZATION_VENICE`（ヴェネツィア共和国） | 新しい文明（2026-12-24）。初期技術は漁業・車輪、色は `PLAYERCOLOR_RED_AND_GOLD`、旗と声はローマ、都市とユニットの見た目はポルトガル、都市名 24、海沿いから開始。文明の志向は `TRAIT_RIALTO` |
 | `LEADER_DANDOLO`（エンリコ・ダンドロ） | ヴェネツィアの指導者。AI の性格はハンニバルの複製、絵と外交の音楽はシャルルマーニュ。好きな社会制度は自由市場、フレーバーは金 5・軍事 2。金融志向・海洋志向・`TRAIT_FOURTH_CRUSADE` |
 | `TRAIT_RIALTO`（リアルト、短縮名「市場」） | ヴェネツィアの文明の志向。`BuildingCosts` の企業の本社 7 つが 600、`Deals` の `iGoldLimitModifier` 100 と `bReexport`、`Abilities/bGoldTrading`。`Help` はない |
-| `TRAIT_FOURTH_CRUSADE`（第四回十字軍、短縮名「十字軍」） | ダンドロの志向。`HireWar`（`bIgnoreAttitude` 1、`iMaxCities` 1、`bCoastalOnly` 1、`iGarrison` 2）。`Help` はない |
+| `TRAIT_FOURTH_CRUSADE`（第四回十字軍、短縮名「十字軍」） | ダンドロの志向。`HireWar`（`bIgnoreAttitude` 1、`iMaxCities` 1、`CityCondition` は `bCoastal`、`iGarrison` 2）。`Help` はない |
 | `UNIT_VENICE_GREAT_GALLEY`（大ガレー船） | ヴェネツィアの固有の三段櫂船。戦闘力 3、積載 2（陸上）、`iPower` 4。3D とボタンは三段櫂船 |
 | `BUILDING_VENICE_ARSENALE`（アルセナーレ） | ヴェネツィアの固有の乾ドック。前提の技術は羅針盤。3D とボタンは乾ドック |
 | `CIVILIZATION_AUSTRIA`（オーストリア帝国） | 新しい文明（2026-12-24）。神聖ローマの複製で、旗・声・見た目は神聖ローマ。初期技術は農業・採鉱、色は `PLAYERCOLOR_DARK_INDIGO_AND_WHITE`、都市名 24。文明の志向は `TRAIT_TU_FELIX_AUSTRIA` |

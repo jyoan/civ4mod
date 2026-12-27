@@ -6299,15 +6299,15 @@
 			<Type>TRAIT_ASTRONOMICAL_DIARIES</Type>
 			<Description>TXT_KEY_TRAIT_ASTRONOMICAL_DIARIES</Description>
 			<ShortDescription>TXT_KEY_TRAIT_ASTRONOMICAL_DIARIES_SHORT</ShortDescription>
-			<BuildingEraCommerceChanges>
-				<BuildingEraCommerceChange>
+			<BuildingEraChanges>
+				<BuildingEraChange>
 					<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 					<CommerceChanges>
 						<iCommerce>0</iCommerce>
 						<iCommerce>2</iCommerce>
 					</CommerceChanges>
-				</BuildingEraCommerceChange>
-			</BuildingEraCommerceChanges>
+				</BuildingEraChange>
+			</BuildingEraChanges>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_KOKUDAKA</Type>
@@ -6386,7 +6386,9 @@
 			<HireWar>
 				<bIgnoreAttitude>1</bIgnoreAttitude>
 				<iMaxCities>1</iMaxCities>
-				<bCoastalOnly>1</bCoastalOnly>
+				<CityCondition>
+					<bCoastal>1</bCoastal>
+				</CityCondition>
 				<iGarrison>2</iGarrison>
 			</HireWar>
 		</TraitInfo>
@@ -6948,13 +6950,17 @@
 			<ShortDescription>TXT_KEY_TRAIT_NUSANTARA_SHORT</ShortDescription>
 			<BuildingEffects>
 				<iAirlift>1</iAirlift>
-				<iAirliftRange>10</iAirliftRange>
-				<bAirliftCoastalOnly>1</bAirliftCoastalOnly>
-				<bAirliftNoOcean>1</bAirliftNoOcean>
-				<AirliftOceanTech>TECH_ASTRONOMY</AirliftOceanTech>
-				<AirliftText>TXT_KEY_AIRLIFT_NUSANTARA</AirliftText>
-				<AirliftHelp>TXT_KEY_AIRLIFT_NUSANTARA_HELP</AirliftHelp>
-				<AirliftButton>,Art/Interface/Buttons/Units/Galleon.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,5,9</AirliftButton>
+				<Airlift>
+					<iRange>10</iRange>
+					<CityCondition>
+						<bCoastal>1</bCoastal>
+					</CityCondition>
+					<bNoOcean>1</bNoOcean>
+					<OceanTech>TECH_ASTRONOMY</OceanTech>
+					<Text>TXT_KEY_AIRLIFT_NUSANTARA</Text>
+					<Help>TXT_KEY_AIRLIFT_NUSANTARA_HELP</Help>
+					<Button>,Art/Interface/Buttons/Units/Galleon.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,5,9</Button>
+				</Airlift>
 			</BuildingEffects>
 		</TraitInfo>
 		<TraitInfo>
