@@ -93,7 +93,7 @@ The classes of the game with members of the mod keep the text of BtS in their co
 | `CvPlot` | | | `resetTraitWorkshop();` | |
 | `CvMap` | | | `resetTraitWorkshop();` after the wrapping (`m_bWrapX`, `m_bWrapY`) is set | |
 
-Add the same calls to the functions of your mod. `CvMap::reset` also calls `applyTraitMapWrap();` (`CvMapWrap.cpp`) at the end of the `else` branch of the wrapping, after the map script: for a new map, it connects the edges of the map for the traits that the players start with.
+Add the same calls to the functions of your mod. `CvMap::reset` also calls `applyTraitMapWrap();` (`CvMapWrap.cpp`) at the end of the `else` branch of the wrapping, after the map script: for a new map, it connects or cuts the edges of the map for the traits that the players start with. `CvGame::update` calls `addNoWrapMessages` when `getTurnSlice() == 0`, and `CvCity::calculateDistanceMaintenanceTimes100` uses `CvMap::getUnitsPlotDistance` in place of `plotDistance`.
 
 `isWrapX`, `isWrapY`, `isWrap`, `plot` and `pointToPlot` of `CvMap` are now for the screen of the game itself (the exe). With `MapWrap/bUnitsWrapX` or `bUnitsWrapY` of the traits, their answer depends on the player who is looking. In the code of the DLL use `isWrapXINLINE`, `isWrapYINLINE` and `plotINLINE`, or a multiplayer game goes out of sync.
 

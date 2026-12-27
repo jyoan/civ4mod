@@ -149,7 +149,7 @@ public:
 	bool isTraitBonusInGame(BonusTypes eBonus) const;				// added by Trait Workshop: PrereqOrTraits of the bonus
 	bool isTraitListInGame(const std::vector<int>& aiTraits) const;	// added by Trait Workshop
 	bool isStartingTrait(CivilizationTypes eCivilization, LeaderHeadTypes eLeader, TraitTypes eTrait) const;	// added by Trait Workshop
-	bool isMapWrapInGame(bool bNorthSouth) const;	// added by Trait Workshop
+	bool isMapWrapInGame(bool bNorthSouth, bool bNoWrap = false) const;	// added by Trait Workshop
 	void updateTraitBonuses();										// added by Trait Workshop
 	void removeUnusedTraitBonuses();								// added by Trait Workshop
 	void doWanderingBonuses();										// added by Trait Workshop: iWanderTurns of the bonuses

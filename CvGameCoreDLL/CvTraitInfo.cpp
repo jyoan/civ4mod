@@ -103,6 +103,8 @@ m_bWrapY(false),
 m_bMeltIce(false),
 m_bUnitsWrapX(false),
 m_bUnitsWrapY(false),
+m_bNoWrapX(false),
+m_bNoWrapY(false),
 m_bFoundingVassal(false),
 m_iFoundingVassalCivilization(NO_CIVILIZATION),
 m_iFoundingVassalLeader(NO_LEADER),
@@ -952,9 +954,22 @@ bool CvTraitInfo::isUnitsWrapY() const
 	return m_bUnitsWrapY;
 }
 
+// MapWrap/bNoWrapX, bNoWrapY (added by Trait Workshop): the east and west edges / the north and south edges of the map are not
+// connected, for everyone, when a player starts with the trait (CvMap::reset) or has it later (CvMap::updateTraitWrap). The map
+// does not wrap again when the player dies
+bool CvTraitInfo::isNoWrapX() const
+{
+	return m_bNoWrapX;
+}
+
+bool CvTraitInfo::isNoWrapY() const
+{
+	return m_bNoWrapY;
+}
+
 bool CvTraitInfo::isAnyMapWrap() const
 {
-	return m_bWrapX || m_bWrapY || m_bUnitsWrapX || m_bUnitsWrapY;
+	return m_bWrapX || m_bWrapY || m_bUnitsWrapX || m_bUnitsWrapY || m_bNoWrapX || m_bNoWrapY;
 }
 
 // iDistantCityPlotHelp (added by Trait Workshop): the help of a plot, with a settler selected, tells whether a city there
@@ -4924,12 +4939,14 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 	m_aiStartBiasBonusValues.clear();
 	m_bSeaStart = false;
 	m_iSeaStartUnitClass = NO_UNITCLASS;
-	// MapWrap (added by Trait Workshop): bWrapX, bWrapY, bMeltIce, bUnitsWrapX, bUnitsWrapY
+	// MapWrap (added by Trait Workshop): bWrapX, bWrapY, bMeltIce, bUnitsWrapX, bUnitsWrapY, bNoWrapX, bNoWrapY
 	m_bWrapX = false;
 	m_bWrapY = false;
 	m_bMeltIce = false;
 	m_bUnitsWrapX = false;
 	m_bUnitsWrapY = false;
+	m_bNoWrapX = false;
+	m_bNoWrapY = false;
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "MapWrap"))
 	{
 		pXML->GetChildXmlValByName(&m_bWrapX, "bWrapX");
@@ -4937,6 +4954,8 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_bMeltIce, "bMeltIce");
 		pXML->GetChildXmlValByName(&m_bUnitsWrapX, "bUnitsWrapX");
 		pXML->GetChildXmlValByName(&m_bUnitsWrapY, "bUnitsWrapY");
+		pXML->GetChildXmlValByName(&m_bNoWrapX, "bNoWrapX");
+		pXML->GetChildXmlValByName(&m_bNoWrapY, "bNoWrapY");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "StartBias"))

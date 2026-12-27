@@ -44,6 +44,24 @@
 static void rescueIceTrappedUnits(const std::vector<int>& aiFrozenPlots);
 static void rebuildLandscape();
 
+// Whether a living player has a trait with MapWrap/bNoWrapX (east and west) or, with bNorthSouth, bNoWrapY (added by Trait Workshop)
+static bool isNoWrapTraitAlive(bool bNorthSouth)
+{
+	int iI;
+
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+
+		if (kPlayer.isAlive() && kPlayer.hasTraitFlag(bNorthSouth ? &CvTraitInfo::isNoWrapY : &CvTraitInfo::isNoWrapX))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
 // MapWrap of the traits during the game (added by Trait Workshop): an edge of the map is connected while a living player has a
 // trait with bWrapX (east and west) or bWrapY (north and south), on top of the wrapping the map was made with (the map
 // script and the traits the players started with, which stay: m_bBaseWrapX, m_bBaseWrapY). Called when a player gains or
@@ -64,6 +82,17 @@ void CvMap::updateTraitWrap()
 	if (numPlotsINLINE() == 0)
 	{
 		return;
+	}
+
+	// MapWrap/bNoWrapX, bNoWrapY (added by Trait Workshop): the map loses its own wrapping for good, also after the holder dies.
+	// The traits and Python can still connect the edges on top of it, as on any map that does not wrap
+	if (isNoWrapTraitAlive(false))
+	{
+		m_bBaseWrapX = false;
+	}
+	if (isNoWrapTraitAlive(true))
+	{
+		m_bBaseWrapY = false;
 	}
 
 	bNewWrapX = m_bBaseWrapX || m_bExtraWrapX;
@@ -320,12 +349,12 @@ void CvMap::setWrap(bool bNewWrapX, bool bNewWrapY)
 		{
 			if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).isHuman())
 			{
-				if (bChangeX)
+				if (bChangeX && (isWrapXINLINE() || GC.getGameINLINE().getElapsedGameTurns() > 0))	// a cut at the start: addNoWrapMessages
 				{
 					szBuffer = gDLL->getText(isWrapXINLINE() ? "TXT_KEY_MAP_WRAP_X_ON" : "TXT_KEY_MAP_WRAP_X_OFF");
 					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 				}
-				if (bChangeY)
+				if (bChangeY && (isWrapYINLINE() || GC.getGameINLINE().getElapsedGameTurns() > 0))	// a cut at the start: addNoWrapMessages
 				{
 					szBuffer = gDLL->getText(isWrapYINLINE() ? "TXT_KEY_MAP_WRAP_Y_ON" : "TXT_KEY_MAP_WRAP_Y_OFF");
 					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
@@ -486,6 +515,14 @@ void CvMap::updateUnitsWrap()
 	for (iI = 0; iI < (int)apEdgeCities.size(); iI++)
 	{
 		apEdgeCities[iI]->endMapWrapChange();
+	}
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive())
+		{
+			GET_PLAYER((PlayerTypes)iI).updateMaintenance();	// across the edges (getUnitsPlotDistance)
+		}
 	}
 
 	for (iI = 0; iI < numPlotsINLINE(); iI++)
@@ -654,6 +691,42 @@ void CvMap::wrapUnitsDifference(PlayerTypes ePlayer, int& iDX, int& iDY) const
 	if (!isWrapYINLINE() && isUnitsWrapY(ePlayer))
 	{
 		iDY = wrapCoordDifference(iDY, getGridHeightINLINE(), true);
+	}
+}
+
+// plotDistance for the distance maintenance: across the edges the units of ePlayer cross (added by Trait Workshop)
+int CvMap::getUnitsPlotDistance(PlayerTypes ePlayer, int iX1, int iY1, int iX2, int iY2) const
+{
+	int iDX = coordDistance(iX1, iX2, getGridWidthINLINE(), isWrapXINLINE() || isUnitsWrapX(ePlayer));
+	int iDY = coordDistance(iY1, iY2, getGridHeightINLINE(), isWrapYINLINE() || isUnitsWrapY(ePlayer));
+
+	return (std::max(iDX, iDY) + (std::min(iDX, iDY) / 2));
+}
+
+// MapWrap/bNoWrapX, bNoWrapY (added by Trait Workshop): at the start of the game (CvGame::update, before the first turn), tells
+// the human players whose units do not cross the edges that the map does not wrap
+void CvMap::addNoWrapMessages() const
+{
+	CvWString szBuffer;
+	bool bX;
+	bool bY;
+	int iI;
+
+	bX = (!isWrapXINLINE() && isNoWrapTraitAlive(false));
+	bY = (!isWrapYINLINE() && isNoWrapTraitAlive(true));
+	if (!bX && !bY)
+	{
+		return;
+	}
+
+	szBuffer = gDLL->getText((bX && bY) ? "TXT_KEY_MAP_NOT_CONNECTED" : (bX ? "TXT_KEY_MAP_NOT_CONNECTED_X" : "TXT_KEY_MAP_NOT_CONNECTED_Y"));
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).isHuman() && !isUnitsWrap((PlayerTypes)iI))
+		{
+			gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+		}
 	}
 }
 
@@ -1033,11 +1106,12 @@ bool CvMap::setIceMelted(bool bNewValue, std::vector<int>& aiFrozenPlots)
 }
 
 // Whether a civilization or leader in the game starts with a trait that connects the edges of the map (added by Trait Workshop):
-// MapWrap/bWrapX (east and west) or, with bNorthSouth, MapWrap/bWrapY (north and south). Used by CvMap::reset, so like
+// MapWrap/bWrapX (east and west) or, with bNorthSouth, MapWrap/bWrapY (north and south), or with bNoWrap the trait that cuts
+// them (bNoWrapX, bNoWrapY). Used by CvMap::reset, so like
 // isTraitListInGame it asks the slots: the map is made before the players are. Only the traits the players start with count
 // (isStartingTrait); the traits given during the game connect the edges later (CvMap::updateTraitWrap). A slot whose
 // civilization or leader is not chosen yet does not count
-bool CvGame::isMapWrapInGame(bool bNorthSouth) const
+bool CvGame::isMapWrapInGame(bool bNorthSouth, bool bNoWrap) const
 {
 	int iI, iJ;
 
@@ -1059,7 +1133,7 @@ bool CvGame::isMapWrapInGame(bool bNorthSouth) const
 			{
 				const CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iJ);
 
-				if (bNorthSouth ? kTrait.isWrapY() : kTrait.isWrapX())
+				if (bNorthSouth ? (bNoWrap ? kTrait.isNoWrapY() : kTrait.isWrapY()) : (bNoWrap ? kTrait.isNoWrapX() : kTrait.isWrapX()))
 				{
 					if (isStartingTrait(eCiv, eLeader, (TraitTypes)iJ))
 					{
@@ -1080,6 +1154,15 @@ void CvMap::applyTraitMapWrap()
 {
 	if (GC.getNumTraitInfos() > 0)
 	{
+		// bNoWrapX, bNoWrapY first, so that the map script makes a map that does not wrap; bWrapX, bWrapY connect on top of it
+		if (GC.getGameINLINE().isMapWrapInGame(false, true))
+		{
+			m_bWrapX = false;
+		}
+		if (GC.getGameINLINE().isMapWrapInGame(true, true))
+		{
+			m_bWrapY = false;
+		}
 		if (GC.getGameINLINE().isMapWrapInGame(false))
 		{
 			m_bWrapX = true;

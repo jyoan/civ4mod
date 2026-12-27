@@ -93,7 +93,7 @@ Mod のメンバーを持つゲームのクラスは、コンストラクタ、�
 | `CvPlot` | | | `resetTraitWorkshop();` | |
 | `CvMap` | | | 地図の端のつながり（`m_bWrapX`、`m_bWrapY`）が決まった後に `resetTraitWorkshop();` | |
 
-自分の Mod の関数にも同じ呼び出しを足してください。`CvMap::reset` は、端のつながりを決める `else` の側の最後（地図スクリプトの後）で `applyTraitMapWrap();`（`CvMapWrap.cpp`）も呼びます。新しい地図のときに、プレイヤーが最初から持つ志向に合わせて地図の端をつなぎます。
+自分の Mod の関数にも同じ呼び出しを足してください。`CvMap::reset` は、端のつながりを決める `else` の側の最後（地図スクリプトの後）で `applyTraitMapWrap();`（`CvMapWrap.cpp`）も呼びます。新しい地図のときに、プレイヤーが最初から持つ志向に合わせて地図の端をつなぐか切ります。`CvGame::update` は `getTurnSlice() == 0` のときに `addNoWrapMessages` を呼び、`CvCity::calculateDistanceMaintenanceTimes100` は `plotDistance` の代わりに `CvMap::getUnitsPlotDistance` を使います。
 
 `CvMap` の `isWrapX`・`isWrapY`・`isWrap`・`plot`・`pointToPlot` は、ゲーム本体（exe）の画面のためのものになりました。志向の `MapWrap/bUnitsWrapX`・`bUnitsWrapY` があると、見ているプレイヤーによって答えが変わります。DLL のコードでは `isWrapXINLINE`・`isWrapYINLINE`・`plotINLINE` を使ってください。そうしないと、マルチプレイの同期が外れます。
 
