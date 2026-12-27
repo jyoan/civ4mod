@@ -5498,7 +5498,7 @@
 					<iMax>30</iMax>
 				</TechGap>
 			</ConditionalCombat>
-			<Button>,Art/Interface/Buttons/Promotions/Combat1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,8,2</Button>
+			<Button>Art/Interface/Buttons/Promotions/PROMOTION_ARAUCO_RESISTANCE.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_LAUTARO_SPOILS</Type>
@@ -5514,7 +5514,7 @@
 				<iExperiencePercent>100</iExperiencePercent>
 				<bUpgradeToLoser>1</bUpgradeToLoser>
 			</CombatSpoils>
-			<Button>,Art/Interface/Buttons/Promotions/Combat3.dds,Art/Interface/Buttons/Promotions_Atlas.dds,2,6</Button>
+			<Button>Art/Interface/Buttons/Promotions/PROMOTION_LAUTARO_SPOILS.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_MALON</Type>
@@ -5525,7 +5525,7 @@
 			<Pillage>
 				<bNoMoveCost>1</bNoMoveCost>
 			</Pillage>
-			<Button>,Art/Interface/Buttons/Promotions/Amphibious.dds,Art/Interface/Buttons/Promotions_Atlas.dds,3,1</Button>
+			<Button>Art/Interface/Buttons/Promotions/PROMOTION_MALON.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_COUNTING_COUP</Type>
@@ -5535,7 +5535,7 @@
 			<ConditionalCombat>
 				<iFlatlandWithdrawal>25</iFlatlandWithdrawal>
 			</ConditionalCombat>
-			<Button>,Art/Interface/Buttons/Promotions/Mobility1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,1,4</Button>
+			<Button>Art/Interface/Buttons/Promotions/PROMOTION_COUNTING_COUP.dds</Button>
 			<!-- Added to the 1 of a withdrawal in BtS (EXPERIENCE_FROM_WITHDRAWL): 3 in all -->
 			<Actions>
 				<Action>
@@ -5552,7 +5552,7 @@
 			<ConditionalCombat>
 				<iInBorders>20</iInBorders>
 			</ConditionalCombat>
-			<Button>,Art/Interface/Buttons/Promotions/Guerilla1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,5,5</Button>
+			<Button>Art/Interface/Buttons/Promotions/PROMOTION_BLACK_HILLS.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_STEPPE_UNITY</Type>
@@ -5563,7 +5563,7 @@
 			<CombatSpoils>
 				<iBarbarianCapturePercent>50</iBarbarianCapturePercent>
 			</CombatSpoils>
-			<Button>,Art/Interface/Buttons/Promotions/Combat5.dds,Art/Interface/Buttons/Warlords_Atlas_1.dds,5,10</Button>
+			<Button>Art/Interface/Buttons/Promotions/PROMOTION_STEPPE_UNITY.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_CRETAN_BOW</Type>
@@ -5571,7 +5571,7 @@
 			<ConditionalCombat>
 				<iInBorders>25</iInBorders>
 			</ConditionalCombat>
-			<Button>,Art/Interface/Buttons/Promotions/Drill4.dds,Art/Interface/Buttons/Promotions_Atlas.dds,5,3</Button>
+			<Button>Art/Interface/Buttons/Promotions/PROMOTION_CRETAN_BOW.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_COASTAL_GUARD</Type>
@@ -5580,14 +5580,14 @@
 			<ConditionalCombat>
 				<iCoastal>15</iCoastal>
 			</ConditionalCombat>
-			<Button>,Art/Interface/Buttons/Promotions/Drill4.dds,Art/Interface/Buttons/Promotions_Atlas.dds,5,3</Button>
+			<Button>Art/Interface/Buttons/Promotions/PROMOTION_COASTAL_GUARD.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_RAGING_WIND</Type>
 			<Description>TXT_KEY_PROMOTION_RAGING_WIND</Description>
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<bAIControl>1</bAIControl>
-			<Button>,Art/Interface/Buttons/Promotions/Flanking1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,6,3</Button>
+			<Button>Art/Interface/Buttons/Promotions/PROMOTION_RAGING_WIND.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_JUST_WAR</Type>
@@ -5596,7 +5596,7 @@
 			<ConditionalCombat>
 				<iJustWar>10</iJustWar>
 			</ConditionalCombat>
-			<Button>,Art/Interface/Buttons/Buildings/Courthouse.dds,Art/Interface/Buttons/Buildings_Atlas.dds,4,2</Button>
+			<Button>Art/Interface/Buttons/Promotions/PROMOTION_JUST_WAR.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SARISSA</Type>
@@ -5608,7 +5608,7 @@
 					<iRearPercent>-50</iRearPercent>
 				</Facing>
 			</ConditionalCombat>
-			<Button>,Art/Interface/Buttons/Promotions/Formation.dds,Art/Interface/Buttons/Promotions_Atlas.dds,1,2</Button>
+			<Button>Art/Interface/Buttons/Promotions/PROMOTION_SARISSA.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_WATERS_OF_DEATH</Type>
@@ -5622,7 +5622,7 @@
 					</ImpassablePlotPassage>
 				</ImpassablePlotPassages>
 			</Movement>
-			<Button>,Art/Interface/Buttons/Promotions/Navigation2.dds,Art/Interface/Buttons/Promotions_Atlas.dds,8,4</Button>
+			<Button>Art/Interface/Buttons/Promotions/PROMOTION_WATERS_OF_DEATH.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_DRIFT_ICE</Type>
@@ -5636,7 +5636,7 @@
 					</ImpassablePlotPassage>
 				</ImpassablePlotPassages>
 			</Movement>
-			<Button>,Art/Interface/Buttons/Promotions/Navigation2.dds,Art/Interface/Buttons/Promotions_Atlas.dds,8,4</Button>
+			<Button>Art/Interface/Buttons/Promotions/PROMOTION_DRIFT_ICE.dds</Button>
 		</PromotionInfo>
 	</PromotionInfos>
 </Civ4PromotionInfos>

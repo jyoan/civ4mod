@@ -258,5 +258,33 @@
 			<KFM>Art/Structures/Improvements/IncaTunnel/Mine.kfm</KFM>
 			<Button>Art/Interface/Buttons/Builds/BUILD_INCA_TUNNEL.dds</Button>
 		</ImprovementArtInfo>
+		<!-- v3 art (added by Trait Workshop) -->
+		<ImprovementArtInfo>
+			<Type>ART_DEF_IMPROVEMENT_CHEMAMULL</Type>
+			<bExtraAnimations>0</bExtraAnimations>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/ForestPreserve/ForestPreserve.nif</NIF>
+			<KFM>Art/Structures/Improvements/ForestPreserve/ForestPreserve.kfm</KFM>
+			<Button>Art/Interface/Buttons/Builds/BUILD_CHEMAMULL.dds</Button>
+		</ImprovementArtInfo>
+		<ImprovementArtInfo>
+			<Type>ART_DEF_IMPROVEMENT_THEME_FORT</Type>
+			<bExtraAnimations>0</bExtraAnimations>
+			<fScale>0.5</fScale>
+			<fInterfaceScale>1.5</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Fort/eu_med_fort.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Builds/BUILD_THEME_FORT.dds</Button>
+		</ImprovementArtInfo>
+		<ImprovementArtInfo>
+			<Type>ART_DEF_IMPROVEMENT_CHINAMPA</Type>
+			<bExtraAnimations>0</bExtraAnimations>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Nets/Nets.nif</NIF>
+			<KFM>Art/Structures/Improvements/Nets/Nets.kfm</KFM>
+			<Button>Art/Interface/Buttons/Builds/BUILD_CHINAMPA.dds</Button>
+		</ImprovementArtInfo>
 	</ImprovementArtInfos>
 </Civ4ArtDefines>

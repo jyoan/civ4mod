@@ -32097,7 +32097,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_IROQUOIS_LONGHOUSE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_IROQUOIS_LONGHOUSE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_FORGE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_IROQUOIS_LONGHOUSE</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -32296,7 +32296,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_BRAZIL_BOTANICAL_GARDEN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_BRAZIL_BOTANICAL_GARDEN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_OBSERVATORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_BRAZIL_BOTANICAL_GARDEN</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -32476,7 +32476,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_VENICE_ARSENALE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_VENICE_ARSENALE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_DRYDOCK</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_VENICE_ARSENALE</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -32653,7 +32653,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_AUSTRIA_COFFEE_HOUSE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_AUSTRIA_COFFEE_HOUSE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_GROCER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_AUSTRIA_COFFEE_HOUSE</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -32843,7 +32843,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_MINOA_BULL_COURT_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MINOA_BULL_COURT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_COLOSSEUM</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_MINOA_BULL_COURT</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -33190,7 +33190,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_HITTITE_LION_GATE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_HITTITE_LION_GATE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_WALLS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_HITTITE_LION_GATE</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -33366,7 +33366,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_INDONESIA_CANDI_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_INDONESIA_CANDI_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MONUMENT</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_INDONESIA_CANDI</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -33541,7 +33541,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_ASSYRIA_EKAL_MASHARTI_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_ASSYRIA_EKAL_MASHARTI_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BARRACKS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_ASSYRIA_EKAL_MASHARTI</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -33714,7 +33714,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_RYUKYU_GUSUKU_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_RYUKYU_GUSUKU_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CASTLE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_RYUKYU_GUSUKU</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>

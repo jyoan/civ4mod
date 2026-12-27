@@ -412,7 +412,7 @@
 			<fInterfaceScale>1.6</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Spices/Spices.nif</NIF>
 			<KFM>Art/Terrain/Resources/Spices/Spices.kfm</KFM>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Spices.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,5,14</Button>
+			<Button>Art/Interface/Buttons/Resources/BONUS_NUTMEG.dds</Button>
 			<FontButtonIndex>28</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -421,7 +421,7 @@
 			<fInterfaceScale>1.6</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Spices/Spices.nif</NIF>
 			<KFM>Art/Terrain/Resources/Spices/Spices.kfm</KFM>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Spices.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,5,14</Button>
+			<Button>Art/Interface/Buttons/Resources/BONUS_CLOVES.dds</Button>
 			<FontButtonIndex>28</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -430,7 +430,7 @@
 			<fInterfaceScale>1.6</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Spices/Spices.nif</NIF>
 			<KFM>Art/Terrain/Resources/Spices/Spices.kfm</KFM>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Spices.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,5,14</Button>
+			<Button>Art/Interface/Buttons/Resources/BONUS_CINNAMON.dds</Button>
 			<FontButtonIndex>28</FontButtonIndex>
 		</BonusArtInfo>
 	</BonusArtInfos>

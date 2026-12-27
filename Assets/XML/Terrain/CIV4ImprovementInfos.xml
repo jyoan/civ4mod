@@ -4606,7 +4606,7 @@
 			<Type>IMPROVEMENT_CHEMAMULL</Type>
 			<Description>TXT_KEY_IMPROVEMENT_CHEMAMULL</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_CHEMAMULL_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_FOREST_PRESERVE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_CHEMAMULL</ArtDefineTag>
 			<AdjacentPeakYieldChanges>
 				<iYield>0</iYield>
 				<iYield>0</iYield>
@@ -4667,7 +4667,7 @@
 			<Type>IMPROVEMENT_THEME_FORT</Type>
 			<Description>TXT_KEY_IMPROVEMENT_THEME_FORT</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_THEME_FORT_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_FORT</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_THEME_FORT</ArtDefineTag>
 			<YieldChanges/>
 			<bActsAsCity>1</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
@@ -4744,7 +4744,7 @@
 			<Type>IMPROVEMENT_CHINAMPA</Type>
 			<Description>TXT_KEY_IMPROVEMENT_CHINAMPA</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_CHINAMPA_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_FISHING_BOATS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_CHINAMPA</ArtDefineTag>
 			<PrereqNatureYields>
 				<iYield>0</iYield>
 				<iYield>0</iYield>

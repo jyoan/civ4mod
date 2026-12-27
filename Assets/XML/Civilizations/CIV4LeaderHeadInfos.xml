@@ -44427,7 +44427,7 @@
 			<Type>LEADER_LAUTARO</Type>
 			<Description>TXT_KEY_LEADER_LAUTARO</Description>
 			<Civilopedia>TXT_KEY_LEADER_LAUTARO_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_SITTING_BULL</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_LAUTARO</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
@@ -44974,7 +44974,7 @@
 			<Type>LEADER_WILLIAM_III</Type>
 			<Description>TXT_KEY_LEADER_WILLIAM_III</Description>
 			<Civilopedia>TXT_KEY_LEADER_WILLIAM_III_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_WILLEM_VAN_ORANJE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_WILLIAM_III</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
@@ -45549,7 +45549,7 @@
 			<Type>LEADER_HIAWATHA</Type>
 			<Description>TXT_KEY_LEADER_HIAWATHA</Description>
 			<Civilopedia>TXT_KEY_LEADER_HIAWATHA_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_SITTING_BULL</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_HIAWATHA</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>10</iBasePeaceWeight>
@@ -46108,7 +46108,7 @@
 			<Type>LEADER_PEDRO_II</Type>
 			<Description>TXT_KEY_LEADER_PEDRO_II</Description>
 			<Civilopedia>TXT_KEY_LEADER_PEDRO_II_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_JOAO</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_PEDRO_II</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
@@ -46663,7 +46663,7 @@
 			<Type>LEADER_DANDOLO</Type>
 			<Description>TXT_KEY_LEADER_DANDOLO</Description>
 			<Civilopedia>TXT_KEY_LEADER_DANDOLO_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_CHARLEMAGNE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_DANDOLO</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
@@ -47229,7 +47229,7 @@
 			<Type>LEADER_MARIA_THERESA</Type>
 			<Description>TXT_KEY_LEADER_MARIA_THERESA</Description>
 			<Civilopedia>TXT_KEY_LEADER_MARIA_THERESA_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_VICTORIA</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_MARIA_THERESA</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
@@ -47796,7 +47796,7 @@
 			<Type>LEADER_HENRY_NAVIGATOR</Type>
 			<Description>TXT_KEY_LEADER_HENRY_NAVIGATOR</Description>
 			<Civilopedia>TXT_KEY_LEADER_HENRY_NAVIGATOR_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_JOAO</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_HENRY_NAVIGATOR</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
@@ -48355,7 +48355,7 @@
 			<Type>LEADER_CHARLES_I</Type>
 			<Description>TXT_KEY_LEADER_CHARLES_I</Description>
 			<Civilopedia>TXT_KEY_LEADER_CHARLES_I_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_CHARLEMAGNE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_CHARLES_I</ArtDefineTag>
 			<iWonderConstructRand>15</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
@@ -48897,7 +48897,7 @@
 			<Type>LEADER_CHARLES_V</Type>
 			<Description>TXT_KEY_LEADER_CHARLES_V</Description>
 			<Civilopedia>TXT_KEY_LEADER_CHARLES_V_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_CHARLEMAGNE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_CHARLES_V</ArtDefineTag>
 			<iWonderConstructRand>15</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
@@ -49439,7 +49439,7 @@
 			<Type>LEADER_PHILIP_II</Type>
 			<Description>TXT_KEY_LEADER_PHILIP_II</Description>
 			<Civilopedia>TXT_KEY_LEADER_PHILIP_II_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_JOAO</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_PHILIP_II</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
@@ -50005,7 +50005,7 @@
 			<Type>LEADER_NERVA</Type>
 			<Description>TXT_KEY_LEADER_NERVA</Description>
 			<Civilopedia>TXT_KEY_LEADER_NERVA_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_AUGUSTUS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_NERVA</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>9</iBasePeaceWeight>
@@ -50551,7 +50551,7 @@
 			<Type>LEADER_TRAJAN</Type>
 			<Description>TXT_KEY_LEADER_TRAJAN</Description>
 			<Civilopedia>TXT_KEY_LEADER_TRAJAN_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_JULIUS_CAESAR</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_TRAJAN</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
@@ -51102,7 +51102,7 @@
 			<Type>LEADER_HADRIAN</Type>
 			<Description>TXT_KEY_LEADER_HADRIAN</Description>
 			<Civilopedia>TXT_KEY_LEADER_HADRIAN_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_PERICLES</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_HADRIAN</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
@@ -51661,7 +51661,7 @@
 			<Type>LEADER_ANTONINUS_PIUS</Type>
 			<Description>TXT_KEY_LEADER_ANTONINUS_PIUS</Description>
 			<Civilopedia>TXT_KEY_LEADER_ANTONINUS_PIUS_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_JUSTINIAN</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_ANTONINUS_PIUS</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>10</iBasePeaceWeight>
@@ -52224,7 +52224,7 @@
 			<Type>LEADER_MARCUS_AURELIUS</Type>
 			<Description>TXT_KEY_LEADER_MARCUS_AURELIUS</Description>
 			<Civilopedia>TXT_KEY_LEADER_MARCUS_AURELIUS_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_CHARLEMAGNE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_MARCUS_AURELIUS</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>9</iBasePeaceWeight>
@@ -52791,7 +52791,7 @@
 			<Type>LEADER_MINOS</Type>
 			<Description>TXT_KEY_LEADER_MINOS</Description>
 			<Civilopedia>TXT_KEY_LEADER_MINOS_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_PERICLES</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_MINOS</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
@@ -53350,7 +53350,7 @@
 			<Type>LEADER_MAUI</Type>
 			<Description>TXT_KEY_LEADER_MAUI</Description>
 			<Civilopedia>TXT_KEY_LEADER_MAUI_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_KAMEHAMEHA</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_MAUI</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
@@ -53905,7 +53905,7 @@
 			<Type>LEADER_HOJO_TOKIMUNE</Type>
 			<Description>TXT_KEY_LEADER_HOJO_TOKIMUNE</Description>
 			<Civilopedia>TXT_KEY_LEADER_HOJO_TOKIMUNE_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_HIDEYOSHI</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_HOJO_TOKIMUNE</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>5</iBasePeaceWeight>
@@ -54457,7 +54457,7 @@
 			<Type>LEADER_GROTIUS</Type>
 			<Description>TXT_KEY_LEADER_GROTIUS</Description>
 			<Civilopedia>TXT_KEY_LEADER_GROTIUS_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_WILLEM_VAN_ORANJE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_GROTIUS</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
@@ -55032,7 +55032,7 @@
 			<Type>LEADER_PHILIP_MACEDON</Type>
 			<Description>TXT_KEY_LEADER_PHILIP_MACEDON</Description>
 			<Civilopedia>TXT_KEY_LEADER_PHILIP_MACEDON_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_ALEXANDER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_PHILIP_MACEDON</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
@@ -55586,7 +55586,7 @@
 			<Type>LEADER_HATTUSILI</Type>
 			<Description>TXT_KEY_LEADER_HATTUSILI</Description>
 			<Civilopedia>TXT_KEY_LEADER_HATTUSILI_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_HAMMURABI</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_HATTUSILI</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
@@ -56145,7 +56145,7 @@
 			<Type>LEADER_SEJONG</Type>
 			<Description>TXT_KEY_LEADER_SEJONG</Description>
 			<Civilopedia>TXT_KEY_LEADER_SEJONG_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_WANGKON</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_SEJONG</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>9</iBasePeaceWeight>
@@ -56718,7 +56718,7 @@
 			<Type>LEADER_DIDO</Type>
 			<Description>TXT_KEY_LEADER_DIDO</Description>
 			<Civilopedia>TXT_KEY_LEADER_DIDO_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_HATSHEPSUT</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_DIDO</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>7</iBasePeaceWeight>
@@ -57286,7 +57286,7 @@
 			<Type>LEADER_BASIL_II</Type>
 			<Description>TXT_KEY_LEADER_BASIL_II</Description>
 			<Civilopedia>TXT_KEY_LEADER_BASIL_II_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_JUSTINIAN</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_BASIL_II</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>3</iBasePeaceWeight>
@@ -57840,7 +57840,7 @@
 			<Type>LEADER_ITZCOATL</Type>
 			<Description>TXT_KEY_LEADER_ITZCOATL</Description>
 			<Civilopedia>TXT_KEY_LEADER_ITZCOATL_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_MONTEZUMA</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_ITZCOATL</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>3</iBasePeaceWeight>
@@ -58397,7 +58397,7 @@
 			<Type>LEADER_ZIUSUDRA</Type>
 			<Description>TXT_KEY_LEADER_ZIUSUDRA</Description>
 			<Civilopedia>TXT_KEY_LEADER_ZIUSUDRA_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_GILGAMESH</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_ZIUSUDRA</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
@@ -58951,7 +58951,7 @@
 			<Type>LEADER_GAJAH_MADA</Type>
 			<Description>TXT_KEY_LEADER_GAJAH_MADA</Description>
 			<Civilopedia>TXT_KEY_LEADER_GAJAH_MADA_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_SURYAVARMAN</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_GAJAH_MADA</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>1</iBasePeaceWeight>
@@ -59521,7 +59521,7 @@
 			<Type>LEADER_ERIK_THE_RED</Type>
 			<Description>TXT_KEY_LEADER_ERIK_THE_RED</Description>
 			<Civilopedia>TXT_KEY_LEADER_ERIK_THE_RED_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_RAGNAR</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_ERIK_THE_RED</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
@@ -60078,7 +60078,7 @@
 			<Type>LEADER_ODA_NOBUNAGA</Type>
 			<Description>TXT_KEY_LEADER_ODA_NOBUNAGA</Description>
 			<Civilopedia>TXT_KEY_LEADER_ODA_NOBUNAGA_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_TOKUGAWA</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_ODA_NOBUNAGA</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
@@ -60654,7 +60654,7 @@
 			<Type>LEADER_MEDB</Type>
 			<Description>TXT_KEY_LEADER_MEDB</Description>
 			<Civilopedia>TXT_KEY_LEADER_MEDB_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_BOUDICA</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_MEDB</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
@@ -61216,7 +61216,7 @@
 			<Type>LEADER_TIGLATH_PILESER</Type>
 			<Description>TXT_KEY_LEADER_TIGLATH_PILESER</Description>
 			<Civilopedia>TXT_KEY_LEADER_TIGLATH_PILESER_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_GILGAMESH</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_TIGLATH_PILESER</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>1</iBasePeaceWeight>
@@ -61766,7 +61766,7 @@
 			<Type>LEADER_ASHURBANIPAL</Type>
 			<Description>TXT_KEY_LEADER_ASHURBANIPAL</Description>
 			<Civilopedia>TXT_KEY_LEADER_ASHURBANIPAL_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_HAMMURABI</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_ASHURBANIPAL</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
@@ -62325,7 +62325,7 @@
 			<Type>LEADER_DUKE_OF_ZHOU</Type>
 			<Description>TXT_KEY_LEADER_DUKE_OF_ZHOU</Description>
 			<Civilopedia>TXT_KEY_LEADER_DUKE_OF_ZHOU_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_QIN_SHI_HUANG</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_DUKE_OF_ZHOU</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>7</iBasePeaceWeight>
@@ -62871,7 +62871,7 @@
 			<Type>LEADER_PTOLEMY_III</Type>
 			<Description>TXT_KEY_LEADER_PTOLEMY_III</Description>
 			<Civilopedia>TXT_KEY_LEADER_PTOLEMY_III_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_ALEXANDER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_PTOLEMY_III</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>5</iBasePeaceWeight>
@@ -63430,7 +63430,7 @@
 			<Type>LEADER_TAIGONG_WANG</Type>
 			<Description>TXT_KEY_LEADER_TAIGONG_WANG</Description>
 			<Civilopedia>TXT_KEY_LEADER_TAIGONG_WANG_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_WANGKON</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_TAIGONG_WANG</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
@@ -63999,7 +63999,7 @@
 			<Type>LEADER_BOQIN</Type>
 			<Description>TXT_KEY_LEADER_BOQIN</Description>
 			<Civilopedia>TXT_KEY_LEADER_BOQIN_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_QIN_SHI_HUANG</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_BOQIN</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
@@ -64541,7 +64541,7 @@
 			<Type>LEADER_DUKE_OF_SHAO</Type>
 			<Description>TXT_KEY_LEADER_DUKE_OF_SHAO</Description>
 			<Civilopedia>TXT_KEY_LEADER_DUKE_OF_SHAO_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_KUBLAI_KHAN</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_DUKE_OF_SHAO</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>1</iBasePeaceWeight>
@@ -65092,7 +65092,7 @@
 			<Type>LEADER_SHU_YU</Type>
 			<Description>TXT_KEY_LEADER_SHU_YU</Description>
 			<Civilopedia>TXT_KEY_LEADER_SHU_YU_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_QIN_SHI_HUANG</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_SHU_YU</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
@@ -65634,7 +65634,7 @@
 			<Type>LEADER_KANG_SHU</Type>
 			<Description>TXT_KEY_LEADER_KANG_SHU</Description>
 			<Civilopedia>TXT_KEY_LEADER_KANG_SHU_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_KUBLAI_KHAN</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_KANG_SHU</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>1</iBasePeaceWeight>
@@ -66185,7 +66185,7 @@
 			<Type>LEADER_WEIZI_QI</Type>
 			<Description>TXT_KEY_LEADER_WEIZI_QI</Description>
 			<Civilopedia>TXT_KEY_LEADER_WEIZI_QI_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_WANGKON</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_WEIZI_QI</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
@@ -66754,7 +66754,7 @@
 			<Type>LEADER_SHO_SHIN</Type>
 			<Description>TXT_KEY_LEADER_SHO_SHIN</Description>
 			<Civilopedia>TXT_KEY_LEADER_SHO_SHIN_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_QIN_SHI_HUANG</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_SHO_SHIN</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>

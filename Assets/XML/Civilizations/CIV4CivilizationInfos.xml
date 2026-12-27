@@ -6116,7 +6116,7 @@
 			<Adjective>TXT_KEY_CIV_MAPUCHE_ADJECTIVE</Adjective>
 			<Civilopedia>TXT_KEY_CIV_MAPUCHE_PEDIA</Civilopedia>
 			<DefaultPlayerColor>PLAYERCOLOR_DARK_GREEN</DefaultPlayerColor>
-			<ArtDefineTag>ART_DEF_CIVILIZATION_NATIVE_AMERICA</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_MAPUCHE</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_SOUTH_AMERICA</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_SOUTH_AMERICA</UnitArtStyleType>
 			<bPlayable>1</bPlayable>
@@ -6197,7 +6197,7 @@
 			<Adjective>TXT_KEY_CIV_IROQUOIS_ADJECTIVE</Adjective>
 			<Civilopedia>TXT_KEY_CIV_IROQUOIS_PEDIA</Civilopedia>
 			<DefaultPlayerColor>PLAYERCOLOR_GREEN_AND_BLACK</DefaultPlayerColor>
-			<ArtDefineTag>ART_DEF_CIVILIZATION_NATIVE_AMERICA</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_IROQUOIS</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_SOUTH_AMERICA</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_SOUTH_AMERICA</UnitArtStyleType>
 			<bPlayable>1</bPlayable>
@@ -6293,7 +6293,7 @@
 			<Adjective>TXT_KEY_CIV_BRAZIL_ADJECTIVE</Adjective>
 			<Civilopedia>TXT_KEY_CIV_BRAZIL_PEDIA</Civilopedia>
 			<DefaultPlayerColor>PLAYERCOLOR_GOLD_AND_BLACK</DefaultPlayerColor>
-			<ArtDefineTag>ART_DEF_CIVILIZATION_PORTUGAL</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_BRAZIL</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_EUROPEAN</UnitArtStyleType>
 			<bPlayable>1</bPlayable>
@@ -6389,7 +6389,7 @@
 			<Adjective>TXT_KEY_CIV_VENICE_ADJECTIVE</Adjective>
 			<Civilopedia>TXT_KEY_CIV_VENICE_PEDIA</Civilopedia>
 			<DefaultPlayerColor>PLAYERCOLOR_RED_AND_GOLD</DefaultPlayerColor>
-			<ArtDefineTag>ART_DEF_CIVILIZATION_ROME</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_VENICE</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_EUROPEAN</UnitArtStyleType>
 			<bPlayable>1</bPlayable>
@@ -6486,7 +6486,7 @@
 			<Adjective>TXT_KEY_CIV_AUSTRIA_ADJECTIVE</Adjective>
 			<Civilopedia>TXT_KEY_CIV_AUSTRIA_PEDIA</Civilopedia>
 			<DefaultPlayerColor>PLAYERCOLOR_DARK_INDIGO_AND_WHITE</DefaultPlayerColor>
-			<ArtDefineTag>ART_DEF_CIVILIZATION_HOLY_ROMAN</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_AUSTRIA</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_EUROPEAN</UnitArtStyleType>
 			<bPlayable>1</bPlayable>
@@ -6582,7 +6582,7 @@
 			<Adjective>TXT_KEY_CIV_MINOA_ADJECTIVE</Adjective>
 			<Civilopedia>TXT_KEY_CIV_MINOA_PEDIA</Civilopedia>
 			<DefaultPlayerColor>PLAYERCOLOR_CYAN_AND_GRAY</DefaultPlayerColor>
-			<ArtDefineTag>ART_DEF_CIVILIZATION_GREECE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_MINOA</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_GRECO_ROMAN</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_GRECO_ROMAN</UnitArtStyleType>
 			<bPlayable>1</bPlayable>
@@ -6679,7 +6679,7 @@
 			<Adjective>TXT_KEY_CIV_HITTITE_ADJECTIVE</Adjective>
 			<Civilopedia>TXT_KEY_CIV_HITTITE_PEDIA</Civilopedia>
 			<DefaultPlayerColor>PLAYERCOLOR_BLACK_AND_GREEN</DefaultPlayerColor>
-			<ArtDefineTag>ART_DEF_CIVILIZATION_SUMERIA</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_HITTITE</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_MIDDLE_EAST</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_MIDDLE_EAST</UnitArtStyleType>
 			<bPlayable>1</bPlayable>
@@ -6767,7 +6767,7 @@
 			<Adjective>TXT_KEY_CIV_INDONESIA_ADJECTIVE</Adjective>
 			<Civilopedia>TXT_KEY_CIV_INDONESIA_PEDIA</Civilopedia>
 			<DefaultPlayerColor>PLAYERCOLOR_DARK_RED</DefaultPlayerColor>
-			<ArtDefineTag>ART_DEF_CIVILIZATION_KHMER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_INDONESIA</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_ASIAN</UnitArtStyleType>
 			<bPlayable>1</bPlayable>
@@ -6858,7 +6858,7 @@
 			<Adjective>TXT_KEY_CIV_ASSYRIA_ADJECTIVE</Adjective>
 			<Civilopedia>TXT_KEY_CIV_ASSYRIA_PEDIA</Civilopedia>
 			<DefaultPlayerColor>PLAYERCOLOR_GOLD_AND_BLACK</DefaultPlayerColor>
-			<ArtDefineTag>ART_DEF_CIVILIZATION_BABYLON</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_ASSYRIA</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_MIDDLE_EAST</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_MIDDLE_EAST</UnitArtStyleType>
 			<bPlayable>1</bPlayable>
@@ -6957,7 +6957,7 @@
 			<Adjective>TXT_KEY_CIV_QI_ADJECTIVE</Adjective>
 			<Civilopedia>TXT_KEY_CIV_QI_PEDIA</Civilopedia>
 			<DefaultPlayerColor>PLAYERCOLOR_DARK_CYAN_AND_LEMON</DefaultPlayerColor>
-			<ArtDefineTag>ART_DEF_CIVILIZATION_CHINA</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_QI</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_ASIAN</UnitArtStyleType>
 			<bPlayable>0</bPlayable>
@@ -7024,7 +7024,7 @@
 			<Adjective>TXT_KEY_CIV_LU_ADJECTIVE</Adjective>
 			<Civilopedia>TXT_KEY_CIV_LU_PEDIA</Civilopedia>
 			<DefaultPlayerColor>PLAYERCOLOR_RED_AND_GOLD</DefaultPlayerColor>
-			<ArtDefineTag>ART_DEF_CIVILIZATION_CHINA</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_LU</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_ASIAN</UnitArtStyleType>
 			<bPlayable>0</bPlayable>
@@ -7091,7 +7091,7 @@
 			<Adjective>TXT_KEY_CIV_YAN_ADJECTIVE</Adjective>
 			<Civilopedia>TXT_KEY_CIV_YAN_PEDIA</Civilopedia>
 			<DefaultPlayerColor>PLAYERCOLOR_BLACK_AND_GREEN</DefaultPlayerColor>
-			<ArtDefineTag>ART_DEF_CIVILIZATION_CHINA</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_YAN</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_ASIAN</UnitArtStyleType>
 			<bPlayable>0</bPlayable>
@@ -7158,7 +7158,7 @@
 			<Adjective>TXT_KEY_CIV_JIN_ADJECTIVE</Adjective>
 			<Civilopedia>TXT_KEY_CIV_JIN_PEDIA</Civilopedia>
 			<DefaultPlayerColor>PLAYERCOLOR_GOLD_AND_BLACK</DefaultPlayerColor>
-			<ArtDefineTag>ART_DEF_CIVILIZATION_CHINA</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_JIN</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_ASIAN</UnitArtStyleType>
 			<bPlayable>0</bPlayable>
@@ -7225,7 +7225,7 @@
 			<Adjective>TXT_KEY_CIV_WEY_ADJECTIVE</Adjective>
 			<Civilopedia>TXT_KEY_CIV_WEY_PEDIA</Civilopedia>
 			<DefaultPlayerColor>PLAYERCOLOR_GREEN_AND_WHITE</DefaultPlayerColor>
-			<ArtDefineTag>ART_DEF_CIVILIZATION_CHINA</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_WEY</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_ASIAN</UnitArtStyleType>
 			<bPlayable>0</bPlayable>
@@ -7292,7 +7292,7 @@
 			<Adjective>TXT_KEY_CIV_SONG_ADJECTIVE</Adjective>
 			<Civilopedia>TXT_KEY_CIV_SONG_PEDIA</Civilopedia>
 			<DefaultPlayerColor>PLAYERCOLOR_DARK_INDIGO_AND_WHITE</DefaultPlayerColor>
-			<ArtDefineTag>ART_DEF_CIVILIZATION_CHINA</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_SONG</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_ASIAN</UnitArtStyleType>
 			<bPlayable>0</bPlayable>
@@ -7359,7 +7359,7 @@
 			<Adjective>TXT_KEY_CIV_RYUKYU_ADJECTIVE</Adjective>
 			<Civilopedia>TXT_KEY_CIV_RYUKYU_PEDIA</Civilopedia>
 			<DefaultPlayerColor>PLAYERCOLOR_ORANGE_AND_GREEN</DefaultPlayerColor>
-			<ArtDefineTag>ART_DEF_CIVILIZATION_KOREA</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_RYUKYU</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_ASIAN</UnitArtStyleType>
 			<bPlayable>1</bPlayable>

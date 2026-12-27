@@ -315,7 +315,7 @@
 			<bImmuneTeam>1</bImmuneTeam>
 			<bAllowAI>1</bAllowAI>
 			<Effect>EFFECT_WIND_SWIRL</Effect>
-			<Button>,Art/Interface/Buttons/Promotions/Flanking1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,6,3</Button>
+			<Button>Art/Interface/Buttons/Spells/SPELL_TYPHOON.dds</Button>
 		</SpellInfo>
 	</SpellInfos>
 </Civ4SpellInfos>

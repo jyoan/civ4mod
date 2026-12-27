@@ -1801,7 +1801,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>,Art/Interface/Buttons/TerrainFeatures/Forest.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,4,14</Button>
+			<Button>Art/Interface/Buttons/Builds/BUILD_CHEMAMULL.dds</Button>
 			<PrereqOrTraits>
 				<TraitType>TRAIT_ARAUCO_RESISTANCE</TraitType>
 			</PrereqOrTraits>
@@ -1824,7 +1824,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>1</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>,Art/Interface/Buttons/Builds/BuildFort.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,7,9</Button>
+			<Button>Art/Interface/Buttons/Builds/BUILD_THEME_FORT.dds</Button>
 			<PrereqOrTraits>
 				<TraitType>TRAIT_THEMATA</TraitType>
 			</PrereqOrTraits>
@@ -1847,7 +1847,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>,Art/Interface/Buttons/Builds/BuildFarm.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,3,7</Button>
+			<Button>Art/Interface/Buttons/Builds/BUILD_CHINAMPA.dds</Button>
 			<PrereqOrTraits>
 				<TraitType>TRAIT_LAKE_CAPITAL</TraitType>
 			</PrereqOrTraits>

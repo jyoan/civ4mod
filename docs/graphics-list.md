@@ -574,18 +574,61 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | `Assets/Art/Units/VandalFleet/VandalFleet_256.dds` | `art-src/vandal/handoff/Art/Units/VandalFleet/` | 256×256、DXT3、ミップマップは 1×1 まで | 帆（画像の上半分の左側と中央、巻いた帆を含む）の生成り色の部分を、暗い赤にする。透明な縞はゲームが文明の色を塗る場所なので、アルファを 1 ピクセルも変えない。船体・甲板・櫂は変えない |
 | `Assets/Art/Units/DoubleCanoe/DoubleCanoePaddler_128.dds` | `art-src/hawaii/handoff/Art/Units/DoubleCanoe/` | 128×128、DXT3、ミップマップは 4×4 まで | 漕ぎ手の服がアステカ風なので、ハワイの漕ぎ手にする（首飾り・腕輪・羽の飾りをやめ、素肌と赤と黄の腰布。羽の飾りは形が残るので、髪になじむ暗い色にした）。部品の配置（UV）は動かさない。アルファは変えない |
 
-## T. マプチェ（2026-12-22。未依頼）
+## v3 の依頼（T〜AU。2026-12-26 に依頼。2026-12-27 に接続して確認）
 
-今は既存の絵を借りている。専用の絵を頼むときの一覧。
+2026-12-27 に 194 ファイルがすべて揃い、接続してゲーム内で表示を確認した。指導者 41 人の会話の絵は、ガイセリックの `HisHoliness.nif` 一式を複製してテクスチャ名を替えた（周の諸侯 6 人は `_Angry` にも `_Happy` を使う）。文明 16 の `ART_DEF_CIVILIZATION_*` と、固有ユニット・固有建造物・固有の地形改善（チェママル・テマの砦・チナンパ）の専用の ArtDefine を足した（3D は元のまま）。`PROJECT_ADOPT_*` は後継の皇帝の指導者のボタン。晋と燕の旗は字が読めなかったので、游明朝の字を太くして作り直した（魯はそのまま）。下の T〜AU の表の「今の流用」は、接続前の状態。
 
-| もの | 今の絵 | メモ |
+v3 で足した文明・指導者の画像をまとめて Codex に依頼する。**作るファイルの一覧は `docs/graphics-v3-files.txt`**（1 行に 1 ファイル、194 ファイル）。題材とプロンプトは下の T〜AU の各節にある。XML の差し替え、ArtDefine と会話の絵のモデル（nif）の用意は Claude が行うので、Codex は画像ファイルだけを置く。
+
+| 分類 | ファイル数 |
+|---|---|
+| 指導者の一枚絵（35 人×2 枚、周の諸侯 6 人×1 枚） | 76 |
+| 指導者のボタン | 41 |
+| 旗 | 16 |
+| 文明のボタン | 16 |
+| ユニット・建造物のボタン | 12・10 |
+| 昇進・呪文のボタン | 13・1 |
+| プロジェクト・生産・建設・資源のボタン | 2・1・3・3 |
+
+**全体の決まり**（各節と食い違うときは、こちらが正しい）:
+
+- 旗は H の「旗の変換のやり直し」の形式にする: 128×128、**DXT3**、ミップマップは 1×1 まで全部（8 枚）、RGB は全面が白。各節に「DXT5、ミップマップ 3」とあるのは古い仕様
+- 指導者の一枚絵は G の国王の形式と手順にする: 512×660 で描いて縦だけ 512 に縮める、DXT1、ミップマップなし、131,200 バイト。`_Angry` は `_Happy` を編集して作り、表情（と、各節に書いた手の動き・空）以外を変えない
+- ボタンは非圧縮 A8R8G8B8、64×64、ミップマップなし。昇進は H の「昇進のアイコンを簡略にする規則」と `art-src/prompts/promotion.md` に従う（題材に場面や人物が書いてあっても、1 つの図柄に簡略にする）
+- 元の PNG は各節の `art-src/<名前>/` に置く
+- 接続のときに Claude が `CIV4ArtDefines_*.xml`・各 Info の `<Button>` を変える。イロコイ・ブラジルなど、専用の `ART_DEF_CIVILIZATION_*` がない文明はすべて新しく作る
+- 作らないもの: 3D モデル、`COMMAND_TURN` のボタン（本体の絵で足りる）、志向・投票・諜報任務（ボタンがない）、`PROJECT_ADOPT_*`（後継の皇帝の指導者のボタンを使う）
+
+## T. マプチェ（2026-12-22）
+
+`civ-design` の文明マプチェ族（指導者ラウタロ）の分。仕様と作り方は J・K と同じ。指導者の一枚絵と旗は `art-src/mapuche/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/mapuche/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Lautaro_Happy.dds / Lautaro_Angry.dds（指導者の一枚絵、2 枚） | `art-src/mapuche/handoff/Art/LeaderHeads/Lautaro/` | シッティング・ブル（3D） | G の国王と同じ形式と手順 |
+| LEADER_LAUTARO（ボタン） | `Buttons/LeaderHeads/` | シッティング・ブル | 縦に縮める前の一枚絵から作る |
+| FlagDECAL_Mapuche.dds（旗） | `art-src/mapuche/handoff/Art/Interface/TeamColor/` | ネイティブ・アメリカン | H の旗の形式 |
+| CIVILIZATION_MAPUCHE（文明のボタン） | `Buttons/Civilizations/` | ネイティブ・アメリカン | 旗の図柄から |
+| UNIT_MAPUCHE_MALON（マロン襲撃隊） | `Buttons/Units/` | 弓騎兵 | 共通（ボタン）。3D は弓騎兵のまま |
+| BUILD_CHEMAMULL（チェママルの建設。施設のボタンにも使う） | `Buttons/Builds/` | 森林保護区 | 共通（ボタン） |
+| PROMOTION_ARAUCO_RESISTANCE（アラウコの抵抗） | `Buttons/Promotions/` | 戦闘術Ⅰ | 昇進のプロンプト |
+| PROMOTION_LAUTARO_SPOILS（敵に学ぶ） | `Buttons/Promotions/` | 戦闘術Ⅲ | 昇進のプロンプト |
+| PROMOTION_MALON（マロン） | `Buttons/Promotions/` | 水陸両用 | 昇進のプロンプト |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
 |---|---|---|
-| 旗・文明のボタン（`CIVILIZATION_MAPUCHE`） | ネイティブ・アメリカン | 新しい `ART_DEF_CIVILIZATION_MAPUCHE` が要る |
-| 指導者の絵とボタン（`LEADER_LAUTARO`） | シッティング・ブル | 16 世紀のマプチェの若い戦士の指導者 |
-| マロン襲撃隊（`UNIT_MAPUCHE_MALON`） | 騎乗弓兵 | 3D とボタン |
-| チェママル（`IMPROVEMENT_CHEMAMULL`） | 森林保護区 | 木彫りの人の像。3D とボタン |
+| 指導者の一枚絵 | oil painting portrait of Lautaro, young Mapuche war leader of the 1550s in his early twenties, strong tanned face, sharp intelligent eyes, straight black hair to the shoulders held by a plain woven red headband, dark woolen poncho with a simple stepped pattern fully covering the chest, holding a long wooden lance, half body, background of misty green hills with araucaria trees and a wide river | 羽根の冠と顔の塗りは描かない（大平原の先住民ではない）。シッティング・ブル・ハイアワサと見分けられるように、若くする |
+| Lautaro_Angry | 同じ絵で、眉を寄せ、口を引き結び、正面をにらむ目にする | 構図は変えない |
+| 旗・文明のボタン | the design of a Mapuche ceremonial drum (kultrun): a circle divided into four by a cross with forked ends, a small sun or crescent in each quarter, simple flat emblem | 旗は白い図柄だけを残す。64 px でも 4 つに分かれた円と分かる太さにする |
+| UNIT_MAPUCHE_MALON | a Mapuche rider in a dark poncho and red headband charging on a horse with a very long lance held level, dust behind | 弓騎兵と見分けられるように、弓を持たせず、槍を長くする |
+| BUILD_CHEMAMULL | two tall carved wooden Mapuche statues (chemamull) with simple human faces and arms folded on the chest, standing on a green hill, araucaria forest behind | トーテムポールにしない（動物の顔や翼を付けず、色も塗らない）。1 体ずつ人の形と分かるようにする |
+| PROMOTION_ARAUCO_RESISTANCE | a single araucaria tree with an umbrella-shaped crown, flat bright gold silhouette | |
+| PROMOTION_LAUTARO_SPOILS | a captured Spanish morion helmet, flat bright silver shape with a gold edge | 兜の縁の反りと、上の峰をはっきりさせる。人の顔は描かない |
+| PROMOTION_MALON | a flaming torch crossed with a long lance, flat bright gold and red shapes | 「草原の略奪者」（馬と矢）と見分けられるように、馬は描かない |
 
-## U. ウィリアム3世（2026-12-24。未依頼）
+## U. ウィリアム3世（2026-12-24）
 
 `civ-design` のイギリスの 4 人目の指導者の分。仕様と作り方は K と同じ。指導者の一枚絵は `art-src/william3/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/william3/` に置く。
 
@@ -601,7 +644,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | 指導者の一枚絵 | oil painting portrait of King William III of England around 1690, man of about forty, thin pale face with a long hooked nose, long dark brown curly wig, polished steel breastplate with a blue sash and a white lace cravat, reserved expression, half body, background of a grey sea with a fleet of warships | ルイ14世（BtS の絵、華やかな衣装とかつら）と見分けられるようにする。鎧と暗い色にし、王冠はかぶせない |
 | William3_Angry | 同じ絵で、眉を寄せ、口を引き結び、正面をにらむ目にする | 構図は変えない |
 
-## V. イロコイとスー族（2026-12-24。未依頼）
+## V. イロコイとスー族（2026-12-24）
 
 `civ-design` の新しい文明イロコイと、改名したスー族の分。仕様と作り方は J・K と同じ。画像は `art-src/iroquois/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/iroquois/` に置く。ハイアワサの志向は前からある「森を育む」なので、志向の分の画像は要らない。
 
@@ -630,7 +673,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | クーを数える | a Lakota rider on a galloping horse reaching out with a long curved coup stick decorated with feathers, open grassland and a wide sky behind | 武器で倒す場面にはしない（クーは、敵に触れて生きて帰る名誉） |
 | ブラックヒルズの守り | a Lakota warrior with a lance standing guard, dark pine covered hills with granite peaks behind | |
 
-## W. ブラジル（2026-12-24。未依頼）
+## W. ブラジル（2026-12-24）
 
 `civ-design` の新しい文明ブラジルの分。仕様と作り方は J・K と同じ。画像は `art-src/brazil/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/brazil/` に置く。
 
@@ -653,7 +696,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | 祖国義勇兵 | a Brazilian infantry volunteer of 1865 in a dark blue coat and a kepi, holding a rifle with a bayonet, jungle and swamp behind | |
 | 植物園 | an avenue of very tall imperial palms leading to a fountain in a tropical botanical garden, green mountains behind | |
 
-## X. ヴェネツィア（2026-12-24。未依頼）
+## X. ヴェネツィア（2026-12-24）
 
 `civ-design` の新しい文明ヴェネツィアの分。仕様と作り方は J・K と同じ。画像は `art-src/venice/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/venice/` に置く。
 
@@ -676,7 +719,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | 大ガレー船 | a wide medieval Venetian merchant galley with two lateen sails and a long row of oars, high sterncastle, calm green sea | |
 | アルセナーレ | the entrance of the Venetian Arsenal with two square brick towers on both sides of a canal, unfinished galleys on slipways behind | |
 
-## Y. オーストリア（2026-12-24。未依頼）
+## Y. オーストリア（2026-12-24）
 
 `civ-design` の新しい文明オーストリアの分。仕様と作り方は J・K と同じ。画像は `art-src/austria/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/austria/` に置く。
 
@@ -699,7 +742,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | フサール | a Hungarian hussar of the 1750s on a galloping horse, braided dolman jacket, fur-trimmed pelisse over one shoulder, fur cap, raised curved saber, open plain | |
 | コーヒーハウス | interior of a Viennese coffee house, marble table with a cup of coffee and a glass of water on a small silver tray, bentwood chair, newspaper on a wooden holder, warm light | 新聞に読める文字を入れない |
 
-## Z. エンリケ航海王子（2026-12-24。未依頼）
+## Z. エンリケ航海王子（2026-12-24）
 
 `civ-design` のポルトガルの 2 人目の指導者の分。仕様と作り方は J・K と同じ。画像は `art-src/henry_navigator/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/henry_navigator/` に置く。
 
@@ -715,7 +758,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | 指導者の一枚絵 | oil painting portrait of Prince Henry the Navigator of Portugal around 1450, lean man in his fifties with a weathered face and a thin moustache, wide black Burgundian chaperon hat with a hanging scarf, plain dark robe with the red cross of the Order of Christ on a chain, half body, background of a rocky headland with caravels under lateen sails on the sea | ジョアン2世と見分けられるように、冠をかぶせず、黒い大きな帽子にする |
 | HenryNavigator_Angry | 同じ絵で、眉を寄せ、口を結び、目を細める | 構図は変えない |
 
-## AA. カルロス1世／カール5世（2026-12-24。未依頼）
+## AA. カルロス1世／カール5世（2026-12-24）
 
 `civ-design` のスペインの 2 人目の指導者と、一緒に参加する神聖ローマの指導者の分（同じ人物）。仕様と作り方は J・K と同じ。画像は `art-src/charles/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/charles/` に置く。
 
@@ -733,7 +776,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | 皇帝の一枚絵 | oil painting portrait of the same man as Emperor Charles V around 1547, about twenty years older, greying short beard, tired eyes, polished black and gold plate armor with a red sash, the Order of the Golden Fleece on a ribbon, half body, background of a dark evening sky over a German river plain | シャルルマーニュと見分けられるように、長い髭と大きな王冠にしない |
 | CharlesI_Angry・CharlesV_Angry | 同じ絵で、眉を寄せ、口を結ぶ | 構図は変えない |
 
-## AB. フェリペ2世（2026-12-24。未依頼）
+## AB. フェリペ2世（2026-12-24）
 
 `civ-design` のスペインの 3 人目の指導者の分。仕様と作り方は J・K と同じ。画像は `art-src/philip_ii/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/philip_ii/` に置く。
 
@@ -749,7 +792,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | 指導者の一枚絵 | oil painting portrait of King Philip II of Spain around 1580, pale man in his fifties with a short greying blond beard and tired blue eyes, tall black hat, plain black doublet with a small white ruff, the Order of the Golden Fleece on a thin black ribbon, one hand on a stack of letters, half body, background of a bare stone study with a globe and a window toward the towers of El Escorial | カルロス1世と見分けられるように、黒ずくめの服と高い帽子にする。鎧は着せない |
 | PhilipII_Angry | 同じ絵で、眉を寄せ、口を結び、目を細める | 構図は変えない |
 
-## AC. 五賢帝（2026-12-24。未依頼）
+## AC. 五賢帝（2026-12-24）
 
 `civ-design` のローマの 3 人目の指導者ネルウァと、その後に続く 4 人の分。仕様と作り方は J・K と同じ。画像は `art-src/five_emperors/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/five_emperors/` に置く。ゲームの途中で顔が替わるので、5 人が並んで見分けられることが大事。
 
@@ -773,7 +816,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | マルクス・アウレリウス | oil painting portrait of the Roman emperor Marcus Aurelius around 172 AD, tired thoughtful man of about fifty with thick curly dark hair turning grey and a long curly beard, dark cuirass under a heavy cloak, half body, background of a tent at night with an oil lamp and an open notebook | 長い髭で、ハドリアヌスと見分ける |
 | 5 人の Angry | 同じ絵で、眉を寄せ、口を結ぶ | 構図は変えない |
 
-## AD. ミノア（2026-12-24。未依頼）
+## AD. ミノア（2026-12-24）
 
 `civ-design` の新しい文明ミノアの分。仕様と作り方は J・K と同じ。画像は `art-src/minoa/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/minoa/` に置く。
 
@@ -796,7 +839,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | クレタ弓兵 | a Cretan archer kneeling on a rocky hill, drawing a recurved bow, short kilt with a wide belt, long black curls, quiver on the back, blue sea behind | 全身の服装は壁画の男性に合わせる |
 | 牛跳びの中庭 | bull-leaping in the style of a Minoan fresco, a charging spotted bull with an athlete in a somersault over its back, long paved palace court with red columns and spectators on the steps | 血や怪我を描かない |
 
-## AE. マウイ（2026-12-24。未依頼）
+## AE. マウイ（2026-12-24）
 
 `civ-design` のハワイの 2 人目の指導者の分。仕様と作り方は J・K と同じ。画像は `art-src/maui/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/maui/` に置く。
 
@@ -812,7 +855,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | 指導者の一枚絵 | oil painting portrait of the Polynesian demigod Maui from Hawaiian legend, strong lean man of about thirty with long wavy black hair tied back and a sly grin, plain brown bark cloth cloak over one shoulder, necklace of braided cord with a bone pendant, a large carved bone fishhook with a thick rope over his shoulder, half body, background of a double-hulled canoe on a dark blue sea and a green island rising from the waves at sunrise | カメハメハ1世と見分けられるように、羽根の兜と黄色い羽根のマントは着せない。映画『モアナと伝説の海』のマウイ（太った大男、全身の入れ墨）に似せない |
 | Maui_Angry | 同じ絵で、笑みを消し、眉を寄せ、釣り針を握りしめる | 構図は変えない |
 
-## AF. 北条時宗（2026-12-24。未依頼）
+## AF. 北条時宗（2026-12-24）
 
 `civ-design` の日本の 3 人目の指導者の分。仕様と作り方は J・K と同じ。画像は `art-src/tokimune/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/tokimune/` に置く。
 
@@ -838,7 +881,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | SPELL_TYPHOON | wooden medieval warships thrown about by huge waves and slanting rain | |
 | UNIT_TYPHOON | typhoon over the sea seen from high above, white spiral cloud with a clear eye | |
 
-## AG. グロティウスと平和宮（2026-12-25。未依頼）
+## AG. グロティウスと平和宮（2026-12-25）
 
 `civ-design` のオランダの 2 人目の指導者の分。仕様と作り方は J・K と同じ。画像は `art-src/grotius/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/grotius/` に置く。
 
@@ -860,7 +903,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | PROMOTION_JUST_WAR | a pair of golden scales hanging from the hilt of an upright steel sword, dark background | 裁判所のボタン（建物）と見分けられるように、剣をはっきりさせる |
 | BUILDING_PEACE_PALACE | the Peace Palace in The Hague, long red brick and sandstone palace with a tall slender clock tower on one side, steep slate roofs, formal garden in front | 塔が小さくても分かるようにする。国際連合（ガラスの高い板）と見分けられるように |
 
-## AH. フィリッポス2世（2026-12-25。未依頼）
+## AH. フィリッポス2世（2026-12-25）
 
 `civ-design` のギリシャの 3 人目の指導者の分。仕様と作り方は J・K と同じ。画像は `art-src/philip_macedon/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/philip_macedon/` に置く。
 
@@ -878,7 +921,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | Philip_Macedon_Angry | 同じ絵で、眉を寄せ、硬貨を握りしめている | 構図は変えない |
 | PROMOTION_SARISSA | a dense row of very long Macedonian pikes lowered to one side, bronze shields behind them | 密集隊形のボタンと見分けられるように、槍を長く、そろって同じ方向に向ける |
 
-## AI. ヒッタイト（2026-12-25。未依頼）
+## AI. ヒッタイト（2026-12-25）
 
 `civ-design` の文明ヒッタイト（指導者ハットゥシリ3世）の分。仕様と作り方は J・K と同じ。画像は `art-src/hittite/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/hittite/` に置く。
 
@@ -903,7 +946,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | UNIT_HITTITE_CHARIOT | a light Bronze Age war chariot drawn by two horses carrying three men, a driver, a shield bearer and a spearman, side view | 3 人が 64 px でも数えられるようにする |
 | BUILDING_HITTITE_LION_GATE | a massive stone gateway with two lions carved out of the door jambs, their heads facing forward, seen from the front | 2 頭の獅子が小さくても分かるようにする |
 
-## AJ. 世宗大王・ディードー・バシレイオス2世（2026-12-25。未依頼）
+## AJ. 世宗大王・ディードー・バシレイオス2世（2026-12-25）
 
 `civ-design` の指導者 3 人の分。仕様と作り方は J・K と同じ。画像は `art-src/<名前>/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/<名前>/` に置く。`<名前>` は `sejong`・`dido`・`basil_ii`。
 
@@ -927,7 +970,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | Basil_II_Angry | 同じ絵で、眉を寄せ、槍を強く握っている | 構図は変えない |
 | BUILD_THEME_FORT | a small square Byzantine stone fort with banded brick walls and a beacon fire on its tower, wheat fields right up to the walls | 要塞のボタンと見分けられるように、畑とのろしの火を描く |
 
-## AK. イツコアトルとチナンパ（2026-12-25。未依頼）
+## AK. イツコアトルとチナンパ（2026-12-25）
 
 `civ-design` の分。仕様と作り方は J・K と同じ。`<名前>` は `itzcoatl`。
 
@@ -947,7 +990,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | Itzcoatl_Angry | 同じ絵で、眉を寄せ、口を固く結んでいる | 構図は変えない |
 | BUILD_CHINAMPA | a long rectangular bed of maize and flowers standing just above a shallow lake, held by a woven fence and willow trees, a small canoe beside it | 農場のボタンと見分けられるように、周りを水にする |
 
-## AL. ジウスドラ（2026-12-25。未依頼）
+## AL. ジウスドラ（2026-12-25）
 
 `civ-design` の分。仕様と作り方は J・K と同じ。`<名前>` は `ziusudra`。
 
@@ -965,7 +1008,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | Ziusudra_Angry | 同じ絵で、眉を寄せ、空が暗い雲に変わっている | 構図は変えない |
 | PROMOTION_WATERS_OF_DEATH | a small Sumerian reed boat with a lone ferryman passing between floes of ice on dark water | 小さい画像でも、船と氷がはっきり見えるように |
 
-## AM. 赤毛のエイリーク（2026-12-25。未依頼）
+## AM. 赤毛のエイリーク（2026-12-25）
 
 `civ-design` の分。仕様と作り方は J・K と同じ。`<名前>` は `erik_the_red`。
 
@@ -983,7 +1026,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | ErikTheRed_Angry | 同じ絵で、眉を寄せ、歯を食いしばっている | 構図は変えない |
 | PROMOTION_DRIFT_ICE | a line of footprints crossing floating ice floes on dark blue water toward a snowy shore | 死の水の渡し（船と氷）と見分けられるように、船を描かない |
 
-## AN. インドネシア（2026-12-25。未依頼）
+## AN. インドネシア（2026-12-25）
 
 `civ-design` の文明インドネシア（指導者ガジャ・マダ）の分。仕様と作り方は J・K と同じ。画像は `art-src/indonesia/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/indonesia/` に置く。
 
@@ -1012,7 +1055,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | UNIT_INDONESIA_KRIS | a Javanese warrior in dark red batik holding a long wavy kris blade in front of him, side view | 波打つ刃が 64 px でも分かるように大きく描く |
 | BUILDING_INDONESIA_CANDI | a tall slender Javanese stone temple with a stepped pointed tower on a square base, seen from the front, palm trees beside it | クメールの寺院と見分けられるように、塔は 1 つだけにする |
 
-## AO. 織田信長（2026-12-25。未依頼）
+## AO. 織田信長（2026-12-25）
 
 `civ-design` の分。仕様と作り方は J・K と同じ。`<名前>` は `oda_nobunaga`。
 
@@ -1030,7 +1073,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | OdaNobunaga_Angry | 同じ絵で、笑みを消し、目を細めてにらんでいる | 構図は変えない |
 | PROJECT_BURN_HOLY_CITY | a five-roofed Japanese pagoda on a dark forested mountain, engulfed in flames at night, orange glow and smoke | 人は描かない |
 
-## AP. メイヴ（2026-12-25。未依頼）
+## AP. メイヴ（2026-12-25）
 
 `civ-design` の分。仕様と作り方は J・K と同じ。`<名前>` は `medb`。
 
@@ -1048,7 +1091,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | Medb_Angry | 同じ絵で、笑みを消し、あごを上げて見下ろしている | 構図は変えない |
 | PROJECT_CURSE_OF_MACHA | a ghostly red-cloaked woman running ahead of two chariot horses under a stormy sky, shields and spears of fallen asleep warriors in the grass below | 顔は細かく描かない |
 
-## AQ. アッシリア（2026-12-25。未依頼）
+## AQ. アッシリア（2026-12-25）
 
 `civ-design` の文明アッシリア（指導者ティグラト・ピレセル3世・アッシュールバニパル）の分。仕様と作り方は J・K と同じ。画像は `art-src/assyria/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/assyria/` に置く。
 
@@ -1076,7 +1119,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | UNIT_ASSYRIA_SIEGE_TOWER | an Assyrian siege engine on wheels covered with hides, a low tower with archers at the front and a long battering pole pushed against a brick wall, on an earth ramp, side view | カタパルトと見分けられるように、投げる腕を描かない |
 | BUILDING_ASSYRIA_EKAL_MASHARTI | a walled Assyrian palace of the arsenal with stepped battlements, a gate flanked by two winged bulls, chariots and spears in the courtyard, seen from above at an angle | 門の両側の有翼の牡牛を大きく描く |
 
-## AR. 周公旦と周の諸侯・プトレマイオス3世（2026-12-25。未依頼）
+## AR. 周公旦と周の諸侯・プトレマイオス3世（2026-12-25）
 
 `civ-design` の中国の指導者の周公旦、その属国になる 6 国、エジプトの指導者のプトレマイオス3世の分。仕様と作り方は J・K と同じ。画像は `art-src/zhou/handoff/`・`art-src/ptolemy/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。
 
@@ -1102,7 +1145,7 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | 諸侯の一枚絵 | oil painting portrait of a feudal lord of the early Zhou dynasty around 1040 BC, robe crossed at the chest, topknot with a small bronze cap | 6 人を見分ける持ち物: 太公望は釣り竿（白髪の老人）、伯禽は竹簡、召公は甘棠の枝、唐叔虞は桐の葉（若者）、康叔は青銅の斧、微子啓は殷の白い衣と青銅の酒器 |
 | 6 国の旗・文明のボタン | ancient Chinese bronze inscription character on a plain field | 国の名の一字（斉・魯・燕・晋・衛・宋）を金文風の太い線で。旗は白い図柄だけを残す。64 px でも読めるように、字の形は単純にする |
 
-## AS. 琉球（2026-12-25。未依頼）
+## AS. 琉球（2026-12-25）
 
 `civ-design` の文明琉球（指導者尚真王）の分。仕様と作り方は J・K と同じ。画像は `art-src/ryukyu/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/ryukyu/` に置く。
 
@@ -1126,3 +1169,38 @@ Codex の書き込み範囲の外なので、Codex は `art-src/` の下に `Ass
 | 旗・文明のボタン | the crest of the Ryukyu royal house, three comma shapes swirling to the left inside a circle, simple flat emblem | 旗は白い図柄だけを残す。朝鮮の旗と見分けられるように、巴を 3 つはっきり描く |
 | UNIT_RYUKYU_TRIBUTE_SHIP | a Ryukyuan tribute junk with a high stern, a flat bow, a large painted eye on the side, ribbed sails and many long flags, side view on a blue sea | キャラベル船と見分けられるように、舷側の目と、桟の入った帆を大きく描く |
 | BUILDING_RYUKYU_GUSUKU | an Okinawan gusuku castle on a green hill, long curved walls of pale limestone with a small arched gate, no towers, sea behind, seen from above at an angle | 西洋の城と見分けられるように、塔を描かず、曲がった石垣を大きく描く |
+
+## AT. 一覧に漏れていた分（2026-12-26）
+
+各節の表にない、またはプロンプトのない分。元の PNG の置き場所は、イロコイの節にある 2 つが `art-src/iroquois/`、クレタの弓が `art-src/minoa/`、諸侯のボタンが `art-src/zhou/`。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| PROMOTION_CRETAN_BOW（クレタの弓） | `Buttons/Promotions/` | 訓練4 | 昇進のプロンプト |
+| LEADER_TAIGONG_WANG・LEADER_BOQIN・LEADER_DUKE_OF_SHAO・LEADER_SHU_YU・LEADER_KANG_SHU・LEADER_WEIZI_QI（ボタン、6 枚） | `Buttons/LeaderHeads/` | 王建・始皇帝・クビライ | AR の一枚絵（縦に縮める前）から作る |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| PROMOTION_CRETAN_BOW | a double-curved composite bow with one arrow pointing up, flat bright gold silhouette | 本体の訓練の昇進と見分けられるように、弓を大きく 1 つだけ描く |
+| PROMOTION_STEPPE_UNITY（V の節） | a Mongol spirit banner, a tall pole with a round top and a thick ring of horsehair hanging from it, flat white and gold shapes | 旗布は描かない。馬の毛の束を太くする |
+| PROCESS_RUHR（V の節） | a Ruhr steelworks at dusk, two tall blast furnaces and a chimney against an orange glowing sky, a railway line in front | 鉄道の作業のボタンと見分けられるように、高炉を大きく描く |
+| PROMOTION_COUNTING_COUP（V の節の題材を簡略に） | a long curved coup stick with two hanging feathers, flat bright gold and white shapes | 人と馬は描かない |
+| PROMOTION_BLACK_HILLS（V の節の題材を簡略に） | three pine trees on a dark hill in front of one white granite peak | 人は描かない |
+| PROMOTION_COASTAL_GUARD（AF の節の題材を簡略に） | a low stone wall above one large curling wave, a Japanese longbow standing behind the wall, flat bright shapes | 人は描かない |
+| PROMOTION_WATERS_OF_DEATH・PROMOTION_DRIFT_ICE（AL・AM の節の題材を簡略に） | a reed boat between two white ice floes ／ footprints across three white ice floes | 人は描かない。並べたときに、船の有無で見分けられるようにする |
+
+## AU. ストラティオティス（2026-12-26）
+
+バシレイオス2世の固有ユニット（労働者の置き換え）。仕様は他のユニットのボタンと同じ。元の PNG は `art-src/basil_ii/`。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| UNIT_BYZANTINE_STRATIOTES | `Buttons/Units/` | 労働者 | 共通（肖像のボタン）。3D は労働者のまま |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| UNIT_BYZANTINE_STRATIOTES | a Byzantine farmer soldier in a padded tunic and simple iron helmet, holding a spear in one hand and a farming mattock over the shoulder | 兵士と農民の両方と分かるように、槍と鍬を大きく描く |
