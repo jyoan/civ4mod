@@ -6554,7 +6554,7 @@
 						<iMaxPopulation>5</iMaxPopulation>
 					</CityCondition>
 					<YieldChanges>
-						<iYield>2</iYield>
+						<iYield>1</iYield>
 						<iYield>0</iYield>
 						<iYield>0</iYield>
 					</YieldChanges>

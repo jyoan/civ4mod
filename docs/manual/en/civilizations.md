@@ -1,6 +1,6 @@
 # Civilizations and leaders
 
-Trait Workshop: Civilizations adds **14 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans, the Hittites, Indonesia, Assyria and Ryukyu) and 40 leaders to the 34 civilizations of BtS. It gives each of the 48 civilizations a **civilization trait** (two for Germany and Japan) and each of the 92 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are four exceptions: Hannibal has two unique traits, Charles I and Charles V have no basic trait but play two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
+Trait Workshop: Civilizations adds **14 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans, the Hittites, Indonesia, Assyria and Ryukyu) and 39 leaders to the 34 civilizations of BtS. It gives each of the 48 civilizations a **civilization trait** (two for Germany, Japan and Byzantium) and 90 of the 91 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are five exceptions: Hannibal has two unique traits, Basil II has none, Charles I and Charles V have no basic trait but play two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
 
 - The help texts in the game (the screen where you choose the civilization and the leader, the Civilopedia, the text of the flag) have the exact numbers. Here are only the main points. The numbers may change with balance updates.
 - The game options No Civilization Traits and No Leader Traits turn off the civilization traits or the unique traits of the leaders (`misc.md`).
@@ -10,7 +10,7 @@ Trait Workshop: Civilizations adds **14 new civilizations** (Vatican, Huns, Hawa
 <!-- glance:start -->
 ## At a glance
 
-Each civilization has a civilization trait (Germany and Japan have two); each leader has a unique trait of their own (Hannibal has two). "(v3)" marks the leaders that are new in 3.0. Click a civilization to jump to the details of its traits.
+Each civilization has a civilization trait (Germany, Japan and Byzantium have two); each leader has a unique trait of their own (Hannibal has two). "(v3)" marks the leaders that are new in 3.0. Click a civilization to jump to the details of its traits.
 
 | Civilization | Civilization trait | Leaders: unique trait |
 |---|---|---|
@@ -18,11 +18,11 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 | [Arabia](#arabia) | **Last Prophet**<br>The prophet who comes last. Even if you lose the race for religions, the last one is yours, so you need not rush. | Saladin: Coexistence<br>Harun al-Rashid: One Thousand and One Nights |
 | [Aztec](#aztec) | **Human Sacrifice**<br>Workers used up like small great people. Fast terraforming and an economy that turns people into resources. | Montezuma: Flower War<br>Itzcoatl (v3): City on the Lake |
 | [Babylon](#babylon) | **Astronomical Diaries**<br>A science civilization that piles up records. The earlier a library is built, the more research it gives as the eras pass. | Hammurabi: Law Code |
-| [Byzantium](#byzantium) | **Taxis**<br>The buildings of faith are the strength of the army. The more religious buildings, the stronger the troops. | Justinian I: Hagia Sophia<br>Basil II (v3): Theme System |
+| [Byzantium](#byzantium) | **Taxis, Theme System**<br>The buildings of faith are the strength of the army, and fields and forts hold the border. The more religious buildings, the stronger the troops. | Justinian I: Hagia Sophia<br>Basil II (v3): none |
 | [Carthage](#carthage) | **Mercenaries**<br>A merchant state that buys its army. The treasury turns into ready troops with experience. | Hannibal: Crossing the Alps, Italian Campaign<br>Dido (v3): Oxhide |
 | [Celtia](#celtia) | **Druid Forest**<br>Living with the forest. The more forest you keep, the more happiness and military strength. | Brennus: Vae Victis<br>Boudica: Queen of Revenge<br>Medb (v3): Cattle Raid of Cooley |
 | [China](#china) | **Hundred Schools**<br>Which thinker goes to which city shapes the state. Planning the combination is a pleasure no other civilization offers. | Qin Shi Huang: Corvee<br>Mao Zedong: Great Leap Forward<br>Duke of Zhou: Enfeoffment (v3) |
-| [Egypt](#egypt) | **Gift of the Nile**<br>The only civilization that can make rivers. Dig canals into the desert and spread a new Nile with your own hands. | Hatshepsut: Expedition to Punt<br>Ramesses II: My Name Is Ozymandias<br>Ptolemy III: Books from the Ships (v3) |
+| [Egypt](#egypt) | **Gift of the Nile**<br>The only civilization that can make rivers. Dig canals into the desert and spread a new Nile with your own hands. | Hatshepsut: Expedition to Punt<br>Ramesses II: My Name Is Ozymandias |
 | [England](#england) | **The Empire on which the Sun Never Sets**<br>A sea empire at its best beyond the sea. Strong expeditions, carried by a fleet that is fast and cheap. | Elizabeth: Letters of Marque<br>Victoria: Great Exhibition<br>Churchill: Never Surrender<br>William III (v3): Bank of England |
 | [Ethiopia](#ethiopia) | **Highland Kingdom**<br>Every city on a hill. Cities that are easy to defend, and fast religious buildings in hilly land. | Zara Yaqob: King of Faith |
 | [France](#france) | **Revolution**<br>Changing civics pays. The price of anarchy becomes a golden age, and the defense holds during it. | Louis XIV: Sun King<br>Napoleon: Grande Armee<br>De Gaulle: Resistance |
@@ -131,13 +131,17 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 - Effect: all combat units except air units get +2% strength for each monastery of the state religion, +3% for each temple, +5% for each cathedral and +10% for the holy city (at most +50%). A unique espionage mission, Smuggle Silkworm Eggs: after Calendar, a spy on a tile with a calendar resource (silk, spices, dye and so on) in another civilization's territory adds one of that resource to your capital, if you do not have it yourself (v3).
 - In short: the buildings of faith are the strength of the army. The more religious buildings, the stronger the troops.
 
+**Civilization trait: Theme System** (`TRAIT_THEMATA`; v3)
+- Effect: builds the unique improvement Thema Fort in place of the fort. Your units within 2 tiles get +25% defense and +10% healing, and the fort itself sees 2 tiles far. +1 commerce for each farm next to it. Only one fort in the area of a city.
+- Unique unit: **Stratiotes** (replaces the Worker; a worker that can defend itself, with a strength of 3, 4, 6, 9, 14, 20 and 24 by era, from Ancient to Future. It cannot attack outside your borders. When an enemy comes near, the AI's Stratiotes and automated ones withdraw into a Thema Fort)
+- In short: a civilization that holds the border with fields and forts. Each city has one fort: put it where you need the defense, or in the middle of the farms, where it pays.
+
 **Justinian I** (Spiritual, Imperialistic): **Hagia Sophia** (`TRAIT_HAGIA_SOPHIA`)
 - Effect: founding a religion gives 2 missionaries; building a monastery by production gives 1 missionary. Monasteries never become obsolete. +100% production of cathedrals.
 - In short: an emperor who spreads his religion fast. Monasteries that never become obsolete keep the Taxis strong to the end.
 
-**Basil II** (Aggressive, Organized; v3): **Theme System** (`TRAIT_THEMATA`)
-- Effect: builds the unique improvement Thema Fort in place of the fort. Your units within 2 tiles get +25% defense and +10% healing, and the fort itself sees 2 tiles far. +1 commerce for each farm next to it. Only one fort in the area of a city.
-- In short: an emperor who holds the border with fields and forts. Each city has one fort: put it where you need the defense, or in the middle of the farms, where it pays.
+**Basil II** (Aggressive, Organized; v3): no unique trait
+- In short: a leader who makes the most of the Taxis and the Theme System with the Aggressive and Organized traits.
 
 ## Carthage
 
@@ -154,7 +158,7 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 - In short: a general who renews his army in enemy land. The expedition becomes an army of the next era without going home.
 
 **Dido** (Financial, Maritime; v3): **Oxhide** (`TRAIT_OXHIDE`)
-- Effect: can found cities in the territory of other civilizations (in peace this needs open borders). New cities start with Fledgling culture, so their borders are wide from the start. +50% production of units that are not military: settlers, workers, missionaries, spies and so on.
+- Effect: can found cities in the territory of other civilizations (in peace this needs open borders). New cities start with Fledgling culture, so their borders are wide from the start. +25% production of units that are not military: settlers, workers, missionaries, spies and so on.
 - In short: a queen who opens towns on the land of others. When there is no free land left, she can still found cities inside a neighbor. The tiles around them go to the stronger culture, so choose the place well and push.
 
 ## Celtia
@@ -206,10 +210,6 @@ Each civilization has a civilization trait (Germany and Japan have two); each le
 **Ramesses II** (Spiritual, Industrious): **My Name Is Ozymandias** (`TRAIT_ETERNAL_MONUMENTS`)
 - Effect: 13 ancient and medieval world wonders (Stonehenge, the Great Library, the Great Lighthouse, the Colossus, the Parthenon and others) never become obsolete.
 - In short: wonders that work forever. The more you build, the larger the lead in the later eras.
-
-**Ptolemy III** (Philosophical, Maritime; v3): **Books from the Ships** (`TRAIT_BOOKS_OF_THE_SHIPS`)
-- Effect: you get every technology that two AI leaders with a Friendly attitude to you know, without the prerequisites. At most one each turn, the cheapest first.
-- In short: a king who does his research in the libraries of his friends. Make two close friends with treaties, religion and gifts, and what both of them know, you know too.
 
 ## England
 
@@ -509,16 +509,16 @@ This is the Native America of 2.0 (renamed in v3; the People of the Forest and t
 - Effect: +50% production of a building in other cities when the capital already has that building.
 - In short: an emperor who builds the country on the model of the capital. Buildings of the capital spread fast to the provinces.
 
-**Nerva** (Organized; v3): **Alimenta** (`TRAIT_ALIMENTA`)
-- Effect: +2 food in cities of size 5 or less. He is the first of the Five Good Emperors: when a new era comes, a unique project adopts the next emperor, who becomes the leader once it is complete. The basic traits stay and one more is added, while the unique trait gives way to that of the new emperor.
+**Nerva** (Expansive; v3): **Alimenta** (`TRAIT_ALIMENTA`)
+- Effect: +1 food in cities of size 5 or less. He is the first of the Five Good Emperors: when a new era comes, a unique project adopts the next emperor, who becomes the leader once it is complete. The basic traits stay and one more is added, while the unique trait gives way to that of the new emperor.
 - In short: a leader like no other, five emperors who hand on one country. Nerva is weak with his single basic trait, and Marcus Aurelius, the last, has five. The old unique trait goes each time, so choose the moment well.
 
 | Emperor | From (cost) | Added basic trait | Unique trait |
 |---|---|---|---|
-| Trajan | Classical era (300) | Aggressive | **The Greatest Extent** (`TRAIT_LARGEST_EXTENT`): +100 production in the capital when you conquer a city (scaled by game speed). -50% maintenance from the number of cities. |
-| Hadrian | Medieval era (500) | Protective | **Hadrian's Wall** (`TRAIT_HADRIANS_WALL`): a wall stands on your land border. Enemies at war with you and barbarians can enter only through the gates, 1 edge in 4. The wall remains when the next emperor comes. **Hadrian's Aqueduct** (`TRAIT_HADRIANS_AQUEDUCT`): aqueducts reach water up to 4 tiles away. The next two emperors have it too. |
-| Antoninus Pius | Renaissance era (800) | Financial | **The Full Treasury** (`TRAIT_FULL_TREASURY`): in peace, 5% interest on your treasury each turn (50 at most). |
-| Marcus Aurelius | Industrial era (1200) | Philosophical | **Meditations** (`TRAIT_MEDITATIONS`): at war, +20% research in all cities and -50% war weariness. |
+| Trajan | Classical era (250) | Aggressive | **The Greatest Extent** (`TRAIT_LARGEST_EXTENT`): +100 production in the capital when you conquer a city (scaled by game speed). -50% maintenance from the number of cities. |
+| Hadrian | Medieval era (450) | Protective | **Hadrian's Wall** (`TRAIT_HADRIANS_WALL`): a wall stands on your land border. Enemies at war with you and barbarians can enter only through the gates, 1 edge in 4. The wall remains when the next emperor comes. **Hadrian's Aqueduct** (`TRAIT_HADRIANS_AQUEDUCT`): aqueducts reach water up to 4 tiles away. The next two emperors have it too. |
+| Antoninus Pius | Renaissance era (750) | Financial | **The Full Treasury** (`TRAIT_FULL_TREASURY`): in peace, 5% interest on your treasury each turn (50 at most). |
+| Marcus Aurelius | Industrial era (1150) | Philosophical | **Meditations** (`TRAIT_MEDITATIONS`): at war, +20% research in all cities and -50% war weariness. |
 
 ## Russia
 
@@ -553,7 +553,7 @@ This is the Native America of 2.0 (renamed in v3; the People of the Forest and t
 - In short: an emperor who plays two civilizations at once, with two turns in every turn. Connect the two capitals first, then let one make gold and the other the army.
 
 **Philip II** (Imperialistic, Maritime; v3): **The World Is Not Enough** (`TRAIT_WORLD_NOT_ENOUGH`)
-- Effect: the map is divided into 12 time zones from west to east. The capital gets +5% production and commerce for each time zone in which you have a city. The first time you have a city in all 12, a golden age starts (zones without land for a city count once you have a city in all the others). Select a settler to see the zones as stripes.
+- Effect: the map is divided into 12 time zones from west to east. The capital gets +5% production and commerce for each time zone in which you have a city. The first time you have a city in all 12, a golden age starts (a zone with fewer than 10 tiles of land counts once one of your ships has entered it, without a city, for the capital bonus too). Select a settler to see the zones as stripes.
 - In short: a king who builds an empire on which the sun never sets. What makes the capital strong is how far the cities are spread from west to east, not how many there are.
 
 ## Sumeria
@@ -567,7 +567,7 @@ This is the Native America of 2.0 (renamed in v3; the People of the Forest and t
 - In short: a king proud of his walls. The walls serve to the end, for defense and for the happiness of the people.
 
 **Ziusudra** (Spiritual, Expansive; v3): **Shore of Dilmun** (`TRAIT_SHORE_OF_DILMUN`)
-- Effect: his units, and only his, move and attack across the edges of the map: past the poles on a normal map, and past the east and west edges too on a flat one. His ships can enter ice. City tiles, borders and trade routes still end at the edge.
+- Effect: in a game with him, every edge of the map is a dead end for everyone else (even a normal map no longer wraps from east to west). Only his units, borders, city tiles and trade routes cross the edges, to the north, south, east and west. His ships can enter ice.
 - In short: the king who outlived the flood in a boat and lives at the end of the world. His fleet comes out of a sea that the others take for the end of everything, and they cannot follow it back.
 
 ## Vikings

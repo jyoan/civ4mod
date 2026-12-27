@@ -187,7 +187,7 @@
 | `Conquest/bLearnFromVassals`（属国の固有も学ぶ）、`bStackUniques`（固有を並べて使う） | アレクサンドロス |
 | `SpecialistGreatPeoplePoints`（定住した偉人の偉人ポイント）、`CityEffects` の `PopulationCommercePercents`（人口ごとの研究） | 世宗大王 |
 | `bFoundInForeignTerritory`（他国の文化圏に都市）、`NewCityCultureLevel`、`iNonMilitaryProductionModifier` | ディードー |
-| 施設の `iRange`（周りを守る砦）・`iPlotVisibilityChange`・`iMaxPerCity`・`iAIWeight`、`AdjacentImprovementYieldChanges` の農場 | バシレイオス2世 |
+| 施設の `iRange`（周りを守る砦）・`iPlotVisibilityChange`・`iMaxPerCity`・`iAIWeight`、`AdjacentImprovementYieldChanges` の農場 | ビザンチン |
 
 ### 新しい志向で決まったこと（2026-11-15）
 
@@ -226,12 +226,12 @@
 | ティグラト・ピレセル3世 | 帝国の属州（短縮名「属州」）: 戦争中、敵の領土でターンを終えた戦闘ユニットが、そのタイルを占領する。講和の 10 ターン後に返す。ユニットがいないまま 5 ターンでも返る（2026-12-26） | `Borders/Occupation`（`iKeepTurns` 10、`iUnheldTurns` 5） | 実装済み、ゲームで未確認 `TRAIT_IMPERIAL_PROVINCES` |
 | アッシュールバニパル | バビロンの包囲（短縮名「包囲」）: 都市の周囲をふさぐと食料が入らなくなり、食料が尽きて 5 ターンで、人口と建造物を残して開城する | `Siege`（`iMaxGap` 1・`iSurrenderTurns` 5・`iGarrisonDamage` 10・`iGarrisonDamageLimit` 90） | 実装済み、ゲームで未確認 `TRAIT_SIEGE_OF_BABYLON` |
 | 周公旦（中国。2026-12-25 に追加） | 封建（短縮名「封建」）: 首都以外の都市を選び、4 タイル以内の自国の都市と一緒に属国として独立させる。周の諸侯の 6 国のどれかになる。諸侯は自分から離れられない | `SplitEmpire`（`bSameArea`・`bColonyArea`・`iRange` 4・`CivilizationTypes` 6 国）、`VassalLoyalty`（`bNoIndependence`） | 実装済み、ゲームでは未確認 `TRAIT_ENFEOFFMENT` |
-| プトレマイオス3世（エジプト。2026-12-25 に追加） | 船の書物（短縮名「書物」）: 態度が「親しみを感じている」以上の AI の指導者 2 人が知っている技術を、1 ターンに 1 つまで自動で得る | `TechShare`（`iTeams` 2・`ATTITUDE_FRIENDLY`・`iMaxPerTurn` 1） | 実装済み、ゲームでは未確認 `TRAIT_BOOKS_OF_THE_SHIPS` |
+| プトレマイオス3世（エジプト。2026-12-25 に追加。**2026-12-28 に v3 から見送り**） | 船の書物（短縮名「書物」）: 態度が「親しみを感じている」以上の AI の指導者 2 人が知っている技術を、1 ターンに 1 つまで自動で得る | `TechShare`（`iTeams` 2・`ATTITUDE_FRIENDLY`・`iMaxPerTurn` 1） | 実装済み、ゲームでは未確認 `TRAIT_BOOKS_OF_THE_SHIPS` |
 | 琉球（文明。2026-12-25 に追加） | 万国津梁（短縮名「津梁」）: 筆記から、同時に何か国の属国にもなれる。宗主国どうしの戦争には加わらない。宗主国 1 か国ごとに全都市の幸福 +1・衛生 +1、首都に宗主国の外国交易路の商業の 25%。貢物の要求は 20 ターンに 1 回まで | `MultipleMasters`・`bHumanCanBeVassal`・`iTributeDemandTurns` | 実装済み、ゲームで未確認 `TRAIT_BRIDGE_OF_NATIONS` |
 | 尚真王 | 首里に集う按司（短縮名「按司」）: 首都以外の都市の城（グスク）1 つごとに、首都の無償の専門家 +1・幸福 +1・衛生 +1 | `CapitalBuildingEffects` | 実装済み、ゲームで未確認 `TRAIT_AJI_OF_SHURI` |
 | 世宗大王（朝鮮の 2 人目。2026-12-25 に追加） | 集賢殿（短縮名「集賢」）: 定住した偉人 1 人につき、同じ種類の偉人ポイント +3。紙で「訓民正音」（短縮名「正音」）を得る: 全都市で人口 1 につき研究 +0.2 | `SpecialistGreatPeoplePoints`、`ConditionalFreeTraits` の `PrereqTech`（`TECH_PAPER`）で `TRAIT_HUNMINJEONGEUM`（`CityEffects` の `PopulationCommercePercents`） | 実装済み、ゲームで未確認 `TRAIT_HALL_OF_WORTHIES` |
 | ディードー（カルタゴの 2 人目。2026-12-25 に追加） | 牛の皮（短縮名「牛皮」）: 他国の文化圏にも都市を建てられる。新しい都市は文化レベル「未熟」から。軍事以外のユニットの生産 +25%（2026-12-26 に +50% から下げた） | `bFoundInForeignTerritory`、`NewCityCultureLevel`、`iNonMilitaryProductionModifier` | 実装済み、ゲームで未確認 `TRAIT_OXHIDE` |
-| バシレイオス2世（ビザンチンの 2 人目。2026-12-25 に追加） | テマ制（短縮名「テマ」）: 要塞が固有の「テマの砦」に替わる。2 タイル以内の味方の防御 +25%・回復 +10%、視界 2 タイル、隣の農場 1 つにつき商業 +1、1 つの都市圏に 1 つまで。労働者が固有の「ストラティオティス」に替わる（2026-12-26。戦闘力は時代で 3・4・6・9・14・20・24、領土の外では攻撃できない、AI と自動化は敵が来ると砦にこもる） | 作業の `PrereqOrTraits`・`ReplacedBuild`、施設の `iRange` など、`UniqueUnits`、`EraCombats`・`bAttackOnlyInOwnBorders`・`RefugeImprovements` | 実装済み、ゲームで未確認 `TRAIT_THEMATA` |
+| ビザンチン（文明の 2 つ目。2026-12-28。2026-12-25 から 27 まではバシレイオス2世の志向） | テマ制（短縮名「テマ」）: 要塞が固有の「テマの砦」に替わる。2 タイル以内の味方の防御 +25%・回復 +10%、視界 2 タイル、隣の農場 1 つにつき商業 +1、1 つの都市圏に 1 つまで。労働者が固有の「ストラティオティス」に替わる（2026-12-26。戦闘力は時代で 3・4・6・9・14・20・24、領土の外では攻撃できない、AI と自動化は敵が来ると砦にこもる） | 作業の `PrereqOrTraits`・`ReplacedBuild`、施設の `iRange` など、`UniqueUnits`、`EraCombats`・`bAttackOnlyInOwnBorders`・`RefugeImprovements` | 実装済み。労働者の置き換えと砦の建造はゲームで確認（2026-12-28） `TRAIT_THEMATA` |
 | エンリケ航海王子（ポルトガルの 2 人目。2026-12-24 に追加） | 岬の向こう（短縮名「岬」）: 自分の船が初めて、首都から決まった距離（地図の最大距離に対する %）に届くたびに、永続の能力を 1 つ得る。ボジャドール岬 15%: 光学を前提技術なしで研究できる。ブランコ岬 25%: 艦船の移動力 +1。ヴェルデ岬 35%: 遠く離れた都市との交易路の収入 +50%。喜望峰 50%: 沿岸の都市の交易路 +1 | `Actions`（`OnFarthestVoyage`、`iVoyagePercent`、`FreeTraits`）、`IgnoreTechPrereqs/Techs`、`iSeaMovesChange` 1、`Regions/iDistantTradeRouteModifier` 50、`iCoastalTradeRoutes` 1 | 実装済み、ゲームで未確認 `TRAIT_BEYOND_THE_CAPE`・`TRAIT_CAPE_*` |
 | カルロス1世（スペインの 2 人目。2026-12-24 に追加） | 同君連合（短縮名「同君」）: 最初の都市を建てると、カール5世の神聖ローマ帝国が 6～10 タイル離れた所に参加し、同じチームになる。人間は、スペインの手番のすぐ後に、神聖ローマの手番も動かす。研究は共同（技術のコストは 2 人のチームと同じ +50%）。首都同士が交易網でつながっている間、国庫と資源も共同で使える。基本志向はない | `PersonalUnion`（`CIVILIZATION_HOLY_ROMAN`・`LEADER_CHARLES_V`・`iRange` 10・`iMinRange` 6・`bPlayBoth`・`bShareGold`・`bShareBonuses`） | 実装済み、ゲームで未確認 `TRAIT_PERSONAL_UNION` |
 | カール5世（神聖ローマの 3 人目。2026-12-26 から選べる） | 同君連合（逆向き）: 最初の都市を建てると、カルロス1世のスペインが同じように参加する。ほかはカルロス1世と同じ | `PersonalUnion`（`CIVILIZATION_SPAIN`・`LEADER_CHARLES_I`） | 実装済み、ゲームで未確認 `TRAIT_PERSONAL_UNION_SPAIN` |
@@ -255,7 +255,7 @@
 | モンゴル（文明） | 騎馬の民: 牧草地 食料 +1、騎乗ユニットの経験値 +2。馬のバイアス。騎乗ユニットに昇進「駿馬」: 馬 1 つにつき戦闘力 +10%（輸入した馬も数える。上限 +50%）（2026-11-28）。移動する固有の資源「名馬」: 5 ターンごとに 3 タイル以内へ移り、モンゴルの文化圏に入るかモンゴルのユニットが同じタイルで手番を終えると馬になる。馬と名馬は畜産なしで見える（2026-11-29） | `ImprovementYieldChanges`、`UnitCombatFreeExperiences`、`StartBias/BonusBiases`、`FreePromotionSets`（`PROMOTION_FINE_HORSES`。`ConditionalCombat/BonusCombatPercents`・`ConditionalCombat/iBonusCombatMaxPercent`）、`Reveal/Bonuses`、資源 `BONUS_FAMOUS_HORSE`（`PrereqOrTraits`・`Wander`） | 実装済み `TRAIT_HORSE_PEOPLE` |
 | ローマ（文明） | アッピア街道: 自国の領土の道路・鉄道の移動コスト -50%（道路で 2 倍進める）。都市を建設すると、陸路 6 タイル以内で首都とつながるなら首都までの道路が最初から敷かれる（技術は不要。Civ6 のローマの能力から。2026-11-23） | `Borders/iRouteMovementModifier`、`PyOnCityFounded` の `buildRouteToCapital(pCity, 'ROUTE_ROAD', 6)` | 実装済み `TRAIT_APPIAN_WAY` |
 | アウグストゥス | ローマの栄光（2026-11-29 にパクス・ロマーナから改名。Civ5 のローマの能力が元なので、英語名も Civ5 の The Glory of Rome。短縮名「羅」はそのまま）: 首都にある建物を他の都市で建てるとき生産 +50%（2026-11-17 にローマの文明志向から移した） | `iCapitalBuildingProductionModifier` | 実装済み `TRAIT_PAX_ROMANA` |
-| ネルウァ（ローマの 3 人目。2026-12-24 に追加。五賢帝の 1 人目） | アリメンタ（短縮名「養育」）: 人口 5 以下の都市の食料 +2。基本志向は拡張だけ。古典時代から、プロジェクト「トラヤヌスを養子に迎える」（費用 250）で次の皇帝に替わる | `CityEffects`（`iMaxPopulation` 5、`YieldChanges` 食料 2）、`ConditionalFreeTraits`（`EraMin` → `TRAIT_ADOPTION_TRAJAN`）、`PROJECT_ADOPT_TRAJAN`（`Actions` の `LeaderType`） | 実装済み、ゲームで未確認 `TRAIT_ALIMENTA` |
+| ネルウァ（ローマの 3 人目。2026-12-24 に追加。五賢帝の 1 人目） | アリメンタ（短縮名「養育」）: 人口 5 以下の都市の食料 +1（2026-12-28。+2 は強すぎる）。基本志向は拡張だけ。古典時代から、プロジェクト「トラヤヌスを養子に迎える」（費用 250）で次の皇帝に替わる | `CityEffects`（`iMaxPopulation` 5、`YieldChanges` 食料 1）、`ConditionalFreeTraits`（`EraMin` → `TRAIT_ADOPTION_TRAJAN`）、`PROJECT_ADOPT_TRAJAN`（`Actions` の `LeaderType`） | 実装済み、ゲームで未確認 `TRAIT_ALIMENTA` |
 | トラヤヌス（五賢帝の 2 人目） | 最大版図（短縮名「版図」）: 都市を占領すると首都に生産力 +100（ゲーム速度で変わる）、都市の数による維持費 -50%。基本志向は拡張・攻撃。中世から「ハドリアヌスを養子に迎える」（450） | `Actions`（`OnCityAcquired`、`bConquest`、`Target` `CAPITAL`、`iProduction` 100、`SpeedScale` `Construct`）、`iNumCitiesMaintenanceModifier` -50 | 実装済み、ゲームで未確認 `TRAIT_LARGEST_EXTENT` |
 | ハドリアヌス（五賢帝の 3 人目） | ハドリアヌスの長城（短縮名「長城」）: 陸の国境に壁が立ち、4 本に 1 本が門。交戦中の敵と蛮族は門からしか入れない。国境が動くと建て直し、次の皇帝に替わると、その時の壁が残る。＋ハドリアヌスの水道（短縮名「水道」。後の 2 人も持つ）: 水道橋が 4 タイル先の水源まで届く。基本志向は拡張・攻撃・防衛。ルネサンスから「アントニヌス・ピウスを養子に迎える」（750） | `Borders/Wall`（`iGateEdges` 4）、`Water/LongAqueduct`（`iRange` 4、淡水、1 タイルにつき衛生 +1、水道のタイルの商業 +1） | 実装済み、ゲームで未確認 `TRAIT_HADRIANS_WALL`・`TRAIT_HADRIANS_AQUEDUCT` |
 | アントニヌス・ピウス（五賢帝の 4 人目） | 満ちた国庫（短縮名「国庫」）: 平和な間、毎ターン国庫の 5% の利子（最大 50）。＋水道。基本志向は拡張・攻撃・防衛・金融。工業化時代から「マルクス・アウレリウスを養子に迎える」（1150） | `ConditionalFreeTraits`（`bAtPeace` → `TRAIT_FULL_TREASURY_PEACE`）、`GoldInterest`（`iPercent` 5、`iMax` 50） | 実装済み、ゲームで未確認 `TRAIT_FULL_TREASURY` |
@@ -1265,6 +1265,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 世宗大王（朝鮮）: 偉人を使い切るか、定住させて次の偉人を呼ぶか。哲学志向は、偉人率の上昇が定住の分にも掛かって膨らむので避けた。大軍事教官と大スパイも対象
 - ディードー（カルタゴ）: 牛の皮 1 枚の土地をもらい、細く切って丘ごと囲んだ建国の伝説から。平時に他国の文化圏へ入るには相互通行が要る。周りのタイルは文化の強い方のもので、文化による離反も本体どおり
 - バシレイオス2世（ビザンチン）: 兵士が農地を持つテマ制から、農場の隣で砦が稼ぐ形にした。商業なのは、テマが税の単位でもあったため
+- 2026-12-28、ユーザーの決定: テマ制はビザンチンの文明の志向の 2 つ目にする（テマは彼の治世の約 300 年前からある制度）。バシレイオス2世の固有の能力は v4 以降で考える（出した案: 同じ相手との戦争が長いほど戦闘力が上がる「ブルガリア人殺し」、ほかの文明が国教を採用するとユニットが届くヴァリャーグ親衛隊）
 - 次は、案になかったので Claude が決めた点（ユーザーの確認待ち）:
   - 砦は 1 つの都市圏に 1 つまで（`iMaxPerCity` 1）。商業が隣の農場の数だけ増えるので、並べると数学の時点で強すぎる。AI が砦だらけにするのも防ぐ。都市圏の外には何個でも造れる
   - `iAIWeight` は 200（産出 2 ぶんくらい）。AI は範囲の守りを評価しないので、これで都市ごとに 1 つ造らせる
@@ -1434,6 +1435,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 #### 周公旦と周の諸侯・プトレマイオス3世（2026-12-25 に決定。数値は仮）
 
 - 作ってあって使う人のいなかった仕組みの持ち主として足した、中国とエジプトの 3 人目の指導者
+- 2026-12-28、ユーザーの決定: プトレマイオス3世と船の書物は v3 に乗せない（能力は別の指導者にするかもしれない）。エジプトの指導者の一覧から外しただけで、指導者・志向・画像・テキストの定義は残してある
 - ユーザーの決定:
   - 周の属国は、改名ではなく、文明をあらかじめ用意しておく。神聖ローマの諸侯と同じく、選択画面には出さない
   - プトレマイオス3世の条件は「友好的な 2 人」。最初の案（出会った 3 文明が持つ技術）は強すぎ、ピョートルとも近い。態度を条件にするのはユーザーの案
@@ -1695,8 +1697,8 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_HUNMINJEONGEUM`（訓民正音、短縮名「正音」） | 集賢殿から紙で得る志向。`CityEffects`（条件なし）の `PopulationCommercePercents` 研究 20 |
 | `LEADER_DIDO`（ディードー） | カルタゴの 2 人目の指導者（2026-12-25）。AI の性格と外交の音楽はハンニバルの複製、絵はハトシェプスト。好きな社会制度は世襲制。フレーバーは成長 5・金 2。金融志向・海洋志向・`TRAIT_OXHIDE` |
 | `TRAIT_OXHIDE`（牛の皮、短縮名「牛皮」） | ディードーの志向。`bFoundInForeignTerritory`、`NewCityCultureLevel` 未熟、`iNonMilitaryProductionModifier` 25。説明文は自動 |
-| `LEADER_BASIL_II`（バシレイオス2世） | ビザンチンの 2 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽はユスティニアヌス1世の複製。好きな社会制度は官僚制、宗教はキリスト教。フレーバーは軍事 5・金 2。攻撃志向・組織志向・`TRAIT_THEMATA` |
-| `TRAIT_THEMATA`（テマ制、短縮名「テマ」） | バシレイオス2世の志向。中身はなく、`BUILD_THEME_FORT` の `PrereqOrTraits` の対象（説明文は固有の施設の行が出る） |
+| `LEADER_BASIL_II`（バシレイオス2世） | ビザンチンの 2 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽はユスティニアヌス1世の複製。好きな社会制度は官僚制、宗教はキリスト教。フレーバーは軍事 5・金 2。攻撃志向・組織志向。固有の志向はなし（v4 以降で考える） |
+| `TRAIT_THEMATA`（テマ制、短縮名「テマ」） | ビザンチンの文明の志向の 2 つ目（2026-12-28 にバシレイオス2世から移した）。中身はなく、`BUILD_THEME_FORT` の `PrereqOrTraits` の対象（説明文は固有の施設の行が出る） |
 | `IMPROVEMENT_THEME_FORT`・`BUILD_THEME_FORT`（テマの砦） | 要塞とその建設の複製。施設は `ReplacedImprovement`、`AdjacentImprovementYieldChanges`（農場 1 つにつき商業 +1）、`iMaxPerCity` 1、`iRange` 2、`iHealRateChange` 10、`iRangeDefenseModifier` 25、`iPlotVisibilityChange` 1、`iAIWeight` 200。作業は `ReplacedBuild` が要塞で、時間と前提技術（数学）は同じ。3D とボタンは要塞 |
 | `LEADER_ITZCOATL`（イツコアトル） | アステカの 2 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽はモンテスマの複製。好きな社会制度は封建制度。フレーバーは成長 5・軍事 2。帝国主義志向・創造志向・`TRAIT_LAKE_CAPITAL` |
 | `TRAIT_LAKE_CAPITAL`（湖上の都、短縮名「湖都」） | イツコアトルの志向。`Water/LakeYieldChanges` 食料 1・生産 1、`Abilities/bWaterWork`。`BUILD_CHINAMPA` の `PrereqOrTraits` の対象。説明文は自動 |
