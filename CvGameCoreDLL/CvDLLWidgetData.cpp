@@ -1592,20 +1592,6 @@ void CvDLLWidgetData::doPediaLeaderJump(CvWidgetDataStruct &widgetDataStruct)
 	gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaJumpToLeader", argsList.makeFunctionArgs());
 }
 
-void CvDLLWidgetData::doPediaTraitJump(CvWidgetDataStruct &widgetDataStruct)
-{
-	CyArgsList argsList;
-	argsList.add(widgetDataStruct.m_iData1);
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaJumpToTrait", argsList.makeFunctionArgs());
-}
-
-void CvDLLWidgetData::doPediaSpellJump(CvWidgetDataStruct &widgetDataStruct)
-{
-	CyArgsList argsList;
-	argsList.add(widgetDataStruct.m_iData1);
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaJumpToSpell", argsList.makeFunctionArgs());
-}
-
 void CvDLLWidgetData::doPediaDescription(CvWidgetDataStruct &widgetDataStruct)
 {
 	CyArgsList argsList;
@@ -2025,7 +2011,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 
 	pHeadSelectedUnit = gDLL->getInterfaceIFace()->getHeadSelectedUnit();
 
-	// BuildingEffects/AirliftText of the traits (added by Trait Workshop): another name for the airlift
+	// BuildingEffects/Airlift/Text of the traits (added by Trait Workshop): another name for the airlift
 	if (pHeadSelectedUnit != NULL && GC.getActionInfo(widgetDataStruct.m_iData1).getInterfaceModeType() == INTERFACEMODE_AIRLIFT)
 	{
 		CvCity* pAirliftCity = pHeadSelectedUnit->plot()->getPlotCity();
@@ -2961,31 +2947,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 						szBuffer.append(gDLL->getText("TXT_KEY_BUILD_COST", GET_PLAYER(pHeadSelectedUnit->getOwnerINLINE()).getBuildCost(pMissionPlot, eBuild)));
 					}
 
-					// Limits on the number of the improvement (added by Trait Workshop): why the build cannot start here
-					if (eImprovement != NO_IMPROVEMENT)
-					{
-						CvWString szLimit;
-						switch (pMissionPlot->getImprovementLimit(eImprovement, pHeadSelectedUnit->getOwnerINLINE()))
-						{
-						case IMPROVEMENT_LIMIT_RANGE:
-							szLimit = gDLL->getText("TXT_KEY_IMPROVEMENT_UNIQUE_RANGE", GC.getImprovementInfo(eImprovement).getUniqueRange());
-							break;
-						case IMPROVEMENT_LIMIT_CITY:
-							szLimit = gDLL->getText("TXT_KEY_IMPROVEMENT_MAX_PER_CITY", GC.getImprovementInfo(eImprovement).getMaxPerCity());
-							break;
-						case IMPROVEMENT_LIMIT_PLAYER:
-							szLimit = gDLL->getText("TXT_KEY_IMPROVEMENT_MAX_PER_PLAYER", GC.getImprovementInfo(eImprovement).getMaxPerPlayer());
-							break;
-						default:
-							break;
-						}
-
-						if (!szLimit.empty())
-						{
-							szBuffer.append(NEWLINE);
-							szBuffer.append(CvWString::format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_WARNING_TEXT"), szLimit.GetCString()));
-						}
-					}
+					parseImprovementLimit(eImprovement, pMissionPlot, pHeadSelectedUnit->getOwnerINLINE(), szBuffer);	// the limits of the improvement (added by Trait Workshop)
 				}
 
 				while (pSelectedUnitNode != NULL)
@@ -3125,17 +3087,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 		}
 	}
 
-	// BuildingEffects/AirliftHelp of the traits (added by Trait Workshop): another help line for the airlift
-	CvWString szAirliftHelp;
-	if (pHeadSelectedUnit != NULL && GC.getActionInfo(widgetDataStruct.m_iData1).getInterfaceModeType() == INTERFACEMODE_AIRLIFT)
-	{
-		CvCity* pAirliftCity = pHeadSelectedUnit->plot()->getPlotCity();
-		TraitTypes eAirliftTrait = (pAirliftCity != NULL) ? pAirliftCity->getAirliftTrait() : NO_TRAIT;
-		if (eAirliftTrait != NO_TRAIT && GC.getTraitInfo(eAirliftTrait).getAirliftHelp()[0] != '\0')
-		{
-			szAirliftHelp = gDLL->getText(GC.getTraitInfo(eAirliftTrait).getAirliftHelp());
-		}
-	}
+	CvWString szAirliftHelp = getAirliftHelpText(pHeadSelectedUnit, widgetDataStruct.m_iData1);	// BuildingEffects/Airlift/Help of the traits (added by Trait Workshop)
 
 	if (!szAirliftHelp.empty())
 	{
@@ -3218,34 +3170,6 @@ void CvDLLWidgetData::parseFreeCitizenHelp(CvWidgetDataStruct &widgetDataStruct,
 		}
 	}
 }
-
-// Clicking the icon of a settled great person on the city screen (bUnsettleGreatPeople of the traits, added by this
-// mod): asks for confirmation, then CvDLLButtonPopup sends MOD_NET_MESSAGE_UNSETTLE_GREAT_PERSON
-void CvDLLWidgetData::doUnsettleGreatPerson(CvWidgetDataStruct &widgetDataStruct)
-{
-	CvCity* pHeadSelectedCity = gDLL->getInterfaceIFace()->getHeadSelectedCity();
-	SpecialistTypes eSpecialist = (SpecialistTypes)widgetDataStruct.m_iData1;
-
-	if (pHeadSelectedCity == NULL || NO_SPECIALIST == eSpecialist)
-	{
-		return;
-	}
-
-	if (pHeadSelectedCity->getOwnerINLINE() != GC.getGameINLINE().getActivePlayer() || !pHeadSelectedCity->canUnsettleGreatPerson(eSpecialist))
-	{
-		return;
-	}
-
-	UnitTypes eUnit = GET_PLAYER(pHeadSelectedCity->getOwnerINLINE()).getGreatPersonUnit(eSpecialist);
-
-	CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_PYTHON, pHeadSelectedCity->getID(), eSpecialist);
-	pInfo->setText(gDLL->getText("TXT_KEY_POPUP_UNSETTLE_GREAT_PERSON", GC.getUnitInfo(eUnit).getTextKeyWide(), pHeadSelectedCity->getNameKey()));
-	pInfo->setOnClickedPythonCallback("claudeUnsettleGreatPerson");
-	pInfo->addPythonButton(gDLL->getText("TXT_KEY_POPUP_YES"), "");
-	pInfo->addPythonButton(gDLL->getText("TXT_KEY_POPUP_NO"), "");
-	gDLL->getInterfaceIFace()->addPopup(pInfo, GC.getGameINLINE().getActivePlayer(), true);
-}
-
 
 void CvDLLWidgetData::parseDisabledCitizenHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer)
 {
@@ -3684,21 +3608,7 @@ void CvDLLWidgetData::parseTradeItem(CvWidgetDataStruct &widgetDataStruct, CvWSt
 		case TRADE_CITIES:
 			szBuffer.assign(gDLL->getText("TXT_KEY_TRADE_CITIES"));
 			eWhoDenies = (widgetDataStruct.m_bOption ? eWhoFrom : eWhoTo);
-			// The price in gold of a city of an AI (added by Trait Workshop): as in CvPlayerAI::AI_considerOffer, the receiver puts the
-			// value on the city (AI_cityTradeVal, with Deals/iCityValueModifier) and the AI on the gold of the receiver
-			// (AI_goldTradeValuePercent, with Deals/iGoldValueModifier). At war, the value of ending the war is added to the deal
-			if (!GET_PLAYER(eWhoFrom).isHuman() && GET_PLAYER(eWhoFrom).getTeam() != GET_PLAYER(eWhoTo).getTeam())
-			{
-				CvCity* pTradeCity = GET_PLAYER(eWhoFrom).getCity(widgetDataStruct.m_iData2);
-				if (pTradeCity != NULL)
-				{
-					int iCityValue = GET_PLAYER(eWhoTo).AI_cityTradeVal(pTradeCity);
-					int iGoldPercent = GET_PLAYER(eWhoFrom).AI_goldTradeValuePercent(eWhoTo);
-					int iPrice = (iCityValue * 100 + iGoldPercent - 1) / iGoldPercent;
-					szBuffer.append(NEWLINE);
-					szBuffer.append(gDLL->getText("TXT_KEY_TRADE_CITY_PRICE", iPrice, iCityValue));
-				}
-			}
+			parseTradeCityPrice(eWhoFrom, eWhoTo, widgetDataStruct.m_iData2, szBuffer);	// the price in gold of a city of an AI (added by Trait Workshop)
 			break;
 		case TRADE_PEACE:
 			szBuffer.append(gDLL->getText("TXT_KEY_TRADE_MAKE_PEACE", GET_TEAM(GET_PLAYER(eWhoFrom).getTeam()).getName().GetCString(), GET_TEAM((TeamTypes)widgetDataStruct.m_iData2).getName().GetCString()));
@@ -4039,27 +3949,7 @@ void CvDLLWidgetData::parseCultureHelp(CvWidgetDataStruct &widgetDataStruct, CvW
 		}
 
 
-		// The city plot radius, and the culture level that widens it (added by Trait Workshop)
-		int iRadius = pHeadSelectedCity->getPlotRadius();
-		int iNextCultureLevel;
-
-		for (iNextCultureLevel = pHeadSelectedCity->getCultureLevel() + 1; iNextCultureLevel < GC.getNumCultureLevelInfos(); iNextCultureLevel++)
-		{
-			if (pHeadSelectedCity->calculatePlotRadius((CultureLevelTypes)iNextCultureLevel) > iRadius)
-			{
-				break;
-			}
-		}
-
-		szBuffer.append(NEWLINE);
-		if (iNextCultureLevel < GC.getNumCultureLevelInfos())
-		{
-			szBuffer.append(gDLL->getText("TXT_KEY_MISC_CITY_RADIUS_CULTURE", iRadius, GC.getCultureLevelInfo((CultureLevelTypes)iNextCultureLevel).getTextKeyWide(), pHeadSelectedCity->calculatePlotRadius((CultureLevelTypes)iNextCultureLevel)));
-		}
-		else
-		{
-			szBuffer.append(gDLL->getText("TXT_KEY_MISC_CITY_RADIUS", iRadius));
-		}
+		parseCityRadius(pHeadSelectedCity, szBuffer);	// added by Trait Workshop
 
 		szBuffer.append(L"\n=======================\n");
 		GAMETEXT.setCommerceHelp(szBuffer, *pHeadSelectedCity, COMMERCE_CULTURE);
@@ -4074,54 +3964,9 @@ void CvDLLWidgetData::parseGreatPeopleHelp(CvWidgetDataStruct &widgetDataStruct,
 	{
 		GAMETEXT.parseGreatPeopleHelp(szBuffer, *pHeadSelectedCity);
 
-		// GreatPeopleHurry of the traits (added by Trait Workshop): the price, or the reason the purchase is not possible
-		if (pHeadSelectedCity->getOwnerINLINE() == GC.getGameINLINE().getActivePlayer())
-		{
-			const char* szDenial = pHeadSelectedCity->getGreatPeopleHurryDenial();
-			if (szDenial == NULL)
-			{
-				UnitTypes eUnit = GET_PLAYER(pHeadSelectedCity->getOwnerINLINE()).getGreatPeopleHurryUnit();
-				CvWString szUnit = (eUnit != NO_UNIT) ? CvWString(GC.getUnitInfo(eUnit).getDescription()) : gDLL->getText("TXT_KEY_GREAT_PEOPLE_HURRY_BY_SHARES");
-				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_GREAT_PEOPLE_HURRY_CLICK", pHeadSelectedCity->getGreatPeopleHurryCost(), pHeadSelectedCity->getGreatPeopleHurryPoints(), szUnit.GetCString()));
-			}
-			else if (szDenial[0] != '\0')
-			{
-				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText(szDenial, pHeadSelectedCity->getGreatPeopleHurryCost()));
-			}
-		}
+		parseGreatPeopleHurry(pHeadSelectedCity, szBuffer);	// GreatPeopleHurry of the traits (added by Trait Workshop)
 	}
 }
-
-// Clicking the great people bar of the city screen (GreatPeopleHurry of the traits, added by Trait Workshop): asks for
-// confirmation, then CvDLLButtonPopup sends MOD_NET_MESSAGE_HURRY_GREAT_PEOPLE. Nothing happens when the purchase is not
-// possible (the help says why)
-void CvDLLWidgetData::doHurryGreatPeople()
-{
-	CvCity* pHeadSelectedCity = gDLL->getInterfaceIFace()->getHeadSelectedCity();
-
-	if (pHeadSelectedCity == NULL || pHeadSelectedCity->getOwnerINLINE() != GC.getGameINLINE().getActivePlayer())
-	{
-		return;
-	}
-
-	if (!pHeadSelectedCity->canHurryGreatPeople())
-	{
-		return;
-	}
-
-	UnitTypes eUnit = GET_PLAYER(pHeadSelectedCity->getOwnerINLINE()).getGreatPeopleHurryUnit();
-	CvWString szUnit = (eUnit != NO_UNIT) ? CvWString(GC.getUnitInfo(eUnit).getDescription()) : gDLL->getText("TXT_KEY_GREAT_PEOPLE_HURRY_BY_SHARES");
-
-	CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_PYTHON, pHeadSelectedCity->getID());
-	pInfo->setText(gDLL->getText("TXT_KEY_POPUP_HURRY_GREAT_PEOPLE", pHeadSelectedCity->getNameKey(), pHeadSelectedCity->getGreatPeopleHurryPoints(), pHeadSelectedCity->getGreatPeopleHurryCost(), szUnit.GetCString()));
-	pInfo->setOnClickedPythonCallback("claudeHurryGreatPeople");
-	pInfo->addPythonButton(gDLL->getText("TXT_KEY_POPUP_YES"), "");
-	pInfo->addPythonButton(gDLL->getText("TXT_KEY_POPUP_NO"), "");
-	gDLL->getInterfaceIFace()->addPopup(pInfo, GC.getGameINLINE().getActivePlayer(), true);
-}
-
 
 void CvDLLWidgetData::parseGreatGeneralHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer)
 {
@@ -4624,24 +4469,6 @@ void CvDLLWidgetData::parseLeaderHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 	if (widgetDataStruct.m_iData2 != -1)
 	{
 		GAMETEXT.parseLeaderTraits(szBuffer, (LeaderHeadTypes)widgetDataStruct.m_iData1, (CivilizationTypes)widgetDataStruct.m_iData2);
-	}
-}
-
-// m_iData1: TraitTypes
-void CvDLLWidgetData::parseTraitHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer)
-{
-	if (widgetDataStruct.m_iData1 > -1 && widgetDataStruct.m_iData1 < GC.getNumTraitInfos())
-	{
-		GAMETEXT.parseTraits(szBuffer, (TraitTypes)widgetDataStruct.m_iData1, NO_CIVILIZATION, false);
-	}
-}
-
-// m_iData1: SpellTypes; m_iData2: 0 for no help (as the promotions, for the list of the Civilopedia page)
-void CvDLLWidgetData::parseSpellHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer)
-{
-	if (widgetDataStruct.m_iData2 != 0 && widgetDataStruct.m_iData1 > -1 && widgetDataStruct.m_iData1 < GC.getNumSpellInfos())
-	{
-		GAMETEXT.setSpellHelp(szBuffer, (SpellTypes)widgetDataStruct.m_iData1);
 	}
 }
 

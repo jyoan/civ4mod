@@ -69,65 +69,6 @@ void CyUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 		return m_pUnit->doCommand(eCommand, iData1, iData2);
 }
 
-bool CyUnit::canCast(int iSpell, bool bTestVisible)
-{
-	return m_pUnit ? m_pUnit->canCast(iSpell, bTestVisible) : false;
-}
-
-void CyUnit::cast(int iSpell)
-{
-	if (m_pUnit)
-		m_pUnit->cast(iSpell);
-}
-
-bool CyUnit::isHasCasted()
-{
-	return m_pUnit ? m_pUnit->isHasCasted() : false;
-}
-
-void CyUnit::setHasCasted(bool bNewValue)
-{
-	if (m_pUnit)
-		m_pUnit->setHasCasted(bNewValue);
-}
-
-int CyUnit::getDuration()
-{
-	return m_pUnit ? m_pUnit->getDuration() : 0;
-}
-
-void CyUnit::setDuration(int iNewValue)
-{
-	if (m_pUnit)
-		m_pUnit->setDuration(iNewValue);
-}
-
-void CyUnit::changeDuration(int iChange)
-{
-	if (m_pUnit)
-		m_pUnit->changeDuration(iChange);
-}
-
-int CyUnit::getDelayedSpell()
-{
-	return m_pUnit ? m_pUnit->getDelayedSpell() : -1;
-}
-
-// The unit becomes a unit of eNewOwner on the same plot, with its experience, promotions and damage, as the barbarians that join
-// with Barbarian/bUnitsJoin (added by Trait Workshop). Not a unit on a transport or with cargo, nor a unit that is dying. Returns
-// the new unit (isNone when nothing happened); this one is gone
-CyUnit* CyUnit::joinPlayer(int /*PlayerTypes*/ eNewOwner)
-{
-	CvUnit* pNewUnit = NULL;
-
-	if (m_pUnit && eNewOwner >= 0 && eNewOwner < MAX_PLAYERS && eNewOwner != m_pUnit->getOwnerINLINE() && GET_PLAYER((PlayerTypes)eNewOwner).isAlive() &&
-		!m_pUnit->isDelayedDeath() && !m_pUnit->isCargo() && !m_pUnit->hasCargo())
-	{
-		pNewUnit = m_pUnit->joinPlayer((PlayerTypes)eNewOwner);
-	}
-	return new CyUnit(pNewUnit);
-}
-
 CyPlot* CyUnit::getPathEndTurnPlot()
 {
 	return m_pUnit ? new CyPlot(m_pUnit->getPathEndTurnPlot()) : false;
@@ -649,112 +590,6 @@ bool CyUnit::isRivalTerritory()
 	return m_pUnit ? m_pUnit->isRivalTerritory() : false;
 }
 
-bool CyUnit::isRiverNavigation()
-{
-	return m_pUnit ? m_pUnit->isRiverNavigation() : false;
-}
-
-int CyUnit::getBuildingCombatPercent()
-{
-	return m_pUnit ? m_pUnit->getBuildingCombatPercent() : 0;
-}
-
-int CyUnit::getBonusCombatPercent()
-{
-	return m_pUnit ? m_pUnit->getBonusCombatPercent() : 0;
-}
-
-bool CyUnit::isRiverAttack()
-{
-	return m_pUnit ? m_pUnit->isRiverAttack() : false;
-}
-
-int CyUnit::getAttackFromPlotPercent(CyPlot* pPlot)
-{
-	return (m_pUnit && pPlot) ? m_pUnit->getAttackFromPlotPercent(pPlot->getPlot()) : 0;
-}
-
-int CyUnit::getWarWearinessCombatModifier(int ePlayer)
-{
-	return m_pUnit ? m_pUnit->getWarWearinessCombatModifier((PlayerTypes)ePlayer) : 0;
-}
-
-int CyUnit::getStrongerEnemyCombatModifier(int ePlayer)
-{
-	return m_pUnit ? m_pUnit->getStrongerEnemyCombatModifier((PlayerTypes)ePlayer) : 0;
-}
-
-int CyUnit::getFormerMasterCombatModifier(int ePlayer)
-{
-	return m_pUnit ? m_pUnit->getFormerMasterCombatModifier((PlayerTypes)ePlayer) : 0;
-}
-
-int CyUnit::getRevengeCombatModifier(int ePlayer)
-{
-	return m_pUnit ? m_pUnit->getRevengeCombatModifier((PlayerTypes)ePlayer) : 0;
-}
-
-// added by Trait Workshop
-int CyUnit::getJustWarCombatModifier(int ePlayer)
-{
-	return m_pUnit ? m_pUnit->getJustWarCombatModifier((PlayerTypes)ePlayer) : 0;
-}
-
-int CyUnit::getTechGapCombatModifier(int ePlayer)
-{
-	return m_pUnit ? m_pUnit->getTechGapCombatModifier((PlayerTypes)ePlayer) : 0;
-}
-
-int CyUnit::getDefenseCombatPercent()
-{
-	return m_pUnit ? m_pUnit->getDefenseCombatPercent() : 0;
-}
-
-int CyUnit::getAttitudeCombatPercent()
-{
-	return m_pUnit ? m_pUnit->getAttitudeCombatPercent() : 0;
-}
-
-int CyUnit::getAnarchyCombatModifier()
-{
-	return m_pUnit ? m_pUnit->getAnarchyCombatModifier() : 0;
-}
-
-int CyUnit::getGoldenAgeCombatModifier()
-{
-	return m_pUnit ? m_pUnit->getGoldenAgeCombatModifier() : 0;
-}
-
-// Encirclement of the promotions (added by Trait Workshop): pCenter is the plot of the defender, pFront the plot of the attacker
-int CyUnit::getEncirclementPercent(CyPlot* pCenter, CyPlot* pFront)
-{
-	return (m_pUnit && pCenter && pFront) ? m_pUnit->getEncirclementPercent(pCenter->getPlot(), pFront->getPlot()) : 0;
-}
-
-// ConditionalCombat/Facing of the promotions (added by Trait Workshop)
-bool CyUnit::isFacingCombat()
-{
-	return m_pUnit ? m_pUnit->isFacingCombat() : false;
-}
-
-int CyUnit::getFacingCombatPercent(CyPlot* pFrom)
-{
-	return (m_pUnit && pFrom) ? m_pUnit->getFacingCombatPercent(pFrom->getPlot()) : 0;
-}
-
-void CyUnit::turnTo(int /*DirectionTypes*/ eDirection)
-{
-	if (m_pUnit && eDirection >= 0 && eDirection < NUM_DIRECTION_TYPES)
-	{
-		m_pUnit->turnTo((DirectionTypes)eDirection);
-	}
-}
-
-bool CyUnit::isFreeEmbark()
-{
-	return m_pUnit ? m_pUnit->isFreeEmbark() : false;
-}
-
 bool CyUnit::isMilitaryHappiness()
 {
 	return m_pUnit ? m_pUnit->isMilitaryHappiness() : false;
@@ -813,18 +648,6 @@ int CyUnit::maxHitPoints()
 int CyUnit::currHitPoints()
 {
 	return m_pUnit ? m_pUnit->currHitPoints() : -1;
-}
-
-// bNoDamagePenalty of the promotions (added by Trait Workshop)
-bool CyUnit::isNoDamagePenalty()
-{
-	return m_pUnit ? m_pUnit->isNoDamagePenalty() : false;
-}
-
-// bAIControl of the promotions (added by Trait Workshop)
-bool CyUnit::isAIControl()
-{
-	return m_pUnit ? m_pUnit->isAIControl() : false;
 }
 
 bool CyUnit::isHurt()

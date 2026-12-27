@@ -111,6 +111,19 @@ public:
 
 	int getResearchCost(TechTypes eTech) const;																// Exposed to Python
 	int getKnownTechCostModifier(TechTypes eTech) const;	// added by Trait Workshop: KnownTechCost of the traits
+
+	// Parts of the functions of BtS moved to the files of the mod (added by Trait Workshop)
+	bool isCrusadePeaceBanned(TeamTypes eTeam) const;
+	void startWarTraits(TeamTypes eTeam);
+	void endWarTraits(TeamTypes eTeam);
+	int getTechCostMembers() const;
+	int getTraitTechCost(TechTypes eTech, int iCost) const;
+	void doFirstContactHooks(TeamTypes eIndex);
+	void updateWarTraits(bool bNewValue);
+	void updateVassalTraits(TeamTypes eIndex);
+	void doVassalHooks(TeamTypes eIndex, bool bNewValue, bool bCapitulated);
+	void doTechAcquiredEvents(TechTypes eIndex, bool bNewValue, bool bFirst);
+
 	int getRivalTechCostModifier(TechTypes eTech, PlayerTypes* peHolder = NULL) const;	// added by Trait Workshop: RivalTechCosts of the traits of the other teams
 	int getResearchLeft(TechTypes eTech) const;																// Exposed to Python
 

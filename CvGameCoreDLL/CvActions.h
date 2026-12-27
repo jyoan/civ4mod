@@ -115,4 +115,7 @@ protected:
 	void clear();
 };
 
+// The types in the tags of the mod that are loaded after the infos that name them (called by CvXMLLoadUtility)
+void resolveTraitWorkshopTypes();
+
 #endif

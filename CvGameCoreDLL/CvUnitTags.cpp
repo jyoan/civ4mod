@@ -4,6 +4,9 @@
 // combat (their events are in CvUnitEvents.cpp), the flags and sums of the promotion tags (hasPromotionFlag, sumPromotionValues), the
 // combat modifiers, the moves on rivers, into impassable plots and foreign forts, the builds of soldiers and of forced
 // labor, the features the units spread and the shipwrecks.
+//
+// At the end: the larger parts of the mod in move, pillage, baseMoves, maxCombatStr, getExtraCombatPercent and
+// setHasPromotion.
 
 #include "CvGameCoreDLL.h"
 #include "CvUnit.h"
@@ -2202,4 +2205,267 @@ void CvGameTextMgr::setUnitHelpGuard(CvWStringBuffer& szString, UnitTypes eUnit)
 		szString.append(NEWLINE);
 		szString.append(gDLL->getText("TXT_KEY_UNIT_ATTACK_ONLY_IN_BORDERS"));
 	}
+}
+
+// iRiverCrossingDamagePercent of the promotions (added by Trait Workshop). The unit does not die: it is in the middle of a
+// group move here.
+void CvUnit::doMoveEffects(const CvPlot* pOldPlot, CvPlot* pPlot)
+{
+	if (pOldPlot->isRiverCrossing(directionXY(pOldPlot, pPlot)))
+	{
+		int iRiverDamage = (maxHitPoints() * getRiverCrossingDamagePercent()) / 100;
+
+		iRiverDamage = std::min(iRiverDamage, maxHitPoints() - 1 - getDamage());
+		if (iRiverDamage > 0)
+		{
+			changeDamage(iRiverDamage, NO_PLAYER);
+		}
+	}
+
+	// bRemoveFeature of ImpassablePlotPassages (added by Trait Workshop): as an icebreaker. Other units on the feature may have
+	// to leave (land units on the ice).
+	if (isImpassablePlotPassageRemoveFeature(pPlot))
+	{
+		pPlot->setFeatureType(NO_FEATURE);
+		pPlot->verifyUnitValidPlot();
+	}
+}
+
+// iPillageHealPercent of the promotions (added by Trait Workshop): each pillage heals this % of the maximum hit points
+void CvUnit::doPillagePromotions(const CvPlot* pPlot, ImprovementTypes eTempImprovement)
+{
+	int iPillageHeal = (sumPromotionValues(&CvPromotionInfo::getPillageHealPercent) * maxHitPoints()) / 100;
+	if (iPillageHeal > 0 && getDamage() > 0)
+	{
+		changeDamage(-std::min(iPillageHeal, getDamage()));
+	}
+
+	// iPillageExperience of the promotions (added by Trait Workshop): each pillage of an improvement (not of a route) outside the
+	// territory of our team gives this experience. Not combat experience: no great general points, no Leadership
+	if (eTempImprovement != NO_IMPROVEMENT && pPlot->getTeam() != getTeam())
+	{
+		int iPillageExperience = sumPromotionValues(&CvPromotionInfo::getPillageExperience);
+		if (iPillageExperience > 0)
+		{
+			changeExperience(iPillageExperience);
+			testPromotionReady();
+		}
+	}
+}
+
+// PyOnPillage of the traits of the pillager and PyOnPillaged of the traits of the owner of the plot (added by Trait Workshop)
+void CvUnit::doPillageEvents(CvPlot* pPlot, ImprovementTypes eTempImprovement, RouteTypes eTempRoute)
+{
+	GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_PILLAGE, CvTraitHookArgs().addUnit(this).addInt(eTempImprovement).addInt(eTempRoute).addInt(pPlot->getOwnerINLINE()));
+	if (pPlot->getOwnerINLINE() != NO_PLAYER && pPlot->getOwnerINLINE() != getOwnerINLINE())
+	{
+		GET_PLAYER(pPlot->getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_PILLAGED, CvTraitHookArgs().addPlot(pPlot).addInt(eTempImprovement).addInt(eTempRoute).addInt(getOwnerINLINE()));
+	}
+
+	// OnPillage and OnPillaged of the improvement, then OnPillage of the unit and its promotions (added by Trait Workshop)
+	if (doImprovementPillageEvents(eTempImprovement, pPlot))
+	{
+		doUnitEvent(UNIT_EVENT_PILLAGE, CvTraitHookArgs().addUnit(this).addPlot(pPlot).addInt(eTempImprovement).addInt(eTempRoute).addInt(pPlot->getOwnerINLINE()));
+	}
+}
+
+// iGoldenAgeLandMovesChange / iGoldenAgeSeaMovesChange of the traits of the owner (added by Trait Workshop). The moves used are
+// counted, so this counts from the start of the golden age to its end, also in the middle of a turn
+int CvUnit::getTraitMoves(int iMoves) const
+{
+	if (m_pUnitInfo->getMoves() > 0 && GET_PLAYER(getOwnerINLINE()).isGoldenAge())
+	{
+		iMoves += GET_PLAYER(getOwnerINLINE()).getGoldenAgeMovesChange(getDomainType());
+	}
+
+	// iLandMovesChange / iSeaMovesChange of the traits of the owner (added by Trait Workshop), never below one move
+	if (m_pUnitInfo->getMoves() > 0)
+	{
+		int iTraitMoves = GET_PLAYER(getOwnerINLINE()).getTraitMovesChange(getDomainType());
+		if (iTraitMoves != 0)
+		{
+			iMoves = std::max(1, iMoves + iTraitMoves);
+		}
+	}
+
+	return iMoves;
+}
+
+// The modifiers of the promotions added by Trait Workshop in a combat where this unit is attacked by pAttacker on pAttackedPlot
+// (a part of maxCombatStr)
+int CvUnit::getAttackedCombatModifier(const CvUnit* pAttacker, const CvPlot* pAttackedPlot) const
+{
+	int iTempModifier = 0;
+
+	iTempModifier += getOtherReligionCombatModifier(pAttacker->getOwnerINLINE());
+	iTempModifier -= pAttacker->getOtherReligionCombatModifier(getOwnerINLINE());
+
+	// iGoldenAgeAdvantageCombatPercent of the promotions of both units (added by Trait Workshop)
+	iTempModifier += getGoldenAgeAdvantageCombatModifier(pAttacker->getOwnerINLINE());
+	iTempModifier -= pAttacker->getGoldenAgeAdvantageCombatModifier(getOwnerINLINE());
+
+	// ConditionalCombat/iDefense of the promotions of this unit, the defender (added by Trait Workshop)
+	iTempModifier += getDefenseCombatPercent();
+
+	// Encirclement of the promotions of this unit, the defender: its units around itself (added by Trait Workshop)
+	iTempModifier += getEncirclementPercent(pAttackedPlot, pAttacker->plot());
+
+	// ConditionalCombat/Facing of the promotions of this unit, the defender: the side it is attacked on (added by Trait Workshop)
+	iTempModifier += getFacingCombatPercent(pAttacker->plot());
+
+	// ConditionalCombat/iRevenge of the promotions of both units (added by Trait Workshop)
+	iTempModifier += getRevengeCombatModifier(pAttacker->getOwnerINLINE());
+	iTempModifier -= pAttacker->getRevengeCombatModifier(getOwnerINLINE());
+
+	// ConditionalCombat/iJustWar of the promotions of both units (added by Trait Workshop)
+	iTempModifier += getJustWarCombatModifier(pAttacker->getCombatOwner(getTeam(), pAttackedPlot));
+	iTempModifier -= pAttacker->getJustWarCombatModifier(getCombatOwner(pAttacker->getTeam(), pAttackedPlot));
+
+	// iWarWearinessCombatPercent and iStrongerEnemyCombatPercent of the promotions of both units (added by Trait Workshop)
+	iTempModifier += getWarWearinessCombatModifier(pAttacker->getOwnerINLINE());
+	iTempModifier -= pAttacker->getWarWearinessCombatModifier(getOwnerINLINE());
+	iTempModifier += getStrongerEnemyCombatModifier(pAttacker->getOwnerINLINE());
+	iTempModifier -= pAttacker->getStrongerEnemyCombatModifier(getOwnerINLINE());
+
+	// iFormerMasterCombatPercent of the promotions of both units (added by Trait Workshop)
+	iTempModifier += getFormerMasterCombatModifier(pAttacker->getOwnerINLINE());
+	iTempModifier -= pAttacker->getFormerMasterCombatModifier(getOwnerINLINE());
+
+	// ConditionalCombat/TechGap of the promotions of both units (added by Trait Workshop)
+	iTempModifier += getTechGapCombatModifier(pAttacker->getOwnerINLINE());
+	iTempModifier -= pAttacker->getTechGapCombatModifier(getOwnerINLINE());
+
+	// ConditionalCombat/iBarbarian of the promotions of both units (added by Trait Workshop)
+	iTempModifier += getBarbarianCombatModifier(pAttacker->getOwnerINLINE());
+	iTempModifier -= pAttacker->getBarbarianCombatModifier(getOwnerINLINE());
+
+	return iTempModifier;
+}
+
+// ConditionalCombat/iCoastal of the promotions (added by Trait Workshop)
+int CvUnit::getConditionalCombatPercent() const
+{
+	int iPercent = 0;
+
+	iPercent += getCoastalCombatPercent();
+
+	// BuildingCombatPercents of the promotions (added by Trait Workshop)
+	iPercent += getBuildingCombatPercent();
+
+	// BonusCombatPercents of the promotions (added by Trait Workshop)
+	iPercent += getBonusCombatPercent();
+
+	// ConditionalCombat/iAnarchy and iGoldenAge of the promotions (added by Trait Workshop)
+	iPercent += getAnarchyCombatModifier();
+	iPercent += getGoldenAgeCombatModifier();
+
+	// AttitudeCombatPercents of the promotions (added by Trait Workshop)
+	iPercent += getAttitudeCombatPercent();
+
+	return iPercent;
+}
+
+// The part of setHasPromotion for the tags added by Trait Workshop
+void CvUnit::processPromotionTraitWorkshop(PromotionTypes eIndex, int iChange, bool bNewValue)
+{
+	int iI;
+
+	m_iCombatPercentInBorders += GC.getPromotionInfo(eIndex).getCombatPercentInBorders() * iChange;
+	m_iCombatPercentOverseas += GC.getPromotionInfo(eIndex).getCombatPercentOverseas() * iChange;
+	m_iCombatPercentForeignTerritory += GC.getPromotionInfo(eIndex).getCombatPercentForeignTerritory() * iChange;	// added by Trait Workshop
+	m_iFlatlandCombatPercent += GC.getPromotionInfo(eIndex).getFlatlandCombatPercent() * iChange;	// added by Trait Workshop
+	m_iFlatlandWithdrawal += GC.getPromotionInfo(eIndex).getFlatlandWithdrawal() * iChange;	// added by Trait Workshop
+	m_iCoastalCombatPercent += GC.getPromotionInfo(eIndex).getCoastalCombatPercent() * iChange;	// added by Trait Workshop
+	m_iBarbarianCombatPercent += GC.getPromotionInfo(eIndex).getBarbarianCombatPercent() * iChange;	// added by Trait Workshop
+	m_iOtherReligionCombatPercent += GC.getPromotionInfo(eIndex).getOtherReligionCombatPercent() * iChange;
+	m_iStateReligionCityAttack += GC.getPromotionInfo(eIndex).getStateReligionCityAttack() * iChange;
+	m_iConqueredCityAttack += GC.getPromotionInfo(eIndex).getConqueredCityAttack() * iChange;
+	m_iRivalTerritoryCount += (GC.getPromotionInfo(eIndex).isRivalTerritory() ? iChange : 0);
+	m_iRiverNavigationCount += (GC.getPromotionInfo(eIndex).isRiverNavigation() ? iChange : 0);
+	m_iRiverAttackCount += (GC.getPromotionInfo(eIndex).isRiverAttack() ? iChange : 0);
+	m_iForcedLaborCount += (GC.getPromotionInfo(eIndex).isForcedLabor() ? iChange : 0);
+	m_iConstructionCount += (GC.getPromotionInfo(eIndex).isConstruction() ? iChange : 0);
+	m_iConstructionWorkRate += GC.getPromotionInfo(eIndex).getConstructionWorkRate() * iChange;
+	m_iFreeEmbarkCount += (GC.getPromotionInfo(eIndex).isFreeEmbark() ? iChange : 0);
+	m_iBuildingCombatCount += (GC.getPromotionInfo(eIndex).isBuildingCombat() ? iChange : 0);
+	m_iEncirclementCount += (GC.getPromotionInfo(eIndex).isEncirclement() ? iChange : 0);
+	if (GC.getPromotionInfo(eIndex).isFacing())
+	{
+		updateFacingPromotions();
+	}
+	m_iBonusCombatCount += (GC.getPromotionInfo(eIndex).isBonusCombat() ? iChange : 0);
+	m_iAttackFromPlotCount += (GC.getPromotionInfo(eIndex).isAttackFromPlot() ? iChange : 0);
+	m_iWarWearinessCombatPercent += GC.getPromotionInfo(eIndex).getWarWearinessCombatPercent() * iChange;
+	m_iWarWearinessCombatMaxPercent += GC.getPromotionInfo(eIndex).getWarWearinessCombatMaxPercent() * iChange;
+	m_iStrongerEnemyCombatPercent += GC.getPromotionInfo(eIndex).getStrongerEnemyCombatPercent() * iChange;
+	m_iFormerMasterCombatPercent += GC.getPromotionInfo(eIndex).getFormerMasterCombatPercent() * iChange;
+	m_iRevengeCombatPercent += GC.getPromotionInfo(eIndex).getRevengeCombatPercent() * iChange;
+	m_iJustWarCombatPercent += GC.getPromotionInfo(eIndex).getJustWarCombatPercent() * iChange;	// added by Trait Workshop
+	m_iDefenseCombatPercent += GC.getPromotionInfo(eIndex).getDefenseCombatPercent() * iChange;
+	m_iTechGapPerTech += GC.getPromotionInfo(eIndex).getTechGapPerTech() * iChange;
+	m_iTechGapPerTechCost += GC.getPromotionInfo(eIndex).getTechGapPerTechCost() * iChange;
+	m_iTechGapMaxPercent += GC.getPromotionInfo(eIndex).getTechGapMaxPercent() * iChange;
+	m_iAttitudeCombatCount += (GC.getPromotionInfo(eIndex).isAttitudeCombat() ? iChange : 0);
+	m_iAnarchyCombatPercent += GC.getPromotionInfo(eIndex).getAnarchyCombatPercent() * iChange;
+	m_iGoldenAgeCombatPercent += GC.getPromotionInfo(eIndex).getGoldenAgeCombatPercent() * iChange;
+	m_iNoDamagePenaltyCount += (GC.getPromotionInfo(eIndex).isNoDamagePenalty() ? iChange : 0);
+
+	// bAIControl (added by Trait Workshop): the unit leaves its group, as the AI moves it alone
+	m_iAIControlCount += (GC.getPromotionInfo(eIndex).isAIControl() ? iChange : 0);
+	if (GC.getPromotionInfo(eIndex).isAIControl() && bNewValue && getGroup() != NULL && getGroup()->getNumUnits() > 1)
+	{
+		joinGroup(NULL);
+	}
+
+	m_iMoveStopCount += (GC.getPromotionInfo(eIndex).hasMoveStop() ? iChange : 0);
+
+	// BonusAffinities (added by Trait Workshop)
+	for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
+	{
+		changeBonusAffinity((BonusTypes)iI, GC.getPromotionInfo(eIndex).getBonusAffinity(iI) * iChange);
+	}
+
+	// bHiddenNationality (added by Trait Workshop, as FFH2). A unit that shows or hides its nationality stops blockading first (the
+	// blockade counts its enemies) and leaves its group (the units of a group all hide it or all show it)
+	if (GC.getPromotionInfo(eIndex).isHiddenNationality())
+	{
+		bool bOldHidden = isHiddenNationality();
+		bool bNewHidden = (m_pUnitInfo->isHiddenNationality() || (m_iHiddenNationalityCount + iChange > 0));
+		if (bOldHidden != bNewHidden && isBlockading())
+		{
+			setBlockading(false);
+		}
+		m_iHiddenNationalityCount += iChange;
+		if (bOldHidden != isHiddenNationality() && getGroup() != NULL && getGroup()->getNumUnits() > 1)
+		{
+			joinGroup(NULL, true);
+		}
+	}
+}
+
+// Ships that can all sail up the river into the plot (bRiverNavigation, added by Trait Workshop) go there with their cargo
+// instead of landing it, unless an enemy unit is there (ships do not attack land units)
+bool CvSelectionGroup::canAllSailInto(const CvPlot* pPlot) const
+{
+	if (!pPlot->isVisibleEnemyUnit(getHeadOwner()))
+	{
+		bool bAllSail = (getNumUnits() > 0);
+		CLLNode<IDInfo>* pUnitNode = headUnitNode();
+		while (pUnitNode != NULL && bAllSail)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = nextUnitNode(pUnitNode);
+			if (!pLoopUnit->canSailOnRiver(pPlot))
+			{
+				bAllSail = false;
+			}
+		}
+
+		if (bAllSail)
+		{
+			return true;
+		}
+	}
+
+	return false;
 }

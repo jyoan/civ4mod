@@ -288,18 +288,7 @@ void CvGame::setInitialItems()
 	GC.getMapINLINE().calculateRegions();
 	initFreeUnits();
 
-	// PyOnGameStart of the traits (added by Trait Workshop): after the starting gold and units. ConditionalFreeTraits first.
-	for (iI = 0; iI < MAX_PLAYERS; iI++)
-	{
-		if (GET_PLAYER((PlayerTypes)iI).isAlive())
-		{
-			GET_PLAYER((PlayerTypes)iI).updateConditionalTraits();
-			GET_PLAYER((PlayerTypes)iI).doRandomBasicTraits();	// RandomBasicTraits of the traits (added by Trait Workshop)
-			GET_PLAYER((PlayerTypes)iI).initTraitFreeTechs();	// FreeTechs of the traits (added by Trait Workshop)
-			GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).updateBarbarianVision();	// bBarbarianVision of the traits (added by Trait Workshop)
-			GET_PLAYER((PlayerTypes)iI).doTraitPythonHook(TRAIT_PYHOOK_GAME_START);
-		}
-	}
+	startTraits();	// the traits at the start of the game (added by Trait Workshop): after the starting gold and units
 
 	for (int i = 0; i < MAX_PLAYERS; ++i)
 	{
@@ -2087,20 +2076,7 @@ void CvGame::update()
 	{
 		updateUnionActivePlayer();	// PersonalUnion of the traits (added by Trait Workshop): a game loaded during the second turn
 
-		// AI observe mode (added by Trait Workshop)
-		if (isObserveMode())
-		{
-			// It shows the whole map. The debug mode is not saved, so this also restores it after loading a game
-			if (!m_bDebugMode)
-			{
-				toggleDebugMode();
-			}
-
-			if (isObserveContinuous() && GET_PLAYER(getActivePlayer()).isTurnActive() && !GET_PLAYER(getActivePlayer()).isEndTurn())
-			{
-				GET_PLAYER(getActivePlayer()).setEndTurn(true);
-			}
-		}
+		updateObserveMode();	// AI observe mode (added by Trait Workshop)
 
 		sendPlayerOptions();
 
@@ -4120,58 +4096,10 @@ bool CvGame::isValidVoteSelection(VoteSourceTypes eVoteSource, const VoteSelecti
 		return false;
 	}
 
-	// Excommunication (added by Trait Workshop): against a full member of another team than the secretary general's, that a player
-	// of that team can excommunicate
-	if (GC.getVoteInfo(kData.eVote).isExcommunicate())
+	// Excommunication and Crusade of the votes (added by Trait Workshop, CvExcommunication.cpp)
+	if (GC.getVoteInfo(kData.eVote).isExcommunicate() || GC.getVoteInfo(kData.eVote).isCrusade())
 	{
-		if (NO_PLAYER == kData.ePlayer || !GET_PLAYER(kData.ePlayer).isFullMember(eVoteSource))
-		{
-			return false;
-		}
-
-		return (getExcommunicationJudge(eVoteSource, kData.ePlayer) != NO_PLAYER);
-	}
-
-	// Crusade (added by Trait Workshop): against a heathen. Not a full member, not a vassal, its state religion is not the religion
-	// of the vote source (no state religion: only with Crusade/bNoStateReligion), no crusade against it yet nor recently (Crusade/iCooldownTurns), and a full
-	// member of another team has met it and is at war with it or can declare war on it (not the secretary general with
-	// Crusade/bSecretaryGeneralNoWar)
-	if (GC.getVoteInfo(kData.eVote).isCrusade())
-	{
-		ReligionTypes eReligion = getVoteSourceReligion(eVoteSource);
-
-		if (NO_PLAYER == kData.ePlayer || NO_RELIGION == eReligion)
-		{
-			return false;
-		}
-
-		CvPlayer& kHeathen = GET_PLAYER(kData.ePlayer);
-		if (kHeathen.isFullMember(eVoteSource) || GET_TEAM(kHeathen.getTeam()).isAVassal() || kHeathen.getCrusadeVote() != NO_VOTE || kHeathen.getCrusadeCooldown() > 0)
-		{
-			return false;
-		}
-
-		if (kHeathen.getStateReligion() == eReligion || (kHeathen.getStateReligion() == NO_RELIGION && !GC.getVoteInfo(kData.eVote).isCrusadeNoStateReligion()))
-		{
-			return false;
-		}
-
-		// Crusade/bSecretaryGeneralNoWar: another full member than the team of the secretary general
-		TeamTypes eNoWarTeam = GC.getVoteInfo(kData.eVote).isCrusadeSecretaryGeneralNoWar() ? getSecretaryGeneral(eVoteSource) : NO_TEAM;
-
-		for (int iTeam = 0; iTeam < MAX_CIV_TEAMS; ++iTeam)
-		{
-			CvTeam& kLoopTeam = GET_TEAM((TeamTypes)iTeam);
-			if (iTeam != kHeathen.getTeam() && iTeam != eNoWarTeam && kLoopTeam.isAlive() && kLoopTeam.isFullMember(eVoteSource) && kLoopTeam.isHasMet(kHeathen.getTeam()))
-			{
-				if (kLoopTeam.isAtWar(kHeathen.getTeam()) || kLoopTeam.canDeclareWar(kHeathen.getTeam()))
-				{
-					return true;
-				}
-			}
-		}
-
-		return false;
+		return isValidReligiousVote(eVoteSource, kData);
 	}
 
 	if (GC.getVoteInfo(kData.eVote).isOpenBorders())
@@ -6636,18 +6564,7 @@ void CvGame::updateWar()
 {
 	int iI, iJ;
 
-	// GAMEOPTION_ALWAYS_WAR_AI (added by Trait Workshop). CvTeam::meet declares the war when two AI teams meet; this is for the
-	// teams that met while the option did not apply to them (a vassal that became free, a team that lost its human player)
-	for (iI = 0; iI < MAX_CIV_TEAMS; iI++)
-	{
-		for (iJ = iI + 1; iJ < MAX_CIV_TEAMS; iJ++)
-		{
-			if (isAlwaysWarAI((TeamTypes)iI, (TeamTypes)iJ) && GET_TEAM((TeamTypes)iI).isHasMet((TeamTypes)iJ) && !GET_TEAM((TeamTypes)iI).isAtWar((TeamTypes)iJ))
-			{
-				GET_TEAM((TeamTypes)iI).declareWar((TeamTypes)iJ, false, NO_WARPLAN);
-			}
-		}
-	}
+	updateAlwaysWarAI();	// GAMEOPTION_ALWAYS_WAR_AI (added by Trait Workshop)
 
 	if (isOption(GAMEOPTION_ALWAYS_WAR))
 	{
@@ -6928,17 +6845,9 @@ bool CvGame::testVictory(VictoryTypes eVictory, TeamTypes eTeam, bool* pbEndScor
 							}
 
 							// SeaStart of the traits (added by Trait Workshop): a player still at sea before its first city
-							for (int iL = 0; iL < MAX_CIV_PLAYERS; iL++)
+							if (isTeamStillAtSea((TeamTypes)iK))
 							{
-								CvPlayer& kSeaPlayer = GET_PLAYER((PlayerTypes)iL);
-								if (kSeaPlayer.isAlive() && kSeaPlayer.getTeam() == iK && !kSeaPlayer.isFoundedFirstCity() && kSeaPlayer.isSeaStart())
-								{
-									bFound = true;
-									break;
-								}
-							}
-							if (bFound)
-							{
+								bFound = true;
 								break;
 							}
 						}
@@ -8692,33 +8601,10 @@ VoteSelectionData* CvGame::addVoteSelection(VoteSourceTypes eVoteSource)
 					kData.ePlayer = NO_PLAYER;
 					kData.eOtherPlayer = NO_PLAYER;
 
-					// Excommunication (added by Trait Workshop): one option for each player that can be excommunicated
-					if (GC.getVoteInfo(kData.eVote).isExcommunicate())
+					// Excommunication and Crusade of the votes (added by Trait Workshop, CvExcommunication.cpp): one option for each player
+					if (GC.getVoteInfo(kData.eVote).isExcommunicate() || GC.getVoteInfo(kData.eVote).isCrusade())
 					{
-						for (int iPlayer1 = 0; iPlayer1 < MAX_CIV_PLAYERS; ++iPlayer1)
-						{
-							kData.ePlayer = (PlayerTypes)iPlayer1;
-
-							if (isValidVoteSelection(eVoteSource, kData))
-							{
-								kData.szText = gDLL->getText("TXT_KEY_POPUP_ELECTION_EXCOMMUNICATE", GET_PLAYER(kData.ePlayer).getNameKey(), GET_PLAYER(kData.ePlayer).getCivilizationShortDescriptionKey(), getVoteRequired(kData.eVote, eVoteSource), countPossibleVote(kData.eVote, eVoteSource));
-								pData->aVoteOptions.push_back(kData);
-							}
-						}
-					}
-					// Crusade (added by Trait Workshop): one option for each heathen
-					else if (GC.getVoteInfo(kData.eVote).isCrusade())
-					{
-						for (int iPlayer1 = 0; iPlayer1 < MAX_CIV_PLAYERS; ++iPlayer1)
-						{
-							kData.ePlayer = (PlayerTypes)iPlayer1;
-
-							if (isValidVoteSelection(eVoteSource, kData))
-							{
-								kData.szText = gDLL->getText("TXT_KEY_POPUP_ELECTION_CRUSADE", GET_PLAYER(kData.ePlayer).getCivilizationShortDescriptionKey(), getVoteRequired(kData.eVote, eVoteSource), countPossibleVote(kData.eVote, eVoteSource));
-								pData->aVoteOptions.push_back(kData);
-							}
-						}
+						addReligiousVoteOptions(eVoteSource, kData, pData);
 					}
 					// Laws (added by Trait Workshop, CvLaws.cpp): to make the law, or to repeal it while it is in force
 					else if (GC.getVoteInfo(kData.eVote).isLaw())
@@ -9151,24 +9037,7 @@ void CvGame::doVoteSelection()
 			{
 				setVoteTimer(eVoteSource, (GC.getVoteSourceInfo(eVoteSource).getVoteInterval() * GC.getGameSpeedInfo(getGameSpeedType()).getVictoryDelayPercent()) / 100);
 
-				// VoteSources/IntervalPercents of the traits of the players of the secretary general's team (added by Trait Workshop)
-				TeamTypes eIntervalTeam = getSecretaryGeneral(eVoteSource);
-				if (eIntervalTeam != NO_TEAM)
-				{
-					int iIntervalPercent = 0;
-					for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; ++iPlayer)
-					{
-						const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayer);
-						if (kLoopPlayer.isAlive() && kLoopPlayer.getTeam() == eIntervalTeam)
-						{
-							iIntervalPercent += kLoopPlayer.getVoteSourceIntervalPercent(eVoteSource);
-						}
-					}
-					if (iIntervalPercent != 0)
-					{
-						setVoteTimer(eVoteSource, (getVoteTimer(eVoteSource) * std::max(0, 100 + iIntervalPercent)) / 100);
-					}
-				}
+				applyVoteIntervalPercent(eVoteSource);	// VoteSources/IntervalPercents of the traits (added by Trait Workshop)
 
 				for (int iTeam1 = 0; iTeam1 < MAX_CIV_TEAMS; ++iTeam1)
 				{

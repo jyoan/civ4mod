@@ -112,6 +112,7 @@ OBJS = \
 	$(INTDIR)\CvInfos.obj \
 	$(INTDIR)\CvInfoBlocks.obj \
 	$(INTDIR)\CvInfoTags.obj \
+	$(INTDIR)\CvInterfaceTags.obj \
 	$(INTDIR)\CvInfoWater.obj \
 	$(INTDIR)\CvInitCore.obj \
 	$(INTDIR)\CvJustWar.obj \
@@ -154,6 +155,7 @@ OBJS = \
 	$(INTDIR)\CvSaveBlocks.obj \
 	$(INTDIR)\CvSaveLegacy.obj \
 	$(INTDIR)\CvSeaStart.obj \
+	$(INTDIR)\CvStartBias.obj \
 	$(INTDIR)\CvSelectionGroup.obj \
 	$(INTDIR)\CvSelectionGroupAI.obj \
 	$(INTDIR)\CvSiege.obj \
@@ -226,6 +228,7 @@ OBJS = \
 	$(INTDIR)\CyStructsInterface1.obj \
 	$(INTDIR)\CyTeam.obj \
 	$(INTDIR)\CyTeamInterface.obj \
+	$(INTDIR)\CyTraitWorkshop.obj \
 	$(INTDIR)\CyUnit.obj \
 	$(INTDIR)\CyUnitInterface1.obj \
 	$(INTDIR)\FAssert.obj \

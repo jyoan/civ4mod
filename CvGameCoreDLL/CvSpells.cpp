@@ -2071,3 +2071,51 @@ void CvGameTextMgr::setSpellHelp(CvWStringBuffer &szBuffer, SpellTypes eSpell, b
 
 	parseSpellHelp(szBuffer, eSpell);
 }
+
+// Spells with iDelay take effect when the delay ends, after all the units have started the turn: a unit summoned
+// here does not start the turn again (added by Trait Workshop)
+void CvPlayer::doDelayedSpells()
+{
+	int iLoop;
+
+	std::vector<IDInfo> aDelayedCasters;
+	CvUnit* pLoopUnit;
+	uint iI;
+
+	for (pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+	{
+		if (pLoopUnit->getDelayedSpell() != NO_SPELL)
+		{
+			aDelayedCasters.push_back(pLoopUnit->getIDInfo());
+		}
+	}
+
+	for (iI = 0; iI < aDelayedCasters.size(); iI++)
+	{
+		pLoopUnit = ::getUnit(aDelayedCasters[iI]);
+
+		if (pLoopUnit != NULL)
+		{
+			pLoopUnit->doDelayedSpell();
+		}
+	}
+}
+
+// Summoned units that disappear (CvUnit::getDuration) are free (added by Trait Workshop, same as FFH2)
+void CvPlayer::addFreeSummonedUnits(int& iFreeUnits, int& iFreeMilitaryUnits) const
+{
+	CvUnit* pLoopUnit;
+	int iLoop;
+	for (pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+	{
+		if (pLoopUnit->getDuration() > 0)
+		{
+			iFreeUnits++;
+
+			if (pLoopUnit->getUnitInfo().isMilitarySupport())
+			{
+				iFreeMilitaryUnits++;
+			}
+		}
+	}
+}

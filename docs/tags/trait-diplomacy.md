@@ -236,13 +236,13 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 - ファイル: `CIV4TraitInfos.xml`
 - 2026-11-28（アメリカの植民地からの独立）。
 - 最初の都市を建てると、AI の文明が遠くでゲームに参加し、このプレイヤーはその属国になる（取引の属国。`TRADE_VASSAL`）。
-- `<FoundingOverlord>` に `CivilizationType`・`LeaderType`・`HandicapType`・`CivilizationTypes`（意味は `FoundingVassal` と同じ）と、黄金期の `iPeaceGoldenAgePercent`・`iCityGoldenAgePercent`・`iEliminateGoldenAgePercent` を書く（すべて省略可。タグを書けば有効）。
+- `<FoundingOverlord>` に `CivilizationType`・`LeaderType`・`HandicapType`・`CivilizationTypes`（意味は `FoundingVassal` と同じ）と、黄金期の `iPeaceGoldenAgePercent`・`iCityGoldenAgePercent`・`iEliminateGoldenAgePercent`、別の大陸とみなす大きさ `iMinAreaPlots`（陸のタイル数。省略時 20）を書く（すべて省略可。タグを書けば有効）。
 - **発動**: `CvPlayer::found` の最後、`doFoundingVassal` の次の `doFoundingOverlord`（`CvFoundingVassal.cpp`）。1 プレイヤーにつき 1 回（`m_bFoundingOverlordDone`）。複数の志向が持つときは番号の小さい志向。
 - 何も起きないとき: 属国なしのオプション、すでに誰かの属国、空きの枠がない、文明か指導者が残っていない、置ける場所がない。
 - **枠・文明・指導者・AI の補正**: `FoundingVassal` と同じ処理（`findJoiningPlayerSlot`・`chooseJoiningCivAndLeader`・`initJoiningPlayer` に分けて共有）。
 - **技術**: ゲーム開始時と同じ無料の技術（難易度の `FreeTechs`・`AIFreeTechs`、開始時代より前の時代の技術、文明の `FreeTechs`）。プレイヤーの技術は受け継がない。
 - **場所**（`findFoundingOverlordPlot`）: 陸、通行可能、誰の領土でもない、ユニットがいない、部族集落がないタイル。
-  - 最初の都市と別の大陸で、陸のタイルが 20 以上ある大陸（`FOUNDING_OVERLORD_MIN_AREA_TILES`）に候補があれば、そちらだけにする（小島を外す）
+  - 最初の都市と別の大陸で、陸のタイルが `iMinAreaPlots`（省略時 20）以上ある大陸に候補があれば、そちらだけにする（小島を外す）
   - その中でいちばん遠い候補の距離の半分以上離れたタイルに絞り、開始位置としての価値（`AI_foundValue` の `bStartingLoc`）が最も高いタイル
   - 2026-11-28 の確認で、最初の案（価値が最高値の半分以上のうち、いちばん遠いタイル）が北の極地の小島を選んだので、遠さより土地の良さを優先する形に変えた
 - **ユニット**: `FoundingVassal` と同じく、AI の初期ユニットすべて（`addStartingUnits`）。指導者の `TraitGain/RandomBasic` もすぐ得る。
@@ -430,14 +430,14 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 - Python: `CvTraitInfo.isProvokeWar()`・`getProvokeWarOptionText()`・`getProvokeWarMessageText()`、`CyPlayer.canProvokeWar(eTarget)`・`provokeWar(eTarget)`・`getProvokeWarOptionKey()`
 - 検証: `TRAIT_TEST_WAR_DIPLOMACY`
 
-## `TraitInfo/HireWar`（`bIgnoreAttitude`・`iPriceModifier`・`iMaxCities`・`bCoastalOnly`・`iGarrison`・`iTurns`・`bTotalWar`）
+## `TraitInfo/HireWar`（`bIgnoreAttitude`・`iPriceModifier`・`iMaxCities`・`CityCondition`・`iGarrison`・`iTurns`・`bTotalWar`）
 
 - ファイル: `CIV4TraitInfos.xml`（`ProvokeWar` の次）
 - 2026-12-24（エンリコ・ダンドロの第四回十字軍）。AI に取引で宣戦布告させる BtS の仕組み（`TRADE_WAR`）を、「雇って攻めさせ、奪った都市を受け取る」契約にする。すべて省略可。
 - `bIgnoreAttitude`: AI が、こちらへの態度（`iDeclareWarRefuseAttitudeThreshold`）と、相手への態度（`…ThemRefuse…`）を理由に断らない（`CvTeamAI::AI_declareWarTrade`）。戦力が足りない、すでに戦争や戦争の計画がある、相手がこちらの属国か防衛協定の相手、自分が戦争中でないのに相手が核を持つ、のときは BtS どおり断る。
 - `iPriceModifier`: 宣戦布告の値段 %（`CvTeamAI::AI_declareWarTradeVal` の最後。志向の合計で、チームの指導者のもの）。-50 で半額。値段そのものは BtS の式で、相手と仲が良いほど、相手が強いほど、陸でつながっていないほど高い。
 - `iMaxCities`: 雇った AI がその戦争で相手から奪った都市のうち、先に奪ったものから何都市をこのプレイヤーが受け取るか。0（既定）なら受け取らない、-1 ですべて。複数の志向にあるときは、いちばん多い志向の条件を使う。
-- `bCoastalOnly`: 海沿いの都市だけを数える（内陸の都市は、奪った AI のもの）。
+- `CityCondition`: 受け取る都市の条件（`trait-cities.md` の `CityEffects` と同じ。当てはまらない都市は、奪った AI のもの）。奪った AI が持っている間に調べるので、`bCapital`・`bStateReligion`・`bOverseas` はその AI から見た条件になる。場所の条件（`bCoastal` など）・人口・`bFormerCapital` を使う。2026-12-27 に `bCoastalOnly` から変えた。
 - `iGarrison`: 受け取った都市に付く守備のユニットの数（徴兵と同じ種類。人口は減らない）。
 - `iTurns`: 契約の長さ（標準の速度のターン数。成長の % で変わる）。0（既定）なら、その戦争が終わるまで。
 - `bTotalWar`: 雇った AI が全面戦争（`WARPLAN_TOTAL`）をする。0 なら BtS どおり、限定戦争か尻馬に乗った戦争。都市を奪いやすくなる代わりに、雇われた側の負担も増える。

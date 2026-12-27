@@ -956,33 +956,7 @@ void CvCity::doTurn()
 	setAirliftTargeted(false);
 	setCurrAirlift(0);
 
-	// Existing cities follow the radius of the owner, e.g. in a game saved before the radius changed (added by Trait Workshop)
-	updatePlotRadius();
-	updateCultureRange(true);
-
-	updateAqueduct();	// LongAqueduct of the traits (added by Trait Workshop): the land may have changed
-
-	// VicinityBonusYieldChanges of buildings (added by Trait Workshop): the plots of the city radius may have changed
-	updateDynamicBuildingYields();
-
-	// CityEffects of the traits (added by Trait Workshop): a CityCondition may have changed without a refresh of its own. Not the
-	// trade routes: CvPlayer::doTurn updates them after the cities
-	updateCityEffects(false);
-
-	// AngryYieldChanges and the like (added by Trait Workshop): before the growth and the production of this turn
-	updateMiseryChanges();
-
-	updateSiege();	// Siege of the traits (added by Trait Workshop): before the growth
-
-	// OnBeginTurn of the buildings (added by Trait Workshop): once for each building the city has (not obsolete), before the
-	// growth and the production of this turn
-	for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
-	{
-		if (GC.getBuildingInfo((BuildingTypes)iI).getEvents().has(BUILDING_EVENT_BEGIN_TURN) && getNumActiveBuilding((BuildingTypes)iI) > 0)
-		{
-			doBuildingEvent((BuildingTypes)iI, BUILDING_EVENT_BEGIN_TURN);
-		}
-	}
+	doTurnTraitWorkshop();	// what the traits and the buildings of the mod change at the start of the turn (added by Trait Workshop)
 
 	AI_doTurn();
 
@@ -3920,35 +3894,7 @@ void CvCity::processBonus(BonusTypes eBonus, int iChange)
 		changeBonusYieldRateModifier(((YieldTypes)iI), (getBonusYieldRateModifier(((YieldTypes)iI), eBonus) * iChange));
 	}
 
-	// The city effects of FFH2 (added by Trait Workshop)
-	CvBonusInfo& kBonus = GC.getBonusInfo(eBonus);
-
-	if (kBonus.getGreatPeopleRateModifier() != 0)
-	{
-		changeGreatPeopleRateModifier(kBonus.getGreatPeopleRateModifier() * iChange);
-	}
-
-	if (kBonus.getMaintenanceModifier() != 0)
-	{
-		changeMaintenanceModifier(kBonus.getMaintenanceModifier() * iChange);
-	}
-
-	// With the yield modifiers of the buildings for bonuses (BonusYieldModifiers), so the city help shows them as from resources
-	for (iI = 0; iI < NUM_YIELD_TYPES; iI++)
-	{
-		if (kBonus.getYieldModifier(iI) != 0)
-		{
-			changeBonusYieldRateModifier(((YieldTypes)iI), (kBonus.getYieldModifier(iI) * iChange));
-		}
-	}
-
-	for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
-	{
-		if (kBonus.getCommerceModifier(iI) != 0)
-		{
-			changeCommerceRateModifier(((CommerceTypes)iI), (kBonus.getCommerceModifier(iI) * iChange));
-		}
-	}
+	processBonusTraitWorkshop(eBonus, iChange);	// the city effects of FFH2 (added by Trait Workshop)
 }
 
 
@@ -4180,31 +4126,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bObsolet
 
 	updateBuildingCommerce();
 
-	// Tech changes of the building (added by Trait Workshop): the building count and obsolescence are already updated here
-	if (GC.getBuildingInfo(eBuilding).getNumBuildingChanges() > 0)
-	{
-		updateDynamicBuildingYields();
-		updateBuildingChangeSpecialists();
-	}
-
-	// World wonder changes of the building (added by Trait Workshop): the building count and obsolescence are already updated
-	// here. The world wonder count is updated after this (changeNumWorldWonders updates again).
-	if (GC.getBuildingInfo(eBuilding).isAnyWorldWonderChange())
-	{
-		GET_PLAYER(getOwnerINLINE()).updateWorldWonderEffects();
-	}
-
-	// LongAqueduct of the traits (added by Trait Workshop): the building count and obsolescence are already updated here
-	if (getAqueductSource() != NULL || GET_PLAYER(getOwnerINLINE()).hasTraitFlag(&CvTraitInfo::isLongAqueductBuildingClass, GC.getBuildingInfo(eBuilding).getBuildingClassType()))
-	{
-		updateAqueduct();
-	}
-
-	// Building iPlotRadius (added by Trait Workshop): the building count and obsolescence are already updated here
-	if (GC.getBuildingInfo(eBuilding).getPlotRadius() > 0)
-	{
-		updatePlotRadius();
-	}
+	updateBuildingEffects(eBuilding);	// added by Trait Workshop: the building count and obsolescence are already updated here
 
 	setLayoutDirty(true);
 }
@@ -4843,31 +4765,7 @@ int CvCity::goodHealth() const
 		iTotalHealth += iHealth;
 	}
 
-	// iHealth of the specialists (added by Trait Workshop)
-	iHealth = getSpecialistGoodHealth();
-	if (iHealth > 0)
-	{
-		iTotalHealth += iHealth;
-	}
-
-	// iStateReligionHealth of the traits (added by Trait Workshop)
-	iHealth = getStateReligionTraitHealth();
-	if (iHealth > 0)
-	{
-		iTotalHealth += iHealth;
-	}
-
-	// iHealthPerReligion and BonusHealthChanges of the traits (added by Trait Workshop)
-	iHealth = getTraitReligionHealth();
-	if (iHealth > 0)
-	{
-		iTotalHealth += iHealth;
-	}
-	iTotalHealth += getTraitBonusHealth(true);
-	iTotalHealth += std::max(0, getTraitCommerceHealth());	// CommerceHealths of the traits (added by Trait Workshop)
-	iTotalHealth += std::max(0, getCityEffectHealth());	// iHealth of the CityEffects of the traits (added by Trait Workshop)
-	iTotalHealth += std::max(0, getMasterAndCapitalHealth());	// MultipleMasters and CapitalBuildingEffects of the traits (added by Trait Workshop)
-	iTotalHealth += std::max(0, getAqueductHealth());	// LongAqueduct/iHealthPerPlot of the traits (added by Trait Workshop)
+	iTotalHealth += getTraitWorkshopGoodHealth();	// the specialists and the traits (added by Trait Workshop)
 
 	iHealth = totalGoodBuildingHealth();
 	if (iHealth > 0)
@@ -4935,23 +4833,7 @@ int CvCity::badHealth(bool bNoAngry, int iExtra) const
 		iTotalHealth += iHealth;
 	}
 
-	// iStateReligionHealth of the traits (added by Trait Workshop)
-	iHealth = getStateReligionTraitHealth();
-	if (iHealth < 0)
-	{
-		iTotalHealth += iHealth;
-	}
-
-	// iHealthPerReligion and BonusHealthChanges of the traits (added by Trait Workshop)
-	iHealth = getTraitReligionHealth();
-	if (iHealth < 0)
-	{
-		iTotalHealth += iHealth;
-	}
-	iTotalHealth += getTraitBonusHealth(false);
-	iTotalHealth += std::min(0, getTraitCommerceHealth());	// CommerceHealths of the traits (added by Trait Workshop)
-	iTotalHealth += std::min(0, getCityEffectHealth());	// iHealth of the CityEffects of the traits (added by Trait Workshop)
-	iTotalHealth += std::min(0, getAqueductHealth());	// LongAqueduct/iHealthPerPlot of the traits (added by Trait Workshop)
+	iTotalHealth += getTraitBadHealth();	// added by Trait Workshop
 
 	// With getExtraBuildingBadHealth(). BtS added that once more at the end of this function, even with isBuildingOnlyHealthy()
 	// (fixed by Trait Workshop)
@@ -8539,12 +8421,8 @@ int CvCity::getBaseCommerceRateTimes100(CommerceTypes eIndex) const
 	iBaseCommerceRate = getCommerceFromPercent(eIndex, getYieldRate(YIELD_COMMERCE) * 100);
 
 	iBaseCommerceRate += 100 * ((getSpecialistPopulation() + getNumGreatPeople()) * GET_PLAYER(getOwnerINLINE()).getSpecialistExtraCommerce(eIndex));
-	iBaseCommerceRate += 100 * getSpecialistTypeExtraCommerce(eIndex);	// SpecialistCommerceChanges of the traits (added by Trait Workshop)
 	iBaseCommerceRate += 100 * (getBuildingCommerce(eIndex) + getSpecialistCommerce(eIndex) + getReligionCommerce(eIndex) + getCorporationCommerce(eIndex) + GET_PLAYER(getOwnerINLINE()).getFreeCityCommerce(eIndex));
-	iBaseCommerceRate += 100 * (getAngryCommerce(eIndex) + getUnhealthyCommerce(eIndex));	// added by Trait Workshop
-	iBaseCommerceRate += 100 * getTraitWorldWonderCommerce(eIndex);	// added by Trait Workshop
-	iBaseCommerceRate += 100 * getNearbyCityCommerce(eIndex);	// NearbyCityCommerce of the traits (added by Trait Workshop)
-	iBaseCommerceRate += 100 * getCityEffectCommerce(eIndex) + getPopulationCommerceTimes100(eIndex);	// CityEffects of the traits (added by Trait Workshop)
+	iBaseCommerceRate += getTraitCommerceTimes100(eIndex);	// added by Trait Workshop
 
 	return iBaseCommerceRate;
 }
@@ -8552,13 +8430,7 @@ int CvCity::getBaseCommerceRateTimes100(CommerceTypes eIndex) const
 
 int CvCity::getTotalCommerceRateModifier(CommerceTypes eIndex) const
 {
-	// CommercePercentPerReligion of the traits of the owner (added by Trait Workshop): for each religion in the city
-	int iReligionModifier = GET_PLAYER(getOwnerINLINE()).getCommercePercentPerReligion(eIndex) * getReligionCount();
-
-	// CommerceModifiers of the CityEffects of the traits of the owner (added by Trait Workshop)
-	int iCityEffectModifier = getCityEffectCommerceModifier(eIndex);
-
-	return std::max(0, (getCommerceRateModifier(eIndex) + GET_PLAYER(getOwnerINLINE()).getCommerceRateModifier(eIndex) + ((isCapital()) ? GET_PLAYER(getOwnerINLINE()).getCapitalCommerceRateModifier(eIndex) : 0) + iReligionModifier + iCityEffectModifier + 100));
+	return std::max(0, (getCommerceRateModifier(eIndex) + GET_PLAYER(getOwnerINLINE()).getCommerceRateModifier(eIndex) + ((isCapital()) ? GET_PLAYER(getOwnerINLINE()).getCapitalCommerceRateModifier(eIndex) : 0) + getTraitCommerceRateModifier(eIndex) + 100));	// getTraitCommerceRateModifier added by Trait Workshop
 }
 
 
@@ -8675,7 +8547,7 @@ int CvCity::getBuildingCommerceByBuilding(CommerceTypes eIndex, BuildingTypes eB
 				// GlobalBuildingExtraCommerces of the owner's buildings (added by Trait Workshop)
 				iCommerce += GET_PLAYER(getOwnerINLINE()).getBuildingClassExtraCommerce((BuildingClassTypes)kBuilding.getBuildingClassType(), eIndex) * getNumActiveBuilding(eBuilding);
 
-				// BuildingEraCommerceChanges of the traits (added by Trait Workshop)
+				// BuildingEraChanges of the traits (added by Trait Workshop)
 				iCommerce += getBuildingEraCommerce(eBuilding, eIndex) * getNumActiveBuilding(eBuilding);
 
 				if (GC.getBuildingInfo(eBuilding).getReligionType() != NO_RELIGION)
@@ -11473,18 +11345,7 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 
 			addProductionExperience(pUnit);
 
-			// iExperience of Hurrys of the traits (added by Trait Workshop): the first such unit completed after the hurry
-			if (eTrainUnit == m_eHurriedUnit && m_eHurriedUnitHurry != NO_HURRY)
-			{
-				int iHurryExperience = GET_PLAYER(getOwnerINLINE()).getTraitHurryExperience(m_eHurriedUnitHurry, eTrainUnit);
-				if (iHurryExperience > 0 && pUnit->canAcquirePromotionAny())
-				{
-					pUnit->changeExperience(iHurryExperience);
-					pUnit->testPromotionReady();
-				}
-				m_eHurriedUnit = NO_UNIT;
-				m_eHurriedUnitHurry = NO_HURRY;
-			}
+			applyHurryExperience(pUnit, eTrainUnit);	// iExperience of Hurrys of the traits (added by Trait Workshop)
 
 			pRallyPlot = getRallyPlot();
 
@@ -11577,32 +11438,7 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 				GET_PLAYER(getOwnerINLINE()).changeGold(iProductionGold);
 			}
 
-			GET_PLAYER(getOwnerINLINE()).updateConditionalTraits();	// PrereqBuildingClass of ConditionalFreeTraits (added by Trait Workshop)
-
-			// iWonderGreatPeopleTurns and iWonderProductionCulturePercent of the traits (added by Trait Workshop)
-			doWonderCompletedTraits(eConstructBuilding, iProductionNeeded);
-
-			// OnBuilt of the building (added by Trait Workshop): completed by production, not the free buildings
-			if (GC.getBuildingInfo(eConstructBuilding).getEvents().has(BUILDING_EVENT_BUILT))
-			{
-				doBuildingEvent(eConstructBuilding, BUILDING_EVENT_BUILT);
-			}
-			// PyOnBuildingBuilt of the traits of the owner (added by Trait Workshop): the same buildings as PyOnBuilt
-			GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_BUILDING_BUILT, CvTraitHookArgs().addCity(this).addInt(eConstructBuilding));
-
-			// PyOnOtherWonderBuilt of the traits of the other players (added by Trait Workshop): the same buildings as PyOnBuildingBuilt,
-			// the wonders (world, team and national)
-			if (isLimitedWonderClass((BuildingClassTypes)GC.getBuildingInfo(eConstructBuilding).getBuildingClassType()))
-			{
-				int iHookPlayer;
-				for (iHookPlayer = 0; iHookPlayer < MAX_PLAYERS; iHookPlayer++)
-				{
-					if (iHookPlayer != getOwnerINLINE() && GET_PLAYER((PlayerTypes)iHookPlayer).isAlive())
-					{
-						GET_PLAYER((PlayerTypes)iHookPlayer).doTraitPythonHook(TRAIT_PYHOOK_OTHER_WONDER_BUILT, CvTraitHookArgs().addCity(this).addInt(eConstructBuilding).addInt(getOwnerINLINE()));
-					}
-				}
-			}
+			doBuildingBuiltTraits(eConstructBuilding, iProductionNeeded);	// the traits and OnBuilt of the building (added by Trait Workshop)
 
 			CvEventReporter::getInstance().buildingBuilt(this, eConstructBuilding);
 		}

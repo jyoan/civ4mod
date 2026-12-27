@@ -4,6 +4,8 @@
 // CvPlayerTraits.cpp): the starting units, the goody of your choice, the plots where a city can be founded, the prereqs
 // of the builds and the techs, the forced and the hidden civics, the espionage points stocked before contact, the
 // espionage missions against great people, the votes and the projects with a stock per era.
+//
+// At the end: parts of canCreate, getProductionNeeded and the espionage missions.
 
 #include "CvGameCoreDLL.h"
 #include "CvGlobals.h"
@@ -921,4 +923,118 @@ int CvPlayer::growProjectCost(ProjectTypes eProject, int iCost) const
 	}
 
 	return iCost;
+}
+
+// PrereqOrTechs and PrereqOrTraits of the project (added by Trait Workshop)
+bool CvPlayer::hasProjectPrereqs(ProjectTypes eProject) const
+{
+	int iI;
+
+	if (GC.getProjectInfo(eProject).getNumPrereqOrTechs() > 0)
+	{
+		bool bOrTech = false;
+		for (iI = 0; iI < GC.getProjectInfo(eProject).getNumPrereqOrTechs(); iI++)
+		{
+			if (GET_TEAM(getTeam()).isHasTech((TechTypes)GC.getProjectInfo(eProject).getPrereqOrTechs(iI)))
+			{
+				bOrTech = true;
+				break;
+			}
+		}
+
+		if (!bOrTech)
+		{
+			return false;
+		}
+	}
+
+	if (getLeaderType() == NO_LEADER ? !GC.getProjectInfo(eProject).getPrereqOrTraitsVector().empty() : !hasPrereqOrTrait(GC.getProjectInfo(eProject).getPrereqOrTraitsVector()))
+	{
+		return false;
+	}
+
+	return true;
+}
+
+// iCostGrowthPercent of the unit (added by Trait Workshop): x(100 + percent)% for every unit of CostGrowthUnitClasses completed
+int CvPlayer::getGrownUnitCost(UnitTypes eUnit, int iProductionNeeded) const
+{
+	if (GC.getUnitInfo(eUnit).getCostGrowthPercent() != 0)
+	{
+		const std::vector<int>& aiClasses = GC.getUnitInfo(eUnit).getCostGrowthUnitClassesVector();
+		int iTrained = 0;
+		int iGrowth;
+		for (iGrowth = 0; iGrowth < (int)aiClasses.size(); iGrowth++)
+		{
+			iTrained += getUnitClassTrained((UnitClassTypes)aiClasses[iGrowth]);
+		}
+		for (iGrowth = 0; iGrowth < iTrained; iGrowth++)
+		{
+			iProductionNeeded *= 100 + GC.getUnitInfo(eUnit).getCostGrowthPercent();
+			iProductionNeeded /= 100;
+		}
+	}
+
+	return iProductionNeeded;
+}
+
+// bKillGreatPerson and bKidnapGreatPerson (added by Trait Workshop): a settled great person of the city (iExtraData: the
+// specialist, -1 for the first one). Kidnapping needs a capital, where the unit appears. The cost: iCost, as the
+// missions without a cost factor
+int CvPlayer::getGreatPersonMissionCost(EspionageMissionTypes eMission, const CvCity* pCity, int iExtraData, int iBaseMissionCost) const
+{
+	CvEspionageMissionInfo& kMission = GC.getEspionageMissionInfo(eMission);
+
+	SpecialistTypes eSpecialist = getSpyGreatPersonTarget(pCity, iExtraData);
+	if (NO_SPECIALIST != eSpecialist)
+	{
+		if (!kMission.isKidnapGreatPerson() || (getCapitalCity() != NULL && getGreatPersonUnit(eSpecialist) != NO_UNIT))
+		{
+			return (iBaseMissionCost * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getResearchPercent()) / 100;
+		}
+	}
+
+	return -1;
+}
+
+// bKillGreatPerson and bKidnapGreatPerson of the espionage missions (added by Trait Workshop): true if it happened, with the
+// message for the target in szBuffer
+bool CvPlayer::doGreatPersonMission(EspionageMissionTypes eMission, CvPlot* pPlot, int iExtraData, CvWString& szBuffer)
+{
+	CvEspionageMissionInfo& kMission = GC.getEspionageMissionInfo(eMission);
+
+	if (kMission.isKillGreatPerson() || kMission.isKidnapGreatPerson())
+	{
+		if (NULL != pPlot)
+		{
+			CvCity* pCity = pPlot->getPlotCity();
+			SpecialistTypes eSpecialist = getSpyGreatPersonTarget(pCity, iExtraData);
+
+			if (NULL != pCity && NO_SPECIALIST != eSpecialist)
+			{
+				CvCity* pCapital = getCapitalCity();
+				UnitTypes eUnit = getGreatPersonUnit(eSpecialist);
+
+				if (kMission.isKidnapGreatPerson())
+				{
+					if (NULL != pCapital && NO_UNIT != eUnit)
+					{
+						szBuffer = gDLL->getText("TXT_KEY_ESPIONAGE_TARGET_GREAT_PERSON_KIDNAPPED", GC.getSpecialistInfo(eSpecialist).getTextKeyWide(), pCity->getNameKey()).GetCString();
+						pCity->changeFreeSpecialistCount(eSpecialist, -1);
+						initUnit(eUnit, pCapital->getX_INLINE(), pCapital->getY_INLINE(), NO_UNITAI);
+						gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_ESPIONAGE_GREAT_PERSON_KIDNAPPED_TO", GC.getUnitInfo(eUnit).getTextKeyWide(), pCapital->getNameKey()), "AS2D_POSITIVE_DINK", MESSAGE_TYPE_INFO, GC.getUnitInfo(eUnit).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCapital->getX_INLINE(), pCapital->getY_INLINE());
+						return true;
+					}
+				}
+				else
+				{
+					szBuffer = gDLL->getText("TXT_KEY_ESPIONAGE_TARGET_GREAT_PERSON_KILLED", GC.getSpecialistInfo(eSpecialist).getTextKeyWide(), pCity->getNameKey()).GetCString();
+					pCity->changeFreeSpecialistCount(eSpecialist, -1);
+					return true;
+				}
+			}
+		}
+	}
+
+	return false;
 }

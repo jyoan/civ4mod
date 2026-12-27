@@ -88,6 +88,11 @@ public:
 	// bFromAdjacentPlot of the builds (added by Trait Workshop): the plot picked in INTERFACEMODE_PYTHON_PICK_PLOT
 	bool isBuildPickPlot(const CvPlot* pPlot) const;
 	bool handleBuildPlotPicked(CvPlot* pPlot);
+	// moved out of the BtS file (added by Trait Workshop)
+	void addBuildPickColoredPlots() const;
+	void addAqueductColoredPlots(const CvPlot* pCityPlot, PlayerTypes ePlayer) const;
+	void addSettlerAqueductColoredPlots(const CvUnit* pHeadSelectedUnit) const;
+	static BuildTypes s_ePickBuild;	// the build waiting for the player to pick its plot (bFromAdjacentPlot)
 	// COMMAND_TURN (added by Trait Workshop; CvFacing.cpp): the plot picked in the same mode
 	void setTurnPick(bool bNewValue);
 	bool handleTurnPlotPicked(CvPlot* pPlot);
@@ -152,6 +157,16 @@ public:
 	bool isMapWrapInGame(bool bNorthSouth, bool bNoWrap = false) const;	// added by Trait Workshop
 	void updateTraitBonuses();										// added by Trait Workshop
 	void removeUnusedTraitBonuses();								// added by Trait Workshop
+
+	// Parts of the functions of BtS moved to the files of the mod (added by Trait Workshop)
+	bool isValidReligiousVote(VoteSourceTypes eVoteSource, const VoteSelectionSubData& kData) const;
+	void addReligiousVoteOptions(VoteSourceTypes eVoteSource, VoteSelectionSubData& kData, VoteSelectionData* pData);
+	void startTraits();
+	void updateObserveMode();
+	void updateAlwaysWarAI();
+	void applyVoteIntervalPercent(VoteSourceTypes eVoteSource);
+	bool isTeamStillAtSea(TeamTypes eTeam) const;
+
 	void doWanderingBonuses();										// added by Trait Workshop: iWanderTurns of the bonuses
 	void doSieges();												// added by Trait Workshop: Siege of the traits (CvSiege.cpp)
 	bool isWanderingBonusStopped(const CvPlot* pPlot, BonusTypes eBonus) const;	// added by Trait Workshop

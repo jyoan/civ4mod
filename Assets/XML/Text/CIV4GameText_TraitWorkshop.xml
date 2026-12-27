@@ -2917,6 +2917,15 @@
 		<Japanese>&#27700;&#36947;&#12398;&#38263;&#12373;&#65288;&#24535;&#21521;&#65289;&#12395;&#12424;&#12427;[ICON_UNHEALTHY]%D1_Change</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MISC_HELP_CAPITAL_BUILDING_COMMERCE</Tag>
+		<English>[ICON_BULLET]%D1%F2 from the Buildings of the other Cities (Trait)</English>
+		<French>[ICON_BULLET]%D1%F2 from the Buildings of the other Cities (Trait)</French>
+		<German>[ICON_BULLET]%D1%F2 from the Buildings of the other Cities (Trait)</German>
+		<Italian>[ICON_BULLET]%D1%F2 from the Buildings of the other Cities (Trait)</Italian>
+		<Spanish>[ICON_BULLET]%D1%F2 from the Buildings of the other Cities (Trait)</Spanish>
+		<Japanese>[ICON_BULLET]&#12411;&#12363;&#12398;&#37117;&#24066;&#12398;&#24314;&#36896;&#29289;&#65288;&#24535;&#21521;&#65289;&#12395;&#12424;&#12426;%F2%D1</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MISC_HELP_CITY_EFFECT_COMMERCE</Tag>
 		<English>[ICON_BULLET]%D1%F2 from City Conditions (Trait)</English>
 		<French>[ICON_BULLET]%D1%F2 from City Conditions (Trait)</French>

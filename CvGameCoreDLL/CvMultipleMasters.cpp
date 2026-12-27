@@ -10,7 +10,7 @@
 //
 // What it gives: happiness and health in every city for each master, and in the capital a part of the commerce that the masters get
 // from their foreign trade routes.
-// CapitalBuildingEffects of the traits: each building of a class in the other cities gives the capital free specialists, happiness and
+// CapitalBuildingEffects of the traits: each building of a class in the other cities gives the capital free specialists, happiness,
 // health.
 //
 // Without such a trait nothing here changes the rules of BtS.
@@ -512,7 +512,8 @@ void CvPlayer::updateMasterEffects()
 	}
 }
 
-// CapitalBuildingEffects: a building of eBuildingClass came or went, so the capital has other specialists, happiness or health
+// CapitalBuildingEffects: a building of eBuildingClass came or went, so the capital has other specialists, happiness,
+// health, yields or commerce
 void CvPlayer::updateCapitalBuildingEffects(BuildingClassTypes eBuildingClass)
 {
 	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
@@ -532,6 +533,8 @@ void CvPlayer::updateCapitalBuildingEffects(BuildingClassTypes eBuildingClass)
 		{
 			if (kTrait.getCapitalBuildingEffect(iJ).iBuildingClass == eBuildingClass)
 			{
+				pCapitalCity->updateDynamicBuildingYields();
+				pCapitalCity->updateCommerce();
 				pCapitalCity->AI_setAssignWorkDirty(true);
 				pCapitalCity->setInfoDirty(true);
 				return;
@@ -540,14 +543,34 @@ void CvPlayer::updateCapitalBuildingEffects(BuildingClassTypes eBuildingClass)
 	}
 }
 
-// CapitalBuildingEffects: the sum of one value of the items, for each building of their classes in the other cities (not the obsolete
-// ones, which getBuildingClassCount does not count). 0 in a city that is not the capital
-static int sumCapitalBuildingEffects(const CvCity* pCity, int CapitalBuildingEffect::* piValue)
+// CapitalBuildingEffects: the buildings of the class in the other cities of the owner of the capital (not the obsolete ones, which
+// getBuildingClassCount does not count)
+static int countOtherCityBuildings(const CvCity* pCapitalCity, BuildingClassTypes eBuildingClass)
+{
+	int iCount = GET_PLAYER(pCapitalCity->getOwnerINLINE()).getBuildingClassCount(eBuildingClass);
+	int iI;
+
+	if (iCount > 0)
+	{
+		for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+		{
+			if (GC.getBuildingInfo((BuildingTypes)iI).getBuildingClassType() == eBuildingClass)
+			{
+				iCount -= pCapitalCity->getNumActiveBuilding((BuildingTypes)iI);
+			}
+		}
+	}
+
+	return std::max(0, iCount);
+}
+
+// CapitalBuildingEffects: the sum of one value of the items (iIndex: of the yield or the commerce), for each building of their classes in
+// the other cities. 0 in a city that is not the capital
+static int sumCapitalBuildingEffects(const CvCity* pCity, int (CapitalBuildingEffect::*pGetter)() const, int (CapitalBuildingEffect::*pIndexGetter)(int) const = NULL, int iIndex = -1)
 {
 	const CvPlayer& kOwner = GET_PLAYER(pCity->getOwnerINLINE());
 	int iTotal = 0;
-	int iCount;
-	int iBuilding;
+	int iValue;
 	uint iI;
 	int iJ;
 
@@ -563,20 +586,10 @@ static int sumCapitalBuildingEffects(const CvCity* pCity, int CapitalBuildingEff
 		for (iJ = 0; iJ < kTrait.getNumCapitalBuildingEffects(); iJ++)
 		{
 			const CapitalBuildingEffect& kEffect = kTrait.getCapitalBuildingEffect(iJ);
-			if (kEffect.*piValue != 0)
+			iValue = ((pGetter != NULL) ? (kEffect.*pGetter)() : (kEffect.*pIndexGetter)(iIndex));
+			if (iValue != 0)
 			{
-				iCount = kOwner.getBuildingClassCount((BuildingClassTypes)kEffect.iBuildingClass);
-				if (iCount > 0)
-				{
-					for (iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); iBuilding++)	// those of the capital do not count
-					{
-						if (GC.getBuildingInfo((BuildingTypes)iBuilding).getBuildingClassType() == kEffect.iBuildingClass)
-						{
-							iCount -= pCity->getNumActiveBuilding((BuildingTypes)iBuilding);
-						}
-					}
-					iTotal += std::max(0, iCount) * (kEffect.*piValue);
-				}
+				iTotal += countOtherCityBuildings(pCity, (BuildingClassTypes)kEffect.iBuildingClass) * iValue;
 			}
 		}
 	}
@@ -586,17 +599,28 @@ static int sumCapitalBuildingEffects(const CvCity* pCity, int CapitalBuildingEff
 
 int CvCity::getCapitalBuildingSpecialists() const
 {
-	return sumCapitalBuildingEffects(this, &CapitalBuildingEffect::iFreeSpecialist);
+	return sumCapitalBuildingEffects(this, &CapitalBuildingEffect::getFreeSpecialist);
 }
 
 int CvCity::getCapitalBuildingHappiness() const
 {
-	return sumCapitalBuildingEffects(this, &CapitalBuildingEffect::iHappiness);
+	return sumCapitalBuildingEffects(this, &CapitalBuildingEffect::getHappiness);
 }
 
 int CvCity::getCapitalBuildingHealth() const
 {
-	return sumCapitalBuildingEffects(this, &CapitalBuildingEffect::iHealth);
+	return sumCapitalBuildingEffects(this, &CapitalBuildingEffect::getHealth);
+}
+
+// The yield is a part of getTraitYield, the commerce of getTraitCommerceTimes100
+int CvCity::getCapitalBuildingYield(YieldTypes eIndex) const
+{
+	return sumCapitalBuildingEffects(this, NULL, &CapitalBuildingEffect::getYieldChange, eIndex);
+}
+
+int CvCity::getCapitalBuildingCommerce(CommerceTypes eIndex) const
+{
+	return sumCapitalBuildingEffects(this, NULL, &CapitalBuildingEffect::getCommerceChange, eIndex);
 }
 
 // The happiness and the health of MultipleMasters and CapitalBuildingEffects, for happyLevel and goodHealth
@@ -616,14 +640,14 @@ int CvCity::getMasterTradeYield(YieldTypes eIndex) const
 	return ((eIndex == YIELD_COMMERCE && isCapital()) ? GET_PLAYER(getOwnerINLINE()).getMasterTradeCommerce() : 0);
 }
 
-// AI_buildingValueThreshold: CapitalBuildingEffects, valued as BtS values a free specialist (16) and the happiness and health of a building
-// (up to 12, less when the city does not need it)
+// AI_buildingValueThreshold: CapitalBuildingEffects, valued as BtS values a free specialist (16), the happiness and health of a building
+// (up to 12, less when the city does not need it), a yield (6) and a commerce (4)
 int CvCityAI::AI_capitalBuildingValue(BuildingTypes eBuilding) const
 {
 	const std::vector<TraitTypes>& aeTraits = GET_PLAYER(getOwnerINLINE()).getHeldTraits();
 	int iValue = 0;
 	uint iI;
-	int iJ;
+	int iJ, iK;
 
 	if (isCapital())
 	{
@@ -639,6 +663,14 @@ int CvCityAI::AI_capitalBuildingValue(BuildingTypes eBuilding) const
 			if (kEffect.iBuildingClass == GC.getBuildingInfo(eBuilding).getBuildingClassType())
 			{
 				iValue += kEffect.iFreeSpecialist * 16 + kEffect.iHappiness * 8 + kEffect.iHealth * 4;
+				for (iK = 0; iK < NUM_YIELD_TYPES; iK++)
+				{
+					iValue += kEffect.getYieldChange(iK) * 6;
+				}
+				for (iK = 0; iK < NUM_COMMERCE_TYPES; iK++)
+				{
+					iValue += kEffect.getCommerceChange(iK) * 4;
+				}
 			}
 		}
 	}

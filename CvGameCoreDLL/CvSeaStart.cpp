@@ -2,7 +2,7 @@
 //
 // StartBias/SeaStart of the traits: the player starts on a ship at sea (CvPlayer::findSeaStartingPlot,
 // loadSeaStartUnits), and the AI looks for land to settle (CvUnitAI::AI_seaStartExplore). The start bias, which
-// CvPlayer::findStartingPlot uses, stays in CvPlayer.cpp.
+// CvPlayer::findStartingPlot uses, is in CvStartBias.cpp.
 
 #include "CvGameCoreDLL.h"
 #include "CvGlobals.h"
@@ -118,21 +118,24 @@ static bool isSeaStartPlotValid(const CvPlot* pPlot, TerrainTypes eTerrain, Unit
 	return true;
 }
 
-// The plot where SeaStart puts the player: a random plot of ocean (TERRAIN_OCEAN), or of coast (TERRAIN_COAST) when no
-// ocean plot is valid. First 2 to 5 plots from land (coast: 1 to 5) and as far from the other starting plots as the land
-// starts are from each other (startingPlotRange), then 1 to 8 plots and half that distance, then anywhere. NULL without
-// a valid plot (the player starts on land).
+// The plot where SeaStart puts the player: a random plot of ocean (DEEP_WATER_TERRAIN), or of coast (SHALLOW_WATER_TERRAIN)
+// when no ocean plot is valid. First iMinLandDistance to iMaxLandDistance plots from land (coast: from 1) and as far from the
+// other starting plots as the land starts are from each other (startingPlotRange), then 1 to 3 plots more than
+// iMaxLandDistance and half that distance, then anywhere. NULL without a valid plot (the player starts on land).
 CvPlot* CvPlayer::findSeaStartingPlot() const
 {
 	std::vector<int> aiLandDistance;
 	std::vector<int> aiQueue;
 	TerrainTypes aeTerrain[2];
+	TraitTypes eTrait;
 	UnitTypes eShip;
 	CvPlot* pLoopPlot;
 	CvPlot* pAdjacentPlot;
 	CvPlot* pBestPlot;
 	int iNumPlots;
 	int iHead;
+	int iTraitMinLand;
+	int iTraitMaxLand;
 	int iMinLand;
 	int iMaxLand;
 	int iMinStart;
@@ -143,8 +146,16 @@ CvPlot* CvPlayer::findSeaStartingPlot() const
 	int iRelax;
 	int iI, iJ, iK;
 
-	aeTerrain[0] = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_OCEAN", true);
-	aeTerrain[1] = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_COAST", true);
+	eTrait = findTraitWithFlag(&CvTraitInfo::isSeaStart);
+	if (eTrait == NO_TRAIT)
+	{
+		return NULL;
+	}
+	iTraitMaxLand = std::max(1, GC.getTraitInfo(eTrait).getSeaStartMaxLandDistance());
+	iTraitMinLand = std::min(iTraitMaxLand, std::max(1, GC.getTraitInfo(eTrait).getSeaStartMinLandDistance()));
+
+	aeTerrain[0] = (TerrainTypes)GC.getDefineINT("DEEP_WATER_TERRAIN");
+	aeTerrain[1] = (TerrainTypes)GC.getDefineINT("SHALLOW_WATER_TERRAIN");
 	eShip = getSeaStartShip();
 	iNumPlots = GC.getMapINLINE().numPlotsINLINE();
 
@@ -189,14 +200,14 @@ CvPlot* CvPlayer::findSeaStartingPlot() const
 		{
 			if (iRelax == 0)
 			{
-				iMinLand = ((iPass == 0) ? 2 : 1);
-				iMaxLand = 5;
+				iMinLand = ((iPass == 0) ? iTraitMinLand : 1);
+				iMaxLand = iTraitMaxLand;
 				iMinStart = iStartRange;
 			}
 			else if (iRelax == 1)
 			{
 				iMinLand = 1;
-				iMaxLand = 8;
+				iMaxLand = iTraitMaxLand + 3;
 				iMinStart = iStartRange / 2;
 			}
 			else
@@ -461,4 +472,18 @@ bool CvUnitAI::AI_seaStartExplore()
 	}
 
 	return AI_explore();
+}
+
+// SeaStart of the traits (added by Trait Workshop): a player still at sea before its first city
+bool CvGame::isTeamStillAtSea(TeamTypes eTeam) const
+{
+	for (int iL = 0; iL < MAX_CIV_PLAYERS; iL++)
+	{
+		CvPlayer& kSeaPlayer = GET_PLAYER((PlayerTypes)iL);
+		if (kSeaPlayer.isAlive() && kSeaPlayer.getTeam() == eTeam && !kSeaPlayer.isFoundedFirstCity() && kSeaPlayer.isSeaStart())
+		{
+			return true;
+		}
+	}
+	return false;
 }

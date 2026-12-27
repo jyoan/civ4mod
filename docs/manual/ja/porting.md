@@ -26,10 +26,13 @@ Mod のコードの大部分は、Mod 自身のファイルにあります。自
 | `CvSpellInfo.cpp`、`CvSpells.cpp` | 呪文（FFH2 の仕組み）: Info クラスと呪文の働き。`spell.md` を参照。 |
 | `CvAIControl.cpp`、`CvAqueduct.cpp`、`CvBarbarianAllies.cpp`、`CvBuyCity.cpp`、`CvCityRelocate.cpp`、`CvCivicSlots.cpp`、`CvConquestKnowledge.cpp`、`CvExcommunication.cpp`、`CvFacing.cpp`、`CvFoodSharing.cpp`、`CvFoundingVassal.cpp`、`CvGreatPeople.cpp`、`CvJustWar.cpp`、`CvLabyrinth.cpp`、`CvLaws.cpp`、`CvLeaderChange.cpp`、`CvLendLease.cpp`、`CvMapWrap.cpp`、`CvMarriage.cpp`、`CvOccupation.cpp`、`CvPersonalUnion.cpp`、`CvProductionTransfer.cpp`、`CvRegions.cpp`、`CvRevealedPlans.cpp`、`CvRivers.cpp`、`CvRuleChanges.cpp`、`CvSeaCities.cpp`、`CvSeaStart.cpp`、`CvSiege.cpp`、`CvSmuggling.cpp`、`CvSplitEmpire.cpp`、`CvTimeZones.cpp`、`CvTraitBonuses.cpp`、`CvTribute.cpp`、`CvTunnels.cpp`、`CvWarDiplomacy.cpp`、`CvWonderReplica.cpp` | 仕組みごとに 1 ファイル（AI が動かすユニットと嵐、長い水道橋、蛮族との同盟、移動する都市、1 つの制度分野に複数の社会制度、破門と十字軍、最初の都市で生まれる属国と宗主国、偉人、迷宮と国境の壁、指導者の交代、ユニットの貸与、つながる地図の端、地域、相手の計画の公開、川を掘る、外洋の都市、海からの開始、資源を密輸する諜報任務、国の分割と離れない属国、志向の資源、トンネル、不可侵条約・開戦の挑発・雇った戦争・開戦前の降伏、世界遺産の複製、敵の土地の占領、都市の包囲、征服した都市の技術と研究、文明ごとの定数の変更（`RuleChanges`）、婚姻、同君連合、都市のある時間帯の数、食料の分配、貢ぎ物、都市の買収、ユニットの正面と背後、正戦、法）。各ファイルの先頭のコメントに、中身と、それを動かす関数が書いてあります。 |
 | `CvCityTags.cpp`、`CvCityAITags.cpp`、`CvGameTags.cpp`、`CvGameTextMgrTags.cpp`、`CvInfoTags.cpp`、`CvPlayerTags.cpp`、`CvPlayerAITags.cpp`、`CvPlotTags.cpp`、`CvTeamTags.cpp`、`CvUnitTags.cpp`、`CvUnitAITags.cpp` | Mod が BtS のクラスに足したそのほかの関数。クラスごとに 1 ファイル（タグの getter、効果、説明文、AI の評価値）。 |
+| `CvStartBias.h`、`CvStartBias.cpp` | 文明と志向の開始位置の偏り。`CvPlayer::findStartingPlot` が使います。 |
+| `CvInterfaceTags.cpp` | 画面の部分: ウィジェットのクリックとヘルプ（`CvDLLWidgetData`）、ポップアップ（`CvDLLButtonPopup`）、コンピューターの間のメッセージ（`CvNetModNetMessage`）、作業のタイル選び（`CvGame`）。 |
 | `CvInfosReadUtils.h`、`CvGameTextMgrUtils.h` | 複数のファイルで共有する補助関数: XML とキャッシュからタグの一覧を読む関数、説明文の部品。 |
 | `CvInfoBlocks.cpp` | Info のクラスの Mod のタグ: 初期値、デストラクタで解放する配列、XML とキャッシュからの読み込み（下の「Info」を参照）。 |
 | `CvSaveBlocks.cpp` | ゲームのクラスにある Mod のデータ: その初期化と、セーブの中のブロック（下の「ゲームのクラスのメンバー」と「セーブ」を参照）。 |
 | `CvSaveLegacy.cpp` | 3.0 より前の Trait Workshop のセーブの読み込み。**組み込みません**（「セーブ」を参照）。 |
+| `CyTraitWorkshop.cpp` | Mod が `CyPlayer`・`CyCity`・`CyUnit`・`CyPlot`・`CyMap`・`CyTeam`・`CyGame`・`CyGameTextMgr` に足した関数の本体。 |
 | `CyCityInterface2.cpp`、`CyPlayerInterface3.cpp`、`CyInfoInterface4.cpp` | `CyCity`・`CyPlayer`・Info クラスの追加の Python 関数（下の「Python」を参照）。 |
 
 これらのファイルの関数は、BtS のクラス（`CvPlayer`、`CvCity`、`CvUnit` など）のメンバーです。宣言とクラスの新しいメンバーは BtS のヘッダーにあるので、これらのファイルはヘッダーの変更と合わせて初めて動きます。
@@ -38,7 +41,7 @@ Mod のコードの大部分は、Mod 自身のファイルにあります。自
 
 ## BtS のファイルの変更
 
-この Mod は BtS のファイルを 79 個変えています。3.0 からは、BtS のファイルにはほかに置けないものだけを残しています。
+この Mod は BtS のファイルを 75 個変えています。3.0 からは、BtS のファイルにはほかに置けないものだけを残しています。
 
 - **ヘッダー:** 新しいメンバーと新しい関数の宣言。多くはクラスの末尾か、関係するメンバーの隣にまとめてあります。
 - **コンストラクタ、`reset()`、デストラクタ:** 新しいメンバーとその配列の初期化。ほとんどのクラスでは呼び出しの 1 行です（「ゲームのクラスのメンバー」と「Info」を参照）。
@@ -46,6 +49,52 @@ Mod のコードの大部分は、Mod 自身のファイルにあります。自
 - **BtS の関数の中の行:** BtS の関数に足した条件や項。多くは AI（`CvPlayerAI.cpp`、`CvCityAI.cpp`、`CvUnitAI.cpp`）と説明文（`CvGameTextMgr.cpp`）にあります。これは手で合わせてください。
 - **セーブ:** `read` と `write` の末尾の呼び出し 1 行（「セーブ」を参照）。
 - **引数が増えた BtS の関数。** 増えた引数にはすべて既定値があるので、自分の Mod の呼び出しはそのままコンパイルできます: `CvCity::hurryCost`、`getHurryCost`、`getHurryCostModifier`（`eHurry`）、`CvCity::getRevoltTestProbability`（`eCulturalOwner`）、`CvPlayer::getEspionageSpending`（`iTotalPoints`）、`CvPlayer::canForceCivics`、`canForceReligion`（`bAnyCivic`、`bAnyReligion`）、`CvPlayerAI::AI_goldPerTurnTradeVal`、`AI_goldTradeValuePercent`（`eGiver`）、`CvPlayerAI::AI_espionageVal`（`bIgnoreCost`）、`CvPlot::canHaveFeature`（`bAsRiver`）、`CvSelectionGroup::groupBuild`（`iPlotIndex`）、`CvTeamAI::AI_startWarVal`（`bIgnoreCloseness`）、`CvUnit::build`（`pPlot`）。
+
+3 行を超える処理の多くは、Mod のファイルの関数にして、BtS の関数からは 1 行で呼びます。どの呼び出しにも「Trait Workshop」のコメントが付いています。まとまった処理を呼ぶものは次のとおりです。
+
+| BtS の関数 | 呼び出す Mod の関数 |
+|---|---|
+| `CvPlayer::acquireCity` | `getPassedOnCityValues`、`setPassedOnCityValues`、`takeConquestCulture`、`doCityAcquiredTraits` |
+| `CvPlayer::doTurn` | `doTurnTraitWorkshop` |
+| `CvPlayer::doTurnUnits` | `doDelayedSpells` |
+| `CvPlayer::found` | `doCityFoundedTraits` |
+| `CvPlayer::foundReligion` | `doReligionFoundedTraits` |
+| `CvPlayer::setAlive` | `doEliminationTraits` |
+| `CvPlayer::setCurrentEra` | `doEraChangedTraits` |
+| `CvPlayer::changeAnarchyTurns` | `doAnarchyGoldenAge` |
+| `CvPlayer::verifyCivics` | `adoptReplacingCivic`、`moveCivicToFirstSlot`、`verifyOtherCivicSlots` |
+| `CvPlayer::canRevolution` | `canAdoptCivicEntries`、`hasNoForcedCivics` |
+| `CvPlayer::canCreate` | `hasProjectPrereqs` |
+| `CvPlayer::getProductionNeeded` | `getGrownUnitCost` |
+| `CvPlayer::calculateUnitCost` | `addFreeSummonedUnits` |
+| `CvPlayer::handleDiploEvent` | `rememberDemand` |
+| `CvTeam::declareWar` | `startWarTraits` |
+| `CvTeam::makePeace` | `endWarTraits` |
+| `CvTeam::setAtWar` | `updateWarTraits` |
+| `CvTeam::setVassal` | `updateVassalTraits`、`doVassalHooks` |
+| `CvTeam::makeHasMet` | `doFirstContactHooks` |
+| `CvTeam::setHasTech` | `doTechAcquiredEvents` |
+| `CvTeam::getResearchCost` | `getTechCostMembers`、`getTraitTechCost` |
+| `CvGame::setInitialItems` | `startTraits` |
+| `CvGame::isValidVoteSelection` | `isValidReligiousVote` |
+| `CvGame::addVoteSelection` | `addReligiousVoteOptions` |
+| `CvGame::doVoteSelection` | `applyVoteIntervalPercent` |
+| `CvCity::doTurn` | `doTurnTraitWorkshop` |
+| `CvCity::processBonus` | `processBonusTraitWorkshop` |
+| `CvCity::processBuilding` | `updateBuildingEffects` |
+| `CvCity::goodHealth` | `getTraitWorkshopGoodHealth` |
+| `CvCity::badHealth` | `getTraitBadHealth` |
+| `CvCity::popOrder` | `applyHurryExperience`、`doBuildingBuiltTraits` |
+| `CvPlot::movementCost` | `getExtraMoveCost` |
+| `CvPlot::setImprovementType` | `doImprovementChanged` |
+| `CvPlot::setRevealed` | `doExplored` |
+| `CvPlot::doFeature` | `doFeatureConversion` |
+| `CvUnit::move` | `doMoveEffects` |
+| `CvUnit::pillage` | `doPillagePromotions`、`doPillageEvents` |
+| `CvUnit::baseMoves` | `getTraitMoves` |
+| `CvUnit::maxCombatStr` | `getAttackedCombatModifier` |
+| `CvUnit::getExtraCombatPercent` | `getConditionalCombatPercent` |
+| `CvUnit::setHasPromotion` | `processPromotionTraitWorkshop` |
 
 変更がいちばん大きいのは、`CvInfos.h`（Info のタグのメンバーと getter）、`CvGameTextMgr.cpp`、`CvPlayer.cpp`、`CvCity.cpp`、`CvPlayerAI.cpp`、`CvUnit.cpp` です。
 
@@ -70,7 +119,7 @@ exe が使うクラスには、仮想関数を足しておらず、仮想関数�
 |---|---|---|
 | `GameOptionTypes` | `GAMEOPTION_MULTIPLE_PRODUCTION`、`GAMEOPTION_ALWAYS_WAR_AI`、`GAMEOPTION_NO_CIV_TRAITS`、`GAMEOPTION_NO_LEADER_TRAITS` | `CIV4GameOptionInfos.xml` の順序 |
 | `CommandTypes` | `COMMAND_CAST`、`COMMAND_LEND_LEASE`、`COMMAND_TURN` | `CIV4CommandInfos.xml` の順序 |
-| `TradeableItems` | `TRADE_NON_AGGRESSION` | |
+| `TradeableItems` | `TRADE_NON_AGGRESSION`、`TRADE_MARRIAGE` | |
 | `DiploEventTypes` | `DIPLOEVENT_PROVOKE_WAR` | |
 | `CivilopediaPageTypes` | `CIVILOPEDIA_PAGE_TRAIT`、`CIVILOPEDIA_PAGE_SPELL` | `CvPediaMain.py` のページの一覧 |
 | `WidgetTypes` | `WIDGET_PEDIA_JUMP_TO_TRAIT`、`WIDGET_PEDIA_JUMP_TO_SPELL` | |
@@ -78,7 +127,7 @@ exe が使うクラスには、仮想関数を足しておらず、仮想関数�
 | `ActionSubTypes` | `ACTIONSUBTYPE_SPELL` | |
 | `GlobeLayerTypes` | `GLOBE_LAYER_REGION` | |
 
-新しい列挙型: `SpellTypes`、`ExplorePlotTypes`、`ImprovementLimitTypes`、`GlobeLayerRegionOptionTypes`、志向のフック・能力・社会制度のルールの一覧（`TRAIT_PYHOOK_LIST`、`TRAIT_ABILITY_LIST`、`TRAIT_CIVIC_RULE_LIST`）。
+新しい列挙型: `SpellTypes`、`JustWarTypes`、`FacingSideTypes`、`ExplorePlotTypes`、`ImprovementLimitTypes`、`GlobeLayerRegionOptionTypes`、志向のフック・能力・社会制度のルールの一覧（`TRAIT_PYHOOK_LIST`、`TRAIT_ABILITY_LIST`、`TRAIT_CIVIC_RULE_LIST`）。
 
 自分の Mod も同じ列挙型に値を足しているなら、両方を 1 つの順序に並べ、XML と Python をそれに合わせてください。ゲームオプションの数は `CvInitCore` が、偉業の数は `CvPlayer` がセーブに書きます。この数が変わると、変わる前のセーブは読めなくなります。この Mod の `CvInitCore::read` のように、`read` の関数で古い数を扱えば読めます。
 

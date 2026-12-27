@@ -1,7 +1,7 @@
 // CvTimeZones.cpp (added by Trait Workshop)
 //
 // TimeZones of the traits: the map has iNumZones time zones from west to east, each as wide as the others. For each zone with a city of
-// the player the capital gets the YieldModifiers (in CvCity::getCityEffectYieldModifier). The number of these zones is kept
+// the player the capital gets the YieldModifiers and CommerceModifiers (in CvCity::getCityEffectYieldModifier). The number of these zones is kept
 // (CvPlayer::getNumCityTimeZones, not saved) and counted again when the player gains, loses or moves a city (updateTimeZones).
 //
 // With TimeZones/iSeaZoneLand a zone with little land is a sea zone: it also counts once a ship of the player has been in it
@@ -186,6 +186,14 @@ int CvPlayer::getTimeZoneYieldModifier(YieldTypes eIndex) const
 	return ((iModifier != 0) ? (iModifier * getNumCityTimeZones()) : 0);
 }
 
+// TimeZones/CommerceModifiers: % of the commerce rate of the capital now
+int CvPlayer::getTimeZoneCommerceModifier(CommerceTypes eIndex, TraitTypes eTrait) const
+{
+	int iModifier = ((eTrait == NO_TRAIT) ? sumTraitValues(&CvTraitInfo::getTimeZoneCommerceModifier, (int)eIndex) : GC.getTraitInfo(eTrait).getTimeZoneCommerceModifier(eIndex));
+
+	return ((iModifier != 0) ? (iModifier * getNumCityTimeZones()) : 0);
+}
+
 // The player has gained, lost or moved a city
 void CvPlayer::updateTimeZones()
 {
@@ -315,6 +323,10 @@ int CvPlayerAI::AI_timeZoneValue(int iX, const CvCity* pIgnoreCity) const
 	for (iI = 0; iI < NUM_YIELD_TYPES; iI++)
 	{
 		iPercent += sumTraitValues(&CvTraitInfo::getTimeZoneYieldModifier, iI);
+	}
+	for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
+	{
+		iPercent += sumTraitValues(&CvTraitInfo::getTimeZoneCommerceModifier, iI);
 	}
 
 	return ((iPercent != 0 && !isTimeZoneHeld(getTimeZone(iX), pIgnoreCity)) ? (iPercent * 40) : 0);

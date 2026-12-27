@@ -98,6 +98,8 @@ m_piStartBiasFeatures(NULL),
 m_piStartBiasBonuses(NULL),
 m_bSeaStart(false),
 m_iSeaStartUnitClass(NO_UNITCLASS),
+m_iSeaStartMinLandDistance(0),
+m_iSeaStartMaxLandDistance(0),
 m_bWrapX(false),
 m_bWrapY(false),
 m_bMeltIce(false),
@@ -116,6 +118,7 @@ m_bFoundingOverlord(false),
 m_iFoundingOverlordCivilization(NO_CIVILIZATION),
 m_iFoundingOverlordLeader(NO_LEADER),
 m_iFoundingOverlordHandicap(NO_HANDICAP),
+m_iFoundingOverlordMinAreaPlots(0),
 m_iIndependencePeaceGoldenAgePercent(0),
 m_iIndependenceCityGoldenAgePercent(0),
 m_iIndependenceEliminateGoldenAgePercent(0),
@@ -165,7 +168,6 @@ m_bProvokeWar(false),
 m_bHireWarIgnoreAttitude(false),
 m_iHireWarPriceModifier(0),
 m_iHireWarMaxCities(0),
-m_bHireWarCoastalOnly(false),
 m_iHireWarGarrison(0),
 m_iHireWarTurns(0),
 m_bHireWarTotal(false),
@@ -408,7 +410,6 @@ m_iHurryAngerModifier(0),
 m_iAirUnitCapacity(0),
 m_iAirlift(0),
 m_iAirliftRange(0),
-m_bAirliftCoastalOnly(false),
 m_bAirliftNoOcean(false),
 m_iAirliftOceanTech(NO_TECH),
 m_bAllowsNukes(false),
@@ -911,6 +912,17 @@ int CvTraitInfo::getSeaStartUnitClass() const
 	return m_iSeaStartUnitClass;
 }
 
+// StartBias/SeaStart/iMinLandDistance, iMaxLandDistance: the plots between the start in the ocean and the nearest land
+int CvTraitInfo::getSeaStartMinLandDistance() const
+{
+	return m_iSeaStartMinLandDistance;
+}
+
+int CvTraitInfo::getSeaStartMaxLandDistance() const
+{
+	return m_iSeaStartMaxLandDistance;
+}
+
 // MapWrap/bWrapX, bWrapY (added by Trait Workshop): the map connects its east and west edges / its north and south edges when a player
 // starts with the trait (CvGame::isMapWrapInGame, used by CvMap::reset), or while a living player has it after gaining it
 // during the game (CvMap::updateTraitWrap)
@@ -1295,8 +1307,8 @@ int CvTraitInfo::getMaxBonusMasters() const
 	return m_iMaxBonusMasters;
 }
 
-// CapitalBuildingEffects (added by Trait Workshop): the capital gets free specialists, happiness and health for each building of a class in
-// the other cities. See CvMultipleMasters.cpp
+// CapitalBuildingEffects (added by Trait Workshop): the capital gets free specialists, happiness, health, yields and commerce for each building
+// of a class in the other cities. See CvMultipleMasters.cpp
 int CvTraitInfo::getNumCapitalBuildingEffects() const
 {
 	return (int)m_aCapitalBuildingEffects.size();
@@ -1326,6 +1338,16 @@ int CvTraitInfo::getCapitalBuildingEffectHappiness(int i) const
 int CvTraitInfo::getCapitalBuildingEffectHealth(int i) const
 {
 	return ((i >= 0 && i < getNumCapitalBuildingEffects()) ? m_aCapitalBuildingEffects[i].iHealth : 0);
+}
+
+int CvTraitInfo::getCapitalBuildingEffectYield(int i, int iYield) const
+{
+	return ((i >= 0 && i < getNumCapitalBuildingEffects()) ? m_aCapitalBuildingEffects[i].getYieldChange(iYield) : 0);
+}
+
+int CvTraitInfo::getCapitalBuildingEffectCommerce(int i, int iCommerce) const
+{
+	return ((i >= 0 && i < getNumCapitalBuildingEffects()) ? m_aCapitalBuildingEffects[i].getCommerceChange(iCommerce) : 0);
 }
 
 bool CvTraitInfo::isAnyCapitalBuildingEffect() const
@@ -1395,6 +1417,12 @@ bool CvTraitInfo::isTechShareTurn() const
 // FoundingOverlord: the golden age for winning the war of independence, in percent of the normal length. Peace while the war
 // success of the player is higher (100 when not set), peace while it holds a city taken from the master in that war (200),
 // the master destroyed without peace (300)
+// FoundingOverlord/iMinAreaPlots: another continent for the master has at least this many plots
+int CvTraitInfo::getFoundingOverlordMinAreaPlots() const
+{
+	return m_iFoundingOverlordMinAreaPlots;
+}
+
 int CvTraitInfo::getIndependencePeaceGoldenAgePercent() const
 {
 	return m_iIndependencePeaceGoldenAgePercent;
@@ -2073,9 +2101,9 @@ int CvTraitInfo::getHireWarMaxCities() const
 }
 
 // bCoastalOnly: only the cities on the sea go to the player
-bool CvTraitInfo::isHireWarCoastalOnly() const
+const CityCondition& CvTraitInfo::getHireWarCityCondition() const
 {
-	return m_bHireWarCoastalOnly;
+	return m_kHireWarCityCondition;
 }
 
 // iGarrison: the units that a city begins with when it goes to the player
@@ -2920,6 +2948,17 @@ int CvTraitInfo::getYieldPerReligion(int i) const
 	return m_paiYieldPerReligion ? m_paiYieldPerReligion[i] : 0;
 }
 
+// Religion/YieldPercents (added by Trait Workshop): % of the yield of a city for each religion in it (CvCity::getCityEffectYieldModifier)
+int CvTraitInfo::getYieldPercentPerReligion(int i) const
+{
+	return getVectorValue(m_aiYieldPercentPerReligion, i);
+}
+
+bool CvTraitInfo::isAnyYieldPercentPerReligion() const
+{
+	return !m_aiYieldPercentPerReligion.empty();
+}
+
 // FeatureHappinessChanges (added by Trait Workshop): as the civics, happiness for each such feature in the city radius
 int CvTraitInfo::getFeatureHappinessChange(int iFeature) const
 {
@@ -2971,8 +3010,8 @@ int CvTraitInfo::getBuildingHealthChange(int iBuildingClass) const
 	return getVectorValue(m_aiBuildingHealthChange, iBuildingClass);
 }
 
-// BuildingEraCommerceChanges (added by Trait Workshop): the commerce of the buildings of the class for each era that the owner has
-// entered since the building was built (CvCity::getBuildingEraCommerce)
+// BuildingEraChanges (added by Trait Workshop): the yields and the commerce of the buildings of the class for each era that the owner has
+// entered since the building was built (CvCity::getBuildingEraYield, getBuildingEraCommerce)
 int CvTraitInfo::getBuildingEraCommerceChange(int iBuildingClass, int iCommerce) const
 {
 	if ((iBuildingClass < 0) || (iBuildingClass >= (int)m_aaiBuildingEraCommerceChange.size()) || (iCommerce < 0) || (iCommerce >= NUM_COMMERCE_TYPES))
@@ -2990,6 +3029,29 @@ int* CvTraitInfo::getBuildingEraCommerceChangeArray(int iBuildingClass) const
 		return NULL;
 	}
 	return const_cast<int*>(&m_aaiBuildingEraCommerceChange[iBuildingClass][0]);
+}
+
+int CvTraitInfo::getBuildingEraYieldChange(int iBuildingClass, int iYield) const
+{
+	if ((iBuildingClass < 0) || (iBuildingClass >= (int)m_aaiBuildingEraYieldChange.size()) || (iYield < 0) || (iYield >= NUM_YIELD_TYPES))
+	{
+		return 0;
+	}
+	return m_aaiBuildingEraYieldChange[iBuildingClass][iYield];
+}
+
+int* CvTraitInfo::getBuildingEraYieldChangeArray(int iBuildingClass) const
+{
+	if ((iBuildingClass < 0) || (iBuildingClass >= (int)m_aaiBuildingEraYieldChange.size()))
+	{
+		return NULL;
+	}
+	return const_cast<int*>(&m_aaiBuildingEraYieldChange[iBuildingClass][0]);
+}
+
+bool CvTraitInfo::isAnyBuildingEraYieldChange() const
+{
+	return !m_aaiBuildingEraYieldChange.empty();
 }
 
 // NationalWonderMaxChanges (added by Trait Workshop): more (or fewer) copies of the national wonders of the building class the
@@ -3031,7 +3093,7 @@ bool CvTraitInfo::isTerrainTrade(int iTerrain) const
 }
 
 // TimeZones (added by Trait Workshop): the map has iNumZones zones from west to east, and for each one with a city of the player the
-// capital gets the YieldModifiers (CvTimeZones.cpp)
+// capital gets the YieldModifiers and CommerceModifiers (CvTimeZones.cpp)
 int CvTraitInfo::getNumTimeZones() const
 {
 	return m_iNumTimeZones;
@@ -3049,6 +3111,11 @@ int CvTraitInfo::getTimeZoneYieldModifier(int iYield) const
 	FAssertMsg(iYield < NUM_YIELD_TYPES, "Index out of bounds");
 	FAssertMsg(iYield > -1, "Index out of bounds");
 	return (m_aiTimeZoneYieldModifiers.empty() ? 0 : m_aiTimeZoneYieldModifiers[iYield]);
+}
+
+int CvTraitInfo::getTimeZoneCommerceModifier(int iCommerce) const
+{
+	return getVectorValue(m_aiTimeZoneCommerceModifiers, iCommerce);
 }
 
 // CityEffects (added by Trait Workshop): effects in the cities of the player that meet the CityCondition of each item
@@ -3158,6 +3225,32 @@ void CityCondition::read(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&iMaxPopulation, "iMaxPopulation");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
+}
+
+// CapitalBuildingEffect (added by Trait Workshop): see CvInfos.h
+int CapitalBuildingEffect::getFreeSpecialist() const
+{
+	return iFreeSpecialist;
+}
+
+int CapitalBuildingEffect::getHappiness() const
+{
+	return iHappiness;
+}
+
+int CapitalBuildingEffect::getHealth() const
+{
+	return iHealth;
+}
+
+int CapitalBuildingEffect::getYieldChange(int iYield) const
+{
+	return getVectorValue(aiYieldChanges, iYield);
+}
+
+int CapitalBuildingEffect::getCommerceChange(int iCommerce) const
+{
+	return getVectorValue(aiCommerceChanges, iCommerce);
 }
 
 // CityEffect (added by Trait Workshop): see CvInfos.h
@@ -4022,16 +4115,16 @@ int CvTraitInfo::getAirlift() const
 	return m_iAirlift;
 }
 
-// The limits of iAirlift (added by Trait Workshop): see CvCity::getTraitAirlift and canTraitAirliftTo. The slots of the buildings
+// BuildingEffects/Airlift (added by Trait Workshop), the limits of iAirlift: see CvCity::getTraitAirlift and canTraitAirliftTo. The slots of the buildings
 // (airport) have no limit
 int CvTraitInfo::getAirliftRange() const
 {
 	return m_iAirliftRange;
 }
 
-bool CvTraitInfo::isAirliftCoastalOnly() const
+const CityCondition& CvTraitInfo::getAirliftCityCondition() const
 {
-	return m_bAirliftCoastalOnly;
+	return m_kAirliftCityCondition;
 }
 
 bool CvTraitInfo::isAirliftNoOcean() const
@@ -4632,6 +4725,8 @@ static void readUniqueTypes(CvXMLLoadUtility* pXML, const TCHAR* szListTag, cons
 	}
 }
 
+static bool readCityEffectArray(CvXMLLoadUtility* pXML, const TCHAR* szTag, bool bCommerce, std::vector<int>& aiValues);
+
 // CapitalBuildingEffects (added by Trait Workshop): the building classes are loaded after the traits, so they stay strings until readPass3()
 static void readCapitalBuildingEffects(CvXMLLoadUtility* pXML, std::vector<CvString>& aszClasses, std::vector<CapitalBuildingEffect>& aEffects)
 {
@@ -4652,6 +4747,8 @@ static void readCapitalBuildingEffects(CvXMLLoadUtility* pXML, std::vector<CvStr
 				pXML->GetChildXmlValByName(&kEffect.iFreeSpecialist, "iFreeSpecialist", 0);
 				pXML->GetChildXmlValByName(&kEffect.iHappiness, "iHappiness", 0);
 				pXML->GetChildXmlValByName(&kEffect.iHealth, "iHealth", 0);
+				readCityEffectArray(pXML, "YieldChanges", false, kEffect.aiYieldChanges);
+				readCityEffectArray(pXML, "CommerceChanges", true, kEffect.aiCommerceChanges);
 				aszClasses.push_back(szClass);
 				aEffects.push_back(kEffect);
 			}
@@ -4939,6 +5036,8 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 	m_aiStartBiasBonusValues.clear();
 	m_bSeaStart = false;
 	m_iSeaStartUnitClass = NO_UNITCLASS;
+	m_iSeaStartMinLandDistance = 0;
+	m_iSeaStartMaxLandDistance = 0;
 	// MapWrap (added by Trait Workshop): bWrapX, bWrapY, bMeltIce, bUnitsWrapX, bUnitsWrapY, bNoWrapX, bNoWrapY
 	m_bWrapX = false;
 	m_bWrapY = false;
@@ -4986,13 +5085,15 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 		}
 
-		// SeaStart: ShipUnitClass (the unit classes are loaded before the traits). NONE: no ships
+		// SeaStart: ShipUnitClass (the unit classes are loaded before the traits). NONE: no ships. The plots from land: 2 to 5 when not set
 		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "SeaStart"))
 		{
 			CvString szShipClass;
 			m_bSeaStart = true;
 			pXML->GetChildXmlValByName(szShipClass, "ShipUnitClass");
 			m_iSeaStartUnitClass = pXML->FindInInfoClass(szShipClass);
+			pXML->GetChildXmlValByName(&m_iSeaStartMinLandDistance, "iMinLandDistance", 2);
+			pXML->GetChildXmlValByName(&m_iSeaStartMaxLandDistance, "iMaxLandDistance", 5);
 			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 		}
 
@@ -5021,9 +5122,11 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 
-	// FoundingOverlord: the types stay strings until readFoundingVassalTypes(). The golden ages: 100, 200 and 300 when not set
+	// FoundingOverlord: the types stay strings until readFoundingVassalTypes(). iMinAreaPlots: 20 when not set. The golden
+	// ages: 100, 200 and 300 when not set
 	m_bFoundingOverlord = false;
 	m_iIndependencePeaceGoldenAgePercent = 0;
+	m_iFoundingOverlordMinAreaPlots = 0;
 	m_iIndependenceCityGoldenAgePercent = 0;
 	m_iIndependenceEliminateGoldenAgePercent = 0;
 	m_szFoundingOverlordCivilization.clear();
@@ -5037,6 +5140,7 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(m_szFoundingOverlordLeader, "LeaderType");
 		pXML->GetChildXmlValByName(m_szFoundingOverlordHandicap, "HandicapType");
 		readTypeList(pXML, "CivilizationTypes", m_aszFoundingOverlordCivilizations);
+		pXML->GetChildXmlValByName(&m_iFoundingOverlordMinAreaPlots, "iMinAreaPlots", 20);
 		pXML->GetChildXmlValByName(&m_iIndependencePeaceGoldenAgePercent, "iPeaceGoldenAgePercent", 100);
 		pXML->GetChildXmlValByName(&m_iIndependenceCityGoldenAgePercent, "iCityGoldenAgePercent", 200);
 		pXML->GetChildXmlValByName(&m_iIndependenceEliminateGoldenAgePercent, "iEliminateGoldenAgePercent", 300);
@@ -5269,13 +5373,13 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(m_szProvokeWarMessageText, "MessageText");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
-	// HireWar: bIgnoreAttitude, iPriceModifier, iMaxCities, bCoastalOnly, iGarrison, iTurns, bTotalWar
+	// HireWar: bIgnoreAttitude, iPriceModifier, iMaxCities, CityCondition, iGarrison, iTurns, bTotalWar
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "HireWar"))
 	{
 		pXML->GetChildXmlValByName(&m_bHireWarIgnoreAttitude, "bIgnoreAttitude");
 		pXML->GetChildXmlValByName(&m_iHireWarPriceModifier, "iPriceModifier");
 		pXML->GetChildXmlValByName(&m_iHireWarMaxCities, "iMaxCities");
-		pXML->GetChildXmlValByName(&m_bHireWarCoastalOnly, "bCoastalOnly");
+		m_kHireWarCityCondition.read(pXML);
 		pXML->GetChildXmlValByName(&m_iHireWarGarrison, "iGarrison");
 		pXML->GetChildXmlValByName(&m_iHireWarTurns, "iTurns");
 		pXML->GetChildXmlValByName(&m_bHireWarTotal, "bTotalWar");
@@ -5614,15 +5718,20 @@ void CvTraitInfo::readBuildingEffects(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iHurryAngerModifier, "iHurryAngerModifier");
 		pXML->GetChildXmlValByName(&m_iAirUnitCapacity, "iAirUnitCapacity");
 		pXML->GetChildXmlValByName(&m_iAirlift, "iAirlift");
-		pXML->GetChildXmlValByName(&m_iAirliftRange, "iAirliftRange");
-		pXML->GetChildXmlValByName(&m_bAirliftCoastalOnly, "bAirliftCoastalOnly");
-		pXML->GetChildXmlValByName(&m_bAirliftNoOcean, "bAirliftNoOcean");
-		pXML->GetChildXmlValByName(m_szAirliftText, "AirliftText");
-		pXML->GetChildXmlValByName(m_szAirliftHelp, "AirliftHelp");
-		pXML->GetChildXmlValByName(m_szAirliftButton, "AirliftButton");
-		if (pXML->GetChildXmlValByName(szTextVal, "AirliftOceanTech"))
+		// Airlift: iRange, CityCondition, bNoOcean, OceanTech, Text, Help, Button
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Airlift"))
 		{
-			m_iAirliftOceanTech = pXML->FindInInfoClass(szTextVal);	// the techs are loaded before the traits
+			pXML->GetChildXmlValByName(&m_iAirliftRange, "iRange");
+			m_kAirliftCityCondition.read(pXML);
+			pXML->GetChildXmlValByName(&m_bAirliftNoOcean, "bNoOcean");
+			pXML->GetChildXmlValByName(m_szAirliftText, "Text");
+			pXML->GetChildXmlValByName(m_szAirliftHelp, "Help");
+			pXML->GetChildXmlValByName(m_szAirliftButton, "Button");
+			if (pXML->GetChildXmlValByName(szTextVal, "OceanTech"))
+			{
+				m_iAirliftOceanTech = pXML->FindInInfoClass(szTextVal);	// the techs are loaded before the traits
+			}
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 		}
 		pXML->GetChildXmlValByName(&m_bAllowsNukes, "bAllowsNukes");
 		pXML->GetChildXmlValByName(&m_bNukeImmuneBuildings, "bNukeImmuneBuildings");
@@ -6043,7 +6152,8 @@ void CvTraitInfo::readCounterpartValues(CvXMLLoadUtility* pXML)
 	// Building classes and bonuses are loaded after the traits: readPass3()
 	readTypeStringValueList(pXML, "BuildingHappinessChanges", "BuildingHappinessChange", "BuildingClassType", "iHappinessChange", m_aszBuildingHappinessChangeTypes, m_aiBuildingHappinessChangeValues);
 	readTypeStringValueList(pXML, "BuildingHealthChanges", "BuildingHealthChange", "BuildingClassType", "iHealthChange", m_aszBuildingHealthChangeTypes, m_aiBuildingHealthChangeValues);
-	readYieldChanges(pXML, "BuildingEraCommerceChanges", "BuildingEraCommerceChange", "BuildingClassType", "CommerceChanges", m_aszBuildingEraCommerceChangeTypes, m_aaiBuildingEraCommerceChangeValues, true);
+	readYieldChanges(pXML, "BuildingEraChanges", "BuildingEraChange", "BuildingClassType", "YieldChanges", m_aszBuildingEraYieldChangeTypes, m_aaiBuildingEraYieldChangeValues);
+	readYieldChanges(pXML, "BuildingEraChanges", "BuildingEraChange", "BuildingClassType", "CommerceChanges", m_aszBuildingEraCommerceChangeTypes, m_aaiBuildingEraCommerceChangeValues, true);
 	readTypeStringValueList(pXML, "BuildingCosts", "BuildingCost", "BuildingType", "iCost", m_aszBuildingCostTypes, m_aiBuildingCostValues);
 	readTypeStringValueList(pXML, "NationalWonderMaxChanges", "NationalWonderMaxChange", "BuildingClassType", "iMaxChange", m_aszNationalWonderMaxChangeTypes, m_aiNationalWonderMaxChangeValues);
 	readTypeStringValueList(pXML, "BonusHappinessChanges", "BonusHappinessChange", "BonusType", "iHappinessChange", m_aszBonusHappinessChangeTypes, m_aiBonusHappinessChangeValues);
@@ -6247,12 +6357,14 @@ void CvTraitInfo::readCityEffects(CvXMLLoadUtility* pXML)
 	m_iNumTimeZones = 0;
 	m_iSeaZoneLand = 0;
 	m_aiTimeZoneYieldModifiers.clear();
+	m_aiTimeZoneCommerceModifiers.clear();
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "TimeZones"))
 	{
 		pXML->GetChildXmlValByName(&m_iNumTimeZones, "iNumZones", 12);
 		m_iNumTimeZones = std::max(0, std::min(31, m_iNumTimeZones));	// the zones sailed are bits of an int
 		pXML->GetChildXmlValByName(&m_iSeaZoneLand, "iSeaZoneLand", 0);
 		readCityEffectArray(pXML, "YieldModifiers", false, m_aiTimeZoneYieldModifiers);
+		readCityEffectArray(pXML, "CommerceModifiers", true, m_aiTimeZoneCommerceModifiers);
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 }
@@ -6296,6 +6408,7 @@ void CvTraitInfo::readPass4()
 void CvTraitInfo::readNodes(CvXMLLoadUtility* pXML)
 {
 	// Religion: the effects per religion in the cities, and no state religion
+	m_aiYieldPercentPerReligion.clear();
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Religion"))
 	{
 		pXML->GetChildXmlValByName(&m_iHappinessPerReligion, "iHappiness");
@@ -6303,6 +6416,7 @@ void CvTraitInfo::readNodes(CvXMLLoadUtility* pXML)
 		readCommerceChanges(pXML, "Commerces", &m_paiCommercePerReligion);
 		readCommerceChanges(pXML, "CommercePercents", &m_paiCommercePercentPerReligion);
 		readYieldChanges(pXML, "Yields", &m_paiYieldPerReligion);
+		readCityEffectArray(pXML, "YieldPercents", false, m_aiYieldPercentPerReligion);
 		pXML->GetChildXmlValByName(&m_iExperiencePerReligion, "iExperience");
 		pXML->GetChildXmlValByName(&m_iGreatPeopleRatePerReligion, "iGreatPeopleRate");
 		pXML->GetChildXmlValByName(&m_bNoStateReligion, "bNoStateReligion");
@@ -6881,9 +6995,12 @@ bool CvTraitInfo::readPass3()
 	m_aszLockedImprovementTypes.clear();
 	resolveTypeValueList("BuildingHappinessChanges", m_aszBuildingHappinessChangeTypes, m_aiBuildingHappinessChangeValues, GC.getNumBuildingClassInfos(), m_aiBuildingHappinessChange);
 	resolveTypeValueList("BuildingHealthChanges", m_aszBuildingHealthChangeTypes, m_aiBuildingHealthChangeValues, GC.getNumBuildingClassInfos(), m_aiBuildingHealthChange);
-	resolveYieldChanges("BuildingEraCommerceChanges", m_aszBuildingEraCommerceChangeTypes, m_aaiBuildingEraCommerceChangeValues, GC.getNumBuildingClassInfos(), m_aaiBuildingEraCommerceChange, NUM_COMMERCE_TYPES);
+	resolveYieldChanges("BuildingEraChanges", m_aszBuildingEraCommerceChangeTypes, m_aaiBuildingEraCommerceChangeValues, GC.getNumBuildingClassInfos(), m_aaiBuildingEraCommerceChange, NUM_COMMERCE_TYPES);
+	resolveYieldChanges("BuildingEraChanges", m_aszBuildingEraYieldChangeTypes, m_aaiBuildingEraYieldChangeValues, GC.getNumBuildingClassInfos(), m_aaiBuildingEraYieldChange);
 	m_aszBuildingEraCommerceChangeTypes.clear();
+	m_aszBuildingEraYieldChangeTypes.clear();
 	m_aaiBuildingEraCommerceChangeValues.clear();
+	m_aaiBuildingEraYieldChangeValues.clear();
 	resolveTypeValueList("BuildingCosts", m_aszBuildingCostTypes, m_aiBuildingCostValues, GC.getNumBuildingInfos(), m_aiBuildingCost);
 	resolveTypeValueList("NationalWonderMaxChanges", m_aszNationalWonderMaxChangeTypes, m_aiNationalWonderMaxChangeValues, GC.getNumBuildingClassInfos(), m_aiNationalWonderMaxChange);
 	// CityEffects/BuildingProductionModifiers and FreeCitizenPlots/Improvements (added by Trait Workshop)

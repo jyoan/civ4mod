@@ -3,6 +3,8 @@
 // The other functions of CvGame added by Trait Workshop, moved out of CvGame.cpp: the traits in the game
 // (isStartingTrait, hasPlayerTraitFlag), the vote tags of the traits, the turns of the improvement transforms, the AI
 // observe mode, GAMEOPTION_ALWAYS_WAR_AI and the corporations, units and buildings of the active civilization.
+//
+// At the end: the larger parts of the mod in setInitialItems, update, updateWar and doVoteSelection.
 
 #include "CvGameCoreDLL.h"
 #include "CvGameCoreUtils.h"
@@ -337,4 +339,81 @@ bool CvGame::isCorporationInGame(CorporationTypes eCorporation)
 	}
 
 	return false;
+}
+
+// PyOnGameStart of the traits (added by Trait Workshop): after the starting gold and units. ConditionalFreeTraits first.
+void CvGame::startTraits()
+{
+	int iI;
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive())
+		{
+			GET_PLAYER((PlayerTypes)iI).updateConditionalTraits();
+			GET_PLAYER((PlayerTypes)iI).doRandomBasicTraits();	// RandomBasicTraits of the traits (added by Trait Workshop)
+			GET_PLAYER((PlayerTypes)iI).initTraitFreeTechs();	// FreeTechs of the traits (added by Trait Workshop)
+			GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).updateBarbarianVision();	// bBarbarianVision of the traits (added by Trait Workshop)
+			GET_PLAYER((PlayerTypes)iI).doTraitPythonHook(TRAIT_PYHOOK_GAME_START);
+		}
+	}
+}
+
+// AI observe mode (added by Trait Workshop)
+void CvGame::updateObserveMode()
+{
+	if (isObserveMode())
+	{
+		// It shows the whole map. The debug mode is not saved, so this also restores it after loading a game
+		if (!m_bDebugMode)
+		{
+			toggleDebugMode();
+		}
+
+		if (isObserveContinuous() && GET_PLAYER(getActivePlayer()).isTurnActive() && !GET_PLAYER(getActivePlayer()).isEndTurn())
+		{
+			GET_PLAYER(getActivePlayer()).setEndTurn(true);
+		}
+	}
+}
+
+// GAMEOPTION_ALWAYS_WAR_AI (added by Trait Workshop). CvTeam::meet declares the war when two AI teams meet; this is for the
+// teams that met while the option did not apply to them (a vassal that became free, a team that lost its human player)
+void CvGame::updateAlwaysWarAI()
+{
+	int iI;
+	int iJ;
+
+	for (iI = 0; iI < MAX_CIV_TEAMS; iI++)
+	{
+		for (iJ = iI + 1; iJ < MAX_CIV_TEAMS; iJ++)
+		{
+			if (isAlwaysWarAI((TeamTypes)iI, (TeamTypes)iJ) && GET_TEAM((TeamTypes)iI).isHasMet((TeamTypes)iJ) && !GET_TEAM((TeamTypes)iI).isAtWar((TeamTypes)iJ))
+			{
+				GET_TEAM((TeamTypes)iI).declareWar((TeamTypes)iJ, false, NO_WARPLAN);
+			}
+		}
+	}
+}
+
+// VoteSources/IntervalPercents of the traits of the players of the secretary general's team (added by Trait Workshop)
+void CvGame::applyVoteIntervalPercent(VoteSourceTypes eVoteSource)
+{
+	TeamTypes eIntervalTeam = getSecretaryGeneral(eVoteSource);
+	if (eIntervalTeam != NO_TEAM)
+	{
+		int iIntervalPercent = 0;
+		for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; ++iPlayer)
+		{
+			const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+			if (kLoopPlayer.isAlive() && kLoopPlayer.getTeam() == eIntervalTeam)
+			{
+				iIntervalPercent += kLoopPlayer.getVoteSourceIntervalPercent(eVoteSource);
+			}
+		}
+		if (iIntervalPercent != 0)
+		{
+			setVoteTimer(eVoteSource, (getVoteTimer(eVoteSource) * std::max(0, 100 + iIntervalPercent)) / 100);
+		}
+	}
 }

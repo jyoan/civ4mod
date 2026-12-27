@@ -205,6 +205,7 @@
 | タグ | 意味 |
 |---|---|
 | `CivilizationType`・`LeaderType`・`HandicapType`・`CivilizationTypes` | `FoundingVassal` と同じ。 |
+| `iMinAreaPlots` | 相手を置く別の大陸に要る、陸のタイルの数（v3）。省略時 20。 |
 | `iPeaceGoldenAgePercent` | 独立戦争が、宗主国より戦果が多い状態での講和で終わったときの黄金期（%）。省略時 100。 |
 | `iCityGoldenAgePercent` | この戦争で宗主国から奪った都市を持った状態で講和したときの黄金期（%）。省略時 200。 |
 | `iEliminateGoldenAgePercent` | 講和せずに宗主国を滅ぼしたときの黄金期（%）。省略時 300。 |
@@ -212,7 +213,7 @@
 - **発動:** `FoundingVassal` の次に、最初の都市を建てる処理の最後で起きます。1 プレイヤーにつき 1 回です。複数の志向が持つときは、番号の小さい志向を使います。何も起きないとき: 属国なしのゲームオプション、すでに誰かの属国、空きの枠がない、文明か指導者が残っていない、置ける場所がない。
 - **枠・文明・指導者・AI の補正:** `FoundingVassal` と同じです。
 - **技術:** ゲーム開始時と同じ無料の技術です（難易度の `FreeTechs`・`AIFreeTechs`、開始時代より前の時代の技術、文明の `FreeTechs`）。プレイヤーの技術は受け継ぎません。
-- **場所:** 陸で、通行可能で、誰の領土でもなく、ユニットがおらず、部族集落がないタイルです。最初の都市と別の大陸で、陸のタイルが 20 以上ある大陸に候補があれば、そちらだけにします（小島を外す）。その中で、いちばん遠い候補の距離の半分以上離れたタイルに絞り、開始位置としての価値が最も高いタイルを選びます。（最初の案「価値が最高値の半分以上のうち、いちばん遠いタイル」が北の極地の小島を選んだので、遠さより土地の良さを優先する形にしました。）
+- **場所:** 陸で、通行可能で、誰の領土でもなく、ユニットがおらず、部族集落がないタイルです。最初の都市と別の大陸で、陸のタイルが `iMinAreaPlots` 以上ある大陸に候補があれば、そちらだけにします（小島を外す）。その中で、いちばん遠い候補の距離の半分以上離れたタイルに絞り、開始位置としての価値が最も高いタイルを選びます。（最初の案「価値が最高値の半分以上のうち、いちばん遠いタイル」が北の極地の小島を選んだので、遠さより土地の良さを優先する形にしました。）
 - **ユニット:** `FoundingVassal` と同じく、AI の初期ユニットすべてです。指導者の `TraitGain/RandomBasic` もすぐ得ます。
 - **属国:** 接触させてから、植民地と同じ方法で属国にします（属国の状態と、保存される取引）。人間でも取引の一覧に出て、`PEACE_TREATY_LENGTH` ターン後に解消できます（宗主国はできません）。`bHumanCanBeVassal` は要りません。
 - **独立戦争の始まり:** どの形で属国を抜けても、宗主国と戦争になります。取引を解消したら、取引が消えたあとに宗主国が宣戦します。要求を拒否したときは、元のゲームどおり宗主国が宣戦します。属国のまま宗主国に宣戦することもできます（属国の取引を解消できる時期から。`PEACE_TREATY_LENGTH` ターン後）。外交の会話の宣戦、領土に入るときの宣戦の確認、ほかの文明からの宣戦の依頼が使えます。そのほかの抜け方（宗主国がほかの国の属国になったなど）は、ターンの始めに宗主国が宣戦します。宗主国との戦争が始まると独立戦争になり、始まったターンを記録します。始まったことはメッセージで知らされます。
@@ -456,7 +457,7 @@ AI に、取引で宣戦布告させる能力（元のゲームの「〜に宣�
 | `bIgnoreAttitude` | boolean | AI が、こちらや相手への態度を理由に断らない。戦力が足りないときや、別の戦争（とその計画）があるときなどは、元のゲームどおり断る。 |
 | `iPriceModifier` | int（%） | 宣戦布告の値段。-50 で半額。 |
 | `iMaxCities` | int | 雇った AI がその戦争で相手から奪った都市のうち、先に奪ったものから、このプレイヤーが受け取る数。0 ならなし、-1 ですべて。 |
-| `bCoastalOnly` | boolean | 海沿いの都市だけを受け取る。 |
+| `CityCondition` | ノード | 受け取る都市の条件。[CityEffects](trait-cities.md) の `CityCondition` と同じ。都市を奪った AI が持っている間に調べるので、`bCoastal` などの場所の条件・人口・`bFormerCapital` を使う。省略時はすべての都市。 |
 | `iGarrison` | int | 受け取った都市に付く守備のユニットの数。 |
 | `iTurns` | int | 契約の長さ（標準の速度のターン数。ゲーム速度で変わる）。0 なら、その戦争が終わるまで。 |
 | `bTotalWar` | boolean | 雇った AI が全面戦争をする。0 なら、元のゲームの限定的な戦争。 |
@@ -467,13 +468,15 @@ AI に、取引で宣戦布告させる能力（元のゲームの「〜に宣�
 - マルチプレイで人間を雇っても、都市の契約は付きません。
 - **AI:** `iMaxCities` のある志向を持つ AI は、嫌いな文明の都市を狙って、ほかの AI を金（足りなければ技術も）で雇います。
 - 取引の画面で宣戦布告の項目にカーソルを乗せると、値段の目安と受け取る都市が出ます。雇った相手の指導者名には、契約の内容が出ます。
-- Python: `CvTraitInfo.isHireWarIgnoreAttitude()`・`getHireWarPriceModifier()`・`getHireWarMaxCities()`・`isHireWarCoastalOnly()`・`getHireWarGarrison()`・`getHireWarTurns()`・`isHireWarTotal()`、`CyPlayer.getHireWarPriceModifier()`・`getHireWarCitiesLeft(eHiredTeam, eTargetTeam)`。
+- Python: `CvTraitInfo.isHireWarIgnoreAttitude()`・`getHireWarPriceModifier()`・`getHireWarMaxCities()`・`getHireWarGarrison()`・`getHireWarTurns()`・`isHireWarTotal()`、`CyPlayer.getHireWarPriceModifier()`・`getHireWarCitiesLeft(eHiredTeam, eTargetTeam)`。
 
 ```xml
 <HireWar>
 	<bIgnoreAttitude>1</bIgnoreAttitude>
 	<iMaxCities>1</iMaxCities>
-	<bCoastalOnly>1</bCoastalOnly>
+	<CityCondition>
+		<bCoastal>1</bCoastal>
+	</CityCondition>
 	<iGarrison>2</iGarrison>
 </HireWar>
 ```

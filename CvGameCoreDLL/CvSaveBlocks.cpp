@@ -382,7 +382,7 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 	// SmuggleBonuses of the espionage missions (uiFlag 5)
 	pStream->Write(GC.getNumBonusInfos(), m_paiSmuggledBonus);
 
-	// The years of the eras for BuildingEraCommerceChanges of the traits (uiFlag 6)
+	// The years of the eras for BuildingEraChanges of the traits (uiFlag 6)
 	pStream->Write(GC.getNumEraInfos(), m_paiEraYear);
 
 	// The contracts of HireWar of the traits (uiFlag 7)
@@ -561,7 +561,7 @@ void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
 		pStream->Read(GC.getNumBonusInfos(), m_paiSmuggledBonus);
 	}
 
-	// The years of the eras for BuildingEraCommerceChanges of the traits. In an older save the eras of the past do not count
+	// The years of the eras for BuildingEraChanges of the traits. In an older save the eras of the past do not count
 	if (uiFlag > 5)
 	{
 		pStream->Read(GC.getNumEraInfos(), m_paiEraYear);

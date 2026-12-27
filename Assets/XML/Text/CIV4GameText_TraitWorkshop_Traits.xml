@@ -1848,7 +1848,7 @@
 		<Japanese>[ICON_BULLET]%s2_Bonus&#12434;&#20351;&#12360;&#12427;&#37117;&#24066;&#12391;&#19990;&#30028;&#36986;&#29987;&#12398;[ICON_PRODUCTION]%D1%%</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TRAIT_BUILDING_ERA_COMMERCE</Tag>
+		<Tag>TXT_KEY_TRAIT_BUILDING_ERA_CHANGE</Tag>
 		<English>Each %s1_BuildingName, for each new era since it was built</English>
 		<French>Each %s1_BuildingName, for each new era since it was built</French>
 		<German>Each %s1_BuildingName, for each new era since it was built</German>
@@ -1857,7 +1857,7 @@
 		<Japanese>%s1_BuildingName&#65288;&#24314;&#12390;&#12383;&#12354;&#12392;&#12395;&#26178;&#20195;&#12364;&#36914;&#12416;&#12372;&#12392;&#12395;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUILDING_ERA_COMMERCE</Tag>
+		<Tag>TXT_KEY_BUILDING_ERA_CHANGE</Tag>
 		<English>For each new era since it was built (%s1_TraitName)</English>
 		<French>For each new era since it was built (%s1_TraitName)</French>
 		<German>For each new era since it was built (%s1_TraitName)</German>
@@ -1956,13 +1956,13 @@
 		<Japanese>&#26368;&#21021;&#12395;&#22890;&#12387;&#12383;&#37117;&#24066; %d1 &#12388;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_HIRE_WAR_COASTAL_CITIES</Tag>
-		<English>the first %d1 coastal [NUM1:city:cities] it takes</English>
-		<French>the first %d1 coastal [NUM1:city:cities] it takes</French>
-		<German>the first %d1 coastal [NUM1:city:cities] it takes</German>
-		<Italian>the first %d1 coastal [NUM1:city:cities] it takes</Italian>
-		<Spanish>the first %d1 coastal [NUM1:city:cities] it takes</Spanish>
-		<Japanese>&#26368;&#21021;&#12395;&#22890;&#12387;&#12383;&#28023;&#27839;&#12356;&#12398;&#37117;&#24066; %d1 &#12388;</Japanese>
+		<Tag>TXT_KEY_HIRE_WAR_CITIES_CONDITION</Tag>
+		<English>[SPACE](only %s1)</English>
+		<French>[SPACE](only %s1)</French>
+		<German>[SPACE](only %s1)</German>
+		<Italian>[SPACE](only %s1)</Italian>
+		<Spanish>[SPACE](only %s1)</Spanish>
+		<Japanese>&#65288;%s1&#12384;&#12369;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HIRE_WAR_ALL_CITIES</Tag>
@@ -1972,15 +1972,6 @@
 		<Italian>every city it takes</Italian>
 		<Spanish>every city it takes</Spanish>
 		<Japanese>&#22890;&#12387;&#12383;&#12377;&#12409;&#12390;&#12398;&#37117;&#24066;</Japanese>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_HIRE_WAR_ALL_COASTAL_CITIES</Tag>
-		<English>every coastal city it takes</English>
-		<French>every coastal city it takes</French>
-		<German>every coastal city it takes</German>
-		<Italian>every coastal city it takes</Italian>
-		<Spanish>every coastal city it takes</Spanish>
-		<Japanese>&#22890;&#12387;&#12383;&#12377;&#12409;&#12390;&#12398;&#28023;&#27839;&#12356;&#12398;&#37117;&#24066;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_MARRIAGE</Tag>
@@ -4053,13 +4044,13 @@
 		<Japanese>&#12289;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TRAIT_AIRLIFT_COASTAL</Tag>
-		<English>between coastal cities</English>
-		<French>between coastal cities</French>
-		<German>between coastal cities</German>
-		<Italian>between coastal cities</Italian>
-		<Spanish>between coastal cities</Spanish>
-		<Japanese>&#27839;&#23736;&#12398;&#37117;&#24066;&#12393;&#12358;&#12375;</Japanese>
+		<Tag>TXT_KEY_TRAIT_AIRLIFT_CONDITION</Tag>
+		<English>only between %s1</English>
+		<French>only between %s1</French>
+		<German>only between %s1</German>
+		<Italian>only between %s1</Italian>
+		<Spanish>only between %s1</Spanish>
+		<Japanese>%s1&#12393;&#12358;&#12375;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_AIRLIFT_RANGE</Tag>

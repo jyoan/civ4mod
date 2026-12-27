@@ -108,37 +108,6 @@ bool CyPlot::isFreshWater()
 	return m_pPlot ? m_pPlot->isFreshWater() : false;
 }
 
-// Regions (added by Trait Workshop)
-int CyPlot::getRegion()
-{
-	return m_pPlot ? m_pPlot->getRegion() : -1;
-}
-
-bool CyPlot::isNewWorld()
-{
-	return m_pPlot ? m_pPlot->isNewWorld() : false;
-}
-
-int CyPlot::getRiverEdgeCount()
-{
-	return m_pPlot ? m_pPlot->getRiverEdgeCount() : 0;
-}
-
-bool CyPlot::isRiverEdge(int /*DirectionTypes*/ eEdge)
-{
-	return m_pPlot ? m_pPlot->isRiverEdge((DirectionTypes)eEdge) : false;
-}
-
-bool CyPlot::isOverseas(int /*PlayerTypes*/ ePlayer)
-{
-	return m_pPlot ? m_pPlot->isOverseas((PlayerTypes)ePlayer) : false;
-}
-
-bool CyPlot::isDistant(int /*PlayerTypes*/ ePlayer)
-{
-	return m_pPlot ? m_pPlot->isDistant((PlayerTypes)ePlayer) : false;
-}
-
 bool CyPlot::isPotentialIrrigation()
 {
 	return m_pPlot ? m_pPlot->isPotentialIrrigation() : false;
@@ -516,71 +485,6 @@ int CyPlot::getUpgradeProgress()
 int CyPlot::getUpgradeTimeLeft(int /*ImprovementTypes*/ eImprovement, int /*PlayerTypes*/ ePlayer)
 {
 	return m_pPlot ? m_pPlot->getUpgradeTimeLeft((ImprovementTypes) eImprovement, (PlayerTypes) ePlayer) : -1;
-}
-
-bool CyPlot::isAqueduct()
-{
-	return m_pPlot ? m_pPlot->isAqueduct() : false;
-}
-
-int CyPlot::getTransformProgress()
-{
-	return m_pPlot ? m_pPlot->getTransformProgress() : -1;
-}
-
-int CyPlot::getTransformTurnsLeft()
-{
-	return m_pPlot ? m_pPlot->getTransformTurnsLeft() : -1;
-}
-
-// The improvement transforms now, as after its Transform/iTurns turns of work (added by Trait Workshop): the city that works the
-// plot gets the bonus of bAbsorbBonus. Nothing for an improvement without Transform
-bool CyPlot::transformImprovement()
-{
-	if (m_pPlot == NULL || m_pPlot->getImprovementType() == NO_IMPROVEMENT || GC.getGameINLINE().getImprovementTransformTurns(m_pPlot->getImprovementType()) <= 0)
-	{
-		return false;
-	}
-	m_pPlot->transformImprovement(m_pPlot->getWorkingCity());
-	return true;
-}
-
-// The walls of the labyrinth on the edges of the plot (added by Trait Workshop, CvLabyrinth.cpp)
-int CyPlot::getLabyrinthWalls()
-{
-	return m_pPlot ? m_pPlot->getLabyrinthWalls() : 0;
-}
-
-bool CyPlot::isLabyrinthWall(int /*CardinalDirectionTypes*/ eEdge)
-{
-	return (m_pPlot && eEdge >= 0 && eEdge < NUM_CARDINALDIRECTION_TYPES) ? m_pPlot->isLabyrinthWall((CardinalDirectionTypes)eEdge) : false;
-}
-
-void CyPlot::setLabyrinthWall(int /*CardinalDirectionTypes*/ eEdge, bool bNewValue)
-{
-	if (m_pPlot && eEdge >= 0 && eEdge < NUM_CARDINALDIRECTION_TYPES)
-	{
-		m_pPlot->setLabyrinthWall((CardinalDirectionTypes)eEdge, bNewValue);
-	}
-}
-
-void CyPlot::clearLabyrinthWalls()
-{
-	if (m_pPlot)
-	{
-		m_pPlot->clearLabyrinthWalls();
-	}
-}
-
-// Borders/Occupation of the traits (added by Trait Workshop, CvOccupation.cpp)
-int /*PlayerTypes*/ CyPlot::getOccupier()
-{
-	return m_pPlot ? m_pPlot->getOccupier() : -1;
-}
-
-int CyPlot::getOccupationTurns()
-{
-	return m_pPlot ? m_pPlot->getOccupationTurns() : 0;
 }
 
 void CyPlot::setUpgradeProgress(int iNewValue)

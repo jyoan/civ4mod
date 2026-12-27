@@ -252,20 +252,20 @@
 - 説明文 `TXT_KEY_TRAIT_PER_CITY_WORLD_WONDER`・`TXT_KEY_TRAIT_PER_WORLD_WONDER`。
 - Python は `CyPlayer` / `CvTraitInfo` の同名の関数
 
-## `TraitInfo/BuildingEraCommerceChanges`
+## `TraitInfo/BuildingEraChanges`
 
 - ファイル: `CIV4TraitInfos.xml`
 - 2026-12-24。バビロニアの志向（天文日誌）の見直しから。BtS の世界遺産の文化が 1000 年で 2 倍になるのと同じく、建物ができた年を使う。年数ではなく、持ち主が越えた時代の数で数える。
-- `<BuildingEraCommerceChange>`（`BuildingClassType` と `CommerceChanges`。`<iCommerce>` は金・研究・文化・諜報の順）のリスト。
-- その建物クラスの建物 1 つにつき、**建ててから持ち主が入った時代 1 つごとに**商業を足す。古代に建てた図書館は、古典で 1 倍、中世で 2 倍、ルネサンスで 3 倍。中世に建てたものは、ルネサンスで初めて 1 倍になる。今の時代の番号を掛ける `…PerEra` のタグとは別。
-- 都市の建物の商業の一部になる（`CvCity::getBuildingCommerceByBuilding` → `getBuildingEraCommerce`）ので、都市の商業の % が掛かり、陳腐化した建物では止まる。都市画面の建物の一覧の値にも入る。
+- `<BuildingEraChange>`（`BuildingClassType` と、`YieldChanges`・`CommerceChanges` の片方か両方。`<iYield>` は食料・生産・商業、`<iCommerce>` は金・研究・文化・諜報の順）のリスト。2026-12-27 に産出を足し、`BuildingEraCommerceChanges` から名前を変えた。
+- その建物クラスの建物 1 つにつき、**建ててから持ち主が入った時代 1 つごとに**産出と商業を足す。古代に建てた図書館は、古典で 1 倍、中世で 2 倍、ルネサンスで 3 倍。中世に建てたものは、ルネサンスで初めて 1 倍になる。今の時代の番号を掛ける `…PerEra` のタグとは別。
+- 都市の建物の商業の一部になる（`CvCity::getBuildingCommerceByBuilding` → `getBuildingEraCommerce`）ので、都市の商業の % が掛かり、陳腐化した建物では止まる。都市画面の建物の一覧の値にも入る。産出は建物の動く産出（`CvCity::getDynamicBuildingYieldByBuilding` → `getBuildingEraYield`）の一部で、都市の産出の % が掛かる。
 - 建てた年は BtS の `getBuildingOriginalTime`。都市が征服・譲渡されても残るので、奪った古い図書館にも効く。数えるのは、今の持ち主がそのあとに入った時代。壊れて建て直すと 0 から。無償で与えられただけの建物（`FreeBuilding` の建物）には年がないので効かない。
 - 時代に入った年は `CvPlayer::m_paiEraYear`（全プレイヤーが記録する。`setCurrentEra` → `recordEraYears`）。技術で時代を飛ばしたら、飛ばした時代も同じ年で数える。セーブに保存（`CvPlayer` のブロックの `uiFlag=6`）。それより前のセーブは記録がないので、ロードした後に入った時代だけを数える。
 - 同じ年に建物と時代の両方があれば数えない（年の比較は「より後」）。
-- 時代が変わったときと、志向が変わったとき（`updateTraitDependents`）に、全都市の建物の商業を計算し直す。
-- AI: 建物の価値に、あと 2 つの時代（残りが少なければその数）を越えるものとして足す（`CvCityAI::AI_buildingEraCommerceValue`）。
-- 説明文: 志向は `TXT_KEY_TRAIT_BUILDING_ERA_COMMERCE`（「図書館（建てたあとに時代が進むごとに）: +2 研究」）、建物は `TXT_KEY_BUILDING_ERA_COMMERCE`（操作中のプレイヤーが志向を持っているときだけ）。
-- Python: `CvTraitInfo.getBuildingEraCommerceChange(iBuildingClass, iCommerce)`、`CyCity.getNumErasSinceBuilt(iBuilding)`
+- 時代が変わったときと、志向が変わったとき（`updateTraitDependents`）に、全都市の建物の商業と産出を計算し直す。
+- AI: 建物の価値に、あと 2 つの時代（残りが少なければその数）を越えるものとして足す（`CvCityAI::AI_buildingEraCommerceValue`・`AI_buildingEraYieldValue`）。
+- 説明文: 志向は `TXT_KEY_TRAIT_BUILDING_ERA_CHANGE`（「図書館（建てたあとに時代が進むごとに）: +2 研究」）、建物は `TXT_KEY_BUILDING_ERA_CHANGE`（操作中のプレイヤーが志向を持っているときだけ）。
+- Python: `CvTraitInfo.getBuildingEraCommerceChange(iBuildingClass, iCommerce)`・`getBuildingEraYieldChange(iBuildingClass, iYield)`、`CyCity.getNumErasSinceBuilt(iBuilding)`
 
 ## `TraitInfo/iWeLoveTheKingChance`、`SpecialistSlotChanges`
 
@@ -574,11 +574,11 @@
 ## `TraitInfo/CapitalBuildingEffects`（`CapitalBuildingEffect`）
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-25（ゲーム内は未確認）。首都以外の都市にある `BuildingClassType` の建造物 1 つごとに、首都が無償の専門家 `iFreeSpecialist`・幸福 `iHappiness`・衛生 `iHealth`（どれも 0 以上）を得る。コードは `CvMultipleMasters.cpp`。使う指導者（`civ-design`）: 尚真王。
+- 2026-12-25（ゲーム内は未確認）。首都以外の都市にある `BuildingClassType` の建造物 1 つごとに、首都が無償の専門家 `iFreeSpecialist`・幸福 `iHappiness`・衛生 `iHealth`（どれも 0 以上）と、産出 `YieldChanges`・商業 `CommerceChanges`（2026-12-27）を得る。コードは `CvMultipleMasters.cpp`。使う指導者（`civ-design`）: 尚真王。
 - 固有建造物も同じクラスとして数える。陳腐化した建造物と、首都の建造物は数えない（`CvPlayer::getBuildingClassCount`）。
-- 計算のたびに現在の首都を見るので、遷都すると新しい首都に移る。建造物の数が変わると、首都の市民の配置をやり直す（`CvPlayer::updateCapitalBuildingEffects`）。
+- 計算のたびに現在の首都を見るので、遷都すると新しい首都に移る。建造物の数が変わると、首都の産出と商業を数え直し、市民の配置をやり直す（`CvPlayer::updateCapitalBuildingEffects`）。産出は `CvCity::getTraitYield`、商業は `getTraitCommerceTimes100` の一部。
 - 建物クラスは志向のあとに読み込まれるので、`readPass3` で番号に変える。
-- AI: 首都以外の都市で、その建造物の価値に、専門家 16・幸福 8・衛生 4 ずつを足す（`CvCityAI::AI_capitalBuildingValue`）。
-- 説明文: `TXT_KEY_TRAIT_CAPITAL_BUILDING`・`_SPECIALIST`。都市の画面の内訳は `TXT_KEY_HAPPY_CAPITAL_BUILDINGS`・`TXT_KEY_MISC_GOOD_HEALTH_FROM_CAPITAL_BUILDINGS`
-- Python: `CvTraitInfo.getNumCapitalBuildingEffects()`・`getCapitalBuildingEffectClass(i)`・`getCapitalBuildingEffectSpecialist(i)`・`getCapitalBuildingEffectHappiness(i)`・`getCapitalBuildingEffectHealth(i)`
+- AI: 首都以外の都市で、その建造物の価値に、専門家 16・幸福 8・衛生 4・産出 6・商業 4 ずつを足す（`CvCityAI::AI_capitalBuildingValue`）。
+- 説明文: `TXT_KEY_TRAIT_CAPITAL_BUILDING`・`_SPECIALIST`。都市の画面の内訳は `TXT_KEY_HAPPY_CAPITAL_BUILDINGS`・`TXT_KEY_MISC_GOOD_HEALTH_FROM_CAPITAL_BUILDINGS`・`TXT_KEY_MISC_HELP_CAPITAL_BUILDING_COMMERCE`（産出は「志向」の行）
+- Python: `CvTraitInfo.getNumCapitalBuildingEffects()`・`getCapitalBuildingEffectClass(i)`・`getCapitalBuildingEffectSpecialist(i)`・`getCapitalBuildingEffectHappiness(i)`・`getCapitalBuildingEffectHealth(i)`・`getCapitalBuildingEffectYield(i, iYield)`・`getCapitalBuildingEffectCommerce(i, iCommerce)`
 - 検証: `TRAIT_TEST_CAPITAL_BUILDING`

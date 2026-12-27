@@ -3584,6 +3584,7 @@ int CvCityAI::AI_buildingValueThreshold(BuildingTypes eBuilding, int iFocusFlags
 						iTempValue += (kBuilding.getRiverPlotYieldChange(iI) * countNumRiverPlots() * 4);
 					}
 					iTempValue += AI_buildingFeatureYieldValue(eBuilding, (YieldTypes)iI);	// FeatureYieldChanges (added by Trait Workshop)
+					iTempValue += AI_buildingEraYieldValue(eBuilding, (YieldTypes)iI);	// BuildingEraChanges of the traits (added by Trait Workshop)
 					iTempValue += (kBuilding.getGlobalSeaPlotYieldChange(iI) * kOwner.countNumCoastalCities() * 8);
 					iTempValue += (kBuilding.getYieldChange(iI) * 6);
 					iTempValue += ((kBuilding.getYieldModifier(iI) * getBaseYieldRate((YieldTypes)iI)) / 10);

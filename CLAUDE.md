@@ -39,6 +39,7 @@ build.bat en         英語版 DLL を CvGameCoreDLL\Release_en\ にビルド（
 - コンパイラの上限に達しているファイル（`.def` を足す先を変える）:
   - `CyPlayerInterface1.cpp`・`CyPlayerInterface2.cpp`・`CyCityInterface1.cpp`（C1067）→ `CyPlayer` は `CyPlayerInterface3.cpp`、`CyCity` は `CyCityInterface2.cpp` に書く
   - `CyInfoInterface3.cpp`（C1204。同じファイルの別の関数に分けても出る）→ `CvTraitInfo` は `CyInfoInterface4.cpp` の `CyInfoPythonInterfaceTrait2` に書く
+  - `CyPlayer`・`CyCity` などに足す関数の本体は `CyTraitWorkshop.cpp` に書く（BtS の `Cy*.cpp` には書かない）
 - 新しい `.cpp` を追加したら Makefile の `OBJS` に 1 行足す（ワイルドカードは使っていない）
 - `Makefile` と `build.bat` は ASCII のみ・CRLF
 - `CYBERFRONT` と `FINAL_RELEASE` の定義は外さない（日本語版 exe に合わせた構成）。英語版は `build.bat en` で `CYBERFRONT` だけを外す。Python の英語版は `tools\make_english.py` が日本語版から生成する（詳細は `docs/build-env.md`）
@@ -119,7 +120,7 @@ Civ4 本体が MSVC 7.1 ランタイムなので、**新しい MSVC や Windows 
 
 - 新しい効果は、**志向などの Info に専用のタグを足す方式**で実装する
 - 志向のコードの置き場所: `CvTraitInfo` は `CvTraitInfo.cpp`、`CvPlayer` の志向の関数（`sumTraitValues`・`hasTraitFlag`・志向のタグの getter と効果）は `CvPlayerTraits.cpp`、志向の説明文の部品（`parseTrait〜`）は `CvGameTextMgrTrait.cpp`。ほかの Info と共有する XML 読み込みの関数は `CvInfosReadUtils.h`、説明文の関数は `CvGameTextMgrUtils.h` で宣言する（ファイル内だけで使う補助関数は `static`）
-- BtS のクラス（`CvCity`・`CvUnit`・`CvPlot`・`CvPlayer`・`CvTeam`・`CvGame`・`CvMap`・それぞれの AI・`CvGameTextMgr`・`CvInfos.h` の Info）に足す関数は、BtS のファイルに書かない（v3 から。ほかの Mod に組み込みやすくするため）。仕組みのあるものは機能ごとのファイル（`CvSpells.cpp`・`CvLendLease.cpp`・`CvExcommunication.cpp` など。複数のクラスの関数を入れてよい）、そのほかはクラスごとの `Cv<クラス>Tags.cpp`（`CvCityTags.cpp`・`CvUnitTags.cpp`・`CvInfoTags.cpp` など）に書く。各ファイルの中身は先頭のコメントにある。BtS のファイルに足すのは、呼び出しの行・メンバーの初期化・セーブの読み書きと、引数を変えた BtS の関数だけ。BtS のファイルの `static` の補助関数・変数をほかのファイルからも使うときは、クラスの `static` メンバーにするか、宣言を共有のヘッダー（`CvInfosReadUtils.h` など）に書く
+- BtS のクラス（`CvCity`・`CvUnit`・`CvPlot`・`CvPlayer`・`CvTeam`・`CvGame`・`CvMap`・それぞれの AI・`CvGameTextMgr`・`CvInfos.h` の Info）に足す関数は、BtS のファイルに書かない（v3 から。ほかの Mod に組み込みやすくするため）。仕組みのあるものは機能ごとのファイル（`CvSpells.cpp`・`CvLendLease.cpp`・`CvExcommunication.cpp` など。複数のクラスの関数を入れてよい）、そのほかはクラスごとの `Cv<クラス>Tags.cpp`（`CvCityTags.cpp`・`CvUnitTags.cpp`・`CvInfoTags.cpp` など。ウィジェット・ポップアップ・ネットのメッセージは `CvInterfaceTags.cpp`）に書く。各ファイルの中身は先頭のコメントにある。BtS のファイルに足すのは、呼び出しの行・メンバーの初期化・セーブの読み書きと、引数を変えた BtS の関数だけ。BtS のファイルの `static` の補助関数・変数をほかのファイルからも使うときは、クラスの `static` メンバーにするか、宣言を共有のヘッダー（`CvInfosReadUtils.h` など）に書く
 - BtS の関数の中（AI の評価・説明文・ルールの判定）に足すコードは、3 行ほどまでならそのまま書く。それより長いときは、関数にして上のファイル（AI なら機能ごとのファイルか `Cv<クラス>AITags.cpp`）に置き、BtS の関数には呼び出しの 1 行（`iValue += AI_〜();` など）だけを書く（v3 から）。BtS の途中の変数は引数で渡し、変えるものは参照で受け取る
 - **ダミー建物（全都市に無料で置く建物）で効果を代用しない**（建設候補に出る、未来の時代の開始で前提技術が与えられる、遷都に対応できない、イベントやスパイの対象になる）
 - 志向の効果のうち `CvPlayer::init()` で 1 回だけ適用されるもの（健康・幸福・商業・偉人率・労働者速度など）は、既存のセーブには反映されない。動作確認は新しいゲームで行う（ゲーム中に得た志向は `CvPlayer::processTrait` が足し引きする）

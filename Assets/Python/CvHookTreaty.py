@@ -49,28 +49,34 @@ def isTreatyZoneSet(iSide):
 	return iSide == TREATY_ZONE_WEST or iSide == TREATY_ZONE_EAST
 
 def isInTreatyZone(iSide, iX, pPlot):
-	"""The plot is in the half of the map on the side (TREATY_ZONE_WEST or _EAST) of the line at the x iX. On a map that
-	wraps east and west, each half has the line and half of the other columns: the column of the line (and the one on the
-	other side of the globe) belongs to both. On a map that does not wrap, the line splits the map where it is"""
+	"The plot is in the half of the map on the side of the line at the x iX (isTreatyZoneColumn)"
+	return isTreatyZoneColumn(iSide, iX, pPlot.getX())
+
+def isTreatyZoneColumn(iSide, iX, iPlotX):
+	"""The column of plots at the x iPlotX is in the half of the map on the side (TREATY_ZONE_WEST or _EAST) of the line at the
+	x iX. On a map that wraps east and west, each half has the line and half of the other columns: the column of the line (and
+	the one on the other side of the globe) belongs to both. On a map that does not wrap, the line splits the map where it is"""
 	if not isTreatyZoneSet(iSide):
 		return False
-	iWidth = CyMap().getGridWidth()
 	if CyMap().isWrapX():
-		iDX = (pPlot.getX() - iX) % iWidth
+		iWidth = CyMap().getGridWidth()
+		iDX = (iPlotX - iX) % iWidth
 		if iSide == TREATY_ZONE_EAST:
 			return iDX <= iWidth / 2
 		return iDX == 0 or iDX >= iWidth - iWidth / 2
 	if iSide == TREATY_ZONE_EAST:
-		return pPlot.getX() >= iX
-	return pPlot.getX() <= iX
+		return iPlotX >= iX
+	return iPlotX <= iX
 
 def countTreatyZoneLand(iSide, iX):
 	"The number of land plots in the half of the map"
+	kMap = CyMap()
 	iCount = 0
-	for i in range(CyMap().numPlots()):
-		pPlot = CyMap().plotByIndex(i)
-		if not pPlot.isWater() and isInTreatyZone(iSide, iX, pPlot):
-			iCount += 1
+	for iPlotX in range(kMap.getGridWidth()):
+		if isTreatyZoneColumn(iSide, iX, iPlotX):
+			for iPlotY in range(kMap.getGridHeight()):
+				if not kMap.plot(iPlotX, iPlotY).isWater():
+					iCount += 1
 	return iCount
 
 def treatyZoneSideName(iSide):
@@ -302,12 +308,19 @@ def applyTreatyTerms(pPlayer, pCity, iTerms, iGold, eBuilding):
 		CyInterface().addMessage(iLoopPlayer, True, gc.getEVENT_MESSAGE_TIME(), szText, "", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, None, gc.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"), pCity.getX(), pCity.getY(), True, True)
 	return True
 
+# The traits with treatyZoneTurn in PyOnBeginTurn, found once: the infos do not change while the game runs
+g_leTreatyZoneTraits = None
+
+def treatyZoneTraits():
+	global g_leTreatyZoneTraits
+	if g_leTreatyZoneTraits is None:
+		g_leTreatyZoneTraits = [eTrait for eTrait in range(gc.getNumTraitInfos()) if gc.getTraitInfo(eTrait).getPythonHookByTag('PyOnBeginTurn').find('treatyZoneTurn') >= 0]
+	return g_leTreatyZoneTraits
+
 def treatyZones():
 	"[(pPlayer, iSide, iX)] of the players alive whose trait with treatyZoneTurn in PyOnBeginTurn has its zone set"
 	lZones = []
-	for eTrait in range(gc.getNumTraitInfos()):
-		if gc.getTraitInfo(eTrait).getPythonHookByTag('PyOnBeginTurn').find('treatyZoneTurn') < 0:
-			continue
+	for eTrait in treatyZoneTraits():
 		for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
 			pPlayer = gc.getPlayer(iPlayer)
 			if pPlayer.isAlive() and pPlayer.hasTrait(eTrait):
@@ -330,13 +343,20 @@ def updateTreatyZonePlots():
 	for (pPlayer, iSide, iX) in lZones:
 		lColors.append(gc.getColorInfo(gc.getPlayerColorInfo(pPlayer.getPlayerColor()).getColorTypePrimary()).getType())
 	iActiveTeam = CyGame().getActiveTeam()
-	for i in range(CyMap().numPlots()):
-		pPlot = CyMap().plotByIndex(i)
-		if pPlot.isWater() or not pPlot.isRevealed(iActiveTeam, False):
-			continue
+	kMap = CyMap()
+	kEngine = CyEngine()
+	for iPlotX in range(kMap.getGridWidth()):
+		# The zones are whole columns: the first zone of the column colors it
+		szColor = None
 		for iZone in range(len(lZones)):
 			(pPlayer, iSide, iX) = lZones[iZone]
-			if isInTreatyZone(iSide, iX, pPlot):
-				CyEngine().addColoredPlotAlt(pPlot.getX(), pPlot.getY(), PlotStyles.PLOT_STYLE_BOX_FILL, PlotLandscapeLayers.PLOT_LANDSCAPE_LAYER_BASE, lColors[iZone], TREATY_ZONE_PLOT_ALPHA)
+			if isTreatyZoneColumn(iSide, iX, iPlotX):
+				szColor = lColors[iZone]
 				break
+		if szColor is None:
+			continue
+		for iPlotY in range(kMap.getGridHeight()):
+			pPlot = kMap.plot(iPlotX, iPlotY)
+			if not pPlot.isWater() and pPlot.isRevealed(iActiveTeam, False):
+				kEngine.addColoredPlotAlt(iPlotX, iPlotY, PlotStyles.PLOT_STYLE_BOX_FILL, PlotLandscapeLayers.PLOT_LANDSCAPE_LAYER_BASE, szColor, TREATY_ZONE_PLOT_ALPHA)
 	return False

@@ -21,6 +21,7 @@
 #include "CvDeal.h"
 #include "CvGameCoreUtils.h"
 #include "CvGameTextMgr.h"
+#include "CvGameTextMgrUtils.h"
 #include "CvInfos.h"
 #include "CvDiploParameters.h"
 #include "CvDLLInterfaceIFaceBase.h"
@@ -328,7 +329,7 @@ bool CvPlayer::isHireWarCity(const CvHireWar& kHireWar, const CvCity* pCity) con
 		return false;
 	}
 
-	return (!GC.getTraitInfo(kHireWar.eTrait).isHireWarCoastalOnly() || pCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()));
+	return pCity->isCityConditionMet(GC.getTraitInfo(kHireWar.eTrait).getHireWarCityCondition());
 }
 
 // If this player has just taken the city for a player that hired it (CvPlayerAI::AI_conquerCity)
@@ -685,7 +686,7 @@ void CvPlayerAI::AI_doHireWarDiplo(PlayerTypes ePlayer)
 			{
 				for (pLoopCity = GET_PLAYER((PlayerTypes)iJ).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER((PlayerTypes)iJ).nextCity(&iLoop))
 				{
-					if (pLoopCity->isRevealed(getTeam(), false) && (!GC.getTraitInfo(eTrait).isHireWarCoastalOnly() || pLoopCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN())))
+					if (pLoopCity->isRevealed(getTeam(), false) && pLoopCity->isCityConditionMet(GC.getTraitInfo(eTrait).getHireWarCityCondition()))
 					{
 						iCities++;
 					}
@@ -804,17 +805,18 @@ void CvGameTextMgr::setNonAggressionHelp(CvWStringBuffer& szBuffer, TeamTypes eT
 	}
 }
 
-// "the first 1 coastal city that ..." for the texts of HireWar. iCities: -1 for all
+// "the first 1 city it takes (only: Coastal Cities)" for the texts of HireWar. iCities: -1 for all
 CvWString CvGameTextMgr::getHireWarCitiesText(TraitTypes eTrait, int iCities) const
 {
-	bool bCoastal = GC.getTraitInfo(eTrait).isHireWarCoastalOnly();
+	const CityCondition& kCondition = GC.getTraitInfo(eTrait).getHireWarCityCondition();
+	CvWString szCities = ((iCities < 0) ? gDLL->getText("TXT_KEY_HIRE_WAR_ALL_CITIES") : gDLL->getText("TXT_KEY_HIRE_WAR_CITIES", iCities));
 
-	if (iCities < 0)
+	if (!kCondition.isEmpty())
 	{
-		return gDLL->getText(bCoastal ? "TXT_KEY_HIRE_WAR_ALL_COASTAL_CITIES" : "TXT_KEY_HIRE_WAR_ALL_CITIES");
+		szCities += gDLL->getText("TXT_KEY_HIRE_WAR_CITIES_CONDITION", getCityConditionNames(kCondition).GetCString());
 	}
 
-	return gDLL->getText(bCoastal ? "TXT_KEY_HIRE_WAR_COASTAL_CITIES" : "TXT_KEY_HIRE_WAR_CITIES", iCities);
+	return szCities;
 }
 
 // The trade screen, the war that eHired declares on eTarget for ePlayer: what it costs (as CvPlayerAI::AI_considerOffer counts it) and

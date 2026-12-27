@@ -4,6 +4,8 @@
 // against a player (CvPlayer::excommunicate, CvPlayer::startCrusade), the excommunication and its effects (unhappiness,
 // the ban on trade, the attitude) wear off over the turns, and the crusaders have a promotion and traits while the crusade
 // lasts. Python can excommunicate, lift an excommunication and start a crusade without a vote (CyPlayer).
+//
+// At the end: the parts of the votes of CvGame, of handleDiploEvent and of CvTeam::canChangeWarPeace.
 
 #include "CvGameCoreDLL.h"
 #include "CvGlobals.h"
@@ -867,4 +869,153 @@ PlayerVoteTypes CvPlayerAI::AI_excommunicationVote(const VoteSelectionSubData& k
 	}
 
 	return NO_PLAYER_VOTE;
+}
+
+// Excommunication of the traits of ePlayer (added by Trait Workshop): the human player ePlayer remembers the demand of this AI
+// player for tribute, help (maps, technologies, resources), its religion, its civic, joining its war or stopping trade
+// (accepted or refused) as MEMORY_MADE_DEMAND, which BtS records only for AI players. It lowers the attitude of ePlayer
+// toward this player (CvPlayer::canExcommunicate). The other memories (war, razed cities, nukes, spies...) are recorded
+// by BtS for human players too
+void CvPlayer::rememberDemand(PlayerTypes ePlayer, DiploEventTypes eDiploEvent)
+{
+	if (GET_PLAYER(ePlayer).getExcommunicationAttitude() != NO_ATTITUDE)
+	{
+		switch (eDiploEvent)
+		{
+		case DIPLOEVENT_GIVE_HELP:
+		case DIPLOEVENT_REFUSED_HELP:
+		case DIPLOEVENT_JOIN_WAR:
+		case DIPLOEVENT_NO_JOIN_WAR:
+		case DIPLOEVENT_STOP_TRADING:
+		case DIPLOEVENT_NO_STOP_TRADING:
+		case DIPLOEVENT_ACCEPT_DEMAND:
+		case DIPLOEVENT_REJECTED_DEMAND:
+		case DIPLOEVENT_CONVERT:
+		case DIPLOEVENT_NO_CONVERT:
+		case DIPLOEVENT_REVOLUTION:
+		case DIPLOEVENT_NO_REVOLUTION:
+			GET_PLAYER(ePlayer).AI_changeMemoryCount(getID(), MEMORY_MADE_DEMAND, 1);
+			break;
+		default:
+			break;
+		}
+	}
+}
+
+// Crusade/bNoPeace (added by Trait Workshop): a crusader and its heathen at war cannot make peace during the crusade. This also
+// ends the diplomacy between them (CvPlayer::canContact)
+bool CvTeam::isCrusadePeaceBanned(TeamTypes eTeam) const
+{
+	if (isAtWar(eTeam))
+	{
+		for (int iPlayer1 = 0; iPlayer1 < MAX_CIV_PLAYERS; ++iPlayer1)
+		{
+			if (GET_PLAYER((PlayerTypes)iPlayer1).getTeam() != getID() && GET_PLAYER((PlayerTypes)iPlayer1).getTeam() != eTeam)
+			{
+				continue;
+			}
+
+			for (int iPlayer2 = 0; iPlayer2 < MAX_CIV_PLAYERS; ++iPlayer2)
+			{
+				TeamTypes eOtherTeam = (GET_PLAYER((PlayerTypes)iPlayer1).getTeam() == getID()) ? eTeam : getID();
+				if (GET_PLAYER((PlayerTypes)iPlayer2).getTeam() == eOtherTeam && GET_PLAYER((PlayerTypes)iPlayer1).isCrusadeNoPeace((PlayerTypes)iPlayer2))
+				{
+					return true;
+				}
+			}
+		}
+	}
+
+	return false;
+}
+
+// Excommunication (added by Trait Workshop): against a full member of another team than the secretary general's, that a player
+// of that team can excommunicate
+bool CvGame::isValidReligiousVote(VoteSourceTypes eVoteSource, const VoteSelectionSubData& kData) const
+{
+	if (GC.getVoteInfo(kData.eVote).isExcommunicate())
+	{
+		if (NO_PLAYER == kData.ePlayer || !GET_PLAYER(kData.ePlayer).isFullMember(eVoteSource))
+		{
+			return false;
+		}
+
+		return (getExcommunicationJudge(eVoteSource, kData.ePlayer) != NO_PLAYER);
+	}
+
+	// Crusade (added by Trait Workshop): against a heathen. Not a full member, not a vassal, its state religion is not the religion
+	// of the vote source (no state religion: only with Crusade/bNoStateReligion), no crusade against it yet nor recently (Crusade/iCooldownTurns), and a full
+	// member of another team has met it and is at war with it or can declare war on it (not the secretary general with
+	// Crusade/bSecretaryGeneralNoWar)
+	if (GC.getVoteInfo(kData.eVote).isCrusade())
+	{
+		ReligionTypes eReligion = getVoteSourceReligion(eVoteSource);
+
+		if (NO_PLAYER == kData.ePlayer || NO_RELIGION == eReligion)
+		{
+			return false;
+		}
+
+		CvPlayer& kHeathen = GET_PLAYER(kData.ePlayer);
+		if (kHeathen.isFullMember(eVoteSource) || GET_TEAM(kHeathen.getTeam()).isAVassal() || kHeathen.getCrusadeVote() != NO_VOTE || kHeathen.getCrusadeCooldown() > 0)
+		{
+			return false;
+		}
+
+		if (kHeathen.getStateReligion() == eReligion || (kHeathen.getStateReligion() == NO_RELIGION && !GC.getVoteInfo(kData.eVote).isCrusadeNoStateReligion()))
+		{
+			return false;
+		}
+
+		// Crusade/bSecretaryGeneralNoWar: another full member than the team of the secretary general
+		TeamTypes eNoWarTeam = GC.getVoteInfo(kData.eVote).isCrusadeSecretaryGeneralNoWar() ? getSecretaryGeneral(eVoteSource) : NO_TEAM;
+
+		for (int iTeam = 0; iTeam < MAX_CIV_TEAMS; ++iTeam)
+		{
+			CvTeam& kLoopTeam = GET_TEAM((TeamTypes)iTeam);
+			if (iTeam != kHeathen.getTeam() && iTeam != eNoWarTeam && kLoopTeam.isAlive() && kLoopTeam.isFullMember(eVoteSource) && kLoopTeam.isHasMet(kHeathen.getTeam()))
+			{
+				if (kLoopTeam.isAtWar(kHeathen.getTeam()) || kLoopTeam.canDeclareWar(kHeathen.getTeam()))
+				{
+					return true;
+				}
+			}
+		}
+
+		return false;
+	}
+
+	return false;
+}
+
+// Excommunication (added by Trait Workshop): one option for each player that can be excommunicated
+void CvGame::addReligiousVoteOptions(VoteSourceTypes eVoteSource, VoteSelectionSubData& kData, VoteSelectionData* pData)
+{
+	if (GC.getVoteInfo(kData.eVote).isExcommunicate())
+	{
+		for (int iPlayer1 = 0; iPlayer1 < MAX_CIV_PLAYERS; ++iPlayer1)
+		{
+			kData.ePlayer = (PlayerTypes)iPlayer1;
+
+			if (isValidVoteSelection(eVoteSource, kData))
+			{
+				kData.szText = gDLL->getText("TXT_KEY_POPUP_ELECTION_EXCOMMUNICATE", GET_PLAYER(kData.ePlayer).getNameKey(), GET_PLAYER(kData.ePlayer).getCivilizationShortDescriptionKey(), getVoteRequired(kData.eVote, eVoteSource), countPossibleVote(kData.eVote, eVoteSource));
+				pData->aVoteOptions.push_back(kData);
+			}
+		}
+	}
+	// Crusade (added by Trait Workshop): one option for each heathen
+	else if (GC.getVoteInfo(kData.eVote).isCrusade())
+	{
+		for (int iPlayer1 = 0; iPlayer1 < MAX_CIV_PLAYERS; ++iPlayer1)
+		{
+			kData.ePlayer = (PlayerTypes)iPlayer1;
+
+			if (isValidVoteSelection(eVoteSource, kData))
+			{
+				kData.szText = gDLL->getText("TXT_KEY_POPUP_ELECTION_CRUSADE", GET_PLAYER(kData.ePlayer).getCivilizationShortDescriptionKey(), getVoteRequired(kData.eVote, eVoteSource), countPossibleVote(kData.eVote, eVoteSource));
+				pData->aVoteOptions.push_back(kData);
+			}
+		}
+	}
 }

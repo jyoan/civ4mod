@@ -13,11 +13,12 @@
 - 説明文 `TXT_KEY_TRAIT_HAPPINESS_PER_RELIGION`・`TXT_KEY_TRAIT_COMMERCE_PER_RELIGION`（「都市の宗教1つにつき+1[文化]」）。
 - Python は `CyPlayer` / `CvTraitInfo` の同名の関数
 
-## `TraitInfo/Religion/CommercePercents`、`Religion/iExperience`、`Religion/iGreatPeopleRate`
+## `TraitInfo/Religion/CommercePercents`、`Religion/YieldPercents`、`Religion/iExperience`、`Religion/iGreatPeopleRate`
 
 - ファイル: `CIV4TraitInfos.xml`
 - 都市にある宗教 1 つにつき、その都市の値を足す（2026-11-28。インド）:
   - `Religion/CommercePercents`: 商業 %（`<iCommerce>` は金・研究・文化・諜報の順。`CvCity::getTotalCommerceRateModifier`）
+  - `Religion/YieldPercents`: 産出 %（`<iYield>` は食料・生産・商業の順。2026-12-27。`CvCity::getCityEffectYieldModifier` に入るので、内訳は「志向」の行）
   - `Religion/iExperience`: その都市で作ったユニットの経験値（`CvCity::getProductionExperience`。徴兵は BtS どおり半分）
   - `Religion/iGreatPeopleRate`: 偉人率 %（`CvCity::getTotalGreatPeopleRateModifier`）
 - その都度数えるので、宗教が広まる・消えるとすぐに変わる。志向の値の合計（`CvPlayer` の同名の関数）。

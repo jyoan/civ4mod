@@ -700,6 +700,10 @@
 					<iYield>0</iYield>
 					<iYield>0</iYield>
 				</Yields>
+				<YieldPercents>
+					<iYield>0</iYield>
+					<iYield>5</iYield>
+				</YieldPercents>
 				<iExperience>1</iExperience>
 				<iGreatPeopleRate>10</iGreatPeopleRate>
 			</Religion>
@@ -1411,6 +1415,8 @@
 			<StartBias>
 				<SeaStart>
 					<ShipUnitClass>UNITCLASS_GALLEON</ShipUnitClass>
+					<iMinLandDistance>3</iMinLandDistance>
+					<iMaxLandDistance>6</iMaxLandDistance>
 				</SeaStart>
 			</StartBias>
 		</TraitInfo>
@@ -1498,6 +1504,7 @@
 			<ShortDescription>TXT_KEY_TRAIT_TEST_OVERLORD_SHORT</ShortDescription>
 			<FoundingOverlord>
 				<CivilizationType>CIVILIZATION_TEST_AI</CivilizationType>
+				<iMinAreaPlots>30</iMinAreaPlots>
 			</FoundingOverlord>
 			<iTributeDemandTurns>5</iTributeDemandTurns>
 		</TraitInfo>
@@ -2651,23 +2658,27 @@
 			<Type>TRAIT_TEST_BUILDING_ERA</Type>
 			<Description>TXT_KEY_TRAIT_TEST_BUILDING_ERA</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TEST_BUILDING_ERA_SHORT</ShortDescription>
-			<BuildingEraCommerceChanges>
-				<BuildingEraCommerceChange>
+			<BuildingEraChanges>
+				<BuildingEraChange>
 					<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
+					<YieldChanges>
+						<iYield>0</iYield>
+						<iYield>2</iYield>
+					</YieldChanges>
 					<CommerceChanges>
 						<iCommerce>0</iCommerce>
 						<iCommerce>3</iCommerce>
 					</CommerceChanges>
-				</BuildingEraCommerceChange>
-				<BuildingEraCommerceChange>
+				</BuildingEraChange>
+				<BuildingEraChange>
 					<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 					<CommerceChanges>
 						<iCommerce>5</iCommerce>
 						<iCommerce>0</iCommerce>
 						<iCommerce>7</iCommerce>
 					</CommerceChanges>
-				</BuildingEraCommerceChange>
-			</BuildingEraCommerceChanges>
+				</BuildingEraChange>
+			</BuildingEraChanges>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_TEST_LAST_STAND</Type>
@@ -2867,6 +2878,10 @@
 					<iYield>7</iYield>
 					<iYield>11</iYield>
 				</YieldModifiers>
+				<CommerceModifiers>
+					<iCommerce>0</iCommerce>
+					<iCommerce>3</iCommerce>
+				</CommerceModifiers>
 			</TimeZones>
 			<Actions>
 				<Action>
@@ -3107,10 +3122,14 @@
 			<ShortDescription>TXT_KEY_TRAIT_TEST_AIRLIFT_SHORT</ShortDescription>
 			<BuildingEffects>
 				<iAirlift>1</iAirlift>
-				<iAirliftRange>10</iAirliftRange>
-				<bAirliftCoastalOnly>1</bAirliftCoastalOnly>
-				<bAirliftNoOcean>1</bAirliftNoOcean>
-				<AirliftOceanTech>TECH_ASTRONOMY</AirliftOceanTech>
+				<Airlift>
+					<iRange>10</iRange>
+					<CityCondition>
+						<bCoastal>1</bCoastal>
+					</CityCondition>
+					<bNoOcean>1</bNoOcean>
+					<OceanTech>TECH_ASTRONOMY</OceanTech>
+				</Airlift>
 			</BuildingEffects>
 		</TraitInfo>
 		<TraitInfo>
@@ -3404,6 +3423,15 @@
 					<iFreeSpecialist>1</iFreeSpecialist>
 					<iHappiness>1</iHappiness>
 					<iHealth>2</iHealth>
+					<YieldChanges>
+						<iYield>0</iYield>
+						<iYield>2</iYield>
+					</YieldChanges>
+					<CommerceChanges>
+						<iCommerce>0</iCommerce>
+						<iCommerce>0</iCommerce>
+						<iCommerce>3</iCommerce>
+					</CommerceChanges>
 				</CapitalBuildingEffect>
 			</CapitalBuildingEffects>
 		</TraitInfo>

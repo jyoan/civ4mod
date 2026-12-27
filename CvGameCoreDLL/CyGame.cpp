@@ -223,11 +223,6 @@ int CyGame::getImprovementUpgradeTime(int /*ImprovementTypes*/ eImprovement)
 	return m_pGame ? m_pGame->getImprovementUpgradeTime((ImprovementTypes) eImprovement) : -1;
 }
 
-int CyGame::getImprovementTransformTurns(int /*ImprovementTypes*/ eImprovement)
-{
-	return m_pGame ? m_pGame->getImprovementTransformTurns((ImprovementTypes) eImprovement) : -1;
-}
-
 bool CyGame::canTrainNukes()
 {
 	return m_pGame ? m_pGame->canTrainNukes() : false;
@@ -552,28 +547,6 @@ void CyGame::setAIAutoPlay(int iNewValue)
 		m_pGame->setAIAutoPlay(iNewValue);
 }
 
-bool CyGame::isObserveMode() const
-{
-	return m_pGame ? m_pGame->isObserveMode() : false;
-}
-
-void CyGame::startObserveMode()
-{
-	if (m_pGame)
-		m_pGame->startObserveMode();
-}
-
-bool CyGame::isObserveContinuous() const
-{
-	return m_pGame ? m_pGame->isObserveContinuous() : false;
-}
-
-void CyGame::setObserveContinuous(bool bNewValue)
-{
-	if (m_pGame)
-		m_pGame->setObserveContinuous(bNewValue);
-}
-
 bool CyGame::isScoreDirty() const
 {
 	return m_pGame ? m_pGame->isScoreDirty() : false;
@@ -827,15 +800,6 @@ bool CyGame::isForceCivicOption(int /*CivicOptionTypes*/ eCivicOption)
 	return m_pGame ? m_pGame->isForceCivicOption((CivicOptionTypes)eCivicOption) : false;
 }
 
-// Added by Trait Workshop: forces the civic as a passed resolution does (count > 0), for scenarios and tests
-void CyGame::changeForceCivicCount(int /*CivicTypes*/ eIndex, int iChange)
-{
-	if (m_pGame != NULL && eIndex >= 0 && eIndex < GC.getNumCivicInfos() && m_pGame->getForceCivicCount((CivicTypes)eIndex) + iChange >= 0)
-	{
-		m_pGame->changeForceCivicCount((CivicTypes)eIndex, iChange);
-	}
-}
-
 int CyGame::getVoteOutcome(int /*VoteTypes*/ eIndex) 
 {
 	return m_pGame ? m_pGame->getVoteOutcome((VoteTypes) eIndex) : NO_PLAYER_VOTE;
@@ -934,69 +898,6 @@ void CyGame::clearHolyCity(int /*ReligionTypes*/ eIndex)
 CyCity* CyGame::getHeadquarters(int /*CorporationTypes*/ eIndex)
 {
 	return m_pGame ? new CyCity(m_pGame->getHeadquarters((CorporationTypes) eIndex)) : NULL;
-}
-
-bool CyGame::isCorporationInGame(int /*CorporationTypes*/ eCorporation)
-{
-	if (m_pGame == NULL || eCorporation < 0 || eCorporation >= GC.getNumCorporationInfos())
-	{
-		return false;
-	}
-	return m_pGame->isCorporationInGame((CorporationTypes)eCorporation);
-}
-
-// The laws, Law of the votes (added by Trait Workshop, CvLaws.cpp). isVotePassed says whether a law is in force
-bool CyGame::isLaw(int /*VoteTypes*/ eVote) const
-{
-	return (eVote >= 0 && eVote < GC.getNumVoteInfos() && GC.getVoteInfo((VoteTypes)eVote).isLaw());
-}
-
-std::wstring CyGame::getLawHelp(int /*VoteTypes*/ eVote) const
-{
-	CvWStringBuffer szBuffer;
-
-	if (isLaw(eVote))
-	{
-		GAMETEXT.setLawHelp(szBuffer, (VoteTypes)eVote);
-	}
-	return szBuffer.getCString();
-}
-
-bool CyGame::isFreeSeas() const
-{
-	return m_pGame ? m_pGame->isFreeSeas() : false;
-}
-
-bool CyGame::isNoNewWars() const
-{
-	return m_pGame ? m_pGame->isNoNewWars() : false;
-}
-
-bool CyGame::isNoNewVassals() const
-{
-	return m_pGame ? m_pGame->isNoNewVassals() : false;
-}
-
-bool CyGame::isNoSpyMissions() const
-{
-	return m_pGame ? m_pGame->isNoSpyMissions() : false;
-}
-
-bool CyGame::isNoHiddenNationality() const
-{
-	return m_pGame ? m_pGame->isNoHiddenNationality() : false;
-}
-
-// Somebody has the building or can have its PrereqOrTraits (added by Trait Workshop)
-bool CyGame::isBuildingInGame(int /*BuildingTypes*/ eBuilding) const
-{
-	return (m_pGame != NULL && eBuilding >= 0 && eBuilding < GC.getNumBuildingInfos() && m_pGame->isBuildingInGame((BuildingTypes)eBuilding));
-}
-
-// A building of the vote source can appear in this game (added by Trait Workshop)
-bool CyGame::isVoteSourceInGame(int /*VoteSourceTypes*/ eVoteSource) const
-{
-	return (m_pGame != NULL && eVoteSource >= 0 && eVoteSource < GC.getNumVoteSourceInfos() && m_pGame->isVoteSourceInGame((VoteSourceTypes)eVoteSource));
 }
 
 void CyGame::setHeadquarters(int /*CorporationTypes*/ eIndex, CyCity* pNewValue, bool bAnnounce)
