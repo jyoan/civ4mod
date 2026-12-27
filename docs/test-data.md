@@ -231,7 +231,7 @@
 - 都市を占領すると通常の半分の黄金期（`PyOnCityAcquired` の `startGoldenAge(pPlayer, 50)`。蛮族の都市でも起きる）、最後の都市を占領した文明が滅亡すると通常の黄金期（`PyOnPlayerEliminated`）。どちらもイベントログに「[検証] フック名: 都市名か文明名, golden age turns N」。
 - 2026-11-26 の分（`GreatPeopleHurry`）: 偉人バーのクリックで足りない偉人ポイントを 1 ポイントあたり 3 ゴールドで購入し、その場で偉大な芸術家が生まれる（`iGoldPerPoint` 3・`UnitClassType` `UNITCLASS_ARTIST`）。種類を指定しない版は `TRAIT_TEST_AI`。
 - 2026-11-26 の分（`bClaimLastReligion`）: 他の文明が最後から 2 番目の宗教を創始すると、最後の宗教の技術を得て創始する。創始すると聖地に大預言者を出し、イベントログに「[検証] PyOnLastReligionClaimed: 都市名, 宗教名」（`PyOnLastReligionClaimed`）。
-- 2026-11-28 の分（インド・ザラ・ヤコブ・スレイマンの案）: 都市の宗教 1 つにつき研究 +5%（`Religion/CommercePercents`）・その都市で作ったユニットの経験値 +1（`Religion/iExperience`）・偉人率 +10%（`Religion/iGreatPeopleRate`）、僧院なしで宣教師を作れる（`SpecialBuildingNotRequireds`）、ほかの文明が宗教を創始すると首都に広まる（`bOtherReligionsToCapital`）、他国の文化による不満なし（`bNoForeignCultureAnger`）。ほかの文明が宗教を創始すると、イベントログに「[検証] PyOnOtherReligionFounded: 聖地の都市名, 宗教名, 創始した文明」（`PyOnOtherReligionFounded`）。
+- 2026-11-28 の分（インド・ザラ・ヤコブ・スレイマンの案）: 都市の宗教 1 つにつき研究 +5%（`Religion/CommercePercents`）・生産 +5%（`Religion/YieldPercents`。2026-12-27。内訳の「志向」）・その都市で作ったユニットの経験値 +1（`Religion/iExperience`）・偉人率 +10%（`Religion/iGreatPeopleRate`）、僧院なしで宣教師を作れる（`SpecialBuildingNotRequireds`）、ほかの文明が宗教を創始すると首都に広まる（`bOtherReligionsToCapital`）、他国の文化による不満なし（`bNoForeignCultureAnger`）。ほかの文明が宗教を創始すると、イベントログに「[検証] PyOnOtherReligionFounded: 聖地の都市名, 宗教名, 創始した文明」（`PyOnOtherReligionFounded`）。
 - 2026-11-28 の分（エチオピア・クメール・ヴィクトリア・ルイ14世の案）: 都市圏の丘陵 1 つにつき宗教建築の生産 +10%、森 1 つにつき世界遺産の生産 +5%（`CityPlotBuildingProductionModifiers`。自国の領土で、都市のタイルは数えない）。世界遺産を生産で建てると、その都市に遺産の偉人ポイント 10 ターン分（`iWonderGreatPeopleTurns`）と、生産コストの 50% の文化（`iWonderProductionCulturePercent`）。企業の `PrereqOrTraits` は穀物製粉所（`CORPORATION_1`）で確かめたが、既存の Info なので 2026-11-29 に外した（今は civ-design の東インド会社だけが使う）。
 - 2026-11-28 の分（クメールの案）: 自国の領土の森が毎ターン 5% でジャングルになる（`FeatureEffects/Conversions`。ジャングルを置ける草原だけ）。
 - 確かめ方: 中世の時代で始めると、古代と古典時代の技術の宗教 5 つは 5 ターン経過後にまとめて創始され（`CvGame::doHolyCity`）、キリスト教（神学 500）とイスラム教（神授王権 1200）が残る。自分では両方を研究しない。
@@ -274,7 +274,7 @@
 
 ## `TRAIT_TEST_SEA`（検証用志向（海））
 
-- 海で開始し、初期ユニットがガレオン船に乗っている（`StartBias/SeaStart` の `ShipUnitClass` `UNITCLASS_GALLEON`）。
+- 海で開始し、初期ユニットがガレオン船に乗っている（`StartBias/SeaStart` の `ShipUnitClass` `UNITCLASS_GALLEON`）。陸から 3〜6 タイル（`iMinLandDistance`・`iMaxLandDistance`）の外洋で始まる。
 - 検証用指導者（海）の志向。
 - 探検の報酬（`ExplorationRewards`。2026-12-10）: ターン中に明らかにした水タイル 1 枚につき研究 +1、2 枚につき諜報 +1、4 枚につき文化 +1。最初の都市の前の報酬が失われないことの確認用。
 - ほかの文明と接触する前の諜報が貯まる（`bStockEspionageBeforeContact`。2026-12-10）。ほかの検証用指導者では、BtS と同じく失われる。
@@ -349,7 +349,7 @@
 ## `TRAIT_TEST_OVERLORD`（検証用志向（宗主国））・`LEADER_TEST_COLONY`（検証用指導者（植民地））
 
 - 複製元: 検証用志向（属国）・検証用指導者（属国）（2026-11-28）
-- 最初の都市を建てると、検証用 AI 文明が遠く（できれば別の大陸）に参加し、その属国になる（`FoundingOverlord` の `CivilizationType` に `CIVILIZATION_TEST_AI`。`HandicapType` は省略でゲームの難易度）。
+- 最初の都市を建てると、検証用 AI 文明が遠く（できれば別の大陸）に参加し、その属国になる（`FoundingOverlord` の `CivilizationType` に `CIVILIZATION_TEST_AI`。`HandicapType` は省略でゲームの難易度）。`iMinAreaPlots` 30: 陸のタイルが 30 以上ある別の大陸を優先する。
 - 黄金期の % は省略（100・200・300）。
 - `iTributeDemandTurns` 5（標準の速度で 5 ターンに 1 回まで）。
 - 指導者は `CIVILIZATION_TEST` の指導者に入れてある
@@ -752,8 +752,8 @@
 
 ## `TRAIT_TEST_BUILDING_ERA`（検証用志向（建造物と時代））・`CIVIC_TEST_BUILDING_ERA`（検証用社会制度（建造物と時代））
 
-- 2026-12-24（複製元なし / 検証用社会制度（無償の市民））。志向の `BuildingEraCommerceChanges` の確認用。社会制度は労働の区分で、`TRAIT_TEST` か `TRAIT_TEST_AI` があれば採用でき、採用している間だけこの志向を持つ。
-- 建ててから時代が進むごとに、図書館 研究 +3、宮殿 金銭 +5・文化 +7。
+- 2026-12-24（複製元なし / 検証用社会制度（無償の市民））。志向の `BuildingEraChanges` の確認用。社会制度は労働の区分で、`TRAIT_TEST` か `TRAIT_TEST_AI` があれば採用でき、採用している間だけこの志向を持つ。
+- 建ててから時代が進むごとに、図書館 生産 +2・研究 +3、宮殿 金銭 +5・文化 +7。
 - 確認:
   - 古代に始めて首都を建て、この社会制度を採用する。古代のうちは宮殿の値は変わらない。古典に入ると、都市画面の宮殿の値が金銭 +5・文化 +7 増え、中世で金銭 +10・文化 +14 になる。
   - 古典に建てた図書館は、古典の間は 0、中世で研究 +3、ルネサンスで +6。中世に建てた図書館は、ルネサンスで +3。
@@ -783,7 +783,7 @@
 
 - 検証用社会制度 `CIVIC_TEST_HIRE_WAR` は、動作確認の後に削除した（2026-12-26）。志向は残すので、下の社会制度を使う手順は、同じように `FreeTraits` で志向を与える社会制度を作れば再現できる。
 - 2026-12-24（複製元なし / 検証用社会制度（建造物と時代））。志向の `HireWar` の確認用。社会制度は宗教の区分で、採用の条件は上と同じ。
-- 値: `bIgnoreAttitude` 1、`iPriceModifier` -90、`iMaxCities` 2、`iGarrison` 3、`iTurns` 25、`bTotalWar` 1。`bCoastalOnly` は付けないので、内陸の都市も受け取る。
+- 値: `bIgnoreAttitude` 1、`iPriceModifier` -90、`iMaxCities` 2、`iGarrison` 3、`iTurns` 25、`bTotalWar` 1。`CityCondition` は付けないので、内陸の都市も受け取る（条件付きは `civ-design` のエンリコ・ダンドロ）。
 - 確認:
   - 態度が激怒・不満の AI との取引の画面でも、宣戦布告の相手が選べる（戦力が足りない・戦争の計画があるときは赤い字で断る）。項目のマウスオーバーに「値段の目安: N」と「相手から最初に奪った都市 2 つが、こちらのものになる」。N の金を出すと受ける。
   - 雇った相手の指導者名のマウスオーバーに「契約（〜との戦争）: 最初に奪った都市 2 つが、こちらのものになる」。
@@ -822,7 +822,7 @@
 ## `TRAIT_TEST_TIME_ZONES`（検証用志向（時間帯））・`CIVIC_TEST_TIME_ZONES`（検証用社会制度（時間帯））
 
 - 2026-12-24（複製元なし / 検証用社会制度（最遠の航海））。`TimeZones`、志向の出来事 `OnTimeZones`、`If/iTimeZones` の確認用。社会制度は労働の区分で、採用の条件は上と同じ。
-- 値: `iNumZones` 6、時間帯 1 つにつき首都の生産 +7%・商業 +11%。過去最多になるたびに研究 +3、2 つで資金 +13、6 つで黄金時代。`PyOnTimeZones` はイベントログに「前の記録 -> 今の記録」を出す。
+- 値: `iNumZones` 6、時間帯 1 つにつき首都の生産 +7%・商業 +11%、研究 +3%（`CommerceModifiers`。2026-12-27。研究の内訳の、この志向の名前の行に出る）。過去最多になるたびに研究 +3、2 つで資金 +13、6 つで黄金時代。`PyOnTimeZones` はイベントログに「前の記録 -> 今の記録」を出す。
 - 確認（説明文）: 志向の説明に「地図を東西に6の時間帯に分ける（今、自分の都市がある時間帯は1）」「+7%[生産], +11%[商業]（首都で、自分の都市がある時間帯1つにつき）」。文明選択の画面とメニューのペディアでは「今」の部分が出ない。
 - 確認（縞模様）: 開拓者を選ぶと、探索済みのタイルに 6 本の縞が出る。自分の都市がある縞は緑、ない縞は黄で、1 つおきに濃い。ほかのユニットを選ぶと消える。開拓者を乗せた船を選んでも出る。濃さは見やすいか、下の地形・資源と、都市の候補地の青い丸が見えるか。
 - 確認（タイルの説明）: タイルにマウスを乗せると「時間帯3（まだ自分の都市がない）」。番号が縞と合う。
@@ -1089,7 +1089,7 @@
 ## `TRAIT_TEST_AIRLIFT`（検証用志向（空輸の制限））
 
 - 検証用社会制度 `CIVIC_TEST_AIRLIFT` は、動作確認の後に削除した（2026-12-26）。志向は残すので、下の社会制度を使う手順は、同じように `FreeTraits` で志向を与える社会制度を作れば再現できる。
-- 2026-12-25。`BuildingEffects/iAirlift` 1 と、`iAirliftRange` 10・`bAirliftCoastalOnly`・`bAirliftNoOcean`・`AirliftOceanTech`（天文学）の確認用。
+- 2026-12-25。`BuildingEffects/iAirlift` 1 と、`Airlift` の `iRange` 10・`CityCondition/bCoastal`・`bNoOcean`・`OceanTech`（天文学）の確認用。
 - 確認: 沿岸の都市の陸上ユニットに空輸のボタンが出て、10 マス以内の沿岸の都市へ飛べる。内陸の都市、11 マス以上先、外洋の向こうの都市へは飛べない。天文学を得ると、外洋の向こうへも飛べる（10 マス以内）。都市ごとに 1 ターン 1 体。空港のある都市からは制限なし。
 
 ## `TRAIT_TEST_FOUNDED_TERRAIN`（検証用志向（建設で変わる地形））
@@ -1201,9 +1201,9 @@
 
 ## `TRAIT_TEST_CAPITAL_BUILDING`（検証用志向（首都への建造物の効果））・`CIVIC_TEST_CAPITAL_BUILDING`
 
-- 2026-12-25。`CapitalBuildingEffects`（兵舎: `iFreeSpecialist` 1・`iHappiness` 1・`iHealth` 2）の確認用。社会制度（宗教の区分）を採用している間だけ持つ（`FreeTraits`）。
+- 2026-12-25。`CapitalBuildingEffects`（兵舎: `iFreeSpecialist` 1・`iHappiness` 1・`iHealth` 2・生産 +2・文化 +3）の確認用。社会制度（宗教の区分）を採用している間だけ持つ（`FreeTraits`）。
 - 確認:
-  - 首都以外の都市に兵舎を 1 つ建てると、首都の無償の専門家が 1 人、幸福が 1、衛生が 2 増える。首都の兵舎は数えない。
+  - 首都以外の都市に兵舎を 1 つ建てると、首都の無償の専門家が 1 人、幸福が 1、衛生が 2、生産が 2（内訳の「志向」）、文化が 3（内訳の「ほかの都市の建造物（志向）により」）増える。首都の兵舎は数えない。
   - 兵舎のある都市を失うと、その分が減る。
   - 遷都すると、新しい首都に移る。
 

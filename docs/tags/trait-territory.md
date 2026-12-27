@@ -369,7 +369,7 @@
 
 - ファイル: `CIV4TraitInfos.xml`
 - 2026-11-23 に `<StartBias>` の子に移した（名前は同じ）。
-- `<SeaStart>` に `ShipUnitClass`（必須。`NONE` で船なし）を書く。
+- `<SeaStart>` に `ShipUnitClass`（必須。`NONE` で船なし）を書く。陸からの距離 `iMinLandDistance`・`iMaxLandDistance`（省略時 2・5。2026-12-27）も書ける。
 - 書けば有効（ブーリアンの代わり）。
 - Civ6 のマオリ。
 - 海で開始し、初期ユニット（難易度による AI の追加ユニットを含む）が `ShipUnitClass` の船に乗っている。
@@ -377,8 +377,8 @@
 - 艦船でないユニットや文明に無いクラスは船なしと同じ。
 - **開始位置**: 陸の開始位置を BtS どおりに割り当てて調整した後（`normalizeStartingPlots` の後。チームの仲間を近づける入れ替えで海の開始位置が他の文明に移らないように）、海のタイルに移す（`CvPlayer::moveStartingPlotToSea`。`CvGame::setInitialItems` から）。
 - 候補は湖でない（`MIN_WATER_SIZE_FOR_OCEAN`）・通行可能（氷なし）・船が入れる・ユニットのいない・他の開始位置でないタイル。
-- まず `TERRAIN_OCEAN`（外洋）、無ければ `TERRAIN_COAST`（近海）から、`getSorenRandNum` で選ぶ（`findSeaStartingPlot`）。
-- 条件は 陸から 2〜5 タイル（近海は 1〜5）で他の開始位置から `startingPlotRange()` 以上 → 1〜8 タイルでその半分以上 → どこでも、の順に緩める。
+- まず外洋（`DEEP_WATER_TERRAIN`）、無ければ近海（`SHALLOW_WATER_TERRAIN`）から、`getSorenRandNum` で選ぶ（`findSeaStartingPlot`）。
+- 条件は 陸から `iMinLandDistance`〜`iMaxLandDistance` タイル（省略時 2〜5。近海は 1 から）で他の開始位置から `startingPlotRange()` 以上 → 1〜`iMaxLandDistance` + 3 タイルでその半分以上 → どこでも、の順に緩める。
 - 外洋も近海も選べなければ陸で普通に開始する。
 - 最初に割り当てた陸の開始位置は空き地になり、地域の区分では誰も開始していない新世界になりうる。
 - 海の開始位置は地域に属さない。
@@ -399,7 +399,7 @@
 - 複数の志向が持つときは番号の小さい志向の船。
 - 説明文: `TXT_KEY_TRAIT_SEA_START`（船なしは `TXT_KEY_TRAIT_SEA_START_NO_SHIP`）。
 - 説明文の船の名前（2026-12-10。それまでは常に既定のユニット）: 文明の分かる画面（文明選択・文明のページ・ゲーム中）では、その文明のユニット（固有ユニット）。志向のページでは、この志向を `CivilizationInfo/Traits` に持つ文明のユニットがすべて同じならそのユニット、違うときと持つ文明がないときは既定のユニット（`CvGameTextMgrTrait.cpp` の `getTraitHelpUnit`。`CityFoundedUnits` も使う）。
-- Python: `CvTraitInfo.isSeaStart()`・`getSeaStartUnitClass()`
+- Python: `CvTraitInfo.isSeaStart()`・`getSeaStartUnitClass()`・`getSeaStartMinLandDistance()`・`getSeaStartMaxLandDistance()`
 
 ## `TraitInfo/MapWrap`
 

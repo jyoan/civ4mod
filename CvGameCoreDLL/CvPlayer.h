@@ -181,6 +181,7 @@ public:
 	void visitTimeZone(const CvPlot* pPlot);	// from CvUnit::setXY of a ship
 	int getNumCityTimeZones() const;	// Exposed to Python
 	int getTimeZoneYieldModifier(YieldTypes eIndex) const;
+	int getTimeZoneCommerceModifier(CommerceTypes eIndex, TraitTypes eTrait = NO_TRAIT) const;	// NO_TRAIT: of all the traits
 	void updateTimeZones();
 	void doTimeZones();
 	int getTimeZoneRecord() const;		// Exposed to Python
@@ -469,6 +470,31 @@ public:
 	int getStartBiasTerrain(TerrainTypes eTerrain) const;	// added by Trait Workshop: StartBiasTerrains of the civilization and the traits
 	bool hasStartBias() const;	// Exposed to Python (added by Trait Workshop)
 	int getStartBiasValue(const CvPlot* pPlot, int iFoundValue) const;	// Exposed to Python (added by Trait Workshop)
+
+	// Parts of the functions of BtS moved to the files of the mod (added by Trait Workshop)
+	void getPassedOnCityValues(CvCity* pOldCity, PlayerTypes eOldOwner, bool bTrade, std::vector<int>& aiAbsorbedBonus, std::vector<bool>& abCededBy) const;
+	void setPassedOnCityValues(CvCity* pNewCity, const std::vector<int>& aiAbsorbedBonus, const std::vector<bool>& abCededBy) const;
+	void takeConquestCulture(CvCity* pNewCity, PlayerTypes eOldOwner);
+	void doCityAcquiredTraits(CvCity* pNewCity, PlayerTypes eOldOwner, bool bConquest, bool bCapitalConquest, bool bEverOwned, int iPopulation);
+	void doTurnTraitWorkshop();
+	void doCityFoundedTraits(CvCity* pCity);
+	void doReligionFoundedTraits(ReligionTypes eReligion, CvCity* pBestCity);
+	void doAnarchyGoldenAge();
+	void doEliminationTraits();
+	void doEraChangedTraits(EraTypes eOldEra);
+	void doDelayedSpells();
+	void addFreeSummonedUnits(int& iFreeUnits, int& iFreeMilitaryUnits) const;
+	void adoptReplacingCivic(CivicOptionTypes eCivicOption);
+	void moveCivicToFirstSlot(CivicOptionTypes eCivicOption);
+	void verifyOtherCivicSlots();
+	bool canAdoptCivicEntries(const CivicTypes* paeNewCivics) const;
+	bool hasNoForcedCivics(const CivicTypes* paeNewCivics) const;
+	void rememberDemand(PlayerTypes ePlayer, DiploEventTypes eDiploEvent);
+	bool hasProjectPrereqs(ProjectTypes eProject) const;
+	int getGrownUnitCost(UnitTypes eUnit, int iProductionNeeded) const;
+	int getGreatPersonMissionCost(EspionageMissionTypes eMission, const CvCity* pCity, int iExtraData, int iBaseMissionCost) const;
+	bool doGreatPersonMission(EspionageMissionTypes eMission, CvPlot* pPlot, int iExtraData, CvWString& szBuffer);
+
 	bool isSeaStart() const;	// SeaStart of the traits (added by Trait Workshop)
 	UnitTypes getSeaStartShip() const;
 	CvPlot* findSeaStartingPlot() const;
@@ -613,6 +639,7 @@ public:
 	int getTraitYieldChange(YieldTypes eYield) const;		// Exposed to Python
 	int getHealthPerReligion() const;						// Exposed to Python
 	int getYieldPerReligion(YieldTypes eYield) const;		// Exposed to Python
+	int getYieldPercentPerReligion(YieldTypes eYield) const;	// Religion/YieldPercents of the traits
 	int getTraitWorldWonderYield(YieldTypes eYield) const;	// Exposed to Python
 	int getTraitGlobalWorldWonderYield(YieldTypes eYield) const;	// Exposed to Python
 	int getTraitBonusHappiness(BonusTypes eBonus) const;		// Exposed to Python
@@ -653,7 +680,7 @@ public:
 	void updateBuildingChangeEffects();									// added by Trait Workshop
 	int getBuildingClassExtraCommerce(BuildingClassTypes eBuildingClass, CommerceTypes eCommerce) const;	// added by Trait Workshop
 	void changeBuildingClassExtraCommerce(BuildingClassTypes eBuildingClass, CommerceTypes eCommerce, int iChange);	// added by Trait Workshop
-	void recordEraYears(EraTypes eOldEra);								// added by Trait Workshop: BuildingEraCommerceChanges of the traits
+	void recordEraYears(EraTypes eOldEra);								// added by Trait Workshop: BuildingEraChanges of the traits
 	int countErasSince(int iYear) const;									// added by Trait Workshop: the eras entered after the game year
 	int getSpecialistTypeExtraCommerce(SpecialistTypes eSpecialist, CommerceTypes eCommerce) const;	// Exposed to Python (added by Trait Workshop)
 	int getCapitalBonusEffect(int (CvBonusInfo::*pGetter)() const) const;	// added by Trait Workshop

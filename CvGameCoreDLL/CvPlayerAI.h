@@ -149,6 +149,7 @@ public:
 	int AI_getShareWarAttitude(PlayerTypes ePlayer) const;
 	int AI_getFavoriteCivicAttitude(PlayerTypes ePlayer) const;
 	int AI_timeZoneValue(int iX, const CvCity* pIgnoreCity = NULL) const;	// added by Trait Workshop: TimeZones of the traits
+	int AI_traitFoundValue(CvPlot* pPlot, int iX, bool bStartingLoc) const;	// added by Trait Workshop
 	// SeaCities of the traits (added by Trait Workshop, CvSeaCities.cpp)
 	bool AI_isOceanSettlerShip() const;
 	bool AI_isOceanCitySite(const CvPlot* pPlot) const;

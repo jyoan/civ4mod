@@ -3,6 +3,9 @@
 // The other functions of CvTeam added by Trait Workshop, moved out of CvTeam.cpp: the trait flags and sums of the players
 // of a team (hasPlayerTraitFlag, sumPlayerTraitValues), the hooks of war and peace, the cost and the ban of the techs,
 // the declared and the defensive wars, the order of the circumnavigations and the religions a team claims.
+//
+// At the end: the larger parts of the mod in declareWar, makePeace, setAtWar, setVassal, makeHasMet, setHasTech and
+// getResearchCost.
 
 #include "CvGameCoreDLL.h"
 #include "CvPlayerAI.h"
@@ -643,6 +646,236 @@ void CvTeam::doTraitTechShare()
 
 				CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_TECH_SHARE", GC.getTechInfo(eBestTech).getTextKeyWide());
 				gDLL->getInterfaceIFace()->addMessage(kPlayer.getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MINOR_EVENT, GC.getTechInfo(eBestTech).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"));
+			}
+		}
+	}
+}
+
+// FoundingOverlord of the traits (added by Trait Workshop): the war of independence begins
+void CvTeam::startWarTraits(TeamTypes eTeam)
+{
+	int iI;
+
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
+		{
+			GET_PLAYER((PlayerTypes)iI).startIndependenceWar(eTeam);
+			GET_PLAYER((PlayerTypes)iI).endMarriages(eTeam);	// Marriage of the traits (added by Trait Workshop)
+			GET_PLAYER((PlayerTypes)iI).endTributes(eTeam);	// PeaceTribute of the traits (added by Trait Workshop)
+		}
+		else if (GET_PLAYER((PlayerTypes)iI).getTeam() == eTeam)
+		{
+			GET_PLAYER((PlayerTypes)iI).startIndependenceWar(getID());
+			GET_PLAYER((PlayerTypes)iI).endMarriages(getID());	// Marriage of the traits (added by Trait Workshop)
+			GET_PLAYER((PlayerTypes)iI).endTributes(getID());	// PeaceTribute of the traits (added by Trait Workshop)
+		}
+	}
+}
+
+// FoundingOverlord of the traits (added by Trait Workshop): the war of independence ends, judged before the war success is
+// reset below
+void CvTeam::endWarTraits(TeamTypes eTeam)
+{
+	int iI;
+
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
+		{
+			GET_PLAYER((PlayerTypes)iI).endIndependenceWar(eTeam, false);
+		}
+		else if (GET_PLAYER((PlayerTypes)iI).getTeam() == eTeam)
+		{
+			GET_PLAYER((PlayerTypes)iI).endIndependenceWar(getID(), false);
+		}
+	}
+
+	startTributes(eTeam);	// PeaceTribute of the traits (added by Trait Workshop), also before the war success is reset
+}
+
+// The members that joined by FoundingVassal of the traits do not count (added by Trait Workshop), unless a member that did not
+// join that way has a trait with FoundingVassal/bTechCostMember
+int CvTeam::getTechCostMembers() const
+{
+	int iCostMembers = getNumMembers();
+	bool bVassalsCount = false;
+	int iMember;
+	for (iMember = 0; iMember < MAX_PLAYERS; iMember++)
+	{
+		if (GET_PLAYER((PlayerTypes)iMember).getTeam() == getID() && !GET_PLAYER((PlayerTypes)iMember).isFoundingVassal()
+			&& GET_PLAYER((PlayerTypes)iMember).hasTraitFlag(&CvTraitInfo::isFoundingVassalTechCostMember))
+		{
+			bVassalsCount = true;
+			break;
+		}
+	}
+	for (iMember = 0; !bVassalsCount && iMember < MAX_PLAYERS; iMember++)
+	{
+		if (GET_PLAYER((PlayerTypes)iMember).getTeam() == getID() && GET_PLAYER((PlayerTypes)iMember).isFoundingVassal())
+		{
+			iCostMembers--;
+		}
+	}
+
+	return iCostMembers;
+}
+
+// iTechCostModifier of the traits (added by Trait Workshop): the average of the alive members of the team
+int CvTeam::getTraitTechCost(TechTypes eTech, int iCost) const
+{
+	int iTraitModifier = 0;
+	int iMembers = 0;
+	int iI;
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
+		{
+			iTraitModifier += GET_PLAYER((PlayerTypes)iI).getTechCostModifier();
+			iMembers++;
+		}
+	}
+	if (iMembers > 0 && iTraitModifier != 0)
+	{
+		iCost *= std::max(0, 100 + (iTraitModifier / iMembers));
+		iCost /= 100;
+	}
+
+	// KnownTechCost/iModifier of the traits (added by Trait Workshop): % for each known full civilization (team) that has the tech,
+	// down to KnownTechCost/iLimit, or KnownTechCost/iUnknownModifier when none has it. The member with the lowest % counts
+	int iKnownModifier = getKnownTechCostModifier(eTech);
+	if (iKnownModifier != 0)
+	{
+		iCost *= std::max(0, 100 + iKnownModifier);
+		iCost /= 100;
+	}
+
+	iCost = (iCost * std::max(0, 100 + getRivalTechCostModifier(eTech))) / 100;	// RivalTechCosts of the traits of the other teams (added by Trait Workshop)
+
+	return iCost;
+}
+
+// PyOnFirstContact of the traits of the players of this team (added by Trait Workshop), however the teams met (units,
+// contact trade). Not for the barbarians, not before the game starts, nor in the world builder
+void CvTeam::doFirstContactHooks(TeamTypes eIndex)
+{
+	int iI;
+
+	if (eIndex != getID() && !(GET_TEAM(eIndex).isBarbarian()) && GC.getGameINLINE().isFinalInitialized() && !(gDLL->GetWorldBuilderMode()))
+	{
+		for (iI = 0; iI < MAX_PLAYERS; iI++)
+		{
+			if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
+			{
+				GET_PLAYER((PlayerTypes)iI).doTraitPythonHook(TRAIT_PYHOOK_FIRST_CONTACT, CvTraitHookArgs().addInt(eIndex));
+			}
+		}
+	}
+}
+
+// ConditionalFreeTraits (bAtWar, bAtPeace) of the players of the team (added by Trait Workshop)
+void CvTeam::updateWarTraits(bool bNewValue)
+{
+	int iI;
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
+		{
+			GET_PLAYER((PlayerTypes)iI).updateConditionalTraits();
+			// Labyrinth (added by Trait Workshop): the walls stand while the team is at war with another civilization
+			if (!bNewValue && getAtWarCount(true) == 0)
+			{
+				GET_PLAYER((PlayerTypes)iI).clearLabyrinth();
+			}
+		}
+	}
+}
+
+// bVassal, bHasVassal of ConditionalFreeTraits of the players of both teams (added by Trait Workshop)
+void CvTeam::updateVassalTraits(TeamTypes eIndex)
+{
+	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
+	{
+		CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		if (kLoopPlayer.isAlive() && (kLoopPlayer.getTeam() == getID() || kLoopPlayer.getTeam() == eIndex))
+		{
+			kLoopPlayer.updateConditionalTraits();
+		}
+		if (kLoopPlayer.isAlive() && kLoopPlayer.getTeam() == getID())
+		{
+			kLoopPlayer.updateMasterEffects();	// MultipleMasters of the traits (added by Trait Workshop)
+		}
+	}
+
+	GC.getGameINLINE().updateJustWars();	// JustWar of the traits (added by Trait Workshop)
+}
+
+// PyOnBecameVassal and PyOnFreedFromMaster of the traits of the players of this team (the vassal), PyOnVassalLost of
+// those of the master team eIndex (added by Trait Workshop)
+void CvTeam::doVassalHooks(TeamTypes eIndex, bool bNewValue, bool bCapitulated)
+{
+	{
+		int iHookPlayer;
+		for (iHookPlayer = 0; iHookPlayer < MAX_PLAYERS; iHookPlayer++)
+		{
+			CvPlayer& kHookPlayer = GET_PLAYER((PlayerTypes)iHookPlayer);
+			if (!kHookPlayer.isAlive())
+			{
+				continue;
+			}
+			if (kHookPlayer.getTeam() == getID())
+			{
+				if (bNewValue)
+				{
+					kHookPlayer.doTraitPythonHook(TRAIT_PYHOOK_BECAME_VASSAL, CvTraitHookArgs().addInt(eIndex).addInt(bCapitulated));
+				}
+				else
+				{
+					kHookPlayer.doTraitPythonHook(TRAIT_PYHOOK_FREED_FROM_MASTER, CvTraitHookArgs().addInt(eIndex));
+				}
+			}
+			else if (!bNewValue && kHookPlayer.getTeam() == eIndex)
+			{
+				kHookPlayer.doTraitPythonHook(TRAIT_PYHOOK_VASSAL_LOST, CvTraitHookArgs().addInt(getID()));
+			}
+		}
+	}
+
+	// PyOnVassalGained of the traits of the players of the master team eIndex (added by Trait Workshop): with this team
+	// (the vassal) and bCapitulated
+	if (bNewValue)
+	{
+		for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
+		{
+			CvPlayer& kMasterPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+			if (kMasterPlayer.isAlive() && kMasterPlayer.getTeam() == eIndex)
+			{
+				kMasterPlayer.doTraitPythonHook(TRAIT_PYHOOK_VASSAL_GAINED, CvTraitHookArgs().addInt(getID()).addInt(bCapitulated));
+			}
+		}
+	}
+}
+
+// OnDiscovered of the tech and PyOnTechAcquired of the traits (added by Trait Workshop): each player of the team, after the
+// effects of the tech, however the team got it (research, trade, goody, espionage, Python). bFirst: the team is the
+// first to have it. Not for the techs of the start of the game, nor in the world builder
+void CvTeam::doTechAcquiredEvents(TechTypes eIndex, bool bNewValue, bool bFirst)
+{
+	int iI;
+
+	if (bNewValue && GC.getGameINLINE().isFinalInitialized() && !(gDLL->GetWorldBuilderMode()))
+	{
+		bool bFirstToHave = (bFirst && GC.getGameINLINE().countKnownTechNumTeams(eIndex) == 1);
+		for (iI = 0; iI < MAX_PLAYERS; iI++)
+		{
+			if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
+			{
+				if (GC.getTechInfo(eIndex).getEvents().has(TECH_EVENT_DISCOVERED))
+				{
+					GET_PLAYER((PlayerTypes)iI).doTechEvent(eIndex, bFirstToHave);
+				}
+				GET_PLAYER((PlayerTypes)iI).doTraitPythonHook(TRAIT_PYHOOK_TECH_ACQUIRED, CvTraitHookArgs().addInt(eIndex).addInt(bFirstToHave));
 			}
 		}
 	}

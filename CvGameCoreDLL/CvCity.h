@@ -155,6 +155,16 @@ public:
 	int getCapitalBuildingProductionModifier(BuildingTypes eBuilding) const;	// added by Trait Workshop
 	int countCityPlots(TerrainTypes eTerrain, FeatureTypes eFeature) const;	// added by Trait Workshop. Exposed to Python
 	int getCityPlotBuildingProductionModifier(BuildingTypes eBuilding) const;	// added by Trait Workshop. Exposed to Python
+
+	// Parts of the functions of BtS moved to the files of the mod (added by Trait Workshop)
+	void doTurnTraitWorkshop();
+	void processBonusTraitWorkshop(BonusTypes eBonus, int iChange);
+	void updateBuildingEffects(BuildingTypes eBuilding);
+	int getTraitWorkshopGoodHealth() const;
+	int getTraitBadHealth() const;
+	void applyHurryExperience(CvUnit* pUnit, UnitTypes eTrainUnit);
+	void doBuildingBuiltTraits(BuildingTypes eConstructBuilding, int iProductionNeeded);
+
 	int getCityEffectBuildingProductionModifier(BuildingTypes eBuilding) const;	// added by Trait Workshop: CityEffects of the traits. Exposed to Python
 	void doWonderCompletedTraits(BuildingTypes eBuilding, int iProductionNeeded);	// added by Trait Workshop
 	int getProductionModifier(ProjectTypes eProject) const;												// Exposed to Python
@@ -522,6 +532,8 @@ public:
 	int getCapitalBuildingSpecialists() const;
 	int getCapitalBuildingHappiness() const;
 	int getCapitalBuildingHealth() const;
+	int getCapitalBuildingYield(YieldTypes eIndex) const;
+	int getCapitalBuildingCommerce(CommerceTypes eIndex) const;
 	int getMasterAndCapitalHappiness() const;
 	int getMasterAndCapitalHealth() const;
 	int getMasterTradeYield(YieldTypes eIndex) const;
@@ -529,6 +541,8 @@ public:
 	int getCityEffectCommerce(CommerceTypes eIndex) const;	// CommerceChanges
 	int getPopulationYield(YieldTypes eIndex) const;	// PopulationYieldPercents
 	int getPopulationCommerceTimes100(CommerceTypes eIndex) const;	// PopulationCommercePercents
+	int getTraitCommerceTimes100(CommerceTypes eIndex) const;	// added by Trait Workshop: the part of getBaseCommerceRateTimes100
+	int getTraitCommerceRateModifier(CommerceTypes eIndex) const;	// added by Trait Workshop: the part of getTotalCommerceRateModifier
 	int getCityEffectYieldModifier(YieldTypes eIndex) const;	// added by Trait Workshop: YieldModifiers of the CityEffects of the traits
 	int getCityEffectCommerceModifier(CommerceTypes eIndex, TraitTypes eTrait = NO_TRAIT) const;	// added by Trait Workshop: CommerceModifiers of the CityEffects
 	int getTraitCommerceHealth() const;	// added by Trait Workshop: CommerceHealths of the traits
@@ -801,7 +815,9 @@ public:
 	int getBuildingCommerce(CommerceTypes eIndex) const;																				// Exposed to Python
 	int getBuildingCommerceByBuilding(CommerceTypes eIndex, BuildingTypes eBuilding) const;			// Exposed to Python
 	int getNumErasSinceBuilt(BuildingTypes eBuilding) const;	// Exposed to Python (added by Trait Workshop)
-	int getBuildingEraCommerce(BuildingTypes eBuilding, CommerceTypes eCommerce) const;	// BuildingEraCommerceChanges of the traits (added by Trait Workshop)
+	int getBuildingEraCommerce(BuildingTypes eBuilding, CommerceTypes eCommerce) const;	// BuildingEraChanges of the traits (added by Trait Workshop)
+	int getBuildingEraYield(BuildingTypes eBuilding, YieldTypes eYield) const;	// BuildingEraChanges of the traits (added by Trait Workshop)
+	bool isDynamicYieldBuilding(BuildingTypes eBuilding) const;	// added by Trait Workshop
 	void updateBuildingCommerce();
 
 	int getSpecialistCommerce(CommerceTypes eIndex) const;											// Exposed to Python

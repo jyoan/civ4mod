@@ -41,6 +41,12 @@ public:
 	void doChangeSpecialist(CvWidgetDataStruct &widgetDataStruct);
 	void doUnsettleGreatPerson(CvWidgetDataStruct &widgetDataStruct);	// added by Trait Workshop
 	void doHurryGreatPeople();	// added by Trait Workshop
+	// moved out of the BtS file (added by Trait Workshop)
+	void parseImprovementLimit(ImprovementTypes eImprovement, const CvPlot* pMissionPlot, PlayerTypes ePlayer, CvWStringBuffer &szBuffer);
+	CvWString getAirliftHelpText(const CvUnit* pHeadSelectedUnit, int iAction);
+	void parseTradeCityPrice(PlayerTypes eWhoFrom, PlayerTypes eWhoTo, int iCityId, CvWStringBuffer &szBuffer);
+	void parseCityRadius(const CvCity* pHeadSelectedCity, CvWStringBuffer &szBuffer);
+	void parseGreatPeopleHurry(CvCity* pHeadSelectedCity, CvWStringBuffer &szBuffer);
 	void doResearch(CvWidgetDataStruct &widgetDataStruct);
 	void doChangePercent(CvWidgetDataStruct &widgetDataStruct);
 	void doCityTab(CvWidgetDataStruct &widgetDataStruct);

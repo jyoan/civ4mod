@@ -113,6 +113,14 @@ public:
 	int getImprovementRangeValue(TeamTypes eTeam, int (CvImprovementInfo::*pfValue)() const) const;	// added by Trait Workshop
 	int getOwnerVisibilityRange() const;	// added by Trait Workshop
 	bool isImprovementCultureRange(PlayerTypes ePlayer) const;	// added by Trait Workshop
+
+	// Parts of the functions of BtS moved to the files of the mod (added by Trait Workshop)
+	static int getMaxImprovementPlotVisibilityChange();
+	int getExtraMoveCost(const CvUnit* pUnit, const CvPlot* pFromPlot, int iRegularCost) const;
+	void doImprovementChanged(ImprovementTypes eOldImprovement);
+	void doExplored(TeamTypes eTeam);
+	void doFeatureConversion();
+
 	void doImprovementCulture();	// added by Trait Workshop
 	// Transform of the improvements (added by Trait Workshop)
 	int getTransformProgress() const;	// Exposed to Python: turns the citizens worked the plot since the improvement was built

@@ -4,7 +4,7 @@
 
 | ファイル | 内容 |
 |---|---|
-| `docs/tags/trait-economy.md` | 志向: 産出・商業・幸福・健康・偉人・黄金時代・交易路、離れた水源まで届く水道橋 `Water/LongAqueduct`、資源の個数による産出 `BonusCountYields`、軍事ユニット以外のユニットの生産 `iNonMilitaryProductionModifier`、施設の数による無償の専門家 `ImprovementSpecialistThresholds`、専門家ごとの偉人ポイント `SpecialistGreatPeoplePoints`、偉人ポイントを首都に集める `iGreatPeoplePoolPercent`、建てたあとに時代が進むごとの建物の商業 `BuildingEraCommerceChanges`、ほかの都市の建物が首都に与える専門家・幸福・衛生 `CapitalBuildingEffects`、借金 `iDebtTurns` |
+| `docs/tags/trait-economy.md` | 志向: 産出・商業・幸福・健康・偉人・黄金時代・交易路、離れた水源まで届く水道橋 `Water/LongAqueduct`、資源の個数による産出 `BonusCountYields`、軍事ユニット以外のユニットの生産 `iNonMilitaryProductionModifier`、施設の数による無償の専門家 `ImprovementSpecialistThresholds`、専門家ごとの偉人ポイント `SpecialistGreatPeoplePoints`、偉人ポイントを首都に集める `iGreatPeoplePoolPercent`、建てたあとに時代が進むごとの建物の産出と商業 `BuildingEraChanges`、ほかの都市の建物が首都に与える専門家・幸福・衛生・産出・商業 `CapitalBuildingEffects`、借金 `iDebtTurns` |
 | `docs/tags/trait-military.md` | 志向: ユニット・戦闘・征服・昇進・経験値・維持費・生産コスト（建物ごとの値段 `BuildingCosts` も）・都市の包囲と開城 `Siege`・征服した都市の技術と研究 `Conquest/Knowledge` |
 | `docs/tags/trait-territory.md` | 志向: 地形・地形の特徴・国境・移動・運河・道・蛮族・資源の発見・地図の端のつながり `MapWrap`・国境の壁 `Borders/Wall`・敵の土地の占領 `Borders/Occupation` |
 | `docs/tags/trait-religion.md` | 志向: 宗教の数による効果、宣教師、宗教の伝播（`PyOnOtherReligionFounded` も）、文化による不満 |
@@ -90,7 +90,8 @@
 ## 都市の条件ごとの効果 `CityEffects` と v1.0 の旧タグ（v2、2026-12-09）
 
 - 都市系の効果は、志向の `CityEffects/CityEffect` に「条件 `CityCondition` + 効果のタグ」で書く（`docs/tags/trait-cities.md`）。条件は `bCapital`・`bCoastal`・`bFreshWater`・`bRiver`・`bFormerCapital`・`bHills`・`bOverseas`・`bConquered`・`bStateReligion`・`iMinPopulation`・`iMaxPopulation`（書いたものをすべて満たす都市。なしは全都市）。効果は `iHappiness`・`iHealth`・`iFreeSpecialist`・`iTradeRoutes`・`bFreshWater`・`bAddsFreshWater`・`iFreeCitizen`（`FreeCitizenPlots`）・`YieldChanges`・`CommerceChanges`・`PopulationYieldPercents`・`PopulationCommercePercents`・`YieldModifiers`・`CommerceModifiers`・`TerrainYieldPercents`・`BuildingProductionModifiers`・`NearbyCityCommerce`。
-- 都市の条件を持つ新しいタグは、`bCoastalOnly` のような専用の真偽を作らず `CityCondition` を使う（読み込みは `CityCondition::read`、判定は `CvCity::isCityConditionMet`、説明文は `getCityConditionText`）。`CityFoundedUnits` がその例。
+- 都市の条件を持つ新しいタグは、`bCoastalOnly` のような専用の真偽を作らず `CityCondition` を使う（読み込みは `CityCondition::read`、判定は `CvCity::isCityConditionMet`、説明文は `getCityConditionText` か、名前だけの `getCityConditionNames`）。`CityFoundedUnits`・`HireWar`・`BuildingEffects/Airlift` がその例。
+- 都市や首都に産出か商業を足すタグは、`YieldChanges` と `CommerceChanges`（% なら `YieldModifiers` と `CommerceModifiers`）の両方を持たせる。
 - `CityEffect` の中の効果のタグは BtS の名前（`YieldModifiers`・`CommerceModifiers` など）を使う。「社会制度・建物と同じ名前のタグはノードに入れない」規則の例外で、`CityEffect` の中だけ。
 - 首都や沿岸に固定だった v1.0 のタグは、v2 では非推奨として読み替え、v3 で削除した（2026-12-17。書き換え先）:
   - `CapitalYieldModifiers` → `CityEffect` の `CityCondition/bCapital` + `YieldModifiers`

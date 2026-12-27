@@ -10,6 +10,8 @@
 //                Yes or no: a line in ACTION_SWITCH_LIST
 // and then the element in the Schema, the texts in CIV4GameText_TraitWorkshop_Actions.xml and the docs. tools\check_hooks.py
 // reads the tables of this file to check the XML, so keep one entry on each line.
+//
+// resolveTraitWorkshopTypes, at the end, looks up the types of the Actions of every info after the XML is loaded.
 
 #include "CvGameCoreDLL.h"
 #include "CvActions.h"
@@ -3057,4 +3059,53 @@ bool CvActionList::isMoveStop(CvUnit* pUnit, CvPlot* pPlot) const
 	}
 
 	return false;
+}
+
+// FoundingVassal of the traits (added by Trait Workshop): the leaders and the civilizations are loaded after readPass3
+void resolveTraitWorkshopTypes()
+{
+	for (int iVassalTrait = 0; iVassalTrait < GC.getNumTraitInfos(); ++iVassalTrait)
+	{
+		GC.getTraitInfo((TraitTypes)iVassalTrait).readFoundingVassalTypes();
+		GC.getTraitInfo((TraitTypes)iVassalTrait).resolveActions(iVassalTrait);	// Actions (added by Trait Workshop): any type
+	}
+	// Actions of the units and the promotions (added by Trait Workshop)
+	for (int iActionUnit = 0; iActionUnit < GC.getNumUnitInfos(); ++iActionUnit)
+	{
+		GC.getUnitInfo((UnitTypes)iActionUnit).resolveActions(iActionUnit);
+	}
+	for (int iActionPromotion = 0; iActionPromotion < GC.getNumPromotionInfos(); ++iActionPromotion)
+	{
+		GC.getPromotionInfo((PromotionTypes)iActionPromotion).resolveActions(iActionPromotion);
+	}
+	// Actions of the buildings, techs and civics (added by Trait Workshop)
+	for (int iActionBuilding = 0; iActionBuilding < GC.getNumBuildingInfos(); ++iActionBuilding)
+	{
+		GC.getBuildingInfo((BuildingTypes)iActionBuilding).resolveActions(iActionBuilding);
+	}
+	for (int iActionTech = 0; iActionTech < GC.getNumTechInfos(); ++iActionTech)
+	{
+		GC.getTechInfo((TechTypes)iActionTech).resolveActions(iActionTech);
+	}
+	for (int iActionCivic = 0; iActionCivic < GC.getNumCivicInfos(); ++iActionCivic)
+	{
+		GC.getCivicInfo((CivicTypes)iActionCivic).resolveActions(iActionCivic);
+	}
+	// and of the religions, corporations, projects and improvements
+	for (int iActionReligion = 0; iActionReligion < GC.getNumReligionInfos(); ++iActionReligion)
+	{
+		GC.getReligionInfo((ReligionTypes)iActionReligion).resolveActions(iActionReligion);
+	}
+	for (int iActionCorporation = 0; iActionCorporation < GC.getNumCorporationInfos(); ++iActionCorporation)
+	{
+		GC.getCorporationInfo((CorporationTypes)iActionCorporation).resolveActions(iActionCorporation);
+	}
+	for (int iActionProject = 0; iActionProject < GC.getNumProjectInfos(); ++iActionProject)
+	{
+		GC.getProjectInfo((ProjectTypes)iActionProject).resolveActions(iActionProject);
+	}
+	for (int iActionImprovement = 0; iActionImprovement < GC.getNumImprovementInfos(); ++iActionImprovement)
+	{
+		GC.getImprovementInfo((ImprovementTypes)iActionImprovement).resolveActions(iActionImprovement);
+	}
 }

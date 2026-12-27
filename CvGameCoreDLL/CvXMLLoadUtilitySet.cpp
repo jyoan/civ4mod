@@ -679,51 +679,7 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	}
 	LoadGlobalClassInfo(GC.getUnitArtStyleTypeInfo(), "CIV4UnitArtStyleTypeInfos", "Civilizations", "Civ4UnitArtStyleTypeInfos/UnitArtStyleTypeInfos/UnitArtStyleTypeInfo", false);
 	LoadGlobalClassInfo(GC.getCivilizationInfo(), "CIV4CivilizationInfos", "Civilizations", "Civ4CivilizationInfos/CivilizationInfos/CivilizationInfo", true, &CvDLLUtilityIFaceBase::createCivilizationInfoCacheObject);
-	// FoundingVassal of the traits (added by Trait Workshop): the leaders and the civilizations are loaded after readPass3
-	for (int iVassalTrait = 0; iVassalTrait < GC.getNumTraitInfos(); ++iVassalTrait)
-	{
-		GC.getTraitInfo((TraitTypes)iVassalTrait).readFoundingVassalTypes();
-		GC.getTraitInfo((TraitTypes)iVassalTrait).resolveActions(iVassalTrait);	// Actions (added by Trait Workshop): any type
-	}
-	// Actions of the units and the promotions (added by Trait Workshop)
-	for (int iActionUnit = 0; iActionUnit < GC.getNumUnitInfos(); ++iActionUnit)
-	{
-		GC.getUnitInfo((UnitTypes)iActionUnit).resolveActions(iActionUnit);
-	}
-	for (int iActionPromotion = 0; iActionPromotion < GC.getNumPromotionInfos(); ++iActionPromotion)
-	{
-		GC.getPromotionInfo((PromotionTypes)iActionPromotion).resolveActions(iActionPromotion);
-	}
-	// Actions of the buildings, techs and civics (added by Trait Workshop)
-	for (int iActionBuilding = 0; iActionBuilding < GC.getNumBuildingInfos(); ++iActionBuilding)
-	{
-		GC.getBuildingInfo((BuildingTypes)iActionBuilding).resolveActions(iActionBuilding);
-	}
-	for (int iActionTech = 0; iActionTech < GC.getNumTechInfos(); ++iActionTech)
-	{
-		GC.getTechInfo((TechTypes)iActionTech).resolveActions(iActionTech);
-	}
-	for (int iActionCivic = 0; iActionCivic < GC.getNumCivicInfos(); ++iActionCivic)
-	{
-		GC.getCivicInfo((CivicTypes)iActionCivic).resolveActions(iActionCivic);
-	}
-	// and of the religions, corporations, projects and improvements
-	for (int iActionReligion = 0; iActionReligion < GC.getNumReligionInfos(); ++iActionReligion)
-	{
-		GC.getReligionInfo((ReligionTypes)iActionReligion).resolveActions(iActionReligion);
-	}
-	for (int iActionCorporation = 0; iActionCorporation < GC.getNumCorporationInfos(); ++iActionCorporation)
-	{
-		GC.getCorporationInfo((CorporationTypes)iActionCorporation).resolveActions(iActionCorporation);
-	}
-	for (int iActionProject = 0; iActionProject < GC.getNumProjectInfos(); ++iActionProject)
-	{
-		GC.getProjectInfo((ProjectTypes)iActionProject).resolveActions(iActionProject);
-	}
-	for (int iActionImprovement = 0; iActionImprovement < GC.getNumImprovementInfos(); ++iActionImprovement)
-	{
-		GC.getImprovementInfo((ImprovementTypes)iActionImprovement).resolveActions(iActionImprovement);
-	}
+	resolveTraitWorkshopTypes();	// FoundingVassal and Actions (added by Trait Workshop, CvActions.cpp): they need the types loaded above
 	LoadGlobalClassInfo(GC.getHints(), "CIV4Hints", "GameInfo", "Civ4Hints/HintInfos/HintInfo", false);
 	LoadGlobalClassInfo(GC.getMainMenus(), "CIV4MainMenus", "Art", "Civ4MainMenus/MainMenus/MainMenu", false);
 	LoadGlobalClassInfo(GC.getSlideShowInfo(), "CIV4SlideShowInfos", "Interface", "Civ4SlideShowInfos/SlideShowInfos/SlideShowInfo", false);

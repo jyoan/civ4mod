@@ -223,18 +223,6 @@ bool CyTeam::isBarbarian()
 	return m_pTeam ? m_pTeam->isBarbarian() : false;
 }
 
-// bBarbarianAlly of the traits (added by Trait Workshop)
-bool CyTeam::isBarbarianAlly()
-{
-	return m_pTeam ? m_pTeam->isBarbarianAlly() : false;
-}
-
-// bBarbarianVision of the traits (added by Trait Workshop)
-bool CyTeam::isBarbarianVision()
-{
-	return m_pTeam ? m_pTeam->isBarbarianVision() : false;
-}
-
 bool CyTeam::isMinorCiv()
 {
 	return m_pTeam ? m_pTeam->isMinorCiv() : false;
@@ -548,41 +536,6 @@ void CyTeam::changeEnemyWarWearinessModifier(int iChange)
 	}
 }
 
-int CyTeam::getCircumnavigatedOrder()
-{
-	return m_pTeam ? m_pTeam->getCircumnavigatedOrder() : 0;
-}
-
-bool CyTeam::isWarDeclaredOn(int /*TeamTypes*/ eTeam)
-{
-	return m_pTeam ? m_pTeam->isWarDeclaredOn((TeamTypes)eTeam) : false;
-}
-
-bool CyTeam::isAtDefensiveWar()
-{
-	return m_pTeam ? m_pTeam->isAtDefensiveWar() : false;
-}
-
-bool CyTeam::isOutmatchedInWar()
-{
-	return m_pTeam ? m_pTeam->isOutmatchedInWar() : false;
-}
-
-bool CyTeam::isInvaded()
-{
-	return m_pTeam ? m_pTeam->isInvaded() : false;
-}
-
-bool CyTeam::isFormerMaster(int /*TeamTypes*/ eTeam)
-{
-	return m_pTeam ? m_pTeam->isFormerMaster((TeamTypes)eTeam) : false;
-}
-
-bool CyTeam::isMasterOrFormerMaster(int /*TeamTypes*/ eTeam)
-{
-	return m_pTeam ? m_pTeam->isMasterOrFormerMaster((TeamTypes)eTeam) : false;
-}
-
 bool CyTeam::isMapCentering()
 {
 	return m_pTeam ? m_pTeam->isMapCentering() : false;
@@ -669,12 +622,6 @@ bool CyTeam::isHasMet(int /*TeamTypes*/ eIndex)
 	return m_pTeam ? m_pTeam->isHasMet((TeamTypes)eIndex) : false;
 }
 
-// bPrereqMetAllCivs of the buildings (added by Trait Workshop)
-bool CyTeam::hasMetAllCivs()
-{
-	return m_pTeam ? m_pTeam->hasMetAllCivs() : false;
-}
-
 bool CyTeam::isAtWar(int /*TeamTypes*/ iIndex)
 {
 	if (iIndex == NO_TEAM) return false;
@@ -707,17 +654,6 @@ bool CyTeam::isForcePeace(int /*TeamTypes*/ eIndex)
 	return m_pTeam ? m_pTeam->isForcePeace((TeamTypes)eIndex) : false;
 }
 
-// iNonAggressionTurns of the traits (added by Trait Workshop)
-int CyTeam::getNonAggressionTurnsLeft(int /*TeamTypes*/ eTeam)
-{
-	return (m_pTeam && eTeam > NO_TEAM && eTeam < MAX_TEAMS) ? m_pTeam->getNonAggressionTurnsLeft((TeamTypes)eTeam) : 0;
-}
-
-bool CyTeam::isNonAggressionPact(int /*TeamTypes*/ eTeam)
-{
-	return (getNonAggressionTurnsLeft(eTeam) > 0);
-}
-
 bool CyTeam::isVassal(int /*TeamTypes*/ eIndex)				 
 {
 	return m_pTeam ? m_pTeam->isVassal((TeamTypes)eIndex) : false;
@@ -737,44 +673,6 @@ void CyTeam::assignVassal(int /*TeamTypes*/ eIndex, bool bSurrender)
 	{
 		m_pTeam->assignVassal((TeamTypes)eIndex, bSurrender);
 	}
-}
-
-// Submission/bBeforeWar of the traits (added by Trait Workshop)
-bool CyTeam::isSubmissionBeforeWar()
-{
-	return m_pTeam ? m_pTeam->isSubmissionBeforeWar() : false;
-}
-
-// VassalLoyalty of the traits of eMaster (added by Trait Workshop)
-bool CyTeam::isVassalNoIndependence(int /*TeamTypes*/ eMaster)
-{
-	return m_pTeam ? m_pTeam->isVassalNoIndependence((TeamTypes)eMaster) : false;
-}
-
-// MultipleMasters of the traits (added by Trait Workshop)
-bool CyTeam::isMultipleMasters()
-{
-	return m_pTeam ? m_pTeam->isMultipleMasters() : false;
-}
-
-int CyTeam::getNumMasters()
-{
-	return m_pTeam ? m_pTeam->getNumMasters() : 0;
-}
-
-int CyTeam::getMaxMasters()
-{
-	return m_pTeam ? m_pTeam->getMaxMasters() : 1;
-}
-
-bool CyTeam::canTakeMaster(int /*TeamTypes*/ eMaster)
-{
-	return m_pTeam ? m_pTeam->canTakeMaster((TeamTypes)eMaster) : false;
-}
-
-bool CyTeam::isVassalNeutral(int /*TeamTypes*/ eTeam)
-{
-	return m_pTeam ? m_pTeam->isVassalNeutral((TeamTypes)eTeam) : false;
 }
 
 void CyTeam::freeVassal(int /*TeamTypes*/ eIndex)				 

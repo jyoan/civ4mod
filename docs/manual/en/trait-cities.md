@@ -108,9 +108,9 @@ Some tags have a building version with the same name; it is noted where it appli
 </CityFoundedUnits>
 ```
 
-### TraitInfo/BuildingEffects/AirliftText, AirliftHelp, AirliftButton
+### Text, Help and Button of TraitInfo/BuildingEffects/Airlift (v3)
 
-- `AirliftHelp` (a text key) replaces the help line under the name.
+- `Help` (a text key) replaces the help line under the name.
 - Type: a text key and an art path. The name and the button the airlift action shows in a city that lifts by the trait (`iAirlift`). A city with an airport shows the normal airlift.
 
 ### TraitInfo/iDistantCityPlotHelp
@@ -399,13 +399,14 @@ Divides the map from west to east into "time zones" of the same width. The capit
 |---|---|
 | `iNumZones` | How many time zones there are. 12 when left out |
 | `YieldModifiers` | % added to the yield of the capital for each of these zones: `<iYield>` for food, production and commerce, in this order |
+| `CommerceModifiers` | % added to the commerce of the capital for each of these zones: `<iCommerce>` for gold, research, culture and espionage, in this order |
 
 - Several cities in one time zone count once. The bonus shrinks when a city is lost, and it follows the capital when the capital moves.
 - The width of the map is divided, so the number of zones is the same on maps of all sizes. On a map of the standard size (84 tiles wide), one of 12 zones is 7 tiles wide.
 - When a player with the trait selects a settler (or a ship with a settler on board), the zones appear as stripes on the revealed tiles: yellow for the zones without a city of the player, green for the others. The help of a tile also shows the number of its zone.
 - For something that happens when the player has cities in a certain number of zones, use `OnTimeZones` and `iTimeZones` of the [Actions](actions.md).
 - The AI slightly prefers city sites in the zones where it has no city.
-- Python: `CvTraitInfo.getNumTimeZones()`, `getTimeZoneYieldModifier(eYield)`, `CyPlayer.getNumTimeZones()`, `getTimeZone(iX)`, `isCityTimeZone(iZone)`, `getNumCityTimeZones()`, `getTimeZoneRecord()`
+- Python: `CvTraitInfo.getNumTimeZones()`, `getTimeZoneYieldModifier(eYield)`, `getTimeZoneCommerceModifier(eCommerce)`, `CyPlayer.getNumTimeZones()`, `getTimeZone(iX)`, `isCityTimeZone(iZone)`, `getNumCityTimeZones()`, `getTimeZoneRecord()`
 
 Example: +5% production and commerce in the capital for each time zone, and one golden age for a city in each of the 12 zones.
 

@@ -4,6 +4,8 @@
 // traits in a city (CityEffects and their conditions, the specialist effects, the yields, happiness and health of the
 // traits), the prereqs of the buildings and the yields that change with unhappiness, bonuses or other buildings, the
 // bonus effects, the culture range and the multiple production of the game option.
+//
+// At the end: the larger parts of the mod in doTurn, processBonus, processBuilding, goodHealth, badHealth and popOrder.
 
 #include "CvGameCoreDLL.h"
 #include "CvGlobals.h"
@@ -620,7 +622,7 @@ void CvCity::updateCityEffectValues(bool bTradeRoutes)
 {
 	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
 
-	if (getPopulation() > 0 && kOwner.hasTraitFlag(&CvTraitInfo::isAnyCityEffect))
+	if (getPopulation() > 0 && (kOwner.hasTraitFlag(&CvTraitInfo::isAnyCityEffect) || kOwner.hasTraitFlag(&CvTraitInfo::isAnyYieldPercentPerReligion)))
 	{
 		updateDynamicBuildingYields();
 		updateCommerce();
@@ -839,6 +841,7 @@ int CvCity::getTraitYield(YieldTypes eIndex) const
 	iYield += getCityEffectYield(eIndex);
 	iYield += getPopulationYield(eIndex);
 	iYield += getMasterTradeYield(eIndex);	// MultipleMasters of the traits
+	iYield += getCapitalBuildingYield(eIndex);	// CapitalBuildingEffects of the traits
 
 	return iYield;
 }
@@ -1078,17 +1081,36 @@ int CvCity::getPopulationCommerceTimes100(CommerceTypes eIndex) const
 // YieldModifiers / CommerceModifiers of the CityEffects of the traits of the owner (added by Trait Workshop): % in a city that
 // meets the CityCondition of the item (only eTrait unless NO_TRAIT). Counted when used: the yield ranks cache the yield
 // (CvPlayer::setCapitalCity and updateTraitDependents invalidate them), and updateCommerce stores the commerce.
-// With the YieldModifiers of TimeZones in the capital (CvTimeZones.cpp)
+// With the YieldModifiers and CommerceModifiers of TimeZones in the capital (CvTimeZones.cpp), and for the yields with
+// Religion/YieldPercents (updateCityEffectValues follows the religions)
 int CvCity::getCityEffectYieldModifier(YieldTypes eIndex) const
 {
 	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
 
-	return kOwner.sumCityEffectValues(this, &CityEffect::getYieldModifier, eIndex) + (isCapital() ? kOwner.getTimeZoneYieldModifier(eIndex) : 0);
+	return kOwner.sumCityEffectValues(this, &CityEffect::getYieldModifier, eIndex) + (isCapital() ? kOwner.getTimeZoneYieldModifier(eIndex) : 0)
+		+ kOwner.getYieldPercentPerReligion(eIndex) * getReligionCount();
 }
 
 int CvCity::getCityEffectCommerceModifier(CommerceTypes eIndex, TraitTypes eTrait) const
 {
-	return GET_PLAYER(getOwnerINLINE()).sumCityEffectValues(this, &CityEffect::getCommerceModifier, eIndex, eTrait);
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+
+	return kOwner.sumCityEffectValues(this, &CityEffect::getCommerceModifier, eIndex, eTrait) + (isCapital() ? kOwner.getTimeZoneCommerceModifier(eIndex, eTrait) : 0);
+}
+
+// The commerce of the city from the tags of the mod, for getBaseCommerceRateTimes100 (added by Trait Workshop): SpecialistCommerceChanges,
+// the angry and the unhealthy, the world wonders, NearbyCityCommerce, the CityEffects and CapitalBuildingEffects
+int CvCity::getTraitCommerceTimes100(CommerceTypes eIndex) const
+{
+	return 100 * (getSpecialistTypeExtraCommerce(eIndex) + getAngryCommerce(eIndex) + getUnhealthyCommerce(eIndex) + getTraitWorldWonderCommerce(eIndex)
+		+ getNearbyCityCommerce(eIndex) + getCityEffectCommerce(eIndex) + getCapitalBuildingCommerce(eIndex)) + getPopulationCommerceTimes100(eIndex);
+}
+
+// The % of the traits, for getTotalCommerceRateModifier (added by Trait Workshop): Religion/CommercePercents for each religion in the city,
+// and the CityEffects with TimeZones
+int CvCity::getTraitCommerceRateModifier(CommerceTypes eIndex) const
+{
+	return GET_PLAYER(getOwnerINLINE()).getCommercePercentPerReligion(eIndex) * getReligionCount() + getCityEffectCommerceModifier(eIndex);
 }
 
 // SpecialistGreatPeoplePoints of the traits of the owner (added by Trait Workshop): iChange specialists (settled great people too)
@@ -1243,6 +1265,8 @@ int CvCity::getDynamicBuildingYieldByBuilding(YieldTypes eIndex, BuildingTypes e
 		{
 			iYield += getBuildingChangeTotal(eBuilding, BUILDINGCHANGE_EFFECT_YIELD, eIndex) * getNumActiveBuilding(eBuilding);
 		}
+
+		iYield += getBuildingEraYield(eBuilding, eIndex) * getNumActiveBuilding(eBuilding);	// BuildingEraChanges of the traits
 	}
 
 	return iYield;
@@ -2010,7 +2034,7 @@ bool CvCity::hasOtherBuildingOfClass(BuildingTypes eBuilding) const
 	return false;
 }
 
-// BuildingEffects/iAirlift of the traits of the owner: the slots of this city. An inland city has none with bAirliftCoastalOnly
+// BuildingEffects/iAirlift of the traits of the owner: the slots of this city. A city that does not meet Airlift/CityCondition has none
 int CvCity::getTraitAirlift() const
 {
 	const std::vector<TraitTypes>& aeTraits = GET_PLAYER(getOwnerINLINE()).getHeldTraits();
@@ -2021,7 +2045,7 @@ int CvCity::getTraitAirlift() const
 	{
 		CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
 
-		if (kTrait.getAirlift() != 0 && (!kTrait.isAirliftCoastalOnly() || isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN())))
+		if (kTrait.getAirlift() != 0 && isCityConditionMet(kTrait.getAirliftCityCondition()))
 		{
 			iAirlift += kTrait.getAirlift();
 		}
@@ -2030,9 +2054,9 @@ int CvCity::getTraitAirlift() const
 	return iAirlift;
 }
 
-// The limits of iAirlift, for CvUnit::canAirliftAt: iAirliftRange (the distance of the air units), bAirliftCoastalOnly (both cities)
-// and bAirliftNoOcean (both cities in one region, land joined by shallow water; AirliftOceanTech ends it). An airport in this city
-// lifts to any city, and with several traits one that allows it is enough
+// BuildingEffects/Airlift, the limits of iAirlift, for CvUnit::canAirliftAt: iRange (the distance of the air units), CityCondition (both
+// cities) and bNoOcean (both cities in one region, land joined by shallow water; OceanTech ends it). An airport in this city lifts to
+// any city, and with several traits one that allows it is enough
 bool CvCity::canTraitAirliftTo(const CvCity* pTargetCity) const
 {
 	const std::vector<TraitTypes>& aeTraits = GET_PLAYER(getOwnerINLINE()).getHeldTraits();
@@ -2055,7 +2079,7 @@ bool CvCity::canTraitAirliftTo(const CvCity* pTargetCity) const
 
 		bLimited = true;
 
-		if (kTrait.isAirliftCoastalOnly() && (!isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()) || !pTargetCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN())))
+		if (!isCityConditionMet(kTrait.getAirliftCityCondition()) || !pTargetCity->isCityConditionMet(kTrait.getAirliftCityCondition()))
 		{
 			continue;
 		}
@@ -2377,7 +2401,7 @@ bool CvCity::isFoodProduction(ProjectTypes /*eProject*/) const
 	return GET_PLAYER(getOwnerINLINE()).isFoodProductionProjects();
 }
 
-// BuildingEraCommerceChanges of the traits (added by Trait Workshop): the eras that the owner has entered since the building was built. The
+// BuildingEraChanges of the traits (added by Trait Workshop): the eras that the owner has entered since the building was built. The
 // year it was built stays when the city changes hands (CvPlayer::acquireCity). A free building has none
 int CvCity::getNumErasSinceBuilt(BuildingTypes eBuilding) const
 {
@@ -2392,6 +2416,21 @@ int CvCity::getBuildingEraCommerce(BuildingTypes eBuilding, CommerceTypes eComme
 	int iChange = GET_PLAYER(getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getBuildingEraCommerceChange, GC.getBuildingInfo(eBuilding).getBuildingClassType(), eCommerce);
 
 	return ((iChange == 0) ? 0 : iChange * getNumErasSinceBuilt(eBuilding));
+}
+
+// The same for the yields, for getDynamicBuildingYieldByBuilding
+int CvCity::getBuildingEraYield(BuildingTypes eBuilding, YieldTypes eYield) const
+{
+	int iChange = GET_PLAYER(getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getBuildingEraYieldChange, GC.getBuildingInfo(eBuilding).getBuildingClassType(), eYield);
+
+	return ((iChange == 0) ? 0 : iChange * getNumErasSinceBuilt(eBuilding));
+}
+
+// The dynamic yields depend on the building (added by Trait Workshop): its tech changes, or BuildingEraChanges of the traits. For
+// processBuilding
+bool CvCity::isDynamicYieldBuilding(BuildingTypes eBuilding) const
+{
+	return (GC.getBuildingInfo(eBuilding).getNumBuildingChanges() > 0 || GET_PLAYER(getOwnerINLINE()).hasTraitFlag(&CvTraitInfo::isAnyBuildingEraYieldChange));
 }
 
 // GAMEOPTION_MULTIPLE_PRODUCTION (added by Trait Workshop, with the rules of the Multiple Production mod of denev): the overflow of
@@ -2460,7 +2499,7 @@ int CvCity::doOverflowGold(int iLostProduction, int iItemProductionModifier, int
 	return iGold;
 }
 
-// BuildingEffects/AirliftText, AirliftHelp and AirliftButton (added by Trait Workshop): the trait whose name and button the airlift of this
+// Text, Help and Button of BuildingEffects/Airlift (added by Trait Workshop): the trait whose name and button the airlift of this
 // city shows, NO_TRAIT for the normal airlift (a city with an airport) or none
 TraitTypes CvCity::getAirliftTrait() const
 {
@@ -2476,7 +2515,7 @@ TraitTypes CvCity::getAirliftTrait() const
 	{
 		CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
 
-		if (kTrait.getAirlift() > 0 && (!kTrait.isAirliftCoastalOnly() || isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+		if (kTrait.getAirlift() > 0 && isCityConditionMet(kTrait.getAirliftCityCondition())
 			&& (kTrait.getAirliftText()[0] != '\0' || kTrait.getAirliftHelp()[0] != '\0' || kTrait.getAirliftButton()[0] != '\0'))
 		{
 			return aeTraits[iI];
@@ -2484,4 +2523,208 @@ TraitTypes CvCity::getAirliftTrait() const
 	}
 
 	return NO_TRAIT;
+}
+
+// The part of doTurn for the tags added by Trait Workshop, before the growth and the production of the turn
+void CvCity::doTurnTraitWorkshop()
+{
+	int iI;
+
+	updatePlotRadius();
+	updateCultureRange(true);
+
+	updateAqueduct();	// LongAqueduct of the traits (added by Trait Workshop): the land may have changed
+
+	// VicinityBonusYieldChanges of buildings (added by Trait Workshop): the plots of the city radius may have changed
+	updateDynamicBuildingYields();
+
+	// CityEffects of the traits (added by Trait Workshop): a CityCondition may have changed without a refresh of its own. Not the
+	// trade routes: CvPlayer::doTurn updates them after the cities
+	updateCityEffects(false);
+
+	// AngryYieldChanges and the like (added by Trait Workshop): before the growth and the production of this turn
+	updateMiseryChanges();
+
+	updateSiege();	// Siege of the traits (added by Trait Workshop): before the growth
+
+	// OnBeginTurn of the buildings (added by Trait Workshop): once for each building the city has (not obsolete), before the
+	// growth and the production of this turn
+	for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+	{
+		if (GC.getBuildingInfo((BuildingTypes)iI).getEvents().has(BUILDING_EVENT_BEGIN_TURN) && getNumActiveBuilding((BuildingTypes)iI) > 0)
+		{
+			doBuildingEvent((BuildingTypes)iI, BUILDING_EVENT_BEGIN_TURN);
+		}
+	}
+}
+
+// The part of processBonus for the city effects of FFH2 (added by Trait Workshop)
+void CvCity::processBonusTraitWorkshop(BonusTypes eBonus, int iChange)
+{
+	int iI;
+
+	CvBonusInfo& kBonus = GC.getBonusInfo(eBonus);
+
+	if (kBonus.getGreatPeopleRateModifier() != 0)
+	{
+		changeGreatPeopleRateModifier(kBonus.getGreatPeopleRateModifier() * iChange);
+	}
+
+	if (kBonus.getMaintenanceModifier() != 0)
+	{
+		changeMaintenanceModifier(kBonus.getMaintenanceModifier() * iChange);
+	}
+
+	// With the yield modifiers of the buildings for bonuses (BonusYieldModifiers), so the city help shows them as from resources
+	for (iI = 0; iI < NUM_YIELD_TYPES; iI++)
+	{
+		if (kBonus.getYieldModifier(iI) != 0)
+		{
+			changeBonusYieldRateModifier(((YieldTypes)iI), (kBonus.getYieldModifier(iI) * iChange));
+		}
+	}
+
+	for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
+	{
+		if (kBonus.getCommerceModifier(iI) != 0)
+		{
+			changeCommerceRateModifier(((CommerceTypes)iI), (kBonus.getCommerceModifier(iI) * iChange));
+		}
+	}
+}
+
+// Tech changes of the building (added by Trait Workshop): the building count and obsolescence are already updated here
+void CvCity::updateBuildingEffects(BuildingTypes eBuilding)
+{
+	if (isDynamicYieldBuilding(eBuilding))
+	{
+		updateDynamicBuildingYields();
+		updateBuildingChangeSpecialists();
+	}
+
+	// World wonder changes of the building (added by Trait Workshop): the building count and obsolescence are already updated
+	// here. The world wonder count is updated after this (changeNumWorldWonders updates again).
+	if (GC.getBuildingInfo(eBuilding).isAnyWorldWonderChange())
+	{
+		GET_PLAYER(getOwnerINLINE()).updateWorldWonderEffects();
+	}
+
+	// LongAqueduct of the traits (added by Trait Workshop): the building count and obsolescence are already updated here
+	if (getAqueductSource() != NULL || GET_PLAYER(getOwnerINLINE()).hasTraitFlag(&CvTraitInfo::isLongAqueductBuildingClass, GC.getBuildingInfo(eBuilding).getBuildingClassType()))
+	{
+		updateAqueduct();
+	}
+
+	// Building iPlotRadius (added by Trait Workshop): the building count and obsolescence are already updated here
+	if (GC.getBuildingInfo(eBuilding).getPlotRadius() > 0)
+	{
+		updatePlotRadius();
+	}
+}
+
+// The good health of the specialists and the traits (added by Trait Workshop), a part of goodHealth
+int CvCity::getTraitWorkshopGoodHealth() const
+{
+	int iTotalHealth = 0;
+	int iHealth;
+
+	iHealth = getSpecialistGoodHealth();
+	if (iHealth > 0)
+	{
+		iTotalHealth += iHealth;
+	}
+
+	// iStateReligionHealth of the traits (added by Trait Workshop)
+	iHealth = getStateReligionTraitHealth();
+	if (iHealth > 0)
+	{
+		iTotalHealth += iHealth;
+	}
+
+	// iHealthPerReligion and BonusHealthChanges of the traits (added by Trait Workshop)
+	iHealth = getTraitReligionHealth();
+	if (iHealth > 0)
+	{
+		iTotalHealth += iHealth;
+	}
+	iTotalHealth += getTraitBonusHealth(true);
+	iTotalHealth += std::max(0, getTraitCommerceHealth());	// CommerceHealths of the traits (added by Trait Workshop)
+	iTotalHealth += std::max(0, getCityEffectHealth());	// iHealth of the CityEffects of the traits (added by Trait Workshop)
+	iTotalHealth += std::max(0, getMasterAndCapitalHealth());	// MultipleMasters and CapitalBuildingEffects of the traits (added by Trait Workshop)
+	iTotalHealth += std::max(0, getAqueductHealth());	// LongAqueduct/iHealthPerPlot of the traits (added by Trait Workshop)
+
+	return iTotalHealth;
+}
+
+// The bad health of the traits (added by Trait Workshop, 0 or less), a part of badHealth
+int CvCity::getTraitBadHealth() const
+{
+	int iTotalHealth = 0;
+	int iHealth;
+
+	iHealth = getStateReligionTraitHealth();
+	if (iHealth < 0)
+	{
+		iTotalHealth += iHealth;
+	}
+
+	// iHealthPerReligion and BonusHealthChanges of the traits (added by Trait Workshop)
+	iHealth = getTraitReligionHealth();
+	if (iHealth < 0)
+	{
+		iTotalHealth += iHealth;
+	}
+	iTotalHealth += getTraitBonusHealth(false);
+	iTotalHealth += std::min(0, getTraitCommerceHealth());	// CommerceHealths of the traits (added by Trait Workshop)
+	iTotalHealth += std::min(0, getCityEffectHealth());	// iHealth of the CityEffects of the traits (added by Trait Workshop)
+	iTotalHealth += std::min(0, getAqueductHealth());	// LongAqueduct/iHealthPerPlot of the traits (added by Trait Workshop)
+
+	return iTotalHealth;
+}
+
+// iExperience of Hurrys of the traits (added by Trait Workshop): the first such unit completed after the hurry
+void CvCity::applyHurryExperience(CvUnit* pUnit, UnitTypes eTrainUnit)
+{
+	if (eTrainUnit == m_eHurriedUnit && m_eHurriedUnitHurry != NO_HURRY)
+	{
+		int iHurryExperience = GET_PLAYER(getOwnerINLINE()).getTraitHurryExperience(m_eHurriedUnitHurry, eTrainUnit);
+		if (iHurryExperience > 0 && pUnit->canAcquirePromotionAny())
+		{
+			pUnit->changeExperience(iHurryExperience);
+			pUnit->testPromotionReady();
+		}
+		m_eHurriedUnit = NO_UNIT;
+		m_eHurriedUnitHurry = NO_HURRY;
+	}
+}
+
+// The traits and the hooks of a building completed by production (added by Trait Workshop)
+void CvCity::doBuildingBuiltTraits(BuildingTypes eConstructBuilding, int iProductionNeeded)
+{
+	GET_PLAYER(getOwnerINLINE()).updateConditionalTraits();	// PrereqBuildingClass of ConditionalFreeTraits (added by Trait Workshop)
+
+	// iWonderGreatPeopleTurns and iWonderProductionCulturePercent of the traits (added by Trait Workshop)
+	doWonderCompletedTraits(eConstructBuilding, iProductionNeeded);
+
+	// OnBuilt of the building (added by Trait Workshop): completed by production, not the free buildings
+	if (GC.getBuildingInfo(eConstructBuilding).getEvents().has(BUILDING_EVENT_BUILT))
+	{
+		doBuildingEvent(eConstructBuilding, BUILDING_EVENT_BUILT);
+	}
+	// PyOnBuildingBuilt of the traits of the owner (added by Trait Workshop): the same buildings as PyOnBuilt
+	GET_PLAYER(getOwnerINLINE()).doTraitPythonHook(TRAIT_PYHOOK_BUILDING_BUILT, CvTraitHookArgs().addCity(this).addInt(eConstructBuilding));
+
+	// PyOnOtherWonderBuilt of the traits of the other players (added by Trait Workshop): the same buildings as PyOnBuildingBuilt,
+	// the wonders (world, team and national)
+	if (isLimitedWonderClass((BuildingClassTypes)GC.getBuildingInfo(eConstructBuilding).getBuildingClassType()))
+	{
+		int iHookPlayer;
+		for (iHookPlayer = 0; iHookPlayer < MAX_PLAYERS; iHookPlayer++)
+		{
+			if (iHookPlayer != getOwnerINLINE() && GET_PLAYER((PlayerTypes)iHookPlayer).isAlive())
+			{
+				GET_PLAYER((PlayerTypes)iHookPlayer).doTraitPythonHook(TRAIT_PYHOOK_OTHER_WONDER_BUILT, CvTraitHookArgs().addCity(this).addInt(eConstructBuilding).addInt(getOwnerINLINE()));
+			}
+		}
+	}
 }

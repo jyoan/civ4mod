@@ -26,10 +26,13 @@ The code of the mod is mostly in its own files. Copy them into your source folde
 | `CvSpellInfo.cpp`, `CvSpells.cpp` | The spells (the system of FFH2): the info class and what the spells do. See `spell.md`. |
 | `CvAIControl.cpp`, `CvAqueduct.cpp`, `CvBarbarianAllies.cpp`, `CvBuyCity.cpp`, `CvCityRelocate.cpp`, `CvCivicSlots.cpp`, `CvConquestKnowledge.cpp`, `CvExcommunication.cpp`, `CvFacing.cpp`, `CvFoodSharing.cpp`, `CvFoundingVassal.cpp`, `CvGreatPeople.cpp`, `CvJustWar.cpp`, `CvLabyrinth.cpp`, `CvLaws.cpp`, `CvLeaderChange.cpp`, `CvLendLease.cpp`, `CvMapWrap.cpp`, `CvMarriage.cpp`, `CvOccupation.cpp`, `CvPersonalUnion.cpp`, `CvProductionTransfer.cpp`, `CvRegions.cpp`, `CvRevealedPlans.cpp`, `CvRivers.cpp`, `CvRuleChanges.cpp`, `CvSeaCities.cpp`, `CvSeaStart.cpp`, `CvSiege.cpp`, `CvSmuggling.cpp`, `CvSplitEmpire.cpp`, `CvTimeZones.cpp`, `CvTraitBonuses.cpp`, `CvTribute.cpp`, `CvTunnels.cpp`, `CvWarDiplomacy.cpp`, `CvWonderReplica.cpp` | One mechanism each (units that the AI moves and storms, long aqueducts, the allies of the barbarians, cities that move, several civics in one civic option, excommunication and crusades, vassals and masters made at the first city, great people, the labyrinth and the walls on borders, new leaders during the game, lending units, the connected edges of the map, regions, revealed plans, digging rivers, cities in the ocean, the start at sea, the espionage mission that smuggles resources, dividing the empire and loyal vassals, the resources of the traits, tunnels, non-aggression pacts, provoked wars, hired wars, capitulation before a war, copies of world wonders, occupied land, besieged cities, technologies and research from conquered cities, constants that change for one civilization (`RuleChanges`), marriages, personal unions, the time zones with a city, shared food, tributes, bought cities, the front and the rear of a unit, just wars and laws). The comment at the top of each file says what is in it and which functions start it. |
 | `CvCityTags.cpp`, `CvCityAITags.cpp`, `CvGameTags.cpp`, `CvGameTextMgrTags.cpp`, `CvInfoTags.cpp`, `CvPlayerTags.cpp`, `CvPlayerAITags.cpp`, `CvPlotTags.cpp`, `CvTeamTags.cpp`, `CvUnitTags.cpp`, `CvUnitAITags.cpp` | The other functions that the mod added to a class of BtS, one file for each class (the getters of the tags, the effects, the help texts, the AI values). |
+| `CvStartBias.h`, `CvStartBias.cpp` | The start bias of the civilizations and the traits, for `CvPlayer::findStartingPlot`. |
+| `CvInterfaceTags.cpp` | The interface: the clicks and the help of the widgets (`CvDLLWidgetData`), the popups (`CvDLLButtonPopup`), the messages between the computers (`CvNetModNetMessage`) and the plots picked for a build (`CvGame`). |
 | `CvInfosReadUtils.h`, `CvGameTextMgrUtils.h` | Helpers shared by several files: reading lists of tags from the XML and the cache, and parts of the help texts. |
 | `CvInfoBlocks.cpp` | The tags of the mod in the info classes: their default values, the arrays that the destructors free, the reading from the XML and the cache (see "Infos" below). |
 | `CvSaveBlocks.cpp` | The data of the mod in the classes of the game: its initialization and its block in the saves (see "The members of the classes of the game" and "Saves" below). |
 | `CvSaveLegacy.cpp` | Loading the saves of Trait Workshop before 3.0. **Leave it out** (see "Saves"). |
+| `CyTraitWorkshop.cpp` | The functions that the mod added to `CyPlayer`, `CyCity`, `CyUnit`, `CyPlot`, `CyMap`, `CyTeam`, `CyGame` and `CyGameTextMgr`. |
 | `CyCityInterface2.cpp`, `CyPlayerInterface3.cpp`, `CyInfoInterface4.cpp` | More Python functions for `CyCity`, `CyPlayer` and the info classes (see "Python" below). |
 
 The functions in these files are members of the classes of BtS (`CvPlayer`, `CvCity`, `CvUnit` and the others). Their declarations and the new members of the classes are in the headers of BtS, so the files work only together with the changes to the headers.
@@ -38,7 +41,7 @@ Taking the whole mod is the way that has been tested. To leave out one mechanism
 
 ## The changes to the files of BtS
 
-The mod changes 79 files of BtS. Since version 3.0 the files of BtS hold only what cannot be somewhere else:
+The mod changes 75 files of BtS. Since version 3.0 the files of BtS hold only what cannot be somewhere else:
 
 - **Headers:** the new members and the declarations of the new functions, mostly in blocks at the end of a class or next to the members that they belong to.
 - **Constructors, `reset()` and destructors:** the initialization of the new members and of their arrays. In most classes it is one call (see "The members of the classes of the game" and "Infos").
@@ -46,6 +49,52 @@ The mod changes 79 files of BtS. Since version 3.0 the files of BtS hold only wh
 - **Lines inside the functions of BtS:** a new condition or a new term in a function of BtS. Most of them are in the AI (`CvPlayerAI.cpp`, `CvCityAI.cpp`, `CvUnitAI.cpp`) and the help texts (`CvGameTextMgr.cpp`). Merge these by hand.
 - **Saves:** one call at the end of `read` and `write` (see "Saves").
 - **Functions of BtS with new parameters.** All the new parameters have default values, so the calls of your mod still compile: `CvCity::hurryCost`, `getHurryCost`, `getHurryCostModifier` (`eHurry`), `CvCity::getRevoltTestProbability` (`eCulturalOwner`), `CvPlayer::getEspionageSpending` (`iTotalPoints`), `CvPlayer::canForceCivics`, `canForceReligion` (`bAnyCivic`, `bAnyReligion`), `CvPlayerAI::AI_goldPerTurnTradeVal`, `AI_goldTradeValuePercent` (`eGiver`), `CvPlayerAI::AI_espionageVal` (`bIgnoreCost`), `CvPlot::canHaveFeature` (`bAsRiver`), `CvSelectionGroup::groupBuild` (`iPlotIndex`), `CvTeamAI::AI_startWarVal` (`bIgnoreCloseness`), `CvUnit::build` (`pPlot`).
+
+Most code of more than three lines is a function in a file of the mod, and the function of BtS calls it in one line. Every call has a comment with "Trait Workshop". These calls do the most:
+
+| Function of BtS | Functions of the mod that it calls |
+|---|---|
+| `CvPlayer::acquireCity` | `getPassedOnCityValues`, `setPassedOnCityValues`, `takeConquestCulture`, `doCityAcquiredTraits` |
+| `CvPlayer::doTurn` | `doTurnTraitWorkshop` |
+| `CvPlayer::doTurnUnits` | `doDelayedSpells` |
+| `CvPlayer::found` | `doCityFoundedTraits` |
+| `CvPlayer::foundReligion` | `doReligionFoundedTraits` |
+| `CvPlayer::setAlive` | `doEliminationTraits` |
+| `CvPlayer::setCurrentEra` | `doEraChangedTraits` |
+| `CvPlayer::changeAnarchyTurns` | `doAnarchyGoldenAge` |
+| `CvPlayer::verifyCivics` | `adoptReplacingCivic`, `moveCivicToFirstSlot`, `verifyOtherCivicSlots` |
+| `CvPlayer::canRevolution` | `canAdoptCivicEntries`, `hasNoForcedCivics` |
+| `CvPlayer::canCreate` | `hasProjectPrereqs` |
+| `CvPlayer::getProductionNeeded` | `getGrownUnitCost` |
+| `CvPlayer::calculateUnitCost` | `addFreeSummonedUnits` |
+| `CvPlayer::handleDiploEvent` | `rememberDemand` |
+| `CvTeam::declareWar` | `startWarTraits` |
+| `CvTeam::makePeace` | `endWarTraits` |
+| `CvTeam::setAtWar` | `updateWarTraits` |
+| `CvTeam::setVassal` | `updateVassalTraits`, `doVassalHooks` |
+| `CvTeam::makeHasMet` | `doFirstContactHooks` |
+| `CvTeam::setHasTech` | `doTechAcquiredEvents` |
+| `CvTeam::getResearchCost` | `getTechCostMembers`, `getTraitTechCost` |
+| `CvGame::setInitialItems` | `startTraits` |
+| `CvGame::isValidVoteSelection` | `isValidReligiousVote` |
+| `CvGame::addVoteSelection` | `addReligiousVoteOptions` |
+| `CvGame::doVoteSelection` | `applyVoteIntervalPercent` |
+| `CvCity::doTurn` | `doTurnTraitWorkshop` |
+| `CvCity::processBonus` | `processBonusTraitWorkshop` |
+| `CvCity::processBuilding` | `updateBuildingEffects` |
+| `CvCity::goodHealth` | `getTraitWorkshopGoodHealth` |
+| `CvCity::badHealth` | `getTraitBadHealth` |
+| `CvCity::popOrder` | `applyHurryExperience`, `doBuildingBuiltTraits` |
+| `CvPlot::movementCost` | `getExtraMoveCost` |
+| `CvPlot::setImprovementType` | `doImprovementChanged` |
+| `CvPlot::setRevealed` | `doExplored` |
+| `CvPlot::doFeature` | `doFeatureConversion` |
+| `CvUnit::move` | `doMoveEffects` |
+| `CvUnit::pillage` | `doPillagePromotions`, `doPillageEvents` |
+| `CvUnit::baseMoves` | `getTraitMoves` |
+| `CvUnit::maxCombatStr` | `getAttackedCombatModifier` |
+| `CvUnit::getExtraCombatPercent` | `getConditionalCombatPercent` |
+| `CvUnit::setHasPromotion` | `processPromotionTraitWorkshop` |
 
 The largest changes are in `CvInfos.h` (the members and the getters of the tags of the infos), `CvGameTextMgr.cpp`, `CvPlayer.cpp`, `CvCity.cpp`, `CvPlayerAI.cpp` and `CvUnit.cpp`.
 
@@ -70,7 +119,7 @@ The mod adds values at the end of some enums of `CvEnums.h`, and exposes them to
 |---|---|---|
 | `GameOptionTypes` | `GAMEOPTION_MULTIPLE_PRODUCTION`, `GAMEOPTION_ALWAYS_WAR_AI`, `GAMEOPTION_NO_CIV_TRAITS`, `GAMEOPTION_NO_LEADER_TRAITS` | The order of `CIV4GameOptionInfos.xml` |
 | `CommandTypes` | `COMMAND_CAST`, `COMMAND_LEND_LEASE`, `COMMAND_TURN` | The order of `CIV4CommandInfos.xml` |
-| `TradeableItems` | `TRADE_NON_AGGRESSION` | |
+| `TradeableItems` | `TRADE_NON_AGGRESSION`, `TRADE_MARRIAGE` | |
 | `DiploEventTypes` | `DIPLOEVENT_PROVOKE_WAR` | |
 | `CivilopediaPageTypes` | `CIVILOPEDIA_PAGE_TRAIT`, `CIVILOPEDIA_PAGE_SPELL` | The list of pages in `CvPediaMain.py` |
 | `WidgetTypes` | `WIDGET_PEDIA_JUMP_TO_TRAIT`, `WIDGET_PEDIA_JUMP_TO_SPELL` | |
@@ -78,7 +127,7 @@ The mod adds values at the end of some enums of `CvEnums.h`, and exposes them to
 | `ActionSubTypes` | `ACTIONSUBTYPE_SPELL` | |
 | `GlobeLayerTypes` | `GLOBE_LAYER_REGION` | |
 
-New enums: `SpellTypes`, `ExplorePlotTypes`, `ImprovementLimitTypes`, `GlobeLayerRegionOptionTypes`, and the lists of the trait hooks, abilities and civic rules (`TRAIT_PYHOOK_LIST`, `TRAIT_ABILITY_LIST`, `TRAIT_CIVIC_RULE_LIST`).
+New enums: `SpellTypes`, `JustWarTypes`, `FacingSideTypes`, `ExplorePlotTypes`, `ImprovementLimitTypes`, `GlobeLayerRegionOptionTypes`, and the lists of the trait hooks, abilities and civic rules (`TRAIT_PYHOOK_LIST`, `TRAIT_ABILITY_LIST`, `TRAIT_CIVIC_RULE_LIST`).
 
 If your mod also added values to the same enums, put both in one order, and make the XML and the Python follow it. The number of game options is saved by `CvInitCore`, and the number of feats by `CvPlayer`. When that number changes, the saves made before the change can no longer be read, unless the `read` function handles the old number, as `CvInitCore::read` of the mod does.
 

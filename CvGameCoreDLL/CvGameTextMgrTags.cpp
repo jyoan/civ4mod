@@ -2403,8 +2403,8 @@ void CvGameTextMgr::parseCivicInfoUnitCombats(CvWStringBuffer& szHelpText, Civic
 	}
 }
 
-// BuildingEraCommerceChanges of the traits of the active player (added by Trait Workshop), in the help of a building
-void CvGameTextMgr::buildTraitEraCommerceString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding)
+// BuildingEraChanges of the traits of the active player (added by Trait Workshop), in the help of a building
+void CvGameTextMgr::buildTraitEraChangesString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding)
 {
 	PlayerTypes ePlayer = GC.getGameINLINE().getActivePlayer();
 	int iI;
@@ -2418,10 +2418,15 @@ void CvGameTextMgr::buildTraitEraCommerceString(CvWStringBuffer& szBuffer, Build
 	for (iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
 		const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+		int* paiYields = kTrait.getBuildingEraYieldChangeArray(GC.getBuildingInfo(eBuilding).getBuildingClassType());
 		int* paiCommerces = kTrait.getBuildingEraCommerceChangeArray(GC.getBuildingInfo(eBuilding).getBuildingClassType());
+		if (paiYields != NULL)
+		{
+			setYieldChangeHelp(szBuffer, gDLL->getText("TXT_KEY_BUILDING_ERA_CHANGE", kTrait.getTextKeyWide()).c_str(), L": ", L"", paiYields);
+		}
 		if (paiCommerces != NULL)
 		{
-			setCommerceChangeHelp(szBuffer, gDLL->getText("TXT_KEY_BUILDING_ERA_COMMERCE", kTrait.getTextKeyWide()).c_str(), L": ", L"", paiCommerces);
+			setCommerceChangeHelp(szBuffer, gDLL->getText("TXT_KEY_BUILDING_ERA_CHANGE", kTrait.getTextKeyWide()).c_str(), L": ", L"", paiCommerces);
 		}
 	}
 }
@@ -2487,8 +2492,8 @@ void CvGameTextMgr::setBuildingHelpModEffects(CvWStringBuffer& szBuffer, Buildin
 	// GlobalBuildingExtraCommerces (added by Trait Workshop)
 	buildGlobalBuildingExtraCommercesString(szBuffer, eBuilding);
 
-	// BuildingEraCommerceChanges of the traits (added by Trait Workshop)
-	buildTraitEraCommerceString(szBuffer, eBuilding);
+	// BuildingEraChanges of the traits (added by Trait Workshop)
+	buildTraitEraChangesString(szBuffer, eBuilding);
 
 	// BuildingCosts of the traits (added by Trait Workshop)
 	buildTraitBuildingCostString(szBuffer, eBuilding);
@@ -3467,6 +3472,15 @@ void CvGameTextMgr::setCommerceHelpModSources(CvWStringBuffer& szBuffer, CvCity&
 		iBaseCommerceRate += 100 * iCityEffectCommerce;
 	}
 
+	// CapitalBuildingEffects of the traits (added by Trait Workshop)
+	int iCapitalBuildingCommerce = city.getCapitalBuildingCommerce(eCommerceType);
+	if (0 != iCapitalBuildingCommerce)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_CAPITAL_BUILDING_COMMERCE", iCapitalBuildingCommerce, info.getChar()));
+		szBuffer.append(NEWLINE);
+		iBaseCommerceRate += 100 * iCapitalBuildingCommerce;
+	}
+
 	int iPopulationCommerce = city.getPopulationCommerceTimes100(eCommerceType);
 	if (0 != iPopulationCommerce)
 	{
@@ -3564,4 +3578,237 @@ void CvGameTextMgr::setPlotHelpDistantCity(CvWStringBuffer& szString, CvPlot* pP
 	{
 		szString.append(gDLL->getText("TXT_KEY_PLOT_DISTANT_CITY_NO", iDistance, iMinDistance));
 	}
+}
+
+// PrereqOrTraits and ReplacedBuild of the builds (added by Trait Workshop): the help lists the builds of the active player. Without
+// one (the pedia from the main menu) it lists them all.
+bool isBuildForActivePlayer(BuildTypes eBuild)
+{
+	PlayerTypes ePlayer = GC.getGameINLINE().getActivePlayer();
+
+	return (ePlayer == NO_PLAYER || GET_PLAYER(ePlayer).canBuildByTraits(eBuild));
+}
+
+// AttitudeCombatPercents of the promotions (added by Trait Workshop): for the combat odds, a line for each attitude with AI players
+// ("<attitude> civs: +X%"), and a line for the part over the caps of the promotions
+static void appendAttitudeCombatLines(CvWStringBuffer& szString, const CvUnit* pUnit)
+{
+	int iTotal = pUnit->getAttitudeCombatPercent();
+	int iRaw = 0;
+	int iPercent;
+	int iI;
+
+	if (iTotal == 0)
+	{
+		return;
+	}
+
+	for (iI = 0; iI < NUM_ATTITUDE_TYPES; iI++)
+	{
+		iPercent = pUnit->getAttitudeCombatPercentOf((AttitudeTypes)iI);
+		if (iPercent != 0)
+		{
+			iRaw += iPercent;
+			szString.append(NEWLINE);
+			szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_ATTITUDE_STRENGTH", GC.getAttitudeInfo((AttitudeTypes)iI).getTextKeyWide(), iPercent));
+		}
+	}
+
+	if (iTotal != iRaw)
+	{
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_ATTITUDE_CAP", iTotal - iRaw));
+	}
+}
+
+// All the civilizations of the leader have the trait (added by Trait Workshop). The screens that list the leaders give no civilization
+bool isTraitOfLeaderCivilizations(LeaderHeadTypes eLeader, int iTrait)
+{
+	bool bFound = false;
+	int iI;
+
+	for (iI = 0; iI < GC.getNumCivilizationInfos(); ++iI)
+	{
+		if (GC.getCivilizationInfo((CivilizationTypes)iI).isLeaders(eLeader))
+		{
+			if (!GC.getCivilizationInfo((CivilizationTypes)iI).hasTrait(iTrait))
+			{
+				return false;
+			}
+			bFound = true;
+		}
+	}
+
+	return bFound;
+}
+
+// AttitudeCombatPercents, iAnarchy and iGoldenAge of the promotions (added by Trait Workshop), for the combat odds
+void appendPromotionCombatLines(CvWStringBuffer& szString, const CvUnit* pUnit)
+{
+	int iModifier;
+
+	appendAttitudeCombatLines(szString, pUnit);
+
+	iModifier = pUnit->getAnarchyCombatModifier();
+	if (iModifier != 0)
+	{
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_ANARCHY_MOD", iModifier));
+	}
+
+	iModifier = pUnit->getGoldenAgeCombatModifier();
+	if (iModifier != 0)
+	{
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_GOLDEN_AGE_MOD", iModifier));
+	}
+}
+
+// Tunnel entrances of the mountain range (bTunnel, added by Trait Workshop). All the entrances count, seen or not
+void appendTunnelHelp(CvWStringBuffer& szString, const CvPlot* pPlot)
+{
+	if (pPlot->isPeak() && pPlot->getPeakRangeTunnels() > 0)
+	{
+		szString.append(NEWLINE);
+		if (pPlot->getPeakRangeTunnels() == 1)
+		{
+			szString.append(gDLL->getText("TXT_KEY_PLOT_TUNNEL_ONE_ENTRANCE"));
+		}
+		else
+		{
+			szString.append(gDLL->getText("TXT_KEY_PLOT_TUNNEL_ENTRANCES", pPlot->getPeakRangeTunnels()));
+		}
+	}
+}
+
+//	DisableTraits (added by Trait Workshop): "Cannot be obtained with: Nomad"; in the game, the traits of the active player
+void appendTechDisableTraits(CvWStringBuffer& szBuffer, TechTypes eTech, bool bCivilopediaText, bool bPlayerContext)
+{
+	if (GC.getTechInfo(eTech).getNumDisableTraits() > 0)
+	{
+		bool bFirstDisableTrait = true;
+		int iDisableTrait;
+		for (iDisableTrait = 0; iDisableTrait < GC.getTechInfo(eTech).getNumDisableTraits(); iDisableTrait++)
+		{
+			TraitTypes eDisableTrait = (TraitTypes)GC.getTechInfo(eTech).getDisableTraits(iDisableTrait);
+			if (bCivilopediaText || !bPlayerContext || GC.getGameINLINE().getActivePlayer() == NO_PLAYER || GET_PLAYER(GC.getGameINLINE().getActivePlayer()).hasTrait(eDisableTrait))
+			{
+				CvWString szDisableStart;
+				CvWString szDisableTrait;
+				szDisableStart.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_TECH_DISABLE_TRAITS").c_str());
+				szDisableTrait.Format(L"<link=literal>%s</link>", GC.getTraitInfo(eDisableTrait).getDescription());
+				setListHelp(szBuffer, szDisableStart, szDisableTrait, L", ", bFirstDisableTrait);
+				bFirstDisableTrait = false;
+			}
+		}
+	}
+}
+
+// Excommunication of the traits of eTargetPlayer (added by Trait Workshop): its own attitude toward ePlayer, which decides
+// whether it can have ePlayer excommunicated (CvPlayer::canExcommunicate)
+void appendExcommunicationAttitude(CvWStringBuffer& szBuffer, PlayerTypes ePlayer, PlayerTypes eTargetPlayer)
+{
+	const CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
+	CvWString szTempBuffer;
+
+	const CvPlayerAI& kJudge = GET_PLAYER(eTargetPlayer);
+	if (kJudge.getExcommunicationAttitude() != NO_ATTITUDE && kJudge.getTeam() != kPlayer.getTeam())
+	{
+		AttitudeTypes eJudgeAttitude = kJudge.getExcommunicationJudgeAttitude(ePlayer);
+		bool bCan = kJudge.canExcommunicate(ePlayer);
+		const char* szKey = "TXT_KEY_MISC_EXCOMMUNICATION_ATTITUDE";
+		if (bCan)
+		{
+			szKey = "TXT_KEY_MISC_EXCOMMUNICATION_TARGET";
+		}
+		else if (eJudgeAttitude <= kJudge.getExcommunicationAttitude())
+		{
+			// the attitude is low enough, but not the same state religion
+			szKey = "TXT_KEY_MISC_EXCOMMUNICATION_OTHER_RELIGION";
+		}
+		szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR(bCan ? "COLOR_NEGATIVE_TEXT" : "COLOR_HIGHLIGHT_TEXT"), gDLL->getText(szKey, kJudge.getNameKey(), GC.getAttitudeInfo(eJudgeAttitude).getTextKeyWide()).GetCString());
+		szBuffer.append(NEWLINE);
+		szBuffer.append(szTempBuffer);
+	}
+}
+
+// CommerceModifiers of the specialists of the city (added by Trait Workshop)
+int appendCommerceModifiers(CvWStringBuffer& szBuffer, const CvCity& city, CommerceTypes eCommerceType)
+{
+	CvCommerceInfo& info = GC.getCommerceInfo(eCommerceType);
+	int iModifier = 0;
+
+	int iSpecialistCommerceMod = 0;
+	for (int iSpecialist = 0; iSpecialist < GC.getNumSpecialistInfos(); iSpecialist++)
+	{
+		int iSpecialistCount = city.getSpecialistCount((SpecialistTypes)iSpecialist) + city.getFreeSpecialistCount((SpecialistTypes)iSpecialist);
+		iSpecialistCommerceMod += iSpecialistCount * GC.getSpecialistInfo((SpecialistTypes)iSpecialist).getCommerceModifier(eCommerceType);
+	}
+	if (0 != iSpecialistCommerceMod)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_YIELD_SPECIALIST_MODIFIER", iSpecialistCommerceMod, info.getChar()));
+		szBuffer.append(NEWLINE);
+		iModifier += iSpecialistCommerceMod;
+	}
+
+
+	// Resources: CommerceModifiers of the bonuses (added by Trait Workshop)
+	int iBonusCommerceMod = city.getBonusCommerceRateModifier(eCommerceType);
+	if (0 != iBonusCommerceMod)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_YIELD_BONUS", iBonusCommerceMod, info.getChar()));
+		szBuffer.append(NEWLINE);
+		iModifier += iBonusCommerceMod;
+	}
+
+	return iModifier;
+}
+
+// YieldModifiers of the specialists of the city (added by Trait Workshop)
+int appendSpecialistYieldModifiers(CvWStringBuffer& szBuffer, const CvCity& city, YieldTypes eYieldType)
+{
+	CvYieldInfo& info = GC.getYieldInfo(eYieldType);
+	int iBaseModifier = 0;
+
+	int iSpecialistMod = 0;
+	for (int iSpecialist = 0; iSpecialist < GC.getNumSpecialistInfos(); iSpecialist++)
+	{
+		int iSpecialistCount = city.getSpecialistCount((SpecialistTypes)iSpecialist) + city.getFreeSpecialistCount((SpecialistTypes)iSpecialist);
+		iSpecialistMod += iSpecialistCount * GC.getSpecialistInfo((SpecialistTypes)iSpecialist).getYieldModifier(eYieldType);
+	}
+	if (0 != iSpecialistMod)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_YIELD_SPECIALIST_MODIFIER", iSpecialistMod, info.getChar()));
+		szBuffer.append(NEWLINE);
+		iBaseModifier += iSpecialistMod;
+	}
+
+	return iBaseModifier;
+}
+
+// iStateReligionGreatPeopleRateModifier of the traits, in a city with the state religion (added by Trait Workshop)
+int appendReligionGreatPeopleModifiers(CvWStringBuffer& szBuffer, const CvCity& city, CvTraitInfo& trait)
+{
+	CvPlayer& owner = GET_PLAYER(city.getOwnerINLINE());
+	int iModifier = 0;
+	int iTraitMod;
+
+	iTraitMod = trait.getStateReligionGreatPeopleRateModifier();
+	if (0 != iTraitMod && owner.getStateReligion() != NO_RELIGION && city.isHasReligion(owner.getStateReligion()))
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_GREATPEOPLE_TRAIT_STATE_RELIGION", iTraitMod, trait.getTextKeyWide()));
+		szBuffer.append(NEWLINE);
+		iModifier += iTraitMod;
+	}
+
+	// iGreatPeopleRatePerReligion of the traits, for each religion in the city (added by Trait Workshop)
+	iTraitMod = trait.getGreatPeopleRatePerReligion() * city.getReligionCount();
+	if (0 != iTraitMod)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_GREATPEOPLE_TRAIT_RELIGIONS", iTraitMod, trait.getTextKeyWide()));
+		szBuffer.append(NEWLINE);
+		iModifier += iTraitMod;
+	}
+
+	return iModifier;
 }

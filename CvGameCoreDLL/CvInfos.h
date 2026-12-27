@@ -5437,6 +5437,14 @@ struct CapitalBuildingEffect
 	int iFreeSpecialist;
 	int iHappiness;
 	int iHealth;
+	std::vector<int> aiYieldChanges;	// [yield], empty when not set
+	std::vector<int> aiCommerceChanges;	// [commerce], empty when not set
+
+	int getFreeSpecialist() const;
+	int getHappiness() const;
+	int getHealth() const;
+	int getYieldChange(int iYield) const;
+	int getCommerceChange(int iCommerce) const;
 };
 
 // An item of Hurrys of the traits (added by Trait Workshop): the player can hurry this way without the civic that allows it, for
@@ -5649,6 +5657,8 @@ public:
 	int getStartBiasBonus(int i) const;				// Exposed to Python
 	bool isSeaStart() const;						// Exposed to Python: SeaStart (added by Trait Workshop)
 	int getSeaStartUnitClass() const;				// Exposed to Python
+	int getSeaStartMinLandDistance() const;			// Exposed to Python
+	int getSeaStartMaxLandDistance() const;			// Exposed to Python
 	bool isWrapX() const;							// MapWrap/bWrapX (added by Trait Workshop)
 	bool isWrapY() const;							// MapWrap/bWrapY (added by Trait Workshop)
 	bool isMeltIce() const;							// MapWrap/bMeltIce (added by Trait Workshop)
@@ -5687,6 +5697,7 @@ public:
 	int getNumFoundingOverlordCivilizations() const;	// Exposed to Python: FoundingOverlord/CivilizationTypes, the candidates
 	int getFoundingOverlordCivilizations(int i) const;	// Exposed to Python
 	const std::vector<int>& getFoundingOverlordCivilizationsVector() const;	// added by Trait Workshop
+	int getFoundingOverlordMinAreaPlots() const;	// Exposed to Python: FoundingOverlord/iMinAreaPlots (added by Trait Workshop)
 	int getIndependencePeaceGoldenAgePercent() const;		// Exposed to Python: FoundingOverlord/iPeaceGoldenAgePercent
 	int getIndependenceCityGoldenAgePercent() const;		// Exposed to Python: FoundingOverlord/iCityGoldenAgePercent
 	int getIndependenceEliminateGoldenAgePercent() const;	// Exposed to Python: FoundingOverlord/iEliminateGoldenAgePercent
@@ -5724,6 +5735,8 @@ public:
 	int getCapitalBuildingEffectSpecialist(int i) const;	// Exposed to Python
 	int getCapitalBuildingEffectHappiness(int i) const;		// Exposed to Python
 	int getCapitalBuildingEffectHealth(int i) const;		// Exposed to Python
+	int getCapitalBuildingEffectYield(int i, int iYield) const;		// Exposed to Python
+	int getCapitalBuildingEffectCommerce(int i, int iCommerce) const;	// Exposed to Python
 	bool isAnyCapitalBuildingEffect() const;
 	bool isSubmissionBeforeWar() const;				// Exposed to Python: Submission/bBeforeWar (added by Trait Workshop)
 	int getSubmissionPowerModifier() const;			// Exposed to Python: Submission/iPowerModifier
@@ -5743,7 +5756,7 @@ public:
 	bool isHireWarIgnoreAttitude() const;			// Exposed to Python: HireWar/bIgnoreAttitude (added by Trait Workshop)
 	int getHireWarPriceModifier() const;			// Exposed to Python: HireWar/iPriceModifier (added by Trait Workshop)
 	int getHireWarMaxCities() const;				// Exposed to Python: HireWar/iMaxCities (added by Trait Workshop)
-	bool isHireWarCoastalOnly() const;				// Exposed to Python: HireWar/bCoastalOnly (added by Trait Workshop)
+	const CityCondition& getHireWarCityCondition() const;	// HireWar/CityCondition (added by Trait Workshop)
 	int getHireWarGarrison() const;					// Exposed to Python: HireWar/iGarrison (added by Trait Workshop)
 	int getHireWarTurns() const;					// Exposed to Python: HireWar/iTurns (added by Trait Workshop)
 	bool isHireWarTotal() const;					// Exposed to Python: HireWar/bTotalWar (added by Trait Workshop)
@@ -5980,6 +5993,8 @@ public:
 	int* getYieldChangeArray() const;
 	int getHealthPerReligion() const;			// Exposed to Python
 	int getYieldPerReligion(int i) const;		// Exposed to Python
+	int getYieldPercentPerReligion(int i) const;	// Exposed to Python: Religion/YieldPercents
+	bool isAnyYieldPercentPerReligion() const;
 	int getFeatureHappinessChange(int iFeature) const;	// Exposed to Python
 	int getWorldWonderYieldChange(int i) const;	// Exposed to Python
 	int getGlobalWorldWonderYieldChange(int i) const;	// Exposed to Python
@@ -5990,6 +6005,9 @@ public:
 	int getBuildingHealthChange(int iBuildingClass) const;		// Exposed to Python
 	int getBuildingEraCommerceChange(int iBuildingClass, int iCommerce) const;	// Exposed to Python (added by Trait Workshop)
 	int* getBuildingEraCommerceChangeArray(int iBuildingClass) const;
+	int getBuildingEraYieldChange(int iBuildingClass, int iYield) const;	// Exposed to Python (added by Trait Workshop)
+	int* getBuildingEraYieldChangeArray(int iBuildingClass) const;
+	bool isAnyBuildingEraYieldChange() const;
 	int getBonusHappinessChange(int iBonus) const;	// Exposed to Python
 	int getBonusHealthChange(int iBonus) const;		// Exposed to Python
 	bool isAnyBonusHappinessOrHealthChange() const;
@@ -6002,6 +6020,7 @@ public:
 	int getNumTimeZones() const;	// Exposed to Python (added by Trait Workshop): TimeZones/iNumZones, 0 without the tag
 	int getSeaZoneLand() const;	// Exposed to Python (added by Trait Workshop): TimeZones/iSeaZoneLand
 	int getTimeZoneYieldModifier(int iYield) const;	// Exposed to Python (added by Trait Workshop)
+	int getTimeZoneCommerceModifier(int iCommerce) const;	// Exposed to Python (added by Trait Workshop)
 	// SeaCities (added by Trait Workshop): all exposed to Python
 	bool isFoundInOcean() const;		// bFoundInOcean
 	int getIslandTerrain() const;		// IslandTerrain, NO_TERRAIN for LAND_TERRAIN
@@ -6156,13 +6175,14 @@ public:
 	int getHurryAngerModifier() const;	// Exposed to Python: BuildingEffects/iHurryAngerModifier (added by Trait Workshop)
 	int getAirUnitCapacity() const;	// Exposed to Python: BuildingEffects/iAirUnitCapacity (added by Trait Workshop)
 	int getAirlift() const;	// Exposed to Python: BuildingEffects/iAirlift (added by Trait Workshop)
-	int getAirliftRange() const;	// Exposed to Python: BuildingEffects/iAirliftRange, 0 = no limit (added by Trait Workshop)
-	bool isAirliftCoastalOnly() const;	// Exposed to Python: BuildingEffects/bAirliftCoastalOnly (added by Trait Workshop)
-	bool isAirliftNoOcean() const;	// Exposed to Python: BuildingEffects/bAirliftNoOcean (added by Trait Workshop)
-	int getAirliftOceanTech() const;	// Exposed to Python: BuildingEffects/AirliftOceanTech, NO_TECH if none (added by Trait Workshop)
-	const TCHAR* getAirliftText() const;	// Exposed to Python: BuildingEffects/AirliftText (added by Trait Workshop)
-	const TCHAR* getAirliftHelp() const;	// Exposed to Python: BuildingEffects/AirliftHelp (added by Trait Workshop)
-	const TCHAR* getAirliftButton() const;	// Exposed to Python: BuildingEffects/AirliftButton (added by Trait Workshop)
+	// BuildingEffects/Airlift (added by Trait Workshop): the limits and the name of iAirlift
+	int getAirliftRange() const;	// Exposed to Python: iRange, 0 = no limit
+	const CityCondition& getAirliftCityCondition() const;	// CityCondition
+	bool isAirliftNoOcean() const;	// Exposed to Python: bNoOcean
+	int getAirliftOceanTech() const;	// Exposed to Python: OceanTech, NO_TECH if none
+	const TCHAR* getAirliftText() const;	// Exposed to Python: Text
+	const TCHAR* getAirliftHelp() const;	// Exposed to Python: Help
+	const TCHAR* getAirliftButton() const;	// Exposed to Python: Button
 	bool isAllowsNukes() const;	// Exposed to Python: BuildingEffects/bAllowsNukes (added by Trait Workshop)
 	bool isNukeImmuneBuildings() const;	// Exposed to Python: BuildingEffects/bNukeImmuneBuildings (added by Trait Workshop)
 	int getGlobalSeaPlotYieldChange(int i) const;	// Exposed to Python: BuildingEffects/GlobalSeaPlotYieldChanges (added by Trait Workshop)
@@ -6305,6 +6325,8 @@ protected:
 	std::vector<int> m_aiStartBiasBonusValues;
 	bool m_bSeaStart;						// SeaStart (added by Trait Workshop)
 	int m_iSeaStartUnitClass;				// SeaStart/ShipUnitClass, NO_UNITCLASS without SeaStart or for NONE
+	int m_iSeaStartMinLandDistance;			// SeaStart/iMinLandDistance
+	int m_iSeaStartMaxLandDistance;			// SeaStart/iMaxLandDistance
 	bool m_bWrapX;							// MapWrap/bWrapX (added by Trait Workshop)
 	bool m_bWrapY;							// MapWrap/bWrapY (added by Trait Workshop)
 	bool m_bMeltIce;						// MapWrap/bMeltIce (added by Trait Workshop)
@@ -6335,6 +6357,7 @@ protected:
 	int m_iFoundingOverlordCivilization;
 	int m_iFoundingOverlordLeader;
 	int m_iFoundingOverlordHandicap;
+	int m_iFoundingOverlordMinAreaPlots;
 	int m_iIndependencePeaceGoldenAgePercent;
 	int m_iIndependenceCityGoldenAgePercent;
 	int m_iIndependenceEliminateGoldenAgePercent;
@@ -6391,7 +6414,7 @@ protected:
 	bool m_bHireWarIgnoreAttitude;			// added by Trait Workshop
 	int m_iHireWarPriceModifier;			// added by Trait Workshop
 	int m_iHireWarMaxCities;				// added by Trait Workshop: -1 for all
-	bool m_bHireWarCoastalOnly;				// added by Trait Workshop
+	CityCondition m_kHireWarCityCondition;	// added by Trait Workshop
 	int m_iHireWarGarrison;					// added by Trait Workshop
 	int m_iHireWarTurns;					// added by Trait Workshop
 	bool m_bHireWarTotal;					// added by Trait Workshop
@@ -6606,6 +6629,7 @@ protected:
 	int* m_paiYieldChange;	// added by Trait Workshop: YieldChanges, [yield]
 	int m_iHealthPerReligion;	// added by Trait Workshop
 	int* m_paiYieldPerReligion;	// added by Trait Workshop: [yield]
+	std::vector<int> m_aiYieldPercentPerReligion;	// added by Trait Workshop: Religion/YieldPercents [yield], empty when not set
 	std::vector<int> m_aiFeatureHappinessChange;	// added by Trait Workshop: [feature], empty when not set
 	int* m_paiWorldWonderYieldChange;	// added by Trait Workshop: [yield]
 	int* m_paiGlobalWorldWonderYieldChange;	// added by Trait Workshop: [yield]
@@ -6615,6 +6639,7 @@ protected:
 	int m_iNumTimeZones;	// added by Trait Workshop: TimeZones
 	int m_iSeaZoneLand;	// added by Trait Workshop: TimeZones/iSeaZoneLand
 	std::vector<int> m_aiTimeZoneYieldModifiers;	// added by Trait Workshop: TimeZones/YieldModifiers [yield], empty when not set
+	std::vector<int> m_aiTimeZoneCommerceModifiers;	// added by Trait Workshop: TimeZones/CommerceModifiers [commerce], empty when not set
 	bool m_bFoundInOcean;	// added by Trait Workshop: SeaCities
 	int m_iIslandTerrain;	// added by Trait Workshop
 	bool m_bIslandHills;	// added by Trait Workshop
@@ -6672,7 +6697,8 @@ protected:
 	bool m_bOverseasByLandmass;	// added by Trait Workshop
 	std::vector<int> m_aiBuildingHappinessChange;	// added by Trait Workshop: [building class], empty when not set
 	std::vector<int> m_aiBuildingHealthChange;	// added by Trait Workshop: [building class], empty when not set
-	std::vector< std::vector<int> > m_aaiBuildingEraCommerceChange;	// added by Trait Workshop: [building class][commerce], empty when not set
+	std::vector< std::vector<int> > m_aaiBuildingEraCommerceChange;	// added by Trait Workshop: BuildingEraChanges, [building class][commerce], empty when not set
+	std::vector< std::vector<int> > m_aaiBuildingEraYieldChange;	// added by Trait Workshop: BuildingEraChanges, [building class][yield], empty when not set
 	std::vector<int> m_aiNationalWonderMaxChange;	// added by Trait Workshop: [building class], empty when not set
 	std::vector<int> m_aiBonusHappinessChange;	// added by Trait Workshop: [bonus], empty when not set
 	std::vector<int> m_aiBonusHealthChange;	// added by Trait Workshop: [bonus], empty when not set
@@ -6681,8 +6707,10 @@ protected:
 	std::vector<int> m_aiBuildingHappinessChangeValues;
 	std::vector<CvString> m_aszBuildingHealthChangeTypes;
 	std::vector<int> m_aiBuildingHealthChangeValues;
-	std::vector<CvString> m_aszBuildingEraCommerceChangeTypes;
+	std::vector<CvString> m_aszBuildingEraCommerceChangeTypes;	// a list of its own for each: an item can have only one of the two
+	std::vector<CvString> m_aszBuildingEraYieldChangeTypes;
 	std::vector< std::vector<int> > m_aaiBuildingEraCommerceChangeValues;
+	std::vector< std::vector<int> > m_aaiBuildingEraYieldChangeValues;
 	std::vector<CvString> m_aszNationalWonderMaxChangeTypes;
 	std::vector<int> m_aiNationalWonderMaxChangeValues;
 	std::vector<CvString> m_aszBonusHappinessChangeTypes;
@@ -6770,13 +6798,13 @@ protected:
 	int m_iHurryAngerModifier;	// added by Trait Workshop: BuildingEffects/iHurryAngerModifier
 	int m_iAirUnitCapacity;	// added by Trait Workshop: BuildingEffects/iAirUnitCapacity
 	int m_iAirlift;	// added by Trait Workshop: BuildingEffects/iAirlift
-	int m_iAirliftRange;	// added by Trait Workshop: BuildingEffects/iAirliftRange
-	bool m_bAirliftCoastalOnly;	// added by Trait Workshop: BuildingEffects/bAirliftCoastalOnly
-	bool m_bAirliftNoOcean;	// added by Trait Workshop: BuildingEffects/bAirliftNoOcean
-	CvString m_szAirliftText;	// added by Trait Workshop: BuildingEffects/AirliftText
-	CvString m_szAirliftHelp;	// added by Trait Workshop: BuildingEffects/AirliftHelp
-	CvString m_szAirliftButton;	// added by Trait Workshop: BuildingEffects/AirliftButton
-	int m_iAirliftOceanTech;	// added by Trait Workshop: BuildingEffects/AirliftOceanTech
+	int m_iAirliftRange;	// added by Trait Workshop: BuildingEffects/Airlift, down to m_iAirliftOceanTech
+	CityCondition m_kAirliftCityCondition;
+	bool m_bAirliftNoOcean;
+	CvString m_szAirliftText;
+	CvString m_szAirliftHelp;
+	CvString m_szAirliftButton;
+	int m_iAirliftOceanTech;
 	bool m_bAllowsNukes;	// added by Trait Workshop: BuildingEffects/bAllowsNukes
 	bool m_bNukeImmuneBuildings;	// added by Trait Workshop: BuildingEffects/bNukeImmuneBuildings
 	int* m_paiGlobalSeaPlotYieldChange;	// added by Trait Workshop: BuildingEffects/GlobalSeaPlotYieldChanges

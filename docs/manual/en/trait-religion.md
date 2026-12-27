@@ -15,6 +15,7 @@ A node that gives a bonus **for each religion in a city**. A religion counts if 
 | `Commerces` | list of `<iCommerce>` | Commerce of the city for each religion: gold, research, culture, espionage, in this order. |
 | `CommercePercents` | list of `<iCommerce>` | Commerce modifier (%) of the city for each religion, in the same order. |
 | `Yields` | list of `<iYield>` | Yield of the city for each religion: food, production, commerce, in this order. |
+| `YieldPercents` | list of `<iYield>` (v3) | Yield modifier (%) of the city for each religion, in the same order. |
 | `iExperience` | int | Experience points of the units trained in the city, for each religion (a drafted unit gets half, as in the base game). |
 | `iGreatPeopleRate` | int (%) | Great person rate modifier of the city for each religion. |
 | `bNoStateReligion` | boolean (v3) | The player cannot have a state religion. This does not depend on the number of religions. |

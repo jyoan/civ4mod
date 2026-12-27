@@ -577,13 +577,11 @@ static TraitTypes getFoundingOverlordTrait(const CvPlayer& kPlayer)
 
 // FoundingOverlord of the traits (added by Trait Workshop): the starting plot of the master. Land that is passable, not owned,
 // without units and goody huts. Plots on other areas (continents) than the one of pCity with at least
-// FOUNDING_OVERLORD_MIN_AREA_TILES land tiles come first when there are some (no small islands). Among those plots, the
+// FoundingOverlord/iMinAreaPlots land plots come first when there are some (no small islands). Among those plots, the
 // ones at least half as far from pCity as the farthest one are far enough, and the best of them is chosen: the farthest plot
 // alone was often a poor polar island. With eNewPlayer the value is its AI_foundValue as a starting location (plots without
 // a value are left out); with NO_PLAYER every plot has the same value and the farthest wins (a check that a plot exists,
 // and the fallback)
-static const int FOUNDING_OVERLORD_MIN_AREA_TILES = 20;
-
 CvPlot* CvPlayer::findFoundingOverlordPlot(const CvCity* pCity, PlayerTypes eNewPlayer) const
 {
 	std::vector<CvPlot*> apPlots;
@@ -592,6 +590,7 @@ CvPlot* CvPlayer::findFoundingOverlordPlot(const CvCity* pCity, PlayerTypes eNew
 	std::vector<bool> abOtherArea;
 	CvPlot* pLoopPlot;
 	CvPlot* pBestPlot;
+	TraitTypes eTrait;
 	bool bOtherArea;
 	bool bUseOtherArea;
 	int iValue;
@@ -599,8 +598,11 @@ CvPlot* CvPlayer::findFoundingOverlordPlot(const CvCity* pCity, PlayerTypes eNew
 	int iMaxDistance;
 	int iBestValue;
 	int iBestDistance;
+	int iMinAreaPlots;
 	int iI;
 
+	eTrait = getFoundingOverlordTrait(*this);
+	iMinAreaPlots = ((eTrait != NO_TRAIT) ? GC.getTraitInfo(eTrait).getFoundingOverlordMinAreaPlots() : 0);
 	bUseOtherArea = false;
 
 	for (iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
@@ -626,7 +628,7 @@ CvPlot* CvPlayer::findFoundingOverlordPlot(const CvCity* pCity, PlayerTypes eNew
 			continue;
 		}
 
-		bOtherArea = (pLoopPlot->area() != pCity->area() && pLoopPlot->area()->getNumTiles() >= FOUNDING_OVERLORD_MIN_AREA_TILES);
+		bOtherArea = (pLoopPlot->area() != pCity->area() && pLoopPlot->area()->getNumTiles() >= iMinAreaPlots);
 		bUseOtherArea = bUseOtherArea || bOtherArea;
 
 		apPlots.push_back(pLoopPlot);

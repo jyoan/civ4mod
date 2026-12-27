@@ -35,6 +35,10 @@ private:
 	bool launchChangeReligionPopup(CvPopup* pPopup, CvPopupInfo &info);
 	bool launchChooseElectionPopup(CvPopup* pPopup, CvPopupInfo &info);
 	bool launchDiploVotePopup(CvPopup* pPopup, CvPopupInfo &info);
+	// moved out of the BtS file (added by Trait Workshop)
+	bool onTraitWorkshopPopup(PopupReturn* pPopupReturn, CvPopupInfo& info);
+	CvWString getVoteBody(const VoteTriggeredData* pVoteTriggered) const;
+	void appendNoForcedCivics(CvWString& szBuffer, const CvPlot* pPlot, const CvUnit* pUnit) const;
 	bool launchRazeCityPopup(CvPopup* pPopup, CvPopupInfo &info);
 	bool launchDisbandCityPopup(CvPopup* pPopup, CvPopupInfo &info);
 	bool launchChooseTechPopup(CvPopup* pPopup, CvPopupInfo &info);

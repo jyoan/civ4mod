@@ -36,30 +36,45 @@ INFO_HOOKS = (
 # At most this many errors on the screen in a game. PythonErr.log has all of them
 MAX_HOOK_ERRORS_SHOWN = 10
 
-# The code of each expression, compiled the first time it is used. eval of a string compiles it again each time; the hooks
-# and the PyRequirement of the spells (each time the action buttons are drawn) are called very often
+# (the code, hasNestedCode) of each expression, compiled the first time it is used. eval of a string compiles it again each time;
+# the hooks and the PyRequirement of the spells (each time the action buttons are drawn) are called very often
 g_dHookCode = {}
 
 # The places whose error was shown in this game, and the errors that wait until the screen can show them
 g_dHookErrorPlaces = {}
 g_lHookErrorsWaiting = []
 
-def compileHookExpression(szExpression, szPlace):
-	"The compiled code of a Python expression of the XML, for eval: the same as eval of the string, which skips the spaces and tabs at the start. A traceback shows szPlace as the name of the file"
+def hasNestedCode(pCode):
+	"The expression has a function of its own (a lambda or a generator), which sees only one dictionary of names, the global one"
+	for kConst in pCode.co_consts:
+		if isinstance(kConst, type(pCode)):
+			return True
+	return False
+
+def getHookCode(szExpression, szPlace):
+	"(the compiled code of a Python expression of the XML for eval, hasNestedCode of it): the same as eval of the string, which skips the spaces and tabs at the start. A traceback shows szPlace as the name of the file"
 	tKey = (szPlace, szExpression)
-	pCode = g_dHookCode.get(tKey)
-	if pCode is None:
+	tCode = g_dHookCode.get(tKey)
+	if tCode is None:
 		pCode = compile(szExpression.lstrip(' \t'), szPlace, 'eval')
-		g_dHookCode[tKey] = pCode
-	return pCode
+		tCode = (pCode, hasNestedCode(pCode))
+		g_dHookCode[tKey] = tCode
+	return tCode
+
+def compileHookExpression(szExpression, szPlace):
+	return getHookCode(szExpression, szPlace)[0]
 
 def evalHook(szInfo, szTag, szExpression, dModule, dNames):
 	"The value of the expression of the tag szTag of the item szInfo (PyOnCityFounded of TRAIT_X). It can use the functions of the module that calls this (dModule: globals()) and the names dNames. An error is reported with its place and raised again, so the game handles it as before"
-	# One dictionary for both, so a function inside the expression (lambda) can use the names too
-	dAll = dModule.copy()
-	dAll.update(dNames)
 	try:
-		return eval(compileHookExpression(szExpression, szInfo + ', ' + szTag), dAll)
+		(pCode, bNested) = getHookCode(szExpression, szInfo + ', ' + szTag)
+		if bNested:
+			# One dictionary for both, so a function inside the expression (lambda) can use the names too
+			dAll = dModule.copy()
+			dAll.update(dNames)
+			return eval(pCode, dAll)
+		# Without one, no copy of the names of the module: some hooks run for every move of a unit
+		return eval(pCode, dModule, dNames.copy())
 	except:
 		kType, kError = sys.exc_info()[:2]
 		reportHookError(szInfo, szTag, szExpression, hookErrorText(kType, kError))

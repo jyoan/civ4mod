@@ -704,9 +704,9 @@ def fleetsInOurWaters(eTeam, lePlayers):
 		pPlayer = gc.getPlayer(ePlayer)
 		(pUnit, iter) = pPlayer.firstUnit(False)
 		while pUnit:
-			pPlot = pUnit.plot()
-			if pUnit.getDomainType() == DomainTypes.DOMAIN_SEA and pPlot.isWater() and pPlot.getTeam() == eTeam:
-				if seenEnemyUnits(pPlot, [ePlayer], eTeam) > 0:
+			if pUnit.getDomainType() == DomainTypes.DOMAIN_SEA:
+				pPlot = pUnit.plot()
+				if pPlot.isWater() and pPlot.getTeam() == eTeam and seenEnemyUnits(pPlot, [ePlayer], eTeam) > 0:
 					dPlots[(pPlot.getX(), pPlot.getY())] = pPlot
 			(pUnit, iter) = pPlayer.nextUnit(iter, False)
 	return dPlots.values()
@@ -733,14 +733,14 @@ def summonAtEnemyFleet(pPlayer, eTrait, szUnitClass, iTurns, iMaxPerWar, iMinUni
 			leAttackers.append(ePlayer)
 	iBest = max(iMinUnits, 1)
 	lpBest = []
-	lSeen = []
+	dSeen = {}
 	for pFleetPlot in fleetsInOurWaters(eTeam, leAttackers):
 		for iDX in range(-1, 2):
 			for iDY in range(-1, 2):
 				pPlot = plotXY(pFleetPlot.getX(), pFleetPlot.getY(), iDX, iDY)
-				if pPlot.isNone() or (pPlot.getX(), pPlot.getY()) in lSeen:
+				if pPlot.isNone() or dSeen.has_key((pPlot.getX(), pPlot.getY())):
 					continue
-				lSeen.append((pPlot.getX(), pPlot.getY()))
+				dSeen[(pPlot.getX(), pPlot.getY())] = True
 				if not pPlot.isWater() or pPlot.isLake() or pPlot.isImpassable() or pPlot.getNumUnits() > 0:
 					continue
 				iUnits = 0

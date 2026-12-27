@@ -3430,26 +3430,10 @@ bool CvSelectionGroup::isAmphibPlot(const CvPlot* pPlot) const
 		return false;
 	}
 
-	// Ships that can all sail up the river into the plot (bRiverNavigation, added by Trait Workshop) go there with their cargo
-	// instead of landing it, unless an enemy unit is there (ships do not attack land units)
-	if (!pPlot->isVisibleEnemyUnit(getHeadOwner()))
+	// bRiverNavigation of the promotions (added by Trait Workshop)
+	if (canAllSailInto(pPlot))
 	{
-		bool bAllSail = (getNumUnits() > 0);
-		CLLNode<IDInfo>* pUnitNode = headUnitNode();
-		while (pUnitNode != NULL && bAllSail)
-		{
-			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
-			pUnitNode = nextUnitNode(pUnitNode);
-			if (!pLoopUnit->canSailOnRiver(pPlot))
-			{
-				bAllSail = false;
-			}
-		}
-
-		if (bAllSail)
-		{
-			return false;
-		}
+		return false;
 	}
 
 	return true;

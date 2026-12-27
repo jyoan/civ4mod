@@ -1200,7 +1200,7 @@ class CvMainInterface:
 			yResolution = screen.getYResolution()
 			screen.addFlagWidgetGFC( "CivilizationFlag", xResolution - 288, yResolution - 138, 68, 250, gc.getGame().getActivePlayer(), WidgetTypes.WIDGET_FLAG, gc.getGame().getActivePlayer(), -1)
 		
-	# BuildingEffects/AirliftButton of the traits (added by Trait Workshop): another button for the airlift
+	# BuildingEffects/Airlift/Button of the traits (added by Trait Workshop): another button for the airlift
 	def getActionButton(self, iAction, pUnit):
 		pAction = gc.getActionInfo(iAction)
 		if pAction.getInterfaceModeType() == InterfaceModeTypes.INTERFACEMODE_AIRLIFT:

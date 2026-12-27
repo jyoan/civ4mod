@@ -3,6 +3,9 @@
 // The functions of CvPlayer added by Trait Workshop for the traits (and a few other tags of the mod), moved out of
 // CvPlayer.cpp because of its size: the traits gained and lost during the game, the trait counters and hooks,
 // the sums and flags of the trait tags (sumTraitValues, hasTraitFlag) and the effects built on them.
+//
+// At the end: the larger parts of the mod in the functions of BtS (doTurn, acquireCity, found, foundReligion, setAlive,
+// setCurrentEra), which call each of them in one line.
 
 #include "CvGameCoreDLL.h"
 #include "CvGlobals.h"
@@ -865,7 +868,7 @@ void CvPlayer::updateTraitDependents(std::vector<bool>& abObsoleteBuilding)
 	{
 		pLoopCity->updateFeatureHealth();
 		pLoopCity->updateReligionCommerce();
-		pLoopCity->updateBuildingCommerce();	// BuildingEraCommerceChanges
+		pLoopCity->updateBuildingCommerce();	// BuildingEraChanges
 		pLoopCity->updateCommerce();	// (Global)WorldWonderCommerceChanges
 		pLoopCity->updateMiseryChanges();	// AngryYieldChanges, HappyYieldPercents and the like
 		pLoopCity->updateFeatureHappiness();	// FeatureHappinessChanges
@@ -1909,10 +1912,12 @@ int CvPlayer::getBuildingClassExtraCommerce(BuildingClassTypes eBuildingClass, C
 	return ((m_paiBuildingClassExtraCommerce != NULL) ? m_paiBuildingClassExtraCommerce[eBuildingClass * NUM_COMMERCE_TYPES + eCommerce] : 0);
 }
 
-// BuildingEraCommerceChanges of the traits (added by Trait Workshop): the game year in which the player entered each era, to compare it
+// BuildingEraChanges of the traits (added by Trait Workshop): the game year in which the player entered each era, to compare it
 // with the year a building was built, which BtS keeps (CvCity::getNumErasSinceBuilt). From setCurrentEra; a technology can skip an era
 void CvPlayer::recordEraYears(EraTypes eOldEra)
 {
+	CvCity* pLoopCity;
+	int iLoop;
 	int iI;
 
 	if (m_paiEraYear == NULL)
@@ -1929,6 +1934,14 @@ void CvPlayer::recordEraYears(EraTypes eOldEra)
 	}
 
 	updateBuildingCommerce();
+
+	if (hasTraitFlag(&CvTraitInfo::isAnyBuildingEraYieldChange))
+	{
+		for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+		{
+			pLoopCity->updateDynamicBuildingYields();
+		}
+	}
 }
 
 int CvPlayer::countErasSince(int iYear) const
@@ -4715,6 +4728,11 @@ int CvPlayer::getYieldPerReligion(YieldTypes eYield) const
 	return sumTraitValues(&CvTraitInfo::getYieldPerReligion, eYield);
 }
 
+int CvPlayer::getYieldPercentPerReligion(YieldTypes eYield) const
+{
+	return sumTraitValues(&CvTraitInfo::getYieldPercentPerReligion, eYield);
+}
+
 // WorldWonderYieldChanges and GlobalWorldWonderYieldChanges of the traits (added by Trait Workshop): CvCity::getTraitYield
 int CvPlayer::getTraitWorldWonderYield(YieldTypes eYield) const
 {
@@ -5304,5 +5322,369 @@ void CvPlayer::processTrait(TraitTypes eTrait, int iChange)
 	if (kTrait.getNumStackPromotionSets() > 0)
 	{
 		updateAllStackPromotions(eTrait, iChange);
+	}
+}
+
+// The values of a city that changes hands that its new owner takes over (added by Trait Workshop), read from the old city
+// object: the absorbed bonuses (Transform of the improvements) and the players that gave the city away
+void CvPlayer::getPassedOnCityValues(CvCity* pOldCity, PlayerTypes eOldOwner, bool bTrade, std::vector<int>& aiAbsorbedBonus, std::vector<bool>& abCededBy) const
+{
+	int iI;
+
+	aiAbsorbedBonus.assign(GC.getNumBonusInfos(), 0);
+	for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
+	{
+		aiAbsorbedBonus[iI] = pOldCity->getAbsorbedBonus((BonusTypes)iI);
+	}
+
+	// The players that gave the city away (JustWar/bRecovery of the traits, added by Trait Workshop)
+	abCededBy.assign(MAX_PLAYERS, false);
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		abCededBy[iI] = pOldCity->isCededBy((PlayerTypes)iI);
+	}
+	abCededBy[eOldOwner] = bTrade;
+	abCededBy[getID()] = false;
+}
+
+// The same values for the city object of the new owner (added by Trait Workshop)
+void CvPlayer::setPassedOnCityValues(CvCity* pNewCity, const std::vector<int>& aiAbsorbedBonus, const std::vector<bool>& abCededBy) const
+{
+	int iI;
+
+	for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
+	{
+		if (aiAbsorbedBonus[iI] > 0)
+		{
+			pNewCity->changeAbsorbedBonus((BonusTypes)iI, aiAbsorbedBonus[iI]);
+		}
+	}
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		pNewCity->setCededBy((PlayerTypes)iI, abCededBy[iI]);
+	}
+}
+
+// iConquestCulturePercent of the traits (added by Trait Workshop): the conqueror takes over that share of the culture of the other
+// players in the city, and of the culture of the old owner in the plots of the culture range of the city. Before the
+// revolt, which goes by the culture of the city.
+void CvPlayer::takeConquestCulture(CvCity* pNewCity, PlayerTypes eOldOwner)
+{
+	CvPlot* pLoopPlot;
+	int iRange;
+	int iDX;
+	int iDY;
+	int iI;
+
+	if (getConquestCulturePercent() > 0)
+	{
+		int iPercent = getConquestCulturePercent();
+		int iTaken = 0;
+		int iCulture;
+		int iMove;
+
+		for (iI = 0; iI < MAX_PLAYERS; iI++)
+		{
+			iCulture = pNewCity->getCultureTimes100((PlayerTypes)iI);
+
+			if ((iI != getID()) && (iCulture > 0))
+			{
+				iMove = ((iCulture / 100) * iPercent) + (((iCulture % 100) * iPercent) / 100);
+				pNewCity->setCultureTimes100(((PlayerTypes)iI), (iCulture - iMove), false, false);
+				iTaken += iMove;
+			}
+		}
+
+		if (iTaken > 0)
+		{
+			pNewCity->changeCultureTimes100(getID(), iTaken, false, false);
+		}
+
+		if (eOldOwner != getID())
+		{
+			iRange = pNewCity->getCultureRange();
+
+			for (iDX = -(iRange); iDX <= iRange; iDX++)
+			{
+				for (iDY = -(iRange); iDY <= iRange; iDY++)
+				{
+					if (pNewCity->cultureDistance(iDX, iDY) <= iRange)
+					{
+						pLoopPlot = GC.getMapINLINE().plotXYForUnits(pNewCity->getOwnerINLINE(), pNewCity->getX_INLINE(), pNewCity->getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+
+						if (pLoopPlot != NULL)
+						{
+							iCulture = pLoopPlot->getCulture(eOldOwner);
+
+							if (iCulture > 0)
+							{
+								iMove = ((iCulture / 100) * iPercent) + (((iCulture % 100) * iPercent) / 100);
+								pLoopPlot->changeCulture(eOldOwner, -iMove, false);
+								pLoopPlot->changeCulture(getID(), iMove, true);
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+// bConquestStateReligion and ConquestReligionBuildings of the traits (added by Trait Workshop, as the Arabian power of Rhye's
+// and Fall of Civilization): the state religion spreads to the conquered city, and the city gets the buildings of that
+// religion with the listed special buildings (temple, monastery, cathedral; the versions of the civilization of the
+// player) it could build now: tech, the religion in the city, the temples a cathedral needs (CvCity::canConstruct, the
+// cost aside). Two passes, so a temple given here counts for a cathedral
+void CvPlayer::doCityAcquiredTraits(CvCity* pNewCity, PlayerTypes eOldOwner, bool bConquest, bool bCapitalConquest, bool bEverOwned, int iPopulation)
+{
+	if (bConquest && getStateReligion() != NO_RELIGION)
+	{
+		if (isConquestStateReligion())
+		{
+			pNewCity->setHasReligion(getStateReligion(), true, true, true);
+		}
+
+		for (int iPass = 0; iPass < 2; iPass++)
+		{
+			for (int iBuildingClass = 0; iBuildingClass < GC.getNumBuildingClassInfos(); iBuildingClass++)
+			{
+				BuildingTypes eReligionBuilding = (BuildingTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(iBuildingClass);
+				if (eReligionBuilding == NO_BUILDING || GC.getBuildingInfo(eReligionBuilding).getReligionType() != getStateReligion())
+				{
+					continue;
+				}
+
+				if (!isConquestReligionBuilding((SpecialBuildingTypes)GC.getBuildingInfo(eReligionBuilding).getSpecialBuildingType()))
+				{
+					continue;
+				}
+
+				if (pNewCity->getNumRealBuilding(eReligionBuilding) == 0 && pNewCity->canConstruct(eReligionBuilding, false, false, true))
+				{
+					pNewCity->setNumRealBuilding(eReligionBuilding, 1);
+				}
+			}
+		}
+	}
+
+	// iMinCitiesConquered of ConditionalFreeTraits (added by Trait Workshop). Not for culture or trade. Before the hooks, so a trait
+	// gained here also runs its PyOnCityAcquired for this city
+	if (bConquest)
+	{
+		changeNumCitiesConquered(1);
+
+		// bGainTraitsOnElimination of the traits (added by Trait Workshop): setAlive gives the traits to the player who conquered
+		// the last city
+		if (eOldOwner != NO_PLAYER)
+		{
+			GET_PLAYER(eOldOwner).m_eLastConqueror = getID();
+		}
+
+		// bGainTraitOnCapitalCapture of the traits (added by Trait Workshop)
+		if (bCapitalConquest && hasTraitFlag(&CvTraitInfo::isGainTraitOnCapitalCapture))
+		{
+			gainBasicTraitsOf(eOldOwner, false, "TXT_KEY_MISC_TRAIT_GAINED_BY_CAPITAL");
+		}
+
+		// Marriage/bExtinction of the traits (added by Trait Workshop)
+		if (bCapitalConquest)
+		{
+			GET_PLAYER(eOldOwner).startExtinctions();
+		}
+	}
+
+	// iMinCities, iMaxCities, PrereqBuildingClass of ConditionalFreeTraits (added by Trait Workshop): a city and its buildings
+	// changed hands. Before the hooks, as above
+	updateConditionalTraits();
+	if (eOldOwner != NO_PLAYER && GET_PLAYER(eOldOwner).isAlive())
+	{
+		GET_PLAYER(eOldOwner).updateConditionalTraits();
+	}
+
+	GC.getGameINLINE().updateJustWars();	// JustWar/bRecovery of the traits (added by Trait Workshop)
+
+	if (bConquest && !bEverOwned)
+	{
+		takeConquestKnowledge(pNewCity, eOldOwner, iPopulation);	// Conquest/Knowledge of the traits (added by Trait Workshop)
+	}
+}
+
+// The part of doTurn for the tags added by Trait Workshop, in this order
+void CvPlayer::doTurnTraitWorkshop()
+{
+	updateConditionalTraits();	// ConditionalFreeTraits, also for changes the other calls miss (added by Trait Workshop)
+	doTraitTurns();	// temporary traits (added by Trait Workshop)
+	doRandomBasicTraits();	// RandomBasicTraits of the traits (added by Trait Workshop)
+	doGainTraitsOnFriendly();	// GainTraitsOnFriendly of the traits (added by Trait Workshop)
+	updateAttitudeCombatCounts();	// AttitudeCombatPercents of the promotions (added by Trait Workshop)
+	GC.getGameINLINE().updateJustWars();	// JustWar of the traits (added by Trait Workshop)
+	doTraitPythonHook(TRAIT_PYHOOK_BEGIN_TURN);	// PyOnBeginTurn (added by Trait Workshop)
+	doCivicBeginTurnEvents();	// OnBeginTurn of the civics (added by Trait Workshop)
+	doEnemyAttrition();	// EnemyAttrition/iPercent of the traits (added by Trait Workshop)
+	checkIndependenceWar();	// FoundingOverlord of the traits (added by Trait Workshop): any way out of the vassal state
+	doHireWars();	// HireWar of the traits (added by Trait Workshop)
+	doMarriages();	// Marriage of the traits (added by Trait Workshop)
+	doTributes();	// PeaceTribute of the traits (added by Trait Workshop)
+	doTimeZones();	// PyOnTimeZones of the traits (added by Trait Workshop): for the cities that were not founded
+	doHiddenTerritory();	// bHiddenTerritory of the civics (added by Trait Workshop)
+	doBarbarianUnitsJoin();	// Barbarian/bUnitsJoin of the traits (added by Trait Workshop)
+	doBarbarianTechShare();	// Barbarian/bShareMilitaryTech of the traits (added by Trait Workshop)
+	updateBarbarianBonuses();	// Barbarian/bUseBonuses of the traits (added by Trait Workshop), before updateTradeRoutes
+}
+
+// The traits after a city is founded (added by Trait Workshop), at the end of CvPlayer::found
+void CvPlayer::doCityFoundedTraits(CvCity* pCity)
+{
+	int iI;
+
+	doTraitPythonHook(TRAIT_PYHOOK_CITY_FOUNDED, CvTraitHookArgs().addCity(pCity));	// PyOnCityFounded (added by Trait Workshop)
+	doTimeZones();	// PyOnTimeZones of the traits (added by Trait Workshop)
+
+	// PyOnOtherCityFounded of the traits of the other players alive (added by Trait Workshop): pCity is the city of this player
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (iI != getID() && GET_PLAYER((PlayerTypes)iI).isAlive())
+		{
+			GET_PLAYER((PlayerTypes)iI).doTraitPythonHook(TRAIT_PYHOOK_OTHER_CITY_FOUNDED, CvTraitHookArgs().addCity(pCity));
+		}
+	}
+
+	// CityFoundedUnits of the traits (added by Trait Workshop): the unit of the civilization of each class, in the city, if it meets
+	// the CityCondition of the item. Ships only in a city on the coast of an ocean
+	bool bCoastalCity = pCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN());
+	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	{
+		if (!hasTrait((TraitTypes)iI))
+		{
+			continue;
+		}
+
+		CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iI);
+		for (int iFounded = 0; iFounded < kTrait.getNumCityFoundedUnits(); iFounded++)
+		{
+			UnitTypes eFoundedUnit = (UnitTypes)getCivilizationUnit(kTrait.getCityFoundedUnitClass(iFounded));
+			if (eFoundedUnit == NO_UNIT)
+			{
+				continue;
+			}
+
+			if (!pCity->isCityConditionMet(kTrait.getCityFoundedUnitCondition(iFounded)))
+			{
+				continue;
+			}
+
+			if (!bCoastalCity && GC.getUnitInfo(eFoundedUnit).getDomainType() == DOMAIN_SEA)
+			{
+				continue;
+			}
+
+			for (int iNum = 0; iNum < kTrait.getCityFoundedUnitNum(iFounded); iNum++)
+			{
+				initUnit(eFoundedUnit, pCity->getX_INLINE(), pCity->getY_INLINE());
+			}
+		}
+	}
+
+	doFoundingVassal(pCity);	// FoundingVassal of the traits (added by Trait Workshop): only for the first city
+	doFoundingOverlord(pCity);	// FoundingOverlord of the traits (added by Trait Workshop): only for the first city
+	doPersonalUnion(pCity);		// PersonalUnion of the traits (added by Trait Workshop): only for the first city
+}
+
+// PyOnReligionFounded of the traits of the founder (added by Trait Workshop), with the holy city, after the free units. Also
+// for a religion given without the free units (CvGame::doHolyCity). Not in the world builder nor before the game
+// starts, as the other hooks
+void CvPlayer::doReligionFoundedTraits(ReligionTypes eReligion, CvCity* pBestCity)
+{
+	if (GC.getGameINLINE().isFinalInitialized() && !gDLL->GetWorldBuilderMode())
+	{
+		doTraitPythonHook(TRAIT_PYHOOK_RELIGION_FOUNDED, CvTraitHookArgs().addCity(pBestCity).addInt(eReligion));
+		doReligionEvent(eReligion, RELIGION_EVENT_FOUNDED, pBestCity);	// OnFounded of the religion (added by Trait Workshop)
+
+		// bOtherReligionsToCapital and PyOnOtherReligionFounded of the traits of the other players alive (added by this
+		// mod): the religion spreads to their capital (not for the religions founded before), then the hook with the
+		// holy city, the religion and the founder
+		for (int iOther = 0; iOther < MAX_PLAYERS; iOther++)
+		{
+			CvPlayer& kOther = GET_PLAYER((PlayerTypes)iOther);
+			if (iOther == getID() || !kOther.isAlive())
+			{
+				continue;
+			}
+
+			if (kOther.isOtherReligionsToCapital())
+			{
+				CvCity* pOtherCapital = kOther.getCapitalCity();
+				if (pOtherCapital != NULL && !pOtherCapital->isHasReligion(eReligion))
+				{
+					pOtherCapital->setHasReligion(eReligion, true, true, true);
+				}
+			}
+
+			kOther.doTraitPythonHook(TRAIT_PYHOOK_OTHER_RELIGION_FOUNDED, CvTraitHookArgs().addCity(pBestCity).addInt(eReligion).addInt(getID()));
+		}
+	}
+}
+
+// iAnarchyGoldenAgePercent of the traits (added by Trait Workshop): a golden age after the anarchy of a change of
+// civics or religion, from the turns spent in it (not more than those changes gave: the anarchy from
+// espionage does not count). No anarchy, no golden age (Spiritual, Christo Redentor). The game speed scales
+// golden ages as BtS does: the anarchy turns lose iAnarchyPercent of the speed and get its iGoldenAgePercent
+// (in hundredths of turns, rounded at the end)
+void CvPlayer::doAnarchyGoldenAge()
+{
+	int iAnarchyTurns = std::min(m_iRevolutionAnarchyTurns, m_iAnarchyTurnsSpent);
+	m_iRevolutionAnarchyTurns = 0;
+	m_iAnarchyTurnsSpent = 0;
+	if (iAnarchyTurns > 0 && getAnarchyGoldenAgePercent() > 0)
+	{
+		CvGameSpeedInfo& kSpeed = GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType());
+		int iGoldenAgeTimes100 = iAnarchyTurns * getAnarchyGoldenAgePercent();
+		iGoldenAgeTimes100 = (iGoldenAgeTimes100 * kSpeed.getGoldenAgePercent()) / std::max(1, kSpeed.getAnarchyPercent());
+		iGoldenAgeTimes100 = (iGoldenAgeTimes100 * std::max(0, 100 + getGoldenAgeModifier())) / 100;
+		changeGoldenAgeTurns(std::max(1, (iGoldenAgeTimes100 + 50) / 100));
+	}
+}
+
+// bGainTraitsOnElimination of the traits (added by Trait Workshop): the player who conquered our last city gets all our
+// basic traits. The leader of this player is still set
+void CvPlayer::doEliminationTraits()
+{
+	if (m_eLastConqueror != NO_PLAYER && m_eLastConqueror != getID())
+	{
+		if (GET_PLAYER(m_eLastConqueror).isAlive() && GET_PLAYER(m_eLastConqueror).hasTraitFlag(&CvTraitInfo::isGainTraitsOnElimination))
+		{
+			GET_PLAYER(m_eLastConqueror).gainBasicTraitsOf(getID(), true, "TXT_KEY_MISC_TRAIT_GAINED_BY_ELIMINATION");
+		}
+	}
+
+	// PyOnPlayerEliminated of the traits of the player who conquered our last city (added by Trait Workshop)
+	if (m_eLastConqueror != NO_PLAYER && m_eLastConqueror != getID() && GET_PLAYER(m_eLastConqueror).isAlive())
+	{
+		GET_PLAYER(m_eLastConqueror).doTraitPythonHook(TRAIT_PYHOOK_PLAYER_ELIMINATED, CvTraitHookArgs().addInt(getID()));
+	}
+	m_eLastConqueror = NO_PLAYER;
+}
+
+// The traits when the player enters another era (added by Trait Workshop)
+void CvPlayer::doEraChangedTraits(EraTypes eOldEra)
+{
+	CvPlot* pLoopPlot;
+	int iI;
+
+	recordEraYears(eOldEra);	// BuildingEraChanges of the traits (added by Trait Workshop)
+
+	// ConditionalFreeTraits (EraMin, EraMax; added by Trait Workshop)
+	updateConditionalTraits();
+
+	// TerrainYieldChangesPerEra of the traits (added by Trait Workshop): the plot yields in our territory
+	for (iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
+	{
+		pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iI);
+
+		if (pLoopPlot->getOwnerINLINE() == getID())
+		{
+			pLoopPlot->updateYield();
+		}
 	}
 }

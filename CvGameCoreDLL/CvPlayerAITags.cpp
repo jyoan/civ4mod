@@ -3,6 +3,8 @@
 // The other functions of CvPlayerAI added by Trait Workshop, moved out of CvPlayerAI.cpp: the AI values for the tags of
 // the mod (the religions, the city sites near other cities, the hidden and the stationed unit attitudes, the likes and
 // dislikes of the leaders, the stacked bonuses, the events).
+//
+// At the end: a part of AI_foundValue.
 
 #include "CvGameCoreDLL.h"
 #include "CvPlayerAI.h"
@@ -30,7 +32,7 @@
 
 // The value for the AI of one more religion in one of its cities by the traits that give something for each religion in
 // a city (added by Trait Workshop): HappinessPerReligion, CommercePerReligion, CommercePercentPerReligion, ExperiencePerReligion,
-// GreatPeopleRatePerReligion, HealthPerReligion, YieldPerReligion. Rough weights: 100 for 1 commerce or 5% of commerce.
+// GreatPeopleRatePerReligion, HealthPerReligion, YieldPerReligion, YieldPercentPerReligion. Rough weights: 100 for 1 commerce or 5% of commerce.
 // 0 without such traits. Used for missionaries (AI_missionaryValue, CvCityAI::AI_bestSpreadUnit)
 int CvPlayerAI::AI_religionCountValue() const
 {
@@ -45,6 +47,7 @@ int CvPlayerAI::AI_religionCountValue() const
 	for (iI = 0; iI < NUM_YIELD_TYPES; iI++)
 	{
 		iValue += 150 * getYieldPerReligion((YieldTypes)iI);
+		iValue += 30 * getYieldPercentPerReligion((YieldTypes)iI);
 	}
 
 	for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
@@ -687,4 +690,28 @@ int CvPlayerAI::AI_foundedTerrainYieldChange(const CvPlot* pCityPlot, const CvPl
 	iHillsChange = (pPlot->isHills() ? GC.getYieldInfo(eYield).getHillsChange() : 0);
 
 	return (std::max(0, GC.getTerrainInfo(eTerrain).getYield(eYield) + iHillsChange) - std::max(0, GC.getTerrainInfo(pPlot->getTerrainType()).getYield(eYield) + iHillsChange));
+}
+
+// TimeZones of the traits (added by Trait Workshop): a zone without a city of ours
+int CvPlayerAI::AI_traitFoundValue(CvPlot* pPlot, int iX, bool bStartingLoc) const
+{
+	int iValue = 0;
+
+	if (!bStartingLoc)
+	{
+		iValue += AI_timeZoneValue(iX);
+	}
+
+	// LongAqueduct of the traits (added by Trait Workshop): the longer the aqueduct, the better. Not for the starting plots, as
+	// nothing is revealed then
+	if (!bStartingLoc && getLongAqueductRange() > 0)
+	{
+		CvPlot* pAqueductSource = pPlot->getLongAqueductSource(getID(), getTeam());
+		if (pAqueductSource != NULL)
+		{
+			iValue += stepDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pAqueductSource->getX_INLINE(), pAqueductSource->getY_INLINE()) * 30;
+		}
+	}
+
+	return iValue;
 }

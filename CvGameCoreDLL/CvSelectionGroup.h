@@ -103,6 +103,7 @@ public:
 	void setTransportUnit(CvUnit* pTransportUnit);
 
 	bool isAmphibPlot(const CvPlot* pPlot) const;																																		// Exposed to Python
+	bool canAllSailInto(const CvPlot* pPlot) const;	// added by Trait Workshop
 	bool groupAmphibMove(CvPlot* pPlot, int iFlags);
 
 	DllExport bool readyToSelect(bool bAny = false);																										// Exposed to Python

@@ -84,4 +84,16 @@ CvWString getStartBiasText(const T& kInfo)
 	return szList;
 }
 
+// Parts of the functions of CvGameTextMgr.cpp moved to CvGameTextMgrTags.cpp and CvAqueduct.cpp
+bool isBuildForActivePlayer(BuildTypes eBuild);
+bool isTraitOfLeaderCivilizations(LeaderHeadTypes eLeader, int iTrait);
+void appendPromotionCombatLines(CvWStringBuffer& szString, const CvUnit* pUnit);
+void appendTunnelHelp(CvWStringBuffer& szString, const CvPlot* pPlot);
+void appendTechDisableTraits(CvWStringBuffer& szBuffer, TechTypes eTech, bool bCivilopediaText, bool bPlayerContext);
+void appendExcommunicationAttitude(CvWStringBuffer& szBuffer, PlayerTypes ePlayer, PlayerTypes eTargetPlayer);
+int appendCommerceModifiers(CvWStringBuffer& szBuffer, const CvCity& city, CommerceTypes eCommerceType);
+int appendSpecialistYieldModifiers(CvWStringBuffer& szBuffer, const CvCity& city, YieldTypes eYieldType);
+int appendReligionGreatPeopleModifiers(CvWStringBuffer& szBuffer, const CvCity& city, CvTraitInfo& trait);
+void updateAqueductUnderMouse(CvPlot* pMouseOverPlot);
+
 #endif

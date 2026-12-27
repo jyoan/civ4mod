@@ -205,6 +205,7 @@ A node with three tags that show the inside of other civilizations in the toolti
 | Tag | Meaning |
 |---|---|
 | `CivilizationType`, `LeaderType`, `HandicapType`, `CivilizationTypes` | The same as `FoundingVassal`. |
+| `iMinAreaPlots` | How many land tiles another continent needs to be a place for the other civilization (v3). Default 20. |
 | `iPeaceGoldenAgePercent` | Golden age (%) when the war of independence ends with a peace in which you did better than the master. Default 100. |
 | `iCityGoldenAgePercent` | Golden age (%) when peace is made while you hold a city that you took from the master in this war. Default 200. |
 | `iEliminateGoldenAgePercent` | Golden age (%) when you destroy the master without making peace. Default 300. |
@@ -212,7 +213,7 @@ A node with three tags that show the inside of other civilizations in the toolti
 - **When:** right after `FoundingVassal`, at the end of founding the first city. Once for each player. If several traits have it, the smallest number is used. Nothing happens when: the game option for no vassals is on, the player is already a vassal, there is no free slot, no civilization or leader is left, or there is no place.
 - **Slot, civilization, leader, AI bonuses:** the same as `FoundingVassal`.
 - **Technologies:** the same free technologies as at the start of a game (the `FreeTechs` and `AIFreeTechs` of the difficulty, the technologies of the eras before the start era, and the `FreeTechs` of the civilization). The technologies of the player are not inherited.
-- **Place:** land, passable, with no owner, no unit and no tribal village. If a continent other than the one of the first city has 20 land tiles or more and has a candidate, only those are used (small islands are dropped). Of those, the tiles at least half as far as the farthest candidate are chosen, and from them the tile with the highest value as a start position. (The first idea, the farthest tile among those with at least half the best value, chose a small island at the north pole, so good land now comes before distance.)
+- **Place:** land, passable, with no owner, no unit and no tribal village. If a continent other than the one of the first city has `iMinAreaPlots` land tiles or more and has a candidate, only those are used (small islands are dropped). Of those, the tiles at least half as far as the farthest candidate are chosen, and from them the tile with the highest value as a start position. (The first idea, the farthest tile among those with at least half the best value, chose a small island at the north pole, so good land now comes before distance.)
 - **Units:** the same as `FoundingVassal` (all the starting units of the AI). The `TraitGain/RandomBasic` of the leader is gained at once too.
 - **Vassal:** the two meet, and then the player becomes a vassal in the same way as a colony (the state of a vassal and a saved trade). It appears in the trade list even for a human, and can be ended after `PEACE_TREATY_LENGTH` turns (the master cannot end it). `bHumanCanBeVassal` is not needed.
 - **War of independence begins:** however the player leaves the vassalage, it is at war with the master. If the player cancels the trade, the master declares war after the trade is gone. If the player refuses a demand, the master declares war as in the base game. The player can also declare war on the master while still a vassal (from the time the vassal trade can be cancelled, after `PEACE_TREATY_LENGTH` turns): the declaration in diplomacy, the confirmation when entering territory, and a request from another civilization to declare war all work. Other ways of leaving (the master becomes the vassal of another civilization, for example) make the master declare war at the start of the turn. A war with the master becomes a war of independence, and the turn it began is recorded. A message tells that it has begun.
@@ -456,7 +457,7 @@ A node that makes the deals in which an AI declares war for you (a deal of the b
 | `bIgnoreAttitude` | boolean | The AI does not refuse because of its attitude toward you or toward the target. It still refuses as in the base game when it is too weak or has another war (or plans one). |
 | `iPriceModifier` | int (%) | The price of the declaration of war. -50 is half price. |
 | `iMaxCities` | int | How many of the cities that the hired AI takes from the target in that war go to this player, the first ones first. 0: none, -1: all. |
-| `bCoastalOnly` | boolean | Only coastal cities go to this player. |
+| `CityCondition` | node | Which cities go to this player: the same node as in [CityEffects](trait-cities.md). It is checked while the hired AI holds the city, so use the conditions of the place (such as `bCoastal`), of the population, or `bFormerCapital`. Without it: every city. |
 | `iGarrison` | int | The number of defenders that come with each of these cities. |
 | `iTurns` | int | The length of the contract (turns at normal speed, scaled by the game speed). 0: until that war ends. |
 | `bTotalWar` | boolean | The hired AI wages a total war. With 0, the limited war of the base game. |
@@ -467,13 +468,15 @@ A node that makes the deals in which an AI declares war for you (a deal of the b
 - There is no contract about cities when you hire a human in a multiplayer game.
 - **AI:** an AI with a trait with `iMaxCities` pays other AIs with gold (and a technology if the gold is not enough) to attack the cities of a civilization it does not like.
 - In the diplomacy screen, the item for the declaration of war shows a guide price and the cities you get. The name of the hired leader shows the contract.
-- Python: `CvTraitInfo.isHireWarIgnoreAttitude()`, `getHireWarPriceModifier()`, `getHireWarMaxCities()`, `isHireWarCoastalOnly()`, `getHireWarGarrison()`, `getHireWarTurns()`, `isHireWarTotal()`, `CyPlayer.getHireWarPriceModifier()`, `getHireWarCitiesLeft(eHiredTeam, eTargetTeam)`.
+- Python: `CvTraitInfo.isHireWarIgnoreAttitude()`, `getHireWarPriceModifier()`, `getHireWarMaxCities()`, `getHireWarGarrison()`, `getHireWarTurns()`, `isHireWarTotal()`, `CyPlayer.getHireWarPriceModifier()`, `getHireWarCitiesLeft(eHiredTeam, eTargetTeam)`.
 
 ```xml
 <HireWar>
 	<bIgnoreAttitude>1</bIgnoreAttitude>
 	<iMaxCities>1</iMaxCities>
-	<bCoastalOnly>1</bCoastalOnly>
+	<CityCondition>
+		<bCoastal>1</bCoastal>
+	</CityCondition>
 	<iGarrison>2</iGarrison>
 </HireWar>
 ```

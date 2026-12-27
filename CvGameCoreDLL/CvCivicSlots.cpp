@@ -2,6 +2,8 @@
 //
 // CivicOptionExtraSlots of the traits: several civics of one civic option at a time. A civic option has 1 + its extra
 // slots (CvPlayer::getNumCivicSlots), and the civics of the player are one flat array of entries (CvPlayer::getCivicEntry).
+//
+// At the end: the parts of verifyCivics and canRevolution.
 
 #include "CvGameCoreDLL.h"
 #include "CvGlobals.h"
@@ -350,4 +352,134 @@ void CvPlayer::setCivicSlot(CivicOptionTypes eIndex, int iSlot, CivicTypes eNewV
 		m_iCivicChangeDepth--;
 		verifyCivicSlots();
 	}
+}
+
+// ReplacedCivic of the civics (added by Trait Workshop): the civic that replaces the one of slot 0, if the player can adopt it.
+// Not a civic of another slot
+void CvPlayer::adoptReplacingCivic(CivicOptionTypes eCivicOption)
+{
+	int iJ;
+
+	for (iJ = 0; iJ < GC.getNumCivicInfos(); iJ++)
+	{
+		if (GC.getCivicInfo((CivicTypes)iJ).getReplacedCivic() == getCivics(eCivicOption) && canDoCivics((CivicTypes)iJ) && !isCivic((CivicTypes)iJ))
+		{
+			setCivics(eCivicOption, (CivicTypes)iJ);
+			break;
+		}
+	}
+}
+
+// Civic slots (added by Trait Workshop): every civic the player can adopt is in another slot, so one moves to slot 0
+void CvPlayer::moveCivicToFirstSlot(CivicOptionTypes eCivicOption)
+{
+	int iSlot;
+
+	if (!canDoCivics(getCivics(eCivicOption)))
+	{
+		for (iSlot = 1; iSlot < MAX_CIVIC_SLOTS; iSlot++)
+		{
+			CivicTypes eOther = getCivicSlot(eCivicOption, iSlot);
+			if (eOther != NO_CIVIC && canDoCivics(eOther))
+			{
+				setCivicSlot(eCivicOption, iSlot, NO_CIVIC);
+				setCivics(eCivicOption, eOther);
+				break;
+			}
+		}
+	}
+}
+
+// The other civic slots (added by Trait Workshop): a civic the player can no longer adopt gives way to the civic that
+// replaces it, or leaves its slot empty
+void CvPlayer::verifyOtherCivicSlots()
+{
+	int iSlot;
+	int iI;
+	int iJ;
+
+	for (iSlot = 1; iSlot < MAX_CIVIC_SLOTS; iSlot++)
+	{
+		for (iI = 0; iI < GC.getNumCivicOptionInfos(); iI++)
+		{
+			CivicTypes eCivic = getCivicSlot((CivicOptionTypes)iI, iSlot);
+			if (eCivic != NO_CIVIC && !canDoCivics(eCivic))
+			{
+				CivicTypes eNewCivic = NO_CIVIC;
+				for (iJ = 0; iJ < GC.getNumCivicInfos(); iJ++)
+				{
+					if (GC.getCivicInfo((CivicTypes)iJ).getReplacedCivic() == eCivic && canDoCivics((CivicTypes)iJ) && !isCivic((CivicTypes)iJ))
+					{
+						eNewCivic = (CivicTypes)iJ;
+						break;
+					}
+				}
+				setCivicSlot((CivicOptionTypes)iI, iSlot, eNewCivic);
+			}
+		}
+	}
+}
+
+// A new civic the player cannot adopt (PrereqOrTraits, DisableTraits of the civics; added by Trait Workshop). BtS
+// relies on the civics screen and the popups to offer only valid civics, but the popup for a new tech offers the
+// civics of the tech without checking canDoCivics: the revolution set the civic, gave anarchy, and verifyCivics
+// took the civic back at the start of the turn. This also keeps that popup from appearing.
+// Civic slots (added by Trait Workshop): every slot, and a civic the player already runs in another slot is not new.
+bool CvPlayer::canAdoptCivicEntries(const CivicTypes* paeNewCivics) const
+{
+	int iI;
+	int iSlot;
+	int iOtherSlot;
+
+	for (iI = 0; iI < getNumCivicEntries(); ++iI)
+	{
+		if (paeNewCivics[iI] != NO_CIVIC && !isCivic(paeNewCivics[iI]) && !canDoCivics(paeNewCivics[iI]))
+		{
+			return false;
+		}
+	}
+
+	// Civic slots (added by Trait Workshop): a civic only in the slots of its own civic option that the traits give, and
+	// not twice
+	for (iI = 0; iI < GC.getNumCivicOptionInfos(); ++iI)
+	{
+		for (iSlot = 0; iSlot < MAX_CIVIC_SLOTS; ++iSlot)
+		{
+			CivicTypes eCivic = paeNewCivics[getCivicEntry((CivicOptionTypes)iI, iSlot)];
+			if (eCivic == NO_CIVIC)
+			{
+				continue;
+			}
+			if (GC.getCivicInfo(eCivic).getCivicOptionType() != iI || iSlot >= getNumCivicSlots((CivicOptionTypes)iI))
+			{
+				return false;
+			}
+			for (iOtherSlot = 0; iOtherSlot < iSlot; ++iOtherSlot)
+			{
+				if (paeNewCivics[getCivicEntry((CivicOptionTypes)iI, iOtherSlot)] == eCivic)
+				{
+					return false;
+				}
+			}
+		}
+	}
+
+	return true;
+}
+
+// bNoForcedCivics (added by Trait Workshop): the new civics decide, so a player who stops such a civic takes the forced
+// civics in the same revolution
+bool CvPlayer::hasNoForcedCivics(const CivicTypes* paeNewCivics) const
+{
+	int iI;
+
+	for (iI = 0; iI < getNumCivicEntries(); ++iI)
+	{
+		if (paeNewCivics[iI] != NO_CIVIC && GC.getCivicInfo(paeNewCivics[iI]).isNoForcedCivics())
+		{
+			return true;
+		}
+	}
+
+	return false;
 }

@@ -306,12 +306,14 @@
 | `BuildingClassType` | 数える建造物のクラス（必須）。固有建造物も同じクラスとして数える。 |
 | `iFreeSpecialist` | 首都の無償の専門家（0 以上）。 |
 | `iHappiness`、`iHealth` | 首都の幸福と衛生（0 以上）。 |
+| `YieldChanges` | 首都の産出。`<iYield>` のリスト（食料・生産・商業の順）。 |
+| `CommerceChanges` | 首都の商業。`<iCommerce>` のリスト（金・研究・文化・諜報の順）。 |
 
 - 首都にある建造物と、陳腐化した建造物は数えません。
 - 遷都すると、効果は新しい首都に移ります。
 - **AI:** 首都以外の都市で、その建造物を優先して建てます。
 - 説明文に、項目ごとに 1 行出ます。
-- Python: `CvTraitInfo.getNumCapitalBuildingEffects()`・`getCapitalBuildingEffectClass(i)`・`getCapitalBuildingEffectSpecialist(i)`・`getCapitalBuildingEffectHappiness(i)`・`getCapitalBuildingEffectHealth(i)`。
+- Python: `CvTraitInfo.getNumCapitalBuildingEffects()`・`getCapitalBuildingEffectClass(i)`・`getCapitalBuildingEffectSpecialist(i)`・`getCapitalBuildingEffectHappiness(i)`・`getCapitalBuildingEffectHealth(i)`・`getCapitalBuildingEffectYield(i, iYield)`・`getCapitalBuildingEffectCommerce(i, iCommerce)`。
 
 ```xml
 <CapitalBuildingEffects>
@@ -511,27 +513,27 @@
 </WorldWonderCommerceChanges>
 ```
 
-### TraitInfo/BuildingEraCommerceChanges（v3）
+### TraitInfo/BuildingEraChanges（v3）
 
-- 値: `<BuildingEraCommerceChange>` のリスト。それぞれに `BuildingClassType` と `CommerceChanges`（`<iCommerce>` のリスト）。省略可。
-- その建物クラスの建物が、建てたあとにプレイヤーが新しい時代に入るたびに、商業を足します。研究 +2 なら、古代に建てた図書館は古典で +2、中世で +4、ルネサンスで +6 です。中世に建てた図書館は、ルネサンスで +2 から始まります。早く建てて長く持つほど得になります。
+- 値: `<BuildingEraChange>` のリスト。それぞれに `BuildingClassType` と、`YieldChanges`（`<iYield>` のリスト）・`CommerceChanges`（`<iCommerce>` のリスト）の片方か両方。省略可。
+- その建物クラスの建物が、建てたあとにプレイヤーが新しい時代に入るたびに、産出と商業を足します。研究 +2 なら、古代に建てた図書館は古典で +2、中世で +4、ルネサンスで +6 です。中世に建てた図書館は、ルネサンスで +2 から始まります。早く建てて長く持つほど得になります。
 - 建物の商業に入るので、都市の % も掛かります。陳腐化した建物では止まります。
 - 建てた年は、都市が征服されても残ります。奪った都市の古い建物は、そのあとに新しい持ち主が入った時代の分だけ効きます。壊れて建て直すと、数え直しです。ほかの建物の効果で無償で付いている建物には効きません。
 - この機能より前のセーブでは、ロードしたあとに入った時代だけを数えます。
 - AI は、建物の価値に、あと 2 つの時代の分を足します。
 - 説明文に「図書館（建てたあとに時代が進むごとに）: +2 研究」と出ます。志向を持つプレイヤーには、建物の説明にも出ます。
-- Python: `CvTraitInfo.getBuildingEraCommerceChange(iBuildingClass, iCommerce)`、`CyCity.getNumErasSinceBuilt(iBuilding)`。
+- Python: `CvTraitInfo.getBuildingEraYieldChange(iBuildingClass, iYield)`・`getBuildingEraCommerceChange(iBuildingClass, iCommerce)`、`CyCity.getNumErasSinceBuilt(iBuilding)`。
 
 ```xml
-<BuildingEraCommerceChanges>
-	<BuildingEraCommerceChange>
+<BuildingEraChanges>
+	<BuildingEraChange>
 		<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 		<CommerceChanges>
 			<iCommerce>0</iCommerce>
 			<iCommerce>2</iCommerce>
 		</CommerceChanges>
-	</BuildingEraCommerceChange>
-</BuildingEraCommerceChanges>
+	</BuildingEraChange>
+</BuildingEraChanges>
 ```
 
 ### TraitInfo/NearbyCityCommerce

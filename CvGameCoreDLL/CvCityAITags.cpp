@@ -117,11 +117,21 @@ bool CvCityAI::AI_isGrowBeforeFoodUnits(bool bAsync)
 	return (AI_isGrowBeforeFoodProduction() && !AI_isDanger() && AI_bestBuilding(0, 0, bAsync) != NO_BUILDING);
 }
 
-// AI_buildingValueThreshold: BuildingEraCommerceChanges of the traits (added by Trait Workshop), valued as BtS values the commerce of a
+// The eras that BuildingEraChanges of the traits is valued for (added by Trait Workshop)
+static int getValuedEras(const CvPlayer& kPlayer)
+{
+	return std::max(0, std::min(2, GC.getNumEraInfos() - 1 - kPlayer.getCurrentEra()));
+}
+
+// AI_buildingValueThreshold: BuildingEraChanges of the traits (added by Trait Workshop), valued as BtS values the commerce of a
 // building: 4 for each, as if two more eras would come (fewer at the end of the game)
 int CvCityAI::AI_buildingEraCommerceValue(BuildingTypes eBuilding, CommerceTypes eCommerce) const
 {
-	int iEras = std::max(0, std::min(2, GC.getNumEraInfos() - 1 - GET_PLAYER(getOwnerINLINE()).getCurrentEra()));
+	return GET_PLAYER(getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getBuildingEraCommerceChange, GC.getBuildingInfo(eBuilding).getBuildingClassType(), eCommerce) * getValuedEras(GET_PLAYER(getOwnerINLINE())) * 4;
+}
 
-	return GET_PLAYER(getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getBuildingEraCommerceChange, GC.getBuildingInfo(eBuilding).getBuildingClassType(), eCommerce) * iEras * 4;
+// The same for the yields: 6 for each
+int CvCityAI::AI_buildingEraYieldValue(BuildingTypes eBuilding, YieldTypes eYield) const
+{
+	return GET_PLAYER(getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getBuildingEraYieldChange, GC.getBuildingInfo(eBuilding).getBuildingClassType(), eYield) * getValuedEras(GET_PLAYER(getOwnerINLINE())) * 6;
 }

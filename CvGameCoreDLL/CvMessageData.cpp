@@ -525,85 +525,9 @@ void CvNetModNetMessage::Debug(char* szAddendum)
 
 void CvNetModNetMessage::Execute()
 {
-	// bChooseGoody (added by Trait Workshop): player, plot index, unit ID, goody
-	if (m_iData1 == MOD_NET_MESSAGE_CHOOSE_GOODY)
+	// The messages of Trait Workshop (CvInterfaceTags.cpp)
+	if (executeTraitWorkshop())
 	{
-		if (m_iData2 >= 0 && m_iData2 < MAX_PLAYERS)
-		{
-			GET_PLAYER((PlayerTypes)m_iData2).receiveChosenGoody(m_iData3, m_iData4, (GoodyTypes)m_iData5);
-		}
-		return;
-	}
-
-	// bUnsettleGreatPeople of the traits (added by Trait Workshop): player, city ID, specialist
-	if (m_iData1 == MOD_NET_MESSAGE_UNSETTLE_GREAT_PERSON)
-	{
-		if (m_iData2 >= 0 && m_iData2 < MAX_PLAYERS)
-		{
-			CvCity* pCity = GET_PLAYER((PlayerTypes)m_iData2).getCity(m_iData3);
-			if (pCity != NULL)
-			{
-				pCity->unsettleGreatPerson((SpecialistTypes)m_iData4);
-			}
-		}
-		return;
-	}
-
-	// GreatPeopleHurry of the traits (added by Trait Workshop): player, city ID
-	if (m_iData1 == MOD_NET_MESSAGE_HURRY_GREAT_PEOPLE)
-	{
-		if (m_iData2 >= 0 && m_iData2 < MAX_PLAYERS)
-		{
-			CvCity* pCity = GET_PLAYER((PlayerTypes)m_iData2).getCity(m_iData3);
-			if (pCity != NULL)
-			{
-				pCity->hurryGreatPeople();
-			}
-		}
-		return;
-	}
-
-	// bIgnoreEvents of the traits (added by Trait Workshop): player, ID of the triggered data
-	if (m_iData1 == MOD_NET_MESSAGE_IGNORE_EVENT)
-	{
-		if (m_iData2 >= 0 && m_iData2 < MAX_PLAYERS)
-		{
-			GET_PLAYER((PlayerTypes)m_iData2).ignoreEvent(m_iData3);
-		}
-		return;
-	}
-
-	// LendLease of the traits (added by Trait Workshop): player, receiver, head unit ID
-	if (m_iData1 == MOD_NET_MESSAGE_LEND_LEASE)
-	{
-		if (m_iData2 >= 0 && m_iData2 < MAX_CIV_PLAYERS)
-		{
-			GET_PLAYER((PlayerTypes)m_iData2).lendLease((PlayerTypes)m_iData3, m_iData4);
-		}
-		return;
-	}
-
-	// ProductionTransfer of the processes (added by Trait Workshop): player, city ID, ID of the city that receives
-	if (m_iData1 == MOD_NET_MESSAGE_PRODUCTION_TARGET)
-	{
-		if (m_iData2 >= 0 && m_iData2 < MAX_PLAYERS)
-		{
-			CvCity* pCity = GET_PLAYER((PlayerTypes)m_iData2).getCity(m_iData3);
-			if (pCity != NULL)
-			{
-				pCity->setProductionTarget(m_iData4);
-			}
-		}
-		return;
-	}
-
-	// Conquest/Knowledge of the traits (added by Trait Workshop): player, old owner of the city, tech, research without a tech
-	if (m_iData1 == MOD_NET_MESSAGE_CONQUEST_TECH)
-	{
-		if (m_iData2 >= 0 && m_iData2 < MAX_PLAYERS)
-		{
-			GET_PLAYER((PlayerTypes)m_iData2).receiveConquestKnowledge((TechTypes)m_iData4, (PlayerTypes)m_iData3, m_iData5);
-		}
 		return;
 	}
 

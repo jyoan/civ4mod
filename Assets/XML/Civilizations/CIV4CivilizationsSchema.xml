@@ -509,6 +509,8 @@
 		<element type="iFreeSpecialist" minOccurs="0"/>
 		<element type="iHappiness" minOccurs="0"/>
 		<element type="iHealth" minOccurs="0"/>
+		<element type="YieldChanges" minOccurs="0"/>
+		<element type="CommerceChanges" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="CapitalBuildingEffects" content="eltOnly">
 		<element type="CapitalBuildingEffect" minOccurs="0" maxOccurs="*"/>
@@ -828,12 +830,13 @@
 	<ElementType name="GlobalWorldWonderCommerceChanges" content="eltOnly">
 		<element type="iCommerce" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
-	<ElementType name="BuildingEraCommerceChange" content="eltOnly">
+	<ElementType name="BuildingEraChange" content="eltOnly">
 		<element type="BuildingClassType"/>
-		<element type="CommerceChanges"/>
+		<element type="YieldChanges" minOccurs="0"/>
+		<element type="CommerceChanges" minOccurs="0"/>
 	</ElementType>
-	<ElementType name="BuildingEraCommerceChanges" content="eltOnly">
-		<element type="BuildingEraCommerceChange" minOccurs="0" maxOccurs="*"/>
+	<ElementType name="BuildingEraChanges" content="eltOnly">
+		<element type="BuildingEraChange" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="WorldWonderYieldChanges" content="eltOnly">
 		<element type="iYield" minOccurs="0" maxOccurs="*"/>
@@ -1017,6 +1020,7 @@
 		<element type="iNumZones" minOccurs="0"/>
 		<element type="iSeaZoneLand" minOccurs="0"/>
 		<element type="YieldModifiers" minOccurs="0"/>
+		<element type="CommerceModifiers" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="iNewWorldCityPopulation" content="textOnly" dt:type="int"/>
 	<ElementType name="iOverseasCityPopulation" content="textOnly" dt:type="int"/>
@@ -1056,6 +1060,9 @@
 	<ElementType name="CommercePercents" content="eltOnly">
 		<element type="iCommerce" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="YieldPercents" content="eltOnly">
+		<element type="iYield" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="iGreatPeopleRate" content="textOnly" dt:type="int"/>
 	<ElementType name="bNoStateReligion" content="textOnly" dt:type="boolean"/>
 	<ElementType name="Religion" content="eltOnly">
@@ -1064,6 +1071,7 @@
 		<element type="Commerces" minOccurs="0"/>
 		<element type="CommercePercents" minOccurs="0"/>
 		<element type="Yields" minOccurs="0"/>
+		<element type="YieldPercents" minOccurs="0"/>
 		<element type="iExperience" minOccurs="0"/>
 		<element type="iGreatPeopleRate" minOccurs="0"/>
 		<element type="bNoStateReligion" minOccurs="0"/>
@@ -1222,14 +1230,20 @@
 	<ElementType name="iHurryAngerModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iAirUnitCapacity" content="textOnly" dt:type="int"/>
 	<ElementType name="iAirlift" content="textOnly" dt:type="int"/>
-	<ElementType name="iAirliftRange" content="textOnly" dt:type="int"/>
-	<ElementType name="bAirliftCoastalOnly" content="textOnly" dt:type="boolean"/>
-	<ElementType name="bAirliftNoOcean" content="textOnly" dt:type="boolean"/>
-	<ElementType name="AirliftOceanTech" content="textOnly"/>
-	<!-- added by Trait Workshop -->
-	<ElementType name="AirliftText" content="textOnly"/>
-	<ElementType name="AirliftHelp" content="textOnly"/>
-	<ElementType name="AirliftButton" content="textOnly"/>
+	<ElementType name="bNoOcean" content="textOnly" dt:type="boolean"/>
+	<ElementType name="OceanTech" content="textOnly"/>
+	<!-- What the airlift is called: a text key, a text key and a picture -->
+	<ElementType name="Text" content="textOnly"/>
+	<ElementType name="Button" content="textOnly"/>
+	<ElementType name="Airlift" content="eltOnly">
+		<element type="iRange" minOccurs="0"/>
+		<element type="CityCondition" minOccurs="0"/>
+		<element type="bNoOcean" minOccurs="0"/>
+		<element type="OceanTech" minOccurs="0"/>
+		<element type="Text" minOccurs="0"/>
+		<element type="Help" minOccurs="0"/>
+		<element type="Button" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="bAllowsNukes" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bNukeImmuneBuildings" content="textOnly" dt:type="boolean"/>
 	<ElementType name="GlobalSeaPlotYieldChanges" content="eltOnly">
@@ -1241,13 +1255,7 @@
 		<element type="iHurryAngerModifier" minOccurs="0"/>
 		<element type="iAirUnitCapacity" minOccurs="0"/>
 		<element type="iAirlift" minOccurs="0"/>
-		<element type="iAirliftRange" minOccurs="0"/>
-		<element type="bAirliftCoastalOnly" minOccurs="0"/>
-		<element type="bAirliftNoOcean" minOccurs="0"/>
-		<element type="AirliftOceanTech" minOccurs="0"/>
-		<element type="AirliftText" minOccurs="0"/>
-		<element type="AirliftHelp" minOccurs="0"/>
-		<element type="AirliftButton" minOccurs="0"/>
+		<element type="Airlift" minOccurs="0"/>
 		<element type="bAllowsNukes" minOccurs="0"/>
 		<element type="bNukeImmuneBuildings" minOccurs="0"/>
 		<element type="GlobalSeaPlotYieldChanges" minOccurs="0"/>
@@ -1597,11 +1605,13 @@
 	<ElementType name="iPeaceGoldenAgePercent" content="textOnly" dt:type="int"/>
 	<ElementType name="iCityGoldenAgePercent" content="textOnly" dt:type="int"/>
 	<ElementType name="iEliminateGoldenAgePercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iMinAreaPlots" content="textOnly" dt:type="int"/>
 	<ElementType name="FoundingOverlord" content="eltOnly">
 		<element type="CivilizationType" minOccurs="0"/>
 		<element type="LeaderType" minOccurs="0"/>
 		<element type="HandicapType" minOccurs="0"/>
 		<element type="CivilizationTypes" minOccurs="0"/>
+		<element type="iMinAreaPlots" minOccurs="0"/>
 		<element type="iPeaceGoldenAgePercent" minOccurs="0"/>
 		<element type="iCityGoldenAgePercent" minOccurs="0"/>
 		<element type="iEliminateGoldenAgePercent" minOccurs="0"/>
@@ -1668,14 +1678,13 @@
 	</ElementType>
 	<ElementType name="bIgnoreAttitude" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iPriceModifier" content="textOnly" dt:type="int"/>
-	<ElementType name="bCoastalOnly" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iGarrison" content="textOnly" dt:type="int"/>
 	<ElementType name="bTotalWar" content="textOnly" dt:type="boolean"/>
 	<ElementType name="HireWar" content="eltOnly">
 		<element type="bIgnoreAttitude" minOccurs="0"/>
 		<element type="iPriceModifier" minOccurs="0"/>
 		<element type="iMaxCities" minOccurs="0"/>
-		<element type="bCoastalOnly" minOccurs="0"/>
+		<element type="CityCondition" minOccurs="0"/>
 		<element type="iGarrison" minOccurs="0"/>
 		<element type="iTurns" minOccurs="0"/>
 		<element type="bTotalWar" minOccurs="0"/>
@@ -1767,8 +1776,12 @@
 		<element type="StartBiasBonus" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="ShipUnitClass" content="textOnly"/>
+	<ElementType name="iMinLandDistance" content="textOnly" dt:type="int"/>
+	<ElementType name="iMaxLandDistance" content="textOnly" dt:type="int"/>
 	<ElementType name="SeaStart" content="eltOnly">
 		<element type="ShipUnitClass"/>
+		<element type="iMinLandDistance" minOccurs="0"/>
+		<element type="iMaxLandDistance" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="StartBias" content="eltOnly">
 		<element type="iCoastal" minOccurs="0"/>
@@ -2278,7 +2291,7 @@
 		<element type="GlobalWorldWonderCommerceChanges" minOccurs="0"/>
 		<element type="WorldWonderYieldChanges" minOccurs="0"/>
 		<element type="GlobalWorldWonderYieldChanges" minOccurs="0"/>
-		<element type="BuildingEraCommerceChanges" minOccurs="0"/>
+		<element type="BuildingEraChanges" minOccurs="0"/>
 		<element type="UniqueBuildings" minOccurs="0"/>
 		<element type="NoObsolescence" minOccurs="0"/>
 		<!-- Cities and culture -->

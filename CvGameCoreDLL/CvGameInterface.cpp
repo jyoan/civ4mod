@@ -11,53 +11,6 @@
 #include "CvGameTextMgr.h"
 #include "CvMessageControl.h"
 
-// bFromAdjacentPlot of the builds (added by Trait Workshop): the build waiting for the player to pick its plot. Interface only, not
-// synchronized: the picked plot is sent as the iData2 of MISSION_BUILD
-static BuildTypes s_ePickBuild = NO_BUILD;
-
-// Shows the long aqueduct of a city of ePlayer on pCityPlot (Water/LongAqueduct of the traits, added by Trait Workshop): the plots on
-// the way are filled, the source has a target. pCityPlot may have no city yet. Without a source in range the plot of the short
-// aqueduct, which has no effect, has a grey box
-static void addAqueductColoredPlots(const CvPlot* pCityPlot, PlayerTypes ePlayer)
-{
-	std::vector<CvPlot*> apPlots;
-	TeamTypes eTeam = GET_PLAYER(ePlayer).getTeam();
-	CvPlot* pSource = NULL;
-	uint uiI;
-
-	if (GET_PLAYER(ePlayer).getLongAqueductRange() == 0)
-	{
-		return;
-	}
-
-	if (pCityPlot->isCity())
-	{
-		pSource = pCityPlot->getPlotCity()->getAqueductSource();
-	}
-	if (pSource == NULL)
-	{
-		pSource = pCityPlot->getLongAqueductSource(ePlayer, eTeam);
-	}
-
-	if (pSource != NULL)
-	{
-		pCityPlot->getAqueductPlots(pSource, apPlots);
-		for (uiI = 0; uiI < apPlots.size(); uiI++)
-		{
-			gDLL->getEngineIFace()->addColoredPlot(apPlots[uiI]->getX_INLINE(), apPlots[uiI]->getY_INLINE(), NiColorA(0.1f, 0.8f, 1.0f, 0.7f), PLOT_STYLE_BOX_FILL, PLOT_LANDSCAPE_LAYER_BASE);
-		}
-		gDLL->getEngineIFace()->addColoredPlot(pSource->getX_INLINE(), pSource->getY_INLINE(), NiColorA(0.1f, 0.8f, 1.0f, 1.0f), PLOT_STYLE_TARGET, PLOT_LANDSCAPE_LAYER_BASE);
-	}
-	else
-	{
-		pSource = pCityPlot->getShortAqueductPlot();
-		if (pSource != NULL && pSource->isRevealed(eTeam, false))
-		{
-			gDLL->getEngineIFace()->addColoredPlot(pSource->getX_INLINE(), pSource->getY_INLINE(), NiColorA(0.6f, 0.6f, 0.6f, 0.9f), PLOT_STYLE_BOX_OUTLINE, PLOT_LANDSCAPE_LAYER_BASE);
-		}
-	}
-}
-
 void CvGame::updateColoredPlots()
 {
 	PROFILE_FUNC();
@@ -99,30 +52,7 @@ void CvGame::updateColoredPlots()
 	// The walls of the labyrinths that have no picture (added by Trait Workshop), always shown
 	addLabyrinthColoredPlots();
 
-	// bFromAdjacentPlot of the builds (added by Trait Workshop): the plots that can be picked. The build is forgotten when the player
-	// leaves the mode
-	if (s_ePickBuild != NO_BUILD)
-	{
-		if (gDLL->getInterfaceIFace()->getInterfaceMode() != INTERFACEMODE_PYTHON_PICK_PLOT || gDLL->getInterfaceIFace()->getHeadSelectedUnit() == NULL)
-		{
-			s_ePickBuild = NO_BUILD;
-		}
-		else
-		{
-			CvPlot* pGroupPlot = gDLL->getInterfaceIFace()->getHeadSelectedUnit()->plot();
-			for (iDX = -1; iDX <= 1; iDX++)
-			{
-				for (iDY = -1; iDY <= 1; iDY++)
-				{
-					pLoopPlot = plotXY(pGroupPlot->getX_INLINE(), pGroupPlot->getY_INLINE(), iDX, iDY);
-					if (pLoopPlot != NULL && isBuildPickPlot(pLoopPlot))
-					{
-						gDLL->getEngineIFace()->addColoredPlot(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), NiColorA(0.1f, 1.0f, 0.2f, 0.6f), PLOT_STYLE_BOX_FILL, PLOT_LANDSCAPE_LAYER_BASE);
-					}
-				}
-			}
-		}
-	}
+	addBuildPickColoredPlots();	// bFromAdjacentPlot of the builds (added by Trait Workshop)
 
 	// City circles when in Advanced Start
 	if (gDLL->getInterfaceIFace()->isInAdvancedStart())
@@ -232,21 +162,7 @@ void CvGame::updateColoredPlots()
 		// ConditionalCombat/Facing of the promotions (added by Trait Workshop; CvFacing.cpp): the front and the back of the unit
 		addFacingColoredPlots(pHeadSelectedUnit);
 
-		// LongAqueduct of the traits (added by Trait Workshop): a settler shows the aqueduct of a city on the plot under the mouse
-		// (CvGameTextMgr::getPlotHelp asks for the update), or on its own plot
-		if (GET_PLAYER(pHeadSelectedUnit->getOwnerINLINE()).getLongAqueductRange() > 0 && gDLL->getInterfaceIFace()->canSelectionListFound())
-		{
-			pLoopPlot = gDLL->getInterfaceIFace()->getMouseOverPlot();
-			if (pLoopPlot == NULL)
-			{
-				pLoopPlot = pHeadSelectedUnit->plot();
-			}
-			if (pLoopPlot->isRevealed(getActiveTeam(), false) && GET_PLAYER(pHeadSelectedUnit->getOwnerINLINE()).canFound(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
-			{
-				gDLL->getEngineIFace()->addColoredPlot(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), NiColorA(1.0f, 1.0f, 1.0f, 0.8f), PLOT_STYLE_CIRCLE, PLOT_LANDSCAPE_LAYER_BASE);
-				addAqueductColoredPlots(pLoopPlot, pHeadSelectedUnit->getOwnerINLINE());
-			}
-		}
+		addSettlerAqueductColoredPlots(pHeadSelectedUnit);	// LongAqueduct of the traits (added by Trait Workshop)
 
 		if (gDLL->getGraphicOption(GRAPHICOPTION_CITY_RADIUS))
 		{
@@ -2340,40 +2256,6 @@ void CvGame::applyFlyoutMenu(const CvFlyoutMenuData& kItem)
 			break;
 		}
 	}
-}
-
-// bFromAdjacentPlot of the builds (added by Trait Workshop): pPlot can be picked for the waiting build of the selected group
-bool CvGame::isBuildPickPlot(const CvPlot* pPlot) const
-{
-	CvSelectionGroup* pSelectionList = gDLL->getInterfaceIFace()->getSelectionList();
-
-	if (s_ePickBuild == NO_BUILD || pSelectionList == NULL || pSelectionList->getNumUnits() == 0)
-	{
-		return false;
-	}
-
-	return pSelectionList->canStartMission(MISSION_BUILD, s_ePickBuild, GC.getMapINLINE().plotNumINLINE(pPlot->getX_INLINE(), pPlot->getY_INLINE()), pSelectionList->plot());
-}
-
-// The plot picked in INTERFACEMODE_PYTHON_PICK_PLOT (CvEventReporter::plotPicked): the build waiting for it starts there.
-// False when no build waits (the pick is for Python)
-bool CvGame::handleBuildPlotPicked(CvPlot* pPlot)
-{
-	BuildTypes eBuild = s_ePickBuild;
-
-	if (eBuild == NO_BUILD)
-	{
-		return false;
-	}
-
-	if (pPlot != NULL && isBuildPickPlot(pPlot))
-	{
-		selectionListGameNetMessage(GAMEMESSAGE_PUSH_MISSION, MISSION_BUILD, eBuild, GC.getMapINLINE().plotNumINLINE(pPlot->getX_INLINE(), pPlot->getY_INLINE()), 0, false, gDLL->shiftKey());
-		s_ePickBuild = NO_BUILD;
-		gDLL->getInterfaceIFace()->setInterfaceMode(INTERFACEMODE_SELECTION);
-	}
-
-	return true;
 }
 
 CvPlot* CvGame::getNewHighlightPlot() const

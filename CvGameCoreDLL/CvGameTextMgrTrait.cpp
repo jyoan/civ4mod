@@ -215,10 +215,19 @@ static void appendMultipleMastersLines(CvWStringBuffer& szHelpString, const CvTr
 	}
 }
 
+// ", +2[symbol]" in a list, when the value is not 0 (added by Trait Workshop)
+static void appendSymbolValue(CvWString& szList, int iValue, int iSymbol)
+{
+	if (iValue != 0)
+	{
+		szList += (szList.empty() ? L"" : L", ") + CvWString::format(L"%+d%c", iValue, iSymbol);
+	}
+}
+
 // CapitalBuildingEffects (added by Trait Workshop): "Each Castle in another city gives the capital: +1 free specialist, ..."
 static void appendCapitalBuildingLines(CvWStringBuffer& szHelpString, const CvTraitInfo& kTrait)
 {
-	int iI;
+	int iI, iJ;
 
 	for (iI = 0; iI < kTrait.getNumCapitalBuildingEffects(); iI++)
 	{
@@ -230,13 +239,15 @@ static void appendCapitalBuildingLines(CvWStringBuffer& szHelpString, const CvTr
 		{
 			szEffects = gDLL->getText("TXT_KEY_TRAIT_CAPITAL_BUILDING_SPECIALIST", kEffect.iFreeSpecialist);
 		}
-		if (kEffect.iHappiness != 0)
+		appendSymbolValue(szEffects, kEffect.iHappiness, gDLL->getSymbolID(HAPPY_CHAR));
+		appendSymbolValue(szEffects, kEffect.iHealth, gDLL->getSymbolID(HEALTHY_CHAR));
+		for (iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
 		{
-			szEffects += (szEffects.empty() ? L"" : L", ") + CvWString::format(L"%+d%c", kEffect.iHappiness, gDLL->getSymbolID(HAPPY_CHAR));
+			appendSymbolValue(szEffects, kEffect.getYieldChange(iJ), GC.getYieldInfo((YieldTypes)iJ).getChar());
 		}
-		if (kEffect.iHealth != 0)
+		for (iJ = 0; iJ < NUM_COMMERCE_TYPES; iJ++)
 		{
-			szEffects += (szEffects.empty() ? L"" : L", ") + CvWString::format(L"%+d%c", kEffect.iHealth, gDLL->getSymbolID(HEALTHY_CHAR));
+			appendSymbolValue(szEffects, kEffect.getCommerceChange(iJ), GC.getCommerceInfo((CommerceTypes)iJ).getChar());
 		}
 
 		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_CAPITAL_BUILDING", szBuilding.GetCString(), szEffects.GetCString()));
@@ -2052,6 +2063,10 @@ void CvGameTextMgr::parseTraitCounterpartEffects(CvWStringBuffer& szHelpString, 
 		{
 			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_COMMERCE_PER_RELIGION", kTrait.getYieldPerReligion(iI), GC.getYieldInfo((YieldTypes)iI).getChar()));
 		}
+		if (kTrait.getYieldPercentPerReligion(iI) != 0)
+		{
+			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_COMMERCE_PERCENT_PER_RELIGION", kTrait.getYieldPercentPerReligion(iI), GC.getYieldInfo((YieldTypes)iI).getChar()));
+		}
 	}
 
 	// WorldWonderYieldChanges, GlobalWorldWonderYieldChanges: the texts of the commerce versions
@@ -2108,13 +2123,20 @@ void CvGameTextMgr::parseTraitCounterpartEffects(CvWStringBuffer& szHelpString, 
 		}
 	}
 
-	// BuildingEraCommerceChanges (added by Trait Workshop): "Library for each era since it was built: +2 research"
+	// BuildingEraChanges (added by Trait Workshop): "Library for each era since it was built: +2 research"
 	for (iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
 	{
-		if (kTrait.getBuildingEraCommerceChangeArray(iI) != NULL)
+		if (kTrait.getBuildingEraCommerceChangeArray(iI) != NULL || kTrait.getBuildingEraYieldChangeArray(iI) != NULL)
 		{
-			szFirstBuffer.Format(L"%s  %c%s", NEWLINE, gDLL->getSymbolID(BULLET_CHAR), gDLL->getText("TXT_KEY_TRAIT_BUILDING_ERA_COMMERCE", GC.getBuildingClassInfo((BuildingClassTypes)iI).getTextKeyWide()).c_str());
-			setCommerceChangeHelp(szHelpString, szFirstBuffer, L": ", L"", kTrait.getBuildingEraCommerceChangeArray(iI), false, false);
+			szFirstBuffer.Format(L"%s  %c%s", NEWLINE, gDLL->getSymbolID(BULLET_CHAR), gDLL->getText("TXT_KEY_TRAIT_BUILDING_ERA_CHANGE", GC.getBuildingClassInfo((BuildingClassTypes)iI).getTextKeyWide()).c_str());
+			if (kTrait.getBuildingEraYieldChangeArray(iI) != NULL)
+			{
+				setYieldChangeHelp(szHelpString, szFirstBuffer, L": ", L"", kTrait.getBuildingEraYieldChangeArray(iI), false, false);
+			}
+			if (kTrait.getBuildingEraCommerceChangeArray(iI) != NULL)
+			{
+				setCommerceChangeHelp(szHelpString, szFirstBuffer, L": ", L"", kTrait.getBuildingEraCommerceChangeArray(iI), false, false);
+			}
 		}
 	}
 
@@ -2922,12 +2944,12 @@ void CvGameTextMgr::parseTraitBuildingEffects(CvWStringBuffer& szHelpString, Tra
 
 	if (kTrait.getAirlift() > 0)
 	{
-		// the limits (added by Trait Workshop): "between coastal cities, at most 10 plots apart, not across an ocean before Astronomy"
+		// the limits (added by Trait Workshop): "only between Coastal Cities, at most 10 plots, not across an ocean before Astronomy"
 		CvWString szLimits;
 
-		if (kTrait.isAirliftCoastalOnly())
+		if (!kTrait.getAirliftCityCondition().isEmpty())
 		{
-			szLimits += gDLL->getText("TXT_KEY_TRAIT_AIRLIFT_COASTAL");
+			szLimits += gDLL->getText("TXT_KEY_TRAIT_AIRLIFT_CONDITION", getCityConditionNames(kTrait.getAirliftCityCondition()).GetCString());
 		}
 		if (kTrait.getAirliftRange() > 0)
 		{
@@ -3322,6 +3344,7 @@ void CvGameTextMgr::parseTraitTimeZones(CvWStringBuffer& szHelpString, TraitType
 	const CvTraitInfo& kTrait = GC.getTraitInfo(eTrait);
 	PlayerTypes eActivePlayer = GC.getGameINLINE().getActivePlayer();
 	int aiModifiers[NUM_YIELD_TYPES];
+	int aiCommerceModifiers[NUM_COMMERCE_TYPES];
 	int iI;
 
 	if (kTrait.getNumTimeZones() == 0)
@@ -3344,6 +3367,11 @@ void CvGameTextMgr::parseTraitTimeZones(CvWStringBuffer& szHelpString, TraitType
 		aiModifiers[iI] = kTrait.getTimeZoneYieldModifier(iI);
 	}
 	setYieldChangeHelp(szHelpString, CvWString::format(L"%s  %c", NEWLINE, gDLL->getSymbolID(BULLET_CHAR)), L"", gDLL->getText("TXT_KEY_TRAIT_TIME_ZONES_CAPITAL"), aiModifiers, true, false);
+	for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
+	{
+		aiCommerceModifiers[iI] = kTrait.getTimeZoneCommerceModifier(iI);
+	}
+	setCommerceChangeHelp(szHelpString, CvWString::format(L"%s  %c", NEWLINE, gDLL->getSymbolID(BULLET_CHAR)), L"", gDLL->getText("TXT_KEY_TRAIT_TIME_ZONES_CAPITAL"), aiCommerceModifiers, true, false);
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_TIME_ZONES_SEA", kTrait.getSeaZoneLand());
 }
 

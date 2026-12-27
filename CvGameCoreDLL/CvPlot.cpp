@@ -2009,24 +2009,6 @@ void CvPlot::updateSight(bool bIncrement, bool bUpdatePlotGroups)
 }
 
 
-// The largest iPlotVisibilityChange of the improvements (added by Trait Workshop), for updateSeeFromSight
-static int getMaxImprovementPlotVisibilityChange()
-{
-	static int iMaxChange = -1;
-	int iI;
-
-	if (iMaxChange == -1 && GC.getNumImprovementInfos() > 0)
-	{
-		iMaxChange = 0;
-		for (iI = 0; iI < GC.getNumImprovementInfos(); iI++)
-		{
-			iMaxChange = std::max(iMaxChange, GC.getImprovementInfo((ImprovementTypes)iI).getPlotVisibilityChange());
-		}
-	}
-
-	return std::max(0, iMaxChange);
-}
-
 void CvPlot::updateSeeFromSight(bool bIncrement, bool bUpdatePlotGroups)
 {
 	CvPlot* pLoopPlot;
@@ -2906,39 +2888,7 @@ int CvPlot::movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot) const
 		}
 	}
 
-	// iExtraMoveCost of ImpassablePlotPassages (added by Trait Workshop): at most all the moves of the unit
-	if (isImpassable() || isImprovementPassable())
-	{
-		// iPassageMoveCost of a passable improvement (added by Trait Workshop)
-		int iPassageMoveCost = (isImprovementPassable() ? GC.getImprovementInfo(getImprovementType()).getPassageMoveCost() : pUnit->getImpassablePlotPassageMoveCost(this));
-
-		if (iPassageMoveCost > 0)
-		{
-			iRegularCost = std::min(iRegularCost + (iPassageMoveCost * GC.getMOVE_DENOMINATOR()), (pUnit->baseMoves() * GC.getMOVE_DENOMINATOR()));
-		}
-	}
-
-	// RIVER_CROSSING_MOVE_COST (GlobalDefinesAlt.xml, added by Trait Workshop): extra moves for a land unit to cross a river, at
-	// most all its moves. Not for the units that ignore river penalties (isRiver: Amphibious) or terrain costs. Roads with
-	// Bridge Building are below, so they still avoid this.
-	if (GC.getRIVER_CROSSING_MOVE_COST() > 0 && pUnit->getDomainType() == DOMAIN_LAND && !(pUnit->isRiver()) && !(pUnit->ignoreTerrainCost()))
-	{
-		if (pFromPlot->isRiverCrossing(directionXY(pFromPlot, this)))
-		{
-			iRegularCost = std::min(iRegularCost + (GC.getRIVER_CROSSING_MOVE_COST() * GC.getMOVE_DENOMINATOR()), (pUnit->baseMoves() * GC.getMOVE_DENOMINATOR()));
-		}
-	}
-
-	// iEnemyMoveCostInBorders of the traits of the owner of this plot (added by Trait Workshop): extra moves for a land unit at war
-	// with the owner, at most all its moves. The roads below are not usable by enemies anyway (but by units that can use them)
-	if (pUnit->getDomainType() == DOMAIN_LAND && isOwned() && GET_TEAM(pUnit->getTeam()).isAtWar(getTeam()))
-	{
-		int iEnemyMoveCost = GET_PLAYER(getOwnerINLINE()).getEnemyMoveCostInBorders();
-		if (iEnemyMoveCost > 0)
-		{
-			iRegularCost = std::min(iRegularCost + (iEnemyMoveCost * GC.getMOVE_DENOMINATOR()), (pUnit->baseMoves() * GC.getMOVE_DENOMINATOR()));
-		}
-	}
+	iRegularCost = getExtraMoveCost(pUnit, pFromPlot, iRegularCost);	// impassable plots, rivers and enemy borders (added by Trait Workshop)
 
 	// The routes of the plots, or the features that count as routes (getUnitRouteType, added by Trait Workshop)
 	RouteTypes eFromRoute = pFromPlot->getUnitRouteType(pUnit);
@@ -5758,33 +5708,7 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue)
 
 		gDLL->getInterfaceIFace()->setDirty(CitizenButtons_DIRTY_BIT, true);
 
-		// PyOnImprovementChanged of the traits of the plot owner (added by Trait Workshop): builds, upgrades, pillage, events.
-		// Before the culture of the old improvement can change the owner
-		if (isOwned() && GC.getGameINLINE().isFinalInitialized())
-		{
-			GET_PLAYER(getOwnerINLINE()).doImprovementChangedPythonHook(this, eOldImprovement, getImprovementType());
-		}
-
-		// iCulture and iCultureRange (added by Trait Workshop): the plots only the old improvement kept within the culture range of
-		// the owner may leave the borders. Last, as it can change the owner of this plot too
-		if (eOldImprovement != NO_IMPROVEMENT && GC.getImprovementInfo(eOldImprovement).getCulture() > 0)
-		{
-			int iCultureRange = std::max(0, GC.getImprovementInfo(eOldImprovement).getCultureRange());
-			int iDX;
-			int iDY;
-
-			for (iDX = -iCultureRange; iDX <= iCultureRange; iDX++)
-			{
-				for (iDY = -iCultureRange; iDY <= iCultureRange; iDY++)
-				{
-					CvPlot* pCulturePlot = GC.getMapINLINE().plotXYForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
-					if (pCulturePlot != NULL && plotDistance(0, 0, iDX, iDY) <= iCultureRange)
-					{
-						pCulturePlot->updateCulture(true, true);
-					}
-				}
-			}
-		}
+		doImprovementChanged(eOldImprovement);	// PyOnImprovementChanged of the traits and iCulture of the improvements (added by Trait Workshop)
 	}
 }
 
@@ -7616,18 +7540,10 @@ void CvPlot::setRevealed(TeamTypes eTeam, bool bNewValue, bool bTerrainOnly, Tea
 			// ONEVENT - PlotRevealed
 			CvEventReporter::getInstance().plotRevealed(this, eTeam);
 
-			// ExplorationRewards of the traits (added by Trait Workshop): the players of the team count the plot. Not before the
-			// game starts (the starting visibility), not from another team (map trades, a team joining, a colony) and not
-			// terrain only (the map revealed by a tech, the visibility of the advanced start)
-			if (bNewValue && !bTerrainOnly && eFromTeam == NO_TEAM && GC.getGameINLINE().isFinalInitialized())
+			// ExplorationRewards of the traits (added by Trait Workshop)
+			if (bNewValue && !bTerrainOnly && eFromTeam == NO_TEAM)
 			{
-				for (iI = 0; iI < MAX_PLAYERS; iI++)
-				{
-					if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).getTeam() == eTeam)
-					{
-						GET_PLAYER((PlayerTypes)iI).onPlotExplored(this);
-					}
-				}
+				doExplored(eTeam);
 			}
 		}
 	}
@@ -8623,37 +8539,7 @@ void CvPlot::doFeature()
 	int iProbability;
 	int iI, iJ;
 
-	// FeatureConversions of the traits of the owner (added by Trait Workshop): in the territory of the player, the feature may become
-	// another one. Not where the new feature cannot be (its terrains, coast and river rules, peaks, cities), nor under an
-	// improvement that needs the old feature (a lumbermill on a forest)
-	if (getFeatureType() != NO_FEATURE && isOwned() && !isPeak() && !isCity())
-	{
-		FeatureTypes eOldFeature = getFeatureType();
-		ImprovementTypes eImprovement = getImprovementType();
-		if (eImprovement == NO_IMPROVEMENT || !GC.getImprovementInfo(eImprovement).getFeatureMakesValid(eOldFeature))
-		{
-			for (iI = 0; iI < GC.getNumFeatureInfos(); iI++)
-			{
-				int iConversionChance = GET_PLAYER(getOwnerINLINE()).getFeatureConversionChance(eOldFeature, (FeatureTypes)iI);
-				if (iConversionChance <= 0)
-				{
-					continue;
-				}
-
-				CvFeatureInfo& kNewFeature = GC.getFeatureInfo((FeatureTypes)iI);
-				if (!kNewFeature.isTerrain(getTerrainType()) || (kNewFeature.isNoCoast() && isCoastalLand()) || (kNewFeature.isNoRiver() && isRiver()))
-				{
-					continue;
-				}
-
-				if (GC.getGameINLINE().getSorenRandNum(10000, "Feature Conversion") < iConversionChance)
-				{
-					setFeatureType((FeatureTypes)iI);
-					break;
-				}
-			}
-		}
-	}
+	doFeatureConversion();	// FeatureConversions of the traits of the owner (added by Trait Workshop)
 
 	if (getFeatureType() != NO_FEATURE)
 	{

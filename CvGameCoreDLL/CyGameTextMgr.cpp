@@ -117,17 +117,6 @@ std::wstring CyGameTextMgr::getPromotionHelp(int iPromotion, bool bCivilopediaTe
 	return szBuffer.getCString();
 }
 
-// Added by Trait Workshop (spells)
-std::wstring CyGameTextMgr::getSpellHelp(int iSpell, bool bCivilopediaText)
-{
-	CvWStringBuffer szBuffer;
-	if (iSpell > -1 && iSpell < GC.getNumSpellInfos())
-	{
-		GAMETEXT.setSpellHelp(szBuffer, (SpellTypes)iSpell, bCivilopediaText);
-	}
-	return szBuffer.getCString();
-}
-
 std::wstring CyGameTextMgr::getBonusHelp(int iBonus, bool bCivilopediaText)
 {
 	CvWStringBuffer szBuffer;
@@ -198,27 +187,10 @@ std::wstring CyGameTextMgr::parseCivInfos(int /*CivilizationTypes*/ iCivilizatio
 	return szBuffer.getCString();
 }
 
-std::wstring CyGameTextMgr::parsePlayerLeaderTraits(int /*PlayerTypes*/ iPlayer, bool bDawnOfMan)
-{
-	CvWStringBuffer szBuffer;
-	GAMETEXT.parsePlayerLeaderTraits(szBuffer, (PlayerTypes)iPlayer, bDawnOfMan);
-	return szBuffer.getCString();
-}
-
 std::wstring CyGameTextMgr::parseLeaderTraits(int /*LeaderHeadTypes*/ iLeader, int /*CivilizationTypes*/ iCivilization, bool bDawnOfMan, bool bCivilopediaText)
 {
 	CvWStringBuffer szBuffer;
 	GAMETEXT.parseLeaderTraits(szBuffer, (LeaderHeadTypes)iLeader, (CivilizationTypes) iCivilization, bDawnOfMan, bCivilopediaText);
-	return szBuffer.getCString();
-}
-
-std::wstring CyGameTextMgr::parseTraits(int /*TraitTypes*/ iTrait, int /*CivilizationTypes*/ iCivilization, bool bDawnOfMan)
-{
-	CvWStringBuffer szBuffer;
-	if (iTrait > -1 && iTrait < GC.getNumTraitInfos())
-	{
-		GAMETEXT.parseTraits(szBuffer, (TraitTypes)iTrait, (CivilizationTypes) iCivilization, bDawnOfMan);
-	}
 	return szBuffer.getCString();
 }
 

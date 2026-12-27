@@ -183,6 +183,8 @@ public:
 	DllExport virtual void PutInBuffer(FDataStreamBase* pStream);
 	DllExport virtual void SetFromBuffer(FDataStreamBase* pStream);
 private:
+	bool executeTraitWorkshop() const;	// added by Trait Workshop
+
 	int m_iData1;
 	int m_iData2;
 	int m_iData3;

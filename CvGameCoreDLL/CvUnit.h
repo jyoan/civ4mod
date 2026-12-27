@@ -439,6 +439,16 @@ public:
 	int getImpassablePlotPassageMoveCost(const CvPlot* pPlot) const;	// added by Trait Workshop: extra moves to enter the plot
 	bool isImpassablePlotPassageRemoveFeature(const CvPlot* pPlot) const;	// added by Trait Workshop
 	int getRiverCrossingDamagePercent() const;	// added by Trait Workshop
+
+	// Parts of the functions of BtS moved to the files of the mod (added by Trait Workshop)
+	void doMoveEffects(const CvPlot* pOldPlot, CvPlot* pPlot);
+	void doPillagePromotions(const CvPlot* pPlot, ImprovementTypes eTempImprovement);
+	void doPillageEvents(CvPlot* pPlot, ImprovementTypes eTempImprovement, RouteTypes eTempRoute);
+	int getTraitMoves(int iMoves) const;
+	int getAttackedCombatModifier(const CvUnit* pAttacker, const CvPlot* pAttackedPlot) const;
+	int getConditionalCombatPercent() const;
+	void processPromotionTraitWorkshop(PromotionTypes eIndex, int iChange, bool bNewValue);
+
 	bool isNoDamagePenalty() const;	// added by Trait Workshop. Exposed to Python
 	bool isAIControl() const;	// added by Trait Workshop: bAIControl of the promotions (CvAIControl.cpp). Exposed to Python
 	int getCoastalCombatPercent() const;	// added by Trait Workshop: ConditionalCombat/iCoastal of the promotions on this plot
