@@ -237,6 +237,9 @@ public:
 	void wrapUnitsDifference(PlayerTypes ePlayer, int& iDX, int& iDY) const;
 	bool isAreaAcrossEdges(PlayerTypes ePlayer, int iFromArea, int iToArea) const;
 	void findAreasAcrossEdges(PlayerTypes ePlayer, int iArea, std::vector<int>& aiAreas) const;
+	// plotDistance across the edges the units of ePlayer cross, for the distance maintenance (added by Trait Workshop)
+	int getUnitsPlotDistance(PlayerTypes ePlayer, int iX1, int iY1, int iX2, int iY2) const;
+	void addNoWrapMessages() const;	// MapWrap/bNoWrapX, bNoWrapY of the traits: at the start of the game (added by Trait Workshop)
 #ifdef _USRDLL
 	// The plot at iX, iY for the units of ePlayer (NO_PLAYER: plotINLINE)
 	inline CvPlot* plotForUnitsINLINE(PlayerTypes ePlayer, int iX, int iY) const

@@ -5656,6 +5656,8 @@ public:
 	bool isMeltIceY() const;						// bMeltIce with bWrapY
 	bool isUnitsWrapX() const;						// MapWrap/bUnitsWrapX (added by Trait Workshop)
 	bool isUnitsWrapY() const;						// MapWrap/bUnitsWrapY (added by Trait Workshop)
+	bool isNoWrapX() const;							// MapWrap/bNoWrapX (added by Trait Workshop)
+	bool isNoWrapY() const;							// MapWrap/bNoWrapY (added by Trait Workshop)
 	bool isAnyMapWrap() const;						// any edge in MapWrap (added by Trait Workshop)
 	int getNumCityFoundedUnits() const;			// Exposed to Python: CityFoundedUnits (added by Trait Workshop)
 	int getCityFoundedUnitClass(int i) const;		// Exposed to Python
@@ -6308,6 +6310,8 @@ protected:
 	bool m_bMeltIce;						// MapWrap/bMeltIce (added by Trait Workshop)
 	bool m_bUnitsWrapX;						// MapWrap/bUnitsWrapX (added by Trait Workshop)
 	bool m_bUnitsWrapY;						// MapWrap/bUnitsWrapY (added by Trait Workshop)
+	bool m_bNoWrapX;						// MapWrap/bNoWrapX (added by Trait Workshop)
+	bool m_bNoWrapY;						// MapWrap/bNoWrapY (added by Trait Workshop)
 	std::vector<int> m_aiCityFoundedUnitClasses;	// CityFoundedUnits (added by Trait Workshop)
 	std::vector<int> m_aiCityFoundedUnitNums;
 	std::vector<CityCondition> m_aCityFoundedUnitConditions;

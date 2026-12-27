@@ -2111,6 +2111,8 @@ void CvGame::update()
 
 		if (getTurnSlice() == 0)
 		{
+			GC.getMapINLINE().addNoWrapMessages();	// added by Trait Workshop: MapWrap/bNoWrapX, bNoWrapY, at the start of the game
+
 			gDLL->getEngineIFace()->AutoSave(true);
 		}
 
