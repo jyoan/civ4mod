@@ -6910,6 +6910,8 @@
 			<MapWrap>
 				<bUnitsWrapX>1</bUnitsWrapX>
 				<bUnitsWrapY>1</bUnitsWrapY>
+				<bNoWrapX>1</bNoWrapX>
+				<bNoWrapY>1</bNoWrapY>
 			</MapWrap>
 		</TraitInfo>
 		<TraitInfo>

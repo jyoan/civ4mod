@@ -38,7 +38,7 @@
 | `bInlandCanals`（2026-11-28 から中立地帯・他国の領土の要塞も） | メフメド２世 |
 | `Water/LakeYieldChanges`、`Abilities/bWaterWork`、施設の `bRequiresLake`・`bMakesPassable`（湖の上） | イツコアトル |
 | 文明の `iStartBiasLake`（開始位置の湖の好み） | アステカ |
-| `MapWrap/bUnitsWrapX`・`bUnitsWrapY`（自分のユニット・国境・都市圏・交易網だけが地図の端を越える） | ジウスドラ |
+| `MapWrap/bNoWrapX`・`bNoWrapY`・`bUnitsWrapX`・`bUnitsWrapY`（全員の地図の端を切り、自分のユニット・国境・都市圏・交易網だけが越える） | ジウスドラ |
 | `Enslavement/iChance` の昇進 | モンテスマ |
 | `GoldenAge/iAnarchyPercent`、昇進の `ConditionalCombat/iAnarchy` | フランス |
 | `Movement/bRiverNavigation`・`Movement/bFreeEmbark` の昇進 | ヴァイキング |
@@ -275,7 +275,7 @@
 | フリードリッヒ | ブランデンブルクの奇跡（短縮名「奇跡」。2026-11-28）: 軍事力が自分より上の文明との戦闘力 +20% | `FreePromotionSets`（`bFreePromotionAllUnitCombats`）で昇進 `PROMOTION_BRANDENBURG_MIRACLE`（`ConditionalCombat/iStrongerEnemy`） | 実装済み、ゲームで確認済み `TRAIT_BRANDENBURG_MIRACLE` |
 | イザベル | レコンキスタ: 異教徒との戦闘力 +25%、国教の広まった都市への攻撃 +25% | 昇進の `ConditionalCombat/iOtherReligion`・`ConditionalCombat/iStateReligionCityAttack` | 実装済み `TRAIT_RECONQUISTA` |
 | ギルガメッシュ | ウルクの城壁: 城壁と城が陳腐化しない。城壁・城に幸福 +1 ずつ（2026-11-29）。都市の文化による防御と建造物の防御を合計する（2026-11-30 に王建から移した） | `NoObsolescence/BuildingClasses`、`BuildingHappinessChanges`、`bStackCityDefense` | 実装済み `TRAIT_WALLS_OF_URUK` |
-| ジウスドラ（シュメールの 2 人目。2026-12-25 に追加） | ディルムンの岸（短縮名「彼岸」）: 自分のユニット・国境・都市圏・交易網だけが、地図の端を越える（普通の地図では南北の端）。艦船に無料の昇進「死の水の渡し」（氷に入れる） | `MapWrap/bUnitsWrapX`・`bUnitsWrapY`、`FreePromotionSets`、昇進の `Movement/ImpassablePlotPassages` | 実装済み。端を越える仕組みは 2026-12-26 に検証用のシナリオで確認 `TRAIT_SHORE_OF_DILMUN` |
+| ジウスドラ（シュメールの 2 人目。2026-12-25 に追加） | ディルムンの岸（短縮名「彼岸」）: ゲームの全員に対して地図の東西南北の端を切り、自分のユニット・国境・都市圏・交易網だけが越える（2026-12-27 から）。艦船に無料の昇進「死の水の渡し」（氷に入れる） | `MapWrap/bNoWrapX`・`bNoWrapY`・`bUnitsWrapX`・`bUnitsWrapY`、`FreePromotionSets`、昇進の `Movement/ImpassablePlotPassages` | 実装済み。端を越える仕組みは 2026-12-26 に検証用のシナリオで確認 `TRAIT_SHORE_OF_DILMUN` |
 | ザラ・ヤコブ | 信仰の王: 新しい都市に国教が広まる。ほかの文明が宗教を創始すると、首都にその宗教が広まる（さかのぼらない。2026-11-28） | `bNewCityStateReligion`、`bOtherReligionsToCapital` | 実装済み `TRAIT_KING_OF_FAITH` |
 | チンギス・ハーン（2026-12-25） | 草原の統一: 陸上の戦闘ユニット（斥候も）は、蛮族との戦闘力 +25%、倒した蛮族（動物は除く）を 50% で配下にする。封建制度を得ると、宣戦の前でも AI の文明に降伏を求められる（2026-12-25 に、ほかの文明のユニットの 15% の捕獲と入れ替えた）。騎乗を得ると蛮族の視界を共有する（蛮族のユニット・動物・都市が見ているタイルが見える。2026-11-19 から） | `FreePromotionSets`（`DOMAIN_LAND` の全兵科に `PROMOTION_STEPPE_UNITY`。`ConditionalCombat/iBarbarian` 25、`CombatSpoils/iBarbarianCapturePercent` 50）、`Submission/bBeforeWar` 1、`ConditionalFreeTraits` の `PrereqTech`（`TECH_HORSEBACK_RIDING`）で `TRAIT_STEPPE_UNITY_VISION`（`Barbarian/bVision`） | 実装済み、ゲームで未確認 `TRAIT_STEPPE_UNITY` |
 | チンギス・ハーン（2026-12-24 まで） | 草原の統一: 蛮族と平和。騎乗を得ると蛮族の視界を共有する（蛮族のユニット・動物・都市が見ているタイルが見える。2026-11-19 に追加。視界は強力なので騎乗を条件にした）。ゲーム開始時にゲーム全体を破壊的な蛮族にする（2026-11-29。AI のチンギスでも。「蛮族なし」が有効なら何もしない） | `Barbarian/bAlly`、`ConditionalFreeTraits` の `PrereqTech`（`TECH_HORSEBACK_RIDING`）で `TRAIT_STEPPE_UNITY_VISION`（`Barbarian/bVision`）、`PyOnGameStart` の `forceGameOption(pPlayer, eTrait, 'GAMEOPTION_RAGING_BARBARIANS')`。Help `TXT_KEY_TRAIT_STEPPE_UNITY_HELP` | 実装済み `TRAIT_STEPPE_UNITY` |
@@ -1298,9 +1298,11 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 国境・都市圏・交易網も端を越える（2026-12-26、ユーザーの指示。それまではユニットだけだった）
 - 能力は 2 つだけ（ユーザーの決定）: 世界の果て（ユニットが端を越える）と、死の水の渡し（艦船が氷に入れる）。案にあった「新しい都市の人口 +1」と「首都からの距離による維持費 -50%」は入れない
 - 端をまたぐ攻撃は許す。氷に入れるのは艦船だけで、陸のユニットは入れない（古代から歩いて極を越えられると強すぎるため）
-- 普通の地図は東西が始めから全員につながっているので、志向が足すのは南北だけ。平らな地図では東西も
+- 2026-12-27、ユーザーの訂正: ジウスドラがいるゲームは、地図の東西南北を**全員に対して切り**、持ち主だけが越える（それまでは、普通の地図の東西は全員が越えられた）。持ち主以外の人間には、開始時に「このマップの東西南北はつながっていません」と知らせる
+  - 指導者がランダムでジウスドラになった場合とシナリオは、開始の瞬間に切る（端をまたぐ大陸は分かれる）
+  - ジウスドラの文明が滅んでも、切れたまま
+  - 持ち主だけ、首都からの距離の維持費を端を越えて数える。大陸の区分（植民地の維持費）と交易の利益の距離は、端を越えない
 - 地図の北端と南端の海はすべて氷。ガレー船のように外洋に入れない船は、外洋の上の氷に入れないので、本格的に越えられるのは外洋に出られる船から
-- 端のすぐ向こうの都市も、首都からいちばん遠い都市として維持費がかかる（距離は端を越えない）
 - AI: 船は端を越える目標も選ぶ。陸のユニットは、端の向こうを目標にしない。性格はギルガメッシュの複製から平和的にした（`iBasePeaceWeight` 8、`iMaxWarRand` 300）。海の探検の船と、開拓者を運ぶ船を多めに作り、地図を断らずに取引する。好きな社会制度は世襲制
 - 基本志向の組（宗教・拡張）は、イサベルと同じ
 - 根拠: シュメールの洪水物語（ニップルの粘土板）で、神官でもある王。洪水のあと、神々から永遠の命を与えられ、日の昇る地ディルムンに住んだ。「死の水」は『ギルガメシュ叙事詩』で、世界の果てに住む彼（ウトナピシュティム）のもとへ渡る海
@@ -1700,7 +1702,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_LAKE_CAPITAL`（湖上の都、短縮名「湖都」） | イツコアトルの志向。`Water/LakeYieldChanges` 食料 1・生産 1、`Abilities/bWaterWork`。`BUILD_CHINAMPA` の `PrereqOrTraits` の対象。説明文は自動 |
 | `IMPROVEMENT_CHINAMPA`・`BUILD_CHINAMPA`（チナンパ） | 施設は検証用施設（湖）の複製で、食料 1・生産 1、`bWater`・`bRequiresLake`・`bMakesPassable`。作業は農場の建設の複製で、前提技術は建築学（`TECH_CONSTRUCTION`）、`UnitsFromBuild` が農場の建設。3D は漁船、ボタンは農場の建設 |
 | `LEADER_ZIUSUDRA`（ジウスドラ） | シュメールの 2 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽はギルガメッシュの複製。好きな社会制度は世襲制。フレーバーは成長 5・宗教 2。宗教志向・拡張志向・`TRAIT_SHORE_OF_DILMUN` |
-| `TRAIT_SHORE_OF_DILMUN`（ディルムンの岸、短縮名「彼岸」） | ジウスドラの志向。`MapWrap/bUnitsWrapX`・`bUnitsWrapY`、`FreePromotionSets` で艦船に `PROMOTION_WATERS_OF_DEATH`。説明文は自動 |
+| `TRAIT_SHORE_OF_DILMUN`（ディルムンの岸、短縮名「彼岸」） | ジウスドラの志向。`MapWrap/bNoWrapX`・`bNoWrapY`・`bUnitsWrapX`・`bUnitsWrapY`、`FreePromotionSets` で艦船に `PROMOTION_WATERS_OF_DEATH`。説明文は自動 |
 | `PROMOTION_WATERS_OF_DEATH`（死の水の渡し） | 無料の昇進（レベルアップでは選べない）。`Movement/ImpassablePlotPassages` の `FEATURE_ICE`（ダメージ 0）。ボタンは航海術 II |
 | `CIVILIZATION_INDONESIA`（インドネシア帝国） | 新しい文明（2026-12-25）。初期技術は漁業・神秘主義、色は `PLAYERCOLOR_DARK_RED`、旗と声と絵の様式はクメール、都市名 18（首都はマジャパヒト）。文明の志向は `TRAIT_NUSANTARA` |
 | `LEADER_GAJAH_MADA`（ガジャ・マダ） | インドネシアの指導者。AI の性格・絵・外交の音楽はスーリヤヴァルマン2世の複製。好きな社会制度は主従制。帝国主義志向・海洋志向・`TRAIT_SPICE_ISLANDS` |
