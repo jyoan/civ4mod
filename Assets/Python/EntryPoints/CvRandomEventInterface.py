@@ -4208,10 +4208,14 @@ def canStartStory(argsList):
 	g_dStoryStartTurn[ePlayer] = iTurn
 	return True
 
+g_dStoryEvents = {}	# the start of the types: its events, found once (the infos do not change while the game runs)
+
 def isStoryStarted(player, szPrefix):
 	"True when an event whose type starts with szPrefix occurred to the player"
-	for iEvent in range(gc.getNumEventInfos()):
-		if gc.getEventInfo(iEvent).getType().startswith(szPrefix) and player.getEventOccured(iEvent) != None:
+	if not g_dStoryEvents.has_key(szPrefix):
+		g_dStoryEvents[szPrefix] = [iEvent for iEvent in range(gc.getNumEventInfos()) if gc.getEventInfo(iEvent).getType().startswith(szPrefix)]
+	for iEvent in g_dStoryEvents[szPrefix]:
+		if player.getEventOccured(iEvent) != None:
 			return True
 	return False
 
