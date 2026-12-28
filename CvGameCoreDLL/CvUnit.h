@@ -474,6 +474,8 @@ public:
 	int getFlatlandCombatModifier(const CvPlot* pPlot) const;	// added by Trait Workshop: ConditionalCombat/iFlatland of the promotions, for a battle on pPlot
 	int getWithdrawalProbabilityAgainst(const CvPlot* pAttackedPlot) const;	// added by Trait Workshop: withdrawalProbability with ConditionalCombat/iFlatlandWithdrawal, for an attack on pAttackedPlot
 	int getBarbarianCombatModifier(PlayerTypes ePlayer) const;	// added by Trait Workshop: ConditionalCombat/iBarbarian of the promotions
+	int maxXPValueAgainst(const CvUnit* pOpponent) const;	// added by Trait Workshop: the experience limit of this unit in a fight with pOpponent (BarbarianExperience/bNoCap)
+	bool isGreatGeneralCombatAgainst(const CvUnit* pOpponent) const;	// added by Trait Workshop: a fight with pOpponent gives great general points (BarbarianExperience/bGreatGeneral)
 	int getCapturePercent(PromotionTypes ePromotion, const CvUnit* pLoser) const;	// added by Trait Workshop: CombatSpoils of the promotion, for a victory over pLoser
 	int getDefenseCombatPercent() const;	// added by Trait Workshop: ConditionalCombat/iDefense of the promotions. Exposed to Python
 	int getAttitudeCombatPercent() const;	// added by Trait Workshop: AttitudeCombatPercents of the promotions, after the caps. Exposed to Python

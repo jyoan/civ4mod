@@ -3163,6 +3163,15 @@
 		<Japanese>&#26908;&#35388;&#29992;&#26119;&#36914;&#65288;&#34542;&#26063;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TEST_BARBARIAN_GENERAL</Tag>
+		<English>Test Promotion (Barbarian General)</English>
+		<French>Test Promotion (Barbarian General)</French>
+		<German>Test Promotion (Barbarian General)</German>
+		<Italian>Test Promotion (Barbarian General)</Italian>
+		<Spanish>Test Promotion (Barbarian General)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#26119;&#36914;&#65288;&#34542;&#26063;&#12392;&#22823;&#23558;&#36557;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_PROCESS_TEST_TRANSFER</Tag>
 		<English>Test Process (Send Production)</English>
 		<French>Test Process (Send Production)</French>

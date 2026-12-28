@@ -1005,7 +1005,7 @@ void CvUnit::resolveAirCombat(CvUnit* pInterceptor, CvPlot* pPlot, CvAirMissionD
 			int iExperience = attackXPValue();
 			iExperience = (iExperience * iOurStrength) / std::max(1, iTheirStrength);
 			iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), pInterceptor->getRuleValue(TRAIT_RULE_MAX_EXPERIENCE_PER_COMBAT));	// RuleChanges of the traits (changed by Trait Workshop)
-			pInterceptor->changeExperience(iExperience, maxXPValue(), true, pPlot->getOwnerINLINE() == pInterceptor->getOwnerINLINE(), !isBarbarian());
+			pInterceptor->changeExperience(iExperience, pInterceptor->maxXPValueAgainst(this), true, pPlot->getOwnerINLINE() == pInterceptor->getOwnerINLINE(), pInterceptor->isGreatGeneralCombatAgainst(this));	// BarbarianExperience (changed by Trait Workshop)
 		}
 	}
 	else if (pInterceptor->isDead())
@@ -1013,18 +1013,18 @@ void CvUnit::resolveAirCombat(CvUnit* pInterceptor, CvPlot* pPlot, CvAirMissionD
 		int iExperience = pInterceptor->defenseXPValue();
 		iExperience = (iExperience * iTheirStrength) / std::max(1, iOurStrength);
 		iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), getRuleValue(TRAIT_RULE_MAX_EXPERIENCE_PER_COMBAT));	// RuleChanges of the traits (changed by Trait Workshop)
-		changeExperience(iExperience, pInterceptor->maxXPValue(), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pInterceptor->isBarbarian());
+		changeExperience(iExperience, maxXPValueAgainst(pInterceptor), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), isGreatGeneralCombatAgainst(pInterceptor));	// BarbarianExperience (changed by Trait Workshop)
 	}
 	else if (iOurDamage > 0)
 	{
 		if (iTheirRoundDamage > 0)
 		{
-			pInterceptor->changeExperience(GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"), maxXPValue(), true, pPlot->getOwnerINLINE() == pInterceptor->getOwnerINLINE(), !isBarbarian());
+			pInterceptor->changeExperience(GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"), pInterceptor->maxXPValueAgainst(this), true, pPlot->getOwnerINLINE() == pInterceptor->getOwnerINLINE(), pInterceptor->isGreatGeneralCombatAgainst(this));	// BarbarianExperience (changed by Trait Workshop)
 		}
 	}
 	else if (iTheirDamage > 0)
 	{
-		changeExperience(GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"), pInterceptor->maxXPValue(), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pInterceptor->isBarbarian());
+		changeExperience(GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"), maxXPValueAgainst(pInterceptor), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), isGreatGeneralCombatAgainst(pInterceptor));	// BarbarianExperience (changed by Trait Workshop)
 	}
 
 	kBattle.setDamage(BATTLE_UNIT_ATTACKER, iOurDamage);
@@ -1238,7 +1238,7 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 				{
 					flankingStrikeCombat(pPlot, iAttackerStrength, iAttackerFirepower, iAttackerKillOdds, iDefenderDamage, pDefender);
 
-					changeExperience(GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"), pDefender->maxXPValue(), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pDefender->isBarbarian());
+					changeExperience(GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"), maxXPValueAgainst(pDefender), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), isGreatGeneralCombatAgainst(pDefender));	// BarbarianExperience (changed by Trait Workshop)
 					break;
 				}
 
@@ -1269,7 +1269,7 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 			{
 				if (std::min(GC.getMAX_HIT_POINTS(), pDefender->getDamage() + iDefenderDamage) > combatLimit())
 				{
-					changeExperience(GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"), pDefender->maxXPValue(), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pDefender->isBarbarian());
+					changeExperience(GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"), maxXPValueAgainst(pDefender), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), isGreatGeneralCombatAgainst(pDefender));	// BarbarianExperience (changed by Trait Workshop)
 					pDefender->setDamage(combatLimit(), getOwnerINLINE());
 					break;
 				}
@@ -1313,7 +1313,7 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 				int iExperience = defenseXPValue();
 				iExperience = ((iExperience * iAttackerStrength) / iDefenderStrength);
 				iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), pDefender->getRuleValue(TRAIT_RULE_MAX_EXPERIENCE_PER_COMBAT));	// RuleChanges of the traits (changed by Trait Workshop)
-				pDefender->changeExperience(iExperience, maxXPValue(), true, pPlot->getOwnerINLINE() == pDefender->getOwnerINLINE(), !isBarbarian());
+				pDefender->changeExperience(iExperience, pDefender->maxXPValueAgainst(this), true, pPlot->getOwnerINLINE() == pDefender->getOwnerINLINE(), pDefender->isGreatGeneralCombatAgainst(this));	// BarbarianExperience (changed by Trait Workshop)
 			}
 			else
 			{
@@ -1322,7 +1322,7 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 				int iExperience = pDefender->attackXPValue();
 				iExperience = ((iExperience * iDefenderStrength) / iAttackerStrength);
 				iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), getRuleValue(TRAIT_RULE_MAX_EXPERIENCE_PER_COMBAT));	// RuleChanges of the traits (changed by Trait Workshop)
-				changeExperience(iExperience, pDefender->maxXPValue(), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pDefender->isBarbarian());
+				changeExperience(iExperience, maxXPValueAgainst(pDefender), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), isGreatGeneralCombatAgainst(pDefender));	// BarbarianExperience (changed by Trait Workshop)
 			}
 
 			break;

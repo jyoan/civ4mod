@@ -2694,6 +2694,20 @@
 					</FreePromotions>
 					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
 				</FreePromotionSet>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_TEST_BARBARIAN_GENERAL</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<FreePromotionUnitCombats>
+						<FreePromotionUnitCombat>
+							<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+							<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+						</FreePromotionUnitCombat>
+					</FreePromotionUnitCombats>
+				</FreePromotionSet>
 			</FreePromotionSets>
 			<ConditionalFreeTraits>
 				<ConditionalFreeTrait>

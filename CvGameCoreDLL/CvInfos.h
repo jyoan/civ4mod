@@ -607,6 +607,8 @@ public:
 	int getFlatlandWithdrawal() const;				// Exposed to Python (added by Trait Workshop)
 	int getCoastalCombatPercent() const;			// Exposed to Python (added by Trait Workshop)
 	int getBarbarianCombatPercent() const;			// Exposed to Python (added by Trait Workshop)
+	bool isBarbarianNoXPCap() const;				// Exposed to Python (added by Trait Workshop)
+	bool isBarbarianGreatGeneral() const;			// Exposed to Python (added by Trait Workshop)
 	int getOtherReligionCombatPercent() const;			// Exposed to Python (added by Trait Workshop)
 	int getGoldenAgeAdvantageCombatPercent() const;	// Exposed to Python (added by Trait Workshop)
 	int getStateReligionCityAttack() const;			// Exposed to Python (added by Trait Workshop)
@@ -829,6 +831,8 @@ protected:
 	int m_iFlatlandWithdrawal;	// added by Trait Workshop
 	int m_iCoastalCombatPercent;	// added by Trait Workshop
 	int m_iBarbarianCombatPercent;	// added by Trait Workshop
+	bool m_bBarbarianNoXPCap;		// added by Trait Workshop
+	bool m_bBarbarianGreatGeneral;	// added by Trait Workshop
 	int m_iOtherReligionCombatPercent;	// added by Trait Workshop
 	int m_iGoldenAgeAdvantageCombatPercent;	// added by Trait Workshop
 	int m_iStateReligionCityAttack;	// added by Trait Workshop

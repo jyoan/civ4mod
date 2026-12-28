@@ -318,3 +318,4 @@
 - 2026-12-26: `BuildingEffects/AirliftText`・`AirliftHelp`・`AirliftButton`（インドネシアの「海上輸送」の名前・説明文・ガレオン船のボタン。`civ-design`）を確認（ユーザーの確認）。
 - 2026-12-26: ペドロ2世、ヴェネツィア・ダンドロ、ミノス（貢ぎ物）、カルロス1世・カール5世の同君連合（`civ-design`）を確認（ユーザーの確認）。
 - 2026-12-28: `bNoCorporationCompetition`（`civ-design` のヴェネツィアのリアルト。自国の都市で、資源を共有する企業が共存する）を確認（ユーザーの確認）。
+- 2026-12-28: 昇進の `BarbarianExperience/bNoCap`・`bGreatGeneral`（蛮族・動物からの経験値の上限なしと大将軍ポイント）を、検証用社会制度（劣勢・蛮族）で確認（ユーザーの確認。手順は `docs/test-data.md` の `TRAIT_TEST_LAST_STAND`）。

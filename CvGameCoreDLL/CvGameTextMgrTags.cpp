@@ -347,6 +347,18 @@ void CvGameTextMgr::parsePromotionStatusEffects(CvWStringBuffer& szBuffer, Promo
 		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_FREE_XP_PER_TURN", GC.getPromotionInfo(ePromotion).getFreeXPPerTurn(), GC.getPromotionInfo(ePromotion).getFreeXPCap()));
 	}
 
+	// BarbarianExperience (added by Trait Workshop)
+	if (GC.getPromotionInfo(ePromotion).isBarbarianNoXPCap())
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_BARBARIAN_NO_XP_CAP"));
+	}
+	if (GC.getPromotionInfo(ePromotion).isBarbarianGreatGeneral())
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_BARBARIAN_GREAT_GENERAL"));
+	}
+
 	if (GC.getPromotionInfo(ePromotion).getPromotionCombatApply() != NO_PROMOTION)
 	{
 		szBuffer.append(pcNewline);
