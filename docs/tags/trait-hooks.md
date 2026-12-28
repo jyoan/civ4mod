@@ -234,7 +234,7 @@
 
 - ファイル: `CvHookReligion.py`
 - 2026-12-25（ゲーム内は未確認）。織田信長の比叡山焼き討ち。
-- `offerReligionErasure(pPlayer, pCity, iGoldPerBuilding, iAnarchyTurns, iAttitude)`: `PyOnCityAcquired` 用。都市が宗教の聖都なら、その宗教を消すかを選ぶ。人間はポップアップ（宗教ごとに 1 つ。`TXT_KEY_POPUP_ERASE_RELIGION`、ModNetMessage `-20261225`）、AI は必ず消す。例: `bConquest and offerReligionErasure(pPlayer, pCity, 10, 1, -3)`
+- `offerReligionErasure(pPlayer, pCity, iGoldPerBuilding, iAnarchyTurns, iAttitude)`: `PyOnCityAcquired` 用。都市が宗教の聖都なら、その宗教を消すかを選ぶ。人間はポップアップ（宗教ごとに 1 つ。`TXT_KEY_POPUP_ERASE_RELIGION`、ModNetMessage `-20261226`。2026-12-28 まで `-20261225` で、DLL の `Conquest/Knowledge` の番号と重なり、人間の答えが DLL に取られていた）、AI は必ず消す。例: `bConquest and offerReligionErasure(pPlayer, pCity, 10, 1, -3)`
   - 答えが届いたとき、聖都がほかのプレイヤーのものなら何もしない。続けて出る「都市を破壊するか」で破壊して聖都がなくなっていても、消せる。
   - 答える前にロードすると、もう一度は出ない（プロジェクトのほうで消せる）。
 - `eraseHolyCityReligions(pPlayer, pCity, ...)`: 都市が聖都になっている宗教を、聞かずにすべて消す（`bPrereqHolyCity` のプロジェクトの `PyOnBuilt` 用）。消した数を返す。

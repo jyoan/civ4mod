@@ -15,7 +15,7 @@ gc = CyGlobalContext()
 
 # iData1 of CyMessageControl().sendModNetMessage for the answer to the popup of offerReligionErasure (the numbers in use are
 # listed in CvHookCalendar.py)
-MOD_NET_MESSAGE_ERASE_RELIGION = -20261225
+MOD_NET_MESSAGE_ERASE_RELIGION = -20261226
 # The anarchy and the attitude travel in one number: anarchy * this + attitude + this / 2
 RELIGION_ERASURE_ATTITUDE_BASE = 1000
 
@@ -68,7 +68,7 @@ def offerReligionErasure(pPlayer, pCity, iGoldPerBuilding, iAnarchyTurns, iAttit
 		popupInfo.setPythonModule("CvTraitInterface")
 		popupInfo.setOnClickedPythonCallback("eraseReligionCallback")
 		popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_POPUP_ERASE_RELIGION_YES", (kReligion.getTextKey(), )), kReligion.getButton())
-		popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_POPUP_ERASE_RELIGION_NO", ()), "")
+		popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_POPUP_ERASE_RELIGION_NO", ()), CyArtFileMgr().getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL").getPath())
 		popupInfo.addPopup(pPlayer.getID())
 	return len(leReligions)
 
