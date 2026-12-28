@@ -432,3 +432,4 @@
 - 2026-12-28: 昇進の `BarbarianExperience/bNoCap`・`bGreatGeneral`（蛮族・動物からの経験値の上限なしと大将軍ポイント）を、検証用社会制度（劣勢・蛮族）で確認（ユーザーの確認。手順は `docs/test-data.md` の `TRAIT_TEST_LAST_STAND`）。
 - 2026-12-28: 琉球の文明の志向の万国津梁（`TRAIT_BRIDGE_OF_NATIONS`）と、尚真王の首里に集う按司（`TRAIT_AJI_OF_SHURI`。`civ-design`）を確認（ユーザーの確認）。
 - 2026-12-28: 周公旦の封建（`TRAIT_ENFEOFFMENT`。`SplitEmpire` と `VassalLoyalty`。`civ-design`）と、分離のポップアップで同じ都市の組のボタンを 1 つにまとめる修正を確認（ユーザーの確認）。
+- 2026-12-28: アッシリアの文明の志向の粘土板の戦利品（`TRAIT_TABLET_SPOILS`）、ティグラト・ピレセル3世の帝国の属州（`TRAIT_IMPERIAL_PROVINCES`）、アッシュールバニパルのバビロンの包囲（`TRAIT_SIEGE_OF_BABYLON`。`civ-design`）を確認（ユーザーの確認）。
