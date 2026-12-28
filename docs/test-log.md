@@ -322,3 +322,4 @@
 - 2026-12-28: 周公旦の封建（`TRAIT_ENFEOFFMENT`。`SplitEmpire` と `VassalLoyalty`。`civ-design`）と、分離のポップアップで同じ都市の組のボタンを 1 つにまとめる修正を確認（ユーザーの確認）。
 - 2026-12-28: 織田信長の比叡山焼き討ち（`TRAIT_BURNING_OF_HIEI`。聖都を占領したときのポップアップ。`civ-design`）を確認（ユーザーの確認）。ポップアップの答えの番号が `Conquest/Knowledge` と重なり、宗教が消えずに研究が入る不具合の修正を含む。
 - 2026-12-28: メイヴのマハの呪い（`TRAIT_CATTLE_RAID`・`PROJECT_CURSE_OF_MACHA`。`civ-design`）を確認（ユーザーの確認）。停止のターンをゲーム速度で変え（普通で 2）、交戦中の文明を 2 倍にした版（`stopTheWorld` の `iWarMultiplier`）。
+- 2026-12-28: 先行スタートの地形改善の一覧に、ほかの文明の固有地形改善や造れない施設が出ない修正（`CvPlayer::canBuildImprovementByTraits`）を確認（ユーザーの確認）。

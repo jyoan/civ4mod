@@ -473,6 +473,28 @@ bool CvPlayer::canBuildByTraits(BuildTypes eBuild) const
 	return true;
 }
 
+// For the list of the advanced start, which asks without a plot (added by Trait Workshop): whether the player has a build for
+// eImprovement (canBuildByTraits). True for an improvement that no build makes
+bool CvPlayer::canBuildImprovementByTraits(ImprovementTypes eImprovement) const
+{
+	bool bHasBuild = false;
+	int iI;
+
+	for (iI = 0; iI < GC.getNumBuildInfos(); iI++)
+	{
+		if (GC.getBuildInfo((BuildTypes)iI).getImprovement() == eImprovement)
+		{
+			if (canBuildByTraits((BuildTypes)iI))
+			{
+				return true;
+			}
+			bHasBuild = true;
+		}
+	}
+
+	return !bHasBuild;
+}
+
 // The prereq part of canResearch, moved here by Trait Workshop (IgnoreTechPrereqs of the traits): whether the team has the prereqs
 // of eTech. With bTrade, a prereq the team got in a trade that it cannot trade on (no tech brokering) does not count
 bool CvPlayer::isTechPrereqsKnown(TechTypes eTech, bool bTrade) const
