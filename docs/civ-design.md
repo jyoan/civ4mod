@@ -207,7 +207,7 @@
 | クメール（文明。2026-12-24） | 水利都市（短縮名「水利」。名前は**仮**）: 首都のタイルと隣の 8 タイルが、いつでも淡水になる。全都市に無償の市民 1 人（人口に含まれず、食料を消費せず、不満や不衛生の原因にもならない。働けるのは農場と施設のないタイルだけ） | `CityEffects`（`bCapital` + `bAddsFreshWater`、条件なしの `iFreeCitizen` 1 + `FreeCitizenPlots`） | 実装済み、ゲームで未確認 `TRAIT_HYDRAULIC_CITY` |
 | ブラジル（文明。2026-12-24 に追加。志向はクメールから移した） | 密林の民: 自国の領土のジャングルを道路として扱う。ジャングルの不衛生がなくなり、衛生 +0.5（2026-12-26）。ジャングルの食料 +2（BtS の -1 と合わせて +1）。施設を作ってもジャングルが残る。自国の領土の森が毎ターン 1% でジャングルになる（草原だけ）。ジャングルの近くから始まりやすい（1 タイルにつき +20%）。最後の 2 つは「大寺院」から | `FeatureEffects/Routes`（ジャングル → `ROUTE_ROAD`）、`FeatureEffects/HealthChanges`（ジャングル +25。BtS の -25 と合わせて 0）、`FeatureEffects/YieldChangeList`（ジャングル 食料 +2）、`FeatureEffects/Maintain`（ジャングル）、`FeatureEffects/Conversions`（森 → ジャングル 100）、`StartBias/Features`（ジャングル 20） | 実装済み、効果はクメールのときにゲームで確認済み（ブラジルでは未確認） `TRAIT_JUNGLE_PEOPLE` |
 | ペドロ2世 | カーニバル（短縮名「祝祭」。2026-12-24）: 人口 8 以上で、怒っている市民も不衛生もない都市は、必ず国王感謝祭を開く（その間は都市の維持費が 0） | `iWeLoveTheKingChance` 100 | 実装済み、ゲームで未確認 `TRAIT_CARNIVAL` |
-| ヴェネツィア（文明。2026-12-24 に追加） | リアルト（短縮名「市場」）: 取引で輸入した資源を、ほかの文明に輸出できる（中継貿易）。AI が 1 回の取引で出す金の上限 2 倍。企業の本社を、偉人なしで、生産力 600 で建設できる（7 社。技術と資源の条件は同じ）。技術がなくても資金の取引ができる（2026-12-26） | `Abilities/bGoldTrading`、`Deals`（`bReexport`、`iGoldLimitModifier` 100）、`BuildingCosts`（`BUILDING_CORPORATION_1`〜`7` が 600） | 実装済み、ゲームで未確認 `TRAIT_RIALTO` |
+| ヴェネツィア（文明。2026-12-24 に追加） | リアルト（短縮名「市場」）: 取引で輸入した資源を、ほかの文明に輸出できる（中継貿易）。AI が 1 回の取引で出す金の上限 2 倍。企業の本社を、偉人なしで、生産力 600 で建設できる（7 社。技術と資源の条件は同じ）。技術がなくても資金の取引ができる（2026-12-26）。自国の都市では、同じ資源を使う企業どうしも競合しない（2026-12-28。ゲームで確認済み） | `Abilities/bGoldTrading`、`bNoCorporationCompetition`、`Deals`（`bReexport`、`iGoldLimitModifier` 100）、`BuildingCosts`（`BUILDING_CORPORATION_1`〜`7` が 600） | 実装済み、ゲームで未確認 `TRAIT_RIALTO` |
 | エンリコ・ダンドロ | 第四回十字軍（短縮名「十字軍」。2026-12-24）: AI は、態度に関係なく、取引で宣戦布告を引き受ける。雇った AI がその戦争で相手から最初に奪った海沿いの都市 1 つが、ヴェネツィアのものになる（守備のユニット 2 体付き） | `HireWar`（`bIgnoreAttitude`、`iMaxCities` 1、`bCoastalOnly`、`iGarrison` 2） | 実装済み、ゲームで未確認 `TRAIT_FOURTH_CRUSADE` |
 | オーストリア（文明。2026-12-24 に追加） | 汝は結婚せよ（短縮名「婚姻」）: 取引で「婚姻」（30 ターン）を結べる。1 つの文明と 1 回だけで、AI は態度が満足以上なら応じる。婚姻中はお互いの態度 +2。満期になると、相手の都市（3 つ以上あるとき。首都は除く）のうち、首都に一番近い 1 つを継承する。婚姻中に相手の AI の首都がほかの勢力に征服されると、残りの都市をすべて継承する。守備のユニットが 1 体ずつ付く。戦争になると、婚姻も継承もなくなる。ほかの指導者からの態度 +2（2026-12-26） | `iAttitudeChange` 2、`Marriage`（`iTurns` 30、`AttitudeThreshold` 満足、`iAttitudeChange` 2、`iMinCities` 3、`iMaxCities` 1、`bExtinction`、`iGarrison` 1） | 実装済み、ゲームで未確認 `TRAIT_TU_FELIX_AUSTRIA` |
 | マリア・テレジア | 国母（短縮名も同じ。2026-12-24）: 態度が親密になった AI から、その指導者と文明の基本志向のうち、持っていないものを 1 つ得る（1 人の AI につき 1 回。失わない） | `TraitGain/OnFriendly`（`bAll` 0） | 実装済み `TRAIT_MOTHER_OF_THE_REALM` |
@@ -994,6 +994,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - 契約の細かい決まり（`docs/tags/trait-diplomacy.md` の `HireWar`）: 都市は次のこちらのターンの始めに渡る。2 つの文明が講和するか、どちらかが滅びると、契約は終わる。相手の文明は「戦争に引き込んだ」を根に持つが、こちらは戦争にならない
 - 強さを変えるところ: `iMaxCities`（都市の数）、`CityCondition`（受け取る都市の条件）、`iPriceModifier`（宣戦布告の値段 %）、`iTurns`（契約の長さ）、`iGarrison`、`bTotalWar`、`iCost`（本社の値段）
 - 遊び方: 輸入した資源を転売し、AI の金庫を大きく引き出して資金を貯める。その金で隣人を雇い、欲しい港を落とさせる。近代からは、技術さえ早ければ、企業を次々に設立できる
+- 企業の競合（2026-12-28 にユーザーの指示で追加）: BtS では、資源を共有する企業は同じ都市に共存できない。ヴェネツィアの都市では共存でき、本社も 1 都市に集められる（ウォール街のある都市に集めると強い）。他国の都市に進出するときは、元のとおり競合する。維持費は 1 社ごとに掛かる
 - 大ガレー船: 三段櫂船の代わり。戦闘力 3（三段櫂船は 2）、陸上ユニットを 2 体運べる。大洋に入れないのは同じ
 - アルセナーレ: 乾ドックの代わり。鋼鉄ではなく羅針盤で建てられる。効果（艦船の経験 +4・生産 +50%、不衛生 1）は同じ
 - 史実の根拠: 第四回十字軍の代金は 8 万 5000 マルクで、3 分の 1 以上が足りず、ザーラの攻略（1202 年 11 月）と引き換えに待った。コンスタンティノープル（1204 年 4 月）のあと、ヴェネツィアは帝国の 8 分の 3 と多くの港を得た。リアルトには 1097 年に市場が移された。アルセナーレの創設は、言い伝えで 1104 年
@@ -1637,7 +1638,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `BUILDING_BRAZIL_BOTANICAL_GARDEN`（植物園） | ブラジルの固有の天文台。研究 +20%、`FeatureYieldChanges` のジャングルで商業 +1。3D とボタンは天文台 |
 | `CIVILIZATION_VENICE`（ヴェネツィア共和国） | 新しい文明（2026-12-24）。初期技術は漁業・車輪、色は `PLAYERCOLOR_RED_AND_GOLD`、旗と声はローマ、都市とユニットの見た目はポルトガル、都市名 24、海沿いから開始。文明の志向は `TRAIT_RIALTO` |
 | `LEADER_DANDOLO`（エンリコ・ダンドロ） | ヴェネツィアの指導者。AI の性格はハンニバルの複製、絵と外交の音楽はシャルルマーニュ。好きな社会制度は自由市場、フレーバーは金 5・軍事 2。金融志向・海洋志向・`TRAIT_FOURTH_CRUSADE` |
-| `TRAIT_RIALTO`（リアルト、短縮名「市場」） | ヴェネツィアの文明の志向。`BuildingCosts` の企業の本社 7 つが 600、`Deals` の `iGoldLimitModifier` 100 と `bReexport`、`Abilities/bGoldTrading`。`Help` はない |
+| `TRAIT_RIALTO`（リアルト、短縮名「市場」） | ヴェネツィアの文明の志向。`BuildingCosts` の企業の本社 7 つが 600、`Deals` の `iGoldLimitModifier` 100 と `bReexport`、`Abilities/bGoldTrading`、`bNoCorporationCompetition`。`Help` はない |
 | `TRAIT_FOURTH_CRUSADE`（第四回十字軍、短縮名「十字軍」） | ダンドロの志向。`HireWar`（`bIgnoreAttitude` 1、`iMaxCities` 1、`CityCondition` は `bCoastal`、`iGarrison` 2）。`Help` はない |
 | `UNIT_VENICE_GREAT_GALLEY`（大ガレー船） | ヴェネツィアの固有の三段櫂船。戦闘力 3、積載 2（陸上）、`iPower` 4。3D とボタンは三段櫂船 |
 | `BUILDING_VENICE_ARSENALE`（アルセナーレ） | ヴェネツィアの固有の乾ドック。前提の技術は羅針盤。3D とボタンは乾ドック |

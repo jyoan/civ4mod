@@ -6372,6 +6372,7 @@
 					<iCost>600</iCost>
 				</BuildingCost>
 			</BuildingCosts>
+			<bNoCorporationCompetition>1</bNoCorporationCompetition>
 			<Abilities>
 				<bGoldTrading>1</bGoldTrading>
 			</Abilities>

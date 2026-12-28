@@ -701,8 +701,8 @@ A new civilization of v3.
 - Unique building: **Arsenale** (replaces the drydock; needs Compass instead of Steel)
 
 **Civilization trait: Rialto** (`TRAIT_RIALTO`)
-- Effect: you can export resources that you have imported. The AI offers up to twice as much gold in one deal. You can build the headquarters of a corporation without a great person, for 600 production (the technology and the resources are needed as before).
-- In short: a country that trades in resources and corporations. Buy resources cheap, sell them dear, and collect the headquarters without waiting for great people.
+- Effect: you can export resources that you have imported. The AI offers up to twice as much gold in one deal. You can build the headquarters of a corporation without a great person, for 600 production (the technology and the resources are needed as before). In your cities, corporations that use the same resources do not compete: one city can have any number of them, headquarters too. You can trade gold without the technology.
+- In short: a country that trades in resources and corporations. Buy resources cheap, sell them dear, and collect the headquarters without waiting for great people. One city can even hold every corporation.
 
 **Enrico Dandolo** (Financial, Maritime): **Fourth Crusade** (`TRAIT_FOURTH_CRUSADE`)
 - Effect: whatever its attitude, an AI declares war on another civilization if you pay enough in a deal. The first coastal city that the hired AI takes from the enemy in this war becomes yours, with 2 units as a garrison.
