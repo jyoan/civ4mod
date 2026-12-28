@@ -259,7 +259,9 @@ Added in v3. All the other civilizations are in anarchy for `iTurns` turns (1 by
 - It works like an extra turn for you, so limit how often it happens, for example with an [`iStockPerEra`](improvement-civic.md) project.
 - The turns add up. If it happens twice in one turn, the others stop for two turns.
 - With `TXT_KEY_ACTION_STOP_THE_WORLD` in `PythonText`, the text shows the effect.
-- To change the messages, give text keys as the third and the fourth argument: one for you, your team and your vassals, and one for the civilizations that stop. `%d1` is the number of turns.
+- To change the messages, give text keys as the third and the fourth argument: one for you, your team and your vassals, and one for the civilizations that stop. `%d1` is the number of turns; in the first one, `%d2` is the number of turns of those at war with you.
+- The fifth argument (1 by default) multiplies the turns of the **civilizations at war with you**: with `2` they stop twice as long as `iTurns`. The barbarians stop for `iTurns`.
+- The turns do not change with the game speed. For that, write `iTurns` as, for example, `scaleBySpeed(2, 'Anarchy')`: 1 turn at Quick, 2 at Normal, 3 at Epic, 4 at Marathon.
 
 The second `Action` in this example is for the AI. It has the condition `bAtWar` and an `iAIValue`, so the project has a value for the AI only during a war, and the AI builds it only then.
 

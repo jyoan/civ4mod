@@ -219,21 +219,23 @@
 ## 世界を止める（`stopTheWorld`）
 
 - ファイル: `CvHookUtils.py`
-- 2026-12-25（ゲーム内は未確認。模擬データで確認）。メイヴのマハの呪い。
-- `stopTheWorld(pPlayer, iTurns = 1, szMessageKey, szStoppedMessageKey)`: ほかの全文明が、次の自分の番から `iTurns` ターン止まる。プロジェクトの `OnBuilt` のほか、`pPlayer` の番に起きる出来事ならどれにでも書ける。
+- 2026-12-25（2026-12-28 にゲームで確認）。メイヴのマハの呪い。
+- `stopTheWorld(pPlayer, iTurns = 1, szMessageKey, szStoppedMessageKey, iWarMultiplier = 1)`: ほかの全文明が、次の自分の番から `iTurns` ターン止まる。プロジェクトの `OnBuilt` のほか、`pPlayer` の番に起きる出来事ならどれにでも書ける。
+  - `pPlayer` と**交戦中の文明は `iTurns * iWarMultiplier` ターン**（2026-12-28。蛮族は `iTurns` のまま）。
+  - ゲーム速度で変えるには、`iTurns` に `scaleBySpeed(2, 'Anarchy')` のように書く（`iAnarchyPercent`: 迅速 67・普通 100・優雅 150・マラソン 200。2 ターンなら 1・2・3・4）。
   - 止まる文明は無政府状態になり（宗教志向でも起きる。すでに無政府状態なら、その長さに足す）、全ユニットが移動も攻撃もできない（`setImmobileTimer`）。防御と回復はできる。
   - **蛮族**のユニットも止まる。**同じチームと属国は止まらない**。`pPlayer` が属国のとき、主人は止まる。
   - 止まるターンは足し算になる。同じターンに 2 回呼ぶと 2 ターン、続くターンに 1 回ずつ呼んでも続けて止まる。
   - `m_iImmobileTimer` は持ち主の番の初めに 1 減る。1 は終わった番の残り、2 で次の番が止まるので、`max(今の値, 1) + iTurns` を入れる。同時ターンのマルチプレイでは、番号が `pPlayer` より小さいプレイヤーはもうそのターンを始めているので、`今の値 + iTurns` を入れる。
   - 止まっている間に生まれた蛮族のユニットは動ける。`SPECIALIST_LAOZI` のいる都市（`bNoAnarchyDisorder`）は、無政府状態でも働く。
-  - メッセージ: 本人・同じチーム・属国に `TXT_KEY_MISC_WORLD_STOPPED`、止まった文明に `TXT_KEY_MISC_WORLD_STOPPED_US`（`%d1` はターン数。`''` なら出さない）。会ったことのない文明にも出るので、だれが止めたかは書かない。
+  - メッセージ: 本人・同じチーム・属国に `TXT_KEY_MISC_WORLD_STOPPED`（`%d1` はターン数、`%d2` は交戦中の文明のターン数）、止まった文明に `TXT_KEY_MISC_WORLD_STOPPED_US`（`%d1` はその文明のターン数）。`''` なら出さない。会ったことのない文明にも出るので、だれが止めたかは書かない。
 - 説明文は `Actions` の `PythonText` に `TXT_KEY_ACTION_STOP_THE_WORLD` を書くと出る。
 - **AI に戦争中だけ作らせる**には、プロジェクトの `Actions` に、`If` が `bAtWar` で `iAIValue` を持つ Action（`bHidden`、`Do` は `Message` だけ）を足す。平時の価値が 0 になり、AI は選ばない（`AI_projectValue`）。戦争中に作り始めて、完成する前に和平すると、平時に完成することはある。例は `PROJECT_TEST_STOP_WORLD`。
 
 ## 宗教を世界から消す（`offerReligionErasure`・`eraseHolyCityReligions`・`eraseReligion`）
 
 - ファイル: `CvHookReligion.py`
-- 2026-12-25（ゲーム内は未確認）。織田信長の比叡山焼き討ち。
+- 2026-12-25（2026-12-28 にゲームで確認）。織田信長の比叡山焼き討ち。
 - `offerReligionErasure(pPlayer, pCity, iGoldPerBuilding, iAnarchyTurns, iAttitude)`: `PyOnCityAcquired` 用。都市が宗教の聖都なら、その宗教を消すかを選ぶ。人間はポップアップ（宗教ごとに 1 つ。`TXT_KEY_POPUP_ERASE_RELIGION`、ModNetMessage `-20261226`。2026-12-28 まで `-20261225` で、DLL の `Conquest/Knowledge` の番号と重なり、人間の答えが DLL に取られていた）、AI は必ず消す。例: `bConquest and offerReligionErasure(pPlayer, pCity, 10, 1, -3)`
   - 答えが届いたとき、聖都がほかのプレイヤーのものなら何もしない。続けて出る「都市を破壊するか」で破壊して聖都がなくなっていても、消せる。
   - 答える前にロードすると、もう一度は出ない（プロジェクトのほうで消せる）。

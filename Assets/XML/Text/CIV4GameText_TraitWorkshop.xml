@@ -3233,12 +3233,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROJECT_STOCK_PER_ERA</Tag>
-		<English>[ICON_BULLET]Each era allows %d1 more, and unused ones are kept</English>
-		<French>[ICON_BULLET]Each era allows %d1 more, and unused ones are kept</French>
-		<German>[ICON_BULLET]Each era allows %d1 more, and unused ones are kept</German>
-		<Italian>[ICON_BULLET]Each era allows %d1 more, and unused ones are kept</Italian>
-		<Spanish>[ICON_BULLET]Each era allows %d1 more, and unused ones are kept</Spanish>
-		<Japanese>[ICON_BULLET]1&#12388;&#12398;&#26178;&#20195;&#12395;&#12388;&#12365;%d1&#22238;&#20998;&#12383;&#12414;&#12426;&#12289;&#20351;&#12431;&#12394;&#12363;&#12387;&#12383;&#20998;&#12399;&#25345;&#12385;&#36234;&#12377;</Japanese>
+		<English>[ICON_BULLET]From the first era on, each era allows %d1 more, and unused ones are kept</English>
+		<French>[ICON_BULLET]From the first era on, each era allows %d1 more, and unused ones are kept</French>
+		<German>[ICON_BULLET]From the first era on, each era allows %d1 more, and unused ones are kept</German>
+		<Italian>[ICON_BULLET]From the first era on, each era allows %d1 more, and unused ones are kept</Italian>
+		<Spanish>[ICON_BULLET]From the first era on, each era allows %d1 more, and unused ones are kept</Spanish>
+		<Japanese>[ICON_BULLET]&#26368;&#21021;&#12398;&#26178;&#20195;&#12363;&#12425;&#12289;1&#12388;&#12398;&#26178;&#20195;&#12395;&#12388;&#12365;%d1&#22238;&#20998;&#12383;&#12414;&#12426;&#12289;&#20351;&#12431;&#12394;&#12363;&#12387;&#12383;&#20998;&#12399;&#25345;&#12385;&#36234;&#12377;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROJECT_STOCK_LEFT</Tag>

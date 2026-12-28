@@ -294,7 +294,8 @@
 - 残りの回数 = N ×（ゲームの開始時代から今の時代までの数）- 作った数（`CvPlayer::getProjectStock`）。開始時代の分も数えるので、古代から始めると、古典時代で 2 回分になる。前提技術や志向を得る前の時代の分もたまっている。
 - 残りがなければ、生産の一覧に出ない。残りの数まで、複数の都市で同時に作れる（作っている数はチームで数える `getProjectMaking`）。
 - 作った数 `CvPlayer::m_paiProjectsCreated`（`getProjectsCreated`）は、都市で完成させた数をプレイヤーごとに数える（`CvCity::popOrder`）。`RelocateDirection` のプロジェクトも数える。セーブに保存（`CvPlayer` のブロックの `uiFlag` 15。古いセーブは 0 から）。
-- 説明文 `TXT_KEY_PROJECT_STOCK_PER_ERA`（「1つの時代につき1回分たまり、使わなかった分は持ち越す」）。都市の生産の一覧では、残りの回数 `TXT_KEY_PROJECT_STOCK_LEFT` も出る。
+- 開始の時代も数えるので、ゲームの最初から `iStockPerEra` 回分ある（後の時代の開始でも同じ）。
+- 説明文 `TXT_KEY_PROJECT_STOCK_PER_ERA`（「最初の時代から、1つの時代につき1回分たまり、使わなかった分は持ち越す」）。都市の生産の一覧では、残りの回数 `TXT_KEY_PROJECT_STOCK_LEFT` も出る。
 - Python: `CvProjectInfo.getStockPerEra()`、`CyPlayer.getProjectStock(eProject)`（制限なしは -1）・`getProjectsCreated(eProject)`
 
 ### `ProjectInfo/iCostGrowthPercent`
