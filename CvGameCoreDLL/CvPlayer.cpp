@@ -15491,6 +15491,11 @@ int CvPlayer::getAdvancedStartImprovementCost(ImprovementTypes eImprovement, boo
 		}
 	}
 
+	if (!canBuildImprovementByTraits(eImprovement))	// added by Trait Workshop: not the unique improvements of the others
+	{
+		return -1;
+	}
+
 	// Increase cost if the XML defines that additional units will cost more
 	if (0 != GC.getImprovementInfo(eImprovement).getAdvancedStartCostIncrease())
 	{

@@ -190,6 +190,7 @@
 - **新規**: 施設と作業を足し、作業に `PrereqOrTraits`（どれか 1 つの志向を持つプレイヤーだけ作業できる。`CvPlayer::canBuildByTraits`）を書く。
 - **置換**: さらに作業に `ReplacedBuild`（例: `BUILD_FARM`）を書くと、その志向を持つプレイヤーには元の作業が出なくなる。
 - 志向のない `ReplacedBuild` は全員の作業を置き換える。
+- 先行スタートの施設の一覧にも、持っている作業の施設だけが出る（2026-12-28。`CvPlayer::canBuildImprovementByTraits`。`DisableTraits` と置換された元の施設も出ない）。
 - 置き換える作業の前提技術が元より遅くても、元の作業は志向を持つ時点で消える（固有ユニットと同じ考え方）。
 - `ReplacedBuild` と `UnitsFromBuild` は**そのファイルで先に書かれた作業**だけを書ける。
 - `UnitsFromBuild`（例: `BUILD_FARM`）: その作業ができるユニットは、この作業もできる（`CvUnitInfo::read`。`ReplacedBuild` も同じ）。
