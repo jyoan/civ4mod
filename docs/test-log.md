@@ -435,3 +435,4 @@
 - 2026-12-28: アッシリアの文明の志向の粘土板の戦利品（`TRAIT_TABLET_SPOILS`）、ティグラト・ピレセル3世の帝国の属州（`TRAIT_IMPERIAL_PROVINCES`）、アッシュールバニパルのバビロンの包囲（`TRAIT_SIEGE_OF_BABYLON`。`civ-design`）を確認（ユーザーの確認）。
 - 2026-12-28: アッシリアの固有ユニットの攻城塔（`UNIT_ASSYRIA_SIEGE_TOWER`）と固有建物のエカル・マシャルティ（`BUILDING_ASSYRIA_EKAL_MASHARTI`。`iOccupationTimeModifierPerCity`。`civ-design`）を確認（ユーザーの確認）。
 - 2026-12-28: 織田信長の比叡山焼き討ち（`TRAIT_BURNING_OF_HIEI`。聖都を占領したときのポップアップ。`civ-design`）を確認（ユーザーの確認）。ポップアップの答えの番号が `Conquest/Knowledge` と重なり、宗教が消えずに研究が入る不具合の修正を含む。
+- 2026-12-28: 織田信長の固有プロジェクトの聖都焼き討ち（`PROJECT_BURN_HOLY_CITY`。すでに持っている聖都の宗教を消す。`civ-design`）を確認（ユーザーの確認）。
