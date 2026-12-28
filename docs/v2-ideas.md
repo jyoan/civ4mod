@@ -494,9 +494,7 @@ v2 に入れないもの: 五賢帝は v3 に持ち越す（2026-12-13 ユーザ
 
 - 動物や蛮族と戦っても、経験値の上限で止まらない
 
-実装の見込み:
-
-- 上限は `GlobalDefines` の `ANIMAL_MAX_XP_VALUE`・`BARBARIAN_MAX_XP_VALUE`。昇進のタグにして、志向が `FreePromotionSets` で配る（この Mod の方針）
+**作った**（2026-12-28。ゲームで確認済み）: 昇進の `BarbarianExperience/bNoCap`・`bGreatGeneral`（大将軍ポイントは別に切り替える）。まだどの文明も使っていない。仕様は `docs/tags/promotion.md`。
 
 #### 都市攻撃・ダメージの上限を緩める
 
