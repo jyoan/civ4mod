@@ -489,6 +489,15 @@
 		<Japanese>[ICON_BULLET]&#24185;&#37096;&#12395;&#12424;&#12427;&#20225;&#26989;&#12398;&#36914;&#20986;&#12398;&#25104;&#21151;&#29575;%D1_Num%%</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_NO_CORPORATION_COMPETITION</Tag>
+		<English>[ICON_BULLET]Corporations that use the same resources do not compete in your cities</English>
+		<French>[ICON_BULLET]Corporations that use the same resources do not compete in your cities</French>
+		<German>[ICON_BULLET]Corporations that use the same resources do not compete in your cities</German>
+		<Italian>[ICON_BULLET]Corporations that use the same resources do not compete in your cities</Italian>
+		<Spanish>[ICON_BULLET]Corporations that use the same resources do not compete in your cities</Spanish>
+		<Japanese>[ICON_BULLET]&#33258;&#22269;&#12398;&#37117;&#24066;&#12391;&#12399;&#12289;&#21516;&#12376;&#36039;&#28304;&#12434;&#20351;&#12358;&#20225;&#26989;&#12393;&#12358;&#12375;&#12418;&#31478;&#21512;&#12375;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_GOLDEN_AGE_LAND_MOVES</Tag>
 		<English>[ICON_BULLET]%D1_Num[ICON_MOVES] for land units during a golden age</English>
 		<French>[ICON_BULLET]%D1_Num[ICON_MOVES] for land units during a golden age</French>

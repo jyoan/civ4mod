@@ -288,6 +288,7 @@ m_paiCommercePercentPerReligion(NULL),
 m_iExperiencePerReligion(0),
 m_iGreatPeopleRatePerReligion(0),
 m_pabSpecialBuildingNotRequired(NULL),
+m_bNoCorporationCompetition(false),
 m_bOtherReligionsToCapital(false),
 m_bNoForeignCultureAnger(false),
 m_bNoStateReligion(false),
@@ -2547,6 +2548,13 @@ int CvTraitInfo::getGreatPeopleRatePerReligion() const
 bool CvTraitInfo::isSpecialBuildingNotRequired(int i) const
 {
 	return (m_pabSpecialBuildingNotRequired != NULL && i > -1 && i < GC.getNumSpecialBuildingInfos()) ? m_pabSpecialBuildingNotRequired[i] : false;
+}
+
+// bNoCorporationCompetition (added by Trait Workshop): corporations that use the same resources can be together in the cities of the
+// player, their headquarters too (CvCity::isCompetingCorporation)
+bool CvTraitInfo::isNoCorporationCompetition() const
+{
+	return m_bNoCorporationCompetition;
 }
 
 // bOtherReligionsToCapital (added by Trait Workshop): a religion founded by another player spreads to the capital of the player
@@ -5476,6 +5484,7 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 	}
 	// SpecialBuildingNotRequireds: the special buildings are loaded after the traits, so readPass3() finds them
 	readTypeStringValueList(pXML, "SpecialBuildingNotRequireds", "SpecialBuildingNotRequired", "SpecialBuildingType", "bNotRequired", m_aszSpecialBuildingNotRequiredTypes, m_aiSpecialBuildingNotRequiredValues);
+	pXML->GetChildXmlValByName(&m_bNoCorporationCompetition, "bNoCorporationCompetition");
 	pXML->GetChildXmlValByName(&m_bOtherReligionsToCapital, "bOtherReligionsToCapital");
 	pXML->GetChildXmlValByName(&m_bNoForeignCultureAnger, "bNoForeignCultureAnger");
 	pXML->GetChildXmlValByName(&m_iWonderGreatPeopleTurns, "iWonderGreatPeopleTurns");

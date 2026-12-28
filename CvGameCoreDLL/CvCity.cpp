@@ -2020,7 +2020,7 @@ bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVis
 		{
 			if (isHeadquarters((CorporationTypes)iCorporation))
 			{
-				if (GC.getGameINLINE().isCompetingCorporation((CorporationTypes)iCorporation, eCorporation))
+				if (isCompetingCorporation((CorporationTypes)iCorporation, eCorporation))	// bNoCorporationCompetition of the traits (changed by Trait Workshop)
 				{
 					return false;
 				}
@@ -10847,7 +10847,9 @@ bool CvCity::isHasCorporation(CorporationTypes eIndex) const
 }
 
 
-void CvCity::setHasCorporation(CorporationTypes eIndex, bool bNewValue, bool bAnnounce, bool bArrows)
+// bKeepCompeting (added by Trait Workshop): the competing corporations in the city stay, for a city that changes its owner with the
+// corporations it had together (bNoCorporationCompetition of the traits; CvPlayer::acquireCity)
+void CvCity::setHasCorporation(CorporationTypes eIndex, bool bNewValue, bool bAnnounce, bool bArrows, bool bKeepCompeting)
 {
 	FAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
 	FAssertMsg(eIndex < GC.getNumCorporationInfos(), "eIndex expected to be < GC.getNumCorporationInfos()");
@@ -10861,7 +10863,7 @@ void CvCity::setHasCorporation(CorporationTypes eIndex, bool bNewValue, bool bAn
 			{
 				if (iCorp != eIndex && isHasCorporation((CorporationTypes)iCorp))
 				{
-					if (GC.getGameINLINE().isCompetingCorporation((CorporationTypes)iCorp, eIndex))
+					if (!bKeepCompeting && isCompetingCorporation((CorporationTypes)iCorp, eIndex))	// bNoCorporationCompetition of the traits (changed by Trait Workshop)
 					{
 						if (GC.getGameINLINE().getHeadquarters((CorporationTypes)iCorp) == this)
 						{

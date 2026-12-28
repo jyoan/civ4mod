@@ -363,6 +363,19 @@ With this node the player gets technologies that other civilizations have. With 
 - The cost of spreading a corporation is as in the base game. The natural spread of a religion from city to city is not affected. The chance is not shown on the screen (as in the base game).
 - The text shows "always succeeds" for 100 or more, and the change otherwise.
 
+### TraitInfo/bNoCorporationCompetition (v3)
+
+- Value: boolean. Default false.
+- In the base game, corporations that share a resource compete and cannot be in the same city. With this tag they do not compete in the cities of the player: a city can have any number of corporations, and any number of headquarters. Each corporation counts the shared resources in full.
+- It works in the **cities** of the player with the trait, also when an executive of another civilization comes there. In the cities of others, the corporations of the player compete as usual.
+- Each corporation has its own maintenance. The extra cost of spreading to a city with a competing corporation does not apply.
+- When a city changes its owner, or the player loses the trait, the corporations that are together stay. A competing corporation that comes later pushes them out as usual.
+- Python: `CvTraitInfo.isNoCorporationCompetition()`.
+
+```xml
+<bNoCorporationCompetition>1</bNoCorporationCompetition>
+```
+
 ### TraitInfo/bClaimLastReligion, PyOnLastReligionClaimed
 
 - Value: `bClaimLastReligion` is a boolean. `PyOnLastReligionClaimed` is a Python expression (a hook).

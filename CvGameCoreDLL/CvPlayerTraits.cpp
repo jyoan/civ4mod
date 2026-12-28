@@ -4293,6 +4293,11 @@ int CvPlayer::getGreatPeopleRatePerReligion() const
 	return sumTraitValues(&CvTraitInfo::getGreatPeopleRatePerReligion);
 }
 
+bool CvPlayer::isNoCorporationCompetition() const
+{
+	return hasTraitFlag(&CvTraitInfo::isNoCorporationCompetition);
+}
+
 bool CvPlayer::isOtherReligionsToCapital() const
 {
 	return hasTraitFlag(&CvTraitInfo::isOtherReligionsToCapital);
