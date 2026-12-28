@@ -366,34 +366,87 @@ PlayerTypes CvCity::getNearestColony() const
 	return eBestPlayer;
 }
 
+// The cities of aiCities are all the cities of the player on a landmass that can be granted independence: the button of BtS for that
+// landmass lists the same cities
+static bool isSplitAreaGroup(const CvPlayer& kPlayer, const std::vector<int>& aiCities)
+{
+	const CvArea* pArea = kPlayer.getCity(aiCities[0])->area();
+	uint iI;
+
+	for (iI = 1; iI < aiCities.size(); iI++)
+	{
+		if (kPlayer.getCity(aiCities[iI])->area() != pArea)
+		{
+			return false;
+		}
+	}
+
+	return (pArea->getCitiesPerPlayer(kPlayer.getID()) == (int)aiCities.size() && kPlayer.canSplitArea(pArea->getID()));
+}
+
 // The cities that can become the capital of a colony, each with the cities that leave with it, as buttons of the popup of the
-// colonies. They are in that popup itself: a button that opened a second popup did nothing in the game
+// colonies. They are in that popup itself: a button that opened a second popup did nothing in the game.
+// Each group of cities has one button: of the cities that lead to the same group, the one with the most people becomes the capital
+// (the first of them on a tie). No button for a group that a landmass button of BtS already offers
 void CvDLLButtonPopup::addSplitCityButtons(CvPopup* pPopup, PlayerTypes ePlayer)
 {
 	const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
 	const CvCity* pLoopCity;
+	std::vector< std::vector<int> > aaiGroups;	// sorted city IDs, one entry for each button
+	std::vector<int> aiCapitals;				// the capital of the colony of that button
+	std::vector<int> aiCities;
 	int iLoop;
 	uint iI;
+	uint iJ;
 
 	for (pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
 	{
-		if (kPlayer.canSplitCity(pLoopCity))
+		if (!kPlayer.canSplitCity(pLoopCity))
 		{
-			std::vector<int> aiCities;
-			CvWString szCityList;
-
-			kPlayer.getSplitCities(pLoopCity, aiCities);
-			for (iI = 0; iI < aiCities.size(); iI++)
-			{
-				if (!szCityList.empty())
-				{
-					szCityList += L", ";
-				}
-				szCityList += kPlayer.getCity(aiCities[iI])->getName();
-			}
-
-			gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_SPLIT_EMPIRE", szCityList.GetCString()), ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CITYSELECTION")->getPath(), (pLoopCity->getID() | SPLIT_CITY_FLAG), WIDGET_GENERAL);
+			continue;
 		}
+
+		kPlayer.getSplitCities(pLoopCity, aiCities);
+		if (isSplitAreaGroup(kPlayer, aiCities))
+		{
+			continue;
+		}
+
+		std::sort(aiCities.begin(), aiCities.end());
+		for (iI = 0; iI < aaiGroups.size(); iI++)
+		{
+			if (aaiGroups[iI] == aiCities)
+			{
+				break;
+			}
+		}
+
+		if (iI == aaiGroups.size())
+		{
+			aaiGroups.push_back(aiCities);
+			aiCapitals.push_back(pLoopCity->getID());
+		}
+		else if (pLoopCity->getPopulation() > kPlayer.getCity(aiCapitals[iI])->getPopulation())
+		{
+			aiCapitals[iI] = pLoopCity->getID();
+		}
+	}
+
+	for (iI = 0; iI < aiCapitals.size(); iI++)
+	{
+		CvWString szCityList;
+
+		kPlayer.getSplitCities(kPlayer.getCity(aiCapitals[iI]), aiCities);	// the capital comes first
+		for (iJ = 0; iJ < aiCities.size(); iJ++)
+		{
+			if (!szCityList.empty())
+			{
+				szCityList += L", ";
+			}
+			szCityList += kPlayer.getCity(aiCities[iJ])->getName();
+		}
+
+		gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_SPLIT_EMPIRE", szCityList.GetCString()), ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CITYSELECTION")->getPath(), (aiCapitals[iI] | SPLIT_CITY_FLAG), WIDGET_GENERAL);
 	}
 }
 
