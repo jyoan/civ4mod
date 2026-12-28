@@ -1543,6 +1543,27 @@ int CvUnit::getBarbarianCombatModifier(PlayerTypes ePlayer) const
 	return ((m_iBarbarianCombatPercent != 0 && ePlayer != NO_PLAYER && GET_PLAYER(ePlayer).isBarbarian()) ? m_iBarbarianCombatPercent : 0);
 }
 
+// BarbarianExperience/bNoCap of the promotions (added by Trait Workshop). As in BtS the limit is the one of the opponent
+// (CvUnit::maxXPValue: barbarians and animals); with a promotion that removes it, the experience of this unit has no limit
+int CvUnit::maxXPValueAgainst(const CvUnit* pOpponent) const
+{
+	int iMaxValue = pOpponent->maxXPValue();
+
+	if (iMaxValue != MAX_INT && hasPromotionFlag(&CvPromotionInfo::isBarbarianNoXPCap))
+	{
+		return MAX_INT;
+	}
+
+	return iMaxValue;
+}
+
+// BarbarianExperience/bGreatGeneral of the promotions (added by Trait Workshop). BtS counts no fight with the barbarians (the
+// animals too) for the great general points
+bool CvUnit::isGreatGeneralCombatAgainst(const CvUnit* pOpponent) const
+{
+	return (!pOpponent->isBarbarian() || hasPromotionFlag(&CvPromotionInfo::isBarbarianGreatGeneral));
+}
+
 // CombatSpoils of the promotion ePromotion of this unit (added by Trait Workshop), for a victory over pLoser: iCapturePercent (once
 // the team has CapturePrereqTech, if there is one), and iBarbarianCapturePercent against a barbarian
 int CvUnit::getCapturePercent(PromotionTypes ePromotion, const CvUnit* pLoser) const

@@ -28,6 +28,19 @@
 - `CombatPromotions/Apply`: 戦闘の後、生き残った相手に `CombatPromotions/iApplyChance`%（省略時 100）でその昇進を与える（与える側が倒れていても与える。戦闘で消える昇進を外した後、勝利の効果の前）。
 - `CombatPromotions/Apply` も `readPass2` で読む
 
+### `PromotionInfo/BarbarianExperience/bNoCap`、`BarbarianExperience/bGreatGeneral`
+
+- ファイル: `CIV4PromotionInfos.xml`
+- 2026-12-28。蛮族を倒しても経験値が常に通常に入る能力（大将軍ポイントは別に切り替える。ユーザーの指示）。
+- どちらも蛮族と動物の両方が対象で、経験値を得る側のユニットの昇進で決まる。片方だけでも使える。
+- `bNoCap`: 蛮族・動物との戦闘で経験値の上限（`BARBARIAN_MAX_XP_VALUE` 10・`ANIMAL_MAX_XP_VALUE` 5）がかからない。
+- `bGreatGeneral`: 蛮族・動物との戦闘の経験値も大将軍のポイントに数える（BtS は数えない）。`bNoCap` がなければ、経験値が上限に達したユニットの戦いでもポイントは入る。
+- 勝利・撤退・迎撃の経験値を渡す 8 か所で、`CvUnit::maxXPValueAgainst`・`isGreatGeneralCombatAgainst`（`CvUnitTags.cpp`）を使う。経験値の量（`MAX_EXPERIENCE_PER_COMBAT` など）は変えない。
+- AI の判断は要らない（配られた昇進は自動で働く）。セーブデータは変わらない。
+- 説明文 `TXT_KEY_PROMOTION_BARBARIAN_NO_XP_CAP`・`TXT_KEY_PROMOTION_BARBARIAN_GREAT_GENERAL`。
+- Python は `CvPromotionInfo.isBarbarianNoXPCap()`・`isBarbarianGreatGeneral()`
+- キャッシュの形式: `CvPromotionInfo` `uiFlag=45`
+
 ### `PromotionInfo/CombatSpoils/iGold`、`CombatSpoils/iCapturePercent`
 
 - ファイル: `CIV4PromotionInfos.xml`

@@ -37,6 +37,22 @@ The experience is not from a combat, so it is not changed by modifiers and does 
 </FreeXP>
 ```
 
+### PromotionInfo/BarbarianExperience
+
+Experience from the fights with barbarians and animals. It depends on the promotions of the unit that gets the experience.
+
+| Tag | Value | Meaning |
+|---|---|---|
+| `bNoCap` (v3) | bool | The experience from fights with barbarians and animals has no limit. In the base game it stops growing when the unit has 10 experience points against barbarians, or 5 against animals. |
+| `bGreatGeneral` (v3) | bool | The experience from fights with barbarians and animals also counts for great general points. In the base game it does not. It works without `bNoCap` too. |
+
+```xml
+<BarbarianExperience>
+	<bNoCap>1</bNoCap>
+	<bGreatGeneral>1</bGreatGeneral>
+</BarbarianExperience>
+```
+
 ## Results of a combat
 
 A combat here is a normal attack or defense. Air combat, interception, bombardment, collateral damage and nuclear weapons are not included. A **victory** is when the opponent is killed and the unit survives (a unit that destroys itself is not a winner; a withdrawal has no winner). The tags are checked with the promotions that the unit had **during** the combat.

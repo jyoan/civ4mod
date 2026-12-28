@@ -699,6 +699,13 @@
 - 蛮族との戦闘で戦闘力 +45%（`ConditionalCombat/iBarbarian`）。動物にも効く。勝率の説明に「対蛮族: +45%」。
 - 倒した蛮族を 80% で捕獲（`CombatSpoils/iBarbarianCapturePercent`）。斥候が蛮族の弓兵を守って倒しても仲間になる。動物は捕獲しない。
 - 騎乗の技術を得てから、倒したユニットを 40% で捕獲（`iCapturePercent` と `CapturePrereqTech`）。技術の後は、蛮族は合わせて 100% を超えるので必ず捕獲する。技術の前は、ほかの文明のユニットは捕獲しない。
+- 蛮族・動物との戦闘の経験値に上限がない（`BarbarianExperience/bNoCap`。2026-12-28）。
+
+## `PROMOTION_TEST_BARBARIAN_GENERAL`（検証用昇進（蛮族と大将軍））
+
+- 2026-12-28。複製元なし。ボタンは戦闘術Ⅰ
+- 蛮族・動物との戦闘でも大将軍のポイントが入る（`BarbarianExperience/bGreatGeneral`）。
+- `TRAIT_TEST_LAST_STAND` が白兵ユニットにだけ配る（ほかの兵科は、経験値の上限なしだけで、大将軍のポイントは入らない）。
 
 ## `PROMOTION_TEST_WITHDRAWAL`（検証用昇進（退却））
 

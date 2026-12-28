@@ -1404,6 +1404,12 @@
 		<element type="iPerTurn" minOccurs="0"/>
 		<element type="iCap" minOccurs="0"/>
 	</ElementType>
+	<ElementType name="bNoCap" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bGreatGeneral" content="textOnly" dt:type="boolean"/>
+	<ElementType name="BarbarianExperience" content="eltOnly">
+		<element type="bNoCap" minOccurs="0"/>
+		<element type="bGreatGeneral" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="CombatSpoils" content="eltOnly">
 		<element type="iGold" minOccurs="0"/>
 		<element type="iGoldStealPercent" minOccurs="0"/>
@@ -1550,6 +1556,7 @@
 		<element type="iExperiencePercent" minOccurs="0"/>
 		<element type="iUpgradeDiscount" minOccurs="0"/>
 		<element type="FreeXP" minOccurs="0"/>
+		<element type="BarbarianExperience" minOccurs="0"/>
 		<element type="Expire" minOccurs="0"/>
 		<element type="CombatPromotions" minOccurs="0"/>
 		<!-- Pillage, spoils and others -->

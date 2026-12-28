@@ -1025,6 +1025,19 @@ int CvPromotionInfo::getBarbarianCombatPercent() const
 	return m_iBarbarianCombatPercent;
 }
 
+// BarbarianExperience/bNoCap (added by Trait Workshop): the experience from the barbarians has no limit (CvUnit::maxXPValueAgainst)
+bool CvPromotionInfo::isBarbarianNoXPCap() const
+{
+	return m_bBarbarianNoXPCap;
+}
+
+// BarbarianExperience/bGreatGeneral (added by Trait Workshop): the fights with the barbarians give great general points
+// (CvUnit::isGreatGeneralCombatAgainst)
+bool CvPromotionInfo::isBarbarianGreatGeneral() const
+{
+	return m_bBarbarianGreatGeneral;
+}
+
 // CombatSpoils/CostCommercePercents (added by Trait Workshop): % of the production cost of the defeated unit's type for each
 // commerce, see CvUnit::doCombatCostCommerces
 int CvPromotionInfo::getCombatCostCommercePercent(int i) const
