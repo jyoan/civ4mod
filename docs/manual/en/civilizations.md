@@ -176,7 +176,7 @@ Each civilization has a civilization trait (Germany, Japan and Byzantium have tw
 - In short: a queen who grows stronger by losing. A rare kind of military trait, made for comebacks.
 
 **Medb** (Financial, Expansive; v3): **Cattle Raid of Cooley** (`TRAIT_CATTLE_RAID`)
-- Effect: her unique project, The Curse of Macha (requires Polytheism), stops the world for 1 turn. Every civilization except her, her team and her vassals is in anarchy, and neither its units nor the barbarians can move or attack. They still defend and heal. Each era allows one more, and unused ones are kept. The cost starts at 200 and grows by 50% each time. The AI builds it only during a war.
+- Effect: her unique project, The Curse of Macha (requires Polytheism), stops the world for 2 turns at Normal speed (1 at Quick, 3 at Epic, 4 at Marathon). Every civilization except her, her team and her vassals is in anarchy, and neither its units nor the barbarians can move or attack. They still defend and heal. Those at war with her stop twice as long. She has one from the first era, each new era allows one more, and unused ones are kept. The cost starts at 200 and grows by 50% each time. The AI builds it only during a war.
 - In short: she takes turns away from her enemies. No counterattack meets the army that has marched in, and no relief reaches the city under siege. Use it early while it is cheap, or save it up and stop the world for several turns in a decisive war.
 
 ## China

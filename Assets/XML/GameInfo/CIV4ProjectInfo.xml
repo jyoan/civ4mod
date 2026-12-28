@@ -1411,8 +1411,8 @@
 				<Action>
 					<When>OnBuilt</When>
 					<Do>
-						<Python>stopTheWorld(pPlayer, 1, 'TXT_KEY_MISC_CURSE_OF_MACHA', 'TXT_KEY_MISC_CURSE_OF_MACHA_US')</Python>
-						<PythonText>TXT_KEY_ACTION_STOP_THE_WORLD</PythonText>
+						<Python>stopTheWorld(pPlayer, scaleBySpeed(2, 'Anarchy'), 'TXT_KEY_MISC_CURSE_OF_MACHA', 'TXT_KEY_MISC_CURSE_OF_MACHA_US', 2)</Python>
+						<PythonText>TXT_KEY_ACTION_CURSE_OF_MACHA</PythonText>
 						<Message>NONE</Message>
 					</Do>
 				</Action>
