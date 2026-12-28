@@ -24,6 +24,8 @@
 #            gives itself): once gained, the traits of the loop keep each other when the conditions no longer hold
 #   warning  a playable leader (bPlayable civilization, bLeaderAvailability 1, not a test one) with no response in
 #            AI_DIPLOCOMMENT_FIRST_CONTACT: that type has no general response, so the AI says nothing at the first contact
+#   error    a ModNetMessage number (MOD_NET_MESSAGE_ constants of the DLL and of the Python) used by two constants, or a
+#            sendModNetMessage of the Python without such a constant
 #   error    a character that is not ASCII, or a line that does not end with CRLF, in the XML, Python, C++ sources,
 #            Makefile, build.bat, Trait_Workshop.ini and tools
 # A file the mod copied from the base game keeps the mistakes of the original: a reference the base game file also
@@ -513,7 +515,11 @@ else {
 	Write-Output 'check_hooks: Python 3 is not installed; the Python expressions of the XML are not checked'
 }
 
-# The format: ASCII only, CRLF
+# The format: ASCII only, CRLF. The same files give the numbers of the ModNetMessages (iData1): the DLL and the Python of the
+# mod share them, and the DLL takes its own first, so a Python popup with a number of the DLL never gets its answer
+$netNumbers = @{}
+$netDefine = New-Object Text.RegularExpressions.Regex('^[ \t]*(?:#define[ \t]+)?(MOD_NET_MESSAGE_\w+)[ \t]*=?[ \t]*\(?(-?\d+)', 'Multiline')
+$netSend = New-Object Text.RegularExpressions.Regex('^[^#\r\n]*sendModNetMessage\((?!\s|\)|(?:\w+\.)?MOD_NET_MESSAGE_)', 'Multiline')
 $nonAscii = New-Object Text.RegularExpressions.Regex('[^\x00-\x7F]')
 $bareLf = New-Object Text.RegularExpressions.Regex('(?<!\r)\n')
 $formatFiles = @()
@@ -537,6 +543,24 @@ foreach ($f in $formatFiles) {
 	$m = $bareLf.Match($text)
 	if ($m.Success) {
 		Write-Problem 'error' $display ($text.Substring(0, $m.Index).Split("`n").Count) 'the line ends with LF, not CRLF'
+	}
+	if ($f.Extension -match '^\.(cpp|h|py)$') {
+		foreach ($m in $netDefine.Matches($text)) {
+			$name = $m.Groups[1].Value
+			$number = $m.Groups[2].Value
+			$line = Get-Line $text $m.Index
+			if ($netNumbers.ContainsKey($number)) {
+				Write-Problem 'error' $display $line ("$name has the ModNetMessage number $number of " + $netNumbers[$number])
+			}
+			else {
+				$netNumbers[$number] = "$name ($display line $line)"
+			}
+		}
+	}
+	if ($f.Extension -eq '.py') {
+		foreach ($m in $netSend.Matches($text)) {
+			Write-Problem 'error' $display (Get-Line $text $m.Index) 'sendModNetMessage without a MOD_NET_MESSAGE_ constant (the check of the numbers does not see it)'
+		}
 	}
 }
 
