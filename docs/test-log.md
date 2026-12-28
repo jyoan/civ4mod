@@ -436,3 +436,4 @@
 - 2026-12-28: アッシリアの固有ユニットの攻城塔（`UNIT_ASSYRIA_SIEGE_TOWER`）と固有建物のエカル・マシャルティ（`BUILDING_ASSYRIA_EKAL_MASHARTI`。`iOccupationTimeModifierPerCity`。`civ-design`）を確認（ユーザーの確認）。
 - 2026-12-28: 織田信長の比叡山焼き討ち（`TRAIT_BURNING_OF_HIEI`。聖都を占領したときのポップアップ。`civ-design`）を確認（ユーザーの確認）。ポップアップの答えの番号が `Conquest/Knowledge` と重なり、宗教が消えずに研究が入る不具合の修正を含む。
 - 2026-12-28: 織田信長の固有プロジェクトの聖都焼き討ち（`PROJECT_BURN_HOLY_CITY`。すでに持っている聖都の宗教を消す。`civ-design`）を確認（ユーザーの確認）。
+- 2026-12-28: メイヴのマハの呪い（`TRAIT_CATTLE_RAID`・`PROJECT_CURSE_OF_MACHA`。`civ-design`）を確認（ユーザーの確認）。停止のターンをゲーム速度で変え（普通で 2）、交戦中の文明を 2 倍にした版（`stopTheWorld` の `iWarMultiplier`）。
