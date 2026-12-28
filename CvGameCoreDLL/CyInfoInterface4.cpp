@@ -18,6 +18,7 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("isNoAnarchyCivic", &CvTraitInfo::isNoAnarchyCivic, "bool (int i) - NoAnarchyCivics (added by Trait Workshop)")
 		.def("getGreatPeopleRatePerReligion", &CvTraitInfo::getGreatPeopleRatePerReligion, "int () - (added by Trait Workshop)")
 		.def("isSpecialBuildingNotRequired", &CvTraitInfo::isSpecialBuildingNotRequired, "bool (int eSpecialBuilding) - SpecialBuildingNotRequireds (added by Trait Workshop)")
+		.def("isNoCorporationCompetition", &CvTraitInfo::isNoCorporationCompetition, "bool () - (added by Trait Workshop)")
 		.def("isOtherReligionsToCapital", &CvTraitInfo::isOtherReligionsToCapital, "bool () - (added by Trait Workshop)")
 		.def("isNoForeignCultureAnger", &CvTraitInfo::isNoForeignCultureAnger, "bool () - (added by Trait Workshop)")
 		.def("isNoStateReligion", &CvTraitInfo::isNoStateReligion, "bool () - Religion/bNoStateReligion (added by Trait Workshop)")

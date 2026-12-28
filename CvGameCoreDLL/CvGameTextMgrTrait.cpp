@@ -912,6 +912,9 @@ void CvGameTextMgr::parseTraitSpreadAndUnitEffects(CvWStringBuffer& szHelpString
 		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_CORPORATION_SPREAD_CHANGE", kTrait.getCorporationSpreadChange()));
 	}
 
+	// bNoCorporationCompetition (added by Trait Workshop)
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_NO_CORPORATION_COMPETITION", kTrait.isNoCorporationCompetition());
+
 	// iLandMovesChange / iSeaMovesChange (added by Trait Workshop)
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_LAND_MOVES", kTrait.getLandMovesChange());
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_SEA_MOVES", kTrait.getSeaMovesChange());

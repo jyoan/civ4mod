@@ -1660,7 +1660,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	{
 		if (pabHasCorporation[iI])
 		{
-			pNewCity->setHasCorporation(((CorporationTypes)iI), true, false);
+			pNewCity->setHasCorporation(((CorporationTypes)iI), true, false, true, true);	// bKeepCompeting (changed by Trait Workshop)
 		}
 
 		if (pabHeadquarters[iI])

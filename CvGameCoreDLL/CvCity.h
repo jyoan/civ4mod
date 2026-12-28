@@ -971,6 +971,7 @@ public:
 	bool hurryGreatPeople();	// Exposed to Python, added by Trait Workshop
 	UnitTypes chooseGreatPeopleUnit();	// added by Trait Workshop
 	void createGreatPeopleFromProgress(UnitTypes eGreatPersonUnit);	// added by Trait Workshop
+	bool isCompetingCorporation(CorporationTypes eCorporation1, CorporationTypes eCorporation2) const;	// added by Trait Workshop: bNoCorporationCompetition of the traits of the owner
 	int getRuleValue(TraitRuleTypes eRule) const;	// added by Trait Workshop: RuleChanges of the traits of the owner (CvRuleChanges.cpp)
 	int getMaxDefenseDamage() const;	// added by Trait Workshop
 	CvCity* getGreatPeoplePoolCity() const;	// added by Trait Workshop: iGreatPeoplePoolPercent of the traits (CvGreatPeople.cpp)
@@ -1032,7 +1033,7 @@ public:
 	void setHasReligion(ReligionTypes eIndex, bool bNewValue, bool bAnnounce, bool bArrows = true);
 
 	bool isHasCorporation(CorporationTypes eIndex) const;
-	void setHasCorporation(CorporationTypes eIndex, bool bNewValue, bool bAnnounce, bool bArrows = true);
+	void setHasCorporation(CorporationTypes eIndex, bool bNewValue, bool bAnnounce, bool bArrows = true, bool bKeepCompeting = false);	// bKeepCompeting: added by Trait Workshop
 
 	CvCity* getTradeCity(int iIndex) const;																				// Exposed to Python
 	int getTradeRoutes() const;																										// Exposed to Python

@@ -33,6 +33,13 @@
 #include "CvDLLInterfaceIFaceBase.h"
 #include "CvEventReporter.h"
 
+// bNoCorporationCompetition of the traits of the owner (added by Trait Workshop): whether the two corporations, which use the same
+// resource, push each other out of this city (CvGame::isCompetingCorporation is the rule of BtS, without a city)
+bool CvCity::isCompetingCorporation(CorporationTypes eCorporation1, CorporationTypes eCorporation2) const
+{
+	return !GET_PLAYER(getOwnerINLINE()).isNoCorporationCompetition() && GC.getGameINLINE().isCompetingCorporation(eCorporation1, eCorporation2);
+}
+
 // FeatureYieldChanges of the buildings of the city (added by Trait Workshop): the yield that the plots with eFeature get while the city
 // works them (CvPlot::getBuildingFeatureYieldChange). The buildings with the tag are few, so they are looked up once and the city is
 // asked for them each time. processBuilding brings the plots up to date when such a building comes, goes or becomes obsolete

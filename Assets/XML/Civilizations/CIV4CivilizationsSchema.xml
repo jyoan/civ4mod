@@ -1080,6 +1080,7 @@
 	<ElementType name="bClaimLastReligion" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iReligionSpreadChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iCorporationSpreadChange" content="textOnly" dt:type="int"/>
+	<ElementType name="bNoCorporationCompetition" content="textOnly" dt:type="boolean"/>
 	<!-- Trait tags: Civics, techs and production types -->
 	<ElementType name="iMaxAnarchy" content="textOnly" dt:type="int"/>
 	<ElementType name="NoTechCivics" content="eltOnly">
@@ -2346,6 +2347,7 @@
 		<element type="bClaimLastReligion" minOccurs="0"/>
 		<element type="iReligionSpreadChange" minOccurs="0"/>
 		<element type="iCorporationSpreadChange" minOccurs="0"/>
+		<element type="bNoCorporationCompetition" minOccurs="0"/>
 		<!-- Civics, techs and production types -->
 		<element type="iMaxAnarchy" minOccurs="0"/>
 		<element type="NoTechCivics" minOccurs="0"/>

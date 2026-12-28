@@ -5895,7 +5895,7 @@ bool CvUnit::canSpreadCorporation(const CvPlot* pPlot, CorporationTypes eCorpora
 		{
 			if (pCity->isHeadquarters((CorporationTypes)iCorporation))
 			{
-				if (GC.getGameINLINE().isCompetingCorporation((CorporationTypes)iCorporation, eCorporation))
+				if (pCity->isCompetingCorporation((CorporationTypes)iCorporation, eCorporation))	// bNoCorporationCompetition of the traits (changed by Trait Workshop)
 				{
 					return false;
 				}
@@ -5949,7 +5949,7 @@ int CvUnit::spreadCorporationCost(CorporationTypes eCorporation, CvCity* pCity) 
 			{
 				if (pCity->isActiveCorporation((CorporationTypes)iCorp))
 				{
-					if (GC.getGameINLINE().isCompetingCorporation(eCorporation, (CorporationTypes)iCorp))
+					if (pCity->isCompetingCorporation(eCorporation, (CorporationTypes)iCorp))	// bNoCorporationCompetition of the traits (changed by Trait Workshop)
 					{
 						iCost *= 100 + GC.getCorporationInfo((CorporationTypes)iCorp).getSpreadFactor();
 						iCost /= 100;

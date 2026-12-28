@@ -363,6 +363,19 @@
 - 企業を広げる費用は元のゲームのままです。都市から都市への宗教の自然な伝播には影響しません。確率は画面に出ません（元のゲームと同じ）。
 - 説明文は、100 以上なら「必ず成功する」、それ以外は変化量を表示します。
 
+### TraitInfo/bNoCorporationCompetition（v3）
+
+- 値: boolean。既定は偽。
+- 元のゲームでは、前提の資源を 1 つでも共有する企業は競合し、同じ都市に共存できません。このタグがあると、そのプレイヤーの都市では競合しません。同じ都市に何社でも置け、本社も同じ都市に集められます。それぞれの企業が、同じ資源を満額で数えます。
+- 効くのは、志向を持つプレイヤーの**都市**です。ほかの文明の重役が進出してくるときにも効きます。志向を持つプレイヤーが他国の都市に進出するときは、元のとおり競合します。
+- 維持費は 1 社ごとに掛かります。競合する企業がある都市への進出費用の割り増しはなくなります。
+- 都市の持ち主が変わっても、志向を失っても、共存している企業はそのまま残ります。そのあと競合する企業が新しく入ると、元のとおり追い出されます。
+- Python: `CvTraitInfo.isNoCorporationCompetition()`。
+
+```xml
+<bNoCorporationCompetition>1</bNoCorporationCompetition>
+```
+
 ### TraitInfo/bClaimLastReligion, PyOnLastReligionClaimed
 
 - 値: `bClaimLastReligion` は boolean。`PyOnLastReligionClaimed` は Python の式（フック）。

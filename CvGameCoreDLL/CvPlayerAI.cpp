@@ -9105,7 +9105,7 @@ int CvPlayerAI::AI_executiveValue(CvArea* pArea, CorporationTypes eCorporation, 
 	
 	for (int iCorp = 0; iCorp < GC.getNumCorporationInfos(); iCorp++)
 	{
-		if (kGame.isCompetingCorporation(eCorporation, (CorporationTypes)iCorp))
+		if (!isNoCorporationCompetition() && kGame.isCompetingCorporation(eCorporation, (CorporationTypes)iCorp))	// bNoCorporationCompetition of the traits (changed by Trait Workshop)
 		{
 			if (NULL == pArea)
 			{

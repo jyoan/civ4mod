@@ -5909,6 +5909,7 @@ public:
 	int getExperiencePerReligion() const;		// Exposed to Python (added by Trait Workshop)
 	int getGreatPeopleRatePerReligion() const;	// Exposed to Python (added by Trait Workshop)
 	bool isSpecialBuildingNotRequired(int i) const;	// Exposed to Python (added by Trait Workshop), as the civics
+	bool isNoCorporationCompetition() const;		// Exposed to Python (added by Trait Workshop)
 	bool isOtherReligionsToCapital() const;		// Exposed to Python (added by Trait Workshop)
 	bool isNoForeignCultureAnger() const;		// Exposed to Python (added by Trait Workshop)
 	bool isNoStateReligion() const;				// Exposed to Python: Religion/bNoStateReligion (added by Trait Workshop)
@@ -6557,6 +6558,7 @@ protected:
 	bool* m_pabSpecialBuildingNotRequired;	// added by Trait Workshop: [special building], NULL when not set
 	std::vector<CvString> m_aszSpecialBuildingNotRequiredTypes;	// as strings until readPass3()
 	std::vector<int> m_aiSpecialBuildingNotRequiredValues;
+	bool m_bNoCorporationCompetition;	// added by Trait Workshop
 	bool m_bOtherReligionsToCapital;	// added by Trait Workshop
 	bool m_bNoForeignCultureAnger;	// added by Trait Workshop
 	bool m_bNoStateReligion;	// added by Trait Workshop

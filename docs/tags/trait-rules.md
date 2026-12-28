@@ -13,6 +13,20 @@
 - 成功率は画面に出ない（本体と同じ）。
 - 説明文: 100 以上は `TXT_KEY_TRAIT_RELIGION_SPREAD_ALWAYS` / `TXT_KEY_TRAIT_CORPORATION_SPREAD_ALWAYS`、それ以外は `_CHANGE`
 
+## `TraitInfo/bNoCorporationCompetition`
+
+- ファイル: `CIV4TraitInfos.xml`（`iCorporationSpreadChange` の次）
+- 2026-12-28。ヴェネツィアの「リアルト」のために作った。BtS では、前提の資源を 1 つでも共有する企業は競合し、同じ都市に共存できない（あとから来た企業が前の企業を追い出す。本社のある都市には、競合する企業は入れず、本社も建てられない）。
+- 志向を持つプレイヤーの都市では、企業が競合しない。同じ都市に何社でも共存でき、本社も同じ都市に集められる。同じ資源を、それぞれの企業が満額で数える。
+- 決めるのは**都市の持ち主**。ほかの文明の重役が進出してくるときも同じ。志向を持つプレイヤーが他国の都市に進出するときは、BtS どおり競合する。
+- 競合する企業がある都市に進出するときの費用の割り増し（`iSpreadFactor`）も、この都市では掛からない。企業の維持費は、BtS どおり 1 社ごとに掛かる。
+- 判定は企業が都市に入るとき・本社を建てるときだけ。都市の持ち主が変わる（征服・取引・独立）とき（`setHasCorporation` の `bKeepCompeting`）や志向を失ったときは、共存している企業はそのまま残る。そのあと競合する企業が新しく入ると、BtS どおり追い出される。`bKeepCompeting` がないと、本社が 2 つある都市を征服しただけで `CvGame::replaceCorporation` が働き、片方の企業が世界中で置き換わる。
+- `CvCity::isCompetingCorporation`（`CvCityTags.cpp`）。都市のわからない `CvGame::isCompetingCorporation` は BtS のまま。
+- AI: 本社の建設（`CvCityAI` の建物の評価）は、競合する自分の企業があっても控えない。重役の生産（`AI_executiveValue`）は、競合する企業の都市を「進出済み」に数えない。
+- 企業のペディアの「競合相手は」の行は、世界の規則なので変わらない。
+- セーブは変わらない（その都度、志向を見る）。説明文 `TXT_KEY_TRAIT_NO_CORPORATION_COMPETITION`。Python は `CvTraitInfo.isNoCorporationCompetition()`
+- 検証: `TRAIT_TEST_BUILDING_COSTS`
+
 ## `TraitInfo/NoAnarchyCivics`
 
 - ファイル: `CIV4TraitInfos.xml`

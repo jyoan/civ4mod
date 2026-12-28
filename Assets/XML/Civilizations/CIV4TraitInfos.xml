@@ -2764,6 +2764,7 @@
 					<iCost>43</iCost>
 				</BuildingCost>
 			</BuildingCosts>
+			<bNoCorporationCompetition>1</bNoCorporationCompetition>
 			<Deals>
 				<bReexport>1</bReexport>
 			</Deals>

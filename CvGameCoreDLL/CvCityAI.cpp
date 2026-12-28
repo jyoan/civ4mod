@@ -3853,7 +3853,7 @@ int CvCityAI::AI_buildingValueThreshold(BuildingTypes eBuilding, int iFocusFlags
 							{
 								if (kOwner.hasHeadquarters((CorporationTypes)iCorp))
 								{
-									if (GC.getGame().isCompetingCorporation(eCorporation, (CorporationTypes)iCorp))
+									if (isCompetingCorporation(eCorporation, (CorporationTypes)iCorp))	// bNoCorporationCompetition of the traits (changed by Trait Workshop)
 									{
 										if (kOwner.AI_corporationValue((CorporationTypes)iCorp, this) > iCorpValue)
 										{

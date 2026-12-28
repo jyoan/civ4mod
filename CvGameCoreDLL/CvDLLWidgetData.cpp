@@ -2258,7 +2258,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 						{
 							if (pMissionCity->isHasCorporation((CorporationTypes)iCorp))
 							{
-								if (GC.getGameINLINE().isCompetingCorporation(eCorporation, (CorporationTypes)iCorp))
+								if (pMissionCity->isCompetingCorporation(eCorporation, (CorporationTypes)iCorp))	// bNoCorporationCompetition of the traits (changed by Trait Workshop)
 								{
 									szBuffer.append(NEWLINE);
 									szBuffer.append(gDLL->getText("TXT_KEY_ACTION_WILL_ELIMINATE_CORPORATION", GC.getCorporationInfo((CorporationTypes)iCorp).getTextKeyWide()));
@@ -2283,7 +2283,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 						{
 							if (pMissionCity->isHeadquarters((CorporationTypes)iCorporation))
 							{
-								if (GC.getGameINLINE().isCompetingCorporation((CorporationTypes)iCorporation, eCorporation))
+								if (pMissionCity->isCompetingCorporation((CorporationTypes)iCorporation, eCorporation))	// bNoCorporationCompetition of the traits (changed by Trait Workshop)
 								{
 									eCompetition = (CorporationTypes)iCorporation;
 									break;

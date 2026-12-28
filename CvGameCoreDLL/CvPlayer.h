@@ -428,6 +428,7 @@ public:
 	int getCommercePercentPerReligion(CommerceTypes eCommerce) const;	// Exposed to Python (added by Trait Workshop)
 	int getExperiencePerReligion() const;	// Exposed to Python (added by Trait Workshop)
 	int getGreatPeopleRatePerReligion() const;	// Exposed to Python (added by Trait Workshop)
+	bool isNoCorporationCompetition() const;	// added by Trait Workshop
 	bool isOtherReligionsToCapital() const;	// Exposed to Python (added by Trait Workshop)
 	bool isNoForeignCultureAnger() const;	// Exposed to Python (added by Trait Workshop)
 	bool isNoStateReligion() const;	// Exposed to Python (added by Trait Workshop)
