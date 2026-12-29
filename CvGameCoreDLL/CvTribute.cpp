@@ -23,11 +23,12 @@ static int getScaledTributeTurns(TraitTypes eTrait)
 	return std::max(1, (GC.getTraitInfo(eTrait).getPeaceTributeTurns() * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent()) / 100);
 }
 
-// A message for the player that gets the tribute and the one that pays. A city shows where on the map
+// A message for the player that gets the tribute and the one that pays: at once for the one that makes peace or war in its turn.
+// A city shows where on the map
 static void sendTributeMessage(PlayerTypes eReceiver, PlayerTypes ePayer, const CvWString& szBuffer, const TCHAR* szSound, const CvCity* pReceiverCity, const CvCity* pPayerCity)
 {
-	gDLL->getInterfaceIFace()->addMessage(eReceiver, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, szSound, MESSAGE_TYPE_MAJOR_EVENT, (pReceiverCity != NULL) ? ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath() : NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), (pReceiverCity != NULL) ? pReceiverCity->getX_INLINE() : -1, (pReceiverCity != NULL) ? pReceiverCity->getY_INLINE() : -1, (pReceiverCity != NULL), (pReceiverCity != NULL));
-	gDLL->getInterfaceIFace()->addMessage(ePayer, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, szSound, MESSAGE_TYPE_MAJOR_EVENT, (pPayerCity != NULL) ? ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath() : NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), (pPayerCity != NULL) ? pPayerCity->getX_INLINE() : -1, (pPayerCity != NULL) ? pPayerCity->getY_INLINE() : -1, (pPayerCity != NULL), (pPayerCity != NULL));
+	gDLL->getInterfaceIFace()->addMessage(eReceiver, GET_PLAYER(eReceiver).isTurnActive(), GC.getEVENT_MESSAGE_TIME(), szBuffer, szSound, MESSAGE_TYPE_MAJOR_EVENT, (pReceiverCity != NULL) ? ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath() : NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), (pReceiverCity != NULL) ? pReceiverCity->getX_INLINE() : -1, (pReceiverCity != NULL) ? pReceiverCity->getY_INLINE() : -1, (pReceiverCity != NULL), (pReceiverCity != NULL));
+	gDLL->getInterfaceIFace()->addMessage(ePayer, GET_PLAYER(ePayer).isTurnActive(), GC.getEVENT_MESSAGE_TIME(), szBuffer, szSound, MESSAGE_TYPE_MAJOR_EVENT, (pPayerCity != NULL) ? ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath() : NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), (pPayerCity != NULL) ? pPayerCity->getX_INLINE() : -1, (pPayerCity != NULL) ? pPayerCity->getY_INLINE() : -1, (pPayerCity != NULL), (pPayerCity != NULL));
 }
 
 

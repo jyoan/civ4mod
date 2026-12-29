@@ -85,7 +85,7 @@ bool CvPlayer::doSmuggleMission(EspionageMissionTypes eMission, PlayerTypes eTar
 	changeSmuggledBonus(eBonus, 1);
 
 	szTargetMessage = gDLL->getText("TXT_KEY_ESPIONAGE_TARGET_BONUS_SMUGGLED", GC.getBonusInfo(eBonus).getTextKeyWide());
-	gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_ESPIONAGE_BONUS_SMUGGLED_TO", GC.getBonusInfo(eBonus).getTextKeyWide(), pCapital->getNameKey()), "AS2D_POSITIVE_DINK", MESSAGE_TYPE_INFO, GC.getBonusInfo(eBonus).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCapital->getX_INLINE(), pCapital->getY_INLINE());
+	gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_ESPIONAGE_BONUS_SMUGGLED_TO", GC.getBonusInfo(eBonus).getTextKeyWide(), pCapital->getNameKey()), "AS2D_POSITIVE_DINK", MESSAGE_TYPE_INFO, GC.getBonusInfo(eBonus).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCapital->getX_INLINE(), pCapital->getY_INLINE());
 
 	return true;
 }

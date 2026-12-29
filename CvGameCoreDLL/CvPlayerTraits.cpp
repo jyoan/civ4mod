@@ -2955,7 +2955,7 @@ void CvPlayer::learnConquestUniques(PlayerTypes eOldOwner)
 	if (!szList.empty())
 	{
 		szBuffer = gDLL->getText("TXT_KEY_MISC_LEARNED_CONQUEST_UNIQUES", GC.getCivilizationInfo(eOldCiv).getShortDescriptionKey(), szList.GetCString());
-		gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+		gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 
 		if (getID() == GC.getGameINLINE().getActivePlayer())
 		{

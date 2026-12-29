@@ -121,6 +121,7 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
   | `CvAutoTestCivs.py` | `CIVS`（`CASES` にも入る） | 実在の文明・指導者の能力 |
   | `CvAutoTestCivAI.py` | `AIUSE` | 状況を作り、AI が実在の指導者の能力を自分から使うか |
   | `CvAutoTestScreens.py`・`CvAutoTestCivScreens.py` | `SCREENS` | 画面。写真を撮る（下の「画面の写真」） |
+  | `CvAutoTestTexts.py` | `TEXTS`（`CASES` にも入る） | マウスを重ねて出る説明の文に、その行が正しい数字と名前で出るか |
 
 - `-Close` がなければ、終わったあとのゲームは起動したまま、次の要求を待つ。項目（`CvAutoTestCases.py`・`CvAutoTestCivs.py`）と進行役（`CvAutoTest.py`）は要求のたびにリポジトリから読み直すので、起動し直さずに直してやり直せる（DLL・XML・`Assets\Python` の変更には起動し直しが要る）:
   - `-Cases 名前,名前`: その項目だけ（`-Cases all` で全部）。`-AiTurns 30` も付けると、そのあとに AI だけのゲームを 30 ターン流す
@@ -132,7 +133,7 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
 - `-Scenario ROUND` などで、シナリオの始まりを変える（項目のファイルの `SCENARIOS` にある、シナリオのファイルの書き換え。`ROUND` は地図の端がつながり、`ZIUSUDRA` はそのうえマンサの代わりにジウスドラがいる）。ゲームを起動し直し、そのために作った項目だけを流す: `-Scenario ROUND -Cases worldEdges -Close`。ふだんの一覧（`all`・`CIVS`）には入らない
 - ゲームが残すオートセーブは最新の数件だけで、テストはクイックセーブも使うので、起動前にユーザーのものを `Saves\single\auto_before_autotest`・`quick_before_autotest` に控える。ゲームを閉じたあとに `-NoStart` を付けて実行すると、テストのセーブを消して控えを戻し、最後の実行の結果をもう一度表示する（次に起動するときにも戻す）
 - 結果は `Logs\AutoTest.log`（項目ごとの `ok`・`FAIL`・`RESULT`。最後の行が `END` でなければ、強制終了したか、何かを待っている）と、`Logs\AutoTest_ai.csv`（AI だけのゲームの、ターンとプレイヤーごとの値）
-- `SCREENS` のほかは、数値と動きだけを確かめる（説明文や画面の表示は見ない）
+- `SCREENS` と `TEXTS` のほかは、数値と動きだけを確かめる（説明文や画面の表示は見ない）
 - 検証用のシナリオの AI だけのゲームで分かるのは、落ちずに進むことだけ。土地は草原ばかりで都市の生産力が 1 しかなく、AI は労働者 1 体に約 60 ターンかかる。AI が仕組みを使うかどうかは、下の `-World` で見る
 - ゲームを起動せずに Python の文法だけ調べるときは `python -I tools\make_autotest_mod.py --check`、検証用の Mod を消すときは `--remove`
 
@@ -141,6 +142,7 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
 - 写真は `Logs\AutoTest_pictures\名前.png`。項目の結果は `LOOK`（人か Claude が写真を見て決める）。`python -I tools\picture_sheet.py "congress_*"` で並べて 1 枚にできる。**合格した写真は消し、不合格のものと、ユーザーに相談するものだけを残す**
 - 項目では `yield t.picture('名前')` で撮り、`yield t.click(x, y)` で押し、`yield t.wait(秒)` で待つ。ペディアは `t.openPedia('TRAIT_…')`・`t.closePedia()`。都市の画面は `openCity`、地図の場所は `lookAt`、ユニットの選択は `selectUnit`、ゲームのポップアップを出すのは `showPopups`（`CvAutoTestScreens.py`）
 - 窓だけを写す（ほかの窓の後ろにあってもよい）。クリックは窓へのメッセージで、マウスは動かない。そのため、**マウスを重ねて出る説明は撮れない**（ゲームは本物のマウスの位置を見る）。ホイールも効かないので、長い文はスクロールバーの、つまみの下を押して進める
+- 重ねて出る説明は、文だけを項目で調べる（`CvAutoTestTexts.py`）。`overWidget(WidgetTypes.WIDGET_…, iData1, iData2)`（画面の部品）・`overPlot(x, y[, True])`（タイル。`True` は Alt を押したとき）・`overCityBar(pCity)` で文を得て、`says(t, 'どこの文か', 文, 'TXT_KEY_…', (数字や名前, ))` で、そのキーの行があるかを確かめる。DLL の `CyGameTextMgr.getWidgetHelp`・`getPlotHelp` を呼ぶ（本体が呼ぶのと同じ関数）。都市の画面の文は `openCity`、ユニットの文は `selectUnit` のあとに
 
 AI だけのゲームを地球の地図で流す（`-World`）:
 

@@ -97,10 +97,10 @@ def screenCongress(t):
 	yield 1
 	yield endTalks(t)
 	yield t.picture('congress_1_proposals')
-	for i in range(3):
-		yield t.click(1233, 505)
-	yield t.picture('congress_2_buttons')
-	yield t.click(1010, 447)		# the ban on spies
+	yield t.click(1233, 505)		# the scroll bar: what the laws do, below the buttons
+	yield t.picture('congress_2_explanations')
+	yield t.click(1233, 125)		# and back
+	yield t.click(1050, 397)		# the ban on spies
 	yield t.picture('congress_3_vote')
 	yield t.click(1060, 188)		# yes
 	yield 1
@@ -120,4 +120,58 @@ def screenCongress(t):
 	yield t.picture('congress_7_spy')
 
 
-SCREENS = [screenFoodProduction, screenRuleChanges, screenCongress]
+def screenMessages(t):
+	"""What the player does is told at once, not in the next turn. Four pictures, with the latest message at the top:
+	1. a great person kidnapped, a resource smuggled, a great person bought
+	2. the first ship in a time zone of the sea, the survivors of a shipwreck, a religion erased
+	3. a just war: India has attacked Mansa
+	4. land won back from an occupier, and the tribute that comes with the peace"""
+	import CvHookReligion
+	(pPlayer, pIndia) = (gc.getPlayer(HUMAN), gc.getPlayer(INDIA))
+	(pCapital, pTarget) = (pPlayer.getCapitalCity(), pIndia.getCapitalCity())
+	(eScientist, eReligion) = (findType('SPECIALIST_GREAT_SCIENTIST'), findType('RELIGION_BUDDHISM'))
+	makeSea()
+	for x in range(22, 26):
+		for y in range(14):
+			CyMap().plot(x, y).setPlotType(PlotTypes.PLOT_OCEAN, True, True)
+	giveTrait(HUMAN, 'TRAIT_TEST_TIME_ZONES')
+	pPlayer.setGold(5000)
+	pCapital.changeGreatPeopleUnitProgress(findType('UNIT_ARTIST'), 1)
+	pTarget.changeFreeSpecialistCount(eScientist, 1)
+	pTarget.setHasReligion(eReligion, True, False, False)
+	teamOf(HUMAN).setEspionagePointsAgainstTeam(pIndia.getTeam(), 100000)
+	yield lookAt(t, 5, 7)
+	pPlayer.doEspionageMission(findType('ESPIONAGEMISSION_KIDNAP_GREAT_PERSON'), INDIA, pTarget.plot(), eScientist, addUnit(HUMAN, 'UNIT_SPY', 14, 7))
+	pPlayer.doEspionageMission(findType('ESPIONAGEMISSION_TEST_SMUGGLE_BONUS'), INDIA, CyMap().plot(12, 7), -1, addUnit(HUMAN, 'UNIT_SPY', 12, 7))
+	t.note('bought: %s' % pCapital.hurryGreatPeople())
+	yield t.picture('messages_1_spies', 0.3)
+	addUnit(HUMAN, 'UNIT_FRIGATE', 24, 5)
+	pShip = addUnit(HUMAN, 'UNIT_GALLEON', 4, 10)		# on the coast: on the ocean nobody survives
+	pShip.setHasPromotion(findType('PROMOTION_TEST_SHIPWRECK'), True)
+	addUnit(HUMAN, 'UNIT_WARRIOR', 4, 10).setTransportUnit(pShip)
+	pShip.kill(False, -1)
+	t.note('erased: %s' % CvHookReligion.eraseReligion(pPlayer, eReligion, 10, 1, -3))
+	yield t.picture('messages_2_world', 0.3)
+
+	noOtherWars()
+	quickFights()
+	giveTrait(INDIA, 'TRAIT_TEST_OCCUPATION')
+	giveTrait(HUMAN, 'TRAIT_TEST_JUST_WAR')
+	giveTrait(HUMAN, 'TRAIT_TEST_PEACE_TRIBUTE')
+	declareWar(INDIA, MANSA)
+	declareWar(HUMAN, INDIA)
+	yield t.picture('messages_3_just_war', 0.3)
+	pTank = addUnit(INDIA, 'UNIT_MODERN_ARMOR', 3, 6)
+	pTank.setImmobileTimer(9)
+	yield 1
+	t.note('the occupier of the plot: %d' % CyMap().plot(3, 6).getOccupier())
+	pTank.kill(False, -1)
+	addUnit(HUMAN, 'UNIT_WARRIOR', 3, 6)
+	addUnit(INDIA, 'UNIT_WARRIOR', 11, 1)
+	attack(addUnit(HUMAN, 'UNIT_MODERN_ARMOR', 10, 1), CyMap().plot(11, 1))
+	t.note('war success that is missing for the tribute: %d' % pPlayer.getTributeWarSuccessLeft(pIndia.getTeam()))
+	makePeace(HUMAN, INDIA)
+	yield t.picture('messages_4_tribute', 0.3)
+
+
+SCREENS = [screenFoodProduction, screenRuleChanges, screenCongress, screenMessages]

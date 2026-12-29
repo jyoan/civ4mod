@@ -882,7 +882,7 @@ void CvPlayer::startIndependenceWar(TeamTypes eOtherTeam)
 	m_iIndependenceWarTurn = GC.getGameINLINE().getGameTurn();
 
 	CvWString szMessage = gDLL->getText("TXT_KEY_MISC_INDEPENDENCE_WAR_BEGINS", GET_PLAYER(m_eFoundingOverlord).getCivilizationShortDescriptionKey());
-	gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_DECLAREWAR", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
+	gDLL->getInterfaceIFace()->addMessage(getID(), isTurnActive(), GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_DECLAREWAR", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
 }
 
 // FoundingOverlord of the traits (added by Trait Workshop): the war with eOtherTeam ends, by peace (CvTeam::makePeace, before the
@@ -961,7 +961,7 @@ void CvPlayer::endIndependenceWar(TeamTypes eOtherTeam, bool bEliminated)
 	}
 
 	CvWString szMessage = gDLL->getText(szKey, iPercent);
-	gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_WELOVEKING", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+	gDLL->getInterfaceIFace()->addMessage(getID(), isTurnActive(), GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_WELOVEKING", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 
 	if (iPercent > 0)
 	{

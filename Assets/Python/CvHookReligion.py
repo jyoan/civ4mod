@@ -171,5 +171,5 @@ def eraseReligion(pPlayer, eReligion, iGoldPerBuilding, iAnarchyTurns, iAttitude
 	return True
 
 def showReligionErasure(pPlayer, szKey, tArgs, kReligion):
-	"A message about the erased religion, with its icon"
-	CyInterface().addMessage(pPlayer.getID(), False, gc.getDefineINT("EVENT_MESSAGE_TIME_LONG"), CyTranslator().getText(szKey, tArgs), "AS2D_CITYRAZE", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, kReligion.getButton(), gc.getInfoTypeForString("COLOR_WARNING_TEXT"), -1, -1, False, False)
+	"A message about the erased religion, with its icon: at once for the player who erases it, at the start of their turn for the others"
+	CyInterface().addMessage(pPlayer.getID(), pPlayer.isTurnActive(), gc.getDefineINT("EVENT_MESSAGE_TIME_LONG"), CyTranslator().getText(szKey, tArgs), "AS2D_CITYRAZE", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, kReligion.getButton(), gc.getInfoTypeForString("COLOR_WARNING_TEXT"), -1, -1, False, False)

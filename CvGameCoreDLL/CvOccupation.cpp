@@ -379,7 +379,8 @@ static void addOccupationMessage(PlayerTypes ePlayer, const CvWString& szMessage
 {
 	if (ePlayer != NO_PLAYER && GET_PLAYER(ePlayer).isAlive())
 	{
-		gDLL->getInterfaceIFace()->addMessage(ePlayer, false, GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_CULTUREEXPANDS", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString(bGood ? "COLOR_GREEN" : "COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+		// At once for the player whose unit has just entered the land
+		gDLL->getInterfaceIFace()->addMessage(ePlayer, GET_PLAYER(ePlayer).isTurnActive(), GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_CULTUREEXPANDS", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString(bGood ? "COLOR_GREEN" : "COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 	}
 }
 

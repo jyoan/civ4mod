@@ -385,7 +385,7 @@ A node about golden ages. All its tags are optional.
 - Below 100, the rest of the points is lost.
 - The great person rate of a city, such as that of the National Epic, works on the points of that city only.
 - While there is no capital, each city stores its own points as in the base game.
-- The great person bar on the city screen shows the bar of the capital in every city. The turns of the capital include the points of the other cities.
+- The great person bar on the city screen shows the bar of the capital in every city. In the capital, the "+N/Turn" and the number of turns include the points of the other cities.
 - **AI:** it looks at the bar of the capital when it chooses specialists.
 - Python: `CvTraitInfo.getGreatPeoplePoolPercent()`, `CyCity.getGreatPeoplePoolProgress()`, `getGreatPeopleBarRate()`.
 

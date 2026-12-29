@@ -100,6 +100,15 @@
 |---|---|
 | `CyPlot.transformImprovement()` | そのタイルの施設を今すぐ変化させる（施設の `Transform`。[improvement-civic.md](improvement-civic.md)）。市民が必要なターン数を働いたときと同じで、新しい施設、地形・地物・形の変化、タイルの都市への資源の吸収が起きる。ターン数の数え直しも始まる。`Transform` のある施設がなければ何もせず `False` を返す。ターン数は `getTransformTurnsLeft()` と `CyGame().getImprovementTransformTurns(eImprovement)` で読む。 |
 
+## 画面の説明文（v3）
+
+| 関数 | 働き |
+|---|---|
+| `CyGameTextMgr().getWidgetHelp(iWidget, iData1, iData2, bOption)` | 画面の部品にマウスを重ねたときに出る文を返す。`iWidget` は部品の種類（`int(WidgetTypes.WIDGET_HELP_HEALTH)` など）、`iData1`・`iData2` は Python の画面で部品に渡す値と同じ。開いている都市や選んだユニットについて書く部品では、先にその都市を開くか、ユニットを選んでおく。 |
+| `CyGameTextMgr().getPlotHelp(pPlot, pCity, bAlt)` | 地図のタイル `pPlot` にマウスを重ねたときに出る文を返す（`pCity` は `None`）。`pCity` を渡し、`pPlot` を `None` にすると、都市の名前のバーの文。`bAlt` が `True` なら、Alt キーを押したときの文（選んだユニットの勝率）。 |
+
+この 2 つは文を返すだけでゲームを変えないので、画面からも呼べます。説明文が正しく出るかを Python で調べるときに使えます。`iData1`・`iData2` には、その部品に合う番号だけを渡してください（本体の関数をそのまま呼ぶので、範囲外の番号では強制終了することがあります）。
+
 ## そのほかの関数
 
 次の関数は、タグと一緒に説明してあります。

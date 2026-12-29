@@ -528,7 +528,7 @@
 - 首都がない間は、BtS と同じく都市ごとにたまる。遷都すると、新しい首都に集まる（前の首都のバーのポイントも移る）。
 - `iWonderGreatPeopleTurns` など都市に直接足したポイントも、次のターンに首都に移る。`GreatPeopleHurry` は首都でだけ意味がある。
 - 複数の志向は合計。
-- 画面: 偉人のバーは、首都のバーの中身を表示する（`CvCity::getGreatPeoplePoolProgress`）。首都の伸びとターン数は、ほかの都市の分も入れる（`getGreatPeopleBarRate`）。バーのマウスオーバーに `TXT_KEY_MISC_GREAT_PEOPLE_POOL_CITY`・`_CAPITAL`。内政アドバイザーのターン数も同じ（`CvDomesticAdvisor.py`）。
+- 画面: 偉人のバーは、首都のバーの中身を表示する（`CvCity::getGreatPeoplePoolProgress`）。首都の伸びとターン数と、バーの文字（「+N/ターン」。2026-12-29。`CvMainInterface.py`）は、ほかの都市の分も入れる（`getGreatPeopleBarRate`）。バーのマウスオーバーに `TXT_KEY_MISC_GREAT_PEOPLE_POOL_CITY`・`_CAPITAL`。内政アドバイザーのターン数も同じ（`CvDomesticAdvisor.py`）。
 - AI: 専門家の価値で、首都のバーの中身を見る（`AI_specialistValue`）。
 - 説明文: `TXT_KEY_TRAIT_GREAT_PEOPLE_POOL`
 - Python: `CvTraitInfo.getGreatPeoplePoolPercent()`、`CyCity.getGreatPeoplePoolProgress()`・`getGreatPeopleBarRate()`

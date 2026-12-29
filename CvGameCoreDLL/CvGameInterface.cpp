@@ -1215,6 +1215,7 @@ void CvGame::handleAction(int iAction)
 		s_ePickBuild = (BuildTypes)GC.getActionInfo(iAction).getMissionData();
 		setTurnPick(false);
 		gDLL->getInterfaceIFace()->setInterfaceMode(INTERFACEMODE_PYTHON_PICK_PLOT);
+		gDLL->getInterfaceIFace()->setDirty(ColoredPlots_DIRTY_BIT, true);	// the mode alone does not colour the plots
 	}
 	else if (GC.getActionInfo(iAction).getMissionType() != NO_MISSION)
 	{
