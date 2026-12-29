@@ -275,21 +275,21 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_DISABLE_TRAITS</Tag>
-		<English>[ICON_BULLET]Cannot be adopted with: </English>
-		<French>[ICON_BULLET]Cannot be adopted with: </French>
-		<German>[ICON_BULLET]Cannot be adopted with: </German>
-		<Italian>[ICON_BULLET]Cannot be adopted with: </Italian>
-		<Spanish>[ICON_BULLET]Cannot be adopted with: </Spanish>
-		<Japanese>[ICON_BULLET]&#27425;&#12398;&#24535;&#21521;&#12434;&#25345;&#12388;&#12392;&#25505;&#29992;&#12391;&#12365;&#12394;&#12356;: </Japanese>
+		<English>[ICON_BULLET]Cannot be adopted with:[SPACE]</English>
+		<French>[ICON_BULLET]Cannot be adopted with:[SPACE]</French>
+		<German>[ICON_BULLET]Cannot be adopted with:[SPACE]</German>
+		<Italian>[ICON_BULLET]Cannot be adopted with:[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Cannot be adopted with:[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#27425;&#12398;&#24535;&#21521;&#12434;&#25345;&#12388;&#12392;&#25505;&#29992;&#12391;&#12365;&#12394;&#12356;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_DISABLE_TRAITS</Tag>
-		<English>[ICON_BULLET]Does not exist (no research, trade or theft) with: </English>
-		<French>[ICON_BULLET]Does not exist (no research, trade or theft) with: </French>
-		<German>[ICON_BULLET]Does not exist (no research, trade or theft) with: </German>
-		<Italian>[ICON_BULLET]Does not exist (no research, trade or theft) with: </Italian>
-		<Spanish>[ICON_BULLET]Does not exist (no research, trade or theft) with: </Spanish>
-		<Japanese>[ICON_BULLET]&#27425;&#12398;&#24535;&#21521;&#12434;&#25345;&#12388;&#12392;&#23384;&#22312;&#12375;&#12394;&#12356;&#65288;&#30740;&#31350;&#12539;&#20132;&#25563;&#12539;&#31363;&#30423;&#12391;&#12365;&#12394;&#12356;&#65289;: </Japanese>
+		<English>[ICON_BULLET]Does not exist (no research, trade or theft) with:[SPACE]</English>
+		<French>[ICON_BULLET]Does not exist (no research, trade or theft) with:[SPACE]</French>
+		<German>[ICON_BULLET]Does not exist (no research, trade or theft) with:[SPACE]</German>
+		<Italian>[ICON_BULLET]Does not exist (no research, trade or theft) with:[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Does not exist (no research, trade or theft) with:[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#27425;&#12398;&#24535;&#21521;&#12434;&#25345;&#12388;&#12392;&#23384;&#22312;&#12375;&#12394;&#12356;&#65288;&#30740;&#31350;&#12539;&#20132;&#25563;&#12539;&#31363;&#30423;&#12391;&#12365;&#12394;&#12356;&#65289;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FINANCIAL_ADVISOR_INTEREST</Tag>
@@ -536,12 +536,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FREE_TRAITS</Tag>
-		<English>[ICON_BULLET]Gives trait: </English>
-		<French>[ICON_BULLET]Gives trait: </French>
-		<German>[ICON_BULLET]Gives trait: </German>
-		<Italian>[ICON_BULLET]Gives trait: </Italian>
-		<Spanish>[ICON_BULLET]Gives trait: </Spanish>
-		<Japanese>[ICON_BULLET]&#27425;&#12398;&#24535;&#21521;&#12434;&#24471;&#12427;: </Japanese>
+		<English>[ICON_BULLET]Gives trait:[SPACE]</English>
+		<French>[ICON_BULLET]Gives trait:[SPACE]</French>
+		<German>[ICON_BULLET]Gives trait:[SPACE]</German>
+		<Italian>[ICON_BULLET]Gives trait:[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Gives trait:[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#27425;&#12398;&#24535;&#21521;&#12434;&#24471;&#12427;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_HELP_PROD_CAPITAL_BUILDING</Tag>
@@ -1783,21 +1783,21 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_NO_TECH_TRAITS</Tag>
-		<English>[ICON_BULLET]No technology needed with: </English>
-		<French>[ICON_BULLET]No technology needed with: </French>
-		<German>[ICON_BULLET]No technology needed with: </German>
-		<Italian>[ICON_BULLET]No technology needed with: </Italian>
-		<Spanish>[ICON_BULLET]No technology needed with: </Spanish>
-		<Japanese>[ICON_BULLET]&#27425;&#12398;&#24535;&#21521;&#12434;&#25345;&#12388;&#12392;&#25216;&#34899;&#12394;&#12375;&#12391;&#25505;&#29992;&#12391;&#12365;&#12427;: </Japanese>
+		<English>[ICON_BULLET]No technology needed with:[SPACE]</English>
+		<French>[ICON_BULLET]No technology needed with:[SPACE]</French>
+		<German>[ICON_BULLET]No technology needed with:[SPACE]</German>
+		<Italian>[ICON_BULLET]No technology needed with:[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]No technology needed with:[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#27425;&#12398;&#24535;&#21521;&#12434;&#25345;&#12388;&#12392;&#25216;&#34899;&#12394;&#12375;&#12391;&#25505;&#29992;&#12391;&#12365;&#12427;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_NO_ANARCHY_TRAITS</Tag>
-		<English>[ICON_BULLET]No anarchy when changing to it with: </English>
-		<French>[ICON_BULLET]No anarchy when changing to it with: </French>
-		<German>[ICON_BULLET]No anarchy when changing to it with: </German>
-		<Italian>[ICON_BULLET]No anarchy when changing to it with: </Italian>
-		<Spanish>[ICON_BULLET]No anarchy when changing to it with: </Spanish>
-		<Japanese>[ICON_BULLET]&#27425;&#12398;&#24535;&#21521;&#12434;&#25345;&#12388;&#12392;&#28961;&#25919;&#24220;&#29366;&#24907;&#12395;&#12394;&#12425;&#12378;&#12395;&#22793;&#26356;&#12391;&#12365;&#12427;: </Japanese>
+		<English>[ICON_BULLET]No anarchy when changing to it with:[SPACE]</English>
+		<French>[ICON_BULLET]No anarchy when changing to it with:[SPACE]</French>
+		<German>[ICON_BULLET]No anarchy when changing to it with:[SPACE]</German>
+		<Italian>[ICON_BULLET]No anarchy when changing to it with:[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]No anarchy when changing to it with:[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#27425;&#12398;&#24535;&#21521;&#12434;&#25345;&#12388;&#12392;&#28961;&#25919;&#24220;&#29366;&#24907;&#12395;&#12394;&#12425;&#12378;&#12395;&#22793;&#26356;&#12391;&#12365;&#12427;:[SPACE]</Japanese>
 	</TEXT>
 	<!-- Unofficial 3.19 Patch (jdog5000): the keys of CIV4GameText_UnofficialPatch.xml and the key it uses without text -->
 	<TEXT>
@@ -3278,12 +3278,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILD_DISABLE_TRAITS</Tag>
-		<English>[ICON_BULLET]Cannot be built with: </English>
-		<French>[ICON_BULLET]Cannot be built with: </French>
-		<German>[ICON_BULLET]Cannot be built with: </German>
-		<Italian>[ICON_BULLET]Cannot be built with: </Italian>
-		<Spanish>[ICON_BULLET]Cannot be built with: </Spanish>
-		<Japanese>[ICON_BULLET]&#27425;&#12398;&#24535;&#21521;&#12434;&#25345;&#12388;&#12392;&#20316;&#12428;&#12394;&#12356;: </Japanese>
+		<English>[ICON_BULLET]Cannot be built with:[SPACE]</English>
+		<French>[ICON_BULLET]Cannot be built with:[SPACE]</French>
+		<German>[ICON_BULLET]Cannot be built with:[SPACE]</German>
+		<Italian>[ICON_BULLET]Cannot be built with:[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Cannot be built with:[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#27425;&#12398;&#24535;&#21521;&#12434;&#25345;&#12388;&#12392;&#20316;&#12428;&#12394;&#12356;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PLOT_IMP_TRANSFORM</Tag>
@@ -3395,12 +3395,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_BAR_ABSORBED_BONUSES</Tag>
-		<English>Absorbed resources: </English>
-		<French>Absorbed resources: </French>
-		<German>Absorbed resources: </German>
-		<Italian>Absorbed resources: </Italian>
-		<Spanish>Absorbed resources: </Spanish>
-		<Japanese>&#21560;&#21454;&#12375;&#12383;&#36039;&#28304;: </Japanese>
+		<English>Absorbed resources:[SPACE]</English>
+		<French>Absorbed resources:[SPACE]</French>
+		<German>Absorbed resources:[SPACE]</German>
+		<Italian>Absorbed resources:[SPACE]</Italian>
+		<Spanish>Absorbed resources:[SPACE]</Spanish>
+		<Japanese>&#21560;&#21454;&#12375;&#12383;&#36039;&#28304;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_IMPROVEMENT_TRANSFORM_REMOVED</Tag>
@@ -4601,11 +4601,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ERASE_RELIGION_SEPARATOR</Tag>
-		<English>, </English>
-		<French>, </French>
-		<German>, </German>
-		<Italian>, </Italian>
-		<Spanish>, </Spanish>
+		<English>,[SPACE]</English>
+		<French>,[SPACE]</French>
+		<German>,[SPACE]</German>
+		<Italian>,[SPACE]</Italian>
+		<Spanish>,[SPACE]</Spanish>
 		<Japanese>&#12289;</Japanese>
 	</TEXT>
 	<TEXT>
