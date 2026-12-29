@@ -1,5 +1,6 @@
 # The automated tests inside the game (added by Trait Workshop): an event manager that runs the cases of CvAutoTestCases.py, ends the
-# turns by itself, writes the results to a log, and then lets the AI play alone for some turns.
+# turns by itself, writes the results to a log, and then lets the AI play alone for some turns. The branch with the real civilizations
+# has the cases for them in a second file, CvAutoTestCivs.py.
 # Only in the mod that tools\make_autotest_mod.py makes, never in the released mod. Python 2.4, ASCII.
 #
 # A case is a function with yields that gets a Case (see below):
@@ -52,6 +53,19 @@ def findType(szType):
 	if eType < 0:
 		raise ValueError('there is no ' + szType)
 	return eType
+
+
+def findCases(names, aCases):
+	'The functions of the cases: names of a case or of a list of cases (CASES has all of them), or the functions themselves'
+	aFunctions = []
+	for case in aCases:
+		if isinstance(case, str):
+			case = names[case]
+		if isinstance(case, list):
+			aFunctions += case
+		else:
+			aFunctions.append(case)
+	return aFunctions
 
 
 def readFile(szPath):
@@ -324,7 +338,7 @@ class Runner:
 				yield iSlices
 		self.setSeed()
 		names = self.loadCases()
-		self.aQueue = [names[szName] for szName in CvAutoTestConfig.FIRST_CASES] or list(names['CASES'])
+		self.aQueue = findCases(names, CvAutoTestConfig.FIRST_CASES or ['CASES'])
 		if CvAutoTestConfig.AI_TURNS > 0:
 			self.aQueue.append(self.aiGame)
 		for iSlices in self.runCases():
@@ -335,9 +349,11 @@ class Runner:
 			yield iSlices
 
 	def loadCases(self):
-		'The names of CvAutoTestCases.py, read again every time'
+		'The names of CvAutoTestCases.py, and of CvAutoTestCivs.py when it is there, read again every time. The second file uses those of the first'
 		names = {'__name__': 'CvAutoTestCases'}
-		execfile(CvAutoTestConfig.CASES_PATH, names)
+		for szPath in CvAutoTestConfig.CASES_PATHS:
+			if os.path.isfile(szPath):
+				execfile(szPath, names)
 		return names
 
 	def keepBusy(self):
@@ -461,11 +477,8 @@ class Runner:
 		self.aResults = []
 
 		def run(*aCases):
-			'Runs these cases after the code: names of CvAutoTestCases.py, or functions of the request itself'
-			for case in aCases:
-				if isinstance(case, str):
-					case = names[case]
-				self.aQueue.append(case)
+			'Runs these cases after the code: names of cases or of lists of them, or functions of the request itself'
+			self.aQueue += findCases(names, aCases)
 
 		def seed(iSeed):
 			'Other random numbers for the cases of this request'

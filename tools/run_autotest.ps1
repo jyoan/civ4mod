@@ -7,8 +7,11 @@
 #
 # -Close closes the game at the end and puts the saves back. -Seed 2 (3, ...) gives the cases other random numbers than usual: for a new
 # case, or after a change of one, to see whether it passes by luck.
+# -Scenario ROUND starts the scenario another way (SCENARIOS of a file with the cases): for the cases made for it, and the game has to be
+# started for it. A run without -Scenario needs a new start after that too.
 # After the run the game stays open and takes requests, so a case can be corrected and tried again without a new start:
 #   ... -File tools\run_autotest.ps1 -Cases facing,storm    runs these cases of tools\autotest\CvAutoTestCases.py, read again from the file
+#   ... -File tools\run_autotest.ps1 -Cases CIVS            runs those of a list: the real civilizations (CvAutoTestCivs.py, only in civ-design)
 #   ... -File tools\run_autotest.ps1 -Cases all             runs all of them; with -AiTurns 30 the AI plays alone after them
 #   ... -File tools\run_autotest.ps1 -CodeFile some.py      runs Python code in the game (CvAutoTest.py, Runner.readRequest)
 #
@@ -22,7 +25,8 @@
 # and the start time of its process. Any other Civ4 stays open.
 # Exit codes: 0 = every case passed, 1 = a case failed, a crash, or no result in time, 2 = Civ4 is already running (nothing was started)
 
-param([int]$AiTurns = 30, [int]$Seconds = 900, [switch]$NoStart, [switch]$Close, [string]$Cases = '', [string]$CodeFile = '', [int]$Seed = 1)
+param([int]$AiTurns = 30, [int]$Seconds = 900, [switch]$NoStart, [switch]$Close, [string]$Cases = '', [string]$CodeFile = '', [int]$Seed = 1,
+	[string]$Scenario = '')
 
 $ErrorActionPreference = 'Stop'
 
@@ -195,6 +199,10 @@ elseif (-not $NoStart) {
 		Write-Output 'run_autotest: Civ4 is already running; nothing started. Ask the user to close it, or use -Cases when it is the game of the tests.'
 		exit 2
 	}
+	if ($Scenario -ne '') {
+		Write-Output 'run_autotest: another start of the scenario needs a new game; close this one first (-NoStart -Close).'
+		exit 2
+	}
 	$end = $started.AddSeconds($Seconds)
 	$answered = @((Read-Log) -match '  PRESS ').Count - 1
 	# The run of an earlier call can still go on
@@ -223,6 +231,9 @@ if (-not $NoStart -and -not $running) {
 	$options = @('--ai-turns', $AiTurns, '--seed', $Seed)
 	if ($names.Count -gt 0 -and -not ($names -contains 'all')) {
 		$options += @('--cases', ($names -join ','))
+	}
+	if ($Scenario -ne '') {
+		$options += @('--scenario', $Scenario)
 	}
 	& python -I (Join-Path $PSScriptRoot 'make_autotest_mod.py') $options
 	if ($LASTEXITCODE -ne 0) {
