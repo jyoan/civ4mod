@@ -1,21 +1,27 @@
-# Drawing the walls of the labyrinth as the Great Wall
+# Drawing the walls of the labyrinth and of the border as the Great Wall
 
-The walls raised by [`raiseLabyrinth`](trait-hooks.md) are shown as **orange lines** on the edges of the tiles. The mod also has a module, `Assets\Modules\EdgeWalls`, that draws them with **the art of the Great Wall** instead. The walls work the same either way (units at war with the owner cannot cross them).
+The walls of the labyrinth ([`raiseLabyrinth`](trait-hooks.md)) and those on the border ([`Borders/Wall`](trait-territory.md)) are shown with **the art of the Great Wall** or as **orange lines** on the edges of the tiles. The module `Assets\Modules\EdgeWalls` draws the art. The walls work the same either way (units at war with the owner cannot cross them).
 
-## Turning on the Great Wall
+`ModularLoading` in the `.ini` of the mod (`<mod name>.ini` in the folder of the mod) decides which one you see.
+
+| Mod | Comes with | The walls are |
+|---|---|---|
+| Trait Workshop: Civilizations | `1` | the Great Wall (the labyrinth of Minos and the wall of Hadrian) |
+| Trait Workshop | `0` | orange lines (no trait of this mod builds walls) |
+
+## Switching
 
 1. Close the game.
-2. Open the `.ini` of the mod (`<mod name>.ini` in the folder of the mod) and change `ModularLoading = 0` to `ModularLoading = 1`.
+2. Open the `.ini` of the mod and set `ModularLoading` to `1` for the Great Wall, or to `0` for the lines.
 3. Delete the cache of the game (the `*.dat` files in the `cache` folder of Beyond the Sword under `My Games`, as the README describes).
 4. Start the game and load the mod.
-
-To go back to the lines, set `0` and do the same steps.
 
 Note:
 
 - **Do not switch during a game.** The pictures add 63 resources, so a game saved before the switch cannot be loaded.
 - In multiplayer, all players need the same setting.
 - With `ModularLoading = 1`, all the other modules in `Assets\Modules` are read too.
+- With the Great Wall, the list of the resources in the WorldBuilder ends with the 63 resources of the art (the icon of a fort). On a map they are only a picture and stop nobody.
 
 ## Adding it to your own mod
 

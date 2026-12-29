@@ -27,7 +27,7 @@
 
 ## 迷宮の壁
 
-壁はタイルの辺に立ちます。`raiseLabyrinth`（[trait-hooks.md](trait-hooks.md)）の壁と同じく、タイルの持ち主と交戦中のチームのユニットを止めます。辺の線、または万里の長城の絵（[labyrinth-walls.md](labyrinth-walls.md)）で表示します。
+壁はタイルの辺に立ちます。`raiseLabyrinth`（[trait-hooks.md](trait-hooks.md)）の壁と同じく、タイルの持ち主と交戦中のチームのユニットを止めます。万里の長城の絵か、辺の線（[labyrinth-walls.md](labyrinth-walls.md)）で表示します。
 
 | 関数 | 働き |
 |---|---|

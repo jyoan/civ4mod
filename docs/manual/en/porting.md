@@ -196,7 +196,7 @@ A few lines of the mod are still inside other functions of `CvInfos.cpp`: the sp
 
 ## Art
 
-- `Assets\Modules\EdgeWalls` is optional: it draws the walls of the labyrinth as the Great Wall. See `labyrinth-walls.md`.
+- `Assets\Modules\EdgeWalls` is optional: it draws the walls of the labyrinth and of the border as the Great Wall. See `labyrinth-walls.md`.
 - `Buildings\CIV4PlotLSystem.xml` and `Art\CIV4ArtDefines_Unit.xml` hold the art of the improvements and units of the mod. Take them only for the content that you take.
 
 ## Building

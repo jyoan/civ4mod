@@ -49,7 +49,7 @@ XML を書いたことがなくても大丈夫です。この 2 つから始め�
 | 章 | 内容 |
 |---|---|
 | [misc.md](misc.md) | ゲームオプション、AI 観戦、ゲーム中の志向の付け外し、`GlobalDefinesAlt.xml` の値、AI の重み（`iAIWeight`）、BtS 本体の修正（Unofficial Patch を含む）、画面の表示の追加。 |
-| [labyrinth-walls.md](labyrinth-walls.md) | 迷宮の壁を万里の長城の絵にする（モジュール `EdgeWalls`）。 |
+| [labyrinth-walls.md](labyrinth-walls.md) | 迷宮と国境の壁を、万里の長城の絵か線で描く（モジュール `EdgeWalls`）。 |
 | [python-api.md](python-api.md) | フックから Mod の仕組みを動かす Python の関数: 志向、迷宮の壁、破門と十字軍、ユニットの貸与、態度、寝返るユニット、施設の変化。画面の説明文を読む関数。マルチプレイで呼んでよい場所。 |
 | [porting.md](porting.md) | この Mod の C++ をほかの DLL Mod に組み込む: Mod のファイル、BtS のファイルの変更、都市圏の半径と列挙型、セーブ、XML、Python、ビルド。 |
 
