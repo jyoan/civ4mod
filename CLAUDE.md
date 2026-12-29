@@ -18,7 +18,7 @@ Civilization IV: Beyond the Sword 日本語版（CyberFront 版）向けの Mod�
 | `build.bat` | ビルドと Mod フォルダへの配置の入口 |
 | `Trait_Workshop.ini` | Mod 設定（`ModularLoading = 0` など）。配置時に Mod フォルダへコピーされる |
 | `Assets/` | Mod 本体（XML・Python・ビルドした `CvGameCoreDLL.dll`） |
-| `tools/` | `check_refs.ps1`（名前の参照）・`check_hooks.py`（XML の Python の式と Actions。check_refs が実行する）・`make_actions_schema.py`（`tools\actions_schema.xml` の `Actions` の要素を、各スキーマに書き込む。`--check` で確認）・`check_xml.ps1`（XML の形式）・`launch.ps1`（Mod を指定して Civ4 を起動。起動中なら終了コード 2 で何もしない）・`make_plot_lsystem.ps1`（ユニークの施設の地面の飾りと、`plot_lsystem*.xml` の断片。build.bat が実行）・`make_edge_wall_nif.py`（辺の長城のモデル）・`make_wall_test_map.py`・`make_wrap_test_map.py`（長城・地図の端のつながりの検証用シナリオ）・`make_sample_mod.py`（マニュアルの入門の章の XML から、動かして確かめる Mod `Trait_Workshop_Samples` を作る。`docs/build-env.md`）・`crashdump.py`（強制終了のダンプを読む。`docs/build-env.md`）・`copy_unit_art.py`（ゲームのユニットの 3D を `Assets/Art/Units/` に複製し、テクスチャの別名化と部品の非表示） |
+| `tools/` | `check_refs.ps1`（名前の参照）・`check_hooks.py`（XML の Python の式と Actions。check_refs が実行する）・`make_actions_schema.py`（`tools\actions_schema.xml` の `Actions` の要素を、各スキーマに書き込む。`--check` で確認）・`check_xml.ps1`（XML の形式）・`launch.ps1`（Mod を指定して Civ4 を起動。起動中なら終了コード 2 で何もしない）・`make_plot_lsystem.ps1`（ユニークの施設の地面の飾りと、`plot_lsystem*.xml` の断片。build.bat が実行）・`make_edge_wall_nif.py`（辺の長城のモデル）・`make_wall_test_map.py`・`make_wrap_test_map.py`（長城・地図の端のつながりの検証用シナリオ）・`make_sample_mod.py`（マニュアルの入門の章の XML から、動かして確かめる Mod `Trait_Workshop_Samples` を作る。`docs/build-env.md`）・`run_autotest.ps1`（検証用シナリオを起動し、仕組みの値と動きをゲームの中で自動で確かめる。項目は `tools\autotest\CvAutoTestCases.py`。`docs/build-env.md` の「ゲーム内の自動テスト」）・`crashdump.py`（強制終了のダンプを読む。`docs/build-env.md`）・`copy_unit_art.py`（ゲームのユニットの 3D を `Assets/Art/Units/` に複製し、テクスチャの別名化と部品の非表示） |
 
 ## ビルド
 
@@ -32,7 +32,7 @@ build.bat en         英語版 DLL を CvGameCoreDLL\Release_en\ にビルド（
 
 - Claude のツールからはフルパスで実行する。Bash: `cmd //c 'C:\claudeCode\civ4mod\build.bat'`、PowerShell: `& 'C:\claudeCode\civ4mod\build.bat'`
 - 終了コード: `0` = 完了、`1` = ビルドまたは配置に失敗、`2` = ビルドは成功したが **Civ4 が起動中なので配置を飛ばした**
-- **Claude は Civ4 を終了させない**（強制終了になり、最後のオートセーブ以降の進行が失われる）。終了コード `2` のときは、ユーザーにゲームの終了を頼み、終了したと言われてから `build.bat deploy` を実行する
+- **Claude は Civ4 を終了させない**（強制終了になり、最後のオートセーブ以降の進行が失われる）。終了コード `2` のときは、ユーザーにゲームの終了を頼み、終了したと言われてから `build.bat deploy` を実行する。例外は `tools\run_autotest.ps1` が起動したテスト用のゲームだけで、テストのあと `-Close` で閉じてよい（2026-12-29 にユーザーが許可。スクリプトが、自分の起動したプロセスかどうかを見分ける）
 - XML / Python だけを変えたときも `build.bat` を実行する（DLL は 0 秒で終わり、配置だけが行われる）
 - 出力の `check_refs:` の行を見て、エラーが出ていたら直す（配置は続くので見落としやすい）
 - 元ソースは `/W3` で**警告 0 件**。警告が出たら自分の変更が原因

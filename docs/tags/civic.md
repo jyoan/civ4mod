@@ -283,14 +283,14 @@
 ### `ProjectInfo/bPrereqHolyCity`
 
 - ファイル: `CIV4ProjectInfo.xml`
-- 2026-12-25（ゲーム内は未確認）。どれかの宗教の聖都だけが作れる。ほかの都市の生産の一覧には出ない（`CvCity::canCreate`）。建設中に聖都でなくなると、キューから外れる。
+- 2026-12-25。どれかの宗教の聖都だけが作れる。ほかの都市の生産の一覧には出ない（`CvCity::canCreate`）。建設中に聖都でなくなると、キューから外れる。
 - 説明文 `TXT_KEY_PROJECT_REQUIRES_HOLY_CITY`（「宗教の聖都が必要」。ペディアと、満たしていない都市）。
 - Python: `CvProjectInfo.isPrereqHolyCity()`
 
 ### `ProjectInfo/iStockPerEra`
 
 - ファイル: `CIV4ProjectInfo.xml`
-- 2026-12-25（ゲーム内は未確認）。各プレイヤーが作れる回数が、時代ごとに N 回分ずつたまる。使わなかった分は持ち越す。0（省略時）なら制限なし。`iMaxGlobalInstances` と `iMaxTeamInstances` は -1 にする。
+- 2026-12-25。各プレイヤーが作れる回数が、時代ごとに N 回分ずつたまる。使わなかった分は持ち越す。0（省略時）なら制限なし。`iMaxGlobalInstances` と `iMaxTeamInstances` は -1 にする。
 - 残りの回数 = N ×（ゲームの開始時代から今の時代までの数）- 作った数（`CvPlayer::getProjectStock`）。開始時代の分も数えるので、古代から始めると、古典時代で 2 回分になる。前提技術や志向を得る前の時代の分もたまっている。
 - 残りがなければ、生産の一覧に出ない。残りの数まで、複数の都市で同時に作れる（作っている数はチームで数える `getProjectMaking`）。
 - 作った数 `CvPlayer::m_paiProjectsCreated`（`getProjectsCreated`）は、都市で完成させた数をプレイヤーごとに数える（`CvCity::popOrder`）。`RelocateDirection` のプロジェクトも数える。セーブに保存（`CvPlayer` のブロックの `uiFlag` 15。古いセーブは 0 から）。
@@ -301,7 +301,7 @@
 ### `ProjectInfo/iCostGrowthPercent`
 
 - ファイル: `CIV4ProjectInfo.xml`
-- 2026-12-25（ゲーム内は未確認）。そのプレイヤーが 1 回作るたびに、次のコストが `iCostGrowthPercent`% ずつ**複利**で増える（50 なら 200、300、450、675…）。ユニットの同じ名前のタグ（`docs/tags/unit.md`。諸子百家）と同じ計算。
+- 2026-12-25。そのプレイヤーが 1 回作るたびに、次のコストが `iCostGrowthPercent`% ずつ**複利**で増える（50 なら 200、300、450、675…）。ユニットの同じ名前のタグ（`docs/tags/unit.md`。諸子百家）と同じ計算。
 - 数えるのは `iStockPerEra` と同じ `getProjectsCreated`。計算は `CvPlayer::growProjectCost`（`getProductionNeeded(ProjectTypes)` から呼ぶ）。
 - 完成したときの余りの生産は、上がる前のコストで計算する（数えるのは余りの計算の後）。複数の都市で同時に作っていると、1 つ完成したときに、残りの都市のコストも上がる。
 - 説明文 `TXT_KEY_UNIT_COST_GROWTH`（ユニットと共通）。
@@ -332,7 +332,8 @@
 - 文化範囲は新しいタイルの周りで数えてから元のタイルの周りで外す（両方の範囲に入るタイルの持ち主が途中で変わらない）。
 - タイルの文化は動かさない。旧地のまわりの国境は、新しい文化範囲から外れたところだけ縮む。
 - 都市にいたチームのユニットは、グループのまま一緒に移る（積み荷も）。
-- 移れないユニット（内陸へ移ったときの船など）と他のチームのユニットは `verifyUnitValidPlot` が動かす。
+  - 船は、その船を作れる広さ（`iMinAreaSize`）の水域に移転先が面しているときだけ（2026-12-29。それまでは内陸の都市にも一緒に入り、出られなくなっていた）。
+- 移れないユニット（内陸へ移ったときの船など）と他のチームのユニットは `verifyUnitValidPlot` が動かす。船は積み荷ごと最寄りの海へ出る。
 - 都市の視界（属国の宗主国、諜報）は `CvPlot::updateSight` で新しいタイルへ移す。
 - 軍隊による幸福のユニット数は、移転先にいたユニットと移ってきたユニットで数え直す。
 - 働くタイルは選び直す（`AI_assignWorkingPlots`）。

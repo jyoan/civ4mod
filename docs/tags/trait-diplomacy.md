@@ -301,7 +301,7 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 ## `TraitInfo/SplitEmpire`（`bSameArea`・`bColonyArea`・`iRange`・`iMinCities`・`iMaxColonies`・`CivilizationTypes`）
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-25（ゲーム内は未確認）。植民地の分離（`CvPlayer::splitEmpire`）の条件を変える。コードは `CvSplitEmpire.cpp`。使う指導者（`civ-design`）: 周公旦。
+- 2026-12-25。植民地の分離（`CvPlayer::splitEmpire`）の条件を変える。コードは `CvSplitEmpire.cpp`。使う指導者（`civ-design`）: 周公旦。
 - BtS の条件: 首都と別の大陸（陸のタイルが斜めも含めてつながった範囲。`CvArea`）だけを、大陸ごとに分離する。都市が 2 つ以上あり、自分の植民地の首都がまだない大陸に限る。自分がだれかの属国のとき、「属国なし」のオプション、決議 `bNoNewVassals` では、志向があっても分離できない。
 - `bSameArea`: 首都以外の都市を 1 つ選んで分離できる。首都と同じ大陸でもよい。選んだ都市が新しい文明の首都になる。大陸ごとの分離も残る。
   - `iRange`（省略時 0）: 選んだ都市から N タイル以内の自分の都市も一緒に移る（`getSplitCities`）。首都と、選んだ都市までより首都までのほうが近いか同じ距離の都市は残る。海をまたいで数えるので、群島でも使える。0 なら 1 都市だけ。
@@ -326,7 +326,7 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 ## `TraitInfo/VassalLoyalty`（`bAllVassals`・`bNoIndependence`・`iAttitude`）
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-25（ゲーム内は未確認）。宗主国の志向。属国が自分から離れるのを抑える。コードは `CvSplitEmpire.cpp`。使う指導者（`civ-design`）: 周公旦。
+- 2026-12-25。宗主国の志向。属国が自分から離れるのを抑える。コードは `CvSplitEmpire.cpp`。使う指導者（`civ-design`）: 周公旦。
 - `bAllVassals`: 1 ならすべての属国（降伏・自発的・植民地）、0（省略時）なら自分から生まれた文明（植民地と `FoundingVassal/bVassalState` の諸侯。`CvTeam::isParent`）だけに効く。
 - `bNoIndependence`: 属国の側から属国の取引を解消できない（`CvDeal::isUncancelableVassalDeal`。人間の属国にも効く）。降伏した属国が領土と人口で条件を満たしても同じ。AI の属国は、資源の貢物の要求を断らない（`AI_considerOffer`）。
   - 取引の画面とスコアの説明に `TXT_KEY_MISC_VASSAL_NO_INDEPENDENCE` が出る（`setVassalRevoltHelp`）。
@@ -341,7 +341,7 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 ## `TraitInfo/MultipleMasters`（`iMaxMasters`・`TechType`・`iTradeCommercePercent`・`bNoUnhappiness`・`iHappiness`・`iHealth`・`iMaxBonusMasters`）
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-25（ゲーム内は未確認）。同時に複数の国の自発的な属国（`TRADE_VASSAL`）になれる。属国になる側の志向。コードは `CvMultipleMasters.cpp`。使う文明（`civ-design`）: 琉球。
+- 2026-12-25。同時に複数の国の自発的な属国（`TRADE_VASSAL`）になれる。属国になる側の志向。コードは `CvMultipleMasters.cpp`。使う文明（`civ-design`）: 琉球。
 - 人間が AI の属国になるには、`bHumanCanBeVassal` も要る。
 - `iMaxMasters`: 宗主国の数の上限。-1（省略時）は制限なし。複数の志向では、いちばん緩いもの。
 - `TechType`: 自分がこの技術を持てば、宗主国が封建制（`bVassalStateTrading`）を知らなくても属国になれる（`CvTeam::isVassalByOwnTech`）。省略すると BtS と同じ。属国なしのゲームオプションと、決議の法 `bNoNewVassals` には従う。
@@ -368,7 +368,7 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 ## `TraitInfo/Submission`（`bBeforeWar`・`iPowerModifier`）
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-25（ゲーム内は未確認）。AI の降伏の条件（`CvTeamAI::AI_surrenderTrade`）を変える。コードは `CvWarDiplomacy.cpp`。使う指導者（`civ-design`）: チンギス・ハーン。
+- 2026-12-25。AI の降伏の条件（`CvTeamAI::AI_surrenderTrade`）を変える。コードは `CvWarDiplomacy.cpp`。使う指導者（`civ-design`）: チンギス・ハーン。
 - BtS の条件: 降伏（`TRADE_SURRENDER`）は戦争中だけで、封建制度（`bVassalStateTrading`）が要る。戦争の成果も見る。平和なときの属国化（`TRADE_VASSAL`）は、相手の態度で決まる。
 - `bBeforeWar`: 平和なときも、外交の取引に「降伏」が出る（`CvPlayer::canTradeItem`・`buildTradeTable`・`updateTradeList`）。
   - 相手の態度と「最大の敵」かどうかは見ない。戦争と同じ目安で、自分の軍事力 × 1.4 が全文明の平均以下、かつ、相手の軍事力の 3 分の 2 以下なら応じる（指導者の `iVassalPowerModifier` で変わる）。

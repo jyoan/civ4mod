@@ -138,7 +138,7 @@
 ## `TraitInfo/Conquest/bLearnFromVassals`、`bStackUniques`
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-25（ゲーム内は未確認）。どちらも `bLearnUniqueUnits`・`bLearnUniqueBuildings` に足して使う（単独では何も起きない）。
+- 2026-12-25。どちらも `bLearnUniqueUnits`・`bLearnUniqueBuildings` に足して使う（単独では何も起きない）。
 - `bLearnFromVassals`: ほかのチームが属国になった時点で（降伏・平和的な属国化・自分が独立させた植民地。`CvTeam::setVassal` → `CvTeam::teachVassalUniques`）、そのチームの文明の固有を征服と同じように学ぶ（`CvPlayer::learnConquestUniques`）。属国が離れても失わない。
 - `bStackUniques`: 固有を並べて使う。
   - 自国の固有がある種類と、すでに学んだ種類では、新しく学んだ固有を、置き換えずに追加する（`CvPlayer::m_aiStackedUnits`・`m_aiStackedBuildings`。`CvPlayer` のブロックの `uiFlag` 14）。固有のない種類で最初に学んだものは、これまでどおり普通のものと替わる（建て替えも同じ）。
@@ -156,7 +156,7 @@
 ## `TraitInfo/Conquest/Knowledge`（`bTech`・`bTechFromBarbarians`・`iResearchPerPopulation`・`iResearchBuildingCostPercent`・`iResearchCulturePercent`）
 
 - ファイル: `CIV4TraitInfos.xml`（`Conquest` の最後）
-- 2026-12-25（ゲーム内は未確認）。コードは `CvConquestKnowledge.cpp`。使う文明: アッシリア（`civ-design`）。
+- 2026-12-25。コードは `CvConquestKnowledge.cpp`。使う文明: アッシリア（`civ-design`）。
 - 都市を征服すると、都市を失った文明の技術を 1 つ得る。得られる技術がなければ、研究を得る。どちらも、都市につき 1 回。
 - 1 回の判定: 征服の前に、その都市を一度も持ったことがない（BtS の `CvCity::isEverOwned`。新しい保存データはない）。自分が建てた都市や、一度征服した都市を取り返しても、何も得ない。取引・文化による寝返りで先に手に入れた都市も、持ったことがある扱い。
 - `bTech`（省略時 1）: 相手のチームが知っていて、自分が今すぐ研究できる技術（`CvPlayer::canResearch`。何度も研究できる技術を除く）から 1 つ。人間は 2 つ以上あれば画面で選ぶ。AI は残りの研究が一番多いもの。
@@ -178,7 +178,7 @@
 ## `TraitInfo/Siege`（`iMaxGap`・`iFoodPercent`・`iSurrenderTurns`・`iGarrisonDamage`・`iGarrisonDamageLimit`）
 
 - ファイル: `CIV4TraitInfos.xml`（`Borders` の後）
-- 2026-12-25（ゲーム内は未確認）。コードは `CvSiege.cpp`。使う指導者: アッシュールバニパル（`civ-design`）。
+- 2026-12-25。コードは `CvSiege.cpp`。使う指導者: アッシュールバニパル（`civ-design`）。
 - 包囲の条件: 敵の都市の周囲 8 タイルで、ふさがれていないタイルが続けて `iMaxGap` 以下で、志向を持つプレイヤーの陸の戦闘ユニット（`CvUnit::canOccupyLand`）が 1 体以上そこにいる。平地の内陸の都市なら、省略時の 1 で最少 4 タイル。
 - ふさがれたタイル（`CvCity::getSiegeClosedPlots`）:
   - 都市の持ち主と交戦中のユニットがいる（どの文明でもよい。海のタイルは船）。守れないユニット・姿の見えないユニットは数えない（`CvUnit::canSiege`）。

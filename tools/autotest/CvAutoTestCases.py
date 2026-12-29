@@ -1,0 +1,1691 @@
+# The cases of the automated tests (added by Trait Workshop), for the scenario Claude_Test_V3 (tools\make_v3_test_map.py). What the
+# values should be is in docs/test-data.md, under the name of the trait or the civic, and for the steps under "Claude_Test_V3"; how a case
+# is written is in docs/build-env.md and CvAutoTest.py. Python 2.4, ASCII.
+#
+# Every case compares the values before and after the change it tests, or with and without the tag, so that a value that is always
+# the same does not pass.
+
+import re
+from CvPythonExtensions import *
+from CvAutoTest import findType, RELOAD, RESTART
+
+gc = CyGlobalContext()
+
+# The players of the scenario
+HUMAN = 0		# the test AI civilization of Tokugawa, with the capital at (5, 7)
+INDIA = 1		# LEADER_TEST_NORMAL: likes and dislikes, TRAIT_TEST_TECH_SECRET
+MANSA = 2		# the test AI civilization of Mansa Musa, who knows Compass
+
+
+def countImprovements(iPlayer, szImprovement):
+	'The plots of the improvement in the city radius of the capital of the player'
+	eImprovement = findType(szImprovement)
+	pCity = gc.getPlayer(iPlayer).getCapitalCity()
+	iCount = 0
+	for iI in range(gc.getNUM_CITY_PLOTS()):
+		pPlot = pCity.getCityIndexPlot(iI)
+		if pPlot and not pPlot.isNone() and pPlot.getImprovementType() == eImprovement:
+			iCount += 1
+	return iCount
+
+
+def findUnit(iPlayer, szUnitClass):
+	'The first unit of the class of the player'
+	eClass = findType(szUnitClass)
+	(pUnit, iIter) = gc.getPlayer(iPlayer).firstUnit(False)
+	while pUnit:
+		if pUnit.getUnitClassType() == eClass:
+			return pUnit
+		(pUnit, iIter) = gc.getPlayer(iPlayer).nextUnit(iIter, False)
+	raise ValueError('player %d has no %s' % (iPlayer, szUnitClass))
+
+
+def scenario(t):
+	'The start of the scenario: without it the numbers of the other cases mean nothing'
+	t.check('the human is player', gc.getGame().getActivePlayer(), HUMAN)
+	pCity = gc.getPlayer(HUMAN).getCapitalCity()
+	t.check('the capital stands at', (pCity.getX(), pCity.getY()), (5, 7))
+	t.check('farms', countImprovements(HUMAN, 'IMPROVEMENT_FARM'), 3)
+	t.check('mines', countImprovements(HUMAN, 'IMPROVEMENT_MINE'), 2)
+	t.check('leader of player 1', gc.getLeaderHeadInfo(gc.getPlayer(INDIA).getLeaderType()).getType(), 'LEADER_TEST_NORMAL')
+	yield 0
+
+
+def attitude(t):
+	'Step 1: the likes and dislikes of India (confirmed by hand on 2026-12-26: shows that the runner reads the right values)'
+	szText = CyGameTextMgr().getAttitudeString(INDIA, HUMAN)
+	for szLine in szText.split(u'\n'):
+		if szLine != u'':
+			t.note(szLine)
+	aiValues = [int(szValue) for szValue in re.findall(u'([+-][0-9]+)[:\uff1a]', szText)]
+	for szWhat, iValue in (('disliked civic', -3), ('disliked religion', -4), ('disliked resource', -5), ('liked resource', 6)):
+		t.check('%s %+d' % (szWhat, iValue), iValue in aiValues, True)
+	yield 0
+
+
+def rivalTechCosts(t):
+	'Step 2: Compass and Animal Husbandry cost more until India has them (RivalTechCosts)'
+	pTeam = gc.getTeam(gc.getPlayer(HUMAN).getTeam())
+	pHolder = gc.getTeam(gc.getPlayer(INDIA).getTeam())
+	for szTech, iModifier in (('TECH_COMPASS', 150), ('TECH_ANIMAL_HUSBANDRY', 40), ('TECH_POTTERY', 0)):
+		eTech = findType(szTech)
+		iSecret = pTeam.getResearchCost(eTech)
+		pHolder.setHasTech(eTech, True, INDIA, False, False)
+		iOpen = pTeam.getResearchCost(eTech)
+		pHolder.setHasTech(eTech, False, INDIA, False, False)
+		t.check('%s, normally %d, +%d%%' % (szTech, iOpen, iModifier), iSecret, iOpen * (100 + iModifier) / 100)
+		t.check('%s after India has lost it again' % szTech, pTeam.getResearchCost(eTech), iSecret)
+	yield 0
+
+
+def ignoreTechPrereqs(t):
+	'Step 5: Compass and Philosophy without the technologies before them (IgnoreTechPrereqs/Techs)'
+	pPlayer = gc.getPlayer(HUMAN)
+	for szTech in ('TECH_COMPASS', 'TECH_PHILOSOPHY'):
+		t.check('%s before the civic' % szTech, pPlayer.canResearch(findType(szTech), False), False)
+	t.adopt(HUMAN, 'CIVIC_TEST_TECH_SECRET')
+	for szTech in ('TECH_COMPASS', 'TECH_PHILOSOPHY'):
+		t.check('%s with the civic' % szTech, pPlayer.canResearch(findType(szTech), False), True)
+		t.check('%s in a trade' % szTech, pPlayer.canResearch(findType(szTech), True), True)
+	t.check('TECH_MACHINERY, which is not in the list', pPlayer.canResearch(findType('TECH_MACHINERY'), False), False)
+	yield 1
+	t.check('TECH_COMPASS a turn later', pPlayer.canResearch(findType('TECH_COMPASS'), False), True)
+
+
+def nonMilitaryProduction(t):
+	'Step 4: +44% for the units that are not military (iNonMilitaryProductionModifier)'
+	pCity = gc.getPlayer(HUMAN).getCapitalCity()
+	aUnits = [('UNIT_WORKER', 44), ('UNIT_SETTLER', 44), ('UNIT_SPY', 44), ('UNIT_JEWISH_MISSIONARY', 44),
+		('UNIT_WARRIOR', 0), ('UNIT_SCOUT', 0), ('UNIT_WORKBOAT', 0)]
+	aiBefore = [pCity.getUnitProductionModifier(findType(szUnit)) for szUnit, iChange in aUnits]
+	t.adopt(HUMAN, 'CIVIC_TEST_CIVILIAN')
+	for iI in range(len(aUnits)):
+		szUnit, iChange = aUnits[iI]
+		t.check('%s, %d before' % (szUnit, aiBefore[iI]), pCity.getUnitProductionModifier(findType(szUnit)) - aiBefore[iI], iChange)
+	yield 0
+
+
+def improvementSpecialists(t):
+	'Step 4: a free specialist for 3 farms and one for 2 mines (ImprovementSpecialistThresholds)'
+	pCity = gc.getPlayer(HUMAN).getCapitalCity()
+	iBefore = pCity.totalFreeSpecialists()
+	t.adopt(HUMAN, 'CIVIC_TEST_CIVILIAN')
+	t.check('free specialists more than the %d before' % iBefore, pCity.totalFreeSpecialists() - iBefore, 2)
+	pFarm = CyMap().plot(5, 8)
+	pFarm.setImprovementType(-1)
+	t.check('with 2 farms and 2 mines', pCity.totalFreeSpecialists() - iBefore, 1)
+	pFarm.setImprovementType(findType('IMPROVEMENT_FARM'))
+	t.check('with the third farm again', pCity.totalFreeSpecialists() - iBefore, 2)
+	yield 0
+
+
+def settledScientist(t):
+	'Step 4: a settled great scientist gives 5 points (confirmed by hand on 2026-12-26)'
+	pCity = gc.getPlayer(HUMAN).getCapitalCity()
+	eGreatScientist = findType('SPECIALIST_GREAT_SCIENTIST')
+	iBefore = pCity.getBaseGreatPeopleRate()
+	pCity.changeFreeSpecialistCount(eGreatScientist, 1)
+	t.check('without the civic, points more than the %d before' % iBefore, pCity.getBaseGreatPeopleRate() - iBefore, 0)
+	pCity.changeFreeSpecialistCount(eGreatScientist, -1)
+	t.adopt(HUMAN, 'CIVIC_TEST_CIVILIAN')
+	yield 0
+	# At once, before the citizens change their work
+	iBefore = pCity.getBaseGreatPeopleRate()
+	pCity.changeFreeSpecialistCount(eGreatScientist, 1)
+	t.check('with the civic, points more than the %d before' % iBefore, pCity.getBaseGreatPeopleRate() - iBefore, 5)
+	pCity.changeFreeSpecialistCount(eGreatScientist, -1)
+	t.check('points without the great scientist', pCity.getBaseGreatPeopleRate(), iBefore)
+	# The unit of the scenario, by its mission
+	pUnit = findUnit(HUMAN, 'UNITCLASS_SCIENTIST')
+	pUnit.getGroup().pushMission(MissionTypes.MISSION_JOIN, eGreatScientist, 0, 0, False, True, MissionAITypes.NO_MISSIONAI, pUnit.plot(), pUnit)
+	yield 0
+	yield 0
+	t.check('great scientists in the city after the mission', pCity.getFreeSpecialistCount(eGreatScientist), 1)
+
+
+def improvementWeight(t):
+	'Step 8: the automated worker builds the improvement for its iAIWeight, but not on the plains, where its Action has a bad iAIValue'
+	eImprovement = findType('IMPROVEMENT_TEST_EVENTS')
+	t.adopt(HUMAN, 'CIVIC_TEST_EVENTS')
+	findUnit(HUMAN, 'UNITCLASS_WORKER').getGroup().setAutomateType(AutomateTypes.AUTOMATE_BUILD)
+	iTurns = 0
+	while iTurns < 15 and len([1 for eThis, iX, iY in t.aBuilt if eThis == eImprovement]) < 3:
+		yield 1
+		iTurns += 1
+	aTerrains = []
+	for eThis, iX, iY in t.aBuilt:
+		szTerrain = gc.getTerrainInfo(CyMap().plot(iX, iY).getTerrainType()).getType()
+		t.note('%s at (%d, %d), %s' % (gc.getImprovementInfo(eThis).getType(), iX, iY, szTerrain))
+		if eThis == eImprovement:
+			aTerrains.append(szTerrain)
+	t.check('built within %d turns' % iTurns, len(aTerrains) > 0, True)
+	t.check('built on the plains', aTerrains.count('TERRAIN_PLAINS'), 0)
+
+
+def teamOf(iPlayer):
+	return gc.getTeam(gc.getPlayer(iPlayer).getTeam())
+
+
+def giveTrait(iPlayer, szTrait):
+	'The trait alone, without the other values of its civic'
+	gc.getPlayer(iPlayer).changeFreeTraitCount(findType(szTrait), 1)
+
+
+def hasTrait(iPlayer, szTrait):
+	return gc.getPlayer(iPlayer).hasTrait(findType(szTrait))
+
+
+def giveTech(iPlayer, szTech):
+	teamOf(iPlayer).setHasTech(findType(szTech), True, iPlayer, False, False)
+
+
+def hasTech(iPlayer, szTech):
+	return teamOf(iPlayer).isHasTech(findType(szTech))
+
+
+def addUnit(iPlayer, szUnit, iX, iY):
+	return gc.getPlayer(iPlayer).initUnit(findType(szUnit), iX, iY, UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+
+
+# The constants that TRAIT_TEST_RULE_CHANGES changes: normally, and with the trait
+RULES = (('CITY_HEAL_RATE', 20, 50), ('FRIENDLY_HEAL_RATE', 15, 30), ('NEUTRAL_HEAL_RATE', 10, 20), ('ENEMY_HEAL_RATE', 5, 20),
+	('MAX_FORTIFY_TURNS', 5, 8), ('FORTIFY_MODIFIER_PER_TURN', 5, 10), ('RIVER_ATTACK_MODIFIER', -25, 0),
+	('AMPHIB_ATTACK_MODIFIER', -50, 0), ('MAX_WITHDRAWAL_PROBABILITY', 90, 100), ('MAX_EXPERIENCE_PER_COMBAT', 10, 20),
+	('WARLORD_EXTRA_EXPERIENCE_PER_UNIT_PERCENT', 0, 10), ('SHIP_BLOCKADE_RANGE', 3, 5), ('MAX_CITY_DEFENSE_DAMAGE', 100, 50),
+	('CITY_DEFENSE_DAMAGE_HEAL_RATE', 5, 10), ('GREAT_PEOPLE_THRESHOLD_INCREASE', 50, 25), ('GREAT_GENERALS_THRESHOLD', 30, 20),
+	('GREAT_GENERALS_THRESHOLD_INCREASE', 50, 25), ('GOLDEN_AGE_UNITS_MULTIPLIER', 1, 0), ('FOOD_CONSUMPTION_PER_POPULATION', 2, 1),
+	('CITY_GROWTH_MULTIPLIER', 2, 1), ('HURRY_POP_ANGER', 1, 0), ('HURRY_ANGER_DIVISOR', 10, 5), ('MAXED_BUILDING_GOLD_PERCENT', 100, 200),
+	('UNIT_UPGRADE_COST_PER_PRODUCTION', 3, 2), ('OVERSEAS_TRADE_MODIFIER', 100, 200), ('TECH_COST_KNOWN_PREREQ_MODIFIER', 20, 40),
+	('MIN_REVOLUTION_TURNS', 5, 1), ('MIN_CONVERSION_TURNS', 5, 1), ('VASSAL_HAPPINESS', 1, 2),
+	('ESPIONAGE_EACH_TURN_UNIT_COST_DECREASE', 10, 15))
+
+
+def ruleChanges(t):
+	'RuleChanges: constants of GlobalDefines.xml with other values for one player, and some of what they do'
+	pPlayer = gc.getPlayer(HUMAN)
+	pCity = pPlayer.getCapitalCity()
+	pWarrior = findUnit(HUMAN, 'UNITCLASS_WARRIOR')
+	def values():
+		return (pCity.foodConsumption(False, 0), pCity.growthThreshold(), pCity.flatHurryAngerLength(), pWarrior.upgradePrice(findType('UNIT_AXEMAN')))
+	aiBefore = [pPlayer.getRuleValue(szRule) for szRule, iNormal, iChanged in RULES]
+	tBefore = values()
+	t.adopt(HUMAN, 'CIVIC_TEST_RULE_CHANGES')
+	for iI in range(len(RULES)):
+		szRule, iNormal, iChanged = RULES[iI]
+		t.check('%s before and now' % szRule, (aiBefore[iI], pPlayer.getRuleValue(szRule)), (iNormal, iChanged))
+	t.check('CITY_HEAL_RATE of India', gc.getPlayer(INDIA).getRuleValue('CITY_HEAL_RATE'), 20)
+	tAfter = values()
+	t.check('eaten food, food for growth, turns of the anger, price of an upgrade: more than before',
+		[tAfter[iI] - tBefore[iI] for iI in range(4)], [-5, -5, -5, -20])
+	aUnits = [addUnit(HUMAN, 'UNIT_WARRIOR', iX, iY) for iX, iY in ((5, 7), (3, 8), (9, 1))]
+	t.check('owners of the plots', [pUnit.plot().getOwner() for pUnit in aUnits], [HUMAN, HUMAN, -1])
+	for pUnit in aUnits + [pWarrior]:
+		pUnit.getGroup().setActivityType(ActivityTypes.ACTIVITY_SLEEP)
+	for pUnit in aUnits:
+		pUnit.setDamage(90, -1)
+	yield 1
+	t.check('damage after a turn in the city, in the land of the player and outside', [pUnit.getDamage() for pUnit in aUnits], [40, 60, 70])
+	t.check('fortified for a turn', (pWarrior.getFortifyTurns(), pWarrior.fortifyModifier()), (1, 10))
+	yield 8
+	t.check('fortified for 9 turns', (pWarrior.getFortifyTurns(), pWarrior.fortifyModifier()), (8, 80))
+
+
+def isFoodProduction(pCity, szType):
+	eType = findType(szType)
+	if szType.startswith('UNIT_'):
+		return pCity.isUnitFoodProduction(eType)
+	if szType.startswith('BUILDING_'):
+		return pCity.isBuildingFoodProduction(eType)
+	return pCity.isProjectFoodProduction(eType)
+
+
+def foodProduction(t):
+	'FoodProduction: the surplus food goes into the production of units, wonders and projects, or only of buildings'
+	pCity = gc.getPlayer(HUMAN).getCapitalCity()
+	eWonder = findType('BUILDING_STONEHENGE')
+	aTypes = ['UNIT_WARRIOR', 'UNIT_JEWISH_MISSIONARY', 'BUILDING_STONEHENGE', 'BUILDING_HEROIC_EPIC', 'PROJECT_MANHATTAN_PROJECT', 'BUILDING_BARRACKS']
+	aExpected = ((None, [False] * 6), ('CIVIC_TEST_FOOD_PRODUCTION', [True, True, True, True, True, False]),
+		('CIVIC_TEST_FOOD_BUILDINGS', [False, False, True, True, False, True]))
+	for szCivic, abFood in aExpected:
+		if szCivic is not None:
+			t.adopt(HUMAN, szCivic)
+		for iI in range(len(aTypes)):
+			t.check('%s: %s' % (szCivic, aTypes[iI]), isFoodProduction(pCity, aTypes[iI]), abFood[iI])
+	t.adopt(HUMAN, 'CIVIC_TEST_FOOD_PRODUCTION')
+	pCity.clearOrderQueue()
+	pCity.pushOrder(OrderTypes.ORDER_CONSTRUCT, eWonder, -1, False, False, True, True)
+	yield 0
+	iSurplus = pCity.getYieldRate(YieldTypes.YIELD_FOOD) - pCity.foodConsumption(False, 0)
+	iProduction = pCity.getCurrentProductionDifference(True, False)
+	t.check('the city has surplus food (%d)' % iSurplus, iSurplus > 0, True)
+	t.check('production of the wonder, with the food', pCity.getCurrentProductionDifference(False, False), iProduction + iSurplus)
+	t.check('the food of the city does not change', pCity.foodDifference(True), 0)
+	pCity.setFood(7)
+	(iFood, iDone) = (pCity.getFood(), pCity.getBuildingProduction(eWonder))
+	yield 1
+	t.check('production of the wonder a turn later', pCity.getBuildingProduction(eWonder) - iDone, iProduction + iSurplus)
+	t.check('stored food a turn later', pCity.getFood(), iFood)
+	pCity.clearOrderQueue()
+	pCity.pushOrder(OrderTypes.ORDER_CONSTRUCT, findType('BUILDING_BARRACKS'), -1, False, False, True, True)
+	yield 0
+	t.check('barracks: production without the food', pCity.getCurrentProductionDifference(False, False), pCity.getCurrentProductionDifference(True, False))
+	t.check('barracks: the city grows', pCity.foodDifference(True) > 0, True)
+
+
+def techShare(t):
+	'TechShare/iTeams 2: the technologies that two known civilizations have, at once and later; they stay without the trait'
+	for iPlayer, szTech in ((INDIA, 'TECH_FISHING'), (MANSA, 'TECH_FISHING'), (INDIA, 'TECH_ARCHERY')):
+		giveTech(iPlayer, szTech)
+	t.check('Fishing, which both have, without the civic', hasTech(HUMAN, 'TECH_FISHING'), False)
+	t.adopt(HUMAN, 'CIVIC_TEST_TECH_SHARE')
+	t.check('Fishing with the civic', hasTech(HUMAN, 'TECH_FISHING'), True)
+	t.check('Archery, which only India has', hasTech(HUMAN, 'TECH_ARCHERY'), False)
+	t.check('Compass, which only Mansa has', hasTech(HUMAN, 'TECH_COMPASS'), False)
+	giveTech(MANSA, 'TECH_ARCHERY')
+	t.check('Archery when both have it', hasTech(HUMAN, 'TECH_ARCHERY'), True)
+	t.restore()
+	giveTech(INDIA, 'TECH_POTTERY')
+	giveTech(MANSA, 'TECH_POTTERY')
+	t.check('Fishing without the civic again', hasTech(HUMAN, 'TECH_FISHING'), True)
+	t.check('Pottery, which both have, without the civic', hasTech(HUMAN, 'TECH_POTTERY'), False)
+	yield 0
+
+
+def techShareFriends(t):
+	'TechShare with AttitudeThreshold and iMaxPerTurn: one technology a turn, the cheapest that a friendly civilization has'
+	aTechs = ['TECH_FISHING', 'TECH_ARCHERY', 'TECH_POTTERY', 'TECH_COMPASS']		# 40, 60, 80, 400
+	pPlayer = gc.getPlayer(HUMAN)
+	pPlayer.pushResearch(findType('TECH_ANIMAL_HUSBANDRY'), True)		# its own research takes long enough
+	giveTech(MANSA, 'TECH_ARCHERY')
+	giveTech(MANSA, 'TECH_FISHING')
+	giveTech(INDIA, 'TECH_POTTERY')
+	gc.getPlayer(MANSA).AI_setAttitudeExtra(HUMAN, 10)
+	gc.getPlayer(INDIA).AI_setAttitudeExtra(HUMAN, -20)
+	t.check('India is worse than cautious, Mansa is not', [gc.getPlayer(iPlayer).AI_getAttitude(HUMAN) >= AttitudeTypes.ATTITUDE_CAUTIOUS for iPlayer in (INDIA, MANSA)], [False, True])
+	yield 1
+	t.check('%s a turn later without the civic' % aTechs, [hasTech(HUMAN, szTech) for szTech in aTechs], [False, False, False, False])
+	t.adopt(HUMAN, 'CIVIC_TEST_TECH_SHARE_FRIENDS')
+	t.check('at once with the civic', [hasTech(HUMAN, szTech) for szTech in aTechs], [False, False, False, False])
+	yield 1
+	t.check('a turn later', [hasTech(HUMAN, szTech) for szTech in aTechs], [True, False, False, False])
+	yield 1
+	t.check('two turns later', [hasTech(HUMAN, szTech) for szTech in aTechs], [True, True, False, False])
+	gc.getPlayer(INDIA).AI_setAttitudeExtra(HUMAN, 30)
+	yield 1
+	t.check('a turn after India has become a friend', [hasTech(HUMAN, szTech) for szTech in aTechs], [True, True, True, False])
+
+
+def moveCapital(pCity):
+	'The palace goes to the city'
+	pOld = gc.getPlayer(pCity.getOwner()).getCapitalCity()
+	pCity.setNumRealBuilding(findType('BUILDING_PALACE'), 1)
+	pOld.setNumRealBuilding(findType('BUILDING_PALACE'), 0)
+
+
+def waterValues(pCity):
+	'The plots with fresh water in and around the city, its happiness and its health'
+	iPlots = 0
+	for iX in range(pCity.getX() - 1, pCity.getX() + 2):
+		for iY in range(pCity.getY() - 1, pCity.getY() + 2):
+			if CyMap().plot(iX, iY).isFreshWater():
+				iPlots += 1
+	return (iPlots, pCity.happyLevel(), pCity.goodHealth())
+
+
+def freshWater(t):
+	'bFreshWater and bAddsFreshWater of the CityEffects: the capital has fresh water, a city with 3 citizens gives it to the plots around it'
+	pPlayer = gc.getPlayer(HUMAN)
+	t.check('the trait without the civic', hasTrait(HUMAN, 'TRAIT_TEST_FRESH_WATER'), False)
+	t.adopt(HUMAN, 'CIVIC_TEST_FRESH_WATER')
+	t.check('the trait with the civic', hasTrait(HUMAN, 'TRAIT_TEST_FRESH_WATER'), True)
+	t.restore()
+	t.check('the trait without the civic again', hasTrait(HUMAN, 'TRAIT_TEST_FRESH_WATER'), False)
+	pCapital = pPlayer.getCapitalCity()
+	pCity = pPlayer.initCity(9, 3)
+	pFarm = CyMap().plot(10, 3)		# grassland
+	eFarm = findType('BUILD_FARM')
+	pCapital.setPopulation(2)
+	tCapital = waterValues(pCapital)
+	tCity = waterValues(pCity)
+	t.check('plots with fresh water before', (tCapital[0], tCity[0]), (0, 0))
+	t.check('a farm beside the city before', pFarm.canBuild(eFarm, HUMAN, False), False)
+	giveTrait(HUMAN, 'TRAIT_TEST_FRESH_WATER')		# the trait alone: another civic of religion changes the happiness too
+	t.check('the capital with 2 citizens', waterValues(pCapital), (1, tCapital[1] + 2, tCapital[2] + 2))
+	t.check('another city with 1 citizen', waterValues(pCity), (0, tCity[1], tCity[2]))
+	pCity.setPopulation(3)
+	t.check('another city with 3 citizens', waterValues(pCity), (9, tCity[1] + 2, tCity[2] + 2))
+	t.check('a farm beside the city', pFarm.canBuild(eFarm, HUMAN, False), True)
+	pCapital.setPopulation(3)
+	t.check('the capital with 3 citizens', waterValues(pCapital), (9, tCapital[1] + 2, tCapital[2] + 2))
+	(iX, iY) = (pCity.getX(), pCity.getY())
+	yield RELOAD
+	pPlayer = gc.getPlayer(HUMAN)
+	pCapital = pPlayer.getCapitalCity()
+	pCity = CyMap().plot(iX, iY).getPlotCity()
+	t.check('after a load', (waterValues(pCapital)[0], waterValues(pCity)[0]), (9, 9))
+	pCity.setPopulation(2)
+	t.check('another city with 2 citizens', waterValues(pCity)[0], 0)
+	pCapital.setPopulation(2)
+	t.check('the capital with 2 citizens again', waterValues(pCapital)[0], 1)
+	moveCapital(pCity)
+	t.check('the capital has moved to the other city: fresh water in the old one and in the new one', (waterValues(pCapital)[0], waterValues(pCity)[0]), (0, 1))
+	pCity.setPopulation(3)
+	pCity.kill()
+	t.check('fresh water where the city was', CyMap().plot(iX, iY).isFreshWater(), False)
+	pPlayer.changeFreeTraitCount(findType('TRAIT_TEST_FRESH_WATER'), -1)
+	t.check('the capital without the trait', waterValues(pCapital)[0], 0)
+
+
+def workedPlots(pCity):
+	'(all, those that a free citizen can work) of the plots that the city works, without its own'
+	iAll = 0
+	iFree = 0
+	for iI in range(1, gc.getNUM_CITY_PLOTS()):
+		if pCity.isWorkingPlotByIndex(iI):
+			iAll += 1
+			if pCity.isFreeCitizenPlot(pCity.getCityIndexPlot(iI)):
+				iFree += 1
+	return (iAll, iFree)
+
+
+def freeCitizens(t):
+	'iFreeCitizen and FreeCitizenPlots of the CityEffects: 2 more citizens on plots without an improvement and on farms, a third from 4 citizens on'
+	pPlayer = gc.getPlayer(HUMAN)
+	pCapital = pPlayer.getCapitalCity()
+	pCity = pPlayer.initCity(8, 3)
+	pCity.changeExtraHappiness(5)
+	(iX, iY) = (pCity.getX(), pCity.getY())
+	def needs(pCity):
+		return (pCity.foodConsumption(False, 0), pCity.unhappyLevel(0), pCity.badHealth(False))
+	tNeeds = (needs(pCapital), needs(pCity))
+	t.check('worked plots before', (workedPlots(pCapital)[0], workedPlots(pCity)[0]), (5, 1))
+	t.adopt(HUMAN, 'CIVIC_TEST_FREE_CITIZEN')
+	yield 0
+	t.check('free citizens with 5 and with 1 citizen', (pCapital.getFreeCitizens(), pCity.getFreeCitizens()), (3, 2))
+	t.check('worked plots', (workedPlots(pCapital)[0], workedPlots(pCity)[0]), (8, 3))
+	t.check('eaten food, unhappiness and sickness as before', (needs(pCapital), needs(pCity)), tNeeds)
+	aMines = [CyMap().plot(4, 6), CyMap().plot(5, 6)]
+	t.check('the free citizens can work the mines', [pCapital.isFreeCitizenPlot(pPlot) for pPlot in aMines], [False, False])
+	t.check('the capital works them all the same', [pPlot.isBeingWorked() for pPlot in aMines], [True, True])
+	for iPopulation, iFree in ((4, 3), (3, 2)):
+		pCity.setPopulation(iPopulation)
+		yield 0
+		t.check('worked plots and free citizens with %d citizens' % iPopulation, (workedPlots(pCity)[0], pCity.getFreeCitizens()), (iPopulation + iFree, iFree))
+	yield RELOAD
+	pCity = CyMap().plot(iX, iY).getPlotCity()
+	t.check('worked plots after a load', workedPlots(pCity)[0], 5)
+	pCity.changeExtraHappiness(-25)
+	yield 0
+	t.check('angry citizens', pCity.angryPopulation(0), 3)
+	t.check('worked plots when all are angry: only those of the free citizens', workedPlots(pCity), (2, 2))
+	pCity.changeExtraHappiness(25)
+	t.restore()
+	yield 0
+	t.check('worked plots and free citizens without the civic', (workedPlots(pCity)[0], pCity.getFreeCitizens()), (3, 0))
+
+
+def greatPeoplePool(t):
+	"""iGreatPeoplePoolPercent 100: the points of all cities go to the bar of the capital, and the great people are born there, in the turn
+	in which the points fill the bar: those of the capital, or those of the other city, which come after the turn of the capital"""
+	pPlayer = gc.getPlayer(HUMAN)
+	(eArtist, eScientist) = (findType('UNIT_ARTIST'), findType('UNIT_SCIENTIST'))
+	pCapital = pPlayer.getCapitalCity()
+	pCity = pPlayer.initCity(8, 3)
+	pCity.changeFreeSpecialistCount(findType('SPECIALIST_ARTIST'), 2)
+	pCapital.changeFreeSpecialistCount(findType('SPECIALIST_SCIENTIST'), 1)
+	(iCapital, iCity) = (pCapital.getGreatPeopleRate(), pCity.getGreatPeopleRate())
+	t.check('points of the capital and of the other city', (iCapital, iCity), (3, 6))
+	yield 1
+	t.check('bars after a turn without the civic', (pCapital.getGreatPeopleProgress(), pCity.getGreatPeopleProgress()), (iCapital, iCity))
+	t.adopt(HUMAN, 'CIVIC_TEST_GREAT_PEOPLE_POOL')
+	t.check('points for the bars with the civic', (pCapital.getGreatPeopleBarRate(), pCity.getGreatPeopleBarRate()), (iCapital + iCity, 0))
+	yield 1
+	iPool = 2 * (iCapital + iCity)
+	t.check('bars a turn later: the old points of the other city have come too', (pCapital.getGreatPeopleProgress(), pCity.getGreatPeopleProgress()), (iPool, 0))
+	t.check('the other city shows the bar of the capital', pCity.getGreatPeoplePoolProgress(), iPool)
+	t.check('artist and scientist points in the capital', (pCapital.getGreatPeopleUnitProgress(eArtist), pCapital.getGreatPeopleUnitProgress(eScientist)), (2 * iCity, 2 * iCapital))
+	def greatPeople():
+		'Those that stand in the capital, and all'
+		(iHere, iAll) = (0, 0)
+		(pUnit, iIter) = pPlayer.firstUnit(False)
+		while pUnit:
+			if pUnit.getUnitType() in (eArtist, eScientist):
+				iAll += 1
+				if pUnit.getX() == pCapital.getX() and pUnit.getY() == pCapital.getY():
+					iHere += 1
+			(pUnit, iIter) = pPlayer.nextUnit(iIter, False)
+		return (iHere, iAll)
+	for (szPoints, iMissing) in (('of the capital', iCapital), ('of the other city', iCapital + 1), ('of both, to the last one,', iCapital + iCity), ('of both, but one,', iCapital + iCity + 1)):
+		(iHere, iAll) = greatPeople()
+		pCapital.changeGreatPeopleProgress(pPlayer.greatPeopleThreshold(False) - iMissing - pCapital.getGreatPeopleProgress())
+		iThreshold = pPlayer.greatPeopleThreshold(False)
+		iLeft = iCapital + iCity - iMissing
+		(iBorn, iBar) = (1, iLeft)
+		if iLeft < 0:
+			(iBorn, iBar) = (0, iThreshold + iLeft)
+		yield 1
+		t.check('great people when the points %s fill the bar of %d: in the capital, everywhere' % (szPoints, iThreshold), greatPeople(), (iHere + iBorn, iAll + iBorn))
+		t.check('the bars after that', (pCapital.getGreatPeopleProgress(), pCity.getGreatPeopleProgress()), (iBar, 0))
+	iPool = pCapital.getGreatPeopleProgress()
+	pCapital.changeGreatPeopleProgress(-iPool)
+	t.restore()
+	yield 1
+	t.check('the bars a turn after the civic has ended', (pCapital.getGreatPeopleProgress(), pCity.getGreatPeopleProgress()), (iCapital, iCity))
+
+
+def zoneValues(pCity = None):
+	'Of the city, or of the capital of Mansa: production %, commerce % and research %'
+	if pCity is None:
+		pCity = gc.getPlayer(MANSA).getCapitalCity()
+	return (pCity.getBaseYieldRateModifier(YieldTypes.YIELD_PRODUCTION, 0), pCity.getBaseYieldRateModifier(YieldTypes.YIELD_COMMERCE, 0),
+		pCity.getTotalCommerceRateModifier(CommerceTypes.COMMERCE_RESEARCH))
+
+
+def timeZones(t):
+	"""TimeZones and OnTimeZones: 6 zones of the map from west to east, the capital gets % for each zone with a city, and new records give
+	more. With Mansa: each city that the human founds asks what it shall produce"""
+	t.check('the trait of the human without the civic', hasTrait(HUMAN, 'TRAIT_TEST_TIME_ZONES'), False)
+	t.adopt(HUMAN, 'CIVIC_TEST_TIME_ZONES')
+	t.check('the trait of the human with the civic', hasTrait(HUMAN, 'TRAIT_TEST_TIME_ZONES'), True)
+	t.restore()
+	pPlayer = gc.getPlayer(MANSA)
+	(iProduction, iCommerce, iResearch) = zoneValues()
+	def expected(iZones):
+		return (iProduction + 7 * iZones, iCommerce + 11 * iZones, iResearch + 3 * iZones)
+	giveTrait(MANSA, 'TRAIT_TEST_TIME_ZONES')
+	t.check('zones and record at once', (pPlayer.getNumCityTimeZones(), pPlayer.getTimeZoneRecord()), (1, 0))
+	t.check('the capital with 1 zone', zoneValues(), expected(1))
+	yield 1
+	t.check('zones and record a turn later', (pPlayer.getNumCityTimeZones(), pPlayer.getTimeZoneRecord()), (1, 1))
+	t.check('messages of the hook', len(t.getMessages('0 -> 1')), 1)
+	iGold = pPlayer.getGold()
+	pPlayer.found(24, 1)
+	t.check('2 zones: gold', pPlayer.getGold() - iGold, 13)
+	t.check('messages of the hook', len(t.getMessages('1 -> 2')), 1)
+	t.check('the capital with 2 zones', zoneValues(), expected(2))
+	pPlayer.found(24, 12)
+	t.check('a second city in the same zone', (pPlayer.getNumCityTimeZones(), zoneValues()), (2, expected(2)))
+	iZones = 2
+	for iX, iY in ((15, 1), (10, 2), (7, 1), (2, 1)):
+		t.check('golden age before %d zones' % (iZones + 1), pPlayer.isGoldenAge(), False)
+		pPlayer.found(iX, iY)
+		iZones += 1
+		t.check('zones and record', (pPlayer.getNumCityTimeZones(), pPlayer.getTimeZoneRecord()), (iZones, iZones))
+	t.check('the capital with 6 zones', zoneValues(), expected(6))
+	t.check('golden age with 6 zones', pPlayer.isGoldenAge(), True)
+	iMessages = len(t.getMessages('PyOnTimeZones'))
+	yield RELOAD
+	pPlayer = gc.getPlayer(MANSA)
+	t.check('the capital after a load', zoneValues(), expected(6))
+	iAge = pPlayer.getGoldenAgeTurns()
+	yield 1
+	t.check('golden age a turn later: it does not start again', pPlayer.getGoldenAgeTurns(), iAge - 1)
+	t.check('messages of the hook a turn later', len(t.getMessages('PyOnTimeZones')), iMessages)
+	(pOld, pNew) = (pPlayer.getCapitalCity(), CyMap().plot(15, 1).getPlotCity())
+	t.check('a city that is not the capital: production and commerce', zoneValues(pNew)[:2], (iProduction, iCommerce))
+	moveCapital(pNew)
+	t.check('the capital has moved to it: the old one, the new one', (zoneValues(pOld)[:2], zoneValues(pNew)), ((iProduction, iCommerce), expected(6)))
+	CyMap().plot(2, 1).getPlotCity().kill()
+	t.check('without the city of the last zone', (pPlayer.getNumCityTimeZones(), pPlayer.getTimeZoneRecord(), zoneValues()), (5, 6, expected(5)))
+
+
+def seaZones(t):
+	"""TimeZones/iSeaZoneLand 10: a zone with fewer than 10 plots of land, mountains not counted, counts once a ship has been in it. The
+	zone at the right edge becomes a sea for that; the players count the land of the zones when they get the trait"""
+	(szTrait, iSea) = ('TRAIT_TEST_TIME_ZONES', 5)
+	aPlots = [CyMap().plot(x, y) for x in range(22, 26) for y in range(14)]
+	for pPlot in aPlots[10:]:
+		pPlot.setPlotType(PlotTypes.PLOT_OCEAN, True, True)
+	makeSea()
+	def zones(iPlayer):
+		return [iZone for iZone in range(6) if gc.getPlayer(iPlayer).isSeaTimeZone(iZone)]
+	giveTrait(INDIA, szTrait)
+	t.check('sea zones with 10 plots of land in the last one', zones(INDIA), [])
+	aPlots[0].setPlotType(PlotTypes.PLOT_PEAK, True, True)
+	pPlayer = gc.getPlayer(MANSA)
+	(iProduction, iCommerce, iResearch) = zoneValues()
+	def expected(iZones):
+		return (iZones, (iProduction + 7 * iZones, iCommerce + 11 * iZones, iResearch + 3 * iZones))
+	def values():
+		return (gc.getPlayer(MANSA).getNumCityTimeZones(), zoneValues())
+	giveTrait(MANSA, szTrait)
+	t.check('sea zones with 9 and a mountain', zones(MANSA), [iSea])
+	t.check('zones, and the capital: without a ship', values(), expected(1))
+	pShip = addUnit(MANSA, 'UNIT_FRIGATE', 4, 12)
+	t.check('with a ship in the sea of a zone with land', values(), expected(1))
+	pShip.setXY(24, 5, False, True, False)
+	t.check('with a ship in the sea zone', values(), expected(2))
+	yield 1
+	t.check('a turn later: record, messages of the hook', (pPlayer.getTimeZoneRecord(), len(t.getMessages('0 -> 2'))), (2, 1))
+	pShip.kill(False, -1)
+	t.check('after the ship has gone', values(), expected(2))
+	yield RELOAD
+	pPlayer = gc.getPlayer(MANSA)
+	t.check('after a load', values(), expected(2))
+	for iX, iY in ((15, 1), (10, 2), (7, 1)):
+		pPlayer.found(iX, iY)
+	t.check('with cities in all zones but one: golden age', (values(), pPlayer.isGoldenAge()), (expected(5), False))
+	pPlayer.found(2, 1)
+	t.check('with cities in all the zones with land: golden age', (values(), pPlayer.isGoldenAge()), (expected(6), True))
+
+
+def buildingEras(t):
+	"""BuildingEraChanges: the palace gives 5 gold and 7 culture more for every era since it was built, a library 3 research and 2 production.
+	With India, who starts without a classical technology: the human entered the era of Alphabet in the year of the palace"""
+	pPlayer = gc.getPlayer(INDIA)
+	pCity = pPlayer.getCapitalCity()
+	(ePalace, eLibrary) = (findType('BUILDING_PALACE'), findType('BUILDING_LIBRARY'))
+	def palace():
+		return (pCity.getBuildingCommerceByBuilding(CommerceTypes.COMMERCE_GOLD, ePalace), pCity.getBuildingCommerceByBuilding(CommerceTypes.COMMERCE_CULTURE, ePalace))
+	def library():
+		return (pCity.getBuildingCommerceByBuilding(CommerceTypes.COMMERCE_RESEARCH, eLibrary), pCity.getDynamicBuildingYieldByBuilding(YieldTypes.YIELD_PRODUCTION, eLibrary))
+	(iGold, iCulture) = palace()
+	giveTrait(INDIA, 'TRAIT_TEST_BUILDING_ERA')
+	t.check('palace in the ancient era', palace(), (iGold, iCulture))
+	yield 1
+	pPlayer.setCurrentEra(1)
+	pCity.setNumRealBuilding(eLibrary, 1)
+	t.check('palace in the classical era', palace(), (iGold + 5, iCulture + 7))
+	t.check('library built in the classical era', library(), (0, 0))
+	yield 1
+	pPlayer.setCurrentEra(2)
+	t.check('palace in the medieval era', palace(), (iGold + 10, iCulture + 14))
+	t.check('library in the medieval era', library(), (3, 2))
+	pPlayer.changeFreeTraitCount(findType('TRAIT_TEST_BUILDING_ERA'), -1)
+	t.check('without the trait', (palace(), library()), ((iGold, iCulture), (0, 0)))
+	yield 1
+	pPlayer.setCurrentEra(3)
+	giveTrait(INDIA, 'TRAIT_TEST_BUILDING_ERA')
+	t.check('with the trait again, an era later', (palace(), library()), ((iGold + 15, iCulture + 21), (6, 4)))
+	yield RELOAD
+	pPlayer = gc.getPlayer(INDIA)
+	pCity = pPlayer.getCapitalCity()
+	t.check('after a load', (palace(), library()), ((iGold + 15, iCulture + 21), (6, 4)))
+	t.check('the trait of the human without the civic', hasTrait(HUMAN, 'TRAIT_TEST_BUILDING_ERA'), False)
+	t.adopt(HUMAN, 'CIVIC_TEST_BUILDING_ERA')
+	t.check('the trait of the human with the civic', hasTrait(HUMAN, 'TRAIT_TEST_BUILDING_ERA'), True)
+
+
+def quickFights():
+	'The fights with a unit of the human are over at once'
+	pPlayer = gc.getPlayer(HUMAN)
+	pPlayer.setOption(PlayerOptionTypes.PLAYEROPTION_QUICK_ATTACK, True)
+	pPlayer.setOption(PlayerOptionTypes.PLAYEROPTION_QUICK_DEFENSE, True)
+
+
+def attack(pUnit, pPlot):
+	'The unit goes to the plot beside it, and fights the enemies there'
+	pUnit.getGroup().pushMission(MissionTypes.MISSION_MOVE_TO, pPlot.getX(), pPlot.getY(), 0, False, True, MissionAITypes.NO_MISSIONAI, pUnit.plot(), pUnit)
+
+
+def countUnits(iPlayer, szUnit):
+	eUnit = findType(szUnit)
+	iCount = 0
+	(pUnit, iIter) = gc.getPlayer(iPlayer).firstUnit(False)
+	while pUnit:
+		if pUnit.getUnitType() == eUnit:
+			iCount += 1
+		(pUnit, iIter) = gc.getPlayer(iPlayer).nextUnit(iIter, False)
+	return iCount
+
+
+def declareWar(iPlayer, iOther):
+	teamOf(iPlayer).declareWar(gc.getPlayer(iOther).getTeam(), False, WarPlanTypes.WARPLAN_LIMITED)
+
+
+def makePeace(iPlayer, iOther):
+	teamOf(iPlayer).makePeace(gc.getPlayer(iOther).getTeam())
+
+
+def noOtherWars(*aFreePairs):
+	"""From now on the only wars are those of the test, for a case with a war and turns: an AI at war pays another one to join it, mostly
+	in the first turns. declareWar() and makePeace() work as before, but canDeclareWar() says no, except for the pairs of the arguments"""
+	aiPlayers = [i for i in range(gc.getMAX_CIV_PLAYERS()) if gc.getPlayer(i).isAlive()]
+	for iPlayer in aiPlayers:
+		for iOther in aiPlayers:
+			if iPlayer < iOther and (iPlayer, iOther) not in aFreePairs:
+				teamOf(iPlayer).setPermanentWarPeace(gc.getPlayer(iOther).getTeam(), True)
+
+
+def aroundPlots(pPlot):
+	'The 8 plots around the plot, in the order of the directions: north, northeast, ...'
+	return [CyMap().plot(pPlot.getX() + iX, pPlot.getY() + iY) for iX, iY in ((0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1))]
+
+
+def facing(t):
+	"""ConditionalCombat/Facing: +53 % against an attack from the front, +7 % from the side, -47 % from behind; the unit turns to its attacker.
+	The promotions of a trait go to the units made after it"""
+	aSides = [53, 53, 7, -47, -47, -47, 7, 53]		# for a unit that looks north
+	quickFights()
+	pField = CyMap().plot(10, 2)
+	ePromotion = findType('PROMOTION_TEST_FACING')
+	pOld = addUnit(HUMAN, 'UNIT_WARRIOR', 8, 1)
+	t.adopt(HUMAN, 'CIVIC_TEST_FACING')
+	pUnit = addUnit(HUMAN, 'UNIT_WARRIOR', 10, 2)
+	t.check('the promotion of a unit from before the civic and of a new one', (pOld.isHasPromotion(ePromotion), pUnit.isHasPromotion(ePromotion)), (False, True))
+	pUnit.turnTo(DirectionTypes.DIRECTION_NORTH)
+	t.check('looking north', [pUnit.getFacingCombatPercent(pPlot) for pPlot in aroundPlots(pField)], aSides)
+	t.check('moves after the turn', pUnit.movesLeft(), 0)
+	pField.setImprovementType(findType('IMPROVEMENT_FORT'))
+	t.check('in a fort', [pUnit.getFacingCombatPercent(pPlot) for pPlot in aroundPlots(pField)], aSides)
+	pField.setImprovementType(-1)
+	pCityUnit = addUnit(HUMAN, 'UNIT_WARRIOR', 5, 7)
+	pCityUnit.turnTo(DirectionTypes.DIRECTION_NORTH)
+	t.check('in a city', [pCityUnit.getFacingCombatPercent(pPlot) for pPlot in aroundPlots(CyMap().plot(5, 7))], [0] * 8)
+	pUnit.kill(False, -1)
+	# A tank of India between two warriors
+	giveTrait(INDIA, 'TRAIT_TEST_FACING')
+	declareWar(HUMAN, INDIA)
+	pTank = addUnit(INDIA, 'UNIT_MODERN_ARMOR', 10, 2)
+	(pWest, pEast) = (addUnit(HUMAN, 'UNIT_WARRIOR', 9, 2), addUnit(HUMAN, 'UNIT_WARRIOR', 11, 2))
+	iStrength = pTank.baseCombatStr() * 100
+	pTank.turnTo(DirectionTypes.DIRECTION_EAST)
+	t.check('strength against the attack from the east and from the west', [pTank.maxCombatStr(pField, pUnit) for pUnit in (pEast, pWest)],
+		[iStrength * 153 / 100, iStrength * 100 / 147])
+	iWarriors = countUnits(HUMAN, 'UNIT_WARRIOR')
+	attack(pWest, pField)
+	yield 0
+	t.check('the warrior from the west has lost', countUnits(HUMAN, 'UNIT_WARRIOR'), iWarriors - 1)
+	t.check('the tank looks west', pTank.getFacingDirection(), int(DirectionTypes.DIRECTION_WEST))
+	t.check('strength against the attack from the east now', pTank.maxCombatStr(pField, pEast), iStrength * 100 / 147)
+	iTank = pTank.getID()
+	yield RELOAD
+	pTank = gc.getPlayer(INDIA).getUnit(iTank)
+	t.check('the tank looks west after a load', pTank.getFacingDirection(), int(DirectionTypes.DIRECTION_WEST))
+	t.check('attacks on it after a load', [pTank.getFacingCombatPercent(pPlot) for pPlot in aroundPlots(pTank.plot())], [7, -47, -47, -47, 7, 53, 53, 53])
+
+
+def livingUnits(iPlayer, aiIDs):
+	aUnits = [gc.getPlayer(iPlayer).getUnit(iID) for iID in aiIDs]
+	return [pUnit for pUnit in aUnits if pUnit is not None and not pUnit.isNone() and not pUnit.isDead()]
+
+
+def withdrawal(t):
+	'ConditionalCombat/iFlatlandWithdrawal: warriors that attack a tank get away 6 times out of 10, but only on flat land without a forest'
+	quickFights()
+	declareWar(HUMAN, INDIA)
+	pField = CyMap().plot(10, 2)
+	pTank = addUnit(INDIA, 'UNIT_MODERN_ARMOR', 10, 2)
+	def fight(iAttackers):
+		'The warriors that are left, after as many as that have attacked'
+		aiIDs = []
+		for iI in range(iAttackers):
+			if iI % 10 == 0:
+				pTank.setDamage(0, -1)
+			pUnit = addUnit(HUMAN, 'UNIT_WARRIOR', 9, 2)
+			aiIDs.append(pUnit.getID())
+			attack(pUnit, pField)
+		return livingUnits(HUMAN, aiIDs)
+	t.check('without the civic: warriors left of 20', len(fight(20)), 0)
+	yield 0
+	t.adopt(HUMAN, 'CIVIC_TEST_WITHDRAWAL')
+	aUnits = fight(60)
+	yield 0
+	t.note('%d of 60 warriors have got away' % len(aUnits))
+	t.check('24 to 48 of 60', 24 <= len(aUnits) <= 48, True)
+	t.check('their experience', [pUnit.getExperience() for pUnit in aUnits], [5] * len(aUnits))
+	for szWhat, ePlot, eFeature in (('hills', PlotTypes.PLOT_HILLS, -1), ('a forest', PlotTypes.PLOT_LAND, findType('FEATURE_FOREST')),
+			('a jungle', PlotTypes.PLOT_LAND, findType('FEATURE_JUNGLE'))):
+		pField.setPlotType(ePlot, True, True)
+		pField.setFeatureType(eFeature, 0)
+		t.check('%s: warriors left of 20' % szWhat, len(fight(20)), 0)
+		yield 0
+	t.check('the tank is still there', pField.getNumUnits(), 1)
+	# The other way round: the warriors do not get away when they are attacked. A warrior that defends is alone on its plot
+	pField.setFeatureType(-1, 0)
+	pTank.kill(False, -1)
+	declareWar(HUMAN, MANSA)
+	giveTrait(MANSA, 'TRAIT_TEST_WITHDRAWAL')
+	ePromotion = findType('PROMOTION_TEST_WITHDRAWAL')
+	iKilled = 0
+	for iI in range(20):
+		pDefender = addUnit(MANSA, 'UNIT_WARRIOR', 10, 2)
+		if iI == 0:
+			t.check('the promotion of a warrior of Mansa', pDefender.isHasPromotion(ePromotion), True)
+		pAttacker = addUnit(HUMAN, 'UNIT_MACEMAN', 9, 2)
+		iDefender = pDefender.getID()
+		attack(pAttacker, pField)
+		if len(livingUnits(MANSA, [iDefender])) == 0:
+			iKilled += 1
+		for iMaceman in range(pField.getNumUnits()):
+			pUnit = pField.getUnit(0)
+			if pUnit and not pUnit.isNone():
+				pUnit.kill(False, -1)
+	t.check('warriors of Mansa that died as defenders, of 20', iKilled, 20)
+	yield 0
+	t.restore()
+	pNew = addUnit(HUMAN, 'UNIT_WARRIOR', 8, 1)
+	t.check('the promotion without the civic: a new unit, one from before', (pNew.isHasPromotion(ePromotion), aUnits[0].isHasPromotion(ePromotion)), (False, True))
+
+
+def conditions():
+	'If the human has the traits of an outmatched and of an invaded player, and the production % of the capital'
+	return (hasTrait(HUMAN, 'TRAIT_TEST_COND_OUTMATCHED'), hasTrait(HUMAN, 'TRAIT_TEST_COND_INVADED'),
+		gc.getPlayer(HUMAN).getCapitalCity().getBaseYieldRateModifier(YieldTypes.YIELD_PRODUCTION, 0))
+
+
+def lastStand(t):
+	"""ConditionalFreeTraits/bOutmatched and bInvaded: +20 % production in a war with enemies that are stronger together, +30 % with
+	soldiers of an enemy in the land. BarbarianExperience and iBarbarianCapturePercent of the promotions"""
+	(pHuman, pIndia, pMansa) = [teamOf(iPlayer) for iPlayer in (HUMAN, INDIA, MANSA)]
+	iProduction = conditions()[2]
+	noOtherWars()
+	for iPlayer, iTanks in ((HUMAN, 3), (INDIA, 5), (MANSA, 2)):		# out of the way, and they stay there: those of India would attack
+		for iI in range(iTanks):
+			addUnit(iPlayer, 'UNIT_MODERN_ARMOR', 1 + iPlayer * 10, 13).setImmobileTimer(60)
+	t.note('power of the human %d, India %d, Mansa %d' % (pHuman.getPower(True), pIndia.getPower(True), pMansa.getPower(True)))
+	t.adopt(HUMAN, 'CIVIC_TEST_LAST_STAND')
+	t.check('in peace', conditions(), (False, False, iProduction))
+	declareWar(HUMAN, MANSA)
+	t.check('at war with Mansa, who is weaker', conditions(), (False, False, iProduction))
+	declareWar(HUMAN, INDIA)
+	t.check('at war with India too, who is stronger', conditions(), (True, False, iProduction + 20))
+	makePeace(HUMAN, INDIA)
+	t.check('peace with India', conditions(), (False, False, iProduction))
+	for iI in range(2):
+		addUnit(MANSA, 'UNIT_MODERN_ARMOR', 21, 13)
+	declareWar(HUMAN, INDIA)
+	makePeace(HUMAN, MANSA)
+	t.restore()
+	t.check('without the civic', conditions(), (False, False, iProduction))
+	t.adopt(HUMAN, 'CIVIC_TEST_LAST_STAND')
+	t.check('with it again', conditions(), (True, False, iProduction + 20))
+	addUnit(INDIA, 'UNIT_WORKER', 3, 9)
+	addUnit(gc.getBARBARIAN_PLAYER(), 'UNIT_WARRIOR', 7, 9)
+	yield 1
+	t.check('a worker of India and a barbarian in the land', conditions()[1], False)
+	pTank = addUnit(INDIA, 'UNIT_MODERN_ARMOR', 3, 5)
+	pTank.setImmobileTimer(3)
+	iTank = pTank.getID()
+	yield 1
+	t.check('a tank of India in the land', conditions()[1:], (True, iProduction + 50))
+	gc.getPlayer(INDIA).getUnit(iTank).kill(False, -1)
+	yield 1
+	t.check('the tank is gone', conditions()[1], False)
+
+
+def barbarianFights(t):
+	'BarbarianExperience/bNoCap and bGreatGeneral, and CombatSpoils/iBarbarianCapturePercent, of the promotions of the last stand'
+	quickFights()
+	pPlayer = gc.getPlayer(HUMAN)
+	eBarbarians = gc.getBARBARIAN_PLAYER()
+	pField = CyMap().plot(10, 2)
+	def fight(szAttacker, szDefender, iFights):
+		'(experience of an attacker who had 20, points for the great general, new units like the enemy) after so many fights, each by another attacker'
+		iPoints = pPlayer.getCombatExperience()
+		iUnits = countUnits(HUMAN, szDefender)
+		aiIDs = []
+		for iI in range(iFights):
+			addUnit(eBarbarians, szDefender, 10, 2)
+			pUnit = addUnit(HUMAN, szAttacker, 9, 2)
+			pUnit.setExperience(20, -1)
+			aiIDs.append(pUnit.getID())
+			attack(pUnit, pField)
+		aUnits = livingUnits(HUMAN, aiIDs)
+		iExperience = max([pUnit.getExperience() for pUnit in aUnits])
+		iCaptured = countUnits(HUMAN, szDefender) - iUnits
+		for pUnit in aUnits:
+			pUnit.kill(False, -1)
+		return (iExperience, pPlayer.getCombatExperience() - iPoints, iCaptured)
+	t.check('without the civic: a maceman beats a barbarian warrior', fight('UNIT_MACEMAN', 'UNIT_WARRIOR', 4), (20, 0, 0))
+	yield 0
+	t.adopt(HUMAN, 'CIVIC_TEST_LAST_STAND')
+	(iExperience, iPoints, iCaptured) = fight('UNIT_MACEMAN', 'UNIT_WARRIOR', 40)
+	yield 0
+	t.note('40 macemen: experience %d, points %d, captured %d' % (iExperience, iPoints, iCaptured))
+	t.check('experience above 20', iExperience > 20, True)
+	t.check('points for the great general', iPoints > 0, True)
+	t.check('24 to 39 warriors captured of 40', 24 <= iCaptured <= 39, True)
+	(iExperience, iPoints, iCaptured) = fight('UNIT_LONGBOWMAN', 'UNIT_WARRIOR', 4)
+	yield 0
+	t.check('a longbowman: experience above 20, but no points for the great general', (iExperience > 20, iPoints), (True, 0))
+	(iExperience, iPoints, iCaptured) = fight('UNIT_MACEMAN', 'UNIT_WOLF', 4)
+	t.check('a maceman against a wolf: experience, points, none captured', (iExperience > 20, iPoints > 0, iCaptured), (True, True, 0))
+	yield 0
+
+
+def justWar(t):
+	"""JustWar: the causes of a war are defense (1), recovery (2) and punishment (4), and each gives the units of the trait 7 %. With Mansa:
+	the human would be asked what to do with a conquered city"""
+	pMansa = gc.getPlayer(MANSA)
+	(eHuman, eIndia) = (gc.getPlayer(HUMAN).getTeam(), gc.getPlayer(INDIA).getTeam())
+	giveTrait(MANSA, 'TRAIT_TEST_JUST_WAR')
+	noOtherWars()
+	pUnit = addUnit(MANSA, 'UNIT_WARRIOR', 21, 7)
+	def values():
+		'Causes against India, also before a war; the % of them; the % of a unit, only in a war'
+		return (pMansa.getJustWarCauses(eIndia), pMansa.getJustWarCombatPercent(eIndia), pUnit.getJustWarCombatModifier(INDIA))
+	t.check('in peace', values(), (0, 0, 0))
+	declareWar(INDIA, HUMAN)
+	t.check('India has attacked the human: punishment', values(), (4, 7, 0))
+	t.check('causes against the human', pMansa.getJustWarCauses(eHuman), 0)
+	declareWar(MANSA, INDIA)
+	t.check('and Mansa has attacked India', values(), (4, 7, 7))
+	makePeace(INDIA, HUMAN)
+	t.check('peace of India with the human', values(), (0, 0, 0))
+	makePeace(INDIA, MANSA)
+	declareWar(INDIA, MANSA)
+	t.check('India has attacked Mansa: defense', values(), (1, 7, 7))
+	gc.getPlayer(INDIA).acquireCity(cityToTake(MANSA, INDIA, 18, 2), True, False)
+	t.check('India has taken a city: recovery too', values(), (3, 14, 14))
+	pCity = CyMap().plot(18, 2).getPlotCity()
+	pCity.setCulture(MANSA, 1000000, True)
+	pMansa.acquireCity(pCity, True, False)
+	t.check('Mansa has taken it back', values(), (1, 7, 7))
+	gc.getPlayer(INDIA).acquireCity(cityToTake(MANSA, INDIA, 24, 2), False, True)
+	t.check('Mansa has given a city away', values(), (1, 7, 7))
+	(iWeariness, iUnit) = (400000, pUnit.getID())
+	teamOf(MANSA).setWarWeariness(eIndia, iWeariness)
+	yield RELOAD
+	pMansa = gc.getPlayer(MANSA)
+	pUnit = pMansa.getUnit(iUnit)
+	t.check('after a load', values(), (1, 7, 7))
+	yield 1
+	t.check('war weariness in a just war', pMansa.getWarWearinessPercentAnger(), 0)
+	pMansa.changeFreeTraitCount(findType('TRAIT_TEST_JUST_WAR'), -1)
+	teamOf(MANSA).setWarWeariness(eIndia, iWeariness)
+	yield 1
+	t.check('war weariness without the trait', pMansa.getWarWearinessPercentAnger() > 0, True)
+
+
+def justWarAttitude(t):
+	'JustWar/bNoAttitudePenalty: the friends of an enemy do not mind a war with a cause'
+	eIndia = gc.getPlayer(INDIA).getTeam()
+	pMansa = gc.getPlayer(MANSA)
+	pMansa.AI_setAttitudeExtra(INDIA, 30)
+	t.check('Mansa is a friend of India', pMansa.AI_getAttitude(INDIA) >= AttitudeTypes.ATTITUDE_PLEASED, True)
+	def memory():
+		return pMansa.AI_getMemoryCount(HUMAN, MemoryTypes.MEMORY_DECLARED_WAR_ON_FRIEND)
+	declareWar(HUMAN, INDIA)
+	t.check('what Mansa remembers of a war without the trait', memory(), 1)
+	makePeace(HUMAN, INDIA)
+	t.adopt(HUMAN, 'CIVIC_TEST_JUST_WAR')
+	declareWar(HUMAN, INDIA)
+	t.check('of a war without a cause', memory(), 2)
+	makePeace(HUMAN, INDIA)
+	gc.getPlayer(INDIA).acquireCity(cityToTake(HUMAN, INDIA, 9, 2), True, False)
+	t.check('causes of the human against India: recovery', gc.getPlayer(HUMAN).getJustWarCauses(eIndia), 2)
+	declareWar(HUMAN, INDIA)
+	t.check('of a war with a cause', memory(), 2)
+	t.check('the war is just', gc.getPlayer(HUMAN).isJustWar(eIndia), True)
+	yield 0
+
+
+def provokeWar(t):
+	'ProvokeWar: an AI declares war on the player; not a vassal'
+	pPlayer = gc.getPlayer(HUMAN)
+	(eHuman, eIndia, eMansa) = [gc.getPlayer(iPlayer).getTeam() for iPlayer in (HUMAN, INDIA, MANSA)]
+	t.check('without the civic', pPlayer.canProvokeWar(INDIA), False)
+	t.adopt(HUMAN, 'CIVIC_TEST_WAR_DIPLOMACY')
+	t.check('with it', pPlayer.canProvokeWar(INDIA), True)
+	pPlayer.provokeWar(INDIA)
+	t.check('at war, and India has declared it', (teamOf(HUMAN).isAtWar(eIndia), teamOf(INDIA).isWarDeclaredOn(eHuman), teamOf(HUMAN).isWarDeclaredOn(eIndia)), (True, True, False))
+	t.check('during the war', pPlayer.canProvokeWar(INDIA), False)
+	makePeace(HUMAN, INDIA)
+	t.check('after it', pPlayer.canProvokeWar(INDIA), True)
+	teamOf(MANSA).assignVassal(eIndia, False)
+	t.check('India is a vassal of Mansa', teamOf(INDIA).isVassal(eMansa), True)
+	t.check('a vassal', pPlayer.canProvokeWar(INDIA), False)
+	t.check('its master', pPlayer.canProvokeWar(MANSA), True)
+	yield 0
+
+
+def nonAggression(t):
+	'iNonAggressionTurns: two AI players make the pact (each asks once in 20 turns); no war for 7 turns, then the war is possible again'
+	(eIndia, eMansa) = (gc.getPlayer(INDIA).getTeam(), gc.getPlayer(MANSA).getTeam())
+	t.check('turns of a pact without the trait', gc.getPlayer(INDIA).getNonAggressionTurns(MANSA), 0)
+	for iPlayer, iOther in ((INDIA, MANSA), (MANSA, INDIA)):
+		gc.getPlayer(iPlayer).AI_setAttitudeExtra(iOther, 30)
+		giveTrait(iPlayer, 'TRAIT_TEST_WAR_DIPLOMACY')
+	t.check('turns of a pact', (gc.getPlayer(INDIA).getNonAggressionTurns(MANSA), gc.getPlayer(HUMAN).getNonAggressionTurns(INDIA)), (7, 7))
+	t.check('war is possible before the pact', teamOf(MANSA).canDeclareWar(eIndia), True)
+	iTurns = 0
+	while iTurns < 60 and not teamOf(INDIA).isNonAggressionPact(eMansa):
+		yield 1
+		iTurns += 1
+	t.note('the pact came after %d turns' % iTurns)
+	t.check('the pact', teamOf(INDIA).isNonAggressionPact(eMansa), True)
+	for iPlayer in (INDIA, MANSA):		# no other pact after this one
+		gc.getPlayer(iPlayer).changeFreeTraitCount(findType('TRAIT_TEST_WAR_DIPLOMACY'), -1)
+	iLeft = teamOf(INDIA).getNonAggressionTurnsLeft(eMansa)
+	t.check('6 or 7 turns are left (%d)' % iLeft, iLeft in (6, 7), True)
+	t.check('war during the pact', (teamOf(MANSA).canDeclareWar(eIndia), teamOf(INDIA).canDeclareWar(eMansa)), (False, False))
+	yield RELOAD
+	t.check('turns left after a load', teamOf(INDIA).getNonAggressionTurnsLeft(eMansa), iLeft)
+	yield iLeft - 1
+	t.check('the last turn of the pact', (teamOf(INDIA).getNonAggressionTurnsLeft(eMansa), teamOf(MANSA).canDeclareWar(eIndia)), (1, False))
+	yield 2		# as the peace treaty of BtS: the deals are looked through before the number of the turn goes up
+	t.check('after it', (teamOf(INDIA).getNonAggressionTurnsLeft(eMansa), teamOf(MANSA).canDeclareWar(eIndia)), (0, True))
+
+
+def surrender(iPlayer, iMaster):
+	'If the player can offer its capitulation to the other one, and why it does not want to'
+	pItem = TradeData()
+	pItem.ItemType = TradeableItems.TRADE_SURRENDER
+	pItem.iData = 0
+	return (gc.getPlayer(iPlayer).canTradeItem(iMaster, pItem, False), gc.getPlayer(iPlayer).getTradeDenial(iMaster, pItem))
+
+
+def submission(t):
+	'Submission: an AI can capitulate in peace, out of fear and not for its attitude; an AI with the trait asks for it when it plans a war'
+	(eIndia, eMansa) = (gc.getPlayer(INDIA).getTeam(), gc.getPlayer(MANSA).getTeam())
+	gc.getPlayer(INDIA).getCapitalCity().setPopulation(1)		# only those with less than half of the land or the citizens give in (BtS)
+	gc.getPlayer(INDIA).AI_setAttitudeExtra(HUMAN, -30)
+	t.check('without the civic', (teamOf(HUMAN).isSubmissionBeforeWar(), surrender(INDIA, HUMAN)[0]), (False, False))
+	t.adopt(HUMAN, 'CIVIC_TEST_SUBMISSION')
+	t.check('with it', (teamOf(HUMAN).isSubmissionBeforeWar(), surrender(INDIA, HUMAN)[0]), (True, True))
+	for iI in range(3):
+		addUnit(INDIA, 'UNIT_MODERN_ARMOR', 14, 7)
+	t.check('India does not fear a weaker one', surrender(INDIA, HUMAN)[1], DenialTypes.DENIAL_POWER_US)
+	for iI in range(16):
+		addUnit(HUMAN, 'UNIT_MODERN_ARMOR', 1, 13)
+	t.check('India is furious', gc.getPlayer(INDIA).AI_getAttitude(HUMAN), AttitudeTypes.ATTITUDE_FURIOUS)
+	t.check('but gives in to a much stronger one', surrender(INDIA, HUMAN)[1], DenialTypes.NO_DENIAL)
+	t.restore()
+	t.check('without the civic again', surrender(INDIA, HUMAN)[0], False)
+	yield 0
+
+
+def buyCity(t):
+	'BuyCity of the missions: the gates of a city that is not the capital open to the army beside it; and the points for it each turn'
+	pPlayer = gc.getPlayer(HUMAN)
+	eIndia = gc.getPlayer(INDIA).getTeam()
+	eMission = findType('ESPIONAGEMISSION_TEST_BUY_CITY')
+	def points():
+		return teamOf(HUMAN).getEspionagePointsAgainstTeam(eIndia)
+	iPoints = points()
+	yield 1
+	iNormal = points() - iPoints
+	t.adopt(HUMAN, 'CIVIC_TEST_BUY_CITY')
+	iPoints = points()
+	yield 1
+	t.check('points against India in a turn, more than the %d before' % iNormal, points() - iPoints - iNormal, 300)
+	teamOf(HUMAN).setEspionagePointsAgainstTeam(eIndia, 20000)
+	pPlot = CyMap().plot(14, 2)
+	pCity = gc.getPlayer(INDIA).initCity(14, 2)
+	pCity.setNumRealBuilding(findType('BUILDING_BARRACKS'), 1)
+	aiDefenders = [addUnit(INDIA, 'UNIT_ARCHER', 14, 2).getID()]
+	pSpy = addUnit(HUMAN, 'UNIT_SPY', 14, 2)
+	(pMaceman, pWarrior) = (addUnit(HUMAN, 'UNIT_MACEMAN', 9, 1), addUnit(HUMAN, 'UNIT_WARRIOR', 9, 1))
+	def can(pPlot):
+		return pPlayer.canDoEspionageMission(eMission, INDIA, pPlot, -1)
+	def cost():
+		return pPlayer.getEspionageMissionCost(eMission, INDIA, pPlot, -1)
+	t.check('in peace', can(pPlot), False)
+	declareWar(HUMAN, INDIA)
+	t.check('at war without an army', can(pPlot), False)
+	pMaceman.setXY(14, 3, False, True, False)
+	pWarrior.setXY(13, 2, False, True, False)
+	t.check('with an army beside the city', can(pPlot), True)
+	addUnit(HUMAN, 'UNIT_MACEMAN', 14, 8)
+	t.check('the capital, with an army beside it', can(CyMap().plot(14, 7)), False)
+	iCost = cost()
+	aiDefenders.append(addUnit(INDIA, 'UNIT_ARCHER', 14, 2).getID())
+	iDefended = cost()
+	pCity.setPopulation(3)
+	iPopulous = cost()
+	iAll = gc.getDefineINT('ESPIONAGE_CITY_POP_EACH_MOD')		# for every mission
+	t.note('cost %d, with a second defender %d, with 3 citizens %d' % (iCost, iDefended, iPopulous))
+	t.check('% of the cost with a second defender: 150 / 125', abs(iDefended * 100 / iCost - 120) <= 1, True)
+	t.check('% of the cost with 3 citizens', abs(iPopulous * 100 / iDefended - 120 * (100 + 2 * iAll) / 100) <= 1, True)
+	iPoints = points()
+	pPlayer.doEspionageMission(eMission, INDIA, pPlot, -1, pSpy)
+	pCity = pPlot.getPlotCity()
+	t.check('owner, citizens, turns of the revolt', (pCity.getOwner(), pCity.getPopulation(), pCity.getOccupationTimer()), (HUMAN, 3, 0))
+	t.check('its barracks', pCity.getNumRealBuilding(findType('BUILDING_BARRACKS')), 1)
+	t.check('the maceman, the strongest beside the city, is in it and has no moves left', (pMaceman.getX(), pMaceman.getY(), pMaceman.movesLeft()), (14, 2, 0))
+	t.check('the warrior has not moved', (pWarrior.getX(), pWarrior.getY()), (13, 2))
+	aDefenders = livingUnits(INDIA, aiDefenders)
+	t.check('the defenders live, outside', (len(aDefenders), len([1 for pUnit in aDefenders if pUnit.getX() == 14 and pUnit.getY() == 2])), (2, 0))
+	yield 0
+
+
+def cityToTake(iPlayer, iTaker, x, y):
+	'A new city of the player that the other one can conquer without razing it: more than one citizen, and the culture of the other one'
+	pCity = gc.getPlayer(iPlayer).initCity(x, y)
+	pCity.setPopulation(5)
+	pCity.setCulture(iTaker, 100000, True)
+	return pCity
+
+
+def submissionDemand(t):
+	'Submission: an AI with the trait asks for the capitulation instead of starting the war it has planned. Without the trait as the control'
+	for bTrait in (False, True):
+		if bTrait:
+			yield RELOAD
+		(eIndia, eMansa) = (gc.getPlayer(INDIA).getTeam(), gc.getPlayer(MANSA).getTeam())
+		gc.getPlayer(INDIA).getCapitalCity().setPopulation(1)
+		gc.getPlayer(INDIA).AI_setAttitudeExtra(MANSA, -30)		# or it could offer itself as a vassal
+		if bTrait:
+			giveTrait(MANSA, 'TRAIT_TEST_SUBMISSION')
+		for iI in range(16):
+			addUnit(MANSA, 'UNIT_MODERN_ARMOR', 21, 13)
+		teamOf(MANSA).AI_setWarPlan(eIndia, WarPlanTypes.WARPLAN_PREPARING_LIMITED)
+		yield 1
+		t.check('Mansa has planned a war, trait %s: India is a vassal' % bTrait, teamOf(INDIA).isVassal(eMansa), bTrait)
+	t.check('there was a war', teamOf(INDIA).isAtWar(eMansa), False)
+
+
+def trainable(iPlayer):
+	'The units the player can train, with the ones beside those of their class'
+	pPlayer = gc.getPlayer(iPlayer)
+	return [pPlayer.getTrainableUnit(i) for i in range(pPlayer.getNumTrainableUnits())]
+
+
+def constructable(iPlayer):
+	pPlayer = gc.getPlayer(iPlayer)
+	return [pPlayer.getConstructableBuilding(i) for i in range(pPlayer.getNumConstructableBuildings())]
+
+
+def learnUniques(t):
+	'Conquest/bLearnUniqueUnits and bLearnUniqueBuildings: from a conquered city, in place of the normal ones; not from one that was given away'
+	pMansa = gc.getPlayer(MANSA)
+	(iWorker, iFast, iJail, iMausoleum) = [findType(szType) for szType in ('UNIT_WORKER', 'UNIT_INDIAN_FAST_WORKER', 'BUILDING_JAIL', 'BUILDING_INDIAN_MAUSOLEUM')]
+	(iWorkerClass, iJailClass) = (findType('UNITCLASS_WORKER'), findType('BUILDINGCLASS_JAIL'))
+	def learned():
+		return (pMansa.getLearnedUnit(iWorkerClass), pMansa.getLearnedBuilding(iJailClass))
+	pCapital = pMansa.getCapitalCity()
+	pCapital.setNumRealBuilding(iJail, 1)
+	giveTrait(MANSA, 'TRAIT_TEST_STACK')
+	pMansa.acquireCity(cityToTake(INDIA, MANSA, 18, 12), False, True)
+	t.check('nothing is learned from a city that India has given away', learned(), (-1, -1))
+	pMansa.acquireCity(cityToTake(INDIA, MANSA, 18, 2), True, False)
+	t.check('learned from a conquered city', learned(), (iFast, iMausoleum))
+	t.check('the units in the list: the normal worker, the fast one', (iWorker in trainable(MANSA), iFast in trainable(MANSA)), (False, True))
+	t.check('the buildings in the list: the jail, the mausoleum', (iJail in constructable(MANSA), iMausoleum in constructable(MANSA)), (False, True))
+	t.check('the jail of the capital is a mausoleum', (pCapital.getNumRealBuilding(iJail), pCapital.getNumRealBuilding(iMausoleum)), (0, 1))
+	yield RELOAD
+	pMansa = gc.getPlayer(MANSA)
+	t.check('after a load', learned(), (iFast, iMausoleum))
+
+
+def stackUniques(t):
+	'Conquest/bStackUniques and bLearnFromVassals: the uniques stand beside the own ones, also those of a vassal; only while a trait has the tag'
+	iPlayer = 3
+	(iOwn, iFast, iWorker) = [findType(szType) for szType in ('UNIT_TEST_WORKER', 'UNIT_INDIAN_FAST_WORKER', 'UNIT_WORKER')]
+	(iJail, iMausoleum) = (findType('BUILDING_JAIL'), findType('BUILDING_INDIAN_MAUSOLEUM'))
+	CyGame().addPlayer(iPlayer, findType('LEADER_TEST_NORMAL'), findType('CIVILIZATION_TEST'))
+	pPlayer = gc.getPlayer(iPlayer)
+	(eTeam, eIndia) = (pPlayer.getTeam(), gc.getPlayer(INDIA).getTeam())
+	pPlayer.initCity(18, 12)
+	teamOf(iPlayer).meet(eIndia, False)
+	def workers():
+		aiUnits = trainable(iPlayer)
+		return [iUnit in aiUnits for iUnit in (iOwn, iFast, iWorker)]
+	t.check('its worker, the fast one, the normal one', workers(), [True, False, False])
+	giveTrait(iPlayer, 'TRAIT_TEST_STACK')
+	teamOf(iPlayer).assignVassal(eIndia, False)
+	t.check('India is its vassal', teamOf(INDIA).isVassal(eTeam), True)
+	t.check('both workers now', workers(), [True, True, False])
+	pCity = pPlayer.getCapitalCity()
+	t.check('the city can train them', [pCity.canTrain(iUnit, False, False) for iUnit in (iOwn, iFast, iWorker)], [True, True, False])
+	t.check('the mausoleum of India has replaced the jail', (iMausoleum in constructable(iPlayer), iJail in constructable(iPlayer)), (True, False))
+	yield RELOAD
+	pPlayer = gc.getPlayer(iPlayer)
+	t.check('after a load', workers(), [True, True, False])
+	teamOf(iPlayer).freeVassal(eIndia)
+	t.check('India is free: what was learned stays', (teamOf(INDIA).isVassal(eTeam), workers()), (False, [True, True, False]))
+	pPlayer.changeFreeTraitCount(findType('TRAIT_TEST_STACK'), -1)
+	t.check('without the trait', workers(), [True, False, False])
+	giveTrait(iPlayer, 'TRAIT_TEST_STACK')
+	t.check('with the trait again', workers(), [True, True, False])
+
+
+def stackBuildings(t):
+	'Conquest/bStackUniques with buildings: two uniques of a class in one city, both with their effects; the normal building for another owner'
+	(iGreece, iMaya) = (3, 4)
+	(iOdeon, iBallCourt, iColosseum) = [findType(szType) for szType in ('BUILDING_GREEK_ODEON', 'BUILDING_MAYA_BALL_COURT', 'BUILDING_COLOSSEUM')]
+	CyGame().addPlayer(iGreece, findType('LEADER_ALEXANDER'), findType('CIVILIZATION_GREECE'))
+	CyGame().addPlayer(iMaya, findType('LEADER_PACAL'), findType('CIVILIZATION_MAYA'))
+	pGreece = gc.getPlayer(iGreece)
+	pCity = pGreece.initCity(18, 12)
+	giveTech(iGreece, 'TECH_CONSTRUCTION')
+	def buildings(pCity):
+		return [pCity.getNumRealBuilding(iBuilding) for iBuilding in (iOdeon, iBallCourt, iColosseum)]
+	def possible():
+		aiBuildings = constructable(iGreece)
+		return [iBuilding in aiBuildings and pGreece.getCity(iCity).canConstruct(iBuilding, False, False, False) for iBuilding in (iOdeon, iBallCourt, iColosseum)]
+	iCity = pCity.getID()
+	giveTrait(iGreece, 'TRAIT_TEST_STACK')
+	t.check('to build: the odeon, the ball court, the colosseum', possible(), [True, False, False])
+	pGreece.acquireCity(cityToTake(iMaya, iGreece, 18, 2), True, False)
+	t.check('after the conquest of a city of the Maya', possible(), [True, True, False])
+	iNone = pCity.getBuildingGoodHappiness()
+	pCity.setNumRealBuilding(iOdeon, 1)
+	iOne = pCity.getBuildingGoodHappiness() - iNone
+	pCity.setNumRealBuilding(iBallCourt, 1)
+	iBoth = pCity.getBuildingGoodHappiness() - iNone
+	(iOdeonHappy, iBallHappy) = [gc.getBuildingInfo(iBuilding).getHappiness() for iBuilding in (iOdeon, iBallCourt)]
+	t.check('both stand in one city', buildings(pCity), [1, 1, 0])
+	t.check('happiness of the odeon, and of both', (iOne, iBoth), (iOdeonHappy, iOdeonHappy + iBallHappy))
+	eArtist = findType('SPECIALIST_ARTIST')
+	t.check('the places for artists of the odeon', pCity.getMaxSpecialistCount(eArtist), gc.getBuildingInfo(iOdeon).getSpecialistCount(eArtist))
+	yield RELOAD
+	pGreece = gc.getPlayer(iGreece)
+	pCity = pGreece.getCity(iCity)
+	t.check('after a load', (buildings(pCity), pCity.getBuildingGoodHappiness() - iNone), ([1, 1, 0], iBoth))
+	gc.getPlayer(MANSA).acquireCity(pCity, False, True)
+	pCity = CyMap().plot(18, 12).getPlotCity()
+	t.check('Mansa has got the city: one normal colosseum', (pCity.getOwner(), buildings(pCity)), (MANSA, [0, 0, 1]))
+
+
+def vassalState(t):
+	'FoundingVassal/bVassalState: an AI civilization joins as the vassal of the player that founds its first city, with a team and techs of its own'
+	iPlayer = 3
+	CyGame().addPlayer(iPlayer, findType('LEADER_TEST_VASSAL_STATE'), findType('CIVILIZATION_TEST'))
+	pPlayer = gc.getPlayer(iPlayer)
+	giveTech(iPlayer, 'TECH_ASTRONOMY')
+	pPlayer.found(18, 11)
+	t.check('the first city', pPlayer.getNumCities(), 1)
+	aiNew = [i for i in range(gc.getMAX_CIV_PLAYERS()) if i > iPlayer and gc.getPlayer(i).isAlive()]
+	t.check('players that joined with it', len(aiNew), 1)
+	pNew = gc.getPlayer(aiNew[0])
+	t.note('joined: %s, %s' % (gc.getCivilizationInfo(pNew.getCivilizationType()).getType(), gc.getLeaderHeadInfo(pNew.getLeaderType()).getType()))
+	t.check('its civilization is one of the two of the trait', gc.getCivilizationInfo(pNew.getCivilizationType()).getType() in ('CIVILIZATION_TEST_AI', 'CIVILIZATION_CELT'), True)
+	pStart = pNew.getStartingPlot()
+	t.check('its place is within 6 plots', plotDistance(18, 11, pStart.getX(), pStart.getY()) <= 6, True)
+	t.check('a team of its own, and a vassal', (pNew.getTeam() != pPlayer.getTeam(), gc.getTeam(pNew.getTeam()).isVassal(pPlayer.getTeam())), (True, True))
+	pCiv = gc.getCivilizationInfo(pNew.getCivilizationType())
+	aeTechs = range(gc.getNumTechInfos())
+	t.check('its techs are the first ones of its civilization', [e for e in aeTechs if gc.getTeam(pNew.getTeam()).isHasTech(e)],
+		[e for e in aeTechs if pCiv.isCivilizationFreeTechs(e)])
+	t.check('it has a settler', countUnits(aiNew[0], 'UNIT_SETTLER') > 0, True)
+	iHappy = pPlayer.getCapitalCity().happyLevel()
+	teamOf(iPlayer).freeVassal(pNew.getTeam())
+	t.check('happiness of the city from the vassal', (gc.getTeam(pNew.getTeam()).isVassal(pPlayer.getTeam()), iHappy - pPlayer.getCapitalCity().happyLevel()), (False, 1))
+	pPlayer.found(18, 2)
+	t.check('the second city', pPlayer.getNumCities(), 2)
+	t.check('nobody joins at the second city', len([i for i in range(gc.getMAX_CIV_PLAYERS()) if i > iPlayer and gc.getPlayer(i).isAlive()]), 1)
+	yield 0
+
+
+def pythonApi(t):
+	'CyPlayer.gainBasicTraitsOf, CyUnit.joinPlayer'
+	pPlayer = gc.getPlayer(HUMAN)
+	def basic(iPlayer):
+		return [i for i in range(gc.getNumTraitInfos()) if gc.getTraitInfo(i).isBasicTrait() and gc.getPlayer(iPlayer).hasTrait(i)]
+	aiBefore = basic(HUMAN)
+	aiOther = [i for i in basic(MANSA) if i not in aiBefore]
+	t.note('basic traits of Mansa that the human has not: %s' % [gc.getTraitInfo(i).getType() for i in aiOther])
+	pPlayer.gainBasicTraitsOf(MANSA, True, '')
+	t.check('nothing without the key of a message', basic(HUMAN), aiBefore)
+	pPlayer.gainBasicTraitsOf(MANSA, False, 'TXT_KEY_MISC_TRAIT_GAINED_BY_FRIENDLY')
+	aiGained = [i for i in basic(HUMAN) if i not in aiBefore]
+	t.check('one of them is gained', (len(aiGained), [i for i in aiGained if i not in aiOther]), (1, []))
+	pPlayer.gainBasicTraitsOf(MANSA, True, 'TXT_KEY_MISC_TRAIT_GAINED_BY_FRIENDLY')
+	t.check('all of them are gained', [i for i in basic(HUMAN) if i not in aiBefore], aiOther)
+	pUnit = addUnit(INDIA, 'UNIT_ARCHER', 9, 2)
+	pUnit.setExperience(17, -1)
+	(eArcher, ePromotion) = (findType('UNIT_ARCHER'), findType('PROMOTION_COMBAT1'))
+	pUnit.setHasPromotion(ePromotion, True)
+	(iUnits, iIndia) = (pPlayer.getNumUnits(), countUnits(INDIA, 'UNIT_ARCHER'))
+	pUnit.joinPlayer(HUMAN)
+	yield 1
+	pPlot = CyMap().plot(9, 2)
+	aUnits = [pPlot.getUnit(i) for i in range(pPlot.getNumUnits())]
+	t.check('on the plot: owner, type, experience, promotion',
+		[(pLoop.getOwner(), pLoop.getUnitType(), pLoop.getExperience(), pLoop.isHasPromotion(ePromotion)) for pLoop in aUnits], [(HUMAN, eArcher, 17, True)])
+	t.check('one more for the human, one less for India', (gc.getPlayer(HUMAN).getNumUnits() - iUnits, countUnits(INDIA, 'UNIT_ARCHER') - iIndia), (1, -1))
+
+
+def makeSea(aiX = range(2, 9), aiY = range(10, 14)):
+	'The scenario has no water: a sea at the top edge, partly within the borders of the human. Of 28 plots, as a lake has up to 9'
+	for x in aiX:
+		for y in aiY:
+			CyMap().plot(x, y).setPlotType(PlotTypes.PLOT_OCEAN, True, True)
+
+
+def coastalCombat(t):
+	'ConditionalCombat/iCoastal of a promotion, which a trait gives to every unit made after it: 20 % of the strength of the unit'
+	makeSea()
+	CyMap().plot(11, 2).setPlotType(PlotTypes.PLOT_OCEAN, True, True)
+	t.check('the sea and the lake', (CyMap().plot(5, 10).isLake(), CyMap().plot(11, 2).isLake()), (False, True))
+	pEnemy = addUnit(INDIA, 'UNIT_WARRIOR', 13, 1)
+	aUnits = []
+	for bTrait in (False, True):
+		if bTrait:
+			t.adopt(HUMAN, 'CIVIC_TEST_STORM')
+		aUnits.append((addUnit(HUMAN, 'UNIT_ARCHER', 9, 1), addUnit(HUMAN, 'UNIT_GALLEY', 4, 10)))
+	def bonus(iUnit, x, y):
+		'The strength on the plot, where the units have to stand, against that of the unit without the promotion, in % of the unit'
+		aiStrengths = []
+		for aPair in aUnits:
+			aPair[iUnit].setXY(x, y, False, True, False)
+			aiStrengths.append(aPair[iUnit].maxCombatStr(CyMap().plot(x, y), pEnemy))
+		return (aiStrengths[1] - aiStrengths[0]) / gc.getUnitInfo(aUnits[0][iUnit].getUnitType()).getCombat()
+	t.check('an archer inland, beside the sea, beside a lake', [bonus(0, x, y) for (x, y) in ((9, 1), (4, 9), (10, 2))], [0, 20, 0])
+	t.check('a galley on the coast and on the ocean', [bonus(1, x, y) for (x, y) in ((4, 10), (5, 12))], [20, 0])
+	yield 0
+
+
+def storm(t):
+	"""summonAtEnemyFleet: in a war that others have declared, a storm appears beside an enemy fleet in the own waters, for 2 turns, 3 times in a war
+	and one at a time. It moves by itself and hurts the enemies beside it, who cannot beat it"""
+	iTrait = findType('TRAIT_TEST_STORM')
+	eStorm = findType('UNIT_TEST_STORM')
+	makeSea()
+	noOtherWars()		# with Mansa in the war of India, the war of the others does not end with the peace
+	t.adopt(HUMAN, 'CIVIC_TEST_STORM')
+	addUnit(HUMAN, 'UNIT_WARRIOR', 4, 9)
+	def newFleet():
+		pShip = addUnit(INDIA, 'UNIT_GALLEON', 5, 10)
+		pShip.setImmobileTimer(60)
+		return pShip.getID()
+	def storms():
+		'ID, turns left and distance to the ship of the storms'
+		aStorms = []
+		(pLoopUnit, iIter) = gc.getPlayer(HUMAN).firstUnit(False)
+		while pLoopUnit:
+			if pLoopUnit.getUnitType() == eStorm:
+				aStorms.append((pLoopUnit.getID(), pLoopUnit.getDuration(), plotDistance(pLoopUnit.getX(), pLoopUnit.getY(), 5, 10), pLoopUnit.isAIControl()))
+			(pLoopUnit, iIter) = gc.getPlayer(HUMAN).nextUnit(iIter, False)
+		return aStorms
+	declareWar(HUMAN, INDIA)
+	iShip = newFleet()
+	yield 2
+	t.check('a war of our own: no storm', (teamOf(HUMAN).isAtDefensiveWar(), storms()), (False, []))
+	for iWar in (1, 2):
+		makePeace(HUMAN, INDIA)
+		pShip = gc.getPlayer(INDIA).getUnit(iShip)
+		if pShip and not pShip.isNone():
+			pShip.kill(False, -1)
+		yield 1		# the number of the storms goes back to 0 at the start of a turn without such a war
+		t.check('in peace: storms, counter', (storms(), gc.getPlayer(HUMAN).getTraitCounter(iTrait)), ([], 0))
+		declareWar(INDIA, HUMAN)
+		t.check('war %d: declared by India' % iWar, teamOf(HUMAN).isAtDefensiveWar(), True)
+		iShip = newFleet()
+		(aiSeen, iMost, iDamage) = ([], 0, 0)
+		for iTurn in range((12, 2)[iWar - 1]):
+			yield 1
+			aStorms = storms()
+			pShip = gc.getPlayer(INDIA).getUnit(iShip)
+			t.note('war %d, turn %d: storms (ID, turns left, distance, AI) %s, damage of the ship %d' % (iWar, iTurn + 1, aStorms, pShip.getDamage()))
+			iMost = max(iMost, len(aStorms))
+			iDamage += pShip.getDamage()
+			pShip.setDamage(0, -1)
+			for aStorm in aStorms:
+				if aStorm[0] not in aiSeen:
+					aiSeen.append(aStorm[0])
+					t.check('a new storm: turns left, beside the ship, moved by the AI', (aStorm[1] in (1, 2), aStorm[2], aStorm[3]), (True, 1, True))
+					aFree = [pPlot for pPlot in aroundPlots(pShip.plot()) if pPlot.isWater() and pPlot.getNumUnits() == 0]
+					pStorm = gc.getPlayer(HUMAN).getUnit(aStorm[0])
+					t.check('the ship can go to the open sea, and to the storm', [pShip.canMoveInto(pPlot, False, False, False) for pPlot in (aFree[0], pStorm.plot())], [True, False])
+					t.check('its odds if it attacks the storm, in 1/1000', getCombatOdds(pShip, pStorm), 0)
+		t.check('war %d: number of storms, at most at a time' % iWar, (len(aiSeen), iMost), ((3, 1)[iWar - 1], 1))
+		t.check('the ship was damaged', iDamage > 0, True)
+	pUnit = [CyMap().plot(4, 9).getUnit(i) for i in range(CyMap().plot(4, 9).getNumUnits())][0]
+	t.check('the own warrior beside the sea was not', pUnit.getDamage(), 0)
+
+
+def congress(t):
+	"""A congress: its building needs a meeting with everybody, its owner has the chair, and the interval is 3 turns instead of 10. An AI in the
+	chair makes laws; without the building they end"""
+	(eSource, iBuilding) = (findType('DIPLOVOTE_CONGRESS'), findType('BUILDING_TEST_CONGRESS'))
+	(eIndia, eMansa) = (gc.getPlayer(INDIA).getTeam(), gc.getPlayer(MANSA).getTeam())
+	pCapital = gc.getPlayer(MANSA).getCapitalCity()
+	def canBuild():
+		return (teamOf(MANSA).hasMetAllCivs(), pCapital.canConstruct(iBuilding, False, False, False))
+	t.check('without the trait', canBuild()[1], False)
+	giveTrait(MANSA, 'TRAIT_TEST_CONGRESS')
+	t.check('with it, and Mansa has met everybody', canBuild(), (True, True))
+	CyGame().addPlayer(3, findType('LEADER_PACAL'), findType('CIVILIZATION_MAYA'))
+	gc.getPlayer(3).initCity(0, 13)
+	t.check('but not a new civilization', canBuild(), (False, False))
+	teamOf(MANSA).meet(gc.getPlayer(3).getTeam(), False)
+	t.check('after a meeting', canBuild(), (True, True))
+	noOtherWars()
+	t.check('no congress and no laws', (CyGame().isDiploVote(eSource), lawsInForce()), (False, []))
+	pCapital.setPopulation(20)		# enough votes for its laws
+	pCapital.setNumRealBuilding(iBuilding, 1)
+	t.check('the congress and its chair', (CyGame().isDiploVote(eSource), CyGame().getSecretaryGeneral(eSource)), (True, eMansa))
+	aiTimers = []
+	for iTurn in range(12):
+		yield 1
+		aiTimers.append(CyGame().getVoteTimer(eSource))
+	t.check('turns to the next vote', aiTimers[:8], [3, 2, 1, 0, 3, 2, 1, 0])
+	aLaws = lawsInForce()
+	t.note('laws after 12 turns: %s' % aLaws)
+	t.check('there are laws', len(aLaws) > 0, True)
+	yield RELOAD
+	t.check('after a load', lawsInForce(), aLaws)
+	gc.getPlayer(MANSA).initCity(21, 2)		# Mansa lives on without the capital
+	gc.getPlayer(INDIA).acquireCity(gc.getPlayer(MANSA).getCapitalCity(), True, False)
+	pSeat = CyMap().plot(21, 7).getPlotCity()
+	t.check('India has taken the city with the building', (pSeat.getOwner(), pSeat.getNumRealBuilding(iBuilding)), (INDIA, 1))
+	t.check('the chair, and the laws', (CyGame().getSecretaryGeneral(eSource), lawsInForce()), (eIndia, aLaws))
+	pSeat.setNumRealBuilding(iBuilding, 0)
+	yield 1
+	t.check('without the building', (lawsInForce(), CyGame().isDiploVote(eSource)), ([], False))
+
+
+def lawsInForce():
+	return [gc.getVoteInfo(i).getType()[9:] for i in range(gc.getNumVoteInfos()) if CyGame().isLaw(i) and CyGame().isVotePassed(i)]
+
+
+def laws(t):
+	"""The effects of the nine laws. An AI in the chair that likes all of them (weak, beside the sea, with friends, technologies and little
+	culture) and has enough votes makes one after the other"""
+	(eSource, iBuilding) = (findType('DIPLOVOTE_CONGRESS'), findType('BUILDING_TEST_CONGRESS'))
+	(eHuman, eIndia, eMansa) = [gc.getPlayer(iPlayer).getTeam() for iPlayer in (HUMAN, INDIA, MANSA)]
+	for x in range(18, 25):		# at the capital of Mansa
+		for y in range(8, 14):
+			CyMap().plot(x, y).setPlotType(PlotTypes.PLOT_OCEAN, True, True)
+	(iShip, iPrivateer) = (addUnit(HUMAN, 'UNIT_GALLEON', 19, 13).getID(), addUnit(INDIA, 'UNIT_PRIVATEER', 23, 13).getID())
+	gc.getPlayer(INDIA).getUnit(iPrivateer).setImmobileTimer(200)
+	giveTrait(MANSA, 'TRAIT_TEST_CONGRESS')
+	noOtherWars((HUMAN, MANSA))		# a law forbids a new war of these two
+	giveTech(MANSA, 'TECH_PHILOSOPHY')
+	gc.getPlayer(MANSA).getCapitalCity().setNumRealBuilding(iBuilding, 1)
+	for iPlayer in (HUMAN, INDIA):
+		gc.getPlayer(MANSA).AI_setAttitudeExtra(iPlayer, 60)
+		gc.getPlayer(iPlayer).getCapitalCity().changeCulture(iPlayer, 20000, True)
+		for iI in range(4):
+			addUnit(iPlayer, 'UNIT_MODERN_ARMOR', gc.getPlayer(iPlayer).getCapitalCity().getX(), 7)
+	pItem = TradeData()
+	pItem.ItemType = TradeableItems.TRADE_VASSAL
+	pItem.iData = 0
+	giveTech(HUMAN, 'TECH_FEUDALISM')
+	giveTech(INDIA, 'TECH_FEUDALISM')
+	def option(eOption):
+		return lambda: CyGame().isOption(eOption)
+	def freeSeas():
+		'In the waters of Mansa, without open borders'
+		pPlot = CyMap().plot(20, 9)
+		return (pPlot.getOwner(), gc.getPlayer(HUMAN).getUnit(iShip).canMoveInto(pPlot, False, False, False))
+	def spyMission():
+		'With a new spy, as India can catch it'
+		pSpy = addUnit(HUMAN, 'UNIT_SPY', 14, 7)
+		bMission = pSpy.canEspionage(CyMap().plot(14, 7))
+		pSpy.kill(False, -1)
+		return bMission
+	dEffects = {
+		'FREE_SEAS': (freeSeas, (MANSA, False), (MANSA, True)),
+		'NO_RAZING': (option(GameOptionTypes.GAMEOPTION_NO_CITY_RAZING), False, True),
+		'NO_TECH_BROKERING': (option(GameOptionTypes.GAMEOPTION_NO_TECH_BROKERING), False, True),
+		'NO_CITY_FLIPPING': (option(GameOptionTypes.GAMEOPTION_NO_CITY_FLIPPING), False, True),
+		'PERMANENT_ALLIANCES': (option(GameOptionTypes.GAMEOPTION_PERMANENT_ALLIANCES), False, True),
+		'NO_NEW_WARS': (lambda: teamOf(HUMAN).canDeclareWar(eMansa), True, False),
+		'NO_NEW_VASSALS': (lambda: gc.getPlayer(INDIA).canTradeItem(HUMAN, pItem, False), True, False),
+		'NO_SPY_MISSIONS': (spyMission, True, False),
+		'NO_HIDDEN_NATIONALITY': (lambda: gc.getPlayer(INDIA).getUnit(iPrivateer).getVisualOwner(), gc.getBARBARIAN_PLAYER(), INDIA),
+	}
+	def effects(aNames, iState):
+		'The laws whose effect is not that state: 1 = without the law, 2 = with it'
+		return [(szName, dEffects[szName][0]()) for szName in aNames if dEffects[szName][0]() != dEffects[szName][iState]]
+	aLaws = [gc.getVoteInfo(i).getType()[9:] for i in range(gc.getNumVoteInfos()) if CyGame().isLaw(i)]
+	t.check('the test knows every law', [szName for szName in aLaws if not dEffects.has_key(szName)], [])
+	t.check('without laws', effects(dEffects.keys(), 1), [])
+	aSeen = []
+	for iTurn in range(60):
+		if len(aSeen) == len(dEffects):
+			break
+		gc.getPlayer(MANSA).getCapitalCity().setPopulation(45)
+		yield 1
+		for szName in lawsInForce():
+			if szName not in aSeen:
+				aSeen.append(szName)
+				t.check('turn %d, %s: the effect' % (iTurn + 1, szName), effects([szName], 2), [])
+	t.check('laws that were not made', [szName for szName in dEffects.keys() if szName not in aSeen], [])
+	t.check('all laws in force: their effects', effects(lawsInForce(), 2), [])
+	for iI in range(10):		# now one of the laws is against the chair, who has it repealed
+		addUnit(MANSA, 'UNIT_PRIVATEER', 22, 9)
+	for iTurn in range(8):
+		if 'NO_HIDDEN_NATIONALITY' in lawsInForce():
+			gc.getPlayer(MANSA).getCapitalCity().setPopulation(45)
+			yield 1
+	t.check('the law that is not in force any more, and its effect', ([szName for szName in dEffects.keys() if szName not in lawsInForce()],
+		effects(['NO_HIDDEN_NATIONALITY'], 1)), (['NO_HIDDEN_NATIONALITY'], []))
+	gc.getPlayer(MANSA).getCapitalCity().setNumRealBuilding(iBuilding, 0)
+	yield 1
+	t.check('without the building', (lawsInForce(), effects(dEffects.keys(), 1)), ([], []))
+
+
+def ruleEffects(t):
+	"""RuleChanges: what the constants do that ruleChanges does not look at, once without the trait and once with it, both from the start of the
+	tests. A pair of expected values is (without, with)"""
+	szTrait = 'TRAIT_TEST_RULE_CHANGES'
+	for bTrait in (False, True):
+		def check(szText, value, tExpected):
+			t.check('trait %s, %s' % (bTrait, szText), value, tExpected[bTrait])
+		if bTrait:
+			yield RESTART
+			giveTrait(HUMAN, szTrait)
+		quickFights()
+		(pPlayer, pIndia, pMansa) = [gc.getPlayer(iPlayer) for iPlayer in (HUMAN, INDIA, MANSA)]
+		pCity = pPlayer.getCapitalCity()
+
+		# Great people and generals: 50 % more come from the constant, and 50 % from the one of the team
+		iBefore = pPlayer.getGreatPeopleThresholdModifier()
+		pPlayer.createGreatPeople(findType('UNIT_ARTIST'), True, False, 5, 7)
+		check('GREAT_PEOPLE_THRESHOLD_INCREASE: % more points after a great person', pPlayer.getGreatPeopleThresholdModifier() - iBefore, (100, 75))
+		iBefore = pPlayer.getGreatGeneralsThresholdModifier()
+		pPlayer.setCombatExperience(20)
+		check('GREAT_GENERALS_THRESHOLD: generals with 20 points', pPlayer.getGreatGeneralsCreated(), (0, 1))
+		pPlayer.setCombatExperience(30)
+		check('GREAT_GENERALS_THRESHOLD_INCREASE: generals with 30 points then, and % more points after one',
+			(pPlayer.getGreatGeneralsCreated(), pPlayer.getGreatGeneralsThresholdModifier() - iBefore), ((1, 100), (1, 75)))
+		pPlayer.changeNumUnitGoldenAges(2)
+		check('GOLDEN_AGE_UNITS_MULTIPLIER: great people for the third golden age', pPlayer.unitsRequiredForGoldenAge(), (3, 1))
+		for iUnits, tExpected in ((2, (20, 22)), (10, (20, 30))):
+			aUnits = [addUnit(HUMAN, 'UNIT_WARRIOR', 2, 3) for iI in range(iUnits)]
+			pGeneral = addUnit(HUMAN, 'UNIT_GREAT_GENERAL', 2, 3)
+			pGeneral.giveExperience()
+			check('WARLORD_EXTRA_EXPERIENCE_PER_UNIT_PERCENT: experience of %d units from a great general' % iUnits,
+				sum([pUnit.getExperience() for pUnit in aUnits]), tExpected)
+			for pUnit in aUnits + [pGeneral]:
+				pUnit.kill(False, -1)
+
+		# Cities and technologies
+		(iBefore, eTech) = (pPlayer.calculateResearchModifier(findType('TECH_POTTERY')), findType('TECH_POTTERY'))
+		giveTech(HUMAN, 'TECH_FISHING')
+		check('TECH_COST_KNOWN_PREREQ_MODIFIER: % more research with another prerequisite', pPlayer.calculateResearchModifier(eTech) - iBefore, (20, 40))
+		iBefore = pCity.unhappyLevel(0)
+		pCity.changeHurryAngerTimer(10)
+		check('HURRY_POP_ANGER: more unhappy citizens after a hurry', pCity.unhappyLevel(0) - iBefore, (1, 0))
+		(iHappy, iUnhappy) = (pCity.happyLevel(), pMansa.getCapitalCity().unhappyLevel(0))
+		teamOf(HUMAN).assignVassal(pMansa.getTeam(), False)
+		check('VASSAL_HAPPINESS: more happy citizens of the master, more unhappy ones of the vassal',
+			(pCity.happyLevel() - iHappy, pMansa.getCapitalCity().unhappyLevel(0) - iUnhappy), ((1, 1), (2, 1)))
+
+		# Units: 20 % of a horse archer, 50 % and 20 % of the promotions
+		pHorse = addUnit(HUMAN, 'UNIT_HORSE_ARCHER', 2, 3)
+		for szPromotion in ('PROMOTION_GUERILLA3', 'PROMOTION_FLANKING2'):
+			pHorse.setHasPromotion(findType(szPromotion), True)
+		check('MAX_WITHDRAWAL_PROBABILITY: withdrawal %, and 10 more are allowed',
+			(pHorse.withdrawalProbability(), bool(pHorse.isPromotionValid(findType('PROMOTION_FLANKING1')))), ((90, False), (90, True)))
+		declareWar(HUMAN, INDIA)
+		def bonus(pDefender, pAttacker):
+			'% that the defender has against the attacker, from where it stands'
+			return pDefender.maxCombatStr(pDefender.plot(), pAttacker) / gc.getUnitInfo(pDefender.getUnitType()).getCombat() - 100
+		(pOwn, pEnemy) = (addUnit(HUMAN, 'UNIT_WARRIOR', 9, 2), addUnit(INDIA, 'UNIT_WARRIOR', 10, 2))
+		(iOwn, iEnemy) = (bonus(pOwn, pEnemy), bonus(pEnemy, pOwn))
+		CyMap().plot(9, 2).setWOfRiver(True, CardinalDirectionTypes.CARDINALDIRECTION_SOUTH)
+		check('RIVER_ATTACK_MODIFIER: % more for the enemy behind the river, and for the own unit behind it',
+			(bonus(pEnemy, pOwn) - iEnemy, bonus(pOwn, pEnemy) - iOwn), ((25, 25), (0, 25)))
+		makeSea()
+		addUnit(HUMAN, 'UNIT_GALLEY', 4, 10)
+		pEnemy.setXY(4, 9, False, True, False)
+		pOwn.setXY(3, 9, False, True, False)
+		iEnemy = bonus(pEnemy, pOwn)
+		pOwn.setXY(4, 10, False, True, False)
+		check('AMPHIB_ATTACK_MODIFIER: % more for the enemy against a unit on a ship', bonus(pEnemy, pOwn) - iEnemy, (50, 0))
+		pEnemy.kill(False, -1)
+		aiExperience = []
+		for iI in range(60):		# a warrior wins one of five such fights, for 4 * 640 / 220 points
+			(pOwn, pEnemy) = (addUnit(HUMAN, 'UNIT_WARRIOR', 9, 4), addUnit(INDIA, 'UNIT_MODERN_ARMOR', 10, 4))
+			(iOwn, iEnemy) = (pOwn.getID(), pEnemy.getID())
+			pEnemy.setDamage(84, -1)
+			attack(pOwn, CyMap().plot(10, 4))
+			aOwn = livingUnits(HUMAN, [iOwn])
+			aiExperience += [pUnit.getExperience() for pUnit in aOwn]
+			for pUnit in aOwn + livingUnits(INDIA, [iEnemy]):
+				pUnit.kill(False, -1)
+		t.note('%d of 60 warriors have won' % len(aiExperience))
+		check('MAX_EXPERIENCE_PER_COMBAT: experience of such a victory', max(aiExperience), (10, 11))
+
+		# The sea: a ship blockades the plots of the trade of India
+		eIndia = pIndia.getTeam()
+		for szTech in ('TECH_SAILING', 'TECH_ASTRONOMY'):
+			giveTech(INDIA, szTech)
+		def openSea():
+			return [(x, y) for x in range(2, 9) for y in range(10, 14) if CyMap().plot(x, y).isTradeNetwork(eIndia)]
+		for x in range(2, 9):
+			for y in range(10, 14):
+				CyMap().plot(x, y).setRevealed(eIndia, True, False, -1)
+		aSea = openSea()
+		pShip = addUnit(HUMAN, 'UNIT_FRIGATE', 8, 13)
+		pShip.getGroup().pushMission(MissionTypes.MISSION_PLUNDER, -1, -1, 0, False, True, MissionAITypes.NO_MISSIONAI, pShip.plot(), pShip)
+		(aNormal, aFar) = [[tPlot for tPlot in aSea if 8 - tPlot[0] > iRange] for iRange in (3, 5)]
+		t.check('the ranges of the blockade differ here', len(aSea) > len(aNormal) > len(aFar) > 0, True)
+		check('SHIP_BLOCKADE_RANGE: plots of the sea that are still open', openSea(), (aNormal, aFar))
+		if bTrait:
+			pPlayer.changeFreeTraitCount(findType(szTrait), -1)
+			t.check('the ship is still there without the trait: open plots', openSea(), aNormal)
+			giveTrait(HUMAN, szTrait)
+		CyMap().plot(5, 12).setPlotType(PlotTypes.PLOT_LAND, True, True)
+		check('OVERSEAS_TRADE_MODIFIER: trade with a city on an island, and with Delhi',
+			(pCity.calculateTradeProfit(pIndia.initCity(5, 12)), pCity.calculateTradeProfit(pIndia.getCapitalCity())), ((2, 1), (3, 1)))
+
+		# What a turn does
+		pCity.changeDefenseDamage(80)
+		check('MAX_CITY_DEFENSE_DAMAGE: damage of the defense after 80 %, and more is possible',
+			(pCity.getDefenseDamage(), bool(pCity.isBombardable(addUnit(INDIA, 'UNIT_CATAPULT', 16, 9)))), ((80, True), (50, False)))
+		pCity.setBombarded(False)
+		pTank = addUnit(HUMAN, 'UNIT_MODERN_ARMOR', 12, 9)
+		pTank.setDamage(50, -1)
+		(iTank, iOwner) = (pTank.getID(), pTank.plot().getOwner())
+		aiSpies = [addUnit(HUMAN, 'UNIT_SPY', 14, 7).getID() for iI in range(4)]
+		pCity.setBuildingProduction(findType('BUILDING_STONEHENGE'), 50)
+		pIndia.getCapitalCity().setNumRealBuilding(findType('BUILDING_STONEHENGE'), 1)
+		pPlayer.setGold(1000)
+		iGold = 1000 + pPlayer.calculateGoldRate()
+		yield 1
+		check('CITY_DEFENSE_DAMAGE_HEAL_RATE: damage a turn later', pCity.getDefenseDamage(), (75, 40))
+		check('ENEMY_HEAL_RATE: owner of the plot of a tank, and its damage a turn later', (iOwner, pPlayer.getUnit(iTank).getDamage()), ((INDIA, 45), (INDIA, 30)))
+		iGold = pPlayer.getGold() - iGold
+		t.note('%d gold more than the income' % iGold)
+		check('MAXED_BUILDING_GOLD_PERCENT: gold for 50 production in a wonder that India has, rounded', (iGold + 5) / 10 * 10, (50, 100))
+		yield 2
+
+		# A spy changes the civics of India, which has the trait too now
+		if bTrait:
+			giveTrait(INDIA, szTrait)
+		(eMission, eCivic) = (findType('ESPIONAGEMISSION_SWITCH_CIVIC'), findType('CIVIC_SLAVERY'))
+		teamOf(HUMAN).setHasTech(gc.getEspionageMissionInfo(eMission).getTechPrereq(), True, HUMAN, False, False)
+		giveTech(INDIA, 'TECH_BRONZE_WORKING')
+		t.adopt(HUMAN, 'CIVIC_SLAVERY')
+		teamOf(HUMAN).setEspionagePointsAgainstTeam(eIndia, 100000)
+		pDelhi = pIndia.getCapitalCity().plot()
+		iCost = pPlayer.getEspionageMissionCost(eMission, INDIA, pDelhi, eCivic)
+		pSpy = livingUnits(HUMAN, aiSpies)[0]
+		pPlayer.doEspionageMission(eMission, INDIA, pDelhi, eCivic, pSpy)
+		iPaid = 100000 - teamOf(HUMAN).getEspionagePointsAgainstTeam(eIndia)
+		t.note('the mission costs %d, and %d with a spy who has waited for %d turns' % (iCost, iPaid, pSpy.getFortifyTurns()))
+		check('ESPIONAGE_EACH_TURN_UNIT_COST_DECREASE: turns, and % of the cost, rounded', (pSpy.getFortifyTurns(), (iPaid * 100 / iCost + 2) / 5 * 5), ((3, 70), (3, 55)))
+		check('MIN_REVOLUTION_TURNS: the civic of India, and turns to the next change', (bool(pIndia.isCivic(eCivic)), pIndia.getRevolutionTimer()), ((True, 5), (True, 1)))
+		pIndia.getCapitalCity().setHasReligion(findType('RELIGION_HINDUISM'), True, False, False)
+		pIndia.convert(findType('RELIGION_HINDUISM'))
+		check('MIN_CONVERSION_TURNS: turns to the next change of the religion, after the anarchy', pIndia.getConversionTimer() - pIndia.getAnarchyTurns(), (5, 1))
+
+
+def occupation(t):
+	"""Borders/Occupation with iKeepTurns 3, iUnheldTurns 5 and bRetakeOnEnter 1: the land of an enemy where a unit ends the turn belongs to
+	the player of the unit, until it goes back"""
+	(x, y) = (12, 9)
+	pPlot = CyMap().plot(x, y)
+	(theirs, ours) = ((INDIA, -1), (HUMAN, HUMAN))
+	def owners():
+		'The owner and the occupier'
+		return (pPlot.getOwner(), pPlot.getOccupier())
+	def enter():
+		return addUnit(HUMAN, 'UNIT_MODERN_ARMOR', x, y)
+	noOtherWars()
+	declareWar(HUMAN, INDIA)
+	pTank = enter()
+	yield 1
+	t.check('a tank has ended the turn there, without the trait: owner, occupier', owners(), theirs)
+	giveTrait(HUMAN, 'TRAIT_TEST_OCCUPATION')
+	yield 1
+	t.check('with the trait', owners(), ours)
+	pTank.kill(False, -1)
+	yield 4
+	t.check('4 turns after the tank has gone', owners(), ours)
+	yield 1
+	t.check('5 turns after it (iUnheldTurns)', owners(), theirs)
+	pTank = enter()
+	yield 1
+	t.check('with another tank', owners(), ours)
+	pTank.kill(False, -1)
+	addUnit(INDIA, 'UNIT_WORKER', x, y).kill(False, -1)
+	t.check('a worker of India has been there', owners(), ours)
+	addUnit(INDIA, 'UNIT_WARRIOR', x, y).kill(False, -1)
+	t.check('a warrior of India has been there (bRetakeOnEnter)', owners(), theirs)
+	pTank = enter()
+	yield 1
+	makePeace(HUMAN, INDIA)
+	aTurns = []
+	while pPlot.getOccupier() == HUMAN and len(aTurns) < 8:
+		aTurns.append(pPlot.getOccupationTurns())
+		yield 1
+	t.check('after the peace: the turns that are left, turn by turn (iKeepTurns)', aTurns, [3, 2, 1, 0])
+	t.check('and then', owners(), theirs)
+
+
+def observer(t):
+	"""The AI observe mode: the player loses every city and unit, and what the types and promotions of the units do when they die (a scout,
+	a forest) does not happen. Such a scout would stay, and wait for orders in every turn of the observer"""
+	pPlayer = gc.getPlayer(HUMAN)
+	(eForest, ePromotion) = (findType('FEATURE_FOREST'), findType('PROMOTION_TEST_EVENTS'))
+	aPlots = [(8, 3), (8, 4), (9, 3), (9, 4)]
+	def addTestUnits(aPlots):
+		aUnits = [addUnit(HUMAN, 'UNIT_TEST_EVENTS', x, y) for x, y in aPlots]
+		for pUnit in aUnits:
+			pUnit.setHasPromotion(ePromotion, True)
+		return aUnits
+	def forests(aPlots):
+		return len([1 for x, y in aPlots if CyMap().plot(x, y).getFeatureType() == eForest])
+	t.check('forests before', forests(aPlots), 0)
+	iScouts = countUnits(HUMAN, 'UNIT_SCOUT')
+	addTestUnits(aPlots[:1])[0].kill(False, -1)
+	t.check('one of them dies in the game: scouts more, forests', (countUnits(HUMAN, 'UNIT_SCOUT') - iScouts, forests(aPlots)), (1, 1))
+	addTestUnits(aPlots[1:])
+	gc.getGame().startObserveMode()
+	t.check('the observe mode with three of them: cities, units, alive', (pPlayer.getNumCities(), pPlayer.getNumUnits(), bool(pPlayer.isAlive())), (0, 0, True))
+	t.check('forests: only that of the one before', forests(aPlots), 1)
+	yield 0
+	t.check('a unit that the observer gets later dies: units, forests', (addTestUnits(aPlots[1:2])[0].kill(False, -1), pPlayer.getNumUnits(), forests(aPlots))[1:], (0, 1))
+	yield RESTART
+	t.check('back at the start: observe mode, cities', (bool(gc.getGame().isObserveMode()), gc.getPlayer(HUMAN).getNumCities()), (False, 1))
+
+
+def movingCity(t):
+	"""RelocateDirection: the units in the city go along, but the ships only to water that they can be built for (iMinAreaSize: 20 plots for
+	a galleon). Else they put to sea with their cargo"""
+	makeSea(range(18, 25), range(8, 14))
+	CyMap().plot(22, 4).setPlotType(PlotTypes.PLOT_OCEAN, True, True)
+	pCity = gc.getPlayer(MANSA).getCapitalCity()
+	def places(*apThings):
+		return [(pThing.getX(), pThing.getY()) for pThing in apThings]
+	def atSea(pShip, x, y):
+		'At sea, and how far from the plot'
+		return (bool(pShip.plot().isWater()), plotDistance(pShip.getX(), pShip.getY(), x, y))
+	(pWarrior, pShip, pCargo) = [addUnit(MANSA, szUnit, 21, 7) for szUnit in ('UNIT_WARRIOR', 'UNIT_GALLEON', 'UNIT_WARRIOR')]
+	pCargo.setTransportUnit(pShip)
+	pCity.relocate(DirectionTypes.DIRECTION_EAST)
+	t.check('along the coast: city, warrior, ship, warrior on the ship', places(pCity, pWarrior, pShip, pCargo), [(22, 7)] * 4)
+	pCity.relocate(DirectionTypes.DIRECTION_SOUTH)
+	t.check('inland: city, warrior', places(pCity, pWarrior), [(22, 6)] * 2)
+	t.check('the ship is at sea, 1 plot from the old place', atSea(pShip, 22, 7), (True, 1))
+	t.check('the warrior on it: still on board, at the same place', (bool(pCargo.isCargo()), places(pCargo)), (True, places(pShip)))
+	(pShip, pBoat) = [addUnit(MANSA, szUnit, 22, 6) for szUnit in ('UNIT_GALLEON', 'UNIT_WORKBOAT')]
+	pCity.relocate(DirectionTypes.DIRECTION_SOUTH)
+	t.check('to a lake of one plot: city, warrior, work boat', places(pCity, pWarrior, pBoat), [(22, 5)] * 3)
+	t.check('a galleon does not go there: at sea, 2 plots from the old place', atSea(pShip, 22, 6), (True, 2))
+	yield 0
+
+
+CASES = [scenario, attitude, rivalTechCosts, ignoreTechPrereqs, nonMilitaryProduction, improvementSpecialists,
+	settledScientist, improvementWeight, ruleChanges, foodProduction, techShare, techShareFriends, freshWater, freeCitizens,
+	greatPeoplePool, timeZones, seaZones, buildingEras, facing, withdrawal, lastStand, barbarianFights, justWar, justWarAttitude,
+	provokeWar, nonAggression, submission, buyCity, submissionDemand, learnUniques, stackUniques, stackBuildings, vassalState,
+	pythonApi, coastalCombat, storm, congress, laws, ruleEffects, occupation, observer, movingCity]

@@ -2,8 +2,9 @@
 //
 // The great people of a city: bUnsettleGreatPeople of the traits (a settled great person becomes a unit again,
 // CvCity::unsettleGreatPerson), GreatPeopleHurry (gold for the missing great people points, CvCity::hurryGreatPeople),
-// iGreatPeoplePoolPercent (the points of the cities go to the bar of the capital, CvCity::doGreatPeoplePool) and the great person
-// chosen from the stored points (CvCity::chooseGreatPeopleUnit, CvCityAI::AI_chooseTraitGreatPerson).
+// iGreatPeoplePoolPercent (the points of the cities go to the bar of the capital, CvCity::doGreatPeoplePool and
+// CvPlayer::doGreatPeoplePoolBirth) and the great person chosen from the stored points (CvCity::doGreatPeopleBirth,
+// CvCity::chooseGreatPeopleUnit, CvCityAI::AI_chooseTraitGreatPerson).
 
 #include "CvGameCoreDLL.h"
 #include "CvGlobals.h"
@@ -258,6 +259,20 @@ void CvCity::createGreatPeopleFromProgress(UnitTypes eGreatPersonUnit)
 	createGreatPeople(eGreatPersonUnit, true, false);
 }
 
+// Each turn, after the points of the turn: a full bar gives a great person (moved here from doGreatPeople by Trait Workshop)
+void CvCity::doGreatPeopleBirth()
+{
+	if (getGreatPeopleProgress() >= GET_PLAYER(getOwnerINLINE()).greatPeopleThreshold(false))
+	{
+		UnitTypes eGreatPeopleUnit = chooseGreatPeopleUnit();
+
+		if (eGreatPeopleUnit != NO_UNIT)
+		{
+			createGreatPeopleFromProgress(eGreatPeopleUnit);
+		}
+	}
+}
+
 // iGreatPeoplePoolPercent of the traits (added by Trait Workshop): the share of the points that reaches the capital
 int CvPlayer::getGreatPeoplePoolPercent() const
 {
@@ -347,6 +362,18 @@ bool CvCity::doGreatPeoplePool()
 	}
 
 	return true;
+}
+
+// Each turn after all cities, whose points are in the bar of the capital then: so the great person comes in the turn that the screens
+// show (getGreatPeopleBarRate), however the cities are ordered (added by Trait Workshop)
+void CvPlayer::doGreatPeoplePoolBirth()
+{
+	CvCity* pCapital = getCapitalCity();
+
+	if (pCapital != NULL && getGreatPeoplePoolPercent() > 0 && !pCapital->isDisorder())
+	{
+		pCapital->doGreatPeopleBirth();
+	}
 }
 
 // The help of the great people bar with iGreatPeoplePoolPercent of the traits (added by Trait Workshop)

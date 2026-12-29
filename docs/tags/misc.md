@@ -50,7 +50,7 @@
 - 操作中の文明は都市とユニットをすべて失い、戦争・従属・取引もなくなるが、**生きたまま**残る（`CvPlayer::isObserver`。BtS の AI 自動プレイのように滅ぼすと、exe が地図のクリックやホイールを受け付けなくなる）。
 - 手番はユニットがないので Enter（ふつうのターン終了）を待って止まる。
 - Space で連続再生と停止を切り替える（`CvEventManager.py`。連続再生は `CvGame::update` が手番を自動で終える）。
-- 観戦者は外交・宣戦の対象にならず（`canContact`・`canDeclareWar`）、イベントと志向の Python フック、定期的な文明のランキング（`CvTopCivs`）も動かない。
+- 観戦者は外交・宣戦の対象にならず（`canContact`・`canDeclareWar`）、イベント、フックと `Actions`、定期的な文明のランキング（`CvTopCivs`）も動かない。ユニットと昇進のフックと `Actions`（`CvUnit::doUnitEvent`）も 2026-12-29 から止めた: 観戦を始めて消えるユニットの `OnDeath` で、新しいユニットなどが観戦者に残っていた。
 - 滅びない（`verifyAlive`）。
 - 地図はデバッグモードで全表示する（`updateDebugModeCache` が観戦中はチートなしでも通す。保存されないので `CvGame::update` で戻す）。
 - 案内は `CvMainInterface.py` の `EndTurnText`（`TXT_KEY_OBSERVE_*`）。

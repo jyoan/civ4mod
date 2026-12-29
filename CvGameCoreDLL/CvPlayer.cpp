@@ -2554,6 +2554,8 @@ void CvPlayer::doTurn()
 
 	fixSharedFood(false);	// added by Trait Workshop
 
+	doGreatPeoplePoolBirth();	// iGreatPeoplePoolPercent of the traits (added by Trait Workshop), after the points of all cities
+
 	if (getGoldenAgeTurns() > 0)
 	{
 		changeGoldenAgeTurns(-1);

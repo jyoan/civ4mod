@@ -796,6 +796,7 @@ public:
 	bool isWonderReplica(BuildingTypes eBuilding) const;	// Exposed to Python
 	int getWonderReplicaCostModifier(BuildingTypes eBuilding) const;
 	int getGreatPeoplePoolPercent() const;			// iGreatPeoplePoolPercent of the traits (added by Trait Workshop, CvGreatPeople.cpp)
+	void doGreatPeoplePoolBirth();					// added by Trait Workshop
 	int getGreatPeopleHurryGold() const;			// Exposed to Python
 	UnitTypes getGreatPeopleHurryUnit() const;		// Exposed to Python: GreatPeopleHurry of the traits (added by Trait Workshop)
 	int getCityRadiusGreatGeneralRateModifier(const CvPlot* pPlot) const;	// added by Trait Workshop

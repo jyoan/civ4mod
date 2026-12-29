@@ -12277,15 +12277,11 @@ void CvCity::doGreatPeople()
 		changeGreatPeopleUnitProgress(((UnitTypes)iI), getGreatPeopleUnitRateWithTraits((UnitTypes)iI));	// with GreatPeopleClassRateModifiers (changed by Trait Workshop)
 	}
 
-	if (getGreatPeopleProgress() >= GET_PLAYER(getOwnerINLINE()).greatPeopleThreshold(false))
+	// The birth is in CvGreatPeople.cpp. With iGreatPeoplePoolPercent of the traits, the capital waits for the points of the other
+	// cities (CvPlayer::doGreatPeoplePoolBirth) (changed by Trait Workshop)
+	if (GET_PLAYER(getOwnerINLINE()).getGreatPeoplePoolPercent() <= 0 || !isCapital())
 	{
-		// The choice and the birth are shared with GreatPeopleHurry of the traits (changed by Trait Workshop)
-		UnitTypes eGreatPeopleUnit = chooseGreatPeopleUnit();
-
-		if (eGreatPeopleUnit != NO_UNIT)
-		{
-			createGreatPeopleFromProgress(eGreatPeopleUnit);
-		}
+		doGreatPeopleBirth();
 	}
 }
 

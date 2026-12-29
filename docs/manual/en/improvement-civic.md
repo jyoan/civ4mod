@@ -659,7 +659,7 @@ Several tags in `SpecialistInfo` give a specialist the same effect as the buildi
 - Value: `DIRECTION_NORTH` to `DIRECTION_NORTHWEST`. Omitted: a normal project.
 - When it is completed, the city that built it moves 1 tile in that direction (with the trait `RelocateWaterRanges`, across water to the land beyond). It stays the same city with new coordinates, so population, food, culture, buildings, settled great people and so on all stay.
 - **Conditions to move:** a land tile with no visible enemy where a city can be founded (the distance between cities includes the trait `iMinCityRangeChange`). Directions that do not meet them are not on the production list.
-- The units of your team in the city move with it. The old place does not become ruins.
+- The units of your team in the city move with it. If the destination is not on the coast, the ships put out to the nearest sea instead. The old place does not become ruins.
 - Select a city that is producing a move to see the destination and its city area in green.
 - To build it again and again set `iMaxTeamInstances` and `iMaxGlobalInstances` to -1, and limit who can use it with `PrereqOrTraits`.
 - The usual handling of a project (the announcement, the number of projects of the team) does not happen. The trait hook `PyOnProjectBuilt` is called.
