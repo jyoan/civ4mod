@@ -1701,7 +1701,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_HUNMINJEONGEUM`（訓民正音、短縮名「正音」） | 集賢殿から紙で得る志向。`CityEffects`（条件なし）の `PopulationCommercePercents` 研究 20 |
 | `LEADER_DIDO`（ディードー） | カルタゴの 2 人目の指導者（2026-12-25）。AI の性格と外交の音楽はハンニバルの複製、絵はハトシェプスト。好きな社会制度は世襲制。フレーバーは成長 5・金 2。金融志向・海洋志向・`TRAIT_OXHIDE` |
 | `TRAIT_OXHIDE`（牛の皮、短縮名「牛皮」） | ディードーの志向。`bFoundInForeignTerritory`、`NewCityCultureLevel` 未熟、`iNonMilitaryProductionModifier` 25。説明文は自動 |
-| `LEADER_BASIL_II`（バシレイオス2世） | ビザンチンの 2 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽はユスティニアヌス1世の複製。好きな社会制度は官僚制、宗教はキリスト教。フレーバーは軍事 5・金 2。攻撃志向・組織志向。固有の志向はなし（v4 以降で考える） |
+| `LEADER_BASIL_II`（バシレイオス2世） | ビザンチンの 2 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽はユスティニアヌス1世の複製。好きな社会制度は官僚制、宗教はキリスト教。フレーバーは軍事 5・金 2。攻撃志向・組織志向。固有の志向はなし（v4 以降で考える）。**2026-12-30、ユーザーの決定で 3.0 では隠した**（`CIV4CivilizationInfos.xml` のビザンチンの `Leaders` でコメントにした。指導者・絵・テキストは残してある。戻すときはコメントを外し、マニュアルと README の数を直す） |
 | `TRAIT_THEMATA`（テマ制、短縮名「テマ」） | ビザンチンの文明の志向の 2 つ目（2026-12-28 にバシレイオス2世から移した）。中身はなく、`BUILD_THEME_FORT` の `PrereqOrTraits` の対象（説明文は固有の施設の行が出る） |
 | `IMPROVEMENT_THEME_FORT`・`BUILD_THEME_FORT`（テマの砦） | 要塞とその建設の複製。施設は `ReplacedImprovement`、`AdjacentImprovementYieldChanges`（農場 1 つにつき商業 +1）、`iMaxPerCity` 1、`iRange` 2、`iHealRateChange` 10、`iRangeDefenseModifier` 25、`iPlotVisibilityChange` 1、`iAIWeight` 200。作業は `ReplacedBuild` が要塞で、時間と前提技術（数学）は同じ。3D とボタンは要塞 |
 | `LEADER_ITZCOATL`（イツコアトル） | アステカの 2 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽はモンテスマの複製。好きな社会制度は封建制度。フレーバーは成長 5・軍事 2。帝国主義志向・創造志向・`TRAIT_LAKE_CAPITAL` |

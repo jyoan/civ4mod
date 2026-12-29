@@ -592,10 +592,12 @@
 					<LeaderName>LEADER_JUSTINIAN</LeaderName>
 					<bLeaderAvailability>1</bLeaderAvailability>
 				</Leader>
+				<!-- LEADER_BASIL_II is held back from v3: no unique trait yet (added by Trait Workshop)
 				<Leader>
 					<LeaderName>LEADER_BASIL_II</LeaderName>
 					<bLeaderAvailability>1</bLeaderAvailability>
 				</Leader>
+				-->
 			</Leaders>
 			<Traits>
 				<Trait>

@@ -17,9 +17,9 @@ Beyond the Sword a trait of its own:
   Byzantium get two. Fourteen are new civilizations of this mod: the Vatican,
   the Huns, Hawaii, the Vandals, the Mapuche, the Iroquois, Brazil, Venice,
   Austria, the Minoans, the Hittites, Indonesia, Assyria and Ryukyu.
-- The 91 leaders have two basic traits of the game and get a third, unique
+- The 90 leaders have two basic traits of the game and get a third, unique
   trait (Crossing the Alps for Hannibal, Grande Armee for Napoleon, Sakoku for
-  Tokugawa...), with a few exceptions. Thirty-nine of them are new leaders.
+  Tokugawa...), with a few exceptions. Thirty-eight of them are new leaders.
 
 The aim is that every civilization plays differently: the effects do not repeat,
 and many of them are rules that the game did not have before (Egypt digs rivers,

@@ -14,7 +14,7 @@ Delete the folder of 2.0 before you extract 3.0, and start a new game: saved gam
 
 ## Trait Workshop: Civilizations
 
-There are now 48 civilizations and 91 leaders (38 and 61 in 2.0).
+There are now 48 civilizations and 90 leaders (38 and 61 in 2.0).
 
 ### Ten new civilizations
 
@@ -33,12 +33,11 @@ Each of them also has a unique unit and a unique building or improvement.
 | Assyria | Spoils of Clay | Tiglath-Pileser III: Provinces of the Empire<br>Ashurbanipal: Siege of Babylon | Conquered cities bring technologies. One king occupies the land of the enemy tile by tile, the other starves the cities out. |
 | Ryukyu | Bridge of Nations | Sho Shin: The Aji of Shuri | The vassal of several masters at once, and better off with each of them. The castles in the country make the capital grow. |
 
-### Nineteen new leaders of the other civilizations
+### Eighteen new leaders of the other civilizations
 
 | Leader | Civilization | Unique trait | In short |
 |---|---|---|---|
 | Itzcoatl | Aztec | City on the Lake | Works the lakes from the start, and turns them into fields and roads with the Chinampa. |
-| Basil II | Byzantium | (none) | Aggressive and Organized, to make the most of the two traits of Byzantium. |
 | Dido | Carthage | Oxhide | Founds cities in the territory of others. |
 | Medb | Celtia | Cattle Raid of Cooley | Her project stops the rest of the world for a few turns. |
 | Duke of Zhou | China | Enfeoffment | Makes his distant cities independent, as vassals under their own lords. |
@@ -139,7 +138,7 @@ Beyond the Sword 3.19 用です。
 
 ## Trait Workshop: Civilizations
 
-48 文明、91 人の指導者になりました（2.0 は 38 文明、61 人）。
+48 文明、90 人の指導者になりました（2.0 は 38 文明、61 人）。
 
 ### 新しい 10 文明
 
@@ -158,12 +157,11 @@ Beyond the Sword 3.19 用です。
 | アッシリア | 粘土板の戦利品 | ティグラト・ピレセル3世「帝国の属州」<br>アッシュールバニパル「バビロンの包囲」 | 征服した都市から技術を持ち帰る。敵の土地を 1 タイルずつ占領する王と、都市を囲んで開城させる王 |
 | 琉球 | 万国津梁 | 尚真王「首里に集う按司」 | 同時に何か国もの属国になり、宗主国が増えるほど得をする。地方のグスクが首都を育てる |
 
-### ほかの文明の新しい指導者 19 人
+### ほかの文明の新しい指導者 18 人
 
 | 指導者 | 文明 | 固有の志向 | ひとことで |
 |---|---|---|---|
 | イツコアトル | アステカ | 湖上の都 | 最初から湖で働け、チナンパで湖を畑と道に変える |
-| バシレイオス2世 | ビザンチン | （なし） | 攻撃志向と組織志向で、ビザンチンの 2 つの志向を生かす |
 | ディードー | カルタゴ | 牛の皮 | ほかの文明の領土の中に都市を建てる |
 | メイヴ | ケルト | クアルンゲの牛捕り | 固有のプロジェクトで、ほかの文明を数ターン止める |
 | 周公旦 | 中国 | 封建 | 遠い都市を、諸侯の治める属国として独立させる |

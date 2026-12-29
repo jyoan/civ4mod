@@ -1,6 +1,6 @@
 # Civilizations and leaders
 
-Trait Workshop: Civilizations adds **14 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans, the Hittites, Indonesia, Assyria and Ryukyu) and 39 leaders to the 34 civilizations of BtS. It gives each of the 48 civilizations a **civilization trait** (two for Germany, Japan and Byzantium) and 90 of the 91 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are five exceptions: Hannibal has two unique traits, Basil II has none, Charles I and Charles V have no basic trait but play two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
+Trait Workshop: Civilizations adds **14 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans, the Hittites, Indonesia, Assyria and Ryukyu) and 38 leaders to the 34 civilizations of BtS. It gives each of the 48 civilizations a **civilization trait** (two for Germany, Japan and Byzantium) and each of the 90 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are four exceptions: Hannibal has two unique traits, Charles I and Charles V have no basic trait but play two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
 
 - The help texts in the game (the screen where you choose the civilization and the leader, the Civilopedia, the text of the flag) have the exact numbers. Here are only the main points. The numbers may change with balance updates.
 - The game options No Civilization Traits and No Leader Traits turn off the civilization traits or the unique traits of the leaders (`misc.md`).
@@ -18,7 +18,7 @@ Each civilization has a civilization trait (Germany, Japan and Byzantium have tw
 | [Arabia](#arabia) | **Last Prophet**<br>The prophet who comes last. Even if you lose the race for religions, the last one is yours, so you need not rush. | Saladin: Coexistence<br>Harun al-Rashid: One Thousand and One Nights |
 | [Aztec](#aztec) | **Human Sacrifice**<br>Workers used up like small great people. Fast terraforming and an economy that turns people into resources. | Montezuma: Flower War<br>Itzcoatl (v3): City on the Lake |
 | [Babylon](#babylon) | **Astronomical Diaries**<br>A science civilization that piles up records. The earlier a library is built, the more research it gives as the eras pass. | Hammurabi: Law Code |
-| [Byzantium](#byzantium) | **Taxis, Theme System**<br>The buildings of faith are the strength of the army, and fields and forts hold the border. The more religious buildings, the stronger the troops. | Justinian I: Hagia Sophia<br>Basil II (v3): none |
+| [Byzantium](#byzantium) | **Taxis, Theme System**<br>The buildings of faith are the strength of the army, and fields and forts hold the border. The more religious buildings, the stronger the troops. | Justinian I: Hagia Sophia |
 | [Carthage](#carthage) | **Mercenaries**<br>A merchant state that buys its army. The treasury turns into ready troops with experience. | Hannibal: Crossing the Alps, Italian Campaign<br>Dido (v3): Oxhide |
 | [Celtia](#celtia) | **Druid Forest**<br>Living with the forest. The more forest you keep, the more happiness and military strength. | Brennus: Vae Victis<br>Boudica: Queen of Revenge<br>Medb (v3): Cattle Raid of Cooley |
 | [China](#china) | **Hundred Schools**<br>Which thinker goes to which city shapes the state. Planning the combination is a pleasure no other civilization offers. | Qin Shi Huang: Corvee<br>Mao Zedong: Great Leap Forward<br>Duke of Zhou (v3): Enfeoffment |
@@ -139,9 +139,6 @@ Each civilization has a civilization trait (Germany, Japan and Byzantium have tw
 **Justinian I** (Spiritual, Imperialistic): **Hagia Sophia** (`TRAIT_HAGIA_SOPHIA`)
 - Effect: founding a religion gives 2 missionaries; building a monastery by production gives 1 missionary. Monasteries never become obsolete. +100% production of cathedrals.
 - In short: an emperor who spreads his religion fast. Monasteries that never become obsolete keep the Taxis strong to the end.
-
-**Basil II** (Aggressive, Organized; v3): no unique trait
-- In short: a leader who makes the most of the Taxis and the Theme System with the Aggressive and Organized traits.
 
 ## Carthage
 
