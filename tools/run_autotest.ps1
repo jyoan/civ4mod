@@ -9,10 +9,13 @@
 # case, or after a change of one, to see whether it passes by luck.
 # -Scenario ROUND starts the scenario another way (SCENARIOS of a file with the cases): for the cases made for it, and the game has to be
 # started for it. A run without -Scenario needs a new start after that too.
+# -World 'MAUI HAWAII, DIDO CARTHAGE' is a game of these leaders on the map of the Earth instead of the scenario, where the AI plays alone for
+# -AiTurns (tools\make_world_scenario.py). What every player did is in AutoTest_aiuse.tsv then: python -I tools\ai_report.py prints it.
 # After the run the game stays open and takes requests, so a case can be corrected and tried again without a new start:
 #   ... -File tools\run_autotest.ps1 -Cases facing,storm    runs these cases of tools\autotest\CvAutoTestCases.py, read again from the file
 #   ... -File tools\run_autotest.ps1 -Cases CIVS            runs those of a list: the real civilizations (CvAutoTestCivs.py, only in civ-design)
 #   ... -File tools\run_autotest.ps1 -Cases all             runs all of them; with -AiTurns 30 the AI plays alone after them
+#   ... -File tools\run_autotest.ps1 -Cases SCREENS         takes the pictures for what only eyes can check. They go to Logs\AutoTest_pictures
 #   ... -File tools\run_autotest.ps1 -CodeFile some.py      runs Python code in the game (CvAutoTest.py, Runner.readRequest)
 #
 # SkipMainMenu and ForceScenario of the .ini leave one button, so it needs one click. A popup that the runner cannot avoid gets clicks too
@@ -26,7 +29,7 @@
 # Exit codes: 0 = every case passed, 1 = a case failed, a crash, or no result in time, 2 = Civ4 is already running (nothing was started)
 
 param([int]$AiTurns = 30, [int]$Seconds = 900, [switch]$NoStart, [switch]$Close, [string]$Cases = '', [string]$CodeFile = '', [int]$Seed = 1,
-	[string]$Scenario = '')
+	[string]$Scenario = '', [string]$World = '')
 
 $ErrorActionPreference = 'Stop'
 
@@ -36,6 +39,8 @@ $logs = Join-Path $user 'Logs'
 $log = Join-Path $logs 'AutoTest.log'
 $request = Join-Path $logs 'AutoTest_request.py'
 $owned = Join-Path $logs 'AutoTest_game.txt'
+$answer = Join-Path $logs 'AutoTest_answer.txt'
+$pictures = Join-Path $logs 'AutoTest_pictures'
 $saves = Join-Path $user 'Saves\single'
 $started = Get-Date
 
@@ -78,16 +83,21 @@ function Close-AutoTestGame {
 	Write-Output 'run_autotest: closed the game of the tests'
 }
 
-function Read-Log {
-	if (-not (Test-Path -LiteralPath $log)) {
-		return @()
+# What the game has written to the log since the last call. The reader stays open, as the game keeps the file open too
+$reader = $null
+function Read-NewLines {
+	if ($null -eq $script:reader) {
+		if (-not (Test-Path -LiteralPath $log)) {
+			return
+		}
+		$stream = New-Object IO.FileStream($log, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite)
+		$script:reader = New-Object IO.StreamReader($stream, [Text.Encoding]::UTF8)
 	}
-	# The game keeps the file open
-	$stream = New-Object IO.FileStream($log, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite)
-	$reader = New-Object IO.StreamReader($stream, [Text.Encoding]::UTF8)
-	$text = $reader.ReadToEnd()
-	$reader.Close()
-	return @($text -split "`r?`n" | Where-Object { $_ -ne '' })
+	while ($null -ne ($line = $script:reader.ReadLine())) {
+		if ($line -ne '') {
+			$line
+		}
+	}
 }
 
 # The first bytes of a save name its mod
@@ -131,42 +141,135 @@ function Restore-PlayerSaves {
 	}
 }
 
-Add-Type @'
+Add-Type -ReferencedAssemblies System.Drawing @'
 using System;
+using System.Drawing;
+using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
+using System.Threading;
 public class AutoTestWindow {
 	[StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left, Top, Right, Bottom; }
-	[DllImport("user32.dll")] public static extern bool GetClientRect(IntPtr window, out RECT rect);
-	[DllImport("user32.dll")] public static extern bool PostMessage(IntPtr window, uint message, IntPtr w, IntPtr l);
+	[DllImport("user32.dll")] static extern bool GetClientRect(IntPtr window, out RECT rect);
+	[DllImport("user32.dll")] static extern bool PostMessage(IntPtr window, uint message, IntPtr w, IntPtr l);
+	[DllImport("user32.dll")] static extern bool PrintWindow(IntPtr window, IntPtr dc, uint flags);
+	[DllImport("user32.dll")] static extern bool IsIconic(IntPtr window);
+	[DllImport("user32.dll")] static extern bool ShowWindow(IntPtr window, int command);
+	[DllImport("user32.dll")] static extern bool SetProcessDPIAware();
 	static int width = 1280, height = 800;		// of the game while its window is minimized: it runs on, and gets the clicks
-	public static void Click(IntPtr window, double x, double y) {
+	static AutoTestWindow() { SetProcessDPIAware(); }
+	static void Send(IntPtr window, uint message, int w, int x, int y, int wait) {
+		PostMessage(window, message, (IntPtr)w, (IntPtr)((y << 16) | x));
+		Thread.Sleep(wait);
+	}
+	public static void Click(IntPtr window, int x, int y) {
+		Send(window, 0x0200, 0, x, y, 120);		// WM_MOUSEMOVE: the button lights up
+		Send(window, 0x0201, 1, x, y, 80);		// WM_LBUTTONDOWN
+		Send(window, 0x0202, 0, x, y, 80);		// WM_LBUTTONUP
+	}
+	// At a part of the width and the height
+	public static void ClickAt(IntPtr window, double x, double y) {
 		RECT rect;
 		if (!GetClientRect(window, out rect)) return;
 		if (rect.Right > 0) { width = rect.Right; height = rect.Bottom; }
-		IntPtr place = (IntPtr)(((int)(y * height) << 16) | (int)(x * width));
-		PostMessage(window, 0x0200, IntPtr.Zero, place);	// WM_MOUSEMOVE: the button lights up
-		System.Threading.Thread.Sleep(120);
-		PostMessage(window, 0x0201, (IntPtr)1, place);		// WM_LBUTTONDOWN
-		System.Threading.Thread.Sleep(80);
-		PostMessage(window, 0x0202, IntPtr.Zero, place);	// WM_LBUTTONUP
-		System.Threading.Thread.Sleep(80);
+		Click(window, (int)(x * width), (int)(y * height));
+	}
+	// The window alone, also when others lie over it. A minimized one is opened behind them, without the focus
+	public static void Picture(IntPtr window, string path) {
+		RECT rect;
+		if (IsIconic(window)) { ShowWindow(window, 4); Thread.Sleep(700); }
+		GetClientRect(window, out rect);
+		using (Bitmap bitmap = new Bitmap(rect.Right, rect.Bottom)) {
+			using (Graphics graphics = Graphics.FromImage(bitmap)) {
+				IntPtr dc = graphics.GetHdc();
+				PrintWindow(window, dc, 3);		// only the client area, drawn by the 3D engine
+				graphics.ReleaseHdc(dc);
+			}
+			bitmap.Save(path, ImageFormat.Png);
+		}
 	}
 }
 '@
 
 # The runner writes PRESS when a popup keeps the game from saving or loading: clicks down the middle of the popup at the right, where the
 # button of a longer text is lower (from the second line of a list: the first is "Examine City" in the one for the production), and one on
-# the OK of a picture. The number of the PRESS answered so far comes back
-function Push-Popup([string[]]$lines, [int]$answered) {
-	$presses = @($lines -match '  PRESS ').Count
-	$game = Get-Game
-	if ($presses -gt $answered -and $null -ne $game) {
-		foreach ($y in @(0.27, 0.295, 0.32, 0.345, 0.37, 0.395)) {
-			[AutoTestWindow]::Click($game.MainWindowHandle, 0.83, $y)
+# the OK of a picture and one on that of a new technology. If that does not help, the text is longer than the popup: its scroll bar comes
+# first, and the buttons go down to the end of the popup
+function Push-Popup($window, [int]$try) {
+	$places = @(0.27, 0.295, 0.32, 0.345, 0.37, 0.395)
+	if ($try -gt 2) {
+		foreach ($i in 1..3) {
+			[AutoTestWindow]::ClickAt($window, 1233 / 1280, 505 / 800)
 		}
-		[AutoTestWindow]::Click($game.MainWindowHandle, 0.389, 0.8275)
+		$places += @(0.42, 0.445, 0.47, 0.495, 0.52, 0.545, 0.57, 0.595, 0.62, 0.65)
 	}
-	return $presses
+	foreach ($y in $places) {
+		[AutoTestWindow]::ClickAt($window, 0.83, $y)
+	}
+	[AutoTestWindow]::ClickAt($window, 0.389, 0.8275)
+	[AutoTestWindow]::ClickAt($window, 0.506, 0.7325)
+}
+
+# The runner writes SCREEN and what a case wants from the window (Case.picture and the functions after it), and waits for the answer
+function Invoke-Screen($window, [string]$what, [string[]]$words) {
+	switch ($what) {
+		'PICTURE' {
+			[void](New-Item -ItemType Directory -Force -Path $pictures)
+			[AutoTestWindow]::Picture($window, (Join-Path $pictures "$($words[0]).png"))
+			$script:taken++
+		}
+		'CLICK' { [AutoTestWindow]::Click($window, $words[0], $words[1]) }
+	}
+	[IO.File]::WriteAllText($answer, $what)
+}
+
+# Goes along with a run until its END, answers the runner and keeps the lines of the log in $lines. In a new game it presses the button in
+# the menu first
+$lines = New-Object Collections.Generic.List[string]
+$taken = 0
+function Wait-Run([datetime]$end, [bool]$new) {
+	$begin = Get-Date
+	$clicked = $begin
+	$looked = [datetime]::MinValue
+	$tries = 0
+	$menu = $new
+	$saved = -not $new
+	while ((Get-Date) -lt $end) {
+		Start-Sleep -Milliseconds 80
+		if (((Get-Date) - $looked).TotalSeconds -ge 1) {
+			$looked = Get-Date
+			$game = Get-Game
+			if (-not $saved) {
+				$saved = Save-GameNumber $game
+			}
+			if ($null -eq $game -and (-not $new -or ($looked - $begin).TotalSeconds -gt 20)) {
+				Write-Output 'run_autotest: the game has ended by itself (tools\crashdump.py reads the dump)'
+				return
+			}
+			# The game starts 2 seconds after the click. A click before the menu is there is lost, so it comes again until then
+			if ($menu -and $null -ne $game -and $script:lines.Count -gt 0 -and ($looked - $clicked).TotalSeconds -ge 6) {
+				[AutoTestWindow]::ClickAt($game.MainWindowHandle, 638 / 1280, 395 / 800)
+				$clicked = Get-Date
+			}
+		}
+		foreach ($line in @(Read-NewLines)) {
+			$script:lines.Add($line)
+			if ($line -match 'event setPlayerAlive') {
+				$menu = $false
+			}
+			elseif ($line -match '^ *[\d.]+  PRESS ') {
+				$tries++
+				Push-Popup $game.MainWindowHandle $tries
+				continue
+			}
+			elseif ($line -match '^ *[\d.]+    SCREEN (\w+) (.*)$') {
+				Invoke-Screen $game.MainWindowHandle $Matches[1] ($Matches[2] -split ' ')
+			}
+			elseif ($line -match '^ *[\d.]+  END ') {
+				return
+			}
+			$tries = 0
+		}
+	}
 }
 
 function Write-Results([string[]]$lines) {
@@ -189,8 +292,8 @@ if ($code -ne '') {
 	$code = "seed($Seed)`n$code"
 }
 
-$first = -1		# the line of the log where the results begin; -1: with the last run
 $running = $null -ne (Get-Game)
+$end = $started.AddSeconds($Seconds)
 if (-not $running) {
 	Restore-PlayerSaves
 }
@@ -199,41 +302,31 @@ elseif (-not $NoStart) {
 		Write-Output 'run_autotest: Civ4 is already running; nothing started. Ask the user to close it, or use -Cases when it is the game of the tests.'
 		exit 2
 	}
-	if ($Scenario -ne '') {
+	if ($Scenario -ne '' -or $World -ne '') {
 		Write-Output 'run_autotest: another start of the scenario needs a new game; close this one first (-NoStart -Close).'
 		exit 2
 	}
-	$end = $started.AddSeconds($Seconds)
-	$answered = @((Read-Log) -match '  PRESS ').Count - 1
 	# The run of an earlier call can still go on
-	while ((Get-Date) -lt $end -and $null -ne (Get-Game) -and -not (@((Read-Log) -match '  (REQUEST$|END )')[-1] -match '  END ')) {
-		$answered = Push-Popup (Read-Log) $answered
-		Start-Sleep -Milliseconds 500
+	if (-not (@(@(Read-NewLines) -match '  (REQUEST$|END )')[-1] -match '  END ')) {
+		Wait-Run $end $false
+		$lines.Clear()
+		$taken = 0
 	}
-	$first = (Read-Log).Count
 	[IO.File]::WriteAllText("$request.new", $code, (New-Object Text.ASCIIEncoding))
 	Move-Item -LiteralPath "$request.new" -Destination $request -Force
-	$lines = @()
-	$answered = 0
-	while ((Get-Date) -lt $end -and -not ($lines -match '  END ')) {
-		Start-Sleep -Milliseconds 500
-		$lines = @(Read-Log | Select-Object -Skip $first)
-		$answered = Push-Popup $lines $answered
-		if ($null -eq (Get-Game)) {
-			Write-Output 'run_autotest: the game has ended by itself (tools\crashdump.py reads the dump)'
-			break
-		}
-	}
+	Wait-Run $end $false
 }
 
 if (-not $NoStart -and -not $running) {
-	$first = 0
 	$options = @('--ai-turns', $AiTurns, '--seed', $Seed)
 	if ($names.Count -gt 0 -and -not ($names -contains 'all')) {
 		$options += @('--cases', ($names -join ','))
 	}
 	if ($Scenario -ne '') {
 		$options += @('--scenario', $Scenario)
+	}
+	if ($World -ne '') {
+		$options += @('--world', $World, '--ai-seconds', [Math]::Max(120, $Seconds - 60))
 	}
 	& python -I (Join-Path $PSScriptRoot 'make_autotest_mod.py') $options
 	if ($LASTEXITCODE -ne 0) {
@@ -251,43 +344,18 @@ if (-not $NoStart -and -not $running) {
 		exit $LASTEXITCODE
 	}
 
-	$end = $started.AddSeconds($Seconds)
-	$clicked = $started
-	$answered = 0
-	$saved = $false
-	while ((Get-Date) -lt $end) {
-		Start-Sleep -Milliseconds 500
-		$game = Get-Game
-		if (-not $saved) {
-			$saved = Save-GameNumber $game
-		}
-		if ($null -eq $game -and ((Get-Date) - $started).TotalSeconds -gt 20) {
-			Write-Output 'run_autotest: the game has ended by itself (tools\crashdump.py reads the dump)'
-			break
-		}
-		$lines = Read-Log
-		if ($lines -match '  END ') {
-			break
-		}
-		$answered = Push-Popup $lines $answered
-		# The game starts 2 seconds after the click. A click before the menu is there is lost, so it comes again until then
-		if ($null -ne $game -and $lines.Count -gt 0 -and -not ($lines -match 'event setPlayerAlive') -and ((Get-Date) - $clicked).TotalSeconds -ge 6) {
-			[AutoTestWindow]::Click($game.MainWindowHandle, 638 / 1280, 395 / 800)
-			$clicked = Get-Date
-		}
-	}
+	Wait-Run $started.AddSeconds($Seconds) $true
 }
 
-$lines = Read-Log
-if ($first -lt 0) {
-	$first = 0
-	for ($i = 0; $i -lt $lines.Count; $i++) {
-		if ($lines[$i] -match '  REQUEST$') {
-			$first = $i
+if ($NoStart) {
+	# The last run
+	foreach ($line in @(Read-NewLines)) {
+		if ($line -match '  REQUEST$') {
+			$lines.Clear()
 		}
+		$lines.Add($line)
 	}
 }
-$lines = @($lines | Select-Object -Skip $first)
 # Every check of a request for some cases or with code of its own, and only the results of a long run
 if ($running -and -not $NoStart -and -not ($names -contains 'all')) {
 	$lines | ForEach-Object { Write-Output $_ }
@@ -304,6 +372,9 @@ if ($null -ne $errors -and $errors.Length -gt 0) {
 	Write-Output "run_autotest: $($errors.FullName) has $($errors.Length) bytes"
 }
 Write-Output "run_autotest: every check is in $log"
+if ($taken -gt 0) {
+	Write-Output "run_autotest: $taken pictures in $pictures"
+}
 if ($Close) {
 	Close-AutoTestGame
 	if ($null -eq (Get-Game)) {

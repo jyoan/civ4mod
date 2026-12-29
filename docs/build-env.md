@@ -110,10 +110,18 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
 
 ## ゲーム内の自動テスト（2026-12-29）
 
-`powershell -ExecutionPolicy Bypass -File tools\run_autotest.ps1 [-AiTurns 30] [-Seconds 900] [-Cases 名前,名前] [-Seed 1] [-Scenario 名前] [-Close]`
+`powershell -ExecutionPolicy Bypass -File tools\run_autotest.ps1 [-AiTurns 30] [-Seconds 900] [-Cases 名前,名前] [-Seed 1] [-Scenario 名前] [-World "指導者の一覧"] [-Close]`
 
 - 検証用の Mod `Mods\Trait_Workshop_AutoTest` を作り（`tools\make_autotest_mod.py`。`Assets\` の複製に、`tools\autotest\` の Python・専用の `.ini`・シナリオを足したもの。項目の値を偶然で変えるので、`TRAIT_TEST_AI` から 2 つ外してある: 最初のターンに得るランダムな志向（`TraitGain/RandomBasic`）と、都市を動かすプロジェクト（`PROJECT_TEST_RELOCATE_*`。AI のマンサが首都を動かす）。配布物には入らない）、XML キャッシュを消して起動し、メニューの「今すぐプレイ！」を押す。`-Cases` がなければ全項目と、最後に AI だけのゲームを流し、合否を表示する。DLL を変えたあとは先に `build.bat`
-- 項目のファイルは 2 つ。`CvAutoTestCases.py` は仕組みを検証用データで、`CvAutoTestCivs.py`（`civ-design` だけにある）は実在の文明・指導者の能力を確かめる（`-Cases CIVS` でその分だけ）。Mod は、実行したフォルダの `Assets\` で作るので、実在の文明は `civ-design` のフォルダから流す
+- 項目のファイルは `tools\autotest\` にある。一覧の名前でも流せる（`-Cases CIVS`）。名前に Civ の付くものは `civ-design` だけにある。Mod は、実行したフォルダの `Assets\` で作るので、実在の文明は `civ-design` のフォルダから流す:
+
+  | ファイル | 一覧 | 確かめること |
+  |---|---|---|
+  | `CvAutoTestCases.py` | `CASES`（`-Cases` がないときはこれ） | 仕組み（検証用データで） |
+  | `CvAutoTestCivs.py` | `CIVS`（`CASES` にも入る） | 実在の文明・指導者の能力 |
+  | `CvAutoTestCivAI.py` | `AIUSE` | 状況を作り、AI が実在の指導者の能力を自分から使うか |
+  | `CvAutoTestScreens.py`・`CvAutoTestCivScreens.py` | `SCREENS` | 画面。写真を撮る（下の「画面の写真」） |
+
 - `-Close` がなければ、終わったあとのゲームは起動したまま、次の要求を待つ。項目（`CvAutoTestCases.py`・`CvAutoTestCivs.py`）と進行役（`CvAutoTest.py`）は要求のたびにリポジトリから読み直すので、起動し直さずに直してやり直せる（DLL・XML・`Assets\Python` の変更には起動し直しが要る）:
   - `-Cases 名前,名前`: その項目だけ（`-Cases all` で全部）。`-AiTurns 30` も付けると、そのあとに AI だけのゲームを 30 ターン流す
   - `-CodeFile x.py`: ゲームの中で Python を実行する。`show(値, ...)` でログに書き、`run(関数)` でその場の項目を、`runAI(ターン数)` で AI だけのゲームを実行する
@@ -124,9 +132,20 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
 - `-Scenario ROUND` などで、シナリオの始まりを変える（項目のファイルの `SCENARIOS` にある、シナリオのファイルの書き換え。`ROUND` は地図の端がつながり、`ZIUSUDRA` はそのうえマンサの代わりにジウスドラがいる）。ゲームを起動し直し、そのために作った項目だけを流す: `-Scenario ROUND -Cases worldEdges -Close`。ふだんの一覧（`all`・`CIVS`）には入らない
 - ゲームが残すオートセーブは最新の数件だけで、テストはクイックセーブも使うので、起動前にユーザーのものを `Saves\single\auto_before_autotest`・`quick_before_autotest` に控える。ゲームを閉じたあとに `-NoStart` を付けて実行すると、テストのセーブを消して控えを戻し、最後の実行の結果をもう一度表示する（次に起動するときにも戻す）
 - 結果は `Logs\AutoTest.log`（項目ごとの `ok`・`FAIL`・`RESULT`。最後の行が `END` でなければ、強制終了したか、何かを待っている）と、`Logs\AutoTest_ai.csv`（AI だけのゲームの、ターンとプレイヤーごとの値）
-- 確かめられるのは数値と動き。説明文や画面の表示は見ない
-- AI だけのゲームで分かるのは、落ちずに進むことだけ。シナリオの土地は草原ばかりで都市の生産力が 1 しかなく、AI は労働者 1 体に約 60 ターンかかる。AI が仕組みを使うかどうかは、普通の地図の AI 観戦で見る
+- `SCREENS` のほかは、数値と動きだけを確かめる（説明文や画面の表示は見ない）
+- 検証用のシナリオの AI だけのゲームで分かるのは、落ちずに進むことだけ。土地は草原ばかりで都市の生産力が 1 しかなく、AI は労働者 1 体に約 60 ターンかかる。AI が仕組みを使うかどうかは、下の `-World` で見る
 - ゲームを起動せずに Python の文法だけ調べるときは `python -I tools\make_autotest_mod.py --check`、検証用の Mod を消すときは `--remove`
+
+画面の写真（`-Cases SCREENS`、または `screenCongress` などの項目名）:
+
+- 写真は `Logs\AutoTest_pictures\名前.png`。項目の結果は `LOOK`（人か Claude が写真を見て決める）。`python -I tools\picture_sheet.py "congress_*"` で並べて 1 枚にできる。**合格した写真は消し、不合格のものと、ユーザーに相談するものだけを残す**
+- 項目では `yield t.picture('名前')` で撮り、`yield t.click(x, y)` で押し、`yield t.wait(秒)` で待つ。ペディアは `t.openPedia('TRAIT_…')`・`t.closePedia()`。都市の画面は `openCity`、地図の場所は `lookAt`、ユニットの選択は `selectUnit`、ゲームのポップアップを出すのは `showPopups`（`CvAutoTestScreens.py`）
+- 窓だけを写す（ほかの窓の後ろにあってもよい）。クリックは窓へのメッセージで、マウスは動かない。そのため、**マウスを重ねて出る説明は撮れない**（ゲームは本物のマウスの位置を見る）。ホイールも効かないので、長い文はスクロールバーの、つまみの下を押して進める
+
+AI だけのゲームを地球の地図で流す（`-World`）:
+
+- `-World "MAUI HAWAII 53 57, DIDO CARTHAGE" -AiTurns 160 -Seconds 600`。指導者と文明の名前から `LEADER_`・`CIVILIZATION_` を省いて並べ、好きな開始位置を付けられる（17 人まで。同じ指導者を何人入れてもよい）。地図は BtS の `Earth1000AD`（都市・ユニット・道を除き、資源は毎回変わる。`tools\make_world_scenario.py`）。そのたびにゲームを起動し直す。160 ターンに 2〜5 分かかる
+- AI だけのゲームのあと、`python -I tools\ai_report.py` で、指導者ごとに何を何回したかを表示する（都市の建設・占領、作った施設・建造物・ユニット、宣戦、取引、呪文など。`CvAutoTestWatch.py` が `Logs\AutoTest_aiuse.tsv` と `AutoTest_history.tsv` に書く）。ユニットや施設のように多いものは、名前の一部を付けたときだけ出る（`python -I tools\ai_report.py CHINAMPA`）
 
 項目の書き方（`tools\autotest\CvAutoTestCases.py` の関数。末尾の `CASES` にも足す）:
 
@@ -142,7 +161,7 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
 - `maxCombatStr(pPlot, pAttacker)` の攻撃側の補正（森への攻撃など）は、`pPlot` ではなく防御側が立っているタイルで決まる。先に `setXY` で置く。人間の文明は攻撃志向で、ユニットは戦闘 I を最初から持つ。兵士は都市と砦（`bActsAsCity`）で +25% になる
 - `signOpenBorders` は、どちらかが筆記を持たないと何もしない。AI の船は、それを造れる港町がないと別の役割に変わる
 - 人間の番に AI のユニットへ `pushMission` を出しても、予約されるだけで実行されない。戦闘は人間のユニットから攻撃し、AI からの勝ち目は `getCombatOdds(攻撃側, 防御側)`（千分率）で見る
-- ポップアップが開いていると、ゲームはセーブもロードもしない。テストの間、ゲームのポップアップは止め、Mod の Python が開くものはログに書く。残ったものは、進行役がログに `PRESS` と書き、`run_autotest.ps1` がゲームのウィンドウにだけクリックを送って閉じる（マウスは動かない）
+- ポップアップが開いていると、ゲームはセーブもロードもしない。テストの間、ゲームのポップアップは止め、Mod の Python が開くものはログに書く。残ったものは、進行役がログに `PRESS` と書き、`run_autotest.ps1` がゲームのウィンドウにだけクリックを送って閉じる（マウスは動かない）。ポップアップを撮る項目は、`showPopups` で出し、撮り終えたら `t.runner.holdPopups(True)` に戻す
 
 ## クラッシュの分析
 
