@@ -704,28 +704,64 @@ int CvMap::getUnitsPlotDistance(PlayerTypes ePlayer, int iX1, int iY1, int iX2, 
 }
 
 // MapWrap/bNoWrapX, bNoWrapY (added by Trait Workshop): at the start of the game (CvGame::update, before the first turn), tells
-// the human players whose units do not cross the edges that the map does not wrap
+// the human players whose units do not cross the edges that the map does not wrap, and which leader and trait have cut it. The
+// same way as for a game option that a trait turns on (notifyGameOption of CvHookGameOptions.py): the event log and a popup with OK
 void CvMap::addNoWrapMessages() const
 {
 	CvWString szBuffer;
+	CvPopupInfo* pInfo;
 	bool bX;
 	bool bY;
+	bool bTraitX;
+	bool bTraitY;
 	int iI;
+	int iJ;
+	int iK;
 
-	bX = (!isWrapXINLINE() && isNoWrapTraitAlive(false));
-	bY = (!isWrapYINLINE() && isNoWrapTraitAlive(true));
-	if (!bX && !bY)
+	bX = !isWrapXINLINE();	// the edges that no trait has been named for yet
+	bY = !isWrapYINLINE();
+
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
 	{
-		return;
-	}
+		const CvPlayer& kHolder = GET_PLAYER((PlayerTypes)iI);
 
-	szBuffer = gDLL->getText((bX && bY) ? "TXT_KEY_MAP_NOT_CONNECTED" : (bX ? "TXT_KEY_MAP_NOT_CONNECTED_X" : "TXT_KEY_MAP_NOT_CONNECTED_Y"));
-
-	for (iI = 0; iI < MAX_PLAYERS; iI++)
-	{
-		if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).isHuman() && !isUnitsWrap((PlayerTypes)iI))
+		if (!kHolder.isAlive())
 		{
-			gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+			continue;
+		}
+
+		const std::vector<TraitTypes>& aeTraits = kHolder.getHeldTraits();
+
+		for (iJ = 0; iJ < (int)aeTraits.size(); iJ++)
+		{
+			const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iJ]);
+
+			bTraitX = (bX && kTrait.isNoWrapX());
+			bTraitY = (bY && kTrait.isNoWrapY());
+			if (!bTraitX && !bTraitY)
+			{
+				continue;
+			}
+
+			szBuffer = gDLL->getText((bTraitX && bTraitY) ? "TXT_KEY_MAP_NOT_CONNECTED" : (bTraitX ? "TXT_KEY_MAP_NOT_CONNECTED_X" : "TXT_KEY_MAP_NOT_CONNECTED_Y"), GC.getLeaderHeadInfo(kHolder.getLeaderType()).getTextKeyWide(), kTrait.getTextKeyWide());
+
+			for (iK = 0; iK < MAX_PLAYERS; iK++)
+			{
+				if (GET_PLAYER((PlayerTypes)iK).isAlive() && GET_PLAYER((PlayerTypes)iK).isHuman() && !isUnitsWrap((PlayerTypes)iK))
+				{
+					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iK), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"));
+
+					pInfo = new CvPopupInfo(BUTTONPOPUP_TEXT);
+					if (NULL != pInfo)
+					{
+						pInfo->setText(szBuffer);
+						gDLL->getInterfaceIFace()->addPopup(pInfo, (PlayerTypes)iK);
+					}
+				}
+			}
+
+			bX = (bX && !bTraitX);
+			bY = (bY && !bTraitY);
 		}
 	}
 }
