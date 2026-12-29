@@ -24,7 +24,7 @@ The tag with the same name exists in `BuildingInfo` (`CIV4BuildingInfos.xml`) an
 
 ## UnitInfo/CityPrereqs
 
-Conditions on the city that trains the unit. The same node and the same tags exist in `BuildingInfo`, with the same behaviour.
+Conditions on the city that trains the unit. The same node and the same tags exist in `BuildingInfo`, with the same behavior.
 
 Inside the node, a list means "any one of them", and separate tags must **all** hold.
 

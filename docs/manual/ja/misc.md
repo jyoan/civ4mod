@@ -67,7 +67,7 @@ AI が遊ぶのを眺めるだけのモードです。タグはありません�
 |---|---|---|---|
 | `TraitGain/bOnCapitalCapture` | 戦争で相手の首都を占領 | 1 つ（ランダム） | 失わない |
 | `TraitGain/bOnElimination` | 相手を滅ぼす（最後の都市を占領する） | すべて | 失わない |
-| `TraitGain/OnFriendly`（`bAll`） | AI の指導者が親密になる（1 人につき 1 回） | 1 つ（ランダム）／ `bAll` 1 ですべて | 失わない |
+| `TraitGain/OnFriendly`（`bAll`） | AI の指導者の態度が「親しみを感じている」になる（1 人につき 1 回） | 1 つ（ランダム）／ `bAll` 1 ですべて | 失わない |
 | `TraitGain/RandomBasic`（`iTurns`・`iCount`） | `iTurns` ターンごと（ゲーム速度で変わる） | `iCount` 個（ランダム） | 次の入れ替えで外れる |
 
 ## ゲームルール（GlobalDefinesAlt.xml）

@@ -2421,7 +2421,7 @@
 		<German>[ICON_BULLET]When an AI leader becomes friendly, gives one random basic trait of that leader</German>
 		<Italian>[ICON_BULLET]When an AI leader becomes friendly, gives one random basic trait of that leader</Italian>
 		<Spanish>[ICON_BULLET]When an AI leader becomes friendly, gives one random basic trait of that leader</Spanish>
-		<Japanese>[ICON_BULLET]AI&#12398;&#25351;&#23566;&#32773;&#12364;&#35242;&#23494;&#12395;&#12394;&#12427;&#12392;&#12289;&#12381;&#12398;&#25351;&#23566;&#32773;&#12398;&#22522;&#26412;&#24535;&#21521;&#12434;1&#12388;&#12521;&#12531;&#12480;&#12512;&#12395;&#24471;&#12427;</Japanese>
+		<Japanese>[ICON_BULLET]AI&#12398;&#25351;&#23566;&#32773;&#12398;&#24907;&#24230;&#12364;&#12300;&#35242;&#12375;&#12415;&#12434;&#24863;&#12376;&#12390;&#12356;&#12427;&#12301;&#12395;&#12394;&#12427;&#12392;&#12289;&#12381;&#12398;&#25351;&#23566;&#32773;&#12398;&#22522;&#26412;&#24535;&#21521;&#12434;1&#12388;&#12521;&#12531;&#12480;&#12512;&#12395;&#24471;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_GAIN_TRAITS_ON_FRIENDLY_ALL</Tag>
@@ -2430,7 +2430,7 @@
 		<German>[ICON_BULLET]When an AI leader becomes friendly, gives all basic traits of that leader</German>
 		<Italian>[ICON_BULLET]When an AI leader becomes friendly, gives all basic traits of that leader</Italian>
 		<Spanish>[ICON_BULLET]When an AI leader becomes friendly, gives all basic traits of that leader</Spanish>
-		<Japanese>[ICON_BULLET]AI&#12398;&#25351;&#23566;&#32773;&#12364;&#35242;&#23494;&#12395;&#12394;&#12427;&#12392;&#12289;&#12381;&#12398;&#25351;&#23566;&#32773;&#12398;&#22522;&#26412;&#24535;&#21521;&#12434;&#12377;&#12409;&#12390;&#24471;&#12427;</Japanese>
+		<Japanese>[ICON_BULLET]AI&#12398;&#25351;&#23566;&#32773;&#12398;&#24907;&#24230;&#12364;&#12300;&#35242;&#12375;&#12415;&#12434;&#24863;&#12376;&#12390;&#12356;&#12427;&#12301;&#12395;&#12394;&#12427;&#12392;&#12289;&#12381;&#12398;&#25351;&#23566;&#32773;&#12398;&#22522;&#26412;&#24535;&#21521;&#12434;&#12377;&#12409;&#12390;&#24471;&#12427;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_RANDOM_BASIC_TRAITS</Tag>
@@ -3262,11 +3262,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_INDEPENDENCE_WAR</Tag>
-		<English>Leaving the vassal state in any way means war with the master (the war of independence). The vassal may also declare it once the agreement can be cancelled. Winning it gives a golden age once:</English>
-		<French>Leaving the vassal state in any way means war with the master (the war of independence). The vassal may also declare it once the agreement can be cancelled. Winning it gives a golden age once:</French>
-		<German>Leaving the vassal state in any way means war with the master (the war of independence). The vassal may also declare it once the agreement can be cancelled. Winning it gives a golden age once:</German>
-		<Italian>Leaving the vassal state in any way means war with the master (the war of independence). The vassal may also declare it once the agreement can be cancelled. Winning it gives a golden age once:</Italian>
-		<Spanish>Leaving the vassal state in any way means war with the master (the war of independence). The vassal may also declare it once the agreement can be cancelled. Winning it gives a golden age once:</Spanish>
+		<English>Leaving the vassal state in any way means war with the master (the war of independence). The vassal may also declare it once the agreement can be canceled. Winning it gives a golden age once:</English>
+		<French>Leaving the vassal state in any way means war with the master (the war of independence). The vassal may also declare it once the agreement can be canceled. Winning it gives a golden age once:</French>
+		<German>Leaving the vassal state in any way means war with the master (the war of independence). The vassal may also declare it once the agreement can be canceled. Winning it gives a golden age once:</German>
+		<Italian>Leaving the vassal state in any way means war with the master (the war of independence). The vassal may also declare it once the agreement can be canceled. Winning it gives a golden age once:</Italian>
+		<Spanish>Leaving the vassal state in any way means war with the master (the war of independence). The vassal may also declare it once the agreement can be canceled. Winning it gives a golden age once:</Spanish>
 		<Japanese>&#12393;&#12398;&#24418;&#12391;&#23646;&#22269;&#12434;&#25244;&#12369;&#12390;&#12418;&#23447;&#20027;&#22269;&#12392;&#25126;&#20105;&#12395;&#12394;&#12427;&#65288;&#29420;&#31435;&#25126;&#20105;&#65289;&#12290;&#23646;&#22269;&#12398;&#21462;&#24341;&#12434;&#35299;&#28040;&#12391;&#12365;&#12427;&#12424;&#12358;&#12395;&#12394;&#12428;&#12400;&#12289;&#33258;&#20998;&#12363;&#12425;&#23459;&#25126;&#12418;&#12391;&#12365;&#12427;&#12290;&#21213;&#12388;&#12392; 1 &#22238;&#12384;&#12369;&#40644;&#37329;&#26399;:</Japanese>
 	</TEXT>
 	<TEXT>
