@@ -180,6 +180,7 @@ protected:
 	int AI_relocateBonusWeight(const CvPlot* pPlot) const;	// added by Trait Workshop
 	int AI_relocateBonusValue(const CvPlot* pCenter) const;	// added by Trait Workshop
 	int AI_improvementSpecialistValue(ImprovementTypes eImprovement) const;	// added by Trait Workshop: ImprovementSpecialistThresholds of the traits (CvCityAITags.cpp)
+	int AI_lastingYieldChange(const CvPlot* pPlot, YieldTypes eYield, bool bFeatureRemoved) const;	// added by Trait Workshop: the yields of the traits on a plot (CvCityAITags.cpp)
 	int AI_buildingFeatureYieldValue(BuildingTypes eBuilding, YieldTypes eYield) const;	// added by Trait Workshop: FeatureYieldChanges of the buildings (CvCityAITags.cpp)
 	int AI_sharedFoodValue(int iFood, int iValuePerFood) const;	// added by Trait Workshop: FoodSharing of the traits (CvCityAITags.cpp)
 	int AI_traitGreatPeopleValue(SpecialistTypes eSpecialist);	// added by Trait Workshop: SpecialistGreatPeoplePoints of the traits (CvCityAITags.cpp)

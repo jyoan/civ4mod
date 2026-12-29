@@ -54,6 +54,7 @@
 - 産出があれば `CvCity::canWork` を通るので、**山岳・氷河も都市で働かせられる**。
 - `CvPlayer::getTraitTerrainYieldChange()` / `getTraitFeatureYieldChange()` がそのつど合計するのでセーブデータは変わらないが、タイルの産出の値はセーブに保存されているので、既存のセーブではタイルが計算し直されるまで反映されない。
 - 説明文は社会制度の `TXT_KEY_CIVIC_IMPROVEMENT_YIELD_CHANGE`（「次のものより[生産]+1: 雪原、ツンドラ」）を流用し、地形と特徴を産出ごとに 1 行にまとめる
+- AI: 労働者が造る施設の評価（`CvCityAI::AI_bestPlotBuild`）では、志向の産出を、施設を造っても残るものとして数える（`CvCityAI::AI_lastingYieldChange`。2026-12-29。川・湖・資源の産出と、施設・建造物が隣や特徴に与える産出も同じ）。BtS の評価は「自然の産出 + 施設」を今の産出（志向の分も入る）と比べるので、志向の分だけ施設が損に見え、増加が施設の得と同じか大きいタイル（湖、川に 3 辺以上囲まれたタイル）には何も造らなかった
 
 ## `TraitInfo/TerrainYieldChangesPerEra`
 
