@@ -27,7 +27,7 @@ The common functions of `CvHookUtils.py` (`createPartisans`, `raiseLabyrinth`, `
 
 ## Walls of the labyrinth
 
-A wall stands on an edge of a tile. It stops the units of the teams at war with the owner of the tile, as the walls of `raiseLabyrinth` ([trait-hooks.md](trait-hooks.md)) do. The walls are drawn as lines on the edges, or as the Great Wall ([labyrinth-walls.md](labyrinth-walls.md)).
+A wall stands on an edge of a tile. It stops the units of the teams at war with the owner of the tile, as the walls of `raiseLabyrinth` ([trait-hooks.md](trait-hooks.md)) do. The walls are drawn as the Great Wall or as lines on the edges ([labyrinth-walls.md](labyrinth-walls.md)).
 
 | Function | What it does |
 |---|---|

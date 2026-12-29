@@ -55,7 +55,7 @@ A trait (`TraitInfo` in `CIV4TraitInfos.xml`) is the main place for new effects.
 | Chapter | Contents |
 |---|---|
 | [misc.md](misc.md) | Game options, the AI observe mode, giving and taking traits during the game, the values of `GlobalDefinesAlt.xml`, the weights for the AI (`iAIWeight`), fixes to the base game (including the Unofficial Patch), and additions to the screens. |
-| [labyrinth-walls.md](labyrinth-walls.md) | Drawing the walls of the labyrinth as the Great Wall (the module `EdgeWalls`). |
+| [labyrinth-walls.md](labyrinth-walls.md) | Drawing the walls of the labyrinth and of the border as the Great Wall or as lines (the module `EdgeWalls`). |
 | [python-api.md](python-api.md) | Python functions that set the mechanisms of the mod going from a hook: traits, the walls of the labyrinth, excommunication and crusades, lending units, attitude, units that change sides, transforming improvements. Two functions that read the help texts of the screen. Where they may be called in multiplayer. |
 | [porting.md](porting.md) | Taking the C++ of the mod into another DLL mod: the files of the mod, the changes to the files of BtS, the city radius and the enums, the saves, the XML, the Python and the build. |
 

@@ -196,7 +196,7 @@ Mod のタグがある Info のクラス（`CvInfos.h` の 17 個: 技術、専�
 
 ## 絵
 
-- `Assets\Modules\EdgeWalls` は任意です。迷宮の壁を万里の長城の絵にします。`labyrinth-walls.md` を参照。
+- `Assets\Modules\EdgeWalls` は任意です。迷宮と国境の壁を万里の長城の絵にします。`labyrinth-walls.md` を参照。
 - `Buildings\CIV4PlotLSystem.xml` と `Art\CIV4ArtDefines_Unit.xml` には、この Mod の施設とユニットの絵があります。取り込む中身の分だけ取ってください。
 
 ## ビルド

@@ -20,7 +20,7 @@ CLAUDE.md の「XML」の補足。Info の読み込み順に関わるタグを�
 
 ## 追加読み込みのモジュール（`Assets\Modules\`）
 
-- ini の `ModularLoading = 1` のときだけ、DLL が `modules\*_<ファイル名>.xml`（テキストは `*_CIV4GameText.xml`）を本体のファイルのあとに読む。新しい `Type` は末尾に足され、同じ `Type` は置き換わる。配置する ini は 0。モジュールは `EdgeWalls`（迷宮の壁の長城の絵。`docs/manual/ja/labyrinth-walls.md`）だけ
+- ini の `ModularLoading = 1` のときだけ、DLL が `modules\*_<ファイル名>.xml`（テキストは `*_CIV4GameText.xml`）を本体のファイルのあとに読む。新しい `Type` は末尾に足され、同じ `Type` は置き換わる。配置する ini は、枠組みの Mod が 0、文明の Mod（`Trait_Workshop_Civs.ini`）が 1（2026-12-29 から）。モジュールは `EdgeWalls`（迷宮の壁の長城の絵。`docs/manual/ja/labyrinth-walls.md`）だけ
 - スキーマはモジュールのフォルダに写しを置いて参照する（`EdgeWalls_CIV4TerrainSchema.xml` など）。本体のスキーマを変えても写しは変わらないので、モジュールの定義に新しいタグを書くときは写しも直す
 - 2 回に分けて読む Info（技術・昇進・施設・プロジェクト・文明・イベント）の 2 回目は、`Type` で当てる（2026-12-16、`SetGlobalClassInfo`）。BtS はファイルの先頭の Info から順に当てるので、モジュールを読むと先頭の Info の昇格先などが壊れる
 - `tools\check_xml.ps1` はモジュールも検査する。`check_refs.ps1` はモジュールの名前を見ない
