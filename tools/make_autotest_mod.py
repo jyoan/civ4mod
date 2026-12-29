@@ -6,20 +6,25 @@
 #                                              [--cases a,b] [--no-saves]  only these cases, without the quick saves between them
 #                                              [--seed N]                  other random numbers (1 without it)
 #                                              [--scenario NAME]           another start: SCENARIOS in a file with the cases
+#                                              [--world "MAUI HAWAII, .."] the map of the Earth with these leaders instead, where only the
+#                                                                          AI plays (tools\make_world_scenario.py)
 #   python -I tools\make_autotest_mod.py --check                            only check the Python of tools\autotest\ (nothing is installed)
 #   python -I tools\make_autotest_mod.py --remove                           delete the mod again
 #   powershell -ExecutionPolicy Bypass -File tools\launch.ps1 -Mod Trait_Workshop_AutoTest
 #
 # The mod is a copy of Assets\ with the test data (build.bat first when the DLL has changed) and
-#   - the Python of tools\autotest\: the runner (CvAutoTest.py) and the entry point of the events. The cases (CvAutoTestCases.py, and
-#     CvAutoTestCivs.py in the branch with the real civilizations) are read from the repository while the game runs
+#   - the Python of tools\autotest\: the runner (CvAutoTest.py) and the entry point of the events. The cases and the watcher of the AI
+#     (CASES below) are read from the repository while the game runs
 #   - TRAIT_TEST_AI without two things that change the values of the cases by chance: a random basic trait in the first turn
 #     (TraitGain/RandomBasic), and the projects that move a city, with which the AI Mansa takes its capital away from the sea
+#   - the technologies of the test data with a lower iAIWeight: at the end of a long game the AI learns them, and founds test religions
 #   - the scenario with its ModPath changed to this mod
 #   - an .ini with SkipMainMenu = 1 and ForceScenario, as in the mod Afterworld of BtS: the settings of the player are not touched
 # Nothing of it goes to Assets\ or to the released mod. The results, in Documents\My Games\Beyond the Sword(J)\Logs:
 #   AutoTest.log       the cases (ok / FAIL / RESULT); every run ends with a line that starts with END, or the game has crashed
 #   AutoTest_ai.csv    a line for each player and turn of the game of the AI alone
+#   AutoTest_aiuse.tsv, AutoTest_history.tsv    what the players did in it (tools\ai_report.py)
+#   AutoTest_pictures\ the pictures that the cases have taken of the window (tools\run_autotest.ps1 does it)
 # The quick save of the game is used to go back to the start before every case; tools\run_autotest.ps1 keeps those of the player.
 #
 # Exit code: 0 = done, 1 = an error (nothing is installed), 2 = Civ4 is running (nothing is installed)
@@ -37,17 +42,17 @@ TEST_MOD = 'Trait_Workshop_AutoTest'
 SCENARIO = 'Claude_Test_V3.CivBeyondSwordWBSave'
 TRAITS = os.path.join('XML', 'Civilizations', 'CIV4TraitInfos.xml')
 PROJECTS = os.path.join('XML', 'GameInfo', 'CIV4ProjectInfo.xml')
+TECHS = os.path.join('XML', 'Technologies', 'CIV4TechInfos.xml')
 MARKER = 'made_by_make_autotest_mod.txt'
 USER = os.path.join(os.path.expanduser('~'), 'Documents', 'My Games', 'Beyond the Sword(J)')
 LOGS = os.path.join(USER, 'Logs')
-# The file of tools\autotest\ and its place in Assets\Python\ (none: the game reads it from the repository)
+# The file of tools\autotest\ and its place in Assets\Python\
 PYTHON = {
 	'CvAutoTest.py': 'CvAutoTest.py',
-	'CvAutoTestCases.py': None,
-	'CvAutoTestCivs.py': None,
 	'CvEventInterface.py': os.path.join('EntryPoints', 'CvEventInterface.py'),
 }
-CASES = ['CvAutoTestCases.py', 'CvAutoTestCivs.py']		# the second one is only in the branch with the real civilizations
+# The game reads these from the repository, in this order. Those with "Civ" are only in the branch with the real civilizations
+CASES = ['CvAutoTestWatch.py', 'CvAutoTestCases.py', 'CvAutoTestScreens.py', 'CvAutoTestCivs.py', 'CvAutoTestCivAI.py', 'CvAutoTestCivScreens.py']
 # Built-in functions that came after Python 2.4
 NEW_NAMES = ['all', 'any', 'next', 'bin', 'bytes', 'print', 'format', 'nonlocal']
 
@@ -107,6 +112,11 @@ def without_moving_cities(text):
 	return ''.join(infos)
 
 
+def without_test_techs(text):
+	"""The technologies, those of the test data that the AI should not learn with a weight that is low enough."""
+	return text.replace('<iAIWeight>-10000</iAIWeight>', '<iAIWeight>-100000</iAIWeight>')
+
+
 def read(path):
 	return open(path, 'rb').read().decode('ascii')
 
@@ -143,6 +153,7 @@ def main(argv):
 	numbers = {'--ai-turns': 30, '--ai-seconds': 120, '--seed': 1}
 	cases = []
 	start = ''
+	world = ''
 	flags = []
 	arguments = argv[1:]
 	while arguments:
@@ -153,6 +164,8 @@ def main(argv):
 			cases = arguments.pop(0).split(',')
 		elif option == '--scenario' and arguments:
 			start = arguments.pop(0)
+		elif option == '--world' and arguments:
+			world = arguments.pop(0)
 		elif option in ('--check', '--remove', '--no-saves'):
 			flags.append(option)
 		else:
@@ -161,8 +174,8 @@ def main(argv):
 
 	errors = []
 	new_syntax = load_tool('check_hooks').NEW_SYNTAX
-	for name in sorted(PYTHON):
-		if name != CASES[1] or os.path.isfile(os.path.join(SOURCE, name)):
+	for name in sorted(PYTHON) + CASES:
+		if 'Civ' not in name or os.path.isfile(os.path.join(SOURCE, name)):
 			errors += python_errors(os.path.join(SOURCE, name), new_syntax)
 	for error in errors:
 		print('ERROR: ' + error)
@@ -190,22 +203,27 @@ def main(argv):
 	for setting, value in (('SkipMainMenu', '1'), ('ForceScenario', SCENARIO), ('SinglePlayerOnly', '1'), ('AllowPublicMaps', '0'),
 			('Name', TEST_MOD), ('Description', 'Automated tests of Trait Workshop')):
 		ini = replaced(ini, r'(?m)^%s *=[^\r\n]*' % setting, '%s = %s' % (setting, value), 'the .ini, ' + setting)
-	scenario = replaced(read(os.path.join(REPO, 'PublicMaps', SCENARIO)), r'(?m)^\tModPath=[^\r\n]*', '\tModPath=Mods\\' + TEST_MOD,
-		'the scenario, ModPath').replace('\r\n', '\n')
+	if world:
+		scenario = load_tool('make_world_scenario').make(REPO, bts, world)
+	else:
+		scenario = read(os.path.join(REPO, 'PublicMaps', SCENARIO)).replace('\r\n', '\n')
+	scenario = replaced(scenario, r'(?m)^\tModPath=[^\n]*', '\tModPath=Mods\\' + TEST_MOD, 'the scenario, ModPath')
 	for old, new in scenario_changes(start) if start else []:
 		scenario = replaced(scenario, re.escape(old), new, 'the scenario, ' + old)
 	traits = without_random_trait(read(os.path.join(REPO, 'Assets', TRAITS)))
 	projects = without_moving_cities(read(os.path.join(REPO, 'Assets', PROJECTS)))
+	techs = without_test_techs(read(os.path.join(REPO, 'Assets', TECHS)))
 	settings = {
 		'LOG_PATH': os.path.join(LOGS, 'AutoTest.log'),
 		'CSV_PATH': os.path.join(LOGS, 'AutoTest_ai.csv'),
 		'REQUEST_PATH': os.path.join(LOGS, 'AutoTest_request.py'),
+		'ANSWER_PATH': os.path.join(LOGS, 'AutoTest_answer.txt'),
 		'BASE_PATH': os.path.join(LOGS, 'AutoTest_start.CivBeyondSwordSave'),
 		'QUICK_FOLDER': os.path.join(USER, 'Saves', 'single', 'quick'),
 		'CASES_PATHS': [os.path.join(SOURCE, name) for name in CASES],
 		'RUNNER_PATH': os.path.join(SOURCE, 'CvAutoTest.py'),
-		'FIRST_CASES': cases,
-		'USE_SAVES': '--no-saves' not in flags,
+		'FIRST_CASES': cases or ([] if world else ['CASES']),		# on another map there is only the game of the AI
+		'USE_SAVES': '--no-saves' not in flags and not world,
 		'AI_TURNS': numbers['--ai-turns'],
 		'AI_SECONDS': numbers['--ai-seconds'],
 		'SEED': numbers['--seed'],
@@ -221,11 +239,11 @@ def main(argv):
 	assets = os.path.join(target, 'Assets')
 	shutil.copytree(os.path.join(REPO, 'Assets'), assets, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
 	for name, place in PYTHON.items():
-		if place:
-			write(os.path.join(assets, 'Python', place), read(os.path.join(SOURCE, name)))
+		write(os.path.join(assets, 'Python', place), read(os.path.join(SOURCE, name)))
 	write(os.path.join(assets, 'Python', 'CvAutoTestConfig.py'), config)
 	write(os.path.join(assets, TRAITS), traits)
 	write(os.path.join(assets, PROJECTS), projects)
+	write(os.path.join(assets, TECHS), techs)
 	write(os.path.join(target, TEST_MOD + '.ini'), ini)
 	write(os.path.join(target, 'PublicMaps', SCENARIO), scenario)
 	for old in (settings['LOG_PATH'], settings['REQUEST_PATH']):

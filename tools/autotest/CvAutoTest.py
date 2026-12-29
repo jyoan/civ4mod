@@ -1,6 +1,6 @@
 # The automated tests inside the game (added by Trait Workshop): an event manager that runs the cases of CvAutoTestCases.py, ends the
-# turns by itself, writes the results to a log, and then lets the AI play alone for some turns. The branch with the real civilizations
-# has the cases for them in a second file, CvAutoTestCivs.py.
+# turns by itself, writes the results to a log, and then lets the AI play alone for some turns, where CvAutoTestWatch.py counts what it does.
+# The branch with the real civilizations has the cases for them in files of their own.
 # Only in the mod that tools\make_autotest_mod.py makes, never in the released mod. Python 2.4, ASCII.
 #
 # A case is a function with yields that gets a Case (see below):
@@ -9,6 +9,8 @@
 #   yield RELOAD    saves the game, loads it again and goes on. Get every player, city, unit and plot again after it: those from before
 #                   the load do not exist any more, and the game crashes if one of them is used
 #   yield RESTART   goes back to the start of the tests, to do the same again with or without a trait. The same goes for the objects
+#   yield t.picture('name')     a picture of the window of the game, for what only eyes can check: Logs\AutoTest_pictures\name.png. There
+#                   are also t.click(x, y) and t.wait(seconds). tools\run_autotest.ps1 does this
 # An exception ends only its own case. Before every case the game goes back to its start with a quick load, so that a case may leave
 # anything behind; a function with the attribute "clean" set (function.clean = True) says that it leaves nothing and saves this time.
 # There the random numbers begin with the same seed every time (CvAutoTestConfig.SEED, run_autotest.ps1 -Seed): a case that fails does so
@@ -32,6 +34,7 @@ from CvPythonExtensions import *
 import CvAdvisorUtils
 import CvEventManager
 import CvHookUtils
+import CvScreenEnums
 import CvAutoTestConfig
 
 gc = CyGlobalContext()
@@ -45,6 +48,7 @@ LOAD_SLICES = 8			# slices after a save or a load
 PRESS_SLICES = 8		# slices for a click on a popup
 PRESSES = 40			# so many clicks at most: each vote leaves two popups
 WAIT_SECONDS = 60.0		# nothing has come for so long: the case ends with an error
+ANSWER_SECONDS = 10.0	# for a picture or a click by tools\run_autotest.ps1
 
 
 def findType(szType):
@@ -125,6 +129,7 @@ class Case:
 		self.szName = szName
 		self.iPassed = 0
 		self.iFailed = 0
+		self.iPictures = 0
 		self.aOldCivics = []
 		self.aBuilt = []		# (improvement, x, y) of every improvement built since the start of the case
 
@@ -157,6 +162,48 @@ class Case:
 	def getMessages(self, szText):
 		'The messages of the hooks since the start of the case that have the text in them'
 		return [szLine for szLine in self.runner.aMessages if szLine.find(szText) >= 0]
+
+	#### The screen: each of these is a step, "yield t.picture('name')". The places are pixels of the window, of 1280x800
+
+	def picture(self, szName, fSeconds = 0.6):
+		'A picture so many seconds after the step before it: a page needs some time to be drawn'
+		for iSlices in self.wait(fSeconds):
+			yield iSlices
+		self.iPictures += 1
+		for iSlices in self.ask('PICTURE ' + szName):
+			yield iSlices
+
+	def click(self, x, y, fSeconds = 0.4):
+		"""A message to the window: the mouse does not move, so there are no texts that come under the mouse (the game looks for the real
+		one), and no wheel. A long text goes on with a click on its scroll bar, below the thumb"""
+		return self.ask('CLICK %d %d' % (x, y), fSeconds)
+
+	def wait(self, fSeconds):
+		fEnd = time.clock() + fSeconds
+		while time.clock() < fEnd:
+			yield 0
+
+	def ask(self, szLine, fSeconds = 0.0):
+		'Writes the line for tools\\run_autotest.ps1 and waits until it is done, and so many seconds more'
+		if os.path.isfile(CvAutoTestConfig.ANSWER_PATH):
+			os.remove(CvAutoTestConfig.ANSWER_PATH)
+		self.runner.write('  SCREEN ' + szLine)
+		fEnd = time.clock() + ANSWER_SECONDS
+		while not os.path.isfile(CvAutoTestConfig.ANSWER_PATH):
+			if time.clock() > fEnd:
+				raise RuntimeError('no answer to %s: tools\\run_autotest.ps1 has to be running' % szLine)
+			yield 0
+		for iSlices in self.wait(fSeconds):
+			yield iSlices
+
+	def openPedia(self, szType):
+		'The page of the pedia about this type'
+		import CvScreensInterface
+		ePage = getattr(CvScreenEnums, 'PEDIA_' + szType.split('_')[0])
+		CvScreensInterface.pediaMainScreen.pediaJump(ePage, findType(szType), True)
+
+	def closePedia(self):
+		CyGInterfaceScreen('PediaMainScreen', CvScreenEnums.PEDIA_MAIN).hideScreen()
 
 
 class Runner:
@@ -338,7 +385,7 @@ class Runner:
 				yield iSlices
 		self.setSeed()
 		names = self.loadCases()
-		self.aQueue = findCases(names, CvAutoTestConfig.FIRST_CASES or ['CASES'])
+		self.aQueue = findCases(names, CvAutoTestConfig.FIRST_CASES)
 		if CvAutoTestConfig.AI_TURNS > 0:
 			self.aQueue.append(self.aiGame)
 		for iSlices in self.runCases():
@@ -349,11 +396,12 @@ class Runner:
 			yield iSlices
 
 	def loadCases(self):
-		'The names of CvAutoTestCases.py, and of CvAutoTestCivs.py when it is there, read again every time. The second file uses those of the first'
+		'The names of the files with the cases, read again every time. Each file uses those of the files before it'
 		names = {'__name__': 'CvAutoTestCases'}
 		for szPath in CvAutoTestConfig.CASES_PATHS:
 			if os.path.isfile(szPath):
 				execfile(szPath, names)
+		self.names = names
 		return names
 
 	def keepBusy(self):
@@ -414,12 +462,17 @@ class Runner:
 					for iSlices in self.loadBase():
 						yield iSlices
 					self.bDirty = True
+				elif hasattr(step, 'next'):		# picture, click and the others of Case
+					for iSlices in step:
+						yield iSlices
 				elif step > 0:
 					for iSlices in self.endTurns(step):
 						yield iSlices
 				else:
 					yield 0
-			if self.case.iFailed > 0 or self.case.iPassed == 0:	# a case that checks nothing has not passed
+			if self.case.iFailed == 0 and self.case.iPassed == 0 and self.case.iPictures > 0:
+				szResult = 'LOOK'		# somebody has to look at the pictures
+			elif self.case.iFailed > 0 or self.case.iPassed == 0:	# a case that checks nothing has not passed
 				szResult = 'FAIL'
 			else:
 				szResult = 'PASS'
@@ -427,7 +480,10 @@ class Runner:
 			self.writeError(traceback.format_exc())
 			self.bDirty = True
 		self.aResults.append((self.case.szName, szResult))
-		self.write('RESULT %s %s (%d ok, %d failed)' % (szResult, self.case.szName, self.case.iPassed, self.case.iFailed))
+		szPictures = ''
+		if self.case.iPictures > 0:
+			szPictures = ', %d pictures' % self.case.iPictures
+		self.write('RESULT %s %s (%d ok, %d failed%s)' % (szResult, self.case.szName, self.case.iPassed, self.case.iFailed, szPictures))
 		if not self.bDirty:
 			self.case.restore()
 		self.case = None
@@ -510,9 +566,12 @@ class Runner:
 
 	def aiGame(self, t):
 		'The last case of the first run: the AI plays alone in the observe mode of the mod (CvGame::startObserveMode)'
+		import CvEventInterface
 		game = gc.getGame()
 		csv = open(CvAutoTestConfig.CSV_PATH, 'wb')
 		csv.write('turn,seconds,player,civilization,leader,score,cities,population,units,power,techs,gold,wars\r\n')
+		watcher = self.names['Watcher'](CvEventInterface.getEventManager())
+		watcher.start()
 		game.startObserveMode()
 		game.setObserveContinuous(True)
 		iFirst = game.getGameTurn()
@@ -523,10 +582,15 @@ class Runner:
 			iTurn += 1
 			for iSlices in self.waitFor('turn %d of the AI' % iTurn, lambda: game.getGameTurn() >= iTurn):
 				yield iSlices
+			watcher.endTurn(iTurn)
 			fNow = time.clock()
 			self.writePlayers(csv, iTurn, fNow - fTurn)
+			if iTurn % 10 == 0:
+				self.write('  turn %d of the AI: %.1f seconds, %d players' % (iTurn, fNow - fTurn, game.countCivPlayersAlive()))
 			fTurn = fNow
 		game.setObserveContinuous(False)
+		watcher.stop()
+		watcher.write()
 		csv.close()
 		self.write('AI %d turns in %.1f seconds' % (iTurn - iFirst, fTurn - fStart))
 		t.check('the AI has played alone', iTurn > iFirst, True)

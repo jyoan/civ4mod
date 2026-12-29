@@ -1684,8 +1684,73 @@ def movingCity(t):
 	yield 0
 
 
+def addAIUnits(iPlayer, szUnit, eUnitAI, x, y, iNumber = 1):
+	'Units with this task for the AI'
+	return [gc.getPlayer(iPlayer).initUnit(findType(szUnit), x, y, eUnitAI, DirectionTypes.DIRECTION_SOUTH) for iI in range(iNumber)]
+
+
+def getCities(iPlayer):
+	'Where its cities are'
+	aCities = []
+	(pCity, iIter) = gc.getPlayer(iPlayer).firstCity(False)
+	while pCity:
+		aCities.append((pCity.getX(), pCity.getY()))
+		(pCity, iIter) = gc.getPlayer(iPlayer).nextCity(iIter, False)
+	return aCities
+
+
+def workersOnRichPlots(t):
+	"""The AI improves the plots to which a trait gives yields (CvCityAI::AI_lastingYieldChange). TRAIT_TEST gives 2 food and 4 commerce to a plot
+	with a river on all its edges, and BtS compares the natural yields and the improvement with the yields that the plot has now: a farm seemed to
+	lose more than it gives"""
+	aPlots = [(20, 6), (20, 7), (20, 8), (22, 6), (22, 7), (22, 8)]
+	for x in range(19, 24):
+		for y in range(5, 10):
+			CyMap().plot(x, y).setNOfRiver(True, CardinalDirectionTypes.CARDINALDIRECTION_EAST)
+			CyMap().plot(x, y).setWOfRiver(True, CardinalDirectionTypes.CARDINALDIRECTION_SOUTH)
+	giveTrait(MANSA, 'TRAIT_TEST')
+	noOtherWars()
+	def yields(x, y):
+		return [CyMap().plot(x, y).getYield(YieldTypes(i)) for i in range(3)]
+	t.check('edges at a river and food of a plot of grass', (CyMap().plot(20, 7).getRiverEdgeCount(), yields(20, 7)[0]), (4, 4))
+	addAIUnits(MANSA, 'UNIT_WORKER', UnitAITypes.UNITAI_WORKER, 21, 7, 3)
+	iTurns = 0
+	aBuilt = []
+	while iTurns < 16 and len(aBuilt) < 2:
+		yield 1
+		iTurns += 1
+		aBuilt = [(x, y) for (x, y) in aPlots if CyMap().plot(x, y).getImprovementType() >= 0]
+	t.note('improvements %s' % [(x, y, gc.getImprovementInfo(CyMap().plot(x, y).getImprovementType()).getType(), yields(x, y)) for (x, y) in aBuilt])
+	t.check('at least 2 of the 6 plots improved, after %d turns' % iTurns, len(aBuilt) >= 2, True)
+
+
+def settlerShip(t):
+	"""SeaCities: the AI ship with a settler goes to its site in the ocean without an escort (CvUnitAI::AI_isOceanSettlerReady). In BtS it
+	waits for a full ship, or for a defender and a worker, whom a small island never sends"""
+	(aiX, aiY) = (range(10, 26), range(8, 14))
+	makeSea(aiX, aiY)
+	for x, y in ((14, 10), (16, 10), (15, 12), (17, 12)):
+		CyMap().plot(x, y).setBonusType(findType('BONUS_FISH'))
+	giveTech(MANSA, 'TECH_ASTRONOMY')
+	giveTrait(MANSA, 'TRAIT_TEST_SEA_CITIES')
+	noOtherWars()
+	(pShip, ) = addAIUnits(MANSA, 'UNIT_GALLEON', UnitAITypes.UNITAI_SETTLER_SEA, 21, 7)
+	(pSettler, ) = addAIUnits(MANSA, 'UNIT_SETTLER', UnitAITypes.UNITAI_SETTLE, 21, 7)
+	pSettler.setTransportUnit(pShip)
+	t.check('on board: units, places', (pShip.getCargo(), pShip.cargoSpace()), (1, 3))
+	iTurns = 0
+	aOcean = []
+	while iTurns < 12 and not aOcean:
+		yield 1
+		iTurns += 1
+		aOcean = [(x, y) for (x, y) in getCities(MANSA) if x in aiX and y in aiY]
+	t.note('value of the places at sea: %s' % [(x, y, CyMap().plot(x, y).getFoundValue(MANSA)) for x in range(14, 20) for y in (10, 11, 12) if CyMap().plot(x, y).getFoundValue(MANSA) > 0])
+	t.check('a city in the ocean after %d turns' % iTurns, len(aOcean), 1)
+
+
 CASES = [scenario, attitude, rivalTechCosts, ignoreTechPrereqs, nonMilitaryProduction, improvementSpecialists,
 	settledScientist, improvementWeight, ruleChanges, foodProduction, techShare, techShareFriends, freshWater, freeCitizens,
 	greatPeoplePool, timeZones, seaZones, buildingEras, facing, withdrawal, lastStand, barbarianFights, justWar, justWarAttitude,
 	provokeWar, nonAggression, submission, buyCity, submissionDemand, learnUniques, stackUniques, stackBuildings, vassalState,
-	pythonApi, coastalCombat, storm, congress, laws, ruleEffects, occupation, observer, movingCity]
+	pythonApi, coastalCombat, storm, congress, laws, ruleEffects, occupation, observer, movingCity, workersOnRichPlots,
+	settlerShip]

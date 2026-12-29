@@ -5155,7 +5155,7 @@ void CvUnitAI::AI_settlerSeaMove()
 		}
 	}
 
-	if ((iSettlerCount > 0) && (isFull() ||
+	if ((iSettlerCount > 0) && (isFull() || AI_isOceanSettlerReady() ||	// SeaCities of the traits (changed by Trait Workshop)
 			((getUnitAICargo(UNITAI_CITY_DEFENSE) > 0) &&
 			 (getUnitAICargo(UNITAI_WORKER) > 0) &&
 			 (GET_PLAYER(getOwnerINLINE()).AI_unitTargetMissionAIs(this, MISSIONAI_LOAD_SETTLER) == 0))))

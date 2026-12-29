@@ -244,6 +244,14 @@ int CvPlayerAI::AI_oceanCityFoundValue(const CvPlot* pPlot, int iValue) const
 
 // --- CvUnitAI
 
+// AI_settlerSeaMove: the settlers of a player who founds cities in the ocean sail without an escort. BtS waits for a full ship, or for a
+// defender and a worker, but the defenders of a small island stay in its city, and the ships waited in the port all game long. Not while
+// another unit is on its way to the ship
+bool CvUnitAI::AI_isOceanSettlerReady()
+{
+	return (GET_PLAYER(getOwnerINLINE()).isFoundInOcean() && GET_PLAYER(getOwnerINLINE()).AI_unitTargetMissionAIs(this, MISSIONAI_LOAD_SETTLER) == 0);
+}
+
 // AI_settlerSeaTransport: the ship is at a site in the ocean, and the settler on board founds the city. True if the ship has done something:
 // it stays for the next turn when the settler has no moves left
 bool CvUnitAI::AI_foundOceanCity(CvUnit* pSettlerUnit)

@@ -1,8 +1,8 @@
 // CvCityAITags.cpp (added by Trait Workshop)
 //
-// The other functions of CvCityAI added by Trait Workshop: the AI values of a city for the tags of the mod (the free
-// specialists of the improvements, the great people points of the specialists, the feature yields of the buildings, the
-// surplus food in the production, the commerce of the buildings for each era, the food for the other cities).
+// The other functions of CvCityAI added by Trait Workshop: the AI values of a city for the tags of the mod (the yields of the
+// traits on the plots, the free specialists of the improvements, the great people points of the specialists, the feature yields
+// of the buildings, the surplus food in the production, the commerce of the buildings for each era, the food for the other cities).
 
 #include "CvGameCoreDLL.h"
 #include "CvGlobals.h"
@@ -49,6 +49,36 @@ int CvCityAI::AI_buildingFeatureYieldValue(BuildingTypes eBuilding, YieldTypes e
 	}
 
 	return iYield * 4;
+}
+
+// AI_bestPlotBuild, AI_updateBestBuild: the yields that the traits, the improvements around it and the buildings give to a plot, whatever is
+// built on it (added by Trait Workshop). BtS estimates the yields after a build as the natural ones and those of the improvement, and
+// compares them with getYield, which has all of these too: each build seemed to lose them, and nothing was built on the plots that a trait
+// makes rich (a lake with 1 more food, a plot with 3 edges at a river). bFeatureRemoved: without those of the feature. The yields of the sea are
+// here for the improvements on lakes; those of a levee are missing, as in BtS
+int CvCityAI::AI_lastingYieldChange(const CvPlot* pPlot, YieldTypes eYield, bool bFeatureRemoved) const
+{
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	int iYield = pPlot->calculateTraitYieldChange(eYield, getOwnerINLINE()) + pPlot->getAdjacentPlotYieldChange(eYield, getOwnerINLINE(), false);
+
+	if (pPlot->getFeatureType() != NO_FEATURE)
+	{
+		if (bFeatureRemoved)
+		{
+			iYield -= kOwner.getTraitFeatureYieldChange(pPlot->getFeatureType(), eYield);
+		}
+		else
+		{
+			iYield += pPlot->getBuildingFeatureYieldChange(eYield, false);
+		}
+	}
+
+	if (pPlot->isWater() && !pPlot->isImpassable())
+	{
+		iYield += kOwner.getSeaPlotYield(eYield) + getSeaPlotYield(eYield);
+	}
+
+	return iYield;
 }
 
 // AI_bestPlotBuild: ImprovementSpecialistThresholds of the traits (added by Trait Workshop). BtS gives 2000 to an improvement with a

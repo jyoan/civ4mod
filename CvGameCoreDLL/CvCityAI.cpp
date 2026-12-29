@@ -5102,6 +5102,7 @@ void CvCityAI::AI_updateBestBuild()
 							for (iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
 							{
 								aiFinalYields[iJ] = (pLoopPlot->calculateNatureYield(((YieldTypes)iJ), getTeam(), bIgnoreFeature) + pLoopPlot->calculateImprovementYieldChange(eImprovement, ((YieldTypes)iJ), getOwnerINLINE(), false));
+								aiFinalYields[iJ] += AI_lastingYieldChange(pLoopPlot, (YieldTypes)iJ, bIgnoreFeature);	// added by Trait Workshop
 							}
 						}
 					}
@@ -7977,6 +7978,7 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 						{
 							aiFinalYields[iJ] -= 2 * GC.getFeatureInfo(pPlot->getFeatureType()).getYieldChange((YieldTypes)iJ);							
 						}
+						aiFinalYields[iJ] += 2 * AI_lastingYieldChange(pPlot, (YieldTypes)iJ, bIgnoreFeature);	// added by Trait Workshop
 						aiDiffYields[iJ] = (aiFinalYields[iJ] - (2 * pPlot->getYield(((YieldTypes)iJ))));
 					}
 
