@@ -10,6 +10,7 @@
 #include "CvCity.h"
 #include "CvDLLInterfaceIFaceBase.h"
 #include "CvDLLPythonIFaceBase.h"
+#include "CvDLLWidgetData.h"
 #include "CvGameAI.h"
 #include "CvGameCoreUtils.h"
 #include "CvGameTextMgr.h"
@@ -2246,6 +2247,31 @@ std::wstring CyGameTextMgr::getSpellHelp(int iSpell, bool bCivilopediaText)
 	{
 		GAMETEXT.setSpellHelp(szBuffer, (SpellTypes)iSpell, bCivilopediaText);
 	}
+	return szBuffer.getCString();
+}
+
+// Added by Trait Workshop: the texts that the game shows under the mouse, from the functions that the exe calls. No picture shows them, so the
+// automated tests read them here (tools/autotest)
+std::wstring CyGameTextMgr::getWidgetHelp(int iWidget, int iData1, int iData2, bool bOption)
+{
+	CvWStringBuffer szBuffer;
+	CvWidgetDataStruct kWidget;
+
+	kWidget.m_eWidgetType = (WidgetTypes)iWidget;
+	kWidget.m_iData1 = iData1;
+	kWidget.m_iData2 = iData2;
+	kWidget.m_bOption = bOption;
+	CvDLLWidgetData::getInstance().parseHelp(szBuffer, kWidget);
+
+	return szBuffer.getCString();
+}
+
+std::wstring CyGameTextMgr::getPlotHelp(CyPlot* pPlot, CyCity* pCity, bool bAlt)
+{
+	CvWStringBuffer szBuffer;
+
+	GAMETEXT.getPlotHelp((pPlot != NULL) ? pPlot->getPlot() : NULL, (pCity != NULL) ? pCity->getCity() : NULL, NULL, bAlt, szBuffer);
+
 	return szBuffer.getCString();
 }
 

@@ -146,7 +146,7 @@ void CvPlayer::visitTimeZone(const CvPlot* pPlot)
 	m_iSeaZonesVisited |= (1 << iZone);
 	updateTimeZones();
 
-	gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MISC_SEA_ZONE_SAILED", iZone + 1), "AS2D_FIRST_TO_TECH", MESSAGE_TYPE_MINOR_EVENT);
+	gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MISC_SEA_ZONE_SAILED", iZone + 1), "AS2D_FIRST_TO_TECH", MESSAGE_TYPE_MINOR_EVENT);
 }
 
 // The zones that count for the player. Used for every yield of the capital, so the number is kept until updateTimeZones or until the

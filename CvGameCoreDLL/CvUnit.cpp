@@ -592,7 +592,7 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 	if (iShipwreckSurvivors > 0)
 	{
 		szBuffer = gDLL->getText("TXT_KEY_MISC_SHIPWRECK_SURVIVORS", getNameKey(), iShipwreckSurvivors);
-		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pShipwreckPlot->getX_INLINE(), pShipwreckPlot->getY_INLINE(), true, true);
+		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pShipwreckPlot->getX_INLINE(), pShipwreckPlot->getY_INLINE(), true, true);
 	}
 
 	// iMinUnitsKilled of ConditionalFreeTraits (added by Trait Workshop). Once for a unit that is already about to die
@@ -13466,7 +13466,9 @@ void CvUnit::cheat(bool bCtrl, bool bAlt, bool bShift)
 
 float CvUnit::getHealthBarModifier() const
 {
-	return (GC.getDefineFLOAT("HEALTH_BAR_WIDTH") / (GC.getGameINLINE().getBestLandUnitCombat() * 2));
+	// The game draws the bar as long as this times the strength. No longer than that of a unit twice as strong as the best land unit, or the
+	// storms with their strength of 100 have one from edge to edge of the screen (changed by Trait Workshop)
+	return (GC.getDefineFLOAT("HEALTH_BAR_WIDTH") / std::max(GC.getGameINLINE().getBestLandUnitCombat() * 2, baseCombatStr()));
 }
 
 void CvUnit::getLayerAnimationPaths(std::vector<AnimationPathTypes>& aAnimationPaths) const

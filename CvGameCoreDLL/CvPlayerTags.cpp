@@ -1044,7 +1044,7 @@ bool CvPlayer::doGreatPersonMission(EspionageMissionTypes eMission, CvPlot* pPlo
 						szBuffer = gDLL->getText("TXT_KEY_ESPIONAGE_TARGET_GREAT_PERSON_KIDNAPPED", GC.getSpecialistInfo(eSpecialist).getTextKeyWide(), pCity->getNameKey()).GetCString();
 						pCity->changeFreeSpecialistCount(eSpecialist, -1);
 						initUnit(eUnit, pCapital->getX_INLINE(), pCapital->getY_INLINE(), NO_UNITAI);
-						gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_ESPIONAGE_GREAT_PERSON_KIDNAPPED_TO", GC.getUnitInfo(eUnit).getTextKeyWide(), pCapital->getNameKey()), "AS2D_POSITIVE_DINK", MESSAGE_TYPE_INFO, GC.getUnitInfo(eUnit).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCapital->getX_INLINE(), pCapital->getY_INLINE());
+						gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_ESPIONAGE_GREAT_PERSON_KIDNAPPED_TO", GC.getUnitInfo(eUnit).getTextKeyWide(), pCapital->getNameKey()), "AS2D_POSITIVE_DINK", MESSAGE_TYPE_INFO, GC.getUnitInfo(eUnit).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCapital->getX_INLINE(), pCapital->getY_INLINE());
 						return true;
 					}
 				}

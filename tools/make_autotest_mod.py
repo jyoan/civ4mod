@@ -52,7 +52,7 @@ PYTHON = {
 	'CvEventInterface.py': os.path.join('EntryPoints', 'CvEventInterface.py'),
 }
 # The game reads these from the repository, in this order. Those with "Civ" are only in the branch with the real civilizations
-CASES = ['CvAutoTestWatch.py', 'CvAutoTestCases.py', 'CvAutoTestScreens.py', 'CvAutoTestCivs.py', 'CvAutoTestCivAI.py', 'CvAutoTestCivScreens.py']
+CASES = ['CvAutoTestWatch.py', 'CvAutoTestCases.py', 'CvAutoTestScreens.py', 'CvAutoTestTexts.py', 'CvAutoTestCivs.py', 'CvAutoTestCivAI.py', 'CvAutoTestCivScreens.py']
 # Built-in functions that came after Python 2.4
 NEW_NAMES = ['all', 'any', 'next', 'bin', 'bytes', 'print', 'format', 'nonlocal']
 

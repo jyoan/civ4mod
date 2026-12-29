@@ -35,6 +35,8 @@ public:
 	std::wstring getProjectHelp(int iProject, bool bCivilopediaText, CyCity* pCity);
 	std::wstring getPromotionHelp(int iPromotion, bool bCivilopediaText);
 	std::wstring getSpellHelp(int iSpell, bool bCivilopediaText);
+	std::wstring getWidgetHelp(int /*WidgetTypes*/ iWidget, int iData1, int iData2, bool bOption);	// added by Trait Workshop
+	std::wstring getPlotHelp(CyPlot* pPlot, CyCity* pCity, bool bAlt);	// added by Trait Workshop
 	std::wstring getBonusHelp(int iBonus, bool bCivilopediaText);
 	std::wstring getReligionHelpCity(int iReligion, CyCity* pCity, bool bCityScreen, bool bForceReligion, bool bForceState, bool bNoStateReligion);
 	std::wstring getCorporationHelpCity(int iCorporation, CyCity* pCity, bool bCityScreen, bool bForceCorporation);

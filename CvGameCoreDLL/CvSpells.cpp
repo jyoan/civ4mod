@@ -484,7 +484,7 @@ void CvUnit::cast(int spell)
 					szBuffer = gDLL->getText("TXT_KEY_MESSAGE_GLOBAL_SPELL_UNKNOWN", kSpell.getTextKeyWide());
 				}
 
-				gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iI, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, kSpell.getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+				gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iI, GET_PLAYER((PlayerTypes)iI).isTurnActive(), GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, kSpell.getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 			}
 		}
 	}

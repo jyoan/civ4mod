@@ -72,7 +72,7 @@
 - AI:
   - 投票（`CvPlayerAI::AI_lawVote`）: 議長に友好的なら賛成（BtS と同じ）。そうでなければ自分の利害 `AI_lawValue`（軍事力・技術・文化・諜報の順位、海沿いの都市、戦争の計画、指導者の性格）で決め、どちらでもなければ棄権する。
   - 提案（`CvTeamAI::AI_lawProposalValue`）: 自分の利害の大きいものを、通りそうなものから選ぶ。人間の票は半分だけ賛成とみなす。
-- 表示: 議長の選択の窓に、法ごとの効果（`setLawSelectionHelp`）。投票の窓にも効果が出る。建物の説明に「持ち主が議長になり、法を提案できる: …」。勝利の画面（決議の欄）に、有効な法の一覧。禁止された行動には、どの法が禁じているかが出る（`setLawReason`）。ペディアの用語に `CONCEPT_LAWS`（国際法）。
+- 表示: 議長の選択の窓に、法ごとの効果（`setLawSelectionHelp`）。9 つで 2 ページ分になるので、ボタンの下に置く（2026-12-29）。投票の窓にも効果が出る。建物の説明に「持ち主が議長になり、法を提案できる: …」。勝利の画面（決議の欄）に、有効な法の一覧。禁止された行動には、どの法が禁じているかが出る（`setLawReason`）。ペディアの用語に `CONCEPT_LAWS`（国際法）。
 - 機関 `DIPLOVOTE_CONGRESS`（国際会議。`CIV4VoteSourceInfos.xml`。10 ターンごと）: 事務総長を選ぶ決議がないので、建物の持ち主がそのまま議長になる（BtS のコードのまま）。建物は `civ-design` の平和宮。`master` の配布物にはこの機関の建物がないので、法は使われない。
 - `master` の 9 つの法（`VOTE_LAW_*`。どれも `iMinVoters` 2、`iPopulationThreshold` 51、`iRepealThreshold` 51。不戦条約だけ定めるのに 75）:
   - `FREE_SEAS`（海洋の自由）: `bFreeSeas` と `bFreeTrade`

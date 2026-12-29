@@ -282,6 +282,7 @@ void CvGame::setTurnPick(bool bNewValue)
 	if (bNewValue)
 	{
 		gDLL->getInterfaceIFace()->setInterfaceMode(INTERFACEMODE_PYTHON_PICK_PLOT);
+		gDLL->getInterfaceIFace()->setDirty(ColoredPlots_DIRTY_BIT, true);	// the mode alone does not colour the plots
 	}
 }
 

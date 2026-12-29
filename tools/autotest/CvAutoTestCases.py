@@ -1258,6 +1258,28 @@ def coastalCombat(t):
 	yield 0
 
 
+def shipwreck(t):
+	"""Shipwreck of a promotion: the cargo of a lost ship washes ashore within 2 tiles with half of its health and no moves left, and dies on the
+	ocean. Without the promotion it dies everywhere"""
+	makeSea()
+	def lost(y, bPromotion):
+		'What becomes of a spearman whose ship is lost: how far from the ship, health, moves; None: dead'
+		pShip = addUnit(HUMAN, 'UNIT_GALLEON', 4, y)
+		pShip.setHasPromotion(findType('PROMOTION_TEST_SHIPWRECK'), bPromotion)
+		pCargo = addUnit(HUMAN, 'UNIT_SPEARMAN', 4, y)
+		pCargo.setTransportUnit(pShip)
+		iCargo = pCargo.getID()
+		pShip.kill(False, -1)
+		pCargo = gc.getPlayer(HUMAN).getUnit(iCargo)
+		if not pCargo or pCargo.isNone():
+			return None
+		return (max(abs(pCargo.getX() - 4), abs(pCargo.getY() - y)), pCargo.plot().isWater(), pCargo.currHitPoints(), pCargo.movesLeft())
+	t.check('on the coast: 1 tile from the ship, on land, half of the health, no moves', lost(10, True), (1, False, 50, 0))
+	t.check('on the ocean', lost(12, True), None)
+	t.check('a ship without the promotion', lost(10, False), None)
+	yield 0
+
+
 def storm(t):
 	"""summonAtEnemyFleet: in a war that others have declared, a storm appears beside an enemy fleet in the own waters, for 2 turns, 3 times in a war
 	and one at a time. It moves by itself and hurts the enemies beside it, who cannot beat it"""
@@ -1427,6 +1449,8 @@ def laws(t):
 				t.check('turn %d, %s: the effect' % (iTurn + 1, szName), effects([szName], 2), [])
 	t.check('laws that were not made', [szName for szName in dEffects.keys() if szName not in aSeen], [])
 	t.check('all laws in force: their effects', effects(lawsInForce(), 2), [])
+	says(t, 'over Mansa in the list of the scores', overWidget(WidgetTypes.WIDGET_CONTACT_CIV, MANSA), 'TXT_KEY_LAW_FORBIDS',
+		[kInfo.getTextKey() for kInfo in (gc.getVoteSourceInfo(eSource), gc.getVoteInfo(findType('VOTE_LAW_NO_NEW_WARS')))])
 	for iI in range(10):		# now one of the laws is against the chair, who has it repealed
 		addUnit(MANSA, 'UNIT_PRIVATEER', 22, 9)
 	for iTurn in range(8):
@@ -1752,5 +1776,5 @@ CASES = [scenario, attitude, rivalTechCosts, ignoreTechPrereqs, nonMilitaryProdu
 	settledScientist, improvementWeight, ruleChanges, foodProduction, techShare, techShareFriends, freshWater, freeCitizens,
 	greatPeoplePool, timeZones, seaZones, buildingEras, facing, withdrawal, lastStand, barbarianFights, justWar, justWarAttitude,
 	provokeWar, nonAggression, submission, buyCity, submissionDemand, learnUniques, stackUniques, stackBuildings, vassalState,
-	pythonApi, coastalCombat, storm, congress, laws, ruleEffects, occupation, observer, movingCity, workersOnRichPlots,
+	pythonApi, coastalCombat, shipwreck, storm, congress, laws, ruleEffects, occupation, observer, movingCity, workersOnRichPlots,
 	settlerShip]

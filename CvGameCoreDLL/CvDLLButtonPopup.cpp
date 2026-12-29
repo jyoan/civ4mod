@@ -1288,11 +1288,7 @@ bool CvDLLButtonPopup::launchChooseElectionPopup(CvPopup* pPopup, CvPopupInfo &i
 
 	VoteSourceTypes eVoteSource = pVoteSelectionData->eVoteSource;
 
-	// Laws (added by Trait Workshop, CvLaws.cpp): what they do
-	CvWStringBuffer szBody;
-	szBody.append(GC.getVoteSourceInfo(eVoteSource).getPopupText());
-	GAMETEXT.setLawSelectionHelp(szBody, *pVoteSelectionData);
-	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, szBody.getCString());
+	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, GC.getVoteSourceInfo(eVoteSource).getPopupText());
 
 	for (int iI = 0; iI < (int)pVoteSelectionData->aVoteOptions.size(); ++iI)
 	{
@@ -1300,6 +1296,15 @@ bool CvDLLButtonPopup::launchChooseElectionPopup(CvPopup* pPopup, CvPopupInfo &i
 	}
 
 	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_NONE").c_str(), NULL, GC.getNumVoteInfos(), WIDGET_GENERAL);
+
+	// Laws (added by Trait Workshop, CvLaws.cpp): what they do, below the buttons, as nine of them fill two pages
+	CvWStringBuffer szLaws;
+	GAMETEXT.setLawSelectionHelp(szLaws, *pVoteSelectionData);
+	if (!szLaws.isEmpty())
+	{
+		gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, szLaws.getCString());
+	}
+
 	gDLL->getInterfaceIFace()->popupLaunch(pPopup, false, POPUPSTATE_IMMEDIATE);
 	return (true);
 }

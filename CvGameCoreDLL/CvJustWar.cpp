@@ -366,7 +366,8 @@ void CvPlayer::updateJustWars()
 				szBuffer = gDLL->getText("TXT_KEY_MISC_JUST_WAR_NO_BONUS", szEnemy.GetCString(), szCauses.GetCString());
 			}
 		}
-		gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString((iCauses == 0) ? "COLOR_WARNING_TEXT" : "COLOR_HIGHLIGHT_TEXT"));
+		// At once for a war that the player declares, otherwise at the start of its turn
+		gDLL->getInterfaceIFace()->addMessage(getID(), isTurnActive(), GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString((iCauses == 0) ? "COLOR_WARNING_TEXT" : "COLOR_HIGHLIGHT_TEXT"));
 	}
 
 	if (bChanged)

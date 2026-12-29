@@ -100,6 +100,15 @@ A wall stands on an edge of a tile. It stops the units of the teams at war with 
 |---|---|
 | `CyPlot.transformImprovement()` | The improvement of the tile transforms now (`Transform` of the improvements, [improvement-civic.md](improvement-civic.md)), as when citizens have worked it for the turns needed: the new improvement, the changes of terrain, feature and shape, and the bonus absorbed by the city of the tile. The count of the turns starts again. Returns `False` and does nothing if the tile has no improvement with `Transform`. `getTransformTurnsLeft()` and `CyGame().getImprovementTransformTurns(eImprovement)` read the turns. |
 
+## Help texts of the screen (v3)
+
+| Function | What it does |
+|---|---|
+| `CyGameTextMgr().getWidgetHelp(iWidget, iData1, iData2, bOption)` | Returns the text that appears with the mouse on a part of the screen. `iWidget` is the kind of the part (such as `int(WidgetTypes.WIDGET_HELP_HEALTH)`); `iData1` and `iData2` are the values that the Python of the screens gives to the part. Some parts describe the open city or the selected unit: open the city or select the unit first. |
+| `CyGameTextMgr().getPlotHelp(pPlot, pCity, bAlt)` | Returns the text that appears with the mouse on the tile `pPlot` of the map (`pCity` is `None`). With `pCity`, and `None` for `pPlot`, the text of the name bar of the city. With `bAlt` `True`, the text with the Alt key held down (the odds of the selected unit). |
+
+These two only return a text and change nothing in the game, so a screen may call them as well. They help to check from Python whether a help text is right. Give `iData1` and `iData2` only numbers that fit the widget: the functions of the game are called as they are, and a number out of range can crash it.
+
 ## Other functions
 
 These are described with their tags:

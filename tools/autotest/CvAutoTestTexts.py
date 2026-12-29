@@ -1,0 +1,160 @@
+# The texts that the game shows under the mouse (added by Trait Workshop). No picture shows them, as the game looks at the real mouse, so
+# these cases ask the functions that the exe asks: CyGameTextMgr.getWidgetHelp and getPlotHelp. They check that a line is there with its
+# numbers and names, by its text key, in any language. The list TEXTS, which runs with all others too. Python 2.4, ASCII.
+#
+# After CvAutoTestScreens.py, whose functions they use (openCity, selectUnit ...).
+
+import re
+
+texts = CyGameTextMgr()
+
+
+def overWidget(eWidget, iData1 = -1, iData2 = -1, bOption = False):
+	'What the game shows with the mouse on this widget'
+	return texts.getWidgetHelp(int(eWidget), iData1, iData2, bOption)
+
+
+def overPlot(x, y, bAlt = False):
+	'With the mouse on this plot, on the map or in the screen of a city; bAlt: and with the Alt key, the odds of the selected unit'
+	return texts.getPlotHelp(CyMap().plot(x, y), None, bAlt)
+
+
+def overCityBar(pCity):
+	'With the mouse on the bar of the city on the map'
+	return texts.getPlotHelp(None, pCity, False)
+
+
+def says(t, szWhere, szText, szKey, tArgs = (), bExpected = True):
+	"""The text has the line of this key, with these numbers and names (bExpected False: it has not). Texts for tArgs are the keys of the names, as
+	in the DLL. If it is not so, the whole text goes to the log"""
+	bFound = szText.find(CyTranslator().getText(szKey, tuple(tArgs))) >= 0
+	t.check('%s: %s %s' % (szWhere, szKey, list(tArgs)), bFound, bExpected)
+	if bFound != bExpected:
+		for szLine in re.sub(u'<[^>]*>', u'', szText).split(u'\n'):
+			t.note(u'    ' + szLine)
+
+
+def textsGreatPeople(t):
+	'iGreatPeoplePoolPercent: the bar of the capital names the points of the other cities, that of another city the capital'
+	giveTrait(HUMAN, 'TRAIT_TEST_GREAT_PEOPLE_POOL')
+	pCapital = gc.getPlayer(HUMAN).getCapitalCity()
+	pCity = gc.getPlayer(HUMAN).initCity(8, 3)
+	pCity.changeFreeSpecialistCount(findType('SPECIALIST_ARTIST'), 2)
+	yield 1
+	yield openCity(t, pCapital)
+	says(t, 'the bar of the capital', overWidget(WidgetTypes.WIDGET_HELP_GREAT_PEOPLE), 'TXT_KEY_MISC_GREAT_PEOPLE_POOL_CAPITAL', (6, ))
+	yield closeCity(t)
+	yield openCity(t, pCity)
+	says(t, 'the bar of the other city', overWidget(WidgetTypes.WIDGET_HELP_GREAT_PEOPLE), 'TXT_KEY_MISC_GREAT_PEOPLE_POOL_CITY', (pCapital.getNameKey(), ))
+	yield closeCity(t)
+
+
+def textsCity(t):
+	'The plots of the free citizens, only in the screen of the city; the clean water of the city; what the eras have added to a building'
+	pCapital = gc.getPlayer(HUMAN).getCapitalCity()
+	for szTrait in ('FREE_CITIZEN', 'FRESH_WATER', 'BUILDING_ERA'):
+		giveTrait(HUMAN, 'TRAIT_TEST_' + szTrait)
+	eLibrary = findType('BUILDING_LIBRARY')
+	pCapital.setNumRealBuilding(eLibrary, 1)
+	yield 1
+	gc.getPlayer(HUMAN).setCurrentEra(gc.getPlayer(HUMAN).getCurrentEra() + 1)
+	yield openCity(t, pCapital)
+	tCitizens = (pCapital.getWorkingFreeCitizens(), pCapital.getFreeCitizens())
+	t.check('there are free citizens', tCitizens[1] > 0, True)
+	says(t, 'a farm', overPlot(5, 8), 'TXT_KEY_PLOT_FREE_CITIZEN', tCitizens)
+	says(t, 'a mine', overPlot(5, 6), 'TXT_KEY_PLOT_FREE_CITIZEN', tCitizens, False)
+	says(t, 'the health of the city', overWidget(WidgetTypes.WIDGET_HELP_HEALTH), 'TXT_KEY_MISC_HEALTH_FROM_FRESH_WATER', (pCapital.getFreshWaterGoodHealth(), ))
+	szTrait = gc.getTraitInfo(findType('TRAIT_TEST_BUILDING_ERA')).getTextKey()
+	says(t, 'the library of the city', texts.getBuildingHelp(eLibrary, False, False, False, pCapital), 'TXT_KEY_BUILDING_ERA_CHANGE', (szTrait, ))
+	yield closeCity(t)
+	says(t, 'the farm on the map', overPlot(5, 8), 'TXT_KEY_PLOT_FREE_CITIZEN', tCitizens, False)
+	t.check('the bar of the city on the map names it', overCityBar(pCapital).find(pCapital.getName()) >= 0, True)
+
+
+def textsTimeZones(t):
+	'The time zone of a plot: with a city of the player, without one, of the sea before and after the first ship'
+	for x in range(22, 26):
+		for y in range(14):
+			CyMap().plot(x, y).setPlotType(PlotTypes.PLOT_OCEAN, True, True)
+	giveTrait(HUMAN, 'TRAIT_TEST_TIME_ZONES')
+	pPlayer = gc.getPlayer(HUMAN)
+	(iCity, iNone, iSea) = [pPlayer.getTimeZone(x) for x in (5, 13, 24)]
+	for x, y in ((5, 8), (13, 7), (24, 5)):
+		CyMap().plot(x, y).setRevealed(pPlayer.getTeam(), True, False, -1)
+	says(t, 'beside the capital', overPlot(5, 8), 'TXT_KEY_PLOT_TIME_ZONE_CITY', (iCity + 1, ))
+	says(t, 'in the land of India', overPlot(13, 7), 'TXT_KEY_PLOT_TIME_ZONE', (iNone + 1, ))
+	says(t, 'in the sea', overPlot(24, 5), 'TXT_KEY_PLOT_TIME_ZONE_SEA', (iSea + 1, ))
+	addUnit(HUMAN, 'UNIT_FRIGATE', 24, 5)
+	yield 0
+	says(t, 'in the sea, with a ship', overPlot(24, 5), 'TXT_KEY_PLOT_TIME_ZONE_SEA_SAILED', (iSea + 1, ))
+
+
+def textsCombat(t):
+	'The side of the enemy that is attacked and the odds to get away, with the Alt key over the enemy'
+	declareWar(HUMAN, INDIA)
+	giveTrait(HUMAN, 'TRAIT_TEST_WITHDRAWAL')
+	giveTrait(INDIA, 'TRAIT_TEST_FACING')
+	pTank = addUnit(INDIA, 'UNIT_MODERN_ARMOR', 10, 2)
+	pWarrior = addUnit(HUMAN, 'UNIT_WARRIOR', 9, 2)
+	yield selectUnit(t, pWarrior)
+	for eDirection, szSide, iPercent in (('WEST', 'FRONT', 53), ('NORTH', 'SIDE', 7), ('EAST', 'REAR', -47)):
+		pTank.turnTo(getattr(DirectionTypes, 'DIRECTION_' + eDirection))
+		says(t, 'over a tank that looks %s' % eDirection.lower(), overPlot(10, 2, True), 'TXT_KEY_COMBAT_PLOT_FACING_%s_MOD' % szSide, (iPercent, ))
+	says(t, 'a warrior with 60 % to get away', overPlot(10, 2, True), 'TXT_KEY_COMBAT_PLOT_ODDS_RETREAT', (u'60.0', ))
+	CyMap().plot(10, 2).setFeatureType(findType('FEATURE_FOREST'), 0)
+	says(t, 'the tank in a forest', overPlot(10, 2, True), 'TXT_KEY_COMBAT_PLOT_ODDS_RETREAT', (u'60.0', ), False)
+
+
+def textsJustWar(t):
+	'The cause of a war against a civilization, over its name in the list of the scores'
+	giveTrait(HUMAN, 'TRAIT_TEST_JUST_WAR')
+	noOtherWars()
+	pPlayer = gc.getPlayer(HUMAN)
+	def overIndia():
+		return overWidget(WidgetTypes.WIDGET_CONTACT_CIV, INDIA)
+	def cause(szKey, tArgs = ()):
+		return CyTranslator().getText(szKey, tArgs)
+	says(t, 'in peace', overIndia(), 'TXT_KEY_JUST_WAR_NOT')
+	declareWar(INDIA, MANSA)
+	szPunishment = cause('TXT_KEY_JUST_WAR_PUNISHMENT', (gc.getPlayer(MANSA).getCivilizationShortDescription(0), ))
+	says(t, 'India has attacked Mansa', overIndia(), 'TXT_KEY_JUST_WAR', (7, szPunishment))
+	declareWar(INDIA, HUMAN)
+	szCauses = cause('TXT_KEY_JUST_WAR_DEFENSE') + cause('TXT_KEY_JUST_WAR_SEPARATOR') + szPunishment
+	says(t, 'and the player', overIndia(), 'TXT_KEY_JUST_WAR', (pPlayer.getJustWarCombatPercent(gc.getPlayer(INDIA).getTeam()), szCauses))
+	yield 0
+
+
+def textsBuyCity(t):
+	'The price of a city: its people, its defenders, and who marches in'
+	giveTrait(HUMAN, 'TRAIT_TEST_BUY_CITY')
+	declareWar(HUMAN, INDIA)
+	teamOf(HUMAN).setEspionagePointsAgainstTeam(gc.getPlayer(INDIA).getTeam(), 20000)
+	pCity = gc.getPlayer(INDIA).initCity(14, 2)
+	pCity.setPopulation(3)
+	for i in range(2):
+		addUnit(INDIA, 'UNIT_ARCHER', 14, 2)
+	eMission = findType('ESPIONAGEMISSION_TEST_BUY_CITY')		# 10 % for each citizen after the first, 25 % for each defender
+	yield selectUnit(t, addUnit(HUMAN, 'UNIT_SPY', 14, 2))
+	def price():
+		return overWidget(WidgetTypes.WIDGET_HELP_ESPIONAGE_COST, eMission, -1)
+	szMaceman = gc.getUnitInfo(findType('UNIT_MACEMAN')).getTextKey()
+	says(t, 'without an army beside it', price(), 'TXT_KEY_ESPIONAGE_HELP_BUY_CITY_ARMY', (szMaceman, ), False)
+	addUnit(HUMAN, 'UNIT_MACEMAN', 13, 2)
+	says(t, 'with a maceman beside it', price(), 'TXT_KEY_ESPIONAGE_HELP_BUY_CITY_ARMY', (szMaceman, ))
+	says(t, 'with 3 citizens', price(), 'TXT_KEY_ESPIONAGE_POPULATION_MOD', (20, ))
+	says(t, 'with 2 defenders', price(), 'TXT_KEY_ESPIONAGE_DEFENDERS_MOD', (50, 2))
+
+
+def textsTechs(t):
+	'RivalTechCosts: a technology that a civilization keeps from the others, in the list of the research and in that of the technologies'
+	eTech = findType('TECH_COMPASS')
+	tHolder = (150, gc.getPlayer(INDIA).getCivilizationShortDescription(0))
+	for szWhere, eWidget in (('in the list of the research', WidgetTypes.WIDGET_RESEARCH), ('on the screen of the technologies', WidgetTypes.WIDGET_TECH_TREE)):
+		says(t, szWhere, overWidget(eWidget, eTech), 'TXT_KEY_TECH_RIVAL_COST', tHolder)
+	giveTech(INDIA, 'TECH_COMPASS')
+	says(t, 'when India knows it', overWidget(WidgetTypes.WIDGET_RESEARCH, eTech), 'TXT_KEY_TECH_RIVAL_COST', tHolder, False)
+	yield 0
+
+
+TEXTS = [textsGreatPeople, textsCity, textsTimeZones, textsCombat, textsJustWar, textsBuyCity, textsTechs]
+CASES = CASES + TEXTS
