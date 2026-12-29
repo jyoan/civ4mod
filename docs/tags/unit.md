@@ -82,10 +82,10 @@
 
 ### `UnitInfo/EraCombats`・`bAttackOnlyInOwnBorders`・`RefugeImprovements`
 
-- 2026-12-26（ストラティオティス。ゲーム内は未確認）。コードは `CvUnit.cpp`・`CvUnitAITags.cpp`。
+- 2026-12-26（ストラティオティス）。自動テストで確認（2026-12-29、`civ-design` の `themata`）。コードは `CvUnit.cpp`・`CvUnitAITags.cpp`。
 - `EraCombats`（`EraCombat` の一覧: `EraType`・`iCombat`）: 持ち主の今の時代の値が戦闘力になる。書いていない時代は `iCombat`。`iCombat` は 0 にしない。
 - `bAttackOnlyInOwnBorders`: 自分の領土の外のタイルは攻撃できない（敵の都市・ユニットのいるタイルに入れない）。自分の領土の中では攻撃できる。
 - `RefugeImprovements`: AI（と自動化）の労働者は、2 タイル以内に敵が来ると、6 タイル以内の自分の領土のこの施設へ行ってこもる。なければ都市へ戻る（`CvUnitAI::AI_workerRefuge`）。手で動かすユニットには効かない。
 - セーブ（キャッシュ）: `CvUnitInfo` `uiFlag=13`。
-- 戦闘力のある労働者は、`NotUnitAIs` に `UNITAI_WORKER` 以外を書く。書かないと、AI の役割の判定が戦闘・探索の役にも使い（開始時の無料ユニットなど）、その個体には自動化と「道を敷いて移動」が出ない（2026-12-26）。
+- 戦闘力のある労働者は、`iCombatLimit` を 100 にする（労働者の 0 のままだと一度も攻撃できない。2026-12-29 に直した）。`NotUnitAIs` には `UNITAI_WORKER` 以外を書く。`NotUnitAIs` を書かないと、AI の役割の判定が戦闘・探索の役にも使い（開始時の無料ユニットなど）、その個体には自動化と「道を敷いて移動」が出ない（2026-12-26）。
 - 検証: `UNIT_TEST_GUARD_WORKER`

@@ -931,5 +931,5 @@
 
 ## `UNIT_TEST_GUARD_WORKER`（検証用ユニット（武装労働者））・`TRAIT_TEST_GUARD_WORKER`・`CIVIC_TEST_GUARD_WORKER`
 
-- 労働者の複製。`EraCombats` 3・4・6・9・14・20・24、`bAttackOnlyInOwnBorders`、`RefugeImprovements` は要塞。検証用社会制度で志向を得ると、新しく作る労働者がこのユニットになる。
-- 確認: 戦闘力が時代で上がる／領土の外で攻撃できない／労働者をオートにして敵を近づけると要塞へ移る。
+- 労働者の複製（`iCombatLimit` は 100。複製元の 0 のままだと攻撃できない）。`EraCombats` 3・4・6・9・14・20・24、`bAttackOnlyInOwnBorders`、`RefugeImprovements` は要塞。検証用社会制度で志向を得ると、新しく作る労働者がこのユニットになる。
+- 確認: 戦闘力が時代で上がる／領土の中では攻撃でき、外ではできない／労働者をオートにして敵を近づけると要塞へ移る。

@@ -55,6 +55,9 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
 - `ModNetMessage` の番号（`iData1`）の重複（2026-12-28）: DLL の `MOD_NET_MESSAGE_*` と Python の同名の定数は 1 つの番号の並びを共有し、DLL が先に受け取るので、重なると Python のポップアップの答えが DLL に取られる。Python の `sendModNetMessage` の第 1 引数が `MOD_NET_MESSAGE_` で始まる定数でないものもエラーにする
 - Python と XML の `Py...` の式の中の引用符で囲んだ名前（コメント行を除く）
 - XML の Python の式（2026-12-20。`tools\check_hooks.py` を呼ぶ。手で実行するなら `python -I tools\check_hooks.py`）: 文法の誤り、Python 2.4 にない書き方（`a if c else b` など）、無い名前（近い名前の候補を出す）、共通関数の引数の数、`pPlayer`・`pCity`・`pUnit`・`pPlot` の無いメソッド（`Cy*Interface*.cpp` の `.def` と照合）。使える引数は `CvTraitInterface.py` の `HOOK_ARGUMENTS`、`CvHookInterface.py` の `UNIT_HOOK_ARGUMENTS` と `INFO_HOOK_ARGUMENTS`、`CvHookErrors.py` の `INFO_HOOKS` から読む
+- ゲームが何も言わずに受け取るが、見た目どおりに効かない値（2026-12-29。同じ `tools\check_hooks.py`）:
+  - リストの項目の前のコメント（`<ProductionTraits>` のすぐ下など）。BtS の読み込みがコメントを 1 つ目と数え、最後の項目を読まない。コメントはリストの要素の前に書く
+  - 戦闘力のあるユニットの `iCombatLimit` 0（労働者から複製したときの値）。`CvUnit::canAttack` が必ず断るので、一度も攻撃できない。100 にするか、`bOnlyDefensive` を 1 にする
   - Python 3 が要る。`build.bat` は PATH を絞るので、レジストリ（`Software\Python\PythonCore`）で探す。無ければ「not checked」と出して、ほかの検査は続ける
 - ソースの形式（ASCII のみ・CRLF）
 
