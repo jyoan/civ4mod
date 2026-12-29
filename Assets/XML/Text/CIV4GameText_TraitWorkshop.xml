@@ -5186,11 +5186,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ESPIONAGE_DEFENDERS_MOD</Tag>
-		<English>%D1%% for the garrison (%d2 units)</English>
-		<French>%D1%% for the garrison (%d2 units)</French>
-		<German>%D1%% for the garrison (%d2 units)</German>
-		<Italian>%D1%% for the garrison (%d2 units)</Italian>
-		<Spanish>%D1%% for the garrison (%d2 units)</Spanish>
+		<English>%D1%% for the garrison (%d2 [NUM2:unit:units])</English>
+		<French>%D1%% for the garrison (%d2 [NUM2:unit:units])</French>
+		<German>%D1%% for the garrison (%d2 [NUM2:unit:units])</German>
+		<Italian>%D1%% for the garrison (%d2 [NUM2:unit:units])</Italian>
+		<Spanish>%D1%% for the garrison (%d2 [NUM2:unit:units])</Spanish>
 		<Japanese>%D1%%&#65306;&#23432;&#20633;&#12518;&#12491;&#12483;&#12488;%d2&#20307;&#12395;&#12424;&#12426;</Japanese>
 	</TEXT>
 	<TEXT>
@@ -5321,29 +5321,29 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PLOT_DISTANT_CITY_LANDMASS</Tag>
-		<English>%d1 plots from the capital: a distant city (another landmass)</English>
-		<French>%d1 plots from the capital: a distant city (another landmass)</French>
-		<German>%d1 plots from the capital: a distant city (another landmass)</German>
-		<Italian>%d1 plots from the capital: a distant city (another landmass)</Italian>
-		<Spanish>%d1 plots from the capital: a distant city (another landmass)</Spanish>
+		<English>%d1 [NUM1:plot:plots] from the capital: a distant city (another landmass)</English>
+		<French>%d1 [NUM1:plot:plots] from the capital: a distant city (another landmass)</French>
+		<German>%d1 [NUM1:plot:plots] from the capital: a distant city (another landmass)</German>
+		<Italian>%d1 [NUM1:plot:plots] from the capital: a distant city (another landmass)</Italian>
+		<Spanish>%d1 [NUM1:plot:plots] from the capital: a distant city (another landmass)</Spanish>
 		<Japanese>&#39318;&#37117;&#12363;&#12425;%d1&#12510;&#12473;: &#36960;&#26041;&#12398;&#37117;&#24066;&#12395;&#12394;&#12427;&#65288;&#21029;&#12398;&#38520;&#22320;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PLOT_DISTANT_CITY_YES</Tag>
-		<English>%d1 plots from the capital: a distant city (on the coast)</English>
-		<French>%d1 plots from the capital: a distant city (on the coast)</French>
-		<German>%d1 plots from the capital: a distant city (on the coast)</German>
-		<Italian>%d1 plots from the capital: a distant city (on the coast)</Italian>
-		<Spanish>%d1 plots from the capital: a distant city (on the coast)</Spanish>
+		<English>%d1 [NUM1:plot:plots] from the capital: a distant city (on the coast)</English>
+		<French>%d1 [NUM1:plot:plots] from the capital: a distant city (on the coast)</French>
+		<German>%d1 [NUM1:plot:plots] from the capital: a distant city (on the coast)</German>
+		<Italian>%d1 [NUM1:plot:plots] from the capital: a distant city (on the coast)</Italian>
+		<Spanish>%d1 [NUM1:plot:plots] from the capital: a distant city (on the coast)</Spanish>
 		<Japanese>&#39318;&#37117;&#12363;&#12425;%d1&#12510;&#12473;: &#36960;&#26041;&#12398;&#37117;&#24066;&#12395;&#12394;&#12427;&#65288;&#27839;&#23736;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PLOT_DISTANT_CITY_NO</Tag>
-		<English>%d1 plots from the capital: not a distant city (coast, %d2 or more, or another landmass)</English>
-		<French>%d1 plots from the capital: not a distant city (coast, %d2 or more, or another landmass)</French>
-		<German>%d1 plots from the capital: not a distant city (coast, %d2 or more, or another landmass)</German>
-		<Italian>%d1 plots from the capital: not a distant city (coast, %d2 or more, or another landmass)</Italian>
-		<Spanish>%d1 plots from the capital: not a distant city (coast, %d2 or more, or another landmass)</Spanish>
+		<English>%d1 [NUM1:plot:plots] from the capital: not a distant city (coast, %d2 or more, or another landmass)</English>
+		<French>%d1 [NUM1:plot:plots] from the capital: not a distant city (coast, %d2 or more, or another landmass)</French>
+		<German>%d1 [NUM1:plot:plots] from the capital: not a distant city (coast, %d2 or more, or another landmass)</German>
+		<Italian>%d1 [NUM1:plot:plots] from the capital: not a distant city (coast, %d2 or more, or another landmass)</Italian>
+		<Spanish>%d1 [NUM1:plot:plots] from the capital: not a distant city (coast, %d2 or more, or another landmass)</Spanish>
 		<Japanese>&#39318;&#37117;&#12363;&#12425;%d1&#12510;&#12473;: &#36960;&#26041;&#12398;&#37117;&#24066;&#12395;&#12394;&#12425;&#12394;&#12356;&#65288;&#27839;&#23736;&#12391;%d2&#12510;&#12473;&#20197;&#19978;&#12363;&#12289;&#21029;&#12398;&#38520;&#22320;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>

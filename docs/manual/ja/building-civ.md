@@ -86,7 +86,7 @@
 </GlobalBuildingExtraCommerces>
 ```
 
-### BuildingInfo/FeatureYieldChanges
+### BuildingInfo/FeatureYieldChanges（v3）
 
 - 値: `<FeatureYieldChange>` のリスト。それぞれに `<FeatureType>` と `<YieldChanges>`（食料・生産力・商業の順。負の値も可）。
 - この建物のある都市の都市圏で、その地形の特徴（森林など）のタイルの産出が変わります。元のゲームの `RiverPlotYieldChanges`（川沿いのタイル）と同じ働きで、市民が働いているタイルの分が都市の産出になります。通行できないタイルには効きません。建物が陳腐化すると効かなくなります。
@@ -264,7 +264,7 @@
 <bPrereqMetAllCivs>1</bPrereqMetAllCivs>
 ```
 
-### BuildingInfo/PyOnBuilt, PyOnBeginTurn, PyOnCityAcquired, PyOnCityLost
+### BuildingInfo/PyOnBuilt, PyOnBeginTurn, PyOnCityAcquired, PyOnCityLost（v3）
 
 - 値: Python の式（フック）。同じ出来事を、Python なしの `Actions` でも書けます（[actions.md](actions.md#建造物技術社会制度の出来事)）。
 - `PyOnCityAcquired` / `PyOnCityLost`: その建物がある都市を手に入れた / 失ったとき（占領・交換・文化の寝返り）。名前は `pCity`（新しい持ち主の都市）・`pPlayer`・`eBuilding` のほかに、`iOldOwner`（失ったほうは `iNewOwner`）・`bConquest`・`bTrade`。
@@ -367,7 +367,7 @@
 
 AI が操作する指導者の好き嫌いです（v3）。嫌いな社会制度、嫌いな宗教、好きな資源と嫌いな資源を書けます。`FavoriteReligion` の次に、この順で書きます。人間が操作する指導者には効きません。
 
-3 つの一覧の項目は同じ形です。
+3 つの一覧の項目は `<DislikedCivic>`・`<DislikedReligion>`・`<BonusPreference>` で、同じ形です。
 
 | タグ | 型 | 初期値 | 内容 |
 |---|---|---|---|

@@ -112,7 +112,7 @@ The mod uses `PrereqOrTraits` in several infos. It is a list of `<TraitType>`: t
 </TerrainMakesValids>
 ```
 
-### ImprovementInfo/bRequiresLake
+### ImprovementInfo/bRequiresLake (v3)
 
 - Value: a boolean.
 - An improvement that can only be built on lake tiles. Lakes and the coast of the sea have the same terrain (`TERRAIN_COAST`), so `TerrainMakesValids` cannot tell them apart.
@@ -553,7 +553,7 @@ Several tags in `SpecialistInfo` give a specialist the same effect as the buildi
 - **How to make a chain of events** (with the tags of BtS):
   - Give the triggers from the second part on `PrereqEvents` (it happens when all the listed choices were taken) and `iWeight` -1 (it comes at once when the conditions are met).
   - Give every choice of the part before a "link" choice without effects in `EventTimes`. It is applied without a window some turns later (longer at slower game speeds) and is the condition of the next part, so any choice leads on. The window of the next part comes one turn after the link.
-  - With `canDoUnchosen` in the `PythonCanDo` of a choice, it cannot be taken if the same thing was taken in another part (it stays grey). The same thing is the type without its number at the end (`EVENT_X_WISH_GOLD_1`, `_2` and `_3` are one wish in three parts).
+  - With `canDoUnchosen` in the `PythonCanDo` of a choice, it cannot be taken if the same thing was taken in another part (it stays gray). The same thing is the type without its number at the end (`EVENT_X_WISH_GOLD_1`, `_2` and `_3` are one wish in three parts).
   - The Python functions of events go in `EntryPoints\CvRandomEventInterface.py` (they cannot be found in other files).
 
 ### ProcessInfo/PrereqOrTraits

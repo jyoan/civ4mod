@@ -113,9 +113,13 @@ Some tags have a building version with the same name; it is noted where it appli
 - `Help` (a text key) replaces the help line under the name.
 - Type: a text key and an art path. The name and the button the airlift action shows in a city that lifts by the trait (`iAirlift`). A city with an airport shows the normal airlift.
 
-### TraitInfo/iDistantCityPlotHelp
+### TraitInfo/iDistantCityPlotHelp (v3)
 
 - Type: int (plots from the capital). With a unit that can found a city selected, the help of a plot tells whether a city there would be distant (another landmass than the capital, or on the coast and at least this far from it, as `CvHookUtils.isDistantCity`). Display only. Write the same number as given to `grantNextBonus`. 0 (omitted): nothing is shown.
+
+```xml
+<iDistantCityPlotHelp>10</iDistantCityPlotHelp>
+```
 
 ### TraitInfo/CityFoundedTerrains
 
@@ -398,15 +402,16 @@ Divides the map from west to east into "time zones" of the same width. The capit
 | Child element | Meaning |
 |---|---|
 | `iNumZones` | How many time zones there are. 12 when left out |
+| `iSeaZoneLand` | A zone with fewer land tiles than this (peaks do not count) is a sea zone: it also counts once a ship of the player has been in it, without a city and for the rest of the game. 0 (no sea zones) when left out. With sea zones, `iNumZones` can be 31 at most |
 | `YieldModifiers` | % added to the yield of the capital for each of these zones: `<iYield>` for food, production and commerce, in this order |
 | `CommerceModifiers` | % added to the commerce of the capital for each of these zones: `<iCommerce>` for gold, research, culture and espionage, in this order |
 
 - Several cities in one time zone count once. The bonus shrinks when a city is lost, and it follows the capital when the capital moves.
 - The width of the map is divided, so the number of zones is the same on maps of all sizes. On a map of the standard size (84 tiles wide), one of 12 zones is 7 tiles wide.
-- When a player with the trait selects a settler (or a ship with a settler on board), the zones appear as stripes on the revealed tiles: yellow for the zones without a city of the player, green for the others. The help of a tile also shows the number of its zone.
+- When a player with the trait selects a settler (or a ship with a settler on board), the zones appear as stripes on the revealed tiles: yellow for the zones without a city of the player, green for the zones that count, blue for the sea zones where no ship of the player has been. The help of a tile also shows the number of its zone.
 - For something that happens when the player has cities in a certain number of zones, use `OnTimeZones` and `iTimeZones` of the [Actions](actions.md).
-- The AI slightly prefers city sites in the zones where it has no city.
-- Python: `CvTraitInfo.getNumTimeZones()`, `getTimeZoneYieldModifier(eYield)`, `getTimeZoneCommerceModifier(eCommerce)`, `CyPlayer.getNumTimeZones()`, `getTimeZone(iX)`, `isCityTimeZone(iZone)`, `getNumCityTimeZones()`, `getTimeZoneRecord()`
+- The AI slightly prefers city sites in the zones where it has no city. It does not send ships into the sea zones on purpose.
+- Python: `CvTraitInfo.getNumTimeZones()`, `getSeaZoneLand()`, `getTimeZoneYieldModifier(eYield)`, `getTimeZoneCommerceModifier(eCommerce)`, `CyPlayer.getNumTimeZones()`, `getTimeZone(iX)`, `isCityTimeZone(iZone)`, `isSeaTimeZone(iZone)`, `isTimeZoneHeld(iZone)` (the zone counts), `getNumCityTimeZones()`, `getTimeZoneRecord()`
 
 Example: +5% production and commerce in the capital for each time zone, and one golden age for a city in each of the 12 zones.
 
@@ -448,7 +453,7 @@ The cities of the player in a trade network share their surplus food each turn. 
 - Cities in revolt or anarchy neither give nor get food.
 - The food line of the city screen and the help of the population bar show what a city gets or gives.
 - It works by itself for the AI, too. In the base game, the AI and the automated citizens stop making food in a city where another citizen would be angry. With this tag they count food as much as production there, while another city can use it.
-- Python: `CvTraitInfo.getFoodSharingPercent()`, `getFoodSharingCappedPercent()`, `CyCity.getSharedFood()` (below 0 for a city that gives)
+- Python: `CvTraitInfo.getFoodSharingPercent()`, `getFoodSharingCappedPercent()`, `getFoodSharingDeliveryBonus()`, `CyCity.getSharedFood()` (below 0 for a city that gives)
 
 ```xml
 <FoodSharing>

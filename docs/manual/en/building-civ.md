@@ -86,7 +86,7 @@ Related tags are in other chapters: the building tags for founding and conquerin
 </GlobalBuildingExtraCommerces>
 ```
 
-### BuildingInfo/FeatureYieldChanges
+### BuildingInfo/FeatureYieldChanges (v3)
 
 - Value: a list of `<FeatureYieldChange>`, each with `<FeatureType>` and `<YieldChanges>` (in the order food, production, commerce; negative values are allowed).
 - The tiles with that feature (forest and so on) in the radius of the city with this building give more yield. It works as `RiverPlotYieldChanges` of the base game does for river tiles: the city gets the yield of the tiles that its citizens work. Impassable tiles are left out. An obsolete building has no effect.
@@ -264,7 +264,7 @@ For a condition that is checked during production: if the city stops meeting it 
 <bPrereqMetAllCivs>1</bPrereqMetAllCivs>
 ```
 
-### BuildingInfo/PyOnBuilt, PyOnBeginTurn, PyOnCityAcquired, PyOnCityLost
+### BuildingInfo/PyOnBuilt, PyOnBeginTurn, PyOnCityAcquired, PyOnCityLost (v3)
 
 - Value: a Python expression (a hook). The same events can be written without Python as `Actions` ([actions.md](actions.md#the-events-of-buildings-techs-and-civics)).
 - `PyOnCityAcquired` / `PyOnCityLost`: when the player gets / loses a city that has the building (conquest, trade, culture). Names: `pCity` (the city of the new owner), `pPlayer`, `eBuilding`, and `iOldOwner` (`iNewOwner` for the loss), `bConquest`, `bTrade`.
@@ -367,7 +367,7 @@ And in a trait:
 
 What a leader likes and dislikes when the AI plays it (v3): civics and religions it dislikes, and resources it likes or dislikes. Write them after `FavoriteReligion`, in this order. They do nothing for a leader that a human plays.
 
-The items of the three lists have the same form.
+The items of the three lists are `<DislikedCivic>`, `<DislikedReligion>` and `<BonusPreference>`. They have the same form.
 
 | Tag | Type | Default | Meaning |
 |---|---|---|---|

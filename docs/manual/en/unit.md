@@ -103,7 +103,51 @@ Inside the node, a list means "any one of them", and separate tags must **all** 
 </CostGrowthUnitClasses>
 ```
 
-## UnitInfo/Actions and Python hooks
+## UnitInfo/EraCombats (v3)
+
+- Value: a list of `<EraCombat>`, each with an `<EraType>` and an `<iCombat>`.
+- The strength of the unit is the value for the era that its owner is in now. When the owner enters a new era, all the units of the type get the new strength at once, without an upgrade.
+- In an era that is not in the list, the strength is the normal `iCombat` of the unit. Write that one too, and not 0: a unit with `iCombat` 0 cannot fight.
+- The text of the unit shows "Strength follows your era: Ancient 3, Classical 4".
+
+```xml
+<EraCombats>
+	<EraCombat>
+		<EraType>ERA_ANCIENT</EraType>
+		<iCombat>3</iCombat>
+	</EraCombat>
+	<EraCombat>
+		<EraType>ERA_CLASSICAL</EraType>
+		<iCombat>4</iCombat>
+	</EraCombat>
+</EraCombats>
+```
+
+## UnitInfo/bAttackOnlyInOwnBorders (v3)
+
+- Value: 0 or 1. Default 0.
+- The unit can attack only on the tiles of its owner's territory. Outside of it, the unit cannot move onto a tile with an enemy unit or into an enemy city. It can go anywhere else, and it defends itself everywhere.
+- The text of the unit shows "Cannot attack outside your borders".
+
+```xml
+<bAttackOnlyInOwnBorders>1</bAttackOnlyInOwnBorders>
+```
+
+## UnitInfo/RefugeImprovements (v3)
+
+- Value: a list of `<RefugeImprovement>` (names of improvements).
+- For the workers of the AI and the automated workers: when an enemy is within 2 tiles, the worker goes to the nearest of these improvements within 6 tiles, in its own territory, and stays in it. If there is none, it goes back to a city, as in the base game. A worker that a player moves by hand does not do it.
+- Use it for a worker that can fight, together with the two tags above. Such a unit also needs these tags of the base game:
+	- `iCombatLimit` 100. The workers of the base game have 0, and a unit with 0 never attacks.
+	- All the roles except `UNITAI_WORKER` in `NotUnitAIs`. Otherwise the AI also uses the unit to fight and to explore, and such a unit cannot be automated.
+
+```xml
+<RefugeImprovements>
+	<RefugeImprovement>IMPROVEMENT_FORT</RefugeImprovement>
+</RefugeImprovements>
+```
+
+## UnitInfo/Actions and Python hooks (v3)
 
 A unit type can do something when an event happens to a unit of that type: it is born, dies, wins or loses a combat, withdraws, begins a turn, moves one tile, finishes an improvement or a route, pillages, captures a city or gains a promotion. Write the effect in the XML as `UnitInfo/Actions`, or use a Python hook (`PyOnCreated` and so on). Both are in [actions.md](actions.md).
 

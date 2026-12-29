@@ -112,7 +112,7 @@
 </TerrainMakesValids>
 ```
 
-### ImprovementInfo/bRequiresLake
+### ImprovementInfo/bRequiresLake（v3）
 
 - 値: boolean。
 - 湖のタイルだけに作れる施設です。湖と海の沿岸は同じ地形（`TERRAIN_COAST`）なので、`TerrainMakesValids` では分けられません。

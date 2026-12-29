@@ -115,7 +115,9 @@ Action で足りないときは、Python のフック（志向は [trait-hooks.m
 
 ### 宗教・企業・プロジェクト・施設の出来事
 
-`ReligionInfo`・`CorporationInfo`・`ProjectInfo`・`ImprovementInfo` に書きます。建造物などと同じく、その `Info` 自身についての出来事だけで、どの宗教・企業・プロジェクト・施設かを指す条件（`Religions`・`Corporations`・`Projects`・`Improvements`）は使えません。`CIV4ReligionInfo.xml` は Mod に入っていないので、書くときは本体のファイル（`Beyond the Sword(J)\Assets\XML\GameInfo\`）を同じ場所に複製してから足します。
+`ReligionInfo`・`CorporationInfo`・`ProjectInfo`・`ImprovementInfo` に書きます。建造物などと同じく、その `Info` 自身についての出来事だけで、どの宗教・企業・プロジェクト・施設かを指す条件（`Religions`・`Corporations`・`Projects`・`Improvements`）は使えません。4 つのファイルは、どれも Mod に入っています。
+
+右の列は同じ出来事の Python フック（`PyOnFounded`・`PyOnSpread`・`PyOnBuilt`・`PyOnPillage`・`PyOnPillaged`。それぞれの Info に直接書くタグ）で、`pPlayer` と、その Info 自身（`eReligion`・`eCorporation`・`eProject`・`eImprovement`）のほかに使える名前です。
 
 | Info | 出来事 | いつ起きるか | 名前 |
 |---|---|---|---|
@@ -503,7 +505,7 @@ AI は、`Actions` の効果を計算に入れずに建物や昇進を選びま�
 
 ## Python から
 
-`CvTraitInfo`・`CvUnitInfo`・`CvPromotionInfo`・`CvBuildingInfo`・`CvTechInfo`・`CvCivicInfo` の `getNumActions()`、`getActionWhen(i)`（間違いのある Action では空）、`getActionPython(i)`、`getActionPyCondition(i)`。ユニット・昇進・建造物・技術・社会制度のフックの式は `getPythonHookByTag('PyOnMove')` で読めます（旧 `getPyOnBuilt()` などは、これに替わって無くなりました）。
+10 種類の Info（`CvTraitInfo`・`CvUnitInfo`・`CvPromotionInfo`・`CvBuildingInfo`・`CvTechInfo`・`CvCivicInfo`・`CvReligionInfo`・`CvCorporationInfo`・`CvProjectInfo`・`CvImprovementInfo`）の `getNumActions()`、`getActionWhen(i)`（間違いのある Action では空）、`getActionPython(i)`、`getActionPyCondition(i)`。フックの式は、同じ Info の `getPythonHookByTag('PyOnMove')` で読めます（旧 `getPyOnBuilt()` などは、これに替わって無くなりました）。
 
 ## DLL に足すには
 

@@ -1,7 +1,7 @@
 Trait Workshop
 A mod for Civilization IV: Beyond the Sword 3.19
 
-Version: 2.0
+Version: 3.0
 Author: jyoan
 Contact: https://forums.civfanatics.com/members/jyoan.292259/ (account on civfanatics)
 
@@ -14,12 +14,16 @@ Python hooks and rules, mostly to traits (TraitInfo), so that you can make new
 civilizations, leaders, units, buildings and promotions with new effects by
 writing XML, without writing C++.
 
-- More than 500 new XML elements (tags and their nodes) for traits,
-  promotions, units, buildings, improvements, civics, resources,
-  corporations, espionage missions and more.
-- Python hooks: a trait, a technology, a civic or a unit can run a Python
-  expression when something happens (a city is founded, a war is declared, a
-  unit dies...). Common functions for these hooks are in CvHookUtils.py.
+- More than 900 new XML elements (tags and their nodes) for traits,
+  promotions, units, buildings, improvements, civics, resources, religions,
+  corporations, espionage missions, leaders and more.
+- Actions: effects when something happens (a city is founded, a unit wins a
+  combat, a technology is learned...), with conditions, written only in XML.
+  For traits, units, promotions, buildings, technologies, civics, religions,
+  corporations, projects and improvements.
+- Python hooks: when that is not enough, the same ten kinds of Infos can run a
+  Python expression. Common functions for these hooks are in CvHookUtils.py.
+  A mistake in an expression is shown on the screen, with the name of the tag.
 - Spells (unit actions with buttons, a system from Fall from Heaven 2).
 - Unique buildings, units, improvements, civics, resources, processes and
   projects for traits, and traits given by civics, buildings and technologies.
@@ -89,8 +93,8 @@ Unofficial Patch, plus:
 5. Notes
 --------
 
-- Saved games of other mods, and of the game without mods, cannot be loaded.
-  A new version of this mod may not load saved games of an older version.
+- Saved games of other mods, of the game without mods, and of version 2.0 or
+  older of this mod cannot be used. Start a new game.
 - In a multiplayer game, every player must have the same version of the mod.
 - The AI does not use every new tag well. A mod made with the framework has to
   check this for its own traits.
@@ -108,7 +112,8 @@ If this is your first time, start with Manual\first-trait.md (make your first
 trait). You only have to follow the steps to play with a leader who has your own
 trait. Manual\samples.md has samples to copy.
 
-Read Manual\README.md for the common rules and the list of the chapters.
+Read Manual\README.md for the common rules and the list of the chapters. To put
+the C++ of the mod into another DLL mod, see Manual\porting.md.
 
 You may use Trait Workshop in your own mods (see 7).
 

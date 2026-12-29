@@ -115,7 +115,9 @@ The right column is the Python hook of the same event (`PyOnBuilt` etc., tags of
 
 ### The events of religions, corporations, projects and improvements
 
-Written in `ReligionInfo`, `CorporationInfo`, `ProjectInfo` and `ImprovementInfo`. As with the buildings, an event is about that info itself, so the conditions that name which one it is (`Religions`, `Corporations`, `Projects`, `Improvements`) cannot be used. `CIV4ReligionInfo.xml` is not in the mod: to write one, copy the file of the game (`Beyond the Sword(J)\Assets\XML\GameInfo\`) to the same place first.
+Written in `ReligionInfo`, `CorporationInfo`, `ProjectInfo` and `ImprovementInfo`. As with the buildings, an event is about that info itself, so the conditions that name which one it is (`Religions`, `Corporations`, `Projects`, `Improvements`) cannot be used. The files of all four are in the mod.
+
+The right column is the Python hook of the same event (`PyOnFounded`, `PyOnSpread`, `PyOnBuilt`, `PyOnPillage` and `PyOnPillaged`, tags of the info itself): the names it can use besides `pPlayer` and the info itself (`eReligion`, `eCorporation`, `eProject`, `eImprovement`).
 
 | Info | Event | When | Names |
 |---|---|---|---|
@@ -503,7 +505,7 @@ The conditions in XML, the effect in Python:
 
 ## From Python
 
-`getNumActions()`, `getActionWhen(i)` (empty for an Action with a mistake), `getActionPython(i)` and `getActionPyCondition(i)` of `CvTraitInfo`, `CvUnitInfo`, `CvPromotionInfo`, `CvBuildingInfo`, `CvTechInfo` and `CvCivicInfo`. `getPythonHookByTag('PyOnMove')` reads the expression of a hook of a unit, a promotion, a building, a tech or a civic (the old `getPyOnBuilt()` etc. are gone: this replaces them).
+`getNumActions()`, `getActionWhen(i)` (empty for an Action with a mistake), `getActionPython(i)` and `getActionPyCondition(i)` of the ten Infos (`CvTraitInfo`, `CvUnitInfo`, `CvPromotionInfo`, `CvBuildingInfo`, `CvTechInfo`, `CvCivicInfo`, `CvReligionInfo`, `CvCorporationInfo`, `CvProjectInfo` and `CvImprovementInfo`). `getPythonHookByTag('PyOnMove')` of the same Infos reads the expression of a hook (the old `getPyOnBuilt()` etc. are gone: this replaces them).
 
 ## Adding to the DLL
 
