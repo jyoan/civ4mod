@@ -323,3 +323,9 @@
 - 2026-12-28: 織田信長の比叡山焼き討ち（`TRAIT_BURNING_OF_HIEI`。聖都を占領したときのポップアップ。`civ-design`）を確認（ユーザーの確認）。ポップアップの答えの番号が `Conquest/Knowledge` と重なり、宗教が消えずに研究が入る不具合の修正を含む。
 - 2026-12-28: メイヴのマハの呪い（`TRAIT_CATTLE_RAID`・`PROJECT_CURSE_OF_MACHA`。`civ-design`）を確認（ユーザーの確認）。停止のターンをゲーム速度で変え（普通で 2）、交戦中の文明を 2 倍にした版（`stopTheWorld` の `iWarMultiplier`）。
 - 2026-12-28: 先行スタートの地形改善の一覧に、ほかの文明の固有地形改善や造れない施設が出ない修正（`CvPlayer::canBuildImprovementByTraits`）を確認（ユーザーの確認）。
+- 2026-12-29: V3 の仕組みの数値と動きを、ゲーム内の自動テスト（`tools\run_autotest.ps1`、シナリオ `Claude_Test_V3`、38 項目・415 件の確認ですべて合格）で確認（自動テストの合格を確認済みとすることは、ユーザーの了承）。**画面の表示（説明文・ポップアップ・絵）は見ていない**。各項目の中身は `tools\autotest\CvAutoTestCases.py`。
+  - 都市: 首都に集まる偉人ポイント（`iGreatPeoplePoolPercent`）、無償の市民（`iFreeCitizen`・`FreeCitizenPlots`）、建造物と時代（`BuildingEraChanges`）、食料による生産（志向と社会制度の `FoodProduction`）、時間帯（`TimeZones`・`OnTimeZones`）、淡水（`bFreshWater`・`bAddsFreshWater`）、軍事以外の生産（`iNonMilitaryProductionModifier`）、施設の数の専門家（`ImprovementSpecialistThresholds`）、定住した大科学者の偉人ポイント（`SpecialistGreatPeoplePoints`）
+  - ユニットと戦闘: 正面と背後（`Facing`・`COMMAND_TURN`）、退却（`iFlatlandWithdrawal`）、劣勢と侵入（`bOutmatched`・`bInvaded`）、蛮族との戦闘（`BarbarianExperience`・`iBarbarianCapturePercent`）、沿岸の戦闘力（`iCoastal`）、嵐（`summonAtEnemyFleet`・`bAIControl`）
+  - 外交と戦争: 正戦（`JustWar`・`iJustWar`）、開戦の外交（`iNonAggressionTurns`・`ProvokeWar`）、降伏の勧告（`Submission`。AI からの勧告も）、都市買収（`BuyCity`・`gainEspionagePoints`）、国際会議と 9 つの法（`Law`。可決・効果・廃止・失効と、議長の交代）、参加する属国（`FoundingVassal/bVassalState`）
+  - 技術と固有: 技術の共有（`TechShare`。友好国からも）、前提技術なし（`IgnoreTechPrereqs/Techs`）、研究費の割り増し（`RivalTechCosts`）、固有のユニット・建造物を学ぶ・並べる（`Conquest/bStackUniques`・`bLearnFromVassals`）
+  - そのほか: `RuleChanges` の 30 個の定数の値と効き目、施設の AI の重み（`iAIWeight`）、`gainBasicTraitsOf`・`CyUnit.joinPlayer`、AI だけのゲームが落ちずに 30 ターン進むこと

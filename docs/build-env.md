@@ -105,6 +105,33 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
 - `Mods\` は Users に書き込み権限があるので、管理者権限なしで配置できる（VirtualStore へのリダイレクトも起きない）
 - `<BTS>\Assets\CvGameCoreDLL.dll` は製品版 DLL。上書きしない。`<BTS>\CvGameCoreDLL\` はインストール済みの SDK で、リポジトリの `2b1bf36` と同一
 
+## ゲーム内の自動テスト（2026-12-29）
+
+`powershell -ExecutionPolicy Bypass -File tools\run_autotest.ps1 [-AiTurns 30] [-Seconds 900] [-Cases 名前,名前]`
+
+- 検証用の Mod `Mods\Trait_Workshop_AutoTest` を作り（`tools\make_autotest_mod.py`。`Assets\` の複製に、`tools\autotest\` の Python・専用の `.ini`・シナリオを足したもの。配布物には入らない）、XML キャッシュを消して起動し、メニューの「今すぐプレイ！」を押す。`-Cases` がなければ全項目と、最後に AI だけのゲームを流し、合否を表示する。DLL を変えたあとは先に `build.bat`
+- 終わったあとのゲームは起動したまま、次の要求を待つ。項目（`CvAutoTestCases.py`）と進行役（`CvAutoTest.py`）は要求のたびにリポジトリから読み直すので、起動し直さずに直してやり直せる（DLL・XML・`Assets\Python` の変更には起動し直しが要る）:
+  - `-Cases 名前,名前`: その項目だけ（`-Cases all` で全部）。`-AiTurns 30` も付けると、そのあとに AI だけのゲームを 30 ターン流す
+  - `-CodeFile x.py`: ゲームの中で Python を実行する。`show(値, ...)` でログに書き、`run(関数)` でその場の項目を、`runAI(ターン数)` で AI だけのゲームを実行する
+- 終了コード: `0` = すべて合格、`1` = 不合格・誤り・時間切れ、`2` = テスト用でない Civ4 が起動中（何もしない。テスト用かどうかは、起動のコマンドラインの Mod 名で見分ける）
+- ゲームは終了させない（ユーザーが閉じる）
+- 項目の前ごとに、クイックロードで最初の状態に戻る（約 2.5 秒）。1 ターンは約 1.5 秒
+- ゲームが残すオートセーブは最新の数件だけで、テストはクイックセーブも使うので、起動前にユーザーのものを `Saves\single\auto_before_autotest`・`quick_before_autotest` に控える。ゲームを閉じたあとに `-NoStart` を付けて実行すると、テストのセーブを消して控えを戻し、前回の結果をもう一度表示する（次に起動するときにも戻す）
+- 結果は `Logs\AutoTest.log`（項目ごとの `ok`・`FAIL`・`RESULT`。最後の行が `END` でなければ、強制終了したか、何かを待っている）と、`Logs\AutoTest_ai.csv`（AI だけのゲームの、ターンとプレイヤーごとの値）
+- 確かめられるのは数値と動き。説明文や画面の表示は見ない
+- AI だけのゲームで分かるのは、落ちずに進むことだけ。シナリオの土地は草原ばかりで都市の生産力が 1 しかなく、AI は労働者 1 体に約 60 ターンかかる。AI が仕組みを使うかどうかは、普通の地図の AI 観戦で見る
+- ゲームを起動せずに Python の文法だけ調べるときは `python -I tools\make_autotest_mod.py --check`、検証用の Mod を消すときは `--remove`
+
+項目の書き方（`tools\autotest\CvAutoTestCases.py` の関数。末尾の `CASES` にも足す）:
+
+- `t.check(内容, 値, 期待値)` で比べ、`t.note(文)` で記録する。社会制度は `t.adopt` で変える（項目の終わりに元へ戻る）。志向だけなら `giveTrait`
+- `yield N` で N ターン進め、`yield 0` で画面の次の更新まで待ち、`yield RELOAD` でセーブしてロードし、`yield RESTART` でテストの最初の状態に戻る（志向のあり・なしを同じ状態から比べるとき）。**`yield` が 1 つもない関数は項目にならない**ので、最後に `yield 0` を書く
+- **ロードの前に取った都市・ユニット・プレイヤーは、ロードのあとに使えない**（強制終了することもある）。取り直す
+- シナリオは `Claude_Test_V3` だけ（人間 0・インド 1・マンサ 2。すべて出会い済み。水なし。海は `makeSea` で作る）。別の文明は `CyGame().addPlayer(番号, 指導者, 文明)` で足せる（ゲームには残らない）
+- 人間の都市の占領や、人間の `found` はポップアップを出すので、AI のプレイヤーで試す
+- 人間の番に AI のユニットへ `pushMission` を出しても、予約されるだけで実行されない。戦闘は人間のユニットから攻撃し、AI からの勝ち目は `getCombatOdds(攻撃側, 防御側)`（千分率）で見る
+- ポップアップが開いていると、ゲームはセーブもロードもしない。テストの間、ゲームのポップアップは止め、Mod の Python が開くものはログに書く。残ったものは、進行役がログに `PRESS` と書き、`run_autotest.ps1` がゲームのウィンドウにだけクリックを送って閉じる（マウスは動かない）
+
 ## クラッシュの分析
 
 - ビルドが成功するたびに、`tools\save_symbols.ps1` が DLL と `.pdb` を `symbols\<日時>_<PE のタイムスタンプ>\` に保存する（git の対象外、新しい 40 個だけ残す）。`build.txt` にブランチとコミット（`CvGameCoreDLL` に未コミットの変更があればその旨）
