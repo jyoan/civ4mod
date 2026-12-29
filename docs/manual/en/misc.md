@@ -44,7 +44,7 @@ A mode in which you only watch the AI play. It has no tag.
 - Press **Ctrl+Shift+O** during the game. A popup asks for confirmation ("Start watching the AI players? Your civilization will lose all its cities and units, and you cannot go back."), and "Yes" starts it. It is for single player only and cannot be undone.
 - Your civilization loses all its cities and units, and its wars, vassal relations and deals disappear, but it **stays alive**. (If it is eliminated, as in the automatic play of BtS, the game stops accepting clicks and the mouse wheel on the map.)
 - Your turn has no unit, so it waits for **Enter** (the usual end of turn). **Space** switches between continuous play and stop. The text below the end-of-turn button explains the keys.
-- The observer is not a target of diplomacy or of a declaration of war. Events, the Python hooks of traits and the periodic ranking of the civilizations do not run for it. It is not eliminated.
+- The observer is not a target of diplomacy or of a declaration of war. Events, the Python hooks and the `Actions` (of traits, units, promotions and so on) and the periodic ranking of the civilizations do not run for it. It is not eliminated.
 - The whole map is shown, as in the debug mode, without cheats.
 - When a winner is decided, the continuous play stops and the usual end screen appears.
 - It is saved with the game.

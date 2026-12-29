@@ -519,11 +519,11 @@
 ## `TraitInfo/iGreatPeoplePoolPercent`
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-25（ゲーム内は未確認）。首都以外の都市の偉人ポイントの N% が、首都の偉人のバーに集まる。BtS では都市ごとに別々にたまる。コードは `CvGreatPeople.cpp`。使う指導者（`civ-design`）: ルイ14世（ヴェルサイユの宮廷）。
+- 2026-12-25。首都以外の都市の偉人ポイントの N% が、首都の偉人のバーに集まる。BtS では都市ごとに別々にたまる。コードは `CvGreatPeople.cpp`。使う指導者（`civ-design`）: ルイ14世（ヴェルサイユの宮廷）。
 - 毎ターン、首都以外の都市は自分のバーに足す代わりに、首都のバーに足す（`CvCity::doGreatPeoplePool`。`doGreatPeople` から）。偉人の種類ごとのポイントも同じ割合で移るので、生まれる偉人の抽選は全国の専門家と遺産で決まる。
 - その都市にすでにたまっていたポイントも、次のターンに移る。100 未満のときの残りは消える。
 - 都市ごとの偉人率（国家叙事詩など）は、その都市のポイントにだけかかる。
-- 首都のターンのあとに届いたポイントで必要数を超えたときは、次のターンに生まれる。首都が暴動中なら、たまるだけで生まれない。暴動中の都市からは届かない。
+- 首都のバーは、全都市のポイントが届いたあとに 1 回だけ見る（`CvPlayer::doTurn` の都市の処理のあとの `CvPlayer::doGreatPeoplePoolBirth`）ので、画面のターン数どおりに生まれる（2026-12-29。それまでは、首都の処理のあとに届いたポイントで満タンになると、1 ターン遅れた）。首都が暴動中なら、たまるだけで生まれない。暴動中の都市からは届かない。
 - 首都がない間は、BtS と同じく都市ごとにたまる。遷都すると、新しい首都に集まる（前の首都のバーのポイントも移る）。
 - `iWonderGreatPeopleTurns` など都市に直接足したポイントも、次のターンに首都に移る。`GreatPeopleHurry` は首都でだけ意味がある。
 - 複数の志向は合計。
@@ -574,7 +574,7 @@
 ## `TraitInfo/CapitalBuildingEffects`（`CapitalBuildingEffect`）
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-25（ゲーム内は未確認）。首都以外の都市にある `BuildingClassType` の建造物 1 つごとに、首都が無償の専門家 `iFreeSpecialist`・幸福 `iHappiness`・衛生 `iHealth`（どれも 0 以上）と、産出 `YieldChanges`・商業 `CommerceChanges`（2026-12-27）を得る。コードは `CvMultipleMasters.cpp`。使う指導者（`civ-design`）: 尚真王。
+- 2026-12-25。首都以外の都市にある `BuildingClassType` の建造物 1 つごとに、首都が無償の専門家 `iFreeSpecialist`・幸福 `iHappiness`・衛生 `iHealth`（どれも 0 以上）と、産出 `YieldChanges`・商業 `CommerceChanges`（2026-12-27）を得る。コードは `CvMultipleMasters.cpp`。使う指導者（`civ-design`）: 尚真王。
 - 固有建造物も同じクラスとして数える。陳腐化した建造物と、首都の建造物は数えない（`CvPlayer::getBuildingClassCount`）。
 - 計算のたびに現在の首都を見るので、遷都すると新しい首都に移る。建造物の数が変わると、首都の産出と商業を数え直し、市民の配置をやり直す（`CvPlayer::updateCapitalBuildingEffects`）。産出は `CvCity::getTraitYield`、商業は `getTraitCommerceTimes100` の一部。
 - 建物クラスは志向のあとに読み込まれるので、`readPass3` で番号に変える。

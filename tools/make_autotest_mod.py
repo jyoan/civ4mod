@@ -4,6 +4,7 @@
 #
 #   python -I tools\make_autotest_mod.py [--ai-turns N] [--ai-seconds N]    make <BtS>\Mods\Trait_Workshop_AutoTest
 #                                              [--cases a,b] [--no-saves]  only these cases, without the quick saves between them
+#                                              [--seed N]                  other random numbers (1 without it)
 #   python -I tools\make_autotest_mod.py --check                            only check the Python of tools\autotest\ (nothing is installed)
 #   python -I tools\make_autotest_mod.py --remove                           delete the mod again
 #   powershell -ExecutionPolicy Bypass -File tools\launch.ps1 -Mod Trait_Workshop_AutoTest
@@ -11,6 +12,8 @@
 # The mod is a copy of Assets\ with the test data (build.bat first when the DLL has changed) and
 #   - the Python of tools\autotest\: the runner (CvAutoTest.py) and the entry point of the events. The cases (CvAutoTestCases.py) are
 #     read from the repository while the game runs
+#   - TRAIT_TEST_AI without two things that change the values of the cases by chance: a random basic trait in the first turn
+#     (TraitGain/RandomBasic), and the projects that move a city, with which the AI Mansa takes its capital away from the sea
 #   - the scenario with its ModPath changed to this mod
 #   - an .ini with SkipMainMenu = 1 and ForceScenario, as in the mod Afterworld of BtS: the settings of the player are not touched
 # Nothing of it goes to Assets\ or to the released mod. The results, in Documents\My Games\Beyond the Sword(J)\Logs:
@@ -31,6 +34,8 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE = os.path.join(REPO, 'tools', 'autotest')
 TEST_MOD = 'Trait_Workshop_AutoTest'
 SCENARIO = 'Claude_Test_V3.CivBeyondSwordWBSave'
+TRAITS = os.path.join('XML', 'Civilizations', 'CIV4TraitInfos.xml')
+PROJECTS = os.path.join('XML', 'GameInfo', 'CIV4ProjectInfo.xml')
 MARKER = 'made_by_make_autotest_mod.txt'
 USER = os.path.join(os.path.expanduser('~'), 'Documents', 'My Games', 'Beyond the Sword(J)')
 LOGS = os.path.join(USER, 'Logs')
@@ -82,6 +87,23 @@ def replaced(text, pattern, value, what):
 	return text
 
 
+def without_random_trait(text):
+	"""The traits without TraitGain/RandomBasic of TRAIT_TEST_AI."""
+	start = text.index('<Type>TRAIT_TEST_AI</Type>')
+	end = text.index('</TraitInfo>', start)
+	info = replaced(text[start:end], r'(?s)\s*<TraitGain>\s*<RandomBasic>.*?</RandomBasic>\s*</TraitGain>', '', 'RandomBasic of TRAIT_TEST_AI')
+	return text[:start] + info + text[end:]
+
+
+def without_moving_cities(text):
+	"""The projects, those that move a city without TRAIT_TEST_AI in their PrereqOrTraits."""
+	infos = re.split(r'(?=<ProjectInfo>)', text)
+	for i, info in enumerate(infos):
+		if '<RelocateDirection>' in info:
+			infos[i] = re.sub(r'\s*<TraitType>TRAIT_TEST_AI</TraitType>', '', info)
+	return ''.join(infos)
+
+
 def read(path):
 	return open(path, 'rb').read().decode('ascii')
 
@@ -104,7 +126,7 @@ def remove(folder):
 
 
 def main(argv):
-	numbers = {'--ai-turns': 30, '--ai-seconds': 120}
+	numbers = {'--ai-turns': 30, '--ai-seconds': 120, '--seed': 1}
 	cases = []
 	flags = []
 	arguments = argv[1:]
@@ -152,6 +174,8 @@ def main(argv):
 		ini = replaced(ini, r'(?m)^%s *=[^\r\n]*' % setting, '%s = %s' % (setting, value), 'the .ini, ' + setting)
 	scenario = replaced(read(os.path.join(REPO, 'PublicMaps', SCENARIO)), r'(?m)^\tModPath=[^\r\n]*', '\tModPath=Mods\\' + TEST_MOD,
 		'the scenario, ModPath')
+	traits = without_random_trait(read(os.path.join(REPO, 'Assets', TRAITS)))
+	projects = without_moving_cities(read(os.path.join(REPO, 'Assets', PROJECTS)))
 	settings = {
 		'LOG_PATH': os.path.join(LOGS, 'AutoTest.log'),
 		'CSV_PATH': os.path.join(LOGS, 'AutoTest_ai.csv'),
@@ -164,6 +188,7 @@ def main(argv):
 		'USE_SAVES': '--no-saves' not in flags,
 		'AI_TURNS': numbers['--ai-turns'],
 		'AI_SECONDS': numbers['--ai-seconds'],
+		'SEED': numbers['--seed'],
 	}
 	config = '# Written by tools\\make_autotest_mod.py\n' + ''.join('%s = %r\n' % item for item in sorted(settings.items()))
 	if not os.path.isdir(LOGS):
@@ -179,6 +204,8 @@ def main(argv):
 		if place:
 			write(os.path.join(assets, 'Python', place), read(os.path.join(SOURCE, name)))
 	write(os.path.join(assets, 'Python', 'CvAutoTestConfig.py'), config)
+	write(os.path.join(assets, TRAITS), traits)
+	write(os.path.join(assets, PROJECTS), projects)
 	write(os.path.join(target, TEST_MOD + '.ini'), ini)
 	write(os.path.join(target, 'PublicMaps', SCENARIO), scenario)
 	for old in (settings['LOG_PATH'], settings['REQUEST_PATH']):

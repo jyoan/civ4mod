@@ -1,10 +1,12 @@
 # Runs the automated tests in the game with one command: makes the test mod (tools\make_autotest_mod.py), starts Civ4 with it, presses
 # "Play Now!" in its menu, waits for the log of the tests and prints the results.
 #
-#   powershell -ExecutionPolicy Bypass -File tools\run_autotest.ps1 [-AiTurns 30] [-Seconds 900] [-Cases facing,storm]
-#   powershell -ExecutionPolicy Bypass -File tools\run_autotest.ps1 -NoStart
+#   powershell -ExecutionPolicy Bypass -File tools\run_autotest.ps1 [-AiTurns 30] [-Seconds 900] [-Cases facing,storm] [-Seed 1] [-Close]
+#   powershell -ExecutionPolicy Bypass -File tools\run_autotest.ps1 -NoStart [-Close]
 #       starts nothing: puts the saves of the player back once the game is closed, and prints the results of the last run
 #
+# -Close closes the game at the end and puts the saves back. -Seed 2 (3, ...) gives the cases other random numbers than usual: for a new
+# case, or after a change of one, to see whether it passes by luck.
 # After the run the game stays open and takes requests, so a case can be corrected and tried again without a new start:
 #   ... -File tools\run_autotest.ps1 -Cases facing,storm    runs these cases of tools\autotest\CvAutoTestCases.py, read again from the file
 #   ... -File tools\run_autotest.ps1 -Cases all             runs all of them; with -AiTurns 30 the AI plays alone after them
@@ -16,10 +18,11 @@
 # The game keeps only its last autosaves (MaxAutoSaves), and the cases use the quick save, so a test would push out those of the
 # player: they are copied to Saves\single\auto_before_autotest and quick_before_autotest first, and come back, without those of the
 # test, at the next call after the game is closed.
-# Never closes the game: the player does.
+# -Close ends only the game that this script has started (the user allowed that on 2026-12-29): Logs\AutoTest_game.txt has the number
+# and the start time of its process. Any other Civ4 stays open.
 # Exit codes: 0 = every case passed, 1 = a case failed, a crash, or no result in time, 2 = Civ4 is already running (nothing was started)
 
-param([int]$AiTurns = 30, [int]$Seconds = 900, [switch]$NoStart, [string]$Cases = '', [string]$CodeFile = '')
+param([int]$AiTurns = 30, [int]$Seconds = 900, [switch]$NoStart, [switch]$Close, [string]$Cases = '', [string]$CodeFile = '', [int]$Seed = 1)
 
 $ErrorActionPreference = 'Stop'
 
@@ -28,6 +31,7 @@ $user = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games\Beyond
 $logs = Join-Path $user 'Logs'
 $log = Join-Path $logs 'AutoTest.log'
 $request = Join-Path $logs 'AutoTest_request.py'
+$owned = Join-Path $logs 'AutoTest_game.txt'
 $saves = Join-Path $user 'Saves\single'
 $started = Get-Date
 
@@ -39,6 +43,35 @@ function Get-Game {
 function Test-AutoTestGame {
 	$game = Get-CimInstance Win32_Process -Filter "Name='Civ4BeyondSword.exe'" | Select-Object -First 1
 	return $null -ne $game -and "$($game.CommandLine)".Contains("mods\$mod""")
+}
+
+# The game that this script has just started: its number and start time, for Close-AutoTestGame
+function Save-GameNumber($game) {
+	if ($null -ne $game -and (Test-AutoTestGame)) {
+		[IO.File]::WriteAllText($owned, "$($game.Id) $($game.StartTime.Ticks)")
+		return $true
+	}
+	return $false
+}
+
+function Close-AutoTestGame {
+	$game = Get-Game
+	if ($null -eq $game) {
+		return
+	}
+	$number = if (Test-Path -LiteralPath $owned) { [IO.File]::ReadAllText($owned) } else { '' }
+	if ("$($game.Id) $($game.StartTime.Ticks)" -ne $number -or -not (Test-AutoTestGame)) {
+		Write-Output 'run_autotest: the Civ4 that is running was not started by this script; it stays open.'
+		return
+	}
+	[void]$game.CloseMainWindow()
+	if (-not $game.WaitForExit(8000)) {
+		# A question or a popup holds the window. Nothing is lost: the saves are those of the tests
+		Stop-Process -Id $game.Id -Force -Confirm:$false
+		[void]$game.WaitForExit(8000)
+	}
+	Remove-Item -LiteralPath $owned -Confirm:$false
+	Write-Output 'run_autotest: closed the game of the tests'
 }
 
 function Read-Log {
@@ -148,8 +181,13 @@ elseif ($names.Count -gt 0) {
 		$code += "`nrunAI($AiTurns)`n"
 	}
 }
+if ($code -ne '') {
+	$code = "seed($Seed)`n$code"
+}
 
-if ($null -eq (Get-Game)) {
+$first = -1		# the line of the log where the results begin; -1: with the last run
+$running = $null -ne (Get-Game)
+if (-not $running) {
 	Restore-PlayerSaves
 }
 elseif (-not $NoStart) {
@@ -164,29 +202,25 @@ elseif (-not $NoStart) {
 		$answered = Push-Popup (Read-Log) $answered
 		Start-Sleep -Milliseconds 500
 	}
-	$before = (Read-Log).Count
+	$first = (Read-Log).Count
 	[IO.File]::WriteAllText("$request.new", $code, (New-Object Text.ASCIIEncoding))
 	Move-Item -LiteralPath "$request.new" -Destination $request -Force
 	$lines = @()
 	$answered = 0
 	while ((Get-Date) -lt $end -and -not ($lines -match '  END ')) {
 		Start-Sleep -Milliseconds 500
-		$lines = @(Read-Log | Select-Object -Skip $before)
+		$lines = @(Read-Log | Select-Object -Skip $first)
 		$answered = Push-Popup $lines $answered
 		if ($null -eq (Get-Game)) {
 			Write-Output 'run_autotest: the game has ended by itself (tools\crashdump.py reads the dump)'
 			break
 		}
 	}
-	$lines | ForEach-Object { Write-Output $_ }
-	if ($lines -match '  END .* 0 failed, 0 errors, 0 not run$') {
-		exit 0
-	}
-	exit 1
 }
 
-if (-not $NoStart) {
-	$options = @('--ai-turns', $AiTurns)
+if (-not $NoStart -and -not $running) {
+	$first = 0
+	$options = @('--ai-turns', $AiTurns, '--seed', $Seed)
 	if ($names.Count -gt 0 -and -not ($names -contains 'all')) {
 		$options += @('--cases', ($names -join ','))
 	}
@@ -209,9 +243,13 @@ if (-not $NoStart) {
 	$end = $started.AddSeconds($Seconds)
 	$clicked = $started
 	$answered = 0
+	$saved = $false
 	while ((Get-Date) -lt $end) {
 		Start-Sleep -Milliseconds 500
 		$game = Get-Game
+		if (-not $saved) {
+			$saved = Save-GameNumber $game
+		}
 		if ($null -eq $game -and ((Get-Date) - $started).TotalSeconds -gt 20) {
 			Write-Output 'run_autotest: the game has ended by itself (tools\crashdump.py reads the dump)'
 			break
@@ -230,7 +268,22 @@ if (-not $NoStart) {
 }
 
 $lines = Read-Log
-Write-Results $lines
+if ($first -lt 0) {
+	$first = 0
+	for ($i = 0; $i -lt $lines.Count; $i++) {
+		if ($lines[$i] -match '  REQUEST$') {
+			$first = $i
+		}
+	}
+}
+$lines = @($lines | Select-Object -Skip $first)
+# Every check of a request for some cases or with code of its own, and only the results of a long run
+if ($running -and -not $NoStart -and -not ($names -contains 'all')) {
+	$lines | ForEach-Object { Write-Output $_ }
+}
+else {
+	Write-Results $lines
+}
 $last = @($lines | Where-Object { $_ -match '  END ' }) | Select-Object -Last 1
 if ($null -eq $last) {
 	Write-Output "run_autotest: no END in the log. Its last line: $($lines | Select-Object -Last 1)"
@@ -240,6 +293,12 @@ if ($null -ne $errors -and $errors.Length -gt 0) {
 	Write-Output "run_autotest: $($errors.FullName) has $($errors.Length) bytes"
 }
 Write-Output "run_autotest: every check is in $log"
+if ($Close) {
+	Close-AutoTestGame
+	if ($null -eq (Get-Game)) {
+		Restore-PlayerSaves
+	}
+}
 if ($null -ne $last -and $last -match ' 0 failed, 0 errors, 0 not run$') {
 	exit 0
 }

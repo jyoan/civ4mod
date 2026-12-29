@@ -83,7 +83,7 @@
 ## `BuildingInfo/iOccupationTimeModifierPerCity`
 
 - ファイル: `CIV4BuildingInfos.xml`（`iOccupationTimeModifier` の後）
-- 2026-12-25（ゲーム内は未確認）。使う建造物: アッシリアのエカル・マシャルティ（`civ-design`）。
+- 2026-12-25。使う建造物: アッシリアのエカル・マシャルティ（`civ-design`）。
 - 占領した都市の反乱期間 ○%。`iOccupationTimeModifier` と違い、その建造物（陳腐化していないもの）のある自国の都市の数だけ足す。効くのは文明全体（建てた都市でなく、占領した都市）。
 - `iOccupationTimeModifier` と一緒に合計し、-100 以下で反乱なし（`CvPlayer::getOccupationTimeModifier`）。上限はないので、普通の建造物に付けるときは、都市の数で反乱がなくなる値になる（-10 なら 10 都市）。
 - 説明文: `TXT_KEY_OCCUPATION_TIME_MODIFIER_PER_CITY`
@@ -113,7 +113,7 @@
 ## `TraitInfo/CityFoundedTerrains`
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-25（ゲーム内は未確認）。都市を建設すると、都市のタイルと周囲 `iRange` マス（省略すると 1）の地形が変わる。`<CityFoundedTerrain>` の `TerrainType` が `NewTerrainType` になる。地形は地形の特徴ではない（`TERRAIN_TUNDRA` など）。
+- 2026-12-25。都市を建設すると、都市のタイルと周囲 `iRange` マス（省略すると 1）の地形が変わる。`<CityFoundedTerrain>` の `TerrainType` が `NewTerrainType` になる。地形は地形の特徴ではない（`TERRAIN_TUNDRA` など）。
 - 丘・地形の特徴・資源・施設は残る。山と、ほかのプレイヤーの領土のタイルは変わらない。陸と水を入れ替える組は読み込みで捨てる。変わった地形は、志向や都市を失っても戻らない。占領・取引で得た都市では起きない。
 - `CvPlayer::found` → `CvPlayer::changeFoundedTerrains`（判定は `getFoundedTerrain`）。`PyOnCityFounded` より前。
 - AI は、都市の場所を選ぶとき、変わった後の産出で計算する（`AI_foundValue` の `AI_foundedTerrainYieldChange`。ゲーム開始の位置を決めるときは含まない）。
@@ -199,7 +199,7 @@
 ## `TraitInfo/WonderReplica`（`iCostModifier`・`bDefeatedOnly`）
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-25（ゲーム内は未確認）。ほかの文明の都市にある世界遺産を、自国にも 1 つ建てられる。コードは `CvWonderReplica.cpp`。使う指導者（`civ-design`）: 始皇帝（破った国の宮殿を写して咸陽に建てさせた）。
+- 2026-12-25。ほかの文明の都市にある世界遺産を、自国にも 1 つ建てられる。コードは `CvWonderReplica.cpp`。使う指導者（`civ-design`）: 始皇帝（破った国の宮殿を写して咸陽に建てさせた）。
 - 条件（`CvPlayer::canReplicateWonder`）: 原本がほかの生きている文明の都市にあり、その都市を自分のチームが見つけている。自国に同じ建物クラスがない。技術・地形・1 都市の遺産の数など、ほかの条件は BtS のまま。
   - 原本がなくなった（都市が破壊された）遺産は写せない。
   - 使徒座聖堂と国連（`VoteSourceType` のある建物）は写せない。
@@ -312,7 +312,7 @@
 - AI: `CvPlayerAI::AI_timeZoneValue`。都市を建てる場所の評価（`AI_foundValue`）に、自分の都市がない時間帯なら「% の合計 x 40」を足す（5 + 5 なら 400。海沿いと同じ重み）。征服した都市を破壊するかの判定では、その時間帯でただ 1 つの都市なら、その 1/10 を引く。
 - Python: `CvTraitInfo.getNumTimeZones()`・`getTimeZoneYieldModifier(eYield)`・`getTimeZoneCommerceModifier(eCommerce)`、`CyPlayer.getNumTimeZones()`・`getTimeZone(iX)`・`isCityTimeZone(iZone)`・`getNumCityTimeZones()`・`getTimeZoneRecord()`
 - 検証: `TRAIT_TEST_TIME_ZONES`
-- **海の時間帯**（`iSeaZoneLand`。2026-12-26、ゲーム内は未確認）: 陸のタイル（山岳を除く）がこの数より少ない時間帯は、自分の艦船が一度入れば、都市がなくても永久に数える（%・`OnTimeZones` の両方）。省略時 0（なし）。陸と水はゲーム中に変わらないので、判定は保存せずに数える。航海した時間帯は `CvPlayer` のブロックの `uiFlag` 16（時間帯は 31 個まで）。`CvUnit::setXY` → `CvPlayer::visitTimeZone`。志向を得たときにすでにその海にいる船は、次に動いたときに数える。
+- **海の時間帯**（`iSeaZoneLand`。2026-12-26）: 陸のタイル（山岳を除く）がこの数より少ない時間帯は、自分の艦船が一度入れば、都市がなくても永久に数える（%・`OnTimeZones` の両方）。省略時 0（なし）。陸と水はゲーム中に変わらないので、判定は保存せずに数える。航海した時間帯は `CvPlayer` のブロックの `uiFlag` 16（時間帯は 31 個まで）。`CvUnit::setXY` → `CvPlayer::visitTimeZone`。志向を得たときにすでにその海にいる船は、次に動いたときに数える。
   - 使う志向があると、「陸のない時間帯は、残りすべてに都市があれば数に入る」は働かない。
   - 縞模様は、まだ航海していない海の時間帯が青。タイルの説明は「時間帯7（海の時間帯。まだ航海していない）」。
   - AI はこのためには船を送らない。

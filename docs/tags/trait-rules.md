@@ -121,7 +121,7 @@
 ## `TraitInfo/TechShare`（`iTeams`・`AttitudeThreshold`・`iMaxPerTurn`）
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-25（ゲーム内は未確認）。出会った文明（チーム）のうち `iTeams`（ノードを書いて省略すると 1）個が持つ技術を、自動で得る。BtS のプロジェクト「インターネット」の `iTechShare` を志向に付けたもの。はじめは 1 つのタグ `iTechShare` だったが、同じ日にノードに変えた。コードは `CvTeamTags.cpp`。使う指導者（`civ-design`）: プトレマイオス3世（2・`ATTITUDE_FRIENDLY`・1）。
+- 2026-12-25。出会った文明（チーム）のうち `iTeams`（ノードを書いて省略すると 1）個が持つ技術を、自動で得る。BtS のプロジェクト「インターネット」の `iTechShare` を志向に付けたもの。はじめは 1 つのタグ `iTechShare` だったが、同じ日にノードに変えた。コードは `CvTeamTags.cpp`。使う指導者（`civ-design`）: プトレマイオス3世（2・`ATTITUDE_FRIENDLY`・1）。
 - `AttitudeThreshold`（例: `ATTITUDE_PLEASED`）: 持ち主への態度がこれ以上の AI の指導者がいる文明だけを数える。人間は、相手をどう思っているかをゲームが知らないので数えない。自発的な属国は、いつも「親しみを感じている」（`ATTITUDE_FRIENDLY`）になる。省略すると、態度を見ず、人間も数える。
 - `iMaxPerTurn`: 1 ターンに得る技術の数の上限。0（省略時）は制限なし。
 - 2 つの動き:
@@ -421,7 +421,7 @@
 ## `TraitInfo/RuleChanges`（`RuleChange`: `DefineName`・`iChange`）
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-25（ゲーム内は未確認）。BtS では全文明に共通の `GlobalDefines.xml` の定数を、志向の持ち主だけ変える。コードは `CvRuleChanges.cpp`。使う文明は未定。
+- 2026-12-25。BtS では全文明に共通の `GlobalDefines.xml` の定数を、志向の持ち主だけ変える。コードは `CvRuleChanges.cpp`。使う文明は未定。
 - 値は「元の値 + 志向の `iChange` の合計」（複数の志向、同じ志向の中の同じ定数も合計）。下の表の範囲に収める。志向が変えていないプレイヤーは、範囲に関係なくファイルの値のまま。
 - 全文明の値を変えるなら、このタグではなく `GlobalDefines.xml` を書き換える（志向はその値に足し引きする）。
 - 効く側は、持ち主のユニット（場所を問わない）・持ち主の都市・持ち主の研究や偉人。相手がいる定数:

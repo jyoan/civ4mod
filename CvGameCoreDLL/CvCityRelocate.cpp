@@ -481,8 +481,9 @@ bool CvCity::relocate(DirectionTypes eDirection)
 
 	changeMilitaryHappinessUnits(pNewPlot->plotCount(PUF_isMilitaryHappiness));
 
-	// The units of the team in the city move with it, in their groups (their cargo with them). The others, and the ships
-	// when the new plot is not on the coast, are moved by verifyUnitValidPlot if they cannot stay
+	// The units of the team in the city move with it, in their groups (their cargo with them). The others, and the ships that
+	// could not be built at the new plot (no water, or less than their iMinAreaSize), are moved by verifyUnitValidPlot if they
+	// cannot stay. isValidDomainForLocation takes every city for a port, but from one without such water no ship gets out again
 	pUnitNode = pOldPlot->headUnitNode();
 
 	while (pUnitNode != NULL)
@@ -500,7 +501,8 @@ bool CvCity::relocate(DirectionTypes eDirection)
 
 		if (pLoopUnit != NULL && pLoopUnit->atPlot(pOldPlot) && !pLoopUnit->isCargo() && (pLoopUnit->getTeam() == getTeam()))
 		{
-			if (pNewPlot->isValidDomainForLocation(*pLoopUnit))
+			if (pNewPlot->isValidDomainForLocation(*pLoopUnit) && (pLoopUnit->getDomainType() != DOMAIN_SEA ||
+				pNewPlot->isValidDomainForAction(*pLoopUnit) || pNewPlot->isCoastalLand(pLoopUnit->getUnitInfo().getMinAreaSize())))
 			{
 				pLoopUnit->setXY(pNewPlot->getX_INLINE(), pNewPlot->getY_INLINE(), true, true, false);
 			}

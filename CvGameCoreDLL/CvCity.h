@@ -971,6 +971,7 @@ public:
 	bool hurryGreatPeople();	// Exposed to Python, added by Trait Workshop
 	UnitTypes chooseGreatPeopleUnit();	// added by Trait Workshop
 	void createGreatPeopleFromProgress(UnitTypes eGreatPersonUnit);	// added by Trait Workshop
+	void doGreatPeopleBirth();	// added by Trait Workshop
 	bool isCompetingCorporation(CorporationTypes eCorporation1, CorporationTypes eCorporation2) const;	// added by Trait Workshop: bNoCorporationCompetition of the traits of the owner
 	int getRuleValue(TraitRuleTypes eRule) const;	// added by Trait Workshop: RuleChanges of the traits of the owner (CvRuleChanges.cpp)
 	int getMaxDefenseDamage() const;	// added by Trait Workshop

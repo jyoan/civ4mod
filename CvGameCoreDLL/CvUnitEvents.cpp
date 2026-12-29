@@ -173,7 +173,8 @@ const CvActionRecordList& CvUnit::getActionRecords() const
 
 // An event of the unit: that of its type, then those of its promotions. kArgs: the unit, then the arguments of the event
 // (UNIT_HOOK_ARGUMENTS of CvHookInterface.py). paePromotions: these promotions instead of all the unit has. Nothing more happens
-// when the unit is about to die (a hook may not remove a unit at once: pUnit.kill(True, -1) or bKillUnit of an Action)
+// when the unit is about to die (a hook may not remove a unit at once: pUnit.kill(True, -1) or bKillUnit of an Action). Not for the
+// player watching in the AI observe mode, whose units all go when it starts: what they leave behind would stay with that player
 void CvUnit::doUnitEvent(UnitEventTypes eEvent, const CvTraitHookArgs& kArgs, const std::vector<PromotionTypes>* paePromotions)
 {
 	std::vector<PromotionTypes> aePromotions;
@@ -181,7 +182,7 @@ void CvUnit::doUnitEvent(UnitEventTypes eEvent, const CvTraitHookArgs& kArgs, co
 	int iOldExperience = getExperience();
 	int iI;
 
-	if (isDelayedDeath())
+	if (isDelayedDeath() || GET_PLAYER(getOwnerINLINE()).isObserver())
 	{
 		return;
 	}

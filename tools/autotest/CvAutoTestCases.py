@@ -425,8 +425,8 @@ def freeCitizens(t):
 
 
 def greatPeoplePool(t):
-	"""iGreatPeoplePoolPercent 100: the points of all cities go to the bar of the capital, and the great people are born there. The points
-	of the others arrive after the capital has looked at its bar: a bar that they fill gives the great person a turn later"""
+	"""iGreatPeoplePoolPercent 100: the points of all cities go to the bar of the capital, and the great people are born there, in the turn
+	in which the points fill the bar: those of the capital, or those of the other city, which come after the turn of the capital"""
 	pPlayer = gc.getPlayer(HUMAN)
 	(eArtist, eScientist) = (findType('UNIT_ARTIST'), findType('UNIT_SCIENTIST'))
 	pCapital = pPlayer.getCapitalCity()
@@ -455,14 +455,22 @@ def greatPeoplePool(t):
 					iHere += 1
 			(pUnit, iIter) = pPlayer.nextUnit(iIter, False)
 		return (iHere, iAll)
-	(iHere, iAll) = greatPeople()
-	pCapital.changeGreatPeopleProgress(pPlayer.greatPeopleThreshold(False) - iPool)
-	yield 1
-	t.check('great people when the bar was full: in the capital, everywhere', greatPeople(), (iHere + 1, iAll + 1))
-	t.check('the bars after the birth', (pCapital.getGreatPeopleProgress(), pCity.getGreatPeopleProgress()), (iCapital + iCity, 0))
+	for (szPoints, iMissing) in (('of the capital', iCapital), ('of the other city', iCapital + 1), ('of both, to the last one,', iCapital + iCity), ('of both, but one,', iCapital + iCity + 1)):
+		(iHere, iAll) = greatPeople()
+		pCapital.changeGreatPeopleProgress(pPlayer.greatPeopleThreshold(False) - iMissing - pCapital.getGreatPeopleProgress())
+		iThreshold = pPlayer.greatPeopleThreshold(False)
+		iLeft = iCapital + iCity - iMissing
+		(iBorn, iBar) = (1, iLeft)
+		if iLeft < 0:
+			(iBorn, iBar) = (0, iThreshold + iLeft)
+		yield 1
+		t.check('great people when the points %s fill the bar of %d: in the capital, everywhere' % (szPoints, iThreshold), greatPeople(), (iHere + iBorn, iAll + iBorn))
+		t.check('the bars after that', (pCapital.getGreatPeopleProgress(), pCity.getGreatPeopleProgress()), (iBar, 0))
+	iPool = pCapital.getGreatPeopleProgress()
+	pCapital.changeGreatPeopleProgress(-iPool)
 	t.restore()
 	yield 1
-	t.check('the bars a turn after the civic has ended', (pCapital.getGreatPeopleProgress(), pCity.getGreatPeopleProgress()), (2 * iCapital + iCity, iCity))
+	t.check('the bars a turn after the civic has ended', (pCapital.getGreatPeopleProgress(), pCity.getGreatPeopleProgress()), (iCapital, iCity))
 
 
 def zoneValues(pCity = None):
@@ -519,6 +527,46 @@ def timeZones(t):
 	t.check('the capital has moved to it: the old one, the new one', (zoneValues(pOld)[:2], zoneValues(pNew)), ((iProduction, iCommerce), expected(6)))
 	CyMap().plot(2, 1).getPlotCity().kill()
 	t.check('without the city of the last zone', (pPlayer.getNumCityTimeZones(), pPlayer.getTimeZoneRecord(), zoneValues()), (5, 6, expected(5)))
+
+
+def seaZones(t):
+	"""TimeZones/iSeaZoneLand 10: a zone with fewer than 10 plots of land, mountains not counted, counts once a ship has been in it. The
+	zone at the right edge becomes a sea for that; the players count the land of the zones when they get the trait"""
+	(szTrait, iSea) = ('TRAIT_TEST_TIME_ZONES', 5)
+	aPlots = [CyMap().plot(x, y) for x in range(22, 26) for y in range(14)]
+	for pPlot in aPlots[10:]:
+		pPlot.setPlotType(PlotTypes.PLOT_OCEAN, True, True)
+	makeSea()
+	def zones(iPlayer):
+		return [iZone for iZone in range(6) if gc.getPlayer(iPlayer).isSeaTimeZone(iZone)]
+	giveTrait(INDIA, szTrait)
+	t.check('sea zones with 10 plots of land in the last one', zones(INDIA), [])
+	aPlots[0].setPlotType(PlotTypes.PLOT_PEAK, True, True)
+	pPlayer = gc.getPlayer(MANSA)
+	(iProduction, iCommerce, iResearch) = zoneValues()
+	def expected(iZones):
+		return (iZones, (iProduction + 7 * iZones, iCommerce + 11 * iZones, iResearch + 3 * iZones))
+	def values():
+		return (gc.getPlayer(MANSA).getNumCityTimeZones(), zoneValues())
+	giveTrait(MANSA, szTrait)
+	t.check('sea zones with 9 and a mountain', zones(MANSA), [iSea])
+	t.check('zones, and the capital: without a ship', values(), expected(1))
+	pShip = addUnit(MANSA, 'UNIT_FRIGATE', 4, 12)
+	t.check('with a ship in the sea of a zone with land', values(), expected(1))
+	pShip.setXY(24, 5, False, True, False)
+	t.check('with a ship in the sea zone', values(), expected(2))
+	yield 1
+	t.check('a turn later: record, messages of the hook', (pPlayer.getTimeZoneRecord(), len(t.getMessages('0 -> 2'))), (2, 1))
+	pShip.kill(False, -1)
+	t.check('after the ship has gone', values(), expected(2))
+	yield RELOAD
+	pPlayer = gc.getPlayer(MANSA)
+	t.check('after a load', values(), expected(2))
+	for iX, iY in ((15, 1), (10, 2), (7, 1)):
+		pPlayer.found(iX, iY)
+	t.check('with cities in all zones but one: golden age', (values(), pPlayer.isGoldenAge()), (expected(5), False))
+	pPlayer.found(2, 1)
+	t.check('with cities in all the zones with land: golden age', (values(), pPlayer.isGoldenAge()), (expected(6), True))
 
 
 def buildingEras(t):
@@ -587,6 +635,16 @@ def declareWar(iPlayer, iOther):
 
 def makePeace(iPlayer, iOther):
 	teamOf(iPlayer).makePeace(gc.getPlayer(iOther).getTeam())
+
+
+def noOtherWars(*aFreePairs):
+	"""From now on the only wars are those of the test, for a case with a war and turns: an AI at war pays another one to join it, mostly
+	in the first turns. declareWar() and makePeace() work as before, but canDeclareWar() says no, except for the pairs of the arguments"""
+	aiPlayers = [i for i in range(gc.getMAX_CIV_PLAYERS()) if gc.getPlayer(i).isAlive()]
+	for iPlayer in aiPlayers:
+		for iOther in aiPlayers:
+			if iPlayer < iOther and (iPlayer, iOther) not in aFreePairs:
+				teamOf(iPlayer).setPermanentWarPeace(gc.getPlayer(iOther).getTeam(), True)
 
 
 def aroundPlots(pPlot):
@@ -711,9 +769,10 @@ def lastStand(t):
 	soldiers of an enemy in the land. BarbarianExperience and iBarbarianCapturePercent of the promotions"""
 	(pHuman, pIndia, pMansa) = [teamOf(iPlayer) for iPlayer in (HUMAN, INDIA, MANSA)]
 	iProduction = conditions()[2]
-	for iPlayer, iTanks in ((HUMAN, 3), (INDIA, 5), (MANSA, 2)):		# out of the way
+	noOtherWars()
+	for iPlayer, iTanks in ((HUMAN, 3), (INDIA, 5), (MANSA, 2)):		# out of the way, and they stay there: those of India would attack
 		for iI in range(iTanks):
-			addUnit(iPlayer, 'UNIT_MODERN_ARMOR', 1 + iPlayer * 10, 13)
+			addUnit(iPlayer, 'UNIT_MODERN_ARMOR', 1 + iPlayer * 10, 13).setImmobileTimer(60)
 	t.note('power of the human %d, India %d, Mansa %d' % (pHuman.getPower(True), pIndia.getPower(True), pMansa.getPower(True)))
 	t.adopt(HUMAN, 'CIVIC_TEST_LAST_STAND')
 	t.check('in peace', conditions(), (False, False, iProduction))
@@ -791,6 +850,7 @@ def justWar(t):
 	pMansa = gc.getPlayer(MANSA)
 	(eHuman, eIndia) = (gc.getPlayer(HUMAN).getTeam(), gc.getPlayer(INDIA).getTeam())
 	giveTrait(MANSA, 'TRAIT_TEST_JUST_WAR')
+	noOtherWars()
 	pUnit = addUnit(MANSA, 'UNIT_WARRIOR', 21, 7)
 	def values():
 		'Causes against India, also before a war; the % of them; the % of a unit, only in a war'
@@ -1168,10 +1228,10 @@ def pythonApi(t):
 	t.check('one more for the human, one less for India', (gc.getPlayer(HUMAN).getNumUnits() - iUnits, countUnits(INDIA, 'UNIT_ARCHER') - iIndia), (1, -1))
 
 
-def makeSea():
+def makeSea(aiX = range(2, 9), aiY = range(10, 14)):
 	'The scenario has no water: a sea at the top edge, partly within the borders of the human. Of 28 plots, as a lake has up to 9'
-	for x in range(2, 9):
-		for y in range(10, 14):
+	for x in aiX:
+		for y in aiY:
 			CyMap().plot(x, y).setPlotType(PlotTypes.PLOT_OCEAN, True, True)
 
 
@@ -1204,6 +1264,7 @@ def storm(t):
 	iTrait = findType('TRAIT_TEST_STORM')
 	eStorm = findType('UNIT_TEST_STORM')
 	makeSea()
+	noOtherWars()		# with Mansa in the war of India, the war of the others does not end with the peace
 	t.adopt(HUMAN, 'CIVIC_TEST_STORM')
 	addUnit(HUMAN, 'UNIT_WARRIOR', 4, 9)
 	def newFleet():
@@ -1272,6 +1333,7 @@ def congress(t):
 	t.check('but not a new civilization', canBuild(), (False, False))
 	teamOf(MANSA).meet(gc.getPlayer(3).getTeam(), False)
 	t.check('after a meeting', canBuild(), (True, True))
+	noOtherWars()
 	t.check('no congress and no laws', (CyGame().isDiploVote(eSource), lawsInForce()), (False, []))
 	pCapital.setPopulation(20)		# enough votes for its laws
 	pCapital.setNumRealBuilding(iBuilding, 1)
@@ -1311,6 +1373,7 @@ def laws(t):
 	(iShip, iPrivateer) = (addUnit(HUMAN, 'UNIT_GALLEON', 19, 13).getID(), addUnit(INDIA, 'UNIT_PRIVATEER', 23, 13).getID())
 	gc.getPlayer(INDIA).getUnit(iPrivateer).setImmobileTimer(200)
 	giveTrait(MANSA, 'TRAIT_TEST_CONGRESS')
+	noOtherWars((HUMAN, MANSA))		# a law forbids a new war of these two
 	giveTech(MANSA, 'TECH_PHILOSOPHY')
 	gc.getPlayer(MANSA).getCapitalCity().setNumRealBuilding(iBuilding, 1)
 	for iPlayer in (HUMAN, INDIA):
@@ -1525,8 +1588,104 @@ def ruleEffects(t):
 		check('MIN_CONVERSION_TURNS: turns to the next change of the religion, after the anarchy', pIndia.getConversionTimer() - pIndia.getAnarchyTurns(), (5, 1))
 
 
+def occupation(t):
+	"""Borders/Occupation with iKeepTurns 3, iUnheldTurns 5 and bRetakeOnEnter 1: the land of an enemy where a unit ends the turn belongs to
+	the player of the unit, until it goes back"""
+	(x, y) = (12, 9)
+	pPlot = CyMap().plot(x, y)
+	(theirs, ours) = ((INDIA, -1), (HUMAN, HUMAN))
+	def owners():
+		'The owner and the occupier'
+		return (pPlot.getOwner(), pPlot.getOccupier())
+	def enter():
+		return addUnit(HUMAN, 'UNIT_MODERN_ARMOR', x, y)
+	noOtherWars()
+	declareWar(HUMAN, INDIA)
+	pTank = enter()
+	yield 1
+	t.check('a tank has ended the turn there, without the trait: owner, occupier', owners(), theirs)
+	giveTrait(HUMAN, 'TRAIT_TEST_OCCUPATION')
+	yield 1
+	t.check('with the trait', owners(), ours)
+	pTank.kill(False, -1)
+	yield 4
+	t.check('4 turns after the tank has gone', owners(), ours)
+	yield 1
+	t.check('5 turns after it (iUnheldTurns)', owners(), theirs)
+	pTank = enter()
+	yield 1
+	t.check('with another tank', owners(), ours)
+	pTank.kill(False, -1)
+	addUnit(INDIA, 'UNIT_WORKER', x, y).kill(False, -1)
+	t.check('a worker of India has been there', owners(), ours)
+	addUnit(INDIA, 'UNIT_WARRIOR', x, y).kill(False, -1)
+	t.check('a warrior of India has been there (bRetakeOnEnter)', owners(), theirs)
+	pTank = enter()
+	yield 1
+	makePeace(HUMAN, INDIA)
+	aTurns = []
+	while pPlot.getOccupier() == HUMAN and len(aTurns) < 8:
+		aTurns.append(pPlot.getOccupationTurns())
+		yield 1
+	t.check('after the peace: the turns that are left, turn by turn (iKeepTurns)', aTurns, [3, 2, 1, 0])
+	t.check('and then', owners(), theirs)
+
+
+def observer(t):
+	"""The AI observe mode: the player loses every city and unit, and what the types and promotions of the units do when they die (a scout,
+	a forest) does not happen. Such a scout would stay, and wait for orders in every turn of the observer"""
+	pPlayer = gc.getPlayer(HUMAN)
+	(eForest, ePromotion) = (findType('FEATURE_FOREST'), findType('PROMOTION_TEST_EVENTS'))
+	aPlots = [(8, 3), (8, 4), (9, 3), (9, 4)]
+	def addTestUnits(aPlots):
+		aUnits = [addUnit(HUMAN, 'UNIT_TEST_EVENTS', x, y) for x, y in aPlots]
+		for pUnit in aUnits:
+			pUnit.setHasPromotion(ePromotion, True)
+		return aUnits
+	def forests(aPlots):
+		return len([1 for x, y in aPlots if CyMap().plot(x, y).getFeatureType() == eForest])
+	t.check('forests before', forests(aPlots), 0)
+	iScouts = countUnits(HUMAN, 'UNIT_SCOUT')
+	addTestUnits(aPlots[:1])[0].kill(False, -1)
+	t.check('one of them dies in the game: scouts more, forests', (countUnits(HUMAN, 'UNIT_SCOUT') - iScouts, forests(aPlots)), (1, 1))
+	addTestUnits(aPlots[1:])
+	gc.getGame().startObserveMode()
+	t.check('the observe mode with three of them: cities, units, alive', (pPlayer.getNumCities(), pPlayer.getNumUnits(), bool(pPlayer.isAlive())), (0, 0, True))
+	t.check('forests: only that of the one before', forests(aPlots), 1)
+	yield 0
+	t.check('a unit that the observer gets later dies: units, forests', (addTestUnits(aPlots[1:2])[0].kill(False, -1), pPlayer.getNumUnits(), forests(aPlots))[1:], (0, 1))
+	yield RESTART
+	t.check('back at the start: observe mode, cities', (bool(gc.getGame().isObserveMode()), gc.getPlayer(HUMAN).getNumCities()), (False, 1))
+
+
+def movingCity(t):
+	"""RelocateDirection: the units in the city go along, but the ships only to water that they can be built for (iMinAreaSize: 20 plots for
+	a galleon). Else they put to sea with their cargo"""
+	makeSea(range(18, 25), range(8, 14))
+	CyMap().plot(22, 4).setPlotType(PlotTypes.PLOT_OCEAN, True, True)
+	pCity = gc.getPlayer(MANSA).getCapitalCity()
+	def places(*apThings):
+		return [(pThing.getX(), pThing.getY()) for pThing in apThings]
+	def atSea(pShip, x, y):
+		'At sea, and how far from the plot'
+		return (bool(pShip.plot().isWater()), plotDistance(pShip.getX(), pShip.getY(), x, y))
+	(pWarrior, pShip, pCargo) = [addUnit(MANSA, szUnit, 21, 7) for szUnit in ('UNIT_WARRIOR', 'UNIT_GALLEON', 'UNIT_WARRIOR')]
+	pCargo.setTransportUnit(pShip)
+	pCity.relocate(DirectionTypes.DIRECTION_EAST)
+	t.check('along the coast: city, warrior, ship, warrior on the ship', places(pCity, pWarrior, pShip, pCargo), [(22, 7)] * 4)
+	pCity.relocate(DirectionTypes.DIRECTION_SOUTH)
+	t.check('inland: city, warrior', places(pCity, pWarrior), [(22, 6)] * 2)
+	t.check('the ship is at sea, 1 plot from the old place', atSea(pShip, 22, 7), (True, 1))
+	t.check('the warrior on it: still on board, at the same place', (bool(pCargo.isCargo()), places(pCargo)), (True, places(pShip)))
+	(pShip, pBoat) = [addUnit(MANSA, szUnit, 22, 6) for szUnit in ('UNIT_GALLEON', 'UNIT_WORKBOAT')]
+	pCity.relocate(DirectionTypes.DIRECTION_SOUTH)
+	t.check('to a lake of one plot: city, warrior, work boat', places(pCity, pWarrior, pBoat), [(22, 5)] * 3)
+	t.check('a galleon does not go there: at sea, 2 plots from the old place', atSea(pShip, 22, 6), (True, 2))
+	yield 0
+
+
 CASES = [scenario, attitude, rivalTechCosts, ignoreTechPrereqs, nonMilitaryProduction, improvementSpecialists,
 	settledScientist, improvementWeight, ruleChanges, foodProduction, techShare, techShareFriends, freshWater, freeCitizens,
-	greatPeoplePool, timeZones, buildingEras, facing, withdrawal, lastStand, barbarianFights, justWar, justWarAttitude,
+	greatPeoplePool, timeZones, seaZones, buildingEras, facing, withdrawal, lastStand, barbarianFights, justWar, justWarAttitude,
 	provokeWar, nonAggression, submission, buyCity, submissionDemand, learnUniques, stackUniques, stackBuildings, vassalState,
-	pythonApi, coastalCombat, storm, congress, laws, ruleEffects]
+	pythonApi, coastalCombat, storm, congress, laws, ruleEffects, occupation, observer, movingCity]

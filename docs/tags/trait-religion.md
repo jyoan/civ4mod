@@ -30,7 +30,7 @@
 ## `TraitInfo/Religion/bNoStateReligion`
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-25（ゲーム内は未確認）。織田信長の比叡山焼き討ち。
+- 2026-12-25。織田信長の比叡山焼き討ち。
 - そのプレイヤーは、社会制度にかかわらず国教を持てない（`CvPlayer::isStateReligion` が偽になる）。改宗の画面・外交での改宗・スパイの改宗任務（`canForceReligion`）の対象にならない。
 - 前に持っていた国教（`getLastStateReligion`）は残り、志向を失うと戻る。
 - 国教を条件にするもの（国教のある都市の効果、使徒宮殿の正会員、`ConditionalFreeTraits` の `StateReligion` など）は、国教なしとして扱う。

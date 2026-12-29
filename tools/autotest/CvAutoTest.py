@@ -10,6 +10,8 @@
 #   yield RESTART   goes back to the start of the tests, to do the same again with or without a trait. The same goes for the objects
 # An exception ends only its own case. Before every case the game goes back to its start with a quick load, so that a case may leave
 # anything behind; a function with the attribute "clean" set (function.clean = True) says that it leaves nothing and saves this time.
+# There the random numbers begin with the same seed every time (CvAutoTestConfig.SEED, run_autotest.ps1 -Seed): a case that fails does so
+# again, and one that passes with a few other seeds does not hang on the luck of the AIs.
 #
 # The log (CvAutoTestConfig.LOG_PATH) is written line by line, so it is complete after a crash too. The first run ends with END.
 # After it the game waits for requests: Python code in the file CvAutoTestConfig.REQUEST_PATH, with everything of CvAutoTestCases.py
@@ -158,6 +160,7 @@ class Runner:
 		self.aPopups = []
 		self.bBase = False		# there is a save of the start
 		self.bDirty = False		# the game is not as in it
+		self.iSeed = CvAutoTestConfig.SEED
 		self.bNoPopups = False	# the cases run
 		self.write('the event manager of the tests is loaded')
 
@@ -306,7 +309,11 @@ class Runner:
 			writeFile(self.getQuickSaves()[0], readFile(CvAutoTestConfig.BASE_PATH))
 			for iSlices in self.load():
 				yield iSlices
+		self.setSeed()
 		self.bDirty = False
+
+	def setSeed(self):
+		gc.getGame().getSorenRand().init(self.iSeed)
 
 	#### The runs
 
@@ -315,6 +322,7 @@ class Runner:
 		if CvAutoTestConfig.USE_SAVES:
 			for iSlices in self.saveBase():
 				yield iSlices
+		self.setSeed()
 		names = self.loadCases()
 		self.aQueue = [names[szName] for szName in CvAutoTestConfig.FIRST_CASES] or list(names['CASES'])
 		if CvAutoTestConfig.AI_TURNS > 0:
@@ -375,7 +383,7 @@ class Runner:
 			if self.bDirty:
 				for iSlices in self.loadBase():
 					yield iSlices
-			self.write('CASE %s, turn %d' % (function.__name__, gc.getGame().getGameTurn()))
+			self.write('CASE %s, turn %d, seed %d' % (function.__name__, gc.getGame().getGameTurn(), self.iSeed))
 			if not getattr(function, 'clean', False):
 				self.bDirty = True
 			for step in function(self.case):
@@ -447,6 +455,7 @@ class Runner:
 		import CvAutoTest
 		execfile(CvAutoTestConfig.RUNNER_PATH, CvAutoTest.__dict__)
 		self.__class__ = CvAutoTest.Runner
+		self.iSeed = CvAutoTestConfig.SEED
 		names = self.loadCases()
 		self.aQueue = []
 		self.aResults = []
@@ -457,6 +466,11 @@ class Runner:
 				if isinstance(case, str):
 					case = names[case]
 				self.aQueue.append(case)
+
+		def seed(iSeed):
+			'Other random numbers for the cases of this request'
+			self.iSeed = iSeed
+			self.setSeed()
 
 		def show(*aValues):
 			'Writes the values to the log, in one line'
@@ -472,6 +486,7 @@ class Runner:
 			CvAutoTestConfig.AI_TURNS = iTurns
 			self.aQueue.append(self.aiGame)
 
+		names['seed'] = seed
 		names['run'] = run
 		names['runAI'] = runAI
 		names['show'] = show
