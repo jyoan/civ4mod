@@ -11,6 +11,8 @@
 # started for it. A run without -Scenario needs a new start after that too.
 # -World 'MAUI HAWAII, DIDO CARTHAGE' is a game of these leaders on the map of the Earth instead of the scenario, where the AI plays alone for
 # -AiTurns (tools\make_world_scenario.py). What every player did is in AutoTest_aiuse.tsv then: python -I tools\ai_report.py prints it.
+# -Package FILE.zip with -World takes the mod of a release zip (tools\package.py, the Japanese edition) instead of Assets\: does the
+# release start and play without the test data?
 # After the run the game stays open and takes requests, so a case can be corrected and tried again without a new start:
 #   ... -File tools\run_autotest.ps1 -Cases facing,storm    runs these cases of tools\autotest\CvAutoTestCases.py, read again from the file
 #   ... -File tools\run_autotest.ps1 -Cases CIVS            runs those of a list: the real civilizations (CvAutoTestCivs.py, only in civ-design)
@@ -29,7 +31,7 @@
 # Exit codes: 0 = every case passed, 1 = a case failed, a crash, or no result in time, 2 = Civ4 is already running (nothing was started)
 
 param([int]$AiTurns = 30, [int]$Seconds = 900, [switch]$NoStart, [switch]$Close, [string]$Cases = '', [string]$CodeFile = '', [int]$Seed = 1,
-	[string]$Scenario = '', [string]$World = '')
+	[string]$Scenario = '', [string]$World = '', [string]$Package = '')
 
 $ErrorActionPreference = 'Stop'
 
@@ -191,11 +193,14 @@ public class AutoTestWindow {
 '@
 
 # The runner writes PRESS when a popup keeps the game from saving or loading: clicks down the middle of the popup at the right, where the
-# button of a longer text is lower (from the second line of a list: the first is "Examine City" in the one for the production), and one on
-# the OK of a picture and one on that of a new technology. If that does not help, the text is longer than the popup: its scroll bar comes
-# first, and the buttons go down to the end of the popup
+# button of a longer text is lower (from the second line of a list: the first is "Examine City" in the one for the production; from the
+# second try on also higher, for a text of one or two lines), and one on the OK of a picture and one on that of a new technology. If that
+# does not help, the text is longer than the popup: its scroll bar comes first, and the buttons go down to the end of the popup
 function Push-Popup($window, [int]$try) {
 	$places = @(0.27, 0.295, 0.32, 0.345, 0.37, 0.395)
+	if ($try -gt 1) {
+		$places = @(0.21, 0.2325) + $places
+	}
 	if ($try -gt 2) {
 		foreach ($i in 1..3) {
 			[AutoTestWindow]::ClickAt($window, 1233 / 1280, 505 / 800)
@@ -327,6 +332,9 @@ if (-not $NoStart -and -not $running) {
 	}
 	if ($World -ne '') {
 		$options += @('--world', $World, '--ai-seconds', [Math]::Max(120, $Seconds - 60))
+	}
+	if ($Package -ne '') {
+		$options += @('--package', (Resolve-Path -LiteralPath $Package).Path)
 	}
 	& python -I (Join-Path $PSScriptRoot 'make_autotest_mod.py') $options
 	if ($LASTEXITCODE -ne 0) {

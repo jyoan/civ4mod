@@ -272,7 +272,7 @@ A node with tags about your territory. `iEnemyMoveCost` and `EnemyAttrition` are
   - The AI crosses with its ships. Apart from its own city tiles (improvements by workers), its land units usually do not choose targets beyond the edge.
 - `bNoWrapX`, `bNoWrapY`: disconnect the east and west edges, or the north and south edges, **for everyone in the game**. Together with `bUnitsWrapX` and `bUnitsWrapY` they make a world where only the holder can cross the edges.
   - When a new map is made and a leader who has the trait takes part, the map is made without the connection from the start. For slots with a random leader and for scenarios, the edges are cut when the game starts (a continent that lies across the edge is split). An edge that was cut stays cut, also after the holder dies.
-  - On the first turn a human player who cannot cross is told that the edges of the map are not connected.
+  - On the first turn a human player who cannot cross is told that the edges of the map are not connected, and by which leader and trait (a message in the event log and a popup with "OK").
   - A trait with `bWrapX` or `bWrapY` in the same game connects the edges again.
   - The map does not wrap, so there is no circumnavigation bonus.
 - To change `bWrapX` and `bWrapY` from Python, use `CyMap.setExtraWrap` ([python-api.md](python-api.md)).

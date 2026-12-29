@@ -405,7 +405,7 @@ This node changes when an AI capitulates. In the base game an AI capitulates onl
 
 ## War and peace
 
-### TraitInfo/iNonAggressionTurns
+### TraitInfo/iNonAggressionTurns (v3)
 
 - Value: int (turns), at normal speed. It is adjusted by `iGrowthPercent` of the game speed. Without it 0, and the player cannot make the pact.
 - The player can sign a "Non-Aggression Pact" with another civilization in a trade. For that number of turns neither side can declare war on the other. The trade screen shows "Non-Aggression Pact (20 Turns)" under the heading "Treaties". As with Open Borders, it is put on both sides at once.
@@ -423,7 +423,7 @@ This node changes when an AI capitulates. In the base game an AI capitulates onl
 <iNonAggressionTurns>20</iNonAggressionTurns>
 ```
 
-### TraitInfo/ProvokeWar
+### TraitInfo/ProvokeWar (v3)
 
 The player can provoke an AI civilization into declaring war. A node with three tags:
 
@@ -745,7 +745,7 @@ Tags for the vote sources (the Apostolic Palace `DIPLOVOTE_POPE`, the United Nat
 </Law>
 ```
 
-#### The International Congress (DIPLOVOTE_CONGRESS)
+#### The International Congress (DIPLOVOTE_CONGRESS) (v3)
 
 `CIV4VoteSourceInfos.xml` has a third vote source, the International Congress (a session every 10 turns). To use it, write `DIPLOVOTE_CONGRESS` in the `DiploVoteType` of a building. No resolution of this vote source elects a Secretary General, so there is no election: the owner of the building is the chair. When the city of the building is captured, its new owner is the chair.
 

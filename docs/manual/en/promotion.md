@@ -409,7 +409,7 @@ The same node and the same tags exist in `UnitInfo` (`CIV4UnitInfos.xml`). The n
 </Construction>
 ```
 
-## Actions and Python hooks
+## Actions and Python hooks (v3)
 
 A promotion can do something when an event happens to its unit (a combat is won, the unit moves one tile, finishes an improvement, pillages, gains a promotion and so on: 11 events). Most effects need no Python: write them as `PromotionInfo/Actions` in the XML. The tables of the events, the conditions and the effects, and examples, are in [actions.md](actions.md).
 

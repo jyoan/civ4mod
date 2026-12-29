@@ -110,7 +110,7 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
 
 ## ゲーム内の自動テスト（2026-12-29）
 
-`powershell -ExecutionPolicy Bypass -File tools\run_autotest.ps1 [-AiTurns 30] [-Seconds 900] [-Cases 名前,名前] [-Seed 1] [-Scenario 名前] [-World "指導者の一覧"] [-Close]`
+`powershell -ExecutionPolicy Bypass -File tools\run_autotest.ps1 [-AiTurns 30] [-Seconds 900] [-Cases 名前,名前] [-Seed 1] [-Scenario 名前] [-World "指導者の一覧"] [-Package 配布用の zip] [-Close]`
 
 - 検証用の Mod `Mods\Trait_Workshop_AutoTest` を作り（`tools\make_autotest_mod.py`。`Assets\` の複製に、`tools\autotest\` の Python・専用の `.ini`・シナリオを足したもの。項目の値を偶然で変えるので、`TRAIT_TEST_AI` から 2 つ外してある: 最初のターンに得るランダムな志向（`TraitGain/RandomBasic`）と、都市を動かすプロジェクト（`PROJECT_TEST_RELOCATE_*`。AI のマンサが首都を動かす）。配布物には入らない）、XML キャッシュを消して起動し、メニューの「今すぐプレイ！」を押す。`-Cases` がなければ全項目と、最後に AI だけのゲームを流し、合否を表示する。DLL を変えたあとは先に `build.bat`
 - 項目のファイルは `tools\autotest\` にある。一覧の名前でも流せる（`-Cases CIVS`）。名前に Civ の付くものは `civ-design` だけにある。Mod は、実行したフォルダの `Assets\` で作るので、実在の文明は `civ-design` のフォルダから流す:
@@ -147,6 +147,7 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
 AI だけのゲームを地球の地図で流す（`-World`）:
 
 - `-World "MAUI HAWAII 53 57, DIDO CARTHAGE" -AiTurns 160 -Seconds 600`。指導者と文明の名前から `LEADER_`・`CIVILIZATION_` を省いて並べ、好きな開始位置を付けられる（17 人まで。同じ指導者を何人入れてもよい）。地図は BtS の `Earth1000AD`（都市・ユニット・道を除き、資源は毎回変わる。`tools\make_world_scenario.py`）。そのたびにゲームを起動し直す。160 ターンに 2〜5 分かかる
+- `-Package <zip>` を足すと、`Assets\` の代わりに、配布用の zip（`tools\package.py` で作った日本語版）の中身で動かす。検証用データを外した Mod が起動し、AI だけで進むかを、公開の前に確かめる。指導者の名前は今のブランチから引くので、文明 Mod の zip は `civ-design` のフォルダの、枠組みの zip は `master` のフォルダの道具で動かす。英語版の zip は、この道具では動かせない
 - AI だけのゲームのあと、`python -I tools\ai_report.py` で、指導者ごとに何を何回したかを表示する（都市の建設・占領、作った施設・建造物・ユニット、宣戦、取引、呪文など。`CvAutoTestWatch.py` が `Logs\AutoTest_aiuse.tsv` と `AutoTest_history.tsv` に書く）。ユニットや施設のように多いものは、名前の一部を付けたときだけ出る（`python -I tools\ai_report.py CHINAMPA`）
 
 項目の書き方（`tools\autotest\CvAutoTestCases.py` の関数。末尾の `CASES` にも足す）:

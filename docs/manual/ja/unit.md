@@ -103,7 +103,51 @@
 </CostGrowthUnitClasses>
 ```
 
-## UnitInfo/Actions と Python のフック
+## UnitInfo/EraCombats（v3）
+
+- 値: `<EraCombat>` のリスト。それぞれに `<EraType>` と `<iCombat>` を書く。
+- 持ち主の今の時代の値が、ユニットの戦闘力になる。持ち主が新しい時代に入ると、その種類のユニットは、アップグレードしなくても、すべて新しい戦闘力になる。
+- リストにない時代では、ふつうの `iCombat` が戦闘力になる。`iCombat` も書き、0 にはしない（0 のユニットは戦えない）。
+- ユニットの説明に「戦闘力は時代で変わる: 古代 3, 古典時代 4」のように出る。
+
+```xml
+<EraCombats>
+	<EraCombat>
+		<EraType>ERA_ANCIENT</EraType>
+		<iCombat>3</iCombat>
+	</EraCombat>
+	<EraCombat>
+		<EraType>ERA_CLASSICAL</EraType>
+		<iCombat>4</iCombat>
+	</EraCombat>
+</EraCombats>
+```
+
+## UnitInfo/bAttackOnlyInOwnBorders（v3）
+
+- 値: 0 か 1。既定 0。
+- 自分の領土のタイルでだけ攻撃できる。領土の外では、敵のユニットがいるタイルや敵の都市に入れない。ほかのタイルには自由に行け、攻撃されたときはどこでも守る。
+- ユニットの説明に「自分の領土の外では攻撃できない」と出る。
+
+```xml
+<bAttackOnlyInOwnBorders>1</bAttackOnlyInOwnBorders>
+```
+
+## UnitInfo/RefugeImprovements（v3）
+
+- 値: `<RefugeImprovement>`（施設の名前）のリスト。
+- AI の労働者と、自動化した労働者のためのタグ。2 タイル以内に敵が来ると、自分の領土の 6 タイル以内にある、いちばん近いこの施設へ行ってこもる。なければ、本体と同じく都市へ戻る。プレイヤーが手で動かす労働者には効かない。
+- 戦える労働者を、上の 2 つのタグと一緒に作るために使う。そのようなユニットには、本体の次のタグも要る。
+	- `iCombatLimit` は 100。本体の労働者は 0 で、0 のユニットは一度も攻撃できない。
+	- `NotUnitAIs` に、`UNITAI_WORKER` 以外のすべての役割を書く。書かないと、AI が戦闘や探索にも使い、そのユニットは自動化できない。
+
+```xml
+<RefugeImprovements>
+	<RefugeImprovement>IMPROVEMENT_FORT</RefugeImprovement>
+</RefugeImprovements>
+```
+
+## UnitInfo/Actions と Python のフック（v3）
 
 その種類のユニットに何かが起きたとき（生まれた、死んだ、戦闘に勝った・負けた、撤退した、ターンの初め、1 歩進んだ、施設や道を作った、略奪した、都市を占領した、昇進を得た）に効果を起こせる。`UnitInfo/Actions` に XML だけで書く方法と、`PyOnCreated` などの Python のフックがある。どちらも [actions.md](actions.md) を参照。
 

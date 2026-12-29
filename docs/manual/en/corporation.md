@@ -46,7 +46,7 @@ The symbols of the corporation and of its headquarters are the 28th and 29th cel
 | `GameFont.tga` | 22 x 21 pixels | 134 |
 | `GameFont_75.tga` | 17 x 17 pixels | 106 |
 
-## Borrowing the symbols of another religion or corporation (`FontSymbolOf`)
+## Borrowing the symbols of another religion or corporation (`FontSymbolOf`) (v3)
 
 The font is one sheet, and the symbols of the religions and the corporations are in a fixed order. One religion more moves the symbols of all the corporations after it by two cells, and they show the pictures of the wrong corporations. For a religion or a corporation that has no picture yet, and for the ones for testing, `FontSymbolOf` takes the symbols of another religion or corporation:
 

@@ -405,7 +405,7 @@ AI の降伏の条件を変えるノードです。元のゲームでは、AI �
 
 ## 戦争と平和
 
-### TraitInfo/iNonAggressionTurns
+### TraitInfo/iNonAggressionTurns（v3）
 
 - 値: int（ターン）。標準の速度での値で、ゲーム速度の `iGrowthPercent` で調整します。省略すると 0 で、条約は結べません。
 - このプレイヤーは、外交の取引でほかの文明と「相互不可侵条約」を結べます。結ぶと、そのターン数の間、どちらの側も相手に宣戦布告できません。取引の画面では見出し「条約」の下に「相互不可侵条約（20 ターン）」と出て、相互通行条約と同じように両方の側に同時に置かれます。
@@ -423,7 +423,7 @@ AI の降伏の条件を変えるノードです。元のゲームでは、AI �
 <iNonAggressionTurns>20</iNonAggressionTurns>
 ```
 
-### TraitInfo/ProvokeWar
+### TraitInfo/ProvokeWar（v3）
 
 AI の文明を挑発して、こちらに宣戦布告させる能力です。3 つのタグを持つノードです。
 
@@ -745,7 +745,7 @@ AI に、取引で宣戦布告させる能力（元のゲームの「〜に宣�
 </Law>
 ```
 
-#### 国際会議（DIPLOVOTE_CONGRESS）
+#### 国際会議（DIPLOVOTE_CONGRESS）（v3）
 
 `CIV4VoteSourceInfos.xml` に、3 つ目の機関「国際会議」を足してあります（10 ターンごと）。使うには、建物の `DiploVoteType` に `DIPLOVOTE_CONGRESS` と書きます。この機関には事務総長を選ぶ決議がないので、選挙はなく、建物の持ち主がそのまま議長になります。建物のある都市が占領されると、占領した文明が議長になります。
 

@@ -113,10 +113,13 @@
 - `Help`（テキストキー）は、名前の下の説明文を差し替える。
 - 型: テキストキーと画像のパス。志向の `iAirlift` で空輸する都市で、空輸のボタンに出す名前とアイコンを変える。空港のある都市は通常の空輸のまま。
 
-### TraitInfo/iDistantCityPlotHelp
+### TraitInfo/iDistantCityPlotHelp（v3）
 
 - 型: int（首都からのマス数）。建設できるユニットを選んでタイルにマウスを乗せると、そこに建てた都市が「遠方の都市」（首都と別の陸地か、沿岸で首都からこのマス数以上。`CvHookUtils.isDistantCity` と同じ条件）になるかを表示する。表示だけで、効果はない。`grantNextBonus` などに渡すマス数と同じ値を書く。0（省略）は表示なし。
-- 例: 検証用志向 `TRAIT_TEST_FOUNDED_TERRAIN` の 5。
+
+```xml
+<iDistantCityPlotHelp>10</iDistantCityPlotHelp>
+```
 
 ### TraitInfo/CityFoundedTerrains
 
@@ -399,15 +402,16 @@
 | 子要素 | 内容 |
 |---|---|
 | `iNumZones` | 時間帯の数。省略時は 12 |
+| `iSeaZoneLand` | 陸のタイル（山を除く）がこの数より少ない時間帯を「海の時間帯」にする。海の時間帯は、自分の船が一度入れば、都市がなくても、そのあとずっと数える。省略時は 0（海の時間帯なし）。使うときの `iNumZones` は 31 まで |
 | `YieldModifiers` | 時間帯 1 つにつき首都の産出に足す %。`<iYield>` を食料・生産・商業の順に並べる |
 | `CommerceModifiers` | 時間帯 1 つにつき首都の商業に足す %。`<iCommerce>` を金・研究・文化・諜報の順に並べる |
 
 - 同じ時間帯に都市がいくつあっても 1 つと数えます。都市を失うと減り、首都が移ると新しい首都に付きます。
 - 地図の幅で割るので、どの大きさの地図でも時間帯の数は同じです。標準の大きさの地図（幅 84）を 12 に分けると、1 つは 7 タイルです。
-- 志向を持つプレイヤーが開拓者（か、開拓者を乗せた船）を選ぶと、探索済みのタイルに時間帯が縞模様で出ます。自分の都市がない時間帯は黄、ある時間帯は緑です。タイルの説明にも時間帯の番号が出ます。
+- 志向を持つプレイヤーが開拓者（か、開拓者を乗せた船）を選ぶと、探索済みのタイルに時間帯が縞模様で出ます。自分の都市がない時間帯は黄、数えている時間帯は緑、まだ自分の船が入っていない海の時間帯は青です。タイルの説明にも時間帯の番号が出ます。
 - 決まった数の時間帯に都市を持ったときの効果は、[Actions](actions.md) の `OnTimeZones` と `iTimeZones` で書きます。
-- AI は、自分の都市がない時間帯の候補地を少し優先します。
-- Python: `CvTraitInfo.getNumTimeZones()`・`getTimeZoneYieldModifier(eYield)`・`getTimeZoneCommerceModifier(eCommerce)`、`CyPlayer.getNumTimeZones()`・`getTimeZone(iX)`・`isCityTimeZone(iZone)`・`getNumCityTimeZones()`・`getTimeZoneRecord()`
+- AI は、自分の都市がない時間帯の候補地を少し優先します。海の時間帯のために船を送ることはありません。
+- Python: `CvTraitInfo.getNumTimeZones()`・`getSeaZoneLand()`・`getTimeZoneYieldModifier(eYield)`・`getTimeZoneCommerceModifier(eCommerce)`、`CyPlayer.getNumTimeZones()`・`getTimeZone(iX)`・`isCityTimeZone(iZone)`・`isSeaTimeZone(iZone)`・`isTimeZoneHeld(iZone)`（その時間帯を数えているか）・`getNumCityTimeZones()`・`getTimeZoneRecord()`
 
 例: 時間帯 1 つにつき首都の生産と商業 +5%。12 の時間帯すべてに都市を持つと、黄金時代が 1 回始まる。
 
@@ -449,7 +453,7 @@
 - 反乱中と無政府状態の都市は、出しも受け取りもしません。
 - 都市画面の食料の行と、人口のバーの説明に、受け取る量か送る量が出ます。
 - AI の都市でも自動で働きます。元のゲームでは、AI と市民の自動配置は、人口が増えると怒る市民が出る都市で食料を作るのをやめます。この志向があると、食料を受け取れる都市がほかにある間は、食料を生産力と同じ価値で数えます。
-- Python: `CvTraitInfo.getFoodSharingPercent()`・`getFoodSharingCappedPercent()`、`CyCity.getSharedFood()`（送るときはマイナス）
+- Python: `CvTraitInfo.getFoodSharingPercent()`・`getFoodSharingCappedPercent()`・`getFoodSharingDeliveryBonus()`、`CyCity.getSharedFood()`（送るときはマイナス）
 
 ```xml
 <FoodSharing>

@@ -453,11 +453,11 @@
 ## `TraitInfo/MapWrap` の `bNoWrapX`・`bNoWrapY`
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-27。端がつながったシナリオで確認（2026-12-29、自動テストの `worldEdges`。初めからいるとき・途中で参加したとき・ロードのあと・滅んだあと。地図スクリプトの地図は未確認）。`<MapWrap>` の子。東西の端（`bNoWrapX`）・南北の端（`bNoWrapY`）を、ゲームの全員に対して切る。`bUnitsWrapX`・`bUnitsWrapY` と合わせて「持ち主だけが端を越える世界」にする（ディルムンの岸）。
+- 2026-12-27。端がつながったシナリオで確認（2026-12-29、自動テストの `worldEdges`。初めからいるとき・途中で参加したとき・ロードのあと・滅んだあと。地図スクリプトの地図は、同じ日にユーザーがジウスドラで確認）。`<MapWrap>` の子。東西の端（`bNoWrapX`）・南北の端（`bNoWrapY`）を、ゲームの全員に対して切る。`bUnitsWrapX`・`bUnitsWrapY` と合わせて「持ち主だけが端を越える世界」にする（ディルムンの岸）。
 - 地図を作るとき（`CvMap::applyTraitMapWrap`）: 志向を持つ指導者がいれば、地図スクリプトより優先してつながりを切り、初めからつながらない地図を作らせる。
 - ゲームの開始時と志向の増減（`CvMap::updateTraitWrap`）: 生きているプレイヤーが持てば、`m_bBaseWrapX`・`m_bBaseWrapY` を false にする（指導者がランダムの枠とシナリオはここで切る）。保存される値なので、持ち主が滅んでも志向を失っても、つながりは戻らない。
 - `bWrapX`・`bWrapY` の志向と Python の `setExtraWrap` は、切った地図の上につなぐ（そちらが勝つ）。
-- 通知（`CvMap::addNoWrapMessages`。`CvGame::update` の `getTurnSlice() == 0` から）: ゲームの開始直後に、端を越えられない人間のプレイヤーへ `TXT_KEY_MAP_NOT_CONNECTED`（片方だけなら `_X`・`_Y`）。開始時に切ったときは「つながりがなくなりました」を出さない。
+- 通知（`CvMap::addNoWrapMessages`。`CvGame::update` の `getTurnSlice() == 0` から）: ゲームの開始直後に、端を越えられない人間のプレイヤーへ `TXT_KEY_MAP_NOT_CONNECTED`（片方だけなら `_X`・`_Y`。`%s1` 端を切った指導者、`%s2` その志向）。`forceGameOption` の通知と同じ形で、緑のメッセージ（画面とイベントログ）と「OK」のポップアップ（`BUTTONPOPUP_TEXT`）の両方で知らせる（2026-12-29 から。それまでは水色のメッセージだけで、見落としやすかった）。開始時に切ったときは「つながりがなくなりました」を出さない。
 - つながらない地図なので、世界一周（`isCircumnavigationMap`）はない。
 
 ## `TraitInfo/bImprovementUpgradeUnworked`

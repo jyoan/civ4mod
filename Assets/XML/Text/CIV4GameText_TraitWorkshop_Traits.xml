@@ -4243,30 +4243,30 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_NOT_CONNECTED</Tag>
-		<English>The edges of this map are not connected: neither east and west nor north and south</English>
-		<French>The edges of this map are not connected: neither east and west nor north and south</French>
-		<German>The edges of this map are not connected: neither east and west nor north and south</German>
-		<Italian>The edges of this map are not connected: neither east and west nor north and south</Italian>
-		<Spanish>The edges of this map are not connected: neither east and west nor north and south</Spanish>
-		<Japanese>&#12371;&#12398;&#12510;&#12483;&#12503;&#12398;&#26481;&#35199;&#21335;&#21271;&#12399;&#12388;&#12394;&#12364;&#12387;&#12390;&#12356;&#12414;&#12379;&#12435;</Japanese>
+		<English>%s1 (%s2): the edges of this map are not connected, neither east and west nor north and south</English>
+		<French>%s1 (%s2): the edges of this map are not connected, neither east and west nor north and south</French>
+		<German>%s1 (%s2): the edges of this map are not connected, neither east and west nor north and south</German>
+		<Italian>%s1 (%s2): the edges of this map are not connected, neither east and west nor north and south</Italian>
+		<Spanish>%s1 (%s2): the edges of this map are not connected, neither east and west nor north and south</Spanish>
+		<Japanese>%s1&#12398;%s2&#12395;&#12424;&#12426;&#12289;&#12371;&#12398;&#12510;&#12483;&#12503;&#12398;&#26481;&#35199;&#21335;&#21271;&#12399;&#12388;&#12394;&#12364;&#12387;&#12390;&#12356;&#12414;&#12379;&#12435;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_NOT_CONNECTED_X</Tag>
-		<English>The east and west edges of this map are not connected</English>
-		<French>The east and west edges of this map are not connected</French>
-		<German>The east and west edges of this map are not connected</German>
-		<Italian>The east and west edges of this map are not connected</Italian>
-		<Spanish>The east and west edges of this map are not connected</Spanish>
-		<Japanese>&#12371;&#12398;&#12510;&#12483;&#12503;&#12398;&#26481;&#35199;&#12399;&#12388;&#12394;&#12364;&#12387;&#12390;&#12356;&#12414;&#12379;&#12435;</Japanese>
+		<English>%s1 (%s2): the east and west edges of this map are not connected</English>
+		<French>%s1 (%s2): the east and west edges of this map are not connected</French>
+		<German>%s1 (%s2): the east and west edges of this map are not connected</German>
+		<Italian>%s1 (%s2): the east and west edges of this map are not connected</Italian>
+		<Spanish>%s1 (%s2): the east and west edges of this map are not connected</Spanish>
+		<Japanese>%s1&#12398;%s2&#12395;&#12424;&#12426;&#12289;&#12371;&#12398;&#12510;&#12483;&#12503;&#12398;&#26481;&#35199;&#12399;&#12388;&#12394;&#12364;&#12387;&#12390;&#12356;&#12414;&#12379;&#12435;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_NOT_CONNECTED_Y</Tag>
-		<English>The north and south edges of this map are not connected</English>
-		<French>The north and south edges of this map are not connected</French>
-		<German>The north and south edges of this map are not connected</German>
-		<Italian>The north and south edges of this map are not connected</Italian>
-		<Spanish>The north and south edges of this map are not connected</Spanish>
-		<Japanese>&#12371;&#12398;&#12510;&#12483;&#12503;&#12398;&#21335;&#21271;&#12399;&#12388;&#12394;&#12364;&#12387;&#12390;&#12356;&#12414;&#12379;&#12435;</Japanese>
+		<English>%s1 (%s2): the north and south edges of this map are not connected</English>
+		<French>%s1 (%s2): the north and south edges of this map are not connected</French>
+		<German>%s1 (%s2): the north and south edges of this map are not connected</German>
+		<Italian>%s1 (%s2): the north and south edges of this map are not connected</Italian>
+		<Spanish>%s1 (%s2): the north and south edges of this map are not connected</Spanish>
+		<Japanese>%s1&#12398;%s2&#12395;&#12424;&#12426;&#12289;&#12371;&#12398;&#12510;&#12483;&#12503;&#12398;&#21335;&#21271;&#12399;&#12388;&#12394;&#12364;&#12387;&#12390;&#12356;&#12414;&#12379;&#12435;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_ICE_MELTED</Tag>

@@ -409,7 +409,7 @@
 </Construction>
 ```
 
-## Actions と Python のフック
+## Actions と Python のフック（v3）
 
 昇進は、持っているユニットに何かが起きたとき（戦闘に勝った、1 歩進んだ、施設を作った、略奪した、昇進を得たなど、11 の出来事）に効果を起こせる。多くの効果は Python なしで、`PromotionInfo/Actions` に XML だけで書ける。出来事・条件・効果の表と例は [actions.md](actions.md)。
 

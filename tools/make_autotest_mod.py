@@ -8,6 +8,8 @@
 #                                              [--scenario NAME]           another start: SCENARIOS in a file with the cases
 #                                              [--world "MAUI HAWAII, .."] the map of the Earth with these leaders instead, where only the
 #                                                                          AI plays (tools\make_world_scenario.py)
+#                                              [--package FILE.zip]        with --world: the mod of a release zip (tools\package.py, the
+#                                                                          Japanese edition) instead of Assets\
 #   python -I tools\make_autotest_mod.py --check                            only check the Python of tools\autotest\ (nothing is installed)
 #   python -I tools\make_autotest_mod.py --remove                           delete the mod again
 #   powershell -ExecutionPolicy Bypass -File tools\launch.ps1 -Mod Trait_Workshop_AutoTest
@@ -35,6 +37,7 @@ import os
 import re
 import shutil
 import sys
+import zipfile
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE = os.path.join(REPO, 'tools', 'autotest')
@@ -121,6 +124,12 @@ def read(path):
 	return open(path, 'rb').read().decode('ascii')
 
 
+def package_files(path):
+	"""{place in the folder of the mod: its bytes} of a release zip, which has one folder with the name of the mod."""
+	with zipfile.ZipFile(path) as z:
+		return {name.split('/', 1)[1]: z.read(name) for name in z.namelist() if not name.endswith('/')}
+
+
 def scenario_changes(name):
 	"""What changes in the scenario for another start: SCENARIOS of the files with the cases."""
 	for path in [os.path.join(SOURCE, cases) for cases in CASES]:
@@ -154,6 +163,7 @@ def main(argv):
 	cases = []
 	start = ''
 	world = ''
+	package = ''
 	flags = []
 	arguments = argv[1:]
 	while arguments:
@@ -166,11 +176,16 @@ def main(argv):
 			start = arguments.pop(0)
 		elif option == '--world' and arguments:
 			world = arguments.pop(0)
+		elif option == '--package' and arguments:
+			package = arguments.pop(0)
 		elif option in ('--check', '--remove', '--no-saves'):
 			flags.append(option)
 		else:
 			print('unknown option %s: see the comment at the top of this file' % option)
 			return 1
+	if package and not world:
+		print('ERROR: a release has no test data for the cases: --package needs --world')
+		return 1
 
 	errors = []
 	new_syntax = load_tool('check_hooks').NEW_SYNTAX
@@ -199,7 +214,8 @@ def main(argv):
 		return 1
 
 	# Everything that can fail comes before the old mod is deleted
-	ini = read(os.path.join(REPO, mod_name + '.ini'))
+	release = package_files(package) if package else {}
+	ini = release[mod_name + '.ini'].decode('ascii') if package else read(os.path.join(REPO, mod_name + '.ini'))
 	for setting, value in (('SkipMainMenu', '1'), ('ForceScenario', SCENARIO), ('SinglePlayerOnly', '1'), ('AllowPublicMaps', '0'),
 			('Name', TEST_MOD), ('Description', 'Automated tests of Trait Workshop')):
 		ini = replaced(ini, r'(?m)^%s *=[^\r\n]*' % setting, '%s = %s' % (setting, value), 'the .ini, ' + setting)
@@ -210,9 +226,10 @@ def main(argv):
 	scenario = replaced(scenario, r'(?m)^\tModPath=[^\n]*', '\tModPath=Mods\\' + TEST_MOD, 'the scenario, ModPath')
 	for old, new in scenario_changes(start) if start else []:
 		scenario = replaced(scenario, re.escape(old), new, 'the scenario, ' + old)
-	traits = without_random_trait(read(os.path.join(REPO, 'Assets', TRAITS)))
-	projects = without_moving_cities(read(os.path.join(REPO, 'Assets', PROJECTS)))
-	techs = without_test_techs(read(os.path.join(REPO, 'Assets', TECHS)))
+	if not package:
+		traits = without_random_trait(read(os.path.join(REPO, 'Assets', TRAITS)))
+		projects = without_moving_cities(read(os.path.join(REPO, 'Assets', PROJECTS)))
+		techs = without_test_techs(read(os.path.join(REPO, 'Assets', TECHS)))
 	settings = {
 		'LOG_PATH': os.path.join(LOGS, 'AutoTest.log'),
 		'CSV_PATH': os.path.join(LOGS, 'AutoTest_ai.csv'),
@@ -237,13 +254,18 @@ def main(argv):
 		return 1
 	write(os.path.join(target, MARKER), 'tools\\make_autotest_mod.py makes and deletes this folder.\n')
 	assets = os.path.join(target, 'Assets')
-	shutil.copytree(os.path.join(REPO, 'Assets'), assets, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+	for place, data in release.items():
+		if place.startswith('Assets/'):
+			os.makedirs(os.path.dirname(os.path.join(target, place)), exist_ok=True)
+			open(os.path.join(target, place), 'wb').write(data)
+	if not package:
+		shutil.copytree(os.path.join(REPO, 'Assets'), assets, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+		write(os.path.join(assets, TRAITS), traits)
+		write(os.path.join(assets, PROJECTS), projects)
+		write(os.path.join(assets, TECHS), techs)
 	for name, place in PYTHON.items():
 		write(os.path.join(assets, 'Python', place), read(os.path.join(SOURCE, name)))
 	write(os.path.join(assets, 'Python', 'CvAutoTestConfig.py'), config)
-	write(os.path.join(assets, TRAITS), traits)
-	write(os.path.join(assets, PROJECTS), projects)
-	write(os.path.join(assets, TECHS), techs)
 	write(os.path.join(target, TEST_MOD + '.ini'), ini)
 	write(os.path.join(target, 'PublicMaps', SCENARIO), scenario)
 	for old in (settings['LOG_PATH'], settings['REQUEST_PATH']):
