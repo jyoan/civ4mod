@@ -157,39 +157,39 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_DISABLED_CIVICS</Tag>
-		<English>[ICON_BULLET]Cannot adopt: </English>
-		<French>[ICON_BULLET]Cannot adopt: </French>
-		<German>[ICON_BULLET]Cannot adopt: </German>
-		<Italian>[ICON_BULLET]Cannot adopt: </Italian>
-		<Spanish>[ICON_BULLET]Cannot adopt: </Spanish>
-		<Japanese>[ICON_BULLET]&#25505;&#29992;&#12391;&#12365;&#12394;&#12356;&#31038;&#20250;&#21046;&#24230;: </Japanese>
+		<English>[ICON_BULLET]Cannot adopt:[SPACE]</English>
+		<French>[ICON_BULLET]Cannot adopt:[SPACE]</French>
+		<German>[ICON_BULLET]Cannot adopt:[SPACE]</German>
+		<Italian>[ICON_BULLET]Cannot adopt:[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Cannot adopt:[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#25505;&#29992;&#12391;&#12365;&#12394;&#12356;&#31038;&#20250;&#21046;&#24230;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_DISABLED_TECHS</Tag>
-		<English>[ICON_BULLET]Techs that do not exist (no research, trade or theft; the techs after them do not need them): </English>
-		<French>[ICON_BULLET]Techs that do not exist (no research, trade or theft; the techs after them do not need them): </French>
-		<German>[ICON_BULLET]Techs that do not exist (no research, trade or theft; the techs after them do not need them): </German>
-		<Italian>[ICON_BULLET]Techs that do not exist (no research, trade or theft; the techs after them do not need them): </Italian>
-		<Spanish>[ICON_BULLET]Techs that do not exist (no research, trade or theft; the techs after them do not need them): </Spanish>
-		<Japanese>[ICON_BULLET]&#23384;&#22312;&#12375;&#12394;&#12356;&#25216;&#34899;&#65288;&#30740;&#31350;&#12539;&#20132;&#25563;&#12539;&#31363;&#30423;&#12391;&#12365;&#12378;&#12289;&#24460;&#12398;&#25216;&#34899;&#12398;&#21069;&#25552;&#12395;&#12418;&#12394;&#12425;&#12394;&#12356;&#65289;: </Japanese>
+		<English>[ICON_BULLET]Techs that do not exist (no research, trade or theft; the techs after them do not need them):[SPACE]</English>
+		<French>[ICON_BULLET]Techs that do not exist (no research, trade or theft; the techs after them do not need them):[SPACE]</French>
+		<German>[ICON_BULLET]Techs that do not exist (no research, trade or theft; the techs after them do not need them):[SPACE]</German>
+		<Italian>[ICON_BULLET]Techs that do not exist (no research, trade or theft; the techs after them do not need them):[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Techs that do not exist (no research, trade or theft; the techs after them do not need them):[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#23384;&#22312;&#12375;&#12394;&#12356;&#25216;&#34899;&#65288;&#30740;&#31350;&#12539;&#20132;&#25563;&#12539;&#31363;&#30423;&#12391;&#12365;&#12378;&#12289;&#24460;&#12398;&#25216;&#34899;&#12398;&#21069;&#25552;&#12395;&#12418;&#12394;&#12425;&#12394;&#12356;&#65289;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_MAINTAIN_FEATURES</Tag>
-		<English>[ICON_BULLET]Improvements keep: </English>
-		<French>[ICON_BULLET]Improvements keep: </French>
-		<German>[ICON_BULLET]Improvements keep: </German>
-		<Italian>[ICON_BULLET]Improvements keep: </Italian>
-		<Spanish>[ICON_BULLET]Improvements keep: </Spanish>
-		<Japanese>[ICON_BULLET]&#26045;&#35373;&#12434;&#20316;&#12387;&#12390;&#12418;&#27531;&#12427;: </Japanese>
+		<English>[ICON_BULLET]Improvements keep:[SPACE]</English>
+		<French>[ICON_BULLET]Improvements keep:[SPACE]</French>
+		<German>[ICON_BULLET]Improvements keep:[SPACE]</German>
+		<Italian>[ICON_BULLET]Improvements keep:[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Improvements keep:[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#26045;&#35373;&#12434;&#20316;&#12387;&#12390;&#12418;&#27531;&#12427;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_FEATURE_ROUTES</Tag>
-		<English>[ICON_BULLET]Counts as %s1_Route in our territory (movement and trade network): </English>
-		<French>[ICON_BULLET]Counts as %s1_Route in our territory (movement and trade network): </French>
-		<German>[ICON_BULLET]Counts as %s1_Route in our territory (movement and trade network): </German>
-		<Italian>[ICON_BULLET]Counts as %s1_Route in our territory (movement and trade network): </Italian>
-		<Spanish>[ICON_BULLET]Counts as %s1_Route in our territory (movement and trade network): </Spanish>
-		<Japanese>[ICON_BULLET]&#33258;&#22269;&#12398;&#38936;&#22303;&#12391;%s1_Route&#12392;&#12375;&#12390;&#25201;&#12358;&#65288;&#31227;&#21205;&#12392;&#20132;&#26131;&#32178;&#65289;: </Japanese>
+		<English>[ICON_BULLET]Counts as %s1_Route in our territory (movement and trade network):[SPACE]</English>
+		<French>[ICON_BULLET]Counts as %s1_Route in our territory (movement and trade network):[SPACE]</French>
+		<German>[ICON_BULLET]Counts as %s1_Route in our territory (movement and trade network):[SPACE]</German>
+		<Italian>[ICON_BULLET]Counts as %s1_Route in our territory (movement and trade network):[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Counts as %s1_Route in our territory (movement and trade network):[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#33258;&#22269;&#12398;&#38936;&#22303;&#12391;%s1_Route&#12392;&#12375;&#12390;&#25201;&#12358;&#65288;&#31227;&#21205;&#12392;&#20132;&#26131;&#32178;&#65289;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_IGNORE_BUILDING_OBSOLESCENCE</Tag>
@@ -202,12 +202,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_NO_OBSOLETE_BUILDINGS</Tag>
-		<English>[ICON_BULLET]Never obsolete: </English>
-		<French>[ICON_BULLET]Never obsolete: </French>
-		<German>[ICON_BULLET]Never obsolete: </German>
-		<Italian>[ICON_BULLET]Never obsolete: </Italian>
-		<Spanish>[ICON_BULLET]Never obsolete: </Spanish>
-		<Japanese>[ICON_BULLET]&#38515;&#33104;&#21270;&#12375;&#12394;&#12356;: </Japanese>
+		<English>[ICON_BULLET]Never obsolete:[SPACE]</English>
+		<French>[ICON_BULLET]Never obsolete:[SPACE]</French>
+		<German>[ICON_BULLET]Never obsolete:[SPACE]</German>
+		<Italian>[ICON_BULLET]Never obsolete:[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Never obsolete:[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#38515;&#33104;&#21270;&#12375;&#12394;&#12356;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_CONDITIONAL_FREE_TRAIT</Tag>
@@ -229,11 +229,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONDITION_SEPARATOR</Tag>
-		<English>, </English>
-		<French>, </French>
-		<German>, </German>
-		<Italian>, </Italian>
-		<Spanish>, </Spanish>
+		<English>,[SPACE]</English>
+		<French>,[SPACE]</French>
+		<German>,[SPACE]</German>
+		<Italian>,[SPACE]</Italian>
+		<Spanish>,[SPACE]</Spanish>
 		<Japanese>&#12289;</Japanese>
 	</TEXT>
 	<TEXT>
@@ -580,12 +580,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_NO_OBSOLETE_BONUSES</Tag>
-		<English>[ICON_BULLET]Resources that never become obsolete: </English>
-		<French>[ICON_BULLET]Resources that never become obsolete: </French>
-		<German>[ICON_BULLET]Resources that never become obsolete: </German>
-		<Italian>[ICON_BULLET]Resources that never become obsolete: </Italian>
-		<Spanish>[ICON_BULLET]Resources that never become obsolete: </Spanish>
-		<Japanese>[ICON_BULLET]&#38515;&#33104;&#21270;&#12375;&#12394;&#12356;&#36039;&#28304;: </Japanese>
+		<English>[ICON_BULLET]Resources that never become obsolete:[SPACE]</English>
+		<French>[ICON_BULLET]Resources that never become obsolete:[SPACE]</French>
+		<German>[ICON_BULLET]Resources that never become obsolete:[SPACE]</German>
+		<Italian>[ICON_BULLET]Resources that never become obsolete:[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Resources that never become obsolete:[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#38515;&#33104;&#21270;&#12375;&#12394;&#12356;&#36039;&#28304;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_FREE_PROMOTION_NO_UNIT_COMBAT</Tag>
@@ -940,21 +940,21 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_NO_TECH_CIVICS</Tag>
-		<English>[ICON_BULLET]Can adopt without the technology: </English>
-		<French>[ICON_BULLET]Can adopt without the technology: </French>
-		<German>[ICON_BULLET]Can adopt without the technology: </German>
-		<Italian>[ICON_BULLET]Can adopt without the technology: </Italian>
-		<Spanish>[ICON_BULLET]Can adopt without the technology: </Spanish>
-		<Japanese>[ICON_BULLET]&#25216;&#34899;&#12394;&#12375;&#12391;&#25505;&#29992;&#12391;&#12365;&#12427;&#31038;&#20250;&#21046;&#24230;: </Japanese>
+		<English>[ICON_BULLET]Can adopt without the technology:[SPACE]</English>
+		<French>[ICON_BULLET]Can adopt without the technology:[SPACE]</French>
+		<German>[ICON_BULLET]Can adopt without the technology:[SPACE]</German>
+		<Italian>[ICON_BULLET]Can adopt without the technology:[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Can adopt without the technology:[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#25216;&#34899;&#12394;&#12375;&#12391;&#25505;&#29992;&#12391;&#12365;&#12427;&#31038;&#20250;&#21046;&#24230;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_NO_ANARCHY_CIVICS</Tag>
-		<English>[ICON_BULLET]Can change to without anarchy: </English>
-		<French>[ICON_BULLET]Can change to without anarchy: </French>
-		<German>[ICON_BULLET]Can change to without anarchy: </German>
-		<Italian>[ICON_BULLET]Can change to without anarchy: </Italian>
-		<Spanish>[ICON_BULLET]Can change to without anarchy: </Spanish>
-		<Japanese>[ICON_BULLET]&#28961;&#25919;&#24220;&#29366;&#24907;&#12395;&#12394;&#12425;&#12378;&#12395;&#22793;&#26356;&#12391;&#12365;&#12427;&#31038;&#20250;&#21046;&#24230;: </Japanese>
+		<English>[ICON_BULLET]Can change to without anarchy:[SPACE]</English>
+		<French>[ICON_BULLET]Can change to without anarchy:[SPACE]</French>
+		<German>[ICON_BULLET]Can change to without anarchy:[SPACE]</German>
+		<Italian>[ICON_BULLET]Can change to without anarchy:[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Can change to without anarchy:[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#28961;&#25919;&#24220;&#29366;&#24907;&#12395;&#12394;&#12425;&#12378;&#12395;&#22793;&#26356;&#12391;&#12365;&#12427;&#31038;&#20250;&#21046;&#24230;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_CIVIC_OPTION_EXTRA_SLOTS</Tag>
@@ -985,12 +985,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_CONQUEST_RELIGION_BUILDINGS</Tag>
-		<English>[ICON_BULLET]Conquered cities with the state religion get its (when they could build it): </English>
-		<French>[ICON_BULLET]Conquered cities with the state religion get its (when they could build it): </French>
-		<German>[ICON_BULLET]Conquered cities with the state religion get its (when they could build it): </German>
-		<Italian>[ICON_BULLET]Conquered cities with the state religion get its (when they could build it): </Italian>
-		<Spanish>[ICON_BULLET]Conquered cities with the state religion get its (when they could build it): </Spanish>
-		<Japanese>[ICON_BULLET]&#21344;&#38936;&#12375;&#12383;&#37117;&#24066;&#12395;&#22269;&#25945;&#12364;&#12354;&#12428;&#12400;&#12289;&#12381;&#12398;&#22269;&#25945;&#12398;&#24314;&#29289;&#12364;&#24314;&#12388;&#65288;&#24314;&#35373;&#12398;&#26465;&#20214;&#12434;&#28288;&#12383;&#12377;&#12392;&#12365;&#65289;: </Japanese>
+		<English>[ICON_BULLET]Conquered cities with the state religion get its (when they could build it):[SPACE]</English>
+		<French>[ICON_BULLET]Conquered cities with the state religion get its (when they could build it):[SPACE]</French>
+		<German>[ICON_BULLET]Conquered cities with the state religion get its (when they could build it):[SPACE]</German>
+		<Italian>[ICON_BULLET]Conquered cities with the state religion get its (when they could build it):[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Conquered cities with the state religion get its (when they could build it):[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#21344;&#38936;&#12375;&#12383;&#37117;&#24066;&#12395;&#22269;&#25945;&#12364;&#12354;&#12428;&#12400;&#12289;&#12381;&#12398;&#22269;&#25945;&#12398;&#24314;&#29289;&#12364;&#24314;&#12388;&#65288;&#24314;&#35373;&#12398;&#26465;&#20214;&#12434;&#28288;&#12383;&#12377;&#12392;&#12365;&#65289;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_MAX_NATIONAL_WONDERS</Tag>
@@ -1723,30 +1723,30 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_LOCKED_IMPROVEMENTS</Tag>
-		<English>[ICON_BULLET]Cannot replace or pillage your own: </English>
-		<French>[ICON_BULLET]Cannot replace or pillage your own: </French>
-		<German>[ICON_BULLET]Cannot replace or pillage your own: </German>
-		<Italian>[ICON_BULLET]Cannot replace or pillage your own: </Italian>
-		<Spanish>[ICON_BULLET]Cannot replace or pillage your own: </Spanish>
-		<Japanese>[ICON_BULLET]&#12411;&#12363;&#12398;&#26045;&#35373;&#12395;&#22793;&#12360;&#12425;&#12428;&#12378;&#12289;&#33258;&#20998;&#12391;&#30053;&#22890;&#12418;&#12391;&#12365;&#12394;&#12356;&#26045;&#35373;: </Japanese>
+		<English>[ICON_BULLET]Cannot replace or pillage your own:[SPACE]</English>
+		<French>[ICON_BULLET]Cannot replace or pillage your own:[SPACE]</French>
+		<German>[ICON_BULLET]Cannot replace or pillage your own:[SPACE]</German>
+		<Italian>[ICON_BULLET]Cannot replace or pillage your own:[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Cannot replace or pillage your own:[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#12411;&#12363;&#12398;&#26045;&#35373;&#12395;&#22793;&#12360;&#12425;&#12428;&#12378;&#12289;&#33258;&#20998;&#12391;&#30053;&#22890;&#12418;&#12391;&#12365;&#12394;&#12356;&#26045;&#35373;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_REVEAL_BONUSES</Tag>
-		<English>[ICON_BULLET]Reveals without the technology: </English>
-		<French>[ICON_BULLET]Reveals without the technology: </French>
-		<German>[ICON_BULLET]Reveals without the technology: </German>
-		<Italian>[ICON_BULLET]Reveals without the technology: </Italian>
-		<Spanish>[ICON_BULLET]Reveals without the technology: </Spanish>
-		<Japanese>[ICON_BULLET]&#25216;&#34899;&#12394;&#12375;&#12391;&#35211;&#12360;&#12427;&#36039;&#28304;: </Japanese>
+		<English>[ICON_BULLET]Reveals without the technology:[SPACE]</English>
+		<French>[ICON_BULLET]Reveals without the technology:[SPACE]</French>
+		<German>[ICON_BULLET]Reveals without the technology:[SPACE]</German>
+		<Italian>[ICON_BULLET]Reveals without the technology:[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Reveals without the technology:[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#25216;&#34899;&#12394;&#12375;&#12391;&#35211;&#12360;&#12427;&#36039;&#28304;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_NO_TECH_PROCESSES</Tag>
-		<English>[ICON_BULLET]Can build without the technology: </English>
-		<French>[ICON_BULLET]Can build without the technology: </French>
-		<German>[ICON_BULLET]Can build without the technology: </German>
-		<Italian>[ICON_BULLET]Can build without the technology: </Italian>
-		<Spanish>[ICON_BULLET]Can build without the technology: </Spanish>
-		<Japanese>[ICON_BULLET]&#25216;&#34899;&#12394;&#12375;&#12391;&#36984;&#12409;&#12427;&#29983;&#29987;: </Japanese>
+		<English>[ICON_BULLET]Can build without the technology:[SPACE]</English>
+		<French>[ICON_BULLET]Can build without the technology:[SPACE]</French>
+		<German>[ICON_BULLET]Can build without the technology:[SPACE]</German>
+		<Italian>[ICON_BULLET]Can build without the technology:[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Can build without the technology:[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#25216;&#34899;&#12394;&#12375;&#12391;&#36984;&#12409;&#12427;&#29983;&#29987;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_NO_CONSCRIPT_EXPERIENCE_PENALTY</Tag>
@@ -1804,12 +1804,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_FREE_TECHS</Tag>
-		<English>[ICON_BULLET]Starts the game with: </English>
-		<French>[ICON_BULLET]Starts the game with: </French>
-		<German>[ICON_BULLET]Starts the game with: </German>
-		<Italian>[ICON_BULLET]Starts the game with: </Italian>
-		<Spanish>[ICON_BULLET]Starts the game with: </Spanish>
-		<Japanese>[ICON_BULLET]&#12466;&#12540;&#12512;&#38283;&#22987;&#26178;&#12395;&#24471;&#12427;&#25216;&#34899;: </Japanese>
+		<English>[ICON_BULLET]Starts the game with:[SPACE]</English>
+		<French>[ICON_BULLET]Starts the game with:[SPACE]</French>
+		<German>[ICON_BULLET]Starts the game with:[SPACE]</German>
+		<Italian>[ICON_BULLET]Starts the game with:[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Starts the game with:[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#12466;&#12540;&#12512;&#38283;&#22987;&#26178;&#12395;&#24471;&#12427;&#25216;&#34899;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_HEALTH_PER_RELIGION</Tag>
@@ -1876,12 +1876,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_BUILDING_COSTS</Tag>
-		<English>[ICON_BULLET]Can construct for %d1[ICON_PRODUCTION]: </English>
-		<French>[ICON_BULLET]Can construct for %d1[ICON_PRODUCTION]: </French>
-		<German>[ICON_BULLET]Can construct for %d1[ICON_PRODUCTION]: </German>
-		<Italian>[ICON_BULLET]Can construct for %d1[ICON_PRODUCTION]: </Italian>
-		<Spanish>[ICON_BULLET]Can construct for %d1[ICON_PRODUCTION]: </Spanish>
-		<Japanese>[ICON_BULLET]&#29983;&#29987;&#21147; %d1[ICON_PRODUCTION] &#12391;&#24314;&#35373;&#12391;&#12365;&#12427;: </Japanese>
+		<English>[ICON_BULLET]Can construct for %d1[ICON_PRODUCTION]:[SPACE]</English>
+		<French>[ICON_BULLET]Can construct for %d1[ICON_PRODUCTION]:[SPACE]</French>
+		<German>[ICON_BULLET]Can construct for %d1[ICON_PRODUCTION]:[SPACE]</German>
+		<Italian>[ICON_BULLET]Can construct for %d1[ICON_PRODUCTION]:[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Can construct for %d1[ICON_PRODUCTION]:[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#29983;&#29987;&#21147; %d1[ICON_PRODUCTION] &#12391;&#24314;&#35373;&#12391;&#12365;&#12427;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_TRAIT_COST</Tag>
@@ -2173,12 +2173,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TERRAIN_TRADE</Tag>
-		<English>[ICON_BULLET]Connects the trade network: </English>
-		<French>[ICON_BULLET]Connects the trade network: </French>
-		<German>[ICON_BULLET]Connects the trade network: </German>
-		<Italian>[ICON_BULLET]Connects the trade network: </Italian>
-		<Spanish>[ICON_BULLET]Connects the trade network: </Spanish>
-		<Japanese>[ICON_BULLET]&#20132;&#26131;&#32178;&#12434;&#12388;&#12394;&#12368;&#22320;&#24418;: </Japanese>
+		<English>[ICON_BULLET]Connects the trade network:[SPACE]</English>
+		<French>[ICON_BULLET]Connects the trade network:[SPACE]</French>
+		<German>[ICON_BULLET]Connects the trade network:[SPACE]</German>
+		<Italian>[ICON_BULLET]Connects the trade network:[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Connects the trade network:[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#20132;&#26131;&#32178;&#12434;&#12388;&#12394;&#12368;&#22320;&#24418;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TURNS_LEFT</Tag>
@@ -3379,30 +3379,30 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_ENABLED_ESPIONAGE_MISSIONS</Tag>
-		<English>[ICON_BULLET]Espionage missions: </English>
-		<French>[ICON_BULLET]Espionage missions: </French>
-		<German>[ICON_BULLET]Espionage missions: </German>
-		<Italian>[ICON_BULLET]Espionage missions: </Italian>
-		<Spanish>[ICON_BULLET]Espionage missions: </Spanish>
-		<Japanese>[ICON_BULLET]&#20351;&#12360;&#12427;&#35548;&#22577;&#20219;&#21209;: </Japanese>
+		<English>[ICON_BULLET]Espionage missions:[SPACE]</English>
+		<French>[ICON_BULLET]Espionage missions:[SPACE]</French>
+		<German>[ICON_BULLET]Espionage missions:[SPACE]</German>
+		<Italian>[ICON_BULLET]Espionage missions:[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Espionage missions:[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#20351;&#12360;&#12427;&#35548;&#22577;&#20219;&#21209;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_DISABLED_ESPIONAGE_MISSIONS</Tag>
-		<English>[ICON_BULLET]Cannot do the espionage missions: </English>
-		<French>[ICON_BULLET]Cannot do the espionage missions: </French>
-		<German>[ICON_BULLET]Cannot do the espionage missions: </German>
-		<Italian>[ICON_BULLET]Cannot do the espionage missions: </Italian>
-		<Spanish>[ICON_BULLET]Cannot do the espionage missions: </Spanish>
-		<Japanese>[ICON_BULLET]&#20351;&#12360;&#12394;&#12356;&#35548;&#22577;&#20219;&#21209;: </Japanese>
+		<English>[ICON_BULLET]Cannot do the espionage missions:[SPACE]</English>
+		<French>[ICON_BULLET]Cannot do the espionage missions:[SPACE]</French>
+		<German>[ICON_BULLET]Cannot do the espionage missions:[SPACE]</German>
+		<Italian>[ICON_BULLET]Cannot do the espionage missions:[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Cannot do the espionage missions:[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#20351;&#12360;&#12394;&#12356;&#35548;&#22577;&#20219;&#21209;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_UNIQUE_PROCESSES</Tag>
-		<English>[ICON_BULLET]Unique process: </English>
-		<French>[ICON_BULLET]Unique process: </French>
-		<German>[ICON_BULLET]Unique process: </German>
-		<Italian>[ICON_BULLET]Unique process: </Italian>
-		<Spanish>[ICON_BULLET]Unique process: </Spanish>
-		<Japanese>[ICON_BULLET]&#22266;&#26377;&#12398;&#29983;&#29987;: </Japanese>
+		<English>[ICON_BULLET]Unique process:[SPACE]</English>
+		<French>[ICON_BULLET]Unique process:[SPACE]</French>
+		<German>[ICON_BULLET]Unique process:[SPACE]</German>
+		<Italian>[ICON_BULLET]Unique process:[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Unique process:[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#22266;&#26377;&#12398;&#29983;&#29987;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_MISSION_SMUGGLES</Tag>
@@ -3550,12 +3550,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_UNSETTLE_SPECIALISTS</Tag>
-		<English>[ICON_BULLET]Settled great people that can become units again (click them on the city screen): </English>
-		<French>[ICON_BULLET]Settled great people that can become units again (click them on the city screen): </French>
-		<German>[ICON_BULLET]Settled great people that can become units again (click them on the city screen): </German>
-		<Italian>[ICON_BULLET]Settled great people that can become units again (click them on the city screen): </Italian>
-		<Spanish>[ICON_BULLET]Settled great people that can become units again (click them on the city screen): </Spanish>
-		<Japanese>[ICON_BULLET]&#12518;&#12491;&#12483;&#12488;&#12395;&#25147;&#12379;&#12427;&#23450;&#20303;&#20553;&#20154;&#65288;&#37117;&#24066;&#30011;&#38754;&#12391;&#12463;&#12522;&#12483;&#12463;&#65289;: </Japanese>
+		<English>[ICON_BULLET]Settled great people that can become units again (click them on the city screen):[SPACE]</English>
+		<French>[ICON_BULLET]Settled great people that can become units again (click them on the city screen):[SPACE]</French>
+		<German>[ICON_BULLET]Settled great people that can become units again (click them on the city screen):[SPACE]</German>
+		<Italian>[ICON_BULLET]Settled great people that can become units again (click them on the city screen):[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Settled great people that can become units again (click them on the city screen):[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#12518;&#12491;&#12483;&#12488;&#12395;&#25147;&#12379;&#12427;&#23450;&#20303;&#20553;&#20154;&#65288;&#37117;&#24066;&#30011;&#38754;&#12391;&#12463;&#12522;&#12483;&#12463;&#65289;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_STACK_PROMOTION</Tag>
@@ -3820,12 +3820,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TERRITORY_ROUTES</Tag>
-		<English>[ICON_BULLET]Builds %s1 on the plots that become yours: </English>
-		<French>[ICON_BULLET]Builds %s1 on the plots that become yours: </French>
-		<German>[ICON_BULLET]Builds %s1 on the plots that become yours: </German>
-		<Italian>[ICON_BULLET]Builds %s1 on the plots that become yours: </Italian>
-		<Spanish>[ICON_BULLET]Builds %s1 on the plots that become yours: </Spanish>
-		<Japanese>[ICON_BULLET]&#38936;&#22303;&#12395;&#12394;&#12387;&#12383;&#12479;&#12452;&#12523;&#12395;%s1&#12434;&#25975;&#12367;: </Japanese>
+		<English>[ICON_BULLET]Builds %s1 on the plots that become yours:[SPACE]</English>
+		<French>[ICON_BULLET]Builds %s1 on the plots that become yours:[SPACE]</French>
+		<German>[ICON_BULLET]Builds %s1 on the plots that become yours:[SPACE]</German>
+		<Italian>[ICON_BULLET]Builds %s1 on the plots that become yours:[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Builds %s1 on the plots that become yours:[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#38936;&#22303;&#12395;&#12394;&#12387;&#12383;&#12479;&#12452;&#12523;&#12395;%s1&#12434;&#25975;&#12367;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_COMMERCE_PERCENT_PER_RELIGION</Tag>
@@ -4045,11 +4045,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_AIRLIFT_SEPARATOR</Tag>
-		<English>, </English>
-		<French>, </French>
-		<German>, </German>
-		<Italian>, </Italian>
-		<Spanish>, </Spanish>
+		<English>,[SPACE]</English>
+		<French>,[SPACE]</French>
+		<German>,[SPACE]</German>
+		<Italian>,[SPACE]</Italian>
+		<Spanish>,[SPACE]</Spanish>
 		<Japanese>&#12289;</Japanese>
 	</TEXT>
 	<TEXT>
@@ -4090,12 +4090,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_DISABLED_BUILDS</Tag>
-		<English>[ICON_BULLET]Cannot build: </English>
-		<French>[ICON_BULLET]Cannot build: </French>
-		<German>[ICON_BULLET]Cannot build: </German>
-		<Italian>[ICON_BULLET]Cannot build: </Italian>
-		<Spanish>[ICON_BULLET]Cannot build: </Spanish>
-		<Japanese>[ICON_BULLET]&#20316;&#12428;&#12394;&#12356;&#26045;&#35373;: </Japanese>
+		<English>[ICON_BULLET]Cannot build:[SPACE]</English>
+		<French>[ICON_BULLET]Cannot build:[SPACE]</French>
+		<German>[ICON_BULLET]Cannot build:[SPACE]</German>
+		<Italian>[ICON_BULLET]Cannot build:[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Cannot build:[SPACE]</Spanish>
+		<Japanese>[ICON_BULLET]&#20316;&#12428;&#12394;&#12356;&#26045;&#35373;:[SPACE]</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_LAUNCH_DELAY</Tag>

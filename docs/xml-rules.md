@@ -37,6 +37,8 @@ CLAUDE.md の「XML」の補足。Info の読み込み順に関わるタグを�
   - `civ-design` ブランチ: `CIV4GameText_TraitWorkshop_Civs.xml`
 - 商業・産出のアイコン（`GC.getCommerceInfo(e).getChar()` など）を引数で渡すときは `%F2` と書く（`%c2` ではアイコンが「?」になる。BtS の「建造物により%F2%D1」と同じ）
 - 志向の `Help` は志向の名前のすぐ後ろに付く（DLL の自動の行より前）。自動の行（`appendTraitLine` が `改行 + 空白 2 つ` を付ける）と同じ形にするため、各行を `[NEWLINE][SPACE][SPACE][ICON_BULLET]` で始める。その下の補足は `[NEWLINE][SPACE][SPACE][SPACE][SPACE][ICON_BULLET]`。ペディアは `Screens\CvPediaTextWrap.py` が折り返した部分を `•` の後ろにそろえるが、そろうのは `•` で始まる行だけ（2026-12-03）
+- テキストの末尾の空白は、ゲームが XML を読むときに落ちる。後ろに名前の一覧などを続けるテキストは、BtS と同じく `[SPACE]` で終える（`[ICON_BULLET]使える諜報任務:[SPACE]`。区切りの `,[SPACE]` も）。2026-12-29 に 31 個のキーを直した
+- 日本語の長い文（`_PEDIA`・`_STRATEGY`）では、数字・英字の前後に半角の空白を入れない（`1500年2月24日`）。ゲームは半角の空白のある所で行を折り返すので、数字の手前や後ろで行が早く終わってしまう。1 行の表示や、志向の説明（`CvPediaTextWrap.py` が折り返す）の空白はそのままでよい
 - テキストの中で同じ引数を 2 回使わない（`%s1_Feature … %s1_Feature`）。ゲームは片方しか置き換えず、もう片方が `%s1_Feature` のまま出る。2 回目はコードから同じ値を別の番号（`%s3`）で渡す
 - 日本語版の用語: Trait は「〜志向」（例: `TRAIT_INDUSTRIOUS` = 勤労志向）。ペディアの見出し `TXT_KEY_PEDIA_TRAITS` は「特性」
 
