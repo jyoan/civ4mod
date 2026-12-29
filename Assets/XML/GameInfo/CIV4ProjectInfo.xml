@@ -1416,8 +1416,8 @@
 						<Message>NONE</Message>
 					</Do>
 				</Action>
-				<!-- for the AI: the project has a value only during a war -->
 				<Action>
+					<!-- for the AI: the project has a value only during a war -->
 					<When>OnBuilt</When>
 					<If>
 						<bAtWar>1</bAtWar>

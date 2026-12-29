@@ -6797,10 +6797,10 @@
 							<bFreePromotion>1</bFreePromotion>
 						</FreePromotion>
 					</FreePromotions>
+					<!-- axemen: the Greek phalanx (added by Trait Workshop) -->
 					<FreePromotionUnitClasses>
 						<UnitClassType>UNITCLASS_SPEARMAN</UnitClassType>
 						<UnitClassType>UNITCLASS_PIKEMAN</UnitClassType>
-						<!-- axemen: the Greek phalanx (added by Trait Workshop) -->
 						<UnitClassType>UNITCLASS_AXEMAN</UnitClassType>
 					</FreePromotionUnitClasses>
 				</FreePromotionSet>

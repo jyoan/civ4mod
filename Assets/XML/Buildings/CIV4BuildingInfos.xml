@@ -11219,8 +11219,8 @@
 			<TechTypes/>
 			<Bonus>NONE</Bonus>
 			<PrereqBonuses/>
+			<!-- (added by Trait Workshop) William III -->
 			<ProductionTraits>
-				<!-- (added by Trait Workshop) William III -->
 				<ProductionTrait>
 					<ProductionTraitType>TRAIT_BANK_OF_ENGLAND</ProductionTraitType>
 					<iProductionTrait>100</iProductionTrait>
@@ -11389,8 +11389,8 @@
 			<TechTypes/>
 			<Bonus>NONE</Bonus>
 			<PrereqBonuses/>
+			<!-- (added by Trait Workshop) William III -->
 			<ProductionTraits>
-				<!-- (added by Trait Workshop) William III -->
 				<ProductionTrait>
 					<ProductionTraitType>TRAIT_BANK_OF_ENGLAND</ProductionTraitType>
 					<iProductionTrait>100</iProductionTrait>
