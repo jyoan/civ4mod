@@ -15,6 +15,9 @@
 #   - Do/Python and If/PyCondition, as the hook of the event
 #   - the tables themselves: the events against the names of the Python hooks, and the elements of Actions in the Schemas (they are
 #     written by tools\make_actions_schema.py from tools\actions_schema.xml)
+# Values that the game accepts without a word, but that do not do what they look like:
+#   - a comment before an entry of a list of an info, with which the game does not read the last entry
+#   - iCombatLimit 0 of a unit with a strength (as in a copy of the worker), with which it never attacks
 # The names in quotes ('TECH_X') are checked by check_refs.ps1. The game looks for the first two kinds itself when a game starts
 # (CvHookErrors.py). The names an expression can use are read from HOOK_ARGUMENTS of CvTraitInterface.py, UNIT_HOOK_ARGUMENTS and
 # INFO_HOOK_ARGUMENTS of CvHookInterface.py and INFO_HOOKS of CvHookErrors.py, so a new hook needs no change here.
@@ -29,6 +32,7 @@ import os
 import re
 import sys
 import xml.etree.ElementTree as ElementTree
+import xml.parsers.expat
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -140,6 +144,54 @@ def class_methods():
 		if found:
 			methods[name] = found
 	return methods
+
+
+def comments_in_lists(path):
+	"""The comments before an entry of a list in an info: (line, type of the info, tag of the list). The functions of BtS that read a list
+	(SetVariableListTagPair and others) count its entries, and take the comment for the first one: they never come to the last entry"""
+	found = []
+	nodes = []		# from the root to where the parser is: tag, type of its info, tags of its children, lines of the comments, how many of them are before a child
+	parser = xml.parsers.expat.ParserCreate()
+
+	def start(tag, attributes):
+		item = None if not nodes else [''] if tag.endswith('Info') else nodes[-1][1]
+		if nodes:
+			nodes[-1][2].append(tag)
+			nodes[-1][4] = len(nodes[-1][3])
+		nodes.append([tag, item, [], [], 0])
+
+	def text(data):
+		if len(nodes) > 1 and nodes[-1][0] == 'Type' and nodes[-2][0].endswith('Info'):
+			nodes[-1][1][0] += data.strip()
+
+	def comment(data):
+		if nodes:
+			nodes[-1][3].append(parser.CurrentLineNumber)
+
+	def end(tag):
+		tag, item, children, lines, before = nodes.pop()
+		if nodes and item is not None and nodes[-1][1] is item and len(set(children)) == 1:
+			found.extend((line, item[0], tag) for line in lines[:before])
+
+	parser.StartElementHandler = start
+	parser.EndElementHandler = end
+	parser.CharacterDataHandler = text
+	parser.CommentHandler = comment
+	with open(path, 'rb') as f:
+		parser.ParseFile(f)
+	return sorted(found)
+
+
+def units_that_never_attack(path):
+	"""The units with a strength, but with iCombatLimit 0 and without bOnlyDefensive: (line, type). CvUnit::canAttack compares the damage of the
+	defender with that limit"""
+	found = []
+	text = read(path)
+	for m in re.finditer(r'<UnitInfo>.*?</UnitInfo>', text, re.S):
+		values = dict(re.findall(r'<(Type|iCombat|iCombatLimit|bOnlyDefensive)>([^<]*)</', m.group()))
+		if int(values.get('iCombat', 0)) > 0 and int(values.get('iCombatLimit', 0)) == 0 and values.get('bOnlyDefensive', '0') != '1':
+			found.append((text.count('\n', 0, m.start()) + 1, values['Type']))
+	return found
 
 
 def nearest(name, names):
@@ -416,6 +468,19 @@ def main():
 					errors += 1
 					line = text.count('\n', 0, item.start(1) + m.start()) + 1
 					print('Assets\\XML\\%s line %d: error: %s, %s: %s' % (file, line, item_type.group(1) if item_type else '?', m.group(1), problem))
+	for path in sorted(glob.glob(os.path.join(assets, 'XML', '*', '*.xml'))):
+		if os.path.basename(os.path.dirname(path)) == 'Text' or 'Schema' in os.path.basename(path):
+			continue
+		for line, item_type, tag in comments_in_lists(path):
+			errors += 1
+			print('Assets\\XML\\%s line %d: error: %s, %s: a comment before an entry of the list, so the game does not read the last entry '
+				'(put the comment before <%s>)' % (os.path.relpath(path, os.path.join(assets, 'XML')), line, item_type or '?', tag, tag))
+	units = os.path.join(assets, 'XML', 'Units', 'CIV4UnitInfos.xml')
+	if os.path.isfile(units):
+		for line, item_type in units_that_never_attack(units):
+			errors += 1
+			print('Assets\\XML\\Units\\CIV4UnitInfos.xml line %d: error: %s: the unit has a strength, but with iCombatLimit 0 it never attacks (100, or '
+				'bOnlyDefensive 1)' % (line, item_type))
 	print('check_hooks: %d Python expressions and %d Actions of the XML: %d errors' % (count, action_count, errors))
 	return 1 if errors else 0
 

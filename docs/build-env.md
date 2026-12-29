@@ -55,6 +55,9 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
 - `ModNetMessage` の番号（`iData1`）の重複（2026-12-28）: DLL の `MOD_NET_MESSAGE_*` と Python の同名の定数は 1 つの番号の並びを共有し、DLL が先に受け取るので、重なると Python のポップアップの答えが DLL に取られる。Python の `sendModNetMessage` の第 1 引数が `MOD_NET_MESSAGE_` で始まる定数でないものもエラーにする
 - Python と XML の `Py...` の式の中の引用符で囲んだ名前（コメント行を除く）
 - XML の Python の式（2026-12-20。`tools\check_hooks.py` を呼ぶ。手で実行するなら `python -I tools\check_hooks.py`）: 文法の誤り、Python 2.4 にない書き方（`a if c else b` など）、無い名前（近い名前の候補を出す）、共通関数の引数の数、`pPlayer`・`pCity`・`pUnit`・`pPlot` の無いメソッド（`Cy*Interface*.cpp` の `.def` と照合）。使える引数は `CvTraitInterface.py` の `HOOK_ARGUMENTS`、`CvHookInterface.py` の `UNIT_HOOK_ARGUMENTS` と `INFO_HOOK_ARGUMENTS`、`CvHookErrors.py` の `INFO_HOOKS` から読む
+- ゲームが何も言わずに受け取るが、見た目どおりに効かない値（2026-12-29。同じ `tools\check_hooks.py`）:
+  - リストの項目の前のコメント（`<ProductionTraits>` のすぐ下など）。BtS の読み込みがコメントを 1 つ目と数え、最後の項目を読まない。コメントはリストの要素の前に書く
+  - 戦闘力のあるユニットの `iCombatLimit` 0（労働者から複製したときの値）。`CvUnit::canAttack` が必ず断るので、一度も攻撃できない。100 にするか、`bOnlyDefensive` を 1 にする
   - Python 3 が要る。`build.bat` は PATH を絞るので、レジストリ（`Software\Python\PythonCore`）で探す。無ければ「not checked」と出して、ほかの検査は続ける
 - ソースの形式（ASCII のみ・CRLF）
 
@@ -107,16 +110,18 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
 
 ## ゲーム内の自動テスト（2026-12-29）
 
-`powershell -ExecutionPolicy Bypass -File tools\run_autotest.ps1 [-AiTurns 30] [-Seconds 900] [-Cases 名前,名前] [-Seed 1] [-Close]`
+`powershell -ExecutionPolicy Bypass -File tools\run_autotest.ps1 [-AiTurns 30] [-Seconds 900] [-Cases 名前,名前] [-Seed 1] [-Scenario 名前] [-Close]`
 
 - 検証用の Mod `Mods\Trait_Workshop_AutoTest` を作り（`tools\make_autotest_mod.py`。`Assets\` の複製に、`tools\autotest\` の Python・専用の `.ini`・シナリオを足したもの。項目の値を偶然で変えるので、`TRAIT_TEST_AI` から 2 つ外してある: 最初のターンに得るランダムな志向（`TraitGain/RandomBasic`）と、都市を動かすプロジェクト（`PROJECT_TEST_RELOCATE_*`。AI のマンサが首都を動かす）。配布物には入らない）、XML キャッシュを消して起動し、メニューの「今すぐプレイ！」を押す。`-Cases` がなければ全項目と、最後に AI だけのゲームを流し、合否を表示する。DLL を変えたあとは先に `build.bat`
-- `-Close` がなければ、終わったあとのゲームは起動したまま、次の要求を待つ。項目（`CvAutoTestCases.py`）と進行役（`CvAutoTest.py`）は要求のたびにリポジトリから読み直すので、起動し直さずに直してやり直せる（DLL・XML・`Assets\Python` の変更には起動し直しが要る）:
+- 項目のファイルは 2 つ。`CvAutoTestCases.py` は仕組みを検証用データで、`CvAutoTestCivs.py`（`civ-design` だけにある）は実在の文明・指導者の能力を確かめる（`-Cases CIVS` でその分だけ）。Mod は、実行したフォルダの `Assets\` で作るので、実在の文明は `civ-design` のフォルダから流す
+- `-Close` がなければ、終わったあとのゲームは起動したまま、次の要求を待つ。項目（`CvAutoTestCases.py`・`CvAutoTestCivs.py`）と進行役（`CvAutoTest.py`）は要求のたびにリポジトリから読み直すので、起動し直さずに直してやり直せる（DLL・XML・`Assets\Python` の変更には起動し直しが要る）:
   - `-Cases 名前,名前`: その項目だけ（`-Cases all` で全部）。`-AiTurns 30` も付けると、そのあとに AI だけのゲームを 30 ターン流す
   - `-CodeFile x.py`: ゲームの中で Python を実行する。`show(値, ...)` でログに書き、`run(関数)` でその場の項目を、`runAI(ターン数)` で AI だけのゲームを実行する
 - 終了コード: `0` = すべて合格、`1` = 不合格・誤り・時間切れ、`2` = テスト用でない Civ4 が起動中（何もしない。テスト用かどうかは、起動のコマンドラインの Mod 名で見分ける）
 - `-Close`: 結果のあとにゲームを閉じ、ユーザーのセーブを戻す。開いたままのテスト用のゲームを閉じるだけなら `-NoStart -Close`。閉じるのは、このスクリプトが起動した Civ4 だけ（起動したときのプロセスの番号と開始時刻を `Logs\AutoTest_game.txt` に控え、閉じる前に照合する）。ほかの Civ4 は閉じない
 - 項目の前ごとに、クイックロードで最初の状態に戻る（約 2.5 秒）。1 ターンは約 1.5 秒
 - 最初の状態に戻るたびに、乱数の種を同じ値（1）にするので、不合格はもう一度流しても出る。`-Seed 2`・`-Seed 3` などで別の乱数にできる。**項目を足したり直したりしたら、別の種でも流す**（AI の動きしだいで、たまたま合格していることがある）
+- `-Scenario ROUND` などで、シナリオの始まりを変える（項目のファイルの `SCENARIOS` にある、シナリオのファイルの書き換え。`ROUND` は地図の端がつながり、`ZIUSUDRA` はそのうえマンサの代わりにジウスドラがいる）。ゲームを起動し直し、そのために作った項目だけを流す: `-Scenario ROUND -Cases worldEdges -Close`。ふだんの一覧（`all`・`CIVS`）には入らない
 - ゲームが残すオートセーブは最新の数件だけで、テストはクイックセーブも使うので、起動前にユーザーのものを `Saves\single\auto_before_autotest`・`quick_before_autotest` に控える。ゲームを閉じたあとに `-NoStart` を付けて実行すると、テストのセーブを消して控えを戻し、最後の実行の結果をもう一度表示する（次に起動するときにも戻す）
 - 結果は `Logs\AutoTest.log`（項目ごとの `ok`・`FAIL`・`RESULT`。最後の行が `END` でなければ、強制終了したか、何かを待っている）と、`Logs\AutoTest_ai.csv`（AI だけのゲームの、ターンとプレイヤーごとの値）
 - 確かめられるのは数値と動き。説明文や画面の表示は見ない
@@ -129,8 +134,13 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
 - `yield N` で N ターン進め、`yield 0` で画面の次の更新まで待ち、`yield RELOAD` でセーブしてロードし、`yield RESTART` でテストの最初の状態に戻る（志向のあり・なしを同じ状態から比べるとき）。**`yield` が 1 つもない関数は項目にならない**ので、最後に `yield 0` を書く
 - **ロードの前に取った都市・ユニット・プレイヤーは、ロードのあとに使えない**（強制終了することもある）。取り直す
 - シナリオは `Claude_Test_V3` だけ（人間 0・インド 1・マンサ 2。すべて出会い済み。水なし。海は `makeSea` で作る）。別の文明は `CyGame().addPlayer(番号, 指導者, 文明)` で足せる（ゲームには残らない）
+- `addPlayer` で足した文明は蛮族と平和なまま（ゲームの中で参加する文明は、すぐ属国か宗主国になり、その取引で戦争も引き継ぐ）。実在の指導者は `join(指導者, 文明, x, y)` で足す（蛮族との戦争・文明の技術・都市・全員との出会い付き）。能力は、`changeLeader` で同じ文明の別の指導者に替えるか、別の文明と比べて確かめる
 - 人間の都市の占領や、人間の `found` はポップアップを出すので、AI のプレイヤーで試す
 - 戦争をしてターンを進める項目と、AI に何ターンも任せる項目では、始めに `noOtherWars()` を呼ぶ。戦争を始めた AI は、最初の数ターンにほかの AI へ技術などを渡して参戦させることが多く（別の乱数で 16 回試して 12 回）、参戦のあった回だけ不合格になる。呼んだあとも `declareWar`・`makePeace` は使えるが、`canDeclareWar` は False になる（宣戦できるかを確かめる組は、引数で除く）
+- 都市に何かを完成させるときは、その前提技術も与える（`pushOrder` は強制で入れられるが、作れないものは次のターンに取り消される）。世界遺産は、`setNumRealBuilding` で一度置くと、消しても二度と作れない
+- 相手の領土に `setXY` で置いた軍は、講和すると領外へ戻される。もう一度戦争にするなら置き直す
+- `maxCombatStr(pPlot, pAttacker)` の攻撃側の補正（森への攻撃など）は、`pPlot` ではなく防御側が立っているタイルで決まる。先に `setXY` で置く。人間の文明は攻撃志向で、ユニットは戦闘 I を最初から持つ。兵士は都市と砦（`bActsAsCity`）で +25% になる
+- `signOpenBorders` は、どちらかが筆記を持たないと何もしない。AI の船は、それを造れる港町がないと別の役割に変わる
 - 人間の番に AI のユニットへ `pushMission` を出しても、予約されるだけで実行されない。戦闘は人間のユニットから攻撃し、AI からの勝ち目は `getCombatOdds(攻撃側, 防御側)`（千分率）で見る
 - ポップアップが開いていると、ゲームはセーブもロードもしない。テストの間、ゲームのポップアップは止め、Mod の Python が開くものはログに書く。残ったものは、進行役がログに `PRESS` と書き、`run_autotest.ps1` がゲームのウィンドウにだけクリックを送って閉じる（マウスは動かない）
 

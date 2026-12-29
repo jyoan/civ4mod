@@ -5,13 +5,14 @@
 #   python -I tools\make_autotest_mod.py [--ai-turns N] [--ai-seconds N]    make <BtS>\Mods\Trait_Workshop_AutoTest
 #                                              [--cases a,b] [--no-saves]  only these cases, without the quick saves between them
 #                                              [--seed N]                  other random numbers (1 without it)
+#                                              [--scenario NAME]           another start: SCENARIOS in a file with the cases
 #   python -I tools\make_autotest_mod.py --check                            only check the Python of tools\autotest\ (nothing is installed)
 #   python -I tools\make_autotest_mod.py --remove                           delete the mod again
 #   powershell -ExecutionPolicy Bypass -File tools\launch.ps1 -Mod Trait_Workshop_AutoTest
 #
 # The mod is a copy of Assets\ with the test data (build.bat first when the DLL has changed) and
-#   - the Python of tools\autotest\: the runner (CvAutoTest.py) and the entry point of the events. The cases (CvAutoTestCases.py) are
-#     read from the repository while the game runs
+#   - the Python of tools\autotest\: the runner (CvAutoTest.py) and the entry point of the events. The cases (CvAutoTestCases.py, and
+#     CvAutoTestCivs.py in the branch with the real civilizations) are read from the repository while the game runs
 #   - TRAIT_TEST_AI without two things that change the values of the cases by chance: a random basic trait in the first turn
 #     (TraitGain/RandomBasic), and the projects that move a city, with which the AI Mansa takes its capital away from the sea
 #   - the scenario with its ModPath changed to this mod
@@ -43,8 +44,10 @@ LOGS = os.path.join(USER, 'Logs')
 PYTHON = {
 	'CvAutoTest.py': 'CvAutoTest.py',
 	'CvAutoTestCases.py': None,
+	'CvAutoTestCivs.py': None,
 	'CvEventInterface.py': os.path.join('EntryPoints', 'CvEventInterface.py'),
 }
+CASES = ['CvAutoTestCases.py', 'CvAutoTestCivs.py']		# the second one is only in the branch with the real civilizations
 # Built-in functions that came after Python 2.4
 NEW_NAMES = ['all', 'any', 'next', 'bin', 'bytes', 'print', 'format', 'nonlocal']
 
@@ -108,6 +111,17 @@ def read(path):
 	return open(path, 'rb').read().decode('ascii')
 
 
+def scenario_changes(name):
+	"""What changes in the scenario for another start: SCENARIOS of the files with the cases."""
+	for path in [os.path.join(SOURCE, cases) for cases in CASES]:
+		for node in ast.parse(read(path)).body if os.path.isfile(path) else []:
+			if isinstance(node, ast.Assign) and getattr(node.targets[0], 'id', '') == 'SCENARIOS':
+				changes = ast.literal_eval(node.value)
+				if name in changes:
+					return changes[name]
+	raise SystemExit('ERROR: no file with cases has %s in SCENARIOS' % name)
+
+
 def write(path, text):
 	os.makedirs(os.path.dirname(path), exist_ok=True)
 	open(path, 'wb').write(re.sub(r'\r?\n', '\r\n', text).encode('ascii'))
@@ -128,6 +142,7 @@ def remove(folder):
 def main(argv):
 	numbers = {'--ai-turns': 30, '--ai-seconds': 120, '--seed': 1}
 	cases = []
+	start = ''
 	flags = []
 	arguments = argv[1:]
 	while arguments:
@@ -136,6 +151,8 @@ def main(argv):
 			numbers[option] = int(arguments.pop(0))
 		elif option == '--cases' and arguments:
 			cases = arguments.pop(0).split(',')
+		elif option == '--scenario' and arguments:
+			start = arguments.pop(0)
 		elif option in ('--check', '--remove', '--no-saves'):
 			flags.append(option)
 		else:
@@ -145,7 +162,8 @@ def main(argv):
 	errors = []
 	new_syntax = load_tool('check_hooks').NEW_SYNTAX
 	for name in sorted(PYTHON):
-		errors += python_errors(os.path.join(SOURCE, name), new_syntax)
+		if name != CASES[1] or os.path.isfile(os.path.join(SOURCE, name)):
+			errors += python_errors(os.path.join(SOURCE, name), new_syntax)
 	for error in errors:
 		print('ERROR: ' + error)
 	if errors:
@@ -173,7 +191,9 @@ def main(argv):
 			('Name', TEST_MOD), ('Description', 'Automated tests of Trait Workshop')):
 		ini = replaced(ini, r'(?m)^%s *=[^\r\n]*' % setting, '%s = %s' % (setting, value), 'the .ini, ' + setting)
 	scenario = replaced(read(os.path.join(REPO, 'PublicMaps', SCENARIO)), r'(?m)^\tModPath=[^\r\n]*', '\tModPath=Mods\\' + TEST_MOD,
-		'the scenario, ModPath')
+		'the scenario, ModPath').replace('\r\n', '\n')
+	for old, new in scenario_changes(start) if start else []:
+		scenario = replaced(scenario, re.escape(old), new, 'the scenario, ' + old)
 	traits = without_random_trait(read(os.path.join(REPO, 'Assets', TRAITS)))
 	projects = without_moving_cities(read(os.path.join(REPO, 'Assets', PROJECTS)))
 	settings = {
@@ -182,7 +202,7 @@ def main(argv):
 		'REQUEST_PATH': os.path.join(LOGS, 'AutoTest_request.py'),
 		'BASE_PATH': os.path.join(LOGS, 'AutoTest_start.CivBeyondSwordSave'),
 		'QUICK_FOLDER': os.path.join(USER, 'Saves', 'single', 'quick'),
-		'CASES_PATH': os.path.join(SOURCE, 'CvAutoTestCases.py'),
+		'CASES_PATHS': [os.path.join(SOURCE, name) for name in CASES],
 		'RUNNER_PATH': os.path.join(SOURCE, 'CvAutoTest.py'),
 		'FIRST_CASES': cases,
 		'USE_SAVES': '--no-saves' not in flags,
