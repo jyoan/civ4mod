@@ -5400,4 +5400,13 @@
 		<Spanish>[ICON_BULLET]Cannot attack outside your borders</Spanish>
 		<Japanese>[ICON_BULLET]&#33258;&#20998;&#12398;&#38936;&#22303;&#12398;&#22806;&#12391;&#12399;&#25915;&#25731;&#12391;&#12365;&#12394;&#12356;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_GOLD_RANGE_GIVEN_TO_PLAYER</Tag>
+		<English>[ICON_BULLET]Give between %d1[ICON_GOLD] and %d2[ICON_GOLD] to %s3_playerName</English>
+		<French>[ICON_BULLET]Donner entre %d1[ICON_GOLD] et %d2[ICON_GOLD] &#224; %s3_playerName</French>
+		<German>[ICON_BULLET]Zwischen %d1[ICON_GOLD] und %d2[ICON_GOLD] an %s3_playerName &#252;bergeben</German>
+		<Italian>[ICON_BULLET]Dai tra %d1[ICON_GOLD] e %d2[ICON_GOLD] a %s3_playerName</Italian>
+		<Spanish>[ICON_BULLET]Dar entre %d1 [ICON_GOLD] y %d2 [ICON_GOLD] a %s3_playerName</Spanish>
+		<Japanese>[ICON_BULLET]%s3_playerName&#12395;%d1[ICON_GOLD]&#65374;%d2[ICON_GOLD]&#12434;&#36104;&#19982;</Japanese>
+	</TEXT>
 </Civ4GameText>

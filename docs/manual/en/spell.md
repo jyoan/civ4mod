@@ -119,7 +119,7 @@ The effects happen in this order: summon, promotions, conversion, building, feat
 | Tag | Value | Meaning |
 |---|---|---|
 | `iRange` | int | The area: a square, `iRange` tiles in each direction from the caster. 0 is the caster's tile only. |
-| `iDamage` | int | Damage to each target: 50% to 149% of `iDamage` (`iDamage / 2` plus a random number below `iDamage`), not above `iDamageLimit`. At 100 the unit dies; the caster's owner gets the kill. Defence, level and city defence do not reduce it. |
+| `iDamage` | int | Damage to each target: 50% to 149% of `iDamage` (`iDamage / 2` plus a random number below `iDamage`), not above `iDamageLimit`. At 100 the unit dies; the caster's owner gets the kill. Defense, level and city defense do not reduce it. |
 | `iDamageLimit` | int | The damage cannot take a unit above this value (default 100). |
 | `iImmobileTurns` | int | Targets that are not already immobile cannot move for this many turns, counted on their owner's turns. The timer goes down at the start of its owner's turn, so for a player whose turn has not come yet in the current round, use one more. Immobile units still defend. |
 | `bImmuneTeam` | bool | Units of the caster's team are not targets. |
@@ -221,7 +221,7 @@ The Civilopedia page of a spell shows the button, the requirements (with links t
 - The AI does not move in order to cast, and the automation tags of FFH2 do not exist.
 - `iCreateUnitNum` is 1 when left out.
 - A spell never affects a unit of another team that is not at war with the caster (`bImmuneNeutral` and `bCausesWar` do not exist).
-- Damage is not reduced by defence, level, city defence or damage type.
+- Damage is not reduced by defense, level, city defense or damage type.
 - `iImmobileTurns` counts on the target's own turns.
 - `CreateBuildingType` and `iChangePopulation` work in the owner's own city only. `CreateImprovementType` does not work in the borders of another team.
 - A permanent summon is limited by the number of possible casters, not by promotions and religions.

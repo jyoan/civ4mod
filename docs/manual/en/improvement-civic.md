@@ -153,8 +153,8 @@ The mod uses `PrereqOrTraits` in several infos. It is a list of `<TraitType>`: t
 ### ImprovementInfo/AdjacentPlotYieldChanges
 
 - Value: list of `<AdjacentPlotYieldChange>` (`<TerrainType>` and `<Yields>`).
-- Not the tile with the improvement but the tiles of the written terrain among its **eight neighbours** get the yields. `TERRAIN_HILL` and `TERRAIN_PEAK` mean hill tiles and peak tiles.
-- The improvements and features of the neighbour do not matter. If there are several such improvements around it, each adds. Only when the improvement tile and the receiving tile have the same owner.
+- Not the tile with the improvement but the tiles of the written terrain among its **eight neighbors** get the yields. `TERRAIN_HILL` and `TERRAIN_PEAK` mean hill tiles and peak tiles.
+- The improvements and features of the neighbor do not matter. If there are several such improvements around it, each adds. Only when the improvement tile and the receiving tile have the same owner.
 - It is useless unless citizens can work the receiving tile (a peak only when a trait gives it yields).
 - The help reads like "+1 food (to adjacent peak tiles)". It is not in the forecast of worker jobs.
 - Python: `CvImprovementInfo.getAdjacentPlotYieldChange(eTerrain, eYield)`.
@@ -291,7 +291,7 @@ The mod uses `PrereqOrTraits` in several infos. It is a list of `<TraitType>`: t
 ### BuildInfo/bFromAdjacentPlot
 
 - Value: boolean.
-- A human player picks the tile to build on (the tile of the unit or one of its eight neighbours) before the job starts. Pressing the job button turns the tiles where it can be built green, and clicking one starts the job. A right click and the like cancel it.
+- A human player picks the tile to build on (the tile of the unit or one of its eight neighbors) before the job starts. Pressing the job button turns the tiles where it can be built green, and clicking one starts the job. A right click and the like cancel it.
 - The chosen tile is sent with the order, so it is synchronized and saved. The AI (also automated workers) still works on the tile it is on.
 - For improvements on impassable tiles (`bMakesPassable`, `bTunnel`). A human worker no longer enters the impassable tile for such a job.
 - The help of the button has one line about it.
