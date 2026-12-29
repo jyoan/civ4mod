@@ -132,6 +132,7 @@ class Case:
 		self.iPictures = 0
 		self.aOldCivics = []
 		self.aBuilt = []		# (improvement, x, y) of every improvement built since the start of the case
+		self.aAcquired = []		# (old owner, new owner, conquest, trade) of every city that has changed hands since then
 
 	def note(self, szText):
 		self.runner.write(u'  note %s' % (szText,))
@@ -492,6 +493,10 @@ class Runner:
 		if self.case is not None:
 			self.case.aBuilt.append((iImprovement, iX, iY))
 
+	def noteAcquired(self, iOldOwner, iNewOwner, bConquest, bTrade):
+		if self.case is not None:
+			self.case.aAcquired.append((iOldOwner, iNewOwner, bool(bConquest), bool(bTrade)))
+
 	def count(self, szResult):
 		return len([1 for szName, szThis in self.aResults if szThis == szResult])
 
@@ -641,6 +646,11 @@ class AutoTestEventManager(CvEventManager.CvEventManager):
 	def onCityBuilt(self, argsList):
 		'Without the popup for the name of the city'
 		return
+
+	def onCityAcquired(self, argsList):
+		CvEventManager.CvEventManager.onCityAcquired(self, argsList)
+		iOldOwner, iNewOwner, pCity, bConquest, bTrade = argsList
+		self.runner.noteAcquired(iOldOwner, iNewOwner, bConquest, bTrade)
 
 	def onImprovementBuilt(self, argsList):
 		CvEventManager.CvEventManager.onImprovementBuilt(self, argsList)
