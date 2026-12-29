@@ -484,7 +484,7 @@ This is the Native America of 2.0 (renamed in v3; the People of the Forest and t
 ## Portugal
 
 **Civilization trait: Age of Discovery** (`TRAIT_AGE_OF_DISCOVERY`)
-- Effect: for each overseas land tile seen for the first time in a turn, +1 gold and +1 research in the Old World, +2 and +2 in the New World. Ships get Sentry.
+- Effect: for each overseas land tile seen for the first time in a turn, +1 gold and +1 research in the Old World, +2 and +2 in the New World. Every land that is not joined to the land of your capital counts as overseas, even an island of an archipelago with only shallow sea in between. Ships get Sentry.
 - In short: just finding the lands beyond the sea pays. Exploration itself is income.
 
 **Joao II** (Imperialistic, Expansive): **Explorer King** (`TRAIT_EXPLORER_KING`)
@@ -686,7 +686,7 @@ A new civilization of v3. Its trait belonged to the Khmer in 2.0; the change fro
 - Unique building: **Botanical Garden** (replaces the observatory; only +20% research, but +1 commerce for each jungle tile that the city works)
 
 **Civilization trait: People of the Jungle** (`TRAIT_JUNGLE_PEOPLE`)
-- Effect: +2 food on jungle, and jungle is not unhealthy. Jungle in your territory counts as a road, and improvements keep the jungle. Forests on grassland in your territory become jungle with a 1% chance each turn. Starts near jungle.
+- Effect: +2 food on jungle. Jungle is not unhealthy but gives +0.5 health. Jungle in your territory counts as a road, and improvements keep the jungle. Forests on grassland in your territory become jungle with a 1% chance each turn. Starts near jungle.
 - In short: the jungle that others avoid becomes the best land. Jungle cities grow without clearing.
 
 **Pedro II** (Industrious, Maritime): **Carnival** (`TRAIT_CARNIVAL`)
@@ -716,7 +716,7 @@ A new civilization of v3.
 - Unique building: **Coffee House** (replaces the grocer; +1 happiness, +25% great people)
 
 **Civilization trait: Tu Felix Austria Nube** (`TRAIT_TU_FELIX_AUSTRIA`)
-- Effect: a deal can include a Royal Marriage for 30 turns, once with each civilization. The AI agrees when its attitude is Pleased or better. Both sides like each other more during the marriage (+2). When the term is over and the other side has 3 cities or more, you inherit the one closest to your capital, but never its capital. If someone else conquers the capital of the AI during the marriage, you inherit all the cities it has left. War between the two ends the marriage and the claim.
+- Effect: a deal can include a Royal Marriage for 30 turns, once with each civilization. The AI agrees when its attitude is Pleased or better. Both sides like each other more during the marriage (+2). When the term is over and the other side has 3 cities or more, you inherit the one closest to your capital, but never its capital. If someone else conquers the capital of the AI during the marriage, you inherit all the cities it has left. War between the two ends the marriage and the claim. You can marry a civilization that has 3 cities or more, is not at war with you or in your team, and has never been married to you (never in a One-City Challenge). The AI refuses while it plans a war against you, or when you are its worst enemy. Other leaders like you more (+2).
 - In short: more cities without war. Marry a country that is about to fall or a neighbor that flourishes, and you inherit different things.
 
 **Maria Theresa** (Organized, Protective): **Mother of the Realm** (`TRAIT_MOTHER_OF_THE_REALM`)
@@ -731,7 +731,7 @@ A new civilization of v3.
 - Unique building: **Bull-Leaping Court** (replaces the colosseum; +2 happiness, +2 culture)
 
 **Civilization trait: Stores of the Palace** (`TRAIT_PALACE_STORES`)
-- Effect: each turn, 30% of the surplus food in a trade network goes to other cities: first to those that starve, and the rest to those that can grow, the smallest first. A city where another citizen would be angry sends all of its surplus.
+- Effect: each turn, 30% of the surplus food in a trade network goes to other cities: first to those that starve, and the rest to those that can grow, the smallest first. A city where another citizen would be angry sends all of its surplus. The food arrives as 1.5 times what was sent.
 - In short: one granary for the whole country. A big city that has grown as far as it can becomes the farm that raises the small cities you have just founded and the production cities in the hills.
 
 **Minos** (Protective, Maritime): **The Labyrinth and the Tribute** (`TRAIT_LABYRINTH_AND_TRIBUTE`)
@@ -780,7 +780,7 @@ A new civilization of v3.
 - In short: a civilization that does its research by war. The more advanced the enemy, the more it pays. Point at a city to see how many technologies there are to choose from.
 
 **Tiglath-Pileser III** (Imperialistic, Organized): **Provinces of the Empire** (`TRAIT_IMPERIAL_PROVINCES`)
-- Effect: at war, a land combat unit that ends the turn on enemy land occupies the tile (not cities), which becomes your territory. Occupied land goes back 10 turns after the peace.
+- Effect: at war, a land combat unit that ends the turn on enemy land occupies the tile (not cities), which becomes your territory. Occupied land goes back 10 turns after the peace, or when no combat unit of yours has stood on it for 5 turns.
 - In short: a king who takes the land tile by tile. The farms and the resources of the enemy are yours before the city falls.
 
 **Ashurbanipal** (Aggressive, Philosophical): **Siege of Babylon** (`TRAIT_SIEGE_OF_BABYLON`)
