@@ -73,6 +73,8 @@ folder (%LOCALAPPDATA%), while the game is not running.
 - The game options No Civilization Traits and No Leader Traits turn off the new
   civilization traits or the unique traits of the leaders.
 - The AI uses the new traits too.
+- The labyrinth of Minos and the wall of Hadrian are drawn with the art of the
+  Great Wall. Manual\labyrinth-walls.md explains how to show lines instead.
 - Everything of the framework is also in the game: the game options Multiple
   Production and AI War, the AI observe mode (Ctrl+Shift+O), the yield
   breakdowns of the city screen, the "Region" layer of the globe view, and the

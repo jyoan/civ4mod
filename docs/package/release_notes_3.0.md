@@ -107,6 +107,7 @@ Five new chapters: your first trait step by step (`first-trait.md`), ten samples
 - The civics screen scrolls when an option has more than eight civics.
 - The Civilopedia shows where a civilization tends to start.
 - Messages about what you do in your own turn (a unique unit learned, a great person kidnapped, survivors of a shipwreck) come at once.
+- In Trait Workshop: Civilizations, the labyrinth of Minos and the wall of Hadrian are drawn with the art of the Great Wall (`ModularLoading = 1` in the `.ini`). In the framework mod such walls are still orange lines. `labyrinth-walls.md` in the manual explains how to switch.
 - AI workers improve the tiles that a trait makes rich.
 - Fixed: when a city moved inland, its ships went along and could not leave it again (Huns).
 - Fixed: the tiles to choose for a tunnel (Inca) were not colored right after the button was pressed.
@@ -231,6 +232,7 @@ Beyond the Sword 3.19 用です。
 - 社会制度の画面は、1 つの区分に 8 つより多いとスクロールします。
 - ペディアの文明のページに、開始位置の好みが出ます。
 - 自分のターンにしたこと（固有ユニットを学んだ、偉人を誘拐した、難破の生存者など）のメッセージが、その場で出ます。
+- Trait Workshop: Civilizations では、ミノスの迷宮とハドリアヌスの長城の壁を、万里の長城の絵で描きます（`.ini` の `ModularLoading = 1`）。枠組みの Mod の壁は、これまでどおりオレンジの線です。切り替え方は、マニュアルの `labyrinth-walls.md` にあります。
 - AI の労働者が、志向で豊かになるタイルにも施設を造ります。
 - 修正: 都市が内陸へ動くと、港の船も一緒に動いて出られなくなっていました（フン）。
 - 修正: トンネル（インカ）で選べるタイルの色が、ボタンを押してもすぐに出ませんでした。

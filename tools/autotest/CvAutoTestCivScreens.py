@@ -2,6 +2,8 @@
 # functions they use. They join the list SCREENS: tools\run_autotest.ps1 -Cases SCREENS. The player of the scenario plays the leader here, so
 # that his screens show it. Only in the branch with the real civilizations. Python 2.4, ASCII.
 
+import time
+
 
 def playAs(szLeader, aszTraits = (), aFreePairs = ()):
 	"""The player of the scenario becomes this leader, with these traits of the civilization. Only these pairs of players can declare a war on each
@@ -31,6 +33,26 @@ def openPopup(eType, iData1 = -1, iData2 = -1, iData3 = -1):
 	popup.setData2(iData2)
 	popup.setData3(iData3)
 	popup.addPopup(HUMAN)
+
+
+def isNewEraOpen(iEra):
+	'The picture of the new era is on the screen. The game deletes it when it closes, so nobody may keep it'
+	return CyGInterfaceScreen('EraMovieScreen' + str(iEra), CvScreenEnums.ERA_MOVIE_SCREEN).isActive()
+
+
+def closeNewEra(t, iEra = 1):
+	'OK in the picture of the new era, which opens some time after showPopups and would cover the picture of the case'
+	for bOpen in (True, False):
+		fEnd = time.clock() + 10.0
+		while isNewEraOpen(iEra) != bOpen and time.clock() < fEnd:
+			for iSlices in endTalks(t, 0.2):
+				yield iSlices
+		if bOpen:
+			for iSlices in t.click(496, 667):
+				yield iSlices
+	for iSlices in endTalks(t):
+		yield iSlices
+	t.check('the picture of the new era is closed', isNewEraOpen(iEra), False)
 
 
 def screenSunKing(t):
@@ -78,8 +100,7 @@ def screenOrientalism(t):
 	for szTech in ('TECH_HUNTING', 'TECH_BRONZE_WORKING', 'TECH_CONSTRUCTION'):
 		giveTech(HUMAN, szTech)
 	showPopups(t)
-	yield endTalks(t)
-	yield t.click(496, 667)		# OK: the picture of the new era
+	yield closeNewEra(t)
 	pCapital.clearOrderQueue()
 	openPopup(ButtonPopupTypes.BUTTONPOPUP_CHOOSEPRODUCTION, pCapital.getID(), OrderTypes.NO_ORDER, -1)
 	yield endTalks(t)
@@ -138,8 +159,7 @@ def screenPickPlot(t):
 	pWorker = addUnit(HUMAN, 'UNIT_WORKER', 8, 4)
 	yield 1
 	showPopups(t)
-	yield endTalks(t)
-	yield t.click(496, 667)		# OK: the picture of the new era
+	yield closeNewEra(t)
 	yield selectUnit(t, pWorker)
 	yield t.click(842, 712)		# the button of the chinampa
 	yield t.picture('chinampa_pick')
@@ -250,5 +270,43 @@ def screenSecretOfIron(t):
 	yield t.picture('iron_3_choice')
 
 
+def wallsArePictures(t):
+	'The module EdgeWalls is loaded (ModularLoading = 1 in the .ini of the mod): without it the walls are orange lines'
+	t.check('the pictures of the walls are there', gc.getInfoTypeForString('BONUS_EDGE_WALL_N') >= 0, True)
+
+
+def countWalls(iPlayer):
+	'The plots of the player with a wall'
+	aPlots = [CyMap().plotByIndex(i) for i in range(CyMap().numPlots())]
+	return len([pPlot for pPlot in aPlots if pPlot.getOwner() == iPlayer and pPlot.getLabyrinthWalls() != 0])
+
+
+def screenLabyrinth(t):
+	"""Minos is attacked: his land becomes a labyrinth, with the Great Wall on the edges of the plots, beside the farms and mines; and with the icons of
+	the resources on, which must not come for the walls"""
+	(pPlayer, pCapital) = playAs('LEADER_MINOS', ['TRAIT_PALACE_STORES'])
+	wallsArePictures(t)
+	declareWar(INDIA, HUMAN)
+	yield 1
+	t.check('there are walls', countWalls(HUMAN) > 20, True)
+	yield lookAt(t, pCapital.getX(), pCapital.getY())
+	yield t.picture('walls_1_labyrinth', 2.0)
+	CyGame().doControl(ControlTypes.CONTROL_RESOURCE_ALL)
+	yield t.picture('walls_1_labyrinth_icons', 1.5)
+	CyGame().doControl(ControlTypes.CONTROL_RESOURCE_ALL)
+
+
+def screenHadriansWall(t):
+	'Hadrian: the Great Wall along the border of his land, with a gate in every fourth edge'
+	(pPlayer, pCapital) = playAs('LEADER_HADRIAN')
+	wallsArePictures(t)
+	yield 1
+	t.check('there are walls', countWalls(HUMAN) > 8, True)
+	for x, y, szName in ((pCapital.getX() + 3, pCapital.getY(), 'walls_2_border_east'), (pCapital.getX(), pCapital.getY() + 3, 'walls_3_border_north')):
+		yield lookAt(t, x, y)
+		yield t.picture(szName, 2.0)
+
+
 SCREENS = SCREENS + [screenSunKing, screenGodKing, screenTimeZones, screenOrientalism, screenDivineWind, screenSarissa, screenPickPlot, screenBoughtCity,
-	screenLostCity, screenJustWar, screenBismarck, screenGenghisKhan, screenHallOfWorthies, screenSecretOfIron]
+	screenLostCity, screenJustWar, screenBismarck, screenGenghisKhan, screenHallOfWorthies, screenSecretOfIron, screenLabyrinth,
+	screenHadriansWall]

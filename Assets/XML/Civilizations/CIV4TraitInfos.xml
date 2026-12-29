@@ -5262,6 +5262,7 @@
 			<Description>TXT_KEY_TRAIT_HANGING_GARDENS</Description>
 			<ShortDescription>TXT_KEY_TRAIT_HANGING_GARDENS_SHORT</ShortDescription>
 			<Help>TXT_KEY_TRAIT_HANGING_GARDENS_HELP</Help>
+			<bGraphicalOnly>1</bGraphicalOnly>
 			<HealthyCommercePercents>
 				<iCommerce>0</iCommerce>
 				<iCommerce>50</iCommerce>
@@ -5616,6 +5617,7 @@
 			<Type>TRAIT_GREAT_TEMPLE</Type>
 			<Description>TXT_KEY_TRAIT_GREAT_TEMPLE</Description>
 			<ShortDescription>TXT_KEY_TRAIT_GREAT_TEMPLE_SHORT</ShortDescription>
+			<bGraphicalOnly>1</bGraphicalOnly>
 			<FeatureEffects>
 				<Conversions>
 					<FeatureConversion>
@@ -7114,6 +7116,7 @@
 			<Type>TRAIT_BOOKS_OF_THE_SHIPS</Type>
 			<Description>TXT_KEY_TRAIT_BOOKS_OF_THE_SHIPS</Description>
 			<ShortDescription>TXT_KEY_TRAIT_BOOKS_OF_THE_SHIPS_SHORT</ShortDescription>
+			<bGraphicalOnly>1</bGraphicalOnly>
 			<TechShare>
 				<iTeams>2</iTeams>
 				<AttitudeThreshold>ATTITUDE_FRIENDLY</AttitudeThreshold>
