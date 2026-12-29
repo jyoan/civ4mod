@@ -1,7 +1,7 @@
 Trait Workshop: Civilizations
 A mod for Civilization IV: Beyond the Sword 3.19
 
-Version: 2.0
+Version: 3.0
 Author: jyoan
 Contact: https://forums.civfanatics.com/members/jyoan.292259/ (account on civfanatics)
 
@@ -12,17 +12,19 @@ Contact: https://forums.civfanatics.com/members/jyoan.292259/ (account on civfan
 Trait Workshop: Civilizations gives every civilization and every leader of
 Beyond the Sword a trait of its own:
 
-- Each of the 38 civilizations gets a civilization trait (Bushido for Japan,
-  Gift of the Nile for Egypt, Hundred Schools for China...). Four of them are
-  new civilizations of this mod: the Vatican, the Huns, Hawaii and the Vandals.
-- Each of the 61 leaders has two basic traits of the game and gets a third,
-  unique trait (Crossing the Alps for Hannibal, Grande Armee for Napoleon,
-  Sakoku for Tokugawa...). Nine of them are new leaders.
+- Each of the 48 civilizations gets a civilization trait (Bushido for Japan,
+  Gift of the Nile for Egypt, Hundred Schools for China...). Japan, Germany and
+  Byzantium get two. Fourteen are new civilizations of this mod: the Vatican,
+  the Huns, Hawaii, the Vandals, the Mapuche, the Iroquois, Brazil, Venice,
+  Austria, the Minoans, the Hittites, Indonesia, Assyria and Ryukyu.
+- The 91 leaders have two basic traits of the game and get a third, unique
+  trait (Crossing the Alps for Hannibal, Grande Armee for Napoleon, Sakoku for
+  Tokugawa...), with a few exceptions. Thirty-nine of them are new leaders.
 
 The aim is that every civilization plays differently: the effects do not repeat,
 and many of them are rules that the game did not have before (Egypt digs rivers,
-America starts as a colony of a Mother Country, Holy Rome starts with allied
-princes, the Maya get great people from their calendar...).
+America starts as a colony of a Mother Country, Holy Rome starts with a prince
+as its vassal, the Maya get great people from their calendar...).
 
 The mod is built on Trait Workshop, a framework of XML tags and Python hooks for
 traits. Everything in it is written in XML and Python, so it is also a large
@@ -80,8 +82,8 @@ folder (%LOCALAPPDATA%), while the game is not running.
 5. Notes
 --------
 
-- Saved games of other mods, and of the game without mods, cannot be loaded.
-  A new version of this mod may not load saved games of an older version.
+- Saved games of other mods, of the game without mods, and of version 2.0 or
+  older of this mod cannot be used. Start a new game.
 - In a multiplayer game, every player must have the same version of the mod.
 - The numbers of the traits may change with balance updates.
 
