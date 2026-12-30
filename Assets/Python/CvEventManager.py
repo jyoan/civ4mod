@@ -21,6 +21,7 @@ import CvWorldBuilderScreen
 import CvAdvisorUtils
 import CvTechChooser
 import CvHookUtils
+import CvSouthUp	# the south-up map (added by Trait Workshop)
 
 gc = CyGlobalContext()
 localText = CyTranslator()
@@ -363,11 +364,13 @@ class CvEventManager:
 	def onLoadGame(self, argsList):
 		CvAdvisorUtils.resetNoLiberateCities()
 		CvHookUtils.checkHookExpressions()	# added by Trait Workshop
+		CvSouthUp.update(True)	# added by Trait Workshop
 		return 0
 
 	def onGameStart(self, argsList):
 		'Called at the start of the game'
 		CvHookUtils.checkHookExpressions()	# added by Trait Workshop
+		CvSouthUp.update(True)	# added by Trait Workshop
 		if (gc.getGame().getGameTurnYear() == gc.getDefineINT("START_YEAR") and not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_ADVANCED_START)):
 			for iPlayer in range(gc.getMAX_PLAYERS()):
 				player = gc.getPlayer(iPlayer)
@@ -410,6 +413,8 @@ class CvEventManager:
 		'Called at the beginning of a players turn'
 		iGameTurn, iPlayer = argsList
 		CvHookUtils.showHookErrors()	# those found before the screen could show them (added by Trait Workshop)
+		if iPlayer == gc.getGame().getActivePlayer():	# added by Trait Workshop: the capital moved or was lost, or the next player of a hot seat
+			CvSouthUp.update()
 
 	def onEndPlayerTurn(self, argsList):
 		'Called at the end of a players turn'
@@ -870,6 +875,7 @@ class CvEventManager:
 		city = argsList[0]
 		if (city.getOwner() == gc.getGame().getActivePlayer()):
 			self.__eventEditCityNameBegin(city, False)	
+			CvSouthUp.update()	# added by Trait Workshop
 		CvUtil.pyPrint('City Built Event: %s' %(city.getName()))
 		
 	def onCityRazed(self, argsList):
@@ -978,6 +984,7 @@ class CvEventManager:
 		'sample generic event, called on each game turn slice'
 		genericArgs = argsList[0][0]	# tuple of tuple of my args
 		turnSlice = genericArgs[0]
+		CvSouthUp.onGameUpdate()	# added by Trait Workshop
 	
 	def onMouseEvent(self, argsList):
 		'mouse handler - returns 1 if the event was consumed'
